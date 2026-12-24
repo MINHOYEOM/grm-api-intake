@@ -1,6 +1,7 @@
 """영문 구독자 스냅샷(194) — 수집기 영문 행·국문 행 불변·순서 안전, 성장 일보 국문/영문/합계, 관리 화면, 마이그레이션 계약."""
 import contextlib
 import io
+import json
 import os
 import re
 import shutil
@@ -228,11 +229,21 @@ class AdminEnTest(unittest.TestCase):
         self.assertIn(f'const QUARANTINE_LIST_NAME = "{nl.QUARANTINE_LIST_NAME}"', self.TS)
 
     def test_admin_shows_receiving_split_and_failures(self):
-        for s in ('txt("grm-kpi-subscribers", number(c.receiving))', '"국문 " + number(c.ko)', '"영문 " + number(c.en)',
+        for s in ('txt("grm-kpi-subscribers", number(sum.total))', '"받는 사람 " + number(c.receiving)', '"국문 " + number(c.ko)', '"영문 " + number(c.en)',
                   '"영문 조회 실패"', '"격리 조회 실패', 'badge("격리", "bad")'):
             self.assertIn(s, self.JS)
         self.assertIn('id="grm-kpi-subscribers-split"', self.HTML)
         self.assertIn('id="grm-oc-kpi-subscribers-split"', self.HTML)
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_home_total_is_ko_list_plus_en_list(self):
+        fn = self.JS[self.JS.index("  function listTotals("):self.JS.index("  function showSubscriberCounts(")]
+        script = fn + """
+const p = (lists, quarantined) => ({ lists, quarantined });
+console.log(JSON.stringify([listTotals([p(["ko"], false), p(["ko"], true), p(["en"], false), p(["ko", "en"], false)]), listTotals()]));"""
+        r = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        self.assertEqual(json.loads(r.stdout), [{"ko": 3, "en": 2, "total": 5}, {"ko": 0, "en": 0, "total": 0}])
 
     def test_remove_uses_the_lists_of_that_row(self):
         self.assertIn('data-lists="', self.JS)

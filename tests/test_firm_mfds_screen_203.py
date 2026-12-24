@@ -276,6 +276,39 @@ class FirmMfdsScreenTest(unittest.TestCase):
         self.assertEqual(missing, [])
 
 
+@unittest.skipUnless(shutil.which("node"), "Node.js is required to run firm.js")
+class NoAddrLeavesMfdsTextTest(unittest.TestCase):
+    """#2523 의 회신 주소 숨김(_noAddr)이 식약처 글을 건드리지 않는다 — 국내 글엔 미국 우편번호·회신 문장이 없다.
+    (국내 줄은 203 글을 그대로 쓰고 _noAddr 를 지나지 않지만, 펼친 칸 문서 상자는 지난다. 운영 식약처 공개 지적
+    2,426건 중 _ZIP 꼴 0건, 2026-12-24.)"""
+
+    def test_mfds_texts_unchanged(self):
+        src = (ROOT / "web" / "assets" / "firm.js").read_text(encoding="utf-8")
+        start = src.index("  var _ZIP = ")
+        end = src.index("  var _bodyText = ")
+        texts = [BIBO, LEAD,
+                 "품질 경영 기타 [별표 1] 제3.3호 카목: 모의 회수의 추가 설명자료를 제출할 것.",
+                 "완제의약품 · 경기도 화성시 향남읍 제약공단2길 34-40",
+                 "해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)",
+                 "불순물(N-nitroso-propranolol) 허용기준 초과 검출 우려에 따른 영업자 회수",
+                 "시설장비 분야의 기타 지적사항이다. [별표 1] 제2.1호와 관련하여, 멸균 공정에 사용되는 장비의 밸리데이션 "
+                 "및 점검 방법과 주기를 타당하게 마련해야 한다. 회신은 식품의약품안전처 의약품품질과로 제출한다. 우편번호 28159"]
+        js = src[start:end] + "\nconst T=" + json.dumps(texts, ensure_ascii=False) + \
+            ";process.stdout.write(JSON.stringify(T.map(function(t){return _noAddr(t)===t;})));"
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        self.assertEqual(json.loads(out), [True] * len(texts))
+
+    def test_noaddr_still_cuts_fda_reply(self):
+        # 같은 함수가 살아 있는지(빈 함수로 바뀌면 위 시험이 늘 통과하므로) — FDA 회신 주소는 잘려야 한다.
+        src = (ROOT / "web" / "assets" / "firm.js").read_text(encoding="utf-8")
+        start, end = src.index("  var _ZIP = "), src.index("  var _bodyText = ")
+        t = ("Your firm failed to validate the process. Your response should be sent to: Food and Drug "
+             "Administration, 10903 New Hampshire Avenue, Silver Spring, MD 20993")
+        js = src[start:end] + "\nprocess.stdout.write(_noAddr(" + json.dumps(t) + "));"
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        self.assertEqual(out, "Your firm failed to validate the process.")
+
+
 class SamhyunAliasRedirectTest(unittest.TestCase):
     """203 삼현제약 별칭 — 사라지는 정적 업체 주소는 남는 주소로 301(국·영)."""
 

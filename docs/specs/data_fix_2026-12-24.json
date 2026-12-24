@@ -1,0 +1,2787 @@
+{
+ "label": "data-fix-2026-12-24",
+ "items": [
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10187",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-06-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-06-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10188",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-06-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-06-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10189",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-06-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-06-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10190",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-06-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-06-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10277",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-21"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-21"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10372",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-27"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-27"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10602",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-06-29"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-06-29"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10603",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-15"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-15"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10614",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-06-29"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-06-29"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10615",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-06-29"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-06-29"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10621",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10675",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10752",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-26"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-26"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10873",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-31"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-31"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10894",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10898",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10899",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10904",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10905",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10907",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-10908",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11054",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-01"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-01"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11060",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-03"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-03"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11302",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11306",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11308",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11690",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11691",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11760",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11762",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-11966",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-14"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-14"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12237",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12238",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12239",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-17"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-17"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12577",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-24"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-24"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12579",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-23"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-23"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12619",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-24"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-24"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12620",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-24"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-24"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12621",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12622",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-12884",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-25"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-25"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-13005",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-29"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-29"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-13047",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-14"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-14"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-13346",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-07-31"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-07-31"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-13519",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-05"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-05"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-13533",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-04"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-04"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-13534",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-05"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-05"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14073",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-11"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-11"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14434",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-15"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-15"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14435",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-15"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-15"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14436",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-15"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-15"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14438",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-15"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-15"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14440",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-15"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-15"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14441",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-15"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-15"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14672",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-24"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-24"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14707",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-21"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-21"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-14909",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-24"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-24"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15070",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-08-26"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-08-26"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15148",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15285",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15612",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-02"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-02"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15630",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-02"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-02"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15671",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-02"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-02"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15846",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-04"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-04"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-15887",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-03"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-03"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16209",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조; 의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-09"
+    },
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16296",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-09"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16353",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-17"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-17"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16638",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16712",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16713",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16714",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16715",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16727",
+   "evidence": "의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ]
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16728",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조; 의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-16"
+    },
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16729",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16837",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-19"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-19"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16942",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-18"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-18"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16943",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-18"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-18"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-16960",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-18"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-18"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17222",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-23"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-23"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17377",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-26"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-26"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17380",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-03"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-03"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17580",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-27"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-27"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17598",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-27"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-27"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17599",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-27"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-27"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17601",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17603",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17605",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-27"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-27"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17675",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-30"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-30"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17676",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-30"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-30"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17677",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-09-30"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-09-30"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-17961",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-01"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-01"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18133",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-03"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-03"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18299",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-09"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18333",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-09"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18528",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18529",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-10"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-10"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18691",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-14"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-14"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18805",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-18946",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19141",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-17"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-17"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19166",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-17"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-17"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19181",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-17"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-17"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19281",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19282",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19283",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19284",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-21"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-21"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19349",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-07"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-07"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19350",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-07"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-07"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19563",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-09"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19656",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-26"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-26"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19660",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-25"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-25"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19704",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-24"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-24"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19849",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-30"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-30"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-19850",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-10-29"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-10-29"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20085",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-02"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-02"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20427",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20661",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-09"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20663",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-07"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-07"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20720",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-06"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-06"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20721",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-23"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-23"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20765",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-09"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20766",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-08"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-08"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20768",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-09"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-09"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20979",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20980",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20981",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-20990",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21142",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-11"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-11"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21669",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-21"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-21"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21670",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21712",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-23"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-23"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21713",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21714",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21838",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21908",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21912",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21913",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-27"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-27"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21914",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21953",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-21954",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-11-27"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-11-27"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22203",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22273",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-03-02"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-03-02"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22865",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-10"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-10"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22866",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-10"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-10"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22964",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-11"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-11"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22965",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-11"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-11"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22970",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-11"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-11"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-22996",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-11"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-11"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23005",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조; 의료기기 분류·재분류 규칙 — 현행 판정 Tier 1(옛 판정 잔재)",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-11"
+    },
+    {
+     "field": "signal_tier",
+     "before": "Tier 2",
+     "after": "Tier 1"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-11"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23351",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-19"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-19"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23413",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-19"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-19"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23541",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-21"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-21"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23542",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-21"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-21"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23692",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-19"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-19"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23740",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-23"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-23"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-23995",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-25"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-25"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24009",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24046",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24168",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-30"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-30"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24169",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-29"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-29"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24170",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-30"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-30"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24171",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2026-12-30"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2026-12-30"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24392",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-01"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-01"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24393",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-01"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-01"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24479",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-19"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-19"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24517",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-01"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-01"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24659",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-02"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-02"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24752",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-05"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-05"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24900",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-08"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-08"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25309",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-13"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-13"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25310",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-12"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-12"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25439",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25598",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-16"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-16"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25924",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25928",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25929",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25930",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-20"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-20"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25972",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-03-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-03-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26034",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-22"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-22"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26035",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-28"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-28"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26038",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-02-05"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-02-05"
+   }
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26069",
+   "evidence": "FR API comments_close_on(2026-12-24 조회), 본문 dates 와 대조",
+   "changes": [
+    {
+     "field": "comments_close",
+     "before": "",
+     "after": "2027-01-21"
+    }
+   ],
+   "raw_set": {
+    "comments_close_on": "2027-01-21"
+   }
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-82902",
+   "evidence": "Issue 'Product quality - Packaging', 등급 없음 — PR #2512 규칙으로 Tier 2",
+   "changes": [
+    {
+     "field": "signal_tier",
+     "before": "Tier 1",
+     "after": "Tier 2"
+    }
+   ]
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0554-2026",
+   "evidence": "업체명 때문에 Unrelated — 업체명을 뺀 제품·사유는 의약품(PR #2512). Class II + Likely 는 현행 판정 Tier 2",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Unrelated",
+     "after": "Likely"
+    },
+    {
+     "field": "signal_tier",
+     "before": "Tier 1",
+     "after": "Tier 2"
+    }
+   ]
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0184-2027",
+   "evidence": "업체명 때문에 Unrelated — 업체명을 뺀 제품·사유는 의약품(PR #2512). Class II + Likely 는 현행 판정 Tier 2",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Unrelated",
+     "after": "Likely"
+    },
+    {
+     "field": "signal_tier",
+     "before": "Tier 1",
+     "after": "Tier 2"
+    }
+   ]
+  }
+ ]
+}

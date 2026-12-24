@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T00:58:27Z",
+ "generated_at": "2026-12-24T01:41:52Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51483478280,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T01:33:37Z",
+    "updatedAt": "2026-12-24T01:41:16Z",
+    "headBranch": "main",
+    "displayTitle": "feat(clauses): EU Annex 1·2, 21 CFR, ICH Q7·Q10 의 표를 원본의 칸대로 되살린다 (#2…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51483478280"
+   },
+   {
+    "databaseId": 51481097853,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T01:18:09Z",
+    "updatedAt": "2026-12-24T01:23:31Z",
+    "headBranch": "feat/clause-annex1-tables-1224",
+    "displayTitle": "feat(clauses): EU Annex 1·2, 21 CFR, ICH Q7·Q10 의 표를 원본의 칸대로 되살린다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51481097853"
+   },
+   {
     "databaseId": 51477323665,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T00:54:05Z",
-    "updatedAt": "2026-12-24T00:54:13Z",
+    "updatedAt": "2026-12-24T00:59:46Z",
     "headBranch": "feat/clause-annex1-tables-1224",
     "displayTitle": "feat(clauses): EU Annex 1·2, 21 CFR, ICH Q7·Q10 의 표를 원본의 칸대로 되살린다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51477323665"
@@ -260,28 +282,6 @@
     "headBranch": "feat/clause-pipe-tables-1223",
     "displayTitle": "feat(clauses): FDA·MHRA 가이던스의 표 7개를 표로 보여 주고 좁은 화면을 고친다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51474257769"
-   },
-   {
-    "databaseId": 51471219442,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T00:15:24Z",
-    "updatedAt": "2026-12-24T00:19:40Z",
-    "headBranch": "claude/docs-refresh-mixups-quotes-1224",
-    "displayTitle": "chore: 지적 문서 화면 자료 갱신 + 실사 노트 인용 두 곳 교정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51471219442"
-   },
-   {
-    "databaseId": 51470701351,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T00:12:10Z",
-    "updatedAt": "2026-12-24T00:23:21Z",
-    "headBranch": "main",
-    "displayTitle": "fix(brief): 요약보기에서 #카드 링크가 카드를 열게 + .wrap 좌우 여백 덮어쓰기 제거 + 카드 버튼 줄바꿈 (…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51470701351"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51484643371,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T01:41:18Z",
+    "updatedAt": "2026-12-24T01:41:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51484643371"
+   },
+   {
     "databaseId": 51477897428,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,42 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51457468626"
-   },
-   {
-    "databaseId": 51340175610,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T13:09:30Z",
-    "updatedAt": "2026-12-23T13:09:46Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51340175610"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51483416567,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T01:33:12Z",
+    "updatedAt": "2026-12-24T01:34:31Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 캐나다 실사 지적 국문의 오역·용어 교정 (대표 승인) (#2508)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51483416567"
+   },
+   {
+    "databaseId": 51482159207,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T01:24:57Z",
+    "updatedAt": "2026-12-24T01:26:40Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 국문 묶음 final5 — 제목 122행 + 상세 3행 outbox (대표 승인 전, 올리지 않…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51482159207"
+   },
+   {
+    "databaseId": 51480549456,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T01:14:41Z",
+    "updatedAt": "2026-12-24T01:15:34Z",
+    "headBranch": "main",
+    "displayTitle": "FDA 483 8문서 국문 — 지적 26행·상세 23행 (#2506)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51480549456"
+   },
    {
     "databaseId": 51474229849,
     "status": "completed",
@@ -477,39 +510,6 @@
     "headBranch": "main",
     "displayTitle": "chore(findings): 일일 번역 배치 2026-12-24 - 7건 (#2492)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51466381146"
-   },
-   {
-    "databaseId": 51460740320,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T23:11:01Z",
-    "updatedAt": "2026-12-23T23:12:16Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): mix-ups 국문 '혼입'을 '혼동'으로 교정 (대표 승인, 제목 73·상세 14) (#2496)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51460740320"
-   },
-   {
-    "databaseId": 51285717734,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T08:22:41Z",
-    "updatedAt": "2026-12-23T08:29:01Z",
-    "headBranch": "main",
-    "displayTitle": "data(경고서한): 공개 국문 1,146행 교정 (대표 승인) (#2472)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51285717734"
-   },
-   {
-    "databaseId": 51269848741,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T06:50:47Z",
-    "updatedAt": "2026-12-23T06:51:58Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 483 용어 통일 75건, 경고서한 새 지적 32건 국문 (#2464)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269848741"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

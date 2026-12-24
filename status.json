@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T00:24:20Z",
+ "generated_at": "2026-12-24T00:34:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,28 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 51473158680,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "createdAt": "2026-12-24T00:27:44Z",
+    "updatedAt": "2026-12-24T00:28:19Z",
+    "headBranch": "claude/company-2026-12-26",
+    "displayTitle": "연습 5: 반납",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51473158680"
+   },
+   {
+    "databaseId": 51472853815,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "createdAt": "2026-12-24T00:25:45Z",
+    "updatedAt": "2026-12-24T00:26:16Z",
+    "headBranch": "claude/company-2026-12-26",
+    "displayTitle": "연습 3: 본문이 바뀐 반납",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472853815"
+   },
+   {
     "databaseId": 51472516904,
     "status": "completed",
     "conclusion": "success",
@@ -146,31 +168,31 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50811198736"
-   },
-   {
-    "databaseId": 50752821739,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-21T07:37:31Z",
-    "updatedAt": "2026-12-21T07:37:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50752821739"
-   },
-   {
-    "databaseId": 50734384698,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-21T05:19:52Z",
-    "updatedAt": "2026-12-21T05:20:17Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50734384698"
    }
   ],
   "grm-web-publish.yml": [
+   {
+    "databaseId": 51472869124,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-24T00:25:51Z",
+    "updatedAt": "2026-12-24T00:34:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Web Publish (assemble)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472869124"
+   },
+   {
+    "databaseId": 51472853617,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-24T00:25:45Z",
+    "updatedAt": "2026-12-24T00:25:58Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Web Publish (assemble)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472853617"
+   },
    {
     "databaseId": 51274499444,
     "status": "completed",
@@ -203,31 +225,20 @@
     "headBranch": "main",
     "displayTitle": "bridge(web): 2026-12-21 편집팀 git 반납 (by=editorial) 커밋 (자동)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697091363"
-   },
-   {
-    "databaseId": 49183665599,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T00:14:23Z",
-    "updatedAt": "2026-12-14T00:21:02Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-12-14 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49183665599"
-   },
-   {
-    "databaseId": 47736579502,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T02:35:01Z",
-    "updatedAt": "2026-12-07T02:40:28Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-12-07 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47736579502"
    }
   ],
   "grm-web-deploy.yml": [
+   {
+    "databaseId": 51474257769,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T00:34:35Z",
+    "updatedAt": "2026-12-24T00:34:44Z",
+    "headBranch": "feat/clause-pipe-tables-1223",
+    "displayTitle": "feat(clauses): FDA·MHRA 가이던스의 표 7개를 표로 보여 주고 좁은 화면을 고친다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51474257769"
+   },
    {
     "databaseId": 51471219442,
     "status": "completed",
@@ -271,17 +282,6 @@
     "headBranch": "automation/findings-docs-auto-51466570010",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51468103944"
-   },
-   {
-    "databaseId": 51463263776,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T23:25:59Z",
-    "updatedAt": "2026-12-23T23:28:23Z",
-    "headBranch": "automation/findings-docs-auto-51461084486",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51463263776"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 51474229849,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-24T00:34:25Z",
+    "updatedAt": "2026-12-24T00:34:32Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 공개 지적 국문 640건 용어 통일 (대표 승인) (#2502)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51474229849"
+   },
+   {
     "databaseId": 51466381146,
     "status": "completed",
     "conclusion": "success",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 483 용어 통일 75건, 경고서한 새 지적 32건 국문 (#2464)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269848741"
-   },
-   {
-    "databaseId": 51250798974,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T04:51:58Z",
-    "updatedAt": "2026-12-23T04:54:03Z",
-    "headBranch": "main",
-    "displayTitle": "data(경고서한): 잘린 지적 260건을 저장 본문의 온전한 글로 교체 (국문 함께) (#2455)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51250798974"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

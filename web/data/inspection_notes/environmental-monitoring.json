@@ -117,7 +117,7 @@
     {
       "key": "21 CFR 211.42(c)",
       "finding_id": "finding-bc114ba5be3e670fe4c107a5", "firm": "Hanlim Pharm Co., Ltd.", "date": "2026-10-13", "trailing_ellipsis": true,
-      "quote_ko": "귀사는 오염 또는 혼입을 방지하는 데 필요한 분리되었거나 정의된 구역 또는 그 밖의 관리 체계를 갖추지 않았고",
+      "quote_ko": "귀사는 오염 또는 혼동을 방지하는 데 필요한 분리되었거나 정의된 구역 또는 그 밖의 관리 체계를 갖추지 않았고",
       "quote_en": "Your firm failed to have separate or defined areas or such other control systems necessary to prevent contamination or mix-ups",
       "note_ko": "채취 위치와 빈도의 근거 부족이 이 조항 아래 적혔습니다.",
       "note_en": "The lack of justification for sampling locations and frequencies was cited under this section."

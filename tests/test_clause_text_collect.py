@@ -302,16 +302,24 @@ class PdfTableTest(unittest.TestCase):
 
     def test_table_replaces_only_its_own_paragraphs(self):
         cs = self._clauses()
-        self.assertEqual(m.place_pdf_tables("x", cs, {7: {"rows": m.pdf_table_rows(self.RAW), "head": 0}}), 1)
+        self.assertEqual(m.place_pdf_tables("x", cs, {"7": {"rows": m.pdf_table_rows(self.RAW), "head": 0}}), 1)
         ps = cs[0]["text"].split("\n\n")
         self.assertEqual((ps[:2], ps[3:]), (["See Table 7.", "Table 7: Limits"], ["(a) Note 10"]))
         self.assertEqual(ps[2], m.table_text(cs[0]["tables"][0]["rows"]))
         self.assertEqual((cs[0]["tables"][0]["at"], cs[0]["tables"][0]["head"]), (2, 0))
         self.assertEqual(cs[1], {"number": "2", "text": "Other"})
 
+    def test_arrow_text_and_uncaptioned_table(self):
+        rows = [[{"t": "Scenario"}, {"t": "Potential"}], [{"t": "1"}, {"t": "Go"}]]
+        cs = [{"number": "1", "text": "Table I: X\n\nScenario Potential 1 Go\n\nmiddle\n\nScenario Potential\n\n1 Go\n\nend"}]
+        self.assertEqual(m.place_pdf_tables("x", cs, {"I": {"rows": rows, "foot_text": "More"}, "Scenario": {"rows": rows}}), 2)
+        ps, flat = cs[0]["text"].split("\n\n"), "Scenario | Potential\n1 | Go"
+        self.assertEqual(ps, ["Table I: X", flat, "More", "middle", flat, "end"])
+        self.assertEqual([(t["at"], t.get("foot")) for t in cs[0]["tables"]], [(1, 2), (4, None)])
+
     def test_one_letter_off_or_missing_table_stops(self):
         for cs, tables, why in ((self._clauses("Limit ≥ 5 Grade µm/m[3] at rest in operation A No growth (a) B - One "
-                                               "line. - Two. 100"), {7: {"rows": m.pdf_table_rows(self.RAW)}}, "글자가 본문과 달라"),
+                                               "line. - Two. 100"), {"7": {"rows": m.pdf_table_rows(self.RAW)}}, "글자가 본문과 달라"),
                                 (self._clauses(), {}, "찾지 못해")):
             before = [dict(c) for c in cs]
             with self.assertRaisesRegex(RuntimeError, why):
@@ -450,6 +458,30 @@ class CommittedData(unittest.TestCase):
                          [("Grade A", 8), ("Grade B", 2), ("Grade C", 1), ("Grade D", 4)])
         self.assertEqual([(r[0]["t"], r[1]["t"].count("- ")) for r in have["8.6"]["tables"][0]["rows"]],
                          [("Grade A", 1), ("Grade C", 2), ("Grade D", 1)])
+
+    def test_ich_tables(self):
+        """ICH Q7 표 1(회색 = 이 지침을 적용하는 단계)과 Q10 표 — 공식 PDF 와 맞춘 값(2026-12-24)."""
+        have = {c["id"][4:]: c for c in self.files["ich"]["clauses"] if c.get("tables")}
+        self.assertEqual({i: (len(c["tables"][0]["rows"]), sum(x.get("cs", 1) for x in c["tables"][0]["rows"][0]))
+                          for i, c in have.items()},
+                         {"q7/1-3": (8, 6), "q10/3-2-1": (2, 4), "q10/3-2-2": (2, 4), "q10/3-2-3": (2, 4),
+                          "q10/3-2-4": (2, 4), "q10/annex-1": (5, 2)})
+        for i, c in have.items():
+            t, = c["tables"]
+            self.assertEqual(c["text"].split("\n\n")[t["at"]], m.table_text(t["rows"]), i)
+            self.assertNotIn("head", t, i)
+        t = have["q7/1-3"]["tables"][0]
+        self.assertEqual({r[0]["t"]: "".join("g" if x.get("fill") else "." for x in r[1:]) for r in t["rows"][1:]}, {
+            "Chemical Manufacturing": ".gggg", "API derived from animal sources": "..ggg",
+            "API extracted from plant sources": "..ggg", "Herbal extracts used as API": "...gg",
+            "API consisting of comminuted or powdered herbs": "....g",
+            "Biotechnology: fermentation/ cell culture": ".gggg",
+            "“Classical” Fermentation to produce an API": "..ggg"})
+        self.assertEqual([x["t"] for x in t["rows"][5]][3:], ["", "", "Physical processing, and packaging"])
+        self.assertEqual(have["q7/1-3"]["text"].split("\n\n")[t["foot"]], "Increasing GMP requirements")
+        heads = ["Pharmaceutical Development", "Technology Transfer", "Commercial Manufacturing", "Product Discontinuation"]
+        for n in "1234":
+            self.assertEqual([x["t"] for x in have[f"q10/3-2-{n}"]["tables"][0]["rows"][0]], heads)
 
     def test_annex1_limits_match_mfds_annex1(self):
         """같은 한도를 싣는 식약처 별표 1 의 표와 칸 단위로 대조한다(열 순서만 다르다)."""

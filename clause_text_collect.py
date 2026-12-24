@@ -1094,8 +1094,8 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             res["clauses"] = res["clauses"] + a2_part_b
         if a2_table:
             res["front_matter"] = (res["front_matter"] + "\n\n" + "\n".join(a2_table)).strip()
-        if source == "eu_gmp" and key in PDF_TABLE_DOCS:
-            place_pdf_tables(key, res["clauses"], pdf_tables(pdf))
+        if key in PDF_TABLE_DOCS:
+            place_pdf_tables(key, res["clauses"], pdf_tables(pdf, key))
         _NUM_GAPS[0] = frozenset()
         _TWO_HEAD[0] = False
         _HEAD_MAX[0] = 90
@@ -1465,20 +1465,25 @@ def place_tables(bno: str, clauses: list[dict[str, Any]], blocks: list[dict[str,
 
 
 #: [2026-12-24] PDF 의 표를 칸 그대로 살리는 문서. 줄 읽기는 칸을 섞어 등급과 한도의 짝을 잃는다.
-PDF_TABLE_DOCS = ("annex1",)
-_TABLE_CAPTION = re.compile(r"^Table (\d+): ")
+PDF_TABLE_DOCS = ("annex1", "q7", "q10")
+_TABLE_CAPTION = re.compile(r"^Table (\d+|[IVX]+): ")
+#: 제목 문단 없이 머리 행으로 바로 시작하는 표 — 첫 칸 글(ICH Q10 부속서 1).
+PDF_TABLE_NO_CAPTION = ("Scenario",)
+#: 칸마다 줄 단위로 색을 칠해 PyMuPDF 가 칸을 잘게 쪼개는 표 — 원본 선의 좌표를 준다. 첫 행은 첫 칸 + 합친 칸.
+#: 회색 칸(원문의 뜻: 이 지침을 적용하는 단계)과 표 아래 화살표 글도 같이 읽는다(ICH Q7 표 1).
+PDF_TABLE_GRID = {("q7", "1"): ((57, 152, 234, 312, 395, 461, 531), (111, 144, 211, 277, 344, 398, 453, 519, 573))}
 
 
 def pdf_table_rows(raw: list[list["str | None"]]) -> list[list[dict[str, Any]]]:
     """PyMuPDF 표(합친 칸의 나머지는 None) → 화면용 행. None 은 같은 행 왼쪽 칸에, 왼쪽이 없으면 윗칸에 합친다.
-    칸 안에서 줄만 바뀐 글은 잇고 '- ' 로 시작하는 목록 줄은 줄바꿈을 남긴다. 단위의 위첨자는 본문과 같이 'm[3]'."""
+    칸 안에서 줄만 바뀐 글은 잇고 '- '·'• ' 로 시작하는 목록 줄은 줄바꿈을 남긴다. 단위의 위첨자는 본문과 같이 'm[3]'."""
     rows: list[list[dict[str, Any]]] = []
     at: dict[tuple[int, int], dict[str, Any]] = {}
     for r, line in enumerate(raw):
         row: list[dict[str, Any]] = []
         for c, t in enumerate(line):
             if t is not None:
-                t = re.sub(r"\s*\n(?!- )", " ", t.strip())
+                t = re.sub(r"\s*\n(?!- |• )", " ", t.strip().replace("\uf0b7", "•"))
                 cell = {"t": re.sub(r"(/ ?m)3\b", r"\1[3]", t)}
                 row.append(cell)
             elif row:
@@ -1492,17 +1497,49 @@ def pdf_table_rows(raw: list[list["str | None"]]) -> list[list[dict[str, Any]]]:
     return rows
 
 
-def pdf_tables(path: Path) -> dict[int, dict[str, Any]]:
+def pdf_grid_table(page: Any, xs: tuple[int, ...], ys: tuple[int, ...]) -> dict[str, Any]:
+    """선 좌표로 읽는 표. 줄의 왼쪽 끝과 가운데 높이로 칸을 정하고, 칸과 겹치는 회색 네모를 fill 로 남긴다."""
+    raw: list[list[Any]] = [[""] * (len(xs) - 1) for _ in ys[1:]]
+    foot = ""
+    for b in page.get_text("dict")["blocks"]:
+        for ln in b.get("lines", ()):
+            x, y, t = ln["bbox"][0], (ln["bbox"][1] + ln["bbox"][3]) / 2, "".join(s["text"] for s in ln["spans"]).strip()
+            if t and ys[0] < y < ys[-1]:
+                r = max(i for i, v in enumerate(ys) if v < y)
+                c = max(i for i, v in enumerate(xs) if v < x) if r else min(1, max(i for i, v in enumerate(xs) if v < x))
+                raw[r][c] += ("\n" if raw[r][c] else "") + t
+            elif t and ys[-1] < y < page.rect.height * 0.92:
+                foot += (" " if foot else "") + t
+    raw[0][2:] = [None] * (len(xs) - 3)
+    rows = pdf_table_rows(raw)
+    for g in page.get_drawings():
+        k, q = g.get("fill"), g["rect"]
+        if k and max(k) - min(k) < 0.02 and 0.5 < k[0] < 0.95:
+            for r in range(1, len(rows)):
+                for c in range(len(xs) - 1):
+                    if max(abs(q.x0 - xs[c]), abs(q.x1 - xs[c + 1]), abs(q.y0 - ys[r]), abs(q.y1 - ys[r + 1])) < 2:
+                        rows[r][c]["fill"] = "gray"
+    return {"rows": rows, "foot_text": foot}
+
+
+def pdf_tables(path: Path, doc: str = "") -> dict[str, dict[str, Any]]:
     """PDF 의 'Table n:' 제목 바로 아래에 선으로 그린 표 → {n: {"rows": 행}}.
     첫 행 둘째 칸에 굵은 글씨가 없으면 머리 행이 없는 표다("head": 0 — Annex 1 표 3·4)."""
     import fitz
-    out: dict[int, dict[str, Any]] = {}
+    out: dict[str, dict[str, Any]] = {}
     for page in fitz.open(str(path)):
-        caps = sorted((ln["bbox"][1], int(mt.group(1))) for b in page.get_text("dict")["blocks"]
+        caps = sorted((ln["bbox"][1], mt.group(1)) for b in page.get_text("dict")["blocks"]
                       for ln in b.get("lines", ())
                       if (mt := _TABLE_CAPTION.match(_ws("".join(x["text"] for x in ln["spans"])))))
-        for t in page.find_tables().tables if caps else ():
+        for n in [n for _, n in caps if (doc, n) in PDF_TABLE_GRID]:
+            if page.get_drawings():      # 차례 쪽에는 선이 없다
+                out[n] = pdf_grid_table(page, *PDF_TABLE_GRID[(doc, n)])
+        bare_head = any(k in page.get_text() for k in PDF_TABLE_NO_CAPTION)
+        for t in page.find_tables().tables if caps or bare_head else ():
             above = [n for y, n in caps if y < t.bbox[1]]
+            first = (t.extract()[0][0] or "").strip()
+            if first in PDF_TABLE_NO_CAPTION:
+                above = [first]
             if above and above[-1] not in out:
                 spans = [x for b in page.get_text("dict", clip=t.rows[0].cells[1])["blocks"]
                          for ln in b.get("lines", ()) for x in ln["spans"] if x["text"].strip()]
@@ -1512,7 +1549,7 @@ def pdf_tables(path: Path) -> dict[int, dict[str, Any]]:
 
 
 def place_pdf_tables(doc: str, clauses: list[dict[str, Any]],
-                     tables: dict[int, dict[str, Any]]) -> int:
+                     tables: dict[str, dict[str, Any]]) -> int:
     """'Table n: …' 문단 아래 뭉개진 문단들을 표 한 문단(table_text)으로 바꾸고 clause["tables"] 를 단다.
     바꿀 문단들의 글자가 칸의 글자와 한 자라도 다르면 멈춘다 — 빠진 글을 조용히 싣지 않는다."""
     def bare(s: str) -> Counter:
@@ -1522,24 +1559,30 @@ def place_pdf_tables(doc: str, clauses: list[dict[str, Any]],
         paras = c["text"].split("\n\n")
         placed = []
         for i, p in enumerate(paras):
+            if placed and i < placed[-1][1]:
+                continue            # 이미 표로 바꿀 문단
             mt = _TABLE_CAPTION.match(p)
-            if not mt:
+            key = mt.group(1) if mt else next((k for k in PDF_TABLE_NO_CAPTION if k in tables and p.startswith(k + " ")), "")
+            if not key:
                 continue
-            table = tables.get(int(mt.group(1)))
+            at = i + 1 if mt else i
+            table = tables.get(key)
             if table is None:
-                raise RuntimeError(f"{doc} {c['number']}: PDF 에서 표 {mt.group(1)} 을 찾지 못해 멈춤")
+                raise RuntimeError(f"{doc} {c['number']}: PDF 에서 표 {key} 을 찾지 못해 멈춤")
             want = bare("".join(x["t"] for r in table["rows"] for x in r))
-            end = next((j for j in range(i + 2, len(paras) + 1) if bare("".join(paras[i + 1:j])) == want), None)
+            end = next((j for j in range(at + 1, len(paras) + 1) if bare("".join(paras[at:j])) == want), None)
             if end is None:
-                raise RuntimeError(f"{doc} {c['number']}: 표 {mt.group(1)} 의 글자가 본문과 달라 멈춤")
-            placed.append((i + 1, end, table))
+                raise RuntimeError(f"{doc} {c['number']}: 표 {key} 의 글자가 본문과 달라 멈춤")
+            placed.append((at, end, table))
         for a, b, table in reversed(placed):
-            paras[a:b] = [table_text(table["rows"])]
+            paras[a:b] = [table_text(table["rows"])] + ([table["foot_text"]] if table.get("foot_text") else [])
         if placed:
             shift, c["tables"] = 0, []
             for a, b, table in placed:
-                c["tables"].append({"at": a - shift, **table})
-                shift += b - a - 1
+                foot = 1 if table.get("foot_text") else 0
+                c["tables"].append({"at": a - shift, **{k: v for k, v in table.items() if k != "foot_text"},
+                                    **({"foot": a - shift + 1} if foot else {})})
+                shift += b - a - 1 - foot
             c["text"] = "\n\n".join(paras)
             done += len(placed)
     return done

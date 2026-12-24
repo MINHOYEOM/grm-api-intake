@@ -40,6 +40,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import re
 import sys
@@ -83,6 +84,9 @@ class Report:
     errors: list[str] = field(default_factory=list)
     rows: list[dict[str, Any]] = field(default_factory=list)
     audit_rows: list[dict[str, Any]] = field(default_factory=list)   # 덮어쓰기 대상만
+    extend: int = 0                 # 감사 모드 — 저장 이름은 맞고, 지금 규칙이 같은 전문에서 이름을 더 뽑는 행
+    extend_rows: list[dict[str, Any]] = field(default_factory=list)
+    rule_diff_rows: list[dict[str, Any]] = field(default_factory=list)  # 옛 직함 규칙 대 새 규칙 결과가 다른 행
 
 
 def _loads(value: Any) -> dict[str, Any]:
@@ -204,6 +208,60 @@ def audit(row: dict[str, Any]) -> dict[str, Any] | None:
     return line
 
 
+def extension(row: dict[str, Any]) -> dict[str, Any] | None:
+    """채워진 행 확장 — 저장 이름은 전부 맞는데 지금 규칙이 같은 전문에서 **다른 사람 이름**을 더 뽑으면 표 한 줄.
+
+    저장 이름은 그대로 두고(순서·철자 불변) 뒤에 덧붙일 이름만 낸다. 덧붙일 이름은 전문에 글자 그대로 있어야 하고,
+    저장 이름 중 하나와 같은 사람의 다른 철자(근사 중복)로 보이면 버린다 — 철자를 고쳐 쓰지 않는다."""
+    body = row_body(row)
+    before = stored_names(row)
+    if bad_stored_names(before, body):
+        return None                                     # 틀린 저장 이름이 있으면 덮어쓰기 쪽 일
+    names, reason = fda483._extract_483_inspectors_detail(body)
+    if reason != fda483.INSPECTORS_OK:
+        return None
+    have = {fda483._inspector_key(n) for n in before}
+    extras = []
+    for n in names:
+        if fda483._inspector_key(n) in have or not fda483._inspector_name_in_text(n, body):
+            continue
+        if not fda483._inspector_names_are_consistent(before + extras + [n]):
+            continue                                    # 같은 사람의 다른 철자 — 덧붙이지 않는다
+        extras.append(n)
+    if not extras:
+        return None
+    return {"raw_signal_id": str(row.get("raw_signal_id") or ""), "document_id": str(row.get("document_id") or ""),
+            "signature_block": bool(_SIGNATURE_RE.search(body)), "before": before, "after": before + extras,
+            "added": extras, "reason": "extend", "action": "extend", "bad": [],
+            "evidence": [name_excerpt(body, n) for n in extras]}
+
+
+@contextlib.contextmanager
+def old_title_rules():
+    """직함 규칙을 `Generic Drug User Fee` 추가 **이전** 모양으로 잠시 되돌린다(옛 대 새 비교 전용)."""
+    keep = (fda483._INSPECTOR_EXT_CANDIDATE_RE, fda483._INSPECTOR_EFORM_RE)
+    fda483._INSPECTOR_EXT_CANDIDATE_RE, fda483._INSPECTOR_EFORM_RE = \
+        fda483._build_inspector_title_regexes(fda483._INSPECTOR_TITLE_EXT_BASE_RX)
+    try:
+        yield
+    finally:
+        fda483._INSPECTOR_EXT_CANDIDATE_RE, fda483._INSPECTOR_EFORM_RE = keep
+
+
+def rule_diff(row: dict[str, Any]) -> dict[str, Any] | None:
+    """같은 전문에 옛 규칙·새 규칙을 대 보고 이름이 늘거나 바뀌거나 사라진 행만 표 한 줄(저장값과 무관)."""
+    body = row_body(row)
+    new_names, new_reason = fda483._extract_483_inspectors_detail(body)
+    with old_title_rules():
+        old_names, old_reason = fda483._extract_483_inspectors_detail(body)
+    if old_names == new_names and old_reason == new_reason:
+        return None
+    return {"document_id": str(row.get("document_id") or ""), "stored": stored_names(row),
+            "old": old_names, "old_reason": old_reason, "new": new_names, "new_reason": new_reason,
+            "gained": [n for n in new_names if n not in old_names],
+            "lost": [n for n in old_names if n not in new_names]}
+
+
 def _apply_one(row: dict[str, Any], line: dict[str, Any], rep: Report, *, overwrite: bool,
                applier: Callable[..., dict[str, Any]],
                findings_patcher: Callable[..., tuple[int, str]] | None) -> None:
@@ -261,6 +319,10 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
     targets, filled = [], []
     for row in rows:
         rep.scanned += 1
+        if audit_filled and row_body(row) and _status(row) != OUT_OF_SCOPE and not human_locked(row):
+            diff = rule_diff(row)
+            if diff:
+                rep.rule_diff_rows.append(diff)
         if is_target(row):
             targets.append(row)
         elif audit_filled and is_audit_target(row):
@@ -271,7 +333,15 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
         rep.audited += 1
         line = audit(row)
         if line is None:
-            rep.audit_ok += 1
+            ext = extension(row)
+            if ext is None:
+                rep.audit_ok += 1
+                continue
+            rep.extend += 1
+            rep.extend_rows.append(ext)
+            if apply:
+                _apply_one(row, ext, rep, overwrite=True, applier=applier,
+                           findings_patcher=findings_patcher)
             continue
         rep.overwrite += 1
         rep.overwrite_to_empty += not line["after"]
@@ -445,6 +515,22 @@ def markdown(rep: Report) -> str:
             bad = ", ".join(f"{b['name']}({b['why']})" for b in r["bad"])
             lines.append(f"| **{r['document_id']}** | {', '.join(r['before'])} | {bad} | "
                          f"{', '.join(r['after']) or '(빈칸)'} | {r['reason']} | {ev} |")
+    if rep.extend_rows:
+        lines += ["", f"## 이름이 일부만 채워진 행 — 저장 이름은 그대로 두고 뒤에 덧붙일 이름 {rep.extend}행", "",
+                  "| 문서 | 지금 저장된 이름 | 덧붙일 이름 | 전문 속 위치 발췌 |", "|---|---|---|---|"]
+        for r in rep.extend_rows:
+            ev = " / ".join(e for e in r["evidence"] if e).replace("|", "¦")
+            lines.append(f"| **{r['document_id']}** | {', '.join(r['before'])} | {', '.join(r['added'])} | {ev} |")
+    if rep.rule_diff_rows:
+        lines += ["", f"## 옛 직함 규칙 대 새 규칙 — 같은 전문에서 결과가 다른 행 {len(rep.rule_diff_rows)}행 "
+                      f"(늘어난 이름 {sum(len(r['gained']) for r in rep.rule_diff_rows)} · "
+                      f"사라진 이름 {sum(len(r['lost']) for r in rep.rule_diff_rows)})", "",
+                  "| 문서 | 저장 | 옛 규칙 결과(사유) | 새 규칙 결과(사유) | 늘어남 | 사라짐 |", "|---|---|---|---|---|---|"]
+        for r in rep.rule_diff_rows:
+            lines.append(f"| {r['document_id']} | {', '.join(r['stored']) or '(빈칸)'} | "
+                         f"{', '.join(r['old']) or '—'} ({r['old_reason']}) | "
+                         f"{', '.join(r['new']) or '—'} ({r['new_reason']}) | "
+                         f"{', '.join(r['gained']) or '—'} | {', '.join(r['lost']) or '—'} |")
     if rep.errors:
         lines += ["", "## 오류", *(f"- {error}" for error in rep.errors)]
     return "\n".join(lines) + "\n"

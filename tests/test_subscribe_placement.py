@@ -126,7 +126,7 @@ class SubscribePlacementTest(unittest.TestCase):
             if rel.startswith("en/"):
                 # [구독 칸 정비 2026-12-15] 영어는 한 벌의 문안
                 self.assertIn("See what inspectors cite under each GMP clause", form, rel)
-                self.assertIn("with links to the original documents", form, rel)
+                self.assertIn("checked against the official texts every week", form, rel)
                 self.assertNotIn("side by side", form, rel)
                 continue
             self.assertIn("‘483 회신 점검 질문지’ PDF", form, rel)

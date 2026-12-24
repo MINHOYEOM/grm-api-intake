@@ -205,7 +205,6 @@ UNREAD = "ocr-incomplete"      # 덜 읽음 — 기록 없이 다음 회차 대�
 DOC_TIMEOUT_S = float(os.environ.get("GRM_BF483_DOC_TIMEOUT_S") or 600)   # 문서 하나(내려받기·OCR 포함)에 허용하는 시간
 DOC_MEM_MB = int(os.environ.get("GRM_BF483_DOC_MEM_MB") or 4096)            # 문서 하나를 읽는 프로세스의 메모리 상한(MB)
 DOC_TIMEOUT_STATUS, DOC_MEMORY_STATUS, DOC_CRASH_STATUS = "doc-timeout", "doc-memory", "doc-crash"
-MAX_DOC_SKIPS = 3        # 한 회차에서 상한을 넘겨 건너뛴 문서가 이만큼이면 남은 문서를 다음 회차로 미룬다(같은 문서가 매일 시간을 다 쓰지 않게)
 
 
 def _pdf_worker(conn: Any, raw: dict[str, Any], doc_id: str, mem_mb: int, budget_left: int = -1) -> None:
@@ -234,8 +233,48 @@ def _pdf_worker(conn: Any, raw: dict[str, Any], doc_id: str, mem_mb: int, budget
         conn.close()
 
 
+def measure_group_rss_mb(pgid: int) -> float:
+    """프로세스 그룹(자식 + 그 아래 tesseract)의 RSS 합계(MB). /proc 이 없으면(윈도 등) 0 — 감시하지 않는다."""
+    try:
+        page = os.sysconf("SC_PAGE_SIZE")
+        names = os.listdir("/proc")
+    except (AttributeError, ValueError, OSError):
+        return 0.0
+    total = 0
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            with open(f"/proc/{name}/stat", "rb") as fh:
+                rest = fh.read().rsplit(b")", 1)[1].split()      # comm 에 공백·괄호가 있어도 마지막 ')' 뒤로 자른다
+            if int(rest[2]) != pgid:                              # state ppid pgrp …
+                continue
+            with open(f"/proc/{name}/statm", "rb") as fh:
+                total += int(fh.read().split()[1]) * page
+        except (OSError, ValueError, IndexError):
+            continue
+    return total / (1024 * 1024)
+
+
+def default_group_rss_mb() -> int:
+    """실행기 메모리의 65%(못 읽으면 4096)."""
+    try:
+        with open("/proc/meminfo", encoding="ascii") as fh:
+            for line in fh:
+                if line.startswith("MemTotal:"):
+                    return max(512, int(int(line.split()[1]) / 1024 * 0.65))
+    except (OSError, ValueError, IndexError):
+        pass
+    return 4096
+
+
+_RSS_POLL_S = 1.0
+
+
 def guarded_pdf_body(raw: dict[str, Any], doc_id: str, *, timeout_s: float = DOC_TIMEOUT_S,
-                     mem_mb: int = DOC_MEM_MB, worker: Callable[..., None] = _pdf_worker) -> tuple[str, str]:
+                     mem_mb: int = DOC_MEM_MB, worker: Callable[..., None] = _pdf_worker,
+                     group_rss_mb: int = 0, rss_probe: Callable[[int], float] = measure_group_rss_mb,
+                     poll_s: float = _RSS_POLL_S) -> tuple[str, str]:
     """문서 하나를 별도 프로세스에서 읽는다 — 시간·메모리 상한을 넘으면 그 문서만 (\"\", 까닭) 으로 건너뛴다.
 
     넘긴 문서의 글자는 하나도 저장하지 않는다(덜 읽은 글을 '완료'로 쓰지 않는다). 쪽 예산은 자식이 쓴 만큼 부모에 반영한다."""
@@ -246,9 +285,16 @@ def guarded_pdf_body(raw: dict[str, Any], doc_id: str, *, timeout_s: float = DOC
                        daemon=True)
     proc.start()
     child.close()
+    deadline = time.monotonic() + timeout_s
     try:
-        if not parent.poll(timeout_s):
-            return "", DOC_TIMEOUT_STATUS
+        while True:       # 1초마다 깨어 그룹 RSS 합계를 잰다 — 실행기 전체가 죽기 전에 그 문서만 그룹째 죽인다
+            left = deadline - time.monotonic()
+            if left <= 0:
+                return "", DOC_TIMEOUT_STATUS
+            if parent.poll(min(poll_s, left)):
+                break
+            if group_rss_mb and rss_probe(proc.pid) > group_rss_mb:
+                return "", DOC_MEMORY_STATUS
         try:
             kind, body, status, used = parent.recv()
         except EOFError:
@@ -334,16 +380,20 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
         pdf_delay_s: float = _PDF_DELAY_S, limit: int = 0, named: bool = False,
         today: str = "", roster: Any = _NO_VET,
         progress: Callable[[Report], None] | None = None, doc_timeout_s: float = 0.0,
-        max_doc_skips: int = MAX_DOC_SKIPS) -> Report:
+        run_budget_s: float = 0.0, clock: Callable[[], float] = time.monotonic) -> Report:
     rep = Report(mode="apply" if apply else "dry-run", since=since, pdf_delay_s=pdf_delay_s,
                  doc_timeout_s=doc_timeout_s)
     targets = select_targets(rows, ledger, rep, named=named)
     if limit and len(targets) > limit:       # 고른 뒤에 자른다 — 건너뛸 행이 몫을 먹지 않게
         rep.deferred = len(targets) - limit
         targets = targets[:limit]
+    started = clock()
     for pos, row in enumerate(targets):
         doc = str(row.get("document_id") or "")
         raw = _loads(row.get("raw_json"))
+        if run_budget_s and pos and clock() - started >= run_budget_s:
+            rep.aborted_remaining = len(targets) - pos      # 회차 전체 시간 상한 — 남은 문서는 다음 회차 몫(건너뛴 문서 수와 무관)
+            break
         rep.in_progress = doc
         if progress is not None:
             progress(rep)                    # 한 건 끝날 때마다·시작 때마다 보고서를 남긴다(중간에 끊겨도 결과가 남는다)
@@ -394,9 +444,6 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
                 rep.row(doc, f"pdf_failed:{status}", old_chars)
                 if status.split(":")[0] in (DOC_TIMEOUT_STATUS, DOC_MEMORY_STATUS, DOC_CRASH_STATUS):
                     rep.skipped_docs.append({"document_id": doc, "reason": status})
-                    if max_doc_skips and len(rep.skipped_docs) >= max_doc_skips:
-                        rep.aborted_remaining = len(targets) - pos - 1
-                        break
             continue
         via = "pdf"
         rep.via_pdf += 1
@@ -475,8 +522,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report", default="fda483_body_full_report.json")
     ap.add_argument("--doc-timeout", type=float, default=DOC_TIMEOUT_S,
                     help="문서 하나에 허용하는 시간(초). 넘으면 그 문서만 까닭과 함께 건너뛴다")
-    ap.add_argument("--max-doc-skips", type=int, default=MAX_DOC_SKIPS,
-                    help="상한 초과로 건너뛴 문서가 이만큼이면 남은 문서는 다음 회차로(0=무제한)")
+    ap.add_argument("--run-budget-s", type=float, default=0.0,
+                    help="회차 전체 시간 상한(초, 0=없음). 넘으면 남은 문서는 다음 회차로 — 문제 문서 수와 무관하게 앞에서부터 계속 진행한다")
+    ap.add_argument("--group-rss-mb", type=int, default=0,
+                    help="문서 하나를 읽는 프로세스 그룹(tesseract 포함)의 RSS 합계 상한(MB). 0=실행기 메모리의 65 퍼센트")
     ap.add_argument("--doc-mem-mb", type=int, default=DOC_MEM_MB, help="문서 하나를 읽는 프로세스의 메모리 상한(MB)")
     ap.add_argument("--doc-ids", default="",
                     help="이 document_id 들만 처리(쉼표 구분, 숫자만 써도 됨). 주면 --since 는 무시")
@@ -508,9 +557,10 @@ def main(argv: list[str] | None = None) -> int:
         os.replace(tmp, args.report)
 
     rep = run(rows, ledger, apply=args.apply, probe_pdf=args.probe_pdf, since=args.since, roster=roster,
-              progress=_write_report, doc_timeout_s=args.doc_timeout, max_doc_skips=args.max_doc_skips,
+              progress=_write_report, doc_timeout_s=args.doc_timeout, run_budget_s=args.run_budget_s,
               pdf_body=lambda raw, doc: guarded_pdf_body(raw, doc, timeout_s=args.doc_timeout,
-                                                         mem_mb=args.doc_mem_mb),
+                                                         mem_mb=args.doc_mem_mb,
+                                                         group_rss_mb=args.group_rss_mb or default_group_rss_mb()),
               applier=_apply if args.apply else None,
               pdf_delay_s=max(args.pdf_delay, _PDF_DELAY_S), limit=args.limit, named=bool(doc_ids),
               findings_patcher=(lambda rid, names: inspectors_from_body.patch_empty_findings(

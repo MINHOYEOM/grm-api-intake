@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T20:06:29Z",
+ "generated_at": "2026-12-24T20:15:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51658550680,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T20:07:04Z",
+    "updatedAt": "2026-12-24T20:09:35Z",
+    "headBranch": "claude/dead-ends-search-1225",
+    "displayTitle": "검색: 문서·기관·한글 업체명·오타로 찾아도 답이 나오게 하고 /firm·/inspector 주소를 잇는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658550680"
+   },
+   {
+    "databaseId": 51658528062,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T20:06:54Z",
+    "updatedAt": "2026-12-24T20:13:27Z",
+    "headBranch": "claude/reply-evidence-1225",
+    "displayTitle": "feat(reply): 483 회신 점검에 새 질문 5개와 FDA 원문 사례 25건 추가 (대표 확인 뒤 공개)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658528062"
+   },
+   {
+    "databaseId": 51658485512,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T20:06:36Z",
+    "updatedAt": "2026-12-24T20:13:06Z",
+    "headBranch": "main",
+    "displayTitle": "483 업체 화면에 이름이 다른 경고서한 잇기 (migration 211, 미적용) (#2587)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658485512"
+   },
+   {
     "databaseId": 51657560995,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(seo): 같은 주에 호가 둘인 브리프의 <title> 이 똑같던 것 — 겹치는 호에만 월/일을 덧붙인다 (#2600)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656445587"
-   },
-   {
-    "databaseId": 51656367995,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T19:51:58Z",
-    "updatedAt": "2026-12-24T19:52:39Z",
-    "headBranch": "main",
-    "displayTitle": "조항 페이지 구조화 데이터에 조항 이름·공식 원문·대조일을 싣기 (#2589)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656367995"
-   },
-   {
-    "databaseId": 51656164314,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T19:50:33Z",
-    "updatedAt": "2026-12-24T19:57:31Z",
-    "headBranch": "claude/aftermath-coverage-1224",
-    "displayTitle": "483 업체 화면에 이름이 다른 경고서한 잇기 (migration 211, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656164314"
-   },
-   {
-    "databaseId": 51655992099,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T19:49:22Z",
-    "updatedAt": "2026-12-24T19:52:14Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2602)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51655992099"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51659436245,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T20:13:08Z",
+    "updatedAt": "2026-12-24T20:14:47Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51659436245"
+   },
+   {
     "databaseId": 51658050947,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51625544557"
-   },
-   {
-    "databaseId": 51623997623,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T16:23:02Z",
-    "updatedAt": "2026-12-24T16:23:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51623997623"
    }
   ],
   "grm-findings-translate-apply.yml": [

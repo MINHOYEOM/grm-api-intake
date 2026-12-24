@@ -37,6 +37,10 @@ class RecipientNotInspectorTest(unittest.TestCase):
     def test_general_manager_with_garbled_label_186633(self):
         self.check("Hongwei Wang, Ph. D., General Manager", label="NAME AN> TTn.liOF l~\nTO WHOM RE.POAT \u259691.50", sep="\n")
 
+    def test_label_garbled_beyond_recognition_186633(self):
+        # 라벨이 알아볼 수 없게 깨져도 업체 직함(General Manager)이 붙은 학위 이름은 넣지 않는다
+        self.check("Hongwei Wang, Ph. D., Eeneral Manager", label="NAME A.fG 1TT\\.E OF ll'CXYI~ TOYt'HON REPORT IIS.aUCO", sep="\n")
+
     def test_degree_only_name_inside_recipient_zone_without_company_title(self):
         # 직함이 쪽 끝에서 잘려도 수신인 칸 안이면 넣지 않는다
         self.check("Garry Morefield, Ph.D.")

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:42:34Z",
+ "generated_at": "2026-12-24T14:46:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51607520561,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-24T14:44:54Z",
+    "updatedAt": "2026-12-24T14:45:18Z",
+    "headBranch": "main",
+    "displayTitle": "fix(linkedin): 해부 서한 자신을 유사 사례에서 제외 + 12-21 a2 검수 수정 (#2585)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51607520561"
+   },
+   {
+    "databaseId": 51607431126,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-24T14:44:21Z",
+    "updatedAt": "2026-12-24T14:45:10Z",
+    "headBranch": "main",
+    "displayTitle": "fix(mfds): 국가법령정보센터 링크를 이용자 ID 없는 공개 주소로 바꾼다 (#2577)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51607431126"
+   },
+   {
     "databaseId": 51605219843,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/law-link-public",
     "displayTitle": "fix(mfds): 국가법령정보센터 링크를 이용자 ID 없는 공개 주소로 바꾼다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51602576950"
-   },
-   {
-    "databaseId": 51602469852,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T14:14:54Z",
-    "updatedAt": "2026-12-24T14:21:31Z",
-    "headBranch": "claude/linkedin-similar-self-1224",
-    "displayTitle": "fix(linkedin): 해부 서한 자신을 유사 사례에서 제외 + 12-21 a2 검수 수정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51602469852"
-   },
-   {
-    "databaseId": 51601826183,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T14:11:07Z",
-    "updatedAt": "2026-12-24T14:17:53Z",
-    "headBranch": "main",
-    "displayTitle": "규정·조항 이름 정리 마무리 — 옛 '자료실'·'규정·기준' 문구, 영문 안내 글씨 크기, 안 쓰는 clauses_index…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51601826183"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51607571927,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T14:45:12Z",
+    "updatedAt": "2026-12-24T14:46:10Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51607571927"
+   },
+   {
     "databaseId": 51606543347,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51593274156"
-   },
-   {
-    "databaseId": 51588343696,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T12:48:42Z",
-    "updatedAt": "2026-12-24T12:51:12Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51588343696"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -515,11 +515,11 @@
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 51599638338,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "createdAt": "2026-12-24T13:58:09Z",
-    "updatedAt": "2026-12-24T14:02:18Z",
+    "updatedAt": "2026-12-24T14:43:52Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51599638338"

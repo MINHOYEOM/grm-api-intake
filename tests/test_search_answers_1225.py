@@ -129,6 +129,31 @@ class FindingsRename(unittest.TestCase):
         self.assertEqual(o, {"21CFR211.100": "211.100", "부속서 1": "EU GMP Annex 1", "Dr Reddys": "Dr. Reddy's Laboratories",
                              "셀트리옹": "셀트리온", "데이타 무결성": "데이터 무결성", "없는말없는말": None, "EMA": None})
 
+    def test_rename_typo_and_narrow_run_only_after_zero(self):
+        """fetchSearch 를 실제로 돌린다 — 결과가 있으면 이름 바꾸기·오타·좁혀 찾기를 하나도 부르지 않는다."""
+        src = (ROOT / "web/assets/findings.js").read_text(encoding="utf-8")
+        body = src[src.index("  function fetchSearch(page)"):src.index("  function fetchRanked(page, q, alts)")]
+        code = """
+const run = async (n, named, typo, narrow) => { const used = [], asked = [];
+  const f = new Function('state','loadLookup','expandQuery','fetchRanked','fetchSearchPlain','renameQuery','fixTypos','narrowQuery',
+    'var RANKED_OFF = false;' + BODY + ';return fetchSearch;')(
+    { q: 'Q', text_only: false }, () => Promise.resolve({}), () => [],
+    (p, q, alts) => { asked.push([q, alts]); return Promise.resolve({ totals: { findings: asked.length === 1 ? n : 5 } }); },
+    () => { throw new Error('plain'); },
+    () => { used.push('named'); return named; }, () => { used.push('typo'); return typo; }, () => { used.push('narrow'); return narrow; });
+  const d = await f(1); return { used, asked, info: d._info && d._info.fixed || null }; };
+(async () => process.stdout.write(JSON.stringify([
+  await run(3, { q: 'N', alts: ['a'] }, 'T', 'W'), await run(0, { q: 'N', alts: ['a'] }, 'T', 'W'),
+  await run(0, null, 'T', 'W'), await run(0, null, '', 'W'), await run(0, null, '', '')])))();
+""".replace("BODY", json.dumps(body))
+        has, named, typo, narrow, none = json.loads(
+            subprocess.check_output(["node", "-e", code], encoding="utf-8", timeout=60))
+        self.assertEqual(has, {"used": [], "asked": [["Q", []]], "info": None})
+        self.assertEqual((named["asked"], named["info"]), ([["Q", []], ["N", ["a"]]], "N"))
+        self.assertEqual((typo["asked"][1:], typo["info"]), ([["T", []]], "T"))
+        self.assertEqual((narrow["asked"][1:], narrow["info"]), ([["W", []]], "W"))
+        self.assertEqual((len(none["asked"]), none["info"]), (1, None))
+
 
 class LookupColumns(unittest.TestCase):
     def test_docs_agencies_and_aliases_point_at_real_things(self):

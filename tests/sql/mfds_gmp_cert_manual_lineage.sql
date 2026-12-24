@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 208(사람이 정한 잇기)을 142·143·144·204 위에 얹어 본다. 사업자번호는 지어낸 것이다.
+-- 별도 빈 테스트 DB에서만 실행한다. 207(사람이 정한 잇기)을 142·143·144·204 위에 얹어 본다. 사업자번호는 지어낸 것이다.
 do $$ begin   -- 역할은 DB 가 아니라 서버 전체 것이라, 앞 시험이 이미 만들었을 수 있다
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
@@ -31,7 +31,7 @@ create function public.t_state() returns text language sql as $$
   select md5((select string_agg(concat_ws('|', cert_id, lineage_id, superseded_by, first_seen_on, last_seen_on, firm_key, link_method), ',' order by cert_id)
                 from public.mfds_gmp_cert) || (select count(*) from public.mfds_gmp_cert_link_rule)) $$;
 create table public.t_mark (name text primary key, v text);
-\set f ../../web/migrations/208_mfds_gmp_cert_manual_lineage.sql
+\set f ../../web/migrations/207_mfds_gmp_cert_manual_lineage.sql
 
 -- 받기 전: 멈추고 아무것도 안 바뀐다.
 insert into public.t_mark values ('before', public.t_state());
@@ -78,8 +78,8 @@ insert into public.t_mark values ('applied', public.t_state());
 \ir :f
 do $$ begin assert public.t_state() = (select v from public.t_mark where name = 'applied'), 'not idempotent'; end $$;
 
-\ir ../../web/migrations/rollback/208_mfds_gmp_cert_manual_lineage_down.sql
+\ir ../../web/migrations/rollback/207_mfds_gmp_cert_manual_lineage_down.sql
 do $$ begin assert public.t_state() = (select v from public.t_mark where name = 'loaded'), 'rollback'; end $$;
 \ir :f
 do $$ begin assert public.t_state() = (select v from public.t_mark where name = 'applied'), 'reapply'; end $$;
-\echo 208 ok
+\echo 207 ok

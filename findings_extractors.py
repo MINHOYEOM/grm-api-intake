@@ -981,6 +981,8 @@ def _from_warning_letter(
         # 통짜 1건(길이 상한도 적용하지 않는다 -- 회귀 0 이 우선). 문서 단위로 유효 위반이
         # 하나도 안 남는 경우의 안전망: 정당 위반을 통째로 잃지 않는다(needs_review 로 남아
         # 검수/승격 대상이 되고, 신호 없는 통짜는 P2 자동승격에서 accepted 되지 않는다).
+        # 항목이 하나뿐인 서한은 번호 '1. ' 만 뗀다(여럿일 때 앵커가 번호를 떼는 것과 같다).
+        body = _WL_SINGLE_ITEM_LEAD_RE.sub("", body)
         payload = [(body, body, body)]
         whole_body = True
 
@@ -1235,6 +1237,9 @@ _WL_NUMBERED_RELAXED_PREV_RE = re.compile(r"[A-Za-z0-9\"”’\]*] $")
 _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
     r"(?:Your\s+(?:firm|facility|company)\b|You\s+(?:failed|did)\b|Failure\s+(?:to|of)\b|Failed\s+to\b)"
 )
+
+
+_WL_SINGLE_ITEM_LEAD_RE = re.compile(r"^1\.\s+(?=" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + ")")
 
 
 def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:

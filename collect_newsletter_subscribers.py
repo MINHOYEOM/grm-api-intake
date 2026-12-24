@@ -155,6 +155,9 @@ def measure_quarantine(api_key: str, ko_list_id: int,
             print("격리 리스트 없음 — 겹침 열은 비워 둔다")
             return None
         rows = sender.list_contacts(qid)
+        if not rows:  # 빈 응답과 '격리 0명'을 가를 수 없다 — 0 을 쓰면 확정 구독자가 부푼다
+            print("::warning::격리 리스트가 빈 채로 왔다 — 겹침 열은 비워 둔다")
+            return None
         overlap = count_overlap(rows, ko_list_id, lambda: sender._list_emails([int(ko_list_id)]))
         out = {"quarantined_overlap": overlap, "quarantine_list_total": len(rows)}
         if en_list_id is not None:
@@ -164,9 +167,12 @@ def measure_quarantine(api_key: str, ko_list_id: int,
             except Exception as exc:  # 영문 겹침 실패 = 영문 열만 비운다
                 print(f"::warning::영문 격리 겹침 측정 실패 — 영문 열은 비워 둔다: {type(exc).__name__}")
             try:
+                en_rows = sender.list_contacts(int(en_list_id))
+                ko_emails = set(sender._list_emails([int(ko_list_id)]))
+                if not en_rows or not ko_emails:
+                    raise RuntimeError("국문 또는 영문 리스트가 빈 채로 왔다")
                 out["ko_en_both"] = count_both(
-                    sender.list_contacts(int(en_list_id)), set(sender._list_emails([int(ko_list_id)])),
-                    {str(r.get("email") or "").lower() for r in rows})
+                    en_rows, ko_emails, {str(r.get("email") or "").lower() for r in rows})
             except Exception as exc:  # 중복을 못 재면 비운다(0 = "중복 없음"으로 읽힌다)
                 print(f"::warning::국문·영문 중복 측정 실패 — 비워 둔다: {type(exc).__name__}")
         return out
@@ -188,7 +194,11 @@ def read_counts(api_key: str, list_id: int) -> "dict[str, Any]":
     if _int_or_none(body.get("uniqueSubscribers")) in (None, 0) \
             and _int_or_none(body.get("totalSubscribers")) in (None, 0):
         probe = fetch_contacts_count(api_key, list_id)
-    return parse_counts(body, contacts_count=probe)
+    counts = parse_counts(body, contacts_count=probe)
+    # 운영 중인 리스트가 0명일 수는 없다. 장애 때 200 응답에 0 이 실려 와도 저장하지 않고 멈춘다.
+    if counts["total_subscribers"] <= 0:
+        raise SystemExit(f"리스트 {list_id} 구독자 수가 0 으로 왔다 — 저장하지 않는다(Brevo 응답 이상)")
+    return counts
 
 
 def build_en_row(counts: "dict[str, Any]", *, list_id: int, snap_date: str,
@@ -268,7 +278,7 @@ def main(argv=None) -> int:
             print(f"{snap_date} 영문 리스트 {en_list_id}: 구독자 {en_row['total_subscribers']}"
                   f" · 수신거부 {en_row['total_blacklisted']} (출처 {en_counts['source']})"
                   + (f" · 격리 겹침 {en_row['quarantined_overlap']}" if "quarantined_overlap" in en_row else ""))
-        except Exception as exc:  # 영문 실패가 국문 스냅샷을 막지 않는다
+        except (Exception, SystemExit) as exc:  # 영문 실패가 국문 스냅샷을 막지 않는다
             print(f"::warning::영문 리스트 {en_list_id} 읽기 실패 — 영문 행 건너뜀: {type(exc).__name__}")
             en_row = None
     if args.dry_run:

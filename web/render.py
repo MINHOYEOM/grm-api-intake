@@ -4584,7 +4584,7 @@ def _clause_term_reject(text: str, start: int, end: int) -> bool:
             or clause_text_page.common_phrase_reject(text, start, end))
 
 
-_CLAUSE_LABEL_RE = re.compile(r"^(\((?:[a-z]{1,5}|[0-9]{1,3})\)|[가-하]\.|[0-9]{1,3}\))\s+")
+_CLAUSE_LABEL_RE = re.compile(r"^(\((?:[a-z]{1,5}|[0-9]{1,3})\)|[가-하허호후]\.|[0-9]{1,3}\))\s+")
 _ROMAN = frozenset({"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"})
 #: 조항 원문 전체에서 이 비율 넘게 나오는 용어는 툴팁 밑줄을 달지 않는다(일상어: 기록·절차·제조·생산 …).
 CLAUSE_TERM_COMMON_SHARE = 0.12

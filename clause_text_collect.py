@@ -1289,7 +1289,8 @@ def kor_pdf_lines(path: Path | bytes) -> list[Line]:
 
 
 _KO_NUM = re.compile(r"^(\d{1,2}(?:\.\d{1,2}){0,3})(\.?)\s+(.+)$")
-_KO_ITEM = re.compile(r"^(?:[가-하]\.|\(\d+\)|\d+\)|[①-⑳]|[-•·○◦▪])\s?")
+# 목 번호는 가…하, 거…허, 고…호, 구…후 로 이어진다. 허·호·후는 글자 순서가 하 뒤라 범위에 안 들어간다.
+_KO_ITEM = re.compile(r"^(?:[가-하허호후]\.|\(\d+\)|\d+\)|[①-⑳]|[-•·○◦▪])\s?")
 _HANGUL = re.compile(r"[가-힣]")
 
 
@@ -1343,7 +1344,8 @@ def split_kor_byl(lines: list[Line]) -> dict[str, Any]:
                 clauses.append(cur)
                 continue
         target = cur["paras"] if cur is not None else front
-        wrapped = t.startswith("다.") and _ko_wrapped(prev_line, right)
+        wrapped = (t.startswith(("다.", "허.", "호.", "후.")) and _ko_wrapped(prev_line, right)) \
+            or (t.startswith("호.") and prev_line is not None and prev_line.text[-1:].isdigit())   # '제2⏎호.'
         if not target or (_KO_ITEM.match(t) and not wrapped) or _KO_NUM.match(t):
             target.append(t)
         else:

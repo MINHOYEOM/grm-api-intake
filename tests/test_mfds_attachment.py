@@ -150,10 +150,12 @@ class BoardTest(unittest.TestCase):
     def test_unreadable_attachment_is_counted_even_with_notice_line(self):
         site = Site({"view.do": page([("a.pdf", 1)], "안내서를 발간하였음을 알려드립니다."), "file_seq=1": pdf()})
         it = item("data0011-1")
-        with patch.dict("os.environ", {"ENABLE_FDA_483_OCR": "false"}):
+        # 서버의 인식 엔진은 영어 전용 — 한글 스캔본이 엉뚱한 글자로 '전문 확보'가 되면 안 된다.
+        with patch("collect_fda_483._ocr_483_pdf_text", return_value=("AlS2t OF4", "pdf-ok-ocr")) as ocr:
             health = ma.enrich_items([it], get=site)
+        ocr.assert_not_called()
         self.assertEqual(health["failed"], 1)
-        self.assertTrue(ma.body_gap("MFDS", "data0011-1", it.raw_payload).startswith("scan-no-text"))
+        self.assertEqual(ma.body_gap("MFDS", "data0011-1", it.raw_payload), "scan-no-text")
 
     def test_page_text_without_attachment_is_a_body(self):
         it = item()

@@ -251,6 +251,16 @@ def _hwp_para(body: bytes) -> str:
     return out.decode("utf-16-le", "replace")
 
 
+def _pdf_text(data: bytes) -> tuple[str, str, int]:
+    """PDF → (전문, 상태, 쪽수). 스캔본은 글자 인식을 하지 않고 `scan-no-text` 로 남긴다.
+
+    수집 서버의 인식 엔진에는 영어 언어팩만 있어, 한글 스캔본을 돌리면 엉뚱한 글자가 본문으로 저장된다.
+    """
+    from collect_mfds_gmp_inspection import _extract_pdf_text
+    text, status = _extract_pdf_text(data, max_chars=None)
+    return (text, "pdf-ok", ed.pdf_page_count(data)) if text.strip() else ("", status, ed.pdf_page_count(data))
+
+
 def extract_hwp_text(data: bytes) -> tuple[str, str]:
     """구형 한글 파일(HWP 5.x) → (전문, 상태). 표 안의 글도 나온 차례대로 담긴다."""
     try:
@@ -333,7 +343,7 @@ def read_file(name: str, data: bytes) -> list[dict[str, Any]]:
     from collect_mfds_gmp_inspection import _detect_attachment_format
     kind = _detect_attachment_format(data)
     if kind == "pdf":
-        text, status, pages = ed.extract_pdf_text(data)
+        text, status, pages = _pdf_text(data)
         return one("pdf", status, text, pages)
     if kind == "hwp-ole":
         text, status = extract_hwp_text(data)

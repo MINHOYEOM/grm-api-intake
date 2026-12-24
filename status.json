@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T07:12:01Z",
+ "generated_at": "2026-12-24T07:35:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51532383886,
+    "databaseId": 51536180402,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-24T07:28:38Z",
+    "updatedAt": "2026-12-24T07:31:30Z",
+    "headBranch": "claude/firm-empty-profile-1224",
+    "displayTitle": "fix(firm): 프로필이 비어도 기록이 있으면 업체 페이지를 그린다 + 적합판정 현재 이름",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51536180402"
+   },
+   {
+    "databaseId": 51535751033,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T07:25:50Z",
+    "updatedAt": "2026-12-24T07:32:40Z",
+    "headBranch": "claude/mfds-gmp-cert-manual-lineage-1224",
+    "displayTitle": "fix(mfds-gmp-cert): 사람이 정한 잇기 5건과 한풍제약 예외 명단 (207, 운영 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51535751033"
+   },
+   {
+    "databaseId": 51535740230,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T07:25:45Z",
+    "updatedAt": "2026-12-24T07:32:55Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2550)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51535740230"
+   },
+   {
+    "databaseId": 51532383886,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-24T07:04:36Z",
-    "updatedAt": "2026-12-24T07:07:01Z",
+    "updatedAt": "2026-12-24T07:13:17Z",
     "headBranch": "automation/news-auto-51531059648",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51532383886"
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(db): 205 업체 화면 적합판정(업체 키·옛 표기·최신 스냅샷) · 206 업체 건수 반려 거름 (운영 미적용)…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51530940954"
-   },
-   {
-    "databaseId": 51530913034,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T06:55:01Z",
-    "updatedAt": "2026-12-24T07:06:53Z",
-    "headBranch": "claude/483-scope-device-generic-1224",
-    "displayTitle": "fix(findings): 일반어 시설 유형의 의료기기·기기 임상 483 을 범위 밖으로 (migration 205)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51530913034"
-   },
-   {
-    "databaseId": 51530003736,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T06:49:05Z",
-    "updatedAt": "2026-12-24T06:55:50Z",
-    "headBranch": "claude/mfds-gmp-cert-manual-lineage-1224",
-    "displayTitle": "fix(mfds-gmp-cert): 사람이 정한 잇기 5건과 한풍제약 예외 명단 (208, 운영 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51530003736"
-   },
-   {
-    "databaseId": 51528033056,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T06:36:09Z",
-    "updatedAt": "2026-12-24T06:42:22Z",
-    "headBranch": "claude/mfds-gmp-cert-manual-lineage-1224",
-    "displayTitle": "fix(mfds-gmp-cert): 사람이 정한 잇기 5건과 한풍제약 예외 명단 (208, 운영 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51528033056"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51536867606,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T07:32:56Z",
+    "updatedAt": "2026-12-24T07:33:23Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51536867606"
+   },
+   {
     "databaseId": 51532338044,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51514796528"
-   },
-   {
-    "databaseId": 51512747571,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T04:52:31Z",
-    "updatedAt": "2026-12-24T04:52:50Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51512747571"
    }
   ],
   "grm-findings-translate-apply.yml": [

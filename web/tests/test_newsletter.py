@@ -409,7 +409,7 @@ class NewsletterLibraryBlockTest(unittest.TestCase):
         html = newsletter.render_library_block(_lib_view(), site_base_url=BASE)
         teaser = newsletter.build_teaser(_minimal(tldr=["a"]), site_base_url=BASE,
                                          issue_no=1, library_html=html)
-        self.assertIn("자료실 업데이트", teaser["html"])
+        self.assertIn("규정·조항 업데이트", teaser["html"])
         self.assertEqual(newsletter.gate_provenance(teaser, BASE), [])
 
     def test_library_block_precedes_service_news(self):

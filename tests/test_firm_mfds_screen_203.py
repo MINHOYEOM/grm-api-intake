@@ -135,7 +135,12 @@ class FirmMfdsScreenTest(unittest.TestCase):
         self.assertIn("식약처 GMP 적합판정", cert)
         self.assertIn("2027-04-24", cert)
         self.assertIn("까지 유효", cert)
-        self.assertIn("완제의약품 · 내용고형제(정제, 캡슐제) · 경기도 안성시 공단2로 104", cert)
+        # [2026-12-24 제형 묶음] 종류·주소 한 줄 + 제형 줄, 원천 값은 '제형 원문'(처음엔 닫힘)에 그대로.
+        self.assertIn("완제의약품 · 경기도 안성시 공단2로 104", cert)
+        sub = self.subtree(res, res["tree"].index(top[1]))
+        self.assertTrue(any(n.get("cls") == "fh-dg-f" for n in sub), "제형 줄이 없다")
+        self.assertIn("내용고형제(정제, 캡슐제)", cert)
+        self.assertTrue(any(n.get("cls") == "fh-dg-raw" and n["hid"] for n in sub), "제형 원문이 처음부터 펼쳐져 있다")
         self.assertEqual(top[2]["own"], "2026")
 
     def test_recall_grouping_and_links(self):
@@ -147,7 +152,7 @@ class FirmMfdsScreenTest(unittest.TestCase):
         self.assertIn("유통제품 품질부적합 우려", text)
         hrefs = [n["href"] for n in sub if n.get("tag") == "A"]
         self.assertEqual(hrefs, [ITEM + "201905304", RECALLS])   # 품목 번호 없는 이모나캡슐은 이름만
-        self.assertNotIn("원문", res["text"])
+        self.assertNotIn("원문", res["text"].replace("제형 원문", ""))   # 회수 줄에 '원문' 링크 없음(적합판정 '제형 원문' 버튼은 제외)
         # 묶음 펼침 칸(품목 목록·회수 목록 링크)은 처음엔 닫혀 있다.
         self.assertTrue(any(n.get("cls") == "fh-kr-x" and n["hid"] for n in sub))
         j = self.item_index(res, "셀비다정")

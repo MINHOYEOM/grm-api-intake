@@ -37,6 +37,7 @@ from typing import Any
 import requests
 
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
+from law_links import public_law_links
 
 SCHEMA_VERSION = "grm-news/v1"
 RPC_NAME = "regulatory_news"
@@ -75,6 +76,7 @@ def build_snapshot(rows: "list[dict[str, Any]]", *, today: str, days: int) -> "t
     items: list[dict[str, str]] = []
     for r in rows:
         item = {k: " ".join(str(r.get(k) or "").split()) for k in PUBLIC_FIELDS}
+        item["official_url"] = public_law_links(item["official_url"])
         if not item["title"]:
             reject["제목 없음"] += 1
             continue

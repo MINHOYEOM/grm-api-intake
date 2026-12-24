@@ -20,6 +20,10 @@ on:
         description: 'collected_at 하한(YYYY-MM-DD, 비우면 전부)'
         type: string
         default: ''
+      sync_backup:
+        description: 'findings 를 raw 이름에 맞춘다 — 옛 값 보관본 JSON 본문(비우면 일반 재추출). doc_ids 필수, apply=false 면 미리보기'
+        type: string
+        default: ''
       doc_ids:
         description: 'document_id 목록(쉼표 구분, 비우면 대상 전부)'
         type: string
@@ -64,6 +68,7 @@ jobs:
           IN_AUDIT: ${{ inputs.audit_filled }}
           IN_SINCE: ${{ inputs.since }}
           IN_DOCS: ${{ inputs.doc_ids }}
+          IN_SYNC: ${{ inputs.sync_backup }}
           IN_LIMIT: ${{ inputs.limit }}
         run: |
           set -uo pipefail
@@ -75,6 +80,16 @@ jobs:
           fi
           if [ -n "${IN_DOCS:-}" ] && ! printf '%s' "$IN_DOCS" | grep -qE '^[A-Za-z0-9_, -]+$'; then
             echo "::error::doc_ids 는 영숫자·쉼표·하이픈만"; exit 2
+          fi
+          if [ -n "${IN_SYNC:-}" ]; then
+            if [ -z "${IN_DOCS:-}" ]; then echo "::error::sync_backup 은 doc_ids 와 함께"; exit 2; fi
+            printf '%s' "$IN_SYNC" > sync_backup.json
+            sargs=(--sync-findings-from-raw sync_backup.json --doc-ids "$IN_DOCS" --report report.json)
+            if [ "${IN_APPLY:-false}" = "true" ]; then sargs+=(--apply); fi
+            python backfill_483_inspectors_from_body.py "${sargs[@]}"
+            rc=$?
+            { echo "### FDA 483 findings 이름 동기화 (apply: \`${IN_APPLY:-false}\`, exit: \`${rc}\`)"; head -c 60000 report.json 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+            exit $rc
           fi
           args=(--limit "${IN_LIMIT:-2000}" --report report.json --markdown table.md)
           if [ -n "${IN_SINCE:-}" ]; then args+=(--since "$IN_SINCE"); fi

@@ -20395,6 +20395,10 @@ class WebEnTreeTest(unittest.TestCase):
                     html = self.pages[path.relative_to(out).as_posix()]
                     parsed = ClauseHTML(html)
                     self.assertEqual(parsed.find_boxes, 1)
+                    # <title> 은 번호 뒤에 화면에 보이는 공식 제목(없으면 소제목)을 싣는다.
+                    subject = render.clause_title_subject(clause, lang)
+                    title = html_mod.unescape(re.search(r"<title>(.*?)</title>", html).group(1))
+                    self.assertTrue(title.startswith(" ".join(filter(None, (clause["code"], subject))) + " "), title)
                     parent = path.parent.relative_to(out).as_posix()
                     scripts = [posixpath.normpath(posixpath.join("/" + parent, src))
                                for src in parsed.scripts]

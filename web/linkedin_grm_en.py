@@ -220,9 +220,7 @@ def validate_en(card: dict, slots: dict, findings: dict, letter: str) -> list[st
         probs.append("en.s06.not_stated: 2 or 3, each with a basis")
     if not la._norm(s6.get("question")).endswith("?"):
         probs.append("en.s06.question must be a question")
-    for t in lg._firm_tokens(card.get("headline_target")):
-        if t.lower() in blob.lower():
-            probs.append(f"en: firm name leaked: {t}")
+    probs += lg.firm_name_problems(card, slots, blob.lower(), prefix="en: ")
     probs += hook_problems_en(en, card)
 
     def w(label: str, text: str, limit: float) -> None:
@@ -251,7 +249,8 @@ def validate_en(card: dict, slots: dict, findings: dict, letter: str) -> list[st
 def _pick_fact_en(text: str) -> str:
     """DB 의 영어 원문 지적에서 숫자·기간이 든 문장을 먼저, 없으면 첫 문장. 길면 낱말 경계에서 자른다."""
     sents = [x for x in re.split(r"(?<=[a-z0-9)\]][.!?])\s+(?=[A-Z])", la._norm(text)) if x]
-    sents = [re.sub(r"\s*\((?:21 CFR|section)[^)]*\)", "", x) for x in sents]
+    # 조항 괄호는 안쪽 괄호 한 겹까지 통째로 뺀다 — ‘(21 CFR 211.84(d)(1))’ 를 첫 ‘)’ 에서 끊으면 ‘(1))’ 가 남았다(2026-12-24)
+    sents = [re.sub(r"\s*\((?:21 CFR|section)(?:[^()]|\([^()]*\))*\)", "", x) for x in sents]
     pick = next((x for x in sents if re.search(r"\b\d+\s*(?:%|batches|lots|times|months|years|of)\b", x)), sents[0] if sents else "")
     if len(pick) <= 170:
         return pick
@@ -320,7 +319,10 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     db["site"] = site
     topic = la._norm(en["s05"]["topic_label"])
     issued = issue_date_en(card)
-    src_note = f"Source: FDA warning letter{f' ({issued})' if issued else ''} · firm not named"
+    named = lg.named_firm(card, slots)
+    # 이름 밝힌 편은 'Source:' 를 빼야 바닥글이 한 줄에 든다(1080px, 2026-12-25 렌더 확인)
+    src_note = (f"FDA warning letter{f' ({issued})' if issued else ''} · {named}" if named
+                else f"Source: FDA warning letter{f' ({issued})' if issued else ''} · firm not named")
     ai = lc.STR["en"]["ai_note"]
     by = {g.get("id"): g.get("term_en") for g in (glossary if glossary is not None else lg._load_glossary())}
     terms = [(by[i], i) for i in ctx["term_ids"] if by.get(i)]
@@ -339,7 +341,7 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
                 ft_right="GRM similar-case search · match labels by code rules", ai=ai)] if site else []),
         dict(kind="g_sim", corner="Database view" if site else "Similar cases",
              heading="Repeat and prior findings in our database", db=dict(db, cases=[]), lines=db_lines_en(db, topic),
-             comment=s5["comment"], terms=terms, keywords=ctx["keywords"], cfr_rows=db["cfr_rows"],
+             comment=s5["comment"], terms=terms, keywords=list(en["s05"].get("keywords") or ctx["keywords"]), cfr_rows=db["cfr_rows"],
              map_header=en["s05"].get("map_header") or "Sections this letter cites",
              ft_right=f"GRM findings DB as of {db['measured_on']} · counted directly", ai=ai),
         dict(kind="g_end", corner="Not in the letter", heading=s6["heading"], not_stated=s6["not_stated"],

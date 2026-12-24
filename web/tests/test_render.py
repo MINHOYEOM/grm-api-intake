@@ -13431,6 +13431,44 @@ def freeze() -> None:
     print(f"골든 동결 완료 → {GOLDEN_DIR}")
 
 
+class WebSiteQa1224Test(unittest.TestCase):
+    """[화면 점검 2026-12-24] 라이브에서 눌러 보고 찾은 결함의 회귀."""
+
+    def test_double_escaped_names_are_restored_on_load(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "b.json").write_text(json.dumps({"cards": [{
+                "headline_target": "Dreyer&#039;s", "facts": [{"value": "A &amp; B"}],
+                "sources": {"official_url": "https://x.test/?a=1&amp;b=2"}}]}), encoding="utf-8")
+            card = render.load_briefs(root)[0]["cards"][0]
+            self.assertEqual((card["headline_target"], card["facts"][0]["value"]), ("Dreyer's", "A & B"))
+            self.assertEqual(card["sources"]["official_url"], "https://x.test/?a=1&amp;b=2")
+            docs = root / "docs"
+            docs.write_text(json.dumps({"schema_version": "grm-findings-docs/v1",
+                                        "documents": [{"firm_name": "Dr. Reddy&#039;s"}],
+                                        "firm_records": [{"firm_name": "P &amp; L"}]}), encoding="utf-8")
+            got = render.load_findings_docs(docs)
+            self.assertEqual(got["documents"][0]["firm_name"], "Dr. Reddy's")
+            self.assertEqual(got["firm_records"][0]["firm_name"], "P & L")
+        self.assertEqual(render._unescape_entities("?a=1&section=2"), "?a=1&section=2")
+
+    def test_phone_layout_and_menu_rules(self):
+        web = pathlib.Path(render.__file__).resolve().parent
+        read = lambda p: (web / p).read_text(encoding="utf-8")
+        trends = read("partials/trends_style.html")
+        self.assertNotRegex(trends, r"\.tr-firms\{[^}]*grid-template-columns:1fr")
+        self.assertIn(".mt-tb thead{display:none}", read("templates/partials/monthly_topics_style.html"))
+        self.assertIn("e.key==='Escape'&&_nm.classList.contains('open')", read("templates/base.html"))
+        for name, c in (("findings_clause", "fx"), ("findings_clause_eu", "fx"), ("findings_clause_index", "fx"),
+                        ("findings_facet", "fx"), ("findings_doc", "fd"), ("findings_doc_list", "dl"),
+                        ("findings_firm_page", "ff")):
+            self.assertIn(f".{c}-crumb + .kick{{margin-top:18px}}", read(f"templates/{name}.html"), name)
+        base = read("templates/base.html")
+        self.assertIn(":where(main) > .wrap.page-head:where(:first-child){padding-top:24px}", base)
+        self.assertNotIn("#grm-me{padding:40px 0", base)
+        self.assertIn('"문서 · ": " documents · "', read("data/i18n/en.json"))
+
+
 # ── [최근 규제 소식 2026-11-10] /news/ 정적 면 ───────────────────────────────────
 class WebRecentNewsPageTest(unittest.TestCase):
     """정본(news.json)이 주 단위 목록으로 선다: 날짜 내림차순·원문 링크 noopener·영어 화면 무한글·

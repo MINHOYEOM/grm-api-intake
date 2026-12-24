@@ -2,6 +2,7 @@
     클래스 공간 .mt-* · 색·글꼴은 전역 토큰만. §4 한글 안전: letter-spacing/text-transform 금지. -#}
 <style>
   .mt-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .mt-crumb + .kick{margin-top:18px}
   .mt-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .mt-crumb a:hover{color:var(--coral)}
   .mt-crumb i{font-style:normal;color:var(--line-2)}
@@ -36,4 +37,13 @@
   .mt-pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-family:var(--sans);font-size:14px;color:var(--muted)}
   .mt-pn a{color:var(--coral-2);text-decoration:none}
   @media(max-width:760px){.mt-stats{grid-template-columns:1fr 1fr}.mt-f{width:auto}}
+  @media(max-width:640px){
+    .mt-tb,.mt-tb tbody{display:block}
+    .mt-tb thead{display:none}
+    .mt-tb tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+    .mt-tb td{padding:0;border-bottom:0;width:auto}
+    .mt-tb .mt-f,.mt-tb .mt-t{order:1;flex:0 0 100%;min-width:0;overflow-wrap:anywhere}
+    .mt-tb .mt-n::before{content:"Findings "}
+    .mt-tb .mt-n{color:var(--muted)}
+  }
 </style>

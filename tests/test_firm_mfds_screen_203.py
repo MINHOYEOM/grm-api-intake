@@ -190,6 +190,15 @@ class FirmMfdsScreenTest(unittest.TestCase):
         top_rows = [n for n in self.top(res) if n.get("cls") == "fp-doc-row"]
         self.assertEqual(len(top_rows), 1)                   # 국내 사건에 없는 문서(DOC_OTHER)만 종전 행
 
+    def test_gmp_many_findings_first_only_with_count(self):
+        many = dict(MFDS, events=[ev("mfds_gmp_inspection", "2026-12-01", "rawsig-g6", inspected_on="2026-09-17",
+                                     text_ko="\n".join(f"품질 기타 [별표 1] 제{i}호: 자료를 제출할 것." for i in range(1, 7)))],
+                    certs=[])
+        res = self.run_case(mfds=many, docs=())
+        i = self.item_index(res, "식약처 GMP 실사")
+        texts = [n["own"] for n in self.subtree(res, i) if (n.get("cls") or "").startswith("fh-kr-r")]
+        self.assertEqual(texts, ["품질 기타 [별표 1] 제1호: 자료를 제출할 것.", "지적 6건"])
+
     def test_summary_line(self):
         res = self.run_case()
         self.assertEqual(res["sub"], "회수 3건 · 행정처분 2건 · 식약처 GMP 실사 1건 · 적합판정 1곳 · 2023-01-05 ~ 2026-11-25")

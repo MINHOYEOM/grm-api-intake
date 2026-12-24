@@ -1019,8 +1019,15 @@
       t.appendChild(el("span", "fp-tl-kind insp", _t("실사")));
       t.appendChild(document.createTextNode(_t("식약처 GMP 실사")));
       b.appendChild(t);
-      var gt = mfdsText(g);
+      // 지적이 여럿인 실사는 첫 지적 한 가지만 두 줄로 보이고 건수를 붙인다 — 이어 붙이면 문장이 끊긴 채 넘친다.
+      // 나머지 지적은 펼친 칸의 문서 상자(지적 펼치기)에 그대로 있다.
+      var gall = mfdsText(g);
+      var gt = firstLine(gall);
+      var gdoc = ctx.docById[g.ref || ""];
+      var gn = Number((gdoc && gdoc.public_obs_cnt) || 0)
+        || String(gall).split(/\n+/).filter(function (x) { return x.trim(); }).length;
       if (gt) b.appendChild(el("p", "fh-kr-r c2", gt));
+      if (gt && gn > 1) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
     }
     if (it.kr !== "recall") {
       var doc = ctx.docById[(it.e && it.e.ref) || ""];

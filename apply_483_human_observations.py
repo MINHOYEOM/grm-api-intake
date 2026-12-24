@@ -9,6 +9,8 @@
   · **공개된 관찰을 덮지 않는다**: findings 행이 있거나 원천에 관찰이 있으면 관찰은 건드리지 않는다.
   · **손글씨·읽기 어려운 문서**: 옮긴 사람과 다른 사람이 대조했다고 적혀 있어야 한다(`verified_by`).
     안 읽힌 글자는 `[illegible]` 로 적는다. 이 표시가 남은 문서도 대조한 사람이 있어야 한다.
+  · **옮긴 방법을 그대로 적는다**: AI 가 옮긴 글은 `read_method: ai-pdf-image`, 사람이면 `human-pdf-image`.
+    입력에 없으면 거부한다. AI 끼리의 대조는 `cross_checked_by` 이고 `verified_by`(사람 대조)로 치지 않는다.
   · **범위 판정은 수집기와 같다**: 지금 규칙으로 버려질 문서는 넣지 않는다.
   · **추출 확인**: 넣은 관찰이 추출기에서 같은 수·같은 문장으로 나오지 않으면 거부한다.
   · **옛 판 보관**: `raw_versioning.replace_raw`(148) 한 길로만 쓴다. 기본은 미리보기다.
@@ -19,7 +21,8 @@ findings 행 자체는 쓰지 않는다 — 원천을 넣은 뒤 추출기를 �
   {"schema": "...", "documents": [{
      "document_id": "fda483-1", "source": "https://www.fda.gov/media/1/download", "pdf_sha256": "…64자",
      "handwritten": false, "needs_verification": false,
-     "read_by": "옮긴 사람", "read_at": "YYYY-MM-DD", "verified_by": "대조한 사람", "verified_at": "YYYY-MM-DD",
+     "read_method": "ai-pdf-image | human-pdf-image", "read_by": "옮긴 이", "read_at": "YYYY-MM-DD",
+     "cross_checked_by": "(선택) AI 대조", "cross_checked_at": "YYYY-MM-DD", "verified_by": "대조한 사람", "verified_at": "YYYY-MM-DD",
      "inspection_date": {"date": "YYYY-MM-DD", "period": "원본 표기", "pdf_pages": "1"},
      "observations": [{"number": "1", "pages": "1", "context": "(선택) 이 관찰에 걸리는 앞 문장",
                        "deficiency": "지적 문장", "detail": "나머지 원문"}]}]}
@@ -37,13 +40,14 @@ from pathlib import Path
 from typing import Any, Callable
 
 SCHEMA = "grm-483-human-observations/v1"
-METHOD = "human-pdf-image"
+METHODS = ("human-pdf-image", "ai-pdf-image")   # 사람이 읽음 / AI 가 읽음 — 저장 기록에 그대로 남는다
 CHANGED_BY = "apply_483_human_observations"
 OBS_KEY = "fda_483_observations"
 NOTE_KEY = "fda483_observations_check"
 DATE_KEY = "inspection_date_verified"
 STATUS_KEY = "fda483_text_status"
 EXCERPT_KEY = "fda483_excerpt"
+BODY_CHECK_KEY = "fda483_body_check"
 OUT_OF_SCOPE = "out-of-scope"
 ILLEGIBLE = "[illegible]"
 MAX_FETCH = 30
@@ -123,6 +127,8 @@ def check_entry(entry: dict[str, Any]) -> str:
         return "no-pdf-hash"
     if not _text(entry.get("read_by")) or not _valid_date(_text(entry.get("read_at"))):
         return "no-reader"
+    if _text(entry.get("read_method")) not in METHODS:
+        return "no-read-method"               # AI 가 옮긴 글을 사람 것으로 적지 않게, 기본값을 두지 않는다
     spec = entry.get("inspection_date")
     if not isinstance(spec, dict) or not _valid_date(_text(spec.get("date"))):
         return "no-inspection-date"
@@ -213,12 +219,15 @@ def plan_doc(row: dict[str, Any], entry: dict[str, Any], *, published: int
             return None, 0, "out-of-scope-by-rule"
         new[OBS_KEY] = observations
         new[NOTE_KEY] = {
-            "method": METHOD, "pdf_sha256": _text(entry.get("pdf_sha256")), "source": _text(entry.get("source")),
+            "method": _text(entry.get("read_method")), "pdf_sha256": _text(entry.get("pdf_sha256")), "source": _text(entry.get("source")),
             "read_by": _text(entry.get("read_by")), "read_at": _text(entry.get("read_at")),
             "verified_by": _text(entry.get("verified_by")), "verified_at": _text(entry.get("verified_at")),
+            "cross_checked_by": _text(entry.get("cross_checked_by")),
+            "cross_checked_at": _text(entry.get("cross_checked_at")),
             "handwritten": entry["handwritten"],
             "pages": {_text(o.get("number")): _text(o.get("pages")) for o in entry["observations"]}}
         new.pop(STATUS_KEY, None)
+        new.pop(BODY_CHECK_KEY, None)        # 관찰을 넣었으니 '관찰 없음' 기록은 사실이 아니다(전문 채우기와 같은 규칙)
         if not _text(raw.get(EXCERPT_KEY)):
             new[EXCERPT_KEY] = excerpt
         problem = extraction_problem(row, new, observations)
@@ -320,7 +329,7 @@ def run(entries: list[dict[str, Any]], rows: list[dict[str, Any]], *, published:
         import raw_versioning as rv
         try:
             res = replacer(row, new, change_kind="repair", changed_by=rv.run_label(CHANGED_BY),
-                           diff_summary={"source": METHOD, "observations": n_obs, "inspection_date": True})
+                           diff_summary={"source": _text(entry.get("read_method")), "observations": n_obs, "inspection_date": True})
         except rv.ApplyVersionError as exc:
             line["reason"] = exc.status
             rep.conflict += exc.status == "conflict"

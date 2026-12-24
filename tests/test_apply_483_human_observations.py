@@ -26,7 +26,7 @@ D2 = "Cleaning of the sampling room was not conducted as the written procedure r
 
 def entry(**over):
     e = {"pdf_sha256": SHA, "handwritten": False, "needs_verification": False,
-         "read_by": "A", "read_at": "2026-12-23", "verified_by": "", "verified_at": "",
+         "read_method": "human-pdf-image", "read_by": "A", "read_at": "2026-12-23", "verified_by": "", "verified_at": "",
          "inspection_date": {"date": "2016-07-15", "period": "7/12-15/16", "pdf_pages": "1"},
          "observations": [{"number": "1", "pages": "1", "deficiency": D1, "detail": "Specifically, (b)(4) was used."},
                           {"number": "2", "pages": "1", "deficiency": D2, "detail": ""}]}
@@ -79,6 +79,28 @@ class PreviewAndApplyTest(unittest.TestCase):
         self.assertEqual([o["deficiency"] for o in new[t.OBS_KEY]], [D1.replace("(b)(4)", "[redacted]"), D2])
         self.assertEqual(new[t.NOTE_KEY]["pdf_sha256"], SHA)
         self.assertEqual(gf.inspection_date_from_raw({"raw_json": new}), "2016-07-15", "원본 날짜가 목록 날짜를 이긴다")
+
+    def test_ai_reading_is_recorded_as_ai_and_never_as_human(self):
+        e = entry(read_method="ai-pdf-image", cross_checked_by="B", cross_checked_at="2026-12-23")
+        rep, calls = go(e, apply=True)
+        self.assertEqual(rep.applied, 1)
+        (_rw, new, kw), = calls
+        note = new[t.NOTE_KEY]
+        self.assertEqual((note["method"], note["cross_checked_by"], note["verified_by"]), ("ai-pdf-image", "B", ""))
+        self.assertEqual(kw["diff_summary"]["source"], "ai-pdf-image")
+        self.assertNotIn("human", json.dumps([note, new[t.DATE_KEY], kw["diff_summary"]]))
+
+    def test_no_observations_note_is_removed_when_observations_are_added(self):
+        _rep, calls = go(r=row(fda483_body_check={"result": "no-observations", "method": "auto"}), apply=True)
+        self.assertNotIn("fda483_body_check", calls[0][1])
+
+    def test_read_method_has_no_default(self):
+        for bad in ("", None, "human"):
+            self.assertEqual(t.check_entry(entry(read_method=bad)), "no-read-method")
+
+    def test_ai_cross_check_does_not_replace_human_verification(self):
+        e = entry(handwritten=True, read_method="ai-pdf-image", cross_checked_by="B", cross_checked_at="2026-12-23")
+        self.assertEqual(t.check_entry(e), "not-verified")
 
     def test_apply_uses_replace_raw_with_the_read_fingerprint(self):
         seen = {}

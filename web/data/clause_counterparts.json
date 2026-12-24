@@ -399,7 +399,8 @@
     "agency": "FDA",
     "target": "fda_guidance/aseptic-processing/iv",
     "evidence_eu": "0.5 and 5 µm",
-    "evidence": "TABLE 1- Air Classifications"
+    "evidence": "TABLE 1- Air Classifications",
+    "part": "Table 1 Air Classifications"
    },
    {
     "agency": "MFDS",
@@ -2505,7 +2506,8 @@
     "agency": "FDA",
     "target": "fda_guidance/aseptic-processing/iv",
     "evidence_eu": "Air sample",
-    "evidence": "Microbiological Active Air Action Levels"
+    "evidence": "Microbiological Active Air Action Levels",
+    "part": "Table 1 Air Classifications"
    },
    {
     "agency": "FDA",

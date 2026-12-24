@@ -70,6 +70,18 @@ class PicksFileTest(unittest.TestCase):
         self.assertGreater(n, 0)
 
 
+class PicksNotResponseTest(unittest.TestCase):
+    """근거 구절은 기관이 지적한 문장이다 — 회신을 평가하는 문장(인정·회신 내용)은 근거가 아니다."""
+    RESP = __import__("re").compile(
+        r"(?i)\b(we acknowledge|in your response|your response (states|indicates|includes))\b|인정한다|회신에서")
+
+    def test_no_response_evaluation_quotes(self):
+        raw = json.loads(ct.PICKS_FILE.read_text(encoding="utf-8"))
+        bad = [(cid, p["finding_id"]) for cid, v in raw["clauses"].items() for p in v.get("picks") or []
+               if self.RESP.search(p["quote"]) or self.RESP.search(p.get("quote_ko") or "")]
+        self.assertEqual(bad, [])
+
+
 class PicksViewTest(unittest.TestCase):
     """topic_cases_by_href 가 고른 표를 먼저 본다(작은 가짜 입력 — 순수 함수)."""
 
@@ -101,6 +113,16 @@ class PicksViewTest(unittest.TestCase):
         self.assertIsNone(rows[1]["excerpt"])                       # 짧은 본문은 그대로
         self.assertNotIn("clauses/eu-gmp/annex1/9-31/", out)         # 검토했고 0건 → 비운다
         self.assertNotIn("clauses/eu-gmp/annex1/9-29/", out)         # 긴 본문에 구절이 없으면 싣지 않는다
+
+    def test_ellipsis_only_where_cut_and_no_full_mark(self):
+        text = "First sentence here. Growth was recovered in grade A and no investigation was performed. Tail sentence."
+        ex = ct._tidy_picked_excerpt(text, ct.quote_excerpt(text, "Growth was recovered in grade A and no investigation was performed."))
+        self.assertEqual((ex["pre"], ex["post"]), ("", ""))   # 문장 경계에서 시작·멈춤 — 자른 곳이 아니다
+        self.assertFalse(ex["mark"])                          # 구절 = 보이는 글 전체 → 칠하지 않는다
+        ex = ct._tidy_picked_excerpt(text, ct.quote_excerpt(text, "no investigation was performed"))
+        self.assertTrue(ex["mark"])
+        self.assertEqual(ex["pre"] + ex["before"] + ex["hit"] + ex["after"] + ex["post"],
+                         "Growth was recovered in grade A and no investigation was performed.")
 
     def test_unpicked_clause_keeps_old_rule(self):
         a = ct.topic_cases_by_href(self._docs(), self._view(), lambda f: f["text"], picks={})

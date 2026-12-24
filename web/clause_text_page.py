@@ -972,6 +972,24 @@ def quote_excerpt(text: str, quote: str, max_len: int = TOPIC_EXCERPT_MAX) -> "d
     return _excerpt_window(text, i, i + len(q), max_len)
 
 
+_SENT_TAIL = re.compile(r"[.!?。]['\"”’)]*\s*$")
+
+
+def _tidy_picked_excerpt(text: str, ex: dict[str, str]) -> dict[str, Any]:
+    """[2026-12-25] 고른 사례 발췌의 겉모양 — '…' 는 문장 가운데를 실제로 자른 곳에만, 구절이 보이는 글 전체이면
+    칠하지 않는다(`mark` 거짓). 보이는 글자는 바꾸지 않는다(원문 연속 구간 그대로)."""
+    shown = ex["before"] + ex["hit"] + ex["after"]
+    at = text.find(shown)
+    head = text[:at].rstrip() if at >= 0 else ""
+    out = dict(ex)
+    if out["pre"] and (not head or _SENT_TAIL.search(head) or text[at - 1:at] == "\n"):
+        out["pre"] = ""                   # 앞 문장이 끝난 자리에서 시작 — 자른 곳이 아니다
+    if out["post"] and _SENT_TAIL.search(shown):
+        out["post"] = ""                  # 문장 끝에서 멈춤 — 자른 곳이 아니다
+    out["mark"] = bool(ex["before"].strip() or ex["after"].strip())
+    return out
+
+
 def _picked_cases(picks: list[dict[str, Any]], findings: dict[str, tuple[dict, dict]], body, doc_ok,
                   n: int) -> list[dict[str, Any]]:
     out = []
@@ -992,6 +1010,8 @@ def _picked_cases(picks: list[dict[str, Any]], findings: dict[str, tuple[dict, d
             continue                      # 긴 보고서에서 맞는 문장을 못 찾으면 싣지 않는다(엉뚱한 곳 발췌 금지)
         if ex is not None and not ex["pre"] and not ex["post"]:
             ex = None                     # 본문 전체가 한 문장이면 그대로 보인다
+        if ex is not None:
+            ex = _tidy_picked_excerpt(text, ex)
         out.append({"agency": d.get("agency") or "", "firm_name": d.get("firm_name") or "",
                     "published_date": d.get("published_date") or "", "doc_slug": d.get("slug") or "",
                     "document_id": d.get("document_id") or "", "finding_id": f.get("finding_id") or "",
@@ -1021,6 +1041,8 @@ def counterparts_by_href(view: dict[str, Any], data: "dict[str, Any] | None") ->
             td, tc = t
             rows.append({"agency": r.get("agency") or "", "code": td["code"], "number": tc["number"],
                          "title": tc.get("title") or "", "item": r.get("item") or "", "href": tc["href"],
+                         # 근거가 절 안의 표에 있으면 표 이름(원문 표제) — 절 제목 대신 위치로 보인다
+                         "part": r.get("part") or "",
                          # 식약처 별표의 목(가·나·다…) — 국문 트리에만 선다(식약처 고시는 영문 트리에 없다)
                          "item_label": f"{r['item']}목" if r.get("item") else ""})
         for r in doc_links.get(f"{dv['source_key']}/{dv['key']}") or []:

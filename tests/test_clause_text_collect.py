@@ -58,7 +58,7 @@ class EcfrParse(unittest.TestCase):
         rows = json.loads(path.read_text(encoding="utf-8"))["clauses"]
         self.assertEqual([c["id"] for c in rows if "Link to an amendment" in c["text"]], [])
 
-    def test_html_table_rows_are_paragraphs_without_blank_ones(self):
+    def test_html_table_keeps_the_empty_cell(self):
         xml = """<DIV5 N="600" TYPE="PART"><HEAD>PART 600</HEAD>
 <DIV8 N="600.15" TYPE="SECTION"><HEAD>&#xA7; 600.15 Temperatures during shipment.</HEAD>
 <P>(a) Products.</P>
@@ -74,7 +74,7 @@ class EcfrParse(unittest.TestCase):
 </TR></TBODY></TABLE></DIV></DIV></DIV8></DIV5>"""
         s = m.parse_ecfr_part(xml, "600")[0]
         paras = s["text"].split("\n\n")
-        self.assertEqual(paras, ["(a) Products.", "Product\nTemperature", "Plasma\n-18 C"])
+        self.assertEqual(paras, ["(a) Products.", "Product | Temperature\nPlasma |  | -18 C"])
 
 
 class SplitClauses(unittest.TestCase):
@@ -268,6 +268,65 @@ class HwpxTables(unittest.TestCase):
         self.assertEqual(cs, self._clauses())
 
 
+class EcfrTableTest(unittest.TestCase):
+    XML = """<DIV5><DIV6><HEAD>Subpart A</HEAD><DIV8 N="1.2"><HEAD>§ 1.2 Equipment.</HEAD>
+<P>Link to an amendment published at 90 FR 1, Jan. 1, 2026.</P><P>(a) Text.</P>
+<DIV><TABLE><CAPTION><P class="title">Times</P></CAPTION><THEAD><TR><TH>Item</TH><TH>Check</TH><TH>Every</TH></TR></THEAD>
+<TBODY><TR><TD colspan="3">Group</TD></TR><TR><TD>Scale</TD><TD/><TD>Day<sup>1</sup></TD></TR></TBODY></TABLE><P>Note.</P></DIV>
+<P>(b) After.</P><CITA>[1]</CITA></DIV8></DIV6></DIV5>"""
+
+    def test_table_is_one_paragraph_with_its_cells(self):
+        s, = m.parse_ecfr_part(self.XML, "1")
+        self.assertEqual(s["text"].split("\n\n"),
+                         ["(a) Text.", "Times", "Item | Check | Every\nGroup\nScale |  | Day1", "Note.", "(b) After."])
+        self.assertEqual(len(s["notes"]), 2)
+        t, = s["tables"]
+        self.assertEqual((t["at"], t["head"]), (2, 1))
+        self.assertEqual(t["rows"][1:], [[{"t": "Group", "cs": 3}], [{"t": "Scale"}, {"t": ""}, {"t": "Day1"}]])
+
+
+class PdfTableTest(unittest.TestCase):
+    """PDF 표 → 칸. PyMuPDF 의 extract() 꼴만 흉내 낸다(시험에 fitz 가 필요 없다)."""
+
+    RAW = [["Grade", "Limit\n≥ 5 µm/m3", None], [None, "at rest", "in\noperation"], ["A", "No growth (a)", None],
+           ["B", "- One\nline.\n- Two.", "10"]]
+
+    def _clauses(self, body="Limit ≥ 5 Grade µm/m[3]\n\nat rest in operation A No growth (a) B - One line. - Two. 10"):
+        return [{"number": "1", "text": f"See Table 7.\n\nTable 7: Limits\n\n{body}\n\n(a) Note 10"},
+                {"number": "2", "text": "Other"}]
+
+    def test_cells_merge_and_wrap(self):
+        self.assertEqual(m.pdf_table_rows(self.RAW), [
+            [{"t": "Grade", "rs": 2}, {"t": "Limit ≥ 5 µm/m[3]", "cs": 2}], [{"t": "at rest"}, {"t": "in operation"}],
+            [{"t": "A"}, {"t": "No growth (a)", "cs": 2}], [{"t": "B"}, {"t": "- One line.\n- Two."}, {"t": "10"}]])
+
+    def test_table_replaces_only_its_own_paragraphs(self):
+        cs = self._clauses()
+        self.assertEqual(m.place_pdf_tables("x", cs, {"7": {"rows": m.pdf_table_rows(self.RAW), "head": 0}}), 1)
+        ps = cs[0]["text"].split("\n\n")
+        self.assertEqual((ps[:2], ps[3:]), (["See Table 7.", "Table 7: Limits"], ["(a) Note 10"]))
+        self.assertEqual(ps[2], m.table_text(cs[0]["tables"][0]["rows"]))
+        self.assertEqual((cs[0]["tables"][0]["at"], cs[0]["tables"][0]["head"]), (2, 0))
+        self.assertEqual(cs[1], {"number": "2", "text": "Other"})
+
+    def test_arrow_text_and_uncaptioned_table(self):
+        rows = [[{"t": "Scenario"}, {"t": "Potential"}], [{"t": "1"}, {"t": "Go"}]]
+        cs = [{"number": "1", "text": "Table I: X\n\nScenario Potential 1 Go\n\nmiddle\n\nScenario Potential\n\n1 Go\n\nend"}]
+        self.assertEqual(m.place_pdf_tables("x", cs, {"I": {"rows": rows, "foot_text": "More"}, "Scenario": {"rows": rows}}), 2)
+        ps, flat = cs[0]["text"].split("\n\n"), "Scenario | Potential\n1 | Go"
+        self.assertEqual(ps, ["Table I: X", flat, "More", "middle", flat, "end"])
+        self.assertEqual([(t["at"], t.get("foot")) for t in cs[0]["tables"]], [(1, 2), (4, None)])
+
+    def test_one_letter_off_or_missing_table_stops(self):
+        for cs, tables, why in ((self._clauses("Limit ≥ 5 Grade µm/m[3] at rest in operation A No growth (a) B - One "
+                                               "line. - Two. 100"), {"7": {"rows": m.pdf_table_rows(self.RAW)}}, "글자가 본문과 달라"),
+                                (self._clauses(), {}, "찾지 못해")):
+            before = [dict(c) for c in cs]
+            with self.assertRaisesRegex(RuntimeError, why):
+                m.place_pdf_tables("x", cs, tables)
+            self.assertEqual(cs, before)
+
+
 class CommittedData(unittest.TestCase):
     """커밋된 web/data/clauses/*.json 불변식 — 화면이 기대는 계약."""
 
@@ -356,6 +415,112 @@ class CommittedData(unittest.TestCase):
                 for i, c in have.items()}
         for i in ("byl2/1", "byl2-2/2", "byl5/1", "byl15/1-2"):
             self.assertGreater(gray["mfds_gmp/" + i], 0, i)
+
+    def test_annex1_tables_keep_grade_and_limit_together(self):
+        """Annex 1 표 6개 — 공식 PDF 의 칸과 맞춘 값(2026-12-24). 등급과 한도의 짝이 다시 섞이면 실패."""
+        have = {c["number"]: c for c in self.files["eu_gmp"]["clauses"] if c.get("tables")}
+        self.assertEqual(sorted(have), ["4.27", "4.31", "8.10", "8.6", "9.15", "9.30"])
+        for n, c in have.items():
+            self.assertEqual(c["doc"], "annex1", n)
+            t, = c["tables"]
+            paras = c["text"].split("\n\n")
+            self.assertRegex(paras[t["at"] - 1], r"^Table \d: ", n)
+            self.assertEqual(paras[t["at"]], m.table_text(t["rows"]), n)
+            left = Counter()
+            for r, row in enumerate(t["rows"]):
+                for x in row:
+                    for k in range(x.get("rs", 1)):
+                        left[r + k] += x.get("cs", 1)
+            self.assertEqual(len(set(left.values())), 1, n)
+            self.assertEqual(len(left), len(t["rows"]), n)
+
+        # 표 3·4 는 원본에 머리 행이 없다.
+        self.assertEqual({n for n, c in have.items() if c["tables"][0].get("head") == 0}, {"8.6", "8.10"})
+
+        def body(n, skip):
+            return [[x["t"] for x in r] for r in have[n]["tables"][0]["rows"][skip:]]
+        ns, np = "Not specified (a)", "Not predetermined "
+        self.assertEqual(body("4.27", 2), [
+            ["A", "3 520", "3 520", ns, ns], ["B", "3 520", "352 000", ns, "2 930"],
+            ["C", "352 000", "3 520 000", "2 930", "29 300"], ["D", "3 520 000", np + "(b)", "29 300", np + "(b)"]])
+        self.assertEqual(body("9.15", 2), [
+            ["A", "3 520", "3 520", "29", "29"], ["B", "3 520", "352 000", "29", "2 930"],
+            ["C", "352 000", "3 520 000", "2 930", "29 300"], ["D", "3 520 000", np + "(a)", "29 300", np + "(a)"]])
+        self.assertEqual(body("4.31", 1), [["A", "No growth"], ["B", "10", "5", "5"], ["C", "100", "50", "25"],
+                                           ["D", "200", "100", "50"]])
+        self.assertEqual(body("9.30", 1), [["A", "No growth(c)"], ["B", "10", "5", "5", "5"],
+                                           ["C", "100", "50", "25", "-"], ["D", "200", "100", "50", "-"]])
+        for n in ("4.27", "9.15"):
+            self.assertEqual([x.get("cs") for x in have[n]["tables"][0]["rows"][0]], [None, 2, 2], n)
+            self.assertIn("≥ 0.5", have[n]["tables"][0]["rows"][0][1]["t"])
+            self.assertIn("≥ 5", have[n]["tables"][0]["rows"][0][2]["t"])
+        self.assertEqual([(r[0]["t"], r[1]["t"].count("- ")) for r in have["8.10"]["tables"][0]["rows"]],
+                         [("Grade A", 8), ("Grade B", 2), ("Grade C", 1), ("Grade D", 4)])
+        self.assertEqual([(r[0]["t"], r[1]["t"].count("- ")) for r in have["8.6"]["tables"][0]["rows"]],
+                         [("Grade A", 1), ("Grade C", 2), ("Grade D", 1)])
+
+    def test_ich_tables(self):
+        """ICH Q7 표 1(회색 = 이 지침을 적용하는 단계)과 Q10 표 — 공식 PDF 와 맞춘 값(2026-12-24)."""
+        have = {c["id"][4:]: c for c in self.files["ich"]["clauses"] if c.get("tables")}
+        self.assertEqual({i: (len(c["tables"][0]["rows"]), sum(x.get("cs", 1) for x in c["tables"][0]["rows"][0]))
+                          for i, c in have.items()},
+                         {"q7/1-3": (8, 6), "q10/3-2-1": (2, 4), "q10/3-2-2": (2, 4), "q10/3-2-3": (2, 4),
+                          "q10/3-2-4": (2, 4), "q10/annex-1": (5, 2)})
+        for i, c in have.items():
+            t, = c["tables"]
+            self.assertEqual(c["text"].split("\n\n")[t["at"]], m.table_text(t["rows"]), i)
+            self.assertNotIn("head", t, i)
+        t = have["q7/1-3"]["tables"][0]
+        self.assertEqual({r[0]["t"]: "".join("g" if x.get("fill") else "." for x in r[1:]) for r in t["rows"][1:]}, {
+            "Chemical Manufacturing": ".gggg", "API derived from animal sources": "..ggg",
+            "API extracted from plant sources": "..ggg", "Herbal extracts used as API": "...gg",
+            "API consisting of comminuted or powdered herbs": "....g",
+            "Biotechnology: fermentation/ cell culture": ".gggg",
+            "“Classical” Fermentation to produce an API": "..ggg"})
+        self.assertEqual([x["t"] for x in t["rows"][5]][3:], ["", "", "Physical processing, and packaging"])
+        self.assertEqual(have["q7/1-3"]["text"].split("\n\n")[t["foot"]], "Increasing GMP requirements")
+        heads = ["Pharmaceutical Development", "Technology Transfer", "Commercial Manufacturing", "Product Discontinuation"]
+        for n in "1234":
+            self.assertEqual([x["t"] for x in have[f"q10/3-2-{n}"]["tables"][0]["rows"][0]], heads)
+
+    def test_annex1_limits_match_mfds_annex1(self):
+        """같은 한도를 싣는 식약처 별표 1 의 표와 칸 단위로 대조한다(열 순서만 다르다)."""
+        eu = {c["number"]: c["tables"] for c in self.files["eu_gmp"]["clauses"] if c.get("tables")}
+        kr = {c["number"]: c["tables"] for c in self.files["mfds_gmp"]["clauses"]
+              if c["doc"] == "byl1" and c.get("tables")}
+
+        def limits(t, order=None):
+            out = {}
+            for r in t["rows"]:
+                if r[0]["t"] in "ABCD" and r[0]["t"]:
+                    v = [x["t"].replace(",", "").replace(" ", "") for x in r[1:]]
+                    out[r[0]["t"]] = [x if x.isdigit() or x == "-" else "글" for x in ([v[i] for i in order] if order else v)]
+            return out
+        for a, b, order in ((eu["4.27"][0], kr["4.2"][0], [0, 2, 1, 3]), (eu["4.31"][0], kr["4.2"][1], None),
+                            (eu["9.15"][0], kr["9.3"][0], [0, 2, 1, 3]), (eu["9.30"][0], kr["9.4"][0], None)):
+            got = limits(a)
+            self.assertEqual(sorted(got), list("ABCD"))
+            self.assertEqual(got, limits(b, order))
+
+    def test_cfr_tables_keep_empty_cells(self):
+        """21 CFR 표 — 행 수는 eCFR 원본과 같고(2026-11-12 판), 빈 칸이 남아 뒤 칸이 앞 열로 밀리지 않는다."""
+        have = {c["number"]: c for c in self.files["cfr21"]["clauses"] if c.get("tables")}
+        self.assertEqual({n: [(t["head"], len(t["rows"])) for t in c["tables"]] for n, c in have.items()}, {
+            "600.15": [(1, 26)], "606.60": [(1, 16)], "606.65": [(1, 8)], "606.121": [(1, 5)],
+            "610.40": [(1, 3), (1, 5), (1, 3)], "610.53": [(2, 32)]})
+        for n, c in have.items():
+            for t in c["tables"]:
+                self.assertEqual(c["text"].split("\n\n")[t["at"]], m.table_text(t["rows"]), n)
+                self.assertEqual(len({sum(x.get("cs", 1) for x in r) for r in t["rows"]}), 1, n)
+        rows = {r[0]["t"]: [x["t"] for x in r[1:]] for r in have["606.60"]["tables"][0]["rows"]}
+        self.assertEqual(rows["Equipment"], ["Performance check", "Frequency", "Frequency of calibration"])
+        self.assertEqual(rows["General lab centrifuge"], ["", "", "Tachometer every 6 mo."])
+        self.assertEqual(rows["Hemoglobinometer"], ["Standardize against cyanmethemoglobin standard", "......do", ""])
+        self.assertEqual(rows["Automated blood-typing machine"][2], "")
+        blood = [[x["t"] for x in r] for r in have["610.53"]["tables"][0]["rows"]]
+        self.assertIn(["Frozen", "−65 °C or colder", "10 years from date of collection."], blood)
+        self.assertEqual(have["610.53"]["text"].split("\n\n")[2],
+                         "Whole Blood and Blood Components Storage Temperatures and Dating Periods")
 
     def test_mfds_sentence_end_is_not_split_into_a_paragraph(self):
         """'…해야 한' / '다.' 처럼 문장 끝이 떨어져 새 문단이 되면 안 된다(2026-12-23, 124곳)."""

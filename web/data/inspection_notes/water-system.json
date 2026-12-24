@@ -29,7 +29,7 @@
       "quotes": [
         { "finding_id": "finding-a417937a12e3d5410b69a7d3", "raw_signal_id": "rawsig-bf4534e15f09476a21ea7058", "document_id": "5d33e5c1dcbe", "source": "FDA Warning Letter",
           "firm": "Harbin Jixianglong Biotech Co., Ltd.", "date": "2026-05-19",
-          "quote_ko": "예를 들어 귀사의 비무균 semaglutide 및 tirzepatide API는 무균 주사제에 사용하기 위한 것인데도, 귀사의 (b)(4) 용수 시스템은 부적합 미생물이 없는지에 대해 평가된 적이 없다.",
+          "quote_ko": "예를 들어 귀사의 비무균 semaglutide 및 tirzepatide API는 무균 주사제에 사용하기 위한 것인데도, 귀사의 (b)(4) 용수 시스템은 유해 미생물이 없는지에 대해 평가된 적이 없다.",
           "quote_en": "For example, your non-sterile semaglutide and tirzepatide API are intended for sterile injectable drug products, and your (b)(4) water system has not been evaluated for the absence of objectionable microorganisms." },
         { "finding_id": "finding-62208d8ee5981aec10c63874", "raw_signal_id": "rawsig-005bf89b716c1d555d1f1bab", "document_id": "fda483-193727", "source": "FDA 483",
           "firm": "Sincerus Florida, LLC", "date": "2026-07-22",
@@ -61,7 +61,7 @@
           "quote_en": "You lacked water system validation and failed to conduct total organic carbon (TOC) testing to ensure that your component water met (b)(4) Water United States Pharmacopeia (USP) monograph specifications." },
         { "finding_id": "finding-c4c21b804d21ff26bcd19969", "raw_signal_id": "rawsig-885289dbb70441b589066faa", "document_id": "75b2e0175fac", "source": "FDA Warning Letter",
           "firm": "Nature’s Fusions LLC", "date": "2025-07-22",
-          "quote_ko": "귀사는 전도도 및 총유기탄소 한도와 시험이 없었고 특정 objectionable microorganism에 대한 시험도 하지 않았다.",
+          "quote_ko": "귀사는 전도도 및 총유기탄소 한도와 시험이 없었고 특정 유해 미생물에 대한 시험도 하지 않았다.",
           "quote_en": "You lacked conductivity and total organic carbon limits and testing and did not test for specific objectionable microorganisms." }
       ]
     },

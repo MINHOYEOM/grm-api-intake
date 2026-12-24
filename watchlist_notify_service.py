@@ -170,20 +170,42 @@ class FirmMatch:
 
 
 def build_user_firm_matches(watchlist: list[dict[str, Any]],
-                            findings: list[dict[str, Any]]) -> dict[str, dict[str, FirmMatch]]:
-    """워치리스트 × 후보 findings → user_id -> firm_key -> FirmMatch. 이미 시간조건/
-    scope_status 필터링된 findings 를 입력으로 받는다(`filter_candidate_findings` 이후)."""
-    firm_to_findings: dict[str, list[dict[str, Any]]] = {}
+                            findings: list[dict[str, Any]],
+                            aliases: "dict[str, str] | None" = None,
+                            ) -> dict[str, dict[str, FirmMatch]]:
+    """워치리스트 × 후보 findings → user_id -> 등록 firm_key -> FirmMatch. 이미 시간조건/
+    scope_status 필터링된 findings 를 입력으로 받는다(`filter_candidate_findings` 이후).
+
+    `aliases`(firm_alias 표: 별칭 키 -> 정본 키)가 있으면 업체 화면(?key=)이 쓰는
+    grm_firm_group_keys 와 같은 묶음으로 짝을 맞춘다. 한 사용자가 같은 묶음의 키를 여럿
+    등록했으면 한 항목만 남긴다(정본 키 우선, 없으면 키 사전순) — 같은 문서를 두 번
+    알리지 않는다."""
+    alias_map = aliases or {}
+
+    def canonical(key: str) -> str:
+        return alias_map.get(key, key)
+
+    group_to_findings: dict[str, list[dict[str, Any]]] = {}
     for f in findings:
-        firm_to_findings.setdefault(str(f.get("firm_key") or ""), []).append(f)
+        group_to_findings.setdefault(canonical(str(f.get("firm_key") or "")), []).append(f)
 
     out: dict[str, dict[str, FirmMatch]] = {}
-    for entry in watchlist:
+    seen_groups: set[tuple[str, str]] = set()
+
+    def preference(entry: dict[str, Any]) -> tuple[bool, str]:
+        key = str(entry.get("firm_key") or "")
+        return canonical(key) != key, key
+
+    for entry in sorted(watchlist, key=preference):
         user_id = str(entry.get("user_id") or "")
         firm_key = str(entry.get("firm_key") or "")
         if not user_id or not firm_key:
             continue
-        matches = firm_to_findings.get(firm_key)
+        group = canonical(firm_key)
+        if (user_id, group) in seen_groups:
+            continue
+        seen_groups.add((user_id, group))
+        matches = group_to_findings.get(group)
         if not matches:
             continue
         firm_display = str(entry.get("firm_display") or "") or (
@@ -365,6 +387,32 @@ def fetch_all_watchlist(base_url: str, service_key: str) -> tuple[list[dict[str,
     return rows, ""
 
 
+def fetch_firm_aliases(base_url: str, service_key: str) -> tuple[dict[str, str], str]:
+    """firm_alias 전량 -> {별칭 키: 정본 키}. 반환=(aliases, error). 일부만 읽힌 묶음은 쓰지
+    않는다. 한 줄도 없으면 정상이 아니므로(시드가 늘 있다) "empty" 로 알린다."""
+    url = f"{base_url}/rest/v1/firm_alias"
+    headers = _headers(service_key)
+    out: dict[str, str] = {}
+    offset = 0
+    for _ in range(_PG_MAX_PAGES):
+        params = {"select": "alias_key,canonical_key", "order": "alias_key.asc",
+                  "limit": _PG_PAGE_SIZE, "offset": offset}
+        _status, data, err = _request_with_retry("GET", url, headers=headers, params=params)
+        if err:
+            return {}, err
+        if not isinstance(data, list):
+            return {}, "invalid_response"
+        for row in data:
+            alias = str(row.get("alias_key") or "")
+            canonical = str(row.get("canonical_key") or "")
+            if alias and canonical:
+                out[alias] = canonical
+        if len(data) < _PG_PAGE_SIZE:
+            break
+        offset += _PG_PAGE_SIZE
+    return out, "" if out else "empty"
+
+
 def fetch_candidate_findings(base_url: str, service_key: str, *, ingested_since: str,
                              published_since: str) -> tuple[list[dict[str, Any]], str]:
     """이중 시간조건 + scope_status='ok' 를 서버측에서 먼저 걸러 받아온다(방어적으로
@@ -518,6 +566,7 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
         "emails_sent": 0,
         "emails_failed": 0,
         "recipients": [],       # 마스킹된 사람별 요약
+        "warnings": [],         # 발송은 계속하되 사람이 봐야 하는 것(exit code 불변)
         "errors": [],
     }
 
@@ -544,7 +593,13 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
     if not findings:
         return report  # 이번 창에 새 지적 없음 -- 정상 종료
 
-    user_matches = build_user_firm_matches(watchlist, findings)
+    aliases, err = fetch_firm_aliases(supabase_url, service_role_key)
+    if err:
+        report["warnings"].append(
+            f"firm_alias 조회 실패({err}) -- 등록한 키와 같은 문서만 알림(별칭 쪽 문서는 빠질 수 있음)"
+        )
+
+    user_matches = build_user_firm_matches(watchlist, findings, aliases)
     if not user_matches:
         return report  # 후보 findings 는 있으나 워치리스트와 매칭되는 업체가 없음
 
@@ -684,6 +739,8 @@ def main(argv: "list[str] | None" = None) -> int:
         site_base_url=site_base_url, dry_run=args.dry_run,
     )
     _write_report(args.output, report)
+    for warning in report["warnings"]:
+        print(f"::warning title=GRM Watchlist Notify::{warning}", file=sys.stderr)
     return 1 if report["errors"] else 0
 
 
@@ -691,7 +748,7 @@ __all__ = [
     "mask_email", "mask_user_id", "time_window_params", "filter_candidate_findings",
     "build_user_firm_matches", "exclude_already_notified", "apply_send_cap",
     "build_subject", "build_email", "firm_profile_url",
-    "fetch_all_watchlist", "fetch_candidate_findings", "fetch_already_notified",
+    "fetch_all_watchlist", "fetch_firm_aliases", "fetch_candidate_findings", "fetch_already_notified",
     "fetch_user_emails", "insert_notification_log", "WatchlistNotifySender", "run", "main",
     "FirmMatch", "DISCLOSURE_KO", "DISCLOSURE_EN",
     "INGESTED_WINDOW_DAYS", "PUBLISHED_WINDOW_DAYS", "MAX_SENDS_PER_RUN",

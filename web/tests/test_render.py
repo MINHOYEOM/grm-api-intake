@@ -7939,16 +7939,8 @@ def _minimal_brief(pub: str, *, card: dict | None = None, ai_disclosure: bool = 
     }
 
 
-class WebRenderHardeningTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
-        cls.addClassCleanup(tmp.cleanup)
-        root = pathlib.Path(tmp.name)
-        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
-                               "https://newsletter.example.com/subscribe"):
-            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
-            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
+class _HardeningBase(unittest.TestCase):
+    """최소 브리프로 사이트를 짓는 도구. 시험은 아래 두 클래스에 있다(CI 는 클래스 단위로 나눈다)."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_")
@@ -7981,6 +7973,8 @@ class WebRenderHardeningTest(unittest.TestCase):
         pub = brief["brief"]["publish_date"]
         return (out / "briefs" / pub / "index.html").read_text(encoding="utf-8")
 
+
+class WebRenderHardeningTest(_HardeningBase):
     def test_unsafe_url_scheme_dropped_safe_kept(self):
         b = _minimal_brief("2026-06-01", card={"sources": {
             "info_url": "javascript:alert('x')",
@@ -8147,6 +8141,18 @@ class WebRenderHardeningTest(unittest.TestCase):
             render.GOOGLE_SITE_VERIFICATION, render.NAVER_SITE_VERIFICATION = g0, n0
         self.assertIn('<meta name="google-site-verification" content="g-tok-123" />', h_on)
         self.assertIn('<meta name="naver-site-verification" content="n-tok-456" />', h_on)
+
+
+class WebNewsletterRenderTest(_HardeningBase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
+        cls.addClassCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
+                               "https://newsletter.example.com/subscribe"):
+            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
+            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
 
     def test_newsletter_form_conditional(self):
         # 구독 폼(T1)은 GRM_NEWSLETTER_FORM_ACTION(env-param) 설정 시에만 출력. 모듈 전역을
@@ -13533,6 +13539,28 @@ class WebBacklinkPanelTest(unittest.TestCase):
         self.assertEqual(p["cells"], [])
         p = render.build_backlink_panel("doc", "nope", index=idx, lang="ko",
                                         issue_slugs={"2026-11-02"}, rel_root="", tr=tr)
+        self.assertEqual(p["cells"], [])
+
+    def test_korean_only_issue_links_to_the_korean_page_from_english(self):
+        """[12-23] 국문으로만 낸 호에 실린 문서도 영문 페이지에 칸이 선다 — 국문 호 페이지로,
+        국문임을 밝혀서. 칸이 영문에서만 사라지면 언어판 구조가 갈라진다(#2469)."""
+        briefs = [self._brief("2026-07-06", [self._card("wl-1")]),
+                  self._brief("2026-11-02", [self._card("wl-1")])]
+        idx = render.build_card_issue_index(briefs)
+        tr = lambda k, **kw: k.format(**kw)
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en",
+                                        issue_slugs={"2026-11-02"}, rel_root="../../../",
+                                        tr=tr, ko_issue_slugs={"2026-07-06", "2026-11-02"},
+                                        ko_root="../../../../")
+        chips = p["cells"][0]["chips"]
+        self.assertEqual([c["href"] for c in chips],
+                         ["../../../briefs/2026-11-02/#wl-1",          # 영문 호가 있으면 영문으로
+                          "../../../../briefs/2026-07-06/#wl-1"])      # 없으면 국문 호 페이지로
+        self.assertEqual(chips[1]["label"], "2026-07-06 호 (국문)")
+        # 국문 트리에도 없는 호로는 여전히 걸지 않는다.
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en", issue_slugs=set(),
+                                        rel_root="../../../", tr=tr, ko_issue_slugs=set(),
+                                        ko_root="../../../../")
         self.assertEqual(p["cells"], [])
 
     def test_unrendered_card_not_counted(self):
@@ -20197,6 +20225,7 @@ class ClauseHTML(HTMLParser):
         self.scripts = []
         self.paragraphs = []
         self.current = None
+        self.sr = False
         self.term_lang = ""
         self.terms = []
         self.feed(html)
@@ -20209,20 +20238,46 @@ class ClauseHTML(HTMLParser):
             self.scripts.append(attr["src"].split("?", 1)[0])
         if tag == "div" and attr.get("class") == "ct-text":
             self.term_lang = attr["lang"]
-        if tag == "p" and "data-find-block" in attr:
+        if tag in ("p", "th", "td") and "data-find-block" in attr:
             self.current = []
+        self.sr = tag == "span" and attr.get("class") == "ct-sr"      # 색칠된 빈 칸의 낭독용 글은 본문이 아니다
         if tag == "a" and "data-clause-definition" in attr:
             self.terms.append((self.term_lang if self.current is not None else None,
                                attr["href"], attr["data-clause-definition"]))
 
     def handle_data(self, text):
-        if self.current is not None:
+        if self.current is not None and not self.sr:
             self.current.append(text)
 
     def handle_endtag(self, tag):
-        if tag == "p" and self.current is not None:
+        self.sr = False
+        if tag in ("p", "th", "td") and self.current is not None:
             self.paragraphs.append((self.term_lang, "".join(self.current)))
             self.current = None
+
+
+def clause_screen_blocks(paras, tables):
+    """조항 화면에 나와야 할 글 덩어리를 차례대로 — 표 자리는 칸 하나하나, 나머지는 문단 그대로.
+
+    표 맨 아래의 한 칸짜리 행('주1) …')은 줄마다 표 밑 글, 화살표 글(foot)은 표 바로 뒤다. 하나라도 빠지면 드러난다."""
+    at = {t["at"]: t for t in tables}
+    skip = {i for t in tables for i in range(t["at"] + 1, t["at"] + t.get("n", 1))}
+    skip |= {t["foot"] for t in tables if t.get("foot") is not None}
+    out = []
+    for i, p in enumerate(paras):
+        if i in at:
+            t = at[i]
+            width = sum(c.get("cs", 1) for c in t["rows"][0])
+            tail = len(t["rows"])
+            while tail > 1 and len(t["rows"][tail - 1]) == 1 and t["rows"][tail - 1][0].get("cs", 1) == width:
+                tail -= 1
+            out += [c["t"] for r in t["rows"][:tail] for c in r]
+            out += [line for r in t["rows"][tail:] for line in r[0]["t"].split("\n")]
+            if t.get("foot") is not None:
+                out.append(paras[t["foot"]])
+        elif i not in skip:
+            out.append(p)
+    return out
 
 
 class WebEnTreeTest(unittest.TestCase):
@@ -20341,9 +20396,13 @@ class WebEnTreeTest(unittest.TestCase):
                     if lang == "en":
                         self.assertLess(scripts.index("/assets/i18n-en.js"), scripts.index(find))
                     self.assertIn("Find in clause" if lang == "en" else "조항 본문 찾기", html)
-                    paragraphs = [("ko", p) for p in clause["ko_paras"]] if lang == "ko" else []
-                    paragraphs += [(doc["source"]["lang"], p) for p in clause["paras"]]
-                    self.assertEqual(parsed.paragraphs, paragraphs)
+                    sides = [("ko", clause["ko_paras"], clause.get("ko_tables") or [])] if lang == "ko" else []
+                    sides.append((doc["source"]["lang"], clause["paras"], clause["tables"]))
+                    self.assertEqual(parsed.paragraphs, [(lg, b) for lg, paras, tables in sides
+                                                         for b in clause_screen_blocks(paras, tables)])
+                    # 용어 표시는 표 밖 문단에만 붙는다.
+                    paragraphs = [(lg, "" if any(t["at"] <= i < t["at"] + t.get("n", 1) for t in tables) else p)
+                                  for lg, paras, tables in sides for i, p in enumerate(paras)]
                     used = collections.defaultdict(set)
                     expected = []
                     for body_lang, paragraph in paragraphs:

@@ -50,6 +50,8 @@
      --out company/run/{run_date_kst}/brief_check.json [--deep company/run/{run_date_kst}/deep_delta.json]
    ```
    를 돌린다. 실패(exit≠0)면 그 메시지를 그대로 적는다 — 발행 경로에 넘겼다면 **발행이 멈췄을 것**이다.
+   이어서 **승인 글 대조** `python company/editorial/precheck.py approved company/run/{run_date_kst}/delta.json --handoff _handoff/handoff_$D.json`(`$D` = `desk.json` 의 `handoff_ref.date`) — 1차·칸 삭제 반영 뒤·2차에 코드 검사를 돌릴 때마다 같이 돌린다.
+   `다르다` 줄이면 같은 명령에 `--write` 를 붙여 되돌리고(그 카드에 적힌 칸 삭제·반려는 지운다) 조립부터 다시 돌린다. `델타에 카드가 없다` 줄이면 승인된 카드가 통째로 빠진 것이다 — `보류`(사유에 그 줄 그대로).
    이어서 **영문 게이트** `python check_en_slots.py company/run/{run_date_kst}/brief_check.json` 를 돌린다 — 발행 워크플로(`grm-web-publish.yml` 영문 슬롯 게이트)와 같은 판정이다.
    exit≠0 이면 코드 검사 실패와 같다(여기서 안 보면 마감(반납 push) 뒤에 발행이 멈춘다): 메시지의 빠진 카드가 1~5장이면(예시에 전부 나온다) 그 카드들을 3-1 대로 `재작업`
    (`fails` `{"item": "영문 게이트", "slot": "en", "evidence": "<메시지>"}`), 그보다 많거나 `brief.en.tldr 없음` 이 있으면 `보류`.
@@ -94,6 +96,8 @@
    판정을 여러 조각(서브 에이전트)으로 나누면 **조각마다 지시 문장에 이 표를 글자 그대로 붙인다**(리허설 1121a — 조각 4개가 따로 엄격도를 정해 59장 반려, 전부 문체·용어였다).
    조각 결과를 합칠 때 표 오른쪽 줄에 해당하는 반려는 `notes` 로 옮기고 `pass` 로 고친다.
    `notes` 는 이 호의 발행을 막지 않고, 다음 주 지시문·용어표를 고치는 재료로 남는다.
+   **승인 글 카드**(`company/editorial/approved/` 폴더 JSON 의 `cards` 에 id 가 있는 카드 — 대표가 글까지 승인)는 반려·칸 삭제를 하지 않는다.
+   원문과 다른 사실이 보이면 `pass` 로 두고 `notes` 에 `{"item": "승인 글 확인 필요", "slot": …, "evidence": …}` 를 남긴다 — 고치는 것은 대표 결정이다.
    **더 볼 세 가지(전부 `notes`, 카드는 `pass`).** 먼저 `python brief_card_lint.py company/run/{run_date_kst}/brief_check.json --detail` 을 돌려 나온 줄을 확인한다.
    ① 앞 네 호 중복: 고시·문서·회수 번호를 `web/data/briefs/` 의 바로 앞 네 호에서 찾는다. 같은 번호가 있는데 카드에 후속(개정·확대·종료 등)이라는 말이 없으면 `{"item": "앞 호 중복", "slot": "title_issue", "evidence": "<번호 · 앞 호 날짜 — 삭제 권고>"}`. 카드는 직접 지우지 않고, 마지막 보고에 카드 id 와 함께 적는다.
    ② 사실 칸 머리말 누락: 행정처분은 `위반:` 줄, 483 은 앞면 한 줄(`hook_line`).

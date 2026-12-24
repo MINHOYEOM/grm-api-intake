@@ -273,7 +273,8 @@ def hc_line(day: date) -> list[Line]:
                  "원천 중단 — 보건부가 실사 DB 를 내림(10-31~, 공식 공지·복구 예정일 없음). 대체 원천 없음, 복구 대기(주 1회 알림)", count=1)]
 
 
-REFILL_STATE_KO = {"pending": "메우는 중", "wait": "원천 대기", "human": "사람 필요"}
+FIELD_KEY_OF_REFILL = {"wl": "fda_wl"}      # 자동 메움 키 → 칸 대조 키(다른 것만)
+REFILL_STATE_KO = {"unfillable": "요청 안 함", "pending": "메우는 중", "wait": "원천 대기", "human": "사람 필요"}
 
 
 def refill_overlay(lines: list[Line], refill: Mapping[str, Any] | None, day: date) -> list[Line]:
@@ -295,13 +296,21 @@ def refill_overlay(lines: list[Line], refill: Mapping[str, Any] | None, day: dat
                                   for r in rs if r.get("state") != "done")
                 line = Line(line.key, line.label, HUMAN, f"{line.reason} · 자동 메움: {notes}"[:300],
                             line.count, line.items, line.url)
+        elif rs:                                       # 문서 대조는 정상이어도 칸 재수집은 사람이 필요할 수 있다
+            by_key[line.key.removeprefix("reconcile:")] = rs
         out.append(line)
-    for key, rs in sorted(by_key.items()):             # 대조 줄이 없는 소스(칸 결손 재수집 등) — 사람 필요만 올린다
-        for r in rs:
-            if r.get("state") == "human":
-                ids = [str(i) for i in (r.get("ids") or [])[:MAX_IDS]]
-                out.append(Line(f"refill:{key}", f"{key} 자동 메움", HUMAN, str(r.get("reason") or ""),
-                                int(r.get("count") or len(ids)), ids))
+    for key, rs in sorted(by_key.items()):             # 대조 줄에 안 실린 것(칸 결손 재수집 등) — 사람 필요만 올린다
+        human = [r for r in rs if r.get("state") == "human"]
+        for n, r in enumerate(human):
+            ids = [str(i) for i in (r.get("ids") or [])[:MAX_IDS]]
+            out.append(Line(f"refill:{key}" + (f":{n + 1}" if n else ""), f"{key} 자동 메움", HUMAN,
+                            str(r.get("reason") or ""), int(r.get("count") or len(ids)), ids))
+        # 결손 수에는 그대로 들어 있고, 자동으로는 줄지 않는 몫이다 — 칸 대조 줄에 수를 붙인다.
+        note = ", ".join(f"{r.get('reason')} {r.get('count')}" for r in rs if r.get("state") == "unfillable")
+        field_key = FIELD_KEY_OF_REFILL.get(key, key)
+        for line in out if note else ():
+            if line.key == f"field:{field_key}":
+                line.reason += f" · 그중 {note}"
     if not refill.get("apply"):
         out.append(Line("refill", "자동 메움(N3)", OK, "쓰기 꺼짐(GRM_REFILL_APPLY) — 계획·dry 만"))
     return out + backlog_lines(refill)

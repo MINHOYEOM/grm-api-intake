@@ -160,6 +160,7 @@ class FetchOutcome:
     source_total: int | None = None
     source_received: int | None = None
     source_items: dict[str, str] | None = None
+    source_firms: dict[str, str] | None = None     # 같은 색인의 document_id → 업체명(업체명 변경 짝 표시용)
 
 
 @dataclass(frozen=True)
@@ -1512,7 +1513,7 @@ def fetch_who_inspections(start: date, end: date) -> FetchOutcome:
 
 def _datago_docs(module: Any, endpoint: str, start: date, end: date, *,
                  extra_params: dict[str, str] | None, title_fields: tuple[str, ...],
-                 item_key_field: str = "") -> FetchOutcome:
+                 item_key_field: str = "", firm_field: str = "") -> FetchOutcome:
     """data.go.kr 페이지 API(식약처 회수·행정처분) 전 페이지 → 창. 페이지 반복기·키·날짜 식은 수집기 모듈 것."""
     from grm_common import DatagoPageError, datago_paginate, http_get_json
     key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
@@ -1527,12 +1528,15 @@ def _datago_docs(module: Any, endpoint: str, start: date, end: date, *,
     undated = 0
     received = 0
     items_index: dict[str, str] = {}
+    firms_index: dict[str, str] = {}
     try:
         for raw_items, _masked in paginator:
             received += len(raw_items)
             for raw in raw_items:
                 if item_key_field:   # 창·날짜 필터 **전** — 반대 방향은 원천 전체와 맞춘다
                     items_index[module._document_id(raw)] = module._text(raw, item_key_field)
+                    if firm_field:
+                        firms_index[module._document_id(raw)] = module._text(raw, firm_field)
                 date_iso = module._item_date(raw)
                 if not date_iso:
                     undated += 1
@@ -1555,14 +1559,16 @@ def _datago_docs(module: Any, endpoint: str, start: date, end: date, *,
     total = getattr(paginator, "total_count", None)
     return FetchOutcome(docs=_dedupe(docs), partial=partial, notes=notes, undated=undated,
                         source_total=total if isinstance(total, int) else None, source_received=received,
-                        source_items=items_index if item_key_field else None)
+                        source_items=items_index if item_key_field else None,
+                        source_firms=firms_index if (item_key_field and firm_field) else None)
 
 
 def fetch_mfds_recall(start: date, end: date) -> FetchOutcome:
     """식약처 의약품 회수·판매중지(data.go.kr). 수집기에는 관련성 필터가 없다(품명 결측만 장부에 남긴다)."""
     import collect_mfds_recall as m
     return _datago_docs(m, m.RECALL_API_ENDPOINT, start, end, extra_params=None,
-                        title_fields=("PRDUCT", "ENTRPS"), item_key_field="ITEM_SEQ")
+                        title_fields=("PRDUCT", "ENTRPS"), item_key_field="ITEM_SEQ",
+                        firm_field="ENTRPS")
 
 
 def fetch_mfds_admin(start: date, end: date) -> FetchOutcome:
@@ -1794,7 +1800,7 @@ def load_recall_db_rows(base_url: str, service_key: str, start: date, end: date,
     rows: list[dict[str, str]] = []
     offset = 0
     for _page in range(50):
-        params = [("select", "document_id,published_date,raw_json"), ("source", "eq.MFDS"),
+        params = [("select", "document_id,raw_signal_id,published_date,raw_json"), ("source", "eq.MFDS"),
                   ("document_id", "like.recall-*"), ("published_date", f"gte.{start.isoformat()}"),
                   ("published_date", f"lte.{end.isoformat()}"), ("order", "raw_signal_id.asc"),
                   ("limit", "1000"), ("offset", str(offset))]
@@ -1821,11 +1827,44 @@ def load_recall_db_rows(base_url: str, service_key: str, start: date, end: date,
             raw = raw if isinstance(raw, dict) else {}
             rows.append({"document_id": str(r["document_id"]), "published": str(r.get("published_date") or ""),
                          "item_seq": str(raw.get("ITEM_SEQ") or "").strip(),
-                         "title": str(raw.get("PRDUCT") or "")})
+                         "title": str(raw.get("PRDUCT") or ""),
+                         "firm": str(raw.get("ENTRPS") or "").strip(),
+                         "raw_signal_id": str(r.get("raw_signal_id") or "")})
         if len(page) < 1000:
             return rows
         offset += 1000
     raise StoreReadError("정본(식약처 회수) 창 조회가 상한(50,000행)을 넘어 절단됐다")
+
+
+HIDDEN_OLD_VERSION_REASON_PREFIX = "recall_old_version:"   # 201 grm_findings_supersede_recall 이 남기는 사유 머리
+
+
+def load_recall_hidden_raw_ids(base_url: str, service_key: str, session: Any = None) -> set[str]:
+    """이미 숨긴 회수 옛 판(201 로 superseded) 의 raw_signal_id. 읽기 전용, 실패하면 StoreReadError."""
+    http = session or requests
+    headers = {"apikey": service_key, "Authorization": f"Bearer {service_key}"}
+    url = f"{base_url.rstrip('/')}/rest/v1/findings_supersessions"
+    out: set[str] = set()
+    offset = 0
+    for _page in range(50):
+        params = [("select", "raw_signal_id"), ("reason", f"like.{HIDDEN_OLD_VERSION_REASON_PREFIX}*"),
+                  ("order", "finding_id.asc"), ("limit", "1000"), ("offset", str(offset))]
+        try:
+            resp = http.get(url, params=params, headers=headers, timeout=HTTP_TIMEOUT)
+        except requests.exceptions.RequestException as exc:
+            raise StoreReadError(f"숨김 목록 조회 실패: {type(exc).__name__}") from None
+        if resp.status_code >= 400:
+            raise StoreReadError(f"숨김 목록 조회 HTTP {resp.status_code}")
+        try:
+            page = resp.json()
+        except ValueError:
+            raise StoreReadError("숨김 목록 응답 JSON 아님") from None
+        page = page if isinstance(page, list) else []
+        out.update(str(r["raw_signal_id"]) for r in page if isinstance(r, dict) and r.get("raw_signal_id"))
+        if len(page) < 1000:
+            return out
+        offset += 1000
+    raise StoreReadError("숨김 목록이 상한(50,000행)을 넘어 절단됐다")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1835,11 +1874,14 @@ DB_ONLY_SPEC_KEY = "mfds_recall"
 DB_ONLY_NOTICE_WEEKDAY = 0          # 월요일(KST run_date) 실행에서만 이슈 계획을 낸다 — 매일 판정, 주 1회 알림
 DB_ONLY_ISSUE_TITLE = "[source-reconcile] 식약처 회수 — 원천에 없는데 DB 에 남은 문서가 있습니다(주간)"
 DB_ONLY_ISSUE_LABEL = ISSUE_LABEL_PREFIX + "mfds-recall-db-only"
-DB_ONLY_KIND_KO = {"old_version": "옛 판 후보(같은 품목이 원천에 있음)", "removed": "원천에서 내려감(같은 품목 없음)"}
+DB_ONLY_KIND_KO = {"old_version": "옛 판 후보(같은 품목이 원천에 있음)",
+                   "firm_changed": "업체명 변경(같은 품목기준코드, 원천은 다른 업체명)",
+                   "removed": "원천에서 내려감(같은 품목 없음)"}
 
 
 def reconcile_db_only(outcome: FetchOutcome, db_rows: list[dict[str, str]] | None, *,
-                      window: tuple[date, date], store_error: str = "") -> dict[str, Any]:
+                      window: tuple[date, date], store_error: str = "",
+                      hidden_raw_ids: set[str] | None = None, hidden_error: str = "") -> dict[str, Any]:
     """창 안 DB 문서 중 원천 전체(창 필터 전)에 없는 것을 갈라낸다.
 
     ★원천 목록이 완전할 때만 판정한다 — 전체 수 = 받은 수, 일부(partial)·접속 실패가 아닐 때. 아니면
@@ -1871,10 +1913,28 @@ def reconcile_db_only(outcome: FetchOutcome, db_rows: list[dict[str, str]] | Non
         if r["document_id"] in outcome.source_items:
             continue
         current = sorted(by_item.get(r.get("item_seq", ""), [])) if r.get("item_seq") else []
-        rows.append({**r, "kind": "old_version" if current else "removed", "source_same_item": current})
+        kind = "old_version" if current else "removed"
+        firms = outcome.source_firms
+        if current and firms is not None and r.get("firm") \
+                and all(_norm_ws(firms.get(d, "")) != _norm_ws(r["firm"]) for d in current):
+            kind = "firm_changed"   # 품목기준코드는 같은데 원천의 같은 품목 문서가 전부 다른 업체명 — 허가 이전 등
+        hidden = hidden_raw_ids is not None and bool(r.get("raw_signal_id")) and r["raw_signal_id"] in hidden_raw_ids
+        rows.append({**r, "kind": kind, "source_same_item": current, "hidden": hidden})
+    alert = [r for r in rows if not r["hidden"]]
     return {**base, "status": "checked", "db_in_window": len(db_rows), "db_only": len(rows),
-            "old_version": sum(1 for r in rows if r["kind"] == "old_version"),
-            "removed": sum(1 for r in rows if r["kind"] == "removed"), "rows": rows}
+            "hidden_old_version": len(rows) - len(alert), "hidden_error": hidden_error,
+            "alerting": len(alert),
+            "old_version": sum(1 for r in alert if r["kind"] == "old_version"),
+            "firm_changed": sum(1 for r in alert if r["kind"] == "firm_changed"),
+            "removed": sum(1 for r in alert if r["kind"] == "removed"), "rows": rows}
+
+
+def _norm_ws(s: str) -> str:
+    return re.sub(r"\s+", "", s or "")
+
+
+def _alert_rows(res: dict[str, Any]) -> list[dict[str, Any]]:
+    return [r for r in res.get("rows", []) if not r.get("hidden")]
 
 
 def db_only_fingerprint(rows: Iterable[dict[str, Any]]) -> str:
@@ -1883,21 +1943,26 @@ def db_only_fingerprint(rows: Iterable[dict[str, Any]]) -> str:
 
 def db_only_issue_body(res: dict[str, Any], run_url: str = "") -> str:
     w = res["window"]
-    lines = [f"원천 대조 감시가 **식약처 회수** 에서 원천 전체에 없는데 DB 에 남은 문서 **{res['db_only']}건**을 찾았다.",
+    alert = _alert_rows(res)
+    lines = [f"원천 대조 감시가 **식약처 회수** 에서 원천 전체에 없는데 DB 에 공개로 남은 문서 **{len(alert)}건**을 찾았다.",
              "",
              f"- 창(게시일): {w['start']} ~ {w['end']} · 원천 전체 {res['source_total']} = 받은 수 {res['source_received']}",
              f"- 창 안 DB {res['db_in_window']}건 중 원천에 없는 것 {res['db_only']}건 — "
-             f"옛 판 후보 {res['old_version']} · 원천에서 내려감 {res['removed']}",
+             f"이미 숨긴 옛 판 {res['hidden_old_version']}(목록 생략) · 옛 판 후보 {res['old_version']} · "
+             f"업체명 변경 {res['firm_changed']} · 원천에서 내려감 {res['removed']}",
              "", "| 게시일 | document_id | 품목 | 구분 | 원천의 같은 품목 문서 |", "|---|---|---|---|---|"]
-    for r in res["rows"][:MAX_LISTED_IN_ISSUE]:
+    if res.get("hidden_error"):
+        lines.insert(4, f"- ⚠ 숨김 목록을 못 읽어 숨김 여부를 반영하지 못했다: {res['hidden_error']}")
+    for r in alert[:MAX_LISTED_IN_ISSUE]:
         lines.append(f"| {r.get('published', '')} | `{r['document_id']}` | {_md_cell(r.get('title', ''), 60)} "
                      f"| {DB_ONLY_KIND_KO[r['kind']]} | {', '.join(r['source_same_item']) or '-'} |")
-    if len(res["rows"]) > MAX_LISTED_IN_ISSUE:
-        lines.append(f"\n…외 {len(res['rows']) - MAX_LISTED_IN_ISSUE}건(전체 목록은 실행의 source-reconcile.json 아티팩트)")
+    if len(alert) > MAX_LISTED_IN_ISSUE:
+        lines.append(f"\n…외 {len(alert) - MAX_LISTED_IN_ISSUE}건(전체 목록은 실행의 source-reconcile.json 아티팩트)")
     lines += ["", "**읽는 법**: 읽기 전용 알림이다 — 아무것도 숨기거나 고치지 않는다. 옛 판 후보는 같은 품목의 원천 문서와 "
                   "짝지어 `grm_findings_supersede_recall` 미리보기(p_apply=false)로 확인하고, 적용은 승인 뒤에 한다. "
+                  "'업체명 변경'은 새 업체명의 원천 문서가 따로 있다 — 새 판 수집·옛 판 처리는 승인 뒤에 정한다. "
                   "'원천에서 내려감'은 다음 주에 다시 보고 그때도 없을 때 처리를 정한다.",
-              "", f"<!-- db-only-fingerprint: {db_only_fingerprint(res['rows'])} -->"]
+              "", f"<!-- db-only-fingerprint: {db_only_fingerprint(alert)} -->"]
     if run_url:
         lines += ["", f"실행: {run_url}"]
     lines += ["", "_원천에 없는 DB 문서가 0 이 된 주간 실행에서 자동으로 닫힙니다._"]
@@ -1912,11 +1977,15 @@ def plan_db_only_issue(res: dict[str, Any], *, run_date: date, run_url: str = ""
             "labels": [ISSUE_LABEL_FAMILY, DB_ONLY_ISSUE_LABEL], "verdict": "db_only_" + res["status"]}
     if res["status"] != "checked":
         return {**base, "action": "keep", "reason": f"반대 방향 건너뜀 — {res.get('reason', '')}"}
-    if res["db_only"]:
+    alert = _alert_rows(res)
+    if alert:
         return {**base, "action": "open", "body": db_only_issue_body(res, run_url),
-                "fingerprint": db_only_fingerprint(res["rows"]),
-                "comment": f"주간 확인 — 원천에 없는 DB 문서 {res['db_only']}건"}
-    return {**base, "action": "close", "comment": "주간 확인 — 원천에 없는 DB 문서가 0 이라 자동으로 닫습니다."}
+                "fingerprint": db_only_fingerprint(alert),
+                "comment": f"주간 확인 — 원천에 없는데 공개로 남은 DB 문서 {len(alert)}건"
+                           f"(이미 숨긴 옛 판 {res['hidden_old_version']}건 제외)"}
+    return {**base, "action": "close",
+            "comment": f"주간 확인 — 원천에 없는데 공개로 남은 DB 문서가 0 이라 자동으로 닫습니다"
+                       f"(이미 숨긴 옛 판 {res['hidden_old_version']}건)."}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -2018,10 +2087,14 @@ def render_markdown(report: dict[str, Any]) -> str:
         else:
             lines += [f"- 창 {w['start']}~{w['end']} · 원천 전체 {dbo['source_total']} = 받은 수 {dbo['source_received']} · "
                       f"창 안 DB {dbo['db_in_window']}건 중 원천에 없음 {dbo['db_only']}건 "
-                      f"(옛 판 후보 {dbo['old_version']} · 원천에서 내려감 {dbo['removed']})"]
-            if dbo["rows"]:
+                      f"(이미 숨긴 옛 판 {dbo['hidden_old_version']} · 옛 판 후보 {dbo['old_version']} · "
+                      f"업체명 변경 {dbo['firm_changed']} · 원천에서 내려감 {dbo['removed']})"]
+            if dbo.get("hidden_error"):
+                lines += [f"- ⚠ 숨김 목록 조회 실패 — 숨김 여부 미반영: {dbo['hidden_error']}"]
+            alert = _alert_rows(dbo)
+            if alert:
                 lines += ["", "| 게시일 | document_id | 품목 | 구분 | 원천의 같은 품목 문서 |", "|---|---|---|---|---|"]
-                for r in dbo["rows"][:MAX_LISTED_IN_ISSUE]:
+                for r in alert[:MAX_LISTED_IN_ISSUE]:
                     lines.append(f"| {r.get('published', '')} | `{r['document_id']}` | {_md_cell(r.get('title', ''), 60)} "
                                  f"| {DB_ONLY_KIND_KO[r['kind']]} | {', '.join(r['source_same_item']) or '-'} |")
     return "\n".join(lines) + "\n"
@@ -2097,7 +2170,15 @@ def run(*, run_date: date, base_days: int, enf_days: int, specs: Iterable[Source
                 db_rows, db_error = load_recall_db_rows(sb_url, sb_key, window[0], window[1]), ""
             except StoreReadError as exc:
                 db_error = str(exc)
-        res = reconcile_db_only(outcome, db_rows, window=window, store_error=db_error)
+        hidden_ids: set[str] | None = None
+        hidden_error = ""
+        if db_rows is not None:
+            try:
+                hidden_ids = load_recall_hidden_raw_ids(sb_url, sb_key)
+            except StoreReadError as exc:
+                hidden_error = str(exc)
+        res = reconcile_db_only(outcome, db_rows, window=window, store_error=db_error,
+                                hidden_raw_ids=hidden_ids, hidden_error=hidden_error)
         report["db_only"] = {DB_ONLY_SPEC_KEY: res}
         plan = plan_db_only_issue(res, run_date=run_date, run_url=run_url)
         if plan is not None:

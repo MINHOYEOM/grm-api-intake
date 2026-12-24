@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import tempfile
@@ -272,7 +273,8 @@ class RunAlertTest(unittest.TestCase):
     def test_seed_write_payload(self):
         http = _FakeHttp(snapshot_rows=[], listing_rows=[])
         store = ia.Store("https://example.invalid", "k", http=http)
-        with tempfile.TemporaryDirectory() as d:
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("import_alert_candidates.send_candidates", return_value={"failed": 0, "warnings": []}):
             rep = ia.run_alert("66-40", run_date=_RUN, fetch=self._fetch_big, store=store,
                                write=True, raw_dir=Path(d))
             self.assertEqual(len(list(Path(d).glob("*.html.gz"))), 1)
@@ -285,6 +287,32 @@ class RunAlertTest(unittest.TestCase):
         self.assertEqual(payload["alert_no"], "66-40")
         self.assertEqual(len(payload["listings"]), rep["firms_unique"])
         self.assertRegex(payload["snapshot"]["sha256"], r"^[0-9a-f]{64}$")
+
+    def _run_sending(self, *, snapshot_rows=(), write=True, **send):
+        http = _FakeHttp(snapshot_rows=list(snapshot_rows), listing_rows=[])
+        store = ia.Store("https://example.invalid", "k", http=http)
+        with mock.patch("import_alert_candidates.send_candidates", **send) as sent:
+            rep = ia.run_alert("66-40", run_date=_RUN, fetch=self._fetch_big, store=store,
+                               write=write, raw_dir=None)
+        return rep, sent, http
+
+    def test_new_listings_go_to_the_brief_queue_after_the_ledger_write(self):
+        ok = {"candidates": 1, "failed": 0, "warnings": ["w"]}
+        rep, sent, http = self._run_sending(return_value=ok)
+        self.assertEqual((sent.call_count, rep["candidates"], rep["failures"]), (1, ok, []))
+        self.assertIn("w", rep["warnings"])
+        self.assertEqual(len(http.posts), 1)
+        self.assertEqual(self._run_sending(write=False)[1].call_count, 0)
+
+    def test_queue_failure_is_loud_and_a_rerun_retries_it(self):
+        rep, _, _ = self._run_sending(side_effect=RuntimeError("boom"))
+        self.assertTrue(rep["written"])
+        self.assertTrue(rep["failures"][0].startswith("db_candidates:"))
+        rep, _, _ = self._run_sending(return_value={"failed": 2, "warnings": []})
+        self.assertTrue(rep["failures"][0].startswith("db_candidates:2"))
+        same = {"run_date": _RUN, "sha256": hashlib.sha256(self._fetch_big("66-40")[0]).hexdigest()}
+        rep, sent, http = self._run_sending(snapshot_rows=[same], return_value={"failed": 0, "warnings": []})
+        self.assertEqual((rep["skipped"], sent.call_count, http.posts), ("already_applied", 1, []))
 
     def test_dry_run_does_not_post(self):
         http = _FakeHttp(snapshot_rows=[], listing_rows=[])

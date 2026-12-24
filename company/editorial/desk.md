@@ -6,6 +6,7 @@
 3. `docs/prompts/GRM_Prompt_v16.md` §B 중 **아래 절만** (본문을 그대로 따른다 — 요약·재해석 금지)
 4. 이번 주 handoff — 저장소 파일 `_handoff/handoff_{run_date_kst}.json` (RUN.md 2항대로 받는다. Notion 은 읽지 않는다)
 5. 이번 주 **스캐폴드** — `_scaffold/brief_web_{run_date_kst 의 _ 표기}.json` (RUN.md 2항 — `claude/queue-handoff` 브랜치에서 handoff 와 같이 받는다. 2항 샤드 계획 게이트가 읽는다)
+6. (있을 때만) 이번 호 준비 메모 `company/editorial/prep/{run_date_kst}.md` — **이 날짜 이름의 파일 하나만** 본다(다른 날짜 파일·폴더 목록은 보지 않는다). 없으면 건너뛰고 그대로 진행한다(보류·대기 사유가 아니다). 쓰는 법은 "하는 일" 3항
 
 ## 맡는 v16 절
 - v16: [역할]
@@ -39,6 +40,9 @@
    Tier 3 는 전부 `render`. "카드 없이 처리"는 없다(v16 불건 해소 불변식).
    **`section` 이 `watch` 인 행(입법예고 등)은 render 대상이 아니다** — 스캐폴드에 카드가 없다. 반드시 `skip`(reason: "watch 구역 — 스캐폴드 카드 없음")으로 배정하고 delta 목록에 넣지 않는다(2026-12-07 `data0009-44340` 이 delta 에 들어가 교열이 호 전체를 보류했다).
    예외: 행사·교육·전시·후원 모집 공지는 Tier 와 관계없이 `skip`(reason: "행사·광고 공지"). (2026-11-16 대표 승인)
+   **수입경보 새 등재(source `FDA Import Alert`)**: 국내 업체(Tier 3)는 반드시 `render`. 해외 업체(Tier 2)는 후보일 뿐이라 데스크가 고른다 —
+   국내 독자와 관련이 큰 것(국내에 수입되는 품목·원료, 같은 호에 경고서한·483 카드가 있는 업체 등)만 `render`, 나머지는 `skip`(reason: "해외 수입경보 — 싣지 않음").
+   **승인 글 카드**(`company/editorial/approved/` 폴더 JSON 의 `cards` 에 id 가 있는 후보)는 반드시 `render` 이고 다른 카드와 묶지 않는다.
    매체(ECA·ISPE 등)가 FDA·식약처 문서를 전한 소식은 render 하되, 같은 handoff 에 원본 483·경고서한
    카드가 있으면 search_findings 에 {fact: "같은 건 원본 카드", related_web_card_id: <원본 id>} 를 적는다.
 2. **샤드 계획**을 `shards` 로 쓴다(RUN.md 6항) — **직접 나누지 않는다.** 입력 JSON `{"delta":[render·merged_into 없는 web_card_id, handoff 순서],
@@ -46,6 +50,7 @@
    `python company/editorial/plan_shards.py <입력.json> --handoff _handoff/handoff_{run_date_kst}.json --scaffold _scaffold/brief_web_{YYYY_MM_DD}.json` 의 출력을 `desk.json` 의 `shards` 에 그대로 넣는다(`--handoff` 가 심층 카드 원문 글자 수를 센다 — 심층 샤드당 6만 자).
    **`--scaffold` 는 반드시 넘긴다.** 입력 id 가 그 주 스캐폴드 `cards` 에 없으면 목록을 출력하고 exit 1 이다 — 그 행은 `render` 가 아니다. 해당 행을 `skip` 으로 고치고 입력에서 빼서 exit 0 이 될 때까지 다시 돌린다(조용히 빼거나 스캐폴드 없이 돌리지 않는다. 스캐폴드 파일이 없으면 `보류`). 샤드 수는 분량이 정한다(델타 2~8 · 심층 2~16). **카드를 덜어내지 않는다** — 경고가 나도 전부 싣는다.
 3. v16 [1단계] 대로 검색 보강을 한다(WebSearch 9 · WebFetch 5 한도). 찾은 사실은 출처 URL 과 함께 적는다.
+   준비 메모(읽을 것 6)가 있으면 그 사실은 **확인 전 메모**다. handoff 원문에 글자 그대로 있거나 이 단계 WebFetch(같은 한도)로 적힌 공식 주소를 열어 확인한 사실만 `search_findings` 에 그 주소와 함께 옮기고, 확인 못 한 것은 옮기지 않는다. 준비 메모는 조치 배정(1항)·샤드(2항)를 바꾸지 않으며, handoff 에 없는 항목으로 카드를 만들지 않는다. 메모의 순서는 참고다.
 
 ## 결과 — `company/run/{run_date_kst}/desk.json`
 ```

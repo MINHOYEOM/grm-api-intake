@@ -333,7 +333,7 @@ body.js-search .bar{display:flex}
 .empty b{color:var(--ink);font-weight:600}
 
 /* ── 브리프 상세 ───────────────────────────────────────────────────────── */
-.detail-head{padding:50px 0 32px;border-bottom:1px solid var(--ink)}
+.detail-head{padding-top:50px;padding-bottom:32px;border-bottom:1px solid var(--ink)}
 .bk{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:500;margin-bottom:24px}
 .bk:hover{color:var(--ink)}
 .bk i.ti-arrow-left::before{content:'\2190';font-family:var(--sans)}  /* P3-4 뒤로 화살표 폰트 비의존(tofu 제거) */
@@ -349,7 +349,7 @@ body.js-search .bar{display:flex}
 .tldr .l{font-size:12px;font-weight:600;color:var(--coral-2)}  /* "이번 주 핵심" — 한글, 자간0·대문자 없음 (P2-3 대비) */
 .tldr ul{margin:14px 0 0;padding-left:0;list-style:none}
 .tldr li{margin:10px 0;font-size:17.5px;font-family:var(--serif);color:var(--ink);line-height:1.5;font-weight:400;letter-spacing:-.01em}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:52px;padding:38px 0 90px;align-items:start}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:52px;padding-top:38px;padding-bottom:90px;align-items:start}
 .toc{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;
   scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
 .toc::-webkit-scrollbar{width:7px}

@@ -223,6 +223,7 @@ def _apply_one_finding(
     주면 행별 GET 을 보내지 않는다 — 판정(원문 대조·같은 값 건너뛰기·PATCH)은 그대로다.
 
     Returns (outcome, error_detail) where outcome is one of "succeeded",
+    "ko_changed" (expected_ko_md5 가 라이브 국문과 다름 — 쓰지 않음, 2026-12-23),
     "matched_zero", "unchanged" (live row already holds these values -- no
     PATCH sent, 2026-11-20), or "errored" -- the same three-way accounting the previous
     single-PATCH design produced. No request URL ever carries finding_text
@@ -254,6 +255,12 @@ def _apply_one_finding(
             return "errored", f"finding_id={finding_id} restore item has empty translation_method"
     elif kind:
         return "errored", f"finding_id={finding_id} unknown item kind"
+    # 0b) expected_ko_md5(선택) — 준비한 시점의 라이브 국문 md5. 칸이 없으면 종전 동작(검사 없음).
+    expected_ko_md5 = item.get("expected_ko_md5")
+    if expected_ko_md5 is not None and not (
+        isinstance(expected_ko_md5, str) and _MD5_RE.fullmatch(expected_ko_md5)
+    ):
+        return "errored", f"finding_id={finding_id} expected_ko_md5 is not a 32-char lowercase md5"
 
     # 1) Fetch the live row by primary key (short URL). finding_id is the
     #    findings PK, so this returns 0 or 1 rows.
@@ -310,6 +317,19 @@ def _apply_one_finding(
     live = live_matches[0]
     if all(k in live for k in body) and all(str(live.get(k) or "") == v for k, v in body.items()):
         return "unchanged", ""
+    # [국문 대조 · 2026-12-23] expected_ko_md5 가 있으면, 쓰기 직전에 읽은 라이브 국문의 md5 와 같을 때만 쓴다.
+    # 다르면(준비 뒤 다른 묶음·사람이 국문을 바꿈) 그 행은 건너뛰고 실행을 실패로 표시한다 — 적용 순서가
+    # 뒤집힌 묶음이 앞 묶음의 수정을 조용히 덮는 일을 막는다. 같은 값으로 이미 반영된 행은 위에서
+    # unchanged 로 끝나므로 재실행(outbox 를 매 실행 다시 읽음)에서 오경보가 없다. 빈 국문의 첫 번역은
+    # expected_ko_md5=md5('') 로 쓰거나 칸을 빼면 된다. 비교와 쓰기 사이는 PostgREST 만으로 원자화할 수 없다
+    # (국문 전체를 URL 필터에 못 싣는다) — 그 틈은 GET 직후 한 번의 PATCH 왕복(수십 ms)으로 좁을 뿐이다.
+    if expected_ko_md5 is not None:
+        live_ko_md5 = _md5_text(str(live.get("finding_text_ko") or ""))
+        if live_ko_md5 != expected_ko_md5:
+            return "ko_changed", (
+                f"finding_id={finding_id} live finding_text_ko changed since the batch was prepared "
+                f"(expected md5 {expected_ko_md5}, live {live_ko_md5}) — skipped, not written"
+            )
     _status, prows, perr = _send_findings_request(
         "patch",
         base_url,
@@ -343,6 +363,28 @@ def _apply_one_finding(
 #   · 시간 예산: 넘기 전에 스스로 멈추고 incomplete·items_remaining 을 적고 **적색(exit 1)** 으로 끝낸다.
 #     반영은 멱등이라(같은 값은 PATCH 안 함) 다음 실행이 남은 것부터 자연히 이어 받는다.
 DEFAULT_LOOKUP_BATCH = 50
+
+
+_CONTENT_KEYS = ("finding_text", "finding_text_ko", "translation_method", "kind", "finding_text_old_md5", "expected_ko_md5")
+
+
+def _in_file_conflicting_ids(items: list[dict[str, Any]]) -> set[str]:
+    """한 파일 안에서 같은 finding_id 가 둘 이상이면서 쓰는 내용(원문·국문·방식·종류·md5 칸)이 다른 id 의 집합.
+
+    내용이 같은 중복은 충돌이 아니다(둘째는 unchanged 로 끝난다). 한 id 에 restore 항목과 일반 항목이 같이 있으면
+    종류(kind)가 달라 충돌로 센다 — 어느 쪽을 쓸지 정할 수 없으니 둘 다 쓰지 않는다.
+    """
+    first: dict[str, tuple] = {}
+    bad: set[str] = set()
+    for it in items:
+        fid = str(it.get("finding_id") or "")
+        if not fid:
+            continue
+        sig = tuple(str(it.get(k) or "") for k in _CONTENT_KEYS)
+        if fid in first and first[fid] != sig:
+            bad.add(fid)
+        first.setdefault(fid, sig)
+    return bad
 
 
 def _postgrest_in(values: list[str]) -> str:
@@ -405,6 +447,8 @@ def apply_outbox(
         "items_succeeded": 0,
         "items_matched_zero": 0,
         "items_unchanged": 0,   # 2026-11-20: 라이브가 이미 같은 값 — PATCH 안 보냄(쓰기 0)
+        "items_superseded_by_newer": 0,  # 2026-12-23: 더 새 파일에 같은 finding_id 가 있어 옛 파일의 행을 건너뜀(실패 아님)
+        "items_ko_changed": 0,  # 2026-12-23: expected_ko_md5 가 라이브 국문과 달라 건너뜀(쓰기 0, 실행 실패)
         "items_errored": 0,
         "lookup_requests": 0,
         "incomplete": False,
@@ -419,6 +463,13 @@ def apply_outbox(
 
     paths, _load_errors = _load_outbox_files(outbox_dir)
     report["files_scanned"] = len(paths)
+    # [옛 파일이 새 국문을 되돌리는 일 막기 · 2026-12-23] 파일은 이름 역순(새것 먼저)으로 처리한다. 같은 finding_id 가
+    # 더 새 파일에 이미 나왔으면 옛 파일의 그 행은 쓰지 않는다(새 행의 결과가 성공·unchanged·ko_changed·matched_zero·
+    # errored 어느 쪽이든 옛 파일이 대신 쓰지 않는다). 시간 예산으로 중간에 멈추면 그 뒤 파일은 통째로 처리하지
+    # 않으므로(아래 incomplete 분기) 옛 파일이 새 파일보다 먼저 쓰는 일은 없다.
+    # ★파일 이름 순서가 곧 새 묶음 순서다: 같은 날짜 안에서는 이름 사전순이므로, 뒤 묶음의 이름이 앞 묶음보다
+    #   사전순으로 뒤에 오게 지을 것(예: 2026-12-23-a-…, 2026-12-23-b-…). 옛 묶음 파일은 반영 뒤 applied/ 로 옮긴다.
+    seen_in_newer: set[str] = set()
 
     for path in paths:
         items, parse_err = _parse_outbox_file(path)
@@ -430,6 +481,8 @@ def apply_outbox(
             report["items_remaining"] += len(items)
             continue
 
+        file_ids = {str(i.get("finding_id") or "") for i in items}
+        dup_conflicts = _in_file_conflicting_ids(items)   # 같은 파일 안 같은 id·다른 내용 → 둘 다 쓰지 않음
         live: dict[str, list[dict[str, Any]]] | None = None
         if batch_size > 0 and not dry_run and items:
             live, sent, perr = _prefetch_live_rows(
@@ -445,6 +498,16 @@ def apply_outbox(
                 report["items_remaining"] += len(items) - idx
                 break
             report["items_total"] += 1
+
+            fid = str(item.get("finding_id") or "")
+            if fid in seen_in_newer:
+                report["items_superseded_by_newer"] += 1
+                continue
+            if fid in dup_conflicts:
+                report["items_errored"] += 1
+                report["errors"].append(
+                    f"{path.name}: finding_id={fid} appears more than once in this file with different content — not written")
+                continue
 
             if dry_run:
                 report["items_succeeded"] += 1
@@ -468,9 +531,13 @@ def apply_outbox(
                 report["items_matched_zero"] += 1
             elif outcome == "unchanged":
                 report["items_unchanged"] += 1
+            elif outcome == "ko_changed":
+                report["items_ko_changed"] += 1
+                report["errors"].append(f"{path.name}: {detail}")
             else:
                 report["items_errored"] += 1
                 report["errors"].append(f"{path.name}: {detail}")
+        seen_in_newer |= file_ids   # 이 파일보다 옛 파일은 이 id 들을 쓰지 않는다
 
     if report["incomplete"]:
         report["errors"].append(

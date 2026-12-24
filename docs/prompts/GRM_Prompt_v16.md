@@ -332,6 +332,7 @@ Tier 처리(카드 채택 — v15.8 의미론 유지):
 - Tier 3: 반드시 채택(최우선). 13개 카테고리 미매칭이어도 채택.
 - Tier 2: 채택 기본. 단 QA Relevance=Unrelated 이고 13개 카테고리·제조/품질 관련성이 모두
   없으면 생략 가능(M2 기록·Status=Skipped).
+  예외: 해외 업체의 `FDA Import Alert`(Tier 2)는 후보다 — 편집이 고른 것만 싣는다(국내 업체는 Tier 3 라 반드시 채택).
 - Tier 1: 카드 생략 — M2 모니터링 로그에만 기록, Status=Skipped. 단 WebSearch 에서 동일
   사안이 발견되면 채택 재검토.
 생략된 row 의 `render_order` 자리는 공백으로 둔다(순서 재배열 금지 — 남은 카드를 render_order
@@ -511,6 +512,7 @@ run-log 에 "신규 검색 이벤트 {N}건 · Watch {M}건 — v1.1 watch[] def
   | `행정처분` | `위반:` · `경위:`(날짜·수치) · `처분:`(기간·대상 품목) · `근거:`(법령) |
   | 회수(`회수·판매중지`·`Recall`·`Recall(HC)`·`Recall(UK)`) | `사유:` · `제품·범위:`(제조번호·품목 수) · `등급:`(FDA·HC·MHRA) 또는 `구분:`(식약처 강제·영업자) · `조치:`(있을 때만) |
   | `지침·안내서`·`고시·개정법령`·`규제 소식` | `바뀌는 것:` · `적용 대상:` · `시행일:` 또는 `의견 기한:` |
+  | `FDA 수입경보` | `적용 조항:`(경보 공통 문구의 조항 — 업체의 위반으로 쓰지 않는다) 또는 `사유:`(`listing_notes` 에 그 업체의 사유가 적혔을 때만) · `당국 조치:` · `이전 기록:`(`other_listed_sites`·`related_records` 가 있을 때) |
   | `WHO` | `결론:`(수용 가능 여부·유효기간) · `실사 기간:` · `지적 분야:`(있을 때) |
   회수 `사유:` 는 원문 사유어 그대로(한 단어면 한 단어 — "성상"에 설명을 붙이지 않는다). 영어 사유
   (`Product quality`)는 "제품 품질 — (구체 사유)"로 옮긴다. 등급 설명("최고 위해 등급")은 쓰지 않는다.
@@ -519,7 +521,12 @@ run-log 에 "신규 검색 이벤트 {N}건 · Watch {M}건 — v1.1 watch[] def
   영문 `en.key_facts` 머리말: Observation N / Violation N / Response and FDA's assessment / Agency action /
   Critical / Major / Other / Finding N / Outcome / Follow-up / Violation / Timeline / Sanction / Basis /
   Reason / Product and scope / Class / Type / What changes / Applies to / Effective date / Comment deadline /
-  Conclusion / Inspection period / Areas cited.
+  Conclusion / Inspection period / Areas cited / Cited provision / Earlier records.
+  ★[FDA 수입경보] ① 인용문(`import_alert_charge`)은 경보에 오른 모든 업체에 같은 문구다. "이 업체가 CGMP 를 위반했다"로
+  옮기지 않고 조항만 적는다. ② 제목·요약에 **어느 공장**인지(`sites` 주소) 적는다. ③ `other_listed_sites` 가 있으면 먼저 오른
+  **다른 공장**임을 주소와 날짜로 밝힌다. ④ `related_records` 는 업체 이름으로만 이은 기록이다. `site_address` 가 이번 공장과
+  다르면 "다른 공장(주소)의 기록"이라고 쓰고, `site_address` 가 없으면 "같은 이름의 기록"까지만 쓴다. 이번 등재의 원인·후속으로
+  잇지 않는다. ⑤ 날짜는 `event_date`(FDA 게시일)를 쓴다.
   prose_input 의
   w2_facts/quote_lines/issue_or_reason/product/action/deadline/body_excerpt 와 코드 `facts`/`quotes`
   에 있는 사실만. 그 카드의 사실만(다른 카드·tldr·타 업체 위반유형 차용 금지). 위반내용·사유는 포괄어

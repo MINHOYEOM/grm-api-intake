@@ -150,6 +150,9 @@ from grm_taxonomy import (
     _phrase_any,
     compute_modality,
     compute_osd_relevance,
+    compute_document_relevance,
+    agency_quality_title,
+    fr_quality_title,
     compute_relevance,
     is_korean_non_pharma_domain,
     is_veterinary_domain,
@@ -1479,11 +1482,17 @@ def compute_signal_tier(source: str, type_or_class: str, qa_relevance: str,
         osd_relevance  : compute_osd_relevance 결과 ("Direct" 등)
         text_parts     : 키워드 매칭 대상 텍스트 (제목·본문·카테고리 등)
 
-    ⚠️ 반환값·판정은 종전과 동일하다. 이 래퍼는 `TIER_OBSERVER` 에 판정 근거를 기록만 한다
+    ⚠️ text_parts 의 첫 값은 제목이다(EMA·WHO 제목 바닥이 그것만 본다). 그 밖의 판정은
+    `compute_signal_tier_detail` 과 같다. 이 래퍼는 `TIER_OBSERVER` 에 판정 근거를 기록만 한다
     (관측 실패가 수집을 죽이면 안 되므로 기록은 예외를 밖으로 내보내지 않는다).
     """
     decision = compute_signal_tier_detail(
         source, type_or_class, qa_relevance, osd_relevance, *text_parts)
+    # EMA·WHO 품질 제목의 바닥(Tier 1 만 올린다). 식약처는 식품·의료기기 제외어를 함께 봐야 해서 `_mfds_tier` 가 한다.
+    if (source in (SOURCE_EMA, SOURCE_WHO) and decision.tier == "Tier 1" and qa_relevance != "Unrelated"
+            and agency_quality_title(source, text_parts[0] if text_parts else "")):
+        decision = TierDecision("Tier 2", "agency_quality_title",
+                                t2_matches=decision.t2_matches, t3_matches=decision.t3_matches)
     record_tier_decision(decision, source, " ".join(t for t in text_parts if t))
     return decision.tier
 
@@ -1620,6 +1629,14 @@ def collect_federal_register(start: date, end: date) -> tuple[list[IntakeItem], 
         return items, str(e)
 
 
+def fr_title_floor(decision: TierDecision, title: str, relevance: str) -> TierDecision:
+    """연방관보 품질 제목의 Tier 2 바닥. Tier 1 만 올리고, 제외 도메인(Unrelated)과 내리는 일은 없다."""
+    if decision.tier != "Tier 1" or relevance == "Unrelated" or not fr_quality_title(title):
+        return decision
+    return TierDecision("Tier 2", "fr_quality_title",
+                        t2_matches=decision.t2_matches, t3_matches=decision.t3_matches)
+
+
 def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     doc_id = str(r.get("document_number") or "").strip()
     title = (r.get("title") or "").strip()
@@ -1631,9 +1648,12 @@ def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     comments_close = _safe_date_iso((r.get("comments_close_on") or "").strip(),
                                     context=f"FR/{doc_id}/comments_close")
 
-    relevance = compute_relevance(title, abstract, doc_type)
-    tier = compute_signal_tier(SOURCE_FR, doc_type, relevance, "N/A",
-                               title, abstract, doc_type)
+    relevance = compute_document_relevance(title, abstract, doc_type)
+    decision = fr_title_floor(
+        compute_signal_tier_detail(SOURCE_FR, doc_type, relevance, "N/A", title, abstract, doc_type),
+        title, relevance)
+    record_tier_decision(decision, SOURCE_FR, " ".join(t for t in (title, abstract, doc_type) if t))
+    tier = decision.tier
 
     return IntakeItem(
         source=SOURCE_FR,
@@ -1782,7 +1802,7 @@ def _recall_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     date_iso = _safe_date_iso(report_date_raw, context=f"Recall/{recall_number}")
 
     headline = product or firm or recall_number
-    relevance = compute_relevance(product, reason, firm, distribution, product_type)
+    relevance = compute_document_relevance(product, reason, firm, distribution, product_type)
     osd_rel = compute_osd_relevance(r)
     tier = compute_signal_tier(SOURCE_RECALL, classification, relevance, osd_rel,
                                product, reason, firm, distribution, product_type)
@@ -1931,11 +1951,11 @@ def collect_rss_feed(spec: RssFeedSpec, start: date,
                 _record_rss_exclusion(spec, doc_id, f)
                 continue
             if spec.uses_category:
-                relevance = compute_relevance(f.title, f.description, f.category)
+                relevance = compute_document_relevance(f.title, f.description, f.category)
                 tier = compute_signal_tier(spec.source, f.type_or_class, relevance,
                                            "N/A", f.title, f.description, f.category)
             else:
-                relevance = compute_relevance(f.title, f.description)
+                relevance = compute_document_relevance(f.title, f.description)
                 tier = compute_signal_tier(spec.source, f.type_or_class, relevance,
                                            "N/A", f.title, f.description)
             items.append(IntakeItem(
@@ -2236,7 +2256,7 @@ def _is_ispe_gmp_relevant(f: _RssItemFields) -> bool:
     동일 철학으로 정밀도를 우선 — Board 후보/Member Spotlight 류는 카테고리 키워드
     미매칭 → "Pending" 판정 → 탈락.
     """
-    return compute_relevance(f.title, f.description) in ("Likely", "Possible")
+    return compute_document_relevance(f.title, f.description) in ("Likely", "Possible")
 
 
 _EMA_FEED_SPEC = RssFeedSpec(
@@ -2339,7 +2359,7 @@ def ema_json_supplement_items(start: date, end: date, rss_items: list[IntakeItem
         if d.published > cutoff:
             continue
         type_or_class = "EMA News" if "/en/news/" in d.url else "EMA Guideline"
-        relevance = compute_relevance(d.title, "")
+        relevance = compute_document_relevance(d.title, "")
         tier = compute_signal_tier(SOURCE_EMA, type_or_class, relevance, "N/A", d.title, "")
         out.append(IntakeItem(
             source=SOURCE_EMA, document_id=d.document_id, date_iso=d.published, headline=d.title,
@@ -2733,7 +2753,7 @@ def eca_site_supplement(start: date, end: date) -> tuple[list[_RssItemFields], s
 
 
 def _eca_site_item(f: _RssItemFields) -> IntakeItem:
-    relevance = compute_relevance(f.title, f.description)
+    relevance = compute_document_relevance(f.title, f.description)
     tier = compute_signal_tier(SOURCE_ECA, f.type_or_class, relevance, "N/A", f.title, f.description)
     return IntakeItem(
         source=SOURCE_ECA,
@@ -3013,7 +3033,9 @@ def _wl_body_region(text: str) -> tuple[int, int, int] | None:
 # 서한)는 폴백 앵커 `adulterated` 가 셋째 문장에서 걸려 첫 단락("Your firm is currently
 # registered as a supplier …")을 통째로 잃었다. 그래서 ① 폴백 층은 서한 첫머리(`Dear …:`
 # 인사말 뒤)부터, ② 그 밖에는 앵커가 든 문장의 첫머리로 물러선다.
-_WL_SALUTATION_RE = re.compile(r"\bDear\s+[^:]{1,120}?:\s*")
+# [2026-12-23] `https:` 의 콜론은 인사말의 끝이 아니다 — 콜론 없는 인사말 뒤 첫 콜론이 웹사이트 주소이면 본문이
+# '//website.com/…' 로 시작하고 첫 문장 앞머리를 잃었다. `(?!//)` 로 막고, 그때는 아래 저장 폴백이 서한 제목부터 담는다.
+_WL_SALUTATION_RE = re.compile(r"\bDear\s+[^:]{1,120}?:(?!//)\s*")
 _WL_SENTENCE_BREAK_RE = re.compile(r"[.!?:][\"”')\]]?\s+(?=[\"“(\[]?[A-Z0-9])")
 # 마침표가 문장 끝이 아닌 약어(뒤에 대문자가 와도 문장이 이어진다).
 _WL_ABBREV_TAIL_RE = re.compile(
@@ -3025,7 +3047,7 @@ _WL_SENTENCE_LOOKBACK = 500   # 이보다 먼 마침표는 같은 문장이 아�
 # [인사말 없는 서한 2026-11-24] 'Dear' 없이 `RE: 721806 Bernard Gramlich:` 로 시작하는 서한(미승인 의약품 인터넷 판매·
 # 펩타이드·SARMs 등)은 위 정규식에 안 걸려 첫 단락이 '인사말 뒤'로 인정받지 못했다 — 폴백 앵커('violations')가 결론
 # 단락('Conclusion The violations cited …')에서 처음 걸려 **본문이 'Conclusion' 으로 시작**하고 위반 서술이 통째로 빠졌다.
-_WL_RE_SALUTATION_RE = re.compile(r"\bRE:\s+(?:[A-Za-z#.\- ]{0,24})?\d{5,7}\b[^:]{0,160}?:\s*")
+_WL_RE_SALUTATION_RE = re.compile(r"\bRE:\s+(?:[A-Za-z#.\- ]{0,24})?\d{5,7}\b[^:]{0,160}?:(?!//)\s*")
 
 
 # [인사말 없는 서한 2 · 2026-12-23] 원격진료·조제약 광고 서한(2025-09-09·2026-02-20 묶음 86건)은 'Dear' 도 'RE:' 도 없이
@@ -3112,13 +3134,20 @@ _WL_REFERENCE_SALUTATION_RE = re.compile(
     r"\bWARNING LETTER\s+Reference\s+[Nn]umber:\s+[A-Za-z0-9#.\- ]{1,40}?\s+To\s+[^:]{1,160}?:\s+(?=[A-Z])")
 
 
-def _wl_storage_opening(text: str) -> int | None:
-    """저장 본문의 첫 글자(인사말 바로 뒤). 모르는 인사말이면 None — 판정 구간부터 저장한다."""
+_WL_TITLE_RE = re.compile(r"\bWARNING LETTER\b")
+
+
+def _wl_storage_opening(text: str, before: int) -> int | None:
+    """저장 본문의 첫 글자(인사말 바로 뒤). 모르는 인사말이면 `before`(판정 구간) 앞의 첫 서한 제목부터 —
+    받는 이 주소가 함께 담기더라도 서한 앞부분을 말없이 버리지 않는다. 제목도 없으면 None."""
     opening = _wl_letter_opening(text)
     if opening is not None:
         return opening
     m = _WL_REFERENCE_SALUTATION_RE.search(text)
-    return m.end() if m else None
+    if m:
+        return m.end()
+    m = _WL_TITLE_RE.search(text, 0, before)
+    return m.start() if m else None
 
 
 def _extract_wl_body_excerpt(html_text: str) -> str:
@@ -3142,7 +3171,7 @@ def _extract_wl_body_full(html_text: str) -> WlBody:
     kept = bool(text[head:cut].strip())
     main_at = head if kept or cut == resume else resume
     main_at += len(text[main_at:]) - len(text[main_at:].lstrip())
-    opening = _wl_storage_opening(text)
+    opening = _wl_storage_opening(text, main_at)
     base = opening if opening is not None and opening < main_at else main_at
     return WlBody(text[base:], main_at - base, (cut - base, resume - base) if kept and cut != resume else None)
 
@@ -3291,6 +3320,21 @@ _WL_SECTION_LIST_RE = re.compile(
 _WL_SECTION_TOKEN_RE = re.compile(r"\d{3}[A-Za-z]?(?:\([0-9A-Za-z]{1,6}\))*")
 _WL_PHS_ACT_RE = re.compile(r"\s*of the (?:Public Health Service Act|PHS Act)\b")
 _WL_BODY_HEAD_TRUNCATED_RE = re.compile(r"^\s*(?:Specifically,|\d{1,2}\s+As described|Conclusion\b)")
+
+
+# [2026-12-23] 저장 본문의 첫머리가 서한의 시작이 아닌 형태. 중간부터 시작한 50통의 첫 문장을 읽고 정했다: 앞말을 잇는
+# 접속어, 소문자·주소 조각, 실사 중의 일을 이야기하는 문장, 그리고 모르는 인사말이라 제목부터 담은 본문(양식 추가 필요).
+_WL_BODY_OPENING_LOST_RE = re.compile(
+    r"^(?:\d{1,2}\s+)?(?:[a-z/]|WARNING LETTER\b"
+    r"|(?:However|Furthermore|Additionally|In addition|Although|As such|Therefore|For example|Finally|Specifically|Conclusion"
+    r"|An example of|Among the|These violations|You should take|As described below|As previously|Evidence obtained"
+    r"|The results of|The claims on|We observed that you also|This inspection resulted|CGMP requirements when"
+    r"|During (?:the|our) inspection)\b)")
+
+
+def wl_body_opening_lost(text: str) -> bool:
+    """저장 본문(머리말 포함 전문)이 서한의 첫 문장이 아닌 곳에서 시작하는 듯한가 — 매일 점검용."""
+    return bool(_WL_BODY_OPENING_LOST_RE.match(" ".join(text[:400].split())))
 
 
 def wl_body_head_truncated(text: str) -> bool:
@@ -4065,7 +4109,7 @@ def build_wl_item(
     date_iso = _parse_wl_date(posted_raw) or _parse_wl_date(letter_date_raw)
     headline = subject or firm or "FDA Warning Letter"
     doc_id = _stable_doc_id(SOURCE_FDA_WL, firm, wl_href or FDA_WL_URL, date_iso)
-    relevance = compute_relevance(headline, subject, issuing_office)
+    relevance = compute_document_relevance(headline, subject, issuing_office)
     # [WL tier 2단 판정 2026-08-31] 1차 = 인덱스 행(subject·부서)만. 최종 판정은 본문을 본
     # 뒤 내리므로 여기서는 **기록하지 않는 순수 함수**를 쓴다 — `record_tier_decision` 참조.
     tier_decision = compute_signal_tier_detail(
@@ -5073,7 +5117,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 import mfds_recall_existing_ids
                 mfds_recall_items = mfds_recall.apply_stable_ids(
                     mfds_recall_items,
-                    mfds_recall_existing_ids.fetch_existing_stable_ids(enf_start, end)
+                    mfds_recall_existing_ids.fetch_existing_recall_index(enf_start, end)
                     if mfds_recall_items else {},
                     recall_health)
                 recall_health["collected_ids"] = [i.document_id for i in mfds_recall_items]

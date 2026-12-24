@@ -322,7 +322,16 @@ FINDING_SCHEMA_VERSION = "grm-finding/v1"
 #   4) 비용 실측: 전 24,876행 중 (1)이 1행, (2)가 13행을 캐치올에서 회수하고 4행을
 #      재배치한다. **캐치올로 역행하는 행 0 · FDA/캐나다 레인 이동 0.**
 #   5) 카테고리 코드·라벨·개수(20) 불변. v1~v9-tagged 레코드는 그대로 유효하다.
-TAXONOMY_VERSION = "grm-finding-taxonomy/v10"
+#
+# grm-finding-taxonomy/v11 change log (2026-12-24 · '기타 품질시스템' 원문 점검):
+#   1) 앞의 규칙이 모두 비껴간 뒤 **캐치올로 떨어지기 직전에만** 보는 마지막 단계를 둔다(_LAST_STEP_RULES).
+#      키워드 목록에 단어를 더하면 앞선 분류가 이미 맞게 앉은 행을 가져가지만, 여기서는 구조적으로 그럴 수 없다.
+#   2) 캐나다 실사 지적은 고정 문장의 조합이다. 첫 문장을 종류별로 읽고 분류를 정했다. 판단이 갈리는 문장
+#      (반품 재판매 평가·완제 육안검사·격리구역·수탁자 감독)은 캐치올에 둔다.
+#   3) 식약처 회수 공표(document_type=recall-quality)의 품질 부적합 사유는 complaint_recall 로 둔다. 같은 사유가
+#      원문에 '회수'가 적혀 있다는 이유만으로 이미 그리 분류돼 있었다. 문서 종류를 알 때만 적용한다.
+#   4) 카테고리 코드·라벨·개수(20) 불변. v1~v10-tagged 레코드는 그대로 유효하다.
+TAXONOMY_VERSION = "grm-finding-taxonomy/v11"
 TAXONOMY_VERSIONS: tuple[str, ...] = (
     "grm-finding-taxonomy/v1",
     "grm-finding-taxonomy/v2",
@@ -334,6 +343,7 @@ TAXONOMY_VERSIONS: tuple[str, ...] = (
     "grm-finding-taxonomy/v8",
     "grm-finding-taxonomy/v9",
     "grm-finding-taxonomy/v10",
+    "grm-finding-taxonomy/v11",
 )
 
 RAW_SIGNAL_REQUIRED_FIELDS = (
@@ -1033,7 +1043,110 @@ def _repair_adhesion(haystack: str) -> str:
     return _ADHESION_RE.sub(_ADHESION_PREFIX + " ", haystack)
 
 
-def classify_finding_category(text: str) -> str:
+# 캐치올로 떨어지기 직전에만 보는 규칙(v11). 캐나다 고정 문장은 글의 **첫머리**에서만 맞춘다.
+_LAST_STEP_RULES: tuple[tuple[str, "re.Pattern[str]"], ...] = tuple(
+    (code, re.compile("(?:" + "|".join(heads) + ")")) for code, heads in (
+        ("documentation_records", (
+            "the handling of standard operating procedures",
+            "the system for reviewing, revising, and approving standard",
+            "the traceability, legibility", "the recorded information",
+            "the controls were inadequate for creating", "the master production documents", "the master formula",
+            "documents were not available", "the retention time for records", "no records were available",
+            "the distribution records")),
+        ("quality_unit_oversight", (
+            "the implementation of a self-inspection", "the written self-inspection",
+            "the assessment to release finished", "senior management",
+            "the responsibilities for annual product quality")),
+        ("qc_lab_controls", (
+            "the receipt, preparation, and/or handling of reagents",
+            "the availability or the content of the authentic certificate",
+            "the evidence required to demonstrate compliance with finished", "the written specifications were",
+            "complete testing was not", "the confirmatory tests", "periodic confirmatory testing",
+            "the written procedures and records for retaining", "the company did not retain large enough",
+            "tests were not performed according",
+            "lots or batches of finished product (?:were not examined|did not comply)",
+            "the sampling, testing, and/or specifications for total", "the suitability of the culture media",
+            "the expiry date of the prepared culture", "the company did not test the effectiveness of antimicrobial")),
+        ("contamination_control", (
+            "the availability, implementation, and/or quality of the written sanitation",
+            "the implementation and/or the effectiveness of the sanitation", "the written sanitation program",
+            "the written hygiene program")),
+        ("computer_system_validation", ("the electronic system was not validated",)),
+        ("data_integrity", ("the controls put in place for electronic signatures",)),
+        ("environmental_monitoring", (
+            "the monitoring procedures for microbial", "the environmental sampling methods",
+            "the airborne particle monitoring", "the company did not set appropriate alert and action")),
+        ("process_validation", ("critical production processes were not validated",)),
+        ("equipment_facility", (
+            "the premises were not", "the doors, windows", "the working spaces", "water treatment plants",
+            "the purified water system", "the .water for injection", "measuring devices were not",
+            "the labelling of outlets", "the production areas were not restricted")),
+        ("training_personnel", ("the education, experience",)),
+    )
+)
+_RECALL_QUALITY_FAILURE_RE = re.compile(
+    r"중금속|카드뮴|이산화황|곰팡이 ?독소|성상|정량법|순도 ?시험|함량|붕해|용출|회분|분진 ?포집"
+    r"|미생물 ?(?:한도|시험)|확인 ?시험|관능|품질 ?부적합|품질 ?우려|이물 ?혼입")
+
+
+# 문서 종류별 마지막 규칙(v11). '기타'로 남은 FDA 483 관찰과 식약처 지적을 읽고 정했다. 위에서부터 먼저 맞는 것을 쓴다.
+# 다른 종류의 글(경고서한 등)에는 쓰지 않는다 — 같은 낱말이 거기서는 다른 뜻으로 나온다.
+_LAST_STEP_MFDS_SHARED: tuple[tuple[str, str], ...] = (
+    ("regulatory_reporting", r"(?:재평가|재심사|실적).{0,40}(?:미제출|제출하지)"),
+    ("data_integrity", r"데이터 ?완전성"),
+)
+_LAST_STEP_BY_DOCUMENT: dict[str, tuple[tuple[str, "re.Pattern[str]"], ...]] = {
+    document_type: tuple((code, re.compile(rule)) for code, rule in rules)
+    for document_type, rules in {
+        "483": (
+            ("deviation_capa", r"corrective (?:and preventive )?action|preventive action|non-?conforming"),
+            ("qc_lab_controls", r"analytical method|sampling (?:method|plan)|retain sample|system suitability"
+                                r"|reference standard|\bpotency\b|laborato1y"),
+            ("aseptic_sterility_assurance", r"(?=.*iso ?-?5).*(?:non-?classified|unclassified|non-?sterile)"),
+            ("process_validation", r"results cannot be fully verified"),
+            ("documentation_records", r"made concurrently|records.{0,60}readily available"),
+            ("quality_unit_oversight", r"quality assurance (?:procedures|inadequate|oversight|review)"
+                                       r"|organizational structure"),
+            ("regulatory_reporting", r"adverse (?:drug )?(?:experience|event)"),
+            ("documentation_records", r"document control|critical documents|written documents"
+                                      r"|documentation is complete"),
+            ("contamination_control", r"insanitary|unsanitary"),
+            ("stability_storage", r"not stored under|failure to store"),
+            ("environmental_monitoring", r"non-?viable|environmental sampling conducted"),
+            ("training_personnel", r"\btrained\b|raining required"),
+        ),
+        "gmp-inspection": _LAST_STEP_MFDS_SHARED + (
+            ("computer_system_validation", r"백업|접근 ?권한|컴퓨터 ?시스템|컴퓨터화|전자 ?문서|메타 ?데이터"),
+            ("material_supplier_control", r"(?:수탁|위탁).{0,30}(?:평가|업체|시험)"),
+            ("quality_unit_oversight", r"출하 ?승인|자율 ?점검|gmp ?위원회"),
+            ("aseptic_sterility_assurance", r"멸균|무균"),
+            ("documentation_records", r"기록[할하을]|문서[를화의]|정본|로그북|기록 ?관리"),
+            ("qc_lab_controls", r"^(?!.*(?:필터|기록|백업|위탁|멸균|문서)).*"
+                                r"(?:시험(?:을|생략|주기| ?(?:결과|절차|항목|방법))"
+                                r"|(?:확인|품질|입고|출하|한도) ?시험)"),
+            ("equipment_facility", r"방충|방서|건물"),
+        ),
+        "admin-action": _LAST_STEP_MFDS_SHARED,
+    }.items()
+}
+
+
+def _last_step_category(haystack: str, document_type: str) -> str:
+    if document_type == "recall-quality" and _RECALL_QUALITY_FAILURE_RE.search(haystack):
+        return "complaint_recall"
+    head = " ".join(haystack.split())
+    for code, rule in _LAST_STEP_BY_DOCUMENT.get(document_type, ()):
+        if rule.search(head):
+            return code
+    return next((code for code, rule in _LAST_STEP_RULES if rule.match(head)), "other_quality_system")
+
+
+def last_step_category(text: str, document_type: str) -> str:
+    """앞 규칙을 건너뛰고 마지막 단계만 본다 — 이미 '기타'로 저장된 행을 옮길 때 쓴다."""
+    return _last_step_category(_text(text).lower(), document_type)
+
+
+def classify_finding_category(text: str, document_type: str = "") -> str:
     """Deterministic v6 keyword+pattern classifier.
 
     The order of FINDING_TAXONOMY is part of the contract.  It gives highly
@@ -1072,7 +1185,7 @@ def classify_finding_category(text: str) -> str:
             return category.code
         if any(_pattern_matches(haystack, pattern) for pattern in category.patterns):
             return category.code
-    return "other_quality_system"
+    return _last_step_category(haystack, document_type)
 
 
 # FIND-1 M10a: FDA 483 페이지 넘김 헤더(양식 라벨·값 인터리브) 스크럽. 483 PDF 는 페이지가
@@ -1334,7 +1447,8 @@ def finding_from_raw_signal(
 ) -> dict[str, Any]:
     """Build one grm-finding/v1 record from a validated raw signal."""
     text = _text(finding_text)
-    category = category_code or classify_finding_category(text)
+    document_type = normalize_document_type(_text(raw_signal.get("source")), _text(raw_signal.get("source_kind")))
+    category = category_code or classify_finding_category(text, document_type)
     finding_id = "finding-" + stable_hash({
         "schema_version": FINDING_SCHEMA_VERSION,
         "raw_signal_id": raw_signal.get("raw_signal_id"),
@@ -1348,7 +1462,7 @@ def finding_from_raw_signal(
         "raw_signal_id": _text(raw_signal.get("raw_signal_id")),
         "source": _text(raw_signal.get("source")),
         "agency": agency_from_source(_text(raw_signal.get("source"))),
-        "document_type": normalize_document_type(_text(raw_signal.get("source")), _text(raw_signal.get("source_kind"))),
+        "document_type": document_type,
         "document_id": _text(raw_signal.get("document_id")),
         "published_date": _text(raw_signal.get("published_date")),
         # 우리가 확보한 날(위)과 규제기관이 실사한 날(아래)은 다른 축이다.

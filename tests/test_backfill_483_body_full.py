@@ -243,6 +243,7 @@ class LimitStarvationTest(unittest.TestCase):
                 mock.patch.object(bb, "fetch_ledger_ids", return_value=set()), \
                 mock.patch.object(bb, "fetch_name_roster", return_value={}), \
                 mock.patch.object(bb, "run", return_value=bb.Report()) as run, \
+                mock.patch("os.replace"), \
                 mock.patch("builtins.open", mock.mock_open()):
             bb.main(["--limit", "2", "--pdf-delay", "90"])
             self.assertEqual(run.call_args.kwargs["roster"], {})

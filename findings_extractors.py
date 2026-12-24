@@ -904,7 +904,7 @@ def _from_mfds_gmp_table(
             raw_signal,
             finding_text=text,
             ordinal=index,
-            category_code=_classify_gmp_summary(_gmp_summary_text(item)),
+            category_code=_classify_gmp_summary(_gmp_summary_text(item), "gmp-inspection"),
             evidence_level="A",
             evidence_url=evidence_url,
             finding_language=_language(row, "KO"),
@@ -955,7 +955,7 @@ def _from_mfds_admin_action(
         raw_signal,
         finding_text=finding_text,
         ordinal=1,
-        category_code=_classify_gmp_summary(expose_cont or finding_text),
+        category_code=_classify_gmp_summary(expose_cont or finding_text, "admin-action"),
         evidence_level="A",
         evidence_url=evidence_url,
         finding_language=_language(row, "KO"),
@@ -1034,6 +1034,8 @@ def _from_warning_letter(
         # 통짜 1건(길이 상한도 적용하지 않는다 -- 회귀 0 이 우선). 문서 단위로 유효 위반이
         # 하나도 안 남는 경우의 안전망: 정당 위반을 통째로 잃지 않는다(needs_review 로 남아
         # 검수/승격 대상이 되고, 신호 없는 통짜는 P2 자동승격에서 accepted 되지 않는다).
+        # 항목이 하나뿐인 서한은 번호 '1. ' 만 뗀다(여럿일 때 앵커가 번호를 떼는 것과 같다).
+        body = _WL_SINGLE_ITEM_LEAD_RE.sub("", body)
         payload = [(body, body, body)]
         whole_body = True
 
@@ -1089,7 +1091,8 @@ _WL_FOOTER_MARKERS_RE = re.compile(
 # "21 CFR 211.22." 같은 조항번호의 소수점 뒷자리("22.")를 리스트 항목으로 오탐한다(실측 확인됨).
 # 하위항목 "a. b." 는 숫자가 아니므로 이 패턴에 안 걸려 상위 번호 블록에 자연히 포함된다(과분해
 # 방지 -- 스펙 요구사항).
-_WL_NUMBERED_ITEM_RE = re.compile(r"(\d{1,2})\.\s+(?=[A-Z\"“])")
+# [2026-12-24] '1.Your firm …' 처럼 띄어쓰기가 빠진 번호는 뒤가 'Your firm' 일 때만 번호로 본다. '21. CFR 201.66' 은 조항 인용의 오타이지 항목이 아니다.
+_WL_NUMBERED_ITEM_RE = re.compile(r"(\d{1,2})\.(?:\s+(?!CFR\b)(?=[A-Z\"“])|(?=Your\s+firm\b))")
 _WL_NUMBERED_BOUNDARY_OK = ("\n", ". ", ") ", ": ")
 
 # 섹션 헤딩 앵커: "Unapproved New Drug Violations" 처럼 2~5개의 Title-Case 단어 뒤에 "Violations"
@@ -1098,7 +1101,9 @@ _WL_NUMBERED_BOUNDARY_OK = ("\n", ". ", ") ", ": ")
 # 이용한 판별이다. 이 조건이 없으면 문서 서두의 "FDA Review Violations were identified..."
 # (뒤에 소문자 "were"가 옴 -- 진짜 헤딩이 아니라 페이지 타이틀+본문이 그냥 이어붙은 것)까지
 # 헤딩으로 오탐해 서두가 첫 finding 이 돼 버린다(스펙: 서두는 반드시 버려야 함).
-_WL_HEADING_RE = re.compile(r"((?:[A-Z][A-Za-z]*\s+){2,5}Violations)(?=\s+[A-Z])")
+# [2026-12-24] 온라인 판매 서한은 제목 뒤가 제품 이름 따옴표이거나(… Violations “제품”) 앞이 인용 출처 대괄호다(… website] Unapproved …).
+_WL_HEADING_RE = re.compile(r"((?:[A-Z][A-Za-z]*\s+){2,5}Violations)(?=\s+[A-Z\"“])")
+_WL_HEADING_BOUNDARY_OK = (". ", "! ", "? ", "] ")
 
 # [WL 절단 수리 · A-1 · 2026-08-04] 480 은 도입 커밋(6a224484, M11)의 "벽텍스트 방지" 주석
 # 하나가 근거의 전부였다 -- 수치 근거·스펙·테스트 없이 그 뒤 한 번도 재검토되지 않았고,
@@ -1288,6 +1293,19 @@ _WL_NUMBERED_RELAXED_PREV_RE = re.compile(r"[A-Za-z0-9\"”’\]*] $")
 _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
     r"(?:Your\s+(?:firm|facility|company)\b|You\s+(?:failed|did)\b|Failure\s+(?:to|of)\b|Failed\s+to\b)"
 )
+# [2026-12-24] 양전자단층촬영 의약품(21 CFR 212) 서한은 항목이 'Procedures to ensure …' 로 시작한다. 순번이 이어질 때만 본다.
+_WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
+# [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
+# 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
+# 공장별로 번호가 다시 시작하는 서한은 앞말이 공장 이름이고('… Riverside 1. Your firm'), 503B 서한은 'For example, 1. Your …' 다.
+# 앞말은 저장된 서한 전체에서 읽고 정했다. 'See item 1. Your firm …' 처럼 항목을 가리키는 말은 소문자라 안 걸린다.
+_WL_FIRST_ITEM_PREV_RE = re.compile(r"(?:\b(?:[Vv]iolations|[Dd]eviations|Charges|following|Act|[Ff]or example,|at your facility)|\b[A-Z][A-Za-z]+ (?!Item|Observation|Violation|Number|Finding)[A-Z][a-z]+) $")
+_WL_FIRST_ITEM_HEAD_RE = re.compile(r"(?:" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + r"|You\s+firm\b)")
+# [2026-12-24] 인체조직(HCT/P) 서한의 위반 목록은 '1) Failure to …' 꼴이다. 시정 권고의 '1) Identifying …' 은 뒤가 Failure 가 아니라 안 걸린다.
+_WL_PAREN_ITEM_RE = re.compile(r"(?<![\w(])(\d{1,2})\)\s*(?=Failure\s+(?:to|of)\b)")
+
+
+_WL_SINGLE_ITEM_LEAD_RE = re.compile(r"^1\.\s+(?=" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + ")")
 
 
 def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
@@ -1304,14 +1322,38 @@ def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
               and _WL_NUMBERED_RELAXED_HEAD_RE.match(text, match.end())):
             anchors.append((start, match.end()))
             last_number = number
+        elif (anchors and number == last_number + 1
+              and _WL_NUMBERED_RELAXED_PREV_RE.search(text[max(0, start - 2):start])
+              and _WL_NUMBERED_NEXT_HEAD_RE.match(text, match.end())):
+            anchors.append((start, match.end()))
+            last_number = number
+        elif (number == 1 and _WL_FIRST_ITEM_PREV_RE.search(text[max(0, start - 60):start])
+              and _WL_FIRST_ITEM_HEAD_RE.match(text, match.end())):
+            anchors.append((start, match.end()))
+            last_number = number
     return anchors
+
+
+def _wl_paren_anchors(text: str) -> list[tuple[int, int]]:
+    """'1) Failure to …' 목록. 1 부터 순서대로 이어지는 것만."""
+    anchors: list[tuple[int, int]] = []
+    for match in _WL_PAREN_ITEM_RE.finditer(text):
+        if int(match.group(1)) == len(anchors) + 1:
+            anchors.append((match.start(), match.end()))
+    return anchors
+
+
+def _wl_item_anchors(text: str) -> list[tuple[int, int]]:
+    """'N.' 목록과 'N)' 목록을 함께. 한 서한에 둘 다 있으면(인체조직 위반 + 의약품 위반) 어느 쪽도 버리지 않는다."""
+    numbered, paren = _wl_numbered_anchors(text), _wl_paren_anchors(text)
+    return sorted({*numbered, *paren}) if len(paren) >= 2 else numbered
 
 
 def _wl_heading_anchors(text: str) -> list[tuple[int, int]]:
     anchors: list[tuple[int, int]] = []
     for match in _WL_HEADING_RE.finditer(text):
         start = match.start(1)
-        if start == 0 or text[max(0, start - 2):start] in (". ", "! ", "? ") or text[max(0, start - 1):start] == "\n":
+        if start == 0 or text[max(0, start - 2):start] in _WL_HEADING_BOUNDARY_OK or text[max(0, start - 1):start] == "\n":
             anchors.append((start, match.end(1)))
     return anchors
 
@@ -1323,7 +1365,7 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
     "이전 블록"의 끝 경계로, content_start 는 "이 블록" 자신의 시작(번호/헤딩 잔여를 뗀 지점)으로
     쓰인다.
     """
-    anchors = _wl_numbered_anchors(text)
+    anchors = _wl_item_anchors(text)
     if len(anchors) < 2:
         anchors = _wl_heading_anchors(text)
     if len(anchors) < 2:
@@ -1350,7 +1392,7 @@ def _wl_example_list_flags(text: str) -> list[bool]:
     번호 앵커일 때만 본다: 번호 1 앵커 바로 앞(300자 안)이 위반 예시 목록 머리로 끝나면 그 목록이 시작되고,
     번호가 1씩 이어지는 동안 유지된다. 헤딩 앵커·앵커 부족이면 모두 False(종전 동작).
     """
-    anchors = _wl_numbered_anchors(text)
+    anchors = _wl_item_anchors(text)
     if len(anchors) < 2:
         return []
     flags: list[bool] = []
@@ -1644,11 +1686,11 @@ def _gmp_summary_text(item: dict[str, Any]) -> str:
     return _compact(item.get("summary") or item.get("deficiency") or item.get("finding") or item.get("issue"))
 
 
-def _classify_gmp_summary(text: str) -> str:
+def _classify_gmp_summary(text: str, document_type: str) -> str:
     lowered = _compact(text).lower()
     if any(token in lowered for token in ("cross-contamination", "contamination", "교차오염", "오염")):
         return "contamination_control"
-    return gf.classify_finding_category(text)
+    return gf.classify_finding_category(text, document_type)
 
 
 # 정형 `[별표 N(의M)] …` — 종전 출력 그대로(저장된 mfds_refs 와의 일관성).

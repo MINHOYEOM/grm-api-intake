@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 from datetime import date
 
 import library_currency_check as cc
@@ -192,6 +193,55 @@ class RunTest(unittest.TestCase):
         cc.run(run_date=RUN, catalogs=self.catalogs, meta=self.meta,
                health=self.health, fetchers=self.fetchers())
         self.assertEqual(self.meta[f"fda_guidance:{fid}"]["checked"], "2026-11-01")  # 죽은 링크
+
+    def _run_with_new_link(self, probe, *, fresh=True):
+        """m-1 은 지난 링크 점검 뒤에 새로 들어온 항목 — 점검 기록이 없다."""
+        del self.health["urls"]["https://www.mfds.go.kr/1"]
+        if not fresh:
+            self.health["checked_at"] = "2026-11-01T00:00:00+00:00"
+        report = cc.run(run_date=RUN, catalogs=self.catalogs, meta=self.meta, health=self.health,
+                        fetchers={**self.fetchers(), "probe_links": probe})
+        return [f["problems"] for f in report["findings"] if f["id"] == "m-1"]
+
+    def test_new_item_without_record_is_probed_and_confirmed(self):
+        asked = []
+
+        def probe(urls):
+            asked.append(urls)
+            return {u: {"status": "ok"} for u in urls}
+        self.assertEqual(self._run_with_new_link(probe), [])
+        self.assertEqual(asked, [["https://www.mfds.go.kr/1"]])        # 기록 없는 링크만 묻는다
+        self.assertEqual(self.meta["mfds:m-1"]["checked"], "2026-12-21")
+        self.assertNotIn("https://www.mfds.go.kr/1", self.health["urls"])   # 점검 기록 자체는 그대로
+
+    def test_new_item_with_bad_link_still_alerts(self):
+        self.assertEqual(self._run_with_new_link(lambda urls: {u: {"status": "broken"} for u in urls}),
+                         ["official_url 링크 상태 broken"])
+        self.assertEqual(self.meta["mfds:m-1"]["checked"], "2026-11-01")
+
+    def test_unprobed_new_link_still_alerts(self):
+        def boom(urls):
+            raise RuntimeError("down")
+        for probe in (lambda urls: {}, boom):
+            self.setUp()
+            self.assertEqual(self._run_with_new_link(probe), ["official_url 링크 점검 기록 없음"])
+
+    def test_stale_health_does_not_probe(self):
+        def probe(urls):
+            raise AssertionError("오래된 기록이면 묻지 않는다")
+        self.assertEqual(self._run_with_new_link(probe, fresh=False), ["링크 점검 기록이 오래됨"])
+
+    def test_probe_links_uses_linkcheck_verdict_and_stops_at_budget(self):
+        import library_linkcheck as linkcheck
+        clock = iter([0.0, 0.0, 400.0])
+        with mock.patch.object(linkcheck, "probe_url",
+                               return_value=linkcheck.Probe("ok", 200, "GET", 1, "", "u")) as m:
+            out = cc.probe_links(["a", "b"], budget=300.0, monotonic=lambda: next(clock))
+        self.assertEqual(out, {"a": {"status": "ok", "http_status": 200}})
+        self.assertEqual(m.call_count, 1)
+
+    def test_default_fetchers_wire_the_probe(self):
+        self.assertIs(cc.default_fetchers(RUN)["probe_links"], cc.probe_links)
 
     def test_broken_link_blocks_confirmation(self):
         self.health["urls"]["https://www.mfds.go.kr/1"] = {"status": "broken"}

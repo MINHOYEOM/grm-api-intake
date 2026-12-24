@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T03:38:16Z",
+ "generated_at": "2026-12-24T03:47:45Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51503342016,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-24T03:46:50Z",
+    "updatedAt": "2026-12-24T03:47:29Z",
+    "headBranch": "main",
+    "displayTitle": "지적 글 끝의 FDA 회신 주소를 화면에서 뺀다 (#2523)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51503342016"
+   },
+   {
+    "databaseId": 51502925803,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T03:43:57Z",
+    "updatedAt": "2026-12-24T03:44:04Z",
+    "headBranch": "automation/news-auto-51502762152",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51502925803"
+   },
+   {
+    "databaseId": 51502752739,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-24T03:42:45Z",
+    "updatedAt": "2026-12-24T03:47:06Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh monthly topic roundups (#2524)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51502752739"
+   },
+   {
     "databaseId": 51501122158,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(clauses): 식약처 별표의 허·호·후 목이 앞 항목에 붙어 나오던 것 수리 (#2522)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500805009"
-   },
-   {
-    "databaseId": 51500085878,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T03:24:33Z",
-    "updatedAt": "2026-12-24T03:30:24Z",
-    "headBranch": "automation/monthly-topics-51499411530",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500085878"
-   },
-   {
-    "databaseId": 51499389634,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T03:19:56Z",
-    "updatedAt": "2026-12-24T03:28:35Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2521)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51499389634"
-   },
-   {
-    "databaseId": 51498166965,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T03:11:46Z",
-    "updatedAt": "2026-12-24T03:19:57Z",
-    "headBranch": "main",
-    "displayTitle": "용어 페이지: 약어를 글자 일부로 찾아 다른 뜻의 지적이 실리던 것을 고친다 (#2519)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51498166965"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51503384078,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T03:47:07Z",
+    "updatedAt": "2026-12-24T03:47:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51503384078"
+   },
+   {
     "databaseId": 51502013860,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51497281268"
-   },
-   {
-    "databaseId": 51495296849,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T02:52:24Z",
-    "updatedAt": "2026-12-24T02:58:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495296849"
    }
   ],
   "grm-findings-translate-apply.yml": [

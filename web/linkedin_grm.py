@@ -78,6 +78,24 @@ def _firm_tokens(name: str) -> list[str]:
             if len(t) >= 4 and t.lower() not in ("inc", "llc", "ltd", "corp", "company", "co", "pharma", "pharmaceutical")]
 
 
+def named_firm(card: dict, slots: dict) -> str:
+    """해부 글의 주인공(서한 받은 업체)을 밝히는 편이면 서한에 적힌 공식 표기, 아니면 "".
+    ★2026-12-25 대표 결정: 해부 글은 서한 업체 이름을 밝힌다(슬롯 `name_firm: true`). 유사 사례의 다른 업체는 그대로
+    ‘업체 A·B’, 유료 광고에는 실명을 쓰지 않는다. 이름은 카드 `headline_target`(서한 표기) 그대로 — 바꾸거나 줄이지 않는다."""
+    return str(card.get("headline_target") or "").strip() if slots.get("name_firm") else ""
+
+
+def firm_name_problems(card: dict, slots: dict, blob: str, prefix: str = "") -> list[str]:
+    """익명 편: 업체 이름 조각이 하나도 없어야 한다. 이름 밝힌 편: 공식 표기 통째로만 쓴다(조각·변형 금지)."""
+    official = named_firm(card, slots)
+    rest = blob.replace(official.lower(), " ") if official else blob
+    if prefix:  # 영문 검사 — 기존 메시지('firm name leaked')를 그대로 둔다
+        msg = "firm name must match the letter exactly" if official else "firm name leaked"
+    else:
+        msg = "업체 이름은 서한 표기 그대로만" if official else "업체 실명 노출"
+    return [f"{prefix}{msg}: {t}" for t in _firm_tokens(card.get("headline_target")) if t.lower() in rest]
+
+
 def db_similar(findings: dict, card: dict, *, n_cases: int = 3, topic: str = "환경모니터링",
                cfr_map: list | None = None) -> dict[str, Any]:
     """같은 주제(지적사항 DB 분류 `topic`)·대응 조항으로 지적된 과거 사례. 전부 센 값 — 문장을 만들지 않는다.
@@ -343,9 +361,8 @@ def validate_v3(card: dict, slots: dict, findings: dict) -> list[str]:
 
     probs += hook_problems(card, slots)
 
-    firm_tokens = [t for t in _firm_tokens(card.get("headline_target"))]
     blob = json.dumps(slots, ensure_ascii=False).lower()
-    probs += [f"업체 실명 노출: {t}" for t in firm_tokens if t.lower() in blob]
+    probs += firm_name_problems(card, slots, blob)
 
     def w(label: str, text: str, limit: float) -> None:
         if lc.text_width(text) > limit:
@@ -745,7 +762,7 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
     issued = la._issue_date(card)
     cv, s2, s3, s4, s5, s6 = (slots[k] for k in ("cover", "s02", "s03", "s04", "s05", "s06"))
     items = (card["deep_analysis"].get("required_remediation") or {}).get("items") or []
-    src_note = f"원문: FDA 경고서한{f' ({issued})' if issued else ''} · 업체명 비공개"
+    src_note = f"원문: FDA 경고서한{f' ({issued})' if issued else ''} · {named_firm(card, slots) or '업체명 비공개'}"
     ai = lc.AI_NOTE
     terms = glossary_terms(glossary if glossary is not None else _load_glossary(), ctx["term_ids"])
     slides = [
@@ -848,13 +865,13 @@ def candidates(doc: dict, slot_path: Path | None = None) -> dict[str, Any]:
         sp = slot_path_for(pub, k, d)
         exists = sp.exists() or (k == 1 and (d / f"{pub}.v3.json").exists())
         picks.append(dict(rank=k, day="수요일" if k == 1 else "금요일", id=c.get("id"), slot_path=str(sp), slot_exists=exists,
-                          firm_name_do_not_write=c.get("headline_target"), material=_material(c)))
+                          firm_name=c.get("headline_target"), material=_material(c)))
     out["picks"] = picks
     if not picks:
         out.update(pick=None, reason="해부 가능한 경고서한 없음(서한 0건, 본문·평가·요구 미확보, 또는 기록 요청형뿐) — 이번 주는 넘긴다")
         return out
     out.update(pick=picks[0]["id"], slot_path=picks[0]["slot_path"], slot_exists=picks[0]["slot_exists"],
-               firm_name_do_not_write=picks[0]["firm_name_do_not_write"], material=picks[0]["material"])
+               firm_name=picks[0]["firm_name"], material=picks[0]["material"])
     return out
 
 

@@ -6,8 +6,8 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.362` |
-| 최종 수정일 | 2026-12-24 |
+| 문서 버전 | `v1.364` |
+| 최종 수정일 | 2026-12-25 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
 | 웹사이트 | https://grm-solutions.com (브리프 `/`·`/archive/`, 지적사항 검색 `/findings/`) |
@@ -295,7 +295,7 @@ flowchart TD
 
 > **11-09 발행 조립 안정화(2026-11-09 머지분):**
 > - **영문 번역 누락 가드:** 카드 유형 4종·태그 3종 영문 번역 7키를 `web/render.py` 에 추가했고(#1393·#1394 — 번역이 없으면 조립이 멈췄다), `web/tests/test_render.py::test_card_registry_labels_have_english_and_are_registered` 가 레지스트리 라벨의 영문 번역·등록 누락을 사전에 잡는다(#1397).
-> - **483 파서·범위 밖 판정:** 관찰이 0건으로 남던 양식 3종(표제 줄바꿈·제품 코드·절 제목 선행)을 회수 경로에서 읽고, 계란·농장 483 은 식품 어휘로 범위 밖 처리한다(#1399, `collect_fda_483.py`·`backfill_483_ocr_recovery.py`·`grm_taxonomy.py`, 테스트 `tests/test_fda483_parser_variants.py`). 기기 어휘 보강: 강한 기기 표지(UDI·MDR·product realization·803/806/807/830 조항 등)가 있고 강한 의약품 어휘가 없으면 범위 밖(`grm_taxonomy.is_out_of_scope_483`, #1402, 회귀 가드도 같은 판정이면 소실로 세지 않음). 발행 대조(`verify_published_sources.py`)도 범위 밖 483 을 격차로 세지 않는다(#1401).
+> - **483 파서·범위 밖 판정:** 관찰이 0건으로 남던 양식 3종(표제 줄바꿈·제품 코드·절 제목 선행)을 회수 경로에서 읽고, 계란·농장 483 은 식품 어휘로 범위 밖 처리한다(#1399, `collect_fda_483.py`·`backfill_483_ocr_recovery.py`·`grm_taxonomy.py`, 테스트 `tests/test_fda483_parser_variants.py`). 기기 어휘 보강: 강한 기기 표지(UDI·MDR·product realization·803/806/807/830 조항 등)가 있고 강한 의약품 어휘가 없으면 범위 밖(`grm_taxonomy.is_out_of_scope_483`, #1402, 회귀 가드도 같은 판정이면 소실로 세지 않음). 발행 대조(`verify_published_sources.py`)도 범위 밖 483 을 격차로 세지 않는다(#1401). 표제 낱말이 스캔에서 깨졌거나(`OBSERVATlON 9`) 번호 목록의 마침표가 붙거나 쉼표로 읽힌(`54.There`) 관찰은 **앞뒤 번호 사이가 빌 때만** 끼워 나눈다 — 표제가 읽히지 않거나 나누면 글이 줄면 나누지 않는다(`_with_missing_number_anchors`, #2241, 테스트 `tests/test_fda483_missing_number_headings_1224.py`). 관찰 상세는 다음 쪽이 대문자 새 문장(`Your firm…`)으로 시작해도 **다음 관찰 번호가 바로 이어지거나 앞 글이 쉼표·쌍점에서 끊겼을 때** 잇고, 이을 글이 없으면 머리말만 걷는다. 옛 상세의 관찰 글이 하나라도 빠지면 옛 상세를 지킨다(`_join_footer_pages`·`_body_between_blocks`·`_full_observation_detail`, 테스트 `tests/test_fda483_detail_next_page_1224.py`). **나누거나 다시 이을 때 옛 관찰의 글은 표제·쪽 머리말·서명란·양식 고지 말고는 새 관찰 어딘가에 반드시 있다**(`lost_483_text`·`_is_lost_prose` 가 지키고, 어기면 나누지 않거나 옛 상세를 둔다). 회사 답변서(줄 머리 `… Response:` 세 번 이상, `is_firm_response_letter`)는 나누지 않는다(테스트 `tests/test_fda483_split_preserves_text_1224.py`).
 > - **프롬프트↔조립기 계약:** 조립기(`inject_slots`)가 `hook_line`·`en.hook_line` 선택 슬롯을 받는다(형식·길이 검사). 문서가 안내하는 슬롯 필드를 조립기가 받아 싣는지 `tests/test_prompt_assembler_contract.py` 가 검사한다(#1403, 백업 Routine 역할은 `company/ROUTINES.md`).
 > - **재발행 facts 보존:** 재조립이 발행 뒤 정정한 facts 값을 옛 스캐폴드 값으로 되돌리지 않게 `assemble_regression_guard.py --carry-published-facts`(발행 워크플로는 `--carry-only`)를 쓴다(#1400).
 > - **본문 슬롯 가림 표기 게이트:** 조립 게이트 8 `assemble_publish_brief.lint_masked_marks_in_body` — FDA 가림 표기 `(b)(4)` 가 본문 슬롯에 노출되면 2026-11-09 이후 호의 발행을 차단한다(#1410; 10-26 호 483 한국어 결손 보강 #1408 과 11-09 WL 카드 3장 정정 포함).
@@ -567,6 +567,7 @@ grm-api-intake/
 ├─ doc_gist_kit.py                # [구글 품질 2단계 2026-11-20] 국문 짧은 문서 GRM 요지 키트 — 대상 선정·export·qa·status. 정본 `translations/doc_gist_outbox/*.json`, 검사·뷰 `web/doc_gist.py`(통과한 요지만 국문 문서 페이지에 싣는다)
 ├─ collect_eu_gmp_ncr.py           # EU GMP NCR(EudraGMDP) 수집기 — News+Findings 이중편입
 ├─ ema_document.py                # EMA 원문(기사 HTML·문서 PDF) → 전문 공통 판독기(11-25 #8) — 일일 수집기 EMA 경로·빈칸 백필이 같은 함수를 부른다. 저장 단계 절단 없음(article_excerpt, 넘치면 article_excerpt_parts 로 분할)·메타 ema_document·간격 2초/429 재시도. 빈칸은 content_completeness 가 매일 센다
+├─ mfds_attachment.py             # [2026-12-24] 식약처 고시·안내서·예고 첨부(PDF·HWPX·HWP·묶음)와 법령정보센터 본문 → 전문. 매일 수집은 중복 제거 뒤 새 문서만 채운다. 저장 단계 절단 없음(mfds_attachment_text, 넘치면 _parts). 못 읽으면 mfds_attachment_status 에 까닭 — 수집 health 와 content_completeness 가 센다
 ├─ eudragmdp_client.py             # EudraGMDP GMP 비준수 requests 클라이언트(세션·페이징·상세·PDF)
 ├─ collect_mhra_gmp_ncr.py         # MHRA GMP NCR 수집기 — EU NCR 영국판(News+Findings·아카이브 없음)
 ├─ mhra_gmdp_client.py             # MHRA GMDP 비준수 requests 클라이언트(세션 독립·필터→상세)
@@ -581,6 +582,7 @@ grm-api-intake/
 ├─ backfill_483_inspectors_from_body.py # 저장 전문(fda483_body_full)만으로 실사관 재추출(외부 요청 0) — 공통 함수 _extract_483_inspectors·글자 그대로 검사·raw_signal_apply_version(repair)+빈 findings.inspector_names 만 PATCH·dry 기본·행별 사유·--audit-filled 로 전문에 없는/이름 아닌 저장 이름 감사·덮어쓰기 · 사람 확인 행(`fda483_inspectors_check`·`absent-in-source`)은 채우기·감사 대상 제외
 ├─ apply_483_human_verdicts.py         # 483 사람 판독(원본 PDF 이미지) 결과를 원천 칸에 — findings 의 판독 이름을 raw_json.fda483_inspectors 로(문서 안 이름 집합 하나일 때만)·findings 행 없는 문서는 근거 문장 필수 입력·서명 가림 문서는 fda483_inspectors_status=absent-in-source+사유·사람 확인 기록 fda483_inspectors_check·raw_signal_apply_version(repair)·dry 기본·보고서에 이름 미기재
 ├─ apply_483_human_observations.py     # 사람이 원본 PDF 를 읽고 옮긴 483 관찰·실사일을 원천 칸에(원본 해시 확인·공개된 관찰은 안 덮음·옮긴 이가 AI 인지 사람인지 기록·손글씨는 사람 대조 필수·기본 미리보기)
+├─ apply_483_missing_observations.py   # 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰 넣기·앞 관찰에서 떼어 내기(전문 대조를 마친 입력만·옛 판 보관·글자 손실 거부·되돌리기·기본 미리보기)
 ├─ mfds_gmp_cert_snapshot.py      # 식약처 GMP 적합판정서 월 1회 전체 목록 → mfds_gmp_cert(142) 적재·업체 연결(브리프 무접촉)
 ├─ mfds_inspection_attendees.py · mfds_inspection_attendees_store.py  # MFDS 실사자 표 순수 파서·격리 적재
 ├─ backfill_mfds_inspection_attendees.py # 저장 텍스트 백필(dry-run 기본, 원문 재수집 없음)
@@ -800,6 +802,7 @@ grm-api-intake/
 │  ├─ migrations/161_funnel_inline_report.sql # 본문 구독 칸 제출 판독 `funnel_inline_report(date)` — 일·7일(071 차분)·자리별·구역별·경로 상위. 읽기 전용·service_role. 077·135 는 139 가 DB 안에서 본문을 바꿔 써서 재정의하지 않고 성장 일보(`growth_daily.py --inline`)가 따로 붙인다
 │  ├─ migrations/183_findings_not_finding.sql # scope_status 'not_finding'(지적 아님) 가산·findings_exclusions 기록·grm_findings_exclude/unexclude(service_role 전용)
 │  ├─ migrations/203_firm_mfds_timeline.sql # 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline(공개 회수·행정처분·GMP 실사 + 오늘 유효한 적합판정, 사업자번호 미반환) + 삼현제약 별칭 1행
+│  ├─ migrations/211_firm_event_wl_link.sql # 업체 화면 규제 이력 — 받는 회사 이름이 달라 끊기던 경고서한을 같은 실사의 483 에 잇는 표 firm_event_wl_link(같은 FEI·적힌 실사 날짜만, 매일 07:34 KST) + firm_event_timeline 가산(**미적용**, 대표 승인 뒤)
 │  ├─ migrations/rollback/                 # 운영 적용 뒤 되돌리기 SQL(번호 glob 밖, 적용 담당이 실행) — 203_firm_mfds_timeline_down.sql
 │  ├─ render.py, linkcheck.py, newsletter.py, announce.py(서비스 업데이트 안내 — 주간 삽입 + 독립 공지)
 │  ├─ newsletter_case.py          # [2026-12-22] 주간 메일 코너 '회신이 왜 통하지 않았나' — data/newsletter_cases/{발행일}.json + 원문 대조
@@ -851,6 +854,7 @@ grm-api-intake/
 ├─ tests/                          # unittest + pytest (golden·fixtures 포함)
 │  ├─ fixtures/mfds_attendees/      # 실사자 표 익명화 텍스트(정답 2건·복수 표 3건)
 │  ├─ js/mfds_inspector_ui.js       # 네트워크 없는 UI 계약 검증
+│  ├─ fixtures/mfds_dosage_group_values_1224.json · test_firm_dosage_group_1224.py # 식약처 적합판정 제형 칸 운영 값 251가지(값·행 수만) + firm.js 제형 묶음 규칙 node 시험(등급·제제류·제형·세부 제형 손실 0, 표시 줄에 없는 글자가 있으면 '제형 원문')
 │  ├─ js/ops_home_render.js · fixtures/ops_home_sample.json · test_ops_center_home_ui.py # 운영 센터 홈 렌더러 Node 시험(직원 태그=DB 필드만·4상태 글자·결재 버튼 상태(처리 중·처리됨·오류)·금지 디자인·금지 문구) + admin 배선 계약(중복 id·숫자 옮겨 오기·테마 토큰·ops_decide 잠금)
 │  ├─ test_ops_center_task.py       # 126 텍스트 계약(검사 순서·42501·권한·10초 중복) + 127 시드 오프라인 검사(행·선 순서·멱등·124 불변) + 업무 지시 시트·이번 주 일 Node 시험·admin 배선(잠금·새로고침)
 │  ├─ test_ops_center_decide.py     # 125 텍스트 계약(42501·상태 조건·KST 08:00·서비스 권한) + 결정 알림 메일 계획(3통 상한·아침 묶음·조용한 시간·3줄+버튼 1개)·워크플로(dry-run 기본·마스킹·기존 비밀값만)
@@ -939,6 +943,7 @@ grm-api-intake/
    ├─ grm-fda483-inspector-backfill.yml  # [FIND-483-SIGNER] 483 실사관 소급 백필(workflow_dispatch 1회성·apply 기본 false·OCR 필수·concurrency 는 OCR 백필과 동일 그룹)
    ├─ grm-fda483-human-verdicts.yml      # 483 사람 판독 결과의 원천 칸 반영(dispatch 전용·apply 기본 false·`at` 판독일 필수·from_findings/absent_json/names_json/body_json(본문 읽기 불가·483 양식 아님 확정, 근거 필수)·concurrency 는 실사관 재추출과 같은 그룹)
    ├─ grm-fda483-human-observations.yml  # 사람이 옮긴 483 관찰 넣기(dispatch 전용·기본 미리보기·apply 는 main 만·입력은 docs/specs/)
+   ├─ grm-fda483-missing-observations.yml  # 빠진 483 관찰 넣기·되돌리기(dispatch 전용·기본 미리보기·apply 는 main 만·입력은 docs/specs/)
    ├─ grm-fda483-detail-refresh.yml      # 483 관찰 상세 다시 읽기(dispatch 전용·apply 기본 false·`since` 게시일 하한·원문 전문 있으면 PDF 미요청)
    ├─ grm-fda483-ocr-recovery.yml        # 본문 없이 적재된 483·WL 복구(cron 매일 23:37 UTC=483 recoverable apply → WL 잡 직렬 / dispatch 1회성·apply 기본 false·`target`=fda483(기본)|wl|all·483 은 OCR 필수·M12 체인·잡별 예약 실패 경보)
    ├─ grm-483-obs-split.yml             # 483 관찰 분할 소급(backfill_483_obs_split.py)을 자격증명 러너에서 실행(workflow_dispatch 전용·apply 기본 false·apply 는 main ref 만·doc_ids 선택) → 아티팩트 fda483-obs-split-report-{dry|apply}(30일)

@@ -357,8 +357,9 @@
   // ★[P1 해석층] 캐치올 분류는 **순위 문장과 반복 목록에서 뺀다**(막대와 분모에는 남긴다).
   // "이 업체에서 가장 많이 확인된 영역 = 기타 품질시스템"은 그 업체의 성질이 아니라
   // **분류기 상태**를 말하는 문장이라 조치로 이어지지 않는다. 트렌드 면(#810)이 이미 세운
-  // 규율을 프로파일에도 그대로 적용한다 — 빼되 **뺐다는 사실을 적는다**(축을 조용히
-  // 바꾸지 않는다). 라이브 프리뷰에서 두 프로파일 모두 1위가 기타로 나와 잡았다.
+  // 규율을 프로파일에도 그대로 적용한다. 라이브 프리뷰에서 두 프로파일 모두 1위가 기타로 나와 잡았다.
+  // [2026-12-25] 순위 문장 뒤의 "뺐습니다" 설명은 화면에서 걷었다(화면에 설명 문단을 두지 않는다).
+  // 뺀 건수는 막대 아래 기타 줄에 그대로 보이고, 비율의 분모에도 들어 있다.
   var CATCH_ALL = "other_quality_system";
 
   // [P1 해석층] 숫자 위의 한 문장 — 가장 많이 확인된 영역과 그 비중을 말로 적는다.
@@ -367,19 +368,12 @@
     catNoteEl.innerHTML = "";
     if (!cats.length || !total) return;
     var ranked = cats.filter(function (c) { return c.category_code !== CATCH_ALL; });
-    var other = cats.filter(function (c) { return c.category_code === CATCH_ALL; })[0];
     if (ranked.length) {
       var top = ranked[0];
       catNoteEl.appendChild(document.createTextNode(_t("공개된 문서에서 가장 많이 확인된 영역은 ")));
       catNoteEl.appendChild(el("b", null, catLabel(top.category_code)));
       catNoteEl.appendChild(document.createTextNode(
         _t("입니다({n}건 · 전체의 {pct}%).", { n: fmtNum(top.cnt), pct: Math.round((top.cnt / total) * 100) })
-      ));
-    }
-    if (other) {
-      catNoteEl.appendChild(document.createTextNode(
-        _t(" {cat} {n}건은 세부 분류 전이라 이 문장에서 뺐습니다 — 위 비율의 분모와 아래 막대에는 그대로 들어 있습니다.",
-          { cat: catLabel(CATCH_ALL), n: fmtNum(other.cnt) })
       ));
     }
     if (filterable) {
@@ -869,7 +863,9 @@
     if (e.kind === "fda_483") {
       b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
     } else if (e.kind === "fda_warning_letter") {
-      if (ctx.docById[e.source_ref]) b.appendChild(evDocBox(ctx.docById[e.source_ref], ""));
+      // [211] 같은 실사로 이어진 다른 이름 앞 서한은 화면 문서 목록에 없어 사건이 문서를 함께 준다.
+      var wd = ctx.docById[e.source_ref] || e.doc;
+      if (wd) b.appendChild(evDocBox(wd, ""));
     }
     it.kids.forEach(function (k) {
       b.appendChild(evDocBox(ctx.docById[k.source_ref], _t("483 · {date} 공개", { date: k.published_on || "" })));
@@ -1069,6 +1065,143 @@
     return row;
   }
 
+  // [적합판정 제형 묶음 2026-12-24 · 대표 승인 시안 3] 식약처 판정서의 제형 칸(dosage_group)은
+  // '<등급>-<제제류>-<제형>(<세부>)' 항목을 쉼표로 이은 원문이라 길다(가운데값 45자·최장 258자).
+  // 저장값은 그대로 두고 화면에서만 등급(무균·비무균·생물)별 한 줄로 묶는다. 제제류는 제형 옆
+  // 괄호(일반제제가 섞이면 '일반'도), 원료 공정은 적힌 것 전부. 표시 줄에 없는 글자가 하나라도
+  // 있으면 '제형 원문'(항목별 한 줄, 내용 없는 항목 포함)을 붙인다 — 처음 보는 표기도 사라지지
+  // 않는다. 묶지 못하면 원문 한 줄 그대로. 운영 251값 전수 검사: tests/test_firm_dosage_group_1224.py
+  var DG_GRADES = ["무균", "비무균", "생물"]; // i18n-ignore — 원천 값과 맞추는 낱말(화면 문구 아님)
+  var DG_GENERAL = "일반제제"; // i18n-ignore — 원천 값과 맞추는 낱말
+  var DG_CLASS = {
+    "일반제제": _t("일반"), // i18n-ignore — 왼쪽 키는 원천 값
+    "세팔로스포린제제": _t("세팔로스포린계"), // i18n-ignore — 왼쪽 키는 원천 값
+    "페니실린제제": _t("페니실린계"), // i18n-ignore — 왼쪽 키는 원천 값
+    "카바페넴제제": _t("카바페넴계"), // i18n-ignore — 왼쪽 키는 원천 값
+    "세포독성항암제제": _t("세포독성 항암제") // i18n-ignore — 왼쪽 키는 원천 값
+  };
+
+  function dgSplitTop(s) {
+    var out = [], buf = "", d = 0;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch === "(") d += 1;
+      else if (ch === ")") d = Math.max(0, d - 1);
+      if (ch === "," && d === 0) { out.push(buf.trim()); buf = ""; }
+      else buf += ch;
+    }
+    out.push(buf.trim());
+    return out.filter(Boolean);
+  }
+  function dgHead(s) {
+    var i = s.indexOf("(");
+    return i < 0 ? [s.trim(), ""] : [s.slice(0, i).trim(), s.slice(i).trim()];
+  }
+  function dgStrip(p) {
+    p = p.trim();
+    return (p.charAt(0) === "(" && p.charAt(p.length - 1) === ")") ? p.slice(1, -1).trim() : p;
+  }
+  function dgClassLabel(cls) {
+    var h = dgHead(cls);
+    if (h[1]) return dgStrip(h[1]);           // 일반제제(방사성의약품) → 방사성의약품
+    return Object.prototype.hasOwnProperty.call(DG_CLASS, h[0]) ? DG_CLASS[h[0]] : h[0];
+  }
+  function dgParseItem(it) {
+    var grade = "", cls = "", rest = it;
+    var a = it.indexOf("-"), b = a < 0 ? -1 : it.indexOf("-", a + 1);
+    if (b > 0) {
+      var g = it.slice(0, a);
+      if (g === "" || DG_GRADES.indexOf(g) >= 0) { grade = g; cls = it.slice(a + 1, b); rest = it.slice(b + 1); }
+    }
+    var h = dgHead(rest), forms = [];
+    if (h[0]) forms = [h[0]];
+    else if (h[1]) {
+      // 원료 공정이 괄호에만: '(배양, 정제, 원액 제조)' → 배양·정제·원액 제조
+      forms = dgSplitTop(dgStrip(h[1])).map(function (x) { return dgHead(x)[0]; }).filter(Boolean);
+      if (!forms.length && dgStrip(h[1])) {      // '--(혈액투석제(고형))'
+        var f = dgHead(dgStrip(h[1]))[0];
+        if (f) forms = [f];
+      }
+    }
+    var label = cls ? dgClassLabel(cls) : "";
+    return { grade: grade, cls: label, forms: forms };
+  }
+  function dgUniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  // [[등급, [[제형표시, [제제류…]], …]], …] — 등급 순서 무균·비무균·생물·(등급 없음)
+  function dgSummarize(s) {
+    var rows = {}, order = [];
+    dgSplitTop(s).forEach(function (it) {
+      var p = dgParseItem(it);
+      if (!p.forms.length && !p.cls) return;     // '--()' — 화면 줄에서만 빼고 원문엔 남는다
+      var label = dgUniq(p.forms).join("·") || "—";
+      if (!rows[p.grade]) { rows[p.grade] = { keys: [], cls: {} }; order.push(p.grade); }
+      var r = rows[p.grade];
+      if (!r.cls[label]) { r.cls[label] = []; r.keys.push(label); }
+      if (p.cls && r.cls[label].indexOf(p.cls) < 0) r.cls[label].push(p.cls);
+    });
+    var rank = function (g) { var i = DG_GRADES.indexOf(g); return i < 0 ? DG_GRADES.length : i; };
+    order.sort(function (x, y) { return rank(x) - rank(y); });
+    return order.map(function (g) {
+      return [g, rows[g].keys.map(function (k) { return [k, rows[g].cls[k]]; })];
+    });
+  }
+  function dgEntryText(label, cls) {
+    var gen = DG_CLASS[DG_GENERAL];
+    if (!cls.length || (cls.length === 1 && cls[0] === gen)) return [label, ""];
+    var c = cls.filter(function (x) { return x === gen; }).concat(cls.filter(function (x) { return x !== gen; }));
+    return [label, "(" + c.join("·") + ")"];
+  }
+  function dgLines(s) {
+    return dgSummarize(s).map(function (row) {
+      return (row[0] ? row[0] + " " : "") + row[1].map(function (e) {
+        var t = dgEntryText(e[0], e[1]); return t[0] + t[1];
+      }).join(" · ");
+    });
+  }
+  function dgNorm(t) { return String(t).replace(/[\s\-·,()]/g, ""); }
+  function dgNeedsRaw(s) {
+    if (!String(s || "").trim()) return false;
+    return dgNorm(s) !== dgNorm(dgLines(s).join(""));
+  }
+
+  // 화면 조각 — 등급 줄 + (필요할 때) '제형 원문' 펼치기. 묶지 못하면 null(호출부가 원문 한 줄).
+  function dosageBlock(s) {
+    var rows;
+    try { rows = dgSummarize(s); } catch (e) { return null; }
+    if (!rows.length) return null;
+    var box = el("div", "fh-dg");
+    rows.forEach(function (row) {
+      var g = el("div", "fh-dg-r" + (row[0] ? "" : " nog"));
+      if (row[0]) g.appendChild(el("span", "fh-dg-g", row[0]));
+      var f = el("span", "fh-dg-f");
+      row[1].forEach(function (e, i) {
+        if (i) f.appendChild(document.createTextNode(" · "));
+        var t = dgEntryText(e[0], e[1]);
+        var b = el("span", "fh-dg-e", t[0]);
+        if (t[1]) b.appendChild(el("span", "fh-dg-c", t[1]));
+        f.appendChild(b);
+      });
+      g.appendChild(f);
+      box.appendChild(g);
+    });
+    if (dgNeedsRaw(s)) {
+      var ul = el("ul", "fh-dg-raw");
+      dgSplitTop(s).forEach(function (it) { ul.appendChild(el("li", null, it)); });
+      ul.hidden = true;
+      var btn = el("button", "fh-dg-t", _t("제형 원문"));
+      btn.type = "button";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var open = ul.hidden;
+        ul.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      box.appendChild(btn);
+      box.appendChild(ul);
+    }
+    return box;
+  }
+
   function buildCertRow(c) {
     var row = el("div", "fh-item kr");
     row.appendChild(mfdsDate(c.valid_until || "", [_t("까지 유효")]));
@@ -1078,9 +1211,11 @@
     t.appendChild(document.createTextNode(_t("식약처 GMP 적합판정")));
     b.appendChild(t);
     if (!_isEn) {
-      var head = [c.product_kind, c.dosage_group].filter(Boolean).join(" · ");
+      var dg = c.dosage_group ? dosageBlock(String(c.dosage_group)) : null;
+      var head = [c.product_kind, dg ? "" : c.dosage_group].filter(Boolean).join(" · ");
       var line = [head, c.address].filter(Boolean).join(" · ");
       if (line) b.appendChild(el("p", "fh-s", line));
+      if (dg) b.appendChild(dg);
     }
     row.appendChild(b);
     return row;
@@ -1315,7 +1450,7 @@
     // [209] 적합판정으로만 찾은 업체는 문서·지적 건수가 없다 — 0 으로 적지 않고 적합판정 수를 적는다.
     var meta = el("span", "tr-look-meta", item.certs
       ? _t("적합판정 {n}곳", { n: item.certs })
-      : _t("문서 {docs} · 지적 {finds}", { docs: fmtNum(item.documents), finds: fmtNum(item.findings) }));
+      : _t("문서 {n}건", { n: fmtNum(item.documents) }) + " · " + _t("지적 {n}건", { n: fmtNum(item.findings) }));
     a.appendChild(meta);
     return a;
   }

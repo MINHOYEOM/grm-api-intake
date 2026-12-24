@@ -2290,8 +2290,34 @@ def load_briefs(data_dir: Path) -> list[dict[str, Any]]:
     """data_dir 의 *.json 을 로드. 파일명 정렬로 결정론적 순회."""
     briefs = []
     for fp in sorted(data_dir.glob("*.json")):
-        briefs.append(json.loads(fp.read_text(encoding="utf-8")))
+        briefs.append(_unescape_brief_names(json.loads(fp.read_text(encoding="utf-8"))))
     return briefs
+
+
+_HTML_ENTITY_RE = re.compile(r"&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z]+);")
+
+
+def _unescape_entities(text: str) -> str:
+    """세미콜론까지 갖춘 HTML 엔티티만 글자로 되돌린다(`&section=` 같은 링크 조각은 그대로)."""
+    return _HTML_ENTITY_RE.sub(lambda m: _html.unescape(m.group(0)), text).replace("\xa0", " ")
+
+
+def _unescape_brief_names(brief: dict[str, Any]) -> dict[str, Any]:
+    """발행본에 글자로 남은 HTML 엔티티(`&amp;`·`&#039;`)를 카드 제목·사실값·원제에서 되돌린다.
+
+    템플릿이 다시 이스케이프해 업체명이 "Dreyer&#039;s" 로 보였다. 본문·링크·식별자는 그대로 둔다."""
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k in ("headline_target", "original_title", "value") and isinstance(v, str):
+                    node[k] = _unescape_entities(v)
+                else:
+                    walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(brief)
+    return brief
 
 
 # ── [자료실] 카탈로그 registry — 카탈로그 1개 추가 = 데이터 파일 1개 + 아래 항목 1개 ──
@@ -3728,12 +3754,58 @@ def _load_firm_names_ko(p: Path = FIRM_NAMES_KO_FILE) -> "list[dict[str, Any]]":
     return list(d.get("names") or [])
 
 
+SEARCH_ALIASES_FILE = "search_aliases.json"
+
+
+def _load_search_aliases() -> dict[str, Any]:
+    """통합 검색 전용 다른 표기(용어·기관). 없으면 빈 값."""
+    p = WEB_DIR / "data" / SEARCH_ALIASES_FILE
+    if not p.is_file():
+        return {}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("schema") != "grm-search-aliases/v1":
+        raise ValueError(f"{p}: schema {d.get('schema')!r}")
+    return d
+
+
+def lookup_agencies(facets_data: "dict[str, Any] | None", tr: Translator = _KO) -> list[dict[str, str]]:
+    """그 언어 트리에 기관 페이지(findings/agency/…)가 서는 기관만 — 없는 페이지로 보내지 않는다."""
+    labels = (facets_data or {}).get("agency_labels") or {}
+    return [{"v": it["key"], "n": tr(labels.get(it["key"]) or it["key"]),
+             "path": f"findings/{FACET_AXES['agency']['path']}/{it['slug']}/"}
+            for ax in (facets_data or {}).get("axes") or [] if ax["axis"] == "agency"
+            for it in ax.get("items") or []]
+
+
+def lookup_doc_aliases(source_key: str, key: str) -> list[str]:
+    """조항 원문 문서를 사람들이 부르는 이름들(예: annex1 → 'annex 1'·'부속서 1'). 맨 앞이 짧은 정식 표기."""
+    m = re.fullmatch(r"(annex|ch|byl|q)?(\d+)(?:-(\d+))?", key)
+    if not m:
+        return []
+    kind, n = m.group(1) or "", m.group(2)
+    if source_key == "eu_gmp" and kind == "annex":
+        return [f"Annex {n}", f"EU GMP Annex {n}", f"EU Annex {n}", f"부속서 {n}", f"EU GMP 부속서 {n}", f"GMP Annex {n}"]
+    if source_key == "eu_gmp" and kind == "ch":
+        return [f"Chapter {n}", f"EU GMP Chapter {n}", f"EU GMP Part 1 Chapter {n}", f"EU GMP {n}장"]
+    if source_key == "cfr21" and not kind:
+        return [f"Part {n}", f"21 CFR {n}", f"21 CFR Part {n}", f"CFR {n}", f"CFR Part {n}"]
+    if source_key == "ich" and kind == "q":
+        return [f"ICH Q{n}", f"Q{n}", f"ICH Q{n} Guideline", f"ICH Q{n} 가이드라인"]
+    if source_key == "mfds_gmp" and kind == "byl":
+        no = n + (f"의{m.group(3)}" if m.group(3) else "")
+        return [f"별표 {no}", f"GMP 규정 별표 {no}", f"규정 별표 {no}"]
+    return []
+
+
 def build_lookup_index(glossary_view: "dict[str, Any] | None",
                        raw_terms: "list[dict[str, Any]] | None",
                        firm_pages: "list[dict[str, Any]] | None",
                        clause_views: "list[dict[str, Any]] | None",
                        lang: str = DEFAULT_LANG,
-                       firm_ko: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+                       firm_ko: "list[dict[str, Any]] | None" = None,
+                       clause_docs: "dict[str, Any] | None" = None,
+                       agencies: "list[dict[str, str]] | None" = None,
+                       aliases: "dict[str, Any] | None" = None) -> dict[str, Any]:
     is_ko = lang == DEFAULT_LANG
     raw_by_id = {t["id"]: t for t in (raw_terms or [])}
     terms: list[dict[str, Any]] = []
@@ -3766,6 +3838,26 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
            "terms": terms, "firms": firms, "clauses": clauses}
     # [12-03] 한글 업체명 → 영문 검색어(data/firm_names_ko.json). 한국어판만 — /findings/ 검색이
     #   '화이자'를 'pfizer' 와 함께 찾는다(findings.js expandQuery). 영어판은 한글 이름이 필요 없다.
+    # [12-25] 검색 화면용 칸 — 용어의 다른 표기(x) · 조항 원문 문서(docs) · 기관(agencies). 지적 검색
+    #   (findings.js)은 x 를 용어를 알아보는 데만 쓴다: 'APR' 을 문장 찾는 말로 보내면 'April' 이 걸린다.
+    extra = (aliases or {}).get("terms") or {}
+    for t in terms:
+        if extra.get(t["id"]):
+            t["x"] = " | ".join(extra[t["id"]]).lower()
+    if clause_docs and clause_docs.get("sources"):
+        # c = 그 문서에 실제로 있는 조항 주소 조각(공백으로 이음) — 'Annex 1 8.35' 를 그 조항으로 바로 보낸다.
+        out["docs"] = [{"p": d["path"], "n": d["code"], "t": d.get("title") or "",
+                        "m": " | ".join([d["code"], *lookup_doc_aliases(d["source_key"], d["key"]),
+                                         *([d["title"]] if d.get("title") else [])]).lower(),
+                        "c": " ".join(c["href"].rstrip("/").rsplit("/", 1)[-1]
+                                      for _d, c in clause_text_page.pages(
+                                          {"sources": [{**sv, "docs": [d]}]}))}
+                       for sv in clause_docs["sources"] for d in sv["docs"]]
+    if agencies:
+        by_v = (aliases or {}).get("agencies") or {}
+        out["agencies"] = [{"v": a["v"], "n": a["n"], "p": a["path"],
+                            "m": " | ".join(dict.fromkeys([a["n"], a["v"], *(by_v.get(a["v"]) or [])])).lower()}
+                           for a in agencies]
     if is_ko and firm_ko:
         out["firm_ko"] = [{"k": list(r["ko"]), "q": list(r["q"])}
                           for r in firm_ko if r.get("ko") and r.get("q")]
@@ -7136,6 +7228,10 @@ def load_findings_docs(path: Path = FINDINGS_DOCS_FILE) -> "dict[str, Any] | Non
     got = obj.get("schema_version")
     if got != "grm-findings-docs/v1":
         raise SystemExit(f"findings_docs 스키마 불일치: {got!r} (기대: grm-findings-docs/v1)")
+    # DB 업체명에 엔티티가 글자로 남은 행이 있다("Dr. Reddy&#039;s"). 템플릿이 다시 이스케이프하므로 여기서 되돌린다.
+    for row in (*(obj.get("documents") or []), *(obj.get("firm_records") or [])):
+        if row.get("firm_name"):
+            row["firm_name"] = _unescape_entities(row["firm_name"])
     return obj
 
 
@@ -8492,12 +8588,16 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     # 12-12 부터 /en/firm/index.html 이 방문 1위 404 였다 — 외부 직접 유입(SG 데스크톱 급증과 같은 날들)이라
     # 크롤러로 본다(확정 아님). 사이트 안 링크 탓은 아니다(검색 화면 findings.js 의 "firm/index.html?key=" 상대경로를 /en/findings
     # 기준으로 잘못 푼 것으로 보인다). 정확한 주소만 잇고, 쿼리(?key=)는 Cloudflare 가 그대로 넘긴다.
+    ("/firm", "/findings/firm/"),
     ("/firm/", "/findings/firm/"),
     ("/firm/index.html", "/findings/firm/"),
+    ("/en/firm", "/en/findings/firm/"),
     ("/en/firm/", "/en/findings/firm/"),
     ("/en/firm/index.html", "/en/findings/firm/"),
+    ("/inspector", "/findings/inspector/"),
     ("/inspector/", "/findings/inspector/"),
     ("/inspector/index.html", "/findings/inspector/"),
+    ("/en/inspector", "/en/findings/inspector/"),
     ("/en/inspector/", "/en/findings/inspector/"),
     ("/en/inspector/index.html", "/en/findings/inspector/"),
 )
@@ -9516,6 +9616,29 @@ def build_breadcrumb_json_ld(trail: "list[tuple[str, str]]",
     return json.dumps({"@context": "https://schema.org",
                        "@type": "BreadcrumbList",
                        "itemListElement": items},
+                      ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_clause_json_ld(crumbs: str, canonical: str, lang: str, clause: dict[str, Any],
+                         doc: dict[str, Any], checked: "dict[str, Any] | None",
+                         base_url: str = SITE_BASE_URL) -> str:
+    """조항 원문 페이지의 구조화 데이터 — 빵부스러기 + WebPage.
+
+    ★화면에 보이는 값만 싣는다: 조항 이름·공식 제목·공식 원문 주소·발행 기관·원문 대조일.
+    대조일(lastReviewed)은 화면의 '공식 원문과 대조' 줄과 같은 기록이다. 기록이 없거나 그 뒤 원문이
+    바뀐 것이 확인된 문서에는 싣지 않는다(빌드 날짜로 채우지 않는다)."""
+    page: dict[str, Any] = {"@type": "WebPage", "@id": canonical, "url": canonical,
+                            "name": clause["code"], "inLanguage": lang}
+    if clause.get("title"):
+        page["alternateName"] = clause["title"]
+    if checked and checked.get("date") and not checked.get("changed"):
+        page["lastReviewed"] = checked["date"]
+    page["isBasedOn"] = {"@type": "CreativeWork", "name": doc["code"], "url": clause["url"],
+                         "publisher": {"@type": "Organization", "name": doc["source"]["publisher"]}}
+    page["publisher"] = organization_node(base_url, full=False)
+    trail = json.loads(crumbs)
+    trail.pop("@context", None)
+    return json.dumps({"@context": "https://schema.org", "@graph": [trail, page]},
                       ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
@@ -11789,10 +11912,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                    code=" ".join(filter(None, (_c["code"], clause_title_subject(_c, _lg))))),
                     nav_active="findings",
                     description=clause_text_description(_c, _d, _tr),
-                    json_ld=_cp.breadcrumb_json_ld([
+                    json_ld=build_clause_json_ld(_cp.breadcrumb_json_ld([
                         (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                         (_tr("규정·조항"), "library/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
+                        _cp.canonical, _lg, _c, _d,
+                        clause_check_status.lookup(_d["source_key"], _d["key"])),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
                     ko_rows=clause_place_tables(clause_para_rows(_ko_paras), _c["ko_paras"], _c["ko_tables"]) if _ko_paras else [],
                     source_rows=clause_place_tables(clause_para_rows(_paras), _c["paras"], _c["tables"]),
@@ -11989,7 +12114,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             lookup_glossary_views.get(_lg), glossary_terms,
             lookup_firm_pages.get(_lg),
             clause_views if _lg == DEFAULT_LANG else clause_views_en, _lg,
-            firm_ko=_load_firm_names_ko())
+            firm_ko=_load_firm_names_ko(),
+            clause_docs=clause_text_views.get(_lg),
+            agencies=lookup_agencies(facets if _lg == DEFAULT_LANG else facets_en, _tr),
+            aliases=_load_search_aliases())
         _lk_name = "lookup.json" if _lg == DEFAULT_LANG else f"lookup.{_lg}.json"
         _write_json(dist_assets / _lk_name, _lk)
         written.append(f"assets/{_lk_name}")
@@ -12074,6 +12202,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 사본(runner.temp)으로 렌더해 옆에 파일이 없었다 — 라이브에서 줄이 통째로 빠졌다(11-12).
     # 테스트·픽스처 빌드는 넘기지 않아(None) 골든이 매일 갱신되는 정본에 흔들리지 않는다.
     glance_db = load_brief_glance(glance_file) if glance_file else {}
+    # [12-25 검색 위생] "{Y}년 {M}월 {N}주차" 는 (일-1)//7+1 이라 같은 달 같은 주에 호가 둘이면
+    # <title> 이 똑같아진다(라이브: 2026-06-22·06-26 두 쪽). 겹치는 호에만 발행 월/일을 덧붙인다.
+    # 새 문구를 짓지 않고 {date} 자리 값만 바꾼다(번역 키 그대로). 겹치지 않는 호는 종전과 같다.
+    _ko_week_labels: dict[str, int] = {}
+    for _x in briefs:
+        _lbl = title_dateform(_x["brief"].get("publish_date", ""))
+        _ko_week_labels[_lbl] = _ko_week_labels.get(_lbl, 0) + 1
     for b in briefs:
         pub = b["brief"].get("publish_date", "")
         issue_no = issue_no_by_date[pub]
@@ -12105,7 +12240,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _link_card_view_terms(cv, _sel, brief_page.rel_root, _used, lang)
         # [S-05 2026-09-23] headline 은 <title>/og:title 과 **같은 문자열**을 재사용한다
         # (새 문구를 짓지 않는다 — 변수 하나에 담아 page_title 과 json_ld 양쪽에 넣는다).
-        _brief_page_title = tr("{date} 규제뉴스 · GRM", date=ctx["title_dateform"])
+        _title_date = ctx["title_dateform"]
+        if _ko_week_labels.get(title_dateform(pub), 0) > 1:
+            _y, _m, _d = _date_parts(pub)
+            _title_date = f"{_title_date} ({_m}/{_d})"
+        _brief_page_title = tr("{date} 규제뉴스 · GRM", date=_title_date)
         emit("brief.html", brief_page,
             page_title=_brief_page_title,
             nav_active="board",   # [11-15 점검] 호별 화면에서도 헤더 '주간 브리프'가 켜진다(현재 위치)

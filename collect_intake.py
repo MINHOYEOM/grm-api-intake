@@ -663,6 +663,10 @@ class CollectionStats:
     who_error_msg: str = ""
     # WHY-1 #1 P1: WHOPIR excerpt 관측 — collect_who.LAST_HEALTH 집계분. 실패/cap 은
     # graceful(링크 카드 유지)이라 warning 으로만 표면화(flag off 면 0 → 무발생).
+    # 식약처 고시·안내서·법령 본문 채우기(mfds_attachment) — 새 문서 중 본문을 못 채운 까닭별 건수.
+    mfds_body_attempted: int = 0
+    mfds_body_gaps: dict[str, int] = field(default_factory=dict)
+    mfds_body_gap_docs: list[str] = field(default_factory=list)
     whopir_excerpt_attempted: int = 0
     whopir_excerpt_failed: int = 0
     whopir_excerpt_capped: int = 0   # cap 도달 여부(0/1) — 이후 항목 excerpt 생략 신호
@@ -5953,6 +5957,21 @@ def main() -> int:
             stats.whopir_excerpt_capped = int(bool(_h.get("capped")))
         except Exception as e:  # noqa: BLE001
             log("WARN", f"WHOPIR 보강 실패(링크 카드로 유지): {e}")
+
+    # [식약처 본문 2026-12-24] 고시·안내서·법령도 같은 자리에서 새 문서만 첨부·본문 전문을 채운다.
+    # 못 채운 문서는 까닭(mfds_attachment_status)을 달고 그대로 저장한다.
+    _new_mfds = [it for it in (*mfds_items, *mfds_law_items)
+                 if f"{it.source}::{it.document_id}" not in existing | queue_only_keys]
+    if _new_mfds and not args.dry_run:
+        try:
+            import mfds_attachment
+            _h = mfds_attachment.enrich_items(_new_mfds)
+            stats.mfds_body_attempted = int(_h["attempted"])
+            stats.mfds_body_gaps = dict(_h["reasons"])
+            stats.mfds_body_gap_docs = list(_h["docs"])
+        except Exception as e:  # noqa: BLE001
+            log("WARN", f"식약처 본문 채우기 실패(목록 정보로 저장): {type(e).__name__}: {e}")
+            stats.mfds_body_gaps = {f"enrich-fail:{type(e).__name__}": len(_new_mfds)}
 
     _insert_items_map = {
         "fr": fr_items, "recall": recall_items, "ema": ema_items,

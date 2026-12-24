@@ -202,7 +202,7 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 .tr-year-share{font-family:var(--mono);font-size:10px;color:var(--muted-2);margin-top:-3px}
 
 /* 업체 랭킹 Top 30 — 2열 반응형. */
-.tr-firms{display:grid;grid-template-columns:1fr 1fr;gap:2px 30px}
+.tr-firms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 30px}
 .tr-firm-row{display:flex;align-items:center;gap:12px;padding:9px 6px;border-bottom:1px solid var(--line);border-radius:6px;cursor:pointer}
 .tr-firm-row:hover,.tr-firm-row:focus-visible{background:var(--strong);outline:none}
 .tr-firm-row.on{background:var(--coral-tint)}
@@ -211,7 +211,7 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 .tr-firm-bar{flex:0 0 64px;height:6px;border-radius:99px;background:var(--coral-tint);overflow:hidden}
 .tr-firm-bar-fill{height:100%;background:var(--coral)}
 .tr-firm-count{flex:0 0 42px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted)}
-@media(max-width:860px){.tr-firms{grid-template-columns:1fr}}
+@media(max-width:860px){.tr-firms{grid-template-columns:minmax(0,1fr)}}
 
 /* 업체 상세 패널 — 랭킹 아래 삽입, 닫기 가능. */
 .tr-firm-detail{margin-top:22px;padding:24px 26px;border:1px solid var(--line-2);border-radius:var(--rad);background:var(--canvas)}

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T02:26:01Z",
+ "generated_at": "2026-12-24T02:42:27Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51492632063,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T02:34:22Z",
+    "updatedAt": "2026-12-24T02:41:39Z",
+    "headBranch": "main",
+    "displayTitle": "feat(db): 203 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline + 삼현제약 별칭 (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51492632063"
+   },
+   {
+    "databaseId": 51492107389,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T02:30:55Z",
+    "updatedAt": "2026-12-24T02:36:34Z",
+    "headBranch": "fix/admin-company-numbers-1224",
+    "displayTitle": "관리 화면: 구독자 합계와 실제 마지막 발송일 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51492107389"
+   },
+   {
     "databaseId": 51490904971,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T02:23:01Z",
-    "updatedAt": "2026-12-24T02:23:08Z",
+    "updatedAt": "2026-12-24T02:28:53Z",
     "headBranch": "claude/quotes-640-1224",
     "displayTitle": "지적 문서 화면 자료 갱신과 인용 21곳 교정",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51490904971"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(publish): 월요일 발행이 멈추면 바로 알리고, openFDA 결과 0건으로 메일을 세우지 않는다 (#2511)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51489755704"
-   },
-   {
-    "databaseId": 51487124312,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T01:58:03Z",
-    "updatedAt": "2026-12-24T02:02:30Z",
-    "headBranch": "claude/publish-readiness-1224",
-    "displayTitle": "fix(publish): 월요일 발행이 멈추면 바로 알리고, openFDA 결과 0건으로 메일을 세우지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51487124312"
-   },
-   {
-    "databaseId": 51483478280,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T01:33:37Z",
-    "updatedAt": "2026-12-24T01:41:16Z",
-    "headBranch": "main",
-    "displayTitle": "feat(clauses): EU Annex 1·2, 21 CFR, ICH Q7·Q10 의 표를 원본의 칸대로 되살린다 (#2…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51483478280"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51493725646,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T02:41:41Z",
+    "updatedAt": "2026-12-24T02:42:14Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51493725646"
+   },
+   {
     "databaseId": 51491016921,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472479626"
-   },
-   {
-    "databaseId": 51462543943,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T23:21:38Z",
-    "updatedAt": "2026-12-23T23:21:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51462543943"
    }
   ],
   "grm-findings-translate-apply.yml": [

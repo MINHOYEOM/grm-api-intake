@@ -1297,10 +1297,10 @@ _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
 _WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
 # [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
 # 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 다섯 가지 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
-_WL_FIRST_ITEM_PREV_RE = re.compile(r"\b(?:Violations|Deviations|Charges|following|Act) $")
+_WL_FIRST_ITEM_PREV_RE = re.compile(r"\b(?:[Vv]iolations|[Dd]eviations|Charges|following|Act) $")
 _WL_FIRST_ITEM_HEAD_RE = re.compile(r"(?:" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + r"|You\s+firm\b)")
 # [2026-12-24] 인체조직(HCT/P) 서한의 위반 목록은 '1) Failure to …' 꼴이다. 시정 권고의 '1) Identifying …' 은 뒤가 Failure 가 아니라 안 걸린다.
-_WL_PAREN_ITEM_RE = re.compile(r"(?<![\w(])(\d{1,2})\)\s+(?=Failure\s+(?:to|of)\b)")
+_WL_PAREN_ITEM_RE = re.compile(r"(?<![\w(])(\d{1,2})\)\s*(?=Failure\s+(?:to|of)\b)")
 
 
 _WL_SINGLE_ITEM_LEAD_RE = re.compile(r"^1\.\s+(?=" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + ")")

@@ -21,7 +21,7 @@ class SplitTest(unittest.TestCase):
 
     def test_first_item_right_after_a_heading_or_lead(self):
         for lead in ("CGMP Violations ", "CGMP Charges ", "Significant Deviations ", "We observed the following ",
-                     "in violation of the FD&C Act "):
+                     "in violation of the FD&C Act ", "Related CGMP violations "):
             with self.subTest(lead=lead):
                 self.check("first_after_heading", f"{lead}1. {ONE}2. {TWO}", [ONE, TWO])
 
@@ -32,6 +32,10 @@ class SplitTest(unittest.TestCase):
     def test_tissue_letters_number_items_with_a_parenthesis(self):
         a, b = "Failure to test a specimen (21 CFR 1271.80(a)). None was taken. ", "Failure to keep records (21 CFR 1271.55(d)). "
         self.check("paren", f"Deviations include the following: 1) {a}2) {b}", [a, b])
+
+    def test_parenthesis_glued_to_failure(self):
+        a, b = "Failure to test a specimen (21 CFR 1271.80(a)). None was taken. ", "Failure to keep records (21 CFR 1271.55(d)). "
+        self.check("paren", f"Deviations include the following: 1){a}2) {b}", [a, b])
 
     def test_advice_lists_with_a_parenthesis_are_not_split(self):
         self.assertEqual(split("Such steps may include: 1) Identifying the entities. 2) Failure to act is a risk. 3) Reviewing (b)(4) data."), [])

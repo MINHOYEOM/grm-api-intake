@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T16:15:47Z",
+ "generated_at": "2026-12-24T16:23:38Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51622624318,
+    "databaseId": 51623983793,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-24T16:22:57Z",
+    "updatedAt": "2026-12-24T16:23:25Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2597)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51623983793"
+   },
+   {
+    "databaseId": 51622624318,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-24T16:14:52Z",
-    "updatedAt": "2026-12-24T16:15:17Z",
+    "updatedAt": "2026-12-24T16:23:00Z",
     "headBranch": "main",
     "displayTitle": "feat(linkedin): 해부 글은 서한 업체 이름을 밝힌다(name_firm) + 12-21 a2 적용 (#2596)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51622624318"
@@ -271,17 +282,6 @@
     "headBranch": "claude/linkedin-anatomy-named-1225",
     "displayTitle": "링크드인 해부 글: 서한 업체 이름 밝히기(name_firm) + 12-21 a2 적용",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51617498946"
-   },
-   {
-    "databaseId": 51617351097,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T15:43:03Z",
-    "updatedAt": "2026-12-24T15:56:35Z",
-    "headBranch": "claude/firm-dosage-group-1224",
-    "displayTitle": "업체 화면: 식약처 적합판정 제형을 무균·비무균·생물 줄로 묶어 보인다(원문 보존)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51617351097"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51623997623,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T16:23:02Z",
+    "updatedAt": "2026-12-24T16:23:25Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51623997623"
+   },
+   {
     "databaseId": 51622678491,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51606543347"
-   },
-   {
-    "databaseId": 51602994054,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T14:17:55Z",
-    "updatedAt": "2026-12-24T14:22:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51602994054"
    }
   ],
   "grm-findings-translate-apply.yml": [

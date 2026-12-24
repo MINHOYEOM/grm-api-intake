@@ -6,7 +6,7 @@ name: GRM MFDS GMP Certificate Monthly Snapshot
 # ★브리프·Notion 무접촉(대표 결정). 기존 collect_mfds_gmp_cert.py(ENABLE_MFDS_GMP_CERT, 기본 off)는
 #   Notion→핸드오프 경로라 켜지 않는다 — 켜면 전 행이 New 로 브리프에 쏟아지고 30일마다 재유입된다.
 # ★git 쓰기 없음. 업체 페이지 표시는 웹 빌드가 공개 RPC(mfds_gmp_cert_public)로 읽는다.
-# ★exit 3 = 전량 미수집(페이지 실패·상한) → 잡이 빨갛게 끝난다. 멱등이니 재실행하면 된다.
+# ★exit 3 = 전량 미수집(페이지 실패·상한) → 적재·사라짐 판정·스냅샷 기록 없이 잡이 빨갛게 끝난다. 멱등이니 재실행하면 된다.
 # ★매달 2일 03:40 KST. 현황표라 날짜 창이 없고 매번 전체를 받는다.
 
 on:
@@ -49,7 +49,8 @@ jobs:
           # schedule 이벤트엔 inputs 가 빈 문자열 → apply.
           GRM_MODE: ${{ inputs.mode || 'apply' }}
         run: |
-          ARGS=(--output mfds_gmp_cert_report.json --unlinked-output mfds_gmp_cert_unlinked.json)
+          ARGS=(--output mfds_gmp_cert_report.json --unlinked-output mfds_gmp_cert_unlinked.json
+                --not-listed-output mfds_gmp_cert_not_listed.json)
           case "$GRM_MODE" in
             probe) ARGS+=(--probe) ;;
             dry-run) ARGS+=(--dry-run) ;;
@@ -66,6 +67,7 @@ jobs:
           path: |
             mfds_gmp_cert_report.json
             mfds_gmp_cert_unlinked.json
+            mfds_gmp_cert_not_listed.json
           if-no-files-found: ignore
           retention-days: 90
 

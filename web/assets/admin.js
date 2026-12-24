@@ -215,7 +215,8 @@
     github_rerun_failed: "실패 job 재실행 요청에 실패했습니다.",
     missing_run_id: "재실행할 GitHub run ID가 없습니다.",
     workflow_not_dispatchable: "이 워크플로우는 Admin에서 직접 실행하지 않습니다.",
-    brevo_request_failed: "Brevo 요청에 실패했습니다.",
+    brevo_request_failed: "Brevo가 응답하지 않습니다. 잠시 뒤 다시 확인하세요.",
+    login_timeout: "로그인 응답이 없습니다. 화면을 새로고침(F5)한 뒤 다시 로그인하세요.",
     user_action_failed: "회원 조치에 실패했습니다.",
     missing_user_id: "회원 ID가 없습니다.",
     cannot_ban_self: "현재 로그인한 Admin 계정은 차단할 수 없습니다.",
@@ -235,6 +236,14 @@
     admin_backend: "관리자 콘솔 백엔드를 배포합니다",
     keepalive: "데이터베이스가 잠들지 않게 유지합니다"
   };
+  // 저장된 로그인을 읽는 일은 끝내 답이 안 올 수 있다. 그때 '로그인 중'에 머물지 않게 기다리는 시간을 정한다.
+  var LOGIN_WAIT_MS = 15000;
+  function within(promise, ms, key) {
+    var timer;
+    return Promise.race([promise, new Promise(function (_, reject) {
+      timer = setTimeout(function () { reject({ error: key }); }, ms);
+    })]).finally(function () { clearTimeout(timer); });
+  }
   function errText(error) {
     if (!error) return "요청에 실패했습니다.";
     var data = error.data || {};
@@ -426,6 +435,11 @@
     setLive("로그인 필요", "warn");
     setStatus(byId("grm-admin-login-status"), message || "", type || "");
   }
+  // 로그인이 끝난 뒤 한 칸이 실패해도 로그인 화면으로 돌아가지 않는다.
+  function openDashboard() {
+    showDashboard();
+    return Promise.resolve().then(refreshAll).catch(function (error) { toast(errText(error)); });
+  }
   function showDashboard() {
     hide(byId("grm-admin-login"), true);
     hide(byId("grm-admin-dashboard"), false);
@@ -608,7 +622,7 @@
       renderSystemChecks();
     }).catch(function (error) {
       txt("grm-kpi-subscribers", "-");
-      txt("grm-kpi-subscribers-split", "조회 실패");
+      txt("grm-kpi-subscribers-split", "불러오지 못함");
       var body = byId("grm-subscribers-body");
       if (body) body.innerHTML = emptyRow(6, errText(error));
       setStatus(byId("grm-subscribers-status"), errText(error), "err");
@@ -2251,14 +2265,11 @@
     var password = form.elements.password.value || "";
     if (!requireBackendReady()) return;
     setStatus(byId("grm-admin-login-status"), "로그인 중", "");
-    state.client.auth.signInWithPassword({ email: email, password: password }).then(function (res) {
+    within(state.client.auth.signInWithPassword({ email: email, password: password }).then(function (res) {
       if (res.error) throw res.error;
       state.session = res.data.session;
       return api("admin-supabase?action=me");
-    }).then(function () {
-      showDashboard();
-      return refreshAll();
-    }).catch(function (error) {
+    }), LOGIN_WAIT_MS, "login_timeout").then(openDashboard, function (error) {
       showLogin(errText(error), "err");
     });
   });
@@ -2378,18 +2389,17 @@
 
   probeBackend();
 
-  state.client.auth.getSession().then(function (res) {
+  within(state.client.auth.getSession().then(function (res) {
     state.session = res.data && res.data.session;
+    return state.session ? api("admin-supabase?action=me") : null;
+  }), LOGIN_WAIT_MS, "login_timeout").then(function () {
     if (!state.session) {
       showLogin("", "");
       loadIndex();
       return;
     }
-    return api("admin-supabase?action=me").then(function () {
-      showDashboard();
-      return refreshAll();
-    }).catch(function (error) {
-      showLogin(errText(error), "err");
-    });
+    openDashboard();
+  }, function (error) {
+    showLogin(errText(error), "err");
   });
 })();

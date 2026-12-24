@@ -170,6 +170,7 @@ import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clause
 import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
 import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
+import glossary_definitions  # noqa: E402  [규정의 정의 2026-12-24] 규정 용어 조항의 정의 그대로
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
 import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause/eu-gmp-<문서>/ (한국어 트리)
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
@@ -8861,21 +8862,45 @@ def _llms_english_section(base_url: str, en_paths: "set[str]") -> list[str]:
 _HREFLANG_LINK_RE = re.compile(r'^<link rel="alternate" hreflang="[^"]*" href="[^"]*" />\n', re.M)
 
 
-def strip_hreflang_for_google_excluded(out_dir: Path, excluded: "set[str] | frozenset[str]") -> int:
+_HREFLANG_LINK_HEAD = '<link rel="alternate" hreflang="'
+
+
+def hreflang_twin(site: str) -> str:
+    """사이트 경로의 다른 언어판 경로(`p` ↔ `en/p`)."""
+    en_prefix = LANG_PREFIXES["en"]
+    return site[len(en_prefix):] if site.startswith(en_prefix) else en_prefix + site
+
+
+def strip_hreflang_before_write(html: str, site: str, excluded: "set[str]", settled: "set[str]") -> str:
+    """페이지를 쓰기 직전에, 제외가 이미 정해진 짝이면 hreflang 짝 선언을 걷어 낸다. 제외 집합은 커지기만 하므로
+    지금 걷은 것은 끝에서도 걷을 것이다. 짝 선언이 남아 있지 않은 페이지는 `settled` 에 적는다 — 마지막 정리
+    (`strip_hreflang_for_google_excluded`)가 그 파일을 다시 열지 않는다. 방금 쓴 파일 수천 개를 다시 여는 데
+    Windows 에서 30분 넘게 걸렸다(2026-12-24)."""
+    if _HREFLANG_LINK_HEAD in html and (site in excluded or hreflang_twin(site) in excluded):
+        html = _HREFLANG_LINK_RE.sub("", html)
+    if _HREFLANG_LINK_HEAD in html:
+        settled.discard(site)
+    else:
+        settled.add(site)
+    return html
+
+
+def strip_hreflang_for_google_excluded(out_dir: Path, excluded: "set[str] | frozenset[str]",
+                                       settled: "set[str] | frozenset[str]" = frozenset()) -> int:
     """[구글 회복 2026-12-11 · 조치 3] 구글에서 뺀(googlebot noindex) 페이지는 hreflang 짝에서도 뺀다 — **양방향**.
 
     `excluded` = `google_noindex_paths`(접두 포함 사이트 경로). 각 경로의 두 언어판(`p` 와 `en/p`) 파일에서
     `<link rel="alternate" hreflang=…>`(x-default 포함)를 지운다: 색인 불가 페이지를 가리키는 짝 선언도, 색인 불가
     페이지가 스스로 내는 짝 선언도 모순 신호다. 사용자용 언어 전환 버튼(`<a hreflang>`)은 그대로 둔다.
-    제외 집합은 렌더 끝에서야 완성되므로(규칙 A2·F 는 렌더 중 정해진다) 쓰기 뒤 한 번에 처리한다.
+    제외 집합은 렌더 끝에서야 완성되므로(규칙 A2·F 는 렌더 중 정해진다) 쓰기 뒤 한 번 더 확인한다. 대부분은 쓰기 전에
+    이미 걷었다(`strip_hreflang_before_write`) — `settled` 에 있는 페이지는 짝 선언이 없으므로 열지 않는다.
     반환 = 고친 파일 수."""
-    en_prefix = LANG_PREFIXES["en"]
     sites: set[str] = set()
     for p in excluded:
         sites.add(p)
-        sites.add(p[len(en_prefix):] if p.startswith(en_prefix) else en_prefix + p)
+        sites.add(hreflang_twin(p))
     changed = 0
-    for site in sorted(sites):
+    for site in sorted(sites - settled):
         f = out_dir / site / "index.html"
         if not f.is_file():
             continue
@@ -9698,6 +9723,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     latest_issue_no = issue_no_by_date[latest_slug]
 
     written: list[str] = []
+    # [구글 품질 1단계 2026-11-19] 구글에서만 뺄 페이지의 사이트 경로(접두 포함 — sitemap 줄과 같은 꼴).
+    # 페이지의 googlebot noindex 와 **같은 판정 함수**에서 채운다 — 둘이 갈라지면 구글에 "색인하지 말라"와
+    # "색인해 달라"를 동시에 보낸다(11-09 #1429 가 그랬다). 데이터에서 파생하므로 렌더 스위치와 무관하다.
+    # sitemap.xml(구글이 읽는 것)은 이 집합을 빼고, sitemap-full.xml(IndexNow 용)은 전부 싣는다.
+    google_noindex_paths: set[str] = set()
+    # 짝 선언(hreflang)이 남아 있지 않다고 쓸 때 확인한 페이지 — 끝에서 다시 열지 않는다.
+    hreflang_settled: set[str] = set()
     clause_page_terms: dict[str, set[str]] = {}   # 조항 페이지 파일 → 그 페이지가 링크한 용어 id (쓸 때 뽑는다)
 
     # [다국어 3단계] 영어 트리에 실제로 있는 경로 — nav·푸터·언어 전환·hreflang·sitemap 이
@@ -9753,6 +9785,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             """페이지 1장 = 렌더 + 쓰기 + 산출 목록. 출력 경로와 `written` 항목이 같은
             주소에서 나오므로 둘이 어긋날 수 없다."""
             html = render_page(template, pp, **ctx)
+            if pp.out_file == pp.site_path + "index.html":
+                html = strip_hreflang_before_write(html, pp.site_path, google_noindex_paths, hreflang_settled)
             _write(out_dir / pp.out_file, html)
             written.append(pp.out_file)
             ids = glossary_clause_links.page_term_ids(pp.out_file, html)
@@ -10417,6 +10451,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_en_asof = glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE)   # 용어마다 다시 읽지 않는다
             glossary_en_recent = build_glossary_recent_docs(
                 glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
+            glossary_en_defs = glossary_definitions.build(clause_text_view_en, {
+                t["id"]: t["easy"] for g in glossary_en_view["groups"] for t in g["terms"]})
             for group in glossary_en_view["groups"]:
                 for term in group["terms"]:
                     gt_en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
@@ -10431,6 +10467,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         cases_asof=glossary_en_asof,
                         glossary_size=glossary_en_size,
                         recent_docs=glossary_en_recent.get(term["id"]) or [],
+                        official_defs=glossary_en_defs.get(term["id"]),
                     )
 
         # [용어사전 낱개] 용어당 1 페이지 — 검색 유입 트랙. 색인 페이지와 **같은 뷰모델**을
@@ -10445,6 +10482,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         glossary_asof = glossary_cases_measured_on()   # 용어마다 다시 읽지 않는다
         recent_docs = build_glossary_recent_docs(
             glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
+        official_defs = glossary_definitions.build(clause_text_view, {
+            t["id"]: t["easy"] for g in glossary_view["groups"] for t in g["terms"]})
         for group in glossary_view["groups"]:
             for term in group["terms"]:
                 gt_emit("glossary_term.html", page(f"glossary/{term['id']}/"),
@@ -10459,6 +10498,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     cases_asof=glossary_asof,
                     glossary_size=glossary_size,
                     recent_docs=recent_docs.get(term["id"]) or [],
+                    official_defs=official_defs.get(term["id"]),
                 )
                 glossary_term_ids.append(term["id"])
 
@@ -10516,11 +10556,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     #   사후 필터(표본에서 한글만 제거)로는 표본만 고쳐지고 머리 숫자가 거짓으로 남는다.
     # 사례 → 문서 링크는 **그 트리에 있는 문서**로만 잇는다(link_doc_slugs).
     facet_paths: list[tuple[str, str]] = []
-    # [구글 품질 1단계 2026-11-19] 구글에서만 뺄 페이지의 사이트 경로(접두 포함 — sitemap 줄과 같은 꼴).
-    # 페이지의 googlebot noindex 와 **같은 판정 함수**에서 채운다 — 둘이 갈라지면 구글에 "색인하지 말라"와
-    # "색인해 달라"를 동시에 보낸다(11-09 #1429 가 그랬다). 데이터에서 파생하므로 렌더 스위치와 무관하다.
-    # sitemap.xml(구글이 읽는 것)은 이 집합을 빼고, sitemap-full.xml(IndexNow 용)은 전부 싣는다.
-    google_noindex_paths: set[str] = set()
     google_noindex_counts: dict[str, int] = {}
 
     def _mark_google_noindex(lang: str, path: str, kind: str) -> None:
@@ -11589,8 +11624,30 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 본문은 영어 원문 그대로라 두 트리가 같은 경로를 낸다(en_paths 는 위에서 같은 뷰로 선언).
     # sitemap lastmod 는 비운다 — 조항에는 개정일 필드가 없고, 수집일은 수정일이 아니다(지어낸 날짜 금지).
     # [구글 품질 2단계 2026-11-20] 21 CFR 조항마다 "이 조항을 인용한 지적" — 언어마다 그 트리에 문서
-    # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(아래 D·E 루프)이 같은 값을 본다.
+    # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(바로 아래 D·E 루프)이 같은 값을 본다.
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
+    # [구글 품질 1단계] 조항 D·E — sitemap 제외 집합은 렌더 루프 밖에서 같은 술어로 채운다
+    # (영문 트리 경로는 en_paths 로 sitemap 에 들어가므로 언어마다 따로 센다).
+    # 조항 페이지를 쓰기 **전에** 정한다 — 그래야 hreflang 을 걷은 채로 한 번만 쓴다.
+    for _lg in (DEFAULT_LANG, "en"):
+        _gn_terms = clause_text_page.terms_by_href(
+            clause_text_views[_lg], glossary_terms or [], _lg)
+        _gn_cases = (clause_slugs if _lg == DEFAULT_LANG
+                     else {c["slug"] for c in clause_views_en})
+        for _d, _c in clause_text_page.pages(clause_text_views[_lg]):
+            _gn_n = (_ct_cites[_lg].get(_c["href"]) or {}).get("documents", 0)
+            _gn_sec = _c["number"] if _d["source_key"] == "cfr21" else ""
+            _gn_case = (f"findings/clause/{clause_slug(_gn_sec)}/"
+                        if _gn_sec and clause_slug(_gn_sec) in _gn_cases else "")
+            _why = clause_text_page.google_noindex_reason(
+                _d, _c, _lg, _gn_n,
+                bare=not clause_text_page.has_grm_addition(
+                    _gn_n, _gn_terms.get(_c["href"]), _gn_case,
+                    _ct_extra[_lg]["key_terms"].get(_c["href"]),
+                    _ct_extra[_lg]["topic_cases"].get(_c["href"])),
+                grm_prose=bool(_ct_extra[_lg]["key_terms"].get(_c["href"])))
+            if _why:
+                _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
     if clause_text_view["sources"]:
         _ct_tooltip_definitions, _ct_tooltip_surfaces = _clause_tooltip_once()
         _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
@@ -11677,27 +11734,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 )
         for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
             facet_paths.append((page(_path).site_path, ""))
-    # [구글 품질 1단계] 조항 D·E — sitemap 제외 집합은 렌더 루프 밖에서 같은 술어로 채운다
-    # (영문 트리 경로는 en_paths 로 sitemap 에 들어가므로 언어마다 따로 센다).
-    for _lg in (DEFAULT_LANG, "en"):
-        _gn_terms = clause_text_page.terms_by_href(
-            clause_text_views[_lg], glossary_terms or [], _lg)
-        _gn_cases = (clause_slugs if _lg == DEFAULT_LANG
-                     else {c["slug"] for c in clause_views_en})
-        for _d, _c in clause_text_page.pages(clause_text_views[_lg]):
-            _gn_n = (_ct_cites[_lg].get(_c["href"]) or {}).get("documents", 0)
-            _gn_sec = _c["number"] if _d["source_key"] == "cfr21" else ""
-            _gn_case = (f"findings/clause/{clause_slug(_gn_sec)}/"
-                        if _gn_sec and clause_slug(_gn_sec) in _gn_cases else "")
-            _why = clause_text_page.google_noindex_reason(
-                _d, _c, _lg, _gn_n,
-                bare=not clause_text_page.has_grm_addition(
-                    _gn_n, _gn_terms.get(_c["href"]), _gn_case,
-                    _ct_extra[_lg]["key_terms"].get(_c["href"]),
-                    _ct_extra[_lg]["topic_cases"].get(_c["href"])),
-                grm_prose=bool(_ct_extra[_lg]["key_terms"].get(_c["href"])))
-            if _why:
-                _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
 
     # [용어→조항 2026-12-17] 조항 페이지가 다 써졌다 — 그 페이지들이 실제로 건 용어 링크를 읽어 용어 카드에 되돌려 싣는다.
     _gt_labels: dict[str, dict[str, dict[str, str]]] = {}
@@ -12341,7 +12377,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                           facet_paths=facet_paths))
     written.append("llms.txt")
     # [구글 회복 2026-12-11 · 조치 3] 제외 집합이 완성된 지금, 짝 페이지의 hreflang 을 양방향으로 걷는다.
-    strip_hreflang_for_google_excluded(out_dir, google_noindex_paths)
+    strip_hreflang_for_google_excluded(out_dir, google_noindex_paths, hreflang_settled)
     # [구글 품질 1단계 2026-11-19] sitemap 두 벌.
     #   · sitemap.xml      — 구글용(GSC·robots.txt 가 가리키는 것). googlebot noindex 페이지를 뺀다 —
     #     noindex 와 "색인해 달라"를 동시에 보내지 않는다.

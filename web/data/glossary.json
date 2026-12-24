@@ -8158,7 +8158,7 @@
       "terminal heat treatment",
       "무균 후 열처리"
     ],
-    "easy_ko": "무균 공정 뒤에 하는 습열 처리로, 무균성 보증 수준(SAL) ≤10-6 을 제공함이 입증됐지만 증기 멸균 요건(예: F0≥8분)은 충족하지 못하는 처리입니다. 여과로 제거되지 않는 바이러스를 없애는 데도 도움이 될 수 있습니다.",
+    "easy_ko": "무균 공정 뒤에 하는 습열 처리로, 무균성 보증 수준(SAL) ≤10⁻⁶ 을 제공함이 입증됐지만 증기 멸균 요건(예: F0≥8분)은 충족하지 못하는 처리입니다. 여과로 제거되지 않는 바이러스를 없애는 데도 도움이 될 수 있습니다.",
     "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Post-aseptic processing terminal heat treatment",
     "related": [
       "terminal-sterilization",
@@ -8169,7 +8169,7 @@
     "reg_refs": [
       "EU GMP Annex 1 §8.34"
     ],
-    "easy_en": "A terminal moist heat process after aseptic processing, shown to give SAL ≤10-6 but not meeting steam sterilisation requirements (e.g. F0≥8 min); may also help destroy viruses not removed by filtration."
+    "easy_en": "A terminal moist heat process after aseptic processing, shown to give SAL ≤10⁻⁶ but not meeting steam sterilisation requirements (e.g. F0≥8 min); may also help destroy viruses not removed by filtration."
   },
   {
     "id": "bacterial-retention-test",

@@ -8256,7 +8256,7 @@ class WebNewsletterRenderTest(_HardeningBase):
         # 영어 용어사전 구역은 한국어 리스트 전용 PDF 제안이 아니라 기본 문안으로 접힌다.
         self.assertNotIn("Glossary PDF", en_glossary)
         # [구독 칸 정비 2026-12-15] 영어 구독 문안은 한 벌(sub_one_copy).
-        self.assertIn("<h2>New inspection findings, once a week</h2>", en_glossary)
+        self.assertIn("<h2>See what inspectors cite under each GMP clause</h2>", en_glossary)
         self.assertIn('<aside class="grm-inl" id="subscribe"', en_findings)
         # 홈 첫 화면 줄형 칸은 두 언어 모두, 지적사항 목록 첫 화면 칸도 두 언어 모두(render.py sub_inline_lists —
         # [구독 칸 정비 2026-12-15] 한국어도 켬).
@@ -8312,7 +8312,7 @@ class WebNewsletterRenderTest(_HardeningBase):
             self.assertNotIn("text-transform", band)
             if lang == "en":
                 self.assertIsNone(_re.search(r"[가-힣]", band), "영문 홈 밴드에 한글이 있다")
-                self.assertIn("New inspection findings, once a week", band)
+                self.assertIn("See what inspectors cite under each GMP clause", band)
         css = (out / "index.html").read_text(encoding="utf-8")
         rule = _re.search(r"\.grm-inl--band\{([^}]*)\}", css).group(1)
         self.assertIn("background:#FBEEE7", rule, "밴드는 밝은 색 면이다(검은 띠 금지)")

@@ -181,9 +181,9 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
     # [구독 칸 정비 2026-12-15] 영어 구독 문안은 한 벌 — 줄형 칸·하단 밴드·팝업이 같은 제목·설명.
     #   화면마다 달랐고("…FDA, Europe and Korea", "…6 regulators", "…Korean and English side by side"),
     #   영어 독자에게 '한·영 병기'는 구독할 이유가 아니었다.
-    EN_TITLE = "New inspection findings, once a week"
-    EN_DESC = ("New findings from the FDA, EU, UK, WHO, Canada, MFDS, with links to the original documents. "
-               "Free, and you can unsubscribe in one click.")
+    EN_TITLE = "See what inspectors cite under each GMP clause"
+    EN_DESC = ("EU GMP, 21 CFR, ICH and MHRA clauses in one place, checked against the official texts every week and shown with real "
+               "findings. We email you new findings from the FDA, EU, UK, WHO, Canada, MFDS once a week. Free, and you can unsubscribe in one click.")
 
     def test_english_copy_is_one_version_everywhere(self):
         seen = {"inline": 0, "band": 0, "cta": 0}

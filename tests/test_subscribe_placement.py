@@ -125,7 +125,7 @@ class SubscribePlacementTest(unittest.TestCase):
             form = html[i:html.index("</aside>", i)]
             if rel.startswith("en/"):
                 # [구독 칸 정비 2026-12-15] 영어는 한 벌의 문안
-                self.assertIn("New inspection findings, once a week", form, rel)
+                self.assertIn("See what inspectors cite under each GMP clause", form, rel)
                 self.assertIn("with links to the original documents", form, rel)
                 self.assertNotIn("side by side", form, rel)
                 continue

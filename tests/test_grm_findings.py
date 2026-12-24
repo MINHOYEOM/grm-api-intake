@@ -21,7 +21,7 @@ def _load_input(name: str) -> dict:
 
 class FindingsTaxonomyTest(unittest.TestCase):
     def test_taxonomy_v3_is_bounded_and_unique(self) -> None:
-        self.assertEqual(gf.TAXONOMY_VERSION, "grm-finding-taxonomy/v10")
+        self.assertEqual(gf.TAXONOMY_VERSION, "grm-finding-taxonomy/v11")
         self.assertEqual(
             gf.TAXONOMY_VERSIONS,
             (
@@ -35,6 +35,7 @@ class FindingsTaxonomyTest(unittest.TestCase):
                 "grm-finding-taxonomy/v8",
                 "grm-finding-taxonomy/v9",
                 "grm-finding-taxonomy/v10",
+                "grm-finding-taxonomy/v11",
             ),
         )
         self.assertGreaterEqual(len(gf.FINDING_TAXONOMY), 15)
@@ -117,14 +118,14 @@ class FindingsTaxonomyTest(unittest.TestCase):
 
 
 class FindingsTaxonomyVersionAcceptanceTest(unittest.TestCase):
-    def test_new_records_are_tagged_v10(self) -> None:
+    def test_new_records_are_tagged_v11(self) -> None:
         fx = _load_input("fda_483_observations")
         raw_signal = gf.raw_signal_from_row(fx["row"], fx["raw"])
         finding = gf.finding_from_raw_signal(
             raw_signal,
             finding_text=fx["raw"]["fda_483_observations"][0]["deficiency"],
         )
-        self.assertEqual(finding["taxonomy_version"], "grm-finding-taxonomy/v10")
+        self.assertEqual(finding["taxonomy_version"], "grm-finding-taxonomy/v11")
         self.assertEqual(gf.validate_finding(finding), [])
 
     def test_v1_tagged_record_still_validates(self) -> None:
@@ -176,8 +177,8 @@ class FindingsTaxonomyVersionAcceptanceTest(unittest.TestCase):
             raw_signal,
             finding_text=fx["raw"]["fda_483_observations"][0]["deficiency"],
         )
-        # v10 이 실제 버전이 된 뒤(2026-08-26)로는 v11 이 "아직 없는 다음 버전"이다.
-        finding["taxonomy_version"] = "grm-finding-taxonomy/v11"
+        # v11 이 실제 버전이 된 뒤(2026-12-24)로는 v12 가 "아직 없는 다음 버전"이다.
+        finding["taxonomy_version"] = "grm-finding-taxonomy/v12"
         errors = gf.validate_finding(finding)
         self.assertTrue(any("taxonomy_version" in e for e in errors))
 
@@ -187,7 +188,7 @@ class FindingsTaxonomyVersionAcceptanceTest(unittest.TestCase):
             "taxonomy_version IN ('grm-finding-taxonomy/v1', 'grm-finding-taxonomy/v2', "
             "'grm-finding-taxonomy/v3', 'grm-finding-taxonomy/v4', 'grm-finding-taxonomy/v5', "
             "'grm-finding-taxonomy/v6', 'grm-finding-taxonomy/v7', 'grm-finding-taxonomy/v8', "
-            "'grm-finding-taxonomy/v9', 'grm-finding-taxonomy/v10')",
+            "'grm-finding-taxonomy/v9', 'grm-finding-taxonomy/v10', 'grm-finding-taxonomy/v11')",
             ddl,
         )
 
@@ -277,7 +278,7 @@ class FindingsSchemaTest(unittest.TestCase):
             "grm-finding-taxonomy/v1, grm-finding-taxonomy/v2, grm-finding-taxonomy/v3, "
             "grm-finding-taxonomy/v4, grm-finding-taxonomy/v5, grm-finding-taxonomy/v6, "
             "grm-finding-taxonomy/v7, grm-finding-taxonomy/v8, "
-            "grm-finding-taxonomy/v9, grm-finding-taxonomy/v10",
+            "grm-finding-taxonomy/v9, grm-finding-taxonomy/v10, grm-finding-taxonomy/v11",
             errors,
         )
         self.assertIn("findings.category_code must be in grm-finding-taxonomy/v1", errors)

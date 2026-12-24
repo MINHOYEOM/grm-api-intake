@@ -62,7 +62,7 @@ DEFAULT_TIMEOUT_SECONDS = fsb.DEFAULT_TIMEOUT_SECONDS
 _MAX_ATTEMPTS = 2  # initial try + 1 retry, for 5xx/timeout only
 _DEFAULT_PAGE_SIZE = 1000
 
-_SELECT_COLUMNS = "finding_id,source,finding_text,category_code,category_label_ko,taxonomy_version"
+_SELECT_COLUMNS = "finding_id,source,document_type,finding_text,category_code,category_label_ko,taxonomy_version"
 
 # ★적재 시 분류 입력이 finding_text 가 아닌 소스(2026-10-12 #1015 오경보의 진범).
 #   · FDA Warning Letter: 표시문은 6000자인데 분류는 옛 480자 절단본으로 한다 — 뒷부분 FDA
@@ -72,6 +72,12 @@ _SELECT_COLUMNS = "finding_id,source,finding_text,category_code,category_label_k
 # 표류로 보고된 46행이 전부 이 두 소스였고, 전부 적재 계약대로 분류돼 있었다. 그래서 여기선
 # 손대지 않고 세기만 한다. 이 소스들의 taxonomy 갱신은 raw_signals 재추출로 해야 한다.
 _INGEST_OWNED_SOURCES = frozenset({"FDA Warning Letter", "MFDS"})
+
+
+def _ingest_owned(row: dict[str, Any]) -> bool:
+    """식약처 회수(recall-quality)는 적재 때도 finding_text 로 분류하므로 여기서 다시 분류해도 같은 계약이다."""
+    return (str(row.get("source") or "") in _INGEST_OWNED_SOURCES
+            and str(row.get("document_type") or "") != "recall-quality")
 
 # ★사람이 원문과 대조해 **지금 분류가 맞다**고 판정한 행(finding_id → 지켜야 할 category_code).
 #   분류기는 키워드 규칙이라 본문에 스치듯 나온 단어('sterile', 'recall')에 끌려 더 나쁜 답을
@@ -157,7 +163,7 @@ def plan_reclassification(
     """
     plan: list[dict[str, Any]] = []
     for row in rows:
-        if str(row.get("source") or "") in _INGEST_OWNED_SOURCES:
+        if _ingest_owned(row):
             continue
         finding_id = str(row.get("finding_id") or "")
         text = str(row.get("finding_text") or "")
@@ -167,7 +173,7 @@ def plan_reclassification(
             continue
         if applied_keep and applied_keep.get(finding_id) == old_category:
             continue
-        new_category = gf.classify_finding_category(text)
+        new_category = gf.classify_finding_category(text, str(row.get("document_type") or ""))
 
         if new_category == old_category and old_taxonomy_version == gf.TAXONOMY_VERSION:
             continue
@@ -266,6 +272,7 @@ def run_reclassify(
     *,
     dry_run: bool,
     limit: int | None = None,
+    changes_only: bool = False,
 ) -> dict[str, Any]:
     """Fetch every findings row, plan the reclassification, and (unless
     dry_run) PATCH each changed row. Idempotent: a second run against an
@@ -310,7 +317,7 @@ def run_reclassify(
 
     report["rows_scanned"] = len(rows)
     report["ingest_owned_skipped"] = sum(
-        1 for row in rows if str(row.get("source") or "") in _INGEST_OWNED_SOURCES)
+        1 for row in rows if _ingest_owned(row))
     report["reviewed_keep_skipped"] = sum(
         1 for row in rows
         if _REVIEWED_KEEP.get(str(row.get("finding_id") or "")) == str(row.get("category_code") or ""))
@@ -321,6 +328,8 @@ def run_reclassify(
         and _REVIEWED_KEEP.get(str(row.get("finding_id") or "")) != str(row.get("category_code") or ""))
 
     plan = plan_reclassification(rows, applied_keep)
+    if changes_only:  # 분류가 그대로인 행의 버전 도장은 옛 버전으로 둔다(전건 PATCH 약 2시간을 피한다)
+        plan = [item for item in plan if item["old_category"] != item["new_category"]]
     if limit is not None and limit >= 0:
         plan = plan[:limit]
 
@@ -403,6 +412,8 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Only PATCH the first N planned changes (default: all).",
     )
+    parser.add_argument("--changes-only", action="store_true",
+                        help="분류가 실제로 바뀌는 행만 쓴다(버전 도장만 바뀌는 행은 건너뜀).")
     parser.add_argument(
         "--fail-on-category-drift",
         type=int,
@@ -434,7 +445,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     base_url, service_key = creds
 
-    report = run_reclassify(base_url, service_key, dry_run=args.dry_run, limit=args.limit)
+    report = run_reclassify(base_url, service_key, dry_run=args.dry_run, limit=args.limit,
+                            changes_only=args.changes_only)
     _write_report(args.output, report)
 
     if report["errors"]:

@@ -39,6 +39,10 @@ on:
         description: 'PDF 요청 사이 대기(초). 비우면 30(robots Crawl-Delay, 하한). 차단이 잦으면 60~90'
         type: string
         default: ''
+      doc_timeout_s:
+        description: '문서 하나에 허용할 시간(초). 비우면 600. 시간 초과로 건너뛴 문서를 한 건씩 다시 돌릴 때 1800 등으로 올린다'
+        type: string
+        default: ''
       doc_ids:
         description: '이 문서만 처리(쉼표 구분 document_id 또는 숫자, 예: 192058,190492). 주면 since 는 무시'
         type: string
@@ -99,6 +103,7 @@ jobs:
           IN_LIMIT: ${{ inputs.limit }}
           IN_OCR_BUDGET: ${{ github.event_name == 'schedule' && '1500' || inputs.ocr_page_budget }}
           IN_PDF_DELAY: ${{ inputs.pdf_delay_s }}
+          IN_DOC_TIMEOUT: ${{ inputs.doc_timeout_s }}
           IN_DOC_IDS: ${{ github.event_name != 'schedule' && inputs.doc_ids || '' }}
         run: |
           set -uo pipefail
@@ -128,6 +133,12 @@ jobs:
               echo "::error::pdf_delay_s 는 숫자만 허용"; exit 2
             fi
             args+=(--pdf-delay "$IN_PDF_DELAY")
+          fi
+          if [ -n "${IN_DOC_TIMEOUT:-}" ]; then
+            if ! printf '%s' "$IN_DOC_TIMEOUT" | grep -qE '^[0-9]+$'; then
+              echo "::error::doc_timeout_s 는 숫자만 허용"; exit 2
+            fi
+            args+=(--doc-timeout "$IN_DOC_TIMEOUT")
           fi
           python backfill_483_body_full.py "${args[@]}"
           rc=$?

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T04:34:45Z",
+ "generated_at": "2026-12-24T04:39:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51510152941,
+    "databaseId": 51510797826,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-24T04:38:38Z",
+    "updatedAt": "2026-12-24T04:39:02Z",
+    "headBranch": "main",
+    "displayTitle": "fix(newsletter): Brevo 응답 이상이 0·빈 값으로 저장되지 않게 막는다 (#2528)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510797826"
+   },
+   {
+    "databaseId": 51510152941,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-24T04:34:08Z",
-    "updatedAt": "2026-12-24T04:34:19Z",
+    "updatedAt": "2026-12-24T04:38:55Z",
     "headBranch": "main",
     "displayTitle": "fix(clauses): 식약처 별표의 위첨자와 끊긴 문장을 공식 원문대로 (10⁷ 이 107 로 보이던 것) (#2527)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510152941"
@@ -271,17 +282,6 @@
     "headBranch": "claude/brevo-outage-guard-1224",
     "displayTitle": "fix(newsletter): Brevo 응답 이상이 0·빈 값으로 저장되지 않게 막는다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51508446494"
-   },
-   {
-    "databaseId": 51507529829,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T04:15:58Z",
-    "updatedAt": "2026-12-24T04:22:19Z",
-    "headBranch": "fix/annex1-superscript-1224",
-    "displayTitle": "식약처 별표 원문: 10⁷ 이 107 로 보이던 위첨자와 끊긴 문장 수리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51507529829"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51510837313,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T04:38:56Z",
+    "updatedAt": "2026-12-24T04:39:16Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510837313"
+   },
+   {
     "databaseId": 51510165370,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51503384078"
-   },
-   {
-    "databaseId": 51502013860,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T03:37:35Z",
-    "updatedAt": "2026-12-24T03:38:02Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51502013860"
    }
   ],
   "grm-findings-translate-apply.yml": [

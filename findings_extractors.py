@@ -439,9 +439,17 @@ def _fda483_solo_strip(detail: str) -> str:
     return s
 
 
+# [12-24 깨진 글자 가드] 새 표제에 OCR 깨짐 기호 꼴(기호 두 개가 붙은 `<~` `'~` 따위. 낱개 `~`·`<` 는 정상 표제에도 있어 둔다 — 11-13 손 행 45건 재현)가 있으면 대체하지 않는다 —
+# 실측 181914 관찰 4번: 'A.' + 상세 "The process o <~material from thcl '~commonly …" 가 새 행으로 ok 에 들어갈 뻔했다.
+# 편집부호 `<Redacted B4>` 같은 꺾쇠 표지는 먼저 걷어 낸다(정상 표제에도 흔하다).
+_FDA483_SOLO_REDACT_TAG_RE = re.compile(r"<[^<>]{0,24}>")
+_FDA483_SOLO_GARBLE_RE = re.compile(r"[<>~|{}^_=][^\w\s]|[^\w\s][<>~|{}^_=]")
+
+
 def _fda483_solo_title_ok(title: str) -> bool:
     return (
-        len(title) >= _FDA483_RETITLE_MIN_LEN
+        not _FDA483_SOLO_GARBLE_RE.search(_FDA483_SOLO_REDACT_TAG_RE.sub(" ", title))
+        and len(title) >= _FDA483_RETITLE_MIN_LEN
         and len(_FDA483_WORD_RE.findall(title)) >= _FDA483_RETITLE_MIN_WORDS
         and not _fda483_looks_like_table(title)
         and not _fda483_is_annotation(title)

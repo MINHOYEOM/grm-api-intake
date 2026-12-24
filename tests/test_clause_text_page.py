@@ -120,6 +120,13 @@ class ClauseTableScreen(unittest.TestCase):
             clause_asset_versions={})
         return re.sub(r"\s+", " ", html), rows
 
+    def test_only_the_unit_becomes_cubic(self):
+        """'/m[3]' 만 m³ 다. 낱말 뒤의 '[3]' 은 각주 번호라 그대로 둔다."""
+        cells = ["CFU /m[3]", "maximum/ m[3] <a>", "90 mm[3]", "form[3]", "m[3]"]
+        row, = self.r.clause_place_tables([{"body": ""}], [""], [{"at": 0, "rows": [[{"t": "h"}], *[[{"t": c}, {"t": ""}] for c in cells]]}])
+        self.assertEqual([str(r[0]["t"]) for r in row["table"][1:]],
+                         ["CFU /m<sup>3</sup>", "maximum/ m<sup>3</sup> &lt;a&gt;", "90 mm[3]", "form[3]", "m[3]"])
+
     def test_annex2_front_table_is_shown_as_a_table(self):
         """Annex 2 표지의 표 1 — 표로 보이고 뭉친 글은 없다. 표가 없는 문서의 표지는 전과 같다."""
         tpl = self.r._make_env("ko").get_template("clauses_doc.html")

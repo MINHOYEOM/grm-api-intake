@@ -4625,8 +4625,9 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
                 if tail and body is not None and str(body).endswith(tail.group(1)):
                     out[t["at"] - 1] = {**out[t["at"] - 1],
                                         "body": Markup(str(body)[:-len(tail.group(1))] + tail.group(0))}
-        # 단위의 위첨자(본문의 'm[3]' 표기)는 칸 안에서 m³ 로 보이게 한다. 글자 정본은 그대로다.
-        trs = [[{**c, "t": Markup(str(_escape(c["t"])).replace("m[3]", "m<sup>3</sup>"))} if "m[3]" in c["t"] else c
+        # 단위의 위첨자(본문의 '/m[3]' 표기)는 칸 안에서 m³ 로 보이게 한다. 글자 정본은 그대로다.
+        # 수집기와 같이 '/m' 뒤만 — 낱말 뒤의 '[3]' 은 각주 번호다.
+        trs = [[{**c, "t": Markup(re.sub(r"(/ ?m)\[3\]", r"\1<sup>3</sup>", str(_escape(c["t"]))))} if "m[3]" in c["t"] else c
                 for c in tr] for tr in trs]
         # 빈칸으로 자릿수를 나눈 수('3 520 000')는 좁은 칸에서도 끊지 않는다 — 두 수로 읽힌다.
         trs = [[{**c, "t": Markup('<span class="ct-nb">{}</span>').format(c["t"])}

@@ -82,6 +82,16 @@ class PicksNotResponseTest(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class KoNoteTest(unittest.TestCase):
+    """[2026-12-25] 국문 참고 번역 고지 — 대조 보기에서 원문은 넓은 화면에선 오른쪽, 좁은 화면에선 번역 아래·고지 위에
+    선다. 자리를 가리키는 말('아래')은 어느 배치에서도 맞지 않아 쓰지 않는다."""
+
+    def test_no_position_words(self):
+        for key, note in ct.KO_NOTE.items():
+            self.assertNotIn("아래", note, key)
+            self.assertIn("영어 원문", note, key)
+
+
 class PicksViewTest(unittest.TestCase):
     """topic_cases_by_href 가 고른 표를 먼저 본다(작은 가짜 입력 — 순수 함수)."""
 

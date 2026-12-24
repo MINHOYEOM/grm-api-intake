@@ -25,6 +25,35 @@ def _doc(key: str) -> dict[str, dict]:
     return {c["number"]: c for c in obj["clauses"] if c["doc"] == key}
 
 
+class UnderlinedSignTest(unittest.TestCase):
+    """밑줄 그은 '>' 는 '≥' 다 — 글자만 뽑으면 선이 사라져 한도의 뜻이 바뀐다."""
+
+    def test_table1_sign_matches_the_official_pdf(self):
+        """원문 표 1 의 셋째 칸(대표가 공식 PDF 로 확인, 2026-12-24)과 국문 참고 번역."""
+        text = _doc("aseptic-processing")["IV"]["text"]
+        self.assertIn(" | ≥ 0.5 µm particles/m³ | ", text)
+        outbox = DATA.parents[3] / "translations" / "clause_outbox" / "GD-FDA3-04.json"
+        self.assertIn(" | ≥ 0.5 µm 입자/m³ | ", outbox.read_text(encoding="utf-8"))
+
+    def test_reader_keeps_the_line_under_the_sign(self):
+        import tempfile
+        import fitz
+        doc = fitz.open()
+        page = doc.new_page()
+        page.insert_text((72, 100), "> 0.5 and > 9", fontsize=12)          # 앞의 것만 밑줄
+        page.insert_text((72, 140), "< 100 CFU", fontsize=12)              # 밑줄 없음
+        page.insert_text((72, 180), "< 7 days", fontsize=12)
+        page.insert_text((72, 220), "a > b whole line", fontsize=12)       # 문장 전체 밑줄은 부등호가 아니다
+        for x0, x1, y in ((72, 79, 101.5), (72, 79, 181.5), (72, 160, 221.5)):
+            page.draw_line((x0, y), (x1, y), width=0.6)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "x.pdf"
+            doc.save(str(path))
+            doc.close()
+            rows = [r["t"] for r in g.pdf_rows(path)]
+        self.assertEqual(rows, ["≥ 0.5 and > 9", "< 100 CFU", "≤ 7 days", "a > b whole line"])
+
+
 class Fda3StructureTest(unittest.TestCase):
     def test_specs_registered(self):
         keys = {d["key"] for d in g.DOCS if d["source"] == "fda_guidance"}

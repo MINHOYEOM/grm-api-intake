@@ -326,6 +326,37 @@ class Line:
     x1: float = 0.0
 
 
+
+def pdf_page_dict(page: Any) -> dict[str, Any]:
+    """page.get_text("dict") 와 같되, 밑줄을 그어 만든 부등호('>' 아래 가로선)를 '≥'·'≤' 로 읽는다.
+    글자만 뽑으면 선이 사라져 '이상'이 '초과'로 바뀐다(FDA 무균공정 가이던스 표 1 의 0.5 µm)."""
+    out = page.get_text("dict")
+    spans = [s for b in out["blocks"] for ln in b.get("lines", ()) for s in ln["spans"] if re.search(r"[<>]", s["text"])]
+    if not spans:
+        return out
+    # 글자 하나 너비의 선만 — 문장 밑줄이나 표의 칸 선은 부등호의 일부가 아니다.
+    bars = [d["rect"] for d in page.get_drawings() if d["rect"].height < 2 and 2 < d["rect"].width < 14]
+    for b in page.get_text("rawdict")["blocks"]:
+        for ch in (c for ln in b.get("lines", ()) for s in ln["spans"] for c in s["chars"] if c["c"] in "<>"):
+            x0, y0, x1, y1 = ch["bbox"]
+            if not any(r.x0 <= x0 + 1.5 and r.x1 >= x1 - 1.5 and r.width < (x1 - x0) * 1.6
+                       and (y0 + y1) / 2 < r.y0 < y1 + 1.5 for r in bars):
+                continue
+            for s in spans:
+                sx0, sy0, sx1, sy1 = s["bbox"]
+                if sx0 - 0.5 <= x0 and x1 <= sx1 + 0.5 and sy0 - 0.5 <= y0 and y1 <= sy1 + 0.5:
+                    s.setdefault("_signs", []).append((x0, ch["c"]))
+    for s in spans:
+        if "_signs" not in s:
+            continue
+        marks = s.pop("_signs")
+        at = [(c["bbox"][0], c["c"]) for b in page.get_text("rawdict")["blocks"] for ln in b.get("lines", ())
+              for t in ln["spans"] if t["bbox"] == s["bbox"] for c in t["chars"] if c["c"] in "<>"]
+        it = iter(at)
+        s["text"] = re.sub(r"[<>]", lambda m: {"<": "≤", ">": "≥"}[m[0]] if next(it, None) in marks else m[0], s["text"])
+    return out
+
+
 def pdf_lines(path: Path) -> list[Line]:
     """PyMuPDF 로 줄을 읽는다. 같은 페이지·같은 기준선(±2pt)의 줄은 x 순서로 합친다
     (ICH Q7 은 조항 번호와 본문이 다른 텍스트 블록에 같은 높이로 놓여 있다).
@@ -337,7 +368,7 @@ def pdf_lines(path: Path) -> list[Line]:
     raw: list[Line] = []
     for pno, page in enumerate(doc):
         h = page.rect.height
-        for b in page.get_text("dict")["blocks"]:
+        for b in pdf_page_dict(page)["blocks"]:
             if b.get("type"):
                 continue
             for ln in b["lines"]:
@@ -1534,7 +1565,7 @@ def pdf_grid_table(page: Any, xs: tuple[int, ...], ys: tuple[int, ...], lead: in
         return "".join(f"[{s['text']}]" if s["flags"] & 1 and s["text"].strip().isdigit() else s["text"] for s in spans).strip()
     raw: list[list[Any]] = [[""] * (len(xs) - 1) for _ in ys[1:]]
     foot = ""
-    for b in page.get_text("dict")["blocks"]:
+    for b in pdf_page_dict(page)["blocks"]:
         for ln in b.get("lines", ()):
             x, y, t = ln["bbox"][0], (ln["bbox"][1] + ln["bbox"][3]) / 2, cell_text(ln["spans"])
             if t and ys[0] < y < ys[-1]:

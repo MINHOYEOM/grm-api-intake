@@ -247,7 +247,7 @@ class TestBulkWrite(unittest.TestCase):
             def rpc(self, _name):
                 return {}
 
-            def upsert(self, table, rows, _key, *, bulk):
+            def upsert(self, table, rows, _key, *, bulk, keep_existing=False):
                 def send(batch, _offset):
                     if table == "mfds_gmp_cert":
                         saved.update((row["cert_id"], row) for row in batch)

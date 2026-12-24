@@ -2,9 +2,17 @@
 """식약처 GMP 적합판정서 월간 스냅샷(mfds_gmp_cert_snapshot.py · migration 142) 오프라인 계약."""
 from __future__ import annotations
 
+import contextlib
+import copy
+import io
+import json
+import os
+import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -116,6 +124,164 @@ class MigrationContract(unittest.TestCase):
         self.assertIn("mfds_gmp_cert_snapshot.py", wf)
         src = (ROOT / "mfds_gmp_cert_snapshot.py").read_text(encoding="utf-8")
         self.assertNotIn("collect_intake", src)
+
+
+class FakeResponse:
+    def __init__(self, status, body):
+        self.status_code, self._body = status, body
+        self.text = json.dumps(body, ensure_ascii=False)
+
+    def json(self):
+        return self._body
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+class FakeDb:
+    """PostgREST + Postgres 흉내. 필수 칸은 142 SQL 에서 읽는다(not null 이고 기본값이 없는 칸).
+
+    핵심: INSERT … ON CONFLICT 는 **충돌을 보기 전에** NOT NULL 을 검사한다. 그래서 이미 있는 행이라도
+    필수 칸을 빼고 upsert 하면 23502 로 요청 전체가 거부된다(2026-12-03 실제 실패)."""
+
+    REQUIRED = [ln.split()[0] for ln in MigrationContract.SQL.split(
+        "create table if not exists public.mfds_gmp_cert (")[1].split(");")[0].splitlines()
+        if re.search(r"not null(?! default)|primary key", ln)]
+
+    def __init__(self, rows=()):
+        self.certs = {r["cert_id"]: r for r in rows}
+        self.snapshots, self.writes = [], []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        rows = [r for r in self.certs.values()
+                if "firm_key" not in params or r.get("firm_key") is None]
+        cols = params["select"].split(",")
+        start, end = map(int, headers["Range"].split("-"))
+        return FakeResponse(200, [{c: r.get(c) for c in cols} for r in rows][start:end + 1])
+
+    def post(self, url, params=None, headers=None, data=None, json=None, timeout=None):
+        if "/rpc/" in url:
+            self.writes.append("rpc")
+            return FakeResponse(200, {"linked_rows": 1, "unlinked_rows": 0})
+        rows = globals()["json"].loads(data)
+        if url.endswith("mfds_gmp_cert_snapshot"):
+            self.snapshots += rows
+            return FakeResponse(201, None)
+        self.writes.append("cert")
+        for r in rows:
+            for col in self.REQUIRED:
+                if r.get(col) is None:
+                    return FakeResponse(400, {
+                        "code": "23502", "details": f"Failing row contains ({list(r.values())}).",
+                        "message": f'null value in column "{col}" of relation "mfds_gmp_cert" '
+                                   "violates not-null constraint"})
+        for r in rows:
+            if r["cert_id"] not in self.certs:
+                self.certs[r["cert_id"]] = r
+            elif "merge-duplicates" in headers["Prefer"]:
+                self.certs[r["cert_id"]].update(r)
+        return FakeResponse(201, None)
+
+    def patch(self, url, params=None, headers=None, json=None, timeout=None):
+        self.writes.append("patch")
+        ids = params["cert_id"][len("in.("):-1].split(",")
+        hit = [i for i in ids if i in self.certs]
+        for i in hit:
+            self.certs[i].update(json)
+        return FakeResponse(200, [{"cert_id": i} for i in hit])
+
+
+class SnapshotRunTests(unittest.TestCase):
+    """main() 을 가짜 DB 위에서 끝까지 돌린다."""
+
+    BIZRNO = "1234567890"
+
+    def _raw(self, i):
+        return {**RAW, "FCTR_ADDR": f"공장 {i}", "BIZRNO": self.BIZRNO}
+
+    def _seed(self, n, seen="2026-11-11"):
+        return [m.to_row(self._raw(i), seen) for i in range(n)]
+
+    def _run(self, db, items, *args, complete=True):
+        got = {"items": items, "total_count": len(items) if complete else len(items) + 100,
+               "pages": 1, "complete": complete, "errors": [] if complete else ["page=2: boom"]}
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        env = {"DATA_GO_KR_SERVICE_KEY": "k", "SUPABASE_URL": "https://x.invalid",
+               "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        out = io.StringIO()
+        argv = ["--output", str(tmp / "r.json"), "--unlinked-output", str(tmp / "u.json"), *args]
+        with mock.patch.dict(os.environ, env), mock.patch.object(m, "fetch_all", return_value=got), \
+                mock.patch("requests.get", db.get), mock.patch("requests.post", db.post), \
+                mock.patch("requests.patch", db.patch), mock.patch("time.sleep"), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(out), \
+                contextlib.chdir(tmp):
+            rc = m.main(argv)
+        files = {p.name: p.read_text(encoding="utf-8") for p in tmp.iterdir()}
+        return rc, json.loads(files["r.json"]), files, out.getvalue()
+
+    def test_required_columns_come_from_the_migration(self):
+        self.assertEqual(FakeDb.REQUIRED, ["cert_id", "raw", "first_seen_on", "last_seen_on"])
+
+    def test_existing_rows_are_updated_and_first_seen_never_changes(self):
+        db = FakeDb(self._seed(250))
+        before = copy.deepcopy(db.certs)
+        items = [self._raw(i) for i in range(1, 252)]          # 0 은 사라짐 · 250·251 은 새 행
+        rc, rep, files, _ = self._run(db, items)
+        self.assertEqual((rc, rep.get("append_error")), (0, None))
+        today = rep["snapshot_on"]
+        gone = m.cert_id(self._raw(0))
+        for cid, old in before.items():
+            now = db.certs[cid]
+            self.assertEqual(now["first_seen_on"], "2026-11-11")
+            self.assertEqual(now["last_seen_on"], "2026-11-11" if cid == gone else today)
+            self.assertEqual({**now, "last_seen_on": None}, {**old, "last_seen_on": None})
+        self.assertEqual((rep["rows_to_update"], rep["new_rows"], rep["not_in_this_listing"]), (249, 2, 1))
+        self.assertEqual(rep["not_in_this_listing_by_last_seen"], {"2026-11-11": 1})
+        self.assertEqual(len(db.snapshots), 1)
+        listed = json.loads(files["mfds_gmp_cert_not_listed.json"])
+        self.assertEqual([r["cert_id"] for r in listed["rows"]], [gone])
+
+    def test_incomplete_listing_writes_nothing_and_judges_nothing(self):
+        db = FakeDb(self._seed(3))
+        before = copy.deepcopy(db.certs)
+        rc, rep, files, _ = self._run(db, [self._raw(0), self._raw(9)], complete=False)
+        self.assertEqual(rc, 3)
+        self.assertEqual((db.certs, db.snapshots, db.writes), (before, [], []))
+        self.assertIsNone(rep["not_in_this_listing"])
+        self.assertNotIn("mfds_gmp_cert_not_listed.json", files)
+
+    def test_dry_run_counts_and_lists_ids_without_writing(self):
+        db = FakeDb(self._seed(3))
+        rc, rep, files, _ = self._run(db, [self._raw(1), self._raw(2), self._raw(9)], "--dry-run")
+        self.assertEqual((rc, db.writes, db.snapshots), (0, [], []))
+        self.assertEqual((rep["rows_to_update"], rep["new_rows"], rep["not_in_this_listing"]), (2, 1, 1))
+        self.assertIn("mfds_gmp_cert_not_listed.json", files)
+
+    def test_short_update_stops_before_the_snapshot_is_recorded(self):
+        db = FakeDb(self._seed(3))
+        real = db.patch
+
+        def lossy(url, params=None, **kw):
+            resp = real(url, params=params, **kw)
+            return FakeResponse(200, resp.json()[:-1])
+        db.patch = lossy
+        rc, rep, _, _ = self._run(db, [self._raw(i) for i in range(3)])
+        self.assertEqual((rc, db.snapshots), (1, []))
+        self.assertIn("3행 중 2행", rep["append_error"])
+
+    def test_bizrno_and_row_contents_never_reach_logs_or_files(self):
+        broken = FakeDb(self._seed(2))
+        broken.patch = lambda *_a, **_k: FakeResponse(400, {
+            "code": "23502", "message": "null value", "details": f"Failing row contains ({self.BIZRNO}, 공장 1)"})
+        for db in (FakeDb(self._seed(2)), broken):
+            rc, _, files, log = self._run(db, [self._raw(1), self._raw(5)])
+            self.assertEqual(rc, 1 if db is broken else 0)
+            for name, text in {**files, "log": log}.items():
+                self.assertNotIn(self.BIZRNO, text, name)
+                self.assertNotIn("Failing row", text, name)
+        _, _, files, _ = self._run(FakeDb(), [self._raw(1)], "--probe")
+        self.assertNotIn(self.BIZRNO, files["r.json"])
 
 
 class LinkRuleMigrationContractTests(unittest.TestCase):

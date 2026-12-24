@@ -1,4 +1,4 @@
--- 205 되돌리기 — grm_classify_483_scope 를 146 본문으로 되돌린다(적용 담당이 실행). 이미 바뀐 행의 scope_status 는 되돌리지 않는다
+-- 209 되돌리기 — grm_classify_483_scope 를 146 본문으로 되돌린다(적용 담당이 실행). 이미 바뀐 행의 scope_status 는 되돌리지 않는다
 -- (별도 update 로 바꾼 행은 승인 기록의 이전 값으로 되돌린다).
 create or replace function public.grm_classify_483_scope(p_est_type text, p_len integer, p_doc_text text, p_firm_name text)
  returns text

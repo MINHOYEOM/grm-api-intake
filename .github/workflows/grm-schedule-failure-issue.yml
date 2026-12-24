@@ -1,0 +1,68 @@
+name: GRM Schedule Failure Issue
+# [예약 실패 알림 2026-12-24] 예약 작업이 빨갛게 끝나면 이슈를 하나 열고, 다음 예약 실행이 성공하면 닫는다.
+# 적합판정 월간 수집이 12-03 에 실패하고 3주 동안 아무도 몰랐다 — 이 단계가 없는 예약 작업이 20개였다(운영 센터 측정은 정한 대로 뺐다).
+# 부르는 쪽: 맨 끝에 failure-issue 작업을 둔다(tests/test_schedule_failure_issue.py 가 빠진 작업을 잡는다).
+#   단계가 아니라 별도 작업인 까닭: 시간 초과로 끊긴 작업도 잡고, 본 작업에 이슈 쓰기 권한을 주지 않는다.
+# 공개 저장소다 — 이슈에는 작업 이름·결과·실행 주소만 쓴다. 로그 내용은 옮기지 않는다.
+on:
+  workflow_call:
+    inputs:
+      result:
+        description: 'needs.<본 작업>.result'
+        required: true
+        type: string
+      note:
+        description: '이 작업을 볼 때 알아야 할 것(선택)'
+        required: false
+        default: ''
+        type: string
+
+permissions: {}
+
+jobs:
+  issue:
+    # skipped = 스위치로 꺼 둔 작업. 고장이 아니다.
+    if: ${{ inputs.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, update or close the failure issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESULT: ${{ inputs.result }}
+          NOTE: ${{ inputs.note }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = `[예약 작업 실패] ${context.workflow}`;
+            const label = 'automation-failure';
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const open = await github.paginate(github.rest.issues.listForRepo,
+              { owner, repo, state: 'open', labels: label, per_page: 100 });
+            const existing = open.find((i) => i.title === title && !i.pull_request);
+            const comment = (body) => github.rest.issues.createComment(
+              { owner, repo, issue_number: existing.number, body });
+
+            if (process.env.RESULT === 'success') {
+              if (existing) {
+                await comment(`예약 실행이 성공해 자동으로 닫습니다: ${runUrl}`);
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              }
+              return;
+            }
+            if (existing) {
+              // 30분마다 도는 작업이 댓글을 쌓지 않게, 마지막 소식 뒤 20시간이 지났을 때만 적는다.
+              if (Date.now() - Date.parse(existing.updated_at) > 20 * 3600 * 1000) {
+                await comment(`아직 실패합니다(${process.env.RESULT}): ${runUrl}`);
+              }
+              return;
+            }
+            const body = [
+              `예약 작업 \`${context.workflow}\` 이(가) 끝까지 돌지 못했습니다(결과: ${process.env.RESULT}).`,
+              '', `실행: ${runUrl}`,
+              ...(process.env.NOTE ? ['', process.env.NOTE] : []),
+              '', '_다음 예약 실행이 성공하면 자동으로 닫힙니다. 사람이 돌린 실행의 성공으로는 닫히지 않습니다._',
+            ].join('\n');
+            await github.rest.issues.create({ owner, repo, title, body, labels: [label], assignees: [owner] });

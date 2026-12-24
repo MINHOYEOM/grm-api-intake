@@ -100,3 +100,12 @@ jobs:
               echo "리포트가 없습니다."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+  failure-issue:
+    needs: notify
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.notify.result }}

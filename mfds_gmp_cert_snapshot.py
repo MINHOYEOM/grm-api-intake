@@ -149,6 +149,70 @@ def compare_identity(gone: list[dict[str, Any]], new: list[dict[str, Any]]) -> d
             "pairs": pairs}
 
 
+def measure(gone, new, rows):
+    """[측정 전용 — 합치지 않는다] 건수와 제형군 표기만. 업체명·사업자번호는 넣지 않는다."""
+    from collections import defaultdict
+    biz = lambda r: r.get("bizrno") or r.get("firm_name")
+    def split(gl, nl, key):
+        g, n = defaultdict(list), defaultdict(list)
+        for r in gl: g[key(r)].append(r)
+        for r in nl: n[key(r)].append(r)
+        shapes = Counter(f"{len(g[k])}:{len(n[k])}" for k in set(g) & set(n))
+        gu = [r for k in g for r in (g[k] if k not in n else [])]
+        nu = [r for k in n for r in (n[k] if k not in g else [])]
+        return shapes, gu, nu, [(g[k][0], n[k][0]) for k in set(g) & set(n) if len(g[k]) == len(n[k]) == 1], \
+            [(g[k], n[k]) for k in set(g) & set(n) if not len(g[k]) == len(n[k]) == 1]
+    k3 = lambda r: (biz(r), r["product_kind"], r["valid_until_raw"])
+    s3, gu, nu, pairs, multi = split(gone, new, k3)
+    out = {"key3_shapes": dict(s3), "gone_no_key": len(gu), "new_no_key": len(nu),
+           "gone_no_key_by_seen": dict(Counter(r["last_seen_on"] for r in gu)),
+           "gone_in_key_by_seen": dict(Counter(r["last_seen_on"] for p in pairs for r in p[:1]))}
+    out["multi"] = [{"gone": [[r["last_seen_on"], r["dosage_group"], len(r["factory_addr"])] for r in a],
+                     "new": [[r["dosage_group"], len(r["factory_addr"])] for r in b],
+                     "addr_equal": sorted({" ".join(r["factory_addr"].split()) for r in a}
+                                          & {" ".join(r["factory_addr"].split()) for r in b}).__len__()} for a, b in multi]
+    s2, gu2, nu2, p2, m2 = split(gu, nu, lambda r: (biz(r), r["product_kind"]))
+    out["after_kind_shapes"] = dict(s2)
+    out["renewed_later"] = sum(b["valid_until_raw"] > a["valid_until_raw"] for a, b in p2)
+    out["date_earlier"] = sum(b["valid_until_raw"] < a["valid_until_raw"] for a, b in p2)
+    s1, gu1, nu1, _, _ = split(gu2, nu2, lambda r: (r["firm_name"], r["product_kind"], r["valid_until_raw"]))
+    out["same_name_other_biz"] = dict(s1)
+    out["gone_left"], out["new_left"] = len(gu1), len(nu1)
+    allbiz = {biz(r) for r in rows}
+    out["gone_left_firm_still_listed"] = sum(biz(r) in allbiz for r in gu1)
+    out["gone_left_expired"] = sum((r["valid_until_raw"] or "9") < dt.date.today().isoformat() for r in gu1)
+    out["gone_left_ids"] = [r["cert_id"] for r in gu1]
+    norm = lambda t: " ".join((t or "").split())
+    ch = Counter((a["dosage_group"], b["dosage_group"]) for a, b in pairs if a["dosage_group"] != b["dosage_group"])
+    out["dosage_examples"] = [[a, b, n] for (a, b), n in ch.most_common(45)]
+    strip = lambda t: re.sub(r"(비무균|무균)-[^-,()]+-", "", t)
+    parts = lambda t: set(re.split(r"\s*,\s*(?![^()]*\))", strip(t))) - {""}
+    items = lambda t: set(re.findall(r"[가-힣]+제(?:\([가-힣]+\))?", strip(t)))
+    d = Counter()
+    for a, b in pairs:
+        x, y = a["dosage_group"], b["dosage_group"]
+        if not x: d["빈칸→채움" if y else "빈칸 그대로"] += 1
+        elif x == y: d["그대로"] += 1
+        elif parts(x) == parts(y): d["앞머리만 붙음"] += 1
+        elif items(x) <= items(y): d["제형 늘거나 같음"] += 1
+        else: d["제형 일부 빠짐"] += 1
+    out["dosage_kinds"] = dict(d)
+    out["addr"] = dict(Counter("같음" if norm(a["factory_addr"]) == norm(b["factory_addr"]) else
+                               "빈칸→채움" if not norm(a["factory_addr"]) else
+                               "앞부분 같고 늘어남" if norm(b["factory_addr"]).startswith(norm(a["factory_addr"])) else
+                               "줄어듦" if norm(a["factory_addr"]).startswith(norm(b["factory_addr"])) else "표기 바뀜"
+                               for a, b in pairs))
+    out["name_changed_same_biz"] = sum(a["firm_name"] != b["firm_name"] for a, b in pairs)
+    full = Counter(k3(r) for r in rows)
+    out["key3_dup_in_listing"] = {"keys": sum(v > 1 for v in full.values()), "rows": sum(v for v in full.values() if v > 1)}
+    ka = Counter((*k3(r), norm(r["factory_addr"])) for r in rows)
+    out["key3_addr_dup_in_listing"] = {"keys": sum(v > 1 for v in ka.values()), "rows": sum(v for v in ka.values() if v > 1)}
+    out["dosage_empty_now"] = sum(not r["dosage_group"] for r in rows)
+    out["dosage_max_len"] = max(len(r["dosage_group"]) for r in rows)
+    out["dosage_median_len"] = sorted(len(r["dosage_group"]) for r in rows)[len(rows) // 2]
+    return out
+
+
 # ── 수집 ─────────────────────────────────────────────────────────────────────────
 
 def fetch_all(service_key: str, *, http_get=None, page_size: int = PAGE_SIZE,
@@ -341,6 +405,7 @@ def main(argv: list[str] | None = None) -> int:
         check = compare_identity([have[c] for c in gone], new)
         pairs = check.pop("pairs")
         report["identity_check"] = check
+        report["measure"] = measure([have[c] for c in gone], new, rows)
         # 마지막으로 목록에서 본 날짜별 건수 — 이번에 빠진 것과 전부터 빠져 있던 것을 가른다.
         report["not_in_this_listing_by_last_seen"] = dict(sorted(
             Counter(have[c]["last_seen_on"] for c in gone).items()))

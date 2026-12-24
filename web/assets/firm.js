@@ -1534,7 +1534,11 @@
       var has = inspRows(insp.v).length > 0 || eventRows(ev.v).length > 0 ||
         (krValid(kr.v) && (kr.v.events.length > 0 || kr.v.certs.length > 0));
       if (!has) {
-        showState(insp.ok && ev.ok && kr.ok ? "notfound" : "error");
+        if (insp.ok && ev.ok && kr.ok) {
+          showState("notfound");
+        } else {
+          showState("error");
+        }
         return;
       }
       var name = recordsName(insp.v, ev.v, firmKey);

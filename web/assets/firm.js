@@ -1540,7 +1540,7 @@
       var name = recordsName(insp.v, ev.v, firmKey);
       renderAll({ display_name: name, totals: {}, by_category: [], repeats: [], by_year: [], documents: [] });
       hideProfileBlocks();
-      if (insp.ok) LAST_INSP = { inspections: inspRows(insp.v).slice(0, INSP_ROWS), totals: insp.v.totals || {} };
+      if (insp.ok) LAST_INSP = { inspections: inspRows(insp.v).slice(0, INSP_ROWS), totals: (insp.v || {}).totals || {} };
       if (ev.ok && Array.isArray((ev.v || {}).events)) LAST_EVENTS = ev.v;
       if (krValid(kr.v)) LAST_MFDS = kr.v;
       renderTimeline();

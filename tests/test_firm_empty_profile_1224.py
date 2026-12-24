@@ -26,7 +26,7 @@ H = kr.HARNESS
 _INSP = "  if (u.endsWith('/rpc/fda_inspection_firm')) return resp(200, sc.insp);"
 assert H.count(_INSP) == 1
 H = H.replace(_INSP, "  if (u.endsWith('/rpc/fda_inspection_firm')) return sc.inspFail ? resp(500, {}) : "
-              "new Promise(r => setTimeout(() => r(resp(200, sc.insp)), sc.inspDelay || 0)).then(x => x);", 1)
+              "sc.inspNull ? resp(200, null) : new Promise(r => setTimeout(() => r(resp(200, sc.insp)), sc.inspDelay || 0)).then(x => x);", 1)
 # 상태 기록: 일정 시점(10ms)의 상태와 마지막 상태를 함께 낸다.
 _STATES = "const docs = ids['fp-docs'];"
 assert H.count(_STATES) == 1
@@ -86,6 +86,20 @@ class FirmEmptyProfileTest(unittest.TestCase):
         self.assertEqual(r["name"], "(주)원풍약품상사")
         self.assertIn("2027-08-13", r["text"])
         self.assertIn("적합판정 1곳", r["sub"])
+
+    def test_null_inspection_answer_with_domestic_records_draws_page(self):
+        # 실사 요청은 성공했는데 값이 null(실사 없는 국내 업체) — '준비 중'으로 떨어지지 않는다.
+        r = self.run_case(key="(주)원풍약품상사", insp=None, mfds=CERT_KR, events={"events": []}, inspNull=True)
+        self.assertEqual(r["state"], ["fp-content"])
+        self.assertIn("2027-08-13", r["text"])
+
+    def test_inspection_failure_is_silent_like_documented_firms(self):
+        # 문서가 있는 업체에서도 실사 실패는 알리지 않고 실사 줄만 빠진다(종전 동작) — 같은 방식.
+        r = self.run_case(key="(주)원풍약품상사", mfds=CERT_KR, events={"events": []}, inspFail=True)
+        self.assertEqual(r["state"], ["fp-content"])
+        self.assertEqual(r["note"], "")
+        src = FIRM_JS.read_text(encoding="utf-8")
+        self.assertIn(".catch(function () { /* 조용히 숨김 유지 */ });", src)
 
     def test_all_three_empty_is_not_found(self):
         r = self.run_case(events={"events": []})

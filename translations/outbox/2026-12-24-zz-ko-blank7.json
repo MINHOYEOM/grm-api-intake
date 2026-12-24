@@ -1,0 +1,51 @@
+[
+ {
+  "finding_id": "finding-11aec22f74e460a6031fc992",
+  "finding_text": "Lack of records covering receipt and disposition of an investigational drug.",
+  "finding_text_ko": "임상시험용 의약품의 입수와 처분을 다룬 기록이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-45424aae47fa8cbe58bbbc54",
+  "finding_text": "The sponsor failed to submit an IND to the FDA prior to conducting a clinical investigation with an investigational new drug.",
+  "finding_text_ko": "의뢰자는 임상시험용 신약(IND)으로 임상시험을 실시하기 전에 FDA에 IND를 제출하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8c0c0d1b78346779c4c15a14",
+  "finding_text": "An investigation was not conducted in accordance with the investigational plan.",
+  "finding_text_ko": "임상시험이 임상시험 계획서에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bbafdaeac43931ac6d7045ee",
+  "finding_text": "Investigational drug disposition records are not adequate with respect to dates, quantity and use by subjects.",
+  "finding_text_ko": "임상시험용 의약품의 처분 기록이 날짜, 수량, 피험자 사용 측면에서 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bbee1f50293bba7d035151a4",
+  "finding_text": "Not all changes in research activity were approved by an Institutional Review Board prior to implementation.",
+  "finding_text_ko": "연구 활동의 변경 사항이 모두 시행 전에 기관생명윤리위원회(IRB)의 승인을 받은 것은 아니다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bff3be34bdc0877e8952716b",
+  "finding_text": "Legally effective informed consent was not obtained from a subject or the subject's legally authorized representative, and the situation did not meet the criteria in 21 CFR 50.23 -50.24 for exception.",
+  "finding_text_ko": "피험자 또는 그 법정대리인으로부터 법적으로 유효한 사전 동의를 받지 않았고, 21 CFR 50.23~50.24의 예외 기준에도 해당하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d5132c35b27d528fa1f61076",
+  "finding_text": "Failure to prepare or maintain adequate and accurate case histories with respect to observations and data pertinent to the investigation and informed consent.",
+  "finding_text_ko": "임상시험과 사전 동의에 관한 관찰 내용과 자료에 대해 적절하고 정확한 증례 기록을 작성하거나 유지하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

@@ -3,9 +3,9 @@
  "measured_on": "2026-12-24",
  "min_findings": 3,
  "totals": {
-  "documents": 3828,
-  "findings": 24667,
-  "firm_records": 3213,
+  "documents": 3826,
+  "findings": 24666,
+  "firm_records": 3205,
   "retained_below_floor": 6
  },
  "by_agency": [
@@ -15,7 +15,7 @@
   },
   {
    "v": "FDA",
-   "c": 2208
+   "c": 2206
   },
   {
    "v": "HC",
@@ -37,7 +37,7 @@
   },
   {
    "reason": "국문 지적 3건 미만",
-   "documents": 3207
+   "documents": 3199
   },
   {
    "reason": "업체명 없음(숫자뿐이거나 빈 값)",
@@ -54850,6 +54850,7 @@
    "categories": [
     "설비/시설",
     "오염/교차오염 관리",
+    "교육/작업자",
     "무균보증/무균공정",
     "환경모니터링"
    ],
@@ -54865,6 +54866,12 @@
      "text_ko": "작업자가 오염을 방지하기에 충분한 빈도로 장갑을 소독하고 교체하지 않았다.",
      "category_label_ko": "오염/교차오염 관리",
      "text_orig": "Personnel did not disinfect and change gloves frequently enough to prevent contamination."
+    },
+    {
+     "finding_id": "finding-175e70afbff190b1540331b1",
+     "text_ko": "작업자가 작업복(gowning apparel)을 부적절하게 착용하여 작업복이 오염되었을 수 있다.",
+     "category_label_ko": "교육/작업자",
+     "text_orig": "Personnel donned gowning apparel improperly, in a way that may have caused the gowning apparel to become contaminated."
     },
     {
      "finding_id": "finding-20e8abec1c530144c9ddb11c",
@@ -66531,6 +66538,7 @@
     "설비/시설",
     "기타 품질시스템",
     "무균보증/무균공정",
+    "시험실/품질관리",
     "공정밸리데이션",
     "일탈/CAPA/조사"
    ],
@@ -66555,6 +66563,12 @@
      "text_ko": "무균으로 표시된 의약품의 미생물 오염을 방지하기 위한 밸리데이션을 적절히 확립하지 않았다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Validations, designed to prevent microbial contamination of the drug product purporting to be sterile, have not been adequately established."
+    },
+    {
+     "finding_id": "finding-65515ee9eeecf3c3e1f5bfd2",
+     "text_ko": "귀사의 엔도톡신 시험실 분석 방법이 적절히 밸리데이션(validation)되지 않았다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Your laboratory analytical methOd for endotoxin has not been adequately validated."
     },
     {
      "finding_id": "finding-7a2bc1b35c90791803ee123b",
@@ -73019,6 +73033,12 @@
      "text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 조성하기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions."
+    },
+    {
+     "finding_id": "finding-31967842436b248ea8d944d9",
+     "text_ko": "무균으로 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차가 수립되어 있지 않거나 준수되지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established and followed."
     },
     {
      "finding_id": "finding-37456a4ad71cd0811b867fdb",
@@ -89568,6 +89588,12 @@
      "text_ko": "완제의약품의 품질을 보장하기 위해 각 생산 단계 완료를 위한 시간 제한이 설정되어 있지 않다.",
      "category_label_ko": "공정밸리데이션",
      "text_orig": "Time limits are not established for the completion ofeach production phase to assure the quality ofthe drug product."
+    },
+    {
+     "finding_id": "finding-feb4e11222c54700fcaebd4a",
+     "text_ko": "서면 규격 적합 여부를 판정하기 위해 채취한 제품 검체가 시험을 위한 품질관리(QC) 부서로 적절히 인계(release)되지 않는다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Samples taken ofproducts for determination ofconformance to written specifications are not properly released to the QC department of testing."
     }
    ]
   },
@@ -95769,43 +95795,6 @@
    ]
   },
   {
-   "document_id": "fda483-195258",
-   "slug": "fda483-195258",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Snap Diagnostics, LLC.",
-   "firm_key": "snap diagnostics",
-   "published_date": "2026-10-20",
-   "inspection_date": "2026-02-13",
-   "evidence_url": "https://www.fda.gov/media/195258/download",
-   "categories": [
-    "기타 품질시스템"
-   ],
-   "findings": [
-    {
-     "finding_id": "finding-12bb3b2735d9647fc72a05ec",
-     "text_ko": "재발 방지를 위해 부적합의 원인을 제거하는 시정조치를 적절히 취하지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Corrective action was not adequately taken to eliminate the cause of nonconformities in order to prevent recurrence."
-    },
-    {
-     "finding_id": "finding-40682da776bf92051958e30c",
-     "text_ko": "부적합 제품의 식별, 기록, 격리, 평가 및 처리에 관한 관리와 관련 책임·권한을 규정하는 절차가 적절히 문서화되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Procedures to define the controls and related responsibilities and authorities for the identification, documentation, segregation, evaluation, and disposition of nonconforming product were not adequately documented."
-    },
-    {
-     "finding_id": "finding-a44c34c5794f31e6be6945ec",
-     "text_ko": "제품 실현(product realization)에서의 위험관리를 위한 하나 이상의 프로세스가 적절히 문서화되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "One or more processes for risk management in product realization have not been adequately documented."
-    }
-   ],
-   "inspector_names": [
-    "Shuana H Xiong"
-   ]
-  },
-  {
    "document_id": "fda483-195260",
    "slug": "fda483-195260",
    "agency": "FDA",
@@ -98036,50 +98025,6 @@
     "John Sciacchitano",
     "Kathryn Suttling",
     "Lakecha N. Lewis"
-   ]
-  },
-  {
-   "document_id": "fda483-195380",
-   "slug": "fda483-195380",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Collaborative Care Diagnostics, LLC",
-   "firm_key": "collaborative care diagnostics",
-   "published_date": "2026-10-20",
-   "inspection_date": "2026-02-09",
-   "evidence_url": "https://www.fda.gov/media/195380/download",
-   "categories": [
-    "기타 품질시스템",
-    "표시/포장"
-   ],
-   "findings": [
-    {
-     "finding_id": "finding-246ad676292008b4fe50815a",
-     "text_ko": "고유기기식별자(UDI)를 표시해야 하는 각 의료기기 버전 또는 모델에 대해 Global Unique Device Identification Database에 요구되는 정보를 제출하지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "The information required by the Global Unique Device Identification Database for each medical device version or model required to bear a unique device identifier (UDI) was not provided."
-    },
-    {
-     "finding_id": "finding-2e2fc0ca73c8c3ab0a2c3da0",
-     "text_ko": "제품 실현(product realization)에서의 위험관리 프로세스 중 하나 이상이 적절히 문서화되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "One or more processes for risk management in product realization have not been adequately documented."
-    },
-    {
-     "finding_id": "finding-761ec0d5adfc57bbd70042fc",
-     "text_ko": "의료기기 라벨에 고유기기식별자(UDI)가 쉽게 읽을 수 있는 평문(plain-text) 형식과 자동 식별 및 데이터 수집(AIDC) 기술 형식으로 표시되어 있지 않았다.",
-     "category_label_ko": "표시/포장",
-     "text_orig": "The medical device(s) label did not have a unique device identifier (UDI) present in easily readable plain-text and automatic identification and data capture (AIDC) technology."
-    },
-    {
-     "finding_id": "finding-fcc5c7b7ee90af77665af697",
-     "text_ko": "설계 및 개발 변경 검토에 해당 변경이 구성 부품과 공정 중이거나 이미 납품된 제품, 위험관리 및 제품 실현 프로세스의 입력 또는 출력에 미치는 영향에 대한 평가가 포함되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Review of design and development changes did not include evaluation of the effect of the changes on constituent parts and product in process or already delivered, inputs or outputs of risk management and product realization processes."
-    }
-   ],
-   "inspector_names": [
-    "Tyler R Courtney"
    ]
   },
   {
@@ -103070,69 +103015,6 @@
    ],
    "inspector_names": [
     "Erik Koester"
-   ]
-  },
-  {
-   "document_id": "fda483-196231",
-   "slug": "fda483-196231",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Cardionxt",
-   "firm_key": "cardionxt",
-   "published_date": "2026-11-06",
-   "inspection_date": "2025-12-15",
-   "evidence_url": "https://www.fda.gov/media/196231/download",
-   "categories": [
-    "기타 품질시스템",
-    "불만/회수",
-    "표시/포장"
-   ],
-   "findings": [
-    {
-     "finding_id": "finding-3a3608b63b0d2992e8914c84",
-     "text_ko": "위험 분석이 미흡하다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Risk analysis is inadequate."
-    },
-    {
-     "finding_id": "finding-7fa9113471914bf6039bcb3c",
-     "text_ko": "시정 및 예방조치(CAPA) 절차가 적절히 수립되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Procedures for corrective and preventive action have not been adequately established.",
-     "cfr_refs": [
-      "section 4"
-     ]
-    },
-    {
-     "finding_id": "finding-8f61bacc179e4fa54460c1e0",
-     "text_ko": "규정된 요건에 부합하지 않는 제품을 관리하는 절차가 적절히 수립되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Procedures have not been adequately established to control product that does not conform to specified requirements."
-    },
-    {
-     "finding_id": "finding-c12ef89dca7269090450e00e",
-     "text_ko": "의료기기가 규격을 충족하지 못했을 가능성이 있는 불만(complaint)을 필요한 경우에도 조사하지 않았다.",
-     "category_label_ko": "불만/회수",
-     "text_orig": "Complaints involving the possible failure of a device to meet any of its specifications were not investigated where necessary."
-    },
-    {
-     "finding_id": "finding-d21dcbdf9e50fc89e2c6e421",
-     "text_ko": "의료기기 라벨에 801 Subpart B 및 21 CFR 830의 요건을 충족하는 고유기기식별자(UDI)가 표시되어 있지 않다.",
-     "category_label_ko": "표시/포장",
-     "text_orig": "The labels of the medical device(s) do not bear a unique device identifier (UDI) that meet the requirements of 801 Subpart B and 21 CFR 830.",
-     "cfr_refs": [
-      "21 CFR 830"
-     ]
-    },
-    {
-     "finding_id": "finding-e7d4d2a5002ed87ed65c54af",
-     "text_ko": "고유기기식별자(UDI) 표시가 요구되는 각 의료기기 버전 또는 모델에 대해 Global Unique Device Identification Database가 요구하는 정보를 제출하지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "The information required by the Global Unique Device Identification Database for each medical device version or model required to bear a unique device identifier (UDI) was not provided."
-    }
-   ],
-   "inspector_names": [
-    "Hammam A Abdallah"
    ]
   },
   {
@@ -119258,97 +119140,6 @@
    ]
   },
   {
-   "document_id": "fda483-82054",
-   "slug": "fda483-82054",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Invacare Corporation",
-   "firm_key": "invacare",
-   "published_date": "2024-01-17",
-   "inspection_date": "2015-07-11",
-   "evidence_url": "https://www.fda.gov/media/82054/download",
-   "categories": [
-    "기타 품질시스템",
-    "교육/작업자",
-    "원자재/공급업체 관리",
-    "불만/회수",
-    "규제보고/변경관리",
-    "밸리데이션/적격성평가"
-   ],
-   "findings": [
-    {
-     "finding_id": "finding-08b34347a6a1693b054e49b4",
-     "text_ko": "위험 분석이 불완전하다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Risk analysis is incomplete."
-    },
-    {
-     "finding_id": "finding-107eb2ab7ab96c5dd59edf61",
-     "text_ko": "직원 교육이 기록되지 않는다.",
-     "category_label_ko": "교육/작업자",
-     "text_orig": "Personnel training is not documented."
-    },
-    {
-     "finding_id": "finding-13c3bfecfbaba062dc7cb562",
-     "text_ko": "직원이 업무 수행에 필요한 교육을 받지 않았다.",
-     "category_label_ko": "교육/작업자",
-     "text_orig": "Personnel do not have the necessary training to perform their jobs."
-    },
-    {
-     "finding_id": "finding-4bf079cabe810435ae959b82",
-     "text_ko": "시정 및 예방조치(CAPA) 절차가 적절히 수립되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Procedures for corrective and preventive action have not been adequately established."
-    },
-    {
-     "finding_id": "finding-5786c5a62b3cd78e5752bca3",
-     "text_ko": "시정 및 예방조치 활동 및/또는 결과가 기록되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "CORRECTIVE AND PREVENTATIVE ACTION ACTIVITIES AND/OR RESULTS HAVE NOT BEEN DOCUMENTED."
-    },
-    {
-     "finding_id": "finding-66b12c01906f203767975c27",
-     "text_ko": "공급업체 및 계약업체가 충족해야 하는 요건이 적절히 수립되지 않았다.",
-     "category_label_ko": "원자재/공급업체 관리",
-     "text_orig": "Requirements that must be met by suppliers and contractors have not been adequately established."
-    },
-    {
-     "finding_id": "finding-6ca501286bbb267e75741c88",
-     "text_ko": "의료기기 및 표시기재가 규격을 충족하지 못했을 가능성이 있는 불만을 필요한 경우에도 평가하지 않았다.",
-     "category_label_ko": "불만/회수",
-     "text_orig": "Complaints involving the possible failure ofa device and labeling to meet any ofits specifications were not evaluated where necessary."
-    },
-    {
-     "finding_id": "finding-80544229199eee79bd81cbde",
-     "text_ko": "시정 및 예방조치 활동 및/또는 결과가 기록되지 않았다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "Corrective and preventive action activities and/or results have not been documented."
-    },
-    {
-     "finding_id": "finding-e489a7f6224e00f8c475a61f",
-     "text_ko": "시판 의료기기가 사망 또는 중대한 상해를 유발했거나 이에 기여했을 수 있음을 합리적으로 시사하는 정보를 접수하거나 달리 알게 된 후 30일 이내에 MDR 보고서를 제출하지 않았다.",
-     "category_label_ko": "규제보고/변경관리",
-     "text_orig": "An MDR report was not submitted within 30 days of receiving or otherwise becoming aware of information that reasonably suggests that a marketed device may have caused or contributed to a death or serious injury."
-    },
-    {
-     "finding_id": "finding-efc1f1b4ac1dc5f7576a6fe8",
-     "text_ko": "설계 밸리데이션이 의료기기가 정의된 사용자 요구 및 의도된 용도에 부합함을 보장하지 않았다.",
-     "category_label_ko": "밸리데이션/적격성평가",
-     "text_orig": "Design validation did not ensure the device conforms to defined user needs and intended uses."
-    },
-    {
-     "finding_id": "finding-f8733744400b63f14388b362",
-     "text_ko": "시판 의료기기가 오작동했으며 그 오작동이 재발할 경우 사망 또는 중대한 상해를 유발하거나 이에 기여할 가능성이 있음을 합리적으로 시사하는 정보를 접수하거나 달리 알게 된 후 30일 이내에 MDR 보고서를 제출하지 않았다.",
-     "category_label_ko": "규제보고/변경관리",
-     "text_orig": "An MDR report was not submitted within 30 days of receiving or otherwise becoming aware of information that reasonably suggests that a marketed device has malfunctioned and would be likely to cause or contribute to a death or serious injury if the malfunction were to recur."
-    }
-   ],
-   "inspector_names": [
-    "Richard K. Vogel",
-    "Andrea H. Norwood"
-   ]
-  },
-  {
    "document_id": "fda483-82100",
    "slug": "fda483-82100",
    "agency": "FDA",
@@ -120498,6 +120289,111 @@
     "Kevin A. Gonzalez",
     "Felix Maldonado",
     "James D. Bridges"
+   ]
+  },
+  {
+   "document_id": "fda483-83818",
+   "slug": "fda483-83818",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "IntelliCell Biosciences, Inc.",
+   "firm_key": "intellicell biosciences",
+   "published_date": "2024-01-17",
+   "inspection_date": "2015-07-10",
+   "evidence_url": "https://www.fda.gov/media/83818/download",
+   "categories": [
+    "원자재/공급업체 관리",
+    "기타 품질시스템",
+    "설비/시설",
+    "시험실/품질관리",
+    "일탈/CAPA/조사",
+    "불만/회수",
+    "오염/교차오염 관리",
+    "무균보증/무균공정",
+    "공정밸리데이션"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-1c8c8a8b2e0a64a073b10996",
+     "text_ko": "각 로트의 처리 결과를 기록할 때 원료 및 의약품 용기의 로트별 고유 식별 코드를 사용하지 않았다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "The distinctive code for each lot ofcomponents and drug product containers is not used in recording the disposition ofeach lot."
+    },
+    {
+     "finding_id": "finding-2325c7c23f4ff0a446bad25a",
+     "text_ko": "품질관리부서가 없다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "There is no quality controltmit."
+    },
+    {
+     "finding_id": "finding-277b5be094b0c191b38a1827",
+     "text_ko": "의약품의 제조 및 가공에 사용되는 건물은 양호한 보수 상태로 유지되지 않았다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Buildings used in the manufacturing and processing ofa drug product are not maintained in a good state ofrepair."
+    },
+    {
+     "finding_id": "finding-38451a8bb3221ad4b24e27c5",
+     "text_ko": "유해 미생물(objectionable microorganisms)이 없어야 하는 각 의약품 배치(batch)를 적절한 시험실 시험으로 시험하지 않았다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Each batch ofdmg product required to be free ofobjectionable tnicroorganisms is not tested through appropriate laboratory testing."
+    },
+    {
+     "finding_id": "finding-4e6379dd90dac293b4333fa3",
+     "text_ko": "시험실 관리(laboratory controls)에, 원료, 의약품 용기, 공정 중 물질 및 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 부합함을 보증하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 샘플링 계획 및 시험 절차의 수립이 포함되어 있지 않았다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Laboratmy controls do not include the establishment ofscientifically sotmd and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, dmg product containers, in-process materials, and dmg products confonn to appropriate standards ofidentity, strength, quality and purity."
+    },
+    {
+     "finding_id": "finding-6b68df3fc5ec0c370fc7a048",
+     "text_ko": "문서화된 제조 및 공정관리(process control) 절차로부터의 일탈(deviation)이 정당화되지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "Deviations from written production and process control procedures are notjustified."
+    },
+    {
+     "finding_id": "finding-768ca0fcdd0c0b9bfc205b70",
+     "text_ko": "설비의 유지관리, 세척, 위생처리(sanitizing) 및 점검 기록이 보관되지 않았다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Records are not kept for the maintenance, cleaning, sanitizing, and inspection ofequipment."
+    },
+    {
+     "finding_id": "finding-96e5338f6cd3c261d628227f",
+     "text_ko": "원료의 입고, 식별, 보관, 취급, 검체채취, 시험, 승인 및 부적합 처리를 충분히 상세히 설명한 서면 절차가 없다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "Written procedmes are lacking which describe in sufficient detail the receipt, identification, storage, handling, sampling, testing, approval, and rejection ofcomponents."
+    },
+    {
+     "finding_id": "finding-b36f79f288eddebebbffdab6",
+     "text_ko": "의약품에 관한 모든 서면 및 구두 불만(complaints)의 처리 절차가 수립, 문서화 및 준수되지 않았다.",
+     "category_label_ko": "불만/회수",
+     "text_orig": "Procedures describing the handling ofall written and oral complaints regarding a dmg product are not established, written, and followed."
+    },
+    {
+     "finding_id": "finding-e858467b64761854e3cfdb86",
+     "text_ko": "오염 또는 혼동을 방지하는 데 필요한 관리 시스템에 결함이 있었다.",
+     "category_label_ko": "오염/교차오염 관리",
+     "text_orig": "The control systelllS necessaty to prevent contamination or mix-ups are deficient."
+    },
+    {
+     "finding_id": "finding-f0b20ca344f7642ad635f71d",
+     "text_ko": "확립된 시험 절차와 시험실 관리 메커니즘이 수행 시점에 준수 및 문서화되지 않았다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Established test procedures and laboratory control me.chanisms are not followed and docmnented at the time ofperfonnance."
+    },
+    {
+     "finding_id": "finding-f547cbf18424bb3a818b79fb",
+     "text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하기 위한 절차가 수립 및 문서화되지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedmes designed to prevent microbiological contamination ofdmg products pmpmting to be sterile are not established and written."
+    },
+    {
+     "finding_id": "finding-fc6378db7a6e969be94f67f2",
+     "text_ko": "의약품이 표방하거나 표시된 동일성, 함량, 품질 및 순도를 갖도록 보장하기 위한 생산 및 공정관리 서면 절차가 없었다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "There are no written procedures for production and process controls designed to assure that the dmg products have the identity, strength, quality, and purity they ptuport or are represented to possess."
+    }
+   ],
+   "inspector_names": [
+    "Irina Gaberman"
    ]
   },
   {
@@ -139688,6 +139584,61 @@
     "I'. Nguyen",
     "Binh T. Nguyen",
     "Yasamin Ameri"
+   ]
+  },
+  {
+   "document_id": "fda483-94440",
+   "slug": "fda483-94440",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "PharMEDium Services, LLC dba COMPASS",
+   "firm_key": "pharmedium services compass",
+   "published_date": "2024-01-17",
+   "inspection_date": "2015-11-04",
+   "evidence_url": "https://www.fda.gov/media/94440/download",
+   "categories": [
+    "무균보증/무균공정",
+    "일탈/CAPA/조사",
+    "품질부서 관리감독",
+    "표시/포장"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-1c42a8fb6a4b7e31719ffb07",
+     "text_ko": "제품별로 연 1개 로트를 안정성 시험에 투입하지 않아, 표시된 사용기한까지 제품의 효능(potency)과 무균성이 유지됨을 검증하는 지속적 안정성 프로그램이 없다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "There is no ongoihg stability program in that one lot per year of each product is not placed on stabilit) to validate the product maintains potency and sterility through its labeled expirationdate."
+    },
+    {
+     "finding_id": "finding-38ed53e7e9f407c8d74cdd70",
+     "text_ko": "품질보증(QA) 직원이 없는 때(괄호 안 예시는 판독 불가)에 사건이 발생한 경우, 생산 일탈에 대한 조사를 사건 발생 즉시 시작하지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "Failure to initiate ‘investigations into production'deviations itimediately upon the event occurring ifthe event occurs when - quality assurdnce ‘staff are not present (ie: (B/N ” .)."
+    },
+    {
+     "finding_id": "finding-4e2816f7a50cbd69ba36072c",
+     "text_ko": "품질관리부서가 서면으로 지정되지 않았고, 입고 원료, 공정 중 시험, 완제품 출하 등에 대한 승인·불합격 판정의 책임과 권한도 부여되지 않았다. 또한 품질부서 소속이 아닌 일부 생산 기술자가 완제품의 포장·표시 작업에 쓰는 표시사항(labeling)을 승인·출고할 권한을 갖고 있었다. (끝부분은 판독 불가)",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "The quality control unit is not designated in writing and given the responsibility and authorityto accept and reject incoming raw, materials, in process tests, and finished product release, among other functions.” Further, certain production technicians, who are not employees of the quality department, are given authority to approve/release labeling for use during the packaging and labeling of finished products’ ©“ ~~ ig ~ ="
+    },
+    {
+     "finding_id": "finding-6dc576b29168e3a2d4d9c859",
+     "text_ko": "표시사항 부착·파우치 포장 구역의 라인 클리어런스(line clearance) 활동이 부적절하다. 구체적인 사유는 기밀 삭제((b)(4))로 확인할 수 없다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "Line clearance activities are inadequate in.the labeling and pouching‘area in that (b) (4)."
+    },
+    {
+     "finding_id": "finding-8f8df00bbd2424c771d2e091",
+     "text_ko": "생산한 모든 로트에 대해 출하 요건으로 확인(identity)·효능(potency)·무균 시험을 포함한 완제품 시험을 수행하지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Failure to perform finished product testing for identity, potency, and sterility as a requirement forrelease ofevery lot produced."
+    },
+    {
+     "finding_id": "finding-bb54409967cc712eef1307fe",
+     "text_ko": "공정 중 제품에 내용물을 식별할 수 있는 표시가 적절히 되어 있지 않다. 구체적인 내용은 기밀 삭제((b)(4))와 판독 불가 부분이 많아 옮기지 않았다(원문 참조). 따라서 최종 제품에 표시하기 전에 이 라벨이 분실되거나 떨어질 수 있다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "In process product is hot adequately labeled to identify the contents of the product: Specifically, (BY) (b) (4) in (64) (G)@), and only (B)(4)\": has a (HY) »,(b) (4) : (0)(4) therefore, it is possible-for this label to’be fost orremoved-before labeling of the finished-product."
+    }
    ]
   },
   {
@@ -256637,35 +256588,6 @@
    ]
   },
   {
-   "document_id": "fda483-149938",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "[FDA 483] 149938",
-   "firm_key": "[fda 483] 149938",
-   "published_date": "2021-06-08",
-   "evidence_url": "https://www.fda.gov/media/149938/download",
-   "n_findings": 1,
-   "gist": "구체적으로, 시험 <Redacted B4> 또는 <Redacted B4> <Redacted B4>의 모니터링을 입증하는 문서가 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "fda483-150208",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Venus Concept Inc",
-   "firm_key": "venus concept",
-   "published_date": "2021-06-21",
-   "evidence_url": "https://www.fda.gov/media/150208/download",
-   "n_findings": 2,
-   "gist": "불만 파일이 적절히 유지관리되지 않았다.",
-   "categories": [
-    "불만/회수",
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "fda483-151143",
    "agency": "FDA",
    "source": "FDA 483",
@@ -258528,20 +258450,6 @@
    ]
   },
   {
-   "document_id": "fda483-193858",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Dexcowin Co. Ltd.",
-   "firm_key": "dexcowin",
-   "published_date": "2026-07-27",
-   "evidence_url": "https://www.fda.gov/media/193858/download",
-   "n_findings": 1,
-   "gist": "공식적으로 지정된 부서가 불만을 접수·검토·평가하기 위한 절차가 적절하게 수립되어 있지 않다.",
-   "categories": [
-    "불만/회수"
-   ]
-  },
-  {
    "document_id": "fda483-193863",
    "agency": "FDA",
    "source": "FDA 483",
@@ -258598,21 +258506,6 @@
    "categories": [
     "원자재/공급업체 관리",
     "안정성/보관"
-   ]
-  },
-  {
-   "document_id": "fda483-193896",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Stille AB",
-   "firm_key": "stille ab",
-   "published_date": "2026-07-28",
-   "evidence_url": "https://www.fda.gov/media/193896/download",
-   "n_findings": 2,
-   "gist": "공식적으로 지정된 부서가 불만을 접수·검토·평가하기 위한 절차가 적절하게 수립되어 있지 않다.",
-   "categories": [
-    "불만/회수",
-    "기타 품질시스템"
    ]
   },
   {
@@ -258715,20 +258608,6 @@
    "gist": "원료의약품(API) 제조에 사용되는 설비의 세척에 관한 서면 절차를 수립하지 않았다.",
    "categories": [
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "fda483-195257",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Gobiquity, Inc.",
-   "firm_key": "gobiquity",
-   "published_date": "2026-10-20",
-   "evidence_url": "https://www.fda.gov/media/195257/download",
-   "n_findings": 2,
-   "gist": "설계 및 개발 변경을 시행 전에 적절히 검토·검증(verification)·밸리데이션·승인하지 않았다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -258931,20 +258810,6 @@
    ]
   },
   {
-   "document_id": "fda483-195312",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Therapak Corporation",
-   "firm_key": "therapak",
-   "published_date": "2026-10-22",
-   "evidence_url": "https://www.fda.gov/media/195312/download",
-   "n_findings": 2,
-   "gist": "피드백 프로세스에 대한 절차가 문서화되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "fda483-195315",
    "agency": "FDA",
    "source": "FDA 483",
@@ -259025,20 +258890,6 @@
    "evidence_url": "https://www.fda.gov/media/195338/download",
    "n_findings": 1,
    "gist": "제품 실현(product realization)의 위험관리 프로세스 중 하나 이상이 적절히 문서화되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "fda483-195344",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Helios Cardio Inc.",
-   "firm_key": "helios cardio",
-   "published_date": "2026-10-23",
-   "evidence_url": "https://www.fda.gov/media/195344/download",
-   "n_findings": 1,
-   "gist": "제품의 요건 적합성에 영향을 미치는 외주 공정이 적절히 모니터링·관리되지 않았다.",
    "categories": [
     "기타 품질시스템"
    ]
@@ -259644,6 +259495,20 @@
    "gist": "필요 시 회수(recall)를 용이하게 하기 위해 각 의약품 로트의 유통 경로를 즉시 파악할 수 있는 체계가 수립되지 않았다.",
    "categories": [
     "불만/회수"
+   ]
+  },
+  {
+   "document_id": "fda483-195577",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Baxter Pharmaceutical Solutions LLC",
+   "firm_key": "baxter pharmaceutical solutions",
+   "published_date": "2026-10-27",
+   "evidence_url": "https://www.fda.gov/media/195577/download",
+   "n_findings": 1,
+   "gist": "제조에 관해 확립된 절차를 준수하지 않았다.",
+   "categories": [
+    "기타 품질시스템"
    ]
   },
   {
@@ -260591,20 +260456,6 @@
    ]
   },
   {
-   "document_id": "fda483-196437",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Clavmed",
-   "firm_key": "clavmed",
-   "published_date": "2026-11-17",
-   "evidence_url": "https://www.fda.gov/media/196437/download",
-   "n_findings": 1,
-   "gist": "품질시스템 절차와 지침이 수립되어 있지 않다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "fda483-196441",
    "agency": "FDA",
    "source": "FDA 483",
@@ -261252,21 +261103,6 @@
    "categories": [
     "시험실/품질관리",
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "fda483-196623",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Dentlight Inc",
-   "firm_key": "dentlight",
-   "published_date": "2026-12-01",
-   "evidence_url": "https://www.fda.gov/media/196623/download",
-   "n_findings": 2,
-   "gist": "귀사 또는 공급업체가 수행한 서비스 활동 기록을 불만(complaint)으로 처리해야 하는지 판단하기 위해 적절히 분석하지 않았다.",
-   "categories": [
-    "불만/회수",
-    "규제보고/변경관리"
    ]
   },
   {

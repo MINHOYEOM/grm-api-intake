@@ -17,7 +17,9 @@ ENABLE_EU_GMP_NCR=true 또는 --sources eu_gmp_ncr 일 때 collect_intake.main()
   - **document_id = doc_ref** (EudraGMDP 문서참조번호·고유). report_no 는 1 NCR 이
     다중 사이트로 여러 행에 반복될 수 있어(실측 3-way) dedup 키로 부적합.
   - published_date = issue_date(발행일). firm = site_name(업체). 지연공개형이라 main 이
-    enforcement 윈도우(enf_start)를 전달(성긴 소스 — 4년 61건).
+    enforcement 윈도우(enf_start)를 전달(성긴 소스 — 4년 61건). 발행일이 그보다 오래된
+    문서도 늦게 올라오므로 목록은 LATE_POSTING_WINDOW_DAYS 만큼 되짚고, 창보다 오래된
+    문서는 **정본에 없는 것만** 상세·PDF 를 받는다.
   - **출처 durability**: drilldown/PDF 는 세션상태 의존이라 URL 저장 불가 → 수집 시점에
     PDF 를 받아 Supabase Storage 공개버킷에 아카이브하고 그 공개 URL 을 official_url 로
     싣는다. 아카이브 실패 시 EudraGMDP 검색 페이지로 정직하게 폴백(card_scaffold
@@ -36,8 +38,8 @@ from __future__ import annotations
 import os
 import urllib.request
 import urllib.error
-from datetime import date
-from typing import Any
+from datetime import date, timedelta
+from typing import Any, Callable
 
 from grm_common import log
 from collect_intake import (
@@ -49,6 +51,7 @@ from collect_intake import (
 from eudragmdp_client import (
     EudraGMDPClient,
     EudraGMDPError,
+    LATE_POSTING_WINDOW_DAYS,
     NCRRecord,
     SEARCH_URL,
 )
@@ -175,14 +178,32 @@ def _to_item(rec: NCRRecord, pdf_url: str, pdf_error: str | None) -> IntakeItem:
     )
 
 
-def collect_eu_gmp_ncr(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
+def _unknown_late_refs(rows: list[NCRRecord], start: date,
+                       known_refs: Callable[[list[str]], "set[str] | None"]) -> "set[str] | None":
+    """창보다 오래된 발행일인데 정본에 없는 문서의 doc_ref. 정본 조회 실패는 None."""
+    late = [r.doc_ref for r in rows if r.issue_date and r.issue_date < start.isoformat()]
+    if not late:
+        return set()
+    known = known_refs(late)
+    return None if known is None else set(late) - known
+
+
+def collect_eu_gmp_ncr(
+    start: date, end: date,
+    known_refs: "Callable[[list[str]], set[str] | None] | None" = None,
+) -> tuple[list[IntakeItem], str | None]:
     """EudraGMDP GMP 비준수(NCR) 수집. (items, error_msg).
 
     - 세션/검색 자체 실패 → error(0건 침묵 금지).
     - 윈도우 내 0건 → 정상(빈 리스트, error 없음 — 성긴 소스).
     - 개별 레코드 상세/PDF 실패 → 건너뜀. 실패율 > 50% → 구조 변경 의심 error.
+    - `known_refs`(doc_ref 목록 → 정본에 있는 것, 조회 실패면 None)를 주면 목록을
+      LATE_POSTING_WINDOW_DAYS 까지 되짚어 늦게 올라온 문서를 회수한다. 없으면 [start, end] 만 본다.
     """
-    from_date, to_date = start.isoformat(), end.isoformat()
+    list_start = start
+    if known_refs is not None:
+        list_start = min(start, end - timedelta(days=LATE_POSTING_WINDOW_DAYS))
+    from_date, to_date = list_start.isoformat(), end.isoformat()
     log("INFO", f"EU GMP NCR 수집: {SEARCH_URL} [{from_date}~{to_date}]")
 
     client = EudraGMDPClient()
@@ -191,14 +212,25 @@ def collect_eu_gmp_ncr(start: date, end: date) -> tuple[list[IntakeItem], str | 
     seen_count = 0
     failures: list[str] = []
     archive_failures = 0
+    late_found = 0
+    late_lookup_failed = False
 
     try:
         pages = client.iter_pages(from_date, to_date)
         for page_idx, rows in pages:
+            late_new: "set[str] | None" = set()
+            if known_refs is not None:
+                late_new = _unknown_late_refs(rows, start, known_refs)
+                if late_new is None:
+                    late_lookup_failed = True
+                    late_new = set()
             for rec in rows:
                 if rec.doc_ref in seen:
                     continue
                 seen.add(rec.doc_ref)
+                is_late = bool(rec.issue_date) and rec.issue_date < start.isoformat()
+                if known_refs is not None and is_late and rec.doc_ref not in late_new:
+                    continue                      # 이미 가진 옛 문서 — 상세·PDF 를 다시 받지 않는다
                 seen_count += 1
                 rec.page_index = page_idx
                 try:
@@ -211,10 +243,11 @@ def collect_eu_gmp_ncr(start: date, end: date) -> tuple[list[IntakeItem], str | 
                 if pdf_err:
                     archive_failures += 1
                     log("WARN", f"EU GMP NCR PDF 아카이브 실패 {rec.report_no}: {pdf_err}")
-                if not _within_window(rec.issue_date, start, end):
+                if not _within_window(rec.issue_date, list_start, end):
                     # 서버 필터가 발행일 기준이라 통상 창 안이지만, 방어적으로 재확인.
                     continue
                 items.append(_to_item(rec, pdf_url, pdf_err))
+                late_found += int(is_late)
     except EudraGMDPError as e:
         return [], f"EU GMP NCR 수집 실패(세션/검색): {e}"
     except Exception as e:  # noqa: BLE001
@@ -231,5 +264,9 @@ def collect_eu_gmp_ncr(start: date, end: date) -> tuple[list[IntakeItem], str | 
     if archive_failures:
         log("WARN", f"EU GMP NCR PDF 아카이브 실패 {archive_failures}건 — 해당 카드는 "
                     "EudraGMDP 검색 링크로 폴백(수집·findings 는 정상)")
-    log("INFO", f"EU GMP NCR 수집 완료: {len(items)}건 (스캔 {seen_count}건)")
+    if late_lookup_failed:
+        log("WARN", "EU GMP NCR 정본 조회 실패 — 늦게 올라온 문서 확인을 오늘은 건너뜀(다음 실행에서 다시 봄)")
+    if late_found:
+        log("INFO", f"EU GMP NCR 늦게 올라온 문서 {late_found}건 회수(발행일이 {start} 이전)")
+    log("INFO", f"EU GMP NCR 수집 완료: {len(items)}건 (목록 {len(seen)}건·상세 확인 {seen_count}건)")
     return items, None

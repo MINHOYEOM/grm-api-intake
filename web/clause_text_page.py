@@ -79,6 +79,47 @@ def source_lang(obj: dict[str, Any]) -> str:
     return (obj.get("source") or {}).get("lang") or "en"
 
 
+def pipe_tables(paras: list[str]) -> list[dict[str, Any]]:
+    """칸이 ' | ' 로 이어진 문단들(FDA·MHRA 가이던스의 표)을 화면용 표로. 글은 바꾸지 않는다.
+
+    [{"at": 첫 문단, "n": 문단 수, "rows": [[칸]]}] — render.clause_place_tables 가 별표의 표와 같은 틀로 그린다.
+    행마다 '머리: 칸' 꼴이면(품질시스템 가이던스) 되풀이되는 머리를 머리 행 하나로 모은다. 둘째 칸이 원문에서 비어
+    ' | ' 없이 '머리: 칸' 만 남은 행도 그 표의 행이다. 칸 수가 들쭉날쭉하면 표로 보지 않고 글 그대로 둔다."""
+    out: list[dict[str, Any]] = []
+    i = 0
+    while i < len(paras):
+        first = paras[i].split(" | ")
+        if len(first) < 2:
+            i += 1
+            continue
+        heads = [c.split(": ", 1)[0] if ": " in c else "" for c in first]
+        j = i
+        if all(heads):
+            rows = [[{"t": h} for h in heads]]
+            while j < len(paras):
+                cells = paras[j].split(" | ")
+                if len(cells) > len(heads) or not all(c.startswith(h + ": ") for c, h in zip(cells, heads)):
+                    break
+                rows.append([{"t": c[len(h) + 2:]} for c, h in zip(cells, heads)]
+                            + [{"t": ""}] * (len(heads) - len(cells)))
+                j += 1
+        else:
+            rows = []
+            while j < len(paras) and " | " in paras[j]:
+                rows.append([{"t": c} for c in paras[j].split(" | ")])
+                j += 1
+            if len(rows) < 2 or len({len(r) for r in rows}) > 1:
+                i = j
+                continue
+        out.append({"at": i, "n": j - i, "rows": rows})
+        i = j
+    return out
+
+
+def _shape(tables: list[dict[str, Any]]) -> list[tuple[int, int, int]]:
+    return [(t["at"], t["n"], len(t["rows"][0])) for t in tables]
+
+
 def for_lang(sources: list[dict[str, Any]], lang: str) -> list[dict[str, Any]]:
     """그 언어 트리에 싣는 원천. 영문 트리는 국문 본문(식약처 고시)을 싣지 않는다."""
     if lang == "ko":
@@ -179,7 +220,7 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                     "paras": [p for p in (c.get("text") or "").split("\n\n") if p.strip()],
                     "notes": c.get("notes") or [],
                     # 별표 본문 속 표: {"at": 문단 번호, "rows": [[칸]], "foot": 표 아래 글의 문단 번호}
-                    "tables": c.get("tables") or [],
+                    "tables": c.get("tables") or [], "ko_tables": [],
                     "url": c.get("url") or d["url"],
                     "href": f"{dpath}{c['slug']}/" if has_text else "",
                     "anchor": f"c-{c['slug']}",
@@ -192,6 +233,11 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                     "title_ko": c.get("title_ko") or "",
                     "ko_paras": [p for p in (c.get("text_ko") or "").split("\n\n") if p.strip()],
                 })
+            for c in clauses:
+                if not c["tables"]:
+                    c["tables"], ko = pipe_tables(c["paras"]), pipe_tables(c["ko_paras"])
+                    # 국문 번역의 표가 원문과 같은 자리·같은 칸일 때만 표로 — 어긋나면 번역은 글 그대로 둔다.
+                    c["ko_tables"] = ko if _shape(ko) == _shape(c["tables"]) else []
             pages = [c for c in clauses if c["href"]]
             for i, c in enumerate(pages):
                 c["prev"] = pages[i - 1] if i else None

@@ -73,6 +73,12 @@ class SyncTest(unittest.TestCase):
         res, _ = self.run_sync({"f1": OLD}, apply=False, docs=("dX",))
         self.assertTrue(any("not-in-backup" in e for e in res["errors"]))
 
+    def test_two_old_value_groups_in_one_document(self):
+        backup = [dict(BACKUP[0], fids=["f1"]), {"doc": "d1", "rsid": "r1", "fnames": ["B"], "rnames": RAW, "fids": ["f2"]}]
+        fk = Fake({"f1": OLD, "f2": ["B"]})
+        res = ib.sync_findings_from_raw([raw_row()], backup, ["d1"], apply=True, fetch_findings=fk.fetch, patcher=fk.patch)
+        self.assertEqual((res["patched_rows"], res["remaining_mismatch"], len(res["docs"])), (2, 0, 2))
+
     def test_cli_requires_doc_ids(self):
         with self.assertRaises(SystemExit):
             ib.main(["--sync-findings-from-raw", "x.json"])

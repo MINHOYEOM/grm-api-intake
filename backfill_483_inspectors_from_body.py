@@ -628,13 +628,17 @@ def sync_findings_from_raw(rows: list[dict[str, Any]], backup: list[dict[str, An
     ③ findings 행은 id 가 보관본에 있고 **이름이 보관본의 옛 값과 정확히 같을 때만** 바꾼다(그 밖은 건드리지 않고 사유를 남김).
     적용 뒤 같은 행을 다시 읽어 raw 와 다른 행 수를 센다."""
     by_doc = {r.get("document_id"): r for r in rows}
-    entries = {e["doc"]: e for e in backup}
+    entries: dict[str, list[dict[str, Any]]] = {}
+    for e in backup:                        # 한 문서에 옛 이름 목록이 둘 이상이면 그룹마다 한 항목
+        entries.setdefault(e["doc"], []).append(e)
     out: dict[str, Any] = {"mode": "apply" if apply else "preview", "docs": [], "errors": [],
                            "expected_rows": 0, "matching_rows": 0, "patched_rows": 0, "remaining_mismatch": 0}
+    pairs = []
     for doc in doc_ids:
-        e = entries.get(doc)
-        if e is None:
+        if doc not in entries:
             out["errors"].append(f"{doc}: not-in-backup"); continue
+        pairs.extend((doc, e) for e in entries[doc])
+    for doc, e in pairs:
         row = by_doc.get(doc)
         if row is None:
             out["errors"].append(f"{doc}: missing-document"); continue

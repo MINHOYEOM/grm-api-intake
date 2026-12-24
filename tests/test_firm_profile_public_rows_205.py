@@ -1,4 +1,4 @@
-"""204 업체 건수 함수 넷(profile·counts·search·stats) — 검토에서 뺀 지적(rejected)을 세지 않는다.
+"""205 업체 건수 함수 넷(profile·counts·search·stats) — 검토에서 뺀 지적(rejected)을 세지 않는다.
 
 정적 계약만 본다(운영 적용 전 초안): 모든 블록이 공개 조건의 review_status 를 거르고, 그 밖의 본문은
 되돌리기 파일(= 적용 직전 운영 정의)과 한 글자도 다르지 않다.
@@ -10,8 +10,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UP = ROOT / "web" / "migrations" / "204_firm_profile_public_rows_only.sql"
-DOWN = ROOT / "web" / "migrations" / "rollback" / "204_firm_profile_public_rows_only_down.sql"
+UP = ROOT / "web" / "migrations" / "205_firm_profile_public_rows_only.sql"
+DOWN = ROOT / "web" / "migrations" / "rollback" / "205_firm_profile_public_rows_only_down.sql"
 FUNCS = ("findings_firm_profile", "findings_firm_counts", "findings_firm_search", "findings_firm_stats")
 SCOPE = re.compile(r"\b((?:\w+\.)?)scope_status = 'ok'")
 
@@ -25,7 +25,7 @@ def _strip(body: str) -> str:
     return re.sub(r" and (?:\w+\.)?review_status <> 'rejected'", "", body)
 
 
-class FirmProfilePublicRows204Test(unittest.TestCase):
+class FirmProfilePublicRows205Test(unittest.TestCase):
     def setUp(self):
         self.up = UP.read_text(encoding="utf-8")
         self.down = DOWN.read_text(encoding="utf-8")

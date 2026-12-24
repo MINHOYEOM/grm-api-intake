@@ -1,4 +1,4 @@
--- 204 업체 건수 함수 넷이 검토에서 뺀 지적(review_status = 'rejected')을 센다 → 빼기 (2026-12-24 · 초안)
+-- 205 업체 건수 함수 넷이 검토에서 뺀 지적(review_status = 'rejected')을 센다 → 빼기 (2026-12-24 · 초안)
 --
 -- 문제: 공개 정책(findings_public_read)은 `(ko <> '' or lang = 'KO') and scope_status = 'ok' and review_status <> 'rejected'`
 --   인데, 업체 건수를 내는 공개 함수 넷은 scope_status 만 걸렀다.
@@ -10,10 +10,11 @@
 --   공개·반려가 섞인 문서(65건)는 건수가 부풀었다. 하나만 고치면 세 화면의 건수가 서로 어긋나므로 넷을 함께 고친다.
 --   적용 뒤 값이 바뀌는 업체 95곳(반려 지적 162건). 문서가 모두 사라지는 28곳은 화면 수리(프로필이 비어도 이력이
 --   있으면 그린다)를 먼저 배포해야 한다 — 그중 11곳은 FDA 실사 기록이 있다.
+--   순서: 화면 수리 배포 → 204(적합판정 업체 키 잇기) → 205. 28곳 중 유효 적합판정이 있는 국내 5곳은 204 가 있어야 남는다.
 -- 고침: 23곳의 `scope_status = 'ok'` 뒤에 `and review_status <> 'rejected'`(별칭이 있으면 같은 별칭)를 붙인다.
 --   그 밖은 한 글자도 안 바꾼다 — 반환 shape·키·정렬·limit·시그니처·security definer·search_path 그대로(값만 줄어든다).
 --   권한은 create or replace 가 그대로 둔다(넷 모두 anon·authenticated·service_role execute).
--- 시작점: 운영 현재 정의(2026-12-24 pg_get_functiondef, prosrc md5 일치 확인). 되돌리기: rollback/204_firm_profile_public_rows_only_down.sql.
+-- 시작점: 운영 현재 정의(2026-12-24 pg_get_functiondef, prosrc md5 일치 확인). 되돌리기: rollback/205_firm_profile_public_rows_only_down.sql.
 -- 적용은 대표 승인 뒤. 번호는 올릴 때 main 최신 다음으로 다시 맞춘다.
 
 begin;

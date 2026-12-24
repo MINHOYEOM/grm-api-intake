@@ -505,7 +505,7 @@
       "ICH Q7 Glossary",
       "21 CFR 211.115"
     ],
-    "easy_en": "Putting an intermediate or API, including one that does not conform to specifications, back into the process and repeating a step such as crystallisation, distillation or filtration that is part of the established process. Using a different step is reworking."
+    "easy_en": "Putting an intermediate or API, including one that fails specifications, back into the process and repeating a step of the established process, such as crystallisation or filtration. Using a different step is reworking."
   },
   {
     "id": "reworking",
@@ -1585,8 +1585,7 @@
     "detail_ko": "귀속성(Attributable)·판독성(Legible)·동시성(Contemporaneous)·원본성(Original)·정확성(Accurate)의 머리글자를 딴 말입니다. MHRA는 ALCOA와 ALCOA+ 가운데 어느 말을 쓰든 기대하는 수준은 같다고 합니다. 여러 사람이 한 계정을 쓰면 누가 했는지 알 수 없어 귀속성이 깨지고, 미리 적거나 나중에 몰아서 적으면 동시성이 깨집니다. FDA 경고서한에는 미리 기재해 둔 배치 출하 문서와 작업과 동시에 적지 않은 제조기록이 나옵니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §7.4",
-      "WHO Technical Report Series No. 1033, Annex 4",
-      "FDA Data Integrity Q&A Q1.a"
+      "WHO Technical Report Series No. 1033, Annex 4"
     ],
     "easy_en": "The principle that records and data must show who made them, be readable, be recorded at the time of the work, be original and be accurate. Those five make up ALCOA; ALCOA+ adds complete, consistent, enduring and available.",
     "detail_en": "The name comes from the initials of Attributable, Legible, Contemporaneous, Original and Accurate. MHRA states that expectations are the same whichever of ALCOA and ALCOA+ is used. When several people share one account nobody can tell who did the work, so attributability is lost; entries made in advance or written up later are not contemporaneous. FDA warning letters describe pre-filled batch release documents and batch records that were not completed at the time of the work."
@@ -4553,7 +4552,7 @@
     "reg_refs": [
       "21 CFR 314.81"
     ],
-    "easy_en": "A report due to FDA within 3 working days of receiving information that a distributed medicine has labelling confusion, bacterial contamination, deterioration, or a specification failure. The clock starts when the information is received, not when the cause is confirmed.",
+    "easy_en": "A report due to FDA within 3 working days of receiving information, confirmed or not, that a distributed medicine has labelling confusion, bacterial contamination, deterioration, or a specification failure.",
     "detail_en": "This is a United States specific reporting duty that falls only on the application holder, and the 3 working day clock from receipt of the information runs regardless of whether a recall follows. It covers two branches: incidents in which the product or its labelling could be mistaken for another, and bacterial contamination, a significant chemical or physical change, or a distributed batch failing specification. Published findings show information about bacterial contamination received but no report filed within the deadline, so check the date the complaint or test result was known, the date the report was filed, and what was done in between."
   },
   {
@@ -5121,7 +5120,7 @@
       "EU GMP Part I Chapter 5 §5.70",
       "ICH Q7 §§14.50–14.52"
     ],
-    "easy_en": "A medicine sent back to the manufacturer after leaving for the market. If storage, transport or its condition casts doubt on quality, it is destroyed unless testing or investigation proves it meets standards. Resale requires assessment by the quality unit.",
+    "easy_en": "A medicine sent back to the manufacturer from the market. If its storage, transport or condition casts doubt on quality, it is destroyed unless shown to meet standards. Resale requires quality unit assessment.",
     "detail_en": "A returned product is one that left the manufacturer's control and came back: where a recall is the manufacturer calling product in from the market because of a quality defect, a return is product coming back from the distribution chain, and as the EU GMP glossary definition allows, it may or may not be defective. 21 CFR 211.204 requires returned products to be identified and held in quarantine, to be destroyed unless testing or investigation shows they meet appropriate standards where conditions of storage or shipment before or after the return, or the condition of the product, container, or labelling, cast doubt on safety, identity, strength, quality, or purity, and requires records of the product name, labelled potency, dosage form, lot number, reason for return, quantity, date of disposition, and ultimate disposition, with investigation under 211.192 where the reason for return implicates associated batches; EU GMP Chapter 5 §5.70 requires destruction unless there is no doubt about quality, and permits resale, relabelling, or recovery only after critical assessment by the quality control department under a written procedure, taking account of the nature, storage conditions, condition, history, and elapsed time. Inspections cite no return records or no recorded disposition, stock returned to inventory without assessment, and product re-released with no knowledge of its temperature history."
   },
   {

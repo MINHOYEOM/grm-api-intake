@@ -3281,6 +3281,11 @@ def _load_reg_ref_catalogs(library_dir: Path = LIBRARY_DIR) -> dict[str, list[di
     for key, fname in files.items():
         p = library_dir / fname
         catalogs[key] = json.loads(p.read_text(encoding="utf-8"))["items"] if p.is_file() else []
+    # 식약처 GMP 고시 별표 — 자료실엔 고시가 없어, 조항 원문을 받아 온 법제처 별표 파일 주소를 쓴다.
+    p = library_dir.parent / "clauses" / "mfds_gmp.json"
+    catalogs["mfds_gmp_byl"] = ([{"code": d["code"], "official_url": d["url"]}
+                                 for d in json.loads(p.read_text(encoding="utf-8"))["docs"] if "[별표" in d["code"]]
+                                if p.is_file() else [])
     return catalogs
 
 
@@ -3359,6 +3364,9 @@ def _reg_ref_url(label: str, catalogs: dict[str, list[dict[str, Any]]]) -> str:
     # R6: 국내(식약처) — code 필드가 없어 title_ko 로 특정 시도(대괄호 부표 표기 제거 후
     # 정확 일치). 확실히 1건일 때만 링크 — 애매하면 "".
     if label.startswith(_MFDS_GMP_REG_PREFIX):
+        byl = [it for it in catalogs.get("mfds_gmp_byl", []) if it["code"] == label]
+        if len(byl) == 1:
+            return _reg_ref_catalog_link(byl[0], "mfds_gmp_byl")
         base = re.sub(r"\s*\[[^\]]*\]\s*$", "", label).strip()
         matches = [it for it in catalogs.get("mfds", [])
                    if (it.get("title_ko") or "").strip() == base]

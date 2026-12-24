@@ -44,16 +44,14 @@ returns void language sql as $$
 $$;
 
 select public.t_483('f1', 'Old Name Labs Ltd.', 'old name labs', '3000000001', '2024-06-26');
--- 같은 FEI 의 새 이름 앞 서한. 회신 안내의 FEI 만 있고 실사 날짜 문장이 없다 → fei_latest.
-select public.t_wl('w1', 'NewName, Inc.', 'newname', null, '2024-12-19', 'During our inspection we saw. Identify your response with FEI 3000000001 and ATTN: A');
+-- 같은 FEI 의 새 이름 앞 서한. FEI 는 회신 안내에서 읽고 483 날짜가 적혀 있다 → fei_date.
+select public.t_wl('w1', 'NewName, Inc.', 'newname', null, '2024-12-19', 'FDA issued a Form FDA 483 to your firm on June 26, 2024. Identify your response with FEI 3000000001 and ATTN: A');
 -- 같은 FEI, 서한에 날짜 문장 → fei_date(1년이 넘어도 3년 안).
 select public.t_483('f2', 'Site Two GmbH', 'site two', '3000000002', '2024-01-10');
 select public.t_wl('w2', 'Parent Two AG', 'parent two', '3000000002', '2025-06-01', E'FDA inspected your drug\nmanufacturing facility, Site Two, FEI 3000000002, at X, from January 3 to 10, 2024.');
--- FEI 는 같지만 뒤에 다른 실사가 있고 날짜 문장이 없다 → 잇지 않는다.
+-- FEI 가 같고 알려진 실사가 이것뿐이어도, 서한에 실사 날짜가 없으면 어느 실사인지 모른다 → 잇지 않는다.
 select public.t_483('f3', 'Site Three', 'site three', '3000000003', '2024-01-10');
-insert into public.firm_event (event_id, event_kind, event_date, occurred_on, fei, firm_key, firm_name, match_basis, source_ref)
-values ('fdainsp|33', 'fda_inspection', '2024-08-01', '2024-08-01', '3000000003', 'new owner', 'New Owner', 'fei', '33');
-select public.t_wl('w3', 'New Owner', 'new owner', '3000000003', '2024-12-01', 'Identify your response with FEI 3000000003.');
+select public.t_wl('w3', 'New Owner', 'new owner', '3000000003', '2024-06-01', 'During our inspection we saw. Identify your response with FEI 3000000003.');
 -- FEI 는 같지만 서한이 다른 실사 날짜를 적었다 → 잇지 않는다.
 select public.t_483('f4', 'Site Four', 'site four', '3000000004', '2024-01-10');
 select public.t_wl('w4', 'Other Four', 'other four', '3000000004', '2024-06-01', 'FDA inspected your facility, Four, from March 1 to 5, 2024.');
@@ -71,13 +69,13 @@ select public.t_483('f9b', 'Chain Pharmacy', 'chain pharmacy', '3000000092', '20
 select public.t_wl('w9', 'Nine Corp dba Chain Pharmacy', 'nine', null, '2024-09-01', 'FDA issued a Form FDA 483 to your firm on February 2, 2024.');
 -- 이어지지만 공개 지적이 없는 서한 → 표에는 있어도 화면에는 없다.
 select public.t_483('f10', 'Site Ten', 'site ten', '3000000010', '2024-03-03');
-select public.t_wl('w10', 'Ten Parent', 'ten parent', '3000000010', '2024-09-01', 'Identify your response with FEI 3000000010.', 'rejected');
+select public.t_wl('w10', 'Ten Parent', 'ten parent', '3000000010', '2024-09-01', 'FDA issued a Form FDA 483 to your firm on March 3, 2024. Identify your response with FEI 3000000010.', 'rejected');
 -- 서한이 483 의 실사보다 앞섬 → 잇지 않는다.
 select public.t_483('f11', 'Site Eleven', 'site eleven', '3000000011', '2024-10-10');
 select public.t_wl('w11', 'Eleven Parent', 'eleven parent', '3000000011', '2024-03-01', 'Identify your response with FEI 3000000011.');
 -- 이름이 같아 종전에도 보이던 서한.
 select public.t_483('f12', 'Same Name Co', 'same name', '3000000012', '2024-03-03');
-select public.t_wl('w12', 'Same Name Co', 'same name', '3000000012', '2024-09-01', 'Identify your response with FEI 3000000012.');
+select public.t_wl('w12', 'Same Name Co', 'same name', '3000000012', '2024-09-01', 'FDA issued a Form FDA 483 to your firm on March 3, 2024. Identify your response with FEI 3000000012.');
 
 \ir ../../web/migrations/202_firm_event_timeline.sql
 create table public.t_before as
@@ -118,7 +116,7 @@ do $$ declare v jsonb; begin
   assert (select array_agg(source_pair order by source_pair collate "C") from (
             select replace(event_483_id, 'fda483|', '') || '-' || replace(wl_event_id, 'fdawl|', '') || '-' || basis as source_pair
               from public.firm_event_wl_link) x)
-         = array['f1-w1-fei_latest', 'f10-w10-fei_latest', 'f12-w12-fei_latest', 'f2-w2-fei_date', 'f5-w5-date_name'],
+         = array['f1-w1-fei_date', 'f10-w10-fei_date', 'f12-w12-fei_date', 'f2-w2-fei_date', 'f5-w5-date_name'],
          'links: ' || (select string_agg(event_483_id || wl_event_id || basis, ' ') from public.firm_event_wl_link);
 
   assert public.t_wls('old name labs') = array['w1'] and public.t_wls('site two') = array['w2'] and public.t_wls('thrive demo') = array['w5'], 'shown';

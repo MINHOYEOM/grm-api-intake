@@ -94,6 +94,11 @@ class MigrationContractTest(unittest.TestCase):
         for t in ("findings", "firm_event", "firm_alias", "raw_signals", "fda_inspections"):
             self.assertNotRegex(c, rf"(?i)(insert into|update|delete from|alter table|drop table)\s+public\.{t}\b(?!_)")
 
+    def test_every_link_needs_a_stated_inspection_date(self):
+        c = code(SQL)
+        body = c[c.index("by_fei as ("):c.index("select wl_id, f_id, basis, f_d, w_d from by_fei")]
+        self.assertEqual(body.count("grm_wl_states_inspection(w.body, f.d)"), 2)
+
     def test_never_links_on_a_similar_name(self):
         c = code(SQL)
         self.assertNotRegex(c, r"(?i)similarity\(|levenshtein|\bilike\b|<->")

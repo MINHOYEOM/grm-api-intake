@@ -1,17 +1,16 @@
 -- 211 업체 화면 '규제 이력' — 483 뒤의 경고서한이 회사 이름이 달라 끊기던 곳을 잇는다 (2026-12-24 · ★미적용, 대표 승인 뒤)
 --
--- 왜: 202 는 경고서한을 **이름 키가 같은 화면 문서**일 때만 싣는다. 그래서 483 은 Mylan Laboratories, 그 실사의 경고서한은
---   Viatris 앞으로 나온 경우나 483 은 'X LLC', 서한은 'X LLC dba Y' 인 경우에 483 화면에서 서한이 보이지 않았다.
+-- 왜: 202 는 경고서한을 **이름 키가 같은 화면 문서**일 때만 싣는다. 그래서 483 은 SterRx, 그 실사의 경고서한은
+--   Sagent Pharmaceuticals 앞으로 나온 경우나 483 은 'X LLC', 서한은 'X LLC dba Y' 인 경우에 483 화면에서 서한이 보이지 않았다.
 -- 무엇: 서한과 483 을 잇는 표 firm_event_wl_link 를 하루 한 번 만들고, 202 의 읽기 함수가 그 표로 이어진 공개 서한도 싣는다.
 --   findings·firm_event·firm_alias 는 바꾸지 않는다(업체 키·주소·묶음 그대로). 이름이 비슷하다는 것만으로는 잇지 않는다.
 --
 -- 잇는 근거(basis) — 하나를 만족해야 하고, 서한 날짜는 실사 종료일보다 앞설 수 없다:
 --   fei_date   : 서한을 받은 공장의 FEI = 483 의 FEI, 서한에 적힌 실사 날짜(또는 483 발부일) = 483 의 실사 종료일. 3년 안.
---   fei_latest : FEI 가 같고 서한에는 실사 날짜 문장이 없음(저장 본문에 머리말이 빠진 서한). 그 FEI 에서 서한 날짜까지의
---                공개 실사·483 중 **가장 늦은 실사**가 이 483 이고 1년 안. 뒤에 다른 실사가 있으면 어느 실사의 서한인지
---                모르므로 잇지 않는다(공장을 넘겨받은 새 주인의 서한이 옛 주인의 옛 483 에 붙지 않는 까닭).
 --   date_name  : 서한에 적힌 실사 날짜 = 483 의 실사 종료일이고, 상호(법인명 또는 dba 이름) 하나가 법인 접미어만 떼면
 --                **글자 그대로 같다**. 3년 안. 서한의 FEI 를 알면 483 과 달라선 안 된다. 같은 날짜·상호인 FEI 가 둘이면 잇지 않는다.
+-- FEI 가 같아도 서한에 실사 날짜가 없으면 잇지 않는다. 공개 실사 자료에 빠진 실사가 많아(2019-10 이후 483 의 실사 992건 중
+--   472건이 fda_inspections 에 없다) 그 483 이 마지막 실사였는지 확인할 수 없기 때문이다.
 -- 공장 FEI 는 받는 회사 것만 읽는다: 회신 안내 문장("Identify your response with FEI …") 또는 "your … facility, 이름, FEI …".
 --   두 문장이 어긋나거나 다른 공장·위탁 제조소 FEI 만 적힌 서한은 비운다.
 --
@@ -80,7 +79,7 @@ revoke all on function public.grm_firm_name_parts(text) from public, anon, authe
 create table if not exists public.firm_event_wl_link (
   wl_event_id  text not null,
   event_483_id text not null,
-  basis        text not null check (basis in ('fei_date', 'fei_latest', 'date_name')),
+  basis        text not null check (basis in ('fei_date', 'date_name')),
   inspected_on date not null,
   letter_date  date not null,
   refreshed_at timestamptz not null default now(),
@@ -115,21 +114,10 @@ as $$
       from public.firm_event e
      where e.event_kind = 'fda_483' and e.match_basis = 'fei' and e.occurred_on is not null
   ),
-  visits as materialized (
-    select distinct e.fei, coalesce(e.occurred_on, e.event_date) as d
-      from public.firm_event e
-     where e.event_kind in ('fda_483', 'fda_inspection') and e.match_basis = 'fei'
-  ),
   by_fei as (
-    select w.event_id as wl_id, f.event_id as f_id, f.d as f_d, w.d as w_d,
-           case when w.d - f.d <= 1095 and public.grm_wl_states_inspection(w.body, f.d) then 'fei_date'
-                when w.d - f.d <= 365
-                 and f.d = (select max(v.d) from visits v where v.fei = w.fei and v.d <= w.d)
-                 and w.body !~ 'nspected your.{0,250} (?:from|between|on) (?:January|February|March|April|May|June|July|August|September|October|November|December) [0-9]'
-                 and w.body !~ 'nspection of your.{0,250} (?:from|between|on) (?:January|February|March|April|May|June|July|August|September|October|November|December) [0-9]'
-                 and w.body !~ 'issued (?:a |the )?(?:Form )?(?:FDA[ -]?)?(?:Form )?(?:FDA[ -]?)?483[^.]{0,80} on (?:January|February|March|April|May|June|July|August|September|October|November|December) [0-9]' then 'fei_latest'
-           end as basis
-      from wl w join f on f.fei = w.fei and f.d <= w.d
+    select w.event_id as wl_id, f.event_id as f_id, f.d as f_d, w.d as w_d, 'fei_date'::text as basis
+      from wl w join f on f.fei = w.fei and f.d <= w.d and w.d - f.d <= 1095
+     where public.grm_wl_states_inspection(w.body, f.d)
   ),
   by_name as (
     select w.event_id as wl_id, f.event_id as f_id, f.d as f_d, w.d as w_d, 'date_name'::text as basis,
@@ -137,7 +125,7 @@ as $$
       from wl w join f on f.parts && w.parts and f.d <= w.d and w.d - f.d <= 1095
      where w.fei is null and public.grm_wl_states_inspection(w.body, f.d)
   )
-  select wl_id, f_id, basis, f_d, w_d from by_fei where basis is not null
+  select wl_id, f_id, basis, f_d, w_d from by_fei
   union all
   select wl_id, f_id, basis, f_d, w_d from by_name where fei_min = fei_max;
 $$;

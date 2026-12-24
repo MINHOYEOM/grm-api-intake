@@ -116,6 +116,21 @@ def pipe_tables(paras: list[str]) -> list[dict[str, Any]]:
     return out
 
 
+def ko_tables(tables: list[dict[str, Any]], cells: list[list[list[str]]],
+              ko_paras: list[str]) -> list[dict[str, Any]]:
+    """원문 표의 짜임에 국문 칸 글을 끼운다. 칸 수나 본문 글과 하나라도 어긋나면 [] — 번역은 글 그대로 나온다."""
+    if len(tables) != len(cells):
+        return []
+    out = []
+    for t, ko in zip(tables, cells):
+        flat = "\n".join(" | ".join(r) for r in ko)
+        if ([len(r) for r in ko] != [len(r) for r in t["rows"]] or t["at"] >= len(ko_paras)
+                or ko_paras[t["at"]] != flat):
+            return []
+        out.append({**t, "rows": [[{**x, "t": k} for x, k in zip(r, kr)] for r, kr in zip(t["rows"], ko)]})
+    return out
+
+
 def _shape(tables: list[dict[str, Any]]) -> list[tuple[int, int, int]]:
     return [(t["at"], t["n"], len(t["rows"][0])) for t in tables]
 
@@ -220,7 +235,7 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                     "paras": [p for p in (c.get("text") or "").split("\n\n") if p.strip()],
                     "notes": c.get("notes") or [],
                     # 별표 본문 속 표: {"at": 문단 번호, "rows": [[칸]], "foot": 표 아래 글의 문단 번호}
-                    "tables": c.get("tables") or [], "ko_tables": [],
+                    "tables": c.get("tables") or [], "ko_tables": [], "tables_ko": c.get("tables_ko") or [],
                     "url": c.get("url") or d["url"],
                     "href": f"{dpath}{c['slug']}/" if has_text else "",
                     "anchor": f"c-{c['slug']}",
@@ -234,7 +249,10 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                     "ko_paras": [p for p in (c.get("text_ko") or "").split("\n\n") if p.strip()],
                 })
             for c in clauses:
-                if not c["tables"]:
+                cells = c.pop("tables_ko")
+                if c["tables"]:
+                    c["ko_tables"] = ko_tables(c["tables"], cells, c["ko_paras"])
+                else:
                     c["tables"], ko = pipe_tables(c["paras"]), pipe_tables(c["ko_paras"])
                     # 국문 번역의 표가 원문과 같은 자리·같은 칸일 때만 표로 — 어긋나면 번역은 글 그대로 둔다.
                     c["ko_tables"] = ko if _shape(ko) == _shape(c["tables"]) else []
@@ -245,6 +263,7 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
             dv = {"key": d["key"], "code": d["code"], "title": d.get("title") or "",
                   "url": d["url"], "version": d.get("version") or "",
                   "front_matter": [p for p in (d.get("front_matter") or "").split("\n\n") if p.strip()],
+                  "front_tables": d.get("front_tables") or [],
                   "path": dpath, "clauses": clauses, "n_pages": len(pages),
                   "source_key": key, "ko_official_url": _ich_ko_url(key, d["code"], ko_urls)[0],
                   "ko_official_older": _ich_ko_url(key, d["code"], ko_urls)[1],

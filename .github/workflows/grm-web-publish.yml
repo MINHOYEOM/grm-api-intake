@@ -416,4 +416,19 @@ jobs:
           { grep '^- 못 채움' reply_lines.md || true; echo; echo "발행 PR 은 만들어졌습니다. 승인하기 전에 이 카드들을 어떻게 할지 정해 주세요."; } > reply_issue.md
           N=$(gh issue list -R "${{ github.repository }}" --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number // empty')
           if [ -n "$N" ]; then gh issue comment "$N" -R "${{ github.repository }}" --body-file reply_issue.md
-          else gh issue create -R "${{ github.repository }}" --title "$TITLE" --label automation-warning --body-file reply_issue.md; fi
+          else gh issue create -R "${{ github.repository }}" --title "$TITLE" --label automation-warning --assignee "${{ github.repository_owner }}" --body-file reply_issue.md; fi
+
+      - name: 발행 조립 실패 알림
+        # 발행 감시(grm-publish-watchdog)는 예약이라 늦게 돈다(최근 월요일 14:21~22:53 에 한 번). 실패한 그 실행이 바로 알린다.
+        if: failure() && github.event.inputs.rehearsal_branch == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUB: ${{ steps.r.outputs.pub }}
+        run: |
+          set -euo pipefail
+          TITLE="[발행 조립] ${PUB:-날짜 미확인} 호가 멈췄습니다"
+          printf '발행 PR 을 만들거나 갱신하지 못했습니다. 멈춘 단계와 까닭은 실행 기록에 있습니다.\n\n%s/%s/actions/runs/%s\n\n고친 뒤 이 이슈를 닫아 주세요.\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/alert.md"
+          N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/alert.md"
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --label automation-failure --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$RUNNER_TEMP/alert.md"; fi

@@ -53,6 +53,7 @@ on:
 
 permissions:
   contents: write   # 델타 커밋
+  issues: write     # 실패 알림
 
 concurrency:
   # ★ 예약 run 은 **하나의 그룹으로 직렬화**한다(2026-07-20). 옛 폴백은 run_id 라 회차마다
@@ -146,3 +147,23 @@ jobs:
       - name: OPEN 델타 없음 — 클린 skip
         if: steps.bridge.outputs.wrote != 'true'
         run: echo "no OPEN web-delta — nothing to bridge (또는 이미 동일 내용 커밋됨)"
+
+      - name: 브릿지 실패 알림
+        # 연습 가지(오늘 날짜가 아닌 claude/company-…)와 비교 실행은 알리지 않는다.
+        if: failure() && github.event.inputs.compare_only != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          IN_DATE: ${{ github.event.inputs.publish_date }}
+        run: |
+          set -euo pipefail
+          TODAY=$(date -u -d '+9 hours' +%F)
+          D="${IN_DATE:-$TODAY}"
+          if [ "$EVENT" = "push" ]; then D="${GITHUB_REF_NAME#claude/company-}"; fi
+          if [ "$EVENT" = "push" ] && [ "$D" != "$TODAY" ]; then echo "오늘 호가 아니라 알리지 않습니다: $D"; exit 0; fi
+          TITLE="[발행 브릿지] $D 호를 가져오지 못했습니다"
+          printf '편집팀 반납을 main 으로 옮기지 못했습니다. 까닭은 실행 기록에 있습니다.\n\n%s/%s/actions/runs/%s\n\n고친 뒤 이 이슈를 닫아 주세요.\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/alert.md"
+          N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/alert.md"
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --label automation-failure --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$RUNNER_TEMP/alert.md"; fi

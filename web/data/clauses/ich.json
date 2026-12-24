@@ -97,11 +97,188 @@
    "path": [
     "1. INTRODUCTION"
    ],
-   "text": "This Guide applies to the manufacture of APIs for use in human drug (medicinal) products. It applies to the manufacture of sterile APIs only up to the point immediately prior to the APIs being rendered sterile. The sterilization and aseptic processing of sterile APIs are not covered by this guidance, but should be performed in accordance with GMP guidelines for drug (medicinal) products as defined by local authorities.\n\nThis Guide covers APIs that are manufactured by chemical synthesis, extraction, cell culture/fermentation, by recovery from natural sources, or by any combination of these processes. Specific guidance for APIs manufactured by cell culture/fermentation is described in Section 18.\n\nThis Guide excludes all vaccines, whole cells, whole blood and plasma, blood and plasma derivatives (plasma fractionation), and gene therapy APIs. However, it does include APIs that are produced using blood or plasma as raw materials. Note that cell substrates (mammalian, plant, insect or microbial cells, tissue or animal sources including transgenic animals) and early process steps may be subject to GMP but are not covered by this Guide. In addition, the Guide does not apply to medical gases, bulk-packaged drug (medicinal) products, and manufacturing/control aspects specific to radiopharmaceuticals.\n\nSection 19 contains guidance that only applies to the manufacture of APIs used in the production of drug (medicinal) products specifically for clinical trials (investigational medicinal products).\n\nAn “API Starting Material” is a raw material, intermediate, or an API that is used in the production of an API and that is incorporated as a significant structural fragment into the structure of the API. An API Starting Material can be an article of commerce, a material purchased from one or more suppliers under contract or commercial agreement, or produced in-house. API Starting Materials normally have defined chemical properties and structure.\n\nThe company should designate and document the rationale for the point at which production of the API begins. For synthetic processes, this is known as the point at which \"API Starting Materials\" are entered into the process. For other processes (e.g. fermentation, extraction, purification, etc), this rationale should be established on a case-by-case basis. Table 1 gives guidance on the point at which the API Starting Material is normally introduced into the process.\n\nFrom this point on, appropriate GMP as defined in this Guide should be applied to these intermediate and/or API manufacturing steps. This would include the validation of critical process steps determined to impact the quality of the API. However, it should be noted that the fact that a company chooses to validate a process step does not necessarily define that step as critical.\n\nThe guidance in this document would normally be applied to the steps shown in gray in Table 1. It does not imply that all steps shown should be completed. The stringency of GMP in API manufacturing should increase as the process proceeds from early API steps to final steps, purification, and packaging. Physical processing of APIs, such as granulation, coating or physical manipulation of particle size (e.g. milling, micronizing), should be conducted at least to the standards of this Guide.\n\nThis GMP Guide does not apply to steps prior to the introduction of the defined \"API Starting Material\".\n\nTable 1: Application of this Guide to API Manufacturing\n\nType of Application of this Guide to steps (shown in grey) used in this type of Manufacturing manufacturing\n\nChemical Production of Introduction Production of Isolation Physical Manufacturing the API of the API Intermediate(s) and processing, Starting Starting purification and Material Material into packaging process\n\nAPI derived from Collection of Cutting, Introduction of Isolation Physical animal sources organ, fluid, or mixing, and/or the API and processing, tissue initial Starting purification and processing Material into packaging process\n\nAPI extracted Collection of Cutting and Introduction of Isolation Physical from plant plants initial the API and processing, sources extraction(s) Starting purification and Material into packaging process\n\nHerbal extracts Collection of Cutting and Further Physical used as API plants initial extraction processing, extraction and packaging\n\nAPI consisting of Collection of Cutting/ Physical comminuted or plants and/or comminuting processing, powdered herbs cultivation and and harvesting packaging\n\nBiotechnology: Establishment Maintenance Cell culture Isolation Physical fermentation/ of master cell of working and/or and processing, cell culture bank and cell bank fermentation purification and working cell packaging bank\n\n“Classical” Establishment Maintenance Introduction of Isolation Physical Fermentation to of cell bank of the cell the cells into and processing, produce an API bank fermentation purification and packaging",
+   "text": "This Guide applies to the manufacture of APIs for use in human drug (medicinal) products. It applies to the manufacture of sterile APIs only up to the point immediately prior to the APIs being rendered sterile. The sterilization and aseptic processing of sterile APIs are not covered by this guidance, but should be performed in accordance with GMP guidelines for drug (medicinal) products as defined by local authorities.\n\nThis Guide covers APIs that are manufactured by chemical synthesis, extraction, cell culture/fermentation, by recovery from natural sources, or by any combination of these processes. Specific guidance for APIs manufactured by cell culture/fermentation is described in Section 18.\n\nThis Guide excludes all vaccines, whole cells, whole blood and plasma, blood and plasma derivatives (plasma fractionation), and gene therapy APIs. However, it does include APIs that are produced using blood or plasma as raw materials. Note that cell substrates (mammalian, plant, insect or microbial cells, tissue or animal sources including transgenic animals) and early process steps may be subject to GMP but are not covered by this Guide. In addition, the Guide does not apply to medical gases, bulk-packaged drug (medicinal) products, and manufacturing/control aspects specific to radiopharmaceuticals.\n\nSection 19 contains guidance that only applies to the manufacture of APIs used in the production of drug (medicinal) products specifically for clinical trials (investigational medicinal products).\n\nAn “API Starting Material” is a raw material, intermediate, or an API that is used in the production of an API and that is incorporated as a significant structural fragment into the structure of the API. An API Starting Material can be an article of commerce, a material purchased from one or more suppliers under contract or commercial agreement, or produced in-house. API Starting Materials normally have defined chemical properties and structure.\n\nThe company should designate and document the rationale for the point at which production of the API begins. For synthetic processes, this is known as the point at which \"API Starting Materials\" are entered into the process. For other processes (e.g. fermentation, extraction, purification, etc), this rationale should be established on a case-by-case basis. Table 1 gives guidance on the point at which the API Starting Material is normally introduced into the process.\n\nFrom this point on, appropriate GMP as defined in this Guide should be applied to these intermediate and/or API manufacturing steps. This would include the validation of critical process steps determined to impact the quality of the API. However, it should be noted that the fact that a company chooses to validate a process step does not necessarily define that step as critical.\n\nThe guidance in this document would normally be applied to the steps shown in gray in Table 1. It does not imply that all steps shown should be completed. The stringency of GMP in API manufacturing should increase as the process proceeds from early API steps to final steps, purification, and packaging. Physical processing of APIs, such as granulation, coating or physical manipulation of particle size (e.g. milling, micronizing), should be conducted at least to the standards of this Guide.\n\nThis GMP Guide does not apply to steps prior to the introduction of the defined \"API Starting Material\".\n\nTable 1: Application of this Guide to API Manufacturing\n\nType of Manufacturing | Application of this Guide to steps (shown in grey) used in this type of manufacturing\nChemical Manufacturing | Production of the API Starting Material | Introduction of the API Starting Material into process | Production of Intermediate(s) | Isolation and purification | Physical processing, and packaging\nAPI derived from animal sources | Collection of organ, fluid, or tissue | Cutting, mixing, and/or initial processing | Introduction of the API Starting Material into process | Isolation and purification | Physical processing, and packaging\nAPI extracted from plant sources | Collection of plants | Cutting and initial extraction(s) | Introduction of the API Starting Material into process | Isolation and purification | Physical processing, and packaging\nHerbal extracts used as API | Collection of plants | Cutting and initial extraction |  | Further extraction | Physical processing, and packaging\nAPI consisting of comminuted or powdered herbs | Collection of plants and/or cultivation and harvesting | Cutting/ comminuting |  |  | Physical processing, and packaging\nBiotechnology: fermentation/ cell culture | Establishment of master cell bank and working cell bank | Maintenance of working cell bank | Cell culture and/or fermentation | Isolation and purification | Physical processing, and packaging\n“Classical” Fermentation to produce an API | Establishment of cell bank | Maintenance of the cell bank | Introduction of the cells into fermentation | Isolation and purification | Physical processing, and packaging\n\nIncreasing GMP requirements",
    "notes": [],
-   "chars": 4957,
-   "sha": "7f448ab7d89a05d4",
-   "url": "https://database.ich.org/sites/default/files/Q7%20Guideline.pdf"
+   "chars": 5054,
+   "sha": "cece6e0c22d589d2",
+   "url": "https://database.ich.org/sites/default/files/Q7%20Guideline.pdf",
+   "tables": [
+    {
+     "at": 10,
+     "rows": [
+      [
+       {
+        "t": "Type of Manufacturing"
+       },
+       {
+        "t": "Application of this Guide to steps (shown in grey) used in this type of manufacturing",
+        "cs": 5
+       }
+      ],
+      [
+       {
+        "t": "Chemical Manufacturing"
+       },
+       {
+        "t": "Production of the API Starting Material"
+       },
+       {
+        "t": "Introduction of the API Starting Material into process",
+        "fill": "gray"
+       },
+       {
+        "t": "Production of Intermediate(s)",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Physical processing, and packaging",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "API derived from animal sources"
+       },
+       {
+        "t": "Collection of organ, fluid, or tissue"
+       },
+       {
+        "t": "Cutting, mixing, and/or initial processing"
+       },
+       {
+        "t": "Introduction of the API Starting Material into process",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Physical processing, and packaging",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "API extracted from plant sources"
+       },
+       {
+        "t": "Collection of plants"
+       },
+       {
+        "t": "Cutting and initial extraction(s)"
+       },
+       {
+        "t": "Introduction of the API Starting Material into process",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Physical processing, and packaging",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "Herbal extracts used as API"
+       },
+       {
+        "t": "Collection of plants"
+       },
+       {
+        "t": "Cutting and initial extraction"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Further extraction",
+        "fill": "gray"
+       },
+       {
+        "t": "Physical processing, and packaging",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "API consisting of comminuted or powdered herbs"
+       },
+       {
+        "t": "Collection of plants and/or cultivation and harvesting"
+       },
+       {
+        "t": "Cutting/ comminuting"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Physical processing, and packaging",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "Biotechnology: fermentation/ cell culture"
+       },
+       {
+        "t": "Establishment of master cell bank and working cell bank"
+       },
+       {
+        "t": "Maintenance of working cell bank",
+        "fill": "gray"
+       },
+       {
+        "t": "Cell culture and/or fermentation",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Physical processing, and packaging",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "“Classical” Fermentation to produce an API"
+       },
+       {
+        "t": "Establishment of cell bank"
+       },
+       {
+        "t": "Maintenance of the cell bank"
+       },
+       {
+        "t": "Introduction of the cells into fermentation",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Physical processing, and packaging",
+        "fill": "gray"
+       }
+      ]
+     ],
+     "foot": 11
+    }
+   ]
   },
   {
    "id": "ich/q7/2",
@@ -8542,11 +8719,46 @@
    "path": [
     "3. CONTINUAL IMPROVEMENT OF PROCESS PERFORMANCE AND PRODUCT QUALITY"
    ],
-   "text": "Process Performance and Product Quality Monitoring System Pharmaceutical companies should plan and execute a system for the monitoring of process performance and product quality to ensure a state of control is maintained. An effective monitoring system provides assurance of the continued capability of processes and controls to produce a product of desired quality and to identify areas for continual improvement. The process performance and product quality monitoring system should:\n\n(a) Use quality risk management to establish the control strategy. This can include parameters and attributes related to drug substance and drug product materials and components, facility and equipment operating conditions, in- process controls, finished product specifications, and the associated methods and frequency of monitoring and control. The control strategy should facilitate timely feedback / feedforward and appropriate corrective action and preventive action;\n\n(b) Provide the tools for measurement and analysis of parameters and attributes identified in the control strategy (e.g., data management and statistical tools);\n\n(c) Analyse parameters and attributes identified in the control strategy to verify continued operation within a state of control;\n\n(d) Identify sources of variation affecting process performance and product quality for potential continual improvement activities to reduce or control variation;\n\n(e) Include feedback on product quality from both internal and external sources, e.g., complaints, product rejections, non-conformances, recalls, deviations, audits and regulatory inspections and findings;\n\n(f) Provide knowledge to enhance process understanding, enrich the design space (where established), and enable innovative approaches to process validation.\n\nTable I: Application of Process Performance and Product Quality Monitoring System throughout the Product Lifecycle\n\nPharmaceutical Technology Commercial Product Development Transfer Manufacturing Discontinuation\n\nProcess and product Monitoring during A well-defined system Once manufacturing knowledge generated scale-up activities can for process ceases, monitoring and process and provide a preliminary performance and such as stability product monitoring indication of process product quality testing should conducted throughout performance and the monitoring should be continue to development can be successful integration applied to assure completion of the used to establish a into manufacturing. performance within a studies. Appropriate control strategy for Knowledge obtained state of control and to action on marketed manufacturing. during transfer and identify improvement product should scale up activities can areas. continue to be be useful in further executed according to developing the control regional regulations. strategy.",
+   "text": "Process Performance and Product Quality Monitoring System Pharmaceutical companies should plan and execute a system for the monitoring of process performance and product quality to ensure a state of control is maintained. An effective monitoring system provides assurance of the continued capability of processes and controls to produce a product of desired quality and to identify areas for continual improvement. The process performance and product quality monitoring system should:\n\n(a) Use quality risk management to establish the control strategy. This can include parameters and attributes related to drug substance and drug product materials and components, facility and equipment operating conditions, in- process controls, finished product specifications, and the associated methods and frequency of monitoring and control. The control strategy should facilitate timely feedback / feedforward and appropriate corrective action and preventive action;\n\n(b) Provide the tools for measurement and analysis of parameters and attributes identified in the control strategy (e.g., data management and statistical tools);\n\n(c) Analyse parameters and attributes identified in the control strategy to verify continued operation within a state of control;\n\n(d) Identify sources of variation affecting process performance and product quality for potential continual improvement activities to reduce or control variation;\n\n(e) Include feedback on product quality from both internal and external sources, e.g., complaints, product rejections, non-conformances, recalls, deviations, audits and regulatory inspections and findings;\n\n(f) Provide knowledge to enhance process understanding, enrich the design space (where established), and enable innovative approaches to process validation.\n\nTable I: Application of Process Performance and Product Quality Monitoring System throughout the Product Lifecycle\n\nPharmaceutical Development | Technology Transfer | Commercial Manufacturing | Product Discontinuation\nProcess and product knowledge generated and process and product monitoring conducted throughout development can be used to establish a control strategy for manufacturing. | Monitoring during scale-up activities can provide a preliminary indication of process performance and the successful integration into manufacturing. Knowledge obtained during transfer and scale up activities can be useful in further developing the control strategy. | A well-defined system for process performance and product quality monitoring should be applied to assure performance within a state of control and to identify improvement areas. | Once manufacturing ceases, monitoring such as stability testing should continue to completion of the studies. Appropriate action on marketed product should continue to be executed according to regional regulations.",
    "notes": [],
-   "chars": 2825,
-   "sha": "25b5f91e9f5020ce",
-   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+   "chars": 2836,
+   "sha": "b6b6a0ac5f14ca1d",
+   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+   "tables": [
+    {
+     "at": 8,
+     "rows": [
+      [
+       {
+        "t": "Pharmaceutical Development"
+       },
+       {
+        "t": "Technology Transfer"
+       },
+       {
+        "t": "Commercial Manufacturing"
+       },
+       {
+        "t": "Product Discontinuation"
+       }
+      ],
+      [
+       {
+        "t": "Process and product knowledge generated and process and product monitoring conducted throughout development can be used to establish a control strategy for manufacturing."
+       },
+       {
+        "t": "Monitoring during scale-up activities can provide a preliminary indication of process performance and the successful integration into manufacturing. Knowledge obtained during transfer and scale up activities can be useful in further developing the control strategy."
+       },
+       {
+        "t": "A well-defined system for process performance and product quality monitoring should be applied to assure performance within a state of control and to identify improvement areas."
+       },
+       {
+        "t": "Once manufacturing ceases, monitoring such as stability testing should continue to completion of the studies. Appropriate action on marketed product should continue to be executed according to regional regulations."
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "ich/q10/3-2-2",
@@ -8559,11 +8771,46 @@
    "path": [
     "3. CONTINUAL IMPROVEMENT OF PROCESS PERFORMANCE AND PRODUCT QUALITY"
    ],
-   "text": "Corrective Action and Preventive Action (CAPA) System The pharmaceutical company should have a system for implementing corrective actions and preventive actions resulting from the investigation of complaints, product rejections, non-conformances, recalls, deviations, audits, regulatory inspections and findings, and trends from process performance and product quality monitoring. A structured approach to the investigation process should be used with the objective of determining the root cause. The level of effort, formality, and documentation of the investigation should be commensurate with the level of risk, in line with ICH Q9. CAPA methodology should result in product and process improvements and enhanced product and process understanding.\n\nTable II: Application of Corrective Action and Preventive Action System throughout the Product Lifecycle\n\nPharmaceutical Technology Commercial Product Development Transfer Manufacturing Discontinuation\n\nProduct or process CAPA can be used as CAPA should be used CAPA should continue variability is explored. an effective system and the effectiveness after the product is CAPA methodology is for feedback, of the actions should discontinued. The useful where corrective feedforward and be evaluated. impact on product actions and preventive continual remaining on the actions are improvement. market should be incorporated into the considered as well as iterative design and other products which development process. might be impacted.",
+   "text": "Corrective Action and Preventive Action (CAPA) System The pharmaceutical company should have a system for implementing corrective actions and preventive actions resulting from the investigation of complaints, product rejections, non-conformances, recalls, deviations, audits, regulatory inspections and findings, and trends from process performance and product quality monitoring. A structured approach to the investigation process should be used with the objective of determining the root cause. The level of effort, formality, and documentation of the investigation should be commensurate with the level of risk, in line with ICH Q9. CAPA methodology should result in product and process improvements and enhanced product and process understanding.\n\nTable II: Application of Corrective Action and Preventive Action System throughout the Product Lifecycle\n\nPharmaceutical Development | Technology Transfer | Commercial Manufacturing | Product Discontinuation\nProduct or process variability is explored. CAPA methodology is useful where corrective actions and preventive actions are incorporated into the iterative design and development process. | CAPA can be used as an effective system for feedback, feedforward and continual improvement. | CAPA should be used and the effectiveness of the actions should be evaluated. | CAPA should continue after the product is discontinued. The impact on product remaining on the market should be considered as well as other products which might be impacted.",
    "notes": [],
-   "chars": 1486,
-   "sha": "98ebba8ea40676c7",
-   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+   "chars": 1497,
+   "sha": "dceb41813ac70d6c",
+   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+   "tables": [
+    {
+     "at": 2,
+     "rows": [
+      [
+       {
+        "t": "Pharmaceutical Development"
+       },
+       {
+        "t": "Technology Transfer"
+       },
+       {
+        "t": "Commercial Manufacturing"
+       },
+       {
+        "t": "Product Discontinuation"
+       }
+      ],
+      [
+       {
+        "t": "Product or process variability is explored. CAPA methodology is useful where corrective actions and preventive actions are incorporated into the iterative design and development process."
+       },
+       {
+        "t": "CAPA can be used as an effective system for feedback, feedforward and continual improvement."
+       },
+       {
+        "t": "CAPA should be used and the effectiveness of the actions should be evaluated."
+       },
+       {
+        "t": "CAPA should continue after the product is discontinued. The impact on product remaining on the market should be considered as well as other products which might be impacted."
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "ich/q10/3-2-3",
@@ -8576,11 +8823,46 @@
    "path": [
     "3. CONTINUAL IMPROVEMENT OF PROCESS PERFORMANCE AND PRODUCT QUALITY"
    ],
-   "text": "Innovation, continual improvement, the outputs of process performance and product quality monitoring and CAPA drive change. In order to evaluate, approve and implement these changes properly, a company should have an effective change management system. There is generally a difference in formality of change management processes prior to the initial regulatory submission and after submission, where changes to the regulatory filing might be required under regional requirements.\n\nThe change management system ensures continual improvement is undertaken in a timely and effective manner. It should provide a high degree of assurance there are no unintended consequences of the change.\n\nThe change management system should include the following, as appropriate for the stage of the lifecycle:\n\n(a) Quality risk management should be utilised to evaluate proposed changes. The level of effort and formality of the evaluation should be commensurate with the level of risk;\n\n(b) Proposed changes should be evaluated relative to the marketing authorisation, including design space, where established, and/or current product and process understanding. There should be an assessment to determine whether a change to the regulatory filing is required under regional requirements. As stated in ICH Q8, working within the design space is not considered a change (from a regulatory filing perspective). However, from a pharmaceutical quality system standpoint, all changes should be evaluated by a company’s change management system;\n\n(c) Proposed changes should be evaluated by expert teams contributing the appropriate expertise and knowledge from relevant areas (e.g., Pharmaceutical Development, Manufacturing, Quality, Regulatory Affairs and Medical), to ensure the change is technically justified. Prospective evaluation criteria for a proposed change should be set;\n\n(d) After implementation, an evaluation of the change should be undertaken to confirm the change objectives were achieved and that there was no deleterious impact on product quality.\n\nTable III: Application of Change Management System throughout the Product Lifecycle\n\nPharmaceutical Technology Commercial Product Development Transfer Manufacturing Discontinuation Change is an inherent The change A formal change Any changes after part of the development management system management system product process and should be should provide should be in place for discontinuation should documented; the management and commercial go through an formality of the change documentation of manufacturing. appropriate change management process adjustments made to Oversight by the management system. should be consistent the process during quality unit should with the stage of technology transfer provide assurance of pharmaceutical activities. appropriate science development. and risk based assessments.",
+   "text": "Innovation, continual improvement, the outputs of process performance and product quality monitoring and CAPA drive change. In order to evaluate, approve and implement these changes properly, a company should have an effective change management system. There is generally a difference in formality of change management processes prior to the initial regulatory submission and after submission, where changes to the regulatory filing might be required under regional requirements.\n\nThe change management system ensures continual improvement is undertaken in a timely and effective manner. It should provide a high degree of assurance there are no unintended consequences of the change.\n\nThe change management system should include the following, as appropriate for the stage of the lifecycle:\n\n(a) Quality risk management should be utilised to evaluate proposed changes. The level of effort and formality of the evaluation should be commensurate with the level of risk;\n\n(b) Proposed changes should be evaluated relative to the marketing authorisation, including design space, where established, and/or current product and process understanding. There should be an assessment to determine whether a change to the regulatory filing is required under regional requirements. As stated in ICH Q8, working within the design space is not considered a change (from a regulatory filing perspective). However, from a pharmaceutical quality system standpoint, all changes should be evaluated by a company’s change management system;\n\n(c) Proposed changes should be evaluated by expert teams contributing the appropriate expertise and knowledge from relevant areas (e.g., Pharmaceutical Development, Manufacturing, Quality, Regulatory Affairs and Medical), to ensure the change is technically justified. Prospective evaluation criteria for a proposed change should be set;\n\n(d) After implementation, an evaluation of the change should be undertaken to confirm the change objectives were achieved and that there was no deleterious impact on product quality.\n\nTable III: Application of Change Management System throughout the Product Lifecycle\n\nPharmaceutical Development | Technology Transfer | Commercial Manufacturing | Product Discontinuation\nChange is an inherent part of the development process and should be documented; the formality of the change management process should be consistent with the stage of pharmaceutical development. | The change management system should provide management and documentation of adjustments made to the process during technology transfer activities. | A formal change management system should be in place for commercial manufacturing. Oversight by the quality unit should provide assurance of appropriate science and risk based assessments. | Any changes after product discontinuation should go through an appropriate change management system.",
    "notes": [],
-   "chars": 2857,
-   "sha": "022f29ea8fd25566",
-   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+   "chars": 2869,
+   "sha": "591bac692ca51307",
+   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+   "tables": [
+    {
+     "at": 8,
+     "rows": [
+      [
+       {
+        "t": "Pharmaceutical Development"
+       },
+       {
+        "t": "Technology Transfer"
+       },
+       {
+        "t": "Commercial Manufacturing"
+       },
+       {
+        "t": "Product Discontinuation"
+       }
+      ],
+      [
+       {
+        "t": "Change is an inherent part of the development process and should be documented; the formality of the change management process should be consistent with the stage of pharmaceutical development."
+       },
+       {
+        "t": "The change management system should provide management and documentation of adjustments made to the process during technology transfer activities."
+       },
+       {
+        "t": "A formal change management system should be in place for commercial manufacturing. Oversight by the quality unit should provide assurance of appropriate science and risk based assessments."
+       },
+       {
+        "t": "Any changes after product discontinuation should go through an appropriate change management system."
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "ich/q10/3-2-4",
@@ -8593,11 +8875,46 @@
    "path": [
     "3. CONTINUAL IMPROVEMENT OF PROCESS PERFORMANCE AND PRODUCT QUALITY"
    ],
-   "text": "Management Review of Process Performance and Product Quality Management review should provide assurance that process performance and product quality are managed over the lifecycle. Depending on the size and complexity of the company, management review can be a series of reviews at various levels of management and should include a timely and effective communication and escalation process to raise appropriate quality issues to senior levels of management for review.\n\n(a) The management review system should include:\n\n(1) The results of regulatory inspections and findings, audits and other assessments, and commitments made to regulatory authorities; (2) Periodic quality reviews, that can include:\n\n(i) Measures of customer satisfaction such as product quality complaints and recalls;\n\n(ii) Conclusions of process performance and product quality monitoring; (iii)The effectiveness of process and product changes including those arising from corrective action and preventive actions. (3) Any follow-up actions from previous management reviews.\n\n(b) The management review system should identify appropriate actions, such as:\n\n(1) Improvements to manufacturing processes and products; (2) Provision, training and/or realignment of resources; (3) Capture and dissemination of knowledge.\n\nTable IV: Application of Management Review of Process Performance and Product Quality throughout the Product Lifecycle\n\nPharmaceutical Technology Commercial Product Development Transfer Manufacturing Discontinuation\n\nAspects of Aspects of Management review Management review management review management review should be a structured should include such can be performed to should be performed system, as described items as product ensure adequacy of to ensure the above, and should stability and product the product and developed product and support continual quality complaints. process design. process can be improvement. manufactured at commercial scale.",
+   "text": "Management Review of Process Performance and Product Quality Management review should provide assurance that process performance and product quality are managed over the lifecycle. Depending on the size and complexity of the company, management review can be a series of reviews at various levels of management and should include a timely and effective communication and escalation process to raise appropriate quality issues to senior levels of management for review.\n\n(a) The management review system should include:\n\n(1) The results of regulatory inspections and findings, audits and other assessments, and commitments made to regulatory authorities; (2) Periodic quality reviews, that can include:\n\n(i) Measures of customer satisfaction such as product quality complaints and recalls;\n\n(ii) Conclusions of process performance and product quality monitoring; (iii)The effectiveness of process and product changes including those arising from corrective action and preventive actions. (3) Any follow-up actions from previous management reviews.\n\n(b) The management review system should identify appropriate actions, such as:\n\n(1) Improvements to manufacturing processes and products; (2) Provision, training and/or realignment of resources; (3) Capture and dissemination of knowledge.\n\nTable IV: Application of Management Review of Process Performance and Product Quality throughout the Product Lifecycle\n\nPharmaceutical Development | Technology Transfer | Commercial Manufacturing | Product Discontinuation\nAspects of management review can be performed to ensure adequacy of the product and process design. | Aspects of management review should be performed to ensure the developed product and process can be manufactured at commercial scale. | Management review should be a structured system, as described above, and should support continual improvement. | Management review should include such items as product stability and product quality complaints.",
    "notes": [],
-   "chars": 1946,
-   "sha": "88b5ac9f832fd65f",
-   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+   "chars": 1957,
+   "sha": "ef29370dddf22a12",
+   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+   "tables": [
+    {
+     "at": 8,
+     "rows": [
+      [
+       {
+        "t": "Pharmaceutical Development"
+       },
+       {
+        "t": "Technology Transfer"
+       },
+       {
+        "t": "Commercial Manufacturing"
+       },
+       {
+        "t": "Product Discontinuation"
+       }
+      ],
+      [
+       {
+        "t": "Aspects of management review can be performed to ensure adequacy of the product and process design."
+       },
+       {
+        "t": "Aspects of management review should be performed to ensure the developed product and process can be manufactured at commercial scale."
+       },
+       {
+        "t": "Management review should be a structured system, as described above, and should support continual improvement."
+       },
+       {
+        "t": "Management review should include such items as product stability and product quality complaints."
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "ich/q10/4",
@@ -8689,11 +9006,58 @@
    "code": "ICH Q10 Annex 1",
    "title": "Annex 1",
    "path": [],
-   "text": "Potential Opportunities to Enhance Science and Risk Based Regulatory Approaches * *Note: This annex reflects potential opportunities to enhance regulatory approaches.\n\nThe actual regulatory process will be determined by region.\n\nScenario Potential Opportunity\n\n1. Comply with GMPs Compliance – status quo\n\n2. Demonstrate effective Opportunity to: pharmaceutical quality system, • increase use of risk based including effective use of quality approaches for regulatory risk management principles (e.g., inspections. ICH Q9 and ICH Q10).\n\n3. Demonstrate product and process Opportunity to: understanding, including effective • facilitate science based use of quality risk management pharmaceutical quality principles (e.g., ICH Q8 and ICH assessment; Q9). • enable innovative approaches to process validation;\n\n• establish real-time release mechanisms.\n\n4. Demonstrate effective Opportunity to: pharmaceutical quality system • increase use of risk based and product and process approaches for regulatory understanding, including the use inspections; of quality risk management • facilitate science based principles (e.g., ICH Q8, ICH Q9 pharmaceutical quality and ICH Q10). assessment;\n\n• optimise science and risk based post-approval change processes to maximise benefits from innovation and continual improvement;\n\n• enable innovative approaches to process validation;\n\n• establish real-time release mechanisms.",
+   "text": "Potential Opportunities to Enhance Science and Risk Based Regulatory Approaches * *Note: This annex reflects potential opportunities to enhance regulatory approaches.\n\nThe actual regulatory process will be determined by region.\n\nScenario | Potential Opportunity\n1. Comply with GMPs | Compliance – status quo\n2. Demonstrate effective pharmaceutical quality system, including effective use of quality risk management principles (e.g., ICH Q9 and ICH Q10). | Opportunity to:\n• increase use of risk based approaches for regulatory inspections.\n3. Demonstrate product and process understanding, including effective use of quality risk management principles (e.g., ICH Q8 and ICH Q9). | Opportunity to:\n• facilitate science based pharmaceutical quality assessment;\n• enable innovative approaches to process validation;\n• establish real-time release mechanisms.\n4. Demonstrate effective pharmaceutical quality system and product and process understanding, including the use of quality risk management principles (e.g., ICH Q8, ICH Q9 and ICH Q10). | Opportunity to:\n• increase use of risk based approaches for regulatory inspections;\n• facilitate science based pharmaceutical quality assessment;\n• optimise science and risk based post-approval change processes to maximise benefits from innovation and continual improvement;\n• enable innovative approaches to process validation;\n• establish real-time release mechanisms.",
    "notes": [],
-   "chars": 1411,
-   "sha": "c19b696657cdb567",
-   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+   "chars": 1413,
+   "sha": "ee7e6cb61efe6b14",
+   "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+   "tables": [
+    {
+     "at": 2,
+     "rows": [
+      [
+       {
+        "t": "Scenario"
+       },
+       {
+        "t": "Potential Opportunity"
+       }
+      ],
+      [
+       {
+        "t": "1. Comply with GMPs"
+       },
+       {
+        "t": "Compliance – status quo"
+       }
+      ],
+      [
+       {
+        "t": "2. Demonstrate effective pharmaceutical quality system, including effective use of quality risk management principles (e.g., ICH Q9 and ICH Q10)."
+       },
+       {
+        "t": "Opportunity to:\n• increase use of risk based approaches for regulatory inspections."
+       }
+      ],
+      [
+       {
+        "t": "3. Demonstrate product and process understanding, including effective use of quality risk management principles (e.g., ICH Q8 and ICH Q9)."
+       },
+       {
+        "t": "Opportunity to:\n• facilitate science based pharmaceutical quality assessment;\n• enable innovative approaches to process validation;\n• establish real-time release mechanisms."
+       }
+      ],
+      [
+       {
+        "t": "4. Demonstrate effective pharmaceutical quality system and product and process understanding, including the use of quality risk management principles (e.g., ICH Q8, ICH Q9 and ICH Q10)."
+       },
+       {
+        "t": "Opportunity to:\n• increase use of risk based approaches for regulatory inspections;\n• facilitate science based pharmaceutical quality assessment;\n• optimise science and risk based post-approval change processes to maximise benefits from innovation and continual improvement;\n• enable innovative approaches to process validation;\n• establish real-time release mechanisms."
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "ich/q10/annex-2",

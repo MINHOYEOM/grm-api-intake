@@ -4606,8 +4606,8 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
         trs, notes = list(t["rows"]), []
         while len(trs) > 1 and len(trs[-1]) == 1 and trs[-1][0].get("cs", 1) == sum(c.get("cs", 1) for c in trs[0]):
             notes[:0] = trs.pop()[0]["t"].split("\n")
-        head = int(trs[0][0].get("rs") or 1)
-        while head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
+        head = int(t.get("head", trs[0][0].get("rs") or 1))     # head 0 = 원본에 머리 행이 없는 표
+        while "head" not in t and head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
             head += 1
         foot = t.get("foot")
         drop.update(range(t["at"] + 1, t["at"] + t.get("n", 1)))
@@ -4625,10 +4625,24 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
                 if tail and body is not None and str(body).endswith(tail.group(1)):
                     out[t["at"] - 1] = {**out[t["at"] - 1],
                                         "body": Markup(str(body)[:-len(tail.group(1))] + tail.group(0))}
+        # 단위의 위첨자(본문의 '/m[3]' 표기)는 칸 안에서 m³ 로 보이게 한다. 글자 정본은 그대로다.
+        # 수집기와 같이 '/m' 뒤만 — 낱말 뒤의 '[3]' 은 각주 번호다.
+        trs = [[{**c, "t": Markup(re.sub(r"(/ ?m)\[3\]", r"\1<sup>3</sup>", str(_escape(c["t"]))))} if "m[3]" in c["t"] else c
+                for c in tr] for tr in trs]
+        # 빈칸으로 자릿수를 나눈 수('3 520 000')는 좁은 칸에서도 끊지 않는다 — 두 수로 읽힌다.
+        trs = [[{**c, "t": Markup('<span class="ct-nb">{}</span>').format(c["t"])}
+                if re.fullmatch(r"\d{1,3}(?: \d{3})+", c["t"]) else c for c in tr] for tr in trs]
         out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
                         "foot": paras[foot] if foot is not None else "", "blank": "색칠된 칸",
                         "caption": paras[t["at"] - 1] if t["at"] else ""}
     return [r for i, r in enumerate(out) if i not in drop]
+
+
+def clause_front_rows(doc: dict[str, Any]) -> dict[str, Any]:
+    """표지·목차 원문에 표가 있으면(EU GMP Annex 2 표 1) 문단 대신 표가 든 행으로 보여 준다."""
+    paras = doc["front_matter"]
+    return {**doc, "front_rows": clause_place_tables([{"body": p} for p in paras], paras, doc["front_tables"])} \
+        if doc.get("front_tables") else doc
 
 
 def clause_common_term_ids(pages_paras: "list[list[str]]", surfaces: "list[tuple[str, str]]",
@@ -11547,7 +11561,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         json_ld=_dp.breadcrumb_json_ld([
                             (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                             (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
-                        doc=_d, guideline_links=_gb_back[_lg][1].get(_d["path"]) or [],
+                        doc=clause_front_rows(_d),
+                        guideline_links=_gb_back[_lg][1].get(_d["path"]) or [],
                     )
             for _d, _c in clause_text_page.pages(_ctv):
                 _cp = _pg(_c["href"])

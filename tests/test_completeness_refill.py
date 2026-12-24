@@ -135,7 +135,9 @@ class PassTest(_Base):
         self.assertNotIn("--apply", world.runs[0])
         self.assertEqual(world.reconciles, [])
         self.assertEqual(self.states(payload, "wl"), [cr.PENDING])
-        self.assertEqual(payload["remaining"]["wl"], {"count": 1, "oldest": DAY})
+        left = payload["remaining"]["wl"]
+        self.assertEqual((left["count"], left["oldest"]), (1, DAY))
+        self.assertEqual(sum(r["count"] for r in left["by_reason"]), 1)
 
     def test_unfilled_doc_carries_to_next_hourly_pass(self):
         world = FakeWorld({"wl-1"}, reachable=True)
@@ -306,6 +308,24 @@ class RotationTest(_Base):
         self.assertEqual((line["reason"], line["count"]), (cr.NO_ROUTE_INSPECTORS, 2))
         self.assertEqual(payload["remaining"]["fda483"]["count"], 3)     # 결손 수에서 사라지지 않는다
         self.assertIn("요청 안 함(2) · 실사관 이름만 빔 — 이 경로로 못 채움", cr.render_markdown(payload))
+
+    def test_remaining_shows_the_whole_count_split_by_reason(self):
+        docs = {f"n{i:03d}": [INSP] for i in range(260)} | {f"b{i:03d}": [BODY] for i in range(230)} \
+            | {f"o{i:03d}": [OBS] for i in range(45)}
+        payload, _ = self.run_pass(FakeWorld(set()), reconcile_report=reconcile(src("fda483")), field_report=gaps(**docs))
+        left = payload["remaining"]["fda483"]
+        self.assertEqual(left["count"], 535)                             # 번호 표시 상한 200 에 묶이지 않는다
+        self.assertEqual(sum(r["count"] for r in left["by_reason"]), 535)
+        counts = {r["reason"]: r["count"] for r in left["by_reason"]}
+        self.assertEqual((counts[cr.NO_ROUTE_INSPECTORS], counts[cr.NO_ROUTE_BODY]), (260, 230))
+        row = next(l for l in cr.render_markdown(payload).splitlines() if l.startswith("| fda483 |"))
+        self.assertIn("| 535 |", row)
+        self.assertIn("260 · 요청 안 함 · " + cr.NO_ROUTE_INSPECTORS, row)
+
+    def test_overlapping_lines_are_counted_once(self):
+        lines = [cr.Line("x", cr.HUMAN, "되풀이", ["a", "b"]), cr.Line("x", cr.PENDING, "다음 회차", ["b", "c"])]
+        got = cr.count_by_reason(["a", "b", "c", "d"], lines)
+        self.assertEqual({r["reason"]: r["count"] for r in got}, {"다음 회차": 2, "되풀이": 1, "사유 줄 없음": 1})
 
     def test_body_gap_waits_for_the_switch_then_goes_to_the_body_workflow(self):
         report = gaps(a=[BODY, INSP], b=[BODY], c=[OBS, BODY])

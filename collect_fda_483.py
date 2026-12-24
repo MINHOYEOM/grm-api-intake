@@ -3142,8 +3142,9 @@ def _extract_483_observations_from_text(
     scoped = _scope_to_observation_list(body)
     primary = _observations_from_anchors(
         _cut_at_annotations(scoped),
-        lambda s: _with_gap_heading_anchors(s, _with_glyph_first_anchor(
+        lambda s: _with_missing_number_anchors(s, _with_gap_heading_anchors(s, _with_glyph_first_anchor(
             s, _select_observation_anchors(s, list(_OBS_RE.finditer(s))))),
+            hints, _is_publishable_deficiency, fragment_heads=True),
         hints,
         gate=_is_publishable_deficiency,
         fragment_heads=True,
@@ -3211,6 +3212,150 @@ def _with_gap_heading_anchors(body: str, anchors: list[re.Match[str]]) -> list[r
                 if want >= hi_n:
                     break
     return out
+
+
+# [2026-12-24 #2241] 빠진 번호 자리의 깨진 표제. 스캔 글자층은 표제 낱말을 `OBSERVATlON 4`·`OBSERV,\TIO~ 8`·
+# `OB·SERVATION 6` 으로, 번호 목록은 `54.There`·`23, The` 로 읽는다. 정상 앵커가 못 읽으면 그 관찰이 앞 관찰
+# 상세에 통째로 붙거나(중간·끝) 버려졌다(첫 앵커 앞).
+# 나누는 조건(전부): ① 이미 잡힌 앵커 사이·앞·뒤에서 **빠진 번호** ② 줄 머리의 표제 줄(문장 속 참조 아님)
+# ③ 나눴을 때 그 관찰이 읽히는 표제의 행으로 나오고 앞 관찰 행도 그대로 남는다
+# ④ 나눈 두 행의 글이 나누기 전보다 줄지 않는다(표제 줄·쪽 머리말 몫만 허용) — 하나라도 아니면 종전대로 둔다.
+# 2026-12-24 전문 2,015건 옛·새 비교: 사라진 행 0(표는 PR 본문).
+_HEADING_WORD = "OBSERVATION"
+_HEADING_WORD_MIN_RATIO = 0.72
+_HEADING_LINE_RE = re.compile(
+    r"(?m)^[ \t]*(?P<word>\S[^\n]{5,17}?)[ \t]*[#.:\-]{0,2}[ \t]*"
+    r"(?P<num>(?<![0-9A-Za-z|])[0-9Il|][ \t]?[0-9Il|]?|(?<=[Nn])\d{1,2})[ \t]*[.:]?[ \t]*$")
+_HEADING_DIGIT_FIX = str.maketrans({"0": "O", "5": "S", "8": "B", "1": "I", "$": "S"})
+_HEADING_TRAILING_JUMP_MAX = 3      # 마지막 앵커 뒤에서 건너뛰어도 되는 번호 폭
+# 번호 목록(③)에서 마침표 뒤 공백이 없거나 마침표가 쉼표로 읽힌 항목 — 줄 머리에서만.
+_NUMBERED_GAP_RE = re.compile(r"(?m)^[ \t]*(?P<num>\d{1,2})(?:\.(?=[A-Z][A-Za-z ])|,[ \t]+(?=[A-Z][A-Za-z ]))")
+
+
+# 끼운 관찰의 표제가 읽히는가 — 멀쩡한 낱말의 비율. 실측 새 행은 0.43 이하(양식 머리말·판독 불능 3건)와
+# 0.62 이상으로 갈린다(기존 행 11,158개 중 0.6 미만 13개).
+_FILLED_TITLE_MIN_CLEAN = 0.6
+_CLEAN_WORD_RE = re.compile(r"[\"'(\[“‘]*[A-Za-z][A-Za-z/'’\-]*[\"')\].,;:”’]*")
+# FDA 가 스스로 물린 관찰(실측 128709 관찰 5 "…observation was entered in error") — 지적으로 세우지 않는다.
+_WITHDRAWN_OBS_RE = re.compile(r"\bentered\s+in\s+error\b", re.I)
+# 시정 약속 주석 `Obsenration 2: Promised to correct.` 의 본문 — 관찰 표제가 아니다(실측 77380).
+_ANNOTATION_TITLE_RE = re.compile(
+    r"\s*(?:Promised\s+to\s+correct|(?:Reported\s+)?Corrected\b.{0,20}\bverified|Under\s+consideration)\b", re.I)
+
+
+def _filled_title_ok(title: str) -> bool:
+    if _WITHDRAWN_OBS_RE.search(title) or _ANNOTATION_TITLE_RE.match(title):
+        return False
+    words = _strip_redaction_markers(title).split()
+    clean = sum(1 for w in words if _CLEAN_WORD_RE.fullmatch(w))
+    return bool(words) and clean / len(words) >= _FILLED_TITLE_MIN_CLEAN
+
+
+# 나누면서 없어져도 되는 글자 수(영숫자). 실측 표제 줄·쪽 머리말은 110자 이하, 본문이 끊긴 76169 는 959자.
+_FILLED_TEXT_LOSS_MAX = 200
+
+
+def _row_chars(row: dict[str, str] | None) -> int:
+    return len(_NON_WORD_RE.sub("", f"{row['deficiency']}{row['detail']}")) if row else 0
+
+
+class _FilledAnchor:
+    """re.Match 대신 끼우는 앵커 — 번호를 고쳐 읽은 값으로 돌려준다(`l2` → 12)."""
+
+    def __init__(self, number: int, start: int, end: int) -> None:
+        self._number, self._start, self._end = str(number), start, end
+
+    def group(self, _index: int = 0) -> str:
+        return self._number
+
+    def start(self) -> int:
+        return self._start
+
+    def end(self) -> int:
+        return self._end
+
+
+def _heading_line_number(m: re.Match[str]) -> int | None:
+    """표제 줄 후보의 낱말이 `OBSERVATION` 의 깨진 꼴이면 번호, 아니면 None."""
+    if _OBS_RE.search(m.group(0)):
+        return None                              # 멀쩡한 표제 — 정상 앵커가 이미 판정했다
+    word = re.sub(r"[^A-Z]", "", m.group("word").translate(_HEADING_DIGIT_FIX).upper())
+    if not 7 <= len(word) <= 13 or sum(ch in word for ch in "BSV") < 2:
+        return None                              # `Operational 4` 같은 산문 낱말
+    if SequenceMatcher(None, word, _HEADING_WORD).ratio() < _HEADING_WORD_MIN_RATIO:
+        return None
+    return int(re.sub(r"\s", "", re.sub(r"[Il|]", "1", m.group("num"))))
+
+
+def _missing_number_anchors(
+    body: str, anchors: list[Any], pattern: re.Pattern[str],
+    number_of: Callable[[re.Match[str]], int | None], *, interior_only: bool,
+) -> list[_FilledAnchor]:
+    """앵커 번호가 빈 구간에서 빠진 번호의 표제 줄을 찾는다(순수 함수). 번호는 구간 안에서 커지기만 한다."""
+    try:
+        numbers = [int(a.group(1)) for a in anchors]
+    except (TypeError, ValueError):
+        return []                                # 글리프 1번 등 — 번호를 못 견주면 끼우지 않는다
+    if not numbers:
+        return []
+    used = set(numbers)
+    # 뒤쪽에 번호가 다시 열거되는 구간(시정 약속 주석 `Observation 7: Promised to correct.`, 실측 77380)은
+    # 관찰 목록이 아니다 — 지금까지의 최대 번호보다 큰 번호로 이어지는 구간만 본다. 앞뒤 사이에서 혼자 튀는
+    # 번호(20·91·22 — 21 의 오독, 실측 70798)는 최대 번호로 치지 않는다.
+    steady = [n if not (0 < i < len(numbers) - 1 and numbers[i - 1] < numbers[i + 1] < n) else 0
+              for i, n in enumerate(numbers)]
+    spans = [(max(steady[:i + 1]), numbers[i + 1], anchors[i].end(), anchors[i + 1].start(), 99)
+             for i in range(len(anchors) - 1)]
+    if not interior_only:
+        spans.insert(0, (0, numbers[0], 0, anchors[0].start(), 99))
+        spans.append((max(steady), 100, anchors[-1].end(), len(body), _HEADING_TRAILING_JUMP_MAX))
+    found: list[_FilledAnchor] = []
+    for low, high, start, end, jump in spans:
+        if high - low < 2:
+            continue
+        current = low
+        for m in pattern.finditer(body, start, end):
+            number = number_of(m)
+            if number is None or not current < number < high or number in used:
+                continue
+            if interior_only and number != current + 1:
+                continue
+            if number - current > jump or _GAP_XREF_BEFORE_RE.search(body, max(start, m.start() - 40), m.start()):
+                continue
+            found.append(_FilledAnchor(number, m.start(), m.end()))
+            used.add(number)
+            current = number
+    return found
+
+
+def _with_missing_number_anchors(
+    body: str, anchors: list[Any], hints: dict[str, str], gate: Callable[[str], bool], *,
+    fragment_heads: bool = False, numbered: bool = False,
+) -> list[Any]:
+    """빠진 번호의 깨진 표제를 끼우되, 새 행이 안 나오거나 앞 관찰 행이 사라질 앵커는 버린다."""
+    extra = _missing_number_anchors(
+        body, anchors, _NUMBERED_GAP_RE if numbered else _HEADING_LINE_RE,
+        (lambda m: int(m.group("num"))) if numbered else _heading_line_number, interior_only=numbered)
+    if not extra:
+        return anchors
+
+    def _row(anchor: Any, end: int) -> dict[str, str] | None:
+        rows = _observations_from_anchors(body[:end], lambda s: [anchor], hints, gate=gate,
+                                          fragment_heads=fragment_heads)
+        return rows[0] if rows else None
+
+    merged = sorted([*anchors, *extra], key=lambda a: a.start())
+    for item in reversed(extra):                 # 뒤에서부터 — 버리면 그 구간은 앞 관찰로 돌아간다
+        at = merged.index(item)
+        end = merged[at + 1].start() if at + 1 < len(merged) else len(body)
+        host = merged[at - 1] if at else None
+        row = _row(item, end)
+        whole = _row(host, end) if host is not None else None      # 나누기 전 앞 관찰
+        kept = _row(host, item.start()) if whole else None
+        if (row is None or not _filled_title_ok(row["deficiency"]) or (whole and not kept)
+                or _row_chars(whole) - _row_chars(kept) - _row_chars(row) > _FILLED_TEXT_LOSS_MAX):
+            merged.pop(at)
+    return merged
 
 
 def _scope_to_observation_list(body: str) -> str:
@@ -3418,7 +3563,8 @@ def _run_recovery_ladder(
 
     # ② 느슨한 앵커(OCR 공백·`OBSERVATION #1`). 정상 앵커가 0건인 문서에서만 여기 온다.
     found = _observations_from_anchors(
-        scoped, lambda s: list(_OBS_LOOSE_RE.finditer(s)), hints, gate=gate, seen=seen)
+        scoped, lambda s: _with_missing_number_anchors(s, list(_OBS_LOOSE_RE.finditer(s)), hints, gate),
+        hints, gate=gate, seen=seen)
     if found:
         return found
 
@@ -3446,7 +3592,8 @@ def _run_recovery_ladder(
         return found
 
     found = _observations_from_anchors(
-        scoped, lambda s: _with_missing_first_item(s, list(_NUMBERED_OBS_RE.finditer(s))),
+        scoped, lambda s: _with_missing_number_anchors(
+            s, _with_missing_first_item(s, list(_NUMBERED_OBS_RE.finditer(s))), hints, gate, numbered=True),
         hints, gate=gate, seen=seen)
     if found:
         found = _repair_ocr_leading_digit(found)

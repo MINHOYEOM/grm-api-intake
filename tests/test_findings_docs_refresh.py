@@ -661,6 +661,32 @@ class SnapshotDriftTest(unittest.TestCase):
         self.assertEqual(len(snap["raw"]["x"]["findings"]), 4)
         self.assertEqual(snap["dup"], {"n": 1, "differ": 1, "ids": ["x"]})
 
+    def test_moved_list_is_caught_without_firm_records_too(self):
+        """(해밀턴 4cba39ec 시험 이식) 업체 기록을 넘기지 않아도 밀림을 잡는다 — 판정이 업체 기록 대조에 기대지 않는다."""
+        base = self._docs(9)
+        self._db(base, 3, mutate_after=1,
+                 mutate=lambda cur: cur.insert(0, _doc("new", n=3, published_date="2026-02-01")))
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=3, log=lambda m: None)
+        self.assertEqual(len(docs), 10)
+        self.assertEqual(len({d["document_id"] for d in docs}), 10)
+
+    def test_retained_is_not_counted_twice_after_a_second_read(self):
+        """(해밀턴 4cba39ec 시험 이식) 버린 첫 읽기의 '이미 실린 문서 유지' 명단이 결과에 섞이지 않는다."""
+        state = {"starts": 0}
+        big = [_doc(f"big{i}", n=3) for i in range(30)]
+        thin = _doc("thin", n=1)
+        def fake(base_url, anon_key, payload, timeout=120):
+            state["starts"] += 1
+            # 첫 읽기(첫 장 + 끝 확인)는 총계가 어긋난다 → 버려지고 다시 읽는다.
+            total = 32 if state["starts"] <= 2 else 31
+            return {"pages": 1, "totals": {"documents": total}, "documents": big + [thin]}
+        fdr.post_search = fake
+        held: list = []
+        fdr.collect_documents("u", "k", min_findings=3, page_size=100, log=lambda m: None,
+                              firm_records={}, previously_paged={"thin"}, retained=held)
+        self.assertGreater(state["starts"], 2, "다시 읽지 않았다")
+        self.assertEqual(held, ["thin"])
+
     def test_stable_read_is_read_once(self):
         """바뀌지 않으면 다시 읽지 않는다 — 끝에 총계 확인용 첫 장 한 번만 더 친다."""
         self._db(self._docs(9), 3)

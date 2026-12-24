@@ -12099,6 +12099,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 사본(runner.temp)으로 렌더해 옆에 파일이 없었다 — 라이브에서 줄이 통째로 빠졌다(11-12).
     # 테스트·픽스처 빌드는 넘기지 않아(None) 골든이 매일 갱신되는 정본에 흔들리지 않는다.
     glance_db = load_brief_glance(glance_file) if glance_file else {}
+    # [12-25 검색 위생] "{Y}년 {M}월 {N}주차" 는 (일-1)//7+1 이라 같은 달 같은 주에 호가 둘이면
+    # <title> 이 똑같아진다(라이브: 2026-06-22·06-26 두 쪽). 겹치는 호에만 발행 월/일을 덧붙인다.
+    # 새 문구를 짓지 않고 {date} 자리 값만 바꾼다(번역 키 그대로). 겹치지 않는 호는 종전과 같다.
+    _ko_week_labels: dict[str, int] = {}
+    for _x in briefs:
+        _lbl = title_dateform(_x["brief"].get("publish_date", ""))
+        _ko_week_labels[_lbl] = _ko_week_labels.get(_lbl, 0) + 1
     for b in briefs:
         pub = b["brief"].get("publish_date", "")
         issue_no = issue_no_by_date[pub]
@@ -12130,7 +12137,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _link_card_view_terms(cv, _sel, brief_page.rel_root, _used, lang)
         # [S-05 2026-09-23] headline 은 <title>/og:title 과 **같은 문자열**을 재사용한다
         # (새 문구를 짓지 않는다 — 변수 하나에 담아 page_title 과 json_ld 양쪽에 넣는다).
-        _brief_page_title = tr("{date} 규제뉴스 · GRM", date=ctx["title_dateform"])
+        _title_date = ctx["title_dateform"]
+        if _ko_week_labels.get(title_dateform(pub), 0) > 1:
+            _y, _m, _d = _date_parts(pub)
+            _title_date = f"{_title_date} ({_m}/{_d})"
+        _brief_page_title = tr("{date} 규제뉴스 · GRM", date=_title_date)
         emit("brief.html", brief_page,
             page_title=_brief_page_title,
             nav_active="board",   # [11-15 점검] 호별 화면에서도 헤더 '주간 브리프'가 켜진다(현재 위치)

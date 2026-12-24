@@ -152,6 +152,11 @@ def body_changed(source: str, old_raw: dict[str, Any], new_raw: dict[str, Any]) 
 # 지적사항 — 같은 추출기, 기존 행은 쓰지 않는다
 # ---------------------------------------------------------------------------
 
+def _same_key(text: str) -> str:
+    """따옴표 모양(' ↔ ’, " ↔ “”)만 다른 글을 같은 글로 보는 열쇠. 저장 글은 바꾸지 않는다."""
+    return str(text or "").translate(_QUOTE_FOLD)
+
+
 def _md5(text: str) -> str:
     return hashlib.md5(str(text or "").encode("utf-8")).hexdigest()
 
@@ -183,16 +188,25 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
     restore_src = {it["finding_id"] for it in restore}
     restore_dst = {_md5(it["finding_text"]) for it in restore}
     live_md5 = {_md5(str(r.get("finding_text") or "")) for r in live_rows}
+    # [2026-12-24] 따옴표 모양만 다른 글은 이미 있는 지적이다 — 다시 넣으면 같은 지적이 두 건이 된다.
+    live_keys = {_same_key(r.get("finding_text")) for r in live_rows}
     insert, seen = [], set()
     for f in new_ex:
         digest = _md5(str(f.get("finding_text") or ""))
-        if digest in live_md5 or digest in restore_dst or digest in seen:
+        if (digest in live_md5 or digest in restore_dst or digest in seen
+                or _same_key(f.get("finding_text")) in live_keys):
             continue
         seen.add(digest)
         insert.append(f)
     new_md5 = {_md5(str(f.get("finding_text") or "")) for f in new_ex}
+    new_keys = {_same_key(f.get("finding_text")) for f in new_ex}
+    # 새 글과 글자까지 같은 행이 따로 있으면 따옴표만 다른 옛 행은 겹친 것이므로 그대로 stale 이다.
+    exact_keys = {_same_key(r.get("finding_text")) for r in live_rows
+                  if _md5(str(r.get("finding_text") or "")) in new_md5}
     stale = sorted(str(r.get("finding_id") or "") for r in live_rows
                    if _md5(str(r.get("finding_text") or "")) not in new_md5
+                   and (_same_key(r.get("finding_text")) not in new_keys
+                        or _same_key(r.get("finding_text")) in exact_keys)
                    and str(r.get("finding_id") or "") not in restore_src)
     return {"restore": restore, "insert": insert, "stale": stale, "new_extracted": new_ex,
             "counts": {"live": len(live_rows), "extracted_new": len(new_ex),
@@ -302,7 +316,9 @@ def plan_supersede(raw_signal_id: str, plan: dict[str, Any], live_rows: list[dic
     if plan["restore"]:
         return [], "restore_pending"
     live_by_md5 = {_md5(str(r.get("finding_text") or "")): r for r in live_rows}
-    new_rows = [live_by_md5.get(_md5(str(f.get("finding_text") or ""))) for f in plan["new_extracted"]]
+    live_by_key = {_same_key(r.get("finding_text")): r for r in live_rows}
+    new_rows = [live_by_md5.get(_md5(str(f.get("finding_text") or "")))
+                or live_by_key.get(_same_key(f.get("finding_text"))) for f in plan["new_extracted"]]
     if not new_rows or any(r is None for r in new_rows):
         return [], "new_not_inserted"
     if not all(_settled(r) for r in new_rows):

@@ -114,6 +114,22 @@ class PlanFindingsTest(unittest.TestCase):
         self.assertEqual(p["stale"], ["old"])
         self.assertEqual(p["restore"], [])
 
+    def test_quote_shape_alone_is_the_same_finding(self):
+        """옛 글 FDA's 와 새 글 FDA’s 는 같은 지적 — 다시 넣지도, 옛 것으로 치지도 않는다."""
+        old, new = self._sig("blob"), self._sig("Lead “A” | Under FDA’s regulations")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": 'Lead "A"'},
+                {"finding_id": "b", "raw_signal_id": "r1", "finding_text": "Under FDA's regulations"}]
+        p = rbf.plan_findings(old, new, live, extract=self._extract)
+        self.assertEqual((p["insert"], p["stale"]), ([], []))
+        # 이미 두 건이 된 문서에서는 따옴표만 다른 옛 행이 전처럼 숨김 후보다.
+        dup = live + [{"finding_id": "c", "raw_signal_id": "r1", "finding_text": "Under FDA’s regulations"}]
+        p = rbf.plan_findings(old, new, dup, extract=self._extract)
+        self.assertEqual((p["insert"], p["stale"]), ([], ["b"]))
+        # 글자가 하나라도 다르면 다른 지적이다.
+        p = rbf.plan_findings(old, self._sig("Under FDA’s regulation"), live, extract=self._extract)
+        self.assertEqual(len(p["insert"]), 1)
+        self.assertEqual(p["stale"], ["a", "b"])
+
     def test_restore_target_is_not_inserted_twice(self):
         old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
         live = [{"finding_id": "f-0-x", "raw_signal_id": "r1", "finding_text": "Your firm failed",

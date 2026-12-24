@@ -1,7 +1,9 @@
 """경고서한 판정 구간이 첫 위반 항목 앞에서 시작한다 — 시험 문장의 업체·사람은 지어낸 것이다."""
 import json
 import unittest
+from unittest import mock
 
+import backfill_wl_body_recovery as rec
 import collect_intake as ci
 import findings_extractors as fe
 import findings_store
@@ -101,6 +103,33 @@ class ComparisonTest(unittest.TestCase):
 
     def test_a_single_item_letter_is_attributed(self):
         self.assertEqual(wr.diff_causes(signal(body(INTRO + ITEM1 + "During the inspection, torn records were found. ")))[2], ["single_item"])
+
+
+class StoredStartRefreshTest(unittest.TestCase):
+    """저장된 서한을 다시 받는다 — 글은 같고 시작 위치만 옛 값인 행."""
+
+    def _refresh(self, row, full):
+        upsert = mock.MagicMock(return_value=(201, [], ""))
+        report, _code = rec.run(base_url="https://x.supabase.co", service_key="k", dry_run=False, delay_seconds=0,
+                                fetch_raw_signals=lambda *a, **k: [row], upsert_raw_signal=upsert, sleeper=lambda _s: None,
+                                fetch_letter=lambda url: (full.main[:1500], full, "ok"),
+                                rebuild_body_start=True, doc_ids=[row["document_id"]])
+        return report, upsert
+
+    def test_old_start_is_replaced_once_and_the_lead_stays_out_of_the_findings(self):
+        full = body(INTRO + ITEM1 + ITEM2 + ITEM3)
+        row = signal(full)
+        raw = json.loads(row["raw_json"])
+        raw[MAIN_START_KEY] = full.index("During the inspection")
+        _report, upsert = self._refresh(dict(row, raw_json=json.dumps(raw)), full)
+        written = upsert.call_args.args[2]
+        self.assertEqual(json.loads(written["raw_json"])[MAIN_START_KEY], full.main_start)
+        got = [f["finding_text"] for f in fe.findings_from_raw_signal(written)]
+        self.assertEqual([t[:40] for t in got], [i[3:43] for i in (ITEM1, ITEM2, ITEM3)])
+        self.assertFalse(any("warning letter" in t or "Dear" in t for t in got), got)
+        report, upsert = self._refresh(dict(row, raw_json=written["raw_json"]), full)   # 고친 뒤 다시 돌리면 쓰지 않는다
+        upsert.assert_not_called()
+        self.assertEqual(report.body_start_unchanged, 1)
 
 
 class PrefixTest(unittest.TestCase):

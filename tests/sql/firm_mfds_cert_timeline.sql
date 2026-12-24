@@ -1,9 +1,12 @@
 \set ON_ERROR_STOP on
 -- 별도 빈 테스트 DB에서만 실행한다. 205(업체 화면 적합판정)를 142·143·144·204 위에 실제로 얹어 본다. 값은 모두 지어낸 것이다.
 -- 확인: 이름 OR 업체 키 잇기 · 옛 표기(superseded_by) 빼기 · 최신 완전 스냅샷 + 95% 안전판 · 같은 줄 하나로 · 사업자번호 미반환 · 되돌리기.
-create role anon;
-create role authenticated;
-create role service_role bypassrls;
+-- 역할은 클러스터 전체라 같은 작업의 앞 단계가 이미 만들었을 수 있다.
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
+end $$;
 create table public.findings (
   finding_id bigserial, raw_signal_id text, document_id text, document_type text, source text,
   firm_name text, firm_key text, published_date text, inspection_date text,

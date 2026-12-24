@@ -136,7 +136,7 @@ def human_locked(row: dict[str, Any]) -> bool:
     raw = _loads(row.get("raw_json"))
     check = raw.get("fda483_inspectors_check")
     return (raw.get("fda483_inspectors_status") == "absent-in-source"
-            or (isinstance(check, dict) and check.get("method") == "human-pdf-image"))
+            or (isinstance(check, dict) and check.get("method") in ("human-pdf-image", "ocr-signature-crosscheck")))
 
 
 def is_target(row: dict[str, Any]) -> bool:

@@ -1,6 +1,6 @@
--- 204 되돌리기 (운영 적용 뒤 문제가 생겼을 때만, 적용 담당이 실행한다)
+-- 205 되돌리기 (운영 적용 뒤 문제가 생겼을 때만, 적용 담당이 실행한다)
 --
--- 204 는 firm_mfds_timeline(text) 의 certs 조건 한 곳만 넓혔다. 되돌리기는 적용 직전 운영 본문
+-- 205 는 firm_mfds_timeline(text) 의 certs 조건 한 곳만 넓혔다. 되돌리기는 적용 직전 운영 본문
 -- (2026-12-24 prosrc 그대로 — 203 적용분, 본문 안 주석 없음)으로 다시 덮는다. 권한은 create or replace 가 그대로 둔다.
 -- 이 폴더(web/migrations/rollback/)는 번호 마이그레이션 glob(web/migrations/*.sql) 밖이다.
 

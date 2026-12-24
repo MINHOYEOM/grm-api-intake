@@ -1,6 +1,6 @@
--- 205 되돌리기 (운영 적용 뒤 문제가 생겼을 때만, 적용 담당이 실행한다)
+-- 206 되돌리기 (운영 적용 뒤 문제가 생겼을 때만, 적용 담당이 실행한다)
 --
--- 205 는 업체 건수 함수 넷(findings_firm_profile · findings_firm_counts · findings_firm_search · findings_firm_stats)의
+-- 206 은 업체 건수 함수 넷(findings_firm_profile · findings_firm_counts · findings_firm_search · findings_firm_stats)의
 -- 본문만 바꿨다(반환 shape·권한·시그니처 그대로). 되돌리기는 적용 직전 운영 정의(2026-12-24 pg_get_functiondef
 -- 그대로, 줄바꿈만 LF)로 넷 모두 다시 덮는다.
 -- 이 폴더(web/migrations/rollback/)는 번호 마이그레이션 glob(web/migrations/*.sql) 밖이다.

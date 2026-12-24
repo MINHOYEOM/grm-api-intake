@@ -1,4 +1,4 @@
--- 204 업체 화면 국내 기록(firm_mfds_timeline) — 적합판정을 업체 키로도 잇고, 최신 수집에서 본 것만·같은 줄은 하나로 (2026-12-24 · 초안)
+-- 205 업체 화면 국내 기록(firm_mfds_timeline) — 적합판정을 업체 키로도 잇고, 최신 수집에서 본 것만·같은 줄은 하나로 (2026-12-24)
 --
 -- 문제 셋(203 의 certs):
 --   ① 적합판정을 "그 업체 공개 식약처 문서의 업체명"(names)으로만 이었다 → 공개 식약처 문서가 없는 업체는 그 업체 키로
@@ -7,6 +7,7 @@
 --      (12-24 기준 듀켐바이오·씨엠지제약은 옛 기한 줄과 새 기한 줄이 함께, 한국유니온제약은 옛 이름 줄).
 --   ③ 화면에 나가는 칸이 글자까지 같은 행이 여러 줄로 보인다(이름만 바뀐 행, 원천 중복).
 -- 고침(certs 한 곳 + 반환 키 하나 추가):
+--   ⓪ 옛 표기 행(204 의 superseded_by 가 채워진 행)은 뺀다. 204 가 먼저 적용돼 있어야 한다.
 --   ① 이름 일치 OR c.firm_key = any(grm_firm_group_keys(키)).
 --   ② 가장 최근의 완전한 스냅샷(mfds_gmp_cert_snapshot.complete) 날 이후에 본 행(last_seen_on >= 그날)만.
 --      ★안전판: 그 스냅샷의 total_count 대비 '그날 이후 본 행 수'가 95% 이상일 때만 거름을 켠다. 기록이 없거나,
@@ -17,12 +18,11 @@
 --      사업자번호는 함수 안에서만 쓰고 돌려주지 않는다.
 --   반환: certs[] 에 'firm_name'(대표 행의 원천 업체명) 키만 더한다. 나머지 키·정렬·events·시그니처·security definer·
 --   search_path·권한 그대로. 화면은 업체 이름과 정규화해 다를 때만 '현재 이름'을 적는다(firm.js).
--- 순서: 수집 수리(기존 행 last_seen_on 갱신) → 다시 받기 → 화면 수리 → 204 → 205.
+-- 순서: 빈 프로필 화면(#2537) → 204(적합판정 잇기 칸 superseded_by) → 205 → 206 → 적합판정 다시 받기.
 --   수집 수리 전에 적용해도 ②는 아무 행도 빼지 않는다(완전한 스냅샷 11-11, 모든 행 last_seen_on >= 11-11).
 -- 성능(2026-12-24 운영, 같은 식을 읽기로): 문서가 가장 많은 (주)현진제약 certs 단계 29.8ms(203 은 28.1ms).
 --   그룹 키는 materialized 로 한 번만 계산한다(인라인되면 행마다 불려 56.8ms).
--- 시작점: 운영 현재 본문(2026-12-24 prosrc). 되돌리기: rollback/204_firm_mfds_cert_by_firm_key_down.sql.
--- 적용은 대표 승인 뒤. 번호는 올릴 때 main 최신 다음으로 다시 맞춘다.
+-- 시작점: 운영 현재 본문(2026-12-24 prosrc). 되돌리기: rollback/205_firm_mfds_cert_by_firm_key_down.sql.
 
 begin;
 
@@ -89,6 +89,7 @@ as $$
            coalesce(nullif(btrim(c.bizrno), ''), 'n:' || public.grm_firm_event_key(c.firm_name)) as ident
       from public.mfds_gmp_cert c, gkeys, fresh
      where c.valid_until >= current_date
+       and c.superseded_by is null
        and (public.grm_firm_event_key(c.firm_name) in (select ek from names)
             or c.firm_key = any(gkeys.g))
        and (not fresh.ok or c.last_seen_on >= fresh.d)

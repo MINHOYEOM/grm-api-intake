@@ -1,4 +1,4 @@
-"""204 firm_mfds_timeline — 적합판정(certs): 업체 키로도 잇기 · 최신 완전 스냅샷에서 본 것만 · 같은 줄은 하나로 · firm_name.
+"""205 firm_mfds_timeline — 적합판정(certs): 업체 키로도 잇기 · 최신 완전 스냅샷에서 본 것만 · 같은 줄은 하나로 · firm_name.
 
 정적 계약(운영 적용 전 초안). 바뀌는 곳은 certs 묶음과 반환 객체의 'firm_name' 한 줄뿐이고, 그 앞(k·docs·ev·names)과
 events 는 되돌리기(= 적용 직전 운영 본문)와 글자까지 같다. 거름 논리(안전판 포함)는 같은 식을 VALUES 표본에 돌려
@@ -12,8 +12,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UP = ROOT / "web" / "migrations" / "204_firm_mfds_cert_by_firm_key.sql"
-DOWN = ROOT / "web" / "migrations" / "rollback" / "204_firm_mfds_cert_by_firm_key_down.sql"
+UP = ROOT / "web" / "migrations" / "205_firm_mfds_cert_by_firm_key.sql"
+DOWN = ROOT / "web" / "migrations" / "rollback" / "205_firm_mfds_cert_by_firm_key_down.sql"
 
 OLD_CERTS = """  certs as (
     select c.valid_until, c.product_kind, c.dosage_group, c.factory_addr
@@ -33,7 +33,7 @@ def _certs_block(fn: str) -> str:
     return fn[fn.index("  snap as ("):fn.index("  select jsonb_build_object(")]
 
 
-class FirmMfdsCertByKey204Test(unittest.TestCase):
+class FirmMfdsCertByKey205Test(unittest.TestCase):
     def setUp(self):
         self.up = _fn(UP.read_text(encoding="utf-8"))
         self.down = _fn(DOWN.read_text(encoding="utf-8"))
@@ -51,6 +51,8 @@ class FirmMfdsCertByKey204Test(unittest.TestCase):
         self.assertIn("public.grm_firm_event_key(c.firm_name) in (select ek from names)\n"
                       "            or c.firm_key = any(gkeys.g))", b)
         self.assertIn("c.valid_until >= current_date", b)
+        # 옛 표기 행(204 superseded_by)은 빼고, 대표 행 고르기 전에 뺀다.
+        self.assertIn("     where c.valid_until >= current_date\n       and c.superseded_by is null\n", b)
 
     def test_latest_complete_snapshot_with_safety_valve(self):
         b = _certs_block(self.up)
@@ -91,6 +93,15 @@ class FirmMfdsCertByKey204Test(unittest.TestCase):
             self.assertIn(s, self.up)
         sql = UP.read_text(encoding="utf-8").lower()
         self.assertIsNone(re.search(r"(^|\n)\s*(revoke|grant)\s", sql))
+
+    def test_isolated_sql_check_runs_in_ci(self):
+        wf = (ROOT / ".github" / "workflows" / "grm-raw-signal-versions-check.yml").read_text(encoding="utf-8")
+        self.assertIn("-f tests/sql/firm_mfds_cert_timeline.sql", wf)
+        self.assertIn("'web/migrations/*firm_mfds_cert*'", wf)
+        sql = (ROOT / "tests" / "sql" / "firm_mfds_cert_timeline.sql").read_text(encoding="utf-8")
+        for f in ("204_mfds_gmp_cert_lineage.sql", "205_firm_mfds_cert_by_firm_key.sql",
+                  "rollback/205_firm_mfds_cert_by_firm_key_down.sql"):
+            self.assertIn(f, sql)
 
     def test_rollback_one_transaction(self):
         down = DOWN.read_text(encoding="utf-8")

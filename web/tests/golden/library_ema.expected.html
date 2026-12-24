@@ -458,6 +458,14 @@ a.lib-item-a:hover .lib-item-ext{opacity:1}
 /* 검색칸이 들어간 1001~1100px 은 브랜드 부제가 세 줄로 접혔다(실측 높이 58px) — 그 구간도 부제를 감춘다. */
 .nav-in > .brand{flex:none}
 @media(max-width:1100px){ .brand-full{display:none} }
+/* 영문 라벨(Subscribe·Sign in)은 국문보다 길어 375px 에서 로그인이 두 줄로 꺾이고 메뉴 버튼이 여백을 넘었다. */
+@media(max-width:400px){
+  html[lang="en"] .nav-in{gap:4px}
+  html[lang="en"] .nav-in .grm-hsub{padding:0 9px}
+  html[lang="en"] .nav-in .grm-auth .grm-acct-login{white-space:nowrap}
+}
+@media(max-width:374px){ .nav-in{gap:4px;padding-left:14px;padding-right:14px} }
+@media(max-width:340px){ .nav-in .grm-hsub{display:none} }  /* 국문도 320px 에서 33px 넘쳤다 */
 @media(min-width:901px) and (max-width:1000px){
   .brand-full{display:none}
   .nav nav{gap:2px}
@@ -476,6 +484,11 @@ a.lib-item-a:hover .lib-item-ext{opacity:1}
 main:not(#_){padding-bottom:0;margin-bottom:72px}
 main:not(#_) > .wrap:last-child{padding-bottom:0}
 @media(max-width:640px){ main:not(#_){margin-bottom:56px} }
+/* 휴대폰: 공용 .wrap{padding:0 22px} 이 .page-head 의 위아래 여백까지 0 으로 덮는다 — 되살린다(:where = 페이지별 규칙이 이긴다). */
+@media(max-width:640px){
+  .wrap.page-head{padding-bottom:10px}
+  :where(main) > .wrap.page-head:where(:first-child){padding-top:24px}
+}
 /* 주간 브리프 본문: 마지막 칸이 .wrap.layout 뒤의 목차 단추라 :last-child 가 안 걸린다 — 직접 걷는다. */
 main:not(#_) > .wrap.layout{padding-bottom:0}
 /* [고지 정리 2026-11-15] AI 고지 한 줄 띠 — 구독 띠와 푸터 사이 작은 글자 한 줄. */
@@ -511,6 +524,7 @@ const _nt=document.getElementById('navToggle'),_nm=document.getElementById('navm
 if(_nt&&_nm){
   _nt.addEventListener('click',()=>{const o=!_nm.classList.contains('open');_nm.classList.toggle('open',o);_nt.setAttribute('aria-expanded',o?'true':'false');});
   _nm.addEventListener('click',e=>{if(e.target.closest('a')){_nm.classList.remove('open');_nt.setAttribute('aria-expanded','false');}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&_nm.classList.contains('open')){_nm.classList.remove('open');_nt.setAttribute('aria-expanded','false');_nt.focus();}});
 }
 // [언어 전환 2026-09-06] 보고 있던 **검색어·업체 키·앵커를 그대로 들고** 건너간다.
 // 종전에는 링크가 `../en/findings/index.html` 로 고정돼 있어, 업체 프로파일에서 언어를

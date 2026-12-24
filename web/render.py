@@ -2290,8 +2290,34 @@ def load_briefs(data_dir: Path) -> list[dict[str, Any]]:
     """data_dir 의 *.json 을 로드. 파일명 정렬로 결정론적 순회."""
     briefs = []
     for fp in sorted(data_dir.glob("*.json")):
-        briefs.append(json.loads(fp.read_text(encoding="utf-8")))
+        briefs.append(_unescape_brief_names(json.loads(fp.read_text(encoding="utf-8"))))
     return briefs
+
+
+_HTML_ENTITY_RE = re.compile(r"&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z]+);")
+
+
+def _unescape_entities(text: str) -> str:
+    """세미콜론까지 갖춘 HTML 엔티티만 글자로 되돌린다(`&section=` 같은 링크 조각은 그대로)."""
+    return _HTML_ENTITY_RE.sub(lambda m: _html.unescape(m.group(0)), text).replace("\xa0", " ")
+
+
+def _unescape_brief_names(brief: dict[str, Any]) -> dict[str, Any]:
+    """발행본에 글자로 남은 HTML 엔티티(`&amp;`·`&#039;`)를 카드 제목·사실값·원제에서 되돌린다.
+
+    템플릿이 다시 이스케이프해 업체명이 "Dreyer&#039;s" 로 보였다. 본문·링크·식별자는 그대로 둔다."""
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k in ("headline_target", "original_title", "value") and isinstance(v, str):
+                    node[k] = _unescape_entities(v)
+                else:
+                    walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(brief)
+    return brief
 
 
 # ── [자료실] 카탈로그 registry — 카탈로그 1개 추가 = 데이터 파일 1개 + 아래 항목 1개 ──
@@ -7202,6 +7228,10 @@ def load_findings_docs(path: Path = FINDINGS_DOCS_FILE) -> "dict[str, Any] | Non
     got = obj.get("schema_version")
     if got != "grm-findings-docs/v1":
         raise SystemExit(f"findings_docs 스키마 불일치: {got!r} (기대: grm-findings-docs/v1)")
+    # DB 업체명에 엔티티가 글자로 남은 행이 있다("Dr. Reddy&#039;s"). 템플릿이 다시 이스케이프하므로 여기서 되돌린다.
+    for row in (*(obj.get("documents") or []), *(obj.get("firm_records") or [])):
+        if row.get("firm_name"):
+            row["firm_name"] = _unescape_entities(row["firm_name"])
     return obj
 
 

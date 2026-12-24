@@ -134,9 +134,17 @@ class PicksViewTest(unittest.TestCase):
         self.assertEqual(ex["pre"] + ex["before"] + ex["hit"] + ex["after"] + ex["post"],
                          "Growth was recovered in grade A and no investigation was performed.")
 
-    def test_unpicked_clause_keeps_old_rule(self):
-        a = ct.topic_cases_by_href(self._docs(), self._view(), lambda f: f["text"], picks={})
-        b = ct.topic_cases_by_href(self._docs(), self._view(), lambda f: f["text"])
+    def test_unpicked_eu_clause_has_no_block(self):
+        # 사람이 고르는 출처(EU GMP)는 고른 표에 없는 조항도 분류 표로 채우지 않는다 — 블록이 없다.
+        self.assertTrue(ct.topic_cases_by_href(self._docs(), self._view(), lambda f: f["text"]))   # 종전 규칙이면 찬다
+        self.assertEqual(ct.topic_cases_by_href(self._docs(), self._view(), lambda f: f["text"], picks={}), {})
+
+    def test_other_sources_keep_old_rule(self):
+        v = self._view()
+        v["sources"][0]["docs"][0].update(source_key="mfds_gmp", key="byl1")
+        a = ct.topic_cases_by_href(self._docs(), v, lambda f: f["text"], picks={})
+        b = ct.topic_cases_by_href(self._docs(), v, lambda f: f["text"])
+        self.assertTrue(b)
         self.assertEqual(a, b)
 
 
@@ -181,6 +189,60 @@ class CounterpartsTest(unittest.TestCase):
         for rows in en.values():
             for r in rows:
                 self.assertFalse(r.get("item_label"), r)            # 영문 트리에 한글 목 표지 없음
+
+
+class PublishedLinksTest(unittest.TestCase):
+    """[2026-12-25] 실제 데이터로 화면이 거는 링크가 전부 그 언어 트리에 있는 페이지인가 — 끊긴 링크를 막는다.
+    사례 원천은 공개 스냅샷(findings_docs.json — 공개 RPC 가 돌려준 행만 담는다)이라 숨긴 행은 고를 수 없다."""
+
+    @classmethod
+    def setUpClass(cls):
+        import render
+        cls.render = render
+        cls.docs_data = json.loads((DATA / "findings_docs.json").read_text(encoding="utf-8"))
+        docs = cls.docs_data["documents"]
+        cls.findings = {f["finding_id"]: (d, f) for d in docs for f in d.get("findings") or []}
+        cls.doc_pages = {"ko": {d["slug"] for d in docs},
+                         "en": {d["slug"] for d in docs if render.doc_is_english(d)}}
+        cls.views = {lg: ct.build(ct.for_lang(ct.load_sources(), lg)) for lg in ("ko", "en")}
+        cls.extras = render.clause_text_extras(cls.docs_data, cls.views, [])
+        cls.picks = ct.load_picks()
+
+    def test_every_pick_is_a_public_drug_gmp_finding(self):
+        import re
+        device = re.compile(r"medical devices?|의료기기", re.I)
+        office = "Medicinal Products, Medical Devices and Biocidal Products"   # 폴란드 의약품 등록청 이름(의약품 실사)
+        for cid, rows in self.picks.items():
+            for p in rows:
+                hit = self.findings.get(p["finding_id"])
+                self.assertIsNotNone(hit, f"{cid} {p['finding_id']}: 공개 스냅샷에 없다")
+                d, f = hit
+                text = " ".join([f.get("text_orig") or "", f.get("text_ko") or "", d.get("source") or ""])
+                text = text.replace(office, "").replace("의약품·의료기기·살생물제 등록청", "")
+                self.assertIsNone(device.search(text), f"{cid} {d['firm_name']}: 의료기기 범위")
+
+    def test_links_open_in_their_tree(self):
+        n = 0
+        for lg, ex in self.extras.items():
+            pages = {c["href"] for _, c in ct.pages(self.views[lg])}
+            for href, rows in ex["topic_cases"].items():
+                self.assertIn(href, pages)
+                for r in rows:
+                    self.assertIn(r["doc_slug"], self.doc_pages[lg], f"{lg} {href} → findings/doc/{r['doc_slug']}/")
+                    n += 1
+            for href, rows in ex["counterparts"].items():
+                for r in rows:
+                    if r.get("href"):
+                        self.assertIn(r["href"], pages, f"{lg} {href} → {r['href']}")
+                    else:
+                        self.assertTrue(r["url"].startswith("https://"), r)
+        self.assertGreater(n, 600)
+
+    def test_eu_cases_are_only_picked(self):
+        for lg, ex in self.extras.items():
+            for href, rows in ex["topic_cases"].items():
+                if href.startswith("clauses/eu-gmp/"):
+                    self.assertTrue(all(r.get("picked") for r in rows), f"{lg} {href}")
 
 
 if __name__ == "__main__":

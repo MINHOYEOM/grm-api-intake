@@ -1056,6 +1056,10 @@ def _agency_rank(agency: str) -> tuple[int, str]:
     return (TOPIC_AGENCY_ORDER.index(agency) if agency in TOPIC_AGENCY_ORDER else len(TOPIC_AGENCY_ORDER), agency)
 
 
+#: [2026-12-25] 사례를 사람이 읽어 고르는 출처 — 고른 표(clause_case_picks.json)에 없는 조항은 사례 블록을 두지 않는다.
+PICKED_ONLY_SOURCES = ("eu_gmp",)
+
+
 def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any], body,
                         *, doc_ok=None, n: int = TOPIC_CASES_N,
                         picks: "dict[str, list[dict[str, Any]]] | None" = None) -> dict[str, list[dict[str, Any]]]:
@@ -1067,7 +1071,8 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
     본문이 TOPIC_BODY_MAX 자를 넘으면(EU·MHRA 비준수 보고) 분류 키워드가 나온 문장을 화면에서만 발췌한다
     (`excerpt`). 키워드가 본문에 없으면 그 지적은 후보에서 뺀다. `body` 는 저장값 그대로다.
     고르는 순서는 sha1(주소+지적 id) — 결정론이면서 조항마다 다른 사례가 선다.
-    [2026-12-25] `picks`(조항 id → 사람이 고른 사례)에 오른 조항은 위 규칙 대신 고른 사례만 쓴다(`picked=True`)."""
+    [2026-12-25] `picks`(조항 id → 사람이 고른 사례)에 오른 조항은 위 규칙 대신 고른 사례만 쓴다(`picked=True`).
+    PICKED_ONLY_SOURCES 의 조항은 표에 없으면 블록을 두지 않는다(분류 표 자동 채움 없음)."""
     import hashlib
     pool: dict[str, list[dict[str, Any]]] = {}
     for d in docs or []:
@@ -1100,6 +1105,8 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
             if got:
                 out[c["href"]] = [dict(r, picked=True) for r in got]
             continue
+        if picks is not None and dv["source_key"] in PICKED_ONLY_SOURCES:
+            continue                                 # 사람이 고르는 출처 — 고르지 않은 조항은 분류 표로 채우지 않는다
         labs = topic_labels(dv["source_key"], dv["key"], c["number"])
         cand = [r for lab in labs for r in pool.get(lab, [])]
         if not cand:

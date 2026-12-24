@@ -9288,7 +9288,7 @@ def clause_title_subject(clause: dict[str, Any], lang: str) -> str:
     text = own or (clause.get("path") or [""])[-1]
     text = re.sub(r"\[\d+\]", "", text)
     if not own:
-        text = re.sub(r"^\s*(?:\d+(?:\.\d+)*|[IVX]+|[A-Z])\.\s+", "", text)
+        text = re.sub(r"^\s*(?:[A-Z]?\d+(?:\.\d+)*|[IVX]+|[A-Z])\.\s+", "", text)
     text = re.sub(r"\s+", " ", text).strip().rstrip(".").rstrip()
     # 조항 번호가 곧 제목인 곳("Annex 2", "Glossary")은 같은 말을 두 번 쓰지 않는다.
     return "" if text and (clause.get("code") or "").casefold().endswith(text.casefold()) else text

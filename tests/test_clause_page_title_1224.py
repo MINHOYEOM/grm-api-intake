@@ -21,6 +21,7 @@ class ClauseTitleSubjectTest(unittest.TestCase):
     def test_nearest_heading_is_used_without_its_number_or_footnote_mark(self):
         self.assertEqual(self.subject(title="", path=["4. Premises", "Cleanroom qualification[1]"]), "Cleanroom qualification")
         self.assertEqual(self.subject(title="", path=["2. Introduction"]), "Introduction")
+        self.assertEqual(self.subject(title="", path=["B3. ANIMAL IMMUNOSERA PRODUCTS"]), "ANIMAL IMMUNOSERA PRODUCTS")
 
     def test_nothing_is_invented(self):
         self.assertEqual(self.subject(title="", path=[]), "")

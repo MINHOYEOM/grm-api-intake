@@ -28,6 +28,7 @@
         공식 링크를 끊는 false-broken 이 된다. KR 화이트리스트와 같은 원리의 **글로벌판** —
         단정하지 않고 기존 상태(보통 "pending"→정상 링크)를 보존한다.
   · 404·410                  → "broken"     (확실히 사라짐 — 클릭 비활성 "일시 접근불가")
+        예외: openFDA 의 '검색 결과 0건' 404 → "degraded" (주소는 살아 있음 — `_openfda_recheck`)
   · 5xx(500·502·503·504…)    → "degraded"   (서버측·일시 가능 — 링크 살리고 ⚠️)
   · 408·429                  → "degraded"   (타임아웃·레이트리밋 — 일시)
   · 그 외 4xx(400·451…)       → "broken"
@@ -83,6 +84,9 @@ DEFAULT_HOST_DELAY = 0.3       # 동일 호스트 연속 요청 간 최소 간�
 _HEAD_FALLBACK_GET = frozenset({403, 405, 406, 501})
 # 봇방어 추정(WAF) → 단정 금지(inconclusive, 상태 보존).
 _INCONCLUSIVE_CODES = frozenset({401, 403})
+# openFDA 는 주소가 멀쩡해도 검색 결과가 0건이면 404 + JSON {"error":{"code":"NOT_FOUND","message":"No matches found!"}}
+# 를 준다(2026-12-24 실측). 없는 주소의 404 는 HTML 이다. 앞의 것만 일시 상태로 본다.
+_OPENFDA_HOST = "api.fda.gov"
 # 확실히 사라짐 → broken.
 _GONE_CODES = frozenset({404, 410})
 # 일시·과부하 → degraded(보류). 5xx 전체도 degraded(서버측·일시 가능).
@@ -156,6 +160,22 @@ def _probe(session: requests.Session, url: str, timeout: float):
     return resp
 
 
+def _openfda_recheck(session: requests.Session, url: str, timeout: float) -> str:
+    """openFDA 의 404 를 GET 으로 다시 본다. '결과 0건' 답이면 degraded, 그 밖은 상태코드 그대로."""
+    resp = session.get(url, allow_redirects=True, timeout=timeout, stream=True)
+    try:
+        if resp.status_code == 404 and host_of(getattr(resp, "url", "") or url) == _OPENFDA_HOST:
+            try:
+                error = resp.json()["error"]
+                if error["code"] == "NOT_FOUND" and error["message"].startswith("No matches found"):
+                    return DEGRADED
+            except (ValueError, KeyError, TypeError, AttributeError):
+                pass
+        return classify_status(resp.status_code)
+    finally:
+        resp.close()
+
+
 def check_url(url: str, session: requests.Session, *,
               timeout: float = DEFAULT_TIMEOUT,
               retries: int = DEFAULT_RETRIES) -> str:
@@ -173,6 +193,8 @@ def check_url(url: str, session: requests.Session, *,
             # 다른 호스트로 리다이렉트된 *에러* 응답 → 봇월/차단 추정 → 보존.
             if not (200 <= code < 400) and host_of(final) != host_of(url):
                 return INCONCLUSIVE
+            if code == 404 and host_of(url) == _OPENFDA_HOST:
+                return _openfda_recheck(session, url, timeout)
             return classify_status(code)
         except requests.exceptions.Timeout as e:
             last_exc = e          # 일시 — 재시도

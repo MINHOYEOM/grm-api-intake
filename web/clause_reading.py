@@ -143,7 +143,7 @@ def cfr_item_counts(citations: "dict[str, Any] | None", section: str) -> dict[st
 _MFDS_SHAPES: tuple[tuple[re.Pattern, int], ...] = (
     (re.compile(r"^(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\s+"), 1),   # 7.1 시험관리 — 절
     (re.compile(r"^(\d{1,2}\.)\s*"), 1),                         # 7. — 호
-    (re.compile(r"^([가-하]\.)\s*"), 2),                          # 가. — 목
+    (re.compile(r"^([가-하허호후]\.)\s*"), 2),                      # 가. — 목(허·호·후는 범위 밖)
     (re.compile(r"^(\d{1,2}\))\s*"), 3),                         # 1) — 세목
     (re.compile(r"^(\(\d{1,2}\)|[①-⑳])\s*"), 4),                 # (1)·① — 그 아래
 )

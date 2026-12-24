@@ -136,13 +136,13 @@
       "title_en": "Temperature and humidity in stability chambers were not controlled",
       "quotes": [
         {
-          "finding_id": "finding-19df5cd850afa746b07f6e30",
+          "finding_id": "finding-da8514ef376dcc035939ea1b",
           "raw_signal_id": "rawsig-50c81be7b6212828f3c2844f",
           "document_id": "76bb92bc7f71",
           "source": "FDA Warning Letter",
           "firm": "Shoolin Pharma Chem LLP",
           "date": "2026-09-01",
-          "quote_ko": "또한 귀사의 시료 보관 챔버는 전원이 꺼져 있었고, 전원이 켜져 있을 때는 온도 및/또는 습도가 규격을 벗어난 것으로 관찰되었다.",
+          "quote_ko": "또한 귀사의 시료 보관 챔버가 전원이 꺼져 있는 것이 관찰되었고, 전원이 켜져 있을 때는 온도 및/또는 습도가 규격을 벗어나 있었다.",
           "quote_en": "Additionally, your sample storage chambers were observed to be powered off, and out-of-specification for temperature and/or humidity when powered on."
         },
         {

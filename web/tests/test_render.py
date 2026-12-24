@@ -6704,10 +6704,11 @@ class WebFirmRenderTest(unittest.TestCase):
                      '<p class="fp-insp-note" id="fp-insp-note"></p>',
                      '<div id="fp-docs" class="fp-docs"></div>'):
             self.assertIn(frag, self.html)
-        # 단위 경고는 없애지 않고 섹션 머리로 옮긴다.
-        self.assertIn("단위가 다릅니다", self.html)
-        # ★인과를 만들지 않는다 — 실사와 문서를 잇는 조인 키가 없다.
-        self.assertIn("서로의 원인·결과인 것은 아닙니다", self.html)
+        # [2026-12-23 대표 지시 "설명한 거는 빼줘"] 섹션 머리의 단위·인과 설명 문단은 화면에서 뺐다.
+        # 기준은 코드 주석(firm.html·202 SQL)과 PR 에만 둔다. 인과를 만들지 않는 규율은 그대로다 —
+        # 같은 실사 묶음은 firm_event.related_event_id("같은 실사")만 쓴다(tests/test_firm_history_1223.py).
+        self.assertNotIn('class="fp-tl-read"', self.html)
+        self.assertNotIn("단위가 다릅니다", self.html)
 
     def test_timeline_rows_carry_date_meaning(self):
         """★한 축에 두 종류가 섞이는 순간 **날짜 의미 차이**가 새 거짓말이 된다 —
@@ -6716,7 +6717,8 @@ class WebFirmRenderTest(unittest.TestCase):
         src = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
         self.assertIn('el("span", "fp-tl-when", _t("공개"))', src)
         self.assertIn('el("span", "fp-tl-when", _t("실사 종료"))', src)
-        self.assertIn('el("span", "fp-tl-kind", _t("문서"))', src)
+        # 꼬리표는 단수(영문 'Document') — 통계 칸 "문서"(Documents)와 키를 나눈다.
+        self.assertIn('el("span", "fp-tl-kind", _t("문서{s}", { n: 1 }))', src)
         self.assertIn('el("span", "fp-tl-kind insp", _t("실사"))', src)
 
     def test_timeline_sorts_desc_and_parks_undated_last(self):
@@ -6771,19 +6773,17 @@ class WebFirmRenderTest(unittest.TestCase):
     def test_absence_is_scoped_never_bare(self):
         """★부재 어휘 규율 — "실사 기록 없음"을 **범위 없이** 말하면 거짓이 된다.
 
-        이 표는 FY2020 이후 Drug Quality Assurance 실사만 담는다. 0건 응답에서
-        (1) 범위 문자열은 RPC scope 에서만 만들고(하드코딩 금지), (2) 범위를 만들 수
-        없으면(구버전 응답) 부재 문장 자체를 싣지 않는다."""
+        [2026-12-23 대표 지시] 범위를 붙인 부재 문장도 설명 문장이라 화면에서 뺐다 —
+        0건이면 요약 줄을 비운다(아무 말도 하지 않는 것이 범위 없는 단정보다 안전하다)."""
         src = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
-        fn = src[src.index("function renderInspections("):]
+        fn = src[src.index("function renderInspSummary("):]
         fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("scope.fiscal_year_min", fn)
-        self.assertIn(
-            '_t("확인된 {range} 기록이 없습니다. 그 이전 실사나 다른 유형의 실사는 이 범위 밖입니다.", '
-            '{ range: range })',
-            fn)
-        # 범위를 만들 수 없으면 부재 문장 자체를 싣지 않는다(빈 문자열로 남긴다).
-        self.assertIn('inspSubEl.textContent = range', fn)
+        # [203 2026-12-24] 국내(식약처) 건수도 요약 줄에 오른다 — 실사 0건이면서 국내 0건일 때만 비운다.
+        #   실제로 돌려 보는 시험: tests/test_firm_mfds_screen_203.py test_summary_empty_when_no_inspection_and_no_kr ·
+        #   test_summary_kr_only_without_zero_inspection.
+        self.assertIn('if (!total && !kr.length) { inspSubEl.textContent = ""; return; }', fn)
+        self.assertIn('if (total) {', fn)                       # '실사 n건'은 실사가 있을 때만
+        self.assertNotIn("기록이 없습니다", fn)
         # 템플릿·JS 어디에도 좁히지 않은 부재 단정이 없어야 한다.
         for text in (self.html, src):
             self.assertNotIn("실사 기록이 없습니다", text.replace("FDA 의약품 GMP 실사 기록이 없습니다", ""))
@@ -7943,16 +7943,8 @@ def _minimal_brief(pub: str, *, card: dict | None = None, ai_disclosure: bool = 
     }
 
 
-class WebRenderHardeningTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
-        cls.addClassCleanup(tmp.cleanup)
-        root = pathlib.Path(tmp.name)
-        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
-                               "https://newsletter.example.com/subscribe"):
-            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
-            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
+class _HardeningBase(unittest.TestCase):
+    """최소 브리프로 사이트를 짓는 도구. 시험은 아래 두 클래스에 있다(CI 는 클래스 단위로 나눈다)."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_")
@@ -7985,6 +7977,8 @@ class WebRenderHardeningTest(unittest.TestCase):
         pub = brief["brief"]["publish_date"]
         return (out / "briefs" / pub / "index.html").read_text(encoding="utf-8")
 
+
+class WebRenderHardeningTest(_HardeningBase):
     def test_unsafe_url_scheme_dropped_safe_kept(self):
         b = _minimal_brief("2026-06-01", card={"sources": {
             "info_url": "javascript:alert('x')",
@@ -8151,6 +8145,18 @@ class WebRenderHardeningTest(unittest.TestCase):
             render.GOOGLE_SITE_VERIFICATION, render.NAVER_SITE_VERIFICATION = g0, n0
         self.assertIn('<meta name="google-site-verification" content="g-tok-123" />', h_on)
         self.assertIn('<meta name="naver-site-verification" content="n-tok-456" />', h_on)
+
+
+class WebNewsletterRenderTest(_HardeningBase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
+        cls.addClassCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
+                               "https://newsletter.example.com/subscribe"):
+            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
+            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
 
     def test_newsletter_form_conditional(self):
         # 구독 폼(T1)은 GRM_NEWSLETTER_FORM_ACTION(env-param) 설정 시에만 출력. 모듈 전역을
@@ -13540,6 +13546,28 @@ class WebBacklinkPanelTest(unittest.TestCase):
                                         issue_slugs={"2026-11-02"}, rel_root="", tr=tr)
         self.assertEqual(p["cells"], [])
 
+    def test_korean_only_issue_links_to_the_korean_page_from_english(self):
+        """[12-23] 국문으로만 낸 호에 실린 문서도 영문 페이지에 칸이 선다 — 국문 호 페이지로,
+        국문임을 밝혀서. 칸이 영문에서만 사라지면 언어판 구조가 갈라진다(#2469)."""
+        briefs = [self._brief("2026-07-06", [self._card("wl-1")]),
+                  self._brief("2026-11-02", [self._card("wl-1")])]
+        idx = render.build_card_issue_index(briefs)
+        tr = lambda k, **kw: k.format(**kw)
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en",
+                                        issue_slugs={"2026-11-02"}, rel_root="../../../",
+                                        tr=tr, ko_issue_slugs={"2026-07-06", "2026-11-02"},
+                                        ko_root="../../../../")
+        chips = p["cells"][0]["chips"]
+        self.assertEqual([c["href"] for c in chips],
+                         ["../../../briefs/2026-11-02/#wl-1",          # 영문 호가 있으면 영문으로
+                          "../../../../briefs/2026-07-06/#wl-1"])      # 없으면 국문 호 페이지로
+        self.assertEqual(chips[1]["label"], "2026-07-06 호 (국문)")
+        # 국문 트리에도 없는 호로는 여전히 걸지 않는다.
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en", issue_slugs=set(),
+                                        rel_root="../../../", tr=tr, ko_issue_slugs=set(),
+                                        ko_root="../../../../")
+        self.assertEqual(p["cells"], [])
+
     def test_unrendered_card_not_counted(self):
         idx = render.build_card_issue_index(
             [self._brief("2026-11-02", [self._card("fda483-9", agency="")])])
@@ -14529,7 +14557,7 @@ class WebLandingLibraryCardTest(unittest.TestCase):
     def test_card_is_inside_the_engage_zone(self):
         """[홈 4단] 자료실은 '찾아보기' 줄의 한 항목이다(별도 배너 없음)."""
         browse = self.landing.split(">찾아보기</h2>", 1)[1].split("</section>", 1)[0]
-        self.assertIn('href="library/index.html">자료실</a>', browse)
+        self.assertIn('href="library/index.html">규정·조항</a>', browse)
         self.assertNotIn("lib-cta", self.landing)
 
 
@@ -14541,7 +14569,7 @@ class WebLandingLibraryCardTest(unittest.TestCase):
 
 
     def test_cta_targets_the_library_not_a_brief(self):
-        self.assertIn('href="library/index.html">자료실</a>', self.landing)
+        self.assertIn('href="library/index.html">규정·조항</a>', self.landing)
         self.assertNotIn("이번 주 소식 읽기", self.landing)
 
 
@@ -20203,6 +20231,7 @@ class ClauseHTML(HTMLParser):
         self.scripts = []
         self.paragraphs = []
         self.current = None
+        self.sr = False
         self.term_lang = ""
         self.terms = []
         self.feed(html)
@@ -20215,20 +20244,47 @@ class ClauseHTML(HTMLParser):
             self.scripts.append(attr["src"].split("?", 1)[0])
         if tag == "div" and attr.get("class") == "ct-text":
             self.term_lang = attr["lang"]
-        if tag == "p" and "data-find-block" in attr:
+        if tag in ("p", "th", "td") and "data-find-block" in attr:
             self.current = []
+        self.sr = tag == "span" and attr.get("class") == "ct-sr"      # 색칠된 빈 칸의 낭독용 글은 본문이 아니다
         if tag == "a" and "data-clause-definition" in attr:
             self.terms.append((self.term_lang if self.current is not None else None,
                                attr["href"], attr["data-clause-definition"]))
 
     def handle_data(self, text):
-        if self.current is not None:
+        if self.current is not None and not self.sr:
             self.current.append(text)
 
     def handle_endtag(self, tag):
-        if tag == "p" and self.current is not None:
+        self.sr = False
+        if tag in ("p", "th", "td") and self.current is not None:
             self.paragraphs.append((self.term_lang, "".join(self.current)))
             self.current = None
+
+
+def clause_screen_blocks(paras, tables):
+    """조항 화면에 나와야 할 글 덩어리를 차례대로 — 표 자리는 칸 하나하나, 나머지는 문단 그대로.
+
+    표 맨 아래의 한 칸짜리 행('주1) …')은 줄마다 표 밑 글, 화살표 글(foot)은 표 바로 뒤다. 하나라도 빠지면 드러난다."""
+    at = {t["at"]: t for t in tables}
+    skip = {i for t in tables for i in range(t["at"] + 1, t["at"] + t.get("n", 1))}
+    skip |= {t["foot"] for t in tables if t.get("foot") is not None}
+    out = []
+    for i, p in enumerate(paras):
+        if i in at:
+            t = at[i]
+            width = sum(c.get("cs", 1) for c in t["rows"][0])
+            tail = len(t["rows"])
+            while tail > 1 and len(t["rows"][tail - 1]) == 1 and t["rows"][tail - 1][0].get("cs", 1) == width:
+                tail -= 1
+            # 칸 안의 단위 '/m[3]' 은 화면에서 m<sup>3</sup> 이라 글자로는 'm3' 다(render.clause_place_tables).
+            out += [re.sub(r"(/ ?m)\[3\]", r"\g<1>3", c["t"]) for r in t["rows"][:tail] for c in r]
+            out += [line for r in t["rows"][tail:] for line in r[0]["t"].split("\n")]
+            if t.get("foot") is not None:
+                out.append(paras[t["foot"]])
+        elif i not in skip:
+            out.append(p)
+    return out
 
 
 class WebEnTreeTest(unittest.TestCase):
@@ -20302,8 +20358,10 @@ class WebEnTreeTest(unittest.TestCase):
         cls.expected |= set(render.deficiency_cases_page.routes_present(
             render.deficiency_cases_page.load_snapshot(render.DEFICIENCY_CASES_FILE)))
         # [기준 조항 원문 2026-11-15] 정본(web/data/clauses/*.json)에서 파생 — 렌더와 같은 함수.
+        # [규정·조항 2026-12-22] 조항 원문 색인(clauses/)은 library/ 로 301 — 렌더와 같이 뺀다.
         cls.expected |= render.clause_text_page.tree_paths(render.clause_text_page.build(
-            render.clause_text_page.for_lang(render.clause_text_page.load_sources(), "en")))
+            render.clause_text_page.for_lang(render.clause_text_page.load_sources(), "en"))) \
+            - {render.clause_text_page.ROUTE}
         # [실사 대비 노트 2026-11-15] 노트가 있으면 목록 1 + 노트 N 면이 선다(렌더와 같은 로더·같은 함수).
         cls.expected |= render.inspection_notes_page.routes_present(
             render.inspection_notes_page.load_notes())
@@ -20347,9 +20405,13 @@ class WebEnTreeTest(unittest.TestCase):
                     if lang == "en":
                         self.assertLess(scripts.index("/assets/i18n-en.js"), scripts.index(find))
                     self.assertIn("Find in clause" if lang == "en" else "조항 본문 찾기", html)
-                    paragraphs = [("ko", p) for p in clause["ko_paras"]] if lang == "ko" else []
-                    paragraphs += [(doc["source"]["lang"], p) for p in clause["paras"]]
-                    self.assertEqual(parsed.paragraphs, paragraphs)
+                    sides = [("ko", clause["ko_paras"], clause.get("ko_tables") or [])] if lang == "ko" else []
+                    sides.append((doc["source"]["lang"], clause["paras"], clause["tables"]))
+                    self.assertEqual(parsed.paragraphs, [(lg, b) for lg, paras, tables in sides
+                                                         for b in clause_screen_blocks(paras, tables)])
+                    # 용어 표시는 표 밖 문단에만 붙는다.
+                    paragraphs = [(lg, "" if any(t["at"] <= i < t["at"] + t.get("n", 1) for t in tables) else p)
+                                  for lg, paras, tables in sides for i, p in enumerate(paras)]
                     used = collections.defaultdict(set)
                     expected = []
                     for body_lang, paragraph in paragraphs:
@@ -20360,6 +20422,15 @@ class WebEnTreeTest(unittest.TestCase):
                             expected.append((body_lang, href, definitions[body_lang][tid]))
                     self.assertEqual(parsed.terms, expected)
                     counts[lang] += len(expected)
+        # 단위의 위첨자: 표 칸에 m<sup>3</sup> 이 실제로 있고 'm[3]' 표기는 남지 않는다.
+        for tree in (out, out / "en"):
+            for slug in ("4-27", "4-31", "9-15", "9-30"):
+                html = self.pages[(tree / "clauses/eu-gmp/annex1" / slug / "index.html").relative_to(out).as_posix()]
+                tables = re.findall(r"<table>.*?</table>", html, re.S)
+                self.assertTrue(tables, slug)
+                for table in tables:
+                    self.assertIn("/m<sup>3</sup>", table, slug)
+                    self.assertNotIn("m[3]", table, slug)
         generated = set((out / "clauses").glob("*/*/*/index.html"))
         generated.update((out / "en" / "clauses").glob("*/*/*/index.html"))
         self.assertEqual(generated, expected_routes)

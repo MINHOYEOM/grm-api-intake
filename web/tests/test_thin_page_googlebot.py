@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
 REPO_ROOT = WEB_DIR.parent
@@ -270,9 +271,41 @@ class GoogleRecoveryRulesTest(unittest.TestCase):
         render.strip_hreflang_for_google_excluded(tmp, {"findings/doc/b/"})
         self.assertNotIn("<link", (tmp / "en/findings/doc/b/index.html").read_text(encoding="utf-8"))
 
+    def test_known_exclusions_are_stripped_before_write_and_not_reopened(self):
+        """제외가 정해진 짝은 쓰기 전에 걷고, 짝 선언이 없는 파일은 끝에서 다시 열지 않는다. 나중에 정해진 것만 연다."""
+        def head(p):
+            return (f'<link rel="alternate" hreflang="ko" href="https://x/{p}" />\n'
+                    f'<link rel="alternate" hreflang="x-default" href="https://x/{p}" />\n<a hreflang="en">EN</a>\n')
+        sites = ("a/", "en/a/", "b/", "en/b/", "c/", "en/c/")
+        excluded, settled, raw = {"en/a/"}, set(), {}
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_hl_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        for site in sites:
+            raw[site] = head(site.removeprefix("en/"))
+            render._write(tmp / site / "index.html",
+                          render.strip_hreflang_before_write(raw[site], site, excluded, settled))
+        self.assertEqual(settled, {"a/", "en/a/"})
+        excluded.add("b/")   # b 는 두 언어판을 모두 쓴 뒤에 정해졌다
+        opened = []
+        real = pathlib.Path.read_text
+        with mock.patch.object(pathlib.Path, "read_text", autospec=True,
+                               side_effect=lambda f, *a, **k: opened.append(f) or real(f, *a, **k)):
+            n = render.strip_hreflang_for_google_excluded(tmp, excluded, settled)
+        self.assertEqual((n, len(opened)), (2, 2))
+        for site in sites:   # 전부 쓴 뒤 한꺼번에 걷던 종전 방식과 같은 바이트
+            want = raw[site] if "c/" in site else '<a hreflang="en">EN</a>\n'
+            self.assertEqual((tmp / site / "index.html").read_bytes(), want.encode("utf-8"))
+
+    def test_page_rewritten_with_links_is_no_longer_settled(self):
+        settled = set()
+        render.strip_hreflang_before_write("<p></p>", "a/", set(), settled)
+        self.assertEqual(settled, {"a/"})
+        render.strip_hreflang_before_write('<link rel="alternate" hreflang="ko" href="x" />\n', "a/", set(), settled)
+        self.assertEqual(settled, set())
+
     def test_render_strips_hreflang_after_exclusion_set_is_complete(self):
         src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
-        self.assertIn("strip_hreflang_for_google_excluded(out_dir, google_noindex_paths)", src)
+        self.assertIn("strip_hreflang_for_google_excluded(out_dir, google_noindex_paths, hreflang_settled)", src)
         # sitemap 두 벌을 쓰기 전에 걷는다(순서 고정 아님 — 둘 다 같은 집합을 본다)
         self.assertLess(src.index("strip_hreflang_for_google_excluded(out_dir"),
                         src.index('_write(out_dir / "sitemap.xml"'))
@@ -560,7 +593,7 @@ class ThinPageMetaTest(unittest.TestCase):
         import doc_gist
         gset = set(re.findall(r"<loc>https?://[^/]+/([^<]*)</loc>",
                               (self.out / "sitemap.xml").read_text(encoding="utf-8")))
-        n_ko = n_back = 0
+        n_ko = n_back = n_tab = 0
         # 규칙 F 판정은 test_clause_pages 와 같은 입력(렌더와 같은 함수)으로 한다
         views = {lg: ct.build(ct.for_lang(ct.load_sources(), lg)) for lg in ("ko", "en")}
         gl = render.load_glossary()
@@ -579,7 +612,17 @@ class ThinPageMetaTest(unittest.TestCase):
                 self.assertIn("국문 참고 번역", ko, c["href"])
                 import html as _h
                 # 용어 툴팁이 본문 낱말을 <a class="ct-term"> 로 감싼다 — 보존하는 것은 태그를 벗긴 본문 텍스트다.
-                self.assertIn(c["ko_paras"][0], _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
+                first = c["ko_paras"][0]
+                if any(t["at"] == 0 for t in c["ko_tables"]):
+                    # 첫 문단이 표가 된 조항(MHRA 개정 이력) — 번역 원문 줄을 ' | ' 로 나눈 칸이 국문 블록의
+                    # 첫 표 첫 행과 하나하나 같아야 한다(화면 코드가 만든 칸이 아니라 원문 줄과 견준다).
+                    row = re.search(r"<table.*?<tr[^>]*>(.*?)</tr>", ko[ko.index("국문 참고 번역"):], re.S).group(1)
+                    cells = [_h.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+                             for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
+                    self.assertEqual(cells, first.split(" | "), c["href"])
+                    n_tab += 1
+                else:
+                    self.assertIn(first, _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
                 self.assertNotIn("국문 번역은 준비 중", ko, c["href"])
                 if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO:
                     has_cases = (d["source_key"] == "cfr21"
@@ -593,6 +636,7 @@ class ThinPageMetaTest(unittest.TestCase):
             else:
                 self.assertNotIn("국문 참고 번역", ko, c["href"])
         self.assertGreater(n_ko, 0)
+        self.assertGreater(n_tab, 0)   # 표로 시작하는 번역이 하나도 없으면 위 표 대조가 헛돈다
         self.assertGreater(n_back, 0)
         gists = doc_gist.load_outbox()
         n_gist = 0

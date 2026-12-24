@@ -1,0 +1,122 @@
+name: GRM MFDS Recall Weekly Sweep
+
+# 식약처 회수 — 주 1회 원천 전체에서 정본(raw_signals)에 없는 document_id 를 찾아 수집에 넘긴다.
+#
+# 배경(2026-12-23): 매일 수집은 최근 30일 창만 본다. 원천이 **옛 날짜 그대로** 업체명만 바꿔 다시 올린
+# 회수(허가 이전 등)는 창 밖이라 영영 안 들어왔다(원천 957행 전체 대조에서 3건). 원천 전체 조회는
+# 허가정보 조회를 빼면 2분이고, 정본에 이미 있는 문서는 허가정보 조회 **전에** 건너뛰므로 실행은 짧다.
+#
+# ★쓰기는 기본 꺼짐 — 저장소 변수 GRM_MFDS_RECALL_SWEEP_APPLY 가 정확히 'true' 일 때만 예약 실행이
+#   적재한다(수동 실행은 apply 입력). 꺼져 있으면 없는 문서 목록만 아티팩트·요약으로 남긴다.
+# ★이번 주 브리프 후보로 뜨지 않는다 — 적재는 collect_mfds_backfill → raw_signals + findings 직행이고
+#   intake_queue(브리프 후보 대기열)에 넣지 않는다. 영문 메일·관심 알림도 published_date 28일 조건이라
+#   옛 날짜 행을 '새 기록'으로 세지 않는다(tests/test_mfds_recall_sweep.py 가 고정).
+# ★시각: 매일 수집(03:17 KST)·02:17~04:17 KST·월요일 발행을 피해 수요일 14:07 KST.
+on:
+  schedule:
+    - cron: '7 5 * * 3'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'true = 정본에 없는 문서를 실제로 적재. false(기본) = 목록만.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # 수동 딥 백필(grm-mfds-backfill.yml)과 같은 그룹 — data.go.kr·프록시를 놓고 겹치지 않게 직렬화.
+  group: mfds-backfill
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    name: Sweep MFDS recall source for documents missing from raw_signals
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run recall sweep (only missing)
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+          # apis.data.go.kr 은 해외 러너 IP 를 조용히 떨어뜨린다 — 매일 수집과 같은 KR egress 프록시.
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GRM_EVENT: ${{ github.event_name }}
+          GRM_APPLY_INPUT: ${{ inputs.apply }}
+          GRM_APPLY_VAR: ${{ vars.GRM_MFDS_RECALL_SWEEP_APPLY }}
+        run: |
+          apply=false
+          if [ "$GRM_EVENT" = "workflow_dispatch" ] && [ "$GRM_APPLY_INPUT" = "true" ]; then apply=true; fi
+          if [ "$GRM_EVENT" = "schedule" ] && [ "$GRM_APPLY_VAR" = "true" ]; then apply=true; fi
+          ARGS=(--source recall --from-date 2015-01-01 --only-missing
+                --output sweep_report.json --items-output sweep_missing_items.json
+                --source-rows-output sweep_source_rows.json)
+          if [ "$apply" != "true" ]; then ARGS+=(--dry-run); fi
+          echo "apply=$apply"
+          python collect_mfds_backfill.py "${ARGS[@]}"
+
+      # 정본에 없던 문서(=이번에 넘긴 문서 / 쓰기 꺼짐이면 넘길 문서). 공개 칸만.
+      - name: Upload missing items
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mfds-recall-sweep-missing
+          path: sweep_missing_items.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload full source rows
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mfds-recall-sweep-source-rows
+          path: sweep_source_rows.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Write step summary
+        if: always()
+        run: |
+          {
+            echo "### GRM MFDS Recall Weekly Sweep"
+            echo ""
+            if [ -f sweep_report.json ]; then
+              python - <<'PY'
+          import json
+          r = json.load(open("sweep_report.json", encoding="utf-8"))
+          h = r.get("source_health") or {}
+          print(f"- dry_run: `{r.get('dry_run')}` · 원천 전체 {h.get('total_count')} / 받은 수 {h.get('raw_count')}")
+          print(f"- 정본에 이미 있음 {r.get('known_ids')} · 원천에서 건너뜀 {r.get('known_skipped')} · 정본에 없음 {r.get('collected')}")
+          print(f"- 적재 {r.get('appended')} · 중복 {r.get('duplicate')} · 실패 {r.get('failed')}")
+          for e in r.get("errors") or []:
+              print(f"- ⚠ {e}")
+          PY
+            else
+              echo "sweep_report.json 미생성 — 인자/인증/정본 목록 조회 실패로 조기 종료 가능"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  failure-issue:
+    needs: sweep
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.sweep.result }}

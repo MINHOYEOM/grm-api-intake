@@ -33,3 +33,13 @@ jobs:
         if: always()
         run: |
           { echo "### GRM Signup Path Alarm"; echo '```json'; cat signup_path_alarm.json 2>/dev/null || echo "(결과 없음)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  failure-issue:
+    needs: alarm
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.alarm.result }}
+      note: '이 작업의 실패는 도구 고장일 수도, 가입 경로 경보일 수도 있습니다. 실행 요약에서 어느 쪽인지 먼저 보세요.'

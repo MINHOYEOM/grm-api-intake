@@ -497,15 +497,26 @@ def gate_linkcheck(brief_obj: dict[str, Any], *,
         own = requests.Session()
         own.headers.update({"User-Agent": linkcheck.USER_AGENT})
         checker = linkcheck.make_checker(own)
+    dead: list[str] = []
+
+    def noting(url: str) -> str:
+        state = checker(url)
+        if state == linkcheck.BROKEN:
+            shown = url.split("?")[0]          # 쿼리는 로그에 남기지 않는다(키가 섞일 수 있다)
+            if shown not in dead:
+                dead.append(shown)
+        return state
+
     try:
-        tally = linkcheck.enrich_brief(copy.deepcopy(brief_obj), checker)
+        tally = linkcheck.enrich_brief(copy.deepcopy(brief_obj), noting)
     finally:
         if own is not None:
             own.close()
     fails: list[str] = []
     broken = tally.get(linkcheck.BROKEN, 0)
     if broken:
-        fails.append(f"링크체크 broken {broken}건 — 깨진 공식/정보 링크 든 메일 발송 보류")
+        fails.append(f"링크체크 broken {broken}건 — 깨진 공식/정보 링크 든 메일 발송 보류: "
+                     + ", ".join(dead))
     return fails, tally
 
 

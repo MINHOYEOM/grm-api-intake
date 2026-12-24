@@ -321,6 +321,14 @@ class NewsletterGateTest(unittest.TestCase):
         self.assertTrue(fails_bad)
         self.assertGreaterEqual(tally_bad.get(linkcheck.BROKEN, 0), 1)
 
+    def test_linkcheck_gate_names_the_dead_link_without_query(self):
+        brief = _minimal("2026-06-01")
+        brief["cards"][0].setdefault("sources", {})["info_url"] = "https://x.test/a.json?key=SECRET"
+        fails, _ = newsletter.gate_linkcheck(
+            brief, checker=lambda u: linkcheck.BROKEN if "x.test" in u else linkcheck.OK)
+        self.assertIn("https://x.test/a.json", fails[0])
+        self.assertNotIn("SECRET", fails[0])
+
     def test_linkcheck_gate_does_not_mutate_input(self):
         brief = _minimal("2026-06-01")
         before = json.dumps(brief, sort_keys=True)

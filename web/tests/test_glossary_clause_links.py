@@ -49,6 +49,34 @@ class GlossaryClauseLinksUnitTest(unittest.TestCase):
                                         {"clauses/a/1/"})
             self.assertEqual(got, {"clauses/a/1/": {"oos"}})
 
+    def test_scan_uses_ids_taken_at_write_time_without_opening_files(self):
+        with tempfile.TemporaryDirectory() as d:   # 파일이 하나도 없다 — 열면 FileNotFoundError
+            files = ["clauses/a/1/index.html", "clauses/a/2/index.html"]
+            seen = {files[0]: gcl.page_term_ids(files[0], '<a href="../../../glossary/oos/">x</a>'),
+                    files[1]: gcl.page_term_ids(files[1], "<p>링크 없음</p>")}
+            self.assertEqual(seen, {files[0]: {"oos"}, files[1]: set()})
+            self.assertEqual(gcl.scan_clause_pages(pathlib.Path(d), files, "", {"clauses/a/1/", "clauses/a/2/"}, seen),
+                             {"clauses/a/1/": {"oos"}})
+
+    def test_scan_reads_a_page_that_was_not_recorded_and_stops_if_it_is_missing(self):
+        """쓸 때 기록하지 않은 페이지(이미 있던 파일·다른 경로로 쓴 파일)는 조용히 비지 않는다 — 읽거나 멈춘다."""
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "clauses/a/2").mkdir(parents=True)
+            (root / "clauses/a/2/index.html").write_text('<a href="../../../glossary/capa/">x</a>', encoding="utf-8")
+            files = ["clauses/a/1/index.html", "clauses/a/2/index.html"]
+            known, seen = {"clauses/a/1/", "clauses/a/2/", "clauses/a/3/"}, {files[0]: {"oos"}}
+            self.assertEqual(gcl.scan_clause_pages(root, files, "", known, seen),
+                             {"clauses/a/1/": {"oos"}, "clauses/a/2/": {"capa"}})
+            with self.assertRaises(FileNotFoundError):
+                gcl.scan_clause_pages(root, files + ["clauses/a/3/index.html"], "", known, seen)
+
+    def test_page_term_ids_covers_both_languages_and_only_clause_pages(self):
+        html = '<a href="../../../glossary/oos/">x</a>'
+        for f in ("clauses/a/1/index.html", "en/clauses/a/1/index.html", "en/findings/clause/x/index.html"):
+            self.assertEqual(gcl.page_term_ids(f, html), {"oos"}, f)
+        self.assertIsNone(gcl.page_term_ids("glossary/oos/index.html", html))
+
     def test_invert_and_groups_are_deterministic(self):
         inv = gcl.invert({"clauses/b/1/": {"x"}, "clauses/a/2/": {"x", "y"}})
         self.assertEqual(inv, {"x": ["clauses/a/2/", "clauses/b/1/"], "y": ["clauses/a/2/"]})

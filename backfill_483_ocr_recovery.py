@@ -191,6 +191,7 @@ class OcrRecoveryReport:
     bot_block_pending: int = 0          # 차단으로 이번에 읽지 못하고 다음 실행으로 넘긴 후보 수
     bot_block_stale: list[str] = field(default_factory=list)  # 그 중 기다린 지 오래된 결손(경보 사유)
     failure_reasons: dict[str, int] = field(default_factory=dict)
+    doc_results: dict[str, str] = field(default_factory=dict)   # 시도한 문서 → 결과. 재수집 봇이 다음 차례를 정한다
     errors: list[str] = field(default_factory=list)
     samples: list[dict[str, Any]] = field(default_factory=list)
 
@@ -202,6 +203,8 @@ def _default_sleep(seconds: float) -> None:
 
 def _bump(report: OcrRecoveryReport, reason: str) -> None:
     report.failure_reasons[reason] = report.failure_reasons.get(reason, 0) + 1
+    if report.doc_results:
+        report.doc_results[next(reversed(report.doc_results))] = reason   # 지금 읽는 문서 = 마지막에 넣은 것
 
 
 def _would_shrink_body(report: OcrRecoveryReport, old_raw: dict[str, Any],
@@ -223,6 +226,8 @@ def _count_recovered(report: OcrRecoveryReport, observations: list[Any]) -> None
     다시 만든 셈이라, 아예 한 곳으로 합쳐 재발 경로를 없앤다.
     """
     report.recovered += 1
+    if report.doc_results:
+        report.doc_results[next(reversed(report.doc_results))] = "recovered"
     report.observations_recovered += len(observations)
     if not observations:
         # 발췌는 살렸지만 지적사항은 못 뽑았다. 이 문서는 findings 를 한 건도 만들지
@@ -893,6 +898,10 @@ def _marks_definitive_reason(
     """
     if mode in (MODE_COLLECTION_CAPPED, MODE_RECOVERABLE):
         return True
+    if mode == MODE_NAMED:
+        # [12-24] 자동 메움이 지목한 관찰 0건 문서 5건을 받아 보니 범위 밖이었는데 표식을 안 남겨, 다음 날
+        # 칸 대조가 같은 번호를 또 올렸다. 관찰이 있는 행은 건드리지 않는다.
+        return gate_dropped and not raw.get(_OBSERVATIONS_KEY)
     if mode != MODE_MISSING_OBSERVATIONS:
         return False
     return gate_dropped or _is_unmarked_empty_row(raw)
@@ -1088,6 +1097,7 @@ def run(
         rid = str(r.get("raw_signal_id") or "")
         doc_id = str(r.get("document_id") or "")
         label = doc_id or rid
+        report.doc_results[label] = "read"
         raw = _json_object(r.get("raw_json"))
         pdf_url = str(raw.get("pdf_url") or "").strip()
 
@@ -1101,6 +1111,7 @@ def run(
         #   (계란 농장·혈액원 등, 발췌만 있고 관찰 0건)이 표식 없이 남아 감시에 계속 섞였다.
         if _skips_out_of_scope_type(raw, mode):
             report.skipped_out_of_scope_type += 1
+            report.doc_results[label] = "skipped_out_of_scope"
             # ★[2026-10-28] 받지 않고 넘기기만 하면 상한 표식이 그대로 남아 추출 격차 감시
             #   (`extraction_gap_by_source`)가 이 행을 결손으로 센다. 재구성은 게이트가 드롭하므로
             #   표식만 `out-of-scope` 로 제자리 PATCH 한다(PDF fetch 없음 · 다른 키 불변).
@@ -1173,6 +1184,7 @@ def run(
             # 도메인 게이트(수의/기기/식품) 드롭 — 애초에 적재되지 말았어야 할 행일 수 있으나
             # 이 스크립트는 삭제하지 않는다(범위 밖). 세어서 드러내기만 한다.
             report.gate_dropped += 1
+            report.doc_results[label] = OUT_OF_SCOPE_STATUS
             if _marks_definitive_reason(mode, raw, gate_dropped=True):
                 # ★[2026-10-28 실측] 본문을 받아 보니 범위 밖이면 상한 표식이 그대로 남아,
                 #   예약 회수가 **매일 같은 문서를 다시 받아 OCR 한다**(첫 회수 실행: 152건 중

@@ -50,14 +50,30 @@
   var _isEn = (typeof document !== "undefined"
     && (document.documentElement.lang || "ko") !== "ko");
   var _HANGUL = /[가-힣]/;
+  // [2026-12-23] 지적 끝에 붙은 FDA 회신 주소는 화면에서만 뺀다(저장된 글은 그대로). 정본 = grm_i18n.hide_reply_address.
+  var _ZIP = /(?:^|[^A-Za-z])(?:[A-Z]{2}|Maryland|Washington|California|Texas|Florida|Georgia|Michigan|Pennsylvania|Illinois|Colorado),? [0-9]{5}(?![0-9])/g;
+  var _REPLY_HEAD = /^[^.]{0,40}\b(?:[Rr]esponse|[Rr]eply|[Cc]orrespondence)\b[^.]*\b(?:addressed|sent|emailed|mailed|directed|submitted)\b|^Please send your (?:reply|response)\b|^[^.]{0,30}(?:회신|답변|답신|서신)/;
+  var _noAddr = function (text) {
+    var base = Math.max(0, text.length - 1000), tail = text.slice(base);
+    var m, z = -1, end = 0, at = -1, start = /[.!?:”")]\s+(?=[A-Z가-힣“])/g;
+    _ZIP.lastIndex = 0;
+    while ((m = _ZIP.exec(tail))) { z = m.index; end = _ZIP.lastIndex; }
+    if (z < 0 || /21 CFR|failed to|violat|위반|미흡|실패/i.test(tail.slice(end))) return text;
+    while ((m = start.exec(tail)) && start.lastIndex < z) {
+      var s = tail.slice(start.lastIndex);
+      if (z - start.lastIndex <= 520 && _REPLY_HEAD.test(s.slice(0, 200))
+        && /Food (?:and|&) Drug|@fda\.hhs\.gov/.test(s)) at = start.lastIndex;
+    }
+    return at < 0 ? text : text.slice(0, base + at).trim();
+  };
   var _bodyText = function (row) {
-    var ko = String((row && row.finding_text_ko) || "").trim();
-    var orig = String((row && row.finding_text) || "").trim();
+    var ko = _noAddr(String((row && row.finding_text_ko) || "").trim());
+    var orig = _noAddr(String((row && row.finding_text) || "").trim());
     return _isEn ? (orig || ko) : (ko || orig);
   };
   var _altText = function (row) {
-    var ko = String((row && row.finding_text_ko) || "").trim();
-    var orig = String((row && row.finding_text) || "").trim();
+    var ko = _noAddr(String((row && row.finding_text_ko) || "").trim());
+    var orig = _noAddr(String((row && row.finding_text) || "").trim());
     if (!ko || !orig) return "";
     if (_isEn && _HANGUL.test(orig)) return "";
     return _isEn ? ko : orig;
@@ -223,6 +239,12 @@
   // 도착 전에는 문서만 그리고, 도착하면 같은 목록을 다시 그린다. null = 아직
   // 모름(또는 실패) — 0건과 구분해야 "확인된 기록 없음" 문장을 언제 쓸지 갈린다.
   var LAST_INSP = null;
+  // [202 2026-12-23] 업체 사건(firm_event_timeline) — 일어난 날 순서·같은 실사 묶음·수입경보.
+  // null = 아직 모름(또는 실패·202 미적용) → 종전 목록(문서+실사)을 그대로 그린다(배포 순서 무관).
+  var LAST_EVENTS = null;
+  // [203 2026-12-24] 국내(식약처) 기록 — firm_mfds_timeline(회수·행정처분·GMP 실사 + 오늘 기준 유효한 적합판정).
+  // null = 아직 모름(또는 실패·203 미적용) → 국내 칸 없이 종전 화면 그대로(배포 순서 무관).
+  var LAST_MFDS = null;
   var LAST_NAME = "";
   var filterable = false;
 
@@ -628,7 +650,7 @@
     main.className = "fp-doc-row-main";
     main.appendChild(el("span", "fp-doc-date", doc.published_date || ""));
     main.appendChild(el("span", "fp-tl-when", _t("공개")));      // [P1.5-3] 날짜 종류
-    main.appendChild(el("span", "fp-tl-kind", _t("문서")));
+    main.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
     if (doc.source) main.appendChild(el("span", "fp-b", doc.source));
 
     var canExpand = (doc.public_obs_cnt || 0) > 0;
@@ -699,9 +721,423 @@
     return out;
   }
 
+  // ── [202 2026-12-23] 규제 이력(사건 순) ─────────────────────────────────────
+  // 싣는 기준(화면에는 쓰지 않는다 — 대표 지시 "설명은 빼라", 기준은 여기와 202 주석·PR 에):
+  //   실사·483 은 공장 번호(FEI)로 이어진 것만, 경고서한은 이 화면의 공개 문서와 같은 것만,
+  //   수입경보는 사건 업체 키·국가가 완전히 같고 같은 이름·국가의 다른 공장이 화면 밖에 없을 때만.
+  // ★같은 실사의 483 은 그 실사 안에 넣는다(same_inspection_as = "같은 실사", 인과 아님).
+  // ★화면 문서 중 사건으로 잡히지 않은 것(식약처·WHO 등, FEI 로 못 이은 483)과 사건에 없는
+  //   실사도 **빠뜨리지 않고** 종전 행으로 같은 시간축에 둔다 — 새 화면이 정보를 줄이면 안 된다.
+  // ★날짜는 그 날짜의 뜻과 함께 둔다: 실사 종료 · 공개 · 등재.
+  function evWhen(e) {
+    if (e.kind === "fda_import_alert") return _t("등재");
+    if (e.kind === "fda_warning_letter") return _t("공개");
+    if (e.kind === "fda_483" && !e.occurred_on) return _t("공개");
+    return _t("실사 종료");
+  }
+
+  function evSiteLine(e, manySites) {
+    var s = e.site;
+    if (s && (s.name || s.city || s.country)) {
+      var p = el("p", "fh-s");
+      var site = el("span", "fp-insp-site", s.name || "");
+      var loc = [s.city, s.state, s.country].filter(Boolean).join(", ");
+      if (loc) {
+        site.appendChild(document.createTextNode(" "));
+        site.appendChild(el("span", "loc", loc));
+      }
+      p.appendChild(site);
+      return p;
+    }
+    // 공장 번호가 없는 줄(경고서한·수입경보)만, 그리고 공장이 여럿일 때만 "어느 공장인지 모름"을 짧게.
+    if (!e.fei && manySites) return el("p", "fh-s", _t("공장 확인 안 됨"));
+    return null;
+  }
+
+  // 문서 줄은 **이 화면이 가진 문서**(LAST_DOCS)만 펼칠 수 있게 붙인다. 공장 번호로 이어진 483 이 이 화면
+  // 문서 밖이거나 사이트에 공개되지 않은 문서(doc_public=false)면 링크·펼치기 없이 사실 줄만 둔다.
+  function evDocBox(doc, head) {
+    var box = el("div", "fh-sub");
+    if (head) box.appendChild(el("p", "fh-sub-h", head));
+    if (doc) box.appendChild(buildDocRow(doc));
+    return box;
+  }
+
+  function gradeChip(code) {
+    code = String(code || "");
+    if (!code) return null;
+    return el("span", "fp-insp-grade " + code.toLowerCase(),
+      code + (INSP_GRADE_KO[code] ? " " + INSP_GRADE_KO[code] : ""));
+  }
+
+  function historyItems() {
+    var ev = (LAST_EVENTS && LAST_EVENTS.events) || [];
+    var manySites = Number((LAST_EVENTS && LAST_EVENTS.sites) || 0) > 1;
+    var docById = {};
+    (LAST_DOCS || []).forEach(function (d) { if (d && d.raw_signal_id) docById[d.raw_signal_id] = d; });
+    var usedDoc = {};
+    var insp = {};
+    var items = [];
+    ev.forEach(function (e) {
+      if (e.kind === "fda_inspection") {
+        var it = { at: e.at || "", e: e, kids: [] };
+        insp[e.event_id] = it;
+        items.push(it);
+      }
+    });
+    ev.forEach(function (e) {
+      if (e.kind === "fda_inspection") return;
+      if (e.kind === "fda_483" && e.same_inspection_as && insp[e.same_inspection_as]) {
+        insp[e.same_inspection_as].kids.push(e);
+      } else {
+        items.push({ at: e.at || "", e: e, kids: [] });
+      }
+      if (e.source_ref && docById[e.source_ref]) usedDoc[e.source_ref] = true;
+    });
+    // [203] 국내 기록 — 같은 문서(ref = raw_signal_id)의 종전 '문서' 행은 국내 줄로 대신한다.
+    mfdsItems().forEach(function (it) {
+      items.push(it);
+      (it.rs || [it.e]).forEach(function (e) { if (e && e.ref) usedDoc[e.ref] = true; });
+    });
+    // 국내 기록(203)이 도착했으면 거기에 없는 식약처 문서는 공개 지적이 하나도 없는 문서다(검토에서 뺀 지적만 남음)
+    // — 프로파일은 그런 문서도 건수와 함께 돌려주므로 여기서 뺀다. 203 이 없을 때(404·실패)는 종전 그대로.
+    // ★식약처 문서 종류는 지금 회수·처분·GMP 실사 셋뿐이고 203 이 셋 모두 돌려준다(2026-12-24 운영 1,572건 일치).
+    //   프로파일 응답엔 document_type 이 없어 종류로 좁히지 못한다 — 식약처 새 문서 종류를 더할 때 203 도 함께 넓혀라.
+    //   안 그러면 이 줄이 새 종류 문서를 조용히 숨긴다.
+    var mfdsRef = null;
+    if (LAST_MFDS && Array.isArray(LAST_MFDS.events)) {
+      mfdsRef = {};
+      LAST_MFDS.events.forEach(function (e) { if (e && e.ref) mfdsRef[e.ref] = true; });
+    }
+    // 사건으로 잡히지 않은 화면 문서 — 종전 행 그대로.
+    (LAST_DOCS || []).forEach(function (d) {
+      if (d && d.raw_signal_id && usedDoc[d.raw_signal_id]) return;
+      if (mfdsRef && d && d.source === "MFDS" && !mfdsRef[d.raw_signal_id || ""]) return;
+      items.push({ at: d.published_date || "", doc: d });
+    });
+    // 사건에 없는 실사(063 에만 있는 것) — 종전 행 그대로. 실사 종료일·판정이 같으면 같은 실사로 본다.
+    var seen = {};
+    ev.forEach(function (e) { if (e.kind === "fda_inspection") seen[(e.at || "") + "|" + (e.verdict || "")] = true; });
+    ((LAST_INSP && LAST_INSP.inspections) || []).forEach(function (r) {
+      var k = (r.inspection_end_date || "") + "|" + (r.classification_code || "");
+      if (seen[k]) return;
+      items.push({ at: r.inspection_end_date || "", insp: r });
+    });
+    items.sort(function (a, b) {
+      if (!a.at) return 1;
+      if (!b.at) return -1;
+      return a.at < b.at ? 1 : (a.at > b.at ? -1 : 0);
+    });
+    return { items: items, docById: docById, manySites: manySites };
+  }
+
+  function buildHistoryItem(it, ctx) {
+    if (it.doc) return buildDocRow(it.doc);
+    if (it.insp) return buildInspRow(it.insp);
+    if (it.kr) return buildMfdsItem(it, ctx);
+    var e = it.e;
+    var row = el("div", "fh-item");
+    var d = el("div", "fh-d", e.at || "");
+    d.appendChild(el("small", null, evWhen(e)));
+    row.appendChild(d);
+    var b = el("div", "fh-b");
+    var t = el("p", "fh-t");
+    if (e.kind === "fda_483" && !e.same_inspection_as) {
+      // [2026-12-23 지시] 실사 기록 없이 483 만 있는 묶음 — 실사로 세지 않으므로 표지·제목도 483.
+      // 날짜(실사 종료일)와 '실사 종료' 표기는 그대로, 판정 칩·'판정 자료 없음'은 두지 않는다.
+      t.appendChild(el("span", "fp-tl-kind insp", "483"));
+      t.appendChild(document.createTextNode(_t("FDA 483")));
+    } else if (e.kind === "fda_inspection" || e.kind === "fda_483") {
+      t.appendChild(el("span", "fp-tl-kind insp", _t("실사")));
+      t.appendChild(document.createTextNode(_t("FDA 실사")));
+      var g = gradeChip(e.kind === "fda_inspection" ? e.verdict : (e.same_inspection_as ? e.verdict : ""));
+      if (g) t.appendChild(g);
+    } else if (e.kind === "fda_import_alert") {
+      t.appendChild(el("span", "fp-tl-kind", _t("수입경보")));
+      t.appendChild(document.createTextNode(_t("FDA 수입경보 {n}", { n: e.alert_no || "" })));
+      // '현재'라고 단정하지 않는다 — 원장이 마지막으로 확인한 날짜로 적는다(없으면 붙이지 않는다).
+      if (e.active === true && e.listed_as_of) {
+        t.appendChild(el("span", "fh-act", _t("{date} 기준 등재", { date: e.listed_as_of })));
+      }
+    } else {
+      t.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
+      t.appendChild(document.createTextNode(_t("FDA 경고서한")));
+    }
+    b.appendChild(t);
+    var s = evSiteLine(e, ctx.manySites);
+    if (s) b.appendChild(s);
+    if (e.kind === "fda_483") {
+      b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
+    } else if (e.kind === "fda_warning_letter") {
+      if (ctx.docById[e.source_ref]) b.appendChild(evDocBox(ctx.docById[e.source_ref], ""));
+    }
+    it.kids.forEach(function (k) {
+      b.appendChild(evDocBox(ctx.docById[k.source_ref], _t("483 · {date} 공개", { date: k.published_on || "" })));
+    });
+    row.appendChild(b);
+    return row;
+  }
+
+  // ── [203 2026-12-24] 국내(식약처) 기록 ─────────────────────────────────────
+  // 싣는 기준(화면에는 쓰지 않는다 — 기준은 여기와 203 주석·PR 에):
+  //   회수·행정처분·GMP 실사 = 이 화면 업체의 공개 문서만(203 이 공개 조건을 건다). 적합판정 = 오늘 기준 유효한 것만.
+  // ★회수는 같은 날·같은 사유를 한 줄로 묶는다('식약처 회수 · N품목'). 품목마다 '품목 정보 ↗'(품목 번호가 있을 때만),
+  //   묶음마다 한 번 '식약처 회수 목록 ↗'. '원문'이라는 말은 쓰지 않는다(회수 문서 원본 주소가 따로 없다).
+  // ★행정처분은 처분 줄(○)을 늘 다 보이고, 대상 품목 줄만 합쳐 5줄을 넘는 부분을 접는다(접힌 줄도 DOM 에 둔다,
+  //   줄 중간에서 자르지 않는다). 글머리 '○'·'[1]'만 화면에서 뗀다.
+  // ★영문은 제목·날짜·영문 문장(text_en)만 — 제품명·처분명·주소는 원천이 국문뿐이라 싣지 않는다(로마자 지어내기 금지).
+  var MFDS_FOLD = 10;          // 국내 기록이 있는 화면의 첫 화면 줄 수
+  var SANCTION_SHOW = 5;       // 행정처분 처분+대상 품목 줄 상한(처분 줄은 상한과 무관하게 늘 보임)
+  var NEDRUG_ITEM = "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=";
+  var NEDRUG_RECALLS = "https://nedrug.mfds.go.kr/pbp/CCBAI01";
+  var _BULLET = /^\s*(○|\[\d+\]|\d+\)|\*)\s*/;
+
+  function mfdsEvents() { return (LAST_MFDS && LAST_MFDS.events) || []; }
+  function mfdsCerts() { return (activeCat || !LAST_MFDS) ? [] : (LAST_MFDS.certs || []); }
+  function historyMode() {
+    if (activeCat) return false;
+    return !!((LAST_EVENTS && (LAST_EVENTS.events || []).length) || mfdsEvents().length || mfdsCerts().length);
+  }
+
+  function mfdsItems() {
+    var out = [], idx = {};
+    mfdsEvents().forEach(function (e) {
+      if (e.kind === "mfds_recall") {
+        var k = (e.published_on || "") + "|" + (e.reason || "");
+        if (e.reason && Object.prototype.hasOwnProperty.call(idx, k)) { out[idx[k]].rs.push(e); return; }
+        if (e.reason) idx[k] = out.length;
+        out.push({ at: e.published_on || "", kr: "recall", rs: [e] });
+      } else if (e.kind === "mfds_gmp_inspection") {
+        out.push({ at: e.inspected_on || e.published_on || "", kr: "gmp", e: e });
+      } else if (e.kind === "mfds_admin_action") {
+        out.push({ at: e.published_on || "", kr: "admin", e: e });
+      }
+    });
+    return out;
+  }
+
+  // 화면에 실을 문장 — 국문 화면은 국문, 영문 화면은 영문만(국문이 섞인 영문 값은 싣지 않는다).
+  function mfdsText(e) {
+    if (_isEn) {
+      var en = String((e && e.text_en) || "").trim();
+      return _HANGUL.test(en) ? "" : en;
+    }
+    return String((e && e.text_ko) || "").trim();
+  }
+
+  function firstLine(s) {
+    var line = String(s || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean)[0] || "";
+    return line.replace(_BULLET, "");
+  }
+
+  function extLink(href, text) {
+    var a = el("a", "fh-ext", text);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function mfdsDate(main, subs) {
+    var d = el("div", "fh-d" + (subs.length > 1 ? " two" : ""), main || "");
+    subs.forEach(function (s) { d.appendChild(el("small", null, s)); });
+    return d;
+  }
+
+  // 제목 줄을 누르면 줄임(1~2줄)을 풀고 숨긴 덧붙임(품목 목록·문서)을 연다.
+  function mfdsToggle(row, title, label, extra) {
+    title.appendChild(el("span", "fh-chev", "▸"));
+    makeClickableRow(title, label, function () {
+      var open = row.classList.toggle("open");
+      title.lastChild.textContent = open ? "▾" : "▸";
+      if (extra) extra.hidden = !open;
+    });
+  }
+
+  function sanctionList(text) {
+    var lines = String(text || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var isS = lines.map(function (x) { return /^○/.test(x); });
+    var nS = isS.filter(Boolean).length;
+    var budget = Math.max(0, SANCTION_SHOW - nS);
+    var show = lines.map(function (x, i) {
+      if (lines.length <= SANCTION_SHOW || isS[i]) return true;
+      if (budget > 0) { budget -= 1; return true; }
+      return false;
+    });
+    var hidden = show.filter(function (v) { return !v; }).length;
+    var box = el("div", "fh-kr-a");
+    var ul = el("ul");
+    lines.forEach(function (x, i) {
+      var li = el("li", isS[i] || !nS ? null : "sub", x.replace(_BULLET, ""));
+      if (!show[i]) li.hidden = true;
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if (hidden) {
+      var more = el("button", "fh-kr-more", _t("대상 품목 {n}줄 더 보기", { n: hidden }));
+      more.type = "button";
+      more.addEventListener("click", function () {
+        Array.prototype.forEach.call(ul.children, function (li) { li.hidden = false; });
+        if (more.parentNode) more.parentNode.removeChild(more);
+      });
+      box.appendChild(more);
+    }
+    return box;
+  }
+
+  function buildMfdsItem(it, ctx) {
+    var row = el("div", "fh-item kr");
+    var b = el("div", "fh-b");
+    var t = el("p", "fh-t");
+    var extra = el("div", "fh-kr-x");
+    extra.hidden = true;
+    var hasExtra = false;
+    if (it.kr === "recall") {
+      var rs = it.rs;
+      var e0 = rs[0];
+      row.appendChild(mfdsDate(e0.published_on, [_t("공개")]));
+      t.appendChild(el("span", "fp-tl-kind", _t("회수")));
+      t.appendChild(document.createTextNode(rs.length > 1
+        ? _t("식약처 회수 · {n}품목", { n: rs.length }) : _t("식약처 회수")));
+      b.appendChild(t);
+      if (_isEn) {
+        var en = mfdsText(e0);
+        if (en) b.appendChild(el("p", "fh-kr-r c2", en));
+      } else {
+        var names = rs.map(function (e) { return e.product || ""; }).filter(Boolean);
+        if (names.length) b.appendChild(el("p", "fh-kr-p c2", names.join(", ")));
+        if (e0.reason) b.appendChild(el("p", "fh-kr-r c1", e0.reason));
+        var ul = el("ul", "fh-kr-open");
+        rs.forEach(function (e) {
+          if (!e.product) return;
+          var li = el("li");
+          li.appendChild(el("b", null, e.product));
+          if (e.item_seq && /^\d{1,12}$/.test(String(e.item_seq))) {
+            li.appendChild(document.createTextNode(" · "));
+            li.appendChild(extLink(NEDRUG_ITEM + encodeURIComponent(e.item_seq), _t("품목 정보 ↗")));
+          }
+          ul.appendChild(li);
+        });
+        if (ul.children.length) extra.appendChild(ul);
+        var lp = el("p", "fh-kr-r");
+        lp.appendChild(extLink(NEDRUG_RECALLS, _t("식약처 회수 목록 ↗")));
+        extra.appendChild(lp);
+        hasExtra = true;
+      }
+    } else if (it.kr === "admin") {
+      var e = it.e;
+      row.appendChild(mfdsDate(e.published_on, [_t("공개")]));
+      t.appendChild(el("span", "fp-tl-kind", _t("처분")));
+      t.appendChild(document.createTextNode(_t("식약처 행정처분")));
+      b.appendChild(t);
+      if (_isEn) {
+        var ena = mfdsText(e);
+        if (ena) b.appendChild(el("p", "fh-kr-r c2", ena));
+      } else {
+        if (e.sanction) b.appendChild(sanctionList(e.sanction));
+        var why = firstLine(e.text_ko);
+        if (why) b.appendChild(el("p", "fh-kr-r c1", why));
+      }
+    } else {
+      var g = it.e;
+      row.appendChild(g.inspected_on
+        ? mfdsDate(g.inspected_on, [_t("실사일"), _t("{date} 공개", { date: g.published_on || "" })])
+        : mfdsDate(g.published_on, [_t("공개")]));
+      t.appendChild(el("span", "fp-tl-kind insp", _t("실사")));
+      t.appendChild(document.createTextNode(_t("식약처 GMP 실사")));
+      b.appendChild(t);
+      // 지적이 여럿인 실사는 첫 지적 한 가지만 두 줄로 보이고 건수를 붙인다 — 이어 붙이면 문장이 끊긴 채 넘친다.
+      // 나머지 지적은 펼친 칸의 문서 상자(지적 펼치기)에 그대로 있다.
+      var gall = mfdsText(g);
+      var gt = firstLine(gall);
+      var gdoc = ctx.docById[g.ref || ""];
+      var gn = Number((gdoc && gdoc.public_obs_cnt) || 0)
+        || String(gall).split(/\n+/).filter(function (x) { return x.trim(); }).length;
+      if (gt) b.appendChild(el("p", "fh-kr-r c2", gt));
+      if (gt && gn > 1) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
+    }
+    if (it.kr !== "recall") {
+      var doc = ctx.docById[(it.e && it.e.ref) || ""];
+      if (doc) { extra.appendChild(evDocBox(doc, "")); hasExtra = true; }
+    }
+    var clamped = Array.prototype.some.call(b.children, function (c) { return /(^| )c[12]( |$)/.test(c.className || ""); });
+    if (hasExtra || clamped) {
+      b.appendChild(extra);
+      mfdsToggle(row, t, _t("{date} 식약처 기록 펼치기", { date: it.at || "" }), extra);
+    }
+    row.appendChild(b);
+    return row;
+  }
+
+  function buildCertRow(c) {
+    var row = el("div", "fh-item kr");
+    row.appendChild(mfdsDate(c.valid_until || "", [_t("까지 유효")]));
+    var b = el("div", "fh-b");
+    var t = el("p", "fh-t");
+    t.appendChild(el("span", "fp-tl-kind", _t("적합판정")));
+    t.appendChild(document.createTextNode(_t("식약처 GMP 적합판정")));
+    b.appendChild(t);
+    if (!_isEn) {
+      var head = [c.product_kind, c.dosage_group].filter(Boolean).join(" · ");
+      var line = [head, c.address].filter(Boolean).join(" · ");
+      if (line) b.appendChild(el("p", "fh-s", line));
+    }
+    row.appendChild(b);
+    return row;
+  }
+
+  function renderHistory() {
+    var h = historyItems();
+    var certs = mfdsCerts();
+    docsEl.classList.add("fh");
+    if (!h.items.length && !certs.length) {
+      docsEl.appendChild(el("p", "fp-empty", _t("표시할 기록이 없습니다.")));
+      return;
+    }
+    if (certs.length) {
+      docsEl.appendChild(el("h3", "fh-year", _t("현재 유효")));
+      certs.forEach(function (c) { docsEl.appendChild(buildCertRow(c)); });
+    }
+    // [203] 국내 기록이 있는 화면만 최근 10줄 + '더 보기'(나머지도 DOM 에 둔다). 해외만 있는 화면은 종전 그대로.
+    var limit = mfdsEvents().length ? MFDS_FOLD : 0;
+    var host = docsEl, fold = null;
+    var year = "";
+    h.items.forEach(function (it, i) {
+      if (limit && i === limit) {
+        fold = el("div", "fh-fold");
+        fold.hidden = true;
+        docsEl.appendChild(fold);
+        host = fold;
+      }
+      var y = (it.at || "").slice(0, 4);
+      if (y && y !== year) {
+        year = y;
+        host.appendChild(el("h3", "fh-year", y));
+      }
+      host.appendChild(buildHistoryItem(it, h));
+    });
+    if (fold) {
+      var more = el("button", "fh-more", _t("더 보기 · {n}건", { n: h.items.length - limit }));
+      more.type = "button";
+      more.addEventListener("click", function () {
+        fold.hidden = false;
+        if (more.parentNode) more.parentNode.removeChild(more);
+      });
+      docsEl.appendChild(more);
+    }
+  }
+
   function renderTimeline() {
     if (!docsEl) return;
     docsEl.innerHTML = "";
+    docsEl.classList.remove("fh");
+    // 분류 필터가 걸리면 문서만 좁혀 보는 종전 목록(사건에는 분류가 없다).
+    if (historyMode()) {
+      renderHistory();
+      renderInspSummary();
+      return;
+    }
+    renderInspSummary();
     var rows = timelineEntries();
     if (!rows.length) {
       docsEl.appendChild(el("p", "fp-empty", activeCat
@@ -961,51 +1397,90 @@
   // (누적 합계·OAI 건수는 시간축 위에서는 읽히지 않는다.)
   function renderInspections(data) {
     var d = data || {};
-    var t = d.totals || {};
-    var scope = d.scope || {};
-    var total = Number(t.inspections || 0);
-    // 범위 문자열 — "없음"을 말할 때도 쓰므로 scope 에서만 만든다(하드코딩 금지).
-    var range = "";
-    if (scope.fiscal_year_min && scope.fiscal_year_max) {
-      range = _t("FY{min}~FY{max} FDA 의약품 GMP 실사",
-        { min: scope.fiscal_year_min, max: scope.fiscal_year_max });
-    }
-    // ★상한을 넘는 분은 타임라인에서도 자른다 — 요약이 말하는 건수와 목록의 줄 수가
-    //   어긋나면 어느 쪽이 맞는지 알 수 없게 된다. 자른 사실은 아래 각주가 밝힌다.
-    LAST_INSP = { inspections: (d.inspections || []).slice(0, INSP_ROWS) };
+    // ★상한을 넘는 분은 타임라인에서도 자른다 — 요약이 말하는 건수와 목록의 줄 수가 어긋나지 않게.
+    LAST_INSP = { inspections: (d.inspections || []).slice(0, INSP_ROWS), totals: d.totals || {} };
     renderTimeline();
+  }
 
-    if (total === 0) {
-      // ★"실사 기록 없음"이 아니라 "**확인된** 기록 없음 + 범위"다. 이 표는 FY2020
-      //   이후 GMP 실사만 담으므로 범위 없는 부재 단정은 거짓이 된다(부재 어휘 규율).
-      //   범위 문자열조차 없으면(구버전 응답) 아무 말도 하지 않는다 — 좁힐 수 없는
-      //   부재 문장을 싣지 않는다.
-      if (inspSubEl) {
-        inspSubEl.textContent = range
-          ? _t("확인된 {range} 기록이 없습니다. 그 이전 실사나 다른 유형의 실사는 이 범위 밖입니다.", { range: range })
-          : "";
-      }
-      if (inspNoteEl) { inspNoteEl.textContent = ""; inspNoteEl.hidden = true; }
-      return;
+  // 요약 한 줄 — "실사 N건 · (사업장 N곳) · 중대 지적(OAI) N건 · 처음 ~ 마지막".
+  // [202] 사건 이력을 그릴 때는 그 이력에 놓인 실사로 센다(목록과 요약이 같은 것을 말하게).
+  // 설명 문장(범위·부재)은 싣지 않는다(대표 지시 2026-12-23) — 0건이면 아무 말도 하지 않는다.
+  function renderInspSummary() {
+    if (inspNoteEl) { inspNoteEl.textContent = ""; inspNoteEl.hidden = true; }
+    if (!inspSubEl) return;
+    var total = 0, oai = 0, sites = 0, first = "", last = "";
+    if (historyMode()) {
+      // 이력에 실제로 놓인 실사(사건 + 사건에 없어 종전 행으로 남은 실사)를 센다. 기간은 실사만이 아니라
+      // **이력 전체**(첫 줄 ~ 마지막 줄) — 바로 아래 줄들과 어긋나 보이지 않게(2026-12-23 지시).
+      historyItems().items.forEach(function (it) {
+        if (it.at && (!first || it.at < first)) first = it.at;
+        if (it.at && (!last || it.at > last)) last = it.at;
+        var at = "", code = "";
+        if (it.e && it.e.kind === "fda_inspection") { at = it.e.at || ""; code = it.e.verdict || ""; }
+        else if (it.insp) { at = it.insp.inspection_end_date || ""; code = it.insp.classification_code || ""; }
+        else return;
+        total += 1;
+        if (code === "OAI") oai += 1;
+      });
+      sites = Math.max(Number((LAST_EVENTS && LAST_EVENTS.sites) || 0),
+                       Number((LAST_INSP && LAST_INSP.totals && LAST_INSP.totals.sites) || 0));
+    } else if (LAST_INSP && LAST_INSP.totals) {
+      var t = LAST_INSP.totals;
+      total = Number(t.inspections || 0);
+      oai = Number(t.oai || 0);
+      sites = Number(t.sites || 0);
+      first = t.first_inspection_end_date || "";
+      last = t.last_inspection_end_date || "";
     }
-    if (inspSubEl) {
-      var sub_ = _t("실사 {n}건", { n: total });
-      if (Number(t.sites || 0) > 1) sub_ += _t(" · 사업장 {n}곳", { n: t.sites });
-      sub_ += _t(" · 중대 지적(OAI) {n}건", { n: Number(t.oai || 0) });
-      if (t.first_inspection_end_date && t.last_inspection_end_date) {
-        sub_ += " · " + t.first_inspection_end_date + " ~ " + t.last_inspection_end_date;
-      }
-      inspSubEl.textContent = sub_;
+    // [203] 국내 기록 건수(묶기 전 문서 수) · 유효한 적합판정 곳 수 — 0 인 항목은 적지 않는다.
+    var kr = [];
+    if (historyMode()) {
+      var nR = 0, nA = 0, nG = 0;
+      mfdsEvents().forEach(function (e) {
+        if (e.kind === "mfds_recall") nR += 1;
+        else if (e.kind === "mfds_admin_action") nA += 1;
+        else if (e.kind === "mfds_gmp_inspection") nG += 1;
+      });
+      if (nR) kr.push(_t("회수 {n}건", { n: nR }));
+      if (nA) kr.push(_t("행정처분 {n}건", { n: nA }));
+      if (nG) kr.push(_t("식약처 GMP 실사 {n}건", { n: nG }));
+      var nC = mfdsCerts().length;
+      if (nC) kr.push(_t("적합판정 {n}곳", { n: nC }));
     }
-    if (inspNoteEl) {
-      var note = "";
-      if (total > INSP_ROWS) {
-        note += _t("실사는 최근 {rows}건만 시간축에 올렸습니다(전체 {total}건). ", { rows: INSP_ROWS, total: total });
-      }
-      if (range) note += _t("실사 범위: {range} — 그 이전 실사는 담겨 있지 않습니다.", { range: range });
-      inspNoteEl.textContent = note;
-      inspNoteEl.hidden = !note;
+    if (!total && !kr.length) { inspSubEl.textContent = ""; return; }
+    var sub_ = "";
+    if (total) {
+      sub_ = _t("실사 {n}건", { n: total });
+      if (sites > 1) sub_ += _t(" · 사업장 {n}곳", { n: sites });
+      if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
+    if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
+    if (first && last) sub_ += " · " + first + " ~ " + last;
+    inspSubEl.textContent = sub_;
+  }
+
+  // [202] firm_event_timeline — 실패(미적용 404 포함)하면 LAST_EVENTS 는 null 로 남고 종전 목록 그대로.
+  function fetchFirmEvents(firmKey) {
+    return _fetchT(rpcEndpoint("firm_event_timeline"), {
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_firm_key: firmKey }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error("firm_event_timeline " + r.status);
+      return r.json();
+    });
+  }
+
+  // [203] firm_mfds_timeline — 실패(미적용 404 포함)하면 LAST_MFDS 는 null 로 남고 종전 화면 그대로.
+  function fetchFirmMfds(firmKey) {
+    return _fetchT(rpcEndpoint("firm_mfds_timeline"), {
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_firm_key: firmKey }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error("firm_mfds_timeline " + r.status);
+      return r.json();
+    });
   }
 
   function fetchInspectionHistory(firmKey) {
@@ -1016,6 +1491,65 @@
     }).then(function (r) {
       if (!r.ok) throw new Error("fda_inspection_firm " + r.status);
       return r.json();
+    });
+  }
+
+  // [빈 프로필 2026-12-24] 공개 지적 문서가 없는 업체도 실사·이력·국내 기록이 있으면 업체 화면이다.
+  // 세 요청을 모두 기다린 뒤 판정한다 — 끝나기 전에 '없는 업체'를 띄우지 않는다.
+  // 기록이 하나라도 있으면 그린다 / 셋 다 성공했는데 비었으면 '없는 업체' / 비었는데 실패가 섞이면 '준비 중'.
+  function settle(p) {
+    return p.then(function (v) { return { ok: true, v: v }; }, function () { return { ok: false, v: null }; });
+  }
+  function inspRows(insp) {
+    return insp && typeof insp === "object" && Array.isArray(insp.inspections) ? insp.inspections : [];
+  }
+  function eventRows(ev) {
+    return ev && typeof ev === "object" && Array.isArray(ev.events) ? ev.events : [];
+  }
+  function krValid(kr) {
+    return !!(kr && typeof kr === "object" && Array.isArray(kr.events) && Array.isArray(kr.certs));
+  }
+  function recordsName(insp, ev, firmKey) {
+    var rows = inspRows(insp);
+    for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i].legal_name) return rows[i].legal_name;
+    var evs = eventRows(ev);
+    for (var j = 0; j < evs.length; j++) if (evs[j] && evs[j].site && evs[j].site.name) return evs[j].site.name;
+    return firmKey;
+  }
+  function hideProfileBlocks() {
+    // author CSS 의 display 가 hidden 속성을 이기므로 style 로 접는다.
+    statsEl.style.display = "none";
+    [catEl, yearEl].forEach(function (n) {
+      var sec = n && n.closest ? n.closest("section") : null;
+      if (sec) sec.style.display = "none";
+    });
+  }
+  function loadRecordsOnly(firmKey) {
+    return Promise.all([
+      settle(fetchInspectionHistory(firmKey)),
+      settle(fetchFirmEvents(firmKey)),
+      settle(fetchFirmMfds(firmKey)),
+    ]).then(function (out) {
+      var insp = out[0], ev = out[1], kr = out[2];
+      var has = inspRows(insp.v).length > 0 || eventRows(ev.v).length > 0 ||
+        (krValid(kr.v) && (kr.v.events.length > 0 || kr.v.certs.length > 0));
+      if (!has) {
+        if (insp.ok && ev.ok && kr.ok) {
+          showState("notfound");
+        } else {
+          showState("error");
+        }
+        return;
+      }
+      var name = recordsName(insp.v, ev.v, firmKey);
+      renderAll({ display_name: name, totals: {}, by_category: [], repeats: [], by_year: [], documents: [] });
+      hideProfileBlocks();
+      if (insp.ok) LAST_INSP = { inspections: inspRows(insp.v).slice(0, INSP_ROWS), totals: (insp.v || {}).totals || {} };
+      if (ev.ok && Array.isArray((ev.v || {}).events)) LAST_EVENTS = ev.v;
+      if (krValid(kr.v)) LAST_MFDS = kr.v;
+      renderTimeline();
+      showState("content");
+      initWatchlist(firmKey, name);
     });
   }
 
@@ -1038,8 +1572,7 @@
         // 013 은 미존재 firm_key 에도 에러 없이 빈 구조(display_name "")를 반환한다
         // (계약, 013_findings_firm_key.sql §(C) 참조) — 그 경우만 "찾을 수 없음".
         if (!data || typeof data !== "object" || !(data.display_name || "")) {
-          showState("notfound");
-          return;
+          return loadRecordsOnly(firmKeyParam);
         }
         renderAll(data);
         showState("content");
@@ -1051,6 +1584,22 @@
         fetchInspectionHistory(firmKeyParam)
           .then(function (insp) { renderInspections(insp); })
           .catch(function () { /* 조용히 숨김 유지 */ });
+        fetchFirmEvents(firmKeyParam)
+          .then(function (ev) {
+            if (ev && typeof ev === "object" && Array.isArray(ev.events)) {
+              LAST_EVENTS = ev;
+              renderTimeline();
+            }
+          })
+          .catch(function () { /* 종전 목록 유지 */ });
+        fetchFirmMfds(firmKeyParam)
+          .then(function (kr) {
+            if (kr && typeof kr === "object" && Array.isArray(kr.events) && Array.isArray(kr.certs)) {
+              LAST_MFDS = kr;
+              renderTimeline();
+            }
+          })
+          .catch(function () { /* 국내 칸 없이 종전 화면 */ });
       })
       .catch(function () {
         // RPC 404(013 미적용 라이브)·network 실패 — "찾을 수 없음"이 아니라 "준비 중".

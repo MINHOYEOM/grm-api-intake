@@ -118,5 +118,24 @@ class CollectHcRegressionTest(unittest.TestCase):
         self.assertEqual([it.document_id for it in items], ["hc-4"])
 
 
+
+class IssueQualityTierTest(unittest.TestCase):
+    """등급이 빈 공지는 Issue 칸의 품질 분류어로 Tier 를 정한다(hc-82902 원문)."""
+
+    BLOB = ("ANTICOAGULANT SODIUM CITRATE SOLUTION, USP 4g/100mL and Potential Bag Leaks "
+            "ANTICOAGULANT SODIUM CITRATE SOLUTION, USP Product quality - Packaging").lower()
+
+    def test_product_quality_issue_without_class_is_tier2(self):
+        self.assertEqual(hc._signal_tier("", self.BLOB), "Tier 2")
+
+    def test_shortage_importation_packaging_stays_tier1(self):
+        blob = ("Importation of US-Authorized Vasopressin Injection, USP, 20 units/mL "
+                "Vasopressin Product safety - Packaging - Supply").lower()
+        self.assertEqual(hc._signal_tier("", blob), "Tier 1")
+
+    def test_recall_class_still_wins(self):
+        self.assertEqual(hc._signal_tier("Type I", self.BLOB), "Tier 3")
+
+
 if __name__ == "__main__":
     unittest.main()

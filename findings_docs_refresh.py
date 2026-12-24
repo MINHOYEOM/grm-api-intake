@@ -74,6 +74,11 @@ RPC_NAME = "findings_search"
 DEFAULT_OUT = Path(__file__).resolve().parent / "web" / "data" / "findings_docs.json"
 
 DEFAULT_MIN_FINDINGS = 3
+# [12-23] 이미 공개된 문서 페이지는 지적이 임계 아래로 줄어도 1건이라도 남으면 계속 싣는다
+# (apply_thickness_gate 의 previously_paged). 그 몫이 실린 문서의 이 비율을 넘으면 문서가
+# 얇아진 게 아니라 상류 데이터 모양이 바뀐 것으로 보고 아무것도 쓰지 않는다 — 면제 과반
+# 안전장치와 같은 계열이다. 12-23 실측은 6/약 2,600장(0.2%)이다.
+RETAINED_MAX_FRACTION = 0.05
 DEFAULT_PAGE_SIZE = 100
 
 
@@ -90,6 +95,10 @@ PAGE_PACING_SEC = 0.3
 # 연달아 친 것이 문제라, 시간을 두고 다시 치면 대개 지나간다. 그래도 남으면 종전대로
 # 전면 중단한다(부분 스냅샷은 만들지 않는다).
 DEFERRED_RETRY_COOLDOWNS_SEC = (30.0, 90.0)
+
+# [12-24] 읽는 사이 DB 가 바뀌면(GRM API Intake (Daily) 가 같은 시각에 문서를 넣거나 숨김) 날짜순
+# 페이지 경계가 밀린다. 다시 읽기 전 식히는 시간(라운드마다). 수집 런은 약 15분이라 두세 번이면 끝난다.
+SNAPSHOT_REREAD_COOLDOWNS_SEC = (120.0, 300.0)
 
 # document_id 가 그대로 URL 경로가 된다 — 안전하지 않은 값은 페이지를 만들지 않는다.
 _SLUG_OK = re.compile(r"^[A-Za-z0-9._-]{1,120}$")
@@ -354,13 +363,46 @@ def check_firm_record_parity(reported: "int | None", seen: set[str],
                          f"(예: {sorted(missing)[:3]}). 아무것도 쓰지 않습니다.")
 
 
+def previously_paged_ids(path: Path, log=None) -> set[str]:
+    """직전에 커밋된 정본에 페이지가 있던 문서 id.
+
+    · 파일이 **없으면** 경고하고 빈 집합(유지 없이 종전 규칙). 처음 만드는 정본이거나 경로가
+      바뀐 경우라, 막으면 첫 생성이 불가능하다. 워크플로 요약에 보이도록 ::warning:: 으로 찍는다.
+    · 파일이 **있는데 못 읽거나 문서가 0건이면 멈춘다** — 그대로 가면 이미 공개된 얇은 문서들이
+      조용히 빠지고, 몇 장뿐이라 문서 수 축소 게이트(10%)도 못 잡는다.
+    """
+    if not path.exists():
+        msg = (f"::warning::직전 정본이 없습니다({path}) — 이미 실린 문서 유지 규칙 없이 "
+               f"새 문서 기준으로만 거릅니다.")
+        (log or print)(msg)
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        ids = {str(d.get("document_id") or "") for d in data.get("documents") or []} - {""}
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        raise SystemExit(f"직전 정본을 읽지 못했습니다({path}: {type(exc).__name__}: {exc}) — "
+                         f"이미 실린 문서가 조용히 빠질 수 있어 아무것도 쓰지 않습니다.")
+    if not ids:
+        raise SystemExit(f"직전 정본에 문서가 0건입니다({path}) — 이미 실린 문서가 조용히 빠질 수 "
+                         f"있어 아무것도 쓰지 않습니다.")
+    return ids
+
+
 def apply_thickness_gate(docs: list[dict[str, Any]], *, min_findings: int,
-                         reject: Counter, log=None) -> list[dict[str, Any]]:
+                         reject: Counter, log=None,
+                         previously_paged: "set[str] | None" = None,
+                         retained: "list[str] | None" = None) -> list[dict[str, Any]]:
     """얇은 문서를 거르되, **임계가 소스를 통째로 지우는 경우는 면제**한다.
 
     판정은 수집한 데이터에서 파생한다 — 그 소스의 최대 지적 수가 임계 미만이면 임계는
     그 소스에 대해 얇음이 아니라 존재를 재고 있는 것이다(파일 상단 docstring 참조).
     손열거가 아니라 규칙이라 새 소스가 들어와도 자동으로 판정된다.
+
+    [12-23] ``previously_paged`` = 직전에 커밋된 정본에 페이지가 있던 문서 id. 임계는
+    **새 문서**에만 건다. 겹친 지적을 정리(superseded·not_finding)하면 3건이던 서한이 1~2건이
+    되는데, 그것만으로 공개된 페이지(브리프에 실린 서한 포함)가 404 가 되면 안 된다. 그런
+    문서는 지적이 1건이라도 남으면 계속 싣고 ``retained`` 에 id 를 적는다(침묵 금지). 지적이
+    0건이 된 문서는 document_view 단계에서 이미 빠진다.
     """
     peak: dict[str, int] = {}
     for d in docs:
@@ -380,12 +422,27 @@ def apply_thickness_gate(docs: list[dict[str, Any]], *, min_findings: int,
         for a in sorted(exempt):
             log(f"  · 임계 면제: {a} — 최대 지적 {peak[a]}건 < {min_findings}"
                 f"(임계가 이 소스를 통째로 지운다)")
+    prev = previously_paged or set()
     kept = []
+    held: list[str] = []
     for d in docs:
         if len(d["findings"]) >= min_findings or (d.get("agency") or "") in exempt:
             kept.append(d)
+        elif d.get("document_id") in prev:
+            kept.append(d)
+            held.append(d["document_id"])
         else:
             reject[f"국문 지적 {min_findings}건 미만"] += 1
+    if held and len(held) > len(kept) * RETAINED_MAX_FRACTION:
+        raise SystemExit(
+            f"임계 미만인데 이미 실려 있어 남긴 문서가 {len(held):,}/{len(kept):,}장입니다"
+            f"(상한 {RETAINED_MAX_FRACTION:.0%}) — 문서가 얇아진 것이 아니라 상류 데이터 모양이 "
+            f"바뀐 것으로 봅니다. 아무것도 쓰지 않습니다.")
+    if held and log:
+        log(f"  · 이미 실린 문서 유지: {len(held)}장 — 지적이 {min_findings}건 아래로 줄었지만 "
+            f"1건 이상 남음: {sorted(held)}")
+    if retained is not None:
+        retained.extend(sorted(held))
     return kept
 
 
@@ -416,35 +473,35 @@ def fetch_page(base_url: str, anon_key: str, page: int, page_size: int, log,
     raise last_exc
 
 
-def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
-                      page_size: int, log,
-                      firm_records: "dict[str, Any] | None" = None,
-                      ) -> tuple[list[dict[str, Any]], Counter]:
-    # 첫 장이 죽으면 pages 를 모르니 런 자체가 불가능하다 — 그래서 여기도 재시도를 거치고,
-    # 그래도 안 되면 예외를 그대로 올려 **아무것도 쓰지 않는다**(빈 정본은 페이지 수천
-    # 장을 지운다).
+def read_snapshot(base_url: str, anon_key: str, *, page_size: int, log) -> dict[str, Any]:
+    """공개 문서 전부를 한 번 읽는다 — 문서 id 마다 **한 번만** 담는다.
+
+    [12-24] `findings_search` 는 날짜 내림차순 + LIMIT/OFFSET 이라, 읽는 도중 새 문서가 들어오면
+    뒤 페이지가 한 칸씩 밀려 경계의 문서가 **다음 장에 또** 나온다. 12-24 08:13 실행은 같은
+    시각에 돈 수집(Daily, 08:03~08:18)과 겹쳐 3건이 두 번씩 담겼고(문서 3,827 = 실제 3,824),
+    `seen` 이 집합이라 총계 대조는 통과했다. 거꾸로 문서가 숨겨지면 경계 문서 하나를 건너뛴다.
+
+    같은 id 가 다시 오면 **나중에 읽은 쪽**을 남긴다 — 더 늦은 DB 상태라서다. 다만 겹침이
+    하나라도 있으면 그 스냅샷은 두 시점이 섞인 것이라 collect_documents 가 통째로 다시 읽는다.
+    문서 판정(document_view)·업체 기록·사유 집계는 여기서 하지 않는다 — 겹친 문서가 두 번
+    세이지 않도록 다 읽은 뒤 한 번만 한다."""
     first = fetch_page(base_url, anon_key, 1, page_size, log)
     pages = int(first.get("pages") or 1)
-    reject: Counter = Counter()
-    out: list[dict[str, Any]] = []
-    failures = 0
-
-    # [업체 축 2026-12-16] 받은 모든 공개 문서를 업체 기록 후보로도 모은다(두께 게이트와 무관).
-    seen: set[str] = set()
-    records: dict[str, dict[str, Any]] = {}
+    raw: dict[str, dict[str, Any]] = {}
+    no_id: list[dict[str, Any]] = []
+    dup = {"n": 0, "differ": 0, "ids": []}
 
     def absorb(resp: dict[str, Any]) -> None:
         for doc in resp.get("documents") or []:
             did = (doc.get("document_id") or "").strip()
-            if did:
-                seen.add(did)
-            rec = firm_record_view(doc)
-            if rec:
-                records[rec["document_id"]] = rec
-            # ★임계는 여기서 걸지 않는다 — 소스 전체의 분포를 봐야 판정할 수 있다.
-            view = document_view(doc, min_findings=1, reject=reject)
-            if view:
-                out.append(view)
+            if not did:
+                no_id.append(doc)          # document_view 가 사유로 센다
+                continue
+            if did in raw:
+                dup["n"] += 1
+                dup["differ"] += raw[did] != doc
+                dup["ids"].append(did)
+            raw[did] = doc
 
     absorb(first)
     deferred: list[int] = []
@@ -458,7 +515,7 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
             deferred.append(page)
             log(f"  ! page {page}/{pages} 즉시 재시도 {PAGE_ATTEMPTS}회 실패 — 끝에 다시 친다: {exc}")
         if page % 10 == 0:
-            log(f"  · {page}/{pages} 페이지 · 채택 {len(out)}건")
+            log(f"  · {page}/{pages} 페이지 · 문서 {len(raw)}건")
 
     # 미룬 장은 식힌 뒤 라운드마다 다시 친다. 끝내 못 읽은 장만 실패로 센다.
     for rnd, cool in enumerate(DEFERRED_RETRY_COOLDOWNS_SEC, 1):
@@ -477,13 +534,88 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
                 still.append(page)
                 log(f"  ! page {page}/{pages} 재조회 실패(라운드 {rnd}): {exc}")
         deferred = still
-    for page in deferred:
+
+    reported = (first.get("totals") or {}).get("documents")
+    reported_end = None
+    if reported is not None:
+        # 다 읽은 뒤 총계를 한 번 더 묻는다 — 처음과 다르면 읽는 사이 DB 가 바뀐 것이다.
+        time.sleep(PAGE_PACING_SEC)
+        reported_end = (fetch_page(base_url, anon_key, 1, page_size, log).get("totals") or {}).get("documents")
+    return {"first": first, "pages": pages, "raw": raw, "no_id": no_id, "dup": dup,
+            "failed_pages": deferred,
+            "reported": int(reported) if reported is not None else None,
+            "reported_end": int(reported_end) if reported_end is not None else None}
+
+
+def snapshot_drift(snap: dict[str, Any]) -> "str | None":
+    """읽는 사이 DB 가 바뀐 흔적. 없으면 None.
+
+    · 같은 문서가 두 번 왔다(새 문서가 들어와 페이지가 밀림)
+    · 처음과 끝의 공개 문서 총계가 다르다(넣음·숨김)
+    · 받은 서로 다른 문서 수가 처음 총계와 다르다(숨김으로 경계 문서를 건너뜀) — 못 읽은 장이
+      있으면 이 비교는 하지 않는다(그건 수집 실패로 따로 멈춘다)."""
+    why = []
+    if snap["dup"]["n"]:
+        why.append(f"같은 문서 {snap['dup']['n']}건이 두 번 옴(내용 다름 {snap['dup']['differ']}건, "
+                   f"예: {snap['dup']['ids'][:3]})")
+    rep, end = snap["reported"], snap["reported_end"]
+    if rep is not None and end is not None and rep != end:
+        why.append(f"공개 문서 총계가 읽는 사이 {rep:,} → {end:,}")
+    if rep is not None and not snap["failed_pages"] and len(snap["raw"]) + len(snap["no_id"]) != rep:
+        why.append(f"받은 문서 {len(snap['raw']) + len(snap['no_id']):,}건 ≠ 공개 문서 {rep:,}건")
+    return "; ".join(why) or None
+
+
+def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
+                      page_size: int, log,
+                      firm_records: "dict[str, Any] | None" = None,
+                      previously_paged: "set[str] | None" = None,
+                      retained: "list[str] | None" = None,
+                      ) -> tuple[list[dict[str, Any]], Counter]:
+    # 첫 장이 죽으면 pages 를 모르니 런 자체가 불가능하다 — 그래서 여기도 재시도를 거치고,
+    # 그래도 안 되면 예외를 그대로 올려 **아무것도 쓰지 않는다**(빈 정본은 페이지 수천
+    # 장을 지운다).
+    snap = read_snapshot(base_url, anon_key, page_size=page_size, log=log)
+    # [12-24] 읽는 사이 DB 가 바뀌었으면 식힌 뒤 통째로 다시 읽는다. 끝내 안정되지 않으면 멈춘다 —
+    # 두 시점이 섞인 스냅샷은 겹침만 걸러도 그 사이 들어온 문서가 빠져 있다(부분 스냅샷과 같다).
+    for rnd, cool in enumerate(SNAPSHOT_REREAD_COOLDOWNS_SEC, 1):
+        why = snapshot_drift(snap)
+        if not why or snap["failed_pages"]:
+            break
+        log(f"  ! 읽는 사이 DB 가 바뀜 — {why}. {cool:.0f}초 뒤 처음부터 다시 읽습니다"
+            f"(라운드 {rnd}/{len(SNAPSHOT_REREAD_COOLDOWNS_SEC)})")
+        time.sleep(cool)
+        snap = read_snapshot(base_url, anon_key, page_size=page_size, log=log)
+    why = None if snap["failed_pages"] else snapshot_drift(snap)
+    if why:
+        raise SystemExit(f"문서 스냅샷이 안정되지 않음 — {why}. 다시 읽기 "
+                         f"{len(SNAPSHOT_REREAD_COOLDOWNS_SEC)}회 뒤에도 같아 아무것도 쓰지 않습니다.")
+    if snap["dup"]["n"]:      # 못 읽은 장이 있어 위 판정을 건너뛴 경우에도 겹침은 남긴다
+        log(f"  · 겹쳐 온 문서 {snap['dup']['n']}건은 한 번만 담음")
+
+    first, pages = snap["first"], snap["pages"]
+    reject: Counter = Counter()
+    out: list[dict[str, Any]] = []
+    failures = 0
+    # [업체 축 2026-12-16] 받은 모든 공개 문서를 업체 기록 후보로도 모은다(두께 게이트와 무관).
+    seen: set[str] = set(snap["raw"])
+    records: dict[str, dict[str, Any]] = {}
+    for doc in [snap["raw"][k] for k in snap["raw"]] + snap["no_id"]:
+        rec = firm_record_view(doc)
+        if rec:
+            records[rec["document_id"]] = rec
+        # ★임계는 여기서 걸지 않는다 — 소스 전체의 분포를 봐야 판정할 수 있다.
+        view = document_view(doc, min_findings=1, reject=reject)
+        if view:
+            out.append(view)
+    for page in snap["failed_pages"]:
         failures += 1
         # ★실패도 사유로 센다. log 로만 흘리면 그 페이지에 있던 문서 100건이 조용히
         # 사라지고, 축소 게이트(10%)를 넘지 않으면 그대로 자동 머지된다.
         reject[f"페이지 조회 실패(문서 최대 {page_size}건 누락)"] += 1
 
-    out = apply_thickness_gate(out, min_findings=min_findings, reject=reject, log=log)
+    out = apply_thickness_gate(out, min_findings=min_findings, reject=reject, log=log,
+                               previously_paged=previously_paged, retained=retained)
 
     # ★한 장이라도 끝내 못 읽었으면(재시도 PAGE_ATTEMPTS 회 뒤에도) 스냅샷을 확정하지
     # 않는다. [2026-11-07] 한 장(문서 최대 100건)이 빠진 채 커밋됐는데 축소가 1.6% 라
@@ -943,10 +1075,13 @@ def main(argv: "list[str] | None" = None) -> int:
 
     base_url = _normalize_supabase_url(args.supabase_url)
     firm_rec: dict[str, Any] = {}
+    retained: list[str] = []
     docs, reject = collect_documents(base_url, args.supabase_anon_key,
                                      min_findings=args.min_findings,
                                      page_size=args.page_size, log=log,
-                                     firm_records=firm_rec)
+                                     firm_records=firm_rec,
+                                     previously_paged=previously_paged_ids(args.out, log),
+                                     retained=retained)
     firm_records = firm_rec.get("rows") or []
     mfds_enriched = enrich_mfds_attendees(base_url, args.supabase_anon_key, docs)
 
@@ -959,10 +1094,13 @@ def main(argv: "list[str] | None" = None) -> int:
             "documents": len(docs),
             "findings": sum(len(d["findings"]) for d in docs),
             "firm_records": len(firm_records),
+            "retained_below_floor": len(retained),
         },
         "by_agency": [{"v": a, "c": c} for a, c in sorted(by_agency.items())],
         # 뺀 것을 침묵시키지 않는다 — 화면(축 색인)도 이 숫자를 그대로 보여준다.
         "excluded": [{"reason": r, "documents": c} for r, c in sorted(reject.items())],
+        # [12-23] 지적이 임계 아래로 줄었지만 이미 공개돼 있어 남긴 문서(apply_thickness_gate).
+        "retained_below_floor": retained,
         "documents": docs,
         # [업체 축 2026-12-16] 개별 페이지가 없는 공개 문서(두께 게이트 미달 등) — 업체 페이지가
         # 그 업체의 공개 문서 전부를 싣도록 원문 링크 한 줄씩만 싣는다(firm_record_view).
@@ -1028,6 +1166,7 @@ def main(argv: "list[str] | None" = None) -> int:
     log(f"문서 {len(docs):,}건 · 지적 {payload['totals']['findings']:,}건")
     log(f"MFDS 실사자 표 보강 문서 {mfds_enriched:,}건")
     log(f"업체 기록(개별 페이지 없는 공개 문서) {len(firm_records):,}건")
+    log(f"이미 실린 문서 유지(지적 {args.min_findings}건 미만) {len(retained):,}건")
     for a, c in sorted(by_agency.items()):
         log(f"  {a}: {c:,}건")
     for r, c in sorted(reject.items()):

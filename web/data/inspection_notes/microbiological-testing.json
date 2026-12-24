@@ -15,7 +15,7 @@
       "quotes": [
         { "finding_id": "finding-407ca4a0a1932fd52a009f44", "raw_signal_id": "rawsig-b371a2de986695d447f927ff", "document_id": "ac5861265ee7", "source": "FDA Warning Letter",
           "firm": "Spa De Soleil, Inc.", "date": "2026-07-14",
-          "quote_ko": "귀사는 (b)(4) , 원료물질, 완제의약품의 (b)(4) 미생물 시험(예: 총균수, 부적합 미생물)에 (b)(4) 시스템을 사용했다. 그러나 이 시스템이 USP 공정서 시험법과 동등하거나 그보다 우수하며 의도된 용도에 적합함을 입증하지 못했다.",
+          "quote_ko": "귀사는 (b)(4) , 원료물질, 완제의약품의 (b)(4) 미생물 시험(예: 총균수, 유해 미생물)에 (b)(4) 시스템을 사용했다. 그러나 이 시스템이 USP 공정서 시험법과 동등하거나 그보다 우수하며 의도된 용도에 적합함을 입증하지 못했다.",
           "quote_en": "Your firm used the (b)(4) system for (b)(4) microbiological testing of your (b)(4) , raw materials, and finished drug products (e.g., total counts, objectionable microorganisms). However, you failed to demonstrate that this system was equivalent to or better than USP compendial methods and suitable for its intended use." },
         { "finding_id": "finding-5d99e59c6188d83c75b6de16", "raw_signal_id": "rawsig-845e36e304d8d1d211092a14", "document_id": "fda483-196144", "source": "FDA 483",
           "firm": "LeeSar Inc", "date": "2026-11-05",
@@ -29,7 +29,7 @@
       "quotes": [
         { "finding_id": "finding-6d4457face71b3cf96bef9c3", "raw_signal_id": "rawsig-21051f05529a46fad620b036", "document_id": "530821d5b169", "source": "FDA Warning Letter",
           "firm": "Suretec Innovations, LLC", "date": "2026-08-18",
-          "quote_ko": "완제 OTC 의약품의 미생물학적 특성(예: 총균수, 유해미생물)을 판정하기 위해 사용한 비공정서(non-compendial) 시험법이 부적절했다. 구체적으로 적절한 배양시간이 설정되어 있지 않았고, 적절한 시험법 적합성(method suitability)이 확인되지 않았으며, 양성 및 음성 대조가 없었다. 또한 이 비공정서 시험법을 밸리데이션하지 않았다.",
+          "quote_ko": "완제 OTC 의약품의 미생물학적 특성(예: 총균수, 유해 미생물)을 판정하기 위해 사용한 비공정서(non-compendial) 시험법이 부적절했다. 구체적으로 적절한 배양시간이 설정되어 있지 않았고, 적절한 시험법 적합성(method suitability)이 확인되지 않았으며, 양성 및 음성 대조가 없었다. 또한 이 비공정서 시험법을 밸리데이션하지 않았다.",
           "quote_en": "Your non-compendial test method used to determine microbiological attributes (e.g., total count, objectionable microorganisms) for your finished OTC drug product was inadequate. Specifically, you lacked appropriate incubation times, lacked appropriate method suitability, and lacked positive and negative controls. In addition, you did not validate this non-compendial method." },
         { "finding_id": "finding-a25bd87e384b3a77426c240f", "raw_signal_id": "rawsig-603aef51079cc7d1f6cd8860", "document_id": "b4df667af731", "source": "FDA Warning Letter",
           "firm": "Active Cosmetics Manufacturing Inc.", "date": "2026-05-05",
@@ -71,7 +71,7 @@
       "quotes": [
         { "finding_id": "finding-6f7bec118af034d984cef324", "raw_signal_id": "rawsig-d8842c87e311d2e7d91404e9", "document_id": "ab43d386b7bc", "source": "FDA Warning Letter",
           "firm": "World Perfumes Inc.", "date": "2025-11-18",
-          "quote_ko": "구체적으로, 귀사는 (b)(4) 물에서 부적합 미생물(예: Burkholderia cepacia complex(BCC))에 대한 적절한 시험을 수행하지 않았고 제조 사용지점에서 시료를 채취하지도 않았다.",
+          "quote_ko": "구체적으로, 귀사는 (b)(4) 물에서 유해 미생물(예: Burkholderia cepacia complex(BCC))에 대한 적절한 시험을 수행하지 않았고 제조 사용지점에서 시료를 채취하지도 않았다.",
           "quote_en": "Specifically, you did not perform adequate testing for objectionable microorganisms in your (b)(4) water (e.g., Burkholderia cepacia complex (BCC)) or sample your manufacturing points-of-use." },
         { "finding_id": "finding-4353df773b1e4175f04f74f0", "raw_signal_id": "rawsig-c904adf220385fc652cbf8f6", "document_id": "fda483-196222", "source": "FDA 483",
           "firm": "Yuki Gosei Kogyo, Co., Ltd", "date": "2026-11-05",
@@ -82,7 +82,7 @@
   ],
   "clauses": [
     { "key": "21 CFR 211.165(b)", "finding_id": "finding-6d4457face71b3cf96bef9c3", "firm": "Suretec Innovations, LLC", "date": "2026-08-18",
-      "quote_ko": "귀사는 유해미생물(objectionable microorganisms)이 없어야 하는 완제의약품의 각 배치에 대하여 필요한 적절한 실험실 시험을 수행하지 않았다",
+      "quote_ko": "귀사는 유해 미생물(objectionable microorganisms)이 없어야 하는 완제의약품의 각 배치에 대하여 필요한 적절한 실험실 시험을 수행하지 않았다",
       "quote_en": "Your firm failed to conduct appropriate laboratory testing, as necessary, for each batch of drug product required to be free of objectionable microorganisms",
       "note_ko": "배양시간, 시험법 적합성, 양성·음성 대조를 갖추지 않은 비공정서 시험법으로 완제의약품을 시험한 점이 이 조항으로 지적됐습니다.",
       "note_en": "Testing finished drug product with a non-compendial method that lacked incubation times, method suitability, and positive and negative controls was cited under this clause." },

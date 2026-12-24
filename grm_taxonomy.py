@@ -305,6 +305,45 @@ def is_out_of_scope_483(establishment_type: str, text: str = "") -> bool:
     return bool(non_pharma and not _FDA483_DRUG_TEXT_RE.search(body))
 
 
+# [2026-12-23] 낱말 하나 때문에 버려지는 의약품 483 을 되돌리는 두 판정. **구제만 한다** — 참이어도
+# 새로 버리는 문서는 없다. 부르는 쪽(collect_fda_483._to_item)은 '버린다' 가 나온 뒤에만 묻는다.
+def keeps_483_with_vet_words(company: str, establishment_type: str, text: str) -> bool:
+    """본문에 수의 낱말이 있어도 남길 의약품 시설의 483 인가(순수 함수).
+
+    무균 조제 약국·의약품 제조소의 483 이 본문의 "animal drug" 한 번 때문에 버려졌다(120620·128378·
+    86720). 09-21 결정(동물약국 483 은 무균조제 지적이라 남긴다)대로 시설 유형을 앞세운다. 업체명·유형
+    자체가 동물용이거나, 본문에 의약품 제조 지적이라고 볼 표현이 없으면 종전대로 버린다.
+    """
+    own = f"{company or ''} {establishment_type or ''}".lower()
+    if not is_pharma_establishment_483(establishment_type):
+        return False
+    if is_veterinary_domain(own) or _kw_any(own, QA_HARD_EXCLUDE_TERMS):
+        return False
+    return bool(_FDA483_DRUG_STRONG_TEXT_RE.search(text or ""))
+
+
+_FDA483_PLAIN_MANUFACTURER = frozenset({
+    "manufacturer", "contract manufacturer", "manufacturer and contract manufacturer"})
+_QA_COSMETIC_TERMS = frozenset({"cosmetic", "cosmetics"})
+_FDA483_DRUG_PRODUCT_TEXT_RE = re.compile(
+    r"\bdrug\s+(?:products?|substances?)\b|active\s+pharmaceutical|\b211\.\d+", re.I)
+
+
+def keeps_483_with_cosmetic_words(company: str, establishment_type: str, text: str) -> bool:
+    """유형이 그냥 Manufacturer 인 483 이 cosmetic 낱말만으로 버려졌을 때, 남길 문서인가(순수 함수).
+
+    OTC 의약품과 화장품을 함께 만드는 제조소(195357)가 빠졌다. 본문에 의약품을 직접 가리키는 표현이
+    있고, 걸린 제외 낱말이 cosmetic 뿐일 때만 남긴다. 식품·기기·수의 낱말이 하나라도 있으면 버린다.
+    """
+    if " ".join((establishment_type or "").lower().split()) not in _FDA483_PLAIN_MANUFACTURER:
+        return False
+    blob = f"{company or ''} {text or ''}".lower()
+    others = [k for k in QA_EXCLUDE_KEYWORDS if k not in _QA_COSMETIC_TERMS]
+    if _kw_any(blob, others) or is_veterinary_domain(blob):
+        return False
+    return bool(_FDA483_DRUG_PRODUCT_TEXT_RE.search(text or ""))
+
+
 # FDA Warning Letter 페이지는 식품 HACCP/FSVP/건기식까지 함께 노출한다.
 # GRM의 1차 사용자는 경구 고형제 중심 제약 QA이므로, 명시적 식품/보충제 도메인은
 # Intake 단계에서 제외한다. 단, CDER/OPQ/finished pharmaceutical 등 human drug 단서가
@@ -681,6 +720,125 @@ def compute_relevance(*text_parts: str) -> str:
     if boosts >= 1:
         return "Likely"
     return "Possible"
+
+
+# ── 법 이름에 든 낱말로 버리지 않는다 (2026-12-23) ──────────────────────────────
+# 의약품 문서 대부분이 근거법으로 "Federal Food, Drug, and Cosmetic Act"(FD&C Act)를 댄다.
+# 그 이름의 Cosmetic 한 낱말이 화장품 제외 키워드에 걸려 503A·503B 원료 목록, 조제 외주시설,
+# ANDA 지침이 Unrelated 가 됐다(연방관보 2026-05-22~12-22 저장분 50건).
+#
+# ★`compute_relevance` 본문은 고치지 않는다. 483·식약처 제외 장부의 규칙 버전이 그 함수의 지문이라,
+#   고치면 과거에 버린 문서를 자동으로 다시 받는다. 483 은 양식 상용구 제거에서 법 이름을 이미 지운다.
+_ACT_NAME_RES = (
+    re.compile(r"\b(?:federal\s+)?food,?\s+drugs?,?\s+(?:and|&(?:amp;)?)\s+cosmetics?\s+act\b", re.I),
+    re.compile(r"\bf\.?d\.?\s?&(?:amp;)?\s?c\.?\s+act\b", re.I),
+)
+# 기관 이름의 Food·Drug 는 문서 주제의 근거가 아니다.
+_AGENCY_NAME_RE = re.compile(
+    r"\bfood\s+and\s+drug\s+administration\b|\bcommissioner\s+of\s+food\s+and\s+drugs\b", re.I)
+_DRUG_SUBJECT_RE = re.compile(
+    r"\bdrugs?\b|\bbiologic|\bbiosimilar|\bpharmaceutical|\boutsourcing\s+facilit|\bandas?\b|\bgene\s+therap", re.I)
+# 법 이름 말고는 제외 낱말이 없지만 의약품 문서가 아닌 것 — 담배·체외진단기기·호흡보호구·식품 원료.
+_NON_DRUG_SUBJECT_RE = re.compile(
+    r"\btobacco\b|\bin\s+vitro\s+diagnostic|\brespirators?\b|\bdevices?\b|\bgenerally\s+recognized\s+as\s+safe\b"
+    r"|\bfoods?\b|\bcolor\s+additives?\b", re.I)
+
+
+def compute_document_relevance(*text_parts: str) -> str:
+    """법 이름(FD&C Act)에 든 낱말을 빼고 본 관련도. 483·식약처 밖의 수집기가 쓴다.
+
+    종전 판정이 Unrelated 이고 법 이름이 있을 때만 다시 본다 — 새로 버려지는 문서가 생길 수 없다.
+    """
+    verdict = compute_relevance(*text_parts)
+    if verdict != "Unrelated":
+        return verdict
+    blob = " ".join(t for t in text_parts if t)
+    stripped = blob
+    for pat in _ACT_NAME_RES:
+        stripped = pat.sub(" ", stripped)
+    if stripped == blob:
+        return verdict
+    subject = _AGENCY_NAME_RE.sub(" ", stripped)
+    if _NON_DRUG_SUBJECT_RE.search(subject) and not _DRUG_SUBJECT_RE.search(subject):
+        return verdict
+    # 법 이름을 빼면 글이 남지 않는 경우(Pending)는 판단 근거가 없으니 종전 판정을 둔다.
+    return compute_relevance(stripped) if stripped.strip() else verdict
+
+
+# 연방관보 제목에 있으면 품질 문서로 보는 말. 이 말이 없으면 용기·마개, 허가 후 제조 변경, 조제용 원료
+# 목록 지침이 Tier 1(기본값)로 떨어져 브리프 후보에 못 올랐다(2026-05-15~12-22 459건 중 9건).
+# 제목만 본다 — 초록까지 보면 수수료 공고처럼 제조소를 언급만 한 문서가 따라온다.
+FR_QUALITY_TITLE_PATTERNS: dict[str, re.Pattern[str]] = {name: re.compile(pat, re.I) for name, pat in {
+    "compounding": r"\bcompound(?:ing|ed)?\b.*\bdrugs?\b|\bdrugs?\b.*\bcompound(?:ing|ed)\b",
+    "bulk_drug_substance": r"\bbulk\s+drug\s+substances?\b",
+    "outsourcing_facility": r"\boutsourcing\s+facilit(?:y|ies)\b",
+    "cmc": r"\bchemistry,\s+manufacturing\b",
+    "container_closure": r"\bcontainer[\s-]+closures?\b",
+    "supac": r"\bscale-?up\s+and\s+post-?approval\b",
+    "manufacturing_change": r"\bmanufacturing\s+changes?\b",
+    "gmp": r"\bgood\s+manufacturing\s+practices?\b|\bcgmps?\b",
+    "stability": r"\bstability\s+(?:considerations|testing|data)\b",
+    "potency_assurance": r"\bpotency\s+assurance\b",
+    "impurity": r"\bimpurit(?:y|ies)\b|\bnitrosamines?\b",
+    "drug_master_file": r"\bdrug\s+master\s+files?\b",
+    "api": r"\bactive\s+pharmaceutical\s+ingredients?\b",
+    "establishment_registration": r"\bdrug\s+establishment\s+registration\b",
+    "sterility": r"\bsterility\b",
+    "electronic_records": r"\belectronic\s+records?\b",
+}.items()}
+# 품질 낱말이 있어도 올리지 않는 공고 — 서류 부담 조사·수수료·자문위원회·의료기기 재분류.
+_FR_TITLE_SKIP_RE = re.compile(
+    r"^\s*agency\s+information\s+collection\b|\buser\s+fees?\b|\bfee\s+rates?\b"
+    r"|\badvisory\s+committee\b|\breclassification\b", re.I)
+
+
+def fr_quality_title(title: str) -> bool:
+    """연방관보 **제목**이 의약품 품질 문서인가(→ Tier 2 바닥)."""
+    text = title or ""
+    if _FR_TITLE_SKIP_RE.search(text):
+        return False
+    if not any(p.search(text) for p in FR_QUALITY_TITLE_PATTERNS.values()):
+        return False
+    for pat in _ACT_NAME_RES:
+        text = pat.sub(" ", text)
+    text = _AGENCY_NAME_RE.sub(" ", text)
+    return not (_NON_DRUG_SUBJECT_RE.search(text) and not _DRUG_SUBJECT_RE.search(text))
+
+
+# 식약처·EMA·WHO 도 같은 구멍이 있다(2026-05-15~12-22 저장분 중 22건). 기관마다 말이 달라 표를 따로 둔다.
+# WHO 는 "Active Pharmaceutical Ingredient (API) Prequalified" 같은 등재 소식이 많아 EMA 의 낱말을 쓰면 안 된다.
+AGENCY_QUALITY_TITLE_PATTERNS: dict[str, dict[str, re.Pattern[str]]] = {
+    source: {name: re.compile(pat, re.I) for name, pat in pats.items()} for source, pats in {
+        "EMA": {
+            "gmp_mra": r"\bmutual\s+recognition\s+agreements?\b",
+            "api": r"\bactive\s+pharmaceutical\s+ingredients?\b",
+            "falsified": r"\bfalsif(?:ied|ication)\b",
+        },
+        "WHO": {
+            "impurity": r"\bnitrosamines?\b|\bimpurit(?:y|ies)\b",
+        },
+        # '품질' 한 낱말로는 잡지 않는다 — 뒤에 자료·심사·지침이 붙은 것만 품질 문서다.
+        "MFDS": {
+            "quality_document": r"품질\s*(?:자료|심사|보완|가이드라인)",
+            "quality_and_safety": r"품질[\s,·ㆍ]*(?:비임상|안전성)",
+            "test_standard": r"기준\s*및\s*시험방법|규격\s*개정",
+            "potency_assay": r"역가\s*시험",
+            "cell_bank": r"세포\s*은행",
+            "starting_material": r"원료물질\s*관리",
+            "manufacturing_site": r"제조시설",
+            "manufacturing_method": r"제조방법",
+        },
+    }.items()}
+# 품질 낱말이 있어도 올리지 않는 것 — 의약외품, 동물용, 심사자 업무 문서, 수수료.
+_AGENCY_TITLE_SKIP_RE = re.compile(
+    r"의약외품|동물용|업무\s*절차|처리\s*절차|검토서|수수료|\bveterinary\b", re.I)
+
+
+def agency_quality_title(source: str, title: str) -> bool:
+    """식약처·EMA·WHO **제목**이 의약품 품질 문서인가(→ Tier 2 바닥). 다른 소스는 언제나 False."""
+    text = title or ""
+    return (any(p.search(text) for p in AGENCY_QUALITY_TITLE_PATTERNS.get(source, {}).values())
+            and not _AGENCY_TITLE_SKIP_RE.search(text))
 
 
 def _as_lower_set(value: Any) -> set[str]:

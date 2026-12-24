@@ -8,6 +8,9 @@
 """
 from __future__ import annotations
 
+import ast
+import contextlib
+import io
 import pathlib
 import shutil
 import sys
@@ -24,6 +27,7 @@ class SharedSiteBuildTest(unittest.TestCase):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="ssb_test_"))
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.calls: list[bool] = []
+        self.file_sig: tuple = (("a.json", 1, 1),)
 
         def fake_render_site(data, out, render_doc_pages=False):
             self.calls.append(render_doc_pages)
@@ -36,7 +40,10 @@ class SharedSiteBuildTest(unittest.TestCase):
         for p in (mock.patch.object(ssb, "_MASTERS", {}),
                   mock.patch.object(ssb, "events", []),
                   mock.patch.dict(ssb.stats, {"built": 0, "reused": 0, "fallback": 0}),
-                  mock.patch.object(ssb.render, "render_site", fake_render_site)):
+                  mock.patch.object(ssb.render, "render_site", fake_render_site),
+                  # 입력 파일 지문은 고정한다 — 저장소 파일의 실제 상태에 기대지 않는다.
+                  # 파일이 바뀌면 다시 짓는지는 test_changed_input_file_falls_back 이 본다.
+                  mock.patch.object(ssb, "_file_sig", lambda root: self.file_sig)):
             p.start()
             self.addCleanup(p.stop)
 
@@ -130,6 +137,27 @@ class SharedSiteBuildTest(unittest.TestCase):
         self.assertGreater(ssb.events[0][1], 0)
         self.assertEqual(ssb.events[1][1], 0)
 
+    def test_changed_input_file_falls_back(self):
+        """web/data·픽스처 파일이 바뀌면 나눠 쓰지 않고 다시 짓는다."""
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        self.file_sig = (("a.json", 1, 2),)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual(self.calls, [False, False])
+        self.assertIn("'data'", err.getvalue())
+
+    def test_input_changed_while_building_is_not_kept(self):
+        def build(out):
+            pathlib.Path(out).mkdir(parents=True)
+            self.file_sig = (("a.json", 1, 2),)
+            return {}
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            ssb.build_shared("x", self.tmp / "a", build)
+        self.assertEqual(ssb.stats["built"], 0)
+        self.assertIn("'data'", err.getvalue())
+
     def test_named_builds_are_separate(self):
         def make(text):
             def build(master):
@@ -141,6 +169,52 @@ class SharedSiteBuildTest(unittest.TestCase):
         ssb.build_shared("x", self.tmp / "c", make("다시 짓지 않는다"))
         self.assertEqual((self.tmp / "b" / "index.html").read_text(encoding="utf-8"), "y")
         self.assertEqual((self.tmp / "c" / "index.html").read_text(encoding="utf-8"), "x")
+
+    def test_a_build_that_rebinds_a_global_is_not_kept_and_says_why(self):
+        """짓는 동안 모듈 전역이 바뀌면 원본으로 삼지 않는다(종전 규칙). 그 까닭을 로그에 남긴다."""
+        with mock.patch.object(ssb.render, "_ssb_probe", None, create=True):
+            def build(out):
+                ssb.render._ssb_probe = [1]
+                pathlib.Path(out).mkdir(parents=True)
+                return {}
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                ssb.build_shared("x", self.tmp / "a", build)
+        self.assertEqual(ssb.stats["built"], 0)
+        self.assertIn("render._ssb_probe", err.getvalue())
+
+
+class FileSigTest(unittest.TestCase):
+    """입력 파일 지문 자체 — 고치기·더하기·지우기를 모두 알아챈다."""
+
+    def test_notices_edit_add_and_delete(self):
+        with tempfile.TemporaryDirectory(prefix="ssb_sig_") as d:
+            root = pathlib.Path(d)
+            (root / "sub").mkdir()
+            f = root / "sub" / "a.json"
+            f.write_text("1", encoding="utf-8")
+            sigs = [ssb._file_sig(root)]
+            f.write_text("22", encoding="utf-8")
+            sigs.append(ssb._file_sig(root))
+            (root / "b.json").write_text("1", encoding="utf-8")
+            sigs.append(ssb._file_sig(root))
+            f.unlink()
+            sigs.append(ssb._file_sig(root))
+            self.assertEqual(len(set(sigs)), 4)
+            self.assertEqual(ssb._file_sig(root), sigs[-1])
+
+
+class NoLazyGlobalTest(unittest.TestCase):
+    """web/ 모듈이 '처음 쓸 때 전역을 채우는' 방식이면, 프로세스마다 첫 공유 사이트가 버려지고 한 번 더 지어진다
+    (2026-12-23 실측: 버려진 빌드 한 번에 약 120초). 기억은 functools.cache 나 그대로 두는 dict 로 한다."""
+
+    def test_web_modules_do_not_rebind_module_globals(self):
+        web = pathlib.Path(ssb.WEB_DIR)
+        files = sorted(web.glob("*.py"))
+        self.assertGreater(len(files), 20)
+        found = [f"{p.name}:{n.lineno} global {', '.join(n.names)}" for p in files
+                 for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))) if isinstance(n, ast.Global)]
+        self.assertEqual(found, [], "전역을 다시 묶는다 — functools.cache 를 쓰세요")
 
 
 if __name__ == "__main__":

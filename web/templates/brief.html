@@ -512,14 +512,26 @@ body.brief-summary #cards .rowc[open]>article.card{display:block}
     : (saved==='full' || saved==='summary') ? saved : 'summary';
   setView(initial, true);
   if(initial==='full' && hashCard) hashCard.scrollIntoView({block:'start'});
-  /* 표 한 줄 카드로 바로 온 링크(목차·공유) — 접힌 줄을 펼치고 그 카드로 간다. */
-  function openRowTarget(){
+  /* 카드 주소(#카드)로 가는 모든 길 — 꼭 볼 5건·목차·공유 링크·뒤로 가기.
+     표 한 줄 카드는 접힌 줄을 펼치고, 일반 카드는 요약보기에서 숨어 있으므로 전체보기로 바꾼 뒤
+     그 카드로 간다(독자의 보기 선택으로 저장하지 않는다). 카드가 아닌 주소(섹션 등)는 건드리지 않는다. */
+  function openHashTarget(){
     var t=location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    var d=t && t.closest && t.closest('details.rowc');
-    if(d){ d.open=true; t.scrollIntoView({block:'start'}); }
+    if(!t || !t.closest) return;
+    var d=t.closest('details.rowc');
+    if(d){ d.open=true; }
+    else if(t.matches('article.card')){ setView('full', true); }
+    else return;
+    t.scrollIntoView({block:'start'});
   }
-  window.addEventListener('hashchange', openRowTarget);
-  openRowTarget();
+  window.addEventListener('hashchange', openHashTarget);
+  window.addEventListener('popstate', openHashTarget);
+  /* 같은 카드를 다시 누르면 주소가 그대로라 hashchange 가 나지 않는다 — 그때만 직접 연다. */
+  document.addEventListener('click', function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]');
+    if(a && a.hash && a.hash===location.hash) setTimeout(openHashTarget, 0);
+  });
+  openHashTarget();
 })();
 /* [브리프→업체 프로파일 브릿지] 카드 data-firm-key(render.py 빌드시 스탬프) → 013
    findings_firm_counts RPC 1회 호출(카드 수만큼 개별 호출 금지) → 지적 건수>0 인

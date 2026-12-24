@@ -259,6 +259,47 @@ def _fda483_is_form_header_leak(deficiency: str) -> bool:
     return end == -1 or m.start() < end
 
 
+# [12-24] 표제 **앞**에 쪽 머리말이 붙은 진짜 관찰 문장을 되살린다 — 지우지 않는다.
+# 11-26 수집기 수리(`collect_fda_483.strip_leaked_header_prefix`)는 새로 수집하는 문서만 고쳤고, 여기 그물은
+# 혼입 표제를 통째로 버렸다. 그래서 수리 전에 저장된 raw 를 다시 뽑으면(백필) 머리말 뒤의 진짜 문장
+# (실측 120924·155471·167493·161553 …)이 영영 돌아오지 못했다. 같은 규칙을 이 순수 층으로 옮겨(수집기는 이쪽을
+# 부른다) 두 길이 갈라지지 않게 한다. 확신이 없으면 원본을 돌려주고, 그러면 아래 그물이 종전대로 버린다.
+# 걷어 내는 것은 머리말뿐이다 — 문장 글자는 하나도 고치거나 줄이지 않는다(결과는 항상 원문의 꼬리).
+_FDA483_SENTENCE_HEAD_RE = re.compile(r"(?<![A-Za-z])[A-Z][a-z]+(?:[ ,]+[a-z]{2,}){3}")
+
+
+def _fda483_est_words(text: str) -> list[str]:
+    return [w[:-1] if w.endswith("s") and len(w) > 3 else w
+            for w in re.findall(r"[a-z]+", (text or "").lower())]
+
+
+def strip_leaked_header_prefix(deficiency: str, est_hint: str = "") -> str:
+    """혼입 표제에서 머리말 앞부분을 걷어낸 표제(순수 함수). 혼입이 아니거나 확신이 없으면 원본."""
+    d = deficiency or ""
+    if not _fda483_is_form_header_leak(d):
+        return d
+    end = d.find(". ")
+    labels = [m for m in _FDA483_FORM_HEADER_LEAK_RE.finditer(d) if end == -1 or m.start() < end]
+    if not labels:
+        return d
+    rest = d[labels[-1].end():]
+    rest = re.sub(r"^[A-Z!|]*\s*", "", rest)          # 라벨 낱말 꼬리(`INSPEC|TED`)
+    hint = set(_fda483_est_words(est_hint))
+    m = None
+    for cand in _FDA483_SENTENCE_HEAD_RE.finditer(rest):
+        head = _fda483_est_words(cand.group(0))[:2]
+        if hint and head and all(w in hint for w in head):
+            continue                                       # 시설 유형 값(`Manufacturer of sterile …`)
+        m = cand
+        break
+    if not m:
+        return d
+    out = rest[m.start():].strip()
+    if len(out) < 30 or _fda483_is_form_header_leak(out):
+        return d
+    return out
+
+
 def _fda483_is_annotation(deficiency: str) -> bool:
     return bool(_FDA483_ANNOTATION_TITLE_RE.search(deficiency or ""))
 
@@ -398,9 +439,17 @@ def _fda483_solo_strip(detail: str) -> str:
     return s
 
 
+# [12-24 깨진 글자 가드] 새 표제에 OCR 깨짐 기호 꼴(기호 두 개가 붙은 `<~` `'~` 따위. 낱개 `~`·`<` 는 정상 표제에도 있어 둔다 — 11-13 손 행 45건 재현)가 있으면 대체하지 않는다 —
+# 실측 181914 관찰 4번: 'A.' + 상세 "The process o <~material from thcl '~commonly …" 가 새 행으로 ok 에 들어갈 뻔했다.
+# 편집부호 `<Redacted B4>` 같은 꺾쇠 표지는 먼저 걷어 낸다(정상 표제에도 흔하다).
+_FDA483_SOLO_REDACT_TAG_RE = re.compile(r"<[^<>]{0,24}>")
+_FDA483_SOLO_GARBLE_RE = re.compile(r"[<>~|{}^_=][^\w\s]|[^\w\s][<>~|{}^_=]")
+
+
 def _fda483_solo_title_ok(title: str) -> bool:
     return (
-        len(title) >= _FDA483_RETITLE_MIN_LEN
+        not _FDA483_SOLO_GARBLE_RE.search(_FDA483_SOLO_REDACT_TAG_RE.sub(" ", title))
+        and len(title) >= _FDA483_RETITLE_MIN_LEN
         and len(_FDA483_WORD_RE.findall(title)) >= _FDA483_RETITLE_MIN_WORDS
         and not _fda483_looks_like_table(title)
         and not _fda483_is_annotation(title)
@@ -492,7 +541,11 @@ def _fda_483_observation_rows(
         if _fda483_is_annotation(deficiency):
             continue
         if _fda483_is_form_header_leak(deficiency):
-            continue                     # 머리말 혼입 표제 — 공개하면 쓰레기다(수집기 수리 뒤의 마지막 그물)
+            # 머리말 혼입 표제 — 머리말 뒤에 진짜 문장이 있으면 그 문장만 되살리고(12-24), 없으면 버린다.
+            recovered = strip_leaked_header_prefix(deficiency, header_hints["establishment_type"])
+            if recovered == deficiency or _fda483_is_form_header_leak(recovered):
+                continue
+            deficiency = recovered
         if _fda483_is_fragment_title(deficiency) and _FDA483_DATES_FOOTER_DETAIL_RE.search(detail):
             continue
         ordinal = _positive_int(observation.get("number"), default=index)
@@ -1001,8 +1054,9 @@ def _from_warning_letter(
             # 그래서 분류만 옛 480자 절단본에 묶어 둔다(_legacy_cap_for_classify).
             # 이 수리의 범위는 **표시**이고 재분류는 별도 변경이다 -- 사유는 그 함수 주석에.
             # 483/MFDS/EU NCR 등 다른 호출부는 category_code 를 안 넘기던 그대로라 무변경.
-            category_code=(_wl_whole_body_category(classify_src) if whole_body
-                           else gf.classify_finding_category(classify_src)),
+            category_code=(_wl_subject_category(full_block)
+                           or (_wl_whole_body_category(classify_src) if whole_body
+                               else gf.classify_finding_category(classify_src))),
             confidence=0.72,
             review_status="needs_review",
         ))
@@ -1376,6 +1430,36 @@ _WL_DRUG_LISTING_RE = re.compile(r"drug listing", re.I)
 # 명사 "misbranding" 은 세지 않는다 — 동종요법 서한의 안내문("…requirements related to adulteration, misbranding,
 # or FDA approval")에만 나온 서한이 허위표시 위반으로 읽혔다.
 _WL_MISBRANDED_RE = re.compile(r"misbranded|\b502\([a-z]", re.I)
+
+
+# [2026-12-23] 첫머리에 무엇을 문제 삼는지 적는 세 갈래. 앞 480자에는 등록 안내("human drug manufacturer", "facility")와
+# 제품 이름만 있어 문서화·설비·원료로 읽혔다. 공개된 행을 모두 읽어 정했다.
+#   · FDA 가 제품을 시험해 함량 미달·메탄올·불순물이 나온 서한(시험 결과로 불량이라고 한 글) → 시험실/품질관리
+#   · 처방약 광고의 허위·오인 주장(OPDP) → 표시/포장
+#   · FDA 의 기록 요청(704(a)(4))에 답하지 않은 서한 → 문서화/기록관리
+_WL_FDA_TESTED_RE = re.compile(
+    r"FDA\)? (?:conducted|performed) testing of|results of (?:the )?FDA(?:['’]s)? laboratory testing", re.I)
+# 미생물·비위생(501(a)(1)·501(a)(2)(A))을 든 서한은 시험 부적합이 아니라 오염·무균 문제라 종전 분류에 맡긴다.
+_WL_FILTH_CHARGE_RE = re.compile(r"501\(a\)\((?:1\)|2\)\(A\))")
+_WL_PROMOTION_RE = re.compile(
+    r"Office of Prescription Drug Promotion|promotional communication|sponsored links? misbrand", re.I)
+_WL_RECORDS_REFUSED_RE = re.compile(
+    r"attempted communications or otherwise provide the requested records"
+    r"|(?:failed to|did not) respond to the (?:section )?704\(a\)\(4\)"
+    r"|refused to provide the (?:duly )?requested records", re.I)
+_WL_SUBJECT_LEAD_CHARS = 1500
+
+
+def _wl_subject_category(block: str) -> str:
+    """첫머리가 밝힌 문제로 정하는 분류. 해당 없으면 빈 문자열(종전 분류를 쓴다)."""
+    if re.search(r"21 CFR 21[01]\.\d", block[:_WL_CLASSIFY_CHAR_CAP]):
+        return ""                          # 조항을 들고 시작하는 지적은 그 조항의 위반이다
+    lead = block[:_WL_SUBJECT_LEAD_CHARS]
+    if _WL_FDA_TESTED_RE.search(lead) and "adulterated" in lead and not _WL_FILTH_CHARGE_RE.search(lead):
+        return "qc_lab_controls"
+    if _WL_PROMOTION_RE.search(lead) and re.search(r"misbrand|misleading", block, re.I):
+        return "labeling_packaging"
+    return "documentation_records" if _WL_RECORDS_REFUSED_RE.search(block) else ""
 
 
 def _wl_whole_body_category(body: str) -> str:

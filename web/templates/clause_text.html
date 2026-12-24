@@ -8,6 +8,9 @@
 {#- [기준 조항 원문] /clauses/{src}/{doc}/{slug}/ — 조항 1개의 원문 전체(무절단) + 공식 원문 + 이 조항의
     지적사례(21 CFR 조항 페이지가 있을 때) + 이 조항을 근거로 든 용어. 국문 번역은 지어내지 않는다. -#}
 {% include "partials/clauses_style.html" %}
+{%- if clause.tables %}
+{% include "partials/clause_table_css.html" %}
+{%- endif %}
 {#- 구독 칸은 한 번만 만들어 두고(include 1회) 놓을 자리만 가른다 — 지적 섹션이 있으면 그 뒤, 없으면 본문 끝. -#}
 {#- [공유 버튼 2026-12-11] 복사할 3줄 중 제목·요약 — 화면에 그려지는 것(조항명·인용 지적·같은 주제 지적)에서 빌드 때 만든다. 건수는 아래 그리는 카드 수와 같다. -#}
 {%- set _share_title = clause.code ~ (' — ' ~ clause.title if clause.title else '') %}
@@ -41,10 +44,8 @@
     <details class="ct-side-d" open>
       <summary><span>{{ doc.code }}</span><span class="ct-side-cur"> · {{ clause.number }}</span></summary>
       <ol class="ct-side-l">
-        {%- for c in doc.clauses %}{% if c.href %}
-        <li class="d{{ c.depth }}"><a href="{{ rel_root }}{{ c.href }}"{% if c.href == clause.href %} aria-current="page"{% endif %}><small>{{ c.number }}</small>{% if c.title != c.number %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</a></li>
-        {%- endif %}{% endfor %}
-      </ol>
+        {#- 항목은 render._clause_side_list 가 문서마다 한 번만 만든다. -#}
+        {{- clause_side_list(doc, clause.href, rel_root) }}      </ol>
     </details>
   </aside>
   {#- [조항 읽기 순서 2026-12-22] 휴대폰은 목차를 한 줄(문서 · 현재 조항)로 접는다 — 목록은 HTML 에 그대로(검색엔진·JS 없는 화면은 펼친 채). -#}
@@ -53,10 +54,10 @@
     <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
       <div class="ct-find-controls" data-find-controls hidden>
         <label for="clause-query">{{ _('조항 본문 찾기') }}</label>
-        <input id="clause-query" name="query" type="search" autocomplete="off" />
-        <button type="button" data-find-prev disabled>{{ _('이전 일치') }}</button>
-        <button type="button" data-find-next disabled>{{ _('다음 일치') }}</button>
-        <output for="clause-query" aria-live="polite" aria-atomic="true"></output>
+        <input id="clause-query" name="query" type="search" autocomplete="off" placeholder="{{ _('조항 본문 찾기') }}" />
+        <button type="button" data-find-prev disabled><span class="ct-find-t">{{ _('이전 일치') }}</span></button>
+        <button type="button" data-find-next disabled><span class="ct-find-t">{{ _('다음 일치') }}</span></button>
+        <output for="clause-query" aria-live="polite" aria-atomic="true"><span class="ct-find-t"></span></output>
       </div>
       <p class="ct-note" data-find-unavailable hidden>{{ _('브라우저의 페이지 찾기를 사용하세요.') }}</p>
     </form>
@@ -67,7 +68,13 @@
         국문·대조·원문 세 보기(CSS 라디오 — JS 없음). 문서 순서는 종전대로 국문 → 원문(찾기·검색엔진이 보는 순서). -#}
     {%- macro _rows(rows, col) %}
         {%- for r in rows %}
-        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span><span class="ct-gap">{{ r.gap }}</span>{% endif %}{{ r.body }}</p>
+        {%- if r.table %}
+        <div class="ct-tb" style="--r:{{ loop.index + 1 }}">
+        {% include "partials/clause_table.html" %}
+        </div>
+        {%- else %}
+        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{% if r.gap %}<span class="ct-gap">{{ r.gap }}</span>{% endif %}{% endif %}{{ r.body }}</p>
+        {%- endif %}
         {%- endfor %}
     {%- endmacro %}
     {%- set _paired = lang == 'ko' and clause.ko_paras and (ko_rows | length) == (source_rows | length) and (ko_rows | length) > 0 %}

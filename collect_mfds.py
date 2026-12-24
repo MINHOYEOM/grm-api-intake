@@ -36,6 +36,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 import intake_exclusion as _xl
+from grm_taxonomy import agency_quality_title
 from grm_common import http_get_xml, log
 
 # collect_intake 의 공유 자산 재사용 (private 헬퍼 포함 — 동일 코드베이스 내부용)
@@ -120,6 +121,15 @@ MFDS_PHARMA_LEGISLATIVE_TERMS = [
     "생균치료제", "혈장분획제제", "세포치료제", "유전자치료제",
     "한약", "약사법", "품목허가", "심사 규정", "허가·심사",
     "의약품 등의 안전에 관한 규칙",
+    # [2026-12-24] 의약품 공정서. 「대한민국약전」 전부개정고시(2026-06-29)가 '의약품' 낱말이 없어
+    # Pending(수집 제외)으로 빠졌다. 제외어(식품·화장품…)가 같이 있으면 여전히 제외된다 —
+    # 구제 목록(MFDS_KO_RESCUE_TERMS)에는 일부러 넣지 않았다(식품·화장품 기준이 약전을 인용해도 딸려 오지 않게).
+    "대한민국약전", "대한민국 약전",
+    # [2026-12-24] 백신·독소제제·무균 공정 안내서. '의약품' 낱말 없이 제품군·공정 이름만 쓴 식약처 안내서가
+    # Pending 으로 빠졌다(코로나19 백신 국가출하승인 가이드라인 3종, 동결건조공정 작업원 간섭 최소화,
+    # 보툴리눔 독소제제 심사, 예방용 mRNA 백신 평가). 약전과 같은 이유로 구제 목록·GMP 목록에는 넣지 않는다 —
+    # GMP 목록에 '동결건조'를 넣으면 '동결건조 커피' 같은 식품 기준이 제외에서 풀려 들어온다(실측).
+    "백신", "국가출하승인", "동결건조", "보툴리눔",
 ]
 MFDS_KO_BOOST = [
     "우수의약품제조관리기준", "데이터 완전성", "자료 완전성",
@@ -239,6 +249,8 @@ def _mfds_tier(type_or_class: str, relevance: str, title: str, body: str) -> str
     elif gmp_hits >= 1:
         rank = max(rank, 2)
     elif _qa_topic_floor_applies(relevance, exclude_hits, title, body):
+        rank = max(rank, 2)
+    elif relevance != "Pending" and exclude_hits == 0 and agency_quality_title(SOURCE_MFDS, title):
         rank = max(rank, 2)
     return _RANK_TIER[rank]
 

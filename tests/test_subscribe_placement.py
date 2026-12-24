@@ -130,7 +130,8 @@ class SubscribePlacementTest(unittest.TestCase):
                 self.assertNotIn("side by side", form, rel)
                 continue
             self.assertIn("‘483 회신 점검 질문지’ PDF", form, rel)
-            self.assertIn("구독을 확인하면 A4 2장 질문지를 받습니다.", form, rel)
+            self.assertIn("구독을 확인하면 질문지를 받습니다.", form, rel)
+            self.assertNotRegex(form, r"A4 \d+장", f"{rel}: 질문이 늘면 바뀌는 장수를 적었다")
             self.assertIn("질문마다 근거가 된 경고서한 문장이 있습니다.", form, rel)
 
     def test_impressions_and_submits_use_rum_ui(self):

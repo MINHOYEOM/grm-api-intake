@@ -23,6 +23,7 @@ sys.path.insert(0, str(REPO / "web"))
 sys.path.insert(0, str(REPO / "web" / "tests"))
 sys.path.insert(0, str(REPO))
 import render  # noqa: E402
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 from shared_site_build import build_single_shared  # noqa: E402
 
 B = render.SITE_BASE_URL

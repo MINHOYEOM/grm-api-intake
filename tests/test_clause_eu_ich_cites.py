@@ -109,13 +109,24 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         """'포장 작업 시'는 보통 말이다. 청정실 운영 상태('비 작업 시'·'작업 시')로 잇지 않는다."""
         out = ctp._key_term_hits(self.view, self.gloss, "ko")
         got = {h for h, found in out if "cleanroom-occupancy-state" in found and "/mfds-gmp/" in h}
-        self.assertEqual(got, {f"clauses/mfds-gmp/byl1/{n}/" for n in ("4", "4-2", "8-12")})
+        # 9.3 은 한계기준 표의 머리칸이 '비 작업 시'·'작업 시'다(2026-12-23 표가 본문 제자리로 돌아오면서 잡힘).
+        self.assertEqual(got, {f"clauses/mfds-gmp/byl1/{n}/" for n in ("4", "4-2", "8-12", "9-3")})
         for text, reject in (("모든 포장 작업 시 구획", True), ("표시 작업 시(예: 튜브)", True),
                              ("“작업 시” 상태는", False), ("작업 시 상태에서", False),
                              ("비 작업 시 및 작업 시에", False), ("공정관리 시", False)):
             i = text.find("작업 시")
             s0, e0 = (i, i + 4) if i >= 0 else (0, 4)
             self.assertIs(ctp.common_phrase_reject(text, s0, e0), reject, text)
+
+    def test_material_extract_is_not_an_extractable(self):
+        """'알러젠 추출물'·'생약 추출물'은 원료 이름이다. 용기 평가 용어(추출물·침출물)로 잇지 않는다."""
+        out = ctp._key_term_hits(self.view, self.gloss, "ko")
+        got = {h for h, found in out if "extractables-leachables" in found and "/mfds-gmp/" in h}
+        self.assertEqual(got, {f"clauses/mfds-gmp/{n}/" for n in ("byl1/8-15", "byl1/11", "byl2-2/6-2")})
+        for text, reject in (("변형 알러젠 추출물(예: 알레고이드)", True), ("침출물 및 추출물", False),
+                             ("“추출물(Extractables)”이란", False)):
+            i = text.find("추출물", 0)
+            self.assertIs(ctp.common_phrase_reject(text, i, i + 3), reject, text)
 
     def test_common_terms_not_counted(self):
         out = ctp.key_terms_by_href(self.view, self.gloss, "en")

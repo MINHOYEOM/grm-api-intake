@@ -804,6 +804,964 @@
      "ko": "연구개발 인력을 포함한 모든 관련 인원이 변경관리 요건에 대해 교육받았음을 확인하는 교육 기록."
     }
    ]
+  },
+  {
+   "id": "61ba2bb74930-1",
+   "clause": "211.113",
+   "clause_page": false,
+   "doc_slug": "61ba2bb74930",
+   "finding_id": "finding-5570ac9e557f94d1e0fe506d",
+   "firm": "Par Health USA, LLC & Endo USA, Inc.",
+   "letter_date": "2026-04-15",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/par-health-usa-llc-endo-usa-inc-722121-04152026",
+   "reasons": [
+    "root"
+   ],
+   "topic": {
+    "ko": "무균충전 라인에서의 수작업 개입",
+    "en": "Manual interventions on an aseptic filling line"
+   },
+   "observation": {
+    "en": "We observed poor aseptic practices that were due, in part, to inadequate line design.",
+    "ko": "FDA는 부분적으로 부적절한 라인 설계에 기인하는 불량한 무균 작업 관행을 관찰했다.",
+    "ko_view": "FDA는 부적절한 무균 작업을 관찰했으며, 그 원인의 일부는 부적절한 라인 설계였다."
+   },
+   "response": {
+    "en": "Your response includes changes to procedures with applicable training for aseptic processing operators.",
+    "ko": "귀사의 회신에는 무균공정 작업자에 대한 해당 교육훈련과 함께 절차 변경이 포함되어 있다.",
+    "ko_view": "귀사는 회신에서 절차를 바꾸고 무균공정 작업자에게 해당 교육을 하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "However, your response fails to sufficiently acknowledge design flaws (e.g., equipment ergonomic flaws that affect operator performance), excessive need for manual manipulations, insufficiency of barrier protection to provide adequate separation from surrounding areas, and other fundamental issues.",
+    "ko": "그러나 귀사의 회신은 설계 결함(예: 작업자 수행에 영향을 미치는 설비의 인체공학적 결함), 과도한 수작업 조작의 필요성, 주변 구역과의 적절한 분리를 제공하기에 불충분한 배리어 보호, 그리고 기타 근본적인 문제를 충분히 인정하지 못한다.",
+    "ko_view": "그러나 귀사의 회신은 설계 결함(예: 작업자의 수행에 영향을 주는 설비의 인체공학적 결함), 과도한 수작업, 주변 구역과 충분히 분리하지 못하는 배리어 보호, 그 밖의 근본적인 문제를 충분히 인정하지 않는다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive independent review of your process simulation (e.g., media fill) program to ensure appropriate simulations of worst-case conditions in commercial manufacturing.",
+     "ko": "상업적 제조에서 최악 조건의 적절한 시뮬레이션을 보장하기 위한 귀사의 공정 시뮬레이션(예: 배지충전) 프로그램에 대한 포괄적이고 독립적인 검토.",
+     "ko_view": "상업 제조의 최악 조건을 적절히 모사하는지 확인하기 위한, 귀사 공정 시뮬레이션(예: 배지충전) 프로그램에 대한 포괄적이고 독립적인 검토."
+    }
+   ]
+  },
+  {
+   "id": "0699b87cd4f1-1",
+   "clause": "211.63",
+   "clause_page": false,
+   "doc_slug": "0699b87cd4f1",
+   "finding_id": "finding-41d4551da8242bf323c19329",
+   "firm": "International Medication Systems Limited",
+   "letter_date": "2026-07-02",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/international-medication-systems-limited-727560-07022026",
+   "reasons": [
+    "root"
+   ],
+   "topic": {
+    "ko": "저장 탱크 내부의 오염",
+    "en": "Contamination inside a storage tank"
+   },
+   "observation": {
+    "en": "During the inspection, we observed gross contamination in the (b)(4) storage tank feeding the (b)(4) system with interior surfaces coated in dark-colored plaques.",
+    "ko": "실사 중 (b)(4) 시스템에 공급하는 (b)(4) 저장 탱크에서 내부 표면이 짙은 색 플라크로 뒤덮인 심한 오염이 관찰되었다."
+   },
+   "response": {
+    "en": "The primary corrective action you reported was cleaning the affected tank.",
+    "ko": "보고된 주요 시정조치는 해당 탱크를 세척한 것이었다.",
+    "ko_view": "귀사가 회신에서 보고한 주된 시정조치는 해당 탱크의 세척이었다."
+   },
+   "judgment": {
+    "en": "Your proposed corrective action of simply cleaning the storage tank is insufficient because it fails to address the fundamental design and maintenance flaws that allowed unchecked (b)(4) growth and gross contamination.",
+    "ko": "저장 탱크를 단순히 세척하겠다는 시정조치 제안은 통제되지 않은 (b)(4) 증식과 심한 오염을 초래한 근본적인 설계 및 유지관리 결함을 다루지 못하므로 충분하지 않다.",
+    "ko_view": "저장 탱크를 세척하는 데 그친 시정조치 제안은 (b)(4) 증식과 심한 오염을 방치한 근본적인 설계·유지관리 결함을 다루지 않으므로 충분하지 않다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive third-party assessment of your (b)(4) system design, control, and maintenance.",
+     "ko": "귀사 (b)(4) 시스템의 설계, 관리, 유지관리에 대한 포괄적인 제3자 평가."
+    }
+   ]
+  },
+  {
+   "id": "f3d387dd5502-1",
+   "clause": "211.113",
+   "clause_page": false,
+   "doc_slug": "f3d387dd5502",
+   "finding_id": "finding-0deb7c0a1b17283cc72a4190",
+   "firm": "Fresenius Kabi USA LLC",
+   "letter_date": "2026-09-22",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026",
+   "reasons": [
+    "root"
+   ],
+   "topic": {
+    "ko": "무균공정 작업의 감독",
+    "en": "Oversight of aseptic operations"
+   },
+   "observation": {
+    "en": "We observed poor aseptic practices and inadequate oversight.",
+    "ko": "FDA는 부적절한 무균 작업과 미흡한 감독을 관찰했다."
+   },
+   "response": {
+    "en": "In your response, you discuss your ongoing efforts to improve your aseptic operations, and you commit to engaging a third-party consultant to assess your aseptic operation oversight.",
+    "ko": "귀사는 회신에서 무균 운영을 개선하려는 지속적 노력을 설명하고, 무균 운영 감독을 평가할 제3자 컨설턴트를 참여시키겠다고 약속한다.",
+    "ko_view": "귀사는 회신에서 무균 작업을 개선하려는 노력을 이어 가고 있다고 설명하고, 제3자 컨설턴트에게 무균 작업의 감독 체계를 평가받겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response fails to sufficiently acknowledge design flaws including, but not limited to, inadequate processing line layout, ergonomic deficiencies, excessive need for (b)(4) manipulations, insufficient barrier protection to provide adequate separation from surrounding areas, and other fundamental issues.",
+    "ko": "귀사의 회신은 부적절한 공정 라인 배치, 인체공학적 결함, (b)(4) 조작의 과도한 필요성, 주변 구역과의 적절한 분리를 제공하기에 불충분한 배리어 보호, 그 밖의 근본적 문제를 포함한 설계 결함을 충분히 인정하지 못한다.",
+    "ko_view": "귀사의 회신은 부적절한 공정 라인 배치, 인체공학적 결함, 과도한 (b)(4) 조작, 주변 구역과 충분히 분리하지 못하는 배리어 보호, 그 밖의 근본적인 문제를 비롯한 설계 결함을 충분히 인정하지 않는다."
+   },
+   "requests": [
+    {
+     "en": "Describe specific tangible, comprehensive improvements to be made to aseptic processing operation design and control of your (b)(4) processing lines surrounded by barrier (b)(4) and explain how this CAPA plan will thoroughly and robustly remediate your deficient (b)(4) aseptic processing lines.",
+     "ko": "배리어 (b)(4)로 둘러싸인 귀사의 (b)(4) 공정 라인의 무균공정 운영 설계와 관리에 대해 시행할 구체적이고 실질적이며 포괄적인 개선을 기술하고, 이 CAPA 계획이 귀사의 미흡한 (b)(4) 무균공정 라인을 어떻게 철저하고 견고하게 시정할 것인지 설명하라.",
+     "ko_view": "배리어 (b)(4)로 둘러싸인 귀사 (b)(4) 공정 라인의 무균공정 작업 설계와 관리를 어떻게 구체적이고 포괄적으로 개선할지 기술하고, 이 CAPA 계획이 미흡한 (b)(4) 무균공정 라인을 어떻게 철저하고 확실하게 시정할지 설명하라."
+    }
+   ]
+  },
+  {
+   "id": "75facfa0aa8b-1",
+   "clause": "211.84",
+   "clause_page": false,
+   "doc_slug": "75facfa0aa8b",
+   "finding_id": "finding-d94decb16cf4555666df530d",
+   "firm": "Pro Numb Tattoo Numbing Spray, LLC",
+   "letter_date": "2026-04-14",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/pro-numb-tattoo-numbing-spray-llc-722589-04142026",
+   "reasons": [
+    "retro"
+   ],
+   "topic": {
+    "ko": "입고 원료의 확인시험",
+    "en": "Identity testing of incoming components"
+   },
+   "observation": {
+    "en": "you did not test incoming components, such as your active pharmaceutical ingredients, for identity before using them in the manufacture of your drug products.",
+    "ko": "귀사는 원료의약품(API) 같은 입고 구성 성분을 의약품 제조에 사용하기 전에 확인시험을 하지 않았다.",
+    "ko_view": "귀사는 원료의약품(API) 같은 입고 원료를 의약품 제조에 쓰기 전에 확인시험을 하지 않았다."
+   },
+   "response": {
+    "en": "you implemented raw material testing at a third-party laboratory and implemented testing for your (b)(4) , including testing for (b)(4) .",
+    "ko": "제3자 시험기관에서 원료 시험을 시행했고 (b)(4) 시험을 포함한 귀사의 (b)(4) 에 대한 시험을 시행했다고 진술한다.",
+    "ko_view": "귀사는 회신에서 제3자 시험기관에서 원료 시험을 시행했고, (b)(4) 시험을 포함해 귀사의 (b)(4) 시험도 시행했다고 밝혔다."
+   },
+   "judgment": {
+    "en": "your response does not state if you plan to perform retrospective testing for all lots of components already used to manufacture your drug products, and if you plan to establish the reliability of each of your suppliers’ analyses.",
+    "ko": "귀사의 회신은 이미 의약품 제조에 사용된 구성 성분의 모든 로트에 대해 소급 시험을 수행할 계획인지, 각 공급업체 분석의 신뢰성을 확립할 계획인지를 밝히지 않는다.",
+    "ko_view": "귀사의 회신은 이미 의약품 제조에 쓴 원료의 모든 로트를 소급 시험할 계획인지, 각 공급업체 분석의 신뢰성을 확립할 계획인지 밝히지 않는다."
+   },
+   "requests": [
+    {
+     "en": "A description of how you will test each component lot for conformity with all appropriate specifications for identity, strength, quality, and purity.",
+     "ko": "확인, 함량, 품질, 순도에 대한 모든 적절한 규격에의 적합 여부를 구성 성분 로트마다 어떻게 시험할 것인지에 대한 설명.",
+     "ko_view": "확인·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
+    }
+   ]
+  },
+  {
+   "id": "720e382754cf-1",
+   "clause": "211.84",
+   "clause_page": false,
+   "doc_slug": "720e382754cf",
+   "finding_id": "finding-2a766ff94edeb7a3e9fe3edd",
+   "firm": "AQ USA Inc., d.b.a Ross Healthcare Inc.",
+   "letter_date": "2026-02-12",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+   "reasons": [
+    "retro"
+   ],
+   "topic": {
+    "ko": "시험 없이 생산에 투입한 원료",
+    "en": "Components released without acceptance testing"
+   },
+   "observation": {
+    "en": "You released (b)(4) USP lots into production without performing adequate acceptance testing, including identity.",
+    "ko": "귀사는 확인시험을 포함한 적절한 입고 시험 없이 (b)(4) USP 로트를 생산에 투입했다."
+   },
+   "response": {
+    "en": "In your response, you state that you will immediately withhold all incoming lots of (b)(4) USP and other raw ingredients pending sampling, testing, and approval by the quality control unit.",
+    "ko": "귀사는 회신에서 품질관리부서의 시료 채취, 시험, 승인이 있을 때까지 입고되는 모든 (b)(4) USP 로트와 기타 원료를 즉시 보류하겠다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 품질관리부서가 검체 채취, 시험, 승인을 마칠 때까지 입고되는 모든 (b)(4) USP 로트와 기타 원료를 즉시 보류하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "you do not propose testing retain samples or otherwise conducting an analysis of previously used (b)(4) USP lots as well as other drug product components to ensure that all quality attributes are met.",
+    "ko": "보관 시료를 시험하거나, 이전에 사용한 (b)(4) USP 로트와 기타 의약품 구성 성분을 분석하여 모든 품질 특성이 충족됨을 확인하겠다는 제안도 없다.",
+    "ko_view": "귀사는 모든 품질 특성이 충족되는지 확인하기 위해 보관검체를 시험하거나, 이미 사용한 (b)(4) USP 로트와 그 밖의 의약품 원료를 달리 분석하겠다고 제안하지 않는다."
+   },
+   "requests": [
+    {
+     "en": "A description of how you will test each component lot for conformity with all appropriate specifications for identity, strength, quality, and purity.",
+     "ko": "각 구성 성분 로트가 확인시험, 함량, 품질, 순도에 관한 모든 적절한 규격에 부합하는지를 어떻게 시험할 것인지에 대한 설명.",
+     "ko_view": "확인·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
+    }
+   ]
+  },
+  {
+   "id": "dcf8f4cdafaf-1",
+   "clause": "211.84",
+   "clause_page": false,
+   "doc_slug": "dcf8f4cdafaf",
+   "finding_id": "finding-048472c684abc1313aec2fa0",
+   "firm": "Absolutely Natural",
+   "letter_date": "2025-12-30",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/absolutely-natural-715690-12302025",
+   "reasons": [
+    "retro"
+   ],
+   "topic": {
+    "ko": "고위험 원료의 확인시험",
+    "en": "Identity testing of high-risk components"
+   },
+   "observation": {
+    "en": "You failed to perform adequate identity testing of each incoming component lot, such as (b)(4) , used in the manufacture of your OTC drug products.",
+    "ko": "귀사는 OTC 의약품 제조에 사용하는 (b)(4) 등 입고되는 각 원료 로트에 대해 적절한 확인시험을 수행하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you state that you revised your procedures to ensure adequate identity testing of each component lot used in the manufacture of your OTC drug products. You also state that you resampled the (b)(4) currently in your inventory.",
+    "ko": "귀사는 회신에서 OTC 의약품 제조에 사용하는 각 원료 로트에 대해 적절한 확인시험을 보장하도록 절차서를 개정했다고 밝혔다. 또한 현재 재고에 있는 (b)(4) 를 재시료채취했다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 OTC 의약품 제조에 쓰는 각 원료 로트의 확인시험을 적절히 하도록 절차서를 개정했다고 밝혔다. 현재 재고로 있는 (b)(4)의 검체도 다시 채취했다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate because it does not consider retrospective identity testing of reserve samples, or assessment by other methods, of the components used in your OTC drug products that were manufactured, distributed, and remain within expiry but were not represented by the (b)(4) currently in your inventory.",
+    "ko": "귀사의 회신은 현재 재고의 (b)(4) 로 대표되지 않는, 이미 제조되어 유통되었고 유효기간 내에 있는 OTC 의약품에 사용된 원료에 대해 보관 시료(reserve samples)의 소급 확인시험이나 다른 방법에 의한 평가를 고려하지 않았다는 점에서 미흡하다.",
+    "ko_view": "귀사의 회신은 이미 제조·유통되어 유효기간이 남아 있으나 현재 재고의 (b)(4) 로 대표되지 않는 OTC 의약품에 쓴 원료에 대해, 보관검체의 소급 확인시험이나 다른 방법에 의한 평가를 고려하지 않았으므로 미흡하다."
+   },
+   "requests": [
+    {
+     "en": "A commitment to provide (b)(4) test results, no later than 30 calendar days from the date of this letter, from testing the retains for all lots of high-risk drug components used in the manufacture of drug products.",
+     "ko": "의약품 제조에 사용된 고위험 의약품 원료의 모든 로트의 보관 시료(retains)를 시험하여 얻은 (b)(4) 시험 결과를 본 서한 날짜로부터 늦어도 30일 이내에 제공하겠다는 확약.",
+     "ko_view": "의약품 제조에 쓴 고위험 원료의 모든 로트의 보관검체를 시험하여 얻은 (b)(4) 시험 결과를 본 서한 날짜로부터 30일 이내에 제출하겠다는 약속."
+    }
+   ]
+  },
+  {
+   "id": "61ba2bb74930-2",
+   "clause": "211.42",
+   "clause_page": false,
+   "doc_slug": "61ba2bb74930",
+   "finding_id": "finding-5a201195672b2f3f279f686b",
+   "firm": "Par Health USA, LLC & Endo USA, Inc.",
+   "letter_date": "2026-04-15",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/par-health-usa-llc-endo-usa-inc-722121-04152026",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "무균충전 라인의 무균시험 결과",
+    "en": "Sterility results from an aseptic filling line"
+   },
+   "observation": {
+    "en": "Personnel blocked first pass air to (b)(4) with their forearms and (b)(4) during installation of the (b)(4) assembly.",
+    "ko": "작업자는 (b)(4) 조립체를 설치하는 동안 팔뚝과 (b)(4) 로 (b)(4) 로 향하는 일차 공기를 차단했다.",
+    "ko_view": "작업자는 (b)(4) 조립체를 설치하는 동안 팔뚝과 (b)(4)로 (b)(4)에 닿는 일차 공기를 가로막았다."
+   },
+   "response": {
+    "en": "Your firm’s response also includes evaluation of retrospective sterility testing data.",
+    "ko": "귀사의 회신에는 소급 무균시험 데이터의 평가도 포함되어 있다.",
+    "ko_view": "귀사의 회신에는 무균시험 자료의 소급 평가도 포함되어 있다."
+   },
+   "judgment": {
+    "en": "It should be noted that a sterility test, while a critical quality control for aseptically processed products that purport to be sterile, cannot be solely relied upon as justification to release drug product batches.",
+    "ko": "무균시험은 무균이라고 표방하는 무균공정 제품의 핵심적인 품질관리이지만, 의약품 배치를 출하하는 근거로 이 시험에만 의존해서는 안 된다는 점을 유념해야 한다.",
+    "ko_view": "무균시험은 무균으로 표방하는 무균공정 제품의 매우 중요한 품질관리이지만, 의약품 배치를 출하하는 근거로 이 시험에만 의존할 수는 없다."
+   },
+   "requests": [
+    {
+     "en": "Comprehensive, independent risk assessment of all contamination hazards with respect to your aseptic processes, equipment, and facilities",
+     "ko": "귀사의 무균공정, 설비, 시설과 관련된 모든 오염 위해에 대한 종합적이고 독립적인 위험평가."
+    }
+   ]
+  },
+  {
+   "id": "0699b87cd4f1-2",
+   "clause": "211.63",
+   "clause_page": false,
+   "doc_slug": "0699b87cd4f1",
+   "finding_id": "finding-41d4551da8242bf323c19329",
+   "firm": "International Medication Systems Limited",
+   "letter_date": "2026-07-02",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/international-medication-systems-limited-727560-07022026",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "탱크 오염과 후속 공정의 시험 결과",
+    "en": "Tank contamination and downstream test results"
+   },
+   "observation": {
+    "en": "During the inspection, we observed gross contamination in the (b)(4) storage tank feeding the (b)(4) system with interior surfaces coated in dark-colored plaques.",
+    "ko": "실사 중 (b)(4) 시스템에 공급하는 (b)(4) 저장 탱크에서 내부 표면이 짙은 색 플라크로 뒤덮인 심한 오염이 관찰되었다."
+   },
+   "response": {
+    "en": "You assert that there was no impact on the quality of the downstream (b)(4) , relying on passing test results to support this claim.",
+    "ko": "귀사는 후속 공정의 (b)(4) 품질에는 영향이 없었다고 주장하며 그 근거로 적합 시험 결과를 들었다.",
+    "ko_view": "귀사는 시험 적합 결과를 근거로 후속 공정의 (b)(4) 품질에는 영향이 없었다고 주장했다."
+   },
+   "judgment": {
+    "en": "your rationale of using passing downstream test results to justify the use of a grossly contaminated source tank is not in accord with basic system design and control standards.",
+    "ko": "심하게 오염된 원천 탱크를 계속 사용하는 근거로 후속 단계의 적합 시험 결과를 드는 논리는 기본적인 시스템 설계 및 관리 기준에 맞지 않는다.",
+    "ko_view": "심하게 오염된 원천 탱크를 써도 된다는 근거로 후속 공정의 시험 적합 결과를 드는 논리는 기본적인 시스템 설계·관리 기준에 맞지 않는다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive remediation plan for the design, control, and maintenance of the (b)(4) system",
+     "ko": "(b)(4) 시스템의 설계, 관리, 유지관리에 대한 포괄적인 개선 계획"
+    }
+   ]
+  },
+  {
+   "id": "b50a3d8c685f-2",
+   "clause": "211.22",
+   "clause_page": false,
+   "doc_slug": "b50a3d8c685f",
+   "finding_id": "finding-d0a9208cf9bc7a930e426a9f",
+   "firm": "Clinical Resolution Laboratory Inc.",
+   "letter_date": "2022-03-01",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/clinical-resolution-laboratory-inc-615236-03012022",
+   "reasons": [
+    "evidence"
+   ],
+   "topic": {
+    "ko": "품질부서의 감독",
+    "en": "Quality unit oversight"
+   },
+   "observation": {
+    "en": "your QU’s oversight of your drug manufacturing operations was inadequate.",
+    "ko": "귀사의 의약품 제조 작업에 대한 품질부서의 감독은 부적절했다.",
+    "ko_view": "귀사의 의약품 제조 작업에 대한 품질부서의 감독은 미흡했다."
+   },
+   "response": {
+    "en": "In your response, you stated that you have faced difficulties in recruiting qualified personnel for QU functions during the COVID-19 pandemic.",
+    "ko": "귀사는 회신에서 COVID-19 팬데믹 기간 동안 품질부서 기능을 수행할 자격 있는 인력을 채용하는 데 어려움을 겪었다고 진술했다.",
+    "ko_view": "귀사는 회신에서 COVID-19 팬데믹 기간에 품질부서 업무를 맡을 자격 있는 인력을 채용하기 어려웠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Many of the failures of the QU were observed during the previous inspection, dated May 8 to May 15, 2018. Many of your commitments from that inspection were not implemented.",
+    "ko": "품질부서의 많은 결함은 2018년 5월 8일~5월 15일의 이전 실사에서도 관찰되었다. 당시 실사에서 귀사가 한 많은 약속이 이행되지 않았다.",
+    "ko_view": "품질부서의 결함 가운데 다수는 2018년 5월 8일부터 15일까지 진행한 이전 실사에서도 관찰되었다. 그 실사 뒤 귀사가 한 약속 가운데 다수가 이행되지 않았다."
+   },
+   "requests": [
+    {
+     "en": "provide a comprehensive independent assessment and remediation plan to ensure your QU is given the authority and resources to effectively function.",
+     "ko": "품질부서가 효과적으로 기능할 수 있도록 권한과 자원을 부여하기 위한 포괄적이고 독립적인 평가 및 개선 계획을 제출하라.",
+     "ko_view": "품질부서가 효과적으로 기능할 권한과 자원을 갖추도록 하기 위한 포괄적이고 독립적인 평가와 개선 계획."
+    }
+   ]
+  },
+  {
+   "id": "9d10b7e51762-1",
+   "clause": "211.84",
+   "clause_page": false,
+   "doc_slug": "9d10b7e51762",
+   "finding_id": "finding-ed8f4262bf0f993e09a2728a",
+   "firm": "Patcos Cosmetics Pvt. Ltd.",
+   "letter_date": "2026-03-12",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+   "reasons": [
+    "evidence"
+   ],
+   "topic": {
+    "ko": "고위험 원료의 확인시험과 시험법",
+    "en": "Identity testing and test methods for high-risk components"
+   },
+   "observation": {
+    "en": "Your firm repeatedly failed to adequately perform identity testing of incoming high-risk components for (b)(4) contamination.",
+    "ko": "귀사는 (b)(4) 오염 위험이 높은 입고 구성 성분에 대한 확인시험(identity testing)을 반복적으로 적절히 수행하지 못했다.",
+    "ko_view": "귀사는 (b)(4) 오염 위험이 높은 입고 원료의 확인시험을 적절히 하지 않는 일을 되풀이했다."
+   },
+   "response": {
+    "en": "In your August 2025 response you reiterate previous commitments, stating that you will initiate validation/verification of all analytical methods using ICH guidelines and that USP-compliant (b)(4) testing protocols will be adopted.",
+    "ko": "2025년 8월 회신에서 귀사는 이전 약속을 되풀이하여, ICH 지침에 따라 모든 분석법의 밸리데이션/검증을 시작하고 USP 부합 (b)(4) 시험 프로토콜을 채택하겠다고 밝혔다.",
+    "ko_view": "귀사는 2025년 8월 회신에서 이전 약속을 되풀이하며, ICH 지침에 따라 모든 분석법의 밸리데이션·베리피케이션을 시작하고 USP에 맞는 (b)(4) 시험 프로토콜을 채택하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your responses are inadequate and demonstrate a failure to meet commitments. In your response to Warning Letter 320-24-13, you claimed that testing would be implemented.",
+    "ko": "귀사의 회신은 미흡하며 약속을 이행하지 못했음을 보여준다. Warning Letter 320-24-13에 대한 회신에서 귀사는 시험을 이행하겠다고 주장했다.",
+    "ko_view": "귀사의 회신은 미흡하며 약속을 이행하지 않았음을 보여 준다. 귀사는 경고서한 320-24-13에 대한 회신에서 시험을 시행하겠다고 했다."
+   },
+   "requests": [
+    {
+     "en": "A description of how you will test each component lot for conformity with all appropriate specifications for identity, strength, quality, and purity.",
+     "ko": "확인, 함량, 품질, 순도에 대한 모든 적절한 규격에 부합하는지 각 구성 성분 로트를 시험하는 방법에 대한 설명.",
+     "ko_view": "확인·함량·품질·순도에 관한 모든 해당 규격에 맞는지 원료 로트마다 어떻게 시험할지에 대한 설명."
+    }
+   ]
+  },
+  {
+   "id": "44365703ab8b-1",
+   "clause": "211.165",
+   "clause_page": false,
+   "doc_slug": "44365703ab8b",
+   "finding_id": "finding-02e8a17335a5ed15cf410865",
+   "firm": "Greco Gas, Inc.",
+   "letter_date": "2024-08-12",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/greco-gas-inc-683090-08122024",
+   "reasons": [
+    "evidence"
+   ],
+   "topic": {
+    "ko": "의료용 가스의 출하 전 시험",
+    "en": "Release testing of medical gases"
+   },
+   "observation": {
+    "en": "Your firm failed to adequately test finished batches of your medical gases for impurities and for the identity and strength of your active ingredients, Oxygen, USP and Nitrogen, NF.",
+    "ko": "귀사는 의료용 가스의 완제품 배치에 대해 불순물 시험과 유효성분인 Oxygen, USP 및 Nitrogen, NF의 확인시험 및 함량 시험을 적절히 수행하지 않았다.",
+    "ko_view": "귀사는 의료용 가스 완제품 배치의 불순물 시험과 유효성분인 산소(Oxygen, USP)·질소(Nitrogen, NF)의 확인시험 및 함량시험을 적절히 하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you provide an updated training record for your procedure for finished product testing and release.",
+    "ko": "귀사는 회신에서 완제품 시험 및 출하 절차에 대한 갱신된 교육 기록을 제공했다.",
+    "ko_view": "귀사는 회신에서 완제품 시험·출하 절차에 대한 갱신된 교육 기록을 제출했다."
+   },
+   "judgment": {
+    "en": "The procedures you provided appear to be the same version as those observed during the inspection.",
+    "ko": "제공된 절차는 실사 중 확인된 것과 같은 버전으로 보인다.",
+    "ko_view": "제출한 절차서는 실사에서 확인한 것과 같은 판으로 보인다."
+   },
+   "requests": [
+    {
+     "en": "A list of chemical and microbial test methods and specifications used to analyze each lot of your drug product before making a lot disposition decision, and the associated written procedures.",
+     "ko": "로트 처분 결정을 내리기 전에 귀사의 의약품 각 로트를 분석하는 데 사용하는 화학 및 미생물 시험 방법과 규격의 목록, 그리고 관련 서면 절차.",
+     "ko_view": "로트 처리를 결정하기 전에 의약품 각 로트를 분석하는 데 쓰는 화학·미생물 시험법과 규격의 목록, 그리고 관련 절차서."
+    }
+   ]
+  },
+  {
+   "id": "060af7eeccbf-1",
+   "clause": "211.192",
+   "clause_page": false,
+   "doc_slug": "060af7eeccbf",
+   "finding_id": "finding-3d75b7564769c8b4dc5a1ca5",
+   "firm": "Eurofins SF Analytical Laboratories, Inc.",
+   "letter_date": "2026-10-06",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/eurofins-sf-analytical-laboratories-inc-736056-10062026",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "미생물 시험 배지의 이상",
+    "en": "Aberrant media in microbiological testing"
+   },
+   "observation": {
+    "en": "Your firm failed to investigate aberrant media conditions (e.g., cracked or desiccated (b)(4) plates) used for testing raw material and drug product samples in your microbiological laboratory.",
+    "ko": "귀사는 미생물 시험실에서 원료 및 의약품 검체 시험에 사용된 배지의 이상 상태(예: 갈라지거나 건조된 (b)(4) 평판)를 조사하지 않았다."
+   },
+   "response": {
+    "en": "Based on analyst interviews and a limited records review, you concluded that the results are valid.",
+    "ko": "귀사는 시험자 면담과 제한적인 기록 검토를 바탕으로 결과가 유효하다고 결론지었다.",
+    "ko_view": "귀사는 시험자 면담과 제한적인 기록 검토를 바탕으로 시험 결과가 유효하다고 결론지었다."
+   },
+   "judgment": {
+    "en": "Your conclusions rely solely on analyst interviews and data records that you acknowledged are unreliable.",
+    "ko": "귀사의 결론은 시험자 면담과, 귀사 스스로 신뢰할 수 없다고 인정한 데이터 기록에만 의존한다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive CAPA plan, overseen by a qualified consultant, for handling microbiological sampling media to ensure robust and reliable data.",
+     "ko": "견고하고 신뢰할 수 있는 데이터를 보장하기 위해 미생물 검체채취 배지를 취급하는 데 대한, 자격을 갖춘 컨설턴트가 감독하는 종합 CAPA 계획.",
+     "ko_view": "견고하고 신뢰할 수 있는 자료를 얻기 위한, 미생물 검체 채취용 배지 취급에 관한 포괄적인 CAPA 계획(자격 있는 컨설턴트가 감독할 것)."
+    }
+   ]
+  },
+  {
+   "id": "b1798044cb57-1",
+   "clause": "211.160",
+   "clause_page": false,
+   "doc_slug": "b1798044cb57",
+   "finding_id": "finding-6cfdf462df58d217142034ca",
+   "firm": "Indoco Remedies Limited",
+   "letter_date": "2024-12-16",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/indoco-remedies-limited-691594-12162024",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "미생물 시험실의 관리",
+    "en": "Microbiology laboratory controls"
+   },
+   "observation": {
+    "en": "You lacked adequate controls to assure the reliability of microbiological testing results.",
+    "ko": "귀사는 미생물 시험 결과의 신뢰성을 보증하기 위한 적절한 관리가 부족했다.",
+    "ko_view": "귀사는 미생물 시험 결과의 신뢰성을 보증할 적절한 관리를 갖추지 않았다."
+   },
+   "response": {
+    "en": "You also performed a retrospective review of (b)(4) testing data, and you do not identify any similar instances of air bubbles being observed during testing.",
+    "ko": "또한 (b)(4) 시험 데이터를 소급 검토했으며, 시험 중 기포가 관찰된 유사 사례를 확인하지 못했다고 했다.",
+    "ko_view": "귀사는 회신에서 (b)(4) 시험 자료를 소급 검토했으며, 시험 중 기포가 관찰된 비슷한 사례는 찾지 못했다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your retrospective review protocol to identify instances of (b)(4) filter (b)(4) during testing is insufficient as it relies on documentation of events that were not being recorded by your analysts.",
+    "ko": "시험 중 (b)(4) 필터 (b)(4) 사례를 규명하기 위한 귀사의 소급 검토 프로토콜은 시험자가 기록하지 않았던 사건에 대한 문서에 의존하므로 불충분하다.",
+    "ko_view": "시험 중 (b)(4) 필터 (b)(4) 사례를 찾기 위한 귀사의 소급 검토 계획서는, 시험자가 애초에 기록하지 않던 일을 기록에서 찾으려 하므로 불충분하다."
+   },
+   "requests": [
+    {
+     "en": "A retrospective, independent review of all microbiological test data for products currently in the U.S. market and within expiry as of the date of this letter to assess the impact of the observed laboratory conditions and practices on the reliability of the microbiological test data.",
+     "ko": "본 서한 일자 현재 미국 시장에 있으며 유효기한 이내인 제품의 모든 미생물 시험 데이터에 대해, 관찰된 시험실 조건과 관행이 미생물 시험 데이터의 신뢰성에 미친 영향을 평가하기 위한 소급적이고 독립적인 검토.",
+     "ko_view": "관찰된 시험실 조건과 관행이 미생물 시험 자료의 신뢰성에 준 영향을 평가하기 위해, 본 서한 날짜 현재 미국 시장에 있고 유효기간이 남은 제품의 모든 미생물 시험 자료에 대한 소급적이고 독립적인 검토."
+    }
+   ]
+  },
+  {
+   "id": "3661275d55de-1",
+   "clause": "211.160",
+   "clause_page": false,
+   "doc_slug": "3661275d55de",
+   "finding_id": "finding-b381e6ab9d17674fca7206c2",
+   "firm": "Fulijaya Manufacturing SDN. BHD.",
+   "letter_date": "2026-01-14",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fulijaya-manufacturing-sdn-bhd-719172-01142026",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "미생물 시험법의 적합성",
+    "en": "Suitability of microbiological test methods"
+   },
+   "observation": {
+    "en": "Your firm failed to demonstrate that your microbiological test methods were appropriate to assure your drug products and components conform to appropriate standards of quality and purity.",
+    "ko": "귀사는 미생물 시험법이 의약품과 원료가 품질 및 순도에 대한 적절한 기준에 부합함을 보장하는 데 적절했음을 입증하지 못했다.",
+    "ko_view": "귀사는 의약품과 원료가 적절한 품질·순도 기준에 맞는지 확인하는 데 귀사의 미생물 시험법이 적합하다는 것을 입증하지 않았다."
+   },
+   "response": {
+    "en": "your response stated that a review of internal microbial limit testing data from recent years indicates that microbial detection has been achievable, demonstrating the effectiveness of the current testing process.",
+    "ko": "귀사는 회신에서 최근 몇 년간의 사내 미생물 한도시험 데이터를 검토한 결과 미생물 검출이 가능했으며 이는 현행 시험 공정이 효과적임을 보여준다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 최근 몇 년의 자체 미생물 한도시험 자료를 검토한 결과 미생물이 검출되어 왔으므로 현행 시험 공정이 유효하다고 밝혔다."
+   },
+   "judgment": {
+    "en": "However, as noted in this letter, your internal microbial limit testing is flawed.",
+    "ko": "그러나 본 서한에서 지적한 바와 같이 귀사의 사내 미생물 한도시험에는 결함이 있다."
+   },
+   "requests": [
+    {
+     "en": "A retrospective risk assessment of prior testing to assure suitability of all growth media for the last three years of drug microbiological testing to ensure reliable microbial enumeration and appropriate identification of objectionable microorganisms.",
+     "ko": "신뢰할 수 있는 미생물 계수와 유해 미생물의 적절한 동정을 보장하기 위해, 최근 3년간의 의약품 미생물 시험에 사용한 모든 배지의 적합성을 확인하는 이전 시험에 대한 소급 위험평가.",
+     "ko_view": "미생물을 신뢰성 있게 계수하고 유해 미생물을 적절히 동정할 수 있도록, 최근 3년간 실시한 의약품 미생물 시험에서 모든 배지가 적합했는지 확인하는 소급 위험평가."
+    }
+   ]
+  },
+  {
+   "id": "e29881ba34c7-1",
+   "clause": "211.67",
+   "clause_page": false,
+   "doc_slug": "e29881ba34c7",
+   "finding_id": "finding-652576dc146dc5d359ae6f4c",
+   "firm": "CareFusion 213, LLC",
+   "letter_date": "2026-04-30",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/carefusion-213-llc-722729-04302026",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "무균 제품 시설의 세척과 오염 관리",
+    "en": "Cleaning and contamination control in a sterile product facility"
+   },
+   "observation": {
+    "en": "During our inspection, we observed inadequate cleaning and inadequate contamination control throughout your manufacturing facility where sterile drug products are assembled and packaged.",
+    "ko": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 유해 미생물 오염 관리를 확인했다.",
+    "ko_view": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 부적절한 오염 관리를 확인했다."
+   },
+   "response": {
+    "en": "You conducted a risk assessment of your cleaning program and concluded that existing process controls at various manufacturing stages would detect and reject products containing residues, contaminants, or microorganisms beyond acceptable limits.",
+    "ko": "귀사는 세척 프로그램에 대한 위험 평가를 수행했고, 여러 제조 단계의 기존 공정 관리가 허용 한도를 넘는 잔류물, 오염물질 또는 미생물을 함유한 제품을 감지하여 부적합 처리할 것이라고 결론 내렸다.",
+    "ko_view": "귀사는 세척 프로그램의 위험평가를 하고, 허용 한도를 넘는 잔류물·오염물질·미생물이 있는 제품은 여러 제조 단계의 기존 공정 관리에서 검출되어 걸러진다고 결론지었다."
+   },
+   "judgment": {
+    "en": "Your conclusion that existing controls would robustly detect contamination is contradicted by the nature of the customer complaints received by your firm, particularly given the extent of contamination, debris, gowning violations, and EM excursions documented during the inspection.",
+    "ko": "기존 관리가 오염을 견고하게 감지할 것이라는 귀사의 결론은, 특히 실사 중 문서화된 오염, 이물질, 가운 착용 위반 및 EM 일탈의 정도를 고려할 때 귀사가 접수한 고객 민원의 성격과 모순된다.",
+    "ko_view": "기존 관리로 오염을 확실히 검출할 수 있다는 귀사의 결론은 귀사가 접수한 고객 불만의 내용과 모순된다. 실사에서 기록된 오염, 이물, 갱의 위반, 환경 모니터링 기준 이탈의 정도를 고려하면 더욱 그렇다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent assessment of your bioburden control program for non-sterile components and finished drug products.",
+     "ko": "비무균 구성 성분과 완제의약품에 대한 귀사의 바이오버든 관리 프로그램의 포괄적이고 독립적인 평가.",
+     "ko_view": "비무균 원료와 완제의약품에 대한 귀사 바이오버든 관리 프로그램의 포괄적이고 독립적인 평가."
+    }
+   ]
+  },
+  {
+   "id": "486d26dc49f9-1",
+   "clause": "211.113",
+   "clause_page": false,
+   "doc_slug": "486d26dc49f9",
+   "finding_id": "finding-b41abb6944b021026136190d",
+   "firm": "Rechon Life Science AB",
+   "letter_date": "2025-04-30",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/rechon-life-science-ab-701040-04302025",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "무균 라인 조립 중의 장갑 접촉",
+    "en": "Glove contact during aseptic line assembly"
+   },
+   "observation": {
+    "en": "On August 26, 2024, our investigators observed an operator touching the (b)(4) of the (b)(4) with their gloved hand during the set up and assembly of the aseptic processing line.",
+    "ko": "2024년 8월 26일, 당 조사관은 무균공정 라인의 세팅 및 조립 중 작업자가 장갑 낀 손으로 (b)(4)의 (b)(4)를 만지는 것을 관찰했다.",
+    "ko_view": "2024년 8월 26일, FDA 실사관은 무균공정 라인의 세팅 및 조립 중 작업자가 장갑 낀 손으로 (b)(4)의 (b)(4)를 만지는 것을 관찰했다."
+   },
+   "response": {
+    "en": "You state that there was no intentional or accidental contact of the gloved hand with the (b)(4) during inspection. You also state the SOP for filling and sealing on the ampoule line “specifically stated that operators are not allowed to touch the (b)(4) .”",
+    "ko": "귀사는 점검 중 장갑 낀 손이 (b)(4)에 의도적이거나 우발적으로 접촉한 일은 없었다고 진술한다. 또한 앰플 라인 충전 및 밀봉 SOP가 \"작업자는 (b)(4)를 만질 수 없음을 구체적으로 명시했다\"고 진술한다.",
+    "ko_view": "귀사는 회신에서 실사 중 장갑 낀 손이 의도적으로든 우발적으로든 (b)(4)에 닿은 일이 없었다고 밝혔다. 앰플 라인의 충전·밀봉 SOP에 “작업자는 (b)(4)를 만질 수 없다고 구체적으로 명시되어 있다”고도 밝혔다."
+   },
+   "judgment": {
+    "en": "However, this assertion conflicts with your procedure and operator practices demonstrated in your smoke study videos.",
+    "ko": "그러나 이 주장은 귀사의 절차 및 기류 가시화 시험 영상에서 나타난 작업자 행동과 상충한다.",
+    "ko_view": "그러나 이 주장은 귀사의 절차, 그리고 기류 가시화 시험 영상에 나타난 작업자의 행동과 어긋난다."
+   },
+   "requests": [
+    {
+     "en": "Your plan to ensure appropriate aseptic practices and cleanroom behavior during production.",
+     "ko": "생산 중 적절한 무균 관행과 청정실 행동을 보장하기 위한 귀사의 계획.",
+     "ko_view": "생산 중 적절한 무균 작업과 청정실 행동을 보장하기 위한 귀사의 계획."
+    }
+   ]
+  },
+  {
+   "id": "9cb87e094b00-1",
+   "clause": "211.192",
+   "clause_page": false,
+   "doc_slug": "9cb87e094b00",
+   "finding_id": "finding-b3cf98669690f89bb959ab65",
+   "firm": "Cipla Limited",
+   "letter_date": "2023-11-17",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cipla-limited-660904-11172023",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "흡입제 품질 불만 조사",
+    "en": "Complaint investigations for an inhaler"
+   },
+   "observation": {
+    "en": "Your firm received a very high number of complaints (approximately 3,000) from the start of commercial manufacturing in April 2020 to December 2022.",
+    "ko": "귀사는 2020년 4월 상업 생산 개시부터 2022년 12월까지 매우 많은 수의 불만(약 3,000건)을 접수했다."
+   },
+   "response": {
+    "en": "In your response, you state there are adequate controls in place and the number of complaints received through December 2022, for product quality issues represent 0.011% of total units distributed. You also state your belief that the two complaints with defective valve components verified in your laboratory investigation were “isolated events.”",
+    "ko": "귀사는 회신에서 적절한 관리가 마련되어 있으며 2022년 12월까지 접수된 제품 품질 문제 불만의 수는 유통된 총 단위 수의 0.011%에 해당한다고 밝혔다. 또한 귀사의 시험실 조사에서 확인된 결함 밸브 부품 관련 불만 두 건은 “isolated events”라고 판단한다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 적절한 관리가 마련되어 있으며, 2022년 12월까지 접수된 제품 품질 불만은 유통된 전체 수량의 0.011%라고 밝혔다. 시험실 조사에서 밸브 부품 결함이 확인된 불만 두 건은 “개별적인 일”로 본다고도 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate as the issue with defective valves appears to be unresolved. According to your response, you received numerous additional complaints (about 2,000) between January 2023 and August 2023, with similar issues such as “no spray,” “empty/less weight,” and leaky containers.",
+    "ko": "결함 밸브 문제가 해결되지 않은 것으로 보이므로 귀사의 회신은 부적절하다. 귀사의 회신에 따르면 2023년 1월부터 2023년 8월 사이에 “no spray”, “empty/less weight” 및 용기 누출과 같은 유사한 문제로 수많은 추가 불만(약 2,000건)을 접수했다.",
+    "ko_view": "밸브 결함 문제가 해결되지 않은 것으로 보이므로 귀사의 회신은 미흡하다. 귀사의 회신에 따르면 2023년 1월부터 8월까지 “분사 안 됨”, “비어 있음·중량 부족”, 용기 누출 같은 비슷한 문제로 불만을 약 2,000건 더 접수했다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent assessment of your overall system for investigating deviations, discrepancies, complaints, out-of-specification (OOS) results, and failures.",
+     "ko": "일탈, 불일치, 불만, 기준일탈(OOS) 결과 및 실패를 조사하는 전반적인 시스템에 대한 포괄적이고 독립적인 평가.",
+     "ko_view": "일탈, 불일치, 불만, 기준일탈(OOS) 결과, 부적합을 조사하는 귀사의 전체 시스템에 대한 포괄적이고 독립적인 평가."
+    }
+   ]
+  },
+  {
+   "id": "b624d8c1ba20-1",
+   "clause": "211.192",
+   "clause_page": false,
+   "doc_slug": "b624d8c1ba20",
+   "finding_id": "finding-c89d574118c109b12c44571d",
+   "firm": "Somerset Therapeutics Private Limited",
+   "letter_date": "2025-09-04",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/somerset-therapeutics-private-limited-711340-09042025",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "중단된 공기 시료와 손실된 데이터",
+    "en": "Aborted air samples and lost data"
+   },
+   "observation": {
+    "en": "Investigations lacked data supporting the assigned root cause(s), were not adequately expanded to include all potentially affected drug products, or were not formally documented in your deviation system.",
+    "ko": "조사에는 지정된 근본 원인을 뒷받침하는 데이터가 없었거나, 잠재적으로 영향을 받은 모든 의약품을 포함하도록 적절히 확대되지 않았거나, 귀사의 일탈 시스템에 공식적으로 문서화되지 않았다.",
+    "ko_view": "조사에는 지정한 근본 원인을 뒷받침하는 자료가 없거나, 영향을 받았을 수 있는 모든 의약품으로 조사가 충분히 확대되지 않았거나, 조사가 귀사의 일탈 시스템에 공식적으로 기록되지 않았다."
+   },
+   "response": {
+    "en": "We acknowledge your statement that your (b)(4) air samplers are now compliant with applicable data control requirements and that you evaluated the available electronic data.",
+    "ko": "귀사의 (b)(4) 공기 샘플러가 이제 해당 데이터 관리 요건을 준수하며 가용한 전자 데이터를 평가했다는 귀사의 설명은 인정한다.",
+    "ko_view": "귀사는 (b)(4) 공기 채취기가 이제 해당 데이터 관리 요건을 준수하며, 남아 있는 전자 자료를 평가했다고 밝혔다."
+   },
+   "judgment": {
+    "en": "However, the investigation into the aborted air samples was severely limited because of irretrievable data, resulting in an uncertain assessment of the acceptability of the environment for many marketed batches.",
+    "ko": "그러나 중단된 공기 시료에 대한 조사는 복구 불가능한 데이터 때문에 심각하게 제한되었고, 그 결과 많은 시판 배치에 대한 환경의 적합성 평가는 불확실하다.",
+    "ko_view": "그러나 중단된 공기 시료의 조사는 복구할 수 없는 자료로 인해 크게 제한되었고, 그 결과 시판된 여러 배치에 대해 환경이 적합했는지 확실히 평가할 수 없었다."
+   },
+   "requests": [
+    {
+     "en": "Also provide an update on your impact assessment relating to the lost data.",
+     "ko": "또한 손실된 데이터와 관련한 영향 평가의 진행 상황도 제출하라.",
+     "ko_view": "손실된 자료와 관련한 영향평가의 진행 상황."
+    }
+   ]
+  },
+  {
+   "id": "e3e5531e1518-1",
+   "clause": "211.166",
+   "clause_page": false,
+   "doc_slug": "e3e5531e1518",
+   "finding_id": "finding-87f52bed92a26022ec2660d3",
+   "firm": "Happy Farm Botanicals, Inc.",
+   "letter_date": "2026-09-01",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/happy-farm-botanicals-inc-731926-09012026",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "표시된 사용기한을 뒷받침하는 안정성시험",
+    "en": "Stability studies supporting labeled expiry"
+   },
+   "observation": {
+    "en": "Your firm failed to establish an adequate stability program to demonstrate that the chemical and microbiological attributes of your drug products meet established specifications and that they remain acceptable throughout their labeled expiry period.",
+    "ko": "귀사는 의약품의 화학적·미생물학적 특성이 확립된 규격을 충족하고 표시된 사용기한 전체에 걸쳐 허용 가능한 상태를 유지함을 입증하는 적절한 안정성 프로그램을 수립하지 않았다.",
+    "ko_view": "귀사는 의약품의 화학적·미생물학적 특성이 정해진 규격에 맞고 표시된 사용기한 내내 적합하게 유지됨을 입증하는 적절한 안정성 프로그램을 수립하지 않았다."
+   },
+   "response": {
+    "en": "Additionally, you will perform a new accelerated stability study with revised viscosity specifications, revise procedures to require real-time stability testing through the assigned expiry, and initiate a new real-time study on at least three validation batches.",
+    "ko": "또한 개정된 점도 규격으로 새로운 가속 안정성 시험을 수행하고, 지정된 사용기한까지 실시간(real-time) 안정성 시험을 요구하도록 절차를 개정하며, 최소 3개 밸리데이션 배치에 대해 새로운 실시간 시험을 시작하겠다고 밝힌다.",
+    "ko_view": "귀사는 회신에서 개정한 점도 규격으로 가속 안정성시험을 새로 하고, 부여한 사용기한까지 실시간 안정성시험을 하도록 절차를 개정하며, 밸리데이션 배치 3개 이상으로 실시간 안정성시험을 새로 시작하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "You fail to provide stability protocols with scientific evidence demonstrating that the test methods used will be stability-indicating for your drug products.",
+    "ko": "귀사는 사용한 시험법이 귀사 의약품에 대해 안정성 지표(stability-indicating) 시험법이 될 것임을 입증하는 과학적 증거가 담긴 안정성 프로토콜을 제시하지 않는다.",
+    "ko_view": "귀사는 사용할 시험법이 귀사 의약품에 대해 안정성 지시 시험법임을 입증하는 과학적 증거가 담긴 안정성시험 계획서를 제시하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "provide a comprehensive, independent assessment and CAPA plan to ensure the adequacy of your stability program.",
+     "ko": "안정성 프로그램의 적절성을 보장하기 위한 포괄적이고 독립적인 평가 및 CAPA 계획을 제출하라.",
+     "ko_view": "안정성 프로그램의 적절성을 보장하기 위한 포괄적이고 독립적인 평가와 CAPA 계획."
+    }
+   ]
+  },
+  {
+   "id": "fe957df0b36f-1",
+   "clause": "211.166",
+   "clause_page": false,
+   "doc_slug": "fe957df0b36f",
+   "finding_id": "finding-67891da98613722459c9c365",
+   "firm": "Sato Pharmaceutical Co., Ltd.",
+   "letter_date": "2026-05-18",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sato-pharmaceutical-co-ltd-723059-05182026",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "OTC 제품의 안정성 시험법",
+    "en": "Stability test methods for OTC products"
+   },
+   "observation": {
+    "en": "Your firm has not established stability-indicating methods for the OTC products you distribute to the U.S. market.",
+    "ko": "귀사는 미국 시장에 유통하는 OTC 제품에 대해 안정성 지시(stability-indicating) 방법을 확립하지 않았다.",
+    "ko_view": "귀사는 미국 시장에 유통하는 OTC 제품에 대해 안정성 지시 시험법을 확립하지 않았다."
+   },
+   "response": {
+    "en": "You indicate you are conducting a retrospective investigation of stability chromatograms and will establish new procedures requiring integration and monitoring of all chromatographic peaks.",
+    "ko": "귀사는 안정성 크로마토그램에 대한 소급 조사를 진행 중이며 모든 크로마토그래피 피크의 적분과 모니터링을 요구하는 새로운 절차를 수립하겠다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 안정성시험 크로마토그램을 소급 조사하고 있으며, 모든 크로마토그래피 피크를 적분하고 모니터링하도록 하는 새 절차를 마련하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "However, you have not provided stability-indicating methods for your OTC products, comprehensive identification of degradation products, or health hazard evaluations for products currently on the U.S. market that were released without adequate stability-indicating methods.",
+    "ko": "그러나 OTC 제품에 대한 안정성 지시 방법, 분해산물에 대한 종합적 확인, 적절한 안정성 지시 방법 없이 출하되어 현재 미국 시장에 있는 제품에 대한 보건 위해 평가를 제출하지 않았다.",
+    "ko_view": "그러나 귀사는 OTC 제품의 안정성 지시 시험법, 분해산물의 종합적인 확인, 적절한 안정성 지시 시험법 없이 출하되어 현재 미국 시장에 있는 제품의 건강 위해 평가를 제출하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent assessment and CAPA plan to ensure the adequacy of your stability program.",
+     "ko": "귀사 안정성 프로그램의 적절성을 보장하기 위한 종합적이고 독립적인 평가 및 CAPA 계획."
+    }
+   ]
+  },
+  {
+   "id": "02f619729477-1",
+   "clause": "211.166",
+   "clause_page": false,
+   "doc_slug": "02f619729477",
+   "finding_id": "finding-902f36c0099775e00a93b9cb",
+   "firm": "Genuine Virgin Aloe Corp dba Triderma",
+   "letter_date": "2024-07-01",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/genuine-virgin-aloe-corp-dba-triderma-679744-07012024",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "3년 사용기한의 근거 자료",
+    "en": "Data supporting a three-year expiry period"
+   },
+   "observation": {
+    "en": "You assigned a three-year expiry period to many of your drug products but failed to provide data to demonstrate that their chemical and physical attributes will remain acceptable throughout the expiry period assigned.",
+    "ko": "귀사는 다수의 의약품에 3년의 사용기한을 부여했으나 부여한 사용기한 내내 해당 의약품의 화학적 및 물리적 특성이 적합하게 유지될 것임을 입증하는 데이터를 제공하지 못했다.",
+    "ko_view": "귀사는 여러 의약품에 3년의 사용기한을 부여했으나, 그 기간 내내 화학적·물리적 특성이 적합하게 유지됨을 입증하는 자료를 제시하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you state that you would place drug products on accelerated stability studies to issue tentative expiration dates, and place (b)(4) commercial batches in long term stability studies to confirm tentative expiration dates.",
+    "ko": "귀사는 회신에서 잠정 사용기한을 부여하기 위해 의약품을 가속 안정성 시험에 투입하고, 잠정 사용기한을 확인하기 위해 (b)(4)개의 상업 배치를 장기 안정성 시험에 투입하겠다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 의약품을 가속 안정성시험에 넣어 잠정 사용기한을 부여하고, 상업 배치 (b)(4)개를 장기 안정성시험에 넣어 그 기한을 확인하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response fails to indicate whether you are going to use validated stability indicating methods in your stability program.",
+    "ko": "귀사의 회신은 안정성 프로그램에서 밸리데이션된 안정성 지표 시험법을 사용할 것인지 명시하지 않았다.",
+    "ko_view": "귀사의 회신은 안정성 프로그램에 밸리데이션된 안정성 지시 시험법을 쓸 것인지 밝히지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent assessment and CAPA plan to ensure the adequacy of your stability program.",
+     "ko": "안정성 프로그램의 적절성을 보장하기 위한 포괄적이고 독립적인 평가 및 CAPA 계획."
+    }
+   ]
+  },
+  {
+   "id": "21a1a691b6a8-1",
+   "clause": "211.67",
+   "clause_page": false,
+   "doc_slug": "21a1a691b6a8",
+   "finding_id": "finding-1249d06da062984f1c474295",
+   "firm": "Granules India Limited",
+   "letter_date": "2025-02-26",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/granules-india-limited-697115-02262025",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "전용이 아닌 설비 덕트의 오염",
+    "en": "Contamination in ducts of non-dedicated equipment"
+   },
+   "observation": {
+    "en": "Our investigators observed significant contamination in multiple (b)(4) ducts of non-dedicated (b)(4) used in the preparation of (b)(4) for finished drug products manufactured at your facility.",
+    "ko": "FDA 실사관은 귀 시설에서 제조되는 완제의약품용 (b)(4) 조제에 사용되는 비전용 (b)(4)의 여러 (b)(4) 덕트에서 심각한 오염을 관찰했다.",
+    "ko_view": "FDA 실사관은 귀사 시설에서 만드는 완제의약품용 (b)(4)의 조제에 쓰는 비전용 (b)(4)의 여러 (b)(4) 덕트에서 심한 오염을 관찰했다."
+   },
+   "response": {
+    "en": "Reserve sample results confirmed cross-contamination; however, you deem the risk to drug product safety low based on your retrospective maximum allowable carry-over (MACO) calculations and additional testing results.",
+    "ko": "보관검체 결과는 교차오염을 확인해 주었으나, 귀사는 소급적 최대 허용 이월량(MACO) 계산과 추가 시험 결과를 근거로 의약품 안전성에 대한 위험이 낮다고 판단한다.",
+    "ko_view": "보관검체 시험에서 교차오염이 확인되었으나, 귀사는 소급하여 계산한 최대허용이월량(MACO)과 추가 시험 결과를 근거로 의약품 안전성에 대한 위험이 낮다고 보았다."
+   },
+   "judgment": {
+    "en": "Cross-contamination is not uniform, and testing of limited reserve samples alone cannot ensure products are contaminant-free.",
+    "ko": "교차오염은 균일하지 않으며, 제한된 보관검체만의 시험으로는 제품에 오염물질이 없음을 보증할 수 없다.",
+    "ko_view": "교차오염은 균일하지 않으며, 제한된 수의 보관검체를 시험하는 것만으로는 제품에 오염물질이 없다고 보증할 수 없다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards.",
+     "ko": "교차오염 위험의 범위를 평가하기 위한, 세척 효과에 대한 포괄적이고 독립적인 소급 평가."
+    }
+   ]
+  },
+  {
+   "id": "45347b289735-1",
+   "clause": "211.84",
+   "clause_page": false,
+   "doc_slug": "45347b289735",
+   "finding_id": "finding-8d6d1c226c87052f4477c8f1",
+   "firm": "Strukmyer LLC dba Strukmyer Medical",
+   "letter_date": "2025-01-30",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "글리세린의 DEG·EG 시험",
+    "en": "DEG and EG testing of glycerin"
+   },
+   "observation": {
+    "en": "You failed to adequately test each shipment of each lot of glycerin for identity, a component at high-risk of diethylene glycol (DEG) or ethylene glycol (EG) contamination.",
+    "ko": "귀사는 디에틸렌글리콜(DEG) 또는 에틸렌글리콜(EG) 오염 위험이 높은 원료인 글리세린의 각 로트의 각 선적분에 대해 확인시험을 적절히 수행하지 않았다.",
+    "ko_view": "귀사는 디에틸렌글리콜(DEG)·에틸렌글리콜(EG) 오염 위험이 높은 원료인 글리세린에 대해, 로트별로 입고분마다 확인시험을 적절히 하지 않았다."
+   },
+   "response": {
+    "en": "You also committed to performing DEG and EG testing on the first lot of glycerin received each (b)(4) to confirm the reliability of the testing results on the supplier’s COA.",
+    "ko": "아울러 공급업체 COA의 시험 결과의 신뢰성을 확인하기 위해 매 (b)(4) 처음 입고되는 글리세린 로트에 대해 DEG 및 EG 시험을 수행하겠다고 약속했다.",
+    "ko_view": "귀사는 회신에서 공급업체 시험성적서(COA) 결과의 신뢰성을 확인하기 위해 (b)(4)마다 처음 입고되는 글리세린 로트에 DEG·EG 시험을 하겠다고 약속했다."
+   },
+   "judgment": {
+    "en": "CGMP requires that each shipment of each lot of a component undergo appropriate identity testing (which for glycerin, as noted above, includes a limit test for DEG and EG) before use in drug product manufacturing.",
+    "ko": "CGMP는 원료의 각 로트의 각 선적분이 의약품 제조에 사용되기 전에 적절한 확인시험(위에서 언급한 대로 글리세린의 경우 DEG 및 EG 한도시험 포함)을 거치도록 요구한다.",
+    "ko_view": "CGMP는 의약품 제조에 쓰기 전에 원료 각 로트의 입고분마다 적절한 확인시험을 하도록 요구한다(글리세린은 위에 적은 대로 DEG·EG 한도시험 포함)."
+   },
+   "requests": [
+    {
+     "en": "In addition, include a commitment to always conduct at least one specific identity test for each incoming component lot.",
+     "ko": "또한 입고되는 각 원료 로트에 대해 적어도 하나의 특정 확인시험을 항상 수행하겠다는 약속을 포함하라.",
+     "ko_view": "입고되는 원료 로트마다 특정 확인시험을 항상 한 가지 이상 하겠다는 약속."
+    }
+   ]
+  },
+  {
+   "id": "d60bdc71408a-1",
+   "clause": "211.192",
+   "clause_page": false,
+   "doc_slug": "d60bdc71408a",
+   "finding_id": "finding-9e116651081ce9a69e6ed1c2",
+   "firm": "LGM Pharma Solutions, LLC",
+   "letter_date": "2026-11-02",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/lgm-pharma-solutions-llc-736085-11022026",
+   "reasons": [
+    "root"
+   ],
+   "topic": {
+    "ko": "정제 함량의 안정성시험 OOS",
+    "en": "Stability OOS assay results for tablets"
+   },
+   "observation": {
+    "en": "Your firm failed to adequately investigate out-of-specification (OOS) assay results obtained at multiple stability testing timepoints of both process validation and commercial batches for (b)(4) tablets.",
+    "ko": "귀사는 (b)(4) 정제의 공정밸리데이션 배치와 상업 배치 모두에서 여러 안정성 시험 시점에 나온 OOS 함량 결과를 적절히 조사하지 않았다.",
+    "ko_view": "귀사는 (b)(4) 정제의 공정 밸리데이션 배치와 상업 배치에서, 여러 안정성시험 시점에 나온 기준일탈(OOS) 함량 결과를 적절히 조사하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you state that inherent variability of the (b)(4) step of the analytical method may have contributed to OOS results.",
+    "ko": "귀사는 회신에서 분석법의 (b)(4) 단계의 고유한 변동성이 OOS 결과의 원인일 수 있다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate because you did not provide data to support your claim of method variability.",
+    "ko": "귀사의 회신은 방법 변동성 주장을 뒷받침하는 데이터를 제시하지 않았으므로 부적절하다.",
+    "ko_view": "귀사의 회신은 시험법에 변동성이 있다는 주장을 뒷받침하는 데이터를 제시하지 않았으므로 미흡하다."
+   },
+   "requests": [
+    {
+     "en": "Determine whether the scientific justification and evidence relating to the invalidated OOS result conclusively or inconclusively demonstrates causative laboratory error.",
+     "ko": "무효화된 OOS 결과와 관련된 과학적 근거와 증거가 시험실 오류를 원인으로 확정적으로 입증하는지, 확정적이지 않은지 판단한다.",
+     "ko_view": "무효로 한 OOS 결과마다, 관련된 과학적 근거와 증거가 시험실 오류를 원인으로 확정적으로 입증하는지 판단할 것."
+    }
+   ]
+  },
+  {
+   "id": "1113c1b0dc3f-1",
+   "clause": "211.160",
+   "clause_page": false,
+   "doc_slug": "1113c1b0dc3f",
+   "finding_id": "finding-07d0758247848659eb566604",
+   "firm": "Glenmark Pharmaceuticals Limited",
+   "letter_date": "2022-11-22",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/glenmark-pharmaceuticals-limited-637314-11222022",
+   "reasons": [
+    "root"
+   ],
+   "topic": {
+    "ko": "크로마토그래피 피크 적분",
+    "en": "Integration of chromatographic peaks"
+   },
+   "observation": {
+    "en": "Your firm failed to have appropriate procedures for the integration of chromatographic peaks and for the review of chromatographic data processing.",
+    "ko": "귀사는 크로마토그래피 피크 적분 및 크로마토그래피 데이터 처리 검토에 대한 적절한 절차를 갖추지 못했다.",
+    "ko_view": "귀사는 크로마토그래피 피크의 적분과 크로마토그래피 자료 처리의 검토에 대한 적절한 절차를 갖추지 않았다."
+   },
+   "response": {
+    "en": "You attributed the reprocessed OOS result to a noisy baseline in your investigation.",
+    "ko": "귀사는 조사에서 재처리한 OOS 결과의 원인을 노이즈가 있는 기저선으로 돌렸다.",
+    "ko_view": "귀사는 조사에서, 재처리한 OOS 결과의 원인을 기저선 노이즈로 보았다."
+   },
+   "judgment": {
+    "en": "However, your investigation lacked data to support the conclusion. The investigation report did not include the full-scale chromatographic run, information of the integration parameters or the chromatograms for the sample standard and blanks.",
+    "ko": "그러나 귀사의 조사에는 이 결론을 뒷받침할 데이터가 없었다. 조사 보고서에는 전체 스케일 크로마토그래피 분석 결과, 적분 파라미터 정보, 시료 표준품 및 블랭크의 크로마토그램이 포함되지 않았다.",
+    "ko_view": "그러나 귀사의 조사에는 이 결론을 뒷받침할 자료가 없었다. 조사 보고서에는 전체 스케일 크로마토그램, 적분 조건, 검체·표준품·공시험액의 크로마토그램이 들어 있지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A copy of the analytical method validation report for (b)(4) and (b)(4) tablets.",
+     "ko": "(b)(4) 및 (b)(4) 정제의 분석법 밸리데이션 보고서 사본."
+    }
+   ]
   }
  ],
  "checks": {

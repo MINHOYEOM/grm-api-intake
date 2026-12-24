@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T09:16:50Z",
+ "generated_at": "2026-12-24T10:04:54Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51560441789,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T09:56:53Z",
+    "updatedAt": "2026-12-24T10:03:59Z",
+    "headBranch": "main",
+    "displayTitle": "feat(search): 통합 검색에서 식약처 적합판정 업체도 찾는다 (#2556)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51560441789"
+   },
+   {
+    "databaseId": 51557372312,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T09:38:22Z",
+    "updatedAt": "2026-12-24T09:44:12Z",
+    "headBranch": "claude/search-cert-firms-1224",
+    "displayTitle": "feat(search): 통합 검색에서 식약처 적합판정 업체도 찾는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51557372312"
+   },
+   {
     "databaseId": 51552100893,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2555)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51548937380"
-   },
-   {
-    "databaseId": 51546523185,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T08:33:27Z",
-    "updatedAt": "2026-12-24T08:44:39Z",
-    "headBranch": "claude/firm-cert-only-207-1224",
-    "displayTitle": "feat(firm): 식약처 적합판정만 있는 업체도 찾고 연다 (209, 운영 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51546523185"
-   },
-   {
-    "databaseId": 51545823704,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T08:29:19Z",
-    "updatedAt": "2026-12-24T08:37:24Z",
-    "headBranch": "claude/library-hub-merge-1222",
-    "displayTitle": "규정·조항 한 화면(/clauses/ + /library/) + 이름 통일 + 조항 화면 결함 2건",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545823704"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51561628125,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T10:04:01Z",
+    "updatedAt": "2026-12-24T10:04:37Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51561628125"
+   },
+   {
     "databaseId": 51553613798,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545872640"
-   },
-   {
-    "databaseId": 51543977881,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T08:17:57Z",
-    "updatedAt": "2026-12-24T08:18:18Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51543977881"
    }
   ],
   "grm-findings-translate-apply.yml": [

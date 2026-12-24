@@ -14,6 +14,14 @@ on:
       - 'tests/sql/findings_supersede_recall.sql'
       - 'web/migrations/*findings_not_finding*'
       - 'tests/sql/findings_not_finding.sql'
+      - 'tests/sql/firm_mfds_cert_only.sql'
+      - 'web/migrations/*mfds_gmp_cert*'
+      - 'web/migrations/rollback/*mfds_gmp_cert*'
+      - 'tests/sql/mfds_gmp_cert_lineage.sql'
+      - 'tests/sql/mfds_gmp_cert_manual_lineage.sql'
+      - 'web/migrations/*firm_mfds_cert*'
+      - 'web/migrations/rollback/*firm_mfds_cert*'
+      - 'tests/sql/firm_mfds_cert_timeline.sql'
       - '.github/workflows/grm-raw-signal-versions-check.yml'
   workflow_dispatch:
 permissions:
@@ -48,3 +56,23 @@ jobs:
         run: |
           sudo -u postgres createdb findings_not_finding_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_not_finding_test -f tests/sql/findings_not_finding.sql
+      # [204 2026-12-24] 적합판정 표기 잇기 — 옛 표기 숨김·원본 보존·덜 받은 스냅샷 제외·권한·되돌리기.
+      - name: Check GMP certificate lineage (204) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb mfds_gmp_cert_lineage_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_gmp_cert_lineage_test -f tests/sql/mfds_gmp_cert_lineage.sql
+      # [207 2026-12-24] 적합판정 사람이 정한 잇기 — 기대값이 다르면 그대로·건수·다시 실행·되돌리기.
+      - name: Check GMP certificate manual lineage (207) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb mfds_gmp_cert_manual_lineage_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_gmp_cert_manual_lineage_test -f tests/sql/mfds_gmp_cert_manual_lineage.sql
+      # [205 2026-12-24] 업체 화면 적합판정 — 업체 키 잇기·옛 표기 빼기·최신 완전 스냅샷 95% 안전판·같은 줄 하나로·되돌리기.
+      - name: Check firm page GMP certificates (205) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb firm_mfds_cert_timeline_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_mfds_cert_timeline_test -f tests/sql/firm_mfds_cert_timeline.sql
+      # [209 2026-12-24] 적합판정만 있는 업체 — 동명 업체 거르기·업체 찾기·사업자번호 미반환·권한·되돌리기.
+      - name: Check firms known only from GMP certificates (209) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb firm_mfds_cert_only_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_mfds_cert_only_test -f tests/sql/firm_mfds_cert_only.sql

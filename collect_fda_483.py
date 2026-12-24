@@ -1794,35 +1794,11 @@ def _text_corruption_ratio(text: str) -> float:
 # **같은 함수**(findings_extractors._fda483_is_form_header_leak)이고, 마지막 머리말 라벨 뒤에서 시설 유형
 # 값을 건너뛴 **첫 문장 머리**(대문자 낱말 + 소문자 낱말 셋)부터를 표제로 쓴다. 확신이 없으면 그대로 둔다
 # (그러면 findings 가드가 막는다 — 지어내지 않는다).
-_SENTENCE_HEAD_RE = re.compile(r"(?<![A-Za-z])[A-Z][a-z]+(?:[ ,]+[a-z]{2,}){3}")
-
-
 def strip_leaked_header_prefix(deficiency: str, est_hint: str = "") -> str:
-    """혼입 표제에서 머리말 앞부분을 걷어낸 표제(순수 함수). 혼입이 아니거나 확신이 없으면 원본."""
+    """혼입 표제에서 머리말 앞부분을 걷어낸 표제(순수 함수). 혼입이 아니거나 확신이 없으면 원본.
+    [12-24] 본문은 findings_extractors.strip_leaked_header_prefix 로 옮겼다 — 수집과 재추출(백필)이 같은 규칙."""
     import findings_extractors as fe
-    d = deficiency or ""
-    if not fe._fda483_is_form_header_leak(d):
-        return d
-    end = d.find(". ")
-    labels = [m for m in fe._FDA483_FORM_HEADER_LEAK_RE.finditer(d) if end == -1 or m.start() < end]
-    if not labels:
-        return d
-    rest = d[labels[-1].end():]
-    rest = re.sub(r"^[A-Z!|]*\s*", "", rest)          # 라벨 낱말 꼬리(`INSPEC|TED`)
-    hint = set(_est_words(est_hint))
-    m = None
-    for cand in _SENTENCE_HEAD_RE.finditer(rest):
-        head = _est_words(cand.group(0))[:2]
-        if hint and head and all(w in hint for w in head):
-            continue                                       # 시설 유형 값(`Manufacturer of sterile …`)
-        m = cand
-        break
-    if not m:
-        return d
-    out = rest[m.start():].strip()
-    if len(out) < 30 or fe._fda483_is_form_header_leak(out):
-        return d
-    return out
+    return fe.strip_leaked_header_prefix(deficiency, est_hint)
 
 
 def strip_leading_observation_noise(deficiency: str) -> str:
@@ -2014,7 +1990,7 @@ _INSPECTOR_CANDIDATE_RE = re.compile(
 #   · 구분자: 쉼표 외에 ` - `(`Rowena S. Nguyen - Investigator`) · `/`(`Paula A. Trost/Investigator`)
 #     · OCR 이 쉼표를 마침표로 읽은 꼴(`Prabhu P Raju. Investigator`)
 #   · 학위가 끼는 꼴: `Liqun Zhao, Ph.D., Pharmaceutical Scientist` · `Hung H. Do, M.Sc., Investigator`
-_INSPECTOR_TITLE_EXT_RX = (
+_INSPECTOR_TITLE_EXT_BASE_RX = (
     r"(?:(?:Lead|Senior|Sr\.?|Supervisory|Drug|DDC|ORA|GDUFA)[ \t=\-]*)*"
     r"(?:Investigator|INVESTIGATOR|I[ ]?nvest[ ]?igat[ ]?o[ ]?r|Inspector|Consumer[ \t\r\n]+Safety"
     r"|(?i:cso)|Microbiologist|Biologist|Chemist|Analyst|FDA[ \t]+Center[ \t]+Employee"
@@ -2022,6 +1998,11 @@ _INSPECTOR_TITLE_EXT_RX = (
     r"|Regulatory[ \t\r\n]+Specialist|Pharmacokineticist|Pharmacologist|Branch[ \t]+Chief"
     r"|Medical[ \t]+Officer|(?:Team|Inspection)[ \t]+Lead)\b"
 )
+# [12-24] 직함 줄이 `Generic Drug User Fee` + (다음 줄) `Amendments (GDUFA)` 로 갈라 찍힌 서명란 — 직함 앞 수식어
+# (`GDUFA-`·`Drug`)만으로는 받지 못했다(실측 130650 `Pratik S Upadhyay, Generic Drug User Fee`·97294).
+# 이름을 고치거나 보태지 않는다 — 직함은 이름 뒤 구분자 판정용일 뿐이며 저장하지 않는다. 확증 규칙(서명 마커·날짜)은 그대로.
+_INSPECTOR_TITLE_GDUFA_RX = r"Generic[ \t\r\n]+Drug[ \t\r\n]+User[ \t\r\n]+Fee"
+_INSPECTOR_TITLE_EXT_RX = rf"(?:{_INSPECTOR_TITLE_EXT_BASE_RX}|{_INSPECTOR_TITLE_GDUFA_RX}\b)"
 # 학위 — 이름 바로 뒤 쉼표 다음에 오는 학위는 그 자리가 사람 이름이라는 강한 증거다.
 # 박사급(STRONG)은 직함이 쪽 끝에서 잘려도(`Madushini Dharmasena, Ph.D.,` + 줄바꿈) 이름으로 받는다.
 _INSPECTOR_STRONG_DEGREE_RX = r"(?:Ph\.?[ ]?[D0O]\.?|PhD|Pharm\.?[ ]?D\.?|PharmD|DHSc\.?)"
@@ -2033,18 +2014,25 @@ _INSPECTOR_SEP_RX = (
     r"(?:[ \t]*,[ \t\r\n]*|[ \t]+-[ \t\r\n]*|-[ \t]+|[ \t]*/[ \t]*|(?<=[a-z]{2}\.)[ \t]+)"
 )
 _INSPECTOR_DEGREE_SEQ_RX = rf"(?:{_INSPECTOR_DEGREE_RX}[ \t]*[,.\-]*[ \t\r\n]*)*"
-_INSPECTOR_EXT_CANDIDATE_RE = re.compile(
-    rf"(?<![A-Za-z'\-])(?P<run>{_INSPECTOR_RUN_RE}){_INSPECTOR_SEP_RX}"
-    rf"(?:{_INSPECTOR_DEGREE_SEQ_RX}(?P<title>{_INSPECTOR_TITLE_EXT_RX})"
-    rf"|(?P<degree>{_INSPECTOR_STRONG_DEGREE_RX})(?=[\s,.\-]))"
-)
-# 전자 483 양식 — `SEE REVERSE | Robert J.\nHam,\nInvestigator`. 서명 칸 머리말 바로 뒤라 이름이
-# 줄바꿈으로 갈라져도 받는다(토큰 사이 공백 한 칸 대신 공백 문자 하나 — 개행 포함).
-_INSPECTOR_EFORM_RE = re.compile(
-    r"(?:SEE[ \t]*REVERSE|OF[ \t]+THIS[ \t]+PAGE)\s*\|+\}?\s*"
-    rf"(?P<run>{_INSPECTOR_TOKEN_RE}(?:\s{_INSPECTOR_TOKEN_RE}){{1,4}})[ \t]*,\s*"
-    rf"(?P<title>{_INSPECTOR_TITLE_EXT_RX})"
-)
+def _build_inspector_title_regexes(title_rx: str) -> tuple["re.Pattern[str]", "re.Pattern[str]"]:
+    """(확장 서명란 후보 정규식, 전자 483 양식 정규식) — 직함 패턴만 바꿔 같은 모양으로 만든다.
+    옛 규칙 대 새 규칙 비교(`backfill_483_inspectors_from_body`)가 같은 틀로 옛 정규식을 다시 만들 때도 쓴다."""
+    ext = re.compile(
+        rf"(?<![A-Za-z'\-])(?P<run>{_INSPECTOR_RUN_RE}){_INSPECTOR_SEP_RX}"
+        rf"(?:{_INSPECTOR_DEGREE_SEQ_RX}(?P<title>{title_rx})"
+        rf"|(?P<degree>{_INSPECTOR_STRONG_DEGREE_RX})(?=[\s,.\-]))"
+    )
+    # 전자 483 양식 — `SEE REVERSE | Robert J.\nHam,\nInvestigator`. 서명 칸 머리말 바로 뒤라 이름이
+    # 줄바꿈으로 갈라져도 받는다(토큰 사이 공백 한 칸 대신 공백 문자 하나 — 개행 포함).
+    eform = re.compile(
+        r"(?:SEE[ \t]*REVERSE|OF[ \t]+THIS[ \t]+PAGE)\s*\|+\}?\s*"
+        rf"(?P<run>{_INSPECTOR_TOKEN_RE}(?:\s{_INSPECTOR_TOKEN_RE}){{1,4}})[ \t]*,\s*"
+        rf"(?P<title>{title_rx})"
+    )
+    return ext, eform
+
+
+_INSPECTOR_EXT_CANDIDATE_RE, _INSPECTOR_EFORM_RE = _build_inspector_title_regexes(_INSPECTOR_TITLE_EXT_RX)
 # 전자서명(PIV) 줄 — `Melissa D. Ray -S` · `WAYNE MCGRATH -S`. 대문자 이름도 받되 저장은 원문 그대로.
 # 공백 + `-S` 만 받는다(`Dharmasena-S`·`Brettier-s` 처럼 붙거나 소문자인 OCR 꼴은 받지 않는다).
 _INSPECTOR_PIV_TOKEN_RE = r"(?:[A-Z](?:[a-zA-Z']|-(?=[A-Za-z])){0,24}\.?)"

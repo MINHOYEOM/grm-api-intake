@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
 REPO_ROOT = WEB_DIR.parent
@@ -270,9 +271,41 @@ class GoogleRecoveryRulesTest(unittest.TestCase):
         render.strip_hreflang_for_google_excluded(tmp, {"findings/doc/b/"})
         self.assertNotIn("<link", (tmp / "en/findings/doc/b/index.html").read_text(encoding="utf-8"))
 
+    def test_known_exclusions_are_stripped_before_write_and_not_reopened(self):
+        """제외가 정해진 짝은 쓰기 전에 걷고, 짝 선언이 없는 파일은 끝에서 다시 열지 않는다. 나중에 정해진 것만 연다."""
+        def head(p):
+            return (f'<link rel="alternate" hreflang="ko" href="https://x/{p}" />\n'
+                    f'<link rel="alternate" hreflang="x-default" href="https://x/{p}" />\n<a hreflang="en">EN</a>\n')
+        sites = ("a/", "en/a/", "b/", "en/b/", "c/", "en/c/")
+        excluded, settled, raw = {"en/a/"}, set(), {}
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_hl_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        for site in sites:
+            raw[site] = head(site.removeprefix("en/"))
+            render._write(tmp / site / "index.html",
+                          render.strip_hreflang_before_write(raw[site], site, excluded, settled))
+        self.assertEqual(settled, {"a/", "en/a/"})
+        excluded.add("b/")   # b 는 두 언어판을 모두 쓴 뒤에 정해졌다
+        opened = []
+        real = pathlib.Path.read_text
+        with mock.patch.object(pathlib.Path, "read_text", autospec=True,
+                               side_effect=lambda f, *a, **k: opened.append(f) or real(f, *a, **k)):
+            n = render.strip_hreflang_for_google_excluded(tmp, excluded, settled)
+        self.assertEqual((n, len(opened)), (2, 2))
+        for site in sites:   # 전부 쓴 뒤 한꺼번에 걷던 종전 방식과 같은 바이트
+            want = raw[site] if "c/" in site else '<a hreflang="en">EN</a>\n'
+            self.assertEqual((tmp / site / "index.html").read_bytes(), want.encode("utf-8"))
+
+    def test_page_rewritten_with_links_is_no_longer_settled(self):
+        settled = set()
+        render.strip_hreflang_before_write("<p></p>", "a/", set(), settled)
+        self.assertEqual(settled, {"a/"})
+        render.strip_hreflang_before_write('<link rel="alternate" hreflang="ko" href="x" />\n', "a/", set(), settled)
+        self.assertEqual(settled, set())
+
     def test_render_strips_hreflang_after_exclusion_set_is_complete(self):
         src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
-        self.assertIn("strip_hreflang_for_google_excluded(out_dir, google_noindex_paths)", src)
+        self.assertIn("strip_hreflang_for_google_excluded(out_dir, google_noindex_paths, hreflang_settled)", src)
         # sitemap 두 벌을 쓰기 전에 걷는다(순서 고정 아님 — 둘 다 같은 집합을 본다)
         self.assertLess(src.index("strip_hreflang_for_google_excluded(out_dir"),
                         src.index('_write(out_dir / "sitemap.xml"'))

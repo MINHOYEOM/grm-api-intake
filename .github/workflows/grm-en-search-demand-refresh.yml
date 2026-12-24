@@ -102,3 +102,13 @@ jobs:
       - name: Dispatch CI for the candidate
         if: steps.open_pr.outputs.open == '0' && steps.snap.outputs.changed == 'true'
         run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)"
+
+  failure-issue:
+    needs: refresh
+    # 예약이 늦으면 grm-schedule-catchup 이 같은 일을 수동 실행으로 대신 돌린다 — 그 실패도 알린다.
+    if: ${{ always() && (github.event_name == 'schedule' || github.triggering_actor == 'github-actions[bot]') }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.refresh.result }}

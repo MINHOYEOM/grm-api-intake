@@ -629,6 +629,87 @@ def fetch_changed_pairs(base_url: str, service_key: str, *, since: str = "",
     return out
 
 
+# ---------------------------------------------------------------------------
+# 한 대 한 교체 점검 — 옛 행을 숨기기 **전에** 새 행에 칸이 따라왔는지 (읽기만, DB 함수는 그대로)
+# ---------------------------------------------------------------------------
+# [12-24] 머리말 3건(104643·136631·98283)을 새 행으로 바꿀 때 문장·국문만 봤고, 상세 설명(detail_text·_ko)·fei·
+# 실사관 이름·조항 연결이 새 행에 비어 있었다(숨기기 전에 발견해 옛 값을 옮김). 같은 지적을 한 행에서 다른 행으로
+# 바꿀 때마다 이 점검을 먼저 돌려 **옛 행에는 있고 새 행에는 빈 칸이 하나라도 있으면 멈춘다**.
+CARRYOVER_COLUMNS = ("detail_text", "detail_text_ko", "fei", "inspector_names")
+CARRYOVER_EDGE_TABLES = ("finding_clause", "finding_product")
+CARRYOVER_SELECT = "finding_id,document_id," + ",".join(CARRYOVER_COLUMNS)
+
+
+def _has_value(value: Any) -> bool:
+    if isinstance(value, (list, dict, tuple)):
+        return bool(value)
+    return bool(str(value or "").strip())
+
+
+def carryover_gaps(old: dict[str, Any], new: dict[str, Any], old_edges: dict[str, int],
+                   new_edges: dict[str, int]) -> list[str]:
+    """옛 행에는 값이 있고 새 행에는 비어 있는 칸 목록(비면 따라온 것). 연결 표는 행 수로 비교한다."""
+    gaps = [c for c in CARRYOVER_COLUMNS if _has_value(old.get(c)) and not _has_value(new.get(c))]
+    gaps += [f"{t}({old_edges.get(t, 0)}→{new_edges.get(t, 0)})" for t in CARRYOVER_EDGE_TABLES
+             if old_edges.get(t, 0) > 0 and new_edges.get(t, 0) == 0]
+    return gaps
+
+
+def carryover_report(base_url: str, service_key: str, pairs: list[tuple[str, str]],
+                     get_rows: Callable[..., list[dict[str, Any]] | None] | None = None
+                     ) -> tuple[list[dict[str, Any]], str]:
+    """(짝별 표 행, 마크다운). 조회에 실패하면 RuntimeError — 못 읽었는데 통과시키지 않는다."""
+    fetch = get_rows or _default_get_rows
+    ids = sorted({i for pair in pairs for i in pair})
+    rows = fetch(base_url, service_key, "findings", CARRYOVER_SELECT, "finding_id", ids)
+    if rows is None:
+        raise RuntimeError("findings 조회 실패")
+    by_id = {str(r.get("finding_id") or ""): r for r in rows}
+    counts: dict[str, dict[str, int]] = {}
+    for table in CARRYOVER_EDGE_TABLES:
+        edge = fetch(base_url, service_key, table, "finding_id", "finding_id", ids)
+        if edge is None:
+            raise RuntimeError(f"{table} 조회 실패")
+        for r in edge:
+            fid = str(r.get("finding_id") or "")
+            counts.setdefault(fid, {}).setdefault(table, 0)
+            counts[fid][table] += 1
+    out: list[dict[str, Any]] = []
+    for old_id, new_id in pairs:
+        old, new = by_id.get(old_id), by_id.get(new_id)
+        if old is None or new is None:
+            out.append({"old": old_id, "new": new_id, "gaps": ["행 없음"], "missing": True})
+            continue
+        gaps = carryover_gaps(old, new, counts.get(old_id, {}), counts.get(new_id, {}))
+        out.append({"old": old_id, "new": new_id, "gaps": gaps, "missing": False,
+                    "cells": {c: (_has_value(old.get(c)), _has_value(new.get(c))) for c in CARRYOVER_COLUMNS},
+                    "edges": {t: (counts.get(old_id, {}).get(t, 0), counts.get(new_id, {}).get(t, 0))
+                              for t in CARRYOVER_EDGE_TABLES}})
+    head = ["옛 행", "새 행", *CARRYOVER_COLUMNS, *CARRYOVER_EDGE_TABLES, "판정"]
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for r in out:
+        if r["missing"]:
+            lines.append(f"| {r['old']} | {r['new']} |" + " — |" * (len(head) - 3) + " **행 없음 — 멈춤** |")
+            continue
+        cells = [f"{'있음' if o else '없음'}→{'있음' if n else '없음'}" for o, n in r["cells"].values()]
+        edges = [f"{o}→{n}" for o, n in r["edges"].values()]
+        verdict = "따라옴" if not r["gaps"] else "**비어 있음 — 멈춤: " + ", ".join(r["gaps"]) + "**"
+        lines.append(f"| {r['old']} | {r['new']} | " + " | ".join(cells + edges) + f" | {verdict} |")
+    return out, "\n".join(lines) + "\n"
+
+
+def parse_carryover_pairs(text: str) -> list[tuple[str, str]]:
+    pairs = []
+    for token in re.split(r"[,\s]+", text.strip()):
+        if not token:
+            continue
+        old, sep, new = token.partition("=")
+        if not sep or not old.startswith("finding-") or not new.startswith("finding-"):
+            raise ValueError(f"짝 형식 오류: {token!r} (옛=새, finding- 로 시작)")
+        pairs.append((old, new))
+    return pairs
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="본문이 바뀐 raw_signals 의 분류·findings 후속(따라잡기·검사).")
     p.add_argument("--apply", action="store_true", help="새 본문에만 있는 findings 를 넣는다. 기본은 dry-run.")
@@ -637,6 +718,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--doc-ids", default="", help="raw_signal_id·document_id 목록(공백/쉼표).")
     p.add_argument("--supersede", action="store_true",
                    help="옛 본문에만 남은 공개 행을 새 글이 공개된 문서에서만 '대체됨'으로 숨긴다(migration 166).")
+    p.add_argument("--carryover-check", default="", metavar="옛=새[,옛=새…]",
+                   help="옛 행을 숨기기 전 점검(읽기만) — 상세 설명·fei·실사관 이름·조항·제품 연결이 새 행에 있나. 비면 exit 1.")
     p.add_argument("--check", action="store_true", help="할 일이 남으면 exit 1(분류 어긋남·넣을 findings).")
     p.add_argument("--report-path", default="raw_body_followup_report.json")
     p.add_argument("--plan-path", default="", help="restore 계획 JSON 경로(항목이 있을 때만 쓴다).")
@@ -653,6 +736,16 @@ def main(argv: list[str] | None = None) -> int:
     if not base or not key:
         print("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 필요", file=sys.stderr)
         return 2
+    if args.carryover_check:
+        try:
+            report, md = carryover_report(base, key, parse_carryover_pairs(args.carryover_check))
+        except (RuntimeError, ValueError) as exc:
+            print(f"점검 실패: {exc}", file=sys.stderr)
+            return 2
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        print(md)
+        return 1 if any(r["gaps"] for r in report) else 0
     since = ""
     if args.since_days > 0:
         since = (datetime.now(timezone.utc) - timedelta(days=args.since_days)).isoformat()

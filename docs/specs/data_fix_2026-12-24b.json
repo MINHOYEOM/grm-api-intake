@@ -1,0 +1,89 @@
+{
+ "label": "data-fix-2026-12-24b",
+ "items": [
+  {
+   "source": "WHO",
+   "document_id": "50f8501e0d56",
+   "evidence": "진단기기(IVD) 공지 — WHO 범위 밖 규칙이 복수형·제목 끝·diagnostic(s) 를 못 잡아 백필로 들어옴(PR #2540). 제목: New WHO Emergency Use Listing for a Bundibugyo virus diagnostic",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Possible",
+     "after": "Unrelated"
+    }
+   ]
+  },
+  {
+   "source": "WHO",
+   "document_id": "d2990eeabe51",
+   "evidence": "진단기기(IVD) 공지 — WHO 범위 밖 규칙이 복수형·제목 끝·diagnostic(s) 를 못 잡아 백필로 들어옴(PR #2540). 제목: WHO Prequalifies Two STANDARD Q Malaria Rapid Diagnostic Tests",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Possible",
+     "after": "Unrelated"
+    }
+   ]
+  },
+  {
+   "source": "WHO",
+   "document_id": "8ee7db9d46e6",
+   "evidence": "진단기기(IVD) 공지 — WHO 범위 밖 규칙이 복수형·제목 끝·diagnostic(s) 를 못 잡아 백필로 들어옴(PR #2540). 제목: New WHO Emergency Use Listing for Ebola diagnostics",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Possible",
+     "after": "Unrelated"
+    }
+   ]
+  },
+  {
+   "source": "WHO",
+   "document_id": "9fdf0e7ba310",
+   "evidence": "진단기기(IVD) 공지 — WHO 범위 밖 규칙이 복수형·제목 끝·diagnostic(s) 를 못 잡아 백필로 들어옴(PR #2540). 제목: PQ Webinar: Prequalification of IVDs scope expansion to tNGS and IGRA for TB",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Possible",
+     "after": "Unrelated"
+    }
+   ]
+  },
+  {
+   "source": "WHO",
+   "document_id": "dea41031927f",
+   "evidence": "진단기기(IVD) 공지 — WHO 범위 밖 규칙이 복수형·제목 끝·diagnostic(s) 를 못 잡아 백필로 들어옴(PR #2540). 제목: New addition to WHO's list of prequalified IVDs: Determine™ Syphilis Advanced",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Possible",
+     "after": "Unrelated"
+    }
+   ]
+  },
+  {
+   "source": "WHO",
+   "document_id": "7551aea8f0db",
+   "evidence": "진단기기(IVD) 공지 — WHO 범위 밖 규칙이 복수형·제목 끝·diagnostic(s) 를 못 잡아 백필로 들어옴(PR #2540). 제목: Prequalification workshop for manufacturers of IVDs",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Possible",
+     "after": "Unrelated"
+    }
+   ]
+  },
+  {
+   "source": "WHO",
+   "document_id": "6b6b6846919a",
+   "evidence": "진단기기(IVD) 공지 — WHO 범위 밖 규칙이 복수형·제목 끝·diagnostic(s) 를 못 잡아 백필로 들어옴(PR #2540). 제목: EUL for IVDs – Product Questionnaire - Bundibugyo virus (BDBV) nucleic acid detection",
+   "changes": [
+    {
+     "field": "qa_relevance",
+     "before": "Possible",
+     "after": "Unrelated"
+    }
+   ]
+  }
+ ]
+}

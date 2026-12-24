@@ -681,6 +681,23 @@ class MissingObservationsMarkerTest(unittest.TestCase):
         self.assertEqual(rec._json_object(upsert.call_args[0][2]["raw_json"])
                          ["fda483_text_status"], rec.OUT_OF_SCOPE_STATUS)
 
+    def test_named_gate_drop_marks_only_rows_without_observations(self):
+        """[12-24] 지목 재판독이 범위 밖을 표식 없이 넘기면 다음 날 칸 대조가 같은 번호를 또 올린다."""
+        real_rebuild = rec._rebuild_item
+        import findings_store
+        rid = findings_store.raw_signal_from_intake_item(
+            real_rebuild(_nrow(), "", ""), collected_at="")["raw_signal_id"]
+        for observations, resolved in (([], 1), ([{"number": "1", "deficiency": "d", "detail": ""}], 0)):
+            with self.subTest(observations=len(observations)):
+                r = self._bare_row(rid)
+                r["raw_json"] = json.dumps({**rec._json_object(r["raw_json"]), "fda_483_observations": observations})
+                report, _code, upsert, _ = _run(
+                    mode=rec.MODE_NAMED, dry_run=False, rows=[r], doc_ids=[r.get("document_id") or "fda483-1"],
+                    rebuild_item=lambda n, t, s: None if t else real_rebuild(n, t, s))
+                self.assertEqual((report.gate_dropped, report.status_resolved), (1, resolved))
+                self.assertEqual(list(report.doc_results.values()), [rec.OUT_OF_SCOPE_STATUS])
+                self.assertEqual(upsert.called, bool(resolved))
+
 
 class DumpTextTest(unittest.TestCase):
     """[11-12] 진단 전용 원문 덤프 — DB 없이 PDF URL 을 만들어 판독 전문만 남긴다."""

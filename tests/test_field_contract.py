@@ -113,6 +113,32 @@ class OtherSourcesTest(unittest.TestCase):
                                    "gmp_deficiency_table_status"])
         self.assertIsNone(fc.judge("mfds_gmp", row(SOURCE_MFDS, "r", ok, kind="recall-quality")))
 
+    def _gmp(self, doc, text, **extra):
+        return fc.judge("mfds_gmp", {**row(SOURCE_MFDS, "g", {
+            "attachment_text": text, "attachment_deficiency_assessment": "unknown",
+            "gmp_deficiency_table_status": "unreadable", **extra}, kind="gmp-inspection"), "document_id": doc})
+
+    def test_mfds_gmp_redacted_table_is_reasoned(self):
+        """식약처가 지적 표를 가린 문서는 다시 받아도 같다 — 결손이 아니라 사유로 센다(12-24 실측 26건)."""
+        head = "3 실태조사 결과 수입업체 제품명 비고 ㈜한국얀센 옵서미트정 ○의약품 제조 및 품질관리 기준(GMP) 실시상황 평가결과 : "
+        table = " - 지적사항 분류 : 000000000 분야 구분 근거법령 지적사항 요약 0000 0000 0000 0000000009000000 의 약 품 관 리 과"
+        for text in (head + "보완적합" + table, head + "00000000" + table,
+                     head + "------- - 지적사항 분류 : ------ 분야 구분 근거법령 지적사항 요약 제조 ----- ※ ----------",
+                     head + "----- ※ ---------------"):
+            with self.subTest(text=text[-40:]):
+                self.assertEqual(self._gmp("gmpinspect-x", text),
+                                 (fc.REASONED, ["attachment_deficiency_assessment"], fc.MFDS_REDACTED))
+
+    def test_mfds_gmp_unread_table_stays_incomplete(self):
+        head = "평가 결과: - 지적(보완)사항 분류 : 분야 구분 근거 법령 지적(보완)사항 요약 "
+        one_open = head + "0000 0000 00000000 제조 기타 [별표 1] 제조지시서에 작업 시간을 기록하지 않음 한약정책과"
+        for text in (head + "한약정책과", one_open, "0000 0000 표 제목이 없는 글"):
+            with self.subTest(text=text):
+                self.assertEqual(self._gmp("gmpinspect-new", text)[0], fc.INCOMPLETE)
+        # 글자가 하나도 없는 문서는 원본을 열어 본 번호만 사유로 센다. 다른 칸이 비면 그래도 결손이다.
+        self.assertEqual(self._gmp("gmpinspect-1PatAAz_kpL", head + "한약정책과")[2], fc.MFDS_REDACTED)
+        self.assertEqual(self._gmp("gmpinspect-1PatAAz_kpL", "")[0], fc.INCOMPLETE)
+
     def test_mfds_admin_recall(self):
         self.assertEqual(fc.judge("mfds_admin", row(SOURCE_MFDS, "a", {"ADM_DISPS_NAME": "업무정지"},
                                                     kind="admin-action"))[1], ["EXPOSE_CONT"])

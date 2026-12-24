@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from collections import Counter
 from collections.abc import Iterable, Mapping
@@ -64,6 +65,26 @@ _483_ABSENT_IN_SOURCE = "absent-in-source"
 _483_OUT_OF_SCOPE = "out-of-scope"
 _483_HUMAN_CHECKS = {"unreadable": "원본 읽기 불가(사람 확인)", "not-a-483": "483 양식 아님(사람 확인)"}
 _MFDS_ASSESSED = ("none", "present")      # none = 결함 없음 판독(근거), present = 결함 있음
+
+# 식약처가 지적 표를 검은 막대로 가려 공개한 실사 결과 — 다시 받아도 같은 파일이라 채울 수 없다.
+MFDS_REDACTED = "지적 표가 원본에서 가려짐(식약처 비공개)"
+# 가린 자리에 `0000…`·`----` 가 남으면 본문만으로 안다(아래 함수). 글자가 아예 없는 문서는 판독 실패와
+# 구별되지 않으므로 원본을 열어 막대를 확인한 번호만 적는다([2026-12-24] 6건).
+MFDS_REDACTED_CHECKED = frozenset(f"gmpinspect-{i}" for i in (
+    "1OvvP7RbGD_", "1OyuoHKrLHK", "1P8B4CKolKl", "1PENb1hWtWX", "1PIC8f6IM8p", "1PatAAz_kpL"))
+_MFDS_MASK = re.compile(r"0{4,}|-{4,}")
+_MFDS_FURNITURE = re.compile(r"[\W\d_]|분야|구분|근거법령|지적보완사항|지적사항|보완사항|요약|분류|평가결과"
+                             r"|의약품관리과|의료제품안전과|의약품안전관리과|한약정책과")
+_MFDS_LEFTOVER_MAX = 6                     # 가리지 않고 남긴 평가 결과('보완적합')·분야('제조') 한 낱말까지
+
+
+def mfds_table_redacted(text: Any) -> bool:
+    """평가 결과 아래가 가림 글자뿐인가. 가리지 않은 지적이 한 줄이라도 있으면 False. 순수 함수."""
+    parts = re.split(r"평가\s*결과", str(text or ""))
+    if len(parts) < 2 or not _MFDS_MASK.search(parts[-1]):
+        return False
+    letters = re.sub(r"[\W\d_]", "", parts[-1])
+    return len(_MFDS_FURNITURE.sub("", letters)) <= _MFDS_LEFTOVER_MAX
 
 
 def _blank(value: Any) -> bool:
@@ -154,6 +175,10 @@ def judge(contract: str, row: Mapping[str, Any], finding: Mapping[str, Any] | No
             missing.append("attachment_deficiency_assessment")
         if _blank(raw.get("gmp_deficiency_table_status")):
             missing.append("gmp_deficiency_table_status")
+        if missing == ["attachment_deficiency_assessment"] and (
+                str(row.get("document_id") or "") in MFDS_REDACTED_CHECKED
+                or mfds_table_redacted(raw.get("attachment_text"))):
+            reason = MFDS_REDACTED
     elif contract == "mfds_admin":
         if kind != "admin-action":
             return None

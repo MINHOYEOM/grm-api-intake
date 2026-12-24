@@ -130,3 +130,12 @@ jobs:
           name: grm-watchlist-notify-report
           path: notify_report.json
           if-no-files-found: warn
+
+  failure-issue:
+    needs: notify
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.notify.result }}

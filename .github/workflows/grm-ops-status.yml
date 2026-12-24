@@ -44,3 +44,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash company/ops/ops_branch.sh "ops status" python3 "$GITHUB_WORKSPACE/company/ops/ops_status.py" status.json
+
+  failure-issue:
+    needs: status
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.status.result }}

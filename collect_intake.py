@@ -3034,6 +3034,9 @@ def _wl_body_region(text: str) -> tuple[int, int, int] | None:
     """
     opening = _wl_letter_opening(text)
     start = _earliest_anchor(text, _WL_BODY_ANCHORS_PRIMARY)
+    first_item = _wl_first_item_before(text, opening or 0, start) if start is not None else None
+    if first_item is not None:
+        return first_item, first_item, first_item
     if start is not None and opening is not None and opening < start and (
             start == _earliest_anchor(text, _WL_BODY_ANCHORS_WEAK)
             or _wl_cut_loses_finding(text, opening, start)):
@@ -3076,6 +3079,13 @@ def _wl_body_region(text: str) -> tuple[int, int, int] | None:
 # [2026-12-23] `https:` 의 콜론은 인사말의 끝이 아니다 — 콜론 없는 인사말 뒤 첫 콜론이 웹사이트 주소이면 본문이
 # '//website.com/…' 로 시작하고 첫 문장 앞머리를 잃었다. `(?!//)` 로 막고, 그때는 아래 저장 폴백이 서한 제목부터 담는다.
 _WL_SALUTATION_RE = re.compile(r"\bDear\s+[^:]{1,120}?:(?!//)\s*")
+# [2026-12-24] 'Dear Jane Doe, The United States …' — 콜론 대신 쉼표로 끝나는 인사말. 못 알아보면 받는 이 이름이 지적에 들어간다.
+_WL_COMMA_SALUTATION_RE = re.compile(
+    r"\bDear\s+(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,4},\s+(?=(?:The|This|Your|You|On|In|From|We|FDA|It)\b)")
+# 앞 문장 끝의 각주 번호가 다음 문장 머리에 붙은 것('… website. 1 In addition, we observed …').
+_WL_GLUED_NOTE_RE = re.compile(
+    r"\d{1,2}\s+(?=(?:In addition|As|We|Your|The|This|These|During|FDA|Based|However|Furthermore|Moreover"
+    r"|Additionally|Specifically)\b)")
 _WL_SENTENCE_BREAK_RE = re.compile(r"[.!?:][\"”')\]]?\s+(?=[\"“(\[]?[A-Z0-9])")
 # 마침표가 문장 끝이 아닌 약어(뒤에 대문자가 와도 문장이 이어진다).
 _WL_ABBREV_TAIL_RE = re.compile(
@@ -3097,12 +3107,16 @@ _WL_RE_SALUTATION_RE = re.compile(r"\bRE:\s+(?:[A-Za-z#.\- ]{0,24})?\d{5,7}\b[^:
 _WL_MONTHS = ("January|February|March|April|May|June|July|August|September|October|November|December")
 _WL_DATED_SALUTATION_RE = re.compile(
     r"\bWARNING LETTER\s+(?:" + _WL_MONTHS + r")\s+\d{1,2},\s+\d{4}\s+[^:]{1,120}?:\s+(?=[A-Z])")
-_WL_NO_SALUTATION_RE = re.compile(r"\bWARNING LETTER\s+(?=This (?:letter )?is to advise you\b)")
+_WL_NO_SALUTATION_RE = re.compile(
+    r"\bWARNING LETTER\s+(?=This (?:letter )?is to advise you\b)"
+    # [2026-12-24] 'RE: <제목> This is to advise you …' — 제목 뒤에 콜론도 받는 이도 없다(온라인 판매 백신 서한).
+    r"|\bRE:\s+[^.:]{1,160}?\s+(?=This (?:letter )?is to advise you\b)")
 
 
 def _wl_letter_opening(text: str) -> int | None:
     """서한 인사말(`Dear Mr. X:` · `RE: 721806 Name:` · `WARNING LETTER <날짜> Name:`) 바로 뒤 위치. 없으면 None."""
-    for pat in (_WL_SALUTATION_RE, _WL_RE_SALUTATION_RE, _WL_DATED_SALUTATION_RE, _WL_NO_SALUTATION_RE):
+    for pat in (_WL_COMMA_SALUTATION_RE, _WL_SALUTATION_RE, _WL_RE_SALUTATION_RE, _WL_DATED_SALUTATION_RE,
+                _WL_NO_SALUTATION_RE):
         m = pat.search(text)
         if m:
             return m.end()
@@ -3110,6 +3124,18 @@ def _wl_letter_opening(text: str) -> int | None:
 
 
 _WL_SIGNATURE_RE = re.compile(r"\bSincerely,")
+# [2026-12-24] "During the inspection, …" 는 첫 위반 항목의 **설명 문단**에서도 나온다. 그 앞에 항목 표제가 있으면 판정
+# 구간은 표제부터다 — 앵커부터 읽으면 항목 1(·2)이 머리말로 밀려 지적·위반항목에서 통째로 빠진다(서한 4통 실측).
+_WL_FIRST_ITEM_RE = re.compile(
+    r"(?:(?<=[.:)”\"] )|(?<=Violations ))1\.\s+(?=Your\s+(?:firm|facility|company)\b|You\s+failed\b"
+    r"|Failure\s+(?:to|of)\b|Failed\s+to\b)")
+_WL_FIRM_FAILED_RE = re.compile(r"\b[Yy]our\s+(?:firm|facility|company)\s+failed\s+to\b")
+
+
+def _wl_first_item_before(text: str, opening: int, start: int) -> int | None:
+    """`start` 앞에 있는 위반 항목 1 의 번호 위치. 없으면 None."""
+    m = _WL_FIRST_ITEM_RE.search(text, opening, start)
+    return m.start() if m else None
 
 
 def _wl_cut_loses_finding(text: str, opening: int, start: int) -> bool:
@@ -3117,7 +3143,8 @@ def _wl_cut_loses_finding(text: str, opening: int, start: int) -> bool:
     if _WL_SIGNATURE_RE.search(text, opening, start):
         return True
     head = _wl_sentence_start(text, start, opening)
-    return any(not _WL_F4_EXCLUDE_RE.search(s) and any(p.search(s) for p in _WL_F4_P1_RES)
+    return any(_WL_FIRM_FAILED_RE.search(s)
+               or (not _WL_F4_EXCLUDE_RE.search(s) and any(p.search(s) for p in _WL_F4_P1_RES))
                for s in _wl_sentences(text, opening, head))
 
 
@@ -3135,7 +3162,8 @@ def _wl_sentence_start(text: str, start: int, floor: int = 0) -> int:
             continue
         best = m.end()
     if best is not None:
-        return best
+        note = _WL_GLUED_NOTE_RE.match(text, best, start + 1)
+        return note.end() if note else best
     return floor if floor and start - floor <= _WL_SENTENCE_LOOKBACK else start
 
 

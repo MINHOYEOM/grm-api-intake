@@ -37,3 +37,13 @@ jobs:
         if: always()
         run: |
           { echo "### GRM Signup Quarantine Sweep (개수만)"; echo '```json'; cat quarantine_sweep.json 2>/dev/null || echo "(결과 없음)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  failure-issue:
+    needs: sweep
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.sweep.result }}
+      note: '이 작업의 실패는 도구 고장일 수도, 격리 경보일 수도 있습니다. 실행 요약에서 어느 쪽인지 먼저 보세요.'

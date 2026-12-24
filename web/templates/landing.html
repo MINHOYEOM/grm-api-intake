@@ -129,14 +129,14 @@
     <p class="home-idx">
       <a href="{{ rel_root }}findings/firm/index.html">{{ _("업체") }}</a>
       <a href="{{ rel_root }}findings/inspector/index.html">{{ _("실사관") }}</a>
-{% if 'findings/citations/' in en_paths %}      <a href="{{ rel_root }}findings/citations/index.html">{{ _("FDA 지적 조항") }}</a>
+{% if 'findings/citations/' in en_paths %}      <a href="{{ rel_root }}findings/citations/index.html">{{ _("많이 인용된 조항") }}</a>
 {% endif %}
       <a href="{{ rel_root }}glossary/index.html">{{ _("용어사전") }}</a>
 {% for ax in fnd_facet_axes or [] %}      <a href="{{ rel_root }}findings/{{ ax.path }}/index.html">{{ _(ax.label) }}</a>
 {% endfor %}
 {% if 'findings/examples/' in en_paths %}      <a href="{{ rel_root }}findings/examples/index.html">{{ _("지적 사례") }}</a>
 {% endif %}
-{% if library and library.catalog_count %}      <a href="{{ rel_root }}library/index.html">{{ _("자료실") }}</a>
+{% if library and library.catalog_count %}      <a href="{{ rel_root }}library/index.html">{{ _("규정·조항") }}</a>
 {% endif %}
 {% if lang == 'ko' or 'browse/' in en_paths %}      <a class="home-idx-all" href="{{ rel_root }}browse/index.html">{{ _("전체 보기") }}</a>
 {% endif %}
@@ -171,10 +171,10 @@
 {% endif %}
 {% if hm_lib %}
       <a class="home-mc" href="{{ rel_root }}library/index.html">
-        <span class="hm-k">{{ _("자료실") }}</span>
-        <span class="hm-t">{{ _("규제기관 가이드라인과 공식 문서") }}</span>
-        <span class="hm-d">{{ _("주요 규제기관의 가이드라인·질의응답·공식 문서를 한곳에서 찾아봅니다.") }}</span>
-        <span class="hm-go">{{ _("자료실 열기") }}</span>
+        <span class="hm-k">{{ _("규정·조항") }}</span>
+        <span class="hm-t">{{ _("규제기관별 조항 원문과 지침") }}</span>
+        <span class="hm-d">{{ _("식약처·미국 FDA·EU·ICH 등 기관을 골라 조항 원문과 지침·문서를 봅니다.") }}</span>
+        <span class="hm-go">{{ _("규정·조항 열기") }}</span>
       </a>
 {% endif %}
     </div>

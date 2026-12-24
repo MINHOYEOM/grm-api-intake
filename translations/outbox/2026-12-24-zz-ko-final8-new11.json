@@ -1,0 +1,51 @@
+[
+ {
+  "finding_id": "finding-321f4fba813c022b0fac4bf8",
+  "finding_text": "Established procedures for manufacturing were not followed.",
+  "finding_text_ko": "제조에 관해 확립된 절차를 준수하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1c42a8fb6a4b7e31719ffb07",
+  "finding_text": "There is no ongoihg stability program in that one lot per year of each product is not placed on stabilit) to validate the product maintains potency and sterility through its labeled expirationdate.",
+  "finding_text_ko": "제품별로 연 1개 로트를 안정성 시험에 투입하지 않아, 표시된 사용기한까지 제품의 효능(potency)과 무균성이 유지됨을 검증하는 지속적 안정성 프로그램이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-38ed53e7e9f407c8d74cdd70",
+  "finding_text": "Failure to initiate ‘investigations into production'deviations itimediately upon the event occurring ifthe event occurs when - quality assurdnce ‘staff are not present (ie: (B/N ” .).",
+  "finding_text_ko": "품질보증(QA) 직원이 없는 때(괄호 안 예시는 판독 불가)에 사건이 발생한 경우, 생산 일탈에 대한 조사를 사건 발생 즉시 시작하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4e2816f7a50cbd69ba36072c",
+  "finding_text": "The quality control unit is not designated in writing and given the responsibility and authorityto accept and reject incoming raw, materials, in process tests, and finished product release, among other functions.” Further, certain production technicians, who are not employees of the quality department, are given authority to approve/release labeling for use during the packaging and labeling of finished products’ ©“ ~~ ig ~ =",
+  "finding_text_ko": "품질관리부서가 서면으로 지정되지 않았고, 입고 원료, 공정 중 시험, 완제품 출하 등에 대한 승인·불합격 판정의 책임과 권한도 부여되지 않았다. 또한 품질부서 소속이 아닌 일부 생산 기술자가 완제품의 포장·표시 작업에 쓰는 표시사항(labeling)을 승인·출고할 권한을 갖고 있었다. (끝부분은 판독 불가)",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6dc576b29168e3a2d4d9c859",
+  "finding_text": "Line clearance activities are inadequate in.the labeling and pouching‘area in that (b) (4).",
+  "finding_text_ko": "표시사항 부착·파우치 포장 구역의 라인 클리어런스(line clearance) 활동이 부적절하다. 구체적인 사유는 기밀 삭제((b)(4))로 확인할 수 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8f8df00bbd2424c771d2e091",
+  "finding_text": "Failure to perform finished product testing for identity, potency, and sterility as a requirement forrelease ofevery lot produced.",
+  "finding_text_ko": "생산한 모든 로트에 대해 출하 요건으로 확인(identity)·효능(potency)·무균 시험을 포함한 완제품 시험을 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bb54409967cc712eef1307fe",
+  "finding_text": "In process product is hot adequately labeled to identify the contents of the product: Specifically, (BY) (b) (4) in (64) (G)@), and only (B)(4)\": has a (HY) »,(b) (4) : (0)(4) therefore, it is possible-for this label to’be fost orremoved-before labeling of the finished-product.",
+  "finding_text_ko": "공정 중 제품에 내용물을 식별할 수 있는 표시가 적절히 되어 있지 않다. 구체적인 내용은 기밀 삭제((b)(4))와 판독 불가 부분이 많아 옮기지 않았다(원문 참조). 따라서 최종 제품에 표시하기 전에 이 라벨이 분실되거나 떨어질 수 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

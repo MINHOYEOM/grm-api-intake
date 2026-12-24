@@ -1331,7 +1331,7 @@ def who_news_page_docs(
             continue
         if not in_window(r["date_iso"], start, end):
             continue
-        if who._excluded(r.get("blob") or r["title"]):
+        if who._excluded(r.get("blob") or r["title"], r["title"]):
             rule_excluded["out_of_scope_program"] = rule_excluded.get("out_of_scope_program", 0) + 1
             continue
         docs.append(SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_WHO, r["title"], r["url"], r["date_iso"]),

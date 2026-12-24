@@ -42,3 +42,12 @@ jobs:
             gsc_index_sample.json
           if-no-files-found: warn
           retention-days: 90
+
+  failure-issue:
+    needs: report
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.report.result }}

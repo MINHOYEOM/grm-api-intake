@@ -527,6 +527,182 @@ class CollectDocumentsTest(unittest.TestCase):
                                   log=lambda m: None)
 
 
+class SnapshotDriftTest(unittest.TestCase):
+    """[12-24] 읽는 사이 DB 가 바뀌어 날짜순 페이지 경계가 밀릴 때.
+
+    12-24 08:13 실행이 같은 시각의 수집(Daily)과 겹쳐 3건을 두 번씩 담았다(3,827 = 실제 3,824).
+    `seen` 이 집합이라 총계 대조는 통과했고, graph_export 의 노드 id 중복이 렌더 시험에서 잡았다.
+    여기서는 가짜 DB 를 페이지를 내주는 도중에 바꾼다."""
+
+    def setUp(self):
+        self._real = fdr.post_search
+        self._real_sleep = fdr.time.sleep
+        self.slept = []
+        fdr.time.sleep = self.slept.append
+
+    def tearDown(self):
+        fdr.post_search = self._real
+        fdr.time.sleep = self._real_sleep
+
+    def _db(self, docs, per, mutate_after=None, mutate=None, times=1):
+        """docs = 날짜 내림차순 목록. mutate_after 장을 내준 직후 mutate(docs) — times 번의 읽기까지."""
+        state = {"docs": list(docs), "reads": 0, "served": 0}
+        self.state = state
+
+        def fake(base_url, anon_key, payload, timeout=120):
+            page = payload["p_page"]
+            if page == 1:
+                state["served"] = 0
+            cur = state["docs"]
+            n = len(cur)
+            resp = {"pages": max(1, -(-n // per)), "totals": {"documents": n},
+                    "documents": [dict(d) for d in cur[(page - 1) * per: page * per]]}
+            state["served"] += 1
+            if (mutate and page == mutate_after and state["reads"] < times):
+                state["reads"] += 1
+                mutate(cur)
+            return resp
+        fdr.post_search = fake
+
+    def _docs(self, n):
+        return [_doc(f"d{i:02d}", n=3, published_date=f"2026-01-{30 - i:02d}") for i in range(n)]
+
+    def test_insert_mid_read_rereads_and_keeps_each_document_once(self):
+        """새 문서가 들어와 뒤 장이 밀리면 경계 문서가 두 번 온다 → 처음부터 다시 읽고, 결과엔 한 번씩."""
+        base = self._docs(9)
+        new = _doc("new", n=3, published_date="2026-02-01")
+        self._db(base, 3, mutate_after=1, mutate=lambda cur: cur.insert(0, new))
+        logs = []
+        rec: dict = {}
+        docs, reject = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                             log=logs.append, firm_records=rec)
+        ids = [d["document_id"] for d in docs]
+        self.assertEqual(len(ids), len(set(ids)), "같은 문서가 두 번 담겼다")
+        self.assertEqual(sorted(ids), sorted(["new"] + [d["document_id"] for d in base]),
+                         "다시 읽은 스냅샷이 새 문서를 포함한 현재 상태가 아니다")
+        self.assertTrue(any("두 번 옴" in m for m in logs), logs)
+        self.assertIn(fdr.SNAPSHOT_REREAD_COOLDOWNS_SEC[0], self.slept)
+
+    def test_hidden_mid_read_skip_is_caught_and_reread(self):
+        """읽는 도중 문서가 숨겨지면 뒤 장이 당겨져 경계 문서 하나를 건너뛴다 — 총계 대조로 잡고 다시 읽는다."""
+        base = self._docs(9)
+        self._db(base, 3, mutate_after=1, mutate=lambda cur: cur.pop(0))
+        logs = []
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                        log=logs.append, firm_records={})
+        self.assertEqual(sorted(d["document_id"] for d in docs),
+                         [d["document_id"] for d in base[1:]],
+                         "건너뛴 문서가 빠졌거나 숨긴 문서가 남았다")
+        self.assertTrue(any("총계가 읽는 사이" in m or "≠ 공개 문서" in m for m in logs), logs)
+
+    def test_hide_without_reread_would_lose_a_document(self):
+        """(위 시험의 전제 고정) 다시 읽기가 없으면 숨김 한 번에 숨기지 않은 문서 하나가 빠진다."""
+        base = self._docs(9)
+        self._db(base, 3, mutate_after=1, mutate=lambda cur: cur.pop(0))
+        snap = fdr.read_snapshot("u", "k", page_size=3, log=lambda m: None)
+        lost = {d["document_id"] for d in base[1:]} - set(snap["raw"])
+        self.assertEqual(len(lost), 1, "가짜 DB 가 경계 밀림을 재현하지 못했다")
+        self.assertIsNotNone(fdr.snapshot_drift(snap))
+
+    def test_drift_that_never_settles_writes_nothing(self):
+        """다시 읽어도 계속 바뀌면 멈춘다 — 두 시점이 섞인 스냅샷은 확정하지 않는다."""
+        base = self._docs(9)
+        counter = iter(range(100))
+        self._db(base, 3, mutate_after=1,
+                 mutate=lambda cur: cur.insert(0, _doc(f"new{next(counter)}", n=3,
+                                                       published_date="2026-02-01")),
+                 times=99)
+        with self.assertRaises(SystemExit) as cm:
+            fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                  log=lambda m: None, firm_records={})
+        self.assertIn("안정되지 않음", str(cm.exception))
+
+    def test_duplicate_is_counted_once_in_rejects_and_firm_records(self):
+        """겹쳐 온 문서는 사유 집계·업체 기록에서도 한 번만 센다(얇은 문서·업체 기록 쪽)."""
+        thin = _doc("thin", n=1, firm_key="acme", source="FDA Warning Letter")
+        nofirm = _doc("nofirm", n=3, firm_name="")
+        thick = [_doc(f"t{i}", n=3, firm_key="acme") for i in range(3)]
+        # 첫 읽기: 경계가 밀려 thin 이 1·2장에 다 나오고 마지막 문서가 3장으로 넘어간다(읽지 않은 장).
+        # 다시 읽기: 정상. 결과는 한 번씩만 센 것이어야 한다.
+        shifted = {1: thick[:2] + [thin], 2: [thin, nofirm, thick[2]]}
+        settled = {1: thick[:2] + [thin], 2: [nofirm, thick[2]]}
+        reads = {"n": 0}
+        def fake(base_url, anon_key, payload, timeout=120):
+            page = payload["p_page"]
+            src = shifted if reads["n"] < 2 else settled   # 첫 읽기(1장·2장·끝 확인) 뒤부터 정상
+            reads["n"] += 1
+            return {"pages": 2, "totals": {"documents": 5}, "documents": [dict(d) for d in src[page]]}
+        fdr.post_search = fake
+        rec: dict = {}
+        logs = []
+        docs, reject = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                             log=logs.append, firm_records=rec)
+        ids = [d["document_id"] for d in docs]
+        self.assertEqual(ids, ["t0", "t1", "t2"])
+        self.assertEqual([r["document_id"] for r in rec["rows"]], ["thin"])
+        self.assertEqual(dict(reject), {"국문 지적 3건 미만": 1, "업체명 없음(숫자뿐이거나 빈 값)": 1}, reject)
+        self.assertTrue(any("두 번 옴" in m for m in logs), logs)
+
+    def test_duplicate_that_persists_writes_nothing(self):
+        """겹침이 다시 읽어도 그대로면(같은 문서가 늘 두 장에 나온다) 멈춘다 — 건수가 맞지 않는 스냅샷이다."""
+        pages = {1: [_doc("a", n=3), _doc("b", n=3)], 2: [_doc("b", n=3)]}
+        fdr.post_search = lambda u, k, payload, timeout=120: {
+            "pages": 2, "totals": {"documents": 3}, "documents": pages[payload["p_page"]]}
+        with self.assertRaises(SystemExit) as cm:
+            fdr.collect_documents("u", "k", min_findings=3, page_size=2, log=lambda m: None)
+        self.assertIn("두 번 옴", str(cm.exception))
+
+    def test_later_read_wins_when_content_differs(self):
+        """같은 id 의 내용이 다르면 나중에 읽은 쪽(더 늦은 DB 상태)을 남긴다."""
+        a = _doc("x", n=3); b = _doc("x", n=4)
+        pages = {1: [a, _doc("y", n=3)], 2: [b]}
+        fdr.post_search = lambda u, k, payload, timeout=120: {"pages": 2, "documents": pages[payload["p_page"]]}
+        snap = fdr.read_snapshot("u", "k", page_size=2, log=lambda m: None)
+        self.assertEqual(len(snap["raw"]["x"]["findings"]), 4)
+        self.assertEqual(snap["dup"], {"n": 1, "differ": 1, "ids": ["x"]})
+
+    def test_moved_list_is_caught_without_firm_records_too(self):
+        """(해밀턴 4cba39ec 시험 이식) 업체 기록을 넘기지 않아도 밀림을 잡는다 — 판정이 업체 기록 대조에 기대지 않는다."""
+        base = self._docs(9)
+        self._db(base, 3, mutate_after=1,
+                 mutate=lambda cur: cur.insert(0, _doc("new", n=3, published_date="2026-02-01")))
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=3, log=lambda m: None)
+        self.assertEqual(len(docs), 10)
+        self.assertEqual(len({d["document_id"] for d in docs}), 10)
+
+    def test_retained_is_not_counted_twice_after_a_second_read(self):
+        """(해밀턴 4cba39ec 시험 이식) 버린 첫 읽기의 '이미 실린 문서 유지' 명단이 결과에 섞이지 않는다."""
+        state = {"starts": 0}
+        big = [_doc(f"big{i}", n=3) for i in range(30)]
+        thin = _doc("thin", n=1)
+        def fake(base_url, anon_key, payload, timeout=120):
+            state["starts"] += 1
+            # 첫 읽기(첫 장 + 끝 확인)는 총계가 어긋난다 → 버려지고 다시 읽는다.
+            total = 32 if state["starts"] <= 2 else 31
+            return {"pages": 1, "totals": {"documents": total}, "documents": big + [thin]}
+        fdr.post_search = fake
+        held: list = []
+        fdr.collect_documents("u", "k", min_findings=3, page_size=100, log=lambda m: None,
+                              firm_records={}, previously_paged={"thin"}, retained=held)
+        self.assertGreater(state["starts"], 2, "다시 읽지 않았다")
+        self.assertEqual(held, ["thin"])
+
+    def test_stable_read_is_read_once(self):
+        """바뀌지 않으면 다시 읽지 않는다 — 끝에 총계 확인용 첫 장 한 번만 더 친다."""
+        self._db(self._docs(9), 3)
+        calls = collections.Counter()
+        inner = fdr.post_search
+        def counting(u, k, payload, timeout=120):
+            calls[payload["p_page"]] += 1
+            return inner(u, k, payload, timeout)
+        fdr.post_search = counting
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                        log=lambda m: None, firm_records={})
+        self.assertEqual(len(docs), 9)
+        self.assertEqual(dict(calls), {1: 2, 2: 1, 3: 1})
+        self.assertNotIn(fdr.SNAPSHOT_REREAD_COOLDOWNS_SEC[0], self.slept)
+
+
 class CommittedDataTest(unittest.TestCase):
     """커밋된 정본이 게이트를 실제로 지키는지 — 손으로 고친 데이터가 섞이면 잡힌다."""
 

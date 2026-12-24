@@ -24,7 +24,7 @@
       "quotes": [
         { "finding_id": "finding-f6df81d1d3c6478c09369d96", "raw_signal_id": "rawsig-8769bdc2c45fd91332794773", "document_id": "d892dc1bd355", "source": "FDA Warning Letter",
           "firm": "Lico Industries, LLC., d.b.a. American Towelette Company", "date": "2026-08-11",
-          "quote_ko": "예를 들어 당국 조사관은 충전 라인의 튜브 내부에 (b)(4) 제품 잔류물이 고여 있고, 완제의약품과 직접 접촉하는 틈새와 표면에 잔류물이 축적되어 있는 것을 관찰하였다.",
+          "quote_ko": "예를 들어 FDA 조사관은 충전 라인의 튜브 내부에 (b)(4) 제품 잔류물이 고여 있고, 완제의약품과 직접 접촉하는 틈새와 표면에 잔류물이 축적되어 있는 것을 관찰하였다.",
           "quote_en": "For example, our investigator observed stagnant (b)(4) product residue inside the tubing on the filling line with residue accumulating in crevices and on surfaces that come into direct contact with the drug product." },
         { "finding_id": "finding-42ff66fd4370d4c3967a28c4", "raw_signal_id": "rawsig-b2e1d3809901a2207b1a7e6f", "document_id": "fda483-195347", "source": "FDA 483",
           "firm": "GOJO Industries LLC", "date": "2026-10-23",

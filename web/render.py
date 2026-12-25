@@ -8882,7 +8882,7 @@ def build_headers_txt() -> str:
     # [네이버 블로그 원고 쪽 2026-11-26] 대표가 붙여 넣을 원고 — 페이지 meta 와 두 겹. Pages 는 .html 을
     # 확장자 없는 주소로 308 하므로 두 꼴 모두 건다.
     # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/)도 같은 이유로 막는다.
-    for path in ("/files/*", "/welcome/*", "/subscribe/*",
+    for path in ("/files/*", "/welcome/*", "/subscribe/*", "/en/subscribe/*",
                  f"/briefs/:date/{NAVER_BLOG_PAGE}", f"/briefs/:date/{NAVER_BLOG_PAGE.removesuffix('.html')}"):
         lines += [path, "  X-Robots-Tag: noindex"]
     return "\n".join(lines) + "\n"
@@ -10783,18 +10783,22 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
 
     # [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=…).
     # 링크를 여는 것만으로는 아무것도 보내지 않는다 — 화면의 버튼을 사람이 눌러야 창구에 POST(confirm_link)가 간다
-    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 한·영 메일이 같은 화면으로 오고 `l=en` 이면 영어 문구를 보인다.
+    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 메일 링크는 두 언어 모두 국문 주소로 오고, `l=en` 이면 국문 화면이
+    # 영문 화면(/en/subscribe/confirm/)으로 넘긴다 — 함수 배포와 사이트 배포의 순서에 매이지 않는다(2026-12-25).
     # 창구(sub_api)가 켜진 빌드에서만 낸다 — 꺼진 빌드(로컬·CI 골든)는 출력 0. 목록·sitemap 에 없고 noindex.
     if env.globals["sub_api"]:
-        emit("subscribe_confirm.html", page("subscribe/confirm/"),
-            page_title=tr("구독 확정 · GRM"),
-            nav_active="subscribe",
-            description=tr("GRM 주간 브리프 구독을 확정합니다."),
-            glossary_pdf_href=GLOSSARY_PDF_PATH,
-            checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
-            hide_subscribe=True,
-            canonical="",
-        )
+        for _emit, _page, _tr, _en_href in ((emit, page, tr, "../../en/subscribe/confirm/"),
+                                            (en_emit, en_page, en_tr, "")):
+            _emit("subscribe_confirm.html", _page("subscribe/confirm/"),
+                page_title=_tr("구독 확정 · GRM"),
+                nav_active="subscribe",
+                description=_tr("GRM 주간 브리프 구독을 확정합니다."),
+                glossary_pdf_href=GLOSSARY_PDF_PATH,
+                checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
+                en_confirm_href=_en_href,
+                hide_subscribe=True,
+                canonical="",
+            )
 
     # [검색 유입] 분류·국가·기관 모음 페이지 — 축 색인 3장 + 항목 페이지 N장.
     # 축 색인을 함께 내는 이유: 항목 페이지가 sitemap 에만 있으면 사이트 구조에서 그

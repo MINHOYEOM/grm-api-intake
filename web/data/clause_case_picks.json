@@ -1088,7 +1088,7 @@
      "finding_id": "finding-88121707b5c430035287cadc",
      "quote": "revealed gaps in the ceiling that connect to the unclassified utility space",
      "why": "조항은 천장을 밀봉해 상부 공간의 오염을 막으라고 하는데, 지적은 천장 틈이 비분류 유틸리티 공간과 통했다고 말한다.",
-     "quote_ko": "비관리구역(unclassified) 유틸리티 공간과 연결되는 천장 틈",
+     "quote_ko": "비관리구역(unclassified) 유틸리티 공간과 연결되는 천장 틈, 균열 및 벗겨진 바닥·벽 표면, 공기 회수구 근처 천장의 페인트 박리, 그리고 충전실 (b)(4) 로부터 약 50피트 떨어진 천장 공간에 고인 물을 받는 방수포가 확인되었습니다.",
      "fp": "c60112435acb",
      "fp_ko": "ba3653b02ebc"
     },
@@ -1774,7 +1774,7 @@
      "finding_id": "finding-a7d2aab07c68ec64728c17b5",
      "quote": "your gowning procedure permits the reuse of gowning multiple times after entry and exit of the cleanroom within the same compounding day",
      "why": "조항은 A·B 구역에 들어갈 때마다 멸균 작업복을 새로 입으라고 함 ↔ 갱의 절차가 같은 날 재출입 때 가운 재사용을 허용함.",
-     "quote_ko": "귀사의 가운착용절차는 동일한 조제일 내에 청정실 출입을 반복한 후 가운을 여러 차례 재사용하는 것을 허용하고 있으며",
+     "quote_ko": "귀사의 가운착용절차는 동일한 조제일 내에 청정실 출입을 반복한 후 가운을 여러 차례 재사용하는 것을 허용하고 있으며, 이 역시 오염 위험을 나타냅니다.",
      "fp": "ceb0b4517636",
      "fp_ko": "f2be5685e3e9"
     },
@@ -2188,7 +2188,7 @@
      "finding_id": "finding-e8379a7295a553922adc8710",
      "quote": "it does not correctly address the filling line set up assembly (lack of aseptic connectors and aseptic sampling port)",
      "why": "최종 여과 뒤 멸균 경로의 연결은 무균으로 되도록 설계하라는 요구 ↔ 충전 라인 조립에 무균 커넥터가 없었다는 지적",
-     "quote_ko": "충전라인 셋업 조립(무균 커넥터 및 무균 시료채취 포트 부재)을 올바르게 다루지 못하며",
+     "quote_ko": "충전라인 셋업 조립(무균 커넥터 및 무균 시료채취 포트 부재)을 올바르게 다루지 못하며, 충전탱크가 놓인 부스의 특정 구성(first air 개념 미고려)도 마찬가지다.",
      "fp": "49285f2933d5",
      "fp_ko": "35d6a03a1026"
     },
@@ -2317,7 +2317,7 @@
      "finding_id": "finding-e8379a7295a553922adc8710",
      "quote": "it does not correctly address the filling line set up assembly (lack of aseptic connectors and aseptic sampling port)",
      "why": "사전 조립·설계로 무균 조작 최소화 ↔ 충전라인 셋업 조립에 무균 커넥터와 무균 샘플링 포트가 없었다.",
-     "quote_ko": "충전라인 셋업 조립(무균 커넥터 및 무균 시료채취 포트 부재)을 올바르게 다루지 못하며",
+     "quote_ko": "충전라인 셋업 조립(무균 커넥터 및 무균 시료채취 포트 부재)을 올바르게 다루지 못하며, 충전탱크가 놓인 부스의 특정 구성(first air 개념 미고려)도 마찬가지다.",
      "fp": "49285f2933d5",
      "fp_ko": "35d6a03a1026"
     }
@@ -3054,7 +3054,7 @@
      "finding_id": "finding-8c9a8c88bf00aba8255c6e02",
      "quote": "영향평가를 실시할 것, ⑦ 주사제용 고무마개의 발열성물질 제거에 대하여 평가할 것",
      "why": "조항은 부품의 탈파이로 효과를 밸리데이션으로 입증하라고 하는데, 주사제 고무마개의 발열성물질 제거 평가를 요구했다.",
-     "quote_ko": "영향평가를 실시할 것, ⑦ 주사제용 고무마개의 발열성물질 제거에 대하여 평가할 것",
+     "quote_ko": "⑥ 건물관리시스템(Building Management System, BMS)에 연결된 오토콜 시스템에 대해 영향평가를 실시할 것, ⑦ 주사제용 고무마개의 발열성물질 제거에 대하여 평가할 것",
      "fp": "c98f68fc71c0",
      "fp_ko": "3d235df791c6"
     }
@@ -3762,7 +3762,7 @@
      "finding_id": "finding-60664e5e6cd9b0a48893f8b5",
      "quote": "the media fill simulations did not follow your commercial manufacturing process for the products",
      "why": "조항은 APS가 모든 중요 제조 단계를 포함해 실제 공정을 최대한 모사하라고 하는데, 배지충전이 상업 생산 공정을 따르지 않고 중요 단계를 빠뜨렸다.",
-     "quote_ko": "배지충전 시뮬레이션이 해당 제품의 상업적 제조 공정을 따르지 않은",
+     "quote_ko": "배지충전 시뮬레이션이 해당 제품의 상업적 제조 공정을 따르지 않은 것으로 관찰되었습니다.",
      "fp": "6c579d0400b1",
      "fp_ko": "3f0d43ab042c"
     },
@@ -3770,7 +3770,7 @@
      "finding_id": "finding-ef3886c6d49b2e7f4f7c8a75",
      "quote": "you produce more complex preparations during sterile drug production than what your firm demonstrated using the media fill kit",
      "why": "조항은 APS가 일상 무균 제조를 최대한 모사하라고 하는데, 실제 조제가 배지충전 키트로 보인 작업보다 더 복잡했다.",
-     "quote_ko": "귀사가 무균 의약품 생산 시 (b)(4)의 배지충전 키트를 사용하여 입증한 것보다 더 복잡한 조제를 수행하는",
+     "quote_ko": "귀사가 무균 의약품 생산 시 (b)(4)의 배지충전 키트를 사용하여 입증한 것보다 더 복잡한 조제를 수행하는 것으로 나타났습니다.",
      "fp": "b862d6af203b",
      "fp_ko": "eff676a58d0f"
     },
@@ -4638,7 +4638,7 @@
      "finding_id": "finding-c5d72ff38b1d3fe61adedc88",
      "quote": "your procedure for vendor qualification states that critical vendors, such as suppliers of active raw materials, are required to be qualified.",
      "why": "조항은 원료 공급업체의 선정·적격성평가를 품질시스템에서 문서화하라고 하는데, 주 원료 공급업체를 적격성평가하지 않았다.",
-     "quote_ko": "귀사의 공급업체 적격성평가 절차는 활성 원료의 공급업체 같은 핵심 공급업체는 적격성평가를 받아야 한다고 규정한다.",
+     "quote_ko": "귀사의 공급업체 적격성평가 절차는 활성 원료의 공급업체 같은 핵심 공급업체는 적격성평가를 받아야 한다고 규정한다. 귀사는 주 원료 공급업체를 적격성평가하지 않았고 원료 규격과 특성에 대한 각 공급업체 COA의 신뢰성을 확립하지 못했다.",
      "fp": "951bdf667e91",
      "fp_ko": "c58444296f2f"
     },

@@ -947,6 +947,9 @@ def _excerpt_window(text: str, hs: int, he: int, max_len: int) -> dict[str, str]
 # 고른 근거 구절(quote)은 지적 본문에 글자 그대로 있어야 한다(시험이 대조한다). 화면은 그 구절을 품은 문장만 보인다.
 PICKS_FILE = Path(__file__).resolve().parent / "data" / "clause_case_picks.json"
 COUNTERPARTS_FILE = Path(__file__).resolve().parent / "data" / "clause_counterparts.json"
+#: [2026-12-25] 21 CFR 211 쪽에서 본 같은 요구(실사에서 많이 인용되는 211 조항) — 같은 형식, 따로 둔 파일.
+#: EU GMP 쪽 표(clause_counterparts.json)와 섞지 않아 두 표를 서로 다른 사람이 동시에 고칠 수 있다.
+COUNTERPARTS_EXTRA_FILES = (Path(__file__).resolve().parent / "data" / "clause_counterparts_cfr211.json",)
 
 
 def load_picks(path: "Path | None" = None) -> dict[str, list[dict[str, Any]]]:
@@ -999,11 +1002,22 @@ def picks_drift(docs: "list[dict[str, Any]]", picks: "dict[str, list[dict[str, A
     return out
 
 
-def load_counterparts(path: "Path | None" = None) -> dict[str, Any]:
+def load_counterparts(path: "Path | None" = None, extra: "tuple[Path, ...] | None" = None) -> dict[str, Any]:
+    """대응 조항 표. 기본 표에 COUNTERPARTS_EXTRA_FILES 를 합친다(조항 id·문서 단위 링크 키가 겹치면 뒤 표의 행을 덧붙인다)."""
     path = path or COUNTERPARTS_FILE
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+    extra = COUNTERPARTS_EXTRA_FILES if extra is None else extra
+    out: dict[str, Any] = {}
+    for p in (path, *extra):
+        if not p.exists():
+            continue
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        if not out:
+            out = {**obj, "clauses": dict(obj.get("clauses") or {}), "doc_links": dict(obj.get("doc_links") or {})}
+            continue
+        for key in ("clauses", "doc_links"):
+            for k, rows in (obj.get(key) or {}).items():
+                out[key][k] = list(out[key].get(k) or []) + list(rows)
+    return out
 
 
 def quote_excerpt(text: str, quote: str, max_len: int = TOPIC_EXCERPT_MAX) -> "dict[str, str] | None":
@@ -1086,6 +1100,8 @@ def counterparts_by_href(view: dict[str, Any], data: "dict[str, Any] | None") ->
                          "title": tc.get("title") or "", "item": r.get("item") or "", "href": tc["href"],
                          # 근거가 절 안의 표에 있으면 표 이름(원문 표제) — 절 제목 대신 위치로 보인다
                          "part": r.get("part") or "",
+                         # 211 요구의 일부만 같으면 "partial" — 화면에 '일부'로 보인다
+                         "overlap": r.get("overlap") or "",
                          # 식약처 별표의 목(가·나·다…) — 국문 트리에만 선다(식약처 고시는 영문 트리에 없다)
                          "item_label": f"{r['item']}목" if r.get("item") else ""})
         for r in doc_links.get(f"{dv['source_key']}/{dv['key']}") or []:

@@ -139,7 +139,9 @@
 {%- set _share_ag = agency_labels.get(doc.agency, doc.agency) %}
 {%- set _share_when = _('{agency} {date} 실사', agency=_share_ag, date=doc.inspection_date) if doc.inspection_date else _('{agency} {date} 공개', agency=_share_ag, date=doc.published_date) %}
 {%- set _share_title = _share_h1 ~ ' (' ~ _share_when ~ ')' %}
-{%- set _share_summary = _('지적 {n}건 · 원문 링크', n=(doc.findings | length)) %}
+{#- [부적합 문서 개수 2026-12-25] EU·MHRA 문서는 기관이 적은 개수("중대 2 · 주요 3")를 '지적 N건' 자리에 쓴다. -#}
+{%- set _stated = (doc.get('stated_label') or {}).get(lang) %}
+{%- set _share_summary = _('{label} · 원문 링크', label=_stated) if _stated else _('지적 {n}건 · 원문 링크', n=(doc.findings | length)) %}
 <main>
   <div class="wrap">
     <nav class="fd-crumb" aria-label="{{ _('현재 위치') }}">
@@ -163,7 +165,7 @@
           **값**으로 판정한다. -#}
       {%- if doc.inspection_date %}<span class="fd-chip dt">{{ _("<b>{date}</b> 실사", date=doc.inspection_date) }}</span>{% endif %}
       {%- if doc.published_date != doc.inspection_date %}<span class="fd-chip dt">{{ _("<b>{date}</b> 공개", date=doc.published_date) }}</span>{% endif %}
-      <span class="fd-chip">{{ _("지적 {n}건", n=(doc.findings | length)) }}</span>
+      <span class="fd-chip">{{ _stated or _("지적 {n}건", n=(doc.findings | length)) }}</span>
       {#- [신뢰 신호 2026-12-11] 문서별 수집일은 데이터에 없다 — 지적 데이터 스냅샷의 기준일을 그대로, 그렇게 이름 붙여 적는다(공개일·실사일과 다른 날짜). -#}
       {%- if measured_on %}<span class="fd-chip dt">{{ _("GRM 수록 기준일 <b>{date}</b>", date=measured_on) }}</span>{% endif %}
       {%- for c in doc.categories %}<span class="fd-chip">{{ c }}</span>{% endfor %}
@@ -234,7 +236,7 @@
             "… Limited"와 "… Ltd."는 표시명이 달라도 같은 업체이기 때문. -#}
         <h2 class="fd-sec-h">{{ _("같은 업체의 다른 기록") }}</h2>
         {%- for s in same_firm %}
-        <div class="fd-top-row"><a href="{{ rel_root }}findings/doc/{{ s.slug }}/">{{ agency_labels.get(s.agency, s.agency) }}</a> · {{ s.published_date }} · {{ _("지적 {n}건", n=s.count) }}</div>
+        <div class="fd-top-row"><a href="{{ rel_root }}findings/doc/{{ s.slug }}/">{{ agency_labels.get(s.agency, s.agency) }}</a> · {{ s.published_date }} · {{ (s.stated_label or {}).get(lang) or _("지적 {n}건", n=s.count) }}</div>
         {%- endfor %}
         {%- if firm_page_slug %}<a class="fd-top-more" href="{{ rel_root }}findings/firm/{{ firm_page_slug }}/">{{ _('업체 이력') }}</a>{% endif %}
       </div>
@@ -323,6 +325,10 @@
         {%- endif %}
         {%- endfor %}
       </div>
+      {%- set _rest = (doc.get('ncr_rest') or {}).get(lang) %}
+      {%- if _rest %}
+      <details class="fd-detail"><summary>{{ _('기관이 함께 적은 내용') }}</summary>{% for t in _rest %}<p>{{ t }}</p>{% endfor %}</details>
+      {%- endif %}
     </section>
     {#- [구독 문맥 자리 2026-12-11 · 대표 확정] 지적 목록 바로 뒤 — 관련 조항·비슷한 지적·하단 링크 앞. 칸은 페이지에 이것 하나(tests/test_subscribe_placement.py). -#}
     {%- if not _sub_early %}{{ _sub_box }}{% endif +%}

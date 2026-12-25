@@ -26,7 +26,7 @@
 <style>.fnd-watch{margin:10px 0 0;font-family:var(--sans);font-size:13.5px;color:var(--muted);word-break:keep-all}.fnd-watch a{color:var(--coral-2);font-weight:600;text-decoration:none}.fnd-watch a:hover{color:var(--coral)}</style>
 {% endif %}  </div>
   <div class="wrap">
-    <div id="grm-findings-cfg" data-url="{{ supabase_url }}" data-key="{{ supabase_anon_key }}" data-root="{{ rel_root }}" data-asset-root="{{ asset_root }}" hidden></div>
+    <div id="grm-findings-cfg" data-url="{{ supabase_url }}" data-key="{{ supabase_anon_key }}" data-root="{{ rel_root }}" data-asset-root="{{ asset_root }}"{% if stated_labels %} data-stated='{{ stated_labels | tojson }}'{% endif %} hidden></div>
 
     {#- [M15] 툴바(검색+필터+정렬)를 대시보드보다 위로(검색이 최우선 도구), sticky
         컴팩트화. §4 전면 재설계 — 소스/증거등급/검토상태 칩 그룹을 카테고리·발행월과

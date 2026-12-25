@@ -41,6 +41,7 @@ import urllib.error
 from datetime import date, timedelta
 from typing import Any, Callable
 
+import ncr_deficiencies
 from grm_common import log
 from collect_intake import (
     IntakeItem,
@@ -152,6 +153,8 @@ def _to_item(rec: NCRRecord, pdf_url: str, pdf_error: str | None) -> IntakeItem:
         # compute_modality 용 정규화 필드.
         "product_type": rec.product_scope or "",
         "product_description": rec.operations or "",
+        # 원문이 결함을 번호로 나눠 적었고 그 수가 기관이 적은 개수와 같을 때만 ncr_items 가 생긴다.
+        **ncr_deficiencies.raw_fields(rec.nature),
     }
     if pdf_error:
         raw_payload["pdf_archive_error"] = pdf_error

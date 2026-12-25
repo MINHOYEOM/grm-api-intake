@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T00:12:55Z",
+ "generated_at": "2026-12-25T00:26:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51693399929,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-25T00:23:04Z",
+    "updatedAt": "2026-12-25T00:25:45Z",
+    "headBranch": "main",
+    "displayTitle": "검색: 영문 오타 고침이 멀쩡한 낱말을 바꾸지 않게 하고, 바꿔도 0건이면 안내하지 않는다 (#2612)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51693399929"
+   },
+   {
+    "databaseId": 51692339687,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T00:14:55Z",
+    "updatedAt": "2026-12-25T00:19:44Z",
+    "headBranch": "fix/regulation-exponents-1225",
+    "displayTitle": "EU Annex 1 의 10⁻⁶ 이 10-6 으로 보이던 것을 원문대로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51692339687"
+   },
+   {
+    "databaseId": 51692218412,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-25T00:13:58Z",
+    "updatedAt": "2026-12-25T00:23:15Z",
+    "headBranch": "main",
+    "displayTitle": "조항 페이지에서 조항 본문을 목차보다 먼저 싣는다 (#2611)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51692218412"
+   },
+   {
+    "databaseId": 51692174919,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T00:13:37Z",
+    "updatedAt": "2026-12-25T00:19:21Z",
+    "headBranch": "claude/circulate-a4-1225",
+    "displayTitle": "회람용 한 장: 브리프 카드·지적 문서를 A4 로, 공유 버튼은 요지까지 복사",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51692174919"
+   },
+   {
     "databaseId": 51691005701,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안 (#2608)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51691005701"
-   },
-   {
-    "databaseId": 51689138956,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T23:49:53Z",
-    "updatedAt": "2026-12-25T00:01:08Z",
-    "headBranch": "claude/typo-guard-1225",
-    "displayTitle": "검색: 영문 오타 고침이 멀쩡한 낱말을 바꾸지 않게 하고, 바꿔도 0건이면 안내하지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51689138956"
-   },
-   {
-    "databaseId": 51688997972,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T23:48:44Z",
-    "updatedAt": "2026-12-24T23:55:53Z",
-    "headBranch": "feat/clause-body-first-2-1224",
-    "displayTitle": "조항 페이지에서 조항 본문을 목차보다 먼저 싣기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51688997972"
-   },
-   {
-    "databaseId": 51688877434,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T23:47:45Z",
-    "updatedAt": "2026-12-24T23:53:20Z",
-    "headBranch": "claude/circulate-a4-1225",
-    "displayTitle": "회람용 한 장: 브리프 카드·지적 문서를 A4 로, 공유 버튼은 요지까지 복사",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51688877434"
-   },
-   {
-    "databaseId": 51688493650,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T23:44:47Z",
-    "updatedAt": "2026-12-24T23:50:41Z",
-    "headBranch": "claude/subscribe-confirm-1225",
-    "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51688493650"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51693426887,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T00:23:16Z",
+    "updatedAt": "2026-12-25T00:23:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51693426887"
+   },
+   {
     "databaseId": 51691942096,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51668658375"
-   },
-   {
-    "databaseId": 51665333137,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T20:54:28Z",
-    "updatedAt": "2026-12-24T20:54:55Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51665333137"
    }
   ],
   "grm-findings-translate-apply.yml": [

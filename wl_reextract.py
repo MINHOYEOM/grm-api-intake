@@ -90,6 +90,7 @@ _LEGACY = {
     "heading_quote": ("_WL_HEADING_RE", re.compile(r"((?:[A-Z][A-Za-z]*\s+){2,5}Violations)(?=\s+[A-Z])")),
     "heading_bracket": ("_WL_HEADING_BOUNDARY_OK", (". ", "! ", "? ")),
     "drug_section": ("_WL_DRUG_SECTION_RE", _NEVER_RE),      # [2026-12-25] 번호 항목 뒤의 미승인 신약·허위표시 절
+    "insanitary": ("_WL_INSANITARY_RE", _NEVER_RE),          # [2026-12-26] 번호 항목 앞의 비위생 환경 절
     "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", _NEVER_RE),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기
 }
 

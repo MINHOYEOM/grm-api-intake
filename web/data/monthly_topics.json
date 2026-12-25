@@ -2419,6 +2419,20 @@
        ]
       },
       {
+       "id": "finding-911b06ec58995803da974cca",
+       "doc": "fda483-112827",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Avella of Deer Valley, Inc. Store 38",
+       "ctry": "United States",
+       "date": "2026-03-23",
+       "text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+       "url": "https://www.fda.gov/media/112827/download",
+       "cl": [
+        "21 CFR 211.42"
+       ]
+      },
+      {
        "id": "finding-9d1a5055fb798470334238af",
        "doc": "hc-insp-88672",
        "ag": "HC",
@@ -6474,6 +6488,20 @@
        ]
       },
       {
+       "id": "finding-2912940532056faa9dbece30",
+       "doc": "fda483-195190",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Imprimis NJOF LLC",
+       "ctry": "United States",
+       "date": "2026-10-06",
+       "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic and sterilization process.",
+       "url": "https://www.fda.gov/media/195190/download",
+       "cl": [
+        "21 CFR 211.113"
+       ]
+      },
+      {
        "id": "finding-453ccdb2af25316eddc6ef7b",
        "doc": "511a2f6e48e7",
        "ag": "FDA",
@@ -7608,6 +7636,18 @@
        "date": "2026-10-26",
        "text": "Media and reagents (e.g., are not adequately controlled for quality prior to being used in the aseptic manufacturing process.",
        "url": "https://www.fda.gov/media/195415/download",
+       "cl": []
+      },
+      {
+       "id": "finding-12537fd051b941900bb1d386",
+       "doc": "fda483-195473",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Biotest AG",
+       "ctry": "Germany",
+       "date": "2026-10-26",
+       "text": "Procedures designed to monitor microbiological contamination are not established.",
+       "url": "https://www.fda.gov/media/195473/download",
        "cl": []
       },
       {

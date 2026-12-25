@@ -644,7 +644,7 @@ grm-api-intake/
 ├─ findings_exclude.py            # 지적 아님(not_finding, migration 183) 명단 파일 미리보기·적용(grm-wl-findings-fix mode=exclude, apply 기본 false)
 ├─ findings_category_fix.py       # 원문을 읽고 정한 명단대로만 경고서한 지적 분류 변경 — 한 행이라도 명단과 다르면 쓰지 않음, --reverse 로 되돌림(mode=category)
 ├─ wl_body_text.py                # WL 저장 본문에서 판정 구간 읽기(머리말은 저장하되 위반항목·등급·지적·심층입력은 `wl_body_main_start` 뒤만 — 공개 범위 트리거도 migration 200 으로 같은 구간)
-├─ wl_reextract.py                # 본문 그대로인 WL 서한을 수리된 추출기로 다시 쪼개 raw_body_followup 으로 넣기·대체됨(미리보기 기본, 대상은 옛/새 추출 차이로 확정)
+├─ wl_reextract.py                # 본문 그대로인 WL 서한을 수리된 추출기로 다시 쪼개 raw_body_followup 으로 넣기·대체됨(미리보기 기본, 대상은 옛/새 추출 차이로 확정). 번호 항목 뒤 의약품 위반 절 가르기 시험은 tests/test_wl_drug_section_1225.py
 ├─ collect_fda_import_alert.py     # FDA 수입경보 66-40·66-41 Red List 스냅샷 수집기(독립 경로, 수집 꺼짐·재설계 중, 132)
 ├─ import_alert_candidates.py      # [수입경보] 새 등재·재등재·새 공장 → 주간 브리프 후보(raw_signals + intake_queue). 국내 Tier 3·해외 Tier 2, 적재(collect_fda_import_alert) 성공 직후 최근 14일 사건을 보냄
 ├─ fda_import_alert_relay.py       # 수입경보 PC 중계 — 러너에서 FDA accessdata가 막혀(404) 한국 PC에서 받아 올린다(워크플로 cron 꺼짐)

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T08:57:06Z",
+ "generated_at": "2026-12-25T09:08:43Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51758351965,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T08:51:58Z",
-    "updatedAt": "2026-12-25T08:52:06Z",
+    "updatedAt": "2026-12-25T09:01:22Z",
     "headBranch": "main",
     "displayTitle": "feat(findings-doc): 483 문서 페이지 '이 실사 뒤' 칸 (대표 승인 12-25) (#2629)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51758351965"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51759545347,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T09:01:24Z",
+    "updatedAt": "2026-12-25T09:08:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51759545347"
+   },
+   {
     "databaseId": 51757872100,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742883209"
-   },
-   {
-    "databaseId": 51742107594,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T06:46:53Z",
-    "updatedAt": "2026-12-25T06:47:15Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742107594"
    }
   ],
   "grm-findings-translate-apply.yml": [

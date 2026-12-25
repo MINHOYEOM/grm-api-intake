@@ -51,6 +51,8 @@ class PicksFileTest(unittest.TestCase):
             self.assertIn(cid, self.clauses, cid)
 
     def test_every_quote_is_verbatim_in_the_finding(self):
+        # 본문이 고른 때 그대로인 사례(지문 같음)는 근거 구절이 글자 그대로 있어야 한다. 본문이 바뀐 사례는 매일 갱신되는
+        # 정본(findings_docs.json)의 일이라 여기서 막지 않는다 — PicksDriftTest 가 화면 안전과 상한을 본다.
         n = 0
         for cid, v in self.picks_raw["clauses"].items():
             picks = v.get("picks") or []
@@ -58,16 +60,70 @@ class PicksFileTest(unittest.TestCase):
             firms = [self.findings[p["finding_id"]][0].get("firm_name") for p in picks if p["finding_id"] in self.findings]
             self.assertEqual(len(firms), len(set(firms)), f"{cid}: 같은 업체 두 번")
             for p in picks:
-                self.assertIn(p["finding_id"], self.findings, cid)
+                self.assertTrue(p.get("why"), cid)
+                self.assertRegex(p.get("fp") or "", r"^[0-9a-f]{12}$", cid)
+                self.assertRegex(p.get("fp_ko") or "", r"^[0-9a-f]{12}$", cid)
+                if p["finding_id"] not in self.findings:
+                    continue
                 d, f = self.findings[p["finding_id"]]
+                en_same = ct.pick_fingerprint(f, "en") == p["fp"]
+                ko_same = ct.pick_fingerprint(f, "ko") == p["fp_ko"]
                 en = self.render.finding_body(f, "en")
                 ko = self.render.finding_body(f, "ko")
-                self.assertTrue(p["quote"] in en or p["quote"] in ko, f"{cid} {p['finding_id']}")
-                if p.get("quote_ko"):
+                if en_same and ko_same:
+                    self.assertTrue(p["quote"] in en or p["quote"] in ko, f"{cid} {p['finding_id']}")
+                if p.get("quote_ko") and ko_same:
                     self.assertIn(p["quote_ko"], ko, f"{cid} {p['finding_id']} quote_ko")
-                self.assertTrue(p.get("why"), cid)
                 n += 1
         self.assertGreater(n, 0)
+
+
+class PicksDriftTest(unittest.TestCase):
+    """[2026-12-25] 정본이 매일 바뀌어도(국문 고침·지적 숨김) 화면이 안전하고, 어긋남이 한꺼번에 많으면 막는다."""
+
+    # 상한 근거: 고른 사례 494건 가운데 12-25 국문 일괄 교체(1,718행)와 겹친 것이 72건이었고, 그중 화면에서 빠질
+    # 것은 5건이었다(미리 고쳐 0건). 하루 갱신으로 빠지는 사례가 고른 사례의 5%(25건)를 넘으면 고칠 사람이 따라가지
+    # 못하는 규모라 갱신 PR 을 멈춰 사람이 본다. 그 아래는 갱신 보고(findings_quote_audit.py)에 목록으로 남는다.
+    DRIFT_LOST_MAX = 25
+
+    def _docs(self, body):
+        return [{"agency": "FDA", "firm_name": "A", "slug": "d1", "document_id": "d1", "published_date": "2026-01-01",
+                 "findings": [{"finding_id": "f1", "text_orig": body, "text_ko": ""}]}]
+
+    def _view(self):
+        return {"sources": [{"docs": [{"source_key": "eu_gmp", "key": "annex1", "clauses": [
+            {"id": "eu_gmp/annex1/9-30", "number": "9.30", "href": "clauses/eu-gmp/annex1/9-30/"}]}]}]}
+
+    def test_changed_or_hidden_body_is_safe(self):
+        q = "Growth was recovered in grade A and no investigation was performed."
+        old = "Filler. " * 120 + q + " Tail. " * 40
+        pick = {"finding_id": "f1", "quote": q}
+        pick.update(fp=ct.pick_fingerprint({"text_orig": old}, "en"), fp_ko=ct.pick_fingerprint({"text_orig": old}, "ko"))
+        picks = {"eu_gmp/annex1/9-30": [pick]}
+        body = lambda f: f["text_orig"]
+        h = "clauses/eu-gmp/annex1/9-30/"
+        # 그대로 — 그 문장을 보인다, 어긋남 없음
+        self.assertEqual(ct.topic_cases_by_href(self._docs(old), self._view(), body, picks=picks)[h][0]["excerpt"]["hit"], q)
+        self.assertEqual(ct.picks_drift(self._docs(old), picks), [])
+        # 긴 본문이 바뀌어 구절이 없다 — 다른 문장을 대신 보이지 않고 뺀다, 목록에 '빠짐'으로 남는다
+        changed = "Filler. " * 120 + "Growth was found in grade A without investigation." + " Tail. " * 40
+        self.assertEqual(ct.topic_cases_by_href(self._docs(changed), self._view(), body, picks=picks), {})
+        self.assertEqual([(d["reason"], d["shown"]) for d in ct.picks_drift(self._docs(changed), picks)],
+                         [("changed", False), ("changed", False)])
+        # 숨겨진 지적(스냅샷에 없음) — 블록도 링크도 없다
+        self.assertEqual(ct.topic_cases_by_href([], self._view(), body, picks=picks), {})
+        self.assertEqual([d["reason"] for d in ct.picks_drift([], picks)], ["missing"])
+        # 짧은 본문으로 바뀜 — 그 지적 전체를 보인다(발췌 없음)
+        rows = ct.topic_cases_by_href(self._docs("Short new body."), self._view(), body, picks=picks)[h]
+        self.assertIsNone(rows[0]["excerpt"])
+        self.assertTrue(all(d["shown"] for d in ct.picks_drift(self._docs("Short new body."), picks)))
+
+    def test_drift_is_bounded(self):
+        docs = json.loads((DATA / "findings_docs.json").read_text(encoding="utf-8"))["documents"]
+        lost = [d for d in ct.picks_drift(docs) if not d["shown"]]
+        self.assertLessEqual(len(lost), self.DRIFT_LOST_MAX,
+                             "고른 사례가 한꺼번에 많이 빠진다 — findings_quote_audit.py 보고의 목록으로 근거 구절을 고칠 것: "
+                             + ", ".join(f"{d['clause']} {d['finding_id']}" for d in lost[:10]))
 
 
 class PicksNotResponseTest(unittest.TestCase):
@@ -208,14 +264,15 @@ class PublishedLinksTest(unittest.TestCase):
         cls.extras = render.clause_text_extras(cls.docs_data, cls.views, [])
         cls.picks = ct.load_picks()
 
-    def test_every_pick_is_a_public_drug_gmp_finding(self):
+    def test_every_pick_is_drug_gmp_scope(self):
         import re
         device = re.compile(r"medical devices?|의료기기", re.I)
         office = "Medicinal Products, Medical Devices and Biocidal Products"   # 폴란드 의약품 등록청 이름(의약품 실사)
         for cid, rows in self.picks.items():
             for p in rows:
                 hit = self.findings.get(p["finding_id"])
-                self.assertIsNotNone(hit, f"{cid} {p['finding_id']}: 공개 스냅샷에 없다")
+                if hit is None:
+                    continue        # 숨겨진 지적 — 화면은 싣지 않는다(PicksDriftTest 가 상한을 본다)
                 d, f = hit
                 text = " ".join([f.get("text_orig") or "", f.get("text_ko") or "", d.get("source") or ""])
                 text = text.replace(office, "").replace("의약품·의료기기·살생물제 등록청", "")
@@ -236,6 +293,25 @@ class PublishedLinksTest(unittest.TestCase):
                         self.assertIn(r["href"], pages, f"{lg} {href} → {r['href']}")
                     else:
                         self.assertTrue(r["url"].startswith("https://"), r)
+        self.assertGreater(n, 600)
+
+    def test_rendered_picks_show_their_quote(self):
+        # 화면에 선 고른 사례는 고른 구절이 든 문장을 보이거나(발췌) 짧은 본문 전체를 보인다 — 엉뚱한 문장 없음.
+        href_id = {lg: {c["href"]: c["id"] for _, c in ct.pages(v)} for lg, v in self.views.items()}
+        n = 0
+        for lg, ex in self.extras.items():
+            for href, rows in ex["topic_cases"].items():
+                if not rows or not rows[0].get("picked"):
+                    continue
+                want = {p["finding_id"]: p for p in self.picks[href_id[lg][href]]}
+                for r in rows:
+                    p = want[r["finding_id"]]
+                    q = p.get("quote_ko") if ct._HANGUL.search(r["body"]) else p.get("quote")
+                    if r["excerpt"]:
+                        self.assertEqual(r["excerpt"]["hit"], q, f"{lg} {href}")
+                    else:
+                        self.assertTrue(len(r["body"]) <= ct.TOPIC_BODY_MAX or (q and q in r["body"]), f"{lg} {href}")
+                    n += 1
         self.assertGreater(n, 600)
 
     def test_eu_cases_are_only_picked(self):

@@ -958,6 +958,47 @@ def load_picks(path: "Path | None" = None) -> dict[str, list[dict[str, Any]]]:
             (json.loads(path.read_text(encoding="utf-8")).get("clauses") or {}).items()}
 
 
+def pick_fingerprint(f: dict[str, Any], lang: str) -> str:
+    """[2026-12-25] 고른 때의 지적 본문 지문 — 읽는 언어 본문(국문: text_ko 우선, 영문: text_orig 우선)의 sha1 앞 12자.
+
+    고른 표(clause_case_picks.json)는 사례마다 `fp`(영문)·`fp_ko`(국문)를 적어 둔다. 지문이 같으면 근거 구절을
+    글자 그대로 대조하고(시험), 다르면 본문이 고친 뒤라는 뜻이라 `picks_drift` 가 사람이 고칠 목록에 올린다."""
+    import hashlib
+    ko = (f.get("text_ko") or "").strip()
+    orig = (f.get("text_orig") or "").strip()
+    text = (ko or orig) if lang == "ko" else (orig or ko)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+def picks_drift(docs: "list[dict[str, Any]]", picks: "dict[str, list[dict[str, Any]]] | None" = None) -> list[dict[str, Any]]:
+    """고른 사례 가운데 본문이 고른 때와 달라졌거나(지문 불일치) 공개 스냅샷에서 빠진 것.
+
+    행: {"clause", "finding_id", "lang", "reason"("missing"|"changed"), "shown", "quote"}. `shown` 은 화면이 여전히 그
+    사례를 싣는가(구절이 새 본문에 있거나 본문이 짧아 통째로 보임) — False 면 그 사례는 조용히 빠진 것이다.
+    화면은 이 목록과 상관없이 안전하다(구절을 못 찾는 긴 글은 싣지 않는다 · 빠진 지적은 링크를 만들지 않는다)."""
+    picks = load_picks() if picks is None else picks
+    by = {f.get("finding_id") or "": f for d in docs or [] for f in d.get("findings") or []}
+    out: list[dict[str, Any]] = []
+    for cid, rows in sorted(picks.items()):
+        for p in rows:
+            f = by.get(p.get("finding_id") or "")
+            if f is None:
+                out.append({"clause": cid, "finding_id": p.get("finding_id") or "", "lang": "", "reason": "missing",
+                            "shown": False, "quote": p.get("quote") or ""})
+                continue
+            for lang, key in (("en", "fp"), ("ko", "fp_ko")):
+                if not p.get(key) or pick_fingerprint(f, lang) == p[key]:
+                    continue
+                ko = (f.get("text_ko") or "").strip()
+                orig = (f.get("text_orig") or "").strip()
+                text = (ko or orig) if lang == "ko" else (orig or ko)
+                q = (p.get("quote_ko") if _HANGUL.search(text) else p.get("quote")) or ""
+                shown = bool(q and quote_excerpt(text, q) is not None) or len(text) <= TOPIC_BODY_MAX
+                out.append({"clause": cid, "finding_id": p.get("finding_id") or "", "lang": lang, "reason": "changed",
+                            "shown": shown, "quote": q})
+    return out
+
+
 def load_counterparts(path: "Path | None" = None) -> dict[str, Any]:
     path = path or COUNTERPARTS_FILE
     if not path.exists():

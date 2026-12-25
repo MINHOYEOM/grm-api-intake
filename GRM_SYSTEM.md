@@ -713,7 +713,7 @@ grm-api-intake/
 ├─ import_alerts_freshness.py      # [수입경보] 화면용 자료 뒤처짐 점검(읽기 전용) — 원장과 내용을 비교해 반영되지 않은 변화가 3일을 넘거나 원장 확인이 3일 넘게 멈추면 exit 3
 ├─ deficiency_cases_refresh.py    # [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 지적 사례 화면·블록 정본 web/data/deficiency_cases.json 재생성(deficiency_examples 134 · service_role 읽기 · 공개 필드만: 영어 지적 문장·기관·연도·기관 분류·우리 분류·조항 키 + MHRA xlsx 조항·문단별 등급 집계, PMDA 배경 설명·익명 실사 ID·국가 없음, PMDA 일본어판은 건수만 · 0행/형식/전체 행 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ findings_docs_refresh.py        # [검색 유입] 문서 단위 페이지 정본 재측정(지적 3건 이상 · 발행일/원문링크 필수 · 본문 무절단 · 문서 id 정렬로 작은 diff)
-├─ findings_quote_audit.py         # 정본 갱신 직후 인용문(회신 사례·회신 점검·실사 노트) 대조 — 어긋나면 화면·몇 번째 인용·지적·새 문장·차이를 적고 멈춘다(검사 규칙은 각 화면 것 그대로)
+├─ findings_quote_audit.py         # 정본 갱신 직후 인용문(회신 사례·회신 점검·실사 노트) 대조 — 어긋나면 화면·몇 번째 인용·지적·새 문장·차이를 적고 멈춘다(검사 규칙은 각 화면 것 그대로) [2026-12-25] `--clause-report` 로 조항 화면의 고른 사례 가운데 본문이 바뀐 것(지문 fp·fp_ko 불일치)도 목록으로 남긴다 — 갱신을 멈추지 않고 요약·갱신 PR 본문에 싣는다
 ├─ supabase_read_retry.py          # Supabase 읽기 공용 재시도 — 일시 오류(57014 시간 초과·502/503/504·연결 실패)에만 3회, 끝까지 실패하면 실패(월간 주제 모음·브리프 주간 현황·검토 대기 큐)
 ├─ brief_glance_refresh.py         # [브리프 주간 현황] 브리프 483·경고서한 카드 원문 URL → findings 국가·분류(공개 읽기·anon) 정본 web/data/brief_glance.json — grm-news-refresh.yml 이 매일, grm-web-publish.yml 이 발행 때 갱신(실패해도 계속)
 ├─ news_refresh.py                 # [최근 규제 소식] `/news/` 정본(web/data/news.json) 재측정 — 공개 RPC regulatory_news(138·anon·공개 5컬럼)로 최근 60일 비-findings 소식(ECA·ISPE·EMA·관보·회수·PIC/S·WHO·MFDS 지침/공고)
@@ -828,7 +828,7 @@ grm-api-intake/
 │  ├─ clause_firms_page.py        # [지적 조항 × 업체 2026-11-10] 업체 페이지 "FDA 실사에서 지적받은 21 CFR 조항"(조항별 실사 수·최근 실사일)·조항 페이지 "이 조항으로 FDA 실사 지적을 받은 업체"(상위 10곳+전체 수) 로더·매칭·뷰. 매칭 = 업체 정본 키(정규화+별칭) 일치 + 법인격 일치 + 같은 이름 두 나라 이상 제외. 스냅샷 없으면 두 블록 생략(테스트 `web/tests/test_clause_firms_page.py`)
 │  ├─ clause_reading.py          # [조항 읽기 2026-12-16] 조항별 지적사례 페이지 '조항 내용' 블록의 문자열 판단(문장 나누기·다른 조항 참조·항목 묶음·FDA 항목 인용 수·식약처 별표 줄 모양) — 순수 함수. 화면은 `partials/clause_read_block.html`(국문 참고 번역↔원문 나란히, 항목별 인용 수·최근 사례, 항목 주소 복사) + `assets/clause_read.js`(문장 짝 강조·링크 복사), 용어 툴팁은 `clause_tooltip.js` 공용. 21 CFR 번역 정본은 `translations/clause_outbox/CL-*.json` — 원문이 있는 국문 조항 페이지에 번역이 빠지면 `web/tests/test_clause_reading.py` 가 막는다
 │  ├─ clause_outcome_page.py      # [조항별 결과 통계] 조항 페이지·21 CFR 원문 페이지(`/clauses/cfr21/...`, 본문·인용 지적 아래) "이 조항 지적 뒤 1년 안의 경고서한" 블록 — `data/clause_outcome.json`(없으면 출력 0)·표본 30건 미만 제외·시간 순서 문구
-│  ├─ clause_text_page.py         # [조항 원문 `/clauses/`] 로더·뷰·덧붙임 순수 함수. [2026-12-25] 조항별 사례는 사람이 읽어 고른 `data/clause_case_picks.json`(근거 구절은 지적 본문 그대로·0건이면 비움)만 쓰고(EU GMP 는 표에 없는 조항도 분류 표로 채우지 않는다), `data/clause_counterparts.json`(FDA 무균 지침·21 CFR 211·식약처 별표 1 목, 양쪽 원문 구절로 확인)이 '다른 기관의 같은 요구' 블록을 만든다(그 언어 트리에 있는 조항만 링크, PIC/S·WHO 는 문서 링크만)
+│  ├─ clause_text_page.py         # [조항 원문 `/clauses/`] 로더·뷰·덧붙임 순수 함수. [2026-12-25] 조항별 사례는 사람이 읽어 고른 `data/clause_case_picks.json`(근거 구절은 지적 본문 그대로·고른 때 본문 지문 fp·fp_ko·0건이면 비움)만 쓰고(EU GMP 는 표에 없는 조항도 분류 표로 채우지 않는다), `data/clause_counterparts.json`(FDA 무균 지침·21 CFR 211·식약처 별표 1 목, 양쪽 원문 구절로 확인)이 '다른 기관의 같은 요구' 블록을 만든다(그 언어 트리에 있는 조항만 링크, PIC/S·WHO 는 문서 링크만)
 │  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve/add/none)
 │  ├─ firm_aftermath.py           # 483 카드 '이 회사의 그 뒤' — data/firm_aftermath.json 검사·날짜순 줄
 │  ├─ reply_page.py               # [2026-12-23] `/findings/reply/` 483 회신 점검 화면 값·검사 — data/reply_checklist.json + data/response_cases.json

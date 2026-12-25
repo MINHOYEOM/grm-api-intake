@@ -134,8 +134,9 @@ jobs:
         run: |
           set -euo pipefail
           python -X utf8 findings_quote_audit.py --report "$RUNNER_TEMP/quote-audit.md" \
-            --json "$RUNNER_TEMP/quote-audit.json" || status=$?
+            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" || status=$?
           cat "$RUNNER_TEMP/quote-audit.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"
 
       - name: Detect meaningful changes
@@ -202,6 +203,9 @@ jobs:
 
           ## 제외 (침묵시키지 않는다)
           $EXCL
+
+          ## 조항 사례 대조 (고른 지적의 본문이 바뀐 것 — 사람이 근거 구절을 고친다)
+          $(cat "$RUNNER_TEMP/clause-picks.md" 2>/dev/null || echo "보고서 없음")
 
           ## 게이트
           - 0건 가드 · 발행일/원문 링크 필수 · 지적 ${MIN_FINDINGS}건 미만 제외 · 페이지 조회 실패(재시도 후 1장이라도) 시 전면 중단

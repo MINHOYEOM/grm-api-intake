@@ -698,6 +698,15 @@ def _evaluate_health(
             "해당 건 findings raw_signals 미생성",
             f"dateless={stats.whopir_dateless}",
         )
+    # 기관 이름마다 코드를 따로 둔다 — 경고 이슈가 새 이름마다 '신규'로 알린다.
+    for org, count in sorted(stats.hc_unknown_orgs.items()):
+        health.add_warning(
+            f"hc-unknown-org:{org}",
+            "Health Canada",
+            f"Health Canada 회수 목록에 처음 보는 기관 이름 '{org}' {count}건 — 수집하지 않음",
+            "의약품 공지가 섞여 있는지 확인하고 collect_hc 의 TARGET_ORGS 또는 "
+            "KNOWN_OUT_OF_SCOPE_ORGS 에 넣으세요.",
+        )
     if stats.wl_body_failed > 0:
         health.add_warning(
             "wl-body-degraded",

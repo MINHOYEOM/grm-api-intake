@@ -137,5 +137,70 @@ class IssueQualityTierTest(unittest.TestCase):
         self.assertEqual(hc._signal_tier("Type I", self.BLOB), "Tier 3")
 
 
+# 2026-12-18 라이브 피드 레코드(NID 83135) — 새 기관 이름 때문에 놓친 의약품 회수.
+THERATEARS = {
+    "NID": "83135",
+    "Title": "TheraTears Lubricant Eye Drops recalled due to risk of infection",
+    "Last updated": "2026-12-18",
+    "Organization": "Controlled substances and cannabis",
+    "Category": "Drugs",
+    "Recall class": "Type I",
+    "Product": "TheraTears Lubricant Eye Drops",
+    "Issue": "Contamination",
+}
+
+
+class RenamedAndUnknownOrgTest(unittest.TestCase):
+    """기관 이름이 바뀌어도 의약품을 놓치지 않고, 처음 보는 이름은 드러난다."""
+
+    def _run(self, feed):
+        with mock.patch.object(hc, "http_get_json", return_value=feed), \
+             mock.patch.object(hc, "_fetch_recall_detail", return_value={}), \
+             mock.patch.object(hc._xl, "record") as ledger:
+            items, err = hc.collect_hc(date(2026, 11, 26), date(2026, 12, 26))
+        reasons = {c.kwargs["document_id"]: c.kwargs["reason_code"] for c in ledger.call_args_list}
+        return items, err, reasons
+
+    def test_theratears_is_collected_as_top_tier(self) -> None:
+        items, err, _ = self._run([THERATEARS])
+        self.assertIsNone(err)
+        self.assertEqual([(i.document_id, i.signal_tier) for i in items], [("hc-83135", "Tier 3")])
+        self.assertEqual(hc.LAST_HEALTH["unknown_orgs"], {})
+
+    def test_cannabis_and_consumer_notices_of_that_org_stay_out(self) -> None:
+        # 라이브 피드 실제 공지: 대마 추출물 라벨 회수·라돈 측정기·수의약품 병기
+        feed = [THERATEARS,
+                dict(THERATEARS, NID="82998", Category="Cannabis",
+                     Title="Origami Extraction Inc. recalls Smoke Ops Shatter 1.0 g due to labelling issue"),
+                dict(THERATEARS, NID="82955", Category="Consumer products",
+                     Title="Health Canada warns of inaccurate radon detectors sold online"),
+                dict(THERATEARS, NID="1", Category="Drugs - Veterinary drugs")]
+        items, _, reasons = self._run(feed)
+        self.assertEqual([i.document_id for i in items], ["hc-83135"])
+        self.assertEqual(reasons, {"hc-82998": "out_of_scope_org", "hc-82955": "out_of_scope_org",
+                                   "hc-1": "out_of_scope_org"})
+
+    def test_unknown_org_is_counted_by_name_inside_the_window(self) -> None:
+        feed = [THERATEARS,
+                dict(THERATEARS, NID="2", Organization="Pharmaceutical Drugs Directorate"),
+                dict(THERATEARS, NID="3", Organization="Pharmaceutical Drugs Directorate"),
+                dict(THERATEARS, NID="4", Organization=""),
+                dict(THERATEARS, NID="5", Organization="CFIA", Category="Dairy"),
+                dict(THERATEARS, NID="6", Organization="Old branch", **{"Last updated": "2020-01-01"})]
+        items, _, reasons = self._run(feed)
+        self.assertEqual([i.document_id for i in items], ["hc-83135"])
+        self.assertEqual(hc.LAST_HEALTH["unknown_orgs"],
+                         {"Pharmaceutical Drugs Directorate": 2, "(기관 이름 없음)": 1})
+        self.assertEqual(reasons, {"hc-2": "unknown_org", "hc-3": "unknown_org", "hc-4": "unknown_org",
+                                   "hc-5": "out_of_scope_org"})
+
+    def test_unknown_org_is_reported_even_when_nothing_is_in_scope(self) -> None:
+        # 모든 기관 이름이 한꺼번에 바뀐 경우 — 오류와 함께 새 이름도 남는다
+        items, err, _ = self._run([dict(THERATEARS, Organization="New branch")])
+        self.assertEqual(items, [])
+        self.assertIsNotNone(err)
+        self.assertEqual(hc.LAST_HEALTH["unknown_orgs"], {"New branch": 1})
+
+
 if __name__ == "__main__":
     unittest.main()

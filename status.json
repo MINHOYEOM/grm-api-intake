@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T20:30:04Z",
+ "generated_at": "2026-12-25T20:42:22Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51844518944,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T20:36:15Z",
+    "updatedAt": "2026-12-25T20:41:29Z",
+    "headBranch": "automation/findings-facets-auto-51843705237",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51844518944"
+   },
+   {
     "databaseId": 51843660916,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T20:29:09Z",
-    "updatedAt": "2026-12-25T20:29:35Z",
+    "updatedAt": "2026-12-25T20:37:47Z",
     "headBranch": "main",
     "displayTitle": "chore: refresh findings document pages (#2680)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51843660916"
@@ -271,17 +282,6 @@
     "headBranch": "feat/ledger-483-evidence-1226",
     "displayTitle": "feat(ledger): 483 제외 장부에 시설 유형과 걸린 낱말 남기기 (migration 214, 운영 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51840725364"
-   },
-   {
-    "databaseId": 51835740971,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T19:21:50Z",
-    "updatedAt": "2026-12-25T19:29:35Z",
-    "headBranch": "main",
-    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움 (#2668)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835740971"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51844699166,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T20:37:49Z",
+    "updatedAt": "2026-12-25T20:42:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51844699166"
+   },
+   {
     "databaseId": 51843695686,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51816541823"
-   },
-   {
-    "databaseId": 51813576212,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T16:20:13Z",
-    "updatedAt": "2026-12-25T16:20:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51813576212"
    }
   ],
   "grm-findings-translate-apply.yml": [

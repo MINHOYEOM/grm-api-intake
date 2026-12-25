@@ -933,7 +933,7 @@
  {
   "finding_id": "finding-401935cb94d4aa08aa37012d",
   "finding_text": "There is no official or written procedure defining reprocessing/reworking, conditions under which reprocessing is acceptable, and testing necessary to verify the reprocessing did not affect the safety, purity, identity, and quality of the drug product.",
-  "finding_text_ko": "재가공/재작업, 재가공이 허용되는 조건, 그리고 재가공이 완제의약품의 안전성, 순도, 확인 및 품질에 영향을 주지 않았음을 확인하는 데 필요한 시험을 규정한 공식 절차 또는 서면 절차가 없다.",
+  "finding_text_ko": "재가공/재작업, 재가공이 허용되는 조건, 그리고 재가공이 완제의약품의 안전성, 순도, 동일성 및 품질에 영향을 주지 않았음을 확인하는 데 필요한 시험을 규정한 공식 절차 또는 서면 절차가 없다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

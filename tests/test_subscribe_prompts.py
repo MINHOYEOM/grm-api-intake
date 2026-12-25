@@ -258,7 +258,7 @@ class PhoneBarCloseButtonTest(unittest.TestCase):
     def test_close_button_stays_on_screen(self):
         """[2026-12-25] 휴대폰 아래 구독 띠: 영문 390px·국문 360px 에서 닫기(×)가 화면 밖(410~426px)으로 밀려났다.
         × 는 오른쪽 위에 고정하고, 나머지 세 개는 좁으면 줄을 바꾼다."""
-        src = (Path(__file__).resolve().parents[1] / "web" / "templates" / "base.html").read_text(encoding="utf-8")
+        src = (pathlib.Path(__file__).resolve().parents[1] / "web" / "templates" / "base.html").read_text(encoding="utf-8")
         phone = src[src.index(".grm-cta-in{padding:12px 16px"):]
         phone = phone[:phone.index("</style>")]
         self.assertIn(".grm-cta-side{flex:1 1 100%;flex-wrap:wrap", phone)

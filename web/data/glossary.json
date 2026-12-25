@@ -56,7 +56,7 @@
       "bulk drug substance",
       "bulk drug substances"
     ],
-    "easy_ko": "의약품 제조에 사용되며 완제품에서 유효성분이 되는 물질 또는 물질의 혼합물입니다.",
+    "easy_ko": "의약품에서 약효를 내는 유효성분이 되는 물질입니다. 이것으로 만든 정제나 주사제 같은 최종 제품은 완제의약품이라고 합니다.",
     "definition_source": "ICH Q7, Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients, §20 Glossary, Active Pharmaceutical Ingredient",
     "related": [
       "active-ingredient",
@@ -68,7 +68,9 @@
       "ICH Q7 Glossary",
       "ICH Q7 §§7–11"
     ],
-    "easy_en": "A substance or mixture of substances used in manufacturing a medicine that becomes the active ingredient in the finished product."
+    "easy_en": "The substance that becomes the active ingredient of a medicine. The final product made with it, such as a tablet or an injection, is called the finished product.",
+    "detail_ko": "제조 기준은 국제적으로 ICH Q7을 따르고, 국내에서는 「의약품 등의 안전에 관한 규칙」 [별표 1의2]가 따로 있습니다. FDA는 원료의약품을 포함한 입고 원료의 확인시험을 하지 않은 점을, 식약처는 원료의약품 혼합 공정의 관리 방법을 기준서에 자세히 적지 않은 점을 지적했습니다.",
+    "detail_en": "Internationally its manufacture follows ICH Q7; Korea has a separate standard for APIs, Annex 1-2 of its medicines safety regulation. FDA has cited firms that did not perform identity testing on incoming components including APIs, and the Korean regulator MFDS has cited an internal standard that did not describe control of the API blending step in enough detail."
   },
   {
     "id": "api-starting-material",
@@ -299,7 +301,7 @@
     "aliases": [
       "포장재"
     ],
-    "easy_ko": "운송용 외부 포장을 제외하고 의약품 포장에 사용하는 모든 자재입니다.",
+    "easy_ko": "의약품을 포장하는 데 쓰는 자재입니다. 약에 직접 닿으면 1차 포장자재라고 하고, 운송용 겉포장은 포함하지 않습니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Packaging Material",
     "related": [
       "packaging",
@@ -308,10 +310,14 @@
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
+      "21 CFR 211.122",
+      "21 CFR 211.125",
       "ICH Q7 Glossary",
-      "ICH Q7 §§7–11"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "Any material used in packaging a medicine, other than the outer packaging used for transport."
+    "easy_en": "Material used to package a medicine. Material in direct contact with the medicine is called primary packaging; outer packaging used for transport is not included.",
+    "detail_ko": "21 CFR 211.122는 표시·포장자재를 받으면 쓰기 전에 검체를 채취해 검사하거나 시험하고, 서면 기준에 맞는 것만 쓰게 합니다. FDA는 포장 작업 전에 포장·표시자재가 맞는지 검사하지 않은 점을, 캐나다 보건부는 1차 포장자재를 받은 뒤 확인시험이 미흡한 점을, 식약처는 포장자재 입고절차가 명확하지 않은 점을 지적했습니다.",
+    "detail_en": "21 CFR 211.122 requires labelling and packaging materials to be sampled and examined or tested on receipt before use, and only those meeting written specifications to be used. FDA has cited packaging and labelling materials not examined for suitability before packaging, Health Canada has cited inadequate identity testing of primary packaging on receipt, and the Korean regulator MFDS has asked for the receiving procedure for packaging materials to be made clear."
   },
   {
     "id": "manufacture",
@@ -327,7 +333,7 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "WHO TRS 986 Annex 2, Part 1",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
     "easy_en": "All operations of purchase of materials and products, production, quality control, release, storage, and distribution, and the related controls."
   },
@@ -345,7 +351,7 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "WHO TRS 986 Annex 2, Part 1",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
     "easy_en": "All the operations from receipt of materials, through processing and packaging, to the finished product."
   },
@@ -363,7 +369,7 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "WHO TRS 986 Annex 2, Part 1",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
     "easy_en": "All the operations, including filling and labelling, by which a bulk product becomes a finished product."
   },
@@ -381,7 +387,7 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "WHO TRS 986 Annex 2, Part 1",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
     "easy_en": "A person or company holding an authorisation to manufacture medicines under the applicable regulation."
   },
@@ -403,7 +409,7 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "WHO TRS 986 Annex 2, Part 1",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
     "easy_en": "The official authorisation from the regulatory authority that fixes the approved composition, manufacture, testing, and labelling of a medicine."
   },
@@ -424,7 +430,7 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "WHO TRS 986 Annex 2, Part 1",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
     "easy_en": "The person recognised by the regulatory authority who is responsible for ensuring that each batch is manufactured and tested in accordance with the law and approved for release."
   },
@@ -461,7 +467,7 @@
     "aliases": [
       "격리보관"
     ],
-    "easy_ko": "출하·부적합·재가공 결정이 내려질 때까지 자재나 제품을 물리적 또는 효과적인 방법으로 분리한 상태입니다.",
+    "easy_ko": "출하·부적합·재가공 여부 결정이 내려질 때까지 자재나 제품을 물리적 또는 효과적인 방법으로 분리한 상태입니다.",
     "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Quarantine; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Quarantine; PIC/S PE 009-18 Part II §20 Glossary — Quarantine",
     "related": [
       "batch-release",
@@ -470,9 +476,10 @@
     ],
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "21 CFR 211.82",
+      "21 CFR 211.142",
+      "ICH Q7 §7.2",
+      "ICH Q7 §10.1"
     ],
     "easy_en": "The status of materials or products held physically or by another effective means apart, pending a decision on release, rejection, or reprocessing.",
     "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 출발물질·포장재·중간제품·벌크·완제품을 출하 또는 거부 결정을 기다리는 동안 물리적으로나 다른 효과적인 방법으로 격리한 상태. PIC/S Part II §20(원료의약품): 이후 승인 또는 거부 결정을 기다리는 동안 물질을 물리적으로나 다른 효과적인 방법으로 격리한 상태.",
@@ -485,7 +492,7 @@
     "aliases": [
       "재처리"
     ],
-    "easy_ko": "기준이나 규격에 맞지 않은 중간체 또는 원료의약품을 정해진 공정단계로 되돌려 기존 공정을 반복하는 것입니다.",
+    "easy_ko": "중간체나 원료의약품을 공정에 다시 넣어, 정해진 제조공정에 있는 결정화·증류·여과 같은 단계를 반복하는 것입니다. 규격에 맞지 않은 것도 대상이 됩니다. 정해진 공정과 다른 단계를 쓰면 재작업입니다.",
     "definition_source": "ICH Q7, §20 Glossary, Reprocessing",
     "related": [
       "reworking",
@@ -494,11 +501,11 @@
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "ICH Q7 §14.2",
+      "ICH Q7 Glossary",
+      "21 CFR 211.115"
     ],
-    "easy_en": "Returning an intermediate or API that does not conform to standards or specifications to a defined process step and repeating the established process."
+    "easy_en": "Putting an intermediate or API, including one that fails specifications, back into the process and repeating a step of the established process, such as crystallisation or filtration. Using a different step is reworking."
   },
   {
     "id": "reworking",
@@ -516,9 +523,8 @@
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "ICH Q7 §14.3",
+      "ICH Q7 Glossary"
     ],
     "easy_en": "Subjecting material that does not conform to specification to one or more processing steps different from the established process, in order to make it acceptable."
   },
@@ -526,7 +532,7 @@
     "id": "recall",
     "term_ko": "제품 회수",
     "term_en": "Product Recall",
-    "easy_ko": "품질결함이나 안전 우려가 있는 의약품을 유통망에서 철수하거나 제거하는 절차입니다.",
+    "easy_ko": "품질결함이나 안전 문제가 있는 의약품을 유통망에서 거둬들이는 일입니다.",
     "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Product recall",
     "related": [
       "product-complaint",
@@ -535,11 +541,14 @@
     ],
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "EU GMP Part I Chapter 8",
+      "21 CFR 7.3",
+      "21 CFR 211.150",
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "The procedure for withdrawing or removing a medicine from the distribution chain because of a quality defect or a safety concern."
+    "easy_en": "Taking a medicine back from the distribution chain because of a quality defect or a safety problem.",
+    "detail_ko": "EU GMP 8장은 회수를 언제든 바로 시작할 수 있게 준비하고, 끝나면 내보낸 수량과 거둬들인 수량을 맞춘 최종 보고서를 남기게 합니다. 회수 절차가 제대로 돌아가는지도 근무시간 밖의 상황까지 넣어 주기적으로 평가합니다. 식약처 [별표 1]은 회수품을 격리해 보관하게 합니다. 캐나다 보건부는 회수에 쓰는 재고·유통기록 전산 시스템을 밸리데이션하지 않은 점을 지적했습니다.",
+    "detail_en": "EU GMP Chapter 8 requires recalls to be capable of being started promptly at any time and closed with a final report that reconciles the quantities delivered and recovered. The arrangements must also be evaluated periodically, including for situations outside office hours. The Korean GMP standard (Annex 1) requires recalled products to be stored in quarantine. Health Canada has cited an unvalidated computerised system used for the inventory and distribution records that support recalls."
   },
   {
     "id": "expiry-date",
@@ -557,9 +566,9 @@
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "21 CFR 211.137",
+      "ICH Q7 §11.6",
+      "ICH Q7 Glossary"
     ],
     "easy_en": "The date after which the material may not be used, being the date up to which it is expected to remain within specification under the stated storage conditions."
   },
@@ -579,9 +588,8 @@
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "ICH Q7 §11.6",
+      "ICH Q7 Glossary"
     ],
     "easy_en": "The date on which an API must be re-examined to confirm it is still suitable for use."
   },
@@ -602,9 +610,9 @@
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "21 CFR 211.160",
+      "21 CFR 211.165",
+      "ICH Q7 Glossary"
     ],
     "easy_en": "Numerical limits, ranges, or other suitable measures that decide whether a test result is acceptable."
   },
@@ -612,7 +620,7 @@
     "id": "specification",
     "term_ko": "규격·기준·시방서",
     "term_en": "Specification",
-    "easy_ko": "시험항목, 분석절차와 허용기준을 정해 물질이 의도한 용도에 적합한지 판단하는 기준의 집합입니다.",
+    "easy_ko": "원료·자재·제품을 써도 되는지 판정하는 기준입니다. 시험항목과 시험방법, 합격 기준을 함께 정합니다.",
     "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Specifications; ICH Q6A (1999-10-06) §4 Glossary — Specification (p.20); ICH Q6B (1999-03-10) §5 Glossary (p.13)",
     "related": [
       "acceptance-criteria",
@@ -621,16 +629,19 @@
     ],
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
-      "ICH Q7 §§10, 14–15",
-      "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8",
+      "21 CFR 211.160",
+      "21 CFR 211.165",
       {
         "label": "ICH Q6A·Q6B",
         "url": "https://www.ich.org/page/quality-guidelines"
       },
+      "ICH Q7 Glossary",
+      "EU GMP Part I Chapter 4",
       "EU GMP Annex 7 §8"
     ],
-    "easy_en": "The set of tests, analytical procedures, and acceptance criteria against which a material is judged suitable for its intended use."
+    "easy_en": "The standard for deciding whether a starting material, packaging material or product is fit for use. It sets the tests, the test methods and the acceptance criteria together.",
+    "detail_ko": "21 CFR 211.165는 배치마다 출하 전에 유효성분의 확인과 함량을 포함해 완제품 규격에 맞는지 시험하게 하고, 규격에 맞지 않는 제품은 불합격 처리하게 합니다. 시험 결과가 규격을 벗어나면 기준일탈(OOS)로 조사합니다. FDA는 원료가 규격에 맞는지 시험하지 않고 제조에 쓴 점을, 캐나다 보건부는 규격에 맞지 않은 로트를 판매할 수 있는 상태로 둔 점을 지적했습니다.",
+    "detail_en": "21 CFR 211.165 requires each batch to be tested before release for conformance to the finished product specification, including the identity and strength of each active ingredient, and requires products that fail to be rejected. A test result outside the specification is investigated as out of specification (OOS). FDA has cited components used without testing against their specifications, and Health Canada has cited lots that failed specification but were left available for sale."
   },
   {
     "id": "quality",
@@ -654,7 +665,7 @@
     "id": "quality-assurance",
     "term_ko": "품질보증",
     "term_en": "Quality Assurance (QA)",
-    "easy_ko": "의약품이 의도한 용도에 필요한 품질을 갖도록 영향을 주는 모든 사항을 포괄적으로 마련한 체계입니다.",
+    "easy_ko": "의약품이 용도에 맞는 품질을 갖추도록 회사가 마련한 모든 활동과 체계입니다. GMP와 품질관리(QC)를 포함하는 더 넓은 말입니다.",
     "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Quality assurance",
     "related": [
       "gmp",
@@ -663,10 +674,14 @@
     ],
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
+      "21 CFR 211.22",
+      "EU GMP Part I Chapter 1",
       "ICH Q10 §§1.5–1.8",
-      "21 CFR 211.22"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "The total arrangement of everything that bears on ensuring a medicine has the quality required for its intended use."
+    "easy_en": "All the activities and arrangements a company makes so that its medicines have the quality their intended use requires. It is a wider term that includes GMP and quality control (QC).",
+    "detail_ko": "식약처 [별표 1]은 경영진과 작업원이 함께 품질보증시스템을 마련하게 하고, 품질 목표를 이루는 책임을 경영진에게 둡니다. 21 CFR 211.22는 원료·용기·포장자재·공정 중 물질·완제품을 승인하거나 거절할 권한을 가진 품질부서를 두게 합니다. FDA 경고서한에는 이런 책임과 권한을 가진 품질부서를 두지 않은 회사가 나옵니다.",
+    "detail_en": "The Korean GMP standard (Annex 1) requires management and staff to put a quality assurance system in place and makes management responsible for meeting quality objectives. 21 CFR 211.22 requires a quality unit with authority to approve or reject components, containers, packaging materials, in-process materials and finished products. FDA warning letters describe firms with no quality unit holding that responsibility and authority."
   },
   {
     "id": "quality-control",
@@ -721,7 +736,7 @@
       "의약품 품질 시스템",
       "제약 품질 시스템"
     ],
-    "easy_ko": "품질에 관해 제약회사를 지휘하고 관리하는 경영 체계입니다(ICH Q10, ISO 9000 기반). 지역 GMP 를 보완해 제품 수명주기 전 단계(개발·기술 이전·상업 생산·단종)에 적용하며, 지식관리와 품질 위험관리를 두 축(enabler)으로 씁니다.",
+    "easy_ko": "제약회사가 품질을 이끌고 관리하는 경영 체계입니다(ICH Q10). GMP 를 보완해 개발·기술 이전·상업 생산·제품 단종까지 적용하고, 지식관리와 품질위험관리가 이를 뒷받침합니다.",
     "definition_source": "ICH Q10, Pharmaceutical Quality System, §§1.2–1.8 and Glossary",
     "related": [
       "quality-risk-management",
@@ -916,7 +931,7 @@
     "id": "risk",
     "term_ko": "위험·리스크",
     "term_en": "Risk",
-    "easy_ko": "위해가 발생할 가능성과 그 위해의 심각성을 결합한 값입니다.",
+    "easy_ko": "위해가 발생할 가능성과 그 위해의 심각성을 결합한 것입니다.",
     "definition_source": "ICH Q9(R1), Glossary, Risk",
     "related": [
       "hazard",
@@ -1169,7 +1184,7 @@
     "id": "corrective-action",
     "term_ko": "시정조치",
     "term_en": "Corrective Action",
-    "easy_ko": "확인된 부적합이나 바람직하지 않은 상황의 원인을 제거해 재발을 막는 조치입니다.",
+    "easy_ko": "이미 생긴 문제의 원인을 없애 다시 생기지 않게 하는 조치입니다. 아직 생기지 않은 문제를 막는 예방조치와 묶어 CAPA라고 부릅니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Corrective Action; ICH Q10 §3.2.2",
     "related": [
       "capa",
@@ -1178,10 +1193,12 @@
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
-      "ICH Q10 §§3.2.2–3.2.3",
+      "ICH Q10 §3.2.2",
       "21 CFR 211.192"
     ],
-    "easy_en": "Action to eliminate the cause of a detected nonconformity or other undesirable situation so that it does not recur."
+    "easy_en": "Action that removes the cause of a problem that has already happened so that it does not happen again. Together with preventive action, which stops problems that have not yet occurred, it is called CAPA.",
+    "detail_ko": "ICH Q10은 불만·부적합·회수·일탈·감사·실사 지적과 경향을 조사해 근본 원인을 찾고, 시판 제품에서는 조치에 효과가 있었는지 평가하게 합니다. 캐나다 보건부는 부유입자와 미생물 한도를 넘었을 때 조사와 시정조치를 하라는 내용이 작업 절차에 없는 점을 지적했습니다.",
+    "detail_en": "ICH Q10 calls for complaints, non-conformances, recalls, deviations, audits, inspection findings and trends to be investigated to find the root cause, and for the effectiveness of actions to be evaluated in commercial manufacturing. Health Canada cited a procedure that did not call for investigation and corrective action when particle and microbial limits were exceeded."
   },
   {
     "id": "preventive-action",
@@ -1223,7 +1240,7 @@
     "id": "deviation",
     "term_ko": "일탈",
     "term_en": "Deviation",
-    "easy_ko": "승인된 지시사항이나 정해진 기준에서 벗어난 상황입니다.",
+    "easy_ko": "승인된 지시나 미리 정한 기준에서 벗어난 일입니다. 시험 결과가 시험기준을 벗어난 것은 기준일탈(OOS)이라고 따로 부릅니다.",
     "definition_source": "ICH Q7, §20 Glossary, Deviation",
     "related": [
       "capa",
@@ -1232,10 +1249,14 @@
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
     "reg_refs": [
-      "ICH Q10 §§3.2.2–3.2.3",
-      "21 CFR 211.192"
+      "21 CFR 211.100(b)",
+      "21 CFR 211.192",
+      "ICH Q7 Glossary",
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "A departure from an approved instruction or an established standard."
+    "easy_en": "A departure from an approved instruction or an established standard. A test result outside its acceptance criteria has its own name, out of specification (OOS).",
+    "detail_ko": "21 CFR 211.100(b)는 서면 절차에서 벗어나면 기록하고 이유를 밝히게 합니다. 21 CFR 211.192는 설명되지 않는 불일치를 이미 출하한 배치라도 조사하고, 관련될 수 있는 다른 배치와 제품까지 넓혀 보게 합니다. FDA는 용수의 총호기성 미생물 수와 전도도가 규격을 넘었는데도 제대로 조사하지 않은 점을, 식약처는 일탈의 원인조사와 재발방지대책을 지적했습니다.",
+    "detail_en": "21 CFR 211.100(b) requires any departure from written procedures to be recorded and justified. 21 CFR 211.192 requires unexplained discrepancies to be investigated even if the batch has already been distributed, and the investigation to extend to other batches and products that may be involved. FDA has cited water results over the limits for total aerobic count and conductivity that were not properly investigated, and the Korean regulator MFDS has asked for the cause investigation and measures to prevent recurrence."
   },
   {
     "id": "change-control",
@@ -1245,7 +1266,7 @@
       "Change Management",
       "변경관리 프로세스"
     ],
-    "easy_ko": "밸리데이션 상태에 영향을 줄 수 있는 변경을 관련 분야 담당자가 공식적으로 검토하고 승인하는 체계입니다.",
+    "easy_ko": "제품 품질이나 밸리데이션 상태에 영향을 줄 수 있는 변경을 관련 분야 담당자가 검토하고 승인하는 절차입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Change Control; WHO TRS 1019 Annex 3, Glossary",
     "related": [
       "deviation",
@@ -1254,10 +1275,14 @@
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
-      "ICH Q10 §§3.2.2–3.2.3",
-      "21 CFR 211.192"
+      "ICH Q10 §3.2.3",
+      "21 CFR 211.100",
+      "EU GMP Annex 15",
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "A formal system in which representatives of the relevant disciplines review and approve changes that could affect the validated state."
+    "easy_en": "The procedure by which people from the relevant disciplines review and approve changes that could affect product quality or the validated state.",
+    "detail_ko": "식약처 [별표 1]은 기계설비·원자재·제조공정·시험방법을 바꿀 때 품질과 공정 재현성에 미치는 영향을 검토하고, 시행할 때는 관련 문서를 고치고 작업원을 교육하게 합니다. ICH Q7은 변경 뒤 처음 만든 배치를 평가하게 합니다. FDA는 안정성시험 방식을 변경관리 없이 바꾼 사례를, 식약처는 변경의 종합 계획과 결과 기록이 미흡한 사례를 지적했습니다.",
+    "detail_en": "The Korean GMP standard (Annex 1) requires the effect on quality and process reproducibility to be reviewed when equipment, materials, processes or test methods change, and requires related documents to be revised and operators trained when the change is made. ICH Q7 requires the first batches made after a change to be evaluated. FDA has cited a change to a stability programme made without change control, and the Korean regulator MFDS has cited an inadequate overall plan and record of results for a change."
   },
   {
     "id": "supplier-qualification",
@@ -1398,7 +1423,7 @@
       "표준운영절차",
       "표준작업절차"
     ],
-    "easy_ko": "특정 작업을 일관되게 수행하기 위해 승인된 방법과 순서를 적은 문서입니다.",
+    "easy_ko": "같은 작업을 누가 하더라도 똑같이 하도록 방법과 순서를 정해 승인한 문서입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Standard operating procedure; WHO TRS 986 Annex 2, Glossary",
     "related": [
       "procedure",
@@ -1408,9 +1433,11 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "EU GMP Part I Chapter 4",
-      "21 CFR 211.180–211.194"
+      "21 CFR 211.100"
     ],
-    "easy_en": "A document setting out the approved method and sequence for performing a particular operation consistently."
+    "easy_en": "An approved document that sets out the method and order of a task so that whoever does it does it the same way.",
+    "detail_ko": "EU GMP 4장은 밸리데이션, 설비 조립과 교정, 세척, 교육, 환경 모니터링, 방충방서, 불만, 회수, 변경관리, 일탈 조사에 서면 절차와 기록을 두게 합니다. FDA는 디캔팅 장치를 SOP 없이 운영한 사례와 SOP가 있는데도 따르지 않은 사례를, EMA는 변경관리 SOP에 정의와 책임, 작업 단계가 분명하지 않은 사례를 지적했습니다.",
+    "detail_en": "EU GMP Chapter 4 calls for written procedures and records covering validation, equipment assembly and calibration, cleaning, training, environmental monitoring, pest control, complaints, recalls, change control and deviation investigations. FDA has cited decanting units operated without an SOP and SOPs that existed but were not followed, and EMA has cited a change control SOP with unclear definitions, responsibilities and steps."
   },
   {
     "id": "procedure",
@@ -1547,7 +1574,7 @@
     "id": "alcoa-plus",
     "term_ko": "ALCOA+ 원칙",
     "term_en": "ALCOA+",
-    "easy_ko": "데이터가 귀속성·가독성·동시성·원본성·정확성을 갖추고 완전성·일관성·영속성·가용성도 유지해야 한다는 원칙입니다.",
+    "easy_ko": "기록과 데이터는 누가 남겼는지 알 수 있고, 읽을 수 있고, 작업과 동시에 적고, 원본이며, 정확해야 한다는 원칙입니다. 이 다섯 가지가 ALCOA이고, 완전성·일관성·영속성·가용성을 더해 ALCOA+라고 합니다.",
     "definition_source": "WHO Quality Assurance of Medicines Terminology Database, ALCOA+; WHO guideline on data integrity",
     "related": [
       "data-integrity",
@@ -1555,13 +1582,13 @@
       "audit-trail"
     ],
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
-    "detail_ko": "ALCOA+는 데이터가 귀속성·가독성·동시성·원본성·정확성과 더불어 완전성·일관성·영속성·가용성을 갖추어야 한다는 실무 판단 기준입니다. 실사에서는 원칙을 절차에 적는 데 그치지 않고 공유계정, 사후기록, 임시기록 폐기, 누락 데이터, 변경이력과 장기 검색 가능성에서 실제 구현 여부를 확인합니다. 원자료, 메타데이터, 감사추적, 검토기록, 권한관리와 보존·백업 절차를 데이터 수명주기 전체에서 봅니다.",
+    "detail_ko": "귀속성(Attributable)·판독성(Legible)·동시성(Contemporaneous)·원본성(Original)·정확성(Accurate)의 머리글자를 딴 말입니다. MHRA는 ALCOA와 ALCOA+ 가운데 어느 말을 쓰든 기대하는 수준은 같다고 합니다. 여러 사람이 한 계정을 쓰면 누가 했는지 알 수 없어 귀속성이 깨지고, 미리 적거나 나중에 몰아서 적으면 동시성이 깨집니다. FDA 경고서한에는 미리 기재해 둔 배치 출하 문서와 작업과 동시에 적지 않은 제조기록이 나옵니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §7.4",
       "WHO Technical Report Series No. 1033, Annex 4"
     ],
-    "easy_en": "The principle that data must be attributable, legible, contemporaneous, original, and accurate, and must also stay complete, consistent, enduring, and available.",
-    "detail_en": "ALCOA+ is the practical standard that data be attributable, legible, contemporaneous, original and accurate, and in addition complete, consistent, enduring and available. Inspections do not stop at whether the principle is written into a procedure; they check whether it is actually implemented, looking at shared accounts, records made after the fact, discarded temporary records, missing data, change history, and whether records can still be retrieved years later. Look at raw data, metadata, audit trails, review records, privilege management, and retention and backup procedures across the whole data lifecycle."
+    "easy_en": "The principle that records and data must show who made them, be readable, be recorded at the time of the work, be original and be accurate. Those five make up ALCOA; ALCOA+ adds complete, consistent, enduring and available.",
+    "detail_en": "The name comes from the initials of Attributable, Legible, Contemporaneous, Original and Accurate. MHRA states that expectations are the same whichever of ALCOA and ALCOA+ is used. When several people share one account nobody can tell who did the work, so attributability is lost; entries made in advance or written up later are not contemporaneous. FDA warning letters describe pre-filled batch release documents and batch records that were not completed at the time of the work."
   },
   {
     "id": "audit-trail",
@@ -1825,7 +1852,7 @@
     "id": "performance-qualification",
     "term_ko": "성능적격성평가",
     "term_en": "Performance Qualification (PQ)",
-    "easy_ko": "설비·시스템이 실제 또는 동등한 자재와 정상 운전조건에서 일관되게 필요한 성능을 내는지 확인하는 단계입니다.",
+    "easy_ko": "설비와 시스템이 실제 자재와 평소 운전조건에서 필요한 성능을 꾸준히 내는지 확인하는 단계입니다. 보통 설치(IQ)와 운전(OQ) 확인을 마친 뒤에 합니다.",
     "definition_source": "EU GMP Annex 15, §§3.13–3.14 Performance Qualification",
     "related": [
       "operational-qualification",
@@ -1833,20 +1860,19 @@
       "qualification"
     ],
     "source_url": "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf",
-    "detail_ko": "성능적격성평가(PQ)는 설비·시스템이 실제 생산 자재(또는 동등한 거동이 입증된 대체·모의 제품)와 정상 운전조건, 최악조건 배치 크기에서 일관되게 요구 성능을 내는지를 확인하는 마지막 단계로, 설비 자체의 작동을 보는 OQ 와 달리 '그 설비로 만든 결과물'을 봅니다. EU GMP Annex 15 §3.14 는 공정관리를 확인하는 검체 채취 빈도를 정당화하고, 개발 단계의 문서화된 근거가 없으면 의도된 공정의 운전범위를 시험으로 덮도록 하며, §3.13 은 경우에 따라 OQ 나 공정 밸리데이션과 함께 수행할 수 있다고 합니다. 실사에서는 물이나 위약으로만 PQ 를 하고 실제 제품이나 동등성 근거 있는 대체물로 확인하지 않은 경우, 최악조건 배치 크기를 시험하지 않은 경우, PQ 를 생략하고 공정 밸리데이션으로 건너뛴 근거가 없는 경우, 검체 채취 빈도의 정당화가 없는 경우가 지적됩니다.",
+    "detail_ko": "EU GMP Annex 15와 식약처 [별표 13]은 실제 제조물질이나 적합한 대체물질, 모의제품으로 최악의 배치 크기까지 시험하게 하고, 검체 채취 빈도의 근거를 남기게 합니다. 경우에 따라 OQ나 공정 밸리데이션과 함께 할 수 있습니다. 이름이 비슷한 PPQ는 설비가 아니라 상업 제조공정을 확인하는 단계입니다. FDA는 성능적격성평가가 실제 제조공정의 절차를 반영하지 않은 점을 지적했습니다.",
     "reg_refs": [
       "EU GMP Annex 15 §§3.13–3.14",
-      "ICH Q7 §12.30",
-      "EU GMP Annex 15 §5"
+      "ICH Q7 §12.30"
     ],
-    "easy_en": "The stage confirming that equipment or a system consistently delivers the required performance with actual or equivalent materials under normal operating conditions.",
-    "detail_en": "Performance qualification is the last stage, confirming that equipment and systems consistently deliver the required performance with real production materials (or a substitute or simulated product shown to behave equivalently), under normal operating conditions and at worst case batch size; unlike OQ, which looks at the equipment operating, it looks at what the equipment produces. EU GMP Annex 15 §3.14 requires the sampling frequency used to confirm process control to be justified, and, absent documented justification from the development phase, requires tests to cover the operating range of the intended process; §3.13 notes that PQ may in some cases be performed together with OQ or process validation. Inspections cite PQ performed only with water or placebo without confirmation using the real product or a justified equivalent, worst case batch size not tested, PQ skipped straight to process validation with no justification, and no justification for the sampling frequency."
+    "easy_en": "The stage confirming that equipment and systems consistently perform as required with real materials under normal operating conditions. It normally follows installation (IQ) and operational (OQ) qualification.",
+    "detail_en": "EU GMP Annex 15 and the Korean Annex 13 require testing with production materials, qualified substitutes or simulated product, up to the worst case batch size, with the sampling frequency justified. In some cases it may be done together with OQ or process validation. The similarly named PPQ confirms the commercial manufacturing process, not the equipment. FDA has cited a performance qualification that did not reflect the procedures of the actual manufacturing process."
   },
   {
     "id": "process-validation",
     "term_ko": "공정 밸리데이션",
     "term_en": "Process Validation",
-    "easy_ko": "설정한 변수 안에서 공정이 규격과 품질특성을 만족하는 제품을 효과적이고 반복적으로 생산할 수 있음을 입증하는 활동입니다.",
+    "easy_ko": "정해 둔 조건에서 공정을 운영하면 규격에 맞는 제품이 매번 같은 품질로 나온다는 것을 자료로 입증하는 일입니다.",
     "definition_source": "WHO TRS 1019 Annex 3, GMP guidelines on validation, Glossary, Process validation; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Process Validation; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary (p.18) — 'consistently delivering quality products'. §II.B (p.4) 본문 정의는 끝이 'quality product'(단수)",
     "related": [
       "validation",
@@ -1856,15 +1882,15 @@
     "source_url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/production/trs1019-annex3-gmp-validation.pdf?download=true&sfvrsn=9440a5c_0",
     "reg_refs": [
       "EU GMP Annex 15 §§5, 9–10",
+      "FDA Process Validation §II.B",
+      "FDA Process Validation Glossary",
       "21 CFR 211.100",
       "21 CFR 211.110",
-      "EU GMP Annex 13 §6.2",
-      "FDA Process Validation Glossary",
-      "FDA Process Validation §II.B"
+      "EU GMP Annex 13 §6.2"
     ],
-    "easy_en": "Demonstrating that a process, within set parameters, can effectively and reproducibly produce product meeting its specification and quality attributes.",
-    "detail_ko": "공정 밸리데이션은 상업 공정이 사전 설정 품질특성을 재현성 있게 달성함을 공정 설계부터 지속적 검증까지 입증합니다. 실사에서는 대표성 없는 배치, 최악조건·공정변동 미평가, PPQ 이후 추세 모니터링 부재가 지적됩니다. 공정설계 지식, PPQ 계획서·배치자료, 통계적 추세, 일탈·변경과 지속적 공정검증 보고서를 봅니다.",
-    "detail_en": "Process validation demonstrates, from process design through continued verification, that the commercial process reproducibly achieves the predetermined quality attributes. Inspections cite batches that are not representative, worst case conditions and process variability not evaluated, and no trend monitoring after PPQ. Look at process design knowledge, the PPQ protocol and batch data, statistical trends, deviations and changes, and the continued process verification report."
+    "easy_en": "Showing with documented evidence that a process, run within set conditions, delivers product that meets its specification with the same quality every time.",
+    "detail_ko": "FDA는 공정 설계, 공정 적격성평가, 지속적 공정 확인의 세 단계로 나눕니다. 배치 수는 위험평가로 정하고 근거를 남깁니다. EU GMP Annex 15는 일상 제조조건에서 연속 3배치 이상이면 대체로 받아들일 수 있다고 하고, 그 뒤 배치의 자료로 보완할 수 있다고 합니다. FDA 경고서한에는 밸리데이션 절차나 시험이 아예 없는 경우, 배치 안과 배치 사이의 변동을 평가하지 않은 경우, 과학적 근거 없이 공정 변수를 정하거나 바꾼 경우가 나옵니다.",
+    "detail_en": "FDA divides it into three stages: process design, process qualification and continued process verification. The number of batches is set by risk assessment and must be justified. EU GMP Annex 15 generally accepts a minimum of 3 consecutive batches made under routine conditions, which may be supplemented with data from later batches. FDA warning letters describe firms with no validation procedures or studies at all, no evaluation of variability within and between batches, and process parameters set or changed without scientific justification."
   },
   {
     "id": "continued-process-verification",
@@ -1961,7 +1987,7 @@
     "id": "calibration",
     "term_ko": "교정",
     "term_en": "Calibration",
-    "easy_ko": "측정기기가 나타내는 값과 추적 가능한 표준값의 관계를 정해진 조건에서 확인하는 작업입니다.",
+    "easy_ko": "계측기가 가리키는 값을 표준기의 값과 비교해 오차가 허용범위 안에 있는지 확인하고, 벗어나면 맞추는 일입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Calibration",
     "related": [
       "qualification",
@@ -1970,17 +1996,19 @@
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
-      "ICH Q2(R2) §§2–4",
       "21 CFR 211.160",
-      "21 CFR 211.165"
+      "21 CFR 211.68",
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "Checking, under specified conditions, the relationship between the values indicated by a measuring instrument and a traceable standard value."
+    "easy_en": "Comparing the value an instrument shows with that of a reference standard to confirm the error is within limits, and adjusting the instrument if it is not.",
+    "detail_ko": "21 CFR 211.160은 교정 방법과 일정, 정확도·정밀도 한도, 한도를 벗어났을 때의 조치를 서면으로 정하게 하고, 기준에 맞지 않는 기기는 쓰지 못하게 합니다. ICH Q7은 중요한 기기가 교정 기준을 벗어나면 마지막으로 합격한 교정 뒤에 만든 제품에 영향이 있었는지 조사하게 합니다. FDA는 생산용 저울을 실제 쓰는 범위에 맞춰 교정하지 않은 점을, 식약처는 적격성평가에 쓰는 계측기를 교정하지 않은 점을 지적했습니다.",
+    "detail_en": "21 CFR 211.160 requires the calibration method and schedule, the accuracy and precision limits and the action to take when limits are not met to be set in writing, and bars the use of instruments that fail. ICH Q7 requires an investigation, when a critical instrument is out of calibration, into whether product made since the last successful calibration was affected. FDA has cited production scales not calibrated over the range actually used, and the Korean regulator MFDS has cited uncalibrated instruments used for equipment qualification."
   },
   {
     "id": "worst-case",
     "term_ko": "최악조건",
     "term_en": "Worst Case",
-    "easy_ko": "공정 실패 가능성이 가장 큰 상·하한 조건과 상황을 정한 시험 조건입니다.",
+    "easy_ko": "표준작업절차 안의 상한·하한 조건과 상황 가운데, 이상적인 조건보다 공정이나 제품이 실패할 가능성이 가장 큰 조건입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Worst Case; EU GMP Annex 15; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Worst Case",
     "related": [
       "validation",
@@ -1989,9 +2017,6 @@
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
-      "ICH Q2(R2) §§2–4",
-      "21 CFR 211.160",
-      "21 CFR 211.165",
       "EU GMP Annex 15 §12"
     ],
     "easy_en": "A condition or set of conditions encompassing upper and lower processing limits within SOPs that pose the greatest chance of product or process failure compared to ideal conditions (EU GMP Annex 15)."
@@ -2285,7 +2310,7 @@
     "id": "impurity",
     "term_ko": "불순물",
     "term_en": "Impurity",
-    "easy_ko": "원료의약품이나 완제의약품에서 의도한 유효성분 또는 첨가제가 아닌 성분입니다.",
+    "easy_ko": "원료의약품이나 완제의약품에 들어 있는 성분 가운데 유효성분도 첨가제도 아닌 것입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Impurity; ICH Q3B(R2) (2006-06-02) §7 Glossary — Impurity",
     "related": [
       "impurity-profile",
@@ -2294,14 +2319,16 @@
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
-      "21 CFR 211.160–211.194",
-      "EU GMP Part I Chapter 6",
       {
         "label": "ICH Q3A(R2)·Q3B(R2)",
         "url": "https://www.ich.org/page/quality-guidelines"
-      }
+      },
+      "21 CFR 211.160",
+      "EU GMP Part I Chapter 6"
     ],
-    "easy_en": "Any component of an API or a finished product that is not the intended active ingredient or excipient."
+    "easy_en": "Any component of an API or a finished product that is neither the active ingredient nor an excipient.",
+    "detail_ko": "ICH Q7은 원료의약품마다 확인된 불순물과 확인되지 않은 불순물을 정리한 불순물 프로파일을 두게 합니다. 이를 허가 자료나 과거 자료와 주기적으로 비교해 원료·설비·공정이 바뀐 영향을 찾습니다. FDA 경고서한에는 불순물 프로파일이나 한도를 정하지 않은 경우, 불순물 피크의 크로마토그램 처리를 손으로 바꾼 경우가 나옵니다. 글리세린을 입고 로트마다 확인시험해 유해 불순물이 있는지 보지 않은 점도 지적됐습니다.",
+    "detail_en": "ICH Q7 requires an impurity profile for each API covering identified and unidentified impurities. It is compared at intervals with the regulatory submission or historical data to detect the effect of changes in raw materials, equipment or process. FDA warning letters describe firms that set no impurity profile or limits and an analyst who manually changed the chromatographic processing of an impurity peak. Firms have also been cited for not testing each incoming lot of glycerin for harmful impurities."
   },
   {
     "id": "impurity-profile",
@@ -2592,7 +2619,7 @@
       "미디어필",
       "무균공정 모의"
     ],
-    "easy_ko": "실제 제품 대신 배지나 대체물질을 사용해 일상 무균제조공정 전체를 모의하는 시험입니다.",
+    "easy_ko": "제품 대신 배지나 대체물질을 넣고 평소의 무균공정을 처음부터 끝까지 그대로 해 본 뒤, 미생물이 자라는지 보는 시험입니다. 배지충전(media fill)이라고도 합니다.",
     "definition_source": "EU GMP Annex 1 (2022), Glossary, Aseptic Process Simulation",
     "related": [
       "aseptic-processing",
@@ -2600,18 +2627,17 @@
       "contamination-control-strategy"
     ],
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
-    "detail_ko": "APS는 배지를 사용해 일상 무균공정의 모든 중요 단계·개입·교대·최악조건을 모사하여 공정의 무균수행 능력을 평가합니다. 실사에서는 실제 개입을 누락하거나 배양·배지성능시험, 오염 단위 조사, 인원 재적격성평가가 불충분한 점이 지적됩니다. APS 계획·영상·배치기록, 개입 목록, 배양·배지성능 결과, 실패조사와 인원 자격자료를 확인합니다.",
+    "detail_ko": "EU GMP Annex 1은 처음 밸리데이션할 때 모든 근무조를 포함해 연속 3회 성공하게 하고, 그 뒤에는 무균공정·충전라인·근무조마다 약 6개월에 한 번 되풀이하게 합니다. 보통 5,000~10,000개를 충전하며, 목표는 미생물이 자란 용기 0개입니다. 하나라도 자라면 실패로 보고 원인을 조사합니다. FDA 경고서한에는 가장 까다로운 조건에서 하지 않은 경우, 평소보다 적은 양을 짧은 시간에 충전한 경우, 무균작업자가 배지충전을 한 번도 하지 않은 경우가 나옵니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§2–10",
-      "21 CFR 211.42",
-      "21 CFR 211.113",
+      "EU GMP Annex 1 §9.38",
       "FDA Aseptic Processing Guidance §IX.A.1",
       "FDA Aseptic Processing Guidance §IX.A.2",
       "FDA Aseptic Processing Guidance §IX.A.3",
-      "FDA Aseptic Processing Guidance §IX.A.4"
+      "FDA Aseptic Processing Guidance §IX.A.4",
+      "21 CFR 211.113"
     ],
-    "easy_en": "A test that simulates the entire routine aseptic manufacturing process using a growth medium or a substitute in place of the actual product.",
-    "detail_en": "An APS uses a growth medium to simulate all critical steps, interventions, shifts, and worst case conditions of the routine aseptic process, and so assesses whether the process can be carried out aseptically. Inspections cite omission of genuine interventions and inadequate incubation, growth promotion testing, investigation of contaminated units, or requalification of personnel. Check the APS protocol, video, and batch record, the intervention list, incubation and growth promotion results, failure investigations, and personnel qualification records."
+    "easy_en": "A test in which the whole routine aseptic process is run with a growth medium or substitute in place of the product to see whether any microorganism grows. It is also called a media fill.",
+    "detail_en": "EU GMP Annex 1 requires 3 consecutive successful runs covering all shifts at initial validation, then a repeat about every 6 months for each aseptic process, filling line and shift. Typically 5,000 to 10,000 units are filled, and the target is 0 units with growth. A single contaminated unit counts as a failure and must be investigated. FDA warning letters describe media fills not run under the most challenging conditions, fills smaller and shorter than routine production, and aseptic operators who had never performed one."
   },
   {
     "id": "environmental-monitoring",
@@ -2706,7 +2732,7 @@
     "id": "isolator",
     "term_ko": "아이솔레이터",
     "term_en": "Isolator",
-    "easy_ko": "내부를 반복 가능하게 제염하고 Grade A 작업구역을 주변 환경과 작업자로부터 지속적으로 격리하는 장치입니다.",
+    "easy_ko": "안쪽을 제염해 Grade A 무균 작업구역으로 쓰면서, 주변 공기와 작업자로부터 계속 분리해 두는 장치입니다.",
     "definition_source": "EU GMP Annex 1 (2022), Glossary, Isolator",
     "related": [
       "rabs",
@@ -2715,11 +2741,14 @@
     ],
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "reg_refs": [
-      "EU GMP Annex 1 §§2–10",
+      "EU GMP Annex 1 §§4.3, 4.18–4.22",
+      "EU GMP Annex 1 §4.21",
       "21 CFR 211.42",
       "21 CFR 211.113"
     ],
-    "easy_en": "Equipment whose interior can be reproducibly decontaminated and which continuously separates a Grade A working zone from the surrounding environment and the operator."
+    "easy_en": "A unit whose interior is decontaminated and used as a Grade A aseptic work zone while being kept separate from the surrounding air and the operator at all times.",
+    "detail_ko": "EU GMP Annex 1은 내부 생물학적 제염을 자동화해 밸리데이션하고, 장갑 누출시험을 적어도 배치나 캠페인의 시작과 끝에 하게 합니다. 놓이는 방은 개방형이면 Grade C, 폐쇄형이면 Grade D가 최소입니다. 식약처는 아이솔레이터 헤파필터의 완전성 시험을 정기적으로 확인하지 않은 점을, 캐나다 보건부는 장갑·슬리브의 누출시험이 미흡한 점을 지적했습니다.",
+    "detail_en": "EU GMP Annex 1 requires bio-decontamination of the interior to be automated and validated, and gloves to be leak tested at least at the beginning and end of each batch or campaign. The surrounding room must be at least Grade C for open isolators and Grade D for closed ones. The Korean regulator MFDS has cited HEPA filter integrity tests that were not regularly checked, and Health Canada has cited inadequate leak testing of gloves and sleeves."
   },
   {
     "id": "rabs",
@@ -2980,7 +3009,7 @@
     "id": "line-clearance",
     "term_ko": "라인 클리어런스",
     "term_en": "Line Clearance",
-    "easy_ko": "새 작업 전에 작업구역과 설비에 이전 제품·자재·문서가 남지 않았는지 확인하는 절차입니다.",
+    "easy_ko": "새 작업을 시작하기 전에 작업구역과 설비에 이전 작업의 제품·자재·문서가 남아 있지 않은지 확인하는 절차입니다.",
     "definition_source": "PIC/S PE 009-17, Part I, Chapter 5, Production, §§5.40 and 5.50",
     "related": [
       "cross-contamination",
@@ -2988,13 +3017,14 @@
       "batch-record"
     ],
     "source_url": "https://picscheme.org/docview/6606",
-    "detail_ko": "라인 클리어런스는 작업 전후에 이전 제품·자재·표시물·문서와 잔류물을 제거해 혼입과 교차오염을 막는 현장 통제입니다. 실사에서는 확인 항목이 형식적이거나 이전 배치 표시자재·기록서가 남아 있고, 수행자와 독립 확인자의 증거가 없는 사례가 지적됩니다. 라인 클리어런스 체크리스트, 자재 수불·대조, 설비·구역 상태, 배치·포장기록과 일탈을 확인합니다.",
+    "detail_ko": "21 CFR 211.130(e)는 포장·표시 설비를 쓰기 직전에 점검해 이전 작업의 의약품과 다음 작업에 맞지 않는 자재가 모두 치워졌는지 확인하고, 그 결과를 배치기록에 남기게 합니다. 식약처 [별표 1]도 포장작업을 시작하기 전에 이전 작업의 포장재료가 남아 있지 않은지 확인하게 합니다. FDA는 제조기록에는 실시했다고 되어 있는데 블리스터 포장기 주변에 다른 작업의 정제가 있던 사례를 지적했습니다.",
     "reg_refs": [
       "EU GMP Part I Chapter 5 §§5.40, 5.50",
-      "21 CFR 211.130(e)"
+      "21 CFR 211.130(e)",
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "The procedure confirming, before new work starts, that no previous product, material, or document remains in the working area or on the equipment.",
-    "detail_en": "Line clearance is the on-the-floor control that removes previous product, materials, labelling, documents, and residues before and after an operation so that mix-ups and cross-contamination are prevented. Inspections cite check items applied as a formality, labelling and records from the previous batch left in place, and no evidence of the person performing and an independent checker. Check the line clearance checklist, material issue and reconciliation, the state of the equipment and area, batch and packaging records, and deviations."
+    "easy_en": "The check, made before new work starts, that no product, material or document from the previous job remains in the work area or on the equipment.",
+    "detail_en": "21 CFR 211.130(e) requires packaging and labelling facilities to be inspected immediately before use to confirm that drug products from previous operations and materials unsuitable for the next operation have been removed, with the result documented in the batch record. The Korean GMP standard (Annex 1) likewise requires a check, before packaging starts, that no packaging material from the previous job remains. FDA cited a case where the batch record said line clearance had been done, yet tablets from another job were found around the blister machine."
   },
   {
     "id": "self-inspection",
@@ -3380,7 +3410,7 @@
     "aliases": [
       "form fill seal"
     ],
-    "easy_ko": "포장 필름으로 용기를 만들면서 제품을 충전하고 연속 공정으로 밀봉하는 자동화 기술입니다.",
+    "easy_ko": "필름으로 용기를 만들고, 제품을 채우고, 밀봉하는 일을 이어서 하는 자동 공정입니다.",
     "definition_source": "EudraLex Volume 4, Annex 1 (2022), §§8.96–8.104 and §11 Glossary",
     "related": [
       "blow-fill-seal",
@@ -3388,12 +3418,13 @@
       "packaging"
     ],
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
-    "detail_ko": "FFS는 용기 형성·충전·밀봉의 연속성을 이용하므로 필름 규격, 밀봉 파라미터와 완결성 관리가 제품보호에 중요합니다. 실사에서는 시작·정지·접합부·롤 교체의 최악조건, 밀봉검사와 중요공정변수 추세가 불충분한 점이 지적됩니다. 자재규격, 설비·공정 밸리데이션, 밀봉 완결성시험, 배치기록과 일탈을 봅니다.",
+    "detail_ko": "필름 롤로 1차 용기를 만들며, 일반적으로 최종멸균 제품에 씁니다. EU GMP Annex 1은 성형과 밀봉의 온도·시간·압력을 정해 관리하고, 밀봉에 문제가 생기면 기록하고 조사하게 합니다. 100 ml 이하 용기를 열로 녹여 밀봉하면 전수 완전성 시험을 해야 하며, 눈으로 보는 검사는 완전성 시험으로 인정하지 않습니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§8.96–8.104"
+      "EU GMP Annex 1 §§8.96–8.104",
+      "EU GMP Annex 1 §§8.21–8.25"
     ],
-    "easy_en": "An automated technology that forms a container from packaging film, fills it with product, and seals it in a continuous operation.",
-    "detail_en": "Because FFS relies on the continuity of forming, filling, and sealing, the film specification, the sealing parameters, and integrity control matter to product protection. Inspections cite inadequate treatment of worst cases at start-up, stoppage, splices, and roll changes, and insufficient seal inspection and trending of critical process parameters. Look at material specifications, equipment and process validation, seal integrity testing, batch records, and deviations."
+    "easy_en": "An automated process that forms a container from film, fills it with product and seals it in one continuous operation.",
+    "detail_en": "The primary container is made from a roll of film, and the process is generally used for terminally sterilised products. EU GMP Annex 1 requires the temperature, time and pressure of forming and sealing to be defined and controlled, and sealing problems to be recorded and investigated. Containers of 100 ml or less that are closed by fusion must all be integrity tested, and visual inspection is not accepted as an integrity test."
   },
   {
     "id": "lyophilization",
@@ -4206,7 +4237,7 @@
     "id": "uncertainty",
     "term_ko": "불확실성",
     "term_en": "Uncertainty",
-    "easy_ko": "위해요인·위해와 관련 위험에 대한 지식이 부족한 상태로, 불완전한 지식과 공정 변동성에서 생깁니다.",
+    "easy_ko": "위험을 판단할 때 위해요인과 그 결과를 충분히 알지 못하는 상태입니다. 공정에 대한 지식이 부족하거나 공정이 일정하지 않을 때 생깁니다.",
     "definition_source": "ICH Q9(R1) (2022), §§4.3, 5.1",
     "related": [
       "knowledge-management",
@@ -4214,12 +4245,12 @@
       "risk-assessment"
     ],
     "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2022_1219.pdf",
-    "detail_ko": "불확실성은 위험평가 결과의 신뢰한계와 필요한 형식성·추가조사를 결정합니다. 실사에서는 데이터 공백·가정·변동성을 밝히지 않고 단일 점수로 확정적으로 표현한 평가가 문제됩니다. 위험질문, 가정·데이터 출처, 민감도·시나리오 분석, 지식확보와 재검토 계획을 봅니다.",
+    "detail_ko": "ICH Q9는 불확실성이 생기는 곳으로 지식의 공백, 제약 과학과 공정 이해의 공백, 고장모드나 변동 같은 위해의 원천, 문제를 찾아낼 확률을 듭니다. 불확실성이 클수록 위험평가를 더 정식으로 하는 것이 맞을 수 있습니다. 시험 결과에 붙는 측정불확도(measurement uncertainty)와는 다른 말입니다.",
     "reg_refs": [
       "ICH Q9(R1) §§4.3, 5.1"
     ],
-    "easy_en": "A lack of knowledge about a hazard, the harm, and the associated risk, arising from incomplete knowledge and from process variability.",
-    "detail_en": "Uncertainty determines the confidence limits of a risk assessment and the formality and further investigation required. Inspections take issue with assessments expressed as a single definitive score without disclosing data gaps, assumptions, or variability. Look at the risk question, the assumptions and data sources, sensitivity and scenario analysis, and the plans for obtaining knowledge and for review."
+    "easy_en": "Not knowing enough about a hazard and its consequences when judging a risk. It arises from incomplete knowledge of the process and from variability in the process.",
+    "detail_en": "ICH Q9 lists its typical sources as gaps in knowledge, gaps in pharmaceutical science and process understanding, sources of harm such as failure modes and variability, and the probability of detecting problems. The greater the uncertainty, the more formal the risk assessment may need to be. It is a different term from the measurement uncertainty attached to a test result."
   },
   {
     "id": "harm",
@@ -4402,12 +4433,12 @@
       "recall"
     ],
     "source_url": "https://database.ich.org/sites/default/files/E2A_Guideline.pdf",
-    "detail_ko": "제품의 결함이 아니라 사람에게 나타난 사건을 가리키므로 품질불만과 구분되며, 인과관계가 확인되지 않아도 이상사례입니다. 코퍼스에서는 위탁조제시설이 이상사례 보고를 FDA 가 정한 내용·형식대로 제출하지 않은 점, 용기에 이상사례 신고처를 적지 않은 점, 홍보 과정에서 중대한 이상사례를 알리지 않은 점이 지적됐습니다. 21 CFR 211.198(a)는 불만을 검토할 때 중대하고 예상하지 못한 이상약물반응에 해당하는지 판단하도록 요구하므로, 불만처리 절차와 안전성 보고 절차가 어디서 이어지는지를 확인합니다.",
+    "detail_ko": "제품의 결함이 아니라 사람에게 나타난 사건을 가리키므로 품질불만과 구분되며, 인과관계가 확인되지 않아도 이상사례입니다. 실제 지적에서는 위탁조제시설이 이상사례 보고를 FDA 가 정한 내용·형식대로 제출하지 않은 점, 용기에 이상사례 신고처를 적지 않은 점, 홍보 과정에서 중대한 이상사례를 알리지 않은 점이 지적됐습니다. 21 CFR 211.198(a)는 불만을 검토할 때 중대하고 예상하지 못한 이상약물반응에 해당하는지 판단하도록 요구하므로, 불만처리 절차와 안전성 보고 절차가 어디서 이어지는지를 확인합니다.",
     "reg_refs": [
       "21 CFR 211.198"
     ],
     "easy_en": "Any untoward medical occurrence in a person who has been given a medicine, which does not necessarily have a causal relationship with that medicine.",
-    "detail_en": "An adverse event is something that happened to a person rather than a defect in the product, so it is distinct from a quality complaint, and it remains an adverse event even where causality has not been established. In the corpus, an outsourcing facility was cited for not submitting adverse event reports in the content and format FDA requires, for not putting a contact point for reporting adverse events on the container, and for failing to disclose serious adverse events in promotional activity. Because 21 CFR 211.198(a) requires complaint review to decide whether a complaint represents a serious and unexpected adverse drug experience, check where the complaint handling procedure connects to the safety reporting procedure."
+    "detail_en": "An adverse event is something that happened to a person rather than a defect in the product, so it is distinct from a quality complaint, and it remains an adverse event even where causality has not been established. In published findings, an outsourcing facility was cited for not submitting adverse event reports in the content and format FDA requires, for not putting a contact point for reporting adverse events on the container, and for failing to disclose serious adverse events in promotional activity. Because 21 CFR 211.198(a) requires complaint review to decide whether a complaint represents a serious and unexpected adverse drug experience, check where the complaint handling procedure connects to the safety reporting procedure."
   },
   {
     "id": "quality-system",
@@ -4468,14 +4499,14 @@
       "bioburden"
     ],
     "source_url": "https://www.who.int/publications/m/item/annex-3-trs-1033",
-    "detail_ko": "물의 규격이 아니라 물을 만들어 보내는 설비 전체가 대상이며, 정제 장치와 저장 탱크, 분배 배관이 한 덩어리로 평가됩니다. 코퍼스에서는 시스템을 적격성평가하지 않은 채 사용한 점, 미생물 오염 여부를 적절한 주기로 시험하지 않은 점, 사용 목적에 맞는 물이 나오도록 설계하지 않은 점, 운전 상태가 계속 유지되는지 확인하지 않은 점이 반복해 지적됐습니다. 배관의 사수부와 유속, 소독 주기, 한도 초과 시 취한 조치 기록을 함께 봅니다.",
+    "detail_ko": "물의 규격이 아니라 물을 만들어 보내는 설비 전체가 대상이며, 정제 장치와 저장 탱크, 분배 배관이 한 덩어리로 평가됩니다. 실제 지적에서는 시스템을 적격성평가하지 않은 채 사용한 점, 미생물 오염 여부를 적절한 주기로 시험하지 않은 점, 사용 목적에 맞는 물이 나오도록 설계하지 않은 점, 운전 상태가 계속 유지되는지 확인하지 않은 점이 반복해 지적됐습니다. 배관의 사수부와 유속, 소독 주기, 한도 초과 시 취한 조치 기록을 함께 봅니다.",
     "reg_refs": [
       "WHO TRS 1033 Annex 3",
       "21 CFR 211.63",
       "21 CFR 211.67"
     ],
     "easy_en": "The whole installation that produces, stores, and delivers pharmaceutical water to the points of use, requiring design, qualification, and continuous monitoring together.",
-    "detail_en": "What is in scope is not the specification of the water but the whole installation that makes and delivers it, with the purification units, storage tank, and distribution pipework assessed as one. The corpus repeatedly cites the system used without being qualified, microbial contamination not tested at appropriate intervals, the system not designed to deliver water fit for the intended use, and no confirmation that the operating state was being maintained. Look also at dead legs and flow velocity in the pipework, the sanitisation interval, and the records of what was done when a limit was exceeded."
+    "detail_en": "What is in scope is not the specification of the water but the whole installation that makes and delivers it, with the purification units, storage tank, and distribution pipework assessed as one. Published findings cite the system used without being qualified, microbial contamination not tested at appropriate intervals, the system not designed to deliver water fit for the intended use, and no confirmation that the operating state was being maintained. Look also at dead legs and flow velocity in the pipework, the sanitisation interval, and the records of what was done when a limit was exceeded."
   },
   {
     "id": "visual-inspection",
@@ -4492,12 +4523,12 @@
       "batch-release"
     ],
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
-    "detail_ko": "합격·불합격을 가르는 것으로 끝나지 않고 결함 유형을 분류해 배치별 발생 수준을 추세로 보는 활동입니다. Annex 1 은 알려진 결함을 모은 결함 라이브러리를 만들어 교육에 쓰고, 검사원은 최소 연 1회 적격성평가를 받으며, 자동 검사는 사람 검사와 같거나 그 이상으로 검출하도록 밸리데이션하라고 요구합니다. 코퍼스에서는 검사 프로그램이 무균 주사제를 보증하기에 부족했던 점, 원액 바이알을 눈으로 확인하지 않은 점, 검사에서 나온 중대 결함을 조사하지 않은 점이 지적됐습니다.",
+    "detail_ko": "합격·불합격을 가르는 것으로 끝나지 않고 결함 유형을 분류해 배치별 발생 수준을 추세로 보는 활동입니다. Annex 1 은 알려진 결함을 모은 결함 라이브러리를 만들어 교육에 쓰고, 검사원은 최소 연 1회 적격성평가를 받으며, 자동 검사는 사람 검사와 같거나 그 이상으로 검출하도록 밸리데이션하라고 요구합니다. 실제 지적에서는 검사 프로그램이 무균 주사제를 보증하기에 부족했던 점, 원액 바이알을 눈으로 확인하지 않은 점, 검사에서 나온 중대 결함을 조사하지 않은 점이 지적됐습니다.",
     "reg_refs": [
       "EU GMP Annex 1 §§8.30–8.32"
     ],
     "easy_en": "Examining filled containers one by one to detect foreign matter or defects.",
-    "detail_en": "This does not end at sorting accept from reject: defect types are classified so that the rate per batch can be trended. Annex 1 requires a defect library of known defects to be built and used in training, inspectors to be qualified at least annually, and automated inspection to be validated to detect as well as or better than manual inspection. The corpus cites an inspection programme inadequate to assure sterile injectables, bulk vials not visually examined, and critical defects found at inspection left uninvestigated."
+    "detail_en": "This does not end at sorting accept from reject: defect types are classified so that the rate per batch can be trended. Annex 1 requires a defect library of known defects to be built and used in training, inspectors to be qualified at least annually, and automated inspection to be validated to detect as well as or better than manual inspection. Published findings cite an inspection programme inadequate to assure sterile injectables, bulk vials not visually examined, and critical defects found at inspection left uninvestigated."
   },
   {
     "id": "field-alert",
@@ -4509,7 +4540,7 @@
       "필드 얼럿",
       "현장 경보 보고"
     ],
-    "easy_ko": "유통된 의약품에 표시 혼동이나 세균 오염·변질·규격 부적합이 확인되면 3근무일 안에 FDA 에 알려야 하는 보고입니다.",
+    "easy_ko": "유통된 의약품에 표시 혼동이나 세균 오염·변질·규격 부적합이 있다는 정보를 받으면 3근무일 안에 FDA 에 내야 하는 보고입니다. 원인을 다 밝히기 전이라도 기한은 정보를 받은 날부터 셉니다.",
     "definition_source": "21 CFR 314.81(b)(1) NDA—Field alert report; FDA Guidance for Industry, Field Alert Report Submission: Questions and Answers (2021-07, Docket FDA-2018-D-2326)",
     "related": [
       "recall",
@@ -4517,12 +4548,12 @@
       "oos"
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/section-314.81",
-    "detail_ko": "허가를 보유한 자에게만 걸리는 미국 고유의 신고 의무로, 회수 여부와 상관없이 정보를 받은 날부터 3근무일이라는 기한이 먼저 작동합니다. 대상은 제품이나 표시가 다른 것으로 오인될 수 있는 사고와, 세균 오염·중대한 화학적·물리적 변화·유통 배치의 규격 부적합 두 갈래입니다. 코퍼스에서는 세균 오염 정보를 받고도 기한 안에 내지 않은 사례가 반복되므로, 불만이나 시험 결과를 인지한 날짜와 보고서를 낸 날짜, 그 사이에 취한 조치를 함께 확인합니다.",
+    "detail_ko": "허가를 보유한 자에게만 걸리는 미국 고유의 신고 의무로, 회수 여부와 상관없이 정보를 받은 날부터 3근무일이라는 기한이 먼저 작동합니다. 대상은 제품이나 표시가 다른 것으로 오인될 수 있는 사고와, 세균 오염·중대한 화학적·물리적 변화·유통 배치의 규격 부적합 두 갈래입니다. 실제 지적에서는 세균 오염 정보를 받고도 기한 안에 내지 않은 사례가 반복되므로, 불만이나 시험 결과를 인지한 날짜와 보고서를 낸 날짜, 그 사이에 취한 조치를 함께 확인합니다.",
     "reg_refs": [
       "21 CFR 314.81"
     ],
-    "easy_en": "A report that must reach FDA within 3 working days when a distributed medicine is found to have labelling confusion, bacterial contamination, deterioration, or a specification failure.",
-    "detail_en": "This is a United States specific reporting duty that falls only on the application holder, and the 3 working day clock from receipt of the information runs regardless of whether a recall follows. It covers two branches: incidents in which the product or its labelling could be mistaken for another, and bacterial contamination, a significant chemical or physical change, or a distributed batch failing specification. The corpus repeatedly shows information about bacterial contamination received but no report filed within the deadline, so check the date the complaint or test result was known, the date the report was filed, and what was done in between."
+    "easy_en": "A report due to FDA within 3 working days of receiving information, confirmed or not, that a distributed medicine has labelling confusion, bacterial contamination, deterioration, or a specification failure.",
+    "detail_en": "This is a United States specific reporting duty that falls only on the application holder, and the 3 working day clock from receipt of the information runs regardless of whether a recall follows. It covers two branches: incidents in which the product or its labelling could be mistaken for another, and bacterial contamination, a significant chemical or physical change, or a distributed batch failing specification. Published findings show information about bacterial contamination received but no report filed within the deadline, so check the date the complaint or test result was known, the date the report was filed, and what was done in between."
   },
   {
     "id": "in-process-control",
@@ -4539,14 +4570,14 @@
       "batch-record"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7%20Guideline.pdf",
-    "detail_ko": "완제품을 시험해 걸러내는 대신 제조가 진행되는 동안 값을 확인해 배치의 균일성을 지키는 활동입니다. 21 CFR 211.110(a)가 정제·캡슐의 중량편차, 붕해시간, 혼합 균일성, 용출, 용액의 맑음과 pH 를 예로 들고 있어 지적문도 이 목록을 그대로 인용합니다. 코퍼스에서는 절차에 정제·캡슐 검사 항목이 빠졌거나 용액의 맑음 확인이 없는 등 요구 항목을 담지 못한 점이 지적되므로, 공정관리 기준값이 완제품 규격과 어긋나지 않는지(211.110(b))를 함께 봅니다.",
+    "detail_ko": "완제품을 시험해 걸러내는 대신 제조가 진행되는 동안 값을 확인해 배치의 균일성을 지키는 활동입니다. 21 CFR 211.110(a)가 정제·캡슐의 중량편차, 붕해시간, 혼합 균일성, 용출, 용액의 맑음과 pH 를 예로 들고 있어 지적문도 이 목록을 그대로 인용합니다. 실제 지적에서는 절차에 정제·캡슐 검사 항목이 빠졌거나 용액의 맑음 확인이 없는 등 요구 항목을 담지 못한 점이 지적되므로, 공정관리 기준값이 완제품 규격과 어긋나지 않는지(211.110(b))를 함께 봅니다.",
     "reg_refs": [
       "ICH Q7 Glossary",
       "21 CFR 211.110",
       "EU GMP Annex 13 §6.2"
     ],
     "easy_en": "Checks performed during manufacture, with adjustment where necessary, so that an intermediate or API conforms to its specification.",
-    "detail_en": "Rather than screening by testing the finished product, this keeps a batch uniform by checking values while manufacture is under way. Because 21 CFR 211.110(a) gives tablet and capsule weight variation, disintegration time, blend uniformity, dissolution, and the clarity and pH of solutions as examples, findings quote that same list. The corpus cites procedures that omitted tablet and capsule checks or had no clarity check for solutions, so also look at whether the in-process limits are consistent with the finished product specification (211.110(b))."
+    "detail_en": "Rather than screening by testing the finished product, this keeps a batch uniform by checking values while manufacture is under way. Because 21 CFR 211.110(a) gives tablet and capsule weight variation, disintegration time, blend uniformity, dissolution, and the clarity and pH of solutions as examples, findings quote that same list. Published findings cite procedures that omitted tablet and capsule checks or had no clarity check for solutions, so also look at whether the in-process limits are consistent with the finished product specification (211.110(b))."
   },
   {
     "id": "quality-agreement",
@@ -4565,7 +4596,7 @@
       "supplier-qualification"
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/contract-manufacturing-arrangements-drugs-quality-agreements-guidance-industry",
-    "detail_ko": "협약서가 있다는 사실만으로는 방어가 되지 않고, 거기 적힌 책임을 실제로 수행했는지가 판정 대상입니다. 코퍼스에서는 협약서에 품질요건을 정하기로 해 두고 그 요건을 세우지 않은 사례, 수탁 제조소에 대한 책임을 협약서로 규정해 두고 감독하지 않은 사례가 나옵니다. 협약서로 책임을 넘겼다고 주장해도 출하 여부를 결정할 책임은 남으므로, 협약서에 적힌 역할 분담과 실제 배치 출하 결정 기록을 대조합니다.",
+    "detail_ko": "협약서가 있다는 사실만으로는 방어가 되지 않고, 거기 적힌 책임을 실제로 수행했는지가 판정 대상입니다. 실제 지적에서는 협약서에 품질요건을 정하기로 해 두고 그 요건을 세우지 않은 사례, 수탁 제조소에 대한 책임을 협약서로 규정해 두고 감독하지 않은 사례가 나옵니다. 협약서로 책임을 넘겼다고 주장해도 출하 여부를 결정할 책임은 남으므로, 협약서에 적힌 역할 분담과 실제 배치 출하 결정 기록을 대조합니다.",
     "reg_refs": [
       "21 CFR 211.22",
       "EU GMP Part I Chapter 7",
@@ -4574,7 +4605,7 @@
       "FDA Quality Agreements Guidance §V.A"
     ],
     "easy_en": "A written agreement dividing which CGMP activities the contract giver and the contract acceptor are each responsible for.",
-    "detail_en": "The existence of an agreement is no defence in itself; what is judged is whether the responsibilities written into it were actually carried out. The corpus includes an agreement stating that quality requirements would be defined where those requirements were then never established, and responsibility for a contract manufacturing site defined in the agreement but never exercised as oversight. Even where responsibility is said to have been passed on by agreement, the responsibility for deciding whether to release remains, so compare the division of roles in the agreement against the actual batch release decision records."
+    "detail_en": "The existence of an agreement is no defence in itself; what is judged is whether the responsibilities written into it were actually carried out. Published findings include an agreement stating that quality requirements would be defined where those requirements were then never established, and responsibility for a contract manufacturing site defined in the agreement but never exercised as oversight. Even where responsibility is said to have been passed on by agreement, the responsibility for deciding whether to release remains, so compare the division of roles in the agreement against the actual batch release decision records."
   },
   {
     "id": "preventive-maintenance",
@@ -4592,13 +4623,13 @@
       "cleaning-validation"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7%20Guideline.pdf",
-    "detail_ko": "CAPA 의 예방조치와 이름이 비슷하지만 대상이 다릅니다. 이쪽은 설비를 계획대로 점검·정비하는 일이고, ICH Q7 은 일정과 절차에 담당 책임까지 정해 두라고 요구합니다. 코퍼스에서는 필터 점검·교체를 포함한 예방정비 프로그램이 아예 없었던 사례, 탱크 정비가 불충분했던 사례, 수리 이행과 정비 일정 준수를 함께 요구받은 사례가 나옵니다. 21 CFR 211.67(c)가 정비·청소·점검 기록을 남기도록 하므로 계획된 주기와 실제 수행 이력을 대조합니다.",
+    "detail_ko": "CAPA 의 예방조치와 이름이 비슷하지만 대상이 다릅니다. 이쪽은 설비를 계획대로 점검·정비하는 일이고, ICH Q7 은 일정과 절차에 담당 책임까지 정해 두라고 요구합니다. 실제 지적에서는 필터 점검·교체를 포함한 예방정비 프로그램이 아예 없었던 사례, 탱크 정비가 불충분했던 사례, 수리 이행과 정비 일정 준수를 함께 요구받은 사례가 나옵니다. 21 CFR 211.67(c)가 정비·청소·점검 기록을 남기도록 하므로 계획된 주기와 실제 수행 이력을 대조합니다.",
     "reg_refs": [
       "ICH Q7 §5.2",
       "21 CFR 211.67"
     ],
     "easy_en": "Inspecting and servicing equipment to a predetermined schedule and procedure, rather than repairing it after it has failed.",
-    "detail_en": "The name resembles the preventive action of CAPA but the object is different: this is the planned inspection and servicing of equipment, and ICH Q7 requires the schedule and procedures to name who is responsible. The corpus includes cases with no preventive maintenance programme at all, including filter inspection and replacement, inadequate tank maintenance, and a firm required to both carry out repairs and keep to the maintenance schedule. Because 21 CFR 211.67(c) requires records of maintenance, cleaning, and inspection, compare the planned interval with the history of what was actually done."
+    "detail_en": "The name resembles the preventive action of CAPA but the object is different: this is the planned inspection and servicing of equipment, and ICH Q7 requires the schedule and procedures to name who is responsible. Published findings include cases with no preventive maintenance programme at all, including filter inspection and replacement, inadequate tank maintenance, and a firm required to both carry out repairs and keep to the maintenance schedule. Because 21 CFR 211.67(c) requires records of maintenance, cleaning, and inspection, compare the planned interval with the history of what was actually done."
   },
   {
     "id": "equipment-qualification",
@@ -4612,13 +4643,13 @@
       "validation-master-plan"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q7%20Guideline.pdf",
-    "detail_ko": "DQ·IQ·OQ·PQ 를 각각 무엇이라 부르는지보다, 이것이 공정 밸리데이션에 앞서 끝나 있어야 하는 선행 요건이라는 순서가 핵심입니다. 코퍼스에서는 문서화된 프로그램 없이 적격성평가를 수행한 사례, 제출된 문서만으로는 평가가 충분한지 확인할 수 없었던 사례, 평가에서 나온 이상을 시정하는 관리가 미흡했던 사례가 나옵니다. 설비별 문서 묶음이 갖춰졌는지보다 평가가 끝나기 전에 그 설비로 만든 배치가 출하됐는지를 먼저 확인합니다.",
+    "detail_ko": "DQ·IQ·OQ·PQ 를 각각 무엇이라 부르는지보다, 이것이 공정 밸리데이션에 앞서 끝나 있어야 하는 선행 요건이라는 순서가 핵심입니다. 실제 지적에서는 문서화된 프로그램 없이 적격성평가를 수행한 사례, 제출된 문서만으로는 평가가 충분한지 확인할 수 없었던 사례, 평가에서 나온 이상을 시정하는 관리가 미흡했던 사례가 나옵니다. 설비별 문서 묶음이 갖춰졌는지보다 평가가 끝나기 전에 그 설비로 만든 배치가 출하됐는지를 먼저 확인합니다.",
     "reg_refs": [
       "ICH Q7 §12.3",
       "EU GMP Annex 15 §§1–4"
     ],
     "easy_en": "Documented confirmation, before process validation begins, that critical equipment and ancillary systems are installed and operate as intended.",
-    "detail_en": "More important than what DQ, IQ, OQ, and PQ are each called is the order: this has to be finished before process validation as a prerequisite. The corpus includes qualification performed without a documented programme, cases where the documents submitted did not allow it to be judged whether the qualification was adequate, and inadequate control of the anomalies the qualification revealed. Before asking whether the document package is complete for each item of equipment, check first whether batches made on that equipment were released before qualification was complete."
+    "detail_en": "More important than what DQ, IQ, OQ, and PQ are each called is the order: this has to be finished before process validation as a prerequisite. Published findings include qualification performed without a documented programme, cases where the documents submitted did not allow it to be judged whether the qualification was adequate, and inadequate control of the anomalies the qualification revealed. Before asking whether the document package is complete for each item of equipment, check first whether batches made on that equipment were released before qualification was complete."
   },
   {
     "id": "laboratory-investigation",
@@ -4639,8 +4670,8 @@
       "FDA OOS Guidance §IV"
     ],
     "easy_en": "The investigation stage that first asks whether the laboratory is the cause when a test result falls outside specification.",
-    "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 코퍼스에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
-    "detail_en": "To attribute an out-of-specification result to laboratory error, the error has to be identified and evidenced; where it cannot be identified, the investigation must widen to production. The corpus cites retest results accepted as passing without the root cause being found, laboratory causes named but not supported by documentation, and intermediate failures where no investigation was performed at all. What is examined is who approved the decision to invalidate the original result and when, and where the retest sample came from."
+    "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 실제 지적에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
+    "detail_en": "To attribute an out-of-specification result to laboratory error, the error has to be identified and evidenced; where it cannot be identified, the investigation must widen to production. Published findings cite retest results accepted as passing without the root cause being found, laboratory causes named but not supported by documentation, and intermediate failures where no investigation was performed at all. What is examined is who approved the decision to invalidate the original result and when, and where the retest sample came from."
   },
   {
     "id": "shelf-life",
@@ -4665,14 +4696,14 @@
       }
     ],
     "easy_en": "The time period during which a drug substance or drug product is expected to remain within the approved shelf life specification, provided it is stored under the labelled conditions (ICH Q1).",
-    "detail_ko": "특정 날짜를 가리키는 유효기한과 달리 “얼마 동안”이라는 기간과 그 기간을 뒷받침하는 안정성 자료를 함께 뜻합니다. 코퍼스에서는 주장한 기간을 뒷받침할 안정성 자료가 없던 사례, 사용기한을 표시해 두고 전 기간 안정성시험으로 확인하지 않은 사례가 반복됩니다. 21 CFR 211.166(a)(4)가 시판되는 것과 같은 용기·마개로 시험하도록 요구하므로, 기간을 정하거나 늘린 근거가 실제 포장 형태에서 나온 자료인지 확인합니다.",
-    "detail_en": "Unlike an expiry date, which names a particular day, shelf life means a length of time together with the stability data supporting it. The corpus repeatedly shows a claimed period with no stability data behind it, and an in-use period stated on the label but never confirmed by stability testing across the whole period. Because 21 CFR 211.166(a)(4) requires testing in the same container closure system as the marketed product, check that the basis for setting or extending the period came from data in the actual pack presentation."
+    "detail_ko": "특정 날짜를 가리키는 유효기한과 달리 “얼마 동안”이라는 기간과 그 기간을 뒷받침하는 안정성 자료를 함께 뜻합니다. 실제 지적에서는 주장한 기간을 뒷받침할 안정성 자료가 없던 사례, 사용기한을 표시해 두고 전 기간 안정성시험으로 확인하지 않은 사례가 반복됩니다. 21 CFR 211.166(a)(4)가 시판되는 것과 같은 용기·마개로 시험하도록 요구하므로, 기간을 정하거나 늘린 근거가 실제 포장 형태에서 나온 자료인지 확인합니다.",
+    "detail_en": "Unlike an expiry date, which names a particular day, shelf life means a length of time together with the stability data supporting it. Published findings show a claimed period with no stability data behind it, and an in-use period stated on the label but never confirmed by stability testing across the whole period. Because 21 CFR 211.166(a)(4) requires testing in the same container closure system as the marketed product, check that the basis for setting or extending the period came from data in the actual pack presentation."
   },
   {
     "id": "non-conformance",
     "term_ko": "부적합",
     "term_en": "Non-conformance",
-    "easy_ko": "정해진 요구사항을 충족하지 못한 상태로, 조사와 CAPA 를 촉발하는 입력 신호 가운데 하나입니다.",
+    "easy_ko": "정해진 요구사항을 충족하지 못한 상태입니다. 원인을 조사하고 필요하면 시정·예방조치(CAPA)를 합니다.",
     "definition_source": "ICH Q10 (2008), §3.2.2 Corrective Action and Preventive Action (CAPA) System; Glossary, Corrective Action(ISO 9000:2005 인용 — 검출된 부적합의 원인을 제거하는 조치)",
     "related": [
       "deviation",
@@ -4680,19 +4711,19 @@
       "corrective-action"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
-    "detail_ko": "ICH Q10 은 부적합을 불만·제품 반려·회수·일탈·감사·규제 실사 지적과 나란히 놓고 이 모두를 CAPA 의 입력으로 다루라고 합니다. 곧 부적합은 그 자체로 끝나는 사건이 아니라 조사 경로에 태워야 하는 신호입니다. 코퍼스에서는 부적합 조사가 충분하지 않았던 점, 부적합 보고 서식이 미리 서명된 백지 서식과 함께 발견된 점, 부적합과 CAPA 관리를 전산화하겠다는 시정계획이 제출된 점이 나옵니다. EU GMP Part I 4.29 는 일탈·부적합 조사 기록을 보유해야 할 문서로 열거합니다.",
+    "detail_ko": "ICH Q10 은 부적합을 불만·제품 반려·회수·일탈·감사·규제 실사 지적과 나란히 놓고 이 모두를 CAPA 의 입력으로 다루라고 합니다. 곧 부적합은 그 자체로 끝나는 사건이 아니라 조사 경로에 태워야 하는 신호입니다. 실제 지적에서는 부적합 조사가 충분하지 않았던 점, 부적합 보고 서식이 미리 서명된 백지 서식과 함께 발견된 점, 부적합과 CAPA 관리를 전산화하겠다는 시정계획이 제출된 점이 나옵니다. EU GMP Part I 4.29 는 일탈·부적합 조사 기록을 보유해야 할 문서로 열거합니다.",
     "reg_refs": [
       "ICH Q10 §3.2.2",
       "EU GMP Part I Chapter 4"
     ],
-    "easy_en": "A state in which a defined requirement has not been met; one of the input signals that triggers investigation and CAPA.",
-    "detail_en": "ICH Q10 places nonconformance alongside complaints, product rejections, recalls, deviations, audits, and regulatory inspection findings, and requires all of them to be treated as inputs to CAPA. A nonconformance is therefore not an event that ends in itself but a signal that has to be put onto an investigation path. The corpus includes investigations of nonconformances that were not adequate, nonconformance report forms found together with pre-signed blank forms, and a corrective plan submitted to computerise nonconformance and CAPA management. EU GMP Part I 4.29 lists records of deviation and nonconformance investigations among the documents that must be held."
+    "easy_en": "A state in which a defined requirement has not been met. The cause is investigated and corrective and preventive action (CAPA) follows where needed.",
+    "detail_en": "ICH Q10 places nonconformance alongside complaints, product rejections, recalls, deviations, audits, and regulatory inspection findings, and requires all of them to be treated as inputs to CAPA. A nonconformance is therefore not an event that ends in itself but a signal that has to be put onto an investigation path. Published findings include investigations of nonconformances that were not adequate, nonconformance report forms found together with pre-signed blank forms, and a corrective plan submitted to computerise nonconformance and CAPA management. EU GMP Part I 4.29 lists records of deviation and nonconformance investigations among the documents that must be held."
   },
   {
     "id": "purified-water",
     "term_ko": "정제수",
     "term_en": "Purified Water (PW)",
-    "easy_ko": "음용수를 최소 원수로 삼아 만든, 약전의 화학적·미생물학적 순도 규격에 맞는 제약용수입니다.",
+    "easy_ko": "먹는 물 기준 이상의 물을 정제해 약전의 화학적·미생물학적 순도 규격에 맞춘 제약용수입니다.",
     "definition_source": "WHO Technical Report Series No. 1033, Annex 3, Good manufacturing practices: water for pharmaceutical use, §4.3 Bulk purified water",
     "related": [
       "water-system",
@@ -4700,13 +4731,13 @@
       "specification"
     ],
     "source_url": "https://www.who.int/publications/m/item/annex-3-trs-1033",
-    "detail_ko": "제약용수 시스템이 설비를 가리킨다면 정제수는 그 설비에서 나와야 하는 수질 등급입니다. 원수는 최소한 음용수 기준을 만족해야 하고, 어떤 정제 방식을 쓰든 적격성평가를 거쳐야 하며, 약전의 화학적·미생물학적 순도 규격을 따릅니다. 코퍼스에서는 정제수가 미생물 규격에 맞지 않은 사례, 정제수를 제품의 구성 성분으로 쓰면서 설비 관리가 부족했던 사례, 정제수 생산부의 온도 관리가 부실했던 사례가 나옵니다. 시험 성적만이 아니라 시료를 뜬 지점이 실제 사용 지점을 대표하는지가 확인 대상입니다.",
+    "detail_ko": "제약용수 시스템이 설비를 가리킨다면 정제수는 그 설비에서 나와야 하는 수질 등급입니다. 원수는 최소한 음용수 기준을 만족해야 하고, 어떤 정제 방식을 쓰든 적격성평가를 거쳐야 하며, 약전의 화학적·미생물학적 순도 규격을 따릅니다. 실제 지적에서는 정제수가 미생물 규격에 맞지 않은 사례, 정제수를 제품의 구성 성분으로 쓰면서 설비 관리가 부족했던 사례, 정제수 생산부의 온도 관리가 부실했던 사례가 나옵니다. 시험 성적만이 아니라 시료를 뜬 지점이 실제 사용 지점을 대표하는지가 확인 대상입니다.",
     "reg_refs": [
       "WHO TRS 1033 Annex 3",
       "21 CFR 211.48"
     ],
     "easy_en": "Pharmaceutical water produced from at least potable water as feed, meeting the pharmacopoeial chemical and microbiological purity specifications.",
-    "detail_en": "If a pharmaceutical water system is the equipment, purified water is the water quality grade that equipment has to deliver. The feed water must at minimum meet drinking water standards, whatever purification method is used has to be qualified, and the water follows the pharmacopoeial chemical and microbiological purity specifications. The corpus includes purified water that did not meet its microbial specification, purified water used as a component of the product with inadequate control of the equipment, and poor temperature control in the purified water generation area. What is examined is not only the test result but whether the point at which the sample was taken represents the actual point of use."
+    "detail_en": "If a pharmaceutical water system is the equipment, purified water is the water quality grade that equipment has to deliver. The feed water must at minimum meet drinking water standards, whatever purification method is used has to be qualified, and the water follows the pharmacopoeial chemical and microbiological purity specifications. Published findings include purified water that did not meet its microbial specification, purified water used as a component of the product with inadequate control of the equipment, and poor temperature control in the purified water generation area. What is examined is not only the test result but whether the point at which the sample was taken represents the actual point of use."
   },
   {
     "id": "management-review",
@@ -4739,13 +4770,13 @@
       "batch-record"
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-G",
-    "detail_ko": "제품 자체가 정상이어도 표시가 틀리면 환자에게 다른 약을 주는 결과가 되므로, 미국 규정은 표시·포장 자재를 별도 소절로 묶어 통제합니다. 코퍼스 지적은 거의 전부 21 CFR 211.188(b)(8) 형태로, 배치기록에 사용된 표시자재의 견본이나 사본을 포함한 관리기록이 빠졌다는 것입니다. 구형이거나 기한이 지난 표시자재를 폐기했는지(211.122(e)), 유사 제품 사이의 혼동을 막는 전용 라인이나 전수 검사 같은 특별관리를 두었는지(211.122(g))도 함께 봅니다.",
+    "detail_ko": "제품 자체가 정상이어도 표시가 틀리면 환자에게 다른 약을 주는 결과가 되므로, 미국 규정은 표시·포장 자재를 별도 소절로 묶어 통제합니다. 지적은 대부분 21 CFR 211.188(b)(8) 형태로, 배치기록에 사용된 표시자재의 견본이나 사본을 포함한 관리기록이 빠졌다는 것입니다. 구형이거나 기한이 지난 표시자재를 폐기했는지(211.122(e)), 유사 제품 사이의 혼동을 막는 전용 라인이나 전수 검사 같은 특별관리를 두었는지(211.122(g))도 함께 봅니다.",
     "reg_refs": [
       "21 CFR 211.122",
       "21 CFR 211.188"
     ],
     "easy_en": "Control of the whole path by which labelling and packaging materials are received, stored, issued, and used, with the records kept in the batch record.",
-    "detail_en": "Even where the product itself is sound, wrong labelling means the patient gets a different medicine, so the United States regulation groups labelling and packaging materials into their own subpart. Almost every finding in the corpus takes the form of 21 CFR 211.188(b)(8): the batch record lacked the control records including specimens or copies of the labelling used. Also check whether obsolete and outdated labelling was destroyed (211.122(e)) and whether special control such as dedicated lines or examination of every unit was in place to prevent mix-ups between similar products (211.122(g))."
+    "detail_en": "Even where the product itself is sound, wrong labelling means the patient gets a different medicine, so the United States regulation groups labelling and packaging materials into their own subpart. Most published findings take the form of 21 CFR 211.188(b)(8): the batch record lacked the control records including specimens or copies of the labelling used. Also check whether obsolete and outdated labelling was destroyed (211.122(e)) and whether special control such as dedicated lines or examination of every unit was in place to prevent mix-ups between similar products (211.122(g))."
   },
   {
     "id": "complaint-handling",
@@ -4759,13 +4790,13 @@
       "recall"
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/section-211.198",
-    "detail_ko": "불만이 들어왔다는 사실이 아니라 불만을 다루는 절차가 규제 대상이고, 규정은 세 갈래 판단을 요구합니다. 품질관리부서가 검토했는가, 21 CFR 211.192 에 따른 조사가 필요한가, 중대하고 예상하지 못한 이상약물반응이라 당국에 보고할 대상인가입니다. 조사하지 않기로 했다면 그 이유까지 기록해야 합니다. 코퍼스에서는 불만처리 절차가 부적절했던 점, 절차를 세워 두고 따르지 않은 점, 격리·변경관리와 함께 절차 자체가 없던 점이 지적됐습니다.",
+    "detail_ko": "불만이 들어왔다는 사실이 아니라 불만을 다루는 절차가 규제 대상이고, 규정은 세 갈래 판단을 요구합니다. 품질관리부서가 검토했는가, 21 CFR 211.192 에 따른 조사가 필요한가, 중대하고 예상하지 못한 이상약물반응이라 당국에 보고할 대상인가입니다. 조사하지 않기로 했다면 그 이유까지 기록해야 합니다. 실제 지적에서는 불만처리 절차가 부적절했던 점, 절차를 세워 두고 따르지 않은 점, 격리·변경관리와 함께 절차 자체가 없던 점이 지적됐습니다.",
     "reg_refs": [
       "21 CFR 211.198",
       "EU GMP Part I Chapter 8"
     ],
     "easy_en": "The procedure for receiving written and oral complaints about a product, reviewing them, deciding whether investigation is needed, and keeping the record.",
-    "detail_en": "What is regulated is not the fact that a complaint arrived but the procedure for handling it, and the regulation requires three judgements: whether the quality control unit reviewed it, whether an investigation under 21 CFR 211.192 is required, and whether it represents a serious and unexpected adverse drug experience that must be reported to the authority. Where the decision is not to investigate, the reason for that decision must also be recorded. The corpus cites inadequate complaint handling procedures, procedures that were established but not followed, and cases where the procedure did not exist at all alongside quarantine and change control gaps."
+    "detail_en": "What is regulated is not the fact that a complaint arrived but the procedure for handling it, and the regulation requires three judgements: whether the quality control unit reviewed it, whether an investigation under 21 CFR 211.192 is required, and whether it represents a serious and unexpected adverse drug experience that must be reported to the authority. Where the decision is not to investigate, the reason for that decision must also be recorded. Published findings cite inadequate complaint handling procedures, procedures that were established but not followed, and cases where the procedure did not exist at all alongside quarantine and change control gaps."
   },
   {
     "id": "good-documentation-practices",
@@ -4779,13 +4810,13 @@
       "record"
     ],
     "source_url": "https://picscheme.org/docview/4234",
-    "detail_ko": "데이터 완전성을 별도 활동이 아니라 문서를 만들고 다루는 일상 방식으로 보는 개념입니다. PIC/S 는 종이와 전자 기록에 같은 원칙이 적용된다고 보고, 원본 문서와 절차의 작성·검토·승인, 기록 서식의 생성·배포·통제, 검색과 재해 복구까지를 절차에 담도록 요구합니다. 코퍼스에서는 유럽·영국 실사 보고에서 이 관행이 미흡해 데이터 완전성과 추적성 문제로 이어진 사례, 지난 실사 지적이 재발해 중대 결함으로 올라간 사례가 나옵니다. 기록 하나의 오류보다 그런 오류가 나오도록 둔 문서관리 체계가 판정 대상입니다.",
+    "detail_ko": "데이터 완전성을 별도 활동이 아니라 문서를 만들고 다루는 일상 방식으로 보는 개념입니다. PIC/S 는 종이와 전자 기록에 같은 원칙이 적용된다고 보고, 원본 문서와 절차의 작성·검토·승인, 기록 서식의 생성·배포·통제, 검색과 재해 복구까지를 절차에 담도록 요구합니다. 실제 지적에서는 유럽·영국 실사 보고에서 이 관행이 미흡해 데이터 완전성과 추적성 문제로 이어진 사례, 지난 실사 지적이 재발해 중대 결함으로 올라간 사례가 나옵니다. 기록 하나의 오류보다 그런 오류가 나오도록 둔 문서관리 체계가 판정 대상입니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§7.2–7.3, 8.1",
       "EU GMP Part I Chapter 4"
     ],
     "easy_en": "The collective term for the ways in which all records, paper or electronic, are prepared, reviewed, and controlled so that they meet the data integrity principles (ALCOA+).",
-    "detail_en": "This treats data integrity not as a separate activity but as the everyday way documents are made and handled. PIC/S applies the same principles to paper and electronic records and requires procedures to cover the preparation, review, and approval of source documents and procedures, the generation, distribution, and control of record templates, and retrieval and disaster recovery. The corpus includes European and UK inspection reports where weakness in this practice led to data integrity and traceability problems, and cases where a finding repeated from a previous inspection was escalated to major. What is judged is not the single erroneous record but the document management system that allowed such errors to arise."
+    "detail_en": "This treats data integrity not as a separate activity but as the everyday way documents are made and handled. PIC/S applies the same principles to paper and electronic records and requires procedures to cover the preparation, review, and approval of source documents and procedures, the generation, distribution, and control of record templates, and retrieval and disaster recovery. Published findings include European and UK inspection reports where weakness in this practice led to data integrity and traceability problems, and cases where a finding repeated from a previous inspection was escalated to major. What is judged is not the single erroneous record but the document management system that allowed such errors to arise."
   },
   {
     "id": "microbial-limits",
@@ -4799,13 +4830,13 @@
       "quality-control"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q6A%20Guideline.pdf",
-    "detail_ko": "무균이 요구되지 않는 제품에도 걸리는 기준으로, 총균수와 진균수 외에 황색포도상구균·대장균·살모넬라·녹농균 같은 특정 유해균이 나오지 않아야 한다는 조건을 함께 정합니다. 기준은 제품의 성질과 제조 방법, 사용 목적에 따라 달라지므로 다른 제품의 숫자를 그대로 옮겨 쓸 수 없습니다. 코퍼스에서는 약전 각조 규격과 미생물한도를 규격서에 반영하지 않은 점, 용수가 한도를 만족하지 못한 점, 배치기록에 미생물한도 시험 자료가 빠진 점이 지적됐습니다.",
+    "detail_ko": "무균이 요구되지 않는 제품에도 걸리는 기준으로, 총균수와 진균수 외에 황색포도상구균·대장균·살모넬라·녹농균 같은 특정 유해균이 나오지 않아야 한다는 조건을 함께 정합니다. 기준은 제품의 성질과 제조 방법, 사용 목적에 따라 달라지므로 다른 제품의 숫자를 그대로 옮겨 쓸 수 없습니다. 실제 지적에서는 약전 각조 규격과 미생물한도를 규격서에 반영하지 않은 점, 용수가 한도를 만족하지 못한 점, 배치기록에 미생물한도 시험 자료가 빠진 점이 지적됐습니다.",
     "reg_refs": [
       "21 CFR 211.113",
       "21 CFR 211.165"
     ],
     "easy_en": "Microbiological acceptance criteria a product must meet, such as total aerobic count, total yeast and mould count, and absence of specified objectionable organisms.",
-    "detail_en": "These criteria apply to products for which sterility is not required, and alongside total counts and yeast and mould they specify the absence of particular objectionable organisms such as Staphylococcus aureus, Escherichia coli, Salmonella, and Pseudomonas aeruginosa. Because the limits depend on the nature of the product, the way it is made, and its intended use, numbers cannot simply be carried over from another product. The corpus cites compendial monograph specifications and microbial limits not carried into the specification document, water that failed to meet its limits, and batch records missing the microbial limit test data."
+    "detail_en": "These criteria apply to products for which sterility is not required, and alongside total counts and yeast and mould they specify the absence of particular objectionable organisms such as Staphylococcus aureus, Escherichia coli, Salmonella, and Pseudomonas aeruginosa. Because the limits depend on the nature of the product, the way it is made, and its intended use, numbers cannot simply be carried over from another product. Published findings cite compendial monograph specifications and microbial limits not carried into the specification document, water that failed to meet its limits, and batch records missing the microbial limit test data."
   },
   {
     "id": "master-standard-documents",
@@ -4880,7 +4911,7 @@
       "해충 방제",
       "pest"
     ],
-    "easy_ko": "곤충·설치류 등 해충이 제조·보관 시설에 들어오지 못하게 막고 침입을 감시·제거하는 관리입니다.",
+    "easy_ko": "쥐나 벌레 같은 해충이 제조·보관 시설에 들어오지 못하게 막고, 들어왔는지 살펴 없애는 관리입니다.",
     "definition_source": "21 CFR 211.56(a), (c) Sanitation; EU GMP Part I Chapter 3 §3.4",
     "related": [
       "sanitation",
@@ -4888,13 +4919,14 @@
       "contamination"
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/section-211.56",
-    "detail_ko": "방충·방서는 위생관리의 한 요소로, 21 CFR 211.56(a)는 건물에 설치류·조류·곤충·기타 해충의 침입이 없어야 한다고 하고, (c)는 살서제·살충제·살진균제·훈증제를 등록된 제품만 서면 절차에 따라 설비·원료·용기·제품이 오염되지 않도록 쓰게 하며, EU GMP Part I 3장 §3.4 는 건물을 곤충·동물의 침입을 최대한 막도록 설계·장비하도록 요구합니다. 위생관리가 청소·폐기물까지 포함하는 넓은 체계라면 방충·방서는 그중 '밖에서 들어오는 생물'을 다루는 부분이며, 트랩 배치도·점검 주기·포획 기록·추세 검토가 한 세트입니다. 실사에서는 외부 업체에 맡겨 두고 트랩 배치도·점검 기록을 갖추지 않은 경우, 포획 증가에 대한 추세 검토와 조치가 없는 경우, 문·배수구·벽 틈이 방치된 경우, 생산 구역에서 곤충이 직접 관찰된 경우가 지적됩니다.",
+    "detail_ko": "21 CFR 211.56은 건물에 설치류·조류·곤충과 그 밖의 해충이 없게 하고, 살서제·살충제·살진균제·훈증제를 쓰는 방법을 서면 절차로 정하게 합니다. 외주업체가 하는 작업에도 똑같이 적용됩니다. 식약처 [별표 1]은 해충이나 쥐를 막는 방법과 점검주기를 제조위생관리기준서에 적게 합니다. FDA 실사에서는 손상된 문틈 패드와 고무 개스킷, 곤충으로 뒤덮인 트랩, 해충이 어디로 들어오는지 조사하지 않은 점이 지적됐습니다.",
     "reg_refs": [
       "21 CFR 211.56",
-      "EU GMP Part I Chapter 3 §3.4"
+      "EU GMP Part I Chapter 3 §3.4",
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "Control that keeps insects, rodents, and other pests out of manufacturing and storage facilities and monitors for and eliminates any that enter.",
-    "detail_en": "Pest control is one element of sanitation: 21 CFR 211.56(a) requires buildings to be free of infestation by rodents, birds, insects, and other vermin, (c) requires rodenticides, insecticides, fungicides, and fumigating agents to be registered products used under written procedures so that equipment, components, containers, and products are not contaminated, and EU GMP Part I Chapter 3 §3.4 requires premises to be designed and equipped so as to afford maximum protection against the entry of insects and animals. If sanitation is the wider system covering cleaning and waste, pest control is the part that deals with living things coming in from outside, and the trap layout, inspection frequency, catch records, and trend review form one set. Inspections cite the work handed to a contractor with no trap layout or inspection records held, no trend review or action on rising catches, doors, drains, and wall gaps left unattended, and insects observed directly in production areas."
+    "easy_en": "Keeping rodents, insects and other pests out of manufacturing and storage facilities, and checking for and removing any that get in.",
+    "detail_en": "21 CFR 211.56 requires buildings to be free of rodents, birds, insects and other vermin, and requires written procedures for the use of rodenticides, insecticides, fungicides and fumigating agents. The same rules apply to work done by contractors. The Korean GMP standard (Annex 1) requires the manufacturing hygiene control standard to state how pests are kept out and how often checks are made. FDA inspections have cited damaged door sweeps and rubber gaskets, traps covered with insects, and no investigation into where the pests were coming in."
   },
   {
     "id": "master-production-record",
@@ -5018,7 +5050,7 @@
       "GMP training",
       "교육 훈련"
     ],
-    "easy_ko": "직원이 맡은 업무와 GMP 를 수행할 수 있도록 교육하고 그 효과를 확인·기록하는 것으로, 채용 시와 이후 지속적으로 이루어져야 합니다.",
+    "easy_ko": "직원이 맡은 일과 GMP를 제대로 할 수 있게 가르치고, 배운 대로 하는지 확인해 기록하는 일입니다. 입사할 때만이 아니라 계속합니다.",
     "definition_source": "21 CFR 211.25 Personnel qualifications; EU GMP Part I Chapter 2 §§2.10–2.13",
     "related": [
       "job-description",
@@ -5026,14 +5058,15 @@
       "quality-unit"
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/section-211.25",
-    "detail_ko": "교육훈련은 21 CFR 211.25(a)가 각 직원이 맡은 기능을 수행할 수 있게 하는 요건으로 드는 학력·교육·경험의 조합 가운데 하나로, 담당 작업과 그 기능에 관련된 cGMP 규정·서면 절차에 대해 자격 있는 사람이 '지속적으로, 충분한 빈도로' 실시해야 하며, (c)는 충분한 수의 자격 있는 인원을 요구합니다. EU GMP 2장 §2.10–2.11 은 생산·보관·시험실에 출입하는 모든 인원(기술·정비·청소 인원 포함)과 품질에 영향을 줄 수 있는 인원에게 교육을 제공하고, 신규 인원에게는 기본 교육 외에 직무에 맞는 교육을, 이후에는 지속 교육을 하되 그 실질적 효과를 주기적으로 평가하고 기록을 남기도록 하며, §2.12 는 청정구역·고활성·독성·감작성 물질 취급 인원에게 특별 교육을, §2.13 은 방문자·미교육자의 사전 안내와 밀착 감독을 요구합니다. 직무기술서가 '무엇을 책임지는가'를 정한다면 교육훈련은 '그 일을 할 수 있음'을 입증하는 기록입니다. 실사에서는 교육 기록이 없거나 서명만 있고 내용·평가가 없는 경우, 절차 개정 후 재교육 없이 작업한 경우, 교육 효과성 평가가 없는 경우, 교육 담당자의 자격이 확인되지 않는 경우가 지적됩니다.",
+    "detail_ko": "식약처 [별표 1]은 연간계획을 세워 실시하고, 교육 뒤에는 결과를 평가해 필요하면 다시 교육하게 합니다. 21 CFR 211.25는 담당 작업과 관련 GMP·서면 절차를 자격 있는 사람이 계속 가르치게 하고, EU GMP 2장은 교육이 실제로 효과가 있었는지 주기적으로 평가하게 합니다. 식약처는 일부 교육훈련의 평가를 하지 않은 점을, FDA는 업무에 필요한 교육을 받지 않은 직원이 의약품을 가공한 점을 지적했습니다.",
     "reg_refs": [
       "21 CFR 211.25",
       "EU GMP Part I Chapter 2 §§2.10–2.13",
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
       "EU GMP Annex 13 §3"
     ],
-    "easy_en": "Instructing staff so they can perform their duties and GMP, and verifying and recording its effect, both on hiring and continuously thereafter.",
-    "detail_en": "Training is one of the combination of education, training, and experience by which 21 CFR 211.25(a) requires each employee to be enabled to perform their assigned functions; it must be given by qualified individuals on a continuing basis and with sufficient frequency, covering the particular operations and the cGMP regulations and written procedures relevant to the function, and (c) requires an adequate number of qualified personnel. EU GMP Chapter 2 §§2.10–2.11 require training for all personnel entering production, storage, and laboratory areas (including technical, maintenance, and cleaning staff) and for anyone whose activities could affect quality, require new personnel to receive job specific training beyond the basic theory and practice, require continuing training thereafter with its practical effectiveness periodically assessed, and require records to be kept; §2.12 requires special training for personnel working in clean areas or handling highly active, toxic, or sensitising materials, and §2.13 requires visitors and untrained persons to be given information beforehand and closely supervised. If the job description settles what a person is responsible for, training records prove they can do it. Inspections cite missing training records or records with a signature but no content or assessment, work performed after a procedure was revised without retraining, no assessment of training effectiveness, and trainers whose own qualification is not evidenced."
+    "easy_en": "Teaching staff to do their job and follow GMP properly, then checking and recording that they do. It continues throughout employment, not only on hiring.",
+    "detail_en": "The Korean GMP standard (Annex 1) requires training to follow an annual plan, with the result assessed afterwards and retraining given where needed. 21 CFR 211.25 requires qualified people to train staff on a continuing basis in their particular operations and the GMP rules and written procedures that apply, and EU GMP Chapter 2 requires the practical effectiveness of training to be assessed periodically. The Korean regulator MFDS has cited training that was not assessed, and FDA has cited employees processing drugs without the training their work required."
   },
   {
     "id": "certificate-of-analysis",
@@ -5073,7 +5106,7 @@
       "returned drug products",
       "반품 의약품"
     ],
-    "easy_ko": "시장에 나갔다가 제조자에게 되돌아온 의약품으로, 보관·운송 이력이 확인되지 않으면 폐기가 원칙이고 재판매는 품질부서의 평가를 거쳐야 합니다.",
+    "easy_ko": "시장에 나갔다가 제조자에게 되돌아온 의약품입니다. 보관·운송 조건이나 제품 상태 때문에 품질이 의심되면, 시험·조사로 적합함을 입증하지 못하는 한 폐기합니다. 다시 팔려면 품질부서의 평가를 거쳐야 합니다.",
     "definition_source": "21 CFR 211.204 Returned drug products; EU GMP Part I Chapter 5 §5.70; EU GMP Glossary — Return",
     "related": [
       "recall",
@@ -5087,7 +5120,7 @@
       "EU GMP Part I Chapter 5 §5.70",
       "ICH Q7 §§14.50–14.52"
     ],
-    "easy_en": "A medicine sent back to the manufacturer after leaving for the market; destruction is the default where storage and transport history cannot be confirmed, and resale requires assessment by the quality unit.",
+    "easy_en": "A medicine sent back to the manufacturer from the market. If its storage, transport or condition casts doubt on quality, it is destroyed unless shown to meet standards. Resale requires quality unit assessment.",
     "detail_en": "A returned product is one that left the manufacturer's control and came back: where a recall is the manufacturer calling product in from the market because of a quality defect, a return is product coming back from the distribution chain, and as the EU GMP glossary definition allows, it may or may not be defective. 21 CFR 211.204 requires returned products to be identified and held in quarantine, to be destroyed unless testing or investigation shows they meet appropriate standards where conditions of storage or shipment before or after the return, or the condition of the product, container, or labelling, cast doubt on safety, identity, strength, quality, or purity, and requires records of the product name, labelled potency, dosage form, lot number, reason for return, quantity, date of disposition, and ultimate disposition, with investigation under 211.192 where the reason for return implicates associated batches; EU GMP Chapter 5 §5.70 requires destruction unless there is no doubt about quality, and permits resale, relabelling, or recovery only after critical assessment by the quality control department under a written procedure, taking account of the nature, storage conditions, condition, history, and elapsed time. Inspections cite no return records or no recorded disposition, stock returned to inventory without assessment, and product re-released with no knowledge of its temperature history."
   },
   {
@@ -5399,7 +5432,7 @@
       "MES",
       "제조관리시스템"
     ],
-    "easy_ko": "기업 업무 시스템과 설비 제어 시스템 사이에서 생산 지시를 받아 제조 작업의 실행과 실적 기록을 관리하는 전산 시스템입니다.",
+    "easy_ko": "생산 지시를 받아 제조 작업을 진행시키고 실적을 기록하는 전산 시스템입니다. 회사의 업무 시스템과 설비 제어 시스템 사이에 놓입니다.",
     "definition_source": "ANSI/ISA-95.00.01 (IEC 62264-1), Enterprise-Control System Integration, Part 1: Models and Terminology, Manufacturing operations management",
     "related": [
       "computerised-system",
@@ -5408,10 +5441,12 @@
     ],
     "source_url": "https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard",
     "reg_refs": [
-      "EU GMP Annex 11 §4",
+      "EU GMP Annex 11 §§4–14",
       "21 CFR 211.68"
     ],
-    "easy_en": "A computerised system between business systems and equipment control systems that takes production orders and manages and records the execution of manufacturing work."
+    "easy_en": "A computerised system that takes production orders, drives the manufacturing work and records the results. It sits between the company's business systems and the equipment control systems.",
+    "detail_ko": "GMP 업무에 쓰면 컴퓨터화 시스템으로 보고 밸리데이션합니다. EU GMP Annex 11은 중요한 값을 손으로 입력하면 한 번 더 확인하고, 다른 시스템과 자료를 주고받을 때 맞게 들어갔는지 점검하는 기능을 두게 합니다. 배치 출하에 쓰는 기록은 처음 입력한 뒤 바뀐 값이 있는지 출력물에서 알 수 있어야 합니다.",
+    "detail_en": "Used for GMP work, it is treated as a computerised system and validated. EU GMP Annex 11 requires a second check on critical data entered by hand and built-in checks on data exchanged with other systems. For records supporting batch release, it must be possible to produce printouts showing whether any data has changed since the original entry."
   },
   {
     "id": "hvac",
@@ -5425,7 +5460,7 @@
       "공조",
       "공기처리"
     ],
-    "easy_ko": "온도·습도·공기 청정도와 실 사이의 차압·기류를 조절해 제품과 작업자, 환경을 보호하는 난방·환기·공기조화 시스템입니다.",
+    "easy_ko": "제조실의 온도·습도·청정도와 방 사이의 압력 차이(차압)를 맞춰 오염을 막는 공기조화 설비입니다. 현장에서는 공조라고 부릅니다.",
     "definition_source": "WHO Technical Report Series No. 1010, Annex 8, Guidelines on heating, ventilation and air-conditioning systems for non-sterile pharmaceutical products",
     "related": [
       "pressure-differential",
@@ -5434,10 +5469,14 @@
     ],
     "source_url": "https://www.who.int/publications/m/item/Annex-8-trs-1010",
     "reg_refs": [
+      "21 CFR 211.46",
+      "21 CFR 211.42(c)(10)",
       "WHO TRS 1010 Annex 8",
-      "21 CFR 211.46"
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
     ],
-    "easy_en": "The heating, ventilation and air-conditioning system that controls temperature, humidity, air cleanliness, pressure differentials and airflow to protect the product, personnel and the environment."
+    "easy_en": "The heating, ventilation and air-conditioning system that controls temperature, humidity, air cleanliness and the pressure difference between rooms to prevent contamination.",
+    "detail_ko": "식약처 [별표 1]은 공기조화장치의 성능을 정기적으로 점검하고 작업실 사이의 차압을 유지하게 합니다. 21 CFR 211.46은 페니실린을 다루는 공조를 다른 사람용 의약품의 공조와 완전히 분리하게 합니다. FDA는 공조기의 공기 필터를 점검하고 유지관리하지 않은 사례를, EMA는 오염 위험이 가장 높은 방에서 생산실 쪽으로 압력이 낮아지게 설정한 사례를 지적했습니다.",
+    "detail_en": "The Korean GMP standard (Annex 1) requires the performance of the air handling system to be checked regularly and pressure differentials between rooms to be maintained. 21 CFR 211.46 requires air handling for penicillin to be completely separate from that for other human drugs. FDA has cited air handling units whose filters were not inspected and maintained, and EMA has cited a system set so that pressure fell from the room with the highest contamination risk towards the production rooms."
   },
   {
     "id": "fmea",
@@ -5450,7 +5489,7 @@
       "failure modes and effects analysis",
       "고장 모드 영향 분석"
     ],
-    "easy_ko": "공정에서 일어날 수 있는 고장 형태와 그것이 결과나 제품 성능에 미칠 영향을 평가해, 고장을 없애거나 줄이는 위험 감소로 이어가는 위험관리 기법입니다.",
+    "easy_ko": "공정이 어떤 식으로 잘못될 수 있는지(고장모드)를 하나씩 꼽고, 그때 결과나 제품에 어떤 영향이 생길지 따지는 위험평가 방법입니다.",
     "definition_source": "ICH Q9(R1), Annex I: Risk Management Methods and Tools, Failure Mode Effects Analysis (FMEA)",
     "related": [
       "risk-assessment",
@@ -5461,7 +5500,9 @@
     "reg_refs": [
       "ICH Q9(R1) §4.3"
     ],
-    "easy_en": "A risk management tool that evaluates potential failure modes of a process and their likely effect on outcomes or product performance, so that the failures can be eliminated, reduced or controlled."
+    "easy_en": "A risk assessment method that lists the ways a process can fail (failure modes) one by one and works out the likely effect of each on the outcome or the product.",
+    "detail_ko": "ICH Q9는 FMEA로 위험의 우선순위를 정하고, 위험을 줄이는 조치가 통하는지 지켜볼 수 있다고 합니다. 공정뿐 아니라 설비와 시설에도 쓸 수 있습니다. 결과의 심각도와 일어날 확률, 발견할 가능성까지 따지면 FMECA가 됩니다. FDA는 경고서한에서 무균공정의 고장모드를 자격 있는 외부 컨설턴트가 다시 평가하게 요구한 적이 있습니다.",
+    "detail_en": "ICH Q9 says FMEA can be used to prioritise risks and to monitor whether risk control measures work. It can be applied to equipment and facilities as well as processes. Adding the severity of the consequences, their probability and their detectability turns it into FMECA. In one warning letter FDA asked for a retrospective assessment by a qualified consultant that covered the failure modes of the aseptic process."
   },
   {
     "id": "common-technical-document",
@@ -5470,7 +5511,7 @@
     "aliases": [
       "CTD"
     ],
-    "easy_ko": "의약품 허가 신청 때 품질·비임상·임상 자료를 정해진 모듈 구성으로 정리해 제출하도록 ICH 가 합의한 공통 서식입니다. 모듈 1은 지역별 행정자료이고 모듈 2~5가 공통입니다.",
+    "easy_ko": "의약품 허가 자료를 묶는 국제 공통 서식입니다. 모듈 1은 지역별 행정자료이고, 모듈 2는 요약, 모듈 3은 품질, 모듈 4는 비임상, 모듈 5는 임상 자료입니다.",
     "definition_source": "ICH M4(R4) (2016), Organisation of the Common Technical Document for the Registration of Pharmaceuticals for Human Use",
     "related": [
       "marketing-authorization",
@@ -5481,7 +5522,7 @@
     "reg_refs": [
       "ICH M4"
     ],
-    "easy_en": "The common format agreed by ICH for organising the quality, nonclinical and clinical data in a marketing application; Module 1 is regional administrative data and Modules 2 to 5 are common."
+    "easy_en": "The internationally agreed format for organising a marketing application. Module 1 holds regional administrative data, Module 2 the summaries, Module 3 quality, Module 4 nonclinical and Module 5 clinical data."
   },
   {
     "id": "drug-master-file",
@@ -5491,7 +5532,7 @@
       "DMF",
       "drug master file"
     ],
-    "easy_ko": "제조시설·공정과 원료의약품·첨가제·포장자재 등에 관한 정보를 FDA 에 미리 제출해 두고, 다른 신청자가 그 내용을 공개받지 않고도 허가 신청에서 인용할 수 있게 하는 자료입니다.",
+    "easy_ko": "원료의약품·첨가제·포장자재 등의 제조 정보를 FDA에 내 두는 자료입니다. 자료 소유자가 서면으로 허락하면, 다른 회사가 그 내용을 받아 보지 않고도 허가 신청에 인용할 수 있습니다.",
     "definition_source": "21 CFR 314.420 Drug master files",
     "related": [
       "api",
@@ -5502,7 +5543,9 @@
     "reg_refs": [
       "21 CFR 314.420"
     ],
-    "easy_en": "A submission to FDA of information on facilities, processes, drug substances, excipients or packaging materials that the holder lets other applicants rely on without disclosing it to them."
+    "easy_en": "Information on a drug substance, excipient, packaging material or similar that a company files with FDA. With the holder's written permission, another company can refer to it in an application without being shown the contents.",
+    "detail_ko": "FDA는 보통 DMF를 따로 심사하거나 승인·거절하지 않고, 이를 인용한 허가 신청을 심사할 때 내용을 봅니다. 소유자가 내용을 추가·변경·삭제하면 인용 허락을 받은 회사 모두에게 서면으로 알려야 합니다. FDA 실사에서는 DMF에 외부 냉장 보관 시설의 이름과 주소가 빠진 점이 지적됐습니다.",
+    "detail_en": "FDA ordinarily does not review a DMF on its own or approve or disapprove it; it looks at the contents when reviewing an application that refers to it. If the holder adds, changes or deletes information, everyone authorised to refer to the file must be told in writing. An FDA inspection cited a DMF that did not give the name and address of an outside cold storage facility."
   },
   {
     "id": "lims",
@@ -5512,7 +5555,7 @@
       "LIMS",
       "실험실 정보관리시스템"
     ],
-    "easy_ko": "검체 접수부터 시험 배정, 결과 입력·검토·승인과 보고까지 시험실 업무와 데이터를 관리하는 컴퓨터화 시스템입니다.",
+    "easy_ko": "시험실에서 검체 접수부터 시험 배정, 결과 입력·검토·승인, 보고까지 관리하는 전산 시스템입니다.",
     "definition_source": "ISPE GAMP 5: A Risk-Based Approach to Compliant GxP Computerized Systems (Second Edition, 2022)",
     "related": [
       "computerised-system",
@@ -5521,10 +5564,13 @@
     ],
     "source_url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
     "reg_refs": [
-      "EU GMP Annex 11 §4",
+      "EU GMP Annex 11 §§4–14",
+      "EU GMP Annex 11 §12",
       "21 CFR 211.194"
     ],
-    "easy_en": "A computerised system that manages laboratory work and data from sample receipt and test assignment to entry, review and approval of results and reporting."
+    "easy_en": "The computerised system that manages laboratory work from sample receipt through test assignment, entry, review and approval of results, to reporting.",
+    "detail_ko": "EU GMP Annex 11은 접근 권한을 만들고 바꾸고 없앤 기록을 남기고, 시스템이 밸리데이션된 상태를 유지하는지 주기적으로 평가하게 합니다. FDA는 저울 출력물의 시간이 LIMS 기록과 맞지 않은 사례를, EMA는 한 분석자에게 배정된 시험을 다른 분석자가 수행한 사례를 지적했습니다.",
+    "detail_en": "EU GMP Annex 11 requires the creation, change and cancellation of access rights to be recorded, and the system to be evaluated periodically to confirm it remains validated. FDA has cited balance printouts whose times did not match the LIMS record, and EMA has cited a test assigned to one analyst but performed by another."
   },
   {
     "id": "quality-management-system",
@@ -5534,7 +5580,7 @@
       "QMS",
       "품질 경영 시스템"
     ],
-    "easy_ko": "품질에 관해 조직을 지휘하고 관리하는 경영시스템입니다. 의료기기에서는 미국 QMSR(21 CFR 820)이 ISO 13485 를 그대로 받아들여 이 이름으로 요구합니다.",
+    "easy_ko": "품질 방침과 목표를 세우고 이를 이루기 위해 회사가 운영하는 조직·책임·절차의 체계입니다. 의료기기에서는 ISO 13485와 미국 QMSR(21 CFR 820)이 이 이름으로 요구합니다.",
     "definition_source": "ISO 9000:2015 §3.5.4; 21 CFR Part 820 Quality Management System Regulation (2026-02-02 시행, ISO 13485:2016 인용)",
     "related": [
       "pharmaceutical-quality-system",
@@ -5543,9 +5589,12 @@
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820",
     "reg_refs": [
-      "21 CFR 820.10"
+      "21 CFR 820.10",
+      "ICH Q10"
     ],
-    "easy_en": "The management system that directs and controls an organisation with regard to quality. For medical devices, the US QMSR (21 CFR 820) adopts ISO 13485 and requires it under this name."
+    "easy_en": "The organisation, responsibilities and procedures a company runs to set its quality policy and objectives and meet them. For medical devices, ISO 13485 and the US QMSR (21 CFR 820) require it under this name.",
+    "detail_ko": "의약품 GMP에서는 의약품품질시스템(PQS)이라는 말을 주로 씁니다. 변경관리, 불만, 회수, 일탈 조사, 기준일탈, CAPA, 교육 절차가 이 안에서 돌아갑니다. FDA 경고서한에는 이런 절차가 서면으로 없던 회사와, 결함을 품질경영시스템 밖에서 고치도록 절차로 허용한 회사가 나옵니다.",
+    "detail_en": "Medicines GMP mostly uses the term pharmaceutical quality system (PQS). Change control, complaints, recalls, deviation investigations, out of specification results, CAPA and training all run inside it. FDA warning letters describe a firm that had no written procedures for these, and one whose procedure allowed defects to be corrected outside the quality management system."
   },
   {
     "id": "import-alert",
@@ -6317,7 +6366,7 @@
       "water for injection",
       "주사용 수"
     ],
-    "easy_ko": "적격성평가에서 정한 규격을 충족하는 제조용수로부터 증류나 이와 대등한 정제 방법으로 생산하는 제약용수입니다. 미생물이 자라지 않도록 70℃ 이상 연속 순환 같은 방식으로 저장·분배해야 합니다.",
+    "easy_ko": "주사제 제조에 쓰는 물로, 증류나 그와 대등한 정제 방법으로 만듭니다. 70℃ 이상으로 계속 순환시키는 것처럼 미생물이 자라기 어려운 방식으로 저장·분배합니다.",
     "definition_source": "의약품 제조 및 품질관리에 관한 규정 [별표 1] 6.1 라목; EU GMP Annex 1 §6.10",
     "related": [
       "purified-water",
@@ -6329,7 +6378,9 @@
       "의약품 제조 및 품질관리에 관한 규정 [별표 1]",
       "EU GMP Annex 1 §§6.1–6.18"
     ],
-    "easy_en": "Pharmaceutical water made by distillation or an equivalent process from water meeting specifications set at qualification, and stored and distributed to minimise microbial growth (e.g. circulation above 70 °C)."
+    "easy_en": "Water used to make injections, produced by distillation or an equivalent purification process. It is stored and distributed in a way that limits microbial growth, for example by constant circulation above 70 °C.",
+    "detail_ko": "EU GMP Annex 1은 증류와 대등한 방법의 예로 역삼투에 전기탈이온(EDI)·초여과·나노여과를 결합한 것을 듭니다. 화학·미생물 시험을 계속하고, 검체 채취 계획에는 모든 출구와 사용점을 넣어야 합니다. 저장탱크의 벤트필터는 설치 전과 사용 뒤에 완전성을 시험합니다. 캐나다 보건부는 미생물이 자라지 않게 제조·보관·공급하지 않은 점을, 식약처는 주사용수 시스템의 필터 적합성을 정기적으로 확인하지 않은 점을 지적했습니다.",
+    "detail_en": "As examples of a process equivalent to distillation, EU GMP Annex 1 gives reverse osmosis combined with electrodeionisation (EDI), ultrafiltration or nanofiltration. Chemical and microbial testing must be ongoing, and the sampling plan must cover all outlets and points of use. Vent filters on storage tanks are integrity tested before installation and after use. Health Canada has cited WFI not produced, stored or supplied so as to prevent microbial growth, and the Korean regulator MFDS has asked for the filters of a WFI system to be checked regularly."
   },
   {
     "id": "nitrosamine-impurity",
@@ -6649,7 +6700,7 @@
       "GMP 컨설턴트",
       "외부 컨설턴트"
     ],
-    "easy_ko": "의약품 제조·가공·포장·보관에 대해 조언하는 외부 전문가입니다. 21 CFR 211.34는 자문 분야에 맞는 교육·훈련·경험을 갖추게 하고 이름·주소·자격과 제공 서비스를 기록하게 합니다. FDA 경고서한은 위반 성격에 따라 자격 있는 CGMP 컨설턴트를 두라고 권고하곤 합니다.",
+    "easy_ko": "의약품 제조·가공·포장·보관에 대해 조언하는 외부 전문가입니다. 21 CFR 211.34는 자문 분야에 맞는 교육·훈련·경험을 갖추게 하고 이름·주소·자격과 제공 서비스를 기록하게 합니다. FDA 는 경고서한에서 자격 있는 CGMP 컨설턴트를 두라고 권고하기도 합니다.",
     "definition_source": "21 CFR 211.34",
     "related": [
       "warning-letter",
@@ -6979,7 +7030,7 @@
       "주간 거래",
       "주간 상거래"
     ],
-    "easy_ko": "미국의 한 주(州)나 준주와 그 바깥 사이의 거래, 그리고 컬럼비아 특별구 안의 거래입니다. FD&C Act는 불량·허위표시 의약품을 주 간 거래에 내놓거나 내놓으려 넘기는 행위를 금지하므로, 경고서한마다 이 말이 나옵니다.",
+    "easy_ko": "미국의 한 주(州)나 준주와 그 바깥 사이의 거래, 그리고 컬럼비아 특별구 안의 거래입니다. FD&C Act는 불량·허위표시 의약품을 주 간 거래에 내놓거나 내놓으려 넘기는 행위를 금지합니다.",
     "definition_source": "21 U.S.C. 321(b); 21 U.S.C. 331(a)",
     "related": [
       "adulterated-drug",
@@ -6987,7 +7038,7 @@
       "unapproved-new-drug"
     ],
     "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
-    "easy_en": "Commerce between a US State or Territory and any place outside it, and commerce within the District of Columbia. The FD&C Act prohibits introducing adulterated or misbranded drugs into it, so warning letters cite it."
+    "easy_en": "Commerce between a US State or Territory and any place outside it, and commerce within the District of Columbia. The FD&C Act prohibits introducing adulterated or misbranded drugs into it."
   },
   {
     "id": "seizure-injunction",
@@ -7114,7 +7165,7 @@
       "generally recognized as safe and effective",
       "not generally recognized as safe and effective"
     ],
-    "easy_ko": "전문가들 사이에서 라벨에 적힌 용도로 안전하고 효과적이라고 일반적으로 인정받는 상태입니다. 이렇게 인정받지 못한 의약품은 법상 '신약'이 되어 승인 없이 팔 수 없으므로, 미승인 OTC 제품 경고서한에서 자주 나옵니다.",
+    "easy_ko": "전문가들 사이에서 라벨에 적힌 용도로 안전하고 효과적이라고 일반적으로 인정받는 상태입니다. 이렇게 인정받지 못한 의약품은 법상 '신약'이 되어 승인 없이 팔 수 없습니다.",
     "definition_source": "21 U.S.C. 321(p)(1) (FD&C Act §201(p))",
     "related": [
       "unapproved-new-drug",
@@ -7122,7 +7173,7 @@
       "new-drug-application"
     ],
     "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
-    "easy_en": "Recognized among qualified experts as safe and effective for the labeled use. A drug that is not GRASE is a new drug under FD&C Act 201(p) and needs approval, a common point in letters on unapproved OTC products."
+    "easy_en": "Recognized among qualified experts as safe and effective for the labeled use. A drug that is not GRASE is a new drug under FD&C Act 201(p) and needs approval."
   },
   {
     "id": "principal-display-panel",
@@ -7478,7 +7529,7 @@
       "적절한 사용설명",
       "적절한 사용 설명"
     ],
-    "easy_ko": "일반인이 의약품을 안전하게, 의도한 목적대로 쓸 수 있게 하는 사용 지시입니다. 표시기재에 이것이 없으면 FD&C Act 502(f)(1) 허위표시가 되며, 전문의약품·미승인 신약 경고서한에서 자주 나옵니다.",
+    "easy_ko": "일반인이 의약품을 안전하게, 의도한 목적대로 쓸 수 있게 하는 사용 지시입니다. 표시기재에 이것이 없으면 FD&C Act 502(f)(1) 허위표시가 됩니다.",
     "definition_source": "21 CFR 201.5; 21 U.S.C. 352(f)(1)",
     "related": [
       "misbranded-drug",
@@ -7489,7 +7540,7 @@
     "reg_refs": [
       "21 CFR 201.5"
     ],
-    "easy_en": "Directions under which a layperson can use a drug safely and for its intended purposes. Labeling without them misbrands the drug under FD&C Act 502(f)(1), a frequent point in warning letters."
+    "easy_en": "Directions under which a layperson can use a drug safely and for its intended purposes. Labeling without them misbrands the drug under FD&C Act 502(f)(1)."
   },
   {
     "id": "dosage-form",
@@ -7548,7 +7599,7 @@
       "importers",
       "importer of record"
     ],
-    "easy_ko": "외국 시설의 의약품이 미국에 들어올 때 그 의약품의 소유자·수탁자·수령자인 미국 내 사람입니다. 수입 단계에서 수입 거부·수입경보 같은 조치가 걸립니다. 캐나다 실사에서도 수입자가 외국 제조소의 GMP 준수를 확인하지 않았다는 지적이 나옵니다.",
+    "easy_ko": "외국 시설의 의약품이 미국에 들어올 때 그 의약품의 소유자·수탁자·수령자인 미국 내 사람입니다. 수입 단계에서 수입 거부·수입경보 같은 조치가 걸립니다.",
     "definition_source": "21 CFR 207.1 (Importer)",
     "related": [
       "refused-admission",
@@ -7739,7 +7790,7 @@
       "추출물",
       "침출물"
     ],
-    "easy_ko": "추출물은 설비 표면을 적절한 용매에 극한 조건으로 노출했을 때 제품으로 옮겨 오는 화학물질이고, 침출물은 정상 사용·보관 조건에서 설비나 용기의 제품 접촉면에서 제품으로 옮겨 오는 화학물질입니다. 일회용 백·용기 평가에서 자주 지적됩니다.",
+    "easy_ko": "추출물은 설비 표면을 적절한 용매에 극한 조건으로 노출했을 때 제품으로 옮겨 오는 화학물질이고, 침출물은 정상 사용·보관 조건에서 설비나 용기의 제품 접촉면에서 제품으로 옮겨 오는 화학물질입니다.",
     "definition_source": "EU GMP Annex 1 (2022), Glossary — Extractables; Leachables",
     "related": [
       "container-closure",
@@ -7899,7 +7950,7 @@
       "commercial batch",
       "상업적 유통"
     ],
-    "easy_ko": "임상시험용(IND, 21 CFR Part 312) 유통을 뺀 사람용 의약품의 모든 유통입니다. FDA 경고서한은 공정 성능 적격성 평가(PPQ)를 성공적으로 마친 뒤에야 상업 유통을 시작할 수 있다고 거듭 지적합니다.",
+    "easy_ko": "임상시험용(IND, 21 CFR Part 312) 유통을 뺀 사람용 의약품의 모든 유통입니다. FDA 경고서한은 공정 성능 적격성 평가(PPQ)를 성공적으로 마친 뒤에야 상업 유통을 시작할 수 있다고 적습니다.",
     "definition_source": "21 CFR 207.1 (Commercial distribution)",
     "related": [
       "process-performance-qualification",
@@ -7966,7 +8017,7 @@
       "사용 중지",
       "운영 종료"
     ],
-    "easy_ko": "공정·설비·청정실을 닫고 다시 쓰지 않는 것입니다. Annex 1 은 라인을 사용 종료하거나 옮기기 전에 무균공정 모의시험(APS)을 하는 것을 검토하라고 하며, 지적에서는 시스템 사용 종료 전 저장 데이터의 유효성 확인이 빠진 사례도 나옵니다.",
+    "easy_ko": "공정·설비·청정실을 닫고 다시 쓰지 않는 것입니다. Annex 1 은 라인을 사용 종료하거나 옮기기 전에 무균공정 모의시험(APS)을 하는 것을 검토하라고 합니다.",
     "definition_source": "EU GMP Annex 1 (2022), Glossary — Decommission; §9.38",
     "related": [
       "aseptic-process-simulation",
@@ -7977,7 +8028,7 @@
     "reg_refs": [
       "EU GMP Annex 1 §9.38"
     ],
-    "easy_en": "When a process, equipment or cleanroom is closed and will not be used again. Annex 1 suggests an APS before decommissioning or relocating a line; data held in a system must be checked before it is retired."
+    "easy_en": "When a process, equipment or cleanroom is closed and will not be used again. Annex 1 suggests an APS before decommissioning or relocating a line."
   },
   {
     "id": "design-space",
@@ -7988,7 +8039,7 @@
       "디자인스페이스",
       "설계 공간"
     ],
-    "easy_ko": "품질을 보증한다고 입증된 투입 변수(예: 물질 특성)와 공정 변수의 다차원적 조합과 상호작용입니다(ICH Q8). 디자인 스페이스 안에서 움직이는 것은 변경으로 보지 않고, 벗어나면 변경으로 보아 보통 허가 후 변경 절차를 밟습니다. 디자인 스페이스는 신청자가 제안하고 규제기관이 평가·승인합니다(EU GMP Annex 15 §12). 다만 의약품 품질시스템 안에서는 모든 변경을 평가해야 합니다(ICH Q10 §3.2.3). 식약처 밸리데이션 기준([별표 13])도 같은 정의를 씁니다.",
+    "easy_ko": "품질을 보증한다고 입증된 물질 특성·공정 변수의 조합 범위입니다. 신청자가 제안하고 규제기관이 승인하며, 이 범위 안에서 움직이는 것은 규제상 변경으로 보지 않습니다. 벗어나면 보통 허가 후 변경 절차를 밟습니다. 회사 안에서는 범위 안의 변경도 평가합니다.",
     "definition_source": "ICH Q10, Glossary — Design Space (ICH Q8), §3.2.3; 「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 마목; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Design Space (ICH Q8)",
     "related": [
       "critical-process-parameter",
@@ -8039,7 +8090,7 @@
       "제품 라이프사이클",
       "전주기"
     ],
-    "easy_ko": "제품의 최초 개발부터 시판을 거쳐 단종될 때까지의 모든 단계입니다(ICH Q9). ICH Q10 은 이를 의약품 개발·기술 이전·상업 생산·제품 단종으로 나누고, 의약품 품질시스템이 전 단계에 걸쳐 적용된다고 봅니다. FDA 경고서한은 '제품 수명주기 내내 관리 상태 유지'를 공정 밸리데이션 요구로 씁니다.",
+    "easy_ko": "제품의 최초 개발부터 시판을 거쳐 단종될 때까지의 모든 단계입니다(ICH Q9). ICH Q10 은 이를 의약품 개발·기술 이전·상업 생산·제품 단종으로 나누고, 의약품 품질시스템이 전 단계에 걸쳐 적용된다고 봅니다.",
     "definition_source": "ICH Q9(R1), §7 Definitions — Product Lifecycle; ICH Q10 §1.2",
     "related": [
       "pharmaceutical-quality-system",
@@ -8136,7 +8187,7 @@
       "manual aseptic manipulations",
       "수동 무균 조작"
     ],
-    "easy_ko": "작업자가 손으로 무균 제품을 조제·충전하거나, 열린 용기에 넣고 밀봉하는 무균 공정입니다. 사람이 직접 개입하므로 무균공정 모의시험(APS)에 최악 조건 작업을 반영해야 한다는 지적이 나옵니다.",
+    "easy_ko": "작업자가 손으로 무균 제품을 조제·충전하거나, 열린 용기에 넣고 밀봉하는 무균 공정입니다. 사람이 직접 개입하므로 무균공정 모의시험(APS)에 최악 조건 작업을 반영해야 합니다.",
     "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Manual aseptic processing",
     "related": [
       "aseptic-processing",
@@ -8294,7 +8345,7 @@
       "제품실현",
       "제품구현"
     ],
-    "easy_ko": "환자·의료인·규제기관(허가 준수 포함)과 내부 고객의 요구를 충족하는 품질 특성을 갖춘 제품을 만들어 내는 것입니다(ICH Q10). ICH Q10 의 세 목표 가운데 첫째이고, 의료기기 품질경영 지적에도 같은 말이 나옵니다.",
+    "easy_ko": "환자·의료인·규제기관(허가 준수 포함)과 내부 고객의 요구를 충족하는 품질 특성을 갖춘 제품을 만들어 내는 것입니다(ICH Q10). ICH Q10 의 세 목표 가운데 첫째입니다.",
     "definition_source": "ICH Q10, Glossary — Product Realisation; §1.5.1",
     "related": [
       "pharmaceutical-quality-system",
@@ -8434,7 +8485,7 @@
       "연속 제조",
       "연속생산"
     ],
-    "easy_ko": "투입 물질을 계속 공급하면서, 공정 안에서 중간 물질을 변환하고, 동시에 산출 물질을 꺼내는 제조 방식입니다(ICH Q13 §1.2 적용 범위). Q13 용어집에는 별도 정의 조항이 없고 이 범위 서술이 정의 역할을 합니다. 공정의 일부 또는 전체 단위 공정에 적용할 수 있습니다(§2.1).",
+    "easy_ko": "투입 물질을 계속 공급하면서, 공정 안에서 중간 물질을 변환하고, 동시에 산출 물질을 꺼내는 제조 방식입니다(ICH Q13 §1.2 적용 범위). 공정의 일부 또는 전체 단위 공정에 적용할 수 있습니다(§2.1).",
     "definition_source": "ICH Q13 (2022), §1.2 Scope(용어집 정의 조항 없음, 범위 서술); §2.1 Different Modes of CM",
     "related": [
       "control-strategy",
@@ -8477,7 +8528,7 @@
       "concurrent validation",
       "동시 밸리데이션"
     ],
-    "easy_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1] 15.1항 나목에 따라 허용되는 의약품에 한해, 밸리데이션 제조단위를 시판용으로 제조·판매하면서 밸리데이션 계획서에 따라 실시하는 밸리데이션입니다.",
+    "easy_ko": "부득이한 사유로 판매 전에 밸리데이션을 끝내지 못할 때, 밸리데이션 제조단위를 시판용으로 제조·판매하면서 계획서에 따라 실시하는 밸리데이션입니다. 식약처가 허용하는 의약품에만 할 수 있습니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 동시적 밸리데이션",
     "related": [
       "prospective-validation",
@@ -8486,7 +8537,8 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
     ],
     "easy_en": "Validation carried out under a validation protocol while the validation batches are made and sold commercially; allowed only for products that the Korean GMP rule permits."
   },
@@ -8498,7 +8550,7 @@
       "prospective validation",
       "사전 밸리데이션"
     ],
-    "easy_ko": "의약품을 판매하기 전에 실시하는 밸리데이션입니다. FDA 경고서한은 '유통 전에 예측적 밸리데이션을 끝내겠다는 약속이 없다'를 회신 부적절 사유로 자주 듭니다.",
+    "easy_ko": "의약품을 판매하기 전에 실시하는 밸리데이션입니다. 기존 연구 결과 등을 근거로, 실생산 규모의 연속 3개 제조단위에서 실시합니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 예측적 밸리데이션",
     "related": [
       "concurrent-validation",
@@ -8507,9 +8559,10 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
     ],
-    "easy_en": "Validation completed before the medicinal product is sold. FDA warning letters often cite a missing commitment to finish it before distribution."
+    "easy_en": "Validation completed before the medicinal product is sold. In Korea it is run on three consecutive commercial-scale batches."
   },
   {
     "id": "continuous-process-verification",
@@ -8528,7 +8581,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 13]",
       "EU GMP Annex 15 §12"
     ],
     "easy_en": "An alternative approach to process validation in which manufacturing process performance is continuously monitored and evaluated; distinct from continued (ongoing) process verification."
@@ -8551,7 +8604,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 13]",
       {
         "label": "ICH Q1 (2026) §16",
         "url": "https://www.ich.org/page/quality-guidelines"
@@ -8580,7 +8633,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
     ],
     "easy_en": "A material that closely approximates the physical and, where practical, chemical characteristics (e.g. viscosity, particle size, pH) of the product under validation."
   },
@@ -8594,7 +8647,7 @@
       "설계 기반 품질",
       "품질 설계"
     ],
-    "easy_ko": "과학적 접근과 품질위험관리(QRM)에 근거해 제품·공정 이해와 공정 관리를 강조하는 체계적인 개발 접근법입니다. 반대편은 설정값과 운전 범위를 고정하는 '전통적 접근법'입니다.",
+    "easy_ko": "제품과 공정을 과학적으로 이해하고 위험을 따져, 품질을 설계 단계부터 만들어 넣는 개발 방법입니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 설계기반 품질고도화; ICH Q8(R2)",
     "related": [
       "design-space",
@@ -8603,10 +8656,12 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]",
-      "ICH Q8(R2)"
+      "ICH Q8(R2)",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
     ],
-    "easy_en": "A systematic approach to development that emphasises product and process understanding and process control, based on sound science and quality risk management."
+    "easy_en": "An approach to development that builds quality in from the design stage, based on scientific understanding of the product and process and on assessment of risk.",
+    "detail_ko": "FDA 공정 밸리데이션 지침은 품질·안전성·유효성은 제품에 설계해 넣는 것이며, 공정 중 검사와 완제품 시험만으로는 품질을 제대로 보증할 수 없다고 합니다. 설정값과 운전 범위를 고정해 두는 개발 방식은 전통적 접근법이라고 부릅니다. 식약처 [별표 13]은 공정 밸리데이션에서 디자인 스페이스의 타당성을 입증할 때 공정 지식을 활용하게 합니다.",
+    "detail_en": "FDA's process validation guidance states that quality, safety and efficacy are designed or built into the product, and that quality cannot be adequately assured by in-process and finished product testing alone. Development that fixes set points and operating ranges is called the traditional approach. The Korean Annex 13 calls for process knowledge to be used when justifying a design space in process validation."
   },
   {
     "id": "parametric-release",
@@ -8626,7 +8681,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 14]",
       "ICH Q8(R2)",
       "EU GMP Annex 17"
     ],
@@ -8651,7 +8706,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 14]",
       "ICH Q8(R2)",
       "EU GMP Annex 17"
     ],
@@ -8677,7 +8732,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 9]",
       "EU GMP Annex 11"
     ],
     "easy_en": "Software commercially available whose fitness for use has been demonstrated by a broad spectrum of users."
@@ -8700,7 +8755,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 9]",
       "EU GMP Annex 11"
     ],
     "easy_en": "The hardware and software, such as networking software and operating systems, that make it possible for an application to function."
@@ -8722,7 +8777,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 11]"
     ],
     "easy_en": "An investigational or marketed product, or placebo, used as a reference in a clinical trial."
   },
@@ -8747,7 +8802,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 11]"
     ],
     "easy_en": "A procedure keeping one or more parties to a trial unaware of the treatment assignment; single blinding usually covers subjects, double blinding also investigators, monitors and sometimes analysts."
   },
@@ -8760,7 +8815,7 @@
       "randomisation",
       "무작위 배정"
     ],
-    "easy_ko": "임상시험에서 생길 수 있는 치우침(bias)을 줄이려고 확률 원리에 따라 대상자를 각 치료군에 배정하는 것입니다. FDA 임상(BIMO) 지적에서는 '계획서의 무작위배정 기준을 지키지 않음'이 자주 나옵니다.",
+    "easy_ko": "임상시험에서 생길 수 있는 치우침(bias)을 줄이려고 확률 원리에 따라 대상자를 각 치료군에 배정하는 것입니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 11] 용어 — 무작위배정",
     "related": [
       "blinding",
@@ -8769,9 +8824,9 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 11]"
     ],
-    "easy_en": "Assigning trial subjects to treatment or control groups by chance to reduce bias. FDA clinical inspections often cite failure to follow protocol randomisation criteria."
+    "easy_en": "Assigning trial subjects to treatment or control groups by chance to reduce bias."
   },
   {
     "id": "plasma-for-fractionation",
@@ -8790,7 +8845,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 12]"
     ],
     "easy_en": "The liquid part of human blood left after separating the cellular elements from blood collected with anticoagulant or by apheresis, used to manufacture plasma-derived products such as albumin."
   },
@@ -8812,7 +8867,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 12]"
     ],
     "easy_en": "A document holding information on the collection, testing, storage and transport of human plasma used as starting material."
   },
@@ -8835,7 +8890,7 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 2의2]"
     ],
     "easy_en": "Animal materials (e.g. chickens, embryos, cell cultures) from groups free of specified pathogens, kept apart by dedicated staff from non-SPF groups, for making or testing biologicals."
   },
@@ -8849,7 +8904,7 @@
       "자가 유래",
       "자가"
     ],
-    "easy_ko": "사람 세포·조직을 채취한 바로 그 사람에게 다시 이식·주입·전달하는 것입니다(21 CFR 1271.3(a)). 자가 CAR-T 처럼 제조 공정이 환자 한 명 단위로 돌아가는 제품에서 자주 나옵니다.",
+    "easy_ko": "사람 세포·조직을 채취한 바로 그 사람에게 다시 이식·주입·전달하는 것입니다(21 CFR 1271.3(a)). 자가 CAR-T 가 그 예입니다.",
     "definition_source": "21 CFR 1271.3(a) — Autologous use",
     "related": [
       "hctp",
@@ -8897,7 +8952,7 @@
       "more than minimally manipulated",
       "최소한의 조작"
     ],
-    "easy_ko": "구조 조직은 재건·수선·대체에 쓰이는 조직 본래의 특성을 바꾸지 않는 가공, 세포·비구조 조직은 관련 생물학적 특성을 바꾸지 않는 가공입니다(21 CFR 1271.3(f)). '최소 조작을 넘었다'는 판단이 줄기세포 경고서한의 핵심 근거가 됩니다.",
+    "easy_ko": "구조 조직은 재건·수선·대체에 쓰이는 조직 본래의 특성을 바꾸지 않는 가공, 세포·비구조 조직은 관련 생물학적 특성을 바꾸지 않는 가공입니다(21 CFR 1271.3(f)). 최소 조작을 넘으면 의약품·생물의약품으로 규제됩니다.",
     "definition_source": "21 CFR 1271.3(f) — Minimal manipulation; §1271.10(a)",
     "related": [
       "hctp",
@@ -8919,7 +8974,7 @@
       "dating period",
       "유효기간 설정"
     ],
-    "easy_ko": "그 기간을 넘으면 제품이 고유한 효과를 낼 것이라고 합리적으로 기대할 수 없는 기간입니다. 사용기한(expiration date)은 이 기간이 끝나는 날짜입니다(21 CFR 600.3(l)·(m)). 경고서한은 '표시한 유효 기간 내내 기준 적합을 입증하는 안정성 자료가 없다'를 자주 지적합니다.",
+    "easy_ko": "그 기간을 넘으면 제품이 고유한 효과를 낼 것이라고 합리적으로 기대할 수 없는 기간입니다. 사용기한(expiration date)은 이 기간이 끝나는 날짜입니다(21 CFR 600.3(l)·(m)).",
     "definition_source": "21 CFR 600.3(l) — Dating period; 600.3(m) Expiration date",
     "related": [
       "expiry-date",
@@ -9316,7 +9371,7 @@
       "unknown impurities",
       "미지 불순물"
     ],
-    "easy_ko": "구조 규명이 이뤄지지 않아, 크로마토그래피 머무름 시간 같은 정성적 분석 특성으로만 정의되는 불순물입니다(ICH Q3A(R2) §8). 경고서한은 미확인 불순물 규격 이탈(OOS)과 불순물 프로파일 미확립을 자주 지적합니다.",
+    "easy_ko": "구조 규명이 이뤄지지 않아, 크로마토그래피 머무름 시간 같은 정성적 분석 특성으로만 정의되는 불순물입니다(ICH Q3A(R2) §8).",
     "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Unidentified impurity; ICH Q3B(R2) (2006-06-02) §7 Glossary — Unidentified degradation product",
     "related": [
       "identified-impurity",
@@ -9400,7 +9455,7 @@
       "Class 2 solvents",
       "Class 3 solvents"
     ],
-    "easy_ko": "원료의약품·첨가제 제조나 완제의약품 조제에 쓰이거나 생기는 휘발성 유기 화학물질로, 실제 제조 기술로 완전히 없앨 수 없는 것입니다(ICH Q3C §1, 본문 정의). 1종은 피해야 할 용매(사람 발암물질 등), 2종은 제한할 용매, 3종은 독성이 낮은 용매(1일 PDE 50 mg 이상)입니다(§3.1).",
+    "easy_ko": "원료의약품·첨가제 제조나 완제의약품 조제에 쓰이거나 생기는 휘발성 유기 화학물질로, 실제 제조 기술로 완전히 없앨 수 없는 것입니다(ICH Q3C §1). 1종은 피해야 할 용매(사람 발암물질 등), 2종은 제한할 용매, 3종은 독성이 낮은 용매(1일 PDE 50 mg 이상)입니다(§3.1).",
     "definition_source": "ICH Q3C(R9) (2024-01-24) §1 Introduction(본문 정의); §3.1 Classification",
     "related": [
       "permitted-daily-exposure",
@@ -9497,7 +9552,7 @@
       "TTC",
       "threshold of toxicological concern"
     ],
-    "easy_ko": "연구되지 않은 화학물질도 발암성이나 다른 독성 위험이 무시할 만한 수준의 허용 섭취량을 정하려고 만든 개념입니다. 이론적 평생 초과 발암 위험 10^-5 에 해당하는 1일 1.5 μg 을 근거로 들 수 있습니다. 용어집 정의 조항이 아니라 ICH M7(R2) §1 서론의 서술입니다.",
+    "easy_ko": "연구되지 않은 화학물질도 발암성이나 다른 독성 위험이 무시할 만한 수준의 허용 섭취량을 정하려고 만든 개념입니다. 이론적 평생 초과 발암 위험 10^-5 에 해당하는 1일 1.5 μg 을 근거로 들 수 있습니다.",
     "definition_source": "ICH M7(R2) (2023-04-03) §1 Introduction(정의 조항 아님, 본문 §1 서술)",
     "related": [
       "mutagenic-impurity",
@@ -9508,7 +9563,7 @@
     "reg_refs": [
       "ICH M7"
     ],
-    "easy_en": "A concept defining an acceptable intake for any unstudied chemical posing negligible cancer or other toxic risk; ICH M7 §1 cites 1.5 μg/day for a theoretical 10^-5 lifetime cancer risk (not a glossary definition)."
+    "easy_en": "A concept defining an acceptable intake for any unstudied chemical posing negligible cancer or other toxic risk; ICH M7 §1 cites 1.5 μg/day for a theoretical 10^-5 lifetime cancer risk."
   },
   {
     "id": "periodic-skip-testing",
@@ -9522,7 +9577,7 @@
       "스킵 시험",
       "주기 시험"
     ],
-    "easy_ko": "출하 때 정해진 시험을 배치마다 하지 않고, 미리 고른 배치나 정해진 간격으로만 하는 것입니다. 시험하지 않은 배치도 그 제품의 모든 허용 기준을 충족해야 한다는 전제를 둡니다(ICH Q6A §2.1, 정의 조항 아님·본문 서술). ICH M7 은 같은 개념을 periodic verification testing 이라 부릅니다.",
+    "easy_ko": "출하 때 정해진 시험을 배치마다 하지 않고, 미리 고른 배치나 정해진 간격으로만 하는 것입니다. 시험하지 않은 배치도 그 제품의 모든 허용 기준을 충족해야 한다는 전제를 둡니다(ICH Q6A §2.1). ICH M7 은 같은 개념을 periodic verification testing 이라 부릅니다.",
     "definition_source": "ICH Q6A (1999-10-06) §2.1(정의 조항 아님, 본문 서술); ICH M7(R2) Glossary — Periodic verification testing",
     "related": [
       "specification",
@@ -9536,7 +9591,7 @@
         "url": "https://www.ich.org/page/quality-guidelines"
       }
     ],
-    "easy_en": "Performing specified release tests on pre-selected batches or at set intervals instead of every batch, on the understanding that untested batches must still meet all acceptance criteria (ICH Q6A §2.1, body text)."
+    "easy_en": "Performing specified release tests on pre-selected batches or at set intervals instead of every batch, on the understanding that untested batches must still meet all acceptance criteria (ICH Q6A §2.1)."
   },
   {
     "id": "process-robustness",
@@ -9547,7 +9602,7 @@
       "robust process",
       "공정 강건성"
     ],
-    "easy_ko": "물질의 변동이나 공정·설비의 변화를 품질에 나쁜 영향 없이 견디는 공정의 능력입니다(ICH Q11 용어집, ICH Q8 인용). 분석법의 '견고성(robustness)'과는 다른 개념입니다.",
+    "easy_ko": "물질의 변동이나 공정·설비의 변화를 품질에 나쁜 영향 없이 견디는 공정의 능력입니다(ICH Q11 용어집, ICH Q8 인용). 분석법의 '완건성(robustness)'과는 다른 개념입니다.",
     "definition_source": "ICH Q11 (2012-05-01) §11 Glossary — Process Robustness (ICH Q8)",
     "related": [
       "process-capability",

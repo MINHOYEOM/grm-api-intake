@@ -40,11 +40,11 @@ PREVIEW_CHARS = 140
 #  문구는 뷰가 넘긴다 — 국문 전용 블록이라 en.json 키를 만들지 않는다(i18n lint: 템플릿에 감싸지 않은 한글 금지).
 KO_LABEL = "국문 참고 번역"
 KO_NOTE = {
-    "ich": "GRM 이 옮긴 참고 번역입니다. ICH 가 승인한 번역이 아니며, 기준은 아래 영어 원문입니다.",
-    "eu_gmp": "GRM 이 옮긴 참고 번역입니다. 유럽연합(EC)의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
-    "fda_guidance": "GRM 이 옮긴 참고 번역입니다. 미국 FDA 의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
-    "mhra_guidance": "GRM 이 옮긴 참고 번역입니다. 영국 MHRA 의 공식 번역이 아니며 MHRA 가 보증한 것이 아닙니다. 기준은 아래 영어 원문입니다.",
-    "_": "GRM 이 옮긴 참고 번역입니다. 법적 효력은 아래 영어 원문에 있습니다.",
+    "ich": "GRM 이 옮긴 참고 번역입니다. ICH 가 승인한 번역이 아니며, 기준은 영어 원문입니다.",
+    "eu_gmp": "GRM 이 옮긴 참고 번역입니다. 유럽연합(EC)의 공식 번역이 아니며, 기준은 영어 원문입니다.",
+    "fda_guidance": "GRM 이 옮긴 참고 번역입니다. 미국 FDA 의 공식 번역이 아니며, 기준은 영어 원문입니다.",
+    "mhra_guidance": "GRM 이 옮긴 참고 번역입니다. 영국 MHRA 의 공식 번역이 아니며 MHRA 가 보증한 것이 아닙니다. 기준은 영어 원문입니다.",
+    "_": "GRM 이 옮긴 참고 번역입니다. 법적 효력은 영어 원문에 있습니다.",
 }
 
 
@@ -348,10 +348,11 @@ GOOGLE_MIN_CITED_DOCS = 3
 #: 1,230장 중 626장(EU GMP 320·ICH 151·21 CFR 155), 국문 식약처 고시 260장. 구글봇에만 noindex 라 빙·네이버는
 #: 그대로다. 덧붙일 것이 생기면(인용 지적·용어 연결) 다음 빌드에서 저절로 돌아온다.
 def has_grm_addition(cited_docs: int, terms: "list | None", cases_href: str,
-                     key_terms: "list | None" = None, topic_cases: "list | None" = None) -> bool:
-    """조항 페이지에 GRM 고유 블록(인용 지적·관련 용어·사례 모음 링크)이 하나라도 서는가."""
+                     key_terms: "list | None" = None, topic_cases: "list | None" = None,
+                     counterparts: "list | None" = None) -> bool:
+    """조항 페이지에 GRM 고유 블록(인용 지적·관련 용어·사례 모음 링크·다른 기관 대응 조항)이 하나라도 서는가."""
     return (cited_docs > 0 or bool(terms) or bool(cases_href)
-            or bool(key_terms) or bool(topic_cases))
+            or bool(key_terms) or bool(topic_cases) or bool(counterparts))
 
 
 #: [구글 회복 2026-12-11 · 조치 1] G. 영문 조항 페이지는 공식 원문(eCFR·EU GMP·ICH) 재게시라 구글봇에만 noindex 한다.
@@ -909,37 +910,202 @@ def topic_excerpt(text: str, label: str, max_len: int = TOPIC_EXCERPT_MAX) -> "d
     m = rx.search(text) if rx else None
     if not m:
         return None
+    return _excerpt_window(text, m.start(), m.end(), max_len)
+
+
+def _excerpt_window(text: str, hs: int, he: int, max_len: int) -> dict[str, str]:
+    """text[hs:he] 를 품은 문장(길면 max_len 창)을 화면용으로 자른다. 이으면 원문의 연속 구간이다."""
     s, e = 0, len(text)
     for b in _SENT_END.finditer(text):
-        if b.end() <= m.start():
+        if b.end() <= hs:
             s = b.end()
-        elif b.start() >= m.end():
+        elif b.start() >= he:
             e = b.start()
             break
     if e - s > max_len:
-        half = max(0, (max_len - (m.end() - m.start())) // 2)
-        ns = max(s, m.start() - half)
-        ne = min(e, ns + max_len)
+        half = max(0, (max_len - (he - hs)) // 2)
+        ns = max(s, hs - half)
+        ne = min(e, max(ns + max_len, he))
         ns = max(s, min(ns, ne - max_len))
         if ns > s:
-            sp = text.find(" ", ns, m.start())
+            sp = text.find(" ", ns, hs)
             ns = sp + 1 if sp != -1 else ns
         if ne < e:
-            sp = text.rfind(" ", m.end(), ne)
+            sp = text.rfind(" ", he, ne)
             ne = sp if sp != -1 else ne
         s, e = ns, ne
-    before, after = text[s:m.start()], text[m.end():e]
+    before, after = text[s:hs], text[he:e]
     return {"pre": "…" if text[:s].strip() else "", "before": before.lstrip(),
-            "hit": text[m.start():m.end()], "after": after.rstrip(),
+            "hit": text[hs:he], "after": after.rstrip(),
             "post": "…" if text[e:].strip() else ""}
+
+
+# ── [조항별 사례 고르기 2026-12-25] 사람이 읽어 고른 사례 + 다른 기관의 같은 요구 ──────────────────────
+# 위 고정 표(TOPIC_TABLE)는 장·절 단위 분류라, 같은 절의 다른 요구를 다룬 지적이 걸렸다(예: Annex 1 9.30
+# 부유균 처치 기준에 "췌장효소 900 kg 추적 불가 …" 보고서). 그래서 조항마다 같은 요구를 다룬 지적을 사람이 읽어
+# 골라 둔 표를 먼저 본다. 표에 오른 조항은 고른 것만 보이고(0건이면 블록을 비운다), 표에 없는 조항은 종전 규칙.
+# 고른 근거 구절(quote)은 지적 본문에 글자 그대로 있어야 한다(시험이 대조한다). 화면은 그 구절을 품은 문장만 보인다.
+PICKS_FILE = Path(__file__).resolve().parent / "data" / "clause_case_picks.json"
+COUNTERPARTS_FILE = Path(__file__).resolve().parent / "data" / "clause_counterparts.json"
+
+
+def load_picks(path: "Path | None" = None) -> dict[str, list[dict[str, Any]]]:
+    """조항 id → 고른 사례(순서 = 화면 순서). 검토한 조항은 빈 목록으로도 들어 있다."""
+    path = path or PICKS_FILE
+    if not path.exists():
+        return {}
+    return {k: list(v.get("picks") or []) for k, v in
+            (json.loads(path.read_text(encoding="utf-8")).get("clauses") or {}).items()}
+
+
+def pick_fingerprint(f: dict[str, Any], lang: str) -> str:
+    """[2026-12-25] 고른 때의 지적 본문 지문 — 읽는 언어 본문(국문: text_ko 우선, 영문: text_orig 우선)의 sha1 앞 12자.
+
+    고른 표(clause_case_picks.json)는 사례마다 `fp`(영문)·`fp_ko`(국문)를 적어 둔다. 지문이 같으면 근거 구절을
+    글자 그대로 대조하고(시험), 다르면 본문이 고친 뒤라는 뜻이라 `picks_drift` 가 사람이 고칠 목록에 올린다."""
+    import hashlib
+    ko = (f.get("text_ko") or "").strip()
+    orig = (f.get("text_orig") or "").strip()
+    text = (ko or orig) if lang == "ko" else (orig or ko)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+def picks_drift(docs: "list[dict[str, Any]]", picks: "dict[str, list[dict[str, Any]]] | None" = None) -> list[dict[str, Any]]:
+    """고른 사례 가운데 본문이 고른 때와 달라졌거나(지문 불일치) 공개 스냅샷에서 빠진 것.
+
+    행: {"clause", "finding_id", "lang", "reason"("missing"|"changed"), "shown", "quote"}. `shown` 은 화면이 여전히 그
+    사례를 싣는가(구절이 새 본문에 있거나 본문이 짧아 통째로 보임) — False 면 그 사례는 조용히 빠진 것이다.
+    화면은 이 목록과 상관없이 안전하다(구절을 못 찾는 긴 글은 싣지 않는다 · 빠진 지적은 링크를 만들지 않는다)."""
+    picks = load_picks() if picks is None else picks
+    by = {f.get("finding_id") or "": f for d in docs or [] for f in d.get("findings") or []}
+    out: list[dict[str, Any]] = []
+    for cid, rows in sorted(picks.items()):
+        for p in rows:
+            f = by.get(p.get("finding_id") or "")
+            if f is None:
+                out.append({"clause": cid, "finding_id": p.get("finding_id") or "", "lang": "", "reason": "missing",
+                            "shown": False, "quote": p.get("quote") or ""})
+                continue
+            for lang, key in (("en", "fp"), ("ko", "fp_ko")):
+                if not p.get(key) or pick_fingerprint(f, lang) == p[key]:
+                    continue
+                ko = (f.get("text_ko") or "").strip()
+                orig = (f.get("text_orig") or "").strip()
+                text = (ko or orig) if lang == "ko" else (orig or ko)
+                q = (p.get("quote_ko") if _HANGUL.search(text) else p.get("quote")) or ""
+                shown = bool(q and quote_excerpt(text, q) is not None) or len(text) <= TOPIC_BODY_MAX
+                out.append({"clause": cid, "finding_id": p.get("finding_id") or "", "lang": lang, "reason": "changed",
+                            "shown": shown, "quote": q})
+    return out
+
+
+def load_counterparts(path: "Path | None" = None) -> dict[str, Any]:
+    path = path or COUNTERPARTS_FILE
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def quote_excerpt(text: str, quote: str, max_len: int = TOPIC_EXCERPT_MAX) -> "dict[str, str] | None":
+    """고른 근거 구절이 본문에 그대로 있으면 그 문장을 발췌한다. 없으면 None(다른 곳을 대신 보이지 않는다)."""
+    q = (quote or "").strip()
+    i = text.find(q) if q else -1
+    if i < 0:
+        return None
+    return _excerpt_window(text, i, i + len(q), max_len)
+
+
+_SENT_TAIL = re.compile(r"[.!?。]['\"”’)]*\s*$")
+
+
+def _tidy_picked_excerpt(text: str, ex: dict[str, str]) -> dict[str, Any]:
+    """[2026-12-25] 고른 사례 발췌의 겉모양 — '…' 는 문장 가운데를 실제로 자른 곳에만, 구절이 보이는 글 전체이면
+    칠하지 않는다(`mark` 거짓). 보이는 글자는 바꾸지 않는다(원문 연속 구간 그대로)."""
+    shown = ex["before"] + ex["hit"] + ex["after"]
+    at = text.find(shown)
+    head = text[:at].rstrip() if at >= 0 else ""
+    out = dict(ex)
+    if out["pre"] and (not head or _SENT_TAIL.search(head) or text[at - 1:at] == "\n"):
+        out["pre"] = ""                   # 앞 문장이 끝난 자리에서 시작 — 자른 곳이 아니다
+    if out["post"] and _SENT_TAIL.search(shown):
+        out["post"] = ""                  # 문장 끝에서 멈춤 — 자른 곳이 아니다
+    out["mark"] = bool(ex["before"].strip() or ex["after"].strip())
+    return out
+
+
+def _picked_cases(picks: list[dict[str, Any]], findings: dict[str, tuple[dict, dict]], body, doc_ok,
+                  n: int) -> list[dict[str, Any]]:
+    out = []
+    for p in picks:
+        hit = findings.get(p.get("finding_id") or "")
+        if not hit:
+            continue
+        d, f = hit
+        if doc_ok is not None and not doc_ok(d):
+            continue
+        text = (body(f) or "").strip()
+        if not text:
+            continue
+        ko = bool(_HANGUL.search(text))
+        q = p.get("quote_ko") if ko else p.get("quote")
+        ex = quote_excerpt(text, q or "") if q else None
+        if ex is None and len(text) > TOPIC_BODY_MAX:
+            continue                      # 긴 보고서에서 맞는 문장을 못 찾으면 싣지 않는다(엉뚱한 곳 발췌 금지)
+        if ex is not None and not ex["pre"] and not ex["post"]:
+            ex = None                     # 본문 전체가 한 문장이면 그대로 보인다
+        if ex is not None:
+            ex = _tidy_picked_excerpt(text, ex)
+        out.append({"agency": d.get("agency") or "", "firm_name": d.get("firm_name") or "",
+                    "published_date": d.get("published_date") or "", "doc_slug": d.get("slug") or "",
+                    "document_id": d.get("document_id") or "", "finding_id": f.get("finding_id") or "",
+                    "body": text, "excerpt": ex})
+        if len(out) >= n:
+            break
+    return out
+
+
+def counterparts_by_href(view: dict[str, Any], data: "dict[str, Any] | None") -> dict[str, list[dict[str, Any]]]:
+    """조항 페이지 주소 → 다른 기관의 같은 요구(이 언어 트리에 있는 조항만 링크, 문서 단위 외부 링크는 뒤에).
+
+    행: {"agency", "code", "number", "title", "item", "href"} 또는 {"agency", "code", "url"}(외부)."""
+    data = data or {}
+    by_id: dict[str, tuple[dict, dict]] = {}
+    for dv, c in pages(view):
+        by_id[c["id"]] = (dv, c)
+    out: dict[str, list[dict[str, Any]]] = {}
+    rows_by_id = data.get("clauses") or {}
+    doc_links = data.get("doc_links") or {}
+    for cid, (dv, c) in by_id.items():
+        rows = []
+        for r in rows_by_id.get(cid) or []:
+            t = by_id.get(r.get("target") or "")
+            if not t:
+                continue                  # 이 언어 트리에 없는 조항(예: 영문 트리의 식약처 고시)은 잇지 않는다
+            td, tc = t
+            rows.append({"agency": r.get("agency") or "", "code": td["code"], "number": tc["number"],
+                         "title": tc.get("title") or "", "item": r.get("item") or "", "href": tc["href"],
+                         # 근거가 절 안의 표에 있으면 표 이름(원문 표제) — 절 제목 대신 위치로 보인다
+                         "part": r.get("part") or "",
+                         # 식약처 별표의 목(가·나·다…) — 국문 트리에만 선다(식약처 고시는 영문 트리에 없다)
+                         "item_label": f"{r['item']}목" if r.get("item") else ""})
+        for r in doc_links.get(f"{dv['source_key']}/{dv['key']}") or []:
+            rows.append({"agency": r.get("agency") or "", "code": r.get("code") or "", "url": r.get("url") or ""})
+        if any(r.get("href") for r in rows):  # 문서 단위 외부 링크만으로는 블록을 세우지 않는다
+            out[c["href"]] = rows
+    return out
 
 
 def _agency_rank(agency: str) -> tuple[int, str]:
     return (TOPIC_AGENCY_ORDER.index(agency) if agency in TOPIC_AGENCY_ORDER else len(TOPIC_AGENCY_ORDER), agency)
 
 
+#: [2026-12-25] 사례를 사람이 읽어 고르는 출처 — 고른 표(clause_case_picks.json)에 없는 조항은 사례 블록을 두지 않는다.
+PICKED_ONLY_SOURCES = ("eu_gmp",)
+
+
 def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any], body,
-                        *, doc_ok=None, n: int = TOPIC_CASES_N) -> dict[str, list[dict[str, Any]]]:
+                        *, doc_ok=None, n: int = TOPIC_CASES_N,
+                        picks: "dict[str, list[dict[str, Any]]] | None" = None) -> dict[str, list[dict[str, Any]]]:
     """조항 페이지 주소 → 같은 주제로 분류된 지적 사례(고정 표 TOPIC_TABLE 에 있는 조항만).
 
     후보 = 표가 가리키는 분류의 공개 지적 가운데 읽는 언어 본문이 있는 것. 연결 근거는 분류(표) 하나뿐이다.
@@ -947,7 +1113,9 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
     서로 다른 업체로 채운다. 서로 다른 업체 n건이 안 되면 비운다(종전 규칙).
     본문이 TOPIC_BODY_MAX 자를 넘으면(EU·MHRA 비준수 보고) 분류 키워드가 나온 문장을 화면에서만 발췌한다
     (`excerpt`). 키워드가 본문에 없으면 그 지적은 후보에서 뺀다. `body` 는 저장값 그대로다.
-    고르는 순서는 sha1(주소+지적 id) — 결정론이면서 조항마다 다른 사례가 선다."""
+    고르는 순서는 sha1(주소+지적 id) — 결정론이면서 조항마다 다른 사례가 선다.
+    [2026-12-25] `picks`(조항 id → 사람이 고른 사례)에 오른 조항은 위 규칙 대신 고른 사례만 쓴다(`picked=True`).
+    PICKED_ONLY_SOURCES 의 조항은 표에 없으면 블록을 두지 않는다(분류 표 자동 채움 없음)."""
     import hashlib
     pool: dict[str, list[dict[str, Any]]] = {}
     for d in docs or []:
@@ -969,7 +1137,19 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
                 "document_id": d.get("document_id") or "", "finding_id": f.get("finding_id") or "",
                 "body": text, "excerpt": ex})
     out: dict[str, list[dict[str, Any]]] = {}
+    by_fid: dict[str, tuple[dict, dict]] = {}
+    if picks:
+        for d in docs or []:
+            for f in d.get("findings") or []:
+                by_fid[f.get("finding_id") or ""] = (d, f)
     for dv, c in pages(view):
+        if picks is not None and c["id"] in picks:   # 사람이 고른 조항 — 고른 것만(0건이면 비운다)
+            got = _picked_cases(picks[c["id"]], by_fid, body, doc_ok, n)
+            if got:
+                out[c["href"]] = [dict(r, picked=True) for r in got]
+            continue
+        if picks is not None and dv["source_key"] in PICKED_ONLY_SOURCES:
+            continue                                 # 사람이 고르는 출처 — 고르지 않은 조항은 분류 표로 채우지 않는다
         labs = topic_labels(dv["source_key"], dv["key"], c["number"])
         cand = [r for lab in labs for r in pool.get(lab, [])]
         if not cand:

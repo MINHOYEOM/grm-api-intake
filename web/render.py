@@ -7170,11 +7170,13 @@ def clause_text_cites(docs_data: "dict[str, Any] | None",
 def clause_text_extras(docs_data: "dict[str, Any] | None", views: dict[str, dict[str, Any]],
                        glossary_terms: "list[dict[str, Any]]",
                        term_ids: "Any" = None) -> dict[str, dict[str, dict[str, Any]]]:
-    """[조항 덧붙임 2026-11-27] 언어 → {"key_terms", "topic_cases"}(조항 원문 페이지 주소 → 블록 내용).
+    """[조항 덧붙임 2026-11-27] 언어 → {"key_terms", "topic_cases", "counterparts"}(조항 원문 페이지 주소 → 블록 내용).
 
     렌더와 sitemap·googlebot 판정이 이 한 함수를 본다(`clause_text_cites` 와 같은 규율)."""
     docs = (docs_data or {}).get("documents") or []
     ids = set(term_ids) if term_ids is not None else None
+    picks = clause_text_page.load_picks()
+    counterparts = clause_text_page.load_counterparts()
     out = {}
     for lg, view in views.items():
         if lg == DEFAULT_LANG:
@@ -7184,7 +7186,8 @@ def clause_text_extras(docs_data: "dict[str, Any] | None", views: dict[str, dict
             ok = doc_is_english
         out[lg] = {
             "key_terms": clause_text_page.key_terms_by_href(view, glossary_terms, lg, ids),
-            "topic_cases": clause_text_page.topic_cases_by_href(docs, view, body, doc_ok=ok),
+            "topic_cases": clause_text_page.topic_cases_by_href(docs, view, body, doc_ok=ok, picks=picks),
+            "counterparts": clause_text_page.counterparts_by_href(view, counterparts),
         }
     return out
 
@@ -11888,7 +11891,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 bare=not clause_text_page.has_grm_addition(
                     _gn_n, _gn_terms.get(_c["href"]), _gn_case,
                     _ct_extra[_lg]["key_terms"].get(_c["href"]),
-                    _ct_extra[_lg]["topic_cases"].get(_c["href"])),
+                    _ct_extra[_lg]["topic_cases"].get(_c["href"]),
+                    _ct_extra[_lg]["counterparts"].get(_c["href"])),
                 grm_prose=bool(_ct_extra[_lg]["key_terms"].get(_c["href"])))
             if _why:
                 _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
@@ -11941,11 +11945,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                if _sec and clause_slug(_sec) in _ct_cases else "")
                 _kt = _ct_extra[_lg]["key_terms"].get(_c["href"]) or []
                 _tc = _ct_extra[_lg]["topic_cases"].get(_c["href"]) or []
+                _cps = _ct_extra[_lg]["counterparts"].get(_c["href"]) or []
                 _ct_gni = clause_text_page.google_noindex_reason(
                     _d, _c, _lg, (_cite or {}).get("documents", 0),
                     bare=not clause_text_page.has_grm_addition(
                         (_cite or {}).get("documents", 0),
-                        _ct_terms.get(_c["href"]), _cases_href, _kt, _tc),
+                        _ct_terms.get(_c["href"]), _cases_href, _kt, _tc, _cps),
                     grm_prose=bool(_kt))
                 _em("clause_text.html", _cp,
                     page_title=_tr("{code} 원문 · GRM",
@@ -11964,7 +11969,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],
-                    key_terms=_kt, topic_cases=_tc,
+                    key_terms=_kt, topic_cases=_tc, counterparts=_cps,
                     cite=_cite, agency_labels=_ct_labels,
                     outcome=clause_outcome_page.clause_view(_ct_outcome_snapshot, _sec) if _sec else None,
                     response_cases=response_cases_page.clause_view(response_cases, _sec, _lg),

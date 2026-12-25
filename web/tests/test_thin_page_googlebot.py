@@ -565,7 +565,8 @@ class ThinPageMetaTest(unittest.TestCase):
                     d, c, lang, n_docs,
                     bare=not ct.has_grm_addition(
                         n_docs, terms, "x" if has_cases else "",
-                        extra[lang]["key_terms"].get(c["href"]), extra[lang]["topic_cases"].get(c["href"])),
+                        extra[lang]["key_terms"].get(c["href"]), extra[lang]["topic_cases"].get(c["href"]),
+                        extra[lang]["counterparts"].get(c["href"])),
                     grm_prose=bool(extra[lang]["key_terms"].get(c["href"])))
                 self.assertEqual(GOOGLEBOT in html, bool(why), f"{lang} {c['href']}")
                 self.assertIsNone(ROBOTS_NOINDEX.search(html), c["href"])
@@ -630,7 +631,7 @@ class ThinPageMetaTest(unittest.TestCase):
                     added = ct.has_grm_addition(
                         (cites.get(c["href"]) or {}).get("documents", 0), terms.get(c["href"]),
                         "x" if has_cases else "", extra["key_terms"].get(c["href"]),
-                        extra["topic_cases"].get(c["href"]))
+                        extra["topic_cases"].get(c["href"]), extra["counterparts"].get(c["href"]))
                     n_back += added
                     self.assertEqual(c["href"] in gset, added, c["href"])
             else:

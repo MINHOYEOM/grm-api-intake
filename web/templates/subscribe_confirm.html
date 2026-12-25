@@ -62,6 +62,8 @@
       <nav class="gc-links" aria-label="{{ _('둘러보기') }}">
         <a href="{{ rel_root }}index.html">{{ _("홈") }}</a>
         <a href="{{ rel_root }}findings/index.html">{{ _("지적사항") }}</a>
+        {#- [2026-12-26] 수신거부한 주소라는 답은 '문의해 주세요'로 끝난다 — 그 답을 받은 뒤에만 보인다. #}
+        {% if contact and contact.email %}<a id="grm-confirm-contact" href="mailto:{{ contact.email }}" hidden>{{ _("문의 및 제안") }}</a>{% endif %}
       </nav>
     </div>
   </div>
@@ -113,7 +115,7 @@
           var get=document.getElementById('grm-confirm-get');if(get)get.hidden=false;
           return;
         }
-        if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();lede();btn.hidden=true;show(M.blocked);return;}
+        if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();lede();btn.hidden=true;show(M.blocked);var ct=document.getElementById('grm-confirm-contact');if(ct)ct.hidden=false;return;}
         if(j.ok&&j.status==='already'){clearPend();lede();btn.hidden=true;show(M.already);return;}
         if(j.error==='expired'){lede();btn.hidden=true;show(M.expired);var ag=document.getElementById('grm-confirm-again');if(ag)ag.hidden=false;return;}
         btn.disabled=false;show(M.fail);

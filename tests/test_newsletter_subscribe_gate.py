@@ -266,6 +266,7 @@ function el(id){ return { id, hidden:false, disabled:false, textContent:"", attr
   setAttribute(k,v){this.attrs[k]=v;}, addEventListener(t,f){ listeners[id+":"+t]=f; }, querySelectorAll(){ return []; } }; }
 const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg"),
   "grm-confirm-again": Object.assign(el("grm-confirm-again"), { hidden: true }),
+  "grm-confirm-contact": Object.assign(el("grm-confirm-contact"), { hidden: true }),
   "grm-confirm-get": Object.assign(el("grm-confirm-get"), { hidden: true }) };
 els["grm-confirm"].attrs["data-api"] = "https://api.test/fn";
 globalThis.document = { getElementById: (id) => els[id] || null, documentElement: {} };
@@ -282,7 +283,7 @@ require(process.argv[3]);
 (async () => {
   await new Promise(r => setTimeout(r, 20));
   if (process.argv[4] === "1" && listeners["grm-confirm-btn:click"]) { listeners["grm-confirm-btn:click"](); await new Promise(r => setTimeout(r, 20)); }
-  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], get: !els["grm-confirm-get"].hidden,
+  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], contact: !els["grm-confirm-contact"].hidden, get: !els["grm-confirm-get"].hidden,
     again: !els["grm-confirm-again"].hidden, btnHidden: els["grm-confirm-btn"].hidden, msg: els["grm-confirm-msg"].textContent }));
 })();
 '''
@@ -359,6 +360,15 @@ require(process.argv[3]);
         self.assertEqual((out["again"], out["btnHidden"]), (True, True))
         self.assertNotIn("grm-sub-ok", out["store"])
         self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=True)["again"])
+
+    def test_unsubscribed_address_gets_the_contact_link(self):
+        """[2026-12-26] '문의해 주세요'로 끝나는 답에는 문의 링크가 함께 보인다 — 다른 답에서는 숨어 있다."""
+        for page in (self.page, self.page_en):
+            self.assertRegex(page.read_text(encoding="utf-8"), r'<a id="grm-confirm-contact" href="mailto:[^"]+" hidden>')
+        for en in (False, True):
+            out = self._run_page(f"?t={self.TOKEN}", click=True, en=en, reply='{"ok":true,"status":"blocked_unsubscribed"}')
+            self.assertTrue(out["contact"])
+            self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=True, en=en)["contact"])
 
     def test_used_link_is_not_called_expired(self):
         out = self._run_page(f"?t={self.TOKEN}&l=en", click=True, en=True, reply='{"ok":true,"status":"already"}')

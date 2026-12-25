@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T07:25:38Z",
+ "generated_at": "2026-12-25T07:53:13Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51748801900,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T07:38:06Z",
+    "updatedAt": "2026-12-25T07:52:37Z",
+    "headBranch": "main",
+    "displayTitle": "화면 점검에서 찾은 결함 고침: 휴대폰 구독 띠 닫기, 업체 화면 건수 글꼴, 구독 확인 안내, 조항 기관 이름 겹침 (#2…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51748801900"
+   },
+   {
+    "databaseId": 51748014152,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T07:32:09Z",
+    "updatedAt": "2026-12-25T07:44:05Z",
+    "headBranch": "claude/eu-gmp-next-cases-1225",
+    "displayTitle": "EU GMP 조항 사례 2차: 실무 주제 132조항, 사례 179건",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51748014152"
+   },
+   {
+    "databaseId": 51747949695,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T07:31:40Z",
+    "updatedAt": "2026-12-25T07:37:11Z",
+    "headBranch": "claude/golden-conflicts-1225",
+    "displayTitle": "골든 자산 해시를 자리표로 — 값은 실제 파일과 대조, PR 끼리의 충돌 줄이기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51747949695"
+   },
+   {
+    "databaseId": 51747419056,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T07:27:33Z",
+    "updatedAt": "2026-12-25T07:33:05Z",
+    "headBranch": "claude/firm-key-split-1225",
+    "displayTitle": "업체 화면: 이름만 같은 다른 회사 3묶음 나누기 (migration 214, 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51747419056"
+   },
+   {
     "databaseId": 51746144967,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2645)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51746144967"
-   },
-   {
-    "databaseId": 51743359771,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T06:56:42Z",
-    "updatedAt": "2026-12-25T07:01:36Z",
-    "headBranch": "claude/firm-key-split-1225",
-    "displayTitle": "업체 화면: 이름만 같은 다른 회사 3묶음 나누기 (migration 214, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743359771"
-   },
-   {
-    "databaseId": 51743353861,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T06:56:40Z",
-    "updatedAt": "2026-12-25T07:02:30Z",
-    "headBranch": "claude/en-subscribe-confirm-1225",
-    "displayTitle": "영문 구독 확정 화면 — 영문 메일 링크가 영문 화면으로 간다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743353861"
-   },
-   {
-    "databaseId": 51743314041,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T06:56:20Z",
-    "updatedAt": "2026-12-25T07:03:13Z",
-    "headBranch": "fix/site-qa-1225",
-    "displayTitle": "화면 점검에서 찾은 결함 고침: 휴대폰 구독 띠 닫기, 업체 화면 건수 글꼴, 구독 확인 안내, 조항 기관 이름 겹침",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743314041"
-   },
-   {
-    "databaseId": 51742557416,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T06:50:24Z",
-    "updatedAt": "2026-12-25T06:55:28Z",
-    "headBranch": "automation/findings-facets-auto-51741526883",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742557416"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51750666971,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T07:52:39Z",
+    "updatedAt": "2026-12-25T07:53:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51750666971"
+   },
+   {
     "databaseId": 51747082163,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51738105161"
-   },
-   {
-    "databaseId": 51736836408,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T06:06:35Z",
-    "updatedAt": "2026-12-25T06:07:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51736836408"
    }
   ],
   "grm-findings-translate-apply.yml": [

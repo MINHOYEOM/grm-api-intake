@@ -818,6 +818,7 @@ grm-api-intake/
 │  ├─ detail_footer.py           # [영문 483 정적 상세 2026-12-14] 483 '구체 내용' 끝의 양식 바닥글을 화면에서만 걷는다(doc-detail.js trimFormFooter 와 같은 규칙·실데이터 10,515건 대조 일치). 영문 문서 페이지가 상세를 서버 렌더로 실을 때 쓴다
 │  ├─ glossary_clause_links.py    # [4축 용어→조항 2026-12-17] 용어 카드의 '이 용어가 연결된 조항' — 조항 페이지(/clauses/·/findings/clause/)가 실제로 건 용어 링크를 빌드 산출물에서 읽어 거꾸로 싣는다(근거 없는 연결 0, 조항 페이지를 다 쓴 뒤 용어 카드를 쓴다). 게이트 `tests/test_web_glossary_clause_links.py`: 양방향 일치·없는 페이지 금지(국·영 전수)
 │  ├─ guideline_backlinks.py      # [4축 가이드라인→용어·조항 2026-12-17] 자료실 항목이 건 용어·조항 연결(library_guideline_meta.json)의 역방향 — 용어 카드·조항 문서 페이지의 '관련 가이드라인'(대체됨·초안·폐지는 상태 칩). 자료실 항목 `<li id="lib-<id>">` 앵커로 되돌림. 게이트 `tests/test_web_guideline_backlinks.py`
+│  ├─ glossary_definitions.py     # [용어 정의 2026-12-24] 용어 페이지의 '규정의 정의' 칸 — 짝 표(data/glossary_definitions.json)가 가리키는 조항 원문을 그대로 잘라 싣는다(새로 쓴 설명 없음)
 │  ├─ glossary_pdf.py             # [마케팅 2026-09-28] GMP 규제 용어집 PDF — 용어 뷰모델(render)·브랜드·Chrome 렌더러(linkedin_cards) 재사용, QR 은 segno. 구독자 자료(/files/ · 도착 페이지 /welcome/)
 │  ├─ reply_checklist_pdf.py      # [2026-12-22] 483 회신 점검 질문지 PDF — data/reply_checklist.json(질문·인용) + findings_docs 원문 대조. 구독자 자료(국문)
 │  ├─ example_page.py             # [지적 사례 2026-11-09] `/findings/examples/`(ko·en) — `data/deficiency_examples.json`(PMDA·MHRA 영문 원문에서 사람이 고른 주제별 대표 사례 100건·출처 행 id 보존, 원문은 영어·한국어는 참고용 한 줄) 로드·검증·주제 뷰(테스트 `web/tests/test_example_page.py`)

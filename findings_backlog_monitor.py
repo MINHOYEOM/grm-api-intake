@@ -41,6 +41,7 @@ from typing import Any
 
 import requests
 
+import wl_finding_start
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 
@@ -103,6 +104,13 @@ _COUNTRY_UNMAPPED_RPC = "findings_country_unmapped"
 #   (non_pharma/fragment)은 애초에 번역 대상이 아니므로 세지 않는다(번역 큐 findings_translation_queue 와 같은 조건).
 DEFAULT_TRANSLATION_STALE_DAYS = 7
 TRANSLATION_STALE_CODE = "translation-stale"
+
+# ★문장 중간에서 시작하는 경고서한 지적(2026-12-23). 최근 N일에 적재된 행만 본다(판정은 wl_finding_start).
+DEFAULT_WL_START_DAYS = 14
+WL_START_CODE = "wl-finding-mid-sentence"
+WL_END_CODE = "wl-finding-end-cut"
+WL_GAP_CODE = "wl-finding-item-missing"
+WL_FOREIGN_CODE = "wl-finding-other-letter"
 
 
 def _post_stats_rpc(
@@ -419,6 +427,38 @@ def _fetch_translation_stale(
     return total, oldest, ""
 
 
+def evaluate_wl_start(audit: dict[str, Any]) -> list[dict[str, Any]]:
+    """문장 중간에서 시작하거나 끝나는 새 경고서한 지적 → breach(1건부터). 순수 함수."""
+    out: list[dict[str, Any]] = []
+    for key, ids_key, code, what in (
+        (wl_finding_start.START_MID, "mid_ids", WL_START_CODE,
+         ("시작한다", "앞에 있던 제품·주어가 빠진 글이다 — findings_extractors 의 경고서한 블록 나누기와 "
+                  "저장 본문의 판정 구간 시작(wl_body_main_start)을 확인하라.")),
+        (wl_finding_start.END_CUT, "cut_ids", WL_END_CODE,
+         ("끝난다", "저장 본문에는 뒤가 있다 — 지적을 뽑거나 저장하는 길에 길이 상한이 생겼는지 확인하라.")),
+    ):
+        n = int(audit.get(key) or 0)
+        if n <= 0:
+            continue
+        ids = list(audit.get(ids_key) or [])
+        more = f" 외 {n - 5}건" if n > 5 else ""
+        out.append({"code": code, "metric": code.replace("-", "_"), "value": n, "threshold": 0,
+                    "message": f"새로 들어온 경고서한 지적 {n}건의 영문이 문장 중간에서 {what[0]}({', '.join(ids[:5])}{more}). {what[1]}"})
+    foreign = list(audit.get("foreign_ids") or [])
+    if foreign:
+        more = f" 외 {len(foreign) - 5}건" if len(foreign) > 5 else ""
+        out.append({"code": WL_FOREIGN_CODE, "metric": WL_FOREIGN_CODE.replace("-", "_"), "value": len(foreign), "threshold": 0,
+                    "message": f"새 경고서한 지적 {len(foreign)}건이 자기 서한의 저장 본문에 없는 글이다({', '.join(foreign[:5])}{more}). "
+                               "다른 업체의 글이 잘못 붙었는지 원문과 대조하라."})
+    gaps = list(audit.get("gap_ids") or [])
+    if gaps:
+        more = f" 외 {len(gaps) - 5}통" if len(gaps) > 5 else ""
+        out.append({"code": WL_GAP_CODE, "metric": WL_GAP_CODE.replace("-", "_"), "value": len(gaps), "threshold": 0,
+                    "message": f"새 경고서한 {len(gaps)}통에서 위반 항목이 빠졌거나 앞 항목에 붙었다({', '.join(gaps[:5])}{more}). "
+                               "findings_extractors 의 항목 나누기와 판정 구간 시작(wl_body_main_start)을 확인하라."})
+    return out
+
+
 def evaluate_backlog(
     stats: dict[str, Any],
     *,
@@ -480,6 +520,7 @@ def run_monitor(
     rpc_near_timeout_ms: int = DEFAULT_RPC_NEAR_TIMEOUT_MS,
     extraction_snapshot_max_age_hours: int = DEFAULT_EXTRACTION_SNAPSHOT_MAX_AGE_HOURS,
     translation_stale_days: int | None = None,
+    wl_start_days: int | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """findings_stats + extraction_gap_by_source + findings_country_unmapped 판정.
@@ -618,6 +659,20 @@ def run_monitor(
             report["breaches"] = list(report.get("breaches") or []) + stale_breaches
             report["status"] = "failure"
 
+    # ★문장 중간에서 시작하는 경고서한 지적(None 이면 건너뜀). 조회 실패는 조용히 넘기지 않는다.
+    if wl_start_days is not None:
+        since = ((now or datetime.now(timezone.utc)) - timedelta(days=wl_start_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rows, bodies, siblings, wl_err = wl_finding_start.fetch_recent(base, service_key, since_iso=since)
+        if wl_err:
+            report["status"] = "error"
+            report["errors"].append(f"warning letter start query failed ({wl_err})")
+            return report
+        report["wl_finding_start"] = wl_finding_start.audit(rows, bodies, siblings)
+        wl_breaches = evaluate_wl_start(report["wl_finding_start"])
+        if wl_breaches:
+            report["breaches"] = list(report.get("breaches") or []) + wl_breaches
+            report["status"] = "failure"
+
     slow = evaluate_rpc_timings(timings, near_timeout_ms=rpc_near_timeout_ms)
     if slow:
         report["breaches"] = list(report.get("breaches") or []) + slow
@@ -706,6 +761,13 @@ def main(argv: list[str] | None = None) -> int:
         help=("공개 대상인데 국문 제목이 비어 있는 행이 적재 후 이 일수를 넘기면 breach(translation-stale). "
               f"0 이하면 검사 생략. 기본 {DEFAULT_TRANSLATION_STALE_DAYS}."),
     )
+    parser.add_argument(
+        "--wl-start-days",
+        type=int,
+        default=DEFAULT_WL_START_DAYS,
+        help=("최근 이 일수에 적재된 경고서한 지적이 문장 중간에서 시작하면 breach(wl-finding-mid-sentence). "
+              f"0 이하면 검사 생략. 기본 {DEFAULT_WL_START_DAYS}."),
+    )
     parser.add_argument("--supabase-url", help="Supabase project URL (falls back to $SUPABASE_URL)")
     parser.add_argument(
         "--service-role-key",
@@ -735,6 +797,7 @@ def main(argv: list[str] | None = None) -> int:
         rpc_near_timeout_ms=args.rpc_near_timeout_ms,
         extraction_snapshot_max_age_hours=args.extraction_snapshot_max_age_hours,
         translation_stale_days=args.translation_stale_days if args.translation_stale_days > 0 else None,
+        wl_start_days=args.wl_start_days if args.wl_start_days > 0 else None,
     )
     _write_report(args.output, report)
 

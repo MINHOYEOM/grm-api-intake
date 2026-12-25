@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T20:42:22Z",
+ "generated_at": "2026-12-25T21:04:42Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51847233815,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T21:00:01Z",
+    "updatedAt": "2026-12-25T21:00:09Z",
+    "headBranch": "automation/monthly-topics-51846790169",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51847233815"
+   },
+   {
+    "databaseId": 51846788436,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T20:55:52Z",
+    "updatedAt": "2026-12-25T21:03:46Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2682)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51846788436"
+   },
+   {
     "databaseId": 51844518944,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(ledger): 483 제외 장부에 시설 유형과 걸린 낱말 남기기 (migration 214, 운영 미적용) (#2…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51843000209"
-   },
-   {
-    "databaseId": 51841280072,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T20:08:59Z",
-    "updatedAt": "2026-12-25T20:14:08Z",
-    "headBranch": "automation/findings-docs-auto-51839660769",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51841280072"
-   },
-   {
-    "databaseId": 51840725364,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T20:04:21Z",
-    "updatedAt": "2026-12-25T20:11:07Z",
-    "headBranch": "feat/ledger-483-evidence-1226",
-    "displayTitle": "feat(ledger): 483 제외 장부에 시설 유형과 걸린 낱말 남기기 (migration 214, 운영 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51840725364"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51847697528,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T21:03:48Z",
+    "updatedAt": "2026-12-25T21:04:20Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51847697528"
+   },
+   {
     "databaseId": 51844699166,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835752303"
-   },
-   {
-    "databaseId": 51816541823,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T16:44:14Z",
-    "updatedAt": "2026-12-25T16:44:36Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51816541823"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T02:12:48Z",
+ "generated_at": "2026-12-25T02:26:27Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51708934022,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T02:23:45Z",
+    "updatedAt": "2026-12-25T02:23:53Z",
+    "headBranch": "claude/privacy-search-terms-1225",
+    "displayTitle": "docs(privacy): 사이트 안 검색어 개정 예고 초안 (대표 승인 전 합치지 않음)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51708934022"
+   },
+   {
+    "databaseId": 51708933664,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-25T02:23:45Z",
+    "updatedAt": "2026-12-25T02:24:07Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2627)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51708933664"
+   },
+   {
+    "databaseId": 51707577626,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-25T02:13:17Z",
+    "updatedAt": "2026-12-25T02:23:59Z",
+    "headBranch": "main",
+    "displayTitle": "EU GMP 조항: 사람이 고른 같은 요구 지적 + 다른 기관의 같은 요구 (#2614)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51707577626"
+   },
+   {
     "databaseId": 51705719528,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/search-term-log-1225",
     "displayTitle": "feat(search): 사이트 안 검색어를 날짜별 합계로 모은다 (213, 기본 꺼짐·운영 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51705674050"
-   },
-   {
-    "databaseId": 51705661922,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T01:58:23Z",
-    "updatedAt": "2026-12-25T02:07:02Z",
-    "headBranch": "feat/ncr-split-1225",
-    "displayTitle": "EU·MHRA 부적합 문서: 결함별로 담는 규칙·기관이 적은 개수 화면·적용 도구(기본 미리보기)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51705661922"
-   },
-   {
-    "databaseId": 51705658828,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T01:58:21Z",
-    "updatedAt": "2026-12-25T02:06:47Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2623)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51705658828"
-   },
-   {
-    "databaseId": 51705638072,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T01:58:11Z",
-    "updatedAt": "2026-12-25T02:04:41Z",
-    "headBranch": "claude/eu-annex1-cases-1225",
-    "displayTitle": "EU GMP 조항: 사람이 고른 같은 요구 지적 + 다른 기관의 같은 요구",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51705638072"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51708965144,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T02:24:00Z",
+    "updatedAt": "2026-12-25T02:26:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51708965144"
+   },
+   {
     "databaseId": 51706757522,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51700649251"
-   },
-   {
-    "databaseId": 51696541906,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T00:47:09Z",
-    "updatedAt": "2026-12-25T00:48:37Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51696541906"
    }
   ],
   "grm-findings-translate-apply.yml": [

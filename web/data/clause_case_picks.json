@@ -4177,6 +4177,181 @@
   "eu_gmp/annex1/glossary": {
    "picks": []
   },
+  "eu_gmp/annex11/1": {
+   "picks": []
+  },
+  "eu_gmp/annex11/10": {
+   "picks": []
+  },
+  "eu_gmp/annex11/11": {
+   "picks": [
+    {
+     "finding_id": "finding-b319504055654bf47731f643",
+     "quote": "제조 분야 기타 지적사항으로, [별표 1] 제6.6호에 따라 컴퓨터시스템을 정기적으로 평가하도록 요구되었다.",
+     "why": "컴퓨터화 시스템을 주기적으로 평가해 유효한 상태를 확인할 것 ↔ 컴퓨터시스템을 정기적으로 평가하라고 지적했다.",
+     "fp": "68ff09b5be20",
+     "fp_ko": "fe8733224dee"
+    }
+   ]
+  },
+  "eu_gmp/annex11/12-1": {
+   "picks": [
+    {
+     "finding_id": "finding-80bc50309f6c08971dc60790",
+     "quote": "the sharing of usernames and passwords that are used to gain access to your electronic computerized system for GMP analysis",
+     "why": "접근을 허가된 사람으로 제한할 것 ↔ 시험 전산 시스템의 사용자명·비밀번호를 여럿이 함께 썼다.",
+     "quote_ko": "GMP 분석을 위한 전자 컴퓨터화 시스템 접근에 사용되는 사용자명과 비밀번호를 공유하는 것과 관련된 중대한 데이터 완전성(data integrity) 위반을 귀사 시설에서 관찰했다.",
+     "fp": "59fbf665614c",
+     "fp_ko": "af450fe05626"
+    },
+    {
+     "finding_id": "finding-4b4a0311cfc9a4964370aea8",
+     "quote": "you did not establish unique usernames and passwords, and laboratory staff had administrator rights allowing uncontrolled access to delete or modify",
+     "why": "접근을 허가된 사람으로 제한할 것 ↔ 고유 계정이 없고 시험실 직원이 관리자 권한으로 파일을 삭제·수정할 수 있었다.",
+     "quote_ko": "귀사는 고유한 사용자 이름과 비밀번호를 설정하지 않았고, 시험실 직원이 관리자 권한을 가지고 있어 고성능 액체 크로마토그래피(HPLC), 가스 크로마토그래피(GC), 푸리에 변환 적외선 분광법(FTIR) 파일을 관리 없이 삭제하거나 수정할 수 있었다.",
+     "fp": "1df7345ded4c",
+     "fp_ko": "d681d579d997"
+    },
+    {
+     "finding_id": "finding-660610630087dd7a6b757b5c",
+     "quote": "[시설장비·기타] [별표1] 2.2 권한이 있는 작업원에게만 컴퓨터화 시스템의 접근을 허용하고, 접근 권한의 생성·변경 및 삭제를 기록할 것.",
+     "why": "접근을 허가된 사람으로 제한할 것 ↔ 권한 있는 작업원만 접근하게 하고 권한 변경을 기록하라고 지적했다.",
+     "fp": "236dd252f4dc",
+     "fp_ko": "008db5fc47ab"
+    }
+   ]
+  },
+  "eu_gmp/annex11/14": {
+   "picks": [
+    {
+     "finding_id": "finding-4b0608fad7e26d28654c3fdf",
+     "quote": "컴퓨터시스템에 사용자별로 유효한 전자서명(electronic signature)을 남길 것.",
+     "why": "전자서명은 자필서명과 같은 효력을 갖고 기록에 연결돼야 함 ↔ 사용자별로 유효한 전자서명을 남기라고 지적",
+     "fp": "bb94add2c8cc",
+     "fp_ko": "eefc1da3c27e"
+    },
+    {
+     "finding_id": "finding-86a4448bdcd2ae51ad101daa",
+     "quote": "The controls put in place for electronic signatures were inadequate.",
+     "why": "전자서명에 대한 요건 ↔ 전자서명에 둔 통제가 부적절하다고 지적",
+     "fp": "5b173e8782a0",
+     "fp_ko": "334341c0e86d"
+    },
+    {
+     "finding_id": "finding-75c9003ddc7856a6a0669943",
+     "quote": "you failed to validate electronic signatures used to approve analytical testing records for release testing of drugs",
+     "why": "전자서명은 회사 안에서 자필서명과 같은 효력을 가져야 함 ↔ 출하시험 기록 승인에 쓴 전자서명을 밸리데이션하지 않음",
+     "quote_ko": "귀사는 최소 2020년 1월부터 2021년 9월까지 수행한 의약품 출하시험의 분석 시험 기록을 승인하는 데 사용한 전자서명을 밸리데이션하지 않았다.",
+     "fp": "7d19137572ae",
+     "fp_ko": "cba3f5b791c0"
+    }
+   ]
+  },
+  "eu_gmp/annex11/15": {
+   "picks": []
+  },
+  "eu_gmp/annex11/16": {
+   "picks": []
+  },
+  "eu_gmp/annex11/3-1": {
+   "picks": []
+  },
+  "eu_gmp/annex11/4-4": {
+   "picks": []
+  },
+  "eu_gmp/annex11/4-6": {
+   "picks": []
+  },
+  "eu_gmp/annex11/5": {
+   "picks": []
+  },
+  "eu_gmp/annex11/6": {
+   "picks": []
+  },
+  "eu_gmp/annex11/7-1": {
+   "picks": [
+    {
+     "finding_id": "finding-64c46e64eccc8fed41a6170b",
+     "quote": "our investigators documented several chromatograph data files that could not be located in the storage folders on your GC computer.",
+     "why": "데이터를 손상에서 보호하고 보존 기간 동안 접근·정확성을 확인할 것 ↔ GC 데이터 파일 여러 건을 저장 폴더에서 찾을 수 없었다.",
+     "quote_ko": "실사 중 FDA 실사관은 GC 컴퓨터의 저장 폴더에서 찾을 수 없는 크로마토그래프 데이터 파일 여러 건을 확인했다.",
+     "fp": "8461d8f6ba3f",
+     "fp_ko": "61c570339a26"
+    },
+    {
+     "finding_id": "finding-f17bea76b7033549d6bd6c15",
+     "quote": "the data from the (b)(4) meter is automatically deleted when the laptop is shutdown, so no records were available to show that your QU reviewed this data.",
+     "why": "데이터를 손상에서 보호하고 보존 기간 동안 접근·정확성을 확인할 것 ↔ 노트북이 꺼지면 데이터가 자동 삭제되었다.",
+     "quote_ko": "(b)(4) 측정기의 데이터는 노트북이 종료되면 자동으로 삭제되어, QU가 이 데이터를 검토했음을 보여주는 기록이 없었다.",
+     "fp": "0bfd4bfd1462",
+     "fp_ko": "17c3114c2178"
+    },
+    {
+     "finding_id": "finding-9792214714cc4990d8ca5b86",
+     "quote": "our investigators could not review portions of humidity data between December 2022, and January 2023, because the raw data is not backed up and deleted every month.",
+     "why": "데이터를 손상에서 보호하고 보존 기간 동안 접근·정확성을 확인할 것 ↔ 습도 원자료를 백업하지 않고 매달 삭제해 검토할 수 없었다.",
+     "quote_ko": "원시 데이터가 백업되지 않고 매월 삭제되어, 실사관은 2022년 12월부터 2023년 1월 사이의 습도 데이터 일부를 검토할 수 없었다.",
+     "fp": "466c195fcb96",
+     "fp_ko": "1e58cd835346"
+    }
+   ]
+  },
+  "eu_gmp/annex11/9": {
+   "picks": [
+    {
+     "finding_id": "finding-3d03787380fef22af3decb85",
+     "quote": "Audit trail was disabled from chromatographic sequences in QC analysis.",
+     "why": "GMP 데이터의 변경·삭제를 감사추적으로 남기고 검토할 것 ↔ QC 크로마토그래피의 감사추적이 꺼져 있었다.",
+     "quote_ko": "QC 분석의 크로마토그래피 시퀀스에서 감사추적(audit trail)이 비활성화되어 있었다.",
+     "fp": "0f5af6deeb97",
+     "fp_ko": "492b2e7a280a"
+    },
+    {
+     "finding_id": "finding-509cc5f997b05feea604f7bf",
+     "quote": "your firm does not review audit trails and raw analytical data captured by these analytical instruments.",
+     "why": "감사추적은 정기적으로 검토할 것 ↔ 분석 장비의 감사추적을 검토하지 않았다.",
+     "quote_ko": "귀사가 이들 분석 장비가 수집한 감사추적과 원시 분석 데이터를 검토하지 않는다는 것이 실사에서 확인되었다.",
+     "fp": "cdeaf8beded5",
+     "fp_ko": "e2607bd80f3d"
+    },
+    {
+     "finding_id": "finding-5aaae8ecc902802b78fb492b",
+     "quote": "[기타] [별표1의2] 5 점검기록(Audit trail)이 생성되는 자동화장치의 목록을 관리하고, 점검기록(Audit trail)에 대한 검토를 주기적으로 실시할 것.",
+     "why": "감사추적은 정기적으로 검토할 것 ↔ 감사추적 대상 목록을 관리하고 주기적으로 검토하라고 지적했다.",
+     "fp": "5acd5d6af819",
+     "fp_ko": "538caf0ba79c"
+    }
+   ]
+  },
+  "eu_gmp/annex11/glossary": {
+   "picks": []
+  },
+  "eu_gmp/annex11/principle": {
+   "picks": [
+    {
+     "finding_id": "finding-c745f66dfd8f91bb338d5655",
+     "quote": "the ERP system was not indicated on the lists of computerized systems, and it was not validated",
+     "why": "적용 프로그램은 밸리데이션하고 IT 기반은 적격성평가할 것 ↔ ERP 시스템이 목록에 없고 밸리데이션되지 않았다.",
+     "quote_ko": "ERP 시스템이 전산화 시스템 목록에 기재되지 않았고 밸리데이션되지 않았으며, 실사 시점에 밸리데이션이 아직 시작되지 않았다.",
+     "fp": "20f1ff1e02ae",
+     "fp_ko": "96066cf6bf0b"
+    },
+    {
+     "finding_id": "finding-1610dfa5af40361d7f10b593",
+     "quote": "The calibration, inspection, and/or qualification of the equipment, including computerized systems, was inadequate. The electronic system was not validated for its intended use.",
+     "why": "적용 프로그램은 밸리데이션하고 IT 기반은 적격성평가할 것 ↔ 전산 시스템을 용도에 맞게 밸리데이션하지 않았다.",
+     "fp": "9f166ac661c7",
+     "fp_ko": "79427463495a"
+    },
+    {
+     "finding_id": "finding-8e40a58f0c19f7406cabe487",
+     "quote": "밸리데이션 종합계획서에 제조설비의 적격성평가 대상 및 주기가 설정되지 않았고, GC장비 응용프로그램이 컴퓨터시스템 밸리데이션 대상으로 설정되지 않았다.",
+     "why": "적용 프로그램은 밸리데이션하고 IT 기반은 적격성평가할 것 ↔ GC 응용프로그램이 컴퓨터시스템 밸리데이션 대상에 없었다.",
+     "fp": "a90a61571aca",
+     "fp_ko": "5153d18363fb"
+    }
+   ]
+  },
   "eu_gmp/annex13/2-1": {
    "picks": []
   },
@@ -4193,6 +4368,547 @@
      "fp_ko": "ea67a59e673c"
     }
    ]
+  },
+  "eu_gmp/annex15/1-1": {
+   "picks": []
+  },
+  "eu_gmp/annex15/1-3": {
+   "picks": [
+    {
+     "finding_id": "finding-0780249cd9ca55282e5ef9c4",
+     "quote": "Your firm’s QU failed to provide adequate quality review and approval for your (b)(4) tablet validation reports.",
+     "why": "밸리데이션 전 과정의 품질 감독 ↔ 품질부서가 오류·누락이 있는 밸리데이션 보고서를 검토·승인하면서 걸러내지 못함.",
+     "quote_ko": "귀사의 QU는 (b)(4) 정제 밸리데이션 보고서에 대해 적절한 품질 검토와 승인을 제공하지 않았다.",
+     "fp": "8fbc68282db0",
+     "fp_ko": "c654c59b2dc9"
+    }
+   ]
+  },
+  "eu_gmp/annex15/1-4": {
+   "picks": [
+    {
+     "finding_id": "finding-8e40a58f0c19f7406cabe487",
+     "quote": "밸리데이션 종합계획서에 제조설비의 적격성평가 대상 및 주기가 설정되지 않았고",
+     "why": "적격성평가·밸리데이션 프로그램의 핵심 요소를 VMP에 명확히 규정 ↔ VMP에 적격성평가 대상·주기와 CSV 대상이 빠짐.",
+     "fp": "a90a61571aca",
+     "fp_ko": "5153d18363fb"
+    }
+   ]
+  },
+  "eu_gmp/annex15/1-5": {
+   "picks": [
+    {
+     "finding_id": "finding-8e40a58f0c19f7406cabe487",
+     "quote": "밸리데이션 종합계획서에 제조설비의 적격성평가 대상 및 주기가 설정되지 않았고, GC장비 응용프로그램이 컴퓨터시스템 밸리데이션 대상으로 설정되지 않았다.",
+     "why": "VMP에 설비·시스템 현황과 (재)적격성평가 전략을 포함 ↔ VMP에 적격성평가 대상·주기와 CSV 대상이 설정되지 않음.",
+     "fp": "a90a61571aca",
+     "fp_ko": "5153d18363fb"
+    }
+   ]
+  },
+  "eu_gmp/annex15/1-7": {
+   "picks": [
+    {
+     "finding_id": "finding-2c763eec66ef16af44428370",
+     "quote": "The risk assessment QRM/EU2/061/2025 did not evaluate the need for revalidation of the Meropenem API manufacturing process",
+     "why": "변경으로 상황이 달라지면 밸리데이션 위험평가를 다시 수행 ↔ RABS 설치·충전라인 배치 변경 후 위험평가에서 재밸리데이션 필요성을 평가하지 않음.",
+     "quote_ko": "위험평가 QRM/EU2/061/2025는 신규 RABS 설치 및 충전 라인 배치 변경 이후 Meropenem API 제조 공정의 재밸리데이션 필요성을 평가하지 않았다.",
+     "fp": "5b3f6bbb7734",
+     "fp_ko": "ec549de83270"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-1": {
+   "picks": [
+    {
+     "finding_id": "finding-9d29ecac28cb25f325509700",
+     "quote": "your cleaning validation program did not adequately evaluate the remaining equipment used to manufacture API at your firm.",
+     "why": "모든 제품 접촉 설비의 세척 밸리데이션, 유사 설비는 대표 선정 근거 필요 ↔ 설비 한 계열만 밸리데이션하고 나머지는 평가하지 않았다.",
+     "quote_ko": "귀사의 세척 밸리데이션 프로그램은 귀사에서 API 제조에 사용되는 나머지 설비를 적절히 평가하지 않았다.",
+     "fp": "18b2f3eaef97",
+     "fp_ko": "03668f5afbc5"
+    },
+    {
+     "finding_id": "finding-a5182a1eb5b4de1652fbfd0f",
+     "quote": "제품과 접촉하는 모든 기구 및 도구에 대한 세척밸리데이션이 실시되지 않았다(별표 1 제6.4호, 제조, 기타).",
+     "why": "모든 제품 접촉 설비의 세척 밸리데이션 ↔ 접촉 기구·도구의 세척 밸리데이션을 하지 않았다.",
+     "fp": "e89a54d3e606",
+     "fp_ko": "be235deaf52c"
+    },
+    {
+     "finding_id": "finding-6f7252cc5b4909a81ff8f71b",
+     "quote": "Cleaning validation has not been conducted for indirect product contact parts",
+     "why": "모든 제품 접촉 설비의 세척 밸리데이션 ↔ 충전에 쓰는 간접 접촉 부품의 세척 밸리데이션이 없었다.",
+     "fp": "fe02cf093d0b",
+     "fp_ko": "4b8f4456a70f"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-10": {
+   "picks": [
+    {
+     "finding_id": "finding-6e0f2016bc0c54804d75dd9b",
+     "quote": "You also did not re-evaluate your cleaning validation program when introducing new drug products on shared manufacturing equipment",
+     "why": "최악 제품 선정 근거와 신규 제품의 영향 평가 ↔ 최악 제품을 쓰지 않았고 신규 제품 도입 때 재평가하지 않았다.",
+     "quote_ko": "공용 제조 설비에 신규 의약품을 도입할 때 세척 밸리데이션 프로그램을 재평가하지 않았고, 정기적인 세척 베리피케이션도 없다.",
+     "fp": "7b6021b64306",
+     "fp_ko": "c27e4f473412"
+    },
+    {
+     "finding_id": "finding-6dbdafe6df3ad34df9a321f5",
+     "quote": "the cleaning validation study did not include a determination of the worst-case drug product for this shared equipment",
+     "why": "최악 제품 선정 근거와 신규 제품의 영향 평가 ↔ 공용 설비의 최악 제품을 정하지 않았다.",
+     "quote_ko": "이 세척 밸리데이션 연구는 이 공용 설비에 대한 최악 조건(worst-case) 의약품의 결정을 포함하지 않았고, 연구 중 세척된 의약품이 무엇인지도 확인되지 않았다.",
+     "fp": "abcfa5549248",
+     "fp_ko": "e441c6b9359a"
+    },
+    {
+     "finding_id": "finding-69c2dc2282675e9558f16ddf",
+     "quote": "[제조·기타] [별표 1] 6.4 세척 밸리데이션(cleaning validation)에서 최악품목(worst case) 또는 대표장비 선정 시 과학적 근거를 제시할 것.",
+     "why": "최악 제품 선정 근거와 신규 제품의 영향 평가 ↔ 최악품목·대표장비 선정의 과학적 근거를 제시하라고 지적했다.",
+     "fp": "5ca6cb13b27c",
+     "fp_ko": "50530abb7792"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-11": {
+   "picks": [
+    {
+     "finding_id": "finding-df35f72f798280146f3eee84",
+     "quote": "세척밸리데이션 계획서에 검체 채취위치와 그 선정 이유가 명시되지 않았다(별표 1 제6.4호, 제조, 기타).",
+     "why": "계획서에 검체 채취 위치와 선정 근거, 합격기준을 정할 것 ↔ 계획서에 채취 위치와 선정 이유가 없었다.",
+     "fp": "2362d8a301f4",
+     "fp_ko": "7d732cbf3954"
+    },
+    {
+     "finding_id": "finding-26382c1c9340db70e0e9cff2",
+     "quote": "your cleaning validation study did not provide justification for the swab sampling locations",
+     "why": "계획서에 검체 채취 위치와 선정 근거, 합격기준을 정할 것 ↔ 스왑 채취 위치의 근거가 없었다.",
+     "quote_ko": "세척 밸리데이션 연구는 스왑 채취 위치에 대한 근거를 제시하지 않았고",
+     "fp": "84adf4e9af4a",
+     "fp_ko": "1613c04e1a56"
+    },
+    {
+     "finding_id": "finding-f537edeb28b920e8498af144",
+     "quote": "Sampling performed for microbial residues was identified to be from “different places” on the equipment and lacked specific sample locations and scientific rationale for their selection.",
+     "why": "계획서에 검체 채취 위치와 선정 근거, 합격기준을 정할 것 ↔ 미생물 잔류 검체의 위치와 선정 근거가 없었다.",
+     "quote_ko": "미생물 잔류물에 대한 시료 채취는 설비의 \"여러 곳\"에서 이루어진 것으로 확인되었고, 구체적인 시료 채취 위치와 그 선정에 대한 과학적 근거가 없었다.",
+     "fp": "c33522e31ed7",
+     "fp_ko": "69f370ce0b61"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-13": {
+   "picks": []
+  },
+  "eu_gmp/annex15/10-14": {
+   "picks": [
+    {
+     "finding_id": "finding-76b56e462bba5607c47fec2a",
+     "quote": "Cleaning to prevent cross contamination with potent ingredients on shared equipment is extremely difficult and unacceptable.",
+     "why": "세척이 효과적이지 않거나 적합하지 않으면 전용 설비 등 다른 조치를 할 것 ↔ 고활성 성분을 공용 설비에서 세척으로 관리하는 것은 받아들일 수 없다고 했다.",
+     "quote_ko": "공용 설비에서 고활성 성분에 의한 교차오염을 방지하도록 세척하는 것은 극히 어렵고 허용될 수 없다.",
+     "fp": "fc2d74180348",
+     "fp_ko": "1a47ed6f9b25"
+    },
+    {
+     "finding_id": "finding-1809409dac761d2916244ec9",
+     "quote": "It is unacceptable as a matter of CGMP to manufacture drugs using the same equipment that you use to manufacture these non-pharmaceutical products due to the risk of cross-contamination.",
+     "why": "세척이 효과적이지 않거나 적합하지 않으면 전용 설비 등 다른 조치를 할 것 ↔ 산업용 화학제품과 의약품을 같은 설비에서 제조했다.",
+     "quote_ko": "교차오염 위험이 있으므로, 이러한 비의약품 제조에 사용하는 것과 동일한 설비로 의약품을 제조하는 것은 CGMP상 용인될 수 없다.",
+     "fp": "1e01fd6e25c6",
+     "fp_ko": "f2917581cba5"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-15": {
+   "picks": [
+    {
+     "finding_id": "finding-bb2fd0cf88a2fe8222abd4fd",
+     "quote": "수동 세척 시 타당한 주기에 따른 세척 효율성 확인이 이루어지지 않았다(별표 1의2 제12.4호, 기타).",
+     "why": "수동 세척의 효과는 타당한 주기로 확인할 것 ↔ 타당한 주기의 세척 효율성 확인이 없었다.",
+     "fp": "5515dd9a05b1",
+     "fp_ko": "73c5ea82a881"
+    },
+    {
+     "finding_id": "finding-6f7252cc5b4909a81ff8f71b",
+     "quote": "the manual cleaning processes for the( D) (4} Itweezers and gaskets that are used in the filling(D) (4) which come into indirect contact with sterile components before filling have not been validated.",
+     "why": "수동 세척의 효과는 타당한 주기로 확인할 것 ↔ 핀셋·개스킷 수동 세척 공정을 밸리데이션하지 않았다.",
+     "fp": "fe02cf093d0b",
+     "fp_ko": "4b8f4456a70f"
+    },
+    {
+     "finding_id": "finding-18d557dbe967a5005f913c95",
+     "quote": "제조 분야 기타 지적사항([별표 1] 제12.4호): 수동으로 설비를 세척하는 경우 타당한 주기로 효율성을 검증할 수 있도록 방안을 마련하여 제출할 것.",
+     "why": "수동 세척의 효과는 타당한 주기로 확인할 것 ↔ 수동 세척 효율성을 타당한 주기로 검증할 방안을 내라고 지적했다.",
+     "fp": "8d2aa50b275b",
+     "fp_ko": "cd5e76af95bc"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-2": {
+   "picks": [
+    {
+     "finding_id": "finding-36d0c9bd90da9447e357d567",
+     "quote": "your cleaning validation program for the non-dedicated Unit (b)(4) Line (b)(4) relied exclusively on the visual inspection of (b)(4) to determine adequate cleaning.",
+     "why": "육안 검사만으로 합격 판정하지 말 것 ↔ 공용 라인의 세척 적절성을 육안 검사에만 의존했다.",
+     "quote_ko": "비전용(non-dedicated) Unit (b)(4) Line (b)(4)에 대한 세척 밸리데이션 프로그램은 세척의 적절성 판단을 전적으로 (b)(4)의 육안 검사에 의존했다.",
+     "fp": "44f29fff2a1b",
+     "fp_ko": "0e26105f4429"
+    },
+    {
+     "finding_id": "finding-96454a9f124dda7feaf7735c",
+     "quote": "Instead, you relied on visual inspection to determine cleanliness of your equipment",
+     "why": "육안 검사만으로 합격 판정하지 말 것 ↔ 잔류 허용기준 없이 육안 검사에 의존했다.",
+     "quote_ko": "대신 귀사는 설비의 청결 여부를 판단하기 위해 육안 검사에 의존했으며 세척 절차의 효과를 뒷받침하는 분석 데이터나 미생물 데이터를 제공하지 못했다.",
+     "fp": "b907d4cd15be",
+     "fp_ko": "13b22566479f"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-3": {
+   "picks": [
+    {
+     "finding_id": "finding-3886041df0109af48661dedb",
+     "quote": "Your firm failed to complete cleaning validation studies prior to release and distribution of (b)(4) batches of (b)(4) starting material from 2020 to 2022.",
+     "why": "밸리데이션이 끝나기 전에는 배치별 확인으로 설비가 깨끗함을 뒷받침할 것 ↔ 세척 밸리데이션을 마치기 전에 배치를 출하했다.",
+     "quote_ko": "귀사는 2020년부터 2022년까지 (b)(4) 출발물질 (b)(4) 의 (b)(4) 배치를 출하·유통하기 전에 세척 밸리데이션 시험을 완료하지 않았다.",
+     "fp": "af9e92d2dfb4",
+     "fp_ko": "7c0f44610bb6"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-4": {
+   "picks": []
+  },
+  "eu_gmp/annex15/10-5": {
+   "picks": [
+    {
+     "finding_id": "finding-43e0d51b542795890e6fadbf",
+     "quote": "you relied only on the viscosity of your multiple ophthalmic drug products to make the determination, omitting other factors that can make certain formulations harder to clean.",
+     "why": "세척에 영향을 주는 변동 요인을 평가해 최악조건을 정할 것 ↔ 점도만 보고 다른 요인을 빠뜨렸다.",
+     "quote_ko": "귀사는 여러 안과용 의약품의 점도에만 의존해 판단했으며 특정 제형을 세척하기 더 어렵게 만들 수 있는 다른 요인은 고려하지 않았다.",
+     "fp": "438393d09608",
+     "fp_ko": "f15c5d2e3864"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-6": {
+   "picks": [
+    {
+     "finding_id": "finding-26382c1c9340db70e0e9cff2",
+     "quote": "you did not establish a maximum allowed carryover limit in your cleaning validation study for the equipment used to manufacture peptide APIs, including semaglutide and tirzepatide.",
+     "why": "잔류 한도는 독성 평가에 근거해 정하고 문서화하며 세척제 한도도 둘 것 ↔ 독성 기반 최대 이월 허용량을 정하지 않았다.",
+     "quote_ko": "semaglutide와 tirzepatide를 포함한 펩타이드 API 제조 설비에 대한 세척 밸리데이션 연구에서 최대 허용 이월 한도를 설정하지 않았다",
+     "fp": "84adf4e9af4a",
+     "fp_ko": "1613c04e1a56"
+    },
+    {
+     "finding_id": "finding-ac001cc24668b664fbbe124c",
+     "quote": "absence of toxicological evaluation of the multi production facility",
+     "why": "잔류 한도는 독성 평가에 근거해 정하고 문서화하며 세척제 한도도 둘 것 ↔ 다품목 시설의 독성 평가가 없었다.",
+     "quote_ko": "다품목 생산 시설에 대한 독성학적 평가 부재",
+     "fp": "5310223a55be",
+     "fp_ko": "cd6d60d4cd73"
+    },
+    {
+     "finding_id": "finding-b25ff2731294a2d9e84247b0",
+     "quote": "[밸리데이션 / 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 제6호 — 세척제 잔류량 검증을 포함하여 세척 밸리데이션(cleaning validation)을 적절하게 수행할 것.",
+     "why": "잔류 한도는 독성 평가에 근거해 정하고 문서화하며 세척제 한도도 둘 것 ↔ 세척제 잔류량 검증을 포함해 세척 밸리데이션을 하라고 지적했다.",
+     "fp": "d65b28037a19",
+     "fp_ko": "99984b287ebc"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-8": {
+   "picks": [
+    {
+     "finding_id": "finding-dd13a3c460c85187bc811b51",
+     "quote": "Your cleaning validation studies, for example, did not include swab recovery limits, dirty and clean hold times",
+     "why": "제조~세척, 세척~사용 사이 시간(DHT·CHT)을 고려해 정할 것 ↔ 밸리데이션에 오염·청정 유지 시간이 없었다.",
+     "quote_ko": "귀사의 세척 밸리데이션 연구에는 면봉 회수율 한도(swab recovery limits), 오염 후 및 세척 후 보관 시간(dirty and clean hold times), 일관성을 보장하기 위한 충분한 지침이 포함되어 있지 않았다.",
+     "fp": "3d825be5e3a6",
+     "fp_ko": "cbebed1df89e"
+    },
+    {
+     "finding_id": "finding-0c69307473a73ed60134f98f",
+     "quote": "기타 지적: [별표1의2]12.4에 따라 진동선별기의 세척 전 유지시간(Dirty Hold Time) 설정 근거를 마련할 것.",
+     "why": "제조~세척, 세척~사용 사이 시간(DHT·CHT)을 고려해 정할 것 ↔ 세척 전 유지시간의 설정 근거가 없었다.",
+     "fp": "0f035d0b4282",
+     "fp_ko": "05177dc4ceac"
+    },
+    {
+     "finding_id": "finding-3a85583c6bdd75226a67de12",
+     "quote": "Clean Hold Time (CHT) and Dirty Hold Time Study (DHT) for the following shared equipment (non-dedicated) that is used to manufacture : which was not based on the worst-case molecules.",
+     "why": "제조~세척, 세척~사용 사이 시간(DHT·CHT)을 고려해 정할 것 ↔ CHT·DHT 시험이 최악 물질에 근거하지 않았다.",
+     "fp": "3e4b31afea6e",
+     "fp_ko": "7c50e7828bc7"
+    }
+   ]
+  },
+  "eu_gmp/annex15/10-9": {
+   "picks": [
+    {
+     "finding_id": "finding-ea4263fd0d207480799fe0e2",
+     "quote": "캠페인 생산 시 종료 시점의 영향을 고려하여 최대 캠페인 생산기간을 근거로 한 세척밸리데이션이 실시되지 않았다(별표 1 제6.4호, 기타).",
+     "why": "캠페인 생산의 최대 기간·배치 수를 세척 밸리데이션의 근거로 할 것 ↔ 최대 캠페인 기간에 근거한 세척 밸리데이션이 없었다.",
+     "fp": "2c019441e7ff",
+     "fp_ko": "00ad86dbe1de"
+    },
+    {
+     "finding_id": "finding-9d29ecac28cb25f325509700",
+     "quote": "your cleaning validation (18PRO054) did not document or detail the campaign length evaluated for all equipment.",
+     "why": "캠페인 생산의 최대 기간·배치 수를 세척 밸리데이션의 근거로 할 것 ↔ 설비별로 평가한 캠페인 길이가 문서에 없었다.",
+     "quote_ko": "귀사의 세척 밸리데이션(18PRO054)은 모든 설비에 대해 평가한 캠페인 길이를 기록하거나 상세히 기술하지 않았다.",
+     "fp": "18b2f3eaef97",
+     "fp_ko": "03668f5afbc5"
+    }
+   ]
+  },
+  "eu_gmp/annex15/11-4": {
+   "picks": [
+    {
+     "finding_id": "finding-0a3df6dd86eebb22466e1c85",
+     "quote": "the potential impact of proposed changes on the quality of the intermediate or API is not adequately evaluated.",
+     "why": "계획된 변경의 품질 영향을 위험관리로 평가할 것 ↔ 제안된 변경의 영향을 충분히 평가하지 않았다.",
+     "fp": "1604cab6984e",
+     "fp_ko": "f2c3fd56aecb"
+    },
+    {
+     "finding_id": "finding-0acd136c975fa29f47923815",
+     "quote": "you replaced (b)(4) with (b)(4) , without appropriate documentation or a product risk assessment.",
+     "why": "변경의 영향을 위험관리로 평가할 것 ↔ 제품 위험평가 없이 원료를 바꿨다.",
+     "quote_ko": "(b)(4) 배치 (b)(4) 를 제조하면서 적절한 문서화나 제품 위험 평가 없이 (b)(4) 를 (b)(4) 로 대체했다.",
+     "fp": "9626a90fb760",
+     "fp_ko": "6ca81b3437dc"
+    },
+    {
+     "finding_id": "finding-437cdb91dced8063e81f9541",
+     "quote": "improper change management lacking sufficient level of detail, retrospective risk assessments missing major risks, and lack of evaluation of effect of major changes on the quality of the product;",
+     "why": "변경의 영향을 위험관리로 평가할 것 ↔ 위험평가가 주요 위험을 빠뜨렸고 중대 변경의 영향을 평가하지 않았다.",
+     "quote_ko": "충분한 상세 수준이 결여된 부적절한 변경 관리, 주요 위험이 누락된 소급적 위험평가, 주요 변경이 제품 품질에 미치는 영향 평가의 부재",
+     "fp": "9227e892fea1",
+     "fp_ko": "bfae3ed34cc2"
+    }
+   ]
+  },
+  "eu_gmp/annex15/11-5": {
+   "picks": [
+    {
+     "finding_id": "finding-1011ef7cf507cee12c95a442",
+     "quote": "The change control system was inadequate for ensuring changes are properly documented, evaluated, and/or approved.",
+     "why": "변경은 품질시스템에 따라 책임자가 승인해야 함 ↔ 변경관리 시스템이 문서화·평가·승인을 보장하지 못함",
+     "fp": "fdb30490f3e1",
+     "fp_ko": "7bed2acf3eae"
+    },
+    {
+     "finding_id": "finding-3113a22fcf5a12435c850a77",
+     "quote": "you removed the (b)(4) conductivity meters without a documented change control.",
+     "why": "변경은 책임자의 승인을 거쳐야 함 ↔ 문서화된 변경관리 없이 전도도 측정기를 제거",
+     "quote_ko": "귀사는 2011년경 문서화된 변경관리 없이 (b)(4) 전도도 측정기를 제거했다.",
+     "fp": "a433f57aecc3",
+     "fp_ko": "e2fe264dbb42"
+    },
+    {
+     "finding_id": "finding-771e01e6ea4fd5feab8cc3cb",
+     "quote": "This change was made without adequate change control evaluation to assess the impact on finished product quality.",
+     "why": "변경은 품질시스템 안에서 승인돼야 함 ↔ 처방 변경을 변경관리 평가 없이 시행",
+     "quote_ko": "이 변경은 완제품 품질에 미치는 영향을 평가하기 위한 적절한 변경관리 평가 없이 이루어졌다.",
+     "fp": "572d128e900d",
+     "fp_ko": "f713f92163c2"
+    }
+   ]
+  },
+  "eu_gmp/annex15/12": {
+   "picks": []
+  },
+  "eu_gmp/annex15/2-10": {
+   "picks": []
+  },
+  "eu_gmp/annex15/2-2": {
+   "picks": [
+    {
+     "finding_id": "finding-9276a134646390203aecfb9c",
+     "quote": "일부 적격성평가 보고서에 품질(보증)부서책임자의 서명이 누락된 것으로 확인되었다.",
+     "why": "적격성평가·밸리데이션 문서는 정해진 책임자가 승인 ↔ 일부 적격성평가 보고서에 품질부서책임자 서명이 없음.",
+     "fp": "ab456c08671d",
+     "fp_ko": "d3ea851fed1b"
+    },
+    {
+     "finding_id": "finding-d03592374ac3eede15bf398d",
+     "quote": "reports were only signed as prepared and approved in October 2024, even though you shipped batches of these (b)(4) products as early as May 2023.",
+     "why": "밸리데이션 문서의 승인 ↔ 제품을 출하하고 1년 넘게 지난 뒤에야 공정 밸리데이션 보고서에 서명·승인함.",
+     "quote_ko": "이 (b)(4) 건의 보고서는 귀사가 이들 (b)(4) 제품의 배치를 이미 2023년 5월부터 출하했음에도 2024년 10월에야 작성자 및 승인자 서명이 이루어졌다.",
+     "fp": "b6ff037dd36a",
+     "fp_ko": "3c72b16e4eac"
+    }
+   ]
+  },
+  "eu_gmp/annex15/2-6": {
+   "picks": []
+  },
+  "eu_gmp/annex15/2-7": {
+   "picks": []
+  },
+  "eu_gmp/annex15/2-8": {
+   "picks": [
+    {
+     "finding_id": "finding-f93f7881c4ed91d163ba5af6",
+     "quote": "Your process validation report was approved despite the confirmed OOS (b)(4) failure which your report stated could not be adequately investigated",
+     "why": "허용기준 미달 결과는 일탈로 기록해 충분히 조사 ↔ PPQ 배치의 OOS를 충분히 조사하지 못한 채 밸리데이션 보고서를 승인함.",
+     "quote_ko": "귀사의 공정 밸리데이션 보고서는 확인된 기준 일탈(OOS) (b)(4) 부적합이 있었음에도 승인되었으며, 귀사의 보고서는 남은 (b)(4)이 정제 제조에 소모되어 이를 적절히 조사할 수 없었다고 기재했다.",
+     "fp": "2a5785e28485",
+     "fp_ko": "0fa6520c7b62"
+    },
+    {
+     "finding_id": "finding-fd609fd03948cb2ecdee0190",
+     "quote": "For the two validation batches where cleaning validation swab samples were collected, OOS results for residual of active pharmaceutical ingredients were not adequately investigated.",
+     "why": "허용기준 미달은 충분히 조사 ↔ 세척 밸리데이션 배치에서 나온 잔류 OOS를 충분히 조사하지 않음.",
+     "quote_ko": "세척 밸리데이션 스왑 시료를 채취한 두 밸리데이션 배치에서, 원료의약품(API) 잔류량에 대한 기준일탈(OOS)가 적절히 조사되지 않았다.",
+     "fp": "e71cd674f848",
+     "fp_ko": "075ca6ba90e7"
+    },
+    {
+     "finding_id": "finding-a92e14fd03c42e7ce0e3f0c1",
+     "quote": "Despite obtaining failing data, you approved the qualification study",
+     "why": "기준 미달 결과를 조사하고 밸리데이션에 미치는 영향을 검토 ↔ 성능적격성평가 시료 대부분이 규격에 미달했는데도 평가를 승인함.",
+     "quote_ko": "불합격 데이터를 얻었음에도 귀사는 (b)(4) 에 적격성평가 연구를 승인했다.",
+     "fp": "7c22065deeb8",
+     "fp_ko": "3258c546553e"
+    }
+   ]
+  },
+  "eu_gmp/annex15/2-9": {
+   "picks": [
+    {
+     "finding_id": "finding-e4c8ac46b71a2e83a83e73ec",
+     "quote": "This OOS and failure of the fourth process validation batch was not referenced or discussed in the validation summary report or addendum.",
+     "why": "결과를 허용기준에 대비해 요약·결론 ↔ 실패한 4번째 밸리데이션 배치를 요약보고서에 언급하지 않음.",
+     "quote_ko": "이 OOS와 네 번째 공정 밸리데이션 배치의 실패는 밸리데이션 요약 보고서나 부록에 언급되거나 논의되지 않았다.",
+     "fp": "18ae5d9c40fe",
+     "fp_ko": "239e96fda6f5"
+    },
+    {
+     "finding_id": "finding-db65391002c7c59c0fd6290d",
+     "quote": "included only API concentration and microbiology test results but did not include results for any other critical quality attributes.",
+     "why": "결과를 허용기준에 대비해 보고 ↔ 밸리데이션 보고서에 농도·미생물 외 다른 중요 품질특성 결과가 없음.",
+     "quote_ko": "\"Epionce Purifying Wash Blemish Tx\"에 대한 공정 밸리데이션 보고서 PV02.002R001은 API 농도와 미생물 시험 결과만 포함하고 다른 핵심 품질 특성의 결과는 포함하지 않았다.",
+     "fp": "03d8a8379248",
+     "fp_ko": "1905a07df426"
+    },
+    {
+     "finding_id": "finding-0780249cd9ca55282e5ef9c4",
+     "quote": "your QU approved validation reports for varying strengths stating no deviations were recorded in the execution of the validation protocols.",
+     "why": "결과를 정확히 보고하고 결론 ↔ 보고서에는 일탈이 없다고 적었으나 실제로는 함량 시험 실패와 필수 계산 누락이 있었음.",
+     "quote_ko": "QU는 밸리데이션 프로토콜 수행 중 일탈이 기록되지 않았다고 기재된 여러 함량의 밸리데이션 보고서를 승인했다.",
+     "fp": "8fbc68282db0",
+     "fp_ko": "c654c59b2dc9"
+    }
+   ]
+  },
+  "eu_gmp/annex15/3-1": {
+   "picks": []
+  },
+  "eu_gmp/annex15/3-10": {
+   "picks": []
+  },
+  "eu_gmp/annex15/3-12": {
+   "picks": []
+  },
+  "eu_gmp/annex15/3-13": {
+   "picks": []
+  },
+  "eu_gmp/annex15/3-14": {
+   "picks": [
+    {
+     "finding_id": "finding-956e5b4f38fa86c33f221ac1",
+     "quote": "[별표 1] 2.1에 따라 적격성평가(qualification) 수행 시 작동 범위를 포함하여 실시할 것을 요구했다.",
+     "why": "적격성 시험은 의도한 공정의 운전 범위를 포함 ↔ 작동 범위를 포함해 적격성평가를 하라는 지적.",
+     "fp": "0d1ada6bce1e",
+     "fp_ko": "86bec3695fd6"
+    },
+    {
+     "finding_id": "finding-7c4da6ba80acc9f9d20bef0b",
+     "quote": "장비의 가동범위를 모두 포함하여 적격성평가(qualification)를 실시해야 한다.",
+     "why": "적격성 시험은 운전 범위를 포함 ↔ 장비의 가동범위를 모두 포함해 적격성평가를 하지 않음.",
+     "fp": "408a851baf26",
+     "fp_ko": "aaf44d85f999"
+    },
+    {
+     "finding_id": "finding-d54ea83d7d38c69c0f41b68a",
+     "quote": "제조설비 적격성평가 시 모든 운전조건이 포함되지 않았다(별표 1 제2.1호, 시설장비, 기타).",
+     "why": "적격성 시험은 운전 범위를 포함 ↔ 제조설비 적격성평가에 모든 운전조건이 포함되지 않음.",
+     "fp": "4d2e2a503401",
+     "fp_ko": "c54de04271a4"
+    }
+   ]
+  },
+  "eu_gmp/annex15/3-2": {
+   "picks": []
+  },
+  "eu_gmp/annex15/3-3": {
+   "picks": []
+  },
+  "eu_gmp/annex15/4-2": {
+   "picks": [
+    {
+     "finding_id": "finding-155d704946ba41b929cde945",
+     "quote": "제조설비 재적격성평가(requalification) 실시 주기의 근거자료를 마련할 것이 지적되었다.",
+     "why": "재적격성평가 주기는 근거가 있어야 함 ↔ 제조설비 재적격성평가 주기의 근거자료가 없음.",
+     "fp": "5c976d9ac750",
+     "fp_ko": "685e71ea848a"
+    },
+    {
+     "finding_id": "finding-8bace3b4209b33c43fa7ced9",
+     "quote": "설비(계측기)의 교정 관리 절차와 재적격성 평가 주기 설정의 타당성을 마련하도록 요구되었다.",
+     "why": "재적격성평가 주기의 타당성 ↔ 설비(계측기) 재적격성평가 주기 설정의 타당성을 마련하라는 지적.",
+     "fp": "bd6ed822c765",
+     "fp_ko": "473ae6b0e375"
+    },
+    {
+     "finding_id": "finding-5006fd6c37117d80a1db2a4c",
+     "quote": "제조설비 적격성평가(qualification) 절차 및 주기를 타당하게 설정할 것.",
+     "why": "재적격성평가 주기를 근거 있게 정함 ↔ 제조설비 적격성평가 절차·주기가 타당하게 설정되지 않음.",
+     "fp": "9fd843a77679",
+     "fp_ko": "e4c6d85b9711"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-1": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-10": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-11": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-12": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-14": {
+   "picks": [
+    {
+     "finding_id": "finding-08580b4eeb53333a43875dea",
+     "quote": "the three validation batches were released on 01/03/2026 destined for Bangladesh, too. Veterinary medicinal products manufactured in the unauthorised facility",
+     "why": "출하하는 밸리데이션 배치는 GMP와 허가 조건을 준수 ↔ 허가받지 않은 시설에서 만든 밸리데이션 3개 배치를 출하함.",
+     "quote_ko": "파일럿 배치는 03/11/2025에 방글라데시행으로 출고 승인되었고, 밸리데이션 배치 3개도 01/03/2026에 방글라데시행으로 출고 승인되었다.",
+     "fp": "c584d8009790",
+     "fp_ko": "ccf95e681225"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-16": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-17": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-2-1": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-2-2": {
+   "picks": []
   },
   "eu_gmp/annex15/5-20": {
    "picks": [
@@ -4213,6 +4929,337 @@
      "fp_ko": "075ca6ba90e7"
     }
    ]
+  },
+  "eu_gmp/annex15/5-21": {
+   "picks": [
+    {
+     "finding_id": "finding-d03592374ac3eede15bf398d",
+     "quote": "the establishment of appropriate critical process parameters, adequate sampling instructions, and acceptance criteria.",
+     "why": "프로토콜·근거에 CPP와 허용기준을 정함 ↔ 밸리데이션 문서에 중요 공정변수, 검체채취 지시, 허용기준이 충분히 없음.",
+     "quote_ko": "실사 중 제공된 공정 밸리데이션 보고서에는 사용 설비의 완전한 목록, 적절한 중요 공정 변수의 설정, 적절한 샘플링 지시, 판정 기준 같은 충분한 세부 내용이 없었다.",
+     "fp": "b6ff037dd36a",
+     "fp_ko": "3c72b16e4eac"
+    },
+    {
+     "finding_id": "finding-7e6089aa405fc4c6ff68e0f3",
+     "quote": "공정밸리데이션에 중요품질속성(CQA)에 관한 사항을 포함하여 관리할 것.",
+     "why": "밸리데이션 프로토콜에 CQA를 정의 ↔ 공정밸리데이션에 중요품질속성이 반영되지 않음.",
+     "fp": "bb72cc4addf5",
+     "fp_ko": "614ff5c27182"
+    },
+    {
+     "finding_id": "finding-cd2df719c73f1be14cffb412",
+     "quote": "failed to establish acceptance criteria for intra- and inter-batch variation.",
+     "why": "CQA의 허용기준을 정함 ↔ PPQ에서 배치 내·배치 간 편차의 허용기준을 정하지 않음.",
+     "quote_ko": "(b)(4) Injection USP (b)(4) mg/vial의 PPQ 연구는 배치 내 및 배치 간 변동에 대한 허용 기준을 설정하지 않았다.",
+     "fp": "29bdc6d03f53",
+     "fp_ko": "5e2428876116"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-22": {
+   "picks": [
+    {
+     "finding_id": "finding-9c3a34f2cb28eedc1020149d",
+     "quote": "lacked microbiological testing and the active ingredient specification in the protocol did not accurately reflect your current process.",
+     "why": "프로토콜에 공정 설명·시험 항목을 포함 ↔ 밸리데이션 프로토콜에 미생물 시험이 없고 주성분 규격이 현행 공정과 다름.",
+     "quote_ko": "귀사의 (b)(4) 의약품에 대한 공정 밸리데이션 프로토콜에는 미생물 시험이 없었고, 프로토콜의 주성분 규격은 귀사의 현재 공정을 정확히 반영하지 않았다.",
+     "fp": "bcb4a5454b32",
+     "fp_ko": "15b6e6cf0431"
+    },
+    {
+     "finding_id": "finding-3e624d56a3984894c77da7be",
+     "quote": "your process validation lacked a scientific rationale for not including the smallest batch size your firm manufactures, a defined sampling plan for each stage",
+     "why": "프로토콜에 검체채취 계획과 그 근거 등을 포함 ↔ 단계별 검체채취 계획과 원료 시험 요건이 정해지지 않음.",
+     "quote_ko": "귀사의 공정 밸리데이션에는 귀사가 제조하는 가장 작은 배치 크기를 포함하지 않은 데 대한 과학적 근거, 각 단계별로 정의된 샘플링 계획, 사용한 원료에 대한 시험 요건이 없었다.",
+     "fp": "537248d800d4",
+     "fp_ko": "608d5828ebcd"
+    },
+    {
+     "finding_id": "finding-7db326c79865049183afaf8e",
+     "quote": "현재의 공정검사 방법과 상이한 공정 밸리데이션에 대하여 조치할 것\n- 공정 밸리데이션 계획서 및 보고서를 상세히 작성할 것",
+     "why": "프로토콜·보고서에 정해진 항목을 담아야 함 ↔ 공정 밸리데이션 계획서·보고서가 상세하지 않음.",
+     "quote_ko": "현재의 공정검사 방법과 상이한 공정 밸리데이션에 대하여 조치할 것\n- 공정 밸리데이션 계획서 및 보고서를 상세히 작성할 것",
+     "fp": "6b41ba12431f",
+     "fp_ko": "8157f88b4a5a"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-23": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-27": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-3": {
+   "picks": [
+    {
+     "finding_id": "finding-26382c1c9340db70e0e9cff2",
+     "quote": "you manufactured and distributed two batches of semaglutide API to the U.S. market despite having conducted no process validation.",
+     "why": "시판 출하 전에 공정의 견고성을 입증(예측적 밸리데이션) ↔ 공정 밸리데이션 없이 원료 2개 배치를 제조해 출하함.",
+     "quote_ko": "공정 밸리데이션을 전혀 수행하지 않은 채 semaglutide API 2개 배치를 미국 시장에 제조·유통했다.",
+     "fp": "84adf4e9af4a",
+     "fp_ko": "1613c04e1a56"
+    },
+    {
+     "finding_id": "finding-bb01e183bf92bd6cb73063cd",
+     "quote": "before the process validation was completed, as required in your SOP KHIL/RB/QA/081 “Process Validation.”",
+     "why": "출하 전에 밸리데이션 완료 ↔ 공정 밸리데이션이 끝나기 전에 완제 배치를 출하함.",
+     "quote_ko": "귀사의 QU는 SOP KHIL/RB/QA/081 \"Process Validation\"이 요구하는 공정 밸리데이션이 완료되기 전에 Equate Hydration Polyethylene Glycol 400 and Propylene Glycol Eye Drops (b)(4)의 의약품 배치를 출하 승인했다.",
+     "fp": "bdda7678973c",
+     "fp_ko": "4ee3f9e37a05"
+    },
+    {
+     "finding_id": "finding-f93bcf9b46d90bdb17f81ddf",
+     "quote": "공정밸리데이션(process validation) 실시시기에 따른 분류에 회고적 밸리데이션(retrospective validation)을 규정하고 있는 것으로 확인되었다.",
+     "why": "회고적 밸리데이션은 더 이상 인정하지 않음 ↔ 사내 규정의 밸리데이션 분류에 회고적 밸리데이션이 남아 있음.",
+     "fp": "1310344053b5",
+     "fp_ko": "e3b49ff9cf7a"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-32": {
+   "picks": [
+    {
+     "finding_id": "finding-5f47db1027bfd488b0b1a8f0",
+     "quote": "you do not have a rigorous ongoing program to monitor process control to ensure stable manufacturing operations and consistent drug quality.",
+     "why": "생애주기 동안 지속적 공정 검증으로 밸리데이션 상태를 뒷받침 ↔ 공정관리를 지속적으로 모니터링하는 프로그램이 없음.",
+     "quote_ko": "귀사는 여러 국소용 OTC 의약품에 대해 적절한 공정 성능 적격성평가(PPQ) 연구를 완료하지 않았으며, 안정적인 제조 작업과 일관된 의약품 품질을 보장하기 위해 공정 관리를 모니터링하는 엄격한 지속적 프로그램이 없다.",
+     "fp": "48001f4f3127",
+     "fp_ko": "b77bd924f0b8"
+    },
+    {
+     "finding_id": "finding-cb1f5a0a3821614e21f3a589",
+     "quote": "you did not have an ongoing program for monitoring process control to ensure stable manufacturing operations and consistent drug quality.",
+     "why": "지속적 공정 검증으로 밸리데이션 상태를 뒷받침 ↔ 공정관리를 지속적으로 모니터링하는 프로그램이 없음.",
+     "quote_ko": "더욱이 귀사에는 안정적인 제조 작업과 일관된 의약품 품질을 보장하기 위한 공정 관리 모니터링의 지속 프로그램이 없었다.",
+     "fp": "397f0f6d4f50",
+     "fp_ko": "9da6e1df55a9"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-4": {
+   "picks": []
+  },
+  "eu_gmp/annex15/5-5": {
+   "picks": [
+    {
+     "finding_id": "finding-7bf1f2fe455471de5c786426",
+     "quote": "공정 밸리데이션(process validation)에서 기존 밸리데이션 결과를 준용하는 경우 타당한 근거를 마련할 것.",
+     "why": "기존 지식·밸리데이션을 근거로 배치 수를 줄이려면 타당성 필요 ↔ 기존 밸리데이션 결과를 준용하면서 근거가 부족함.",
+     "fp": "7e6f05935097",
+     "fp_ko": "c6bdd7f1cff0"
+    },
+    {
+     "finding_id": "finding-a0e035a8485b53b92cd5b138",
+     "quote": "The qualification documentation does not provide adequate scientific justification for this limited (b)(4) approach.",
+     "why": "용량·배치 크기·용기 유형의 브래케팅은 타당성이 있어야 함 ↔ 충전기 적격성평가에 제한적 대표 방식을 쓰면서 과학적 근거가 없음.",
+     "quote_ko": "적격성평가 문서는 이처럼 제한적인 (b)(4) 접근법에 대한 적절한 과학적 타당성을 제시하지 않는다.",
+     "fp": "db3cf1d4648b",
+     "fp_ko": "f2af9c657f28"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-7": {
+   "picks": [
+    {
+     "finding_id": "finding-af43d5473ef14e8943c61a3c",
+     "quote": "공정밸리데이션 수행 시 중요 품질특성(CQA) 항목이 포함되지 않았다(별표 1 제6.2호, 제조, 기타).",
+     "why": "중요 품질특성이 일관되게 충족됨을 확인 ↔ 공정 밸리데이션에 CQA 항목이 빠짐.",
+     "fp": "d03ba623c15b",
+     "fp_ko": "e20e90bad82a"
+    },
+    {
+     "finding_id": "finding-db65391002c7c59c0fd6290d",
+     "quote": "a meaningful evaluation of these critical control parameters was not included in your validation report.",
+     "why": "중요 품질특성·공정변수가 일관되게 충족됨을 확인 ↔ 밸리데이션 보고서에 중요 관리변수의 평가가 없음.",
+     "quote_ko": "그러나 이러한 핵심 관리 파라미터에 대한 유의미한 평가는 밸리데이션 보고서에 포함되지 않았다.",
+     "fp": "03d8a8379248",
+     "fp_ko": "1905a07df426"
+    },
+    {
+     "finding_id": "finding-d03592374ac3eede15bf398d",
+     "quote": "lacked sufficient detail, such as a complete list of the equipment used, the establishment of appropriate critical process parameters",
+     "why": "중요 공정변수와 품질특성의 설정·문서화 ↔ 밸리데이션 보고서에 적절한 중요 공정변수 설정이 없음.",
+     "quote_ko": "실사 중 제공된 공정 밸리데이션 보고서에는 사용 설비의 완전한 목록, 적절한 중요 공정 변수의 설정, 적절한 샘플링 지시, 판정 기준 같은 충분한 세부 내용이 없었다.",
+     "fp": "b6ff037dd36a",
+     "fp_ko": "3c72b16e4eac"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-8": {
+   "picks": [
+    {
+     "finding_id": "finding-070638623beb1f9abfb83082",
+     "quote": "you increased the commercial production batch size and released drug product without appropriate validation.",
+     "why": "밸리데이션 배치는 상업 생산 규모와 같아야 함 ↔ 상업 생산 배치 크기를 늘리고 적절한 밸리데이션 없이 출하함.",
+     "quote_ko": "귀사는 상업 생산 배치 크기를 늘리고도 적절한 밸리데이션 없이 의약품을 출하 승인했다.",
+     "fp": "185a9edb1c34",
+     "fp_ko": "ba6dd010c2d0"
+    },
+    {
+     "finding_id": "finding-b899e33e684f9e804577007b",
+     "quote": "establishing equivalency between your validation data from 2017 and your current manufacturing process, including the difference in batch size.",
+     "why": "밸리데이션 배치 크기는 상업 배치와 같거나 근거 필요 ↔ 과거 밸리데이션 자료와 현행 공정의 배치 크기 차이에 대한 동등성 평가가 없음.",
+     "quote_ko": "귀사는 이전에 소급 밸리데이션 보고서를 제공하겠다고 확약했으나, 현재까지 배치 크기 차이를 포함하여 2017년 밸리데이션 데이터와 현재 제조공정 간의 동등성을 확립하는 평가나 문서는 없는 것으로 보인다.",
+     "fp": "151a7a9c54e9",
+     "fp_ko": "0ceff4416069"
+    }
+   ]
+  },
+  "eu_gmp/annex15/5-9": {
+   "picks": [
+    {
+     "finding_id": "finding-f8cb01ab24e5a147bc83ab4a",
+     "quote": "Your firm had not adequately qualified equipment used to manufacture APIs and could not provide records confirming that your API manufacturing equipment would operate as intended.",
+     "why": "밸리데이션에 쓰는 설비는 적격, 시험법은 밸리데이션 ↔ 제조설비 적격성평가가 부족하고 시험법 밸리데이션·검증이 되지 않음.",
+     "quote_ko": "귀사는 API 제조에 사용하는 설비를 적절히 적격성평가하지 않았고, API 제조 설비가 의도한 대로 작동한다는 것을 확인하는 기록을 제시하지 못했다.",
+     "fp": "39f59cbb0125",
+     "fp_ko": "f0230cc9dd4e"
+    },
+    {
+     "finding_id": "finding-e981ff22fddb4d0c139df373",
+     "quote": "This equipment was never qualified according to your quality unit personnel. A non-validated Excel spreadsheet was utilized",
+     "why": "밸리데이션에 쓰는 설비·시스템은 적격해야 함 ↔ 밸리데이션 로트를 분석한 HPLC 장비가 적격성평가를 받지 않았고 계산 스프레드시트도 미밸리데이션.",
+     "quote_ko": "품질부서 담당자에 따르면 이 장비는 적격성평가를 받은 적이 없다.",
+     "fp": "e79a2b148353",
+     "fp_ko": "4d637fab02f8"
+    },
+    {
+     "finding_id": "finding-3e624d56a3984894c77da7be",
+     "quote": "You lacked qualification for major equipment, such as the (b)(4) tank",
+     "why": "공정 밸리데이션에 쓰는 설비는 적격해야 함 ↔ 주요 설비의 적격성평가가 없음.",
+     "quote_ko": "귀사는 (b)(4) 탱크, (b)(4) 기계, (b)(4) 등 주요 설비에 대한 적격성평가가 없었다.",
+     "fp": "537248d800d4",
+     "fp_ko": "608d5828ebcd"
+    }
+   ]
+  },
+  "eu_gmp/annex15/7-1": {
+   "picks": [
+    {
+     "finding_id": "finding-26b345565913bcd361c93bc7",
+     "quote": "You also failed to adequately qualify your drug packaging equipment.",
+     "why": "1차·2차 포장 설비의 적격성평가 ↔ 의약품 포장 설비를 충분히 적격성평가하지 않음.",
+     "quote_ko": "귀사는 의약품 포장 설비에 대한 적격성평가(qualification)도 적절히 수행하지 않았다.",
+     "fp": "a864fe095dad",
+     "fp_ko": "811cffee6d84"
+    },
+    {
+     "finding_id": "finding-c18d274c79886f448db6b855",
+     "quote": "Scale Automatic Weighing Machine (used for packaging the Glycerin Suppositories) have no records of qualification.",
+     "why": "포장 설비의 적격성평가 ↔ 포장에 쓰는 좌제 몰딩 프레스와 자동 저울의 적격성평가 기록이 없음.",
+     "fp": "2379d613ba1f",
+     "fp_ko": "3709529da4c3"
+    },
+    {
+     "finding_id": "finding-040d476452fb6adf4a65db4b",
+     "quote": "[별표 1] 2.1에 따라 연고충전기 적격성평가(qualification)를 재실시할 것.",
+     "why": "1차 포장(충전) 설비의 적격성평가 ↔ 연고충전기 적격성평가를 다시 하라는 지적.",
+     "fp": "1eba1202fb6b",
+     "fp_ko": "3698e46e94a8"
+    }
+   ]
+  },
+  "eu_gmp/annex15/7-2": {
+   "picks": [
+    {
+     "finding_id": "finding-bc56ec1266be16b4084600a2",
+     "quote": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가(qualification)를 실시할 것",
+     "why": "1차 포장 설비는 중요 공정변수의 운전 범위에서 적격성평가 ↔ 포장장비의 중요 공정변수를 반영한 적격성평가를 하지 않음.",
+     "quote_ko": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가(qualification)를 실시할 것",
+     "fp": "6b4a57724576",
+     "fp_ko": "c28495a71f24"
+    }
+   ]
+  },
+  "eu_gmp/annex15/8-1": {
+   "picks": [
+    {
+     "finding_id": "finding-64cecf6328de28bc963456c8",
+     "quote": "Your firm uses a (b)(4) water system that has not been appropriately qualified for use and failed to include appropriate monitoring or testing",
+     "why": "설치 뒤 용수·가스 등의 품질을 적격성평가로 확인할 것 ↔ 적격성평가를 하지 않은 용수 시스템을 사용했다.",
+     "quote_ko": "귀사는 사용에 대한 적격성 평가가 적절히 이루어지지 않았고 적절한 모니터링이나 시험도 포함하지 않은 (b)(4) 용수 시스템을 사용한다.",
+     "fp": "a7be24ab463a",
+     "fp_ko": "5b057c404b1a"
+    },
+    {
+     "finding_id": "finding-e426704a4237248893272eb9",
+     "quote": "validation of your water system has not been performed and you were unable to provide microbiological monitoring of water system before July 2021",
+     "why": "설치 뒤 용수·가스 등의 품질을 적격성평가로 확인할 것 ↔ 용수 시스템 밸리데이션을 실시하지 않았다.",
+     "quote_ko": "예를 들어 용수 시스템의 밸리데이션이 수행되지 않았고, 2021년 7월 이전의 용수 시스템 미생물 모니터링 자료를 제공하지 못했다.",
+     "fp": "f1e33e71830e",
+     "fp_ko": "5569748da3f0"
+    }
+   ]
+  },
+  "eu_gmp/annex15/9-1": {
+   "picks": [
+    {
+     "finding_id": "finding-1b4960f2f4f9013032b72f39",
+     "quote": "Analytical Test Methods and cleaning analytical methods are not validated and/or appropriately validated.",
+     "why": "세척 시험에 쓰는 분석법은 밸리데이션할 것 ↔ 세척 분석법이 밸리데이션되지 않았다.",
+     "fp": "43473b7592d1",
+     "fp_ko": "63c60359b2da"
+    },
+    {
+     "finding_id": "finding-43aaec2f9b6d72102c300d1e",
+     "quote": "[기타] [별표1의2] 12.4 진동선별기 세척 밸리데이션(cleaning validation) 시 사용한 검체 채취 방법의 회수율 및 주성분 잔류량 검증에 사용한 시험방법을 검증할 것.",
+     "why": "세척 밸리데이션 분석법의 밸리데이션 ↔ 검체 채취 회수율과 잔류량 시험방법을 검증하라고 지적했다.",
+     "fp": "8de48b4e5ea5",
+     "fp_ko": "31223cb53e36"
+    },
+    {
+     "finding_id": "finding-43e0d51b542795890e6fadbf",
+     "quote": "the (b)(4) compounding tank and product transfer line (b)(4) , used to formulate bulk ophthalmic drugs for filling on line (b)(4) , did not have recovery studies or limits of detection.",
+     "why": "세척 분석법은 검출한계를 갖추고 밸리데이션할 것 ↔ 회수율 시험과 검출한계가 없었다.",
+     "quote_ko": "(b)(4) 조제 탱크와 제품 이송 라인 (b)(4) 에는 회수율 연구나 검출한계가 없었다.",
+     "fp": "438393d09608",
+     "fp_ko": "f15c5d2e3864"
+    }
+   ]
+  },
+  "eu_gmp/annex15/9-2": {
+   "picks": [
+    {
+     "finding_id": "finding-406039ebd4a29d5ac618a7c9",
+     "quote": "you lacked method suitability studies for microbiological tests used on finished drug products",
+     "why": "제품 미생물시험법은 제품이 미생물 회수에 영향을 주지 않음을 확인할 것 ↔ 완제품 미생물시험의 시험법 적합성 시험이 없었다.",
+     "quote_ko": "귀사에는 완제의약품에 사용하는 미생물 시험의 시험법 적합성 시험(method suitability study)이 없었고",
+     "fp": "ac71c2ca1374",
+     "fp_ko": "e357fd9af6c7"
+    },
+    {
+     "finding_id": "finding-e2309c2cd51716bce483dee0",
+     "quote": "you could not provide evidence of method suitability for microbiological testing performed by your third-party laboratory.",
+     "why": "제품 미생물시험법은 제품이 미생물 회수에 영향을 주지 않음을 확인할 것 ↔ 위탁시험실 미생물시험의 적합성 근거가 없었다.",
+     "quote_ko": "귀사는 외부 시험실이 수행한 미생물 시험에 대한 시험법 적합성(method suitability)의 증거를 제공하지 못했다.",
+     "fp": "ca915cd99bd3",
+     "fp_ko": "dafa60e9ed10"
+    },
+    {
+     "finding_id": "finding-3fb5c29b2acfa45a62251f4d",
+     "quote": "has not been validated to determine whether the HCG formulation is bacteriostatic or fungistati c.",
+     "why": "제품 미생물시험법은 제품이 미생물 회수에 영향을 주지 않음을 확인할 것 ↔ 무균시험이 제형의 정균·정진균 작용 여부를 밸리데이션하지 않았다.",
+     "fp": "d6e5950b2e3a",
+     "fp_ko": "266a8afd5e66"
+    }
+   ]
+  },
+  "eu_gmp/annex15/9-3": {
+   "picks": [
+    {
+     "finding_id": "finding-3387ddc146381c459c95209f",
+     "quote": "The media used does not contain a neutralizing agent and operators were observed spraying (b)(4) near open plates.",
+     "why": "표면 미생물시험은 소독제가 회수를 방해하지 않음을 확인할 것 ↔ 배지에 중화제가 없는데 작업자가 평판 근처에 분무했다.",
+     "quote_ko": "사용된 배지는 중화제를 함유하지 않으며, 작업자가 열린 평판 근처에 (b)(4) 를 분무하는 것이 관찰되었다.",
+     "fp": "cb057021e8b4",
+     "fp_ko": "b622ecc71c01"
+    }
+   ]
+  },
+  "eu_gmp/annex15/principle": {
+   "picks": []
   },
   "eu_gmp/annex2/8": {
    "picks": [
@@ -4276,8 +5323,57 @@
     }
    ]
   },
+  "eu_gmp/ch1/1-2": {
+   "picks": []
+  },
+  "eu_gmp/ch1/1-4": {
+   "picks": []
+  },
+  "eu_gmp/ch1/1-8": {
+   "picks": []
+  },
+  "eu_gmp/ch1/1-9": {
+   "picks": []
+  },
   "eu_gmp/ch2/2-7": {
    "picks": []
+  },
+  "eu_gmp/ch3/3-11": {
+   "picks": [
+    {
+     "finding_id": "finding-8ea045ff4a0a674b8a4e691c",
+     "quote": "Drains are not provided with an air break or other mechanical device to prevent back-siphonage where connected directly with a sewer.",
+     "why": "배수구는 적절한 크기와 트랩을 갖출 것 ↔ 하수관에 직접 연결된 배수구에 역류 방지 장치가 없었다.",
+     "fp": "d9f42c9e5058",
+     "fp_ko": "982e0b7ba76c"
+    }
+   ]
+  },
+  "eu_gmp/ch3/3-14": {
+   "picks": [
+    {
+     "finding_id": "finding-7830e52dfbf9e7ac6e62d049",
+     "quote": "Dust was inadequately contained during fabrication, packaging, and/or labelling.",
+     "why": "분진이 생기는 작업에는 교차오염 방지와 세척을 위한 조치를 할 것 ↔ 제조·포장 중 분진을 제대로 가두지 못했다.",
+     "fp": "942ba2da01bf",
+     "fp_ko": "5ced8fdc50b1"
+    },
+    {
+     "finding_id": "finding-1f1101814afc54ca8d1002ec",
+     "quote": "Manual loading of the compression equipment generated excessive dust and process interruptions, potentially compromising product quality.",
+     "why": "분진이 생기는 작업에는 교차오염 방지와 세척을 위한 조치를 할 것 ↔ 타정기 수동 투입으로 분진이 과도하게 발생했다.",
+     "quote_ko": "타정 설비의 수동 투입으로 과도한 분진과 공정 중단이 발생하여 제품 품질을 저해할 가능성이 있었다.",
+     "fp": "1745749e000c",
+     "fp_ko": "5f5946beea31"
+    },
+    {
+     "finding_id": "finding-0869f38ae5d8e732baf04eba",
+     "quote": "Air is recirculated to production areas, without adequate measures to control recirculation of dust.",
+     "why": "분진이 생기는 작업에는 교차오염 방지와 세척을 위한 조치를 할 것 ↔ 분진 재순환을 막는 조치 없이 공기를 생산 구역에 재순환했다.",
+     "fp": "e66806f0eba9",
+     "fp_ko": "61f8f099884a"
+    }
+   ]
   },
   "eu_gmp/ch3/3-21": {
    "picks": [
@@ -4357,6 +5453,79 @@
     }
    ]
   },
+  "eu_gmp/ch3/3-9": {
+   "picks": [
+    {
+     "finding_id": "finding-88121707b5c430035287cadc",
+     "quote": "revealed gaps in the ceiling that connect to the unclassified utility space, cracked and peeling surfaces on the floors and walls, flaking paint on the ceiling near air return vents",
+     "why": "노출 구역의 내부 표면은 매끄럽고 균열·틈이 없어야 함 ↔ 혼합실 천장의 틈, 바닥·벽의 균열과 벗겨짐이 있었다.",
+     "quote_ko": "비관리구역(unclassified) 유틸리티 공간과 연결되는 천장 틈, 균열 및 벗겨진 바닥·벽 표면, 공기 회수구 근처 천장의 페인트 박리",
+     "fp": "c60112435acb",
+     "fp_ko": "ba3653b02ebc"
+    },
+    {
+     "finding_id": "finding-e3144748848324e256d16aea",
+     "quote": "our investigators documented damage in the floors, ceilings, and walls in classified areas, including cracks and gaps that exposed the base materials underneath.",
+     "why": "노출 구역의 내부 표면은 매끄럽고 균열·틈이 없어야 함 ↔ 바닥·천장·벽에 균열과 틈이 있었다.",
+     "quote_ko": "또한 FDA 조사관은 등급 구역의 바닥, 천장, 벽에서 균열과 아래의 기초 재료를 노출시키는 틈을 포함한 손상을 문서화했다.",
+     "fp": "1f17de2d8e37",
+     "fp_ko": "96a55bc9c5c9"
+    },
+    {
+     "finding_id": "finding-4827ac703e38492e8f53e906",
+     "quote": "walls and ceilings do not allow a proper cleaning.",
+     "why": "노출 구역의 내부 표면은 매끄럽고 균열·틈이 없어야 함 ↔ 생산실 벽과 천장이 제대로 세척할 수 없는 상태였다.",
+     "quote_ko": "벽과 천장이 적절한 청소를 허용하지 않았다.",
+     "fp": "dca74deaf5cc",
+     "fp_ko": "bdc9a5628474"
+    }
+   ]
+  },
+  "eu_gmp/ch3/principle": {
+   "picks": [
+    {
+     "finding_id": "finding-b3531d37032bdd6b05491486",
+     "quote": "premises that were not designed, constructed, and/or maintained to allow for effective cleaning, sanitary conditions, and/or the prevention of drug contamination.",
+     "why": "시설은 세척이 쉽고 교차오염을 막도록 설계·유지할 것 ↔ 그렇게 설계·유지되지 않았다.",
+     "fp": "647d9e984ea2",
+     "fp_ko": "f699c77275c4"
+    },
+    {
+     "finding_id": "finding-ff3ecf8e4046e6ccccb6269f",
+     "quote": "The premises were not constructed and/or maintained to allow cleaning and/or prevent the accumulation of foreign material.",
+     "why": "시설의 배치·설계·유지관리 ↔ 청소할 수 있고 이물이 쌓이지 않게 건축·유지되지 않았다.",
+     "fp": "be730a7644c7",
+     "fp_ko": "003b00db8e0a"
+    }
+   ]
+  },
+  "eu_gmp/ch4/4-1": {
+   "picks": [
+    {
+     "finding_id": "finding-e981ff22fddb4d0c139df373",
+     "quote": "Manufacturing master batch records held in electronic form on your company’s shared drive do not have restrictions on user access.",
+     "why": "문서를 정의하고 지키며 원본·양식·전자문서를 통제할 것 ↔ 공유 드라이브의 전자 마스터 제조기록에 접근 제한이 없었다.",
+     "quote_ko": "귀사의 공유 드라이브에 전자 형태로 보관된 제조 마스터 배치 기록(master batch record)에는 사용자 접근 제한이 없다.",
+     "fp": "e79a2b148353",
+     "fp_ko": "4d637fab02f8"
+    },
+    {
+     "finding_id": "finding-d58b9d7cd1696f3b0a81419d",
+     "quote": "adequate control over critical documents including, but not limited to, Policies, Standard Operating Procedures (SOPs), Work Instructions (WIs) Forms, Electronic Templates (ETs) Drawingsand Manuals.",
+     "why": "문서를 정의하고 지키며 원본·양식·전자문서를 통제할 것 ↔ SOP·양식·전자 템플릿 등 중요 문서의 관리가 미흡했다.",
+     "fp": "e27d285c100b",
+     "fp_ko": "651fa912576a"
+    },
+    {
+     "finding_id": "finding-072f6d113aeb69f28faf3d2b",
+     "quote": "employees were able to print out and discard documents (e.g., batch records) without adequate QU approval or reconciliation.",
+     "why": "문서를 정의하고 지키며 원본·양식·전자문서를 통제할 것 ↔ 직원이 승인·대조 없이 배치기록을 출력하고 폐기할 수 있었다.",
+     "quote_ko": "직원들이 QU의 적절한 승인이나 대조(reconciliation) 없이 문서(예: 제조기록)를 출력하고 폐기할 수 있었다.",
+     "fp": "312fc2cc4601",
+     "fp_ko": "e679782a304c"
+    }
+   ]
+  },
   "eu_gmp/ch4/4-11": {
    "picks": [
     {
@@ -4379,6 +5548,18 @@
      "why": "조항은 문서 보존 기간을 요구하는데, 기록의 보존 기간이 부적절했다.",
      "fp": "f7b6a2a78402",
      "fp_ko": "4784cd4f35e3"
+    }
+   ]
+  },
+  "eu_gmp/ch4/4-12": {
+   "picks": [
+    {
+     "finding_id": "finding-c80329a180369d64969a6db7",
+     "quote": "official records contained only handwritten values, while the original data was discarded in the garbage bags.",
+     "why": "밸리데이션 원자료 등 중요 문서는 보존할 것 ↔ 시험법 밸리데이션 자료 등 원자료가 찢겨 쓰레기봉투에 있었다.",
+     "quote_ko": "시험법 밸리데이션 연구의 공식 기록에는 손으로 쓴 값만 있었고, 원본 데이터는 쓰레기 봉투에 버려져 있었다.",
+     "fp": "1a4e7f881c79",
+     "fp_ko": "b7083ec678ef"
     }
    ]
   },
@@ -4493,6 +5674,9 @@
     }
    ]
   },
+  "eu_gmp/ch4/principle": {
+   "picks": []
+  },
   "eu_gmp/ch5/5-13": {
    "picks": [
     {
@@ -4516,6 +5700,59 @@
      "why": "조항은 용기에 명확한 라벨을 붙이라고 하는데, 따로 둔 충전 완료 용기를 라벨 없이 보관했다.",
      "fp": "a90deebbf3c0",
      "fp_ko": "72056a2081de"
+    }
+   ]
+  },
+  "eu_gmp/ch5/5-15": {
+   "picks": [
+    {
+     "finding_id": "finding-27ad4858839fab2eefe87acc",
+     "quote": "Temporary deviations appear to be used to bypass quality system requirements",
+     "why": "일탈은 가능한 한 피해야 함 ↔ 임시 일탈이 품질시스템 요건을 우회하는 데 쓰인 것으로 보임",
+     "fp": "73a7de79fb7c",
+     "fp_ko": "e02d9198b63c"
+    },
+    {
+     "finding_id": "finding-3b5b0e45e52b8f6dcb10e489",
+     "quote": "planned deviation allowed use of new Posaconazole API source on production lines even if the major change control, opened 7 days before",
+     "why": "지시에서 벗어나는 일은 피하고 발생하면 승인받아야 함 ↔ 변경관리의 선행 조치가 끝나기 전에 계획된 일탈로 새 원료 공급원을 사용",
+     "quote_ko": "계획된 일탈이 생산 라인에서 새로운 Posaconazole API 공급원의 사용을 허용함",
+     "fp": "399f508b7b39",
+     "fp_ko": "7af043a3a588"
+    },
+    {
+     "finding_id": "finding-b42e74a2ba4224efacf89b1e",
+     "quote": "Deviations from written production and process control procedures are not recorded or justified.",
+     "why": "일탈은 권한 있는 사람이 서면 승인해야 함 ↔ 생산·공정관리 절차에서 벗어난 것을 기록하지도 정당화하지도 않음",
+     "fp": "1a2a3565b2a2",
+     "fp_ko": "b6747cc032f8"
+    }
+   ]
+  },
+  "eu_gmp/ch5/5-19": {
+   "picks": [
+    {
+     "finding_id": "finding-85c9f8fc374614d7bafb1a57",
+     "quote": "inadequate control of contamination and cross-contamination risk in shared facilities.",
+     "why": "설계·공정·효과 있는 세척으로 교차오염을 막을 것 ↔ 공용 시설의 교차오염 위험 관리가 미흡했다.",
+     "quote_ko": "공용 시설에서의 오염 및 교차오염 위험 관리가 미흡하여",
+     "fp": "519711f50267",
+     "fp_ko": "621f453d6009"
+    },
+    {
+     "finding_id": "finding-d3701c0c83db2ec7f6fab327",
+     "quote": "You have not demonstrated that your cleaning procedures are adequate to prevent cross-contamination between the OTC drug products and nondrug products manufactured at your facility.",
+     "why": "설계·공정·효과 있는 세척으로 교차오염을 막을 것 ↔ 공용 설비의 세척 절차가 교차오염을 막는지 입증하지 않았다.",
+     "quote_ko": "귀사는 세척 절차가 귀사 시설에서 제조되는 OTC 의약품과 비의약품 간의 교차오염을 방지하기에 적절함을 입증하지 못했다.",
+     "fp": "0039f06eeb99",
+     "fp_ko": "74751daad935"
+    },
+    {
+     "finding_id": "finding-4c35dc11a71dbb61bca5e6d2",
+     "quote": "The premises were not laid out and/or designed for an optimal flow of personnel and/or materials to prevent cross-contamination and/or mix-ups between products.",
+     "why": "설계·공정·효과 있는 세척으로 교차오염을 막을 것 ↔ 작업소 동선이 교차오염을 막도록 설계되지 않았다.",
+     "fp": "fb0f21746036",
+     "fp_ko": "7271375b9670"
     }
    ]
   },
@@ -4699,6 +5936,17 @@
     }
    ]
   },
+  "eu_gmp/ch5/5-4": {
+   "picks": [
+    {
+     "finding_id": "finding-54701e075cfb90ead8371eae",
+     "quote": "The quality control department did not record, report, and/or investigate damage to the containers or any other problems that might adversely affect the quality of materials.",
+     "why": "용기 손상 등 품질에 영향을 줄 문제는 조사·기록·보고해야 함 ↔ 용기 손상 등을 기록·보고·조사하지 않음",
+     "fp": "c997bae5514f",
+     "fp_ko": "4493f5106d62"
+    }
+   ]
+  },
   "eu_gmp/ch5/5-40": {
    "picks": [
     {
@@ -4773,6 +6021,28 @@
      "why": "조항은 인쇄 자재를 접근이 통제되는 곳에 보관하라고 하는데, 인쇄 포장재를 출입 제한 구역에 두지 않았다.",
      "fp": "8e3934e9b229",
      "fp_ko": "d78b26ef8867"
+    }
+   ]
+  },
+  "eu_gmp/ch5/5-60": {
+   "picks": []
+  },
+  "eu_gmp/ch5/5-61": {
+   "picks": [
+    {
+     "finding_id": "finding-629e81bd988c37e3684d087c",
+     "quote": "The deviation investigations to reconcile bulk product or printed packaging materials were inadequate.",
+     "why": "벌크·인쇄 포장자재 수량 대조의 불일치는 출하 전에 조사해야 함 ↔ 벌크제품·인쇄 포장자재 대조를 위한 일탈 조사가 부적절",
+     "fp": "b8e40ac1723a",
+     "fp_ko": "5a100d9b4853"
+    },
+    {
+     "finding_id": "finding-4f93ef11d3a0f18310633b76",
+     "quote": "failed to investigate out-of-specification test results, reprocessing, and errant label reconciliation",
+     "why": "수량 대조의 불일치는 조사하고 설명돼야 함 ↔ 라벨 수량 대조 오류를 조사하지 않고 생산기록을 승인",
+     "quote_ko": "기준일탈(OOS) 시험 결과, 재처리, 오류가 있는 라벨 수불 대조(label reconciliation)를 조사하지 않음",
+     "fp": "0836e7ff89ba",
+     "fp_ko": "eb612bd18388"
     }
    ]
   },
@@ -4871,6 +6141,9 @@
     }
    ]
   },
+  "eu_gmp/ch6/6-2": {
+   "picks": []
+  },
   "eu_gmp/ch6/6-32": {
    "picks": [
     {
@@ -4895,6 +6168,563 @@
      "fp_ko": "0cf28e42585b"
     }
    ]
+  },
+  "eu_gmp/ch6/6-33": {
+   "picks": [
+    {
+     "finding_id": "finding-d41d8346c3b6b598c140bc2d",
+     "quote": "Reworked or reprocessed drug lots were not included in the ongoing stability program.",
+     "why": "재작업·재처리 배치는 진행 중 안정성시험 포함을 검토해야 함 ↔ 재작업·재처리 로트를 안정성시험에 넣지 않음",
+     "fp": "11a211b5f44a",
+     "fp_ko": "919a4bdbf83b"
+    },
+    {
+     "finding_id": "finding-96ee4ac757a08fd9fb1bb34f",
+     "quote": "Notably, the new bulk batches were not placed on stability.",
+     "why": "재작업·회수 작업을 한 배치는 안정성시험 대상으로 검토해야 함 ↔ 이전 벌크 잔량을 섞어 만든 새 배치를 안정성시험에 넣지 않음",
+     "quote_ko": "특히 새로운 벌크 배치는 안정성 시험에 투입되지 않았다.",
+     "fp": "ea19c9b8d143",
+     "fp_ko": "03de94a15cc8"
+    }
+   ]
+  },
+  "eu_gmp/ch6/6-35": {
+   "picks": [
+    {
+     "finding_id": "finding-b5e42ad7bf7eaff9b3998428",
+     "quote": "at least four exceed the internal specifications of Belgica de Weerd, the rationale to not recall these batches and inform the authorities was insufficient",
+     "why": "안정성 기준일탈은 조사하고 시판 배치에 영향이 있으면 당국에 보고해야 함 ↔ 다수의 안정성 OOS에도 회수·당국 통보를 하지 않은 근거가 불충분",
+     "quote_ko": "이들 배치를 회수하지 않고 당국에 통보하지 않은 근거가 불충분했다.",
+     "fp": "f44210f09d4a",
+     "fp_ko": "d8367d1cc08a"
+    },
+    {
+     "finding_id": "finding-e0cf74454dca01ab83b89535",
+     "quote": "The company did not assess the results and/or take corrective actions for stability testing results that were out-of-specification, borderline, or out-of-trend",
+     "why": "안정성 시험의 기준일탈·이상 경향은 조사해야 함 ↔ 안정성 OOS·OOT 결과를 평가하거나 시정조치를 하지 않음",
+     "fp": "a7751fde2c31",
+     "fp_ko": "35ea1fc3fec5"
+    },
+    {
+     "finding_id": "finding-e66e28adffd84cc6edbdc959",
+     "quote": "you invalidated OOS stability results for subpotent assay without adequate scientific justification.",
+     "why": "안정성 기준일탈은 조사해야 함 ↔ 안정성 함량 OOS를 적절한 과학적 근거 없이 무효 처리",
+     "quote_ko": "귀사는 함량 미달(subpotent) 안정성 OOS 결과를 적절한 과학적 근거 없이 무효 처리했다.",
+     "fp": "30c6f9f6571c",
+     "fp_ko": "93a72d42d92a"
+    }
+   ]
+  },
+  "eu_gmp/ch6/6-40": {
+   "picks": []
+  },
+  "eu_gmp/ch6/6-7": {
+   "picks": []
+  },
+  "eu_gmp/ch6/6-9": {
+   "picks": [
+    {
+     "finding_id": "finding-00899539641b5c3ec44edd99",
+     "quote": "[별표 1] 2.1에 따라 제조용수 및 환경모니터링 연간 보고서에 경향분석을 적절히 수행할 것.",
+     "why": "시험 결과·환경관리 자료는 경향 평가가 가능해야 함 ↔ 용수·환경모니터링 연간 보고서의 경향분석이 부적절",
+     "fp": "46b0d8574b93",
+     "fp_ko": "6108bbde39a6"
+    },
+    {
+     "finding_id": "finding-7f69d48acabb8671113f986d",
+     "quote": "The analysis of trends for batches of drugs that differed from the norm was inadequate.",
+     "why": "경향 이탈·기준일탈 자료는 처리하고 조사해야 함 ↔ 통상과 다른 배치의 경향분석이 부적절",
+     "fp": "0e9b63cee152",
+     "fp_ko": "481243da6c57"
+    },
+    {
+     "finding_id": "finding-86114a47faa34d632f1254b0",
+     "quote": "your firm failed to adequately trend microbiological data, investigate the root cause of the recurring contamination",
+     "why": "경향 평가가 가능하게 기록하고 이탈은 조사해야 함 ↔ 미생물 자료의 경향을 분석하지 않고 반복 오염의 원인을 조사하지 않음",
+     "quote_ko": "귀사는 미생물 데이터를 적절히 추세 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며",
+     "fp": "efa24cf602c3",
+     "fp_ko": "59599e9423e3"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-1": {
+   "picks": [
+    {
+     "finding_id": "finding-d60243b0cc41f077cde93433",
+     "quote": "There is no signed Quality Agreement between and Immunomedics Inc.",
+     "why": "위탁 활동을 다루는 서면 계약이 있어야 함 ↔ 서명된 품질계약이 없음",
+     "fp": "d63c9a3d24a6",
+     "fp_ko": "547118db3989"
+    },
+    {
+     "finding_id": "finding-5e80ccc0ef5452b0200ad873",
+     "quote": "The availability, content and/or maintenance of the quality agreements between the supplier, fabricator, tester, packager, labeller, distributor, importer, and/or wholesaler was inadequate.",
+     "why": "위탁 활동·제품을 다루는 서면 계약이 필요 ↔ 업체 간 품질계약의 구비·내용·유지가 부적절",
+     "fp": "e72a1e583fa7",
+     "fp_ko": "1e5556d04039"
+    },
+    {
+     "finding_id": "finding-dac5c83fcc77c0c8c909472b",
+     "quote": "The quality agreement outlining the responsibilities for fabricating, packaging or labelling, and/or testing was inadequate.",
+     "why": "위탁 업무와 기술 약정을 계약에 담아야 함 ↔ 제조·포장·시험 책임을 정한 품질계약이 부적절",
+     "fp": "174773db5885",
+     "fp_ko": "14dd37aa37f7"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-11": {
+   "picks": []
+  },
+  "eu_gmp/ch7/7-12": {
+   "picks": []
+  },
+  "eu_gmp/ch7/7-13": {
+   "picks": []
+  },
+  "eu_gmp/ch7/7-14": {
+   "picks": [
+    {
+     "finding_id": "finding-29906ca986e2448f122f5866",
+     "quote": "The written agreement for outsourcing fabrication, packaging or labelling, and/or testing activities was inadequate.",
+     "why": "위탁자와 수탁자의 책임을 정한 계약을 두도록 한 요구 ↔ 위탁 업무에 관한 서면 계약이 미흡했다.",
+     "fp": "c5c67a8c771f",
+     "fp_ko": "4e9bb7cf12bd"
+    },
+    {
+     "finding_id": "finding-817444c3a4d9b1dc1e4a0133",
+     "quote": "Failure to establish approved quality agreements with Marketing Authorization Holders and Importers.",
+     "why": "위탁자와 수탁자 사이에 계약을 작성하도록 한 요구 ↔ 판매허가권자·수입자와 승인된 품질계약을 수립하지 않았다.",
+     "quote_ko": "8) 판매허가권자(Marketing Authorization Holders) 및 수입업자와 승인된 품질 협약서(quality agreements)를 수립하지 못함.",
+     "fp": "2cbb522624df",
+     "fp_ko": "382b7ef75357"
+    },
+    {
+     "finding_id": "finding-ede5f3db7881e62597109117",
+     "quote": "defining the responsibilities and communication processes for quality-related activities in a written agreement",
+     "why": "책임과 의사소통 절차를 정한 계약을 두도록 한 요구 ↔ 위탁 활동의 책임·의사소통 절차를 서면 계약으로 정하는 권한과 책임이 품질부서에 없었다.",
+     "fp": "db905aacb1d8",
+     "fp_ko": "7572b1375ddd"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-15": {
+   "picks": [
+    {
+     "finding_id": "finding-dac5c83fcc77c0c8c909472b",
+     "quote": "The quality agreement outlining the responsibilities for fabricating, packaging or labelling, and/or testing was inadequate.",
+     "why": "계약에 위탁 업무의 각 단계를 누가 맡는지 명확히 적도록 한 요구 ↔ 제조·포장·시험 책임을 규정한 품질계약이 미흡했다.",
+     "fp": "174773db5885",
+     "fp_ko": "14dd37aa37f7"
+    },
+    {
+     "finding_id": "finding-1f1101814afc54ca8d1002ec",
+     "quote": "Contracts did not clearly define responsibilities, scope of testing, or subcontracting conditions.",
+     "why": "계약에 시험·재위탁 등 각 단계의 담당을 명확히 적도록 한 요구 ↔ 계약에 책임, 시험 범위, 재위탁 조건이 명확히 정해지지 않았다.",
+     "quote_ko": "계약서에 책임, 시험 범위 또는 재위탁 조건이 명확히 정의되어 있지 않았다.",
+     "fp": "1745749e000c",
+     "fp_ko": "5f5946beea31"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-16": {
+   "picks": []
+  },
+  "eu_gmp/ch7/7-17": {
+   "picks": []
+  },
+  "eu_gmp/ch7/7-2": {
+   "picks": [
+    {
+     "finding_id": "finding-b5e42ad7bf7eaff9b3998428",
+     "quote": "a variation for the change in contract manufacturing organization was not submitted to the competent authorities, while the batches produced by the new CMO were released to the market",
+     "why": "위탁 약정과 그 변경은 규정과 허가사항에 맞아야 함 ↔ 위탁제조소 변경 허가를 내지 않고 새 업체 생산 배치를 출하",
+     "quote_ko": "위탁 제조업체(CMO) 변경에 대한 변경 신청이 관할 당국에 제출되지 않았음에도 새 CMO가 생산한 배치가 시장에 출하되었다.",
+     "fp": "f44210f09d4a",
+     "fp_ko": "d8367d1cc08a"
+    },
+    {
+     "finding_id": "finding-bef6411b17ec80713bbf70d0",
+     "quote": "The contracted testing site did not have a valid establishment license.",
+     "why": "위탁 약정은 현행 규정에 맞아야 함 ↔ 위탁 시험소에 유효한 업허가가 없음",
+     "fp": "97cb70b3b0fd",
+     "fp_ko": "c79366a5b21a"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-4": {
+   "picks": [
+    {
+     "finding_id": "finding-41d5b7367b5afc92ebeb8e48",
+     "quote": "The company's oversight of the contracted party was inadequate.",
+     "why": "위탁자의 품질시스템은 위탁 활동을 관리·검토해야 함 ↔ 수탁자 감독이 부적절",
+     "fp": "0a47c98878ba",
+     "fp_ko": "5ddce6b4bca3"
+    },
+    {
+     "finding_id": "finding-165571aa396a32935117262c",
+     "quote": "관련 조항: [별표 1] 제3.3호, 제11호. 지적 항목: 「제조 및 시험의 수탁자 평가 절차를 보완할 것」",
+     "why": "위탁 활동 관리에는 수탁자 평가가 포함돼야 함 ↔ 제조·시험 수탁자 평가 절차를 보완하라고 지적",
+     "fp": "fcda997d0ebe",
+     "fp_ko": "3a29ad206a7b"
+    },
+    {
+     "finding_id": "finding-49f1a5f264c1db3f2a751f07",
+     "quote": "The assessment of the contractor's competencies by the fabricator, packager/labeller, distributor, or importer was inadequate.",
+     "why": "위탁자는 위탁 활동의 관리를 책임져야 함 ↔ 수탁자 역량 평가가 부적절",
+     "fp": "3426d9eaea65",
+     "fp_ko": "3e040cccfb2c"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-5": {
+   "picks": [
+    {
+     "finding_id": "finding-49f1a5f264c1db3f2a751f07",
+     "quote": "The assessment of the contractor's competencies by the fabricator, packager/labeller, distributor, or importer was inadequate.",
+     "why": "위탁 전 수탁자의 역량을 평가하도록 한 요구 ↔ 수탁자 역량 평가가 미흡했다.",
+     "fp": "3426d9eaea65",
+     "fp_ko": "3e040cccfb2c"
+    },
+    {
+     "finding_id": "finding-165571aa396a32935117262c",
+     "quote": "「제조 및 시험의 수탁자 평가 절차를 보완할 것」",
+     "why": "위탁 전 수탁자의 적합성·역량을 평가하도록 한 요구 ↔ 제조·시험 수탁자 평가 절차를 보완하라고 지적했다.",
+     "fp": "fcda997d0ebe",
+     "fp_ko": "3a29ad206a7b"
+    },
+    {
+     "finding_id": "finding-19afdd2a4b8904548561ed95",
+     "quote": "Your quality unit has not qualified or evaluated any of the contract laboratories used for these tests.",
+     "why": "위탁 전 수탁자의 역량을 평가하도록 한 요구 ↔ 시험에 쓴 위탁시험기관을 하나도 적격성 평가하지 않았다.",
+     "quote_ko": "귀사의 품질부서는 이러한 시험에 사용한 위탁시험기관을 어느 곳도 적격성 평가하거나 평가하지 않았다.",
+     "fp": "02000b0fc82a",
+     "fp_ko": "d562bdf88560"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-6": {
+   "picks": [
+    {
+     "finding_id": "finding-898577cfc605de91fd1d4772",
+     "quote": "your firm did not communicate these OOS results in a timely manner to the CMO that manufactured this drug product for you",
+     "why": "위탁자가 제품 관련 문제를 수탁자에게 알리도록 한 요구 ↔ 안정성 시험 OOS 결과를 제조 수탁업체에 적시에 알리지 않았다.",
+     "quote_ko": "귀사는 이 OOS 결과를 귀사를 위해 이 의약품을 제조한 CMO에 적시에 전달하지 않았다.",
+     "fp": "73e0c758912c",
+     "fp_ko": "afed28136203"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-7": {
+   "picks": [
+    {
+     "finding_id": "finding-41d5b7367b5afc92ebeb8e48",
+     "quote": "The company's oversight of the contracted party was inadequate.",
+     "why": "위탁자가 수탁자의 수행을 감시·검토하도록 한 요구 ↔ 수탁자에 대한 감독이 부적절했다.",
+     "fp": "0a47c98878ba",
+     "fp_ko": "5ddce6b4bca3"
+    },
+    {
+     "finding_id": "finding-28100c091daedcb0db447b0a",
+     "quote": "Measures to ensure the compliance of the contracted test laboratories were inadequate.",
+     "why": "위탁자가 수탁자의 수행을 감시하도록 한 요구 ↔ 위탁 시험기관의 규정 준수를 보장하는 조치가 미흡했다.",
+     "fp": "2267a2cb7464",
+     "fp_ko": "c67d52df339a"
+    },
+    {
+     "finding_id": "finding-d79826c0c15caff87cb94dd6",
+     "quote": "Your Quality Unit (QU) failed to provide adequate oversight of your contract testing laboratory.",
+     "why": "위탁자가 수탁자의 수행을 감시·검토하도록 한 요구 ↔ 품질부서가 위탁시험기관을 적절히 감독하지 않았다.",
+     "quote_ko": "귀사의 품질부서(QU)는 귀사의 위탁시험기관에 대해 적절한 관리 감독을 하지 않았다.",
+     "fp": "f111f0c82e0d",
+     "fp_ko": "68ee7a04eb23"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-8": {
+   "picks": [
+    {
+     "finding_id": "finding-b5e42ad7bf7eaff9b3998428",
+     "quote": "After withdrawal of the GMP certificate of the contract manufacturer the QP continued to release the produced batches.",
+     "why": "수탁자가 납품한 제품이 GMP와 허가사항대로 처리됐는지 위탁자가 확인하도록 한 요구 ↔ 제조 수탁업체의 GMP 증명서가 철회된 뒤에도 QP가 배치를 계속 출하했다.",
+     "quote_ko": "위탁 제조업체의 GMP 증명서가 철회된 후에도 QP는 생산된 배치를 계속 출하했다.",
+     "fp": "f44210f09d4a",
+     "fp_ko": "d8367d1cc08a"
+    },
+    {
+     "finding_id": "finding-5e539073f0d1a22b879e7cd7",
+     "quote": "You also failed to review production records for each batch for disposition (i.e., reject or approve) per your QA",
+     "why": "위탁자가 위탁 업무의 기록을 검토·평가하도록 한 요구 ↔ 수탁 제조 배치의 제조기록을 검토해 승인·불합격을 정하지 않았다.",
+     "quote_ko": "각 배치의 제조기록을 검토하여 처리(즉, 불합격 또는 승인)하지 않았다.",
+     "fp": "9b19f9e1e266",
+     "fp_ko": "78070d035c9b"
+    },
+    {
+     "finding_id": "finding-2424de0893953cba370af737",
+     "quote": "final contract laboratory testing for active assay and microbiological quality was not reported to your firm until July 20, 2020 and July 22, 2020, respectively",
+     "why": "위탁자가 위탁 업무의 결과를 검토·평가하도록 한 요구 ↔ 위탁시험 결과를 보고받기 전에 배치를 출하했다.",
+     "quote_ko": "귀사는 모든 품질관리 시험을 완료하고 검토하기 전에 일반의약품(OTC) 외용 의약품을 출하했다.",
+     "fp": "b71674424ade",
+     "fp_ko": "1817fb35ca13"
+    }
+   ]
+  },
+  "eu_gmp/ch7/7-9": {
+   "picks": []
+  },
+  "eu_gmp/ch7/principle": {
+   "picks": [
+    {
+     "finding_id": "finding-d3ec0bd33fa39c2f783a9543",
+     "quote": "Outsourced activities are not sufficiently defined, agreed and/or controlled.",
+     "why": "위탁 활동은 정의·합의·관리돼야 함 ↔ 외부위탁 활동이 충분히 정의·합의·관리되지 않음",
+     "quote_ko": "외부위탁 활동이 충분히 정의·합의 및/또는 관리되지 않음.",
+     "fp": "971b35513bc3",
+     "fp_ko": "0b0efa038f6b"
+    },
+    {
+     "finding_id": "finding-29906ca986e2448f122f5866",
+     "quote": "The written agreement for outsourcing fabrication, packaging or labelling, and/or testing activities was inadequate.",
+     "why": "위탁자와 수탁자 사이에 서면 계약이 있어야 함 ↔ 제조·포장·시험 위탁 서면 계약이 부적절",
+     "fp": "c5c67a8c771f",
+     "fp_ko": "4e9bb7cf12bd"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-1": {
+   "picks": [
+    {
+     "finding_id": "finding-0ca36d319768e199c54699e4",
+     "quote": "your QU failed to train and ensure that your Customer Service personnel responsible for complaint handling follow your customer complaint procedure.",
+     "why": "불만 처리 담당자는 교육받고 영업 조직에서 독립돼야 함 ↔ 불만을 처리하는 고객서비스 직원이 절차 교육을 받지 않음",
+     "quote_ko": "귀사의 QU는 불만 처리를 담당하는 고객서비스 직원이 고객 불만 처리 절차를 따르도록 교육하고 이를 보장하지 않았다.",
+     "fp": "78cdd98075da",
+     "fp_ko": "92ae7c86ea7f"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-10": {
+   "picks": [
+    {
+     "finding_id": "finding-a9fc44b6b973cbac70acdb2a",
+     "quote": "The complaint file did not contain sufficient information about each complaint for proper review and evaluation",
+     "why": "보고 내용을 원래 세부사항까지 기록해야 함 ↔ 불만 파일에 검토·평가와 경향 판단에 필요한 정보가 없음",
+     "fp": "4faee4a25ba3",
+     "fp_ko": "f2841e0df77b"
+    },
+    {
+     "finding_id": "finding-265c5ee0ad0083d41b519257",
+     "quote": "The written complaint record did not include the reason an investigation was found not to be necessary",
+     "why": "결함의 유효성·범위를 평가·문서화해 조사 정도를 정해야 함 ↔ 조사가 불필요하다고 본 사유를 불만 기록에 남기지 않음",
+     "fp": "d696ba914893",
+     "fp_ko": "6086dfc6af62"
+    },
+    {
+     "finding_id": "finding-62dbf7debdeacaa86544071e",
+     "quote": "[품질경영] [별표 1] 11 불만처리(complaint) 시 조사의 정도 및 범위를 명확하게 설정할 것.",
+     "why": "위험관리 원칙에 따른 평가로 조사 정도를 정해야 함 ↔ 불만 조사의 정도와 범위를 명확히 설정하라고 지적",
+     "fp": "84b291135d93",
+     "fp_ko": "03eee4b6479a"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-11": {
+   "picks": [
+    {
+     "finding_id": "finding-b3cf98669690f89bb959ab65",
+     "quote": "You also failed to extend your investigations to other potentially affected batches.",
+     "why": "결함이 의심되면 다른 배치도 확인해야 함 ↔ 품질 불만 조사를 영향 가능 배치로 확대하지 않음",
+     "quote_ko": "귀사는 또한 잠재적으로 영향을 받은 다른 배치로 조사를 확대하지 않았다.",
+     "fp": "e8262a83ad72",
+     "fp_ko": "044ed6a26ab8"
+    },
+    {
+     "finding_id": "finding-98ff9f02744d59df5c58902d",
+     "quote": "your QU failed to extend product quality complaint investigations to other lots of APIs potentially associated with the root cause, failure, or deviation.",
+     "why": "결함 부품·배치를 공유할 수 있는 다른 배치를 조사해야 함 ↔ 불만 조사를 관련 가능성이 있는 다른 로트로 확대하지 않음",
+     "quote_ko": "귀사 품질부서(QU)는 제품 품질 불만 조사를 근본원인, 실패 또는 일탈과 관련되었을 가능성이 있는 다른 API 로트로 확대하지 않았다.",
+     "fp": "c1aed8959ec6",
+     "fp_ko": "3463d071ec1e"
+    },
+    {
+     "finding_id": "finding-2c54a14f36eab61966c16489",
+     "quote": "did not extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy.",
+     "why": "다른 배치와 다른 제품의 영향 여부를 확인해야 함 ↔ 부적합 조사를 다른 배치·제품으로 확대하지 않음",
+     "fp": "b1a95517b39f",
+     "fp_ko": "5e4bb56ca876"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-12": {
+   "picks": [
+    {
+     "finding_id": "finding-fb7c3e7963b1b3520ceedd4b",
+     "quote": "our investigator noted multiple complaints regarding missing or illegible lot codes that were not investigated adequately.",
+     "why": "조사에서 이전 결함 보고를 검토해 반복 문제를 찾아야 함 ↔ 로트 코드 불만이 여러 건인데 적절히 조사하지 않고 단발 사건으로 봄",
+     "quote_ko": "조사관은 로트 코드 누락 또는 판독 불가에 관한 불만이 여러 건 있었으나 적절히 조사되지 않았음을 확인했다.",
+     "fp": "db7114971c4a",
+     "fp_ko": "9aaeff8f45d2"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-13": {
+   "picks": [
+    {
+     "finding_id": "finding-b5e42ad7bf7eaff9b3998428",
+     "quote": "the rationale to not recall these batches and inform the authorities was insufficient",
+     "why": "조사 결정은 결함 위험 수준을 반영해야 함 ↔ 안정성 OOS 배치를 회수·통보하지 않기로 한 근거가 불충분",
+     "quote_ko": "이들 배치를 회수하지 않고 당국에 통보하지 않은 근거가 불충분했다.",
+     "fp": "f44210f09d4a",
+     "fp_ko": "d8367d1cc08a"
+    },
+    {
+     "finding_id": "finding-b3cf98669690f89bb959ab65",
+     "quote": "they lacked appropriate and timely corrective actions and preventive actions (CAPAs).",
+     "why": "결정과 조치는 위험에 맞게 적시에 이뤄져야 함 ↔ 품질결함 불만 조사에 적절하고 시의적절한 CAPA가 없음",
+     "quote_ko": "적절하고 시의적절한 시정 및 예방조치(CAPA)가 없었으므로 부적절했다.",
+     "fp": "e8262a83ad72",
+     "fp_ko": "044ed6a26ab8"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-14": {
+   "picks": [
+    {
+     "finding_id": "finding-83e4c90002917590f77bf7c0",
+     "quote": "the delay in initiating your investigation resulted in (b)(4) potentially impacted batches that remained on the market",
+     "why": "조사 중에도 적절한 시점에 위험 감소 조치를 해야 함 ↔ 조사 착수가 늦어 영향 가능 배치가 유효기간 내내 시장에 남음",
+     "quote_ko": "조사 시작이 지연된 결과 영향을 받았을 수 있는 (b)(4)개 배치가 전체 (b)(4) 유효기간 동안 시장에 남아 있었다.",
+     "fp": "8906118eb541",
+     "fp_ko": "7f03955d232f"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-16": {
+   "picks": [
+    {
+     "finding_id": "finding-f9ab06038d7d8c8cd157d11c",
+     "quote": "lacked a scientifically supported determination of root causes.",
+     "why": "결함 조사에는 적절한 근본 원인 분석을 적용해야 함 ↔ 근본 원인 판단에 과학적 근거가 없음",
+     "quote_ko": "근본 원인에 대한 과학적 근거가 있는 판단이 부족했다.",
+     "fp": "34993c3c6cf7",
+     "fp_ko": "4af8a900ec78"
+    },
+    {
+     "finding_id": "finding-7045c8fedefc5c2cf44e2978",
+     "quote": "Your complaint investigation could not identify a root cause and concluded that the complaint was “Not Substantiated.”",
+     "why": "원인을 확정 못 하면 가장 가능성 높은 원인을 찾아 조치해야 함 ↔ 불만 조사가 원인을 밝히지 못한 채 근거 없음으로 종결",
+     "quote_ko": "귀사의 불만 조사는 근본 원인을 규명하지 못한 채 해당 불만을 \"Not Substantiated\"로 결론지었다.",
+     "fp": "fa10c87f2ceb",
+     "fp_ko": "1ff0e05c1047"
+    },
+    {
+     "finding_id": "finding-8d28fbd8d5f95de5eafac5fc",
+     "quote": "Your investigations consisted largely of email correspondence and lacked proper root cause determination",
+     "why": "결함 조사에서 근본 원인 분석을 해야 함 ↔ 이메일 위주 불만 조사로 근본 원인 규명과 CAPA가 없음",
+     "quote_ko": "귀사의 조사는 대부분 이메일 교신으로 이루어졌고, 적절한 근본원인 규명",
+     "fp": "3112b27de255",
+     "fp_ko": "79424e83d743"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-2": {
+   "picks": []
+  },
+  "eu_gmp/ch8/8-21": {
+   "picks": []
+  },
+  "eu_gmp/ch8/8-22": {
+   "picks": [
+    {
+     "finding_id": "finding-bb01e183bf92bd6cb73063cd",
+     "quote": "your firm did not initiate a recall until November 15, 2023",
+     "why": "회수는 언제든 신속히 개시할 수 있어야 함 ↔ 회수 권고를 받고 약 3주 뒤에야 회수를 개시",
+     "quote_ko": "귀사는 최초 논의 후 약 3주가 지난 2023년 11월 15일에야 회수를 개시했다",
+     "fp": "bdda7678973c",
+     "fp_ko": "4ee3f9e37a05"
+    },
+    {
+     "finding_id": "finding-738502fbd899502336dc5a32",
+     "quote": "The written recall system did not include distribution records that allowed each drug to be traced.",
+     "why": "회수를 신속히 개시할 수 있어야 함 ↔ 회수 체계에 각 의약품을 추적할 유통기록이 없음",
+     "fp": "41a7719ca2f8",
+     "fp_ko": "ff3b8ae58c99"
+    },
+    {
+     "finding_id": "finding-375115fd5941f77b9141dda3",
+     "quote": "The written procedures for recalls were inadequate.",
+     "why": "회수를 언제든 개시할 수 있어야 함 ↔ 서면 회수 절차가 부적절",
+     "fp": "9de9112e3beb",
+     "fp_ko": "f85e668b8621"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-24": {
+   "picks": []
+  },
+  "eu_gmp/ch8/8-4": {
+   "picks": []
+  },
+  "eu_gmp/ch8/8-7": {
+   "picks": []
+  },
+  "eu_gmp/ch8/8-8": {
+   "picks": [
+    {
+     "finding_id": "finding-c519b1dcdbe3c7f22d9a9955",
+     "quote": "there was no investigation initiated to evaluate the manufacturing and packaging",
+     "why": "이상사례 조사를 위해 배치 품질 조사를 할 절차가 있어야 함 ↔ 이상반응 불만에 대해 제조·포장을 평가하는 조사를 시작하지 않음",
+     "quote_ko": "Chlordiazepoxide HCl 및 Clidinium Br의 제조와 포장을 평가하는 조사가 개시되지 않았음을 확인했다.",
+     "fp": "50f9f74d391c",
+     "fp_ko": "7b3c819889ab"
+    },
+    {
+     "finding_id": "finding-d621b61418887335f16d2f26",
+     "quote": "Your investigation into these adverse events and deaths did not comprehensively evaluate the associated batch failures.",
+     "why": "이상사례를 뒷받침하는 배치 품질 조사가 필요 ↔ 이상사례·사망 조사에서 관련 배치의 부적합을 종합 평가하지 않음",
+     "quote_ko": "이러한 이상반응과 사망에 대한 귀사의 조사는 관련 배치의 실패를 포괄적으로 평가하지 않았다.",
+     "fp": "c2621cb68bb2",
+     "fp_ko": "96ba0278af39"
+    },
+    {
+     "finding_id": "finding-6f469b740d7a8c3f6bbe8c84",
+     "quote": "you have not investigated complaints received related to your products, including complaints involving reports of adverse events, in accordance with your written procedures",
+     "why": "이상사례 보고가 있으면 품질 조사를 할 절차가 있어야 함 ↔ 이상사례 관련 불만을 서면 절차대로 조사하지 않음",
+     "quote_ko": "귀사는 이상반응(adverse event) 보고와 관련된 불만사항을 포함하여 귀사 제품과 관련하여 접수된 불만사항을, 귀사의 서면 절차인 SOP Q-QC-005, Adverse Events Evaluating and Reporting, Rev. 00, Ver. 00 (시행일 2021년 1월 27일) 및 SOP Q-QA-006, Complaint Investigation, Rev. 1.0 (시행일 2019년 9월 25일)에 따라 조사하지 않았습니다",
+     "fp": "41e9845e868b",
+     "fp_ko": "ce0bf1d21a6c"
+    }
+   ]
+  },
+  "eu_gmp/ch8/8-9": {
+   "picks": [
+    {
+     "finding_id": "finding-0880b9f515ed4c6594284337",
+     "quote": "your procedure for customer complaints and inquiries is inadequate. Your approach to determining severity and adverse events resulted in delayed and incomplete investigations.",
+     "why": "품질결함 조사 절차는 위험 평가와 의사결정 방법을 담아야 함 ↔ 불만 절차가 부적절해 중대성 판단 방식 때문에 조사가 지연·불완전",
+     "quote_ko": "고객 불만 및 문의에 관한 귀사의 절차는 부적절하다. 중대성과 이상반응을 판단하는 귀사의 방식은 조사의 지연과 불완전으로 이어졌다.",
+     "fp": "8b6625731cad",
+     "fp_ko": "ff2de5881bbb"
+    },
+    {
+     "finding_id": "finding-f11699934d247f5fab6484d9",
+     "quote": "Your complaint procedure is inadequate because not all quality related issues are investigated.",
+     "why": "조사 절차는 결함 범위와 위험 평가를 다뤄야 함 ↔ 불만 절차가 일부 유형만 조사하게 돼 있음",
+     "quote_ko": "귀사의 불만 처리 절차는 모든 품질 관련 문제를 조사하지 않으므로 미흡하다.",
+     "fp": "90e7e2452c6f",
+     "fp_ko": "b919e20326b4"
+    },
+    {
+     "finding_id": "finding-0ca36d319768e199c54699e4",
+     "quote": "your complaint procedure lacked requirements to indicate how the review should be conducted as well as how to classify the severity of complaints.",
+     "why": "절차에 결함의 위험 평가 방법이 있어야 함 ↔ 불만 절차에 검토 방법과 중대성 분류 요건이 없음",
+     "quote_ko": "귀사의 불만 처리 절차에는 검토를 어떻게 수행해야 하는지, 불만의 중대성을 어떻게 분류하는지에 대한 요건이 없었다.",
+     "fp": "78cdd98075da",
+     "fp_ko": "92ae7c86ea7f"
+    }
+   ]
+  },
+  "eu_gmp/ch8/principle": {
+   "picks": []
   },
   "eu_gmp/ch9/9-2": {
    "picks": [

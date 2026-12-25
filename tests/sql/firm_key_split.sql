@@ -1,5 +1,6 @@
 \set ON_ERROR_STOP on
 -- 별도 빈 테스트 DB(PostgreSQL 17 이상)에서만 실행한다. 값은 업체명·FEI 를 빼고 지어낸 것이다.
+create role anon; create role authenticated; create role service_role;
 create function public.grm_normalize_firm_name(p_name text) returns text language sql immutable as $$
   select trim(regexp_replace(regexp_replace(regexp_replace(lower(coalesce(p_name, '')), '[.,]', '', 'g'),
     '\y(inc|llc|ltd|co|corp|corporation|company|limited|lp|llp|pvt|private|gmbh|sa|srl|dba)\y', '', 'g'), '\s+', ' ', 'g')) $$;
@@ -47,9 +48,19 @@ do $$ begin
            where m.firm_key is distinct from f.firm_key) = 0, '비슷한 사례';
   assert exists (select 1 from pg_indexes where indexname = 'idx_findings_firm_key'), '색인';
 end $$;
--- 새로 들어오는 행도 같은 규칙.
+-- 새로 들어오는 행도 같은 규칙(수집이 쓰는 service_role 로). 공개 역할은 읽기만 된다.
+grant select, insert on public.findings to service_role;
+grant select on public.findings to anon;
+set role service_role;
 insert into public.findings (finding_id, firm_name, site_country) values ('ca2', 'Delta Pharma Inc.', 'Canada');
 do $$ begin assert (select firm_key from public.findings where finding_id = 'ca2') = 'delta pharma (canada)'; end $$;
+set role anon;
+do $$ begin assert (select firm_key from public.findings where finding_id = 'ca2') = 'delta pharma (canada)'; end $$;
+reset role;
+do $$ begin
+  assert not has_function_privilege('anon', 'public.grm_firm_key(text,text,text)', 'execute');
+  assert not has_function_privilege('authenticated', 'public.grm_firm_key(text,text,text)', 'execute');
+end $$;
 
 delete from public.firm_watchlist where user_id = 1 and firm_key = 'delta pharma';
 \ir ../../web/migrations/rollback/214_firm_key_split_down.sql

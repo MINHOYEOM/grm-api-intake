@@ -29,6 +29,9 @@ as $$
   from (select public.grm_normalize_firm_name(p_name) as k, btrim(coalesce(p_fei, '')) as fei,
                lower(btrim(coalesce(p_country, ''))) as country) b;
 $$;
+-- 두 표에 쓰는 역할은 service_role 뿐이다. 읽을 때는 저장된 값이라 이 함수를 부르지 않는다.
+revoke all on function public.grm_firm_key(text, text, text) from public, anon, authenticated;
+grant execute on function public.grm_firm_key(text, text, text) to service_role;
 
 alter table public.findings
   alter column firm_key set expression as (public.grm_firm_key(firm_name, fei, site_country));

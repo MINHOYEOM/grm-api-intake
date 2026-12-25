@@ -47,7 +47,7 @@ Some pages exist only in Korean because the source document is Korean — MFDS i
 - [Findings trends](https://grm-solutions.com/en/findings/trends/): Ranked deficiency areas over the last 12 months and the most-cited sections
 - [FDA inspection classifications](https://grm-solutions.com/en/findings/inspections/): NAI/VAI/OAI counts by year and country
 - [Data coverage](https://grm-solutions.com/en/findings/coverage/): Which sources are collected, how far back, and the known limits
-- [Company lookup](https://grm-solutions.com/en/findings/firm/): 701 companies with a static page listing that company's findings
+- [Company lookup](https://grm-solutions.com/en/findings/firm/): 700 companies with a static page listing that company's findings
 - [483 Response Check](https://grm-solutions.com/en/findings/reply/): Questions drawn from the reasons FDA gave for finding firms' responses inadequate, with the letter text
 - [Regulatory glossary](https://grm-solutions.com/en/glossary/): 441 GMP and quality terms explained in plain English with official sources
 - [Regulations and clauses](https://grm-solutions.com/en/library/): Regulation texts by agency (21 CFR, EU GMP, ICH, MFDS GMP) in their original wording, plus official FDA, EMA, PIC/S, ICH, WHO and MFDS guidance; 21 CFR clauses list the findings that cite them

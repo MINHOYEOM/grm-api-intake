@@ -1,0 +1,4531 @@
+{
+ "schema_version": "grm-web-card/v1",
+ "brief": {
+  "run_date_kst": "2026-12-24",
+  "window": "2026-12-17 ~ 2026-12-24",
+  "publish_date": "2026-12-24",
+  "agencies": [
+   "FDA",
+   "ECA",
+   "ISPE",
+   "EMA",
+   "WHO",
+   "MFDS"
+  ],
+  "categories": [
+   "Other",
+   "Warning Letter",
+   "Guidance"
+  ],
+  "tldr": [],
+  "coverage": {
+   "intake_total": 96,
+   "rendered": 72,
+   "evidence": {
+    "A": 33,
+    "B": 39,
+    "C": 0
+   }
+  },
+  "ai_disclosure": true
+ },
+ "cards": [
+  {
+   "id": "fda483-197442",
+   "render_order": 0,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 483 실사 관찰",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "483",
+   "headline_target": "Molecular PharmaGroup LLC",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "fda483-197442"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Molecular PharmaGroup LLC · FEI 3014413265"
+    },
+    {
+     "label": "시설 · 유형",
+     "value": "Outsourcing Facility · 483"
+    },
+    {
+     "label": "실사일",
+     "value": "11/13/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "fda_483_observations",
+    "count": 5,
+    "observations": [
+     {
+      "number": "1",
+      "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed.",
+      "detail": "Specifically, 1) The firm's Environmental and Personnel Monitoring.Program is deficient. Examples include: a) The action limit ofu Colony Forming Units (CFU) for fingertip total (Left plus Right Fingertip) for Operator;\\~ utlined in SOP !'lo: S 600201 \"Monitoring of Personnel During Aseptic Filling Operations\" ~ersion No: 02, Effective Date: 11NOV25 lacks adequate scientific justification. Per Section 7.5.2 ofSOP S 600201, Operator£l)s considered a support personnel who does not directly work within the ISO 5 enclosure performing, critical aseptic manipulations. However, on 11/03/2026, during the observation ofsterile filling operations ofEthanol 70% Injection (v/v), Lot # MFG-PC004(B)-045-26, within the ISO 5, [redacted] Laminar Air Flow~{fil Hood, located in the ISO 7 Cleanroom, we observed Operator ' [redacted] remove [redacted] containing filled syringes from the ISO 5 [ [redacted] 1 hood, clean and introduce newJb) (4) into the ISO 5J(bJE hood, and remove used materials which required the direct gloved hand entry of Operator!~(7ifrom the ISO 7 room into the critical ISO 5 [redacted] ] hood. Additionally, the firm initiated in~estigation DEV-2025-063 on 01DEC2025 following the recovery of 1 CFU (Action Level: [{b) (4) I from a surface sample taken from thd b) (4): side of the ISO 5 [ [redacted] hood after sterile filling of Batch No. MFG­ PC004(B)-052-25 (Organism Recovered: Micrococcus luteus). During the same batch personnel monitoring, 1 CFU was recovered from Operatorr (&~(b~and fingertip; because the recovery did not exceed the firm's established action limit, the firm did not conduct identification of the organism and did not include an assessment of the microbial recovery on Operator;rtCJfingertips in the investigation to rule out the operator as the source ofthe ISO S[b) (4)1 hood contamination. b) Procedure SOP No: S 600200 \"Environmental Monitoring of PECs and Supporting Areas\", Version No: 06, Effective Date: 27OCT26 does not include directions for conducting risk assessments when objectionable microorganisms such as fungus/mold are recovered during environmental monitoring. For example, fungus was recovered from environmental monitoring surface samples of the following locations and no risk assessment or investigations were conducted: Sample Date Room (Classification) Sample Location Organisms Recovered Batch# 09SEP26 L 7 EM) Mixing Room lb) <4> (ISO 8) [redacted] 1 CFU of Aspergillus fumiRatus NIA 01SEP26 L H' } ] EM) Mixing Room fbl (4~ (ISO 8) II 1CFU of Acrodontium salmoneum N/A 19NOV25 Gowning Room tbH4l (ISO 7) 1 CFU of Fusarium incarnatum MFG­ PC004(B)­ 050-25 2) The firm's Aseptic Process Simulation (APS) does not closely simulate aseptic manufacturing operations by incorporating, as appropriate, worst-case activities and conditions that challenge the aseptic process. During the APS conducted in October 2025 (Batch No: [ [redacted] -,, operators performed the [ [redacted] Jand [ [redacted] Jintervention [ [redacted] _. times; however, a review of the Batch Record for Ethanol 70% Injection (v/v) Batch MFG­ PC004(B)-009-26 (Filled: Kb) (4).l BUD: 18AUG2026) and Batch MFG-PC004(B)-012-26 (Filled: [ [redacted], BUD:26AUG2026), revealed that the operators performed the [ [redacted] I [ [redacted] J intervention [ [redacted] I) times, respectively, which exceeds the number of times the intervention was simulated in the APS. No deviation was initiated for either batch. Additionally, the firm does not have written procedures in place to trend the number of interventions performed during routine aseptic production and to initiate a deviation when the number of interventions performed during production exceeds those simulated in the APS. 3) During observation of steril~(§)]1[ ] and sterile filling of Ethanol 70% Injection (v/v), Lot# MFG­ PC004(B)-045-26 on 11/03/2026, we observed the following deficiencies: a) During personnel fingertip sampling after sterile~(4) of Ethanol 70% Injection (v/v) Lot #MFG-PC004(B)-045-26, we observed two (2) out oft [redacted] operators did not [redacted] J apply their fingertips to the! [redacted] j) plate in a rolling motion; a quick fingertip tapping motion was used instead. As per SOP #S 600201, \"Monitoring of Personnel During Aseptic Filling Operations,\" Section 7.2.5, \"The operator shal( [redacted] J roll each fingertip onto the (bl<4> surface, ensuring full contact of the fingertip area.\" b) Aseptic technique was not followed when operators transferred components from the ISO 7 Cleanroom into the ISO ~(15) -(4)1 hood. Specifically, an operator was observed using rapid, tossing motions on approximately three (3) occasions when transferring packs containingf b) ( 4) Jsyringe caps from the ISO 7 filling room into the ISO 5, [redacted] J hood during sterile filling operation setup."
+     },
+     {
+      "number": "2",
+      "deficiency": "There is a failure to thoroughly review any unexplained discrepancy, the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+      "detail": "Specifically, Deviation DEV-2026-022 was initiated on 27 APR26 for a leak identified at ther [redacted] I [ ~on the sterile final bag (Internal MPG Lot Number: [ [redacted], Manufacturer Lot Number: t [redacted] during Aseptic Process Simulation, Lot #·~ 1 b) (4) The Vendor Corrective Action (VCN-2026-003) report determined that the affected [redacted] Iwere assembled prior to the vendor's implementation of 100% leak testing requirements and that the manufacturer's prior process controls and verification methods utilized during that manufacturing period may not have provided the same level of leak integrity assurance. Although the firm quarantined and rejected the remaining units of the impacted Final Bag (MPG Lot Number# [ [redacted] ·7the investigation did not extend to the approximately:ibfi4l batches ofdrug product which were manufactured using the respective lot ofbags, including Ethanol 70% Injection (v/v), Lot # MFG-PC004(B)-024-26 (Beyond Use Date: 24NOV26) which was released for distribution (Quantity Releasedi [redacted] Syringes)."
+     },
+     {
+      "number": "3",
+      "deficiency": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet each appropriate specification as a condition for their approval and release.",
+      "detail": "Specifically, The firm's procedure SOP No: S 700360 \"Particulate Inspection Procedure for Sterile Injectables\", Version No: 04, Effective Date: 07AUG26 has not established separate action limits for major and minor defect categories during 100% visual inspection of Ethanol 70% Injection (v/v) drug products. Specifically, major and minor defects are grouped together under a single combined reject rate action limit o£ [redacted] % (Alert Limit: [redacted] % but (b) <4>%); the combined action limit does not allow for independent detection of, and response to, elevated rate ofmajor or minor defects individually."
+     },
+     {
+      "number": "4",
+      "deficiency": "Your firm failed to establish written procedures for production and process controls designed to assure that the drug products have the identity, strength, purity, and quality that they are purported or represented to possess.",
+      "detail": "Specifically, The Batch Production Record (BPR) for Ethanol 70% Injection (v/v) does not include acceptance criteria for in-process Quality checks performed during filling operations. The BPR instructs Quality personnel to inspect(b) <4>syringes every: [redacted] Iafter the start ofaseptic filling for container closure, fill volume, and defects, and further instructs that ifdefects are identified, an additional !bH•i syringes are to be inspected. However, the BPR does not define acceptance criteria for determining whether the results of either the initial or expanded sample are acceptable or unacceptable, the maximum number of allowable defects before filling operations must be paused, or the conditions under which a deviation investigation must be initiated. For example, a review of the batch record for Ethanol 70% Injection (v/v), Batch No. MFG­ PC004(B)-009-26 (Filled: ~b) (4) I; BUD: 18AUG2026), revealed that during Quality Check'<b>< 4>rfime: f. [redacted] Jtwo (2) syringes with cosmetic defects were identified, and during Quality Check (l>H•i(Time: 1 [redacted] one (1) syringe with cosmetic defect was identified; in both instances, LI additional syringes were inspected and no further defects were found, and filling operations continued without a determination as to whether the identified defects were acceptable."
+     },
+     {
+      "number": "5",
+      "deficiency": "Actual yield and percentages of theoretical yield are not detennined at the conclusion ofeach appropriate phase ofmanufacturing ofthe drug product.",
+      "detail": "Specifically, The firm does not conduct a direct comparison of actual yield to theoretical yield upon completion of manufacturing. For example, a review ofthe batch record for Ethanol 70% Injection (v/v) Batch# MFG­ PC004(B)-012-26 (Filled:[ [redacted] 1 BUD:26AUG2026) revealed that the firm's percent yield fonnula incorporates both the actual yield [redacted] syringes) and calculated losses f1>><4 syringes) in the numerator prior to dividing by the theoretical yielct\"«6)14}] syringes) which resulted in a reconciled yield off(of(4) L)after sterilef [redacted] f7 and sterile filling processes. However. when the actual yield alone is compared to the theoretical yield, the result is!f6f (r51 o [redacted] I which was not calculated after manufacturing. AdditionalJy, while the firm has established an acceptance criterion for the reconciled yield, it has not established an acceptance criterion for a direct actual-to­ theoretical yield comparison."
+     }
+    ],
+    "inspectors": [
+     "Annet R. Rajan",
+     "Amatul H. Marium"
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/about-fda/office-inspections-and-investigations/oii-foia-electronic-reading-room",
+    "official_url": "https://www.fda.gov/media/197442/download",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
+   "render_order": 1,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "Huons Co., Ltd.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-40"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Huons Co., Ltd."
+    },
+    {
+     "label": "소재지",
+     "value": "137 Bio Valley-Ro, Jecheon, Chungcheongbuk KOREA (THE REPUBLIC OF)"
+    },
+    {
+     "label": "제품범위",
+     "value": "All Drugs and Drug Products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "137530cbc9e1",
+   "render_order": 2,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "CGMP",
+   "headline_target": "S.S.S. Company - International",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "137530cbc9e1"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "S.S.S. Company - International"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/10/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 3,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "Your firm failed to withhold from use each lot of components, drug product containers, and closures until the lot had been sampled, tested, or examined, as appropriate, and released for use by the quality control unit (21 CFR 211.84(a)).",
+      "citation": "21 CFR 211.84(a)"
+     },
+     {
+      "number": "2",
+      "statement": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "citation": "21 CFR 211.192"
+     },
+     {
+      "number": "3",
+      "statement": "Your firm’s quality unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22).",
+      "citation": "21 CFR 211.22"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sss-company-738500-international",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
+   "render_order": 3,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "KM PHARMACEUTICAL CO., LTD.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-40"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "KM PHARMACEUTICAL CO., LTD."
+    },
+    {
+     "label": "소재지",
+     "value": "121 Pyeongtaekangro268beon-Gil, Poseung-Eup, Pyeongtaek, Gyeonggi KOREA (THE REPUBLIC OF)"
+    },
+    {
+     "label": "제품범위",
+     "value": "All Drugs and Drug Products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-40-SWITZERLAND-OPHTAPHARM-2026-12-22",
+   "render_order": 4,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "Ophtapharm AG",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-40"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Ophtapharm AG"
+    },
+    {
+     "label": "소재지",
+     "value": "Riethof Strasse 1, Hettlingen, Zurich SWITZERLAND"
+    },
+    {
+     "label": "제품범위",
+     "value": "All drugs and drug products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "4b7c5f80a5e0",
+   "render_order": 5,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "GMP Auditor Association Developments May through August 2026",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "4b7c5f80a5e0"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "GMP Auditor Association Developments May through August 2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/gmp-auditor-association-developments-may-through-august-2026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "73246849f97f",
+   "render_order": 6,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "Visual Inspection Group Developments [May through August 202…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "73246849f97f"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "Visual Inspection Group Developments [May through August 2026]"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/visual-inspection-group-developments-may-through-august-2026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-40-ISRAEL-PEERPHARM-2026-12-17",
+   "render_order": 7,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "Peer Pharm Ltd.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-40"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Peer Pharm Ltd."
+    },
+    {
+     "label": "소재지",
+     "value": "17, Amal, Rosh Ha-Ayin, ISRAEL"
+    },
+    {
+     "label": "제품범위",
+     "value": "All drugs and drug products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-41-NETHERLANDS-POUCHALLIANCE-2026-12-16",
+   "render_order": 8,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "Pouch Alliance BV",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-41"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Pouch Alliance BV"
+    },
+    {
+     "label": "소재지",
+     "value": "B, Eendrachtstraat 1, Wormer, Noord-Holland NETHERLANDS"
+    },
+    {
+     "label": "제품범위",
+     "value": "Microdot Glucose Gel Tube"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be a new drug within the meaning of Section 201(p) without an approved New Drug Application (NDA).",
+     "translation": ""
+    },
+    {
+     "original": "[Unapproved New Drug, Section 505(a)]",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-41-NETHERLANDS-POUCHALLIANCEBV-2026-12-16",
+   "render_order": 9,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "POUCH ALLIANCE B.V.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-41"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "POUCH ALLIANCE B.V."
+    },
+    {
+     "label": "소재지",
+     "value": "Egelskoog 9, Alkmaar, Noord-Holland NETHERLANDS"
+    },
+    {
+     "label": "제품범위",
+     "value": "Microdot Glucose Gel Tube"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be a new drug within the meaning of Section 201(p) without an approved New Drug Application (NDA).",
+     "translation": ""
+    },
+    {
+     "original": "[Unapproved New Drug, Section 505(a)]",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-41-PAKISTAN-MARHABALABORATORIES-2026-12-16",
+   "render_order": 10,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "Marhaba Laboratories Pvt Ltd",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-41"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Marhaba Laboratories Pvt Ltd"
+    },
+    {
+     "label": "소재지",
+     "value": "142-Quaid E Azam Industrial Estate, Lahore, PAKISTAN"
+    },
+    {
+     "label": "제품범위",
+     "value": "Marhaba Shaffaf Syrup"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be a new drug within the meaning of Section 201(p) without an approved New Drug Application (NDA).",
+     "translation": ""
+    },
+    {
+     "original": "[Unapproved New Drug, Section 505(a)]",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "85b5f2188b0f",
+   "render_order": 11,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Tur…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "85b5f2188b0f"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Turns Innovation into P…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/when-every-dose-counts-2027-ispe-aseptic-conference-turns",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-41-BRAZIL-MCGSUPLEMENTOSALIMENTARESLTDA-2026-12-11",
+   "render_order": 12,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "MCG Suplementos Alimentares Ltda.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-41"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "MCG Suplementos Alimentares Ltda."
+    },
+    {
+     "label": "소재지",
+     "value": "Rua Caravelas, 65, Galpao 2, Vale Do Sol, Sao Jose Dos Campos, Sao Paulo BRAZIL"
+    },
+    {
+     "label": "제품범위",
+     "value": "Bee Therapy X Advanced Formula capsules; Bee Therapy Gold capsules; Bee Therapy capsules"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be a new drug within the meaning of Section 201(p) without an approved New Drug Application (NDA).",
+     "translation": ""
+    },
+    {
+     "original": "[Unapproved New Drug, Section 505(a)]",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-41-INDIA-MSHERBSFOREVER-2026-12-11",
+   "render_order": 13,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "M/s Herbsforever",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-41"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "M/s Herbsforever"
+    },
+    {
+     "label": "소재지",
+     "value": "F Plot No 9, Majitha Road, Bal Kalan, Punjab INDIA"
+    },
+    {
+     "label": "제품범위",
+     "value": "Uri Flush Dietary Supplement; Acne Care Dietary Supplement"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be a new drug within the meaning of Section 201(p) without an approved New Drug Application (NDA).",
+     "translation": ""
+    },
+    {
+     "original": "[Unapproved New Drug, Section 505(a)]",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ia-66-41-VIETNAM-ROHTOMENTHOLATUMVIETNAM-2026-12-09",
+   "render_order": 14,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "Rohto-Mentholatum (Vietnam) Co., Ltd.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-41"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Rohto-Mentholatum (Vietnam) Co., Ltd."
+    },
+    {
+     "label": "소재지",
+     "value": "No. 16 Vsip, Street No. 5, Vietnam Singapore Industrial Park, Ho Chi Minh, Thuan Giao Ward VIETNAM"
+    },
+    {
+     "label": "제품범위",
+     "value": "ROHTO Cooling Eye Drops ALL-IN-ONE; ROHTO Cooling Eye Drops OPTIC GLOW; ROHTO Cooling Eye Drops DUAL LIGHT RELIEF; ROHTO Cooling Eye Drops DRY AID; ROHTO Coolin…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be a new drug within the meaning of Section 201(p) without an approved New Drug Application (NDA).",
+     "translation": ""
+    },
+    {
+     "original": "[Unapproved New Drug, Section 505(a)]",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e62f6bf61134",
+   "render_order": 15,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Commi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-04"
+    },
+    {
+     "label": "문서번호",
+     "value": "e62f6bf61134"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Committee of the Year Awa…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ispe-honors-annex-1-symposium-committee-2026-ispe-committee-year",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26195",
+   "render_order": 16,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Determination That VELTASSA (Patiromer) Powder for Oral Susp…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26195"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Determination That VELTASSA (Patiromer) Powder for Oral Suspension, Equivalent t…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA, Agency, or we) has determined that VELTASSA (patiromer) powder for oral suspension, equivalent to (EQ) 25.2 grams (g), was not withdrawn from sale for reasons of safety or effectiveness.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-17&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-24&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26195/determination-that-veltassa-patiromer-powder-for-oral-suspension-equivalent-to-252-grams-was-not",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26226",
+   "render_order": 17,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Medical Devices; General and Plastic Surgery Devices; Classi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26226"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Medical Devices; General and Plastic Surgery Devices; Classification of the Anal…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) is classifying the anal fistula closure device into class II (special controls).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-17&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-24&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26226/medical-devices-general-and-plastic-surgery-devices-classification-of-the-anal-fistula-closure",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "0cdb6cf14367",
+   "render_order": 18,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "CGMP",
+   "headline_target": "Vietnamus.store",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "0cdb6cf14367"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "Vietnamus.store"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/15/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 2,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "The introduction or delivery for introduction into interstate commerce of these unapproved new drug products violates sections 301(d) and 505(a) of the FD&C Act, 21 U.S.C. 331(d) and 355(a).",
+      "citation": "FD&C Act 301(d) · FD&C Act 505(a)",
+      "heading": "Unapproved New Drug Violations",
+      "heading_ko": "미승인 신약 위반"
+     },
+     {
+      "number": "2",
+      "statement": "“Yuan Bone” is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a).",
+      "citation": "FD&C Act 502(a)",
+      "heading": "Misbranded Drug Violations",
+      "heading_ko": "표시(Misbranded) 위반 의약품"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vietnamusstore-741102-12152026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "3b1e9e4e493b",
+   "render_order": 19,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "CGMP",
+   "headline_target": "USA Pain Relief Store / www.usapainreliefstore.com",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "3b1e9e4e493b"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "USA Pain Relief Store / www.usapainreliefstore.com"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/11/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 2,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "You failed to obtain approved applications pursuant to section 505 of the FD&C Act (21 U.S.C. 355) for these products that you have introduced into interstate commerce.",
+      "citation": "FD&C Act 505",
+      "heading": "Unapproved New Drug Violations",
+      "heading_ko": "미승인 신약 위반"
+     },
+     {
+      "number": "2",
+      "statement": "Consequently, the labeling for this drug product fails to bear adequate directions for use, causing it to be misbranded under section 502(f)(1) of the FD&C Act.",
+      "citation": "FD&C Act 502(f)(1)",
+      "heading": "Misbranded Drug Violations",
+      "heading_ko": "표시(Misbranded) 위반 의약품"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/usa-pain-relief-store-wwwusapainreliefstorecom-741632-12112026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "5ae21e293a75",
+   "render_order": 20,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "CGMP",
+   "headline_target": "Tramotabs / www.tramotabs.com",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "5ae21e293a75"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "Tramotabs / www.tramotabs.com"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/11/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 2,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "You failed to obtain approved applications pursuant to section 505 of the FD&C Act (21 U.S.C. 355) for these products that you have introduced into interstate commerce.",
+      "citation": "FD&C Act 505",
+      "heading": "Unapproved New Drug Violations",
+      "heading_ko": "미승인 신약 위반"
+     },
+     {
+      "number": "2",
+      "statement": "Consequently, the labeling for these drug products fail to bear adequate directions for use, causing them to be misbranded under section 502(f)(1) of the FD&C Act.",
+      "citation": "FD&C Act 502(f)(1)",
+      "heading": "Misbranded Drug Violations",
+      "heading_ko": "표시(Misbranded) 위반 의약품"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tramotabs-wwwtramotabscom-741633-12112026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "c3799306594e",
+   "render_order": 21,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "CGMP",
+   "headline_target": "Dose4Cure / www.dose4cure.com",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "c3799306594e"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "Dose4Cure / www.dose4cure.com"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/11/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 2,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "You failed to obtain approved applications pursuant to section 505 of the FD&C Act (21 U.S.C. 355) for these products that you have introduced into interstate commerce.",
+      "citation": "FD&C Act 505",
+      "heading": "Unapproved New Drug Violations",
+      "heading_ko": "미승인 신약 위반"
+     },
+     {
+      "number": "2",
+      "statement": "Consequently, the labeling for these drug products fail to bear adequate directions for use, causing them to be misbranded under section 502(f)(1) of the FD&C Act.",
+      "citation": "FD&C Act 502(f)(1)",
+      "heading": "Misbranded Drug Violations",
+      "heading_ko": "표시(Misbranded) 위반 의약품"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dose4cure-wwwdose4curecom-741223-12112026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "f93e13c468f9",
+   "render_order": 22,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "CGMP",
+   "headline_target": "Community Med Store / www.communitymedstore.com",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "f93e13c468f9"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "Community Med Store / www.communitymedstore.com"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/11/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 2,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "You failed to obtain approved applications pursuant to section 505 of the FD&C Act (21 U.S.C. 355) for these products that you have introduced into interstate commerce.",
+      "citation": "FD&C Act 505",
+      "heading": "Unapproved New Drug Violations",
+      "heading_ko": "미승인 신약 위반"
+     },
+     {
+      "number": "2",
+      "statement": "Consequently, the labeling for this drug product fails to bear adequate directions for use, causing it to be misbranded under section 502(f)(1) of the FD&C Act.",
+      "citation": "FD&C Act 502(f)(1)",
+      "heading": "Misbranded Drug Violations",
+      "heading_ko": "표시(Misbranded) 위반 의약품"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/community-med-store-wwwcommunitymedstorecom-741182-12112026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25982",
+   "render_order": 23,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Notice of Approval of Product Under Voucher: Rare Pediatric…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25982"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Notice of Approval of Product Under Voucher: Rare Pediatric Disease Priority Rev…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) is announcing the approval of a product redeeming a priority review voucher.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-25982/notice-of-approval-of-product-under-voucher-rare-pediatric-disease-priority-review-voucher-wilserdly",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26034",
+   "render_order": 24,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Action Levels for Cadmium in Processed Food Intended for Bab…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26034"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Action Levels for Cadmium in Processed Food Intended for Babies and Young Childr…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or we) is extending the comment period for a draft guidance for industry titled \"Action Levels for Cadmium in Processed Food Intended for Babies and Young Children,\" which appeared in the Federal Register of Octo…",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26034/action-levels-for-cadmium-in-processed-food-intended-for-babies-and-young-children-draft-guidance",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26035",
+   "render_order": 25,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Evaluating Test Methods in Over-the-Counter (OTC) Monographs…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26035"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Evaluating Test Methods in Over-the-Counter (OTC) Monographs for OTC Monograph D…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA, Agency, or we) is announcing a request for information from the public to solicit feedback on test methods in certain over-the-counter (OTC) monographs for OTC monograph drugs to help inform FDA's consideration…",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26035/evaluating-test-methods-in-over-the-counter-otc-monographs-for-otc-monograph-drugs-request-for",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26036",
+   "render_order": 26,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Informative Bayesian Methods in Pediatric Clinical Trials; D…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26036"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Informative Bayesian Methods in Pediatric Clinical Trials; Draft Guidance for In…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA, Agency, or we) is announcing the availability of a draft guidance for industry entitled \"Informative Bayesian Methods in Pediatric Clinical Trials.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26036/informative-bayesian-methods-in-pediatric-clinical-trials-draft-guidance-for-industry-availability",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26038",
+   "render_order": 27,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Advancing Consumer Choice Through Early, Efficient Sponsor S…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26038"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Advancing Consumer Choice Through Early, Efficient Sponsor Support Pilot Meeting…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA, Agency, or we) is announcing the Advancing Consumer Choice Through Early, Efficient Sponsor Support Pilot Meeting Program (ACCESS Pilot Program).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26038/advancing-consumer-choice-through-early-efficient-sponsor-support-pilot-meeting-program-pilot",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26039",
+   "render_order": 28,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Radiological Devices Panel of the Medical Devices Advisory C…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26039"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Radiological Devices Panel of the Medical Devices Advisory Committee; Notice of…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) announces a forthcoming public advisory committee meeting of the Radiological Devices Panel of the Medical Devices Advisory Committee (the Committee).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26039/radiological-devices-panel-of-the-medical-devices-advisory-committee-notice-of-meeting-establishment",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26055",
+   "render_order": 29,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Revocation of Food Standards for Milk and Cream, Cheeses and…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26055"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Revocation of Food Standards for Milk and Cream, Cheeses and Related Cheese Prod…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or we) is revoking 12 standards for dairy products.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26055/revocation-of-food-standards-for-milk-and-cream-cheeses-and-related-cheese-products-and-frozen",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26069",
+   "render_order": 30,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Agency Information Collection Activities; Submission for Off…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26069"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Agency Information Collection Activities; Submission for Office of Management an…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or we) is announcing that a proposed collection of information has been submitted to the Office of Management and Budget (OMB) for review and clearance under the Paperwork Reduction Act of 1995.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-23&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26069/agency-information-collection-activities-submission-for-office-of-management-and-budget-review",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "8a646223b75f",
+   "render_order": 31,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Emer Cooke, EMA’s Executive Director: 2026 end-of-year messa…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "8a646223b75f"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Emer Cooke, EMA’s Executive Director: 2026 end-of-year message"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/emer-cooke-emas-executive-director-2026-end-year-message",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "0ab7dc6f19da",
+   "render_order": 32,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "0ab7dc6f19da"
+    },
+    {
+     "label": "주제",
+     "value": "Active Pharmaceutical Ingredient (API) Prequalified"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-33",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "0adb7bef2c82",
+   "render_order": 33,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Updated nitrosamines contamination policy",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "0adb7bef2c82"
+    },
+    {
+     "label": "주제",
+     "value": "Updated nitrosamines contamination policy"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/updated-nitrosamines-contamination-policy",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "b2898be31c38",
+   "render_order": 34,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "2026 key achievements",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "b2898be31c38"
+    },
+    {
+     "label": "주제",
+     "value": "2026 key achievements"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/2026-key-achievements",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "68dc149e081d",
+   "render_order": 35,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "First Semaglutide biotherapeutic products, indicated for man…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "68dc149e081d"
+    },
+    {
+     "label": "주제",
+     "value": "First Semaglutide biotherapeutic products, indicated for management of diabetes,…"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/first-semaglutide-biotherapeutic-products-indicated-management-diabetes-prequalified",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "a7538a70a64e",
+   "render_order": 36,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Macleods’ two FDC products containing Moxifloxacin and Rifap…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "a7538a70a64e"
+    },
+    {
+     "label": "주제",
+     "value": "Macleods’ two FDC products containing Moxifloxacin and Rifapentine for treatment…"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/macleods-two-fdc-products-containing-moxifloxacin-and-rifapentine-treatment-ds-tb-prequalified",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "c0224613d9ed",
+   "render_order": 37,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "11th Invitation to Manufacturers of Medicinal Products for T…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "c0224613d9ed"
+    },
+    {
+     "label": "주제",
+     "value": "11th Invitation to Manufacturers of Medicinal Products for Treatment of Neglecte…"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/11th-invitation-manufacturers-medicinal-products-treatment-neglected-tropical-diseases-submit",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "cd33f672c4a8",
+   "render_order": 38,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Laurus Labs’ Abacavir (sulfate)/Dolutegravir (sodium)/Lamivu…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "cd33f672c4a8"
+    },
+    {
+     "label": "주제",
+     "value": "Laurus Labs’ Abacavir (sulfate)/Dolutegravir (sodium)/Lamivudine FDC tablet prod…"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/laurus-labs-abacavir-sulfatedolutegravir-sodiumlamivudine-fdc-tablet-product-prequalified",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e2ca189ad69b",
+   "render_order": 39,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Emzor’s Pyrimethamine/Sulfadoxine 25mg/500 mg tablet product…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "e2ca189ad69b"
+    },
+    {
+     "label": "주제",
+     "value": "Emzor’s Pyrimethamine/Sulfadoxine 25mg/500 mg tablet product prequalified"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/emzors-pyrimethaminesulfadoxine-25mg500-mg-tablet-product-prequalified",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "f7e35c5cc478",
+   "render_order": 40,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Mylan’s paediatric linezolid dispersible tablet product preq…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "f7e35c5cc478"
+    },
+    {
+     "label": "주제",
+     "value": "Mylan’s paediatric linezolid dispersible tablet product prequalified"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/mylans-paediatric-linezolid-dispersible-tablet-product-prequalified",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "820f1611f022",
+   "render_order": 41,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "First medicine in the EU for fibrodysplasia ossificans progr…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "820f1611f022"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "First medicine in the EU for fibrodysplasia ossificans progressiva"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/documents/report/news-json-report_en.json",
+    "official_url": "https://www.ema.europa.eu/en/news/first-medicine-eu-fibrodysplasia-ossificans-progressiva",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "1e3f52c6c207",
+   "render_order": 42,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Reflection paper on the use of information in European Union…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "1e3f52c6c207"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Reflection paper on the use of information in European Union herbal monographs a…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/documents/report/documents-output-non_epar_documents_json-report_en.json",
+    "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-use-information-european-union-herbal-monographs-assessment-reports-borderline-issues_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e1bc8ae2c04c",
+   "render_order": 43,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-07"
+    },
+    {
+     "label": "문서번호",
+     "value": "e1bc8ae2c04c"
+    },
+    {
+     "label": "주제",
+     "value": "Active Pharmaceutical Ingredient (API) Prequalified"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-32",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "0a9fbb159183",
+   "render_order": 44,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Meeting highlights from the Committee for Veterinary Medicin…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-04"
+    },
+    {
+     "label": "문서번호",
+     "value": "0a9fbb159183"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Meeting highlights from the Committee for Veterinary Medicinal Products (CVMP) 1…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/documents/report/news-json-report_en.json",
+    "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-veterinary-medicinal-products-cvmp-1-3-december-2026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "20437f446ec8",
+   "render_order": 45,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Guideline on good pharmacovigilance practices (GVP) Module I…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-11-25"
+    },
+    {
+     "label": "문서번호",
+     "value": "20437f446ec8"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Guideline on good pharmacovigilance practices (GVP) Module IX – Signal managemen…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/documents/report/documents-output-non_epar_documents_json-report_en.json",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-module-ix-signal-management-rev-2-tracked-changes_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e36b64db513b",
+   "render_order": 46,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Guideline on good pharmacovigilance practices (GVP): Annex I…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-11-25"
+    },
+    {
+     "label": "문서번호",
+     "value": "e36b64db513b"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Guideline on good pharmacovigilance practices (GVP): Annex I - Definitions (Rev…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/documents/report/documents-output-non_epar_documents_json-report_en.json",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-annex-i-definitions-rev-6_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "fcb5c1c14b5e",
+   "render_order": 47,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Guidelines on good pharmacovigilance practices (GVP): Introd…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-11-25"
+    },
+    {
+     "label": "문서번호",
+     "value": "fcb5c1c14b5e"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Guidelines on good pharmacovigilance practices (GVP): Introductory cover note, l…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/documents/report/documents-output-non_epar_documents_json-report_en.json",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guidelines-good-pharmacovigilance-practices-gvp-introductory-cover-note-last-updated-revision-2-module-ix-signal-management-revision-6-annex-i-definitions_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "c8112dee0554",
+   "render_order": 48,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-11-25"
+    },
+    {
+     "label": "문서번호",
+     "value": "c8112dee0554"
+    },
+    {
+     "label": "주제",
+     "value": "Active Pharmaceutical Ingredient (API) Prequalified"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-31",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e8c0c908e7e1",
+   "render_order": 49,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "WHO Prequalification Workshop for Contraceptive Device Manuf…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-11-25"
+    },
+    {
+     "label": "문서번호",
+     "value": "e8c0c908e7e1"
+    },
+    {
+     "label": "주제",
+     "value": "WHO Prequalification Workshop for Contraceptive Device Manufacturers"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/who-prequalification-workshop-contraceptive-device-manufacturers",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "8418bfb0f08b",
+   "render_order": 50,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-11-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "8418bfb0f08b"
+    },
+    {
+     "label": "주제",
+     "value": "Active Pharmaceutical Ingredient (API) Prequalified"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-30",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "gmpinspect-1QAVyxNrk5_",
+   "render_order": 51,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "GMP실사",
+   "headline_target": "(주)셀비온",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAVyxNrk5_"
+    },
+    {
+     "label": "제조소",
+     "value": "(주)셀비온"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-04-08~2026-04-10"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 시설장비 기타 [별표1] 제2.2 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 보완완료 [별표1] 제9.2 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 이행계획서 타당 제조 기타 [별표1] 제6.3 질소 가스 분배시스템의 적격성 평가 미흡사항 이행계획서 타당 품질경영 기타 [별표1]…",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAVyxNrk5_",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admin-2026009236",
+   "render_order": 52,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "에스티인터내셔널주식회사",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-04"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026009236"
+    },
+    {
+     "label": "업체",
+     "value": "에스티인터내셔널주식회사"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목 판매업무정지 15일(2026. 12. 24. ~ 2027. 1. 7.) 및 해당 품목 수입업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n   - 해당 품목: ‘더존오팔레센스에프15%(메론향)‘"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음\n○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009236",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16059",
+   "render_order": 53,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "의약외품 영업자 회수 가이드라인",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16059"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약외품 영업자 회수 가이드라인"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16059",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16053",
+   "render_order": 54,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16053"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16054",
+   "render_order": 55,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "의약품 허가특허연계 이행관리 안내서",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16054"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약품 허가특허연계 이행관리 안내서"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16054",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admrul-2100000290170",
+   "render_order": 56,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "식품·의약품분야 시험·검사기관 평가에 관한 규정",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "admrul-2100000290170"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "식품·의약품분야 시험·검사기관 평가에 관한 규정"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290170&type=HTML&mobileYn=",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290170&type=HTML&mobileYn=",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0005-15000",
+   "render_order": 57,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」 고시 전문(제2026-92호, 2026.12.22.)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0005-15000"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」 고시 전문(제2026-92호, 2026.12.22.)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0005",
+    "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=15000",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0008-15223",
+   "render_order": 58,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시(제2026-92호,2026.12.22.)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0008-15223"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시(제2026-92호,2026.12.22.)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0008",
+    "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15223",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admrul-2100000289918",
+   "render_order": 59,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "임상시험용의약품 표시 등에 관한 규정",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "admrul-2100000289918"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "임상시험용의약품 표시 등에 관한 규정"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289918&type=HTML&mobileYn=",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289918&type=HTML&mobileYn=",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admrul-2100000290218",
+   "render_order": 60,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "희귀의약품 지정에 관한 규정",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "admrul-2100000290218"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "희귀의약품 지정에 관한 규정"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290218&type=HTML&mobileYn=",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290218&type=HTML&mobileYn=",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-1dd3ec06e60a",
+   "render_order": 61,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)성원제약 1.키와어린이농축가글액(세틸피리디늄염화물) 외 1품목",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-1dd3ec06e60a"
+    },
+    {
+     "label": "업체",
+     "value": "(주)성원제약"
+    },
+    {
+     "label": "제품",
+     "value": "1.키와어린이농축가글액(세틸피리디늄염화물) 외 1품목"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202005749",
+    "bizrno": "2048175757"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "1.키와어린이농축가글액(세틸피리디늄염화물)",
+    "1.키와고체치약"
+   ],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-7d01cbdd39c1",
+   "render_order": 62,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)대륙공업",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-7d01cbdd39c1"
+    },
+    {
+     "label": "업체",
+     "value": "(주)대륙공업"
+    },
+    {
+     "label": "제품",
+     "value": "클린앤영화이트소프트황사방역마스크(KF94)(대형)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(형상)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202105347",
+    "bizrno": "8498501376"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-8600e40bae25",
+   "render_order": 63,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)보령",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-8600e40bae25"
+    },
+    {
+     "label": "업체",
+     "value": "(주)보령"
+    },
+    {
+     "label": "제품",
+     "value": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "PTP포장 중 충전 불량(누락)에 따른 영업자 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "202600607",
+    "std_cd": "8806419088408,8806419088415",
+    "bizrno": "2088100281"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0202-2027",
+   "render_order": 64,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Granules Pharmaceuticals Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0202-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Granules Pharmaceuticals Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01) and b) 1000 capsules (NDC 76282-722-10) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432. 외 1품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "CGMP Deviations; presence of Nitrosamine Drug Substance Related Impurity (NDSRI), N-nitroso-prazosin Impurity C, above the FDA acceptable intake limit.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "21,744 bottles",
+    "distribution": "Nationwide within the U.S.A.",
+    "code_info": "a) [100-count] Batch, expiry:  Batch GPC240318A, exp 1/31/2027 and b) [1000-count] Batch, expiry:  GPC240034A , exp 12/31/2026 ; GPC240035A , exp 12/31/2026 ; GPC240036A , exp 12/31/2026 ; GPC240037A , exp 1/31/2027 ; GPC240038A , exp 1/31/2027 ; GPC240039A , exp 1/31/2027 ; GPC240210A , exp 1/31/2027 ; GPC240211A , exp 1/31/2027 ; GPC240212A , exp 1/31/2027 ; GPC240213A , exp 1/31/2027 ; GPC240214A , exp 1/31/2027 ; GPC240215A , exp 1/31/2027 ; GPC240216A , exp 1/31/2027 ; GPC240316A , exp 1/31/2027 ; GPC240317A , exp 1/31/2027 ; GPC240318B , exp 1/31/2027 ; GPC240319A , exp 1/31/2027 ; GPC240320A , exp 1/31/2027 ; GPC240324A , exp 3/31/2027 ; GPC240325A , exp 3/31/2027 ; GPC240552A , exp 3/31/2027 ; GPC240559A , exp 3/31/2027 ; GPC240560A , exp 3/31/2027 ; GPC240561A , exp 3/31/2027 ;",
+    "firm_location": "Chantilly, VA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-19"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-08"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PRAZOSIN HYDROCHLORIDE"
+     },
+     {
+      "label": "성분명",
+      "value": "PRAZOSIN HYDROCHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA214608"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01) and b) 1000 capsules (NDC 76282-722-10) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432.",
+    "Prazosin Hydrochloride Capsules, USP, 5 mg, a) 100 capsules (NDC 76282-723-01) and b) 250 capsules (NDC 76282-723-25) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432."
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-cc2de001d346",
+   "render_order": 65,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)네오메디제약",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-cc2de001d346"
+    },
+    {
+     "label": "업체",
+     "value": "(주)네오메디제약"
+    },
+    {
+     "label": "제품",
+     "value": "맘스덤네오드레싱(멸균반창고(1회용))"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(인장강도 및 점착력)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202105029",
+    "bizrno": "2348106630"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0198-2027",
+   "render_order": 66,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "NxStage Medical DELFLEX Peritoneal Dialysis Solution with 2.…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0198-2027"
+    },
+    {
+     "label": "업체",
+     "value": "NxStage Medical"
+    },
+    {
+     "label": "제품",
+     "value": "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/Low Calcium and Attached stay safe Exchange Set, 2,000 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. No. 054-20222.  Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC: 46163-209-92 외 1품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Lack of Assurance of Sterility: complaints have been received related to potential leaks from small perforations in the print area on the primary bag in the affected lots.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "3,272 cases (5 bags per case)",
+    "distribution": "Nationwide in the USA.",
+    "code_info": "Lot #: 25PGPD026, Exp. Date 5/31/2027; 26AGPD030, Exp. Date 7/31/2027; 25SGPD041, Exp. Date 6/30/2027",
+    "firm_location": "Lawrence, MA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-13"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-04"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "DELFLEX"
+     },
+     {
+      "label": "성분명",
+      "value": "DEXTROSE MONOHYDRATE, SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "INTRAPERITONEAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "NDA020171"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/Low Calcium and Attached stay safe Exchange Set, 2,000 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. No. 054-20222.  Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC: 46163-209-92",
+    "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/ Low Calcium and Attached stay\"safe Exchange Set, 2,500 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. NO. 054-25322. Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC 46163-209-94"
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0201-2027",
+   "render_order": 67,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Kobayashi America Manufacturing, LLC",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0201-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Kobayashi America Manufacturing, LLC"
+    },
+    {
+     "label": "제품",
+     "value": "Psoriasin Deep Moisturizing Ointment, (Extra Strength with Coal Tar 2%), Net Wt…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "cGMP regulations",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "136656 units",
+    "distribution": "USA Nationwide",
+    "code_info": "Lot#: 066E5, 068E5, Exp 4/30/2027; 149G5, Exp 6/30/2027; 080L5, Exp 10/31/2027; 081L5, Exp 11/30/2027; 205M5, 206M5, Exp 12/31/2027; 100A6, Exp 2/29/2028; 051F6, 243E6, 108F6, Exp 5/31/2028",
+    "firm_location": "Dalton, GA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-12"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-07"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PSORIASIN"
+     },
+     {
+      "label": "성분명",
+      "value": "COAL TAR"
+     },
+     {
+      "label": "투여경로",
+      "value": "TOPICAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "M032"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0204-2027",
+   "render_order": 68,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "BioMed Laboratories, LLC.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0204-2027"
+    },
+    {
+     "label": "업체",
+     "value": "BioMed Laboratories, LLC."
+    },
+    {
+     "label": "제품",
+     "value": "Anecream5 Lidocaine 5% Anorectal Cream, Net Wt."
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Stability Data Does Not Support Expiry",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Two or more of the following: Email, Fax, Letter, Press Release, Telephone, Visit",
+    "notification_ko": "2가지 이상 병행",
+    "quantity": "56,472 tubes",
+    "distribution": "USA Nationwide",
+    "code_info": "Lot#: 010014, Exp 12/31/2026; 0001887140, Exp 6/30/2027;  0001904629, Exp 7/31/2027",
+    "firm_location": "Dallas, TX, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-12-03"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "ANECREAM 5"
+     },
+     {
+      "label": "성분명",
+      "value": "LIDOCAINE 5%"
+     },
+     {
+      "label": "주성분",
+      "value": "LIDOCAINE"
+     },
+     {
+      "label": "투여경로",
+      "value": "TOPICAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "M007"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0205-2027",
+   "render_order": 69,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Golden State Medical Supply Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0205-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Golden State Medical Supply Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Ibuprofen Tablets, USP 800 mg, 500-count bottle, Rx Only, Marketed by GSMS, Inco…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Presence of Foreign Substance: aluminum particulate contamination localized on the surface of the tablets.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "1,521- 500-count bottles",
+    "distribution": "Nationwide in the USA",
+    "code_info": "Lot # GS069303, Exp 01/31/2030.",
+    "firm_location": "Camarillo, CA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-23"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "IBUPROFEN"
+     },
+     {
+      "label": "성분명",
+      "value": "IBUPROFEN"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA075682"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0206-2027",
+   "render_order": 70,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "EPM Packaging, Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0206-2027"
+    },
+    {
+     "label": "업체",
+     "value": "EPM Packaging, Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 63629-7743-01); b) 20-count bottle (NDC 63629-7742-01); c) 21-count bottle (NDC 63629-7629-01); d) 28-count bottle (NDC 63629-7740-01); e) 30-count bottle (NDC 63629-7618-01); and f) 40-count bottle (NDC 63629-7605-01); Rx only, Manufactured by Alkem Laboratories LTD, India; Distributed by: Bryant Ranch, Burbank CA 91504. 외 21품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "CGMP Deviations",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Telephone",
+    "notification_ko": "전화",
+    "distribution": "US Nationwide",
+    "code_info": "Lot # 141306X6 (Exp Date: 03/31/2027); Lot # 141307X3 (Exp Date: 03/31/2027); Lot # 141310X4 (Exp Date: 03/31/2027); Lot # 141306X5 (Exp Date: 03/31/2027); Lot # 141307X2 (Exp Date: 03/31/2027); Lot # 141306X4 (Exp Date: 03/31/2027); Lot # 141310X3 (Exp Date: 03/31/2027); Lot # 141306X3 (Exp Date: 03/31/2027); Lot # 141310X2 (Exp Date: 03/31/2027); Lot # 141306X2 (Exp Date: 03/31/2027); Lot # 141307X1 (Exp Date: 03/31/2027); Lot # 141306X1 (Exp Date: 03/31/2027); Lot # 141310X1 (Exp Date: 03/31/2027).",
+    "firm_location": "Lexington, NE, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-10"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 22,
+   "merged_items": [
+    "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 63629-7743-01); b) 20-count bottle (NDC 63629-7742-01); c) 21-count bottle (NDC 63629-7629-01); d) 28-count bottle (NDC 63629-7740-01); e) 30-count bottle (NDC 63629-7618-01); and f) 40-count bottle (NDC 63629-7605-01); Rx only, Manufactured by Alkem Laboratories LTD, India; Distributed by: Bryant Ranch, Burbank CA 91504.",
+    "Cefdinir, 300 mg capsules, 20 count, Rx only, Manufactured by: Alkem Laboratories Ltd, Mumbai, India; Distributed by: Bryant Ranch, Burbank, CA 91504, NDC: 63629-8968-01",
+    "Cefadroxil, 500 mg capsules, 20 count bottle, Rx only, Manufactured By: Lupin Limited Mandideep, India; Distributed by: Bryant Ranch, Burbank, CA 91504; NDC: 63629-9456-1.",
+    "Cephalexin 500 mg capsules packaged in a)10 count bottle (NDC 82868-057-10); b) 20 count bottle (NDC 82868-057-20); c) 21 count bottle (NDC 82868-057-21); d) 28 count bottles (NDC 82868-057-28); and e) 30 count bottle (NDC 82868-057-30); Repackaged from: Aurobindo Pharma USA; Distributed By: Northwind Pharmaceuticals, Indianapolis, IN 46203.",
+    "Cephalexin 500 mg, capsules packaged in a) 14 count bottle (NDC 53002-2182-2); b) 20 count bottle (NDC 53002-2182-3); c) 21 count bottle (NDC 53002-2182-4); d) 28 count bottle (NDC 53002-2182-5); e) 30 count (NDC 53002-2182-6); f) 40 count (NDC 53002-2182-9); Manufactured By: Alkem Laboratories LTD Mumbai India 400 013; Manufactured for: Ascend Laboratories LLC, Parsippany, NJ, 07054, Distributed By: Pharmedix, Union City, CA 94587.",
+    "Cephalexin 500 mg, capsules packaged in a) 14 count bottle (NDC 71205-672-14); b) 15 count bottle (NDC 71205-672-15); c) 20 count bottle (NDC 71205-672-20); d) 28 count bottle (NDC 71205-672-28); e) 30 count bottle (NDC 71205-672-30); f) 40 count bottle (NDC 71205-672-40); Rx only, Manufactured By: Lupin Limited Mandideep 482 046 India; Packaged by: EPM Packaging Lexington, NE 68850; Relabeled by Proficient Rx LP, Thousand Oaks, CA 91320",
+    "Cephalexin 500 mg, capsules, packaged in a) 10-count bottle (NDC 67296-0976-1); b) 14-count bottle (NDC 67296-0976-5); c) 20-count bottle (NDC 67296-0976-2); d) 28-count bottle (NDC 67296-0976-6); e) 30-count bottle (NDC 67296-0976-3); and f) 40-count bottle (NDC 67296-0976-4). Rx only, Manufactured By: Alkem Laboratories LTD, India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefdinir, 300 mg capsules, 20 count, Rx only, Manufactured by: Alkem Laboratories Ltd, Mumbai, India; Distributed by: Northwind Pharmaceuticals, Indianapolis, IN; NDC: 82868-059-20",
+    "Cefdinir, 300 mg capsules, packaged in a) 14 count bottle (NDC 71205-224-14); b) 20 count bottle (NDC 71205-224-20), Rx only; Relabeled by: Proficient Rx LP, Thousand Oaks, CA 91320; Distributed by Rising Health LLC, Saddlebrook , NJ 07663",
+    "Cefdinir, 300 mg capsules, packaged in a) 14 count bottle (NDC 67296-1448-7); b) 20 count bottle (NDC 67296-1448-2), Rx only, Manufactured by: Alkem Laboratories Ltd, India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefadroxil, 500 mg capsules, 14 count bottle, Rx only, Manufactured By: Teva Pharmaceuticals Inc. North Wales, PA; Distributed by: Redpharm Drug INC, Eden Prairie, MN. (NDC 67296-2199-1)",
+    "Cefadroxil, 500 mg capsules, 20 count, Rx only, Manufactured By: Lupin Limited Manideep, India; Relabeled by: Proficient Rx LP, Thousand Oaks, CA, 91320. NDC 63187-883-20.",
+    "Cefuroxime Axetil 500 mg, 14 tablets, Rx only, Mfg: Alkem Laboratories Ltd, India, Distributed by: Redpharm Drug, Eden Prairie, MN 55344, NDC 67296-2168-7",
+    "Cefuroxime Axetil 500 mg, 14 tablets, Rx only, Mfg: Rising Health LLC, Saddlebrook, NJ, 07663, Distributed by: Redpharm Drug, Eden Prairie, MN 55344, NDC 67296-2079-1",
+    "Cephalexin 500mg, capsules, packaged in a) 12-count bottle (NDC 71335-2976-1); b) 14-count bottle (NDC 71335-2685-01); c) 20-count bottle (NDC 63629-5740-1); d) 21-count bottle (NDC 71335-2704-01); and e) 30-count bottle (NDC 63629-5742-01), Rx only,  Mfg by: Aurobindo Pharma LTD, Hyderabad-500 032 India, Distributed by: Bryant Ranch, Burbank CA, 91504",
+    "Cephalexin 500mg, capsules, packaged in a) 10-count bottle (NDC 82868-095-10); and b) 30-count bottle (NDC 82868-095-30).; Repackaged from: Ascend Laboratories, Distributed By: Northwind Pharmaceuticals, Indianapolis, IN 46203",
+    "Cephalexin 500mg, capsules, 28-count bottle, Rx only, Manufactured by: Aurobindo Pharma Limited, Hyderabad, 500 032, India, Distributed By: Redpharm Drug Eden Prairie, MN 55344, NDC: 67296-0246-5",
+    "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 67296-0037-4); and b) 28-count bottle (NDC 67296-0037-7).Rx only, Mfg: Teva Pharmaceuticals USA Inc, North Wales PA 19454, Distributed by: Redpharm Drug, Eden Prairie, MS 55344.",
+    "Cefdinir 300MG, capsules, 20-count bottle, Rx only, Manufactured by Alkem Laboratories, Relabeled by: Proficient Rx LP, Thousand Oaks, CA, 91320, NDC 71205-576-20",
+    "Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-1216-2), Rx only, Manufactured by: Rising Health LLC, Saddlebrook NJ, 07663; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-0526-4), Rx only, Manufactured by: Aurobindo Pharma LTD, Hyderabad-500 032 India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefadroxil, 500 mg capsules, packaged in a) 14 count bottle (NDC 67296-0491-2); b) 20 count bottle (NDC 67296-0491-1) , Rx only, Manufactured By: Lupin Limited Mandideep 462 046  India; Distributed By: Redpharm Drug, Eden Prairie, MN 55344"
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0230-2027",
+   "render_order": 71,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Recall",
+   "headline_target": "Bionpharma Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0230-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Bionpharma Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Vitamin D (Ergocalciferol Capsules, USP), 1250 mcg, 100 count, Rx only, Manufact…"
+    },
+    {
+     "label": "Class",
+     "value": "Class III"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Presence of Foreign Tablets/Capsules identified as valproic acid capsule",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "distribution": "US Nationwide",
+    "code_info": "Lot # S2642136, Expiry: 12/2028",
+    "firm_location": "Princeton, NJ, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-06"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-14"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-09"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "ERGOCALCIFEROL"
+     },
+     {
+      "label": "성분명",
+      "value": "ERGOCALCIFEROL"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA080704"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  }
+ ]
+}

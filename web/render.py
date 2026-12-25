@@ -10596,11 +10596,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 483 회신 점검 — 질문·인용·사례가 모두 커밋 자료라 빌드에서 다 그린다(네트워크 0).
     emit("reply_check.html", page(reply_page.ROUTE),
         auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("483 회신 점검"), None)],
-        page_title=tr("483 회신 점검 · GRM"),
+        page_title=reply_topics["ui"][DEFAULT_LANG]["page_title"] if reply_topics else tr("483 회신 점검 · GRM"),
         nav_active="findings",
         description=tr(REPLY_DESCRIPTION),
         groups=reply_page.page_view(reply_checklist, docs_data, response_cases, DEFAULT_LANG),
-        topics=reply_page.topics_view(reply_topics, reply_checklist, docs_data, response_cases),
+        topics=reply_page.topics_view(reply_topics, reply_checklist, docs_data, response_cases, DEFAULT_LANG),
+        ui=reply_topics["ui"][DEFAULT_LANG] if reply_topics else {},
     )
 
     # 실사관 프로파일(FDA 483 서명 실사관 집계, firm 프로파일의 미러링) — findings/firm 과
@@ -12540,11 +12541,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     )
     en_emit("reply_check.html", en_page(reply_page.ROUTE),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("483 회신 점검"), None)],
-        page_title=en_tr("483 회신 점검 · GRM"),
+        page_title=reply_topics["ui"]["en"]["page_title"] if reply_topics else en_tr("483 회신 점검 · GRM"),
         nav_active="findings",
         description=en_tr(REPLY_DESCRIPTION),
         groups=reply_page.page_view(reply_checklist, docs_data, response_cases, "en"),
-        topics=[],  # 영문은 종전 화면 그대로(주제별 사례는 국문만 공개)
+        topics=reply_page.topics_view(reply_topics, reply_checklist, docs_data, response_cases, "en"),
+        ui=reply_topics["ui"]["en"] if reply_topics else {},
     )
     en_emit("firm.html", en_page("findings/firm/"),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("업체"), None)],

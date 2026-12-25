@@ -4,8 +4,8 @@
     내린 '자가점검 체크리스트'의 주소가 여기로 온다(render.RETIRED_PAGE_REDIRECTS). 값은 reply_page.page_view().
     질문·인용의 정본은 data/reply_checklist.json 하나이고 구독자 PDF 도 같은 파일이다. 스크립트 없이도 모두 읽힌다
     (확인 표시 저장과 주소로 바로 펼치기만 스크립트가 맡는다).
-    [2026-12-25 · 대표 승인] 국문은 topics(reply_page.topics_view)로 사례를 지적 주제별로 위에 두고 질문은 묶음마다 접는다.
-    영문은 topics 가 비어 종전 화면 그대로다. -#}
+    [2026-12-25 국문 · 12-26 영문, 대표 승인] topics(reply_page.topics_view)로 사례를 지적 주제별로 위에 두고 질문은 묶음마다 접는다.
+    제목·이름표는 그 언어 값(ui)을 뷰가 넘긴다. topics 가 빈 빌드(사례 자료 없음)는 종전 화면이다. -#}
 {% include "partials/reply_pair_style.html" %}
 <style>
 .rp{max-width:860px;padding-top:56px;padding-bottom:110px;font-family:var(--sans);color:var(--body);word-break:keep-all;overflow-wrap:break-word}
@@ -80,12 +80,17 @@
 .fb li+li{margin-top:10px}
 .fr li{padding-left:18px}
 .fr li::before{content:"";position:absolute;left:1px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.fb .ry-c p+p{margin-top:10px}
+.fr ul{margin-top:10px}.fr ul li{padding-left:20px}
+.fr ul li::before{left:2px;background:none;border:1.5px solid var(--muted);width:4px;height:4px}
+html[lang="en"] .rp h1{max-width:none}
 .rp .fb .ry-f{margin:30px 0 0}
 .qh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin:0 0 26px}
 .fx .qh h2,.rp .qh p{margin:0}
 .rp-g.ft{margin-top:0}.rp-g.ft ol{margin-bottom:30px}.rp-g.ft li:last-child{border-bottom:0}
 @media(min-width:761px){
 .fx.js .fd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;border-top:1px solid var(--line-2);padding-top:34px}
+html[lang="en"] .fx.js .fd{grid-template-columns:230px minmax(0,1fr);gap:56px}
 .fx.js nav{display:block;position:sticky;top:96px;align-self:start}
 .fx nav a{display:flex;justify-content:space-between;gap:12px;padding:12px 0 12px 16px;border-left:3px solid transparent;font-size:16px;line-height:1.6;color:var(--body);text-decoration:none}
 .fx nav a:hover{color:var(--ink)}
@@ -100,12 +105,12 @@
 {%- endif +%}
 <main>
   <div class="wrap rp" id="reply-check">
-    <h1>{{ _("483 회신 점검") }}</h1>
+    <h1>{% if topics %}{{ ui.title }}{% else %}{{ _("483 회신 점검") }}{% endif %}</h1>
 {%- if topics +%}
-    <p class="fj"><a href="#cases">지적 주제로 찾기 {{ topics | sum(attribute='n') }}</a><a href="#questions">점검 질문 {{ groups | map(attribute='items') | map('length') | sum }}</a></p> {#- i18n-ignore: 국문 전용 #}
-    <section class="fx" id="cases"><h2>지적 주제로 찾기</h2> {#- i18n-ignore: 국문 전용 #}
+    <p class="fj"><a href="#cases">{{ ui.topics }} {{ topics | sum(attribute='n') }}</a><a href="#questions">{{ ui.questions }} {{ groups | map(attribute='items') | map('length') | sum }}</a></p>
+    <section class="fx" id="cases"><h2>{{ ui.topics }}</h2>
       <div class="fd">
-        <nav aria-label="지적 주제"> {#- i18n-ignore: 국문 전용 #}
+        <nav aria-label="{{ ui.nav }}">
           {%- for t in topics %}
           <a href="#{{ t.id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ t.name }}<i>{{ t.n }}</i></a>
           {%- endfor %}
@@ -120,11 +125,11 @@
             {%- for c in g.cases %}
             <details class="fc" id="{{ c.id }}"{% if first_group and loop.first %} open{% endif %}><summary><b>{{ c.title }}</b><span>{{ c.line }}</span><small>{{ _("서한 날짜 {date}", date=c.letter_date) }} · {{ c.cfr | join(", ") }}</small></summary>
               <div class="fb">
-                <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ c.response }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ c.judgment }}</p></div></div>
+                <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span>{% for p in c.response %}<p>{{ p }}</p>{% endfor %}</div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span>{% for p in c.judgment %}<p>{{ p }}</p>{% endfor %}</div></div>
                 <h4>{{ _("FDA가 요구한 자료") }}</h4>
-                <ul class="fr">{% for r in c.requests %}<li>{{ r }}</li>{% endfor %}</ul>
+                <ul class="fr">{% for r in c.requests %}<li>{{ r.text }}{% if r.sub %}<ul>{% for x in r.sub %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}</li>{% endfor %}</ul>
                 {%- if c.questions %}
-                <h4>{{ _("내 회신 점검") }}</h4>
+                <h4>{{ ui.check }}</h4>
                 <ul>{% for q in c.questions %}<li><a href="#{{ q.id }}">{{ q.text }}</a></li>{% endfor %}</ul>
                 {%- endif %}
                 <p class="ry-f">{% if c.doc_href %}<a href="{{ rel_root }}{{ c.doc_href }}">{{ _("이 지적 보기") }}</a>{% endif %}<a href="{{ c.source_url }}" target="_blank" rel="noopener">{{ _("FDA 원문") }}</a></p>
@@ -138,7 +143,7 @@
       </div>
       <script>document.getElementById('cases').classList.add('js')</script>
     </section>
-    <section class="fx" id="questions"><div class="qh"><h2>점검 질문</h2> {#- i18n-ignore: 국문 전용 #}
+    <section class="fx" id="questions"><div class="qh"><h2>{{ ui.questions }}</h2>
     {%- else +%}
     <p class="rp-l">{{ _("FDA가 회사의 회신을 부족하다고 본 이유를 질문으로 옮겼습니다. 질문을 누르면 근거가 된 경고서한 문장이 나옵니다.") }}</p>
     {%- endif %}

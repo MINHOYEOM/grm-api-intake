@@ -18,7 +18,7 @@
 | `kg_link_new.py`, `kg_hc_clause.py`, `kg_product.py` | `finding_term`, `finding_clause`, `finding_product` ignore upsert. 일일 연결의 세 대상이 회차 예산을 공유한다. 용어(`finding_term`)는 마지막에 돌며 저장된 것을 뺀 빠진 연결만 오래된 지적부터 남은 예산만큼 보내고, 남은 건수를 기록해 다음 실행이 이어받는다. |
 | `collect_deficiency_examples.py` | 원천별 `deficiency_examples_upsert` RPC. 모든 원천이 예산을 공유하며 한 원천의 묶음을 모두 처리한 뒤 그 원천을 finalize한다. |
 | `intake_exclusion.py` | 제외 행 등록과 해제 RPC. 기존 200행 묶음과 공용 예산을 사용한다. |
-| `raw_body_followup.py` | `grm_findings_supersede` RPC로 기존 지적의 상태를 갱신한다. |
+| `raw_body_followup.py` | `--supersede-ids` 명단을 준 수동 실행에서만 `grm_findings_supersede` RPC로 기존 지적의 상태를 갱신한다. |
 | `watchlist_notify_service.py` | 발송 결과 로그 ignore upsert. 기존 100행 묶음을 유지하고 발송 전에 예상 로그 행 수를 확인한다. |
 
 뉴스레터 구독 일별 기록, 인계 기록, 브라우저 성장 동기화, 문서별 정정 PATCH는

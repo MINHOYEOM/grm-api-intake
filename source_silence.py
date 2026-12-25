@@ -166,6 +166,25 @@ def query_last_seen_supabase(
     return last_seen, errors, history_start
 
 
+def with_stored_today(
+    last_seen: dict[str, date | None],
+    stored_sources: Iterable[str],
+    *,
+    run_date: date,
+) -> dict[str, date | None]:
+    """이번 실행이 새로 저장한 소스의 마지막 수집일을 오늘로 올린다.
+
+    대기열(`intake_queue`) 넣기는 handoff 단계라 무음 조회보다 뒤다. 조회만 믿으면 오늘 문서가 들어온
+    소스를 '무음'으로 알린다(2026-12-25 EU GMP NCR 1건 저장, 같은 실행이 '69일째 신규 0건').
+    조회하지 못한 소스도 오늘 저장했다는 사실은 확실하므로 넣는다.
+    """
+    merged = dict(last_seen)
+    for source in stored_sources:
+        if source:
+            merged[source] = run_date
+    return merged
+
+
 def silence_shadow(
     *,
     notion_last_seen: dict[str, date | None],

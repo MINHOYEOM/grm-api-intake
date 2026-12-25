@@ -146,6 +146,7 @@ from grm_findings import fda483_bare_signature_is_prose as _gf_bare_signature_is
 # [WHOPIR 결론 한 줄 2026-11-03] 결론은 접힌 상세(`deterministic_detail.outcome`)에만 있었다.
 # 매 빌드가 브리프 JSON 을 다시 렌더하므로(재수집 없음) 과거 호도 이 판정으로 첫 화면에 오른다.
 from card_scaffold import whopir_outcome_parts as _whopir_outcome_parts  # noqa: E402
+import ncr_deficiencies  # noqa: E402  [부적합 문서 개수 2026-12-25] 기관이 적은 결함 개수 글
 import card_weight as _cw  # noqa: E402  [카드 무게 2026-11-10] 지적 건수·무지적 판정 공유
 import firm_groups as _fg  # noqa: E402  [업체 그룹 묶음 2026-11-23] 등록 근거로만 묶는다
 
@@ -166,6 +167,7 @@ import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import reply_cards  # noqa: E402  [브리프 회신 칸 2026-12-23]
+import doc_aftermath  # noqa: E402  [이 실사 뒤 2026-12-25] 483 문서 페이지의 다음 공개 기록
 import reply_page  # noqa: E402  [483 회신 점검 2026-12-23] /findings/reply/
 import response_cases_page  # noqa: E402  [회신 사례 2026-12-22] 조항 원문 페이지 '회신이 왜 통하지 않았나'
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
@@ -7277,6 +7279,34 @@ def load_findings_docs(path: Path = FINDINGS_DOCS_FILE) -> "dict[str, Any] | Non
     return obj
 
 
+# [부적합 문서 개수 2026-12-25] EU·MHRA GMP 부적합 문서에 기관이 적은 결함 개수와, 결함별로 나눈 문서에서 어느 지적에도
+# 들지 않은 글(기관 조치·추가 정보). findings_docs_refresh.py 가 RPC(213)로 쓴다. 비어 있으면 화면은 종전 "지적 N건" 그대로다.
+NCR_NOTES_FILE = WEB_DIR / "data" / "ncr_doc_notes.json"
+
+
+def attach_ncr_notes(docs_data: "dict[str, Any] | None", path: Path = NCR_NOTES_FILE) -> dict[str, dict[str, str]]:
+    """문서 행에 `stated_label`({언어: 글})·`ncr_rest`({언어: 문단들})를 단다. 반환 {문서 id: stated_label} = 검색 화면용."""
+    if not docs_data or not path.is_file():
+        return {}
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    if obj.get("schema_version") != ncr_deficiencies.NOTES_SCHEMA_VERSION:
+        raise SystemExit(f"ncr_doc_notes 스키마 불일치: {obj.get('schema_version')!r}")
+    notes = obj.get("documents") or {}
+    labels: dict[str, dict[str, str]] = {}
+    for row in (*(docs_data.get("documents") or []), *(docs_data.get("firm_records") or [])):
+        note = notes.get(row.get("document_id"))
+        # 숫자 문서 id 는 FDA 483 과 겹칠 수 있다 — 소스까지 같을 때만 그 문서의 값이다.
+        if not note or note.get("source") != row.get("source"):
+            continue
+        if note.get("stated"):
+            row["stated_label"] = {lg: ncr_deficiencies.count_label(note["stated"], lg) for lg in ("ko", "en")}
+            labels[row["document_id"]] = row["stated_label"]
+        # 아직 한 줄로 담긴 문서는 그 줄에 글 전체가 들어 있다 — 나머지를 또 보이지 않는다.
+        if note.get("rest") and len(row.get("findings") or []) > 1:
+            row["ncr_rest"] = {"en": note["rest"], "ko": note.get("rest_ko") or note["rest"]}
+    return labels
+
+
 def build_doc_evidence_url_index(
         docs_data: "dict[str, Any] | None") -> "dict[str, tuple[str, int]]":
     """[브리프→문서 페이지 내부링크 2026-09-23 · S-06] `evidence_url(정규화) → (slug, 지적건수)`.
@@ -7474,6 +7504,10 @@ def build_doc_page_titles(documents: list[dict[str, Any]],
     return out
 
 
+# [이 실사 뒤 2026-12-25] 같은 업체의 다른 기록 — 문서 종류 표기(없으면 종전대로 기관명).
+SAME_FIRM_KIND = {"FDA 483": N_("FDA 483"), "FDA Warning Letter": N_("FDA 경고서한")}
+
+
 def doc_display_date(doc: dict[str, Any]) -> str:
     """제목·목록에 쓰는 날짜 — **문서가 다루는 날**을 우선한다.
 
@@ -7547,6 +7581,10 @@ def doc_page_description(doc: dict[str, Any], agency_labels: dict[str, str],
     subject = f"{doc['firm_name']} {src}".strip() if src else doc["firm_name"]
     inspected = (doc.get("inspection_date") or "").strip()
     n = len(doc["findings"])
+    if doc.get("stated_label"):                  # 기관이 적은 개수를 화면과 같은 말로
+        when = (tr("{agency} {date} 실사", agency=agency, date=inspected) if inspected
+                else tr("{agency} {date} 공개", agency=agency, date=doc["published_date"]))
+        return tr("{when} · {subject} 지적사항: {label}.", when=when, subject=subject, label=doc["stated_label"]["ko" if tr.lang == DEFAULT_LANG else "en"]) + tail
     if inspected and inspected != doc["published_date"]:
         return tr("{agency}가 {inspected} 실사에서 확인한 {subject} 지적사항 {n}건을 "
                   "우리말로 정리했습니다({published} 공개).",
@@ -8882,7 +8920,7 @@ def build_headers_txt() -> str:
     # [네이버 블로그 원고 쪽 2026-11-26] 대표가 붙여 넣을 원고 — 페이지 meta 와 두 겹. Pages 는 .html 을
     # 확장자 없는 주소로 308 하므로 두 꼴 모두 건다.
     # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/)도 같은 이유로 막는다.
-    for path in ("/files/*", "/welcome/*", "/subscribe/*",
+    for path in ("/files/*", "/welcome/*", "/subscribe/*", "/en/subscribe/*",
                  f"/briefs/:date/{NAVER_BLOG_PAGE}", f"/briefs/:date/{NAVER_BLOG_PAGE.removesuffix('.html')}"):
         lines += [path, "  X-Robots-Tag: noindex"]
     return "\n".join(lines) + "\n"
@@ -10160,6 +10198,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 선다). 스키마가 어긋나면 로더가 실패한다 — 빈 페이지 수십 장을 내보내지 않는다.
     facets_en = restrict_facets_to_tree(load_findings_facets(FINDINGS_FACETS_EN_FILE), facets)
     docs_data = load_findings_docs()
+    ncr_labels = attach_ncr_notes(docs_data)
     # [회신 사례 2026-12-22] 인용문이 저장 원문과 한 글자라도 다르면 여기서 빌드가 멈춘다.
     response_cases = response_cases_page.load_checked(docs_data)
     reply_checklist = reply_page.load_checked(docs_data, response_cases)
@@ -10466,6 +10505,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 사용자 피드백("너무 많은 정보가 한 페이지에"). 이 면은 검색 도구 전용이다.
     emit("findings.html", page("findings/"),
         zone_totals=findings_zone,
+        stated_labels={k: v[DEFAULT_LANG] for k, v in ncr_labels.items()},
         static_docs=static_docs,
         page_title=tr("지적사항 검색 · GRM"),
         nav_active="findings",
@@ -10783,18 +10823,22 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
 
     # [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=…).
     # 링크를 여는 것만으로는 아무것도 보내지 않는다 — 화면의 버튼을 사람이 눌러야 창구에 POST(confirm_link)가 간다
-    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 한·영 메일이 같은 화면으로 오고 `l=en` 이면 영어 문구를 보인다.
+    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 메일 링크는 두 언어 모두 국문 주소로 오고, `l=en` 이면 국문 화면이
+    # 영문 화면(/en/subscribe/confirm/)으로 넘긴다 — 함수 배포와 사이트 배포의 순서에 매이지 않는다(2026-12-25).
     # 창구(sub_api)가 켜진 빌드에서만 낸다 — 꺼진 빌드(로컬·CI 골든)는 출력 0. 목록·sitemap 에 없고 noindex.
     if env.globals["sub_api"]:
-        emit("subscribe_confirm.html", page("subscribe/confirm/"),
-            page_title=tr("구독 확정 · GRM"),
-            nav_active="subscribe",
-            description=tr("GRM 주간 브리프 구독을 확정합니다."),
-            glossary_pdf_href=GLOSSARY_PDF_PATH,
-            checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
-            hide_subscribe=True,
-            canonical="",
-        )
+        for _emit, _page, _tr, _en_href in ((emit, page, tr, "../../en/subscribe/confirm/"),
+                                            (en_emit, en_page, en_tr, "")):
+            _emit("subscribe_confirm.html", _page("subscribe/confirm/"),
+                page_title=_tr("구독 확정 · GRM"),
+                nav_active="subscribe",
+                description=_tr("GRM 주간 브리프 구독을 확정합니다."),
+                glossary_pdf_href=GLOSSARY_PDF_PATH,
+                checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
+                en_confirm_href=_en_href,
+                hide_subscribe=True,
+                canonical="",
+            )
 
     # [검색 유입] 분류·국가·기관 모음 페이지 — 축 색인 3장 + 항목 페이지 N장.
     # 축 색인을 함께 내는 이유: 항목 페이지가 sitemap 에만 있으면 사이트 구조에서 그
@@ -11507,6 +11551,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [구글 품질 2단계 2026-11-20] GRM 요지(translations/doc_gist_outbox) — 지적 본문 해시가 같고 검사를 통과한 것만.
         doc_gists = doc_gist.load_outbox() if render_doc_pages else {}
         docs_by_id = {d["document_id"]: d for d in documents}
+        # [이 실사 뒤 2026-12-25 · 대표 승인] 정본 파일만 읽는다(grm-findings-docs.yml 이 만든다). 검사에 걸리면 빌드를 멈춘다.
+        aftermath_docs = doc_aftermath.load_checked()["docs"] if render_doc_pages else {}
+        wl_slug_by_tail = {doc_aftermath.tail(d.get("evidence_url")): d["slug"] for d in documents
+                           if d.get("source") == "FDA Warning Letter"}
+        # 수입경보 목록은 그 목록에 있는 번호만 거를 수 있다(없는 번호를 넘기면 전체가 보인다) — 그 밖의 번호는 잇지 않는다.
+        ia_alert_nos = {str(r.get("alert_no") or "") for r in ((import_alerts_data or {}).get("listings") or [])
+                        if isinstance(r, dict)}
         clause_labels_by_lang = {_lg: clause_text_page.href_labels(_v)
                                  for _lg, _v in clause_text_views.items()}
         clause_by_section_by_lang = {
@@ -11572,8 +11623,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             # (문서 목록 페이지 `/findings/docs/{기관}/{연도}/` 는 반대다 — 거기는 공개
             #  연도로 묶인 축이라 공개일이 맞고, 페이지 문구도 "…년에 공개한"이다.)
             same_firm = [{"slug": s["slug"], "published_date": doc_display_date(s),
-                          "agency": s["agency"], "count": len(s["findings"])}
+                          "agency": s["agency"], "count": len(s["findings"]),
+                          "stated_label": s.get("stated_label"),
+                          # [이 실사 뒤 2026-12-25] 기관 대신 문서 종류(경고서한·483)와 그 날짜가 무슨 날인지를 적는다 —
+                          # '이 실사 뒤'에 오른 서한이 여기에도 나오므로 같은 기록임을 알아보게 한다.
+                          "kind": SAME_FIRM_KIND.get(s.get("source") or "", ""),
+                          "dated": "inspected" if (s.get("inspection_date") or "").strip() else "published"}
                          for s in siblings[:6]]
+            _after = aftermath_docs.get(doc["document_id"]) if doc.get("source") == "FDA 483" else None
             # [다국어 4단계] 언어 트리마다 한 장씩 — 뷰모델은 같고 **본문과 라벨만** 언어를
             # 따른다. 영어판은 원문이 실제로 영어인 문서에만 낸다(doc_is_english).
             for _lg, _mkpage, _emit, _tr in trees:
@@ -11677,6 +11734,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     related_categories=(related if _lg == DEFAULT_LANG else []),
                     same_firm=(same_firm if _lg == DEFAULT_LANG else
                                [s for s in same_firm if s["slug"] in en_doc_slugs]),
+                    # 경고서한은 그 언어 트리에 우리 문서가 있으면 그리로, 없으면 FDA 원문으로 보낸다.
+                    aftermath_rows=(doc_aftermath.rows(
+                        _after, _tr,
+                        letter_href=lambda u, _lg=_lg: (
+                            f"findings/doc/{_s}/" if (_s := wl_slug_by_tail.get(doc_aftermath.tail(u)))
+                            and _s in _doc_slugs_by_lang[_lg] else u),
+                        alert_href=lambda no: f"findings/import-alerts/?alert={no}" if no in ia_alert_nos else "")
+                        if _after else []),
                     finding_bodies=(None if _anat else [v["body"] for v in _views]),
                     # [WL 해부 2026-10-31] 경고서한은 회신·판단·요구로 나눠 그린다. 나눈
                     # 지적이 하나도 없으면 None → 템플릿은 종전 문단만 낸다(바이트 불변).
@@ -12423,6 +12488,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     )
     en_emit("findings.html", en_page("findings/"),
         zone_totals=findings_zone_en,
+        stated_labels={k: v["en"] for k, v in ncr_labels.items()},
         static_docs=en_static_docs,
         page_title=en_tr("지적사항 검색 · GRM"),
         nav_active="findings",

@@ -250,6 +250,7 @@ class _AttachmentParse:
     error: str = ""
     # [상세보기 결정론 승격 2026-07-02] periodic PDF 지적 표 구조 추출 결과 + 관측 상태.
     deficiencies: list[dict[str, str]] = field(default_factory=list)
+    covered_words: int = 0   # 검은 막대에 덮인 단어 수(PDF). 0보다 크면 요약을 보류한다
     deficiency_table_status: str = ""  # extracted|empty|unreadable|gate-degraded|parse-fail|skipped-type
 
 
@@ -530,6 +531,13 @@ def _rect_mostly_inside(outer: Any, inner: Any) -> bool:
         return True
 
 
+def _is_axis_aligned_box(items: Any) -> bool:
+    """가로·세로 직선 3~4개로만 된 채움 도형 = 사각형. 사선·곡선이 끼면 False. 순수 함수."""
+    if len(items) not in (3, 4) or any(not i or i[0] != "l" for i in items):
+        return False
+    return all(abs(i[1].x - i[2].x) < 0.5 or abs(i[1].y - i[2].y) < 0.5 for i in items)
+
+
 def _pdf_redaction_bars(page: Any) -> list[Any]:
     """페이지 위에 덧그려진 가림막(어두운 벡터 사각형) rect 목록. 없으면 [].
 
@@ -563,10 +571,11 @@ def _pdf_redaction_bars(page: Any) -> list[Any]:
             continue
         if sum(channels) / len(channels) >= _REDACTION_BAR_MAX_FILL_LEVEL:
             continue
-        for item in drawing.get("items") or ():
-            if not item or item[0] != "re":
-                continue
-            rect = item[1]
+        items = drawing.get("items") or ()
+        rects = [item[1] for item in items if item and item[0] == "re"]
+        if not rects and _is_axis_aligned_box(items):
+            rects = [drawing.get("rect")]      # 직선 네 개로 그린 막대(2026-12-25 실측)
+        for rect in rects:
             try:
                 wide_enough = rect.width >= _REDACTION_BAR_MIN_WIDTH_PT
                 tall_enough = rect.height >= _REDACTION_BAR_MIN_HEIGHT_PT
@@ -876,6 +885,38 @@ def _extract_pdf_text(data: bytes, max_chars: int | None = None) -> tuple[str, s
     return (text if max_chars is None else text[:max_chars]), "pdf-ok"
 
 
+def _pdf_uncovered(data: bytes) -> tuple[bytes, int]:
+    """(가려진 글자를 뺀 PDF, 가려진 단어 수). 가려진 것이 없으면 원본 그대로 0.
+
+    표 경로와 같은 막대·단어 판정을 쓴다. 가려진 것을 찾았는데 깨끗이 빼지 못하면 (b"", n) —
+    호출부는 본문을 통째로 비운다(모르는 채로 싣지 않는다).
+    """
+    try:
+        import fitz  # type: ignore[import-not-found]
+    except ImportError:
+        return data, 0
+    total = 0
+    try:
+        with fitz.open(stream=data, filetype="pdf") as doc:
+            for page in doc:
+                covered = _pdf_covered_word_rects(page, _pdf_redaction_bars(page))
+                if not covered:
+                    continue
+                total += len(covered)
+                for rect in covered:
+                    # 위아래를 좁혀 이웃 줄의 보이는 글자를 건드리지 않는다.
+                    trim = rect.height / 4
+                    page.add_redact_annot(
+                        fitz.Rect(rect.x0, rect.y0 + trim, rect.x1, rect.y1 - trim), fill=False)
+                page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE,
+                                      graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+                if _pdf_covered_word_rects(page, _pdf_redaction_bars(page)):
+                    return b"", total
+            return (doc.tobytes(), total) if total else (data, 0)
+    except Exception:      # noqa: BLE001 — 본문도 못 여는 파일이면 _extract_pdf_text 가 상태를 남긴다
+        return (b"", total) if total else (data, 0)
+
+
 def _extract_hwpx_text(data: bytes) -> tuple[str, str]:
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
@@ -920,8 +961,10 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
 
     file_format = _detect_attachment_format(data)
     pages = 0
+    covered_words = 0
     if file_format == "pdf":
-        text, status = _extract_pdf_text(data)
+        clean, covered_words = _pdf_uncovered(data)
+        text, status = _extract_pdf_text(clean) if clean else ("", "pdf-ok")
         pages = _pdf_page_count(data)
     elif file_format == "zip":
         text, status = _extract_hwpx_text(data)
@@ -937,12 +980,16 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
         data, file_format, text, deficiency, doc_id)
     # 표 행이 추출됐는데 본문 판정만 unknown 인 모순을 막는다(소급 백필과 같은 함수).
     deficiency = assess_deficiency_with_rows(text, len(deficiencies))
+    if covered_words:
+        log("WARN", f"MFDS GMP 요약 가림막 가드 — 가려진 단어 {covered_words}개, 요약 보류: {doc_id}")
     return _AttachmentParse(
         status=status,
         file_format=file_format,
         text=text,
         deficiency=deficiency,
-        deficiency_excerpt=_extract_deficiency_excerpt(text),
+        # 가려진 단어가 하나라도 있으면 요약은 싣지 않는다 — 남은 글만 이으면 온전한 지적처럼 읽힌다.
+        deficiency_excerpt="" if covered_words else _extract_deficiency_excerpt(text),
+        covered_words=covered_words,
         bytes_downloaded=len(data),
         pages=pages,
         deficiencies=deficiencies,
@@ -1068,6 +1115,8 @@ def _body(raw: dict[str, str], attachment: _AttachmentParse,
     parts = []
     if attachment.deficiency_table_status == "unreadable":
         parts.append("⚠️ 결함표 판독 불명 — 원문 대조 필요")
+    elif attachment.covered_words and not attachment.deficiencies:
+        parts.append("⚠️ 원문에 가려진 글이 있어 지적 요약 보류 — 원문 확인 필요")
     elif manual_review:
         parts.append("⚠️ 첨부 자동판독 불가 — 지적사항 유무 수동 확인 필요 "
                      f"(상태: {attachment.status}). 아래 다운로드 링크에서 직접 확인할 것.")
@@ -1121,6 +1170,8 @@ def attachment_payload_fields(attachment: _AttachmentParse,
     }
     if attachment.error:
         out["attachment_parse_error"] = attachment.error
+    if attachment.covered_words:
+        out["attachment_covered_words"] = attachment.covered_words
     if attachment.text:
         out["attachment_text"] = attachment.text
     if attachment.deficiency_excerpt:
@@ -1136,6 +1187,8 @@ def attachment_payload_fields(attachment: _AttachmentParse,
 
 def attachment_manual_review(attachment: _AttachmentParse) -> bool:
     """`_to_item` 의 manual_review 판정과 같은 식(재수집 CLI 공용)."""
+    if attachment.covered_words and not attachment.deficiencies:
+        return True      # 가려진 글이 있어 요약을 보류한 문서 — 사람이 원문을 본다
     return attachment.deficiency_table_status == "unreadable" or (
         attachment.deficiency == "unknown" and attachment.status not in ("pdf-ok", "hwpx-ok")
     )

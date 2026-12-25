@@ -191,6 +191,50 @@ class AppendRawSignalWithFindingsTest(unittest.TestCase):
         post.assert_not_called()
 
 
+class StoredEndingMarkTest(unittest.TestCase):
+    """[2026-12-26] 끝에 '…' 가 붙어 저장된 경고서한 지적은 다시 뽑아도 한 건이다 — 수집·보강·재추출 공통."""
+
+    BODY = ("During our inspection, our investigators observed specific violations including, but not limited to, the following. "
+            "1. Your firm failed to maintain complete batch production records for lot review before release (21 CFR 211.188) "
+            "2. Your firm failed to validate the sterilization cycle for critical components (21 CFR 211.113(b)).")
+
+    def _run(self, stored, *, raw_new=False, get_error=""):
+        item = _item(source="FDA Warning Letter", document_id="abc123abc123", type_or_class="Warning Letter",
+                     raw_payload={"firm": "X", "wl_body_full": self.BODY})
+        posted = []
+
+        def post(url, json=None, **_kw):
+            if url.endswith("/raw_signals"):
+                return _FakeResponse(201, [{"raw_signal_id": "x"}] if raw_new else [])
+            posted.extend(json)
+            return _FakeResponse(201, [{"finding_id": r["finding_id"]} for r in json])
+
+        def page(_b, _k, table, **kw):
+            self.assertEqual(table, "findings")
+            rid = kw["extra_params"]["raw_signal_id"][4:-1]
+            rows = [dict(r, raw_signal_id=rid) for r in stored]
+            return (0, None, {}, get_error) if get_error else (200, rows, {"Content-Range": f"0-{len(rows)}/{len(rows)}"}, "")
+
+        with mock.patch("findings_supabase_append.requests.post", side_effect=post), \
+                mock.patch("findings_supabase_backfill._get_page", side_effect=page) as get:
+            result = fsa.append_intake_item_with_findings_to_supabase(_BASE_URL, _SERVICE_KEY, item)
+        return result, [r["finding_text"] for r in posted], get
+
+    def test_only_the_text_that_is_not_stored_goes_in(self):
+        _r, texts, get = self._run([], raw_new=True)
+        self.assertEqual(len(texts), 2)
+        get.assert_not_called()                                     # 처음 저장한 서한은 견줄 옛 글이 없다
+        self.assertFalse(texts[0].endswith((".", "…")), texts[0])
+        stored = [{"finding_id": "finding-old", "finding_text": texts[0].rstrip(" .,;:") + "…"}]
+        result, again, _ = self._run(stored)
+        self.assertEqual(again, texts[1:])
+        self.assertEqual((result.findings_inserted, result.findings_duplicate), (1, 1))
+
+    def test_nothing_goes_in_when_stored_rows_cannot_be_read(self):
+        result, texts, _ = self._run([], get_error="http_503")
+        self.assertEqual((texts, result.status), ([], "error"))
+
+
 class ServiceKeySecrecyTest(unittest.TestCase):
     """The service-role key must never surface in a result or an exception summary."""
 

@@ -92,6 +92,54 @@ class BrokenHeadingWordTest(unittest.TestCase):
                 self.assertEqual(read(line), number)
 
 
+class SplitAndGlyphHeadingTest(unittest.TestCase):
+    """[2026-12-25] 앞 관찰에 붙어 사라졌던 두 꼴 — 196551 `O⏎TION 4`, 196702 `OBSERAVTION 5`(1번이 `OBSERVATION |`)."""
+
+    H3 = ("OBSERVATION 3\nWritten records are not made of investigations into unexplained discrepancies.\n"
+          "Specifically,\nno investigation was performed to determine the impact.\nFurthermore\nis\n"
+          "a raw component used in the manufacture of\n")
+    FAR = ("ield Alert Report was not submitted within three working days of receipt of information\ncon\n"
+           "g a failure of one or more distributed batches of a drug to meet the specifications.\nSpecifically,\n"
+           "Your Quality Director determined that\na FAR was not required.\n")
+    H5 = ("OBSERVATION 5\nDeviations from written test procedures are not justified.\n"
+          "Specifically,\nyour microbiologist failed to follow the written test procedure.\n")
+
+    def test_heading_split_over_two_lines(self):
+        got = rows(body(self.H3, "O\nTION 4\n", self.FAR, self.H5))
+        self.assertEqual([r["number"] for r in got], ["3", "4", "5"])
+        self.assertTrue(got[0]["detail"].endswith("used in the manufacture of"))
+        self.assertIn("Alert Report was not submitted", got[1]["deficiency"])
+        self.assertIn("a FAR was not required.", got[1]["detail"])
+
+    def test_misspelled_heading_after_a_glyph_first_heading(self):
+        first = OBS[1].replace("OBSERVATION 1", "OBSERVATION\n|")
+        second = OBS[6].replace("OBSERVATION 6", "OBSERVATION 2")
+        third = ("OBSERAVTION 3\nWritten production and process control procedures are not followed in the execution of "
+                 "production and process\ncontrol functions. Specifically, on April 7, 2026, an operator proceeded.\n")
+        got = rows(body(first, second, third))
+        self.assertEqual([r["number"] for r in got], ["1", "2", "3"])
+        self.assertNotIn("Written production", got[1]["detail"])
+
+    def test_other_split_lines_are_not_headings(self):
+        for lines in ("O\nSECTION 4\n",                       # OBSERVATION 의 꼬리가 아닌 낱말
+                      "O\nTION 6\n",                          # 빠진 번호가 아니다
+                      "please refer to\nO\nTION 4\n",        # 줄을 넘긴 상호참조
+                      "O\nTION 4 is repeated from the last inspection\n",
+                      "TION 4\n"):
+            with self.subTest(lines=lines):
+                self.assertEqual(numbers(body(self.H3, lines, self.FAR, self.H5)), ["3", "5"])
+
+    def test_split_heading_after_the_last_observation_is_not_guessed(self):
+        self.assertEqual(numbers(body(self.H3, "O\nTION 4\n", self.FAR)), ["3"])
+
+    def test_mentions_in_the_text_do_not_split(self):
+        for line in ("Observation 4A is specific to the filling line.\n",
+                     "This repeats OBSERAVTION 4 of the last form.\n",
+                     "(see OBSERVATION 4).\n"):
+            with self.subTest(line=line):
+                self.assertEqual(numbers(body(self.H3, line, self.FAR, self.H5)), ["3", "5"])
+
+
 class NotAnObservationTest(unittest.TestCase):
     def test_annotation_list_is_not_an_observation(self):          # fda483-77380
         notes = ("Observation Annotations\nObsenration 1:\nPromised to correct.\nObsenration 2:\n"

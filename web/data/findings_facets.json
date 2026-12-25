@@ -1,10 +1,10 @@
 {
   "schema_version": "grm-findings-facets/v2",
-  "measured_on": "2026-12-24",
+  "measured_on": "2026-12-25",
   "min_findings": 20,
   "totals": {
-    "findings": 28539,
-    "documents": 7033
+    "findings": 28557,
+    "documents": 7037
   },
   "agency_labels": {
     "FDA": "미국 FDA",
@@ -21,12 +21,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4166,
+          "findings": 4167,
           "documents": 1543,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3819
+              "c": 3820
             },
             {
               "v": "HC",
@@ -67,9 +67,9 @@
               "c": 27
             },
             {
-              "firm_name": "Central Admixture Pharmacy Services, Inc. (CAPS)",
-              "firm_key": "central admixture pharmacy services (caps)",
-              "c": 25
+              "firm_name": "Eugia Pharma Specialities Limited",
+              "firm_key": "eugia pharma specialities",
+              "c": 26
             }
           ],
           "samples": [
@@ -145,12 +145,12 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 3391,
-          "documents": 2269,
+          "findings": 3392,
+          "documents": 2270,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1745
+              "c": 1746
             },
             {
               "v": "HC",
@@ -261,12 +261,12 @@
           "key": "qc_lab_controls",
           "slug": "qc-lab-controls",
           "label_ko": "시험실/품질관리",
-          "findings": 2906,
-          "documents": 2024,
+          "findings": 2907,
+          "documents": 2025,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1640
+              "c": 1641
             },
             {
               "v": "HC",
@@ -381,12 +381,12 @@
           "key": "deviation_capa",
           "slug": "deviation-capa",
           "label_ko": "일탈/CAPA/조사",
-          "findings": 2169,
-          "documents": 1790,
+          "findings": 2172,
+          "documents": 1791,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1240
+              "c": 1243
             },
             {
               "v": "HC",
@@ -625,12 +625,12 @@
           "key": "complaint_recall",
           "slug": "complaint-recall",
           "label_ko": "불만/회수",
-          "findings": 1720,
-          "documents": 1608,
+          "findings": 1724,
+          "documents": 1612,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 921
+              "c": 925
             },
             {
               "v": "HC",
@@ -663,7 +663,7 @@
             {
               "firm_name": "씨케이(주)",
               "firm_key": "씨케이(주)",
-              "c": 26
+              "c": 27
             },
             {
               "firm_name": "(주)엔탭허브",
@@ -677,6 +677,28 @@
             }
           ],
           "samples": [
+            {
+              "finding_id": "finding-8b7afdfb61db7878f908ab86",
+              "text_ko": "클린앤영화이트소프트황사방역마스크(KF94)(대형)이 품질부적합(형상)으로 판정되었다.",
+              "text_orig": "클린앤영화이트소프트황사방역마스크(KF94)(대형): 품질부적합(형상)",
+              "agency": "MFDS",
+              "firm_name": "(주)대륙공업",
+              "published_date": "2026-12-23",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-7d01cbdd39c1"
+            },
+            {
+              "finding_id": "finding-88483ba89b845c35f9dbfb17",
+              "text_ko": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)에서 PTP포장 중 충전 불량(누락)이 발생해 영업자가 회수했다.",
+              "text_orig": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브): PTP포장 중 충전 불량(누락)에 따른 영업자 회수",
+              "agency": "MFDS",
+              "firm_name": "(주)보령",
+              "published_date": "2026-12-22",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-8600e40bae25"
+            },
             {
               "finding_id": "finding-4b3927dce16ac8c651add61a",
               "text_ko": "좋은날황사방역마스크(KF94)(대형)(흰색,검정색,분홍색,노란색,회색,진한녹색,연한황색,진한분홍색,상아색,보라색)은 품질부적합(형상_끈)으로 확인되었다.",
@@ -720,28 +742,6 @@
               "category_label_ko": "불만/회수",
               "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
               "document_id": "recall-78f39e3cb1c6"
-            },
-            {
-              "finding_id": "finding-4090665c1ffe1cb3be7d0089",
-              "text_ko": "케어트로핀카트리지주(소마트로핀)을 안정성시험 중 순도시험 기준을 초과한 사유로 영업자가 회수했다.",
-              "text_orig": "케어트로핀카트리지주(소마트로핀): 안정성시험 중 순도시험 기준 초과에 따른 영업자 회수",
-              "agency": "MFDS",
-              "firm_name": "(주)대웅제약",
-              "published_date": "2026-12-16",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-f489dde34942"
-            },
-            {
-              "finding_id": "finding-1378861d4633268125c39b7b",
-              "text_ko": "시원타조아나잘스프레이(옥시메타졸린염산염)에 「의약품 표준제조기준」 개정사항을 용기 등에 반영하지 않은 사유로 영업자가 회수했다.",
-              "text_orig": "시원타조아나잘스프레이(옥시메타졸린염산염): 「의약품 표준제조기준」개정사항을 용기 등에 미반영에 따른 영업자 회수",
-              "agency": "MFDS",
-              "firm_name": "조아제약(주)",
-              "published_date": "2026-12-15",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-e927e9b9ba49"
             }
           ]
         },
@@ -749,12 +749,12 @@
           "key": "quality_unit_oversight",
           "slug": "quality-unit-oversight",
           "label_ko": "품질부서 관리감독",
-          "findings": 1632,
-          "documents": 1372,
+          "findings": 1634,
+          "documents": 1374,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1031
+              "c": 1033
             },
             {
               "v": "HC",
@@ -989,8 +989,8 @@
           "key": "stability_storage",
           "slug": "stability-storage",
           "label_ko": "안정성/보관",
-          "findings": 1493,
-          "documents": 1312,
+          "findings": 1494,
+          "documents": 1313,
           "by_agency": [
             {
               "v": "HC",
@@ -998,7 +998,7 @@
             },
             {
               "v": "FDA",
-              "c": 624
+              "c": 625
             },
             {
               "v": "MFDS",
@@ -1105,12 +1105,12 @@
           "key": "material_supplier_control",
           "slug": "material-supplier-control",
           "label_ko": "원자재/공급업체 관리",
-          "findings": 1416,
-          "documents": 1187,
+          "findings": 1417,
+          "documents": 1188,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 956
+              "c": 957
             },
             {
               "v": "HC",
@@ -1221,12 +1221,12 @@
           "key": "labeling_packaging",
           "slug": "labeling-packaging",
           "label_ko": "표시/포장",
-          "findings": 1020,
+          "findings": 1022,
           "documents": 942,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 749
+              "c": 751
             },
             {
               "v": "HC",
@@ -1265,6 +1265,28 @@
             }
           ],
           "samples": [
+            {
+              "finding_id": "finding-2905fc969d44c89d8b467ee1",
+              "text_ko": "키와고체치약은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+              "text_orig": "1.키와고체치약: 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+              "agency": "MFDS",
+              "firm_name": "(주)성원제약",
+              "published_date": "2026-12-23",
+              "category_label_ko": "표시/포장",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-96e39488e1c4"
+            },
+            {
+              "finding_id": "finding-40d8efbe2b645c2bfcd71557",
+              "text_ko": "키와어린이농축가글액(세틸피리디늄염화물)은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+              "text_orig": "1.키와어린이농축가글액(세틸피리디늄염화물): 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+              "agency": "MFDS",
+              "firm_name": "(주)성원제약",
+              "published_date": "2026-12-23",
+              "category_label_ko": "표시/포장",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-1dd3ec06e60a"
+            },
             {
               "finding_id": "finding-7cd18c214ca7849902c07ac5",
               "text_ko": "의약품은 표시에 적절한 사용법(adequate directions for use)이 기재되어 있지 않으면 FD&C Act 섹션 502(f)(1)에 따라 허위표시(misbranded)된 것이다. “적절한 사용법”이란 일반인이 의약품을 안전하게, 그리고 의도한 목적에 맞게 사용할 수 있는 방법을 말한다(21 CFR 201.5 참조). FD&C Act 섹션 503(b)(1)에서 정의하는 전문의약품에는 독성이나 그 밖의 해로운 영향 가능성, 사용 방법 또는 사용에 필요한 부수적 조치 때문에 법에 따라 그 투여를 허가받은 의료인의 감독 없이는 사용하기에 안전하지 않은 것이 포함된다. FD&C Act 섹션 503(b)(1)(A)(21 U.S.C. 353(b)(1)(A))에서 정의하는 전문의약품은 면허를 가진 의료인의 지시와 감독 아래서만 안전하게 사용할 수 있다. 귀사는 주간(interstate) 상거래에 도입한 이 의약품들의 표시에 적절한 사용법을 기재하지 않았다. 위 의약품들은 일반인이 스스로 진단하고 치료하기에 적합하지 않은 질환을 대상으로 하는 전문의약품이므로, 일반인이 의도한 용도에 안전하게 사용할 수 있도록 적절한 사용법을 작성하는 것이 불가능하다. 따라서 이 의약품들의 표시는 적절한 사용법을 기재하지 않아 FD&C Act 섹션 502(f)(1)에 따라 허위표시된 것이다. 이 의약품들은 미국에서 승인되지 않았으므로 21 CFR 201.115(a)에 따른 FD&C Act 섹션 502(f)(1) 요건의 면제 대상도 아니다. www.dose4cure.com은 이 의약품을 미국 소비자에게 판매용으로 제공함으로써 FD&C Act 섹션 301(a)를 위반하여 허위표시된 의약품이 주간 상거래에 도입되게 하고 있다. 또한 미국 법에 따르면 전문의약품은 전문의약품 투여를 법으로 허가받은 의료인의 처방에 따라서만 조제할 수 있다. www.dose4cure.com은 위 의약품을 처방전 요구 없이 제공함으로써 환자 안전을 위태롭게 하고 FD&C Act 섹션 503(b)(1)에 따라 해당 의약품을 허위표시한 것이다.",
@@ -1308,28 +1330,6 @@
               "category_label_ko": "표시/포장",
               "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/community-med-store-wwwcommunitymedstorecom-741182-12112026",
               "document_id": "f93e13c468f9"
-            },
-            {
-              "finding_id": "finding-f2124073d1925601abd9d259",
-              "text_ko": "FDA 검토 2026년 11월 귀사 웹사이트 https://www.vietnamus.store 를 검토하는 과정에서 위반 사항이 확인·기록되었다. 또한 FDA는 귀사 웹사이트를 통해 “Yuan Bone” 샘플을 입수했다. 검토 결과 “Yuan Bone”, “Sancoba Japanese Eye Drops”, “Khop Thong Phong (Gout)”, “Nano Curcumin”은 연방식품의약품화장품법(FD&C Act) 제505(a)조, 21 U.S.C. 355(a)에 따른 미승인 신약이다. 아래에서 상세히 설명하듯, 이들 제품을 주간(州間) 통상에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(d)조 및 제505(a)조, 21 U.S.C. 331(d) 및 355(a)를 위반한다. 또한 “Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시(misbranded) 의약품이며, FD&C Act 제301(a)조, 21 U.S.C. 331(a)를 위반하여 주간 통상에 도입되었거나 도입 목적으로 인도되었다. 이 검토는 안전하지 않거나 효과가 없거나 품질이 불량한 의약품으로부터 대중을 보호하는 FDA의 공중보건 책임의 일환으로 수행되었다. 연방식품의약품화장품법 위반 사항 다음은 이번 검토에서 확인된 위반 사항이다. 참고로 이는 귀사 제품 또는 운영과 관련해 존재할 수 있는 모든 위반 사항을 망라한 목록이 아니다. 미승인 신약 위반 귀사 웹사이트 검토 결과, “Yuan Bone”, “Sancoba Japanese Eye Drops”, “Khop Thong Phong (Gout)”, “Nano Curcumin”은 질병의 진단, 치료, 완화, 처치 또는 예방에 사용할 목적이거나 신체의 구조 또는 기능에 영향을 줄 목적이므로 FD&C Act 제201(g)(1)조, 21 U.S.C. 321(g)(1)에 따른 의약품이다. 귀사 웹사이트를 포함한 제품 표시사항 중 이들 제품이 의약품으로서의 의도된 사용(21 CFR 201.128에 정의)임을 보여주는 예는 다음과 같으며 이에 국한되지 않는다. Yuan Bone 제품 포장: “통증 및 쑤심, 골관절염, 류마티스 관절염, 골관절염, 퇴행성 척추, 좌골신경통, 통풍, 추간판 탈출, 어깨·목의 통증과 피로, 늑간신경통(neuralgiaintercostal [sic]), 팔다리 마비(patsied limbs [sic]), 류마티스 관절염, 척추 골극, 두통, 요통, 무릎 통증 등의 치료” 웹페이지 https://www.vietnamus.store/products/4-boxes-vien-uong-giam-dau-nhuc-xuong-khop-yuan-bone?_pos=2&_sid=2dce910fb&_ss=r (베트남어 번역): “Yuan Bone은 뼈와 관절 통증, 관절염, 류머티즘, 퇴행성 관절 질환, 좌골신경통, 척추 퇴행, 추간판 탈출, 통풍, 두통, 요통, 척추 골극을 치료하는 데 쓰는 의약품이다.” Sancoba Japanese Eye Drops 웹페이지 https://www.vietnamus.store/products/02-boxs-5ml-nh%E1%BB%8F-m%E1%BA%AFt-sancoba-nh%E1%BA%ADt-b%E1%BA%A3n-ch%E1%BB%91ng-c%E1%BA%ADn-th%E1%BB%8B-5ml?_pos=8&_sid=66802c54f&_ss=r (베트남어 번역): “Sancoba Japanese Eye Drops 근시 방지” “근시를 줄여 주는 점안액” “근시 예방” “근시 진행 감소” “건조하고 피로한 눈 개선” Khop Thong Phong (Gout) 웹페이지 https://www.vietnamus.store/products/kh%E1%BB%9Bp-th%E1%BB%91ng-phong-gout-chinh-hang-malaysia-h%E1%BB%97-tr%E1%BB%A3-gout-va-x%C6%B0%C6%A1ng-kh%E1%BB%9Bp-24-vien?_pos=2&_sid=854abbaac&_ss=r (베트남어 번역): “Khop Thong Phong (Gout)은 통풍과 관절 질환의 치료를 돕는다. Khop Thong Phong (Gout)은 천연 약초에서 유래한 성분으로 통풍을 효과적으로 치료하는 수입 의약품 중 하나다. Khop Thong Phong (Gout)은 많은 환자에서 통풍과 관절 질환 치료에 효과가 입증되어 긍정적인 결과를 냈다. 이 제품을 사용하면 통증이 점차 줄고 관절의 부기와 염증이 감소하며 회복이 나아지는 것을 느끼게 된다.” Nano Curcumin 웹페이지 https://www.vietnamus.store/products/nano-curcumin-tam-th%E1%BA%A5t-x%E1%BA%A1-den-h%E1%BB%8Dc-vi%E1%BB%87n-quan-y?_pos=5&_sid=77b78a04a&_ss=r (베트남어 번역): “위염과 십이지장궤양의 증상을 줄이고 상처 치유를 빠르게 한다. 면역력을 높이고 항암화학요법과 방사선요법의 부작용을 줄이며 신체 저항력 강화를 돕는다. 피부를 아름답게 하고 기미와 잡티를 옅게 한다. 산화성 활성산소로 인한 종양 위험을 최소화한다.” “Yuan Bone”, “Sancoba Japanese Eye Drops”, “Khop Thong Phong (Gout)”, “Nano Curcumin”은 표시사항에 규정·권장·제안된 사용 조건에서 안전하고 유효한 것으로 일반적으로 인정(GRASE)되지 않으므로 FD&C Act 제201(p)조, 21 U.S.C. 321(p)에 따른 “신약”이다. 여기에 해당하지 않는 일부 예외를 제외하고, 신약은 FD&C Act 제505(a)조, 21 U.S.C. 355(a)에 규정된 대로 FDA가 승인하여 효력이 있는 신청이 없으면 주간 통상에 도입하거나 도입 목적으로 인도할 수 없다. 이들 제품에는 FD&C Act 제505조, 21 U.S.C. 355에 따라 승인되어 효력이 있는 신청이 없다. 따라서 이들 제품은 미승인 신약이다. 이들 미승인 신약 제품을 주간 통상에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(d)조 및 제505(a)조, 21 U.S.C. 331(d) 및 355(a)를 위반한다. 허위표시 의약품 위반 “Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따라 허위표시(misbranded)다. FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따르면 표시사항이 어느 점에서든 허위이거나 오인을 일으키면 그 의약품은 허위표시다. FD&C Act 제201(n)조, 21 U.S.C. 321(n)은 물품의 표시·광고가 “오인을 일으키는지 판단할 때에는 … 표시 또는 암시된 내용뿐 아니라, 표시·광고가 그 내용에 비추어 중요한 사실을 밝히지 않은 정도도 고려해야 한다”고 규정한다. 귀사 “Yuan Bone” 제품의 표시사항에는 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있다는 내용이 기재되어 있지 않다. 앞서 언급했듯 FDA는 시험실 분석으로 귀사 “Yuan Bone” 제품에 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있음을 확인했다. 소비자는 심각한 해를 일으키거나 다른 약물과 위험하게 상호작용할 수 있는 성분이 들어 있는 줄 모른 채 이 제품을 구매하고 사용할 수 있다. 제품 표시사항에 아세트아미노펜, 클로르페니라민, 디클로페낙을 밝히지 않은 것은 귀사 제품을 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시로 만든다. 이 허위표시 의약품을 주간 통상에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(a)조, 21 U.S.C. 331(a)에 따른 금지행위다. 또한 귀사 웹사이트 https://www.vietnamus.store 가 “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 및 “Linsen Double Caulis Plus” 3 을 미국 소비자에게 판매하고 있음을 확인했다. 귀사 웹사이트에서 판매하는 “Nhan Sam Tuyet Lien Truy Phong Hoan”, “Vy & Tea”, “Linsen Double Caulis Plus”와 유사한 이름의 제품에 대한 과거 FDA 시험실 분석에서 이들 제품에 표시되지 않은 의약품 성분이 들어 있음이 밝혀졌다. FDA는 귀사 재고의 이들 제품 변형을 아직 시료채취·시험하지 않았으나, 이 서한은 이들 제품의 안전성에 대한 FDA의 심각한 우려를 표명한다. 귀사가 판매하는 제품에 표시되지 않았거나 잠재적으로 해로운 성분이 들어 있지 않도록 하고 해당 법규에 맞게 판매하는 것은 연방법상 귀사의 법적 책임임을 강조한다.",
-              "text_orig": "FDA Review Violations were identified and documented during a review of your website https://www.vietnamus.store in November 2026. In addition, FDA obtained a sample of your “Yuan Bone” through your website. Based on our review, “Yuan Bone,” “Sancoba Japanese Eye Drops,” “Khop Thong Phong (Gout),” and “Nano Curcumin” are unapproved new drugs under section 505(a) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), 21 U.S.C. 355(a). As explained further below, introducing or delivering these products for introduction into interstate commerce violates sections 301(d) and 505(a) of the FD&C Act, 21 U.S.C. 331(d) and 355(a). Furthermore, “Yuan Bone” is a misbranded drug under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), introduced or delivered for introduction into interstate commerce in violation of section 301(a) of the FD&C Act, 21 U.S.C. 331(a). This review was conducted as part of FDA’s public health responsibility to protect the public from unsafe, ineffective, and poor-quality drugs. Violations of the Federal Food, Drug, and Cosmetic Act The following are violations identified during our review. As a reminder, this is not an all-inclusive list of violations that may exist in connection with your products or operations. Unapproved New Drug Violations Based on a review of your website, “Yuan Bone,” “Sancoba Japanese Eye Drops,” “Khop Thong Phong (Gout),” and “Nano Curcumin” are drugs under section 201(g)(1) of the FD&C Act, 21 U.S.C. 321(g)(1), because they are intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease, and/or intended to affect the structure or any function of the body. Examples from your product labeling, including on your website, that provide evidence of the intended use (as defined in 21 CFR 201.128) of these products as drugs include, but may not be limited to, the following: Yuan Bone On the product packaging: “Treatment of aches and pains osteoarthritis, rheumatoid arthritis, osteoarthritis, degenerative spine sciatica, gout, disc herniation, pain tired shoulder neck, neuralgiaintercostal [sic], patsied limbs [sic], rheumatoid arthritis spinal spines, headaches, back pain knee pain etc.” On the webpage https://www.vietnamus.store/products/4-boxes-vien-uong-giam-dau-nhuc-xuong-khop-yuan-bone?_pos=2&_sid=2dce910fb&_ss=r (translated from Vietnamese): “Yuan Bone is a medication used to treat bone and joint pain, arthritis, rheumatism, degenerative joint disease, sciatica, spinal degeneration, herniated discs, gout, headaches, back pain, and spinal spurs.” Sancoba Japanese Eye Drops On the webpage https://www.vietnamus.store/products/02-boxs-5ml-nh%E1%BB%8F-m%E1%BA%AFt-sancoba-nh%E1%BA%ADt-b%E1%BA%A3n-ch%E1%BB%91ng-c%E1%BA%ADn-th%E1%BB%8B-5ml?_pos=8&_sid=66802c54f&_ss=r (translated from Vietnamese): “Sancoba Japanese Eye Drops Anti-Myopia” “Eye Drops Reduce Myopia” “Preventing Nearsightedness” “Reduce the increase in myopia” “Improve dry/tired eyes” Khop Thong Phong (Gout) On the webpage https://www.vietnamus.store/products/kh%E1%BB%9Bp-th%E1%BB%91ng-phong-gout-chinh-hang-malaysia-h%E1%BB%97-tr%E1%BB%A3-gout-va-x%C6%B0%C6%A1ng-kh%E1%BB%9Bp-24-vien?_pos=2&_sid=854abbaac&_ss=r (translated from Vietnamese): “Khop Thong Phong (Gout) supports the treatment of gout and joint diseases. Khop Thong Phong (Gout) is one of the imported pharmaceuticals that effectively treats gout with ingredients derived from natural herbs. Khop Thong Phong (Gout) has been proven effective in treating gout and joint diseases in many patients, yielding positive results. Using this product, you will gradually feel the pain lessen, the swelling and inflammation in the joints decrease, and recovery improves.” Nano Curcumin On the webpage https://www.vietnamus.store/products/nano-curcumin-tam-th%E1%BA%A5t-x%E1%BA%A1-den-h%E1%BB%8Dc-vi%E1%BB%87n-quan-y?_pos=5&_sid=77b78a04a&_ss=r (translated from Vietnamese): “Helps reduce symptoms of gastritis and duodenal ulcers, and promotes faster wound healing. Boosts immunity, reduces side effects of chemotherapy and radiation therapy, and helps strengthen the body's resistance. Helps beautify the skin, fading and reducing dark spots and blemishes. Minimizes the risk of tumors caused by oxidative free radicals.” “Yuan Bone,” “Sancoba Japanese Eye Drops,” “Khop Thong Phong (Gout),” and “Nano Curcumin” are “new drugs” under section 201(p) of the FD&C Act, 21 U.S.C. 321(p), because they are not generally recognized as safe and effective (GRASE) for use under the conditions prescribed, recommended, or suggested in their labeling. With certain exceptions not applicable here, a new drug may not be introduced or delivered for introduction into interstate commerce without an approved application from FDA in effect, as described in section 505(a) of the FD&C Act, 21 U.S.C. 355(a). No approved applications pursuant to section 505 of the FD&C Act, 21 U.S.C. 355, are in effect for these products. Accordingly, these products are unapproved new drugs. The introduction or delivery for introduction into interstate commerce of these unapproved new drug products violates sections 301(d) and 505(a) of the FD&C Act, 21 U.S.C. 331(d) and 355(a). Misbranded Drug Violations “Yuan Bone” is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). Under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), a drug is misbranded if its labeling is false or misleading in any particular. Section 201(n) of the FD&C Act, 21 U.S.C. 321(n), provides that in determining whether an article’s labeling or advertising “is misleading there shall be taken into account . . . not only representations made or suggested . . . but also the extent to which the labeling or advertising fails to reveal facts material in light of such representations.” The labeling for your “Yuan Bone” product does not declare that it contains acetaminophen, chlorpheniramine, and diclofenac. As previously mentioned, FDA confirmed through laboratory analysis that your “Yuan Bone” product contains acetaminophen, chlorpheniramine, and diclofenac. Consumers may purchase and use the product without knowing it contains an ingredient that may cause serious harm or interact dangerously with other medications. The failure to disclose acetaminophen, chlorpheniramine, and diclofenac in the product labeling renders your product misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). The introduction or delivery for introduction into interstate commerce of this misbranded drug product is a prohibited act under section 301(a) of the FD&C Act, 21 U.S.C. 331(a). We also observed that your website https://www.vietnamus.store offers “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 and “Linsen Double Caulis Plus” 3 for sale to consumers in the United States. Previous FDA lab analyses of products similarly named to “Nhan Sam Tuyet Lien Truy Phong Hoan,” “Vy & Tea” and “Linsen Double Caulis Plus” sold on your website revealed these products contained undeclared drug ingredients. While the Agency has not sampled and tested these product variations from your inventory to date, this letter expresses our serious concern about the safety of these products. We emphasize that it is your legal responsibility under federal law to ensure that products you sell do not contain any undeclared or potentially harmful ingredients, and that they are marketed in compliance with applicable laws.",
-              "agency": "FDA",
-              "firm_name": "Vietnamus.store",
-              "published_date": "2026-12-22",
-              "category_label_ko": "표시/포장",
-              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vietnamusstore-741102-12152026",
-              "document_id": "0cdb6cf14367"
-            },
-            {
-              "finding_id": "finding-0c628970aa8f6b332393bc47",
-              "text_ko": "미국 식품의약국(FDA)은 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ (최종 방문 2026년 10월) 및 https://agelesswellnessptc.com/ (최종 방문 2026년 10월)와 FDA가 입수할 수 있는 그 밖의 정보를 검토했으며, 이를 통해 귀사는 “줄기세포 치료(stem cell therapy)”, “재생의학(regenerative medicine)”, “세포 치료(cell therapy)”, “SVF 치료(SVF therapy)” 등으로 다양하게 기술되는(이하 통칭 “귀사 제품”), 지방 조직에서 유래한 기질혈관분획(stromal vascular fraction) 제품을 자가 사용용으로 판매하고 있다. 이 서한은 귀사가 주간(州間) 거래에서의 배송 후 판매를 위해 보관하는 동안 귀사 제품을 허위표시(misbranding)한 것이 연방 식품·의약품·화장품법(FD&C Act) 제301(k)조, 21 U.S.C. § 331(k)를 위반함을 알리기 위한 것이다. 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ (최종 방문 2026년 10월) 및 https://agelesswellnessptc.com/ (최종 방문 2026년 10월)를 포함해 FDA가 검토한 정보와 기록에 따르면, 주사로 투여되는 귀사 제품은 인체의 질병 또는 상태의 진단, 치유, 완화, 치료 또는 예방에 사용되거나 및/또는 신체의 구조 또는 기능에 영향을 미치도록 의도되어 있다. 예를 들어 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ 에는 다음 문구가 있다: “Lead [sic] by Dr. Jamie Walraven, SCG will work with a multidisciplinary team of physicians to provide investigational SVF therapy to patients that we have screened and believe may obtain a positive response...Current protocols available through Cell Surgical Network include…Lung Disease (COPD and Asthma)…Cardiac Disease (Cardiomyopathy, Post MI, CHF)…Neurologic Conditions that include multiple sclerosis, muscular dystrophy, Parkinsons, Stroke, Neuropathy…Autoimmune Diseases that include Fibromyalgia…CIDP [Chronic Inflammatory Demyelinating Polyneuropathy]…Rheumatoid Arthritis…Auto-Immune Hepatitis…” 귀사의 웹사이트 https://agelesswellnessptc.com/ 는 “Man Experiences Breathing ‘Miracle’ in Treating COPD with Stem Cell Therapy”라는 제목의 “Success Stories”를 게시했으며, 그 내용은 다음과 같다: “[Patient] was diagnosed with lung cancer…[patient] spent countless hours searching the internet looking for anything that could help and toyed with the idea of undergoing stem cell therapy to restore [their] lung function…finally locat[ed] one…in [their] home state of Georgia — Dr. Jamie Walraven of Ageless Wellness Center in Peachtree City…‘our goal with stem cells is to actually help repair or regenerate the damaged lung tissue,’ Walraven explains…Ageless Wellness uses adipocyte-derived stem cells harvested from a patient’s own fat, obtained from a mini liposuction, which is then broken down with an enzyme and processed through a series of washes before being re-injected into the patient… ‘With joints we inject stem cells directly into the joints…the only way to get stem cells to the lungs is through the bloodstream or through breathing it in,’ Walraven says. Therefore to treat COPD, a typical application is concentrated in a bolus via an IV, which passes through the bloodstream and into the lungs pretty fast...results for [the patient] were like night and day. [Patient] gradually got better and better, to the point where [the patient] needed the oxygen less and less.” 따라서 귀사 제품은 FD&C Act 제201(g)(1)조, 21 U.S.C. § 321(g)(1)에서 정의하는 의약품(drug)이며, PHS Act 제351(i)조, 42 U.S.C. § 262(i)에서 정의하는 생물학적 제제(biological product)이다. 귀사의 지방 조직 유래 제품은 또한 21 CFR 1271.3(d)에서 정의하는 인체 세포·조직 및 세포·조직 기반 제품(HCT/P)이며, PHS Act 제361조, 42 U.S.C. § 264의 권한에 따라 공포된 21 CFR 제1271부의 규제를 받는다. 21 CFR 1271.10(a)의 모든 기준을 충족하지 않는 HCT/P는 PHS Act 제361조 및 21 CFR 제1271부에 의해서만 규제되지 않는다. 21 CFR 1271.15의 예외가 적용되지 않는 한, 이러한 제품은 FD&C Act 및/또는 PHS Act에 따라 의약품, 의료기기 및/또는 생물학적 제제로서 규제되며, 해당되는 시판 전 심사를 포함한 추가 규제의 대상이 된다. 관련 자료를 검토한 결과, Ageless Center of Regenerative & Wellness Medicine Inc.는 21 CFR 1271.15의 어떠한 예외에도 해당하지 않으며, 귀사 제품은 21 CFR 1271.10(a)의 모든 기준을 충족하지 못한다. 예를 들어 귀사는 21 CFR 1271.15(b)의 예외에 해당하지 않는다. 이 조항은 “개인으로부터 HCT/P를 제거하여 동일한 수술 절차 중에 동일한 개인에게 해당 HCT/P를 이식하는 시설”을 21 CFR 제1271부의 FDA 규정에서 제외한다. 귀사가 환자에게서 제거하는 HCT/P인 지방 조직은 귀사가 이후 환자에게 투여하는 HCT/P인 귀사 제품과 다르다. 지방 조직은 본래 형태에서 세망섬유 망(reticular fiber network)으로 둘러싸인 세포와 그 사이에 산재한 작은 혈관으로 구성된 구조 조직이다. 1 Cell Surgical Network와의 제휴 및 그 웹사이트(www.cellsurgicalnetwork.com)에 제공된 더 상세한 정보에 비추어, 귀사의 처리에는 (b)(4) 와 함께 지방 조직을 분해하는 효소의 사용이 수반된다. 이러한 처리 후 남는 것은 조직으로 간주되지 않는다. 오히려 지방 조직의 조직화된 구조가 파괴되었으며, 생물학적으로 남는 것은 이질적인 세포 집합체일 것이다. 2 따라서 귀사 제품은 21 CFR 1271.15(b)의 의미에서의 “such HCT/P”가 아니며, 동일 수술 절차 예외는 적용되지 않는다. 더 나아가 귀사 제품은 HCT/P가 “상동 사용(homologous use)만을 위해 의도될 것”이라는 21 CFR 1271.10(a)의 기준도 충족하지 못한다. 상동 사용이란 “표시, 광고 또는 제조업자의 객관적 의도를 나타내는 그 밖의 표시”가 HCT/P가 “수혜자에서 공여자에서와 동일한 기본 기능 또는 기능들”을 수행하도록 의도되었음을 보여주는 것을 의미한다(21 CFR 1271.3(c) 및 1271.10(a)(2)). 귀사 제품은 수혜자에서 공여자에서의 HCT/P와 동일한 기본 기능 또는 기능들만을 수행하도록 의도된 것이 아니라, 공여자에서 해당 조직의 기본 기능이 아닌 폐 질환, 심장 질환, 신경계 질환 및 자가면역 질환의 치료에 사용하도록 의도되어 있다. 3 따라서 이 HCT/P는 PHS Act 제361조, 42 U.S.C. § 264 및 21 CFR 제1271부에 의해서만 규제되지 않는다. 4 21 CFR 1271.20 참조. PHS Act 제361조 및 21 CFR 제1271부에 따른 규제에 더하여, 귀사 제품은 위에서 밝힌 바와 같이 FD&C Act 제201(g)(1)조, 21 U.S.C. § 321(g)(1)에서 정의하는 의약품이자 PHS Act 제351(i)조, 42 U.S.C. § 262(i)에서 정의하는 생물학적 제제로서 규제된다. 생물학적 제제이기도 한 의약품을 합법적으로 판매하려면 유효한 생물학적제제 허가(biologics license)가 있어야 한다. 42 U.S.C. § 262(a). 이러한 허가는 제품이 안전하고 순수하며 역가가 있음이 입증된 후에만 발급된다. 개발 단계의 제품은 FDA 규정에 명시된 대로 시험용 신약 신청(IND)이 유효한 경우에만 임상 사용을 위해 인체에 유통될 수 있다. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. 귀사 제품은 승인된 생물학적제제 허가 신청(BLA)의 대상이 아니며 유효한 IND도 없다. 나아가 귀사 제품은 FD&C Act 제502(f)(1)조, 21 U.S.C. § 352(f)(1)에 따른 허위표시 의약품이다. 의약품이 의도된 용도에 대한 적절한 사용 지침을 표시하지 않으면 제502(f)(1)조에 따라 허위표시된 것이다. “적절한 사용 지침”이란 일반인이 의약품을 안전하게, 그리고 의도된 목적에 맞게 사용할 수 있는 지침을 의미한다. 21 CFR 201.5. FD&C Act 제503(b)(1)(A)조, 21 U.S.C. § 353(b)(1)(A)에서 정의하는 처방 의약품은 면허를 가진 의료인의 지시와 감독 아래에서만 안전하게 사용할 수 있다. 귀사 제품은 면허를 가진 의료인의 감독 없이 자가 진단하거나 치료할 수 없는 하나 이상의 질병의 치료에 사용하도록 의도되어 있다. 따라서 일반인이 귀사 제품을 의도된 목적에 맞게 안전하게 사용하기 위한 적절한 지침을 작성하는 것은 불가능하다. 이에 따라 귀사 제품은 의도된 용도에 대한 적절한 사용 지침을 표시하지 못하므로 FD&C Act 제502(f)(1)조, 21 U.S.C. § 352(f)(1)에 따라 허위표시된 것이다. 의약품 또는 그 하나 이상의 구성 성분의 주간(州間) 거래에서의 배송 후 판매를 위해 보관하는 동안 제품을 허위표시하는 것은 FD&C Act 제301(k)조, 21 U.S.C. § 331(k)에 따라 금지된다. 이 서한은 귀사 제품과 관련하여 존재할 수 있는 모든 결함을 망라하려는 것이 아니다. 귀사는 위반의 원인을 조사하여 확인하고 그 재발 또는 다른 위반의 발생을 방지할 책임이 있다. FD&C Act, PHS Act 및 모든 적용 규정의 모든 해당 요건을 완전히 준수하도록 보장하는 것은 귀사의 책임이다. 이 서한은 FDA의 우려를 알리고 이를 해결할 기회를 제공한다. 이러한 사안을 적절히 해결하지 못하면 압류 및/또는 금지명령을 포함하되 이에 한정되지 않는 조치가 추가 통지 없이 취해질 수 있다. 이 서한을 수령한 날로부터 영업일 기준 15일 이내에, 위반을 해결하고 재발을 방지하기 위해 취했거나 취할 계획인 구체적 조치를 기술한 서면 회신을 제출하라. 해당 사안이 해결되었음을 보여주는 데 필요한 문서를 포함하라. 영업일 기준 15일 이내에 이러한 사안을 해결할 수 없다면 지연 사유와 완료 일정을 설명하라. 귀사 제품이 FD&C Act 또는 적용 규정을 위반하지 않는다고 믿는다면, FDA가 검토할 수 있도록 귀사의 논거와 뒷받침 정보를 포함하라. 회신은 CBERDCMRecommendations@fda.hhs.gov 로 이메일로 보내야 한다. 이 서한에 관해 질문이 있으면 CBER 사례관리과(Division of Case Management)의 CBERDCMRecommendations@fda.hhs.gov 로 문의하라.",
-              "text_orig": "The United States Food and Drug Administration (FDA) reviewed your company’s websites available at https://stemcellcenterofgeorgia.com/ (last visited October 2026) and at https://agelesswellnessptc.com/ (last visited October 2026), as well as other information available to the Agency, through which your company markets a stromal vascular fraction product derived from adipose tissue described variously as “stem cell therapy,” “regenerative medicine,” “cell therapy,” and “SVF therapy” (collectively, “your product”) for autologous use. This letter is to advise you that your misbranding of your product while held for sale after shipment in interstate commerce violates section 301(k) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), 21 U.S.C. § 331(k). Based on information and records reviewed by FDA, including your websites, https://stemcellcenterofgeorgia.com/ (last visited October 2026) and https://agelesswellnessptc.com/ (last visited October 2026), your product, administered by injection, is intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease or conditions in humans and/or intended to affect the structure or function of the body. For example, your website, https://stemcellcenterofgeorgia.com/, contains the following statements: “Lead [sic] by Dr. Jamie Walraven, SCG will work with a multidisciplinary team of physicians to provide investigational SVF therapy to patients that we have screened and believe may obtain a positive response...Current protocols available through Cell Surgical Network include…Lung Disease (COPD and Asthma)…Cardiac Disease (Cardiomyopathy, Post MI, CHF)…Neurologic Conditions that include multiple sclerosis, muscular dystrophy, Parkinsons, Stroke, Neuropathy…Autoimmune Diseases that include Fibromyalgia…CIDP [Chronic Inflammatory Demyelinating Polyneuropathy]…Rheumatoid Arthritis…Auto-Immune Hepatitis…” Your firm’s website, https://agelesswellnessptc.com/, posted a “Success Stories” titled, “Man Experiences Breathing ‘Miracle’ in Treating COPD with Stem Cell Therapy” that states the following: “[Patient] was diagnosed with lung cancer…[patient] spent countless hours searching the internet looking for anything that could help and toyed with the idea of undergoing stem cell therapy to restore [their] lung function…finally locat[ed] one…in [their] home state of Georgia — Dr. Jamie Walraven of Ageless Wellness Center in Peachtree City…‘our goal with stem cells is to actually help repair or regenerate the damaged lung tissue,’ Walraven explains…Ageless Wellness uses adipocyte-derived stem cells harvested from a patient’s own fat, obtained from a mini liposuction, which is then broken down with an enzyme and processed through a series of washes before being re-injected into the patient… ‘With joints we inject stem cells directly into the joints…the only way to get stem cells to the lungs is through the bloodstream or through breathing it in,’ Walraven says. Therefore to treat COPD, a typical application is concentrated in a bolus via an IV, which passes through the bloodstream and into the lungs pretty fast...results for [the patient] were like night and day. [Patient] gradually got better and better, to the point where [the patient] needed the oxygen less and less.” Therefore, your product is a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i). Your adipose tissue derived product is also a human cell, tissue, or cellular or tissue-based product (HCT/P) as defined in 21 CFR 1271.3(d) and is subject to regulation under 21 CFR part 1271, issued under the authority of section 361 of the PHS Act, 42 U.S.C. § 264. HCT/Ps that do not meet all the criteria in 21 CFR 1271.10(a) are not regulated solely under section 361 of the PHS Act and the regulations in 21 CFR part 1271. Unless an exception in 21 CFR 1271.15 applies, such products are regulated as drugs, devices, and/or biological products under the FD&C Act and/or the PHS Act and are subject to additional regulation, including applicable premarket review. Based on a review of relevant materials, Ageless Center of Regenerative & Wellness Medicine Inc. does not qualify for any exception in 21 CFR 1271.15, and your product fails to meet all criteria in 21 CFR 1271.10(a). For example, you do not qualify for the exception in 21 CFR 1271.15(b), which provides that an “establishment that removes HCT/Ps from an individual and implants such HCT/Ps into the same individual during the same surgical procedure” is excepted from FDA regulations in 21 CFR Part 1271. The HCT/P that you remove from patients – adipose tissue – is different from the HCT/P that you later administer to patients – your product. In its original form, adipose tissue is a structural tissue composed of cells surrounded by a reticular fiber network and interspersed small blood vessels. 1 Based on your affiliation with Cell Surgical Network and more detail provided on its website (www.cellsurgicalnetwork.com), your processing involves use of an enzyme to break down the adipose tissue along with (b)(4) . What remains after this processing is not considered tissue. Rather, the organized structure of the adipose tissue has been destroyed and, biologically, what remains would be a heterogeneous collection of cells. 2 Therefore, your product is not “such HCT/P” within the meaning of 21 CFR 1271.15(b), and the same surgical procedure exception does not apply. Furthermore, your product fails to meet the criterion in 21 CFR 1271.10(a) that the HCT/Ps be “intended for homologous use only.” Homologous use means that the “labeling, advertising, or other indications of the manufacturer’s objective intent” demonstrate that the HCT/P is intended to perform “the same basic function or functions in the recipient as in the donor” (21 CFR 1271.3(c) and 1271.10(a)(2)). Your product is not intended solely to perform the same basic function or functions of the HCT/P in the recipient as in the donor rather, your product is intended for use in the treatment of lung disease, cardiac disease, neurologic conditions and autoimmune disease, which are not basic functions of the tissue in the donor 3 Therefore, this HCT/P is not regulated solely under section 361 of the PHS Act, 42 U.S.C. § 264, and the regulations in 21 CFR part 1271. 4 See 21 CFR 1271.20. In addition to being regulated under section 361 of the PHS Act and 21 CFR part 1271, your product is regulated as a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i), as stated above. To lawfully market a drug that is also a biological product, a valid biologics license must be in effect. 42 U.S.C. § 262(a). Such licenses are issued only after a demonstration that the product is safe, pure, and potent. While in the development stage, such products may be distributed for clinical use in humans only if the sponsor has an investigational new drug application (IND) in effect as specified by FDA regulations. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. Your product is not the subject of an approved biologics license application (BLA) nor is there an IND in effect. Furthermore, your product is a misbranded drug under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1). A drug is misbranded under section 502(f)(1) if the drug fails to bear adequate directions for its intended use(s). “Adequate directions for use” means directions under which a layperson can use a drug safely and for the purposes for which it is intended. 21 CFR 201.5. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act, 21 U.S.C. § 353(b)(1)(A), can only be used safely at the direction, and under the supervision, of a licensed practitioner. Your product is intended for use in the treatment of one or more diseases that are not amenable to self-diagnosis or treatment without the supervision of a licensed practitioner. Therefore, it is impossible to write adequate directions for a layperson to use your product safely for its intended purposes. Accordingly, your product fails to bear adequate directions for its intended uses and, therefore, is misbranded under section 502(f)(1) of the Act, 21 U.S.C. § 352(f)(1). Misbranding your product while it is held for sale after shipment of the drug or one or more of its components in interstate commerce is prohibited under section 301(k) of the FD&C Act, 21 U.S.C. § 331(k). This letter is not intended to be an all-inclusive list of deficiencies that may exist in connection with your product. You are responsible for investigating and determining the causes of any violations and for preventing their recurrence or the occurrence of other violations. It is your responsibility to ensure full compliance with all applicable requirements in the FD&C Act, PHS Act, and all applicable regulations. This letter notifies you of our concerns and provides you an opportunity to address them. Failure to adequately address these matters may result in action without further notice including, without limitation, seizure and/or injunction. Please submit your response in writing within fifteen (15) working days from your receipt of this letter, outlining the specific steps you have taken or plan to take to address any violation(s) and prevent their recurrence. Include any documentation necessary to show that the matters have been addressed. If you cannot address these matters within fifteen working days, please explain the reason for the delay and the timeframe for completion. If you believe that your product is not in violation of the FD&C Act or applicable regulations, include your reasoning and any supporting information for our consideration. Your response should be emailed to CBERDCMRecommendations@fda.hhs.gov. If you have any questions regarding this letter, please contact the Division of Case Management, CBER at CBERDCMRecommendations@fda.hhs.gov.",
-              "agency": "FDA",
-              "firm_name": "Ageless Center of Regenerative & Wellness Medicine Inc. DBA Stem Cell Center of Georgia LLC DBA Ageless Wellness Center",
-              "published_date": "2026-12-08",
-              "category_label_ko": "표시/포장",
-              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ageless-center-regenerative-wellness-medicine-inc-dba-stem-cell-center-georgia-llc-dba-ageless",
-              "document_id": "17461b995833"
             }
           ]
         },
@@ -1386,6 +1386,17 @@
           ],
           "samples": [
             {
+              "finding_id": "finding-3c4dc3b73c43b60499a53187",
+              "text_ko": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음. ○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+              "text_orig": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음 ○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+              "agency": "MFDS",
+              "firm_name": "에스티인터내셔널주식회사",
+              "published_date": "2026-12-04",
+              "category_label_ko": "오염/교차오염 관리",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009236",
+              "document_id": "admin-2026009236"
+            },
+            {
               "finding_id": "finding-3ff1d7633362482c1e36ceea",
               "text_ko": "제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)’의 첨부 문서에 ‘사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법’을 기재하지 않고 제조·판매한 사실이 있다.",
               "text_orig": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 제조 및 판매한 사실이 있음",
@@ -1439,17 +1450,6 @@
               "category_label_ko": "오염/교차오염 관리",
               "evidence_url": "https://www.fda.gov/media/196479/download",
               "document_id": "fda483-196479"
-            },
-            {
-              "finding_id": "finding-894f07ab88ac69946a1c860a",
-              "text_ko": "비무균으로 표시된 제품의 미생물 오염을 방지하기 위한 절차를 수립하지 않았다.",
-              "text_orig": "Procedures designed to prevent microbiological contamination of products purporting to be non-sterile are not established.",
-              "agency": "FDA",
-              "firm_name": "Merck life Science Technologies (Nantong) Co. Ltd",
-              "published_date": "2026-11-27",
-              "category_label_ko": "오염/교차오염 관리",
-              "evidence_url": "https://www.fda.gov/media/196485/download",
-              "document_id": "fda483-196485"
             }
           ]
         },
@@ -1457,7 +1457,7 @@
           "key": "computer_system_validation",
           "slug": "computer-system-validation",
           "label_ko": "컴퓨터화시스템",
-          "findings": 838,
+          "findings": 839,
           "documents": 772,
           "by_agency": [
             {
@@ -1466,7 +1466,7 @@
             },
             {
               "v": "FDA",
-              "c": 215
+              "c": 216
             },
             {
               "v": "MFDS",
@@ -1925,8 +1925,8 @@
           "key": "cleaning_validation",
           "slug": "cleaning-validation",
           "label_ko": "세척밸리데이션",
-          "findings": 460,
-          "documents": 412,
+          "findings": 461,
+          "documents": 413,
           "by_agency": [
             {
               "v": "HC",
@@ -1938,7 +1938,7 @@
             },
             {
               "v": "FDA",
-              "c": 129
+              "c": 130
             },
             {
               "v": "EMA",
@@ -2338,6 +2338,17 @@
           ],
           "samples": [
             {
+              "finding_id": "finding-d1123c6939d1552ee634a5b3",
+              "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 — 시설장비 / 기타 / [별표1] 제2.2 / 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 / 보완완료. 시설장비 / 기타 / [별표1] 제9.2 / 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 / 이행계획서 타당. 제조 / 기타 / [별표1] 제6.3 / 질소 가스 분배시스템의 적격성 평가 미흡사항 / 이행계획서 타당. 품질경영 / 기타 / [별표1] 제3.3 / 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 / 이행계획서 타당. 시험실 / 기타 / [별표1] 제7.1 / 시험 기록 관련 데이터 완전성 미흡사항 / 보완완료. 포장표시 / 기타 / [별표1] 제8.2 / 포장 공정 관련 미흡사항 / 보완완료. 원자재 / 기타 / [별표1] 제10.2 / 반품 보관용 케이지에 대한 온·습도 점검을 할 것 / 보완완료. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함. 의약품안전관리과",
+              "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 시설장비 기타 [별표1] 제2.2 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 보완완료 [별표1] 제9.2 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 이행계획서 타당 제조 기타 [별표1] 제6.3 질소 가스 분배시스템의 적격성 평가 미흡사항 이행계획서 타당 품질경영 기타 [별표1] 제3.3 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 이행계획서 타당 시험실 기타 [별표1] 제7.1 시험 기록 관련 데이터 완전성 미흡사항 보완완료 - 2 - 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 포장표시 기타 [별표1] 제8.2 포장 공정 관련 미흡사항 보완완료 원자재 기타 [별표1] 제10.2 반품 보관용 케이지에 대한 온·습도 점검을 할 것 보완완료 의약품안전관리과",
+              "agency": "MFDS",
+              "firm_name": "(주)셀비온",
+              "published_date": "2026-12-23",
+              "category_label_ko": "데이터 완전성",
+              "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAVyxNrk5_",
+              "document_id": "gmpinspect-1QAVyxNrk5_"
+            },
+            {
               "finding_id": "finding-214d76c5bf98aeee43a49f13",
               "text_ko": "시설장비 기타([별표 1] 2.2) 지적사항이다. 모든 자동화장치에 대해 데이터 완전성을 관리해야 한다.",
               "text_orig": "시설장비 기타 [별표 1] 2.2 모든 자동화장치에 대하여 데이터 완전성을 관리할 것",
@@ -2391,17 +2402,6 @@
               "category_label_ko": "데이터 완전성",
               "evidence_url": "https://www.fda.gov/media/196223/download",
               "document_id": "fda483-196223"
-            },
-            {
-              "finding_id": "finding-3fa91ed8b5e0e99b67321bd3",
-              "text_ko": "귀사의 품질관리부서는 제조된 의약품이 CGMP를 준수하고 확인(identity), 함량, 품질, 순도에 대해 설정된 규격을 충족하도록 보장할 책임을 이행하지 않았다(21 CFR 211.22). 귀사의 QU는 기록의 데이터 완전성 보장을 포함하여 의약품 제조 작업에 대한 권한과 책임을 이행하지 않았다. 예를 들어 QU는 다음을 보장하지 않았다. (b)(4) 이 의도한 용도에 적합함(21 CFR 211.100). 훈련 효과를 평가하기 위해 역량과 숙련도 결과를 객관적으로 평가하는, 미생물 시험실 직원에 대한 적절한 교육훈련 프로그램(21 CFR 211.25(c)). 과학적으로 타당하고 적절한 규격, 기준, 시료 채취 계획, 시험 절차를 포함하는 적절한 시험실 관리(21 CFR 211.160(b)). 21 CFR 210 및 211부의 CGMP 규정 요건을 충족하기 위한 품질시스템 및 위험관리 접근법의 시행에 도움이 되는 FDA 가이던스 문서 Quality Systems Approach to Pharmaceutical CGMP Regulations(https://www.fda.gov/media/71023/download) 및 ICH Q10 Pharmaceutical Quality System(https://www.fda.gov/media/71553/download)을 참고하라. 이 서한에 대한 회신으로 다음을 제출하라. QU가 효과적으로 기능할 권한과 자원을 부여받도록 하기 위한 포괄적 평가 및 개선 계획. 평가에는 다음을 포함하되 이에 국한하지 않는다. o 귀사가 사용하는 절차가 견고하고 적절한지에 대한 판단 o 적절한 관행의 준수를 평가하기 위해 작업 전반에 걸친 QU 감독을 위한 조치 o QU의 출하 판정 결정 전에 각 배치와 관련 정보를 완전하고 최종적으로 검토 o 모든 제품의 확인(identity), 함량, 품질, 순도를 보장하기 위한 조사의 감독 및 승인과 그 밖의 모든 QU 업무의 이행 o 또한 지속적인 관리 상태를 보장하기 위해 새로 나타나는 품질 문제에 선제적으로 대응할 자원의 적시 제공을 포함하되 이에 국한하지 않고, 최고경영진이 품질보증과 신뢰할 수 있는 운영을 어떻게 뒷받침할지 기술하라. 다음을 포함하는 용수 시스템의 설계, 관리, 유지에 대한 포괄적 개선 계획. o 용수 시스템 설계와 관리의 취약점에 대한 포괄적 평가와 시스템에서 발견된 모든 미흡 사항의 요약. 이 요약에는 적정성을 평가한 다양한 시스템 특성(시스템 온도, 구성 재질, 경사, 확인된 데드레그, 정체 지점, 비위생적 피팅, 유속 등)을 최소한 기술해야 한다. 이 시스템이 귀사의 각 제품의 의도한 용도에 적합한 용수를 생산하는지 모니터링하기 위한 귀사의 총 미생물수 한계. 관찰된 용수 시스템 불량이 현재 미국에 유통 중인 모든 의약품 로트의 품질에 미칠 수 있는 잠재적 영향을 다루는 상세한 위험평가. 위험평가에 대응하여 취할 조치(예: 고객 통보와 제품 회수)를 명시하라. CGMP 컨설턴트 권고 귀사에서 확인한 위반의 성격에 비추어, 귀사가 미국 시장용 의약품 제조를 재개하려는 경우 21 CFR 211.34에 규정된 자격을 갖춘 컨설턴트를 선임하여 귀사의 작업을 평가하고 귀사의 CGMP 요건 충족을 지원받아야 한다. 이 자격을 갖춘 컨설턴트는 또한 귀사가 FDA와의 귀사 준수 상태 해결을 추진하기 전에, CGMP 준수를 위해 귀사 전체 작업에 대한 포괄적인 6개 시스템 감사를 수행하고 CAPA의 완료 여부와 효과성을 평가해야 한다. 컨설턴트를 이용하더라도 귀사의 CGMP 준수 의무가 면제되지 않는다. 지속적인 CGMP 준수를 보장하기 위해 모든 미흡 사항과 체계적 결함을 해결할 책임은 계속 귀사 경영진에게 있다. 데이터 완전성 개선 귀사의 품질시스템은 귀사가 제조하는 의약품의 안전성, 유효성, 품질을 뒷받침하는 데이터의 정확성과 완전성을 적절히 보장하지 않는다. CGMP를 준수하는 데이터 완전성 관행의 수립과 이행에 관한 지침은 FDA 가이던스 문서 Data Integrity and Compliance With Drug CGMP: Questions and Answers(https://www.fda.gov/media/119267/download)를 참고하라. 귀사의 데이터 완전성 개선을 지원할 독립적이고 자격을 갖춘 제3자 컨설턴트를 선임할 것을 강력히 권고한다. 이 서한에 대한 회신으로 다음을 제출하라. 데이터, 기록, 보고의 부정확성과 불일치의 범위에 대한 포괄적 조사. 조사에는 다음을 포함해야 한다. o 상세한 조사 프로토콜과 방법론, 평가에서 다룰 모든 시험실, 제조 작업, 시스템의 요약, 그리고 제외하려는 작업 부분에 대한 정당화. o 데이터 부정확성의 성격, 범위, 근본원인을 파악하기 위한 현직 및 전직 직원 면담. 이 면담은 자격을 갖춘 제3자가 수행할 것을 권고한다. o 귀사 시설의 데이터 완전성 미흡 범위에 대한 평가. 누락, 변경, 삭제, 기록 파기, 동시에 작성되지 않은 기록 완성, 그 밖의 미흡 사항을 식별하라. 데이터 완전성 미흡을 발견한 귀사 시설 작업의 모든 부분을 기술하라. o 시험 데이터 완전성 미흡의 성격에 대한 포괄적인 소급 평가. 위반 가능성이 확인된 분야에 대한 구체적 전문성을 갖춘 자격 있는 제3자가 모든 발생 사례를 평가할 것을 권고한다. 관찰된 불량이 귀사 의약품의 품질에 미칠 수 있는 영향에 대한 현재의 위험평가. 평가에는 데이터 완전성 사건의 영향을 받은 의약품의 출하 승인으로 인해 환자에게 발생하는 위험의 분석과 진행 중인 작업이 초래하는 위험의 분석을 포함해야 한다. 귀사의 전사적 CAPA 계획의 세부 내용을 포함하는 관리 전략. 전략에는 다음을 포함해야 한다. o 분석 데이터, 제조기록, FDA에 제출한 모든 데이터를 포함하여 모든 데이터의 신뢰성과 완전성을 어떻게 보장할 것인지 기술하는 상세한 시정조치 계획. o 각 데이터 완전성 일탈의 근본원인에 대한 포괄적 설명과, 현재 실행 계획의 범위와 깊이가 조사 결과 및 위험평가에 상응함을 보여주는 증거. 데이터 완전성 위반에 책임이 있는 개인이 여전히 귀사의 CGMP 관련 데이터 또는 의약품 허가신청 데이터에 영향을 미칠 수 있는지 명시하라. o 고객 통보, 제품 회수, 추가 시험 실시, 안정성을 보증하기 위한 안정성 프로그램에 로트 추가, 의약품 허가신청 조치, 강화된 불만 모니터링 등 의약품의 품질을 보장하고 환자를 보호하기 위해 취했거나 취할 조치를 기술하는 잠정 조치. o 귀사 데이터의 완전성을 보장하기 위해 설계된 절차, 공정, 시험법, 관리, 시스템, 경영 감독, 인적 자원(예: 교육훈련, 인력 개선)의 개선 노력과 강화 사항을 기술하는 장기 조치. o 데이터 완전성 개선 프로토콜을 실행한 후 CAPA 효과성 평가를 돕기 위해, 자격을 갖춘 컨설턴트가 최소 2년간 광범위한 연간 감사를 수행하게 하겠다는 약속. o 데이터 완전성 우려를 신고하는 직원의 익명 불만을 접수할 완전한 권한과, (독립적인 품질보증 기능이 필요할 때마다 외부 기관의 전문성과 함께) 모든 잠재적 위반이 신속히 조사되도록 할 권한을 가진 최고 완전성 책임자(chief integrity officer)를 채용할 것인지 FDA에 알릴 것. o 위 활동 중 이미 진행 중이거나 완료된 활동의 현황 보고서. 의약품 회수 2026년 9월 1일에 FDA는 귀사와 전화회의를 열어 사용기한 이내의 치약 의약품을 미국 시장에서 제거할 것을 권고했다. 2026년 9월 10일에 귀사는 2024년 9월부터 2026년 8월 사이에 출하되어 현재 미국에서 유통 중인 사용기한 이내의 모든 치약 의약품에 대해 자발적 회수를 실시했다. 이 회수에는 취소된 색소 첨가물이 포함된 “Brush Buddies Cookies ‘n Cream Ice Cream Flavored Toothpaste”가 포함되었다. 회수는 FDA Enforcement Report 웹사이트(https://www.accessdata.fda.gov/scripts/ires/?Event=99849)에 게시되었다. FD&C Red No. 3의 허가 취소 FDA는 FD&C Red No.의 사용 허가를 취소했다.",
-              "text_orig": "Your firm’s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22). Your QU failed to exercise its authority and responsibilities over your drug manufacturing operations, including ensuring the data integrity of your records. For example, the QU failed to ensure: (b)(4) was suitable for its intended use (21 CFR 211.100). An adequate training program for your microbiology laboratory employees that objectively evaluated competency and proficiency results to assess training effectiveness (21 CFR 211.25(c)). Adequate laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures (21 CFR 211.160(b)). For help implementing quality system and risk management approaches to meet the requirements of CGMP regulations 21 CFR, parts 210 and 211, see FDA’s guidance documents Quality Systems Approach to Pharmaceutical CGMP Regulations at https://www.fda.gov/media/71023/download, as well as ICH Q10 Pharmaceutical Quality System at https://www.fda.gov/media/71553/download. In response to this letter, provide: A comprehensive assessment and remediation plan to ensure your QU is given the authority and resources to effectively function. The assessment should also include, but not be limited to: o A determination of whether procedures used by your firm are robust and appropriate o Provisions for QU oversight throughout your operations to evaluate adherence to appropriate practices o A complete and final review of each batch and its related information before the QU disposition decision o Oversight and approval of investigations and discharging of all other QU duties to ensure identity, strength, quality, and purity of all products o Also describe how top management supports quality assurance and reliable operations including, but not limited to, timely provision of resources to proactively address emerging quality issues and to assure a continuing state of control. A comprehensive remediation plan for the design, control, and maintenance of the water system, including: o A comprehensive evaluation of vulnerabilities of water system design and control and summarize all deficiencies found in the system. The summary should, at minimum, describe various system characteristics that were assessed for adequacy (system temperature, materials of construction, slope, any identified dead-legs, any stagnant locations, any unsanitary fittings, flow velocity, etc.) Your total microbiological count limits to monitor whether this system produces water suitable for the intended uses for each of your products. A detailed risk assessment addressing the potential effects of the observed water system failures on the quality of all drug product lots currently in U.S. distribution. Specify actions that you will take in response to the risk assessment, such as customer notifications and product recalls. CGMP Consultant Recommended Based upon the nature of the violations we identified at your firm, you should engage a consultant qualified as set forth in 21 CFR 211.34 to evaluate your operations and to assist your firm in meeting CGMP requirements if your firm intends to resume manufacturing drugs for the U.S. market. The qualified consultant should also perform a comprehensive six-system audit of your entire operation for CGMP compliance and evaluate the completion and efficacy of your CAPA before you pursue resolution of your firm’s compliance status with FDA. Your use of a consultant does not relieve your firm’s obligation to comply with CGMP. Your firm’s executive management remains responsible for resolving all deficiencies and systemic flaws to ensure ongoing CGMP compliance. Data Integrity Remediation Your quality system does not adequately ensure the accuracy and integrity of data to support the safety, effectiveness, and quality of the drugs you manufacture. See FDA’s guidance document Data Integrity and Compliance With Drug CGMP: Questions and Answers for guidance on establishing and following CGMP compliant data integrity practices at https://www.fda.gov/media/119267/download. We strongly recommend that you retain an independent, qualified third-party consultant to assist in your data integrity remediation. In response to this letter, provide: A comprehensive investigation into the extent of the inaccuracies and inconsistencies in data, records, and reporting. Your investigation should include: o A detailed investigation protocol and methodology; a summary of all laboratories, manufacturing operations, and systems to be covered by the assessment; and a justification for any part of your operation that you propose to exclude. o Interviews of current and former employees to identify the nature, scope, and root cause of data inaccuracies. We recommend that these interviews be conducted by a qualified third party. o An assessment of the extent of data integrity deficiencies at your facility. Identify omissions, alterations, deletions, record destruction, non-contemporaneous record completion, and other deficiencies. Describe all parts of your facility’s operations in which you discovered data integrity deficiencies. o A comprehensive retrospective evaluation of the nature of the testing data integrity deficiencies. We recommend that a qualified third party with specific expertise in the area where potential breaches were identified should evaluate all occurrences. A current risk assessment of the potential effects of the observed failures on the quality of your drugs. Your assessment should include analyses of the risks to patients caused by the release of drugs affected by a data integrity event and analyses of the risks posed by ongoing operations. A management strategy for your firm that includes the details of your global CAPA plan. Your strategy should include: o A detailed corrective action plan that describes how you intend to ensure the reliability and completeness of all data, including analytical data, manufacturing records, and all data submitted to FDA. o A comprehensive description of the root causes of each data integrity deviation, including evidence that the scope and depth of the current action plan is commensurate with the findings of the investigation and risk assessment. Indicate whether individuals responsible for the data integrity breaches remain able to influence CGMP-related or drug application data at your firm. o Interim measures describing the actions you have taken or will take to ensure the quality of your drugs and protect patients, such as notifying your customers, recalling product(s), conducting additional testing, adding lots to your stability programs to assure stability, drug application actions, and enhanced complaint monitoring. o Long-term measures describing any remediation efforts and enhancements to procedures, processes, methods, controls, systems, management oversight, and human resources (e.g., training, staffing improvements) designed to ensure the integrity of your company’s data. o A commitment to have a qualified consultant conduct extensive annual audits, for at least two years, to assist in evaluating CAPA effectiveness after you have executed your data integrity remediation protocol. o Inform FDA if you will be hiring a chief integrity officer who is fully empowered to receive anonymous complaints from employees reporting data integrity concerns and with the authority to ensure any potential breach is promptly investigated (by an independent quality assurance function, along with expertise from outside entities whenever needed). o A status report for any of the above activities already underway or completed. Drug Recall On September 1, 2026, FDA held a teleconference with you recommending you remove your toothpaste drug products within expiry from the U.S. market. On September 10, 2026, you issued a voluntary recall of all toothpaste drug products within expiry that were shipped between September 2024 and August 2026 currently in distribution in the United States. This recall included the “Brush Buddies Cookies ‘n Cream Ice Cream Flavored Toothpaste” that contained a cancelled color additive. The recall was posted to the FDA’s Enforcement Report website at: https://www.accessdata.fda.gov/scripts/ires/?Event=99849. Revocation of FD&C Red No. 3 FDA revoked the authorization for the use of FD&C Red No.",
-              "agency": "FDA",
-              "firm_name": "Pritam International Private Limited",
-              "published_date": "2026-11-03",
-              "category_label_ko": "데이터 완전성",
-              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/pritam-international-private-limited-738079-10272026",
-              "document_id": "142f18a0ab47"
             }
           ]
         }
@@ -2416,12 +2416,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 12883,
+          "findings": 12892,
           "documents": 2691,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 12484
+              "c": 12493
             },
             {
               "v": "HC",
@@ -2656,12 +2656,12 @@
           "key": "KR",
           "slug": "kr",
           "label_ko": "대한민국",
-          "findings": 2365,
-          "documents": 1503,
+          "findings": 2369,
+          "documents": 1507,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2182
+              "c": 2186
             },
             {
               "v": "FDA",
@@ -2697,6 +2697,61 @@
           ],
           "samples": [
             {
+              "finding_id": "finding-2905fc969d44c89d8b467ee1",
+              "text_ko": "키와고체치약은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+              "text_orig": "1.키와고체치약: 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+              "agency": "MFDS",
+              "firm_name": "(주)성원제약",
+              "published_date": "2026-12-23",
+              "category_label_ko": "표시/포장",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-96e39488e1c4"
+            },
+            {
+              "finding_id": "finding-40d8efbe2b645c2bfcd71557",
+              "text_ko": "키와어린이농축가글액(세틸피리디늄염화물)은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+              "text_orig": "1.키와어린이농축가글액(세틸피리디늄염화물): 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+              "agency": "MFDS",
+              "firm_name": "(주)성원제약",
+              "published_date": "2026-12-23",
+              "category_label_ko": "표시/포장",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-1dd3ec06e60a"
+            },
+            {
+              "finding_id": "finding-8b7afdfb61db7878f908ab86",
+              "text_ko": "클린앤영화이트소프트황사방역마스크(KF94)(대형)이 품질부적합(형상)으로 판정되었다.",
+              "text_orig": "클린앤영화이트소프트황사방역마스크(KF94)(대형): 품질부적합(형상)",
+              "agency": "MFDS",
+              "firm_name": "(주)대륙공업",
+              "published_date": "2026-12-23",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-7d01cbdd39c1"
+            },
+            {
+              "finding_id": "finding-d1123c6939d1552ee634a5b3",
+              "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 — 시설장비 / 기타 / [별표1] 제2.2 / 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 / 보완완료. 시설장비 / 기타 / [별표1] 제9.2 / 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 / 이행계획서 타당. 제조 / 기타 / [별표1] 제6.3 / 질소 가스 분배시스템의 적격성 평가 미흡사항 / 이행계획서 타당. 품질경영 / 기타 / [별표1] 제3.3 / 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 / 이행계획서 타당. 시험실 / 기타 / [별표1] 제7.1 / 시험 기록 관련 데이터 완전성 미흡사항 / 보완완료. 포장표시 / 기타 / [별표1] 제8.2 / 포장 공정 관련 미흡사항 / 보완완료. 원자재 / 기타 / [별표1] 제10.2 / 반품 보관용 케이지에 대한 온·습도 점검을 할 것 / 보완완료. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함. 의약품안전관리과",
+              "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 시설장비 기타 [별표1] 제2.2 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 보완완료 [별표1] 제9.2 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 이행계획서 타당 제조 기타 [별표1] 제6.3 질소 가스 분배시스템의 적격성 평가 미흡사항 이행계획서 타당 품질경영 기타 [별표1] 제3.3 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 이행계획서 타당 시험실 기타 [별표1] 제7.1 시험 기록 관련 데이터 완전성 미흡사항 보완완료 - 2 - 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 포장표시 기타 [별표1] 제8.2 포장 공정 관련 미흡사항 보완완료 원자재 기타 [별표1] 제10.2 반품 보관용 케이지에 대한 온·습도 점검을 할 것 보완완료 의약품안전관리과",
+              "agency": "MFDS",
+              "firm_name": "(주)셀비온",
+              "published_date": "2026-12-23",
+              "category_label_ko": "데이터 완전성",
+              "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAVyxNrk5_",
+              "document_id": "gmpinspect-1QAVyxNrk5_"
+            },
+            {
+              "finding_id": "finding-88483ba89b845c35f9dbfb17",
+              "text_ko": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)에서 PTP포장 중 충전 불량(누락)이 발생해 영업자가 회수했다.",
+              "text_orig": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브): PTP포장 중 충전 불량(누락)에 따른 영업자 회수",
+              "agency": "MFDS",
+              "firm_name": "(주)보령",
+              "published_date": "2026-12-22",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-8600e40bae25"
+            },
+            {
               "finding_id": "finding-4b3927dce16ac8c651add61a",
               "text_ko": "좋은날황사방역마스크(KF94)(대형)(흰색,검정색,분홍색,노란색,회색,진한녹색,연한황색,진한분홍색,상아색,보라색)은 품질부적합(형상_끈)으로 확인되었다.",
               "text_orig": "좋은날황사방역마스크(KF94)(대형)(흰색,검정색,분홍색,노란색,회색,진한녹색,연한황색,진한분홍색,상아색,보라색): 품질부적합(형상_끈)",
@@ -2706,61 +2761,6 @@
               "category_label_ko": "불만/회수",
               "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
               "document_id": "recall-b29a4cc82219"
-            },
-            {
-              "finding_id": "finding-c5995bea5cdaad5ae879c25a",
-              "text_ko": "드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%)에 대해 품질부적합 우려로 영업자가 사전예방적 조치로 자진 회수했다.",
-              "text_orig": "드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%): 품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
-              "agency": "MFDS",
-              "firm_name": "주식회사 케이앤제이씨",
-              "published_date": "2026-12-18",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-93476c995c4a"
-            },
-            {
-              "finding_id": "finding-fb1daa6040607f36340fc436",
-              "text_ko": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%)에 대해 품질부적합 우려로 영업자가 사전예방적 조치로 자진 회수했다.",
-              "text_orig": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%): 품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
-              "agency": "MFDS",
-              "firm_name": "주식회사 케이앤제이씨",
-              "published_date": "2026-12-18",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-ed56b2ca0b7c"
-            },
-            {
-              "finding_id": "finding-0281a062c63f64a5c63e7c53",
-              "text_ko": "씨케이석창포가 품질부적합(확인시험)으로 지적되었다.",
-              "text_orig": "씨케이석창포: 품질부적합(확인시험)",
-              "agency": "MFDS",
-              "firm_name": "씨케이(주)",
-              "published_date": "2026-12-17",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-78f39e3cb1c6"
-            },
-            {
-              "finding_id": "finding-4090665c1ffe1cb3be7d0089",
-              "text_ko": "케어트로핀카트리지주(소마트로핀)을 안정성시험 중 순도시험 기준을 초과한 사유로 영업자가 회수했다.",
-              "text_orig": "케어트로핀카트리지주(소마트로핀): 안정성시험 중 순도시험 기준 초과에 따른 영업자 회수",
-              "agency": "MFDS",
-              "firm_name": "(주)대웅제약",
-              "published_date": "2026-12-16",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-f489dde34942"
-            },
-            {
-              "finding_id": "finding-1378861d4633268125c39b7b",
-              "text_ko": "시원타조아나잘스프레이(옥시메타졸린염산염)에 「의약품 표준제조기준」 개정사항을 용기 등에 반영하지 않은 사유로 영업자가 회수했다.",
-              "text_orig": "시원타조아나잘스프레이(옥시메타졸린염산염): 「의약품 표준제조기준」개정사항을 용기 등에 미반영에 따른 영업자 회수",
-              "agency": "MFDS",
-              "firm_name": "조아제약(주)",
-              "published_date": "2026-12-15",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-e927e9b9ba49"
             }
           ]
         },
@@ -2768,12 +2768,12 @@
           "key": "IN",
           "slug": "in",
           "label_ko": "인도",
-          "findings": 2254,
+          "findings": 2257,
           "documents": 466,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1742
+              "c": 1745
             },
             {
               "v": "HC",
@@ -2816,7 +2816,7 @@
             {
               "firm_name": "Eugia Pharma Specialities Limited",
               "firm_key": "eugia pharma specialities",
-              "c": 63
+              "c": 64
             }
           ],
           "samples": [
@@ -3480,12 +3480,12 @@
           "key": "IT",
           "slug": "it",
           "label_ko": "이탈리아",
-          "findings": 69,
+          "findings": 71,
           "documents": 24,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 56
+              "c": 58
             },
             {
               "v": "MFDS",
@@ -5283,12 +5283,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 16439,
+          "findings": 16453,
           "documents": 3638,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 16439
+              "c": 16453
             }
           ],
           "top_firms": [
@@ -5499,12 +5499,12 @@
           "key": "MFDS",
           "slug": "mfds",
           "label_ko": "식품의약품안전처",
-          "findings": 2426,
-          "documents": 1572,
+          "findings": 2430,
+          "documents": 1576,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2426
+              "c": 2430
             }
           ],
           "top_firms": [
@@ -5536,6 +5536,61 @@
           ],
           "samples": [
             {
+              "finding_id": "finding-2905fc969d44c89d8b467ee1",
+              "text_ko": "키와고체치약은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+              "text_orig": "1.키와고체치약: 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+              "agency": "MFDS",
+              "firm_name": "(주)성원제약",
+              "published_date": "2026-12-23",
+              "category_label_ko": "표시/포장",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-96e39488e1c4"
+            },
+            {
+              "finding_id": "finding-40d8efbe2b645c2bfcd71557",
+              "text_ko": "키와어린이농축가글액(세틸피리디늄염화물)은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+              "text_orig": "1.키와어린이농축가글액(세틸피리디늄염화물): 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+              "agency": "MFDS",
+              "firm_name": "(주)성원제약",
+              "published_date": "2026-12-23",
+              "category_label_ko": "표시/포장",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-1dd3ec06e60a"
+            },
+            {
+              "finding_id": "finding-8b7afdfb61db7878f908ab86",
+              "text_ko": "클린앤영화이트소프트황사방역마스크(KF94)(대형)이 품질부적합(형상)으로 판정되었다.",
+              "text_orig": "클린앤영화이트소프트황사방역마스크(KF94)(대형): 품질부적합(형상)",
+              "agency": "MFDS",
+              "firm_name": "(주)대륙공업",
+              "published_date": "2026-12-23",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-7d01cbdd39c1"
+            },
+            {
+              "finding_id": "finding-d1123c6939d1552ee634a5b3",
+              "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 — 시설장비 / 기타 / [별표1] 제2.2 / 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 / 보완완료. 시설장비 / 기타 / [별표1] 제9.2 / 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 / 이행계획서 타당. 제조 / 기타 / [별표1] 제6.3 / 질소 가스 분배시스템의 적격성 평가 미흡사항 / 이행계획서 타당. 품질경영 / 기타 / [별표1] 제3.3 / 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 / 이행계획서 타당. 시험실 / 기타 / [별표1] 제7.1 / 시험 기록 관련 데이터 완전성 미흡사항 / 보완완료. 포장표시 / 기타 / [별표1] 제8.2 / 포장 공정 관련 미흡사항 / 보완완료. 원자재 / 기타 / [별표1] 제10.2 / 반품 보관용 케이지에 대한 온·습도 점검을 할 것 / 보완완료. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함. 의약품안전관리과",
+              "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 시설장비 기타 [별표1] 제2.2 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 보완완료 [별표1] 제9.2 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 이행계획서 타당 제조 기타 [별표1] 제6.3 질소 가스 분배시스템의 적격성 평가 미흡사항 이행계획서 타당 품질경영 기타 [별표1] 제3.3 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 이행계획서 타당 시험실 기타 [별표1] 제7.1 시험 기록 관련 데이터 완전성 미흡사항 보완완료 - 2 - 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 포장표시 기타 [별표1] 제8.2 포장 공정 관련 미흡사항 보완완료 원자재 기타 [별표1] 제10.2 반품 보관용 케이지에 대한 온·습도 점검을 할 것 보완완료 의약품안전관리과",
+              "agency": "MFDS",
+              "firm_name": "(주)셀비온",
+              "published_date": "2026-12-23",
+              "category_label_ko": "데이터 완전성",
+              "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAVyxNrk5_",
+              "document_id": "gmpinspect-1QAVyxNrk5_"
+            },
+            {
+              "finding_id": "finding-88483ba89b845c35f9dbfb17",
+              "text_ko": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)에서 PTP포장 중 충전 불량(누락)이 발생해 영업자가 회수했다.",
+              "text_orig": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브): PTP포장 중 충전 불량(누락)에 따른 영업자 회수",
+              "agency": "MFDS",
+              "firm_name": "(주)보령",
+              "published_date": "2026-12-22",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+              "document_id": "recall-8600e40bae25"
+            },
+            {
               "finding_id": "finding-4b3927dce16ac8c651add61a",
               "text_ko": "좋은날황사방역마스크(KF94)(대형)(흰색,검정색,분홍색,노란색,회색,진한녹색,연한황색,진한분홍색,상아색,보라색)은 품질부적합(형상_끈)으로 확인되었다.",
               "text_orig": "좋은날황사방역마스크(KF94)(대형)(흰색,검정색,분홍색,노란색,회색,진한녹색,연한황색,진한분홍색,상아색,보라색): 품질부적합(형상_끈)",
@@ -5545,50 +5600,6 @@
               "category_label_ko": "불만/회수",
               "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
               "document_id": "recall-b29a4cc82219"
-            },
-            {
-              "finding_id": "finding-c5995bea5cdaad5ae879c25a",
-              "text_ko": "드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%)에 대해 품질부적합 우려로 영업자가 사전예방적 조치로 자진 회수했다.",
-              "text_orig": "드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%): 품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
-              "agency": "MFDS",
-              "firm_name": "주식회사 케이앤제이씨",
-              "published_date": "2026-12-18",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-93476c995c4a"
-            },
-            {
-              "finding_id": "finding-fb1daa6040607f36340fc436",
-              "text_ko": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%)에 대해 품질부적합 우려로 영업자가 사전예방적 조치로 자진 회수했다.",
-              "text_orig": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%): 품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
-              "agency": "MFDS",
-              "firm_name": "주식회사 케이앤제이씨",
-              "published_date": "2026-12-18",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-ed56b2ca0b7c"
-            },
-            {
-              "finding_id": "finding-0281a062c63f64a5c63e7c53",
-              "text_ko": "씨케이석창포가 품질부적합(확인시험)으로 지적되었다.",
-              "text_orig": "씨케이석창포: 품질부적합(확인시험)",
-              "agency": "MFDS",
-              "firm_name": "씨케이(주)",
-              "published_date": "2026-12-17",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-78f39e3cb1c6"
-            },
-            {
-              "finding_id": "finding-4090665c1ffe1cb3be7d0089",
-              "text_ko": "케어트로핀카트리지주(소마트로핀)을 안정성시험 중 순도시험 기준을 초과한 사유로 영업자가 회수했다.",
-              "text_orig": "케어트로핀카트리지주(소마트로핀): 안정성시험 중 순도시험 기준 초과에 따른 영업자 회수",
-              "agency": "MFDS",
-              "firm_name": "(주)대웅제약",
-              "published_date": "2026-12-16",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-              "document_id": "recall-f489dde34942"
             }
           ]
         },
@@ -5824,7 +5835,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3819,
+        "findings": 3820,
         "documents": 1344,
         "top_firms": [
           {
@@ -5930,8 +5941,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1745,
-        "documents": 1166,
+        "findings": 1746,
+        "documents": 1167,
         "top_firms": [
           {
             "firm_name": "H & P Industries, Inc.",
@@ -6036,8 +6047,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1640,
-        "documents": 1169,
+        "findings": 1641,
+        "documents": 1170,
         "top_firms": [
           {
             "firm_name": "PharMEDium Services, LLC",
@@ -6354,8 +6365,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1240,
-        "documents": 996,
+        "findings": 1243,
+        "documents": 997,
         "top_firms": [
           {
             "firm_name": "American National Red Cross/Biomedical Services",
@@ -6672,8 +6683,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1031,
-        "documents": 879,
+        "findings": 1033,
+        "documents": 881,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6778,8 +6789,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 956,
-        "documents": 820,
+        "findings": 957,
+        "documents": 821,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6884,8 +6895,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 921,
-        "documents": 919,
+        "findings": 925,
+        "documents": 923,
         "top_firms": [
           {
             "firm_name": "미래바이오제약(주)",
@@ -6900,7 +6911,7 @@
           {
             "firm_name": "씨케이(주)",
             "firm_key": "씨케이(주)",
-            "c": 26
+            "c": 27
           },
           {
             "firm_name": "(주)엔탭허브",
@@ -6914,6 +6925,28 @@
           }
         ],
         "samples": [
+          {
+            "finding_id": "finding-8b7afdfb61db7878f908ab86",
+            "text_ko": "클린앤영화이트소프트황사방역마스크(KF94)(대형)이 품질부적합(형상)으로 판정되었다.",
+            "text_orig": "클린앤영화이트소프트황사방역마스크(KF94)(대형): 품질부적합(형상)",
+            "agency": "MFDS",
+            "firm_name": "(주)대륙공업",
+            "published_date": "2026-12-23",
+            "category_label_ko": "불만/회수",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+            "document_id": "recall-7d01cbdd39c1"
+          },
+          {
+            "finding_id": "finding-88483ba89b845c35f9dbfb17",
+            "text_ko": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)에서 PTP포장 중 충전 불량(누락)이 발생해 영업자가 회수했다.",
+            "text_orig": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브): PTP포장 중 충전 불량(누락)에 따른 영업자 회수",
+            "agency": "MFDS",
+            "firm_name": "(주)보령",
+            "published_date": "2026-12-22",
+            "category_label_ko": "불만/회수",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+            "document_id": "recall-8600e40bae25"
+          },
           {
             "finding_id": "finding-4b3927dce16ac8c651add61a",
             "text_ko": "좋은날황사방역마스크(KF94)(대형)(흰색,검정색,분홍색,노란색,회색,진한녹색,연한황색,진한분홍색,상아색,보라색)은 품질부적합(형상_끈)으로 확인되었다.",
@@ -6957,28 +6990,6 @@
             "category_label_ko": "불만/회수",
             "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
             "document_id": "recall-78f39e3cb1c6"
-          },
-          {
-            "finding_id": "finding-4090665c1ffe1cb3be7d0089",
-            "text_ko": "케어트로핀카트리지주(소마트로핀)을 안정성시험 중 순도시험 기준을 초과한 사유로 영업자가 회수했다.",
-            "text_orig": "케어트로핀카트리지주(소마트로핀): 안정성시험 중 순도시험 기준 초과에 따른 영업자 회수",
-            "agency": "MFDS",
-            "firm_name": "(주)대웅제약",
-            "published_date": "2026-12-16",
-            "category_label_ko": "불만/회수",
-            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-            "document_id": "recall-f489dde34942"
-          },
-          {
-            "finding_id": "finding-1378861d4633268125c39b7b",
-            "text_ko": "시원타조아나잘스프레이(옥시메타졸린염산염)에 「의약품 표준제조기준」 개정사항을 용기 등에 반영하지 않은 사유로 영업자가 회수했다.",
-            "text_orig": "시원타조아나잘스프레이(옥시메타졸린염산염): 「의약품 표준제조기준」개정사항을 용기 등에 미반영에 따른 영업자 회수",
-            "agency": "MFDS",
-            "firm_name": "조아제약(주)",
-            "published_date": "2026-12-15",
-            "category_label_ko": "불만/회수",
-            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
-            "document_id": "recall-e927e9b9ba49"
           }
         ]
       },
@@ -7202,7 +7213,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 749,
+        "findings": 751,
         "documents": 696,
         "top_firms": [
           {
@@ -7308,8 +7319,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 624,
-        "documents": 583,
+        "findings": 625,
+        "documents": 584,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -9004,7 +9015,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 215,
+        "findings": 216,
         "documents": 206,
         "top_firms": [
           {
@@ -9640,8 +9651,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 129,
-        "documents": 122,
+        "findings": 130,
+        "documents": 123,
         "top_firms": [
           {
             "firm_name": "Curexa – East, LLC dba Curexa",
@@ -10201,6 +10212,17 @@
         ],
         "samples": [
           {
+            "finding_id": "finding-d1123c6939d1552ee634a5b3",
+            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 — 시설장비 / 기타 / [별표1] 제2.2 / 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 / 보완완료. 시설장비 / 기타 / [별표1] 제9.2 / 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 / 이행계획서 타당. 제조 / 기타 / [별표1] 제6.3 / 질소 가스 분배시스템의 적격성 평가 미흡사항 / 이행계획서 타당. 품질경영 / 기타 / [별표1] 제3.3 / 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 / 이행계획서 타당. 시험실 / 기타 / [별표1] 제7.1 / 시험 기록 관련 데이터 완전성 미흡사항 / 보완완료. 포장표시 / 기타 / [별표1] 제8.2 / 포장 공정 관련 미흡사항 / 보완완료. 원자재 / 기타 / [별표1] 제10.2 / 반품 보관용 케이지에 대한 온·습도 점검을 할 것 / 보완완료. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함. 의약품안전관리과",
+            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 시설장비 기타 [별표1] 제2.2 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 보완완료 [별표1] 제9.2 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 이행계획서 타당 제조 기타 [별표1] 제6.3 질소 가스 분배시스템의 적격성 평가 미흡사항 이행계획서 타당 품질경영 기타 [별표1] 제3.3 원자재·반제품 및 완제품의 품질관리 및 품질보증 관련 일탈, 기준일탈을 조사할 것, 공급업체 평가 미흡사항 이행계획서 타당 시험실 기타 [별표1] 제7.1 시험 기록 관련 데이터 완전성 미흡사항 보완완료 - 2 - 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 포장표시 기타 [별표1] 제8.2 포장 공정 관련 미흡사항 보완완료 원자재 기타 [별표1] 제10.2 반품 보관용 케이지에 대한 온·습도 점검을 할 것 보완완료 의약품안전관리과",
+            "agency": "MFDS",
+            "firm_name": "(주)셀비온",
+            "published_date": "2026-12-23",
+            "category_label_ko": "데이터 완전성",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAVyxNrk5_",
+            "document_id": "gmpinspect-1QAVyxNrk5_"
+          },
+          {
             "finding_id": "finding-214d76c5bf98aeee43a49f13",
             "text_ko": "시설장비 기타([별표 1] 2.2) 지적사항이다. 모든 자동화장치에 대해 데이터 완전성을 관리해야 한다.",
             "text_orig": "시설장비 기타 [별표 1] 2.2 모든 자동화장치에 대하여 데이터 완전성을 관리할 것",
@@ -10254,17 +10276,6 @@
             "category_label_ko": "데이터 완전성",
             "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q2TqD05w-H",
             "document_id": "gmpinspect-1Q2TqD05w-H"
-          },
-          {
-            "finding_id": "finding-d21fc5f1b161d360973dcd44",
-            "text_ko": "품질경영 부문의 기타 지적사항으로, [별표 1의2] 제3.1호 데이터 완전성 전담 조직 구성이 미흡했다.",
-            "text_orig": "품질경영 기타 [별표 1의2] 제3.1호 데이터 완전성 전담 조직 구성 미흡",
-            "agency": "MFDS",
-            "firm_name": "크로다코리아주식회사",
-            "published_date": "2026-09-11",
-            "category_label_ko": "데이터 완전성",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q2F5hAXd12",
-            "document_id": "gmpinspect-1Q2F5hAXd12"
           }
         ]
       },
@@ -10625,6 +10636,28 @@
         ],
         "samples": [
           {
+            "finding_id": "finding-2905fc969d44c89d8b467ee1",
+            "text_ko": "키와고체치약은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+            "text_orig": "1.키와고체치약: 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+            "agency": "MFDS",
+            "firm_name": "(주)성원제약",
+            "published_date": "2026-12-23",
+            "category_label_ko": "표시/포장",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+            "document_id": "recall-96e39488e1c4"
+          },
+          {
+            "finding_id": "finding-40d8efbe2b645c2bfcd71557",
+            "text_ko": "키와어린이농축가글액(세틸피리디늄염화물)은 외부 포장 기재사항 중 제조번호 및 사용기한이 일부 기재되지 않았다.",
+            "text_orig": "1.키와어린이농축가글액(세틸피리디늄염화물): 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+            "agency": "MFDS",
+            "firm_name": "(주)성원제약",
+            "published_date": "2026-12-23",
+            "category_label_ko": "표시/포장",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+            "document_id": "recall-1dd3ec06e60a"
+          },
+          {
             "finding_id": "finding-27eb4ae26f0c3018030af6ef",
             "text_ko": "수입 완제의약품 ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매하면서 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있다.",
             "text_orig": "○ 수입 완제의약품 ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매함에 있어, 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있음",
@@ -10667,28 +10700,6 @@
             "category_label_ko": "표시/포장",
             "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q1aXrIaooX",
             "document_id": "gmpinspect-1Q1aXrIaooX"
-          },
-          {
-            "finding_id": "finding-ee86f6fd80c25e24d2e41819",
-            "text_ko": "의약품 품목 허가를 받은 자는 의약품의 용기나 포장에 '제조번호와 유효기한 또는 사용기한'을 적어야 한다. 그러나 의약품 '콘센비타프리미엄800정'(제조번호 RWC009, 사용기한 2027. 11. 3.)의 직접 담는 용기에 '제조번호와 유효기한 또는 사용기한'을 기재하지 아니한 사실이 확인되었다.",
-            "text_orig": "○ 의약품 품목 허가를 받은 자는 의약품의 용기나 포장에 ‘제조번호와 유효기한 또는 사용기한’을 적어야 하나, - 의약품 ‘콘센비타프리미엄800정’(제조번호 RWC009, 사용기한 2027. 11. 3.)의 직접 담는 용기에 ‘제조번호와 유효기한 또는 사용기한’을 기재하지 아니한 사실이 있음",
-            "agency": "MFDS",
-            "firm_name": "일동제약(주)",
-            "published_date": "2026-07-28",
-            "category_label_ko": "표시/포장",
-            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026005914",
-            "document_id": "admin-2026005914"
-          },
-          {
-            "finding_id": "finding-9a1292a6870b5edc77eff69f",
-            "text_ko": "동 업체는 의약외품 '해피데이스왑(이소프로판올)'을 수입·판매하면서 다음 두 가지를 위반하였다. ① 신고한 제품명이 아닌, 거짓이거나 오해할 우려가 있는 다른 명칭을 용기 또는 포장에 기재·표시하여 판매하였다. ② 신고한 사항과 다른 효능·효과를 용기 또는 포장에 기재·표시하여 판매하였다.",
-            "text_orig": "① 의약외품 ‘해피데이스왑(이소프로판올)’ 제품을 수입·판매함에 있어, 신고한 제품명이 아닌 거짓이나 오해할 우려가 있는 다른 명칭을 용기나 포장에 기재‧표시하여 판매한 사실이 있음. ② 의약외품 ‘해피데이스왑(이소프로판올)’ 제품을 수입·판매함에 있어, 신고한 사항과 다른 효능·효과를 용기나 포장에 기재‧표시하여 판매한 사실이 있음.",
-            "agency": "MFDS",
-            "firm_name": "주식회사 만상",
-            "published_date": "2026-07-20",
-            "category_label_ko": "표시/포장",
-            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026004294",
-            "document_id": "admin-2026004294"
           }
         ]
       },
@@ -11261,6 +11272,17 @@
         ],
         "samples": [
           {
+            "finding_id": "finding-3c4dc3b73c43b60499a53187",
+            "text_ko": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음. ○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+            "text_orig": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음 ○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+            "agency": "MFDS",
+            "firm_name": "에스티인터내셔널주식회사",
+            "published_date": "2026-12-04",
+            "category_label_ko": "오염/교차오염 관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009236",
+            "document_id": "admin-2026009236"
+          },
+          {
             "finding_id": "finding-3ff1d7633362482c1e36ceea",
             "text_ko": "제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)’의 첨부 문서에 ‘사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법’을 기재하지 않고 제조·판매한 사실이 있다.",
             "text_orig": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 제조 및 판매한 사실이 있음",
@@ -11314,17 +11336,6 @@
             "category_label_ko": "오염/교차오염 관리",
             "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q2aMMjWSti",
             "document_id": "gmpinspect-1Q2aMMjWSti"
-          },
-          {
-            "finding_id": "finding-9c4f54ec9b7e171078fe819b",
-            "text_ko": "기타 지적사항으로, [별표 1의2] 제12.4호 공용 제조도구에 대해 교차오염 관련 추가 설명 자료를 제출해야 한다.",
-            "text_orig": "기타 [별표 1의2] 제12.4호 공용 제조도구에 대해 교차오염 관련 추가 설명 자료를 제출할 것.",
-            "agency": "MFDS",
-            "firm_name": "엠에프씨주식회사",
-            "published_date": "2026-09-14",
-            "category_label_ko": "오염/교차오염 관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q2TqD05w-H",
-            "document_id": "gmpinspect-1Q2TqD05w-H"
           }
         ]
       },

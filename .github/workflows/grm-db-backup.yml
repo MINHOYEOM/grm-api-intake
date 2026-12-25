@@ -140,7 +140,7 @@ jobs:
           tar -C work -czf "${NAME}.tar.gz" schema.sql data.sql counts.json verify_report.md
           PLAIN_BYTES="$(wc -c < "${NAME}.tar.gz")"
           gpg --batch --quiet --import .github/db-backup-gpg.pub.asc
-          FPR="$(gpg --batch --with-colons --list-keys | awk -F: '/^fpr/{print $10; exit}')"
+          FPR="$(gpg --batch --with-colons --list-keys | awk -F: '/^fpr/ && !seen++ {print $10}')"
           if [ "$FPR" != "$EXPECTED_FPR" ]; then
             echo "::error::공개키 지문 불일치 — 파일 $FPR ≠ 기대 $EXPECTED_FPR (키 바꿔치기 의심). 암호화하지 않는다."
             exit 1

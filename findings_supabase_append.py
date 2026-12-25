@@ -36,6 +36,7 @@ import findings_store
 import grm_findings as gf
 from grm_cli import BULK_BATCH_MAX, BulkWriteError, BulkWriteRun
 from grm_cli import normalize_supabase_url as _normalize_base_url
+from grm_common import SOURCE_EU_GMP_NCR, SOURCE_MHRA_GMP_NCR
 
 
 DEFAULT_TIMEOUT_SECONDS = 15
@@ -307,6 +308,13 @@ def _append_raw_signal_with_findings(
             raw_signal_status=raw_result.status,
             errors=raw_result.errors,
         )
+
+    # [NCR 나누기 2026-12-25] 이미 저장된 부적합 문서를 되짚어 다시 받으면 새 규칙이 결함별 줄을 내는데, 저장된 옛
+    # 통째 1건과 나란히 들어가면 같은 글이 두 번 보인다. 저장된 문서는 여기서 새로 나누지 않는다(지적이 하나도
+    # 없는 문서는 findings_supabase_backfill 이 채운다).
+    if (raw_result.status == "duplicate" and len(findings) > 1
+            and str(raw_signal.get("source") or "") in (SOURCE_EU_GMP_NCR, SOURCE_MHRA_GMP_NCR)):
+        findings = []
 
     invalid = 0
     errors: list[str] = []

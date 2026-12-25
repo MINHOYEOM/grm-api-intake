@@ -86,7 +86,7 @@
   {
     "finding_id": "finding-0fa0bc6de6c992252a6ab721",
     "finding_text": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to the receipt, identification, storage, and withholding from use of components, drug product containers, closures, pending sampling, testing, or examination by the quality control unit before release for manufacturing or packaging.",
-    "finding_text_ko": "제조 또는 포장에 출고하기 전 품질관리 부서의 검체채취·시험·검사를 기다리는 구성성분, 의약품 용기 및 마개의 입고·식별·보관·사용 보류 작업에서 오염이나 혼동을 방지하기 위한 분리되거나 구획된 구역이 미흡하다.",
+    "finding_text_ko": "제조 또는 포장에 출고하기 전 품질관리 부서의 검체채취·시험·검사를 기다리는 원료, 의약품 용기 및 마개의 입고·식별·보관·사용 보류 작업에서 오염이나 혼동을 방지하기 위한 분리되거나 구획된 구역이 미흡하다.",
     "translation_method": "llm_assisted",
     "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
   },
@@ -135,7 +135,7 @@
   {
     "finding_id": "finding-4086ba4cf6d74809a7d1aa8f",
     "finding_text": "Equipment and utensils are not cleaned at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-    "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지할 수 있도록 설비와 기구를 적절한 주기로 세척하지 않는다.",
+    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 오염을 방지할 수 있도록 설비와 기구를 적절한 주기로 세척하지 않는다.",
     "translation_method": "llm_assisted",
     "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
   },
@@ -170,7 +170,7 @@
   {
     "finding_id": "finding-66ad5089ba0ee50ede3f0f00",
     "finding_text": "Equipment and utensils are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-    "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 유지관리하지 않고 있다.",
+    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 유지관리하지 않고 있다.",
     "translation_method": "llm_assisted",
     "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
   },
@@ -289,7 +289,7 @@
   {
     "finding_id": "finding-a2edce41e489d6a7930c9d99",
     "finding_text": "Written procedures are not for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product.",
-    "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용하는 기구를 포함한 설비의 세척 및 유지관리에 대한 서면 절차가 없다.",
+    "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용하는 기구를 포함한 설비의 세척 및 유지관리에 대한 서면 절차가 (판독 불가)되어 있지 않다.",
     "translation_method": "llm_assisted",
     "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
   },

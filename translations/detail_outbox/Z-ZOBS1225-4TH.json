@@ -1,0 +1,20 @@
+[
+  {
+    "finding_id": "finding-75b348ac79a480d141dab8f6",
+    "finding_text_md5": "3f1b9c4edd88ee3a6dfa9d2311e59b65",
+    "detail_text": "In addition, there is no documentation to substantiate the [redacted] contact time currently in use.",
+    "detail_text_ko": "또한 현재 사용 중인 [redacted] 접촉 시간을 뒷받침하는 문서가 없다."
+  },
+  {
+    "finding_id": "finding-441c4ac5cfefbf009e3347ea",
+    "finding_text_md5": "6fcbcccfe7a9e676dfdcec70d148e66a",
+    "detail_text": "Specifically, NDA Field Alert procedure, effective [redacted] is not followed in that Field Alert investigations fail to include complete documentation. Among other items the investigations fail to include documentation from the [redacted] and notification to the Johnson & Johnson affiliates possibly impacted by the field alert condition.",
+    "detail_text_ko": "구체적으로, [redacted]에 발효된 NDA Field Alert 절차를 준수하지 않아 Field Alert 조사에 완전한 문서가 포함되지 않는다. 조사에는 [redacted]에서 나온 문서와, 해당 Field Alert 상황의 영향을 받을 수 있는 Johnson & Johnson 계열사에 대한 통지 문서 등이 빠져 있다."
+  },
+  {
+    "finding_id": "finding-680a76b7d29ddad6fdc20c77",
+    "finding_text_md5": "53e4489490a4ddb07d51b03f6901fb8f",
+    "detail_text": "Specifically, bottles removed from the packaging lines are placed in rework bins and reworked by packaging operators without the review and approval of the quality control unit. On [redacted] the following unlabeled bottles were in re-work bins awaiting rework; unlabeled bottles of St. Joseph's Aspirin lot [redacted] were for rework on line [redacted] unlabeled bottles of Tylenol Arthritis lot [redacted] were for rework on line [redacted] Notably, there is no in-process trending for the amount of reworks generated during packaging.",
+    "detail_text_ko": "구체적으로, 포장 라인에서 빼낸 병을 재작업 통에 넣고, 포장 작업자가 품질관리 부서의 검토와 승인 없이 재작업한다. [redacted]에 라벨이 없는 다음 병들이 재작업 통에서 재작업을 기다리고 있었다. 라벨 없는 St. Joseph's Aspirin 로트 [redacted] 병은 라인 [redacted]에서, 라벨 없는 Tylenol Arthritis 로트 [redacted] 병은 라인 [redacted]에서 재작업할 예정이었다. 또한 포장 중 발생하는 재작업의 양을 공정 중에 경향분석하지 않는다."
+  }
+]

@@ -134,25 +134,79 @@ class FindingsRename(unittest.TestCase):
         src = (ROOT / "web/assets/findings.js").read_text(encoding="utf-8")
         body = src[src.index("  function fetchSearch(page)"):src.index("  function fetchRanked(page, q, alts)")]
         code = """
-const run = async (n, named, typo, narrow) => { const used = [], asked = [];
+const run = async (n, named, typo, narrow, then = 5) => { const used = [], asked = [];
   const f = new Function('state','loadLookup','expandQuery','fetchRanked','fetchSearchPlain','renameQuery','fixTypos','narrowQuery',
     'var RANKED_OFF = false;' + BODY + ';return fetchSearch;')(
     { q: 'Q', text_only: false }, () => Promise.resolve({}), () => [],
-    (p, q, alts) => { asked.push([q, alts]); return Promise.resolve({ totals: { findings: asked.length === 1 ? n : 5 } }); },
+    (p, q, alts) => { asked.push([q, alts]); return Promise.resolve({ totals: { findings: asked.length === 1 ? n : then } }); },
     () => { throw new Error('plain'); },
     () => { used.push('named'); return named; }, () => { used.push('typo'); return typo; }, () => { used.push('narrow'); return narrow; });
-  const d = await f(1); return { used, asked, info: d._info && d._info.fixed || null }; };
+  const d = await f(1); return { used, asked, info: d._info && d._info.fixed || null, n: d.totals.findings }; };
 (async () => process.stdout.write(JSON.stringify([
   await run(3, { q: 'N', alts: ['a'] }, 'T', 'W'), await run(0, { q: 'N', alts: ['a'] }, 'T', 'W'),
-  await run(0, null, 'T', 'W'), await run(0, null, '', 'W'), await run(0, null, '', '')])))();
+  await run(0, null, 'T', 'W'), await run(0, null, '', 'W'), await run(0, null, '', ''), await run(0, null, 'T', '', 0)])))();
 """.replace("BODY", json.dumps(body))
-        has, named, typo, narrow, none = json.loads(
+        has, named, typo, narrow, none, still = json.loads(
             subprocess.check_output(["node", "-e", code], encoding="utf-8", timeout=60))
-        self.assertEqual(has, {"used": [], "asked": [["Q", []]], "info": None})
+        self.assertEqual(has, {"used": [], "asked": [["Q", []]], "info": None, "n": 3})
         self.assertEqual((named["asked"], named["info"]), ([["Q", []], ["N", ["a"]]], "N"))
         self.assertEqual((typo["asked"][1:], typo["info"]), ([["T", []]], "T"))
         self.assertEqual((narrow["asked"][1:], narrow["info"]), ([["W", []]], "W"))
         self.assertEqual((len(none["asked"]), none["info"]), (1, None))
+        self.assertEqual((len(still["asked"]), still["info"], still["n"]), (2, None, 0))   # 바꿔도 0건 → 안내 없음
+
+
+# 문장 50개 점검에서 멀쩡한 낱말이 바뀌던 9문장. 사전에는 바뀐 쪽 낱말(release·point·thera …)만 있다.
+SENTENCES = [
+    "Batch was released after retesting without finding the root cause of the failing result",
+    "Residue was observed on equipment after cleaning was documented as complete",
+    "Operators did not sanitize gloves before touching sterile components",
+    "Analysts could delete electronic data and the audit trail was turned off",
+    "Complaints about broken tablets were closed without an investigation",
+    "There is no stability data to support the expiration date on the label",
+    "Peeling paint and rust were seen above the open product filling line",
+    "Autoclave load pattern was changed without requalification",
+    "Batch records were discarded and rewritten by production staff",
+]
+TYPO_LOOKUP = {
+    "schema": "grm-lookup/v1", "clauses": [],
+    "terms": [{"id": "x", "n": n, "s": "", "m": "", "d": "", "c": 1} for n in (
+        "batch release", "root cause", "document", "operator", "sterile component", "root cause analysis", "complaint",
+        "melting point", "change control", "qualification", "written procedure", "process validation", "data integrity",
+        "audit trail", "equipment cleaning", "stability", "aseptic process simulation", "media fill", "study")],
+    "firms": [{"k": "thera", "n": "Thera Pharma", "m": "", "f": 1, "a": ["FDA"], "p": "", "c": 1}] + LOOKUP["firms"],
+}
+TYPOS = {"Pfzier": "pfizer", "data intergrity": "data integrity", "proces validaton": "process validation",
+         "aseptic process simulaton media study": "aseptic process simulation media study"}
+
+
+@unittest.skipUnless(shutil.which("node"), "node 없음")
+class TypoGuard(unittest.TestCase):
+    def fix(self, name, head, tail, fn, queries):
+        src = (ROOT / "web/assets" / name).read_text(encoding="utf-8")
+        cut = src[src.index(head):src.index(tail)] + (";return %s;" % fn)
+        if name == "findings.js":
+            cut = src[src.index("  function _cmp(s)"):src.index("  function loadLookup")] + cut
+        code = ("const f=()=>new Function(" + json.dumps(cut) + ")();const lk=" + json.dumps(TYPO_LOOKUP) +
+                ";process.stdout.write(JSON.stringify(" + json.dumps(queries) + ".map(q=>f()(lk,q))));")
+        return json.loads(subprocess.check_output(["node", "-e", code], encoding="utf-8", timeout=60))
+
+    def test_sentences_stay_and_typos_are_fixed(self):
+        for args in (("findings.js", "  function _forms(name)", "  function fetchSearch(page)", "fixTypos"),
+                     ("search.js", "  function dist(a, b, max)", "  function jamo(s)", "fixLatin")):
+            with self.subTest(args[0]):
+                got = self.fix(*args, SENTENCES + list(TYPOS))
+                self.assertEqual(got[:9], [""] * 9)
+                self.assertEqual(dict(zip(TYPOS, got[9:])), TYPOS)
+
+    def test_two_screens_share_the_same_rule(self):
+        """두 파일의 '아는 낱말' 규칙은 이름만 다르고 글자가 같다."""
+        out = []
+        for name, fn, end in (("findings.js", "_knownWord", "  function fixTypos"), ("search.js", "knownWord", "  function fixLatin")):
+            src = (ROOT / "web/assets" / name).read_text(encoding="utf-8")
+            i = src.index("  var COMMON = ")
+            out.append(src[i:src.index(end, i)].replace(fn, "KNOWN"))
+        self.assertEqual(*out)
 
 
 class LookupColumns(unittest.TestCase):

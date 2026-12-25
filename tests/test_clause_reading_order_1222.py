@@ -149,6 +149,17 @@ class Template(unittest.TestCase):
         self.assertEqual(pos, sorted(pos), list(zip(marks, pos)))
         self.assertEqual(PAGE.count("{{ _sub_box }}"), 1, "구독 칸은 한 자리")
 
+    def test_clause_text_comes_before_the_contents_list(self):
+        """목차가 먼저면 글로 읽는 쪽(검색엔진·AI·화면낭독기)은 조항 수십 줄을 지나야 본문을 만난다."""
+        self.assertLess(PAGE.index('data-find-block class="ct-p'), PAGE.index('class="ct-side"'))
+        self.assertLess(PAGE.index('class="ct-pn"'), PAGE.index('class="ct-side"'))
+        # 화면 자리는 그대로: 넓은 화면은 왼쪽 칸, 휴대폰은 본문 위.
+        css = (REPO / "web" / "templates" / "partials" / "clauses_style.html").read_text(encoding="utf-8")
+        wide, narrow = css.split("@media(max-width:899px){", 1)
+        self.assertRegex(wide, r"\.ct-side\{grid-column:1;grid-row:1;")
+        self.assertRegex(wide, r"\.ct-read \.ct-body\{[^}]*grid-column:2;grid-row:1\}")
+        self.assertRegex(narrow, r"\.ct-read \.ct-body\{grid-column:1;grid-row:2\}")
+
     def test_excerpt_first_full_body_kept(self):
         self.assertIn('<p class="ct-cite-t ct-cite-x">{{ s.excerpt }}</p>', PAGE)
         self.assertIn('<p class="ct-cite-t ct-cite-full">{{ s.body }}</p>', PAGE)

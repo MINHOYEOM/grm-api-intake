@@ -83,7 +83,7 @@ from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 from grm_common import FDA_BOT_BLOCK, FdaBotBlockError, SOURCE_FDA_WL, body_shrunk, log, normalize_whitespace
 from grm_http_policy import FDA_WL_RECOVERY_DELAY_SECONDS
-from wl_body_text import POSITION_KEYS
+from wl_body_text import POSITION_KEYS, stored_body
 
 SCHEMA_VERSION = "grm-wl-body-recovery/v1"
 
@@ -673,7 +673,9 @@ def run(
             report.still_empty += 1
             _bump(report, status.split(":", 1)[0] or "empty")
             continue
-        if rebuild_body_start and full == old_full:
+        # 본문이 같아도 판정 구간의 시작 위치가 옛 규칙의 값이면 다시 저장한다 — 위치만 틀린 서한은 1·2번 지적이 빠진 채 남았다(4통).
+        same_start = getattr(full, "positions", dict)() == stored_body(raw).positions()
+        if rebuild_body_start and full == old_full and same_start:
             report.body_start_unchanged += 1
             continue
         if (rebuild_body_start or named) and full and body_shrunk(old_full, full):

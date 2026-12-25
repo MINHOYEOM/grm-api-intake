@@ -155,6 +155,10 @@ Deno.serve(async (req: Request) => {
       if (error) return null; // 열이 없으면(190 적용 전) 링크 확정은 없다
       return data && data.length ? (data[0] as Challenge) : null;
     },
+    async linkUsed(h) {
+      const { data, error } = await supabase.from(TABLE).select("id").eq("link_hash", h).not("consumed_at", "is", null).limit(1);
+      return !error && !!(data && data.length);
+    },
     async bumpAttempt(id, max) {
       const { data, error } = await supabase.rpc("newsletter_signup_bump_attempt", { p_id: id, p_max: max });
       if (error) throw new Error("store");

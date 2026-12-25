@@ -36,7 +36,7 @@ import findings_store
 import grm_findings as gf
 from grm_cli import BULK_BATCH_MAX, BulkWriteError, BulkWriteRun
 from grm_cli import normalize_supabase_url as _normalize_base_url
-from grm_common import SOURCE_EU_GMP_NCR, SOURCE_MHRA_GMP_NCR
+from grm_common import SOURCE_EU_GMP_NCR, SOURCE_FDA_WL, SOURCE_MHRA_GMP_NCR
 
 
 DEFAULT_TIMEOUT_SECONDS = 15
@@ -251,18 +251,59 @@ def _append_findings_row_by_row(
     return inserted, duplicate, bool(errors), errors
 
 
+def _without_stored_twins(
+    base_url: str, service_key: str, findings: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """저장된 경고서한 지적과 끝부호·따옴표만 다른 글을 뺀다(조회 실패는 RuntimeError).
+
+    [2026-12-26] finding_id 도 유니크 인덱스도 글에서 나온다. 추출기가 끝에 '…' 를 붙이던 때 저장한 글을 지금 다시
+    뽑으면 번호가 달라, 같은 지적이 두 건이 된다. 수집·보강·재추출이 모두 이 함수로 넣으므로 여기서 막는다."""
+    raw_ids = sorted({str(f.get("raw_signal_id") or "") for f in findings if f.get("source") == SOURCE_FDA_WL} - {""})
+    if not raw_ids:
+        return findings
+    from findings_supabase_backfill import _fetch_all_pages
+    from raw_body_followup import _same_key
+
+    stored: dict[tuple[str, str], set[str]] = {}
+    for start in range(0, len(raw_ids), _EXISTING_IDS_CHUNK):
+        for row in _fetch_all_pages(
+            base_url, service_key, "findings", select="finding_id,raw_signal_id,finding_text",
+            page_size=500, order="finding_id.asc",
+            extra_params={"raw_signal_id": f"in.({','.join(raw_ids[start:start + _EXISTING_IDS_CHUNK])})"},
+        ):
+            key = (str(row.get("raw_signal_id") or ""), _same_key(row.get("finding_text")))
+            stored.setdefault(key, set()).add(str(row.get("finding_id") or ""))
+    kept = []
+    for f in findings:
+        ids = stored.get((str(f.get("raw_signal_id") or ""), _same_key(f.get("finding_text"))), set())
+        if not ids or str(f.get("finding_id") or "") in ids:
+            kept.append(f)
+    return kept
+
+
 def _append_findings_batch(
     base_url: str,
     service_key: str,
     findings: list[dict[str, Any]],
     *,
     bulk: BulkWriteRun | None = None,
+    new_document: bool = False,
 ) -> tuple[int, int, bool, list[str]]:
+    """findings 를 넣는다. new_document=True 는 방금 처음 저장한 문서(견줄 옛 글이 없다)일 때만 준다."""
     if not findings:
         return 0, 0, False, []
 
     inserted = 0
     duplicate = 0
+    if not new_document:
+        try:
+            kept = _without_stored_twins(base_url, service_key, findings)
+        except RuntimeError as exc:     # 견줄 수 없으면 넣지 않는다 — 두 건이 되는 것보다 다음 실행이 낫다
+            return 0, 0, True, [str(exc)]
+        duplicate = len(findings) - len(kept)
+        findings = kept
+        if not findings:
+            return 0, duplicate, False, []
     errors: list[str] = []
 
     def send(batch, _offset):
@@ -332,7 +373,7 @@ def _append_raw_signal_with_findings(
         valid_findings.append(finding)
 
     inserted, duplicate, had_error, batch_errors = _append_findings_batch(
-        base_url, service_key, valid_findings,
+        base_url, service_key, valid_findings, new_document=raw_result.status == "inserted",
     )
     errors.extend(batch_errors)
 

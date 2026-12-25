@@ -130,6 +130,21 @@ class PlanFindingsTest(unittest.TestCase):
         self.assertEqual(len(p["insert"]), 1)
         self.assertEqual(p["stale"], ["a", "b"])
 
+    def test_ending_mark_alone_is_the_same_finding(self):
+        """[2026-12-26] 추출기가 끝에 '…' 를 붙이던 때 저장한 글을 다시 넣지도, 옛 것으로 치지도 않는다."""
+        old, new = self._sig("Violation A as follows:"), self._sig("Violation A as follows: | Violation B")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": "Violation A as follows…"}]
+        p = rbf.plan_findings(old, new, live, extract=self._extract)
+        self.assertEqual(([f["finding_text"] for f in p["insert"]], p["stale"], p["restore"]), (["Violation B"], [], []))
+
+    def test_a_longer_body_still_repairs_the_row_stored_with_the_mark(self):
+        old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": "Your firm failed…", "published_date": "2026-11-01"}]
+        p = rbf.plan_findings(old, new, live, extract=self._extract)
+        self.assertEqual([it["finding_id"] for it in p["restore"]], ["a"])
+        self.assertEqual((p["insert"], p["stale"]), ([], []))
+        self.assertEqual(rbf.missing_sentences("Your firm failed to do so…", ["Your firm failed to do so"]), [])
+
     def test_restore_target_is_not_inserted_twice(self):
         old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
         live = [{"finding_id": "f-0-x", "raw_signal_id": "r1", "finding_text": "Your firm failed",

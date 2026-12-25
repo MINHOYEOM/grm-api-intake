@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:31:32Z",
+ "generated_at": "2026-12-25T16:44:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51815807792,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T16:38:10Z",
+    "updatedAt": "2026-12-25T16:44:12Z",
+    "headBranch": "main",
+    "displayTitle": "feat(web): 영문 회신 사례 52통을 지적 주제별로 공개 (#2672)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51815807792"
+   },
+   {
     "databaseId": 51813899296,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "회신 점검 국문 화면에 FDA 회신 사례 52통을 지적 주제별로 추가 (#2665)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51810234411"
-   },
-   {
-    "databaseId": 51810137192,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T15:52:29Z",
-    "updatedAt": "2026-12-25T15:56:47Z",
-    "headBranch": "claude/eu-gmp-quote-ko-fill-1226",
-    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51810137192"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51816541823,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T16:44:14Z",
+    "updatedAt": "2026-12-25T16:44:36Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51816541823"
+   },
+   {
     "databaseId": 51813576212,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51799097955"
-   },
-   {
-    "databaseId": 51770336024,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T10:26:35Z",
-    "updatedAt": "2026-12-25T10:31:46Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51770336024"
    }
   ],
   "grm-findings-translate-apply.yml": [

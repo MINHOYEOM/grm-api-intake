@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T15:43:07Z",
+ "generated_at": "2026-12-25T16:07:30Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51810234411,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T15:53:17Z",
+    "updatedAt": "2026-12-25T16:06:55Z",
+    "headBranch": "main",
+    "displayTitle": "회신 점검 국문 화면에 FDA 회신 사례 52통을 지적 주제별로 추가 (#2665)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51810234411"
+   },
+   {
+    "databaseId": 51810137192,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T15:52:29Z",
+    "updatedAt": "2026-12-25T15:56:47Z",
+    "headBranch": "claude/eu-gmp-quote-ko-fill-1226",
+    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51810137192"
+   },
+   {
     "databaseId": 51808263111,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-25T15:37:13Z",
-    "updatedAt": "2026-12-25T15:38:15Z",
+    "updatedAt": "2026-12-25T15:46:24Z",
     "headBranch": "automation/findings-facets-auto-51807543366",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808263111"
@@ -260,38 +282,16 @@
     "headBranch": "claude/reply-cases52-ko",
     "displayTitle": "회신 점검 국문 화면에 FDA 회신 사례 52통을 지적 주제별로 추가",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807709542"
-   },
-   {
-    "databaseId": 51807506988,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T15:31:10Z",
-    "updatedAt": "2026-12-25T15:37:15Z",
-    "headBranch": "claude/eu-gmp-quote-ko-fill-1226",
-    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807506988"
-   },
-   {
-    "databaseId": 51807454003,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T15:30:46Z",
-    "updatedAt": "2026-12-25T15:39:28Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2667)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807454003"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 51808873512,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-25T15:42:12Z",
-    "updatedAt": "2026-12-25T15:42:12Z",
+    "updatedAt": "2026-12-25T15:47:07Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808873512"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51811912691,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T16:06:57Z",
+    "updatedAt": "2026-12-25T16:07:18Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51811912691"
+   },
+   {
     "databaseId": 51808536564,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51759545347"
-   },
-   {
-    "databaseId": 51757872100,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T08:48:08Z",
-    "updatedAt": "2026-12-25T08:48:28Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51757872100"
    }
   ],
   "grm-findings-translate-apply.yml": [

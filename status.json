@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T00:48:48Z",
+ "generated_at": "2026-12-25T01:19:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51696540530,
+    "databaseId": 51700670683,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-25T00:47:08Z",
-    "updatedAt": "2026-12-25T00:47:19Z",
-    "headBranch": "claude/eu-annex1-cases-1225",
-    "displayTitle": "EU GMP 조항: 사람이 고른 같은 요구 지적 + 다른 기관의 같은 요구",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51696540530"
+    "createdAt": "2026-12-25T01:19:04Z",
+    "updatedAt": "2026-12-25T01:19:11Z",
+    "headBranch": "feat/ncr-split-1225",
+    "displayTitle": "EU·MHRA 부적합 문서: 결함별로 담는 규칙·기관이 적은 개수 화면·적용 도구(기본 미리보기)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51700670683"
    },
    {
-    "databaseId": 51695327892,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51700640230,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-25T00:37:55Z",
-    "updatedAt": "2026-12-25T00:47:07Z",
+    "createdAt": "2026-12-25T01:18:50Z",
+    "updatedAt": "2026-12-25T01:19:01Z",
     "headBranch": "main",
-    "displayTitle": "EU Annex 1 의 10⁻⁶ 이 10-6 으로 풀리던 것을 원문대로 고친다 (#2615)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51695327892"
+    "displayTitle": "용어 화면: 틀린 정의·엉뚱한 근거 조항·맞지 않는 지적 사례 바로잡기 (143개) (#2607)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51700640230"
    },
    {
-    "databaseId": 51694507474,
+    "databaseId": 51699763961,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-25T01:12:11Z",
+    "updatedAt": "2026-12-25T01:18:53Z",
+    "headBranch": "main",
+    "displayTitle": "feat(firm): 업체 화면 '제조소별 기록' — FEI 로 나눠 보기 (대표 승인 12-25) (#2617)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51699763961"
+   },
+   {
+    "databaseId": 51697582378,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-25T00:31:37Z",
-    "updatedAt": "2026-12-25T00:38:35Z",
-    "headBranch": "claude/glossary-quality-1225",
-    "displayTitle": "용어 화면: 틀린 정의·엉뚱한 근거 조항·맞지 않는 지적 사례 바로잡기 (143개)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51694507474"
+    "createdAt": "2026-12-25T00:55:12Z",
+    "updatedAt": "2026-12-25T01:01:44Z",
+    "headBranch": "automation/findings-docs-auto-51695740531",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51697582378"
    },
    {
-    "databaseId": 51694470615,
+    "databaseId": 51697209505,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-25T00:31:19Z",
-    "updatedAt": "2026-12-25T00:37:17Z",
-    "headBranch": "claude/eu-annex1-cases-1225",
-    "displayTitle": "EU GMP 조항: 사람이 고른 같은 요구 지적 + 다른 기관의 같은 요구",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51694470615"
-   },
-   {
-    "databaseId": 51693399929,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T00:23:04Z",
-    "updatedAt": "2026-12-25T00:33:01Z",
-    "headBranch": "main",
-    "displayTitle": "검색: 영문 오타 고침이 멀쩡한 낱말을 바꾸지 않게 하고, 바꿔도 0건이면 안내하지 않는다 (#2612)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51693399929"
+    "createdAt": "2026-12-25T00:52:17Z",
+    "updatedAt": "2026-12-25T00:57:06Z",
+    "headBranch": "feat/firm-site-view-1225",
+    "displayTitle": "업체 화면 '제조소별 기록' — FEI 로 나눠 보기 (대표 승인 12-25)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51697209505"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51700649251,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T01:18:54Z",
+    "updatedAt": "2026-12-25T01:19:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51700649251"
+   },
+   {
     "databaseId": 51696541906,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51691942096"
-   },
-   {
-    "databaseId": 51689320473,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T23:51:17Z",
-    "updatedAt": "2026-12-24T23:59:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51689320473"
    }
   ],
   "grm-findings-translate-apply.yml": [

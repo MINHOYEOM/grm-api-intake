@@ -141,7 +141,9 @@ def body_changed(source: str, old_raw: dict[str, Any], new_raw: dict[str, Any]) 
     """본문 칸이 바뀌었나. BODY_FIELDS 에 없는 소스는 R4 의 소스별 본문 칸(`raw_update.CONTENT_FIELDS`)으로 본다."""
     fields = BODY_FIELDS.get(source)
     if fields:
-        return any(str(old_raw.get(k) or "") != str(new_raw.get(k) or "") for k in fields)
+        # 글자가 같아도 판정 구간의 시작 위치가 바뀌면 뽑히는 지적이 달라진다.
+        return (any(str(old_raw.get(k) or "") != str(new_raw.get(k) or "") for k in fields)
+                or (source == SOURCE_FDA_WL and stored_body(old_raw).positions() != stored_body(new_raw).positions()))
     import raw_update
     if source not in raw_update.CONTENT_FIELDS:
         return False

@@ -287,7 +287,11 @@ _LIST_LEAD_INS = frozenset((
     "During our inspection, our investigators observed specific violations including, but not limited to, the following:",
     "During our inspection, our investigators observed specific violations including, but not limited to, the following.",
     "significant violations were observed including, but not limited to, the following:",
+    "During our inspection, our investigator observed specific violations and deviations including, but not limited to, the following:",
+    "During our inspection, our investigators observed specific violations and deviations including, but not limited to, the following:",
     "CGMP Violations",
+    "Finished Drug Violations",
+    "Active Pharmaceutical Ingredient CGMP Deviations",
 ))
 
 

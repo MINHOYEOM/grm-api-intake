@@ -7,6 +7,7 @@ import findings_extractors as fe
 import findings_store
 import raw_body_followup as rbf
 import wl_reextract as wr
+from tests.test_wl_block_truncation import _wl_findings
 
 GMP = ("CGMP Violations 1. Your firm failed to test each batch of drug product (21 CFR 211.165(a)). You released product untested. "
        "2. Your firm failed to establish a stability program (21 CFR 211.166(a)). You lack stability data. ")
@@ -113,6 +114,54 @@ class SterilizingEquipmentTest(unittest.TestCase):
             self.assertEqual("aseptic_sterility_assurance", fe._wl_subject_category(text))
         self.assertEqual("", fe._wl_subject_category("Your drug products are misbranded because the label lacks directions."))
         self.assertEqual("", fe._wl_subject_category("Your firm used heat to sterilize the vials. The drug products were labeled wrongly."))
+
+
+class EvidenceBeforeHeadingTest(unittest.TestCase):
+    """번호 없이 소제목으로만 나뉜 서한 — 첫 절이 '위 근거'를 가리키면 그 근거가 지적에 남아야 한다(12-26)."""
+
+    LEAD = ('This letter concerns your firm\'s eye drops. FDA has safety concerns about this product. Examples of claims that '
+            'provide evidence of the intended use include: \u201cRelief for dry eyes, as seen in news reporting\u201d [from your website] ')
+    UNAPPROVED = ("Based on the above evidence of intended use, your eye drops are intended for use as a drug. The product is an "
+                  "unapproved new drug under section 505(a) of the FD&C Act, 21 U.S.C. 355(a). ")
+    MISBRANDED = "Your sterile eye drops are misbranded under section 502(ee) of the FD&C Act, 21 U.S.C. 352(ee)."
+
+    def body(self, unapproved=None):
+        return (self.LEAD + "Unapproved New Drug Violations " + (unapproved or self.UNAPPROVED)
+                + "Misbranded Drug Violations " + self.MISBRANDED)
+
+    def test_evidence_stays_in_first_finding_only(self):
+        rows = _wl_findings(self.body())
+        self.assertEqual([r["finding_text"] for r in rows],
+                         [self.LEAD + self.UNAPPROVED.strip(), self.MISBRANDED])
+
+    def test_nothing_of_the_old_whole_letter_is_missing(self):
+        texts = [r["finding_text"] for r in _wl_findings(self.body())]
+        self.assertEqual(rbf.missing_sentences(self.body(), texts), [])
+
+    def test_quoted_product_words_do_not_set_the_category(self):
+        self.assertEqual([r["category_code"] for r in _wl_findings(self.body())], ["labeling_packaging"] * 2)
+
+    def test_opening_is_still_dropped_when_first_section_does_not_point_above(self):
+        own = self.UNAPPROVED.replace("Based on the above evidence of intended use,", "Based on a review of your website,")
+        self.assertEqual([r["finding_text"] for r in _wl_findings(self.body(own))], [own.strip(), self.MISBRANDED])
+
+    def test_numbered_letter_is_unchanged(self):
+        body = ("Opening words of the letter. 1. Your firm failed to test each batch (21 CFR 211.165(a)). "
+                "2. Your firm failed to clean equipment (21 CFR 211.67(a)). Unapproved New Drug Violations " + self.UNAPPROVED)
+        texts = [r["finding_text"] for r in _wl_findings(body)]
+        self.assertEqual(len(texts), 3)
+        self.assertFalse(any("Opening words" in t for t in texts))
+
+
+class LeadInOnlyMissingTest(unittest.TestCase):
+    def test_confirmed_lead_ins_and_titles_are_not_content(self):
+        item = "Your firm failed to thoroughly investigate any unexplained discrepancy (21 CFR 211.192)."
+        for lead in ("our investigators observed specific violations and deviations including, but not limited to, the following: "
+                     "Finished Drug Violations 1. ",
+                     "our investigator observed specific violations and deviations including, but not limited to, the following: "
+                     "Active Pharmaceutical Ingredient CGMP Deviations 1. "):
+            self.assertEqual(rbf.missing_sentences("During our inspection, " + lead + item, [item]), [])
+        self.assertEqual(len(rbf.missing_sentences("Rodents were seen in the warehouse. " + item, [item])), 1)
 
 
 if __name__ == "__main__":

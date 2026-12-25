@@ -90,6 +90,7 @@
   };
   if(en){
     document.documentElement.lang='en';document.title='Confirm your subscription · GRM';
+    var sk=document.querySelector&&document.querySelector('.grm-skip');if(sk)sk.textContent='Skip to content';
     var els=box.querySelectorAll('[data-en]');
     for(var i=0;i<els.length;i++){
       els[i].textContent=els[i].getAttribute('data-en');
@@ -123,7 +124,7 @@
           var get=document.getElementById('grm-confirm-get');if(get&&!en)get.hidden=false;
           return;
         }
-        if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();btn.hidden=true;show(M.blocked);return;}
+        if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();lede();btn.hidden=true;show(M.blocked);return;}
         if(j.ok&&j.status==='already'){clearPend();lede();btn.hidden=true;show(M.already);return;}
         if(j.error==='expired'){lede();btn.hidden=true;show(M.expired);var ag=document.getElementById('grm-confirm-again');if(ag)ag.hidden=false;return;}
         btn.disabled=false;show(M.fail);

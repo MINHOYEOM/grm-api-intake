@@ -358,6 +358,14 @@ require(process.argv[3]);
         self.assertNotIn("grm-sub-ok", out["store"])  # 수신거부한 주소일 수도 있어 구독 표시는 세우지 않는다
         self.assertNotIn("grm-sub-pending", out["store"])
 
+    def test_finished_states_drop_the_press_the_button_line(self):
+        """[2026-12-25] 버튼이 사라지는 네 답(확정·이미 씀·만료·수신거부)에서는 '버튼을 누르면' 안내도 걷는다."""
+        html = self.page.read_text(encoding="utf-8")
+        for mark in ("j.status==='subscribed'", "j.status==='already'", "j.status==='blocked_unsubscribed'", "j.error==='expired'"):
+            seg = html[html.index(mark):]
+            self.assertIn("lede();", seg[:seg.index("return;")], mark)
+        self.assertIn("sk.textContent='Skip to content'", html)
+
     def test_english_mail_does_not_open_on_korean_menus(self):
         head = self.page.read_text(encoding="utf-8").split("</head>")[0]
         self.assertIn("className+=' gc-en'", head)

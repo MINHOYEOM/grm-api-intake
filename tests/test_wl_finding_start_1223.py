@@ -26,8 +26,17 @@ class StartKindTest(unittest.TestCase):
     def test_real_starts_are_fine(self):
         for before in ("", "FDA reviewed your website. ", "for “Alpha.” ", "in people. 1 ", "the following: ",
                        "with other remediations 2. ", "3) ", "Unapproved New Drug Violations ",
+                       "the following. 1.", "Misbranded Drugs Charges ",
                        "August 1, 2025 WARNING LETTER ", "FDA Inspection "):
             self.assertEqual(w.start_kind(before + SENT, SENT), w.START_OK, before)
+
+    def test_same_product_list_in_an_earlier_sentence(self):
+        names = "“Alpha Instant Rosacea and Acne Stopper Face Balm,” “Beta Body Acne Balm for Face and Body,” and “Gamma Joint and Muscle Repair Balm”"
+        text = names + " are misbranded drugs."
+        body = f"Based on a review of product labels, {names} are drugs. Misbranded Drug Violations {text}"
+        self.assertGreater(len(names), w._PROBE_CHARS)
+        self.assertEqual(w.start_kind(body, text), w.START_OK)
+        self.assertEqual(w.start_kind(body, names + " are drugs."), w.START_MID)
 
     def test_lowercase_product_name_at_a_sentence_start_is_fine(self):
         for name in ("iKids-Growth is an unapproved new drug.", "www.example.com offers new drugs."):
@@ -95,6 +104,14 @@ class ItemGapTest(unittest.TestCase):
         text = f"We observed violations including the following: 1. {self.ONE}"
         self.assertEqual(w.item_gaps(text, [text]), [])
         self.assertEqual(w.item_gaps(text, [self.TWO]), [1])
+
+    def test_first_item_of_many_may_carry_a_short_lead_only(self):
+        lead = "During our inspection we observed violations including the following: Finished Drug Violations "
+        body = f"{lead}1. {self.ONE} 2. {self.TWO}"
+        self.assertEqual(w.item_gaps(body, [f"{lead}1. {self.ONE}", self.TWO]), [])
+        self.assertEqual(w.item_gaps(body, [f"{lead}1. {self.ONE} 2. {self.TWO}"]), [2])
+        other = "FDA collected samples of your drug products and found microbial contamination in each lot. " * 5
+        self.assertEqual(w.item_gaps(other + body, [f"{other}{lead}1. {self.ONE}", self.TWO]), [1])
 
     def test_the_part_before_the_judged_region_counts(self):
         raw = {"wl_body_full": f"Dear Sir: 1. {self.ONE} 2. {self.TWO}"}

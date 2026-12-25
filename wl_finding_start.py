@@ -37,8 +37,8 @@ FOREIGN = "foreign"
 _PROBE_CHARS = 120
 _BATCH = 20                  # 본문이 커서(행당 ~15KB) 작게 받는다
 # 문장 끝(뒤에 각주 번호가 붙기도 한다) 또는 마침표 없이 붙어 온 소제목·서한 머리.
-_BREAK_RE = re.compile(r"(?:[.!?:][”\"’)\]]*(?:\s+\d{1,2})?|\bViolations|\bWARNING LETTER|\bFDA (?:Review|Inspection)|^\d{1,2})\s+$")
-_NUMBER_RE = re.compile(r"(?:^|\s)\(?\d{1,2}[.)]\s+$")
+_BREAK_RE = re.compile(r"(?:[.!?:][”\"’)\]]*(?:\s+\d{1,2})?|\bViolations|\bCharges|\bWARNING LETTER|\bFDA (?:Review|Inspection)|^\d{1,2})\s+$")
+_NUMBER_RE = re.compile(r"(?:^|\s)\(?\d{1,2}[.)]\s*$")     # '1.Your firm' 처럼 붙여 쓴 서한도 있다
 _ABBREV_RE = re.compile(r"(?:\bU\.S|\bInc|\bLtd|\bCo|\bCorp|\bNo|\bDr|\bMr|\bMs|\bi\.e|\be\.g)\.[)\]”\"]*\s+$")
 _ENDED_RE = re.compile(r"[.?!:;][”\"’)\]]*(?:\s+\d{1,2})?$")
 _CONTINUES_RE = re.compile(r"[A-Za-z0-9]|\s*,|\s+[a-z]")   # 낱말 중간이거나 소문자 낱말로 이어진다
@@ -46,6 +46,7 @@ _CONTINUES_RE = re.compile(r"[A-Za-z0-9]|\s*,|\s+[a-z]")   # 낱말 중간이거
 _ITEM_RE = re.compile(r"(?<![\w(§.\-])(?<!\b[Ii]tem )(?<!\b[Oo]bservation )(\d{1,2})[.)]\s?"
                       r"(?=(?:Your (?:firm|facility|company)|You firm|You failed|Failure (?:to|of)|Failed to)\b)")
 _ITEM_PROBE_CHARS = 60
+_LEAD_MAX_CHARS = 400        # 'During our inspection … the following: Finished Drug Violations 1.' 길이. 더 길면 다른 위반이 섞였다
 _LOWER_WORD_RE = re.compile(r"[a-z]+(?=[\s,;:])")     # 'iKids-Growth'·'www.x.com' 은 아니다
 
 
@@ -56,7 +57,9 @@ def _compact(text: Any) -> str:
 def start_kind(body: str, finding_text: str) -> str:
     """지적의 시작이 문장 첫머리인가(순수 함수)."""
     body, text = _compact(body), _compact(finding_text)
-    at = body.find(text[:_PROBE_CHARS]) if text else -1
+    at = body.find(text) if text else -1       # 같은 제품 나열이 앞 문장에도 나온다 — 글 전체로 먼저 찾는다
+    if at < 0 and text:
+        at = body.find(text[:_PROBE_CHARS])
     if at < 0:
         return START_NOT_IN_BODY
     if at == 0:
@@ -90,17 +93,19 @@ def item_gaps(full_body: str, finding_texts: list[str]) -> list[int]:
     """서한에 있는데 어느 지적의 첫머리도 아닌 위반 항목 번호(순수 함수)."""
     body, starts = _compact(full_body), [_compact(t) for t in finding_texts]
     gaps: list[int] = []
-    last = seen = 0
+    last = 0
+    first = ""
     for match in _ITEM_RE.finditer(body):
         number = int(match.group(1))
         if number not in (1, last + 1):
             continue
-        last, seen = number, seen + 1
         probe = body[match.end():match.end() + _ITEM_PROBE_CHARS]
+        first, last = first or probe, number
         if not any(s.startswith(probe) for s in starts):
             gaps.append(number)
-    if seen == 1 and any(probe in s for s in starts):   # 항목이 하나뿐이면 도입 문장과 한 지적이어도 빠진 것이 없다
-        return []
+    # 첫 항목은 짧은 도입 문장과 한 지적이어도 빠진 것이 없다. 앞이 길면 다른 위반이 함께 묶인 글이다.
+    if gaps[:1] == [1] and any(0 <= s.find(first) <= _LEAD_MAX_CHARS for s in starts):
+        gaps = gaps[1:]
     return gaps
 
 

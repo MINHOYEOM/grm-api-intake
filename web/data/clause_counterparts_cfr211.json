@@ -1,0 +1,1651 @@
+{
+ "schema": "grm-clause-counterparts/v1",
+ "as_of": "2026-12-25",
+ "doc_links": {
+  "cfr21/211": [
+   {
+    "agency": "PIC/S",
+    "code": "PE 009-18 (Part I)",
+    "url": "https://picscheme.org/docview/11332"
+   },
+   {
+    "agency": "WHO",
+    "code": "TRS 986 Annex 2",
+    "url": "https://www.who.int/publications/m/item/trs986-annex2"
+   }
+  ]
+ },
+ "clauses": {
+  "cfr21/211/211-22": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch2/2-8",
+    "evidence_eu": "authority to approve or reject all components, drug product containers, closures",
+    "evidence": "To approve or reject, as he sees fit, starting materials, packaging materials",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-1",
+    "evidence_eu": "Adequate laboratory facilities for the testing and approval (or rejection)",
+    "evidence": "who has one or several control laboratories at his disposal",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/2-22",
+    "evidence_eu": "responsibilities and procedures applicable to the quality control unit shall be in writing",
+    "evidence": "These responsibilities should be described in writing",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-72",
+    "evidence_eu": "review production records to assure that no errors have occurred",
+    "evidence": "All deviation, investigation, and OOS reports should be reviewed as part of the batch record review",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-3",
+    "item": "다",
+    "evidence_eu": "authority to approve or reject all components, drug product containers, closures",
+    "evidence": "출발물질, 포장자재와 반제품, 포장 전 반제품, 완제품을 적합 또는 부적합으로 판정한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-2",
+    "item": "가",
+    "evidence_eu": "Adequate laboratory facilities for the testing and approval (or rejection)",
+    "evidence": "이 관리자는 품질관리 시험실을 관리한다",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-25": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch2/2-1",
+    "evidence_eu": "adequate number of qualified personnel to perform and supervise",
+    "evidence": "adequate number of personnel with the necessary qualifications and practical experience",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch2/2-11",
+    "evidence_eu": "on a continuing basis and with sufficient frequency",
+    "evidence": "Continuing training should also be given, and its practical effectiveness should be periodically assessed",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/3-10",
+    "evidence_eu": "adequate number of qualified personnel to perform and supervise",
+    "evidence": "adequate number of personnel qualified by appropriate education, training and/or experience",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/3-12",
+    "evidence_eu": "Training shall be in the particular operations that the employee performs",
+    "evidence": "the particular operations that the employee performs and GMP as it relates",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-2",
+    "item": "가",
+    "evidence_eu": "adequate number of qualified personnel to perform and supervise",
+    "evidence": "필요한 자격과 실무경험을 갖춘 충분한 인원을 확보하고",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-4",
+    "item": "나",
+    "evidence_eu": "on a continuing basis and with sufficient frequency",
+    "evidence": "지속적인 교육을 받아야 하며 그 교육의 실질적 효과를 주기적으로 평가하여야 한다",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-28": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch2/2-18",
+    "evidence_eu": "Protective apparel, such as head, face, hand, and arm coverings, shall be worn",
+    "evidence": "should wear protective garments appropriate to the operations to be carried out",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch2/2-17",
+    "evidence_eu": "apparent illness or open lesions that may adversely affect",
+    "evidence": "no person affected by an infectious disease or having open lesions",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-16",
+    "evidence_eu": "Only personnel authorized by supervisory personnel shall enter",
+    "evidence": "Access to production premises should be restricted to authorised personnel",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/3-21",
+    "evidence_eu": "Personnel engaged in the manufacture, processing, packing, or holding of a drug product shall wear clean clothing",
+    "evidence": "Personnel should wear clean clothing suitable for the manufacturing activity",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/3-24",
+    "evidence_eu": "shall be excluded from direct contact with components",
+    "evidence": "should be excluded from activities where the health condition could adversely affect",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/3-20",
+    "evidence_eu": "Personnel shall practice good sanitation and health habits",
+    "evidence": "Personnel should practice good sanitation and health habits",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-5",
+    "item": "라",
+    "evidence_eu": "Protective apparel, such as head, face, hand, and arm coverings, shall be worn",
+    "evidence": "수행하고 있는 작업에 적절한 보호복장을 착용해야 한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-5",
+    "item": "다",
+    "evidence_eu": "apparent illness or open lesions that may adversely affect",
+    "evidence": "신체의 노출부위에 아물지 않은 상처가 있는 작업원이 의약품 제조에 관여하지 않도록",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-5",
+    "item": "나",
+    "evidence_eu": "All personnel shall be instructed to report to supervisory personnel any health conditions",
+    "evidence": "제품의 품질과 관련된 작업원의 건강상태가 보고되도록 절차를 마련할 책임",
+    "overlap": "full"
+   }
+  ],
+  "cfr21/211/211-42": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-8",
+    "evidence_eu": "adequate space for the orderly placement of equipment and materials to prevent mixups",
+    "evidence": "orderly and logical positioning of equipment and materials so as to minimise the risk of confusion",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-6",
+    "evidence_eu": "penicillin shall be performed in facilities separate from those used",
+    "evidence": "allergenic potential from highly sensitising materials such as beta lactams",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex1/4-14",
+    "evidence_eu": "under positive pressure, regardless of whether flow is laminar or nonlaminar",
+    "evidence": "filtered air supply that maintains a positive pressure and/or an airflow",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/4-14",
+    "evidence_eu": "There shall be separate or defined areas or such other control systems",
+    "evidence": "There should be defined areas or other control systems for the following activities",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/4-13",
+    "evidence_eu": "through the building or buildings shall be designed to prevent contamination",
+    "evidence": "should be designed to prevent mix-ups or contamination",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/4-40",
+    "evidence_eu": "penicillin shall be performed in facilities separate from those used",
+    "evidence": "highly sensitizing materials, such as penicillins or cephalosporins",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-3",
+    "item": "마",
+    "evidence_eu": "adequate space for the orderly placement of equipment and materials to prevent mixups",
+    "evidence": "기계와 물품을 질서정연하고 타당하게 배치할 수 있어야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-3",
+    "item": "다",
+    "evidence_eu": "penicillin shall be performed in facilities separate from those used",
+    "evidence": "페니실린, 세팔로스포린 등과 같은 고민감성 물질",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "하",
+    "evidence_eu": "under positive pressure, regardless of whether flow is laminar or nonlaminar",
+    "evidence": "양압 및 필요한 경우 기류를 유지 할 수 있도록 여과된 공기가 공급되고",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-56": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-4",
+    "evidence_eu": "free of infestation by rodents, birds, insects, and other vermin",
+    "evidence": "maximum protection against the entry of insects or other animals",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-2",
+    "evidence_eu": "written procedures assigning responsibility for sanitation and describing in sufficient detail",
+    "evidence": "cleaned and, where applicable, disinfected according to detailed written procedures",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/4-71",
+    "evidence_eu": "written procedures assigning responsibility for sanitation",
+    "evidence": "Written procedures should be established assigning responsibility for sanitation",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/4-72",
+    "evidence_eu": "use of suitable rodenticides, insecticides, fungicides, fumigating agents",
+    "evidence": "use of suitable rodenticides, insecticides, fungicides, fumigating agents, and cleaning",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/4-60",
+    "evidence_eu": "Trash and organic waste matter shall be held and disposed of",
+    "evidence": "should be disposed of in a safe, timely, and sanitary manner",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/4-7",
+    "item": "나",
+    "evidence_eu": "written procedures assigning responsibility for sanitation",
+    "evidence": "위생 업무에 대해 책임자를 지정하고 청소 일정, 방법, 장비",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/4-7",
+    "item": "다",
+    "evidence_eu": "use of suitable rodenticides, insecticides, fungicides, fumigating agents",
+    "evidence": "살서제, 살충제, 항진균제, 훈증제, 세척제 및 소독제의 사용에 대한 문서화된 절차",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-2-1",
+    "item": "라",
+    "evidence_eu": "free of infestation by rodents, birds, insects, and other vermin",
+    "evidence": "곤충이나 다른 동물이 최대한 침입하지 못하도록 설계",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-58": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-2",
+    "evidence_eu": "shall be maintained in a good state of repair",
+    "evidence": "Premises should be carefully maintained",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/4-70",
+    "evidence_eu": "shall be maintained in a good state of repair",
+    "evidence": "should be properly maintained and repaired",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-2-1",
+    "item": "나",
+    "evidence_eu": "shall be maintained in a good state of repair",
+    "evidence": "보수 및 유지관리 작업이 제품품질에 위해를 끼치지 않도록 주의하여 유지관리",
+    "overlap": "full"
+   }
+  ],
+  "cfr21/211/211-63": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-34",
+    "evidence_eu": "appropriate design, adequate size, and suitably located",
+    "evidence": "should be designed, located and maintained to suit its intended purpose",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-36",
+    "evidence_eu": "for its cleaning and maintenance",
+    "evidence": "designed so that it can be easily and thoroughly cleaned",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/5-10",
+    "evidence_eu": "appropriate design, adequate size, and suitably located",
+    "evidence": "should be of appropriate design and adequate size, and suitably located",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-7",
+    "item": "가",
+    "evidence_eu": "appropriate design, adequate size, and suitably located",
+    "evidence": "사용 목적에 적합하게 설계, 설치 및 유지관리하여야 한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-7",
+    "item": "다",
+    "evidence_eu": "for its cleaning and maintenance",
+    "evidence": "쉽고 골고루 세척될 수 있도록 설계하여야 한다",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-67": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-36",
+    "evidence_eu": "Written procedures shall be established and followed for cleaning and maintenance of equipment",
+    "evidence": "cleaned according to detailed and written procedures",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-31",
+    "evidence_eu": "Records shall be kept of maintenance, cleaning, sanitizing, and inspection",
+    "evidence": "calibrations, maintenance, cleaning or repair operations",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/5-21",
+    "evidence_eu": "Removal or obliteration of previous batch identification",
+    "evidence": "Instructions for the removal or obliteration of previous batch identification",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/5-22",
+    "evidence_eu": "cleaned, maintained, and, as appropriate for the nature of the drug, sanitized and/or sterilized",
+    "evidence": "Equipment and utensils should be cleaned, stored, and, where appropriate, sanitized or sterilized",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-20",
+    "evidence_eu": "Records shall be kept of maintenance, cleaning, sanitizing, and inspection",
+    "evidence": "Records of major equipment use, cleaning, sanitization and/or sterilization and maintenance",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-7",
+    "item": "다",
+    "evidence_eu": "Written procedures shall be established and followed for cleaning and maintenance of equipment",
+    "evidence": "상세하고 문서화된 절차에 따라 세척하여야 하고",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/5-2",
+    "item": "나",
+    "evidence_eu": "Removal or obliteration of previous batch identification",
+    "evidence": "이전 제조 단위 식별 표시 제거 또는 삭제 방법",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/6-2",
+    "item": "가",
+    "evidence_eu": "Records shall be kept of maintenance, cleaning, sanitizing, and inspection",
+    "evidence": "해당 설비에서 생산된 각 제조단위의 날짜, 시간",
+    "overlap": "full"
+   }
+  ],
+  "cfr21/211/211-68": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-41",
+    "evidence_eu": "routinely calibrated, inspected, or checked according to a written program",
+    "evidence": "should be calibrated and checked at defined intervals by appropriate methods",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex11/12-1",
+    "evidence_eu": "instituted only by authorized personnel",
+    "evidence": "restrict access to computerised system to authorised persons",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex11/7-2",
+    "evidence_eu": "A backup file of data entered into the computer or related system shall be maintained",
+    "evidence": "Regular back-ups of all relevant data should be done",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/5-45",
+    "evidence_eu": "shall be checked for accuracy",
+    "evidence": "there should be an additional check on the accuracy of the entry",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/5-43",
+    "evidence_eu": "instituted only by authorized personnel",
+    "evidence": "sufficient controls to prevent unauthorized access or changes to data",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/5-48",
+    "evidence_eu": "A backup file of data entered into the computer or related system shall be maintained",
+    "evidence": "a back-up system should be provided",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-7",
+    "item": "아",
+    "evidence_eu": "routinely calibrated, inspected, or checked according to a written program",
+    "evidence": "일정한 주기로 적절한 방법을 사용하여 교정하고 점검하여야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl9/4-8",
+    "item": "가",
+    "evidence_eu": "instituted only by authorized personnel",
+    "evidence": "권한 있는 작업원에게만 컴퓨터화 시스템의 접근을 허용한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl9/4-3",
+    "item": "나",
+    "evidence_eu": "A backup file of data entered into the computer or related system shall be maintained",
+    "evidence": "관련 데이터 전체를 정기적으로 백업한다",
+    "overlap": "full"
+   }
+  ],
+  "cfr21/211/211-80": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-2",
+    "evidence_eu": "receipt, identification, storage, handling, sampling, testing, and approval or rejection",
+    "evidence": "All handling of materials and products, such as receipt and quarantine, sampling, storage",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-10",
+    "evidence_eu": "handled and stored in a manner to prevent contamination",
+    "evidence": "should be protected from microbial and other contamination",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/7-10",
+    "evidence_eu": "receipt, identification, storage, handling, sampling, testing, and approval or rejection",
+    "evidence": "receipt, identification, quarantine, storage, handling, sampling, testing, and approval or rejection",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/7-41",
+    "evidence_eu": "stored off the floor and suitably spaced to permit cleaning and inspection",
+    "evidence": "stored off the floor and, when appropriate, suitably spaced to permit cleaning and inspection",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/7-24",
+    "evidence_eu": "identified with a distinctive code for each lot in each shipment received",
+    "evidence": "assigned and identified with a distinctive code, batch, or receipt number",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-1",
+    "item": "나",
+    "evidence_eu": "receipt, identification, storage, handling, sampling, testing, and approval or rejection",
+    "evidence": "원자재와 제품의 취급은 문서화된 절차 또는 지시서에 따라 실시",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/7-4",
+    "item": "나",
+    "evidence_eu": "stored off the floor and suitably spaced to permit cleaning and inspection",
+    "evidence": "바닥에 닿지 않도록 보관하고",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-4",
+    "item": "바",
+    "evidence_eu": "Each lot shall be appropriately identified as to its status",
+    "evidence": "출발물질의 상태(예: 격리보관, 시험 중, 승인, 부적합)",
+    "overlap": "full"
+   }
+  ],
+  "cfr21/211/211-84": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-35",
+    "evidence_eu": "At least one test shall be conducted to verify the identity of each component",
+    "evidence": "perform identification testing3 of each batch according to Annex 8",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-36",
+    "evidence_eu": "establishes the reliability of the supplier's analyses through appropriate validation",
+    "evidence": "in order to check the reliability of the latter",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-5",
+    "evidence_eu": "shall be withheld from use until the lot has been sampled, tested, or examined",
+    "evidence": "quarantined immediately after receipt or processing, until they have been released",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/7-20",
+    "evidence_eu": "shall be withheld from use until the lot has been sampled, tested, or examined",
+    "evidence": "held under quarantine until they have been sampled, examined or tested as appropriate, and released",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/7-33",
+    "evidence_eu": "the past quality history of the supplier, and the quantity needed for analysis",
+    "evidence": "past quality history of the supplier, and the quantity needed for analysis",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/7-31",
+    "evidence_eu": "establishes the reliability of the supplier's analyses through appropriate validation",
+    "evidence": "Reliability of Certificates of Analysis should be checked at regular intervals",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-1",
+    "item": "마",
+    "evidence_eu": "shall be withheld from use until the lot has been sampled, tested, or examined",
+    "evidence": "사용승인 또는 출하승인될 때까지 입고 또는 공정 이후에 즉시",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-4",
+    "item": "자",
+    "evidence_eu": "At least one test shall be conducted to verify the identity of each component",
+    "evidence": "최소한 각 제조단위에 대해 확인시험을 실시하여야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-4",
+    "item": "차",
+    "evidence_eu": "establishes the reliability of the supplier's analyses through appropriate validation",
+    "evidence": "제조업체 또는 공급업체 성적서의 신뢰성을 확인한다",
+    "overlap": "full"
+   }
+  ],
+  "cfr21/211/211-94": [
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-21",
+    "evidence_eu": "shall not be reactive, additive, or absorptive so as to alter",
+    "evidence": "should not be reactive, additive, or absorptive so as to alter the quality",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-20",
+    "evidence_eu": "adequate protection against foreseeable external factors in storage and use",
+    "evidence": "adequate protection against deterioration or contamination",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex1/8-68",
+    "evidence_eu": "Such depyrogenation processes shall be validated",
+    "evidence": "validation studies should be performed to demonstrate that the process provides a suitable Fh value",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-53",
+    "evidence_eu": "Drug product containers and closures shall be clean",
+    "evidence": "Containers for filling should be clean before filling",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/9-2",
+    "item": "나",
+    "evidence_eu": "shall not be reactive, additive, or absorptive so as to alter",
+    "evidence": "반응성, 첨가성 또는 흡수성이 없어야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/9-2",
+    "item": "가",
+    "evidence_eu": "adequate protection against foreseeable external factors in storage and use",
+    "evidence": "품질저하 또는 오염을 적절히 방지할 수 있어야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-7",
+    "item": "다",
+    "evidence_eu": "Such depyrogenation processes shall be validated",
+    "evidence": "최소 3 log 감소를 초래한다는 사실을 입증하기 위해 밸리데이션 연구를 수행",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-100": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-8",
+    "evidence_eu": "shall be documented at the time of performance",
+    "evidence": "Records should be made or completed at the time each action is taken",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-15",
+    "evidence_eu": "Any deviation from the written procedures shall be recorded and justified",
+    "evidence": "If a deviation occurs, it should be approved in writing by a competent person",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-16",
+    "evidence_eu": "There shall be written procedures for production and process control",
+    "evidence": "Approved, written Manufacturing Formula and Processing Instructions should exist",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/2-16",
+    "evidence_eu": "Any deviation from the written procedures shall be recorded and justified",
+    "evidence": "Any deviation from established procedures should be documented and explained",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/2-15",
+    "evidence_eu": "shall be documented at the time of performance",
+    "evidence": "All quality related activities should be recorded at the time they are performed",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-40",
+    "evidence_eu": "reviewed and approved by the quality control unit",
+    "evidence": "independently checked, dated, and signed by a person in the quality unit(s)",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-4",
+    "item": "나",
+    "evidence_eu": "shall be documented at the time of performance",
+    "evidence": "기록서는 각 작업을 실시하면서 작성 또는 완료하여야 하며",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-7",
+    "item": "가",
+    "evidence_eu": "There shall be written procedures for production and process control",
+    "evidence": "서면으로 작성하고 승인한 표준제조처방서 및 제조지시서가 있어야 한다",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-110": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-18",
+    "evidence_eu": "describe the in-process controls, and tests, or examinations to be conducted",
+    "evidence": "The instructions for any in-process controls with their limits",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/8-30",
+    "evidence_eu": "monitor the output and to validate the performance of those manufacturing processes that may be responsible for causing variability",
+    "evidence": "monitor the progress and control the performance of processing steps that cause variability",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/8-32",
+    "evidence_eu": "written procedures shall be established and followed that describe the in-process controls",
+    "evidence": "should be stated in writing and approved by the quality unit(s)",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-7",
+    "item": "다",
+    "evidence_eu": "describe the in-process controls, and tests, or examinations to be conducted",
+    "evidence": "모든 공정 중 관리에 대한 지시사항과 공정 중 관리 기준",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl15/8-3",
+    "item": "가",
+    "evidence_eu": "Valid in-process specifications for such characteristics shall be consistent",
+    "evidence": "공정 중 관리와 그 허용기준은 개발 단계 또는 지난 자료를 통해 얻은 정보를 근거로",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-3",
+    "item": "다",
+    "evidence_eu": "approved or rejected by the quality control unit, during the production process",
+    "evidence": "출발물질, 포장자재와 반제품, 포장 전 반제품, 완제품을 적합 또는 부적합으로 판정",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-113": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-10",
+    "evidence_eu": "designed to prevent objectionable microorganisms in drug products not required to be sterile",
+    "evidence": "products and materials should be protected from microbial and other contamination",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex1/8-36",
+    "evidence_eu": "Such procedures shall include validation of all aseptic and sterilization processes",
+    "evidence": "All sterilisation processes should be validated",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex1/9-38",
+    "evidence_eu": "Such procedures shall include validation of all aseptic and sterilization processes",
+    "evidence": "APS should be performed as part of the initial validation",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-1",
+    "item": "차",
+    "evidence_eu": "designed to prevent objectionable microorganisms in drug products not required to be sterile",
+    "evidence": "제품과 원자재는 미생물 및 기타 오염으로부터 보호되어야 한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "다",
+    "evidence_eu": "Such procedures shall include validation of all aseptic and sterilization processes",
+    "evidence": "모든 멸균공정은 검증해야 한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "사",
+    "evidence_eu": "Such procedures shall include validation of all aseptic and sterilization processes",
+    "evidence": "무균공정모의시험은 초기 밸리데이션의 일부로 실시해야 하며",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-125": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-46",
+    "evidence_eu": "Strict control shall be exercised over labeling issued",
+    "evidence": "Packaging materials should be issued for use only by authorised personnel",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-61",
+    "evidence_eu": "require evaluation of discrepancies found between the quantity of drug product finished",
+    "evidence": "Any significant or unusual discrepancy observed during reconciliation of the amount of bulk product and printed packaging materials",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-62",
+    "evidence_eu": "All excess labeling bearing lot or control numbers shall be destroyed",
+    "evidence": "any unused batch-coded packaging materials should be destroyed",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-31",
+    "evidence_eu": "reconcile the quantities of labeling issued, used, and returned",
+    "evidence": "reconcile the quantities of labels issued, used, and returned",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-32",
+    "evidence_eu": "All excess labeling bearing lot or control numbers shall be destroyed",
+    "evidence": "All excess labels bearing batch numbers or other batch-related printing should be destroyed",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-35",
+    "evidence_eu": "carefully examined for identity and conformity to the labeling specified",
+    "evidence": "carefully examined for proper identity and conformity to specifications in the master production record",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-6",
+    "item": "나",
+    "evidence_eu": "Strict control shall be exercised over labeling issued",
+    "evidence": "포장자재는 승인되고 문서화된 절차에 따라 권한있는 작업원에 의해 발행 및 관리",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-7",
+    "item": "하",
+    "evidence_eu": "require evaluation of discrepancies found between the quantity of drug product finished",
+    "evidence": "인쇄된 포장자재 수량과 제조된 물품의 수량을 확인하는 과정에서 현저한 차이가 발견되는 경우",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-7",
+    "item": "거",
+    "evidence_eu": "All excess labeling bearing lot or control numbers shall be destroyed",
+    "evidence": "제조번호가 표시된 사용하지 않은 포장자재는 모두 폐기하여야 하며",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-130": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-49",
+    "evidence_eu": "Prevention of mixups and cross-contamination by physical or spatial separation",
+    "evidence": "Different products should not be packaged in close proximity unless there is physical segregation",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-50",
+    "evidence_eu": "Inspection of the packaging and labeling facilities immediately before use",
+    "evidence": "Before packaging operations are begun, steps should be taken to ensure that the work area, packaging lines",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-54",
+    "evidence_eu": "held in unlabeled condition for future labeling operations to preclude mislabeling",
+    "evidence": "appropriate procedures should be applied to ensure that no mix-ups or mislabelling can occur",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-40",
+    "evidence_eu": "written procedures designed to assure that correct labels, labeling, and packaging materials are used",
+    "evidence": "documented procedures designed to ensure that correct packaging materials and labels are used",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-41",
+    "evidence_eu": "Prevention of mixups and cross-contamination by physical or spatial separation",
+    "evidence": "There should be physical or spatial separation from operations involving other intermediates",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/9-44",
+    "evidence_eu": "Inspection of the packaging and labeling facilities immediately before use",
+    "evidence": "Packaging and labelling facilities should be inspected immediately before use",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-7",
+    "item": "가",
+    "evidence_eu": "Prevention of mixups and cross-contamination by physical or spatial separation",
+    "evidence": "물리적으로 구획되지 않은 경우 서로 다른 제품을 근접해서 포장하지 않아야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-7",
+    "item": "나",
+    "evidence_eu": "Inspection of the packaging and labeling facilities immediately before use",
+    "evidence": "포장작업을 시작하기 전에 작업소, 포장라인, 인쇄 기계 및 기타 기계가 세척되었고",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-7",
+    "item": "바",
+    "evidence_eu": "held in unlabeled condition for future labeling operations to preclude mislabeling",
+    "evidence": "혼동 또는 표시 오류가 발생하지 않도록 보장하는 적절한 절차",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-137": [
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-61",
+    "evidence_eu": "expiration date determined by appropriate stability testing",
+    "evidence": "expiry or retest date should be based on an evaluation of data derived from stability studies",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-142": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-63",
+    "evidence_eu": "Quarantine of drug products before release by the quality control unit",
+    "evidence": "Finished products should be held in quarantine until their final release",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-7",
+    "evidence_eu": "Storage of drug products under appropriate conditions of temperature, humidity, and light",
+    "evidence": "All materials and products should be stored under the appropriate conditions",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-19",
+    "evidence_eu": "appropriate conditions of temperature, humidity, and light",
+    "evidence": "Where special storage conditions are required (e.g. temperature, humidity) these should be provided",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/10-20",
+    "evidence_eu": "Quarantine of drug products before release by the quality control unit",
+    "evidence": "only be released for distribution to third parties after they have been released by the quality unit(s)",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/10-10",
+    "evidence_eu": "Storage of drug products under appropriate conditions of temperature, humidity, and light",
+    "evidence": "storage of all materials under appropriate conditions (e.g. controlled temperature and humidity",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-8",
+    "item": "가",
+    "evidence_eu": "Quarantine of drug products before release by the quality control unit",
+    "evidence": "완제품은 최종 출하승인 전까지 제조업자가 설정한 조건에서 격리하여 보관",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-4",
+    "item": "나",
+    "evidence_eu": "appropriate conditions of temperature, humidity, and light",
+    "evidence": "온도 및 습도 등과 같은 특별한 보관 조건이 요구되는 경우",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-160": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-13",
+    "evidence_eu": "shall be drafted by the appropriate organizational unit and reviewed and approved",
+    "evidence": "There should be appropriately authorised and dated specifications",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-8",
+    "evidence_eu": "shall be documented at the time of performance",
+    "evidence": "Records should be made or completed at the time each action is taken",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch3/3-41",
+    "evidence_eu": "The calibration of instruments, apparatus, gauges, and recording devices at suitable intervals",
+    "evidence": "Measuring, weighing, recording and control equipment should be calibrated and checked at defined intervals",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-12",
+    "evidence_eu": "shall be drafted by the appropriate organizational unit and reviewed and approved by the quality control unit",
+    "evidence": "should be drafted by the appropriate organizational unit and reviewed and approved by the quality unit(s)",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-14",
+    "evidence_eu": "Any deviation from the written specifications, standards, sampling plans, test procedures",
+    "evidence": "Any departures from the above described procedures should be documented and explained",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/5-30",
+    "evidence_eu": "The calibration of instruments, apparatus, gauges, and recording devices at suitable intervals",
+    "evidence": "should be calibrated according to written procedures and an established schedule",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/2-3",
+    "item": "다",
+    "evidence_eu": "reviewed and approved by the quality control unit",
+    "evidence": "규격서, 검체채취 지시서, 시험방법서 및 기타 품질관리 절차서를 승인한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/3-7",
+    "item": "아",
+    "evidence_eu": "The calibration of instruments, apparatus, gauges, and recording devices at suitable intervals",
+    "evidence": "일정한 주기로 적절한 방법을 사용하여 교정하고 점검하여야 한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-3-2",
+    "item": "나",
+    "evidence_eu": "Such samples shall be representative",
+    "evidence": "채취된 검체는 원자재 또는 제품의 제조단위를 대표하여야 한다",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-165": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/principle",
+    "evidence_eu": "satisfactory conformance to final specifications for the drug product",
+    "evidence": "nor products released for sale or supply, until their quality has been judged satisfactory",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-15",
+    "evidence_eu": "test methods employed by the firm shall be established and documented",
+    "evidence": "Testing methods should be validated",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch5/5-67",
+    "evidence_eu": "reprocessed material must meet appropriate standards, specifications",
+    "evidence": "if the specifications are met and if it is done in accordance with a defined and authorised procedure",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-20",
+    "evidence_eu": "For each batch of drug product, there shall be appropriate laboratory determination",
+    "evidence": "For each batch of intermediate and API, appropriate laboratory tests should be conducted",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/12-80",
+    "evidence_eu": "test methods employed by the firm shall be established and documented",
+    "evidence": "Analytical methods should be validated unless the method employed is included",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/14-10",
+    "evidence_eu": "Drug products failing to meet established standards or specifications",
+    "evidence": "failing to meet established specifications should be identified as such and quarantined",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-1",
+    "item": "가",
+    "evidence_eu": "satisfactory conformance to final specifications for the drug product",
+    "evidence": "필수적인 관련 시험이 수행되고 그 품질이 적합하다고 판정한 후에",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-3-3",
+    "item": "가",
+    "evidence_eu": "test methods employed by the firm shall be established and documented",
+    "evidence": "시험방법은 밸리데이션되어야 한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-9",
+    "item": "나",
+    "evidence_eu": "reprocessed material must meet appropriate standards, specifications",
+    "evidence": "재가공은 완제품의 품질이 영향을 받지 않고, 기준을 충족하며",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-166": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-29",
+    "evidence_eu": "There shall be a written testing program designed to assess the stability characteristics",
+    "evidence": "The on-going stability programme should be described in a written protocol",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-28",
+    "evidence_eu": "in the same container-closure system as that in which the drug product is marketed",
+    "evidence": "medicinal product in the package in which it is sold",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-32",
+    "evidence_eu": "An adequate number of batches of each drug product shall be tested",
+    "evidence": "The number of batches and frequency of testing should provide a sufficient amount of data",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-50",
+    "evidence_eu": "The results of such stability testing shall be used in determining appropriate storage conditions",
+    "evidence": "results should be used to confirm appropriate storage conditions and retest or expiry dates",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-51",
+    "evidence_eu": "Reliable, meaningful, and specific test methods",
+    "evidence": "stability testing should be validated and be stability indicating",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-52",
+    "evidence_eu": "in the same container-closure system as that in which the drug product is marketed",
+    "evidence": "Stability samples should be stored in containers that simulate the market container",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-3-4",
+    "item": "라",
+    "evidence_eu": "There shall be a written testing program designed to assess the stability characteristics",
+    "evidence": "시판 후 안정성 시험은 제4호의 일반원칙에 따라 계획서를 작성하여야 하며",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-3-4",
+    "item": "다",
+    "evidence_eu": "in the same container-closure system as that in which the drug product is marketed",
+    "evidence": "시판 후 안정성 시험은 시판품에 적용되나",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-3-4",
+    "item": "사",
+    "evidence_eu": "An adequate number of batches of each drug product shall be tested",
+    "evidence": "시험에 사용되는 제조단위 수와 시험 주기는 경향 분석을 하기에 충분한 양의 자료",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-167": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex1/10-6",
+    "evidence_eu": "appropriate laboratory testing to determine conformance to such requirements",
+    "evidence": "a sterility test for each sub-batch performed",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "바",
+    "evidence_eu": "appropriate laboratory testing to determine conformance to such requirements",
+    "evidence": "나누어진 각 제조단위(sub lot)에 대해 무균시험을 실시해야 한다",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-170": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex19/3-1",
+    "evidence_eu": "the reserve sample shall be retained for 1 year after the expiration date of the drug product",
+    "evidence": "should be retained for at least one year after the expiry date",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex19/4-1",
+    "evidence_eu": "at least twice the quantity necessary to perform all the required tests",
+    "evidence": "on at least two occasions, of the full analytical controls on the batch",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/annex19/3-2",
+    "evidence_eu": "representative of each lot in each shipment of each active ingredient shall be retained",
+    "evidence": "samples of starting materials (other than solvents, gases or water used in the manufacturing process) shall be retained",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-71",
+    "evidence_eu": "the reserve sample shall be retained for 1 year after the expiration date of the drug product",
+    "evidence": "should be retained for one year after the expiry date of the batch assigned by the manufacturer",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/11-72",
+    "evidence_eu": "at least twice the quantity necessary to perform all the required tests",
+    "evidence": "Sufficient quantities should be retained to conduct at least two full compendial analyses",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl16/3",
+    "item": "가",
+    "evidence_eu": "the reserve sample shall be retained for 1 year after the expiration date of the drug product",
+    "evidence": "참조검체와 보관검체는 사용(유효)기한 이후 최소 1년간 보관",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl16/4",
+    "item": "가",
+    "evidence_eu": "at least twice the quantity necessary to perform all the required tests",
+    "evidence": "해당 제조단위의 전체 시험항목을 최소 2회 실시할 수 있는 충분한 양",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl16/3",
+    "item": "나",
+    "evidence_eu": "representative of each lot in each shipment of each active ingredient shall be retained",
+    "evidence": "제품 출하 후 최소한 2년간 보관하여야 한다",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-180": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-11",
+    "evidence_eu": "shall be retained for at least 1 year after the expiration date of the batch",
+    "evidence": "batch documentation which must be kept for one year after expiry of the batch",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch1/1-10",
+    "evidence_eu": "evaluating, at least annually, the quality standards of each drug product",
+    "evidence": "Such reviews should normally be conducted and documented annually",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch8/8-1",
+    "evidence_eu": "responsible officials of the firm, if they are not personally involved",
+    "evidence": "the latter should be made formally aware of any investigations, any risk-reducing actions and any recall operations",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-13",
+    "evidence_eu": "shall be retained for at least 1 year after the expiration date of the batch",
+    "evidence": "should be retained for at least 1 year after the expiry date of the batch",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/2-50",
+    "evidence_eu": "evaluating, at least annually, the quality standards of each drug product",
+    "evidence": "Such reviews should normally be conducted and documented annually",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-5",
+    "item": "나",
+    "evidence_eu": "shall be retained for at least 1 year after the expiration date of the batch",
+    "evidence": "제조단위 관련 문서는 해당 제조단위의 사용(유효)기간 경과 후 1년 동안 보관",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/1-5",
+    "item": "나",
+    "evidence_eu": "evaluating, at least annually, the quality standards of each drug product",
+    "evidence": "이전 평가사항을 고려하여 일반적으로 매년 실시하고 문서화하여야 하며",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-15",
+    "evidence_eu": "readily available for authorized inspection during the retention period at the establishment",
+    "evidence": "originals or copies of records should be readily available at the establishment",
+    "overlap": "full"
+   }
+  ],
+  "cfr21/211/211-186": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-3",
+    "evidence_eu": "shall be prepared, dated, and signed (full signature, handwritten) by one person",
+    "evidence": "Documents containing instructions should be approved, signed and dated by appropriate and authorised persons",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-17",
+    "evidence_eu": "A statement of theoretical yield, including the maximum and minimum percentages",
+    "evidence": "A statement of the expected final yield with the acceptable limits",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-18",
+    "evidence_eu": "Complete manufacturing and control instructions, sampling and testing procedures",
+    "evidence": "Detailed stepwise processing instructions",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-40",
+    "evidence_eu": "independently checked, dated, and signed by a second person",
+    "evidence": "independently checked, dated, and signed by a person in the quality unit(s)",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-41",
+    "evidence_eu": "A complete list of components designated by names or codes sufficiently specific",
+    "evidence": "A complete list of raw materials and intermediates designated by names or codes sufficiently specific",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-7",
+    "item": "나",
+    "evidence_eu": "A statement of theoretical yield, including the maximum and minimum percentages",
+    "evidence": "완제품 및 해당되는 경우 반제품의 예상수율 허용한도",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-3",
+    "item": "다",
+    "evidence_eu": "shall be prepared, dated, and signed (full signature, handwritten) by one person",
+    "evidence": "지시사항을 포함한 문서는 적절하고 권한이 있는 자가 승인하여야 하며, 서명 및 서명일자를 기재",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-188": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-20",
+    "evidence_eu": "shall be prepared for each batch of drug product produced",
+    "evidence": "A Batch Processing Record should be kept for each batch processed",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch4/4-21",
+    "evidence_eu": "Complete labeling control records, including specimens or copies of all labeling used",
+    "evidence": "samples of printed packaging materials used, including specimens of the batch coding",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-50",
+    "evidence_eu": "An accurate reproduction of the appropriate master production or control record, checked for accuracy",
+    "evidence": "legible accurate reproduction of the appropriate master production instruction",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-52",
+    "evidence_eu": "Documentation that each significant step in the manufacture",
+    "evidence": "Documentation of completion of each significant step in the batch production records",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-7",
+    "item": "마",
+    "evidence_eu": "shall be prepared for each batch of drug product produced",
+    "evidence": "제조단위별 제조기록서를 보관하여야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/4-7",
+    "item": "바",
+    "evidence_eu": "Complete labeling control records, including specimens or copies of all labeling used",
+    "evidence": "모든 덧인쇄에 대한 견본과 사용한 인쇄된 포장자재의 견본",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-192": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-3",
+    "evidence_eu": "All drug product production and control records, including those for packaging and labeling, shall be reviewed",
+    "evidence": "a review of manufacturing (including packaging) documentation",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch1/1-8",
+    "evidence_eu": "shall be thoroughly investigated",
+    "evidence": "Any significant deviations are fully recorded, investigated with the objective of determining the root cause",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch8/8-11",
+    "evidence_eu": "The investigation shall extend to other batches of the same drug product and other drug products",
+    "evidence": "consideration should be given to checking other batches and in some cases other products",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-70",
+    "evidence_eu": "reviewed and approved by the quality control unit to determine compliance",
+    "evidence": "review and approval of batch production and laboratory control records, including packaging and labelling",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-53",
+    "evidence_eu": "The investigation shall extend to other batches of the same drug product",
+    "evidence": "The investigation should extend to other batches that may have been associated",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-72",
+    "evidence_eu": "before a batch is released or distributed",
+    "evidence": "should be reviewed as part of the batch record review before the batch is released",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-2",
+    "item": "다",
+    "evidence_eu": "All drug product production and control records, including those for packaging and labeling, shall be reviewed",
+    "evidence": "공정검사 결과, 제조 및 포장 기록 검토",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/5-5",
+    "item": "마",
+    "evidence_eu": "including a percentage of theoretical yield exceeding the maximum or minimum percentages",
+    "evidence": "예상 수율을 유의하게 벗어난 모든 일탈은 기록하고 조사하여야 한다",
+    "overlap": "partial"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/8-4",
+    "item": "나",
+    "evidence_eu": "The investigation shall extend to other batches of the same drug product and other drug products",
+    "evidence": "다른 제조단위 또는 경우에 따라서 다른 제품도 영향이 있는지 확인",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-194": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-17",
+    "evidence_eu": "Laboratory records shall include complete data derived from all tests",
+    "evidence": "the records should include at least the following data",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-15",
+    "evidence_eu": "The suitability of all testing methods used shall be verified under actual conditions of use",
+    "evidence": "should verify the appropriateness of the testing method",
+    "overlap": "partial"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch6/6-7",
+    "evidence_eu": "periodic calibration of laboratory instruments, apparatus, gauges, and recording devices",
+    "evidence": "Procedures for and records of the calibration/qualification of instruments",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-60",
+    "evidence_eu": "Laboratory records shall include complete data derived from all tests",
+    "evidence": "Laboratory control records should include complete data derived from all tests",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/6-61",
+    "evidence_eu": "Complete records shall be maintained of all stability testing performed",
+    "evidence": "All stability testing performed on APIs",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/12-83",
+    "evidence_eu": "data to verify that the modification produced results that are at least as accurate and reliable",
+    "evidence": "appropriate data to verify that the modification produces results that are as accurate and reliable",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-3-3",
+    "item": "다",
+    "evidence_eu": "Laboratory records shall include complete data derived from all tests",
+    "evidence": "수행한 시험들은 기록하여야 하며 기록서는 최소한 다음 사항을 포함하여야 한다",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/6-3-1",
+    "item": "가",
+    "evidence_eu": "periodic calibration of laboratory instruments, apparatus, gauges, and recording devices",
+    "evidence": "장치의 교정 및 적격성평가와 기기의 유지관리에 대한 절차서와 기록서",
+    "overlap": "partial"
+   }
+  ],
+  "cfr21/211/211-198": [
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch8/8-5",
+    "evidence_eu": "Written procedures describing the handling of all written and oral complaints",
+    "evidence": "There should be written procedures describing the actions to be taken upon receipt of a complaint",
+    "overlap": "full"
+   },
+   {
+    "agency": "EMA",
+    "target": "eu_gmp/ch8/8-10",
+    "evidence_eu": "A written record of each complaint shall be maintained",
+    "evidence": "The information reported in relation to possible quality defects should be recorded, including all the original details",
+    "overlap": "partial"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/15-10",
+    "evidence_eu": "Written procedures describing the handling of all written and oral complaints",
+    "evidence": "complaints, whether received orally or in writing, should be recorded and investigated according to a written procedure",
+    "overlap": "full"
+   },
+   {
+    "agency": "ICH",
+    "target": "ich/q7/15-11",
+    "evidence_eu": "name of complainant, nature of complaint, and reply to complainant",
+    "evidence": "Response provided to the originator of complaint",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/8-3",
+    "item": "가",
+    "evidence_eu": "Written procedures describing the handling of all written and oral complaints",
+    "evidence": "불만사항의 접수에 대하여 취할 조치를 상세하게 기술한 문서화된 절차",
+    "overlap": "full"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl17/8-4",
+    "item": "가",
+    "evidence_eu": "A written record of each complaint shall be maintained",
+    "evidence": "품질 결함 가능성과 관련된 정보는 모든 세부사항을 포함하여 기록한다",
+    "overlap": "partial"
+   }
+  ]
+ }
+}

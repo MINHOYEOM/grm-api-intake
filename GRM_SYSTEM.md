@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.365` |
+| 문서 버전 | `v1.366` |
 | 최종 수정일 | 2026-12-25 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -830,7 +830,7 @@ grm-api-intake/
 │  ├─ clause_firms_page.py        # [지적 조항 × 업체 2026-11-10] 업체 페이지 "FDA 실사에서 지적받은 21 CFR 조항"(조항별 실사 수·최근 실사일)·조항 페이지 "이 조항으로 FDA 실사 지적을 받은 업체"(상위 10곳+전체 수) 로더·매칭·뷰. 매칭 = 업체 정본 키(정규화+별칭) 일치 + 법인격 일치 + 같은 이름 두 나라 이상 제외. 스냅샷 없으면 두 블록 생략(테스트 `web/tests/test_clause_firms_page.py`)
 │  ├─ clause_reading.py          # [조항 읽기 2026-12-16] 조항별 지적사례 페이지 '조항 내용' 블록의 문자열 판단(문장 나누기·다른 조항 참조·항목 묶음·FDA 항목 인용 수·식약처 별표 줄 모양) — 순수 함수. 화면은 `partials/clause_read_block.html`(국문 참고 번역↔원문 나란히, 항목별 인용 수·최근 사례, 항목 주소 복사) + `assets/clause_read.js`(문장 짝 강조·링크 복사), 용어 툴팁은 `clause_tooltip.js` 공용. 21 CFR 번역 정본은 `translations/clause_outbox/CL-*.json` — 원문이 있는 국문 조항 페이지에 번역이 빠지면 `web/tests/test_clause_reading.py` 가 막는다
 │  ├─ clause_outcome_page.py      # [조항별 결과 통계] 조항 페이지·21 CFR 원문 페이지(`/clauses/cfr21/...`, 본문·인용 지적 아래) "이 조항 지적 뒤 1년 안의 경고서한" 블록 — `data/clause_outcome.json`(없으면 출력 0)·표본 30건 미만 제외·시간 순서 문구
-│  ├─ clause_text_page.py         # [조항 원문 `/clauses/`] 로더·뷰·덧붙임 순수 함수. [2026-12-25] 조항별 사례는 사람이 읽어 고른 `data/clause_case_picks.json`(근거 구절은 지적 본문 그대로·고른 때 본문 지문 fp·fp_ko·0건이면 비움)만 쓰고(EU GMP 는 표에 없는 조항도 분류 표로 채우지 않는다), `data/clause_counterparts.json`(FDA 무균 지침·21 CFR 211·식약처 별표 1 목, 양쪽 원문 구절로 확인)이 '다른 기관의 같은 요구' 블록을 만든다(그 언어 트리에 있는 조항만 링크, PIC/S·WHO 는 문서 링크만)
+│  ├─ clause_text_page.py         # [조항 원문 `/clauses/`] 로더·뷰·덧붙임 순수 함수. [2026-12-25] 조항별 사례는 사람이 읽어 고른 `data/clause_case_picks.json`(근거 구절은 지적 본문 그대로·고른 때 본문 지문 fp·fp_ko·0건이면 비움)만 쓰고(EU GMP 는 표에 없는 조항도 분류 표로 채우지 않는다), `data/clause_counterparts.json`(FDA 무균 지침·21 CFR 211·식약처 별표 1 목, 양쪽 원문 구절로 확인)이 '다른 기관의 같은 요구' 블록을 만든다. 21 CFR 211 쪽(실사 다인용 211 조항 → EU GMP·ICH·식약처, 요구가 일부만 겹치면 '일부')은 같은 형식의 `data/clause_counterparts_cfr211.json` 에 따로 두고 불러올 때 합친다(시험 `web/tests/test_clause_counterparts_cfr211.py`)(그 언어 트리에 있는 조항만 링크, PIC/S·WHO 는 문서 링크만)
 │  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve/add/none)
 │  ├─ firm_aftermath.py           # 483 카드 '이 회사의 그 뒤' — data/firm_aftermath.json 검사·날짜순 줄
 │  ├─ reply_page.py               # [2026-12-23] `/findings/reply/` 483 회신 점검 화면 값·검사 — data/reply_checklist.json + data/response_cases.json

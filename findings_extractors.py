@@ -1034,12 +1034,15 @@ def _from_warning_letter(
     body = _cut_wl_footer(text) or text
     raw_blocks = _split_wl_violation_blocks(body)
     example_flags = _wl_example_list_flags(body)
-    headings = _wl_section_headings(body)
+    lead = _wl_evidence_lead(body)
+    headings = _wl_evidence_headings(body) if lead else _wl_section_headings(body)
     parts, example_parts, part_headings = [], set(), []
     for index, block in enumerate(raw_blocks):
         block_parts = _wl_block_parts(block, cut_off=not full_text and index == len(raw_blocks) - 1)
         if not block_parts:
             continue
+        if lead and index == 0:              # 분류 입력(셋째 칸)은 그대로 둔다 — 근거에 인용된 제품 문구로 분류하지 않는다
+            block_parts = (f"{lead} {block_parts[0]}", f"{lead} {block_parts[1]}", block_parts[2])
         if index < len(example_flags) and example_flags[index]:
             example_parts.add(len(parts))
         parts.append(block_parts)
@@ -1421,6 +1424,30 @@ def _wl_section_headings(text: str) -> list[str]:
     """_split_wl_violation_blocks 와 같은 순서로, 각 블록이 의약품 위반 절이면 그 제목, 아니면 빈 문자열."""
     sections = {start: text[start:end] for start, end in _wl_section_anchors(text, _wl_item_anchors(text))}
     return [sections.get(start, "") for start, _end in _wl_item_and_section_anchors(text)]
+
+
+# [2026-12-26] 번호 없이 소제목으로만 나뉜 서한은 첫 소제목 앞을 머리말로 보고 버린다. 그런데 의약품 판매 서한은 제품 문구 인용
+# (사용 목적의 근거)과 안전성 우려를 소제목 **앞에** 적고, 첫 절을 'Based on the above labeling evidence …' 로 시작한다.
+# 앞을 버리면 '위 근거'가 없는 지적이 된다(12통). 첫 절이 스스로 앞을 가리킬 때만 앞부분을 붙인다 — 그 밖의 머리말은 종전대로 버린다.
+_WL_POINTS_ABOVE_RE = re.compile(r"\s*Based on the above\b")
+
+
+def _wl_evidence_lead(text: str) -> str:
+    """첫 소제목 절이 '위 근거'를 가리키면 그 앞부분 전체, 아니면 빈 문자열."""
+    if _wl_item_and_section_anchors(text):
+        return ""
+    anchors = _wl_heading_anchors(text)
+    if len(anchors) < 2 or not _WL_POINTS_ABOVE_RE.match(text, anchors[0][1]):
+        return ""
+    return _compact(text[:anchors[0][0]])
+
+
+def _wl_evidence_headings(text: str) -> list[str]:
+    """근거를 붙인 서한의 소제목 가운데 의약품 위반 절의 제목. 나머지는 빈 문자열.
+
+    번호 있는 서한과 같은 기준으로 분류하기 위해서다. 제품 이름의 'sterile' 이 무균 지적으로 읽혔다."""
+    return [text[start:end] if re.match(_WL_DRUG_SECTION_NAME, text[start:end]) else ""
+            for start, end in _wl_heading_anchors(text)]
 
 
 def _wl_section_category(heading: str, block: str) -> str:

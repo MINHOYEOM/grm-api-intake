@@ -730,7 +730,8 @@
     return _t("실사 종료");
   }
 
-  function evSiteLine(e, manySites) {
+  function evSiteLine(e, manySites, oneSite) {
+    if (oneSite) return null;   // 제조소 하나를 고른 목록 — 줄마다 같은 제조소를 되풀이하지 않는다
     var s = e.site;
     if (s && (s.name || s.city || s.country)) {
       var p = el("p", "fh-s");
@@ -744,7 +745,7 @@
       return p;
     }
     // 공장 번호가 없는 줄(경고서한·수입경보)만, 그리고 공장이 여럿일 때만 "어느 공장인지 모름"을 짧게.
-    if (!e.fei && manySites) return el("p", "fh-s", _t("공장 확인 안 됨"));
+    if (!e.fei && manySites) return el("p", "fh-s", _t("제조소 확인 안 됨"));
     return null;
   }
 
@@ -858,7 +859,7 @@
       t.appendChild(document.createTextNode(_t("FDA 경고서한")));
     }
     b.appendChild(t);
-    var s = evSiteLine(e, ctx.manySites);
+    var s = evSiteLine(e, ctx.manySites, ctx.oneSite);
     if (s) b.appendChild(s);
     if (e.kind === "fda_483") {
       b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
@@ -1221,6 +1222,96 @@
     return row;
   }
 
+  // ── [2026-12-25 대표 승인] 제조소별 기록 ─────────────────────────────────────
+  // ★제조소 = FEI. 이름이 같아도 FEI 가 다르면 다른 줄이고, 이름이 달라도 FEI 가 같으면 한 줄이다.
+  //   FEI 가 없는 기록(경고서한 상당수·수입경보·사건에 없는 문서·063 에만 있는 실사·국내 기록)은 어느 제조소인지
+  //   지어내지 않고 '제조소 확인 안 됨' 한 줄로 모은다 — 제조소 줄 건수의 합 + 확인 안 됨 = 전체.
+  // ★FEI 가 2곳 이상인 업체만 목록을 둔다. 1곳(또는 0곳)이면 종전 화면 그대로.
+  // ★제조소 줄은 최근 기록이 있는 곳부터 SITE_SHOW 곳만 보이고 나머지는 '제조소 더 보기'(DOM 에는 둔다).
+  //   '제조소 확인 안 됨'은 접지 않고 늘 마지막 줄. 하나를 고르면 목록이 '전체 제조소 보기'와 고른 줄 둘로 접힌다
+  //   (휴대폰에서 기록이 목록 아래로 멀리 밀리지 않게).
+  // ★줄의 이름은 FDA 기록에 적힌 이름 그대로(여러 표기면 ' / ' 로 모두) + FEI — 같은 회사인지는 화면이 단정하지 않는다.
+  var SITE_SHOW = 5;
+  var siteSel = "";             // "" 전체 · FEI · "?" 제조소 확인 안 됨
+
+  function itemFei(it) { return (it && it.e && it.e.fei) ? String(it.e.fei) : ""; }
+
+  function siteTable(items) {
+    var m = {}, sites = [], unknown = 0;
+    items.forEach(function (it) {
+      var f = itemFei(it);
+      if (!f) { unknown += 1; return; }
+      if (!m[f]) { m[f] = { fei: f, site: null, names: [], n: 0, last: "" }; sites.push(m[f]); }
+      var s = m[f], x = it.e.site;
+      s.n += 1;
+      if (x && !s.site && (x.city || x.state || x.country)) s.site = x;
+      if (x && x.name && s.names.indexOf(x.name) < 0) s.names.push(x.name);
+      if ((it.at || "") > s.last) s.last = it.at || "";
+    });
+    sites.sort(function (a, b) {
+      if (a.last !== b.last) return a.last < b.last ? 1 : -1;
+      return a.fei < b.fei ? -1 : (a.fei > b.fei ? 1 : 0);
+    });
+    return { sites: sites, unknown: unknown };
+  }
+
+  function siteRowBtn(r) {
+    var b = el("button", "fh-site" + (r.key === siteSel ? " on" : ""));
+    b.type = "button";
+    b.setAttribute("aria-pressed", r.key === siteSel ? "true" : "false");
+    var l = el("span", "fh-site-l");
+    l.appendChild(el("span", "fh-site-n", r.name));
+    if (r.sub) l.appendChild(el("span", "fh-site-s", r.sub));
+    b.appendChild(l);
+    b.appendChild(el("span", "fh-site-c", _t("{n}건", { n: r.n }) + (r.last ? " · " + r.last : "")));
+    b.addEventListener("click", function () {
+      siteSel = (r.key === siteSel) ? "" : r.key;
+      renderTimeline();
+      var box = document.getElementById("fh-sites");
+      if (box && box.getBoundingClientRect && box.getBoundingClientRect().top < 0 && box.scrollIntoView) box.scrollIntoView();
+    });
+    return b;
+  }
+
+  function renderSiteBox(h, st) {
+    var box = el("div", "fh-sites");
+    box.id = "fh-sites";
+    box.appendChild(el("h3", "fh-year", _t("제조소별 기록")));
+    var rows = st.sites.map(function (s) {
+      var x = s.site || {};
+      return { key: s.fei, n: s.n, last: s.last,
+        name: [x.city, x.state, x.country].filter(Boolean).join(", ") || ("FEI " + s.fei),
+        sub: s.names.join(" / ") + (s.names.length ? " · " : "") + "FEI " + s.fei };
+    });
+    var unk = st.unknown ? { key: "?", name: _t("제조소 확인 안 됨"), sub: "", n: st.unknown } : null;
+    var all = { key: "", name: siteSel ? _t("전체 제조소 보기") : _t("전체"), sub: "", n: h.items.length };
+    box.appendChild(siteRowBtn(all));
+    if (siteSel) {
+      rows.concat(unk ? [unk] : []).forEach(function (r) { if (r.key === siteSel) box.appendChild(siteRowBtn(r)); });
+      return box;
+    }
+    var fold = null;
+    rows.forEach(function (r, i) {
+      if (i === SITE_SHOW) {
+        fold = el("div", "fh-site-fold");
+        fold.hidden = true;
+        box.appendChild(fold);
+      }
+      (fold || box).appendChild(siteRowBtn(r));
+    });
+    if (fold) {
+      var more = el("button", "fh-site-more", _t("제조소 더 보기 · {n}곳", { n: rows.length - SITE_SHOW }));
+      more.type = "button";
+      more.addEventListener("click", function () {
+        fold.hidden = false;
+        if (more.parentNode) more.parentNode.removeChild(more);
+      });
+      box.appendChild(more);
+    }
+    if (unk) box.appendChild(siteRowBtn(unk));
+    return box;
+  }
+
   function renderHistory() {
     var h = historyItems();
     var certs = mfdsCerts();
@@ -1229,36 +1320,56 @@
       docsEl.appendChild(el("p", "fp-empty", _t("표시할 기록이 없습니다.")));
       return;
     }
+    var st = siteTable(h.items);
+    var items = h.items, ctx = h;
+    if (st.sites.length > 1) {
+      if (siteSel && siteSel !== "?" && !st.sites.some(function (s) { return s.fei === siteSel; })) siteSel = "";
+      if (siteSel === "?" && !st.unknown) siteSel = "";
+      docsEl.appendChild(renderSiteBox(h, st));
+      if (siteSel) {
+        items = h.items.filter(function (it) { return siteSel === "?" ? !itemFei(it) : itemFei(it) === siteSel; });
+        // 고른 제조소의 줄은 제조소 이름을 되풀이하지 않고, '확인 안 됨'을 고르면 그 표지만 뺀다(남은 소재지 줄은 둔다).
+        ctx = { docById: h.docById, manySites: siteSel === "?" ? false : h.manySites, oneSite: siteSel !== "?" };
+      }
+    } else {
+      siteSel = "";
+    }
+    var host = docsEl;
+    if (st.sites.length > 1) {
+      host = el("div", "fh-list");
+      docsEl.appendChild(host);
+    }
+    if (certs.length && siteSel !== "" && siteSel !== "?") certs = [];   // 국내 적합판정은 FEI 가 없다 — 제조소를 고르면 뺀다
     if (certs.length) {
-      docsEl.appendChild(el("h3", "fh-year", _t("현재 유효")));
-      certs.forEach(function (c) { docsEl.appendChild(buildCertRow(c)); });
+      host.appendChild(el("h3", "fh-year", _t("현재 유효")));
+      certs.forEach(function (c) { host.appendChild(buildCertRow(c)); });
     }
     // [203] 국내 기록이 있는 화면만 최근 10줄 + '더 보기'(나머지도 DOM 에 둔다). 해외만 있는 화면은 종전 그대로.
     var limit = mfdsEvents().length ? MFDS_FOLD : 0;
-    var host = docsEl, fold = null;
+    var fold = null, out = host;
     var year = "";
-    h.items.forEach(function (it, i) {
+    items.forEach(function (it, i) {
       if (limit && i === limit) {
         fold = el("div", "fh-fold");
         fold.hidden = true;
-        docsEl.appendChild(fold);
-        host = fold;
+        host.appendChild(fold);
+        out = fold;
       }
       var y = (it.at || "").slice(0, 4);
       if (y && y !== year) {
         year = y;
-        host.appendChild(el("h3", "fh-year", y));
+        out.appendChild(el("h3", "fh-year", y));
       }
-      host.appendChild(buildHistoryItem(it, h));
+      out.appendChild(buildHistoryItem(it, ctx));
     });
     if (fold) {
-      var more = el("button", "fh-more", _t("더 보기 · {n}건", { n: h.items.length - limit }));
+      var more = el("button", "fh-more", _t("더 보기 · {n}건", { n: items.length - limit }));
       more.type = "button";
       more.addEventListener("click", function () {
         fold.hidden = false;
         if (more.parentNode) more.parentNode.removeChild(more);
       });
-      docsEl.appendChild(more);
+      host.appendChild(more);
     }
   }
 
@@ -1607,7 +1718,6 @@
     var sub_ = "";
     if (total) {
       sub_ = _t("실사 {n}건", { n: total });
-      if (sites > 1) sub_ += _t(" · 사업장 {n}곳", { n: sites });
       if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");

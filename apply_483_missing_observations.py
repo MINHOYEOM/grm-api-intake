@@ -23,6 +23,8 @@
      "cut": [{"number": "6", "deficiency_md5": "…", "detail_before": "…", "detail_after": "…"}],
      "add": [{"number": "7", "deficiency": "…", "detail": "…", "finding_id": "finding-…"}],
      "dropped": ["…"], "retired": ["AMENDMENT 1"]}]}
+  앞 관찰의 옛 글에 서식 머리글의 개인 이름이 섞여 있으면 `detail_before` 에는 이름을 "[recipient]" 처럼 가려 적고
+  `detail_before_md5`(공백 정리한 옛 글 전체의 md5)를 함께 적는다. 대조는 md5 로 하고, 되돌리면 가린 글이 들어간다(옛 판에는 원래 글이 남는다).
 """
 from __future__ import annotations
 
@@ -97,14 +99,18 @@ def load_input(path: str | Path) -> list[dict[str, Any]]:
         for x in d.get("cut") or []:
             if not x.get("number") or not x.get("deficiency_md5") or not {"detail_before", "detail_after"} <= set(x):
                 raise InputError(f"{doc}: cut 에 number·deficiency_md5·detail_before·detail_after 필요")
+            if "detail_before_md5" in x and not re.fullmatch(r"[0-9a-f]{32}", str(x["detail_before_md5"])):
+                raise InputError(f"{doc}: detail_before_md5 형식 오류")
     return docs
 
 
 def _host_index(observations: list[dict[str, Any]], cut: dict[str, Any], detail_key: str) -> int:
-    want = _norm(cut[detail_key])
+    want = {_md5(_norm(cut[detail_key]))}
+    if detail_key == "detail_before" and cut.get("detail_before_md5"):
+        want.add(cut["detail_before_md5"])            # 이름을 가려 적은 옛 글 — 원래 글은 md5 로, 되돌린 뒤 재적용은 가린 글로
     hits = [i for i, o in enumerate(observations)
             if str(o.get("number")) == str(cut["number"]) and _md5(_norm(o.get("deficiency"))) == cut["deficiency_md5"]
-            and _norm(o.get("detail")) == want]
+            and _md5(_norm(o.get("detail"))) in want]
     if len(hits) != 1:
         raise PlanError(f"host-changed:{cut['number']}")
     return hits[0]

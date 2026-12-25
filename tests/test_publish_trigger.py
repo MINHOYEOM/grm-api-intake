@@ -100,6 +100,19 @@ class DecideTest(unittest.TestCase):
     def test_workflow_run_non_publish(self):
         self.assertFalse(pt.decide("workflow_run", "success", NON_PUBLISH[0])[0])
 
+    def test_publish_deploy_superseded_by_next_merge_still_sends(self):
+        # 발행 배포가 뒤이은 머지에 취소되면 다음 배포가 그 호를 라이브로 올린다 — 그 배포에서 보낸다.
+        for publish in (MSG_1116_SQUASH, MSG_1123_MERGE.splitlines()[0]):
+            recent = "\n".join([NON_PUBLISH[0], NON_PUBLISH[6], publish, NON_PUBLISH[3]])
+            ok, reason, pub = pt.decide("workflow_run", "success", NON_PUBLISH[0], recent)
+            self.assertTrue(ok, reason)
+            self.assertIn(pub, publish)
+            self.assertFalse(pt.decide("workflow_run", "cancelled", NON_PUBLISH[0], recent)[0])
+
+    def test_recent_non_publish_titles_do_not_send(self):
+        recent = "\n".join(m.splitlines()[0] for m in NON_PUBLISH if m)
+        self.assertEqual(pt.decide("workflow_run", "success", NON_PUBLISH[0], recent)[::2], (False, None))
+
     def test_schedule_and_dispatch_pass_through(self):
         for ev in ("schedule", "workflow_dispatch"):
             self.assertTrue(pt.decide(ev, "", "")[0])
@@ -118,6 +131,11 @@ class CliTest(unittest.TestCase):
         self.assertEqual(out["is_publish"], "true")
         self.assertEqual(out["publish_date"], "2026-11-23")
         self.assertNotIn("\n", out["reason"])
+
+    def test_recent_titles_are_read_from_env(self):
+        _, out = self._run(EVENT_NAME="workflow_run", WR_CONCLUSION="success", HEAD_MESSAGE=NON_PUBLISH[0],
+                           RECENT_TITLES=f"{NON_PUBLISH[0]}\n{MSG_1116_SQUASH}")
+        self.assertEqual((out["is_publish"], out["publish_date"]), ("true", "2026-11-16"))
 
     def test_outputs_not_publish_exit_0(self):
         rc, out = self._run(EVENT_NAME="workflow_run", WR_CONCLUSION="success",
@@ -153,6 +171,10 @@ class SendWorkflowWiringTest(unittest.TestCase):
         self.assertIn("HEAD_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}", gate)
         self.assertIn("WR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}", gate)
         self.assertIn('"$GITHUB_OUTPUT"', gate)
+        self.assertIn("HEAD_SHA: ${{ github.event.workflow_run.head_sha }}", gate)
+        self.assertIn("fetch-depth: 100", gate)
+        self.assertIn('git log --first-parent --since=\'6 hours ago\' --format=%s "$HEAD_SHA" --', gate)
+        self.assertIn("export RECENT_TITLES", gate)
         # run 블록에 커밋 메시지를 직접 보간하지 않는다(인젝션).
         run_block = gate.split("run: |", 1)[1]
         self.assertNotIn("${{", run_block)

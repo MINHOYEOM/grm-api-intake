@@ -165,6 +165,20 @@ class MainNotionOffTest(unittest.TestCase):
                          {"basis": "intake_queue", "history_start": "2026-07-16", "judged": 1, "errors": 1})
 
 
+    def test_source_stored_today_is_not_reported_silent(self):
+        """대기열 넣기는 조회보다 뒤다 — 오늘 저장한 소스는 경고와 handoff 무음 집합에서 빠진다(12-25 EU GMP NCR)."""
+        old = date(2026, 5, 1)
+        with mock.patch("source_silence.query_last_seen_supabase",
+                        return_value=({SRC: old, "PIC/S": old}, [], date(2026, 1, 1))):
+            got = self._run_main({}, silence=True)
+        warn = self._codes(got["payload"], "warnings")
+        self.assertNotIn(f"source-silent:{SRC}", warn)
+        self.assertIn("source-silent:PIC/S", warn)                 # 오늘도 없는 소스는 그대로 알린다
+        silent = got["shadow"].call_args.kwargs["silent_sources"]
+        self.assertNotIn(SRC, silent)
+        self.assertIn("PIC/S", silent)
+
+
 class StaledDatesTest(unittest.TestCase):
     """정본 handoff 가 오늘 기록으로 닫는(stale) 지난 open handoff 의 날짜를 돌려준다."""
 

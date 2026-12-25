@@ -144,12 +144,12 @@
      "fp_ko": "b88b9e8a4b56"
     },
     {
-     "finding_id": "finding-6bafae27ec356fae25200d62",
+     "finding_id": "finding-f64cb11a7729ddacbf41aa37",
      "quote": "our investigator observed your operator performing sterility testing using poor aseptic technique, including opening sterile components outside of the ISO (b)(4) laminar flow hood",
      "why": "조항은 무균시험을 무균 조건에서 하라고 하는데, 작업자가 멸균 구성품을 ISO 후드 밖에서 여는 등 불량한 무균기법으로 시험했다.",
-     "quote_ko": "예를 들어 실사관은 귀사의 작업자가 사용 전에 무균 구성품을 ISO (b)(4) 층류 후드 밖에서 개봉하는 등 불량한 무균 기법으로 무균시험을 수행하는 것을 확인했다.",
-     "fp": "5a203e4740b0",
-     "fp_ko": "8aecf8ed1afc"
+     "quote_ko": "예를 들어 우리 실사관은 귀사의 작업자가 사용 전에 무균 구성품을 ISO (b)(4) 층류 후드 밖에서 개봉하는 등 불량한 무균 기법으로 무균시험을 수행하는 것을 확인했다.",
+     "fp": "0f83aa55813b",
+     "fp_ko": "e11ff8c8502d"
     },
     {
      "finding_id": "finding-b6af7dc398ac55458b2996c5",
@@ -2567,12 +2567,12 @@
      "fp_ko": "6bf58f786a64"
     },
     {
-     "finding_id": "finding-620902a6c793b7e0694e4e78",
+     "finding_id": "finding-e0537fd7c3082ce09fbfdc52",
      "quote": "Your firm failed to adequately investigate out-of-limit 100% visual inspection findings for two batches of sterile ophthalmic drug products",
      "why": "통상 수준을 벗어난 결함 배치는 조사 ↔ 불량 한도를 넘긴 두 배치의 전수검사 결과를 제대로 조사하지 않았다.",
      "quote_ko": "귀사는 무균 점안제 2개 배치에서 100% 육안검사 결과가 총 부적합 한도 (b)(4) %를 초과한 허용한도 이탈에 대해 적절히 조사하지 않았다.",
-     "fp": "46c0a11be398",
-     "fp_ko": "d92f25b049b7"
+     "fp": "f416e17d961d",
+     "fp_ko": "480227fdaba1"
     }
    ]
   },
@@ -4792,12 +4792,12 @@
      "fp_ko": "0fa6520c7b62"
     },
     {
-     "finding_id": "finding-fd609fd03948cb2ecdee0190",
+     "finding_id": "finding-00f55ec3c08f42813aaf46b8",
      "quote": "For the two validation batches where cleaning validation swab samples were collected, OOS results for residual of active pharmaceutical ingredients were not adequately investigated.",
      "why": "허용기준 미달은 충분히 조사 ↔ 세척 밸리데이션 배치에서 나온 잔류 OOS를 충분히 조사하지 않음.",
-     "quote_ko": "세척 밸리데이션 스왑 시료를 채취한 두 밸리데이션 배치에서, 원료의약품(API) 잔류량에 대한 기준일탈(OOS)가 적절히 조사되지 않았다.",
-     "fp": "e71cd674f848",
-     "fp_ko": "075ca6ba90e7"
+     "quote_ko": "세척 밸리데이션 스왑 시료를 채취한 두 밸리데이션 배치에서, 원료의약품(API) 잔류량에 대한 기준일탈(OOS)이 적절히 조사되지 않았다.",
+     "fp": "2f80698709c0",
+     "fp_ko": "287857ea54f7"
     },
     {
      "finding_id": "finding-a92e14fd03c42e7ce0e3f0c1",
@@ -4952,12 +4952,12 @@
      "fp_ko": "0fa6520c7b62"
     },
     {
-     "finding_id": "finding-fd609fd03948cb2ecdee0190",
+     "finding_id": "finding-00f55ec3c08f42813aaf46b8",
      "quote": "your process validation execution deviated from your Validation Master Plan (VMP) which requires validating your manufacturing processes with three batches",
      "why": "조항은 통상 연속 3배치 이상으로 공정을 밸리데이션하라고 하는데, 3배치를 요구하는 밸리데이션 마스터 플랜에서 벗어나 실행했다.",
      "quote_ko": "또한 (b)(4)의 경우, 귀사의 공정 밸리데이션 실행은 제조공정을 3개 배치로 밸리데이션하도록 요구하는 귀사의 밸리데이션 마스터 플랜(VMP)에서 벗어났다.",
-     "fp": "e71cd674f848",
-     "fp_ko": "075ca6ba90e7"
+     "fp": "2f80698709c0",
+     "fp_ko": "287857ea54f7"
     }
    ]
   },
@@ -5548,12 +5548,12 @@
      "fp_ko": "651fa912576a"
     },
     {
-     "finding_id": "finding-072f6d113aeb69f28faf3d2b",
+     "finding_id": "finding-21d3bf246af9d5e9d2d512f1",
      "quote": "employees were able to print out and discard documents (e.g., batch records) without adequate QU approval or reconciliation.",
      "why": "문서를 정의하고 지키며 원본·양식·전자문서를 통제할 것 ↔ 직원이 승인·대조 없이 배치기록을 출력하고 폐기할 수 있었다.",
      "quote_ko": "직원들이 QU의 적절한 승인이나 대조(reconciliation) 없이 문서(예: 제조기록)를 출력하고 폐기할 수 있었다.",
-     "fp": "312fc2cc4601",
-     "fp_ko": "e679782a304c"
+     "fp": "64588de12668",
+     "fp_ko": "a4a8660cda74"
     }
    ]
   },

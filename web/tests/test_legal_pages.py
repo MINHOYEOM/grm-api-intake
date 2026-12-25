@@ -130,6 +130,25 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class PrivacySearchTermNoticeTest(unittest.TestCase):
+    """[2026-12-25] 사이트 안 검색어(213) 개정 예고 — 시행 전에는 맨 위 예고만, 본문은 지금 방침 그대로.
+
+    예고가 떠 있는 동안 수집 스위치(render.SEARCH_LOG_ENABLED)가 켜지면 '그 전까지는 모으지 않는다'가 거짓이 된다.
+    시행일에 본문 반영·시행일·개정 이력·스위치를 한 PR 로 바꾸면서 이 시험도 함께 바꾼다."""
+
+    def test_notice_only_and_collection_off(self):
+        for stem, notice, off, word in (
+                ("privacy_ko", "개정 예고: 2027년 2월 1일부터", "그 전까지는 모으지 않으며", "사이트 안 검색어"),
+                ("privacy_en", "Notice of change: from February 1, 2027", "Until then we do not collect them", "search terms")):
+            _t, lead, secs = render.render_about_html((render.LEGAL_DIR / f"{stem}.md").read_text(encoding="utf-8"))
+            self.assertIn(notice, str(lead), stem)
+            self.assertIn(off, str(lead), stem)
+            self.assertEqual(str(lead).count("<li>"), 4, stem)
+            for s in secs:
+                self.assertNotIn(word, str(s["body"]).lower(), stem)
+        self.assertFalse(getattr(render, "SEARCH_LOG_ENABLED", False), "예고 중에는 검색어를 모으지 않는다")
+
+
 class TermsChangeNoticeTest(unittest.TestCase):
     """[2026-12-22 · 대표 승인] WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 — 시행 전에는 예고만 한다.
 

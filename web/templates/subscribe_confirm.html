@@ -113,7 +113,7 @@
           var get=document.getElementById('grm-confirm-get');if(get)get.hidden=false;
           return;
         }
-        if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();btn.hidden=true;show(M.blocked);return;}
+        if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();lede();btn.hidden=true;show(M.blocked);return;}
         if(j.ok&&j.status==='already'){clearPend();lede();btn.hidden=true;show(M.already);return;}
         if(j.error==='expired'){lede();btn.hidden=true;show(M.expired);var ag=document.getElementById('grm-confirm-again');if(ag)ag.hidden=false;return;}
         btn.disabled=false;show(M.fail);

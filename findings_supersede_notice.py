@@ -69,6 +69,11 @@ def render(report: dict[str, Any], carried: list[dict[str, str]]) -> str:
 
 def main(argv: list[str] | None = None,
          get_rows: Callable[..., list[dict[str, Any]] | None] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     p = argparse.ArgumentParser(description="옛 경고서한 지적의 숨김 후보를 이슈 본문으로 쓴다(읽기만).")
     p.add_argument("--report", required=True)
     p.add_argument("--previous", required=True, help="지금 열린 이슈의 본문 파일(없으면 빈 파일)")

@@ -154,6 +154,9 @@ class EvidenceBeforeHeadingTest(unittest.TestCase):
 
 
 class ProductObtainedByFdaTest(unittest.TestCase):
+    def test_every_rule_takes_part_in_choosing_letters_for_the_preview(self):
+        self.assertEqual(set(wr._LEGACY), set(wr.CAUSES))
+
     """FDA 가 제품을 직접 구한 사실은 머리말에만 있다 — 소제목으로만 나뉜 서한에서 그 사실이 지적에 남아야 한다(12-26)."""
 
     OPENING = "FDA Review Violations were identified and documented during a review of your website in May 2026. "

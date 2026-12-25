@@ -11,7 +11,8 @@
    "ISPE",
    "EMA",
    "WHO",
-   "MFDS"
+   "MFDS",
+   "Health Canada"
   ],
   "categories": [
    "Other",
@@ -20,11 +21,11 @@
   ],
   "tldr": [],
   "coverage": {
-   "intake_total": 106,
-   "rendered": 78,
+   "intake_total": 109,
+   "rendered": 81,
    "evidence": {
-    "A": 42,
-    "B": 36,
+    "A": 44,
+    "B": 37,
     "C": 0
    }
   },
@@ -3616,8 +3617,60 @@
    }
   },
   {
-   "id": "data0011-16054",
+   "id": "data0011-16061",
    "render_order": 62,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16061"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16061",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16054",
+   "render_order": 63,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3668,7 +3721,7 @@
   },
   {
    "id": "data0008-15223",
-   "render_order": 63,
+   "render_order": 64,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3719,7 +3772,7 @@
   },
   {
    "id": "recall-14b93266512a",
-   "render_order": 64,
+   "render_order": 65,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3783,7 +3836,7 @@
   },
   {
    "id": "recall-c45366f311f2",
-   "render_order": 65,
+   "render_order": 66,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3850,7 +3903,7 @@
   },
   {
    "id": "recall-1dd3ec06e60a",
-   "render_order": 66,
+   "render_order": 67,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3916,7 +3969,7 @@
   },
   {
    "id": "recall-221c5aede11d",
-   "render_order": 67,
+   "render_order": 68,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3980,7 +4033,7 @@
   },
   {
    "id": "recall-7d01cbdd39c1",
-   "render_order": 68,
+   "render_order": 69,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -4043,7 +4096,7 @@
   },
   {
    "id": "recall-8600e40bae25",
-   "render_order": 69,
+   "render_order": 70,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -4106,8 +4159,73 @@
    }
   },
   {
+   "id": "hc-83135",
+   "render_order": 71,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Advantage Solutions Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83135"
+    },
+    {
+     "label": "업체",
+     "value": "Advantage Solutions Inc."
+    },
+    {
+     "label": "제품",
+     "value": "TheraTears Lubricant Eye Drops (15 and 30 mL), DIN 02248854"
+    },
+    {
+     "label": "Class",
+     "value": "Type I"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Contamination",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "action": "Do not use the affected product. Return it to your local pharmacy for proper disposal.Consult a healthcare professional if you have used this product and experience signs of infection, such as eye pain, discharge, fever, or facial pain or pressure, or have other health concerns.Contact Medtech Products Inc. by calling 1-800-443-4908 or by email at medicalaffairs@prestigebrands.com if you have questions about this recall.Report any health product-related adverse reactions or complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/theratears-lubricant-eye-drops-recalled-due-risk-infection",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "D-0202-2027",
-   "render_order": 70,
+   "render_order": 72,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4216,7 +4334,7 @@
   },
   {
    "id": "recall-cc2de001d346",
-   "render_order": 71,
+   "render_order": 73,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -4278,8 +4396,69 @@
    }
   },
   {
+   "id": "hc-83178",
+   "render_order": 74,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "[HC] Health Canada warns about contaminated unauthorized inj…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83178"
+    },
+    {
+     "label": "업체",
+     "value": "미확인"
+    },
+    {
+     "label": "제품",
+     "value": "Unauthorized injectable peptides and non-peptide drugs"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Unauthorized product - Contamination",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "action": "If you have used an unauthorized drug and experience adverse effects or feel unwell, seek medical attention. If you develop redness, swelling, or pain at the injection site, fever, or chills, seek immediate medical attention, as these may be signs of a serious infection.Do not buy or use unauthorized health products. Authorized health products have an eight-digit Drug Identification Number (DIN) or Natural Product Number (NPN) on the label. You can also check whether a health product has been authorized for sale by searching Health Canada's Drug Product Database or Licensed Natural Health Products Database.Do not use drugs that are labelled with any variation of “For Research Use Only”. These are intended for lab use, not human use, and can be dangerous to your health.Use prescription drugs under the care of a healthcare professional and only buy prescription drugs from licensed pharmacies. Be aware of the risks of buying health products online.Dispose of unauthorized peptide products by following municipal or regional guidance for chemicals and other hazardous waste or take the product to your local pharmacy for proper disposal.Report any health product-related side effects or complaints to Health Canada. Your reports help identify potentially dangerous products and protect others from harm.Visit Health Canada’s webpage on peptides to learn more about peptides, their health risks, and steps you can take to protect yourself."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-contaminated-unauthorized-injectable-drugs-seized-tgm-pure",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "D-0198-2027",
-   "render_order": 72,
+   "render_order": 75,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4388,7 +4567,7 @@
   },
   {
    "id": "D-0201-2027",
-   "render_order": 73,
+   "render_order": 76,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4494,7 +4673,7 @@
   },
   {
    "id": "D-0204-2027",
-   "render_order": 74,
+   "render_order": 77,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4604,7 +4783,7 @@
   },
   {
    "id": "D-0205-2027",
-   "render_order": 75,
+   "render_order": 78,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4710,7 +4889,7 @@
   },
   {
    "id": "D-0206-2027",
-   "render_order": 76,
+   "render_order": 79,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4820,7 +4999,7 @@
   },
   {
    "id": "D-0230-2027",
-   "render_order": 77,
+   "render_order": 80,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",

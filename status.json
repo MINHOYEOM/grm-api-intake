@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T01:19:39Z",
+ "generated_at": "2026-12-25T01:29:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51700670683,
-    "status": "in_progress",
+    "databaseId": 51701986857,
+    "status": "queued",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-25T01:29:16Z",
+    "updatedAt": "2026-12-25T01:29:16Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2619)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51701986857"
+   },
+   {
+    "databaseId": 51700670683,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-25T01:19:04Z",
-    "updatedAt": "2026-12-25T01:19:11Z",
+    "updatedAt": "2026-12-25T01:24:09Z",
     "headBranch": "feat/ncr-split-1225",
     "displayTitle": "EU·MHRA 부적합 문서: 결함별로 담는 규칙·기관이 적은 개수 화면·적용 도구(기본 미리보기)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51700670683"
    },
    {
     "databaseId": 51700640230,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T01:18:50Z",
-    "updatedAt": "2026-12-25T01:19:01Z",
+    "updatedAt": "2026-12-25T01:27:08Z",
     "headBranch": "main",
     "displayTitle": "용어 화면: 틀린 정의·엉뚱한 근거 조항·맞지 않는 지적 사례 바로잡기 (143개) (#2607)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51700640230"
@@ -271,17 +282,6 @@
     "headBranch": "automation/findings-docs-auto-51695740531",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51697582378"
-   },
-   {
-    "databaseId": 51697209505,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T00:52:17Z",
-    "updatedAt": "2026-12-25T00:57:06Z",
-    "headBranch": "feat/firm-site-view-1225",
-    "displayTitle": "업체 화면 '제조소별 기록' — FEI 로 나눠 보기 (대표 승인 12-25)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51697209505"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51701728059,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T01:27:10Z",
+    "updatedAt": "2026-12-25T01:27:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51701728059"
+   },
+   {
     "databaseId": 51700649251,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51693426887"
-   },
-   {
-    "databaseId": 51691942096,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T00:11:49Z",
-    "updatedAt": "2026-12-25T00:12:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51691942096"
    }
   ],
   "grm-findings-translate-apply.yml": [

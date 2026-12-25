@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-25T14:23:42Z",
+ "generated_at": "2026-12-25T15:43:07Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 51807743717,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-25T15:33:03Z",
+    "updatedAt": "2026-12-25T15:42:11Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807743717"
+   },
    {
     "databaseId": 51682492269,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50937458315"
-   },
-   {
-    "databaseId": 50919544615,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-21T22:55:45Z",
-    "updatedAt": "2026-12-21T23:13:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50919544615"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -229,62 +229,73 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51798126609,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T14:15:18Z",
-    "updatedAt": "2026-12-25T14:23:08Z",
-    "headBranch": "main",
-    "displayTitle": "화면 점검 남은 결함: 영문 출처의 한국어 메모, NAI 표기, 수신거부 문의 링크, 휴대폰 카드 겹침 (#2662)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51798126609"
+    "databaseId": 51808263111,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T15:37:13Z",
+    "updatedAt": "2026-12-25T15:38:15Z",
+    "headBranch": "automation/findings-facets-auto-51807543366",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808263111"
    },
    {
-    "databaseId": 51795012201,
+    "databaseId": 51807860332,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-25T13:49:56Z",
-    "updatedAt": "2026-12-25T13:57:36Z",
-    "headBranch": "fix/site-qa-1226",
-    "displayTitle": "화면 점검 남은 결함 고침: 영문 출처의 한국어 메모, NAI 표기, 수신거부 문의 링크, 휴대폰 카드 겹침",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51795012201"
+    "createdAt": "2026-12-25T15:33:59Z",
+    "updatedAt": "2026-12-25T15:39:14Z",
+    "headBranch": "claude/eu-gmp-next-cases-1225",
+    "displayTitle": "EU GMP 조항 사례 2차: 실무 주제 132조항, 사례 179건",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807860332"
    },
    {
-    "databaseId": 51769201116,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T10:17:33Z",
-    "updatedAt": "2026-12-25T10:26:33Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh monthly topic roundups (#2660)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51769201116"
-   },
-   {
-    "databaseId": 51767289090,
+    "databaseId": 51807709542,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-25T10:02:31Z",
-    "updatedAt": "2026-12-25T10:07:52Z",
-    "headBranch": "automation/monthly-topics-51766830448",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51767289090"
+    "createdAt": "2026-12-25T15:32:47Z",
+    "updatedAt": "2026-12-25T15:38:08Z",
+    "headBranch": "claude/reply-cases52-ko",
+    "displayTitle": "회신 점검 국문 화면에 FDA 회신 사례 52통을 지적 주제별로 추가",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807709542"
    },
    {
-    "databaseId": 51758351965,
+    "databaseId": 51807506988,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T15:31:10Z",
+    "updatedAt": "2026-12-25T15:37:15Z",
+    "headBranch": "claude/eu-gmp-quote-ko-fill-1226",
+    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807506988"
+   },
+   {
+    "databaseId": 51807454003,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-25T08:51:58Z",
-    "updatedAt": "2026-12-25T09:01:22Z",
+    "createdAt": "2026-12-25T15:30:46Z",
+    "updatedAt": "2026-12-25T15:39:28Z",
     "headBranch": "main",
-    "displayTitle": "feat(findings-doc): 483 문서 페이지 '이 실사 뒤' 칸 (대표 승인 12-25) (#2629)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51758351965"
+    "displayTitle": "chore: refresh findings document pages (#2667)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807454003"
    }
   ],
   "grm-scaffold-mirror.yml": [
+   {
+    "databaseId": 51808873512,
+    "status": "queued",
+    "conclusion": "",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T15:42:12Z",
+    "updatedAt": "2026-12-25T15:42:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808873512"
+   },
    {
     "databaseId": 51683953733,
     "status": "completed",
@@ -328,17 +339,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51153488025"
-   },
-   {
-    "databaseId": 51106550376,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T16:14:31Z",
-    "updatedAt": "2026-12-22T16:25:44Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51106550376"
    }
   ],
   "grm-watchlist-notify.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51808536564,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T15:39:30Z",
+    "updatedAt": "2026-12-25T15:41:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808536564"
+   },
+   {
     "databaseId": 51799097955,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51757872100"
-   },
-   {
-    "databaseId": 51750666971,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T07:52:39Z",
-    "updatedAt": "2026-12-25T07:53:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51750666971"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51803930849,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T15:02:44Z",
+    "updatedAt": "2026-12-25T15:03:37Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 1차 47건 국문 (대표 확인 전 합치지 않음) (#2663)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51803930849"
+   },
    {
     "databaseId": 51703927510,
     "status": "completed",
@@ -499,27 +510,16 @@
     "headBranch": "main",
     "displayTitle": "ko(WL): EzriCare 경고서한 국문 6곳 수정(귀 기관→귀사·our/we=FDA·불량 등) (#2570)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51589431895"
-   },
-   {
-    "databaseId": 51570118616,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T10:55:35Z",
-    "updatedAt": "2026-12-24T10:56:30Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 머리말 뗀 새 행 국문 1건 (98283) (#2560)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51570118616"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 51795582849,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "createdAt": "2026-12-25T13:54:41Z",
-    "updatedAt": "2026-12-25T13:54:48Z",
+    "updatedAt": "2026-12-25T14:33:54Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51795582849"
@@ -685,6 +685,17 @@
   ],
   "grm-cloud-request.yml": [
    {
+    "databaseId": 51807694467,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T15:32:40Z",
+    "updatedAt": "2026-12-25T15:33:08Z",
+    "headBranch": "claude/request-2026-12-26-intake-0032",
+    "displayTitle": "request: intake 20261226-0032-intake",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807694467"
+   },
+   {
     "databaseId": 50697063080,
     "status": "completed",
     "conclusion": "success",
@@ -727,21 +738,15 @@
     "headBranch": "claude/request-2026-12-14-delta-bridge",
     "displayTitle": "request: delta-bridge 2026-12-14",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49183642847"
-   },
-   {
-    "databaseId": 49128357735,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T15:32:49Z",
-    "updatedAt": "2026-12-13T15:33:10Z",
-    "headBranch": "claude/request-2026-12-14-intake-0032",
-    "displayTitle": "request: intake 20261214-0032-intake",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49128357735"
    }
   ]
  },
  "intake_artifacts": [
+  {
+   "run_id": 51807743717,
+   "created_at": "2026-12-25T15:33:03Z",
+   "has_web_brief": true
+  },
   {
    "run_id": 51682492269,
    "created_at": "2026-12-24T22:59:21Z",
@@ -766,14 +771,169 @@
    "run_id": 51147970389,
    "created_at": "2026-12-22T19:22:30Z",
    "has_web_brief": true
-  },
-  {
-   "run_id": 51104442560,
-   "created_at": "2026-12-22T16:05:25Z",
-   "has_web_brief": true
   }
  ],
  "intake_counts": [
+  {
+   "schema": "grm-intake-counts/v1",
+   "run_id": 51807743717,
+   "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807743717",
+   "created_at": "2026-12-25T15:33:03Z",
+   "conclusion": "success",
+   "run_date_kst": "2026-12-26",
+   "event": "workflow_dispatch",
+   "dry_run": false,
+   "active": [
+    "eca",
+    "ema",
+    "fr",
+    "mhra",
+    "pics",
+    "recall",
+    "wl"
+   ],
+   "total": 332,
+   "sources": [
+    {
+     "key": "fr",
+     "label": "Federal Register",
+     "fetched": 21,
+     "error": false
+    },
+    {
+     "key": "recall",
+     "label": "OpenFDA Recall",
+     "fetched": 35,
+     "error": false
+    },
+    {
+     "key": "ema",
+     "label": "EMA RSS",
+     "fetched": 1,
+     "error": false
+    },
+    {
+     "key": "mhra",
+     "label": "MHRA RSS",
+     "fetched": 0,
+     "error": false
+    },
+    {
+     "key": "mhra_alert",
+     "label": "MHRA Drug/Device Alerts",
+     "fetched": 0,
+     "error": false
+    },
+    {
+     "key": "pics",
+     "label": "PIC/S RSS",
+     "fetched": 0,
+     "error": false
+    },
+    {
+     "key": "eca",
+     "label": "ECA Academy RSS",
+     "fetched": 2,
+     "error": false
+    },
+    {
+     "key": "wl",
+     "label": "FDA Warning Letters",
+     "fetched": 6,
+     "error": false
+    },
+    {
+     "key": "mfds",
+     "label": "MFDS RSS",
+     "fetched": 6,
+     "error": false
+    },
+    {
+     "key": "mfds_law",
+     "label": "MFDS Law/Admrul",
+     "fetched": 3,
+     "error": false
+    },
+    {
+     "key": "mfds_recall",
+     "label": "MFDS Recall",
+     "fetched": 20,
+     "error": false
+    },
+    {
+     "key": "mfds_admin",
+     "label": "MFDS Admin",
+     "fetched": 18,
+     "error": false
+    },
+    {
+     "key": "mfds_gmp_cert",
+     "label": "MFDS GMP Certificate",
+     "fetched": 0,
+     "error": false
+    },
+    {
+     "key": "mfds_safety_letter",
+     "label": "MFDS Safety Letter",
+     "fetched": 0,
+     "error": false
+    },
+    {
+     "key": "mfds_gmp_inspection",
+     "label": "MFDS GMP Inspection",
+     "fetched": 7,
+     "error": false
+    },
+    {
+     "key": "ich",
+     "label": "ICH",
+     "fetched": 31,
+     "error": false
+    },
+    {
+     "key": "who",
+     "label": "WHO",
+     "fetched": 167,
+     "error": false
+    },
+    {
+     "key": "hc",
+     "label": "Health Canada",
+     "fetched": 7,
+     "error": false
+    },
+    {
+     "key": "fda483",
+     "label": "FDA 483",
+     "fetched": 2,
+     "error": false
+    },
+    {
+     "key": "ispe",
+     "label": "ISPE iSpeak RSS",
+     "fetched": 6,
+     "error": false
+    },
+    {
+     "key": "search",
+     "label": "Brave Search",
+     "fetched": 0,
+     "error": false
+    },
+    {
+     "key": "eu_gmp_ncr",
+     "label": "EU GMP NCR (EudraGMDP)",
+     "fetched": 0,
+     "error": false
+    },
+    {
+     "key": "mhra_gmp_ncr",
+     "label": "MHRA GMP NCR",
+     "fetched": 0,
+     "error": false
+    }
+   ]
+  },
   {
    "schema": "grm-intake-counts/v1",
    "run_id": 51682492269,
@@ -2683,166 +2843,6 @@
    "run_id": 50670317080,
    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50670317080",
    "created_at": "2026-12-20T19:34:17Z",
-   "conclusion": "success",
-   "run_date_kst": "2026-12-21",
-   "event": "schedule",
-   "dry_run": false,
-   "active": [
-    "eca",
-    "ema",
-    "fr",
-    "mhra",
-    "pics",
-    "recall",
-    "wl"
-   ],
-   "total": 324,
-   "sources": [
-    {
-     "key": "fr",
-     "label": "Federal Register",
-     "fetched": 24,
-     "error": false
-    },
-    {
-     "key": "recall",
-     "label": "OpenFDA Recall",
-     "fetched": 15,
-     "error": false
-    },
-    {
-     "key": "ema",
-     "label": "EMA RSS",
-     "fetched": 13,
-     "error": false
-    },
-    {
-     "key": "mhra",
-     "label": "MHRA RSS",
-     "fetched": 1,
-     "error": false
-    },
-    {
-     "key": "mhra_alert",
-     "label": "MHRA Drug/Device Alerts",
-     "fetched": 5,
-     "error": false
-    },
-    {
-     "key": "pics",
-     "label": "PIC/S RSS",
-     "fetched": 1,
-     "error": false
-    },
-    {
-     "key": "eca",
-     "label": "ECA Academy RSS",
-     "fetched": 10,
-     "error": false
-    },
-    {
-     "key": "wl",
-     "label": "FDA Warning Letters",
-     "fetched": 2,
-     "error": false
-    },
-    {
-     "key": "mfds",
-     "label": "MFDS RSS",
-     "fetched": 10,
-     "error": false
-    },
-    {
-     "key": "mfds_law",
-     "label": "MFDS Law/Admrul",
-     "fetched": 5,
-     "error": false
-    },
-    {
-     "key": "mfds_recall",
-     "label": "MFDS Recall",
-     "fetched": 14,
-     "error": false
-    },
-    {
-     "key": "mfds_admin",
-     "label": "MFDS Admin",
-     "fetched": 11,
-     "error": false
-    },
-    {
-     "key": "mfds_gmp_cert",
-     "label": "MFDS GMP Certificate",
-     "fetched": 0,
-     "error": false
-    },
-    {
-     "key": "mfds_safety_letter",
-     "label": "MFDS Safety Letter",
-     "fetched": 0,
-     "error": false
-    },
-    {
-     "key": "mfds_gmp_inspection",
-     "label": "MFDS GMP Inspection",
-     "fetched": 0,
-     "error": false
-    },
-    {
-     "key": "ich",
-     "label": "ICH",
-     "fetched": 31,
-     "error": false
-    },
-    {
-     "key": "who",
-     "label": "WHO",
-     "fetched": 165,
-     "error": false
-    },
-    {
-     "key": "hc",
-     "label": "Health Canada",
-     "fetched": 9,
-     "error": false
-    },
-    {
-     "key": "fda483",
-     "label": "FDA 483",
-     "fetched": 2,
-     "error": false
-    },
-    {
-     "key": "ispe",
-     "label": "ISPE iSpeak RSS",
-     "fetched": 6,
-     "error": false
-    },
-    {
-     "key": "search",
-     "label": "Brave Search",
-     "fetched": 0,
-     "error": false
-    },
-    {
-     "key": "eu_gmp_ncr",
-     "label": "EU GMP NCR (EudraGMDP)",
-     "fetched": 0,
-     "error": false
-    },
-    {
-     "key": "mhra_gmp_ncr",
-     "label": "MHRA GMP NCR",
-     "fetched": 0,
-     "error": false
-    }
-   ]
-  },
-  {
-   "schema": "grm-intake-counts/v1",
-   "run_id": 50668112656,
-   "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50668112656",
-   "created_at": "2026-12-20T19:13:45Z",
    "conclusion": "success",
    "run_date_kst": "2026-12-21",
    "event": "schedule",

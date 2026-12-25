@@ -98,5 +98,14 @@ class DrugSectionTest(unittest.TestCase):
         self.assertFalse(flags[-1])
 
 
+class SterilizingEquipmentTest(unittest.TestCase):
+    def test_a_label_on_the_sterilizing_unit_is_not_a_labeling_violation(self):
+        for text in ("Your firm used an unsuitable (b)(4) unit to sterilize bulk drug solutions. The label on the (b)(4) unit states: “Not for patient care.”",
+                     "Your firm failed to conduct (b)(4) testing on (b)(4) used to sterilize drug products."):
+            self.assertEqual("aseptic_sterility_assurance", fe._wl_subject_category(text))
+        self.assertEqual("", fe._wl_subject_category("Your drug products are misbranded because the label lacks directions."))
+        self.assertEqual("", fe._wl_subject_category("Your firm used heat to sterilize the vials. The drug products were labeled wrongly."))
+
+
 if __name__ == "__main__":
     unittest.main()

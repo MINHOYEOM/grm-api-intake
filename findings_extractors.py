@@ -1549,6 +1549,8 @@ _WL_RECORDS_REFUSED_RE = re.compile(
     r"attempted communications or otherwise provide the requested records"
     r"|(?:failed to|did not) respond to the (?:section )?704\(a\)\(4\)"
     r"|refused to provide the (?:duly )?requested records", re.I)
+# [2026-12-25] 약액을 멸균하는 필터·장비의 부적합과 완전성 시험 누락은 멸균 보증 문제다. 장비에 붙은 'label' 이 표시/포장으로 읽혔다.
+_WL_STERILIZING_RE = re.compile(r"\b(?:used?|using)\b[^.]{0,80}? to sterilize [^.]{0,40}?\bdrug (?:products?|solutions?)\b", re.I)
 _WL_SUBJECT_LEAD_CHARS = 1500
 
 
@@ -1556,6 +1558,8 @@ def _wl_subject_category(block: str) -> str:
     """첫머리가 밝힌 문제로 정하는 분류. 해당 없으면 빈 문자열(종전 분류를 쓴다)."""
     if re.search(r"21 CFR 21[01]\.\d", block[:_WL_CLASSIFY_CHAR_CAP]):
         return ""                          # 조항을 들고 시작하는 지적은 그 조항의 위반이다
+    if _WL_STERILIZING_RE.search(block[:_WL_CLASSIFY_CHAR_CAP]):
+        return "aseptic_sterility_assurance"
     lead = block[:_WL_SUBJECT_LEAD_CHARS]
     if _WL_FDA_TESTED_RE.search(lead) and "adulterated" in lead and not _WL_FILTH_CHARGE_RE.search(lead):
         return "qc_lab_controls"

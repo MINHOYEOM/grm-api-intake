@@ -895,6 +895,7 @@ grm-api-intake/
 │  ├─ specs/483_human_observations.json           # 원본 그림을 읽고 옮긴 483 관찰(공개 승인 문서만·옮긴 이가 AI 인지 기록) — apply_483_human_observations 이 읽음
 │  ├─ specs/483_missing_observations.json        # 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰 135건(93문서·공개 승인 12-25·앞 관찰 옛 글의 개인 이름은 가려 적음) — apply_483_missing_observations 이 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
+│  ├─ specs/483_missing_observations_5.json      # 빠진 483 관찰 4차 입력(41문서·209건·번호 목록 꼴이라 읽지 못한 것) — apply_483_missing_observations 이 input_path 로 읽음
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선
 │  ├─ specs/GRM_031_적용검증계획_2026-07-18.md             # 031 RPC 적용 전 검증 절차·롤백(2026-07-18 적용 완료)

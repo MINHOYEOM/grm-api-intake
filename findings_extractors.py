@@ -1392,7 +1392,7 @@ _WL_DRUG_SECTION_RE = re.compile(
     r"(?:(?<=[.!?\]\"”)] )(?:[A-Z][A-Za-z]+ (?:and )?){1,3}?)?(?<!\w)" + _WL_DRUG_SECTION_NAME
     + r"(?: (?:Violations|Charges))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
     + r")* (?:Violations|Charges)(?=\s+[A-Z(\"“‘'])")
-_WL_SECTION_CATEGORIES = ("labeling_packaging", "other_quality_system", "regulatory_reporting")
+_WL_SECTION_CATEGORIES = ("labeling_packaging", "regulatory_reporting")
 
 
 def _wl_section_anchors(text: str, items: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -1423,13 +1423,16 @@ def _wl_section_headings(text: str) -> list[str]:
 
 
 def _wl_section_category(heading: str, block: str) -> str:
-    """의약품 위반 절의 분류. 제품 문구의 낱말('sterile', 'components')이 제조 분류로 읽히지 않게 한다."""
+    """의약품 위반 절의 분류. 제품 문구의 낱말('sterile', 'components')이 제조 분류로 읽히지 않게 한다.
+
+    [2026-12-26] 허위표시·미승인 신약은 둘 다 표시/포장이다 — 이미 공개된 같은 종류의 글이 대부분 그렇게 분류돼 있다.
+    '기타'로 두면 같은 위반이 두 분류로 갈려 분류로 찾는 사람이 절반을 놓친다."""
     if "Listing" in heading:
         return "regulatory_reporting"
     code = gf.classify_finding_category(block)
     if code in _WL_SECTION_CATEGORIES:
         return code
-    return "labeling_packaging" if "Misbrand" in heading else "other_quality_system"
+    return "labeling_packaging"
 
 
 def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:

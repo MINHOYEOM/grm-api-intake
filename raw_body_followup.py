@@ -266,6 +266,7 @@ _LIST_LEAD_INS = frozenset((
     "During our inspection, our investigators observed specific violations including, but not limited to, the following:",
     "During our inspection, our investigators observed specific violations including, but not limited to, the following.",
     "significant violations were observed including, but not limited to, the following:",
+    "CGMP Violations",
 ))
 
 
@@ -277,6 +278,15 @@ def _norm_cmp(text: str) -> str:
     return _norm_ws(text).translate(_QUOTE_FOLD)
 
 
+def _cut_section_titles(text: str) -> list[str]:
+    """문장으로 가르되, 추출기가 떼는 의약품 위반 절 제목('… Misbranding Violations')에서도 끊고 제목은 뺀다.
+
+    [2026-12-26] 제목이 앞뒤 문장에 붙은 채로 견주면 내용이 새 글에 다 있어도 '없음'이 된다(89통 중 다수).
+    제목 규칙은 추출기의 것을 그대로 쓴다 — 따로 적으면 추출기만 바뀔 때 다시 어긋난다."""
+    pieces = fe._WL_DRUG_SECTION_RE.split(text)
+    return [s.strip() for piece in pieces for s in _SENTENCE_SPLIT_RE.split(piece.strip()) if s.strip()]
+
+
 def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
     """옛 글의 문장(25자 이상)이 모두 새 글 중 하나에 그대로 들어 있나. 문장이 없으면 글 전체로 본다.
 
@@ -286,7 +296,7 @@ def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
     old = _norm_cmp(old_text)
     if not old or not news:
         return False
-    parts = [s.strip() for s in _SENTENCE_SPLIT_RE.split(old)]
+    parts = _cut_section_titles(old)
     parts = [_TRAILING_ITEM_NO_RE.sub("", s) for s in parts[:-1]] + parts[-1:]   # 뒤에 다음 항목이 이어질 때만
     sentences = [_LEADING_HEADING_RE.sub("", s) for s in parts
                  if len(s) >= _SENTENCE_MIN_CHARS and s not in _LIST_LEAD_INS]
@@ -303,7 +313,7 @@ def missing_sentences(old_text: str, new_texts: Iterable[str]) -> list[str]:
     stale_covered 는 25자 미만 조각을 빼고 보지만 여기서는 길이로 빼지 않는다("Lot 1234 failed." 도 내용이다).
     항목 번호와 _LIST_LEAD_INS 만 뺀다."""
     news = [_norm_cmp(t) for t in new_texts if _norm_ws(t)]
-    parts = [s.strip() for s in _SENTENCE_SPLIT_RE.split(_norm_cmp(old_text))]
+    parts = _cut_section_titles(_norm_cmp(old_text))
     parts = [_TRAILING_ITEM_NO_RE.sub("", s) for s in parts[:-1]] + parts[-1:]
     sentences = [_LEADING_HEADING_RE.sub("", s) for s in parts
                  if not _NOT_CONTENT_RE.match(s) and s not in _LIST_LEAD_INS]

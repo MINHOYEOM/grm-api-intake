@@ -6118,16 +6118,19 @@ def main() -> int:
     # ★handoff **앞**에서 조회한다 — 무음 판정이 handoff 의 coverage 줄에도 실려야 한다
     #   (`PIC/S 0(점검필요)`). health 직전에 두면 발행 줄이 무음과 한산한 주를 구별하지
     #   못한다: 2026-09-14호가 6개 소스 정지를 `MHRA 0 · PIC/S 0 · …` 으로 찍어 발행했다.
-    #   당일 insert 는 이미 끝났으므로 여기서 본 마지막 수집일은 health 시점과 같다.
+    #   대기열 넣기는 이 뒤(run_shadow)라 조회에는 오늘 저장분이 없다 — with_stored_today 로 합친다.
     source_last_seen: dict[str, Any] | None = None
     source_silence_errors: tuple[str, ...] = ()
     coverage_silent_sources: set[str] = set()
     if env_flag("ENABLE_SOURCE_SILENCE_WATCHDOG", True) and findings_supabase and not args.dry_run:
         try:
-            from source_silence import evaluate_silence, query_last_seen_supabase, watched_sources
+            from source_silence import (
+                evaluate_silence, query_last_seen_supabase, watched_sources, with_stored_today)
             _seen, _errs, _hist = query_last_seen_supabase(
                 findings_supabase[0], findings_supabase[1],
                 [w.notion_source for w in watched_sources()], run_date=run_date)
+            _seen = with_stored_today(
+                _seen, {item.source for item in queue_new_items or ()}, run_date=run_date)
             store_counters.setdefault("monitor", {})["silence"] = {
                 "basis": "intake_queue",
                 "history_start": _hist.isoformat() if _hist else "",

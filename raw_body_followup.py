@@ -500,11 +500,13 @@ def followup(base_url: str, service_key: str,
              supersede_ids: Iterable[str] = (),
              supersede_fn: Callable[..., dict[str, Any]] | None = None,
              changed_by: str = "",
+             insert_ids: Iterable[str] = (),
              ) -> tuple[dict[str, Any], dict[str, Any]]:
     """(옛 행, 새 행) 쌍들 → 지적사항 맞추기 + 분류 일치 점검. 반환: (요약, restore 계획).
 
     행 = raw_signals 행 모양(raw_signal_id·source·raw_json·row_json …). 새 행은 **지금 정본**이다.
     findings 는 새 본문에만 있는 글만 넣는다(dry_run 이면 세기만). 기존 findings 는 쓰지 않는다.
+    insert_ids 를 주면 새 글 중 그 finding_id 만 넣는다(사람이 승인한 명단).
     supersede=True 는 옛 글의 숨김 **후보를 재기만** 한다(supersede_review). 실제로 숨기는 것은 사람이 준
     supersede_ids 뿐이고, 그중 하나라도 후보가 아니거나 빠진 문장·칸이 있으면 하나도 숨기지 않는다(supersede_refused).
     """
@@ -529,6 +531,7 @@ def followup(base_url: str, service_key: str,
         "supersede_review": [], "supersede_check_failed": False, "supersede_refused": [],
     }
     hand = hand_categories()
+    only = {str(i) for i in insert_ids}
     sup_items: list[dict[str, Any]] = []
     review: list[dict[str, Any]] = summary["supersede_review"]
     plan_items: list[dict[str, Any]] = []
@@ -575,6 +578,9 @@ def followup(base_url: str, service_key: str,
         except Exception as exc:  # noqa: BLE001
             summary["errors"].append(f"{rid}: extract_raised:{type(exc).__name__}")
             continue
+        if only:
+            p["insert"] = [f for f in p["insert"] if str(f.get("finding_id") or "") in only]
+            p["counts"]["insert"] = len(p["insert"])
         summary["findings"].update({k: v for k, v in p["counts"].items() if v})
         plan_items.extend(p["restore"])
         rec.update({"tier": [before.get("signal_tier"), stored.get("signal_tier")],

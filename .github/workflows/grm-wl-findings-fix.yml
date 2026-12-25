@@ -46,6 +46,11 @@ on:
         required: false
         type: string
         default: ''
+      insert_ids:
+        description: 'reextract 전용. 새 글 중 이 finding_id 명단만 넣는다(공백/쉼표). 하나라도 넣을 글이 아니면 아무것도 쓰지 않는다.'
+        required: false
+        type: string
+        default: ''
       reverse:
         description: 'category 전용. 같은 명단을 거꾸로 적용해 되돌린다.'
         required: false
@@ -97,6 +102,7 @@ jobs:
           DOC_IDS: ${{ inputs.doc_ids }}
           SUPERSEDE: ${{ inputs.supersede }}
           SUPERSEDE_IDS: ${{ inputs.supersede_ids }}
+          INSERT_IDS: ${{ inputs.insert_ids }}
           FORCE: ${{ inputs.force }}
           REVERSE: ${{ inputs.reverse }}
           APPLY: ${{ inputs.apply }}
@@ -137,6 +143,7 @@ jobs:
               args+=(--force)
             fi
             [[ "$SUPERSEDE" == "true" ]] && args+=(--supersede)
+            [[ -n "$INSERT_IDS" ]] && args+=(--insert-ids "$INSERT_IDS")
             [[ -n "$SUPERSEDE_IDS" ]] && args+=(--supersede-ids "$SUPERSEDE_IDS")
             [[ "$APPLY" == "true" ]] && args+=(--apply)
             python wl_reextract.py "${args[@]}"

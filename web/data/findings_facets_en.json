@@ -1,10 +1,10 @@
 {
   "schema_version": "grm-findings-facets/v2",
   "orig_lang": "en",
-  "measured_on": "2026-12-24",
+  "measured_on": "2026-12-25",
   "min_findings": 20,
   "totals": {
-    "findings": 26113,
+    "findings": 26127,
     "documents": 5461
   },
   "agency_labels": {
@@ -22,12 +22,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4109,
+          "findings": 4110,
           "documents": 1500,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3819
+              "c": 3820
             },
             {
               "v": "HC",
@@ -64,9 +64,9 @@
               "c": 27
             },
             {
-              "firm_name": "Central Admixture Pharmacy Services, Inc. (CAPS)",
-              "firm_key": "central admixture pharmacy services (caps)",
-              "c": 25
+              "firm_name": "Eugia Pharma Specialities Limited",
+              "firm_key": "eugia pharma specialities",
+              "c": 26
             }
           ],
           "samples": [
@@ -142,12 +142,12 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 3269,
-          "documents": 2183,
+          "findings": 3270,
+          "documents": 2184,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1745
+              "c": 1746
             },
             {
               "v": "HC",
@@ -254,12 +254,12 @@
           "key": "qc_lab_controls",
           "slug": "qc-lab-controls",
           "label_ko": "시험실/품질관리",
-          "findings": 2760,
-          "documents": 1915,
+          "findings": 2761,
+          "documents": 1916,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1640
+              "c": 1641
             },
             {
               "v": "HC",
@@ -370,12 +370,12 @@
           "key": "deviation_capa",
           "slug": "deviation-capa",
           "label_ko": "일탈/CAPA/조사",
-          "findings": 2131,
-          "documents": 1755,
+          "findings": 2134,
+          "documents": 1756,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1240
+              "c": 1243
             },
             {
               "v": "HC",
@@ -490,12 +490,12 @@
           "key": "quality_unit_oversight",
           "slug": "quality-unit-oversight",
           "label_ko": "품질부서 관리감독",
-          "findings": 1598,
-          "documents": 1339,
+          "findings": 1600,
+          "documents": 1341,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1031
+              "c": 1033
             },
             {
               "v": "HC",
@@ -838,8 +838,8 @@
           "key": "stability_storage",
           "slug": "stability-storage",
           "label_ko": "안정성/보관",
-          "findings": 1438,
-          "documents": 1266,
+          "findings": 1439,
+          "documents": 1267,
           "by_agency": [
             {
               "v": "HC",
@@ -847,7 +847,7 @@
             },
             {
               "v": "FDA",
-              "c": 624
+              "c": 625
             }
           ],
           "top_firms": [
@@ -950,12 +950,12 @@
           "key": "material_supplier_control",
           "slug": "material-supplier-control",
           "label_ko": "원자재/공급업체 관리",
-          "findings": 1369,
-          "documents": 1142,
+          "findings": 1370,
+          "documents": 1143,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 956
+              "c": 957
             },
             {
               "v": "HC",
@@ -1062,12 +1062,12 @@
           "key": "labeling_packaging",
           "slug": "labeling-packaging",
           "label_ko": "표시/포장",
-          "findings": 971,
+          "findings": 973,
           "documents": 894,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 749
+              "c": 751
             },
             {
               "v": "HC",
@@ -1290,7 +1290,7 @@
           "key": "computer_system_validation",
           "slug": "computer-system-validation",
           "label_ko": "컴퓨터화시스템",
-          "findings": 813,
+          "findings": 814,
           "documents": 749,
           "by_agency": [
             {
@@ -1299,7 +1299,7 @@
             },
             {
               "v": "FDA",
-              "c": 215
+              "c": 216
             },
             {
               "v": "EMA",
@@ -1862,8 +1862,8 @@
           "key": "cleaning_validation",
           "slug": "cleaning-validation",
           "label_ko": "세척밸리데이션",
-          "findings": 317,
-          "documents": 306,
+          "findings": 318,
+          "documents": 307,
           "by_agency": [
             {
               "v": "HC",
@@ -1871,7 +1871,7 @@
             },
             {
               "v": "FDA",
-              "c": 129
+              "c": 130
             },
             {
               "v": "EMA",
@@ -2337,12 +2337,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 12875,
+          "findings": 12884,
           "documents": 2687,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 12484
+              "c": 12493
             },
             {
               "v": "HC",
@@ -2569,12 +2569,12 @@
           "key": "IN",
           "slug": "in",
           "label_ko": "인도",
-          "findings": 2237,
+          "findings": 2240,
           "documents": 462,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1742
+              "c": 1745
             },
             {
               "v": "HC",
@@ -2613,7 +2613,7 @@
             {
               "firm_name": "Eugia Pharma Specialities Limited",
               "firm_key": "eugia pharma specialities",
-              "c": 63
+              "c": 64
             }
           ],
           "samples": [
@@ -3589,12 +3589,12 @@
           "key": "IT",
           "slug": "it",
           "label_ko": "이탈리아",
-          "findings": 60,
+          "findings": 62,
           "documents": 21,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 56
+              "c": 58
             },
             {
               "v": "EMA",
@@ -5128,12 +5128,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 16439,
+          "findings": 16453,
           "documents": 3638,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 16439
+              "c": 16453
             }
           ],
           "top_firms": [
@@ -5572,7 +5572,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3819,
+        "findings": 3820,
         "documents": 1344,
         "top_firms": [
           {
@@ -5678,8 +5678,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1745,
-        "documents": 1166,
+        "findings": 1746,
+        "documents": 1167,
         "top_firms": [
           {
             "firm_name": "H & P Industries, Inc.",
@@ -5784,8 +5784,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1640,
-        "documents": 1169,
+        "findings": 1641,
+        "documents": 1170,
         "top_firms": [
           {
             "firm_name": "PharMEDium Services, LLC",
@@ -6102,8 +6102,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1240,
-        "documents": 996,
+        "findings": 1243,
+        "documents": 997,
         "top_firms": [
           {
             "firm_name": "American National Red Cross/Biomedical Services",
@@ -6420,8 +6420,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1031,
-        "documents": 879,
+        "findings": 1033,
+        "documents": 881,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6526,8 +6526,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 956,
-        "documents": 820,
+        "findings": 957,
+        "documents": 821,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6844,7 +6844,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 749,
+        "findings": 751,
         "documents": 696,
         "top_firms": [
           {
@@ -6950,8 +6950,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 624,
-        "documents": 583,
+        "findings": 625,
+        "documents": 584,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -8540,7 +8540,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 215,
+        "findings": 216,
         "documents": 206,
         "top_firms": [
           {
@@ -8964,8 +8964,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 129,
-        "documents": 122,
+        "findings": 130,
+        "documents": 123,
         "top_firms": [
           {
             "firm_name": "Curexa – East, LLC dba Curexa",

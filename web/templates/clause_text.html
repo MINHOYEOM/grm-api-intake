@@ -21,7 +21,11 @@
 {%- endif %}
 {%- if topic_cases %}
 {%- set _ag = [] %}{% for s in topic_cases %}{% set _l = agency_labels.get(s.agency, s.agency) %}{% if _l not in _ag %}{% set _x = _ag.append(_l) %}{% endif %}{% endfor %}
+{%- if topic_cases[0].picked %}
+{%- set _x = _sh_parts.append(_('같은 요구를 다룬 지적 {n}건 ({a})', n=(topic_cases | length), a=(_ag | join(', ')))) %}
+{%- else %}
 {%- set _x = _sh_parts.append(_('이 주제의 실제 지적 {n}건 ({a})', n=(topic_cases | length), a=(_ag | join(', ')))) %}
+{%- endif %}
 {%- endif %}
 {%- set _share_summary = _sh_parts | join(' + ') %}
 {%- set _sub_box %}{% with sub_kind='clause', sub_clause=clause.code, sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endset %}
@@ -152,8 +156,13 @@
     {%- if outcome %}{% with outcome_h_class='ct-sec-h', outcome_compact=True %}{% include "partials/clause_outcome_block.html" %}{% endwith %}{% endif %}
     {%- if topic_cases %}
     <section>
+      {#- [2026-12-25] 사람이 읽어 고른 조항(picked)은 제목만 — 고른 근거 구절이 든 문장을 보인다(clause_case_picks.json). -#}
+      {%- if topic_cases[0].picked %}
+      <h2 class="ct-sec-h">{{ _('같은 요구를 다룬 지적') }}</h2>
+      {%- else %}
       <h2 class="ct-sec-h">{{ _('이 주제의 실제 지적') }}</h2>
       <p class="ct-note" style="margin-bottom:12px">{{ _('같은 주제로 분류된 공개 지적을 기관별로 골랐습니다. 이 조항을 직접 인용한 지적은 아닙니다.') }}</p>
+      {%- endif %}
       {#- [시안 1 2026-12-20] 기관별 한 건(EU 실사 지적이 맨 앞). 긴 보고서는 분류 키워드가 나온 문장만 화면에서 발췌한다
           (clause_text_page.topic_excerpt — 저장값 무절단, 전문은 문서 페이지). -#}
       <div class="ct-cites ct-topic">
@@ -161,7 +170,11 @@
         <article class="ct-cite">
           <p class="ct-cite-m"><strong>{{ agency_labels.get(s.agency, s.agency) }}</strong><span>{{ s.firm_name }}</span><span>{{ s.published_date }}</span></p>
           {%- if s.excerpt %}
+          {%- if s.excerpt.mark is defined and not s.excerpt.mark %}
+          <p class="ct-cite-t ct-ex">{{ s.excerpt.pre }}{{ s.excerpt.hit }}{{ s.excerpt.post }}</p>
+          {%- else %}
           <p class="ct-cite-t ct-ex">{{ s.excerpt.pre }}{{ s.excerpt.before }}<mark>{{ s.excerpt.hit }}</mark>{{ s.excerpt.after }}{{ s.excerpt.post }}</p>
+          {%- endif %}
           {%- else %}
           <p class="ct-cite-t">{{ s.body }}</p>
           {%- endif %}
@@ -171,6 +184,22 @@
         </article>
         {%- endfor %}
       </div>
+    </section>
+    {%- endif %}
+    {#- [2026-12-25] 다른 기관의 같은 요구 — 양쪽 원문 구절로 확인한 대응만(clause_counterparts.json).
+        이 언어 트리에 있는 조항만 링크하고, 본문을 싣지 않는 기관(PIC/S·WHO)은 문서 링크만. -#}
+    {%- if counterparts %}
+    <section>
+      <h2 class="ct-sec-h">{{ _('다른 기관의 같은 요구') }}</h2>
+      <ul class="ct-notes ct-cp">
+        {%- for r in counterparts %}
+        {%- if r.href %}
+        <li><strong>{{ agency_labels.get(r.agency, r.agency) }}</strong> <a href="{{ rel_root }}{{ r.href }}">{{ r.code }} {{ r.number }}{% if r.part %} · {{ r.part }}{% elif r.title %} {{ r.title }}{% endif %}</a>{% if r.item_label %} · {{ r.item_label }}{% endif %}</li>
+        {%- else %}
+        <li><strong>{{ r.agency }}</strong> <a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.code }} <i class="ti ti-external-link" aria-hidden="true"></i></a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
     </section>
     {%- endif %}
     {#- [조항 덧붙임 2026-11-27] 본문에 정확 일치로 나온 용어사전 용어(3개 이상일 때만) + 같은 주제로 분류된 실제 지적

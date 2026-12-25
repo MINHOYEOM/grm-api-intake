@@ -159,7 +159,7 @@ def write_shards(queue: list[dict[str, Any]], out: Path, shards: tuple[str, ...]
 
 def export_queue(findings: list[dict[str, Any]], raws: list[dict[str, Any]], out: Path, mode: str,
                  shards: tuple[str, ...] | None = None, all_changes: bool = False) -> dict[str, Any]:
-    """대기열 → 묶음 파일 + summary. CLI 와 일일 stale 감시의 아티팩트(2026-11-26)가 **같은 함수**를 쓴다.
+    """대기열 → 묶음 파일 + summary. CLI 와 감시의 `--export-dir` 이 **같은 함수**를 쓴다. ★원문에 사람 이름이 있으니 로컬에만 둔다(아티팩트 금지).
 
     파일에는 finding_id·finding_text_md5·published_date·detail_text(원문)만 담긴다 — 자격 증명·URL 없음."""
     queue, stats = build_queue(findings, raws, stale_only=mode == "stale", prose_growth_only=not all_changes)
@@ -172,14 +172,20 @@ def export_queue(findings: list[dict[str, Any]], raws: list[dict[str, Any]], out
     return report
 
 
-def fetch_inputs(base: str, service_key: str, mode: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """대기열 입력(읽기 전용) — findings(483·scope ok·국문 유무는 mode 로) + 483 raw. 일일 stale 감시
-    (`findings_detail_stale_monitor`)도 이 함수를 그대로 써서 대기열과 같은 모집단을 센다."""
-    findings = fsb._fetch_all_pages(
-        base, service_key, "findings", select="finding_id,raw_signal_id,published_date,finding_text,detail_text",
+def fetch_findings(base: str, service_key: str, mode: str) -> list[dict[str, Any]]:
+    """대기열의 findings 쪽(읽기 전용) — 483·scope ok, 국문 유무는 mode 로."""
+    return fsb._fetch_all_pages(
+        base, service_key, "findings",
+        select="finding_id,raw_signal_id,published_date,finding_text,detail_text,ingested_at",
         page_size=1000, order="finding_id.asc",
         extra_params={"source": f"eq.{SOURCE_FDA_483}", "scope_status": "eq.ok",
                       "detail_text_ko": "not.is.null" if mode == "stale" else "is.null"})
+
+
+def fetch_inputs(base: str, service_key: str, mode: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """대기열 입력(읽기 전용) — findings(`fetch_findings`) + 483 raw. 일일 감시
+    (`findings_detail_stale_monitor`)도 이 함수를 그대로 써서 대기열과 같은 모집단을 센다."""
+    findings = fetch_findings(base, service_key, mode)
     raws = fsb._fetch_all_pages(
         base, service_key, "raw_signals", select="raw_signal_id,raw_json", page_size=200,
         order="raw_signal_id.asc",

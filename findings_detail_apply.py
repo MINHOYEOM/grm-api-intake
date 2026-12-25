@@ -25,6 +25,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Callable
 
@@ -36,6 +37,9 @@ DEFAULT_OUTBOX_DIR = "translations/detail_outbox"
 ITEM_KEYS = ("finding_id", "finding_text_md5", "detail_text", "detail_text_ko")
 # GET 투영: 표제 대조용 finding_text + 같은 값이면 PATCH 를 건너뛰기 위한 두 칸(2026-11-20).
 GET_SELECT = "finding_text,detail_text,detail_text_ko"
+# 응답만 늦고 저장은 됐을 수 있는 오류. 이때는 다시 읽어 확인한다(2026-12-25, 139건 중 1건이 저장되고도 실패로 남음).
+TIMEOUT_ERRORS = ("timeout", "http_504")
+RECHECK_WAIT_SECONDS = 5
 _MD5_RE = re.compile(r"[0-9a-f]{32}")
 _HANGUL_RE = re.compile(r"[가-힣]")
 
@@ -79,6 +83,24 @@ def load_items(paths: list[Path]) -> tuple[list[dict[str, Any]], list[str]]:
 Sender = Callable[..., tuple[int, list[dict[str, Any]] | None, str]]
 
 
+def _recheck_after_timeout(base: str, key: str, item: dict[str, Any], before: dict[str, Any],
+                           body: dict[str, str], *, send: Sender) -> tuple[bool, str]:
+    """PATCH 시간 초과 뒤 그 행을 다시 읽는다. (이미 저장됨, 오류 사유) — 둘 다 비면 한 번 더 보내도 된다."""
+    time.sleep(RECHECK_WAIT_SECONDS)
+    _s, rows, err = send("get", base, key,
+                         params={"finding_id": f"eq.{item['finding_id']}", "select": GET_SELECT})
+    if err:
+        return False, f"recheck GET {err}"
+    if len(rows or []) != 1 or md5_text(str(rows[0].get("finding_text") or "")) != item["finding_text_md5"]:
+        return False, "recheck heading_changed_or_missing"
+    now = {k: str(rows[0].get(k) or "") for k in body}
+    if now == body:
+        return True, ""
+    if now != {k: str(before.get(k) or "") for k in body}:   # 그 사이 다른 쪽이 고쳤다 — 덮어쓰지 않는다
+        return False, "recheck value_changed"
+    return False, ""
+
+
 def apply_item(base: str, key: str, item: dict[str, Any], *, send: Sender = _send_findings_request
                ) -> tuple[str, str]:
     """(outcome, detail) — outcome ∈ succeeded·matched_zero·unchanged·errored."""
@@ -95,6 +117,13 @@ def apply_item(base: str, key: str, item: dict[str, Any], *, send: Sender = _sen
     if all(k in live[0] for k in body) and all(str(live[0].get(k) or "") == v for k, v in body.items()):
         return "unchanged", ""
     _s, prows, perr = send("patch", base, key, params={"finding_id": f"eq.{fid}"}, json_body=body)
+    if perr in TIMEOUT_ERRORS:
+        saved, why = _recheck_after_timeout(base, key, item, live[0], body, send=send)
+        if saved:
+            return "succeeded", ""
+        if why:
+            return "errored", f"{fid}: PATCH {perr}, {why}"
+        _s, prows, perr = send("patch", base, key, params={"finding_id": f"eq.{fid}"}, json_body=body)
     if perr:
         return "errored", f"{fid}: PATCH {perr}"
     n = len(prows or [])

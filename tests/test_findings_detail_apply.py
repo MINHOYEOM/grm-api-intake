@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -373,6 +374,62 @@ class ApplyTest(unittest.TestCase):
         rep = self._run([_item()], send)
         self.assertEqual(rep["succeeded"], 1)
         self.assertEqual(rep["unchanged"], 0)
+
+
+class PatchTimeoutTest(unittest.TestCase):
+    """PATCH 시간 초과 → 다시 읽어 확인, 안 들어갔으면 한 번만 더 (2026-12-25)."""
+
+    OLD = {"finding_text": "Heading.", "detail_text": None, "detail_text_ko": None}
+    NEW = {"finding_text": "Heading.", "detail_text": EN, "detail_text_ko": KO}
+
+    def _apply(self, *replies):
+        """replies = (동사, 응답) 순서대로. 남거나 모자라면 실패한다."""
+        left = list(replies)
+
+        def send(verb, base, key, *, params=None, json_body=None, **_kw):
+            want, reply = left.pop(0)
+            self.assertEqual(verb, want)
+            return reply
+
+        with mock.patch.object(app.time, "sleep") as sleep:
+            got = app.apply_item("https://x", "k", _item(), send=send)
+        self.assertEqual(left, [])
+        return got, sleep.call_count
+
+    @staticmethod
+    def _get(*rows):
+        return "get", (200, list(rows), "")
+
+    PATCH_OK = ("patch", (200, [{}], ""))
+    TIMEOUT = ("patch", (0, None, "timeout"))
+
+    def test_saved_despite_timeout_is_success_without_second_patch(self):
+        for err in ("timeout", "http_504"):
+            got, waits = self._apply(self._get(self.OLD), ("patch", (0, None, err)), self._get(self.NEW))
+            self.assertEqual((got, waits), (("succeeded", ""), 1))
+
+    def test_not_saved_is_sent_once_more(self):
+        got, _ = self._apply(self._get(self.OLD), self.TIMEOUT, self._get(self.OLD), self.PATCH_OK)
+        self.assertEqual(got, ("succeeded", ""))
+
+    def test_second_failure_stays_an_error(self):
+        for err in ("timeout", "http_500"):
+            got, waits = self._apply(self._get(self.OLD), self.TIMEOUT, self._get(self.OLD), ("patch", (0, None, err)))
+            self.assertEqual((got, waits), (("errored", f"f1: PATCH {err}"), 1))
+
+    def test_value_changed_by_someone_else_is_not_overwritten(self):
+        for now in (dict(self.OLD, detail_text=EN, detail_text_ko="다른 번역"), dict(self.NEW, finding_text="Other.")):
+            got, _ = self._apply(self._get(self.OLD), self.TIMEOUT, self._get(now))
+            self.assertEqual(got[0], "errored")
+
+    def test_missing_row_or_failed_recheck_is_an_error(self):
+        for reply in (self._get(), ("get", (0, None, "timeout"))):
+            self.assertEqual(self._apply(self._get(self.OLD), self.TIMEOUT, reply)[0][0], "errored")
+
+    def test_other_errors_are_not_retried(self):
+        for err in ("http_400", "http_500", "ConnectionError"):
+            got, waits = self._apply(self._get(self.OLD), ("patch", (0, None, err)))
+            self.assertEqual((got, waits), (("errored", f"f1: PATCH {err}"), 0))
 
 
 if __name__ == "__main__":

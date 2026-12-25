@@ -46,6 +46,8 @@ export interface Store {
   latestPending(emailHash: string): Promise<Challenge | null>;
   pendingById(id: string): Promise<Challenge | null>;
   pendingByLinkHash(linkHash: string): Promise<Challenge | null>;
+  // 이미 확정에 쓴 링크인가 — 같은 메일 버튼을 두 번 누른 사람에게 '만료'라고 답하지 않으려고 본다.
+  linkUsed(linkHash: string): Promise<boolean>;
   bumpAttempt(id: string, max: number): Promise<number | null>;
   consume(id: string, via: ConfirmVia): Promise<boolean>;
 }
@@ -376,7 +378,11 @@ export interface ConfirmLinkInput {
 export async function handleConfirmLink(deps: Deps, input: ConfirmLinkInput): Promise<Result> {
   const token = String(input.token ?? "").trim();
   if (!LINK_TOKEN_RE.test(token)) return err(400, "expired");
-  const ch = await deps.store.pendingByLinkHash(await linkHash(deps.pepper, token));
+  const h = await linkHash(deps.pepper, token);
+  const ch = await deps.store.pendingByLinkHash(h);
+  // [2026-12-25] 이미 쓴 링크는 만료와 다르게 답한다(다시 신청하라고 돌려보내지 않게). 32바이트 토큰을 가진 사람에게만
+  // 알려 주는 답이고, 등록·메일 발송은 일어나지 않는다.
+  if (!ch && (await deps.store.linkUsed(h))) return ok({ status: "already" });
   if (!ch || Date.parse(ch.expires_at) <= deps.now()) return err(400, "expired");
   const email = await openEmail(deps.pepper, ch.email_enc);
   if (!email) return err(400, "expired");

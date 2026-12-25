@@ -3044,6 +3044,11 @@
         currentPage = target;
         render(); // render() 가 pager 를 통째로 재생성하므로 로딩 상태는 자연히 정리된다.
         if (data._info) searchNotice("info", data._info);
+        // [212] 검색어 모으기(켜진 빌드에서만 있다). 조건을 건 결과 건수는 검색어의 건수가 아니라서 싣지 않는다.
+        if (window.GRM_TERM && !similarMode) {
+          var narrowed = state.text_only || ACTIVE_FILTER_DEFS.some(function (def) { return def[0] !== "q" && !!state[def[0]]; });
+          window.GRM_TERM.result(state.q, narrowed ? null : data.totals.findings);
+        }
         // [로딩 UX b′] fetch 완료 후 목표 페이지 렌더가 끝나면 결과 목록 상단으로 스크롤한다
         // — 페이지네이션 바 클릭(goToPageFromPager())에서만(doScroll), 필터/검색/정렬 변경발
         // goToPage(1) 리셋은 스크롤하지 않는다. ★실사용자 신고 반영 2건: ①.fnd-tools 가

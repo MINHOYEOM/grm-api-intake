@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.365` |
+| 문서 버전 | `v1.366` |
 | 최종 수정일 | 2026-12-25 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -321,7 +321,7 @@ flowchart TD
 - `grm-quiz-freshness.yml` — 이번 주 주간 퀴즈 문항이 실제로 생성됐는지(데스크톱 로컬 예약 태스크 침묵 감시). 이슈 `[quiz-freshness] 이번 주 퀴즈 문항이 생성되지 않았습니다`.
 - `grm-newsletter-freshness.yml` — 이번 주 뉴스레터가 실제로 발송됐는지 Brevo 캠페인 상태로 직접 확인(스케줄 성공·dispatch_log 는 진실이 아니다). 이슈 `[newsletter-freshness] 이번 주 뉴스레터가 발송되지 않았습니다`.
 - `grm-findings-backlog-monitor.yml` — 미번역 격차·검수 백로그 임계 초과 감시(`findings_stats()` RPC). 이슈 `[findings-backlog] 번역/검수 백로그가 임계를 초과했습니다`.
-- `grm-findings-detail-stale-monitor.yml` — 매일 23:13 UTC(KG Link 21:30 과 겹치지 않게), 483 상세 재번역 대기(`findings_detail_export --mode stale` 과 같은 함수, 본문이 늘어난 행만)를 세어 Actions 캐시에 일별 기록. 0 보다 큰 상태가 3일 넘게 줄지 않으면 이슈 `[findings-detail-stale] 483 상세 재번역 대기가 줄지 않습니다`, 줄면 자동 종료. 번역 배치는 만들지 않는다. stale 이 있으면 재번역 원문 묶음(`R/R-*.json`)을 아티팩트 `findings-detail-stale-<날짜>`(7일)로 올린다 — 서비스 키 없는 번역 세션이 `gh run download` 로 받는다.
+- `grm-findings-detail-stale-monitor.yml` — 매일 23:13 UTC(KG Link 21:30 과 겹치지 않게), 483 상세 재번역 대기(`findings_detail_export --mode stale` 과 같은 함수, 본문이 늘어난 행만)를 세어 Actions 캐시에 일별 기록. 0 보다 큰 상태가 3일 넘게 줄지 않으면 이슈 `[findings-detail-stale] 483 상세 재번역 대기가 줄지 않습니다`, 줄면 자동 종료. 번역 배치는 만들지 않는다. 원문은 아티팩트로 올리지 않는다(공개 저장소이고 원문에 사람 이름이 있다). 상세가 아예 빈 행(pending)도 함께 세어, 들어온 지 7일이 넘은 행이 있으면 이슈 `[findings-detail-pending] 483 상세가 비어 있는 지적이 쌓였습니다`(없어지면 자동 종료). 번역팀이 매주 목요일 `company/translation/findings-daily.md` 절차로 낸다. 옮길 수 없는 행은 `translations/detail_hold.json`(원문 md5 와 함께)에 적어 뺀다.
 - `grm-reconciliation.yml` — 소스별 주간 수집량의 과거 대비 비정상 낙차(무음 실패·피드 파손·IP 차단) 감지. 비차단 — `::warning::`·Job Summary 로만 표면화(이슈 없음).
 - `grm-fda-coverage-gate.yml`(2026-10-27 신설) — **발행 전** FDA 카드 본문 결손 점검. 월요일 정기 수집의 스캐폴드에서 FDA 483·WL·OpenFDA 회수 카드 중 본문·상세가 없는 건수·비율을 센다(FR 은 관측만). 임계: 483 = **3건 이상 그리고 10% 이상**(대량 공개 주와 한산한 주를 함께 다루려고 둘 다 요구), WL·회수 = 1건 이상(정상이면 늘 본문이 있다). 483 이 넘으면 결손 문서만 `recoverable` 회수 → 그 날짜 handoff를 갱신할 수 있고 07:00 KST 전이면 `grm-intake` 를 다시 돌려 handoff·스캐폴드를 재생성한 뒤 다시 센다. 남으면 이슈 `GRM FDA 본문 결손 경고(발행 전 점검)`(`automation-warning`·`grm-fda-coverage` — Admin 운영 상태 센터에 뜬다). 발행 PR 본문(`grm-web-publish`)과 워치독(발행 브랜치 재확인)도 같은 판정을 싣는다. 발행을 막지는 않는다 — 결손 483 은 정직한 '본문 미확보' 묶음 카드로 나가고, 사람이 승인 전에 본다.
 - `grm-fda483-ocr-recovery.yml` 예약 실행 실패 — 잡별 이슈 `GRM FDA 483 예약 회수 실패` / `GRM FDA WL 본문 예약 회수 실패`(`automation-warning`). 다음 성공 시 자동 닫힘. WL 잡은 시도 3건 이상 중 절반 넘게 다시 403·5xx 면(러너 차단 의심) 실패로 본다.
@@ -739,7 +739,7 @@ grm-api-intake/
 ├─ fda483_notion_raw_sync.py           # 미소비 Notion 483 행의 빈 raw를 Supabase 본문으로 보충
 ├─ fda483_ocr_backfill.py              # 스캔 483의 관찰 원문 OCR 소급 복구
 ├─ findings_backlog_monitor.py         # 지적사항 번역 격차·검수 대기·추출 격차 임계 감시
-├─ findings_detail_stale_monitor.py    # 483 상세 재번역(stale) 대기 일일 계수 — 3일 넘게 줄지 않으면 이슈(읽기 전용)
+├─ findings_detail_stale_monitor.py    # 483 상세 재번역(stale)·새 상세(pending) 대기 일일 계수 — 3일 넘게 줄지 않거나 7일 넘게 비면 이슈(읽기 전용)
 ├─ findings_classification_audit.py    # 지적사항 분류 표류 읽기 전용 감사
 ├─ findings_exporter.py                # 수집 원문과 선택적 지적사항을 dry-run으로 내보내기
 ├─ findings_notion_export.py           # 실데이터 백필용 Notion Intake 읽기 전용 내보내기
@@ -805,6 +805,7 @@ grm-api-intake/
 │  ├─ migrations/183_findings_not_finding.sql # scope_status 'not_finding'(지적 아님) 가산·findings_exclusions 기록·grm_findings_exclude/unexclude(service_role 전용)
 │  ├─ migrations/203_firm_mfds_timeline.sql # 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline(공개 회수·행정처분·GMP 실사 + 오늘 유효한 적합판정, 사업자번호 미반환) + 삼현제약 별칭 1행
 │  ├─ migrations/211_firm_event_wl_link.sql # 업체 화면 규제 이력 — 받는 회사 이름이 달라 끊기던 경고서한을 같은 실사의 483 에 잇는 표 firm_event_wl_link(같은 FEI·적힌 실사 날짜만, 매일 07:34 KST) + firm_event_timeline 가산(**미적용**, 대표 승인 뒤)
+│  ├─ migrations/212_search_term_daily.sql # 사이트 안 검색어 날짜별 합계(`search_term_daily`: 날짜·언어·검색어·찾은 횟수·누른 횟수·결과 건수, 사람을 알아볼 값·시각 없음, 90일 보관). anon 쓰기 `search_term_bump`(꼴 거르기·하루 상한), 관리자 읽기 `search_term_report`. 화면은 `partials/search_log_js.html`(base.html `[155]` 안) — `render.py` `SEARCH_LOG_ENABLED` 기본 꺼짐, 처리방침 시행 뒤에만 켠다
 │  ├─ migrations/213_findings_ncr_documents.sql # EU·MHRA 부적합 문서의 원문 칸 공개 읽기 RPC(공개 지적이 있는 문서만) — findings_docs_refresh 가 읽어 data/ncr_doc_notes.json 을 쓴다(비어 있으면 화면은 "지적 N건" 그대로)
 │  ├─ migrations/rollback/                 # 운영 적용 뒤 되돌리기 SQL(번호 glob 밖, 적용 담당이 실행) — 203_firm_mfds_timeline_down.sql
 │  ├─ render.py, linkcheck.py, newsletter.py, announce.py(서비스 업데이트 안내 — 주간 삽입 + 독립 공지)
@@ -855,6 +856,7 @@ grm-api-intake/
 │  ├─ data/  (briefs·deltas·library/ 11카탈로그 502건 + library_guideline_meta.json 가이드라인 상태·확인일·대체·분야·용어/조항 연결 + library_currency_report.json 주간 최신성 점검 결과 + library_updates.json 변경 이력·glossary.json 226어 + glossary_cases.json 사례연결 정본(items 177·excluded 49) + glossary_case_curation.json 용어 화면에서 빼거나 앞세울 지적 인용(사람이 읽고 정함) + **glossary_fig_review.json 용어 그림 검토 장부**(redo 다시 그릴 그림·skip 그리지 않기로 한 용어, 사유 — 일일 그림 배치가 읽는다)·guide_content.md + **guide_content_en.md(영문 이용안내 정본 — 번역 파일이 아니라 같은 h2 구조의 다른 정본)**·**about_content.md + about_content_en.md(소개 페이지 /about/ 정본 — 같은 규율)**·**contact.json(이메일 — 빈 값이면 푸터·소개의 링크 미출력. LinkedIn 은 2026-10-11 사이트에서 걷었다)**·quiz_bank.json 61문항(전량 영문 3필드 가산)·announcements/ 서비스 업데이트 안내·**findings_facets.json 분류·국가·기관 모음 페이지 정본**·**findings_detail_en.json 영문 FDA 483 문서 지적의 원문 상세(detail_text, 무절단 — findings_docs_refresh.py 가 anon·지적 id 로 주 1회 갱신·실패 시 지난 파일 유지, 영문 문서 페이지 '구체 내용' 정적 렌더의 정본. 국문 페이지는 종전대로 런타임) + findings_similar.json 문서별 다른 업체의 비슷한 지적(문서당 업체 5곳, findings_docs_refresh.py 가 137 RPC 로 갱신·실패 시 지난 파일 유지 — 문서·업체 페이지 GRM 맥락 블록의 정본) + **findings_clauses.json 문서별 DB 인용 조항(21 CFR 섹션·캐나다 C.02.xxx·식약처 규칙 별표 1·1의2 호, findings_docs_refresh.py 가 189 RPC 로 갱신·실패 시 지난 파일 유지 — 문서 페이지 "이 문서가 인용한 조항"이 본문 cfr_refs 와 합쳐 쓴다)** + findings_docs.json 문서 단위 페이지 정본(3,202문서·지적 21,344건·8MB)**·**i18n/en.json 영어 문구 카탈로그(키=한국어 원문, 정렬 유지·`grm_i18n.py lint` 가 결손/고아 검사)** — 전 링크 실검증 커밋 데이터) · **import_alerts.json(FDA 수입경보 공개 스냅샷 — import_alerts_refresh.py, 없으면 업체 페이지 표시·`/findings/import-alerts/` 목록 생략)** · **mfds_gmp_cert.json(식약처 GMP 적합판정 — 업체와 연결된 판정서만·사업자번호 제외, findings_docs_refresh.py 가 142 공개 RPC 로 주 1회 갱신·실패 시 지난 파일 유지, 한국어 업체 페이지 "식약처 GMP 적합판정 이력" 한 줄의 정본 + `new_firms` 배열 = 지식 그래프 새 업체 노드)** · **fda_citation_firms.json(FDA 지적 조항 × 제조소 집계 — fda_citation_firms_refresh.py, 없으면 업체·조항 페이지 블록 생략)**
 ├─ translations/
 │  ├─ detail_outbox/               # [483 구체 내용] 관찰 상세 원문·국문 배치 → findings.detail_text·detail_text_ko(140). findings_detail_apply.py·grm-findings-detail-apply.yml
+│  ├─ detail_hold.json            # 판독이 깨져 상세를 옮기지 않은 관찰 — finding_id·원문 상세 md5·까닭(원문이 고쳐지면 다시 대기)
 │  ├─ outbox/                      # [FIND-1 M9] 번역 배치 큐(CI가 읽어 Supabase 반영·최신 우선). 미반영 배치만 유지
 │  └─ applied/                     # 반영 완료 배치 아카이브(누적 시 apply 10분 timeout 기아 → 번역 세션이 apply green 확인 후 이동)
 ├─ tests/                          # unittest + pytest (golden·fixtures 포함)
@@ -934,6 +936,7 @@ grm-api-intake/
    ├─ grm-quarantine-release.yml         # [구독] 잘못 격리된 회원 1명 해제 — 수동 실행·기본 미리보기, 서버 동의 기록이 있는 연락처 id 만(`web/quarantine_release.py`)
    ├─ grm-similar-cache-sql-check.yml    # [유사 캐시] 197 갱신의 멈춤 조건(예산·느린 행·바쁨)과 198 계산이 옛 식과 같은 답을 내는지를 격리 PostgreSQL 에서 확인 — PR 경로 필터, 비밀값 없음. 갱신 대상 3,294건·한 바퀴 약 6.3일(회차당 13건, 2026-12-23 한 회차 기준. 197 주석의 2,034행·11일은 낡은 값)
    ├─ grm-ops-center-sql-check.yml       # [운영 센터] 122·123·124·127(시드)·125(결정 쓰기)·126(업무 지시)·128(자동 측정) 를 격리 PostgreSQL 에서 실행 + 뮤테이션 — PR 경로 필터, 비밀값 없음
+   ├─ grm-search-term-sql-check.yml      # [검색어 모으기] 212 를 격리 PostgreSQL 에서 실행(거르기·상한·권한·보관·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-web-deploy.yml, grm-web-publish.yml, grm-delta-bridge.yml, grm-publish-watchdog.yml, grm-schedule-catchup.yml, grm-schedule-failure-issue.yml
    ├─ grm-newsletter-send.yml, grm-watchlist-notify.yml, grm-admin-backend-deploy.yml
    ├─ grm-brief-audit.yml, grm-reconciliation.yml, grm-supabase-keepalive.yml

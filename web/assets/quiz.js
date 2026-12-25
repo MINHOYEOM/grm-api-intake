@@ -269,6 +269,7 @@
     card.setAttribute("data-done", "1");
     card.setAttribute("data-correct", isRight ? "1" : "0");
     var choices = card.querySelectorAll(".qz-choice");
+    var hadFocus = !restoring && card.contains(document.activeElement);  // 잠그면 초점이 body 로 빠진다
     for (var i = 0; i < choices.length; i++) {
       var ci = parseInt(choices[i].getAttribute("data-i"), 10);
       choices[i].disabled = true;
@@ -292,6 +293,8 @@
       verdict.textContent = isRight ? _t("🦉 정답이에요!") : _t("🦉 아쉬워요 — 해설로 근거를 확인해 보세요.");
     }
     if (fb) fb.hidden = false;
+    // 키보드로 답한 사람이 해설과 근거 링크로 바로 이어 가도록 초점을 판정 문장에 둔다.
+    if (hadFocus && verdict) { verdict.tabIndex = -1; verdict.focus({ preventScroll: true }); }
     if (!restoring && card.id) { picks[card.id] = pickedI; savePicks(); }
     updateScore();
   }

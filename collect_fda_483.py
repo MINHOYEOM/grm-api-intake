@@ -39,6 +39,7 @@ ENABLE_FDA_483=true 또는 --sources fda483 일 때 collect_intake.main() 에서
 
 from __future__ import annotations
 
+from collections import Counter
 import json
 import os
 import re
@@ -620,10 +621,27 @@ _BARE_SIGNATURE_RE = re.compile(r"(?-i:SIGNATURE|SIGJ)")
 _FOOTER_NEIGHBOR_WINDOW = 200
 
 
+# [2026-12-24] 관찰 글 속의 기관·문서 이름은 양식 줄이 아니다 — `…by the Kansas Department of Health and
+# Environment`(91871)·`…on the previous FDA-483, Inspectional Observations, dated 12/07/2015`(107324)에서 상세가 잘렸다.
+def _is_form_word_in_prose(text: str, m: "re.Match[str]") -> bool:
+    word = m.group(0)
+    if word == word.upper():
+        return False
+    before, after = text[max(0, m.start() - 60):m.start()], text[m.end():m.end() + 40]
+    if re.match(r"department\b", word, re.I):          # 양식의 부처 이름은 `… and Human Services` 로 이어진다
+        return (not re.match(r"\w*\s*(?:and|&)\s*hum", after, re.I)
+                and bool(re.search(r"\b(?:the|by|of|from|to|with)\s+(?:[A-Z][a-z]+\s+){0,3}$", before)))
+    if re.match(r"inspectional\b", word, re.I):
+        return bool(re.search(r"483\W{0,4}$", before) and re.match(r"\W{0,3}(?:dated|issued)\b", after))
+    return False
+
+
 def _footer_cut(text: str, pos: int = 0, endpos: int | None = None) -> "re.Match[str] | None":
-    """`_FDA483_FOOTER_RE.search` 와 같되, 산문 표제의 맨 SIGNATURE 는 건너뛴다(순수 함수)."""
+    """`_FDA483_FOOTER_RE.search` 와 같되, 산문 표제의 맨 SIGNATURE 와 글 속의 기관·문서 이름은 건너뛴다(순수 함수)."""
     end = len(text) if endpos is None else endpos
     for m in _FDA483_FOOTER_RE.finditer(text, pos, end):
+        if _is_form_word_in_prose(text, m):
+            continue
         if not _BARE_SIGNATURE_RE.fullmatch(m.group(0)):
             return m
         lo, hi = max(0, m.start() - _FOOTER_NEIGHBOR_WINDOW), min(len(text), m.end() + _FOOTER_NEIGHBOR_WINDOW)
@@ -2317,6 +2335,39 @@ def _inspector_confirmed(body: str, name_start: int, title_end: int) -> bool:
             and bool(_INSPECTOR_REVERSE_LINE_RE.search(after)))
 
 
+# [12-24] 수신인란(업체 사람)·시스템 알림 편지 수신인은 실사관이 아니다. 앞쪽 쪽의 `SEE REVERSE`·`DATE ISSUED` 가 200자
+# 안에 있으면 다음 쪽 머리말의 수신인 이름(`Dora K. Vennerly, Pharm.D., Pharmacist In Charge`)이 서명 마커 확증을 받아
+# 학위 후보로 들어갔다(실측 6문서: 120705·98830·133066·91384·107407·186633). 서명란 이름은 FDA 직함(Investigator 등)이
+# 붙으므로 **직함 없이 학위만으로 받은 후보**에만 이 제외를 건다 — 서명란 밖 이름은 넣지 않는 쪽이 기본이다.
+_INSPECTOR_RECIPIENT_LABEL_RE = re.compile(
+    r"WHOM\s+(?:THIS\s+)?RE[A-Za-z.\u25a0 ]{0,8}(?:\s*IS+\S{0,6})?|REPORT\s+I{1,2}S\S{0,6}", re.I)
+_INSPECTOR_RECIPIENT_END_RE = re.compile(r"FIRM[ \t]*NAME|STREET[ \t]*A|CITY,|Sfflf|TYPE[ \t]+ESTAB", re.I)
+_INSPECTOR_RECIPIENT_MAX_SPAN = 200
+_INSPECTOR_LETTER_RE = re.compile(r"Subject:[ \t]*System[ \t]+Notification", re.I)
+_INSPECTOR_LETTER_LEAD = 450                       # 편지 머리(날짜·수신인 주소) — `Subject:` 앞 글자 수
+_INSPECTOR_COMPANY_TITLE_RE = re.compile(
+    r"[\s,.\-]*(?:RPh[\s,.]*)?(?:Pharmacist|O[ \t]?wner|President|CEO\b|Chief\b|General[ \t]+Manager|Vice[ \t]+President"
+    r"|Director|Proprietor|Founder|Chairman)", re.I)
+
+
+def _inspector_recipient_zones(body: str) -> list[tuple[int, int]]:
+    zones: list[tuple[int, int]] = []
+    for m in _INSPECTOR_RECIPIENT_LABEL_RE.finditer(body):
+        end = _INSPECTOR_RECIPIENT_END_RE.search(body, m.end(), m.end() + _INSPECTOR_RECIPIENT_MAX_SPAN)
+        zones.append((m.start(), end.start() if end else m.end() + _INSPECTOR_RECIPIENT_MAX_SPAN))
+    letter = _INSPECTOR_LETTER_RE.search(body)
+    if letter:
+        zones.append((max(0, letter.start() - _INSPECTOR_LETTER_LEAD), len(body)))
+    return zones
+
+
+def _inspector_is_firm_person(body: str, name_start: int, match_end: int, zones: list[tuple[int, int]]) -> bool:
+    """직함 없이 학위만으로 잡힌 후보가 수신인란·편지 수신인이거나 업체 직함(Owner·Pharmacist In Charge…)이 붙었는가."""
+    if any(lo <= name_start < hi for lo, hi in zones):
+        return True
+    return bool(_INSPECTOR_COMPANY_TITLE_RE.match(body, match_end))
+
+
 def _inspector_strip_run(run: str) -> tuple[str, int]:
     """run → (이름, 앞에서 벗겨낸 글자 수). 왼쪽 양식 어휘를 벗기고 끝 토큰의 마침표(이니셜 아님)를 뗀다.
 
@@ -2353,6 +2404,7 @@ def _extract_483_inspectors_detail(text: str) -> tuple[list[str], str]:
     # (위치, 이름) — 서명 칸 이름(직함·학위·전자 양식) 먼저, 전자서명(PIV) 줄은 뒤에. 같은 사람의 두
     # 표기는 앞(인쇄된 이름)이 남는다.
     primary: list[tuple[int, str]] = []
+    zones = _inspector_recipient_zones(body)
     for m in _INSPECTOR_EXT_CANDIDATE_RE.finditer(body):
         name, offset = _inspector_strip_run(m.group("run"))
         if not _valid_inspector_name(name):
@@ -2361,6 +2413,8 @@ def _extract_483_inspectors_detail(text: str) -> tuple[list[str], str]:
         end = m.end("title") if m.group("title") else m.end("degree")
         if not _inspector_confirmed(body, name_start, end):
             continue                                   # 확증 없음 — 산문 오탐 방지
+        if not m.group("title") and _inspector_is_firm_person(body, name_start, end, zones):
+            continue                                   # 수신인란·업체 직함 — 실사관 아님
         primary.append((name_start, name))
     for m in _INSPECTOR_EFORM_RE.finditer(body):
         name, offset = _inspector_strip_run(m.group("run"))
@@ -2602,7 +2656,36 @@ def _resume_after_header_block(seg: str, start: int, est_hint: str, stop_at_head
     return None
 
 
-def _join_483_pages(seg: str, est_hint: str = "") -> str:
+def _body_between_blocks(seg: str, lo: int, fs: int, anchor_end: int, est_hint: str,
+                         new_sentence_ok: bool) -> tuple[int, int, int] | None:
+    """서명란(fs)과 다음 머리말 사이에 낀 본문의 (앞 블록 시작, 본문 시작, 본문 끝). 없으면 None.
+
+    머리말 → 서명란 → 본문 순서의 쪽이 이어지면 앞 쪽 서명란부터 뒤 쪽 머리말까지를 한 경계로 보고
+    그 사이의 한 쪽 본문을 통째로 버렸다(2026-12-24)."""
+    ls = _signer_lines_start(seg, max(lo, fs - _PAGE_BLOCK_WINDOW), seg.rfind("\n", 0, fs) + 1)
+    if ls < lo or _is_prose_line(seg[ls:fs]):
+        ls = fs
+    start = _header_block_start(seg, max(lo, fs - _PAGE_BLOCK_WINDOW), ls, est_hint)
+    body = _footer_block_resume(seg, fs, seg[lo:start].rstrip(), est_hint, mark_from=ls,
+                                new_sentence_ok=new_sentence_ok)
+    if body is None or body >= anchor_end:
+        return None
+    nl = seg.find("\n", anchor_end)
+    eol = len(seg) if nl == -1 else nl + 1
+    header = _header_block_start(seg, body, eol, est_hint)
+    if not body < header < eol:
+        return None
+    inner = _footer_start(seg, body, header)         # 낀 쪽의 서명란 — 남기면 뒤에서 거기까지만 살아남는다
+    if inner is not None:
+        header = max(body, _signer_lines_start(seg, body, max(body, seg.rfind("\n", 0, inner) + 1)))
+    # 서명자 이름·주소 판독 잔재만 있는 자리는 본문이 아니다 — 글줄이 하나는 있어야 한다.
+    real = any(_is_long_prose(ln, 6) and _is_prose_line(ln) and not _BROKEN_SIGNER_RE.search(re.sub(r"\s+", "", ln))
+               and not _GARBLED_NOTICE_RE.search(ln) and not _FORM_483_NOTICE_RE.search(ln)
+               for ln in seg[body:header].splitlines())
+    return (start, body, header) if real else None
+
+
+def _join_483_pages(seg: str, est_hint: str = "", next_follows: bool = False, keep_between: bool = True) -> str:
     """관찰 구간에서 쪽 경계 블록(서명란~다음 쪽 머리말)을 걷어내고 본문을 잇는다(순수 함수).
 
     경계는 **다음 쪽 머리말의 끝**(`TYPE ESTABLISHMENT INSPECTED`)을 닻으로 찾는다 — 쪽 번호
@@ -2626,7 +2709,11 @@ def _join_483_pages(seg: str, est_hint: str = "") -> str:
                 continue
             resume = _resume_after_header_block(seg, hs.end(), est_hint,
                                                 stop_at_heading=not _PAGE_HEADER_START_EXACT_RE.match(hs.group(0)))
-            out.append(seg[cursor:fs])
+            between = keep_between and _body_between_blocks(seg, cursor, fs, hs.end(), est_hint, next_follows)
+            if between:
+                out += [seg[cursor:between[0]], "\n", seg[between[1]:between[2]]]
+            else:
+                out.append(seg[cursor:fs])
             if resume is None:
                 return "".join(out)
             out.append("\n")
@@ -2639,7 +2726,11 @@ def _join_483_pages(seg: str, est_hint: str = "") -> str:
         if fs is None:                       # 마커 없는 머리말 낱말 — 쪽 경계로 보지 않는다
             pos = hdr.end()
             continue
-        out.append(seg[cursor:fs])
+        between = keep_between and _body_between_blocks(seg, cursor, fs, hdr.end(), est_hint, next_follows)
+        if between:
+            out += [seg[cursor:between[0]], "\n", seg[between[1]:between[2]]]
+        else:
+            out.append(seg[cursor:fs])
         nl = seg.find("\n", hdr.end())
         resume = None
         fuzzy = not _PAGE_HEADER_END_EXACT_RE.match(hdr.group(0))
@@ -2673,7 +2764,7 @@ def _join_483_pages(seg: str, est_hint: str = "") -> str:
 #     `…, Investigator` 한 번으로는 쪽 경계로 보지 않는다.
 #   · 블록 뒤 첫 **산문 줄**(소문자 낱말 3개 이상, 서명·양식 고지 아님)이 이어지는 본문다워야 한다:
 #     소문자로 시작(낱말이 쪽에서 끊김)·항목 표지(`c)`·`e)`·`•`·`ii.`)·`Specifically` 류로 시작해야 한다.
-#     대문자 새 문장·양식 뒷면 고지(`The observations of objectionable…`)·회신 편지(`Date: …`·`Dear …`)·
+#     대문자 새 문장(다음 관찰 번호가 이어질 때만 예외, `new_sentence_ok`)·양식 뒷면 고지(`The observations of objectionable…`)·회신 편지(`Date: …`·`Dear …`)·
 #     다음 관찰 표제(`OBSERVATION· 5`)는 붙지 않는다.
 #   · 블록 바로 앞이 머리말(닻 줄부터 서명란까지 산문 줄 없음)이면 머리말도 함께 걷는다.
 # 블록과 재개 줄 사이의 짧은 비산문 줄(표 칸·서명 스탬프 판독 잔재)은 함께 걷힌다.
@@ -2713,13 +2804,83 @@ def _is_prose_line(line: str) -> bool:
     return not (_SIGNER_TITLE_RE.search(s) or _FOOTER_MARK_RE.search(s))
 
 
+# 앞 글이 쉼표·쌍점에서 끊겼다(`Specifically,`) — 다음 쪽 첫 줄은 이 관찰의 이어짐이다.
+_OPEN_ENDED_RE = re.compile(r"[,:;]\s*$")
+
+
+# 대문자 새 문장을 받을 때만 쓰는 되짚기 — 깨진 양식 줄(`Producer of sterile and non-st erile drug`·
+# `Philip ltrei ter, l nveetigator`)은 건너뛰고, 양식 고지·관찰 표제는 이어짐으로 보지 않는다.
+_FORM_VOCAB = ("ADDRESS", "PHONE", "NUMBER", "INSPECTION", "INDIVIDUAL", "REPORT", "ISSUED", "STREET", "COUNTRY",
+               "ESTABLISHMENT", "INSPECTED", "DEPARTMENT", "SERVICES", "ADMINISTRATION", "DISTRICT", "OFFICE",
+               "EMPLOYEE", "SIGNATURE", "REVERSE", "OBSOLETE", "EDITION", "INSPECTIONAL", "OBSERVATIONS")
+_GARBLED_NOTICE_RE = re.compile(
+    r"lists\s+observations|observations\s+made|conditions\s+and\s+practices|front\s+of\s+th|check\s+box|Observations?\s+Annot", re.I)
+# 의료기기용 양식 안내(`Use this check box to generate the required 483 statement on page 1`)의 판독 변형(실측 136642).
+_FORM_483_NOTICE_RE = re.compile(r"\buse\s+t\w+\s+\W?c?he|83\s*\W?\s*.?ta.?\s?.?[e1]m"
+    r"|^\W*\S?\s*for\s+me\S+\s+\S+\s+\S*bs\S+\W*$", re.I)
+_BROKEN_SIGNER_RE = re.compile(
+    r"(?i),?[il1]n?ve[a-z]{1,3}[il1]ga?t[o0]r|microb[il1]olog.{0,2}st|scient[il1]st|regulatoryofficer|fdacenterempl|empl.{0,2}oyeeof|(?-i:CSO)\b")
+
+
+def _broken_form_words(line: str) -> int:
+    """대문자 낱말 가운데 양식 라벨의 판독 변형 수(`OF,.ICE`·`INSP£CTIOM`)."""
+    count = 0
+    for token in re.findall(r"\S{4,}", line):
+        if "REDAC" in token:                         # 가림 표기는 양식 라벨이 아니다(`INSPECTION` 과 닮았다)
+            continue
+        word = re.sub(r"[^A-Z]", "", token.translate(_HEADING_DIGIT_FIX))
+        if len(word) >= 5 and len(word) >= 0.6 * len(token):
+            count += any(abs(len(word) - len(v)) <= 3 and SequenceMatcher(None, word, v).ratio() >= 0.7
+                         for v in _FORM_VOCAB)
+    return count
+
+
+def _prose_words(text: str) -> int:
+    """소문자 낱말 수 — 머리말·서명란은 대부분 대문자라 관찰 글의 양을 잴 때 쓴다."""
+    return len(re.findall(r"(?<![A-Za-z])[a-z]{2,}(?![A-Za-z])", text))
+
+
+def _is_long_prose(line: str, words: int = 8) -> bool:
+    """소문자 낱말이 여덟(`words`) 이상인 글줄 — 뒤에 머리말이 와도 머리말 값 줄이 아니다."""
+    return _prose_words(line) >= words
+
+
+def _is_broken_form_line(lines: list[str], est_hint: str) -> bool:
+    """lines[0] 이 깨진 머리말 값·서명자 줄인가 — 뒤 몇 줄 안에 깨진 양식 라벨이 모여 있어도 그렇다."""
+    line = lines[0]
+    squashed = re.sub(r"[^A-Za-z]", "", line).lower()
+    hint = re.sub(r"[^A-Za-z]", "", est_hint or "").lower()
+    if re.search(r"fdagov|hhsgov|industryinf", squashed):    # 벌어진 `I n dust r y I nfo r mat i on: www.fda. g ov`
+        return True
+    if hint and len(squashed) <= len(hint) + 4 and SequenceMatcher(
+            None, squashed, hint[:len(squashed)]).ratio() >= 0.8:
+        return True
+    if re.match(r"(?i)\W*[il1]\w{2,4}[a-z]{1,4}ry\s+[il1]n\S+", line):    # `lndustry lnformation: www.fda…`
+        return True
+    if len(line.strip()) < 80 and _BROKEN_SIGNER_RE.search(re.sub(r"\s+", "", line)):
+        return True
+    near = [_broken_form_words(ln) for ln in lines[1:] if ln.strip()][:8]
+    return (_broken_form_words(line) >= 2 or sum(near[:_HEADER_VALUE_LOOKAHEAD]) >= 2
+            or sum(near) >= 4)
+
+
+def _starts_with_title(lines: list[str]) -> bool:
+    """첫 문장 바로 뒤가 `Specifically,` 인가 — 표제가 앞선 **다른 관찰**의 시작이다(실측 97132·100127)."""
+    text = " ".join(ln.strip() for ln in lines[:8])
+    m = re.search(r"[.!?]\s+", text)
+    return bool(m and re.match(r"Specifically\b", text[m.end():]))
+
+
 def _footer_block_resume(text: str, fs: int, before: str, est_hint: str,
-                         mark_from: int | None = None) -> int | None:
+                         mark_from: int | None = None, new_sentence_ok: bool = False) -> int | None:
     """서명란 시작(fs) 뒤 본문 재개 줄의 시작 위치. 확신 조건을 못 넘으면 None.
 
     마커 종류는 `mark_from`(서명란 블록 맨 윗줄, 기본 fs)부터 센다 — [11-26 191183] 첫 잘림 마커가
     `FORM FDA` 이고 그 위 줄들(`SEE` / 이름 / `REVERSE OF` / 이름 / `THIS PAGE`)이 서명란인 쪽에서,
-    fs 부터만 세면 마커가 1종뿐이라 잇지 못하고 관찰이 그 쪽 끝에서 잘렸다."""
+    fs 부터만 세면 마커가 1종뿐이라 잇지 못하고 관찰이 그 쪽 끝에서 잘렸다.
+
+    `new_sentence_ok`: 대문자로 시작하는 새 문장(`Your firm has failed…`)도 받는다 — 부르는 쪽이 다음
+    관찰 번호로 이 관찰의 이어짐임을 확인했을 때만 켠다."""
     end = min(len(text), fs + _FOOTER_JOIN_WINDOW)
     p = text.find("\n", fs)
     while p != -1 and p < end:
@@ -2735,7 +2896,17 @@ def _footer_block_resume(text: str, fs: int, before: str, est_hint: str,
                 return None
             # 대문자로 시작하는 새 문장은 받지 않는다 — 앵커를 잃은 **다음 관찰 표제**(실측 90268
             # `Compliant records are deficient…`)가 앞 관찰 상세에 붙는 것을 막는다.
-            return p + 1 if _CONTINUATION_START_RE.match(line) else None
+            if _FORM_483_NOTICE_RE.search(line):
+                p = nxt                              # 머리말 안의 의료기기용 안내 줄(136642) — 본문은 그 뒤다
+                continue
+            if _CONTINUATION_START_RE.match(line):
+                return p + 1
+            rest = text[p + 1:end].splitlines()
+            if not new_sentence_ok or _GARBLED_NOTICE_RE.search(line) or _starts_with_title(rest):
+                return None
+            if _is_resume_line(line, est_hint) and (_is_long_prose(line) or not (
+                    _is_page_header_value_line(rest, 0) or _is_broken_form_line(rest, est_hint))):
+                return p + 1
         p = nxt
     return None
 
@@ -2764,7 +2935,7 @@ def _signer_lines_start(text: str, lo: int, ls: int) -> int:
     return max(best, lo)
 
 
-def _header_block_start(text: str, lo: int, fs: int) -> int:
+def _header_block_start(text: str, lo: int, fs: int, est_hint: str = "") -> int:
     """서명란(fs) 바로 앞이 머리말이면 머리말 첫 줄의 시작, 아니면 fs."""
     starts = [m.start() for m in _PAGE_HEADER_START_RE.finditer(text, lo, fs)]
     ends = [m.start() for m in _PAGE_HEADER_END_RE.finditer(text, lo, fs)]
@@ -2772,7 +2943,13 @@ def _header_block_start(text: str, lo: int, fs: int) -> int:
         return fs
     anchor = starts[-1] if starts else ends[-1]      # 머리말 첫 줄이 잡히면 거기부터
     ls = text.rfind("\n", 0, anchor) + 1
-    if any(_is_prose_line(ln) for ln in text[ls:fs].splitlines()):
+    lines = text[ls:fs].splitlines()
+    # 글자 사이가 벌어진 머리말 값(`Executi ve Di rector of Pl ant Operat i ons`·`Produc er of St eril e Drugs`,
+    # 실측 99908)은 소문자 낱말이 여럿이어도 본문이 아니다 — 뒤에 양식 라벨이 또 오거나 시설 유형과 같다.
+    # 소문자 낱말이 여섯 이상이거나 마침표로 끝나는 줄에는 이 예외를 주지 않는다(관찰 글을 걷지 않게).
+    if any(_is_prose_line(ln) and (_is_long_prose(ln, 6) or ln.rstrip().endswith(".") or not (
+            _is_page_header_value_line(lines, i) or _is_header_value_line(ln, est_hint)
+            or _looks_like_est_value(ln, est_hint))) for i, ln in enumerate(lines)):
         return fs                                    # 머리말과 서명란 사이에 본문이 있다 — 머리말만 따로 둔다
     prev_ls = text.rfind("\n", 0, max(0, ls - 1)) + 1  # 깨진 `DEPART!\fi:NT OF HEALTH …` 윗줄
     if ls > lo and re.search(r"(?-i:HEAL|SERVI|DEPAR)", text[prev_ls:ls]) and prev_ls >= lo:
@@ -2780,10 +2957,14 @@ def _header_block_start(text: str, lo: int, fs: int) -> int:
     return ls
 
 
-def _join_footer_pages(seg: str, est_hint: str = "") -> str:
+def _join_footer_pages(seg: str, est_hint: str = "", next_follows: bool = False) -> str:
     """`_join_483_pages` 가 못 이은 쪽 경계(머리말 닻 없음·서명란 뒤 머리말)를 잇는다(순수 함수).
     확신 조건을 못 넘는 첫 서명란에서 멈추고 나머지는 그대로 둔다(뒤의 `_clean_observation_chunk` 가
-    그 서명란에서 자른다 = 종전 동작)."""
+    그 서명란에서 자른다 = 종전 동작). 다만 그 서명란 바로 앞이 머리말이면 머리말 앞에서 끝낸다.
+
+    [2026-12-24] 머리말 → 서명란 → 본문 순서의 쪽에서 본문이 `Your firm has failed…` 처럼 대문자 새 문장이면
+    잇지 못했다(실측 107324 obs2·107854). `next_follows`(다음 관찰 번호가 바로 이어진다 = 이 구간에 잃어버린
+    표제가 없다)이거나 앞 글이 쉼표·쌍점에서 끊겼을 때만 잇는다."""
     out: list[str] = []
     cursor = 0
     while True:
@@ -2801,10 +2982,16 @@ def _join_footer_pages(seg: str, est_hint: str = "") -> str:
             ls = fs                                   # 서명란이 본문 줄 끝에 붙은 꼴 — 줄 앞은 본문
         else:
             ls = _signer_lines_start(seg, max(cursor, fs - _PAGE_BLOCK_WINDOW), ls)
-        start = _header_block_start(seg, max(cursor, fs - _PAGE_BLOCK_WINDOW), ls)
+        start = _header_block_start(seg, max(cursor, fs - _PAGE_BLOCK_WINDOW), ls, est_hint)
         before = seg[cursor:start].rstrip()
-        resume = _footer_block_resume(seg, fs, before, est_hint, mark_from=ls)
+        has_header = start < ls
+        resume = _footer_block_resume(
+            seg, fs, before, est_hint, mark_from=ls,
+            new_sentence_ok=next_follows or bool(_OPEN_ENDED_RE.search(before)))
         if resume is None:
+            if has_header:                            # 뒤는 서명란에서 잘린다 — 머리말만 남기지 않는다
+                out.append(seg[cursor:start])
+                return "".join(out)
             break
         out.append(seg[cursor:start])
         out.append("\n")
@@ -2886,24 +3073,77 @@ def trim_detail_tail(detail: str) -> str:
     return d
 
 
+def _word_counts(text: str) -> Counter[str]:
+    return Counter(re.findall(r"[a-z0-9]+", (text or "").lower()))
+
+
+# 양식 머리의 고지문(`This document lists observations made by the FDA representative(s) … phone number and
+# address above.`)이 관찰 글 한가운데 끼어 판독된 꼴(139665 obs8) — 처음과 끝이 다 있을 때만 걷는다.
+_INLINE_NOTICE_RE = re.compile(
+    r"Th\w{1,2}\s+document\s+lists\s+observations\s+made\s+by\b.{200,900}?phone\s+number\s+and\s+address\s+above\s*\.?",
+    re.I | re.S)
+
+
+def _is_lost_prose(fragment: str) -> bool:
+    """빠진 토막이 관찰 글인가 — 소문자 낱말이 넷 이상이고 전체의 40% 이상이며 양식 낱말이 섞이지 않았다."""
+    lower = len(_LOWER_WORD_RE.findall(fragment))
+    return (lower >= 4 and lower >= 0.4 * len(fragment.split()) and not _FORM_NOTICE_SKIP_RE.search(fragment)
+            and not _FOOTER_MARK_RE.search(fragment) and not gf._FDA483_LABEL_RE.search(fragment)
+            and not _BROKEN_SIGNER_RE.search(re.sub(r"\s+", "", fragment)) and _broken_form_words(fragment) < 2)
+
+
 def _full_observation_detail(seg: str, deficiency: str, old_detail: str,
-                             hints: dict[str, str]) -> str:
-    """쪽 넘김을 이은 상세. 표제가 종전과 다르거나 종전 상세로 시작하지 않으면 종전 상세를
-    돌려준다(종전 상세 꼬리의 서명란 이름·양식 낱말만 지운다)."""
+                             hints: dict[str, str], next_follows: bool = False) -> str:
+    """쪽 넘김을 이은 상세. 표제가 종전과 다르거나 종전 상세의 글이 빠지면 종전 상세를
+    돌려준다(종전 상세 꼬리의 서명란 이름·양식 낱말만 지운다).
+
+    [2026-12-24] 종전엔 새 상세가 종전 상세의 앞 80자로 시작해야만 받았다. 종전 상세가 다음 쪽 머리말로
+    시작하면 제대로 이은 글을 버리고 머리말을 남겼다(실측 107324·100419). 이제 종전 상세에서 빠진 낱말이
+    모두 **걷어낸 쪽 경계 블록의 낱말**이면 받는다 — 관찰 글은 하나도 빠지지 않는다."""
     est = hints.get("establishment_type", "")
-    joined = _join_footer_pages(_join_483_pages(_skip_pagebreak_block(seg), est), est)
-    chunk = _clean_observation_chunk(joined)
-    chunk = gf.strip_fda483_page_header(chunk, **hints)
-    head, detail = _first_sentence(chunk)
-    detail = trim_detail_tail(_clean_observation_detail(detail))
-    detail = gf.strip_fda483_page_header(detail, **hints)
+    original = _skip_pagebreak_block(seg)
+    notices = _INLINE_NOTICE_RE.findall(original)
+    source = _INLINE_NOTICE_RE.sub("\n", original)
+
+    def build(keep_between: bool, text: str) -> tuple[str, str, str]:
+        joined = _join_footer_pages(_join_483_pages(text, est, next_follows, keep_between), est, next_follows)
+        chunk = gf.strip_fda483_page_header(_clean_observation_chunk(joined), **hints)
+        head, detail = _first_sentence(chunk)
+        cleaned = gf.strip_fda483_page_header(trim_detail_tail(_clean_observation_detail(detail)), **hints)
+        short = " ".join(detail.split())
+        if not cleaned and (old_detail or "").strip() and _is_prose_line(short):
+            cleaned = short                          # 머리말을 걷으니 짧은 한 문장만 남았다 — 지우지 않는다
+        return joined, head, cleaned
+
+    joined, head, detail = build(True, source)
+    plain = build(False, source)
+    if joined != plain[0] and _prose_words(detail) < _prose_words(plain[2]):
+        joined, head, detail = plain                 # 끼운 글의 판독 잔재에서 뒤가 잘렸다 — 끼우지 않은 쪽이 온전하다(195406)
+    if notices:                                      # 고지를 걷은 탓에 다음 쪽을 못 이었으면 걷지 않은 쪽을 쓴다(82039)
+        whole = build(True, original)
+        if any(_is_lost_prose(x) for x in lost_483_text([{"detail": whole[2]}], [{"detail": detail}])):
+            joined, head, detail = whole
     norm_old = trim_detail_tail(old_detail)
     norm_new = re.sub(r"\s+", " ", detail or "").strip()
-    same_head = strip_leading_observation_noise(head) == deficiency
-    probe = norm_old[:min(len(norm_old), 80)]
-    if not same_head or not norm_new.startswith(probe) or len(norm_new) < len(norm_old):
-        return norm_old if (old_detail or "").strip() else old_detail
-    return detail
+    if (not norm_old and deficiency and not re.search(r"[.!?:]$", deficiency)
+            and strip_leading_observation_noise(head).startswith(deficiency + " ")):
+        # 표제가 쪽 끝에서 끊겼다(196274 obs4 `… none ofthe@`) — 표제는 그대로 두고 다음 쪽의 나머지를 상세로 남긴다.
+        rest = strip_leading_observation_noise(head)[len(deficiency):].strip()
+        return f"{rest} {norm_new}".strip()
+    if strip_leading_observation_noise(head) == deficiency:
+        probe = norm_old[:min(len(norm_old), 80)]
+        if norm_new.startswith(probe) and len(norm_new) >= len(norm_old):
+            return detail
+        # 걷어낸 줄 가운데 긴 글줄(양식 고지 제외)은 머리말이 아니다 — 그 낱말이 빠졌으면 받지 않는다.
+        removed = Counter(source.splitlines()) - Counter(joined.splitlines())
+        page_block = _word_counts("\n".join(
+            [ln for ln in removed.elements() if not _is_long_prose(ln) or _FORM_NOTICE_SKIP_RE.search(ln)] + notices))
+        lost = (_word_counts(norm_old) - _word_counts(norm_new)) - page_block
+        if any(_is_lost_prose(x) for x in lost_483_text([{"detail": norm_old}], [{"detail": norm_new}])):
+            return norm_old                      # 낱말은 다른 자리에도 있지만 글 토막이 빠졌다(82039 obs44)
+        if not lost or (not norm_new and set(lost) <= {"specifically"}):
+            return detail
+    return norm_old if (old_detail or "").strip() else old_detail
 
 
 def _finalize_detail(detail: str) -> str:
@@ -2991,6 +3231,86 @@ def _alpha_count(text: str) -> int:
     return len(re.sub(r"[^A-Za-z]", "", text or ""))
 
 
+# [2026-12-25] 표제 줄 바로 뒤가 본문이 아닌 두 꼴에서 관찰이 소리 없이 사라졌다(저장된 전문 24문서 재분리 실측):
+#   ① 표제가 쪽 맨 아래에 걸려 서명란 조각(`SEE⏎&⏎AL⏎4`·`SATEISSED`)과 다음 쪽 머리말이 먼저 온다.
+#      `_skip_pagebreak_block` 은 푸터가 표제 **바로** 뒤에서 시작할 때만 건너뛴다(196546·195249·116191).
+#   ② 표제와 본문 사이에 가림 상자 조각(`.`·`oe`·`(b) (4)`) 줄이 낀다(196715·115338·107880).
+# 표제를 못 읽어 **버려질 행에만** 쓴다 — 지금 나오는 행은 이 함수에 닿지 않는다.
+_READABLE_HEAD_SCAN_LINES = 90          # 쪽 머리말 한 벌(실측 최장 60줄 안팎) + 여유
+_READABLE_HEAD_LABEL_TAIL = 30            # 마지막 양식 라벨 뒤 이 줄 수 안에서 본문이 시작해야 한다
+_JUNK_LINE_MAX_ALPHA = 14
+_LEADING_ENUM_RE = re.compile(r"\s*(?:[A-Za-z]|[IVXivx]{1,4}|\d{1,2})[.)]\s+(?=[A-Z])")
+# 제목 한 문장에 섞이면 양식 값이다 — 전화·우편번호·날짜·전자우편.
+_TITLE_FORM_VALUE_RE = re.compile(
+    r"\bTHIS\s+PAGE\b|CITY,\s*STATE|\bwww\.|\bcso\b|\bINSPECTED\b|\(\d{3}\)\s*\d{3}|\b[A-Z]{2}\s+\d{5}\b|fda\.gov|\w@\w+\.|\bInvestigator\b|Drug\s+Administration\b|^\S+\s+\S+,\s+\S*(?:President|Officer)", re.I)
+# 시설 유형 값만 있는 줄(`Out sourc ing Fa c ility`·`Drug and Cosmet ic Manufact urer`) — 판독이 낱말을 쪼개므로
+# 빈칸을 없애고 본다(실측 185964·189925·181933·182102). 이걸 제목 앞에 붙이면 안 된다.
+_FACILITY_TYPE_LINE_RE = re.compile(
+    r"(?:outsourcingfacility|producerof[a-z\-,/&]{4,70}|[a-z\-,/&]{0,50}(?:manufacturer|repackager|relabeler|laboratory|pharmacy))", re.I)
+_READABLE_TITLE_MAX_SYMBOLS = 1         # 가림 상자 자국 하나까지. 둘부터는 판독이 깨진 글(195499 관찰 4·5)
+_READABLE_TITLE_MAX_FRAGMENTS = 0.15
+_FORM_VALUE_LINE_RE = re.compile(
+    r"\bInvestigators?\b|\bManufacturer\b|\bSigned\b|\bReport(?:ed)?\s+Issued\b|\bOfficer\b|\bPresident\b"
+    r"|\bDirector\b|\bManager\b|fda\.gov|\bPrevious\s+Edition\b|\bcheck\s+box\b|\bmedical\s+device\s+observations\b"
+    r"|\brequired\s+483\s+statement\b", re.I)
+
+
+# `C. Observation 14 of the Form FDA 483 dated … was not corrected`(196514) — 문장 경계 뒤라 ③ 을 통과했다.
+# 이 하나가 정상 경로의 유일한 행이 되어, 진짜 번호 목록 1~13 이 회수 경로에 닿지 못했다.
+_XREF_AFTER_RE = re.compile(r"\s+(?:of|from|on|in)\s+(?:the|your|this|a|our)\b(?=[^.]{0,60}(?:483|inspection|dated))")
+
+
+def _readable_head_offset(seg: str) -> int | None:
+    """버려질 관찰 구간에서 본문이 실제로 시작하는 자리. 확신이 없으면 None(순수 함수).
+
+    건너뛰는 줄은 양식 칸·값이거나 글자가 거의 없는 조각이어야 한다 — 관찰 글을 건너뛰게 되면 포기한다."""
+    lines = seg.splitlines(keepends=True)[:_READABLE_HEAD_SCAN_LINES]
+    offset, filled, last_label = 0, 0, -1
+    for i, line in enumerate(lines):
+        here, offset = offset, offset + len(line)
+        text = line.strip()
+        if not text:
+            continue
+        filled += 1
+        if (gf._FDA483_LABEL_RE.search(text) or _PAGE_HEADER_START_RE.search(text)
+                or _PAGE_HEADER_END_RE.search(text) or _FORM_BOILERPLATE_RE.search(text)):
+            last_label = filled
+            continue
+        lower = len(_LOWER_WORD_RE.findall(text))
+        if ((_FORM_VALUE_LINE_RE.search(text) and lower < 8) or _is_page_header_value_line(lines, i)
+                or _FACILITY_TYPE_LINE_RE.fullmatch(re.sub(r"\s+", "", text))):
+            continue
+        enum = _LEADING_ENUM_RE.match(line)
+        start = here + (enum.end() if enum else len(line) - len(line.lstrip()))
+        if lower >= 2 and seg[start].isupper():
+            head, _ = _first_sentence(re.sub(r"\s+", " ", seg[start:start + 3000]))
+            if _readable_title(head):
+                far = last_label >= 0 and filled - last_label > _READABLE_HEAD_LABEL_TAIL
+                return None if far else start
+        if not _next_label_near(lines, i) and (_is_lost_prose(text) or (
+                last_label < 0 and _alpha_count(text) > _JUNK_LINE_MAX_ALPHA)):
+            return None                          # 관찰 글일 수 있는 줄 — 건너뛰면 글이 사라진다
+    return None
+
+
+def _readable_title(head: str) -> bool:
+    """양식 값이 섞이지 않은, 끝까지 읽히는 한 문장인가."""
+    # 절차서 번호(`SOP# 3.020`)와 빈칸 밑줄은 깨짐이 아니다(135414 관찰 6).
+    symbols, fragments = _deficiency_garble(re.sub(r"[#_]|\d[\d./]*", "", _strip_redaction_markers(head)))
+    if symbols > _READABLE_TITLE_MAX_SYMBOLS or fragments > _READABLE_TITLE_MAX_FRAGMENTS:
+        return False
+    return (_is_publishable_deficiency(head) and not _FORM_BOILERPLATE_RE.search(head)
+            and not gf._FDA483_LABEL_RE.search(head) and not _TITLE_FORM_VALUE_RE.search(head)
+            and len(_LOWER_WORD_RE.findall(head)) >= 2 and _filled_title_ok(head))
+
+
+def _next_label_near(lines: list[str], i: int) -> bool:
+    """이 줄이 서명란·머리말 조각인가 — 뒤 몇 줄 안에 양식 라벨이 온다."""
+    near = "\n".join(lines[i + 1:i + 12])
+    return bool(_PAGE_HEADER_START_RE.search(near) or _FORM_BOILERPLATE_RE.search(near)
+                or gf._FDA483_LABEL_RE.search(near) or _FOOTER_MARK_RE.search(near))
+
+
 def _select_observation_anchors(body: str, matches: list[re.Match[str]]) -> list[re.Match[str]]:
     """`OBSERVATION N` 매치 중 **진짜 항목 표제**만 남긴다(순수 함수).
 
@@ -3046,6 +3366,8 @@ def _select_observation_anchors(body: str, matches: list[re.Match[str]]) -> list
         before = body[max(0, m.start() - _XREF_LOOKBEHIND):m.start()]
         if _XREF_PREFIX_RE.search(before) and not _XREF_FORMPRINT_RE.search(before):
             continue                                   # ① 문장 속 상호참조
+        if _XREF_AFTER_RE.match(body, m.end()):
+            continue                                   # ④ `Observation 14 of the Form FDA 483 dated …`
         nxt = matches[i + 1].start() if i + 1 < len(matches) else len(body)
         after = body[m.end():nxt]
         if _LINE_HEAD_DOT_RE.match(after) and _at_line_start(body, m.start()):
@@ -3058,6 +3380,10 @@ def _select_observation_anchors(body: str, matches: list[re.Match[str]]) -> list
             fragment_ok[i] = (not lower_enum and first.isupper()
                               and _alpha_count(frag_head) >= _HEADING_MIN_ALPHA
                               and not _MID_SENTENCE_BEFORE_RE.search(before))
+            if (not fragment_ok[i] and _at_line_start(body, m.start())
+                    and not _MID_SENTENCE_BEFORE_RE.search(before)
+                    and re.match(r"[ \t]*[.:]?[ \t]*\n", after)):
+                fragment_ok[i] = _readable_head_offset(after) is not None
             continue
         first_alpha = next((c for c in head if c.isalpha()), "")
         if (first_alpha and first_alpha.islower()
@@ -3142,8 +3468,9 @@ def _extract_483_observations_from_text(
     scoped = _scope_to_observation_list(body)
     primary = _observations_from_anchors(
         _cut_at_annotations(scoped),
-        lambda s: _with_gap_heading_anchors(s, _with_glyph_first_anchor(
+        lambda s: _with_missing_number_anchors(s, _with_gap_heading_anchors(s, _with_glyph_first_anchor(
             s, _select_observation_anchors(s, list(_OBS_RE.finditer(s))))),
+            hints, _is_publishable_deficiency, fragment_heads=True),
         hints,
         gate=_is_publishable_deficiency,
         fragment_heads=True,
@@ -3213,6 +3540,226 @@ def _with_gap_heading_anchors(body: str, anchors: list[re.Match[str]]) -> list[r
     return out
 
 
+# [2026-12-24 #2241] 빠진 번호 자리의 깨진 표제. 스캔 글자층은 표제 낱말을 `OBSERVATlON 4`·`OBSERV,\TIO~ 8`·
+# `OB·SERVATION 6` 으로, 번호 목록은 `54.There`·`23, The` 로 읽는다. 정상 앵커가 못 읽으면 그 관찰이 앞 관찰
+# 상세에 통째로 붙거나(중간·끝) 버려졌다(첫 앵커 앞).
+# 나누는 조건(전부): ① 이미 잡힌 앵커 사이·앞·뒤에서 **빠진 번호** ② 줄 머리의 표제 줄(문장 속 참조 아님)
+# ③ 나눴을 때 그 관찰이 읽히는 표제의 행으로 나오고 앞 관찰 행도 그대로 남는다
+# ④ 나눈 두 행의 글이 나누기 전보다 줄지 않는다(표제 줄·쪽 머리말 몫만 허용) — 하나라도 아니면 종전대로 둔다.
+# 2026-12-24 전문 2,015건 옛·새 비교: 사라진 행 0(표는 PR 본문).
+_HEADING_WORD = "OBSERVATION"
+_HEADING_WORD_MIN_RATIO = 0.72
+_HEADING_LINE_RE = re.compile(
+    r"(?m)^[ \t]*(?P<word>\S[^\n]{5,17}?)[ \t]*[#.:\-]{0,2}[ \t]*"
+    r"(?P<num>(?<![0-9A-Za-z|])[0-9Il|][ \t]?[0-9Il|]?|(?<=[Nn])\d{1,2})[ \t]*[.:]?[ \t]*$")
+# 표제 낱말이 두 줄로 갈리고 가운데가 빠진 꼴(실측 196551 `O⏎TION 4` — 관찰 4 가 관찰 3 상세에 붙었다). 글자가 너무
+# 적어 닮은 정도로는 못 가리므로 앞 줄이 `OBSERVATION` 의 머리, 다음 줄이 꼬리 + 번호**뿐**이고, 번호가 바로 다음
+# 빠진 번호이며 뒤에 멀쩡한 표제가 더 있을 때만(앵커 사이) 받는다.
+_SPLIT_HEADING_RE = re.compile(
+    r"(?m)^[ \t]*(?P<head>O(?:B(?:S(?:E(?:R(?:V(?:A(?:T(?:IO?)?)?)?)?)?)?)?)?)[ \t]*\n[ \t]*(?P<tail>[A-Z]{0,7}TION|ION|ON|N)[ \t]*[#.:\-]?[ \t]*"
+    r"(?P<num>\d{1,2})[ \t]*[.:]?[ \t]*$")
+# 앞 관찰의 글이 `…manufacture of` 처럼 끊긴 채 표제가 온다(196551) — 갈린 표제에서는 of·and 를 참조로 보지 않는다.
+_SPLIT_XREF_BEFORE_RE = re.compile(r"\b(?:refer\s+to|see|per|in|under)\s*[\r\n]+\s*$", re.I)
+_HEADING_DIGIT_FIX = str.maketrans({"0": "O", "5": "S", "8": "B", "1": "I", "$": "S"})
+_HEADING_TRAILING_JUMP_MAX = 3      # 마지막 앵커 뒤에서 건너뛰어도 되는 번호 폭
+# 번호 목록(③)에서 마침표 뒤 공백이 없거나 마침표가 쉼표로 읽힌 항목 — 줄 머리에서만.
+_NUMBERED_GAP_RE = re.compile(r"(?m)^[ \t]*(?P<num>\d{1,2})(?:\.(?=[A-Z][A-Za-z ])|,[ \t]+(?=[A-Z][A-Za-z ]))")
+
+
+# 끼운 관찰의 표제가 읽히는가 — 멀쩡한 낱말의 비율. 실측 새 행은 0.43 이하(양식 머리말·판독 불능 3건)와
+# 0.62 이상으로 갈린다(기존 행 11,158개 중 0.6 미만 13개).
+_FILLED_TITLE_MIN_CLEAN = 0.6
+_CLEAN_WORD_RE = re.compile(r"[\"'(\[“‘]*[A-Za-z][A-Za-z/'’\-]*[\"')\].,;:”’]*")
+# FDA 가 스스로 물린 관찰(실측 128709 관찰 5 "…observation was entered in error") — 지적으로 세우지 않는다.
+_WITHDRAWN_OBS_RE = re.compile(r"\bentered\s+in\s+error\b", re.I)
+# 시정 약속 주석 `Obsenration 2: Promised to correct.` 의 본문 — 관찰 표제가 아니다(실측 77380).
+_ANNOTATION_TITLE_RE = re.compile(
+    r"\s*(?:Promised\s+to\s+correct|(?:Reported\s+)?Corrected\b.{0,20}\bverified|Under\s+consideration)\b", re.I)
+
+
+def _filled_title_ok(title: str) -> bool:
+    if _WITHDRAWN_OBS_RE.search(title) or _ANNOTATION_TITLE_RE.match(title):
+        return False
+    words = _strip_redaction_markers(title).split()
+    clean = sum(1 for w in words if _CLEAN_WORD_RE.fullmatch(w))
+    return bool(words) and clean / len(words) >= _FILLED_TITLE_MIN_CLEAN
+
+
+# 나누면서 없어져도 되는 글자 수(영숫자). 실측 표제 줄·쪽 머리말은 110자 이하, 본문이 끊긴 76169 는 959자.
+_FILLED_TEXT_LOSS_MAX = 200
+
+
+# 회사가 관찰을 옮겨 적고 답을 붙인 회신 편지(`Example Group Response:`·`Observation 3 response:`)도 483 자료로
+# 올라온다(실측 80072·80094·91684·92107). 여기서 관찰을 나누면 회사의 답이 FDA 관찰 상세가 된다.
+_FIRM_RESPONSE_LINE_RE = re.compile(r"^[^\n:]{0,40}\bresponse[ \t]*:", re.I | re.M)
+_FIRM_RESPONSE_MIN_LINES = 3
+
+
+def is_firm_response_letter(text: str) -> bool:
+    """전문이 FDA 483 이 아니라 회사 답변서인가 — 줄 머리 `… Response:` 가 세 번 이상 나온다(순수 함수)."""
+    return len(_FIRM_RESPONSE_LINE_RE.findall(text or "")) >= _FIRM_RESPONSE_MIN_LINES
+
+
+_LOST_TEXT_SHINGLE = 4
+
+
+def lost_483_text(old_rows: list[dict[str, str]], new_rows: list[dict[str, str]]) -> list[str]:
+    """옛 관찰(표제+상세)의 글 가운데 새 관찰 어디에도 없는 토막들(순수 함수).
+
+    관찰을 다시 나누거나 상세를 다시 만들 때 지켜야 할 약속: 표제 줄과 쪽 머리말·서명란 말고는 하나도 없어지지
+    않는다(106375 에서 약 700자가 사라졌다). 네 낱말 묶음으로 견주므로 다른 자리의 같은 낱말에 속지 않는다."""
+    def words(row: dict[str, str]) -> list[str]:
+        return re.findall(r"[^\W_]+", f"{row.get('deficiency') or ''} {row.get('detail') or ''}")
+
+    size = _LOST_TEXT_SHINGLE
+    have = set()
+    for row in new_rows:
+        low = [w.lower() for w in words(row)]
+        have.update(tuple(low[i:i + size]) for i in range(max(1, len(low) - size + 1)))
+    lost: list[str] = []
+    for row in old_rows:
+        raw = words(row)
+        low = [w.lower() for w in raw]
+        covered = [False] * len(low)
+        for i in range(max(1, len(low) - size + 1)):
+            if tuple(low[i:i + size]) in have:
+                covered[i:i + size] = [True] * len(covered[i:i + size])
+        run: list[str] = []
+        for word, ok in [*zip(raw, covered), ("", True)]:
+            if not ok:
+                run.append(word)
+            elif run:
+                lost.append(" ".join(run))
+                run = []
+    return lost
+
+
+def _row_chars(row: dict[str, str] | None) -> int:
+    return len(_NON_WORD_RE.sub("", f"{row['deficiency']}{row['detail']}")) if row else 0
+
+
+class _FilledAnchor:
+    """re.Match 대신 끼우는 앵커 — 번호를 고쳐 읽은 값으로 돌려준다(`l2` → 12)."""
+
+    def __init__(self, number: int, start: int, end: int) -> None:
+        self._number, self._start, self._end = str(number), start, end
+
+    def group(self, _index: int = 0) -> str:
+        return self._number
+
+    def start(self) -> int:
+        return self._start
+
+    def end(self) -> int:
+        return self._end
+
+
+def _heading_line_number(m: re.Match[str]) -> int | None:
+    """표제 줄 후보의 낱말이 `OBSERVATION` 의 깨진 꼴이면 번호, 아니면 None."""
+    if _OBS_RE.search(m.group(0)):
+        return None                              # 멀쩡한 표제 — 정상 앵커가 이미 판정했다
+    word = re.sub(r"[^A-Z]", "", m.group("word").translate(_HEADING_DIGIT_FIX).upper())
+    if not 7 <= len(word) <= 13 or sum(ch in word for ch in "BSV") < 2:
+        return None                              # `Operational 4` 같은 산문 낱말
+    if SequenceMatcher(None, word, _HEADING_WORD).ratio() < _HEADING_WORD_MIN_RATIO:
+        return None
+    return int(re.sub(r"\s", "", re.sub(r"[Il|]", "1", m.group("num"))))
+
+
+def _split_heading_number(m: re.Match[str]) -> int | None:
+    """두 줄로 갈린 표제의 번호. 뒷줄이 `OBSERVATION` 의 꼬리가 아니면 None."""
+    head, tail = m.group("head"), m.group("tail")
+    if len(tail) < 4 and head + tail != _HEADING_WORD:
+        return None                              # 짧은 꼬리(`OBSERVATI⏎ON 3`, 113271)는 이어 붙여 꼭 맞을 때만
+    if not _HEADING_WORD.endswith(tail) or len(head) + len(tail) > len(_HEADING_WORD):
+        return None                              # `O⏎SECTION 4` 같은 다른 낱말
+    return int(m.group("num"))
+
+
+def _anchor_number(anchor: Any) -> int:
+    """앵커 번호. 맨 앞 글리프 표제(`OBSERVATION |`)는 언제나 1번이다(_OBS_GLYPH_NUM_RE 주석)."""
+    value = str(anchor.group(1))
+    return int(value) if value.isdigit() else 1
+
+
+def _missing_number_anchors(
+    body: str, anchors: list[Any], pattern: re.Pattern[str],
+    number_of: Callable[[re.Match[str]], int | None], *, interior_only: bool,
+    xref_before: re.Pattern[str] = _GAP_XREF_BEFORE_RE,
+) -> list[_FilledAnchor]:
+    """앵커 번호가 빈 구간에서 빠진 번호의 표제 줄을 찾는다(순수 함수). 번호는 구간 안에서 커지기만 한다."""
+    if not anchors:
+        return []
+    numbers = [_anchor_number(a) for a in anchors]
+    used = set(numbers)
+    # 뒤쪽에 번호가 다시 열거되는 구간(시정 약속 주석 `Observation 7: Promised to correct.`, 실측 77380)은
+    # 관찰 목록이 아니다 — 지금까지의 최대 번호보다 큰 번호로 이어지는 구간만 본다. 앞뒤 사이에서 혼자 튀는
+    # 번호(20·91·22 — 21 의 오독, 실측 70798)는 최대 번호로 치지 않는다.
+    steady = [n if not (0 < i < len(numbers) - 1 and numbers[i - 1] < numbers[i + 1] < n) else 0
+              for i, n in enumerate(numbers)]
+    spans = [(max(steady[:i + 1]), numbers[i + 1], anchors[i].end(), anchors[i + 1].start(), 99)
+             for i in range(len(anchors) - 1)]
+    if not interior_only:
+        spans.insert(0, (0, numbers[0], 0, anchors[0].start(), 99))
+        spans.append((max(steady), 100, anchors[-1].end(), len(body), _HEADING_TRAILING_JUMP_MAX))
+    found: list[_FilledAnchor] = []
+    for low, high, start, end, jump in spans:
+        if high - low < 2:
+            continue
+        current = low
+        for m in pattern.finditer(body, start, end):
+            number = number_of(m)
+            if number is None or not current < number < high or number in used:
+                continue
+            if interior_only and number != current + 1:
+                continue
+            if number - current > jump or xref_before.search(body, max(start, m.start() - 40), m.start()):
+                continue
+            found.append(_FilledAnchor(number, m.start(), m.end()))
+            used.add(number)
+            current = number
+    return found
+
+
+def _with_missing_number_anchors(
+    body: str, anchors: list[Any], hints: dict[str, str], gate: Callable[[str], bool], *,
+    fragment_heads: bool = False, numbered: bool = False,
+) -> list[Any]:
+    """빠진 번호의 깨진 표제를 끼우되, 새 행이 안 나오거나 앞 관찰 행이 사라질 앵커는 버린다.
+    회사 답변서는 나누지 않는다."""
+    if is_firm_response_letter(body):
+        return anchors
+    extra = _missing_number_anchors(
+        body, anchors, _NUMBERED_GAP_RE if numbered else _HEADING_LINE_RE,
+        (lambda m: int(m.group("num"))) if numbered else _heading_line_number, interior_only=numbered)
+    if not numbered:
+        extra += _missing_number_anchors(
+            body, sorted([*anchors, *extra], key=lambda a: a.start()), _SPLIT_HEADING_RE, _split_heading_number,
+            interior_only=True, xref_before=_SPLIT_XREF_BEFORE_RE)
+        extra.sort(key=lambda a: a.start())
+    if not extra:
+        return anchors
+
+    def _row(anchor: Any, end: int) -> dict[str, str] | None:
+        rows = _observations_from_anchors(body[:end], lambda s: [anchor], hints, gate=gate,
+                                          fragment_heads=fragment_heads)
+        return rows[0] if rows else None
+
+    merged = sorted([*anchors, *extra], key=lambda a: a.start())
+    for item in reversed(extra):                 # 뒤에서부터 — 버리면 그 구간은 앞 관찰로 돌아간다
+        at = merged.index(item)
+        end = merged[at + 1].start() if at + 1 < len(merged) else len(body)
+        host = merged[at - 1] if at else None
+        row = _row(item, end)
+        whole = _row(host, end) if host is not None else None      # 나누기 전 앞 관찰
+        kept = _row(host, item.start()) if whole else None
+        if (row is None or not _filled_title_ok(row["deficiency"]) or (whole and not kept)
+                or _row_chars(whole) - _row_chars(kept) - _row_chars(row) > _FILLED_TEXT_LOSS_MAX
+                or (whole and any(_is_lost_prose(x) for x in lost_483_text([whole], [kept, row])))):
+            merged.pop(at)
+    return merged
+
+
 def _scope_to_observation_list(body: str) -> str:
     """`WE OBSERVED` 이후로 좁히되, **그 앞에 이미 관찰 표제가 있으면 좁히지 않는다.**
 
@@ -3247,6 +3794,14 @@ def _cut_at_annotations(body: str) -> str:
     관찰 목록은 이 표제에서 끝난다 — 여기서 자른다."""
     cut = _ANNOTATIONS_RE.search(body)
     return body[:cut.start()] if cut else body
+
+
+def _next_number_follows(anchors: list[Any], i: int) -> bool:
+    """다음 앵커의 번호가 바로 다음 번호인가 — 그렇다면 이 관찰 구간에 잃어버린 표제가 없다."""
+    if i + 1 >= len(anchors):
+        return False
+    here, after = anchors[i].group(1), anchors[i + 1].group(1)
+    return here.isdigit() and after.isdigit() and int(after) == int(here) + 1
 
 
 def _observations_from_anchors(
@@ -3298,11 +3853,18 @@ def _observations_from_anchors(
             frag_head, frag_rest, lower_enum = _split_past_fragment_head(chunk)
             if not lower_enum and gate(frag_head):
                 deficiency, detail = frag_head, frag_rest
+        if not gate(deficiency) and re.match(r"[ \t]*[.:]?[ \t]*\n", body[start:end]):
+            skip = _readable_head_offset(seg)
+            if skip:
+                seg = seg[skip:]
+                chunk = gf.strip_fda483_page_header(_clean_observation_chunk(seg), **hints)
+                deficiency, detail = _first_sentence(chunk)
         if not gate(deficiency):
             continue
         clean_detail = _clean_observation_detail(detail)
         clean_detail = gf.strip_fda483_page_header(clean_detail, **hints)
-        clean_detail = _full_observation_detail(seg, deficiency, clean_detail, hints)
+        clean_detail = _full_observation_detail(
+            seg, deficiency, clean_detail, hints, next_follows=_next_number_follows(matches, i))
         row = {
             # 글리프 표제(`OBSERVATION |`)는 언제나 1번이다(_OBS_GLYPH_NUM_RE 주석).
             "number": obs.group(1) if obs.group(1).isdigit() else "1",
@@ -3332,6 +3894,16 @@ def _recover_483_observations(
        마커가 있을 때만 켠다(문서 어디의 번호 목록이든 잡으면 목차·별첨까지 관찰이 된다).
     """
     gate = _is_recovered_deficiency_publishable
+
+    # ⓪ `ITEM 1`…`ITEM 9`(113612·120927·196513). 줄 전체가 표제이고 1부터 빠짐없이 셋 이상 이어질 때만 —
+    #    없으면 관찰 속 절차서 목록(`1. SOP …`)이 ③ 에서 관찰이 됐다. `WE OBSERVED` 는 관찰 글 속에도 나와
+    #    (196513) 마커로 자르지 않는다.
+    listed = _cut_at_annotations(body)
+    items = _item_heading_anchors(listed)
+    if items:
+        found = _observations_from_anchors(listed, lambda s: items, hints, gate=_loose_heading_gate(gate), seen=seen)
+        if found:
+            return found
 
     # ① 비파괴 컷: 자른 뒤에 앵커가 하나도 안 남으면 자르지 않는다.
     if we_observed is not None and _OBS_RE.search(body):
@@ -3406,6 +3978,25 @@ def _marker_candidates(
     return out
 
 
+_ITEM_HEADING_RE = re.compile(r"(?m)^[ \t]*ITEM[ \t]*#?\s{0,3}(\d{1,2}|[!|IlS&])[ \t]*[.:]?[ \t]*$")
+
+
+_SIGNER_AFTER_ZERO_RE = re.compile(r"\s*[A-Z][\w'\-]+,\s*[A-Z]{2,4}\b[^\n]{0,20}(?:\n|$)")
+
+
+def _item_heading_anchors(body: str) -> list[_FilledAnchor]:
+    """`ITEM n` 표제 줄. 읽힌 숫자가 모두 1부터의 차례와 같을 때만(깨진 글자는 차례로 채운다), 아니면 []."""
+    found = list(_ITEM_HEADING_RE.finditer(body))
+    if len(found) < 3 or any(m.group(1).isdigit() and int(m.group(1)) != i for i, m in enumerate(found, 1)):
+        return []
+    return [_FilledAnchor(i, m.start(), m.end()) for i, m in enumerate(found, 1)]
+
+
+def _loose_heading_gate(gate: Callable[[str], bool]) -> Callable[[str], bool]:
+    """번호가 차례로 이어지는 표제에 쓰는 문턱 — 회수 문턱이거나, 양식 문구가 아닌 읽히는 산문."""
+    return lambda text: gate(text) or _readable_title(text)
+
+
 def _run_recovery_ladder(
     body: str, marker: re.Match[str] | None, hints: dict[str, str], gate: Any,
     allow_single: bool = True, seen: list[str] | None = None,
@@ -3417,8 +4008,12 @@ def _run_recovery_ladder(
     scoped = _cut_at_annotations(body[marker.end():] if marker is not None else body)
 
     # ② 느슨한 앵커(OCR 공백·`OBSERVATION #1`). 정상 앵커가 0건인 문서에서만 여기 온다.
+    #   번호가 1부터 차례로 이어지면 표제가 맞다는 근거가 충분하므로, 가림 조각 몇 개로 행을 버리지 않는다.
+    loose = [m for m in _OBS_LOOSE_RE.finditer(scoped) if not _XREF_AFTER_RE.match(scoped, m.end())]
+    ordered = [int(m.group(1)) for m in loose[:3]] == [1, 2, 3]
     found = _observations_from_anchors(
-        scoped, lambda s: list(_OBS_LOOSE_RE.finditer(s)), hints, gate=gate, seen=seen)
+        scoped, lambda s: _with_missing_number_anchors(s, loose, hints, gate),
+        hints, gate=_loose_heading_gate(gate) if ordered else gate, seen=seen)
     if found:
         return found
 
@@ -3445,8 +4040,13 @@ def _run_recovery_ladder(
     if found:
         return found
 
+    #    서명줄 `O. <이름>, CSO` 가 `0.` 번 표제로 읽혀 다음 쪽 글을 통째로 버렸다(196514 관찰 12).
+    #    번호가 `0` 으로 읽힌 진짜 관찰도 있어(70774) 서명줄 모양만 뺀다.
     found = _observations_from_anchors(
-        scoped, lambda s: _with_missing_first_item(s, list(_NUMBERED_OBS_RE.finditer(s))),
+        scoped, lambda s: _with_missing_number_anchors(
+            s, _with_missing_first_item(s, [m for m in _NUMBERED_OBS_RE.finditer(s)
+                                           if int(m.group(1)) or not _SIGNER_AFTER_ZERO_RE.match(s, m.end())]),
+            hints, gate, numbered=True),
         hints, gate=gate, seen=seen)
     if found:
         found = _repair_ocr_leading_digit(found)

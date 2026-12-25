@@ -1,0 +1,23 @@
+name: Search term SQL checks
+# 212(사이트 안 검색어)를 격리 PostgreSQL 에서 실제로 얹어 거르기·상한·권한·보관·되돌리기를 확인한다.
+# 실서비스 DB 에는 닿지 않는다(비밀값 없음).
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/*search_term*'
+      - 'web/migrations/rollback/*search_term*'
+      - 'tests/sql/search_term_daily.sql'
+      - '.github/workflows/grm-search-term-sql-check.yml'
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run migration 212 in an isolated PostgreSQL database
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 search_term_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d search_term_test -f tests/sql/search_term_daily.sql

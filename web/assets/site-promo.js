@@ -227,8 +227,9 @@
       clearTimeout(timer);
     }
     // sheet 카드는 구독 칸과 같은 자료를 말한다 — 칸이 화면에 보이는 동안에는 띄우지 않고, 떠 있던 카드도 비켜 둔다.
+    // 조항 카드는 화면 폭을 다 쓰는 휴대폰(<560px)에서만 비킨다 — 영문 첫 화면에서 이메일 칸을 덮었다.
     function boxSeen() {
-      if (!T.sheet) return false;
+      if (!T.sheet && window.innerWidth >= 560) return false;
       var boxes = document.querySelectorAll(".grm-inl,.subscribe");
       for (var i = 0; i < boxes.length; i++) {
         var r = boxes[i].getBoundingClientRect();
@@ -241,7 +242,6 @@
       if (shown) return;
       if (boxSeen()) { waiting = true; return; }
       shown = true;
-      if (!T.sheet) window.removeEventListener("scroll", onScroll);
       clearTimeout(timer);
       // 카드가 뜨기 전 몇 초 사이에 구독을 마쳤을 수 있다
       if (!document.body || known()) { close(); return; }
@@ -250,12 +250,12 @@
       rum("promo-shown");
     }
     function onScroll() {
-      if (pop) { if (T.sheet) pop.style.visibility = boxSeen() ? "hidden" : ""; return; }
+      if (pop) { pop.style.visibility = boxSeen() ? "hidden" : ""; return; }
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       if (waiting || y >= (c.show_after_scroll_px || 400)) show();
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    if (T.sheet) window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onScroll);
     timer = setTimeout(show, c.show_after_ms || 4000);
   }
 

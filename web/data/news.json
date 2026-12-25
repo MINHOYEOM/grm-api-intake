@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-24",
+ "measured_on": "2026-12-25",
  "window_days": 60,
  "totals": {
-  "items": 541
+  "items": 542
  },
  "by_source": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "v": "MFDS",
-   "c": 84
+   "c": 85
   },
   {
    "v": "Federal Register",
@@ -48,6 +48,13 @@
   }
  ],
  "items": [
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-24",
+   "title": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15328"
+  },
   {
    "source": "Federal Register",
    "source_kind": "Notice",
@@ -214,14 +221,14 @@
    "source_kind": "regulation-final",
    "published_date": "2026-12-21",
    "title": "식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률 시행규칙",
-   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293005&type=HTML&mobileYn=&efYd=20261221"
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=293005&efYd=20261221"
   },
   {
    "source": "MFDS",
    "source_kind": "regulation-final",
    "published_date": "2026-12-21",
    "title": "의약품 부작용 피해구제에 관한 규정 시행규칙",
-   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293003&type=HTML&mobileYn=&efYd=20261221"
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=293003&efYd=20261221"
   },
   {
    "source": "WHO",
@@ -676,7 +683,7 @@
    "source_kind": "regulation-final",
    "published_date": "2026-12-15",
    "title": "의약품 부작용 피해구제에 관한 규정",
-   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=292651&type=HTML&mobileYn=&efYd=20261215"
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292651&efYd=20261215"
   },
   {
    "source": "ECA Academy",
@@ -1579,14 +1586,14 @@
    "source_kind": "regulation-final",
    "published_date": "2026-11-26",
    "title": "의약품 등의 안전에 관한 규칙",
-   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=292313&type=HTML&mobileYn=&efYd=20261126"
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292313&efYd=20261126"
   },
   {
    "source": "MFDS",
    "source_kind": "regulation-final",
    "published_date": "2026-11-26",
    "title": "첨단바이오의약품 안전 및 지원에 관한 규칙",
-   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=292045&type=HTML&mobileYn=&efYd=20261127"
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292045&efYd=20261127"
   },
   {
    "source": "MHRA Inspectorate",
@@ -1768,7 +1775,7 @@
    "source_kind": "regulation-final",
    "published_date": "2026-11-24",
    "title": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 시행령",
-   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=291987&type=HTML&mobileYn=&efYd=20261127"
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291987&efYd=20261127"
   },
   {
    "source": "MHRA Inspectorate",

@@ -1,0 +1,252 @@
+{
+  "schema": "grm-glossary-case-curation/v1",
+  "note": "용어 화면에 싣는 지적 인용을 사람이 읽고 정한 목록. drop=그 용어와 맞지 않아 빼는 finding_id(* 는 낱말이 너무 흔해 그 용어에는 인용을 싣지 않음), first=같은 기관 안에서 먼저 보이는 finding_id. 읽는 곳: web/render.py build_glossary_case_excerpts.",
+  "drop": {
+    "accuracy": [
+      "*"
+    ],
+    "aseptic-process-simulation": [
+      "finding-9df8919416347fbe846dc735",
+      "finding-fc5b25530c7d82c37a45fa76"
+    ],
+    "assay": [
+      "finding-1e7c5ac96c395b628c15e22c"
+    ],
+    "batch-release": [
+      "finding-f85972895807c599800997c9"
+    ],
+    "biological-product": [
+      "*"
+    ],
+    "calibration": [
+      "finding-bda05a5e1b735725d0dce671"
+    ],
+    "campaign-manufacture": [
+      "finding-a80f6356c25808315d64641b"
+    ],
+    "container-closure": [
+      "finding-ef4a764e0b5e29db0cfa97c6",
+      "finding-fc19f17602ef7bc841863e7d"
+    ],
+    "contamination": [
+      "finding-6100e2384eee58d41ac1920b"
+    ],
+    "corrective-action": [
+      "finding-ab0654152030019076acbe0d",
+      "finding-973bfd7a1880ad859b90f443",
+      "finding-316764b60dea649b086edaf3",
+      "finding-6c4a58f42a57e4d2c8432479",
+      "finding-1249d06da062984f1c474295"
+    ],
+    "critical-intervention": [
+      "finding-539ca807f0f7211f171bb5e0"
+    ],
+    "data-migration": [
+      "*"
+    ],
+    "detection-limit": [
+      "finding-958a8b496dd403aa911dd8ef"
+    ],
+    "drug-facts-label": [
+      "finding-6c3db824212eb0da1ecb910d",
+      "finding-6c973fcf56c3b6a425e54856",
+      "finding-92fcc0e9b50d9dae679a7835"
+    ],
+    "drug-registration-listing": [
+      "finding-a160d3dfcb7b4abce1794b48"
+    ],
+    "extractables-leachables": [
+      "finding-4a00ebeea8e434864698aff8",
+      "finding-1be34247664875a9b9f7ec58"
+    ],
+    "good-laboratory-practice": [
+      "finding-1e2a6180096d8d1979092a4a"
+    ],
+    "homeopathic-product": [
+      "finding-6b77a2055aad29ed104750d6"
+    ],
+    "importer": [
+      "finding-7d96462bd5312b286b00ed47",
+      "finding-480fc47e6943cf2b66602376"
+    ],
+    "impurity": [
+      "finding-52dd5888cf90c98bed1d60d3"
+    ],
+    "isolator": [
+      "finding-968d85aae208944ba9331ae9",
+      "finding-c451512030eb2307cbf6799c",
+      "finding-6722e91cd03173582a36d083"
+    ],
+    "local-isolates": [
+      "finding-fd00dfe46e0ae387f5701f7c"
+    ],
+    "medical-device": [
+      "finding-86ca04e6dc152c1c0d90019a",
+      "finding-961027b14e1c7c52610a6186"
+    ],
+    "non-conformance": [
+      "finding-525cca014dd227a95245c692"
+    ],
+    "packaging": [
+      "finding-c1f1aac2fd1203f82266dcc7",
+      "finding-e23c4bc0e00f02bad3c73faa"
+    ],
+    "pest-control": [
+      "finding-66001ca412de4669ba4c5833"
+    ],
+    "prescription-drug": [
+      "finding-ae192645cf8b3938c64a4578",
+      "finding-c1d3006886efb513b2b6c4df"
+    ],
+    "process-validation": [
+      "finding-3177ba4ea20e485c777e2d6d",
+      "finding-f3fdd28d7f89ee7bbc667898",
+      "finding-76ce772021aa107bdf54b88a"
+    ],
+    "purified-water": [
+      "finding-b825e2b5596242d48829b33f"
+    ],
+    "quality-assurance": [
+      "finding-41fe618c0f4796ea284834c4",
+      "finding-ae6fe869111d2872eef36d8e",
+      "finding-0391c8d31da472c977b38198",
+      "finding-29202041ef73c012eac6e63b"
+    ],
+    "range": [
+      "*"
+    ],
+    "record": [
+      "finding-e43bf4aac375fd4f8b036396"
+    ],
+    "repacker": [
+      "*"
+    ],
+    "reprocessing": [
+      "finding-35d754e28f664fbe9d817b41"
+    ],
+    "reworking": [
+      "finding-9cc3ed6c57da33a49da71c8a"
+    ],
+    "robustness": [
+      "finding-d3037e606826a26e2646a760"
+    ],
+    "sop": [
+      "finding-ae6fe869111d2872eef36d8e",
+      "finding-29202041ef73c012eac6e63b"
+    ],
+    "specification": [
+      "finding-62057ee0756a8a146f37a9dc",
+      "finding-2eb126c5d83c68cde721f5dd",
+      "finding-18d958c1b33c14c27beee8c1",
+      "finding-381becf25699d0a22084005d",
+      "finding-049f6d42bfbc89d5729419fe",
+      "finding-6f7e2f51a2162fef3121c934",
+      "finding-60b1628cf143ef5ea12c016e",
+      "finding-65aed0a10a6a159599f2334c",
+      "finding-359985577f8416dc21de99e2"
+    ],
+    "stress-studies": [
+      "finding-ca9b3b11e110ae6745b6e3f4"
+    ],
+    "training": [
+      "finding-4337d1a4e27bbe47e4c7c850",
+      "finding-48581aedc47295e33b77be63",
+      "finding-19afdd2a4b8904548561ed95"
+    ],
+    "uncertainty": [
+      "finding-cd812e0de68c67bb39f2a6ee",
+      "finding-a86d4778fd773ad0019c7bae",
+      "finding-1d40f08fe7bcefd4bfa124ae"
+    ],
+    "visual-inspection": [
+      "finding-402f19e59813940e4c67052d"
+    ],
+    "water-for-injection": [
+      "finding-a59acb8a538d3943a257c0fc",
+      "finding-06bbbd3c9997245773656652",
+      "finding-9e103d033d1b2f209fd8b607",
+      "finding-85a23446a9e46a2e8d7385c9",
+      "finding-16459828ec62bd229d68fb29",
+      "finding-6598ca3ff927eccf39536098"
+    ],
+    "yield": [
+      "finding-454211713e699ff1d0920a03",
+      "finding-43aaec2f9b6d72102c300d1e",
+      "finding-6f9c5fea89c9e4ebb20d5e36",
+      "finding-e01a4ce712f568347ce9d38d",
+      "finding-524945ab7eb36f47cdc461b9"
+    ]
+  },
+  "first": {
+    "api": [
+      "finding-480fc47e6943cf2b66602376"
+    ],
+    "aseptic-process-simulation": [
+      "finding-f66e3dca4534664a763575d9",
+      "finding-043f662cf9df33bf218b0468",
+      "finding-d3d0f1caae096840bca126ef",
+      "finding-c3e8d36e07446b551a85d384"
+    ],
+    "calibration": [
+      "finding-afeef267f057e4a2a3c86715"
+    ],
+    "change-control": [
+      "finding-3113a22fcf5a12435c850a77",
+      "finding-01614eb1c952a9cb824718ce"
+    ],
+    "corrective-action": [
+      "finding-3fadce5f4f0524f7f44d4ace",
+      "finding-535eb5d1c01a08dd505cc47c"
+    ],
+    "hvac": [
+      "finding-5ded20c83912ccff70ac744f",
+      "finding-125e19b3c72ddadeba2cea48"
+    ],
+    "impurity": [
+      "finding-ee5fdf955ee4ac4fd3fa179f"
+    ],
+    "isolator": [
+      "finding-c07f8142486ee2142037eed7"
+    ],
+    "lims": [
+      "finding-0a1bbc5832c3454e4ffbc950"
+    ],
+    "packaging-material": [
+      "finding-0f27717309f0f00a358bdd5d",
+      "finding-ba44927b5324ca49cb6a7b9a"
+    ],
+    "performance-qualification": [
+      "finding-cdf22f81cb7d0aa0276b3c44"
+    ],
+    "pest-control": [
+      "finding-b1cded0ea300f47666117566"
+    ],
+    "process-validation": [
+      "finding-b6f037136ca42df6ab0df8d2",
+      "finding-1f1101814afc54ca8d1002ec",
+      "finding-2ca16df0d8b2c755bc5c3977"
+    ],
+    "quality-assurance": [
+      "finding-2f42b3a63c15b5e5acd9047a"
+    ],
+    "quality-management-system": [
+      "finding-77b460c8e5bed09f2ce79ea2",
+      "finding-157429d354b49e5c08cc141b",
+      "finding-11753f71064a9dffe922dbdf"
+    ],
+    "recall": [
+      "finding-319e71dacbd271c7371d71dd"
+    ],
+    "sop": [
+      "finding-11fc0dd31794c71e77493ba1",
+      "finding-6b00b7ec84b14dcd8f7fe2ce",
+      "finding-5fdc11a0e469dc7edb5f8e92"
+    ],
+    "specification": [
+      "finding-15dbd40b9fc8155ba0d05d6a",
+      "finding-d78f8caf96d6bd22e7de498a",
+      "finding-5e3b52f15e38d8f360f17ac4",
+      "finding-d3ec0bd33fa39c2f783a9543"
+    ]
+  }
+}

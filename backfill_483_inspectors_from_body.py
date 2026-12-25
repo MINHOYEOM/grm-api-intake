@@ -87,6 +87,8 @@ class Report:
     extend: int = 0                 # 감사 모드 — 저장 이름은 맞고, 지금 규칙이 같은 전문에서 이름을 더 뽑는 행
     extend_rows: list[dict[str, Any]] = field(default_factory=list)
     rule_diff_rows: list[dict[str, Any]] = field(default_factory=list)  # 옛 직함 규칙 대 새 규칙 결과가 다른 행
+    findings_stale: list[dict[str, Any]] = field(default_factory=list)   # raw 를 바꾼 뒤에도 옛 이름이 남은 findings 행(문서·행·종류)
+    extend_needs_eye: list[dict[str, Any]] = field(default_factory=list)  # 덧붙이려다 규칙을 못 넘어 채우지 않은 이름
     stored_needs_eye: list[dict[str, Any]] = field(default_factory=list)  # 감사 — 저장 이름 중 '1번만·다른 문서에 없음'(영향 측정)
 
 
@@ -134,7 +136,7 @@ def human_locked(row: dict[str, Any]) -> bool:
     raw = _loads(row.get("raw_json"))
     check = raw.get("fda483_inspectors_check")
     return (raw.get("fda483_inspectors_status") == "absent-in-source"
-            or (isinstance(check, dict) and check.get("method") == "human-pdf-image"))
+            or (isinstance(check, dict) and check.get("method") in ("human-pdf-image", "ocr-signature-crosscheck")))
 
 
 def is_target(row: dict[str, Any]) -> bool:
@@ -258,7 +260,7 @@ def vet_new_names(names: list[str], body: str, doc_id: str, roster: dict[str, se
     return ok, eye
 
 
-def extension(row: dict[str, Any]) -> dict[str, Any] | None:
+def extension(row: dict[str, Any], roster: dict[str, set[str]] | None = None) -> dict[str, Any] | None:
     """채워진 행 확장 — 저장 이름은 전부 맞는데 지금 규칙이 같은 전문에서 **다른 사람 이름**을 더 뽑으면 표 한 줄.
 
     저장 이름은 그대로 두고(순서·철자 불변) 뒤에 덧붙일 이름만 낸다. 덧붙일 이름은 전문에 글자 그대로 있어야 하고,
@@ -280,9 +282,14 @@ def extension(row: dict[str, Any]) -> dict[str, Any] | None:
         extras.append(n)
     if not extras:
         return None
-    return {"raw_signal_id": str(row.get("raw_signal_id") or ""), "document_id": str(row.get("document_id") or ""),
+    doc = str(row.get("document_id") or "")
+    vetted = []
+    for n in extras:       # 새 이름 점검 규칙(전문 2번 이상 ∨ 다른 문서 명단에 있음)을 덧붙일 이름마다 대 본다
+        ok, _eye = vet_new_names([n], body, doc, roster if roster is not None else {})
+        vetted.append({"name": n, "count": name_occurrences(n, body), "ok": bool(ok)})
+    return {"raw_signal_id": str(row.get("raw_signal_id") or ""), "document_id": doc,
             "signature_block": bool(_SIGNATURE_RE.search(body)), "before": before, "after": before + extras,
-            "added": extras, "reason": "extend", "action": "extend", "bad": [],
+            "added": extras, "vetted": vetted, "reason": "extend", "action": "extend", "bad": [],
             "evidence": [name_excerpt(body, n) for n in extras]}
 
 
@@ -314,7 +321,8 @@ def rule_diff(row: dict[str, Any]) -> dict[str, Any] | None:
 
 def _apply_one(row: dict[str, Any], line: dict[str, Any], rep: Report, *, overwrite: bool,
                applier: Callable[..., dict[str, Any]],
-               findings_patcher: Callable[..., tuple[int, str]] | None) -> None:
+               findings_patcher: Callable[..., tuple[int, str]] | None,
+               stale_probe: Callable[[str, list[str]], tuple[list[dict[str, Any]], str]] | None = None) -> None:
     raw = _loads(row.get("raw_json")).copy()
     now = raw.get(INSPECTORS_KEY) or []
     if overwrite:
@@ -353,6 +361,16 @@ def _apply_one(row: dict[str, Any], line: dict[str, Any], rep: Report, *, overwr
             rep.findings_rows_patched += n
             if err:
                 rep.errors.append(f"findings({line['document_id']}):{err}")
+            if stale_probe is not None:
+                # [12-24] raw 가 바뀐 뒤에도 옛 이름이 남은 findings 행 — 조용히 넘기지 않고 세어 보고서에 드러낸다.
+                # 자동 교체는 '옛 값이 직전 raw 값과 같은 행'(only_value)·빈 행에만 걸리고, 그 밖의 행은 사람 확인 몫이다.
+                stale, serr = stale_probe(line["raw_signal_id"], list(line["after"]))
+                if serr:
+                    rep.errors.append(f"findings_stale({line['document_id']}):{serr}")
+                if stale:
+                    rep.findings_stale.append({"document_id": line["document_id"],
+                                               "raw_signal_id": line["raw_signal_id"],
+                                               "raw_names": list(line["after"]), "rows": stale})
     elif status == "unchanged":
         rep.unchanged += 1
     elif status == "conflict":
@@ -364,7 +382,8 @@ def _apply_one(row: dict[str, Any], line: dict[str, Any], rep: Report, *, overwr
 def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
         applier: Callable[..., dict[str, Any]] | None = None,
         findings_patcher: Callable[..., tuple[int, str]] | None = None,
-        audit_filled: bool = False) -> Report:
+        audit_filled: bool = False,
+        stale_probe: Callable[[str, list[str]], tuple[list[dict[str, Any]], str]] | None = None) -> Report:
     rep = Report(mode="apply" if apply else "dry-run")
     targets, filled = [], []
     roster = build_roster((r.get("document_id"), stored_names(r)) for r in rows) if audit_filled else None
@@ -387,15 +406,22 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
         rep.audited += 1
         line = audit(row)
         if line is None:
-            ext = extension(row)
+            ext = extension(row, roster)
             if ext is None:
                 rep.audit_ok += 1
                 continue
             rep.extend += 1
             rep.extend_rows.append(ext)
+            held = [v for v in ext["vetted"] if not v["ok"]]
+            for v in held:      # 덧붙이기 실행에도 새 이름 점검 규칙 — 못 넘는 이름은 채우지 않고 needs-eye 로 남긴다
+                rep.extend_needs_eye.append({"document_id": ext["document_id"], "name": v["name"],
+                                             "count": v["count"], "reason": "single-mention-not-in-roster"})
             if apply:
-                _apply_one(row, ext, rep, overwrite=True, applier=applier,
-                           findings_patcher=findings_patcher)
+                passed = [v["name"] for v in ext["vetted"] if v["ok"]]
+                if passed:
+                    to_write = dict(ext, added=passed, after=ext["before"] + passed)
+                    _apply_one(row, to_write, rep, overwrite=True, applier=applier,
+                               findings_patcher=findings_patcher, stale_probe=stale_probe)
             continue
         rep.overwrite += 1
         rep.overwrite_to_empty += not line["after"]
@@ -404,7 +430,7 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
         rep.audit_rows.append(line)
         if apply and line["reason"] != "not-verbatim":
             _apply_one(row, line, rep, overwrite=True, applier=applier,
-                       findings_patcher=findings_patcher)
+                       findings_patcher=findings_patcher, stale_probe=stale_probe)
     for row in targets:
         line = evaluate(row)
         rep.rows.append(line)
@@ -423,14 +449,15 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
         if not apply or not line["after"]:
             continue
         _apply_one(row, line, rep, overwrite=False, applier=applier,
-                   findings_patcher=findings_patcher)
+                   findings_patcher=findings_patcher, stale_probe=stale_probe)
     return rep
 
 
 def run_names(rows: list[dict[str, Any]], fill: dict[str, list[str]], *, apply: bool,
               overwrite: bool = False, limit: int = DEFAULT_LIMIT,
               applier: Callable[..., dict[str, Any]] | None = None,
-              findings_patcher: Callable[..., tuple[int, str]] | None = None) -> Report:
+              findings_patcher: Callable[..., tuple[int, str]] | None = None,
+              stale_probe: Callable[[str, list[str]], tuple[list[dict[str, Any]], str]] | None = None) -> Report:
     """입력 전체를 검증한 뒤 기존 버전 저장 경로로 반영한다."""
     rep = Report(mode="apply" if apply else "dry-run", scanned=len(rows), targets=len(fill))
     by_doc: dict[str, list[dict[str, Any]]] = {}
@@ -494,7 +521,7 @@ def run_names(rows: list[dict[str, Any]], fill: dict[str, list[str]], *, apply: 
     if apply and not rep.errors:
         for row, line in changes:
             _apply_one(row, line, rep, overwrite=bool(line["before"]), applier=applier,
-                       findings_patcher=findings_patcher)
+                       findings_patcher=findings_patcher, stale_probe=stale_probe)
     return rep
 
 
@@ -544,6 +571,156 @@ def patch_empty_findings(base_url: str, service_key: str, raw_signal_id: str,
 
 # ── 보고 ─────────────────────────────────────────────────────────────────────
 
+# ── findings 를 raw 이름에 맞춘다(--sync-findings-from-raw) ───────────────────────
+
+def fetch_findings_names(base_url: str, service_key: str, raw_signal_id: str) -> tuple[list[dict[str, Any]], str]:
+    import requests
+    import findings_supabase_backfill as fsb
+    try:
+        resp = requests.get(
+            f"{base_url}/rest/v1/findings",
+            params={"raw_signal_id": f"eq.{raw_signal_id}", "select": "finding_id,inspector_names", "limit": "1000"},
+            headers={"apikey": service_key, "Authorization": f"Bearer {service_key}"},
+            timeout=fsb.DEFAULT_TIMEOUT_SECONDS)
+    except requests.exceptions.RequestException as exc:
+        return [], type(exc).__name__
+    if resp.status_code >= 400:
+        return [], f"http_{resp.status_code}"
+    try:
+        data = resp.json()
+    except ValueError:
+        return [], "bad_json"
+    return (data if isinstance(data, list) else []), ""
+
+
+def patch_findings_exact(base_url: str, service_key: str, finding_ids: list[str], old: list[str],
+                         new: list[str]) -> tuple[int, str]:
+    """`finding_ids` 중 inspector_names 가 **옛 값과 정확히 같은** 행만 새 값으로 바꾼다. (갱신 행 수, 오류 요약)."""
+    import requests
+    import findings_supabase_backfill as fsb
+    match = json.dumps(old, ensure_ascii=False, separators=(",", ":"))
+    try:
+        resp = requests.patch(
+            f"{base_url}/rest/v1/findings",
+            params={"finding_id": "in.(" + ",".join(finding_ids) + ")", "inspector_names": f"eq.{match}"},
+            json={"inspector_names": new},
+            headers={"apikey": service_key, "Authorization": f"Bearer {service_key}",
+                     "Content-Type": "application/json", "Prefer": "return=representation"},
+            timeout=fsb.DEFAULT_TIMEOUT_SECONDS)
+    except requests.exceptions.RequestException as exc:
+        return 0, type(exc).__name__
+    if resp.status_code >= 400:
+        return 0, f"http_{resp.status_code}"
+    try:
+        data = resp.json()
+    except ValueError:
+        return 0, ""
+    return (len(data) if isinstance(data, list) else 0), ""
+
+
+def names_sha256(names: Any) -> str:
+    """이름 목록의 지문 — 공개 실행 기록에 회사 사람 이름이 남지 않게 보관본·보고서는 이 값으로만 옛 이름을 가리킨다."""
+    import hashlib
+    return hashlib.sha256(json.dumps(names, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def sync_findings_from_raw(rows: list[dict[str, Any]], backup: list[dict[str, Any]], doc_ids: list[str], *,
+                           apply: bool,
+                           fetch_findings: Callable[[str], tuple[list[dict[str, Any]], str]],
+                           patcher: Callable[[list[str], list[str], list[str]], tuple[int, str]] | None) -> dict[str, Any]:
+    """보관본대로 findings 를 raw 이름에 맞춘다. 기본은 미리보기. **보고서·오류에는 이름을 싣지 않는다**(문서 번호·행 수·지문 앞 8자만).
+
+    보관본 항목 = {doc, fids, rnames(새 raw 이름), old_sha256 | fnames(옛 이름 — 있으면 지문으로 바꿔 쓴다)}.
+    ① 문서 목록(`doc_ids`)에 든 문서만 ② raw 이름이 보관본의 rnames 와 같을 때만 ③ findings 행은 id 가 보관본에 있고
+    **현재 이름의 지문이 old_sha256 과 같을 때만** 바꾼다(바꿀 때 조건엔 방금 읽은 현재 값을 그대로 쓴다).
+    적용 뒤 같은 행을 다시 읽어 raw 와 다른 행 수를 센다."""
+    by_doc = {r.get("document_id"): r for r in rows}
+    entries: dict[str, list[dict[str, Any]]] = {}
+    for e in backup:                        # 한 문서에 옛 이름 목록이 둘 이상이면 그룹마다 한 항목
+        entries.setdefault(e["doc"], []).append(e)
+    out: dict[str, Any] = {"mode": "apply" if apply else "preview", "docs": [], "errors": [],
+                           "expected_rows": 0, "matching_rows": 0, "patched_rows": 0, "remaining_mismatch": 0}
+    pairs = []
+    for doc in doc_ids:
+        if doc not in entries:
+            out["errors"].append(f"{doc}: not-in-backup"); continue
+        pairs.extend((doc, e) for e in entries[doc])
+    for doc, e in pairs:
+        row = by_doc.get(doc)
+        if row is None:
+            out["errors"].append(f"{doc}: missing-document"); continue
+        old_sha = str(e.get("old_sha256") or names_sha256(e.get("fnames")))
+        raw_now = stored_names(row)
+        line: dict[str, Any] = {"document_id": doc, "old_sha8": old_sha[:8], "expected": len(e["fids"])}
+        out["docs"].append(line)
+        out["expected_rows"] += len(e["fids"])
+        if list(raw_now) != list(e["rnames"]):
+            line["skip"] = "raw-changed"; out["errors"].append(f"{doc}: raw-changed"); continue
+        found, err = fetch_findings(str(row.get("raw_signal_id") or e.get("rsid") or ""))
+        if err:
+            line["skip"] = err; out["errors"].append(f"{doc}: findings-read {err}"); continue
+        cur = {str(f.get("finding_id")): f.get("inspector_names") for f in found}
+        match = [i for i in e["fids"] if i in cur and names_sha256(cur[i]) == old_sha]
+        synced = [i for i in e["fids"] if cur.get(i) == raw_now]
+        drift = [i for i in e["fids"] if i not in match and i not in synced]
+        line.update(matching=len(match), already_synced=len(synced), drifted=len(drift))
+        out["matching_rows"] += len(match)
+        if drift:
+            out["errors"].append(f"{doc}: drifted {len(drift)}행(옛 값도 raw 값도 아님 — 건드리지 않음)")
+        if apply and match and patcher is not None:
+            n, perr = patcher(match, list(cur[match[0]]), list(raw_now))
+            line["patched"] = n; out["patched_rows"] += n
+            if perr:
+                out["errors"].append(f"{doc}: patch {perr}")
+            after, aerr = fetch_findings(str(row.get("raw_signal_id") or e.get("rsid") or ""))
+            left = [f for f in after if str(f.get("finding_id")) in set(e["fids"]) and f.get("inspector_names") != list(raw_now)]
+            line["remaining_mismatch"] = len(left); out["remaining_mismatch"] += len(left)
+            if aerr:
+                out["errors"].append(f"{doc}: findings-reread {aerr}")
+    return out
+
+
+def stale_kind(findings_names: list[str], raw_names: list[str]) -> str:
+    """raw 이름과 다른 findings 행의 종류 — subset(일부만: 120705 형) · other(철자·직함 차이 등)."""
+    have = {fda483._inspector_key(n) for n in raw_names}
+    return "subset" if findings_names and all(fda483._inspector_key(n) in have for n in findings_names) else "other"
+
+
+def stale_rows(rows: list[dict[str, Any]], names: list[str]) -> list[dict[str, Any]]:
+    out = []
+    for r in rows:
+        cur = r.get("inspector_names")
+        if not isinstance(cur, list) or not cur or list(cur) == list(names):
+            continue
+        out.append({"finding_id": str(r.get("finding_id") or ""), "names": list(cur), "kind": stale_kind(list(cur), names)})
+    return out
+
+
+def probe_stale_findings(base_url: str, service_key: str, raw_signal_id: str,
+                         names: list[str]) -> tuple[list[dict[str, Any]], str]:
+    """raw 를 `names` 로 바꾼 뒤에도 그 raw 의 공개(ok) findings 중 **이름이 있는데 raw 와 다른** 행. 읽기 전용.
+
+    (행 목록 [{finding_id, names, kind}], 오류 요약). 이름이 빈 행은 patch_empty_findings 몫이라 세지 않는다."""
+    import requests
+    import findings_supabase_backfill as fsb
+    try:
+        resp = requests.get(
+            f"{base_url}/rest/v1/findings",
+            params={"raw_signal_id": f"eq.{raw_signal_id}", "scope_status": "eq.ok",
+                    "select": "finding_id,inspector_names", "limit": "1000"},
+            headers={"apikey": service_key, "Authorization": f"Bearer {service_key}"},
+            timeout=fsb.DEFAULT_TIMEOUT_SECONDS)
+    except requests.exceptions.RequestException as exc:
+        return [], type(exc).__name__
+    if resp.status_code >= 400:
+        return [], f"http_{resp.status_code}"
+    try:
+        data = resp.json()
+    except ValueError:
+        return [], "bad_json"
+    return stale_rows(data if isinstance(data, list) else [], names), ""
+
+
 def markdown(rep: Report) -> str:
     lines = [f"# 483 실사관 재추출 {rep.mode} — 저장 전문 {rep.targets}행", "",
              f"- 서명란 있음 {rep.with_signature_block}행 → 채움 {rep.extracted_with_signature_block} · "
@@ -571,10 +748,13 @@ def markdown(rep: Report) -> str:
                          f"{', '.join(r['after']) or '(빈칸)'} | {r['reason']} | {ev} |")
     if rep.extend_rows:
         lines += ["", f"## 이름이 일부만 채워진 행 — 저장 이름은 그대로 두고 뒤에 덧붙일 이름 {rep.extend}행", "",
-                  "| 문서 | 지금 저장된 이름 | 덧붙일 이름 | 전문 속 위치 발췌 |", "|---|---|---|---|"]
+                  "| 문서 | 지금 저장된 이름 | 덧붙일 이름 | 전문 속 횟수 | 판정 | 전문 속 위치 발췌 |", "|---|---|---|---|---|---|"]
         for r in rep.extend_rows:
             ev = " / ".join(e for e in r["evidence"] if e).replace("|", "¦")
-            lines.append(f"| **{r['document_id']}** | {', '.join(r['before'])} | {', '.join(r['added'])} | {ev} |")
+            v = r.get("vetted") or []
+            lines.append(f"| **{r['document_id']}** | {', '.join(r['before'])} | {', '.join(r['added'])} | "
+                         f"{', '.join(str(x['count']) for x in v)} | "
+                         f"{', '.join('덧붙여도 됨' if x['ok'] else '원문 확인 필요' for x in v)} | {ev} |")
     if rep.rule_diff_rows:
         lines += ["", f"## 옛 직함 규칙 대 새 규칙 — 같은 전문에서 결과가 다른 행 {len(rep.rule_diff_rows)}행 "
                       f"(늘어난 이름 {sum(len(r['gained']) for r in rep.rule_diff_rows)} · "
@@ -585,12 +765,25 @@ def markdown(rep: Report) -> str:
                          f"{', '.join(r['old']) or '—'} ({r['old_reason']}) | "
                          f"{', '.join(r['new']) or '—'} ({r['new_reason']}) | "
                          f"{', '.join(r['gained']) or '—'} | {', '.join(r['lost']) or '—'} |")
+    if rep.extend_needs_eye:
+        lines += ["", f"## 덧붙이지 않은 이름(needs-eye) {len(rep.extend_needs_eye)}개 — 전문에 1번만 · 다른 문서에 없음, 원문 확인 뒤에", "",
+                  "| 문서 | 이름 | 전문 속 횟수 |", "|---|---|---|"]
+        for r in rep.extend_needs_eye:
+            lines.append(f"| {r['document_id']} | {r['name']} | {r['count']} |")
     if rep.stored_needs_eye:
         lines += ["", f"## 저장된 이름 중 '전문에 1번만 · 다른 문서에 없음' {len(rep.stored_needs_eye)}개 "
                       "(일일 수집에 같은 규칙을 넣으면 needs-eye 가 될 이름 — 영향 측정)", "",
                   "| 문서 | 이름 | 전문 속 횟수 |", "|---|---|---|"]
         for r in rep.stored_needs_eye:
             lines.append(f"| {r['document_id']} | {r['name']} | {r['count']} |")
+    if rep.findings_stale:
+        total = sum(len(x["rows"]) for x in rep.findings_stale)
+        lines += ["", f"## raw 를 바꿨는데 옛 이름이 남은 findings 행 {total}행 / {len(rep.findings_stale)}문서 (자동 교체 안 함 — 사람 확인)", "",
+                  "| 문서 | raw 이름(방금 저장) | 남은 행 수 | 종류 | 남은 이름 |", "|---|---|---|---|---|"]
+        for x in rep.findings_stale:
+            kinds = sorted({r["kind"] for r in x["rows"]})
+            sample = " / ".join(sorted({"; ".join(r["names"]) for r in x["rows"]}))
+            lines.append(f"| {x['document_id']} | {'; '.join(x['raw_names'])} | {len(x['rows'])} | {','.join(kinds)} | {sample} |")
     if rep.errors:
         lines += ["", "## 오류", *(f"- {error}" for error in rep.errors)]
     return "\n".join(lines) + "\n"
@@ -614,10 +807,35 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--markdown", default="", help="행별 전·후 표 Markdown 경로")
     ap.add_argument("--audit-filled", action="store_true",
                     help="이미 채워진 행도 감사 — 전문에 없거나 이름이 아닌 저장 이름이 있으면 공통 함수 결과로 덮어씀")
+    ap.add_argument("--sync-findings-from-raw", type=Path, metavar="BACKUP_JSON",
+                    help="findings 이름을 raw 이름에 맞춘다 — 옛 값 보관본 JSON 경로. --doc-ids 필수, 기본 미리보기(--apply 로 적용)")
     ap.add_argument("--supabase-url", default="")
     ap.add_argument("--service-role-key", default="")
     args = ap.parse_args(argv)
     doc_ids = [d for d in re.split(r"[,\s]+", args.doc_ids.strip()) if d]
+    if args.sync_findings_from_raw:
+        if not doc_ids or args.names_json or args.audit_filled or args.overwrite or args.since or args.rows_json:
+            ap.error("--sync-findings-from-raw 는 --doc-ids 와만 쓴다(--names-json·--audit-filled·--overwrite·--since·--rows-json 불가)")
+        from grm_cli import normalize_supabase_url, resolve_supabase_service_credentials
+        creds = resolve_supabase_service_credentials(args)
+        base = normalize_supabase_url(creds[0]) if creds else None
+        if not creds or base is None:
+            print("ERROR: SUPABASE_URL(https)·SUPABASE_SERVICE_ROLE_KEY 가 필요하다", file=sys.stderr)
+            return 2
+        key = creds[1]
+        backup = json.loads(args.sync_findings_from_raw.read_text(encoding="utf-8-sig"))
+        rows = fetch_rows(base, key, doc_ids=doc_ids, include_bodyless=True)
+        result = sync_findings_from_raw(
+            rows, backup, doc_ids, apply=args.apply,
+            fetch_findings=lambda rid: fetch_findings_names(base, key, rid),
+            patcher=(lambda ids, old, new: patch_findings_exact(base, key, ids, old, new)) if args.apply else None)
+        Path(args.report).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"findings 이름 동기화 {result['mode']}: 문서 {len(result['docs'])} · 보관본 행 {result['expected_rows']} · "
+              f"옛 값 그대로인 행 {result['matching_rows']} · 적용 {result['patched_rows']} · "
+              f"적용 뒤 남은 불일치 {result['remaining_mismatch']} · 오류 {len(result['errors'])}")
+        for err in result["errors"]:
+            print(f"ERROR: {err}", file=sys.stderr)
+        return 1 if result["errors"] else 0
     fill = None
     if args.overwrite and not args.names_json:
         ap.error("--overwrite 에는 --names-json 이 필요하다")
@@ -633,7 +851,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: --names-json: {exc}", file=sys.stderr)
             return 2
 
-    applier = findings_patcher = None
+    applier = findings_patcher = stale_probe = None
     if args.rows_json:
         if args.apply:
             print("ERROR: --rows-json 은 dry-run 전용이다", file=sys.stderr)
@@ -660,13 +878,15 @@ def main(argv: list[str] | None = None) -> int:
             import raw_versioning as rv
             applier = lambda **kw: rv.apply_version(base, key, **kw)
             findings_patcher = lambda rid, names, **kw: patch_empty_findings(base, key, rid, names, **kw)
+            stale_probe = lambda rid, names: probe_stale_findings(base, key, rid, names)
 
     if fill is None:
         rep = run(rows, apply=args.apply, limit=args.limit,
-                  applier=applier, findings_patcher=findings_patcher, audit_filled=args.audit_filled)
+                  applier=applier, findings_patcher=findings_patcher, audit_filled=args.audit_filled,
+                  stale_probe=stale_probe)
     else:
         rep = run_names(rows, fill, apply=args.apply, overwrite=args.overwrite, limit=args.limit,
-                        applier=applier, findings_patcher=findings_patcher)
+                        applier=applier, findings_patcher=findings_patcher, stale_probe=stale_probe)
         if not args.apply:
             print(markdown(rep), end="")
         for error in rep.errors:
@@ -677,7 +897,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"483 실사관 재추출 {rep.mode}: 대상 {rep.targets} · 서명란 있음 {rep.with_signature_block} "
           f"(채움 {rep.extracted_with_signature_block}) · 전체 채움 {rep.extracted} · 남음 {rep.reasons} "
           f"· 안전장치 {rep.not_verbatim} · 적용 {rep.applied} · 같음 {rep.unchanged} · 충돌 {rep.conflict} "
-          f"· findings {rep.findings_rows_patched}행 · 오류 {len(rep.errors)}"
+          f"· findings {rep.findings_rows_patched}행 · 옛 이름 남은 findings {sum(len(x['rows']) for x in rep.findings_stale)}행"
+          f"({len(rep.findings_stale)}문서) · 오류 {len(rep.errors)}"
           + (f" · 감사 {rep.audited}(문제없음 {rep.audit_ok} · 덮어쓰기 {rep.overwrite}"
              f" · 그중 빈칸 {rep.overwrite_to_empty})" if args.audit_filled else ""))
     return 1 if rep.errors or rep.not_verbatim else 0

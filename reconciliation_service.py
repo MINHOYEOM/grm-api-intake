@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date, datetime, timedelta
 from typing import Any
 
 
@@ -238,14 +239,66 @@ KNOWN_OUTAGE_ISSUE_TITLES: dict[str, str] = {
 KNOWN_OUTAGE_ESCALATE_DAYS = 30
 
 
+def confirmed_by_source_compare(
+    reports: list[dict[str, Any]],
+    keys_by_source: dict[str, set[str]],
+    now: datetime,
+    max_age: timedelta = timedelta(hours=48),
+) -> dict[str, str]:
+    """매일 원천 대조(source_reconcile)가 '원천 목록을 읽었고 놓침이 없다'고 확인한 소스 → 근거 한 줄. 순수 함수.
+
+    주간 낙차는 우리 쪽 건수만 본다. 원천이 조용한 주(12-07~12-21 FDA 483: 원천 목록 221건 중 놓침 0)와
+    수집이 끊긴 주를 가르지 못한다. 매일 대조는 공식 목록을 직접 읽으므로 이 둘을 가른다.
+    아래를 모두 만족할 때만 확인으로 친다. 하나라도 모자라면 넣지 않는다(= 경보 그대로).
+      - 그 소스의 대조 항목 **전부**가 max_age 안의 보고서에 있다(항목마다 가장 최근 것)
+      - 판정 정상, 원천 목록 1건 이상, 일부만 읽은 대조가 아님
+      - 놓침·기한 넘긴 미뤄짐·장부 이전 유예가 0건
+      - 대조 창이 최근 7일을 덮는다
+    """
+    latest: dict[str, tuple[datetime, dict[str, Any]]] = {}
+    for report in reports:
+        try:
+            made = datetime.fromisoformat(str(report.get("generated_at") or ""))
+        except ValueError:
+            continue
+        if made.tzinfo is None or not timedelta(0) <= now - made <= max_age:
+            continue
+        for row in report.get("sources") or []:
+            key = str(row.get("key") or "")
+            if key and (key not in latest or made > latest[key][0]):
+                latest[key] = (made, row)
+
+    def clean(made: datetime, row: dict[str, Any]) -> bool:
+        counts = row.get("counts") or {}
+        try:
+            start = date.fromisoformat(str((row.get("window") or {}).get("start") or ""))
+        except ValueError:
+            return False
+        return (row.get("verdict") == "ok" and row.get("partial") is False
+                and int(counts.get("listed") or 0) > 0
+                and all(counts.get(k) == 0 for k in ("missed", "deferred_overdue", "pre_ledger"))
+                and start <= (made - timedelta(days=7)).date())
+
+    out: dict[str, str] = {}
+    for source, keys in keys_by_source.items():
+        if not keys or not all(k in latest and clean(*latest[k]) for k in keys):
+            continue
+        listed = sum(int(latest[k][1]["counts"]["listed"]) for k in keys)
+        day = min(latest[k][0] for k in keys).date().isoformat()
+        out[source] = f"{day} 원천 대조: 원천 목록 {listed}건 중 놓침 0건"
+    return out
+
+
 def split_anomalies(
     anomalies: list[Anomaly],
     open_outages: dict[str, tuple[int, int]] | None,
+    confirmed: dict[str, str] | None = None,
 ) -> tuple[list[Anomaly], list[str]]:
     """이상 낙차를 (경보, 안내 줄) 로 나눈다. 순수 함수.
 
     open_outages: {source: (이슈 번호, 열린 지 N일)} — 열린 추적 이슈가 있는 소스만.
         None/빈 dict(조회 실패 포함)이면 **fail-open**: 면제 외 전부 경보 그대로.
+    confirmed: `confirmed_by_source_compare` 결과. 있으면 원천이 조용한 것으로 보고 안내 줄로 남긴다.
     안내 줄은 `ℹ️` 로 시작한다 — 워크플로가 grep 하는 `⚠️` 마커를 쓰지 않는다.
     """
     open_outages = open_outages or {}
@@ -254,6 +307,10 @@ def split_anomalies(
     for a in anomalies:
         if a.severity == "silent_drop" and a.source in SILENT_DROP_EXEMPT:
             notes.append(f"ℹ️ {a.source}: 주간 0건 — 면제({SILENT_DROP_EXEMPT[a.source]})")
+            continue
+        if a.source in (confirmed or {}):
+            notes.append(f"ℹ️ {a.source}: 이번 주 {a.current}건(기준선 ≈{a.baseline:g}건) — "
+                         f"수집 누락 아님, 원천이 조용함({confirmed[a.source]})")
             continue
         outage = open_outages.get(a.source)
         if a.severity == "silent_drop" and outage is not None:

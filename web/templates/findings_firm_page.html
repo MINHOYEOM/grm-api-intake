@@ -25,6 +25,7 @@
     §4 한글 안전: 인라인 letter-spacing/text-transform 금지 · 한글에 모노 금지. -#}
 <style>
   .ff-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ff-crumb + .kick{margin-top:18px}
   .ff-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .ff-crumb a:hover{color:var(--coral)}
   .ff-crumb i{font-style:normal;color:var(--line-2)}
@@ -204,7 +205,7 @@
             <span class="ff-doc-dt">{{ d.published_date }}</span>
             <span class="ff-doc-ag">{{ agency_labels.get(d.agency, d.agency) }}</span>
             {%- set _nf = (d.findings | length) or d.n_findings or 0 %}
-            {%- if _nf %}<span class="ff-doc-n">{{ _("지적 {n}건", n=_nf) }}</span>{% endif %}
+            {%- if _nf %}<span class="ff-doc-n">{{ (d.get('stated_label') or {}).get(lang) or _("지적 {n}건", n=_nf) }}</span>{% endif %}
             {%- if d.categories %}<span class="ff-doc-cats">{{ d.categories[:2] | join(" · ") }}{% if d.categories | length > 2 %} {{ _("외 {n}건", n=(d.categories | length) - 2) }}{% endif %}</span>{% endif %}
           </span>
         {%- if d.slug %}

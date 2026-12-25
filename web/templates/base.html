@@ -266,7 +266,7 @@
       {% if signup_path_fields %}<input type="hidden" name="SIGNUP_PATH" value="" /><input type="hidden" name="SIGNUP_LANG" value="" />{% endif %}
       <button class="btn coral" type="submit">{{ _("무료 구독") }}</button>
     </form>
-    <p class="note">{% if sub_api %}{{ _("메일로 받은 확인 코드를 입력하면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% else %}{{ _("확인 메일의 버튼을 누르면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% endif %}</p>
+    <p class="note">{% if sub_api %}{{ _("확인 메일의 버튼을 누르거나 코드를 입력하면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% else %}{{ _("확인 메일의 버튼을 누르면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% endif %}</p>
   </div>
   {# 인라인 성공 상태(방식 A) — 제출 시 intro 를 감추고 이 패널만 표시. 페이지 이동 없음. 아이콘=코랄 원형 + SVG 체크(웹폰트 비의존). #}
   <div id="grm-sub-done" class="sub-done" role="status" aria-live="polite" hidden>
@@ -467,6 +467,14 @@
 /* 검색칸이 들어간 1001~1100px 은 브랜드 부제가 세 줄로 접혔다(실측 높이 58px) — 그 구간도 부제를 감춘다. */
 .nav-in > .brand{flex:none}
 @media(max-width:1100px){ .brand-full{display:none} }
+/* 영문 라벨(Subscribe·Sign in)은 국문보다 길어 375px 에서 로그인이 두 줄로 꺾이고 메뉴 버튼이 여백을 넘었다. */
+@media(max-width:400px){
+  html[lang="en"] .nav-in{gap:4px}
+  html[lang="en"] .nav-in .grm-hsub{padding:0 9px}
+  html[lang="en"] .nav-in .grm-auth .grm-acct-login{white-space:nowrap}
+}
+@media(max-width:374px){ .nav-in{gap:4px;padding-left:14px;padding-right:14px} }
+@media(max-width:340px){ .nav-in .grm-hsub{display:none} }  /* 국문도 320px 에서 33px 넘쳤다 */
 @media(min-width:901px) and (max-width:1000px){
   .brand-full{display:none}
   .nav nav{gap:2px}
@@ -485,6 +493,11 @@
 main:not(#_){padding-bottom:0;margin-bottom:72px}
 main:not(#_) > .wrap:last-child{padding-bottom:0}
 @media(max-width:640px){ main:not(#_){margin-bottom:56px} }
+/* 휴대폰: 공용 .wrap{padding:0 22px} 이 .page-head 의 위아래 여백까지 0 으로 덮는다 — 되살린다(:where = 페이지별 규칙이 이긴다). */
+@media(max-width:640px){
+  .wrap.page-head{padding-bottom:10px}
+  :where(main) > .wrap.page-head:where(:first-child){padding-top:24px}
+}
 /* 주간 브리프 본문: 마지막 칸이 .wrap.layout 뒤의 목차 단추라 :last-child 가 안 걸린다 — 직접 걷는다. */
 main:not(#_) > .wrap.layout{padding-bottom:0}
 /* [고지 정리 2026-11-15] AI 고지 한 줄 띠 — 구독 띠와 푸터 사이 작은 글자 한 줄. */
@@ -526,6 +539,7 @@ const _nt=document.getElementById('navToggle'),_nm=document.getElementById('navm
 if(_nt&&_nm){
   _nt.addEventListener('click',()=>{const o=!_nm.classList.contains('open');_nm.classList.toggle('open',o);_nt.setAttribute('aria-expanded',o?'true':'false');});
   _nm.addEventListener('click',e=>{if(e.target.closest('a')){_nm.classList.remove('open');_nt.setAttribute('aria-expanded','false');}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&_nm.classList.contains('open')){_nm.classList.remove('open');_nt.setAttribute('aria-expanded','false');_nt.focus();}});
 }
 {% if alt_other %}
 // [언어 전환 2026-09-06] 보고 있던 **검색어·업체 키·앵커를 그대로 들고** 건너간다.
@@ -711,7 +725,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 @media (max-width:480px){.grm-login-pop{align-items:flex-end;padding:0}.grm-login-card{max-width:none;border-radius:16px 16px 0 0;max-height:92vh}.grm-login-form input{font-size:16px}}
 .grm-auth-who{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grm-login-msg{margin-top:10px;font-size:12px}
-#grm-me{padding:40px 0 60px}
+#grm-me{padding-top:40px;padding-bottom:60px}
 .grm-my-h{font-family:var(--serif);font-size:26px;margin:0 0 6px}
 .grm-my-sub{font-family:var(--sans);color:var(--muted);margin:0 0 20px}
 .grm-my-note{font-family:var(--sans);color:var(--muted)}
@@ -980,8 +994,8 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var API='{{ sub_api|js_sq }}',SITEKEY='{{ turnstile_site_key|js_sq }}',PAGE_LANG='{{ lang|js_sq }}';
   var T={
     codeLabel:'{{ _("메일로 받은 6자리 코드")|js_sq }}',codePh:'{{ _("6자리 코드")|js_sq }}',confirm:'{{ _("확인")|js_sq }}',
-    sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 24시간 동안 유효합니다. 메일이 안 보이면 스팸함을 확인해 주세요.")|js_sq }}',
-    pending:'{{ _("{m} 로 보낸 확인 메일의 6자리 코드를 입력해 주세요. 메일의 구독 확정 버튼을 눌러도 됩니다. 메일이 안 보이면 스팸함을 확인해 주세요.", m="{m}")|js_sq }}',
+    sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르면 끝나니 이 화면은 닫아도 됩니다. 6자리 코드를 여기에 입력해도 됩니다. 24시간 동안 유효합니다. 회사 메일은 늦게 오거나 스팸함·격리함에 있을 수 있습니다.")|js_sq }}',
+    pending:'{{ _("{m} 로 확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 회사 메일은 늦게 오거나 스팸함·격리함에 있을 수 있습니다.", m="{m}")|js_sq }}',
     resend:'{{ _("코드 다시 받기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
     bad:'{{ _("코드가 맞지 않습니다. 다시 확인해 주세요.")|js_sq }}',expired:'{{ _("코드가 만료되었거나 없습니다. 코드를 다시 받아 주세요.")|js_sq }}',
     bounced:'{{ _("확인 메일이 되돌아왔습니다. 이메일 주소를 확인하고 다시 신청해 주세요.")|js_sq }}',
@@ -1272,12 +1286,15 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 @media(max-width:720px){
   .grm-cta-in{padding:12px 16px;gap:10px}
   .grm-cta-form{flex:1 1 100%}
+  .grm-cta-side{flex:1 1 100%;flex-wrap:wrap;gap:0 8px}
+  .grm-cta-txt b{padding-right:30px}
+  .grm-cta .grm-cta-x{position:absolute;top:8px;right:12px}
   .grm-cta-form input{min-width:0;flex:1}
   /* 2026-09-23 C-06 — 계산치 37/35px 로 44px 권고 미달(밴드는 52px). 글자 크기는 그대로 두고
      터치 높이만 키운다. 옆 링크·버튼도 패딩으로 히트 영역을 넓힌다(× 닫기는 .grm-cta-x 의
      !important 패딩이 더 세서 그대로 남는다 — 좁은 폭에서 계속 읽히던 크기다). */
   .grm-cta-form input,.grm-cta-form button{min-height:44px}
-  .grm-cta-side button,.grm-cta-side a{padding:8px 6px}
+  .grm-cta-side button,.grm-cta-side a{padding:8px 3px}
   /* ★[모바일 구독 설명] 종전에는 이 줄을 통째로 숨겼다(display:none). 그러면 모바일
      방문자는 "매주 새로운 규제소식"만 보고, **어느 기관을 / 무슨 언어로 / 얼마에**
      받는지를 그 자리에서 읽을 수 없다. 네이버 유입의 절반이 모바일이라(실측
@@ -1674,7 +1691,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     return Object.prototype.hasOwnProperty.call(CT,t)?CT[t]:'card';
   }
   function ui(kind,el,id){send('rum_ui_bump',{p_lang:lang,p_page:page,p_kind:kind,p_id:id||nameOf(el),p_ctx:ctxOf(el)});}
-  // Exposed for site-promo.js so the promo card reuses this anonymous pipe; only defined when the gates above pass.
+{% if search_log_enabled %}{% include "partials/search_log_js.html" %}{% endif %}  // Exposed for site-promo.js so the promo card reuses this anonymous pipe; only defined when the gates above pass.
   window.GRM_RUM_UI=ui;
   document.addEventListener('toggle',function(e){
     var d=e.target;

@@ -26,6 +26,20 @@
        ]
       },
       {
+       "id": "finding-0060e37a9aca631e57081744",
+       "doc": "hc-insp-87849",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Pillar5 Pharma Inc.",
+       "ctry": "Canada",
+       "date": "2025-12-02",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87849",
+       "cl": [
+        "Canada C.02.007"
+       ]
+      },
+      {
        "id": "finding-31af4d00d7b106d84e27661a",
        "doc": "c7a97bf33442",
        "ag": "FDA",
@@ -121,6 +135,20 @@
         "21 CFR 200.10",
         "21 CFR 210.1",
         "21 USC 351"
+       ]
+      },
+      {
+       "id": "finding-88320539c868143c4bf8093d",
+       "doc": "hc-insp-87890",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Novocol Pharmaceutical of Canada Inc.",
+       "ctry": "Canada",
+       "date": "2025-12-02",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87890",
+       "cl": [
+        "Canada C.02.007"
        ]
       },
       {
@@ -887,6 +915,20 @@
        "cl": []
       },
       {
+       "id": "finding-2680e89e70d87d959911acf4",
+       "doc": "hc-insp-88190",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Investigative Science Incorporated",
+       "ctry": "Canada",
+       "date": "2026-01-14",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88190",
+       "cl": [
+        "Canada C.02.015"
+       ]
+      },
+      {
        "id": "finding-0d4d38b8fc4268edaecbcd65",
        "doc": "fda483-190616",
        "ag": "FDA",
@@ -1210,6 +1252,20 @@
        "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87381",
        "cl": [
         "Canada C.02.004"
+       ]
+      },
+      {
+       "id": "finding-e521808337fc117f6dcba543",
+       "doc": "hc-insp-87381",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Medreich Ltd.",
+       "ctry": "India",
+       "date": "2026-01-24",
+       "text": "The availability, implementation, and/or quality of the written sanitation program was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87381",
+       "cl": [
+        "Canada C.02.007"
        ]
       },
       {
@@ -1587,6 +1643,34 @@
        "url": "https://www.fda.gov/media/191121/download",
        "cl": [
         "21 CFR 211.42"
+       ]
+      },
+      {
+       "id": "finding-5f0f27a7fb4a631ffa198a5b",
+       "doc": "hc-insp-88213",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Xenex Laboratories Inc.",
+       "ctry": "Canada",
+       "date": "2026-02-17",
+       "text": "The availability, implementation, and/or quality of the written sanitation program was inadequate. The monitoring procedures for microbial and/or environmental conditions were inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88213",
+       "cl": [
+        "Canada C.02.007"
+       ]
+      },
+      {
+       "id": "finding-267a5d5537915d074b17d39f",
+       "doc": "hc-insp-88382",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Linde Canada Inc.",
+       "ctry": "Canada",
+       "date": "2026-02-18",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88382",
+       "cl": [
+        "Canada C.02.007"
        ]
       },
       {
@@ -2335,6 +2419,20 @@
        ]
       },
       {
+       "id": "finding-911b06ec58995803da974cca",
+       "doc": "fda483-112827",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Avella of Deer Valley, Inc. Store 38",
+       "ctry": "United States",
+       "date": "2026-03-23",
+       "text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+       "url": "https://www.fda.gov/media/112827/download",
+       "cl": [
+        "21 CFR 211.42"
+       ]
+      },
+      {
        "id": "finding-9d1a5055fb798470334238af",
        "doc": "hc-insp-88672",
        "ag": "HC",
@@ -2433,7 +2531,7 @@
      ]
     },
     "2026-04": {
-     "non_english": 14,
+     "non_english": 17,
      "rows": [
       {
        "id": "finding-b8734a66a917258ea2539ea2",
@@ -3044,6 +3142,20 @@
        "cl": []
       },
       {
+       "id": "finding-697d6f6ba81f11cd28d74b32",
+       "doc": "hc-insp-88928",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Viva Pharmaceutical Inc.",
+       "ctry": "Canada",
+       "date": "2026-04-29",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88928",
+       "cl": [
+        "Canada C.02.007"
+       ]
+      },
+      {
        "id": "finding-7296adfeb7d72be2ffa605aa",
        "doc": "fda483-192222",
        "ag": "FDA",
@@ -3248,6 +3360,20 @@
        "url": "https://www.fda.gov/media/192261/download",
        "cl": [
         "21 CFR 211.42"
+       ]
+      },
+      {
+       "id": "finding-0300287ad1f7a8596ee1cbda",
+       "doc": "hc-insp-88824",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "BWXT Medical Ltd.",
+       "ctry": "Canada",
+       "date": "2026-05-11",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88824",
+       "cl": [
+        "Canada C.02.007"
        ]
       },
       {
@@ -3648,6 +3774,20 @@
        ]
       },
       {
+       "id": "finding-62b6e878f6e4d7ab254406f9",
+       "doc": "hc-insp-88808",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Aqualitas Inc.",
+       "ctry": "Canada",
+       "date": "2026-05-26",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88808",
+       "cl": [
+        "Canada C.02.007"
+       ]
+      },
+      {
        "id": "finding-728b8c7477572d503188f4f7",
        "doc": "fe957df0b36f",
        "ag": "FDA",
@@ -3660,6 +3800,18 @@
        "cl": [
         "21 CFR 211.113"
        ]
+      },
+      {
+       "id": "finding-72dc26e2ea2109920b57f032",
+       "doc": "fda483-192438",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Central Alabama Veterans Health Care System",
+       "ctry": "United States",
+       "date": "2026-05-27",
+       "text": "Use of non-sterile disinfecting agents in the ISO 5 area.",
+       "url": "https://www.fda.gov/media/192438/download",
+       "cl": []
       },
       {
        "id": "finding-849e4910b63629d428de4055",
@@ -3718,6 +3870,20 @@
        "date": "2026-06-01",
        "text": "The sanitation programs were not adequately designed to identify and/or reduce the risks of contamination.",
        "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88932",
+       "cl": [
+        "Canada C.02.007"
+       ]
+      },
+      {
+       "id": "finding-5375c3e605bf1bb5fe8a6382",
+       "doc": "hc-insp-89130",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Edmonton Radiopharmaceutical Centre (Alberta Health Services)",
+       "ctry": "Canada",
+       "date": "2026-06-01",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89130",
        "cl": [
         "Canada C.02.007"
        ]
@@ -3829,6 +3995,20 @@
        "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fagron-bv-724551-05122026",
        "cl": [
         "21 USC 351"
+       ]
+      },
+      {
+       "id": "finding-6dacea400ecc8dda4d9e8bc2",
+       "doc": "hc-insp-89072",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "HK Kolmar Canada, Inc.",
+       "ctry": "Canada",
+       "date": "2026-06-09",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89072",
+       "cl": [
+        "Canada C.02.007"
        ]
       },
       {
@@ -4080,6 +4260,20 @@
        "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/wizcure-pharmaa-private-limited-726378-06242026",
        "cl": [
         "21 CFR 211.194"
+       ]
+      },
+      {
+       "id": "finding-937f15684ef7b1013cbcbb69",
+       "doc": "06d62503deb8",
+       "ag": "FDA",
+       "src": "FDA Warning Letter",
+       "firm": "Wizcure Pharmaa Private Limited",
+       "ctry": "India",
+       "date": "2026-06-30",
+       "text": "Your firm failed to follow appropriate written procedures that are designed to prevent microbiological contamination of drug products purporting to be sterile, and that include validation of all aseptic and sterilization processes (21 CFR 211.113(b)). Your aseptic process simulations (media fills) were not sufficiently representative of commercial aseptic manufacturing operations. Also, batch records lacked documentation of all personnel present and interventions conducted during aseptic manufacturing. Additionally, the airflow visualization (i.e., smoke studies) was not performed under dynamic conditions to assess the hazards posed by interventions into the aseptic processing line. Your static airflow visualization addressed areas surrounding filling room (b)(4) . Notably, we also observed aseptic operator deviations including, but not limited to, wearing safety glasses with exposed skin during aseptic production. In your response, you acknowledge that media fills did not sufficiently document operations and that previously executed media fills were not representative of aseptic processing conditions. Your response is inadequate. You lack sufficient details regarding batch record improvements to document the type, quantity, and duration of interventions during commercial batch production as well as media fill simulations. See FDA’s guidance document Sterile Drug Products Produced by Aseptic Processing—Current Good Manufacturing Practice to help you meet the CGMP requirements when manufacturing sterile drugs using aseptic processing at https://www.fda.gov/regulatory-information/search-fda-guidance-documents/sterile-drug-products-produced-aseptic-processing-current-good-manufacturing-practice. In response to this letter, provide the following: Perform a critical evaluation of airflow unidirectionality in your aseptic process with the assistance of a qualified consultant. Ensure smoke studies are conducted under dynamic conditions with thorough and complete evaluations of aseptic processing line airflow unidirectionality including the impact of dynamic interactions and aseptic interventions. These thorough smoke studies should be performed after you remediate your aseptic operation and conducted using proper practices (e.g., neutrally buoyant media) to appropriately visualize airflow. Your plan to ensure appropriate aseptic practices and cleanroom behavior. Include steps to ensure routine and effective supervisory oversight for all production batches. Also describe the frequency of quality unit oversight (e.g., audit) during aseptic processing and its support operations. A comprehensive, independent assessment of the qualifications and competencies of operations and quality assurance management to conduct their job duties throughout your aseptic manufacturing operations. A comprehensive assessment and remediation plan to ensure your quality unit (QU) is given the authority and resources to effectively function. The assessment should also include, but not be limited to: o a determination of whether procedures used by your firm are robust and appropriate o provisions for QU oversight throughout your operations to evaluate adherence to appropriate practices o a complete and final review of each batch and its related information before the QU disposition decision oversight and approval of investigations and discharging of all other QU duties to ensure identity, strength, quality, and purity of all products.",
+       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/wizcure-pharmaa-private-limited-726378-06242026",
+       "cl": [
+        "21 CFR 211.113"
        ]
       },
       {
@@ -5274,6 +5468,20 @@
        "cl": []
       },
       {
+       "id": "finding-c2bc64ad55c183f18f3f972a",
+       "doc": "hc-insp-89318",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Sylvia Fedoruk Canadian Centre for Nuclear Innovation",
+       "ctry": "Canada",
+       "date": "2026-08-24",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89318",
+       "cl": [
+        "Canada C.02.012"
+       ]
+      },
+      {
        "id": "finding-cfff7105a6af86985c5c3691",
        "doc": "hc-insp-89318",
        "ag": "HC",
@@ -5346,7 +5554,7 @@
      ]
     },
     "2026-09": {
-     "non_english": 5,
+     "non_english": 6,
      "rows": [
       {
        "id": "finding-4c3bcf9a3a56dc998d3728b9",
@@ -5609,6 +5817,20 @@
        "text": "Personnel inadequately sanitized gloves to prevent contamination.",
        "url": "https://www.fda.gov/media/194602/download",
        "cl": []
+      },
+      {
+       "id": "finding-16d50a0dd2fd0ce550c977c6",
+       "doc": "hc-insp-89571",
+       "ag": "HC",
+       "src": "Health Canada Inspection",
+       "firm": "Regeneron Pharmaceuticals, Inc.",
+       "ctry": "United States",
+       "date": "2026-09-15",
+       "text": "The implementation and/or the effectiveness of the sanitation program in preventing unsanitary conditions was inadequate.",
+       "url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89571",
+       "cl": [
+        "Canada C.02.015"
+       ]
       },
       {
        "id": "finding-4bf9430af2ed91a8238b7716",
@@ -6101,7 +6323,7 @@
      ]
     },
     "2026-10": {
-     "non_english": 6,
+     "non_english": 7,
      "rows": [
       {
        "id": "finding-0616cef6a188cf7b8b864205",
@@ -6263,6 +6485,20 @@
        "url": "https://www.fda.gov/media/195122/download",
        "cl": [
         "21 USC 351"
+       ]
+      },
+      {
+       "id": "finding-2912940532056faa9dbece30",
+       "doc": "fda483-195190",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Imprimis NJOF LLC",
+       "ctry": "United States",
+       "date": "2026-10-06",
+       "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic and sterilization process.",
+       "url": "https://www.fda.gov/media/195190/download",
+       "cl": [
+        "21 CFR 211.113"
        ]
       },
       {
@@ -7403,6 +7639,18 @@
        "cl": []
       },
       {
+       "id": "finding-12537fd051b941900bb1d386",
+       "doc": "fda483-195473",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Biotest AG",
+       "ctry": "Germany",
+       "date": "2026-10-26",
+       "text": "Procedures designed to monitor microbiological contamination are not established.",
+       "url": "https://www.fda.gov/media/195473/download",
+       "cl": []
+      },
+      {
        "id": "finding-190022619254f3af5a20434b",
        "doc": "fda483-195373",
        "ag": "FDA",
@@ -8120,6 +8368,18 @@
        "date": "2026-11-13",
        "text": "Environmental monitoring of aseptic processing areas following critical GradeA filling operations is deficient.",
        "url": "https://www.fda.gov/media/196711/download",
+       "cl": []
+      },
+      {
+       "id": "finding-b662451064e02c4bf04fe1c0",
+       "doc": "fda483-196833",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Strive Pharmacy LLC",
+       "ctry": "United States",
+       "date": "2026-11-13",
+       "text": "Use of non-sterile disinfecting agents and cleaning wipes in the ISO 5 area and classified areas.",
+       "url": "https://www.fda.gov/media/196833/download",
        "cl": []
       },
       {

@@ -16,6 +16,7 @@ from datetime import date
 from typing import Any
 
 from grm_common import http_get_xml, log, mask_service_key, parse_int_safe
+from law_links import public_law_links, public_law_links_deep
 from collect_intake import (
     IntakeItem,
     SOURCE_MFDS,
@@ -185,9 +186,9 @@ def _absolute_detail_url(raw: str) -> str:
     if not raw:
         return ""
     if raw.startswith("http://") or raw.startswith("https://"):
-        return raw.replace("http://www.law.go.kr", "https://www.law.go.kr")
+        return public_law_links(raw.replace("http://www.law.go.kr", "https://www.law.go.kr"))
     if raw.startswith("/"):
-        return "https://www.law.go.kr" + raw
+        return public_law_links("https://www.law.go.kr" + raw)
     return raw
 
 
@@ -292,7 +293,7 @@ def _fetch_body_excerpt(
         root = http_get_xml(url, timeout=30, retries=2)
         return _extract_body_excerpt(root), masked_url, ""
     except Exception as e:  # noqa: BLE001
-        return "", masked_url, str(e)
+        return "", masked_url, _mask_oc(str(e))
 
 
 def _to_item(
@@ -341,7 +342,7 @@ def _to_item(
         "api": meta["api_label"],
         "endpoint": LAW_SEARCH_ENDPOINT,
         "target": target,
-        **fields,
+        **public_law_links_deep(fields),   # 상세링크에 붙어 오는 이용자 ID 를 저장하지 않는다
     }
     if body_query_url:
         raw_payload["law_go_kr_body_query"] = body_query_url

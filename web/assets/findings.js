@@ -1631,6 +1631,18 @@
   // index.html 은 같은 findings/ 디렉터리의 부모·자식 경로라 rel_root 계산 없이
   // "firm/index.html" 상대경로 하나로 충분하다. 013 미적용 라이브에서는 row 에 firm_key
   // 가 아예 없으므로(방어) 링크 없이 기존 텍스트 그대로 렌더한다(하위호환).
+  // [부적합 문서 개수 2026-12-25] EU·MHRA 문서에 기관이 적은 결함 개수. 빌드가 페이지에 실은 값만 쓴다(없으면 종전 "지적 N건").
+  var _STATED = null;
+  function statedLabel(head) {
+    if (!/GMP NCR/.test(String(head.source || ""))) return "";   // 숫자 문서 id 는 FDA 483 과 겹칠 수 있다
+    if (_STATED === null) {
+      try { _STATED = JSON.parse(cfg.getAttribute("data-stated")) || {}; }
+      catch (e) { _STATED = {}; }
+    }
+    var v = Object.prototype.hasOwnProperty.call(_STATED, String(head.document_id)) ? _STATED[String(head.document_id)] : "";
+    return typeof v === "string" ? v : "";
+  }
+
   function buildDocHead(rows) {
     var head = rows[0];
     var docHead = el("div", "fnd-doc-head");
@@ -1660,6 +1672,9 @@
       meta.appendChild(inspSpot);
     }
     meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
+    // 개수가 있는 EU·MHRA 문서만 같은 칸의 글을 바꾼다 — 칸은 늘지 않는다.
+    var stated = statedLabel(head);
+    if (stated) meta.lastChild.textContent = stated;
     // [FDA 483 실사관 표기] 값이 있을 때만 span 을 만든다(빈 라벨 금지). 기존 .fnd-doc-count
     // 클래스를 그대로 재사용해 신규 CSS 0(§ 최소화 원칙) — 시각적으로 동일한 보조 메타
     // 텍스트다. 이름은 textContent 로만 대입하므로 HTML 특수문자가 있어도 안전하게
@@ -2656,7 +2671,8 @@
     var qc = _cmp(q), best = null;
     if (qc.length < 2) return null;
     (lk.terms || []).forEach(function (t) {
-      var names = _termNames(t), hit = false;
+      // t.x = 통합 검색과 같이 쓰는 다른 표기(알코아 · APR) — 용어를 알아보는 데만 쓰고 문장을 찾는 말로는 보내지 않는다.
+      var names = _termNames(t).concat(t.x ? t.x.split(" | ") : []), hit = false;
       names.forEach(function (n) {
         if (hit) return;
         if (_forms(n).some(function (f) { return _cmp(f) === qc; })) hit = true;
@@ -2730,20 +2746,42 @@
     }
     return d[a.length][b.length];
   }
+  // [12-25] 멀쩡한 낱말은 고치지 않는다 — 문장 50개 점검에서 9문장이 released→release·paint→point·There→thera 로 바뀌었다.
+  // 아는 낱말 = 사전 낱말 · 그 낱말의 꼴바꿈(operators·documented·rewritten) · 흔한 영어 낱말.
+  var COMMON = " about above after again against almost already although always among another around because been before began being below between beyond both cannot could doing during either enough every found further given having however later least might missing never often other others ought paint place rather right seven several shall should since still their theirs them then there these thing things think third those three through together toward towards under until using water wants where whether which while whole whose within without would write wrong years ";
+  function _knownWord(voc, w) {
+    if (voc[w] || COMMON.indexOf(" " + w + " ") >= 0) return true;
+    var has = function (x) { return x.length >= 4 && !!(voc[x] || (voc[x + "s"] && !/s$/.test(x))); };
+    var stems = function (x) {
+      var out = [x], m = /^(.+?)(ies|ied)$/.exec(x);
+      if (m) out.push(m[1] + "y");
+      m = /^(.+?)(ing|ed|es|ers|er|ors|or|ly|s)$/.exec(x);
+      if (m) {
+        out.push(m[1], m[1] + "e");
+        if (/(.)\1$/.test(m[1])) out.push(m[1].slice(0, -1));   // stopped → stop
+      }
+      return out;
+    };
+    var bare = w.replace(/^(?:re|un|non|pre|dis|mis)(?=[a-z]{4})/, "");
+    return stems(w).concat(bare !== w ? stems(bare) : []).some(has);
+  }
   function fixTypos(lk, q) {
     if (!lk) return "";
-    var voc = _vocab(lk), changed = false;
+    var voc = _vocab(lk), changed = 0, unknown = 0;
     var out = q.split(/(\s+)/).map(function (w) {
       var lw = w.toLowerCase();
-      if (!/^[a-z]{5,}$/.test(lw) || voc[lw]) return w;
+      if (!/^[a-z]{5,}$/.test(lw) || _knownWord(voc, lw)) return w;
+      unknown++;
       var max = lw.length >= 8 ? 2 : 1, best = "", bd = max + 1, bf = 0;
       Object.keys(voc).forEach(function (cand) {
         var dd = _dist(lw, cand, max);
         if (dd < bd || (dd === bd && voc[cand] > bf)) { bd = dd; best = cand; bf = voc[cand]; }
       });
-      if (best && bd <= max) { changed = true; return best; }
+      if (best && bd <= max) { changed++; return best; }
       return w;
     }).join("");
+    // 다섯 낱말부터는 문장으로 본다 — 모르는 낱말이 딱 하나일 때만 그 낱말을 오타로 고친다.
+    if (q.trim().split(/\s+/).length >= 5 && unknown > 1) return "";
     return changed ? out : "";
   }
   // [12-13] 여러 낱말 검색어가 0건이면 — 낱말을 줄여 **용어사전 표제어·동의어와 완전히 같은** 가장 긴 이어진
@@ -2767,16 +2805,55 @@
     return "";
   }
 
+  // [12-25] 0건일 때만 — 문장에 없는 꼴로 적힌 이름을 문장에 있는 꼴로 바꾼다({q, alts}). 통합 검색(search.js)과 같은 규칙.
+  // '21CFR211.100' → 211.100 · '부속서 1' → EU GMP Annex 1 · 'Dr Reddys' → Dr. Reddy's … · '셀트리옹' → 셀트리온
+  function renameQuery(lk, q) {
+    if (!lk) return null;
+    var qc = _cmp(q), m = /^(?:21\s*)?cfr\s*(?:part\s*)?(\d{1,4}\.\d+)/i.exec(q.trim());
+    if (m) return { q: m[1], alts: [] };
+    var doc = (lk.docs || []).filter(function (d) {
+      return String(d.m || "").split(" | ").some(function (n) { return _cmp(n) === qc; });
+    })[0];
+    if (doc) {
+      return { q: doc.n, alts: doc.m.split(" | ").filter(function (n) {
+        return n !== String(doc.t || "").toLowerCase() && _cmp(n) !== qc && _cmp(n) !== _cmp(doc.n);
+      }).slice(0, 15) };
+    }
+    var bare = function (n) {
+      return n.replace(/\(주\)|㈜|주식회사/g, " ").trim() /* i18n-ignore */
+        .replace(/(?:[\s,]+(?:incorporated|inc|limited|ltd|llc|corporation|corp|company|co|gmbh|ag|plc|pvt|private)\.?)+$/i, "").trim();
+    };
+    if (qc.length >= 5) {
+      var firm = (lk.firms || []).filter(function (f) { return _cmp(f.n).indexOf(qc) === 0; })
+        .sort(function (a, b) { return (b.f || 0) - (a.f || 0); })[0];
+      if (firm && _cmp(bare(firm.n)) !== qc) return { q: bare(firm.n), alts: [] };
+    }
+    if (qc.length < 4 || !/^[가-힣]+$/.test(qc)) return null; /* i18n-ignore */
+    var qj = qc.normalize("NFD"), best = "", many = false;
+    var look = function (n) {
+      var c = _cmp(n);
+      if (!c || Math.abs(c.length - qc.length) > 1 || _dist(qj, c.normalize("NFD"), 1) !== 1) return;
+      if (best && _cmp(best) !== c) many = true;
+      best = best || n;
+    };
+    (lk.terms || []).forEach(function (t) { _termNames(t).forEach(look); });
+    (lk.firms || []).forEach(function (f) { look(bare(f.n)); });
+    (lk.firm_ko || []).forEach(function (r) { (r.k || []).forEach(look); });
+    return best && !many ? { q: best, alts: [] } : null;   // 비슷한 이름이 둘 이상이면 고르지 않는다
+  }
+
   function fetchSearch(page) {
     var q = state.q.trim();
     if (!q || state.text_only || RANKED_OFF) return fetchSearchPlain(page);
     return loadLookup().then(function (lk) {
       var alts = expandQuery(lk, q);
       return fetchRanked(page, q, alts).then(function (d) {
-        var fixed = (!d.totals.findings) ? (fixTypos(lk, q) || narrowQuery(lk, q)) : "";
+        var named = !d.totals.findings ? renameQuery(lk, q) : null;
+        var fixed = named ? named.q : (!d.totals.findings) ? (fixTypos(lk, q) || narrowQuery(lk, q)) : "";
         if (!fixed) { d._info = alts.length ? { alts: alts } : null; return d; }
-        var alts2 = expandQuery(lk, fixed);
+        var alts2 = named && named.alts.length ? named.alts : expandQuery(lk, fixed);
         return fetchRanked(page, fixed, alts2).then(function (d2) {
+          if (!d2.totals.findings) { d._info = null; return d; }   // 바꿔도 0건이면 바꿨다고 알리지 않는다
           d2._info = { fixed: fixed, from: q, alts: alts2 };
           return d2;
         });
@@ -2967,6 +3044,11 @@
         currentPage = target;
         render(); // render() 가 pager 를 통째로 재생성하므로 로딩 상태는 자연히 정리된다.
         if (data._info) searchNotice("info", data._info);
+        // [212] 검색어 모으기(켜진 빌드에서만 있다). 조건을 건 결과 건수는 검색어의 건수가 아니라서 싣지 않는다.
+        if (window.GRM_TERM && !similarMode) {
+          var narrowed = state.text_only || ACTIVE_FILTER_DEFS.some(function (def) { return def[0] !== "q" && !!state[def[0]]; });
+          window.GRM_TERM.result(state.q, narrowed ? null : data.totals.findings);
+        }
         // [로딩 UX b′] fetch 완료 후 목표 페이지 렌더가 끝나면 결과 목록 상단으로 스크롤한다
         // — 페이지네이션 바 클릭(goToPageFromPager())에서만(doScroll), 필터/검색/정렬 변경발
         // goToPage(1) 리셋은 스크롤하지 않는다. ★실사용자 신고 반영 2건: ①.fnd-tools 가

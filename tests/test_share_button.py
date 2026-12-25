@@ -81,7 +81,10 @@ def check_page(case: unittest.TestCase, kind: str, rel: str, page: str) -> None:
         n_topic = topic.group(1).count('<article class="ct-cite">') if topic else 0
         total = page.count('<article class="ct-cite">')
         n_cite = total - n_topic
-        want_topic = re.findall(r"(?:이 주제의 실제 지적 (\d+)건|(\d+) public inspection findings? on this topic)", summary)
+        # [2026-12-25] 사람이 고른 사례(picked)는 요약 표지가 '같은 요구를 다룬 지적'이다 — 화면 블록(ct-topic)은 같아서
+        # 화면 쪽 셈은 그대로 두고, 요약에서 읽는 표지만 둘 다 안다(어느 쪽이든 화면 건수와 대조한다).
+        want_topic = re.findall(r"(?:이 주제의 실제 지적 (\d+)건|(\d+) public inspection findings? on this topic"
+                                r"|같은 요구를 다룬 지적 (\d+)건|(\d+) findings? on this requirement)", summary)
         want_cite = re.findall(r"(?:이 조항을 인용한 지적 (\d+)건|(\d+) findings? citing this section)", summary)
         got_topic = int(next(x for x in want_topic[0] if x)) if want_topic else 0
         got_cite = int(next(x for x in want_cite[0] if x)) if want_cite else 0

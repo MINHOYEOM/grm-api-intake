@@ -98,6 +98,8 @@ jobs:
       publish_date: ${{ steps.judge.outputs.publish_date }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 100   # 아래에서 이 배포에 들어 있는 최근 커밋 제목을 읽는다
       - name: 발행 머지인가 — publish_trigger.py (표준 라이브러리만)
         id: judge
         env:
@@ -105,8 +107,13 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           WR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           HEAD_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
+          # 발행 배포가 다음 머지에 밀려 취소되면 뒤이은 배포가 그 호를 올린다 — 최근 6시간 커밋까지 본다.
+          RECENT_TITLES="$(git log --first-parent --since='6 hours ago' --format=%s "$HEAD_SHA" --)" \
+            || { echo "::warning::최근 커밋 제목을 읽지 못함 — 배포 커밋 제목만으로 판정"; RECENT_TITLES=""; }
+          export RECENT_TITLES
           python3 publish_trigger.py | tee -a "$GITHUB_OUTPUT"
 
   # ── 게이트 ①②(구조·provenance·링크체크) + 멱등 사전점검 ③ + 메일 HTML 아티팩트(D5) ──

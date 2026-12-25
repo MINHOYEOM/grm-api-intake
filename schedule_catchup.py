@@ -153,7 +153,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-db-size-health.yml": ("C", "별도 pg_cron 이 기록한 용량을 읽어 한도·기록 정지를 알린다."),
     "grm-db-io-health.yml": ("C", "별도 pg_cron 이 30분마다 기록한 pg_wal·보관 지연·체크포인트 표본을 읽어 이상을 알린다(놓친 회차는 다음 30분 표본이 대신한다)."),
     "grm-findings-backlog-monitor.yml": ("C", "미번역 격차와 검수 백로그가 임계를 넘으면 이슈로 알린다."),
-    "grm-findings-detail-stale-monitor.yml": ("C", "483 상세 재번역 대기 행 수를 읽기 전용으로 세고 3일 넘게 줄지 않으면 이슈로 알린다(빠진 날은 다음 실행이 가장 최근 3일 전 기록과 비교). stale 이 있으면 재번역 원문 묶음을 아티팩트(7일)로 올린다 — 빠진 날은 다음 실행이 그날 대기열 전체를 다시 올린다."),
+    "grm-findings-detail-stale-monitor.yml": ("C", "483 상세 재번역 대기 행 수를 읽기 전용으로 세고 3일 넘게 줄지 않으면 이슈로 알린다(빠진 날은 다음 실행이 가장 최근 3일 전 기록과 비교). 상세가 아예 빈 행은 들어온 날로 판정하므로 빠진 날이 있어도 다음 실행이 같은 판정을 한다."),
     "grm-findings-classification-audit.yml": ("C", "지적 분류 표류를 읽기 전용으로 점검한다."),
     "grm-findings-review-queue.yml": ("C", "검수 대기 건수와 최장 대기 시간을 재고 이슈로 알린다."),
     "grm-findings-search-cache-health.yml": ("C", "검색 캐시 적재는 별도 pg_cron 이 하고 이 잡은 신선도를 감시한다."),
@@ -499,13 +499,18 @@ class GitHub:
         self.call("POST", f"/actions/workflows/{wf}/dispatches", {"ref": ref, "inputs": inputs})
 
     def alarm(self, marker: str, text: str) -> str:
-        """경보 이슈에 슬롯·처리 결과별 1회 기록한다."""
+        """경보 이슈에 슬롯·처리 결과별 1회 기록한다.
+
+        이슈 목록 API 는 방금 만든 이슈를 바로 돌려주지 않는다. 한 실행에서 고장 두 건을 잇달아 적으면
+        이슈가 둘 생겼다(2026-12-02 의 2104·2105, 1초 차이). 이 실행에서 만든 이슈는 기억해 두고 쓴다."""
         issues = self.call("GET", f"/issues?state=open&labels={ALARM_LABEL}&per_page=100")
-        issue = next((i for i in issues if i.get("title") == ALARM_TITLE and "pull_request" not in i), None)
+        issue = next((i for i in issues if i.get("title") == ALARM_TITLE and "pull_request" not in i),
+                     getattr(self, "_made_alarm", None))
         body = f"{marker}\n{text}"
         if issue is None:
             made = self.call("POST", "/issues", {"title": ALARM_TITLE, "labels": [ALARM_LABEL], "body":
                              "중요 예약 워크플로의 고장(기한을 넘긴 누락·보완 실패·꺼짐)을 모은다. 단순 지각은 실행 요약에만 남는다.\n\n" + body})
+            self._made_alarm = {"number": made.get("number"), "body": body}
             return f"이슈 #{made.get('number')} 생성"
         n = issue["number"]
         if marker in str(issue.get("body") or ""):

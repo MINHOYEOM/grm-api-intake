@@ -7,7 +7,9 @@ import hashlib
 import json
 import unittest
 from datetime import datetime, timezone
+from unittest import mock
 
+import collect_fda_483 as f483
 import collect_intake as ci
 import findings_store
 import grm_common
@@ -110,6 +112,110 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(d["kind"], "update")
 
 
+# fda483-196546 꼴 — 관찰 3 의 표제가 쪽 끝에 있고 서명란·다음 쪽 머리말 뒤에 글이 온다(이름은 예시로 바꿨다).
+_TEXT_196546 = (
+    "DURING AN INSPECTION OF YOUR FIRM WE OBSERVED:\nOBSERVATION 1\n"
+    "There is a failure to thoroughly review any unexplained discrepancy.\nSpecifically, no root cause was identified.\n"
+    "OBSERVATION 2\nYour firm failed to establish and follow appropriate written procedures that are designed to prevent\n"
+    "microbiological contamination of drug products purporting to be sterile.\nA. No validation study was conducted.\n"
+    "OBSERVATION 3\nSEE\n&\nAL\n4\nEMPLOYEE(S) NAME AND TITLE (Print or Type)\nDATE ISSUED\nILS\n"
+    "Alex Example, Investigator\n05/08/2026\n\nFOOD AND DRUG ADMINISTRATION\nDISTRICT ADDRESS AND PHONE NUMBER\n"
+    "DATE(S)\nOF INSPECTION\n04/27/2026-05/08/2026\nFEI NUMBER\n3000000000\n"
+    "NAME AND TITLE OF INDIVIDUAL TO WHOM REPORT ISSUED\nFIRM NAME\nSTREET ADDRESS\nCITY, STATE, ZIP CODE, COUNTRY\n"
+    "TYPE ESTABLISHMENT INSPECTED\nSterile Drug Product Manufacturer\nx\n"
+    "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.\n"
+    "The environmental monitoring program is not adequately designed to assess routine conditions.\n"
+    "OBSERVATION 4\nFailure to adequately document cleaning and sanitization activities for aseptic processing equipment.\n"
+    "Cleaning records were incomplete.\n")
+
+
+class Reparsed483Test(unittest.TestCase):
+    """[2026-12-25] 추출기가 바뀌어 관찰만 달라진 저장된 483 은 매일 수집이 고치지 않는다."""
+
+    def setUp(self):
+        hints = {"establishment_type": "Sterile Drug Product Manufacturer", "fei_number": "", "firm_name": "Example"}
+        self.new_obs = f483._extract_483_observations_from_text(_TEXT_196546, hints)
+        self.old_obs = [o for o in self.new_obs if o["number"] != "3"]      # 옛 추출기가 저장한 관찰 1·2·4
+        self.assertEqual([o["number"] for o in self.new_obs], ["1", "2", "3", "4"])
+
+    def _483(self, stored, today):
+        item = _item("fda483-196546", today, source="FDA 483", kind="483")
+        return item, _stored_row(item, stored)
+
+    def _run(self, items, stored_rows):
+        applied, inserted = [], []
+
+        def apply_fn(base, key, **kw):
+            applied.append(kw)
+            return {"status": "applied"}
+
+        def append_fn(base, key, findings):
+            inserted.extend(findings)
+            return len(findings), 0, False, []
+        live = [f for row in stored_rows for f in ru.fe.findings_from_raw_signal(row)]    # 이미 저장된 지적
+        get, _ = _get(stored_rows, live)
+        summary, _plan = ru.apply_updates("https://x.supabase.co", "k", items, collected_at=_AT, get=get,
+                                          apply_fn=apply_fn, append_fn=append_fn, changed_by="t")
+        return summary, applied, inserted
+
+    def test_same_body_keeps_observations_and_says_so(self):
+        item, row = self._483({"fda_483_observations": self.old_obs, "fda483_body_full": _TEXT_196546},
+                              {"fda_483_observations": self.new_obs, "fda483_body_full": _TEXT_196546})
+        with mock.patch.object(ru, "log") as log:
+            summary, applied, inserted = self._run([item], [row])
+        self.assertEqual((applied, inserted), ([], []))
+        self.assertEqual(summary["observations_held"],
+                         [{"document_id": "fda483-196546", "observations": [3, 4], "reason": "same_body"}])
+        self.assertEqual(summary["by_source"]["FDA 483"], {"same": 1, "observations_held": 1})
+        line = next(c.args[1] for c in log.call_args_list if "관찰 보류" in c.args[1])
+        self.assertIn("fda483-196546: 관찰 3건 → 오늘 4건", line)
+
+    def test_changed_body_follows_the_old_rule(self):
+        item, row = self._483(
+            {"fda_483_observations": self.old_obs, "fda483_body_full": _TEXT_196546.replace("incomplete", "missing")},
+            {"fda_483_observations": self.new_obs, "fda483_body_full": _TEXT_196546})
+        summary, applied, inserted = self._run([item], [row])
+        self.assertEqual(summary["observations_held"], [])
+        self.assertEqual(json.loads(applied[0]["record"]["raw_json"])["fda_483_observations"], self.new_obs)
+        self.assertEqual(len(inserted), 1)
+        self.assertIn("Aseptic processing areas", inserted[0]["finding_text"])
+
+    def test_without_stored_body_observations_are_held_but_body_is_filled(self):
+        item, row = self._483({"fda_483_observations": self.old_obs},
+                              {"fda_483_observations": self.new_obs, "fda483_body_full": _TEXT_196546})
+        summary, applied, inserted = self._run([item], [row])
+        self.assertEqual(summary["observations_held"][0]["reason"], "no_stored_body")
+        raw = json.loads(applied[0]["record"]["raw_json"])
+        self.assertEqual(raw["fda_483_observations"], self.old_obs)
+        self.assertEqual(raw["fda483_body_full"], _TEXT_196546)
+        self.assertEqual(inserted, [])
+
+    def test_queue_lookup_failure_day_holds_known_and_stores_new(self):
+        # 대기열 조회 실패 → 아는 문서 목록이 None → 창 안의 483 을 모두 다시 읽는 날
+        with mock.patch.object(ci.grm_queue.QueueStore, "queue_keys_for_source", side_effect=RuntimeError("down")):
+            known = ci._fda483_known_document_ids(_AT.date(), _AT.date(), _AT.date(), enabled=True,
+                                                  db=("https://x.supabase.co", "k"))
+        self.assertIsNone(known)
+        rows = [{"media_id": m, "company": "Example", "fei": "", "record_date": "2026-11-10", "publish_date": "2026-11-11",
+                 "establishment_type": "Sterile Drug Product Manufacturer", "state": "", "country": "United States",
+                 "record_type": "483", "excerpt": ""} for m in ("196546", "999999")]
+        items = [f483._to_item(r, "", self.new_obs, _TEXT_196546, "pdf-ok") for r in rows]
+        self.assertEqual([i.document_id for i in items], ["fda483-196546", "fda483-999999"])
+        candidates, stored_new = [], []
+        with mock.patch.object(ci, "_append_supabase_copy",
+                               side_effect=lambda _db, item, *a, **k: stored_new.append(item) or "saved"):
+            ci.insert_items(items, _AT, {"FDA 483::fda483-196546"}, False, findings_supabase=("https://x.supabase.co", "k"),
+                            findings_supabase_include_findings=True, heal_candidates=candidates)
+        # 이미 있는 문서는 비교로만 가고, 새 문서는 고친 규칙으로 읽은 관찰 그대로 들어간다
+        self.assertEqual([i.document_id for i in candidates], ["fda483-196546"])
+        self.assertEqual([i.document_id for i in stored_new], ["fda483-999999"])
+        self.assertEqual([o["number"] for o in stored_new[0].raw_payload["fda_483_observations"]], ["1", "2", "3", "4"])
+        stored = dict(candidates[0].raw_payload, fda_483_observations=self.old_obs)
+        summary, applied, inserted = self._run(candidates, [_stored_row(candidates[0], stored)])
+        self.assertEqual((applied, inserted), ([], []))
+        self.assertEqual(summary["observations_held"][0]["observations"], [3, 4])
+
+
 class PairFindingsTest(unittest.TestCase):
 
     def _f(self, fid, text):
@@ -135,6 +241,13 @@ class PairFindingsTest(unittest.TestCase):
         live = {"f1": {"finding_id": "f1", "finding_text": "Alpha"}}
         out = ru.pair_findings([self._f("f1", "")], [self._f("n", "Beta")], live)
         self.assertEqual((out["restore"], out["ambiguous"]), ([], 1))
+        self.assertEqual(out["ambiguous_ids"], ["f1"])
+
+    def test_two_rows_claiming_one_new_text_are_named(self):
+        live = {k: {"finding_id": k, "finding_text": "Head\nold " + k} for k in ("f1", "f2")}
+        new = [self._f("n1", "Head\nnew"), self._f("n2", "Head\nnew")]
+        out = ru.pair_findings([self._f("f1", ""), self._f("f2", "")], new, live)
+        self.assertEqual((out["restore"], out["ambiguous"], out["ambiguous_ids"]), ([], 2, ["f1", "f2"]))
 
     def test_counts_new_only_old_only_not_live(self):
         live = {"f1": {"finding_id": "f1", "finding_text": "A"},

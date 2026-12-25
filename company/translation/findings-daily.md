@@ -81,9 +81,39 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
 
 ## 483 상세 재번역(stale) 원문 — 이 작업의 절차 밖, 번역팀이 일괄로
 483 상세(`detail_text`)가 소급 수리로 바뀌어 국문(`detail_text_ko`)이 낡은 행은 이 일일 작업이 번역하지 않는다.
-원문은 서비스 키가 있어야 읽히므로, 매일 06:30 KST `grm-findings-detail-stale-monitor.yml` 이 stale 행이 있을 때
-재번역 원문 묶음(`R/R-*.json`, `findings_detail_export.py --mode stale` 과 같은 함수)을 아티팩트로 올린다(보관 7일).
-- 받기: `gh run list --workflow grm-findings-detail-stale-monitor.yml -L 1` 로 run 번호를 찾고
-  `gh run download <run> -n findings-detail-stale-<YYYY-MM-DD> -D <폴더>`. 아티팩트가 없으면 그날 stale 0 이다.
-- 번역은 `docs/specs/483_detail_translation_brief.md` 규칙대로 같은 파일에 `detail_text_ko` 를 더해
-  `translations/detail_outbox/<같은 파일 이름>` 으로 낸다(원문·md5 는 고치지 않는다).
+매일 `grm-findings-detail-stale-monitor.yml` 이 행 수만 세고, 줄지 않으면 이슈로 알린다. 원문 묶음은 아래 '483 새 상세' 의
+방법으로 로컬에서 만든다(국문이 있는 행 가운데 `detail_text` 가 지금 원문과 다른 것). 국문을 새 원문에 맞춰 같은 방법으로 낸다.
+
+## 483 새 상세(pending) — 이것도 이 작업의 절차 밖, 번역팀이 매주 목요일
+새로 들어온 483 은 표제만 이 일일 작업이 번역한다. 상세(`detail_text`·`detail_text_ko`)는 번역팀이 매주 목요일 따로 낸다 —
+내지 않으면 화면에 규정 문구만 보인다(2026-11-12 이후 공개분이 그랬다). 들어온 지 7일이 넘은 행이 있으면 이슈
+`[findings-detail-pending] …` 이 열린다. 이슈가 열리면 목요일을 기다리지 않는다.
+
+**원문 묶음은 저장소 밖 로컬 폴더에만 둔다.** 483 원문에는 가리지 않은 사람 이름이 있고 이 저장소는 공개다 — 아티팩트·이슈·PR·커밋에
+원문 묶음을 올리지 않는다.
+1. **읽기:** 운영 DB 에서 게시일을 나눠 한 번씩 읽어 파일로 저장한다(읽기 전용, `statement_timeout` 9초, 문서 50개 안팎).
+   `<부터>`·`<까지>` 만 바꾼다. `det` 가 비면 저장된 상세가 없는 행이니 뺀다. `translations/detail_hold.json` 에 md5 까지 같은 행도 뺀다.
+   ```sql
+   set statement_timeout='9s';
+   with e as (
+     select finding_id, raw_signal_id, document_id, published_date, finding_text, finding_text_ko,
+            regexp_replace(btrim(finding_text),'\s+',' ','g') t
+     from findings
+     where document_id like 'fda483-%' and published_date >= '<부터>' and published_date < '<까지>'
+       and coalesce(detail_text_ko,'')='' and scope_status='ok' and review_status<>'rejected' and coalesce(finding_text_ko,'')<>''),
+   r as materialized (
+     select raw_signal_id, raw_json::jsonb j from raw_signals where raw_signal_id in (select raw_signal_id from e))
+   select e.finding_id, e.document_id, e.published_date, md5(e.finding_text) finding_text_md5, e.finding_text, e.finding_text_ko,
+          (select x->>'detail' from jsonb_array_elements(r.j->'fda_483_observations') x
+           where regexp_replace(btrim(x->>'deficiency'),'\s+',' ','g')=e.t limit 1) det
+   from e join r using (raw_signal_id) order by published_date desc, document_id, finding_id;
+   ```
+2. **나누기:** 최신 게시일부터, 한 문서는 한 묶음에, 묶음마다 영문 3만 5천 자 안팎.
+3. **번역:** `docs/specs/483_detail_translation_brief.md` 규칙. 판독이 깨진 곳은 지어내지 않고 `(판독 불가)`.
+4. **대조:** 옮긴 사람이 아닌 다른 실행이 원문과 끝까지 나란히 읽는다(빠진 문장·뒤집힌 부정·숫자·추측).
+5. **이름 가리기:** 영문·국문 모두 — 수신인 `[recipient]`/`[수신인]`, 실사관 `[FDA contact]`/`[FDA 담당자]`, 그 밖 `[individual]`/`[개인]`.
+   서명란·양식 칸 조각은 걷는다. 영문을 걷은 뒤 `grm_findings.fda483_prose_grew(걷은 영문, 원문)` 이 참이면 stale 로 잡히니 덜 걷는다.
+6. **내기:** `{"finding_id","finding_text_md5","published_date","detail_text","detail_text_ko"}` 배열을 50건씩
+   `translations/detail_outbox/<겹치지 않는 이름>.json` 으로 PR. 먼저 `python3 findings_detail_qa.py --strict <파일>` 이 0 실패여야 한다.
+7. **보류:** 뜻을 읽을 수 없는 행은 `translations/detail_hold.json` 배열에 `{"finding_id","detail_text_md5","reason"}` 을 더한다
+   (md5 는 저장된 원문 `det` 의 것, `reason` 에 이름을 쓰지 않는다). 원문이 고쳐지면 저절로 다시 대기로 잡힌다.

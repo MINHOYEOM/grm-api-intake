@@ -46,6 +46,13 @@ class MaskedMarkGate(unittest.TestCase):
             [_card(key_facts=["근거: 704(a)(4) 요청", "21 CFR 211.84(d)(1)"])])
         self.assertEqual(errs, [])
 
+    def test_prescription_clause_is_not_a_mask(self):
+        """2026-12-28 호 인터넷 약국 경고서한 4통이 드는 조항. 옆의 진짜 가림은 그대로 잡는다."""
+        self.assertEqual(apb.lint_masked_marks_in_body(
+            [_card(key_facts=["FD&C Act 503(b)(1) 위반", "21 U.S.C. 353(b)(1)"])]), [])
+        for text in ("제품 (b)(1) 로트", "로트 1503(b)(1)", "로트 503(b)(4)", "503(b)(1) 위반, 약 (b)(4) 회"):
+            self.assertEqual(len(apb.lint_masked_marks_in_body([_card(key_facts=[text])])), 1, text)
+
     def test_source_fields_ignored(self):
         card = _card(quotes=[{"original": "contains (b)(4)"}],
                      deterministic_detail={"description": "(b)(4) 를 포함한"},

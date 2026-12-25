@@ -659,6 +659,16 @@ def _evaluate_health(
             stats.mfds_admin_total_count_warning,
         )
 
+    # [2026-12-24] 식약처 첨부·법령 본문을 못 채운 문서 — 카드는 남기되 까닭별 건수를 드러낸다.
+    if stats.mfds_body_gaps:
+        health.add_warning(
+            "mfds-body-gap",
+            "MFDS",
+            f"식약처 본문 빈칸 {sum(stats.mfds_body_gaps.values())}건 / 새 문서 {stats.mfds_body_attempted}건 — "
+            + " · ".join(f"{k} {v}건" for k, v in sorted(stats.mfds_body_gaps.items())),
+            ", ".join(stats.mfds_body_gap_docs[:20]),
+        )
+
     # WHY-1 P1: excerpt 실패/cap 표면화. 카드 자체는 graceful degrade(링크/메타 카드
     # 유지)이므로 warning-only — failure 승격 금지(§3.5, exit 0 유지). flag off 면
     # 카운터가 전부 0 이라 finding 미발생(무변경).

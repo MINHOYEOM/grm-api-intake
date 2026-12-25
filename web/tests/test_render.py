@@ -8256,7 +8256,7 @@ class WebNewsletterRenderTest(_HardeningBase):
         # 영어 용어사전 구역은 한국어 리스트 전용 PDF 제안이 아니라 기본 문안으로 접힌다.
         self.assertNotIn("Glossary PDF", en_glossary)
         # [구독 칸 정비 2026-12-15] 영어 구독 문안은 한 벌(sub_one_copy).
-        self.assertIn("<h2>New inspection findings, once a week</h2>", en_glossary)
+        self.assertIn("<h2>See what inspectors cite under each GMP clause</h2>", en_glossary)
         self.assertIn('<aside class="grm-inl" id="subscribe"', en_findings)
         # 홈 첫 화면 줄형 칸은 두 언어 모두, 지적사항 목록 첫 화면 칸도 두 언어 모두(render.py sub_inline_lists —
         # [구독 칸 정비 2026-12-15] 한국어도 켬).
@@ -8312,7 +8312,7 @@ class WebNewsletterRenderTest(_HardeningBase):
             self.assertNotIn("text-transform", band)
             if lang == "en":
                 self.assertIsNone(_re.search(r"[가-힣]", band), "영문 홈 밴드에 한글이 있다")
-                self.assertIn("New inspection findings, once a week", band)
+                self.assertIn("See what inspectors cite under each GMP clause", band)
         css = (out / "index.html").read_text(encoding="utf-8")
         rule = _re.search(r"\.grm-inl--band\{([^}]*)\}", css).group(1)
         self.assertIn("background:#FBEEE7", rule, "밴드는 밝은 색 면이다(검은 띠 금지)")
@@ -8770,8 +8770,8 @@ class WebHeadersFileTest(unittest.TestCase):
                 f"/briefs/:date/{render.NAVER_BLOG_PAGE.removesuffix('.html')}")
         # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/) — 목록·sitemap 에 없고
         # 메일로만 가는 주소라 /welcome/ 과 같은 이유로 noindex 한 줄을 더한다(다른 규칙은 없다 — 아래 루프가 지킨다).
-        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", "/subscribe/*", *blog})
-        for path in ("/files/*", "/welcome/*", "/subscribe/*", *blog):
+        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", "/subscribe/*", "/en/subscribe/*", *blog})
+        for path in ("/files/*", "/welcome/*", "/subscribe/*", "/en/subscribe/*", *blog):
             self.assertEqual(blocks[path], ["  X-Robots-Tag: noindex"], path)
 
     def test_headers_written_to_dist_root(self):
@@ -9664,10 +9664,10 @@ class WebGuideLibraryCopyTest(unittest.TestCase):
 
     def _library_lines(self) -> list[str]:
         return [ln for ln in (self.guide or "").splitlines()
-                if ln.lstrip().startswith("- **자료실")]
+                if ln.lstrip().startswith(("- **규정·조항", "- **지침·문서 목록"))]
 
     def test_guide_has_a_library_section(self):
-        self.assertTrue(self._library_lines(), "이용안내에 자료실 설명 줄이 없다")
+        self.assertTrue(self._library_lines(), "이용안내에 규정·조항 설명 줄이 없다")
 
     def test_library_copy_names_either_no_catalog_or_all_of_them(self):
         """일부만 열거하면 카탈로그가 늘 때마다 조용히 낡는다 — 0개 아니면 전부."""
@@ -9680,7 +9680,7 @@ class WebGuideLibraryCopyTest(unittest.TestCase):
     def test_library_copy_states_the_weekly_auto_refresh(self):
         """자동 갱신은 사용자가 알아야 할 동작이다(왜 목록이 저절로 늘어나는지)."""
         blob = "\n".join(self._library_lines())
-        self.assertIn("자동", blob, "자료실 자동 갱신 설명이 없다")
+        self.assertIn("자동", blob, "지침·문서 목록 자동 갱신 설명이 없다")
 
 
 class WebGuideRenderTest(unittest.TestCase):
@@ -13429,6 +13429,49 @@ def freeze() -> None:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"골든 동결 완료 → {GOLDEN_DIR}")
+
+
+class WebSiteQa1224Test(unittest.TestCase):
+    """[화면 점검 2026-12-24] 라이브에서 눌러 보고 찾은 결함의 회귀."""
+
+    def test_double_escaped_names_are_restored_on_load(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "b.json").write_text(json.dumps({"cards": [{
+                "headline_target": "Dreyer&#039;s", "facts": [{"value": "A &amp; B"}],
+                "sources": {"official_url": "https://x.test/?a=1&amp;b=2"}}]}), encoding="utf-8")
+            card = render.load_briefs(root)[0]["cards"][0]
+            self.assertEqual((card["headline_target"], card["facts"][0]["value"]), ("Dreyer's", "A & B"))
+            self.assertEqual(card["sources"]["official_url"], "https://x.test/?a=1&amp;b=2")
+            docs = root / "docs"
+            docs.write_text(json.dumps({"schema_version": "grm-findings-docs/v1",
+                                        "documents": [{"firm_name": "Dr. Reddy&#039;s"}],
+                                        "firm_records": [{"firm_name": "P &amp; L"}]}), encoding="utf-8")
+            got = render.load_findings_docs(docs)
+            self.assertEqual(got["documents"][0]["firm_name"], "Dr. Reddy's")
+            self.assertEqual(got["firm_records"][0]["firm_name"], "P & L")
+        self.assertEqual(render._unescape_entities("?a=1&section=2"), "?a=1&section=2")
+
+    def test_phone_layout_and_menu_rules(self):
+        web = pathlib.Path(render.__file__).resolve().parent
+        read = lambda p: (web / p).read_text(encoding="utf-8")
+        trends = read("partials/trends_style.html")
+        self.assertNotRegex(trends, r"\.tr-firms\{[^}]*grid-template-columns:1fr")
+        self.assertIn(".mt-tb thead{display:none}", read("templates/partials/monthly_topics_style.html"))
+        self.assertIn("e.key==='Escape'&&_nm.classList.contains('open')", read("templates/base.html"))
+        for name, c in (("findings_clause", "fx"), ("findings_clause_eu", "fx"), ("findings_clause_index", "fx"),
+                        ("findings_facet", "fx"), ("findings_doc", "fd"), ("findings_doc_list", "dl"),
+                        ("findings_firm_page", "ff")):
+            self.assertIn(f".{c}-crumb + .kick{{margin-top:18px}}", read(f"templates/{name}.html"), name)
+        base = read("templates/base.html")
+        self.assertIn(":where(main) > .wrap.page-head:where(:first-child){padding-top:24px}", base)
+        self.assertNotIn("#grm-me{padding:40px 0", base)
+        self.assertIn('"문서 · ": " documents · "', read("data/i18n/en.json"))
+        self.assertIn("@media(max-width:340px){ .nav-in .grm-hsub{display:none} }", base)
+        self.assertIn("verdict.focus({ preventScroll: true })", read("assets/quiz.js"))
+        firm = read("assets/firm.js")
+        self.assertNotIn("이 문장에서 뺐습니다", firm)
+        self.assertIn('_t("문서 {n}건", { n: fmtNum(item.documents) }) + " · "', firm)
 
 
 # ── [최근 규제 소식 2026-11-10] /news/ 정적 면 ───────────────────────────────────
@@ -18579,8 +18622,9 @@ class WebEnBriefTest(unittest.TestCase):
                 self.assertIn('<aside class="arc-lib"', ko_b, "한국어 스트립이 사라졌다")
                 self.assertIn('<aside class="arc-lib"', en_b, "영문 브리프에 스트립이 없다")
                 self.assertIn('<aside class="arc-lib', en_a, "영문 아카이브에 스트립이 없다")
-                self.assertIn("This week's library updates", en_b)
-                self.assertIn("Library updates", en_a)
+                # [2026-12-24] '자료실' → '규정·조항' 개명으로 띠 표제 문구가 바뀌었다(띠 존재는 위에서 확인).
+                self.assertIn("This week's regulations and clauses updates", en_b)
+                self.assertIn("Regulations and clauses updates", en_a)
                 # 영문 제목 항목은 두 언어판 모두에 뜬다.
                 self.assertIn(str(_esc(en_pair[1]["title"])), en_b)
                 # 한국어 제목 항목도 **양쪽에 실린다** — 대신 영어 쪽만 이유를 밝힌다.
@@ -19474,6 +19518,23 @@ class WebEnGlossaryTest(unittest.TestCase):
         cls.dir = cls.out / "en" / "glossary"
 
     # ── 데이터 ──────────────────────────────────────────────────────────────
+    def test_english_source_drops_our_korean_notes_but_keeps_document_names(self):
+        """[2026-12-26] 영문 출처에는 실제 문서·법령 이름만 한국어로 남는다 — 우리가 덧붙인 설명은 뺀다."""
+        f = render._glossary_source_for_lang
+        for src, want in (
+                ("ICH Q13 (2022), §1.2 Scope(용어집 정의 조항 없음, 범위 서술); §2.1 Different Modes of CM",
+                 "ICH Q13 (2022), §1.2 Scope; §2.1 Different Modes of CM"),
+                ("ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Shelf Life (p.75). 종전 Q1A(R2) 는 Q1 으로 대체됨",
+                 "ICH Q1 (2026-11-17) §16 Glossary — Shelf Life (p.75)")):
+            self.assertEqual(f(src, "en"), (want, False))
+            self.assertEqual(f(src, "ko"), (src, False))
+        law = "「약사법」 제39조제1항(위해의약품등의 회수)"
+        self.assertEqual(f(law, "en"), (law, True))
+        left = [(t["id"], p) for t in self.terms for p in f(t["definition_source"], "en")[0].split("; ")
+                if re.search(r"[가-힣]", p) and "「" not in p
+                and not re.match(r"의약품 (제조 및 품질관리에 관한 규정|등의 안전에 관한 규칙)", p)]
+        self.assertEqual(left, [])
+
     def test_every_term_has_english_definition(self):
         """빠짐이 있으면 그 페이지만 한국어가 된다 — 부분 영어를 만들지 않는다."""
         self.assertGreater(len(self.terms), 200)
@@ -19541,7 +19602,7 @@ class WebEnGlossaryTest(unittest.TestCase):
         """거르지 않는 대신 **밝힌다** — 밝히지 않으면 번역 누락으로 읽힌다."""
         idx = (self.dir / "index.html").read_text(encoding="utf-8")
         n = sum(1 for t in self.terms
-                if re.search(r"[가-힣]", t.get("definition_source") or "")
+                if render._glossary_source_for_lang(t.get("definition_source") or "", "en")[1]  # 화면에 남는 값
                 or any(re.search(r"[가-힣]", str(r)) for r in (t.get("reg_refs") or [])))
         self.assertGreater(n, 0, "이 가드가 아무것도 안 지킨다")
         self.assertIn(f"For {n:,} of these terms", idx.replace(",", ",")) if n >= 1000 \
@@ -20394,6 +20455,18 @@ class WebEnTreeTest(unittest.TestCase):
                     html = self.pages[path.relative_to(out).as_posix()]
                     parsed = ClauseHTML(html)
                     self.assertEqual(parsed.find_boxes, 1)
+                    # <title> 은 번호 뒤에 화면에 보이는 공식 제목(없으면 소제목)을 싣는다.
+                    subject = render.clause_title_subject(clause, lang)
+                    title = html_mod.unescape(re.search(r"<title>(.*?)</title>", html).group(1))
+                    self.assertTrue(title.startswith(" ".join(filter(None, (clause["code"], subject))) + " "), title)
+                    # 구조화 데이터의 값은 전부 화면에 보이는 값이다(조항명·공식 제목·원문 주소·발행 기관·대조일).
+                    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+                    node = ld["@graph"][1]
+                    shown = html_mod.unescape(html.split("</head>", 1)[1])
+                    for value in (node["name"], node.get("alternateName", ""), node["isBasedOn"]["publisher"]["name"],
+                                  node["isBasedOn"]["name"], f'href="{node["isBasedOn"]["url"]}"',
+                                  node.get("lastReviewed", "")):
+                        self.assertIn(value, shown)
                     parent = path.parent.relative_to(out).as_posix()
                     scripts = [posixpath.normpath(posixpath.join("/" + parent, src))
                                for src in parsed.scripts]
@@ -22334,10 +22407,12 @@ class WebSitePromoTest(unittest.TestCase):
         cls.js = (WEB_DIR / "assets" / "site-promo.js").read_text(encoding="utf-8")
         cls.cfg = json.loads((WEB_DIR / "assets" / "site-promo.json").read_text(encoding="utf-8"))
 
-    def _run(self, lang, now, store=None, click=None, pathname=None, box=None):
+    def _run(self, lang, now, store=None, click=None, pathname=None, box=None, width=None):
         if not self.NODE:
             self.skipTest("node 없음")
         env = dict(os.environ)
+        if width is not None:
+            env["PROMO_WIDTH"] = str(width)
         if click is not None:
             env["PROMO_CLICK"] = str(click)
         if box is not None:
@@ -22440,12 +22515,16 @@ class WebSitePromoTest(unittest.TestCase):
 
     def test_korean_card_waits_while_a_subscribe_box_is_on_screen(self):
         """국문 카드와 구독 칸은 같은 질문지를 말한다 — 칸이 보이면 기다렸다가 칸이 나간 뒤 뜨고, 다시 보이면 비킨다.
-        칸이 없는 페이지와 영문 카드는 종전대로 바로 뜬다."""
+        칸이 없는 페이지와 넓은 화면의 영문 카드는 종전대로 바로 뜬다. 휴대폰 폭에서는 영문 카드가 이메일 칸을
+        덮었으므로(2026-12-25 실측 390px) 국문과 같이 비킨다."""
         now = "2026-12-23T00:00:00Z"
         self.assertEqual(self._run("ko", now, box=[1, 1, 0, 1, 0])["steps"], ["none", "none", "shown", "aside", "shown"])
         self.assertEqual(self._run("ko", now, box=[0, 1])["steps"], ["shown", "aside"])
         self.assertTrue(self._run("ko", now)["rendered"])
         self.assertEqual(self._run("en", now, box=[1, 0, 1])["steps"], ["shown", "shown", "shown"])
+        self.assertEqual(self._run("en", now, box=[1, 1, 0, 1, 0], width=390)["steps"],
+                         ["none", "none", "shown", "aside", "shown"])
+        self.assertTrue(self._run("en", now, width=390)["rendered"])
 
     def test_korean_card_questions_and_case_link_come_from_the_checklist(self):
         sheet = json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))

@@ -245,11 +245,37 @@ def report(misses: list[dict[str, Any]], other: list[str]) -> str:
     return "\n".join(lines)
 
 
+def clause_picks_report(docs: dict[str, Any]) -> str:
+    """[2026-12-25] 조항 화면의 '같은 요구를 다룬 지적'(사람이 고른 사례) 가운데 본문이 고른 때와 달라진 것.
+
+    이 갱신을 멈추지 않는다(종료 코드와 무관) — 화면은 구절을 못 찾는 긴 글을 싣지 않아 안전하고, 한꺼번에 많이 빠질
+    때만 시험(test_clause_case_picks.PicksDriftTest)이 막는다. 여기서는 사람이 근거 구절을 고칠 수 있게 목록을 남긴다."""
+    import clause_text_page as ctp
+    drift = ctp.picks_drift(docs.get("documents") or [])
+    if not drift:
+        return "조항 사례 대조: 본문이 바뀐 고른 사례 없음\n"
+    lost = [d for d in drift if not d["shown"]]
+    lines = [f"## 조항 사례 — 본문이 바뀐 고른 사례 {len(drift)}건 · 화면에서 빠짐 {len(lost)}건", ""]
+    if lost:
+        lines += ["`web/data/clause_case_picks.json` 의 근거 구절(quote·quote_ko)을 새 본문의 같은 뜻 구절로 고치고 fp·fp_ko 를 새로 적는다.", ""]
+        for d in lost:
+            what = "지적이 공개 정본에 없음" if d["reason"] == "missing" else f"{d['lang']} 본문에 구절이 없음"
+            lines.append(f"- **{d['clause']}** · 지적 `{d['finding_id']}` — {what}")
+            if d["quote"]:
+                lines.append(f"  - 구절(지금): {d['quote']}")
+        lines.append("")
+    kept = len(drift) - len(lost)
+    if kept:
+        lines += [f"본문은 바뀌었지만 구절이 그대로 있어 화면에 남은 사례 {kept}건 — 지문(fp·fp_ko)만 새로 적으면 된다.", ""]
+    return "\n".join(lines)
+
+
 def main(argv: "Iterable[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--docs", type=Path, default=DOCS_FILE)
     ap.add_argument("--report", type=Path, help="보고서(markdown)를 쓸 곳")
     ap.add_argument("--json", type=Path, help="어긋남 목록(JSON)을 쓸 곳")
+    ap.add_argument("--clause-report", type=Path, help="조항 사례(고른 지적) 보고서를 쓸 곳 — 종료 코드와 무관")
     args = ap.parse_args(list(argv) if argv is not None else None)
     docs = json.loads(args.docs.read_text(encoding="utf-8"))
     misses, other = run(docs)
@@ -257,6 +283,10 @@ def main(argv: "Iterable[str] | None" = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    if args.clause_report:
+        ctext = clause_picks_report(docs)
+        print(ctext)
+        args.clause_report.write_text(ctext, encoding="utf-8")
     if args.json:
         args.json.write_text(json.dumps({"misses": misses, "other": other}, ensure_ascii=False, indent=1),
                              encoding="utf-8")

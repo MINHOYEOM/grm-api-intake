@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 import grm_findings as gf
+import ncr_deficiencies
 from wl_body_text import main_body
 # [WL 절단 수리 · A-2] 문장 경계 절단은 새로 발명하지 않고 card_scaffold 의 기존 검증된
 # 절단기를 재사용한다(§12C admin EXPOSE_CONT 규칙과 동일 알고리즘). card_scaffold.py 는
@@ -627,6 +628,20 @@ def fda_483_observation_details(raw_signal: dict[str, Any]) -> list[dict[str, An
     return out
 
 
+def _ncr_item_findings(
+    raw_signal: dict[str, Any], raw: dict[str, Any], row: dict[str, Any], evidence_url: str,
+) -> list[dict[str, Any]]:
+    """[NCR 나누기 2026-12-25] 수집기가 raw.ncr_items(결함별 자리)를 남긴 문서는 결함 하나가 지적 하나다.
+
+    자리가 원문과 글자까지 맞을 때만 쓴다. 칸이 없으면(이미 저장된 모든 문서) [] → 종전대로 문서 1건.
+    기관 조치·추가 정보는 줄마다 되풀이하지 않는다 — raw 에 그대로 있고 문서 화면이 한 번 보인다.
+    """
+    return [gf.finding_from_raw_signal(
+        raw_signal, finding_text=item["text"], ordinal=n, evidence_level="A", evidence_url=evidence_url,
+        finding_language=_language(row, "EN"), confidence=0.9, review_status="accepted",
+    ) for n, item in enumerate(ncr_deficiencies.valid_items(raw.get("ncr_nature"), raw.get("ncr_items")), 1)]
+
+
 def _from_eu_gmp_ncr(
     raw_signal: dict[str, Any],
     raw: dict[str, Any],
@@ -658,6 +673,9 @@ def _from_eu_gmp_ncr(
     evidence_url = _evidence_url(
         raw_signal, raw, "pdf_archived_url", "eudragmdp_search_url",
         fallback=EU_GMP_NCR_SEARCH_URL)
+    split = _ncr_item_findings(raw_signal, raw, row, evidence_url)
+    if split:
+        return split
     return [gf.finding_from_raw_signal(
         raw_signal,
         finding_text=finding_text,
@@ -693,6 +711,9 @@ def _from_mhra_gmp_ncr(
     evidence_url = _evidence_url(
         raw_signal, raw, "mhra_detail_url", "mhra_search_url",
         fallback=MHRA_GMP_NCR_SEARCH_URL)
+    split = _ncr_item_findings(raw_signal, raw, row, evidence_url)
+    if split:
+        return split
     return [gf.finding_from_raw_signal(
         raw_signal,
         finding_text=finding_text,
@@ -904,7 +925,7 @@ def _from_mfds_gmp_table(
             raw_signal,
             finding_text=text,
             ordinal=index,
-            category_code=_classify_gmp_summary(_gmp_summary_text(item)),
+            category_code=_classify_gmp_summary(_gmp_summary_text(item), "gmp-inspection"),
             evidence_level="A",
             evidence_url=evidence_url,
             finding_language=_language(row, "KO"),
@@ -955,7 +976,7 @@ def _from_mfds_admin_action(
         raw_signal,
         finding_text=finding_text,
         ordinal=1,
-        category_code=_classify_gmp_summary(expose_cont or finding_text),
+        category_code=_classify_gmp_summary(expose_cont or finding_text, "admin-action"),
         evidence_level="A",
         evidence_url=evidence_url,
         finding_language=_language(row, "KO"),
@@ -1012,7 +1033,8 @@ def _from_warning_letter(
     body = _cut_wl_footer(text) or text
     raw_blocks = _split_wl_violation_blocks(body)
     example_flags = _wl_example_list_flags(body)
-    parts, example_parts = [], set()
+    headings = _wl_section_headings(body)
+    parts, example_parts, part_headings = [], set(), []
     for index, block in enumerate(raw_blocks):
         block_parts = _wl_block_parts(block)
         if not block_parts:
@@ -1020,13 +1042,14 @@ def _from_warning_letter(
         if index < len(example_flags) and example_flags[index]:
             example_parts.add(len(parts))
         parts.append(block_parts)
+        part_headings.append(headings[index] if index < len(headings) else "")
     # [FIND-1 P1 A-S1] 품질 게이트 — 규제 지적 신호(조항 인용 or 위반 문형)가 있는 블록만
     # 방출한다. 화장품/OTC WL 이 인용한 제품 라벨 사용법·2인칭 명령형 지시문은 신호가 없어
     # 여기서 드랍된다(scope_status='ok' 오추출 유입 차단). 정당 위반 블록은 조항/문형을
     # 거의 항상 가지므로 통과한다.
     # [2026-12-10 BIMO] "Examples of this failure include …: 1. Subject … 2. Subject …" 의 하위 항목은 위반 표제·조항이
     # 목록 머리(직전 문단)에만 있어 항목 자체엔 신호가 없다 → 게이트가 버렸다. 그런 예시 목록의 항목은 살린다.
-    payload = [part for i, part in enumerate(parts)
+    payload = [(*part, part_headings[i]) for i, part in enumerate(parts)
                if i in example_parts or _wl_block_is_regulatory(part[0])]
     whole_body = False
     if not payload:
@@ -1034,12 +1057,14 @@ def _from_warning_letter(
         # 통짜 1건(길이 상한도 적용하지 않는다 -- 회귀 0 이 우선). 문서 단위로 유효 위반이
         # 하나도 안 남는 경우의 안전망: 정당 위반을 통째로 잃지 않는다(needs_review 로 남아
         # 검수/승격 대상이 되고, 신호 없는 통짜는 P2 자동승격에서 accepted 되지 않는다).
-        payload = [(body, body, body)]
+        # 항목이 하나뿐인 서한은 번호 '1. ' 만 뗀다(여럿일 때 앵커가 번호를 떼는 것과 같다).
+        body = _WL_SINGLE_ITEM_LEAD_RE.sub("", body)
+        payload = [(body, body, body, "")]
         whole_body = True
 
     evidence_url = _evidence_url(raw_signal, raw, "url", "source_url")
     out: list[dict[str, Any]] = []
-    for ordinal, (full_block, finding_text, classify_src) in enumerate(payload, start=1):
+    for ordinal, (full_block, finding_text, classify_src, heading) in enumerate(payload, start=1):
         out.append(gf.finding_from_raw_signal(
             raw_signal,
             finding_text=finding_text,
@@ -1055,7 +1080,8 @@ def _from_warning_letter(
             # 이 수리의 범위는 **표시**이고 재분류는 별도 변경이다 -- 사유는 그 함수 주석에.
             # 483/MFDS/EU NCR 등 다른 호출부는 category_code 를 안 넘기던 그대로라 무변경.
             category_code=(_wl_subject_category(full_block)
-                           or (_wl_whole_body_category(classify_src) if whole_body
+                           or (_wl_section_category(heading, classify_src) if heading
+                               else _wl_whole_body_category(classify_src) if whole_body
                                else gf.classify_finding_category(classify_src))),
             confidence=0.72,
             review_status="needs_review",
@@ -1089,7 +1115,8 @@ _WL_FOOTER_MARKERS_RE = re.compile(
 # "21 CFR 211.22." 같은 조항번호의 소수점 뒷자리("22.")를 리스트 항목으로 오탐한다(실측 확인됨).
 # 하위항목 "a. b." 는 숫자가 아니므로 이 패턴에 안 걸려 상위 번호 블록에 자연히 포함된다(과분해
 # 방지 -- 스펙 요구사항).
-_WL_NUMBERED_ITEM_RE = re.compile(r"(\d{1,2})\.\s+(?=[A-Z\"“])")
+# [2026-12-24] '1.Your firm …' 처럼 띄어쓰기가 빠진 번호는 뒤가 'Your firm' 일 때만 번호로 본다. '21. CFR 201.66' 은 조항 인용의 오타이지 항목이 아니다.
+_WL_NUMBERED_ITEM_RE = re.compile(r"(\d{1,2})\.(?:\s+(?!CFR\b)(?=[A-Z\"“])|(?=Your\s+firm\b))")
 _WL_NUMBERED_BOUNDARY_OK = ("\n", ". ", ") ", ": ")
 
 # 섹션 헤딩 앵커: "Unapproved New Drug Violations" 처럼 2~5개의 Title-Case 단어 뒤에 "Violations"
@@ -1098,7 +1125,9 @@ _WL_NUMBERED_BOUNDARY_OK = ("\n", ". ", ") ", ": ")
 # 이용한 판별이다. 이 조건이 없으면 문서 서두의 "FDA Review Violations were identified..."
 # (뒤에 소문자 "were"가 옴 -- 진짜 헤딩이 아니라 페이지 타이틀+본문이 그냥 이어붙은 것)까지
 # 헤딩으로 오탐해 서두가 첫 finding 이 돼 버린다(스펙: 서두는 반드시 버려야 함).
-_WL_HEADING_RE = re.compile(r"((?:[A-Z][A-Za-z]*\s+){2,5}Violations)(?=\s+[A-Z])")
+# [2026-12-24] 온라인 판매 서한은 제목 뒤가 제품 이름 따옴표이거나(… Violations “제품”) 앞이 인용 출처 대괄호다(… website] Unapproved …).
+_WL_HEADING_RE = re.compile(r"((?:[A-Z][A-Za-z]*\s+){2,5}Violations)(?=\s+[A-Z\"“])")
+_WL_HEADING_BOUNDARY_OK = (". ", "! ", "? ", "] ")
 
 # [WL 절단 수리 · A-1 · 2026-08-04] 480 은 도입 커밋(6a224484, M11)의 "벽텍스트 방지" 주석
 # 하나가 근거의 전부였다 -- 수치 근거·스펙·테스트 없이 그 뒤 한 번도 재검토되지 않았고,
@@ -1288,6 +1317,20 @@ _WL_NUMBERED_RELAXED_PREV_RE = re.compile(r"[A-Za-z0-9\"”’\]*] $")
 _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
     r"(?:Your\s+(?:firm|facility|company)\b|You\s+(?:failed|did)\b|Failure\s+(?:to|of)\b|Failed\s+to\b)"
 )
+# [2026-12-24] 양전자단층촬영 의약품(21 CFR 212) 서한은 항목이 'Procedures to ensure …' 로 시작한다. 순번이 이어질 때만 본다.
+_WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
+# [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
+# 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
+# 공장별로 번호가 다시 시작하는 서한은 앞말이 공장 이름이고('… Riverside 1. Your firm'), 503B 서한은 'For example, 1. Your …' 다.
+# 따옴표로 끝난 문장 뒤('… medical claims.” 1. Your firm')도 본다 — 종전엔 1번 지적이 빠졌다(저장 서한 전체에서 2통).
+# 앞말은 저장된 서한 전체에서 읽고 정했다. 'See item 1. Your firm …' 처럼 항목을 가리키는 말은 소문자라 안 걸린다.
+_WL_FIRST_ITEM_PREV_RE = re.compile(r"(?:\b(?:[Vv]iolations|[Dd]eviations|Charges|following|Act|[Ff]or example,|at your facility)|\b[A-Z][A-Za-z]+ (?!Item|Observation|Violation|Number|Finding)[A-Z][a-z]+|[.?!][\"”’]) $")
+_WL_FIRST_ITEM_HEAD_RE = re.compile(r"(?:" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + r"|You\s+firm\b)")
+# [2026-12-24] 인체조직(HCT/P) 서한의 위반 목록은 '1) Failure to …' 꼴이다. 시정 권고의 '1) Identifying …' 은 뒤가 Failure 가 아니라 안 걸린다.
+_WL_PAREN_ITEM_RE = re.compile(r"(?<![\w(])(\d{1,2})\)\s*(?=Failure\s+(?:to|of)\b)")
+
+
+_WL_SINGLE_ITEM_LEAD_RE = re.compile(r"^1\.\s+(?=" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + ")")
 
 
 def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
@@ -1304,16 +1347,95 @@ def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
               and _WL_NUMBERED_RELAXED_HEAD_RE.match(text, match.end())):
             anchors.append((start, match.end()))
             last_number = number
+        elif (anchors and number == last_number + 1
+              and _WL_NUMBERED_RELAXED_PREV_RE.search(text[max(0, start - 2):start])
+              and _WL_NUMBERED_NEXT_HEAD_RE.match(text, match.end())):
+            anchors.append((start, match.end()))
+            last_number = number
+        elif (number == 1 and _WL_FIRST_ITEM_PREV_RE.search(text[max(0, start - 60):start])
+              and _WL_FIRST_ITEM_HEAD_RE.match(text, match.end())):
+            anchors.append((start, match.end()))
+            last_number = number
     return anchors
+
+
+def _wl_paren_anchors(text: str) -> list[tuple[int, int]]:
+    """'1) Failure to …' 목록. 1 부터 순서대로 이어지는 것만."""
+    anchors: list[tuple[int, int]] = []
+    for match in _WL_PAREN_ITEM_RE.finditer(text):
+        if int(match.group(1)) == len(anchors) + 1:
+            anchors.append((match.start(), match.end()))
+    return anchors
+
+
+def _wl_item_anchors(text: str) -> list[tuple[int, int]]:
+    """'N.' 목록과 'N)' 목록을 함께. 한 서한에 둘 다 있으면(인체조직 위반 + 의약품 위반) 어느 쪽도 버리지 않는다."""
+    numbered, paren = _wl_numbered_anchors(text), _wl_paren_anchors(text)
+    return sorted({*numbered, *paren}) if len(paren) >= 2 else numbered
 
 
 def _wl_heading_anchors(text: str) -> list[tuple[int, int]]:
     anchors: list[tuple[int, int]] = []
     for match in _WL_HEADING_RE.finditer(text):
         start = match.start(1)
-        if start == 0 or text[max(0, start - 2):start] in (". ", "! ", "? ") or text[max(0, start - 1):start] == "\n":
+        if start == 0 or text[max(0, start - 2):start] in _WL_HEADING_BOUNDARY_OK or text[max(0, start - 1):start] == "\n":
             anchors.append((start, match.end(1)))
     return anchors
+
+
+# [2026-12-25] 번호 목록이 있는 서한은 소제목을 보지 않아, 마지막 제조 위반 항목에 뒤따르는 '미승인 신약'·'허위표시'·'의약품 목록 등록'
+# 절이 통째로 붙었다(공개된 지적 51건을 읽어 확인). 번호 항목 뒤에 이 제목이 나오면 거기서 끊고 별개의 위반으로 낸다.
+# 제목 글자 그대로만 본다 — 소문자로 이어지는 본문의 'misbranding violations' 는 안 걸린다.
+# 제목 앞의 제품군·등록 말('External Analgesics …', 'Establishment Registration and …')도 제목이다 — 빼면 앞 지적 끝에 남는다.
+_WL_DRUG_SECTION_NAME = r"(?:Unapproved New Drugs?|Misbranded Drugs?|Misbranding(?: Drugs?)?|Drug Listing)"
+_WL_DRUG_SECTION_RE = re.compile(
+    r"(?:(?<=[.!?\]\"”)] )(?:[A-Z][A-Za-z]+ (?:and )?){1,3}?)?(?<!\w)" + _WL_DRUG_SECTION_NAME
+    + r"(?: (?:Violations|Charges))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
+    + r")* (?:Violations|Charges)(?=\s+[A-Z(\"“‘'])")
+_WL_SECTION_CATEGORIES = ("labeling_packaging", "other_quality_system", "regulatory_reporting")
+
+
+def _wl_section_anchors(text: str, items: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """번호 항목 뒤에 나오는 의약품 위반 절의 제목.
+
+    'Unapproved New Drug and Misbranding Violations' 처럼 묶은 제목 아래에는 제품 문구 인용이 오고, 그 문구가 왜 위반인지는
+    바로 다음의 'Unapproved New Drug Violations' 절이 말한다. 둘을 가르면 인용만 남은 지적이 생기므로 한 건으로 잇는다. 같은 제목이 되풀이될 때도 같다.
+    """
+    out: list[tuple[int, int]] = []
+    unapproved = False                       # 바로 앞 절이 미승인 신약 절인가
+    for match in _WL_DRUG_SECTION_RE.finditer(text):
+        if not items or match.start() <= items[0][0]:
+            continue
+        heading = match.group()
+        if unapproved and heading.startswith("Unapproved"):
+            if match.start() - out[-1][1] <= 1:
+                out[-1] = (out[-1][0], match.end())
+            continue
+        out.append((match.start(), match.end()))
+        unapproved = "Unapproved" in heading
+    return out
+
+
+def _wl_section_headings(text: str) -> list[str]:
+    """_split_wl_violation_blocks 와 같은 순서로, 각 블록이 의약품 위반 절이면 그 제목, 아니면 빈 문자열."""
+    sections = {start: text[start:end] for start, end in _wl_section_anchors(text, _wl_item_anchors(text))}
+    return [sections.get(start, "") for start, _end in _wl_item_and_section_anchors(text)]
+
+
+def _wl_section_category(heading: str, block: str) -> str:
+    """의약품 위반 절의 분류. 제품 문구의 낱말('sterile', 'components')이 제조 분류로 읽히지 않게 한다."""
+    if "Listing" in heading:
+        return "regulatory_reporting"
+    code = gf.classify_finding_category(block)
+    if code in _WL_SECTION_CATEGORIES:
+        return code
+    return "labeling_packaging" if "Misbrand" in heading else "other_quality_system"
+
+
+def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
+    """번호 항목(둘 이상)과 그 뒤의 의약품 위반 절. 번호 항목이 둘이 안 되면 빈 목록."""
+    items = _wl_item_anchors(text)
+    return sorted({*items, *_wl_section_anchors(text, items)}) if len(items) >= 2 else []
 
 
 def _split_wl_violation_blocks(text: str) -> list[str]:
@@ -1323,9 +1445,7 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
     "이전 블록"의 끝 경계로, content_start 는 "이 블록" 자신의 시작(번호/헤딩 잔여를 뗀 지점)으로
     쓰인다.
     """
-    anchors = _wl_numbered_anchors(text)
-    if len(anchors) < 2:
-        anchors = _wl_heading_anchors(text)
+    anchors = _wl_item_and_section_anchors(text) or _wl_heading_anchors(text)
     if len(anchors) < 2:
         return []
     blocks = []
@@ -1350,13 +1470,16 @@ def _wl_example_list_flags(text: str) -> list[bool]:
     번호 앵커일 때만 본다: 번호 1 앵커 바로 앞(300자 안)이 위반 예시 목록 머리로 끝나면 그 목록이 시작되고,
     번호가 1씩 이어지는 동안 유지된다. 헤딩 앵커·앵커 부족이면 모두 False(종전 동작).
     """
-    anchors = _wl_numbered_anchors(text)
-    if len(anchors) < 2:
-        return []
+    anchors = _wl_item_and_section_anchors(text)
     flags: list[bool] = []
     active, previous = False, 0
     for label_start, _content_start in anchors:
-        number = int(re.match(r"\d+", text[label_start:]).group())
+        label = re.match(r"\d+", text[label_start:])
+        if label is None:                    # 의약품 위반 절의 제목 — 목록이 끝났다
+            flags.append(False)
+            active, previous = False, 0
+            continue
+        number = int(label.group())
         if number == 1:
             active = bool(_WL_EXAMPLE_LIST_LEAD_RE.search(text[max(0, label_start - 300):label_start]))
         elif number != previous + 1:
@@ -1447,6 +1570,8 @@ _WL_RECORDS_REFUSED_RE = re.compile(
     r"attempted communications or otherwise provide the requested records"
     r"|(?:failed to|did not) respond to the (?:section )?704\(a\)\(4\)"
     r"|refused to provide the (?:duly )?requested records", re.I)
+# [2026-12-25] 약액을 멸균하는 필터·장비의 부적합과 완전성 시험 누락은 멸균 보증 문제다. 장비에 붙은 'label' 이 표시/포장으로 읽혔다.
+_WL_STERILIZING_RE = re.compile(r"\b(?:used?|using)\b[^.]{0,80}? to sterilize [^.]{0,40}?\bdrug (?:products?|solutions?)\b", re.I)
 _WL_SUBJECT_LEAD_CHARS = 1500
 
 
@@ -1455,6 +1580,8 @@ def _wl_subject_category(block: str) -> str:
     if re.search(r"21 CFR 21[01]\.\d", block[:_WL_CLASSIFY_CHAR_CAP]):
         return ""                          # 조항을 들고 시작하는 지적은 그 조항의 위반이다
     lead = block[:_WL_SUBJECT_LEAD_CHARS]
+    if _WL_STERILIZING_RE.search(lead):
+        return "aseptic_sterility_assurance"
     if _WL_FDA_TESTED_RE.search(lead) and "adulterated" in lead and not _WL_FILTH_CHARGE_RE.search(lead):
         return "qc_lab_controls"
     if _WL_PROMOTION_RE.search(lead) and re.search(r"misbrand|misleading", block, re.I):
@@ -1644,11 +1771,11 @@ def _gmp_summary_text(item: dict[str, Any]) -> str:
     return _compact(item.get("summary") or item.get("deficiency") or item.get("finding") or item.get("issue"))
 
 
-def _classify_gmp_summary(text: str) -> str:
+def _classify_gmp_summary(text: str, document_type: str) -> str:
     lowered = _compact(text).lower()
     if any(token in lowered for token in ("cross-contamination", "contamination", "교차오염", "오염")):
         return "contamination_control"
-    return gf.classify_finding_category(text)
+    return gf.classify_finding_category(text, document_type)
 
 
 # 정형 `[별표 N(의M)] …` — 종전 출력 그대로(저장된 mfds_refs 와의 일관성).

@@ -678,7 +678,7 @@
   ],
   "terminal-sterilization": [
    {"clause": "mfds_gmp/byl1/11", "start": "“최종멸균(Terminal Sterilization)”이란 10⁻⁶으로 사전에 설정한 무균보증수준(SAL) ", "end": "재할 이론적 확률은 1 × 10⁻⁶ (백만분의 일) 이하이다)을 말한다."},
-   {"clause": "eu_gmp/annex1/glossary", "start": "Terminal Sterilisation – The application of a lethal sterili", "end": " less than 1 x 10-6 (one in a million))."}
+   {"clause": "eu_gmp/annex1/glossary", "start": "Terminal Sterilisation – The application of a lethal sterili", "end": " less than 1 x 10⁻⁶ (one in a million))."}
   ],
   "unidirectional-airflow": [
    {"clause": "mfds_gmp/byl1/11", "start": "“단일방향 공기흐름(Unidirectional airflow)”이란 중요 공정 또는 시험 구역으로부터 입자를", "end": "균일한 방식으로 충분한 속도로 한 방향으로 이동하는 공기 흐름을 말한다."},

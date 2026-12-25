@@ -48,6 +48,7 @@ from typing import Any
 # evidence_url 품질 분류기(EVIDENCE_URL_BLOCKLIST)를 단일 진실원으로 재사용한다
 # (2026-09-10 정보출처 링크 게이트, 아래 _dual_links 주석 참조).
 from grm_findings import evidence_url_quality_error
+from law_links import public_law_links
 # 업체명 칸이 사람 이름(개인 농장·개인 사업자)이면 '개인 사업자' — 표기·판정 단일 출처(11-21 대표 결정·#1876 과 같은 표).
 from grm_findings import redact_person_firm
 
@@ -260,6 +261,37 @@ def _rss_news_type_tag(row: dict[str, Any], raw: dict[str, Any]) -> str:
             else _RSS_NEWS_GENERAL_TAG)
 
 
+_WL_CGMP_SUBJECT_RE = re.compile(r"\bC?GMP\b|Current Good Manufacturing|Adulterated", re.I)
+_WL_CGMP_BASIS_RE = re.compile(r"21\s*CFR\s*(?:Parts?\s*)?21[0-2]\b|501\(a\)\(2\)\(B\)", re.I)
+
+
+def _wl_type_tag(row: dict[str, Any], raw: dict[str, Any]) -> str:
+    """경고서한 카드의 유형태그. 제조(CGMP) 위반이 아닌 서한에는 `CGMP` 를 붙이지 않는다.
+
+    FDA 가 적은 제목(subject)이 CGMP·불량의약품을 말하거나, 뽑아 둔 위반 항목이 제조 조항을 인용하면 `CGMP`.
+    제목이 있는데 둘 다 아니면(인터넷 약국·미승인 신약·허위표시·임상시험 등) 빈 값 = 태그 없음 —
+    카드 종류 `Warning Letter` 는 그대로 보인다. 제목을 모르면 종전대로 `CGMP`.
+    수집기는 제목이 비면 `headline` 에 업체명이나 `FDA Warning Letter` 를 넣는다 — 그 값은 제목이 아니다."""
+    subject = str((raw or {}).get("subject") or "").strip()
+    if not subject:
+        head = str(row.get("headline") or "").strip()
+        firms = {str(x or "").strip() for x in (row.get("firm"), (raw or {}).get("firm"))}
+        subject = "" if head in firms | {"FDA Warning Letter"} else head
+    if not subject or _WL_CGMP_SUBJECT_RE.search(subject):
+        return "CGMP"
+    for v in (raw or {}).get("wl_violations") or []:
+        if isinstance(v, dict) and _WL_CGMP_BASIS_RE.search(" ".join(str(x) for x in v.values())):
+            return "CGMP"
+    return ""
+
+
+def _type_tag(kind: str, row: dict[str, Any], raw: dict[str, Any]) -> str:
+    """카드 유형태그 한 곳 — Notion 배지와 웹 카드가 같은 값을 쓴다."""
+    if kind == "warning-letter":
+        return _wl_type_tag(row, raw)
+    return _kind_meta(kind)[2]
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 2. CardScaffold — 산출물 (markdown 문자열 + 구조 필드)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -465,7 +497,7 @@ class CardScaffold:
             "signal_tier": _signal_tier_num(self.signal_tier),
             "signal_label": _signal_level(self.signal_tier),
             "type_tag": (_rss_news_type_tag(row, raw) if kind == "rss-news"
-                         else (_kind_meta(kind)[2] or None)),
+                         else (_type_tag(kind, row, raw) or None)),
             "headline_target": headline_target,
             "title_issue": "",            # LLM
             "summary": "",                # LLM
@@ -1435,7 +1467,7 @@ def _dual_links(kind: str, row: dict[str, Any], raw: dict[str, Any] | None) -> t
         official, fallback = fn(row, raw)
     else:  # FR/EMA/MHRA/PIC/S/ECA/WHO(noc·news)/HC/ICH 등 — official_url 실존 시만
         official, fallback = _first(row.get("official_url")), False
-    return info, official, fallback
+    return public_law_links(info), public_law_links(official), fallback
 
 
 def _official_label(official_url: str, fallback: bool) -> str:
@@ -1854,14 +1886,15 @@ def _signal_badge(signal_tier: str) -> str:
     return m.get(signal_tier, "Signal Low (T1)")
 
 
-def _w1_badges(kind: str, evidence: str, row: dict[str, Any], cfg: FixedConfig) -> list[str]:
+def _w1_badges(kind: str, evidence: str, row: dict[str, Any], cfg: FixedConfig,
+               raw: "dict[str, Any] | None" = None) -> list[str]:
     badges = [_code(f"Evidence {evidence}"), _code(row.get("source", "") or "?"),
               _code(_signal_badge(row.get("signal_tier", "Tier 1")))]
     modality = row.get("modality", "")
     if modality and not _spec(kind).normative:
         # 배지에는 한글명만(이모지+한글) — §13.1 D5
         badges.append(_code(cfg.modality_badge.get(modality, modality)))
-    _, _, core_tag = _kind_meta(kind)
+    core_tag = _type_tag(kind, row, raw or {})
     if core_tag:
         badges.append(_code(core_tag))
     return badges[:5]
@@ -1971,7 +2004,7 @@ def build_card_scaffold(row: dict[str, Any], raw: dict[str, Any] | None,
     # 제목
     blocks.append(_title(kind, row))
     # W1 — 한 줄 요약(파랑) + 배지
-    badges = " · ".join(_w1_badges(kind, evidence, row, cfg))
+    badges = " · ".join(_w1_badges(kind, evidence, row, cfg, raw))
     blocks.append(_callout([SLOT_W1, badges], icon="📌", color=cfg.color_w1))
     # W2 — 사실표(무채색, 라벨 이모지 없음)
     blocks.append(_table(_w2_rows(kind, row, raw)))
@@ -2161,6 +2194,8 @@ def _prose_input(kind: str, row: dict[str, Any], raw: dict[str, Any] | None,
         raw.get("eca_article_excerpt"),
         # [전문지 브리핑 소스확장 2026-07-13] article_excerpt=비ECA 전문지(ISPE 등) 제네릭 키
         raw.get("article_excerpt"),
+        # [2026-12-24] 식약처 고시·안내서·법령 본문(첨부 전문) — 표지·차례를 건너뛴 첫머리
+        _mfds_notice_lead(raw),
         raw.get("abstract"), raw.get("subject"), raw.get("section_title"),
         raw.get("anchor_text"), raw.get("description"),
     )
@@ -2191,7 +2226,7 @@ def _prose_input(kind: str, row: dict[str, Any], raw: dict[str, Any] | None,
                    _whopir_outcome_for_prose(raw), _mhra_background(raw),
                    raw.get("eca_article_excerpt"),
                    # [전문지 브리핑 소스확장 2026-07-13] article_excerpt=비ECA 전문지(ISPE 등) 제네릭 키
-                   raw.get("article_excerpt"),
+                   raw.get("article_excerpt"), _mfds_notice_lead(raw),
                    raw.get("description"), raw.get("summary"), row.get("body")), 300),
         # [정직성 신호 2026-07-20] 이 카드에 대해 **원문 본문을 실제로 확보했는지**를 LLM 에게
         # 명시적으로 알린다. 종전엔 LLM 이 자기가 받은 300자 입력만 보고 원문의 존재 여부를
@@ -2247,8 +2282,16 @@ _SOURCE_BODY_KEYS = (
     # 초록 — 카드가 W1 요약·LLM 입력으로 인용하는 원문이다. 회수 계열(2026-08-25)과 같은
     # 결함으로 FR 카드만 신호가 꺼져 있었다. raw_signals 실측: 이 키는 FR 243행에만 있다.
     "abstract",
+    "mfds_attachment_text", "law_go_kr_body_excerpt",   # 식약처 게시글 첨부 전문·법령정보센터 본문 전문
     "import_alert_charge",   # 수입경보 — 원문에 업체별 사유는 없고 경보 공통 적용 조항이 본문이다
 )
+
+
+def _mfds_notice_lead(raw: dict[str, Any]) -> str:
+    if not any(raw.get(k) for k in ("mfds_attachment_text", "law_go_kr_body_excerpt", "mfds_page_text")):
+        return ""
+    import mfds_attachment
+    return mfds_attachment.lead_text(raw)
 
 
 def _has_source_body(raw: dict[str, Any]) -> bool:
@@ -2273,8 +2316,11 @@ _ABSENT_REASON_LABELS = {
     "fetch-fail": "원문을 받아오지 못함",
     "engine-missing": "PDF 텍스트 추출 엔진 없음",
     "not-attempted": "본문 수집을 시도하지 않음",
+    "no-attachment": "게시글에 첨부 파일이 없음",
+    "hwp-encrypted": "원문 한글 파일이 암호로 잠겨 열 수 없음",
+    "hwp-distribution-only": "원문이 배포용으로 잠긴 한글 파일임",
 }
-_ABSENT_STATUS_KEYS = ("fda483_text_status", "wl_body_status")
+_ABSENT_STATUS_KEYS = ("fda483_text_status", "wl_body_status", "mfds_attachment_status")
 
 
 def _absent_reason(raw: dict[str, Any]) -> str:

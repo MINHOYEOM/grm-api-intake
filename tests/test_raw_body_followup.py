@@ -114,6 +114,22 @@ class PlanFindingsTest(unittest.TestCase):
         self.assertEqual(p["stale"], ["old"])
         self.assertEqual(p["restore"], [])
 
+    def test_quote_shape_alone_is_the_same_finding(self):
+        """옛 글 FDA's 와 새 글 FDA’s 는 같은 지적 — 다시 넣지도, 옛 것으로 치지도 않는다."""
+        old, new = self._sig("blob"), self._sig("Lead “A” | Under FDA’s regulations")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": 'Lead "A"'},
+                {"finding_id": "b", "raw_signal_id": "r1", "finding_text": "Under FDA's regulations"}]
+        p = rbf.plan_findings(old, new, live, extract=self._extract)
+        self.assertEqual((p["insert"], p["stale"]), ([], []))
+        # 이미 두 건이 된 문서에서는 따옴표만 다른 옛 행이 전처럼 숨김 후보다.
+        dup = live + [{"finding_id": "c", "raw_signal_id": "r1", "finding_text": "Under FDA’s regulations"}]
+        p = rbf.plan_findings(old, new, dup, extract=self._extract)
+        self.assertEqual((p["insert"], p["stale"]), ([], ["b"]))
+        # 글자가 하나라도 다르면 다른 지적이다.
+        p = rbf.plan_findings(old, self._sig("Under FDA’s regulation"), live, extract=self._extract)
+        self.assertEqual(len(p["insert"]), 1)
+        self.assertEqual(p["stale"], ["a", "b"])
+
     def test_restore_target_is_not_inserted_twice(self):
         old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
         live = [{"finding_id": "f-0-x", "raw_signal_id": "r1", "finding_text": "Your firm failed",
@@ -201,7 +217,20 @@ class FollowupTest(unittest.TestCase):
                                   get_rows=lambda *a: [], append_fn=lambda *a: (0, 0, False, []))
         self.assertEqual(summary["row_json_stale"], 1)
         self.assertEqual(summary["per_row"][0]["row_json_stale"]["signal_tier"], ["Tier 1", "Tier 3"])
+        self.assertEqual(len(summary["per_row"][0]["ambiguous_ids"]), summary["findings"].get("ambiguous", 0))
         self.assertTrue(any(r.startswith("row_json_stale") for r in rbf.unresolved(summary)))
+
+    def test_same_body_with_a_new_start_position_gets_the_missing_findings(self):
+        """글자는 같고 시작 위치만 바뀐 행 — 앞쪽에 있던 1번 지적이 새로 들어간다."""
+        old = _record(_NEW_BODY, wl_body_main_start=_NEW_BODY.index("2. Your firm"))
+        new = _record(_NEW_BODY, wl_body_main_start=_NEW_BODY.index("1. Your firm"))
+        raw_old, raw_new = json.loads(old["raw_json"]), json.loads(new["raw_json"])
+        raw_new["wl_body_excerpt"] = raw_old.get("wl_body_excerpt")
+        self.assertTrue(rbf.body_changed(WL, raw_old, raw_new))
+        summary, _ = rbf.followup("https://x.supabase.co", "k", [(old, new)], dry_run=True,
+                                  get_rows=lambda *a: [], append_fn=lambda *a: (0, 0, False, []))
+        texts = [c["head"] for c in summary["per_row"][0]["insert_preview"]]
+        self.assertTrue(any(t.startswith("Your firm failed to establish an adequate quality unit") for t in texts), texts)
 
     def test_unchanged_body_is_skipped(self):
         old = _record(_NEW_BODY)

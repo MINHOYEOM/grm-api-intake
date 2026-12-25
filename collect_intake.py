@@ -663,6 +663,10 @@ class CollectionStats:
     who_error_msg: str = ""
     # WHY-1 #1 P1: WHOPIR excerpt 관측 — collect_who.LAST_HEALTH 집계분. 실패/cap 은
     # graceful(링크 카드 유지)이라 warning 으로만 표면화(flag off 면 0 → 무발생).
+    # 식약처 고시·안내서·법령 본문 채우기(mfds_attachment) — 새 문서 중 본문을 못 채운 까닭별 건수.
+    mfds_body_attempted: int = 0
+    mfds_body_gaps: dict[str, int] = field(default_factory=dict)
+    mfds_body_gap_docs: list[str] = field(default_factory=list)
     whopir_excerpt_attempted: int = 0
     whopir_excerpt_failed: int = 0
     whopir_excerpt_capped: int = 0   # cap 도달 여부(0/1) — 이후 항목 excerpt 생략 신호
@@ -3034,6 +3038,12 @@ def _wl_body_region(text: str) -> tuple[int, int, int] | None:
     """
     opening = _wl_letter_opening(text)
     start = _earliest_anchor(text, _WL_BODY_ANCHORS_PRIMARY)
+    first_item = _wl_first_item_before(text, opening or 0, start) if start is not None else None
+    if first_item is not None:
+        # 번호 목록 앞에 따로 선 위반 판정(미승인 의약품·505(a) 등)이 있으면 첫 단락부터 — 목록만 남기면 그 판정이 빠진다.
+        if opening is not None and _wl_cut_loses_finding(text, opening, first_item):
+            return opening, opening, opening
+        return first_item, first_item, first_item
     if start is not None and opening is not None and opening < start and (
             start == _earliest_anchor(text, _WL_BODY_ANCHORS_WEAK)
             or _wl_cut_loses_finding(text, opening, start)):
@@ -3076,6 +3086,13 @@ def _wl_body_region(text: str) -> tuple[int, int, int] | None:
 # [2026-12-23] `https:` 의 콜론은 인사말의 끝이 아니다 — 콜론 없는 인사말 뒤 첫 콜론이 웹사이트 주소이면 본문이
 # '//website.com/…' 로 시작하고 첫 문장 앞머리를 잃었다. `(?!//)` 로 막고, 그때는 아래 저장 폴백이 서한 제목부터 담는다.
 _WL_SALUTATION_RE = re.compile(r"\bDear\s+[^:]{1,120}?:(?!//)\s*")
+# [2026-12-24] 'Dear Jane Doe, The United States …' — 콜론 대신 쉼표로 끝나는 인사말. 못 알아보면 받는 이 이름이 지적에 들어간다.
+_WL_COMMA_SALUTATION_RE = re.compile(
+    r"\bDear\s+(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,4},\s+(?=(?:The|This|Your|You|On|In|From|We|FDA|It)\b)")
+# 앞 문장 끝의 각주 번호가 다음 문장 머리에 붙은 것('… website. 1 In addition, we observed …').
+_WL_GLUED_NOTE_RE = re.compile(
+    r"\d{1,2}\s+(?=(?:In addition|As|We|Your|The|This|These|During|FDA|Based|However|Furthermore|Moreover"
+    r"|Additionally|Specifically)\b)")
 _WL_SENTENCE_BREAK_RE = re.compile(r"[.!?:][\"”')\]]?\s+(?=[\"“(\[]?[A-Z0-9])")
 # 마침표가 문장 끝이 아닌 약어(뒤에 대문자가 와도 문장이 이어진다).
 _WL_ABBREV_TAIL_RE = re.compile(
@@ -3097,12 +3114,16 @@ _WL_RE_SALUTATION_RE = re.compile(r"\bRE:\s+(?:[A-Za-z#.\- ]{0,24})?\d{5,7}\b[^:
 _WL_MONTHS = ("January|February|March|April|May|June|July|August|September|October|November|December")
 _WL_DATED_SALUTATION_RE = re.compile(
     r"\bWARNING LETTER\s+(?:" + _WL_MONTHS + r")\s+\d{1,2},\s+\d{4}\s+[^:]{1,120}?:\s+(?=[A-Z])")
-_WL_NO_SALUTATION_RE = re.compile(r"\bWARNING LETTER\s+(?=This (?:letter )?is to advise you\b)")
+_WL_NO_SALUTATION_RE = re.compile(
+    r"\bWARNING LETTER\s+(?=This (?:letter )?is to advise you\b)"
+    # [2026-12-24] 'RE: <제목> This is to advise you …' — 제목 뒤에 콜론도 받는 이도 없다(온라인 판매 백신 서한).
+    r"|\bRE:\s+[^.:]{1,160}?\s+(?=This (?:letter )?is to advise you\b)")
 
 
 def _wl_letter_opening(text: str) -> int | None:
     """서한 인사말(`Dear Mr. X:` · `RE: 721806 Name:` · `WARNING LETTER <날짜> Name:`) 바로 뒤 위치. 없으면 None."""
-    for pat in (_WL_SALUTATION_RE, _WL_RE_SALUTATION_RE, _WL_DATED_SALUTATION_RE, _WL_NO_SALUTATION_RE):
+    for pat in (_WL_COMMA_SALUTATION_RE, _WL_SALUTATION_RE, _WL_RE_SALUTATION_RE, _WL_DATED_SALUTATION_RE,
+                _WL_NO_SALUTATION_RE):
         m = pat.search(text)
         if m:
             return m.end()
@@ -3110,6 +3131,18 @@ def _wl_letter_opening(text: str) -> int | None:
 
 
 _WL_SIGNATURE_RE = re.compile(r"\bSincerely,")
+# [2026-12-24] "During the inspection, …" 는 첫 위반 항목의 **설명 문단**에서도 나온다. 그 앞에 항목 표제가 있으면 판정
+# 구간은 표제부터다 — 앵커부터 읽으면 항목 1(·2)이 머리말로 밀려 지적·위반항목에서 통째로 빠진다(서한 4통 실측).
+_WL_FIRST_ITEM_RE = re.compile(
+    r"(?:(?<=[.:)”\"] )|(?<=Violations ))1\.\s+(?=Your\s+(?:firm|facility|company)\b|You\s+failed\b"
+    r"|Failure\s+(?:to|of)\b|Failed\s+to\b)")
+_WL_FIRM_FAILED_RE = re.compile(r"\b[Yy]our\s+(?:firm|facility|company)\s+failed\s+to\b")
+
+
+def _wl_first_item_before(text: str, opening: int, start: int) -> int | None:
+    """`start` 앞에 있는 위반 항목 1 의 번호 위치. 없으면 None."""
+    m = _WL_FIRST_ITEM_RE.search(text, opening, start)
+    return m.start() if m else None
 
 
 def _wl_cut_loses_finding(text: str, opening: int, start: int) -> bool:
@@ -3117,7 +3150,8 @@ def _wl_cut_loses_finding(text: str, opening: int, start: int) -> bool:
     if _WL_SIGNATURE_RE.search(text, opening, start):
         return True
     head = _wl_sentence_start(text, start, opening)
-    return any(not _WL_F4_EXCLUDE_RE.search(s) and any(p.search(s) for p in _WL_F4_P1_RES)
+    return any(_WL_FIRM_FAILED_RE.search(s)
+               or (not _WL_F4_EXCLUDE_RE.search(s) and any(p.search(s) for p in _WL_F4_P1_RES))
                for s in _wl_sentences(text, opening, head))
 
 
@@ -3135,7 +3169,8 @@ def _wl_sentence_start(text: str, start: int, floor: int = 0) -> int:
             continue
         best = m.end()
     if best is not None:
-        return best
+        note = _WL_GLUED_NOTE_RE.match(text, best, start + 1)
+        return note.end() if note else best
     return floor if floor and start - floor <= _WL_SENTENCE_LOOKBACK else start
 
 
@@ -4923,6 +4958,22 @@ def _fda483_known_document_ids(
     return known
 
 
+def _eu_ncr_known_refs(
+    db: "tuple[str, str] | None",
+) -> "Callable[[list[str]], set[str] | None] | None":
+    """EU NCR doc_ref 목록 → 정본(raw_signals)에 있는 것. DB 설정이 없으면 None(기본 창만 수집)."""
+    if db is None:
+        return None
+    store = grm_queue.QueueStore(*db)
+
+    def lookup(refs: list[str]) -> "set[str] | None":
+        keys = store.existing_raw_keys([(SOURCE_EU_GMP_NCR, r) for r in refs])
+        if keys is None:
+            return None
+        return {r for r in refs if grm_queue.row_key(SOURCE_EU_GMP_NCR, r) in keys}
+    return lookup
+
+
 # 제외 장부를 읽어 둘 소스 - 장부에 쓰는 소스(연결된 버림 지점이 있는 소스)와 일치시킨다.
 _EXCLUSION_LEDGER_SOURCES = (SOURCE_FDA_483, SOURCE_FDA_WL, SOURCE_MFDS,
                              # 2026-11 원천 대조 확장에서 연결: MHRA 경보(의료기기 FSN)·ISPE(홍보성)·
@@ -4973,6 +5024,7 @@ def _log_exclusion_summary(summary: dict[str, Any]) -> None:
 def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                     start: date, end: date, enf_start: date,
                     *, fda483_known_ids: set[str] | None = None,
+                    eu_ncr_known_refs: "Callable[[list[str]], set[str] | None] | None" = None,
                     ) -> tuple[CollectionStats, tuple[list[IntakeItem], ...]]:
     """[배치6 Phase4] 소스별 수집 블록(flag→수집→stats)을 실행해 stats 와 18개 소스
     item 리스트를 반환한다. 소스별 env alias 는 cfg 에서 재바인딩(바디 무수정). 수집 블록
@@ -5422,7 +5474,8 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
     if enable_eu_gmp_ncr:
         log("INFO", "=== EU GMP NCR 수집 시작 ===")
         from collect_eu_gmp_ncr import collect_eu_gmp_ncr
-        eu_gmp_ncr_items, eu_gmp_ncr_err = collect_eu_gmp_ncr(enf_start, end)
+        eu_gmp_ncr_items, eu_gmp_ncr_err = collect_eu_gmp_ncr(
+            enf_start, end, known_refs=eu_ncr_known_refs)
         stats.eu_gmp_ncr_fetched = len(eu_gmp_ncr_items)
         if eu_gmp_ncr_err:
             stats.eu_gmp_ncr_error = True
@@ -5795,7 +5848,8 @@ def main() -> int:
         fda483_known_ids=_fda483_known_document_ids(
             run_date, enf_start, end,
             enabled=_fda483_prefetch_enabled(cfg, args.dry_run),
-            db=_fda483_prefetch_db(cfg, args.dry_run)))
+            db=_fda483_prefetch_db(cfg, args.dry_run)),
+        eu_ncr_known_refs=_eu_ncr_known_refs(_fda483_prefetch_db(cfg, args.dry_run)))
 
     existing: set[str] = set()
     existing_url_keys: set[str] = set()
@@ -5903,6 +5957,21 @@ def main() -> int:
             stats.whopir_excerpt_capped = int(bool(_h.get("capped")))
         except Exception as e:  # noqa: BLE001
             log("WARN", f"WHOPIR 보강 실패(링크 카드로 유지): {e}")
+
+    # [식약처 본문 2026-12-24] 고시·안내서·법령도 같은 자리에서 새 문서만 첨부·본문 전문을 채운다.
+    # 못 채운 문서는 까닭(mfds_attachment_status)을 달고 그대로 저장한다.
+    _new_mfds = [it for it in (*mfds_items, *mfds_law_items)
+                 if f"{it.source}::{it.document_id}" not in existing | queue_only_keys]
+    if _new_mfds and not args.dry_run:
+        try:
+            import mfds_attachment
+            _h = mfds_attachment.enrich_items(_new_mfds)
+            stats.mfds_body_attempted = int(_h["attempted"])
+            stats.mfds_body_gaps = dict(_h["reasons"])
+            stats.mfds_body_gap_docs = list(_h["docs"])
+        except Exception as e:  # noqa: BLE001
+            log("WARN", f"식약처 본문 채우기 실패(목록 정보로 저장): {type(e).__name__}: {e}")
+            stats.mfds_body_gaps = {f"enrich-fail:{type(e).__name__}": len(_new_mfds)}
 
     _insert_items_map = {
         "fr": fr_items, "recall": recall_items, "ema": ema_items,
@@ -6049,16 +6118,19 @@ def main() -> int:
     # ★handoff **앞**에서 조회한다 — 무음 판정이 handoff 의 coverage 줄에도 실려야 한다
     #   (`PIC/S 0(점검필요)`). health 직전에 두면 발행 줄이 무음과 한산한 주를 구별하지
     #   못한다: 2026-09-14호가 6개 소스 정지를 `MHRA 0 · PIC/S 0 · …` 으로 찍어 발행했다.
-    #   당일 insert 는 이미 끝났으므로 여기서 본 마지막 수집일은 health 시점과 같다.
+    #   대기열 넣기는 이 뒤(run_shadow)라 조회에는 오늘 저장분이 없다 — with_stored_today 로 합친다.
     source_last_seen: dict[str, Any] | None = None
     source_silence_errors: tuple[str, ...] = ()
     coverage_silent_sources: set[str] = set()
     if env_flag("ENABLE_SOURCE_SILENCE_WATCHDOG", True) and findings_supabase and not args.dry_run:
         try:
-            from source_silence import evaluate_silence, query_last_seen_supabase, watched_sources
+            from source_silence import (
+                evaluate_silence, query_last_seen_supabase, watched_sources, with_stored_today)
             _seen, _errs, _hist = query_last_seen_supabase(
                 findings_supabase[0], findings_supabase[1],
                 [w.notion_source for w in watched_sources()], run_date=run_date)
+            _seen = with_stored_today(
+                _seen, {item.source for item in queue_new_items or ()}, run_date=run_date)
             store_counters.setdefault("monitor", {})["silence"] = {
                 "basis": "intake_queue",
                 "history_start": _hist.isoformat() if _hist else "",

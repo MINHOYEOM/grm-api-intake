@@ -197,7 +197,7 @@ def audit_reply_topics(topics: dict[str, Any], docs: dict[str, Any]) -> list[dic
         text = hit[1].get("text_orig") or ""
         for key, rows in c["evidence"].items():
             for i, quote in enumerate(rows):
-                if not _ws(quote) or _ws(quote) not in _ws(text):
+                if not reply_page.quoted_in(quote, text):
                     out.append(_miss(f"/{reply_page.ROUTE} 주제별 사례 {c['id']}", f"evidence.{key}[{i}]",
                                      c["finding_id"], hit[0].get("slug", ""), "en", quote, text))
     return out

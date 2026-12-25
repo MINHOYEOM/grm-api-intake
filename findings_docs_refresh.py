@@ -1047,8 +1047,8 @@ def write_gmp_certs(path: Path, rows: list[dict[str, Any]],
 
 
 # ── [부적합 문서 개수 2026-12-25] EU·MHRA 문서 화면의 "중대 2 · 주요 3" 과 나눈 문서의 나머지 글 ──
-# 원문 칸(raw_signals)은 anon 에 닫혀 있어 **공개 지적이 있는 두 소스 문서만** 돌려주는 RPC(212)로 읽는다.
-# 212 적용 전(404)에는 파일을 건드리지 않는다 — 커밋된 빈 파일이면 화면은 종전 그대로다.
+# 원문 칸(raw_signals)은 anon 에 닫혀 있어 **공개 지적이 있는 두 소스 문서만** 돌려주는 RPC(214)로 읽는다.
+# 214 적용 전(404)에는 파일을 건드리지 않는다 — 커밋된 빈 파일이면 화면은 종전 그대로다.
 NCR_RPC_NAME = "findings_ncr_documents"
 DEFAULT_NCR_OUT = DEFAULT_OUT.parent / "ncr_doc_notes.json"
 

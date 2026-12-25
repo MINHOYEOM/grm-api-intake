@@ -1,9 +1,11 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 212_findings_ncr_documents.sql — 공개 범위·칸·권한·되돌리기.
+-- 별도 빈 테스트 DB에서만 실행한다. 214_findings_ncr_documents.sql — 공개 범위·칸·권한·되돌리기.
 begin;
-create role anon;
-create role authenticated;
-create role service_role bypassrls;
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
+end $$;
 create table public.raw_signals (raw_signal_id text primary key, document_id text, source text, raw_json text not null);
 create table public.findings (finding_id text primary key, raw_signal_id text, finding_text_ko text not null default '',
   finding_language text, review_status text not null, scope_status text not null default 'ok');
@@ -24,7 +26,7 @@ insert into public.findings values
   ('f4','r4','반려','EN','rejected','ok'), ('f5','r5','숨김','EN','accepted','superseded'),
   ('f6','r6','공개','EN','accepted','ok');
 
-\ir ../../web/migrations/212_findings_ncr_documents.sql
+\ir ../../web/migrations/214_findings_ncr_documents.sql
 
 set local role anon;
 select public.t_assert((select array_agg(raw_signal_id order by raw_signal_id) from public.findings_ncr_documents()) = array['r1','r2'], 'public documents only, once each');
@@ -33,6 +35,6 @@ select public.t_assert((select jsonb_array_length(ncr_items) from public.finding
 select public.t_assert((select ncr_additional is null from public.findings_ncr_documents() where document_id='M 2'), 'MHRA restrictions not exposed');
 reset role;
 
-\ir ../../web/migrations/rollback/212_findings_ncr_documents_down.sql
+\ir ../../web/migrations/rollback/214_findings_ncr_documents_down.sql
 select public.t_assert(to_regprocedure('public.findings_ncr_documents()') is null, 'rollback drops the function');
 rollback;

@@ -7238,7 +7238,7 @@ def load_findings_docs(path: Path = FINDINGS_DOCS_FILE) -> "dict[str, Any] | Non
 
 
 # [부적합 문서 개수 2026-12-25] EU·MHRA GMP 부적합 문서에 기관이 적은 결함 개수와, 결함별로 나눈 문서에서 어느 지적에도
-# 들지 않은 글(기관 조치·추가 정보). findings_docs_refresh.py 가 RPC(212)로 쓴다. 비어 있으면 화면은 종전 "지적 N건" 그대로다.
+# 들지 않은 글(기관 조치·추가 정보). findings_docs_refresh.py 가 RPC(214)로 쓴다. 비어 있으면 화면은 종전 "지적 N건" 그대로다.
 NCR_NOTES_FILE = WEB_DIR / "data" / "ncr_doc_notes.json"
 
 

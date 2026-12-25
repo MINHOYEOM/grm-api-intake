@@ -1,0 +1,1465 @@
+[
+ {
+  "finding_id": "finding-26baea729b5c7588318f20d9",
+  "finding_text": "The Vice President of Quality Operations US Therapeutics confirms there is no established standard operating procedure to describe the periodic review, and the contents of the review, of deviations and investigations performed by the Quality Unit.",
+  "finding_text_ko": "US Therapeutics 품질운영 부사장은 품질부서가 수행한 일탈과 조사의 정기 검토 및 그 검토 내용을 기술한 표준작업절차서가 수립되어 있지 않음을 확인해 주었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-324c14a4876da8b783f604c8",
+  "finding_text": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치나 그 원료가 규격에 맞지 않은 경우, 해당 배치가 이미 유통됐는지와 관계없이 그 부적합을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8d9fb106fc3159e3238b73b9",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 쓰는 장비가 용도에 맞는 작업을 할 수 있도록 적절하게 설계되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d3ea43fafaf05bfed32b8d82",
+  "finding_text": "Control procedures are not established which monitor the output or validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질과 의약품의 특성에 변동을 일으킬 수 있는 제조 공정의 산출물을 모니터링하거나 그 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6fa205b32f065c8530bfd99d",
+  "finding_text": "Routine calibration of mechanical and electronic equipment is not performed according to a written program designed to assure proper performance.",
+  "finding_text_ko": "기계 장비와 전자 장비의 정기 교정이 적절한 성능을 보장하도록 마련한 서면 프로그램에 따라 수행되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ee16235b299536796da194da",
+  "finding_text": "No appropriate investigation was conducted when a returned drug product appeared to implicate associated batches of drug products.",
+  "finding_text_ko": "반품된 의약품이 관련 의약품 배치에도 문제가 있음을 시사했는데도 적절한 조사를 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cfa7666ff5a61c4ee9d868a7",
+  "finding_text": "The \"Certification & Re-certification of the Aseptic Filling Processes at Allston Landing\", document VP-026-15, is established, \"To provide a procedure for describing the requirements for certifying new aseptic filling processes and re-certifying existing aseptic filling processes.\"",
+  "finding_text_ko": "\"Certification & Re-certification of the Aseptic Filling Processes at Allston Landing\"(문서 VP-026-15)은 \"새로운 무균 충전 공정을 인증하고 기존 무균 충전 공정을 재인증하기 위한 요건을 기술하는 절차를 제공하기 위해\" 수립됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-53f5a4465d55be63ff54ddd5",
+  "finding_text": "The procedure entitled: Certification and Re-certification of the Aseptic Filling Processes at Allston Landing, VP-026-15, requires operators be involved in a successful media fill to be qualified.",
+  "finding_text_ko": "\"Certification and Re-certification of the Aseptic Filling Processes at Allston Landing\"(VP-026-15) 절차는 작업자가 적격성을 인정받으려면 성공한 배지충전 시험에 참여해야 한다고 규정한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3e9a3a36638b3e519cbfe37f",
+  "finding_text": "The \"Aseptic Qualification for Personnel to Participate in Filling Operations\", document #MF-101-07 establishes a standard practice [redacted] and \"a procedure for the qualification of personnel to enter the Fill Finish Core Area during a filling operation in lieu of initial [redacted] participation in a [redacted] \"due to the timing of these media fills and the hiring of new operators [redacted] more rigorous approach was developed which would serve to qualify operators to participate in [redacted] sterile [redacted] operations (non product contact steps) until the next scheduled media fill.\"",
+  "finding_text_ko": "\"Aseptic Qualification for Personnel to Participate in Filling Operations\"(문서 #MF-101-07)은 표준 관행 [redacted]과 \"[redacted]에 처음 [redacted] 참여하는 대신, 충전 작업 중 충전·마감 핵심 구역에 들어가는 인원의 적격성을 평가하는 절차\"를 정하고 있으며, \"이러한 배지충전 시험의 시기와 신규 작업자 채용 때문에 [redacted] 더 엄격한 접근법을 개발했으며, 이는 다음 예정된 배지충전 시험까지 작업자가 [redacted] 무균 [redacted] 작업(제품 비접촉 단계)에 참여할 수 있도록 적격성을 부여하는 역할을 한다\"고 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cad495466693e1013a04f61a",
+  "finding_text": "There is no record (e.g., batch production and control records) to document the actual number vials that are aseptically filled with microbial growth medium prior to the lyophilization process.",
+  "finding_text_ko": "동결건조 공정 전에 미생물 배지로 무균 충전한 바이알의 실제 수를 문서화한 기록(예: 배치 생산 및 관리 기록)이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-31baa220582a1ffb3739bb11",
+  "finding_text": "The \"Certification & Re-certification of the Aseptic Filling Processes at Allston Landing\" document #VP-026-15, lists routine and non-routine interventions for media fill which, \"must be incorporated into initial media fill certifications and performed on an [redacted] bases for media fill re-certifications.",
+  "finding_text_ko": "\"Certification & Re-certification of the Aseptic Filling Processes at Allston Landing\"(문서 #VP-026-15)은 배지충전 시험의 일상적 개입과 비일상적 개입을 열거하며, 이 개입은 \"최초 배지충전 인증에 포함되어야 하고 배지충전 재인증에서는 [redacted] 주기로 수행되어야 한다\"고 정한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a79054bd7da25494ca14e623",
+  "finding_text": "There are aseptic manual connections of the sterile filtered formulated bulk solution transfer hoses from the bulk solution stainless steel vessel to the [redacted] filling equipment (room FF2-016, ISO-5 / Class 100).",
+  "finding_text_ko": "제균 여과한 조제 벌크 용액의 이송 호스를 벌크 용액 스테인리스 용기에서 [redacted] 충전 장비(FF2-016실, ISO-5 / Class 100)로 연결할 때 무균 수동 연결을 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-76a4e3883b032f990bfb3dad",
+  "finding_text": "Visual inspection is performed to accept or reject lyophilized finished products for a variety of quality attributes (e.g. cracks, defective closure, improper fill volume, discoloration, cake flaws, and foreign matter on cake, vial, or stopper).",
+  "finding_text_ko": "동결건조 완제품은 여러 품질 특성(예: 균열, 밀봉 불량, 부적절한 충전량, 변색, 케이크 결함, 케이크·바이알·마개의 이물)을 육안검사해 합격 또는 불합격을 판정한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5a1c265db1d2731a0fdbeebe",
+  "finding_text": "Investigations reviewed were not complete in documentation, investigation, or corrective action.",
+  "finding_text_ko": "검토한 조사들은 문서화, 조사 또는 시정조치 면에서 완전하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e7c2ec01519eda33e863acd3",
+  "finding_text": "The documentation recorded by operators in the batch records is insufficient.",
+  "finding_text_ko": "작업자가 배치 기록에 남긴 문서화 내용이 불충분하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8e27b37ba0fc524e51ab4323",
+  "finding_text": "The \"Decontamination and Restart Plan related to AIR 1871-Rapid Cell Decline related in Cerezyme Bioreactor 5A (Lot #11808406) at the Allston Landing Facility\" dated 06/20/09 response to the Vesivirus 2117 contamination, describes that \"a more comprehensive and aggressive decontamination strategy needs to be implemented to provide assurance that this viral contaminant has been effectively elirninated.\"",
+  "finding_text_ko": "Vesivirus 2117 오염에 대응해 작성한 06/20/09자 \"Decontamination and Restart Plan related to AIR 1871-Rapid Cell Decline related in Cerezyme Bioreactor 5A (Lot #11808406) at the Allston Landing Facility\"에는 \"이 바이러스 오염물질이 효과적으로 제거됐음을 보장하려면 더 포괄적이고 적극적인 제염 전략을 시행해야 한다\"고 기술되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c4e5df11128dc539be10128d",
+  "finding_text": "The June 23, 2009 VHP Decontamination of Allston Cell Culture [redacted], describes that \"The locations of the BIs are also determined by risk-based approach and a review of the manufacturing process in the area.\"",
+  "finding_text_ko": "2009년 6월 23일자 Allston 세포배양 [redacted]의 VHP 제염 문서에는 \"BI의 위치도 위험 기반 접근법과 해당 구역 제조 공정의 검토로 정한다\"고 기술되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-eb5e8545d07d03df253c4f3b",
+  "finding_text": "[redacted] for the various bulk manufacturing areas that include for example the purification process areas, cell culture rooms, media preparation and buffer preparation rooms, are calculated with considerations of the overall room dimensions of the respective target zones with production equipment.",
+  "finding_text_ko": "정제 공정 구역, 세포배양실, 배지 조제실, 완충액 조제실 등 여러 원액 제조 구역의 [redacted]은 생산 장비가 있는 각 목표 구역의 전체 실내 치수를 고려해 계산된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c61411c74fe4fea58134205a",
+  "finding_text": "The July 13, 2009 action notification attachment form documents, \"A localized number of BI's are positive after the completion of the VHP of Protein Purification\", which was attributed to the BIs being covered with adhesive tape during the VHP decontamination.",
+  "finding_text_ko": "2009년 7월 13일자 조치 통보 첨부 양식에는 \"단백질 정제 구역의 VHP를 마친 뒤 국소적으로 일부 BI가 양성이다\"라고 기록되어 있으며, 그 원인은 VHP 제염 중 BI가 접착테이프로 덮여 있었기 때문이라고 했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-27ff6e943771cb17ebbbef07",
+  "finding_text": "There is no record to document that the various pieces of equipment used during the aseptic filling process are cleaned and sanitized prior to use (e.g., mobile carts, chairs, step stool) and there is no record to document the cleaning of the production equipment used in bulk manufacturing.",
+  "finding_text_ko": "무균 충전 공정에 쓰는 여러 장비(예: 이동식 카트, 의자, 발판)를 사용 전에 세척하고 소독했다는 기록이 없으며, 원액 제조에 쓰는 생산 장비의 세척 기록도 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1dd58cb3db64de05ed593abb",
+  "finding_text": "The \"Evaluation of [redacted] and Maximum Hold Time to Control Microbial Populations on Hard Surfaces\", document #05TRNI02 dated 09/07/05 concludes that the [redacted] was shown to be an partially effective disinfectant by significan e viability of most gram positive & gram negative vegetative bacteria, yeast mold spores.",
+  "finding_text_ko": "09/07/05 자 문서 #05TRNI02 \"경질 표면의 미생물 수를 관리하기 위한 [redacted] 평가 및 최대 보관 시간\"은 [redacted]가 대부분의 그람 양성·그람 음성 영양형 세균, 효모, 곰팡이 포자의 생존력을 (판독 불가) 부분적으로 효과가 있는 소독제로 나타났다고 결론지었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bc572356ce9f67c65b4d41c3",
+  "finding_text": "The \"Audit of Aseptic Technique During Filling Operations at Allston\", document #QA-100-09 is \"used to evaluate the aseptic technique of personnel in fill room FF2-16 for all filling operations including media fills, clinical product fills, and commercial product fills.\"",
+  "finding_text_ko": "문서 #QA-100-09 \"Allston 충전 작업 중 무균 조작 감사\"는 \"배지충전 시험, 임상용 제품 충전, 시판용 제품 충전을 포함한 모든 충전 작업에서 충전실 FF2-16 작업자의 무균 조작을 평가하는 데 사용\"된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c50aa61331d4d2011a7f9f90",
+  "finding_text": "The design of the aseptic filling room #FF2-016 [redacted] the ISO-5 areas (Class 100) do not prevent the ingress of objectionable microorganisms and non-viable particles.",
+  "finding_text_ko": "무균 충전실 #FF2-016 [redacted] ISO-5 구역(Class 100)의 설계가 유해 미생물과 비생균 미립자의 유입을 막지 못한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2cac649606ceb5f27de48907",
+  "finding_text": "Due to the design of the building, initial personnel flow of production personnel [redacted] the facility promote the ingress of objectionable microorganisms and non-viable particles into the classified and unclassified manufacturing areas.",
+  "finding_text_ko": "건물 설계 때문에 시설 [redacted] 생산 작업자의 초기 동선이 청정등급 제조 구역과 비등급 제조 구역으로 유해 미생물과 비생균 미립자가 유입되는 것을 부추긴다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1edc7c8bb9d8f87bbc574d69",
+  "finding_text": "There is an observation window, approximately [redacted] that is used to observe the aseptic filling operations.",
+  "finding_text_ko": "무균 충전 작업을 관찰하는 데 쓰는 약 [redacted] 크기의 관찰창이 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-27d19c308fadfe2e77afda6f",
+  "finding_text": "Production personnel are required to remove their street attire and shoes and don the plant uniform (blue color scrubs and dedicated factory shoes) prior to proceeding to their respective work areas.",
+  "finding_text_ko": "생산 작업자는 각자의 작업 구역으로 가기 전에 외출복과 신발을 벗고 공장 작업복(파란색 스크럽과 전용 공장 신발)을 착용해야 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-81a474f805c0eab7a71a6b68",
+  "finding_text": "The \"Guidelines for the Performance of Airflow Pattern Testing for Clean Rooms and Laminar Flow Hoods\", document #VP-009-33 \"provides minimum guidelines for performing airflow pattern testing ([redacted] used to assess unidirectional air flow conditions in aseptic processing areas, support cGMP operations at Genzyme's Allston Landing and Framingham facilities.\"",
+  "finding_text_ko": "문서 #VP-009-33 \"클린룸 및 층류 후드의 기류 패턴 시험 수행 지침\"은 \"Genzyme의 Allston Landing 및 Framingham 시설의 cGMP 운영을 뒷받침하고 무균 공정 구역의 단일방향 기류 상태를 평가하는 데 쓰는 기류 패턴 시험([redacted]) 수행의 최소 지침을 제공한다.\"",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3a7e0c5b16e436fd697d96e9",
+  "finding_text": "There are laminar flow hoods [LAF ISO-5 (Class 100)] that are used during various aseptic operations in bulk manufacturing.",
+  "finding_text_ko": "원액 제조의 여러 무균 작업에 쓰는 층류 후드[LAF ISO-5(Class 100)]가 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-71fedf017b875cad55716cda",
+  "finding_text": "There is no record to document the rationale (e.g., evaluation performed to determine and support the justification) for the EM [redacted] microbial sampling locations, which is ultimately used to support the presence or absence of objectionable microorganisms in the Allston manufacturing facility that includes but is not limited to the ISO-7 (Class 10K) filtration room #FF 2-09 and ISO-5 (Class 100) aseptic filling room #FF2-016 as well as the bulk manufacturing areas.",
+  "finding_text_ko": "EM [redacted] 미생물 검체 채취 위치의 근거(예: 타당성을 판단하고 뒷받침하기 위해 수행한 평가)를 적은 기록이 없는데, 이 위치는 결국 ISO-7(Class 10K) 여과실 #FF 2-09, ISO-5(Class 100) 무균 충전실 #FF2-016, 원액 제조 구역을 비롯한 Allston 제조 시설에 유해 미생물이 있는지 없는지를 뒷받침하는 데 쓰인다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-508d9713600eb337f5ed6c6d",
+  "finding_text": "The 2008 and 2009 EM Trend data document the percent of microbial identification for Gram Positive rods (i.e., spore former, non-spore former, and unknown spore formers) from the EM sampling for the Allston facility, for example;",
+  "finding_text_ko": "2008년과 2009년 EM 경향 자료에는 Allston 시설의 EM 검체에서 동정된 그람 양성 간균(즉, 아포 형성균, 비아포 형성균, 아포 형성 여부를 알 수 없는 균)의 비율이 기록되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-42f0088138d724302b7d3ec4",
+  "finding_text": "There is a June 16, 2005 [redacted], that describes the Non-viable Particle (NVP) should be placed [redacted] above the aseptic filling work surfaces.",
+  "finding_text_ko": "2005년 6월 16일 자 [redacted]에는 비생균 미립자(NVP) 측정기를 무균 충전 작업면에서 [redacted] 위에 두어야 한다고 적혀 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ad1babd3a9d87d2c968e363b",
+  "finding_text": "Non-viable particle measurements are not taken during the routine dynamic operations performed in the Filtration Room #FF-2-09 (ISO-7).",
+  "finding_text_ko": "여과실 #FF-2-09(ISO-7)에서 일상적으로 이루어지는 동적 작업 중에 비생균 미립자를 측정하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-15962045298e8e7823a811aa",
+  "finding_text": "There is a small step stool used by production personnel when setting up the filling hoses, connections and filling nozzles to the filling equipment.",
+  "finding_text_ko": "생산 작업자가 충전 호스, 연결부, 충전 노즐을 충전 장비에 설치할 때 쓰는 작은 발판이 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e35ed8093609ee331aa8f126",
+  "finding_text": "We observed visible particles inside the air return duct from the observation window in front of aseptic fill room #FF2-016.",
+  "finding_text_ko": "실사관은 무균 충전실 #FF2-016 앞 관찰창에서 공기 환기 덕트 안에 있는 육안으로 보이는 미립자를 관찰했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5bcefdcacf2bb030500e6f2b",
+  "finding_text": "There has been no airflow pattern evaluation performed for the [redacted] Isolators, which are used for Sterility Tests of various finished products.",
+  "finding_text_ko": "여러 완제품의 무균시험에 쓰는 [redacted] 아이솔레이터에 대해 기류 패턴 평가를 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fd83d7b6729230a0555c0998",
+  "finding_text": "The most recent vendor audits of the BI and CI manufachlfers did not include assistance from the microbiology depal1ments, which would provide a scientific evaluation of the vendor's microbiology methods of analysis in support of the BIs and CIs.",
+  "finding_text_ko": "가장 최근에 실시한 BI 및 CI 제조업체 공급업체 감사에 미생물 부서의 지원이 포함되지 않았는데, 이 지원이 있으면 BI와 CI를 뒷받침하는 공급업체의 미생물 분석 방법을 과학적으로 평가할 수 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1aeeda327b6f99769a93e743",
+  "finding_text": "The Isolator [redacted]ecked for leaks and holes via a so-called '[redacted]'.",
+  "finding_text_ko": "아이솔레이터 [redacted]는 이른바 '[redacted]'로 누설과 구멍을 점검한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-dcf24272f94ca7eb41491b50",
+  "finding_text": "According to the \"Qualification of PTS Cartridges / Analysts and Validation of Samples using the [redacted] Test System\", validation document #QC-051-40, effective 04/25/08, establishes the [redacted] acceptance [redacted] assay is between [redacted].",
+  "finding_text_ko": "04/25/08부터 시행된 밸리데이션 문서 #QC-051-40 \"PTS 카트리지/시험자 적격성평가 및 [redacted] 시험 시스템을 이용한 검체 밸리데이션\"은 [redacted] 시험의 [redacted] 허용 범위를 [redacted] 사이로 정하고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-71481cdf438f023565dba452",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy, the failure of a batch or any of its components to meet any of its specifications, whether or not the batch has been already distributed.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 경우를, 해당 배치가 이미 유통되었는지와 관계없이 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cb8faa8249d8eac35bdf3294",
+  "finding_text": "Written records of investigations into unexplained discrepancies, the failure of a batch or any of its components to meet specifications, do not always include the appropriate conclusions and follow-up.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 경우에 대한 조사 기록에 적절한 결론과 후속 조치가 들어 있지 않은 때가 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-37a61b553b047947a8e18db3",
+  "finding_text": "The written procedure for Manufacturing Material Visual Inspection, SOP-000512, dated 20Jun2020, defines the method used to inspect raw, intermediate, and Formulated Drug Product (FDP) materials for foreign particulates and defects, and applies to the visual inspection of GMP materials used throughout the manufacturing process.",
+  "finding_text_ko": "제조 자재 육안검사에 관한 서면 절차인 20Jun2020 자 SOP-000512는 원료, 중간체, 조제된 의약품(FDP) 물질의 이물 미립자와 결함을 검사하는 방법을 정하며, 제조 공정 전반에 쓰는 GMP 자재의 육안검사에 적용된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6cbae143896d72b55a642371",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established or followed.",
+  "finding_text_ko": "멸균으로 표방하는 의약품의 미생물 오염을 막기 위한 절차를 수립하지 않았거나 따르지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-eaa911fde4128a6dd58eac34",
+  "finding_text": "There are no comprehensive risk assessments conducted at this multiproduct facility to justify the containment strategy and controls of manufacturing [redacted] products using microbial and cell culture processes to prevent cross-contamination.",
+  "finding_text_ko": "여러 제품을 제조하는 이 시설에서 미생물 및 세포 배양 공정을 쓰는 [redacted] 제품 제조의 교차오염을 막기 위한 봉쇄 전략과 관리의 타당성을 뒷받침하는 종합적인 위험평가를 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-02d2c30d0d7e026a0fe595c2",
+  "finding_text": "The [redacted] manufacturing process is not adequately monitored and/or controlled to ensure the quality of the [redacted] drug substance is not adversely affected.",
+  "finding_text_ko": "[redacted] 원료의약품의 품질이 나빠지지 않도록 [redacted] 제조 공정을 충분히 모니터링하거나 관리하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f2fd8401b50f80d191908603",
+  "finding_text": "Microbial [redacted] hold time study was not adequately conducted.",
+  "finding_text_ko": "미생물 [redacted] 보관 시간 시험을 적절하게 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-11512a281c3fda22c8eb560c",
+  "finding_text": "The Monthly Summ Problem Reports from March of 2006 to the present documented an ongoing trend under BPD code [redacted] (Records: Inappropriate review of one's work).",
+  "finding_text_ko": "2006년 3월부터 현재까지의 월간 요약 문제 보고서에 BPD 코드 [redacted](기록: 본인 업무에 대한 부적절한 검토)의 추세가 계속되고 있음이 기록되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-47a41e9d4cea7a688261fd3e",
+  "finding_text": "In December of 2006 the firm recognized a trend in BPD code [redacted] (Collection Site Set-Up Daily Function Check Form Incorrect/Incomplete) errors.",
+  "finding_text_ko": "2006년 12월 회사는 BPD 코드 [redacted](채혈 장소 설치 일일 기능 점검표 오기재·미완성) 오류의 추세를 인지했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-38e751cfbf6ea41a4a732769",
+  "finding_text": "Since February of 2006 American Red Cross Blood Services has documented an ongoing trend in problems under BPD code [redacted] (travel to malaria endemic area/hist~ria).",
+  "finding_text_ko": "미국 적십자 혈액사업부는 2006년 2월부터 BPD 코드 [redacted](말라리아 유행 지역 여행·(판독 불가))의 문제 추세가 계속되고 있음을 기록해 왔다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-02c7eac15569fa6443b01bc5",
+  "finding_text": "All automatic mechanical, or electronic equipment, used in the manufacture, processing, packing, and holding of your drug product is not checked according to a written program designed to assure proper performance.",
+  "finding_text_ko": "의약품의 제조·가공·포장·보관에 쓰는 모든 자동 기계 장비와 전자 장비를, 적절한 성능을 보증하도록 설계된 서면 프로그램에 따라 점검하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-acf25005677d069ce1f036ec",
+  "finding_text": "Input to and output from computer related systems was not adequately checked for accuracy.",
+  "finding_text_ko": "컴퓨터 관련 시스템의 입력과 출력이 정확한지 충분히 점검하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-05e631bb5ee2856f829ee9d6",
+  "finding_text": "Batch control records do not include complete information relating to the control of each batch.",
+  "finding_text_ko": "배치 관리 기록에 각 배치의 관리에 관한 완전한 정보가 들어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ffc264e3f8ada5e2a4a03aca",
+  "finding_text": "Employees engaged in the manufacture of a drug product lack the training required to perform their assigned functions.",
+  "finding_text_ko": "의약품 제조에 종사하는 직원이 맡은 업무를 수행하는 데 필요한 교육을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-57a3ea605b5e8d7766187478",
+  "finding_text": "The firm did not investigate significant variations in internal standard (IS) response across different studies consistently using criteria defined in SOP 100AB009 and SOP 100AB016.",
+  "finding_text_ko": "회사는 여러 시험에서 나타난 내부표준(IS) 반응의 유의한 변동을, SOP 100AB009와 SOP 100AB016에 정한 기준으로 일관되게 조사하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-84a99066e5426abd2a2f4aec",
+  "finding_text": "Your Quality unit failed to perform thorough and/or adequate laboratory investigations (identified by firm as event or incident) as required by the control procedure 100ABO014, Version 4, Laboratory Event Management, Effective date: 23Jun2025; to ensure the appropriate root cause, propose adequate corrective / preventive actions, scientific justification to invalidate original result and management of events for any bioanalytical phase of method validation/study sample analysis, which may impact the quality and integrity of the results.",
+  "finding_text_ko": "귀사 품질부서는 관리 절차 100ABO014, Version 4, Laboratory Event Management(시행일 23Jun2025)가 요구하는 실험실 조사(회사는 이벤트 또는 사건으로 부름)를 철저하고 적절하게 수행하지 않았다. 이 절차는 적절한 근본원인 확인, 충분한 시정·예방조치 제안, 원래 결과를 무효로 하는 과학적 타당성, 그리고 결과의 품질과 완전성에 영향을 줄 수 있는 시험법 밸리데이션·시험 검체 분석의 모든 생체시료 분석 단계의 이벤트 관리를 보장하기 위한 것이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ed98e4dfe39cc320332b9dd2",
+  "finding_text": "[redacted] hold time validation is inadequate.",
+  "finding_text_ko": "[redacted] 보관 시간 밸리데이션이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ebbf4670288ca08b39543091",
+  "finding_text": "The labelled maximum reuse times for [redacted] for [redacted] OS manufacturing process are not supported by the actual [redacted] lifetime study results.",
+  "finding_text_ko": "[redacted] 원료의약품 제조 공정용 [redacted]의 라벨에 적힌 최대 재사용 횟수가 실제 [redacted] 수명 시험 결과로 뒷받침되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-565bcc0d2bd937d87210442a",
+  "finding_text": "Not all tested analytical sequences were conveyed in method validation report # [redacted] and bioanalytical report [redacted] for [redacted]",
+  "finding_text_ko": "[redacted]의 시험법 밸리데이션 보고서 # [redacted]와 생체시료 분석 보고서 [redacted]에 수행한 분석 시퀀스가 모두 실린 것은 아니다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6c274fa560913d06d48f7817",
+  "finding_text": "Not all established SOPs were followed during method validation # [redacted] for [redacted]",
+  "finding_text_ko": "[redacted]의 시험법 밸리데이션 # [redacted] 중에 정해진 SOP를 모두 따른 것은 아니다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a9830ccfeee04e0da9abfb5d",
+  "finding_text": "Clothing of personnel engaged in compounding drug activities is not appropriate for the duties they perform.",
+  "finding_text_ko": "의약품 조제 업무를 하는 직원의 복장이 맡은 업무에 적합하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a13a360d52fefa7ff80b85c1",
+  "finding_text": "Sterile containers/product contact surfaces such as but not limited to: transfer tubing, 3000mL IV Bags (used in the compounding process) are accepted without testing for sterility and endotoxin levels or reviewing/examining the manufacturer's certificate of analysis.",
+  "finding_text_ko": "이송 튜브, 3000mL IV 백(조제 공정에 사용) 등 멸균 용기와 제품 접촉 표면을, 무균 및 엔도톡신 수준을 시험하거나 제조업체의 시험성적서를 검토·확인하지 않은 채 받아들인다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7de4f4c8840e0006808da267",
+  "finding_text": "Retesting procedures (per SOP -000061 - Investigating Invalid and Out of Specification (00S), version 3.0) for lot release testing do not provide clear procedures to determine retesting criteria for DS and DP.",
+  "finding_text_ko": "로트 출하 시험의 재시험 절차(SOP -000061 - 무효 및 기준일탈(OOS) 결과 조사, version 3.0)에 DS와 DP의 재시험 기준을 정하는 절차가 명확하게 나와 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-127080e13f755b7c21f00f9f",
+  "finding_text": "The firm's investigation into [redacted] process interruptions for VIGIV bulk lots [redacted] was inadequate.",
+  "finding_text_ko": "VIGIV 벌크 로트 [redacted]의 [redacted] 공정 중단에 대한 회사의 조사가 미흡했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2660e96cf327512719246836",
+  "finding_text": "Following a number of failing \"clean hold validation studies\" for multiple equipments based on bioburden/ endotoxin results which did not meet acceptance criteria and which were concluded to be related to the WFI supply to those specific equipments:",
+  "finding_text_ko": "여러 장비의 '세척 후 보관 시간 밸리데이션 시험'에서 바이오버든·엔도톡신 결과가 허용 기준을 충족하지 못해 여러 차례 부적합이 났고, 그 원인이 해당 장비의 WFI 공급과 관련된 것으로 결론 난 뒤에 다음 사항이 관찰되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-af5d04753743d104f146af3d",
+  "finding_text": "The labeling of your outsourcing facility's drug products do not include information required by section 503B (a)(10).",
+  "finding_text_ko": "귀사 아웃소싱 시설의 의약품 라벨에 503B(a)(10)항이 요구하는 정보가 들어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-763f1f2f602f24c1a910ee3a",
+  "finding_text": "Biomedical Headquarters (BHQ) has failed to properly evaluate all employee allegations of significant record keeping irregularities and take corrective action to prevent recurrence.",
+  "finding_text_ko": "생의학 본부(BHQ)는 중대한 기록 관리 부정에 관한 직원들의 제보를 모두 제대로 평가하지는 않았고, 재발을 막을 시정조치도 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-127041880e6b8c4391c01ae9",
+  "finding_text": "Several regions implemented policies tracking donor deferral rates for health history reasons by employee, tracking hematocrit deferral rates by employee and closely observing trained employees.",
+  "finding_text_ko": "여러 지역이 건강 이력 사유의 헌혈 보류율을 직원별로 추적하고, 헤마토크리트 사유의 보류율을 직원별로 추적하며, 교육받은 직원을 밀착 관찰하는 방침을 시행했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-39f242c77e284fafa498e53f",
+  "finding_text": "Procedures do not require a thorough investigation of the occurrence of a clinical Significantjpfgspen or infectious disease that occurs in a recipient of a blood product that could have resulted from transfusion and for which another, more likely, cause is not apparent (Consent Decree II.B.14).",
+  "finding_text_ko": "혈액제제를 받은 사람에게 수혈 때문일 수 있고 더 가능성 높은 다른 원인이 뚜렷하지 않은 임상적 (판독 불가) 또는 감염성 질환이 발생했을 때, 절차서는 이를 철저히 조사하도록 요구하지 않는다(동의명령 II.B.14).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2380fe1708096a13ee58df27",
+  "finding_text": "The procedures in place to quarantine unsuitable blood products returned to ARC facilities is not always effective and does not prevent unsuitable products returned, recalled or withdrawn from being reissued.",
+  "finding_text_ko": "ARC 시설로 반품된 부적합 혈액제제를 격리하는 현행 절차는 항상 효과적이지는 않으며, 반품·회수·철수된 부적합 제제의 재출고를 막지 못한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e6fc6e6c2b0a5674de1df4c1",
+  "finding_text": "The data we reviewed indicated that since January 2001 there have been 30 recall events and a total of 1850 components recalled due to collection QC problems.",
+  "finding_text_ko": "실사관이 검토한 자료에 따르면, 2001년 1월 이후 채혈 QC 문제로 회수 30건이 있었고 모두 1850개의 성분제제가 회수됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3b85c8b81166f37305f32549",
+  "finding_text": "Deviation 2000-036-004636 from the South Carolina Region indicates four of the five whole blood numbers listed on SIP [redacted] were collected after the workaround was in place.",
+  "finding_text_ko": "South Carolina 지역의 일탈 2000-036-004636에 따르면, SIP [redacted]에 오른 전혈 번호 5개 가운데 4개는 임시 우회 절차가 시행된 뒤에 채혈된 것이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8c8477cb51a636f41ce0b443",
+  "finding_text": "A software change was made to correct the donor hold sequence in NBCS version [redacted] that included the [redacted] Report functionality that would ensure information changed on the donor would be automatically screened against the NDDR.",
+  "finding_text_ko": "NBCS 버전 [redacted]에서 헌혈자 보류 순서를 바로잡는 소프트웨어 변경이 이루어졌으며, 여기에는 변경된 헌혈자 정보를 NDDR과 자동으로 대조하게 하는 [redacted] 보고서 기능이 포함됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-21fb2427864d4729a39afedd",
+  "finding_text": "Blood products from approximately t6 donors were collected and distributed even though the donors had reported to the health historian information about taking certain medications.",
+  "finding_text_ko": "헌혈자 약 (판독 불가)명이 특정 약물을 복용한다는 정보를 건강 이력 담당자에게 알렸는데도 이들의 혈액제제가 채혈되어 유통됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e4d98a309eef20e7c9134223",
+  "finding_text": "The records for three hotline cases could not be located,",
+  "finding_text_ko": "핫라인 사례 3건의 기록을 찾을 수 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-80c21f31493cf080139434f9",
+  "finding_text": "SP #545 was opened 9/20/00.",
+  "finding_text_ko": "SP #545는 9/20/00에 개시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-19a3c0d8556ed6b026acb770",
+  "finding_text": "Corrective action for SP #545 included evaluating regional space needs due to “insufficient space at workstations”.",
+  "finding_text_ko": "SP #545의 시정조치에는 “작업대 공간 부족”에 따른 지역별 공간 필요량 평가가 포함됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4b399c29cc4cffd8d941ad44",
+  "finding_text": "SP #545 contains a memo dated 4/25/02, stating there were no violative Blood Product Deviations received and associated with whole blood numbers mix-ups occurring during leukoreduction using the sterile docking device.",
+  "finding_text_ko": "SP #545에는 무균 접합 장치를 쓴 백혈구 제거 과정에서 전혈 번호가 뒤바뀐 일과 관련해 접수된 위반성 혈액제제 일탈이 없었다는 4/25/02 자 메모가 들어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7de0543df7fa9c46225ceb43",
+  "finding_text": "At least two regions did not implement BSL 01-123 by the required date of 12/28/01 (Central Plains implementation date of 1/2/02 and Greater Ozarks 1/24/02).",
+  "finding_text_ko": "적어도 두 지역이 BSL 01-123을 요구 기한인 12/28/01까지 시행하지 않았다(시행일: Central Plains 1/2/02, Greater Ozarks 1/24/02).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8682b6b20a3af6825812f619",
+  "finding_text": "SP #562 was opened 2/26/01.",
+  "finding_text_ko": "SP #562는 2/26/01에 개시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-47371b64e2b53afdf351ec9f",
+  "finding_text": "SP 563 was opened 2/26/01.",
+  "finding_text_ko": "SP 563은 2/26/01에 개시됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7c190df36491b87fb0dfe591",
+  "finding_text": "BHQ fails to have adequate control of donor deferral assertions.",
+  "finding_text_ko": "BHQ는 헌혈자 보류 지정(assertion)을 적절히 관리하지 못하고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ab79737924ca40c9bfa40c68",
+  "finding_text": "BHQ failed to complete corrective action.",
+  "finding_text_ko": "BHQ는 시정조치를 끝마치지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-20d4db669a4d2fd388d6ee25",
+  "finding_text": "BHQ failed to monitor the corrective action.",
+  "finding_text_ko": "BHQ는 시정조치를 모니터링하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b8d37a1310f4cc3748941a88",
+  "finding_text": "BHQ failed to ensure complete corrective action.",
+  "finding_text_ko": "BHQ는 시정조치가 완전히 이루어지도록 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9129f6eb9413fe43aee2f1b1",
+  "finding_text": "On 7/16/01, another region reported in [redacted] case #347566 a problem that occurs when a donor has an assertion (deferral) code applied automatically.",
+  "finding_text_ko": "7/16/01에 다른 지역이 [redacted] 사례 #347566에서, 헌혈자에게 지정(보류) 코드가 자동으로 적용될 때 생기는 문제를 보고했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-dc63831112390dcb494eae0f",
+  "finding_text": "A query (SIP #4) was developed to identify donors with blood types reported as [redacted] so that the donors’ record could be investigated to determine whether an auto-assert/deferral category was ever applied.",
+  "finding_text_ko": "혈액형이 [redacted]로 보고된 헌혈자를 찾아, 자동 지정/보류 범주가 적용된 적이 있는지 그 기록을 조사할 수 있도록 조회(SIP #4)를 개발했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a17fdcd418ae2b18ee77208b",
+  "finding_text": "SW case #347566 indicates the query is not scheduled to be run on a regular basis because the process guidance addressed in BSL 01-145, 7/19/01, Revised Guidance for Reviewing [redacted] Results, will ensure investigation despite repeated findings of failure to follow work-around.",
+  "finding_text_ko": "SW 사례 #347566에 따르면, 임시 우회 절차를 지키지 않은 사실이 거듭 확인됐는데도 BSL 01-145(7/19/01, 개정된 [redacted] 결과 검토 지침)에서 다룬 공정 지침이 조사를 보장한다는 이유로 이 조회를 정기적으로 실행할 일정을 잡지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-10bd1db81ef3e0d9ce4ca31a",
+  "finding_text": "BHQ failed to properly investigate the error.",
+  "finding_text_ko": "BHQ는 이 오류를 제대로 조사하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7ba7fa66dfd0d8a6227bc814",
+  "finding_text": "Reportedly, on 7/13/01, ([redacted] case #347077) during the review of the query SIP [redacted]; it was discovered that the auto assert logic in NBCS did not run for NAT positive results and did not apply the appropriate “assertion” to a donor record.",
+  "finding_text_ko": "보고에 따르면, 7/13/01에 ([redacted] 사례 #347077) 조회 SIP [redacted]를 검토하던 중 NBCS의 자동 지정 로직이 NAT 양성 결과에 대해 실행되지 않았고 헌혈자 기록에 해당 “지정(assertion)”을 적용하지 않은 사실이 발견됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cf7b2f31fcda05531af52ad7",
+  "finding_text": "BHQ’s investigation revealed the “[redacted]” assertion/deferral was not added into the auto assert logic in NBCS when NAT was added; however, there is no record of an investigation into the software failure.",
+  "finding_text_ko": "BHQ의 조사에서 NAT를 추가할 때 “[redacted]” 지정/보류가 NBCS의 자동 지정 로직에 추가되지 않은 것으로 드러났으나, 이 소프트웨어 실패를 조사한 기록은 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ad0681b6a835a6dcd2c06189",
+  "finding_text": "A query (SIP with unknown number) was run to identify NAT only results.",
+  "finding_text_ko": "NAT만의 결과를 찾으려고 조회(번호를 알 수 없는 SIP)를 실행했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9999c1cc54026cb3b723a052",
+  "finding_text": "On 5/30/2002, a region identified that there were 886 donors with [redacted] assertions from as far back as 10/21/00 and four [redacted] assertions from as far back as 12/15/98 which were not resolved.",
+  "finding_text_ko": "5/30/2002에 한 지역은 해결되지 않은 지정(assertion)으로, 멀리는 10/21/00부터의 [redacted] 지정이 있는 헌혈자 886명과 멀리는 12/15/98부터의 [redacted] 지정 4건이 있음을 확인했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-60dbec498f8022735de1c51a",
+  "finding_text": "Deviation #2002-055-000888 (5/29/02) and deviation number 2002-055-000967 (5/30/02) from the Greater Ozarks Region indicates the regions identified 886 donors with [redacted] assertions dating back to 10/21/00 which were not resolved.",
+  "finding_text_ko": "Greater Ozarks 지역의 일탈 #2002-055-000888(5/29/02)과 일탈 번호 2002-055-000967(5/30/02)에 따르면, 10/21/00까지 거슬러 올라가는 해결되지 않은 [redacted] 지정(assertion)이 있는 헌혈자 886명이 확인됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3e7c25e68de236f21f137bf3",
+  "finding_text": "On 11/13/00, a region identified a potential hazard when a deferral reason was entered into [redacted] in NBCS; however, the deferral code or assertion was not assigned to the donor as expected.",
+  "finding_text_ko": "11/13/00에 한 지역은 NBCS의 [redacted]에 보류 사유를 입력했으나 예상과 달리 보류 코드나 지정(assertion)이 헌혈자에게 부여되지 않는 잠재적 위해를 확인했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c4595fb12691a6ca0fc0dffc",
+  "finding_text": "An undated, unsigned summary of findings indicates that there were 796 records with the correct reason for deferral without an assertion initially identified.",
+  "finding_text_ko": "날짜와 서명이 없는 결과 요약에 따르면, 보류 사유는 맞지만 지정(assertion)이 없는 기록이 처음에 796건 확인됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4d995f3c80ac1e943b0754c7",
+  "finding_text": "The query (SIP) was run once a month until July 31, 2001 when NBCS vs. [redacted] was installed in all regions.",
+  "finding_text_ko": "조회(SIP)는 NBCS 버전 [redacted]가 모든 지역에 설치된 2001년 7월 31일까지 매월 한 번 실행됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8e0450ad49804731bb45e1cb",
+  "finding_text": "On 8/22/01, BSL 01-178 was issued.",
+  "finding_text_ko": "8/22/01에 BSL 01-178이 발행됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f2016a6bdc1a227d81138a8d",
+  "finding_text": "During the current inspection on 5/17/02, a “second operational review” of the data from all runs of the query was reportedly completed.",
+  "finding_text_ko": "보고에 따르면, 이번 실사 중인 5/17/02에 조회를 실행한 모든 자료의 “2차 운영 검토”가 완료됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4fb474e04bde80eb00bd015b",
+  "finding_text": "On 3/3/99, one region converting to NBCS noted on conversion reports that 96 donors did not have the [redacted] assertion after migration to NBCS.",
+  "finding_text_ko": "3/3/99에 NBCS로 전환하던 한 지역은 NBCS로 이관한 뒤 헌혈자 96명에게 [redacted] 지정(assertion)이 없다는 사실을 전환 보고서에서 발견했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e1dce6549f2731d16f25170f",
+  "finding_text": "On 7/25/01, BSL 01-150 required regions to review their current database for any “[redacted]” deassertions (removal of “[redacted]”) and to determine the reason for the deassertions.",
+  "finding_text_ko": "7/25/01에 BSL 01-150은 지역들에 현재 데이터베이스에서 “[redacted]” 지정 해제(“[redacted]”의 제거)가 있는지 검토하고 해제된 까닭을 밝히라고 요구했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5a5e8a114689e0f38436ba42",
+  "finding_text": "BHQ did not review the regional deviations.",
+  "finding_text_ko": "BHQ는 지역의 일탈을 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-05387050d324b45683ce4f2a",
+  "finding_text": "One region reported using the assertion [redacted] to identify donors in another region when they shared blood collection responsibilities, rather than for identifying donors who may have necessary donation information in the [redacted] system.",
+  "finding_text_ko": "한 지역은 지정(assertion) [redacted]를, 필요한 헌혈 정보가 [redacted] 시스템에 있을 수 있는 헌혈자를 표시하는 데 쓰지 않고, 채혈 업무를 나누어 맡을 때 다른 지역의 헌혈자를 표시하는 데 썼다고 보고했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-07a1e8b4c7eb405609cb9e2f",
+  "finding_text": "One region reported that three months after the original review required by BSL 01-150, it identified 15 additional donors that had the “[redacted]” assertion removed incorrectly.",
+  "finding_text_ko": "한 지역은 BSL 01-150이 요구한 최초 검토로부터 석 달 뒤, “[redacted]” 지정(assertion)이 잘못 제거된 헌혈자 15명을 추가로 확인했다고 보고했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8fb36beefd0661844dfaeeec",
+  "finding_text": "BHQ has failed to adequately control changes made to automatic assertion tables.",
+  "finding_text_ko": "BHQ는 자동 지정(assertion) 테이블의 변경을 적절히 관리하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4e86bbecc2f75f3ee8bf51cf",
+  "finding_text": "The bug report [redacted] this problem indicates it was caused when the “[redacted]” assertion was added to the system.",
+  "finding_text_ko": "이 문제의 버그 보고서 [redacted]에 따르면, 문제는 “[redacted]” 지정(assertion)을 시스템에 추가할 때 생겼다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-620ed2c441112e132752d22f",
+  "finding_text": "The query (SIP [redacted]) results provided during the inspection are not identified with the query or SIP number run or the date the query was run.",
+  "finding_text_ko": "실사 중 제공된 조회(SIP [redacted]) 결과에는 실행한 조회 번호나 SIP 번호도, 조회를 실행한 날짜도 표시되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d81ae12f912ec57394762ce3",
+  "finding_text": "BHQ has failed to maintain adequate documentation.",
+  "finding_text_ko": "BHQ는 적절한 문서를 유지하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-623d5ab7242b0b156723bc12",
+  "finding_text": "BHQ has failed to adequately control changes made to the automatic assertion tables.",
+  "finding_text_ko": "BHQ는 자동 지정(assertion) 테이블에 가한 변경을 적절히 관리하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6b8b57024d1c7970eb9eb48f",
+  "finding_text": "This second change request was not submitted.",
+  "finding_text_ko": "이 두 번째 변경 요청은 제출되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-640beb6610a3f582983693ea",
+  "finding_text": "Your validation process executed for Labetglol reviewed is inadequate in the following: there is no scientific justification for collecting only 5 blend samples of a 50 ft blender and composite samples from the blend product inside the drums, failure to have particle size specifications, failure to justify the collection of only 3 tablets per each interval (10 intervals) for content uniformity for a total sample of 30 tablets for the entire batch.",
+  "finding_text_ko": "검토한 Labetglol 밸리데이션은 다음과 같은 점에서 부적절하다. 50 ft 혼합기에서 혼합물 검체를 5개만 채취하고 드럼 안의 혼합물에서 복합 검체를 채취한 데 대한 과학적 근거가 없고, 입자 크기 규격이 없으며, 함량 균일성 시험을 위해 구간(10개 구간)마다 3정만 채취해 전체 배치에서 총 30정만 검체로 삼은 근거를 제시하지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-59994e50fd8497a7df090223",
+  "finding_text": "Your validation process for Claritin is inadequate in the following: failure to have predetermined specifications for particle size, thickness; hardness; friability and disintegration.",
+  "finding_text_ko": "Claritin의 밸리데이션은 입자 크기, 두께, 경도, 마손도, 붕해에 대해 미리 정한 규격이 없어 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ccf1cbe3a47eb91356beaec7",
+  "finding_text": "You fail to test your stability samples at the scheduled intervals, Stability lots are packaged and started in the stability program up to up more than 6 months after the products have been manufactured.",
+  "finding_text_ko": "귀사는 안정성 검체를 예정된 간격에 시험하지 않는다. 안정성 로트는 제품을 제조한 지 6개월이 넘게 지난 뒤에야 포장되어 안정성 프로그램에 들어가기도 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-efcee0319e256b556c499b7c",
+  "finding_text": "There is a lack of separate or defmed areas or other control systems for the firm's operations as are necessary to prevent contamination during the course of aseptic processing.",
+  "finding_text_ko": "무균공정 중 오염을 막는 데 필요한 귀사 작업의 분리되거나 구획된 구역 또는 그 밖의 관리 시스템이 부족하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-44801e4a620ef01666820746",
+  "finding_text": "The sterility and endotoxin testing performed for 1123MIBG does not represent the final filled containers in that the sterility test sample is taken from the [redacted].",
+  "finding_text_ko": "1123MIBG에 대해 수행한 무균시험과 엔도톡신 시험은 무균시험 검체를 [redacted]에서 채취하므로 최종 충전 용기를 대표하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3aed69fcf92cb1e5c410bf1b",
+  "finding_text": "Firms handling of complaints is inadequate as follows:",
+  "finding_text_ko": "귀사의 불만 처리는 다음과 같이 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a6d87161532ccee3ad804694",
+  "finding_text": "expiration dating is not supported by appropriate stability testing; no stability program is in place.",
+  "finding_text_ko": "유효기간 설정이 적절한 안정성 시험으로 뒷받침되지 않으며, 안정성 프로그램이 마련되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1c4209dc5153c6d250c66b1f",
+  "finding_text": "Investigations into product complaints and out-of-specification QC analytical results, related to finished API product quality failures, are not adequate.",
+  "finding_text_ko": "완제 원료의약품(API)의 품질 부적합과 관련된 제품 불만 및 QC 분석 기준일탈 결과에 대한 조사가 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ff0fec62200a3e38748e26d6",
+  "finding_text": "Preventative controls over your electronic inventory and warehousing management systems are not effectively established to prevent product mix-ups and ensure traceability for the life cycle of the material.",
+  "finding_text_ko": "제품 혼동을 방지하고 물질 전 생애주기의 추적성을 보장하기 위한 전자 재고 및 창고 관리 시스템의 예방적 관리가 효과적으로 수립되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-36f3a65c2a8beb3a1cd807eb",
+  "finding_text": "Materials are not stored under appropriate conditions and according to the manufacturer's specifications that guarantee no adverse effect on the material's quality, purity, and potency and are not appropriately re-evaluated to determine their suitability for use after prolonged storage in and exposure to heat and humidity.",
+  "finding_text_ko": "물질이 품질, 순도 및 역가에 악영향이 없음을 보장하는 적절한 조건과 제조업체 규격에 따라 보관되지 않으며, 열과 습도에 노출된 채 장기 보관된 후 사용 적합성을 판정하기 위한 재평가도 적절히 이루어지지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7c5a7458cedafe088d080e3b",
+  "finding_text": "The only non-viable particulate monitoring tube located inside of Class 100 Hood [redacted] is located near the top of the hood protruding approximately 3 inches from the HEPA filter grate.",
+  "finding_text_ko": "Class 100 후드 [redacted] 안에 있는 유일한 비생균 입자 모니터링 튜브가 HEPA 필터 격자에서 약 3인치 튀어나온 채 후드 상단 가까이에 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5c9b15cf73dbbc8677459ef6",
+  "finding_text": "Allergenic extract vials that have been sampled for sterility testing are retained for use by the prescription department.",
+  "finding_text_ko": "무균시험용으로 검체를 채취한 알레르겐 추출물 바이알을 처방 부서가 사용하도록 보관한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9ace0e875152b9997222a3a0",
+  "finding_text": "The validation of [redacted] used for the [redacted] of aseptically filled allergenic extracts and drug products are inadequate:",
+  "finding_text_ko": "무균 충전하는 알레르겐 추출물과 의약품의 [redacted]에 사용하는 [redacted]의 밸리데이션이 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4cc3f201cda2f41f2cad352e",
+  "finding_text": "There is no SOP that instructs laboratory technicians as to how to perform the task of detection and counting microorganisms on [redacted] nutrient agar environmental monitoring plates after the plates have completed incubation.",
+  "finding_text_ko": "배양이 끝난 [redacted] 영양 한천 환경 모니터링 플레이트에서 미생물을 검출하고 계수하는 작업의 수행 방법을 시험실 기술자에게 지시하는 SOP가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-85ce4a7475f74fbeaf5f9035",
+  "finding_text": "Not all materials (ingredients, starting materials) are stored in a manner to prevent degradation, contamination, and cross-contamination.",
+  "finding_text_ko": "모든 자재(원료, 출발물질)가 열화, 오염, 교차오염을 방지하는 방식으로 보관되는 것은 아니다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e2cfc4afbb9964c43c7c1c10",
+  "finding_text": "Process validation efforts are not always suitable in that critical parameters/attributes are sometimes missed and not covered or not well expressed in SOP's.",
+  "finding_text_ko": "핵심 파라미터/속성이 때때로 누락되어 다루어지지 않거나 SOP에 제대로 표현되지 않는다는 점에서 공정 밸리데이션 활동이 항상 적합하지는 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-88fd319885dbdcfc9be786c8",
+  "finding_text": "Written cleaning procedures for equipment including dryers, tanks, blenders and rooms include a description of the approved cleaning method, however in each case reviewed, including SOP 17-032 regarding cleaning of pancreas grinding equipment, the procedure describes the use of appropriate cleansers and sanitizers and describing each in very generic terms, such as \"a liquid, non-phosphated, chlorinated alkaline cleanser, but it does not specify which cleanser by brand and name.",
+  "finding_text_ko": "건조기, 탱크, 혼합기를 포함한 설비와 실의 문서화된 세척 절차에는 승인된 세척 방법이 기술되어 있으나, 췌장 분쇄 설비 세척에 관한 SOP 17-032를 포함하여 검토한 모든 경우에 절차는 적절한 세척제와 소독제의 사용을 기술하면서 각각을 \"액상, 비인산염계, 염소화 알칼리성 세척제\"처럼 매우 일반적인 용어로만 설명하고, 어느 세척제인지 상표와 이름으로 명시하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-173a33921808e4681d2124df",
+  "finding_text": "Analytical equipment not always calibrated before use.",
+  "finding_text_ko": "분석 장비를 사용 전에 항상 교정하지는 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bc5eb73f6b1cf958d2f62d74",
+  "finding_text": "Inadequate information and impact assessment were included in deviation QE-048460:",
+  "finding_text_ko": "일탈 QE-048460에 포함된 정보와 영향 평가가 부적절했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-40df79974a9234da46d56087",
+  "finding_text": "Inadequate data for the qualification of the positive control used for the [redacted] assay to monitor the [redacted] level of the fluid in the [redacted] :",
+  "finding_text_ko": "[redacted] 내 액체의 [redacted] 수준을 모니터링하는 [redacted] 분석에 사용하는 양성 대조의 적격성평가 데이터가 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9c31abddaeda979c69542423",
+  "finding_text": "Your firm’s batch record is not designed to capture critical information in support of [redacted] which are used in the production of flu vaccine monovalent [redacted]:",
+  "finding_text_ko": "귀사의 배치 기록서는 인플루엔자 백신 단가 [redacted] 생산에 사용하는 [redacted]를 뒷받침하는 핵심 정보를 담도록 설계되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5ff9716ee985ff4f7e86a833",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written or followed.",
+  "finding_text_ko": "무균이라고 표방하는 의약품의 미생물 오염을 방지하기 위해 마련된 절차가 수립·문서화·준수되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-59e6776256437a9532803e5f",
+  "finding_text": "Deviation investigations and CAPA implementations are inadequate.",
+  "finding_text_ko": "일탈 조사와 시정·예방조치(CAPA) 이행이 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-dc43bf4f7ba921a33c3d7531",
+  "finding_text": "Cleaning of [redacted] equipment, including [redacted] and product-contact parts of the [redacted] is not validated or verified.",
+  "finding_text_ko": "[redacted]와 [redacted]의 제품 접촉 부품을 포함한 [redacted] 설비의 세척이 밸리데이션되지도 확인되지도 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5610797a59e54b8896721ae6",
+  "finding_text": "Falsified source records",
+  "finding_text_ko": "원자료 기록이 위조되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6991ae1e19ac93621e6a25d1",
+  "finding_text": "Failure to document procedures for and identity of \"prep\" run injections",
+  "finding_text_ko": "\"prep\" 런 주입의 절차와 식별 정보를 문서화하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-58b137a6f3e9148a1658861f",
+  "finding_text": "The retest date for [redacted] the key starting material for the active pharmaceutical ingredient [redacted] was extended by [redacted] batches of [redacted] in the warehouse without further testing.",
+  "finding_text_ko": "원료의약품 [redacted]의 핵심 출발물질인 [redacted]의 재시험일이, 창고에 있는 [redacted] 배치에 대해 추가 시험 없이 [redacted] 연장됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4582bf59466028cbdcc1e560",
+  "finding_text": "The Cleaning Procedure requires [redacted] dry mopping in the warehouse and cleaning of the refrigerators and incubators.",
+  "finding_text_ko": "세척 절차는 창고의 [redacted] 건식 대걸레질과 냉장고 및 배양기의 세척을 요구한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-372f49514131d1715c481d78",
+  "finding_text": "Complete records are not always maintained for periodic calibration of laboratory instruments, apparatus, gauges, and recording devices.",
+  "finding_text_ko": "시험실 기기, 장치, 게이지 및 기록 장치의 주기적 교정에 대한 완전한 기록이 항상 유지되지는 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-af074f7162dc3cc4b8db6e7c",
+  "finding_text": "Your outsourcing facility has not submitted a report to FDA identifying a product compounded during the previous six months as required by section 503B(b)(2)(A).",
+  "finding_text_ko": "귀사의 아웃소싱 시설은 503B(b)(2)(A)항이 요구하는 대로 지난 6개월간 조제한 제품을 밝히는 보고서를 FDA에 제출하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c80f748bf87be883c293d62c",
+  "finding_text": "As noted by the following observations the Quality Unit has failed to perform a comprehensive review of the established operations and raw data to adequately support the Olanzypine (Zyprexa®) manufacturing process described in the NDA.",
+  "finding_text_ko": "이하 관찰사항에서 지적한 바와 같이, 품질부서는 NDA에 기술된 Olanzypine(Zyprexa®) 제조 공정을 적절히 뒷받침하기 위한 확립된 작업과 원자료의 포괄적 검토를 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-54ed8be21d0dadf2709a790f",
+  "finding_text": "The NDA describes the facility “uses acceptance criteria for media fill of not more than 0.1% contaminated units.",
+  "finding_text_ko": "NDA는 해당 시설이 “배지충전 허용기준으로 오염 단위 0.1% 이하를 사용한다”고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8fe9473345156567013db719",
+  "finding_text": "The partially stoppered vials are not kept in a Class 100 environment during the mobile cart transferring process from the Class 100 aseptic filling area through the Class 5,000 area and onward to the lyophilizers.",
+  "finding_text_ko": "반타전한 바이알은 Class 100 무균 충전 구역에서 Class 5,000 구역을 거쳐 동결건조기까지 이동식 카트로 옮기는 동안 Class 100 환경에 유지되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-904de6a9031cc06aabb52cea",
+  "finding_text": "The aseptic media fill operations are video taped for review and/or comment in the event that there are issues that are observed or that occur during the aseptic filling process.",
+  "finding_text_ko": "무균 배지충전 작업은 무균 충전 공정 중 관찰되거나 발생하는 문제가 있을 때 검토 및/또는 의견 제시를 위해 비디오로 녹화한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-274197204d6cb4e506eb6734",
+  "finding_text": "During an aseptic filling process we observed fill room operators with face covers that did not cover all of their face such that a small part of their face could be seen and exposed to the aseptic filling operations.",
+  "finding_text_ko": "무균 충전 공정 중 실사관은 충전실 작업자가 착용한 얼굴 가리개가 얼굴 전체를 덮지 않아 얼굴의 일부가 보이고 무균 충전 작업에 노출된 것을 관찰했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9698da478e18de3e91534576",
+  "finding_text": "It was described that Quality Control personnel enter the aseptic filling area to observe the routine aseptic filling processes.",
+  "finding_text_ko": "품질관리 직원이 일상적인 무균 충전 공정을 관찰하기 위해 무균 충전 구역에 들어간다는 설명이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-401935cb94d4aa08aa37012d",
+  "finding_text": "There is no official or written procedure defining reprocessing/reworking, conditions under which reprocessing is acceptable, and testing necessary to verify the reprocessing did not affect the safety, purity, identity, and quality of the drug product.",
+  "finding_text_ko": "재가공/재작업, 재가공이 허용되는 조건, 그리고 재가공이 완제의약품의 안전성, 순도, 확인 및 품질에 영향을 주지 않았음을 확인하는 데 필요한 시험을 규정한 공식 절차 또는 서면 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-16f5a77405292fd867f8d5f9",
+  "finding_text": "Review of the [redacted] batch records submitted in the NDA revealed that a calculation sheet, used to determine batch quantities and lot size in the manufacture of VL1597, Olanzapine For Injection 10Mg., was verified for accuracy 0256199, one day before the person made the calculations on 5/77/99 as witnessed by their respective signatures and dates on the yield calculation sheet",
+  "finding_text_ko": "NDA에 제출한 [redacted] 배치 기록을 검토한 결과, VL1597, Olanzapine For Injection 10Mg. 제조의 배치 수량과 로트 크기를 정하는 데 사용한 계산서는 (판독 불가)에 정확성 확인을 받았는데, 이는 계산한 사람이 (판독 불가)에 계산하기 하루 전이었다. 수율 계산서에 있는 각자의 서명과 날짜가 이를 보여 준다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c7f2d98a2a8558185a807693",
+  "finding_text": "Review of the nib lots) submitted in NDA oe that the batch record did not record the lot number of the active pharmaceutical ingredient used in each batch.",
+  "finding_text_ko": "NDA에 제출한 (판독 불가) 로트를 검토한 결과, 배치 기록에 각 배치에 사용한 원료의약품(API)의 로트 번호가 기록되어 있지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-75e736964266b804f8c7357a",
+  "finding_text": "There are 8 number of concerns with the airflow pattern (smoke) studies that were performed for the various manufacturing areas.",
+  "finding_text_ko": "여러 제조 구역에 대해 수행한 기류 가시화(연기) 시험에는 여러 가지 우려 사항이 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1e589a79e22899ccb7fd4e2b",
+  "finding_text": "SOP # 001067 “Non-viable Particulate Monitoring of Aseptic Manufacturing Areas” describe that “samples should be taken within [redacted] from the work surface on filling lines.”",
+  "finding_text_ko": "SOP # 001067 “Non-viable Particulate Monitoring of Aseptic Manufacturing Areas”는 “검체는 충전 라인의 작업면에서 [redacted] 이내에서 채취해야 한다”고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0ba62d7166ce63c1769967d8",
+  "finding_text": "The solution preparation area (room [redacted] consist of two air classifications i.e., Class A3 and A4 (Class 10,000 and Class 100,000, respectively).",
+  "finding_text_ko": "용액 조제 구역([redacted]실)은 두 가지 청정 등급, 즉 Class A3와 A4(각각 Class 10,000과 Class 100,000)로 구성된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-27648cda86b3034825e9d1ec",
+  "finding_text": "The [redacted] initially qualified in 1993.",
+  "finding_text_ko": "[redacted]는 1993년에 최초로 적격성평가를 받았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6c52c5e985488f8cd6c1985f",
+  "finding_text": "Viewing Aseptic Fill Line Bl from an observation window in a glass vial washroom we observed a HEPA filter metal grill that is in Aseptic Fill Line Bl",
+  "finding_text_ko": "유리 바이알 세척실의 관찰창에서 무균 충전 라인 (판독 불가)을 보면서, 실사관은 무균 충전 라인 (판독 불가)에 있는 HEPA 필터 금속 그릴을 관찰했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2851b19fa9a97d40ade57503",
+  "finding_text": "Similar to some of the concerns noted in the preceding observation, SOP #006103 “Inspection and Statistical Evaluation of Parenteral Products” provides various classification of a critical defects for containers, products, stoppers, seals, and cosmetic for containers and seals.",
+  "finding_text_ko": "앞의 지적에서 언급한 일부 우려와 마찬가지로, SOP #006103 “Inspection and Statistical Evaluation of Parenteral Products”는 용기, 제품, 마개, 씰의 치명 결함과 용기 및 씰의 외관 결함에 대한 여러 분류를 제시한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-73fd253cc7526ade0b342572",
+  "finding_text": "001-001768 “Gowning Procedure for Entrance into Aseptic Manu Areas (GE py describes the gowning procedure performed by personnel prior to entering the manufacturing areas.",
+  "finding_text_ko": "001-001768 “Gowning Procedure for Entrance into Aseptic Manu Areas (GE (판독 불가)”는 직원이 제조 구역에 들어가기 전에 수행하는 갱의 절차를 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c0168a855e0c79e97f4e7f75",
+  "finding_text": "As described by the management staff, when personnel are gowned with the requisite blue color “scrub” suit, they are required to continue onward to the Bi floor pre-gowning room in order to change into the gowning attire that is used in the aseptic filling rooms.",
+  "finding_text_ko": "관리 직원의 설명에 따르면, 직원은 지정된 파란색 “스크럽” 작업복을 입은 뒤 무균 충전실에서 쓰는 갱의 복장으로 갈아입기 위해 (판독 불가)층 사전 갱의실로 계속 이동해야 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-974a634b42257b818c4d40e5",
+  "finding_text": "The preceding SOP and SOP #001-0011685 “General Garment and Hygiene Require - PPO for Bldg [redacted] describe that “Beard/ mustache coverings must be worn ensuring that all facial hair is completely covered.”",
+  "finding_text_ko": "앞의 SOP와 SOP #001-0011685 “General Garment and Hygiene Require - PPO for Bldg [redacted]”는 “턱수염/콧수염 덮개를 착용하여 모든 얼굴 털이 완전히 덮이도록 해야 한다”고 기술한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1c5759bb8fd0149705f86540",
+  "finding_text": "The firm’s microbial alert and action limits established for the [redacted] manufacturing areas are not based on historical data taken from the EM Program.",
+  "finding_text_ko": "[redacted] 제조 구역에 대해 설정한 귀사의 미생물 경고 기준 및 조치 기준은 EM 프로그램에서 얻은 과거 데이터에 근거하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-91c5f4f4c1c3018d6549a630",
+  "finding_text": "There is no record to document the mold characteristics or morphology that are observed during the microscopic examination for the mold contaminants that are isolated from the EM Program or from other samples or analyses that are obtained by the firm.",
+  "finding_text_ko": "EM 프로그램에서 분리되거나 귀사가 확보한 다른 검체 또는 분석에서 분리된 곰팡이 오염균의 현미경 검사 중 관찰되는 곰팡이 특성이나 형태를 문서화한 기록이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5aca90b77be4eb33ea5fb890",
+  "finding_text": "Change control/CAPA deficiencies include the following:",
+  "finding_text_ko": "변경관리/CAPA의 결함은 다음을 포함한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-13220b42a2f71951cc653748",
+  "finding_text": "The CGMP training presented to employees in the past year (l2l0&) did not include the Current Good Manufacturing Practices regarding processing of Active Pharmaceutical Ingredients in accordance with your procedure “cOMP Training Program” #50-0004, effective 7/27/07.",
+  "finding_text_ko": "지난 1년 (판독 불가) 동안 직원에게 실시한 CGMP 교육에는, 절차서 “cGMP Training Program” #50-0004(발효일 7/27/07)에 따른 원료의약품(API) 가공에 관한 현행 우수제조관리기준이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-84393d25e3bf9d65bbfc30cb",
+  "finding_text": "The offsite cold storage facility used for storage of pancreas glands was last audited by the firm on August 10, 1994.",
+  "finding_text_ko": "췌장 조직 보관에 사용하는 외부 냉장 보관 시설은 귀사가 1994년 8월 10일에 마지막으로 감사했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f570ee00466f3c4936fa05a2",
+  "finding_text": "[redacted] No evaluation on the suitability of plastic has been conducted to date to demonstrate there are no leachables extracted from",
+  "finding_text_ko": "[redacted] (판독 불가)에서 용출물이 추출되지 않음을 입증하기 위한 플라스틱 적합성 평가를 지금까지 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9f3798030592bafd52a2cb4f",
+  "finding_text": "No disinfection study was completed to demonstrate effectiveness of cleaning agents for spore forming organisms.",
+  "finding_text_ko": "포자 형성 미생물에 대한 세척제의 효과를 입증하는 소독 시험을 완료하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-25f9656d08c43b89414372b3",
+  "finding_text": "Lack of validation and re-qualification of the titrator used for measuring cleaning foamer which is used to clean the Grinder/Chipper equipment assembly used for grinding pancreas glands.",
+  "finding_text_ko": "췌장 조직을 분쇄하는 데 쓰는 Grinder/Chipper 장비 조립체의 세척에 사용하는 세척 발포제를 측정하는 적정기의 밸리데이션 및 (판독 불가) 재적격성평가가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-105a7663380316449ceecdb4",
+  "finding_text": "Lack of cleaning validation for all equipment used to process pancreatin/pancrealipase API.",
+  "finding_text_ko": "pancreatin/pancrealipase 원료의약품(API) 가공에 사용하는 모든 장비에 대한 세척 밸리데이션이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-eb0dfb1e69a8e62698dfbb37",
+  "finding_text": "On 04/29/09 at the completion of freeze drying run 1208-1685, potential contamination of product was observed as follows:",
+  "finding_text_ko": "04/29/09에 동결건조 회차 1208-1685가 끝났을 때 다음과 같이 제품의 오염 가능성이 관찰됐다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a3f13f0104c774fd324bb0a1",
+  "finding_text": "No IQ/OQ/PQ performed for Freezer installed in 1992.",
+  "finding_text_ko": "1992년에 설치한 (판독 불가) 냉동고에 IQ/OQ/PQ를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-306dbb8c87455c62dbae0177",
+  "finding_text": "Equipment is not adequately maintained as follows:",
+  "finding_text_ko": "장비가 다음과 같이 적절히 유지관리되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9f5717c3a29d4e78802fcf68",
+  "finding_text": "As of 04/30/09, the Process Validation stability batches (i.e. 1208-1628, 1208-1629, and 1208-1630) have not been pouched/packaged and placed up on stability into stability chambers,",
+  "finding_text_ko": "04/30/09 현재 공정 밸리데이션 안정성 배치(즉 1208-1628, 1208-1629 및 1208-1630)를 파우치/포장하여 안정성 챔버에 넣어 안정성 시험을 시작하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b09f039cb7aa3290552937c1",
+  "finding_text": "Batches currently in the stability chamber for product codes 1206 and 1208 were manufactured from October 2003 to date and were placed in the stability chamber I1ter the date of manufacture.",
+  "finding_text_ko": "현재 안정성 챔버에 있는 제품 코드 1206 및 1208의 배치는 2003년 10월부터 현재까지 제조한 것으로, 제조일 (판독 불가) 후에 안정성 챔버에 넣었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d94c2a8b5104e7abff059a60",
+  "finding_text": "GC method used is not included in raw data for each analysis.",
+  "finding_text_ko": "사용한 GC 시험 방법이 각 분석의 원자료에 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-98c5347950fbf44c7e29fff3",
+  "finding_text": "Preparation of Acacia Solution was given the wrong expiration date by the analyst for two months after the DRAFT procedure “USP Lipase Activity of Pancreatin” #65-1252 effective 1110/08 was changed (i.e: the Acacia Solution expiration, previously had been 2 months, the modified procedure updated the Acacia Solution expiration to 14 days),",
+  "finding_text_ko": "아카시아 용액 조제 때, DRAFT 절차서 “USP Lipase Activity of Pancreatin” #65-1252(발효일 (판독 불가))를 변경한 뒤 2개월 동안 분석자가 잘못된 유효기간을 부여했다(즉 아카시아 용액의 유효기간은 전에 2개월이었으나, 개정 절차서는 유효기간을 14일로 바꿨다).",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2680515e23b720ca8e596ccc",
+  "finding_text": "Thermometers on a calibration schedule and not calibrated on a periodic basis (at a minimum annually) included the following:",
+  "finding_text_ko": "교정 일정에 올라 있으나 주기적으로(최소 연 1회) 교정하지 않은 온도계는 다음을 포함한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9b2ceebe8d424fc17f0bcbdb",
+  "finding_text": "Pancreatic activator (starting material) is used in multiple PEC 1206 and 1208 batches.",
+  "finding_text_ko": "Pancreatic activator(출발물질)를 여러 PEC 1206 및 1208 배치에 사용한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cf3605f31584d90abcc281ab",
+  "finding_text": "Firm does not monitor the temperature of the outsourced company trucks that transfer pancreas glands from cold storage facility to SPL.",
+  "finding_text_ko": "귀사는 냉장 보관 시설에서 SPL로 췌장 조직을 운송하는 외주 업체 트럭의 온도를 모니터링하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5dd7f7cf10f2f4d06836e38b",
+  "finding_text": "No holding time studies have been conducted to date on pancreas glands in quarantine at the cold storage facility to evaluate the maximum hold time.",
+  "finding_text_ko": "최대 보관 시간을 평가하기 위한, 냉장 보관 시설에서 격리 중인 췌장 조직의 보관 시간 시험을 지금까지 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3ba5d300d20b3405ee63d5e9",
+  "finding_text": "Process water used for the production of Pancreatin/Pancrealipase has not been validated in that:",
+  "finding_text_ko": "Pancreatin/Pancrealipase 생산에 사용하는 공정용수는 다음과 같은 점에서 밸리데이션되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-11bb79c66a7634f5920d13d2",
+  "finding_text": "There have been no critical processing steps identified for the Heparin Sodium USP [redacted] process, and, the repeated and efficient removal of impurities, such as proteins, nucleotides, virus, endotoxin, bacteria and heavy metals at the appropriate, specified, process steps have not been evaluated.",
+  "finding_text_ko": "Heparin Sodium USP [redacted] 공정의 중요 공정 단계를 파악하지 않았으며, 적절하게 지정된 공정 단계에서 단백질, 뉴클레오타이드, 바이러스, 엔도톡신, 세균, 중금속 같은 불순물이 반복적이고 효율적으로 제거되는지 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f6b58da5b250a58aa5df9ec5",
+  "finding_text": "There has been no impurity profile established for Heparin Sodium USP and no evaluation for degradants during stability program testing.",
+  "finding_text_ko": "Heparin Sodium USP의 불순물 프로파일을 설정하지 않았고, 안정성 프로그램 시험에서 분해산물을 평가하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c510a0fffa07da27787cbc31",
+  "finding_text": "The manufacturing instructions for Heparin Sodium USP are incomplete in that they do not include the actual, manually entered [redacted] set temperatures and times and, operator observation such as level measurements, used in calculations, during the [redacted] steps not recorded.",
+  "finding_text_ko": "Heparin Sodium USP의 제조지시서가 불완전하다. 작업자가 수동으로 입력한 실제 [redacted] 설정 온도와 시간이 포함되어 있지 않고, [redacted] 단계에서 계산에 쓰는 액위 측정값 같은 작업자 관찰 사항이 기록되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cac0292e269758470c2901a1",
+  "finding_text": "There has been no test method verification performed for the reported USP test methods, Nitrogen Determination, Protein and Total Aerobic Microbial Count, employed in testing of Heparin Sodium USP and Heparin-Crude materials, to show that the methods are suitable under actual conditions use.",
+  "finding_text_ko": "Heparin Sodium USP와 Heparin-Crude 물질의 시험에 사용하는 USP 시험방법인 질소 정량법, 단백질, 총호기성미생물수 시험이 실제 사용 조건에서 적합함을 보여 주는 시험방법 베리피케이션을 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0c2237d8321ad69f088a6885",
+  "finding_text": "Investigations into failed lots and out of trend lots were approved as complete, but did not identify a cause for the problem.",
+  "finding_text_ko": "부적합 로트와 경향이탈 로트의 조사가 완료로 승인되었지만 문제의 원인을 밝히지 못했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d339b8253763eff6ecfe2741",
+  "finding_text": "Heparin Crude lots [redacted] received 8/06 from vendor [redacted] that includes material from an unacceptable workshop vendor were used in Heparin Sodium USP [redacted] marked to the USA.",
+  "finding_text_ko": "부적합 작업장(workshop) 공급업체의 물질이 포함된, 공급업체 [redacted]에서 8/06에 받은 Heparin Crude 로트 [redacted]가 USA로 표시된 Heparin Sodium USP [redacted]에 사용되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f98ef036b0290bb434abd196",
+  "finding_text": "The inside surface of large, \"cleaned\", [redacted] tanks used in the final [redacted] steps, after both [redacted] were very scratched, with unidentified material adhering to the inside and, the inverted handles held liquid, which spilled to the bottom of the tank when it was uprighted.",
+  "finding_text_ko": "두 [redacted] 이후 최종 [redacted] 단계에서 사용하는 대형 “세척 완료” [redacted] 탱크의 내면에 흠집이 심하고 미확인 물질이 달라붙어 있었으며, 뒤집힌 손잡이에 액체가 고여 있다가 탱크를 바로 세우면 탱크 바닥으로 흘러내렸다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-441c018a4404cc79b7ad69bc",
+  "finding_text": "Raw material inventory records were incomplete in that samples removed from the containers and the status and amount of materials returned from use by the production processing department were not recorded.",
+  "finding_text_ko": "원료 재고 기록이 불완전하다. 용기에서 채취한 검체와, 생산 가공 부서가 사용하고 반납한 물질의 상태와 양이 기록되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3be017e33a1812b66bbe86a5",
+  "finding_text": "Hold times have not been established for the following:",
+  "finding_text_ko": "다음에 대한 보관 시간이 설정되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f61a01f60ecdf2d44e32bbb5",
+  "finding_text": "sOP iS not being followed in that b., calibration specifications for calibrating mixers are not printed on the calibration work order.",
+  "finding_text_ko": "SOP(번호 판독 불가)를 준수하지 않는다. 믹서를 교정하기 위한 교정 규격이 교정 작업지시서에 인쇄되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-82c07b74db6b3239fdc4596b",
+  "finding_text": "The melting point apparatus in the R&D lab, which is used to quilIify standards for the QC lab such as \"Pseudoephedrine·HGl;\"lot~is not adequate to determine accurate melting points.",
+  "finding_text_ko": "R&D 시험실의 녹는점 측정 장치는 \"Pseudoephedrine HCl\" 로트 (판독 불가)처럼 QC 시험실에 쓰는 표준품의 적격성을 평가하는 데 사용되는데, 정확한 녹는점을 측정하기에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9d435c2ce6c243d32048ada7",
+  "finding_text": "No wavelength calibration is being perfoI'lIied on the HPLCs in the R&D lab; does not bet include wavelength calibration in it's yearly preventive maintenance check and McNeil only performs internal diagnostics, linearity and reproducibility, whiCh is done at only one wavelength.",
+  "finding_text_ko": "R&D 시험실의 HPLC에 파장 교정을 하지 않고 있다. (판독 불가)의 연간 예방 유지보수 점검에는 파장 교정이 포함되지 않으며, McNeil은 내부 진단, 직선성, 재현성만 수행하는데 이는 한 파장에서만 이루어진다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6db364b1d9e05ae893d1af8b",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed.",
+  "finding_text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화되지 않았고 준수되지도 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9ada5978f58494376de8522f",
+  "finding_text": "Your outsourcing facility did not submit a product report to FDA identifying a product compounded during the previous six months prior to registration on 9/21/15 as required by section 503B(b)(2)(A).",
+  "finding_text_ko": "귀사 아웃소싱 시설은 503B(b)(2)(A)항의 요구와 달리, 9/21/15 등록 전 6개월 동안 조제한 제품을 밝히는 제품 보고서를 FDA에 제출하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0808ba2e34871c2f4c00e16e",
+  "finding_text": "The firm's manufacturing areas design is inadequate to prevent contamination or mix-ups for the following reasons:",
+  "finding_text_ko": "귀사 제조 구역의 설계는 다음과 같은 이유로 오염이나 혼동을 방지하기에 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ac8d962307765268fcaca06d",
+  "finding_text": "The firm failed to qualify the reproducibility and accuracy pumps used in the production of total parenteral nutrition (TPN) and cardioplegic drugs and the following was observed:",
+  "finding_text_ko": "귀사는 총정맥영양(TPN) 및 심정지액 의약품 생산에 사용하는 펌프의 재현성과 정확성을 적격성평가하지 않았으며, 다음 사항이 관찰되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4c65c14c783d5dbb03f9436d",
+  "finding_text": "The incoming 4a solvent used in the process is not tested for purity/potency.",
+  "finding_text_ko": "공정에 사용하는 입고 (판독 불가) 용매의 순도/역가를 시험하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-53230598e6e85d02f6ff7b57",
+  "finding_text": "A physical inspection of thegs water system revealed the following:",
+  "finding_text_ko": "(판독 불가) 용수 시스템을 현장에서 점검한 결과 다음이 확인되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b69ad19ad15addec96352d61",
+  "finding_text": "There were several undated loose pages of partially completed batch production records for processing stages Oa steps) in a drawer of a desk in the office used by production operators and management.",
+  "finding_text_ko": "생산 작업자와 관리자가 사용하는 사무실의 책상 서랍에, 가공 단계((판독 불가) 단계)의 일부만 작성된 배치제조기록서 낱장 여러 장이 날짜 없이 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5ebe8449689c968532adc9c6",
+  "finding_text": "The Quality assurance unit has approved and implemented documents that do not assure appropriate production, testing, and deviation review and release of commercial material.",
+  "finding_text_ko": "품질보증부서가 상업용 물질의 적절한 생산, 시험, 일탈 검토 및 출하 승인을 보장하지 못하는 문서를 승인해 시행했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9ecc6a1c71ae12c316123139",
+  "finding_text": "and solutions used for drug substance formulation do not have adequate microbial control.",
+  "finding_text_ko": "원료의약품 조성에 사용하는 (판독 불가) 및 (판독 불가) 용액의 미생물 관리가 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b37638c4f35374faa8d706e2",
+  "finding_text": "Bioburden sampling during manufacturing of drug product is inadequate.",
+  "finding_text_ko": "완제의약품 제조 중 바이오버든 검체 채취가 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2aeaa559e63f2f2a4aa23e10",
+  "finding_text": "Identity testing is not conducted on the incoming drug substance used in the manufacture of the ox drug product.",
+  "finding_text_ko": "(판독 불가) 의약품의 제조에 사용하는 입고 원료의약품에 확인시험을 하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b43dcf4eee83ac0e718f68d7",
+  "finding_text": "Written procedures for sterility release testing off drug product are deficient in that they do not specify a time frame for samples to be tested.",
+  "finding_text_ko": "(판독 불가) 의약품의 무균 출하시험에 관한 문서화된 절차에 검체를 시험해야 하는 기한이 정해져 있지 않아 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-96bcd55a388870d80543ea22",
+  "finding_text": "Procedures for the qualification of personnel for inspection of the drug product vials are inadequate.",
+  "finding_text_ko": "의약품 바이알의 (판독 불가) 검사를 하는 작업자의 적격성평가 절차가 부적절하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e1c623ac5d7e367a6976f1db",
+  "finding_text": "Corrective action was not always taken in a timely manner to prevent the repeated recurrence for [redacted] integrity failures, for example:",
+  "finding_text_ko": "[redacted] 완전성 불합격이 반복해서 재발하지 않도록 하는 시정조치가 항상 적시에 이루어지지는 않았다. 예를 들면 다음과 같다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-56b7d25fcb1b95ea1f01b51f",
+  "finding_text": "Current procedures for [redacted] and [redacted] of [redacted] are deficient.",
+  "finding_text_ko": "[redacted]의 [redacted] 및 [redacted]에 관한 현행 절차가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-26102e2571680cb135b51817",
+  "finding_text": "The sterilized reusable microfiber cleaning cloths used to clean and disinfect the interior of :{ng restricted access barrier system used to aseptically fill and seal canisters of sterile drug substance on line have been shown to shed pea a during qualification study V-C-(R)-660102700008 and are stored in open owls in the Grade B environment before being brought into the unit for cleaning.",
+  "finding_text_ko": "무균 원료의약품 용기(canister)를 (판독 불가) 라인에서 무균 충전·밀봉하는 데 쓰는 (판독 불가) 제한접근 차단 시스템의 내부를 세척·소독하는 멸균 재사용 극세사 세척포는 적격성평가 시험 V-C-(R)-660102700008에서 (판독 불가)이 떨어져 나오는 것으로 확인되었으며, 세척을 위해 장치 안으로 반입하기 전까지 Grade B 환경의 뚜껑 없는 용기에 보관된다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cf8101458db20fad5474f3a5",
+  "finding_text": "Airflow visualization Studies used to qualify the operation of the restricted access barrier pip ik used to aseptically fill and seal canisters of [redacted] sterile drug substance on line Jo not allow adequate visualization of the airflow patterns at Critical areas at the filling and capping stations.",
+  "finding_text_ko": "(판독 불가) 라인에서 [redacted] 무균 원료의약품 용기(canister)를 무균 충전·밀봉하는 데 쓰는 제한접근 차단 (판독 불가)의 작동 적격성평가에 사용한 기류 가시화 시험으로는 충전 및 캡핑 스테이션의 중요 구역에서 기류 양상을 충분히 가시화할 수 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d96ee588172977b8db49f3fc",
+  "finding_text": "Process validation is incomplete.",
+  "finding_text_ko": "공정 밸리데이션이 완료되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-404d0bf8d1097044f72e8fc2",
+  "finding_text": "The ISO 5 classified area is located within a non-classified room (segregated production area).",
+  "finding_text_ko": "ISO 5 등급 구역이 청정 등급이 없는 방(분리 생산 구역) 안에 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2c273064349f958e0fdc764f",
+  "finding_text": "Current release and stability cell bank testing methods (PROT _QC_ 27 l l v I 15 Nov 2019) are insufficient to monitor quality and shelf-life of working cell bank.",
+  "finding_text_ko": "현행 세포은행 출하 및 안정성 시험방법(PROT _QC_ 27(판독 불가), 2019년 11월 15일)으로는 제조용 세포은행의 품질과 유효기간을 모니터링하기에 불충분하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

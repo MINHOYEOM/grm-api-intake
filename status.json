@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:20:47Z",
+ "generated_at": "2026-12-25T16:31:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51813899296,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T16:22:48Z",
+    "updatedAt": "2026-12-25T16:28:02Z",
+    "headBranch": "claude/reply-cases52-en",
+    "displayTitle": "feat(web): 영문 회신 사례 52통을 지적 주제별로 공개",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51813899296"
+   },
+   {
     "databaseId": 51812457215,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/eu-gmp-quote-ko-fill-1226",
     "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51810137192"
-   },
-   {
-    "databaseId": 51808263111,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T15:37:13Z",
-    "updatedAt": "2026-12-25T15:46:24Z",
-    "headBranch": "automation/findings-facets-auto-51807543366",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808263111"
    }
   ],
   "grm-scaffold-mirror.yml": [

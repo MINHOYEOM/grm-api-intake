@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:44:49Z",
+ "generated_at": "2026-12-25T19:22:31Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51835740971,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-25T19:21:50Z",
+    "updatedAt": "2026-12-25T19:22:02Z",
+    "headBranch": "main",
+    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움 (#2668)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835740971"
+   },
+   {
+    "databaseId": 51835717904,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-25T19:21:39Z",
+    "updatedAt": "2026-12-25T19:21:55Z",
+    "headBranch": "main",
+    "displayTitle": "EU GMP 조항 사례 2차: 실무 주제 132조항, 사례 179건 (#2653)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835717904"
+   },
+   {
     "databaseId": 51815807792,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2669)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51812457215"
-   },
-   {
-    "databaseId": 51812447328,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T16:11:14Z",
-    "updatedAt": "2026-12-25T16:17:42Z",
-    "headBranch": "claude/eu-gmp-quote-ko-fill-1226",
-    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51812447328"
-   },
-   {
-    "databaseId": 51810234411,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T15:53:17Z",
-    "updatedAt": "2026-12-25T16:06:55Z",
-    "headBranch": "main",
-    "displayTitle": "회신 점검 국문 화면에 FDA 회신 사례 52통을 지적 주제별로 추가 (#2665)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51810234411"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51835752303,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T19:21:56Z",
+    "updatedAt": "2026-12-25T19:22:16Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835752303"
+   },
+   {
     "databaseId": 51816541823,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808536564"
-   },
-   {
-    "databaseId": 51799097955,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T14:23:09Z",
-    "updatedAt": "2026-12-25T14:23:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51799097955"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 51833035887,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-25T18:59:53Z",
+    "updatedAt": "2026-12-25T19:00:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51833035887"
+   },
+   {
     "databaseId": 51743477748,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51463974508"
-   },
-   {
-    "databaseId": 51354480112,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-23T14:20:20Z",
-    "updatedAt": "2026-12-23T14:20:32Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51354480112"
    }
   ],
   "grm-cloud-request.yml": [

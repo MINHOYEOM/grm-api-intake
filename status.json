@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T09:08:43Z",
+ "generated_at": "2026-12-25T10:31:59Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51769201116,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T10:17:33Z",
+    "updatedAt": "2026-12-25T10:26:33Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh monthly topic roundups (#2660)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51769201116"
+   },
+   {
+    "databaseId": 51767289090,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T10:02:31Z",
+    "updatedAt": "2026-12-25T10:07:52Z",
+    "headBranch": "automation/monthly-topics-51766830448",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51767289090"
+   },
+   {
     "databaseId": 51758351965,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/doc-aftermath-1225",
     "displayTitle": "feat(findings-doc): 483 문서 페이지 '이 실사 뒤' 칸 (대표 승인 12-25)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51755319191"
-   },
-   {
-    "databaseId": 51751177052,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T07:56:43Z",
-    "updatedAt": "2026-12-25T08:02:21Z",
-    "headBranch": "claude/doc-aftermath-1225",
-    "displayTitle": "feat(findings-doc): 483 문서 페이지 '이 실사 뒤' 칸 (대표 승인 12-25)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51751177052"
-   },
-   {
-    "databaseId": 51751173575,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T07:56:41Z",
-    "updatedAt": "2026-12-25T08:03:30Z",
-    "headBranch": "claude/en-subscribe-confirm-1225",
-    "displayTitle": "영문 구독 확정 화면 — 영문 메일 링크가 영문 화면으로 간다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51751173575"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51770336024,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T10:26:35Z",
+    "updatedAt": "2026-12-25T10:31:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51770336024"
+   },
+   {
     "databaseId": 51759545347,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51747082163"
-   },
-   {
-    "databaseId": 51742883209,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T06:52:57Z",
-    "updatedAt": "2026-12-25T06:53:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742883209"
    }
   ],
   "grm-findings-translate-apply.yml": [

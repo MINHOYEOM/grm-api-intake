@@ -39,17 +39,6 @@
     <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>
   </div>
   <div class="wrap ct-read">
-  {#- [조항 읽기 화면 2026-12-15 · 대표 승인 시안] 왼쪽 목차 — 같은 문서의 조항(현재 조항 강조). 휴대폰은 접힘. -#}
-  <aside class="ct-side" aria-label="{{ _('조항 목차') }}">
-    <details class="ct-side-d" open>
-      <summary><span>{{ doc.code }}</span><span class="ct-side-cur"> · {{ clause.number }}</span></summary>
-      <ol class="ct-side-l">
-        {#- 항목은 render._clause_side_list 가 문서마다 한 번만 만든다. -#}
-        {{- clause_side_list(doc, clause.href, rel_root) }}      </ol>
-    </details>
-  </aside>
-  {#- [조항 읽기 순서 2026-12-22] 휴대폰은 목차를 한 줄(문서 · 현재 조항)로 접는다 — 목록은 HTML 에 그대로(검색엔진·JS 없는 화면은 펼친 채). -#}
-  <script>if(window.matchMedia&&matchMedia('(max-width:899px)').matches){var d=document.querySelector('.ct-side-d');if(d)d.removeAttribute('open')}</script>
   <div class="ct-body">
     <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
       <div class="ct-find-controls" data-find-controls hidden>
@@ -130,6 +119,7 @@
       <ul class="ct-notes" lang="{{ doc.source.lang }}">{% for n in clause.notes %}<li>{{ n }}</li>{% endfor %}</ul>
     </section>
     {%- endif %}
+    {% include "partials/clause_prev_edition.html" %}
     {#- [구글 품질 2단계 2026-11-20] 이 조항을 인용한 지적 — 우리 문서(483·경고서한)의 지적 cfr_refs 로 센
         건수 + 최근 사례(본문 무절단). 뷰는 clause_text_page.citing_findings, 인용이 없으면 그리지 않는다.
         [조항 읽기 순서 2026-12-22] 카드는 본문에서 고른 구체적인 한 문장(clause_text_page.cite_excerpt — 원문 그대로)을 먼저,
@@ -224,6 +214,18 @@
     </nav>
     <p class="ct-note">{{ _('출처') }}: <a href="{{ doc.source.url }}" target="_blank" rel="noopener">{{ doc.source.publisher }}</a> &middot; {{ doc.source.license }} &middot; {{ _('수집일 {d}', d=doc.source.retrieved) }}</p>
   </div>
+  {#- [본문 먼저 2026-12-24] 목차는 HTML 에서 본문 뒤에 둔다 — 목차 수십 줄을 지나야 조항 글이 나오던 것. 화면 자리(왼쪽·휴대폰 맨 위)는 CSS 격자가 정한다. -#}
+  {#- [조항 읽기 화면 2026-12-15 · 대표 승인 시안] 왼쪽 목차 — 같은 문서의 조항(현재 조항 강조). 휴대폰은 접힘. -#}
+  <aside class="ct-side" aria-label="{{ _('조항 목차') }}">
+    <details class="ct-side-d" open>
+      <summary><span>{{ doc.code }}</span><span class="ct-side-cur"> · {{ clause.number }}</span></summary>
+      <ol class="ct-side-l">
+        {#- 항목은 render._clause_side_list 가 문서마다 한 번만 만든다. -#}
+        {{- clause_side_list(doc, clause.href, rel_root) }}      </ol>
+    </details>
+  </aside>
+  {#- [조항 읽기 순서 2026-12-22] 휴대폰은 목차를 한 줄(문서 · 현재 조항)로 접는다 — 목록은 HTML 에 그대로(검색엔진·JS 없는 화면은 펼친 채). -#}
+  <script>if(window.matchMedia&&matchMedia('(max-width:899px)').matches){var d=document.querySelector('.ct-side-d');if(d)d.removeAttribute('open')}</script>
   </div>
   {% include "partials/share_assets.html" %}
 </main>

@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 213(사이트 안 검색어)을 실제로 얹어 쓰기·거르기·상한·권한·보관·되돌리기를 돌린다. 값은 모두 지어낸 것이다.
+-- 별도 빈 테스트 DB에서만 실행한다. 212(사이트 안 검색어)를 실제로 얹어 쓰기·거르기·상한·권한·보관·되돌리기를 돌린다. 값은 모두 지어낸 것이다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
@@ -21,7 +21,7 @@ create function private.is_admin() returns boolean language sql stable as $$ sel
 create table public.bad_days (snap_date date);
 create view public.rum_anomaly_days as select snap_date from public.bad_days;
 
-\ir ../../web/migrations/213_search_term_daily.sql
+\ir ../../web/migrations/212_search_term_daily.sql
 
 -- 1. 방문자 권한으로 쓴다
 set role anon;
@@ -125,7 +125,7 @@ do $$ begin
 end $$;
 
 -- 5. 되돌리기
-\ir ../../web/migrations/rollback/213_search_term_daily_down.sql
+\ir ../../web/migrations/rollback/212_search_term_daily_down.sql
 do $$ begin
   if to_regclass('public.search_term_daily') is not null
      or exists (select 1 from pg_proc where proname like 'search_term_%')

@@ -1,4 +1,4 @@
-"""[213] 사이트 안 검색어 모으기 — 화면이 무엇을 언제 보내는지 node 로 돌려 본다.
+"""[212] 사이트 안 검색어 모으기 — 화면이 무엇을 언제 보내는지 node 로 돌려 본다.
 
 SQL 동작(거르기·상한·권한·보관)은 tests/sql/search_term_daily.sql 이 격리 PostgreSQL 에서 본다.
 """
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 PARTIAL = (WEB / "templates" / "partials" / "search_log_js.html").read_text(encoding="utf-8")
 JS = PARTIAL[PARTIAL.index("-#}") + 3:]
-SQL = (WEB / "migrations" / "213_search_term_daily.sql").read_text(encoding="utf-8")
+SQL = (WEB / "migrations" / "212_search_term_daily.sql").read_text(encoding="utf-8")
 RENDER = (WEB / "render.py").read_text(encoding="utf-8")
 
 HARNESS = r"""

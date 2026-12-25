@@ -747,7 +747,7 @@
       hitsEl.textContent = "";
       hitsH.textContent = _t("지적 문장 {n}건", { n: fmt(d.totals.findings) });
       renderFilters(d, rerun);
-      // [213] 검색어 모으기(켜진 빌드에서만 있다). 문장이 없어도 용어·업체 답이 나왔으면 0건이 아니다.
+      // [212] 검색어 모으기(켜진 빌드에서만 있다). 문장이 없어도 용어·업체 답이 나왔으면 0건이 아니다.
       if (window.GRM_TERM) window.GRM_TERM.result(Q, d.totals.findings || (bestEl.hidden ? 0 : 1));
       var rows = [];
       d.documents.forEach(function (doc) {

@@ -1,9 +1,9 @@
-{#- [213] 사이트 안 검색어 모으기. base.html 의 rum 스크립트 안에서만 include 한다 — send()·lang·page 와
+{#- [212] 사이트 안 검색어 모으기. base.html 의 rum 스크립트 안에서만 include 한다 — send()·lang·page 와
     운영자·봇·미리보기 문을 그대로 쓴다. render.py SEARCH_LOG_ENABLED 가 꺼져 있으면 출력 0.
     사람이 친 검색만 센다: 통합 검색은 검색 칸을 제출했을 때(표식 1회용), 지적 검색은 입력이 멎고 4초 뒤.
     예시·용어 링크로 열린 검색, 새로고침, 뒤로 가기는 세지 않는다. 화면(search.js·findings.js)은 결과가 나온 뒤
-    GRM_TERM.result(검색어, 건수) 한 번만 부른다. clean() 규칙은 213 search_term_bump 와 같다. -#}
-  // [213] on-site search terms: term, language, result count, clicked or not. No ids, no time, no path.
+    GRM_TERM.result(검색어, 건수) 한 번만 부른다. clean() 규칙은 212 search_term_bump 와 같다. -#}
+  // [212] on-site search terms: term, language, result count, clicked or not. No ids, no time, no path.
   (function(){
     var MARK='grm-typed',typed=false,cur=null,timer=0,seen={};
     document.addEventListener('submit',function(e){

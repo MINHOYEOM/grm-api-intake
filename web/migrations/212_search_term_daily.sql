@@ -1,5 +1,5 @@
--- 213: 사이트 안 검색어를 날짜별 합계로 모은다 — 무엇을 찾는지, 못 찾은 말이 무엇인지 보려고.
--- 212 는 #2468 몫. Additive only — 기존 표·보기·함수는 바꾸지 않는다.
+-- 212: 사이트 안 검색어를 날짜별 합계로 모은다 — 무엇을 찾는지, 못 찾은 말이 무엇인지 보려고.
+-- Additive only — 기존 표·보기·함수는 바꾸지 않는다.
 --
 -- ★저장하는 것: 날짜(KST) · 언어 · 검색어 · 찾은 횟수 · 결과를 누른 횟수 · 결과 건수(그날 마지막 값). 이것뿐이다.
 -- ★저장하지 않는 것: 계정 · 메일 · IP · 방문자 번호 · 브라우저 · 시각 · 어느 화면에서 왔는지.
@@ -20,7 +20,7 @@
 --   select routine_name, grantee from information_schema.routine_privileges
 --    where routine_name like 'search_term_%' order by 1, 2;   -- bump: anon·authenticated / report: authenticated / purge: 둘 다 없음
 --   select jobname, schedule from cron.job where jobname = 'grm-search-term-purge';
--- 되돌리기: rollback/213_search_term_daily_down.sql
+-- 되돌리기: rollback/212_search_term_daily_down.sql
 
 begin;
 
@@ -35,7 +35,7 @@ create table if not exists public.search_term_daily (
   check (clicks <= searches)
 );
 comment on table public.search_term_daily is
-  '213: 사이트 안 검색어의 날짜별 합계. 사람을 알아볼 값·시각 없음. 쓰기는 search_term_bump, 읽기는 search_term_report(관리자)뿐. 90일 보관.';
+  '212: 사이트 안 검색어의 날짜별 합계. 사람을 알아볼 값·시각 없음. 쓰기는 search_term_bump, 읽기는 search_term_report(관리자)뿐. 90일 보관.';
 
 alter table public.search_term_daily enable row level security;
 revoke all on public.search_term_daily from public, anon, authenticated;

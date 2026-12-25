@@ -1287,7 +1287,7 @@
     }).join("");
   }
 
-  // [213] 사이트 안 검색어. 함수가 아직 없거나 실패해도 이 칸에만 적고 나머지 화면은 그대로 둔다.
+  // [212] 사이트 안 검색어. 함수가 아직 없거나 실패해도 이 칸에만 적고 나머지 화면은 그대로 둔다.
   function loadSearchTerms() {
     return state.client.rpc("search_term_report", { p_days: 30 }).then(function (res) {
       if (res.error) throw res.error;

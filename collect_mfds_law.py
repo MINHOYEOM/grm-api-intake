@@ -16,6 +16,7 @@ from datetime import date
 from typing import Any
 
 from grm_common import http_get_xml, log, mask_service_key, parse_int_safe
+import intake_exclusion as _xl
 from law_links import public_law_links, public_law_links_deep
 from collect_intake import (
     IntakeItem,
@@ -29,6 +30,7 @@ from collect_mfds import (
     REGION_MFDS,
     TYPE_NOTICE_FINAL,
     TYPE_REGULATION_FINAL,
+    _exclusion_rule_version,
     _mfds_relevance,
     _mfds_tier,
 )
@@ -334,10 +336,16 @@ def _to_item(
     elif body_error:
         log("WARN", f"law.go.kr 본문 fetch 실패 doc={document_id}: {body_error}")
     relevance = _mfds_relevance(title, body)
+    official_url = _absolute_detail_url(_first(fields, *meta["detail_keys"])) or DATASET_URL
     if relevance == "Pending":
+        # 다른 부처 법령·창 밖 날짜는 위에서 이미 걸렀다. 여기는 식약처 법령인데 의약품 신호가 없어 버리는 자리다.
+        basis = (_xl.BASIS_TEXT if body_excerpt else _xl.BASIS_TEXT_MISSING if body_query_url
+                 else _xl.BASIS_METADATA)
+        _xl.record(source=SOURCE_MFDS, document_id=document_id, official_url=official_url, title=title,
+                   published_date=date_iso, reason_code="relevance_pending",
+                   rule_version=_exclusion_rule_version(), basis=basis)
         return None
     type_or_class = str(meta["type_or_class"])
-    official_url = _absolute_detail_url(_first(fields, *meta["detail_keys"])) or DATASET_URL
     raw_payload = {
         "api": meta["api_label"],
         "endpoint": LAW_SEARCH_ENDPOINT,

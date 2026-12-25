@@ -1287,6 +1287,37 @@
     }).join("");
   }
 
+  // [213] 사이트 안 검색어. 함수가 아직 없거나 실패해도 이 칸에만 적고 나머지 화면은 그대로 둔다.
+  function loadSearchTerms() {
+    return state.client.rpc("search_term_report", { p_days: 30 }).then(function (res) {
+      if (res.error) throw res.error;
+      renderSearchTerms(res.data || {});
+    }).catch(function (error) {
+      renderSearchTerms(null, errText(error) || "검색어를 불러오지 못했습니다.");
+    });
+  }
+
+  function renderSearchTerms(d, errorMessage) {
+    var note = byId("grm-sterm-summary"), top = byId("grm-sterm-top"), zero = byId("grm-sterm-zero");
+    var rows = (d && d.top) || [], none = (d && d.zero) || [];
+    var lang = function (r) { return r.lang === "en" ? "영문" : "국문"; };
+    if (note) {
+      note.textContent = errorMessage ? "" : !rows.length ? "아직 모인 검색어가 없습니다." :
+        d.since + " ~ " + d.until + " · 검색 " + number(d.searches) + "회 · 검색어 " + number(d.terms) + "개";
+    }
+    if (top) {
+      top.innerHTML = !rows.length ? emptyRow(5, errorMessage || "데이터 없음") : rows.map(function (r) {
+        return "<tr><td>" + esc(r.term) + "</td><td>" + lang(r) + "</td><td><b>" + number(r.searches) +
+          "</b></td><td>" + number(r.clicks) + "</td><td>" + (r.results == null ? "-" : number(r.results)) + "</td></tr>";
+      }).join("");
+    }
+    if (zero) {
+      zero.innerHTML = !none.length ? emptyRow(3, errorMessage || "데이터 없음") : none.map(function (r) {
+        return "<tr><td>" + esc(r.term) + "</td><td>" + lang(r) + "</td><td>" + number(r.searches) + "</td></tr>";
+      }).join("");
+    }
+  }
+
   // ── 운영 센터(123 ops_home) — 홈 전체를 함수 한 번으로 읽는다. 상태 판정은 DB, 그리기는 admin-ops.js ──
   // 실패해도 조용히 한 줄 + 다시 시도. 옛 홈(접힘)을 펼쳐 발행 승인 길은 막히지 않게 한다.
   var OPS_STALE_MIN = 5;
@@ -1506,7 +1537,7 @@
   function refreshAll() {
     // 운영 센터는 따로 읽고, 발행 PR 결과가 오면 대표실 '발행 승인' 한 줄을 위해 다시 그린다(DB 복사 없음).
     var publish = loadPublishPr().then(renderOpsHome);
-    return Promise.allSettled([loadIndex(), loadOverview(), loadLastSend(), loadSubscribers(), loadGrowth(), loadRum(), loadSearchConsole(), loadRuns(), loadHealth(), publish, loadOpsHome()]).then(function () {
+    return Promise.allSettled([loadIndex(), loadOverview(), loadLastSend(), loadSubscribers(), loadGrowth(), loadRum(), loadSearchConsole(), loadSearchTerms(), loadRuns(), loadHealth(), publish, loadOpsHome()]).then(function () {
       renderSystemChecks();
     });
   }

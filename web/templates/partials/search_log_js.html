@@ -1,0 +1,53 @@
+{#- [213] 사이트 안 검색어 모으기. base.html 의 rum 스크립트 안에서만 include 한다 — send()·lang·page 와
+    운영자·봇·미리보기 문을 그대로 쓴다. render.py SEARCH_LOG_ENABLED 가 꺼져 있으면 출력 0.
+    사람이 친 검색만 센다: 통합 검색은 검색 칸을 제출했을 때(표식 1회용), 지적 검색은 입력이 멎고 4초 뒤.
+    예시·용어 링크로 열린 검색, 새로고침, 뒤로 가기는 세지 않는다. 화면(search.js·findings.js)은 결과가 나온 뒤
+    GRM_TERM.result(검색어, 건수) 한 번만 부른다. clean() 규칙은 213 search_term_bump 와 같다. -#}
+  // [213] on-site search terms: term, language, result count, clicked or not. No ids, no time, no path.
+  (function(){
+    var MARK='grm-typed',typed=false,cur=null,timer=0,seen={};
+    document.addEventListener('submit',function(e){
+      var f=e.target,i=f&&f.querySelector&&f.getAttribute('role')==='search'&&f.querySelector('input[name="q"]');
+      if(i&&i.value.trim())try{sessionStorage.setItem(MARK,'1');}catch(_){}
+    },true);
+    if(page==='search'){
+      try{typed=sessionStorage.getItem(MARK)==='1';}catch(_){}
+    }
+    try{sessionStorage.removeItem(MARK);}catch(_){}
+    var box=page==='findings'&&document.getElementById('fnd-q');
+    if(box)box.addEventListener('input',function(){typed=true;clearTimeout(timer);});
+    function clean(s){
+      s=String(s||'');
+      if(s.length>400)return '';
+      s=s.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
+      if(s.length<2||s.length>100)return '';
+      if(!/^[a-z0-9\uac00-\ud7a3\u3131-\u314e\u314f-\u3163\u00e0-\u00f6\u00f8-\u00ff .,:;()\/&+%\u00a7\u00b7\u318d'"\u2018\u2019\u201c\u201d\u2013\u2014~_#*?!-]+$/.test(s))return '';
+      if(/(www\.|:\/\/|\.(com|net|org|kr|io|co|me|gov|eu|int)([^a-z0-9]|$))/.test(s))return '';
+      if(/([0-9][^a-z0-9\uac00-\ud7a3]{0,3}){9}/.test(s))return '';
+      if(/(^|[^0-9])[0-9]{3,4}[-.][0-9]{4}([^0-9]|$)/.test(s))return '';
+      if(/[0-9]{6}-[1-8]/.test(s))return '';
+      return s;
+    }
+    function post(kind){send('search_term_bump',{p_term:cur.q,p_lang:lang,p_results:cur.n,p_kind:kind});}
+    function flush(kind){
+      clearTimeout(timer);
+      if(!cur||cur.sent)return;
+      cur.sent=true;seen[cur.q]=cur;post(kind||'search');
+    }
+    window.GRM_TERM={result:function(q,n){
+      clearTimeout(timer);
+      q=clean(q);
+      if(!typed||!q){cur=null;return;}
+      if(Object.prototype.hasOwnProperty.call(seen,q)){cur=seen[q];return;}
+      cur={q:q,n:typeof n==='number'?n:null,sent:false,hit:false};
+      if(page==='search')flush();else timer=setTimeout(flush,4000);
+    }};
+    window.addEventListener('pagehide',function(){flush();});
+    document.addEventListener('click',function(e){
+      if(!cur||cur.hit)return;
+      var a=e.target&&e.target.closest&&e.target.closest('#sr-best a,#sr-hits a,#sr-pills a,#fnd-results a');
+      if(!a||a.closest('#sr-note'))return;
+      cur.hit=true;
+      if(cur.sent)post('click');else flush('both');
+    },true);
+  })();

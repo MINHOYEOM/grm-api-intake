@@ -401,6 +401,39 @@ class RssNewsTypeTagTest(unittest.TestCase):
     def test_missing_raw_payload_does_not_raise(self):
         self.assertEqual(cs._rss_news_type_tag({"source": "EMA"}, None), "규제 소식")
 
+
+class WarningLetterTypeTagTest(unittest.TestCase):
+    """2026-12-22 실측: 인터넷 약국 경고서한 4통의 유형이 `CGMP` 로 나왔다. 제목은 2026-08~12 저장분 그대로."""
+
+    def _card(self, subject, **raw):
+        row = {"source": cs.SOURCE_FDA_WL, "document_id": "x", "headline": subject, "firm": "Acme", "date": "2026-12-22",
+               "signal_tier": "Tier 1", "type_or_class": "Center for Drug Evaluation and Research (CDER)", "language": "EN"}
+        return cs.build_card_scaffold(row, {"firm": "Acme", "subject": subject, **raw})
+
+    def test_not_a_manufacturing_letter_has_no_cgmp(self):
+        for subject in ("Unapproved New Drug/Misbranded (Internet Pharmacy)", "Unapproved New Drugs/Misbranded",
+                        "False & Misleading Claims/Misbranded (Telehealth)", "Clinical Investigator",
+                        "Good Laboratory Practice (GLP) for Nonclinical Laboratory Studies"):
+            card = self._card(subject)
+            self.assertNotIn("`CGMP`", card.markdown, subject)
+            web = card.to_web_card({})
+            self.assertIsNone(web["type_tag"], subject)
+            self.assertEqual(web["card_type"], "Warning Letter")
+
+    def test_manufacturing_letter_keeps_cgmp(self):
+        for subject in ("CGMP/Finished Pharmaceuticals/Adulterated", "Request for Records/CGMP/API/Adulterated",
+                        "CGMP/Finished Pharmaceuticals/Unapproved New Drug/Misbranded/Adulterated",
+                        "Compounding Pharmacy/Adulterated Drug Products", ""):
+            card = self._card(subject)
+            self.assertIn("`CGMP`", card.markdown, subject)
+            self.assertEqual(card.to_web_card({})["type_tag"], "CGMP", subject)
+
+    def test_cited_manufacturing_clause_keeps_cgmp(self):
+        v = {"number": "1", "cfr": "21 CFR 211.192", "statement": "Your firm failed to investigate."}
+        self.assertEqual(self._card("Unapproved New Drugs", wl_violations=[v]).to_web_card({})["type_tag"], "CGMP")
+        v = {"number": "1", "cfr": "21 CFR 312.60", "statement": "You failed to follow the protocol."}
+        self.assertIsNone(self._card("Clinical Investigator", wl_violations=[v]).to_web_card({})["type_tag"])
+
     def test_other_kinds_keep_their_registry_tag(self):
         """이 분기는 rss-news 에만 붙는다 — 다른 kind 의 태그는 그대로다."""
         self.assertEqual(cs._kind_meta("guidance")[2], "Guidance")

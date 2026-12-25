@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable, TYPE_CHECKING
 
 import mfds_same_notice as sn
+from collect_fda_import_alert import normalize_country, normalize_firm_name
 from grm_common import (
     SOURCE_ECA,
     SOURCE_EMA,
@@ -389,11 +391,52 @@ def merge_same_notice_cards(cards: list[CardScaffold], rows: list[dict[str, Any]
     return out
 
 
+def _import_alert_group_key(row: dict[str, Any]) -> tuple[Any, ...] | None:
+    """같은 업체·같은 등재로 볼 열쇠. 경보·나라·등재일·제품범위가 모두 같고 이름이 법인 표기만 다를 때 같다."""
+    raw = row.get("raw") or {}
+    if not (raw.get("alert_no") and raw.get("firm") and raw.get("listed_on") and raw.get("product_scope")):
+        return None
+    # 'B.V.' → 'BV' — 점 찍은 약자가 글자마다 갈려 법인격으로 안 읽히는 것을 붙인다.
+    # 원장의 업체 키(collect_fda_import_alert.firm_key)는 바꾸지 않는다: 바꾸면 이미 오른 업체가 새 등재로 잡힌다.
+    name = re.sub(r"(?<![A-Za-z])([A-Za-z])\.(?=[A-Za-z](?![A-Za-z]))", r"\1", str(raw["firm"]))
+    return (raw["alert_no"], normalize_country(str(raw.get("country") or "")), raw["listed_on"],
+            normalize_firm_name(name), tuple(sorted(raw["product_scope"])))
+
+
+def merge_import_alert_cards(cards: list[CardScaffold], rows: list[dict[str, Any]]) -> list[CardScaffold]:
+    """법인 표기만 다른 같은 업체가 수입경보에 두 이름으로 오른 것을 한 장으로 접는다(순수 함수).
+
+    대표 = card_id 사전식 첫 카드. 나머지 행의 주소와 이력은 대표에 모으고, 행은 `merged_into` 로 남긴다.
+    """
+    groups: dict[tuple[Any, ...], list[int]] = {}
+    for i, (card, row) in enumerate(zip(cards, rows)):
+        key = _import_alert_group_key(row) if card.kind == "import-alert" and not card.merged_into else None
+        if key is not None:
+            groups.setdefault(key, []).append(i)
+    out = list(cards)
+    for idxs in groups.values():
+        if len(idxs) < 2:
+            continue
+        members = sorted(idxs, key=lambda i: cards[i].card_id)
+        raw = dict(rows[members[0]]["raw"])
+        for field_name in ("sites", "other_listed_sites", "listing_notes", "related_records"):
+            merged: list[Any] = []
+            for i in members:
+                merged += [x for x in rows[i]["raw"].get(field_name) or [] if x not in merged]
+            raw[field_name] = merged
+        rep = build_card_scaffold(rows[members[0]], raw)
+        out[members[0]] = rep
+        for i in members[1:]:
+            out[i] = replace(cards[i], merged_into=rep.card_id)
+        log("INFO", f"수입경보 같은 업체 묶기: {rep.card_id} ← " + ", ".join(cards[i].card_id for i in members[1:]))
+    return out
+
+
 def build_cards(rows: list[dict[str, Any]]) -> list[CardScaffold]:
     """raw 가 붙은 행 → 병합까지 끝난 카드. handoff 와 웹 스캐폴드가 같은 함수를 쓴다."""
     cards = dedupe_news_cards(
         merge_recall_cards([build_card_scaffold(row, row.get("raw")) for row in rows]))
-    return merge_same_notice_cards(cards, rows)
+    return merge_import_alert_cards(merge_same_notice_cards(cards, rows), rows)
 
 
 def build_routine_handoff_payload_v2(rows: list[dict[str, Any]], run_date: date,

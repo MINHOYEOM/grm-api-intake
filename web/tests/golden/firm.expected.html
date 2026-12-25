@@ -310,6 +310,20 @@ button.fp-cat-row[aria-pressed="true"] .fp-cat-label{color:var(--coral-2);font-w
 .fh .fh-sub .fp-doc-row-main{padding:6px 0 0;border:0;background:none}
 .fh .fh-sub .fp-doc-date,.fh .fh-sub .fp-tl-when,.fh .fh-sub .fp-tl-kind,.fh .fh-sub .fp-b{display:none}
 @media (max-width:640px){.fh .fh-item{grid-template-columns:1fr;gap:6px;padding:20px 0}.fh .fh-d small{display:inline;margin-left:8px}}
+.fh .fh-sites{margin:0 0 28px}
+.fh .fh-site{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;padding:11px 0 11px 14px;font:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-left:2px solid transparent;cursor:pointer;color:var(--body)}
+.fh .fh-sites>.fh-site:last-child,.fh .fh-sites>.fh-site-more:last-child{border-bottom:1px solid var(--line)}
+.fh .fh-site:hover{color:var(--ink)}
+.fh .fh-site.on{border-left-color:var(--coral);color:var(--ink)}
+.fh .fh-site.on .fh-site-n{font-weight:600}
+.fh .fh-site-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+.fh .fh-site-n{font-size:14.5px}
+.fh .fh-site-s,.fh .fh-site-c{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.fh .fh-site-c{flex:none;white-space:nowrap}
+.fh .fh-site-more{display:block;width:100%;padding:11px 0 11px 16px;font:inherit;font-size:13px;text-align:left;color:var(--muted);background:none;border:0;border-top:1px solid var(--line);cursor:pointer}
+.fh .fh-site-more:hover{color:var(--ink)}
+.fh .fh-list>.fh-year:first-child{margin-top:8px}
+@media (max-width:600px){.fh .fh-site{flex-direction:column;gap:2px}.fh .fh-site-c{white-space:normal}}
 /* [203] 국내(식약처) 기록 줄 — 회수 품목·사유, 행정처분 줄, 적합판정. 줄임은 화면에서만(저장값은 그대로). */
 .fh .fh-t[role=button]{cursor:pointer}
 .fh .fh-chev{margin-left:auto;font-size:13px;font-weight:400;color:var(--muted)}
@@ -559,7 +573,7 @@ if(_nt&&_nm){
 <script src="/assets/pet.js?v=4433fce6" defer></script>
 <script src="/assets/site-popup.js?v=8b64d29c" defer></script>
 <script src="/assets/site-promo.js?v=6fffe8ae" defer></script>
-<script src="../../assets/firm.js?v=474f085c" defer></script>
+<script src="../../assets/firm.js?v=32cfe75e" defer></script>
 <style>
 .grm-card-actions{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2,rgba(26,24,21,.09));gap:8px;align-items:center;flex-wrap:wrap}
 body.grm-has-share .grm-card-actions{display:flex}

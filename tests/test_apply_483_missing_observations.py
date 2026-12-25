@@ -72,6 +72,23 @@ class PlanTest(unittest.TestCase):
         with self.assertRaisesRegex(m.PlanError, "host-changed:1"):
             m.plan(old, entry())
 
+    def test_masked_old_text_is_matched_by_md5(self):
+        """옛 글의 이름을 가려 적은 입력 — 원래 글은 md5 로 찾고, 되돌리면 가린 글, 그 뒤 다시 넣기도 된다."""
+        old, e = raw()["fda_483_observations"], entry()
+        cut = e["cut"][0]
+        cut["detail_before"] = BEFORE.replace("the sink", "[recipient]")
+        with self.assertRaisesRegex(m.PlanError, "host-changed:1"):
+            m.plan(old, e)
+        cut["detail_before_md5"] = m._md5(BEFORE)
+        done = m.plan(old, e)
+        self.assertEqual(done, m.plan(old, entry()))
+        back = m.plan(done, e, revert=True)
+        self.assertEqual(back[0]["detail"], cut["detail_before"])
+        self.assertEqual(m.plan(back, e), done)
+        old[0]["detail"] += " Edited later."
+        with self.assertRaisesRegex(m.PlanError, "host-changed:1"):
+            m.plan(old, e)
+
     def test_lost_sentence_is_refused_unless_listed(self):
         e = entry()
         e["add"][0]["detail"] = "Specifically, the mixer was wiped."
@@ -175,7 +192,9 @@ class InputTest(unittest.TestCase):
         empty["documents"][0]["add"] = []
         no_before = copy.deepcopy(good)
         del no_before["documents"][0]["cut"][0]["detail_before"]
-        for bad in (twice, empty, no_before, {"schema": "x", "documents": [entry()]}):
+        bad_md5 = copy.deepcopy(good)
+        bad_md5["documents"][0]["cut"][0]["detail_before_md5"] = "abc"
+        for bad in (twice, empty, no_before, bad_md5, {"schema": "x", "documents": [entry()]}):
             with self.assertRaises(m.InputError):
                 self.load(bad)
 

@@ -220,6 +220,18 @@ class FollowupTest(unittest.TestCase):
         self.assertEqual(len(summary["per_row"][0]["ambiguous_ids"]), summary["findings"].get("ambiguous", 0))
         self.assertTrue(any(r.startswith("row_json_stale") for r in rbf.unresolved(summary)))
 
+    def test_same_body_with_a_new_start_position_gets_the_missing_findings(self):
+        """글자는 같고 시작 위치만 바뀐 행 — 앞쪽에 있던 1번 지적이 새로 들어간다."""
+        old = _record(_NEW_BODY, wl_body_main_start=_NEW_BODY.index("2. Your firm"))
+        new = _record(_NEW_BODY, wl_body_main_start=_NEW_BODY.index("1. Your firm"))
+        raw_old, raw_new = json.loads(old["raw_json"]), json.loads(new["raw_json"])
+        raw_new["wl_body_excerpt"] = raw_old.get("wl_body_excerpt")
+        self.assertTrue(rbf.body_changed(WL, raw_old, raw_new))
+        summary, _ = rbf.followup("https://x.supabase.co", "k", [(old, new)], dry_run=True,
+                                  get_rows=lambda *a: [], append_fn=lambda *a: (0, 0, False, []))
+        texts = [c["head"] for c in summary["per_row"][0]["insert_preview"]]
+        self.assertTrue(any(t.startswith("Your firm failed to establish an adequate quality unit") for t in texts), texts)
+
     def test_unchanged_body_is_skipped(self):
         old = _record(_NEW_BODY)
         summary, _ = rbf.followup("https://x.supabase.co", "k", [(old, dict(old))], dry_run=False,

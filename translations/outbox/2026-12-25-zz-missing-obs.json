@@ -1,0 +1,947 @@
+[
+ {
+  "finding_id": "finding-3c493ced3ba6c12b39300a67",
+  "finding_text": "The following was observed on 4/19/06 during filtration ofA/Wisconsin influenza concentrate lot U08182.",
+  "finding_text_ko": "다음은 4/19/06에 A/Wisconsin 인플루엔자 농축액 로트 U08182를 여과하는 동안 관찰한 사항이다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-45d4456efcd68d0fd1a59c3c",
+  "finding_text": "Regarding visual inspection practices:",
+  "finding_text_ko": "외관검사 관행과 관련한 사항:",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2d21cdd9b76ff412d497c2e2",
+  "finding_text": "There are blueprint type diagrams (dated 1989) illustrating the water system that were discovered in a worktable that is next to one ofthe AHUs.",
+  "finding_text_ko": "수계 시스템을 나타낸 청사진 형식의 도면(1989년자)이 AHU 한 대 옆 작업대에서 발견되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0f303d90e7ed43ad1f0e1c2c",
+  "finding_text": "There is a magnehelic gauge inside the monitoring panel that is next to the AHU(s).",
+  "finding_text_ko": "AHU 옆 모니터링 패널 안에 마그네헬릭 차압계가 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5b608bc3b7ddf461f2ae5088",
+  "finding_text": "There areBREE syninctic media pads (blue color pre-filters) that are installed with the laminar airflow cabinets that are used within the manufacturing areas that include ‘the airflow cabinets that are used to supply Class 100 conditions for the aseptic filling operations.",
+  "finding_text_ko": "무균 충전 작업에 Class 100 조건을 공급하는 층류 캐비닛을 포함하여, 제조 구역에서 사용하는 층류 캐비닛에 합성 여재 패드(파란색 프리필터)가 설치되어 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a8afed6b47f3fa7b546f8c82",
+  "finding_text": "No procedure exists for the firm’s set up of stoppering machines used during f production of aseptically filled products.",
+  "finding_text_ko": "무균 충전 제품을 (판독 불가) 생산하는 동안 사용하는 마개 체결기의 셋업에 관한 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7df6c6220900f7008de092a7",
+  "finding_text": "The data for the firm’s microbiological seal integrity test study does not identify the number ofvials inspected for microbial growth after incubation.",
+  "finding_text_ko": "귀사의 미생물학적 밀봉 완전성 시험 연구 데이터는 배양 후 미생물 증식 여부를 검사한 바이알 수를 밝히지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d6de1ebc66de41a46755a5ba",
+  "finding_text": "There is no established written procedure to describe the acceptable equipment load configurations for the isolators in order to assure that the routine load configurations conform to, and do not exceed, the validated load configurations.",
+  "finding_text_ko": "일상 적재 구성이 밸리데이션된 적재 구성에 부합하고 이를 초과하지 않도록 보장하기 위한, 아이솔레이터의 허용 가능한 설비 적재 구성을 기술한 문서화된 절차가 수립되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4dbebd654d0d33b6c7de8f25",
+  "finding_text": "Drug product production and control records, are not reviewed by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
+  "finding_text_ko": "배치를 출하 또는 유통하기 전에, 수립·승인된 모든 문서화된 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산·관리 기록 검토가 이루어지지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a01f900a5478025234f303a9",
+  "finding_text": "Records are not kept for the cleaning and sanitizing ofequipment.",
+  "finding_text_ko": "설비의 세척 및 소독에 관한 기록을 보관하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-86f531a38c18e4a2d510da8c",
+  "finding_text": "Logan Case #268866 (11/21/00) aay Case #304800 (3/12/01), RMMM Case #325220 (5/9/01) and ma Case #346749 (7/13/01), various regions reported problems with the length of time the plasma units remain in a ‘not found” status.",
+  "finding_text_ko": "Logan Case #268866 (11/21/00), aay Case #304800 (3/12/01), RMMM Case #325220 (5/9/01) 및 ma Case #346749 (7/13/01)에서 여러 지역이 혈장 단위가 ‘찾을 수 없음’ 상태로 남아 있는 기간에 관한 문제를 보고했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a1c266b7737b08215d1b3044",
+  "finding_text": "System Problem #580 was submitted to BHQ by the region on 5/10/01.",
+  "finding_text_ko": "System Problem #580은 해당 지역이 5/10/01에 BHQ에 제출했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b2fdf9d08d1e9ff929675270",
+  "finding_text": "In May 2001, BHQ'’s Biomedical Information Staff failed to perform a comparison of the national copy of ¢ NDDR against each regional copy of the NDDR.",
+  "finding_text_ko": "2001년 5월에 BHQ의 생물의학정보 담당 인원은 NDDR 전국본을 각 지역 NDDR 사본과 비교하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b96f5e0af908d506b8284365",
+  "finding_text": "[redacted] BMBecase #390441 was filed on 11/26/01 because three donor files were rejected by the NDDR.",
+  "finding_text_ko": "NDDR이 공여자 파일 세 건을 거부하여 11/26/01에 [redacted] 사례 #390441이 제기되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-39b4362611456b650f8896b1",
+  "finding_text": "The corrective action implemented by BHQ to prevent data entry personnel from selecting the incorrect donor during donor registration is not always effective even after BHQ implemented in June 2000 a supervisory review of the donor’s registration computer record against the BSD and an enhancement in January 2001 when NBCS version WES AG as released so that it would now automatically populatey the fields when the last name, social security number, date of A birth, and sex match exactly.",
+  "finding_text_ko": "BHQ가 공여자 등록 중 데이터 입력 인원이 잘못된 공여자를 선택하지 않도록 시행한 시정조치는 항상 효과적이지는 않다. BHQ가 2000년 6월에 BSD를 기준으로 공여자 등록 컴퓨터 기록을 감독자가 검토하도록 하고, 2001년 1월에 NBCS 버전 WES AG를 배포하면서 성, 사회보장번호, 생년월일, 성별이 정확히 일치하면 입력란이 자동으로 채워지도록 개선한 뒤에도 마찬가지였다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-cc2d70e1927d3e67e92fb6ff",
+  "finding_text": "Laboratory records ofmethods oftesting used do not provide the reference when employing me;hods in an approved new drug application and the referenced method is not modified.",
+  "finding_text_ko": "승인된 신약 허가신청의 방법을 사용하면서 그 참조 방법을 변경하지 않은 경우에, 사용한 시험방법의 시험실 기록에 참조 문헌이 기재되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-21980f8258ab6fdb27d59908",
+  "finding_text": "failure to perform a thorough and prompt investigation.",
+  "finding_text_ko": "철저하고 신속한 조사를 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f389971349ff677cdfe22b6a",
+  "finding_text": "failure to promptly implement corrective action related to exception report__",
+  "finding_text_ko": "예외 보고서 __와 관련된 시정조치를 신속히 시행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6715343fd212bbdbed8169cb",
+  "finding_text": "The responsibilities and procedures applicable to the quality control Unit are not in writing and fully followed.",
+  "finding_text_ko": "품질관리부서에 적용되는 책임과 절차가 문서화되어 있지 않고 완전히 준수되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b4e89313e1d1646366ba2750",
+  "finding_text": "Drug products failing to meet established specifications are not rejected.",
+  "finding_text_ko": "설정된 규격을 충족하지 못한 의약품을 불합격 처리하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4cbb24e0c574192e3e0600b1",
+  "finding_text": "Procedures describing the warehousing ofdrug products are not followed.",
+  "finding_text_ko": "의약품 보관에 관한 절차가 준수되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-72bf790edb378b5b294e3c05",
+  "finding_text": "The accuracy, sensitivity, specificity, and reproducibility oftest methods have not been established and documented.",
+  "finding_text_ko": "시험방법의 정확성, 감도, 특이성 및 재현성이 확립·문서화되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6d5369cdf659c147c101e34d",
+  "finding_text": "Deviations from written production and process control procedures are not justified.",
+  "finding_text_ko": "생산 및 공정 관리에 관한 서면 절차에서 벗어난 일탈의 타당성이 입증되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-19680a20bf8636d3c5082250",
+  "finding_text": "Written standatd operating procedures including all steps to be followed in the collection of blood and blood components for further manufacturing purposes are not always followed.",
+  "finding_text_ko": "추가 제조 목적의 혈액 및 혈액 성분 채취에서 따라야 할 모든 단계를 담은 서면 표준작업절차서가 항상 준수되지는 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0fc9f94a581cb3305fbaa0b6",
+  "finding_text": "Laboratory records do not include the initials or signature of a second person showing that the original records have been reviewed for accuracy, completeness, and compliance with established standards.",
+  "finding_text_ko": "시험실 기록에 원본 기록의 정확성, 완전성, 설정된 기준 준수를 검토했음을 보여 주는 두 번째 사람의 이니셜이나 서명이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8b03a0479def61d326bcc167",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room to produce aseptic conditions.",
+  "finding_text_ko": "무균 조건을 만들기 위해 실을 세척·소독하는 무균 공정 구역의 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fdb4dd2c45ff1864884249ab",
+  "finding_text": "Laboratory records do not include complete data derived from all tests, examinations and assay necessary to assure compliance with established specifications and standards.",
+  "finding_text_ko": "시험실 기록에 설정된 규격과 기준을 충족함을 보증하는 데 필요한 모든 시험, 검사, 분석(assay)에서 얻은 완전한 데이터가 담겨 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3c7e6d789d7454065c826780",
+  "finding_text": "Establishment of the reliability of the component supplier's report of analyses is deficient in that the test results are not appropriately validated at appropriate intervals.",
+  "finding_text_ko": "원료 공급업체의 시험 성적 보고서의 신뢰성 확립이 미흡하여, 시험 결과를 적절한 주기로 적절히 검증하지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f4aeb0002b82d1d342cee95d",
+  "finding_text": "Procedures for cleaning equipment used during the manufacturer of active pharmaceutical ingredients are no t followed.",
+  "finding_text_ko": "원료의약품 제조에 사용하는 설비의 세척 절차가 준수되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d50a32b688cbb16a51a4f22d",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차에 멸균 공정의 적절한 밸리데이션이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-025fd01a8a75840716f4eb6d",
+  "finding_text": "Written records are not always made of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
+  "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 경우에 대한 조사의 서면 기록이 항상 작성되지는 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-088b869c829d33fbca312377",
+  "finding_text": "Your firm lacks an adequate control system to ensure all containers and closures such as glass vials and rubber stoppers are properly sterilized and depyrogenated prior to filling sterile injectable drug products.",
+  "finding_text_ko": "귀사에는 무균 주사제를 충전하기 전에 유리 바이알, 고무마개 등 모든 용기와 마개가 적절히 멸균되고 발열성물질이 제거되도록 보증하는 적절한 관리 체계가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3c728f722ccedb8581e31d00",
+  "finding_text": "Drug products do not bear an expiration date determined by appropriate stability data to assure they meet applicable standards of identity, strength, quality and purity at the time of use.",
+  "finding_text_ko": "의약품에 사용 시점에 적용되는 확인, 함량, 품질, 순도 기준을 충족함을 보증하기 위해 적절한 안정성 데이터로 설정한 사용기한이 표시되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-581dd39d884ebf6d12aa4ce5",
+  "finding_text": "There is no written testing program designed to assess the stability characteristics of drug products.",
+  "finding_text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-44937b928f2c2e590e943bad",
+  "finding_text": "Procedures describing the handling of all written and oral complaints regarding a drug product are not followed.",
+  "finding_text_ko": "의약품에 관한 모든 서면·구두 불만의 처리를 규정한 절차가 준수되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8ab70d41947eea8939e7e8c9",
+  "finding_text": "There is no written testing program designed to assess the stability characteristics of drug products.",
+  "finding_text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fb1e4cb5c4ba6412d7b84506",
+  "finding_text": "The now of components through the building is not designed to prevent contamination.",
+  "finding_text_ko": "건물 내 원료의 흐름이 오염을 방지하도록 설계되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-eff447765a01218a82780c3c",
+  "finding_text": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the prior to release.",
+  "finding_text_ko": "유통하는 의약품의 시험 및 출하 판정에, 출하 전에 적합 여부를 시험실에서 적절히 확인하는 절차가 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ed27c6481f40ea7d4b1f9023",
+  "finding_text": "Each batch of drug product required to be free of objectionable microorganisms is not tested through appropriate laboratory Specifically, You did not perform sterility or endotoxin testing on any finished lots of sterile drugs produced and distributed by your firm.",
+  "finding_text_ko": "유해 미생물이 없어야 하는 의약품의 각 배치를 적절한 시험실 시험으로 시험하지 않는다. 구체적으로, 귀사는 귀사가 생산하여 유통한 무균 의약품의 어떤 완제 로트에 대해서도 무균시험이나 엔도톡신 시험을 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-11cd47c6efb386b8306a328b",
+  "finding_text": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications and identity and strength of each active ingredient prior to release.",
+  "finding_text_ko": "유통용 의약품의 시험 및 출하에, 출하 전에 최종 규격과 각 유효성분의 확인 및 함량에 적합한지를 판정하는 적절한 시험실 시험이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7ddf6ea9d6bb3a74f3fa698c",
+  "finding_text": "Written procedures are lacking which describe in sufficient detail the receipt, identification, storage, handling, sampling, testing, approval, and rejection of components, drug product containers, and closures.",
+  "finding_text_ko": "원료, 의약품 용기 및 마개의 입고, 확인, 보관, 취급, 검체 채취, 시험, 승인 및 부적합 처리를 충분히 상세하게 기술한 서면 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9529b127ad6e825103afe0c6",
+  "finding_text": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2c1646d3652f7eddedfded26",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed.",
+  "finding_text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화되어 있지 않고 준수되지도 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-96c595872689a214c7b6f8b6",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 조건을 만들기 위해 실과 설비를 세척·소독하는 무균 공정 구역의 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1953bce9c6c9be851e17143f",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+  "finding_text_ko": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-bb2c72794346b14619ace954",
+  "finding_text": "There is no written testing program designed to access the stability characteristics of drug products.",
+  "finding_text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-363c6a4887d4753ed335edd9",
+  "finding_text": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-54a55c0cf23a012bd239f9fd",
+  "finding_text": "There is a lack of written procedures describing in sufficient detail the receipt, identification, storage, and examination of labeling and packaging materials.",
+  "finding_text_ko": "라벨 표시 자재와 포장 자재의 입고, 확인, 보관, 검사를 충분히 상세하게 기술한 서면 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c76c4bb0db6020f59d25e3b9",
+  "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess.",
+  "finding_text_ko": "의약품이 표방하거나 표시한 확인, 함량, 품질 및 순도를 갖추도록 보증하는 생산 및 공정 관리 서면 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-12600e3f83d0c676031b100d",
+  "finding_text": "The batch production and control records are deficient in that they do not include documentation of the accomplishment of each significant step in processing.",
+  "finding_text_ko": "배치 생산·관리 기록에 공정의 각 중요 단계를 수행했다는 문서화가 포함되어 있지 않아 기록이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0b9c8308ba03e9d36fa2a80a",
+  "finding_text": "Clothing of personnel engaged in the manufacturing and processing of drug products is not appropriate for the duties they perform.",
+  "finding_text_ko": "의약품의 제조 및 가공에 종사하는 직원의 복장이 수행하는 업무에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-750c51be40ceced842d5808b",
+  "finding_text": "Clothing of personnel engaged in the manufacturing and processing of drug products is not appropriate for the duties they perform.",
+  "finding_text_ko": "의약품의 제조 및 가공에 종사하는 직원의 복장이 수행하는 업무에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0818a61babfa9e7dce3139b8",
+  "finding_text": "Vermin was observed in your production area.",
+  "finding_text_ko": "생산 구역에서 해충(vermin)이 관찰되었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-23c20746776acbb20fdd6ce8",
+  "finding_text": "Hazardous drugs were produced without providing adequate containment, segregation. and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 작업 표면, 기구 및/또는 작업자의 적절한 밀폐, 분리 및/또는 세척 없이 유해 의약품을 생산했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5accef04a77e5a1f5aadfe48",
+  "finding_text": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-409dcaeb8f739ea868aa4818",
+  "finding_text": "Examination and testing ofsamples is not done to assure that in-process materials conform to specifications.",
+  "finding_text_ko": "공정 중 원료가 규격에 적합한지 보장하기 위한 검체 시험·검사를 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-610c14c476c7e53d2c0a13e2",
+  "finding_text": "Laboratory control procedures are not followed.",
+  "finding_text_ko": "시험실 관리 절차를 준수하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5a5562580d8cb54bd6f5c147",
+  "finding_text": "QC Laboratory records are not documented contemporaneously.",
+  "finding_text_ko": "QC 시험실 기록을 작업과 동시에 작성하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1031db91d3965d503ea8f33a",
+  "finding_text": "Electronic records are not adequately maintained, archived and retrieved.",
+  "finding_text_ko": "전자기록을 적절히 유지, 보관, 조회할 수 있도록 관리하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c6a11d8022ef95d189d2997b",
+  "finding_text": "Time limits are not established when appropriate for the completion of each production phase to assure the quality of the drug product.",
+  "finding_text_ko": "의약품 품질을 보장하기 위해 필요한 경우에도 각 생산 단계를 완료하는 시간 제한을 설정하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-36aab9ee857d397e53140275",
+  "finding_text": "Each batch of drug product purporting to be sterile and/or pyrogen-free is not laboratory tested to determine conformance to such requirements.",
+  "finding_text_ko": "무균 및/또는 발열성물질이 없다고 표방하는 의약품의 각 배치를 해당 요건에 적합한지 확인하는 시험실 시험을 하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a1cfd8407f602f3a3737b6e6",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy, whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치를 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-25c792636936ce89ba55f768",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9f86c915e356a13958db537f",
+  "finding_text": "The written testing stability program is not followed.",
+  "finding_text_ko": "서면으로 정한 안정성 시험 프로그램을 따르지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-63b0a43ace2f4b4c7d57e2fb",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-450c6fae6a37e8fbd79453b8",
+  "finding_text": "The written stability program for drug products does not include reliable, meaningful and specific test methods.",
+  "finding_text_ko": "의약품의 서면 안정성 프로그램에 신뢰할 수 있고 의미 있으며 특이적인 시험법이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5b185aed2f578ddc819b2db0",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design and of adequate size to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않고 크기도 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0b8a7b5e6ed543404515c572",
+  "finding_text": "Strict control is not exercised over labeling issued for use in drug product labeling operations.",
+  "finding_text_ko": "의약품 라벨 부착 작업에 사용하도록 불출한 표시 자재를 엄격히 관리하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f521d016444df64e33ce57c5",
+  "finding_text": "Equipment and utensils are not cleaned appropriately to prevent contamination of drug products.",
+  "finding_text_ko": "의약품 오염을 방지하도록 설비와 기구를 적절히 세척하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-27238be02080ea49e9f9df84",
+  "finding_text": "You failed to adequately clean or disinfect the ISO 5 hood and equipment used in production.",
+  "finding_text_ko": "ISO 5 후드와 생산에 사용한 설비를 적절히 세척하거나 소독하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b65affda5cc0c5c54563a89f",
+  "finding_text": "The labels of your outsourcing facility's drug products do not include information required by Section 503(B)(a) (10)(A).",
+  "finding_text_ko": "귀사 아웃소싱 시설의 의약품 라벨에 503(B)(a) (10)(A)조에서 요구하는 정보가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-9d051049e45bdf75eafbd050",
+  "finding_text": "Equipment and utensils are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+  "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 유지관리하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e2eb1e4b1b60d4ddabb15699",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+  "finding_text_ko": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b07e042d937bf01aaed67fe7",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 조건을 관리하는 데 사용하는 장비를 유지하는 시스템이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e9de85c5e1c954c84977e532",
+  "finding_text": "Appropriate controls are not exercised over computer or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
+  "finding_text_ko": "컴퓨터 또는 관련 시스템에 대해, 마스터 생산·관리 기록이나 기타 기록의 변경을 권한 있는 인원만 할 수 있도록 보장하는 적절한 관리를 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-911b06ec58995803da974cca",
+  "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+  "finding_text_ko": "무균 조건을 관리하는 데 사용하는 장비를 유지하는 시스템이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7ce20b489a0564c635eca8db",
+  "finding_text": "There is no written testing program designed to assess the stability characteristics of drug products.",
+  "finding_text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-76dccfe4e108e39782879ce5",
+  "finding_text": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess.",
+  "finding_text_ko": "의약품이 표방하거나 표시한 확인, 함량, 품질 및 순도를 갖추도록 보증하는 생산 및 공정 관리 서면 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-42b0292689ef1bc3b306bdfd",
+  "finding_text": "Employees engaged in the processing of a drug product lack the training required to perform their assigned functions.",
+  "finding_text_ko": "의약품 가공에 종사하는 직원이 맡은 직무를 수행하는 데 필요한 교육훈련을 받지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-383fcbe7608ba65e1e9b88f3",
+  "finding_text": "Routine checking of automatic equipment is not performed according to a written procedure designed to assure proper performance.",
+  "finding_text_ko": "자동 설비의 정상 작동을 보장하도록 설계한 서면 절차에 따라 정기 점검을 수행하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f199f237497a551c7e3fda58",
+  "finding_text": "Procedures describing the calibration of instruments, apparatus, gauges, and recording devices are deficiently written or followed.",
+  "finding_text_ko": "기기, 장치, 게이지 및 기록 장치의 교정을 기술한 절차가 미흡하게 작성되었거나 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fe140736baa3aa66d31a2f73",
+  "finding_text": "Equipment was not disinfected prior to entering the aseptic processing areas.",
+  "finding_text_ko": "무균 공정 구역에 들여오기 전에 설비를 소독하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b0aebe27446f07e5cbac7eb8",
+  "finding_text": "Buildings used in the manufacture, processing, packing, or holding of a drug product do not have the suitable construction to facilitate cleaning, maintenance, and proper operations.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 건물이 세척, 유지보수 및 적절한 작업에 알맞은 구조를 갖추고 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-79f3836fc8fa9d9aee71e4cc",
+  "finding_text": "Laboratory control procedures are not followed.",
+  "finding_text_ko": "시험실 관리 절차를 준수하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-64ac80f432843f03adda3f20",
+  "finding_text": "Employees engaged in the manufacture, processing and packing of a sterile small volume parental drug product, lack the training and experience required to perform their assigned functions.",
+  "finding_text_ko": "무균 소용량 비경구 의약품의 제조, 가공, 포장에 종사하는 직원이 맡은 직무를 수행하는 데 필요한 교육훈련과 경험이 부족하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-16882afc906f1526800b327e",
+  "finding_text": "The quality control unit lacks the responsibility and authority to approve and reject all in process materials and drugs products.",
+  "finding_text_ko": "품질관리부서가 모든 공정 중 물질과 의약품을 승인하고 부적합 처리할 책임과 권한을 갖고 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5a800695275e83be9fa71b29",
+  "finding_text": "The batch production and control records are deficient in that they do not include documentation of the accomplishment of each significant step in manufacturing.",
+  "finding_text_ko": "배치 생산·관리 기록에 제조의 각 중요 단계를 수행했다는 문서화가 포함되어 있지 않아 기록이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-868a3b4e972d4dfeceec167f",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design, of adequate size and suitably located to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않고, 크기가 적절하지 않으며, 적합한 위치에 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8c28b73ecb420d9ae24fb758",
+  "finding_text": "The container of your outsourcing facility's drug products do not include information required by section 503B(a) (10)(B).",
+  "finding_text_ko": "귀사 아웃소싱 시설의 의약품 용기에 503B(a) (10)(B)조에서 요구하는 정보가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-830060c80921146e95a01e3a",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+  "finding_text_ko": "무균 조건을 만들기 위해 실과 설비를 세척·소독하는 무균 공정 구역의 체계가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ffb1399ce1859e9b283bafb7",
+  "finding_text": "Buildings used in the manufacture, processing, packing, or holding of a drug product do not have the suitable construction to facilitate cleaning, maintenance, and proper operations.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 건물이 세척, 유지보수 및 적절한 작업에 알맞은 구조를 갖추고 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d369202bd1086524d306f8ba",
+  "finding_text": "Determinations of conformance to appropriate written specifications for acceptance are deficient for drug products.",
+  "finding_text_ko": "의약품의 입고·출하 승인을 위한 적절한 서면 규격 적합성 판정이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-466ed1b321cc927dc691bb61",
+  "finding_text": "The ISO 5 classified areas were not certified under dynamic conditions.",
+  "finding_text_ko": "ISO 5 등급 구역을 작업 상태에서 인증하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c645a41ba7a80fb6060bd367",
+  "finding_text": "Sinks or drains were present in the cleanroom where the ISO 5 classified aseptic processing area was located.",
+  "finding_text_ko": "ISO 5 등급 무균 공정 구역이 있는 청정실에 싱크대나 배수구가 있었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e1f8f4a623641f6b6479cba3",
+  "finding_text": "Disinfecting agents and cleaning wipes used in the ISO 5 classified aseptic processing areas were not sterile.",
+  "finding_text_ko": "ISO 5 등급 무균 공정 구역에서 사용한 소독제와 세척용 와이프가 무균 제품이 아니었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0aaa079ea74f8786e744db31",
+  "finding_text": "The facility design of your cleanroom does not have a suitable construction to facilitate cleaning, maintenance, and proper operations.",
+  "finding_text_ko": "귀사 청정실의 시설 설계가 세척, 유지보수 및 적절한 작업에 알맞은 구조를 갖추고 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-13daed0a3f6d4ee4f50293fb",
+  "finding_text": "ISO-5 classified areas were not certified under dynamic conditions.",
+  "finding_text_ko": "ISO-5 등급 구역을 작업 상태에서 인증하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4b9ab28febd92e886347c1e1",
+  "finding_text": "Procedure for design transfer have not been adequately established.",
+  "finding_text_ko": "설계 이관 절차를 적절히 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1d77836f017f4d7fdc784cc1",
+  "finding_text": "The type and extent of control to be exercised over the product and suppliers was not clearly defined.",
+  "finding_text_ko": "제품과 공급업체에 적용할 관리의 유형과 범위를 명확히 정하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-da7fb91088e188ea531e325c",
+  "finding_text": "< Redacted B4> integrity testing to the <Redacted B4> was not performed.",
+  "finding_text_ko": "[redacted]에 대한 [redacted] 완전성 시험을 실시하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c358fc86b8c177dc2217f6bd",
+  "finding_text": "Out of Specification and Complaint Investigations for API Intermediate products are deficient.",
+  "finding_text_ko": "API 중간체 제품의 규격이탈(OOS) 조사 및 불만 조사가 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fdd37c417daf07ba82aff694",
+  "finding_text": "Your firm failed to establish an adequate quality control unit with the responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging materials, labeling, and drug products.",
+  "finding_text_ko": "귀사는 모든 원료, 의약품 용기, 마개, 공정 중 물질, 포장자재, 표시자재 및 의약품을 승인하거나 부적합 처리할 책임과 권한을 가진 적절한 품질관리 부서를 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ddb515faf8a86b46c297d0d3",
+  "finding_text": "Equipment and utensils are not cleaned and maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+  "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 세척하고 유지관리하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-aeddd4aecbed138edc3164b4",
+  "finding_text": "Failure to have written procedures to describe in detail conective/preventative actions during loss or reversals of different pressure of your classified aseptic areas.",
+  "finding_text_ko": "무균 구역의 차압이 상실되거나 역전된 경우의 시정/예방조치를 상세히 기술한 서면 절차가 없다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b64688cfdf396228b8922cb5",
+  "finding_text": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
+  "finding_text_ko": "마스터 생산·관리 기록이나 그 밖의 기록을 권한 있는 인원만 변경하도록 보증하는 컴퓨터 또는 관련 시스템의 적절한 관리가 이루어지지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d935478daf80f3c58486a3d8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written and followed.",
+  "finding_text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화되어 있지 않고 준수되지도 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ffe7da2b1b8a76a19d3c185a",
+  "finding_text": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications and identity and strength of each active ingredient prior to release.",
+  "finding_text_ko": "유통용 의약품의 시험 및 출하에, 출하 전에 최종 규격과 각 유효성분의 확인 및 함량에 적합한지를 판정하는 적절한 시험실 시험이 포함되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-87e2d1f79b6c4a9bf0c0b135",
+  "finding_text": "Input to and output from the computer, related systems of formulas and records or data are not checked for accuracy.",
+  "finding_text_ko": "컴퓨터, 관련 처방·기록 또는 데이터 시스템의 입력과 출력을 정확성에 대해 확인하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-102b08f0287a84bd04d6b9c3",
+  "finding_text": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet each appropriate specification and appropriate statistical quality control criteria as a condition for their approval and release.",
+  "finding_text_ko": "품질관리부서가 수행하는 검체채취 및 시험의 적합기준이, 의약품 배치를 승인하고 출하하기 위한 조건으로서 각 해당 규격과 적절한 통계적 품질관리 기준에 적합함을 보장하기에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3f046065c1282eb186fde061",
+  "finding_text": "Investigations of an unexplained discrepancy or a failure to meet a specification were not thorough and did not extend to other batches that may have been associated with the discrepancy or failure.",
+  "finding_text_ko": "설명되지 않은 불일치 또는 규격 부적합에 대한 조사가 철저하지 않았고, 그 불일치 또는 부적합과 연관되었을 수 있는 다른 배치로 확대되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-772a84c332cb2b948be3e28d",
+  "finding_text": "Labeling of cGMP materials is not adequate to identify labeled material.",
+  "finding_text_ko": "cGMP 자재의 표시가 표시된 자재를 식별하기에 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-897010cbd3569fe555936870",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-11bdc932d54fa4baeea9d34d",
+  "finding_text": "Your firm failed to establish adequate written procedures for production and process controls designed to assure that the drug products have the identity, strength, purity, and quality that they are purported or represented to possess.",
+  "finding_text_ko": "귀사는 의약품이 표방하거나 표시하는 확인, 함량, 순도 및 품질을 갖추도록 보장하기 위한 생산 및 공정 관리의 적절한 서면 절차를 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c4d8e41ba5d0e1a82c6be8d4",
+  "finding_text": "(Quality System) The responsibilities and procedures applicable to the quality control unit are not fully followed.",
+  "finding_text_ko": "(품질시스템) 품질관리부서에 적용되는 책임과 절차를 완전히 준수하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ca97342143afc7e5b6457fc3",
+  "finding_text": "(Quality System) There is a failure to thoroughly review any unexplained discrepancy or any of its components to meet any of its specifications shall be thoroughly investigated, whether or not the batch has been already distributed.",
+  "finding_text_ko": "(품질시스템) 배치의 유통 여부와 관계없이, 설명되지 않은 불일치 또는 원료의 규격 부적합을 철저히 검토하지 않고 철저히 조사해야 하는데도 그렇게 하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5377ad03efbae3e699f52b93",
+  "finding_text": "Equipment used in the manufacture of intermediates and APls should be maintained in a good state of repair t prevent contamination that would alter the safety, identity, strength, quality and purity of the drug product.",
+  "finding_text_ko": "중간체와 API의 제조에 사용하는 설비는 의약품의 안전성, 동일성, 함량, 품질 및 순도를 변화시키는 오염을 방지하도록 양호한 상태로 수리·유지해야 한다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ba7a0c15dfe0bb558385fb5e",
+  "finding_text": "There is a failure to handle and store components, key starting materials, API containers, and closures at all times in a manner to prevent contamination and ensure satisfactory conformance to the identity and strength of each active ingredient.",
+  "finding_text_ko": "원료, 주요 출발물질, API 용기 및 마개를 항상 오염을 방지하고 각 유효성분의 확인 및 함량에 만족스럽게 적합하도록 보장하는 방식으로 취급·보관하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ad288a6859972e96f106bc1a",
+  "finding_text": "Failure to establish process controls designed to assure that the drug product you manufacture has the identity, strength, quality, and purity that it purports or is represented to posses.",
+  "finding_text_ko": "귀사가 제조하는 의약품이 표방하거나 표시하는 확인, 함량, 품질 및 순도를 갖추도록 보장하기 위한 공정 관리를 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-92d7fab764a2e1c3ea3a4b56",
+  "finding_text": "Control procedures are not established which monitor the output of those manufacturing processes that may be responsible for causing variability in the characteristic of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 자재와 의약품의 특성에 변동을 일으킬 수 있는 제조 공정의 산출물을 모니터링하는 관리 절차를 수립하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8bbd7e76d8905986a084af9b",
+  "finding_text": "A utility is of inadequate design.",
+  "finding_text_ko": "유틸리티의 설계가 적절하지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-676730c4d441b44a45bffb63",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy or the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치 또는 배치나 그 원료의 규격 부적합을 철저히 검토하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1b3a66460dcfd1c4d47ac113",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written and followed.",
+  "finding_text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화되어 있지 않고 준수되지도 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4d8dc0829859643b4413111d",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용되는 통계적 절차로 선정한 의약품의 대표 검체 로트 또는 배치의 보관용 검체를 최소 연 1회 외관검사하여 변질 징후를 확인하지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-95b19fb30e613801ad329ef4",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1705d00eea92186ecd91f5e7",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established.",
+  "finding_text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-7390cc6ee62be1b8a8e120aa",
+  "finding_text": "Failure to adequately validate written procedures for the cleaning and maintenance of equipment.",
+  "finding_text_ko": "설비의 세척 및 유지관리에 관한 문서화된 절차를 적절히 밸리데이션하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5407bd604722413ecabd7613",
+  "finding_text": "The responsibilities applicable to the quality unit are not fully followed.",
+  "finding_text_ko": "품질부서에 적용되는 책임이 완전히 이행되지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2912940532056faa9dbece30",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic and sterilization process.",
+  "finding_text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차에 무균 공정과 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-eb024c647f5cc8b1af775c75",
+  "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-12537fd051b941900bb1d386",
+  "finding_text": "Procedures designed to monitor microbiological contamination are not established.",
+  "finding_text_ko": "미생물 오염을 모니터링하도록 설계한 절차가 수립되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-342eb4c6ff2bb9aa5825ed20",
+  "finding_text": "Written procedures for production and process control are inadequate or not established to assure that the AVANCE drug product has the identity, strength, quality, and purity that it purports or is represented to possess.",
+  "finding_text_ko": "AVANCE 완제의약품이 표방하거나 표시한 확인, 함량, 품질 및 순도를 갖추도록 보증하는 생산 및 공정 관리의 문서화된 절차가 부적절하거나 수립되어 있지 않다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8e2246d4c504233f34e71585",
+  "finding_text": "The firm does not always make reasonable attempts to notify donors who are deferred based on the results of tests for evidence of infection with a relevant transfusion transmissible infection ofall the results of the tests that were the basis for deferral.",
+  "finding_text_ko": "수혈전파성 감염 관련 검사에서 감염 증거가 나와 헌혈이 보류된 공여자에게, 보류의 근거가 된 모든 검사 결과를 통지하려는 합당한 시도를 항상 하는 것은 아니다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-03d4c721b01129704d685a8c",
+  "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its omponents to meet any of its specifications whether or not the batch has been already distributed.",
+  "finding_text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-3d32ce2a8971ecf7da50ff37",
+  "finding_text": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
+  "finding_text_ko": "마스터 생산·관리 기록이나 그 밖의 기록을 권한 있는 인원만 변경하도록 보증하는 컴퓨터 또는 관련 시스템의 적절한 관리가 이루어지지 않고 있다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-045ef101ae0683931e8a17f6",
+  "finding_text": "During our walkthrough ofthe Building®@ which is used for(4) API production, your firm explained that the HVAC, ID #SC-KTJ-12-01, for clean rooms cl ed off during non-operation.",
+  "finding_text_ko": "[redacted] API 생산에 사용하는 [redacted] 건물을 둘러보는 동안, 귀사는 청정실용 HVAC(ID #SC-KTJ-12-01)를 비가동 중에 (판독 불가) 끈다고 설명했다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

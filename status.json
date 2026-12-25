@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T06:08:01Z",
+ "generated_at": "2026-12-25T06:22:43Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51737579616,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T06:12:15Z",
+    "updatedAt": "2026-12-25T06:20:39Z",
+    "headBranch": "automation/findings-docs-auto-51735998064",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51737579616"
+   },
+   {
     "databaseId": 51736828750,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T06:06:32Z",
-    "updatedAt": "2026-12-25T06:06:52Z",
+    "updatedAt": "2026-12-25T06:16:16Z",
     "headBranch": "main",
     "displayTitle": "chore: refresh glossary case counts (#2637)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51736828750"
    },
    {
     "databaseId": 51736680379,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-25T06:05:24Z",
-    "updatedAt": "2026-12-25T06:06:40Z",
+    "updatedAt": "2026-12-25T06:11:27Z",
     "headBranch": "feat/ncr-split-1225",
     "displayTitle": "EU·MHRA 부적합 문서: 결함별로 담는 규칙·기관이 적은 개수 화면·적용 도구(기본 미리보기)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51736680379"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(search): 사이트 안 검색어를 날짜별 합계로 모은다 (212, 기본 꺼짐·운영 미적용) (#2626)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51734014979"
-   },
-   {
-    "databaseId": 51733294954,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T05:38:11Z",
-    "updatedAt": "2026-12-25T05:44:51Z",
-    "headBranch": "automation/glossary-cases-auto-51731155812",
-    "displayTitle": "chore: refresh glossary case counts",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51733294954"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51738105161,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T06:16:18Z",
+    "updatedAt": "2026-12-25T06:17:18Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51738105161"
+   },
+   {
     "databaseId": 51736836408,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51709991188"
-   },
-   {
-    "databaseId": 51708965144,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T02:24:00Z",
-    "updatedAt": "2026-12-25T02:26:12Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51708965144"
    }
   ],
   "grm-findings-translate-apply.yml": [

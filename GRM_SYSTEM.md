@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.364` |
+| 문서 버전 | `v1.365` |
 | 최종 수정일 | 2026-12-25 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -598,6 +598,8 @@ grm-api-intake/
 ├─ backfill_wl_violations_reextract.py # 저장 본문(wl_body_full)만으로 경고서한 위반항목 재추출(외부 요청 0) — 수집과 같은 build_wl_item→extract_wl_violations_detail(F1·F1b·F2·F3·F3b·F4·F5·F6 — F5 연속 번호 표제(API·HCT/P·DSCSA), F6 번호 없는 BIMO `You failed … [21 CFR …]`; 카드 행은 `card_scaffold.wl_violation_row` 한 함수로 heading·heading_ko 까지 전달)·글자 그대로 검사·옛 목록 축소 금지·raw 두 칸(wl_violations·wl_violations_status)만 raw_signal_apply_version(reextract)·dry 기본·`grm-wl-violations-reextract.yml`
 ├─ backfill_wl_truncation_restore.py # 옛 480자 상한으로 잘린 WL findings 복원 계획(지금 추출기로 재추출→기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
 ├─ backfill_eu_ncr_additional_plan.py # EU NCR ncr_additional(후속 설명) 소급 계획(같은 계획 스키마·기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
+├─ ncr_deficiencies.py            # EU·MHRA 부적합 문서에서 기관이 적은 결함 개수와 번호로 나눈 결함 자리(순수 함수 — 개수와 줄 수가 맞을 때만 나누고 아니면 통째 1건) + 화면용 칸
+├─ backfill_ncr_split.py          # 한 줄로 담긴 부적합 문서를 결함별 줄로(docs/specs/ncr_split_1225.json 만 · preview 기본 · apply/rollback 모두 지우지 않고 숨김)
 ├─ backfill_deep_483_past_weeks.py  # 483 심층분석 과거주차(07-12~07-27, 69장) 소급 — 과거 델타 → fan-out 작업 생성 / 응답 병합(placeholder 표지 삽입 + 운영 병합 경로 호출)
 ├─ backfill_deep_original_truncation.py  # D5b(원문 병기 절단)로 병합 보류된 483 심층분석 소급 병합 — 운영 병합 경로(inject_slots) 그대로 호출
 ├─ backfill_gmp_detail_0626.py     # 표 기능 탄생(07-02) 이전 발행 GMP실사 카드의 지적 표 소급 병합(raw_signals rows → 발행 브리프 JSON·card_scaffold 변환 함수 재사용)
@@ -803,6 +805,7 @@ grm-api-intake/
 │  ├─ migrations/183_findings_not_finding.sql # scope_status 'not_finding'(지적 아님) 가산·findings_exclusions 기록·grm_findings_exclude/unexclude(service_role 전용)
 │  ├─ migrations/203_firm_mfds_timeline.sql # 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline(공개 회수·행정처분·GMP 실사 + 오늘 유효한 적합판정, 사업자번호 미반환) + 삼현제약 별칭 1행
 │  ├─ migrations/211_firm_event_wl_link.sql # 업체 화면 규제 이력 — 받는 회사 이름이 달라 끊기던 경고서한을 같은 실사의 483 에 잇는 표 firm_event_wl_link(같은 FEI·적힌 실사 날짜만, 매일 07:34 KST) + firm_event_timeline 가산(**미적용**, 대표 승인 뒤)
+│  ├─ migrations/212_findings_ncr_documents.sql # EU·MHRA 부적합 문서의 원문 칸 공개 읽기 RPC(공개 지적이 있는 문서만) — findings_docs_refresh 가 읽어 data/ncr_doc_notes.json 을 쓴다(비어 있으면 화면은 "지적 N건" 그대로)
 │  ├─ migrations/rollback/                 # 운영 적용 뒤 되돌리기 SQL(번호 glob 밖, 적용 담당이 실행) — 203_firm_mfds_timeline_down.sql
 │  ├─ render.py, linkcheck.py, newsletter.py, announce.py(서비스 업데이트 안내 — 주간 삽입 + 독립 공지)
 │  ├─ newsletter_case.py          # [2026-12-22] 주간 메일 코너 '회신이 왜 통하지 않았나' — data/newsletter_cases/{발행일}.json + 원문 대조
@@ -885,6 +888,7 @@ grm-api-intake/
 │  ├─ specs/GRM_인기카드_구르미위젯_설계조사_2026-07-18.md   # 인기 카드 랭킹·구르미 위젯 설계 조사(위젯=라이브, 인기카드=RPC 적용 완료·웹 통합 대기)
 │  ├─ specs/483_human_observations.json           # 원본 그림을 읽고 옮긴 483 관찰(공개 승인 문서만·옮긴 이가 AI 인지 기록) — apply_483_human_observations 이 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
+│  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선
 │  ├─ specs/GRM_031_적용검증계획_2026-07-18.md             # 031 RPC 적용 전 검증 절차·롤백(2026-07-18 적용 완료)
 │  ├─ specs/GRM_퀴즈_운영설계_addendum_week회전_성장시스템_2026-07-18.md  # week 회전·성장 시스템 운영 규칙
@@ -951,6 +955,7 @@ grm-api-intake/
    ├─ grm-blank-excerpts-backfill.yml # WHOPIR·EMA·ECA·MHRA 빈칸 백필(수동·apply 기본 false·sources·ingested_since) → 아티팩트 blank-excerpts-report(30일)
    ├─ grm-wl-truncation-restore-plan.yml # WL 절단 복원 계획 생성(workflow_dispatch·GET 만) → 아티팩트 wl-truncation-restore-plan(90일)
    ├─ grm-eu-ncr-additional-plan.yml # EU NCR additional 소급 계획 생성(workflow_dispatch·GET 만) → 아티팩트 eu-ncr-additional-plan(90일)
+   ├─ grm-ncr-split.yml               # 부적합 문서 나누기(workflow_dispatch 전용 · preview 기본 · 쓰기는 main 만) → 아티팩트 ncr-split-report-*
    ├─ grm-raw-signals-modality-backfill.yml # raw_signals.modality 소급(workflow_dispatch·apply 기본 false=dry-run) → 아티팩트 modality-backfill-report(30일)
    ├─ grm-fda-coverage-gate.yml          # 발행 전 FDA 본문 결손 점검(월요일 정기 수집 완료 workflow_run → 결손 483 회수 → handoff·스캐폴드 재생성 → 남으면 automation-warning 이슈)
    ├─ grm-library-staging.yml            # [트랙 C] 자료실 주간 자동 갱신(월 03:23 KST) — 수집→게이트→PR→CI green→자동 머지 · decide 게이트가 주간 결손도 복구(2026-08-11)

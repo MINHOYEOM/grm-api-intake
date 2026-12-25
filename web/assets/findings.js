@@ -1631,6 +1631,18 @@
   // index.html 은 같은 findings/ 디렉터리의 부모·자식 경로라 rel_root 계산 없이
   // "firm/index.html" 상대경로 하나로 충분하다. 013 미적용 라이브에서는 row 에 firm_key
   // 가 아예 없으므로(방어) 링크 없이 기존 텍스트 그대로 렌더한다(하위호환).
+  // [부적합 문서 개수 2026-12-25] EU·MHRA 문서에 기관이 적은 결함 개수. 빌드가 페이지에 실은 값만 쓴다(없으면 종전 "지적 N건").
+  var _STATED = null;
+  function statedLabel(head) {
+    if (!/GMP NCR/.test(String(head.source || ""))) return "";   // 숫자 문서 id 는 FDA 483 과 겹칠 수 있다
+    if (_STATED === null) {
+      try { _STATED = JSON.parse(document.getElementById("fnd-stated").textContent) || {}; }
+      catch (e) { _STATED = {}; }
+    }
+    var v = Object.prototype.hasOwnProperty.call(_STATED, String(head.document_id)) ? _STATED[String(head.document_id)] : "";
+    return typeof v === "string" ? v : "";
+  }
+
   function buildDocHead(rows) {
     var head = rows[0];
     var docHead = el("div", "fnd-doc-head");
@@ -1659,7 +1671,7 @@
       else inspSpot.hidden = true;
       meta.appendChild(inspSpot);
     }
-    meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
+    meta.appendChild(el("span", "fnd-doc-count", statedLabel(head) || _t("지적 {n}건", { n: rows.length })));
     // [FDA 483 실사관 표기] 값이 있을 때만 span 을 만든다(빈 라벨 금지). 기존 .fnd-doc-count
     // 클래스를 그대로 재사용해 신규 CSS 0(§ 최소화 원칙) — 시각적으로 동일한 보조 메타
     // 텍스트다. 이름은 textContent 로만 대입하므로 HTML 특수문자가 있어도 안전하게

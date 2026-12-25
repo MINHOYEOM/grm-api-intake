@@ -64,6 +64,8 @@ jobs:
       CLAUSES_PATH: web/data/findings_clauses.json
       # [영문 483 정적 상세 2026-12-14] 영문 문서 페이지 '구체 내용' 원문(findings 표 · anon · 지적 id). 실패하면 지난 파일 유지.
       DETAIL_EN_PATH: web/data/findings_detail_en.json
+      # [12-25] EU·MHRA 부적합 문서에 기관이 적은 결함 개수(findings_ncr_documents RPC 212 · anon). 실패하면 지난 파일 유지.
+      NCR_NOTES_PATH: web/data/ncr_doc_notes.json
       # [12-22] findings_docs.json 에서 파생되는 커밋 정본(clause_eu_findings.py). 정본만 바꾸고 이걸 안 다시 만들면
       # tests/test_clause_eu_findings.py 신선도 검사가 PR 을 빨갛게 한다(#2337 이 그렇게 12-16 이후 멈췄다).
       EU_FINDINGS_PATH: web/data/clauses/eu_gmp_findings.json
@@ -141,7 +143,7 @@ jobs:
       - name: Detect meaningful changes
         id: changes
         run: |
-          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH"; then
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -181,7 +183,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH" web/tests/golden
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH" web/tests/golden
           git commit -m "chore: refresh findings document pages"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '.totals | "문서 \(.documents)건 · 지적 \(.findings)건"' "$DATA_PATH")

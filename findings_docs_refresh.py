@@ -67,6 +67,7 @@ from typing import Any
 
 import requests
 
+import ncr_deficiencies
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
 
 SCHEMA_VERSION = "grm-findings-docs/v1"
@@ -80,6 +81,10 @@ DEFAULT_MIN_FINDINGS = 3
 # 안전장치와 같은 계열이다. 12-23 실측은 6/약 2,600장(0.2%)이다.
 RETAINED_MAX_FRACTION = 0.05
 DEFAULT_PAGE_SIZE = 100
+# [12-25] 부적합 문서는 결함을 나눠 담은 문서와 한 줄로 담긴 문서가 섞인다. 나눈 문서가 하나라도 생기면 소스
+# 최대 지적 수가 임계를 넘어 위 '소스 소거 면제'가 풀리고, 새로 오는 한 줄짜리 문서가 페이지를 잃는다.
+# 한 줄이어도 보고서 전체라 얇은 문서가 아니다 — 이 두 소스는 임계를 걸지 않는다.
+WHOLE_DOCUMENT_SOURCES = frozenset({"EU GMP NCR (EudraGMDP)", "MHRA GMP NCR"})
 
 
 # 페이지 한 장을 몇 번까지 쳐 보는가. 실패 원인은 대개 statement timeout 이고 일시적이다
@@ -426,7 +431,8 @@ def apply_thickness_gate(docs: list[dict[str, Any]], *, min_findings: int,
     kept = []
     held: list[str] = []
     for d in docs:
-        if len(d["findings"]) >= min_findings or (d.get("agency") or "") in exempt:
+        if (len(d["findings"]) >= min_findings or (d.get("agency") or "") in exempt
+                or d.get("source") in WHOLE_DOCUMENT_SOURCES):
             kept.append(d)
         elif d.get("document_id") in prev:
             kept.append(d)
@@ -1040,6 +1046,46 @@ def write_gmp_certs(path: Path, rows: list[dict[str, Any]],
     return len(by_firm)
 
 
+# ── [부적합 문서 개수 2026-12-25] EU·MHRA 문서 화면의 "중대 2 · 주요 3" 과 나눈 문서의 나머지 글 ──
+# 원문 칸(raw_signals)은 anon 에 닫혀 있어 **공개 지적이 있는 두 소스 문서만** 돌려주는 RPC(212)로 읽는다.
+# 212 적용 전(404)에는 파일을 건드리지 않는다 — 커밋된 빈 파일이면 화면은 종전 그대로다.
+NCR_RPC_NAME = "findings_ncr_documents"
+DEFAULT_NCR_OUT = DEFAULT_OUT.parent / "ncr_doc_notes.json"
+
+
+def fetch_ncr_documents(base_url: str, anon_key: str, *, post=None) -> list[dict[str, Any]]:
+    if post is None:
+        response = requests.post(
+            f"{base_url}/rest/v1/rpc/{NCR_RPC_NAME}",
+            headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}",
+                     "Content-Type": "application/json"},
+            json={}, timeout=60)
+        response.raise_for_status()
+        rows = response.json()
+    else:
+        rows = post()
+    if not isinstance(rows, list) or not rows:
+        raise RuntimeError("invalid findings_ncr_documents response")
+    for row in rows:
+        if not isinstance(row, dict) or not row.get("document_id") or not row.get("raw_signal_id"):
+            raise RuntimeError("invalid findings_ncr_documents row")
+    return rows
+
+
+def write_ncr_notes(path: Path, rows: list[dict[str, Any]], measured_on: str) -> int:
+    notes = ncr_deficiencies.document_notes(rows, ncr_deficiencies.load_spec())
+    head = {"schema_version": ncr_deficiencies.NOTES_SCHEMA_VERSION, "measured_on": measured_on}
+    lines = [json.dumps(head, ensure_ascii=False)[:-1] + ', "documents": {']
+    items = sorted(notes.items())
+    for i, (k, v) in enumerate(items):
+        lines.append(json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False)
+                     + ("," if i < len(items) - 1 else ""))
+    lines.append("}}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return len(items)
+
+
 def main(argv: "list[str] | None" = None) -> int:
     # 좁은 콘솔 인코딩(Windows cp949 등)에서 출력이 죽지 않게 한다 — 아래 요약의 em-dash
     # 한 글자가 cp949 에서 UnicodeEncodeError 를 낸다. findings_facets_refresh.py 와 동형.
@@ -1065,6 +1111,8 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--skip-gmp-cert", action="store_true")
     ap.add_argument("--detail-en-out", type=Path, default=DEFAULT_DETAIL_EN_OUT)
     ap.add_argument("--skip-detail-en", action="store_true")
+    ap.add_argument("--ncr-out", type=Path, default=DEFAULT_NCR_OUT)
+    ap.add_argument("--skip-ncr", action="store_true")
     args = ap.parse_args(argv)
 
     if not args.supabase_url or not args.supabase_anon_key:
@@ -1162,6 +1210,14 @@ def main(argv: "list[str] | None" = None) -> int:
             log(f"영문 483 상세: 지적 {n_det:,}건 ({args.detail_en_out})")
         except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
             log(f"영문 483 상세 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
+
+    if not args.dry_run and not args.skip_ncr:
+        try:
+            n_ncr = write_ncr_notes(args.ncr_out, fetch_ncr_documents(base_url, args.supabase_anon_key),
+                                    payload["measured_on"])
+            log(f"부적합 문서 개수: 문서 {n_ncr:,}건 ({args.ncr_out})")
+        except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
+            log(f"부적합 문서 개수 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
 
     log(f"문서 {len(docs):,}건 · 지적 {payload['totals']['findings']:,}건")
     log(f"MFDS 실사자 표 보강 문서 {mfds_enriched:,}건")

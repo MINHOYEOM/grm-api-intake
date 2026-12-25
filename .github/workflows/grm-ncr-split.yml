@@ -1,0 +1,94 @@
+name: GRM NCR Split
+
+# [2026-12-25] EU·MHRA GMP 부적합 문서에 한 줄로 담긴 지적을 결함별 줄로 바꾼다(backfill_ncr_split.py).
+# 나눌 자리·분류·번역은 docs/specs/ncr_split_1225.json 에 사람이 정한 것만 쓴다.
+#   · mode=preview(기본) — 아무것도 쓰지 않는다.
+#   · mode=apply — 새 줄을 넣고 옛 줄을 숨긴다(지우지 않음). main 에서 띄운 실행만.
+#   · mode=rollback — 옛 줄을 다시 보이고 새 줄을 숨긴다(지우지 않음). main 에서 띄운 실행만.
+# apply 순서: 마이그레이션 212 적용 → GRM Findings Docs 갱신(개수·나머지 글이 web/data/ncr_doc_notes.json 에 실림)
+#   → 이 워크플로 apply → GRM Findings Docs 갱신. 앞 두 단계가 없으면 도구가 문서마다 막는다.
+# 트리거는 workflow_dispatch 뿐이다. 입력은 env 로만 받는다(셸 본문 직접 삽입 금지).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview(기본) = 쓰기 없음 · apply = 나누기 · rollback = 되돌리기'
+        type: choice
+        options: [preview, apply, rollback]
+        default: preview
+      doc_ids:
+        description: '선택: 문서 id 목록(쉼표). 비우면 표의 나눌 문서 전부.'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncr-split
+  cancel-in-progress: false
+
+jobs:
+  split:
+    name: 부적합 문서 나누기 (미리보기 기본)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Guard writes to main
+        env:
+          IN_MODE: ${{ inputs.mode }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          if [ "${IN_MODE}" != "preview" ] && [ "${REF_NAME}" != "refs/heads/main" ]; then
+            echo "::error::쓰기는 main 에서 띄운 실행만 허용한다(현재 ref: ${REF_NAME})."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run NCR split
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_DOC_IDS: ${{ inputs.doc_ids }}
+        run: |
+          set -euo pipefail
+          python backfill_ncr_split.py "--mode=${IN_MODE}" "--doc-ids=${IN_DOC_IDS}" --report-path ncr_split_report.json
+
+      - name: Write step summary
+        if: always()
+        run: |
+          {
+            echo "### GRM NCR Split"
+            if [ -f ncr_split_report.json ]; then
+              echo '```json'
+              head -c 60000 ncr_split_report.json
+              echo '```'
+            else
+              echo "ncr_split_report.json 미생성 — 자격증명·조회 실패."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ncr-split-report-${{ inputs.mode }}
+          path: ncr_split_report.json
+          retention-days: 90
+          if-no-files-found: warn

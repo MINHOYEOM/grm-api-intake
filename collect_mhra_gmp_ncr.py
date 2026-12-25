@@ -34,6 +34,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+import ncr_deficiencies
 from grm_common import log
 from collect_intake import (
     IntakeItem,
@@ -103,6 +104,8 @@ def _to_item(rec: MHRARecord) -> IntakeItem:
         # compute_modality 용 정규화 필드.
         "product_type": rec.product_type or "",
         "product_description": rec.operations or "",
+        # 원문이 결함을 번호로 나눠 적었고 그 수가 기관이 적은 개수와 같을 때만 ncr_items 가 생긴다.
+        **ncr_deficiencies.raw_fields(rec.nature),
     }
 
     return IntakeItem(

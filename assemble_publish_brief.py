@@ -1302,7 +1302,8 @@ def lint_false_absence_claims(cards: list[dict[str, Any]]) -> list[str]:
 
 
 _MASKED_MARK_GATE_FROM = "2026-11-09"
-_MASKED_MARK_RE = re.compile(r"\(b\)\(\d\)")
+# 처방약 조항 `503(b)(1)`(21 U.S.C. `353(b)(1)`)은 가림이 아니라 조항 번호다 — 이 둘만 뺀다.
+_MASKED_MARK_RE = re.compile(r"(?<!\b503)(?<!\b353)\(b\)\(\d\)|\(b\)\([02-9]\)")
 _MASKED_MARK_SLOTS = ("title_issue", "summary", "implication")
 _MASKED_MARK_LIST_SLOTS = ("key_facts", "checks")
 

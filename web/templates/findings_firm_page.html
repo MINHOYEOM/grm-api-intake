@@ -205,7 +205,7 @@
             <span class="ff-doc-dt">{{ d.published_date }}</span>
             <span class="ff-doc-ag">{{ agency_labels.get(d.agency, d.agency) }}</span>
             {%- set _nf = (d.findings | length) or d.n_findings or 0 %}
-            {%- if _nf %}<span class="ff-doc-n">{{ _("지적 {n}건", n=_nf) }}</span>{% endif %}
+            {%- if _nf %}<span class="ff-doc-n">{{ (d.get('stated_label') or {}).get(lang) or _("지적 {n}건", n=_nf) }}</span>{% endif %}
             {%- if d.categories %}<span class="ff-doc-cats">{{ d.categories[:2] | join(" · ") }}{% if d.categories | length > 2 %} {{ _("외 {n}건", n=(d.categories | length) - 2) }}{% endif %}</span>{% endif %}
           </span>
         {%- if d.slug %}

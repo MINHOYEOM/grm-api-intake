@@ -2731,20 +2731,42 @@
     }
     return d[a.length][b.length];
   }
+  // [12-25] 멀쩡한 낱말은 고치지 않는다 — 문장 50개 점검에서 9문장이 released→release·paint→point·There→thera 로 바뀌었다.
+  // 아는 낱말 = 사전 낱말 · 그 낱말의 꼴바꿈(operators·documented·rewritten) · 흔한 영어 낱말.
+  var COMMON = " about above after again against almost already although always among another around because been before began being below between beyond both cannot could doing during either enough every found further given having however later least might missing never often other others ought paint place rather right seven several shall should since still their theirs them then there these thing things think third those three through together toward towards under until using water wants where whether which while whole whose within without would write wrong years ";
+  function _knownWord(voc, w) {
+    if (voc[w] || COMMON.indexOf(" " + w + " ") >= 0) return true;
+    var has = function (x) { return x.length >= 4 && !!(voc[x] || (voc[x + "s"] && !/s$/.test(x))); };
+    var stems = function (x) {
+      var out = [x], m = /^(.+?)(ies|ied)$/.exec(x);
+      if (m) out.push(m[1] + "y");
+      m = /^(.+?)(ing|ed|es|ers|er|ors|or|ly|s)$/.exec(x);
+      if (m) {
+        out.push(m[1], m[1] + "e");
+        if (/(.)\1$/.test(m[1])) out.push(m[1].slice(0, -1));   // stopped → stop
+      }
+      return out;
+    };
+    var bare = w.replace(/^(?:re|un|non|pre|dis|mis)(?=[a-z]{4})/, "");
+    return stems(w).concat(bare !== w ? stems(bare) : []).some(has);
+  }
   function fixTypos(lk, q) {
     if (!lk) return "";
-    var voc = _vocab(lk), changed = false;
+    var voc = _vocab(lk), changed = 0, unknown = 0;
     var out = q.split(/(\s+)/).map(function (w) {
       var lw = w.toLowerCase();
-      if (!/^[a-z]{5,}$/.test(lw) || voc[lw]) return w;
+      if (!/^[a-z]{5,}$/.test(lw) || _knownWord(voc, lw)) return w;
+      unknown++;
       var max = lw.length >= 8 ? 2 : 1, best = "", bd = max + 1, bf = 0;
       Object.keys(voc).forEach(function (cand) {
         var dd = _dist(lw, cand, max);
         if (dd < bd || (dd === bd && voc[cand] > bf)) { bd = dd; best = cand; bf = voc[cand]; }
       });
-      if (best && bd <= max) { changed = true; return best; }
+      if (best && bd <= max) { changed++; return best; }
       return w;
     }).join("");
+    // 다섯 낱말부터는 문장으로 본다 — 모르는 낱말이 딱 하나일 때만 그 낱말을 오타로 고친다.
+    if (q.trim().split(/\s+/).length >= 5 && unknown > 1) return "";
     return changed ? out : "";
   }
   // [12-13] 여러 낱말 검색어가 0건이면 — 낱말을 줄여 **용어사전 표제어·동의어와 완전히 같은** 가장 긴 이어진
@@ -2816,6 +2838,7 @@
         if (!fixed) { d._info = alts.length ? { alts: alts } : null; return d; }
         var alts2 = named && named.alts.length ? named.alts : expandQuery(lk, fixed);
         return fetchRanked(page, fixed, alts2).then(function (d2) {
+          if (!d2.totals.findings) { d._info = null; return d; }   // 바꿔도 0건이면 바꿨다고 알리지 않는다
           d2._info = { fixed: fixed, from: q, alts: alts2 };
           return d2;
         });

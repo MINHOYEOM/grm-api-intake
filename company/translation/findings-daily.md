@@ -87,3 +87,12 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
   `gh run download <run> -n findings-detail-stale-<YYYY-MM-DD> -D <폴더>`. 아티팩트가 없으면 그날 stale 0 이다.
 - 번역은 `docs/specs/483_detail_translation_brief.md` 규칙대로 같은 파일에 `detail_text_ko` 를 더해
   `translations/detail_outbox/<같은 파일 이름>` 으로 낸다(원문·md5 는 고치지 않는다).
+
+## 483 새 상세(pending) — 이것도 이 작업의 절차 밖, 번역팀이 매주
+새로 들어온 483 은 표제만 이 일일 작업이 번역한다. 상세(`detail_text`·`detail_text_ko`)는 번역팀이 묶음을 받아 따로 낸다 —
+내지 않으면 화면에 규정 문구만 보인다(2026-11-12 이후 공개분이 그랬다).
+- 받기: 위와 같은 워크플로의 아티팩트 `findings-detail-pending-<YYYY-MM-DD>`(`A/`·`B/`·`C/`, 최신 게시일부터). 없으면 그날 대기 0 이다.
+- 번역·검사는 위와 같다. 파일 이름은 이미 있는 것과 겹치지 않게 앞에 날짜를 붙인다. 사람 이름은 영문·국문 모두 가린다.
+- 판독이 깨져 옮길 수 없는 행은 지어내지 말고 `translations/detail_hold.json` 배열에
+  `{"finding_id", "detail_text_md5", "reason"}` 을 더한다(md5 는 묶음의 `detail_text` 그대로). 원문이 고쳐지면 저절로 다시 대기로 잡힌다.
+- 들어온 지 7일이 넘은 행이 있으면 이슈 `[findings-detail-pending] …` 이 열린다.

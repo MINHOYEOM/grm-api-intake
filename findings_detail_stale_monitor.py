@@ -13,12 +13,20 @@
 breach. 기록이 3일치가 안 되면 판정하지 않는다(warming_up — 조용한 초록이 아니라 상태로 남긴다).
 기록은 워크플로가 Actions 캐시로 날마다 넘겨준다(`--history`). 캐시를 잃으면 다시 쌓는다(보고서에 표시).
 
+[2026-12-25] **새 상세 대기(pending)** 도 함께 센다. 국문 상세가 아예 없는 행은 stale 이 아니라서 이 감시에 잡히지
+않았고, 일일 번역은 표제만 한다 — 11-12 이후 공개된 483 의 상세가 한 건도 채워지지 않았는데 아무 경보도 없었다.
+저장된 관찰에 상세가 있는데 국문이 없는 행을 세고(`build_queue` 기본 모드 그대로), 들어온 지(`ingested_at`)
+`PENDING_DAYS` 일이 넘은 행이 하나라도 있으면 `pending.breaches` 에 싣는다. 이슈는 stale 과 따로 연다(종료 코드는
+stale 판정 그대로). 판독이 깨져 옮길 수 없다고 사람이 정한 행은 `translations/detail_hold.json` 에 적고 `held` 로
+따로 센다 — 원문 상세가 바뀌면(md5) 보류가 풀려 다시 대기로 잡힌다.
+
 계약: DB 쓰기 0. service-role 키는 보고서·로그에 넣지 않는다. 종료 코드 0 정상·warming_up / 1 breach·오류 /
 2 자격 증명 없음.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -27,6 +35,8 @@ from typing import Any
 
 STALE_DAYS = 3
 HISTORY_KEEP = 30
+PENDING_DAYS = 7
+HOLD_PATH = "translations/detail_hold.json"
 
 
 def count_stale(findings: list[dict[str, Any]], raws: list[dict[str, Any]]) -> dict[str, int]:
@@ -35,6 +45,43 @@ def count_stale(findings: list[dict[str, Any]], raws: list[dict[str, Any]]) -> d
     queue, stats = fde.build_queue(findings, raws, stale_only=True)
     return {"stale": len(queue), "junk_only_skipped": int(stats.get("junk_only_skipped", 0)),
             "stale_chars": int(stats.get("chars", 0)), "with_ko": len(findings)}
+
+
+def load_holds(path: str = HOLD_PATH) -> dict[str, str]:
+    """보류 목록 → {finding_id: 보류할 때의 원문 상세 md5}. 파일이 없으면 보류 없음, 형식이 틀리면 예외."""
+    p = Path(path)
+    if not p.is_file():
+        return {}
+    return {str(x["finding_id"]): str(x["detail_text_md5"]) for x in json.loads(p.read_text(encoding="utf-8"))}
+
+
+def split_held(queue: list[dict[str, Any]], holds: dict[str, str]) -> tuple[list[dict[str, Any]], int]:
+    """(번역할 대기열, 보류 행 수) — 보류는 원문 상세 md5 까지 같을 때만(순수 함수)."""
+    todo = [x for x in queue if holds.get(x["finding_id"])
+            != hashlib.md5(x["detail_text"].encode("utf-8")).hexdigest()]
+    return todo, len(queue) - len(todo)
+
+
+def evaluate_pending(findings: list[dict[str, Any]], raws: list[dict[str, Any]], today: date,
+                     holds: dict[str, str], *, days: int = PENDING_DAYS) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """(새 상세 대기 판정, 번역할 대기열) — 대기열은 export 의 pending 과 같은 함수(순수 함수)."""
+    import findings_detail_export as fde
+    queue, stats = fde.build_queue(findings, raws)
+    todo, held = split_held(queue, holds)
+    came = {str(f["finding_id"]): str(f.get("ingested_at") or "")[:10] for f in findings}
+    cutoff = (today - timedelta(days=days)).isoformat()
+    # 들어온 날을 모르는 행("")도 늦은 것으로 센다 — 조용히 빠지지 않게.
+    overdue = [came[x["finding_id"]] for x in todo if came[x["finding_id"]] < cutoff]
+    out: dict[str, Any] = {"pending": len(todo), "chars": sum(len(x["detail_text"]) for x in todo), "held": held,
+                           "no_stored_detail": int(stats["no_detail"]), "ambiguous": int(stats["ambiguous"]),
+                           "overdue": len(overdue), "oldest_ingested": min(overdue, default=None), "breaches": []}
+    if overdue:
+        out["breaches"].append({
+            "code": "detail-pending-overdue", "value": len(overdue),
+            "message": (f"들어온 지 {days}일이 넘었는데 상세가 비어 있는 483 지적 {len(overdue)}행 — 화면에는 표제만 "
+                        "보입니다. 아티팩트의 원문 묶음을 번역해 `translations/detail_outbox/` 로 내 주세요."),
+        })
+    return out, todo
 
 
 def merge_history(history: list[dict[str, Any]], today: date, counts: dict[str, int]) -> list[dict[str, Any]]:
@@ -105,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--today", help="기준일 YYYY-MM-DD(기본: 오늘 UTC).")
     p.add_argument("--export-dir", help="stale 행이 있으면 재번역 원문 묶음(R-*.json)을 이 폴더에 쓴다 — "
                                         "findings_detail_export --mode stale 과 같은 함수(아티팩트용, 2026-11-26).")
+    p.add_argument("--pending-export-dir", help="국문 상세가 없는 행의 원문 묶음(A·B·C)을 이 폴더에 쓴다(보류 제외).")
     p.add_argument("--supabase-url")
     p.add_argument("--service-role-key")
     args = p.parse_args(argv)
@@ -120,7 +168,10 @@ def main(argv: list[str] | None = None) -> int:
     today = date.fromisoformat(args.today) if args.today else datetime.now(timezone.utc).date()
     history, had_history = _load_history(args.history)
     try:
-        findings, raws = fde.fetch_inputs(_normalize_base_url(creds[0]), creds[1], "stale")
+        base = _normalize_base_url(creds[0])
+        findings, raws = fde.fetch_inputs(base, creds[1], "stale")
+        fresh = fde.fetch_findings(base, creds[1], "pending")
+        pending, todo = evaluate_pending(fresh, raws, today, load_holds())
     except Exception as exc:  # noqa: BLE001 — 키를 싣지 않게 예외 타입만
         report = {"status": "error", "date": today.isoformat(), "breaches": [],
                   "errors": [f"fetch failed ({type(exc).__name__})"]}
@@ -128,6 +179,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         report, new_history = run(findings, raws, history, today)
         report["errors"] = []
+        report["pending"] = pending
+        if args.pending_export_dir and todo:
+            pending["shards"] = fde.write_shards(todo, Path(args.pending_export_dir))
         if args.export_dir and int(report.get("stale") or 0) > 0:
             exported = fde.export_queue(findings, raws, Path(args.export_dir), "stale")
             report["export"] = {"dir": args.export_dir, "shards": exported["shards"]}

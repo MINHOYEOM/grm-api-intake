@@ -121,7 +121,8 @@ class ExportArtifactTest(unittest.TestCase):
         temp_dir = tempfile.TemporaryDirectory()
         self.addCleanup(temp_dir.cleanup)
         tmp = temp_dir.name
-        with patch.object(fde, "fetch_inputs", lambda base, key, mode: inputs):
+        with patch.object(fde, "fetch_inputs", lambda base, key, mode: inputs), \
+                patch.object(fde, "fetch_findings", lambda base, key, mode: []):
             m.main(["--supabase-url", self.URL, "--service-role-key", self.KEY, "--today", "2026-11-26",
                     "--output", os.path.join(tmp, "r.json"), "--export-dir", out])
         return tmp
@@ -165,6 +166,83 @@ class ExportArtifactTest(unittest.TestCase):
             with open(os.path.join(REPO, name), encoding="utf-8") as fh:
                 src = fh.read()
             self.assertIsNone(re.search(r"""["'](PATCH|POST|DELETE|PUT)["']|upsert|_patch_rows|_post_rows""", src), name)
+
+
+class PendingTest(unittest.TestCase):
+    """[2026-12-25] 국문 상세가 아예 없는 행 — 11-12 이후 공개분이 한 건도 채워지지 않았는데 경보가 없던 구멍."""
+
+    TITLE = "Procedures designed to prevent microbiological contamination are not established."
+    TODAY = date(2026, 12, 25)
+
+    def _data(self, *rows):
+        findings = [{"finding_id": i, "raw_signal_id": "r" + i, "published_date": "2026-12-01", "ingested_at": came,
+                     "finding_text": self.TITLE, "detail_text": None} for i, came, _ in rows]
+        raws = [{"raw_signal_id": "r" + i, "raw_json": {"fda_483_observations": [
+            {"number": "1", "deficiency": self.TITLE, "detail": det}]}} for i, _, det in rows]
+        return findings, raws
+
+    def test_overdue_rows_alarm_and_new_rows_do_not(self):
+        f, r = self._data(("a", "2026-12-02T19:00:00+00:00", "Specifically, A."),
+                          ("b", "2026-12-22T19:00:00+00:00", "Specifically, B."))
+        out, todo = m.evaluate_pending(f, r, self.TODAY, {})
+        self.assertEqual((out["pending"], out["overdue"], out["oldest_ingested"]), (2, 1, "2026-12-02"))
+        self.assertEqual([b["code"] for b in out["breaches"]], ["detail-pending-overdue"])
+        out, _ = m.evaluate_pending(f[1:], r, self.TODAY, {})
+        self.assertEqual((out["pending"], out["breaches"]), (1, []))
+
+    def test_seven_days_is_not_yet_overdue(self):
+        f, r = self._data(("a", "2026-12-18T00:00:00+00:00", "Specifically, A."))
+        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {})[0]["overdue"], 0)
+
+    def test_unknown_ingest_date_counts_as_overdue(self):
+        f, r = self._data(("a", None, "Specifically, A."))
+        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {})[0]["overdue"], 1)
+
+    def test_title_only_observation_is_counted_apart(self):
+        f, r = self._data(("a", "2026-12-02", ""))
+        out, todo = m.evaluate_pending(f, r, self.TODAY, {})
+        self.assertEqual((out["pending"], out["no_stored_detail"], out["breaches"], todo), (0, 1, [], []))
+
+    def test_hold_applies_only_while_source_is_unchanged(self):
+        import hashlib
+        f, r = self._data(("a", "2026-12-02", "Sp3c|f1cally ~~"))
+        md5 = hashlib.md5("Sp3c|f1cally ~~".encode()).hexdigest()
+        out, todo = m.evaluate_pending(f, r, self.TODAY, {"a": md5})
+        self.assertEqual((out["pending"], out["held"], out["breaches"], todo), (0, 1, [], []))
+        f, r = self._data(("a", "2026-12-02", "Specifically, readable now."))
+        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {"a": md5})[0]["overdue"], 1)
+
+    def test_main_reports_and_writes_pending_bundle_without_changing_exit_code(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        import findings_detail_export as fde
+        f, r = self._data(("a", "2026-12-02", "Specifically, A."))
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(fde, "fetch_inputs", lambda b, k, mode: ([], r)), \
+                patch.object(fde, "fetch_findings", lambda b, k, mode: f if mode == "pending" else []):
+            rep, out = os.path.join(tmp, "r.json"), os.path.join(tmp, "p")
+            code = m.main(["--supabase-url", ExportArtifactTest.URL, "--service-role-key", ExportArtifactTest.KEY,
+                           "--today", "2026-12-25", "--output", rep, "--pending-export-dir", out])
+            with open(rep, encoding="utf-8") as fh:
+                report = json.load(fh)
+            with open(os.path.join(out, "A", "A-0001.json"), encoding="utf-8") as fh:
+                rows = json.load(fh)
+        self.assertEqual((code, report["pending"]["overdue"]), (0, 1))
+        self.assertEqual(sorted(rows[0]), ["detail_text", "finding_id", "finding_text_md5", "published_date"])
+
+    def test_repo_hold_file_is_well_formed(self):
+        for fid, md5 in m.load_holds(os.path.join(REPO, m.HOLD_PATH)).items():
+            self.assertTrue(fid)
+            self.assertRegex(md5, r"^[0-9a-f]{32}$")
+
+    def test_workflow_uploads_bundle_and_has_its_own_issue(self):
+        with open(WF, encoding="utf-8") as fh:
+            wf = fh.read()
+        self.assertIn("--pending-export-dir detail_pending_export", wf)
+        self.assertIn("name: findings-detail-pending-${{ steps.stamp.outputs.date }}", wf)
+        self.assertIn("const label = 'findings-detail-pending';", wf)
+        self.assertIn("if (!p) {", wf)
 
 
 class WorkflowContractTest(unittest.TestCase):

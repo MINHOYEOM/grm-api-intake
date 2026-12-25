@@ -4,6 +4,8 @@ name: GRM Findings Detail Stale Monitor
 # findings_detail_stale_monitor.py 가 findings_detail_export 의 stale 대기열과 **같은 함수**로 행 수를 센다.
 # stale > 0 인 상태가 3일 넘게 줄지 않으면 운영 이슈(label: findings-detail-stale)를 열고, 줄거나 0 이 되면 닫는다.
 # stale 행이 있으면 재번역 원문 묶음(R-*.json)을 아티팩트 `findings-detail-stale-<날짜>`(7일)로 올린다.
+# [2026-12-25] 국문 상세가 아예 없는 행(pending)도 센다 — 들어온 지 7일이 넘은 행이 있으면 이슈
+# (label: findings-detail-pending)를 따로 열고, 원문 묶음(A·B·C)을 아티팩트 `findings-detail-pending-<날짜>`(7일)로 올린다.
 # 번역(국문 작성)은 하지 않는다 — 번역팀이 아티팩트를 받아 국문을 채워 detail_outbox PR 로 낸다.
 #
 # 일별 기록은 Actions 캐시로 넘긴다(키는 실행마다 새로, 복원은 최신). ★cache 는 job 이 성공해야 저장되므로
@@ -58,7 +60,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python findings_detail_stale_monitor.py --history detail_stale_history.json --output detail_stale_report.json --export-dir detail_stale_export
+        run: python findings_detail_stale_monitor.py --history detail_stale_history.json --output detail_stale_report.json --export-dir detail_stale_export --pending-export-dir detail_pending_export
 
       # [2026-11-26] stale 행이 있으면 재번역 원문 묶음(R-*.json, findings_detail_export --mode stale 과 같은 함수)을
       # 아티팩트로 올린다 — 서비스 키 없는 번역 세션이 `gh run download <run> -n findings-detail-stale-<날짜>` 로 받는다.
@@ -74,6 +76,15 @@ jobs:
         with:
           name: findings-detail-stale-${{ steps.stamp.outputs.date }}
           path: detail_stale_export/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload pending detail source (if any)
+        if: always() && hashFiles('detail_pending_export/**/*.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: findings-detail-pending-${{ steps.stamp.outputs.date }}
+          path: detail_pending_export/
           retention-days: 7
           if-no-files-found: ignore
 
@@ -152,3 +163,44 @@ jobs:
                 issue_number: issue.number, state: 'closed' });
               core.notice(`이슈 #${issue.number} 자동 종료`);
             }
+
+      - name: Open, update or close pending-detail issue
+        if: always()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            let r = {};
+            try { r = JSON.parse(fs.readFileSync('detail_stale_report.json', 'utf8')); } catch (e) { r = {}; }
+            const p = r.pending;
+            // 세지 못한 날은 열지도 닫지도 않는다 — 오류 알림은 위 stale 이슈가 맡는다.
+            if (!p) { core.notice('새 상세 대기를 세지 못했습니다'); return; }
+            const title = '[findings-detail-pending] 483 상세가 비어 있는 지적이 쌓였습니다';
+            const label = 'findings-detail-pending';
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+            const { data: open } = await github.rest.issues.listForRepo({ ...repo, state: 'open', labels: label, per_page: 20 });
+            const existing = open.find(i => i.title === title);
+            if (!p.breaches.length) {
+              if (existing) {
+                await github.rest.issues.createComment({ ...repo, issue_number: existing.number,
+                  body: `7일 넘게 비어 있는 상세가 없어 자동으로 닫습니다 (실행 ${context.runId}).` });
+                await github.rest.issues.update({ ...repo, issue_number: existing.number, state: 'closed' });
+              }
+              return;
+            }
+            const body = p.breaches.map(b => `- \`${b.code}\` — ${b.message}`).join('\n')
+              + `\n- 대기 **${p.pending}**행(${p.chars}자) · 7일 넘음 **${p.overdue}**행(가장 오래된 것 ${p.oldest_ingested})`
+              + ` · 보류 ${p.held}행 · 저장된 상세 없음 ${p.no_stored_detail}행`
+              + `\n\n검사일: ${r.date} · 실행: ${context.runId} · 아티팩트 \`findings-detail-pending-${r.date}\``
+              + `\n워크플로 \`grm-findings-detail-stale-monitor.yml\` · 7일 넘은 행이 없어지면 자동으로 닫힙니다.`;
+            if (existing) {
+              await github.rest.issues.update({ ...repo, issue_number: existing.number, body });
+              return;
+            }
+            try { await github.rest.issues.getLabel({ ...repo, name: label }); }
+            catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({ ...repo, name: label, color: 'd93f0b',
+                description: '483 상세가 비어 있는 지적 적체' });
+            }
+            await github.rest.issues.create({ ...repo, title, body, labels: [label], assignees: [context.repo.owner] });

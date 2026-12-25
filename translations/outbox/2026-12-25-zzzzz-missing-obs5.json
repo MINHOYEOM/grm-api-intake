@@ -919,7 +919,7 @@
  {
   "finding_id": "finding-274197204d6cb4e506eb6734",
   "finding_text": "During an aseptic filling process we observed fill room operators with face covers that did not cover all of their face such that a small part of their face could be seen and exposed to the aseptic filling operations.",
-  "finding_text_ko": "무균 충전 공정 중 실사관은 충전실 작업자가 착용한 얼굴 가리개가 얼굴 전체를 덮지 않아 얼굴의 일부가 보이고 무균 충전 작업에 노출된 것을 관찰했다.",
+  "finding_text_ko": "무균 충전 공정 중 실사관은 충전실 작업자가 착용한 얼굴 가리개가 얼굴 전체를 덮지 않아 얼굴의 작은 일부가 보이고 무균 충전 작업에 노출된 것을 관찰했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -989,7 +989,7 @@
  {
   "finding_id": "finding-84393d25e3bf9d65bbfc30cb",
   "finding_text": "The offsite cold storage facility used for storage of pancreas glands was last audited by the firm on August 10, 1994.",
-  "finding_text_ko": "췌장 조직 보관에 사용하는 외부 냉장 보관 시설은 귀사가 1994년 8월 10일에 마지막으로 감사했다.",
+  "finding_text_ko": "췌장 조직 보관에 사용하는 외부 저온 보관 시설은 귀사가 1994년 8월 10일에 마지막으로 감사했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -1073,14 +1073,14 @@
  {
   "finding_id": "finding-cf3605f31584d90abcc281ab",
   "finding_text": "Firm does not monitor the temperature of the outsourced company trucks that transfer pancreas glands from cold storage facility to SPL.",
-  "finding_text_ko": "귀사는 냉장 보관 시설에서 SPL로 췌장 조직을 운송하는 외주 업체 트럭의 온도를 모니터링하지 않는다.",
+  "finding_text_ko": "귀사는 저온 보관 시설에서 SPL로 췌장 조직을 운송하는 외주 업체 트럭의 온도를 모니터링하지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
  {
   "finding_id": "finding-5dd7f7cf10f2f4d06836e38b",
   "finding_text": "No holding time studies have been conducted to date on pancreas glands in quarantine at the cold storage facility to evaluate the maximum hold time.",
-  "finding_text_ko": "최대 보관 시간을 평가하기 위한, 냉장 보관 시설에서 격리 중인 췌장 조직의 보관 시간 시험을 지금까지 하지 않았다.",
+  "finding_text_ko": "최대 보관 시간을 평가하기 위한, 저온 보관 시설에서 격리 중인 췌장 조직의 보관 시간 시험을 지금까지 하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

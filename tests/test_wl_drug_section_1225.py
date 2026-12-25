@@ -81,7 +81,15 @@ class DrugSectionTest(unittest.TestCase):
                    + "Drug Listing Violations " + LISTING + END)
         for row in out[2:]:
             self.assertIn(row["category_code"], fe._WL_SECTION_CATEGORIES)
-        self.assertEqual("regulatory_reporting", out[4]["category_code"])
+        self.assertEqual(["labeling_packaging", "labeling_packaging", "regulatory_reporting"], [r["category_code"] for r in out[2:]])
+
+    def test_the_same_kind_of_violation_gets_one_category(self):
+        """[2026-12-26] 502(ee) 허위표시와 미승인 신약이 '기타'로 빠지지 않는다."""
+        ee = "“Balm A” is misbranded under section 502(ee) of the FD&C Act because it does not comply with section 505G. "
+        for heading, body in (("Unapproved New Drug Violations ", DRUG), ("Misbranded Drug Violations ", ee),
+                              ("Unapproved New Drug and Misbranding Violations ", DRUG + ee)):
+            with self.subTest(heading):
+                self.assertEqual("labeling_packaging", rows(GMP + heading + body + END)[2]["category_code"])
 
     def test_the_same_words_inside_a_sentence_do_not_split(self):
         out = rows(GMP + "We also reviewed Misbranding Violations described in our earlier letter. " + END)

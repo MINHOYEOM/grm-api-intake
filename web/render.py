@@ -3505,6 +3505,29 @@ def _glossary_case_count(case: "dict[str, Any] | None") -> int:
 _GLOSSARY_SOURCE_AGENCY_EN = {"식품의약품안전처": "MFDS"}
 
 
+def _drop_ko_source_note(part: str) -> str:
+    """영문 출처 한 토막에서 **우리가 덧붙인 한국어 메모**만 뺀다(문서 이름·조항·쪽수는 그대로).
+
+    '§1.2 Scope(용어집 정의 조항 없음, 범위 서술)' 처럼 문서 이름이 아닌 설명이 영문 화면에
+    남아 있었다. 「」 가 든 토막은 한국어 문서·법령의 실제 이름이라 손대지 않는다. 괄호는 쉼표로
+    나눠 한글이 든 칸만 빼고, 줄표 뒤나 마침표 뒤의 한국어 설명은 통째로 뺀다."""
+    if "「" in part or not _HANGUL_RE.search(part):
+        return part
+
+    def _paren(m: "re.Match[str]") -> str:
+        if not _HANGUL_RE.search(m.group(2)):
+            return m.group(0)
+        keep = [x for x in m.group(2).split(", ") if not _HANGUL_RE.search(x)]
+        return f"{m.group(1)}({', '.join(keep)})" if keep else ""
+
+    part = re.sub(r"(\s*)\(([^()]*)\)", _paren, part)
+    first = _HANGUL_RE.search(part)
+    if first:  # 첫 한글 바로 앞의 줄표·마침표에서 끊는다(그 앞의 표제어·쪽수는 남는다).
+        cuts = [m.start() for m in re.finditer(r" — |(?<=[)'])\. ", part[:first.start()])]
+        part = part[:cuts[-1]] if cuts else part
+    return part.strip()
+
+
 def _glossary_source_for_lang(source: str, lang: str) -> "tuple[str, bool]":
     """영어 트리의 출처 문자열 1개 → (표시 문자열, 한국어 원문이 남아 있는가).
 
@@ -3514,7 +3537,7 @@ def _glossary_source_for_lang(source: str, lang: str) -> "tuple[str, bool]":
     """
     if lang == DEFAULT_LANG:
         return source, False
-    text = source
+    text = "; ".join(filter(None, map(_drop_ko_source_note, source.split("; "))))
     for ko, en in _GLOSSARY_SOURCE_AGENCY_EN.items():
         text = text.replace(ko, en)
     return text, bool(_HANGUL_RE.search(text))

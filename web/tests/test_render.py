@@ -19518,6 +19518,23 @@ class WebEnGlossaryTest(unittest.TestCase):
         cls.dir = cls.out / "en" / "glossary"
 
     # ── 데이터 ──────────────────────────────────────────────────────────────
+    def test_english_source_drops_our_korean_notes_but_keeps_document_names(self):
+        """[2026-12-26] 영문 출처에는 실제 문서·법령 이름만 한국어로 남는다 — 우리가 덧붙인 설명은 뺀다."""
+        f = render._glossary_source_for_lang
+        for src, want in (
+                ("ICH Q13 (2022), §1.2 Scope(용어집 정의 조항 없음, 범위 서술); §2.1 Different Modes of CM",
+                 "ICH Q13 (2022), §1.2 Scope; §2.1 Different Modes of CM"),
+                ("ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Shelf Life (p.75). 종전 Q1A(R2) 는 Q1 으로 대체됨",
+                 "ICH Q1 (2026-11-17) §16 Glossary — Shelf Life (p.75)")):
+            self.assertEqual(f(src, "en"), (want, False))
+            self.assertEqual(f(src, "ko"), (src, False))
+        law = "「약사법」 제39조제1항(위해의약품등의 회수)"
+        self.assertEqual(f(law, "en"), (law, True))
+        left = [(t["id"], p) for t in self.terms for p in f(t["definition_source"], "en")[0].split("; ")
+                if re.search(r"[가-힣]", p) and "「" not in p
+                and not re.match(r"의약품 (제조 및 품질관리에 관한 규정|등의 안전에 관한 규칙)", p)]
+        self.assertEqual(left, [])
+
     def test_every_term_has_english_definition(self):
         """빠짐이 있으면 그 페이지만 한국어가 된다 — 부분 영어를 만들지 않는다."""
         self.assertGreater(len(self.terms), 200)
@@ -19585,7 +19602,7 @@ class WebEnGlossaryTest(unittest.TestCase):
         """거르지 않는 대신 **밝힌다** — 밝히지 않으면 번역 누락으로 읽힌다."""
         idx = (self.dir / "index.html").read_text(encoding="utf-8")
         n = sum(1 for t in self.terms
-                if re.search(r"[가-힣]", t.get("definition_source") or "")
+                if render._glossary_source_for_lang(t.get("definition_source") or "", "en")[1]  # 화면에 남는 값
                 or any(re.search(r"[가-힣]", str(r)) for r in (t.get("reg_refs") or [])))
         self.assertGreater(n, 0, "이 가드가 아무것도 안 지킨다")
         self.assertIn(f"For {n:,} of these terms", idx.replace(",", ",")) if n >= 1000 \
@@ -22390,10 +22407,12 @@ class WebSitePromoTest(unittest.TestCase):
         cls.js = (WEB_DIR / "assets" / "site-promo.js").read_text(encoding="utf-8")
         cls.cfg = json.loads((WEB_DIR / "assets" / "site-promo.json").read_text(encoding="utf-8"))
 
-    def _run(self, lang, now, store=None, click=None, pathname=None, box=None):
+    def _run(self, lang, now, store=None, click=None, pathname=None, box=None, width=None):
         if not self.NODE:
             self.skipTest("node 없음")
         env = dict(os.environ)
+        if width is not None:
+            env["PROMO_WIDTH"] = str(width)
         if click is not None:
             env["PROMO_CLICK"] = str(click)
         if box is not None:
@@ -22496,12 +22515,16 @@ class WebSitePromoTest(unittest.TestCase):
 
     def test_korean_card_waits_while_a_subscribe_box_is_on_screen(self):
         """국문 카드와 구독 칸은 같은 질문지를 말한다 — 칸이 보이면 기다렸다가 칸이 나간 뒤 뜨고, 다시 보이면 비킨다.
-        칸이 없는 페이지와 영문 카드는 종전대로 바로 뜬다."""
+        칸이 없는 페이지와 넓은 화면의 영문 카드는 종전대로 바로 뜬다. 휴대폰 폭에서는 영문 카드가 이메일 칸을
+        덮었으므로(2026-12-25 실측 390px) 국문과 같이 비킨다."""
         now = "2026-12-23T00:00:00Z"
         self.assertEqual(self._run("ko", now, box=[1, 1, 0, 1, 0])["steps"], ["none", "none", "shown", "aside", "shown"])
         self.assertEqual(self._run("ko", now, box=[0, 1])["steps"], ["shown", "aside"])
         self.assertTrue(self._run("ko", now)["rendered"])
         self.assertEqual(self._run("en", now, box=[1, 0, 1])["steps"], ["shown", "shown", "shown"])
+        self.assertEqual(self._run("en", now, box=[1, 1, 0, 1, 0], width=390)["steps"],
+                         ["none", "none", "shown", "aside", "shown"])
+        self.assertTrue(self._run("en", now, width=390)["rendered"])
 
     def test_korean_card_questions_and_case_link_come_from_the_checklist(self):
         sheet = json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))

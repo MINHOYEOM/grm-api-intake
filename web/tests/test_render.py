@@ -255,6 +255,7 @@ def _build_single(out: pathlib.Path, *, doc_pages: bool = _DOC_PAGES_IN_TESTS) -
 # 설명·안전장치는 shared_site_build.py 참조. 결정론 시험처럼 두 번 짓는 것 자체를 보는 곳은 쓰지 않는다.
 sys.path.insert(0, str(TESTS_DIR))
 import shared_site_build  # noqa: E402
+import golden_assets  # noqa: E402
 
 
 def _build_single_shared(out: pathlib.Path, *, doc_pages: bool = _DOC_PAGES_IN_TESTS) -> None:
@@ -1007,7 +1008,7 @@ class WebRenderGoldenTest(unittest.TestCase):
         _build_resources_shared(cls.resources)
 
     def _assert_golden(self, built_root: pathlib.Path, rel: str, golden_name: str):
-        built = (built_root / rel).read_bytes()
+        built = golden_assets.mask((built_root / rel).read_bytes(), built_root)   # 해시 검증 뒤 자리표
         gpath = GOLDEN_DIR / golden_name
         self.assertTrue(gpath.exists(), f"골든 누락: {golden_name} (먼저 --freeze)")
         golden = gpath.read_bytes()
@@ -13408,6 +13409,10 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
         self.assertGreater(extra_total, 100)
 
 
+def _freeze_one(root: pathlib.Path, rel: str, name: str) -> None:
+    (GOLDEN_DIR / name).write_bytes(golden_assets.mask((root / rel).read_bytes(), root))
+
+
 def freeze() -> None:
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_freeze_"))
@@ -13418,13 +13423,13 @@ def freeze() -> None:
         _build_multi(multi, tmp)
         _build_resources(resources)
         for rel, name in SINGLE_GOLDENS:
-            shutil.copyfile(single / rel, GOLDEN_DIR / name)
+            _freeze_one(single, rel, name)
             print(f"  froze {name}")
         for rel, name in MULTI_GOLDENS:
-            shutil.copyfile(multi / rel, GOLDEN_DIR / name)
+            _freeze_one(multi, rel, name)
             print(f"  froze {name}")
         for rel, name in RESOURCE_GOLDENS:
-            shutil.copyfile(resources / rel, GOLDEN_DIR / name)
+            _freeze_one(resources, rel, name)
             print(f"  froze {name}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

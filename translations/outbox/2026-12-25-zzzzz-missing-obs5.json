@@ -219,7 +219,7 @@
  {
   "finding_id": "finding-e35ed8093609ee331aa8f126",
   "finding_text": "We observed visible particles inside the air return duct from the observation window in front of aseptic fill room #FF2-016.",
-  "finding_text_ko": "실사관은 무균 충전실 #FF2-016 앞 관찰창에서 공기 환기 덕트 안에 있는 육안으로 보이는 미립자를 관찰했다.",
+  "finding_text_ko": "실사관은 무균 충전실 #FF2-016 앞 관찰창에서 공기 리턴 덕트 안에 있는 육안으로 보이는 미립자를 관찰했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -289,7 +289,7 @@
  {
   "finding_id": "finding-47a41e9d4cea7a688261fd3e",
   "finding_text": "In December of 2006 the firm recognized a trend in BPD code [redacted] (Collection Site Set-Up Daily Function Check Form Incorrect/Incomplete) errors.",
-  "finding_text_ko": "2006년 12월 회사는 BPD 코드 [redacted](채혈 장소 설치 일일 기능 점검표 오기재·미완성) 오류의 추세를 인지했다.",
+  "finding_text_ko": "2006년 12월 귀사는 BPD 코드 [redacted](채혈 장소 설치 일일 기능 점검표 오기재·미완성) 오류의 추세를 인지했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -324,14 +324,14 @@
  {
   "finding_id": "finding-57a3ea605b5e8d7766187478",
   "finding_text": "The firm did not investigate significant variations in internal standard (IS) response across different studies consistently using criteria defined in SOP 100AB009 and SOP 100AB016.",
-  "finding_text_ko": "회사는 여러 시험에서 나타난 내부표준(IS) 반응의 유의한 변동을, SOP 100AB009와 SOP 100AB016에 정한 기준으로 일관되게 조사하지 않았다.",
+  "finding_text_ko": "귀사는 여러 시험에서 나타난 내부표준(IS) 반응의 유의한 변동을, SOP 100AB009와 SOP 100AB016에 정한 기준으로 일관되게 조사하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
  {
   "finding_id": "finding-84a99066e5426abd2a2f4aec",
   "finding_text": "Your Quality unit failed to perform thorough and/or adequate laboratory investigations (identified by firm as event or incident) as required by the control procedure 100ABO014, Version 4, Laboratory Event Management, Effective date: 23Jun2025; to ensure the appropriate root cause, propose adequate corrective / preventive actions, scientific justification to invalidate original result and management of events for any bioanalytical phase of method validation/study sample analysis, which may impact the quality and integrity of the results.",
-  "finding_text_ko": "귀사 품질부서는 관리 절차 100ABO014, Version 4, Laboratory Event Management(시행일 23Jun2025)가 요구하는 실험실 조사(회사는 이벤트 또는 사건으로 부름)를 철저하고 적절하게 수행하지 않았다. 이 절차는 적절한 근본원인 확인, 충분한 시정·예방조치 제안, 원래 결과를 무효로 하는 과학적 타당성, 그리고 결과의 품질과 완전성에 영향을 줄 수 있는 시험법 밸리데이션·시험 검체 분석의 모든 생체시료 분석 단계의 이벤트 관리를 보장하기 위한 것이다.",
+  "finding_text_ko": "귀사 품질부서는 관리 절차 100ABO014, Version 4, Laboratory Event Management(시행일 23Jun2025)가 요구하는 실험실 조사(귀사는 이벤트 또는 사건으로 부름)를 철저하고 적절하게 수행하지 않았다. 이 절차는 적절한 근본원인 확인, 충분한 시정·예방조치 제안, 원래 결과를 무효로 하는 과학적 타당성, 그리고 결과의 품질과 완전성에 영향을 줄 수 있는 시험법 밸리데이션·시험 검체 분석의 모든 생체시료 분석 단계의 이벤트 관리를 보장하기 위한 것이다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -373,7 +373,7 @@
  {
   "finding_id": "finding-127080e13f755b7c21f00f9f",
   "finding_text": "The firm's investigation into [redacted] process interruptions for VIGIV bulk lots [redacted] was inadequate.",
-  "finding_text_ko": "VIGIV 벌크 로트 [redacted]의 [redacted] 공정 중단에 대한 회사의 조사가 미흡했다.",
+  "finding_text_ko": "VIGIV 벌크 로트 [redacted]의 [redacted] 공정 중단에 대한 귀사의 조사가 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -709,7 +709,7 @@
  {
   "finding_id": "finding-44801e4a620ef01666820746",
   "finding_text": "The sterility and endotoxin testing performed for 1123MIBG does not represent the final filled containers in that the sterility test sample is taken from the [redacted].",
-  "finding_text_ko": "1123MIBG에 대해 수행한 무균시험과 엔도톡신 시험은 무균시험 검체를 [redacted]에서 채취하므로 최종 충전 용기를 대표하지 않는다.",
+  "finding_text_ko": "I123MIBG에 대해 수행한 무균시험과 엔도톡신 시험은 무균시험 검체를 [redacted]에서 채취하므로 최종 충전 용기를 대표하지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -835,7 +835,7 @@
  {
   "finding_id": "finding-59e6776256437a9532803e5f",
   "finding_text": "Deviation investigations and CAPA implementations are inadequate.",
-  "finding_text_ko": "일탈 조사와 시정·예방조치(CAPA) 이행이 부적절하다.",
+  "finding_text_ko": "일탈 조사와 시정 및 예방조치(CAPA) 이행이 부적절하다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -884,7 +884,7 @@
  {
   "finding_id": "finding-af074f7162dc3cc4b8db6e7c",
   "finding_text": "Your outsourcing facility has not submitted a report to FDA identifying a product compounded during the previous six months as required by section 503B(b)(2)(A).",
-  "finding_text_ko": "귀사의 아웃소싱 시설은 503B(b)(2)(A)항이 요구하는 대로 지난 6개월간 조제한 제품을 밝히는 보고서를 FDA에 제출하지 않았다.",
+  "finding_text_ko": "귀사의 아웃소싱 시설은 503B(b)(2)(A)항이 요구하는, 지난 6개월간 조제한 제품을 밝히는 보고서를 FDA에 제출하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -1115,7 +1115,7 @@
  {
   "finding_id": "finding-cac0292e269758470c2901a1",
   "finding_text": "There has been no test method verification performed for the reported USP test methods, Nitrogen Determination, Protein and Total Aerobic Microbial Count, employed in testing of Heparin Sodium USP and Heparin-Crude materials, to show that the methods are suitable under actual conditions use.",
-  "finding_text_ko": "Heparin Sodium USP와 Heparin-Crude 물질의 시험에 사용하는 USP 시험방법인 질소 정량법, 단백질, 총호기성미생물수 시험이 실제 사용 조건에서 적합함을 보여 주는 시험방법 베리피케이션을 수행하지 않았다.",
+  "finding_text_ko": "Heparin Sodium USP와 Heparin-Crude 물질의 시험에 사용한다고 보고된 USP 시험방법인 질소 정량법, 단백질, 총호기성미생물수 시험이 실제 사용 조건에서 적합함을 보여 주는 시험방법 베리피케이션을 수행하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },
@@ -1129,7 +1129,7 @@
  {
   "finding_id": "finding-d339b8253763eff6ecfe2741",
   "finding_text": "Heparin Crude lots [redacted] received 8/06 from vendor [redacted] that includes material from an unacceptable workshop vendor were used in Heparin Sodium USP [redacted] marked to the USA.",
-  "finding_text_ko": "부적합 작업장(workshop) 공급업체의 물질이 포함된, 공급업체 [redacted]에서 8/06에 받은 Heparin Crude 로트 [redacted]가 USA로 표시된 Heparin Sodium USP [redacted]에 사용되었다.",
+  "finding_text_ko": "부적합 작업장(workshop) 공급업체의 물질이 포함된, 공급업체 [redacted]에서 8/06에 받은 Heparin Crude 로트 [redacted]가 USA로 표시된(marked) Heparin Sodium USP [redacted]에 사용되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

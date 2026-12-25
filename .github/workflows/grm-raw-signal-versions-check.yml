@@ -28,6 +28,9 @@ on:
       - 'web/migrations/*findings_ncr_documents*'
       - 'web/migrations/rollback/*findings_ncr_documents*'
       - 'tests/sql/findings_ncr_documents.sql'
+      - 'web/migrations/*firm_key_split*'
+      - 'web/migrations/rollback/*firm_key_split*'
+      - 'tests/sql/firm_key_split.sql'
       - '.github/workflows/grm-raw-signal-versions-check.yml'
   workflow_dispatch:
 permissions:
@@ -92,3 +95,9 @@ jobs:
         run: |
           sudo -u postgres createdb findings_ncr_documents_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_ncr_documents_test -f tests/sql/findings_ncr_documents.sql
+      # [214 2026-12-25] 이름만 같은 다른 회사 나누기 — 생성 열 식 바꾸기는 17 부터라(운영도 17) 이 검사만 17 로 돌린다.
+      - name: Check firm key split (214) in an isolated PostgreSQL 17 database
+        run: |
+          docker run -d --name pg17 -e POSTGRES_HOST_AUTH_METHOD=trust -v "$PWD:/w:ro" postgres:17
+          for i in $(seq 1 30); do docker exec pg17 psql -h 127.0.0.1 -U postgres -c 'select 1' >/dev/null 2>&1 && break; sleep 1; done
+          docker exec -w /w pg17 psql -h 127.0.0.1 -U postgres -X -v ON_ERROR_STOP=1 -f tests/sql/firm_key_split.sql

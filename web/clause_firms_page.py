@@ -32,9 +32,13 @@ from __future__ import annotations
 import html as _html
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 from typing import Any, Callable, Iterable
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from grm_findings import split_firm_key  # noqa: E402  이름만 같은 다른 회사(214)
 
 SCHEMA_VERSION = "grm-fda-citation-firms/v1"
 DATA_FILE = Path(__file__).resolve().parent / "data" / "fda_citation_firms.json"
@@ -110,7 +114,7 @@ def build_index(snapshot: "dict[str, Any] | None",
         if len({(f.get("country") or "").strip().upper() for f in fs}) != 1:
             continue
         for f in fs:
-            lk = loose_key(f["name"])
+            lk = split_firm_key(loose_key(f["name"]), f.get("fei") or "", f.get("country_name") or "")
             if lk:
                 idx.setdefault(lk, []).append(f)
     return idx

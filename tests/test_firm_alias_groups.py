@@ -33,6 +33,7 @@ def _seed() -> dict[str, str]:
     d.update(_seed_of(_SQL118))
     d.update(_seed_of(_SQL159))
     d.update(_seed_of(_SQL203))
+    del d["the wellness pharmacy"]   # 214 가 뺀다 — 이름만 같은 다른 회사
     return d
 
 
@@ -56,7 +57,7 @@ class AliasSeed(unittest.TestCase):
 
     def test_no_chains_no_self(self):
         d = grm_findings.FIRM_KEY_ALIASES
-        self.assertEqual(len(d), 88)   # 203 삼현제약 1행
+        self.assertEqual(len(d), 87)   # 203 삼현제약 1행, 214 가 1행 뺌
         for a, c in d.items():
             self.assertNotEqual(a, c)
             self.assertNotIn(c, d, f"체인 금지: {a} -> {c}")

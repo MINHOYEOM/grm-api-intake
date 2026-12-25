@@ -1,5 +1,5 @@
--- 214 EU·MHRA GMP 부적합 문서의 원문 칸 공개 읽기 — 화면에 기관이 적은 결함 개수("중대 2 · 주요 3")를 보이는 데 쓴다.
--- 가산만: 새 함수 하나. 표·행·정책·기존 함수 불변. 되돌리기 = rollback/214_findings_ncr_documents_down.sql
+-- 213 EU·MHRA GMP 부적합 문서의 원문 칸 공개 읽기 — 화면에 기관이 적은 결함 개수("중대 2 · 주요 3")를 보이는 데 쓴다.
+-- 가산만: 새 함수 하나. 표·행·정책·기존 함수 불변. 되돌리기 = rollback/213_findings_ncr_documents_down.sql
 --
 -- 왜: 이 문서들은 원문에 결함이 여러 건이라 적혀 있어도 화면은 "지적 1건"이다. 원문은 raw_signals 에만 있고 그 표는
 --     anon 에 닫혀 있다. 문서 정본 갱신(findings_docs_refresh.py)은 anon 키만 쓰므로 읽을 길이 필요하다.
@@ -34,7 +34,7 @@ as $$
 $$;
 
 comment on function public.findings_ncr_documents() is
-  'EU·MHRA GMP 부적합 문서의 공개 원문 칸 — 공개 지적이 있는 문서만. 결함 개수 표시용. (214, 2026-12-25)';
+  'EU·MHRA GMP 부적합 문서의 공개 원문 칸 — 공개 지적이 있는 문서만. 결함 개수 표시용. (213, 2026-12-25)';
 
 revoke all on function public.findings_ncr_documents() from public, anon, authenticated;
 grant execute on function public.findings_ncr_documents() to anon, authenticated, service_role;

@@ -5,7 +5,7 @@ name: GRM NCR Split
 #   · mode=preview(기본) — 아무것도 쓰지 않는다.
 #   · mode=apply — 새 줄을 넣고 옛 줄을 숨긴다(지우지 않음). main 에서 띄운 실행만.
 #   · mode=rollback — 옛 줄을 다시 보이고 새 줄을 숨긴다(지우지 않음). main 에서 띄운 실행만.
-# apply 순서: 마이그레이션 214 적용 → GRM Findings Docs 갱신(개수·나머지 글이 web/data/ncr_doc_notes.json 에 실림)
+# apply 순서: 마이그레이션 213 적용 → GRM Findings Docs 갱신(개수·나머지 글이 web/data/ncr_doc_notes.json 에 실림)
 #   → 이 워크플로 apply → GRM Findings Docs 갱신. 앞 두 단계가 없으면 도구가 문서마다 막는다.
 # 트리거는 workflow_dispatch 뿐이다. 입력은 env 로만 받는다(셸 본문 직접 삽입 금지).
 

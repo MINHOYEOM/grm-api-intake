@@ -1671,9 +1671,10 @@
       else inspSpot.hidden = true;
       meta.appendChild(inspSpot);
     }
+    meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
+    // 개수가 있는 EU·MHRA 문서만 같은 칸의 글을 바꾼다 — 칸은 늘지 않는다.
     var stated = statedLabel(head);
-    if (stated) meta.appendChild(el("span", "fnd-doc-count", stated));
-    else meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
+    if (stated) meta.lastChild.textContent = stated;
     // [FDA 483 실사관 표기] 값이 있을 때만 span 을 만든다(빈 라벨 금지). 기존 .fnd-doc-count
     // 클래스를 그대로 재사용해 신규 CSS 0(§ 최소화 원칙) — 시각적으로 동일한 보조 메타
     // 텍스트다. 이름은 textContent 로만 대입하므로 HTML 특수문자가 있어도 안전하게

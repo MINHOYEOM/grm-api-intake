@@ -87,8 +87,8 @@ jobs:
         run: |
           sudo -u postgres createdb firm_event_wl_link_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_event_wl_link_test -f tests/sql/firm_event_wl_link.sql
-      # [214 2026-12-25] 부적합 문서 원문 칸 공개 읽기 — 공개 지적이 있는 문서만·칸·권한·되돌리기.
-      - name: Check non-compliance document notes (214) in an isolated PostgreSQL database
+      # [213 2026-12-25] 부적합 문서 원문 칸 공개 읽기 — 공개 지적이 있는 문서만·칸·권한·되돌리기.
+      - name: Check non-compliance document notes (213) in an isolated PostgreSQL database
         run: |
           sudo -u postgres createdb findings_ncr_documents_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_ncr_documents_test -f tests/sql/findings_ncr_documents.sql

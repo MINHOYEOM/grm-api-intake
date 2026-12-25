@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:22:31Z",
+ "generated_at": "2026-12-25T19:30:15Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51835740971,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T19:21:50Z",
-    "updatedAt": "2026-12-25T19:22:02Z",
+    "updatedAt": "2026-12-25T19:29:35Z",
     "headBranch": "main",
     "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움 (#2668)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835740971"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51836649015,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T19:29:37Z",
+    "updatedAt": "2026-12-25T19:29:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51836649015"
+   },
+   {
     "databaseId": 51835752303,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51811912691"
-   },
-   {
-    "databaseId": 51808536564,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T15:39:30Z",
-    "updatedAt": "2026-12-25T15:41:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808536564"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51836658858,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-25T19:29:42Z",
+    "updatedAt": "2026-12-25T19:29:50Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 미승인 신약·허위표시 절 222건 국문 (#2671)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51836658858"
+   },
    {
     "databaseId": 51803930849,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "chore(findings): 일일 번역 배치 2026-12-25 (#2598)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51688795924"
-   },
-   {
-    "databaseId": 51589431895,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T12:55:33Z",
-    "updatedAt": "2026-12-24T12:56:20Z",
-    "headBranch": "main",
-    "displayTitle": "ko(WL): EzriCare 경고서한 국문 6곳 수정(귀 기관→귀사·our/we=FDA·불량 등) (#2570)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51589431895"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

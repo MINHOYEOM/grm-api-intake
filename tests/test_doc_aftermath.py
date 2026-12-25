@@ -145,7 +145,9 @@ class RefreshRunTest(unittest.TestCase):
             return _Resp(200, [])
 
     def _run(self, http, old=None):
-        tmp = Path(tempfile.mkdtemp())
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        tmp = Path(td.name)
         out, docs, conf = tmp / "a.json", tmp / "d.json", tmp / "c.json"
         docs.write_text(json.dumps({"documents": [{**DOCS["fda483-1"], "evidence_url": "x"}]}), encoding="utf-8")
         conf.write_text(json.dumps({"schema_version": 1, "confirmed": {}, "cards": {}}), encoding="utf-8")

@@ -1,0 +1,2295 @@
+{
+ "schema": "grm-clause-prev-editions/v1",
+ "_comment": "개정으로 뜻이 바뀐 조항의 이전 판 본문과 바뀐 곳 한 줄. pairs=[[이전 문단 번호들],[현재 문단 번호들]] 은 사람이 읽고 맞춘 짝. sha 는 짝을 맞춘 현재 본문의 지문 — 본문이 다시 바뀌면 화면에 나오지 않고 시험이 알린다. 본문은 자르지 않는다.",
+ "items": [
+  {
+   "source": "cfr21",
+   "doc": "4",
+   "number": "4.2",
+   "sha": "977836bd0ae324b3",
+   "kind": "개정",
+   "effective": "2026-02-02",
+   "summary_ko": "'QS regulation' 정의를 'QMSR'(part 820)로 바꾸고, 의료용 가스와 의료용 가스 CGMP(part 213) 정의를 더함",
+   "summary_en": "Replaces the “QS regulation” definition with “QMSR” (part 820) and adds medical gas and medical gas CGMP requirements (part 213)",
+   "prior": {
+    "number": "4.2",
+    "title": "How does FDA define key terms and phrases in this subpart?",
+    "edition": "eCFR 2026-02-01",
+    "url": "https://www.ecfr.gov/on/2026-02-01/title-21/section-4.2",
+    "text": "The terms listed in this section have the following meanings for purposes of this subpart:\n\nBiological product has the meaning set forth in § 3.2(d) of this chapter. A biological product also meets the definitions of either a drug or device as these terms are defined under this section.\n\nCombination product has the meaning set forth in § 3.2(e) of this chapter.\n\nConstituent part is a drug, device, or biological product that is part of a combination product.\n\nCo-packaged combination product has the meaning set forth in § 3.2(e)(2) of this chapter.\n\nCurrent good manufacturing practice operating system means the operating system within an establishment that is designed and implemented to address and meet the current good manufacturing practice requirements for a combination product.\n\nCurrent good manufacturing practice requirements means the requirements set forth under § 4.3(a) through (d).\n\nDevice has the meaning set forth in § 3.2(f) of this chapter. A device that is a constituent part of a combination product is considered a finished device within the meaning of the QS regulation.\n\nDrug has the meaning set forth in § 3.2(g) of this chapter. A drug that is a constituent part of a combination product is considered a drug product within the meaning of the drug CGMPs.\n\nDrug CGMPs refers to the current good manufacturing practice regulations set forth in parts 210 and 211 of this chapter.\n\nHCT/Ps refers to human cell, tissue, and cellular and tissue-based products, as defined in § 1271.3(d) of this chapter. An HCT/P that is not solely regulated under section 361 of the Public Health Service Act may be a constituent part of a combination product. Such an HCT/P is subject to part 1271 of this chapter and is also regulated as a drug, device, and/or biological product.\n\nManufacture includes, but is not limited to, designing, fabricating, assembling, filling, processing, testing, labeling, packaging, repackaging, holding, and storage.\n\nQS regulation refers to the quality system regulation in part 820 of this chapter.\n\nSingle-entity combination product has the meaning set forth in § 3.2(e)(1) of this chapter.\n\nType of constituent part refers to the category of the constituent part, which can be either a biological product, a device, or a drug, as these terms are defined under this section."
+   },
+   "pairs": [
+    [
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     [
+      7
+     ],
+     [
+      7
+     ]
+    ],
+    [
+     [
+      8
+     ],
+     [
+      8
+     ]
+    ],
+    [
+     [
+      9
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      10
+     ],
+     [
+      10
+     ]
+    ],
+    [
+     [],
+     [
+      12
+     ]
+    ],
+    [
+     [
+      12
+     ],
+     [
+      13
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "4",
+   "number": "4.3",
+   "sha": "6944ee6efe214920",
+   "kind": "개정",
+   "effective": "2026-02-02",
+   "summary_ko": "(e)항 추가: 약물 구성품이 의료용 가스이면 part 213 의 CGMP 적용. (a)항에서 의료용 가스를 뺌",
+   "summary_en": "Adds paragraph (e): part 213 CGMP applies where the drug constituent part is a medical gas; paragraph (a) now excludes medical gas",
+   "prior": {
+    "number": "4.3",
+    "title": "What current good manufacturing practice requirements apply to my combination product?",
+    "edition": "eCFR 2026-02-01",
+    "url": "https://www.ecfr.gov/on/2026-02-01/title-21/section-4.3",
+    "text": "If you manufacture a combination product, the requirements listed in this section apply as follows:\n\n(a) The current good manufacturing practice requirements in parts 210 and 211 of this chapter apply to a combination product that includes a drug constituent part;\n\n(b) The current good manufacturing practice requirements in part 820 of this chapter apply to a combination product that includes a device constituent part;\n\n(c) The current good manufacturing practice requirements among the requirements (including standards) for biological products in parts 600 through 680 of this chapter apply to a combination product that includes a biological product constituent part to which those requirements would apply if that constituent part were not part of a combination product; and\n\n(d) The current good tissue practice requirements including donor eligibility requirements for HCT/Ps in part 1271 of this chapter apply to a combination product that includes an HCT/P."
+   },
+   "pairs": [
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      3
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      4
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [],
+     [
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "4",
+   "number": "4.4",
+   "sha": "ac89071bfe7e0d47",
+   "kind": "개정",
+   "effective": "2026-02-02",
+   "summary_ko": "(b)(1)의 QS regulation 조항 목록을 ISO 13485 조항과 § 820.10·§ 820.35 로 바꿈. (b)(3) 의료용 가스 조항 목록과 (f) 인용 표준 추가",
+   "summary_en": "Paragraph (b)(1) now lists ISO 13485 clauses and §§ 820.10 and 820.35 instead of the former QS regulation sections; adds (b)(3) for medical gas and (f) incorporation by reference",
+   "prior": {
+    "number": "4.4",
+    "title": "How can I comply with these current good manufacturing practice requirements for a co-packaged or single-entity combination product?",
+    "edition": "eCFR 2026-02-01",
+    "url": "https://www.ecfr.gov/on/2026-02-01/title-21/section-4.4",
+    "text": "(a) Under this subpart, for single entity or co-packaged combination products, compliance with all applicable current good manufacturing practice requirements for the combination product shall be achieved through the design and implementation of a current good manufacturing practice operating system that is demonstrated to comply with:\n\n(1) The specifics of each set of current good manufacturing practice regulations listed under § 4.3 as they apply to each constituent part included in the combination product; or\n\n(2) Paragraph (b) of this section.\n\n(b) If you elect to establish a current good manufacturing practice operating system in accordance with paragraph (b) of this section, the following requirements apply:\n\n(1) If the combination product includes a device constituent part and a drug constituent part, and the current good manufacturing practice operating system has been shown to comply with the drug CGMPs, the following provisions of the QS regulation must also be shown to have been satisfied; upon demonstration that these requirements have been satisfied, no additional showing of compliance with respect to the QS regulation need be made:\n\n(i) Section 820.20 of this chapter. Management responsibility.\n\n(ii) Section 820.30 of this chapter. Design controls.\n\n(iii) Section 820.50 of this chapter. Purchasing controls.\n\n(iv) Section 820.100 of this chapter. Corrective and preventive action.\n\n(v) Section 820.170 of this chapter. Installation.\n\n(vi) Section 820.200 of this chapter. Servicing.\n\n(2) If the combination product includes a device constituent part and a drug constituent part, and the current good manufacturing practice operating system has been shown to comply with the QS regulation, the following provisions of the drug CGMPs must also be shown to have been satisfied; upon demonstration that these requirements have been satisfied, no additional showing of compliance with respect to the drug CGMPs need be made:\n\n(i) Section 211.84 of this chapter. Testing and approval or rejection of components, drug product containers, and closures.\n\n(ii) Section 211.103 of this chapter. Calculation of yield.\n\n(iii) Section 211.132 of this chapter. Tamper-evident packaging requirements for over-the-counter (OTC) human drug products.\n\n(iv) Section 211.137 of this chapter. Expiration dating.\n\n(v) Section 211.165 of this chapter. Testing and release for distribution.\n\n(vi) Section 211.166 of this chapter. Stability testing.\n\n(vii) Section 211.167 of this chapter. Special testing requirements.\n\n(viii) Section 211.170 of this chapter. Reserve samples.\n\n(3) In addition to being shown to comply with the other applicable manufacturing requirements listed under § 4.3, if the combination product includes a biological product constituent part, the current good manufacturing practice operating system must also be shown to implement and comply with all manufacturing requirements identified under § 4.3(c) that would apply to that biological product if that constituent part were not part of a combination product.\n\n(4) In addition to being shown to comply with the other applicable current good manufacturing practice requirements listed under § 4.3, if the combination product includes an HCT/P, the current good manufacturing practice operating system must also be shown to implement and comply with all current good tissue practice requirements identified under § 4.3(d) that would apply to that HCT/P if it were not part of a combination product.\n\n(c) During any period in which the manufacture of a constituent part to be included in a co-packaged or single entity combination product occurs at a separate facility from the other constituent part(s) to be included in that single-entity or co-packaged combination product, the current good manufacturing practice operating system for that constituent part at that facility must be demonstrated to comply with all current good manufacturing practice requirements applicable to that type of constituent part.\n\n(d) When two or more types of constituent parts to be included in a single-entity or co-packaged combination product have arrived at the same facility, or the manufacture of these constituent parts is proceeding at the same facility, application of a current good manufacturing process operating system that complies with paragraph (b) of this section may begin.\n\n(e) The requirements set forth in this subpart and in parts 210, 211, 820, 600 through 680, and 1271 of this chapter listed in § 4.3, supplement, and do not supersede, each other unless the regulations explicitly provide otherwise. In the event of a conflict between regulations applicable under this subpart to combination products, including their constituent parts, the regulations most specifically applicable to the constituent part in question shall supersede the more general."
+   },
+   "pairs": [
+    [
+     [
+      4
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      5
+     ],
+     [
+      5
+     ]
+    ],
+    [
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     [
+      7
+     ],
+     [
+      7
+     ]
+    ],
+    [
+     [
+      8
+     ],
+     [
+      8
+     ]
+    ],
+    [
+     [
+      9
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      10
+     ],
+     [
+      10
+     ]
+    ],
+    [
+     [
+      11
+     ],
+     [
+      11
+     ]
+    ],
+    [
+     [],
+     [
+      20
+     ]
+    ],
+    [
+     [],
+     [
+      21
+     ]
+    ],
+    [
+     [],
+     [
+      22
+     ]
+    ],
+    [
+     [],
+     [
+      23
+     ]
+    ],
+    [
+     [],
+     [
+      24
+     ]
+    ],
+    [
+     [],
+     [
+      25
+     ]
+    ],
+    [
+     [],
+     [
+      26
+     ]
+    ],
+    [
+     [],
+     [
+      27
+     ]
+    ],
+    [
+     [
+      20
+     ],
+     [
+      28
+     ]
+    ],
+    [
+     [
+      21
+     ],
+     [
+      29
+     ]
+    ],
+    [
+     [
+      24
+     ],
+     [
+      32
+     ]
+    ],
+    [
+     [],
+     [
+      33
+     ]
+    ],
+    [
+     [],
+     [
+      34
+     ]
+    ],
+    [
+     [],
+     [
+      35
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "210",
+   "number": "210.1",
+   "sha": "8568b3f3ea5d0aaa",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "CGMP 규정 목록에 part 213 을 더함",
+   "summary_en": "Adds part 213 to the listed CGMP regulations",
+   "prior": {
+    "number": "210.1",
+    "title": "Status of current good manufacturing practice regulations.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-210.1",
+    "text": "(a) The regulations set forth in this part and in parts 211, 225, and 226 of this chapter contain the minimum current good manufacturing practice for methods to be used in, and the facilities or controls to be used for, the manufacture, processing, packing, or holding of a drug to assure that such drug meets the requirements of the act as to safety, and has the identity and strength and meets the quality and purity characteristics that it purports or is represented to possess.\n\n(b) The failure to comply with any regulation set forth in this part and in parts 211, 225, and 226 of this chapter in the manufacture, processing, packing, or holding of a drug shall render such drug to be adulterated under section 501(a)(2)(B) of the act and such drug, as well as the person who is responsible for the failure to comply, shall be subject to regulatory action.\n\n(c) Owners and operators of establishments engaged in the recovery, donor screening, testing (including donor testing), processing, storage, labeling, packaging, or distribution of human cells, tissues, and cellular and tissue-based products (HCT/Ps), as defined in § 1271.3(d) of this chapter, that are drugs (subject to review under an application submitted under section 505 of the act or under a biological product license application under section 351 of the Public Health Service Act), are subject to the donor-eligibility and applicable current good tissue practice procedures set forth in part 1271 subparts C and D of this chapter, in addition to the regulations in this part and in parts 211, 225, and 226 of this chapter. Failure to comply with any applicable regulation set forth in this part, in parts 211, 225, and 226 of this chapter, in part 1271 subpart C of this chapter, or in part 1271 subpart D of this chapter with respect to the manufacture, processing, packing or holding of a drug, renders an HCT/P adulterated under section 501(a)(2)(B) of the act. Such HCT/P, as well as the person who is responsible for the failure to comply, is subject to regulatory action."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "210",
+   "number": "210.2",
+   "sha": "41892f554bfb287a",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "CGMP 규정 목록에 part 213 을 더함",
+   "summary_en": "Adds part 213 to the listed CGMP regulations",
+   "prior": {
+    "number": "210.2",
+    "title": "Applicability of current good manufacturing practice regulations.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-210.2",
+    "text": "(a) The regulations in this part and in parts 211, 225, and 226 of this chapter as they may pertain to a drug; in parts 600 through 680 of this chapter as they may pertain to a biological product for human use; and in part 1271 of this chapter as they are applicable to a human cell, tissue, or cellular or tissue-based product (HCT/P) that is a drug (subject to review under an application submitted under section 505 of the act or under a biological product license application under section 351 of the Public Health Service Act); shall be considered to supplement, not supersede, each other, unless the regulations explicitly provide otherwise. In the event of a conflict between applicable regulations in this part and in other parts of this chapter, the regulation specifically applicable to the drug product in question shall supersede the more general.\n\n(b) If a person engages in only some operations subject to the regulations in this part, in parts 211, 225, and 226 of this chapter, in parts 600 through 680 of this chapter, and in part 1271 of this chapter, and not in others, that person need only comply with those regulations applicable to the operations in which he or she is engaged.\n\n(c) An investigational drug for use in a phase 1 study, as described in § 312.21(a) of this chapter, is subject to the statutory requirements set forth in 21 U.S.C. 351(a)(2)(B). The production of such drug is exempt from compliance with the regulations in part 211 of this chapter. However, this exemption does not apply to an investigational drug for use in a phase 1 study once the investigational drug has been made available for use by or for the sponsor in a phase 2 or phase 3 study, as described in § 312.21(b) and (c) of this chapter, or the drug has been lawfully marketed. If the investigational drug has been made available in a phase 2 or phase 3 study or the drug has been lawfully marketed, the drug for use in the phase 1 study must comply with part 211."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "211",
+   "number": "211.1",
+   "sha": "d7b9eaec6104ede2",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "(a)항 적용 제외에 의료용 가스(§ 213.3(b)(12) 정의)를 더함",
+   "summary_en": "Paragraph (a) now also excludes medical gases as defined in § 213.3(b)(12)",
+   "prior": {
+    "number": "211.1",
+    "title": "Scope.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-211.1",
+    "text": "(a) The regulations in this part contain the minimum current good manufacturing practice for preparation of drug products (excluding positron emission tomography drugs) for administration to humans or animals.\n\n(b) The current good manufacturing practice regulations in this chapter as they pertain to drug products; in parts 600 through 680 of this chapter, as they pertain to drugs that are also biological products for human use; and in part 1271 of this chapter, as they are applicable to drugs that are also human cells, tissues, and cellular and tissue-based products (HCT/Ps) and that are drugs (subject to review under an application submitted under section 505 of the act or under a biological product license application under section 351 of the Public Health Service Act); supplement and do not supersede the regulations in this part unless the regulations explicitly provide otherwise. In the event of a conflict between applicable regulations in this part and in other parts of this chapter, or in parts 600 through 680 of this chapter, or in part 1271 of this chapter, the regulation specifically applicable to the drug product in question shall supersede the more general.\n\n(c) Pending consideration of a proposed exemption, published in the Federal Register of September 29, 1978, the requirements in this part shall not be enforced for OTC drug products if the products and all their ingredients are ordinarily marketed and consumed as human foods, and which products may also fall within the legal definition of drugs by virtue of their intended use. Therefore, until further notice, regulations under parts 110 and 117 of this chapter, and where applicable, parts 113 through 129 of this chapter, shall be applied in determining whether these OTC drug products that are also foods are manufactured, processed, packed, or held under current good manufacturing practice."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "211",
+   "number": "211.94",
+   "sha": "9c0713caa4479512",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "(e)항 삭제: 의료용 가스 용기·마개의 전용 출구 연결부와 표시·색상 요건",
+   "summary_en": "Removes paragraph (e): medical gas containers and closures (gas-specific outlet connections, label and coloring requirements)",
+   "prior": {
+    "number": "211.94",
+    "title": "Drug product containers and closures.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-211.94",
+    "text": "(a) Drug product containers and closures shall not be reactive, additive, or absorptive so as to alter the safety, identity, strength, quality, or purity of the drug beyond the official or established requirements.\n\n(b) Container closure systems shall provide adequate protection against foreseeable external factors in storage and use that can cause deterioration or contamination of the drug product.\n\n(c) Drug product containers and closures shall be clean and, where indicated by the nature of the drug, sterilized and processed to remove pyrogenic properties to assure that they are suitable for their intended use. Such depyrogenation processes shall be validated.\n\n(d) Standards or specifications, methods of testing, and, where indicated, methods of cleaning, sterilizing, and processing to remove pyrogenic properties shall be written and followed for drug product containers and closures.\n\n(e) Medical gas containers and closures must meet the following requirements—(1) Gas-specific use outlet connections. Portable cryogenic medical gas containers that are not manufactured with permanent gas use outlet connections (e.g., those that have been silver-brazed) must have gas-specific use outlet connections that are attached to the valve body so that they cannot be readily removed or replaced (without making the valve inoperable and preventing the containers' use) except by the manufacturer. For the purposes of this paragraph, the term “manufacturer” includes any individual or firm that fills high-pressure medical gas cylinders or cryogenic medical gas containers. For the purposes of this section, a “portable cryogenic medical gas container” is one that is capable of being transported and is intended to be attached to a medical gas supply system within a hospital, health care entity, nursing home, other facility, or home health care setting, or is a base unit used to fill small cryogenic gas containers for use by individual patients. The term does not include cryogenic containers that are not designed to be connected to a medical gas supply system, e.g., tank trucks, trailers, rail cars, or small cryogenic gas containers for use by individual patients (including portable liquid oxygen units as defined at § 868.5655 of this chapter).\n\n(2) Label and coloring requirements. The labeling specified at § 201.328(a) of this chapter must be affixed to the container in a manner that does not interfere with other labeling and such that it is not susceptible to becoming worn or inadvertently detached during normal use. Each such label as well as materials used for coloring medical gas containers must be reasonably resistant to fading, durable when exposed to atmospheric conditions, and not readily soluble in water."
+   },
+   "pairs": [
+    [
+     [
+      4
+     ],
+     []
+    ],
+    [
+     [
+      5
+     ],
+     []
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "211",
+   "number": "211.125",
+   "sha": "1a8cb3d688f17d4f",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "(c)항에서 이동형 초저온 의료용 가스 용기의 360° 감싸는 라벨에 대한 수량 대조 면제 문장을 삭제",
+   "summary_en": "Removes from paragraph (c) the reconciliation waiver for 360° wraparound labels on portable cryogenic medical gas containers",
+   "prior": {
+    "number": "211.125",
+    "title": "Labeling issuance.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-211.125",
+    "text": "(a) Strict control shall be exercised over labeling issued for use in drug product labeling operations.\n\n(b) Labeling materials issued for a batch shall be carefully examined for identity and conformity to the labeling specified in the master or batch production records.\n\n(c) Procedures shall be used to reconcile the quantities of labeling issued, used, and returned, and shall require evaluation of discrepancies found between the quantity of drug product finished and the quantity of labeling issued when such discrepancies are outside narrow preset limits based on historical operating data. Such discrepancies shall be investigated in accordance with § 211.192. Labeling reconciliation is waived for cut or roll labeling if a 100-percent examination for correct labeling is performed in accordance with § 211.122(g)(2). Labeling reconciliation is also waived for 360° wraparound labels on portable cryogenic medical gas containers.\n\n(d) All excess labeling bearing lot or control numbers shall be destroyed.\n\n(e) Returned labeling shall be maintained and stored in a manner to prevent mixups and provide proper identification.\n\n(f) Procedures shall be written describing in sufficient detail the control procedures employed for the issuance of labeling; such written procedures shall be followed."
+   },
+   "pairs": [
+    [
+     [
+      2
+     ],
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "211",
+   "number": "211.132",
+   "sha": "557f7a730450db10",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "개봉 확인 포장 예외에서 압축 의료용 산소 용기를 뺌",
+   "summary_en": "Removes containers of compressed medical oxygen from the tamper-evident packaging exceptions",
+   "prior": {
+    "number": "211.132",
+    "title": "Tamper-evident packaging requirements for over-the-counter (OTC) human drug products.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-211.132",
+    "text": "(a) General. The Food and Drug Administration has the authority under the Federal Food, Drug, and Cosmetic Act (the act) to establish a uniform national requirement for tamper-evident packaging of OTC drug products that will improve the security of OTC drug packaging and help assure the safety and effectiveness of OTC drug products. An OTC drug product (except a dermatological, dentifrice, insulin, or lozenge product) for retail sale that is not packaged in a tamper-resistant package or that is not properly labeled under this section is adulterated under section 501 of the act or misbranded under section 502 of the act, or both.\n\n(b) Requirements for tamper-evident package. (1) Each manufacturer and packer who packages an OTC drug product (except a dermatological, dentifrice, insulin, or lozenge product) for retail sale shall package the product in a tamper-evident package, if this product is accessible to the public while held for sale. A tamper-evident package is one having one or more indicators or barriers to entry which, if breached or missing, can reasonably be expected to provide visible evidence to consumers that tampering has occurred. To reduce the likelihood of successful tampering and to increase the likelihood that consumers will discover if a product has been tampered with, the package is required to be distinctive by design or by the use of one or more indicators or barriers to entry that employ an identifying characteristic (e.g., a pattern, name, registered trademark, logo, or picture). For purposes of this section, the term “distinctive by design” means the packaging cannot be duplicated with commonly available materials or through commonly available processes. A tamper-evident package may involve an immediate-container and closure system or secondary-container or carton system or any combination of systems intended to provide a visual indication of package integrity. The tamper-evident feature shall be designed to and shall remain intact when handled in a reasonable manner during manufacture, distribution, and retail display.\n\n(2) In addition to the tamper-evident packaging feature described in paragraph (b)(1) of this section, any two-piece, hard gelatin capsule covered by this section must be sealed using an acceptable tamper-evident technology.\n\n(c) Labeling. (1) In order to alert consumers to the specific tamper-evident feature(s) used, each retail package of an OTC drug product covered by this section (except ammonia inhalant in crushable glass ampules, containers of compressed medical oxygen, or aerosol products that depend upon the power of a liquefied or compressed gas to expel the contents from the container) is required to bear a statement that:\n\n(i) Identifies all tamper-evident feature(s) and any capsule sealing technologies used to comply with paragraph (b) of this section;\n\n(ii) Is prominently placed on the package; and\n\n(iii) Is so placed that it will be unaffected if the tamper-evident feature of the package is breached or missing.\n\n(2) If the tamper-evident feature chosen to meet the requirements in paragraph (b) of this section uses an identifying characteristic, that characteristic is required to be referred to in the labeling statement. For example, the labeling statement on a bottle with a shrink band could say “For your protection, this bottle has an imprinted seal around the neck.”\n\n(d) Request for exemptions from packaging and labeling requirements. A manufacturer or packer may request an exemption from the packaging and labeling requirements of this section. A request for an exemption is required to be submitted in the form of a citizen petition under § 10.30 of this chapter and should be clearly identified on the envelope as a “Request for Exemption from the Tamper-Evident Packaging Rule.” The petition is required to contain the following:\n\n(1) The name of the drug product or, if the petition seeks an exemption for a drug class, the name of the drug class, and a list of products within that class.\n\n(2) The reasons that the drug product's compliance with the tamper-evident packaging or labeling requirements of this section is unnecessary or cannot be achieved.\n\n(3) A description of alternative steps that are available, or that the petitioner has already taken, to reduce the likelihood that the product or drug class will be the subject of malicious adulteration.\n\n(4) Other information justifying an exemption.\n\n(e) OTC drug products subject to approved new drug applications. Holders of approved new drug applications for OTC drug products are required under § 314.70 of this chapter to provide the agency with notification of changes in packaging and labeling to comply with the requirements of this section. Changes in packaging and labeling required by this regulation may be made before FDA approval, as provided under § 314.70(c) of this chapter. Manufacturing changes by which capsules are to be sealed require prior FDA approval under § 314.70(b) of this chapter.\n\n(f) Poison Prevention Packaging Act of 1970. This section does not affect any requirements for “special packaging” as defined under § 310.3(l) of this chapter and required under the Poison Prevention Packaging Act of 1970.\n\n(Approved by the Office of Management and Budget under OMB control number 0910-0149)"
+   },
+   "pairs": [
+    [
+     [
+      3
+     ],
+     [
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "211",
+   "number": "211.170",
+   "sha": "07f128c2defc52a7",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "압축 의료용 가스의 보관 검체는 남기지 않아도 된다는 문장을 삭제",
+   "summary_en": "Removes the sentence that reserve samples of compressed medical gases need not be retained",
+   "prior": {
+    "number": "211.170",
+    "title": "Reserve samples.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-211.170",
+    "text": "(a) An appropriately identified reserve sample that is representative of each lot in each shipment of each active ingredient shall be retained. The reserve sample consists of at least twice the quantity necessary for all tests required to determine whether the active ingredient meets its established specifications, except for sterility and pyrogen testing. The retention time is as follows:\n\n(1) For an active ingredient in a drug product other than those described in paragraphs (a) (2) and (3) of this section, the reserve sample shall be retained for 1 year after the expiration date of the last lot of the drug product containing the active ingredient.\n\n(2) For an active ingredient in a radioactive drug product, except for nonradioactive reagent kits, the reserve sample shall be retained for:\n\n(i) Three months after the expiration date of the last lot of the drug product containing the active ingredient if the expiration dating period of the drug product is 30 days or less; or\n\n(ii) Six months after the expiration date of the last lot of the drug product containing the active ingredient if the expiration dating period of the drug product is more than 30 days.\n\n(3) For an active ingredient in an OTC drug product that is exempt from bearing an expiration date under § 211.137, the reserve sample shall be retained for 3 years after distribution of the last lot of the drug product containing the active ingredient.\n\n(b) An appropriately identified reserve sample that is representative of each lot or batch of drug product shall be retained and stored under conditions consistent with product labeling. The reserve sample shall be stored in the same immediate container-closure system in which the drug product is marketed or in one that has essentially the same characteristics. The reserve sample consists of at least twice the quantity necessary to perform all the required tests, except those for sterility and pyrogens. Except for those for drug products described in paragraph (b)(2) of this section, reserve samples from representative sample lots or batches selected by acceptable statistical procedures shall be examined visually at least once a year for evidence of deterioration unless visual examination would affect the integrity of the reserve sample. Any evidence of reserve sample deterioration shall be investigated in accordance with § 211.192. The results of the examination shall be recorded and maintained with other stability data on the drug product. Reserve samples of compressed medical gases need not be retained. The retention time is as follows:\n\n(1) For a drug product other than those described in paragraphs (b) (2) and (3) of this section, the reserve sample shall be retained for 1 year after the expiration date of the drug product.\n\n(2) For a radioactive drug product, except for nonradioactive reagent kits, the reserve sample shall be retained for:\n\n(i) Three months after the expiration date of the drug product if the expiration dating period of the drug product is 30 days or less; or\n\n(ii) Six months after the expiration date of the drug product if the expiration dating period of the drug product is more than 30 days.\n\n(3) For an OTC drug product that is exempt for bearing an expiration date under § 211.137, the reserve sample must be retained for 3 years after the lot or batch of drug product is distributed."
+   },
+   "pairs": [
+    [
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "211",
+   "number": "211.196",
+   "sha": "fae610d204b48fd2",
+   "kind": "개정",
+   "effective": "2025-12-18",
+   "summary_ko": "압축 의료용 가스의 유통 기록에는 로트·관리 번호가 없어도 된다는 문장을 삭제",
+   "summary_en": "Removes the sentence that compressed medical gas distribution records need not contain lot or control numbers",
+   "prior": {
+    "number": "211.196",
+    "title": "Distribution records.",
+    "edition": "eCFR 2025-12-17",
+    "url": "https://www.ecfr.gov/on/2025-12-17/title-21/section-211.196",
+    "text": "Distribution records shall contain the name and strength of the product and description of the dosage form, name and address of the consignee, date and quantity shipped, and lot or control number of the drug product. For compressed medical gas products, distribution records are not required to contain lot or control numbers.\n\n(Approved by the Office of Management and Budget under control number 0910-0139)"
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     []
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "600",
+   "number": "600.21",
+   "sha": "72b26b05476c985c",
+   "kind": "개정",
+   "effective": "2019-05-02",
+   "summary_ko": "허가 거절 뒤 재실사 조건, 2년마다 1회 이상 실사, 실사 통지와 시간에 관한 문장을 삭제",
+   "summary_en": "Removes the text on reinspection after a denied license, inspection at least once every 2 years, and notice and hours of inspection",
+   "prior": {
+    "number": "600.21",
+    "title": "Time of inspection.",
+    "edition": "eCFR 2019-05-01",
+    "url": "https://www.ecfr.gov/on/2019-05-01/title-21/section-600.21",
+    "text": "The inspection of an establishment for which a biologics license application is pending need not be made until the establishment is in operation and is manufacturing the complete product for which a biologics license is desired. In case the license is denied following inspection for the original license, no reinspection need be made until assurance has been received that the faulty conditions which were the basis of the denial have been corrected. An inspection of each licensed establishment and its additional location(s) shall be made at least once every 2 years. Inspections may be made with or without notice, and shall be made during regular business hours unless otherwise directed."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "600",
+   "number": "600.3",
+   "sha": "a6a158744634f90e",
+   "kind": "개정",
+   "effective": "2020-03-23",
+   "summary_ko": "(h)항 생물학적제제 정의에 단백질 등을 명시하고, (h)(6) 추가: 단백질은 아미노산 40개를 넘는 특정 서열의 중합체",
+   "summary_en": "Paragraph (h) now names protein and other products in the definition of biological product; adds (h)(6), defining a protein as an amino acid polymer greater than 40 amino acids in size",
+   "prior": {
+    "number": "600.3",
+    "title": "Definitions.",
+    "edition": "eCFR 2020-03-23",
+    "url": "https://www.ecfr.gov/on/2020-03-23/title-21/section-600.3",
+    "text": "As used in this subchapter:\n\n(a) Act means the Public Health Service Act (58 Stat. 682), approved July 1, 1944.\n\n(b) Secretary means the Secretary of Health and Human Services and any other officer or employee of the Department of Health and Human Services to whom the authority involved has been delegated.\n\n(c) Commissioner of Food and Drugs means the Commissioner of the Food and Drug Administration.\n\n(d) Center for Biologics Evaluation and Research means Center for Biologics Evaluation and Research of the Food and Drug Administration.\n\n(e) State means a State or the District of Columbia, Puerto Rico, or the Virgin Islands.\n\n(f) Possession includes among other possessions, Puerto Rico and the Virgin Islands.\n\n(g) Products includes biological products and trivalent organic arsenicals.\n\n(h) Biological product means any virus, therapeutic serum, toxin, antitoxin, or analogous product applicable to the prevention, treatment or cure of diseases or injuries of man:\n\n(1) A virus is interpreted to be a product containing the minute living cause of an infectious disease and includes but is not limited to filterable viruses, bacteria, rickettsia, fungi, and protozoa.\n\n(2) A therapeutic serum is a product obtained from blood by removing the clot or clot components and the blood cells.\n\n(3) A toxin is a product containing a soluble substance poisonous to laboratory animals or to man in doses of 1 milliliter or less (or equivalent in weight) of the product, and having the property, following the injection of non-fatal doses into an animal, of causing to be produced therein another soluble substance which specifically neutralizes the poisonous substance and which is demonstrable in the serum of the animal thus immunized.\n\n(4) An antitoxin is a product containing the soluble substance in serum or other body fluid of an immunized animal which specifically neutralizes the toxin against which the animal is immune.\n\n(5) A product is analogous:\n\n(i) To a virus if prepared from or with a virus or agent actually or potentially infectious, without regard to the degree of virulence or toxicogenicity of the specific strain used.\n\n(ii) To a therapeutic serum, if composed of whole blood or plasma or containing some organic constituent or product other than a hormone or an amino acid, derived from whole blood, plasma, or serum.\n\n(iii) To a toxin or antitoxin, if intended, irrespective of its source of origin, to be applicable to the prevention, treatment, or cure of disease or injuries of man through a specific immune process.\n\n(i) Trivalent organic arsenicals means arsphenamine and its derivatives (or any other trivalent organic arsenic compound) applicable to the prevention, treatment, or cure of diseases or injuries of man.\n\n(j) A product is deemed applicable to the prevention, treatment, or cure of diseases or injuries of man irrespective of the mode of administration or application recommended, including use when intended through administration or application to a person as an aid in diagnosis, or in evaluating the degree of susceptibility or immunity possessed by a person, and including also any other use for purposes of diagnosis if the diagnostic substance so used is prepared from or with the aid of a biological product.\n\n(k) Proper name, as applied to a product, means the name designated in the license for use upon each package of the product.\n\n(l) Dating period means the period beyond which the product cannot be expected beyond reasonable doubt to yield its specific results.\n\n(m) Expiration date means the calendar month and year, and where applicable, the day and hour, that the dating period ends.\n\n(n) The word standards means specifications and procedures applicable to an establishment or to the manufacture or release of products, which are prescribed in this subchapter or established in the biologics license application designed to insure the continued safety, purity, and potency of such products.\n\n(o) The word continued as applied to the safety, purity and potency of products is interpreted to apply to the dating period.\n\n(p) The word safety means the relative freedom from harmful effect to persons affected, directly or indirectly, by a product when prudently administered, taking into consideration the character of the product in relation to the condition of the recipient at the time.\n\n(q) The word sterility is interpreted to mean freedom from viable contaminating microorganisms, as determined by the tests conducted under § 610.12 of this chapter.\n\n(r) Purity means relative freedom from extraneous matter in the finished product, whether or not harmful to the recipient or deleterious to the product. Purity includes but is not limited to relative freedom from residual moisture or other volatile substances and pyrogenic substances.\n\n(s) The word potency is interpreted to mean the specific ability or capacity of the product, as indicated by appropriate laboratory tests or by adequately controlled clinical data obtained through the administration of the product in the manner intended, to effect a given result.\n\n(t) Manufacturer means any legal person or entity engaged in the manufacture of a product subject to license under the act; “Manufacturer” also includes any legal person or entity who is an applicant for a license where the applicant assumes responsibility for compliance with the applicable product and establishment standards.\n\n(u) Manufacture means all steps in propagation or manufacture and preparation of products and includes but is not limited to filling, testing, labeling, packaging, and storage by the manufacturer.\n\n(v) Location includes all buildings, appurtenances, equipment and animals used, and personnel engaged by a manufacturer within a particular area designated by an address adequate for identification.\n\n(w) Establishment has the same meaning as “facility” in section 351 of the Public Health Service Act and includes all locations.\n\n(x) Lot means that quantity of uniform material identified by the manufacturer as having been thoroughly mixed in a single vessel.\n\n(y) A filling refers to a group of final containers identical in all respects, which have been filled with the same product from the same bulk lot without any change that will affect the integrity of the filling assembly.\n\n(z) Process refers to a manufacturing step that is performed on the product itself which may affect its safety, purity or potency, in contrast to such manufacturing steps which do not affect intrinsically the safety, purity or potency of the product.\n\n(aa) Selling agent or distributor means any person engaged in the unrestricted distribution, other than by sale at retail, of products subject to license.\n\n(bb) Container (referred to also as “final container”) is the immediate unit, bottle, vial, ampule, tube, or other receptacle containing the product as distributed for sale, barter, or exchange.\n\n(cc) Package means the immediate carton, receptacle, or wrapper, including all labeling matter therein and thereon, and the contents of the one or more enclosed containers. If no package, as defined in the preceding sentence, is used, the container shall be deemed to be the package.\n\n(dd) Label means any written, printed, or graphic matter on the container or package or any such matter clearly visible through the immediate carton, receptacle, or wrapper.\n\n(ee) Radioactive biological product means a biological product which is labeled with a radionuclide or intended solely to be labeled with a radionuclide.\n\n(ff) Amendment is the submission of information to a pending license application or supplement, to revise or modify the application as originally submitted.\n\n(gg) Supplement is a request to approve a change in an approved license application.\n\n(hh) Distributed means the biological product has left the control of the licensed manufacturer.\n\n(ii) Control means having responsibility for maintaining the continued safety, purity, and potency of the product and for compliance with applicable product and establishment standards, and for compliance with current good manufacturing practices.\n\n(jj) Assess the effects of the change, as used in § 601.12 of this chapter, means to evaluate the effects of a manufacturing change on the identity, strength, quality, purity, and potency of a product as these factors may relate to the safety or effectiveness of the product.\n\n(kk) Specification, as used in § 601.12 of this chapter, means the quality standard (i.e., tests, analytical procedures, and acceptance criteria) provided in an approved application to confirm the quality of products, intermediates, raw materials, reagents, components, in-process materials, container closure systems, and other materials used in the production of a product. For the purpose of this definition, acceptance criteria means numerical limits, ranges, or other criteria for the tests described.\n\n(ll) Complete response letter means a written communication to an applicant from FDA usually describing all of the deficiencies that the agency has identified in a biologics license application or supplement that must be satisfactorily addressed before it can be approved.\n\n(mm) Resubmission means a submission by the biologics license applicant or supplement applicant of all materials needed to fully address all deficiencies identified in the complete response letter. A biologics license application or supplement for which FDA issued a complete response letter, but which was withdrawn before approval and later submitted again, is not a resubmission."
+   },
+   "pairs": [
+    [
+     [
+      8
+     ],
+     [
+      8
+     ]
+    ],
+    [
+     [],
+     [
+      17
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "cfr21",
+   "doc": "601",
+   "number": "601.2",
+   "sha": "2055041f949ecfc4",
+   "kind": "개정",
+   "effective": "2024-03-13",
+   "summary_ko": "(g)항 추가: 생물의약품 허가신청은 원료의약품·중간체·완제의약품 정보를 마스터파일 인용으로 넣을 수 없음. 예외는 (g)(2)·(g)(3)",
+   "summary_en": "Adds paragraph (g): a BLA may not incorporate drug substance, intermediate or drug product information by reference to a master file, except under (g)(2) and (g)(3)",
+   "prior": {
+    "number": "601.2",
+    "title": "Applications for biologics licenses; procedures for filing.",
+    "edition": "eCFR 2024-03-12",
+    "url": "https://www.ecfr.gov/on/2024-03-12/title-21/section-601.2",
+    "text": "(a) General. To obtain a biologics license under section 351 of the Public Health Service Act for any biological product, the manufacturer shall submit an application to the Director, Center for Biologics Evaluation and Research or the Director, Center for Drug Evaluation and Research (see mailing addresses in § 600.2(a) or (b) of this chapter), on forms prescribed for such purposes, and shall submit data derived from nonclinical laboratory and clinical studies which demonstrate that the manufactured product meets prescribed requirements of safety, purity, and potency; with respect to each nonclinical laboratory study, either a statement that the study was conducted in compliance with the requirements set forth in part 58 of this chapter, or, if the study was not conducted in compliance with such regulations, a brief statement of the reason for the noncompliance; statements regarding each clinical investigation involving human subjects contained in the application, that it either was conducted in compliance with the requirements for institutional review set forth in part 56 of this chapter; or was not subject to such requirements in accordance with § 56.104 or § 56.105, and was conducted in compliance with requirements for informed consent set forth in part 50 of this chapter. A full description of manufacturing methods; data establishing stability of the product through the dating period; sample(s) representative of the product for introduction or delivery for introduction into interstate commerce; summaries of results of tests performed on the lot(s) represented by the submitted sample(s); specimens of the labels, enclosures, and containers, and if applicable, any Medication Guide required under part 208 of this chapter proposed to be used for the product; and the address of each location involved in the manufacture of the biological product shall be listed in the biologics license application. The applicant shall also include a financial certification or disclosure statement(s) or both for clinical investigators as required by part 54 of this chapter. An application for a biologics license shall not be considered as filed until all pertinent information and data have been received by the Food and Drug Administration. The applicant shall also include either a claim for categorical exclusion under § 25.30 or § 25.31 of this chapter or an environmental assessment under § 25.40 of this chapter. The applicant, or the applicant's attorney, agent, or other authorized official shall sign the application. An application for any of the following specified categories of biological products subject to licensure shall be handled as set forth in paragraph (c) of this section:\n\n(1) Therapeutic DNA plasmid products;\n\n(2) Therapeutic synthetic peptide products of 40 or fewer amino acids;\n\n(3) Monoclonal antibody products for in vivo use; and\n\n(4) Therapeutic recombinant DNA-derived products.\n\n(b) [Reserved]\n\n(c)(1) To obtain marketing approval for a biological product subject to licensure which is a therapeutic DNA plasmid product, therapeutic synthetic peptide product of 40 or fewer amino acids, monoclonal antibody product for in vivo use, or therapeutic recombinant DNA-derived product, an applicant shall submit a biologics license application in accordance with paragraph (a) of this section except that the following sections in parts 600 through 680 of this chapter shall not be applicable to such products: §§ 600.10(b) and (c), 600.11, 600.12, 600.13, 610.53, and 610.62 of this chapter.\n\n(2) To the extent that the requirements in this paragraph (c) conflict with other requirements in this subchapter, this paragraph (c) shall supersede other requirements.\n\n(d) Approval of a biologics license application or issuance of a biologics license shall constitute a determination that the establishment(s) and the product meet applicable requirements to ensure the continued safety, purity, and potency of such products. Applicable requirements for the maintenance of establishments for the manufacture of a product subject to this section shall include but not be limited to the good manufacturing practice requirements set forth in parts 210, 211, 600, 606, and 820 of this chapter.\n\n(e) Any establishment and product license for a biological product issued under section 351 of the Public Health Service Act (42 U.S.C. 201 et seq.) that has not been revoked or suspended as of December 20, 1999, shall constitute an approved biologics license application in effect under the same terms and conditions set forth in such product license and such portions of the establishment license relating to such product.\n\n(f) Withdrawal from sale of approved biological products. A holder of a biologics license application (BLA) must report to FDA, in accordance with the requirements of §§ 207.61 and 207.65, the withdrawal from sale of an approved biological product. The information must be submitted to FDA within 30 working days of the biological product's withdrawal from sale. The following information must be submitted: The holder's name; product name; BLA number; the National Drug Code; and the date on which the product is expected to be no longer in commercial distribution. The reason for the withdrawal of the biological product is requested but not required to be submitted."
+   },
+   "pairs": [
+    [
+     [],
+     [
+      11
+     ]
+    ],
+    [
+     [],
+     [
+      12
+     ]
+    ],
+    [
+     [],
+     [
+      13
+     ]
+    ],
+    [
+     [],
+     [
+      14
+     ]
+    ],
+    [
+     [],
+     [
+      15
+     ]
+    ],
+    [
+     [],
+     [
+      16
+     ]
+    ],
+    [
+     [],
+     [
+      17
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "1",
+   "sha": "70c83dc9cb090133",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "제조의 범위(다목), 의뢰자·제조업자 협력 내용을 기술계약서에 명시(아목) 추가. 의약품 임상시험 관리기준과의 관계(이전 마목)와 시험약·대조약 외 제품(이전 바목)은 삭제. 재구성은 2호로 이동",
+   "summary_en": "",
+   "prior": {
+    "number": "1",
+    "title": "원칙",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품은 「의약품 등의 안전에 관한 규칙」 [별표 1] 및 [별표 4의2](생물학적제제등인 경우 [별표 3], 방사성의약품인 경우 [별표 3의2], 의료용 고압가스인 경우 [별표 3의3])에 명시된 원칙 및 상세 지침에 따라 제조되어야 하며, 해당하는 경우 제품 개발 단계에 적절하게 기타 지침을 고려하여야 한다. 다만, 절차는 공정 지식의 증가에 따라, 그리고 제품 개발 단계에 적절하게 변화를 줄 수 있도록 유연할 필요가 있다.\n\n나. 임상시험용의약품 제조에 의약품 제조 및 품질관리 기준을 적용하는 것은 품목허가된 의약품을 사용하는 환자들과 비교할 때 임상시험대상자(이하 \"대상자\"라 한다)들에게 추가적인 위험이 있을 수 있어 대상자를 위험에 처하지 않도록 하고, 부적합한 제조로 인해 발생하는 부적절한 안전성, 품질 또는 유효성에 의해 임상시험의 결과가 영향을 받지 않도록 보증하기 위함이다. 또한, 동일한 또는 다른 임상시험에서 사용된 동일한 임상시험용의약품의 제조단위 간의 일관성과 임상시험용의약품의 개발 중 변경 사항을 적절히 문서화하고 그 타당성을 입증하도록 보증하고자 하는 데 목적이 있다.\n\n다. 임상시험용의약품은 제조방법이 확정되어 있지 않고, 임상시험 설계와 포장디자인이 다양하고 무작위배정 및 눈가림이 필요할 수 있고 제품의 교차 오염 및 혼동의 위험이 높기 때문에 시판 제품에 비해 더욱 복잡하다. 또한, 제품 역가와 독성에 대한 지식이 불완전하고 전체 공정 밸리데이션이 완료되지 않은 경우도 있으며, 시판 제품을 일정한 방법으로 재포장 또는 변형하여 사용할 수도 있다. 따라서 작업원들은 임상시험용의약품에 의약품 제조 및 품질관리 기준을 적용하는 것에 대하여 충분히 이해하고 훈련 받아야 한다. 임상시험용의약품의 품질을 포함하여 임상시험의 모든 측면에 대한 최종 책임은 임상시험의뢰자에게 있으며, 협력이 요구된다.\n\n라. 제조 공정이 더욱 복잡하므로 효과적인 품질시스템이 필요하다.\n\n마. 이 별표는 임상시험용의약품의 의뢰, 운송 및 반납 등에 대한 지침을 포함하고 있으며, 그 내용은 「의약품 등의 안전에 관한 규칙」 [별표 4]의 의약품 임상시험 관리기준과 관련이 있고 상호보완적이다.\n\n바. 임상시험의 목적 등에 따라 임상시험용의약품(시험약, 위약 또는 대조약) 외의 제품이 시험에 참여한 대상자들에게 제공될 수 있다.[예: 질병의 예방, 진단, 또는 치료적 이유로 보조 또는 구제 약물(support or escape medication)로 사용될 수도 있고, 또는 대상자에게 적절한 의료 관리가 제공됨을 보증하기 위하여 필요할 수도 있다. 또한 생리학적 반응을 유도하기 위하여 임상시험계획서에 따라 사용될 수도 있다. 이런 제품들은 임상시험용의약품의 정의에 포함되지 않으나, 의뢰자 또는 시험자가 제공할 수 있다.] 이 경우 의뢰자는 해당 제품이 임상 수행을 위한 임상시험계획승인서에 부합하고, 제품의 제조원(Source), 품목허가 대상 여부와 재포장(repackage)되었는지 여부를 고려하여 임상시험 목적에 적절한 품질을 보증하여야 하며, 업무수행 시 의뢰자 소속 품질보증 책임자의 조언과 참여가 권고된다.\n\n사. 임상시험용의약품의 전체 또는 일부 제조나 분할(dividing up), 포장(packaging) 또는 표시(presentation) 같은 다양한 공정은 승인대상에 포함되나, 재구성(reconstitution)은 해당하지 않는다. 다만, 재구성은 임상시험계획서 및 관련 문서에 규정되어 있어야 하며, 임상시험을 실시하는 임상시험실시기관(이하 \"실시기관\"이라 한다)에서 이용 가능하여야 한다. 참고로 재구성은 유효성분을 포함한 몇 가지 성분을 혼합하여 임상시험용의약품을 제조하는 것은 아니며, 다음과 같은 간단한 조작(simple process)을 의미한다. 임상시험용의약품은 재구성 전에 반드시 존재하여야 하며, 투여 전에 가능한 한 신속히 실시되어야 한다.\n\n1) 대상자에게 제품을 투여하기 위한 임상시험용의약품의 용해 또는 분산\n\n2) 또는 임상시험용의약품을 투여하기 위한 수단(vehicle)으로 사용되는 물질(substances)과 임상시험용의약품을 희석 또는 혼합"
+   },
+   "pairs": [
+    [
+     [],
+     [
+      0
+     ]
+    ],
+    [
+     [],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      6
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      5
+     ]
+    ],
+    [
+     [
+      3
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     [],
+     [
+      7
+     ]
+    ],
+    [
+     [
+      4
+     ],
+     []
+    ],
+    [
+     [
+      5
+     ],
+     []
+    ],
+    [
+     [
+      7
+     ],
+     []
+    ],
+    [
+     [
+      8
+     ],
+     []
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "3",
+   "sha": "fb87ff1d483658b8",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "제목이 품질경영에서 의약품품질시스템으로 바뀜. 별표 17 제1호 준수(가목), 일탈 조사와 시정·예방조치(다목), 공급자 승인과 공급망 관리(라목) 추가",
+   "summary_en": "",
+   "prior": {
+    "number": "3",
+    "title": "품질경영",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 제조업자 또는 수입자가 설계, 구축 및 검증한 품질시스템은 임상시험용의약품에 적용되는 의약품 제조 및 품질관리 기준 원칙과 지침을 고려하여 문서화된 절차에 기술되고 의뢰자가 이용 가능하여야 한다.\n\n나. 제품 기준(Specifications) 및 제조지시서는 개발 도중 변경될 수 있으나 변경에 대한 전체적인 관리 및 추적성이 유지관리 되어야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [],
+     [
+      2
+     ]
+    ],
+    [
+     [],
+     [
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "3.1",
+   "sha": "6af24fdadae5d698",
+   "kind": "이동",
+   "effective": "2026-12-18",
+   "summary_ko": "번호가 6.3에서 3.1로 바뀜. 최초 제조단위 제조 때 해당 부분 구비(나목), 참조·보관검체 계획(라목 8)), 공급망 세부사항(라목 10)) 추가",
+   "summary_en": "",
+   "prior": {
+    "number": "6.3",
+    "title": "임상시험용의약품 기준 자료집",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품 기준 자료집은 제품의 개발이 진행됨에 따라 지속적으로 갱신되어야 하며 이전 문서가 추적 가능하여야 한다.\n\n나. 동 자료집에는 다음 사항이 포함되어야 하며, 필요한 경우 해당 문서의 목록형태로 작성할 수 있다. 또한, 임상시험용의약품의 특성이나 개발 단계에 따라 차이가 있을 수 있다.\n\n1) 출발물질, 포장재, 반제품, 원료의약품 및 완제의약품에 대한 기준 및 시험방법\n\n2) 제조방법\n\n3) 공정검사방법\n\n4) 승인된 표시재료\n\n5) 임상시험계획서, 무작위배정 코드(필요한 경우)\n\n6) 위탁업체와의 관련 계약서(예: 기술계약서, 품질협약서 등)(필요한 경우)\n\n7) 안정성시험 자료\n\n8) 보관 및 운송조건\n\n다. 해당 임상시험용의약품의 출하승인을 책임지는 자가 특정 제조단위에 대한 승인 및 출하 적합성을 평가할 수 있도록 정보의 기본 형태를 갖추어야 하며, 접근할 수 있어야 한다. 다른 장소에서 서로 다른 책임자의 책임 하에 다른 제조공정이 수행되는 경우, 각각의 장소에는 각 공정단계와 관련된 정보에 한하여 서로 다른 자료집을 보관할 수 있다."
+   },
+   "pairs": [
+    [
+     [],
+     [
+      0
+     ]
+    ],
+    [
+     [],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3
+     ],
+     [
+      5
+     ]
+    ],
+    [
+     [
+      4
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     [
+      5
+     ],
+     [
+      7
+     ]
+    ],
+    [
+     [
+      6
+     ],
+     [
+      8
+     ]
+    ],
+    [
+     [
+      7
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      8
+     ],
+     [
+      10
+     ]
+    ],
+    [
+     [],
+     [
+      11
+     ]
+    ],
+    [
+     [
+      9
+     ],
+     [
+      12
+     ]
+    ],
+    [
+     [],
+     [
+      13
+     ]
+    ],
+    [
+     [
+      10
+     ],
+     [
+      14
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "4",
+   "sha": "2bc7b92d95cb10fd",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "별표 17 제2호 준수(가목) 추가. 출하승인 책임자에게 해당 제조단위의 공급망 지식도 요구(라목)",
+   "summary_en": "",
+   "prior": {
+    "number": "4",
+    "title": "작업원",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품 관련 작업원은 임상시험용의약품의 특정한 요구조건들에 대해 적절한 교육 훈련을 받아야 한다. 작업원의 수가 적더라도 제조와 품질관리를 책임지는 자를 별도로 두어야 한다.\n\n나. 임상시험용의약품의 출하승인을 책임지는 자는 의약품 제조 및 품질관리 기준의 요구사항에 부합하는 체계가 갖추어져 있다는 보증해야 하고, 의약품 개발과 임상시험 과정에 대한 폭넓은 지식을 갖추어야 하며, 제9호를 준수하여야 한다."
+   },
+   "pairs": [
+    [
+     [],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "5",
+   "sha": "980f3d539b454536",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "품질위험관리로 교차오염 위험을 평가할 때 고려할 7개 요소(다목), 별표 13 적격성평가와 밸리데이션 준수(라목) 추가",
+   "summary_en": "",
+   "prior": {
+    "number": "5",
+    "title": "시설 및 설비",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품은 독성, 역가 및 잠재적인 민감성이 정확히 파악되지 않은 상태일 수 있으므로 모든 교차오염 위험의 최소화가 더욱 필요하다.\n\n나. 설비와 시설 설계, 세척 후 이용되는 시험방법 및 허용한도 설정 시에는 교차오염 위험의 특성을 반영한다. 적절한 경우 캠페인 작업을 고려하여야 한다. 세척용매 선택 시에는 제품의 용해도를 고려하여야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [],
+     [
+      2
+     ]
+    ],
+    [
+     [],
+     [
+      3
+     ]
+    ],
+    [
+     [],
+     [
+      4
+     ]
+    ],
+    [
+     [],
+     [
+      5
+     ]
+    ],
+    [
+     [],
+     [
+      6
+     ]
+    ],
+    [
+     [],
+     [
+      7
+     ]
+    ],
+    [
+     [],
+     [
+      8
+     ]
+    ],
+    [
+     [],
+     [
+      9
+     ]
+    ],
+    [
+     [],
+     [
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "6",
+   "sha": "f9fe50596d9f266f",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "본문 신설. 문서 보존기간을 문서 유형별로 정의(가목), 기준 자료집 문서는 최종 임상시험 종료·중단일부터 5년 이상 보관(나목)",
+   "summary_en": "",
+   "prior": {
+    "number": "6",
+    "title": "문서화",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": ""
+   },
+   "pairs": [
+    [
+     [],
+     [
+      0
+     ]
+    ],
+    [
+     [],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "6.1",
+   "sha": "e461a0d91c1f8eac",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "지시서와 변경의 승인 절차에 제조소의 해당 책임자를 포함(가목). 변경 사유 기록(나목)",
+   "summary_en": "",
+   "prior": {
+    "number": "6.1",
+    "title": "기준서(Specifications) 및 지시서",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 기준서(출발물질, 1차 포장재, 반제품, 원료의약품 및 완제의약품), 제품표준서, 공정지시서 및 포장지시서는 개발 단계에 적합하게 작성하여야 한다. 개발이 진행됨에 따라 이 문서들은 주기적으로 평가하고 개정하여야 한다. 개정 문서에는 최신 자료, 기술, 관련 규정 및 공정서 요건 등이 고려되고 이전 문서를 추적할 수 있어야 한다. 모든 변경은 문서화된 절차에 따라 실시하고, 이 문서는 안정성과 생물학적 동등성과 같이 제품 품질에 영향을 미치는 모든 사항을 다루어야 한다.\n\n나. 변경은 제품의 품질, 진행 중인 임상시험에 미치는 영향 등을 고려하여 문서화된 절차에 따라 실시하고, 조사결과, 근거 등이 기록되어야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "6.2",
+   "sha": "e27f2d6c4f68a1b1",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "제조업자의 의뢰서 보관(가목), 전자 전송이라도 문서화하고 모호하지 않게 작성(나목) 추가",
+   "summary_en": "",
+   "prior": {
+    "number": "6.2",
+    "title": "의뢰서",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 의뢰자는 의뢰서를 통해 제조업자에게 특정 수량의 제품을 제조, 포장 및 운송 등을 요청한다.\n\n나. 의뢰자는 임상시험용의약품 기준 자료집이나 임상시험계획서를 참고하여 의뢰서를 작성(전자적 수단으로 전송 가능)하고 사전에 마련된 절차에 따라 승인하여야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "6.3",
+   "sha": "d4b21b27072653e4",
+   "kind": "이동",
+   "effective": "2026-12-18",
+   "summary_ko": "번호가 6.4에서 6.3으로 바뀜. 반복되지 않는 작업은 제품표준서·공정지시서를 작성하지 않을 수 있다는 단서를 삭제",
+   "summary_en": "",
+   "prior": {
+    "number": "6.4",
+    "title": "제품표준서와 공정지시서",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 모든 제조 작업이나 공급에 대해 명확하고 적합하게 문서화한 지시서와 기록을 보관하여야 한다. 다만, 작업이 반복되지 않는 경우 제품표준서와 공정지시서는 작성하지 않을 수 있다. 기록서는 의약품 품목허가(신고)를 받은 후 정기적인 제조에 사용될 최종 개정 문서를 작성할 때 특히 중요하다.\n\n나. 제조, 포장, 품질관리시험, 보관조건 및 운송에 대한 세부지시서 작성 시 임상시험용의약품 기준 자료집의 정보를 이용한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "6.4",
+   "sha": "ff6cdb497dbaa49c",
+   "kind": "이동",
+   "effective": "2026-12-18",
+   "summary_ko": "번호가 6.5에서 6.4로 바뀜. 이전 7.5 무작위배정 코드가 다목으로 들어오고 코드의 기준·시험이 더해짐",
+   "summary_en": "",
+   "prior": {
+    "number": "6.5",
+    "title": "포장지시서",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품은 일반적으로 각 대상자 마다 개별 포장한다.\n\n나. 포장작업 전에 품질관리 및 보관용 검체를 고려하여 포장 수량을 정하여야 하며, 공정 각 단계마다 수량 확인 등 충분한 관리가 이루어져야 한다. 필요한 각 제품의 정확한 수량을 보증하기 위하여 공정 각 단계에서 충분한 수량 관리를 하여야 한다.",
+    "also": {
+     "number": "7.5",
+     "title": "무작위배정 코드",
+     "text": "임상시험용의약품의 포장에 사용되는 무작위배정 코드의 생성, 보안, 배포, 취급 및 유지와 코드 해제 방법에 대한 절차를 문서화하여야 하며, 기록을 작성하고 보관하여야 한다."
+    }
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "6.5",
+   "sha": "50cbf32ae4197f95",
+   "kind": "이동",
+   "effective": "2026-12-18",
+   "summary_ko": "번호가 6.6에서 6.5로 바뀜. 일탈사항 문서화 추가(가목). 5년 보관의 기산일을 최종 임상시험을 종료하거나 공식적으로 중단한 날로 정함(나목)",
+   "summary_en": "",
+   "prior": {
+    "number": "6.6",
+    "title": "제조, 시험 및 포장기록서",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 각종 기록서는 작업 순서를 정확히 확인할 수 있도록 세부사항이 기록되어야 한다. 사용된 절차 및 변경사항에 대한 근거, 제품 이해도 증진, 제조 작업 개발과 관련된 모든 언급을 포함하여야 한다.\n\n나. 각종 기록서는 해당 제조단위가 사용된 임상시험 종료 후 5년 이상 보관하여야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "7.2",
+   "sha": "8848036c536c44e5",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "공정 밸리데이션을 별표 13에 따라 문서화(나목), 세척 절차와 시험방법(다목), 별표 1 무균의약품 제조 원칙 준수(라목) 추가",
+   "summary_en": "",
+   "prior": {
+    "number": "7.2",
+    "title": "제조 작업",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 개발 단계에서 중요 변수를 파악하여야 하며, 공정 관리를 위해 우선적으로 공정 중 관리를 하여야 한다. 임시 제조 변수와 공정 중 관리는 초기 개발 작업에서 얻은 정보를 포함하여 사전 경험으로부터 도출할 수 있다. 필요한 지시사항을 마련하고 제조 중 얻은 경험을 지속적으로 적용하기 위해 주요 작업원의 신중한 검토가 필요하다. 파악 및 관리된 변수는 당시 이용 가능한 지식을 기반으로 타당성이 있어야 한다.\n\n나. 임상시험용의약품의 공정 밸리데이션은 시판용 제조에 필요한 범위로 실시할 필요는 없으나 시설 및 설비는 적격성평가가 요구된다. 무균제제의 경우 무균성 공정 밸리데이션은 시판용 제품과 동일한 기준으로 실시하여야 한다. 필요한 경우 생물학적제제등은 안전성을 보증하기 위하여 바이러스 불활화 또는 제거, 생물 유래 불순물의 불활화 또는 제거 등이 해당 분야의 지침에 따른 과학적 원칙과 기법을 적용하여 입증되어야 한다.\n\n다. 무균공정 밸리데이션은 제조단위 크기가 작을 때 특히 문제가 된다. 이러한 경우 충전된 단위의 수량이 제조 중 최대 충전 수량이 될 수 있다. 현실적으로 가능하거나 공정 시뮬레이션과 일치한다면 얻어진 결과의 신뢰성을 높이기 위해 더 많은 수의 단위에 배지를 충전하여야 한다. 충전과 밀봉은 무균성에 문제를 일으킬 수 있는 수동 또는 반자동작업인 경우가 많으므로 작업원 훈련 및 개별 작업원의 무균 기법 검증에 특히 주의를 기울여야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "7.3",
+   "sha": "8d32ffc756a5d727",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "재포장 용기에 최초 포장의 사용기한을 그대로 쓰는 것은 적절하지 않을 수 있다고 바뀜(나목). 재포장·재캡슐화한 대조약의 참조검체 보존(다목) 추가",
+   "summary_en": "",
+   "prior": {
+    "number": "7.3",
+    "title": "대조약에 적용되는 원칙",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 시판 제품을 변형시키는 경우 제품 품질의 특성에 영향을 미치지 않음을 증명하는 자료(안정성, 비교용출, 생체이용률 등)가 있어야 한다.\n\n나. 대조약의 최초 포장에 표시된 사용(유효)기한은 다른 용기에 재포장되는 경우에는 적용하지 않을 수 있다. 의뢰자는 타당한 근거에 따라 적절한 사용(유효)기한을 설정하여야 하며, 설정한 기한에 대한 타당성을 제시할 수 있어야 한다. 대조약의 사용(유효)기한은 최초 포장에 표시된 사용(유효)기한을 초과할 수 없으며, 임상시험 기간에 적합하여야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [],
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "7.4",
+   "sha": "504d9ab4c5dfed37",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "눈가림을 유지할 수 있는 시스템과, 필요한 경우 눈가림 작업 이전의 제조번호 확인을 요구",
+   "summary_en": "",
+   "prior": {
+    "number": "7.4",
+    "title": "눈가림 작업",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "눈가림이 필요한 제품은 배치번호를 포함한 제품의 식별이 가능할 수 있으나, 반드시 작업 전에 눈가림 유지 등을 위한 방안을 갖추어야 한다. 비상시에는 제품의 신속한 식별이 가능하여야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "7.5",
+   "sha": "3429dfd8614a3a98",
+   "kind": "이동",
+   "effective": "2026-12-18",
+   "summary_ko": "번호가 7.6에서 7.5로 바뀜. 포장 작업 때 적절한 구획이 유지되었음을 입증할 문서를 요구(가목)",
+   "summary_en": "",
+   "prior": {
+    "number": "7.6",
+    "title": "포장",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품 포장 공정 시 동일한 포장 라인에서 동시에 서로 다른 제품을 취급하는 것은 적절하지 않으나, 동시작업이 반드시 필요한 경우에는 제품의 혼동 위험을 최소화하기 위해서 적절한 절차, 관련 작업원에 대한 훈련, 필요한 경우 전문화된 설비를 사용하여야 한다.\n\n나. 임상시험용의약품의 포장 및 표시작업은 특히 외관이 유사한 눈가림된 제품이 사용될 경우 시판용 제품보다 복잡하고 오류 발생 가능성이 높고 발견하기 어렵다. 적절하게 훈련받은 작업원이 표시자재 수량관리, 이전 제조단위 포장자재 제거(line clearance), 공정관리 확인 등 표시작업 오류를 방지할 수 있는 적절한 조치를 강화하여야 한다.\n\n다. 임상시험용의약품의 포장은 운송 및 중간 도착지에서의 보관 중 양호한 상태를 유지한다는 것을 반드시 보증하여야 한다. 운송 중 외부 포장의 개봉 또는 훼손 시 쉽게 파악할 수 있어야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "8",
+   "sha": "313c6b9ae42eb234",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "제조부서와 독립된 품질관리 시스템(가목), 눈가림 없이 최초 포장 그대로 쓰는 국내 허가 대조약의 검체 보관 예외(아목), 완제품 참조검체의 보관 국가(차목) 추가. 임상시험 종료 뒤 2년 이상 보관 문장은 삭제되고 규칙 별표 4의2 제9.1호 준수로 바뀜(라목)",
+   "summary_en": "",
+   "prior": {
+    "number": "8",
+    "title": "품질관리",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 공정이 표준화되지 않았거나 완전히 검증되지 않을 수도 있기 때문에, 각 제조단위가 제품 규격에 적합한 지를 확인하는 시험이 더욱 중요하다.\n\n나. 품질관리는 임상시험용의약품 기준 자료집 등에 따라 실시하여야 하며, 눈가림 효과를 확인하고 기록하여야 한다.\n\n다. 보관용 검체는 시험분석 목적과 최종제품의 견본을 제공하기 위해 보관하여야 하며, 다음과 같이 2가지 종류로 구분된다. 대부분의 경우 참조검체와 보관검체는 최종포장이 완료된 제품으로서 외형이 동일하다. 이 경우 참조검체와 보관검체는 서로 대체가 가능하다.\n\n1) 참조검체: 필요한 경우 시험 목적으로 보관하는 출발물질, 포장자재 또는 완제품의 제조단위에 대한 검체를 말한다. 안정성이 허용되는 경우 중요 중간 단계(예: 시험 및 출하 승인을 필요로 하는 단계) 또는 제조업자의 관리 밖으로 운송되는 중간체의 참조검체를 보관하여야 한다.\n\n2) 보관검체: 각 포장작업 또는 임상시험실시 기간 동안 완제품 제조단위에서 최종 포장이 완료된 검체를 말한다. 식별(identification) 목적[예: 필요한 경우 외형(presentation), 포장, 표시재료, 사용설명서, 배치번호, 사용(유효)기한]으로 보관한다. 대부분의 경우 참조검체와 보관검체의 외형이, 즉 최종포장이 완료된 제품으로서 동일하다. 이러한 경우 참조검체와 보관검체는 서로 대체가 가능한 것으로 간주될 수 있다.\n\n라. 눈가림 제품을 포함한 임상시험용의약품의 참조검체 및 보관검체는 해당 제조단위의 임상시험 종료 또는 공식적인 중단 이후 최소한 2년 이상 보관해야 하며, 둘 중 더 긴 기간의 경우를 따른다. 임상 시험 결과가 일관성이 없는 경우 또는 이러한 시험 결과에 대한 조사의 일부로 제품을 식별할 수 있도록 보관검체를 임상시험결과보고서 작성시까지 주의하여 보관하여야 한다.\n\n마. 참조검체 및 보관검체의 보관 장소는 의뢰자와 제조업자 간의 기술계약서에 명시되어야 하며, 필요한 경우 식품의약품안전처가 적시에 접근할 수 있어야 한다.\n\n바. 참조검체는 임상시험계획승인서에 따라 제조단위에 대한 모든 시험 관리를 최소한 2회 이상 수행할 수 있는 충분한 양이어야 한다. 보관 검체의 최종 포장에 관한 정보를 서면 혹은 전자 기록으로 보관할 수 있으며, 이와 같은 기록은 충분한 정보를 제공하여야 한다. 전자 기록을 사용할 경우에는 그 시스템이 이 고시 [별표 9]의 요건을 준수하여야 한다."
+   },
+   "pairs": [
+    [
+     [],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      5
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3
+     ],
+     [
+      5
+     ]
+    ],
+    [
+     [
+      4
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     [],
+     [
+      7
+     ]
+    ],
+    [
+     [
+      7
+     ],
+     [
+      8
+     ]
+    ],
+    [
+     [],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      6
+     ],
+     [
+      10
+     ]
+    ],
+    [
+     [],
+     [
+      11
+     ]
+    ],
+    [
+     [
+      7
+     ],
+     [
+      12
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "9",
+   "sha": "74b6f2f0786b53ac",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "출하승인 검토 항목에 세척기록과 공급망 검증 추가(다목 3)·12)). 품질(보증)책임자 사이의 책임 분담을 공식 문서에 명시(마목), 출하승인 전후 보관·운송 조건 보증(바·사목) 추가. 추가 표시사항 부착(이전 라목) 삭제",
+   "summary_en": "",
+   "prior": {
+    "number": "9",
+    "title": "임상시험용의약품의 최종 출하승인",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 의뢰자 소속 품질(보증)책임자는 다음 사항들을 검토하여 적합할 경우 임상시험용의약품을 최종 출하승인한다.\n\n1) 각종 기록서가 임상시험용의약품 기준 자료집, 의뢰서, 필요한 경우 임상시험계획서, 무작위배정 코드와 부합하는지 여부 (모든 일탈, 계획된 변경 및 추가 확인사항, 시험결과와 시험자, 판정자 등의 서명 포함)\n\n2) 제조 조건\n\n3) 시설, 공정 및 시험방법의 밸리데이션 상태\n\n4) 최종 포장 검사\n\n5) 필요한 경우 수입 후 수행된 분석 또는 시험 결과\n\n6) 안정성시험 보고서\n\n7) 제조원 및 보관과 운송 조건 확인\n\n8) 제조업자 점검 보고서\n\n9) 임상시험용의약품(대조약 포함) 수출 허가 등 적절한 절차를 확인할 수 있는 서류\n\n10) 해당하는 경우 외국 규제 요건, 적용 기준 및 제조 및 품질관리 기준 증명서\n\n11) 기타 제조단위의 품질 관련 자료\n\n나. 위 항목들은 제품의 원산지, 제조업자, 제품의 시판허가 여부 및 개발 단계에 영향을 받는다. 의뢰자는 의뢰자 소속 품질(보증)책임자가 제조단위를 출하승인할 때 고려된 요소들이 필요한 정보를 충족한다는 것을 보증하여야 하며, 자세한 내용은 제10호나목을 참조한다.\n\n다. 임상시험용의약품의 제조와 포장이 서로 다른 제조소에서 각각 다른 품질(보증)책임자의 감독 하에 있는 수행되는 경우 적용 가능한 권고사항에 따르도록 한다.\n\n라. 추가 표시사항 부착은 적절한 제조소에서 실시되어야 하나, 정당한 사유가 있을 경우 실시기관에서 실시할 수 있다. 이 경우 의뢰자 소속 품질(보증)책임자의 승인이 요구되지는 않으나, 의뢰자는 실시기관의 관리약사 등이 해당 작업을 GMP 원칙에 따라 적절히 수행 및 기록하도록 하여야 할 책임이 있다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [],
+     [
+      5
+     ]
+    ],
+    [
+     [
+      3
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     [
+      4
+     ],
+     [
+      7
+     ]
+    ],
+    [
+     [
+      5
+     ],
+     [
+      8
+     ]
+    ],
+    [
+     [
+      6
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      7
+     ],
+     [
+      10
+     ]
+    ],
+    [
+     [
+      8
+     ],
+     [
+      11
+     ]
+    ],
+    [
+     [
+      9
+     ],
+     [
+      12
+     ]
+    ],
+    [
+     [
+      10
+     ],
+     [
+      13
+     ]
+    ],
+    [
+     [],
+     [
+      14
+     ]
+    ],
+    [
+     [
+      11
+     ],
+     [
+      15
+     ]
+    ],
+    [
+     [
+      12
+     ],
+     [
+      16
+     ]
+    ],
+    [
+     [
+      13
+     ],
+     [
+      17
+     ]
+    ],
+    [
+     [],
+     [
+      18
+     ]
+    ],
+    [
+     [],
+     [
+      19
+     ]
+    ],
+    [
+     [
+      14
+     ],
+     []
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "11",
+   "sha": "8ee6fda13a3965a6",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "불만 처리 문서화 절차(가목), 별표 17 제8.1호에 따른 품질결함 조사(나목) 추가. 의뢰자와 제조업자의 조사 결과가 다르면 시의적절하게 논의(다목)",
+   "summary_en": "",
+   "prior": {
+    "number": "11",
+    "title": "불만",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "의뢰자는 제품 품질 관련 불만이 있으면 임상시험, 대상자 및 제품 개발에 미치는 영향들을 조사하여야 하며, 의뢰자와 제조업자가 다른 경우 조사 방법 등에 대해 협의하는 절차를 문서화하여야 한다."
+   },
+   "pairs": [
+    [
+     [],
+     [
+      0
+     ]
+    ],
+    [
+     [],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "12.1",
+   "sha": "276e2c4adb6b6c5a",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "별표 17 제8.1호 원칙을 따르도록 하고(가목) 제조업자의 세부 운송 목록 유지(나목) 추가. 공급자로부터 회수 필요성을 통보받는 시스템(이전 나목) 삭제",
+   "summary_en": "",
+   "prior": {
+    "number": "12.1",
+    "title": "회수",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 의뢰자는 임상시험용의약품 회수 절차를 문서화하여야 하며, 제조업자, 시험자와 모니터요원 등의 역할과 의무 등을 포함하여야 한다.\n\n나. 의뢰자는 임상시험에 사용되는 대조약 등의 공급자로부터 공급 제품의 회수 필요성을 통보받는 시스템을 갖추고 있어야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     []
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "12.2",
+   "sha": "caea0b5390d59edf",
+   "kind": "개정",
+   "effective": "2026-12-18",
+   "summary_ko": "의뢰자가 정한 계약 조건에 따라 반납한다는 이전 가목을 삭제",
+   "summary_en": "",
+   "prior": {
+    "number": "12.2",
+    "title": "반품",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품은 승인된 문서화된 절차에 명시되어 있고, 의뢰자가 정한 계약 조건에 따라 반납되어야 한다.\n\n나. 반납된 임상시험용의약품은 명확히 식별하여 적절히 관리되는 전용 구역에서 보관하여야 한다. 반납된 의약품에 대한 재고 기록을 보관하여야 한다."
+   },
+   "pairs": [
+    [
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     []
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "12.3",
+   "sha": "1958972e68d408f4",
+   "kind": "이동",
+   "effective": "2026-12-18",
+   "summary_ko": "번호가 13에서 12.3으로 바뀜. 의뢰자의 사전 서면 승인 아래 폐기하고, 폐기 사항을 임상시험계획서와 기술계약서에 적도록 함(가목)",
+   "summary_en": "",
+   "prior": {
+    "number": "13",
+    "title": "폐기",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 의뢰자는 반납 받거나 사용하지 않은 임상시험용의약품은 별도의 지정된 장소에 보관하고 사전에 문서화된 폐기절차에 따라 폐기 관련 법령 등을 준수하여 폐기하여야 한다. 근거자료와 임상시험용의약품의 제품명, 배치번호, 사용(유효)기한, 반납한 실시기관명, 대상자 번호(또는 무작위배정 코드), 실제 폐기 수량 등 폐기에 관한 기록을 임상시험 별로 작성ㆍ보관하여야 한다.\n\n나. 의뢰자는 각각의 실시기관, 각각의 시험기간 동안에 운송, 사용 및 반납된 수량을 기록하고 그 수량이 일치하는 지를 확인하며 입증하여야 한다. 미사용 임상시험용의약품의 폐기는 모든 불일치에 대해 조사가 완료되고 충분히 설명되고 조정이 완료된 후에 실시되어야 하며, 폐기 작업은 폐기 관련 모든 작업이 설명될 수 있는 방법으로 기록되어야 한다. 해당 기록은 의뢰자가 보관하여야 한다.\n\n다. 임상시험용의약품 폐기를 실시할 때에는 날짜가 기입된 폐기 증명서 또는 폐기 영수증이 의뢰자에게 제공되어야 한다. 이러한 문서에는 관련 배치번호 및 대상자 번호 또는 각각, 실제 폐기 수량 등을 명확히 식별하거나 추적할 수 있어야 한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "13",
+   "sha": "780ea450fb380703",
+   "kind": "이동",
+   "effective": "2026-12-18",
+   "summary_ko": "번호가 2에서 13으로 바뀜. 사용(유효)기한(마목), 제조(하목), 캠페인 생산(거목) 정의 추가",
+   "summary_en": "",
+   "prior": {
+    "number": "2",
+    "title": "용어",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. \"눈가림(Blinding/Masking)\"이란 임상시험에 관여하는 사람 또는 부서 등이 배정된 치료법에 대해 알지 못하도록 하는 절차를 말한다. 단일 눈가림(single blinding)은 일반적으로 대상자가 알지 못하도록 하는 것이며, 이중 눈가림(double blinding)은 보통 대상자, 시험자, 모니터요원 및 때로는 자료 분석자가 배정된 치료법에 대해 알지 못하도록 하는 것을 말한다. 임상시험용의약품과 관련하여 눈가림이란 의뢰자의 지시(instructions)에 따라 어떤 제품을 사용하는지를 의도적으로 숨기는 것을 의미한다. \"눈가림 해제(Unblinging)\"란 눈가림된 임상시험용의약품의 종류를 드러나게 하는 것을 의미한다.\n\n나. \"대조약(Comparator product)\"이란 시험약과 비교할 목적으로 사용하는 위약(僞藥) 또는 개발 중이거나 시판 중인 의약품을 말한다.\n\n다. \"무작위배정(Randomization)\"이란 임상시험 과정에서 발생할 수 있는 삐뚤림(bias)을 줄이기 위해 확률의 원리에 따라 대상자를 각 치료군에 배정하는 것을 말한다.\n\n라. \"무작위배정 코드(Randomization Code)\"란 무작위배정 과정에서 대상자를 각 치료군에 배정하기 위하여 통계학적으로 적절하게 생성된 식별기호 목록을 말한다.\n\n마. \"시험자(Investigator)\"란 시험책임자(Principal Investigator), 시험담당자(Subinvestigator)를 말한다. \"시험책임자\"(Principal Investigator)란 시험기관에서 임상시험의 수행에 대한 책임을 갖고 있는 사람이며, \"시험담당자\"(Subinvestigator)란 시험책임자의 위임 및 감독 하에 임상시험과 관련된 업무를 담당하거나 필요한 사항을 결정하는 의사ㆍ치과의사ㆍ한의사 및 그 밖의 임상시험에 관여하는 사람을 말한다.\n\n바. \"운송(Shipping)\"이란 의뢰받은 임상시험용의약품의 운송을 위하여 포장하고 발송하는 작업을 말한다.\n\n사. \"의뢰서(Order)\"란 의뢰자가 임상시험 준비 또는 진행을 위하여 임상시험용의약품의 일정단위를 제조(Process), 포장(Package), 운송(Ship)토록 임상시험용의약품 제조업자 등에게 의뢰하는 문서를 말한다.\n\n아. \"임상시험(Clinical Trial/Study)\"이란 임상시험용의약품의 안전성과 유효성을 증명할 목적으로, 해당 약물의 약동(藥動)ㆍ약력(藥力)ㆍ약리(藥理)ㆍ임상(臨床) 효과를 확인하고 이상반응을 조사하기 위하여 사람을 대상으로 실시하는 시험 또는 연구를 말한다. 이 경우 임상시험의 단계는 임상시험용의약품을 최초로 사람에게 투여하는 제1상(임상약리시험 등), 환자군에서 치료적 유효성을 탐색하여 가능한 용량과 투여기간 설정을 위한 다양한 정보수집을 목적으로 하는 제2상(치료적 탐색 임상시험 등), 의약품의 안전성과 유효성을 확증하기 위한 제3상(치료적 확증 임상시험 등), 품목허가 후 허가사항의 범위에서 수행하는 제4상(치료적 사용 임상시험 등)으로 구분한다.\n\n자. \"임상시험용의약품(Investigational Product)\"이란 시험약 및 대조약을 말한다. 참고로 \"시험약\"이란 임상시험용의약품 중 대조약을 제외한 의약품을 말한다.\n\n차. \"임상시험용의약품의 제조업자 또는 수입자(Manufacturer/importer of Investigational Medicinal Products)\"란 식품의약품안전처장으로부터 승인받은 임상시험계획 또는 임상시험계획서에 따라 임상시험용의약품을 제조 또는 수입하는 자를 말한다.\n\n카. \"임상시험용의약품 기준 자료집(Product Specification File)\"이란 임상시험용의약품의 제조, 포장, 품질관리 시험, 출하승인 및 운송에 대하여 구체적인 서면 지시서를 작성하는데 필요한 정보를 포함한 자료집 또는 해당 정보를 포함하는 문서들에 대한 목록을 말한다.\n\n타. \"임상시험의뢰자(Sponsor)\"(이하 \"의뢰자\"라 한다)란 임상시험의 계획ㆍ관리ㆍ재정 등에 관련된 책임을 갖고 있는 개인, 회사, 실시기관 및 단체를 말한다."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      3
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      4
+     ],
+     [
+      5
+     ]
+    ],
+    [
+     [
+      5
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     [
+      6
+     ],
+     [
+      7
+     ]
+    ],
+    [
+     [
+      7
+     ],
+     [
+      8
+     ]
+    ],
+    [
+     [
+      8
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      9
+     ],
+     [
+      10
+     ]
+    ],
+    [
+     [
+      10
+     ],
+     [
+      11
+     ]
+    ],
+    [
+     [
+      11
+     ],
+     [
+      12
+     ]
+    ],
+    [
+     [],
+     [
+      13
+     ]
+    ],
+    [
+     [],
+     [
+      14
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "2",
+   "sha": "2621843a90c09651",
+   "kind": "신설",
+   "effective": "2026-12-18",
+   "summary_ko": "새 항목. 재구성은 제조로 보지 않는다는 내용은 이전 1호 사목에 있었음. 이전 2호 용어는 13호로 이동",
+   "summary_en": "",
+   "prior": null,
+   "pairs": []
+  },
+  {
+   "source": "mfds_gmp",
+   "doc": "byl11",
+   "number": "10",
+   "sha": "f64302b759285295",
+   "kind": "신설",
+   "effective": "2026-12-18",
+   "summary_ko": "새 항목. 이전 10호 운송은 삭제",
+   "summary_en": "",
+   "prior": {
+    "number": "10",
+    "title": "운송",
+    "edition": "식품의약품안전처고시 제2024-87호, 2024. 12. 30.",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684507&flNm=%5B%EB%B3%84%ED%91%9C+11%5D+%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98%EC%9A%A9%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "text": "가. 임상시험용의약품은 품질(보증)책임자의 승인 및 관련 요건의 충족 후 출하라는 두 단계의 절차가 완료될 때까지 의뢰자의 관리 하에 있어야 한다. 의뢰자는 임상시험계획승인신청서에 기술되어 있고, 품질(보증)책임자가 검토한 상세내용이 식품의약품안전처에 의해 최종적으로 승인된 것과 일치한다는 것을 보증하여야 한다. 의뢰자는 동 요건을 충족하기 위해 적절한 조치를 수립하여야 한다. 실제적으로 이는 임상시험용의약품 기준 자료집에 대한 변경관리절차를 통해야 하며, 두 단계는 의뢰자가 보유하고 있는 관련 임상시험자료에 기록되고 보관되어야 한다.\n\n나. 임상시험용의약품의 운송은 의뢰서 상의 의뢰자의 지시사항에 따라 수행되어야 한다.\n\n다. 임상시험용의약품이 실시기관으로 운송되기 전에 적절한 책임자에게 코드 해제 조치방법을 알려야 한다.\n\n라. 제조업자나 수입자가 출하한 제품의 상세한 재고현황이 유지관리 되어야 하며, 수령자에 대한 식별 정보가 있어야 한다.\n\n마. 실시기관 간의 임상시험용의약품 이동은 타당한 사유가 있을 경우로 제한되며, 표준작업지침서에 따라 이루어져야 한다. 제조업자의 관리에서 벗어난 기간 동안의 제품 이력, 예를 들어 임상시험 모니터링 보고서 및 기존 임상시험 장소에서의 보관 조건 기록을 제품의 이송 적합성 평가의 일환으로 검토하여야 한다.\n\n바. 제조소에서 임상시험용의약품의 표시사항 재부착 작업을 하는 경우 의뢰자 소속 품질(보증)책임자의 승인이 필요하며, 관련 기록 등 전 과정이 추적가능하여야 한다."
+   },
+   "pairs": []
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "1.2",
+   "sha": "76bfec7e59e82160",
+   "kind": "개정",
+   "effective": "2026-09-24",
+   "summary_ko": "임상시험용의약품 요건의 참조 문서가 Annex 13 에서 임상시험용의약품 GMP 상세 가이드라인(Detailed Commission guideline)으로 바뀜",
+   "summary_en": "The reference for investigational medicinal products changes from Annex 13 to the Detailed Commission guideline on GMP",
+   "prior": {
+    "number": "1.2",
+    "title": "",
+    "edition": "EU GMP Annex 19 (2005)",
+    "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf",
+    "text": "Specific requirements for investigational medicinal products are given in Annex 13 to the Guide."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "3.1",
+   "sha": "252c1c3c0e509212",
+   "kind": "개정",
+   "effective": "2026-09-24",
+   "summary_ko": "동물용의약품은 Annex 4 도 보라는 괄호를 삭제",
+   "summary_en": "Removes the parenthetical reference to Annex 4 for veterinary medicinal products",
+   "prior": {
+    "number": "3.1",
+    "title": "",
+    "edition": "EU GMP Annex 19 (2005)",
+    "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf",
+    "text": "Reference and retention samples from each batch of finished product should be retained for at least one year after the expiry date. The reference sample should be contained in its finished primary packaging or in packaging composed of the same material as the primary container in which the product is marketed (for veterinary medicinal products other than immunologicals, see also Annex 4, paragraphs 8 & 9)."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "3.2",
+   "sha": "6e64ad47c589cffa",
+   "kind": "개정",
+   "effective": "2026-09-24",
+   "summary_ko": "출발물질 검체 보관 2년의 기산점이 '제품 출하'에서 '완제품 출하'로 명시됨",
+   "summary_en": "The two-year retention of starting material samples now runs from release of “the finished product”",
+   "prior": {
+    "number": "3.2",
+    "title": "",
+    "edition": "EU GMP Annex 19 (2005)",
+    "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf",
+    "text": "Unless a longer period is required under the law of the Member State of manufacture, samples of starting materials (other than solvents, gases or water used in the manufacturing process) shall be retained for at least two years after the release of product. That period may be shortened if the period of stability of the material, as indicated in the relevant specification, is shorter. Packaging materials should be retained for the duration of the shelf life of the finished product concerned."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.3",
+   "sha": "201eb6c25917be34",
+   "kind": "이동",
+   "effective": "2026-09-24",
+   "summary_ko": "재포장 작업마다 보관검체 채취. 2차 포장을 연 경우로 한정하던 조건이 없어지고, 보관 기간이 사용기한 후 1년 이상으로 명시됨",
+   "summary_en": "A retention sample is taken for each re-packaging operation, no longer only where the secondary packaging is opened, and is kept for at least one year after expiry",
+   "prior": {
+    "number": "9.2",
+    "title": "",
+    "edition": "EU GMP Annex 19 (2005)",
+    "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf",
+    "text": "Where the secondary packaging is opened, for example, to replace the carton or patient information leaflet, then one retention sample, per packaging operation, containing the product should be taken, as there is a risk of product mix-up during the assembly process. It is important to be able to identify quickly who is responsible in the event of a mix-up (original manufacturer or parallel import assembler), as it would affect the extent of any resulting recall."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.4",
+   "sha": "5dfe150b74ce5de9",
+   "kind": "이동",
+   "effective": "2026-09-24",
+   "summary_ko": "보관검체는 1차·2차 포장을 모두 포함해야 한다는 문장 추가. 2차 포장을 열지 않으면 포장자재만 보관하는 규정은 유지",
+   "summary_en": "Adds that the retention sample should include the primary and secondary package; where the secondary package is not opened, only the packaging material still needs to be retained",
+   "prior": {
+    "number": "9.1",
+    "title": "",
+    "edition": "EU GMP Annex 19 (2005)",
+    "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf",
+    "text": "Where the secondary packaging is not opened, only the packaging material used needs to be retained, as there is no, or little, risk of product mix up."
+   },
+   "pairs": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.1",
+   "sha": "0b1e99776c708157",
+   "kind": "신설",
+   "effective": "2026-09-24",
+   "summary_ko": "새 조항. 재포장에 쓴 포장자재의 실물 검체를 재포장 완제품의 유효기간 동안 보관",
+   "summary_en": "New paragraph: physical samples of packaging materials used in re-packaging are kept for the shelf-life of the re-packaged product",
+   "prior": null,
+   "pairs": []
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.2",
+   "sha": "84cc45a5a1f50b9d",
+   "kind": "신설",
+   "effective": "2026-09-24",
+   "summary_ko": "새 조항. 재포장 제품의 참조검체는 필요하지 않음",
+   "summary_en": "New paragraph: reference samples of the re-packaged product are not required",
+   "prior": null,
+   "pairs": []
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5",
+   "sha": "08194296bbd66401",
+   "kind": "신설",
+   "effective": "2026-09-24",
+   "summary_ko": "새 조항. 실물 보관이 어렵다는 정당한 근거가 있고 관할 당국과 미리 합의하면 사진·디지털 검체로 보관할 수 있음",
+   "summary_en": "New paragraph: a photographic/digital sample may be retained where duly justified and agreed in advance with the competent authority",
+   "prior": null,
+   "pairs": []
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.1",
+   "sha": "d0d2e0b5f9dd49e3",
+   "kind": "신설",
+   "effective": "2026-09-24",
+   "summary_ko": "새 조항. 사진·디지털 검체는 실물과 같은 수준의 육안 검사와 조사가 가능해야 함",
+   "summary_en": "New paragraph: the photographic/digital sample should allow visual examination and investigation equivalent to a physical sample",
+   "prior": null,
+   "pairs": []
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.2",
+   "sha": "ad2e3fcbe0015582",
+   "kind": "신설",
+   "effective": "2026-09-24",
+   "summary_ko": "새 조항. 사진·디지털 검체에 1차·2차 포장의 모든 정보를 담음",
+   "summary_en": "New paragraph: the photographic/digital sample should include all data on the primary and secondary packaging",
+   "prior": null,
+   "pairs": []
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.3",
+   "sha": "c70da06865a7779e",
+   "kind": "신설",
+   "effective": "2026-09-24",
+   "summary_ko": "새 조항. 위조방지 장치 부착 증거와 점자 정보 확인",
+   "summary_en": "New paragraph: the photographic/digital sample should show the safety features and allow braille to be identified",
+   "prior": null,
+   "pairs": []
+  },
+  {
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.4",
+   "sha": "ddc52a27747aaa00",
+   "kind": "신설",
+   "effective": "2026-09-24",
+   "summary_ko": "새 조항. 전자로 보관하는 사진·디지털 검체는 Annex 11 원칙을 따름",
+   "summary_en": "New paragraph: electronically stored photographic/digital samples should comply with the principles of Annex 11",
+   "prior": null,
+   "pairs": []
+  }
+ ]
+}

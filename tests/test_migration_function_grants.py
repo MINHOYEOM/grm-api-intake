@@ -33,6 +33,7 @@ PUBLIC_RPCS = {
     "public.findings_inspector_pairs()",
     "public.findings_inspector_profile(text)",
     "public.findings_recent_window(integer)",
+    "public.findings_ncr_documents()",
     "public.findings_search(text, text, text, text, text, text, text, text, integer, integer, text, text, boolean)",
     "public.findings_similar(text, integer)",
     "public.findings_similar_by_id(text, integer)",

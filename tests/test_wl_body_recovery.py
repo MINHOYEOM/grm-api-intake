@@ -283,6 +283,18 @@ class RebuildBodyStartTest(unittest.TestCase):
         upsert.assert_not_called()
         self.assertEqual(report.body_start_unchanged, 1)
 
+    def test_same_body_with_an_old_start_position_is_rewritten(self):
+        """본문은 같고 판정 구간 시작 위치만 옛 값인 행 — 앞쪽 지적이 빠진 채 남지 않게 다시 저장한다."""
+        full = ci._extract_wl_body_full(_LETTER_HTML)
+        row, good = self._row(full)
+        raw = json.loads(row["raw_json"])
+        raw["wl_body_main_start"] = len(full) // 2
+        row["raw_json"] = json.dumps(raw)
+        report, _c, upsert = self._run_rebuild([row], _letter_from_html(_LETTER_HTML),
+                                               doc_ids=[row["document_id"]])
+        self.assertEqual((report.body_start_unchanged, report.recovered), (0, 1))
+        self.assertEqual(upsert.call_args.args[2]["raw_json"], good["raw_json"])
+
 
 class NamedWlRecoveryTest(unittest.TestCase):
     def test_cli_fetches_only_named_incomplete_row_and_defaults_to_dry_run(self):

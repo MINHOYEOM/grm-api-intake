@@ -4,6 +4,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -49,6 +50,62 @@ class SuperscriptTest(unittest.TestCase):
 
     def test_spacing_step_still_matches_the_official_file(self) -> None:
         self.assertEqual(collect.respace("최소10⁷ CFU/cm²의농도", ["최소 107 CFU/cm2의 농도"]), ("최소 10⁷ CFU/cm²의 농도", 0))
+
+
+class NegativePowerTest(unittest.TestCase):
+    """10⁻⁶ 이 10-6 으로 풀리지 않는다 — EU·FDA 원문 추출기 두 개와 저장된 자료."""
+
+    def test_only_a_negative_power_of_ten_changes(self) -> None:
+        for minus in "-−–":
+            self.assertEqual(collect.raised_minus("(SAL) ≤10", f"{minus}6"), "⁻⁶")
+        self.assertEqual(collect.raised_minus("less than 1 x 10", "-6 "), "⁻⁶ ")
+        for before, text in (("210", "-6"), ("page 3", "-6"), ("10", "6"), ("10", "-6 to"), ("", "-6")):
+            with self.subTest(before=before, text=text):
+                self.assertEqual(collect.raised_minus(before, text), text)
+
+    @unittest.skipIf(fitz is None, "PyMuPDF 없음")
+    def test_both_extractors_keep_the_raised_power(self) -> None:
+        import clause_guidance_collect as guidance
+
+        def pdf(raised: bool):
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((72, 300), "a sterility assurance level of 10", fontsize=12)
+            x = 72 + fitz.get_text_length("a sterility assurance level of 10", fontsize=12)
+            page.insert_text((x, 295 if raised else 300), "-6", fontsize=7.7 if raised else 12)
+            page.insert_text((x + 12, 300), " or better", fontsize=12)
+            return doc
+        row_reader = next(f for f in vars(guidance).values() if getattr(f, "__code__", None)
+                          and "raised_minus" in f.__code__.co_names + f.__code__.co_varnames)
+        for raised, want in ((True, "10⁻⁶"), (False, "10-6")):
+            for read in (lambda: " ".join(l.text for l in collect.pdf_lines(Path("x.pdf"))),
+                         lambda: " ".join(r["t"] for r in row_reader(Path("x.pdf")))):
+                doc = pdf(raised)
+                with mock.patch.object(fitz, "open", return_value=doc):
+                    self.assertIn(want, read())
+
+    def test_no_stored_clause_or_translation_has_a_flattened_power(self) -> None:
+        flat = re.compile(r"(?:[x×≤≥<] ?|(?:of|than|to) )10[-−–]\d{1,2}(?![\d.%]| ?(?:%|°|days|years|min))")
+        # FDA 무균공정 지침 두 곳 — 공식 파일을 아직 다시 보지 못해 그대로 둔다. 고치면 이 목록에서 뺀다.
+        waiting = {"IX.C.1", "Glossary"}
+        found = set()
+        for path in sorted((ROOT / "web/data/clauses").glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for c in (data.get("clauses") if isinstance(data, dict) and isinstance(data.get("clauses"), list) else []):
+                if flat.search(c.get("text") or ""):
+                    found.add((path.name, c["doc"], c["number"]))
+        self.assertEqual(found, {("fda_guidance.json", "aseptic-processing", n) for n in waiting})
+
+    def test_annex1_values_translation_and_definition_agree(self) -> None:
+        g = next(c for c in json.loads((ROOT / "web/data/clauses/eu_gmp.json").read_text(encoding="utf-8"))["clauses"]
+                 if c["id"] == "eu_gmp/annex1/glossary")
+        for part in ("(SAL) ≤10⁻⁶ but", "1 x 10⁻⁶ (one in a million)"):
+            self.assertIn(part, g["text"])
+        self.assertEqual((g["chars"], g["sha"]), (len(g["text"]), collect._sha(g["text"])))
+        ko = json.loads((ROOT / "translations/clause_outbox/CL-EU-annex1-20.json").read_text(encoding="utf-8"))[0]
+        self.assertEqual(ko["sha"], g["sha"])                    # 번역이 지금 원문과 짝이다
+        self.assertEqual(ko["text_ko"].count("10⁻⁶"), g["text"].count("10⁻⁶"))
+        self.assertNotIn("10-6", ko["text_ko"])
 
 
 class WrappedNumberTest(unittest.TestCase):

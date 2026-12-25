@@ -821,6 +821,7 @@ grm-api-intake/
 │  ├─ detail_footer.py           # [영문 483 정적 상세 2026-12-14] 483 '구체 내용' 끝의 양식 바닥글을 화면에서만 걷는다(doc-detail.js trimFormFooter 와 같은 규칙·실데이터 10,515건 대조 일치). 영문 문서 페이지가 상세를 서버 렌더로 실을 때 쓴다
 │  ├─ glossary_clause_links.py    # [4축 용어→조항 2026-12-17] 용어 카드의 '이 용어가 연결된 조항' — 조항 페이지(/clauses/·/findings/clause/)가 실제로 건 용어 링크를 빌드 산출물에서 읽어 거꾸로 싣는다(근거 없는 연결 0, 조항 페이지를 다 쓴 뒤 용어 카드를 쓴다). 게이트 `tests/test_web_glossary_clause_links.py`: 양방향 일치·없는 페이지 금지(국·영 전수)
 │  ├─ guideline_backlinks.py      # [4축 가이드라인→용어·조항 2026-12-17] 자료실 항목이 건 용어·조항 연결(library_guideline_meta.json)의 역방향 — 용어 카드·조항 문서 페이지의 '관련 가이드라인'(대체됨·초안·폐지는 상태 칩). 자료실 항목 `<li id="lib-<id>">` 앵커로 되돌림. 게이트 `tests/test_web_guideline_backlinks.py`
+│  ├─ glossary_definitions.py     # [용어 정의 2026-12-24] 용어 페이지의 '규정의 정의' 칸 — 짝 표(data/glossary_definitions.json)가 가리키는 조항 원문을 그대로 잘라 싣는다(새로 쓴 설명 없음)
 │  ├─ glossary_pdf.py             # [마케팅 2026-09-28] GMP 규제 용어집 PDF — 용어 뷰모델(render)·브랜드·Chrome 렌더러(linkedin_cards) 재사용, QR 은 segno. 구독자 자료(/files/ · 도착 페이지 /welcome/)
 │  ├─ reply_checklist_pdf.py      # [2026-12-22] 483 회신 점검 질문지 PDF — data/reply_checklist.json(질문·인용) + findings_docs 원문 대조. 구독자 자료(국문)
 │  ├─ example_page.py             # [지적 사례 2026-11-09] `/findings/examples/`(ko·en) — `data/deficiency_examples.json`(PMDA·MHRA 영문 원문에서 사람이 고른 주제별 대표 사례 100건·출처 행 id 보존, 원문은 영어·한국어는 참고용 한 줄) 로드·검증·주제 뷰(테스트 `web/tests/test_example_page.py`)
@@ -834,6 +835,7 @@ grm-api-intake/
 │  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve/add/none)
 │  ├─ firm_aftermath.py           # 483 카드 '이 회사의 그 뒤' — data/firm_aftermath.json 검사·날짜순 줄
 │  ├─ reply_page.py               # [2026-12-23] `/findings/reply/` 483 회신 점검 화면 값·검사 — data/reply_checklist.json + data/response_cases.json
+│  ├─ clause_prev_edition.py      # [개정 전후 비교 2026-12-25] 조항 화면 '바뀐 내용' 한 줄 + 접힌 '이전 판 보기'(문단별 대조·이전 판 전문). 자료 `data/clause_prev_editions.json`(21 CFR·식약처 별표 11·Annex 19 — 사람이 맞춘 문단 짝), 화면 `partials/clause_prev_edition.html`. 현재 본문 지문이 자료와 다르면 그리지 않는다. 시험 `tests/test_clause_prev_edition.py`
 │  ├─ response_cases_page.py      # [회신 사례 2026-12-22] 21 CFR 원문 페이지(211.192·211.67) '회신이 왜 통하지 않았나' 묶음 — `data/response_cases.json`(FDA 공식 서한과 사람이 대조한 12건 + 점검 질문)을 `partials/clause_response_cases.html` 로 그린다. 인용문이 `findings_docs.json` 원문·번역과 한 글자라도 다르면 빌드가 멈춘다(번역을 고치면 이 파일의 인용문도 함께 고친다)
 │  ├─ citation_firms_page.py      # [지적 조항 제조소 전체 목록 2026-11-10] `/findings/citations/firms/`(ko·en) — `data/fda_citation_firms.json` 전 제조소(FEI) 한 장 서버 렌더(제조소·도시·국가·실사 수·최근 실사일·지적 조항+횟수, 조항 코드 제목 범례). 국가·업체명·조항 필터는 인라인 스크립트. 업체 링크 = `clause_firms_page` 매칭 결과(그 언어 트리에 선 페이지만), 조항 링크 = 선 조항 페이지만. 템플릿 `findings_citation_firms.html`(테스트 `web/tests/test_citation_firms_page.py`)
 │  ├─ clause_citations.py         # [FDA 지적 조항 화면] 133 원장 집계(build_snapshot, 수동 CLI 또는 월간 `grm-fda-citations-snapshot.yml`)·조항 순위/섹션 뷰. 데이터 `data/fda_citations.json`, 화면 `/findings/citations/`(ko·en)+조항 페이지 블록(테스트 `web/tests/test_clause_citations.py`)
@@ -887,6 +889,7 @@ grm-api-intake/
 │  ├─ specs/GRM_퀴즈_운영설계_2026-07-18.md               # 주간 퀴즈 v1 운영 설계(/quiz/ 라이브)
 │  ├─ specs/GRM_인기카드_구르미위젯_설계조사_2026-07-18.md   # 인기 카드 랭킹·구르미 위젯 설계 조사(위젯=라이브, 인기카드=RPC 적용 완료·웹 통합 대기)
 │  ├─ specs/483_human_observations.json           # 원본 그림을 읽고 옮긴 483 관찰(공개 승인 문서만·옮긴 이가 AI 인지 기록) — apply_483_human_observations 이 읽음
+│  ├─ specs/483_missing_observations.json        # 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰 135건(93문서·공개 승인 12-25·앞 관찰 옛 글의 개인 이름은 가려 적음) — apply_483_missing_observations 이 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선

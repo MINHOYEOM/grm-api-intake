@@ -1,5 +1,6 @@
 """번호 항목 앞의 'Insanitary Conditions' 절도 지적으로 낸다 (2026-12-26)."""
 import unittest
+from unittest import mock
 
 import findings_extractors as fe
 import wl_reextract as wr
@@ -53,6 +54,13 @@ class InsanitarySectionTest(unittest.TestCase):
             with self.subTest(body[100:160]):
                 self.assertEqual(plain, len(rows(body + END)))
         self.assertEqual("", fe._wl_insanitary_section(LEAD + "Insanitary Conditions " + PESTS))   # 번호 항목이 없는 서한은 종전대로
+
+    def test_every_rule_takes_part_in_choosing_letters_for_the_preview(self):
+        """CAUSES 에 빠진 규칙은 그 규칙으로만 달라지는 서한을 전체 미리보기가 조용히 건너뛴다(2통을 놓쳤다)."""
+        self.assertEqual(set(wr._LEGACY), set(wr.CAUSES))
+        body = LEAD + "Insanitary Conditions " + PESTS + " " + GMP + END
+        with mock.patch.object(wr, "_texts", lambda _signal: texts(body)):
+            self.assertIn("insanitary", wr.diff_causes({})[2])
 
     def test_rule_can_be_switched_off_for_comparison(self):
         body = LEAD + "Insanitary Conditions " + PESTS + " " + GMP + END

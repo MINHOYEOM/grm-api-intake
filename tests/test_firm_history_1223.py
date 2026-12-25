@@ -248,9 +248,9 @@ class FirmHistoryRenderTest(unittest.TestCase):
         self.assertIn("FDA 483", text)
         self.assertNotIn("판정 자료 없음", text)
         # 공장 번호가 없는 줄(경고서한·수입경보) 둘만, 공장이 여럿일 때만.
-        self.assertEqual(text.count("공장 확인 안 됨"), 2)
+        self.assertEqual(text.count("제조소 확인 안 됨"), 2)
         res1 = self.run_case()
-        self.assertNotIn("공장 확인 안 됨", res1["text"])
+        self.assertNotIn("제조소 확인 안 됨", res1["text"])
 
     def test_category_filter_shows_documents_only(self):
         res = self.run_case(click_cat=True)

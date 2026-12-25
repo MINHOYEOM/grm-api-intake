@@ -682,6 +682,7 @@ class CollectionStats:
     hc_insert_failed: int = 0
     hc_error: bool = False
     hc_error_msg: str = ""
+    hc_unknown_orgs: dict[str, int] = field(default_factory=dict)   # 처음 보는 기관 이름 → 창 안 건수
     # ── WHY-1 #3: FDA 483 ──────────────────────────────────────────────────
     fda483_fetched: int = 0
     fda483_inserted: int = 0
@@ -4978,7 +4979,8 @@ def _eu_ncr_known_refs(
 _EXCLUSION_LEDGER_SOURCES = (SOURCE_FDA_483, SOURCE_FDA_WL, SOURCE_MFDS,
                              # 2026-11 원천 대조 확장에서 연결: MHRA 경보(의료기기 FSN)·ISPE(홍보성)·
                              # HC 회수(범위 밖 기관·Category·정정)·WHO RSS(범위 밖 프로그램)
-                             SOURCE_MHRA, SOURCE_ISPE, SOURCE_HC, SOURCE_WHO)
+                             SOURCE_MHRA, SOURCE_ISPE, SOURCE_HC, SOURCE_WHO,
+                             SOURCE_ICH)   # 2026-12-26: 지침 번호가 있는데 버린 줄
 
 
 def _configure_exclusion_ledger(dry_run: bool, active: set[str], cfg: RunConfig,
@@ -5389,9 +5391,10 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
     if enable_hc:
         log("INFO", "=== Health Canada 수집 시작 ===")
         try:
-            from collect_hc import collect_hc
+            import collect_hc as hc_module
             # recall/advisory 이므로 지연공개 대비 enforcement 윈도우 사용
-            hc_items, hc_err = collect_hc(enf_start, end)
+            hc_items, hc_err = hc_module.collect_hc(enf_start, end)
+            stats.hc_unknown_orgs = dict(hc_module.LAST_HEALTH.get("unknown_orgs") or {})
         except Exception as e:  # noqa: BLE001
             hc_items, hc_err = [], str(e)
         stats.hc_fetched = len(hc_items)

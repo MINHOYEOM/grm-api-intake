@@ -131,6 +131,16 @@ MFDS_PHARMA_LEGISLATIVE_TERMS = [
     # GMP 목록에 '동결건조'를 넣으면 '동결건조 커피' 같은 식품 기준이 제외에서 풀려 들어온다(실측).
     "백신", "국가출하승인", "동결건조", "보툴리눔",
 ]
+# [2026-12-26] '의약품' 낱말 없이 약의 종류·법령 이름만 쓴 **제목**. 최근 1년 게시판 632건을 대조해 실제로
+# 빠졌던 글의 표현만 넣었다(첨단재생바이오법 질의응답집, 항암제·치료제 임상시험, 마약류 관리법령 등).
+# 본문이 아니라 제목만 본다 — 다른 분야 글이 본문에서 약을 언급했다고 딸려 오지 않게. 제외어(식품·화장품·
+# 의료기기)가 있으면 여전히 제외된다(관련성 함수가 먼저 거른다).
+#   · '디지털치료제'는 의료기기라 뺀다.  · '복합제제'는 식품첨가물 표현이라 '복합제'와 구분한다.
+#   · '임상시험'·'의료제품'만 있는 제목은 의료기기와 가를 수 없어 넣지 않는다.
+MFDS_PHARMA_TITLE_RE = re.compile(
+    r"첨단재생바이오|마약류|항체[-·‧ ]?약물\s?(?:복합체|접합체)|항암제|항바이러스제|면역글로불린"
+    r"|(?<!디지털)(?<!디지털 )치료제|복합제(?!제)|개량신약|생동성\s?시험"
+    r"|바이오생약국\s?소관\s?제조")
 MFDS_KO_BOOST = [
     "우수의약품제조관리기준", "데이터 완전성", "자료 완전성",
     "밸리데이션", "무균", "멸균", "적합판정", "불순물", "니트로사민",
@@ -222,7 +232,8 @@ def _mfds_relevance(title: str, body: str) -> str:
     # 식품/화장품/의료기기 일반 항목은 제외하되, 의약품·GMP 신호가 같이 있으면 구제한다.
     if exclude_hits > 0 and rescue_hits == 0 and gmp_hits == 0:
         return "Pending"
-    if pharma_hits == 0 and gmp_hits == 0 and eng not in ("Likely", "Possible"):
+    if (pharma_hits == 0 and gmp_hits == 0 and eng not in ("Likely", "Possible")
+            and not MFDS_PHARMA_TITLE_RE.search(title or "")):
         return "Pending"
     if eng == "Likely" or gmp_hits >= 1 or ko_boost >= 1:
         return "Likely"

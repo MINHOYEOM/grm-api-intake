@@ -58,6 +58,7 @@ import intake_exclusion as _xl
 from grm_taxonomy import (
     is_out_of_scope_483,
     is_out_of_scope_483_establishment,
+    out_of_scope_483_terms,
     is_pharma_establishment_483,
     is_veterinary_domain,
     keeps_483_with_cosmetic_words,
@@ -864,12 +865,15 @@ def _record_483_exclusion(nrow: dict[str, str], reason: str, basis: str,
     media_id = nrow.get("media_id", "")
     if not media_id:
         return
+    est = nrow.get("establishment_type", "")
+    if not detail and reason == "out_of_scope_type":   # 목록의 유형만으로 버렸으니 근거도 목록에 있다
+        detail = ", ".join(out_of_scope_483_terms(est))
     _xl.record(source=SOURCE_FDA_483, document_id=f"fda483-{media_id}",
                official_url=_pdf_url(media_id), title=nrow.get("company", ""),
                published_date=_parse_mdy(nrow.get("publish_date", "")),
                reason_code=reason, basis=basis,
                rule_version=exclusion_rule_version() if rule_version is None else rule_version,
-               establishment_type=nrow.get("establishment_type", ""), rule_detail=detail)
+               establishment_type=est, rule_detail=detail)
 
 
 def _matched_terms(text: str, terms: list[str]) -> str:
@@ -4283,7 +4287,8 @@ def _to_item(nrow: dict[str, str], excerpt: str,
         return None
     # [2026-10-26] 시설 유형·관찰 본문으로 범위 밖(혈액·조직·임상·식품·기기) 드롭.
     if is_out_of_scope_483(establishment_type, body_text):
-        _record_483_exclusion(nrow, "out_of_scope_facility", ledger_basis)
+        _record_483_exclusion(nrow, "out_of_scope_facility", ledger_basis,
+                              detail=", ".join(out_of_scope_483_terms(establishment_type, body_text)))
         return None
     # [2026-11-08] 시설 유형이 의약품·생물의약품이면 업체명은 관련성 판정에 넣지 않는다 —
     # FDA 가 직접 적은 시설 분류가 업체 이름의 낱말보다 강한 증거다. OTC 의약품 제조소

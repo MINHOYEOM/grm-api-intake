@@ -113,6 +113,20 @@ class HideGateTest(unittest.TestCase):
     def test_item_numbers_are_not_content(self):
         self.assertEqual(rbf.missing_sentences(f"1. {A} 2. {B} 3.", [A, B]), [])
 
+    def test_drug_section_titles_are_not_content(self):
+        """[2026-12-26] 추출기가 떼는 절 제목이 옛 글에 붙어 있어도 내용이 다 있으면 덮인 것이다."""
+        c = "“Balm” is a “drug” as defined by section 201(g)(1)(B) of the FD&C Act."
+        d = "Balm is misbranded under section 502(ee) of the FD&C Act."
+        old = f"{A[:-1]} Unapproved New Drug and Misbranding Violations {c} Misbranded Drug Violations {d}"
+        self.assertEqual(rbf.missing_sentences(old, [A, c, d]), [])
+        self.assertTrue(rbf.stale_covered(old, [A, c, d]))
+        self.assertEqual(rbf.missing_sentences(old, [A, c]), [d])      # 제목 뒤의 내용은 여전히 센다
+        self.assertFalse(rbf.stale_covered(old, [A, c]))
+        self.assertEqual(rbf.missing_sentences(old, [c, d]), [A[:-1]])
+        self.assertEqual(rbf.missing_sentences(f"{A} CGMP Violations", [A]), [])
+        lower = f"{A} These misbranding violations continue."           # 본문 속 소문자는 제목이 아니다
+        self.assertEqual(rbf.missing_sentences(lower, [A]), ["These misbranding violations continue."])
+
 
 class ScheduledPathTest(unittest.TestCase):
     """예약 실행 스크립트를 그대로 돌려 인자를 얻고, 그 인자로 main 을 돌려 숨김 호출이 0번인지 본다."""

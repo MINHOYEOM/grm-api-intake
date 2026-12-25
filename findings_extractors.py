@@ -1026,19 +1026,23 @@ def _from_warning_letter(
     # [FIND-1 M11] WL 본문을 483 Observation 처럼 개별 위반 finding 여러 건으로 분해한다(과거엔
     # 편지 전체가 finding 1건 -- 483 대비 정보 밀도가 완전히 달라 스캔이 불가능했다). 완전판
     # (wl_body_full 의 판정 구간 — 앞의 머리말은 지적이 아니다)이 있으면 그것을, 없으면 excerpt(1500자, 절단 감수)를 쓴다.
-    text = _compact(main_body(raw)) or _compact(raw.get("wl_body_excerpt"))
+    full_text = _compact(main_body(raw))
+    text = full_text or _compact(raw.get("wl_body_excerpt"))
     if not text:
         return []
 
     body = _cut_wl_footer(text) or text
     raw_blocks = _split_wl_violation_blocks(body)
     example_flags = _wl_example_list_flags(body)
-    headings = _wl_section_headings(body)
+    lead = _wl_evidence_lead(body)
+    headings = _wl_evidence_headings(body) if lead else _wl_section_headings(body)
     parts, example_parts, part_headings = [], set(), []
     for index, block in enumerate(raw_blocks):
-        block_parts = _wl_block_parts(block)
+        block_parts = _wl_block_parts(block, cut_off=not full_text and index == len(raw_blocks) - 1)
         if not block_parts:
             continue
+        if lead and index == 0:              # 분류 입력(셋째 칸)은 그대로 둔다 — 근거에 인용된 제품 문구로 분류하지 않는다
+            block_parts = (f"{lead} {block_parts[0]}", f"{lead} {block_parts[1]}", block_parts[2])
         if index < len(example_flags) and example_flags[index]:
             example_parts.add(len(parts))
         parts.append(block_parts)
@@ -1392,7 +1396,7 @@ _WL_DRUG_SECTION_RE = re.compile(
     r"(?:(?<=[.!?\]\"”)] )(?:[A-Z][A-Za-z]+ (?:and )?){1,3}?)?(?<!\w)" + _WL_DRUG_SECTION_NAME
     + r"(?: (?:Violations|Charges))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
     + r")* (?:Violations|Charges)(?=\s+[A-Z(\"“‘'])")
-_WL_SECTION_CATEGORIES = ("labeling_packaging", "other_quality_system", "regulatory_reporting")
+_WL_SECTION_CATEGORIES = ("labeling_packaging", "regulatory_reporting")
 
 
 def _wl_section_anchors(text: str, items: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -1422,14 +1426,41 @@ def _wl_section_headings(text: str) -> list[str]:
     return [sections.get(start, "") for start, _end in _wl_item_and_section_anchors(text)]
 
 
+# [2026-12-26] 번호 없이 소제목으로만 나뉜 서한은 첫 소제목 앞을 머리말로 보고 버린다. 그런데 의약품 판매 서한은 제품 문구 인용
+# (사용 목적의 근거)과 안전성 우려를 소제목 **앞에** 적고, 첫 절을 'Based on the above labeling evidence …' 로 시작한다.
+# 앞을 버리면 '위 근거'가 없는 지적이 된다(12통). 첫 절이 스스로 앞을 가리킬 때만 앞부분을 붙인다 — 그 밖의 머리말은 종전대로 버린다.
+_WL_POINTS_ABOVE_RE = re.compile(r"\s*Based on the above\b")
+
+
+def _wl_evidence_lead(text: str) -> str:
+    """첫 소제목 절이 '위 근거'를 가리키면 그 앞부분 전체, 아니면 빈 문자열."""
+    if _wl_item_and_section_anchors(text):
+        return ""
+    anchors = _wl_heading_anchors(text)
+    if len(anchors) < 2 or not _WL_POINTS_ABOVE_RE.match(text, anchors[0][1]):
+        return ""
+    return _compact(text[:anchors[0][0]])
+
+
+def _wl_evidence_headings(text: str) -> list[str]:
+    """근거를 붙인 서한의 소제목 가운데 의약품 위반 절의 제목. 나머지는 빈 문자열.
+
+    번호 있는 서한과 같은 기준으로 분류하기 위해서다. 제품 이름의 'sterile' 이 무균 지적으로 읽혔다."""
+    return [text[start:end] if re.match(_WL_DRUG_SECTION_NAME, text[start:end]) else ""
+            for start, end in _wl_heading_anchors(text)]
+
+
 def _wl_section_category(heading: str, block: str) -> str:
-    """의약품 위반 절의 분류. 제품 문구의 낱말('sterile', 'components')이 제조 분류로 읽히지 않게 한다."""
+    """의약품 위반 절의 분류. 제품 문구의 낱말('sterile', 'components')이 제조 분류로 읽히지 않게 한다.
+
+    [2026-12-26] 허위표시·미승인 신약은 둘 다 표시/포장이다 — 이미 공개된 같은 종류의 글이 대부분 그렇게 분류돼 있다.
+    '기타'로 두면 같은 위반이 두 분류로 갈려 분류로 찾는 사람이 절반을 놓친다."""
     if "Listing" in heading:
         return "regulatory_reporting"
     code = gf.classify_finding_category(block)
     if code in _WL_SECTION_CATEGORIES:
         return code
-    return "labeling_packaging" if "Misbrand" in heading else "other_quality_system"
+    return "labeling_packaging"
 
 
 def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
@@ -1489,7 +1520,7 @@ def _wl_example_list_flags(text: str) -> list[bool]:
     return flags
 
 
-def _wl_block_parts(raw_block: str) -> tuple[str, str] | None:
+def _wl_block_parts(raw_block: str, *, cut_off: bool = False) -> tuple[str, str, str] | None:
     """블록 1개 -> (조항추출용 원문 전체, 표시용 finding_text) 또는 미완결 조각이면 None.
 
     excerpt(1500자) 절단으로 마지막 블록이 문장 중간에서 잘리는 경우(`...data, i`)를 짧고
@@ -1502,7 +1533,7 @@ def _wl_block_parts(raw_block: str) -> tuple[str, str] | None:
     if not ends_with_terminal and len(block) < _WL_FRAGMENT_MIN_CHARS:
         return None
     return (block,
-            _cap_wl_block_text(block, ends_with_terminal),
+            _cap_wl_block_text(block, ends_with_terminal, cut_off=cut_off),
             _legacy_cap_for_classify(block, ends_with_terminal))
 
 
@@ -1608,13 +1639,15 @@ def _wl_block_looks_unsplit(block: str) -> bool:
     return len(block) > _WL_BLOCK_UNSPLIT_THRESHOLD
 
 
-def _cap_wl_block_text(block: str, ends_with_terminal: bool) -> str:
+def _cap_wl_block_text(block: str, ends_with_terminal: bool, *, cut_off: bool = False) -> str:
     """finding_text 로 저장할 블록 본문 -- [2026-11-10] 저장 단계 무절단(표시 단계에서만 줄인다).
 
     종전엔 6000자 초과 블록을 문장 경계에서 잘라 "…" 를 붙였다. 이제 전문을 그대로 싣는다.
-    문장부호 없이 끝나는(미완결) 블록만 기존처럼 꼬리 구두점을 떼고 "…" 로 표시한다(§A-2 유지).
+    [2026-12-26] 문장부호 없이 끝나는 블록에 "…" 를 붙이지 않는다. 전문이 있는 서한에서는 원문이 그렇게 끝난 것이라
+    (FDA 가 마침표를 빠뜨렸거나 다음 항목·제목이 바로 이어진 자리) 원문에 없는 생략 표시가 된다.
+    발췌만 있어 정말로 잘린 마지막 블록(cut_off)에만 붙인다.
     """
-    return block if ends_with_terminal else block.rstrip(" .,;:") + "…"
+    return block.rstrip(" .,;:") + "…" if cut_off and not ends_with_terminal else block
 
 
 # ── WHOPIR 추출기(`_from_whopir`) 제거 2026-08-10 ────────────────────────────

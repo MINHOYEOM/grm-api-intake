@@ -151,9 +151,10 @@ class WlBlockCapContractTest(unittest.TestCase):
         )
 
     # ------------------------------------------------------------------
-    # 4) 미완결 원문 표시 유지(§A-2 기존 동작)
+    # 4) 문장부호 없이 끝나는 원문 — 전문이 있으면 원문 그대로, 발췌만 있어 잘린 자리에만 '…'
     # ------------------------------------------------------------------
-    def test_incomplete_block_within_cap_keeps_ellipsis_marker(self) -> None:
+    def test_unpunctuated_ending_is_kept_as_written(self) -> None:
+        """[2026-12-26] 원문에 없는 '…' 를 붙이지 않고, 원문의 끝부호(':')도 떼지 않는다."""
         body = (
             "During inspection FDA identified the following. "
             "1. Your firm failed to validate the sterilization cycle for critical "
@@ -166,13 +167,20 @@ class WlBlockCapContractTest(unittest.TestCase):
         self.assertValidFindings(findings)
         self.assertEqual(len(findings), 2)
         second = findings[1]["finding_text"]
-        self.assertTrue(second.endswith("…"), f"미완결 블록에 절단 표시가 없다: {second!r}")
-        self.assertEqual(
-            second[:-1],
-            "Your firm failed to maintain complete batch production records for "
-            "lot review before release",
-            "미완결 블록 본문이 '…' 부착 외에 변형됐다",
-        )
+        self.assertEqual(second, "Your firm failed to maintain complete batch production records for "
+                                 "lot review before release")
+
+    def test_only_the_cut_off_end_of_an_excerpt_is_marked(self) -> None:
+        fx = _load_input("warning_letter_excerpt")
+        excerpt = ("During inspection FDA identified the following. "
+                   "1. Your firm failed to validate the sterilization cycle for critical components (21 CFR 211.113) "
+                   "2. Your firm failed to maintain complete batch production records for lot review (21 CFR 211.188) bef")
+        raw = dict(fx["raw"], wl_body_full="", wl_body_excerpt=excerpt)
+        texts = [f["finding_text"] for f in extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], raw))]
+        self.assertEqual([t.endswith("…") for t in texts], [False, True], texts)
+        raw = dict(fx["raw"], wl_body_full=excerpt, wl_body_excerpt="")
+        texts = [f["finding_text"] for f in extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], raw))]
+        self.assertFalse(any("…" in t for t in texts), texts)
 
     # ------------------------------------------------------------------
     # 5) 문장 종결이 전혀 없는 극단 블록 -- 단어 경계 안전망
@@ -195,9 +203,8 @@ class WlBlockCapContractTest(unittest.TestCase):
         self.assertValidFindings(findings)
         self.assertEqual(len(findings), 2)
         text = findings[0]["finding_text"]
-        # 미완결 표시("…")만 붙고 토큰은 하나도 잘리지 않는다.
-        self.assertTrue(text.endswith("…"), f"미완결 표시가 없다: {text[-20:]!r}")
-        self.assertTrue(text[:-1].endswith(f"TOKEN{token_count - 1:04d}"), "마지막 토큰이 잘렸다")
+        # 토큰도, 원문의 끝부호(':')도 그대로다.
+        self.assertTrue(text.endswith(f"TOKEN{token_count - 1:04d}:"), f"끝이 원문과 다르다: {text[-20:]!r}")
         self.assertIn(tokens, text)
 
 

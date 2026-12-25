@@ -305,6 +305,22 @@ def is_out_of_scope_483(establishment_type: str, text: str = "") -> bool:
     return bool(non_pharma and not _FDA483_DRUG_TEXT_RE.search(body))
 
 
+def out_of_scope_483_terms(establishment_type: str, text: str = "") -> list[str]:
+    """`is_out_of_scope_483` 이 참일 때 실제로 걸린 낱말(제외 장부에 남길 근거). 판정에는 쓰지 않는다.
+
+    시설 유형에서 걸렸으면 유형의 낱말만, 아니면 본문의 기기·식품 표지를 나온 순서대로(중복 제거)."""
+    est = (establishment_type or "").strip()
+    if is_out_of_scope_483_establishment(est):
+        source, rules = est, (_FDA483_OUT_OF_SCOPE_EST_RE, _FDA483_DEVICE_EST_RE)
+    elif is_out_of_scope_483(est, text):
+        source, rules = text or "", (_FDA483_DEVICE_STRONG_RE, _FDA483_DEVICE_TEXT_RE, _FDA483_FOOD_TEXT_RE)
+    else:
+        return []
+    hits = sorted((m.start(), " ".join(m.group(0).lower().split())) for r in rules for m in r.finditer(source))
+    # grower·beef ranch 는 정규식이 아니라 유형 전체로 맞춘 값이다.
+    return list(dict.fromkeys(term for _pos, term in hits)) or [" ".join(source.lower().split())]
+
+
 # [2026-12-23] 낱말 하나 때문에 버려지는 의약품 483 을 되돌리는 두 판정. **구제만 한다** — 참이어도
 # 새로 버리는 문서는 없다. 부르는 쪽(collect_fda_483._to_item)은 '버린다' 가 나온 뒤에만 묻는다.
 def keeps_483_with_vet_words(company: str, establishment_type: str, text: str) -> bool:

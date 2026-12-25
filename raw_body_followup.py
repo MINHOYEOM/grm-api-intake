@@ -156,12 +156,29 @@ def body_changed(source: str, old_raw: dict[str, Any], new_raw: dict[str, Any]) 
 # ---------------------------------------------------------------------------
 
 def _same_key(text: str) -> str:
-    """따옴표 모양(' ↔ ’, " ↔ “”)만 다른 글을 같은 글로 보는 열쇠. 저장 글은 바꾸지 않는다."""
-    return str(text or "").translate(_QUOTE_FOLD)
+    """따옴표 모양(' ↔ ’, " ↔ “”)이나 맨 끝 부호만 다른 글을 같은 글로 보는 열쇠. 저장 글은 바꾸지 않는다.
+
+    [2026-12-26] 추출기가 끝에 '…' 를 붙이던 때 저장한 글은 지금 추출한 글과 끝부호만 다르다 — 다시 넣으면 두 건이 된다."""
+    return str(text or "").translate(_QUOTE_FOLD).rstrip(_TAIL_MARKS)
 
 
 def _md5(text: str) -> str:
     return hashlib.md5(str(text or "").encode("utf-8")).hexdigest()
+
+
+def _use_stored_ids(extracted: list[dict[str, Any]], live_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """옛 판을 지금 추출기로 뽑은 글이 저장된 행과 끝부호·따옴표만 다르면 그 행의 번호를 쓴다(짝이 하나일 때만).
+
+    번호는 글에서 나오므로, 안 맞추면 본문이 길어진 서한에서 같은 지적을 고치지 못하고 새로 넣게 된다."""
+    texts = {str(r.get("finding_text") or "") for r in live_rows}      # 글자까지 같은 행이 있으면 종전 판정 그대로
+    by_key: dict[str, list[str]] = {}
+    for r in live_rows:
+        by_key.setdefault(_same_key(r.get("finding_text")), []).append(str(r.get("finding_id") or ""))
+    out = []
+    for f in extracted:
+        ids = by_key.get(_same_key(f.get("finding_text")), [])
+        out.append(dict(f, finding_id=ids[0]) if len(ids) == 1 and str(f.get("finding_text") or "") not in texts else f)
+    return out
 
 
 def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
@@ -178,8 +195,11 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
     old_ex = extract(old_signal) if old_signal else []
     new_ex = extract(new_signal)
     live_by_id = {str(r.get("finding_id") or ""): r for r in live_rows}
+    old_ex = _use_stored_ids(old_ex, live_rows)
     pairs = raw_update.pair_findings(old_ex, new_ex, live_by_id)
-    restore = pairs.pop("restore")
+    # 맨 끝 부호만 다른 행은 고칠 것이 아니다 — 이미 공개된 글을 승인 없이 바꾸지 않는다.
+    restore = [it for it in pairs.pop("restore") if it["finding_text"].rstrip(_TAIL_MARKS)
+               != str(live_by_id[it["finding_id"]].get("finding_text") or "").rstrip(_TAIL_MARKS)]
     new_texts = {str(f.get("finding_text") or "") for f in new_ex}
     same_ids = {str(r.get("finding_id") or "") for r in live_rows if str(r.get("finding_text") or "") in new_texts}
     live_texts = {str(r.get("finding_text") or "") for r in live_rows}
@@ -253,6 +273,7 @@ _SENTENCE_MIN_CHARS = 25   # 이보다 짧은 조각(머리 번호·"See:" 등)�
 # [2026-12-10 21행 점검] 본문 재수집 전후로 따옴표 모양만 바뀐 경우("…" ↔ “…”, Regenerative Processing Plant)와
 # 옛 덩어리가 절 제목을 문장 앞에 달고 있는 경우("Misbranded Drug Violations Further, …" — 새 추출은 제목을
 # 떼고 "Further, …" 로 시작, Dermal Source)를 '새 글에 없음'으로 잘못 셌다. 대조할 때만 맞춘다(저장 글은 그대로).
+_TAIL_MARKS = " .,;:…"
 _QUOTE_FOLD = str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2018": "'", "\u2019": "'"})
 _LEADING_HEADING_RE = re.compile(r"^(?:[A-Z][A-Za-z]*\s+){2,5}Violations\s+(?=[A-Z])")
 # [2026-12-23] 두 항목을 한 덩어리로 담은 옛 행에서 앞 항목이 마침표 없이 끝나면("… CAPA were sufficient 2. Your firm …")
@@ -266,6 +287,11 @@ _LIST_LEAD_INS = frozenset((
     "During our inspection, our investigators observed specific violations including, but not limited to, the following:",
     "During our inspection, our investigators observed specific violations including, but not limited to, the following.",
     "significant violations were observed including, but not limited to, the following:",
+    "During our inspection, our investigator observed specific violations and deviations including, but not limited to, the following:",
+    "During our inspection, our investigators observed specific violations and deviations including, but not limited to, the following:",
+    "CGMP Violations",
+    "Finished Drug Violations",
+    "Active Pharmaceutical Ingredient CGMP Deviations",
 ))
 
 
@@ -277,6 +303,15 @@ def _norm_cmp(text: str) -> str:
     return _norm_ws(text).translate(_QUOTE_FOLD)
 
 
+def _cut_section_titles(text: str) -> list[str]:
+    """문장으로 가르되, 추출기가 떼는 의약품 위반 절 제목('… Misbranding Violations')에서도 끊고 제목은 뺀다.
+
+    [2026-12-26] 제목이 앞뒤 문장에 붙은 채로 견주면 내용이 새 글에 다 있어도 '없음'이 된다(89통 중 다수).
+    제목 규칙은 추출기의 것을 그대로 쓴다 — 따로 적으면 추출기만 바뀔 때 다시 어긋난다."""
+    pieces = fe._WL_DRUG_SECTION_RE.split(text.rstrip("… "))     # 끝의 '…' 는 옛 추출기가 붙인 표시다
+    return [s.strip() for piece in pieces for s in _SENTENCE_SPLIT_RE.split(piece.strip()) if s.strip()]
+
+
 def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
     """옛 글의 문장(25자 이상)이 모두 새 글 중 하나에 그대로 들어 있나. 문장이 없으면 글 전체로 본다.
 
@@ -286,7 +321,7 @@ def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
     old = _norm_cmp(old_text)
     if not old or not news:
         return False
-    parts = [s.strip() for s in _SENTENCE_SPLIT_RE.split(old)]
+    parts = _cut_section_titles(old)
     parts = [_TRAILING_ITEM_NO_RE.sub("", s) for s in parts[:-1]] + parts[-1:]   # 뒤에 다음 항목이 이어질 때만
     sentences = [_LEADING_HEADING_RE.sub("", s) for s in parts
                  if len(s) >= _SENTENCE_MIN_CHARS and s not in _LIST_LEAD_INS]
@@ -303,7 +338,7 @@ def missing_sentences(old_text: str, new_texts: Iterable[str]) -> list[str]:
     stale_covered 는 25자 미만 조각을 빼고 보지만 여기서는 길이로 빼지 않는다("Lot 1234 failed." 도 내용이다).
     항목 번호와 _LIST_LEAD_INS 만 뺀다."""
     news = [_norm_cmp(t) for t in new_texts if _norm_ws(t)]
-    parts = [s.strip() for s in _SENTENCE_SPLIT_RE.split(_norm_cmp(old_text))]
+    parts = _cut_section_titles(_norm_cmp(old_text))
     parts = [_TRAILING_ITEM_NO_RE.sub("", s) for s in parts[:-1]] + parts[-1:]
     sentences = [_LEADING_HEADING_RE.sub("", s) for s in parts
                  if not _NOT_CONTENT_RE.match(s) and s not in _LIST_LEAD_INS]

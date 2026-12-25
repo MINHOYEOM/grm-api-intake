@@ -1,0 +1,111 @@
+"""번호 항목 뒤의 미승인 신약·허위표시·목록 등록 절은 앞 제조 위반과 갈라진다 (2026-12-25)."""
+import json
+import unittest
+
+import collect_intake as ci
+import findings_extractors as fe
+import findings_store
+import raw_body_followup as rbf
+import wl_reextract as wr
+
+GMP = ("CGMP Violations 1. Your firm failed to test each batch of drug product (21 CFR 211.165(a)). You released product untested. "
+       "2. Your firm failed to establish a stability program (21 CFR 211.166(a)). You lack stability data. ")
+DRUG = ("“Balm A” is a drug as defined by section 201(g)(1) of the FD&C Act because it is intended for use in the cure of disease. "
+        "It is introduced without an approved application in violation of section 505(a). ")
+CLAIM = "“Balm A” is a “drug” under section 201(g)(1). “Relieves pain with sterile components” [from the product label] "
+LABEL = "“Balm A” is misbranded under section 502(f)(1) of the FD&C Act because the labeling fails to bear adequate directions. "
+LISTING = "Section 510(j) of the FD&C Act and 21 CFR Part 207 require that every drug be listed. You failed to list it. "
+END = "Conclusion The violations cited are not all-inclusive. Sincerely"
+
+
+INTRO = ("The FDA inspected your drug manufacturing facility, Example Co., at 1 Example Road, from May 1 to 14, 2026. "
+         "This warning letter summarizes significant violations of CGMP regulations for finished pharmaceuticals. ")
+
+
+def rows(body):
+    full = ci._extract_wl_body_full(
+        f"<p>WARNING LETTER Dear Ms. Doe: {INTRO}{body}</p><footer>Content current as of: 12/15/2026</footer>")
+    raw = {"firm": "Example Co.", "posted_date": "12/15/2026", "letter_date": "12/11/2026", "url": "https://www.fda.gov/x",
+           "issuing_office": "Center for Drug Evaluation and Research (CDER)", "subject": "CGMP/Finished Pharmaceuticals/Adulterated"}
+    item = rbf.rebuild_wl_item(raw, excerpt=(full.main[:1500], "ok"), full=(full, "ok"), record_tier=False)
+    return fe.findings_from_raw_signal(
+        findings_store.raw_signal_from_intake_item(item) | {"raw_json": json.dumps(item.raw_payload)})
+
+
+class DrugSectionTest(unittest.TestCase):
+    def test_drug_sections_leave_the_last_gmp_item(self):
+        out = rows(GMP + "Unapproved New Drug Violations " + DRUG + "Misbranded Drug Violations " + LABEL + END)
+        self.assertEqual(4, len(out))
+        self.assertTrue(out[1]["finding_text"].endswith("You lack stability data."))
+        self.assertEqual("stability_storage", out[1]["category_code"])
+        self.assertTrue(out[2]["finding_text"].startswith("“Balm A” is a drug"))
+        self.assertTrue(out[3]["finding_text"].startswith("“Balm A” is misbranded"))
+
+    def test_words_before_the_heading_go_with_it(self):
+        for lead, body in (("Establishment Registration and Drug Listing Violations ", LISTING),
+                           ("External Analgesics Misbranded Drug Violations ", LABEL),
+                           ("Registration and Listing Misbranding Violations ", LISTING)):
+            with self.subTest(lead):
+                out = rows(GMP + lead + body + END)
+                self.assertEqual(3, len(out))
+                self.assertTrue(out[1]["finding_text"].endswith("You lack stability data."))
+
+    def test_claims_under_a_grouped_heading_stay_with_their_violation(self):
+        for grouped in ("Unapproved New Drug and Misbranding Violations ",
+                        "Unapproved New Drug Violations and Misbranded Drug Violations "):
+            with self.subTest(grouped):
+                out = rows(GMP + grouped + CLAIM + "Unapproved New Drug Violations " + DRUG
+                           + "Misbranded Drug Violations " + LABEL + END)
+                self.assertEqual(4, len(out))
+                self.assertIn("from the product label", out[2]["finding_text"])
+                self.assertIn("section 505(a)", out[2]["finding_text"])
+        out = rows(GMP + "Unapproved New Drug and Misbranding Violations Unapproved New Drug Violations " + DRUG + END)
+        self.assertTrue(out[2]["finding_text"].startswith("“Balm A”"))
+
+    def test_a_repeated_heading_continues_the_same_violation(self):
+        out = rows(GMP + "Unapproved New Drug Violations " + CLAIM + "Unapproved New Drug Violations " + DRUG + END)
+        self.assertEqual(3, len(out))
+        out = rows(GMP + "Unapproved New Drug Violations " + DRUG + "Sunscreen Unapproved New Drug Violations "
+                   + DRUG.replace("Balm A", "Sun B") + END)
+        self.assertEqual(4, len(out))
+
+    def test_the_comparison_switch_restores_the_old_split(self):
+        letter = GMP + "Unapproved New Drug Violations " + DRUG + END
+        with wr.legacy_1210("drug_section"):
+            self.assertEqual(2, len(rows(letter)))
+        self.assertEqual(3, len(rows(letter)))
+
+    def test_product_wording_does_not_become_a_manufacturing_category(self):
+        out = rows(GMP + "Unapproved New Drug Violations “Sterile component contamination cleaning equipment” is a drug. " + DRUG
+                   + "Misbranded Drug Violations “Sterile component cleaning equipment” is misbranded. " + LABEL
+                   + "Drug Listing Violations " + LISTING + END)
+        for row in out[2:]:
+            self.assertIn(row["category_code"], fe._WL_SECTION_CATEGORIES)
+        self.assertEqual("regulatory_reporting", out[4]["category_code"])
+
+    def test_the_same_words_inside_a_sentence_do_not_split(self):
+        out = rows(GMP + "We also reviewed Misbranding Violations described in our earlier letter. " + END)
+        self.assertEqual(2, len(out))
+        self.assertTrue(out[1]["finding_text"].endswith("described in our earlier letter."))
+        out = rows(GMP + "See unapproved new drug violations “Balm A” discussed below. " + END)
+        self.assertEqual(2, len(out))
+
+    def test_example_list_stops_at_a_section_heading(self):
+        text = ("1. Your firm failed to follow the protocol. Examples of this failure include: 1. Subject A was dosed. "
+                "2. Subject B was dosed. Misbranded Drug Violations “Balm A” is misbranded under section 502(a).")
+        flags = fe._wl_example_list_flags(text)
+        self.assertEqual(len(fe._split_wl_violation_blocks(text)), len(flags))
+        self.assertFalse(flags[-1])
+
+
+class SterilizingEquipmentTest(unittest.TestCase):
+    def test_a_label_on_the_sterilizing_unit_is_not_a_labeling_violation(self):
+        for text in ("Your firm used an unsuitable (b)(4) unit to sterilize bulk drug solutions. The label on the (b)(4) unit states: “Not for patient care.”",
+                     "Your firm failed to conduct (b)(4) testing on (b)(4) used to sterilize drug products."):
+            self.assertEqual("aseptic_sterility_assurance", fe._wl_subject_category(text))
+        self.assertEqual("", fe._wl_subject_category("Your drug products are misbranded because the label lacks directions."))
+        self.assertEqual("", fe._wl_subject_category("Your firm used heat to sterilize the vials. The drug products were labeled wrongly."))
+
+
+if __name__ == "__main__":
+    unittest.main()

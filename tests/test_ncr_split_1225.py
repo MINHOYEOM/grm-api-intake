@@ -256,7 +256,7 @@ class NotesAndScreenTest(unittest.TestCase):
     def test_search_head_label(self):
         js = (ROOT / "web/assets/findings.js").read_text(encoding="utf-8")
         body = js[js.index("  var _STATED = null;"):js.index("  function buildDocHead(rows) {")]
-        code = ('var document={getElementById:function(){return {textContent:\'{"1":"중대 1"}\'};}};' + body +
+        code = ('var cfg={getAttribute:function(){return \'{"1":"중대 1"}\';}};' + body +
                 'console.log(JSON.stringify([statedLabel({source:"MHRA GMP NCR",document_id:"1"}),'
                 'statedLabel({source:"FDA 483",document_id:"1"}),statedLabel({source:"MHRA GMP NCR",document_id:"2"})]))')
         out = subprocess.run(["node", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout

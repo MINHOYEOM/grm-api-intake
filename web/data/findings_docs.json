@@ -3,9 +3,9 @@
  "measured_on": "2026-12-25",
  "min_findings": 3,
  "totals": {
-  "documents": 3830,
-  "findings": 24683,
-  "firm_records": 3205,
+  "documents": 3842,
+  "findings": 24834,
+  "firm_records": 3193,
   "retained_below_floor": 7
  },
  "by_agency": [
@@ -15,7 +15,7 @@
   },
   {
    "v": "FDA",
-   "c": 2210
+   "c": 2222
   },
   {
    "v": "HC",
@@ -37,7 +37,7 @@
   },
   {
    "reason": "국문 지적 3건 미만",
-   "documents": 3201
+   "documents": 3189
   },
   {
    "reason": "업체명 없음(숫자뿐이거나 빈 값)",
@@ -35737,15 +35737,28 @@
    "inspection_date": "2016-10-19",
    "evidence_url": "https://www.fda.gov/media/101083/download",
    "categories": [
+    "설비/시설",
     "오염/교차오염 관리",
     "원자재/공급업체 관리"
    ],
    "findings": [
     {
+     "finding_id": "finding-0818a61babfa9e7dce3139b8",
+     "text_ko": "생산 구역에서 해충(vermin)이 관찰되었다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Vermin was observed in your production area."
+    },
+    {
      "finding_id": "finding-08f4b04a79b04228c85c35be",
      "text_ko": "교차오염을 방지하기 위한 적절한 봉쇄(containment), 분리 및/또는 작업 표면, 기구, 작업자의 세척 없이 고활성 의약품이 생산되었다.",
      "category_label_ko": "오염/교차오염 관리",
      "text_orig": "Highly potent drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination."
+    },
+    {
+     "finding_id": "finding-23c20746776acbb20fdd6ce8",
+     "text_ko": "교차오염을 방지하기 위한 작업 표면, 기구 및/또는 작업자의 적절한 밀폐, 분리 및/또는 세척 없이 유해 의약품을 생산했다.",
+     "category_label_ko": "오염/교차오염 관리",
+     "text_orig": "Hazardous drugs were produced without providing adequate containment, segregation. and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination."
     },
     {
      "finding_id": "finding-46707d4867a76b7f00d0a5e1",
@@ -36309,6 +36322,46 @@
      "category_label_ko": "표시/포장",
      "text_orig": "Employees engaged in the manufacture, processing and packaging of drug product lack the training required to perform their job functions."
     }
+   ]
+  },
+  {
+   "document_id": "fda483-101860",
+   "slug": "fda483-101860",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Sun Pharmaceuticals Industries, Inc.",
+   "firm_key": "sun pharmaceuticals industries",
+   "published_date": "2018-08-09",
+   "inspection_date": "2016-11-16",
+   "evidence_url": "https://www.fda.gov/media/101860/download",
+   "categories": [
+    "원자재/공급업체 관리",
+    "품질부서 관리감독"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-409dcaeb8f739ea868aa4818",
+     "text_ko": "공정 중 원료가 규격에 적합한지 보장하기 위한 검체 시험·검사를 실시하지 않았다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "Examination and testing ofsamples is not done to assure that in-process materials conform to specifications."
+    },
+    {
+     "finding_id": "finding-4d8828f9ee455483b57577f5",
+     "text_ko": "품질관리부서(quality control unit)에 의약품 품질에 영향을 미치는 모든 절차 또는 규격을 거부할 책임이 없었다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "The quality control unit lacks responsibility to reject all procedures or specifications impacting on the quality of drug products."
+    },
+    {
+     "finding_id": "finding-5accef04a77e5a1f5aadfe48",
+     "text_ko": "배치의 유통 여부와 관계없이, 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed."
+    }
+   ],
+   "inspector_names": [
+    "Steven D. Kehoe",
+    "Daniel J. Roberts",
+    "Felix Maldonado"
    ]
   },
   {
@@ -37001,16 +37054,35 @@
    "inspection_date": "2015-06-18",
    "evidence_url": "https://www.fda.gov/media/102167/download",
    "categories": [
+    "데이터 완전성",
     "설비/시설",
     "시험실/품질관리",
     "일탈/CAPA/조사"
    ],
    "findings": [
     {
+     "finding_id": "finding-1031db91d3965d503ea8f33a",
+     "text_ko": "전자기록을 적절히 유지, 보관, 조회할 수 있도록 관리하지 않았다.",
+     "category_label_ko": "데이터 완전성",
+     "text_orig": "Electronic records are not adequately maintained, archived and retrieved."
+    },
+    {
      "finding_id": "finding-1a1b786a6a364b8ba253375f",
      "text_ko": "적절한 세면 및 화장실 시설이 제공되지 않는다.",
      "category_label_ko": "설비/시설",
      "text_orig": "Adequate washing and toilet facilities are not provided."
+    },
+    {
+     "finding_id": "finding-5a5562580d8cb54bd6f5c147",
+     "text_ko": "QC 시험실 기록을 작업과 동시에 작성하지 않았다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "QC Laboratory records are not documented contemporaneously."
+    },
+    {
+     "finding_id": "finding-610c14c476c7e53d2c0a13e2",
+     "text_ko": "시험실 관리 절차를 준수하지 않았다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Laboratory control procedures are not followed."
     },
     {
      "finding_id": "finding-6e258c5293f4911ff7e7e2be",
@@ -37344,7 +37416,8 @@
     "오염/교차오염 관리",
     "원자재/공급업체 관리",
     "품질부서 관리감독",
-    "안정성/보관"
+    "안정성/보관",
+    "공정밸리데이션"
    ],
    "findings": [
     {
@@ -37418,6 +37491,12 @@
      "text_ko": "의약품의 안정성 특성을 평가하도록 설계된 문서화된 시험 프로그램이 없었다.",
      "category_label_ko": "안정성/보관",
      "text_orig": "There is no written testing program designed to assess the stability characteristics of drug products."
+    },
+    {
+     "finding_id": "finding-c6a11d8022ef95d189d2997b",
+     "text_ko": "의약품 품질을 보장하기 위해 필요한 경우에도 각 생산 단계를 완료하는 시간 제한을 설정하지 않았다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Time limits are not established when appropriate for the completion of each production phase to assure the quality of the drug product."
     },
     {
      "finding_id": "finding-e08c1c4479d16b7c1f413dc7",
@@ -38206,6 +38285,7 @@
     "품질부서 관리감독",
     "시험실/품질관리",
     "문서화/기록관리",
+    "일탈/CAPA/조사",
     "원자재/공급업체 관리",
     "안정성/보관"
    ],
@@ -38227,6 +38307,12 @@
      "text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 건물은 세척, 유지보수 및 적절한 작업 수행을 용이하게 하는 적합한 구조를 갖추지 않았다.",
      "category_label_ko": "설비/시설",
      "text_orig": "Buildings used in the manufacture, processing, packing, or holding ofa drug product do not have the suitable construe tion to facilitate cleaning, maintenance, and proper operations."
+    },
+    {
+     "finding_id": "finding-36aab9ee857d397e53140275",
+     "text_ko": "무균 및/또는 발열성물질이 없다고 표방하는 의약품의 각 배치를 해당 요건에 적합한지 확인하는 시험실 시험을 하지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Each batch of drug product purporting to be sterile and/or pyrogen-free is not laboratory tested to determine conformance to such requirements."
     },
     {
      "finding_id": "finding-5824e5c69878cebba83aefba",
@@ -38259,6 +38345,12 @@
      "text_orig": "Batch production and control records do not include complete information relating to the production and control of each batch."
     },
     {
+     "finding_id": "finding-a1cfd8407f602f3a3737b6e6",
+     "text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치를 철저히 검토하지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "There is a failure to thoroughly review any unexplained discrepancy, whether or not the batch has been already distributed."
+    },
+    {
      "finding_id": "finding-b7771a2bfb6a321e9201f393",
      "text_ko": "구성품 시험은 각 구성품이 순도, 함량 및 품질에 관한 모든 적절한 문서화 규격에 부합하는지 시험되지 않았다는 점에서 결함이 있었다.",
      "category_label_ko": "원자재/공급업체 관리",
@@ -38275,6 +38367,41 @@
      "text_ko": "의약품의 안정성 특성을 평가하도록 설계된 문서화된 시험 프로그램이 없었다.",
      "category_label_ko": "안정성/보관",
      "text_orig": "There s no written testing program designed to assess the stability characteristics ofdrug products."
+    }
+   ]
+  },
+  {
+   "document_id": "fda483-103520",
+   "slug": "fda483-103520",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Cadila Healthcare Limited",
+   "firm_key": "cadila healthcare",
+   "published_date": "2017-03-15",
+   "inspection_date": "2017-03-01",
+   "evidence_url": "https://www.fda.gov/media/103520/download",
+   "categories": [
+    "설비/시설",
+    "문서화/기록관리"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-25c792636936ce89ba55f768",
+     "text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use."
+    },
+    {
+     "finding_id": "finding-5da36381985809bcd4b0ed05",
+     "text_ko": "배치 생산 및 관리 기록에는 각 배치의 생산 및 관리와 관련된 완전한 정보가 포함되어 있지 않습니다.",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "Batch production and control records do not include complete information relating to the production and control of each batch."
+    },
+    {
+     "finding_id": "finding-e098e1d307ff8bb6bca8b33a",
+     "text_ko": "마스터 생산 및 관리 기록에는 완전한 제조 및 관리 지침이 부족합니다.",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "Master production and control records lack complete manufacturing and control instructions."
     }
    ]
   },
@@ -38438,6 +38565,42 @@
    "inspector_names": [
     "Reba A. Gates",
     "Jose Lopez Rubet"
+   ]
+  },
+  {
+   "document_id": "fda483-103917",
+   "slug": "fda483-103917",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Alkem Laboratories Limited",
+   "firm_key": "alkem laboratories",
+   "published_date": "2017-03-28",
+   "inspection_date": "2017-03-10",
+   "evidence_url": "https://www.fda.gov/media/103917/download",
+   "categories": [
+    "문서화/기록관리",
+    "안정성/보관",
+    "공정밸리데이션"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-2c580ca577c253777a8bab0c",
+     "text_ko": "마스터 생산 및 관리 기록에는 완전한 제조 및 관리 지침과 특별 표기가 부족합니다.",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "Master production and control records lack complete manufacturing and control instructions and special notations."
+    },
+    {
+     "finding_id": "finding-9f86c915e356a13958db537f",
+     "text_ko": "서면으로 정한 안정성 시험 프로그램을 따르지 않았다.",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "The written testing stability program is not followed."
+    },
+    {
+     "finding_id": "finding-e4e21600419213b26a551a19",
+     "text_ko": "의약품이 표방하거나 표시된 확인, 함량, 품질 및 순도를 갖도록 보장하기 위한 생산 및 공정 관리에 대한 문서화된 절차가 없다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Chere are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess."
+    }
    ]
   },
   {
@@ -39877,6 +40040,45 @@
    ]
   },
   {
+   "document_id": "fda483-104901",
+   "slug": "fda483-104901",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Lupin Limited",
+   "firm_key": "lupin",
+   "published_date": "2017-04-27",
+   "inspection_date": "2017-04-07",
+   "evidence_url": "https://www.fda.gov/media/104901/download",
+   "categories": [
+    "공정밸리데이션",
+    "일탈/CAPA/조사"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-441a22fad06bc5449e91df9e",
+     "text_ko": "공정 중 물질과 완제의약품의 특성에 변동을 초래할 수 있는 제조 공정의 결과를 모니터링하는 관리 절차가 확립되어 있지 않습니다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Control procedures are not established which monitor the output of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product."
+    },
+    {
+     "finding_id": "finding-5ba163ca0f91076013e8c9d3",
+     "text_ko": "의약품이 표방하거나 표시된 확인(identity), 함량(strength), 품질 및 순도를 갖도록 보장하기 위한 생산 및 공정 관리에 관한 문서화된 절차가 없다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess."
+    },
+    {
+     "finding_id": "finding-63b0a43ace2f4b4c7d57e2fb",
+     "text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed."
+    }
+   ],
+   "inspector_names": [
+    "Jogy George",
+    "Andrew Idzior"
+   ]
+  },
+  {
    "document_id": "fda483-104902",
    "slug": "fda483-104902",
    "agency": "FDA",
@@ -40266,8 +40468,8 @@
    "evidence_url": "https://www.fda.gov/media/105083/download",
    "categories": [
     "설비/시설",
-    "안정성/보관",
     "시험실/품질관리",
+    "안정성/보관",
     "컴퓨터화시스템",
     "일탈/CAPA/조사"
    ],
@@ -40277,6 +40479,12 @@
      "text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 기구를 포함한 설비의 세척 및 유지관리에 대해 문서화된 절차(written procedures)를 준수하지 않았다.",
      "category_label_ko": "설비/시설",
      "text_orig": "Written procedures are not followed for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product."
+    },
+    {
+     "finding_id": "finding-450c6fae6a37e8fbd79453b8",
+     "text_ko": "의약품의 서면 안정성 프로그램에 신뢰할 수 있고 의미 있으며 특이적인 시험법이 포함되어 있지 않다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "The written stability program for drug products does not include reliable, meaningful and specific test methods."
     },
     {
      "finding_id": "finding-452f676b3cd65fa3fb614b11",
@@ -40289,6 +40497,12 @@
      "text_ko": "시험실 관리(laboratory controls)에는 공정 중 물질과 의약품이 확인, 함량, 품질 및 순도의 적절한 표준을 준수하는지 확인하기 위해 고안된 과학적으로 타당하고 적절한 규격 및 시험 절차의 확립이 포함되지 않았다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications and test procedures designed to assure that in-process materials and drug products conform to appropriate standards of identity, strength, quality and purity."
+    },
+    {
+     "finding_id": "finding-5b185aed2f578ddc819b2db0",
+     "text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않고 크기도 적절하지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design and of adequate size to facilitate operations for its intended use."
     },
     {
      "finding_id": "finding-5d13b99ac5c1e85b9fcc8b7e",
@@ -40312,7 +40526,9 @@
    "inspector_names": [
     "Jennifer L Huntington",
     "Ivis L Negron Torres",
-    "Biologist Jingbo Xiao"
+    "Biologist Jingbo Xiao",
+    "Ileana Barreto-Pettit",
+    "Jingbo Xiao"
    ]
   },
   {
@@ -40690,12 +40906,18 @@
    "inspection_date": "2017-05-24",
    "evidence_url": "https://www.fda.gov/media/105357/download",
    "categories": [
-    "시험실/품질관리",
     "표시/포장",
+    "시험실/품질관리",
     "무균보증/무균공정",
     "규제보고/변경관리"
    ],
    "findings": [
+    {
+     "finding_id": "finding-0b8a7b5e6ed543404515c572",
+     "text_ko": "의약품 라벨 부착 작업에 사용하도록 불출한 표시 자재를 엄격히 관리하지 않았다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "Strict control is not exercised over labeling issued for use in drug product labeling operations."
+    },
     {
      "finding_id": "finding-48bc7314c8fd9278793c6d62",
      "text_ko": "유해 미생물이 없어야 하는 각 의약품 batch는 적절한 시험실 시험을 통해 시험되지 않았다.",
@@ -45509,6 +45731,15 @@
      "text_orig": "Drug products failing to meet established specifications are not rejected."
     },
     {
+     "finding_id": "finding-b65affda5cc0c5c54563a89f",
+     "text_ko": "귀사 아웃소싱 시설의 의약품 라벨에 503(B)(a) (10)(A)조에서 요구하는 정보가 없다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "The labels of your outsourcing facility's drug products do not include information required by Section 503(B)(a) (10)(A).",
+     "cfr_refs": [
+      "section 503(B)(a)"
+     ]
+    },
+    {
      "finding_id": "finding-b868905065bd72270d342714",
      "text_ko": "무균공정(aseptic) 구역에서 무균 상태를 만들기 위한 작업실 및 설비 세척·소독 체계가 미흡하다.",
      "category_label_ko": "무균보증/무균공정",
@@ -45945,10 +46176,22 @@
      "text_orig": "Batch production and control records do not include complete labeling control records, including specimens or copies of all labeling used for each batch of drug product produced."
     },
     {
+     "finding_id": "finding-9d051049e45bdf75eafbd050",
+     "text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 유지관리하지 않고 있다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment and utensils are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product."
+    },
+    {
      "finding_id": "finding-abf2c446723caef9a1dea83a",
      "text_ko": "무균 의약품을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화·준수되지 않았다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed."
+    },
+    {
+     "finding_id": "finding-b07e042d937bf01aaed67fe7",
+     "text_ko": "무균 조건을 관리하는 데 사용하는 장비를 유지하는 시스템이 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions."
     },
     {
      "finding_id": "finding-c6940c2fb62fbbe8b3cbda58",
@@ -45961,6 +46204,12 @@
      "text_ko": "문서화된 규격 적합성 판정을 위해 채취한 의약품 검체가 대표성을 갖지 않았다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Samples taken of drug products for determination of conformance to written specifications are not representative."
+    },
+    {
+     "finding_id": "finding-e2eb1e4b1b60d4ddabb15699",
+     "text_ko": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
     },
     {
      "finding_id": "finding-eb361461ab8841f4a09edb28",
@@ -47605,7 +47854,8 @@
     "원자재/공급업체 관리",
     "표시/포장",
     "교육/작업자",
-    "설비/시설"
+    "설비/시설",
+    "컴퓨터화시스템"
    ],
    "findings": [
     {
@@ -47643,6 +47893,12 @@
      "text_ko": "제조된 중간체 및 API의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하기 위해 장비 및 기구를 세척하고 유지관리하지 않았다.",
      "category_label_ko": "설비/시설",
      "text_orig": "Equipment and utensils are not cleaned and maintained to prevent contamination that would alter the safety, identity, strength, quality or purity of the Intermediates and APIs manufactured."
+    },
+    {
+     "finding_id": "finding-e9de85c5e1c954c84977e532",
+     "text_ko": "컴퓨터 또는 관련 시스템에 대해, 마스터 생산·관리 기록이나 기타 기록의 변경을 권한 있는 인원만 할 수 있도록 보장하는 적절한 관리를 실시하지 않았다.",
+     "category_label_ko": "컴퓨터화시스템",
+     "text_orig": "Appropriate controls are not exercised over computer or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel."
     }
    ],
    "inspector_names": [
@@ -48552,6 +48808,7 @@
    "evidence_url": "https://www.fda.gov/media/112827/download",
    "categories": [
     "품질부서 관리감독",
+    "무균보증/무균공정",
     "안정성/보관",
     "표시/포장"
    ],
@@ -48561,6 +48818,12 @@
      "text_ko": "품질관리부서에 적용되는 책임과 절차가 문서화되어 있지 않았고 완전히 준수되지 않았다.",
      "category_label_ko": "품질부서 관리감독",
      "text_orig": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed."
+    },
+    {
+     "finding_id": "finding-911b06ec58995803da974cca",
+     "text_ko": "무균 조건을 관리하는 데 사용하는 장비를 유지하는 시스템이 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions."
     },
     {
      "finding_id": "finding-94d61fb3939aa9833dcf0cd2",
@@ -49293,6 +49556,7 @@
     "무균보증/무균공정",
     "설비/시설",
     "컴퓨터화시스템",
+    "안정성/보관",
     "불만/회수",
     "원자재/공급업체 관리",
     "품질부서 관리감독",
@@ -49329,6 +49593,12 @@
      "text_ko": "무균공정(aseptic processing) 구역이 환경 조건을 모니터링하는 시스템과 관련하여 미흡하였다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
+    },
+    {
+     "finding_id": "finding-7ce20b489a0564c635eca8db",
+     "text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "There is no written testing program designed to assess the stability characteristics of drug products."
     },
     {
      "finding_id": "finding-7d1f0cebdb09c437adb929f7",
@@ -50624,6 +50894,59 @@
    ]
   },
   {
+   "document_id": "fda483-115338",
+   "slug": "fda483-115338",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Celltrion Inc.",
+   "firm_key": "celltrion",
+   "published_date": "2018-08-06",
+   "inspection_date": "2018-07-17",
+   "evidence_url": "https://www.fda.gov/media/115338/download",
+   "categories": [
+    "설비/시설",
+    "교육/작업자",
+    "공정밸리데이션"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-383fcbe7608ba65e1e9b88f3",
+     "text_ko": "자동 설비의 정상 작동을 보장하도록 설계한 서면 절차에 따라 정기 점검을 수행하지 않았다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Routine checking of automatic equipment is not performed according to a written procedure designed to assure proper performance."
+    },
+    {
+     "finding_id": "finding-42b0292689ef1bc3b306bdfd",
+     "text_ko": "의약품 가공에 종사하는 직원이 맡은 직무를 수행하는 데 필요한 교육훈련을 받지 않았다.",
+     "category_label_ko": "교육/작업자",
+     "text_orig": "Employees engaged in the processing of a drug product lack the training required to perform their assigned functions."
+    },
+    {
+     "finding_id": "finding-76dccfe4e108e39782879ce5",
+     "text_ko": "의약품이 표방하거나 표시한 확인, 함량, 품질 및 순도를 갖추도록 보증하는 생산 및 공정 관리 서면 절차가 없다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess."
+    },
+    {
+     "finding_id": "finding-8e73b54e7b65beadbd5c6b2c",
+     "text_ko": "QC 장비 로그시트를 검토하는 동안, 귀사가 냉동고 간 이동 시 출하시료, 안정성 검체 및 표준품 검체의 시간과 온도를 문서화하지 않은 사실이 관찰되었다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "During the review of QC equipment logsheets, we observed your firm failed to document the time and temperature of release, stability, and reference standard samples during transfer between freezers."
+    },
+    {
+     "finding_id": "finding-f199f237497a551c7e3fda58",
+     "text_ko": "기기, 장치, 게이지 및 기록 장치의 교정을 기술한 절차가 미흡하게 작성되었거나 준수되지 않았다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Procedures describing the calibration of instruments, apparatus, gauges, and recording devices are deficiently written or followed."
+    }
+   ],
+   "inspector_names": [
+    "Ashar P. Parikh",
+    "Richard Ledwidge",
+    "Jacek Cieslak"
+   ]
+  },
+  {
    "document_id": "fda483-115704",
    "slug": "fda483-115704",
    "agency": "FDA",
@@ -50662,6 +50985,12 @@
      "text_ko": "귀사는 보존제 없이 연장된 beyond use date가 부여된 다회용량 무균 의약품을 조제했다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Your firm prepares multi-dose sterile drug products with an extended beyond use date without preservatives."
+    },
+    {
+     "finding_id": "finding-fe140736baa3aa66d31a2f73",
+     "text_ko": "무균 공정 구역에 들여오기 전에 설비를 소독하지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Equipment was not disinfected prior to entering the aseptic processing areas."
     }
    ],
    "inspector_names": [
@@ -51177,6 +51506,12 @@
      "text_orig": "You did not make adequate product evolution and take remedial action where actionable microbial contamination was found to be present in the ISO 5 classified aseptic processing area during aseptic production."
     },
     {
+     "finding_id": "finding-b0aebe27446f07e5cbac7eb8",
+     "text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 건물이 세척, 유지보수 및 적절한 작업에 알맞은 구조를 갖추고 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Buildings used in the manufacture, processing, packing, or holding of a drug product do not have the suitable construction to facilitate cleaning, maintenance, and proper operations."
+    },
+    {
      "finding_id": "finding-c6347578ee58938d76808d59",
      "text_ko": "문서화된 안정성 시험 프로그램이 준수되지 않았다.",
      "category_label_ko": "안정성/보관",
@@ -51337,6 +51672,12 @@
      "text_orig": "Equipment used in the manufacture or holding of drug components is not of appropriate design to facilitate | operations for its intended use and maintenance."
     },
     {
+     "finding_id": "finding-79f3836fc8fa9d9aee71e4cc",
+     "text_ko": "시험실 관리 절차를 준수하지 않았다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Laboratory control procedures are not followed."
+    },
+    {
      "finding_id": "finding-7e343c87495f17b55f7511ff",
      "text_ko": "원료의약품 생산 관련 기록 중 보존기간 내의 기록을 권한 있는 실사에 즉시 제공하지 않았다.",
      "category_label_ko": "문서화/기록관리",
@@ -51424,11 +51765,17 @@
    "inspection_date": "2018-08-28",
    "evidence_url": "https://www.fda.gov/media/116195/download",
    "categories": [
-    "기타 품질시스템",
     "무균보증/무균공정",
+    "기타 품질시스템",
     "일탈/CAPA/조사"
    ],
    "findings": [
+    {
+     "finding_id": "finding-64ac80f432843f03adda3f20",
+     "text_ko": "무균 소용량 비경구 의약품의 제조, 가공, 포장에 종사하는 직원이 맡은 직무를 수행하는 데 필요한 교육훈련과 경험이 부족하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Employees engaged in the manufacture, processing and packing of a sterile small volume parental drug product, lack the training and experience required to perform their assigned functions."
+    },
     {
      "finding_id": "finding-678b3621d6e237a14ffd525b",
      "text_ko": "수립되고 승인된 표준작업절차(Standard Operating Procedures)를 준수하지 않았다.",
@@ -51472,6 +51819,7 @@
    "inspection_date": "",
    "evidence_url": "https://www.fda.gov/media/116405/download",
    "categories": [
+    "품질부서 관리감독",
     "표시/포장",
     "원자재/공급업체 관리",
     "규제보고/변경관리",
@@ -51483,6 +51831,12 @@
     "시험실/품질관리"
    ],
    "findings": [
+    {
+     "finding_id": "finding-16882afc906f1526800b327e",
+     "text_ko": "품질관리부서가 모든 공정 중 물질과 의약품을 승인하고 부적합 처리할 책임과 권한을 갖고 있지 않다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "The quality control unit lacks the responsibility and authority to approve and reject all in process materials and drugs products."
+    },
     {
      "finding_id": "finding-3a487de44232b1acfa86a613",
      "text_ko": "귀사 아웃소싱 시설 의약품의 라벨이 미흡하다.",
@@ -55534,6 +55888,7 @@
     "문서화/기록관리",
     "기타 품질시스템",
     "공정밸리데이션",
+    "설비/시설",
     "안정성/보관"
    ],
    "findings": [
@@ -55603,6 +55958,21 @@
      "text_ko": "공정 중 물질 및 완제의약품의 특성에 변동을 유발할 수 있는 제조공정의 산출물을 모니터링하고 그 성능을 밸리데이션하는 관리 절차가 수립되어 있지 않다.",
      "category_label_ko": "공정밸리데이션",
      "text_orig": "Control procedures are not established which monitor the output and validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product."
+    },
+    {
+     "finding_id": "finding-868a3b4e972d4dfeceec167f",
+     "text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않고, 크기가 적절하지 않으며, 적합한 위치에 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design, of adequate size and suitably located to facilitate operations for its intended use."
+    },
+    {
+     "finding_id": "finding-8c28b73ecb420d9ae24fb758",
+     "text_ko": "귀사 아웃소싱 시설의 의약품 용기에 503B(a) (10)(B)조에서 요구하는 정보가 없다.",
+     "category_label_ko": "표시/포장",
+     "text_orig": "The container of your outsourcing facility's drug products do not include information required by section 503B(a) (10)(B).",
+     "cfr_refs": [
+      "section 503"
+     ]
     },
     {
      "finding_id": "finding-bf010edc81c106f682a403cf",
@@ -56348,6 +56718,12 @@
      "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not adequate."
     },
     {
+     "finding_id": "finding-830060c80921146e95a01e3a",
+     "text_ko": "무균 조건을 만들기 위해 실과 설비를 세척·소독하는 무균 공정 구역의 체계가 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions."
+    },
+    {
      "finding_id": "finding-9e6f7f453989927b0e4d27ff",
      "text_ko": "무균으로 의도된 의약품 생산에 종사하는 작업자의 복장이 수행 업무에 적절하지 않으며, 작업자가 gowning apparel이 오염될 수 있는 방식으로 비무균 coverall을 착용하였다.",
      "category_label_ko": "무균보증/무균공정",
@@ -56921,6 +57297,12 @@
      "cfr_refs": [
       "21 CFR Part 11"
      ]
+    },
+    {
+     "finding_id": "finding-ffb1399ce1859e9b283bafb7",
+     "text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 건물이 세척, 유지보수 및 적절한 작업에 알맞은 구조를 갖추고 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Buildings used in the manufacture, processing, packing, or holding of a drug product do not have the suitable construction to facilitate cleaning, maintenance, and proper operations."
     }
    ],
    "inspector_names": [
@@ -57190,7 +57572,8 @@
    "categories": [
     "원자재/공급업체 관리",
     "일탈/CAPA/조사",
-    "안정성/보관"
+    "안정성/보관",
+    "시험실/품질관리"
    ],
    "findings": [
     {
@@ -57210,6 +57593,12 @@
      "text_ko": "의약품의 안정성 특성을 평가하기 위한 문서화된 시험 프로그램이 없다.",
      "category_label_ko": "안정성/보관",
      "text_orig": "There is no written testing program designed to assess the stability characteristics of drug products."
+    },
+    {
+     "finding_id": "finding-d369202bd1086524d306f8ba",
+     "text_ko": "의약품의 입고·출하 승인을 위한 적절한 서면 규격 적합성 판정이 미흡하다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Determinations of conformance to appropriate written specifications for acceptance are deficient for drug products."
     }
    ],
    "inspector_names": [
@@ -57472,6 +57861,45 @@
    ],
    "inspector_names": [
     "Claire M Minden"
+   ]
+  },
+  {
+   "document_id": "fda483-128972",
+   "slug": "fda483-128972",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Total Vein Pharmacy LLC dba Total Vein Pharmacy",
+   "firm_key": "total vein pharmacy total vein pharmacy",
+   "published_date": "2019-07-16",
+   "inspection_date": "2019-05-09",
+   "evidence_url": "https://www.fda.gov/media/128972/download",
+   "categories": [
+    "기타 품질시스템",
+    "밸리데이션/적격성평가",
+    "무균보증/무균공정"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-0a8fe6257486841e4008c629",
+     "text_ko": "귀사는 ISO 5 구역에서 다음 소독제를 사용하고 있다: <Redacted B4> Cleaner 및 <Redacted B4>.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Your firm uses the following disinfectants in the ISO 5 area, <Redacted B4> Cleaner and <Redacted B4>."
+    },
+    {
+     "finding_id": "finding-466ed1b321cc927dc691bb61",
+     "text_ko": "ISO 5 등급 구역을 작업 상태에서 인증하지 않았다.",
+     "category_label_ko": "밸리데이션/적격성평가",
+     "text_orig": "The ISO 5 classified areas were not certified under dynamic conditions."
+    },
+    {
+     "finding_id": "finding-d83a1b6a37cf2f7b66056681",
+     "text_ko": "무균 작업에 도전이 되는 최악조건(worst case)의 작업과 조건을 적절히 반영하여 무균 제조 작업을 밀접하게 모사하는 배지충전(media fill)이 수행되지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Media fills were not performed that closely simulate aseptic production operations incorporating, as appropriate, worst case activities and conditions that prove a challenge to aseptic operations."
+    }
+   ],
+   "inspector_names": [
+    "Stephen D. Brown"
    ]
   },
   {
@@ -57796,6 +58224,12 @@
      "text_ko": "귀사의 aseptic processing area에서 environmental monitoring이 수행되지 않았다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Environmental monitoring was not perfomJed in your aseptic processing areas."
+    },
+    {
+     "finding_id": "finding-c645a41ba7a80fb6060bd367",
+     "text_ko": "ISO 5 등급 무균 공정 구역이 있는 청정실에 싱크대나 배수구가 있었다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Sinks or drains were present in the cleanroom where the ISO 5 classified aseptic processing area was located."
     },
     {
      "finding_id": "finding-da9be5017cbc2ca0a386548f",
@@ -61060,6 +61494,12 @@
      "text_ko": "무균 의약품 생산에 멸균 및 발열성물질 제거 처리가 되지 않은 장비가 사용되었다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Non-sterilized and Non-depyrogenated equipment was used in sterile drug production."
+    },
+    {
+     "finding_id": "finding-e1f8f4a623641f6b6479cba3",
+     "text_ko": "ISO 5 등급 무균 공정 구역에서 사용한 소독제와 세척용 와이프가 무균 제품이 아니었다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Disinfecting agents and cleaning wipes used in the ISO 5 classified aseptic processing areas were not sterile."
     }
    ],
    "inspector_names": [
@@ -63123,11 +63563,18 @@
    "inspection_date": "2020-01-23",
    "evidence_url": "https://www.fda.gov/media/139665/download",
    "categories": [
+    "환경모니터링",
     "오염/교차오염 관리",
     "무균보증/무균공정",
     "설비/시설"
    ],
    "findings": [
+    {
+     "finding_id": "finding-0aaa079ea74f8786e744db31",
+     "text_ko": "귀사 청정실의 시설 설계가 세척, 유지보수 및 적절한 작업에 알맞은 구조를 갖추고 있지 않다.",
+     "category_label_ko": "환경모니터링",
+     "text_orig": "The facility design of your cleanroom does not have a suitable construction to facilitate cleaning, maintenance, and proper operations."
+    },
     {
      "finding_id": "finding-1b8eeefdb2d255ed2e423c60",
      "text_ko": "직원은 오염을 방지하기에 충분한 빈도로 장갑을 소독하고 교체하지 않았다.",
@@ -63172,8 +63619,8 @@
     }
    ],
    "inspector_names": [
-    "Mina D. Ahmadi",
-    "June P. Page"
+    "June P. Page",
+    "Mina D. Ahmadi"
    ]
   },
   {
@@ -63913,9 +64360,16 @@
    "inspection_date": "2020-09-16",
    "evidence_url": "https://www.fda.gov/media/144846/download",
    "categories": [
+    "밸리데이션/적격성평가",
     "무균보증/무균공정"
    ],
    "findings": [
+    {
+     "finding_id": "finding-13daed0a3f6d4ee4f50293fb",
+     "text_ko": "ISO-5 등급 구역을 작업 상태에서 인증하지 않았다.",
+     "category_label_ko": "밸리데이션/적격성평가",
+     "text_orig": "ISO-5 classified areas were not certified under dynamic conditions."
+    },
     {
      "finding_id": "finding-5cd33fd52a59122f1435899b",
      "text_ko": "무균 처리(aseptic processing) 구역은 무균 조건을 조성하기 위한 작업실 세척·소독 시스템이 미흡했다.",
@@ -68463,11 +68917,26 @@
    "inspection_date": "2021-04-30",
    "evidence_url": "https://www.fda.gov/media/158757/download",
    "categories": [
-    "설비/시설",
+    "원자재/공급업체 관리",
     "기타 품질시스템",
-    "원자재/공급업체 관리"
+    "설비/시설"
    ],
    "findings": [
+    {
+     "finding_id": "finding-1d77836f017f4d7fdc784cc1",
+     "text_ko": "제품과 공급업체에 적용할 관리의 유형과 범위를 명확히 정하지 않았다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "The type and extent of control to be exercised over the product and suppliers was not clearly defined.",
+     "cfr_refs": [
+      "section 6"
+     ]
+    },
+    {
+     "finding_id": "finding-4b9ab28febd92e886347c1e1",
+     "text_ko": "설계 이관 절차를 적절히 수립하지 않았다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Procedure for design transfer have not been adequately established."
+    },
     {
      "finding_id": "finding-563cb58c9187f7cb510d4e4c",
      "text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비는 의도된 사용 작업을 용이하게 하기에 적절한 설계가 아니었다.",
@@ -69178,7 +69647,8 @@
    "categories": [
     "무균보증/무균공정",
     "환경모니터링",
-    "설비/시설"
+    "설비/시설",
+    "기타 품질시스템"
    ],
    "findings": [
     {
@@ -69228,6 +69698,12 @@
      "text_ko": "ISO 등급 구역에는 세척이 어렵고 입자를 발생시키거나 육안상 오염된 장비 또는 표면이 있었다.",
      "category_label_ko": "설비/시설",
      "text_orig": "The ISO-classified have difficult to clean, particle-generating, or visibly dirty equipment or surfaces."
+    },
+    {
+     "finding_id": "finding-da7fb91088e188ea531e325c",
+     "text_ko": "[redacted]에 대한 [redacted] 완전성 시험을 실시하지 않았다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "< Redacted B4> integrity testing to the <Redacted B4> was not performed."
     }
    ],
    "inspector_names": [
@@ -71871,6 +72347,7 @@
     "일탈/CAPA/조사",
     "컴퓨터화시스템",
     "원자재/공급업체 관리",
+    "불만/회수",
     "품질부서 관리감독"
    ],
    "findings": [
@@ -71918,6 +72395,12 @@
      "cfr_refs": [
       "section 5"
      ]
+    },
+    {
+     "finding_id": "finding-c358fc86b8c177dc2217f6bd",
+     "text_ko": "API 중간체 제품의 규격이탈(OOS) 조사 및 불만 조사가 미흡하다.",
+     "category_label_ko": "불만/회수",
+     "text_orig": "Out of Specification and Complaint Investigations for API Intermediate products are deficient."
     },
     {
      "finding_id": "finding-d7568e345c5e70eeefc915b3",
@@ -73530,6 +74013,46 @@
    ]
   },
   {
+   "document_id": "fda483-168179",
+   "slug": "fda483-168179",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Ipca Laboratories Ltd.",
+   "firm_key": "ipca laboratories",
+   "published_date": "2023-05-15",
+   "inspection_date": "2023-04-26",
+   "evidence_url": "https://www.fda.gov/media/168179/download",
+   "categories": [
+    "기타 품질시스템",
+    "일탈/CAPA/조사",
+    "품질부서 관리감독"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-8b9d61a104c64b37b810a8a4",
+     "text_ko": "품질관리부서에 적용되는 책임과 절차가 문서화되어 있지 않았고 완전히 준수되지 않았다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "The responsibilities and procedures applicable to the quality conti·ol unit are not in writing and fully followed."
+    },
+    {
+     "finding_id": "finding-b38e576708a6b3c23745d2d7",
+     "text_ko": "배치(batch)가 이미 유통되었는지 여부와 관계없이 설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 실패에 대한 철저한 검토가 이루어지지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been ah eady distributed."
+    },
+    {
+     "finding_id": "finding-fdd37c417daf07ba82aff694",
+     "text_ko": "귀사는 모든 원료, 의약품 용기, 마개, 공정 중 물질, 포장자재, 표시자재 및 의약품을 승인하거나 부적합 처리할 책임과 권한을 가진 적절한 품질관리 부서를 수립하지 않았다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "Your firm failed to establish an adequate quality control unit with the responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging materials, labeling, and drug products."
+    }
+   ],
+   "inspector_names": [
+    "Rajiv R Srivastava",
+    "Kellia N Hick"
+   ]
+  },
+  {
    "document_id": "fda483-168515",
    "slug": "fda483-168515",
    "agency": "FDA",
@@ -73633,7 +74156,8 @@
     "공정밸리데이션",
     "시험실/품질관리",
     "품질부서 관리감독",
-    "일탈/CAPA/조사"
+    "일탈/CAPA/조사",
+    "설비/시설"
    ],
    "findings": [
     {
@@ -73677,6 +74201,12 @@
      "text_ko": "배치(batch)가 이미 유통되었는지 여부와 관계없이 설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 실패에 대한 철저한 검토가 이루어지지 않았다.",
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed."
+    },
+    {
+     "finding_id": "finding-ddb515faf8a86b46c297d0d3",
+     "text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 세척하고 유지관리하지 않고 있다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment and utensils are not cleaned and maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product."
     }
    ],
    "inspector_names": [
@@ -74151,6 +74681,12 @@
      "text_orig": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been aheady distributed."
     },
     {
+     "finding_id": "finding-aeddd4aecbed138edc3164b4",
+     "text_ko": "무균 구역의 차압이 상실되거나 역전된 경우의 시정/예방조치를 상세히 기술한 서면 절차가 없다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Failure to have written procedures to describe in detail conective/preventative actions during loss or reversals of different pressure of your classified aseptic areas."
+    },
+    {
      "finding_id": "finding-b0201a3203e132d6911eb5c4",
      "text_ko": "배치(batch)가 이미 유통되었는지 여부와 관계없이 배치 또는 그 구성품이 규격을 충족하지 못한 실패에 대한 철저한 검토가 이루어지지 않았다.",
      "category_label_ko": "원자재/공급업체 관리",
@@ -74194,6 +74730,7 @@
     "공정밸리데이션",
     "설비/시설",
     "시험실/품질관리",
+    "컴퓨터화시스템",
     "교육/작업자"
    ],
    "findings": [
@@ -74262,6 +74799,12 @@
      "text_ko": "시험실 기록에는 확립된 규격 및 기준 준수를 보장하는 데 필요한 모든 시험, 검사 및 분석에서 도출된 완전한 데이터가 포함되지 않았다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Laboratory records do not include complete data derived from all tests, examinations and assay necessary to assume compliance with established specifications and standards."
+    },
+    {
+     "finding_id": "finding-b64688cfdf396228b8922cb5",
+     "text_ko": "마스터 생산·관리 기록이나 그 밖의 기록을 권한 있는 인원만 변경하도록 보증하는 컴퓨터 또는 관련 시스템의 적절한 관리가 이루어지지 않고 있다.",
+     "category_label_ko": "컴퓨터화시스템",
+     "text_orig": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel."
     },
     {
      "finding_id": "finding-d68d1e71e842c215ca66e627",
@@ -75820,6 +76363,7 @@
     "무균보증/무균공정",
     "일탈/CAPA/조사",
     "시험실/품질관리",
+    "기타 품질시스템",
     "공정밸리데이션",
     "품질부서 관리감독"
    ],
@@ -75883,6 +76427,12 @@
      "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
     },
     {
+     "finding_id": "finding-87e2d1f79b6c4a9bf0c0b135",
+     "text_ko": "컴퓨터, 관련 처방·기록 또는 데이터 시스템의 입력과 출력을 정확성에 대해 확인하지 않고 있다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Input to and output from the computer, related systems of formulas and records or data are not checked for accuracy."
+    },
+    {
      "finding_id": "finding-89635e661519c25e8b5e95d5",
      "text_ko": "시험 방법의 정확성, 민감도, 특이성 및 재현성은 확립되거나 문서화되지 않았다.",
      "category_label_ko": "시험실/품질관리",
@@ -75907,10 +76457,22 @@
      "text_orig": "Laboratory controls do not include the establishment of scientific.ally sound and appropriate specifications and test procedures designed to assure that drug product containers, closures and drug products conform to appropriate standards of identity, strength, quality and purity."
     },
     {
+     "finding_id": "finding-d935478daf80f3c58486a3d8",
+     "text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화되어 있지 않고 준수되지도 않는다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written and followed."
+    },
+    {
      "finding_id": "finding-e55958f4357ac74397f4543a",
      "text_ko": "품질관리부서(quality control unit)에 적용되는 책임과 절차가 문서화되어 있지 않거나 완전히 준수되지 않았다.",
      "category_label_ko": "품질부서 관리감독",
      "text_orig": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed."
+    },
+    {
+     "finding_id": "finding-ffe7da2b1b8a76a19d3c185a",
+     "text_ko": "유통용 의약품의 시험 및 출하에, 출하 전에 최종 규격과 각 유효성분의 확인 및 함량에 적합한지를 판정하는 적절한 시험실 시험이 포함되어 있지 않다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications and identity and strength of each active ingredient prior to release."
     }
    ],
    "inspector_names": [
@@ -78183,6 +78745,7 @@
    "evidence_url": "https://www.fda.gov/media/180707/download",
    "categories": [
     "무균보증/무균공정",
+    "품질부서 관리감독",
     "규제보고/변경관리",
     "원자재/공급업체 관리"
    ],
@@ -78192,6 +78755,12 @@
      "text_ko": "무균으로 표방되는 의약품의 미생물 오염 방지를 위한 절차에 무균공정(aseptic process)의 적절한 밸리데이션이 포함되어 있지 않았다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic process."
+    },
+    {
+     "finding_id": "finding-102b08f0287a84bd04d6b9c3",
+     "text_ko": "품질관리부서가 수행하는 검체채취 및 시험의 적합기준이, 의약품 배치를 승인하고 출하하기 위한 조건으로서 각 해당 규격과 적절한 통계적 품질관리 기준에 적합함을 보장하기에 적절하지 않다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet each appropriate specification and appropriate statistical quality control criteria as a condition for their approval and release."
     },
     {
      "finding_id": "finding-99e2e93c3b5b269ef0696b84",
@@ -78354,6 +78923,7 @@
     "안정성/보관",
     "일탈/CAPA/조사",
     "설비/시설",
+    "원자재/공급업체 관리",
     "무균보증/무균공정",
     "공정밸리데이션",
     "컴퓨터화시스템"
@@ -78378,10 +78948,22 @@
      "text_orig": "There are multiple deviations (>10) regarding exceeding hold times in drug product manufacturing."
     },
     {
+     "finding_id": "finding-3f046065c1282eb186fde061",
+     "text_ko": "설명되지 않은 불일치 또는 규격 부적합에 대한 조사가 철저하지 않았고, 그 불일치 또는 부적합과 연관되었을 수 있는 다른 배치로 확대되지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "Investigations of an unexplained discrepancy or a failure to meet a specification were not thorough and did not extend to other batches that may have been associated with the discrepancy or failure."
+    },
+    {
      "finding_id": "finding-616e590ce35a59a6569f704e",
      "text_ko": "생산 감독자에게 [<6TT-4] 무결성 시험 설비에서 결과를 삭제할 수 있는 접근권한이 부여된다.",
      "category_label_ko": "설비/시설",
      "text_orig": "Production supervisors are given access to delete results in the [ <6TT-4jntegrity testing equipment."
+    },
+    {
+     "finding_id": "finding-772a84c332cb2b948be3e28d",
+     "text_ko": "cGMP 자재의 표시가 표시된 자재를 식별하기에 적절하지 않다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "Labeling of cGMP materials is not adequate to identify labeled material."
     },
     {
      "finding_id": "finding-8554d7ca779fb65df1b600f4",
@@ -79388,6 +79970,7 @@
     "무균보증/무균공정",
     "표시/포장",
     "공정밸리데이션",
+    "일탈/CAPA/조사",
     "교육/작업자",
     "문서화/기록관리",
     "불만/회수"
@@ -79442,6 +80025,12 @@
      "text_orig": "Routine calibration of automatic, mechanical and electronic equipment is not performed according to a written program designed to assure proper performance."
     },
     {
+     "finding_id": "finding-897010cbd3569fe555936870",
+     "text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed."
+    },
+    {
      "finding_id": "finding-8d2e1e4f82d516ffacdd167b",
      "text_ko": "의약품 제조 및 가공에 종사하는 직원이 배정된 기능을 수행하는 데 필요한 교육을 받지 못했다.",
      "category_label_ko": "교육/작업자",
@@ -79489,6 +80078,7 @@
    "evidence_url": "https://www.fda.gov/media/182539/download",
    "categories": [
     "무균보증/무균공정",
+    "공정밸리데이션",
     "문서화/기록관리",
     "컴퓨터화시스템",
     "일탈/CAPA/조사",
@@ -79500,6 +80090,12 @@
      "text_ko": "무균으로 표방되는 의약품의 미생물 오염 방지를 위한 절차에 무균공정(aseptic process)의 적절한 밸리데이션이 포함되어 있지 않았다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Procedures designed to prevent microbiological contamination of diug products purpo1iing to be sterile did not include adequate validation of the aseptic process."
+    },
+    {
+     "finding_id": "finding-11bdc932d54fa4baeea9d34d",
+     "text_ko": "귀사는 의약품이 표방하거나 표시하는 확인, 함량, 순도 및 품질을 갖추도록 보장하기 위한 생산 및 공정 관리의 적절한 서면 절차를 수립하지 않았다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Your firm failed to establish adequate written procedures for production and process controls designed to assure that the drug products have the identity, strength, purity, and quality that they are purported or represented to possess."
     },
     {
      "finding_id": "finding-3c2e494c302edd394d29464a",
@@ -79539,7 +80135,10 @@
     }
    ],
    "inspector_names": [
-    "Paranthaman Senthamarai Kannan"
+    "Paranthaman Senthamarai Kannan",
+    "Jeffrey P. Raimondi",
+    "Senthamarai Kannan",
+    "Sandra A. Boyd"
    ]
   },
   {
@@ -79691,6 +80290,7 @@
     "기타 품질시스템",
     "설비/시설",
     "문서화/기록관리",
+    "품질부서 관리감독",
     "원자재/공급업체 관리",
     "시험실/품질관리",
     "공정밸리데이션"
@@ -79734,6 +80334,15 @@
      "cfr_refs": [
       "21 CFR 820.30(b)",
       "21 CFR 820.30(d)"
+     ]
+    },
+    {
+     "finding_id": "finding-c4d8e41ba5d0e1a82c6be8d4",
+     "text_ko": "(품질시스템) 품질관리부서에 적용되는 책임과 절차를 완전히 준수하지 않고 있다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "(Quality System) The responsibilities and procedures applicable to the quality control unit are not fully followed.",
+     "cfr_refs": [
+      "21 CFR 211.22(d)"
      ]
     },
     {
@@ -80894,6 +81503,45 @@
    ]
   },
   {
+   "document_id": "fda483-185102",
+   "slug": "fda483-185102",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Zhejiang Tianyu Pharmaceutical Co. Ltd.",
+   "firm_key": "zhejiang tianyu pharmaceutical",
+   "published_date": "2025-01-14",
+   "inspection_date": "2022-03-04",
+   "evidence_url": "https://www.fda.gov/media/185102/download",
+   "categories": [
+    "설비/시설",
+    "일탈/CAPA/조사"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-192b6c7ab77c55f99128b832",
+     "text_ko": "(시설 및 설비 시스템) 의약품의 안전성, 확인, 함량(strength), 품질 또는 순도를 변화시킬 수 있는 오염을 방지하기 위해 설비 및 기구를 적절한 간격으로 청소하거나 유지관리하지 않았다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "(Facilities and Equipment System) Equipment and utensils are not cleaned or maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product."
+    },
+    {
+     "finding_id": "finding-ca97342143afc7e5b6457fc3",
+     "text_ko": "(품질시스템) 배치의 유통 여부와 관계없이, 설명되지 않은 불일치 또는 원료의 규격 부적합을 철저히 검토하지 않고 철저히 조사해야 하는데도 그렇게 하지 않고 있다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "(Quality System) There is a failure to thoroughly review any unexplained discrepancy or any of its components to meet any of its specifications shall be thoroughly investigated, whether or not the batch has been already distributed."
+    },
+    {
+     "finding_id": "finding-daffb99a56c892e85b4ba6e4",
+     "text_ko": "(Quality System) 귀사는 특정 실패 또는 deviation과 관련되었을 수 있는 다른 batch까지 조사를 확대하지 못했다. 구체적으로 2020년 7월 귀사는 고객 중 한 곳으로부터 귀사 공정이 •H•J를 생성할 가능성을 평가해 달라는 통지를 받았다. 귀사 조사에서 l'> impurity가 l'll'l API에 귀사가 설정한 ppm 규격보다 높은 양으로 존재하는 것으로 확인되었다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "(Quality System) Your firm fa.iled to extend investigations to other batches that may have been associated with a specific failure or dev iation, Specifically, On July 2020, your firm received a notification_frorn onP of your customers, requesting your firm to evaluate the 1 possibility your Qrocess may producl(' •H•J In your firm 's investigation, it was identified thatl'> imRurity is present 111 l'll'l A Pl in amounts higher than the specification l'll'l est~\\i)tish I y your firm of ppm."
+    }
+   ],
+   "inspector_names": [
+    "Marcus Ray",
+    "Dennis Cantellops"
+   ]
+  },
+  {
    "document_id": "fda483-185187",
    "slug": "fda483-185187",
    "agency": "FDA",
@@ -81879,9 +82527,9 @@
    "evidence_url": "https://www.fda.gov/media/185507/download",
    "categories": [
     "문서화/기록관리",
+    "설비/시설",
     "시험실/품질관리",
     "일탈/CAPA/조사",
-    "설비/시설",
     "품질부서 관리감독"
    ],
    "findings": [
@@ -81890,6 +82538,12 @@
      "text_ko": "마스터 배치 생산 기록에는 개별 공정 단계 및/또는 전체 공정에서 중간체와 원료의약품(API)의 품질이 충족되도록 보장하기 위한 수립된 시간 한계와 상세한 생산 지침이 없습니다.",
      "category_label_ko": "문서화/기록관리",
      "text_orig": "The master batch production record lacks an established time limits and detailed production instructions to ensure 1he quality of intermediates and AP[s are met for individual processing steps and/or total process."
+    },
+    {
+     "finding_id": "finding-5377ad03efbae3e699f52b93",
+     "text_ko": "중간체와 API의 제조에 사용하는 설비는 의약품의 안전성, 동일성, 함량, 품질 및 순도를 변화시키는 오염을 방지하도록 양호한 상태로 수리·유지해야 한다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment used in the manufacture of intermediates and APls should be maintained in a good state of repair t prevent contamination that would alter the safety, identity, strength, quality and purity of the drug product."
     },
     {
      "finding_id": "finding-77258c426e8ea58e92a56056",
@@ -82398,6 +83052,7 @@
     "품질부서 관리감독",
     "설비/시설",
     "일탈/CAPA/조사",
+    "원자재/공급업체 관리",
     "불만/회수",
     "문서화/기록관리"
    ],
@@ -82419,6 +83074,12 @@
      "text_ko": "원료의약품(API)에 대한 조사 서면 기록에 후속 조치가 포함되어 있지 않습니다.",
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "Written records of investigation of an active pharmaceutical ingredient (API) do not include follow-up."
+    },
+    {
+     "finding_id": "finding-ba7a0c15dfe0bb558385fb5e",
+     "text_ko": "원료, 주요 출발물질, API 용기 및 마개를 항상 오염을 방지하고 각 유효성분의 확인 및 함량에 만족스럽게 적합하도록 보장하는 방식으로 취급·보관하지 않고 있다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "There is a failure to handle and store components, key starting materials, API containers, and closures at all times in a manner to prevent contamination and ensure satisfactory conformance to the identity and strength of each active ingredient."
     },
     {
      "finding_id": "finding-bb506369fc1cf38546f08f01",
@@ -82809,6 +83470,52 @@
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Established test procedures and laborato1y control mechanisms are not followed and documented at the time ofperfo1mance."
     }
+   ]
+  },
+  {
+   "document_id": "fda483-185938",
+   "slug": "fda483-185938",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "UCB Pharma SA",
+   "firm_key": "ucb pharma",
+   "published_date": "2025-03-24",
+   "inspection_date": "2022-02-04",
+   "evidence_url": "https://www.fda.gov/media/185938/download",
+   "categories": [
+    "기타 품질시스템",
+    "공정밸리데이션",
+    "설비/시설"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-8bbd7e76d8905986a084af9b",
+     "text_ko": "유틸리티의 설계가 적절하지 않다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "A utility is of inadequate design."
+    },
+    {
+     "finding_id": "finding-92d7fab764a2e1c3ea3a4b56",
+     "text_ko": "공정 중 자재와 의약품의 특성에 변동을 일으킬 수 있는 제조 공정의 산출물을 모니터링하는 관리 절차를 수립하지 않았다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Control procedures are not established which monitor the output of those manufacturing processes that may be responsible for causing variability in the characteristic of in-process material and the drug product."
+    },
+    {
+     "finding_id": "finding-ad288a6859972e96f106bc1a",
+     "text_ko": "귀사가 제조하는 의약품이 표방하거나 표시하는 확인, 함량, 품질 및 순도를 갖추도록 보장하기 위한 공정 관리를 수립하지 않았다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Failure to establish process controls designed to assure that the drug product you manufacture has the identity, strength, quality, and purity that it purports or is represented to posses."
+    },
+    {
+     "finding_id": "finding-bfaf50f016d92a1bf05385ca",
+     "text_ko": "시설이 적절히 유지관리되지 않는다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "A facility is not adequately maintained."
+    }
+   ],
+   "inspector_names": [
+    "Wayne Seifert",
+    "Roger Zabinski"
    ]
   },
   {
@@ -83617,6 +84324,7 @@
    "evidence_url": "https://www.fda.gov/media/186642/download",
    "categories": [
     "무균보증/무균공정",
+    "일탈/CAPA/조사",
     "공정밸리데이션",
     "품질부서 관리감독",
     "시험실/품질관리",
@@ -83634,6 +84342,12 @@
      "text_ko": "무균공정 구역에서 무균 조건을 관리하는 데 사용되는 설비의 유지관리 시스템이 미흡하다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions."
+    },
+    {
+     "finding_id": "finding-676730c4d441b44a45bffb63",
+     "text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치 또는 배치나 그 원료의 규격 부적합을 철저히 검토하지 않고 있다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "There is a failure to thoroughly review any unexplained discrepancy or the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed."
     },
     {
      "finding_id": "finding-89044e62a69eddb54cdb590b",
@@ -83941,6 +84655,12 @@
      "text_orig": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed."
     },
     {
+     "finding_id": "finding-1b3a66460dcfd1c4d47ac113",
+     "text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화되어 있지 않고 준수되지도 않는다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written and followed."
+    },
+    {
      "finding_id": "finding-2a17ccbb34aae5a9f678110f",
      "text_ko": "무균공정(aseptic processing) 구역에는 무균 조건(aseptic conditions)을 제어하는 ​​데 사용되는 설비를 유지하기 위한 시스템이 부족했다.",
      "category_label_ko": "무균보증/무균공정",
@@ -84121,8 +84841,8 @@
     "원자재/공급업체 관리",
     "설비/시설",
     "기타 품질시스템",
-    "무균보증/무균공정",
     "시험실/품질관리",
+    "무균보증/무균공정",
     "문서화/기록관리",
     "불만/회수"
    ],
@@ -84144,6 +84864,12 @@
      "text_ko": "통계적 품질관리 기준에 적절한 합격 수준과 불합격 수준이 포함되어 있지 않았다.",
      "category_label_ko": "기타 품질시스템",
      "text_orig": "The statistical qualit)· control criteria fail to include appropriate acceptance levels and rejection levels."
+    },
+    {
+     "finding_id": "finding-4d8dc0829859643b4413111d",
+     "text_ko": "허용되는 통계적 절차로 선정한 의약품의 대표 검체 로트 또는 배치의 보관용 검체를 최소 연 1회 외관검사하여 변질 징후를 확인하지 않고 있다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration."
     },
     {
      "finding_id": "finding-5dea90b14d9ef937f4588c7b",
@@ -84751,6 +85477,7 @@
     "교육/작업자",
     "시험실/품질관리",
     "무균보증/무균공정",
+    "설비/시설",
     "안정성/보관"
    ],
    "findings": [
@@ -84785,6 +85512,12 @@
      "text_orig": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications prior to release."
     },
     {
+     "finding_id": "finding-95b19fb30e613801ad329ef4",
+     "text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use."
+    },
+    {
      "finding_id": "finding-b4b3b53bf4fb70d7ed16d9e2",
      "text_ko": "완제의약품에 대한 서면 안정성 프로그램에는 특정 시험 방법이 포함되어 있지 않았다.",
      "category_label_ko": "시험실/품질관리",
@@ -84812,11 +85545,17 @@
    "inspection_date": "2025-08-08",
    "evidence_url": "https://www.fda.gov/media/188426/download",
    "categories": [
+    "무균보증/무균공정",
     "설비/시설",
-    "공정밸리데이션",
-    "무균보증/무균공정"
+    "공정밸리데이션"
    ],
    "findings": [
+    {
+     "finding_id": "finding-1705d00eea92186ecd91f5e7",
+     "text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립되어 있지 않다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established."
+    },
     {
      "finding_id": "finding-3f049bab7810ce72b8c9a057",
      "text_ko": "의약품의 안전성, 확인(identity), 함량(strength), 품질 또는 순도를 변화시킬 수 있는 오염을 방지하기 위해 장비 및 도구를 적절한 간격으로 세척, 유지 관리 및 위생 처리하지 않았다.",
@@ -85868,6 +86607,12 @@
      "text_ko": "품질관리부서에 적용되는 책임과 절차가 문서화되어 있지 않고 완전히 준수되지 않았다.",
      "category_label_ko": "품질부서 관리감독",
      "text_orig": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed."
+    },
+    {
+     "finding_id": "finding-7390cc6ee62be1b8a8e120aa",
+     "text_ko": "설비의 세척 및 유지관리에 관한 문서화된 절차를 적절히 밸리데이션하지 않았다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Failure to adequately validate written procedures for the cleaning and maintenance of equipment."
     },
     {
      "finding_id": "finding-beb34d3173a549729c085158",
@@ -95667,12 +96412,20 @@
    "inspection_date": "2026-08-18",
    "evidence_url": "https://www.fda.gov/media/195190/download",
    "categories": [
+    "무균보증/무균공정",
     "시험실/품질관리",
     "품질부서 관리감독",
     "일탈/CAPA/조사",
-    "공정밸리데이션"
+    "공정밸리데이션",
+    "설비/시설"
    ],
    "findings": [
+    {
+     "finding_id": "finding-2912940532056faa9dbece30",
+     "text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차에 무균 공정과 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic and sterilization process."
+    },
     {
      "finding_id": "finding-715a8bde0092acb7c6668465",
      "text_ko": "시험실 관리에 원료 및 의약품이 확인(identity), 함량(strength), 품질, 순도에 관한 적절한 기준에 부합하도록 보증하기 위해 설계된, 과학적으로 타당하고 적절한 규격 및 시험 절차의 수립이 포함되어 있지 않았다.",
@@ -95696,12 +96449,18 @@
      "text_ko": "귀사는 의약품이 표방하거나 표시된 확인(identity), 함량(strength), 순도, 품질을 갖추도록 보증하기 위해 설계된 생산 및 공정 관리에 관한 서면 절차를 수립하지 않았다.",
      "category_label_ko": "공정밸리데이션",
      "text_orig": "Your firm failed to establish written procedures for production and process controls designed to assure that the drug products have the identity, strength, purity, and quality that they are purported or represented to possess."
+    },
+    {
+     "finding_id": "finding-eb024c647f5cc8b1af775c75",
+     "text_ko": "의약품의 제조, 가공, 포장, 보관에 사용하는 설비가 의도한 용도의 작업이 원활하도록 적절히 설계되어 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use."
     }
    ],
    "inspector_names": [
-    "Simone E. Pitts",
+    "Annet R. Rajan",
     "Lucila B. Nwatu",
-    "Annet R. Rajan"
+    "Simone E. Pitts"
    ]
   },
   {
@@ -99641,6 +100400,7 @@
    "evidence_url": "https://www.fda.gov/media/195473/download",
    "categories": [
     "공정밸리데이션",
+    "오염/교차오염 관리",
     "일탈/CAPA/조사",
     "설비/시설",
     "기타 품질시스템",
@@ -99652,6 +100412,12 @@
      "text_ko": "공정 관리(process control)가 밸리데이션된 제조 공정에 근거하여 수립되지 않았다.",
      "category_label_ko": "공정밸리데이션",
      "text_orig": "Process controls are not established from validated manufacturing processes."
+    },
+    {
+     "finding_id": "finding-12537fd051b941900bb1d386",
+     "text_ko": "미생물 오염을 모니터링하도록 설계한 절차가 수립되어 있지 않다.",
+     "category_label_ko": "오염/교차오염 관리",
+     "text_orig": "Procedures designed to monitor microbiological contamination are not established."
     },
     {
      "finding_id": "finding-1e6261a695a15d2c42dbbf9f",
@@ -101494,6 +102260,7 @@
    "evidence_url": "https://www.fda.gov/media/195591/download",
    "categories": [
     "설비/시설",
+    "공정밸리데이션",
     "환경모니터링",
     "표시/포장",
     "일탈/CAPA/조사",
@@ -101505,6 +102272,15 @@
      "text_ko": "AVANCE 제조에 사용하는 제조 건물에 오염을 방지하기 위한 적절한 관리수단이 없다.",
      "category_label_ko": "설비/시설",
      "text_orig": "Manufacturing building used in the manufacture ofAVANCE does not have the adequate controls to prevent contamination."
+    },
+    {
+     "finding_id": "finding-342eb4c6ff2bb9aa5825ed20",
+     "text_ko": "AVANCE 완제의약품이 표방하거나 표시한 확인, 함량, 품질 및 순도를 갖추도록 보증하는 생산 및 공정 관리의 문서화된 절차가 부적절하거나 수립되어 있지 않다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Written procedures for production and process control are inadequate or not established to assure that the AVANCE drug product has the identity, strength, quality, and purity that it purports or is represented to possess.",
+     "cfr_refs": [
+      "section 7"
+     ]
     },
     {
      "finding_id": "finding-3c95adcc9444ca85b6c1c906",
@@ -102570,6 +103346,46 @@
    ],
    "inspector_names": [
     "Shafig Ahadi"
+   ]
+  },
+  {
+   "document_id": "fda483-195644",
+   "slug": "fda483-195644",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "KEDPLASMA LLC",
+   "firm_key": "kedplasma",
+   "published_date": "2026-10-19",
+   "inspection_date": "2019-03-21",
+   "evidence_url": "https://www.fda.gov/media/195644/download",
+   "categories": [
+    "기타 품질시스템",
+    "문서화/기록관리"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-8e2246d4c504233f34e71585",
+     "text_ko": "수혈전파성 감염 관련 검사에서 감염 증거가 나와 헌혈이 보류된 공여자에게, 보류의 근거가 된 모든 검사 결과를 통지하려는 합당한 시도를 항상 하는 것은 아니다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "The firm does not always make reasonable attempts to notify donors who are deferred based on the results of tests for evidence of infection with a relevant transfusion transmissible infection ofall the results of the tests that were the basis for deferral."
+    },
+    {
+     "finding_id": "finding-c93b14e17ceb7ce4820721f3",
+     "text_ko": "반응성(reactive) 단위 79개 중 4개(아래 기술)를 SOP에 따라 선별 제외(cull) 및 재분류하지 않았다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "that 4 of 79 reactive units (described below) had not been culled and reclassed according to the SOP."
+    },
+    {
+     "finding_id": "finding-ea54dbe15eb9ea585c19c13a",
+     "text_ko": "해당 업체는 Source Plasma 제조의 모든 단계와 GMP 관련 기록 관리에 대해 서면 표준작업절차(SOP)를 항상 준수하지는 않는다.",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "The firm does not always follow their written standard operating procedures for all steps in the manufacture of Source Plasma and for recordkeeping related to good manufacturing practices."
+    }
+   ],
+   "inspector_names": [
+    "Judy Ellen Ciaraldi",
+    "Christopher Cox",
+    "Cordelia J. Brammer"
    ]
   },
   {
@@ -103678,6 +104494,46 @@
    ]
   },
   {
+   "document_id": "fda483-196259",
+   "slug": "fda483-196259",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "Bora Pharmaceutical Laboratories Inc Zhongli Plant",
+   "firm_key": "bora pharmaceutical laboratories zhongli plant",
+   "published_date": "2026-11-12",
+   "inspection_date": "2026-03-27",
+   "evidence_url": "https://www.fda.gov/media/196259/download",
+   "categories": [
+    "일탈/CAPA/조사",
+    "컴퓨터화시스템",
+    "품질부서 관리감독"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-03d4c721b01129704d685a8c",
+     "text_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치와 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its omponents to meet any of its specifications whether or not the batch has been already distributed."
+    },
+    {
+     "finding_id": "finding-3d32ce2a8971ecf7da50ff37",
+     "text_ko": "마스터 생산·관리 기록이나 그 밖의 기록을 권한 있는 인원만 변경하도록 보증하는 컴퓨터 또는 관련 시스템의 적절한 관리가 이루어지지 않고 있다.",
+     "category_label_ko": "컴퓨터화시스템",
+     "text_orig": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel."
+    },
+    {
+     "finding_id": "finding-c75251888c8c94ac03cb2e4b",
+     "text_ko": "품질관리부서에 적용되는 책임과 절차가 충분히 이행되지 않았다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "e responsibilities and procedures applicable to the quality control unit are not fully followed."
+    }
+   ],
+   "inspector_names": [
+    "Khoa Nathan V. Tran",
+    "Anney Lin"
+   ]
+  },
+  {
    "document_id": "fda483-196260",
    "slug": "fda483-196260",
    "agency": "FDA",
@@ -104109,6 +104965,7 @@
    "evidence_url": "https://www.fda.gov/media/196274/download",
    "categories": [
     "설비/시설",
+    "환경모니터링",
     "기타 품질시스템",
     "오염/교차오염 관리",
     "원자재/공급업체 관리"
@@ -104119,6 +104976,12 @@
      "text_ko": "문서화된 절차서 Gauge and Calibration Management(SOP 03-103, 버전 02, 시행일 7/20/15)에 중량·계량 작업 시 저울을 어디에 두어야 하는지에 대한 적절한 지침이 포함되어 있지 않았다.",
      "category_label_ko": "설비/시설",
      "text_orig": "The written procedure, Gauge and Calibration Management, SOP 03-103, version 02, effective date 7/20/15, did not include adequate instructions regarding where a balance should be placed for weighing and measuring operations."
+    },
+    {
+     "finding_id": "finding-045ef101ae0683931e8a17f6",
+     "text_ko": "[redacted] API 생산에 사용하는 [redacted] 건물을 둘러보는 동안, 귀사는 청정실용 HVAC(ID #SC-KTJ-12-01)를 비가동 중에 (판독 불가) 끈다고 설명했다.",
+     "category_label_ko": "환경모니터링",
+     "text_orig": "During our walkthrough ofthe Building®@ which is used for(4) API production, your firm explained that the HVAC, ID #SC-KTJ-12-01, for clean rooms cl ed off during non-operation."
     },
     {
      "finding_id": "finding-04e5ad19541e56a87628761f",
@@ -112092,13 +112955,13 @@
    "evidence_url": "https://www.fda.gov/media/70275/download",
    "categories": [
     "무균보증/무균공정",
+    "기타 품질시스템",
     "밸리데이션/적격성평가",
     "안정성/보관",
     "컴퓨터화시스템",
     "오염/교차오염 관리",
     "설비/시설",
     "불만/회수",
-    "기타 품질시스템",
     "품질부서 관리감독",
     "원자재/공급업체 관리"
    ],
@@ -112129,6 +112992,18 @@
      "text_ko": "무균 인플루엔자 벌크 농축 탱크의 벤트 필터와 Ge 조제 사이펀 장치의 벤트 필터에 대해 무결성 시험이 실시되지 않습니다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Vent filters on the de sterile influenza bulk concentrate tank, and onthe Ge dispensing siphon unit are not integrity tested."
+    },
+    {
+     "finding_id": "finding-3c493ced3ba6c12b39300a67",
+     "text_ko": "다음은 4/19/06에 A/Wisconsin 인플루엔자 농축액 로트 U08182를 여과하는 동안 관찰한 사항이다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "The following was observed on 4/19/06 during filtration ofA/Wisconsin influenza concentrate lot U08182."
+    },
+    {
+     "finding_id": "finding-45d4456efcd68d0fd1a59c3c",
+     "text_ko": "외관검사 관행과 관련한 사항:",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Regarding visual inspection practices:"
     },
     {
      "finding_id": "finding-46b50cfb82c0e994e202f397",
@@ -112781,6 +113656,12 @@
      "text_orig": "SOP #009138 “GMP Computer Systems and Purchased Automated Systems in Quality Control Laboratories (FDA-Regulated)” establish validation requirements for GMP computer systems."
     },
     {
+     "finding_id": "finding-0f303d90e7ed43ad1f0e1c2c",
+     "text_ko": "AHU 옆 모니터링 패널 안에 마그네헬릭 차압계가 있다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "There is a magnehelic gauge inside the monitoring panel that is next to the AHU(s)."
+    },
+    {
      "finding_id": "finding-13bab4a6d0490358515cc579",
      "text_ko": "AHU 도면 또는 준공 도면에 대해 문서화한 기록이 없다.",
      "category_label_ko": "기타 품질시스템",
@@ -112803,6 +113684,12 @@
      "text_ko": "직원이 무균 가운에 동결건조 분말이 묻은 상태일 때 다른 무균 충전 라인 및/또는 제품의 교차오염을 방지하기 위한 제한사항을 설명하는 확립된 서면 절차가 없습니다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "There is no established written procedure to describe restrictions to prevent cross ; contamination of other aseptic filling lines and/or products when employees have a lyophilized powder on their aseptic gown attire."
+    },
+    {
+     "finding_id": "finding-2d21cdd9b76ff412d497c2e2",
+     "text_ko": "수계 시스템을 나타낸 청사진 형식의 도면(1989년자)이 AHU 한 대 옆 작업대에서 발견되었다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "There are blueprint type diagrams (dated 1989) illustrating the water system that were discovered in a worktable that is next to one ofthe AHUs."
     },
     {
      "finding_id": "finding-31cc6a12a8773bfc263df71c",
@@ -112835,6 +113722,12 @@
      "text_orig": "In the event that aseptic fill room operators leave the filling areas they are required to re-gown into the appropriate clean room attire prior to returning to the aseptic filling areas."
     },
     {
+     "finding_id": "finding-5b608bc3b7ddf461f2ae5088",
+     "text_ko": "무균 충전 작업에 Class 100 조건을 공급하는 층류 캐비닛을 포함하여, 제조 구역에서 사용하는 층류 캐비닛에 합성 여재 패드(파란색 프리필터)가 설치되어 있다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "There areBREE syninctic media pads (blue color pre-filters) that are installed with the laminar airflow cabinets that are used within the manufacturing areas that include ‘the airflow cabinets that are used to supply Class 100 conditions for the aseptic filling operations."
+    },
+    {
      "finding_id": "finding-5ffee82c448c396c177808c6",
      "text_ko": "제조 구역 사전 가운착용실에 들어가기 전 인력은 노란색 신발 덮개를 착용해야 합니다.",
      "category_label_ko": "기타 품질시스템",
@@ -112865,6 +113758,12 @@
      "text_orig": "The Air Handling Unit(AHU) As-Build drawings document specific pre-filter forthe =| air tbat supplies the various xooms and ultimately theHEPA filters."
     },
     {
+     "finding_id": "finding-7df6c6220900f7008de092a7",
+     "text_ko": "귀사의 미생물학적 밀봉 완전성 시험 연구 데이터는 배양 후 미생물 증식 여부를 검사한 바이알 수를 밝히지 않고 있다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "The data for the firm’s microbiological seal integrity test study does not identify the number ofvials inspected for microbial growth after incubation."
+    },
+    {
      "finding_id": "finding-7f6ee5c7b8feba1d687d0ef6",
      "text_ko": "“Ready To Use” 마개의 멸균 이송에 대한 회사 절차(또는 관련 문서)에 이송 조건 요건에 관한 조항이 포함되어 있지 않습니다.",
      "category_label_ko": "무균보증/무균공정",
@@ -112881,6 +113780,12 @@
      "text_ko": "ATCC 배양 지수, 재고 중인 ATCC 동결건조 배양물 종자배양 목록, 부서 동결건조 재고 및 질소 탱크 재고 목록이 포함된 재고 대장이 있다.",
      "category_label_ko": "기타 품질시스템",
      "text_orig": "There is an inventory logbook that contains a ATCC culture index, Seed Culture List ATCC Lyophilized Cultures in Stock, Department Lyo’s in Stock, and Nitrogen Tank | ; Inventory list."
+    },
+    {
+     "finding_id": "finding-a8afed6b47f3fa7b546f8c82",
+     "text_ko": "무균 충전 제품을 (판독 불가) 생산하는 동안 사용하는 마개 체결기의 셋업에 관한 절차가 없다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "No procedure exists for the firm’s set up of stoppering machines used during f production of aseptically filled products."
     },
     {
      "finding_id": "finding-aa636530dc97790a8ca5473c",
@@ -112953,6 +113858,12 @@
      "text_ko": "환경모니터링(EM) 프로그램에는 효모 또는 곰팡이 오염물의 증식에 최적인 미생물 성장 배지 사용이 포함되어 있지 않다.",
      "category_label_ko": "환경모니터링",
      "text_orig": "The Environmental Monitoring (EM) Program does not include the use of microbial growth media that is optimum for the propagation of yeast or mold contaminates."
+    },
+    {
+     "finding_id": "finding-d6de1ebc66de41a46755a5ba",
+     "text_ko": "일상 적재 구성이 밸리데이션된 적재 구성에 부합하고 이를 초과하지 않도록 보장하기 위한, 아이솔레이터의 허용 가능한 설비 적재 구성을 기술한 문서화된 절차가 수립되어 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "There is no established written procedure to describe the acceptable equipment load configurations for the isolators in order to assure that the routine load configurations conform to, and do not exceed, the validated load configurations."
     },
     {
      "finding_id": "finding-e2eddf47423cd9d53eac603d",
@@ -113793,6 +114704,12 @@
      "text_orig": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile are not established and written."
     },
     {
+     "finding_id": "finding-4dbebd654d0d33b6c7de8f25",
+     "text_ko": "배치를 출하 또는 유통하기 전에, 수립·승인된 모든 문서화된 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산·관리 기록 검토가 이루어지지 않는다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "Drug product production and control records, are not reviewed by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed."
+    },
+    {
      "finding_id": "finding-525e053e44e63c583b34e2ab",
      "text_ko": "유통을 위한 의약품의 시험 및 출하는 출하 전 최종 규격(specifications)에 대한 적합성 여부를 확인하는 적절한 실험실적 판정을 포함하지 않았다.",
      "category_label_ko": "기타 품질시스템",
@@ -113815,6 +114732,12 @@
      "text_ko": "품질관리부서(quality control unit)가 수행하는 샘플링 및 시험의 acceptance criteria가 의약품 batch의 승인 및 출하 조건으로 적절한 statistical quality control criteria를 충족함을 보증하기에 적절하지 않았다.",
      "category_label_ko": "품질부서 관리감독",
      "text_orig": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet appropriate statistical quality control criterla as a condition for their approval and release."
+    },
+    {
+     "finding_id": "finding-a01f900a5478025234f303a9",
+     "text_ko": "설비의 세척 및 소독에 관한 기록을 보관하지 않는다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Records are not kept for the cleaning and sanitizing ofequipment."
     },
     {
      "finding_id": "finding-aadae9f4f524719c5ccdb35f",
@@ -114176,6 +115099,12 @@
      "text_orig": "Our review of deviations from 1/1/02 to 6/17/02 during this inspection revealed failure to follow procedures or properly quarantining unsuitable products identified through the MRB in at least 17 deviations and at least 35 deviations when products were not properly quarantined when post donation information was received or BDRs were incomplete."
     },
     {
+     "finding_id": "finding-39b4362611456b650f8896b1",
+     "text_ko": "BHQ가 공여자 등록 중 데이터 입력 인원이 잘못된 공여자를 선택하지 않도록 시행한 시정조치는 항상 효과적이지는 않다. BHQ가 2000년 6월에 BSD를 기준으로 공여자 등록 컴퓨터 기록을 감독자가 검토하도록 하고, 2001년 1월에 NBCS 버전 WES AG를 배포하면서 성, 사회보장번호, 생년월일, 성별이 정확히 일치하면 입력란이 자동으로 채워지도록 개선한 뒤에도 마찬가지였다.",
+     "category_label_ko": "교육/작업자",
+     "text_orig": "The corrective action implemented by BHQ to prevent data entry personnel from selecting the incorrect donor during donor registration is not always effective even after BHQ implemented in June 2000 a supervisory review of the donor’s registration computer record against the BSD and an enhancement in January 2001 when NBCS version WES AG as released so that it would now automatically populatey the fields when the last name, social security number, date of A birth, and sex match exactly."
+    },
+    {
      "finding_id": "finding-39c8892a07ee6a2fb0467a6f",
      "text_ko": "6/15/00부터 4/16/02까지 BHQ��s가 수행한 문제 조사와 여러 시정조치는 지역 사용자들이 왜 절차를 따르지 않았는지, 그리고 이 문제의 재발을 막기에 기존 직원 교육이 적절했는지를 다루지 않았다.",
      "category_label_ko": "일탈/CAPA/조사",
@@ -114350,6 +115279,12 @@
      "text_orig": "A review of Biological Product Deviations (those deviations which are filed with the FDA because nsuitable blood products were released) for the period 12/30/01 through 6/1/02 identified approximately 35 occurrences fin which blood products were released."
     },
     {
+     "finding_id": "finding-86f531a38c18e4a2d510da8c",
+     "text_ko": "Logan Case #268866 (11/21/00), aay Case #304800 (3/12/01), RMMM Case #325220 (5/9/01) 및 ma Case #346749 (7/13/01)에서 여러 지역이 혈장 단위가 ‘찾을 수 없음’ 상태로 남아 있는 기간에 관한 문제를 보고했다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Logan Case #268866 (11/21/00) aay Case #304800 (3/12/01), RMMM Case #325220 (5/9/01) and ma Case #346749 (7/13/01), various regions reported problems with the length of time the plasma units remain in a ‘not found” status."
+    },
+    {
      "finding_id": "finding-8a61efd7b7f371604ed80626",
      "text_ko": "2000년 9월 28일 SIPGun에 대한 검토는 2002년 2월 7일까지 완료·문서화되지 않았다.",
      "category_label_ko": "기타 품질시스템",
@@ -114434,6 +115369,12 @@
      "text_orig": "BHQ then developed a query (SIAR to determine whether any donor records had a change in their last Mame, SSN, or DOB, did not have anfiilass assertion, and was a hit with someone on the NDDR using their current record or before image record."
     },
     {
+     "finding_id": "finding-a1c266b7737b08215d1b3044",
+     "text_ko": "System Problem #580은 해당 지역이 5/10/01에 BHQ에 제출했다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "System Problem #580 was submitted to BHQ by the region on 5/10/01."
+    },
+    {
      "finding_id": "finding-a98e513ad7333a2143d9086a",
      "text_ko": "BSD 43.101M 공여자 보류 등록부는 지역이 수행해야 하는 완전한 공여자 파일 확인 절차를 포함하지 않아 부적절하다.",
      "category_label_ko": "기타 품질시스템",
@@ -114446,6 +115387,12 @@
      "text_orig": "There are no written procedures for receiving, investigating and correcting problems reported by employees ough the “ARC hotline.”"
     },
     {
+     "finding_id": "finding-b2fdf9d08d1e9ff929675270",
+     "text_ko": "2001년 5월에 BHQ의 생물의학정보 담당 인원은 NDDR 전국본을 각 지역 NDDR 사본과 비교하지 않았다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "In May 2001, BHQ'’s Biomedical Information Staff failed to perform a comparison of the national copy of ¢ NDDR against each regional copy of the NDDR."
+    },
+    {
      "finding_id": "finding-b7de9c23e8a400e5ab629ed1",
      "text_ko": "BHQ는 부적합 제품을 찾을 수 없을 때 지역 조직이 시행한 시정조치 계획은 모니터링하지 않으면서, 지역 조직이 이전에 허용 품질 한계(AQL)로 불리던 ARC가 설정한 관리 상한(UCL)을 초과할 때는 시정조치 계획을 모니터링한다.",
      "category_label_ko": "일탈/CAPA/조사",
@@ -114456,6 +115403,12 @@
      "text_ko": "2002년 7월 26일 다른 지역은 CMV 양성으로 시험된 구성품 1개가 CMV 음성으로 잘못 라벨링되어 출하된 사실을 Biological Product Deviation Report #2002-002-001618에 보고했다.",
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "On 7/26/02, another region reported in Biological Product Deviation Report #2002-002-001618 the erroneous release of one component labeled incorrectly as CMV negative when the components tested CMV positive."
+    },
+    {
+     "finding_id": "finding-b96f5e0af908d506b8284365",
+     "text_ko": "NDDR이 공여자 파일 세 건을 거부하여 11/26/01에 [redacted] 사례 #390441이 제기되었다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "[redacted] BMBecase #390441 was filed on 11/26/01 because three donor files were rejected by the NDDR."
     },
     {
      "finding_id": "finding-bae3a2079f3d564f48e746d9",
@@ -115550,6 +116503,12 @@
      "text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하기 위한 절차가 수립 및 준수되지 않았다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Procedures designed to prevent microbiological contamination ofdmg products purporting to be sterile are not established and followed."
+    },
+    {
+     "finding_id": "finding-cc2d70e1927d3e67e92fb6ff",
+     "text_ko": "승인된 신약 허가신청의 방법을 사용하면서 그 참조 방법을 변경하지 않은 경우에, 사용한 시험방법의 시험실 기록에 참조 문헌이 기재되어 있지 않다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Laboratory records ofmethods oftesting used do not provide the reference when employing me;hods in an approved new drug application and the referenced method is not modified."
     },
     {
      "finding_id": "finding-e4f4d3413abfa8b85d1329e0",
@@ -117582,6 +118541,50 @@
    ]
   },
   {
+   "document_id": "fda483-79357",
+   "slug": "fda483-79357",
+   "agency": "FDA",
+   "source": "FDA 483",
+   "firm_name": "American Red Cross Blood Services",
+   "firm_key": "american red cross blood services",
+   "published_date": "2024-01-17",
+   "inspection_date": "2015-07-10",
+   "evidence_url": "https://www.fda.gov/media/79357/download",
+   "categories": [
+    "일탈/CAPA/조사",
+    "기타 품질시스템"
+   ],
+   "findings": [
+    {
+     "finding_id": "finding-21980f8258ab6fdb27d59908",
+     "text_ko": "철저하고 신속한 조사를 수행하지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "failure to perform a thorough and prompt investigation."
+    },
+    {
+     "finding_id": "finding-d75bbdd60a17b082c0bf5b58",
+     "text_ko": "의심 제품(suspect product)에 대한 통보를 받은 후 48시간 이내에 수령자(consignee) 통지를 수행하지 못했다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Failure to perform consignee notification within 48 hoUlS ofreceiving notification ofsuspect product and ."
+    },
+    {
+     "finding_id": "finding-f389971349ff677cdfe22b6a",
+     "text_ko": "예외 보고서 __와 관련된 시정조치를 신속히 시행하지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "failure to promptly implement corrective action related to exception report__"
+    },
+    {
+     "finding_id": "finding-f6858dd864746c668f437b8a",
+     "text_ko": "문제를 식별·조사·시정하고 의심되거나 부적합한 혈액 제품을 관리하지 못했다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "Failure to identify, investigate, and correct a problem and to gain control ofsuspect or non-conforming blood products."
+    }
+   ],
+   "inspector_names": [
+    "Kelley Clark"
+   ]
+  },
+  {
    "document_id": "fda483-79376",
    "slug": "fda483-79376",
    "agency": "FDA",
@@ -118225,11 +119228,12 @@
     "오염/교차오염 관리",
     "컴퓨터화시스템",
     "표시/포장",
+    "기타 품질시스템",
+    "품질부서 관리감독",
+    "시험실/품질관리",
     "설비/시설",
     "교육/작업자",
-    "공정밸리데이션",
-    "품질부서 관리감독",
-    "시험실/품질관리"
+    "공정밸리데이션"
    ],
    "findings": [
     {
@@ -118278,6 +119282,27 @@
      "text_orig": "Strict control is not exercised over labeling issued for use in drug product labeling operations."
     },
     {
+     "finding_id": "finding-4cbb24e0c574192e3e0600b1",
+     "text_ko": "의약품 보관에 관한 절차가 준수되지 않는다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Procedures describing the warehousing ofdrug products are not followed.",
+     "cfr_refs": [
+      "section 3"
+     ]
+    },
+    {
+     "finding_id": "finding-6715343fd212bbdbed8169cb",
+     "text_ko": "품질관리부서에 적용되는 책임과 절차가 문서화되어 있지 않고 완전히 준수되지 않는다.",
+     "category_label_ko": "품질부서 관리감독",
+     "text_orig": "The responsibilities and procedures applicable to the quality control Unit are not in writing and fully followed."
+    },
+    {
+     "finding_id": "finding-72bf790edb378b5b294e3c05",
+     "text_ko": "시험방법의 정확성, 감도, 특이성 및 재현성이 확립·문서화되어 있지 않다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "The accuracy, sensitivity, specificity, and reproducibility oftest methods have not been established and documented."
+    },
+    {
      "finding_id": "finding-7ad566d44183edc2aafd1ea0",
      "text_ko": "기구를 포함하여 의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비의 세척 및 유지관리에 대한 서면 절차가 준수되지 않았다.",
      "category_label_ko": "설비/시설",
@@ -118315,6 +119340,12 @@
      "cfr_refs": [
       "section 3"
      ]
+    },
+    {
+     "finding_id": "finding-b4e89313e1d1646366ba2750",
+     "text_ko": "설정된 규격을 충족하지 못한 의약품을 불합격 처리하지 않는다.",
+     "category_label_ko": "기타 품질시스템",
+     "text_orig": "Drug products failing to meet established specifications are not rejected."
     },
     {
      "finding_id": "finding-be82a1682d06dcfd5b72da7a",
@@ -120182,6 +121213,12 @@
      "text_orig": "The number of qualified personnel is inadequate to perform and supervise the manufacture processing, packing and holding of each drug product."
     },
     {
+     "finding_id": "finding-6d5369cdf659c147c101e34d",
+     "text_ko": "생산 및 공정 관리에 관한 서면 절차에서 벗어난 일탈의 타당성이 입증되지 않았다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "Deviations from written production and process control procedures are not justified."
+    },
+    {
      "finding_id": "finding-94dc755c5b0989159e0afb93",
      "text_ko": "품질관리부서에 적용되는 책임과 절차가 완전히 준수되지 않았다.",
      "category_label_ko": "품질부서 관리감독",
@@ -120206,15 +121243,28 @@
    "inspection_date": "2015-07-11",
    "evidence_url": "https://www.fda.gov/media/82832/download",
    "categories": [
+    "시험실/품질관리",
     "일탈/CAPA/조사",
     "원자재/공급업체 관리"
    ],
    "findings": [
     {
+     "finding_id": "finding-0fc9f94a581cb3305fbaa0b6",
+     "text_ko": "시험실 기록에 원본 기록의 정확성, 완전성, 설정된 기준 준수를 검토했음을 보여 주는 두 번째 사람의 이니셜이나 서명이 없다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Laboratory records do not include the initials or signature of a second person showing that the original records have been reviewed for accuracy, completeness, and compliance with established standards."
+    },
+    {
      "finding_id": "finding-176180fb8ec7927adfa169d0",
      "text_ko": "금지명령(injunction) 판결의 절차 요건에서 벗어났다.",
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "Deviation from the procedural requirements of a decree of injunction."
+    },
+    {
+     "finding_id": "finding-19680a20bf8636d3c5082250",
+     "text_ko": "추가 제조 목적의 혈액 및 혈액 성분 채취에서 따라야 할 모든 단계를 담은 서면 표준작업절차서가 항상 준수되지는 않는다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "Written standatd operating procedures including all steps to be followed in the collection of blood and blood components for further manufacturing purposes are not always followed."
     },
     {
      "finding_id": "finding-984d16e3ed35a3d10658f27c",
@@ -124736,6 +125786,12 @@
      "text_orig": "Clothing of personnel engaged in the processing of drug products is not appropriate for the duties they perform."
     },
     {
+     "finding_id": "finding-8b03a0479def61d326bcc167",
+     "text_ko": "무균 조건을 만들기 위해 실을 세척·소독하는 무균 공정 구역의 체계가 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room to produce aseptic conditions."
+    },
+    {
      "finding_id": "finding-9656f66468481b187d363adc",
      "text_ko": "마스터 생산 및 관리 기록에 완전한 제조 및 관리 지시사항이 부족했다.",
      "category_label_ko": "문서화/기록관리",
@@ -126082,6 +127138,12 @@
      "text_ko": "실험실 기록에는 원기록이 정확성, 완전성 및 확립된 기준 준수 여부에 대해 검토되었음을 보여주는 두 번째 사람의 이니셜 또는 서명이 포함되지 않았다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Laboratory records do not include the initials or signarure of a second person showing that the original records have been reviewed for accuracy, completeness, and compliance with established standards."
+    },
+    {
+     "finding_id": "finding-fdb4dd2c45ff1864884249ab",
+     "text_ko": "시험실 기록에 설정된 규격과 기준을 충족함을 보증하는 데 필요한 모든 시험, 검사, 분석(assay)에서 얻은 완전한 데이터가 담겨 있지 않다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Laboratory records do not include complete data derived from all tests, examinations and assay necessary to assure compliance with established specifications and standards."
     }
    ],
    "inspector_names": [
@@ -126100,7 +127162,8 @@
    "evidence_url": "https://www.fda.gov/media/86617/download",
    "categories": [
     "무균보증/무균공정",
-    "시험실/품질관리"
+    "시험실/품질관리",
+    "원자재/공급업체 관리"
    ],
    "findings": [
     {
@@ -126114,6 +127177,12 @@
      "text_ko": "시험실 관리에 의약품이 확인(identity), 함량(strength), 품질 및 순도에 관한 적절한 기준에 부합함을 보장하도록 설계된, 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity ."
+    },
+    {
+     "finding_id": "finding-3c7e6d789d7454065c826780",
+     "text_ko": "원료 공급업체의 시험 성적 보고서의 신뢰성 확립이 미흡하여, 시험 결과를 적절한 주기로 적절히 검증하지 않는다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "Establishment of the reliability of the component supplier's report of analyses is deficient in that the test results are not appropriately validated at appropriate intervals."
     },
     {
      "finding_id": "finding-dbbbd44067091ee0fb625b44",
@@ -127734,6 +128803,12 @@
      "text_ko": "구성품 공급업체의 시험 결과는 공급업체 분석의 신뢰성을 평가하지 않고, 각 구성품을 확립된 규격에 따라 시험하지 않은 채 수락되었다.",
      "category_label_ko": "원자재/공급업체 관리",
      "text_orig": "Test results from component suppliers are accepted without testing each component according to the established specification without evaluating the reliability of the supplier's analyses."
+    },
+    {
+     "finding_id": "finding-f4aeb0002b82d1d342cee95d",
+     "text_ko": "원료의약품 제조에 사용하는 설비의 세척 절차가 준수되지 않는다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Procedures for cleaning equipment used during the manufacturer of active pharmaceutical ingredients are no t followed."
     }
    ]
   },
@@ -128902,6 +129977,12 @@
      "text_ko": "시험방법의 정확성, 감도, 특이성 및 재현성이 확립 및 문서화되지 않았다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "The accuracy, sensitivity, specificity, and reproducibility of test methods have not been established and documented."
+    },
+    {
+     "finding_id": "finding-d50a32b688cbb16a51a4f22d",
+     "text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차에 멸균 공정의 적절한 밸리데이션이 포함되어 있지 않다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process."
     },
     {
      "finding_id": "finding-f650a980695246a936fc6d32",
@@ -131294,6 +132375,7 @@
    "inspection_date": "2015-07-23",
    "evidence_url": "https://www.fda.gov/media/89571/download",
    "categories": [
+    "일탈/CAPA/조사",
     "무균보증/무균공정",
     "설비/시설",
     "오염/교차오염 관리",
@@ -131301,6 +132383,12 @@
     "안정성/보관"
    ],
    "findings": [
+    {
+     "finding_id": "finding-025fd01a8a75840716f4eb6d",
+     "text_ko": "설명되지 않은 불일치와, 배치 또는 그 원료가 규격을 충족하지 못한 경우에 대한 조사의 서면 기록이 항상 작성되지는 않는다.",
+     "category_label_ko": "일탈/CAPA/조사",
+     "text_orig": "Written records are not always made of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications."
+    },
     {
      "finding_id": "finding-0ca6535b65a8fb48527040d8",
      "text_ko": "무균공정(aseptic processing) 구역의 환경 상태 모니터링(monitoring environmental conditions) 체계가 미흡하였다.",
@@ -131876,6 +132964,12 @@
      "text_ko": "무균 주사제를 생산하는 ISO 5/7/8 등급 구역의 소독이 충분하지 않다. 소독제를 SOP 4.001 “Environmental Monitoring & Control Procedures”에 따라 [redacted] 하지 않았고, 포자 사멸제로 지정한 소독액 [redacted]이(가) 모든 종류의 세균 포자에 대해 포자 사멸 효과가 있음을 입증하지 못했다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Your ISO 5/7/8 classified areas where sterile injectable drug products are produced are not adequately sanitized in that disinfectants are not REDACTION (b)(4) as per SOP 4.001 \"Env ironmental Monitoring & Cont rol Procedures\" and t he isinfectant solution REDACTION (b)(4) identified as your sporicidal agent has not been shown to have sporicidal activit y against all types ofbacterial spores."
+    },
+    {
+     "finding_id": "finding-088b869c829d33fbca312377",
+     "text_ko": "귀사에는 무균 주사제를 충전하기 전에 유리 바이알, 고무마개 등 모든 용기와 마개가 적절히 멸균되고 발열성물질이 제거되도록 보증하는 적절한 관리 체계가 없다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Your firm lacks an adequate control system to ensure all containers and closures such as glass vials and rubber stoppers are properly sterilized and depyrogenated prior to filling sterile injectable drug products."
     },
     {
      "finding_id": "finding-2fa0c6392a308b004dc7ed13",
@@ -133057,6 +134151,7 @@
    "categories": [
     "오염/교차오염 관리",
     "원자재/공급업체 관리",
+    "안정성/보관",
     "공정밸리데이션",
     "설비/시설",
     "무균보증/무균공정"
@@ -133075,10 +134170,22 @@
      "text_orig": "There is a fai lure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or no t the batch has been already distributed."
     },
     {
+     "finding_id": "finding-3c728f722ccedb8581e31d00",
+     "text_ko": "의약품에 사용 시점에 적용되는 확인, 함량, 품질, 순도 기준을 충족함을 보증하기 위해 적절한 안정성 데이터로 설정한 사용기한이 표시되어 있지 않다.",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "Drug products do not bear an expiration date determined by appropriate stability data to assure they meet applicable standards of identity, strength, quality and purity at the time of use."
+    },
+    {
      "finding_id": "finding-562a25768ed656489bf9dfb1",
      "text_ko": "의약품의 제조 시 필요한 각 생산 단계의 완료 시한이 적절한 경우에 설정되어 있지 않다.",
      "category_label_ko": "공정밸리데이션",
      "text_orig": "Time limits are not established when appropriate for the completion of each production phase to assure the quality of the dru g product."
+    },
+    {
+     "finding_id": "finding-581dd39d884ebf6d12aa4ce5",
+     "text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "There is no written testing program designed to assess the stability characteristics of drug products."
     },
     {
      "finding_id": "finding-58b6381b013b871bccc8b4a6",
@@ -134185,6 +135292,7 @@
    "categories": [
     "설비/시설",
     "공정밸리데이션",
+    "불만/회수",
     "원자재/공급업체 관리",
     "안정성/보관",
     "품질부서 관리감독"
@@ -134201,6 +135309,12 @@
      "text_ko": "생산 및 공정관리 업무 수행 시 문서화된 생산 및 공정관리 절차가 준수되지 않았고, 수행 시점에 문서화되지 않았다.",
      "category_label_ko": "공정밸리데이션",
      "text_orig": "Written production and process control procedures are not fo llowed in the execution of production and pr ocess control functions and documented at the time of performance."
+    },
+    {
+     "finding_id": "finding-44937b928f2c2e590e943bad",
+     "text_ko": "의약품에 관한 모든 서면·구두 불만의 처리를 규정한 절차가 준수되지 않는다.",
+     "category_label_ko": "불만/회수",
+     "text_orig": "Procedures describing the handling of all written and oral complaints regarding a drug product are not followed."
     },
     {
      "finding_id": "finding-8f2c1c33523fe7cd18ccbc16",
@@ -135222,7 +136336,10 @@
    "categories": [
     "원자재/공급업체 관리",
     "무균보증/무균공정",
-    "공정밸리데이션"
+    "안정성/보관",
+    "공정밸리데이션",
+    "시험실/품질관리",
+    "설비/시설"
    ],
    "findings": [
     {
@@ -135256,10 +136373,34 @@
      "text_orig": "Each batch ofd rug product purporting to be sterile and pyrogen-free is not laboratory tested to determine conformance to such requirements."
     },
     {
+     "finding_id": "finding-8ab70d41947eea8939e7e8c9",
+     "text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "There is no written testing program designed to assess the stability characteristics of drug products."
+    },
+    {
      "finding_id": "finding-a73614737034baee178aee0e",
      "text_ko": "의약품 품질을 보장하기 위해 각 생산 단계 완료에 적절한 시간 제한이 설정되지 않았다.",
      "category_label_ko": "공정밸리데이션",
      "text_orig": "Time lim its are not established when app ropriate for the completion ofeach production phase to assure the quality of the ¢ rug product."
+    },
+    {
+     "finding_id": "finding-ed27c6481f40ea7d4b1f9023",
+     "text_ko": "유해 미생물이 없어야 하는 의약품의 각 배치를 적절한 시험실 시험으로 시험하지 않는다. 구체적으로, 귀사는 귀사가 생산하여 유통한 무균 의약품의 어떤 완제 로트에 대해서도 무균시험이나 엔도톡신 시험을 수행하지 않았다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Each batch of drug product required to be free of objectionable microorganisms is not tested through appropriate laboratory Specifically, You did not perform sterility or endotoxin testing on any finished lots of sterile drugs produced and distributed by your firm."
+    },
+    {
+     "finding_id": "finding-eff447765a01218a82780c3c",
+     "text_ko": "유통하는 의약품의 시험 및 출하 판정에, 출하 전에 적합 여부를 시험실에서 적절히 확인하는 절차가 포함되어 있지 않다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the prior to release."
+    },
+    {
+     "finding_id": "finding-fb1e4cb5c4ba6412d7b84506",
+     "text_ko": "건물 내 원료의 흐름이 오염을 방지하도록 설계되어 있지 않다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "The now of components through the building is not designed to prevent contamination."
     }
    ],
    "inspector_names": [
@@ -135618,12 +136759,18 @@
    "inspection_date": "2015-07-17",
    "evidence_url": "https://www.fda.gov/media/91790/download",
    "categories": [
+    "시험실/품질관리",
     "공정밸리데이션",
     "안정성/보관",
-    "원자재/공급업체 관리",
-    "시험실/품질관리"
+    "원자재/공급업체 관리"
    ],
    "findings": [
+    {
+     "finding_id": "finding-11cd47c6efb386b8306a328b",
+     "text_ko": "유통용 의약품의 시험 및 출하에, 출하 전에 최종 규격과 각 유효성분의 확인 및 함량에 적합한지를 판정하는 적절한 시험실 시험이 포함되어 있지 않다.",
+     "category_label_ko": "시험실/품질관리",
+     "text_orig": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications and identity and strength of each active ingredient prior to release."
+    },
     {
      "finding_id": "finding-134ca3be824017f252c7f4fe",
      "text_ko": "공정 중 물질과 완제의약품의 특성에 변동을 초래할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 확립되어 있지 않았다.",
@@ -136117,6 +137264,12 @@
      "text_ko": "무균공정(aseptic) 구역에서 무균 상태를 만들기 위한 작업실 및 설비 세척·소독 체계가 미흡하다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions."
+    },
+    {
+     "finding_id": "finding-7ddf6ea9d6bb3a74f3fa698c",
+     "text_ko": "원료, 의약품 용기 및 마개의 입고, 확인, 보관, 취급, 검체 채취, 시험, 승인 및 부적합 처리를 충분히 상세하게 기술한 서면 절차가 없다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "Written procedures are lacking which describe in sufficient detail the receipt, identification, storage, handling, sampling, testing, approval, and rejection of components, drug product containers, and closures."
     },
     {
      "finding_id": "finding-8f79efef5bbe66b43fb1c24a",
@@ -138105,6 +139258,7 @@
    "evidence_url": "https://www.fda.gov/media/93433/download",
    "categories": [
     "무균보증/무균공정",
+    "원자재/공급업체 관리",
     "오염/교차오염 관리",
     "시험실/품질관리",
     "표시/포장",
@@ -138124,10 +139278,22 @@
      "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
     },
     {
+     "finding_id": "finding-2c1646d3652f7eddedfded26",
+     "text_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립·문서화되어 있지 않고 준수되지도 않는다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed."
+    },
+    {
      "finding_id": "finding-61e1be12fa2ca5e3f5c07b62",
      "text_ko": "무균공정(aseptic processing) 구역에는 무균 조건을 제어하는 ​​데 사용되는 장비를 유지하기 위한 시스템이 미흡했다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions."
+    },
+    {
+     "finding_id": "finding-9529b127ad6e825103afe0c6",
+     "text_ko": "배치의 유통 여부와 관계없이, 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed."
     },
     {
      "finding_id": "finding-aa08b32fb6e202aef76f0cd8",
@@ -139154,8 +140320,8 @@
     "설비/시설",
     "공정밸리데이션",
     "안정성/보관",
-    "표시/포장",
     "무균보증/무균공정",
+    "표시/포장",
     "시험실/품질관리"
    ],
    "findings": [
@@ -139182,6 +140348,12 @@
      "text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없었다.",
      "category_label_ko": "안정성/보관",
      "text_orig": "There is no written testing program designed to assess the stability characteris tics of drug products."
+    },
+    {
+     "finding_id": "finding-96c595872689a214c7b6f8b6",
+     "text_ko": "무균 조건을 만들기 위해 실과 설비를 세척·소독하는 무균 공정 구역의 체계가 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions."
     },
     {
      "finding_id": "finding-9a4b2d0ca19acc3c91b96633",
@@ -139259,6 +140431,12 @@
      "text_ko": "완제의약품의 제조, 가공, 포장 또는 보관에 적합한 경우 공기압을 적절하게 제어할 수 있는 장비가 제공되지 않았다.",
      "category_label_ko": "설비/시설",
      "text_orig": "Equipment for adequate control over air pressure is not prov ided when appropriate for the manufacture, processing, packing or holding ofa drug product."
+    },
+    {
+     "finding_id": "finding-1953bce9c6c9be851e17143f",
+     "text_ko": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
     },
     {
      "finding_id": "finding-2cafce53d007d402dab29aa6",
@@ -140223,7 +141401,8 @@
    "categories": [
     "무균보증/무균공정",
     "설비/시설",
-    "교육/작업자"
+    "교육/작업자",
+    "안정성/보관"
    ],
    "findings": [
     {
@@ -140255,6 +141434,12 @@
      "text_ko": "의약품 제조에 종사하는 작업자의 복장이 수행 업무에 적합하지 않았다.",
      "category_label_ko": "교육/작업자",
      "text_orig": "Clothing of personnel engaged in the manufacturing of drug products is not appropriate for the duties they perform."
+    },
+    {
+     "finding_id": "finding-bb2c72794346b14619ace954",
+     "text_ko": "의약품의 안정성 특성을 평가하도록 설계된 서면 시험 프로그램이 없다.",
+     "category_label_ko": "안정성/보관",
+     "text_orig": "There is no written testing program designed to access the stability characteristics of drug products."
     },
     {
      "finding_id": "finding-cc733ce7a4d77d89d80f497f",
@@ -140670,6 +141855,7 @@
     "안정성/보관",
     "규제보고/변경관리",
     "무균보증/무균공정",
+    "원자재/공급업체 관리",
     "불만/회수",
     "표시/포장"
    ],
@@ -140700,6 +141886,18 @@
      "text_ko": "무균공정(aseptic processing) 구역은 환경 조건 모니터링 시스템과 관련하여 미흡했다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
+    },
+    {
+     "finding_id": "finding-363c6a4887d4753ed335edd9",
+     "text_ko": "배치의 유통 여부와 관계없이, 배치 또는 그 원료의 규격 부적합을 철저히 검토하지 않았다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed."
+    },
+    {
+     "finding_id": "finding-54a55c0cf23a012bd239f9fd",
+     "text_ko": "라벨 표시 자재와 포장 자재의 입고, 확인, 보관, 검사를 충분히 상세하게 기술한 서면 절차가 없다.",
+     "category_label_ko": "원자재/공급업체 관리",
+     "text_orig": "There is a lack of written procedures describing in sufficient detail the receipt, identification, storage, and examination of labeling and packaging materials."
     },
     {
      "finding_id": "finding-6b3ef10ba8e43a8dfffed59b",
@@ -141093,8 +142291,8 @@
    "evidence_url": "https://www.fda.gov/media/94928/download",
    "categories": [
     "무균보증/무균공정",
-    "교육/작업자",
     "공정밸리데이션",
+    "교육/작업자",
     "오염/교차오염 관리",
     "설비/시설",
     "시험실/품질관리",
@@ -141112,6 +142310,12 @@
      "text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차가 수립되지 않았다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile are not established."
+    },
+    {
+     "finding_id": "finding-c76c4bb0db6020f59d25e3b9",
+     "text_ko": "의약품이 표방하거나 표시한 확인, 함량, 품질 및 순도를 갖추도록 보증하는 생산 및 공정 관리 서면 절차가 없다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess."
     },
     {
      "finding_id": "finding-cdf1139bd8aa18adefbcffd7",
@@ -141735,6 +142939,7 @@
    "categories": [
     "오염/교차오염 관리",
     "안정성/보관",
+    "문서화/기록관리",
     "공정밸리데이션",
     "무균보증/무균공정",
     "설비/시설",
@@ -141753,6 +142958,12 @@
      "text_ko": "의약품의 안정성 특성을 평가하기 위해 고안된 서면 시험 프로그램은 없었다.",
      "category_label_ko": "안정성/보관",
      "text_orig": "There is no written testing program designed to assess the stability characteristic of drug products."
+    },
+    {
+     "finding_id": "finding-12600e3f83d0c676031b100d",
+     "text_ko": "배치 생산·관리 기록에 공정의 각 중요 단계를 수행했다는 문서화가 포함되어 있지 않아 기록이 미흡하다.",
+     "category_label_ko": "문서화/기록관리",
+     "text_orig": "The batch production and control records are deficient in that they do not include documentation of the accomplishment of each significant step in processing."
     },
     {
      "finding_id": "finding-170cbf49a7cfc758b47c4d1b",
@@ -143001,6 +144212,7 @@
    "inspection_date": "2016-03-23",
    "evidence_url": "https://www.fda.gov/media/96388/download",
    "categories": [
+    "교육/작업자",
     "무균보증/무균공정",
     "시험실/품질관리",
     "안정성/보관",
@@ -143009,6 +144221,12 @@
     "오염/교차오염 관리"
    ],
    "findings": [
+    {
+     "finding_id": "finding-0b9c8308ba03e9d36fa2a80a",
+     "text_ko": "의약품의 제조 및 가공에 종사하는 직원의 복장이 수행하는 업무에 적절하지 않다.",
+     "category_label_ko": "교육/작업자",
+     "text_orig": "Clothing of personnel engaged in the manufacturing and processing of drug products is not appropriate for the duties they perform."
+    },
     {
      "finding_id": "finding-2550ab31499c3d99504a3fd7",
      "text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하기 위해 설계된 절차는 멸균공정의 적절한 검증을 포함하지 않았다.",
@@ -146498,6 +147716,7 @@
    "categories": [
     "일탈/CAPA/조사",
     "안정성/보관",
+    "교육/작업자",
     "무균보증/무균공정",
     "설비/시설"
    ],
@@ -146513,6 +147732,12 @@
      "text_ko": "의약품의 안정성 특성을 평가하기 위해 설계된 문서화된 시험 프로그램이 없었다.",
      "category_label_ko": "안정성/보관",
      "text_orig": "There is no written testing program designed to assess the stability characteristics of drug products."
+    },
+    {
+     "finding_id": "finding-750c51be40ceced842d5808b",
+     "text_ko": "의약품의 제조 및 가공에 종사하는 직원의 복장이 수행하는 업무에 적절하지 않다.",
+     "category_label_ko": "교육/작업자",
+     "text_orig": "Clothing of personnel engaged in the manufacturing and processing of drug products is not appropriate for the duties they perform."
     },
     {
      "finding_id": "finding-7b41b17338dc3522fceea3c3",
@@ -255426,20 +256651,6 @@
    ]
   },
   {
-   "document_id": "fda483-101860",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Sun Pharmaceuticals Industries, Inc.",
-   "firm_key": "sun pharmaceuticals industries",
-   "published_date": "2018-08-09",
-   "evidence_url": "https://www.fda.gov/media/101860/download",
-   "n_findings": 1,
-   "gist": "품질관리부서(quality control unit)에 의약품 품질에 영향을 미치는 모든 절차 또는 규격을 거부할 책임이 없었다.",
-   "categories": [
-    "품질부서 관리감독"
-   ]
-  },
-  {
    "document_id": "fda483-101931",
    "agency": "FDA",
    "source": "FDA 483",
@@ -255480,35 +256691,6 @@
    "gist": "무균 조제 제품 생산에 사용되는 stopper에 대해 depyrogenation(발열성물질 제거)이 수행되지 않았다.",
    "categories": [
     "무균보증/무균공정"
-   ]
-  },
-  {
-   "document_id": "fda483-103520",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Cadila Healthcare Limited",
-   "firm_key": "cadila healthcare",
-   "published_date": "2017-03-15",
-   "evidence_url": "https://www.fda.gov/media/103520/download",
-   "n_findings": 2,
-   "gist": "배치 생산 및 관리 기록에는 각 배치의 생산 및 관리와 관련된 완전한 정보가 포함되어 있지 않습니다.",
-   "categories": [
-    "문서화/기록관리"
-   ]
-  },
-  {
-   "document_id": "fda483-103917",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Alkem Laboratories Limited",
-   "firm_key": "alkem laboratories",
-   "published_date": "2017-03-28",
-   "evidence_url": "https://www.fda.gov/media/103917/download",
-   "n_findings": 2,
-   "gist": "마스터 생산 및 관리 기록에는 완전한 제조 및 관리 지침과 특별 표기가 부족합니다.",
-   "categories": [
-    "문서화/기록관리",
-    "공정밸리데이션"
    ]
   },
   {
@@ -255629,20 +256811,6 @@
    ]
   },
   {
-   "document_id": "fda483-104901",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Lupin Limited",
-   "firm_key": "lupin",
-   "published_date": "2017-04-27",
-   "evidence_url": "https://www.fda.gov/media/104901/download",
-   "n_findings": 2,
-   "gist": "공정 중 물질과 완제의약품의 특성에 변동을 초래할 수 있는 제조 공정의 결과를 모니터링하는 관리 절차가 확립되어 있지 않습니다.",
-   "categories": [
-    "공정밸리데이션"
-   ]
-  },
-  {
    "document_id": "fda483-104952",
    "agency": "FDA",
    "source": "FDA 483",
@@ -255721,10 +256889,11 @@
    "firm_key": "jw platt rph the wellness pharmacy",
    "published_date": "2024-01-17",
    "evidence_url": "https://www.fda.gov/media/106375/download",
-   "n_findings": 1,
+   "n_findings": 2,
    "gist": "의약품 조제에 사용되는 기구는 흡수성 또는 첨가성이 있을 가능성이 있어 의약품의 순도, 확인 또는 함량을 변경할 수 있다.",
    "categories": [
-    "기타 품질시스템"
+    "기타 품질시스템",
+    "설비/시설"
    ]
   },
   {
@@ -255919,9 +257088,10 @@
    "firm_key": "custom rx",
    "published_date": "2024-01-17",
    "evidence_url": "https://www.fda.gov/media/107343/download",
-   "n_findings": 1,
-   "gist": "ISO 5 hood의 aseptic production area(무균 생산 구역)에서 작업하는 동안 오염을 방지하지 못했다.",
+   "n_findings": 2,
+   "gist": "ISO 5 후드와 생산에 사용한 설비를 적절히 세척하거나 소독하지 않았다.",
    "categories": [
+    "설비/시설",
     "무균보증/무균공정"
    ]
   },
@@ -256298,20 +257468,6 @@
    ]
   },
   {
-   "document_id": "fda483-115338",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Celltrion Inc.",
-   "firm_key": "celltrion",
-   "published_date": "2018-08-06",
-   "evidence_url": "https://www.fda.gov/media/115338/download",
-   "n_findings": 1,
-   "gist": "QC 장비 로그시트를 검토하는 동안, 귀사가 냉동고 간 이동 시 출하시료, 안정성 검체 및 표준품 검체의 시간과 온도를 문서화하지 않은 사실이 관찰되었다.",
-   "categories": [
-    "설비/시설"
-   ]
-  },
-  {
    "document_id": "fda483-115657",
    "agency": "FDA",
    "source": "FDA 483",
@@ -256377,9 +257533,10 @@
    "firm_key": "cipla",
    "published_date": "2018-10-22",
    "evidence_url": "https://www.fda.gov/media/117440/download",
-   "n_findings": 1,
-   "gist": "설명되지 않은 불일치에 대한 조사 서면기록에 결론과 후속조치가 항상 포함되지 않았다.",
+   "n_findings": 2,
+   "gist": "배치 생산·관리 기록에 제조의 각 중요 단계를 수행했다는 문서화가 포함되어 있지 않아 기록이 미흡하다.",
    "categories": [
+    "문서화/기록관리",
     "일탈/CAPA/조사"
    ]
   },
@@ -256875,21 +258032,6 @@
    "categories": [
     "무균보증/무균공정",
     "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "fda483-128972",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Total Vein Pharmacy LLC dba Total Vein Pharmacy",
-   "firm_key": "total vein pharmacy total vein pharmacy",
-   "published_date": "2019-07-16",
-   "evidence_url": "https://www.fda.gov/media/128972/download",
-   "n_findings": 2,
-   "gist": "귀사는 ISO 5 구역에서 다음 소독제를 사용하고 있다: <Redacted B4> Cleaner 및 <Redacted B4>.",
-   "categories": [
-    "기타 품질시스템",
-    "무균보증/무균공정"
    ]
   },
   {
@@ -257908,21 +259050,6 @@
    ]
   },
   {
-   "document_id": "fda483-168179",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Ipca Laboratories Ltd.",
-   "firm_key": "ipca laboratories",
-   "published_date": "2023-05-15",
-   "evidence_url": "https://www.fda.gov/media/168179/download",
-   "n_findings": 2,
-   "gist": "품질관리부서에 적용되는 책임과 절차가 문서화되어 있지 않았고 완전히 준수되지 않았다.",
-   "categories": [
-    "기타 품질시스템",
-    "일탈/CAPA/조사"
-   ]
-  },
-  {
    "document_id": "fda483-169793",
    "agency": "FDA",
    "source": "FDA 483",
@@ -258328,21 +259455,6 @@
    ]
   },
   {
-   "document_id": "fda483-185102",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Zhejiang Tianyu Pharmaceutical Co. Ltd.",
-   "firm_key": "zhejiang tianyu pharmaceutical",
-   "published_date": "2025-01-14",
-   "evidence_url": "https://www.fda.gov/media/185102/download",
-   "n_findings": 2,
-   "gist": "(시설 및 설비 시스템) 의약품의 안전성, 확인, 함량(strength), 품질 또는 순도를 변화시킬 수 있는 오염을 방지하기 위해 설비 및 기구를 적절한 간격으로 청소하거나 유지관리하지 않았다.",
-   "categories": [
-    "설비/시설",
-    "일탈/CAPA/조사"
-   ]
-  },
-  {
    "document_id": "fda483-185444",
    "agency": "FDA",
    "source": "FDA 483",
@@ -258455,20 +259567,6 @@
    "gist": "무균을 목적으로 하는 의약품의 미생물 오염을 방지하기 위해 고안된 밸리데이션에는 멸균 공정에 대한 적절한 밸리데이션이 포함되지 않는다.",
    "categories": [
     "무균보증/무균공정"
-   ]
-  },
-  {
-   "document_id": "fda483-185938",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "UCB Pharma SA",
-   "firm_key": "ucb pharma",
-   "published_date": "2025-03-24",
-   "evidence_url": "https://www.fda.gov/media/185938/download",
-   "n_findings": 1,
-   "gist": "시설이 적절히 유지관리되지 않는다.",
-   "categories": [
-    "설비/시설"
    ]
   },
   {
@@ -258640,8 +259738,8 @@
    "firm_key": "lonza guangzhou pharmaceutical",
    "published_date": "2026-01-05",
    "evidence_url": "https://www.fda.gov/media/190444/download",
-   "n_findings": 1,
-   "gist": "계약 실험실이 ©@ 불순물 시험을 수행하도록 승인하는 품질시스템이 미흡하다. 구체적으로, 품질관리부서는 o@® API(codewo@)의 o@ 함량 시험에 사용된 계약 실험실이 요구 시험을 정확하고 정밀하며 신뢰성 있게 수행할 역량, 설비 및 지식을 갖추도록 보장하지 못한다.",
+   "n_findings": 2,
+   "gist": "품질부서에 적용되는 책임이 완전히 이행되지 않고 있다.",
    "categories": [
     "품질부서 관리감독"
    ]
@@ -260597,21 +261695,6 @@
    ]
   },
   {
-   "document_id": "fda483-195644",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "KEDPLASMA LLC",
-   "firm_key": "kedplasma",
-   "published_date": "2026-10-19",
-   "evidence_url": "https://www.fda.gov/media/195644/download",
-   "n_findings": 2,
-   "gist": "반응성(reactive) 단위 79개 중 4개(아래 기술)를 SOP에 따라 선별 제외(cull) 및 재분류하지 않았다.",
-   "categories": [
-    "기타 품질시스템",
-    "문서화/기록관리"
-   ]
-  },
-  {
    "document_id": "fda483-195645",
    "agency": "FDA",
    "source": "FDA 483",
@@ -260868,20 +261951,6 @@
    "categories": [
     "품질부서 관리감독",
     "교육/작업자"
-   ]
-  },
-  {
-   "document_id": "fda483-196259",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "Bora Pharmaceutical Laboratories Inc Zhongli Plant",
-   "firm_key": "bora pharmaceutical laboratories zhongli plant",
-   "published_date": "2026-11-12",
-   "evidence_url": "https://www.fda.gov/media/196259/download",
-   "n_findings": 1,
-   "gist": "품질관리부서에 적용되는 책임과 절차가 충분히 이행되지 않았다.",
-   "categories": [
-    "품질부서 관리감독"
    ]
   },
   {
@@ -262419,21 +263488,6 @@
    "gist": "[redacted] 추가 제조 목적으로 혈액 및 혈액 성분을 채취, 처리, 보관, 배포하는 모든 단계를 포함하는 문서화된 표준작업절차서가 항상 유지·준수되지는 않는다.",
    "categories": [
     "원자재/공급업체 관리"
-   ]
-  },
-  {
-   "document_id": "fda483-79357",
-   "agency": "FDA",
-   "source": "FDA 483",
-   "firm_name": "American Red Cross Blood Services",
-   "firm_key": "american red cross blood services",
-   "published_date": "2024-01-17",
-   "evidence_url": "https://www.fda.gov/media/79357/download",
-   "n_findings": 2,
-   "gist": "의심 제품(suspect product)에 대한 통보를 받은 후 48시간 이내에 수령자(consignee) 통지를 수행하지 못했다.",
-   "categories": [
-    "기타 품질시스템",
-    "일탈/CAPA/조사"
    ]
   },
   {

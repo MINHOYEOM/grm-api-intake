@@ -3067,9 +3067,9 @@
    "picks": [
     {
      "finding_id": "finding-e8379a7295a553922adc8710",
-     "quote": "None of these elements are assessed in the CCS (Contamination Control Strategy).",
+     "quote": "In addition, the aseptic process simulation needs to be improved as well as the sterilization of : materials, filling lines and equipments. None of these elements are assessed in the CCS (Contamination Control Strategy).",
      "why": "무균공정 위험을 파악·평가하고 CCS 로 관리 ↔ 무균공정의 여러 결함이 CCS 에서 평가되지 않았다.",
-     "quote_ko": "이 요소 중 어느 것도 오염관리전략(CCS)에서 평가되지 않았다.",
+     "quote_ko": "또한 무균공정 모의(APS)와 자재·충전라인·장비의 멸균도 개선이 필요하다. 이 요소 중 어느 것도 오염관리전략(CCS)에서 평가되지 않았다.",
      "fp": "49285f2933d5",
      "fp_ko": "35d6a03a1026"
     }
@@ -3721,9 +3721,9 @@
     },
     {
      "finding_id": "finding-f9e036f280f1208f0866ead7",
-     "quote": "While you identified the contaminating organisms, you failed to provide evidence that you investigated these failures",
+     "quote": "From July 2021 and August 2021, your firm has had approximately (b)(4) environmental monitoring failures in your critical processing areas where your products are manufactured. While you identified the contaminating organisms, you failed to provide evidence that you investigated these failures",
      "why": "검출균이 제품과 관리 상태에 미치는 영향을 평가하라는 요구 ↔ 중요 구역 검출균을 동정하고도 원인·제품 영향을 조사한 증거가 없다는 지적",
-     "quote_ko": "오염 미생물은 확인했으나, 근본 원인, 제품 영향 또는 시정 및 예방조치를 규명하기 위해 이 실패를 조사했다는 증거를 제시하지 못했다",
+     "quote_ko": "2021년 7월부터 2021년 8월까지 귀사의 제품이 제조되는 핵심 공정 구역(critical processing areas)에서 약 (b)(4) 건의 환경모니터링 실패가 있었다. 오염 미생물은 확인했으나, 근본 원인, 제품 영향 또는 시정 및 예방조치를 규명하기 위해 이 실패를 조사했다는 증거를 제시하지 못했다.",
      "fp": "a9e9b37d43d1",
      "fp_ko": "9f1119279ab8"
     }

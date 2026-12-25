@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T10:31:59Z",
+ "generated_at": "2026-12-25T14:23:42Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51798126609,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T14:15:18Z",
+    "updatedAt": "2026-12-25T14:23:08Z",
+    "headBranch": "main",
+    "displayTitle": "화면 점검 남은 결함: 영문 출처의 한국어 메모, NAI 표기, 수신거부 문의 링크, 휴대폰 카드 겹침 (#2662)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51798126609"
+   },
+   {
+    "databaseId": 51795012201,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T13:49:56Z",
+    "updatedAt": "2026-12-25T13:57:36Z",
+    "headBranch": "fix/site-qa-1226",
+    "displayTitle": "화면 점검 남은 결함 고침: 영문 출처의 한국어 메모, NAI 표기, 수신거부 문의 링크, 휴대폰 카드 겹침",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51795012201"
+   },
+   {
     "databaseId": 51769201116,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(findings-doc): 483 문서 페이지 '이 실사 뒤' 칸 (대표 승인 12-25) (#2629)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51758351965"
-   },
-   {
-    "databaseId": 51756812242,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T08:39:50Z",
-    "updatedAt": "2026-12-25T08:48:06Z",
-    "headBranch": "main",
-    "displayTitle": "영문 구독 확정 화면 — 영문 메일 링크가 영문 화면으로 간다 (#2643)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51756812242"
-   },
-   {
-    "databaseId": 51755319191,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T08:28:20Z",
-    "updatedAt": "2026-12-25T08:35:14Z",
-    "headBranch": "claude/doc-aftermath-1225",
-    "displayTitle": "feat(findings-doc): 483 문서 페이지 '이 실사 뒤' 칸 (대표 승인 12-25)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51755319191"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51799097955,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T14:23:09Z",
+    "updatedAt": "2026-12-25T14:23:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51799097955"
+   },
+   {
     "databaseId": 51770336024,
     "status": "completed",
     "conclusion": "cancelled",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51750666971"
-   },
-   {
-    "databaseId": 51747082163,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T07:24:59Z",
-    "updatedAt": "2026-12-25T07:25:24Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51747082163"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 51795582849,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-25T13:54:41Z",
+    "updatedAt": "2026-12-25T13:54:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51795582849"
+   },
+   {
     "databaseId": 51599638338,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50834833485"
-   },
-   {
-    "databaseId": 50624877402,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-20T12:25:37Z",
-    "updatedAt": "2026-12-20T13:04:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50624877402"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

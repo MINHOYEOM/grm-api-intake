@@ -14,6 +14,7 @@ import sys
 import unittest
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WEB_DIR / "tests"))
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(WEB_DIR.parent))
 import grm_i18n  # noqa: E402
@@ -24,6 +25,7 @@ import response_cases_page  # noqa: E402
 DOCS = json.loads((WEB_DIR / "data" / "findings_docs.json").read_text(encoding="utf-8"))
 CASES = response_cases_page.load()
 DATA = json.loads(reply_page.DATA_FILE.read_text(encoding="utf-8"))
+TOPICS = json.loads(reply_page.TOPICS_FILE.read_text(encoding="utf-8"))
 SUB = "https://example.com/subscribe"
 
 
@@ -35,7 +37,8 @@ def _html(lang: str, sub: str = SUB) -> str:
     src = env.loader.get_source(env, "reply_check.html")[0]
     # 본문만 그린다(머리글·바닥글은 빌드 시험이 본다).
     body = src.split("{% block content %}")[1].rsplit("{% endblock %}", 1)[0]
-    return env.from_string(body).render(lang=lang, rel_root="../../",
+    topics = reply_page.topics_view(TOPICS, DATA, DOCS, CASES) if lang == "ko" else []
+    return env.from_string(body).render(lang=lang, rel_root="../../", topics=topics,
                                         groups=reply_page.page_view(DATA, DOCS, CASES, lang))
 
 
@@ -98,10 +101,14 @@ class ReplyPageTest(unittest.TestCase):
         n = len(reply_page.items(DATA))
         for html in (self.ko, self.en):
             self.assertEqual(html.count('<input type="checkbox" data-k='), n)
-            self.assertEqual(html.count('<details class="rp-q" open>'), 1)
-            self.assertEqual(html.count('<details class="rp-c" open>'), 1)
-            self.assertLess(html.index('class="rp-q" open'), html.index('class="rp-c" open'))
-            self.assertLess(html.index('class="rp-c" open'), html.index('<details class="rp-q">'))
+        html = self.en
+        self.assertEqual(html.count('<details class="rp-q" open>'), 1)
+        self.assertEqual(html.count('<details class="rp-c" open>'), 1)
+        self.assertLess(html.index('class="rp-q" open'), html.index('class="rp-c" open'))
+        self.assertLess(html.index('class="rp-c" open'), html.index('<details class="rp-q">'))
+        # 국문은 주제별 사례가 위에 있고 질문은 묶음마다 접혀 있다.
+        self.assertEqual(self.ko.count('<details class="rp-g ft">'), len(DATA["groups"]))
+        self.assertNotIn('class="rp-q" open', self.ko)
 
     def test_requested_documents_are_shown_with_their_own_letter(self):
         want = sum(len(q["requests"]) for q in reply_page.items(DATA))
@@ -141,7 +148,8 @@ class ReplyPageTest(unittest.TestCase):
         self.assertIn("국문은 참고 번역입니다.", self.ko)
 
     def test_pdf_line_says_where_it_is_given(self):
-        self.assertIn('<a href="#subscribe">주간 브리프 구독</a>을 확인하면 나오는 화면에서 받습니다.', self.ko)
+        self.assertIn('<a href="#subscribe">주간 브리프 구독하고 인쇄용 질문지(PDF) 받기</a>', self.ko)
+        self.assertLess(self.ko.index("<h2>점검 질문</h2>"), self.ko.index('id="rp-pdf-sub"'))
         self.assertNotIn("메일로", self.ko)
         self.assertNotIn("rp-pdf\"", self.en)                  # 국문 자료라 영문에는 권하지 않는다
         self.assertNotIn('class="rp-pdf"', _html("ko", ""))     # 구독 칸이 없으면 갈 곳이 없다
@@ -168,7 +176,7 @@ class ReplyPageTest(unittest.TestCase):
                 src = re.sub(r"\{#.*?#\}", "", f.read_text(encoding="utf-8"), flags=re.S)
                 hits += [(f.name, m.group(0)[:40]) for m in re.finditer(r"<p\b(?:(?!</p>).)*?</p>", src, re.S)
                          if 'href="#subscribe"' in m.group(0)]
-        self.assertEqual(hits, [("reply_check.html", '<p class="rp-pdf" id="rp-pdf-sub">{{ _(\'')])
+        self.assertEqual(hits, [("reply_check.html", '<p class="rp-pdf" id="rp-pdf-sub">{% if ')])
 
     def test_no_promise_or_causal_wording(self):
         text = re.sub(r"<[^>]+>", " ", self.ko)
@@ -181,6 +189,103 @@ class ReplyPageTest(unittest.TestCase):
         self.assertTrue(links)
         self.assertLessEqual(set(links.values()), ids)
         self.assertLessEqual({c["finding_id"] for c in CASES["cases"]}, set(links))
+
+
+class TopicCasesTest(unittest.TestCase):
+    """[2026-12-25] 국문 화면의 '지적 주제로 찾기' — 근거 없는 글·엉뚱한 링크·영문 화면 노출을 막는다."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ko, cls.en = _html("ko"), _html("en")
+        cls.view = reply_page.topics_view(TOPICS, DATA, DOCS, CASES)
+        cls.rows = [c for t in cls.view for g in t["groups"] for c in g["cases"]]
+
+    def _bad(self, change, own=True):
+        t = copy.deepcopy(TOPICS)
+        change(next(c for c in reply_page.topic_cases(t) if ("id" in c) == own))
+        return reply_page.topic_problems(t, DATA, DOCS, CASES)
+
+    def test_live_data_passes(self):
+        self.assertEqual(reply_page.topic_problems(TOPICS, DATA, DOCS, CASES), [])
+        pub = reply_page.published(DOCS)
+        self.assertTrue([c for c in reply_page.topic_cases(TOPICS) if c.get("finding_id") in pub])
+
+    def test_broken_data_is_caught(self):
+        other = [c for c in reply_page.topic_cases(TOPICS) if "id" in c][1]
+        firm = next(d["firm_name"] for d in DOCS["documents"]
+                    if d["slug"] == next(c for c in reply_page.topic_cases(TOPICS) if "id" in c)["doc_slug"])
+        for key in ("response", "judgment", "requests"):
+            self.assertTrue(self._bad(lambda c: c["evidence"][key].append("FDA said something else.")), key)
+            self.assertTrue(self._bad(lambda c: c["evidence"].update({key: []})), key)
+        for name, change in {
+            "다른 서한 링크": lambda c: c.update(source_url=other["source_url"], letter_date=other["letter_date"]),
+            "다른 문서": lambda c: c.update(doc_slug=other["doc_slug"]),
+            "겹친 지적": lambda c: c.update(finding_id=other["finding_id"]),
+            "서한 날짜": lambda c: c.update(letter_date="2020-01-01"),
+            "조항": lambda c: c.update(cfr=["211.999"]),
+            "업체명": lambda c: c.update(title=firm + " 회신"),
+            "모르는 질문": lambda c: c.update(questions=["nope"]),
+            "빈 글": lambda c: c.update(judgment=""),
+        }.items():
+            with self.subTest(name):
+                self.assertTrue(self._bad(change))
+        self.assertTrue(self._bad(lambda c: c.update(ref="nope"), own=False))
+        self.assertTrue(self._bad(lambda c: c.update(line=""), own=False))
+
+    def test_every_case_is_on_the_korean_page_with_its_letter(self):
+        self.assertEqual(self.ko.count('<details class="fc" '), len(self.rows))
+        self.assertEqual(len(self.rows), len(reply_page.topic_cases(TOPICS)))
+        plain = html_lib.unescape(self.ko)
+        for c in self.rows:
+            block = plain.split(f'id="{c["id"]}"')[1].split("</details>")[0]
+            for want in (c["title"], c["line"], c["response"], c["judgment"], *c["requests"],
+                         f'href="{c["source_url"]}"', f'href="../../{c["doc_href"]}"' if c["doc_href"] else ""):
+                self.assertIn(want, block)
+            self.assertTrue(c["line"].endswith("다."), c["id"])
+
+    def test_newest_letter_first(self):
+        for t in self.view:
+            for g in t["groups"]:
+                dates = [c["letter_date"] for c in g["cases"]]
+                self.assertEqual(dates, sorted(dates, reverse=True))
+
+    def test_every_local_link_has_a_target(self):
+        ids = re.findall(r'\bid="([^"]+)"', self.ko)
+        self.assertEqual(len(ids), len(set(ids)))
+        for target in re.findall(r'href="#([^"]+)"', self.ko):
+            if target != "subscribe":
+                self.assertIn(target, ids)
+
+    def test_words_follow_the_house_terms(self):
+        for c in self.rows:
+            for text in (c["title"], c["line"], c["response"], c["judgment"], " ".join(c["requests"])):
+                self.assertNotRegex(text, r"스모크|실험실|수계|(?<![가-힣]\()\b(OOS|OOL)\b", c["id"])
+
+    def test_english_page_is_unchanged(self):
+        """국문만 공개한다 — 영문 화면에는 주제 묶음도 새 사례도 없다."""
+        for mark in ('id="cases"', 'class="fc"', 'class="fx', "topic-", "case-", "aria-current"):
+            self.assertNotIn(mark, self.en)
+        own = [c for c in reply_page.topic_cases(TOPICS) if "id" in c]
+        self.assertTrue(own)
+        asked = {r["finding_id"] for q in reply_page.items(DATA) for r in [q, *q["requests"]] if r.get("finding_id")}
+        asked |= {c["finding_id"] for c in CASES["cases"]}
+        for c in own:
+            if c["finding_id"] not in asked:
+                self.assertNotIn(c["finding_id"], self.en)
+        self.assertRegex((WEB_DIR / "render.py").read_text(encoding="utf-8"),
+                         r'page_view\(reply_checklist, docs_data, response_cases, "en"\),\s+topics=\[\]')
+
+    def test_parity_exception_is_exactly_the_current_difference(self):
+        """국문만 먼저 공개한 동안의 구조 예외가 실제 차이와 꼭 같아야 한다 — 영문이 같은 구조가 되면 여기서 실패한다."""
+        import test_render
+        allowed = test_render.INTENTIONAL_PRESENCE_DIFFS["findings/reply"]
+        ko, en = (set(test_render.class_signature(_html(lang, sub=""))) for lang in ("ko", "en"))
+        self.assertEqual(ko ^ en, set(allowed), "차이가 없어진 클래스는 INTENTIONAL_PRESENCE_DIFFS 에서 지운다")
+        self.assertEqual(en - ko, {"rp-l"})
+
+    def test_no_cases_no_topics(self):
+        self.assertIsNone(reply_page.load_topics(DATA, DOCS, None))
+        self.assertEqual(reply_page.topics_view(None, DATA, DOCS, None), [])
 
 
 class ChecklistRetiredTest(unittest.TestCase):

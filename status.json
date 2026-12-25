@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:07:30Z",
+ "generated_at": "2026-12-25T16:20:47Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51812457215,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T16:11:19Z",
+    "updatedAt": "2026-12-25T16:20:11Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2669)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51812457215"
+   },
+   {
+    "databaseId": 51812447328,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T16:11:14Z",
+    "updatedAt": "2026-12-25T16:17:42Z",
+    "headBranch": "claude/eu-gmp-quote-ko-fill-1226",
+    "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51812447328"
+   },
+   {
     "databaseId": 51810234411,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-facets-auto-51807543366",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51808263111"
-   },
-   {
-    "databaseId": 51807860332,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T15:33:59Z",
-    "updatedAt": "2026-12-25T15:39:14Z",
-    "headBranch": "claude/eu-gmp-next-cases-1225",
-    "displayTitle": "EU GMP 조항 사례 2차: 실무 주제 132조항, 사례 179건",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807860332"
-   },
-   {
-    "databaseId": 51807709542,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T15:32:47Z",
-    "updatedAt": "2026-12-25T15:38:08Z",
-    "headBranch": "claude/reply-cases52-ko",
-    "displayTitle": "회신 점검 국문 화면에 FDA 회신 사례 52통을 지적 주제별로 추가",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807709542"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51813576212,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T16:20:13Z",
+    "updatedAt": "2026-12-25T16:20:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51813576212"
+   },
+   {
     "databaseId": 51811912691,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51770336024"
-   },
-   {
-    "databaseId": 51759545347,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T09:01:24Z",
-    "updatedAt": "2026-12-25T09:08:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51759545347"
    }
   ],
   "grm-findings-translate-apply.yml": [

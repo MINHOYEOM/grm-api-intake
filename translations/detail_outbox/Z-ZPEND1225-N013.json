@@ -1,0 +1,358 @@
+[
+ {
+  "finding_id": "finding-bae590c200e9b464c70f22c9",
+  "finding_text_md5": "b0f2982e1c80a96357854069d270c42d",
+  "detail_text": "Specifically, The quality control unit fails to ensure that the raw material, ed for the manufacturinsof OTC dis products shipped to the U.S. hassafety limits 0 ontamination.",
+  "detail_text_ko": "구체적으로, 품질관리부서는 미국으로 선적되는 OTC [redacted] 제품의 제조에 사용되는 원료 [redacted]에 (판독 불가) 오염에 대한 안전 한도가 있도록 보증하지 않았다.",
+  "ocr_dropped": [
+   "0"
+  ]
+ },
+ {
+  "finding_id": "finding-db17a514b8503affce768d30",
+  "finding_text_md5": "fb3a662616dccc453b80367abc970463",
+  "detail_text": "Specifically, The quality control unit fails to establish annual product reviews for OTC drug products.",
+  "detail_text_ko": "구체적으로, 품질관리부서는 OTC 의약품에 대한 연간 제품 품질평가를 수립하지 않았다."
+ },
+ {
+  "finding_id": "finding-f9974b0d3f4eb3c35b33a6d6",
+  "finding_text_md5": "06f6304550ba2ccbaaf6b280d885e1ba",
+  "detail_text": "Specifically, The firm failed to validate the manufacturing process and equipment that are used to manufacture the following OTC drug products for the U.S. market.",
+  "detail_text_ko": "구체적으로, 귀사는 미국 시장용 다음 OTC 의약품의 제조에 사용되는 제조공정과 설비를 밸리데이션하지 않았다."
+ },
+ {
+  "finding_id": "finding-23fe8b8b1deb506c6e8cdb44",
+  "finding_text_md5": "5b1ae4ded3ebcdac4f3128a7b5053f46",
+  "detail_text": "Specifically, The washing area(s) prior to entry into the cleanroom area(s) of production did not have access to hot water for hand washing.",
+  "detail_text_ko": "구체적으로, 생산의 청정실 구역에 들어가기 전의 세척 구역에는 손 씻기용 온수가 공급되지 않았다."
+ },
+ {
+  "finding_id": "finding-b6a84c309496ba3370f07723",
+  "finding_text_md5": "949884824428af45acafbfe3431d7ea9",
+  "detail_text": "Specifically, There were quality-related events (OOS, deviations, system suitability failures [invalid and incident]) that were not separately identified for the purposes of review and/or trending purposes to identify quality-related deficiencies. Multiple quality-related events were identified within one (1) quality event investigation which can dilute the total number of quality-related events to review within a given time period.",
+  "detail_text_ko": "구체적으로, 품질 관련 결함을 식별하기 위한 검토 및/또는 경향분석 목적으로 따로 식별되지 않은 품질 관련 사건(OOS, 일탈, 시스템 적합성 실패[무효(invalid) 및 사건(incident)])이 있었다. 하나(1)의 품질 사건 조사 안에서 여러 품질 관련 사건이 식별되었는데, 이는 일정 기간에 검토해야 할 품질 관련 사건의 총수를 희석시킬 수 있다."
+ },
+ {
+  "finding_id": "finding-e77400f9da1ee4a82fd0349f",
+  "finding_text_md5": "02af6e9106a98b2b9c63c456c3e2b9fd",
+  "detail_text": "Specifically, Out-of-Trend (OOT) ranges were not calculated and evaluated for a number of specification tests for some of your API products that were: 1) manufactured with less than [redacted] batches and 2) were not updated within the firm's recently implemented LIMS system. According to your firm's SOP CQC-0003-002 titled \"HANDLING OUT-OF-TREND RESULTS\" with an effective date of 05/06/2023 (June 5th 2023), sectio [redacted] describes a way for handling OOT during API release testing for APIs without trend limits calculated from the [redacted] batches.",
+  "detail_text_ko": "구체적으로, 다음에 해당하는 귀사의 일부 API 제품에 대한 다수의 규격 시험에서 경향이탈(OOT) 범위가 산출·평가되지 않았다: 1) [redacted]개 미만의 배치로 제조되었고 2) 귀사가 최근 도입한 LIMS 시스템 내에서 갱신되지 않은 것. 시행일 05/06/2023(2023년 6월 5일)인 귀사의 SOP CQC-0003-002 \"HANDLING OUT-OF-TREND RESULTS\"(경향이탈 결과 처리)에 따르면, section [redacted]은 [redacted]개 배치에서 산출한 경향 한도가 없는 API의 경우 API 출하 시험 중 OOT를 처리하는 방법을 기술하고 있다."
+ },
+ {
+  "finding_id": "finding-eb74565a76c0c23097f13a09",
+  "finding_text_md5": "bd84b3018cad1c2a6aa795ba28d1daba",
+  "detail_text": "Specifically, Al. Out-of-Specification (OOS)=23064 Investigation was inadequately completed to justify the invalidation of the initial OOS result for Assay by HPLC (Preparation-2) for [redacted] 2 [redacted] Lot ow for stability testing (long term 36 months). A2. During the investigation for OOS-23064, an analyst was identified to conduct a remeasurement of the sample solutions to determine a probable root cause for OOS=23064. However, per the investigation report (07- 00S823064-R-01), the analyst inadvertently utilized a different sample solution to complete the re-vial testing. Even though the investigation acknowledges the human error, the investigation does not appear to include a new re-vial testing conducted for the true sample solution utilized in the original OOS, and the human error for the re- vial test was not identified and investigated as a separate quality-related event such as a Deviation. B1. OOS-24006 Investigation was inadequately completed to justify the invalidation of the initial OOS result for Assay by HPLC (Preparation-1) foro Lo [redacted] for stability testing (long term 24 month). B2. During the investigation for OOS-24006, there was a system suitability failure during the remeasurement testing (re-injection; re-vial; and re-dilution) analysis. Even though the system suitability failure was documented in the investigation, the investigation did not conduct a new remeasurement analysis to determine a root cause and support a re-analysis of the stability sample. Additionally, the quality unit failed to separately investigate the system suitability failure under a Laboratory Incident Form per the firm's SOP CQC-0052-000 titled \"GOOD LABORATORY PRACTICES\" with an effective date of 01/03/2022 (March Ist, 2022). C. There were a pattern ofOOS Investigations where the quality unit failed to initiate and complete a separate investigation (Laboratory Incident Form) for each suitability failure identified during each investigation including the one specified under B2: -OOS-24032 --Missing at least one (1) laboratory incident form -OOS-23093 --Missing at least two (2) laboratory incident forms",
+  "detail_text_ko": "구체적으로,\nA1. [redacted] 2 [redacted] 로트 [redacted]의 안정성시험(장기 36개월)에 대한 HPLC 함량시험(Preparation-2)의 최초 OOS 결과를 무효화하는 것을 정당화하는 데 있어, 기준일탈(OOS)-23064 조사가 불충분하게 완료되었다.\nA2. OOS-23064 조사 중, OOS-23064의 유력한 근본 원인을 판단하기 위해 시험용액의 재측정을 수행할 분석자가 지정되었다. 그러나 조사 보고서(07-00S823064-R-01)에 따르면, 분석자는 바이알 재시험(re-vial testing)을 완료할 때 실수로 다른 시험용액을 사용했다. 조사에서는 이 인적 오류를 인정하고 있으나, 최초 OOS에 사용된 실제 시험용액에 대해 새로 바이알 재시험을 수행한 내용이 조사에 포함된 것으로 보이지 않으며, 바이알 재시험의 인적 오류는 일탈과 같은 별도의 품질 관련 사건으로 식별·조사되지 않았다.\nB1. 로트 [redacted]의 안정성시험(장기 24개월)에 대한 HPLC 함량시험(Preparation-1)의 최초 OOS 결과를 무효화하는 것을 정당화하는 데 있어, OOS-24006 조사가 불충분하게 완료되었다.\nB2. OOS-24006 조사 중, 재측정 시험(재주입, 바이알 재시험, 재희석) 분석 과정에서 시스템 적합성 실패가 있었다. 시스템 적합성 실패는 조사에 문서화되었으나, 조사에서는 근본 원인을 판단하고 안정성 검체의 재분석을 뒷받침하기 위한 새로운 재측정 분석을 수행하지 않았다. 또한 품질부서는 시행일 01/03/2022(2022년 3월 1일)인 귀사의 SOP CQC-0052-000 \"GOOD LABORATORY PRACTICES\"(우수 시험실 관리 기준)에 따라 시스템 적합성 실패를 시험실 사건 양식(Laboratory Incident Form)으로 별도 조사하지 않았다.\nC. B2에 명시한 것을 포함하여 각 조사 중 확인된 각 적합성 실패에 대해 품질부서가 별도의 조사(시험실 사건 양식)를 개시하고 완료하지 않은 OOS 조사의 패턴이 있었다:\n-OOS-24032 -- 시험실 사건 양식 최소 1건 누락\n-OOS-23093 -- 시험실 사건 양식 최소 2건 누락"
+ },
+ {
+  "finding_id": "finding-75b05e68f5f5a4c9a3333377",
+  "finding_text_md5": "04aa56e0b488dacc237a882834b38ab4",
+  "detail_text": "Specifically, A. On Tuesday, February 8, 2022, during filling activities in Bldg. Production Ared [redacted] Filling Line(Rm. yr the\"be gloves in front ofthe were used ambidextrously. Following the fill, during environmental monitoring activities, these gloves were only monitored on one side of the gloves. The SOP's do not direct the sampling of th gloves for both sides when the glove is used in production activities ambidextrously. SOP A-008814, ver. 14.0, effective date April 23, 2021, Monitoring/Mikrobiologie: Bemusterung von Oberflachen, and SOP A-008921, ver. 21, Attachment 7.1.3, effective date January 19, 2018, Monitoring/Mikrobioligie: Oberflachenkeimzahl-Geréate, Maschinen und Raéume, describes the procedure and locations for environmental monitoring in Grade A area, that includes the monitoring of* gloves, do not describe ambidextrous monitoringof 8gloves. B. On Tuesday, February 8, 2022, in Bldg.ro Production Ared Filling Line‘QRm.ie during the set up activities for filling,[| *s wipes were used to wipe down materials prior to placing them in the-_— (e.g. P| During the sanitization ofthese[Ts the/ 7% wipes were never folded after each wipe stroke and the soiled side of the wipe was further used. The Senior Manager of Compliance stated that folding o wipes is not described in any of SOPs regarding sanitizing objects prior to placing them into th C. On Tuesday, February 8, 2022, in Bldg. ‘Production Area‘GFilling Line(Rm. during set up activities ofthe filling line, EM plates were placed in the transfer area that feeds the vials to the When the operator opening the Nee into Grade B, the Grade A side ofthe was not sanitized prior to closing. SOP A 064805, ver. 05, November 24, 2021, Vorbereitung und Durchftihrung von mikrobiologischen Umgebungskontrollen bei Abfiillung auf) does not describe sanitization of the prior to closing back into Grade A after it has been opened into Grade B. D. On Monday, February 7, 2022, in Bldg.Room an area used to store quarantine and released API, development bottles of— which were not quarantine or release GMP API, were noted in one ofthe Quarantine/Released freezers. The Sr. Manager Regulatory Affairs stated that an SOP for handling ofnon-GMP material is not currently available. E. On Tuesday, February 8, 2022, in Bldg! Production Area [redacted] Filling Line(Rm. during fill operations, two process waste bottles used during filling, one inside the and one outside ofthe were noted as \"not labeled.\" Additionally, on Thursday February 10, 2022, a cart with multiple on it was noted in the Production Area Grade D corridor. Neitherthe or the cart were labeled for status. SOP A 0096, ver. 12, September 1, 2020, Reinung, Geriate fiir Ansatz und Abfiillung, is deficient in describing the labeling of these items. F. On Thursday, February 8, 2022, a Grade D operator was observed in ee (Rm.a and was standing on the Grade C (Compounding Rm.) side ofthe| 74 This room has no demarcation line or way to separate Grade D and Grade C operators. SOP 022403, ver. 3.0, effective date April 5, 2017, Umwandlung von Geraten, Behaltern und Rohstoffgebinden: Zonenwechsel von D (Produktionsbereich) nach C (Ansatzraum) is deficient in describing the segregation ofGrade C and Grade D operators in this area.",
+  "detail_text_ko": "구체적으로,\nA. 2022년 2월 8일 화요일, [redacted] 건물 생산 구역 [redacted] 충전 라인(작업실 [redacted])의 충전 작업 중, [redacted] 앞의 (판독 불가) 장갑이 양손 겸용으로 사용되었다. 충전 후 환경 모니터링 활동에서 이 장갑은 장갑의 한쪽 면에서만 모니터링되었다. 장갑이 생산 작업에서 양손 겸용으로 사용된 경우에 SOP는 장갑 양면의 검체채취를 지시하지 않는다. SOP A-008814, ver. 14.0, 시행일 2021년 4월 23일, \"Monitoring/Mikrobiologie: Bemusterung von Oberflächen\"(모니터링/미생물: 표면 검체채취) 및 SOP A-008921, ver. 21, Attachment 7.1.3, 시행일 2018년 1월 19일, \"Monitoring/Mikrobiologie: Oberflächenkeimzahl-Geräte, Maschinen und Räume\"(모니터링/미생물: 기기·기계·작업실의 표면 균수)는 [redacted] 장갑의 모니터링을 포함하는 Grade A 구역 환경 모니터링의 절차와 위치를 기술하지만, [redacted] 장갑의 양손 겸용 사용에 대한 모니터링은 기술하지 않는다.\nB. 2022년 2월 8일 화요일, [redacted] 건물 생산 구역 [redacted] 충전 라인(작업실 [redacted])의 충전 셋업 작업 중, [redacted] 와이프를 사용하여 자재를 [redacted]에 넣기 전에 닦았다(예: (판독 불가)). 이 [redacted]의 소독 중, [redacted] 7% 와이프는 닦는 동작(wipe stroke)마다 접지 않았고 와이프의 오염된 면이 계속 사용되었다. 준법 담당 선임 관리자(Senior Manager of Compliance)는 물품을 [redacted]에 넣기 전에 소독하는 것에 관한 어떤 SOP에도 와이프를 접는 방법이 기술되어 있지 않다고 말했다.\nC. 2022년 2월 8일 화요일, [redacted] 건물 생산 구역 [redacted] 충전 라인(작업실 [redacted])의 충전 라인 셋업 작업 중, 바이알을 [redacted]로 공급하는 이송 구역에 EM 평판이 놓였다. 작업자가 [redacted]를 Grade B 쪽으로 열었을 때, 닫기 전에 [redacted]의 Grade A 면이 소독되지 않았다. SOP A 064805, ver. 05, 2021년 11월 24일, \"Vorbereitung und Durchführung von mikrobiologischen Umgebungskontrollen bei Abfüllung auf\"(충전 시 미생물 환경관리의 준비 및 수행)는 [redacted]가 Grade B 쪽으로 열린 후 Grade A로 다시 닫기 전의 소독을 기술하지 않는다.\nD. 2022년 2월 7일 월요일, [redacted] 건물의 격리 및 출하 승인 API를 보관하는 데 사용되는 구역(작업실)의 격리/출하승인 냉동고 중 하나에서, 격리 또는 출하 승인 GMP API가 아닌 [redacted]의 개발용 병이 확인되었다. 규제업무 선임 관리자(Sr. Manager Regulatory Affairs)는 비GMP 물질의 취급에 관한 SOP가 현재 없다고 말했다.\nE. 2022년 2월 8일 화요일, [redacted] 건물 생산 구역 [redacted] 충전 라인(작업실 [redacted])의 충전 작업 중, 충전에 사용되는 공정 폐기물 병 2개(하나는 [redacted] 안, 하나는 바깥)가 \"라벨 미부착\" 상태로 확인되었다. 또한 2022년 2월 10일 목요일, 생산 구역 Grade D 복도에서 [redacted] 여러 개가 실린 카트가 확인되었다. [redacted]와 카트 모두 상태 라벨이 없었다. SOP A 0096, ver. 12, 2020년 9월 1일, \"Reinigung, Geräte für Ansatz und Abfüllung\"(조제 및 충전용 기기의 세척)는 이러한 물품의 라벨 표시를 기술하는 데 있어 미흡하다.\nF. 2022년 2월 8일 목요일, Grade D 작업자가 [redacted](작업실 [redacted])에서 관찰되었으며 [redacted]의 Grade C(조제실) 쪽에 서 있었다. 이 작업실에는 Grade D와 Grade C 작업자를 분리하는 경계선이나 수단이 없다. SOP 022403, ver. 3.0, 시행일 2017년 4월 5일, \"Umwandlung von Geräten, Behältern und Rohstoffgebinden: Zonenwechsel von D (Produktionsbereich) nach C (Ansatzraum)\"(기기·용기·원료 포장단위의 전환: D(생산 구역)에서 C(조제실)로의 구역 이동)는 이 구역에서 Grade C와 Grade D 작업자의 분리를 기술하는 데 있어 미흡하다.",
+  "ocr_dropped": [
+   "74"
+  ]
+ },
+ {
+  "finding_id": "finding-11691a4b35534810f624057c",
+  "finding_text_md5": "ff9657383c8b5599712da72886d750b5",
+  "detail_text": "a Ff OYEE(S) TURE Specifically, Your firms cleaning validation studies to justify the cleaning in your reparation system are g J g In yOu [redacted] prep y inadequate. For example, (A) You do not have records to show you have validated the cleaning procedures for extended clean hold times. (B) You failed to establish how the methods used for your cleaning validation studies are adequate to detect the number of residual contaminants in your rinse samples.",
+  "detail_text_ko": "구체적으로, 귀사의 [redacted] 조제 시스템의 세척을 정당화하기 위한 귀사의 세척 밸리데이션 연구는 부적절하다. 예를 들면,\n(A) 귀사는 연장된 세척 후 유지시간에 대해 세척 절차를 밸리데이션했음을 보여주는 기록이 없다.\n(B) 귀사는 세척 밸리데이션 연구에 사용한 방법이 린스 검체 중 잔류 오염물질의 수를 검출하기에 어떻게 적절한지 확립하지 않았다.",
+  "ocr_dropped": [
+   "OYEE",
+   "TURE"
+  ]
+ },
+ {
+  "finding_id": "finding-24a596881f400fae02f37518",
+  "finding_text_md5": "acbb8709670431ac34c3a1a80fae9162",
+  "detail_text": "Specifically, (A)You have failed to establish how your stability testing methods are stability indicating. You do not have data to show your stability test methods meet the appropriate identity, strength, and quali attributes to support the helflife ofyour OTC GUNMEN products, (B) Microbial content and identification testing are not performed at appropriate intervals during your stability studies for yourOTC6 pros Microbiological and identity testing is only performed at the beginning of your stability study at the end of your study at St yo. do not have scientific rational to support this test frequency. (C) Stability testing for [redacted] does not testing for the active contents and you do not have scientific rational to justify not performing this test.",
+  "detail_text_ko": "구체적으로,\n(A) 귀사는 안정성 시험방법이 어떻게 안정성 지시(stability indicating) 방법인지 확립하지 않았다. 귀사는 안정성 시험방법이 귀사 OTC [redacted] 제품의 유효기간을 뒷받침하기에 적절한 확인·함량·품질 특성을 충족함을 보여주는 데이터가 없다.\n(B) 귀사 OTC [redacted] 제품의 안정성시험 중 미생물 함량 시험과 확인시험이 적절한 간격으로 수행되지 않는다. 미생물 시험과 확인시험은 안정성시험 시작 시점과 [redacted]의 시험 종료 시점에만 수행된다. 귀사는 이 시험 빈도를 뒷받침할 과학적 근거가 없다.\n(C) [redacted]의 안정성시험은 유효성분 함량을 시험하지 않으며, 귀사는 이 시험을 수행하지 않는 것을 정당화할 과학적 근거가 없다.",
+  "ocr_dropped": [
+   "OTC6",
+   "GUNMEN"
+  ]
+ },
+ {
+  "finding_id": "finding-760ea2b09b2e3307d6525c80",
+  "finding_text_md5": "08d74f25ad79603fad22fa3ae5e9d4b9",
+  "detail_text": " Specifically, a) Your firm has not validated or verified i iate/in- i ‘analytical textmethodsperfomedod0) Me aac drug products. Test methods including but not limited to the following, have not been validated or verified: e| Active ingredient raw material component testing: fo) ssay [gas chromatography (GC)] fo] identification test (UV-visible spectroscopy and infrared spectroscopy) fe) related substances test (GC) e ntermediate/in-process testing: assa e finished product testing: ssay b) Your firm follows the Chinese Pharmacopoeia (ChP) for the test procedures, specifications, and reference standards used in component, intermediate/in-process, and finished product testing of the eis bet oe drug products distributed to the US. In accordance with the; e The acceptance criteria for the assay o active ingredients in finished pcoducts, \"...contains no less than g \" for each individual active ingredient (yourfirm's internal standard is, \"...no less than 2/mL\"). e The identification tests for component testing of [redacted] active ingredient are performed through colorimetric analysis rather than gas chromatography. e Component testing for active ingredient assay has an acceptance criteria of9%, c) The method validation performed on the finished product in-house test methodoem assay by gas chromatography fore OTC drug product is inadequate: e Accuracy: It is unclear how the results ofpercentage of the recovery of the known added amount yi Si in the sample injections were calculated. e Specificity: Assay test results are reported as a ratio of mg/mL with no evaluation or calculation of the percentage concentration of the [redacted] active ingredients. As such, this test method does not provide meaningful test results providing information on the potency of the analytes in these samples. d) System suitability testing is inadequate for the assay o [redacted] active ingredients by gas chromatography in raw material component testing and in the assay of these active ingredients in finished product testing o [redacted] e There is no blank injection. e The percent relative standard deviation is not calculated for the peak areas of the [redacted] reference standard injections. e System suitability testing in the method validation for [redacted] assay by gas chromatography in [redacted] finished product testing consists Ofma “eference standard injections, however, testing of finished product batches consists of [redacted] reference standard injections. e) Your firm lacks controls to ensure data integrity is implemented and maintained over analytical instruments and corresponding analytical software. For example: e There is no audit trail feature for the IRSolution software used in infrared (IR) spectroscopy. e There is no audit trail feature for the UVProbe software used in UV-Vis spectroscopy. Both analytical software systems are used for the component identification tests ofthe [redacted] active ingredient. e Raw data electronic files generated from the IR and UV-Vis software and saved locally on to the computer system can be deleted by QC personnel. e There is no review of the audit trail of the gas chromatography OpenLab software after completion of finished product testing and prior to finished product approval and release of each batch o [redacted] OTC drug product. This software is used for the assay of (4) active ingredients in finished product testing. e There is no documentation or record of the review and comparison of electronic raw data to the printed, physical copy ofthe data.",
+  "detail_text_ko": "구체적으로,\na) 귀사는 [redacted] 의약품에 대해 수행하는 [redacted] 및 중간체/공정 중 분석 시험방법을 밸리데이션하거나 검증하지 않았다. 다음을 포함하되 이에 한정되지 않는 시험방법이 밸리데이션되거나 검증되지 않았다:\n- 유효성분 원료 시험:\n  o 함량시험[가스 크로마토그래피(GC)]\n  o 확인시험(자외-가시광 분광법 및 적외선 분광법)\n  o 유연물질 시험(GC)\n- 중간체/공정 중 시험: 함량시험\n- 완제품 시험: 함량시험\nb) 귀사는 미국(US)에 유통되는 [redacted] 의약품의 원료, 중간체/공정 중, 완제품 시험에 사용하는 시험 절차, 규격, 표준품에 대해 중국약전(ChP)을 따른다. (판독 불가)에 따르면:\n- 완제의약품의 유효성분 함량시험 허용기준은 각 개별 유효성분에 대해 \"...[redacted] 이상 함유\"이다(귀사의 내부 기준은 \"...(판독 불가)/mL 이상\"이다).\n- [redacted] 유효성분의 원료 시험에서 확인시험은 가스 크로마토그래피가 아니라 비색 분석으로 수행된다.\n- 유효성분 함량에 대한 원료 시험의 허용기준은 (판독 불가)%이다.\nc) [redacted] OTC 의약품에 대해 가스 크로마토그래피를 이용하는 완제품 함량 자사 시험방법에 대해 수행한 방법 밸리데이션은 부적절하다:\n- 정확성: 검체 주입에서 기지량 첨가분의 회수율(%) 결과를 어떻게 계산했는지 불분명하다.\n- 특이성: 함량시험 결과가 mg/mL의 비율로 보고되며, [redacted] 유효성분의 백분율 농도를 평가하거나 계산하지 않는다. 따라서 이 시험방법은 이 검체들 중 분석물의 역가에 관한 정보를 제공하는 의미 있는 시험 결과를 제공하지 않는다.\nd) 원료 시험에서의 [redacted] 유효성분 가스 크로마토그래피 함량시험, 그리고 [redacted] 완제품 시험에서의 이 유효성분 함량시험에 대한 시스템 적합성 시험이 부적절하다:\n- 공시험(blank) 주입이 없다.\n- [redacted] 표준품 주입의 피크 면적에 대해 상대표준편차(%)를 계산하지 않는다.\n- [redacted] 완제품 시험의 가스 크로마토그래피 [redacted] 함량시험 방법 밸리데이션에서 시스템 적합성 시험은 [redacted] 표준품 주입으로 구성되지만, 완제품 배치 시험은 [redacted] 표준품 주입으로 구성된다.\ne) 귀사는 분석 기기와 해당 분석 소프트웨어에 대해 데이터 완전성이 구현·유지되도록 보증하는 관리가 없다. 예를 들면:\n- 적외선(IR) 분광법에 사용하는 IRSolution 소프트웨어에는 감사추적 기능이 없다.\n- UV-Vis 분광법에 사용하는 UVProbe 소프트웨어에는 감사추적 기능이 없다. 두 분석 소프트웨어 시스템은 모두 [redacted] 유효성분의 원료 확인시험에 사용된다.\n- IR 및 UV-Vis 소프트웨어에서 생성되어 컴퓨터 시스템에 로컬 저장된 원자료 전자 파일을 QC 인원이 삭제할 수 있다.\n- 각 [redacted] OTC 의약품 배치의 완제품 시험 완료 후, 완제품 승인 및 출하 전에 가스 크로마토그래피 OpenLab 소프트웨어의 감사추적 검토를 실시하지 않는다. 이 소프트웨어는 완제품 시험에서 [redacted] 유효성분의 함량시험에 사용된다.\n- 전자 원자료를 인쇄한 실물 사본과 검토·대조한 문서나 기록이 없다.",
+  "ocr_dropped": [
+   "(4)",
+   "od0)",
+   "2"
+  ]
+ },
+ {
+  "finding_id": "finding-793834b218cb8afa6c67d116",
+  "finding_text_md5": "d25b38a11cb8b7c2c1b608599d3522e0",
+  "detail_text": "Specifically, (A) Your firm failed to maintain records for routine supplier audits of your active pharmaceutical ingredient supplier. Records for the las [redacted] supplier audits for your [redacted] active pharmaceutical ingredient supplier could not be found. ‘The last record your facility has of a routine supplier audit was dated 2016. [redacted] is oneofthe active pharmaceutical ingredients for your m [redacted] drug products. (B) Your quality unit failed to implement appropriate change control procedures following changes to your supplier qualification process. For example, you changed your procedures for conducting routine supplier audits. However, these changes were not included in a change control process, and you do not have justification for why these changes were not incorporated into a change control.",
+  "detail_text_ko": "구체적으로,\n(A) 귀사는 원료의약품 공급업체에 대한 정기 공급업체 감사 기록을 유지하지 않았다. 귀사의 [redacted] 원료의약품 공급업체에 대한 최근 [redacted] 공급업체 감사 기록을 찾을 수 없었다. 귀 시설에 있는 마지막 정기 공급업체 감사 기록은 2016년 일자였다. [redacted]는 귀사의 [redacted] 의약품의 원료의약품 중 하나이다.\n(B) 귀사의 품질부서는 공급업체 적격성평가 절차(process)의 변경에 따라 적절한 변경관리 절차를 실행하지 않았다. 예를 들어 귀사는 정기 공급업체 감사 수행 절차를 변경했다. 그러나 이 변경은 변경관리 절차에 포함되지 않았으며, 귀사는 이 변경을 변경관리에 반영하지 않은 이유에 대한 정당성이 없다."
+ },
+ {
+  "finding_id": "finding-9b630046a8cfaccbb94ec0d9",
+  "finding_text_md5": "a5bef35d86977fc668785a5ae32949b7",
+  "detail_text": "Specifically, a) Your firm does not perform 1 i i ions foo ive ingredients in the nished OTC drug product atches of this drug product were distributed to the US in July 2023. b) Percentage concentrations ofthe active ingredients in finished dosage units of th TC drug product have not been determined. The finished product test results of the active ingredient assay are reported in units of milligra T milliliter (mg/mL) and no evaluation has been made to assess if this concentration meet centration label claim forww active ingredients. For example batch L packaging size) has finished pr assay test results reported as g/mL, respectively. atches o have been distributed to the US since December 2020,",
+  "detail_text_ko": "구체적으로,\na) 귀사는 완제 OTC 의약품 [redacted]의 유효성분에 대한 (판독 불가)을 수행하지 않는다. 이 의약품의 배치는 2023년 7월에 미국(US)에 유통되었다.\nb) [redacted] OTC 의약품의 완성 제형 단위 중 유효성분의 백분율 농도가 측정되지 않았다. 유효성분 함량시험의 완제품 시험 결과는 밀리리터당 밀리그램(mg/mL) 단위로 보고되며, 이 농도가 [redacted] 유효성분에 대한 표시 함량의 농도를 충족하는지 평가하지 않았다. 예를 들어 배치 [redacted](포장 크기 [redacted])의 완제품 함량시험 결과는 각각 (판독 불가) g/mL로 보고되었다. [redacted]의 배치는 2020년 12월부터 미국에 유통되었다.",
+  "ocr_dropped": [
+   "1"
+  ]
+ },
+ {
+  "finding_id": "finding-9db3de31c6c6f124758ec548",
+  "finding_text_md5": "d9c0e916f2a864cf4ab88b26cfcb0c39",
+  "detail_text": " Specifically, a) There is no label reconciliation in the packaging record for the OFC drug product. b) Reconciliation of labeling materials is inadequate as the starting quantity of packaging and labeling materials is not always confirmed to be accurate, therefore, resulting in inaccurate calculations for reconciliation. see wan",
+  "detail_text_ko": "구체적으로,\na) OTC 의약품의 포장 기록에 라벨 수불 대조가 없다.\nb) 표시자재의 수불 대조가 부적절하다. 포장 및 표시자재의 시작 수량이 항상 정확한 것으로 확인되지는 않아, 그 결과 수불 대조 계산이 부정확해진다.",
+  "ocr_dropped": [
+   "OFC"
+  ]
+ },
+ {
+  "finding_id": "finding-c097040e059d936057c5b5f3",
+  "finding_text_md5": "3087d3bf053987ce63f7b3fd3dbde0d5",
+  "detail_text": "Specifically, You did not open a deviation investigation following issues identified with you equipment. In September 2022, you received a third-party suspension notification for your SN on 4, equipment ID 130301011. However, upon receipt ofthis notification you failed to open a deviation to establish if the equipment was adequate for use and continued using tank 4 equipment ID 130301011 until it was replaced in April 2023. From September 2022 to April 2023, you manufactured apart lan SEAM, scches ofOTC) [redacted] Which were distributed to the U.S. market. In addition, no preventive actions were assessed or proposed for deviation PC-20250201 in which an unplanned power outage led to a loss ofpower to your firm’s stability chambers.",
+  "detail_text_ko": "구체적으로, 귀사는 설비에서 확인된 문제에 따른 일탈 조사를 개시하지 않았다. 2022년 9월, 귀사는 귀사의 SN (판독 불가) 4, 설비 ID 130301011에 대한 제3자의 사용중지 통지를 받았다. 그러나 이 통지를 받고도 귀사는 설비가 사용에 적합한지 확인하기 위한 일탈을 개시하지 않았고, 2023년 4월에 교체될 때까지 탱크 4(설비 ID 130301011)를 계속 사용했다. 2022년 9월부터 2023년 4월까지 귀사는 (판독 불가) OTC [redacted] 배치를 제조했으며, 이는 미국 시장에 유통되었다. 또한 예기치 않은 정전으로 귀사의 안정성 챔버에 전원이 끊긴 일탈 PC-20250201에 대해 예방조치가 평가되거나 제안되지 않았다.",
+  "ocr_dropped": [
+   "SEAM"
+  ]
+ },
+ {
+  "finding_id": "finding-e44700391fea18cb9e393b7e",
+  "finding_text_md5": "a56d7c1ae4e3f1a088c0238969d15fe4",
+  "detail_text": "Specifically, a) The production processes for the OTC dru products have not been validated for a specific batch size. The validated batch size for i ou, b) Your firm's calculation for percentage oftheoretical yield has an acceptance criteria fom %. The theoretical yield is based on a batch size o [redacted] which can be exceeded by the actual yield due to the variation of production batch sizes.",
+  "detail_text_ko": "구체적으로,\na) OTC [redacted] 의약품의 생산 공정은 특정 배치 크기에 대해 밸리데이션되지 않았다. (판독 불가)의 밸리데이션된 배치 크기는 (판독 불가).\nb) 귀사의 이론 수율 대비 백분율 계산의 허용기준은 [redacted] %이다. 이론 수율은 [redacted] 배치 크기를 기준으로 하며, 생산 배치 크기의 변동으로 실제 수율이 이를 초과할 수 있다."
+ },
+ {
+  "finding_id": "finding-1aec901f40072e0b0a92f44a",
+  "finding_text_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
+  "detail_text": "Specifically, A. Your Quality Unit failed to document, track, and investigate alert and action limits foi [redacted] testing per your SOP/QC/003 titled \"Sampling of [redacted] \". Per your SOP, [redacted] excursions would require an investigation and each alert and action limit would be documented within the Out of Alert/Action Limit Log. Upon retrospective review o [redacted] sampling results from 2022 to present, there were approximately 138 identified alert/action limit excursions not documented with approximately six (6) instances of [redacted] alert/action limit excursions that should have been investigated. B. Your Quality Unit failed to investigate the Out-of-Specification (OOS) for the reconciliation yield for [redacted] caps within [redacted] lot [redacted] despite documenting [redacted] as Out-of- Specification within the manufacturing batch record. C. Your Quality Unit failed to thoroughly investigate complaints without attempting to collect any physical samples. Your SOP, QSP/QA/013 titled \"Customer Complaints\" fails to require an attempt or multiple attempts to collect the complaint sample for the investigation. D. Your Quality Unit failed to document, track, and investigate each instance of damaged and repackaged outer boxes when drug products are returned from terminal sterilization via [redacted] Even though there appears to be a damage report, each event is not documented as a non- conformance for rework (repackaging) and appropriately investigated and/or tracked for trends. Upon a retrospective analysis during the inspection, there are approximately 234 instances where a non- conformance should have been investigated.",
+  "detail_text_ko": "구체적으로,\nA. 귀사의 품질부서는 \"[redacted]의 검체채취\"라는 제목의 귀사 SOP/QC/003에 따른 [redacted] 시험의 경고 및 조치 한도를 문서화·추적·조사하지 않았다. 귀사 SOP에 따르면 [redacted] 이탈은 조사가 필요하며 각 경고 및 조치 한도 이탈은 경고/조치 한도 이탈 일지(Out of Alert/Action Limit Log)에 문서화해야 한다. 2022년부터 현재까지의 [redacted] 검체채취 결과를 소급 검토한 결과, 문서화되지 않은 경고/조치 한도 이탈이 약 138건 확인되었고, 그중 약 6건의 [redacted] 경고/조치 한도 이탈 사례는 조사가 이루어졌어야 했다.\nB. 귀사의 품질부서는 제조 배치 기록서에 [redacted]를 기준일탈로 기록했음에도, [redacted] 로트 [redacted] 내 [redacted] 캡의 수불 대조 수율에 대한 기준일탈(OOS)을 조사하지 않았다.\nC. 귀사의 품질부서는 실물 검체를 회수하려는 시도 없이 불만을 처리하여 불만을 철저히 조사하지 않았다. \"Customer Complaints\"(고객 불만)라는 제목의 귀사 SOP QSP/QA/013은 조사를 위해 불만 검체를 회수하려는 한 번 또는 여러 번의 시도를 요구하지 않는다.\nD. 귀사의 품질부서는 [redacted]를 통한 최종멸균 후 완제의약품이 반환될 때 외부 상자가 손상되어 재포장된 각 사례를 문서화·추적·조사하지 않았다. 손상 보고서가 있는 것으로 보이지만, 각 사건은 재작업(재포장)을 위한 부적합으로 문서화되지 않고, 적절히 조사 및/또는 경향 추적되지 않는다. 실사 중 소급 분석한 결과, 부적합을 조사했어야 하는 사례가 약 234건 있다."
+ },
+ {
+  "finding_id": "finding-3159194a9be8c77d6c577ddd",
+  "finding_text_md5": "1d629887e76dacf52d162a9e98e7e410",
+  "detail_text": "Specifically, During the facility walkthrough on 09/25/2024, I observed droplets of unidentified liquid on both the floor and corners of the viewing window of the [redacted] stability chamber for accelerated studies (Equipment ID: QA-299). The unidentified liquid appears to have originated from an external tubing connected outside the unit that may have allowed liquid to flow back into the stability chamber instead of outside the unit; however, there is/are no probable root cause(s) identified and provided by your Quality Unit during the time of inspection.",
+  "detail_text_ko": "구체적으로, 2024년 9월 25일(09/25/2024) 시설 순회 중, 실사관은 가속 시험용 [redacted] 안정성 챔버(설비 ID: QA-299)의 관찰창 바닥과 모서리 모두에서 미확인 액체 방울을 관찰했다. 이 미확인 액체는 장치 외부에 연결된 외부 튜빙에서 유래한 것으로 보이며, 이 때문에 액체가 장치 밖으로 나가지 않고 안정성 챔버 안으로 역류했을 수 있다. 그러나 실사 당시 귀사의 품질부서가 확인하여 제시한 유력한 근본 원인은 없다."
+ },
+ {
+  "finding_id": "finding-5242d97bf29eb06218ff3d4f",
+  "finding_text_md5": "9fda4e864e4d0693c201078350999be5",
+  "detail_text": "Specifically, There is no yield reconciliation calculated and assessed when each drug product that undergoes terminal sterilization via [redacted] is returned to the facility, and the outer boxes are found to be damaged and replaced by repackaging (rework) as documented within the production batch record for each impacted drug product batch.",
+  "detail_text_ko": "구체적으로, [redacted]를 통한 최종멸균을 거치는 각 의약품이 시설로 반환되어, 영향을 받은 각 의약품 배치의 생산 배치 기록에 문서화된 대로 외부 상자가 손상된 것으로 확인되어 재포장(재작업)으로 교체될 때, 수율 대조가 계산·평가되지 않는다."
+ },
+ {
+  "finding_id": "finding-6bae9ec41858d3fd72166210",
+  "finding_text_md5": "96df149b2ae868514d056bac0435a80f",
+  "detail_text": "Specifically, During document review on 09/23/2024, I observed Out-of-Specification (OOS) OOS/22/002 for a stability sample failure for [redacted] lot [redacted] Upon closer inspection, there was not adequate documentation available to determine if any of the batch was distributed within the US. Market. Upon investigation by your Quality Unit during the inspection, multiple deviations were -The batch that failed was not part of the commercial batch [redacted], but rather, it wasa trial batch for [redacted] without the appropriate batch identification numbering for trial batches. -No records were kept at any stage during [redacted] production. -No records were kept of destruction of both the rejected [redacted] and trial me -Batch Manufacturing Records (BMRs) were not prepared for the trial of» [redacted]",
+  "detail_text_ko": "구체적으로, 2024년 9월 23일(09/23/2024) 문서 검토 중, 실사관은 [redacted] 로트 [redacted]의 안정성 검체 부적합에 대한 기준일탈(OOS) OOS/22/002를 확인했다. 자세히 살펴본 결과, 해당 배치의 일부가 미국(US) 시장 내에 유통되었는지 판단할 수 있는 적절한 문서가 없었다. 실사 중 귀사의 품질부서가 조사한 결과, 다수의 일탈이 확인되었다:\n-부적합이 발생한 배치는 상업 배치 [redacted]의 일부가 아니라 [redacted]의 시험(trial) 배치였으며, 시험 배치에 대한 적절한 배치 식별 번호가 부여되지 않았다.\n-[redacted] 생산 중 어떤 단계에서도 기록이 보관되지 않았다.\n-불합격 처리한 [redacted]와 시험용 [redacted] 모두의 폐기 기록이 보관되지 않았다.\n-[redacted] 시험 생산에 대한 배치 제조 기록서(BMR)가 작성되지 않았다."
+ },
+ {
+  "finding_id": "finding-ba5fa8d691b5ddbc893d1b24",
+  "finding_text_md5": "34ec973655f6e9d94d042582de992bb4",
+  "detail_text": "Electronic records are used, but they do not meet requirements to ensure that they are trustworthy, reliable and generally equivalent to paper records. Specifically, A. Your Quality Unit failed to scientifically justify the lack of stability batch testing for batches manufactured unde [redacted] completed process validations, and [redacted] of those process validations have no stability testing conducted at all. B. Your Quality Unit failed to initiate, review, and complete a process validation for a change control (CC-PHX-24-113) that required a new pipe to be installed for the transfer of bulk solution from multiple [redacted] tanks ta [redacted] machine solution tank. There are approximately up to [redacted] batches of released and distributed drug product within the U.S. Market manufactured under this change. Additionally, your Quality Unit failed to scientifically justify why none of those batches were placed on Stability. C. Your Quality Unit did not scientifically justify why the QC Manager has full admunistration privileges for the Gas Chromatography (GC) software, Clarity. During the inspection, I observed that the QC Manager was able to disable elements of the audit trail where a number of changes were not tracked and documented. Additionally, the QC Manager appeared to have full administrative privileges for Chromeleon 7 software for GC as well.",
+  "detail_text_ko": "전자기록이 사용되고 있으나, 신뢰할 수 있고 믿을 만하며 종이 기록과 일반적으로 동등함을 보증하기 위한 요건을 충족하지 않는다. 구체적으로,\nA. 귀사의 품질부서는 [redacted] 완료된 공정 밸리데이션에 따라 제조한 배치에 대해 안정성 배치 시험이 없는 것을 과학적으로 정당화하지 않았으며, 그 공정 밸리데이션 중 [redacted]는 안정성시험이 전혀 수행되지 않았다.\nB. 귀사의 품질부서는 여러 [redacted] 탱크에서 [redacted] 장비의 용액 탱크로 벌크 용액을 이송하기 위한 새 배관 설치를 요구한 변경관리(CC-PHX-24-113)에 대해 공정 밸리데이션을 개시·검토·완료하지 않았다. 이 변경에 따라 제조되어 출하되고 미국 시장 내에 유통된 완제의약품 배치가 최대 약 [redacted]개 있다. 또한 귀사의 품질부서는 그 배치 중 어느 것도 안정성시험에 투입하지 않은 이유를 과학적으로 정당화하지 않았다.\nC. 귀사의 품질부서는 QC 관리자가 가스 크로마토그래피(GC) 소프트웨어 Clarity에 대한 전체 관리자 권한을 가진 이유를 과학적으로 정당화하지 않았다. 실사 중 실사관은 QC 관리자가 감사추적의 일부 요소를 비활성화할 수 있는 것을 관찰했으며, 이로 인해 여러 변경이 추적·문서화되지 않았다. 또한 QC 관리자는 GC용 Chromeleon 7 소프트웨어에 대해서도 전체 관리자 권한을 가진 것으로 보였다."
+ },
+ {
+  "finding_id": "finding-d9d53768c3e74655a7751c24",
+  "finding_text_md5": "e7990393fd667c7e68689f803b286472",
+  "detail_text": "Specifically, During the facility walkthrough on 09/25/2024, I observed the reserve sample area within an uncontrolled environment where there was no temperature mapping completed for the designated area, and the temperature being recorded [redacted] does not include the highest and lowest temperatures for (4) There is no data available to provide assurance that the retains were stored within an environment as specified per the drug products' labeling.",
+  "detail_text_ko": "구체적으로, 2024년 9월 25일(09/25/2024) 시설 순회 중, 실사관은 보관검체 구역이 관리되지 않는 환경 안에 있고, 지정 구역에 대한 온도 매핑이 완료되지 않았으며, [redacted] 기록되는 온도에 [redacted]의 최고 및 최저 온도가 포함되지 않는 것을 관찰했다. 보관검체가 해당 의약품의 표시에 명시된 환경에서 보관되었다는 보증을 제공할 데이터가 없다.",
+  "ocr_dropped": [
+   "(4)"
+  ]
+ },
+ {
+  "finding_id": "finding-00c9d5346ebd4c051b1fe3fe",
+  "finding_text_md5": "477ccb0bade62376559b3c0ab0076b52",
+  "detail_text": "Specifically, process validation is inadequate. There is no data to assure that bulk blends are uniform. For examples, 1. Your firm does not perform blend uniformity testing during the manufacturing process which prevents your firm from detecting potential variability in the homogeneity of active ingredients throughout the batch. 2. Your firm has not fully established appropriate time-based and temperature-based process control during manufacturing for example: a. The batch production record for [redacted] ’ Lot # [redacted] manufactured on [redacted] states \" [redacted] - [redacted] \" Stabilized temperature was not recorded for this batch, and thermometer ID and Calibration due date were also not recorded. b. The batch production record for [redacted] Lot # [redacted] manufactured on [redacted] states \" [redacted] \" 3. Your firm relies solely on content uniformity testing as the primary method for process validation and it is not consistent. For example: a. The batch production record for [redacted] Lot # [redacted] manufactured [redacted] - [redacted] was distributed to the customer on 7/9/2024. Samples of finished drug products were collected from the [redacted] of filling operation and tested separately for assay content. “Special Instructions: Drug Uniformity” b.The batch production record for [redacted] Lot # [redacted] manufactured [redacted] - () (4) was distributed to the customer on 9/28/2024. Samples of finished drug products were collected from the [redacted] of filling operation and [redacted] for assay content. “Special Instructions: Drug Uniformity ( [redacted] — of Run)”",
+  "detail_text_ko": "구체적으로, 공정 밸리데이션이 부적절하다. 벌크 혼합물이 균일하다고 보증할 데이터가 없다. 예를 들면:\n1. 귀사는 제조공정 중 혼합 균일성 시험을 실시하지 않아, 배치 전체에서 유효성분 균질성의 잠재적 변동을 발견할 수 없다.\n2. 귀사는 제조 중 적절한 시간 기반 및 온도 기반 공정관리를 완전히 수립하지 않았다. 예:\na. [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에는 \"[redacted] - [redacted]\"라고 기재되어 있다. 이 배치의 안정화 온도는 기록되지 않았고, 온도계 ID와 교정 만료일도 기록되지 않았다.\nb. [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에는 \"[redacted]\"라고 기재되어 있다.\n3. 귀사는 공정 밸리데이션의 주된 방법으로 함량균일성 시험에만 의존하고 있으며 이는 일관되지 않다. 예:\na. [redacted] - [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에 해당하는 제품은 2024년 7월 9일(7/9/2024)에 고객에게 유통되었다. 완제의약품 검체는 충전 작업의 [redacted]에서 채취하여 함량을 따로 시험했다. \"특별 지시사항: 의약품 균일성\"\nb. [redacted] - [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에 해당하는 제품은 2024년 9월 28일(9/28/2024)에 고객에게 유통되었다. 완제의약품 검체는 충전 작업의 [redacted]에서 채취하여 함량을 [redacted]했다. \"특별 지시사항: 의약품 균일성 (가동의 [redacted])\""
+ },
+ {
+  "finding_id": "finding-0240fe74381927bd64731b8a",
+  "finding_text_md5": "186dead27064c79d0894a371b27a70cd",
+  "detail_text": "Specifically, OTC drug products retain samples are not maintained in the same immediate container- closure system as the marketed product. For examples, OTC drug products [redacted] lot [redacted] (»)(4) manufactured on [redacted] and [redacted] lot [redacted] manufactured on [redacted] were observed not in the same container closure in the retain sample room.",
+  "detail_text_ko": "구체적으로, OTC 의약품 보관검체가 시판 제품과 동일한 직접 용기-마개 시스템에 보관되고 있지 않다. 예를 들어 [redacted]에 제조한 OTC 의약품 [redacted] 로트 [redacted] [redacted]와 [redacted]에 제조한 [redacted] 로트 [redacted]가 보관검체실에서 동일한 용기마개에 담겨 있지 않은 것이 관찰되었다.",
+  "ocr_dropped": [
+   "(»)(4)"
+  ]
+ },
+ {
+  "finding_id": "finding-0a890ba6ab7bc5ab0277d9ac",
+  "finding_text_md5": "996e1d6783dc603a2eee56755700223e",
+  "detail_text": "Specifically, Your equipment cleaning and sanitization log which is your firm's confirmation of which equipment was used have discrepancies with information on the batch production record. For example: 1. Batch production record for [redacted] Lot # [redacted] manufactured on [redacted] indicated Tank & as the production tank, and this lot is not on the cleaning log. 2. Batch production record for [redacted] Lot # [redacted] manufactured on [redacted] indicated Tank [redacted] as the production tank, and this lot is not on the cleaning log. 3. Batch production record for [redacted] Lot # [redacted] —_—smanufactured on [redacted] indicated Tank as the production tank, and this lot is not on the cleaning log. 4. Batch production record for [redacted] Lot # [redacted] manufactured on [redacted] indicated Tank as the production tank, and this lot is not on the cleaning log. 5. Batch production record for [redacted] Lot # [redacted] manufactured on [redacted] indicated Tan [redacted] as the production tank, and this lot is not on the cleaning log.",
+  "detail_text_ko": "구체적으로, 어떤 설비가 사용되었는지에 대한 귀사의 확인 기록인 설비 세척·소독 기록에는 배치 생산 기록의 정보와 불일치가 있다. 예를 들면:\n1. [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에는 탱크 (판독 불가)가 생산 탱크로 표시되어 있으나, 이 로트는 세척 기록에 없다.\n2. [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에는 탱크 [redacted]가 생산 탱크로 표시되어 있으나, 이 로트는 세척 기록에 없다.\n3. [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에는 탱크 (판독 불가)가 생산 탱크로 표시되어 있으나, 이 로트는 세척 기록에 없다.\n4. [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에는 탱크 (판독 불가)가 생산 탱크로 표시되어 있으나, 이 로트는 세척 기록에 없다.\n5. [redacted]에 제조한 [redacted] 로트 # [redacted]의 배치 생산 기록에는 탱크 [redacted]가 생산 탱크로 표시되어 있으나, 이 로트는 세척 기록에 없다."
+ },
+ {
+  "finding_id": "finding-3f636df64164db1a46c62136",
+  "finding_text_md5": "47da17fde3b9c4de6c83b9e5fe083c69",
+  "detail_text": "Specifically, your firm's equipment qualification is inadequate. For example, your attempt of performance (PQ) references Batch production records: [redacted], Lot # [redacted], manufactured on [redacted] _, [redacted], Lot # [redacted] manufactured on \" [redacted] - [redacted], and [redacted], Lot # [redacted] manufactured on [redacted], for the qualification is inadequate in that it does not provide full documentation of IQ, OQ, and PQ for compounding tanks. For filling equipment there is no IQ, OQ, and PQ used in the qualification of OTC drug products.",
+  "detail_text_ko": "구체적으로, 귀사의 설비 적격성평가는 부적절하다. 예를 들어 귀사의 성능적격성평가(PQ) 시도는 [redacted]에 제조한 [redacted], 로트 # [redacted], \"[redacted] - [redacted]\"에 제조한 [redacted], 로트 # [redacted], 그리고 [redacted]에 제조한 [redacted], 로트 # [redacted]의 배치 생산 기록을 적격성평가의 근거로 삼고 있는데, 조제 탱크에 대한 IQ, OQ, PQ의 완전한 문서를 제공하지 않아 부적절하다. 충전 설비의 경우 OTC 의약품의 적격성평가에 사용된 IQ, OQ, PQ가 없다."
+ },
+ {
+  "finding_id": "finding-40173c9f260557189f9513be",
+  "finding_text_md5": "c777c2d105ce2a16994ca7560838f109",
+  "detail_text": "Specifically, Between January 2024 and August 2024, your firm used [redacted] as the drug component to manufacture different over-the-counter (OTC) drug products for wholesale and distribution. [redacted] is a high-risk drug component for [redacted] and [redacted] contaminations. However, your firm did not adequately sample and test [redacted] for [redacted] and [redacted] from each container of each lot of each shipment before the high-risk drug component was used in the manufacture of drug products. Without appropriate sampling and testing of drug components, the quality and safety of drug products could not be ensured.",
+  "detail_text_ko": "구체적으로, 2024년 1월부터 2024년 8월 사이에 귀사는 도매 및 유통용의 여러 일반의약품(OTC) 제조에 [redacted]를 의약품 원료로 사용했다. [redacted]는 [redacted] 및 [redacted] 오염에 대해 고위험인 의약품 원료이다. 그러나 귀사는 이 고위험 의약품 원료를 의약품 제조에 사용하기 전에, 각 선적분의 각 로트의 각 용기에서 [redacted]에 대해 [redacted] 및 [redacted]의 검체채취와 시험을 적절히 실시하지 않았다. 의약품 원료에 대한 적절한 검체채취와 시험 없이는 의약품의 품질과 안전성을 보증할 수 없다."
+ },
+ {
+  "finding_id": "finding-ae9fef0c5ea9607528d68920",
+  "finding_text_md5": "1764db37772966f024714bb6e5486847",
+  "detail_text": "Specifically, your firm’s cleaning validation for the equipment used to manufacture and package the over-the-counter (OTC) drug products is deficient. Your firm used [redacted] and [redacted] methods to test cleaning procedures in the equipment cleaning validation (Validation Report: Cleaning and Sanitization of Production Equipment, Document Number: VR-12-03, Approved Date: September 18, 2014). However, the recovery study conducted in your equipment cleaning validation demonstrates that [redacted] and [redacted] testing failed to detect the dirty and clean surfaces of the production equipment. As a result, your firm’s proper equipment cleaning procedures cannot be assured. Without validated cleaning procedures for the equipment, the potential contamination that would alter the safety, identity, strength, quality, or purity of the drug products cannot be prevented.",
+  "detail_text_ko": "구체적으로, 일반의약품(OTC)의 제조 및 포장에 사용하는 설비에 대한 귀사의 세척 밸리데이션은 미흡하다. 귀사는 설비 세척 밸리데이션에서 세척 절차를 시험하기 위해 [redacted] 및 [redacted] 방법을 사용했다(밸리데이션 보고서: \"Cleaning and Sanitization of Production Equipment\"(생산 설비의 세척·소독), 문서 번호: VR-12-03, 승인일: 2014년 9월 18일). 그러나 귀사의 설비 세척 밸리데이션에서 실시한 회수율 연구는 [redacted] 및 [redacted] 시험이 생산 설비의 오염된 표면과 세척된 표면을 검출하지 못했음을 보여준다. 그 결과 귀사의 적절한 설비 세척 절차를 보증할 수 없다. 설비에 대한 밸리데이션된 세척 절차가 없으면 의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 잠재적 오염을 방지할 수 없다."
+ },
+ {
+  "finding_id": "finding-b08945d26b413bc01c7efa03",
+  "finding_text_md5": "db2cedeea8981f1132be2b0102c4e097",
+  "detail_text": "Specifically, identification testing of the active pharmaceutical ingredients has not been performed on final finished OTC drug products. For examples but not limited to the following: 1. No identification test was performed on the final release active ingredient of [redacted] that was used in the final finished OTC drug product [redacted] - [redacted] Lot No.: [redacted] - [redacted] that was produced on [redacted] and expires on [redacted] with [redacted] total finished goods produced and released by the quality unit on 04/30/2024. 2. No identification test was performed on the final release active ingredient of [redacted] that was used in the production of final finished drug product [redacted] Lot No.: [redacted] Manufactured on [redacted] ~—s and expired on [redacted] with total of (6) [redacted] finished goods produced and released by the quality unit on 04/03/2024. 3. No identification test was performed on the final release active ingredient of [redacted] that was used in the final finished OTC drug product [redacted] Lot No.: [redacted] that was produced on [redacted] and expires on [redacted] with [redacted] total finished goods produced and released by the quality unit on 06/28/2024. 4. No identification test was performed on the final release active ingredient of [redacted] that was used in the final finished OTC drug product [redacted] Lot. No.: [redacted] that was produced on [redacted] and expires on [redacted] with (6) [redacted] total finished goods produced and released by the quality unit on 03/14/2024.",
+  "detail_text_ko": "구체적으로, 최종 완제 OTC 의약품에 대해 원료의약품(API)의 확인시험이 수행되지 않았다. 다음은 그 예이며 이에 한정되지 않는다:\n1. [redacted]에 생산되고 [redacted]에 만료되며 2024년 4월 30일(04/30/2024)에 품질부서가 총 [redacted]개의 완제품을 생산·출하한 최종 완제 OTC 의약품 [redacted] - [redacted] 로트 번호: [redacted] - [redacted]에 사용된 [redacted]의 최종 출하 유효성분에 대해 확인시험이 수행되지 않았다.\n2. [redacted]에 제조되고 [redacted]에 만료되었으며 2024년 4월 3일(04/03/2024)에 품질부서가 총 [redacted]개의 완제품을 생산·출하한 최종 완제의약품 [redacted] 로트 번호: [redacted]의 생산에 사용된 [redacted]의 최종 출하 유효성분에 대해 확인시험이 수행되지 않았다.\n3. [redacted]에 생산되고 [redacted]에 만료되며 2024년 6월 28일(06/28/2024)에 품질부서가 총 [redacted]개의 완제품을 생산·출하한 최종 완제 OTC 의약품 [redacted] 로트 번호: [redacted]에 사용된 [redacted]의 최종 출하 유효성분에 대해 확인시험이 수행되지 않았다.\n4. [redacted]에 생산되고 [redacted]에 만료되며 2024년 3월 14일(03/14/2024)에 품질부서가 총 [redacted]개의 완제품을 생산·출하한 최종 완제 OTC 의약품 [redacted] 로트 번호: [redacted]에 사용된 [redacted]의 최종 출하 유효성분에 대해 확인시험이 수행되지 않았다.",
+  "ocr_dropped": [
+   "6"
+  ]
+ },
+ {
+  "finding_id": "finding-dc0e6f9f8770b7270b7ac252",
+  "finding_text_md5": "08e23a17fdf73dff7ad451b2b53c9d3c",
+  "detail_text": "Specifically, your firm has no inventory control records or reconciliation of the use of each lot of drug substances and excipients for any batch of the over-the-counter (OTC) drug products. Imestgsee Imesbpaer” Geagated Drg Cade",
+  "detail_text_ko": "구체적으로, 귀사는 일반의약품(OTC)의 어느 배치에 대해서도 원료의약품 및 첨가제의 각 로트 사용에 대한 재고 관리 기록이나 수불 대조가 없다."
+ },
+ {
+  "finding_id": "finding-8755989f14d6088a3b2a20c4",
+  "finding_text_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
+  "detail_text": "Specifically, you consistently fail to complete your stability OOS and non-conformance investigations in a timely manner without adequate justification. Examples are as follows: OTC Stability OOSs [redacted] Ointment Lot # [redacted] — [redacted] potency too low [redacted]. Investigation open for 340 days. [redacted] Ointment Lot # [redacted] — [redacted] _—potency too low [redacted] __. Investigation open for 340 days. [redacted] Gel Lot # [redacted] — [redacted] potency too high [redacted] too low [redacted]. Investigation open for 290 days. Lot # [redacted] — [redacted] potency too low [redacted] and [redacted]. Investigation open for 290 days. [redacted] Cream [redacted] (4). _. Investigation open for 163 days. Lot # [redacted] - [redacted] potency high [redacted] & [redacted]. Investigation open for 163 days. [redacted] Ointment Lot # [redacted] low potency [redacted] __. Investigation open for 93 days. [redacted] Ointment Lot # [redacted] - [redacted] potency too low [redacted] __. Investigation open for 49 days. [redacted] Ointment Lot # [redacted] — [redacted] high potency [redacted] — and [redacted] __. Investigation open for 39 days. OTC Non-Conformances Greater than 50% of the non-conformances you have initiated have been open for 156-681 days. The following investigations have been open for a year or more: [redacted] Pp (4) Packaging Error \" [redacted] Cream [redacted] Short Count Ointment [redacted] Short Count [redacted] Limit Change [redacted] Quarantine, Wrong Gel (b) (A) [redacted] Empty Doses 2) Cream [redacted] Leaking Cream [redacted] rong Item Printed Ointment [redacted]",
+  "detail_text_ko": "구체적으로, 귀사는 적절한 정당성 없이 안정성 OOS 및 부적합 조사를 지속적으로 적시에 완료하지 않았다. 예는 다음과 같다:\nOTC 안정성 OOS\n[redacted] 연고 로트 # [redacted] — [redacted] 역가 너무 낮음 [redacted]. 조사 340일 동안 미결.\n[redacted] 연고 로트 # [redacted] — [redacted] 역가 너무 낮음 [redacted]. 조사 340일 동안 미결.\n[redacted] 겔 로트 # [redacted] — [redacted] 역가 너무 높음 [redacted] 너무 낮음 [redacted]. 조사 290일 동안 미결.\n로트 # [redacted] — [redacted] 역가 너무 낮음 [redacted] 및 [redacted]. 조사 290일 동안 미결.\n[redacted] 크림 [redacted] [redacted]. 조사 163일 동안 미결.\n로트 # [redacted] - [redacted] 역가 높음 [redacted] 및 [redacted]. 조사 163일 동안 미결.\n[redacted] 연고 로트 # [redacted] 낮은 역가 [redacted]. 조사 93일 동안 미결.\n[redacted] 연고 로트 # [redacted] - [redacted] 역가 너무 낮음 [redacted]. 조사 49일 동안 미결.\n[redacted] 연고 로트 # [redacted] — [redacted] 높은 역가 [redacted] — 및 [redacted]. 조사 39일 동안 미결.\nOTC 부적합\n귀사가 개시한 부적합의 50%를 넘는 건이 156-681일 동안 미결 상태이다. 다음 조사는 1년 이상 미결 상태이다:\n[redacted] [redacted] 포장 오류 / [redacted] 크림 / [redacted] 수량 부족 / 연고 / [redacted] 수량 부족 / [redacted] 한도 변경 / [redacted] 격리, 잘못된 겔 [redacted] / [redacted] 빈 용량 / 크림 / [redacted] 누액 / 크림 / [redacted] 잘못된 품목 인쇄 / 연고 / [redacted]",
+  "ocr_dropped": [
+   "(4)",
+   "2)"
+  ]
+ },
+ {
+  "finding_id": "finding-dfad1a3103858f66ceb342d0",
+  "finding_text_md5": "c59ab5805cb3f1d3b63c436ba9059dd0",
+  "detail_text": "Specifically, you have failed to adhere to section 5.9 of your “Stability Design” SOP in that you did not establish a protocol for each drug product stating the parameters of a stability study including storage conditions, length of the study, testing time intervals, and the total number of samples to be tested.",
+  "detail_text_ko": "구체적으로, 귀사는 \"Stability Design\"(안정성 설계) SOP의 section 5.9를 준수하지 않았다. 즉, 보관 조건, 시험 기간, 시험 시점 간격, 시험할 총 검체 수를 포함한 안정성시험의 변수를 명시하는 계획서를 각 의약품별로 수립하지 않았다."
+ },
+ {
+  "finding_id": "finding-0325411025331f2da2bdde07",
+  "finding_text_md5": "6b2ee0a6e00213c23ba4bb5c24d072c3",
+  "detail_text": "Specifically, Your firm has not tested OTC drug products manufactured for the US market for stability to determine the expiration date. The products: oe wo are assigned [redacted] expiration date from the date of manufacture. The product [redacted] is assigned [redacted] expiration date from the date of manufacture. Ovei [redacted] batches of products shipped to the US i [redacted] are still within expiry date.",
+  "detail_text_ko": "구체적으로, 귀사는 미국(US) 시장용으로 제조한 OTC 의약품에 대해 유효기간을 정하기 위한 안정성시험을 실시하지 않았다. [redacted] 제품에는 제조일로부터 [redacted]의 유효기한이 부여되어 있다. [redacted] 제품에는 제조일로부터 [redacted]의 유효기한이 부여되어 있다. 미국(US)에 [redacted]에 선적된 제품 중 [redacted]개를 넘는 배치가 아직 유효기한 이내이다."
+ },
+ {
+  "finding_id": "finding-270f64be7c935cfdb608cf5c",
+  "finding_text_md5": "a7965ef4217e6bdd884c4df83a8bb3dc",
+  "detail_text": "Specifically, The reviewer of microbiological test results does not verify the original raw data for accuracy and completeness.",
+  "detail_text_ko": "구체적으로, 미생물 시험 결과의 검토자는 원본 원자료의 정확성과 완전성을 확인하지 않는다."
+ },
+ {
+  "finding_id": "finding-54c803f8319fc639603dcab6",
+  "finding_text_md5": "69d0f5a31b9f141efd877fa3bc135a41",
+  "detail_text": "Specifically, Your firm did not perform microbial testing of the finished drug product [redacted] manufactured for the US market.",
+  "detail_text_ko": "구체적으로, 귀사는 미국(US) 시장용으로 제조한 완제의약품 [redacted]의 미생물시험을 실시하지 않았다."
+ },
+ {
+  "finding_id": "finding-6b9f478c590f717136c71dce",
+  "finding_text_md5": "fba33f89f764e1b7d27238fe85c91ca6",
+  "detail_text": "Specifically, The building used in the processing and storing of the raw materials was not maintained in a good state of repair including A) The ceiling of raw material storage room had water damage stains and peeling paint above the bags storing raw ingredients. B) A door of the ingredient (API, [redacted] room was damaged and had large holes with potential for rodent and pest entry. C) Paint on the light frames above the raw material processing area and on the [redacted] room doors was found to be peeling at multiple locations. D) In adequate lighting in the raw material [redacted] processing areas. E) Raw materia [redacted] room hada dripping pipe with apparent mold on the wall.",
+  "detail_text_ko": "구체적으로, 원료의 가공 및 보관에 사용되는 건물이 다음을 포함하여 양호한 보수 상태로 유지되지 않았다:\nA) 원료 보관실 천장에는 원료를 담은 포대 위쪽에 누수로 인한 얼룩과 벗겨지는 페인트가 있었다.\nB) 원료(API, [redacted]) 작업실 문이 파손되어 설치류와 해충이 들어올 수 있는 큰 구멍이 있었다.\nC) 원료 가공 구역 위의 조명 틀과 [redacted] 작업실 문의 페인트가 여러 곳에서 벗겨지고 있는 것이 확인되었다.\nD) 원료 [redacted] 가공 구역의 조명이 부적절하다.\nE) 원료 [redacted] 작업실에 물이 새는 배관이 있었고 벽에 곰팡이로 보이는 것이 있었다."
+ },
+ {
+  "finding_id": "finding-7bd6c914b02e4f868943d2ca",
+  "finding_text_md5": "a3182fbbcb794bdeaf8aa6fccf25b1d1",
+  "detail_text": "Specifically, Equipment and utensils used for the manufacture ofUS drug products are not cleaned and maintained to prevent contamination including the following: (4 A) [redacted] S02009 used for the formulation of drug product [redacted] S02008 used for the formulation of drug product [redacted] we C) [redacted] used for transferring formulated US drug product intermediates to the [redacted] machine room. D) [redacted] $01007 used for [redacted] raw ingredients. E) [redacted] S01031 used for processing raw ingredients. In additional you firm did not conduct risk assessment for sharing of equipment and/or [redacted] between US and Domestic drug products/intermediates without performing major cleaning. Some of the ingredients used exclusively for Domestic products include oe we",
+  "detail_text_ko": "구체적으로, 미국(US) 의약품 제조에 사용하는 설비와 기구가 다음을 포함하여 오염 방지를 위해 세척·유지보수되지 않고 있다:\nA) 의약품 [redacted]의 조제에 사용되는 [redacted] S02009\n의약품 [redacted]의 조제에 사용되는 [redacted] S02008\nC) 조제된 미국(US) 의약품 중간제품을 [redacted] 기계실로 이송하는 데 사용되는 [redacted].\nD) [redacted] 원료에 사용되는 [redacted] $01007.\nE) 원료 가공에 사용되는 [redacted] S01031.\n또한 귀사는 대규모 세척(major cleaning)을 실시하지 않고 미국(US)용과 국내용 의약품/중간제품 간에 설비 및/또는 [redacted]를 공용하는 것에 대한 위험성 평가를 실시하지 않았다. 국내용 제품에만 사용하는 원료 중에는 (판독 불가)가 포함된다.",
+  "ocr_dropped": [
+   "(4"
+  ]
+ },
+ {
+  "finding_id": "finding-8a090af568c39082100f1a70",
+  "finding_text_md5": "3659e39112674075a2c857703f428be3",
+  "detail_text": "Specifically, Your firm did not perform growth promotion studies on each batch of media used for microbial testing of your finished drug products [redacted]",
+  "detail_text_ko": "구체적으로, 귀사는 완제의약품 [redacted]의 미생물 시험에 사용한 배지의 각 배치에 대해 성장촉진시험을 실시하지 않았다."
+ },
+ {
+  "finding_id": "finding-aceb32b97c8b036ecffcc839",
+  "finding_text_md5": "6ade5ab1a9e551bd0a02e3d4b3556f6e",
+  "detail_text": "Specifically, You did not perform testing of your finished product for identity and strength of each active ingredient prior to release including for a total o [redacted] batches of the following products manufactured for the US market. OC)",
+  "detail_text_ko": "구체적으로, 귀사는 미국(US) 시장용으로 제조한 다음 제품의 총 [redacted]개 배치를 포함하여, 출하 전에 완제품의 각 유효성분 확인 및 함량 시험을 실시하지 않았다.",
+  "ocr_dropped": [
+   "OC"
+  ]
+ },
+ {
+  "finding_id": "finding-f2ba118f9be67f99e08dad1e",
+  "finding_text_md5": "d47bd56426b335537b2f7d38562853ce",
+  "detail_text": "Specifically, A) Your quality unit does not review electronic raw data including but not limited to identify testing of a finished product and APIs by HPLC and GC. B) Your quality unit does not review audit trails on test results including for HPLC (Waters Chromatography Data System Empower 3 and Lab Solutions) and GC (Chromleon and OpenLab) to ensure data integrity. HPLC and GC are used to perform identity testing of APIs anda finished product. C) Your firm has not designed and performed cleaning validation studies on equipment used in the manufacture ofUS drug products including for oe D) You do not follow your procedure for “ [redacted] operating Regulations” CZ-21-4114 for testing of [redacted] The procedure requires [redacted] testing of [redacted] including for microorganisms. Your last [redacted] testing was performed on [redacted] Thewe is used in the production ofUS drug products and for cleaning ofproduction equipment. E) You do not follow your procedure “Laboratory management regulations” GL-ZL-2026 for data backup. Your SOP requires [redacted] data backup including for HPLC and GC data. However, your records indicate that you perform data back up [redacted] F) Your procedures for cleaning and cleaning verification of [redacted] is inadequate as it does not involves cleaning the interior of theme between batches of products considered similar.",
+  "detail_text_ko": "구체적으로,\nA) 귀사의 품질부서는 HPLC 및 GC에 의한 완제품과 API의 확인시험을 포함하되 이에 한정되지 않는 전자 원자료를 검토하지 않는다.\nB) 귀사의 품질부서는 데이터 완전성을 보증하기 위해 HPLC(Waters Chromatography Data System Empower 3 및 Lab Solutions)와 GC(Chromleon 및 OpenLab)를 포함한 시험 결과의 감사추적을 검토하지 않는다. HPLC와 GC는 API와 완제품의 확인시험에 사용된다.\nC) 귀사는 (판독 불가)를 포함하여 미국(US) 의약품 제조에 사용하는 설비에 대한 세척 밸리데이션 연구를 설계·실시하지 않았다.\nD) 귀사는 [redacted] 시험을 위한 \"[redacted] operating Regulations\"(운영 규정) CZ-21-4114 절차를 따르지 않는다. 이 절차는 미생물을 포함한 [redacted]의 [redacted] 시험을 요구한다. 귀사의 마지막 [redacted] 시험은 [redacted]에 실시되었다. 이 [redacted]는 미국(US) 의약품의 생산과 생산 설비의 세척에 사용된다.\nE) 귀사는 데이터 백업에 관한 \"Laboratory management regulations\"(시험실 관리 규정) GL-ZL-2026 절차를 따르지 않는다. 귀사의 SOP는 HPLC 및 GC 데이터를 포함한 데이터의 [redacted] 백업을 요구한다. 그러나 귀사의 기록에 따르면 귀사는 [redacted] 데이터 백업을 수행한다.\nF) [redacted]의 세척 및 세척 확인에 관한 귀사의 절차는 유사하다고 간주되는 제품 배치 사이에 [redacted]의 내부 세척을 포함하지 않아 부적절하다."
+ },
+ {
+  "finding_id": "finding-2a2e0a58f2f9a7aec3000c89",
+  "finding_text_md5": "e7c8ab160da2e4c4504e5210239a7de4",
+  "detail_text": "Specifically, a) Your firm failed to conduct identification tests for raw materials used in drug product manufacturing. Specifically, your firm failed to verify the identity of each component prior to use in manufacturing operations. For example, your firm used oe oe Lot [redacted] in the manufacture of [redacted] Lot # [redacted] Exp: [redacted] without performing the required identification testing to confirm these materials met established specifications. The failure to conduct proper identification testing creates a significant risk that incorrect, adulterated, or substandard raw materials may be incorporated into finished drug products, potentially compromising product safety, efficacy, and quality. b) From 01/31/2024 to 02/07/2025, your firm released [redacted] lots of [redacted] 4) to customer, and these lots were subsequently shipped to the US market. These lots were manufactured using [redacted] as an inactive ingredient. Your firm failed to conduct specific identity analysis for each lot of [redacted], which should include a limit test for oe and incorporate testing of samples from all containers of all lots received. Currently, your firm tests for [redacted] oe which does not ensure the safety and quality of each individual lot used in manufacturing. For example, [redacted] Lot Ho [redacted] (Bulk Lot # [redacted]. Exp. [redacted], was manufactured using [redacted] Lot # [redacted] which was accepted based solely on the supplier's Certificate of Analysis (COA) for [redacted] without independent verification testing.",
+  "detail_text_ko": "구체적으로,\na) 귀사는 의약품 제조에 사용되는 원료에 대해 확인시험을 실시하지 않았다. 구체적으로, 귀사는 제조 작업에 사용하기 전에 각 원료의 확인(identity)을 검증하지 않았다. 예를 들어 귀사는 [redacted] 로트 # [redacted], 사용기한: [redacted]의 제조에 (판독 불가) 로트 [redacted]를 사용하면서, 이 원료가 확립된 규격을 충족하는지 확인하는 데 요구되는 확인시험을 실시하지 않았다. 적절한 확인시험을 실시하지 않으면 잘못되었거나 불량하거나 기준에 미달하는 원료가 완제의약품에 혼입될 상당한 위험이 생기며, 제품의 안전성, 유효성, 품질이 저해될 수 있다.\nb) 2024년 1월 31일(01/31/2024)부터 2025년 2월 7일(02/07/2025)까지 귀사는 [redacted]의 [redacted]개 로트를 고객에게 출하했고, 이 로트는 이후 미국(US) 시장으로 선적되었다. 이 로트는 [redacted]를 비활성 성분으로 사용하여 제조되었다. 귀사는 [redacted]의 각 로트에 대해 특정 확인 분석을 실시하지 않았으며, 이 분석에는 (판독 불가)에 대한 한도시험이 포함되어야 하고 입고된 모든 로트의 모든 용기에서 채취한 검체의 시험이 포함되어야 한다. 현재 귀사는 [redacted](판독 불가)에 대해 시험하고 있으나, 이는 제조에 사용되는 각 개별 로트의 안전성과 품질을 보증하지 않는다. 예를 들어 [redacted] 로트 번호 [redacted](벌크 로트 # [redacted], 사용기한 [redacted])는, 독립적인 검증 시험 없이 [redacted]에 대한 공급업체의 시험성적서(COA)에만 근거하여 적합 판정한 [redacted] 로트 # [redacted]를 사용하여 제조되었다.",
+  "ocr_dropped": [
+   "4)"
+  ]
+ },
+ {
+  "finding_id": "finding-3e4f54e7f56a59d7f44dad12",
+  "finding_text_md5": "acbb8709670431ac34c3a1a80fae9162",
+  "detail_text": "Specifically, Your firm failed to establish a written testing program designed to assess the stability characteristics of oe Your firm currently proposes a [redacted] 4) expiration period without adequate supporting stability data. The proposed expiration date is based solely on 6-month accelerated condition (ACC) data for bulk, which is insufficient to support the claimed shelf life according to established stability testing. Additionally, your firm failed to place at least one (1) batch of each commercial product on long-term stability testing under recommended storage conditions. This deficiency prevents your firm from demonstrating that the products maintain their identity, strength, quality, and purity throughout the proposed shelf-life period.",
+  "detail_text_ko": "구체적으로, 귀사는 (판독 불가)의 안정성 특성을 평가하도록 설계된 문서화된 시험 프로그램을 수립하지 않았다. 귀사는 현재 이를 뒷받침하는 적절한 안정성 데이터 없이 [redacted]의 유효기간을 제시하고 있다. 제시한 유효기한은 벌크에 대한 6개월 가속 조건(ACC) 데이터에만 근거하는데, 이는 확립된 안정성시험에 비추어 주장하는 유효기간을 뒷받침하기에 부족하다. 또한 귀사는 각 상업 제품의 최소 1개 배치를 권장 보관 조건의 장기 안정성시험에 투입하지 않았다. 이 결함으로 인해 귀사는 제시한 유효기간 전체에 걸쳐 제품이 확인, 함량, 품질, 순도를 유지함을 입증할 수 없다.",
+  "ocr_dropped": [
+   "4)"
+  ]
+ },
+ {
+  "finding_id": "finding-66e53f922d6eaefd29e71d27",
+  "finding_text_md5": "33f465707ed5abb7c8c850344206a088",
+  "detail_text": "Specifically, Your firm manufactured several products using inactive ingredients that failed testing. Following are the examples I observed during my review, but are not limited to: a) On 09/24/2024, your firm opened an OOS investigation #122 for one of the inactive ingredients used in the manufacturing of oe mL), Lot # [redacted] #(Bulk Lot # [redacted] Ex [redacted] ‘-Your contract testing laboratory reported twice for failed [redacted] content in oe, Batch [redacted] Your firm proceeded with manufacturing of finished product Lot # [redacted] using the failed inactive ingredient. This product was later released to your customer and subsequently shipped to the US market. b) On 05/16/2024, your firm opened an OOS investigation #115 for the inactive ingredient used in [redacted] Tot He [redacted] and [redacted] Lot He [redacted] Your contract testing laboratory reported an OOS for impurity failure in [redacted] Lot # [redacted] Related substances were reported as more than [redacted] % for a specification of NMU [redacted] %. Your firm proceeded with manufacturing of finished products Lot # [redacted] and Lot # [redacted] using the failed inactive ingredient. These products were later released to your customer and subsequently shipped to the US market.",
+  "detail_text_ko": "구체적으로, 귀사는 시험에 부적합한 비활성 성분을 사용하여 여러 제품을 제조했다. 다음은 실사관이 검토 중 관찰한 예이며 이에 한정되지 않는다:\na) 2024년 9월 24일(09/24/2024), 귀사는 (판독 불가 mL), 로트 # [redacted] (벌크 로트 # [redacted] 사용기한 [redacted])의 제조에 사용된 비활성 성분 중 하나에 대해 OOS 조사 #122를 개시했다. 귀사의 위탁시험기관은 [redacted] 배치 [redacted]의 [redacted] 함량 부적합을 2회 보고했다. 귀사는 부적합한 비활성 성분을 사용하여 완제품 로트 # [redacted]의 제조를 진행했다. 이 제품은 이후 고객에게 출하되었고 미국(US) 시장으로 선적되었다.\nb) 2024년 5월 16일(05/16/2024), 귀사는 [redacted] 로트 번호 [redacted] 및 [redacted] 로트 번호 [redacted]에 사용된 비활성 성분에 대해 OOS 조사 #115를 개시했다. 귀사의 위탁시험기관은 [redacted] 로트 # [redacted]의 불순물 부적합에 대한 OOS를 보고했다. 유연물질은 NMT [redacted] % 규격에 대해 [redacted] %를 초과하는 것으로 보고되었다. 귀사는 부적합한 비활성 성분을 사용하여 완제품 로트 # [redacted] 및 로트 # [redacted]의 제조를 진행했다. 이 제품은 이후 고객에게 출하되었고 미국(US) 시장으로 선적되었다.",
+  "ocr_dropped": [
+   "NMU"
+  ]
+ },
+ {
+  "finding_id": "finding-7e25f3a37045f8fa62c651f2",
+  "finding_text_md5": "f6357770d2814d6586be095fafafc0b1",
+  "detail_text": "Specifically, Your firm failed to conduct hold time studies for products manufactured at your facility. For example, On [redacted], your firm compounded [redacted] Bulk Lot # [redacted]. but did not complete filling operations until [redacted] (final lot # [redacted], representing a hold time of approximately [redacted] between compounding and final packaging. Without proper hold time studies, your firm cannot demonstrate that the product maintains its identity, strength, quality, and purity during extended storage periods between manufacturing steps.",
+  "detail_text_ko": "구체적으로, 귀사는 귀 시설에서 제조한 제품에 대해 보관시간(hold time) 연구를 실시하지 않았다. 예를 들어 [redacted]에 귀사는 [redacted] 벌크 로트 # [redacted]를 조제했으나, [redacted](최종 로트 # [redacted])까지 충전 작업을 완료하지 않아, 조제와 최종 포장 사이의 보관시간이 약 [redacted]에 이르렀다. 적절한 보관시간 연구 없이는 제조 단계 사이의 장기간 보관 동안 제품이 확인, 함량, 품질, 순도를 유지함을 입증할 수 없다."
+ },
+ {
+  "finding_id": "finding-865f4aa8610448e13d6f1517",
+  "finding_text_md5": "d9b23901d2a84b4859ccc75a860d9e1a",
+  "detail_text": " Specifically, From 05/04/2022 to 05/19/2025 your firm released approximatel [redacted] lots of products to customers without conducting [redacted] testing. These lots shipped to the US market. All your products contains [redacted] an inactive ingredient in the formulations, which significantly increases the microbiological risk profile and necessitates comprehensive microbiological testing to ensure product safety. For example, the [redacted], Lot # [redacted], Exp: [redacted] was released on 05/07/2024 without conducting testing for [redacted]",
+  "detail_text_ko": "구체적으로, 2022년 5월 4일(05/04/2022)부터 2025년 5월 19일(05/19/2025)까지 귀사는 [redacted] 시험을 실시하지 않고 약 [redacted]개 로트의 제품을 고객에게 출하했다. 이 로트는 미국(US) 시장으로 선적되었다. 귀사의 모든 제품은 처방에 비활성 성분인 [redacted]를 함유하며, 이는 미생물학적 위험 특성을 크게 높여 제품 안전성을 보증하기 위한 포괄적인 미생물시험을 필요로 한다. 예를 들어 [redacted], 로트 # [redacted], 사용기한: [redacted]는 [redacted] 시험을 실시하지 않고 2024년 5월 7일(05/07/2024)에 출하되었다."
+ },
+ {
+  "finding_id": "finding-abef04fa0856ba5d5296a715",
+  "finding_text_md5": "d44f3e28ff1506d30c2e059c66e25d4c",
+  "detail_text": "Specifically, Your firm failed to test finished drug products for all required specifications prior to release. From 05/04/2022 to 05/19/2025, your firm manufactured and released approximately [redacted] batches to your customers without conducting comprehensive finished product testing. These lots were subsequently shipped to the US market. Your firm currently relies only on bulk drug testing results for finished product release, which is inadequate to ensure the quality and safety of the final dosage form. For example, the [redacted] Lot # [redacted] (Bulk Batch Lot # [redacted] Exp: [redacted] was released on 05/07/2024 without testing the finished dosage form, relying solely on bulk drug testing results. The absence of finished product testing creates significant risk that products not meeting quality standards may be released to the market, potentially compromising patient safety and product efficacy.",
+  "detail_text_ko": "구체적으로, 귀사는 출하 전에 요구되는 모든 규격에 대해 완제의약품을 시험하지 않았다. 2022년 5월 4일(05/04/2022)부터 2025년 5월 19일(05/19/2025)까지 귀사는 포괄적인 완제품 시험을 실시하지 않고 약 [redacted]개 배치를 제조하여 고객에게 출하했다. 이 로트는 이후 미국(US) 시장으로 선적되었다. 귀사는 현재 완제품 출하를 벌크 의약품 시험 결과에만 의존하고 있으며, 이는 최종 제형의 품질과 안전성을 보증하기에 부적절하다. 예를 들어 [redacted] 로트 # [redacted](벌크 배치 로트 # [redacted], 사용기한: [redacted])는 벌크 의약품 시험 결과에만 의존하여, 최종 제형을 시험하지 않은 채 2024년 5월 7일(05/07/2024)에 출하되었다. 완제품 시험이 없으면 품질 기준을 충족하지 않는 제품이 시장에 출하될 상당한 위험이 생기며, 환자 안전과 제품 유효성이 저해될 수 있다."
+ },
+ {
+  "finding_id": "finding-bb757e8ca4f5b996bbba8662",
+  "finding_text_md5": "13cf3c5dcb0a41b7f8e89e26096d5dbe",
+  "detail_text": "Specifically, I observed [redacted] tanks in the warehouse and [redacted] tanks in the compounding area that lacked appropriate status identification. According to the cleaning logbooks, these tanks had been cleaned; however, the status was not clearly indicated through proper labeling. According to your written procedure no. 30022.04: Status Labeling in Production, new green cleaned labels should be attached after equipment cleaning. The absence of clear status labeling creates potential for cross-contamination and makes it difficult to verify equipment readiness for use. These tanks are being used in the manufacturing of several products including The we mL).",
+  "detail_text_ko": "구체적으로, 실사관은 창고의 [redacted]개 탱크와 조제 구역의 [redacted]개 탱크에 적절한 상태 식별 표시가 없는 것을 관찰했다. 세척 일지에 따르면 이 탱크들은 세척되었으나, 적절한 라벨 표시를 통해 상태가 명확히 나타나지 않았다. 귀사의 문서화된 절차 번호 30022.04: 생산 중 상태 라벨링(Status Labeling in Production)에 따르면, 설비 세척 후 새로운 녹색 세척 완료 라벨을 부착해야 한다. 명확한 상태 라벨이 없으면 교차오염 가능성이 생기고 설비의 사용 준비 상태를 확인하기 어렵다. 이 탱크들은 (판독 불가 mL)를 포함한 여러 제품의 제조에 사용되고 있다."
+ },
+ {
+  "finding_id": "finding-c24988f979cf7d650f8cb20c",
+  "finding_text_md5": "989bf1ed8fc91a3ce6b6bcac357435c1",
+  "detail_text": "Specifically, On 07/25/2025, during my walkthrough inspection, I observed inadequate label storage controls. Multiple different label rolls were stored together in plastic bags in an open warehouse environment accessible to all personnel, creating significant risk for label mix-ups, unauthorized access, and compromised chain of custody during labeling operations. Additionally, your firm failed to have a written procedure for the labeling issuance and control.",
+  "detail_text_ko": "구체적으로, 2025년 7월 25일(07/25/2025) 현장 점검 중 실사관은 라벨 보관 관리가 부적절한 것을 관찰했다. 서로 다른 여러 라벨 롤이 모든 직원이 접근할 수 있는 개방된 창고 환경의 비닐봉지에 함께 보관되어 있어, 라벨 혼동, 무단 접근, 라벨링 작업 중 관리 연속성(chain of custody) 훼손의 상당한 위험을 만들었다. 또한 귀사는 표시자재의 불출 및 관리에 대한 문서화된 절차를 갖추지 않았다."
+ },
+ {
+  "finding_id": "finding-cdca33588855e3c936fbe541",
+  "finding_text_md5": "be777a71f2518e8b6174bec333e019b6",
+  "detail_text": "Specifically, Your process validation report VMP-VR0031.00 for the manufacturing of [redacted] bulk fails to demonstrate that written procedures designed to assure that drug products have the identity, strength, quality, and purity they purport or are represented to possess are adequate. The validation lacks sufficient details regarding critical process parameters, in-process controls, and acceptance criteria for manufacturing steps. Additionally, the validation scope is limited to bulk product testing and does not address process parameter controls to ensure consistent product quality throughout the manufacturing process. Moreover, your firm failed to validate the filling/packaging process.",
+  "detail_text_ko": "구체적으로, [redacted] 벌크 제조에 대한 귀사의 공정 밸리데이션 보고서 VMP-VR0031.00은, 의약품이 표방하거나 표시한 확인, 함량, 품질, 순도를 갖도록 보증하기 위해 설계된 문서화된 절차가 적절하다는 것을 입증하지 못한다. 이 밸리데이션은 중요공정변수, 공정관리, 제조 단계의 허용기준에 관한 충분한 세부 내용이 없다. 또한 밸리데이션 범위가 벌크 제품 시험에 한정되어 있으며, 제조공정 전체에 걸쳐 일관된 제품 품질을 보증하기 위한 공정변수 관리를 다루지 않는다. 더욱이 귀사는 충전/포장 공정을 밸리데이션하지 않았다."
+ },
+ {
+  "finding_id": "finding-043b4dcba76d78c55edd08dd",
+  "finding_text_md5": "102ac90b9b647e2b08c7e8e72d9d6606",
+  "detail_text": "Specifically, during the inspection, we observed torn and discarded GMP documents in the trash bin located in the QC laboratory. Your firm was unaware that these GMP documents were altered and discarded. GMP documents are not managed according to your procedures, document # 02-QA-2-001 and 02-QA-2-004.",
+  "detail_text_ko": "구체적으로, 실사 중 실사관은 QC 시험실의 쓰레기통에서 찢겨 버려진 GMP 문서를 관찰했다. 귀사는 이 GMP 문서가 변경되고 폐기된 것을 알지 못했다. GMP 문서가 귀사의 절차(문서 번호 02-QA-2-001 및 02-QA-2-004)에 따라 관리되지 않고 있다."
+ }
+]

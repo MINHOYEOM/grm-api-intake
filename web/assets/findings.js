@@ -1631,6 +1631,18 @@
   // index.html 은 같은 findings/ 디렉터리의 부모·자식 경로라 rel_root 계산 없이
   // "firm/index.html" 상대경로 하나로 충분하다. 013 미적용 라이브에서는 row 에 firm_key
   // 가 아예 없으므로(방어) 링크 없이 기존 텍스트 그대로 렌더한다(하위호환).
+  // [부적합 문서 개수 2026-12-25] EU·MHRA 문서에 기관이 적은 결함 개수. 빌드가 페이지에 실은 값만 쓴다(없으면 종전 "지적 N건").
+  var _STATED = null;
+  function statedLabel(head) {
+    if (!/GMP NCR/.test(String(head.source || ""))) return "";   // 숫자 문서 id 는 FDA 483 과 겹칠 수 있다
+    if (_STATED === null) {
+      try { _STATED = JSON.parse(cfg.getAttribute("data-stated")) || {}; }
+      catch (e) { _STATED = {}; }
+    }
+    var v = Object.prototype.hasOwnProperty.call(_STATED, String(head.document_id)) ? _STATED[String(head.document_id)] : "";
+    return typeof v === "string" ? v : "";
+  }
+
   function buildDocHead(rows) {
     var head = rows[0];
     var docHead = el("div", "fnd-doc-head");
@@ -1660,6 +1672,9 @@
       meta.appendChild(inspSpot);
     }
     meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
+    // 개수가 있는 EU·MHRA 문서만 같은 칸의 글을 바꾼다 — 칸은 늘지 않는다.
+    var stated = statedLabel(head);
+    if (stated) meta.lastChild.textContent = stated;
     // [FDA 483 실사관 표기] 값이 있을 때만 span 을 만든다(빈 라벨 금지). 기존 .fnd-doc-count
     // 클래스를 그대로 재사용해 신규 CSS 0(§ 최소화 원칙) — 시각적으로 동일한 보조 메타
     // 텍스트다. 이름은 textContent 로만 대입하므로 HTML 특수문자가 있어도 안전하게
@@ -3029,6 +3044,11 @@
         currentPage = target;
         render(); // render() 가 pager 를 통째로 재생성하므로 로딩 상태는 자연히 정리된다.
         if (data._info) searchNotice("info", data._info);
+        // [212] 검색어 모으기(켜진 빌드에서만 있다). 조건을 건 결과 건수는 검색어의 건수가 아니라서 싣지 않는다.
+        if (window.GRM_TERM && !similarMode) {
+          var narrowed = state.text_only || ACTIVE_FILTER_DEFS.some(function (def) { return def[0] !== "q" && !!state[def[0]]; });
+          window.GRM_TERM.result(state.q, narrowed ? null : data.totals.findings);
+        }
         // [로딩 UX b′] fetch 완료 후 목표 페이지 렌더가 끝나면 결과 목록 상단으로 스크롤한다
         // — 페이지네이션 바 클릭(goToPageFromPager())에서만(doScroll), 필터/검색/정렬 변경발
         // goToPage(1) 리셋은 스크롤하지 않는다. ★실사용자 신고 반영 2건: ①.fnd-tools 가

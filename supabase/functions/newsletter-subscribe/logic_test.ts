@@ -86,6 +86,9 @@ function makeWorld(
       async pendingByLinkHash(h) {
         return rows.find((r) => r.link_hash === h && !r.consumed_at) ?? null;
       },
+      async linkUsed(h) {
+        return rows.some((r) => r.link_hash === h && !!r.consumed_at);
+      },
       async bumpAttempt(id, max) {
         const r = rows.find((x) => x.id === id);
         if (!r || r.consumed_at || r.attempts >= max) return null;
@@ -262,8 +265,9 @@ test("메일 링크 확정 — 토큰은 해시로만, 한 번만 쓴다, 확정
   assert.deepEqual(w.upserts, [{ lang: "ko", path: "/glossary/x/" }]);
   assert.equal(row.confirm_via, "link");
   assert.equal(row.email_enc, null); // 확정 뒤 암호문도 지운다
+  // 같은 링크를 다시 눌러도 새로 등록하지 않는다 — '만료'가 아니라 이미 확정했다고 답한다.
   const again = await handleConfirmLink(w.deps, { token });
-  assert.equal(again.body.error, "expired");
+  assert.deepEqual(again.body, { ok: true, status: "already" });
   assert.equal(w.upserts.length, 1);
 });
 

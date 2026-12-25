@@ -248,7 +248,7 @@ class PendingAndConfirmPage(unittest.TestCase):
             if f.is_file():
                 self.assertNotIn("subscribe/confirm", f.read_text(encoding="utf-8"), rel)
 
-    def _run_page(self, search: str, click: bool, pend: str = "junk") -> dict:
+    def _run_page(self, search: str, click: bool, pend: str = "junk", reply: str = '{"ok":true,"status":"subscribed"}') -> dict:
         node = shutil.which("node")
         if not node:
             self.skipTest("node 없음")
@@ -257,6 +257,7 @@ const calls = [], store = {}, listeners = {};
 function el(id){ return { id, hidden:false, disabled:false, textContent:"", attrs:{}, getAttribute(k){return this.attrs[k]??null;},
   setAttribute(k,v){this.attrs[k]=v;}, addEventListener(t,f){ listeners[id+":"+t]=f; }, querySelectorAll(){ return []; } }; }
 const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg"),
+  "grm-confirm-again": Object.assign(el("grm-confirm-again"), { hidden: true }),
   "grm-confirm-get": Object.assign(el("grm-confirm-get"), { hidden: true }) };
 els["grm-confirm"].attrs["data-api"] = "https://api.test/fn";
 globalThis.document = { getElementById: (id) => els[id] || null, documentElement: {} };
@@ -268,19 +269,20 @@ const pendMode = process.argv[5] || "junk";
 store["grm-sub-pending"] = pendMode === "live" ? JSON.stringify({ pid: "p1", m: "a***@x.test", l: "ko", x: Date.now() + 3600e3 })
   : pendMode === "old" ? JSON.stringify({ pid: "p1", m: "a***@x.test", l: "ko", x: Date.now() - 1000 }) : "x";
 globalThis.fetch = (url, init) => { calls.push(["fetch", url, init.method, init.body]);
-  return Promise.resolve({ json: () => Promise.resolve({ ok: true, status: "subscribed" }) }); };
+  return Promise.resolve({ json: () => Promise.resolve(JSON.parse(process.argv[6])) }); };
 require(process.argv[3]);
 (async () => {
   await new Promise(r => setTimeout(r, 20));
   if (process.argv[4] === "1" && listeners["grm-confirm-btn:click"]) { listeners["grm-confirm-btn:click"](); await new Promise(r => setTimeout(r, 20)); }
-  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], get: !els["grm-confirm-get"].hidden }));
+  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], get: !els["grm-confirm-get"].hidden,
+    again: !els["grm-confirm-again"].hidden, btnHidden: els["grm-confirm-btn"].hidden, msg: els["grm-confirm-msg"].textContent }));
 })();
 '''
         d = pathlib.Path(tempfile.mkdtemp(prefix="grm_confirm_js_"))
         self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         (d / "page.js").write_text(self._script(), encoding="utf-8")
         (d / "h.js").write_text(harness, encoding="utf-8")
-        r = subprocess.run([node, str(d / "h.js"), search, str(d / "page.js"), "1" if click else "0", pend],
+        r = subprocess.run([node, str(d / "h.js"), search, str(d / "page.js"), "1" if click else "0", pend, reply],
                            capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout.strip().splitlines()[-1])
@@ -336,6 +338,30 @@ require(process.argv[3]);
             if rel.startswith("en/"):
                 self.assertNotIn("welcome/index.html\">", html, rel)
                 self.assertIn("getT:''", html, rel)
+
+    def test_expired_link_offers_a_place_to_sign_up_again(self):
+        """[2026-12-25] 만료된 링크로 온 사람에게는 다시 신청할 곳을 준다 — 그 전에는 숨어 있고 구독 표시도 없다."""
+        html = self.page.read_text(encoding="utf-8")
+        self.assertIn('id="grm-confirm-again" hidden><a class="gc-btn" href="../../index.html#subscribe"', html)
+        self.assertIn('data-en-href="../../en/index.html#subscribe"', html)
+        for rel in ("index.html", "en/index.html"):
+            self.assertIn('id="subscribe"', (self.out / rel).read_text(encoding="utf-8"), rel)
+        out = self._run_page(f"?t={self.TOKEN}", click=True, reply='{"error":"expired"}')
+        self.assertEqual((out["again"], out["btnHidden"]), (True, True))
+        self.assertNotIn("grm-sub-ok", out["store"])
+        self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=True)["again"])
+
+    def test_used_link_is_not_called_expired(self):
+        out = self._run_page(f"?t={self.TOKEN}&l=en", click=True, reply='{"ok":true,"status":"already"}')
+        self.assertIn("already used", out["msg"])
+        self.assertEqual((out["again"], out["get"]), (False, False))
+        self.assertNotIn("grm-sub-ok", out["store"])  # 수신거부한 주소일 수도 있어 구독 표시는 세우지 않는다
+        self.assertNotIn("grm-sub-pending", out["store"])
+
+    def test_english_mail_does_not_open_on_korean_menus(self):
+        head = self.page.read_text(encoding="utf-8").split("</head>")[0]
+        self.assertIn("className+=' gc-en'", head)
+        self.assertIn(".gc-en header.nav,.gc-en footer.site{display:none}", head)
 
     def test_link_alone_confirms_for_the_person_who_signed_up_here(self):
         """[링크 한 번 2026-12-17] 이 브라우저에 24시간 안의 코드 대기 기억이 있으면(=여기서 직접 신청한 사람)
@@ -468,6 +494,8 @@ console.log(JSON.stringify({asks,delays,log,stage:u.stage}));})();
             s = SwitchOnUsesGate._gate_script((self.out / rel).read_text(encoding="utf-8"))
             pend = re.search(r"\n    pending:'(.*?)',\n", s).group(1)
             self.assertIn(hint, pend, rel)
+            sent = re.search(r"\n    sent:'(.*?)',\n", s).group(1)
+            self.assertIn({"스팸함": "이 화면은 닫아도 됩니다", "spam folder": "you can close this page"}[hint], sent, rel)
 
     def test_mask_hides_local_part(self):
         node = shutil.which("node")

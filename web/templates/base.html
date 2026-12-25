@@ -266,7 +266,7 @@
       {% if signup_path_fields %}<input type="hidden" name="SIGNUP_PATH" value="" /><input type="hidden" name="SIGNUP_LANG" value="" />{% endif %}
       <button class="btn coral" type="submit">{{ _("무료 구독") }}</button>
     </form>
-    <p class="note">{% if sub_api %}{{ _("메일로 받은 확인 코드를 입력하면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% else %}{{ _("확인 메일의 버튼을 누르면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% endif %}</p>
+    <p class="note">{% if sub_api %}{{ _("확인 메일의 버튼을 누르거나 코드를 입력하면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% else %}{{ _("확인 메일의 버튼을 누르면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% endif %}</p>
   </div>
   {# 인라인 성공 상태(방식 A) — 제출 시 intro 를 감추고 이 패널만 표시. 페이지 이동 없음. 아이콘=코랄 원형 + SVG 체크(웹폰트 비의존). #}
   <div id="grm-sub-done" class="sub-done" role="status" aria-live="polite" hidden>
@@ -1003,8 +1003,8 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var API='{{ sub_api|js_sq }}',SITEKEY='{{ turnstile_site_key|js_sq }}',PAGE_LANG='{{ lang|js_sq }}';
   var T={
     codeLabel:'{{ _("메일로 받은 6자리 코드")|js_sq }}',codePh:'{{ _("6자리 코드")|js_sq }}',confirm:'{{ _("확인")|js_sq }}',
-    sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 24시간 동안 유효합니다. 메일이 안 보이면 스팸함을 확인해 주세요.")|js_sq }}',
-    pending:'{{ _("{m} 로 보낸 확인 메일의 6자리 코드를 입력해 주세요. 메일의 구독 확정 버튼을 눌러도 됩니다. 메일이 안 보이면 스팸함을 확인해 주세요.", m="{m}")|js_sq }}',
+    sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르면 끝나니 이 화면은 닫아도 됩니다. 6자리 코드를 여기에 입력해도 됩니다. 24시간 동안 유효합니다. 회사 메일은 늦게 오거나 스팸함·격리함에 있을 수 있습니다.")|js_sq }}',
+    pending:'{{ _("{m} 로 확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 회사 메일은 늦게 오거나 스팸함·격리함에 있을 수 있습니다.", m="{m}")|js_sq }}',
     resend:'{{ _("코드 다시 받기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
     bad:'{{ _("코드가 맞지 않습니다. 다시 확인해 주세요.")|js_sq }}',expired:'{{ _("코드가 만료되었거나 없습니다. 코드를 다시 받아 주세요.")|js_sq }}',
     bounced:'{{ _("확인 메일이 되돌아왔습니다. 이메일 주소를 확인하고 다시 신청해 주세요.")|js_sq }}',

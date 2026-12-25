@@ -4607,6 +4607,7 @@
      "finding_id": "finding-ac001cc24668b664fbbe124c",
      "quote": "absence of toxicological evaluation of the multi production facility",
      "why": "잔류 한도는 독성 평가에 근거해 정하고 문서화하며 세척제 한도도 둘 것 ↔ 다품목 시설의 독성 평가가 없었다.",
+     "quote_ko": "다품목 생산 시설에 대한 독성학적 평가 부재",
      "fp": "5310223a55be",
      "fp_ko": "cd6d60d4cd73"
     },
@@ -4978,6 +4979,7 @@
      "finding_id": "finding-7db326c79865049183afaf8e",
      "quote": "현재의 공정검사 방법과 상이한 공정 밸리데이션에 대하여 조치할 것\n- 공정 밸리데이션 계획서 및 보고서를 상세히 작성할 것",
      "why": "프로토콜·보고서에 정해진 항목을 담아야 함 ↔ 공정 밸리데이션 계획서·보고서가 상세하지 않음.",
+     "quote_ko": "현재의 공정검사 방법과 상이한 공정 밸리데이션에 대하여 조치할 것\n- 공정 밸리데이션 계획서 및 보고서를 상세히 작성할 것",
      "fp": "6b41ba12431f",
      "fp_ko": "8157f88b4a5a"
     }
@@ -5165,6 +5167,7 @@
      "finding_id": "finding-bc56ec1266be16b4084600a2",
      "quote": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가(qualification)를 실시할 것",
      "why": "1차 포장 설비는 중요 공정변수의 운전 범위에서 적격성평가 ↔ 포장장비의 중요 공정변수를 반영한 적격성평가를 하지 않음.",
+     "quote_ko": "내용고형제 포장장비의 중요 공정변수를 반영하여 적격성평가(qualification)를 실시할 것",
      "fp": "6b4a57724576",
      "fp_ko": "c28495a71f24"
     }
@@ -5456,6 +5459,7 @@
      "finding_id": "finding-88121707b5c430035287cadc",
      "quote": "revealed gaps in the ceiling that connect to the unclassified utility space, cracked and peeling surfaces on the floors and walls, flaking paint on the ceiling near air return vents",
      "why": "노출 구역의 내부 표면은 매끄럽고 균열·틈이 없어야 함 ↔ 혼합실 천장의 틈, 바닥·벽의 균열과 벗겨짐이 있었다.",
+     "quote_ko": "비관리구역(unclassified) 유틸리티 공간과 연결되는 천장 틈, 균열 및 벗겨진 바닥·벽 표면, 공기 회수구 근처 천장의 페인트 박리",
      "fp": "c60112435acb",
      "fp_ko": "ba3653b02ebc"
     },
@@ -6685,6 +6689,7 @@
      "finding_id": "finding-6f469b740d7a8c3f6bbe8c84",
      "quote": "you have not investigated complaints received related to your products, including complaints involving reports of adverse events, in accordance with your written procedures",
      "why": "이상사례 보고가 있으면 품질 조사를 할 절차가 있어야 함 ↔ 이상사례 관련 불만을 서면 절차대로 조사하지 않음",
+     "quote_ko": "귀사는 이상반응(adverse event) 보고와 관련된 불만사항을 포함하여 귀사 제품과 관련하여 접수된 불만사항을, 귀사의 서면 절차인 SOP Q-QC-005, Adverse Events Evaluating and Reporting, Rev. 00, Ver. 00 (시행일 2021년 1월 27일) 및 SOP Q-QA-006, Complaint Investigation, Rev. 1.0 (시행일 2019년 9월 25일)에 따라 조사하지 않았습니다",
      "fp": "41e9845e868b",
      "fp_ko": "ce0bf1d21a6c"
     }

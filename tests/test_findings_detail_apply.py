@@ -375,6 +375,61 @@ class ApplyTest(unittest.TestCase):
         self.assertEqual(rep["succeeded"], 1)
         self.assertEqual(rep["unchanged"], 0)
 
+    # [국문 대조 · 2026-12-25] expected_detail_ko_md5 — 준비한 뒤 국문이 바뀐 행은 덮어쓰지 않는다.
+    # 뮤테이션: apply_item 의 대조 분기를 지우면 test_expected_ko_mismatch_is_skipped_and_reported 가 깨진다.
+    def test_expected_ko_match_is_written(self):
+        send, calls = self._send_live(EN, "옛 번역")
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["succeeded"], rep["ko_changed"]), (1, 0))
+        self.assertEqual([c[0] for c in calls], ["get", "patch"])
+        self.assertEqual(set(calls[-1][2]), {"detail_text", "detail_text_ko"})
+
+    def test_expected_ko_mismatch_is_skipped_and_reported(self):
+        send, calls = self._send_live(EN, "그 사이 고친 번역")
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["succeeded"], rep["ko_changed"], rep["errored"]), (0, 1, 0))
+        self.assertEqual([c[0] for c in calls], ["get"])
+        self.assertTrue(any(e.startswith("f1: ") for e in rep["errors"]), rep["errors"])
+
+    def test_expected_ko_already_applied_is_unchanged(self):
+        send, calls = self._send_live(EN, KO)
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["unchanged"], rep["ko_changed"]), (1, 0))
+        self.assertEqual([c[0] for c in calls], ["get"])
+
+    def test_expected_ko_of_empty_live_value(self):
+        send, _calls = self._send_live(None, None)
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text(""))], send)
+        self.assertEqual(rep["succeeded"], 1)
+
+    def test_expected_ko_holds_across_timeout_retry(self):
+        """시간 초과로 기다리는 사이 국문이 바뀌면, 처음 대조를 통과했어도 다시 쓰지 않는다."""
+        old = {"finding_text": "Heading.", "detail_text": EN, "detail_text_ko": "옛 번역"}
+        reads, calls = [old, dict(old, detail_text_ko="그 사이 고친 번역")], []
+
+        def send(verb, *_a, **_kw):
+            calls.append(verb)
+            return (200, [reads.pop(0)], "") if verb == "get" else (0, None, "timeout")
+
+        with mock.patch.object(app.time, "sleep"):
+            rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["succeeded"], rep["errored"]), (0, 1))
+        self.assertEqual(calls, ["get", "patch", "get"])
+
+    def test_malformed_expected_ko_is_not_sent(self):
+        send = _Send()
+        rep = self._run([_item(expected_detail_ko_md5=v) for v in ("x", None, "", "A" * 32)], send)
+        self.assertEqual(rep["invalid"], 4)
+        self.assertEqual(send.calls, [])
+
+    def test_ko_changed_fails_the_run(self):
+        report = {"errored": 0, "invalid": 0, "ko_changed": 1}
+        with mock.patch.object(app, "run", return_value=report), \
+                mock.patch.object(app, "_resolve_credentials", return_value=("https://x.supabase.co", "k")):
+            self.assertEqual(app.main(["--files"]), 1)
+            report["ko_changed"] = 0
+            self.assertEqual(app.main(["--files"]), 0)
+
 
 class PatchTimeoutTest(unittest.TestCase):
     """PATCH 시간 초과 → 다시 읽어 확인, 안 들어갔으면 한 번만 더 (2026-12-25)."""

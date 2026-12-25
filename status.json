@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T01:29:32Z",
+ "generated_at": "2026-12-25T01:43:58Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51701986857,
-    "status": "queued",
+    "databaseId": 51703059890,
+    "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T01:37:38Z",
+    "updatedAt": "2026-12-25T01:37:46Z",
+    "headBranch": "automation/findings-facets-auto-51702025464",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51703059890"
+   },
+   {
+    "databaseId": 51701986857,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T01:29:16Z",
-    "updatedAt": "2026-12-25T01:29:16Z",
+    "updatedAt": "2026-12-25T01:43:22Z",
     "headBranch": "main",
     "displayTitle": "chore: refresh findings document pages (#2619)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51701986857"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(firm): 업체 화면 '제조소별 기록' — FEI 로 나눠 보기 (대표 승인 12-25) (#2617)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51699763961"
-   },
-   {
-    "databaseId": 51697582378,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T00:55:12Z",
-    "updatedAt": "2026-12-25T01:01:44Z",
-    "headBranch": "automation/findings-docs-auto-51695740531",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51697582378"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51703795979,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T01:43:24Z",
+    "updatedAt": "2026-12-25T01:43:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51703795979"
+   },
+   {
     "databaseId": 51701728059,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51694697354"
-   },
-   {
-    "databaseId": 51693426887,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T00:23:16Z",
-    "updatedAt": "2026-12-25T00:23:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51693426887"
    }
   ],
   "grm-findings-translate-apply.yml": [

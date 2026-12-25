@@ -180,6 +180,10 @@ class RefreshRunTest(unittest.TestCase):
         self.assertLess(wf.index("doc_aftermath_refresh.py"), wf.index("name: Freeze renderer-produced goldens"))
         self.assertIn('"$DOC_AFTERMATH_PATH" web/tests/golden', wf)
         self.assertIn("steps.aftermath.outputs.warn == 'true'", wf)
+        # [12-25 대장] 한 번에 20% 넘게 늘면 자동 합침하지 않는다 — CI 디스패치·머지 둘 다 그 출력을 본다.
+        self.assertIn('echo "review=true"', wf)
+        self.assertEqual(wf.count("steps.aftermath.outputs.review != 'true'"), 2)
+        self.assertIn("steps.aftermath.outputs.review == 'true')", wf)
 
 
 class _Resp:

@@ -140,8 +140,16 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
+          count() { if [ -f "$DOC_AFTERMATH_PATH" ]; then jq '.docs | length' "$DOC_AFTERMATH_PATH"; else echo 0; fi; }
+          BEFORE=$(count)
           status=0
           python -X utf8 doc_aftermath_refresh.py || status=$?
+          # [12-25 대장] 한 번에 20% 넘게 늘면(첫 전체 실행 162→약 750 등) 자동 합침하지 않고 사람이 표본을 본다.
+          AFTER=$(count)
+          if [ "$status" = "0" ] && [ $(( (AFTER - BEFORE) * 100 )) -gt $(( BEFORE * 20 )) ]; then
+            echo "review=true" >> "$GITHUB_OUTPUT"
+            echo "'이 실사 뒤' 문서 ${BEFORE} → ${AFTER} (20% 초과 증가) — 자동 합침 대신 사람 검토로 남깁니다." >> "$GITHUB_STEP_SUMMARY"
+          fi
           case "$status" in
             0|10) ;;
             3) echo "'이 실사 뒤' 자료를 읽지 못해 지난 파일을 그대로 둡니다." >> "$GITHUB_STEP_SUMMARY" ;;
@@ -243,15 +251,15 @@ jobs:
           echo "number=$(gh pr view "$BRANCH" --json number -q .number)" >> "$GITHUB_OUTPUT"
 
       - name: Mark review-required candidate
-        if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed != 'true'
+        if: steps.changes.outputs.changed == 'true' && (steps.gate.outputs.allowed != 'true' || steps.aftermath.outputs.review == 'true')
         run: gh pr edit "${{ steps.pr.outputs.number }}" --add-label automation-warning
 
       - name: Dispatch CI gate
-        if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true'
+        if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true' && steps.aftermath.outputs.review != 'true'
         run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)" --watch
 
       - name: Merge only after green CI
-        if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true'
+        if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true' && steps.aftermath.outputs.review != 'true'
         run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch
 
       # refresh 가 죽으면 이후 스텝(커밋·PR·CI)은 전부 스킵된다 — 불완전 스냅샷으로 PR 을

@@ -885,6 +885,7 @@ grm-api-intake/
 │  ├─ specs/GRM_퀴즈_운영설계_2026-07-18.md               # 주간 퀴즈 v1 운영 설계(/quiz/ 라이브)
 │  ├─ specs/GRM_인기카드_구르미위젯_설계조사_2026-07-18.md   # 인기 카드 랭킹·구르미 위젯 설계 조사(위젯=라이브, 인기카드=RPC 적용 완료·웹 통합 대기)
 │  ├─ specs/483_human_observations.json           # 원본 그림을 읽고 옮긴 483 관찰(공개 승인 문서만·옮긴 이가 AI 인지 기록) — apply_483_human_observations 이 읽음
+│  ├─ specs/483_missing_observations.json        # 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰 135건(93문서·공개 승인 12-25·앞 관찰 옛 글의 개인 이름은 가려 적음) — apply_483_missing_observations 이 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선
 │  ├─ specs/GRM_031_적용검증계획_2026-07-18.md             # 031 RPC 적용 전 검증 절차·롤백(2026-07-18 적용 완료)

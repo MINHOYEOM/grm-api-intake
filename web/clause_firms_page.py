@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from grm_findings import split_firm_key  # noqa: E402  이름만 같은 다른 회사(215)
+from grm_findings import split_firm_key  # noqa: E402  이름만 같은 다른 회사(214)
 
 SCHEMA_VERSION = "grm-fda-citation-firms/v1"
 DATA_FILE = Path(__file__).resolve().parent / "data" / "fda_citation_firms.json"

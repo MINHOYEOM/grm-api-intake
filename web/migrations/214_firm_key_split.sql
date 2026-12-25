@@ -5,11 +5,11 @@
 -- 근거는 483 머리의 주소·수령인과 FEI, 캐나다 보건부 문서의 도시다. 같은 그룹의 다른 공장은 나누지 않는다.
 --
 -- 방법: firm_key 생성 열의 식을 grm_firm_key(이름, FEI, 나라)로 바꾼다. 읽기 함수는 모두 firm_key 를 읽으므로 고치지 않는다.
--- 규칙에 없는 이름은 값이 그대로다. 짝: grm_findings.FIRM_KEY_SPLITS(tests/test_firm_key_split_215.py 가 고정).
+-- 규칙에 없는 이름은 값이 그대로다. 짝: grm_findings.FIRM_KEY_SPLITS(tests/test_firm_key_split_214.py 가 고정).
 --
 -- 주의: 식을 바꾸면 findings(약 178MB)·fda_inspections 표를 새로 쓴다. 그동안 두 표를 읽지도 쓰지도 못한다.
 -- 수집·발행이 없는 한가한 때 적용한다. 잠금을 5초 안에 못 얻으면 바뀐 것 없이 멈춘다. PostgreSQL 17 이상.
--- 되돌리기: rollback/215_firm_key_split_down.sql.
+-- 되돌리기: rollback/214_firm_key_split_down.sql.
 begin;
 set local lock_timeout = '5s';
 set local statement_timeout = '180s';

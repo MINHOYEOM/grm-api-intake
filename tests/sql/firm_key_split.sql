@@ -31,7 +31,7 @@ insert into public.firm_watchlist (user_id, firm_key) values (1, 'delta pharma')
 insert into public.firm_watchlist (user_id, firm_key) select 4, 'other ' || g from generate_series(1, 49) g;
 create table public.t_before as select finding_id, firm_key from public.findings;
 
-\ir ../../web/migrations/215_firm_key_split.sql
+\ir ../../web/migrations/214_firm_key_split.sql
 do $$ begin
   assert (select array_agg(finding_id || '=' || firm_key order by finding_id) from public.findings where firm_key ~ '\(')
        = array['ca1=delta pharma (canada)', 'la1=custom compounding center (los alamitos)'], '나뉜 행';
@@ -52,7 +52,7 @@ insert into public.findings (finding_id, firm_name, site_country) values ('ca2',
 do $$ begin assert (select firm_key from public.findings where finding_id = 'ca2') = 'delta pharma (canada)'; end $$;
 
 delete from public.firm_watchlist where user_id = 1 and firm_key = 'delta pharma';
-\ir ../../web/migrations/rollback/215_firm_key_split_down.sql
+\ir ../../web/migrations/rollback/214_firm_key_split_down.sql
 do $$ begin
   assert not exists (select 1 from public.findings f join public.t_before b using (finding_id) where f.firm_key is distinct from b.firm_key), '되돌리기';
   assert not exists (select 1 from public.finding_similar_member m join public.t_before b using (finding_id) where m.firm_key is distinct from b.firm_key);

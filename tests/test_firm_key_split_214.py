@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""이름만 같은 다른 회사 나누기(215) — SQL·파이썬 규칙 일치, 나누지 않는 곳, 관심 업체 알림."""
+"""이름만 같은 다른 회사 나누기(214) — SQL·파이썬 규칙 일치, 나누지 않는 곳, 관심 업체 알림."""
 from __future__ import annotations
 
 import re
@@ -14,8 +14,8 @@ import grm_findings as gf  # noqa: E402
 import render  # noqa: E402
 from watchlist_notify_service import build_user_firm_matches  # noqa: E402
 
-SQL = (ROOT / "web/migrations/215_firm_key_split.sql").read_text(encoding="utf-8")
-DOWN = (ROOT / "web/migrations/rollback/215_firm_key_split_down.sql").read_text(encoding="utf-8")
+SQL = (ROOT / "web/migrations/214_firm_key_split.sql").read_text(encoding="utf-8")
+DOWN = (ROOT / "web/migrations/rollback/214_firm_key_split_down.sql").read_text(encoding="utf-8")
 
 
 class FirmKeySplitTest(unittest.TestCase):

@@ -598,6 +598,8 @@ grm-api-intake/
 ├─ backfill_wl_violations_reextract.py # 저장 본문(wl_body_full)만으로 경고서한 위반항목 재추출(외부 요청 0) — 수집과 같은 build_wl_item→extract_wl_violations_detail(F1·F1b·F2·F3·F3b·F4·F5·F6 — F5 연속 번호 표제(API·HCT/P·DSCSA), F6 번호 없는 BIMO `You failed … [21 CFR …]`; 카드 행은 `card_scaffold.wl_violation_row` 한 함수로 heading·heading_ko 까지 전달)·글자 그대로 검사·옛 목록 축소 금지·raw 두 칸(wl_violations·wl_violations_status)만 raw_signal_apply_version(reextract)·dry 기본·`grm-wl-violations-reextract.yml`
 ├─ backfill_wl_truncation_restore.py # 옛 480자 상한으로 잘린 WL findings 복원 계획(지금 추출기로 재추출→기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
 ├─ backfill_eu_ncr_additional_plan.py # EU NCR ncr_additional(후속 설명) 소급 계획(같은 계획 스키마·기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
+├─ ncr_deficiencies.py            # EU·MHRA 부적합 문서에서 기관이 적은 결함 개수와 번호로 나눈 결함 자리(순수 함수 — 개수와 줄 수가 맞을 때만 나누고 아니면 통째 1건) + 화면용 칸
+├─ backfill_ncr_split.py          # 한 줄로 담긴 부적합 문서를 결함별 줄로(docs/specs/ncr_split_1225.json 만 · preview 기본 · apply/rollback 모두 지우지 않고 숨김)
 ├─ backfill_deep_483_past_weeks.py  # 483 심층분석 과거주차(07-12~07-27, 69장) 소급 — 과거 델타 → fan-out 작업 생성 / 응답 병합(placeholder 표지 삽입 + 운영 병합 경로 호출)
 ├─ backfill_deep_original_truncation.py  # D5b(원문 병기 절단)로 병합 보류된 483 심층분석 소급 병합 — 운영 병합 경로(inject_slots) 그대로 호출
 ├─ backfill_gmp_detail_0626.py     # 표 기능 탄생(07-02) 이전 발행 GMP실사 카드의 지적 표 소급 병합(raw_signals rows → 발행 브리프 JSON·card_scaffold 변환 함수 재사용)
@@ -804,7 +806,8 @@ grm-api-intake/
 │  ├─ migrations/203_firm_mfds_timeline.sql # 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline(공개 회수·행정처분·GMP 실사 + 오늘 유효한 적합판정, 사업자번호 미반환) + 삼현제약 별칭 1행
 │  ├─ migrations/211_firm_event_wl_link.sql # 업체 화면 규제 이력 — 받는 회사 이름이 달라 끊기던 경고서한을 같은 실사의 483 에 잇는 표 firm_event_wl_link(같은 FEI·적힌 실사 날짜만, 매일 07:34 KST) + firm_event_timeline 가산(**미적용**, 대표 승인 뒤)
 │  ├─ migrations/212_search_term_daily.sql # 사이트 안 검색어 날짜별 합계(`search_term_daily`: 날짜·언어·검색어·찾은 횟수·누른 횟수·결과 건수, 사람을 알아볼 값·시각 없음, 90일 보관). anon 쓰기 `search_term_bump`(꼴 거르기·하루 상한), 관리자 읽기 `search_term_report`. 화면은 `partials/search_log_js.html`(base.html `[155]` 안) — `render.py` `SEARCH_LOG_ENABLED` 기본 꺼짐, 처리방침 시행 뒤에만 켠다
-│  ├─ migrations/215_firm_key_split.sql    # 이름만 같은 다른 회사(Delta Pharma·Custom Compounding Center·Wellness Pharmacy)를 업체 화면에서 나눈다 — firm_key 생성 열 식 grm_firm_key(이름·FEI·나라), 짝 grm_findings.FIRM_KEY_SPLITS (**미적용**, 대표 승인 뒤)
+│  ├─ migrations/213_findings_ncr_documents.sql # EU·MHRA 부적합 문서의 원문 칸 공개 읽기 RPC(공개 지적이 있는 문서만) — findings_docs_refresh 가 읽어 data/ncr_doc_notes.json 을 쓴다(비어 있으면 화면은 "지적 N건" 그대로)
+│  ├─ migrations/214_firm_key_split.sql    # 이름만 같은 다른 회사(Delta Pharma·Custom Compounding Center·Wellness Pharmacy)를 업체 화면에서 나눈다 — firm_key 생성 열 식 grm_firm_key(이름·FEI·나라), 짝 grm_findings.FIRM_KEY_SPLITS (**미적용**, 대표 승인 뒤)
 │  ├─ migrations/rollback/                 # 운영 적용 뒤 되돌리기 SQL(번호 glob 밖, 적용 담당이 실행) — 203_firm_mfds_timeline_down.sql
 │  ├─ render.py, linkcheck.py, newsletter.py, announce.py(서비스 업데이트 안내 — 주간 삽입 + 독립 공지)
 │  ├─ newsletter_case.py          # [2026-12-22] 주간 메일 코너 '회신이 왜 통하지 않았나' — data/newsletter_cases/{발행일}.json + 원문 대조
@@ -893,6 +896,7 @@ grm-api-intake/
 │  ├─ specs/483_human_observations.json           # 원본 그림을 읽고 옮긴 483 관찰(공개 승인 문서만·옮긴 이가 AI 인지 기록) — apply_483_human_observations 이 읽음
 │  ├─ specs/483_missing_observations.json        # 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰 135건(93문서·공개 승인 12-25·앞 관찰 옛 글의 개인 이름은 가려 적음) — apply_483_missing_observations 이 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
+│  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선
 │  ├─ specs/GRM_031_적용검증계획_2026-07-18.md             # 031 RPC 적용 전 검증 절차·롤백(2026-07-18 적용 완료)
 │  ├─ specs/GRM_퀴즈_운영설계_addendum_week회전_성장시스템_2026-07-18.md  # week 회전·성장 시스템 운영 규칙
@@ -960,6 +964,7 @@ grm-api-intake/
    ├─ grm-blank-excerpts-backfill.yml # WHOPIR·EMA·ECA·MHRA 빈칸 백필(수동·apply 기본 false·sources·ingested_since) → 아티팩트 blank-excerpts-report(30일)
    ├─ grm-wl-truncation-restore-plan.yml # WL 절단 복원 계획 생성(workflow_dispatch·GET 만) → 아티팩트 wl-truncation-restore-plan(90일)
    ├─ grm-eu-ncr-additional-plan.yml # EU NCR additional 소급 계획 생성(workflow_dispatch·GET 만) → 아티팩트 eu-ncr-additional-plan(90일)
+   ├─ grm-ncr-split.yml               # 부적합 문서 나누기(workflow_dispatch 전용 · preview 기본 · 쓰기는 main 만) → 아티팩트 ncr-split-report-*
    ├─ grm-raw-signals-modality-backfill.yml # raw_signals.modality 소급(workflow_dispatch·apply 기본 false=dry-run) → 아티팩트 modality-backfill-report(30일)
    ├─ grm-fda-coverage-gate.yml          # 발행 전 FDA 본문 결손 점검(월요일 정기 수집 완료 workflow_run → 결손 483 회수 → handoff·스캐폴드 재생성 → 남으면 automation-warning 이슈)
    ├─ grm-library-staging.yml            # [트랙 C] 자료실 주간 자동 갱신(월 03:23 KST) — 수집→게이트→PR→CI green→자동 머지 · decide 게이트가 주간 결손도 복구(2026-08-11)

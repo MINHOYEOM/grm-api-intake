@@ -1,4 +1,4 @@
--- 215 되돌리기. findings·fda_inspections 를 다시 새로 쓰므로 215 와 같은 주의가 필요하다.
+-- 214 되돌리기. findings·fda_inspections 를 다시 새로 쓰므로 214 와 같은 주의가 필요하다.
 begin;
 set local lock_timeout = '5s';
 set local statement_timeout = '180s';

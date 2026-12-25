@@ -1805,7 +1805,7 @@ def canonical_firm_key(firm_key: str) -> str:
 
 
 # 이름은 같지만 서로 다른 회사(2026-12-25). 문서 머리의 주소·대표·FEI 가 다른 곳만 올린다. 같은 그룹의 다른 공장은
-# 올리지 않는다(업체 화면의 제조소별 기록이 맡는다). web/migrations/215_firm_key_split.sql 의 grm_firm_key 와 같아야 한다.
+# 올리지 않는다(업체 화면의 제조소별 기록이 맡는다). web/migrations/214_firm_key_split.sql 의 grm_firm_key 와 같아야 한다.
 # (원래 키, FEI, FEI 가 없을 때 쓰는 나라, 새 키, 화면 이름에 붙일 곳)
 FIRM_KEY_SPLITS: tuple[tuple[str, str, str, str, str], ...] = (
     # Ripley, Mississippi(FEI 3004034796)는 원래 키에 남는다.

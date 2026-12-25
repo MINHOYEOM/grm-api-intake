@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T08:48:41Z",
+ "generated_at": "2026-12-25T08:57:06Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51758351965,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-25T08:51:58Z",
+    "updatedAt": "2026-12-25T08:52:06Z",
+    "headBranch": "main",
+    "displayTitle": "feat(findings-doc): 483 문서 페이지 '이 실사 뒤' 칸 (대표 승인 12-25) (#2629)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51758351965"
+   },
+   {
     "databaseId": 51756812242,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/en-subscribe-confirm-1225",
     "displayTitle": "영문 구독 확정 화면 — 영문 메일 링크가 영문 화면으로 간다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51751173575"
-   },
-   {
-    "databaseId": 51748801900,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T07:38:06Z",
-    "updatedAt": "2026-12-25T07:52:37Z",
-    "headBranch": "main",
-    "displayTitle": "화면 점검에서 찾은 결함 고침: 휴대폰 구독 띠 닫기, 업체 화면 건수 글꼴, 구독 확인 안내, 조항 기관 이름 겹침 (#2…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51748801900"
    }
   ],
   "grm-scaffold-mirror.yml": [

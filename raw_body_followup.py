@@ -221,6 +221,7 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
             continue
         seen.add(digest)
         insert.append(f)
+    old_keys = {_same_key(f.get("finding_text")) for f in old_ex}
     new_md5 = {_md5(str(f.get("finding_text") or "")) for f in new_ex}
     new_keys = {_same_key(f.get("finding_text")) for f in new_ex}
     # 새 글과 글자까지 같은 행이 따로 있으면 따옴표만 다른 옛 행은 겹친 것이므로 그대로 stale 이다.
@@ -232,6 +233,8 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
                         or _same_key(r.get("finding_text")) in exact_keys)
                    and str(r.get("finding_id") or "") not in restore_src)
     return {"restore": restore, "insert": insert, "stale": stale, "new_extracted": new_ex,
+            # 옛 본문에서도 뽑히는데 DB 에 없는 글 — 본문이 아니라 추출 규칙이 바뀌어 새로 생긴 것이다.
+            "rule_made_ids": {str(f.get("finding_id") or "") for f in insert if _same_key(f.get("finding_text")) in old_keys},
             "ambiguous_ids": list(pairs.get("ambiguous_ids") or []),
             "counts": {"live": len(live_rows), "extracted_new": len(new_ex),
                        "same_text": sum(1 for r in live_rows
@@ -536,12 +539,16 @@ def followup(base_url: str, service_key: str,
              supersede_fn: Callable[..., dict[str, Any]] | None = None,
              changed_by: str = "",
              insert_ids: Iterable[str] = (),
+             hold_rule_made: bool = False,
              ) -> tuple[dict[str, Any], dict[str, Any]]:
     """(옛 행, 새 행) 쌍들 → 지적사항 맞추기 + 분류 일치 점검. 반환: (요약, restore 계획).
 
     행 = raw_signals 행 모양(raw_signal_id·source·raw_json·row_json …). 새 행은 **지금 정본**이다.
     findings 는 새 본문에만 있는 글만 넣는다(dry_run 이면 세기만). 기존 findings 는 쓰지 않는다.
     insert_ids 를 주면 새 글 중 그 finding_id 만 넣는다(사람이 승인한 명단).
+    hold_rule_made=True(예약 실행)는 이미 공개 글이 있는 서한에서, 옛 본문에서도 똑같이 뽑히는 글을 넣지 않고 rule_made_held 로
+    알리기만 한다. [2026-12-26] 추출 규칙을 고칠 때마다 최근 본문이 바뀐 서한에 새 글이 저절로 들어가 번역·공개까지 갔다.
+    그런 글은 전체 미리보기(wl_reextract)로 읽고 승인받은 명단으로 넣는다.
     supersede=True 는 옛 글의 숨김 **후보를 재기만** 한다(supersede_review). 실제로 숨기는 것은 사람이 준
     supersede_ids 뿐이고, 그중 하나라도 후보가 아니거나 빠진 문장·칸이 있으면 하나도 숨기지 않는다(supersede_refused).
     """
@@ -564,6 +571,7 @@ def followup(base_url: str, service_key: str,
         "supersede_due": 0, "superseded": 0, "supersede_skipped": [], "supersede_unavailable": False,
         "supersede_waiting": Counter(), "supersede_uncovered": [], "hand_category_review": 0,
         "supersede_review": [], "supersede_check_failed": False, "supersede_refused": [],
+        "rule_made_held": [],
     }
     hand = hand_categories()
     only = {str(i) for i in insert_ids}
@@ -616,6 +624,13 @@ def followup(base_url: str, service_key: str,
         if only:
             p["insert"] = [f for f in p["insert"] if str(f.get("finding_id") or "") in only]
             p["counts"]["insert"] = len(p["insert"])
+        if hold_rule_made and p["rule_made_ids"] and any(is_public(r) for r in live_by_raw.get(rid, [])):
+            held = [f for f in p["insert"] if str(f.get("finding_id") or "") in p["rule_made_ids"]]
+            p["insert"] = [f for f in p["insert"] if str(f.get("finding_id") or "") not in p["rule_made_ids"]]
+            p["counts"]["insert"] = len(p["insert"])
+            summary["rule_made_held"].extend({"document_id": rec["document_id"], "finding_id": str(f.get("finding_id") or ""),
+                                              "head": _norm_ws(f.get("finding_text") or "")[:_PREVIEW_HEAD_CHARS]} for f in held)
+            log("WARN", f"추출 규칙이 바뀌어 생긴 새 글 {len(held)}건은 넣지 않음(승인 필요): {rec['document_id'] or rid}")
         summary["findings"].update({k: v for k, v in p["counts"].items() if v})
         plan_items.extend(p["restore"])
         rec.update({"tier": [before.get("signal_tier"), stored.get("signal_tier")],
@@ -940,7 +955,7 @@ def main(argv: list[str] | None = None) -> int:
     import raw_versioning as rv
     summary, plan = followup(base, key, pairs, dry_run=not args.apply,
                              supersede=args.supersede or bool(hide_ids), supersede_ids=hide_ids,
-                             changed_by=rv.run_label("raw_body_followup"))
+                             changed_by=rv.run_label("raw_body_followup"), hold_rule_made=args.since_days > 0)
     summary["selected"] = len(pairs)
     reasons = unresolved(summary)
     summary["unresolved"] = reasons
@@ -951,6 +966,7 @@ def main(argv: list[str] | None = None) -> int:
                                      "tier_transitions", "relevance_transitions", "findings",
                                      "inserted", "pending_insert", "supersede_due", "superseded",
                                      "supersede_waiting", "supersede_uncovered", "supersede_unavailable", "supersede_refused",
+                                     "rule_made_held",
                                      "write_errors", "unresolved")}
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")

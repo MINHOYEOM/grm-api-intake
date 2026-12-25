@@ -162,5 +162,56 @@ class TestMfdsVaccineLyophilisationTerms(unittest.TestCase):
             self.assertNotIn(term, M.MFDS_GMP_TERMS)
 
 
+class TestMfdsPharmaTitleTerms(unittest.TestCase):
+    """[2026-12-26] '의약품' 낱말 없이 약의 종류·법령 이름만 쓴 제목도 수집한다. 제목은 모두 실제 게시글이다."""
+
+    def test_missed_drug_titles_are_collected(self):
+        for title in [
+            "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+            "의료용 마약류 프로포폴 안전사용기준",
+            "「마약류 관리에 관한 법률 시행규칙」 일부개정령(안) 입법예고(식품의약품안전처 공고 제2026-480호)",
+            "항체-약물 복합체의 임상시험 시 비임상시험 가이드라인",
+            "비근치적 환경에서 항암제 초기 임상시험의 대상자 선정시 고려사항",
+            "초기 알츠하이머병 치료제의 임상시험 시 고려사항",
+            "호흡기 세포융합 바이러스 감염: 치료를 위한 항바이러스제 개발 시 고려사항",
+            "정맥주사용 B형 간염 사람면역글로불린제제의 안전성·유효성 평가 가이드라인",
+            "고혈압과 이상지질혈증 치료 복합제 질의응답집",
+            "개량신약 허가사례집",
+            "함량이 다른 경구용 고형제제의 생동성시험 가이드라인",
+            "2026년 바이오생약국 소관 제조ㆍ유통관리 기본계획",
+        ]:
+            self.assertEqual(M._mfds_relevance(title, ""), "Possible", msg=title)
+
+    def test_other_field_titles_stay_excluded(self):
+        for title in [
+            # 의료기기
+            "디지털치료기기의 임상시험계획서 작성 가이드라인 우울장애",
+            "디지털치료제 허가 사례집", "디지털 치료제 허가 사례집",
+            "디지털의료기기(치료용 소프트웨어)의 임상시험 설계 시 고려사항(민원인 안내서): 틱장애",
+            "자가검사용 마약류 검사 체외진단의료기기 개발 및 성능 평가 시 고려사항",
+            "서방형 약물전달재 기술문서 및 임상시험계획서 작성 가이드라인",
+            "고위험성감염체 체외진단시약 성능평가 가이드라인", "정형용 이식용뼈 심사 가이드라인",
+            "2026년 의료기기분야 제조ㆍ유통관리 기본계획",
+            # 식품·화장품·위생용품
+            "「식품 및 축산물 안전관리인증기준」 일부개정고시(제2026-101호, 2026.12.24.)",
+            "기능성화장품 심사를 위한 질의응답집",
+            "식품첨가물 복합제제 표시 안내", "복합제제 세척제 표시 안내",
+            "「위생용품 관리법 시행규칙」일부개정령안 재입법예고(식품의약품안전처 공고 제2026-587호)",
+            # 조직 내부 업무
+            "바이오생약심사부 심사자 교육훈련",
+            "식품의약품안전처와 그 소속기관 직제 시행규칙 일부 개정령(안) 입법예고(식품의약품안전처 공고 제2026-592호)",
+        ]:
+            self.assertEqual(M._mfds_relevance(title, ""), "Pending", msg=title)
+
+    def test_terms_are_read_from_the_title_only(self):
+        self.assertEqual(M._mfds_relevance("2026년 식중독 표준업무 지침", "항암제·치료제 복용 환자 주의"), "Pending")
+
+    def test_rule_change_is_visible_to_the_exclusion_ledger(self):
+        # 이미 버린 글이 새 규칙으로 다시 판정되려면 지문이 이 목록을 따라가야 한다
+        import intake_exclusion
+        names = [n for n, _ in intake_exclusion.rule_closure(("_mfds_relevance",), ("collect_mfds",))]
+        self.assertIn("MFDS_PHARMA_TITLE_RE", names)
+
+
 if __name__ == "__main__":
     unittest.main()

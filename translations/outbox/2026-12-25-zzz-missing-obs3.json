@@ -135,7 +135,7 @@
   {
     "finding_id": "finding-4086ba4cf6d74809a7d1aa8f",
     "finding_text": "Equipment and utensils are not cleaned at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 오염을 방지할 수 있도록 설비와 기구를 적절한 주기로 세척하지 않는다.",
+    "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 오염을 방지할 수 있도록 설비와 기구를 적절한 주기로 세척하지 않는다.",
     "translation_method": "llm_assisted",
     "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
   },
@@ -170,7 +170,7 @@
   {
     "finding_id": "finding-66ad5089ba0ee50ede3f0f00",
     "finding_text": "Equipment and utensils are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 유지관리하지 않고 있다.",
+    "finding_text_ko": "의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하도록 설비와 기구를 적절한 간격으로 유지관리하지 않고 있다.",
     "translation_method": "llm_assisted",
     "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
   },

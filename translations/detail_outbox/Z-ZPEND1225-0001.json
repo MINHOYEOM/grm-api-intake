@@ -131,11 +131,8 @@
   "finding_id": "finding-eed4aaf7dadf297ee3d10878",
   "finding_text_md5": "8e19d0af1e1c5adde255ed908deff544",
   "published_date": "2026-12-01",
-  "detail_text": "Your firm lacks a written recall procedure in place to facilitate the rapid and effective recall of any API lot that may be found to be defective or potentially harmful. B. Your firm lacks an equipment requalification procedure. This is a repeat observation. eee 1G Up —",
-  "detail_text_ko": "귀사에는 결함이 있거나 잠재적으로 유해한 것으로 밝혀질 수 있는 원료의약품(API) 로트를 신속하고 효과적으로 회수하기 위한 문서화된 회수 절차가 없다.\nB. 귀사에는 장비 재적격성평가 절차가 없다.\n이는 반복 지적사항이다.",
-  "ocr_dropped": [
-   "1G"
-  ]
+  "detail_text": "Your firm lacks a written recall procedure in place to facilitate the rapid and effective recall of any API lot that may be found to be defective or potentially harmful. B. Your firm lacks an equipment requalification procedure. This is a repeat observation.",
+  "detail_text_ko": "귀사에는 결함이 있거나 잠재적으로 유해한 것으로 밝혀질 수 있는 원료의약품(API) 로트를 신속하고 효과적으로 회수하기 위한 문서화된 회수 절차가 없다.\nB. 귀사에는 장비 재적격성평가 절차가 없다.\n이는 반복 지적사항이다."
  },
  {
   "finding_id": "finding-eccd2733f1d7bb9077267864",
@@ -255,7 +252,7 @@
   "finding_id": "finding-d63109d00d933d5330a695fc",
   "finding_text_md5": "f4157de3c28a2e2b7d12823bfb4eaf43",
   "published_date": "2026-12-01",
-  "detail_text": "Specifically, controlled documents such as Master Batch Records (MBRs) are not adequately reviewed before they are approved and put into effect. MBRs have [redacted] errors identified by operators while using the MBRs. The errors include. [redacted] errors, references to incorrect Standard Operating Procedures (SOPs), and incorrect [redacted] process hold-times. The errors occur [redacted] throughout the MBRs. For example, a. Deviation QE-006853 was opened due to a documentation generation error for MBR [redacted] This deviation was [redacted] toa major deviation, because it was considered a repeat deviation. However, corrective and preventive actions from this deviation did not prevent future documentation errors in batch records. —— b. MBR forthe [redacted] Se) ae not in alignment with the Manufacturing Process Control Document (MPCD\\R) (4) _____in accordance with change control QE-007097. Due to this misalignment, [redacted] has b) (4) forthe [redacted] ofthe process hold- time for the [redacted] c. MBR for the [redacted] incorrectly listed b) (4 [redacted])P) [redacted] the document. d. MBR [redacted] incorrectly listed [redacted] throughout the document. Drug Substance and Drug Product Manufacturer e. MBR incorrectly referenced roughout the document.",
+  "detail_text": "Specifically, controlled documents such as Master Batch Records (MBRs) are not adequately reviewed before they are approved and put into effect. MBRs have [redacted] errors identified by operators while using the MBRs. The errors include. [redacted] errors, references to incorrect Standard Operating Procedures (SOPs), and incorrect [redacted] process hold-times. The errors occur [redacted] throughout the MBRs. For example, a. Deviation QE-006853 was opened due to a documentation generation error for MBR [redacted] This deviation was [redacted] toa major deviation, because it was considered a repeat deviation. However, corrective and preventive actions from this deviation did not prevent future documentation errors in batch records. —— b. MBR forthe [redacted] Se) ae not in alignment with the Manufacturing Process Control Document (MPCD\\R) (4) _____in accordance with change control QE-007097. Due to this misalignment, [redacted] has b) (4) forthe [redacted] ofthe process hold- time for the [redacted] c. MBR for the [redacted] incorrectly listed b) (4 [redacted])P) [redacted] the document. d. MBR [redacted] incorrectly listed [redacted] throughout the document. e. MBR incorrectly referenced roughout the document.",
   "detail_text_ko": "구체적으로, 마스터 배치 기록서(MBR)와 같은 관리 문서가 승인되어 시행되기 전에 적절히 검토되지 않는다. MBR에는 작업자가 MBR을 사용하는 중에 발견한 [redacted] 오류가 있다. 오류에는 [redacted] 오류, 잘못된 표준작업절차서(SOP) 참조, 잘못된 [redacted] 공정 보관시간이 포함된다. 이러한 오류는 MBR 전반에서 [redacted] 발생한다. 예를 들어,\na. 일탈 QE-006853은 MBR [redacted]의 문서 생성 오류로 개시되었다. 이 일탈은 반복 일탈로 간주되어 중대 일탈로 [redacted]되었다. 그러나 이 일탈에 따른 시정 및 예방조치는 이후 배치 기록서의 문서 오류를 방지하지 못했다.\nb. [redacted]의 MBR이 변경관리 QE-007097에 따른 제조 공정 관리 문서(MPCD) (판독 불가)와 일치하지 않는다. 이 불일치로 인해 [redacted]에는 [redacted]의 공정 보관시간 중 [redacted]에 대해 (판독 불가)이 있다.\nc. [redacted]의 MBR은 문서 [redacted]에 [redacted]을 잘못 기재했다.\nd. MBR [redacted]은 문서 전반에 [redacted]을 잘못 기재했다.\ne. MBR (판독 불가)은 문서 전반에서 (판독 불가)을 잘못 참조했다."
  },
  {
@@ -290,10 +287,9 @@
   "finding_id": "finding-d0409662ef2cefbef19ea14e",
   "finding_text_md5": "48674ae169b30055b5ad796771ae8446",
   "published_date": "2026-12-01",
-  "detail_text": "Specifically, 1. While reviewing the dynamic smoke study videos (Document 5153553, “Clean room/ [redacted] Smoke studies - intervention”) for filling Lind NS \\ncre NNM?:s aseptically filled, the following deficiencies were noted: a. The sterile boxes containing IO [redacted] sterilized parts for filling line assembly are placed underneath RABSBon the filling line during setup. Consequently, the RABS obstruct first air during handling of the sterilized parts, including unprotected andES b. During installation of theeB tre RABS hat previously touched the non-sterile surfaces of the filling line came in contact with th c. During installation, the operator held theein such a way that blocked first air over the exposedbeds 2. The study supporting the clean hold time of up 0 Fo MING tiring room and filling lines is inadequate. Specifically, the study (Document 50113, “Validation of the holding time of a cleaned and disinfected clean room”) was conducted Gana the study does not include viablee [redacted] air monitoring ofGrade A areas at 88214 Ravensburg. Germany Sterile Drug Product Manufacturer the end of hold. No further cleaning is conducted after the clean hold. prior to the subsequent aseptic filling.",
+  "detail_text": "Specifically, 1. While reviewing the dynamic smoke study videos (Document 5153553, “Clean room/ [redacted] Smoke studies - intervention”) for filling Lind NS \\ncre NNM?:s aseptically filled, the following deficiencies were noted: a. The sterile boxes containing IO [redacted] sterilized parts for filling line assembly are placed underneath RABSBon the filling line during setup. Consequently, the RABS obstruct first air during handling of the sterilized parts, including unprotected andES b. During installation of theeB tre RABS hat previously touched the non-sterile surfaces of the filling line came in contact with th c. During installation, the operator held theein such a way that blocked first air over the exposedbeds 2. The study supporting the clean hold time of up 0 Fo MING tiring room and filling lines is inadequate. Specifically, the study (Document 50113, “Validation of the holding time of a cleaned and disinfected clean room”) was conducted Gana the study does not include viablee [redacted] air monitoring ofGrade A areas at the end of hold. No further cleaning is conducted after the clean hold. prior to the subsequent aseptic filling.",
   "detail_text_ko": "구체적으로,\n1. (판독 불가)이 무균 충전되는 충전 라인 (판독 불가)의 동적 기류가시화 연구 영상(문서 5153553 \"청정실/[redacted] 기류가시화 연구 - 개입\")을 검토하는 동안 다음 결함이 확인되었다.\na. 충전 라인 조립용 [redacted] 멸균 부품이 담긴 멸균 상자가 준비 작업 중 충전 라인의 RABS (판독 불가) 아래에 놓인다. 그 결과 보호되지 않은 (판독 불가) 및 (판독 불가)을 포함한 멸균 부품을 취급하는 동안 RABS (판독 불가)이 퍼스트 에어를 가로막는다.\nb. (판독 불가)을 설치하는 동안, 앞서 충전 라인의 비무균 표면에 닿았던 RABS (판독 불가)이 (판독 불가)에 접촉했다.\nc. 설치 중 작업자가 노출된 (판독 불가) 위의 퍼스트 에어를 막는 방식으로 (판독 불가)을 잡고 있었다.\n2. 충전실과 충전 라인의 최대 (판독 불가) 청정 유지시간을 뒷받침하는 연구가 부적절하다. 구체적으로, 이 연구(문서 50113 \"세척 및 소독된 청정실의 유지시간 밸리데이션\")는 (판독 불가) 실시되었으며, 유지시간 종료 시점에 Grade A 구역의 생균 [redacted] 공기 모니터링을 포함하지 않는다. 청정 유지시간이 지난 뒤 이어지는 무균 충전 전에 추가 세척을 하지 않는다.",
   "ocr_dropped": [
-   "88214",
    "0",
    "IO",
    "NNM",
@@ -342,14 +338,8 @@
   "finding_id": "finding-c0a48fb912e3b4a9471d4bbe",
   "finding_text_md5": "f4d9676b8aae07b5c7ab7fc4a8a38227",
   "published_date": "2026-12-01",
-  "detail_text": "Specifically, A procedure to sanitize, disinfect and maintain the [redacted] serial number [redacted] ”, [redacted] used for conducting sterility testing on aseptically prepared dosage forms has not been established. This [redacted] was used to perform sterility test on samples of at least \"lots of [redacted] & [redacted] vials, between 01/07/2025 and 02/06/2025. 5/07/2026(Thu), 5/08/2026(Fri), 5/11/2026(Mon), 5/12/2026(Tue)",
-  "detail_text_ko": "구체적으로, 무균 조작으로 조제한 제형의 무균시험에 사용하는 [redacted](일련번호 [redacted]), [redacted]의 위생 처리, 소독 및 유지관리 절차가 수립되어 있지 않다. 이 [redacted]는 01/07/2025부터 02/06/2025까지 최소 (판독 불가)개 로트의 [redacted] 및 [redacted] 바이알 검체에 대한 무균시험에 사용되었다.",
-  "ocr_dropped": [
-   "5/07/2026",
-   "5/08/2026",
-   "5/11/2026",
-   "5/12/2026"
-  ]
+  "detail_text": "Specifically, A procedure to sanitize, disinfect and maintain the [redacted] serial number [redacted] ”, [redacted] used for conducting sterility testing on aseptically prepared dosage forms has not been established. This [redacted] was used to perform sterility test on samples of at least \"lots of [redacted] & [redacted] vials, between 01/07/2025 and 02/06/2025.",
+  "detail_text_ko": "구체적으로, 무균 조작으로 조제한 제형의 무균시험에 사용하는 [redacted](일련번호 [redacted]), [redacted]의 위생 처리, 소독 및 유지관리 절차가 수립되어 있지 않다. 이 [redacted]는 01/07/2025부터 02/06/2025까지 최소 (판독 불가)개 로트의 [redacted] 및 [redacted] 바이알 검체에 대한 무균시험에 사용되었다."
  },
  {
   "finding_id": "finding-be807bb7553adcd366c36408",
@@ -365,17 +355,9 @@
   "finding_id": "finding-be1895b9644e694e9a4ab27a",
   "finding_text_md5": "4eccfbd9524565a26c939f2042c370f2",
   "published_date": "2026-12-01",
-  "detail_text": "Specifically, A)Your firm does not test materials for potential ( [redacted]) contamination used to manufacture drug products, {including the following materials: iD -.::: iA Oe ae— Used for cleaning for all(4) products 8) Your firm does not test materials for potential |(YG) and Oe) 4) contamination used to manufacture drug products, including the following materials: 6/01/2026(Mon)}, 6/02/2026( Tue), 6/03/2026( Wed), 6/64/2026(Thu), 6/05/2026(Fri), 6/9/2026 (Tue), 6/11/2026 (Thu), 6/15/2026{Mon)",
+  "detail_text": "Specifically, A)Your firm does not test materials for potential ( [redacted]) contamination used to manufacture drug products, {including the following materials: iD -.::: iA Oe ae— Used for cleaning for all(4) products 8) Your firm does not test materials for potential |(YG) and Oe) 4) contamination used to manufacture drug products, including the following materials:",
   "detail_text_ko": "구체적으로,\nA) 귀사는 의약품 제조에 사용하는 원자재의 잠재적 [redacted] 오염을 시험하지 않으며, 여기에는 다음 원자재가 포함된다: (판독 불가) - 모든 [redacted] 제품의 세척에 사용.\nB) 귀사는 의약품 제조에 사용하는 원자재의 잠재적 [redacted] 및 [redacted] 오염을 시험하지 않으며, 여기에는 다음 원자재가 포함된다: (판독 불가).",
   "ocr_dropped": [
-   "6/01/2026",
-   "6/02/2026",
-   "6/03/2026",
-   "6/64/2026",
-   "6/05/2026",
-   "6/9/2026",
-   "6/11/2026",
-   "6/15/2026",
    "8",
    "YG"
   ]

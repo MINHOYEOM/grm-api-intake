@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:30:15Z",
+ "generated_at": "2026-12-25T20:30:04Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51843660916,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-25T20:29:09Z",
+    "updatedAt": "2026-12-25T20:29:35Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2680)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51843660916"
+   },
+   {
+    "databaseId": 51843000209,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-25T20:23:23Z",
+    "updatedAt": "2026-12-25T20:29:26Z",
+    "headBranch": "main",
+    "displayTitle": "feat(ledger): 483 제외 장부에 시설 유형과 걸린 낱말 남기기 (migration 214, 운영 미적용) (#2…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51843000209"
+   },
+   {
+    "databaseId": 51841280072,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T20:08:59Z",
+    "updatedAt": "2026-12-25T20:14:08Z",
+    "headBranch": "automation/findings-docs-auto-51839660769",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51841280072"
+   },
+   {
+    "databaseId": 51840725364,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T20:04:21Z",
+    "updatedAt": "2026-12-25T20:11:07Z",
+    "headBranch": "feat/ledger-483-evidence-1226",
+    "displayTitle": "feat(ledger): 483 제외 장부에 시설 유형과 걸린 낱말 남기기 (migration 214, 운영 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51840725364"
+   },
+   {
     "databaseId": 51835740971,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "EU GMP 조항 사례: 긴 국문 사례 41건에 국문 근거 구절 채움 (#2668)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835740971"
-   },
-   {
-    "databaseId": 51835717904,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-25T19:21:39Z",
-    "updatedAt": "2026-12-25T19:21:55Z",
-    "headBranch": "main",
-    "displayTitle": "EU GMP 조항 사례 2차: 실무 주제 132조항, 사례 179건 (#2653)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51835717904"
-   },
-   {
-    "databaseId": 51815807792,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T16:38:10Z",
-    "updatedAt": "2026-12-25T16:44:12Z",
-    "headBranch": "main",
-    "displayTitle": "feat(web): 영문 회신 사례 52통을 지적 주제별로 공개 (#2672)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51815807792"
-   },
-   {
-    "databaseId": 51813899296,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T16:22:48Z",
-    "updatedAt": "2026-12-25T16:28:02Z",
-    "headBranch": "claude/reply-cases52-en",
-    "displayTitle": "feat(web): 영문 회신 사례 52통을 지적 주제별로 공개",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51813899296"
-   },
-   {
-    "databaseId": 51812457215,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T16:11:19Z",
-    "updatedAt": "2026-12-25T16:20:11Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2669)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51812457215"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51843695686,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T20:29:28Z",
+    "updatedAt": "2026-12-25T20:29:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51843695686"
+   },
+   {
     "databaseId": 51836649015,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,27 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51813576212"
-   },
-   {
-    "databaseId": 51811912691,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T16:06:57Z",
-    "updatedAt": "2026-12-25T16:07:18Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51811912691"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 51838052902,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T19:41:26Z",
+    "updatedAt": "2026-12-25T19:42:01Z",
+    "headBranch": "main",
+    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-26 (#2673)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51838052902"
+   },
+   {
     "databaseId": 51836658858,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T19:29:42Z",
-    "updatedAt": "2026-12-25T19:29:50Z",
+    "updatedAt": "2026-12-25T19:32:17Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 경고서한 미승인 신약·허위표시 절 222건 국문 (#2671)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51836658858"
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한 4통의 빠진 지적 7건 국문 (#2613)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51695362986"
-   },
-   {
-    "databaseId": 51688795924,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T23:47:07Z",
-    "updatedAt": "2026-12-24T23:47:44Z",
-    "headBranch": "main",
-    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-25 (#2598)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51688795924"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

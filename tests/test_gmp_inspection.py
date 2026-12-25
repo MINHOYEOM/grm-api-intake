@@ -1154,6 +1154,53 @@ class TestRedactionGuardPDF(unittest.TestCase):
         self.assertEqual(status, "extracted")
         self.assertEqual([r["summary"] for r in rows], [self._VISIBLE])
 
+    def _parse(self, data):
+        with mock.patch.object(g, "_get_bytes", return_value=data), \
+                mock.patch.object(g.time, "sleep"), \
+                mock.patch.object(g, "_deficiency_table_enabled", return_value=True):
+            return g._parse_attachment("TEST")
+
+    _RESULT = "평가 결과: 지적(보완)사항 있음"
+
+    def test_summary_is_held_when_anything_is_covered(self):
+        """표가 안 잡혀 요약으로 떨어지는 문서에서도 가려진 글을 싣지 않는다."""
+        data = _build_pdf(self._TITLE, self._ROWS, self._RESULT, redact_cells=[(0, 3), (1, 3)])
+        att = self._parse(data)
+        payload = g.attachment_payload_fields(att, g.attachment_manual_review(att))
+        self.assertGreater(att.covered_words, 0)
+        self.assertNotIn("attachment_deficiency_excerpt", payload)
+        self.assertTrue(payload["manual_review_required"])
+        for hidden in ("밸리데이션", "교차오염"):
+            self.assertNotIn(hidden, str(payload))
+        self.assertIn("시설장비", att.text)          # 보이는 글은 본문에 남는다
+        self.assertEqual(att.deficiency, "present")
+
+    def test_summary_guard_reintroduced_defect_leaks(self):
+        data = _build_pdf(self._TITLE, self._ROWS, self._RESULT, redact_cells=[(0, 3), (1, 3)])
+        with mock.patch.object(g, "_pdf_redaction_bars", return_value=[]):
+            self.assertIn("밸리데이션", self._parse(data).deficiency_excerpt)
+
+    def test_uncovered_document_keeps_bytes_and_summary(self):
+        data = _build_pdf(self._TITLE, None, self._RESULT)
+        self.assertEqual(g._pdf_uncovered(data), (data, 0))
+        att = self._parse(data)
+        self.assertIn("지적(보완)사항 있음", att.deficiency_excerpt)
+        self.assertNotIn("attachment_covered_words", g.attachment_payload_fields(att, False))
+
+    def test_text_is_blank_when_covered_words_cannot_be_removed(self):
+        data = _build_pdf(self._TITLE, self._ROWS, self._RESULT, redact_cells=[(1, 3)])
+        with mock.patch("fitz.Page.apply_redactions", side_effect=RuntimeError):
+            att = self._parse(data)
+        self.assertEqual((att.text, att.deficiency_excerpt), ("", ""))
+
+    def test_bar_drawn_with_four_lines_is_a_bar(self):
+        import fitz
+        doc = fitz.open()
+        page = doc.new_page()
+        for pts in ([(50, 50), (150, 50), (150, 62), (50, 62)], [(50, 90), (150, 120), (90, 160)]):
+            page.draw_polyline(pts, color=None, fill=(0, 0, 0), closePath=True)
+        self.assertEqual(len(g._pdf_redaction_bars(page)), 1)   # 사선 도형은 막대가 아니다
+
     def test_fully_redacted_table_degrades_to_summary_card(self):
         """모든 지적행이 가려지면 표 없음과 같은 강등 경로로 간다(요약카드 유지)."""
         data = _build_pdf(self._TITLE, self._ROWS, redact_cells=[(0, 3), (1, 3)])

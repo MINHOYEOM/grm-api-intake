@@ -311,7 +311,7 @@
     }
     row.appendChild(el("span", "fp-cat-label", catLabel(entry.category_code)));
     var track = document.createElement("div");
-    track.className = "fp-cat-track";
+    track.className = "fp-cat-track" + (rest ? " none" : "");   // 기타 줄은 빈 막대도 그리지 않는다
     if (!rest) {
       var bar = document.createElement("div");
       bar.className = "fp-cat-bar";

@@ -227,9 +227,10 @@ class PendingAndConfirmPage(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, tmp2, ignore_errors=True)
         cls.out_off = _build(tmp2, api="", key="")
         cls.page = cls.out / "subscribe" / "confirm" / "index.html"
+        cls.page_en = cls.out / "en" / "subscribe" / "confirm" / "index.html"
 
-    def _script(self) -> str:
-        html = self.page.read_text(encoding="utf-8")
+    def _script(self, en: bool = False) -> str:
+        html = (self.page_en if en else self.page).read_text(encoding="utf-8")
         m = re.search(r"<script>\s*\(function\(\)\{\s*var box=document.getElementById\('grm-confirm'\).*?</script>", html, re.S)
         self.assertTrue(m, "확정 화면 스크립트가 없다")
         return m.group(0)[len("<script>"):-len("</script>")]
@@ -242,13 +243,20 @@ class PendingAndConfirmPage(unittest.TestCase):
         self.assertIn(f'data-api="{API}"', html)
         self.assertNotIn('rel="canonical"', html)
         self.assertNotIn('id="grm-cta"', html)  # 구독 권유 칸·팝업 없음
-        self.assertIn("/subscribe/*\n  X-Robots-Tag: noindex", render.build_headers_txt())
+        en = self.page_en.read_text(encoding="utf-8")
+        self.assertFalse((self.out_off / "en" / "subscribe" / "confirm" / "index.html").exists())
+        self.assertIn('<meta name="robots" content="noindex, nofollow">', en)
+        self.assertNotIn('rel="canonical"', en)
+        self.assertNotIn('id="grm-cta"', en)
+        for path in ("/subscribe/*", "/en/subscribe/*"):
+            self.assertIn(f"\n{path}\n  X-Robots-Tag: noindex", render.build_headers_txt())
         for rel in ("sitemap.xml", "sitemap-full.xml"):
             f = self.out / rel
             if f.is_file():
                 self.assertNotIn("subscribe/confirm", f.read_text(encoding="utf-8"), rel)
 
-    def _run_page(self, search: str, click: bool, pend: str = "junk", reply: str = '{"ok":true,"status":"subscribed"}') -> dict:
+    def _run_page(self, search: str, click: bool, pend: str = "junk", reply: str = '{"ok":true,"status":"subscribed"}',
+                  en: bool = False) -> dict:
         node = shutil.which("node")
         if not node:
             self.skipTest("node 없음")
@@ -258,6 +266,7 @@ function el(id){ return { id, hidden:false, disabled:false, textContent:"", attr
   setAttribute(k,v){this.attrs[k]=v;}, addEventListener(t,f){ listeners[id+":"+t]=f; }, querySelectorAll(){ return []; } }; }
 const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg"),
   "grm-confirm-again": Object.assign(el("grm-confirm-again"), { hidden: true }),
+  "grm-confirm-contact": Object.assign(el("grm-confirm-contact"), { hidden: true }),
   "grm-confirm-get": Object.assign(el("grm-confirm-get"), { hidden: true }) };
 els["grm-confirm"].attrs["data-api"] = "https://api.test/fn";
 globalThis.document = { getElementById: (id) => els[id] || null, documentElement: {} };
@@ -274,13 +283,13 @@ require(process.argv[3]);
 (async () => {
   await new Promise(r => setTimeout(r, 20));
   if (process.argv[4] === "1" && listeners["grm-confirm-btn:click"]) { listeners["grm-confirm-btn:click"](); await new Promise(r => setTimeout(r, 20)); }
-  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], get: !els["grm-confirm-get"].hidden,
+  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], contact: !els["grm-confirm-contact"].hidden, get: !els["grm-confirm-get"].hidden,
     again: !els["grm-confirm-again"].hidden, btnHidden: els["grm-confirm-btn"].hidden, msg: els["grm-confirm-msg"].textContent }));
 })();
 '''
         d = pathlib.Path(tempfile.mkdtemp(prefix="grm_confirm_js_"))
         self.addCleanup(shutil.rmtree, d, ignore_errors=True)
-        (d / "page.js").write_text(self._script(), encoding="utf-8")
+        (d / "page.js").write_text(self._script(en), encoding="utf-8")
         (d / "h.js").write_text(harness, encoding="utf-8")
         r = subprocess.run([node, str(d / "h.js"), search, str(d / "page.js"), "1" if click else "0", pend, reply],
                            capture_output=True, text=True, encoding="utf-8")
@@ -299,14 +308,14 @@ require(process.argv[3]);
         self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/"])
 
     def test_button_click_confirms_once_with_post(self):
-        out = self._run_page(f"?t={self.TOKEN}&l=en", click=True)
+        out = self._run_page(f"?t={self.TOKEN}&l=en", click=True, en=True)
         fetches = [c for c in out["calls"] if c[0] == "fetch"]
         self.assertEqual(len(fetches), 1)
         self.assertEqual(fetches[0][1:3], ["https://api.test/fn", "POST"])
         self.assertEqual(json.loads(fetches[0][3]), {"action": "confirm_link", "token": self.TOKEN})
         self.assertEqual(out["store"].get("grm-sub-ok"), "1")
         self.assertNotIn("grm-sub-pending", out["store"])
-        self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/?l=en"])
+        self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/"])
 
     def test_download_buttons_appear_only_after_confirmation(self):
         """[2026-12-22] 회신 질문지·용어집 받기 버튼 — 확정 전에는 숨어 있고, 확정되면 보인다. 영문 메일(l=en)에는 없다."""
@@ -319,7 +328,7 @@ require(process.argv[3]);
         self.assertIn(".gc-get[hidden]{display:none}", html)
         self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=False)["get"])
         self.assertTrue(self._run_page(f"?t={self.TOKEN}", click=True)["get"])
-        self.assertFalse(self._run_page(f"?t={self.TOKEN}&l=en", click=True)["get"])
+        self.assertNotIn('id="grm-confirm-get"', self.page_en.read_text(encoding="utf-8"))
 
     def test_code_confirmation_links_to_the_downloads_in_korean_only(self):
         """코드 입력으로 확인을 마친 칸(줄형·밴드·팝업)도 받는 곳(/welcome/)으로 이어진다. 영문 화면에는 없다."""
@@ -343,7 +352,8 @@ require(process.argv[3]);
         """[2026-12-25] 만료된 링크로 온 사람에게는 다시 신청할 곳을 준다 — 그 전에는 숨어 있고 구독 표시도 없다."""
         html = self.page.read_text(encoding="utf-8")
         self.assertIn('id="grm-confirm-again" hidden><a class="gc-btn" href="../../index.html#subscribe"', html)
-        self.assertIn('data-en-href="../../en/index.html#subscribe"', html)
+        self.assertIn('id="grm-confirm-again" hidden><a class="gc-btn" href="../../index.html#subscribe"',
+                      self.page_en.read_text(encoding="utf-8"))
         for rel in ("index.html", "en/index.html"):
             self.assertIn('id="subscribe"', (self.out / rel).read_text(encoding="utf-8"), rel)
         out = self._run_page(f"?t={self.TOKEN}", click=True, reply='{"error":"expired"}')
@@ -351,17 +361,45 @@ require(process.argv[3]);
         self.assertNotIn("grm-sub-ok", out["store"])
         self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=True)["again"])
 
+    def test_unsubscribed_address_gets_the_contact_link(self):
+        """[2026-12-26] '문의해 주세요'로 끝나는 답에는 문의 링크가 함께 보인다 — 다른 답에서는 숨어 있다."""
+        for page in (self.page, self.page_en):
+            self.assertRegex(page.read_text(encoding="utf-8"), r'<a id="grm-confirm-contact" href="mailto:[^"]+" hidden>')
+        for en in (False, True):
+            out = self._run_page(f"?t={self.TOKEN}", click=True, en=en, reply='{"ok":true,"status":"blocked_unsubscribed"}')
+            self.assertTrue(out["contact"])
+            self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=True, en=en)["contact"])
+
     def test_used_link_is_not_called_expired(self):
-        out = self._run_page(f"?t={self.TOKEN}&l=en", click=True, reply='{"ok":true,"status":"already"}')
+        out = self._run_page(f"?t={self.TOKEN}&l=en", click=True, en=True, reply='{"ok":true,"status":"already"}')
         self.assertIn("already used", out["msg"])
         self.assertEqual((out["again"], out["get"]), (False, False))
         self.assertNotIn("grm-sub-ok", out["store"])  # 수신거부한 주소일 수도 있어 구독 표시는 세우지 않는다
         self.assertNotIn("grm-sub-pending", out["store"])
 
-    def test_english_mail_does_not_open_on_korean_menus(self):
+    def test_finished_states_drop_the_press_the_button_line(self):
+        """[2026-12-25] 버튼이 사라지는 네 답(확정·이미 씀·만료·수신거부)에서는 '버튼을 누르면' 안내도 걷는다 — 국·영 두 화면."""
+        for page in (self.page, self.page_en):
+            html = page.read_text(encoding="utf-8")
+            for mark in ("j.status==='subscribed'", "j.status==='already'", "j.status==='blocked_unsubscribed'",
+                         "j.error==='expired'"):
+                seg = html[html.index(mark):]
+                self.assertIn("lede();", seg[:seg.index("return;")], mark)
+
+    def test_english_mail_moves_to_the_english_page(self):
+        """영문 메일 링크(l=en)는 국문 화면이 아무것도 보내지 않고 영문 화면으로 넘긴다 — 토큰은 주소에 실려 간다."""
         head = self.page.read_text(encoding="utf-8").split("</head>")[0]
-        self.assertIn("className+=' gc-en'", head)
-        self.assertIn(".gc-en header.nav,.gc-en footer.site{display:none}", head)
+        self.assertIn("location.replace('../../en/subscribe/confirm/'+location.search)", head)
+        for pend in ("junk", "live"):
+            out = self._run_page(f"?t={self.TOKEN}&l=en", click=True, pend=pend)
+            self.assertEqual((out["calls"], out["clickable"]), ([], False), pend)
+        en = self.page_en.read_text(encoding="utf-8")
+        self.assertIn('<html lang="en"', en)
+        self.assertNotIn("location.replace(", en)
+        body = en[en.index('id="grm-confirm"'):en.index("</main>")]
+        self.assertIsNone(re.search(r"[가-힣]", re.sub(r"<!--.*?-->", "", body, flags=re.S)))
+        self.assertEqual(len([c for c in self._run_page(f"?t={self.TOKEN}", click=False, pend="live", en=True)["calls"]
+                              if c[0] == "fetch"]), 1)
 
     def test_link_alone_confirms_for_the_person_who_signed_up_here(self):
         """[링크 한 번 2026-12-17] 이 브라우저에 24시간 안의 코드 대기 기억이 있으면(=여기서 직접 신청한 사람)

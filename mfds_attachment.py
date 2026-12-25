@@ -26,6 +26,7 @@ import time
 import unicodedata
 import zipfile
 import zlib
+from bisect import bisect_left, bisect_right
 from html import unescape
 from html.parser import HTMLParser
 from typing import Any, Callable, Iterable
@@ -251,6 +252,119 @@ def _hwp_para(body: bytes) -> str:
     return out.decode("utf-16-le", "replace")
 
 
+_MIN_STRAY_PIECES = 3            # 한 쪽에서 제자리를 벗어난 조각이 이만큼 있어야 다시 맞춘다
+_TOUCH_GAP = 0.7                 # 같은 줄에서 글자 높이의 이 비율 안에 붙어 있으면 한 줄로 본다(표의 칸은 더 떨어져 있다)
+
+
+def _has_letter(text: str) -> bool:
+    return any(c.isalpha() for c in text)
+
+
+def _page_chars(page: Any) -> list[tuple]:
+    """쪽의 글자마다 (x0, y0, x1, y1, 글자, 문단, 줄). 밀린 숫자의 빈자리는 낱말 안에 있어 글자 좌표가 필요하다."""
+    import fitz
+    out = []
+    for b, block in enumerate(page.get_text("rawdict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]):
+        for n, line in enumerate(block.get("lines", ())):
+            out += [(*c["bbox"], c["c"], b, n) for span in line["spans"] for c in span["chars"]]
+    return out
+
+
+def _page_text_in_place(chars: list[tuple]) -> str | None:
+    """줄 밖으로 밀린 숫자·괄호를 제자리에 끼운 쪽 글. 밀린 것이 거의 없으면 None. 순수 함수.
+
+    글꼴이 다른 숫자·괄호를 따로 모아 둔 PDF 는 파일에 적힌 차례로 읽으면 "제조"와 "5"가 떨어진다.
+    쪽 전체를 위치로 정렬하면 표에서 옆 칸 글이 섞이므로, 같은 줄에 바로 붙은 조각만 묶는다.
+    chars: `_page_chars` 결과.
+    """
+    lines: dict[tuple, list[tuple]] = {}
+    for w in chars:
+        lines.setdefault((w[5], w[6]), []).append(w)
+    keys = list(lines)
+    order = {k: n for n, k in enumerate(keys)}
+    lettered = {k for k in keys if any(_has_letter(w[4]) for w in lines[k])}
+    home = {k: k for k in keys}
+
+    def root(k: tuple) -> tuple:
+        while home[k] != k:
+            k = home[k]
+        return k
+
+    def touches(a: tuple, b: tuple, limit: float) -> bool:
+        small = min(a[3] - a[1], b[3] - b[1])
+        if min(a[3], b[3]) - max(a[1], b[1]) < 0.6 * small:
+            return False
+        return -0.3 * small <= max(a[0], b[0]) - min(a[2], b[2]) <= limit * small
+
+    def join(ka: tuple, kb: tuple) -> None:
+        ra, rb = root(ka), root(kb)
+        if ra != rb:
+            home[rb] = ra
+
+    strays: set[tuple] = set()
+    ink = sorted((c for c in chars if not c[4].isspace()), key=lambda c: c[1])
+    tops = [c[1] for c in ink]
+    for a in ink:
+        ka = (a[5], a[6])
+        if ka in lettered:
+            continue
+        reach = (a[3] - a[1]) / 2
+        for b in ink[bisect_left(tops, a[1] - reach):bisect_right(tops, a[1] + reach)]:
+            kb = (b[5], b[6])
+            if home[ka] == kb or ka == kb or not touches(a, b, _TOUCH_GAP):
+                continue
+            join(kb, ka)
+            if kb in lettered and abs(order[ka] - order[kb]) > 1:
+                strays.add(ka)
+    if len(strays) < _MIN_STRAY_PIECES:
+        return None
+    for ka, kb in zip(keys, keys[1:]):      # 이어 적힌 두 줄이 맞닿아 있으면 원래 한 줄이다
+        if touches(lines[ka][-1], lines[kb][0], 0.3):
+            join(ka, kb)
+
+    groups: dict[tuple, list[tuple]] = {}
+    for k in keys:
+        groups.setdefault(root(k), []).append(k)
+    placed = []
+    for members in groups.values():
+        anchor = min((k for k in members if k in lettered), key=order.get, default=members[0])
+        if len(members) == 1:
+            row = lines[members[0]]
+        else:      # 밀린 조각에 딸린 공백은 본문 글자와 겹치므로 뺀다
+            row = sorted((w for k in members for w in lines[k] if k in lettered or not w[4].isspace()),
+                         key=lambda w: w[0])
+        text = row[0][4]
+        for prev, cur in zip(row, row[1:]):
+            apart = cur[0] - prev[2] >= 0.12 * (cur[3] - cur[1])
+            text += (" " if apart and not prev[4].isspace() and not cur[4].isspace() else "") + cur[4]
+        placed.append((order[anchor], text))
+    placed.sort(key=lambda p: p[0])
+    return "\n".join(p[1] for p in placed)
+
+
+def _ink(text: str) -> list[str]:
+    """글자 묶음(차례 무관) — 순서만 바뀌었는지 확인용. 글자 위에 얹힌 결합 부호는 세지 않는다."""
+    return sorted(c for c in text if not c.isspace() and not unicodedata.combining(c))
+
+
+def _reordered_pdf_text(data: bytes) -> str:
+    """밀린 쪽만 바로잡은 전문. 고칠 쪽이 없거나 실패하면 "" — 호출부가 원래 글을 쓴다."""
+    try:
+        import fitz
+        out, changed = [], False
+        with fitz.open(stream=data, filetype="pdf") as doc:
+            for page in doc:
+                plain = page.get_text("text")
+                fixed = _page_text_in_place(_page_chars(page))
+                if fixed is not None and _ink(fixed) == _ink(plain):
+                    plain, changed = fixed, True
+                out.append(plain)
+        return _normalize("\n".join(out)) if changed else ""
+    except Exception as e:  # noqa: BLE001 — 순서를 못 맞춰도 본문은 남긴다
+        log("WARN", f"식약처 첨부 PDF 읽기 순서 보정 실패({type(e).__name__}) — 원래 순서로 둔다")
+        return ""
+
+
 def _pdf_text(data: bytes) -> tuple[str, str, int]:
     """PDF → (전문, 상태, 쪽수). 스캔본은 글자 인식을 하지 않고 `scan-no-text` 로 남긴다.
 
@@ -258,6 +372,8 @@ def _pdf_text(data: bytes) -> tuple[str, str, int]:
     """
     from collect_mfds_gmp_inspection import _extract_pdf_text
     text, status = _extract_pdf_text(data, max_chars=None)
+    if status == "pdf-ok":
+        text = _reordered_pdf_text(data) or text
     return (text, "pdf-ok", ed.pdf_page_count(data)) if text.strip() else ("", status, ed.pdf_page_count(data))
 
 

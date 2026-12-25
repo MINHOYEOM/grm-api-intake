@@ -194,7 +194,7 @@
       <ul class="ct-notes ct-cp">
         {%- for r in counterparts %}
         {%- if r.href %}
-        <li><strong>{{ agency_labels.get(r.agency, r.agency) }}</strong> <a href="{{ rel_root }}{{ r.href }}">{{ r.code }} {{ r.number }}{% if r.part %} · {{ r.part }}{% elif r.title %} {{ r.title }}{% endif %}</a>{% if r.item_label %} · {{ r.item_label }}{% endif %}</li>
+        <li><strong>{{ agency_labels.get(r.agency, r.agency) }}</strong> <a href="{{ rel_root }}{{ r.href }}">{{ r.code[4:] if r.agency == 'FDA' and r.code.startswith('FDA ') else r.code }} {{ r.number }}{% if r.part %} · {{ r.part }}{% elif r.title %} {{ r.title }}{% endif %}</a>{% if r.item_label %} · {{ r.item_label }}{% endif %}</li>
         {%- else %}
         <li><strong>{{ r.agency }}</strong> <a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.code }} <i class="ti ti-external-link" aria-hidden="true"></i></a></li>
         {%- endif %}

@@ -96,6 +96,10 @@ on:
         description: 'WL 전용·수동. 비우지 않으면 본문 회수는 건너뛰고 본문 교체 후속(raw_body_followup.py)만 돈다 — raw_signal_versions.changed_by LIKE 패턴(예: backfill_wl_body_recovery:4532%)으로 고른 행의 분류(row_json)·findings 를 새 본문 기준과 대조한다. apply=false(기본)면 세기만, true 면 새 본문에만 있는 findings 를 넣는다(기존 행은 쓰지 않음).'
         type: string
         default: ''
+      wl_supersede_ids:
+        description: 'WL 전용·수동. 숨길 옛 지적의 finding_id 명단(공백/쉼표). 본문 회수는 건너뛰고 그 문서만 본다. 하나라도 후보가 아니거나 새 글에 빠진 문장·칸이 있으면 아무것도 숨기지 않고 실패한다. apply=false(기본)면 미리보기. 예약 실행은 숨기지 않고 후보만 이슈에 적는다.'
+        type: string
+        default: ''
       force_ocr:
         description: '수동·1회성. true = PDF 에 글자층이 있어도 무시하고 쪽 전체를 다시 판독한다(깨진 글자층 스캔본용, 11-25 실측 189485·191183). 운영 행 교체 가드(named 관찰 증가·표제 유지·본문 손실 차단, body_shrunk)는 그대로다 — 관찰 수가 같으면 교체하지 않으니 diag=dump-text 와 함께 켜서 판독 전문을 사람 확인(pdf_verified) 자료로 쓴다. 예약 실행은 쓰지 않는다.'
         type: boolean
@@ -397,7 +401,7 @@ jobs:
       # dispatch 입력은 env 로만 받는다(셸 본문 직접 삽입 금지). 대상은 하루 한 줌이라 limit 없음.
       - name: Run FDA WL body recovery
         id: recover
-        if: ${{ github.event_name == 'schedule' || inputs.wl_followup_changed_by == '' }}
+        if: ${{ github.event_name == 'schedule' || (inputs.wl_followup_changed_by == '' && inputs.wl_supersede_ids == '') }}
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -443,18 +447,22 @@ jobs:
       # 다름 · 넣지 못한 findings · 숨김 판정이 DB 재확인과 어긋남) 실패로 경보한다 — 어느 도구가 바꿨든 같은 함수로 맞춘다.
       # 수동 입력 wl_followup_changed_by 를 주면 그 도구가 바꾼 행만 대조한다(apply 입력을 따른다).
       - name: Body-change followup (reclassify + findings) catch-up & check
-        if: ${{ always() && (github.event_name == 'schedule' || inputs.wl_followup_changed_by != '') }}
+        id: followup
+        if: ${{ always() && (github.event_name == 'schedule' || inputs.wl_followup_changed_by != '' || inputs.wl_supersede_ids != '') }}
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           IN_APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           IN_CHANGED_BY: ${{ inputs.wl_followup_changed_by }}
+          IN_SUPERSEDE_IDS: ${{ github.event_name == 'workflow_dispatch' && inputs.wl_supersede_ids || '' }}
         run: |
           set -euo pipefail
-          # --supersede: 새 글이 모두 정리되고 공개된 문서에서만 옛 본문에만 남은 공개 행을 '대체됨'으로 숨긴다(166).
-          # migration 166 적용 전에는 경고만(supersede_unavailable) — 실패가 아니다.
+          # --supersede: 옛 본문에만 남은 공개 행의 숨김 후보와 빠진 문장·칸을 잰다(쓰지 않는다).
+          # 숨기는 것은 사람이 명단(--supersede-ids)을 준 수동 실행뿐이다(2026-12-25).
           FARGS=(--report-path wl_body_followup_report.json --plan-path wl_body_followup_catchup_plan.json --supersede)
-          if [ -n "${IN_CHANGED_BY}" ]; then
+          if [ -n "${IN_SUPERSEDE_IDS}" ]; then
+            FARGS+=(--supersede-ids "${IN_SUPERSEDE_IDS}")
+          elif [ -n "${IN_CHANGED_BY}" ]; then
             FARGS+=(--changed-by-like "${IN_CHANGED_BY}")
           else
             FARGS+=(--since-days 14 --check)
@@ -463,6 +471,38 @@ jobs:
             FARGS+=(--apply)
           fi
           python raw_body_followup.py "${FARGS[@]}"
+
+      # 숨기지 않은 후보가 조용히 쌓이지 않게 이슈 하나에 모은다. 새 후보가 생긴 날만 댓글을 단다.
+      # 이슈나 DB 를 읽지 못하면 이슈를 그대로 두고 실패한다(아래 예약 실패 경보).
+      - name: 숨김 후보 알림
+        if: ${{ always() && github.event_name == 'schedule' && steps.followup.outcome != 'skipped' }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: 경고서한 옛 지적 숨김 후보
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh issue list --state open --label automation-warning --limit 200 --json number,title,body > open_issues.json
+          NUMBER=$(jq -r --arg t "$TITLE" '[.[] | select(.title == $t)][0].number // empty' open_issues.json)
+          jq -r --arg t "$TITLE" '[.[] | select(.title == $t)][0].body // empty' open_issues.json > notice_prev.md
+          python findings_supersede_notice.py --report wl_body_followup_report.json --previous notice_prev.md --out notice.md
+          if [ ! -s notice.md ]; then
+            echo "숨김 후보 없음"
+            if [ -n "$NUMBER" ]; then gh issue close "$NUMBER" --comment "남은 후보가 없습니다. ${RUN_URL}"; fi
+            exit 0
+          fi
+          cat notice.md >> "$GITHUB_STEP_SUMMARY"
+          printf '\n%s\n' "$RUN_URL" >> notice.md
+          if [ -z "$NUMBER" ]; then
+            gh issue create --title "$TITLE" --body-file notice.md --label automation-warning --label grm-findings
+            exit 0
+          fi
+          gh issue edit "$NUMBER" --body-file notice.md
+          ADDED=$(python -c "import findings_supersede_notice as n; r=lambda p: n.ids_in(open(p, encoding='utf-8').read()); print(len(r('notice.md') - r('notice_prev.md')))")
+          if [ "$ADDED" != "0" ]; then gh issue comment "$NUMBER" --body "새 후보 ${ADDED}건. ${RUN_URL}"; fi
 
       - name: Write step summary
         if: always()

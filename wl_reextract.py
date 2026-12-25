@@ -19,9 +19,9 @@
 고른 문서를 `raw_body_followup.followup` 에 (빈 옛 판, 지금 정본) 쌍으로 넘긴다. 따라서 가드가 같다:
   · 새 추출 글 중 DB 에 없는 글만 넣는다(일일 적재와 같은 삽입 함수 · needs_review · 미번역 → 공개 게이트가 숨김,
     자동 승격·번역 루프가 이어받음). 기존 행은 어떤 칸도 PATCH 하지 않는다.
-  · `--supersede` 면 새 글이 **모두 들어가 정리·공개된 문서에서만**, 문장이 모두 새 글에 든 옛 공개 행을
-    '대체됨'(166)으로 숨긴다. 덮이지 않은 옛 행은 숨기지 않고 `supersede_uncovered` 로 보고만 한다.
-  · 그래서 보통 두 번 돈다: 1회차 apply(삽입) → 번역 공개 뒤 2회차 apply --supersede(숨김).
+  · `--supersede` 는 새 글이 **모두 들어가 정리·공개된 문서에서만**, 문장이 모두 새 글에 든 옛 공개 행을 후보로
+    센다. 숨기는 것은 `--supersede-ids` 로 준 명단뿐이다('대체됨', 166). 덮이지 않은 옛 행은 숨기지 않고 `supersede_uncovered` 로 보고만 한다.
+  · 그래서 보통 두 번 돈다: 1회차 apply(삽입) → 번역 공개 뒤 2회차 --supersede(후보) → 명단을 정해 apply --supersede-ids(숨김).
 저장 단계에서 자르지 않는다. 기본은 dry-run(세기만).
 
 exit: 자격증명·조회 실패 2 · 쓰기 실패 1 · 그 외 0.
@@ -200,13 +200,21 @@ def select_targets(rows: list[dict[str, Any]], *, force: bool = False,
 
 
 def run(rows: list[dict[str, Any]], *, base_url: str, service_key: str, dry_run: bool, supersede: bool,
-        changed_by: str, followup_fn: Callable[..., tuple[dict[str, Any], dict[str, Any]]] | None = None,
-        force: bool = False) -> dict[str, Any]:
+        changed_by: str, supersede_ids: list[str] | None = None, followup_fn: Callable[..., tuple[dict[str, Any], dict[str, Any]]] | None = None,
+        force: bool = False, insert_ids: list[str] | None = None) -> dict[str, Any]:
     targets, scan = select_targets(rows, force=force)
     pairs = [(dict(row, raw_json="{}"), row) for row in targets]   # 빈 옛 판 → 지금 글 전부가 '새 글'
     followup_fn = followup_fn or rbf.followup
-    summary, _plan = followup_fn(base_url, service_key, pairs, dry_run=dry_run, supersede=supersede,
-                                 changed_by=changed_by)
+    options = {"supersede": supersede, "supersede_ids": supersede_ids or [], "changed_by": changed_by}
+    refused: list[str] = []
+    if insert_ids:   # 승인 명단 — 쓰기 전에 읽기만으로 대조하고, 하나라도 넣을 글이 아니면 아무것도 쓰지 않는다
+        options["insert_ids"] = insert_ids
+        summary, _plan = followup_fn(base_url, service_key, pairs, dry_run=True, **options)
+        found = {f["finding_id"] for rec in summary.get("per_row") or [] for f in rec.get("insert_preview") or []}
+        refused = sorted(set(insert_ids) - found)
+        dry_run = dry_run or bool(refused) or bool(summary.get("errors"))
+    if not insert_ids or not dry_run:
+        summary, _plan = followup_fn(base_url, service_key, pairs, dry_run=dry_run, **options)
     causes_by_rid = {d["raw_signal_id"]: d for d in scan["per_doc"]}
     for rec in summary.get("per_row") or []:
         d = causes_by_rid.get(rec.get("raw_signal_id"))
@@ -216,11 +224,13 @@ def run(rows: list[dict[str, Any]], *, base_url: str, service_key: str, dry_run:
             "scan": {k: v for k, v in scan.items() if k != "per_doc"},
             "region": region_shifts(rows),
             "pending_insert": summary.get("pending_insert", 0), "inserted": summary.get("inserted", 0),
-            "duplicate": summary.get("duplicate", 0),
+            "duplicate": summary.get("duplicate", 0), "insert_refused": refused,
             "stale": (summary.get("findings") or {}).get("stale", 0),
             "supersede_due": summary.get("supersede_due", 0), "superseded": summary.get("superseded", 0),
             "supersede_waiting": summary.get("supersede_waiting", {}),
             "supersede_uncovered": summary.get("supersede_uncovered", []),
+            "supersede_review": summary.get("supersede_review", []),
+            "supersede_refused": summary.get("supersede_refused", []),
             "supersede_skipped": summary.get("supersede_skipped", []),
             "supersede_unavailable": summary.get("supersede_unavailable", False),
             "write_errors": summary.get("write_errors", 0),
@@ -246,8 +256,11 @@ def _markdown(report: dict[str, Any]) -> str:
              f"- 본문 있는 WL 문서 {scan['scanned']} 중 추출 결과가 달라진 문서 **{scan['changed']}** "
              f"(원인 {json.dumps(scan['by_cause'], ensure_ascii=False)})",
              f"- 새로 넣을 행 **{report['pending_insert']}** (넣음 {report['inserted']} · 이미 있음 {report['duplicate']})",
-             f"- 새 추출에 없는 옛 행 {report['stale']} → 숨길 행 **{report['supersede_due']}** "
+             f"- 승인 명단에 있으나 넣을 글이 아닌 것(하나라도 있으면 아무것도 쓰지 않음): {', '.join(report['insert_refused']) or '없음'}",
+             f"- 새 추출에 없는 옛 행 {report['stale']} → 숨길 수 있는 행 **{report['supersede_due']}** "
              f"(숨김 {report['superseded']}) · 덮이지 않아 남길 행 **{len(report['supersede_uncovered'])}**",
+             f"- 숨길 수 있는 finding_id: {', '.join(t['finding_id'] for t in report['supersede_review'] if rbf.supersede_ready(t)) or '없음'}",
+             f"- 명단에 있으나 숨길 수 없는 행(하나라도 있으면 아무것도 숨기지 않음): {', '.join(report['supersede_refused']) or '없음'}",
              f"- 숨김 대기 사유 {json.dumps(report['supersede_waiting'], ensure_ascii=False)} · 쓰기 오류 {report['write_errors']}",
              "", "| document_id | 원인 | 수리 전→지금 글 수 | 넣을 | 옛 행(새 추출에 없음) |", "|---|---|---|---|---|"]
     for d in report["per_doc"]:
@@ -269,7 +282,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--apply", action="store_true", help="새 추출에만 있는 글을 넣는다. 기본은 세기만.")
     p.add_argument("--force", action="store_true",
                    help="--doc-ids 로 지정한 문서를 #2184 전후 차이 없이도 다시 쪼갠다(지정 문서 전용).")
-    p.add_argument("--supersede", action="store_true", help="새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 '대체됨'으로 숨긴다(166).")
+    p.add_argument("--supersede", action="store_true", help="새 글이 모두 정리·공개된 문서에서 덮인 옛 행의 숨김 후보를 잰다(쓰지 않는다).")
+    p.add_argument("--supersede-ids", default="", help="이 finding_id 명단만 '대체됨'으로 숨긴다(166, 사람이 정한 것).")
+    p.add_argument("--insert-ids", default="", help="새 글 중 이 finding_id 명단만 넣는다(승인받은 것).")
     p.add_argument("--report-path", default="wl_reextract_report.json")
     p.add_argument("--summary-md", default="")
     p.add_argument("--supabase-url", default="")
@@ -290,20 +305,23 @@ def main(argv: list[str] | None = None) -> int:
         print("--force 는 --doc-ids 와 함께만 쓴다(WL 전체 강제 재추출 금지)", file=sys.stderr)
         return 2
     try:
+        hide_ids = rbf.parse_finding_ids(args.supersede_ids)
+        insert_ids = rbf.parse_finding_ids(args.insert_ids)
         rows = fetch_wl_rows(base, key, doc_ids)
     except (RuntimeError, ValueError) as exc:
         print(f"조회 실패: {type(exc).__name__}", file=sys.stderr)
         return 2
     import raw_versioning as rv
-    report = run(rows, base_url=base, service_key=key, dry_run=not args.apply, supersede=args.supersede,
-                 changed_by=rv.run_label("wl_reextract"), force=args.force)
+    report = run(rows, base_url=base, service_key=key, dry_run=not args.apply, supersede=args.supersede or bool(hide_ids),
+                 supersede_ids=hide_ids, changed_by=rv.run_label("wl_reextract"), force=args.force,
+                 insert_ids=insert_ids)
     Path(args.report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.summary_md:
         Path(args.summary_md).write_text(_markdown(report), encoding="utf-8")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "per_doc"}, ensure_ascii=False))
-    return 1 if report["write_errors"] else 0
+    return 1 if report["write_errors"] or report["supersede_refused"] or report["insert_refused"] else 0
 
 
 if __name__ == "__main__":

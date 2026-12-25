@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 import grm_findings as gf
+import ncr_deficiencies
 from wl_body_text import main_body
 # [WL 절단 수리 · A-2] 문장 경계 절단은 새로 발명하지 않고 card_scaffold 의 기존 검증된
 # 절단기를 재사용한다(§12C admin EXPOSE_CONT 규칙과 동일 알고리즘). card_scaffold.py 는
@@ -627,6 +628,20 @@ def fda_483_observation_details(raw_signal: dict[str, Any]) -> list[dict[str, An
     return out
 
 
+def _ncr_item_findings(
+    raw_signal: dict[str, Any], raw: dict[str, Any], row: dict[str, Any], evidence_url: str,
+) -> list[dict[str, Any]]:
+    """[NCR 나누기 2026-12-25] 수집기가 raw.ncr_items(결함별 자리)를 남긴 문서는 결함 하나가 지적 하나다.
+
+    자리가 원문과 글자까지 맞을 때만 쓴다. 칸이 없으면(이미 저장된 모든 문서) [] → 종전대로 문서 1건.
+    기관 조치·추가 정보는 줄마다 되풀이하지 않는다 — raw 에 그대로 있고 문서 화면이 한 번 보인다.
+    """
+    return [gf.finding_from_raw_signal(
+        raw_signal, finding_text=item["text"], ordinal=n, evidence_level="A", evidence_url=evidence_url,
+        finding_language=_language(row, "EN"), confidence=0.9, review_status="accepted",
+    ) for n, item in enumerate(ncr_deficiencies.valid_items(raw.get("ncr_nature"), raw.get("ncr_items")), 1)]
+
+
 def _from_eu_gmp_ncr(
     raw_signal: dict[str, Any],
     raw: dict[str, Any],
@@ -658,6 +673,9 @@ def _from_eu_gmp_ncr(
     evidence_url = _evidence_url(
         raw_signal, raw, "pdf_archived_url", "eudragmdp_search_url",
         fallback=EU_GMP_NCR_SEARCH_URL)
+    split = _ncr_item_findings(raw_signal, raw, row, evidence_url)
+    if split:
+        return split
     return [gf.finding_from_raw_signal(
         raw_signal,
         finding_text=finding_text,
@@ -693,6 +711,9 @@ def _from_mhra_gmp_ncr(
     evidence_url = _evidence_url(
         raw_signal, raw, "mhra_detail_url", "mhra_search_url",
         fallback=MHRA_GMP_NCR_SEARCH_URL)
+    split = _ncr_item_findings(raw_signal, raw, row, evidence_url)
+    if split:
+        return split
     return [gf.finding_from_raw_signal(
         raw_signal,
         finding_text=finding_text,

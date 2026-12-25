@@ -5,7 +5,8 @@ name: GRM WL Findings Fix
 #   mode=exclude   — findings_exclude.py: 명단(docs/findings_not_finding_*.json)의 '지적 아님'(각주 등) 공개 행을
 #                    not_finding(183)으로 숨긴다. migration 183 적용 뒤에만 apply 가 된다.
 #   mode=reextract — wl_reextract.py: 12-10 추출기 수리로 결과가 달라지는 WL 문서(본문은 그대로)를 새 추출기로
-#                    다시 쪼개 빠진 글을 넣는다. supersede=true 면 새 글이 번역·공개된 문서에서 덮인 옛 행을 '대체됨'(166)으로.
+#                    다시 쪼개 빠진 글을 넣는다. supersede=true 면 새 글이 번역·공개된 문서에서 덮인 옛 행을 후보로
+#                    세고, supersede_ids 로 준 명단만 '대체됨'(166)으로 숨긴다.
 #   mode=category  — findings_category_fix.py: 원문을 읽고 정한 명단(docs/findings_category_fix_*.json)대로만 분류를 바꾼다.
 #                    한 행이라도 지금 값이 명단과 다르면 아무것도 쓰지 않는다. reverse=true 면 같은 명단을 되돌린다.
 # 순서: apply=false(기본, 미리보기 — 읽기만) → step summary 표를 대표가 확인 → 같은 입력으로 apply=true.
@@ -36,10 +37,20 @@ on:
         type: boolean
         default: false
       supersede:
-        description: 'reextract 전용. 새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 대체됨(166)으로 숨긴다.'
+        description: 'reextract 전용. 새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 숨김 후보로 센다(숨기지 않는다).'
         required: false
         type: boolean
         default: false
+      supersede_ids:
+        description: 'reextract 전용. 대체됨(166)으로 숨길 finding_id 명단(공백/쉼표). 하나라도 숨길 수 없으면 아무것도 숨기지 않는다.'
+        required: false
+        type: string
+        default: ''
+      insert_ids:
+        description: 'reextract 전용. 새 글 중 이 finding_id 명단만 넣는다(공백/쉼표). 하나라도 넣을 글이 아니면 아무것도 쓰지 않는다.'
+        required: false
+        type: string
+        default: ''
       reverse:
         description: 'category 전용. 같은 명단을 거꾸로 적용해 되돌린다.'
         required: false
@@ -90,6 +101,8 @@ jobs:
           LIST: ${{ inputs.list }}
           DOC_IDS: ${{ inputs.doc_ids }}
           SUPERSEDE: ${{ inputs.supersede }}
+          SUPERSEDE_IDS: ${{ inputs.supersede_ids }}
+          INSERT_IDS: ${{ inputs.insert_ids }}
           FORCE: ${{ inputs.force }}
           REVERSE: ${{ inputs.reverse }}
           APPLY: ${{ inputs.apply }}
@@ -130,6 +143,8 @@ jobs:
               args+=(--force)
             fi
             [[ "$SUPERSEDE" == "true" ]] && args+=(--supersede)
+            [[ -n "$INSERT_IDS" ]] && args+=(--insert-ids "$INSERT_IDS")
+            [[ -n "$SUPERSEDE_IDS" ]] && args+=(--supersede-ids "$SUPERSEDE_IDS")
             [[ "$APPLY" == "true" ]] && args+=(--apply)
             python wl_reextract.py "${args[@]}"
           fi

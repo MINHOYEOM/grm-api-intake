@@ -165,6 +165,7 @@ import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import reply_cards  # noqa: E402  [브리프 회신 칸 2026-12-23]
+import doc_aftermath  # noqa: E402  [이 실사 뒤 2026-12-25] 483 문서 페이지의 다음 공개 기록
 import reply_page  # noqa: E402  [483 회신 점검 2026-12-23] /findings/reply/
 import response_cases_page  # noqa: E402  [회신 사례 2026-12-22] 조항 원문 페이지 '회신이 왜 통하지 않았나'
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
@@ -7432,6 +7433,10 @@ def build_doc_page_titles(documents: list[dict[str, Any]],
     return out
 
 
+# [이 실사 뒤 2026-12-25] 같은 업체의 다른 기록 — 문서 종류 표기(없으면 종전대로 기관명).
+SAME_FIRM_KIND = {"FDA 483": N_("FDA 483"), "FDA Warning Letter": N_("FDA 경고서한")}
+
+
 def doc_display_date(doc: dict[str, Any]) -> str:
     """제목·목록에 쓰는 날짜 — **문서가 다루는 날**을 우선한다.
 
@@ -11458,6 +11463,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [구글 품질 2단계 2026-11-20] GRM 요지(translations/doc_gist_outbox) — 지적 본문 해시가 같고 검사를 통과한 것만.
         doc_gists = doc_gist.load_outbox() if render_doc_pages else {}
         docs_by_id = {d["document_id"]: d for d in documents}
+        # [이 실사 뒤 2026-12-25 · 대표 승인] 정본 파일만 읽는다(grm-findings-docs.yml 이 만든다). 검사에 걸리면 빌드를 멈춘다.
+        aftermath_docs = doc_aftermath.load_checked()["docs"] if render_doc_pages else {}
+        wl_slug_by_tail = {doc_aftermath.tail(d.get("evidence_url")): d["slug"] for d in documents
+                           if d.get("source") == "FDA Warning Letter"}
+        # 수입경보 목록은 그 목록에 있는 번호만 거를 수 있다(없는 번호를 넘기면 전체가 보인다) — 그 밖의 번호는 잇지 않는다.
+        ia_alert_nos = {str(r.get("alert_no") or "") for r in ((import_alerts_data or {}).get("listings") or [])
+                        if isinstance(r, dict)}
         clause_labels_by_lang = {_lg: clause_text_page.href_labels(_v)
                                  for _lg, _v in clause_text_views.items()}
         clause_by_section_by_lang = {
@@ -11523,8 +11535,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             # (문서 목록 페이지 `/findings/docs/{기관}/{연도}/` 는 반대다 — 거기는 공개
             #  연도로 묶인 축이라 공개일이 맞고, 페이지 문구도 "…년에 공개한"이다.)
             same_firm = [{"slug": s["slug"], "published_date": doc_display_date(s),
-                          "agency": s["agency"], "count": len(s["findings"])}
+                          "agency": s["agency"], "count": len(s["findings"]),
+                          # [이 실사 뒤 2026-12-25] 기관 대신 문서 종류(경고서한·483)와 그 날짜가 무슨 날인지를 적는다 —
+                          # '이 실사 뒤'에 오른 서한이 여기에도 나오므로 같은 기록임을 알아보게 한다.
+                          "kind": SAME_FIRM_KIND.get(s.get("source") or "", ""),
+                          "dated": "inspected" if (s.get("inspection_date") or "").strip() else "published"}
                          for s in siblings[:6]]
+            _after = aftermath_docs.get(doc["document_id"]) if doc.get("source") == "FDA 483" else None
             # [다국어 4단계] 언어 트리마다 한 장씩 — 뷰모델은 같고 **본문과 라벨만** 언어를
             # 따른다. 영어판은 원문이 실제로 영어인 문서에만 낸다(doc_is_english).
             for _lg, _mkpage, _emit, _tr in trees:
@@ -11628,6 +11645,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     related_categories=(related if _lg == DEFAULT_LANG else []),
                     same_firm=(same_firm if _lg == DEFAULT_LANG else
                                [s for s in same_firm if s["slug"] in en_doc_slugs]),
+                    # 경고서한은 그 언어 트리에 우리 문서가 있으면 그리로, 없으면 FDA 원문으로 보낸다.
+                    aftermath_rows=(doc_aftermath.rows(
+                        _after, _tr,
+                        letter_href=lambda u, _lg=_lg: (
+                            f"findings/doc/{_s}/" if (_s := wl_slug_by_tail.get(doc_aftermath.tail(u)))
+                            and _s in _doc_slugs_by_lang[_lg] else u),
+                        alert_href=lambda no: f"findings/import-alerts/?alert={no}" if no in ia_alert_nos else "")
+                        if _after else []),
                     finding_bodies=(None if _anat else [v["body"] for v in _views]),
                     # [WL 해부 2026-10-31] 경고서한은 회신·판단·요구로 나눠 그린다. 나눈
                     # 지적이 하나도 없으면 None → 템플릿은 종전 문단만 낸다(바이트 불변).

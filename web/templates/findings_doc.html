@@ -133,6 +133,19 @@
   .fd-top-row a:hover{color:var(--coral)}
   .fd-top-more{display:inline-block;margin-top:8px;font-family:var(--sans);font-size:13.5px;color:var(--coral-2);text-decoration:none}
   .fd-top-more:hover{text-decoration:underline}
+  /* [2026-12-25 · 대표 승인 시안] 483 다음 공개 기록(.fd-after) 날짜순 세로 줄 — 서한·수입경보 점만 강조색. */
+  .fd-after{margin:26px 0 4px}
+  .fd-after .fd-sec-h{font-size:16px;margin:0 0 12px}
+  .fd-after ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line-2)}
+  .fd-after li{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;padding:0 0 14px 18px;position:relative}
+  .fd-after li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--canvas);border:2px solid var(--line-2)}
+  .fd-after li.on::before{border-color:var(--coral);background:var(--coral)}
+  .fd-after .d{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--body);font-size:13.5px}
+  .fd-after .d small{display:block;font-family:var(--sans);color:var(--muted);font-size:12px}
+  .fd-after .t{font-family:var(--sans);font-size:15px;color:var(--ink);word-break:keep-all}
+  .fd-after .t a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .fd-after .t a:hover{color:var(--coral)}
+  @media (max-width:640px){.fd-after li{grid-template-columns:84px 1fr;gap:2px 12px}}
 </style>
 {#- [공유 버튼 2026-12-11] 복사할 3줄 중 제목·요약 — 제목은 머리말(h1)+기관·날짜, 요약의 건수는 머리말 칩 '지적 N건'과 같다. -#}
 {%- set _share_h1 = doc.firm_name ~ (' — ' ~ source_label if source_label else '') ~ ' ' ~ _('지적사항') %}
@@ -169,6 +182,21 @@
       {%- for c in doc.categories %}<span class="fd-chip">{{ c }}</span>{% endfor %}
     </p>
     <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>
+    {#- [이 실사 뒤 2026-12-25 · 대표 승인] 이 실사의 다음 공개 기록(판정·수입경보·경고서한)을 날짜순으로(doc_aftermath.rows).
+        자료가 없으면 칸을 그리지 않는다 — '없음'·'조치 없음'으로 쓰지 않는다. 설명 문단 없이 날짜와 사실만. -#}
+    {%- if aftermath_rows %}
+    <section class="fd-after" aria-labelledby="fd-after-h">
+      <h2 class="fd-sec-h" id="fd-after-h">{{ _('이 실사 뒤') }}</h2>
+      <ol>
+        {%- for r in aftermath_rows %}
+        <li{% if r.mark %} class="on"{% endif %}><span class="d">{{ r.date }}<small>{{ r.sub }}</small></span><span class="t">
+          {%- if r.href and r.href.startswith('https://') %}<a href="{{ r.href }}" target="_blank" rel="noopener">{{ r.label }}</a>
+          {%- elif r.href %}<a href="{{ rel_root }}{{ r.href }}">{{ r.label }}</a>
+          {%- else %}{{ r.label }}{% endif %}</span></li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endif %}
     {#- [구글 품질 2단계 2026-11-20] GRM 요지 — 이 문서의 지적 문장만으로 쓴 두세 문장(doc_gist.view 가 검사·해시를
         통과한 것만 넘긴다. 국문 트리 전용). 없으면 아무것도 그리지 않는다. -#}
     {%- if doc_gist %}
@@ -234,7 +262,7 @@
             "… Limited"와 "… Ltd."는 표시명이 달라도 같은 업체이기 때문. -#}
         <h2 class="fd-sec-h">{{ _("같은 업체의 다른 기록") }}</h2>
         {%- for s in same_firm %}
-        <div class="fd-top-row"><a href="{{ rel_root }}findings/doc/{{ s.slug }}/">{{ agency_labels.get(s.agency, s.agency) }}</a> · {{ s.published_date }} · {{ _("지적 {n}건", n=s.count) }}</div>
+        <div class="fd-top-row"><a href="{{ rel_root }}findings/doc/{{ s.slug }}/">{{ _(s.kind) if s.kind else agency_labels.get(s.agency, s.agency) }}</a> · {% if s.dated == 'inspected' %}{{ _("{date} 실사", date=s.published_date) }}{% else %}{{ _("{date} 공개", date=s.published_date) }}{% endif %} · {{ _("지적 {n}건", n=s.count) }}</div>
         {%- endfor %}
         {%- if firm_page_slug %}<a class="fd-top-more" href="{{ rel_root }}findings/firm/{{ firm_page_slug }}/">{{ _('업체 이력') }}</a>{% endif %}
       </div>

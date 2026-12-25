@@ -10,6 +10,8 @@ name: GRM Findings Doc Pages Refresh
 #
 # ★anon 키를 쓴다(service-role 금지) — RLS 가 공개 집합을 정의한다. service-role 로 뽑으면
 #   비공개 행이 **실명 업체 페이지로 공개**된다(다른 갱신기보다 사고의 무게가 크다).
+#   예외 하나: '이 실사 뒤'(doc_aftermath_refresh.py) 스텝만 service-role 이다 — 그 스텝은 anon 으로 만든 문서 정본의
+#   공개 483 에만 쓰고, 서한은 공개 지적이 있는 것만 싣는다. 키는 그 스텝의 env 에만 둔다.
 
 on:
   schedule:
@@ -67,6 +69,8 @@ jobs:
       # [12-22] findings_docs.json 에서 파생되는 커밋 정본(clause_eu_findings.py). 정본만 바꾸고 이걸 안 다시 만들면
       # tests/test_clause_eu_findings.py 신선도 검사가 PR 을 빨갛게 한다(#2337 이 그렇게 12-16 이후 멈췄다).
       EU_FINDINGS_PATH: web/data/clauses/eu_gmp_findings.json
+      # [이 실사 뒤 2026-12-25 · 대표 승인] 483 문서 페이지의 다음 공개 기록(doc_aftermath_refresh.py). 실패하면 지난 파일 유지.
+      DOC_AFTERMATH_PATH: web/data/doc_aftermath.json
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -126,6 +130,26 @@ jobs:
       - name: Regenerate files derived from document data
         run: python -X utf8 clause_eu_findings.py
 
+      # [이 실사 뒤 2026-12-25] 방금 만든 문서 정본의 공개 483 에만 쓴다. ★이 스텝만 service-role 이다 — 서한 본문
+      # (raw_signals)과 211 연결표가 anon 에 열려 있지 않다. 비공개 행은 스크립트가 두 번 거른다(공개 483 · 공개 서한).
+      # 종료 코드: 0 기록 · 10 변경 없음 · 3 읽기 실패(지난 파일 그대로) · 4 20% 이상 감소·검사 위반(그대로 · 이슈로 알림).
+      # 이 칸 때문에 문서 페이지 갱신 전체를 멈추지 않는다 — 예상 밖 종료도 지난 파일을 두고 알린다.
+      - name: Refresh after-inspection records (service-role, public rows only)
+        id: aftermath
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          status=0
+          python -X utf8 doc_aftermath_refresh.py || status=$?
+          case "$status" in
+            0|10) ;;
+            3) echo "'이 실사 뒤' 자료를 읽지 못해 지난 파일을 그대로 둡니다." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) git checkout -- "$DOC_AFTERMATH_PATH" 2>/dev/null || true
+               echo "warn=true" >> "$GITHUB_OUTPUT"
+               echo "'이 실사 뒤' 자료가 크게 줄었거나 검사에 걸려(종료 $status) 바꾸지 않았습니다." >> "$GITHUB_STEP_SUMMARY" ;;
+          esac
+
       # [12-24] 새 정본에 견줘 인용문(회신 사례·회신 점검·실사 노트)이 어긋난 곳을 화면·몇 번째 인용·지적·
       # 새 문장까지 적는다. 종전에는 골든 동결 안의 빌드가 첫 화면에서 한 줄짜리 오류로 멈췄다.
       # 검사 규칙은 빌드·시험의 것을 그대로 따른다(느슨하게 하지 않는다). 어긋나면 여기서 멈추고 이슈를 연다.
@@ -141,7 +165,7 @@ jobs:
       - name: Detect meaningful changes
         id: changes
         run: |
-          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH"; then
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -181,7 +205,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH" web/tests/golden
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" web/tests/golden
           git commit -m "chore: refresh findings document pages"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '.totals | "문서 \(.documents)건 · 지적 \(.findings)건"' "$DATA_PATH")
@@ -228,6 +252,37 @@ jobs:
 
       # refresh 가 죽으면 이후 스텝(커밋·PR·CI)은 전부 스킵된다 — 불완전 스냅샷으로 PR 을
       # 열지 않는다(11-07 사례). 한 주를 조용히 넘기지 않도록 이슈로 알린다.
+      # [이 실사 뒤 2026-12-25] 급감·검사 위반은 문서 갱신 PR 이 없어도 알린다(PR 라벨만으로는 변경 없는 주에 묻힌다).
+      - name: Open or update after-inspection warning issue
+        if: always() && steps.aftermath.outputs.warn == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = "[findings-docs] '이 실사 뒤' 자료가 크게 줄어 바꾸지 않았습니다";
+            const label = 'automation-warning';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              "483 문서 페이지 '이 실사 뒤' 정본(`web/data/doc_aftermath.json`)을 새로 만들었더니 문서 수가 20% 이상 줄었거나 " +
+                '검사(경과 순서·FEI·같은 서한 두 번)에 걸려 지난 파일을 그대로 두었습니다. 로그의 `Refresh after-inspection records` 를 보세요.',
+              '',
+              `실행: ${runUrl}`,
+            ].join('\n');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 50,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
+                body: `다시 걸렸습니다 — 실행 ${context.runId}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [label],
+                assignees: [context.repo.owner],
+              });
+            }
+
       - name: Open or update docs-refresh issue
         if: failure() && steps.refresh.outcome == 'failure'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

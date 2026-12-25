@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T06:50:18Z",
+ "generated_at": "2026-12-25T06:54:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51742070232,
+    "databaseId": 51742557416,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T06:50:24Z",
+    "updatedAt": "2026-12-25T06:50:56Z",
+    "headBranch": "automation/findings-facets-auto-51741526883",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742557416"
+   },
+   {
+    "databaseId": 51742070232,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-25T06:46:36Z",
-    "updatedAt": "2026-12-25T06:46:58Z",
+    "updatedAt": "2026-12-25T06:52:55Z",
     "headBranch": "main",
     "displayTitle": "EU·MHRA 부적합 문서: 결함별로 담는 규칙·기관이 적은 개수 화면·적용 도구(기본 미리보기) (#2621)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742070232"
@@ -271,17 +282,6 @@
     "headBranch": "feat/cfr211-counterparts-1225",
     "displayTitle": "21 CFR 211 조항: 다른 기관의 같은 요구(EU GMP·ICH·식약처)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51739944126"
-   },
-   {
-    "databaseId": 51739894045,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T06:30:03Z",
-    "updatedAt": "2026-12-25T06:34:42Z",
-    "headBranch": "claude/en-subscribe-confirm-1225",
-    "displayTitle": "영문 구독 확정 화면 — 영문 메일 링크가 영문 화면으로 간다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51739894045"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51742883209,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T06:52:57Z",
+    "updatedAt": "2026-12-25T06:53:25Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742883209"
+   },
+   {
     "databaseId": 51742107594,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51735366576"
-   },
-   {
-    "databaseId": 51720113066,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T03:52:18Z",
-    "updatedAt": "2026-12-25T03:53:00Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51720113066"
    }
   ],
   "grm-findings-translate-apply.yml": [

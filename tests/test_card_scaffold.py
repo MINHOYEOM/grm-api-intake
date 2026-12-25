@@ -428,6 +428,15 @@ class WarningLetterTypeTagTest(unittest.TestCase):
             self.assertIn("`CGMP`", card.markdown, subject)
             self.assertEqual(card.to_web_card({})["type_tag"], "CGMP", subject)
 
+    def test_firm_name_standing_in_for_a_missing_subject_is_not_a_subject(self):
+        """수집기는 제목이 비면 headline 에 업체명·`FDA Warning Letter` 를 넣는다 — 제목을 모르는 서한이다."""
+        for headline in ("Acme", "FDA Warning Letter"):
+            row = {"source": cs.SOURCE_FDA_WL, "document_id": "x", "headline": headline, "firm": "Acme",
+                   "date": "2026-12-22", "signal_tier": "Tier 1", "type_or_class": "CDER", "language": "EN"}
+            card = cs.build_card_scaffold(row, {"firm": "Acme", "subject": ""})
+            self.assertEqual(card.to_web_card({})["type_tag"], "CGMP", headline)
+            self.assertIn("`CGMP`", card.markdown, headline)
+
     def test_cited_manufacturing_clause_keeps_cgmp(self):
         v = {"number": "1", "cfr": "21 CFR 211.192", "statement": "Your firm failed to investigate."}
         self.assertEqual(self._card("Unapproved New Drugs", wl_violations=[v]).to_web_card({})["type_tag"], "CGMP")

@@ -270,8 +270,13 @@ def _wl_type_tag(row: dict[str, Any], raw: dict[str, Any]) -> str:
 
     FDA 가 적은 제목(subject)이 CGMP·불량의약품을 말하거나, 뽑아 둔 위반 항목이 제조 조항을 인용하면 `CGMP`.
     제목이 있는데 둘 다 아니면(인터넷 약국·미승인 신약·허위표시·임상시험 등) 빈 값 = 태그 없음 —
-    카드 종류 `Warning Letter` 는 그대로 보인다. 제목을 모르면 종전대로 `CGMP`."""
-    subject = str((raw or {}).get("subject") or row.get("headline") or "").strip()
+    카드 종류 `Warning Letter` 는 그대로 보인다. 제목을 모르면 종전대로 `CGMP`.
+    수집기는 제목이 비면 `headline` 에 업체명이나 `FDA Warning Letter` 를 넣는다 — 그 값은 제목이 아니다."""
+    subject = str((raw or {}).get("subject") or "").strip()
+    if not subject:
+        head = str(row.get("headline") or "").strip()
+        firms = {str(x or "").strip() for x in (row.get("firm"), (raw or {}).get("firm"))}
+        subject = "" if head in firms | {"FDA Warning Letter"} else head
     if not subject or _WL_CGMP_SUBJECT_RE.search(subject):
         return "CGMP"
     for v in (raw or {}).get("wl_violations") or []:

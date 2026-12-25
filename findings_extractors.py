@@ -1558,9 +1558,9 @@ def _wl_subject_category(block: str) -> str:
     """첫머리가 밝힌 문제로 정하는 분류. 해당 없으면 빈 문자열(종전 분류를 쓴다)."""
     if re.search(r"21 CFR 21[01]\.\d", block[:_WL_CLASSIFY_CHAR_CAP]):
         return ""                          # 조항을 들고 시작하는 지적은 그 조항의 위반이다
-    if _WL_STERILIZING_RE.search(block[:_WL_CLASSIFY_CHAR_CAP]):
-        return "aseptic_sterility_assurance"
     lead = block[:_WL_SUBJECT_LEAD_CHARS]
+    if _WL_STERILIZING_RE.search(lead):
+        return "aseptic_sterility_assurance"
     if _WL_FDA_TESTED_RE.search(lead) and "adulterated" in lead and not _WL_FILTH_CHARGE_RE.search(lead):
         return "qc_lab_controls"
     if _WL_PROMOTION_RE.search(lead) and re.search(r"misbrand|misleading", block, re.I):

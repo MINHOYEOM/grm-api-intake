@@ -1789,7 +1789,6 @@ FIRM_KEY_ALIASES: dict[str, str] = {
     "sun pharmaceutical medicare (spml)": "sun pharmaceutical medicare",
     "suzhou suncadia biopharmaceutical": "suzhou suncadia biopharmaceuticals",
     "the american national red cross": "american national red cross",
-    "the wellness pharmacy": "wellness pharmacy",
     "triangle compounding cary nc": "triangle compounding",
     "unique pharmaceuticals": "unique pharmaceutical",
     "veganicskn": "veganic skn",
@@ -1803,6 +1802,27 @@ FIRM_KEY_ALIASES: dict[str, str] = {
 def canonical_firm_key(firm_key: str) -> str:
     """별칭이면 정본 firm_key, 아니면 입력 그대로."""
     return FIRM_KEY_ALIASES.get(firm_key, firm_key)
+
+
+# 이름은 같지만 서로 다른 회사(2026-12-25). 문서 머리의 주소·대표·FEI 가 다른 곳만 올린다. 같은 그룹의 다른 공장은
+# 올리지 않는다(업체 화면의 제조소별 기록이 맡는다). web/migrations/215_firm_key_split.sql 의 grm_firm_key 와 같아야 한다.
+# (원래 키, FEI, FEI 가 없을 때 쓰는 나라, 새 키, 화면 이름에 붙일 곳)
+FIRM_KEY_SPLITS: tuple[tuple[str, str, str, str, str], ...] = (
+    # Ripley, Mississippi(FEI 3004034796)는 원래 키에 남는다.
+    ("delta pharma", "3003264747", "canada", "delta pharma (canada)", "Dorval, Canada"),
+    # Little Rock, Arkansas(FEI 3002401385)는 원래 키에 남는다.
+    ("custom compounding center", "3009855773", "", "custom compounding center (los alamitos)", "Los Alamitos, California"),
+)
+FIRM_SPLIT_PLACES: dict[str, str] = {s[3]: s[4] for s in FIRM_KEY_SPLITS}
+
+
+def split_firm_key(firm_key: str, fei: str = "", country: str = "") -> str:
+    """이름이 같은 다른 회사면 새 키, 아니면 입력 그대로(순수)."""
+    fei, country = _text(fei).strip(), _text(country).strip().lower()
+    for base, split_fei, split_country, new_key, _place in FIRM_KEY_SPLITS:
+        if firm_key == base and (fei == split_fei or (not fei and split_country and country == split_country)):
+            return new_key
+    return firm_key
 
 
 # ----------------------------------------------------------------------------

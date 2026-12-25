@@ -127,7 +127,7 @@ if str(REPO_ROOT) not in sys.path:
 from law_links import public_law_links  # noqa: E402
 from grm_findings import normalize_firm_name as _normalize_firm_name  # noqa: E402
 from grm_findings import canonical_firm_key as _canonical_firm_key  # noqa: E402
-from grm_findings import FIRM_KEY_ALIASES  # noqa: E402
+from grm_findings import FIRM_KEY_ALIASES, FIRM_SPLIT_PLACES, split_firm_key as _split_firm_key  # noqa: E402
 from grm_findings import REDACTED_PERSON_BY_LANG as _GRM_REDACTED_PERSON_BY_LANG  # noqa: E402
 import graph_export  # noqa: E402
 import clause_citations  # noqa: E402
@@ -266,7 +266,7 @@ def _firm_key_for_card(card: dict[str, Any]) -> str:
         name = value[:cut].strip()
         if not name or name == _FIRM_PLACEHOLDER or name in REDACTED_PERSON_BY_LANG.values():
             return ""
-        return _normalize_firm_name(name)
+        return _split_firm_key(_normalize_firm_name(name), _fg.card_fei(card), str(card.get("country") or ""))
     return ""
 
 
@@ -6190,7 +6190,7 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
         "name": max(
             sorted({d.get("firm_name", "") for d in rows if d.get("firm_name")}),
             key=lambda n: (sum(1 for d in rows if d.get("firm_name") == n), len(n)),
-            default=key),
+            default=key) + (f" ({FIRM_SPLIT_PLACES[key]})" if key in FIRM_SPLIT_PLACES else ""),
         "documents": rows,
         # [업체 축 2026-12-16] 화면은 유형별 묶음으로 그린다(묶음 안은 위 최신순 그대로).
         "groups": firm_doc_groups(rows),
@@ -8604,6 +8604,11 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/findings/browse/index.html", "/browse/"),
     ("/en/findings/browse/", "/en/browse/"),
     ("/en/findings/browse/index.html", "/en/browse/"),
+    # [이름만 같은 다른 회사 2026-12-25] 한 화면에 묶였던 두 약국을 나누면 각각 문서가 1건이라 업체 화면이 없다. 그 문서로 잇는다.
+    ("/findings/firm/wellness-pharmacy-6e933f36/", "/findings/doc/fda483-90120/"),
+    ("/en/findings/firm/wellness-pharmacy-6e933f36/", "/en/findings/doc/fda483-90120/"),
+    ("/findings/firm/the-wellness-pharmacy-8fc1c277/", "/findings/doc/fda483-91797/"),
+    ("/en/findings/firm/the-wellness-pharmacy-8fc1c277/", "/en/findings/doc/fda483-91797/"),
     # [2026-11-15] 브리프 주소는 /briefs/{날짜}/ 인데 /briefs/ 자체는 면이 없어 404 였다(주소창에서
     # 날짜를 지워 올라가는 방문자). 지난 호 목록 /archive/ 로 잇는다.
     ("/briefs/", "/archive/"),

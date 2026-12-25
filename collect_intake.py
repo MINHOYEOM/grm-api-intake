@@ -4979,7 +4979,8 @@ def _eu_ncr_known_refs(
 _EXCLUSION_LEDGER_SOURCES = (SOURCE_FDA_483, SOURCE_FDA_WL, SOURCE_MFDS,
                              # 2026-11 원천 대조 확장에서 연결: MHRA 경보(의료기기 FSN)·ISPE(홍보성)·
                              # HC 회수(범위 밖 기관·Category·정정)·WHO RSS(범위 밖 프로그램)
-                             SOURCE_MHRA, SOURCE_ISPE, SOURCE_HC, SOURCE_WHO)
+                             SOURCE_MHRA, SOURCE_ISPE, SOURCE_HC, SOURCE_WHO,
+                             SOURCE_ICH)   # 2026-12-26: 지침 번호가 있는데 버린 줄
 
 
 def _configure_exclusion_ledger(dry_run: bool, active: set[str], cfg: RunConfig,

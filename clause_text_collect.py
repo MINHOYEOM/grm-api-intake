@@ -381,6 +381,8 @@ def pdf_lines(path: Path) -> list[Line]:
                     t = s["text"]
                     if (s["flags"] & 1) and s["size"] < main * 0.85 and t.strip().isdigit():
                         t = f"[{t.strip()}]"
+                    elif (s["flags"] & 1) and s["size"] < main * 0.85:
+                        t = raised_minus("".join(parts), t)
                     parts.append(t)
                 text = "".join(parts)
                 if not text.strip():
@@ -1264,6 +1266,15 @@ def parse_mfds_articles(body_html: str) -> dict[str, Any]:
 
 _SUPERSCRIPT = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 _FLAT = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")   # 한글 파일의 글자와 견줄 때만
+
+
+def raised_minus(before: str, text: str) -> str:
+    """위첨자로 찍힌 음의 거듭제곱(10⁻⁶)이면 위첨자 글자로, 아니면 그대로. `-6` 은 숫자로만 된 각주 번호가 아니라서
+    글자만 이어 붙이면 10⁻⁶ 이 10-6 으로 읽힌다. 부르는 쪽이 위첨자 조각인지 먼저 가린다."""
+    m = re.fullmatch(r"(\s*)[-−–](\d{1,2})(\s*)", text)
+    if not m or not re.search(r"(?<!\d)10$", before):
+        return text
+    return m[1] + "⁻" + m[2].translate(_SUPERSCRIPT) + m[3]
 
 
 def raised_number(before: str, span: dict[str, Any], prev: "dict[str, Any] | None") -> str:

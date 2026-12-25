@@ -2,9 +2,11 @@
 {% block meta_robots %}
 {#- 확인 메일의 링크로만 오는 화면 — 목록에 없고 색인하지 않는다(_headers 의 X-Robots-Tag 와 두 겹). -#}
 <meta name="robots" content="noindex, nofollow">
-{#- [2026-12-25] 영문 메일(l=en)로 온 사람에게 한국어 메뉴·바닥글이 먼저 보이지 않게 — 틀만 감추고 화면 안의 영문 링크로 잇는다. #}
-<script>if(/[?&]l=en(&|$)/.test(location.search))document.documentElement.className+=' gc-en';</script>
-<style>.gc-en header.nav,.gc-en footer.site{display:none}</style>
+{%- if en_confirm_href %}
+{#- [2026-12-25] 영문 메일(l=en)은 영문 화면(/en/subscribe/confirm/)으로 바로 넘긴다 — 토큰은 주소 그대로 따라가고,
+    이 화면의 확정 스크립트는 l=en 이면 아무것도 하지 않는다(두 화면이 같은 링크를 두 번 쓰지 않게). #}
+<script>if(/[?&]l=en(&|$)/.test(location.search)){document.documentElement.style.visibility='hidden';location.replace('{{ en_confirm_href|js_sq }}'+location.search);}</script>
+{%- endif %}
 {% endblock %}
 {% block content %}
 {#- [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=토큰[&l=en]).
@@ -12,8 +14,8 @@
       메일 보안 스캐너는 링크를 미리 열어 볼 뿐 버튼을 누르지 않으므로, 남의 주소가 구독되지 않는다
       (12-08 에 Brevo 링크 확인을 걷어낸 이유를 그대로 지킨다). 창구도 POST 만 받는다.
     · 토큰은 주소창에서 바로 지운다(history.replaceState) — 화면을 공유·북마크해도 남지 않게.
-    · 한·영 메일이 같은 화면으로 온다. 영어 문구는 이 화면에만 쓰는 짧은 고정 문구라 data-en 에 둔다
-      (한국어 트리 한 장이라 영어 번역기를 거치지 않는다). l=en 이면 바꿔 보인다.
+    · 언어마다 한 장(/subscribe/confirm/·/en/subscribe/confirm/). 메일 링크는 두 언어 모두 국문 주소이고 영문 메일에는
+      l=en 이 붙어 있어 위 스크립트가 영문 화면으로 넘긴다 — 함수를 바꾸지 않아 이미 나간 메일의 링크도 같이 된다.
     · 확정되면 grm-sub-ok 를 세우고 코드 대기 기억(grm-sub-pending)을 지운다 — 다른 화면의 구독 칸이 다시 권하지 않는다.
     [링크 한 번 2026-12-17] 이 브라우저에 24시간 안의 코드 대기 기억(grm-sub-pending)이 있으면 — 즉 이 브라우저에서
       직접 신청한 사람이 링크를 열었으면 — 버튼을 기다리지 않고 바로 확정한다(링크 한 번으로 끝).
@@ -43,13 +45,13 @@
 <main>
   <div class="wrap">
     <div class="gc" id="grm-confirm" data-api="{{ sub_api }}">
-      <h1 data-en="Confirm your subscription">{{ _("구독 확정") }}</h1>
-      <p class="gc-lede" data-en="Press the button to start receiving the GRM weekly brief.">{{ _("버튼을 누르면 GRM 주간 브리프 구독이 확정됩니다.") }}</p>
-      <button class="gc-btn" id="grm-confirm-btn" type="button" data-en="Confirm subscription">{{ _("구독 확정") }}</button>
+      <h1>{{ _("구독 확정") }}</h1>
+      <p class="gc-lede">{{ _("버튼을 누르면 GRM 주간 브리프 구독이 확정됩니다.") }}</p>
+      <button class="gc-btn" id="grm-confirm-btn" type="button">{{ _("구독 확정") }}</button>
       <p class="gc-msg" id="grm-confirm-msg" role="status" aria-live="polite" hidden></p>
       {#- [2026-12-25] 만료된 링크로 온 사람이 다시 신청할 곳 — 만료 답을 받은 뒤에만 보인다. #}
-      <p class="gc-again" id="grm-confirm-again" hidden><a class="gc-btn" href="{{ rel_root }}index.html#subscribe" data-en="Sign up again" data-en-href="{{ rel_root }}en/index.html#subscribe">{{ _("다시 신청하기") }}</a></p>
-      {#- [2026-12-22] 받기 버튼 — 확정이 끝난 뒤에만 스크립트가 보인다. 국문 자료라 영문 메일(l=en)로 온 사람에게는 보이지 않는다. #}
+      <p class="gc-again" id="grm-confirm-again" hidden><a class="gc-btn" href="{{ rel_root }}index.html#subscribe">{{ _("다시 신청하기") }}</a></p>
+      {#- [2026-12-22] 받기 버튼 — 확정이 끝난 뒤에만 스크립트가 보인다. 국문 자료라 영문 화면에는 없다(sub_offer_checklist). #}
       {% if sub_offer_checklist %}
       <div class="gc-get" id="grm-confirm-get" hidden>
         <p>{{ _("구독해 주셔서 드리는 자료입니다.") }}</p>
@@ -58,8 +60,8 @@
       </div>
       {% endif %}
       <nav class="gc-links" aria-label="{{ _('둘러보기') }}">
-        <a href="{{ rel_root }}index.html" data-en="Home" data-en-href="{{ rel_root }}en/index.html">{{ _("홈") }}</a>
-        <a href="{{ rel_root }}findings/index.html" data-en="Inspection findings" data-en-href="{{ rel_root }}en/findings/index.html">{{ _("지적사항") }}</a>
+        <a href="{{ rel_root }}index.html">{{ _("홈") }}</a>
+        <a href="{{ rel_root }}findings/index.html">{{ _("지적사항") }}</a>
       </nav>
     </div>
   </div>
@@ -70,17 +72,13 @@
   var btn=document.getElementById('grm-confirm-btn'),msg=document.getElementById('grm-confirm-msg');
   if(!box||!btn||!msg)return;
   var q=new URLSearchParams(location.search);
-  var tok=q.get('t')||'',en=q.get('l')==='en';
+  var tok=q.get('t')||'';
+  {%- if en_confirm_href %}
+  if(q.get('l')==='en')return;  // 영문 화면으로 넘어가는 중
+  {%- endif %}
   // 토큰은 메모리에만 — 주소창에서 지운다.
-  try{history.replaceState(null,'',location.pathname+(en?'?l=en':''));}catch(_){}
-  var M=en?{
-    done:'Subscribed. The GRM weekly brief will come from GRM Solutions Brief.',
-    blocked:'This address unsubscribed earlier. Contact us if you want to receive it again.',
-    already:'You have already used this link. There is nothing more to do.',
-    expired:'This link has expired. Links work for 24 hours.',
-    bad:'This link is not complete. Please open it again from the email.',
-    fail:'Something went wrong. Please try again in a moment.'
-  }:{
+  try{history.replaceState(null,'',location.pathname);}catch(_){}
+  var M={
     done:'{{ _("구독이 확정되었습니다. 발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.")|js_sq }}',
     blocked:'{{ _("이전에 수신거부한 주소입니다. 다시 받으시려면 문의해 주세요.")|js_sq }}',
     already:'{{ _("이미 사용한 링크입니다. 더 하실 일은 없습니다.")|js_sq }}',
@@ -88,15 +86,6 @@
     bad:'{{ _("링크가 온전하지 않습니다. 메일의 버튼을 다시 눌러 주세요.")|js_sq }}',
     fail:'{{ _("처리하지 못했습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}'
   };
-  if(en){
-    document.documentElement.lang='en';document.title='Confirm your subscription · GRM';
-    var sk=document.querySelector&&document.querySelector('.grm-skip');if(sk)sk.textContent='Skip to content';
-    var els=box.querySelectorAll('[data-en]');
-    for(var i=0;i<els.length;i++){
-      els[i].textContent=els[i].getAttribute('data-en');
-      var h=els[i].getAttribute('data-en-href');if(h)els[i].setAttribute('href',h);
-    }
-  }
   function show(t){msg.textContent=t;msg.hidden=false;}
   if(!/^[A-Za-z0-9_-]{43}$/.test(tok)){btn.disabled=true;show(M.bad);return;}
   // ★확정 요청 함수는 두 곳에서만 부른다: ①버튼 click ②이 브라우저에 24시간 안의 코드 대기 기억이 있을 때(mine).
@@ -121,7 +110,7 @@
           try{localStorage.setItem('grm-sub-ok','1');}catch(_){}clearPend();
           lede();
           btn.hidden=true;show(M.done);
-          var get=document.getElementById('grm-confirm-get');if(get&&!en)get.hidden=false;
+          var get=document.getElementById('grm-confirm-get');if(get)get.hidden=false;
           return;
         }
         if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();lede();btn.hidden=true;show(M.blocked);return;}

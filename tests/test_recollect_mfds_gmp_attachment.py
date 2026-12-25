@@ -79,6 +79,15 @@ class PlanRecollectTest(unittest.TestCase):
         self.assertEqual(plan["kind"], "length_regress")
         self.assertEqual((plan["old_len"], plan["new_len"]), (900, 300))
 
+    def test_shorter_text_is_allowed_when_covered_words_were_removed(self):
+        old = dict(_BARE, attachment_text="가" * 900, attachment_deficiency_excerpt="가림",
+                   attachment_deficiency_assessment="unknown")
+        att = _att(text="나" * 300, deficiency="unknown")
+        att.covered_words, att.deficiency_excerpt = 3, ""
+        plan = r.plan_recollect(_row(old), att)
+        self.assertEqual(plan["kind"], "update")
+        self.assertNotIn("attachment_deficiency_excerpt", plan["raw_json"])
+
     def test_longer_new_text_is_allowed(self):
         old = dict(_BARE, attachment_text="짧은 본문",
                    attachment_deficiency_assessment="unknown")

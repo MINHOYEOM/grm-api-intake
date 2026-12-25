@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T06:54:11Z",
+ "generated_at": "2026-12-25T07:25:38Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51746144967,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T07:17:51Z",
+    "updatedAt": "2026-12-25T07:24:57Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2645)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51746144967"
+   },
+   {
+    "databaseId": 51743359771,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T06:56:42Z",
+    "updatedAt": "2026-12-25T07:01:36Z",
+    "headBranch": "claude/firm-key-split-1225",
+    "displayTitle": "업체 화면: 이름만 같은 다른 회사 3묶음 나누기 (migration 214, 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743359771"
+   },
+   {
+    "databaseId": 51743353861,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T06:56:40Z",
+    "updatedAt": "2026-12-25T07:02:30Z",
+    "headBranch": "claude/en-subscribe-confirm-1225",
+    "displayTitle": "영문 구독 확정 화면 — 영문 메일 링크가 영문 화면으로 간다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743353861"
+   },
+   {
+    "databaseId": 51743314041,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-25T06:56:20Z",
+    "updatedAt": "2026-12-25T07:03:13Z",
+    "headBranch": "fix/site-qa-1225",
+    "displayTitle": "화면 점검에서 찾은 결함 고침: 휴대폰 구독 띠 닫기, 업체 화면 건수 글꼴, 구독 확인 안내, 조항 기관 이름 겹침",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743314041"
+   },
+   {
     "databaseId": 51742557416,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-25T06:50:24Z",
-    "updatedAt": "2026-12-25T06:50:56Z",
+    "updatedAt": "2026-12-25T06:55:28Z",
     "headBranch": "automation/findings-facets-auto-51741526883",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742557416"
-   },
-   {
-    "databaseId": 51742070232,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T06:46:36Z",
-    "updatedAt": "2026-12-25T06:52:55Z",
-    "headBranch": "main",
-    "displayTitle": "EU·MHRA 부적합 문서: 결함별로 담는 규칙·기관이 적은 개수 화면·적용 도구(기본 미리보기) (#2621)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51742070232"
-   },
-   {
-    "databaseId": 51741296085,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-25T06:40:40Z",
-    "updatedAt": "2026-12-25T06:46:51Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2642)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51741296085"
-   },
-   {
-    "databaseId": 51740011430,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T06:30:52Z",
-    "updatedAt": "2026-12-25T06:38:11Z",
-    "headBranch": "claude/firm-key-split-1225",
-    "displayTitle": "업체 화면: 이름만 같은 다른 회사 3묶음 나누기 (migration 215, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51740011430"
-   },
-   {
-    "databaseId": 51739944126,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T06:30:24Z",
-    "updatedAt": "2026-12-25T06:36:20Z",
-    "headBranch": "feat/cfr211-counterparts-1225",
-    "displayTitle": "21 CFR 211 조항: 다른 기관의 같은 요구(EU GMP·ICH·식약처)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51739944126"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51747082163,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T07:24:59Z",
+    "updatedAt": "2026-12-25T07:25:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51747082163"
+   },
+   {
     "databaseId": 51742883209,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51736836408"
-   },
-   {
-    "databaseId": 51735366576,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T05:54:57Z",
-    "updatedAt": "2026-12-25T05:55:16Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51735366576"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 51743477748,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-25T06:57:40Z",
+    "updatedAt": "2026-12-25T07:01:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743477748"
+   },
+   {
     "databaseId": 51650867589,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51354480112"
-   },
-   {
-    "databaseId": 51266735153,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-23T06:32:09Z",
-    "updatedAt": "2026-12-23T06:35:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51266735153"
    }
   ],
   "grm-cloud-request.yml": [

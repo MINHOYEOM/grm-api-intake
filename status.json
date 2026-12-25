@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T00:01:21Z",
+ "generated_at": "2026-12-25T00:12:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51691005701,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T00:04:44Z",
+    "updatedAt": "2026-12-25T00:11:48Z",
+    "headBranch": "main",
+    "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안 (#2608)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51691005701"
+   },
+   {
     "databaseId": 51689138956,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/subscribe-confirm-1225",
     "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51688493650"
-   },
-   {
-    "databaseId": 51687839144,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T23:39:39Z",
-    "updatedAt": "2026-12-24T23:51:15Z",
-    "headBranch": "main",
-    "displayTitle": "feat(clause): 조항 화면에 바뀐 내용 한 줄과 '이전 판 보기' (#2603)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51687839144"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51691942096,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-25T00:11:49Z",
+    "updatedAt": "2026-12-25T00:12:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51691942096"
+   },
+   {
     "databaseId": 51689320473,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51665333137"
-   },
-   {
-    "databaseId": 51664039407,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T20:45:12Z",
-    "updatedAt": "2026-12-24T20:45:31Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51664039407"
    }
   ],
   "grm-findings-translate-apply.yml": [

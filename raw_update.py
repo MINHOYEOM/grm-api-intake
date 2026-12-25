@@ -15,6 +15,8 @@
   4) "나빠짐"이면 갱신하지 않고 `rejected_worse` 로만 센다(설계안 2-2):
        본문 길이 합이 90% 미만 · 목록(관찰·위반·지적) 원소 수 감소 · 실패 표식 새로 생김 · 끝이 '…' 로 잘린
        관찰이 새로 생김.
+  4-1) [2026-12-25] 483 은 전문이 그대로인데 관찰만 달라지면(추출기가 바뀐 것) 관찰을 옛 판으로 두고 새 지적도 넣지
+     않는다. 문서 번호와 앞뒤 관찰 수를 로그·요약(`observations_held`)에 남긴다.
   5) 그 밖이면 raw_signal_apply_version(148) 으로 바꾼다(change_kind=source_update, 옛 판 보관).
      row_json·제목·업체 등 열 값은 그대로 둔다(오늘 판이 덜 채운 판일 수 있다). 단 [2026-11-24] 본문이 바뀐
      행은 row_json 의 **분류 칸**(관련도·tier·제품군)만 새 본문으로 다시 낸다 — `raw_body_followup.
@@ -102,6 +104,7 @@ CONTENT_FIELDS: dict[str, tuple[str, ...]] = {
 LIST_FIELDS = ("fda_483_observations", "wl_violations", "gmp_deficiencies",
                "hc_inspection_observations", "measure_taken_list", "excerpts")
 # 실패·가림 표식 칸: 옛 판에 없던 값이 새로 생기면 나빠짐.
+OBSERVATIONS_KEY = "fda_483_observations"
 MARKER_FIELDS = ("fda483_text_status", "wl_body_status", "attachment_parse_error")
 _SHRINK_RATIO = 0.9
 ELLIPSIS_ENDINGS = ("…", "...")
@@ -165,6 +168,26 @@ def hold_lead_backfill(source: str, stored: dict[str, Any], today: dict[str, Any
     return {k: v for k, v in today.items() if k not in ("wl_body_full", *POSITION_KEYS)}
 
 
+def hold_reparsed_483(source: str, stored: dict[str, Any], today: dict[str, Any]
+                      ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """[2026-12-25] 저장된 483 의 전문은 그대로인데 관찰만 달라졌으면 FDA 가 고친 것이 아니라 **우리 추출기가
+    바뀐 것**이다 — 관찰은 옛 판으로 두고 (관찰을 뺀 오늘 판, 보류 기록)을 돌려준다.
+
+    저장분의 관찰을 고치는 일은 대표 승인을 받아 입력 파일로만 한다(매일 수집이 앞질러 쓰지 않는다). 저장된 전문이
+    없으면 바뀌었는지 견줄 수 없으므로 역시 관찰은 둔다. 전문이 바뀐 문서는 실제 정정일 수 있어 종전 규칙 그대로다."""
+    if source != SOURCE_FDA_483 or _empty(today.get(OBSERVATIONS_KEY)):
+        return today, None
+    old, new = _normalize(stored.get(OBSERVATIONS_KEY)) or [], _normalize(today[OBSERVATIONS_KEY])
+    if gf.canonical_json(old) == gf.canonical_json(new):
+        return today, None
+    old_body = _normalize(stored.get("fda483_body_full") or "")
+    new_body = _normalize(today.get("fda483_body_full") or "")
+    if old_body and new_body and old_body != new_body:
+        return today, None
+    hold = {"observations": [len(old), len(new)], "reason": "same_body" if old_body else "no_stored_body"}
+    return {k: v for k, v in today.items() if k != OBSERVATIONS_KEY}, hold
+
+
 def _body_len(fields: dict[str, Any]) -> int:
     return len(gf.canonical_json(fields)) if fields else 0
 
@@ -202,7 +225,18 @@ def worse_reasons(source: str, old: dict[str, Any], new: dict[str, Any]) -> list
 
 
 def decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
-    """문서 하나의 판정(순수). kind: same|no_body_today|rejected_worse|update|unknown_source."""
+    """문서 하나의 판정(순수). kind: same|no_body_today|rejected_worse|update|unknown_source.
+
+    고칠 판정(update)인데 483 관찰만 우리 쪽에서 달라진 것이면 관찰을 옛 판으로 두고 다시 판정하고
+    `observations_held` 를 붙인다(hold_reparsed_483). 나머지 판정은 어차피 쓰지 않는다."""
+    d = _decide(source, stored, today)
+    if d["kind"] != "update":
+        return d
+    kept, hold = hold_reparsed_483(source, stored, today)
+    return d if hold is None else {**_decide(source, stored, kept), "observations_held": hold}
+
+
+def _decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
     if source not in CONTENT_FIELDS:
         return {"kind": "unknown_source"}
     if not content_fields(source, today):
@@ -386,7 +420,7 @@ def apply_updates(base_url: str, service_key: str, items: Iterable[Any], *,
                                "missing_in_db": 0, "applied": 0, "would_apply": 0, "capped": 0,
                                "conflict": 0, "errors": 0, "attendees_resynced": 0,
                                "reclassified": 0, "reclassify_errors": 0, "findings_inserted": 0,
-                               "by_source": {}, "findings": Counter(), "rejected_examples": []}
+                               "by_source": {}, "findings": Counter(), "rejected_examples": [], "observations_held": []}
     plan_items: list[dict[str, Any]] = []
     plan = {"schema_version": RESTORE_PLAN_SCHEMA_VERSION, "report": {}, "items": plan_items}
 
@@ -420,6 +454,13 @@ def apply_updates(base_url: str, service_key: str, items: Iterable[Any], *,
             continue
         d = decide(source, stored, today)
         per[source][d["kind"]] += 1
+        if hold := d.get("observations_held"):
+            doc = str(row.get("document_id") or "")
+            per[source]["observations_held"] += 1
+            summary["observations_held"].append({"document_id": doc, **hold})
+            log("WARN", f"원문 갱신(R4) 관찰 보류 {doc}: 관찰 {hold['observations'][0]}건 → 오늘 {hold['observations'][1]}건 "
+                        f"({'전문은 그대로' if hold['reason'] == 'same_body' else '저장된 전문이 없어 견줄 수 없음'}) "
+                        "— 저장된 관찰·지적은 고치지 않음")
         if d["kind"] == "rejected_worse":
             for reason in d["reasons"]:
                 per[source][f"worse:{reason.split(':')[0]}"] += 1

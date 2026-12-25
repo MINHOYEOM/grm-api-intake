@@ -52,24 +52,29 @@
    },
    "response": {
     "en": "In your response, you attribute the root cause to inadequate documentation of the (b)(4) specification changes and commit to evaluating the adequacy of supporting data, conducting a retrospective review of past OTC stability failures, updating your procedure, and training staff.",
-    "ko": "귀사는 답변에서 근본원인을 (b)(4) 기준규격 변경에 대한 문서화 미흡으로 돌리면서, 뒷받침 자료의 적절성 평가, 과거 OTC 안정성 부적합에 대한 소급 검토 수행, 절차 개정 및 직원 교육을 약속했다."
+    "ko": "귀사는 답변에서 근본원인을 (b)(4) 기준규격 변경에 대한 문서화 미흡으로 돌리면서, 뒷받침 자료의 적절성 평가, 과거 OTC 안정성 부적합에 대한 소급 검토 수행, 절차 개정 및 직원 교육을 약속했다.",
+    "ko_view": "귀사는 답변에서 근본 원인을 (b)(4) 기준규격 변경에 대한 문서화 미흡으로 돌리면서, 뒷받침 자료의 적절성 평가, 과거 OTC 안정성 부적합에 대한 소급 검토 수행, 절차 개정 및 직원 교육을 약속했다."
    },
    "judgment": {
     "en": "Your response is inadequate because you did not include a risk assessment for previously distributed products with viscosity OOS results, a CAPA plan with clear timelines, documented justification for your established (b)(4) specifications, and an updated procedure supported by staff training records.",
-    "ko": "귀사의 답변은 미흡한데, 점도 OOS 결과가 있는 기출하 제품에 대한 위험평가, 명확한 일정이 포함된 CAPA 계획, 설정된 (b)(4) 기준규격에 대한 문서화된 타당성 근거, 그리고 직원 교육 기록으로 뒷받침되는 개정 절차를 포함하지 않았기 때문이다."
+    "ko": "귀사의 답변은 미흡한데, 점도 OOS 결과가 있는 기출하 제품에 대한 위험평가, 명확한 일정이 포함된 CAPA 계획, 설정된 (b)(4) 기준규격에 대한 문서화된 타당성 근거, 그리고 직원 교육 기록으로 뒷받침되는 개정 절차를 포함하지 않았기 때문이다.",
+    "ko_view": "귀사의 답변은 미흡한데, 점도 기준일탈(OOS) 결과가 있는 기출하 제품에 대한 위험평가, 명확한 일정이 포함된 시정 및 예방조치(CAPA) 계획, 설정된 (b)(4) 기준규격에 대한 문서화된 타당성 근거, 그리고 직원 교육 기록으로 뒷받침되는 개정 절차를 포함하지 않았기 때문이다."
    },
    "requests": [
     {
      "en": "A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for products currently in the U.S. market and within expiry as of the date of this letter and a report summarizing the findings of the analysis",
-     "ko": "이 서한 일자 기준으로 미국 시장에 유통 중이고 유효기간 내에 있는 제품에 대한 모든 무효화된 OOS(공정중 및 출하·안정성 시험 포함) 결과에 대한 소급적·독립적 검토 및 그 분석 결과를 요약한 보고서."
+     "ko": "이 서한 일자 기준으로 미국 시장에 유통 중이고 유효기간 내에 있는 제품에 대한 모든 무효화된 OOS(공정중 및 출하·안정성 시험 포함) 결과에 대한 소급적·독립적 검토 및 그 분석 결과를 요약한 보고서.",
+     "ko_view": "이 서한 일자 기준으로 미국 시장에 유통 중이고 유효기간 내에 있는 제품의 무효로 한 모든 기준일탈(OOS) 결과(공정 중, 출하·안정성시험 포함)에 대한 소급적·독립적 검토 및 그 분석 결과를 요약한 보고서."
     },
     {
      "en": "For investigations that conclusively establish laboratory root cause, provide rationale and ensure that all other laboratory methods vulnerable to the same or similar root cause are identified for remediation.",
-     "ko": "시험실 근본원인이 결정적으로 확인된 조사에 대해서는 그 근거를 제시하고, 동일하거나 유사한 근본원인에 취약한 다른 모든 시험법이 개선 대상으로 식별되도록 할 것."
+     "ko": "시험실 근본원인이 결정적으로 확인된 조사에 대해서는 그 근거를 제시하고, 동일하거나 유사한 근본원인에 취약한 다른 모든 시험법이 개선 대상으로 식별되도록 할 것.",
+     "ko_view": "시험실 근본 원인이 결정적으로 확인된 조사에 대해서는 그 근거를 제시하고, 동일하거나 유사한 근본 원인에 취약한 다른 모든 시험법이 개선 대상으로 식별되도록 할 것."
     },
     {
      "en": "Provide a summary of potential manufacturing root causes for each investigation and any manufacturing operation improvements.",
-     "ko": "각 조사별 잠재적 제조 측면 근본원인과 제조 작업 개선사항을 요약해 제출할 것."
+     "ko": "각 조사별 잠재적 제조 측면 근본원인과 제조 작업 개선사항을 요약해 제출할 것.",
+     "ko_view": "각 조사별 잠재적 제조 측면 근본 원인과 제조 작업 개선사항을 요약해 제출할 것."
     }
    ],
    "topic": {
@@ -181,7 +186,8 @@
    "requests": [
     {
      "en": "A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices and encompass each piece of manufacturing equipment used to manufacture more than one product, including both API and finished products.",
-     "ko": "교차오염 위험의 범위를 평가하기 위한, 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 확인, 부적절하게 세척되었을 수 있는 다른 제조 설비, 교차오염된 제품이 출하되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 미비점을 식별해야 하며, API와 완제품을 모두 포함하여 둘 이상의 제품 제조에 사용되는 모든 제조 설비를 포괄해야 한다."
+     "ko": "교차오염 위험의 범위를 평가하기 위한, 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 확인, 부적절하게 세척되었을 수 있는 다른 제조 설비, 교차오염된 제품이 출하되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 미비점을 식별해야 하며, API와 완제품을 모두 포함하여 둘 이상의 제품 제조에 사용되는 모든 제조 설비를 포괄해야 한다.",
+     "ko_view": "교차오염 위험의 범위를 평가하기 위한, 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 확인, 부적절하게 세척되었을 수 있는 다른 제조 설비, 교차오염된 제품이 출하되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 미비점을 식별해야 하며, 원료의약품(API)과 완제품을 모두 포함하여 둘 이상의 제품 제조에 사용되는 모든 제조 설비를 포괄해야 한다."
     },
     {
      "en": "An action plan and timelines for conducting microbiological testing of retain samples of all batches of drug product manufactured on (b)(4) and (b)(4) equipment distributed to the United States that are within expiry as of the date of this letter.",
@@ -212,11 +218,13 @@
    },
    "response": {
     "en": "In your response, you indicate that individual investigations with impact assessments will be created when you obtain OOL results. You also indicate that your quality lead will review and document (b)(4) results on a (b)(4) basis. Furthermore, you commit to training your quality team on when to report and escalate an OOL result.",
-    "ko": "귀사는 회신에서 OOL 결과가 나오면 영향 평가를 포함한 개별 조사를 작성하겠다고 밝혔다. 또한 품질 책임자가 (b)(4) 결과를 (b)(4) 단위로 검토하고 문서화하겠다고 밝혔다. 아울러 OOL 결과를 언제 보고하고 상향 보고해야 하는지에 대해 품질팀을 교육하겠다고 약속했다."
+    "ko": "귀사는 회신에서 OOL 결과가 나오면 영향 평가를 포함한 개별 조사를 작성하겠다고 밝혔다. 또한 품질 책임자가 (b)(4) 결과를 (b)(4) 단위로 검토하고 문서화하겠다고 밝혔다. 아울러 OOL 결과를 언제 보고하고 상향 보고해야 하는지에 대해 품질팀을 교육하겠다고 약속했다.",
+    "ko_view": "귀사는 회신에서 한도초과(OOL) 결과가 나오면 영향 평가를 포함한 개별 조사를 작성하겠다고 밝혔다. 또한 품질 책임자가 (b)(4) 결과를 (b)(4) 단위로 검토하고 문서화하겠다고 밝혔다. 아울러 한도초과 결과를 언제 보고하고 상향 보고해야 하는지에 대해 품질팀을 교육하겠다고 약속했다."
    },
    "judgment": {
     "en": "Your response is inadequate. It fails to provide a comprehensive retrospective risk assessment into the microbial content of (b)(4) used for production of drug products and evaluate the full scope and impact of OOL results. Furthermore, you do not provide any supporting documentation about the CAPAs that were described, such as updated procedures and training records.",
-    "ko": "귀사의 회신은 미흡하다. 의약품 생산에 사용된 (b)(4)의 미생물 함량에 대한 포괄적인 소급 위험평가를 제공하지 않았고 OOL 결과의 전체 범위와 영향을 평가하지 않았다. 또한 설명한 CAPA를 뒷받침하는 개정 절차와 교육 기록 같은 근거 문서를 제공하지 않았다."
+    "ko": "귀사의 회신은 미흡하다. 의약품 생산에 사용된 (b)(4)의 미생물 함량에 대한 포괄적인 소급 위험평가를 제공하지 않았고 OOL 결과의 전체 범위와 영향을 평가하지 않았다. 또한 설명한 CAPA를 뒷받침하는 개정 절차와 교육 기록 같은 근거 문서를 제공하지 않았다.",
+    "ko_view": "귀사의 회신은 미흡하다. 의약품 생산에 사용된 (b)(4)의 미생물 함량에 대한 포괄적인 소급 위험평가를 제공하지 않았고 한도초과(OOL) 결과의 전체 범위와 영향을 평가하지 않았다. 또한 설명한 시정 및 예방조치(CAPA)를 뒷받침하는 개정 절차와 교육 기록 같은 근거 문서를 제공하지 않았다."
    },
    "requests": [
     {
@@ -251,16 +259,19 @@
    },
    "response": {
     "en": "In your response, you state that the standard operating procedure has been revised to include a “questionnaire” for customers related to microbial contamination, as well as a new indicator to require microbial determination and sterility test for all returned samples. Additionally, you indicate that you will update your procedure for all returned and retained samples related to potential microbial contamination that will be sent to the microbiology laboratory for further examination. Also, the procedure will include genetic identification (i.e., genus and species) of molds to be performed on return samples and compare with mold identified in filling areas.",
-    "ko": "귀사는 회신에서 표준작업절차서를 개정하여 미생물 오염 관련 고객 대상 \"설문지\"를 포함하고, 반품된 모든 시료에 대해 미생물 확인과 무균시험을 요구하는 새로운 지표를 추가했다고 밝혔다. 또한 미생물 오염 가능성과 관련된 모든 반품 및 보관 시료를 추가 검사를 위해 미생물 시험실로 보내도록 절차를 개정하겠다고 밝혔다. 아울러 이 절차에는 반품 시료에서 곰팡이의 유전자 동정(즉, 속과 종)을 수행하여 충전 구역에서 확인된 곰팡이와 비교하는 내용이 포함될 것이다."
+    "ko": "귀사는 회신에서 표준작업절차서를 개정하여 미생물 오염 관련 고객 대상 \"설문지\"를 포함하고, 반품된 모든 시료에 대해 미생물 확인과 무균시험을 요구하는 새로운 지표를 추가했다고 밝혔다. 또한 미생물 오염 가능성과 관련된 모든 반품 및 보관 시료를 추가 검사를 위해 미생물 시험실로 보내도록 절차를 개정하겠다고 밝혔다. 아울러 이 절차에는 반품 시료에서 곰팡이의 유전자 동정(즉, 속과 종)을 수행하여 충전 구역에서 확인된 곰팡이와 비교하는 내용이 포함될 것이다.",
+    "ko_view": "귀사는 회신에서 표준작업절차서를 개정하여 미생물 오염 관련 고객 대상 \"설문지\"를 포함하고, 반품된 모든 검체에 대해 미생물 확인과 무균시험을 요구하는 새로운 지표를 추가했다고 밝혔다. 또한 미생물 오염 가능성과 관련된 모든 반품 검체와 보관검체를 추가 검사를 위해 미생물 시험실로 보내도록 절차를 개정하겠다고 밝혔다. 아울러 이 절차에는 반품 검체에서 곰팡이의 유전자 동정(즉, 속과 종)을 수행하여 충전 구역에서 확인된 곰팡이와 비교하는 내용이 포함될 것이다."
    },
    "judgment": {
     "en": "Your response is inadequate. It fails to provide a comprehensive investigation into the customer complaints related to mold and black speck samples deviations. Additionally, you did not extend your investigations to other batches to determine the full scope and impact of the deviations on the product. In addition, you have not implemented an effective CAPA plan for the complaint investigations to prevent reoccurrence. You have not indicated whether the mold excursions in the aseptic filling lines have been corrected.",
-    "ko": "귀사의 회신은 미흡하다. 곰팡이 및 검은 반점 시료 일탈과 관련된 고객 불만에 대한 포괄적인 조사를 제공하지 않았다. 또한 일탈이 제품에 미치는 전체 범위와 영향을 판단하기 위해 조사를 다른 배치로 확대하지 않았다. 아울러 재발을 방지하기 위한 불만 조사에 대한 효과적인 CAPA 계획을 이행하지 않았다. 무균 충전 라인의 곰팡이 이탈이 시정되었는지도 밝히지 않았다."
+    "ko": "귀사의 회신은 미흡하다. 곰팡이 및 검은 반점 시료 일탈과 관련된 고객 불만에 대한 포괄적인 조사를 제공하지 않았다. 또한 일탈이 제품에 미치는 전체 범위와 영향을 판단하기 위해 조사를 다른 배치로 확대하지 않았다. 아울러 재발을 방지하기 위한 불만 조사에 대한 효과적인 CAPA 계획을 이행하지 않았다. 무균 충전 라인의 곰팡이 이탈이 시정되었는지도 밝히지 않았다.",
+    "ko_view": "귀사의 회신은 미흡하다. 곰팡이 및 검은 반점 검체 일탈과 관련된 고객 불만에 대한 포괄적인 조사를 제공하지 않았다. 또한 일탈이 제품에 미치는 전체 범위와 영향을 판단하기 위해 조사를 다른 배치로 확대하지 않았다. 아울러 재발을 방지하기 위한 불만 조사에 대한 효과적인 시정 및 예방조치(CAPA) 계획을 이행하지 않았다. 무균 충전 라인의 곰팡이 이탈이 시정되었는지도 밝히지 않았다."
    },
    "requests": [
     {
      "en": "An independent assessment and remediation plan for your CAPA program. Provide a report that evaluates if staff with proper investigation competencies effectively conducts root cause analysis, assures CAPA effectiveness, regularly reviews investigations trends, implements improvements to the CAPA program when needed, ensures appropriate quality assurance unit decision rights, and is fully supported by executive management.",
-     "ko": "CAPA 프로그램에 대한 독립적인 평가 및 개선 계획. 적절한 조사 역량을 갖춘 인력이 근본 원인 분석을 효과적으로 수행하는지, CAPA 효과성을 보증하는지, 조사 경향을 정기적으로 검토하는지, 필요할 때 CAPA 프로그램의 개선을 이행하는지, 품질부서의 적절한 의사결정권을 보증하는지, 경영진의 전폭적인 지원을 받는지를 평가하는 보고서를 제출하라."
+     "ko": "CAPA 프로그램에 대한 독립적인 평가 및 개선 계획. 적절한 조사 역량을 갖춘 인력이 근본 원인 분석을 효과적으로 수행하는지, CAPA 효과성을 보증하는지, 조사 경향을 정기적으로 검토하는지, 필요할 때 CAPA 프로그램의 개선을 이행하는지, 품질부서의 적절한 의사결정권을 보증하는지, 경영진의 전폭적인 지원을 받는지를 평가하는 보고서를 제출하라.",
+     "ko_view": "시정 및 예방조치(CAPA) 프로그램에 대한 독립적인 평가 및 개선 계획. 적절한 조사 역량을 갖춘 인력이 근본 원인 분석을 효과적으로 수행하는지, CAPA 효과성을 보증하는지, 조사 경향을 정기적으로 검토하는지, 필요할 때 CAPA 프로그램의 개선을 이행하는지, 품질부서의 적절한 의사결정권을 보증하는지, 경영진의 전폭적인 지원을 받는지를 평가하는 보고서를 제출하라."
     },
     {
      "en": "A management strategy including the interim measures describing the actions you have taken to ensure the safety and quality of your drugs currently in the market, such as notifying customers, recalling potentially affected drug products, conducting additional testing, adding batches to your stability program, and enhancements to your complaint system.",
@@ -291,11 +302,13 @@
    },
    "response": {
     "en": "In your response, you state that you updated your (b)(4) water monitoring procedures to include specifications for the absence of objectionable organisms. You also state that you conducted an investigation into the implicated (b)(4) lots and incidents of Burkholderia and Pseudomonas isolates in your water system and concluded there is no product impact because subsequent water samples collected at the time the water was used to manufacture the drug product were tested and results were observed to be within limits. Further, you state that your finished drug products met your microbial specifications.",
-    "ko": "귀사는 회신에서 유해 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 수계 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트와 수계 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 시료를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다."
+    "ko": "귀사는 회신에서 유해 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 수계 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트와 수계 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 시료를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 유해 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 용수 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트, 그리고 용수 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 검체를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다."
    },
    "judgment": {
     "en": "Your response is inadequate. Your investigation did not adequately identify the root cause of the contamination of your (b)(4) water system with objectionable microorganisms and failed to consider the impact to your distributed drug products that were manufactured with (b)(4) water contaminated with objectionable microorganisms. Microbial contamination is not typically uniformly distributed, especially in a deficient system, and thus samples may not be representative of the type or level of contamination that may exist in other individual units of a batch.",
-    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 수계 시스템이 유해 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 유해 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 시료가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다."
+    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 수계 시스템이 유해 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 유해 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 시료가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다.",
+    "ko_view": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 용수 시스템이 유해 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 유해 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 검체가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다."
    },
    "requests": [
     {
@@ -334,7 +347,8 @@
    },
    "response": {
     "en": "In your response, you attribute the OOS stability results to storage condition and test methods. You claim that the storage temperature for the drug products should be 25°C instead of 30°C. Also, you state that your stability test methods were not validated with the updated software and did not yield reproducible results.",
-    "ko": "귀사는 회신에서 OOS 안정성 결과의 원인을 보관 조건과 시험법으로 돌렸다. 의약품의 보관 온도는 30°C가 아니라 25°C여야 한다고 주장했다. 또한 안정성 시험법이 업데이트된 소프트웨어로 밸리데이션되지 않았고 재현 가능한 결과를 내지 못했다고 밝혔다."
+    "ko": "귀사는 회신에서 OOS 안정성 결과의 원인을 보관 조건과 시험법으로 돌렸다. 의약품의 보관 온도는 30°C가 아니라 25°C여야 한다고 주장했다. 또한 안정성 시험법이 업데이트된 소프트웨어로 밸리데이션되지 않았고 재현 가능한 결과를 내지 못했다고 밝혔다.",
+    "ko_view": "귀사는 회신에서 안정성시험 기준일탈(OOS) 결과의 원인을 보관 조건과 시험법으로 돌렸다. 의약품의 보관 온도는 30°C가 아니라 25°C여야 한다고 주장했다. 또한 안정성 시험법이 업데이트된 소프트웨어로 밸리데이션되지 않았고 재현 가능한 결과를 내지 못했다고 밝혔다."
    },
    "judgment": {
     "en": "Your response is inadequate. Your investigations lack sufficient rigor and scope in determining root causes and the extent of impact to other batches and products. You do not identify or implement corrective action and preventive action (CAPA), nor do you conduct a risk assessment for products on the U.S. market and within expiry. Additionally, no documentation is provided for the missing stability testing timepoints.",
@@ -343,11 +357,13 @@
    "requests": [
     {
      "en": "A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for U.S. products currently in the U.S. market and within expiry as of the date of this letter and a report summarizing the findings of the analysis",
-     "ko": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효 처리된 모든 OOS(공정 중, 출하/안정성 시험 포함) 결과의 소급적이고 독립적인 검토와, 각 OOS에 대해 다음을 포함하는 분석 결과 요약 보고서"
+     "ko": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효 처리된 모든 OOS(공정 중, 출하/안정성 시험 포함) 결과의 소급적이고 독립적인 검토와, 각 OOS에 대해 다음을 포함하는 분석 결과 요약 보고서",
+     "ko_view": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효로 한 모든 기준일탈(OOS) 결과(공정 중, 출하·안정성시험 포함)의 소급적이고 독립적인 검토와, 각 기준일탈에 대해 다음을 포함하는 분석 결과 요약 보고서"
     },
     {
      "en": "For all OOS results found by the retrospective review to have an inconclusive or no root cause identified in the laboratory, include a thorough review of production (e.g., batch manufacturing records, adequacy of the manufacturing steps, suitability of equipment/facilities, variability of raw materials, process capability, deviation history, complaint history, batch failure history).",
-     "ko": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 OOS 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 불합격 이력)를 포함하라."
+     "ko": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 OOS 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 불합격 이력)를 포함하라.",
+     "ko_view": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 기준일탈(OOS) 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록서, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 부적합 이력)를 포함하라."
     }
    ],
    "also": {
@@ -355,7 +371,7 @@
     "ko": "FDA는 귀사가 Broncochem Cold and Flu Syrup Kids(배치 223063 및 223002)와 Broncochem Cold and Flu Tea(배치 123255, 123256 및 123637) 의약품의 회수를 개시했음을 확인한다. 귀사는 또한 보관검체를 이용해 업데이트되어 밸리데이션된 시험법으로 모든 배치에 대해 소급 시험을 실시하고, 추가 실패가 확인되면 회수 범위를 확대하겠다고 약속했다."
    },
    "topic": {
-    "ko": "안정성시험 OOS와 누락된 시험 시점 조사",
+    "ko": "안정성시험 기준일탈(OOS)과 누락된 시험 시점 조사",
     "en": "Investigation of OOS stability results and missed time points"
    }
   },
@@ -426,11 +442,13 @@
    "requests": [
     {
      "en": "A comprehensive, independent assessment of your overall system for investigating deviations, discrepancies, complaints, OOS results, and failures. Provide a detailed action plan to remediate this system.",
-     "ko": "일탈, 불일치, 불만, OOS 결과 및 실패를 조사하는 귀사의 전체 시스템에 대한 포괄적이고 독립적인 평가. 이 시스템을 개선하기 위한 상세한 실행 계획을 제시하라."
+     "ko": "일탈, 불일치, 불만, OOS 결과 및 실패를 조사하는 귀사의 전체 시스템에 대한 포괄적이고 독립적인 평가. 이 시스템을 개선하기 위한 상세한 실행 계획을 제시하라.",
+     "ko_view": "일탈, 불일치, 불만, 기준일탈(OOS) 결과 및 부적합을 조사하는 귀사의 전체 시스템에 대한 포괄적이고 독립적인 평가. 이 시스템을 개선하기 위한 상세한 실행 계획을 제시하라."
     },
     {
      "en": "Your action plan should include, but not be limited to, significant improvements in investigation competencies, scope determination, root cause evaluation, CAPA effectiveness, quality oversight, and written procedures.",
-     "ko": "실행 계획에는 조사 역량, 범위 결정, 근본 원인 평가, CAPA 효과성, 품질 감독, 문서화된 절차에 대한 상당한 개선을 포함하되 이에 한정하지 않는다."
+     "ko": "실행 계획에는 조사 역량, 범위 결정, 근본 원인 평가, CAPA 효과성, 품질 감독, 문서화된 절차에 대한 상당한 개선을 포함하되 이에 한정하지 않는다.",
+     "ko_view": "실행 계획에는 조사 역량, 범위 결정, 근본 원인 평가, 시정 및 예방조치(CAPA) 효과성, 품질 감독, 문서화된 절차에 대한 상당한 개선을 포함하되 이에 한정하지 않는다."
     }
    ],
    "topic": {
@@ -505,7 +523,8 @@
    "requests": [
     {
      "en": "A CAPA plan, based on the retrospective assessment of your cleaning program, that includes appropriate remediations to your cleaning processes and practices, and timelines for completion.",
-     "ko": "세척 프로그램에 대한 소급 평가에 근거하여 세척 공정과 관행에 대한 적절한 개선 사항과 완료 일정을 포함하는 CAPA 계획."
+     "ko": "세척 프로그램에 대한 소급 평가에 근거하여 세척 공정과 관행에 대한 적절한 개선 사항과 완료 일정을 포함하는 CAPA 계획.",
+     "ko_view": "세척 프로그램에 대한 소급 평가에 근거하여 세척 공정과 관행에 대한 적절한 개선 사항과 완료 일정을 포함하는 시정 및 예방조치(CAPA) 계획."
     },
     {
      "en": "A summary of updated SOPs that ensure an appropriate program is in place for verification and validation of cleaning procedures for products, processes, and equipment.",

@@ -3,7 +3,9 @@
 {#- [483 회신 점검 2026-12-23 · 대표 승인] /findings/reply/ — FDA 가 회신을 부족하다고 본 이유를 질문으로 옮긴 상시 화면.
     내린 '자가점검 체크리스트'의 주소가 여기로 온다(render.RETIRED_PAGE_REDIRECTS). 값은 reply_page.page_view().
     질문·인용의 정본은 data/reply_checklist.json 하나이고 구독자 PDF 도 같은 파일이다. 스크립트 없이도 모두 읽힌다
-    (확인 표시 저장과 주소로 바로 펼치기만 스크립트가 맡는다). -#}
+    (확인 표시 저장과 주소로 바로 펼치기만 스크립트가 맡는다).
+    [2026-12-25 · 대표 승인] 국문은 topics(reply_page.topics_view)로 사례를 지적 주제별로 위에 두고 질문은 묶음마다 접는다.
+    영문은 topics 가 비어 종전 화면 그대로다. -#}
 {% include "partials/reply_pair_style.html" %}
 <style>
 .rp{max-width:860px;padding-top:56px;padding-bottom:110px;font-family:var(--sans);color:var(--body);word-break:keep-all;overflow-wrap:break-word}
@@ -45,22 +47,116 @@
 .rp-n{font-size:14px;line-height:1.8;color:var(--muted);margin:64px 0 0}
 @media(max-width:640px){.rp{padding-top:34px;padding-bottom:72px}.rp h1{font-size:29px}.rp-g{margin-top:56px}.rp-g li{gap:14px}.rp-q>summary{padding-right:32px}.rp-q>summary span{font-size:16.5px}.rp-c small{display:block;margin:2px 0 0}}
 </style>
+{%- if topics %}
+<style>
+.rp{max-width:1040px}
+.fj{margin:26px 0 0;font-size:16px;line-height:1.8}.fj a{margin-right:28px}
+.fx{margin-top:72px;scroll-margin-top:90px}
+.fx h2{font:600 23px/1.5 var(--serif);color:var(--ink);margin:0 0 26px}
+.fx details{scroll-margin-top:90px}
+.fx nav{display:none}
+.fp,.qg{border-top:1px solid var(--line-2)}
+.ft{border-bottom:1px solid var(--line-2)}
+.ft>summary,.fc>summary{list-style:none;cursor:pointer;position:relative;padding:22px 40px 22px 0}
+.ft>summary::-webkit-details-marker,.fc>summary::-webkit-details-marker{display:none}
+.ft>summary::after,.fc>summary::after{content:"";position:absolute;right:8px;top:31px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.ft[open]>summary::after,.fc[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.ft>summary b{font-size:17.5px;line-height:1.6;font-weight:600;color:var(--ink);margin-right:10px}
+.ft i,.fx nav i{font-style:normal;font-size:15px;color:var(--muted)}
+.ft>summary span{display:block;font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:4px}
+.ft h3{font:700 15px/1.6 var(--sans);color:var(--ink);margin:14px 0 12px}
+.fc+h3{margin-top:52px}
+.ft>.fc:last-child{margin-bottom:30px}
+.fc{border-top:1px solid var(--line)}
+.fc>summary b,.fc>summary span,.fc>summary small{display:block}
+.fc>summary b{font-size:17px;line-height:1.6;font-weight:600;color:var(--ink)}
+.fc>summary span{font-size:15.5px;line-height:1.75;margin-top:6px}
+.fc[open]>summary span{display:none}
+.fc>summary small{font-size:14px;line-height:1.7;color:var(--muted);margin-top:8px}
+.fb{padding:12px 0 46px}
+.fb h4{font:700 15px/1.6 var(--sans);color:var(--ink);margin:34px 0 10px}
+.fb ul{list-style:none;margin:0;padding:0}
+.fb li{position:relative;font-size:15.5px;line-height:1.8;color:var(--ink)}
+.fb li+li{margin-top:10px}
+.fr li{padding-left:18px}
+.fr li::before{content:"";position:absolute;left:1px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.rp .fb .ry-f{margin:30px 0 0}
+.qh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin:0 0 26px}
+.fx .qh h2,.rp .qh p{margin:0}
+.rp-g.ft{margin-top:0}.rp-g.ft ol{margin-bottom:30px}.rp-g.ft li:last-child{border-bottom:0}
+@media(min-width:761px){
+.fx.js .fd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;border-top:1px solid var(--line-2);padding-top:34px}
+.fx.js nav{display:block;position:sticky;top:96px;align-self:start}
+.fx nav a{display:flex;justify-content:space-between;gap:12px;padding:12px 0 12px 16px;border-left:3px solid transparent;font-size:16px;line-height:1.6;color:var(--body);text-decoration:none}
+.fx nav a:hover{color:var(--ink)}
+.fx nav a[aria-current]{border-left-color:var(--coral);color:var(--ink);font-weight:700}
+.fx.js .fp{border-top:0}
+.fx.js .fp>.ft{border:0}
+.fx.js .fp>.ft>summary{display:none}
+.fx.js .fp h3:first-of-type{margin-top:0}
+}
+@media(max-width:760px){.fj a{display:block;margin:0 0 10px}.fx{margin-top:52px}.fc+h3{margin-top:40px}}
+</style>
+{%- endif +%}
 <main>
   <div class="wrap rp" id="reply-check">
     <h1>{{ _("483 회신 점검") }}</h1>
+{%- if topics +%}
+    <p class="fj"><a href="#cases">지적 주제로 찾기 {{ topics | sum(attribute='n') }}</a><a href="#questions">점검 질문 {{ groups | map(attribute='items') | map('length') | sum }}</a></p> {#- i18n-ignore: 국문 전용 #}
+    <section class="fx" id="cases"><h2>지적 주제로 찾기</h2> {#- i18n-ignore: 국문 전용 #}
+      <div class="fd">
+        <nav aria-label="지적 주제"> {#- i18n-ignore: 국문 전용 #}
+          {%- for t in topics %}
+          <a href="#{{ t.id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ t.name }}<i>{{ t.n }}</i></a>
+          {%- endfor %}
+        </nav>
+        <div class="fp">
+          {%- for t in topics %}
+          <details class="ft" id="{{ t.id }}"{% if loop.first %} open{% endif %}><summary><b>{{ t.name }}</b><i>{{ t.n }}</i><span>{{ t.groups | map(attribute='name') | join(', ') }}</span></summary>
+            {%- set first_topic = loop.first %}
+            {%- for g in t.groups %}
+            {%- set first_group = first_topic and loop.first %}
+            <h3>{{ g.name }}</h3>
+            {%- for c in g.cases %}
+            <details class="fc" id="{{ c.id }}"{% if first_group and loop.first %} open{% endif %}><summary><b>{{ c.title }}</b><span>{{ c.line }}</span><small>{{ _("서한 날짜 {date}", date=c.letter_date) }} · {{ c.cfr | join(", ") }}</small></summary>
+              <div class="fb">
+                <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ c.response }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ c.judgment }}</p></div></div>
+                <h4>{{ _("FDA가 요구한 자료") }}</h4>
+                <ul class="fr">{% for r in c.requests %}<li>{{ r }}</li>{% endfor %}</ul>
+                {%- if c.questions %}
+                <h4>{{ _("내 회신 점검") }}</h4>
+                <ul>{% for q in c.questions %}<li><a href="#{{ q.id }}">{{ q.text }}</a></li>{% endfor %}</ul>
+                {%- endif %}
+                <p class="ry-f">{% if c.doc_href %}<a href="{{ rel_root }}{{ c.doc_href }}">{{ _("이 지적 보기") }}</a>{% endif %}<a href="{{ c.source_url }}" target="_blank" rel="noopener">{{ _("FDA 원문") }}</a></p>
+              </div>
+            </details>
+            {%- endfor %}
+            {%- endfor %}
+          </details>
+          {%- endfor %}
+        </div>
+      </div>
+      <script>document.getElementById('cases').classList.add('js')</script>
+    </section>
+    <section class="fx" id="questions"><div class="qh"><h2>점검 질문</h2> {#- i18n-ignore: 국문 전용 #}
+    {%- else +%}
     <p class="rp-l">{{ _("FDA가 회사의 회신을 부족하다고 본 이유를 질문으로 옮겼습니다. 질문을 누르면 근거가 된 경고서한 문장이 나옵니다.") }}</p>
+    {%- endif %}
     {%- if sub_offer_checklist and newsletter_form_action %}
-    {#- 구독한 브라우저에서는 base.html 이 #subscribe 링크를 감춰 문장이 끊긴다 — 그때는 받는 링크로 바꾼다. #}
-    <p class="rp-pdf" id="rp-pdf-sub">{{ _('인쇄용 질문지(PDF)는 <a href="#subscribe">주간 브리프 구독</a>을 확인하면 나오는 화면에서 받습니다.') }}</p>
+    {#- 구독한 브라우저에서는 base.html 이 #subscribe 링크를 감춘다 — 그때는 받는 링크로 바꾼다. #}
+    <p class="rp-pdf" id="rp-pdf-sub">{% if topics %}<a href="#subscribe">주간 브리프 구독하고 인쇄용 질문지(PDF) 받기</a>{% else %}{{ _('인쇄용 질문지(PDF)는 <a href="#subscribe">주간 브리프 구독</a>을 확인하면 나오는 화면에서 받습니다.') }}{% endif %}</p> {#- i18n-ignore: 국문 전용 #}
     <p class="rp-pdf" id="rp-pdf-get" hidden><a href="{{ rel_root }}welcome/index.html">{{ _("483 회신 점검 질문지 받기") }}</a></p>
     <script>try{if(localStorage.getItem('grm-sub-ok')){document.getElementById('rp-pdf-sub').hidden=true;document.getElementById('rp-pdf-get').hidden=false;}}catch(_){}</script>
     {%- endif %}
+    {%- if topics %}
+    </div><div class="qg">
+    {%- endif %}
     {%- for g in groups %}
-    <section class="rp-g"><h2>{{ g.name }}</h2>
+    {%+ if topics %}<details class="rp-g ft"><summary><b>{{ g.name }}</b><i>{{ g['items'] | length }}</i></summary>{% else %}<section class="rp-g"><h2>{{ g.name }}</h2>{% endif +%}
       <ol>
         {%- for q in g['items'] %}
         <li id="{{ q.id }}"><input type="checkbox" data-k="{{ q.id }}" autocomplete="off" aria-label="{{ _('확인함: {question}', question=q.text) }}">
-          <details class="rp-q"{% if q.open %} open{% endif %}><summary><span>{{ q.text }}</span></summary>
+          <details class="rp-q"{% if q.open and not topics %} open{% endif %}><summary><span>{{ q.text }}</span></summary>
           <div class="rp-b">
             <blockquote>{% if q.quote %}<p>{{ q.quote }}</p>{% endif %}<p lang="en">{{ q.quote_orig }}</p></blockquote>
             <p class="rp-meta">{{ _("FDA 경고서한") }} · {{ _("서한 날짜 {date}", date=q.letter_date) }}{% if q.cfr %} · {{ q.cfr | join(", ") }}{% endif %}</p>
@@ -77,7 +173,7 @@
             {%- if q.cases %}
             <div class="rp-m"><h3>{{ _("같은 점을 지적받은 회신") }}</h3>
               {%- for c in q.cases %}
-              <details class="rp-c"{% if c.open %} open{% endif %}><summary>{{ c.topic }}<small>{{ _("서한 날짜 {date}", date=c.letter_date) }} · {{ c.clause }}</small></summary>
+              <details class="rp-c"{% if c.open and not topics %} open{% endif %}><summary>{{ c.topic }}<small>{{ _("서한 날짜 {date}", date=c.letter_date) }} · {{ c.clause }}</small></summary>
                 <p class="rp-ob">{{ c.observation }}</p>
                 <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ c.response }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ c.judgment }}</p></div></div>
                 <p class="ry-f"><a href="{{ rel_root }}{{ c.doc_href }}">{{ _("이 지적 보기") }}</a></p>
@@ -88,11 +184,39 @@
           </div></details></li>
         {%- endfor %}
       </ol>
-    </section>
+    {%+ if topics %}</details>{% else %}</section>{% endif %}
     {%- endfor %}
+    {%- if topics %}
+    </div></section>
+    {%- endif %}
     <p class="rp-n">{{ _("확인 표시는 이 브라우저에만 저장됩니다.") }} {% if lang == 'ko' %}{{ _("국문은 참고 번역입니다.") }} {% endif %}{{ _("회사 회신은 FDA가 경고서한에 요약한 내용입니다.") }} {{ _("(b)(4)는 FDA가 공개본에서 가린 내용입니다.") }} {{ _("FDA의 수용 여부를 판단하는 목록이 아닙니다.") }}</p>
   </div>
 </main>
+{%- if topics %}
+<script>
+(function(){
+  // 접힌 묶음 안을 가리키는 주소(#주제·#사례·#질문)는 바깥부터 펼치고 간다. 넓은 화면은 주제를 하나만 편다.
+  var root=document.getElementById('reply-check'),tabs=[].slice.call(root.querySelectorAll('.fp>.ft')),
+      nav=root.querySelectorAll('nav a'),wide=matchMedia('(min-width:761px)');
+  function mark(t){[].forEach.call(nav,function(a){if(a.hash==='#'+t.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+  function only(t){if(wide.matches)tabs.forEach(function(x){if(x!==t)x.open=false;});t.open=true;mark(t);}
+  function go(){
+    var el=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(!el||!root.contains(el))return;
+    for(var p=el;p&&p!==root;p=p.parentElement){if(p.tagName==='DETAILS'){if(tabs.indexOf(p)>=0)only(p);else p.open=true;}}
+    el.scrollIntoView();
+  }
+  tabs.forEach(function(t){t.addEventListener('toggle',function(){if(t.open)only(t);else if(wide.matches&&!tabs.some(function(x){return x.open}))t.open=true;});});
+  wide.addEventListener('change',function(){if(wide.matches)only(tabs.filter(function(x){return x.open})[0]||tabs[0]);});
+  root.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.hash==='#subscribe')return;
+    if(a.parentElement.tagName==='NAV'){e.preventDefault();only(document.getElementById(a.hash.slice(1)));history.replaceState(null,'',a.hash);}
+    else if(a.hash===location.hash)setTimeout(go);
+  });
+  addEventListener('hashchange',go);go();
+})();
+</script>
+{%- endif +%}
 <script>
 (function(){
   var root=document.getElementById('reply-check');if(!root)return;

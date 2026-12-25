@@ -3,6 +3,8 @@
 질문·인용의 정본은 `web/data/reply_checklist.json` 하나다. 구독자에게 주는 PDF(`reply_checklist_pdf.py`)도
 같은 파일을 읽는다. 질문 아래의 회사 회신·FDA 판단과 'FDA가 요구한 자료'는 `response_cases.json`(사람이 서한과 대조한 사례)에서 온다.
 인용이 저장된 지적 원문에 없거나 사례·영문 질문이 비면 빌드가 실패한다.
+
+[2026-12-25] 국문 화면은 사례를 지적 주제로 나눠 질문 위에 둔다(`reply_topics.json`, 대표 승인). 영문 화면은 종전 그대로다.
 """
 from __future__ import annotations
 
@@ -11,7 +13,11 @@ import re
 from pathlib import Path
 from typing import Any
 
+import response_cases_page
+
 DATA_FILE = Path(__file__).resolve().parent / "data" / "reply_checklist.json"
+TOPICS_FILE = DATA_FILE.with_name("reply_topics.json")
+TOPICS_SCHEMA = "grm-reply-topics/v1"
 ROUTE = "findings/reply/"
 #: 서한 글머리표(o·•)가 문장에 섞여 저장된 자리 — 화면에서만 뺀다.
 _ITEM_MARK = re.compile(r"\s+[o•]\s+(?=[A-Z가-힣])")
@@ -148,4 +154,108 @@ def finding_links(data: dict[str, Any], cases: "dict[str, Any] | None") -> dict[
         for c in q.get("cases") or []:
             if c in fid:
                 out.setdefault(fid[c], q["id"])
+    return out
+
+
+# ── 지적 주제로 찾기(국문 화면) ────────────────────────────────────────────
+
+def topic_cases(topics: dict[str, Any]) -> list[dict[str, Any]]:
+    return [c for t in topics["topics"] for g in t["groups"] for c in g["cases"]]
+
+
+def topic_problems(topics: dict[str, Any], data: dict[str, Any], docs_data: "dict[str, Any] | None",
+                   cases: "dict[str, Any] | None") -> list[str]:
+    """국문 사례 글마다 근거 문장(`evidence`, 영어)이 저장된 원문에 있고 링크가 그 지적의 것인지 본다.
+
+    `ref` 는 `response_cases.json` 의 사례를 그대로 쓰는 자리다. 문서 페이지가 없어진 지적은 링크만 빠진다(질문과 같은 규칙).
+    """
+    errs: list[str] = []
+    pub = published(docs_data)
+    by_id = {c["id"]: c for c in (cases or {}).get("cases") or []}
+    known = {q["id"] for q in items(data)}
+    rows = topic_cases(topics)
+    ids = [t["id"] for t in topics["topics"]] + [c.get("ref") or c["id"] for c in rows]
+    if len(set(ids)) != len(ids):
+        errs.append("주제·사례 id 중복")
+    fids = [by_id[c["ref"]]["finding_id"] if c.get("ref") in by_id else c.get("finding_id") for c in rows]
+    if len(set(fids)) != len(fids):
+        errs.append("같은 지적이 두 번 실림")
+    for c in rows:
+        if "ref" in c:
+            if c["ref"] not in by_id:
+                errs.append(f"{c['ref']}: 모르는 사례")
+            if not _norm(c.get("line")):
+                errs.append(f"{c['ref']}: 목록 한 줄이 없음")
+            continue
+        cid = c["id"]
+        if not all(_norm(c.get(k)) for k in ("title", "response", "judgment")) or not c["requests"]:
+            errs.append(f"{cid}: 빈 칸")
+        errs += [f"{cid}: 모르는 질문 {q}" for q in c["questions"] if q not in known]
+        if c["letter_date"] != response_cases_page.letter_date(c["source_url"]):
+            errs.append(f"{cid}: 서한 날짜가 FDA 주소의 날짜와 다름")
+        for key in ("response", "judgment", "requests"):
+            if not c["evidence"].get(key):
+                errs.append(f"{cid}: {key} 근거 문장이 없음")
+        hit = pub.get(c["finding_id"])
+        if hit is None:
+            continue
+        doc, finding = hit
+        if c["doc_slug"] != doc["slug"] or c["source_url"] != doc.get("evidence_url"):
+            errs.append(f"{cid}: 링크가 그 지적의 문서와 다름")
+        if not set(f"21 CFR {x}" for x in c["cfr"]) <= set(finding.get("cfr_refs") or []):
+            errs.append(f"{cid}: 이 지적이 인용하지 않은 조항")
+        firm = str(doc.get("firm_name") or "").lower()
+        if firm and any(firm in str(v).lower() for v in (c["title"], c["response"], c["judgment"], *c["requests"])):
+            errs.append(f"{cid}: 업체명이 섞임")
+        text = _norm(finding.get("text_orig"))
+        errs += [f"{cid}: {key} 근거 문장이 저장된 원문에 없음" for key, rows_ in c["evidence"].items()
+                 for e in rows_ if not _norm(e) or _norm(e) not in text]
+    return errs
+
+
+def load_topics(data: dict[str, Any], docs_data: "dict[str, Any] | None", cases: "dict[str, Any] | None",
+                path: "Path | None" = None) -> "dict[str, Any] | None":
+    """사례 자료가 없는 빌드(`cases` None)에는 주제 묶음도 없다."""
+    if not cases:
+        return None
+    topics = json.loads((path or TOPICS_FILE).read_text(encoding="utf-8"))
+    if topics.get("schema_version") != TOPICS_SCHEMA:
+        raise ValueError(f"reply_topics 스키마 불일치: {topics.get('schema_version')!r}")
+    errs = topic_problems(topics, data, docs_data, cases)
+    if errs:
+        raise ValueError("회신 점검 주제별 사례 검사 실패:\n  " + "\n  ".join(errs))
+    return topics
+
+
+def topics_view(topics: "dict[str, Any] | None", data: dict[str, Any], docs_data: "dict[str, Any] | None",
+                cases: "dict[str, Any] | None") -> list[dict[str, Any]]:
+    """주제 → 소제목 → 사례(새 서한부터). 국문 화면 전용."""
+    if not topics:
+        return []
+    pub = published(docs_data)
+    by_id = {c["id"]: c for c in (cases or {}).get("cases") or []}
+    text = {q["id"]: q["question"] for q in items(data)}
+
+    def row(c: dict[str, Any]) -> dict[str, Any]:
+        if "ref" in c:
+            r = by_id[c["ref"]]
+            v = {"title": r["topic"]["ko"], "line": c["line"], "cfr": [r["clause"]],
+                 "response": _text(r["response"], "ko"), "judgment": _text(r["judgment"], "ko"),
+                 "requests": [_ITEM_MARK.sub(" ", _text(q, "ko")) for q in r["requests"]],
+                 "questions": [q["id"] for q in items(data) if c["ref"] in (q.get("cases") or [])]}
+        else:
+            r = c
+            v = {k: c[k] for k in ("title", "cfr", "response", "judgment", "requests", "questions")}
+            v["line"] = re.split(r"(?<=다\.) ", c["judgment"])[0]
+        return {**v, "id": f"case-{c.get('ref') or c['id']}", "letter_date": r["letter_date"],
+                "cfr": [f"21 CFR {x}" for x in v["cfr"]], "source_url": r["source_url"],
+                "doc_href": f"findings/doc/{r['doc_slug']}/#{r['finding_id']}" if r["finding_id"] in pub else "",
+                "questions": [{"id": q, "text": text[q]} for q in v["questions"]]}
+
+    out = []
+    for t in topics["topics"]:
+        groups = [{"name": g["name"], "cases": sorted((row(c) for c in g["cases"]),
+                                                     key=lambda c: c["letter_date"], reverse=True)} for g in t["groups"]]
+        out.append({"id": f"topic-{t['id']}", "name": t["name"], "groups": groups,
+                    "n": sum(len(g["cases"]) for g in groups)})
     return out

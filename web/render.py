@@ -10202,6 +10202,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [회신 사례 2026-12-22] 인용문이 저장 원문과 한 글자라도 다르면 여기서 빌드가 멈춘다.
     response_cases = response_cases_page.load_checked(docs_data)
     reply_checklist = reply_page.load_checked(docs_data, response_cases)
+    reply_topics = reply_page.load_topics(reply_checklist, docs_data, response_cases)
     reply_links = reply_page.finding_links(reply_checklist, response_cases)
     reply_card_data = reply_cards.load_checked(docs_data, reply_checklist, response_cases_page.load())
     env.globals["reply_links"] = en_env.globals["reply_links"] = reply_links
@@ -10576,6 +10577,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         nav_active="findings",
         description=tr(REPLY_DESCRIPTION),
         groups=reply_page.page_view(reply_checklist, docs_data, response_cases, DEFAULT_LANG),
+        topics=reply_page.topics_view(reply_topics, reply_checklist, docs_data, response_cases),
     )
 
     # 실사관 프로파일(FDA 483 서명 실사관 집계, firm 프로파일의 미러링) — findings/firm 과
@@ -12519,6 +12521,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         nav_active="findings",
         description=en_tr(REPLY_DESCRIPTION),
         groups=reply_page.page_view(reply_checklist, docs_data, response_cases, "en"),
+        topics=[],  # 영문은 종전 화면 그대로(주제별 사례는 국문만 공개)
     )
     en_emit("firm.html", en_page("findings/firm/"),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("업체"), None)],

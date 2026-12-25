@@ -14,6 +14,7 @@ import sys
 import unittest
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WEB_DIR / "tests"))
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(WEB_DIR.parent))
 import grm_i18n  # noqa: E402
@@ -273,6 +274,14 @@ class TopicCasesTest(unittest.TestCase):
                 self.assertNotIn(c["finding_id"], self.en)
         self.assertRegex((WEB_DIR / "render.py").read_text(encoding="utf-8"),
                          r'page_view\(reply_checklist, docs_data, response_cases, "en"\),\s+topics=\[\]')
+
+    def test_parity_exception_is_exactly_the_current_difference(self):
+        """국문만 먼저 공개한 동안의 구조 예외가 실제 차이와 꼭 같아야 한다 — 영문이 같은 구조가 되면 여기서 실패한다."""
+        import test_render
+        allowed = test_render.INTENTIONAL_PRESENCE_DIFFS["findings/reply"]
+        ko, en = (set(test_render.class_signature(_html(lang, sub=""))) for lang in ("ko", "en"))
+        self.assertEqual(ko ^ en, set(allowed), "차이가 없어진 클래스는 INTENTIONAL_PRESENCE_DIFFS 에서 지운다")
+        self.assertEqual(en - ko, {"rp-l"})
 
     def test_no_cases_no_topics(self):
         self.assertIsNone(reply_page.load_topics(DATA, DOCS, None))

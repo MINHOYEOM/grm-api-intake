@@ -159,7 +159,7 @@ def write_shards(queue: list[dict[str, Any]], out: Path, shards: tuple[str, ...]
 
 def export_queue(findings: list[dict[str, Any]], raws: list[dict[str, Any]], out: Path, mode: str,
                  shards: tuple[str, ...] | None = None, all_changes: bool = False) -> dict[str, Any]:
-    """대기열 → 묶음 파일 + summary. CLI 와 일일 stale 감시의 아티팩트(2026-11-26)가 **같은 함수**를 쓴다.
+    """대기열 → 묶음 파일 + summary. CLI 와 감시의 `--export-dir` 이 **같은 함수**를 쓴다. ★원문에 사람 이름이 있으니 로컬에만 둔다(아티팩트 금지).
 
     파일에는 finding_id·finding_text_md5·published_date·detail_text(원문)만 담긴다 — 자격 증명·URL 없음."""
     queue, stats = build_queue(findings, raws, stale_only=mode == "stale", prose_growth_only=not all_changes)

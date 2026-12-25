@@ -63,8 +63,8 @@ def split_held(queue: list[dict[str, Any]], holds: dict[str, str]) -> tuple[list
 
 
 def evaluate_pending(findings: list[dict[str, Any]], raws: list[dict[str, Any]], today: date,
-                     holds: dict[str, str], *, days: int = PENDING_DAYS) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """(새 상세 대기 판정, 번역할 대기열) — 대기열은 export 의 pending 과 같은 함수(순수 함수)."""
+                     holds: dict[str, str], *, days: int = PENDING_DAYS) -> dict[str, Any]:
+    """새 상세 대기 판정(개수만, 순수 함수) — 대기열은 export 의 pending 과 같은 함수."""
     import findings_detail_export as fde
     queue, stats = fde.build_queue(findings, raws)
     todo, held = split_held(queue, holds)
@@ -79,9 +79,9 @@ def evaluate_pending(findings: list[dict[str, Any]], raws: list[dict[str, Any]],
         out["breaches"].append({
             "code": "detail-pending-overdue", "value": len(overdue),
             "message": (f"들어온 지 {days}일이 넘었는데 상세가 비어 있는 483 지적 {len(overdue)}행 — 화면에는 표제만 "
-                        "보입니다. 아티팩트의 원문 묶음을 번역해 `translations/detail_outbox/` 로 내 주세요."),
+                        "보입니다. `company/translation/findings-daily.md` 의 '483 새 상세' 절차로 번역해 주세요."),
         })
-    return out, todo
+    return out
 
 
 def merge_history(history: list[dict[str, Any]], today: date, counts: dict[str, int]) -> list[dict[str, Any]]:
@@ -151,8 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--output", help="보고서 JSON 경로.")
     p.add_argument("--today", help="기준일 YYYY-MM-DD(기본: 오늘 UTC).")
     p.add_argument("--export-dir", help="stale 행이 있으면 재번역 원문 묶음(R-*.json)을 이 폴더에 쓴다 — "
-                                        "findings_detail_export --mode stale 과 같은 함수(아티팩트용, 2026-11-26).")
-    p.add_argument("--pending-export-dir", help="국문 상세가 없는 행의 원문 묶음(A·B·C)을 이 폴더에 쓴다(보류 제외).")
+                                        "findings_detail_export --mode stale 과 같은 함수(로컬 전용 — 이름이 든 원문이라 워크플로에서 쓰지 않는다).")
     p.add_argument("--supabase-url")
     p.add_argument("--service-role-key")
     args = p.parse_args(argv)
@@ -171,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
         base = _normalize_base_url(creds[0])
         findings, raws = fde.fetch_inputs(base, creds[1], "stale")
         fresh = fde.fetch_findings(base, creds[1], "pending")
-        pending, todo = evaluate_pending(fresh, raws, today, load_holds())
+        pending = evaluate_pending(fresh, raws, today, load_holds())
     except Exception as exc:  # noqa: BLE001 — 키를 싣지 않게 예외 타입만
         report = {"status": "error", "date": today.isoformat(), "breaches": [],
                   "errors": [f"fetch failed ({type(exc).__name__})"]}
@@ -180,8 +179,6 @@ def main(argv: list[str] | None = None) -> int:
         report, new_history = run(findings, raws, history, today)
         report["errors"] = []
         report["pending"] = pending
-        if args.pending_export_dir and todo:
-            pending["shards"] = fde.write_shards(todo, Path(args.pending_export_dir))
         if args.export_dir and int(report.get("stale") or 0) > 0:
             exported = fde.export_queue(findings, raws, Path(args.export_dir), "stale")
             report["export"] = {"dir": args.export_dir, "shards": exported["shards"]}

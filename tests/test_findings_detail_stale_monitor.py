@@ -98,7 +98,7 @@ class SameQueueFunctionTest(unittest.TestCase):
 
 
 class ExportArtifactTest(unittest.TestCase):
-    """[2026-11-26] 감시가 stale 원문 묶음을 아티팩트용 폴더에 쓴다 — 서비스 키 없는 번역 세션이 이걸 받는다.
+    """감시가 stale 원문 묶음을 로컬 폴더에 쓴다(`--export-dir`, 워크플로는 쓰지 않는다).
 
     ① CLI(`findings_detail_export --mode stale`)와 같은 파일 ② 원문 말고 비밀값 없음 ③ stale 0 이면 안 씀."""
 
@@ -184,79 +184,69 @@ class PendingTest(unittest.TestCase):
     def test_overdue_rows_alarm_and_new_rows_do_not(self):
         f, r = self._data(("a", "2026-12-02T19:00:00+00:00", "Specifically, A."),
                           ("b", "2026-12-22T19:00:00+00:00", "Specifically, B."))
-        out, todo = m.evaluate_pending(f, r, self.TODAY, {})
+        out = m.evaluate_pending(f, r, self.TODAY, {})
         self.assertEqual((out["pending"], out["overdue"], out["oldest_ingested"]), (2, 1, "2026-12-02"))
         self.assertEqual([b["code"] for b in out["breaches"]], ["detail-pending-overdue"])
-        out, _ = m.evaluate_pending(f[1:], r, self.TODAY, {})
+        out = m.evaluate_pending(f[1:], r, self.TODAY, {})
         self.assertEqual((out["pending"], out["breaches"]), (1, []))
 
     def test_seven_days_is_not_yet_overdue(self):
         f, r = self._data(("a", "2026-12-18T00:00:00+00:00", "Specifically, A."))
-        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {})[0]["overdue"], 0)
+        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {})["overdue"], 0)
 
     def test_unknown_ingest_date_counts_as_overdue(self):
         f, r = self._data(("a", None, "Specifically, A."))
-        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {})[0]["overdue"], 1)
+        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {})["overdue"], 1)
 
     def test_title_only_observation_is_counted_apart(self):
         f, r = self._data(("a", "2026-12-02", ""))
-        out, todo = m.evaluate_pending(f, r, self.TODAY, {})
-        self.assertEqual((out["pending"], out["no_stored_detail"], out["breaches"], todo), (0, 1, [], []))
+        out = m.evaluate_pending(f, r, self.TODAY, {})
+        self.assertEqual((out["pending"], out["no_stored_detail"], out["breaches"]), (0, 1, []))
 
     def test_hold_applies_only_while_source_is_unchanged(self):
         import hashlib
         f, r = self._data(("a", "2026-12-02", "Sp3c|f1cally ~~"))
         md5 = hashlib.md5("Sp3c|f1cally ~~".encode()).hexdigest()
-        out, todo = m.evaluate_pending(f, r, self.TODAY, {"a": md5})
-        self.assertEqual((out["pending"], out["held"], out["breaches"], todo), (0, 1, [], []))
+        out = m.evaluate_pending(f, r, self.TODAY, {"a": md5})
+        self.assertEqual((out["pending"], out["held"], out["breaches"]), (0, 1, []))
         f, r = self._data(("a", "2026-12-02", "Specifically, readable now."))
-        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {"a": md5})[0]["overdue"], 1)
+        self.assertEqual(m.evaluate_pending(f, r, self.TODAY, {"a": md5})["overdue"], 1)
 
-    def test_main_reports_and_writes_pending_bundle_without_changing_exit_code(self):
-        import json
+    def test_main_reports_counts_only_without_changing_exit_code(self):
         import tempfile
         from unittest.mock import patch
         import findings_detail_export as fde
-        f, r = self._data(("a", "2026-12-02", "Specifically, A."))
+        f, r = self._data(("a", "2026-12-02", "Specifically, SECRETNAME did."))
         with tempfile.TemporaryDirectory() as tmp, \
                 patch.object(fde, "fetch_inputs", lambda b, k, mode: ([], r)), \
                 patch.object(fde, "fetch_findings", lambda b, k, mode: f if mode == "pending" else []):
-            rep, out = os.path.join(tmp, "r.json"), os.path.join(tmp, "p")
+            rep = os.path.join(tmp, "r.json")
             code = m.main(["--supabase-url", ExportArtifactTest.URL, "--service-role-key", ExportArtifactTest.KEY,
-                           "--today", "2026-12-25", "--output", rep, "--pending-export-dir", out])
+                           "--today", "2026-12-25", "--output", rep])
             with open(rep, encoding="utf-8") as fh:
-                report = json.load(fh)
-            with open(os.path.join(out, "A", "A-0001.json"), encoding="utf-8") as fh:
-                rows = json.load(fh)
-        self.assertEqual((code, report["pending"]["overdue"]), (0, 1))
-        self.assertEqual(sorted(rows[0]), ["detail_text", "finding_id", "finding_text_md5", "published_date"])
+                text = fh.read()
+        self.assertEqual(code, 0)
+        self.assertIn('"overdue": 1', text)
+        self.assertNotIn("SECRETNAME", text)
 
     def test_repo_hold_file_is_well_formed(self):
         for fid, md5 in m.load_holds(os.path.join(REPO, m.HOLD_PATH)).items():
             self.assertTrue(fid)
             self.assertRegex(md5, r"^[0-9a-f]{32}$")
 
-    def test_workflow_uploads_bundle_and_has_its_own_issue(self):
+    def test_workflow_has_its_own_issue(self):
         with open(WF, encoding="utf-8") as fh:
             wf = fh.read()
-        self.assertIn("--pending-export-dir detail_pending_export", wf)
-        self.assertIn("name: findings-detail-pending-${{ steps.stamp.outputs.date }}", wf)
         self.assertIn("const label = 'findings-detail-pending';", wf)
         self.assertIn("if (!p) {", wf)
 
 
 class WorkflowContractTest(unittest.TestCase):
-    def test_stale_source_artifact_step(self):
-        wf = open(WF, encoding="utf-8").read()
-        self.assertIn("--export-dir detail_stale_export", wf)
-        m_ = re.search(r"- name: Upload stale re-translation source.*?(?=\n      - name:|\Z)", wf, re.S)
-        self.assertIsNotNone(m_)
-        step = m_.group(0)
-        self.assertIn("name: findings-detail-stale-${{ steps.stamp.outputs.date }}", step)
-        self.assertIn("path: detail_stale_export/", step)
-        self.assertIn("retention-days: 7", step)
-        self.assertIn("hashFiles('detail_stale_export/R/*.json') != ''", step)
-        self.assertNotIn("secrets.", step)
+    def test_never_publishes_source_text(self):
+        """[2026-12-25] 공개 저장소의 아티팩트는 로그인한 누구나 받는다 — 이름이 든 원문을 내보내지 않는다."""
+        self.assertNotIn("upload-artifact", self.wf)
+        self.assertNotIn("--export-dir", self.wf)
+        self.assertNotIn("detail_text", self.wf)
 
     def setUp(self):
         with open(WF, encoding="utf-8") as fh:

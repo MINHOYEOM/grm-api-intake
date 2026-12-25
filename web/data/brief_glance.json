@@ -593,7 +593,6 @@
    "c": "IN",
    "k": [
     "aseptic_sterility_assurance",
-    "documentation_records",
     "equipment_facility",
     "qc_lab_controls"
    ]
@@ -905,7 +904,6 @@
    "k": [
     "aseptic_sterility_assurance",
     "labeling_packaging",
-    "other_quality_system",
     "qc_lab_controls",
     "quality_unit_oversight"
    ]
@@ -917,6 +915,7 @@
     "documentation_records",
     "material_supplier_control",
     "other_quality_system",
+    "quality_unit_oversight",
     "training_personnel"
    ]
   },
@@ -933,6 +932,7 @@
   "https://www.fda.gov/media/193551/download": {
    "c": "US",
    "k": [
+    "documentation_records",
     "equipment_facility",
     "other_quality_system",
     "process_validation",
@@ -1021,7 +1021,7 @@
   "https://www.fda.gov/media/193570/download": {
    "c": "US",
    "k": [
-    "other_quality_system"
+    "regulatory_reporting"
    ]
   },
   "https://www.fda.gov/media/193571/download": {
@@ -1343,8 +1343,8 @@
    "c": "HU",
    "k": [
     "deviation_capa",
+    "documentation_records",
     "equipment_facility",
-    "other_quality_system",
     "qc_lab_controls"
    ]
   },
@@ -1492,8 +1492,8 @@
   "https://www.fda.gov/media/193901/download": {
    "c": "US",
    "k": [
-    "other_quality_system",
-    "process_validation"
+    "process_validation",
+    "quality_unit_oversight"
    ]
   },
   "https://www.fda.gov/media/193904/download": {
@@ -1748,7 +1748,9 @@
   "https://www.fda.gov/media/195190/download": {
    "c": "US",
    "k": [
+    "aseptic_sterility_assurance",
     "deviation_capa",
+    "equipment_facility",
     "process_validation",
     "qc_lab_controls",
     "quality_unit_oversight"
@@ -1849,7 +1851,7 @@
   "https://www.fda.gov/media/195263/download": {
    "c": "US",
    "k": [
-    "other_quality_system"
+    "deviation_capa"
    ]
   },
   "https://www.fda.gov/media/195264/download": {
@@ -1875,7 +1877,7 @@
   "https://www.fda.gov/media/195269/download": {
    "c": "DE",
    "k": [
-    "other_quality_system"
+    "deviation_capa"
    ]
   },
   "https://www.fda.gov/media/195277/download": {
@@ -1961,7 +1963,6 @@
    "k": [
     "environmental_monitoring",
     "equipment_facility",
-    "other_quality_system",
     "qc_lab_controls",
     "validation_qualification"
    ]
@@ -2185,7 +2186,9 @@
   "https://www.fda.gov/media/195342/download": {
    "c": "GB",
    "k": [
-    "other_quality_system"
+    "deviation_capa",
+    "other_quality_system",
+    "process_validation"
    ]
   },
   "https://www.fda.gov/media/195345/download": {
@@ -2249,7 +2252,7 @@
     "documentation_records",
     "equipment_facility",
     "material_supplier_control",
-    "other_quality_system",
+    "process_validation",
     "quality_unit_oversight"
    ]
   },
@@ -2330,21 +2333,23 @@
    "c": "BE",
    "k": [
     "equipment_facility",
-    "other_quality_system"
+    "other_quality_system",
+    "process_validation"
    ]
   },
   "https://www.fda.gov/media/195376/download": {
    "c": "BE",
    "k": [
-    "other_quality_system",
     "process_validation"
    ]
   },
   "https://www.fda.gov/media/195377/download": {
    "c": "MT",
    "k": [
-    "other_quality_system",
-    "process_validation"
+    "deviation_capa",
+    "process_validation",
+    "qc_lab_controls",
+    "quality_unit_oversight"
    ]
   },
   "https://www.fda.gov/media/195381/download": {
@@ -2420,7 +2425,7 @@
    "c": "FI",
    "k": [
     "equipment_facility",
-    "other_quality_system"
+    "qc_lab_controls"
    ]
   },
   "https://www.fda.gov/media/195409/download": {
@@ -2449,7 +2454,7 @@
   "https://www.fda.gov/media/195419/download": {
    "c": "US",
    "k": [
-    "other_quality_system"
+    "regulatory_reporting"
    ]
   },
   "https://www.fda.gov/media/195420/download": {
@@ -2604,15 +2609,18 @@
   "https://www.fda.gov/media/195459/download": {
    "c": "DE",
    "k": [
-    "other_quality_system"
+    "deviation_capa",
+    "documentation_records",
+    "other_quality_system",
+    "process_validation"
    ]
   },
   "https://www.fda.gov/media/195461/download": {
    "c": "BE",
    "k": [
     "aseptic_sterility_assurance",
+    "deviation_capa",
     "equipment_facility",
-    "other_quality_system",
     "process_validation",
     "qc_lab_controls",
     "quality_unit_oversight"
@@ -2652,6 +2660,7 @@
   "https://www.fda.gov/media/195473/download": {
    "c": "DE",
    "k": [
+    "contamination_control",
     "deviation_capa",
     "equipment_facility",
     "material_supplier_control",
@@ -2709,15 +2718,14 @@
     "aseptic_sterility_assurance",
     "complaint_recall",
     "documentation_records",
-    "other_quality_system",
-    "qc_lab_controls"
+    "qc_lab_controls",
+    "stability_storage"
    ]
   },
   "https://www.fda.gov/media/195487/download": {
    "c": "GB",
    "k": [
-    "deviation_capa",
-    "other_quality_system"
+    "deviation_capa"
    ]
   },
   "https://www.fda.gov/media/195490/download": {
@@ -2801,6 +2809,7 @@
   "https://www.fda.gov/media/195525/download": {
    "c": "IT",
    "k": [
+    "deviation_capa",
     "other_quality_system"
    ]
   },
@@ -3006,6 +3015,7 @@
    "c": "CA",
    "k": [
     "deviation_capa",
+    "documentation_records",
     "environmental_monitoring",
     "other_quality_system"
    ]
@@ -3051,6 +3061,7 @@
     "environmental_monitoring",
     "equipment_facility",
     "labeling_packaging",
+    "process_validation",
     "qc_lab_controls"
    ]
   },
@@ -3231,6 +3242,7 @@
   "https://www.fda.gov/media/195671/download": {
    "c": "DE",
    "k": [
+    "deviation_capa",
     "other_quality_system"
    ]
   },
@@ -3409,6 +3421,8 @@
   "https://www.fda.gov/media/196259/download": {
    "c": "TW",
    "k": [
+    "computer_system_validation",
+    "deviation_capa",
     "quality_unit_oversight"
    ]
   },
@@ -3480,6 +3494,7 @@
    "c": "CN",
    "k": [
     "contamination_control",
+    "environmental_monitoring",
     "equipment_facility",
     "material_supplier_control",
     "other_quality_system"
@@ -3490,7 +3505,6 @@
    "k": [
     "documentation_records",
     "equipment_facility",
-    "other_quality_system",
     "qc_lab_controls"
    ]
   },
@@ -3751,12 +3765,14 @@
   "https://www.fda.gov/media/196327/download": {
    "c": "US",
    "k": [
+    "deviation_capa",
     "other_quality_system"
    ]
   },
   "https://www.fda.gov/media/196335/download": {
    "c": "US",
    "k": [
+    "deviation_capa",
     "material_supplier_control",
     "other_quality_system"
    ]
@@ -4260,6 +4276,7 @@
   "https://www.fda.gov/media/196435/download": {
    "c": "DE",
    "k": [
+    "deviation_capa",
     "other_quality_system"
    ]
   },
@@ -4514,6 +4531,7 @@
    "k": [
     "cleaning_validation",
     "other_quality_system",
+    "qc_lab_controls",
     "stability_storage",
     "training_personnel"
    ]
@@ -4681,14 +4699,14 @@
    "k": [
     "documentation_records",
     "material_supplier_control",
-    "other_quality_system",
-    "qc_lab_controls"
+    "qc_lab_controls",
+    "quality_unit_oversight"
    ]
   },
   "https://www.fda.gov/media/196531/download": {
    "c": "US",
    "k": [
-    "other_quality_system"
+    "deviation_capa"
    ]
   },
   "https://www.fda.gov/media/196532/download": {
@@ -4750,7 +4768,7 @@
    "k": [
     "aseptic_sterility_assurance",
     "deviation_capa",
-    "other_quality_system",
+    "documentation_records",
     "process_validation",
     "quality_unit_oversight"
    ]
@@ -4849,8 +4867,8 @@
    "c": "US",
    "k": [
     "material_supplier_control",
-    "other_quality_system",
     "process_validation",
+    "quality_unit_oversight",
     "training_personnel"
    ]
   },
@@ -5025,7 +5043,7 @@
    "c": "JP",
    "k": [
     "deviation_capa",
-    "other_quality_system",
+    "qc_lab_controls",
     "stability_storage"
    ]
   },
@@ -5090,15 +5108,14 @@
    "c": "US",
    "k": [
     "deviation_capa",
-    "other_quality_system",
     "process_validation"
    ]
   },
   "https://www.fda.gov/media/196684/download": {
    "c": "US",
    "k": [
-    "equipment_facility",
-    "other_quality_system"
+    "deviation_capa",
+    "equipment_facility"
    ]
   },
   "https://www.fda.gov/media/196694/download": {
@@ -5223,7 +5240,6 @@
     "contamination_control",
     "environmental_monitoring",
     "equipment_facility",
-    "other_quality_system",
     "training_personnel"
    ]
   },
@@ -5269,6 +5285,6 @@
    ]
   }
  },
- "measured_on": "2026-12-24",
+ "measured_on": "2026-12-25",
  "schema": "grm-brief-glance/v1"
 }

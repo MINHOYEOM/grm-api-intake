@@ -3466,6 +3466,14 @@ _HEADING_WORD_MIN_RATIO = 0.72
 _HEADING_LINE_RE = re.compile(
     r"(?m)^[ \t]*(?P<word>\S[^\n]{5,17}?)[ \t]*[#.:\-]{0,2}[ \t]*"
     r"(?P<num>(?<![0-9A-Za-z|])[0-9Il|][ \t]?[0-9Il|]?|(?<=[Nn])\d{1,2})[ \t]*[.:]?[ \t]*$")
+# 표제 낱말이 두 줄로 갈리고 가운데가 빠진 꼴(실측 196551 `O⏎TION 4` — 관찰 4 가 관찰 3 상세에 붙었다). 글자가 너무
+# 적어 닮은 정도로는 못 가리므로 앞 줄이 `OBSERVATION` 의 머리, 다음 줄이 꼬리 + 번호**뿐**이고, 번호가 바로 다음
+# 빠진 번호이며 뒤에 멀쩡한 표제가 더 있을 때만(앵커 사이) 받는다.
+_SPLIT_HEADING_RE = re.compile(
+    r"(?m)^[ \t]*(?P<head>O(?:B(?:S(?:E(?:R(?:VA?)?)?)?)?)?)[ \t]*\n[ \t]*(?P<tail>[A-Z]{0,7}TION)[ \t]*[#.:\-]?[ \t]*"
+    r"(?P<num>\d{1,2})[ \t]*[.:]?[ \t]*$")
+# 앞 관찰의 글이 `…manufacture of` 처럼 끊긴 채 표제가 온다(196551) — 갈린 표제에서는 of·and 를 참조로 보지 않는다.
+_SPLIT_XREF_BEFORE_RE = re.compile(r"\b(?:refer\s+to|see|per|in|under)\s*[\r\n]+\s*$", re.I)
 _HEADING_DIGIT_FIX = str.maketrans({"0": "O", "5": "S", "8": "B", "1": "I", "$": "S"})
 _HEADING_TRAILING_JUMP_MAX = 3      # 마지막 앵커 뒤에서 건너뛰어도 되는 번호 폭
 # 번호 목록(③)에서 마침표 뒤 공백이 없거나 마침표가 쉼표로 읽힌 항목 — 줄 머리에서만.
@@ -3572,17 +3580,29 @@ def _heading_line_number(m: re.Match[str]) -> int | None:
     return int(re.sub(r"\s", "", re.sub(r"[Il|]", "1", m.group("num"))))
 
 
+def _split_heading_number(m: re.Match[str]) -> int | None:
+    """두 줄로 갈린 표제의 번호. 뒷줄이 `OBSERVATION` 의 꼬리가 아니면 None."""
+    head, tail = m.group("head"), m.group("tail")
+    if not _HEADING_WORD.endswith(tail) or len(head) + len(tail) > len(_HEADING_WORD):
+        return None                              # `O⏎SECTION 4` 같은 다른 낱말
+    return int(m.group("num"))
+
+
+def _anchor_number(anchor: Any) -> int:
+    """앵커 번호. 맨 앞 글리프 표제(`OBSERVATION |`)는 언제나 1번이다(_OBS_GLYPH_NUM_RE 주석)."""
+    value = str(anchor.group(1))
+    return int(value) if value.isdigit() else 1
+
+
 def _missing_number_anchors(
     body: str, anchors: list[Any], pattern: re.Pattern[str],
     number_of: Callable[[re.Match[str]], int | None], *, interior_only: bool,
+    xref_before: re.Pattern[str] = _GAP_XREF_BEFORE_RE,
 ) -> list[_FilledAnchor]:
     """앵커 번호가 빈 구간에서 빠진 번호의 표제 줄을 찾는다(순수 함수). 번호는 구간 안에서 커지기만 한다."""
-    try:
-        numbers = [int(a.group(1)) for a in anchors]
-    except (TypeError, ValueError):
-        return []                                # 글리프 1번 등 — 번호를 못 견주면 끼우지 않는다
-    if not numbers:
+    if not anchors:
         return []
+    numbers = [_anchor_number(a) for a in anchors]
     used = set(numbers)
     # 뒤쪽에 번호가 다시 열거되는 구간(시정 약속 주석 `Observation 7: Promised to correct.`, 실측 77380)은
     # 관찰 목록이 아니다 — 지금까지의 최대 번호보다 큰 번호로 이어지는 구간만 본다. 앞뒤 사이에서 혼자 튀는
@@ -3605,7 +3625,7 @@ def _missing_number_anchors(
                 continue
             if interior_only and number != current + 1:
                 continue
-            if number - current > jump or _GAP_XREF_BEFORE_RE.search(body, max(start, m.start() - 40), m.start()):
+            if number - current > jump or xref_before.search(body, max(start, m.start() - 40), m.start()):
                 continue
             found.append(_FilledAnchor(number, m.start(), m.end()))
             used.add(number)
@@ -3624,6 +3644,11 @@ def _with_missing_number_anchors(
     extra = _missing_number_anchors(
         body, anchors, _NUMBERED_GAP_RE if numbered else _HEADING_LINE_RE,
         (lambda m: int(m.group("num"))) if numbered else _heading_line_number, interior_only=numbered)
+    if not numbered:
+        extra += _missing_number_anchors(
+            body, sorted([*anchors, *extra], key=lambda a: a.start()), _SPLIT_HEADING_RE, _split_heading_number,
+            interior_only=True, xref_before=_SPLIT_XREF_BEFORE_RE)
+        extra.sort(key=lambda a: a.start())
     if not extra:
         return anchors
 

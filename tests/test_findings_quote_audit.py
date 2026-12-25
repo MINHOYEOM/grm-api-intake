@@ -242,5 +242,37 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertNotIn("freeze_parallel", self.WF)
 
 
+class ClausePicksReportTest(unittest.TestCase):
+    """[2026-12-25] 조항 화면의 고른 사례 — 본문이 바뀌면 목록에 남기고, 갱신은 멈추지 않는다(종료 코드 무관)."""
+
+    def test_committed_data_reports_nothing(self):
+        self.assertEqual(fqa.clause_picks_report(DOCS), "조항 사례 대조: 본문이 바뀐 고른 사례 없음\n")
+
+    def test_changed_body_is_listed_and_exit_code_unaffected(self):
+        import clause_text_page as ctp
+        cid, p = next((c, p) for c, rows in sorted(ctp.load_picks().items()) for p in rows
+                      if p.get("quote_ko") and len(_finding(DOCS, p["finding_id"]).get("text_ko") or "") > ctp.TOPIC_BODY_MAX)
+        docs = copy.deepcopy(DOCS)
+        f = _finding(docs, p["finding_id"])
+        f["text_ko"] = f["text_ko"].replace(p["quote_ko"], p["quote_ko"][:-3] + "XYZ")
+        md = fqa.clause_picks_report(docs)
+        self.assertIn(cid, md)
+        self.assertIn(p["finding_id"], md)
+        self.assertRegex(md, r"화면에서 빠짐 [1-9][0-9]*건")   # 같은 지적을 여러 조항이 고를 수 있다
+        with tempfile.TemporaryDirectory() as td:
+            dp, rp, cp = Path(td, "d.json"), Path(td, "r.md"), Path(td, "c.md")
+            dp.write_text(json.dumps(docs, ensure_ascii=False), encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                code = fqa.main(["--docs", str(dp), "--report", str(rp), "--clause-report", str(cp)])
+            self.assertEqual(code, 1 if fqa.run(docs)[0] or fqa.run(docs)[1] else 0)
+            self.assertIn(cid, cp.read_text(encoding="utf-8"))
+
+    def test_workflow_puts_the_list_in_summary_and_pr_body(self):
+        wf = (ROOT / ".github" / "workflows" / "grm-findings-docs.yml").read_text(encoding="utf-8")
+        self.assertIn('--clause-report "$RUNNER_TEMP/clause-picks.md"', wf)
+        self.assertIn('cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"', wf)
+        self.assertIn('$(cat "$RUNNER_TEMP/clause-picks.md"', wf)
+
+
 if __name__ == "__main__":
     unittest.main()

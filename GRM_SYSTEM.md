@@ -321,7 +321,7 @@ flowchart TD
 - `grm-quiz-freshness.yml` — 이번 주 주간 퀴즈 문항이 실제로 생성됐는지(데스크톱 로컬 예약 태스크 침묵 감시). 이슈 `[quiz-freshness] 이번 주 퀴즈 문항이 생성되지 않았습니다`.
 - `grm-newsletter-freshness.yml` — 이번 주 뉴스레터가 실제로 발송됐는지 Brevo 캠페인 상태로 직접 확인(스케줄 성공·dispatch_log 는 진실이 아니다). 이슈 `[newsletter-freshness] 이번 주 뉴스레터가 발송되지 않았습니다`.
 - `grm-findings-backlog-monitor.yml` — 미번역 격차·검수 백로그 임계 초과 감시(`findings_stats()` RPC). 이슈 `[findings-backlog] 번역/검수 백로그가 임계를 초과했습니다`.
-- `grm-findings-detail-stale-monitor.yml` — 매일 23:13 UTC(KG Link 21:30 과 겹치지 않게), 483 상세 재번역 대기(`findings_detail_export --mode stale` 과 같은 함수, 본문이 늘어난 행만)를 세어 Actions 캐시에 일별 기록. 0 보다 큰 상태가 3일 넘게 줄지 않으면 이슈 `[findings-detail-stale] 483 상세 재번역 대기가 줄지 않습니다`, 줄면 자동 종료. 번역 배치는 만들지 않는다. stale 이 있으면 재번역 원문 묶음(`R/R-*.json`)을 아티팩트 `findings-detail-stale-<날짜>`(7일)로 올린다 — 서비스 키 없는 번역 세션이 `gh run download` 로 받는다.
+- `grm-findings-detail-stale-monitor.yml` — 매일 23:13 UTC(KG Link 21:30 과 겹치지 않게), 483 상세 재번역 대기(`findings_detail_export --mode stale` 과 같은 함수, 본문이 늘어난 행만)를 세어 Actions 캐시에 일별 기록. 0 보다 큰 상태가 3일 넘게 줄지 않으면 이슈 `[findings-detail-stale] 483 상세 재번역 대기가 줄지 않습니다`, 줄면 자동 종료. 번역 배치는 만들지 않는다. 원문은 아티팩트로 올리지 않는다(공개 저장소이고 원문에 사람 이름이 있다). 상세가 아예 빈 행(pending)도 함께 세어, 들어온 지 7일이 넘은 행이 있으면 이슈 `[findings-detail-pending] 483 상세가 비어 있는 지적이 쌓였습니다`(없어지면 자동 종료). 번역팀이 매주 목요일 `company/translation/findings-daily.md` 절차로 낸다. 옮길 수 없는 행은 `translations/detail_hold.json`(원문 md5 와 함께)에 적어 뺀다.
 - `grm-reconciliation.yml` — 소스별 주간 수집량의 과거 대비 비정상 낙차(무음 실패·피드 파손·IP 차단) 감지. 비차단 — `::warning::`·Job Summary 로만 표면화(이슈 없음).
 - `grm-fda-coverage-gate.yml`(2026-10-27 신설) — **발행 전** FDA 카드 본문 결손 점검. 월요일 정기 수집의 스캐폴드에서 FDA 483·WL·OpenFDA 회수 카드 중 본문·상세가 없는 건수·비율을 센다(FR 은 관측만). 임계: 483 = **3건 이상 그리고 10% 이상**(대량 공개 주와 한산한 주를 함께 다루려고 둘 다 요구), WL·회수 = 1건 이상(정상이면 늘 본문이 있다). 483 이 넘으면 결손 문서만 `recoverable` 회수 → 그 날짜 handoff를 갱신할 수 있고 07:00 KST 전이면 `grm-intake` 를 다시 돌려 handoff·스캐폴드를 재생성한 뒤 다시 센다. 남으면 이슈 `GRM FDA 본문 결손 경고(발행 전 점검)`(`automation-warning`·`grm-fda-coverage` — Admin 운영 상태 센터에 뜬다). 발행 PR 본문(`grm-web-publish`)과 워치독(발행 브랜치 재확인)도 같은 판정을 싣는다. 발행을 막지는 않는다 — 결손 483 은 정직한 '본문 미확보' 묶음 카드로 나가고, 사람이 승인 전에 본다.
 - `grm-fda483-ocr-recovery.yml` 예약 실행 실패 — 잡별 이슈 `GRM FDA 483 예약 회수 실패` / `GRM FDA WL 본문 예약 회수 실패`(`automation-warning`). 다음 성공 시 자동 닫힘. WL 잡은 시도 3건 이상 중 절반 넘게 다시 403·5xx 면(러너 차단 의심) 실패로 본다.
@@ -713,7 +713,7 @@ grm-api-intake/
 ├─ import_alerts_freshness.py      # [수입경보] 화면용 자료 뒤처짐 점검(읽기 전용) — 원장과 내용을 비교해 반영되지 않은 변화가 3일을 넘거나 원장 확인이 3일 넘게 멈추면 exit 3
 ├─ deficiency_cases_refresh.py    # [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 지적 사례 화면·블록 정본 web/data/deficiency_cases.json 재생성(deficiency_examples 134 · service_role 읽기 · 공개 필드만: 영어 지적 문장·기관·연도·기관 분류·우리 분류·조항 키 + MHRA xlsx 조항·문단별 등급 집계, PMDA 배경 설명·익명 실사 ID·국가 없음, PMDA 일본어판은 건수만 · 0행/형식/전체 행 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ findings_docs_refresh.py        # [검색 유입] 문서 단위 페이지 정본 재측정(지적 3건 이상 · 발행일/원문링크 필수 · 본문 무절단 · 문서 id 정렬로 작은 diff)
-├─ findings_quote_audit.py         # 정본 갱신 직후 인용문(회신 사례·회신 점검·실사 노트) 대조 — 어긋나면 화면·몇 번째 인용·지적·새 문장·차이를 적고 멈춘다(검사 규칙은 각 화면 것 그대로)
+├─ findings_quote_audit.py         # 정본 갱신 직후 인용문(회신 사례·회신 점검·실사 노트) 대조 — 어긋나면 화면·몇 번째 인용·지적·새 문장·차이를 적고 멈춘다(검사 규칙은 각 화면 것 그대로) [2026-12-25] `--clause-report` 로 조항 화면의 고른 사례 가운데 본문이 바뀐 것(지문 fp·fp_ko 불일치)도 목록으로 남긴다 — 갱신을 멈추지 않고 요약·갱신 PR 본문에 싣는다
 ├─ supabase_read_retry.py          # Supabase 읽기 공용 재시도 — 일시 오류(57014 시간 초과·502/503/504·연결 실패)에만 3회, 끝까지 실패하면 실패(월간 주제 모음·브리프 주간 현황·검토 대기 큐)
 ├─ brief_glance_refresh.py         # [브리프 주간 현황] 브리프 483·경고서한 카드 원문 URL → findings 국가·분류(공개 읽기·anon) 정본 web/data/brief_glance.json — grm-news-refresh.yml 이 매일, grm-web-publish.yml 이 발행 때 갱신(실패해도 계속)
 ├─ news_refresh.py                 # [최근 규제 소식] `/news/` 정본(web/data/news.json) 재측정 — 공개 RPC regulatory_news(138·anon·공개 5컬럼)로 최근 60일 비-findings 소식(ECA·ISPE·EMA·관보·회수·PIC/S·WHO·MFDS 지침/공고)
@@ -737,7 +737,7 @@ grm-api-intake/
 ├─ fda483_notion_raw_sync.py           # 미소비 Notion 483 행의 빈 raw를 Supabase 본문으로 보충
 ├─ fda483_ocr_backfill.py              # 스캔 483의 관찰 원문 OCR 소급 복구
 ├─ findings_backlog_monitor.py         # 지적사항 번역 격차·검수 대기·추출 격차 임계 감시
-├─ findings_detail_stale_monitor.py    # 483 상세 재번역(stale) 대기 일일 계수 — 3일 넘게 줄지 않으면 이슈(읽기 전용)
+├─ findings_detail_stale_monitor.py    # 483 상세 재번역(stale)·새 상세(pending) 대기 일일 계수 — 3일 넘게 줄지 않거나 7일 넘게 비면 이슈(읽기 전용)
 ├─ findings_classification_audit.py    # 지적사항 분류 표류 읽기 전용 감사
 ├─ findings_exporter.py                # 수집 원문과 선택적 지적사항을 dry-run으로 내보내기
 ├─ findings_notion_export.py           # 실데이터 백필용 Notion Intake 읽기 전용 내보내기
@@ -829,6 +829,7 @@ grm-api-intake/
 │  ├─ clause_firms_page.py        # [지적 조항 × 업체 2026-11-10] 업체 페이지 "FDA 실사에서 지적받은 21 CFR 조항"(조항별 실사 수·최근 실사일)·조항 페이지 "이 조항으로 FDA 실사 지적을 받은 업체"(상위 10곳+전체 수) 로더·매칭·뷰. 매칭 = 업체 정본 키(정규화+별칭) 일치 + 법인격 일치 + 같은 이름 두 나라 이상 제외. 스냅샷 없으면 두 블록 생략(테스트 `web/tests/test_clause_firms_page.py`)
 │  ├─ clause_reading.py          # [조항 읽기 2026-12-16] 조항별 지적사례 페이지 '조항 내용' 블록의 문자열 판단(문장 나누기·다른 조항 참조·항목 묶음·FDA 항목 인용 수·식약처 별표 줄 모양) — 순수 함수. 화면은 `partials/clause_read_block.html`(국문 참고 번역↔원문 나란히, 항목별 인용 수·최근 사례, 항목 주소 복사) + `assets/clause_read.js`(문장 짝 강조·링크 복사), 용어 툴팁은 `clause_tooltip.js` 공용. 21 CFR 번역 정본은 `translations/clause_outbox/CL-*.json` — 원문이 있는 국문 조항 페이지에 번역이 빠지면 `web/tests/test_clause_reading.py` 가 막는다
 │  ├─ clause_outcome_page.py      # [조항별 결과 통계] 조항 페이지·21 CFR 원문 페이지(`/clauses/cfr21/...`, 본문·인용 지적 아래) "이 조항 지적 뒤 1년 안의 경고서한" 블록 — `data/clause_outcome.json`(없으면 출력 0)·표본 30건 미만 제외·시간 순서 문구
+│  ├─ clause_text_page.py         # [조항 원문 `/clauses/`] 로더·뷰·덧붙임 순수 함수. [2026-12-25] 조항별 사례는 사람이 읽어 고른 `data/clause_case_picks.json`(근거 구절은 지적 본문 그대로·고른 때 본문 지문 fp·fp_ko·0건이면 비움)만 쓰고(EU GMP 는 표에 없는 조항도 분류 표로 채우지 않는다), `data/clause_counterparts.json`(FDA 무균 지침·21 CFR 211·식약처 별표 1 목, 양쪽 원문 구절로 확인)이 '다른 기관의 같은 요구' 블록을 만든다(그 언어 트리에 있는 조항만 링크, PIC/S·WHO 는 문서 링크만)
 │  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve/add/none)
 │  ├─ firm_aftermath.py           # 483 카드 '이 회사의 그 뒤' — data/firm_aftermath.json 검사·날짜순 줄
 │  ├─ reply_page.py               # [2026-12-23] `/findings/reply/` 483 회신 점검 화면 값·검사 — data/reply_checklist.json + data/response_cases.json
@@ -851,6 +852,7 @@ grm-api-intake/
 │  ├─ data/  (briefs·deltas·library/ 11카탈로그 502건 + library_guideline_meta.json 가이드라인 상태·확인일·대체·분야·용어/조항 연결 + library_currency_report.json 주간 최신성 점검 결과 + library_updates.json 변경 이력·glossary.json 226어 + glossary_cases.json 사례연결 정본(items 177·excluded 49) + glossary_case_curation.json 용어 화면에서 빼거나 앞세울 지적 인용(사람이 읽고 정함) + **glossary_fig_review.json 용어 그림 검토 장부**(redo 다시 그릴 그림·skip 그리지 않기로 한 용어, 사유 — 일일 그림 배치가 읽는다)·guide_content.md + **guide_content_en.md(영문 이용안내 정본 — 번역 파일이 아니라 같은 h2 구조의 다른 정본)**·**about_content.md + about_content_en.md(소개 페이지 /about/ 정본 — 같은 규율)**·**contact.json(이메일 — 빈 값이면 푸터·소개의 링크 미출력. LinkedIn 은 2026-10-11 사이트에서 걷었다)**·quiz_bank.json 61문항(전량 영문 3필드 가산)·announcements/ 서비스 업데이트 안내·**findings_facets.json 분류·국가·기관 모음 페이지 정본**·**findings_detail_en.json 영문 FDA 483 문서 지적의 원문 상세(detail_text, 무절단 — findings_docs_refresh.py 가 anon·지적 id 로 주 1회 갱신·실패 시 지난 파일 유지, 영문 문서 페이지 '구체 내용' 정적 렌더의 정본. 국문 페이지는 종전대로 런타임) + findings_similar.json 문서별 다른 업체의 비슷한 지적(문서당 업체 5곳, findings_docs_refresh.py 가 137 RPC 로 갱신·실패 시 지난 파일 유지 — 문서·업체 페이지 GRM 맥락 블록의 정본) + **findings_clauses.json 문서별 DB 인용 조항(21 CFR 섹션·캐나다 C.02.xxx·식약처 규칙 별표 1·1의2 호, findings_docs_refresh.py 가 189 RPC 로 갱신·실패 시 지난 파일 유지 — 문서 페이지 "이 문서가 인용한 조항"이 본문 cfr_refs 와 합쳐 쓴다)** + findings_docs.json 문서 단위 페이지 정본(3,202문서·지적 21,344건·8MB)**·**i18n/en.json 영어 문구 카탈로그(키=한국어 원문, 정렬 유지·`grm_i18n.py lint` 가 결손/고아 검사)** — 전 링크 실검증 커밋 데이터) · **import_alerts.json(FDA 수입경보 공개 스냅샷 — import_alerts_refresh.py, 없으면 업체 페이지 표시·`/findings/import-alerts/` 목록 생략)** · **mfds_gmp_cert.json(식약처 GMP 적합판정 — 업체와 연결된 판정서만·사업자번호 제외, findings_docs_refresh.py 가 142 공개 RPC 로 주 1회 갱신·실패 시 지난 파일 유지, 한국어 업체 페이지 "식약처 GMP 적합판정 이력" 한 줄의 정본 + `new_firms` 배열 = 지식 그래프 새 업체 노드)** · **fda_citation_firms.json(FDA 지적 조항 × 제조소 집계 — fda_citation_firms_refresh.py, 없으면 업체·조항 페이지 블록 생략)**
 ├─ translations/
 │  ├─ detail_outbox/               # [483 구체 내용] 관찰 상세 원문·국문 배치 → findings.detail_text·detail_text_ko(140). findings_detail_apply.py·grm-findings-detail-apply.yml
+│  ├─ detail_hold.json            # 판독이 깨져 상세를 옮기지 않은 관찰 — finding_id·원문 상세 md5·까닭(원문이 고쳐지면 다시 대기)
 │  ├─ outbox/                      # [FIND-1 M9] 번역 배치 큐(CI가 읽어 Supabase 반영·최신 우선). 미반영 배치만 유지
 │  └─ applied/                     # 반영 완료 배치 아카이브(누적 시 apply 10분 timeout 기아 → 번역 세션이 apply green 확인 후 이동)
 ├─ tests/                          # unittest + pytest (golden·fixtures 포함)

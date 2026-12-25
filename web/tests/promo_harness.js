@@ -42,7 +42,7 @@ sandbox.Date.prototype = Date.prototype;
 sandbox.window = {
   localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; } },
   addEventListener(t, f) { (winL[t] = winL[t] || []).push(f); },
-  removeEventListener(t, f) { winL[t] = (winL[t] || []).filter((g) => g !== f); }, pageYOffset: 0, innerHeight: 800, matchMedia: () => ({ matches: false }),
+  removeEventListener(t, f) { winL[t] = (winL[t] || []).filter((g) => g !== f); }, pageYOffset: 0, innerHeight: 800, innerWidth: +(process.env.PROMO_WIDTH || 1280), matchMedia: () => ({ matches: false }),
 };
 sandbox.window.document = sandbox.document;
 require("vm").runInNewContext(code, sandbox);

@@ -66,6 +66,8 @@ PUBLIC_RPCS = {
     "public.reactions_weekly_top(integer)",
     "public.rum_nav_bump(text, text, text)",
     "public.rum_ui_bump(text, text, text, text, text)",
+    # 212 on-site search terms: date totals only, day caps and shape filters inside the function.
+    "public.search_term_bump(text, text, integer, text)",
     # 094, 138, 142 and 144 define public MFDS and regulatory lookups.
     "public.mfds_gmp_cert_new_firms_public()",
     "public.mfds_gmp_cert_public()",
@@ -95,6 +97,8 @@ AUTHENTICATED_RPCS = {
     "public.newsletter_campaigns_report(integer)",
     "public.rum_anomaly_summary(date, date)",
     "public.rum_ui_report(date, date)",
+    # 212 checks admin status inside the RPC.
+    "public.search_term_report(integer)",
     # 123/125/126 authorize ops clients and check admin status inside the RPC.
     "public.ops_decide(bigint, text, text)",
     "public.ops_home()",

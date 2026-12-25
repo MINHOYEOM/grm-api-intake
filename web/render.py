@@ -8227,6 +8227,11 @@ def clause_tree_paths(views: "list[dict[str, Any]] | None") -> "set[str]":
     return {"findings/clause/"} | {f"findings/clause/{c['slug']}/" for c in views}
 
 
+# [212] 사이트 안 검색어 모으기. 처리방침(web/data/legal/privacy_*.md)에 '검색어' 항목이 실리고 그 시행일이
+# 지난 뒤에만 True 로 바꾼다 — 먼저 켜면 tests/test_search_term_log_212.py 가 막는다.
+SEARCH_LOG_ENABLED = False
+
+
 def reactions_enabled() -> bool:
     """반응 계층(스크랩·관심·구름이)이 서는가 — env 하나만 보는 **단일 판정**.
 
@@ -9946,6 +9951,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     _supa_url = _safe_url(SUPABASE_URL)
     env.globals["reactions_enabled"] = reactions_enabled()
     env.globals["admin_enabled"] = env.globals["reactions_enabled"]
+    env.globals["search_log_enabled"] = SEARCH_LOG_ENABLED
     env.globals["supabase_url"] = _supa_url
     env.globals["supabase_anon_key"] = SUPABASE_ANON_KEY
     env.globals["reactionsjs_ver"] = _asset_ver("reactions.js")

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T01:43:58Z",
+ "generated_at": "2026-12-25T01:49:35Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51703059890,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-25T01:37:38Z",
-    "updatedAt": "2026-12-25T01:37:46Z",
+    "updatedAt": "2026-12-25T01:44:14Z",
     "headBranch": "automation/findings-facets-auto-51702025464",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51703059890"
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 51703927510,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-25T01:44:27Z",
+    "updatedAt": "2026-12-25T01:46:29Z",
+    "headBranch": "main",
+    "displayTitle": "483: 빠진 관찰 135건의 표제 국문 (#2622)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51703927510"
+   },
+   {
     "databaseId": 51695362986,
     "status": "completed",
     "conclusion": "success",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 머리말 뗀 새 행 국문 1건 (98283) (#2560)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51570118616"
-   },
-   {
-    "databaseId": 51566275477,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T10:31:53Z",
-    "updatedAt": "2026-12-24T10:33:03Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 머리말 뗀 새 행 국문 2건 (104643·136631) (#2557)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51566275477"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

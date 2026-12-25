@@ -48,6 +48,12 @@ class HeadingAtPageBottomTest(unittest.TestCase):
         self.assertEqual(list(got), ["1", "2", "3"])
         self.assertTrue(got["2"]["deficiency"].startswith("Drug product containers"))
 
+    def test_heading_word_split_near_its_end(self):
+        # fda483-113271 관찰 3
+        got = rows(FIRST, "OBSERVATI\nON 2\n", SECOND, LAST)
+        self.assertEqual(list(got), ["1", "2", "3"])
+        self.assertNotIn("Drug product containers", got["1"]["detail"])
+
     def test_lost_prose_is_never_skipped(self):
         # 소문자로 이어지는 산문 뒤에 새 문장이 와도, 앞 글을 버리고 그 문장을 제목으로 삼지 않는다.
         seg = "\nand the records of the batch were not reviewed by the quality unit before release\n" + SECOND

@@ -3556,7 +3556,7 @@ _HEADING_LINE_RE = re.compile(
 # 적어 닮은 정도로는 못 가리므로 앞 줄이 `OBSERVATION` 의 머리, 다음 줄이 꼬리 + 번호**뿐**이고, 번호가 바로 다음
 # 빠진 번호이며 뒤에 멀쩡한 표제가 더 있을 때만(앵커 사이) 받는다.
 _SPLIT_HEADING_RE = re.compile(
-    r"(?m)^[ \t]*(?P<head>O(?:B(?:S(?:E(?:R(?:VA?)?)?)?)?)?)[ \t]*\n[ \t]*(?P<tail>[A-Z]{0,7}TION)[ \t]*[#.:\-]?[ \t]*"
+    r"(?m)^[ \t]*(?P<head>O(?:B(?:S(?:E(?:R(?:V(?:A(?:T(?:IO?)?)?)?)?)?)?)?)?)[ \t]*\n[ \t]*(?P<tail>[A-Z]{0,7}TION|ION|ON|N)[ \t]*[#.:\-]?[ \t]*"
     r"(?P<num>\d{1,2})[ \t]*[.:]?[ \t]*$")
 # 앞 관찰의 글이 `…manufacture of` 처럼 끊긴 채 표제가 온다(196551) — 갈린 표제에서는 of·and 를 참조로 보지 않는다.
 _SPLIT_XREF_BEFORE_RE = re.compile(r"\b(?:refer\s+to|see|per|in|under)\s*[\r\n]+\s*$", re.I)
@@ -3669,6 +3669,8 @@ def _heading_line_number(m: re.Match[str]) -> int | None:
 def _split_heading_number(m: re.Match[str]) -> int | None:
     """두 줄로 갈린 표제의 번호. 뒷줄이 `OBSERVATION` 의 꼬리가 아니면 None."""
     head, tail = m.group("head"), m.group("tail")
+    if len(tail) < 4 and head + tail != _HEADING_WORD:
+        return None                              # 짧은 꼬리(`OBSERVATI⏎ON 3`, 113271)는 이어 붙여 꼭 맞을 때만
     if not _HEADING_WORD.endswith(tail) or len(head) + len(tail) > len(_HEADING_WORD):
         return None                              # `O⏎SECTION 4` 같은 다른 낱말
     return int(m.group("num"))

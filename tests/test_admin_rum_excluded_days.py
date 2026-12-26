@@ -19,6 +19,8 @@ CLEAN = {
     "2026-12-19": (90, 120, 70, 20), "2026-12-20": (50, 80, 130, 20), "2026-12-21": (200, 300, 150, 50),
     "2026-12-23": (150, 220, 350, 50),
 }
+# 뺀 날의 원본(rum_daily·rum_referrer_daily)
+RAW = {"2026-12-22": (1200, 1300, 1150, 50), "2026-12-24": (3000, 3100, 2980, 20), "2026-12-25": (1500, 1600, 1490, 10)}
 ANOMALIES = {
     "excluded_days": [{"date": "2026-12-22", "visits": 1200}, {"date": "2026-12-24", "visits": 3000},
                       {"date": "2026-12-25", "visits": 1500}],
@@ -30,19 +32,20 @@ ANOMALIES = {
 
 @unittest.skipUnless(shutil.which("node"), "node 없음")
 class ExcludedDaysOnAdminTest(unittest.TestCase):
-    def _load(self, clean=CLEAN, anomalies=ANOMALIES, rpc_error=None):
+    def _load(self, clean=CLEAN, anomalies=ANOMALIES, rpc_error=None, raw_error=None):
+        daily = lambda src: [{"snap_date": d, "metric": m, "value": v[i], "sample_interval": 1}  # noqa: E731
+                             for d, v in src.items() for i, m in enumerate(("visits", "page_views"))]
+        refs = lambda src: [{"snap_date": d, "referer_host": h, "visits": v[i], "sample_interval": 1}  # noqa: E731
+                            for d, v in src.items() for i, h in ((2, "(direct)"), (3, "search.naver.com"))]
         tables = {
-            "rum_daily_clean": [{"snap_date": d, "metric": m, "value": v[i], "sample_interval": 1}
-                                for d, v in clean.items() for i, m in enumerate(("visits", "page_views"))],
-            "rum_referrer_daily_clean": [{"snap_date": d, "referer_host": h, "visits": v[i], "sample_interval": 1}
-                                         for d, v in clean.items()
-                                         for i, h in ((2, "(direct)"), (3, "search.naver.com"))],
+            "rum_daily_clean": daily(clean), "rum_referrer_daily_clean": refs(clean),
+            "rum_daily": daily(RAW), "rum_referrer_daily": refs(RAW),
             "rum_path_daily_clean": [{"snap_date": d, "request_path": "/", "visits": 10, "sample_interval": 1}
                                      for d in clean],
         }
         block = JS[JS.index("  var RUM_REFERRER_GROUPS"):JS.index("  // 성장·유입 패널")]
-        script = "const TABLES=%s, ANOM=%s, RPC_ERROR=%s;\n" % tuple(
-            json.dumps(x, ensure_ascii=False) for x in (tables, anomalies, rpc_error)) + """
+        script = "const TABLES=%s, ANOM=%s, RPC_ERROR=%s, RAW_ERROR=%s;\n" % tuple(
+            json.dumps(x, ensure_ascii=False) for x in (tables, anomalies, rpc_error, raw_error)) + """
 const els = {}; const byId = (id) => (els[id] = els[id] || { innerHTML: "", textContent: "" });
 const txt = (id, v) => { byId(id).textContent = v; };
 const esc = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -52,7 +55,8 @@ const emptyRow = (n, t) => "<tr><td>" + t + "</td></tr>";
 const badge = (t, k) => '<span class="admin-pill ' + k + '">' + t + "</span>";
 const GROWTH_SNAPSHOT_DAYS = 15, rpcCalls = [];
 const rumDayBefore = (n) => "D-" + n;
-const query = (rows) => { const q = { select: () => q, order: () => q, limit: () => Promise.resolve({ data: rows }) }; return q; };
+const query = (rows) => { const q = { select: () => q, order: () => q, limit: () => Promise.resolve({ data: rows }),
+  in: (_, days) => Promise.resolve(RAW_ERROR ? { error: RAW_ERROR } : { data: rows.filter((r) => days.includes(r.snap_date)) }) }; return q; };
 const state = { client: { from: (t) => query(TABLES[t]),
   rpc: (name, args) => { rpcCalls.push([name, args]); return Promise.resolve(RPC_ERROR ? { error: RPC_ERROR } : { data: ANOM }); } } };
 """ + block + """
@@ -73,10 +77,15 @@ loadRum().then(() => console.log(JSON.stringify({ rpcCalls, daily: byId("grm-rum
         rows = self._load()["rows"]
         self.assertEqual(list(rows), ["2026-12-%02d" % d for d in range(25, 15, -1)])
 
-    def test_excluded_day_shows_label_and_original_visits_never_zero(self):
-        rows = self._load()["rows"]
-        for day, visits in (("22", "1,200"), ("24", "3,000"), ("25", "1,500")):
-            self.assertEqual(rows["2026-12-" + day], ["자동 접속으로 제외 · 원래 " + visits])
+    def test_excluded_day_shows_original_numbers_in_the_same_cells(self):
+        got = self._load()
+        self.assertEqual(got["rows"]["2026-12-22"], ["1,200", "1,300", "0", "50", "0", "1,150"])
+        self.assertEqual(got["rows"]["2026-12-24"], ["3,000", "3,100", "0", "20", "0", "2,980"])
+        self.assertEqual(got["rows"]["2026-12-25"], ["1,500", "1,600", "0", "10", "0", "1,490"])
+        self.assertNotIn("제외", got["daily"])
+
+    def test_failed_original_read_is_reported_not_hidden(self):
+        self.assertIn("원본 읽기 실패", self._load(raw_error={"message": "원본 읽기 실패"})["daily"])
 
     def test_same_bots_are_subtracted_once_so_direct_fits_in_visits(self):
         rows = self._load()["rows"]

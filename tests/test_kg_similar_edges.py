@@ -162,12 +162,13 @@ class LinkSimilar(unittest.TestCase):
     def test_loops_until_pending_zero(self):
         seq = [Resp(200, {"processed": 40, "edges": 90, "pending": 30}),
                Resp(200, {"processed": 30, "edges": 50, "pending": 0})]
-        with mock.patch("kg_link_new.requests.post", side_effect=seq) as post:
+        with mock.patch("kg_link_new.requests.post", side_effect=seq) as post, mock.patch("kg_link_new.time.sleep") as sl:
             r = kg_link_new.link_similar("https://x.supabase.co", "k", 7)
+        self.assertEqual(sl.call_count, 1)  # 호출 사이에는 반드시 쉰다
         self.assertEqual(r, {"calls": 2, "processed": 70, "edges": 140, "pending": 0})
         self.assertEqual(post.call_count, 2)
         sent = post.call_args.kwargs["json"]
-        self.assertEqual(sent["p_limit"], 20)
+        self.assertEqual(sent["p_limit"], 10)
         self.assertEqual(sent["p_stale_days"], 30)
         self.assertIn("p_since", sent)
 
@@ -176,12 +177,12 @@ class LinkSimilar(unittest.TestCase):
             self.assertIsNone(kg_link_new.link_similar("https://x.supabase.co", "k", 7))
 
     def test_failure_halves_batch_then_raises(self):
-        # 최소 배치(5)에서도 5xx 면 대기 후 최대 RETRY_5XX(5)회 재시도(pg_cron 캐시 갱신과 겹친 일시 타임아웃 대응) — 그래도 실패면 예외.
+        # 5xx 마다 배치를 절반(최소 5)으로 줄이고 30·60·90초 물러난다. 한 건도 못 한 채 계속 5xx 면 예외.
         with mock.patch("kg_link_new.requests.post", return_value=Resp(500)) as post,              mock.patch("kg_link_new.time.sleep") as sl:
             with self.assertRaises(RuntimeError) as cm:
                 kg_link_new.link_similar("https://x.supabase.co", "SECRETKEY", 7, limit=40)
-        self.assertEqual([c.kwargs["json"]["p_limit"] for c in post.call_args_list], [40, 20, 10] + [5] * (1 + kg_link_new.RETRY_5XX))
-        self.assertEqual(sl.call_count, kg_link_new.RETRY_5XX)
+        self.assertEqual([c.kwargs["json"]["p_limit"] for c in post.call_args_list], [40, 20, 10, 5])
+        self.assertEqual([c.args[0] for c in sl.call_args_list], [30.0, 60.0, 90.0])
         self.assertNotIn("SECRETKEY", str(cm.exception))
 
     def test_stops_when_nothing_processed(self):
@@ -189,6 +190,104 @@ class LinkSimilar(unittest.TestCase):
             r = kg_link_new.link_similar("https://x.supabase.co", "k", 7)
         self.assertEqual(post.call_count, 1)
         self.assertEqual(r["pending"], 12)
+
+
+class Clock:
+    """가짜 시계 — post 는 정해 둔 초만큼, sleep 은 쉰 만큼 시간이 간다."""
+
+    def __init__(self, calls):
+        self.now, self.calls, self.sleeps, self.limits = 0.0, list(calls), [], []
+
+    def post(self, *a, json=None, **k):
+        self.limits.append(json["p_limit"])
+        took, resp = self.calls.pop(0) if len(self.calls) > 1 else self.calls[0]
+        self.now += took
+        if isinstance(resp, Exception):
+            raise resp
+        return resp
+
+    def sleep(self, s):
+        self.sleeps.append(s)
+        self.now += s
+
+    def run(self, **kw):
+        with mock.patch("kg_link_new.requests.post", side_effect=self.post), \
+             mock.patch("kg_link_new.time.sleep", side_effect=self.sleep), \
+             mock.patch("kg_link_new.time.monotonic", side_effect=lambda: self.now):
+            return kg_link_new.link_similar("https://x.supabase.co", "SECRETKEY", 7, **kw)
+
+
+def _ok(pending=100, processed=10):
+    return Resp(200, {"processed": processed, "edges": 1, "pending": pending})
+
+
+class SimilarPacing(unittest.TestCase):
+    """12-26 운영 DB 멈춤: 쉼 없이 87번 부르던 단계를 천천히, 버거우면 물러나고, 남은 것은 넘기게."""
+
+    def test_rests_as_long_as_the_call_took(self):
+        c = Clock([(3.0, _ok()), (0.2, _ok()), (1.0, _ok(0))])
+        c.run()
+        self.assertEqual([round(s, 3) for s in c.sleeps], [3.0, 1.0])
+
+    def test_never_busy_more_than_half_and_stays_in_budget(self):
+        c = Clock([(2.5, _ok())])
+        r = c.run(budget_s=480)
+        self.assertLessEqual(c.now, 480 + 2.5)
+        self.assertGreaterEqual(sum(c.sleeps), (r["calls"] - 1) * 2.5)
+        self.assertEqual((r["stop"], r["pending"]), ("시간 예산", 100))
+
+    def test_one_slow_call_is_not_a_backoff_two_in_a_row_is(self):
+        c = Clock([(5.0, _ok()), (1.0, _ok()), (5.0, _ok()), (5.0, _ok()), (1.0, _ok(0))])
+        c.run()
+        self.assertEqual(c.sleeps, [5.0, 1.0, 5.0, 30.0])
+        self.assertEqual(c.limits, [10, 10, 10, 10, 5])
+
+    def test_stays_slow_then_stops_and_carries_over(self):
+        c = Clock([(6.0, _ok(777))])
+        r = c.run(budget_s=1e9)
+        self.assertEqual(c.sleeps, [6.0, 30.0, 60.0, 90.0])
+        self.assertEqual((r["calls"], r["processed"], r["pending"]), (5, 50, 777))
+        self.assertIn("4초 초과", r["stop"])
+
+    def test_5xx_after_progress_carries_over_instead_of_hammering(self):
+        c = Clock([(1.0, _ok(500)), (8.0, Resp(500))])
+        r = c.run(budget_s=1e9)
+        self.assertEqual(len(c.limits), 5)  # 성공 1 + 5xx 4(30·60·90초 간격)
+        self.assertEqual((r["processed"], r["pending"], r["stop"]), (10, 500, "grm_link_finding_similar HTTP 500"))
+
+    def test_no_answer_stops_at_once(self):
+        import requests
+        c = Clock([(1.0, _ok(500)), (60.0, requests.ReadTimeout("SECRETKEY"))])
+        r = c.run()
+        self.assertEqual((len(c.limits), r["pending"], r["stop"]), (2, 500, "응답 없음"))
+        with self.assertRaises(RuntimeError) as cm:
+            Clock([(60.0, requests.ReadTimeout("SECRETKEY"))]).run()
+        self.assertNotIn("SECRETKEY", str(cm.exception))
+
+    def test_4xx_is_an_error_even_after_progress(self):
+        with self.assertRaises(RuntimeError):
+            Clock([(1.0, _ok()), (0.1, Resp(401))]).run()
+
+    def test_small_limit_is_never_raised(self):
+        c = Clock([(1.0, Resp(500)), (1.0, _ok(0))])
+        c.run(limit=3)
+        self.assertEqual(c.limits, [3, 3])
+
+    def test_log_states_remaining_and_warns_only_when_db_struggled(self):
+        import io
+        from contextlib import redirect_stdout
+        for reason, warns in (("시간 예산", False), ("grm_link_finding_similar HTTP 500", True)):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                kg_link_new._report_similar({"calls": 1, "processed": 5, "edges": 1, "pending": 10932, "stop": reason}, "유사 지적")
+            self.assertIn(f"남은 10,932건은 다음 실행으로 넘김({reason})", out.getvalue())
+            self.assertEqual("::warning::" in out.getvalue(), warns)
+
+    def test_budget_fits_job_timeout(self):
+        minutes = int(re.search(r"timeout-minutes: (\d+)", _WF).group(1))
+        only = float(re.search(r"--similar-budget (\d+)", _WF).group(1))
+        # 앞뒤 단계(12-26 실측 약 2분 + 점검)와 마지막 호출(최대 60초) 몫 7분을 남긴다.
+        self.assertLessEqual(max(kg_link_new.SIMILAR_BUDGET_S, only) / 60 + 7, minutes)
 
 
 class Workflow(unittest.TestCase):

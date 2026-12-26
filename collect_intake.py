@@ -664,6 +664,7 @@ class CollectionStats:
     # WHY-1 #1 P1: WHOPIR excerpt 관측 — collect_who.LAST_HEALTH 집계분. 실패/cap 은
     # graceful(링크 카드 유지)이라 warning 으로만 표면화(flag off 면 0 → 무발생).
     # 식약처 고시·안내서·법령 본문 채우기(mfds_attachment) — 새 문서 중 본문을 못 채운 까닭별 건수.
+    ema_news_body: dict[str, Any] = field(default_factory=dict)   # enrich_new_ema_news 결과
     mfds_body_attempted: int = 0
     mfds_body_gaps: dict[str, int] = field(default_factory=dict)
     mfds_body_gap_docs: list[str] = field(default_factory=list)
@@ -2464,28 +2465,63 @@ def _enrich_ema_article_excerpts(items: list[IntakeItem]) -> None:
         log("INFO", f"EMA 원문 fetch {fetched}건 시도")
 
 
-def enrich_new_ema_news(items: Iterable[IntakeItem]) -> dict[str, int]:
-    """새로 저장할 미판정(Pending) EMA 소식·안내 페이지의 본문을 읽는다(in-place, 상한 EMA_ARTICLE_EXCERPT_CAP).
+EMA_NEWS_BUDGET_SECONDS = 240      # 새 소식 본문 읽기 전체에 쓰는 시간
+EMA_NEWS_FETCH_TIMEOUT = 20        # 소식 한 건의 응답 대기
+
+
+def enrich_new_ema_news(items: Iterable[IntakeItem], known: Iterable[str] = (), *,
+                        clock: Callable[[], float] = time.monotonic,
+                        budget_seconds: float = EMA_NEWS_BUDGET_SECONDS) -> dict[str, Any]:
+    """새로 저장할 미판정(Pending) EMA 소식·안내 페이지의 본문을 읽는다(in-place).
 
     수집 함수는 창 안의 글을 매일 다시 훑으므로 관련 글과 문서(PDF)만 읽는다. 그 바람에 미판정 소식은 본문이
-    빈 채로 저장됐다(12-26: 24건). 중복 제거 뒤 새 글만 넘겨받아 한 글을 한 번만 받는다. 무관은 읽지 않는다.
+    빈 채로 저장됐다(12-26: 24건). 중복 제거 뒤 불러 이미 있는 글(known = `소스::문서번호`)은 건너뛴다.
+    무관은 읽지 않는다. 문서(PDF)는 글자 판독이 오래 걸릴 수 있어 여기서 다루지 않는다.
+
+    건수(EMA_ARTICLE_EXCERPT_CAP)·전체 시간(budget_seconds) 상한에 닿거나 403·429 를 만나면 거기서 멈추고,
+    남은 글에는 까닭(`not-read:…`)만 적는다 — 칸 대조가 결손으로 세어 다시 읽을 대상이 된다.
     """
+    items, known = list(items), set(known)
+
+    def status_of(item: IntakeItem) -> str:
+        meta = item.raw_payload.get(ema_document.META_KEY) if isinstance(item.raw_payload, dict) else None
+        return str(meta.get("status") or "") if isinstance(meta, dict) else ""
+
     targets = [i for i in items if i.qa_relevance == "Pending" and i.official_url
-               and isinstance(i.raw_payload, dict) and not i.raw_payload.get(ema_document.META_KEY)
-               and not i.raw_payload.get("article_excerpt")]
-    tried = ok = 0
+               and f"{i.source}::{i.document_id}" not in known and isinstance(i.raw_payload, dict)
+               and not ema_document.is_document_url(i.official_url)
+               and not status_of(i) and not i.raw_payload.get("article_excerpt")]
+    # 같은 회차의 앞 단계에서 이미 막혔으면 한 건도 묻지 않는다.
+    stop = "blocked" if any(status_of(i) in ema_document.BLOCKED_STATUSES for i in items) else ""
+    health: dict[str, Any] = {"targets": len(targets), "attempted": 0, "ok": 0, "reasons": {}, "docs": []}
+    deadline = clock() + budget_seconds
     for item in targets:
-        if tried >= EMA_ARTICLE_EXCERPT_CAP:
-            break
-        tried += 1
-        doc = ema_document.read_ema_fulltext(item.official_url)
-        ema_document.apply_to_raw(item.raw_payload, doc)
-        ok += int(doc.ok)
-        if not doc.ok:
-            log("WARN", f"EMA 소식 본문 미확보({doc.status}): {truncate(item.official_url, 80)}")
-    health = {"attempted": tried, "ok": ok, "capped": len(targets) - tried}
+        # 요청 전 간격까지 쓰고 나면 남는 시간이 없을 때도 멈춘다.
+        left = deadline - clock() - ema_document.BACKFILL_ARTICLE_DELAY_SECONDS
+        if not stop and health["attempted"] >= EMA_ARTICLE_EXCERPT_CAP:
+            stop = "count-limit"
+        if not stop and left < 1:
+            stop = "time-limit"
+        if stop:
+            status = ema_document.NOT_READ + stop
+            item.raw_payload[ema_document.META_KEY] = {"status": status}
+        else:
+            doc = ema_document.read_ema_fulltext(
+                item.official_url, timeout=min(EMA_NEWS_FETCH_TIMEOUT, left), retry_429=False)
+            health["attempted"] += 1
+            ema_document.apply_to_raw(item.raw_payload, doc)
+            if doc.ok:
+                health["ok"] += 1
+                continue
+            status = doc.status
+            if status in ema_document.BLOCKED_STATUSES:
+                stop = "blocked"
+        health["reasons"][status] = health["reasons"].get(status, 0) + 1
+        health["docs"].append(item.document_id)
     if targets:
-        log("WARN" if health["capped"] else "INFO", f"EMA 새 소식 본문: {health}")
+        log("WARN" if health["reasons"] else "INFO",
+            f"EMA 새 소식 본문: 대상 {len(targets)} · 요청 {health['attempted']} · 읽음 {health['ok']} · "
+            f"못 읽음 {health['reasons'] or 0}")
     return health
 
 
@@ -4887,6 +4923,7 @@ def _health_payload(
         "collection_caps": dict(stats.collection_caps),
         "collect_backlog": dict(stats.collect_backlog),
         "mfds_reconcile_health": stats.mfds_reconcile_health,
+        "ema_news_body": dict(stats.ema_news_body),
         # 제외 장부 - 소스별 excluded 가 원천 대조(원천=수집+제외+미뤄짐)의 '제외' 항이다(가산 키).
         "exclusion_ledger": dict(stats.exclusion_ledger),
         # [대기열 0단계] 저장 순서·두 저장소 성패·중복 판정 기준(가산 키).
@@ -5999,9 +6036,9 @@ def main() -> int:
     # [EMA 소식 2026-12-26] 미판정 소식도 같은 자리에서 새 글만 본문을 읽는다.
     if ema_items and not args.dry_run and env_flag("ENABLE_EMA_ARTICLE_EXCERPT"):
         try:
-            enrich_new_ema_news(it for it in ema_items
-                                if f"{it.source}::{it.document_id}" not in existing | queue_only_keys)
+            stats.ema_news_body = enrich_new_ema_news(ema_items, existing | queue_only_keys)
         except Exception as e:  # noqa: BLE001
+            stats.ema_news_body = {"reasons": {f"enrich-fail:{type(e).__name__}": 1}, "docs": []}
             log("WARN", f"EMA 소식 본문 채우기 실패(본문 없이 저장): {type(e).__name__}: {e}")
 
     # [식약처 본문 2026-12-24] 고시·안내서·법령도 같은 자리에서 새 문서만 첨부·본문 전문을 채운다.

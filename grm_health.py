@@ -659,6 +659,17 @@ def _evaluate_health(
             stats.mfds_admin_total_count_warning,
         )
 
+    # [2026-12-26] 본문을 못 읽은 새 EMA 소식 — 상한·차단으로 넘긴 글도 까닭별로 센다.
+    news = stats.ema_news_body
+    if news.get("reasons"):
+        health.add_warning(
+            "ema-news-body-gap",
+            "EMA",
+            f"EMA 새 소식 본문 빈칸 {sum(news['reasons'].values())}건 / 대상 {news.get('targets', 0)}건 — "
+            + " · ".join(f"{k} {v}건" for k, v in sorted(news["reasons"].items())),
+            ", ".join(news["docs"][:20]),
+        )
+
     # [2026-12-24] 식약처 첨부·법령 본문을 못 채운 문서 — 카드는 남기되 까닭별 건수를 드러낸다.
     if stats.mfds_body_gaps:
         health.add_warning(

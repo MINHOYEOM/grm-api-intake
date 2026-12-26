@@ -4,6 +4,7 @@ from __future__ import annotations
 import inspect
 import json
 import unittest
+from datetime import date
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -20,7 +21,8 @@ PDF = "https://www.ema.europa.eu/en/documents/report/x_en.pdf"
 
 
 def item(relevance: str, url: str) -> SimpleNamespace:
-    return SimpleNamespace(qa_relevance=relevance, official_url=url, raw_payload={}, source=SOURCE_EMA)
+    return SimpleNamespace(qa_relevance=relevance, official_url=url, raw_payload={}, source=SOURCE_EMA,
+                           document_id=url.rsplit("/", 1)[-1])
 
 
 def response(code: int, text: str = "") -> requests.Response:
@@ -33,6 +35,17 @@ def read_ok(url, **_k):
     return ema_document.EmaDocument(url, "body", ema_document.STATUS_HTML_OK, "html", 0, 4)
 
 
+def warnings_of(grm_health, stats) -> list:
+    """켜고 끄는 인자는 모두 끈 채 건강 점검만 돌린다."""
+    params = inspect.signature(grm_health._evaluate_health).parameters.values()
+    kw = {p.name: False for p in params if p.default is inspect.Parameter.empty}
+    kw.update(stats=stats, active=set())
+    for name, value in (("handoff_error_msg", ""), ("run_date", date(2026, 12, 26))):
+        if name in kw:
+            kw[name] = value
+    return grm_health._evaluate_health(**kw).warnings
+
+
 class EmaPending(unittest.TestCase):
     def test_new_pending_news_is_read_and_unrelated_is_not(self):
         news, other = item("Pending", NEWS + "a"), item("Unrelated", NEWS + "b")
@@ -42,21 +55,71 @@ class EmaPending(unittest.TestCase):
         self.assertEqual(other.raw_payload, {})
         self.assertEqual((read.call_count, health["ok"]), (1, 1))
 
-    def test_already_tried_document_is_not_fetched_twice(self):
-        done, failed = item("Pending", PDF), item("Pending", PDF)
+    def test_known_or_already_tried_news_is_not_fetched(self):
+        known, done, failed = (item("Pending", NEWS + x) for x in "abc")
         done.raw_payload["article_excerpt"] = "x"
         failed.raw_payload["ema_document"] = {"status": "http-404"}
         with patch.object(ci.ema_document, "read_ema_fulltext", side_effect=read_ok) as read:
-            ci.enrich_new_ema_news([done, failed])
+            ci.enrich_new_ema_news([known, done, failed], {f"{SOURCE_EMA}::{known.document_id}"})
         read.assert_not_called()
 
-    def test_cap_is_reported_and_leaves_no_reason(self):
+    def _assert_left(self, items, health, reason):
+        for it in items:
+            self.assertEqual(it.raw_payload, {"ema_document": {"status": reason}})
+            self.assertEqual(fc.judge("ema", {"source": SOURCE_EMA, "document_id": "e", "row_json": "{}",
+                                              "raw_json": json.dumps(it.raw_payload)})[0], fc.INCOMPLETE)
+        self.assertEqual(health["reasons"][reason], len(items))
+        self.assertTrue({it.document_id for it in items} <= set(health["docs"]))
+
+    def test_count_limit(self):
         items = [item("Pending", NEWS + str(i)) for i in range(3)]
         with patch.object(ci, "EMA_ARTICLE_EXCERPT_CAP", 2), \
                 patch.object(ci.ema_document, "read_ema_fulltext", side_effect=read_ok):
             health = ci.enrich_new_ema_news(items)
-        self.assertEqual(health, {"attempted": 2, "ok": 2, "capped": 1})
-        self.assertEqual(items[2].raw_payload, {})       # 까닭이 없으니 칸 대조가 결손으로 센다
+        self.assertEqual((health["attempted"], health["ok"]), (2, 2))
+        self._assert_left(items[2:], health, "not-read:count-limit")
+
+    def test_time_limit_covers_the_whole_step(self):
+        items, now, waits = [item("Pending", NEWS + str(i)) for i in range(5)], [0.0], []
+
+        def slow(url, *, timeout, retry_429):
+            waits.append(timeout)
+            now[0] += 100
+            return read_ok(url)
+        with patch.object(ci.ema_document, "read_ema_fulltext", side_effect=slow):
+            health = ci.enrich_new_ema_news(items, clock=lambda: now[0], budget_seconds=210)
+        self.assertEqual(health["attempted"], 3)
+        self.assertEqual(waits, [20, 20, 8])             # 마지막 요청은 남은 시간만큼만 기다린다
+        self._assert_left(items[3:], health, "not-read:time-limit")
+
+    def test_403_or_429_stops_the_run_without_retry(self):
+        for code in (403, 429):
+            items = [item("Pending", NEWS + str(i)) for i in range(3)]
+            with patch.object(ci.ema_document.requests, "get", return_value=response(code)) as get, \
+                    patch.object(ci.ema_document.time, "sleep") as sleep:
+                health = ci.enrich_new_ema_news(items)
+            self.assertEqual(get.call_count, 1, code)
+            self.assertEqual([c.args[0] for c in sleep.call_args_list],
+                             [ema_document.BACKFILL_ARTICLE_DELAY_SECONDS])      # 재시도 대기가 없다
+            self.assertEqual(health["reasons"][f"http-{code}"], 1)
+            self._assert_left(items[1:], health, "not-read:blocked")
+
+    def test_block_met_earlier_in_the_run_is_respected(self):
+        blocked, news = item("Likely", NEWS + "a"), item("Pending", NEWS + "b")
+        blocked.raw_payload["ema_document"] = {"status": "http-429"}
+        with patch.object(ci.ema_document, "read_ema_fulltext", side_effect=read_ok) as read:
+            health = ci.enrich_new_ema_news([blocked, news])
+        read.assert_not_called()
+        self._assert_left([news], health, "not-read:blocked")
+
+    def test_health_shows_reason_and_count(self):
+        import grm_health
+        stats = ci.CollectionStats()
+        stats.ema_news_body = {"targets": 5, "attempted": 3, "ok": 3,
+                               "reasons": {"not-read:time-limit": 2}, "docs": ["d1", "d2"]}
+        found = [f for f in warnings_of(grm_health, stats) if "ema-news-body-gap" in str(f)]
+        self.assertEqual(len(found), 1)
+        self.assertIn("not-read:time-limit 2건", str(found[0]))
 
     def test_failure_leaves_its_reason(self):
         news = item("Pending", NEWS + "a")

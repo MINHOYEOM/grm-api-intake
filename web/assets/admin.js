@@ -775,6 +775,40 @@
     }).join("");
   }
 
+  // 139·188 판정(rum_anomaly_summary)을 화면 값에 얹는 순수 함수 둘 — 시험이 node 로 직접 돌린다.
+  // ① _clean 보기는 같은 봇을 두 번 뺀다 — 경로 초과분과 나라 초과분을 더해서 빼는데(rum_daily_clean),
+  //   한 나라 봇이 한 경로를 훑으면 둘은 같은 방문이다(그래서 직접 방문이 방문보다 컸다, 12-26).
+  //   겹친 만큼(둘 중 작은 값)을 되돌린다. DB 가 이미 큰 쪽만 빼면(excess_merge = "max") 손대지 않는다.
+  function rumFixOverlap(byDate, refs, anomalies) {
+    var a = anomalies || {};
+    if (a.excess_merge === "max") return;
+    var paths = {}, countries = {};
+    (a.capped_paths || []).forEach(function (x) { paths[x.date] = (paths[x.date] || 0) + (x.excess || 0); });
+    (a.capped_countries || []).forEach(function (x) { countries[x.date] = (countries[x.date] || 0) + (x.excess || 0); });
+    Object.keys(paths).forEach(function (d) {
+      var m = byDate[d], r = refs[d];
+      if (!m) return;
+      var twice = Math.min(paths[d], countries[d] || 0);
+      m.visits = (m.visits || 0) + twice;
+      m.page_views = (m.page_views || 0) + twice;
+      if (!r) return;
+      var rest = Object.keys(r).reduce(function (sum, g) { return g === "direct" ? sum : sum + r[g]; }, 0);
+      r.direct = Math.max(0, Math.min(r.direct || 0, m.visits - rest));
+    });
+  }
+  // ② 달력의 날짜로 줄을 세운다 — 있는 행만 세면 제외일이 소리 없이 사라진다. 최신 날짜가 먼저.
+  function rumCalendar(byDate, excluded, days) {
+    var known = Object.keys(byDate).concat(Object.keys(excluded)).sort();
+    if (!known.length) return [];
+    var first = known[0], t = Date.parse(known[known.length - 1] + "T00:00:00Z"), out = [];
+    for (var i = 0; i < days; i++) {
+      var d = new Date(t - i * 86400000).toISOString().slice(0, 10);
+      if (d < first) break;
+      out.push(d);
+    }
+    return out;
+  }
+
   function loadRum() {
     var days = GROWTH_SNAPSHOT_DAYS;
     return Promise.all([
@@ -783,11 +817,17 @@
       state.client.from("rum_referrer_daily_clean").select("snap_date,referer_host,visits,sample_interval")
         .order("snap_date", { ascending: false }).limit(days * 25),
       state.client.from("rum_path_daily_clean").select("snap_date,request_path,visits,sample_interval")
-        .order("snap_date", { ascending: false }).limit(days * 40)
+        .order("snap_date", { ascending: false }).limit(days * 40),
+      // 원본 표 대신 판정 요약을 읽는다 — 어느 날을 왜 뺐는지와 원래 방문 수가 여기 있다.
+      state.client.rpc("rum_anomaly_summary", { p_from: rumDayBefore(days * 2), p_to: rumDayBefore(0) })
     ]).then(function (res) {
       if (res[0].error) throw res[0].error;
       if (res[1].error) throw res[1].error;
       if (res[2].error) throw res[2].error;
+      if (res[3].error) throw res[3].error;
+      var anomalies = res[3].data || {};
+      var excluded = {};
+      (anomalies.excluded_days || []).forEach(function (x) { excluded[x.date] = x; });
       var byDate = {};
       (res[0].data || []).forEach(function (r) {
         (byDate[r.snap_date] = byDate[r.snap_date] || {})[r.metric] = r.value || 0;
@@ -798,8 +838,12 @@
         var g = rumGroupOf(r.referer_host);
         d[g] = (d[g] || 0) + (r.visits || 0);
       });
+      rumFixOverlap(byDate, refs, anomalies);
       // 경로는 최근 7일만 합산해 상위를 낸다(섹션별 비교가 목적이라 일자별 분해는 불필요).
-      var recent = Object.keys(byDate).sort().slice(-7);
+      // 달력의 7일이다 — 제외일을 건너뛰고 더 옛날 날로 채우면 '최근 7일'이 아니게 된다.
+      var recent = rumCalendar(byDate, excluded, 7);
+      var dropped = recent.filter(function (d) { return excluded[d]; }).length;
+      var weekNote = dropped ? " · " + dropped + "일 제외" : "";
       var window7 = {};
       recent.forEach(function (d) { window7[d] = 1; });
       var pathTotals = {};
@@ -817,8 +861,10 @@
         refs: rumPrecision(res[1].data || []),
         paths: rumPrecision((res[2].data || []).filter(function (r) { return window7[r.snap_date]; }))
       };
-      state.rum = { byDate: byDate, refs: refs, paths: paths, precision: precision };
+      state.rum = { byDate: byDate, refs: refs, paths: paths, precision: precision, excluded: excluded };
       txt("grm-oc-kpi-visits", number(recent.reduce(function (sum, d) { return sum + ((byDate[d] || {}).visits || 0); }, 0)));
+      txt("grm-oc-kpi-visits-note", dropped ? "최근 7일 중 " + dropped + "일 제외" : "최근 7일 합");
+      txt("grm-rum-paths-window", "최근 7일 합계" + weekNote);
       renderRum();
       renderRumPaths();
     }).catch(function (error) {
@@ -840,13 +886,19 @@
       return;
     }
     var byDate = state.rum.byDate || {};
-    var dates = Object.keys(byDate).sort().reverse().slice(0, GROWTH_SNAPSHOT_DAYS);
+    var excluded = state.rum.excluded || {};
+    var dates = rumCalendar(byDate, excluded, GROWTH_SNAPSHOT_DAYS);
     if (!dates.length) {
       host.innerHTML = emptyRow(7, "아직 수집된 방문 데이터가 없습니다(첫 동기화 대기).");
       return;
     }
     host.innerHTML = dates.map(function (d) {
-      var m = byDate[d] || {};
+      if (excluded[d]) {
+        return "<tr><td>" + esc(d) + '</td><td colspan="6">자동 접속으로 제외 · 원래 ' +
+          number(excluded[d].visits) + "</td></tr>";
+      }
+      if (!byDate[d]) return "<tr><td>" + esc(d) + '</td><td colspan="6">집계 없음</td></tr>';
+      var m = byDate[d];
       var r = (state.rum.refs || {})[d] || {};
       return "<tr><td>" + esc(d) + "</td><td><b>" + number(m.visits || 0) + "</b></td><td>" +
         number(m.page_views || 0) + "</td><td>" + number(r.google || 0) + "</td><td>" +
@@ -858,6 +910,8 @@
   // 성장·유입 패널 — 깔때기 어휘는 060/071 CHECK 와 동일해야 한다(테스트가 대조).
   var FUNNEL_KEYS = ["band_view", "band_submit", "cta_view", "cta_submit", "cta_dismiss"];
   var GROWTH_SNAPSHOT_DAYS = 15;
+  // RUM 날짜는 UTC 다(Cloudflare) — 오늘에서 n 일 전.
+  function rumDayBefore(n) { return new Date(Date.now() - n * 86400000).toISOString().slice(0, 10); }
   function kstToday() {
     // KST 는 DST 가 없어 고정 +9h 산술이 안전하다.
     return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);

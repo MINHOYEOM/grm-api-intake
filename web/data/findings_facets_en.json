@@ -4,7 +4,7 @@
   "measured_on": "2026-12-26",
   "min_findings": 20,
   "totals": {
-    "findings": 26703,
+    "findings": 26704,
     "documents": 5463
   },
   "agency_labels": {
@@ -490,12 +490,12 @@
           "key": "quality_unit_oversight",
           "slug": "quality-unit-oversight",
           "label_ko": "품질부서 관리감독",
-          "findings": 1617,
-          "documents": 1353,
+          "findings": 1618,
+          "documents": 1354,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1050
+              "c": 1051
             },
             {
               "v": "HC",
@@ -722,8 +722,8 @@
           "key": "documentation_records",
           "slug": "documentation-records",
           "label_ko": "문서화/기록관리",
-          "findings": 1514,
-          "documents": 1263,
+          "findings": 1513,
+          "documents": 1262,
           "by_agency": [
             {
               "v": "HC",
@@ -731,7 +731,7 @@
             },
             {
               "v": "FDA",
-              "c": 467
+              "c": 466
             },
             {
               "v": "EMA",
@@ -950,12 +950,12 @@
           "key": "material_supplier_control",
           "slug": "material-supplier-control",
           "label_ko": "원자재/공급업체 관리",
-          "findings": 1409,
-          "documents": 1172,
+          "findings": 1410,
+          "documents": 1173,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 996
+              "c": 997
             },
             {
               "v": "HC",
@@ -2569,12 +2569,12 @@
           "key": "IN",
           "slug": "in",
           "label_ko": "인도",
-          "findings": 2317,
+          "findings": 2318,
           "documents": 471,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1821
+              "c": 1822
             },
             {
               "v": "HC",
@@ -5180,12 +5180,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 17028,
+          "findings": 17029,
           "documents": 3639,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 17028
+              "c": 17029
             }
           ],
           "top_firms": [
@@ -6366,8 +6366,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1050,
-        "documents": 893,
+        "findings": 1051,
+        "documents": 894,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6578,8 +6578,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 996,
-        "documents": 850,
+        "findings": 997,
+        "documents": 851,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -7638,8 +7638,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 467,
-        "documents": 405,
+        "findings": 466,
+        "documents": 404,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",

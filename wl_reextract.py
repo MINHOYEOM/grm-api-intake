@@ -46,7 +46,7 @@ from wl_body_text import MAIN_SKIP_KEY, MAIN_START_KEY, stored_body
 SCHEMA_VERSION = "grm-wl-reextract/v1"
 CAUSES = ("numbered", "footer", "example", "single_item",
           "first_after_heading", "paren", "procedures", "glued", "heading_quote", "heading_bracket", "drug_section",
-          "points_above", "product_obtained", "insanitary", "page_header")
+          "points_above", "product_obtained", "insanitary", "page_header", "quoted_list")
 _PAGE_SIZE = 100            # 본문이 커서(행당 ~15KB) 작게 받는다
 
 # ---------------------------------------------------------------------------
@@ -95,6 +95,7 @@ _LEGACY = {
     "product_obtained": ("_WL_PRODUCT_OBTAINED_RE", _NEVER_RE),   # [2026-12-26] 첫 소제목 앞의 시료 확보 사실
     "insanitary": ("_WL_INSANITARY_RE", _NEVER_RE),          # [2026-12-26] 번호 항목 앞의 비위생 환경 절
     "page_header": ("_WL_PAGE_HEADER_TAIL_RE", _NEVER_RE),   # [2026-12-26] 본문에 낀 서한 쪽머리 떼기
+    "quoted_list": ("_wl_numbers_all_quoted", lambda _text, _anchors: False),   # [2026-12-26] 인용문 속 번호
     "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", _NEVER_RE),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기
 }
 

@@ -45,7 +45,8 @@ from wl_body_text import MAIN_SKIP_KEY, MAIN_START_KEY, stored_body
 
 SCHEMA_VERSION = "grm-wl-reextract/v1"
 CAUSES = ("numbered", "footer", "example", "single_item",
-          "first_after_heading", "paren", "procedures", "glued", "heading_quote", "heading_bracket", "drug_section")
+          "first_after_heading", "paren", "procedures", "glued", "heading_quote", "heading_bracket", "drug_section",
+          "points_above", "product_obtained")
 _PAGE_SIZE = 100            # 본문이 커서(행당 ~15KB) 작게 받는다
 
 # ---------------------------------------------------------------------------
@@ -90,6 +91,8 @@ _LEGACY = {
     "heading_quote": ("_WL_HEADING_RE", re.compile(r"((?:[A-Z][A-Za-z]*\s+){2,5}Violations)(?=\s+[A-Z])")),
     "heading_bracket": ("_WL_HEADING_BOUNDARY_OK", (". ", "! ", "? ")),
     "drug_section": ("_WL_DRUG_SECTION_RE", _NEVER_RE),      # [2026-12-25] 번호 항목 뒤의 미승인 신약·허위표시 절
+    "points_above": ("_WL_POINTS_ABOVE_RE", _NEVER_RE),      # [2026-12-26] 첫 절이 가리키는 '위 근거'
+    "product_obtained": ("_WL_PRODUCT_OBTAINED_RE", _NEVER_RE),   # [2026-12-26] 첫 소제목 앞의 시료 확보 사실
     "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", _NEVER_RE),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기
 }
 

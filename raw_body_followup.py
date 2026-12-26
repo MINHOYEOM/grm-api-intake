@@ -54,6 +54,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 
 import findings_extractors as fe
+import findings_hand_worded
 import findings_store
 from grm_cli import BulkWriteError, BulkWriteRun
 import grm_findings as gf
@@ -501,10 +502,10 @@ def _default_get_rows(base_url: str, service_key: str, table: str, select: str, 
 
 
 def _default_append(base_url: str, service_key: str, findings: list[dict[str, Any]],
-                    *, bulk: BulkWriteRun
+                    *, bulk: BulkWriteRun, approved_ids: Iterable[str] = (),
                     ) -> tuple[int, int, bool, list[str]]:
     import findings_supabase_append as fsa
-    return fsa._append_findings_batch(base_url, service_key, findings, bulk=bulk)
+    return fsa._append_findings_batch(base_url, service_key, findings, bulk=bulk, approved_ids=approved_ids)
 
 
 _PREVIEW_KEYS = ("finding_id", "category_code", "modality")
@@ -559,7 +560,7 @@ def followup(base_url: str, service_key: str,
     bulk = BulkWriteRun()
     if append_fn is None:
         def append_fn(base, key, rows):
-            return _default_append(base, key, rows, bulk=bulk)
+            return _default_append(base, key, rows, bulk=bulk, approved_ids=only)
     pairs = [(o, n) for o, n in changes
              if body_changed(str(n.get("source") or ""), _json_object(o.get("raw_json")),
                              _json_object(n.get("raw_json")))]
@@ -572,7 +573,7 @@ def followup(base_url: str, service_key: str,
         "supersede_due": 0, "superseded": 0, "supersede_skipped": [], "supersede_unavailable": False,
         "supersede_waiting": Counter(), "supersede_uncovered": [], "hand_category_review": 0,
         "supersede_review": [], "supersede_check_failed": False, "supersede_refused": [],
-        "rule_made_held": [],
+        "rule_made_held": [], "hand_worded_held": [],
     }
     hand = hand_categories()
     only = {str(i) for i in insert_ids}
@@ -625,6 +626,16 @@ def followup(base_url: str, service_key: str,
         if only:
             p["insert"] = [f for f in p["insert"] if str(f.get("finding_id") or "") in only]
             p["counts"]["insert"] = len(p["insert"])
+        # 표기를 사람이 정한 서한은 원문 표기의 글을 넣지도, 복원 계획에 싣지도 않는다. 본문이 바뀐 것은 사람이 읽고 반영한다.
+        p["insert"], kept_out = findings_hand_worded.split_held(
+            p["insert"], (r.get("finding_id") for r in live_by_raw.get(rid, [])), only)
+        worded = findings_hand_worded.hand_worded().get(rid, frozenset())
+        kept_out += [{"raw_signal_id": rid, "finding_id": it["finding_id"]} for it in p["restore"] if it["finding_id"] in worded]
+        p["restore"] = [it for it in p["restore"] if it["finding_id"] not in worded]
+        if kept_out:
+            p["counts"].update(insert=len(p["insert"]), restore=len(p["restore"]))
+            summary["hand_worded_held"].extend(kept_out)
+            log("WARN", findings_hand_worded.held_message(kept_out))
         if hold_rule_made and p["rule_made_ids"] and any(is_public(r) for r in live_by_raw.get(rid, [])):
             held = [f for f in p["insert"] if str(f.get("finding_id") or "") in p["rule_made_ids"]]
             p["insert"] = [f for f in p["insert"] if str(f.get("finding_id") or "") not in p["rule_made_ids"]]
@@ -967,7 +978,7 @@ def main(argv: list[str] | None = None) -> int:
                                      "tier_transitions", "relevance_transitions", "findings",
                                      "inserted", "pending_insert", "supersede_due", "superseded",
                                      "supersede_waiting", "supersede_uncovered", "supersede_unavailable", "supersede_refused",
-                                     "rule_made_held",
+                                     "rule_made_held", "hand_worded_held",
                                      "write_errors", "unresolved")}
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")

@@ -646,6 +646,7 @@ grm-api-intake/
 ├─ hc_inspection_migration_check.py # HC 실사 DB(DHPID) 중단·복구 감시(공식 안내 페이지의 중단 공지·GMP 링크·응답)
 ├─ findings_review_queue.py        # needs_review 큐 나이 측정 + 사람 판정 적용(grm-findings-review-queue·-decide)
 ├─ findings_exclude.py            # 지적 아님(not_finding, migration 183) 명단 파일 미리보기·적용(grm-wl-findings-fix mode=exclude, apply 기본 false)
+├─ findings_hand_worded.py        # 표기를 사람이 정한 지적 글(docs/findings_hand_worded.json, 번호만)을 자동 작업이 원문 표기로 다시 넣거나 덮지 못하게 막고 번호로 알림
 ├─ findings_category_fix.py       # 원문을 읽고 정한 명단대로만 경고서한 지적 분류 변경 — 한 행이라도 명단과 다르면 쓰지 않음, --reverse 로 되돌림(mode=category)
 ├─ wl_body_text.py                # WL 저장 본문에서 판정 구간 읽기(머리말은 저장하되 위반항목·등급·지적·심층입력은 `wl_body_main_start` 뒤만 — 공개 범위 트리거도 migration 200 으로 같은 구간)
 ├─ findings_supersede_notice.py   # 옛 경고서한 지적의 숨김 후보를 이슈 하나로 알림(읽기만 · grm-fda483-ocr-recovery.yml 예약)

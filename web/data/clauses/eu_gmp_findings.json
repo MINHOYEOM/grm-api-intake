@@ -1,6 +1,6 @@
 {
  "schema": "grm-clause-findings/v1",
- "as_of": "2026-12-25",
+ "as_of": "2026-12-26",
  "sources": {
   "mhra_xlsx": {
    "name": "MHRA GMP inspection deficiency data 2018·2019",

@@ -1,6 +1,7 @@
 """조항 '핵심 용어' 탐색의 거르기 — 결과는 정규식만 쓴 것과 같고, 없는 용어에는 정규식을 돌리지 않는다."""
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import sys
@@ -75,6 +76,21 @@ class KeyTermScanTest(unittest.TestCase):
             calls.clear()
             self._scan(["밸리데이션을 한다. 밸리데이션 보고서", "관련 없는 글"], "ko")
             self.assertEqual(calls, ["밸리데이션을 한다. 밸리데이션 보고서"])
+
+
+class GistTest(unittest.TestCase):
+    """긴 풀이는 첫 문장만 쓴다. "(e.g. " 를 문장 끝으로 읽으면 풀이가 괄호 안에서 끊긴다."""
+
+    def test_no_gist_ends_at_an_abbreviation(self):
+        terms = json.loads((WEB_DIR / "data" / "glossary.json").read_text(encoding="utf-8"))
+        terms = terms if isinstance(terms, list) else terms["terms"]
+        for t in terms:
+            for lang in ("ko", "en"):
+                g = ctp._gist(t, lang)
+                self.assertNotRegex(g, r"\b(?:e\.g|i\.e|vs)\.$", (t["id"], lang))
+                self.assertEqual(g.count("("), g.count(")"), (t["id"], lang))
+        strength = next(t for t in terms if t["id"] == "strength")
+        self.assertTrue(ctp._gist(strength, "en").endswith("shown by appropriate tests."))
 
 
 if __name__ == "__main__":

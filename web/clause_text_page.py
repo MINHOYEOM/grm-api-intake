@@ -774,7 +774,7 @@ def _gist(t: dict[str, Any], lang: str) -> str:
     s = ((t.get("easy_ko") if lang == "ko" else t.get("easy_en")) or "").strip()
     if len(s) <= 160:
         return s
-    cut = re.search(r"[.。]\s", s)
+    cut = re.search(r"(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)[.。]\s", s)     # "(e.g. " 에서 끊지 않는다
     return s[:cut.start() + 1] if cut else s
 
 

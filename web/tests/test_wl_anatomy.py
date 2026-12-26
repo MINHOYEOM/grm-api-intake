@@ -254,5 +254,32 @@ class SplitWlFindingDeclinesTest(unittest.TestCase):
         self.assertTrue(wl_anatomy.rejoin(parts).endswith("…"))
 
 
+class KoreanAbbreviationTest(unittest.TestCase):
+    """국문 번역문에 남은 영문 약어·생략 표시에서 문장을 가르지 않는다(라이브 5be8bc90ad7c: 점만 있는 목록 17줄)."""
+
+    ASK = (' 이 서한에 대한 회신으로 다음을 제출하라. 라벨 문구는 "HAND WIPES . . . Drug Facts . . . Uses" 이다. '
+           "이 제품은 21 U.S.C. 352(a)에 따라 허위표시이다. 시정 계획을 제출하라.")
+
+    def test_ellipsis_and_usc_stay_in_one_item(self):
+        parts = wl_anatomy.split_wl_finding(SAMPLE.split("이 서한에 대한 회신으로")[0].strip() + self.ASK)
+        self.assertEqual(parts["requests"][-3:],
+                         ['라벨 문구는 "HAND WIPES . . . Drug Facts . . . Uses" 이다.',
+                          "이 제품은 21 U.S.C. 352(a)에 따라 허위표시이다.", "시정 계획을 제출하라."])
+
+    def test_published_letters_have_no_broken_pieces(self):
+        data = json.loads((WEB_DIR / "data" / "findings_docs.json").read_text(encoding="utf-8"))
+        seen = 0
+        for doc in data.get("docs") or data.get("documents") or []:
+            for f in doc.get("findings") or []:
+                parts = wl_anatomy.split_wl_finding(f.get("text_ko") or "")
+                if not parts:
+                    continue
+                seen += 1
+                for s in parts["requests"] + [it["heading"] for it in parts["issues"] if it["heading"]]:
+                    self.assertRegex(s, r"[^\s.…]", f["finding_id"])
+                    self.assertNotRegex(s, r"U\.S\.C\.$", f["finding_id"])
+        self.assertGreater(seen, 500)
+
+
 if __name__ == "__main__":
     unittest.main()

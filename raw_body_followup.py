@@ -218,10 +218,23 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
     live_md5 = {_md5(str(r.get("finding_text") or "")) for r in live_rows}
     # [2026-12-24] 따옴표 모양만 다른 글은 이미 있는 지적이다 — 다시 넣으면 같은 지적이 두 건이 된다.
     live_keys = {_same_key(r.get("finding_text")) for r in live_rows}
+    # [2026-12-26] 회신 안내가 붙은 채 공개된 글은 '앞에 문장이 붙은 새 글'의 끝과 글자가 달라 짝을 못 맺는다. 그대로 두면
+    # 같은 지적을 새로 넣는다. 안내를 뺀 글이 새 글의 끝이면 넣지 않고 둔다 — 공개 글에서 안내를 떼면 위 짝짓기가 잇는다.
+    waiting = {str(r.get("finding_id") or ""): tail for r in live_rows
+               if str(r.get("scope_status") or "ok") == "ok" and str(r.get("review_status") or "") != "rejected"
+               and (tail := fe._drop_wl_reply_guidance(str(r.get("finding_text") or ""))) != str(r.get("finding_text") or "")
+               and len(tail) >= raw_update.PREPENDED_MIN_CHARS}
+    is_waiting = lambda text: any(text.endswith(t) for t in waiting.values())  # noqa: E731
+    guidance_held = [f for f in new_ex if is_waiting(str(f.get("finding_text") or ""))
+                     and str(f.get("finding_text") or "") not in live_texts
+                     and _same_key(f.get("finding_text")) not in live_keys
+                     and _md5(str(f.get("finding_text") or "")) not in restore_dst]
+    held_md5 = {_md5(str(f["finding_text"])) for f in guidance_held}
+    held_src = {fid for fid, t in waiting.items() if any(str(f["finding_text"]).endswith(t) for f in guidance_held)}
     insert, seen = [], set()
     for f in new_ex:
         digest = _md5(str(f.get("finding_text") or ""))
-        if (digest in live_md5 or digest in restore_dst or digest in seen
+        if (digest in held_md5 or digest in live_md5 or digest in restore_dst or digest in seen
                 or _same_key(f.get("finding_text")) in live_keys):
             continue
         seen.add(digest)
@@ -236,7 +249,7 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
                    if _md5(str(r.get("finding_text") or "")) not in new_md5
                    and (_same_key(r.get("finding_text")) not in new_keys
                         or _same_key(r.get("finding_text")) in exact_keys)
-                   and str(r.get("finding_id") or "") not in restore_src)
+                   and str(r.get("finding_id") or "") not in restore_src | held_src)
     return {"restore": restore, "insert": insert, "stale": stale, "new_extracted": new_ex,
             # 옛 본문에서도 뽑히는데 DB 에 없는 글 — 본문이 아니라 추출 규칙이 바뀌어 새로 생긴 것이다.
             "rule_made_ids": {str(f.get("finding_id") or "") for f in insert if _same_key(f.get("finding_text")) in old_keys},
@@ -245,6 +258,7 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
                        "same_text": sum(1 for r in live_rows
                                         if _md5(str(r.get("finding_text") or "")) in new_md5),
                        "restore": len(restore), "prepended": len(prepended), "insert": len(insert), "stale": len(stale),
+                       "guidance_held": len(guidance_held),
                        "ambiguous": int(pairs.get("ambiguous", 0))}}
 
 

@@ -545,6 +545,49 @@ console.log(JSON.stringify({asks,delays,log,stage:u.stage}));})();
         self.assertIn("u.email.style.display='none';u.email.disabled=true;", code)
         self.assertIn("u.email.style.display='';u.email.disabled=false;", email)
 
+    # 구독 칸 하나짜리 가짜 화면. click() 은 브라우저 규칙을 따른다 — disabled 가 아닌 필수 칸이 비었거나 형식이 틀리면
+    # submit 이벤트가 아예 나가지 않는다(숨긴 칸이라도 같다).
+    _RETURN_JS = r"""
+const fs=require('fs');const sent=[],noop=()=>{};
+const cl=()=>({add:noop,remove:noop,contains:()=>false});
+function el(tag){const L={};return {tag,style:{},value:'',textContent:'',hidden:false,disabled:false,required:false,classList:cl(),
+  setAttribute:noop,getAttribute:()=>null,appendChild:noop,focus:noop,scrollIntoView:noop,offsetParent:{},
+  addEventListener(t,f){(L[t]=L[t]||[]).push(f);},fire(t,e){(L[t]||[]).forEach(f=>f(e));},
+  checkValidity(){return this.disabled||(!(this.required&&!this.value)&&!(this.pattern&&this.value&&!new RegExp('^(?:'+this.pattern+')$').test(this.value)));}};}
+const email=Object.assign(el('input'),{required:true}),btn=el('button'),fields=[email];
+email.parentNode={insertBefore(n){fields.push(n);}};
+const form=Object.assign(el('form'),{id:'grm-sub-form',closest:()=>null,
+  querySelector:q=>q==='input[type=email]'?email:q==='button[type=submit]'?btn:null});
+function click(){if(fields.every(f=>f.checkValidity()))form.fire('submit',{preventDefault:noop});}
+const mem={'grm-sub-pending':JSON.stringify({pid:'p1',m:'a***@corp.example',l:'ko',p:'/x/',x:Date.now()+8e7})};
+const store={getItem:k=>k in mem?mem[k]:null,setItem:(k,v)=>{mem[k]=v;},removeItem:k=>{delete mem[k];}};
+const doc={readyState:'complete',documentElement:el('html'),head:el('head'),createElement:el,createTextNode:()=>({}),addEventListener:noop,
+  getElementById:()=>null,querySelector:()=>null,querySelectorAll:q=>q==='form[data-sub-api]'?[form]:[]};
+const fetch=(u,o)=>{sent.push(JSON.parse(o.body));return Promise.resolve({json:()=>Promise.resolve({error:'invalid_code'})});};
+const win={fetch,addEventListener:noop};
+new Function('window','document','location','localStorage','sessionStorage','fetch',fs.readFileSync(process.argv[2],'utf8'))
+  (win,doc,{pathname:'/'},store,store,fetch);
+const code=fields[1];code.value='693316';click();
+console.log(JSON.stringify({emailHidden:email.style.display==='none',email:email.value,sent}));
+"""
+
+    def test_returned_box_really_sends_the_code(self):
+        """[2026-12-26] 새로고침·다른 화면에서 이어 온 칸(이메일은 비어 있다)에서 코드를 넣고 확인을 누르면
+        확정 요청이 실제로 나간다. 국문·영문 화면 모두. 고치기 전에는 요청이 0건이었다."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        for page in ("index.html", "en/index.html"):
+            with self.subTest(page=page), tempfile.TemporaryDirectory() as d:
+                run, script = pathlib.Path(d) / "run.js", pathlib.Path(d) / "gate.js"
+                run.write_text(self._RETURN_JS, encoding="utf-8")
+                script.write_text(SwitchOnUsesGate._gate_script((self.out / page).read_text(encoding="utf-8")), encoding="utf-8")
+                r = subprocess.run([node, str(run), str(script)], capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(r.returncode, 0, r.stderr)
+                out = json.loads(r.stdout.strip().splitlines()[-1])
+                self.assertEqual((out["emailHidden"], out["email"]), (True, ""))
+                self.assertEqual(out["sent"], [{"action": "confirm", "code": "693316", "pid": "p1"}])
+
     def test_pasted_code_keeps_six_digits(self):
         """메일에서 붙여 넣은 빈칸·글자는 걷고 숫자 여섯을 남긴다. 글자 수 제한은 앞 빈칸을 세어 끝자리를 잘랐다."""
         node = shutil.which("node")

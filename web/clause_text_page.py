@@ -770,6 +770,36 @@ def _clause_plain(d: dict[str, Any], c: dict[str, Any], lang: str) -> str:
     return " ".join(c.get("paras") or [])
 
 
+_KO_ENTRY_HEAD = re.compile(r"(?:[^.:()]|\([^()]*\))+[.:](?= )")
+_KO_ENTRY_HEAD_MAX = 40
+
+
+def entry_head_lengths(source_key: str, doc_key: str, c: dict[str, Any]) -> tuple[list[int], list[int]]:
+    """용어 정의 조항의 (원문, 국문) 문단별 표제 글자 수. 0 = 표제 없음. 다른 조항은 ([], []).
+
+    원문 표제는 수집기가 문단을 나눌 때 쓴 머리말 그대로다(clause_text_collect.EU_ENTRY_HEADS). 국문은 짝 문단의
+    첫 마침표·쌍점까지 — 문장("…다.")이거나 길면 표제로 보지 않는다."""
+    if source_key != "eu_gmp":
+        return [], []
+    import sys
+    root = str(Path(__file__).resolve().parent.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from clause_text_collect import EU_ENTRY_HEADS
+    number, heads = EU_ENTRY_HEADS.get(doc_key, ("", ()))
+    if c.get("number") != number:
+        return [], []
+    src = [next((len(h) for h in heads if p.startswith(h + " ")), 0) for p in c.get("paras") or []]
+    kos = c.get("ko_paras") or []
+    if len(kos) != len(src):
+        return src, []
+    ko = []
+    for n, p in zip(src, kos):
+        m = _KO_ENTRY_HEAD.match(p) if n else None
+        ko.append(m.end() if m and m.end() <= _KO_ENTRY_HEAD_MAX and p[m.end() - 2] != "다" else 0)
+    return src, ko
+
+
 def _gist(t: dict[str, Any], lang: str) -> str:
     s = ((t.get("easy_ko") if lang == "ko" else t.get("easy_en")) or "").strip()
     if len(s) <= 160:

@@ -4942,6 +4942,25 @@ def clause_term_paragraphs(
     return rendered
 
 
+def clause_bold_heads(paragraphs: "list[Markup]", lengths: "list[int]") -> "list[Markup]":
+    """문단 앞 lengths[i] 글자를 <strong> 으로 감싼다. 글자는 그대로다. 경계가 용어 링크 안이면 그 문단은 두고 간다."""
+    if not lengths:
+        return paragraphs
+    out = []
+    for p, n in zip(paragraphs, lengths, strict=True):
+        at = seen = depth = 0
+        for m in re.finditer(r"<(/?)[^>]*>|&[^;\s]+;|.", str(p), re.S):
+            if seen == n:
+                break
+            if m.group().startswith("<"):
+                depth += -1 if m.group(1) else 1
+            else:
+                seen += 1
+            at = m.end()
+        out.append(Markup(f"<strong>{str(p)[:at]}</strong>{str(p)[at:]}") if n and not depth else p)
+    return out
+
+
 # ── [조항 읽기 블록 2026-12-16] 조항별 지적사례 페이지(`/findings/clause/<slug>/`)의 '조항 내용' ─────────────
 # 지적사례 페이지에 조항 원문이 없어 처음 온 독자가 조항의 요구를 몰랐다. 항목 단위로 국문 참고 번역과 원문을
 # 나란히 두고(A 문장 짝 강조), 항목별 인용 건수(B), 다른 조항 링크(C), 항목 주소(E), 용어 툴팁을 단다.
@@ -12036,6 +12055,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     clause_blank_tables(_c["paras"], _c["tables"]), _ct_tooltip_surfaces.get(_source_lang, []),
                     _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
                     _used.get(_source_lang, set()), _source_lang)
+                _head_src, _head_ko = clause_text_page.entry_head_lengths(_d["source_key"], _d["key"], _c)
+                _paras = clause_bold_heads(_paras, _head_src)
+                _ko_paras = clause_bold_heads(_ko_paras, _head_ko) if _ko_paras else _ko_paras
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
                 _cite = _ct_cite.get(_c["href"])
                 _cases_href = (f"findings/clause/{clause_slug(_sec)}/"

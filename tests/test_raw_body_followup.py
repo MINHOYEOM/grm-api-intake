@@ -150,6 +150,27 @@ class PlanFindingsTest(unittest.TestCase):
         p = rbf.plan_findings(self._sig(text), self._sig("Violation C." + guidance), live, extract=self._extract)
         self.assertEqual((len(p["insert"]), p["stale"]), (1, ["a"]))
 
+    def test_reply_guidance_does_not_hide_a_new_opening(self):
+        """[2026-12-26] 앞 문장이 붙은 새 글이 나온 서한: 공개 글에 회신 안내가 남아 있어도 같은 지적을 새로 넣지 않는다.
+        안내를 뗀 뒤에는 종전처럼 앞 문장을 붙일 계획(prepended)이 나온다."""
+        text = "Your firm failed to validate the process. " * 6 + "Your response is inadequate."
+        guidance = (" Within 15 working days, please notify this office in writing of the steps you have taken."
+                    " Send your response to desk@example.gov.")
+        opening = "FDA inspected your facility. "
+        row = {"finding_id": "a", "raw_signal_id": "r1", "published_date": "2026-11-01"}
+        plan = lambda new, live: rbf.plan_findings(self._sig("blob"), self._sig(new), [live], extract=self._extract)  # noqa: E731
+        p = plan(opening + text, dict(row, finding_text=text + guidance))
+        self.assertEqual((p["insert"], p["stale"], p["restore"], p["counts"]["guidance_held"]), ([], [], [], 1))
+        p = plan(opening + text, dict(row, finding_text=text))
+        self.assertEqual(([it["finding_id"] for it in p["restore"]], p["insert"], p["counts"]["guidance_held"]), (["a"], [], 0))
+        # 같은 서한의 다른 지적은 그대로 넣고, 숨긴 행은 새 글을 막지 않는다.
+        p = plan(opening + text + " | Violation B", dict(row, finding_text=text + guidance))
+        self.assertEqual([f["finding_text"] for f in p["insert"]], ["Violation B"])
+        p = plan(opening + text, dict(row, finding_text=text + guidance, scope_status="superseded"))
+        self.assertEqual(len(p["insert"]), 1)
+        p = plan(opening + text + " And more.", dict(row, finding_text=text + guidance))
+        self.assertEqual((len(p["insert"]), p["stale"]), (1, ["a"]))
+
     def test_a_longer_body_still_repairs_the_row_stored_with_the_mark(self):
         old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
         live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": "Your firm failed…", "published_date": "2026-11-01"}]

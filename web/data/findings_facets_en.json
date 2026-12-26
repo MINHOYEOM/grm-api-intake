@@ -1,11 +1,11 @@
 {
   "schema_version": "grm-findings-facets/v2",
   "orig_lang": "en",
-  "measured_on": "2026-12-25",
+  "measured_on": "2026-12-26",
   "min_findings": 20,
   "totals": {
-    "findings": 26442,
-    "documents": 5462
+    "findings": 26692,
+    "documents": 5463
   },
   "agency_labels": {
     "FDA": "미국 FDA",
@@ -22,12 +22,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4139,
-          "documents": 1503,
+          "findings": 4186,
+          "documents": 1509,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3849
+              "c": 3896
             },
             {
               "v": "HC",
@@ -142,12 +142,12 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 3297,
-          "documents": 2199,
+          "findings": 3324,
+          "documents": 2210,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1773
+              "c": 1800
             },
             {
               "v": "HC",
@@ -173,7 +173,7 @@
             {
               "firm_name": "Sun Pharmaceutical Industries Ltd.",
               "firm_key": "sun pharmaceutical industries",
-              "c": 19
+              "c": 20
             },
             {
               "firm_name": "Delta Pharma Inc.",
@@ -254,12 +254,12 @@
           "key": "qc_lab_controls",
           "slug": "qc-lab-controls",
           "label_ko": "시험실/품질관리",
-          "findings": 2782,
-          "documents": 1926,
+          "findings": 2786,
+          "documents": 1928,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1662
+              "c": 1666
             },
             {
               "v": "HC",
@@ -370,12 +370,12 @@
           "key": "deviation_capa",
           "slug": "deviation-capa",
           "label_ko": "일탈/CAPA/조사",
-          "findings": 2145,
-          "documents": 1762,
+          "findings": 2170,
+          "documents": 1767,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1254
+              "c": 1279
             },
             {
               "v": "HC",
@@ -394,7 +394,7 @@
             {
               "firm_name": "American National Red Cross/Biomedical Services",
               "firm_key": "american national red cross/biomedical services",
-              "c": 25
+              "c": 34
             },
             {
               "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -490,12 +490,12 @@
           "key": "quality_unit_oversight",
           "slug": "quality-unit-oversight",
           "label_ko": "품질부서 관리감독",
-          "findings": 1612,
-          "documents": 1350,
+          "findings": 1617,
+          "documents": 1353,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1045
+              "c": 1050
             },
             {
               "v": "HC",
@@ -528,9 +528,9 @@
               "c": 10
             },
             {
-              "firm_name": "Dr. Reddy&#039;s Laboratories",
-              "firm_key": "dr reddy's laboratories",
-              "c": 9
+              "firm_name": "McNeil Consumer Healthcare",
+              "firm_key": "mcneil consumer healthcare",
+              "c": 10
             }
           ],
           "samples": [
@@ -606,12 +606,12 @@
           "key": "other_quality_system",
           "slug": "other-quality-system",
           "label_ko": "기타 품질시스템",
-          "findings": 1511,
-          "documents": 982,
+          "findings": 1565,
+          "documents": 985,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1270
+              "c": 1324
             },
             {
               "v": "HC",
@@ -626,17 +626,17 @@
             {
               "firm_name": "American National Red Cross/Biomedical Services",
               "firm_key": "american national red cross/biomedical services",
-              "c": 42
+              "c": 67
+            },
+            {
+              "firm_name": "Eli Lilly and Company",
+              "firm_key": "eli lilly and",
+              "c": 22
             },
             {
               "firm_name": "H & P Industries, Inc.",
               "firm_key": "h & p industries",
               "c": 19
-            },
-            {
-              "firm_name": "Eli Lilly and Company",
-              "firm_key": "eli lilly and",
-              "c": 17
             },
             {
               "firm_name": "Schering-Plough Products, LLC",
@@ -722,8 +722,8 @@
           "key": "documentation_records",
           "slug": "documentation-records",
           "label_ko": "문서화/기록관리",
-          "findings": 1504,
-          "documents": 1257,
+          "findings": 1514,
+          "documents": 1263,
           "by_agency": [
             {
               "v": "HC",
@@ -731,7 +731,7 @@
             },
             {
               "v": "FDA",
-              "c": 457
+              "c": 467
             },
             {
               "v": "EMA",
@@ -838,8 +838,8 @@
           "key": "stability_storage",
           "slug": "stability-storage",
           "label_ko": "안정성/보관",
-          "findings": 1445,
-          "documents": 1272,
+          "findings": 1450,
+          "documents": 1275,
           "by_agency": [
             {
               "v": "HC",
@@ -847,7 +847,7 @@
             },
             {
               "v": "FDA",
-              "c": 631
+              "c": 636
             }
           ],
           "top_firms": [
@@ -950,12 +950,12 @@
           "key": "material_supplier_control",
           "slug": "material-supplier-control",
           "label_ko": "원자재/공급업체 관리",
-          "findings": 1396,
-          "documents": 1164,
+          "findings": 1409,
+          "documents": 1172,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 983
+              "c": 996
             },
             {
               "v": "HC",
@@ -1062,12 +1062,12 @@
           "key": "labeling_packaging",
           "slug": "labeling-packaging",
           "label_ko": "표시/포장",
-          "findings": 1091,
-          "documents": 965,
+          "findings": 1104,
+          "documents": 967,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 869
+              "c": 882
             },
             {
               "v": "HC",
@@ -1078,16 +1078,16 @@
             {
               "firm_name": "Amazon.com, Inc.",
               "firm_key": "amazoncom",
+              "c": 11
+            },
+            {
+              "firm_name": "PharMEDium Services, LLC",
+              "firm_key": "pharmedium services",
               "c": 10
             },
             {
               "firm_name": "Dr Sankunni’s Ayurvedic Research Foundation Private Ltd.",
               "firm_key": "dr sankunni’s ayurvedic research foundation",
-              "c": 9
-            },
-            {
-              "firm_name": "PharMEDium Services, LLC",
-              "firm_key": "pharmedium services",
               "c": 9
             },
             {
@@ -1174,12 +1174,12 @@
           "key": "contamination_control",
           "slug": "contamination-control",
           "label_ko": "오염/교차오염 관리",
-          "findings": 932,
-          "documents": 776,
+          "findings": 939,
+          "documents": 782,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 594
+              "c": 601
             },
             {
               "v": "HC",
@@ -1406,8 +1406,8 @@
           "key": "complaint_recall",
           "slug": "complaint-recall",
           "label_ko": "불만/회수",
-          "findings": 801,
-          "documents": 691,
+          "findings": 805,
+          "documents": 694,
           "by_agency": [
             {
               "v": "HC",
@@ -1415,7 +1415,7 @@
             },
             {
               "v": "FDA",
-              "c": 316
+              "c": 320
             },
             {
               "v": "EMA",
@@ -1488,6 +1488,17 @@
               "document_id": "df8598c03821"
             },
             {
+              "finding_id": "finding-a43974e9ba892b539bd3a86e",
+              "text_ko": "유통된 의약품 배치 하나 이상이 허가신청서에 정한 규격을 충족하지 못했다는 정보를 접수한 후 3근무일 이내에 현장경보보고(Field Alert Report)를 제출하지 않았다.",
+              "text_orig": "Field Alert Report was not submitted within three working days of receipt of information concerning a failure of one or more distributed batches of a drug to meet the specifications established for it in the application.",
+              "agency": "FDA",
+              "firm_name": "Mylan Laboratories Limited",
+              "published_date": "2026-11-27",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://www.fda.gov/media/196551/download",
+              "document_id": "fda483-196551"
+            },
+            {
               "finding_id": "finding-7e561c0cd3327f45b332c72b",
               "text_ko": "불만 처리 절차가 미흡하여, FDA에 보고해야 하는 중대하고 예상치 못한 이상약물반응(serious and unexpected adverse drug experiences)에 해당하는지 판단하기 위한 검토 규정을 포함하지 않는다.",
               "text_orig": "Complaint procedures are deficient in that they do not include provisions that allow for the review to determine if the complaints represent serious and unexpected adverse drug experiences which are required to be reported to FDA.",
@@ -1508,17 +1519,6 @@
               "category_label_ko": "불만/회수",
               "evidence_url": "https://www.fda.gov/media/196403/download",
               "document_id": "fda483-196403"
-            },
-            {
-              "finding_id": "finding-7a827a7ac7a3cfa16a8bccb1",
-              "text_ko": "불만(complaint) 처리 절차가 미흡하다. 불만이 FDA에 보고해야 하는 중대하거나 예상치 못한 의약품 이상반응에 해당하는지 판단하기 위한 검토 규정이 포함되어 있지 않다.",
-              "text_orig": "Complaint procedures are deficient in that they do not include provisions that allow for the review to determine if the complaints represent serious and/or unexpected adverse drug experiences which are required to be reported to FDA.",
-              "agency": "FDA",
-              "firm_name": "Qilu Pharmaceutical (Hainan) Co., Ltd.",
-              "published_date": "2026-11-17",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://www.fda.gov/media/196409/download",
-              "document_id": "fda483-196409"
             }
           ]
         },
@@ -1526,12 +1526,12 @@
           "key": "process_validation",
           "slug": "process-validation",
           "label_ko": "공정밸리데이션",
-          "findings": 787,
-          "documents": 688,
+          "findings": 794,
+          "documents": 693,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 762
+              "c": 769
             },
             {
               "v": "HC",
@@ -1622,15 +1622,15 @@
               "document_id": "fda483-196593"
             },
             {
-              "finding_id": "finding-5a5bb4e7277677f1f9389bbd",
-              "text_ko": "공정 중 물질과 의약품의 특성에 변동을 일으킬 수 있는 제조공정의 산출물을 모니터링하고 성능을 밸리데이션하는 관리 절차가 수립되어 있지 않다.",
-              "text_orig": "Control procedures are not established which monitor the output and validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in- process material and the drug product.",
+              "finding_id": "finding-55b77ddf09a7d0b4cb914423",
+              "text_ko": "제조 및 공정 관리 업무를 수행할 때 문서화된 제조 및 공정 관리 절차를 따르지 않았다.",
+              "text_orig": "Written production and process control procedures are not followed in the execution of production and process control functions.",
               "agency": "FDA",
-              "firm_name": "Emergent BioSolutions Canada Inc.",
+              "firm_name": "Ultragenyx Pharmaceutical Inc.",
               "published_date": "2026-12-01",
               "category_label_ko": "공정밸리데이션",
-              "evidence_url": "https://www.fda.gov/media/196698/download",
-              "document_id": "fda483-196698"
+              "evidence_url": "https://www.fda.gov/media/196702/download",
+              "document_id": "fda483-196702"
             }
           ]
         },
@@ -1638,12 +1638,12 @@
           "key": "training_personnel",
           "slug": "training-personnel",
           "label_ko": "교육/작업자",
-          "findings": 721,
-          "documents": 683,
+          "findings": 728,
+          "documents": 688,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 470
+              "c": 477
             },
             {
               "v": "HC",
@@ -1734,15 +1734,15 @@
               "document_id": "fda483-196505"
             },
             {
-              "finding_id": "finding-1111f3d276fe5330c4d2b321",
-              "text_ko": "의약품 가공에 종사하는 직원이 지정된 업무를 수행하는 데 필요한 교육훈련을 받지 않았다.",
-              "text_orig": "Employees engaged in the processing of a drug product lack the training required to perform their assigned functions.",
+              "finding_id": "finding-f20c3640e0edb05e787b2802",
+              "text_ko": "의약품의 가공·포장에 종사하는 직원이 맡은 업무를 수행하는 데 필요한 교육훈련과 경험을 갖추지 못했다.",
+              "text_orig": "Employees engaged in the processing, packing of a drug product lack the training and experience required to perform their assigned functions.",
               "agency": "FDA",
-              "firm_name": "Alcami Carolinas Corporation",
-              "published_date": "2026-11-17",
+              "firm_name": "Par Sterile Products LLC",
+              "published_date": "2026-11-24",
               "category_label_ko": "교육/작업자",
-              "evidence_url": "https://www.fda.gov/media/196392/download",
-              "document_id": "fda483-196392"
+              "evidence_url": "https://www.fda.gov/media/196514/download",
+              "document_id": "fda483-196514"
             }
           ]
         },
@@ -1750,8 +1750,8 @@
           "key": "regulatory_reporting",
           "slug": "regulatory-reporting",
           "label_ko": "규제보고/변경관리",
-          "findings": 594,
-          "documents": 580,
+          "findings": 597,
+          "documents": 583,
           "by_agency": [
             {
               "v": "HC",
@@ -1759,7 +1759,7 @@
             },
             {
               "v": "FDA",
-              "c": 132
+              "c": 135
             }
           ],
           "top_firms": [
@@ -1862,8 +1862,8 @@
           "key": "cleaning_validation",
           "slug": "cleaning-validation",
           "label_ko": "세척밸리데이션",
-          "findings": 320,
-          "documents": 308,
+          "findings": 324,
+          "documents": 311,
           "by_agency": [
             {
               "v": "HC",
@@ -1871,7 +1871,7 @@
             },
             {
               "v": "FDA",
-              "c": 131
+              "c": 135
             },
             {
               "v": "EMA",
@@ -1978,12 +1978,12 @@
           "key": "validation_qualification",
           "slug": "validation-qualification",
           "label_ko": "밸리데이션/적격성평가",
-          "findings": 217,
-          "documents": 204,
+          "findings": 229,
+          "documents": 211,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 142
+              "c": 154
             },
             {
               "v": "HC",
@@ -1998,7 +1998,7 @@
             {
               "firm_name": "Schering-Plough Products, LLC",
               "firm_key": "schering-plough products",
-              "c": 4
+              "c": 6
             },
             {
               "firm_name": "Carolina Infusion",
@@ -2016,9 +2016,9 @@
               "c": 3
             },
             {
-              "firm_name": "Centre C3i Inc.",
-              "firm_key": "centre c3i",
-              "c": 2
+              "firm_name": "SGS France Life Sciences",
+              "firm_key": "sgs france life sciences",
+              "c": 3
             }
           ],
           "samples": [
@@ -2094,12 +2094,12 @@
           "key": "environmental_monitoring",
           "slug": "environmental-monitoring",
           "label_ko": "환경모니터링",
-          "findings": 207,
-          "documents": 177,
+          "findings": 211,
+          "documents": 180,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 160
+              "c": 164
             },
             {
               "v": "HC",
@@ -2119,7 +2119,7 @@
             {
               "firm_name": "Allergy Laboratories, Inc.",
               "firm_key": "allergy laboratories",
-              "c": 3
+              "c": 4
             },
             {
               "firm_name": "Carolina Infusion LLC",
@@ -2138,6 +2138,17 @@
             }
           ],
           "samples": [
+            {
+              "finding_id": "finding-0f3083ddc2d00b04c3d1dff7",
+              "text_ko": "환경 모니터링에 사용하는 컴퓨터 소프트웨어에 적합기준에 해당하는 값이 기본값으로 설정되어 있다.",
+              "text_orig": "Computer software used for environmental monitoring defaults to acceptance criteria.",
+              "agency": "FDA",
+              "firm_name": "Par Sterile Products LLC",
+              "published_date": "2026-11-24",
+              "category_label_ko": "환경모니터링",
+              "evidence_url": "https://www.fda.gov/media/196513/download",
+              "document_id": "fda483-196513"
+            },
             {
               "finding_id": "finding-9d97ae67caff89e7adf5cbf5",
               "text_ko": "귀사의 의약품 제조시설 환경 모니터링(environmental monitoring) 프로그램은 미흡하며, 제조 환경이 관리된 상태(state of control)로 유지된다는 충분한 보증을 제공하지 못한다.",
@@ -2192,17 +2203,6 @@
               "category_label_ko": "환경모니터링",
               "evidence_url": "https://www.fda.gov/media/196833/download",
               "document_id": "fda483-196833"
-            },
-            {
-              "finding_id": "finding-55c554bd0ebf545d64a35272",
-              "text_ko": "환경모니터링(environmental monitoring) 프로그램이 청정실(cleanroom)이 환경적으로 관리된 상태로 운영되고 있음을 보장하기에 미흡하다.",
-              "text_orig": "The environmental monitoring program is deficient in ensuring that the cleanrooms are operating in a state of environmental control.",
-              "agency": "FDA",
-              "firm_name": "Duke University",
-              "published_date": "2026-10-30",
-              "category_label_ko": "환경모니터링",
-              "evidence_url": "https://www.fda.gov/media/195531/download",
-              "document_id": "fda483-195531"
             }
           ]
         },
@@ -2210,12 +2210,12 @@
           "key": "data_integrity",
           "slug": "data-integrity",
           "label_ko": "데이터 완전성",
-          "findings": 123,
-          "documents": 117,
+          "findings": 122,
+          "documents": 116,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 47
+              "c": 46
             },
             {
               "v": "HC",
@@ -2337,12 +2337,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 13087,
-          "documents": 2688,
+          "findings": 13299,
+          "documents": 2689,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 12696
+              "c": 12908
             },
             {
               "v": "HC",
@@ -2362,7 +2362,7 @@
             {
               "firm_name": "PharMEDium Services, LLC",
               "firm_key": "pharmedium services",
-              "c": 146
+              "c": 148
             },
             {
               "firm_name": "H & P Industries, Inc.",
@@ -2370,14 +2370,14 @@
               "c": 145
             },
             {
+              "firm_name": "American National Red Cross/Biomedical Services",
+              "firm_key": "american national red cross/biomedical services",
+              "c": 127
+            },
+            {
               "firm_name": "Hospira Inc.",
               "firm_key": "hospira",
               "c": 98
-            },
-            {
-              "firm_name": "American National Red Cross/Biomedical Services",
-              "firm_key": "american national red cross/biomedical services",
-              "c": 88
             }
           ],
           "samples": [
@@ -2453,7 +2453,7 @@
           "key": "CA",
           "slug": "ca",
           "label_ko": "캐나다",
-          "findings": 8769,
+          "findings": 8770,
           "documents": 1617,
           "by_agency": [
             {
@@ -2462,7 +2462,7 @@
             },
             {
               "v": "FDA",
-              "c": 144
+              "c": 145
             },
             {
               "v": "EMA",
@@ -2569,12 +2569,12 @@
           "key": "IN",
           "slug": "in",
           "label_ko": "인도",
-          "findings": 2266,
+          "findings": 2281,
           "documents": 464,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1770
+              "c": 1785
             },
             {
               "v": "HC",
@@ -2598,7 +2598,7 @@
             {
               "firm_name": "Sun Pharmaceutical Industries Ltd.",
               "firm_key": "sun pharmaceutical industries",
-              "c": 92
+              "c": 93
             },
             {
               "firm_name": "Dr. Reddy's Laboratories Ltd.",
@@ -2689,12 +2689,12 @@
           "key": "CN",
           "slug": "cn",
           "label_ko": "중국",
-          "findings": 552,
+          "findings": 554,
           "documents": 166,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 521
+              "c": 523
             },
             {
               "v": "HC",
@@ -2728,7 +2728,7 @@
             {
               "firm_name": "Wuxi Biologics",
               "firm_key": "wuxi biologics",
-              "c": 15
+              "c": 16
             },
             {
               "firm_name": "Guangxi Yulin Pharmaceutical Group Co. Ltd.",
@@ -2809,12 +2809,12 @@
           "key": "KR",
           "slug": "kr",
           "label_ko": "대한민국",
-          "findings": 198,
+          "findings": 202,
           "documents": 55,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 198
+              "c": 202
             }
           ],
           "top_firms": [
@@ -3029,12 +3029,12 @@
           "key": "DE",
           "slug": "de",
           "label_ko": "독일",
-          "findings": 140,
+          "findings": 141,
           "documents": 38,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 139
+              "c": 140
             },
             {
               "v": "EMA",
@@ -3058,14 +3058,14 @@
               "c": 12
             },
             {
-              "firm_name": "Vetter Pharma-Fertigung GmbH & Co. KG",
-              "firm_key": "vetter pharma-fertigung & kg",
+              "firm_name": "Bayer AG Pharma",
+              "firm_key": "bayer ag pharma",
               "c": 11
             },
             {
-              "firm_name": "Bayer AG Pharma",
-              "firm_key": "bayer ag pharma",
-              "c": 10
+              "firm_name": "Vetter Pharma-Fertigung GmbH & Co. KG",
+              "firm_key": "vetter pharma-fertigung & kg",
+              "c": 11
             }
           ],
           "samples": [
@@ -3141,12 +3141,12 @@
           "key": "GB",
           "slug": "gb",
           "label_ko": "영국",
-          "findings": 84,
+          "findings": 88,
           "documents": 29,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 80
+              "c": 84
             },
             {
               "v": "MHRA",
@@ -3215,13 +3215,13 @@
               "document_id": "fda483-195533"
             },
             {
-              "finding_id": "finding-4b8a43df8bbf2c1f9c8b8006",
-              "text_ko": "2023년 1월 25일부터 3월 8일까지 [redacted] 적격성평가 보고서에 기록된 [redacted]의 조치 한계 이탈에 대한 조사가 미흡했다. a. 연속된 이 조치 한계 이탈에 대해 SOP-0067565에 따른 일탈을 개시하지 않았다.",
-              "text_orig": "Inadequate investigation was performed on thehe action level excursions on %(b) (4) of theme) I srom the during Jan 25 —Mar 8, 2023 recorded in the qualification report of the from : a.No deviation was initiated for these consecutive action level excursions on %(b) (4) of the (6) (4)) as per SOP-0067565.",
+              "finding_id": "finding-40df79974a9234da46d56087",
+              "text_ko": "[redacted] 내 액체의 [redacted] 수준을 모니터링하는 [redacted] 분석에 사용하는 양성 대조의 적격성평가 데이터가 부적절하다.",
+              "text_orig": "Inadequate data for the qualification of the positive control used for the [redacted] assay to monitor the [redacted] level of the fluid in the [redacted] :",
               "agency": "FDA",
               "firm_name": "Medimmune U.K. Limited",
               "published_date": "2026-10-30",
-              "category_label_ko": "일탈/CAPA/조사",
+              "category_label_ko": "밸리데이션/적격성평가",
               "evidence_url": "https://www.fda.gov/media/195543/download",
               "document_id": "fda483-195543"
             },
@@ -3253,12 +3253,12 @@
           "key": "FR",
           "slug": "fr",
           "label_ko": "프랑스",
-          "findings": 77,
+          "findings": 79,
           "documents": 16,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 76
+              "c": 78
             },
             {
               "v": "EMA",
@@ -3589,12 +3589,12 @@
           "key": "IT",
           "slug": "it",
           "label_ko": "이탈리아",
-          "findings": 62,
+          "findings": 67,
           "documents": 21,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 58
+              "c": 63
             },
             {
               "v": "EMA",
@@ -3602,6 +3602,11 @@
             }
           ],
           "top_firms": [
+            {
+              "firm_name": "BSP Pharmaceuticals S.p.A.",
+              "firm_key": "bsp pharmaceuticals spa",
+              "c": 14
+            },
             {
               "firm_name": "Cosma SpA",
               "firm_key": "cosma spa",
@@ -3611,11 +3616,6 @@
               "firm_name": "Patheon Italia S.p.A.",
               "firm_key": "patheon italia spa",
               "c": 10
-            },
-            {
-              "firm_name": "BSP Pharmaceuticals S.p.A.",
-              "firm_key": "bsp pharmaceuticals spa",
-              "c": 9
             },
             {
               "firm_name": "NerPharMa S.r.l.",
@@ -3652,6 +3652,17 @@
               "document_id": "fda483-196441"
             },
             {
+              "finding_id": "finding-02c7eac15569fa6443b01bc5",
+              "text_ko": "의약품의 제조·가공·포장·보관에 쓰는 모든 자동 기계 장비와 전자 장비를, 적절한 성능을 보증하도록 설계된 서면 프로그램에 따라 점검하지 않는다.",
+              "text_orig": "All automatic mechanical, or electronic equipment, used in the manufacture, processing, packing, and holding of your drug product is not checked according to a written program designed to assure proper performance.",
+              "agency": "FDA",
+              "firm_name": "BSP Pharmaceuticals S.p.A.",
+              "published_date": "2026-11-13",
+              "category_label_ko": "설비/시설",
+              "evidence_url": "https://www.fda.gov/media/196712/download",
+              "document_id": "fda483-196712"
+            },
+            {
               "finding_id": "finding-142eb586fb5b4705aba65120",
               "text_ko": "Out of Specification 및 Out-of-Alert 한계 관리 절차 QC-001이 미흡하다.",
               "text_orig": "Procedure QC-001 for Management ofOut of Specification and Out-of-Alert limits is inadequate.",
@@ -3674,24 +3685,13 @@
               "document_id": "fda483-196714"
             },
             {
-              "finding_id": "finding-d75ade1895ace3aa8f742bf1",
-              "text_ko": "원본 FDA-483 에 기술된 사건 경위에 대한 논의에 따라 삭제됨(removed).",
-              "text_orig": "removedfollowing a discussion ofthe conditions surrounding the incident describes in the original FDA-483.",
+              "finding_id": "finding-5f6fe204be8fd4c76c0f8875",
+              "text_ko": "인원 모니터링이 미흡하다.",
+              "text_orig": "Personnel monitoring is inadequate.",
               "agency": "FDA",
               "firm_name": "BSP Pharmaceuticals S.p.A.",
               "published_date": "2026-11-13",
-              "category_label_ko": "기타 품질시스템",
-              "evidence_url": "https://www.fda.gov/media/196712/download",
-              "document_id": "fda483-196712"
-            },
-            {
-              "finding_id": "finding-e1adb260e495ffa7dfa7d2fe",
-              "text_ko": "무균 의약품 충전 작업에 사용되는 간접 제품 접촉 표면이 항상 멸균 상태인 것은 아니다.",
-              "text_orig": "Indirect product contact surfaces used in aseptic drug productdiljing operations are not always sterile.",
-              "agency": "FDA",
-              "firm_name": "BSP Pharmaceuticals S.p.A.",
-              "published_date": "2026-11-13",
-              "category_label_ko": "무균보증/무균공정",
+              "category_label_ko": "교육/작업자",
               "evidence_url": "https://www.fda.gov/media/196715/download",
               "document_id": "fda483-196715"
             }
@@ -3813,12 +3813,12 @@
           "key": "BE",
           "slug": "be",
           "label_ko": "벨기에",
-          "findings": 52,
+          "findings": 53,
           "documents": 11,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 52
+              "c": 53
             }
           ],
           "top_firms": [
@@ -3833,13 +3833,13 @@
               "c": 8
             },
             {
-              "firm_name": "Catalent Brussels",
-              "firm_key": "catalent brussels",
-              "c": 7
-            },
-            {
               "firm_name": "Plasma Industries Belgium SCRL",
               "firm_key": "plasma industries belgium scrl",
+              "c": 8
+            },
+            {
+              "firm_name": "Catalent Brussels",
+              "firm_key": "catalent brussels",
               "c": 7
             },
             {
@@ -3921,12 +3921,12 @@
           "key": "TW",
           "slug": "tw",
           "label_ko": "대만",
-          "findings": 50,
+          "findings": 52,
           "documents": 12,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 48
+              "c": 50
             },
             {
               "v": "EMA",
@@ -4945,7 +4945,7 @@
       "excluded": [
         {
           "key": "",
-          "findings": 202,
+          "findings": 197,
           "reason": "국가 미상(원문에 표기 없음)"
         },
         {
@@ -4969,6 +4969,11 @@
           "reason": "표본 미달(<20)"
         },
         {
+          "key": "CZ",
+          "findings": 14,
+          "reason": "표본 미달(<20)"
+        },
+        {
           "key": "AT",
           "findings": 13,
           "reason": "표본 미달(<20)"
@@ -4986,11 +4991,6 @@
         {
           "key": "ZA",
           "findings": 13,
-          "reason": "표본 미달(<20)"
-        },
-        {
-          "key": "CZ",
-          "findings": 12,
           "reason": "표본 미달(<20)"
         },
         {
@@ -5019,8 +5019,18 @@
           "reason": "표본 미달(<20)"
         },
         {
+          "key": "DO",
+          "findings": 7,
+          "reason": "표본 미달(<20)"
+        },
+        {
           "key": "CR",
           "findings": 6,
+          "reason": "표본 미달(<20)"
+        },
+        {
+          "key": "AR",
+          "findings": 4,
           "reason": "표본 미달(<20)"
         },
         {
@@ -5030,11 +5040,6 @@
         },
         {
           "key": "CO",
-          "findings": 4,
-          "reason": "표본 미달(<20)"
-        },
-        {
-          "key": "DO",
           "findings": 4,
           "reason": "표본 미달(<20)"
         },
@@ -5051,11 +5056,6 @@
         {
           "key": "SI",
           "findings": 4,
-          "reason": "표본 미달(<20)"
-        },
-        {
-          "key": "AR",
-          "findings": 3,
           "reason": "표본 미달(<20)"
         },
         {
@@ -5128,12 +5128,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 16767,
-          "documents": 3638,
+          "findings": 17017,
+          "documents": 3639,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 16767
+              "c": 17017
             }
           ],
           "top_firms": [
@@ -5145,7 +5145,7 @@
             {
               "firm_name": "PharMEDium Services, LLC",
               "firm_key": "pharmedium services",
-              "c": 146
+              "c": 148
             },
             {
               "firm_name": "H & P Industries, Inc.",
@@ -5153,14 +5153,14 @@
               "c": 145
             },
             {
+              "firm_name": "American National Red Cross/Biomedical Services",
+              "firm_key": "american national red cross/biomedical services",
+              "c": 127
+            },
+            {
               "firm_name": "Hospira, Inc.",
               "firm_key": "hospira",
               "c": 90
-            },
-            {
-              "firm_name": "American National Red Cross/Biomedical Services",
-              "firm_key": "american national red cross/biomedical services",
-              "c": 88
             }
           ],
           "samples": [
@@ -5572,8 +5572,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3849,
-        "documents": 1347,
+        "findings": 3896,
+        "documents": 1353,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -5596,8 +5596,8 @@
             "c": 27
           },
           {
-            "firm_name": "Central Admixture Pharmacy Services, Inc. (CAPS)",
-            "firm_key": "central admixture pharmacy services (caps)",
+            "firm_name": "AnazaoHealth Corporation",
+            "firm_key": "anazaohealth",
             "c": 25
           }
         ],
@@ -5678,8 +5678,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1773,
-        "documents": 1182,
+        "findings": 1800,
+        "documents": 1193,
         "top_firms": [
           {
             "firm_name": "H & P Industries, Inc.",
@@ -5784,8 +5784,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1662,
-        "documents": 1180,
+        "findings": 1666,
+        "documents": 1182,
         "top_firms": [
           {
             "firm_name": "PharMEDium Services, LLC",
@@ -5996,23 +5996,23 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1270,
-        "documents": 761,
+        "findings": 1324,
+        "documents": 764,
         "top_firms": [
           {
             "firm_name": "American National Red Cross/Biomedical Services",
             "firm_key": "american national red cross/biomedical services",
-            "c": 42
+            "c": 67
+          },
+          {
+            "firm_name": "Eli Lilly and Company",
+            "firm_key": "eli lilly and",
+            "c": 22
           },
           {
             "firm_name": "H & P Industries, Inc.",
             "firm_key": "h & p industries",
             "c": 19
-          },
-          {
-            "firm_name": "Eli Lilly and Company",
-            "firm_key": "eli lilly and",
-            "c": 17
           },
           {
             "firm_name": "Schering-Plough Products, LLC",
@@ -6102,13 +6102,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1254,
-        "documents": 1003,
+        "findings": 1279,
+        "documents": 1008,
         "top_firms": [
           {
             "firm_name": "American National Red Cross/Biomedical Services",
             "firm_key": "american national red cross/biomedical services",
-            "c": 25
+            "c": 34
           },
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6314,8 +6314,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1045,
-        "documents": 890,
+        "findings": 1050,
+        "documents": 893,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6328,6 +6328,11 @@
             "c": 10
           },
           {
+            "firm_name": "McNeil Consumer Healthcare",
+            "firm_key": "mcneil consumer healthcare",
+            "c": 10
+          },
+          {
             "firm_name": "Dr. Reddy&#039;s Laboratories",
             "firm_key": "dr reddy's laboratories",
             "c": 9
@@ -6336,11 +6341,6 @@
             "firm_name": "Teva Parenteral Medicines, Inc.",
             "firm_key": "teva parenteral medicines",
             "c": 9
-          },
-          {
-            "firm_name": "Akorn, Inc.",
-            "firm_key": "akorn",
-            "c": 8
           }
         ],
         "samples": [
@@ -6526,8 +6526,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 983,
-        "documents": 842,
+        "findings": 996,
+        "documents": 850,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6738,22 +6738,22 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 869,
-        "documents": 767,
+        "findings": 882,
+        "documents": 769,
         "top_firms": [
           {
             "firm_name": "Amazon.com, Inc.",
             "firm_key": "amazoncom",
+            "c": 11
+          },
+          {
+            "firm_name": "PharMEDium Services, LLC",
+            "firm_key": "pharmedium services",
             "c": 10
           },
           {
             "firm_name": "Dr Sankunni’s Ayurvedic Research Foundation Private Ltd.",
             "firm_key": "dr sankunni’s ayurvedic research foundation",
-            "c": 9
-          },
-          {
-            "firm_name": "PharMEDium Services, LLC",
-            "firm_key": "pharmedium services",
             "c": 9
           },
           {
@@ -6950,8 +6950,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 631,
-        "documents": 589,
+        "findings": 636,
+        "documents": 592,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -7056,8 +7056,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 594,
-        "documents": 487,
+        "findings": 601,
+        "documents": 493,
         "top_firms": [
           {
             "firm_name": "Unico Holdings, Inc.",
@@ -7367,6 +7367,112 @@
         ]
       },
       {
+        "key": "training_personnel|FDA",
+        "category_key": "training_personnel",
+        "category_slug": "training-personnel",
+        "category_label_ko": "교육/작업자",
+        "agency_key": "FDA",
+        "agency_label_ko": "미국 FDA",
+        "slug": "fda",
+        "findings": 477,
+        "documents": 440,
+        "top_firms": [
+          {
+            "firm_name": "AnazaoHealth Corporation",
+            "firm_key": "anazaohealth",
+            "c": 6
+          },
+          {
+            "firm_name": "Central Admixture Pharmacy Services, Inc.",
+            "firm_key": "central admixture pharmacy services",
+            "c": 6
+          },
+          {
+            "firm_name": "Eli Lilly and Company",
+            "firm_key": "eli lilly and",
+            "c": 5
+          },
+          {
+            "firm_name": "QuVa Pharma, Inc.",
+            "firm_key": "quva pharma",
+            "c": 5
+          },
+          {
+            "firm_name": "American Pharmacy of Illinois Inc. dba Alwan’s Pharmacy",
+            "firm_key": "american pharmacy of illinois alwan’s pharmacy",
+            "c": 4
+          }
+        ],
+        "samples": [
+          {
+            "finding_id": "finding-b8ca09f12827e236e057c64a",
+            "text_ko": "귀사는 지정된 기능을 수행하는 데 필요한 배경과 교육훈련을 갖춘 인력이 부족하다.",
+            "text_orig": "You lack personnel with the necessary background and training to perform their assigned functions.",
+            "agency": "FDA",
+            "firm_name": "SOFIE Co dba Sofie",
+            "published_date": "2026-12-01",
+            "category_label_ko": "교육/작업자",
+            "evidence_url": "https://www.fda.gov/media/196565/download",
+            "document_id": "fda483-196565"
+          },
+          {
+            "finding_id": "finding-f58d1cd44f7418db0ed62e2c",
+            "text_ko": "직원이 자신의 기능에 따라 수행하는 특정 작업에 대한 교육훈련을 받지 않았다.",
+            "text_orig": "Employees are not given training in the particular operations they perform as part of their function.",
+            "agency": "FDA",
+            "firm_name": "Emergent BioSolutions Canada Inc.",
+            "published_date": "2026-12-01",
+            "category_label_ko": "교육/작업자",
+            "evidence_url": "https://www.fda.gov/media/196698/download",
+            "document_id": "fda483-196698"
+          },
+          {
+            "finding_id": "finding-087cf91931414a004273b359",
+            "text_ko": "직원에게 현행 의약품 제조 및 품질관리 기준 교육을 실시하지 않았다.",
+            "text_orig": "Employees are not given training in current good manufacturing practices.",
+            "agency": "FDA",
+            "firm_name": "My CHS Rx, Inc.",
+            "published_date": "2026-11-27",
+            "category_label_ko": "교육/작업자",
+            "evidence_url": "https://www.fda.gov/media/196532/download",
+            "document_id": "fda483-196532"
+          },
+          {
+            "finding_id": "finding-2e33b9f276e80acff4392977",
+            "text_ko": "임시 직원에게 현행 의약품 제조 및 품질관리 기준 교육을 실시하지 않았다.",
+            "text_orig": "Temporary employees are not given training in current good manufacturing practices.",
+            "agency": "FDA",
+            "firm_name": "Celgene Chemical GmbH",
+            "published_date": "2026-11-27",
+            "category_label_ko": "교육/작업자",
+            "evidence_url": "https://www.fda.gov/media/196499/download",
+            "document_id": "fda483-196499"
+          },
+          {
+            "finding_id": "finding-5e1686e0dc4f460c2c4062c7",
+            "text_ko": "GMP 교육이 직원이 자신에게 적용되는 CGMP 요건에 계속 익숙하도록 보증할 만큼 충분한 빈도로 실시되지 않았다.",
+            "text_orig": "GMP training is not conducted with sufficient frequency to assure that employees remain familiar with CGMP requirements applicable to them.",
+            "agency": "FDA",
+            "firm_name": "API Solutions Inc.",
+            "published_date": "2026-11-24",
+            "category_label_ko": "교육/작업자",
+            "evidence_url": "https://www.fda.gov/media/196505/download",
+            "document_id": "fda483-196505"
+          },
+          {
+            "finding_id": "finding-f20c3640e0edb05e787b2802",
+            "text_ko": "의약품의 가공·포장에 종사하는 직원이 맡은 업무를 수행하는 데 필요한 교육훈련과 경험을 갖추지 못했다.",
+            "text_orig": "Employees engaged in the processing, packing of a drug product lack the training and experience required to perform their assigned functions.",
+            "agency": "FDA",
+            "firm_name": "Par Sterile Products LLC",
+            "published_date": "2026-11-24",
+            "category_label_ko": "교육/작업자",
+            "evidence_url": "https://www.fda.gov/media/196514/download",
+            "document_id": "fda483-196514"
+          }
+        ]
+      },
+      {
         "key": "complaint_recall|HC",
         "category_key": "complaint_recall",
         "category_slug": "complaint-recall",
@@ -7473,108 +7579,108 @@
         ]
       },
       {
-        "key": "training_personnel|FDA",
-        "category_key": "training_personnel",
-        "category_slug": "training-personnel",
-        "category_label_ko": "교육/작업자",
+        "key": "documentation_records|FDA",
+        "category_key": "documentation_records",
+        "category_slug": "documentation-records",
+        "category_label_ko": "문서화/기록관리",
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 470,
-        "documents": 435,
+        "findings": 467,
+        "documents": 405,
         "top_firms": [
-          {
-            "firm_name": "AnazaoHealth Corporation",
-            "firm_key": "anazaohealth",
-            "c": 6
-          },
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
             "firm_key": "central admixture pharmacy services",
-            "c": 6
+            "c": 9
           },
           {
-            "firm_name": "Eli Lilly and Company",
-            "firm_key": "eli lilly and",
+            "firm_name": "Care-Tech Labs Inc.",
+            "firm_key": "care-tech labs",
+            "c": 5
+          },
+          {
+            "firm_name": "Jiangsu Hengrui Pharmaceuticals CO. LTD.",
+            "firm_key": "jiangsu hengrui pharmaceuticals",
+            "c": 5
+          },
+          {
+            "firm_name": "Qualgen LLC",
+            "firm_key": "qualgen",
             "c": 5
           },
           {
             "firm_name": "QuVa Pharma, Inc.",
             "firm_key": "quva pharma",
             "c": 5
-          },
-          {
-            "firm_name": "American Pharmacy of Illinois Inc. dba Alwan’s Pharmacy",
-            "firm_key": "american pharmacy of illinois alwan’s pharmacy",
-            "c": 4
           }
         ],
         "samples": [
           {
-            "finding_id": "finding-b8ca09f12827e236e057c64a",
-            "text_ko": "귀사는 지정된 기능을 수행하는 데 필요한 배경과 교육훈련을 갖춘 인력이 부족하다.",
-            "text_orig": "You lack personnel with the necessary background and training to perform their assigned functions.",
+            "finding_id": "finding-1df2278e056f409978db74e5",
+            "text_ko": "해당 업체는 배치 생산기록에 기록된 데이터의 정확성을 보장할 적절한 관리가 부족하다. (b) (4) 인간-기계 인터페이스(HMI)에서 생성된 데이터가 검토되지 않는다.",
+            "text_orig": "The firm lacks adequate controls to ensure the accuracy of data recorded in batch production records, in that the (b) (4) Human Machine Interface (HMI)-generated data is not reviewed.",
             "agency": "FDA",
-            "firm_name": "SOFIE Co dba Sofie",
+            "firm_name": "Cambrex High Point, Inc.",
             "published_date": "2026-12-01",
-            "category_label_ko": "교육/작업자",
-            "evidence_url": "https://www.fda.gov/media/196565/download",
-            "document_id": "fda483-196565"
+            "category_label_ko": "문서화/기록관리",
+            "evidence_url": "https://www.fda.gov/media/196563/download",
+            "document_id": "fda483-196563"
           },
           {
-            "finding_id": "finding-f58d1cd44f7418db0ed62e2c",
-            "text_ko": "직원이 자신의 기능에 따라 수행하는 특정 작업에 대한 교육훈련을 받지 않았다.",
-            "text_orig": "Employees are not given training in the particular operations they perform as part of their function.",
+            "finding_id": "finding-1e6f9ce83786a6178d077abf",
+            "text_ko": "배치 생산 및 관리 기록에 제조상 중요한 각 단계의 수행에 대한 문서화가 포함되어 있지 않아 미흡하다.",
+            "text_orig": "The batch production and control records are deficient in that they do not include documentation ofthe accomplishment of each significant step in manufacturing.",
             "agency": "FDA",
-            "firm_name": "Emergent BioSolutions Canada Inc.",
+            "firm_name": "TCI Co., Ltd - BioCosme PABP BRANCH",
             "published_date": "2026-12-01",
-            "category_label_ko": "교육/작업자",
-            "evidence_url": "https://www.fda.gov/media/196698/download",
-            "document_id": "fda483-196698"
+            "category_label_ko": "문서화/기록관리",
+            "evidence_url": "https://www.fda.gov/media/196568/download",
+            "document_id": "fda483-196568"
           },
           {
-            "finding_id": "finding-087cf91931414a004273b359",
-            "text_ko": "직원에게 현행 의약품 제조 및 품질관리 기준 교육을 실시하지 않았다.",
-            "text_orig": "Employees are not given training in current good manufacturing practices.",
+            "finding_id": "finding-6725566d51c9c598387fbfc7",
+            "text_ko": "마스터 생산 및 관리 기록에 완전한 제조 및 관리 지침이 포함되어 있지 않다.",
+            "text_orig": "Master production and control records lack complete manufacturing and control instructions.",
             "agency": "FDA",
-            "firm_name": "My CHS Rx, Inc.",
+            "firm_name": "Bora Pharmaceuticals Laboratories, Inc.",
+            "published_date": "2026-12-01",
+            "category_label_ko": "문서화/기록관리",
+            "evidence_url": "https://www.fda.gov/media/196569/download",
+            "document_id": "fda483-196569"
+          },
+          {
+            "finding_id": "finding-8cf3aeeafe37500ae07f3ad5",
+            "text_ko": "배치 생산 및 관리 기록에 각 배치의 생산 및 관리와 관련한 완전한 정보가 포함되어 있지 않다.",
+            "text_orig": "Batch production and control records do not include complete information relating to the production and control of each batch.",
+            "agency": "FDA",
+            "firm_name": "Steril-Gene Life Sciences",
+            "published_date": "2026-12-01",
+            "category_label_ko": "문서화/기록관리",
+            "evidence_url": "https://www.fda.gov/media/196593/download",
+            "document_id": "fda483-196593"
+          },
+          {
+            "finding_id": "finding-256776f6aa2a5b000efc9aa0",
+            "text_ko": "귀사의 배치 생산 기록에는 승인된 해당 제조 및 관리 기준기록에서 가져온 각 주요 생산 단계가 포함되지 않았다.",
+            "text_orig": "Your batch production record does not include each major production step (obtained from the approved appropriate master production and control record).",
+            "agency": "FDA",
+            "firm_name": "Molecular Imaging Program at Sanford",
             "published_date": "2026-11-27",
-            "category_label_ko": "교육/작업자",
-            "evidence_url": "https://www.fda.gov/media/196532/download",
-            "document_id": "fda483-196532"
+            "category_label_ko": "문서화/기록관리",
+            "evidence_url": "https://www.fda.gov/media/196530/download",
+            "document_id": "fda483-196530"
           },
           {
-            "finding_id": "finding-2e33b9f276e80acff4392977",
-            "text_ko": "임시 직원에게 현행 의약품 제조 및 품질관리 기준 교육을 실시하지 않았다.",
-            "text_orig": "Temporary employees are not given training in current good manufacturing practices.",
+            "finding_id": "finding-58d34bed76f423c126482acd",
+            "text_ko": "완제의약품의 생산 및 관리 관련 기록 중 보존 기간 내에 있는 기록을 권한 있는 실사 시 즉시 열람할 수 있도록 제공하지 않았다.",
+            "text_orig": "Records associated with drug product production and control and within the retention period for such records, were not made readily available for authorized inspection.",
             "agency": "FDA",
-            "firm_name": "Celgene Chemical GmbH",
+            "firm_name": "Mylan Laboratories Limited",
             "published_date": "2026-11-27",
-            "category_label_ko": "교육/작업자",
-            "evidence_url": "https://www.fda.gov/media/196499/download",
-            "document_id": "fda483-196499"
-          },
-          {
-            "finding_id": "finding-5e1686e0dc4f460c2c4062c7",
-            "text_ko": "GMP 교육이 직원이 자신에게 적용되는 CGMP 요건에 계속 익숙하도록 보증할 만큼 충분한 빈도로 실시되지 않았다.",
-            "text_orig": "GMP training is not conducted with sufficient frequency to assure that employees remain familiar with CGMP requirements applicable to them.",
-            "agency": "FDA",
-            "firm_name": "API Solutions Inc.",
-            "published_date": "2026-11-24",
-            "category_label_ko": "교육/작업자",
-            "evidence_url": "https://www.fda.gov/media/196505/download",
-            "document_id": "fda483-196505"
-          },
-          {
-            "finding_id": "finding-1111f3d276fe5330c4d2b321",
-            "text_ko": "의약품 가공에 종사하는 직원이 지정된 업무를 수행하는 데 필요한 교육훈련을 받지 않았다.",
-            "text_orig": "Employees engaged in the processing of a drug product lack the training required to perform their assigned functions.",
-            "agency": "FDA",
-            "firm_name": "Alcami Carolinas Corporation",
-            "published_date": "2026-11-17",
-            "category_label_ko": "교육/작업자",
-            "evidence_url": "https://www.fda.gov/media/196392/download",
-            "document_id": "fda483-196392"
+            "category_label_ko": "문서화/기록관리",
+            "evidence_url": "https://www.fda.gov/media/196552/download",
+            "document_id": "fda483-196552"
           }
         ]
       },
@@ -7681,112 +7787,6 @@
             "category_label_ko": "규제보고/변경관리",
             "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89605",
             "document_id": "hc-insp-89605"
-          }
-        ]
-      },
-      {
-        "key": "documentation_records|FDA",
-        "category_key": "documentation_records",
-        "category_slug": "documentation-records",
-        "category_label_ko": "문서화/기록관리",
-        "agency_key": "FDA",
-        "agency_label_ko": "미국 FDA",
-        "slug": "fda",
-        "findings": 457,
-        "documents": 399,
-        "top_firms": [
-          {
-            "firm_name": "Central Admixture Pharmacy Services, Inc.",
-            "firm_key": "central admixture pharmacy services",
-            "c": 9
-          },
-          {
-            "firm_name": "Care-Tech Labs Inc.",
-            "firm_key": "care-tech labs",
-            "c": 5
-          },
-          {
-            "firm_name": "Jiangsu Hengrui Pharmaceuticals CO. LTD.",
-            "firm_key": "jiangsu hengrui pharmaceuticals",
-            "c": 5
-          },
-          {
-            "firm_name": "Qualgen LLC",
-            "firm_key": "qualgen",
-            "c": 5
-          },
-          {
-            "firm_name": "QuVa Pharma, Inc.",
-            "firm_key": "quva pharma",
-            "c": 5
-          }
-        ],
-        "samples": [
-          {
-            "finding_id": "finding-1df2278e056f409978db74e5",
-            "text_ko": "해당 업체는 배치 생산기록에 기록된 데이터의 정확성을 보장할 적절한 관리가 부족하다. (b) (4) 인간-기계 인터페이스(HMI)에서 생성된 데이터가 검토되지 않는다.",
-            "text_orig": "The firm lacks adequate controls to ensure the accuracy of data recorded in batch production records, in that the (b) (4) Human Machine Interface (HMI)-generated data is not reviewed.",
-            "agency": "FDA",
-            "firm_name": "Cambrex High Point, Inc.",
-            "published_date": "2026-12-01",
-            "category_label_ko": "문서화/기록관리",
-            "evidence_url": "https://www.fda.gov/media/196563/download",
-            "document_id": "fda483-196563"
-          },
-          {
-            "finding_id": "finding-1e6f9ce83786a6178d077abf",
-            "text_ko": "배치 생산 및 관리 기록에 제조상 중요한 각 단계의 수행에 대한 문서화가 포함되어 있지 않아 미흡하다.",
-            "text_orig": "The batch production and control records are deficient in that they do not include documentation ofthe accomplishment of each significant step in manufacturing.",
-            "agency": "FDA",
-            "firm_name": "TCI Co., Ltd - BioCosme PABP BRANCH",
-            "published_date": "2026-12-01",
-            "category_label_ko": "문서화/기록관리",
-            "evidence_url": "https://www.fda.gov/media/196568/download",
-            "document_id": "fda483-196568"
-          },
-          {
-            "finding_id": "finding-6725566d51c9c598387fbfc7",
-            "text_ko": "마스터 생산 및 관리 기록에 완전한 제조 및 관리 지침이 포함되어 있지 않다.",
-            "text_orig": "Master production and control records lack complete manufacturing and control instructions.",
-            "agency": "FDA",
-            "firm_name": "Bora Pharmaceuticals Laboratories, Inc.",
-            "published_date": "2026-12-01",
-            "category_label_ko": "문서화/기록관리",
-            "evidence_url": "https://www.fda.gov/media/196569/download",
-            "document_id": "fda483-196569"
-          },
-          {
-            "finding_id": "finding-8cf3aeeafe37500ae07f3ad5",
-            "text_ko": "배치 생산 및 관리 기록에 각 배치의 생산 및 관리와 관련한 완전한 정보가 포함되어 있지 않다.",
-            "text_orig": "Batch production and control records do not include complete information relating to the production and control of each batch.",
-            "agency": "FDA",
-            "firm_name": "Steril-Gene Life Sciences",
-            "published_date": "2026-12-01",
-            "category_label_ko": "문서화/기록관리",
-            "evidence_url": "https://www.fda.gov/media/196593/download",
-            "document_id": "fda483-196593"
-          },
-          {
-            "finding_id": "finding-256776f6aa2a5b000efc9aa0",
-            "text_ko": "귀사의 배치 생산 기록에는 승인된 해당 제조 및 관리 기준기록에서 가져온 각 주요 생산 단계가 포함되지 않았다.",
-            "text_orig": "Your batch production record does not include each major production step (obtained from the approved appropriate master production and control record).",
-            "agency": "FDA",
-            "firm_name": "Molecular Imaging Program at Sanford",
-            "published_date": "2026-11-27",
-            "category_label_ko": "문서화/기록관리",
-            "evidence_url": "https://www.fda.gov/media/196530/download",
-            "document_id": "fda483-196530"
-          },
-          {
-            "finding_id": "finding-58d34bed76f423c126482acd",
-            "text_ko": "완제의약품의 생산 및 관리 관련 기록 중 보존 기간 내에 있는 기록을 권한 있는 실사 시 즉시 열람할 수 있도록 제공하지 않았다.",
-            "text_orig": "Records associated with drug product production and control and within the retention period for such records, were not made readily available for authorized inspection.",
-            "agency": "FDA",
-            "firm_name": "Mylan Laboratories Limited",
-            "published_date": "2026-11-27",
-            "category_label_ko": "문서화/기록관리",
-            "evidence_url": "https://www.fda.gov/media/196552/download",
-            "document_id": "fda483-196552"
           }
         ]
       },
@@ -8010,8 +8010,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 316,
-        "documents": 269,
+        "findings": 320,
+        "documents": 272,
         "top_firms": [
           {
             "firm_name": "L. Perrigo Co",
@@ -8074,6 +8074,17 @@
             "document_id": "df8598c03821"
           },
           {
+            "finding_id": "finding-a43974e9ba892b539bd3a86e",
+            "text_ko": "유통된 의약품 배치 하나 이상이 허가신청서에 정한 규격을 충족하지 못했다는 정보를 접수한 후 3근무일 이내에 현장경보보고(Field Alert Report)를 제출하지 않았다.",
+            "text_orig": "Field Alert Report was not submitted within three working days of receipt of information concerning a failure of one or more distributed batches of a drug to meet the specifications established for it in the application.",
+            "agency": "FDA",
+            "firm_name": "Mylan Laboratories Limited",
+            "published_date": "2026-11-27",
+            "category_label_ko": "불만/회수",
+            "evidence_url": "https://www.fda.gov/media/196551/download",
+            "document_id": "fda483-196551"
+          },
+          {
             "finding_id": "finding-7e561c0cd3327f45b332c72b",
             "text_ko": "불만 처리 절차가 미흡하여, FDA에 보고해야 하는 중대하고 예상치 못한 이상약물반응(serious and unexpected adverse drug experiences)에 해당하는지 판단하기 위한 검토 규정을 포함하지 않는다.",
             "text_orig": "Complaint procedures are deficient in that they do not include provisions that allow for the review to determine if the complaints represent serious and unexpected adverse drug experiences which are required to be reported to FDA.",
@@ -8094,17 +8105,6 @@
             "category_label_ko": "불만/회수",
             "evidence_url": "https://www.fda.gov/media/196403/download",
             "document_id": "fda483-196403"
-          },
-          {
-            "finding_id": "finding-7a827a7ac7a3cfa16a8bccb1",
-            "text_ko": "불만(complaint) 처리 절차가 미흡하다. 불만이 FDA에 보고해야 하는 중대하거나 예상치 못한 의약품 이상반응에 해당하는지 판단하기 위한 검토 규정이 포함되어 있지 않다.",
-            "text_orig": "Complaint procedures are deficient in that they do not include provisions that allow for the review to determine if the complaints represent serious and/or unexpected adverse drug experiences which are required to be reported to FDA.",
-            "agency": "FDA",
-            "firm_name": "Qilu Pharmaceutical (Hainan) Co., Ltd.",
-            "published_date": "2026-11-17",
-            "category_label_ko": "불만/회수",
-            "evidence_url": "https://www.fda.gov/media/196409/download",
-            "document_id": "fda483-196409"
           }
         ]
       },
@@ -8752,8 +8752,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 160,
-        "documents": 132,
+        "findings": 164,
+        "documents": 135,
         "top_firms": [
           {
             "firm_name": "Vita Pharmacy, LLC dba Talon Pharmacy of Boerne",
@@ -8763,7 +8763,7 @@
           {
             "firm_name": "Allergy Laboratories, Inc.",
             "firm_key": "allergy laboratories",
-            "c": 3
+            "c": 4
           },
           {
             "firm_name": "Carolina Infusion LLC",
@@ -8782,6 +8782,17 @@
           }
         ],
         "samples": [
+          {
+            "finding_id": "finding-0f3083ddc2d00b04c3d1dff7",
+            "text_ko": "환경 모니터링에 사용하는 컴퓨터 소프트웨어에 적합기준에 해당하는 값이 기본값으로 설정되어 있다.",
+            "text_orig": "Computer software used for environmental monitoring defaults to acceptance criteria.",
+            "agency": "FDA",
+            "firm_name": "Par Sterile Products LLC",
+            "published_date": "2026-11-24",
+            "category_label_ko": "환경모니터링",
+            "evidence_url": "https://www.fda.gov/media/196513/download",
+            "document_id": "fda483-196513"
+          },
           {
             "finding_id": "finding-9d97ae67caff89e7adf5cbf5",
             "text_ko": "귀사의 의약품 제조시설 환경 모니터링(environmental monitoring) 프로그램은 미흡하며, 제조 환경이 관리된 상태(state of control)로 유지된다는 충분한 보증을 제공하지 못한다.",
@@ -8836,17 +8847,6 @@
             "category_label_ko": "환경모니터링",
             "evidence_url": "https://www.fda.gov/media/196833/download",
             "document_id": "fda483-196833"
-          },
-          {
-            "finding_id": "finding-55c554bd0ebf545d64a35272",
-            "text_ko": "환경모니터링(environmental monitoring) 프로그램이 청정실(cleanroom)이 환경적으로 관리된 상태로 운영되고 있음을 보장하기에 미흡하다.",
-            "text_orig": "The environmental monitoring program is deficient in ensuring that the cleanrooms are operating in a state of environmental control.",
-            "agency": "FDA",
-            "firm_name": "Duke University",
-            "published_date": "2026-10-30",
-            "category_label_ko": "환경모니터링",
-            "evidence_url": "https://www.fda.gov/media/195531/download",
-            "document_id": "fda483-195531"
           }
         ]
       },
@@ -8858,13 +8858,13 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 142,
-        "documents": 130,
+        "findings": 154,
+        "documents": 137,
         "top_firms": [
           {
             "firm_name": "Schering-Plough Products, LLC",
             "firm_key": "schering-plough products",
-            "c": 4
+            "c": 6
           },
           {
             "firm_name": "Carolina Infusion",
@@ -8877,13 +8877,13 @@
             "c": 3
           },
           {
-            "firm_name": "Clongen Laboratories, LLC",
-            "firm_key": "clongen laboratories",
-            "c": 2
+            "firm_name": "SGS France Life Sciences",
+            "firm_key": "sgs france life sciences",
+            "c": 3
           },
           {
-            "firm_name": "Front Door Pharmacy, LLC dba Pure Pharmacy",
-            "firm_key": "front door pharmacy pure pharmacy",
+            "firm_name": "Allergy Laboratories, Inc.",
+            "firm_key": "allergy laboratories",
             "c": 2
           }
         ],
@@ -8957,6 +8957,112 @@
         ]
       },
       {
+        "key": "cleaning_validation|FDA",
+        "category_key": "cleaning_validation",
+        "category_slug": "cleaning-validation",
+        "category_label_ko": "세척밸리데이션",
+        "agency_key": "FDA",
+        "agency_label_ko": "미국 FDA",
+        "slug": "fda",
+        "findings": 135,
+        "documents": 126,
+        "top_firms": [
+          {
+            "firm_name": "Curexa – East, LLC dba Curexa",
+            "firm_key": "curexa – east curexa",
+            "c": 4
+          },
+          {
+            "firm_name": "Scientific Protein Laboratories",
+            "firm_key": "scientific protein laboratories",
+            "c": 3
+          },
+          {
+            "firm_name": "Almon Healthcare Private Limited",
+            "firm_key": "almon healthcare",
+            "c": 2
+          },
+          {
+            "firm_name": "Biocon Ltd.",
+            "firm_key": "biocon",
+            "c": 2
+          },
+          {
+            "firm_name": "Biocon Sdn. Bhd.",
+            "firm_key": "biocon sdn bhd",
+            "c": 2
+          }
+        ],
+        "samples": [
+          {
+            "finding_id": "finding-093e9ca6ace171d9917acab2",
+            "text_ko": "설정된 세척 후 보관 허용 시간을 뒷받침할 제조 설비 세척 절차를 수립하거나 밸리데이션하지 않았으며, 해당 문서화된 절차 전반에 이를 일관되게 기록하지 않았다.",
+            "text_orig": "Cleaning procedures for manufacturing equipment are not established, validated, or consistently documented across applicable written procedures to support the established clean hold time.",
+            "agency": "FDA",
+            "firm_name": "Copperhead Chemical Company, Inc.",
+            "published_date": "2026-11-27",
+            "category_label_ko": "세척밸리데이션",
+            "evidence_url": "https://www.fda.gov/media/196550/download",
+            "document_id": "fda483-196550"
+          },
+          {
+            "finding_id": "finding-a80f6356c25808315d64641b",
+            "text_ko": "»@ ©©®의 캠페인 생산에 사용한 장비의 세척 밸리데이션에서 오염물질이 축적되거나 다음 생산으로 이월될 가능성을 다루지 않았다.",
+            "text_orig": "The validation associated with the cleaning of the equipment used in the campaign manufacturing of»@ ©©® ‘joes not address potential build-up and carry-over of contaminants.",
+            "agency": "FDA",
+            "firm_name": "Celgene Chemical GmbH",
+            "published_date": "2026-11-27",
+            "category_label_ko": "세척밸리데이션",
+            "evidence_url": "https://www.fda.gov/media/196499/download",
+            "document_id": "fda483-196499"
+          },
+          {
+            "finding_id": "finding-003365f0669758c5eca21a6b",
+            "text_ko": "API 제조에 사용되는 설비·건물·시설을 청결한 상태로 적절히 유지하지 못했다. 또한 API의 품질이 공식 규격 또는 기타 설정된 규격을 벗어나도록 변화시킬 수 있는 물질의 오염 또는 이월(carry-over)을 방지하기 위해 설비와 기구를 세척하지 못했다. 설비와 시설을 양호한 보수 상태로 적절히 유지하지도 못했다. 예를 들어 FDA 조사관은 다음을 확인했다. (b)(4) 탱크 (b)(4)의 (b)(4) 제품 접촉면에서 벗겨지는 물질이 있었다. (b)(4) 탱크 (b)(4)가 \"청결\"로 기록되어 있었음에도 개구부 인근에서 확인되지 않은 (b)(4) 잔류물이, (b)(4) 인근에서 (b)(4) 잔류물이 발견되었다. (b)(4) 탱크 (b)(4) 사이의 이송 라인에 정체된 물이 차 있었다. (b)(4) 탱크 (b)(4) 바닥에서 날벌레가 발견되었다. (b)(4) 탱크 (b)(4) 위의 천장이 갈라지고 손상되어 있었고, 그 바로 아래 (b)(4) 탱크 상부에 (b)(4) 미립자 이물이 놓여 있었다. 이 탱크는 제조 및 세척 작업 중 개방되므로 이러한 상태는 오염 위험을 초래한다. (b)(4) 및 API 포장 작업이 이루어지는 설비와 바닥 위·주변에서 살아 있는 곤충이 발견되었다. (b)(4)가 (b)(4)에 보관되어 있었고, 고인 물과 (b)(4) 입자가 담긴 용기에도 보관되어 있었다. 이 부품들은 (b)(4) API (b)(4) 단계에 사용된다. 특히 귀사는 (b)(4)를 정기적으로 소독하지 않으며 (b)(4)를 (b)(4) 교체한다는 점을 인정했다. (b)(4) 용수 시료를 (b)(4) 또는 (b)(4) 없이 (b)(4)에서 직접 채취했으며, 이는 실제 사용 조건을 대표하지 않는다. 귀사는 회신에서 (b)(4) 탱크 (b)(4)에서 관찰된 벗겨지는 물질이 잉여 시공 기초 재료였다고 설명했다. (b)(4) 탱크 (b)(4)에서 관찰된 (b)(4) 잔류물은 (b)(4) 이월에, 갈색 잔류물은 이음부 접착제에, 이송 라인의 정체수는 불충분한 경사에 기인한다고 보았다. 시정조치로 해당 세척 절차를 개정하겠다고 약속했고, (b)(4) 탱크와 이송 라인을 사용 중지하고 재세척·점검했다고 밝혔다. 귀사는 (b)(4) 탱크 (b)(4) 위 천장 손상을 인정했으나, 천장과 탱크 뚜껑 사이에 충분한 공간적 이격이 있고 제조 작업이 없었다는 이유로 오염 위험이 낮다고 결론지었다. 오염 위험이 낮다고 밝혔음에도 작업 재개 전에 천장을 수리하고 해당 구역을 청소했다. 마지막으로 귀사는 방충·방서 프로그램의 미비를 인정하고, 절차를 개정해 ISO 등급이 지정된 모든 제조구역을 포함하고, 확인된 해충 유입 지점을 밀봉하며, 공식적인 해충 목격 보고 체계를 마련하겠다고 약속했다. 귀사의 회신은 부적절하다. 뒷받침하는 분석 데이터, 적절한 대조군, 이미 제조된 배치에 대한 소급 영향평가가 없다. (b)(4) 탱크 (b)(4)의 벗겨지는 물질이 잉여 기초 재료라는 귀사의 결론은 설치적격성평가(IQ) 보고서에만 의존하며 분석에 의한 동정(identification)의 뒷받침이 없다. 또한 이 물질이 이전 의약품 배치를 오염시켰을 가능성을 판단하기 위한 소급 영향평가를 평가하거나 제공하지 않았다. 이송 라인이 제대로 배수되도록 설계되지 않았다는 점은 인정했으나, 이 설비가 어떻게 반복적으로 \"청결\"로 승인·출고되었는지는 설명하지 않았다. 세척 밸리데이션이 여전히 유효한지, 또는 배수 불량이 API 품질에 영향을 줄 수 있는지도 다루지 않았다. 아울러 (b)(4) 용수 (b)(4)의 제품 접촉면에 대한 미생물학적 특성 분석을 제공하지 않았고, 이전 배치에서 바이오필름 형성 위험도 평가하지 않았다. 개정된 표준작업절차서(SOP)는 \"주기적 소독\"을 요구하지만, 관리되고 밸리데이션된 프로그램에 필요한 빈도, 간격, 허용기준을 정하지 않았다. 또한 (b)(4) 탱크 (b)(4) 상부의 이물을 규명하지 않았다. 탱크 뚜껑이 열려 있던 제조 또는 세척 작업 중 미립자가 유입될 위험을 평가하지 않았고, 소급 제품 영향평가도 제공하지 않았다. 귀사는 방충·방서 프로그램의 절차 개정을 개략적으로 제시했으나, 해충 활동이 관리되지 않았던 기간에 해당 구역에서 제조된 API 배치의 처분을 정당화할 만한 과학적 근거를 갖춘 견고한 위험평가를 제공하지 못했다. 설비 세척과 시설 유지관리는 주사제 API의 미생물·미립자·화학적 오염을 방지하는 데 매우 중요하다. 귀사 시설에서 OOS 결과, 불만, 부적절한 근본원인 조사가 발생하고 있음을 고려하면, 근본적인 설비 및 시설 유지관리 문제를 해결하지 못한 점이 우려된다. 이 서한에 대한 회신에 다음을 제출하라. 시설과 설비에 대한 경영진의 상시적이고 철저한 운영 감독을 이행하기 위한 CAPA 계획. 이 계획에는 자격을 갖춘 독립 컨설턴트의 감독이 포함되어야 하며, 특히 설비·시설 성능 문제의 신속한 발견, 수리의 효과적 수행, 적절한 예방정비 일정 준수, 설비·시설 인프라의 적시 기술 개선, 지속적인 경영검토 체계의 개선을 보장해야 한다. 교차오염 위험의 범위를 평가하기 위한 포괄적이고 독립적인 세척 효과 소급 평가. 잔류물의 정체, 부적절하게 세척되었을 수 있는 다른 제조 설비, 교차오염된 제품이 유통 목적으로 출하되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 미비점을 식별해야 하며, 둘 이상의 제품을 제조하는 데 사용되는 모든 제조 설비를 포괄해야 한다. 귀사의 각 의약품 배치에 사용되기에 적합한지 보장하도록 용수의 정기적인 미생물 시험을 명시하는 용수 시스템 모니터링 절차. (b)(4) 용수 시스템에 현재 사용 중인 총균수 및 유해 미생물(objectionable organisms)에 대한 조치/경고 기준. 귀사가 생산하는 각 제품의 사용 목적을 고려해 (b)(4) 용수의 총균수 기준이 적절히 엄격하도록 할 것. 개선된 시스템이 (b)(4) 규격과 적절한 미생물 한도를 충족하는 용수를 일관되게 생산하도록 보장하는 지속적 관리·유지·모니터링 프로그램을 규율하는 절차. CGMP 컨설턴트 권고: 귀사에서 확인한 일탈의 성격에 비추어, 귀사의 운영을 평가하고 CGMP 요건 충족을 지원할 수 있는 자격을 갖춘 컨설턴트를 선임해야 한다. 이 컨설턴트는 또한 귀사가 FDA와 규제 상태 해결을 추진하기 전에 귀사 전체 운영에 대한 CGMP 준수 여부를 포괄적인 6개 시스템 감사(six-system audit) 1 로 점검하고, 시정조치 및 예방조치(CAPA)의 완료 여부와 유효성을 평가해야 한다. 컨설턴트를 활용하더라도 귀사의 CGMP 준수 의무는 면제되지 않는다. 모든 결함과 체계적 결함을 해결해 지속적인 CGMP 준수를 보장할 책임은 귀사 경영진에게 있다.",
+            "text_orig": "Failure to properly maintain equipment, buildings, and facilities used in the manufacture of API in a clean condition. You also failed to clean equipment and utensils to prevent contamination or carry-over of a material that would alter the quality of the API beyond the official or other established specifications. You failed to adequately maintain your equipment and facility in a good state of repair. For example, our investigators observed the following: Peeling material on the product contact side of the (b)(4) on (b)(4) tank (b)(4) . Unidentified (b)(4) residues near the openings and (b)(4) , and (b)(4) residues near the (b)(4) , on (b)(4) tanks (b)(4) , despite (b)(4) tanks being documented as “clean”. Stagnant water filling the transfer line between (b)(4) tanks (b)(4) . A flying insect was observed at the bottom of the (b)(4) tank (b)(4) . A cracked and damaged ceiling above (b)(4) tank (b)(4) , with (b)(4) particulate debris resting on top of the (b)(4) tank directly below. These conditions pose a contamination risk as the tank is opened during manufacturing and cleaning operations. Live insects on and around equipment and floors where (b)(4) , and API packaging activities occur. (b)(4) stored (b)(4) and in bins containing standing water and (b)(4) particles. These parts are used for (b)(4) API (b)(4) steps. Notably, you acknowledged that (b)(4) are not routinely sanitized, and that (b)(4) is replaced (b)(4) . (b)(4) water samples collected directly from (b)(4) without (b)(4) or (b)(4) , which is not representative of actual use conditions. In your response, you state that the peeling material observed on (b)(4) tank (b)(4) was excess construction base material. You attribute the (b)(4) residues observed in (b)(4) tanks (b)(4) to (b)(4) carryover, the brown residues to joint adhesive, and the stagnant water in the transfer line to inadequate slope. As a corrective action, you commit to revising the applicable cleaning procedures and state that the (b)(4) tanks and the transfer line were taken out of service, recleaned, and inspected. You acknowledge the ceiling damage above (b)(4) tank (b)(4) , but conclude the contamination risk was low, citing adequate spatial separation between the ceiling and the tank lid and the absence of manufacturing operations. While you state that the contamination risk was low, the ceiling was repaired and the area was cleaned prior to resuming operations. Finally, you acknowledge pest control program deficiencies and commit to revising your procedure to include all ISO-classified manufacturing areas, sealing identified pest entry points, and establishing a formal pest sighting reporting system. Your response is inadequate. It lacks supporting analytical data, appropriate controls, and retrospective impact assessments for previously manufactured batches. Your conclusion that the peeling material on (b)(4) tank (b)(4) is excess base material relies solely on your installation qualification report and is unsupported by analytical identification. You also fail to evaluate or provide a retrospective impact assessment to determine whether this material may have contaminated previous drug product batches. While you acknowledge that the transfer line was not designed to drain properly, you fail to explain how this equipment was repeatedly approved and released as “clean.” You also do not address whether your cleaning validations remain valid or if the lack of proper drainage may have an impact on API quality. Additionally, you provide no microbiological characterization of the product contact surfaces of the (b)(4) water (b)(4) , nor did you assess the risk of biofilm formation on prior batches. Your revised standard operating procedure requires “periodic sanitization” without defining frequency, intervals, or acceptance criteria necessary for a controlled and validated program. Further, you did not identify the debris on top of (b)(4) tank (b)(4) . You also did not evaluate the risk of particulate ingress during manufacturing or cleaning operations when the tank lid was open, nor did you provide a retrospective product impact assessment. Although you outline procedural updates to your pest control program, you fail to provide a robust, scientifically supported risk assessment to justify the disposition of API batches manufactured in areas during the period of uncontrolled pest activity. Proper equipment cleaning and facility maintenance are critical to preventing microbial, particulate, and chemical contamination in injectable drug APIs. Your failure to address underlying equipment and facility maintenance issues is concerning, given the incidence of OOS results, complaints, and inadequate root-cause investigations at your facility. In response to this letter, provide: Your CAPA plan to implement routine, vigilant operations management oversight of facilities and equipment. This plan should incorporate oversight from a qualified independent consultant and ensure, among other things, prompt detection of equipment/facilities performance issues, effective execution of repairs, adherence to appropriate preventive maintenance schedules, timely technological upgrades to the equipment/facility infrastructure, and improved systems for ongoing management review. A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment of whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices, and encompass each piece of manufacturing equipment used to manufacture more than one product. A procedure for your water system monitoring that specifies routine microbial testing of water to ensure its acceptability for use in each batch of drug products produced by your firm. The current action/alert limits for total counts and objectionable organisms used for your (b)(4) water system. Ensure that the total count limits for your (b)(4) water are appropriately stringent in view of the intended use of each of the products produced by your firm. A procedure governing your program for ongoing control, maintenance, and monitoring that ensures the remediated system consistently produces water that meets (b)(4) specifications and appropriate microbial limits. CGMP Consultant Recommended Based upon the nature of the deviations we identified at your firm, you should engage a consultant qualified to evaluate your operations and to assist your firm in meeting CGMP requirements. The qualified consultant should also perform a comprehensive six-system audit 1 of your entire operation for CGMP compliance and evaluate the completion and efficacy of your corrective actions and preventive actions before you pursue resolution of your firm’s compliance status with FDA. Your use of a consultant does not relieve your firm’s obligation to comply with CGMP. Your firm’s executive management remains responsible for resolving all deficiencies and systemic flaws to ensure ongoing CGMP compliance.",
+            "agency": "FDA",
+            "firm_name": "Umicore Argentina S.A.",
+            "published_date": "2026-11-17",
+            "category_label_ko": "세척밸리데이션",
+            "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/umicore-argentina-sa-736869-11062026",
+            "document_id": "55c08c82779b"
+          },
+          {
+            "finding_id": "finding-48413f490da67f84c91a5ab3",
+            "text_ko": "귀사의 제조설비 및 구성품에 대한 세척 밸리데이션 프로그램은, 원료의약품과 완제의약품 제조에 사용되는 설비가 오염 또는 이월(carryover)을 방지하도록 일관되게 세척될 수 있음을 입증하기에 부적절하다.",
+            "text_orig": "Your firm’s cleaning validation programs for manufacturing equipment and components are inadequate in demonstrating that equipment used in drug substance and drug product manufacturing can be consistently cleaned to prevent contamination or carryover.",
+            "agency": "FDA",
+            "firm_name": "Shanghai Henlius Biopharmaceutical Co., Ltd.",
+            "published_date": "2026-11-17",
+            "category_label_ko": "세척밸리데이션",
+            "evidence_url": "https://www.fda.gov/media/196414/download",
+            "document_id": "fda483-196414"
+          },
+          {
+            "finding_id": "finding-aa453647775d346a125dcdcf",
+            "text_ko": "모든 제조 장비에 대한 적절한 세척 절차를 수립하지 못했다.",
+            "text_orig": "Failure to establish appropriate cleaning procedures for all manufacturing equipment.",
+            "agency": "FDA",
+            "firm_name": "Cytovance Biologics Inc.",
+            "published_date": "2026-11-17",
+            "category_label_ko": "세척밸리데이션",
+            "evidence_url": "https://www.fda.gov/media/196390/download",
+            "document_id": "fda483-196390"
+          },
+          {
+            "finding_id": "finding-9c1e8e69122c8720659c64d7",
+            "text_ko": "귀사의 세척 밸리데이션이 현재의 설비 사용 현황을 대표하지 않는다.",
+            "text_orig": "Your firm’s cleaning validation is not representative of current equipment usage.",
+            "agency": "FDA",
+            "firm_name": "Nortec Quimica S.A.",
+            "published_date": "2026-11-16",
+            "category_label_ko": "세척밸리데이션",
+            "evidence_url": "https://www.fda.gov/media/196308/download",
+            "document_id": "fda483-196308"
+          }
+        ]
+      },
+      {
         "key": "regulatory_reporting|FDA",
         "category_key": "regulatory_reporting",
         "category_slug": "regulatory-reporting",
@@ -8964,8 +9070,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 132,
-        "documents": 118,
+        "findings": 135,
+        "documents": 121,
         "top_firms": [
           {
             "firm_name": "Empower Clinic Services LLC dba Empower Pharmacy",
@@ -9059,112 +9165,6 @@
             "category_label_ko": "규제보고/변경관리",
             "evidence_url": "https://www.fda.gov/media/195419/download",
             "document_id": "fda483-195419"
-          }
-        ]
-      },
-      {
-        "key": "cleaning_validation|FDA",
-        "category_key": "cleaning_validation",
-        "category_slug": "cleaning-validation",
-        "category_label_ko": "세척밸리데이션",
-        "agency_key": "FDA",
-        "agency_label_ko": "미국 FDA",
-        "slug": "fda",
-        "findings": 131,
-        "documents": 123,
-        "top_firms": [
-          {
-            "firm_name": "Curexa – East, LLC dba Curexa",
-            "firm_key": "curexa – east curexa",
-            "c": 4
-          },
-          {
-            "firm_name": "Almon Healthcare Private Limited",
-            "firm_key": "almon healthcare",
-            "c": 2
-          },
-          {
-            "firm_name": "Biocon Ltd.",
-            "firm_key": "biocon",
-            "c": 2
-          },
-          {
-            "firm_name": "Biocon Sdn. Bhd.",
-            "firm_key": "biocon sdn bhd",
-            "c": 2
-          },
-          {
-            "firm_name": "Centaur Pharmaceuticals Private Ltd.",
-            "firm_key": "centaur pharmaceuticals",
-            "c": 2
-          }
-        ],
-        "samples": [
-          {
-            "finding_id": "finding-093e9ca6ace171d9917acab2",
-            "text_ko": "설정된 세척 후 보관 허용 시간을 뒷받침할 제조 설비 세척 절차를 수립하거나 밸리데이션하지 않았으며, 해당 문서화된 절차 전반에 이를 일관되게 기록하지 않았다.",
-            "text_orig": "Cleaning procedures for manufacturing equipment are not established, validated, or consistently documented across applicable written procedures to support the established clean hold time.",
-            "agency": "FDA",
-            "firm_name": "Copperhead Chemical Company, Inc.",
-            "published_date": "2026-11-27",
-            "category_label_ko": "세척밸리데이션",
-            "evidence_url": "https://www.fda.gov/media/196550/download",
-            "document_id": "fda483-196550"
-          },
-          {
-            "finding_id": "finding-a80f6356c25808315d64641b",
-            "text_ko": "»@ ©©®의 캠페인 생산에 사용한 장비의 세척 밸리데이션에서 오염물질이 축적되거나 다음 생산으로 이월될 가능성을 다루지 않았다.",
-            "text_orig": "The validation associated with the cleaning of the equipment used in the campaign manufacturing of»@ ©©® ‘joes not address potential build-up and carry-over of contaminants.",
-            "agency": "FDA",
-            "firm_name": "Celgene Chemical GmbH",
-            "published_date": "2026-11-27",
-            "category_label_ko": "세척밸리데이션",
-            "evidence_url": "https://www.fda.gov/media/196499/download",
-            "document_id": "fda483-196499"
-          },
-          {
-            "finding_id": "finding-003365f0669758c5eca21a6b",
-            "text_ko": "API 제조에 사용되는 설비·건물·시설을 청결한 상태로 적절히 유지하지 못했다. 또한 API의 품질이 공식 규격 또는 기타 설정된 규격을 벗어나도록 변화시킬 수 있는 물질의 오염 또는 이월(carry-over)을 방지하기 위해 설비와 기구를 세척하지 못했다. 설비와 시설을 양호한 보수 상태로 적절히 유지하지도 못했다. 예를 들어 FDA 조사관은 다음을 확인했다. (b)(4) 탱크 (b)(4)의 (b)(4) 제품 접촉면에서 벗겨지는 물질이 있었다. (b)(4) 탱크 (b)(4)가 \"청결\"로 기록되어 있었음에도 개구부 인근에서 확인되지 않은 (b)(4) 잔류물이, (b)(4) 인근에서 (b)(4) 잔류물이 발견되었다. (b)(4) 탱크 (b)(4) 사이의 이송 라인에 정체된 물이 차 있었다. (b)(4) 탱크 (b)(4) 바닥에서 날벌레가 발견되었다. (b)(4) 탱크 (b)(4) 위의 천장이 갈라지고 손상되어 있었고, 그 바로 아래 (b)(4) 탱크 상부에 (b)(4) 미립자 이물이 놓여 있었다. 이 탱크는 제조 및 세척 작업 중 개방되므로 이러한 상태는 오염 위험을 초래한다. (b)(4) 및 API 포장 작업이 이루어지는 설비와 바닥 위·주변에서 살아 있는 곤충이 발견되었다. (b)(4)가 (b)(4)에 보관되어 있었고, 고인 물과 (b)(4) 입자가 담긴 용기에도 보관되어 있었다. 이 부품들은 (b)(4) API (b)(4) 단계에 사용된다. 특히 귀사는 (b)(4)를 정기적으로 소독하지 않으며 (b)(4)를 (b)(4) 교체한다는 점을 인정했다. (b)(4) 용수 시료를 (b)(4) 또는 (b)(4) 없이 (b)(4)에서 직접 채취했으며, 이는 실제 사용 조건을 대표하지 않는다. 귀사는 회신에서 (b)(4) 탱크 (b)(4)에서 관찰된 벗겨지는 물질이 잉여 시공 기초 재료였다고 설명했다. (b)(4) 탱크 (b)(4)에서 관찰된 (b)(4) 잔류물은 (b)(4) 이월에, 갈색 잔류물은 이음부 접착제에, 이송 라인의 정체수는 불충분한 경사에 기인한다고 보았다. 시정조치로 해당 세척 절차를 개정하겠다고 약속했고, (b)(4) 탱크와 이송 라인을 사용 중지하고 재세척·점검했다고 밝혔다. 귀사는 (b)(4) 탱크 (b)(4) 위 천장 손상을 인정했으나, 천장과 탱크 뚜껑 사이에 충분한 공간적 이격이 있고 제조 작업이 없었다는 이유로 오염 위험이 낮다고 결론지었다. 오염 위험이 낮다고 밝혔음에도 작업 재개 전에 천장을 수리하고 해당 구역을 청소했다. 마지막으로 귀사는 방충·방서 프로그램의 미비를 인정하고, 절차를 개정해 ISO 등급이 지정된 모든 제조구역을 포함하고, 확인된 해충 유입 지점을 밀봉하며, 공식적인 해충 목격 보고 체계를 마련하겠다고 약속했다. 귀사의 회신은 부적절하다. 뒷받침하는 분석 데이터, 적절한 대조군, 이미 제조된 배치에 대한 소급 영향평가가 없다. (b)(4) 탱크 (b)(4)의 벗겨지는 물질이 잉여 기초 재료라는 귀사의 결론은 설치적격성평가(IQ) 보고서에만 의존하며 분석에 의한 동정(identification)의 뒷받침이 없다. 또한 이 물질이 이전 의약품 배치를 오염시켰을 가능성을 판단하기 위한 소급 영향평가를 평가하거나 제공하지 않았다. 이송 라인이 제대로 배수되도록 설계되지 않았다는 점은 인정했으나, 이 설비가 어떻게 반복적으로 \"청결\"로 승인·출고되었는지는 설명하지 않았다. 세척 밸리데이션이 여전히 유효한지, 또는 배수 불량이 API 품질에 영향을 줄 수 있는지도 다루지 않았다. 아울러 (b)(4) 용수 (b)(4)의 제품 접촉면에 대한 미생물학적 특성 분석을 제공하지 않았고, 이전 배치에서 바이오필름 형성 위험도 평가하지 않았다. 개정된 표준작업절차서(SOP)는 \"주기적 소독\"을 요구하지만, 관리되고 밸리데이션된 프로그램에 필요한 빈도, 간격, 허용기준을 정하지 않았다. 또한 (b)(4) 탱크 (b)(4) 상부의 이물을 규명하지 않았다. 탱크 뚜껑이 열려 있던 제조 또는 세척 작업 중 미립자가 유입될 위험을 평가하지 않았고, 소급 제품 영향평가도 제공하지 않았다. 귀사는 방충·방서 프로그램의 절차 개정을 개략적으로 제시했으나, 해충 활동이 관리되지 않았던 기간에 해당 구역에서 제조된 API 배치의 처분을 정당화할 만한 과학적 근거를 갖춘 견고한 위험평가를 제공하지 못했다. 설비 세척과 시설 유지관리는 주사제 API의 미생물·미립자·화학적 오염을 방지하는 데 매우 중요하다. 귀사 시설에서 OOS 결과, 불만, 부적절한 근본원인 조사가 발생하고 있음을 고려하면, 근본적인 설비 및 시설 유지관리 문제를 해결하지 못한 점이 우려된다. 이 서한에 대한 회신에 다음을 제출하라. 시설과 설비에 대한 경영진의 상시적이고 철저한 운영 감독을 이행하기 위한 CAPA 계획. 이 계획에는 자격을 갖춘 독립 컨설턴트의 감독이 포함되어야 하며, 특히 설비·시설 성능 문제의 신속한 발견, 수리의 효과적 수행, 적절한 예방정비 일정 준수, 설비·시설 인프라의 적시 기술 개선, 지속적인 경영검토 체계의 개선을 보장해야 한다. 교차오염 위험의 범위를 평가하기 위한 포괄적이고 독립적인 세척 효과 소급 평가. 잔류물의 정체, 부적절하게 세척되었을 수 있는 다른 제조 설비, 교차오염된 제품이 유통 목적으로 출하되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 미비점을 식별해야 하며, 둘 이상의 제품을 제조하는 데 사용되는 모든 제조 설비를 포괄해야 한다. 귀사의 각 의약품 배치에 사용되기에 적합한지 보장하도록 용수의 정기적인 미생물 시험을 명시하는 용수 시스템 모니터링 절차. (b)(4) 용수 시스템에 현재 사용 중인 총균수 및 유해 미생물(objectionable organisms)에 대한 조치/경고 기준. 귀사가 생산하는 각 제품의 사용 목적을 고려해 (b)(4) 용수의 총균수 기준이 적절히 엄격하도록 할 것. 개선된 시스템이 (b)(4) 규격과 적절한 미생물 한도를 충족하는 용수를 일관되게 생산하도록 보장하는 지속적 관리·유지·모니터링 프로그램을 규율하는 절차. CGMP 컨설턴트 권고: 귀사에서 확인한 일탈의 성격에 비추어, 귀사의 운영을 평가하고 CGMP 요건 충족을 지원할 수 있는 자격을 갖춘 컨설턴트를 선임해야 한다. 이 컨설턴트는 또한 귀사가 FDA와 규제 상태 해결을 추진하기 전에 귀사 전체 운영에 대한 CGMP 준수 여부를 포괄적인 6개 시스템 감사(six-system audit) 1 로 점검하고, 시정조치 및 예방조치(CAPA)의 완료 여부와 유효성을 평가해야 한다. 컨설턴트를 활용하더라도 귀사의 CGMP 준수 의무는 면제되지 않는다. 모든 결함과 체계적 결함을 해결해 지속적인 CGMP 준수를 보장할 책임은 귀사 경영진에게 있다.",
-            "text_orig": "Failure to properly maintain equipment, buildings, and facilities used in the manufacture of API in a clean condition. You also failed to clean equipment and utensils to prevent contamination or carry-over of a material that would alter the quality of the API beyond the official or other established specifications. You failed to adequately maintain your equipment and facility in a good state of repair. For example, our investigators observed the following: Peeling material on the product contact side of the (b)(4) on (b)(4) tank (b)(4) . Unidentified (b)(4) residues near the openings and (b)(4) , and (b)(4) residues near the (b)(4) , on (b)(4) tanks (b)(4) , despite (b)(4) tanks being documented as “clean”. Stagnant water filling the transfer line between (b)(4) tanks (b)(4) . A flying insect was observed at the bottom of the (b)(4) tank (b)(4) . A cracked and damaged ceiling above (b)(4) tank (b)(4) , with (b)(4) particulate debris resting on top of the (b)(4) tank directly below. These conditions pose a contamination risk as the tank is opened during manufacturing and cleaning operations. Live insects on and around equipment and floors where (b)(4) , and API packaging activities occur. (b)(4) stored (b)(4) and in bins containing standing water and (b)(4) particles. These parts are used for (b)(4) API (b)(4) steps. Notably, you acknowledged that (b)(4) are not routinely sanitized, and that (b)(4) is replaced (b)(4) . (b)(4) water samples collected directly from (b)(4) without (b)(4) or (b)(4) , which is not representative of actual use conditions. In your response, you state that the peeling material observed on (b)(4) tank (b)(4) was excess construction base material. You attribute the (b)(4) residues observed in (b)(4) tanks (b)(4) to (b)(4) carryover, the brown residues to joint adhesive, and the stagnant water in the transfer line to inadequate slope. As a corrective action, you commit to revising the applicable cleaning procedures and state that the (b)(4) tanks and the transfer line were taken out of service, recleaned, and inspected. You acknowledge the ceiling damage above (b)(4) tank (b)(4) , but conclude the contamination risk was low, citing adequate spatial separation between the ceiling and the tank lid and the absence of manufacturing operations. While you state that the contamination risk was low, the ceiling was repaired and the area was cleaned prior to resuming operations. Finally, you acknowledge pest control program deficiencies and commit to revising your procedure to include all ISO-classified manufacturing areas, sealing identified pest entry points, and establishing a formal pest sighting reporting system. Your response is inadequate. It lacks supporting analytical data, appropriate controls, and retrospective impact assessments for previously manufactured batches. Your conclusion that the peeling material on (b)(4) tank (b)(4) is excess base material relies solely on your installation qualification report and is unsupported by analytical identification. You also fail to evaluate or provide a retrospective impact assessment to determine whether this material may have contaminated previous drug product batches. While you acknowledge that the transfer line was not designed to drain properly, you fail to explain how this equipment was repeatedly approved and released as “clean.” You also do not address whether your cleaning validations remain valid or if the lack of proper drainage may have an impact on API quality. Additionally, you provide no microbiological characterization of the product contact surfaces of the (b)(4) water (b)(4) , nor did you assess the risk of biofilm formation on prior batches. Your revised standard operating procedure requires “periodic sanitization” without defining frequency, intervals, or acceptance criteria necessary for a controlled and validated program. Further, you did not identify the debris on top of (b)(4) tank (b)(4) . You also did not evaluate the risk of particulate ingress during manufacturing or cleaning operations when the tank lid was open, nor did you provide a retrospective product impact assessment. Although you outline procedural updates to your pest control program, you fail to provide a robust, scientifically supported risk assessment to justify the disposition of API batches manufactured in areas during the period of uncontrolled pest activity. Proper equipment cleaning and facility maintenance are critical to preventing microbial, particulate, and chemical contamination in injectable drug APIs. Your failure to address underlying equipment and facility maintenance issues is concerning, given the incidence of OOS results, complaints, and inadequate root-cause investigations at your facility. In response to this letter, provide: Your CAPA plan to implement routine, vigilant operations management oversight of facilities and equipment. This plan should incorporate oversight from a qualified independent consultant and ensure, among other things, prompt detection of equipment/facilities performance issues, effective execution of repairs, adherence to appropriate preventive maintenance schedules, timely technological upgrades to the equipment/facility infrastructure, and improved systems for ongoing management review. A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment of whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices, and encompass each piece of manufacturing equipment used to manufacture more than one product. A procedure for your water system monitoring that specifies routine microbial testing of water to ensure its acceptability for use in each batch of drug products produced by your firm. The current action/alert limits for total counts and objectionable organisms used for your (b)(4) water system. Ensure that the total count limits for your (b)(4) water are appropriately stringent in view of the intended use of each of the products produced by your firm. A procedure governing your program for ongoing control, maintenance, and monitoring that ensures the remediated system consistently produces water that meets (b)(4) specifications and appropriate microbial limits. CGMP Consultant Recommended Based upon the nature of the deviations we identified at your firm, you should engage a consultant qualified to evaluate your operations and to assist your firm in meeting CGMP requirements. The qualified consultant should also perform a comprehensive six-system audit 1 of your entire operation for CGMP compliance and evaluate the completion and efficacy of your corrective actions and preventive actions before you pursue resolution of your firm’s compliance status with FDA. Your use of a consultant does not relieve your firm’s obligation to comply with CGMP. Your firm’s executive management remains responsible for resolving all deficiencies and systemic flaws to ensure ongoing CGMP compliance.",
-            "agency": "FDA",
-            "firm_name": "Umicore Argentina S.A.",
-            "published_date": "2026-11-17",
-            "category_label_ko": "세척밸리데이션",
-            "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/umicore-argentina-sa-736869-11062026",
-            "document_id": "55c08c82779b"
-          },
-          {
-            "finding_id": "finding-48413f490da67f84c91a5ab3",
-            "text_ko": "귀사의 제조설비 및 구성품에 대한 세척 밸리데이션 프로그램은, 원료의약품과 완제의약품 제조에 사용되는 설비가 오염 또는 이월(carryover)을 방지하도록 일관되게 세척될 수 있음을 입증하기에 부적절하다.",
-            "text_orig": "Your firm’s cleaning validation programs for manufacturing equipment and components are inadequate in demonstrating that equipment used in drug substance and drug product manufacturing can be consistently cleaned to prevent contamination or carryover.",
-            "agency": "FDA",
-            "firm_name": "Shanghai Henlius Biopharmaceutical Co., Ltd.",
-            "published_date": "2026-11-17",
-            "category_label_ko": "세척밸리데이션",
-            "evidence_url": "https://www.fda.gov/media/196414/download",
-            "document_id": "fda483-196414"
-          },
-          {
-            "finding_id": "finding-aa453647775d346a125dcdcf",
-            "text_ko": "모든 제조 장비에 대한 적절한 세척 절차를 수립하지 못했다.",
-            "text_orig": "Failure to establish appropriate cleaning procedures for all manufacturing equipment.",
-            "agency": "FDA",
-            "firm_name": "Cytovance Biologics Inc.",
-            "published_date": "2026-11-17",
-            "category_label_ko": "세척밸리데이션",
-            "evidence_url": "https://www.fda.gov/media/196390/download",
-            "document_id": "fda483-196390"
-          },
-          {
-            "finding_id": "finding-9c1e8e69122c8720659c64d7",
-            "text_ko": "귀사의 세척 밸리데이션이 현재의 설비 사용 현황을 대표하지 않는다.",
-            "text_orig": "Your firm’s cleaning validation is not representative of current equipment usage.",
-            "agency": "FDA",
-            "firm_name": "Nortec Quimica S.A.",
-            "published_date": "2026-11-16",
-            "category_label_ko": "세척밸리데이션",
-            "evidence_url": "https://www.fda.gov/media/196308/download",
-            "document_id": "fda483-196308"
           }
         ]
       },
@@ -9282,8 +9282,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 47,
-        "documents": 41,
+        "findings": 46,
+        "documents": 40,
         "top_firms": [
           {
             "firm_name": "Intas Pharmaceuticals Limited",
@@ -9808,8 +9808,8 @@
     "excluded": [
       {
         "key": "process-validation/FDA",
-        "findings": 762,
-        "reason": "분류 독점(762/787=96.8%) — 부모 페이지의 복제본"
+        "findings": 769,
+        "reason": "분류 독점(769/794=96.9%) — 부모 페이지의 복제본"
       },
       {
         "key": "aseptic-sterility-assurance/EMA",

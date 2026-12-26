@@ -15,11 +15,17 @@
 'N) Failure to …' 를 세고, 그 문장으로 시작하는 공개 지적이 없으면 알린다. 추출기와 일부러 다른 규칙이다 — 같은
 정규식을 쓰면 추출기가 못 보는 항목은 점검도 못 본다(85통이 그렇게 덜 나뉘어 있었다).
 다른 업체의 글이 잘못 붙은 지적도 본다(is_foreign): 두 건이 남의 서한 아래 공개돼 있었다.
+
+[2026-12-26] 사람이 원문과 대조해 '빠진 글 없음'으로 판정한 항목은 docs/wl_item_gap_reviewed.json 에 적고 따로 센다
+(item_gap_reviewed). 판정 규칙은 그대로다. 서한·항목 번호·그 항목이 든 글(md5)이 모두 같을 때만 접으므로, 글이 바뀌거나
+사라지거나 같은 서한의 다른 항목이 빠지면 다시 알린다.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -32,6 +38,9 @@ START_OK = "ok"
 START_NOT_IN_BODY = "not_in_body"
 END_CUT = "end_cut"
 ITEM_GAP = "item_gap"
+ITEM_GAP_REVIEWED = "item_gap_reviewed"
+REVIEWED_PATH = Path(__file__).resolve().parent / "docs" / "wl_item_gap_reviewed.json"
+REVIEWED_SCHEMA = "grm-wl-item-gap-reviewed/v1"
 FOREIGN = "foreign"
 
 _PROBE_CHARS = 120
@@ -89,18 +98,23 @@ def is_foreign(full_body: str, finding_text: str) -> bool:
     return bool(body and text) and text[:_PROBE_CHARS] not in body and text[-_ITEM_PROBE_CHARS:] not in body
 
 
-def item_gaps(full_body: str, finding_texts: list[str]) -> list[int]:
-    """서한에 있는데 어느 지적의 첫머리도 아닌 위반 항목 번호(순수 함수)."""
-    body, starts = _compact(full_body), [_compact(t) for t in finding_texts]
-    gaps: list[int] = []
-    last = 0
-    first = ""
+def _items(body: str) -> list[tuple[int, str]]:
+    """서한 전문의 위반 항목 [(번호, 첫 글자들)] — 1부터 이어지는 것만."""
+    out: list[tuple[int, str]] = []
     for match in _ITEM_RE.finditer(body):
         number = int(match.group(1))
-        if number not in (1, last + 1):
-            continue
-        probe = body[match.end():match.end() + _ITEM_PROBE_CHARS]
-        first, last = first or probe, number
+        if number in (1, (out[-1][0] if out else 0) + 1):
+            out.append((number, body[match.end():match.end() + _ITEM_PROBE_CHARS]))
+    return out
+
+
+def item_gaps(full_body: str, finding_texts: list[str]) -> list[int]:
+    """서한에 있는데 어느 지적의 첫머리도 아닌 위반 항목 번호(순수 함수)."""
+    starts = [_compact(t) for t in finding_texts]
+    gaps: list[int] = []
+    first = ""
+    for number, probe in _items(_compact(full_body)):
+        first = first or probe
         if not any(s.startswith(probe) for s in starts):
             gaps.append(number)
     # 첫 항목은 짧은 도입 문장과 한 지적이어도 빠진 것이 없다. 앞이 길면 다른 위반이 함께 묶인 글이다.
@@ -109,9 +123,37 @@ def item_gaps(full_body: str, finding_texts: list[str]) -> list[int]:
     return gaps
 
 
+def load_reviewed(path: Path = REVIEWED_PATH) -> dict[tuple[str, int], str]:
+    """{(서한 번호, 항목 번호): 그 항목이 든 글의 md5}. 파일이 없거나 모양이 틀리면 ValueError."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data["schema_version"] != REVIEWED_SCHEMA:
+            raise ValueError("schema")
+        out: dict[tuple[str, int], str] = {}
+        for it in data["items"]:
+            key = (it["raw_signal_id"], it["item"])
+            if (not re.fullmatch(r"rawsig-[0-9a-f]{24}", key[0]) or type(key[1]) is not int or key[1] < 1 or key in out
+                    or not re.fullmatch(r"[0-9a-f]{32}", it["held_in_md5"]) or not it["reason"] or not it["reviewed_on"]):
+                raise ValueError("item")
+            out[key] = it["held_in_md5"]
+        return out
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f"{path.name}: {type(exc).__name__}") from None
+
+
+def is_reviewed(full_body: str, finding_texts: list[str], number: int, held_in_md5: str) -> bool:
+    """판정한 글이 그대로 있고, 어느 지적의 첫머리도 아닌 그 번호 항목이 모두 그 글 안에 있는가(순수 함수)."""
+    held = next((_compact(t) for t in finding_texts if hashlib.md5(t.encode("utf-8")).hexdigest() == held_in_md5), "")
+    starts = [_compact(t) for t in finding_texts]
+    missing = [p for n, p in _items(_compact(full_body)) if n == number and not any(s.startswith(p) for s in starts)]
+    return bool(held and missing) and all(p in held for p in missing)
+
+
 def audit(findings: list[dict[str, Any]], bodies: dict[str, Any],
-          siblings: dict[str, list[str]] | None = None) -> dict[str, Any]:
-    """findings × {raw_signal_id: 저장 본문} → 집계(순수 함수). siblings = 같은 서한의 공개 지적 글 전부."""
+          siblings: dict[str, list[str]] | None = None,
+          reviewed: dict[tuple[str, int], str] | None = None) -> dict[str, Any]:
+    """findings × {raw_signal_id: 저장 본문} → 집계(순수 함수). siblings = 같은 서한의 공개 지적 글 전부.
+    reviewed = load_reviewed() — 사람이 판정한 항목은 gap 에서 빼고 따로 싣는다."""
     counts = {START_OK: 0, START_MID: 0, START_NOT_IN_BODY: 0}
     mid: list[str] = []
     cut: list[str] = []
@@ -128,9 +170,14 @@ def audit(findings: list[dict[str, Any]], bodies: dict[str, Any],
         if end_is_cut(body, text):
             cut.append(str(row.get("finding_id") or ""))
     gaps = {rid: found for rid, texts in (siblings or {}).items() if (found := item_gaps(bodies.get(rid, ""), texts))}
+    known = {rid: [n for n in found if (md5 := (reviewed or {}).get((rid, n)))
+                   and is_reviewed(bodies.get(rid, ""), siblings[rid], n, md5)] for rid, found in gaps.items()}
+    gaps = {rid: left for rid, found in gaps.items() if (left := [n for n in found if n not in known[rid]])}
+    label = lambda by: [f"{rid} {'·'.join(map(str, by[rid]))}번" for rid in sorted(by) if by[rid]]  # noqa: E731
     return {"checked": len(findings), **counts, "mid_ids": sorted(mid), END_CUT: len(cut), "cut_ids": sorted(cut),
             FOREIGN: len(foreign), "foreign_ids": sorted(foreign),
-            ITEM_GAP: len(gaps), "gap_ids": [f"{rid} {'·'.join(map(str, gaps[rid]))}번" for rid in sorted(gaps)]}
+            ITEM_GAP: len(gaps), "gap_ids": label(gaps),
+            ITEM_GAP_REVIEWED: sum(map(bool, known.values())), "gap_reviewed_ids": label(known)}
 
 
 def _get(base_url: str, key: str, table: str, params: dict[str, str], timeout: int) -> tuple[list[dict[str, Any]], str]:
@@ -188,4 +235,4 @@ def fetch_recent(base_url: str, key: str, *, since_iso: str, timeout: int = 30,
     return findings, bodies, siblings, ""
 
 
-__all__ = ["END_CUT", "FOREIGN", "ITEM_GAP", "START_MID", "START_NOT_IN_BODY", "START_OK", "audit", "end_is_cut", "fetch_recent", "is_foreign", "item_gaps", "start_kind"]
+__all__ = ["END_CUT", "FOREIGN", "ITEM_GAP", "ITEM_GAP_REVIEWED", "START_MID", "START_NOT_IN_BODY", "START_OK", "audit", "end_is_cut", "fetch_recent", "is_foreign", "is_reviewed", "item_gaps", "load_reviewed", "start_kind"]

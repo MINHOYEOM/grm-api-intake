@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import findings_backlog_monitor as mon
@@ -127,6 +130,61 @@ class ItemGapTest(unittest.TestCase):
             self.assertEqual(w.item_gaps(text, []), [], text)
 
 
+class ReviewedGapTest(unittest.TestCase):
+    """사람이 판정한 항목만, 판정한 글이 그대로일 때만 접는다. 새 누락은 그대로 잡힌다."""
+    RID = "rawsig-" + "a" * 24
+    ONE, TWO, THREE = ItemGapTest.ONE, ItemGapTest.TWO, "Your firm failed to keep complete laboratory records for each batch (21 CFR 211.194)."
+    INTRO = "FDA collected samples of your drug products and found microbial contamination in each lot. " * 6
+
+    def setUp(self):
+        self.body = f"{self.INTRO}CGMP Violations 1. {self.ONE} 2. {self.TWO} 3. {self.THREE}"
+        self.held = f"{self.INTRO}CGMP Violations 1. {self.ONE}"
+        self.listed = {(self.RID, 1): hashlib.md5(self.held.encode()).hexdigest()}
+
+    def _audit(self, texts, *, body=None, rid=None, reviewed=None):
+        rid = rid or self.RID
+        out = w.audit([], {rid: body or self.body}, {rid: texts}, self.listed if reviewed is None else reviewed)
+        return out["gap_ids"], out["gap_reviewed_ids"]
+
+    def test_reviewed_item_is_counted_apart(self):
+        texts = [self.held, self.TWO, self.THREE]
+        self.assertEqual(self._audit(texts), ([], [f"{self.RID} 1번"]))
+        self.assertEqual(self._audit(texts, reviewed={}), ([f"{self.RID} 1번"], []))
+
+    def test_other_letters_and_other_items_still_alert(self):
+        other = "rawsig-" + "b" * 24
+        self.assertEqual(self._audit([self.held, self.TWO, self.THREE], rid=other), ([f"{other} 1번"], []))
+        self.assertEqual(self._audit([self.held, self.THREE]), ([f"{self.RID} 2번"], [f"{self.RID} 1번"]))
+        self.assertEqual(self._audit([self.held, f"{self.TWO} 3. {self.THREE}"]), ([f"{self.RID} 3번"], [f"{self.RID} 1번"]))
+
+    def test_alert_returns_when_the_judged_text_changes_or_goes(self):
+        for texts in ([self.TWO, self.THREE], [self.held + " More.", self.TWO, self.THREE],
+                      [f"{self.INTRO}CGMP Violations", self.TWO, self.THREE]):
+            self.assertEqual(self._audit(texts), ([f"{self.RID} 1번"], []), texts[0][-40:])
+
+    def test_alert_returns_when_the_letter_gets_a_different_or_second_item_one(self):
+        new = "Your firm failed to clean and sanitize equipment at appropriate intervals (21 CFR 211.67)."
+        for body, label in ((self.body.replace(self.ONE, new), "1번"), (f"{self.body} Drug Violations 1. {new}", "1·1번")):
+            self.assertEqual(self._audit([self.held, self.TWO, self.THREE], body=body), ([f"{self.RID} {label}"], []))
+
+    def test_repository_list_is_valid(self):
+        self.assertTrue(w.load_reviewed())
+
+    def test_broken_list_is_refused(self):
+        good = {"raw_signal_id": self.RID, "item": 1, "held_in_md5": "0" * 32, "reviewed_on": "2026-12-26", "reason": "r"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.json"
+            path.write_text(json.dumps({"schema_version": w.REVIEWED_SCHEMA, "items": [good]}), encoding="utf-8")
+            self.assertEqual(w.load_reviewed(path), {(self.RID, 1): "0" * 32})
+            for bad in ({"items": [good]}, *({"schema_version": w.REVIEWED_SCHEMA, "items": items} for items in (
+                    [dict(good, held_in_md5="")], [dict(good, item="1")], [dict(good, item=True)], [dict(good, reason="")], [good, good]))):
+                path.write_text(json.dumps(bad), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    w.load_reviewed(path)
+            with self.assertRaises(ValueError):
+                w.load_reviewed(Path(tmp) / "none.json")
+
+
 class _Resp:
     def __init__(self, rows, status=200):
         self.status_code, self._rows = status, rows
@@ -183,6 +241,13 @@ class MonitorTest(unittest.TestCase):
         self.assertIn("r 2번", breach["message"])
         self.assertEqual(seen[-1][1]["raw_signal_id"], "in.(r)")
         self.assertNotIn("review_status", seen[-1][1])
+
+    def test_unreadable_reviewed_list_is_error_and_hides_nothing(self):
+        with mock.patch.object(w, "item_gaps", return_value=[2]), \
+                mock.patch.object(w, "load_reviewed", side_effect=ValueError("x.json: KeyError")):
+            report, _ = self._run(SENT)
+        self.assertEqual(report["status"], "error")
+        self.assertIn(mon.WL_GAP_CODE, [b["code"] for b in report["breaches"]])
 
     def test_query_failure_is_error_not_green(self):
         self.assertEqual(self._run(SENT, status=500)[0]["status"], "error")

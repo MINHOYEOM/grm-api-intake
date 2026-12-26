@@ -1,0 +1,13 @@
+{
+  "schema_version": "grm-wl-item-gap-reviewed/v1",
+  "note": "원문과 대조해 빠진 글이 없다고 판정한 경고서한 항목. held_in_md5 = 그 항목이 온전히 들어 있는 공개 지적 영문의 md5. 글이 한 글자라도 바뀌거나 사라지면 다시 알린다.",
+  "items": [
+    {
+      "raw_signal_id": "rawsig-ce21e555d02f28e89958e6d4",
+      "item": 1,
+      "held_in_md5": "f3e56f8bc2805a419640c2109b1eb30a",
+      "reviewed_on": "2026-12-26",
+      "reason": "1번 항목 전체가 finding-c739d31264f8ed73af7652c4 뒷부분에 있다. 앞부분(비위생 조건 위반·검토 경위)은 다른 지적에 없어 나누지 않기로 했다."
+    }
+  ]
+}

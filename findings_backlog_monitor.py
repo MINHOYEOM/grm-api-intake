@@ -455,7 +455,8 @@ def evaluate_wl_start(audit: dict[str, Any]) -> list[dict[str, Any]]:
         more = f" 외 {len(gaps) - 5}통" if len(gaps) > 5 else ""
         out.append({"code": WL_GAP_CODE, "metric": WL_GAP_CODE.replace("-", "_"), "value": len(gaps), "threshold": 0,
                     "message": f"새 경고서한 {len(gaps)}통에서 위반 항목이 빠졌거나 앞 항목에 붙었다({', '.join(gaps[:5])}{more}). "
-                               "findings_extractors 의 항목 나누기와 판정 구간 시작(wl_body_main_start)을 확인하라."})
+                               "findings_extractors 의 항목 나누기와 판정 구간 시작(wl_body_main_start)을 확인하라. 원문과 대조해 빠진 글이 "
+                               "없으면 docs/wl_item_gap_reviewed.json 에 적는다."})
     return out
 
 
@@ -667,16 +668,22 @@ def run_monitor(
             report["status"] = "error"
             report["errors"].append(f"warning letter start query failed ({wl_err})")
             return report
-        report["wl_finding_start"] = wl_finding_start.audit(rows, bodies, siblings)
+        try:
+            reviewed = wl_finding_start.load_reviewed()
+        except ValueError as exc:     # 명단을 못 읽으면 판정한 항목도 다시 알리고, 못 읽었다는 것도 알린다
+            reviewed = {}
+            report["status"] = "error"
+            report["errors"].append(f"warning letter reviewed list unreadable ({exc})")
+        report["wl_finding_start"] = wl_finding_start.audit(rows, bodies, siblings, reviewed)
         wl_breaches = evaluate_wl_start(report["wl_finding_start"])
         if wl_breaches:
             report["breaches"] = list(report.get("breaches") or []) + wl_breaches
-            report["status"] = "failure"
+            report["status"] = "error" if report["status"] == "error" else "failure"
 
     slow = evaluate_rpc_timings(timings, near_timeout_ms=rpc_near_timeout_ms)
     if slow:
         report["breaches"] = list(report.get("breaches") or []) + slow
-        report["status"] = "failure"
+        report["status"] = "error" if report["status"] == "error" else "failure"
     return report
 
 

@@ -1027,7 +1027,7 @@ def _from_warning_letter(
     # 편지 전체가 finding 1건 -- 483 대비 정보 밀도가 완전히 달라 스캔이 불가능했다). 완전판
     # (wl_body_full 의 판정 구간 — 앞의 머리말은 지적이 아니다)이 있으면 그것을, 없으면 excerpt(1500자, 절단 감수)를 쓴다.
     full_text = _compact(main_body(raw))
-    text = full_text or _compact(raw.get("wl_body_excerpt"))
+    text = _strip_wl_page_headers(full_text or _compact(raw.get("wl_body_excerpt")), raw_signal.get("firm_name"))
     if not text:
         return []
 
@@ -1306,6 +1306,51 @@ def _wl_block_is_regulatory(full_block: str) -> bool:
         or wl_violation_signal_present(full_block)
         or wl_strong_violation_heading_present(full_block)
     )
+
+
+# [2026-12-26] 서한 PDF 의 쪽머리("업체명[, 도시] [FEI[:]] 번호 page N")가 본문 문장 사이에 낀 채 게시된 서한이 있다
+# (저장 1,446통 중 8통, 그중 5통은 지적 글에 들어갔다). 문장·항목을 나누기 전에 떼고, 저장 본문은 그대로 둔다.
+# 셋이 붙어 있을 때만 쪽머리로 본다: 그 서한의 업체명 → 주소 꼴 → 번호 + page N. 업체명이 없거나 사이에 문장이 있으면
+# 본문이 말하는 다른 공장의 FEI·문서 쪽수일 수 있어 남긴다("page 8 of 12" 도 남긴다).
+_WL_PAGE_HEADER_TAIL_RE = re.compile(
+    r"(?<![\w-])(?:FEI\b[\s:#]*|(?:MARCS-)?CMS\b[\s:#]*|WL\b[\s:#]*)?(?:\d{5,10}|\d{3}-\d{2}-\d{2,3})"
+    r",?\s+[Pp]age\s+\d{1,2}(?![\w-]|\.\d|\s+of\b)"
+)
+_WL_PAGE_HEADER_ADDRESS_RE = re.compile(r"[\s,.]*(?:(?:[A-Z0-9(&][^\s]*|of|and|de|dba)[\s,]+)*")
+_WL_PAGE_HEADER_ADDRESS_MAX = 120
+_WL_FIRM_ALIAS_RE = re.compile(r"\bd\.?/?b\.?/?a\b\.?|\ba/?k/?a\b|\bformerly\b|[()]", re.I)
+_WL_FIRM_SUFFIX_RE = re.compile(
+    r"(?:[\s,.]+(?:inc|incorporated|llc|l\.l\.c|ltd|limited|co|company|corp|corporation|pvt|private|n\.v|s\.r\.l|s\.a|gmbh))+[\s,.]*$",
+    re.I,
+)
+
+
+def _wl_firm_name_res(firm_name: Any) -> list[re.Pattern[str]]:
+    """업체명(과 dba 이름)을 띄어쓰기·구두점 차이를 무시하고 찾는 정규식들. 회사 형태(Inc. 등)는 빼고 견준다."""
+    out = []
+    for name in _WL_FIRM_ALIAS_RE.split(_compact(firm_name)):
+        chars = [c for c in _WL_FIRM_SUFFIX_RE.sub("", name) if c.isalnum()]
+        if len(chars) >= 4:
+            out.append(re.compile(r"(?<!\w)" + r"[\W_]*".join(map(re.escape, chars)) + r"(?!\w)", re.I))
+    return out
+
+
+def _strip_wl_page_headers(text: str, firm_name: Any) -> str:
+    """본문에 낀 쪽머리를 뗀다. 확실하지 않으면 그대로 둔다."""
+    names: list[re.Pattern[str]] | None = None
+    kept, position = [], 0
+    for tail in _WL_PAGE_HEADER_TAIL_RE.finditer(text):
+        if names is None:
+            names = _wl_firm_name_res(firm_name)
+        starts = [match.start() for name in names for match in name.finditer(text, position, tail.start())
+                  if tail.start() - match.end() <= _WL_PAGE_HEADER_ADDRESS_MAX
+                  and _WL_PAGE_HEADER_ADDRESS_RE.fullmatch(text, match.end(), tail.start())]
+        if starts:
+            kept.append(text[position:max(starts)].strip())
+            position = tail.end()
+    if not kept:
+        return text
+    return " ".join(part for part in (*kept, text[position:].strip()) if part)
 
 
 def _cut_wl_footer(text: str) -> str:

@@ -565,6 +565,20 @@
        ]
       },
       {
+       "id": "finding-f64cb11a7729ddacbf41aa37",
+       "doc": "87c2a9ec70e4",
+       "ag": "FDA",
+       "src": "FDA Warning Letter",
+       "firm": "3D Imaging Drug Design and Development LLC",
+       "ctry": "United States",
+       "date": "2025-12-16",
+       "text": "Your firm failed to have laboratory methods suitable for their intended use and sufficiently sensitive, specific, accurate, and reproducible (21 CFR 212.60). You failed to establish and follow adequate testing procedures for sterility testing of your sterile injectable PET drugs. For example, our investigator observed your operator performing sterility testing using poor aseptic technique, including opening sterile components outside of the ISO (b)(4) laminar flow hood before use. Also, our investigator observed your chemist vigorously shaking the sterility test sample tubes before reading the results. Shaking the sterility test sample tubes may mask the test results and may impact a person’s ability to visually detect turbidity, visible colonies, or other evidence of microorganisms. In your response, you indicate that you updated your sterility testing procedure. However, your response is inadequate because it lacks information about how you will ensure that your procedures are sufficiently detailed for operators to follow and how you will ensure that sterility testing is adequately performed. Testing is a critical control that provides assurance that your PET drug products are sterile and therefore suitable for their intended use. It is important that you follow established, appropriate procedures to ensure that your sterility testing can detect the presence of microorganisms. In response to this letter, provide: A comprehensive assessment of your laboratory practices, procedures, methods, equipment, documentation, and analyst competencies. Based on this review, provide a detailed plan to remediate and evaluate the effectiveness of your laboratory system. A comprehensive assessment of your sterility testing program, including but not limited to material flow and environmental monitoring. A comprehensive review of your sterility testing procedure relative to the expectations in the United States Pharmacopeia (USP) General Chapter <71,> Sterility Tests. Your most recent static and dynamic smoke studies performed for the laminar flow hood.",
+       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/3d-imaging-drug-design-and-development-llc-716213-12042025",
+       "cl": [
+        "21 CFR 212.60"
+       ]
+      },
+      {
        "id": "finding-2d90104d94c5980161c66d0a",
        "doc": "fda483-190196",
        "ag": "FDA",
@@ -1500,6 +1514,20 @@
         "21 CFR 1271.80",
         "21 CFR 1271.85",
         "21 CFR 1271.90"
+       ]
+      },
+      {
+       "id": "finding-83bda142496014b9d8357da5",
+       "doc": "2822025e023e",
+       "ag": "FDA",
+       "src": "FDA Warning Letter",
+       "firm": "Bio-Medical Pharmaceutical Manufacturing Corporation",
+       "ctry": "United States",
+       "date": "2026-02-10",
+       "text": "Your firm failed to establish and follow appropriate written procedures that are designed to prevent microbiological contamination of drug products purporting to be sterile and that include validation of all aseptic and sterilization processes. Your firm also failed to perform operations within specifically defined areas of adequate size and to have separate or defined areas or such other control systems necessary to prevent contamination or mix-ups in aseptic processing areas (21 CFR 211.113(b) and 211.42(c)(10)). You are a contract manufacturing organization (CMO) for an over-the-counter (OTC) (b)(4) drug product for the drug product owner, (b)(4) . You manufacture this (b)(4) drug product without adequate facility design, controls, and procedures to ensure sterility of the containers/closures and finished drug product. Your firm neither aseptically processed nor terminally sterilized your product. If (b)(4) drugs are not sterile, they pose an unacceptable risk to patients, including infection and potential for (b)(4) . During the inspection, you acknowledged you lack an adequate understanding of CGMP and the requirements for manufacturing (b)(4) drug products. Our investigators observed that your facility lacked classified cleanrooms for production, as well as ISO 5 conditions for aseptic filling and sealing. Furthermore, your manufacturing facility lacks appropriate equipment and practices, including environmental controls to ensure your (b)(4) drug product is sterile. Your drug products intended to be sterile are at risk of contamination due to the insanitary conditions observed at your facility. This includes the condition of the production tank, filling lines lying on an unclean floor made of a rough, porous surface (e.g., concrete) in an open area, lack of appropriate sanitary fittings, and the general overall poor conditions of the facility for manufacturing drug products intended to be sterile. Additionally, investigators observed stagnant (b)(4) in contact with distribution and sampling equipment, including hoses that dispense (b)(4) used for drug product formulation. Your response is inadequate because you do not provide an adequate plan for corrective action and preventive action (CAPA) for manufacturing (b)(4) drug products intended to be sterile. Your response lacks an appropriate action plan to ensure sterility of the product. Sterilization, aseptic filling, and closing operations must all be appropriately designed, qualified, and executed under appropriate conditions, including filling and sealing in a high-quality clean environment. It should also be noted that, whenever feasible, terminal sterilization should be used to render products sterile. See FDA’s guidance document Sterile Drug Products Produced by Aseptic Processing—Current Good Manufacturing Practice to help you meet the CGMP requirements when manufacturing sterile drugs using aseptic processing at https://www.fda.gov/media/71026/download. In response to this letter, provide: Comprehensive risk assessment of all contamination hazards with respect to your aseptic processes, equipment, and facilities, including an independent assessment that includes, but is not limited to: o All human interactions within the ISO 5 area o Equipment placement and ergonomics o Air quality in the ISO 5 area and surrounding room o Facility layout o Personnel Flows and Material Flows (throughout all rooms used to conduct and support sterile operations) A detailed remediation plan with timelines to address the findings of the contamination hazards risk assessment. Describe specific tangible improvements to be made to aseptic processing operation design and control. An assessment of the potential for terminal sterilization of your (b)(4) drug products.",
+       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bio-medical-pharmaceutical-manufacturing-corporation-719654-02052026",
+       "cl": [
+        "21 CFR 211.113"
        ]
       },
       {
@@ -2566,6 +2594,20 @@
        "cl": []
       },
       {
+       "id": "finding-8fb7713ff6f7d7ec050d418e",
+       "doc": "50b18920a698",
+       "ag": "FDA",
+       "src": "FDA Warning Letter",
+       "firm": "Medical Products Laboratories, Inc.",
+       "ctry": "United States",
+       "date": "2026-04-14",
+       "text": "Your firm failed to establish and follow appropriate written procedures, designed to prevent objectionable microorganisms in drug products not required to be sterile (21 CFR 211.113(a)). Microbiological Results in Finished Drug Product and (b)(4) Samples Your firm manufactures prescription and over-the-counter (OTC) drug products for (b)(4) administration. You failed to adequately establish and follow procedures to prevent contamination with objectionable microorganisms. For example, you used an unvalidated (b)(4) treatment protocol on filled drug product batches in an attempt to reduce microbiological content. Your laboratory reported gross microbiological contamination on plates for both total aerobic microbiological count (TAMC) and total yeast and mold count (TYMC) tests in the following non-sterile finished drug products for (b)(4) administration: (b)(4) lot (b)(4) (TAMC: too numerous to count (TNTC) and TYMC: TNTC) (b)(4) lot (b)(4) (TAMC: TNTC and TYMC: TNTC) (b)(4) lot (b)(4) (TAMC: TNTC and TYMC: (b)(4) colony forming units (CFU) per gram) Your investigation of the failing results in (b)(4) lot (b)(4) concluded that contamination was from the (b)(4) component, recovered from a mixture of this component with (b)(4) . However, your investigation failed to consider out-of-limit (OOL) microbiological recoveries from your (b)(4) system. You subsequently released drug products based on results from (b)(4) treatment resampling. Your corrective action and preventive action (CAPA) in response to the microbiological contamination included revising the drug product formulation to increase (b)(4) content. (b)(4) are not a substitute for a comprehensive approach to preventing objectionable microorganisms from contaminating your drug products and cannot be relied on to reduce in-process bioburden during manufacturing. We note that on (b)(4) , you issued a voluntary recall of (b)(4) , lots (b)(4) , due to microbiological contamination. Your response commits to revising your procedures to no longer allow (b)(4) treatment to rework batches after failing microbiological results and to place a reworked batch on real-time stability. You also include a risk assessment which concludes there is no health risk for two failing lots. Your response is inadequate in that your risk assessment does not extend to all drug products where (b)(4) treatment was attempted, nor does your response provide your plans for addressing product quality and patient safety risks for lots on which you used (b)(4) treatment or product you released after failing microbiological results. Moreover, your response does not address whether additional bacterial species were present, nor did you provide evidence supporting your claims that growth on total yeast and mold plates was solely bacterial. This adverse pattern of microbiological contamination in your drug products demonstrates a significant failure to adhere to CGMP. Unresolved manufacturing and quality problems can pose a significant hazard to patients. In response to this letter, provide: A comprehensive, independent assessment of the design and control of your firm’s manufacturing operations, with a detailed and thorough review of all microbiological hazards. A detailed risk assessment addressing the hazards posed by distributing drug products with potentially objectionable contamination. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls. Complete investigations into all batches with potential objectionable microbiological contamination or a failing microbiological result (whether or not later invalidated). The investigations should detail your findings regarding the root causes of the contamination. Appropriate microbiological batch release specifications (i.e., total counts, identification of bioburden to detect objectionable microbes) for each of your drug products. A summary of results from testing retain samples of all drug product batches of which you have received failing, out-of-specification (OOS), OOL or out-of-trend (OOT) microbiological test results. Also provide test results of retains during periods when your (b)(4) system was not operating under a state of control. You should test microbiological quality (total counts and identification of bioburden to detect any objectionable microbes) of each batch. If testing yields any failing, OOS or OOL result, indicate the corrective actions you will take, including notifying customers and initiating recalls. A comprehensive remediation plan for the design, control, and maintenance of the (b)(4) system. o Provide a comprehensive evaluation of vulnerabilities of (b)(4) system design and control, and summarize all deficiencies found in the system. The summary should, at minimum, describe various system characteristics that were assessed for adequacy (system temperature, materials of construction, slope, any identified dead-legs, any stagnant locations, any unsanitary fittings, flow velocity, etc.) Your total microbiological count limits to monitor whether this system is producing (b)(4) suitable for the intended uses for each of your products. A detailed risk assessment addressing the potential effects of the observed (b)(4) system failures on the quality of all drug product lots currently within expiry. Specify actions that you will take in response to the risk assessment, such as customer notifications and product recalls.",
+       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medical-products-laboratories-inc-721916-04092026",
+       "cl": [
+        "21 CFR 211.113"
+       ]
+      },
+      {
        "id": "finding-6d2539e8c7f5a84778794169",
        "doc": "184408",
        "ag": "EMA",
@@ -3611,6 +3653,18 @@
        "date": "2026-05-15",
        "text": "Aseptic processing ai·eas are deficient regarding the system for monitoring environmental conditions.",
        "url": "https://www.fda.gov/media/192522/download",
+       "cl": []
+      },
+      {
+       "id": "finding-4300a66c1f0ee3c9d8d47408",
+       "doc": "5d33e5c1dcbe",
+       "ag": "FDA",
+       "src": "FDA Warning Letter",
+       "firm": "Harbin Jixianglong Biotech Co., Ltd.",
+       "ctry": "China",
+       "date": "2026-05-19",
+       "text": "Failure to ensure that water used in the (b)(4) manufacturing steps of a non-sterile API intended for a sterile drug product is monitored and controlled for total microbial counts, objectionable organisms, and endotoxins. You manufacture GLP-1 APIs that were imported into the United States. These GLP-1 APIs are intended for use in sterile injectable drug products. Your firm failed to ensure that the (b)(4) water you used in the (b)(4) manufacturing steps of your APIs was suitable for its intended use. For example, your non-sterile semaglutide and tirzepatide API are intended for sterile injectable drug products, and your (b)(4) water system has not been evaluated for the absence of objectionable microorganisms. There is no indication that your (b)(4) water was tested for endotoxin during manufacturing processing. Furthermore, you failed to conduct sampling and microbial testing of the (b)(4) water you manually transported and stored for use in the (b)(4) manufacturing process of your APIs. (b)(4) water must be suitable for its intended use and routinely tested to ensure ongoing conformance with appropriate chemical and microbiological attributes. Routine and representative monitoring of microbial counts and identification of contamination in the system and at the point of use are integral to maintaining a state of control and the suitability of water used in manufacturing operations. In your response, you acknowledge your failure to perform a risk assessment of objectionable microorganisms and your resulting failure to evaluate the requirements for controlling objectionable microorganisms in your (b)(4) water system. You commit to establishing a microbial identification strategy and to adding E. coli testing for both the (b)(4) water system monitoring and to the API specification. Your response is inadequate. You did not include monitoring of additional objectional organisms as required by the United States Pharmacopeia (USP) monograph for (b)(4) water. In response to this letter, provide: Your commitment to routinely monitor and control endotoxins in your (b)(4) water to ensure its suitability for API intended for sterile drug products. Include alert/action limits, test methods, water analysis frequency, and diagrams of the water system, and location of all sampling points. The identification and assessment of all other aspects of the manufacturing process (e.g., input materials, holding times, equipment quality) that can contribute endotoxin to your APIs that may be used in parenteral manufacturing. A procedure for your water system monitoring that specifies routine microbial testing of water to ensure its acceptability for use in each lot of API produced by your firm. The current action/alert limits for total counts and objectionable organisms used for your (b)(4) water system. Ensure that the total count limits for your (b)(4) water are appropriately stringent in view of the intended use of each of the products produced by your firm. A procedure governing your program for ongoing control, maintenance, and monitoring that ensures the remediated system consistently produces water that meets (b)(4) Water USP monograph specifications, USP monograph tests for specified microorganisms, and appropriate microbial limits. Water analysis test results for a period of six months, obtained after implementation of additional testing including, but not limited to, sampling procedures and results for total microbial counts, objectionable organisms, and endotoxins.",
+       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/harbin-jixianglong-biotech-co-ltd-723330-05012026",
        "cl": []
       },
       {
@@ -7053,6 +7107,20 @@
        "cl": []
       },
       {
+       "id": "finding-e0537fd7c3082ce09fbfdc52",
+       "doc": "e68818062d22",
+       "ag": "FDA",
+       "src": "FDA Warning Letter",
+       "firm": "Rohto Pharmaceutical Co., Ltd.",
+       "ctry": "Japan",
+       "date": "2026-10-20",
+       "text": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192). Your firm failed to adequately investigate out-of-limit 100% visual inspection findings for two batches of sterile ophthalmic drug products that exceeded the (b)(4) % total reject limit. Rather than conducting a full 100% re-inspection, only (b)(4) units per batch were re-inspected, and the investigations did not characterize the nature, composition, or source of the particles. Both batches were released and shipped to the U.S. market without determining whether the particles were intrinsic, extrinsic, or inherent. Ophthalmic products operations should be designed to prevent particle contamination and to protect consumers from the risk of instilling potentially harmful particles into the eye. In addition, when categorizing any visible particles, extrinsic or foreign matter should receive special attention, as it may indicate possible microbial contamination. Microbes introduced directly into the eye can pose a serious risk to consumers. Irreversible damage, including partial vision loss or blindness, can occur and, in some cases, may progress to life-threatening systemic infection. In your response, you acknowledge that your investigations were inadequate and that samples sent to an external laboratory for Fourier-Transform Infrared spectroscopic analysis could not conclusively determine the composition or source of the particles. While you identified a statistical correlation between high reject rates lots and a specific (b)(4) container supplier, the particle source(s) was not confirmed through analytical testing. Your response is inadequate. The identification of particles and their sources remained inconclusive and incomplete at the time of your initial response. Your response also did not address your decision to release batches despite your significant adverse quality defect trends. A substantial number of consumer complaints have been received since 2019, including reports of leakage, burning and stinging sensation, worsening eye redness, blurry vision, and reports of foreign matter or “floating matter.” Your firm recorded \"no need\" or “NA” for corrective action for those customer complaints. In response to this letter, provide: A comprehensive, independent assessment of your overall system for investigating deviations, discrepancies, complaints, out-of-specification results, out-of-limit results, and failures. Provide a detailed action plan to remediate this system. Your action plan should include, but not be limited to, significant improvements in investigation competencies, scope determination, root cause evaluation, CAPA effectiveness, QU oversight, and written procedures. Address how your firm will ensure all phases of investigations are appropriately conducted. A comprehensive, independent assessment and remediation plan for your visual inspection program to ensure compliance with CGMP. The assessment and remediation should include, but not be limited to, the following: o Implementing enhancements to your 100% visible inspection program, including defining critical, major, and minor defects and the individual defect limits for drug products. o Ensuring adequate methods, equipment, and personnel qualifications to reproducibly detect visible particulates, including particulates historically found in your operation. o Conducting rigorous qualification studies to ensure your (b)(4) visible particulate inspection systems consistently and reproducibly detect the variety of visible particulates encountered in your drug products. o Implementing destructive testing and other advanced technologies (e.g., (b)(4) ) as appropriate, with statistically significant sample sizes, for drug products that are difficult to inspect (e.g., (b)(4) containers). o Incorporating product-specific knowledge, process experience, deviation investigation analysis, recall/complaint data, and quality risk management to improve the visual inspection program. o Remediating your visual inspection program, including establishing new written procedures, equipment, and methods. Include a summary of the review and recommendations made by your independent consultant. The following are violations identified during our review. As a reminder, this is not an all-inclusive list of violations that may exist in connection with your products or operations.",
+       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/rohto-pharmaceutical-co-ltd-733215-10142026",
+       "cl": [
+        "21 CFR 211.192"
+       ]
+      },
+      {
        "id": "finding-e5bba7aee6d708d14e2f4b21",
        "doc": "fda483-195278",
        "ag": "FDA",
@@ -9413,6 +9481,20 @@
        ]
       },
       {
+       "id": "finding-0b54b2d8bb2b6a7cbffbb27f",
+       "doc": "fda483-196514",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Par Sterile Products LLC",
+       "ctry": "USA",
+       "date": "2026-11-24",
+       "text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+       "url": "https://www.fda.gov/media/196514/download",
+       "cl": [
+        "21 CFR 211.42"
+       ]
+      },
+      {
        "id": "finding-1e70f0d2cbd2cde2bc42078d",
        "doc": "fda483-196480",
        "ag": "FDA",
@@ -9449,6 +9531,34 @@
        "cl": []
       },
       {
+       "id": "finding-7ae1263645325c0689954d00",
+       "doc": "fda483-196514",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Par Sterile Products LLC",
+       "ctry": "USA",
+       "date": "2026-11-24",
+       "text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+       "url": "https://www.fda.gov/media/196514/download",
+       "cl": [
+        "21 CFR 211.42"
+       ]
+      },
+      {
+       "id": "finding-950882bddbfa56e806ea568c",
+       "doc": "fda483-196514",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Par Sterile Products LLC",
+       "ctry": "USA",
+       "date": "2026-11-24",
+       "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic process.",
+       "url": "https://www.fda.gov/media/196514/download",
+       "cl": [
+        "21 CFR 211.113"
+       ]
+      },
+      {
        "id": "finding-a660bbe96644e2a24cc0fb3b",
        "doc": "fda483-196511",
        "ag": "FDA",
@@ -9458,6 +9568,34 @@
        "date": "2026-11-24",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not followed.",
        "url": "https://www.fda.gov/media/196511/download",
+       "cl": [
+        "21 CFR 211.113"
+       ]
+      },
+      {
+       "id": "finding-acc3d15a64c5e0d57435d34a",
+       "doc": "fda483-196514",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Par Sterile Products LLC",
+       "ctry": "USA",
+       "date": "2026-11-24",
+       "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established or followed.",
+       "url": "https://www.fda.gov/media/196514/download",
+       "cl": [
+        "21 CFR 211.113"
+       ]
+      },
+      {
+       "id": "finding-e8e2aeb6b2326101a264c399",
+       "doc": "fda483-196513",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Par Sterile Products LLC",
+       "ctry": "USA",
+       "date": "2026-11-24",
+       "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established.",
+       "url": "https://www.fda.gov/media/196513/download",
        "cl": [
         "21 CFR 211.113"
        ]
@@ -9530,6 +9668,20 @@
        "url": "https://www.fda.gov/media/196551/download",
        "cl": [
         "21 CFR 211.113"
+       ]
+      },
+      {
+       "id": "finding-7728dd8054e814957ff31cf9",
+       "doc": "fda483-196546",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Eriochem SA",
+       "ctry": "Argentina",
+       "date": "2026-11-27",
+       "text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+       "url": "https://www.fda.gov/media/196546/download",
+       "cl": [
+        "21 CFR 211.42"
        ]
       },
       {

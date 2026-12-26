@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T14:37:39Z",
+ "generated_at": "2026-12-26T14:39:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51962407045,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-26T14:38:34Z",
+    "updatedAt": "2026-12-26T14:38:44Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 요구 목록의 원문 글머리표 'o' 를 글자 대신 안쪽 목록 줄로 (#2730)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962407045"
+   },
+   {
+    "databaseId": 51962392451,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-26T14:38:26Z",
+    "updatedAt": "2026-12-26T14:38:36Z",
+    "headBranch": "main",
+    "displayTitle": "EU GMP Annex 11·15·16 용어 정의의 표제를 굵게 (#2729)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962392451"
+   },
+   {
     "databaseId": 51961936580,
     "status": "in_progress",
     "conclusion": "",
@@ -260,28 +282,6 @@
     "headBranch": "fix/wl-sub-bullets-1226",
     "displayTitle": "경고서한 요구 목록의 글머리표 'o' 를 목록 줄로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959499303"
-   },
-   {
-    "databaseId": 51959468303,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T14:13:04Z",
-    "updatedAt": "2026-12-26T14:18:08Z",
-    "headBranch": "fix/clause-term-heads-1226",
-    "displayTitle": "EU GMP 용어 정의 조항의 표제를 굵게",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959468303"
-   },
-   {
-    "databaseId": 51958550648,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T14:05:12Z",
-    "updatedAt": "2026-12-26T14:16:50Z",
-    "headBranch": "main",
-    "displayTitle": "관리 화면 방문표: 뺀 날도 숫자를 같은 칸에 (#2725)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51958550648"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51962413633,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T14:38:38Z",
+    "updatedAt": "2026-12-26T14:39:02Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962413633"
+   },
+   {
     "databaseId": 51962238738,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51942001868"
-   },
-   {
-    "databaseId": 51939629030,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T11:13:55Z",
-    "updatedAt": "2026-12-26T11:14:20Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51939629030"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 51962309288,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-26T14:37:41Z",
-    "updatedAt": "2026-12-26T14:37:41Z",
+    "updatedAt": "2026-12-26T14:38:55Z",
     "headBranch": "main",
     "displayTitle": "회신 안내 빼기: 남은 4건이 적용되게 묶음 이름을 뒤 순서로 (#2731)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962309288"

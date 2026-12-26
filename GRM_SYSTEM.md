@@ -625,6 +625,7 @@ grm-api-intake/
 ├─ ci_network_guard.py              # CI·로컬 시험의 외부 네트워크 차단 가드
 ├─ ci_gate.py                      # 자동 PR 의 CI 기다림 — 같은 커밋의 pull_request 실행이 있으면 재사용하고 없을 때만 dispatch(이중 실행 방지)
 ├─ ci_inherit.py                   # main CI 이어받기 판정 — 머지된 tree 가 PR 검사에서 24시간 안에 전부 초록이던 것과 같을 때만 샤드를 건너뛴다(확인이 안 되면 전부 돌림)
+├─ site_country_evidence.py        # 원문(경고서한 제조소 주소·483 서식 주소 칸)에서 제조소 나라 읽기(순수 함수)
 ├─ ci_slot_wait.py                 # push 전 PR CI 자리 및 수집 시간 창 확인
 ├─ pr_merge_plan.py                 # 열린 PR 머지 순서·파일 겹침 예측(읽기 전용)
 ├─ audit_483_inspector_blanks.py    # FDA 483 실사관 빈칸 사유 판정(dry)
@@ -648,7 +649,7 @@ grm-api-intake/
 ├─ findings_category_fix.py       # 원문을 읽고 정한 명단대로만 경고서한 지적 분류 변경 — 한 행이라도 명단과 다르면 쓰지 않음, --reverse 로 되돌림(mode=category)
 ├─ wl_body_text.py                # WL 저장 본문에서 판정 구간 읽기(머리말은 저장하되 위반항목·등급·지적·심층입력은 `wl_body_main_start` 뒤만 — 공개 범위 트리거도 migration 200 으로 같은 구간)
 ├─ findings_supersede_notice.py   # 옛 경고서한 지적의 숨김 후보를 이슈 하나로 알림(읽기만 · grm-fda483-ocr-recovery.yml 예약)
-├─ wl_reextract.py                # 본문 그대로인 WL 서한을 수리된 추출기로 다시 쪼개 raw_body_followup 으로 넣기·대체됨(미리보기 기본, 대상은 옛/새 추출 차이로 확정). 번호 항목 뒤 의약품 위반 절 가르기 시험은 tests/test_wl_drug_section_1225.py
+├─ wl_reextract.py                # 본문 그대로인 WL 서한을 수리된 추출기로 다시 쪼개 raw_body_followup 으로 넣기·대체됨(미리보기 기본, 대상은 옛/새 추출 차이로 확정). 번호 항목 뒤 의약품 위반 절 가르기 시험은 tests/test_wl_drug_section_1225.py, 앞 비위생 환경 절은 test_wl_insanitary_section_1226.py
 ├─ collect_fda_import_alert.py     # FDA 수입경보 66-40·66-41 Red List 스냅샷 수집기(독립 경로, 수집 꺼짐·재설계 중, 132)
 ├─ import_alert_candidates.py      # [수입경보] 새 등재·재등재·새 공장 → 주간 브리프 후보(raw_signals + intake_queue). 국내 Tier 3·해외 Tier 2, 적재(collect_fda_import_alert) 성공 직후 최근 14일 사건을 보냄
 ├─ fda_import_alert_relay.py       # 수입경보 PC 중계 — 러너에서 FDA accessdata가 막혀(404) 한국 PC에서 받아 올린다(워크플로 cron 꺼짐)

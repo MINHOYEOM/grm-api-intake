@@ -55,6 +55,7 @@ from urllib.parse import urlencode, urljoin
 
 import grm_findings as gf
 import intake_exclusion as _xl
+from site_country_evidence import form_483_country
 from grm_taxonomy import (
     is_out_of_scope_483,
     is_out_of_scope_483_establishment,
@@ -4322,7 +4323,8 @@ def _to_item(nrow: dict[str, str], excerpt: str,
     tier = _signal_tier(record_type, establishment_type, excerpt)
     type_or_class = TYPE_FDA_483 if record_type == RECORD_TYPE_483 else TYPE_FDA_EIR
     pdf_url = _pdf_url(media_id)
-    site_country = _site_country(country, state)
+    # 목록의 State·Country 칸이 비는 483 이 있다 — 그때만 서식의 업체 주소 칸을 읽는다(2026-12-26).
+    site_country = _site_country(country, state) or form_483_country(body_full)
 
     raw_payload: dict[str, Any] = {
         "channel": "fda-483",

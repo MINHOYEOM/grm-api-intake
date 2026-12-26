@@ -109,6 +109,7 @@ def rebuild_wl_item(raw: dict[str, Any], *, excerpt: tuple[str, str] | None = No
         issuing_office=_s("issuing_office"), subject=_s("subject"), wl_href=_s("url"),
         office_verdict=_s("office_gate_verdict"), excerpt=excerpt, full=full,
         record_tier=record_tier, recipient_country=_s("recipient_country"),
+        facility_country=_s("facility_country") if "facility_country" in raw else None,
     )
 
 

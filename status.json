@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T23:08:53Z",
+ "generated_at": "2026-12-26T01:46:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51878721055,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T01:39:05Z",
+    "updatedAt": "2026-12-26T01:46:15Z",
+    "headBranch": "automation/findings-docs-auto-51877519571",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51878721055"
+   },
+   {
+    "databaseId": 51877569629,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T01:28:20Z",
+    "updatedAt": "2026-12-26T01:35:06Z",
+    "headBranch": "claude/test-tmp-sweep-1226",
+    "displayTitle": "시험 임시 폴더: 강제 종료로 남은 grmweb_* 를 12시간 뒤 치우고, 정상 종료면 반드시 지운다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51877569629"
+   },
+   {
     "databaseId": 51849634506,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2682)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51846788436"
-   },
-   {
-    "databaseId": 51844518944,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-25T20:36:15Z",
-    "updatedAt": "2026-12-25T20:41:29Z",
-    "headBranch": "automation/findings-facets-auto-51843705237",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51844518944"
-   },
-   {
-    "databaseId": 51843660916,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-25T20:29:09Z",
-    "updatedAt": "2026-12-25T20:37:47Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2680)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51843660916"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -457,59 +457,59 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
-    "databaseId": 51838052902,
+    "databaseId": 51876785474,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-25T19:41:26Z",
-    "updatedAt": "2026-12-25T19:42:01Z",
+    "createdAt": "2026-12-26T01:21:02Z",
+    "updatedAt": "2026-12-26T01:22:11Z",
     "headBranch": "main",
-    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-26 (#2673)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51838052902"
+    "displayTitle": "경고서한 2차 15통: 새 글 28건 국문 (#2690)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876785474"
    },
    {
-    "databaseId": 51836658858,
+    "databaseId": 51876603474,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-25T19:29:42Z",
-    "updatedAt": "2026-12-25T19:32:17Z",
+    "createdAt": "2026-12-26T01:19:25Z",
+    "updatedAt": "2026-12-26T01:21:27Z",
     "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 미승인 신약·허위표시 절 222건 국문 (#2671)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51836658858"
+    "displayTitle": "data(483): 빠진 관찰 177건 국문(입력 적용 뒤) (#2658)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876603474"
    },
    {
-    "databaseId": 51803930849,
+    "databaseId": 51876180754,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-25T15:02:44Z",
-    "updatedAt": "2026-12-25T15:03:37Z",
+    "createdAt": "2026-12-26T01:15:37Z",
+    "updatedAt": "2026-12-26T01:16:10Z",
     "headBranch": "main",
-    "displayTitle": "data(findings): 경고서한 1차 47건 국문 (대표 확인 전 합치지 않음) (#2663)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51803930849"
+    "displayTitle": "data(483): 빠진 관찰 4건 국문(입력 적용 뒤) (#2650)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876180754"
    },
    {
-    "databaseId": 51703927510,
+    "databaseId": 51875737744,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-25T01:44:27Z",
-    "updatedAt": "2026-12-25T01:46:29Z",
+    "createdAt": "2026-12-26T01:11:43Z",
+    "updatedAt": "2026-12-26T01:12:35Z",
     "headBranch": "main",
-    "displayTitle": "483: 빠진 관찰 135건의 표제 국문 (#2622)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51703927510"
+    "displayTitle": "483: 빠진 관찰 62건의 표제·상세 국문 (입력 PR 적용 뒤에 합침) (#2639)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51875737744"
    },
    {
-    "databaseId": 51695362986,
+    "databaseId": 51875144323,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-25T00:38:11Z",
-    "updatedAt": "2026-12-25T00:40:52Z",
+    "createdAt": "2026-12-26T01:06:25Z",
+    "updatedAt": "2026-12-26T01:07:04Z",
     "headBranch": "main",
-    "displayTitle": "경고서한 4통의 빠진 지적 7건 국문 (#2613)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51695362986"
+    "displayTitle": "data(483): 새로 갈라낸 관찰 2건과 앞 관찰 1건의 국문 (#2633)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51875144323"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

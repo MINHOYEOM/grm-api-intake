@@ -402,8 +402,14 @@ class RumAnomalyFilter139(unittest.TestCase):
     def test_admin_reads_clean_views(self):
         js = (WEB_DIR / "assets" / "admin.js").read_text(encoding="utf-8")
         for t in ("rum_daily", "rum_referrer_daily", "rum_path_daily"):
-            self.assertNotIn(f'from("{t}")', js)
             self.assertIn(f'from("{t}_clean")', js)
+        self.assertNotIn('from("rum_path_daily")', js)
+        # [12-26 대표] 뺀 날도 표에 숫자를 넣는다 — 원본은 그 날들만 읽고, 그 밖의 읽기는 여전히 막는다.
+        for t in ("rum_daily", "rum_referrer_daily"):
+            reads = [line for line in js.splitlines() if f'from("{t}")' in line]
+            self.assertEqual(len(reads), 1, t)
+            self.assertIn('.in("snap_date", days)', reads[0])
+        self.assertIn('var days = ((res[3].data || {}).excluded_days || [])', js)
 
     def test_daily_report_says_what_was_excluded(self):
         anom = {"excluded_days": [{"date": "2026-11-01", "visits": 4085, "baseline": 56.5}],

@@ -68,7 +68,7 @@ jobs:
   link:
     name: Link new findings into the knowledge graph
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20  # [12-26] 유사 지적 단계가 쉬어 가며 돌아 8분(수동 백필 10분)까지 쓴다
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

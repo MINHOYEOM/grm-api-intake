@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T09:14:43Z",
+ "generated_at": "2026-12-26T09:20:08Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51926707991,
+    "databaseId": 51927283243,
     "status": "in_progress",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-26T09:19:22Z",
+    "updatedAt": "2026-12-26T09:19:38Z",
+    "headBranch": "main",
+    "displayTitle": "feat(db): 216 방문 통계에서 같은 봇을 두 번 빼지 않는다(파일만, 미적용) (#2713)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927283243"
+   },
+   {
+    "databaseId": 51927244288,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-26T09:19:00Z",
+    "updatedAt": "2026-12-26T09:19:31Z",
+    "headBranch": "main",
+    "displayTitle": "fix(admin): 자동 접속으로 뺀 날을 방문 표·성장 일보에 남기고 두 번 뺀 방문을 되돌린다 (#2712)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927244288"
+   },
+   {
+    "databaseId": 51926707991,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-26T09:14:02Z",
-    "updatedAt": "2026-12-26T09:14:09Z",
+    "updatedAt": "2026-12-26T09:18:54Z",
     "headBranch": "automation/findings-facets-auto-51925856555",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51926707991"
@@ -260,28 +282,6 @@
     "headBranch": "claude/rum-excess-merge-216",
     "displayTitle": "feat(db): 216 방문 통계에서 같은 봇을 두 번 빼지 않는다 (파일만, 운영 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51924578098"
-   },
-   {
-    "databaseId": 51924302899,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T08:51:36Z",
-    "updatedAt": "2026-12-26T08:58:10Z",
-    "headBranch": "claude/rum-excluded-days-1226",
-    "displayTitle": "fix(admin): 자동 접속으로 뺀 날을 방문 표에 남기고 두 번 뺀 방문을 되돌린다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51924302899"
-   },
-   {
-    "databaseId": 51924255692,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T08:51:10Z",
-    "updatedAt": "2026-12-26T08:57:25Z",
-    "headBranch": "automation/findings-docs-auto-51923113558",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51924255692"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51927301009,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T09:19:32Z",
+    "updatedAt": "2026-12-26T09:19:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927301009"
+   },
+   {
     "databaseId": 51926700454,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51897576550"
-   },
-   {
-    "databaseId": 51896915480,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T04:29:52Z",
-    "updatedAt": "2026-12-26T04:30:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51896915480"
    }
   ],
   "grm-findings-translate-apply.yml": [

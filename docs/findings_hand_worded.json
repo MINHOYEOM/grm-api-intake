@@ -1,0 +1,18 @@
+{
+  "schema_version": "grm-findings-hand-worded/v1",
+  "note": "표기를 사람이 정한 글. 자동 작업이 원문 표기로 덮거나 다시 넣지 않는다. 번호만 적는다.",
+  "items": [
+    {"raw_signal_id": "rawsig-096851e1a168ddf2f84c42b9", "finding_id": "finding-0c628970aa8f6b332393bc47"},
+    {"raw_signal_id": "rawsig-1358092c26d0236abc89ef4a", "finding_id": "finding-8785f220eb2603d58e92e15a"},
+    {"raw_signal_id": "rawsig-1cb107e334485999152bba90", "finding_id": "finding-7f3d3ab8e6dff4becc2f5eb6"},
+    {"raw_signal_id": "rawsig-32cbe4b421b8b776725e6b49", "finding_id": "finding-4ba050ab8b2f74a4975f4ef0"},
+    {"raw_signal_id": "rawsig-74c1fc8f34b14c99dc95ed0f", "finding_id": "finding-2dc874253e9a31a6677edd13"},
+    {"raw_signal_id": "rawsig-805cc29d730d8b3be69efcc4", "finding_id": "finding-69a41934d044b154d0e63ae5"},
+    {"raw_signal_id": "rawsig-b8cd3323aab2388025d7c2ea", "finding_id": "finding-07980a16cc6cd0b22370bedd"},
+    {"raw_signal_id": "rawsig-cab5905c6e4cf0d2942facbd", "finding_id": "finding-a43a4990fb0260d45e68a206"},
+    {"raw_signal_id": "rawsig-cd3a5514ae262156732bfb06", "finding_id": "finding-3164bac0644e86a5837d0e9d"},
+    {"raw_signal_id": "rawsig-e83e09bf331ce5059980534d", "finding_id": "finding-d19c617519f8485175e55b0a"},
+    {"raw_signal_id": "rawsig-e894e86254014b9b98d04cbb", "finding_id": "finding-891a4a8bcb5f2c2a3e3d7b18"},
+    {"raw_signal_id": "rawsig-ec739de93fb089f104da0b94", "finding_id": "finding-9648cfbdd087a5310b406990"}
+  ]
+}

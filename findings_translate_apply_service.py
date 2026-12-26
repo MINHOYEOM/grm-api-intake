@@ -68,6 +68,7 @@ from typing import Any
 
 import requests
 
+import findings_hand_worded
 from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 
@@ -323,6 +324,10 @@ def _apply_one_finding(
     # unchanged 로 끝나므로 재실행(outbox 를 매 실행 다시 읽음)에서 오경보가 없다. 빈 국문의 첫 번역은
     # expected_ko_md5=md5('') 로 쓰거나 칸을 빼면 된다. 비교와 쓰기 사이는 PostgREST 만으로 원자화할 수 없다
     # (국문 전체를 URL 필터에 못 싣는다) — 그 틈은 GET 직후 한 번의 PATCH 왕복(수십 ms)으로 좁을 뿐이다.
+    # [2026-12-26] 표기를 사람이 정한 글은 역할 표기가 줄어드는 묶음(원문 표기로 만든 복원·옛 국문)으로 덮지 않는다.
+    if any(k in body and findings_hand_worded.loses_wording(finding_id, live.get(k), body[k])
+           for k in ("finding_text", "finding_text_ko")):
+        return "errored", f"finding_id={finding_id} would drop hand-set role labels — skipped, not written"
     if expected_ko_md5 is not None:
         live_ko_md5 = _md5_text(str(live.get("finding_text_ko") or ""))
         if live_ko_md5 != expected_ko_md5:

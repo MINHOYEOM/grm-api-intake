@@ -358,7 +358,18 @@ def has_grm_addition(cited_docs: int, terms: "list | None", cases_href: str,
 #: [구글 회복 2026-12-11 · 조치 1] G. 영문 조항 페이지는 공식 원문(eCFR·EU GMP·ICH) 재게시라 구글봇에만 noindex 한다.
 #: 문서·업체 페이지도 같은 상수를 본다(render.en_verbatim_noindex) — 한 줄(False)로 세 유형이 함께 복귀한다.
 #: 예외: GRM 이 쓴 영문 산문('핵심 용어' = 용어사전 easy_en 풀이)이 실린 조항은 색인 대상으로 남는다(`grm_prose`).
+#: (12-22 부터는 핵심 용어에 더해 직접 인용 문서가 GOOGLE_MIN_CITED_DOCS 건 이상이어야 한다 — EN_KEY_TERMS_NEED_CITES)
 EN_VERBATIM_GOOGLE_NOINDEX = True
+
+#: [구글 색인 회복 2026-12-22] G 의 '핵심 용어' 예외를 좁힌다 — 핵심 용어만으로는 구글에 남기지 않고, 이 조항을
+#: **직접 인용한** 공개 문서가 GOOGLE_MIN_CITED_DOCS 건 이상일 때만 남긴다.
+#: 왜(12-22 로컬 빌드·GSC 실측, _ops 노트 google-reindex-1222): 예외로 남은 영문 조항 ~900장(EU GMP·ICH·FDA 가이던스)은
+#: 화면이 공식 원문 한 문단 + 용어사전 풀이(같은 풀이가 여러 조항에 글자 그대로 반복) + '같은 주제' 사례(화면에 "이 조항을
+#: 직접 인용하지 않는다"고 밝힘)라, 원문 재게시와 구별되는 고유 내용이 거의 없다. GSC 표본은 이 묶음을 "Google에 알려지지
+#: 않은 URL"로 돌려주고, 구글 sitemap(제출 6,029·색인 0)만 키운다. 구글 유입은 0 이라 사람 방문(빙·ChatGPT·직접)은 잃지
+#: 않는다(googlebot 메타만 바뀐다). 직접 인용 지적이 서는 조항(21 CFR 등)은 GRM 데이터라 남긴다.
+#: 되돌리기: False 한 줄 → 다음 빌드에서 종전(핵심 용어만 있어도 색인 대상)으로 복귀.
+EN_KEY_TERMS_NEED_CITES = True
 
 
 def google_noindex_reason(doc: dict[str, Any], clause: dict[str, Any], lang: str,
@@ -381,8 +392,11 @@ def google_noindex_reason(doc: dict[str, Any], clause: dict[str, Any], lang: str
         return "short"
     if bare:
         return "bare"
-    if EN_VERBATIM_GOOGLE_NOINDEX and lang != "ko" and not grm_prose:
-        return "en_verbatim"
+    if EN_VERBATIM_GOOGLE_NOINDEX and lang != "ko":
+        if not grm_prose:
+            return "en_verbatim"
+        if EN_KEY_TERMS_NEED_CITES and cited_docs < GOOGLE_MIN_CITED_DOCS:
+            return "en_verbatim"
     return ""
 
 

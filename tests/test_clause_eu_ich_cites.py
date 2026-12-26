@@ -243,5 +243,9 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         self.assertEqual(ctp.google_noindex_reason(
             d, long_c, "en", 0, bare=not ctp.has_grm_addition(0, None, "", None, [1])), "en_verbatim")
         # [구글 회복] 영문은 GRM 영문 산문(핵심 용어)이 있어야 색인 대상으로 돌아온다
+        # [2026-12-22] 기대값 변경: 핵심 용어만으로는 부족 — 직접 인용 문서가 GOOGLE_MIN_CITED_DOCS 건 이상이어야 한다
+        # (용어사전 풀이가 여러 조항에 반복돼 원문 재게시와 구별되지 않았다. clause_text_page.EN_KEY_TERMS_NEED_CITES)
         self.assertEqual(ctp.google_noindex_reason(
-            d, long_c, "en", 0, bare=False, grm_prose=True), "")
+            d, long_c, "en", 0, bare=False, grm_prose=True), "en_verbatim")
+        self.assertEqual(ctp.google_noindex_reason(
+            d, long_c, "en", ctp.GOOGLE_MIN_CITED_DOCS, bare=False, grm_prose=True), "")

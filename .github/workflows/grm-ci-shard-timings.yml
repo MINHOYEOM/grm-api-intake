@@ -39,6 +39,9 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.12'
+      # ci_shard.py 가 ci_network_guard(requests)를 불러온다 — 없으면 합치기 단계에서 멈춘다(2026-12-26).
+      - name: Install dependencies
+        run: pip install -r requirements.txt
       - name: Collect timings from recent green runs
         run: |
           set -euo pipefail

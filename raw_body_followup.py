@@ -280,7 +280,9 @@ _SENTENCE_MIN_CHARS = 25   # 이보다 짧은 조각(머리 번호·"See:" 등)�
 # 떼고 "Further, …" 로 시작, Dermal Source)를 '새 글에 없음'으로 잘못 셌다. 대조할 때만 맞춘다(저장 글은 그대로).
 _TAIL_MARKS = " .,;:…"
 _QUOTE_FOLD = str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2018": "'", "\u2019": "'"})
-_LEADING_HEADING_RE = re.compile(r"^(?:[A-Z][A-Za-z]*\s+){2,5}Violations\s+(?=[A-Z])")
+# [2026-12-26] 비위생적 조건 절의 제목("Insanitary Conditions Your firm …")도 새 추출은 떼고 시작한다(Healwell).
+# 제목 두 낱말만 떼고 뒤 문장은 그대로 대조한다.
+_LEADING_HEADING_RE = re.compile(r"^(?:(?:[A-Z][A-Za-z]*\s+){2,5}Violations|Insanitary Conditions)\s+(?=[A-Z])")
 # [2026-12-23] 두 항목을 한 덩어리로 담은 옛 행에서 앞 항목이 마침표 없이 끝나면("… CAPA were sufficient 2. Your firm …")
 # 다음 항목 번호가 앞 문장 끝에 붙어, 새 글에 문장이 다 있는데도 '없음'으로 셌다(54문서가 겹친 채 공개). 번호만 떼고 본다.
 _TRAILING_ITEM_NO_RE = re.compile(r"\s+\d{1,2}\.$")

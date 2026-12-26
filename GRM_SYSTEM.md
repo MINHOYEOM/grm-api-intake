@@ -625,6 +625,7 @@ grm-api-intake/
 ├─ ci_network_guard.py              # CI·로컬 시험의 외부 네트워크 차단 가드
 ├─ ci_gate.py                      # 자동 PR 의 CI 기다림 — 같은 커밋의 pull_request 실행이 있으면 재사용하고 없을 때만 dispatch(이중 실행 방지)
 ├─ ci_inherit.py                   # main CI 이어받기 판정 — 머지된 tree 가 PR 검사에서 24시간 안에 전부 초록이던 것과 같을 때만 샤드를 건너뛴다(확인이 안 되면 전부 돌림)
+├─ site_country_evidence.py        # 원문(경고서한 제조소 주소·483 서식 주소 칸)에서 제조소 나라 읽기(순수 함수)
 ├─ ci_slot_wait.py                 # push 전 PR CI 자리 및 수집 시간 창 확인
 ├─ pr_merge_plan.py                 # 열린 PR 머지 순서·파일 겹침 예측(읽기 전용)
 ├─ audit_483_inspector_blanks.py    # FDA 483 실사관 빈칸 사유 판정(dry)

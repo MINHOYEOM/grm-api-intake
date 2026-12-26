@@ -1076,7 +1076,7 @@ def _from_warning_letter(
     for ordinal, (full_block, finding_text, classify_src, heading) in enumerate(payload, start=1):
         out.append(gf.finding_from_raw_signal(
             raw_signal,
-            finding_text=finding_text,
+            finding_text=_drop_wl_reply_guidance(finding_text) or finding_text,   # 글에서만 뺀다 — 나누기·조항·분류는 그대로
             ordinal=ordinal,
             evidence_level="B",
             evidence_url=evidence_url,
@@ -1359,6 +1359,85 @@ def _cut_wl_footer(text: str) -> str:
     if not match:
         return text
     return text[: match.start()].rstrip()
+
+
+# [2026-12-26] 서한 끝의 회신 안내(기한·보낼 곳·문의처)는 지적이 아닌데 마지막 지적 글에 붙었고, 담당자 이름과 이메일이 함께 공개됐다.
+# 'Conclusion' 제목 없이 끝나는 서한은 맺음말 자르기로 못 거른다. 안내 뒤에 법 위반 경고가 이어지는 서한이 많아 뒤를 통째로 자르지 않고,
+# 안내 문형으로 시작하는 문장과 그에 바로 이어지는 주소·이름 줄만 뺀다. 저장된 서한 전체의 문장을 읽고 정했다. 문형이 다르면 남긴다.
+# 시작점은 기한·이메일·전화가 든 안내 문장이다 — 그 앞의 'Include …' 같은 시정 요구는 지적 내용이다.
+_WL_REPLY_SENTENCE_END_RE = re.compile(
+    r"[.?!:”\"…]\s+(?=(?:\d{1,2}[.)]\s+)?[A-Z“\"\[•]|\d{3}[A-Z]\s+[A-Z])"
+    r"|\S\s+(?=Please notify (?:this office|FDA) in writing\b|FTC Cease and Desist|Upon submission of your response)"      # 마침표 없이 붙은 문장
+    r"|@[\w.-]+\s+(?=(?:In addition|Finally),)"
+)
+_WL_REPLY_ABBREVIATION_RE = re.compile(r"(?:\b(?:U\.S(?:\.C)?|M[rs]s?|Dr|Pharm\.D|Ph\.D|R\.Ph|M\.[DS]|M\.P\.H|No|Inc|Ltd|Co|Corp|D\.C|Jr|Sr|St|[A-Z])\.)$")
+_WL_REPLY_SENTENCE_HEAD_RE = re.compile(r"(?:Your?|Please|If|Within|This|We|Include|All|Should|After|Failure|In|It)\b")
+_WL_REPLY_DUE = r"(?:within|in)\s+(?:the\s+next\s+)?(?:\w+\s*)?(?:\(?\d+\)?\s*)?-?(?:(?:working|business|calendar)[\s-]+days?|days|hours)\b"
+_WL_REPLY_RE = re.compile(r"""(?:In\ addition,\ |Additionally,\ |Alternatively,\ |Furthermore,\ )?(?:[Pp]lease\ )?(?:
+   (?=[^.]*(?i:\b%(due)s))(?:[Ww]ithin|[Aa]fter\ you\ receive|[Nn]otify|[Rr]espond|[Pp]rovide|[Ss]end|[Ss]ubmit|[Rr]eply|(?:FDA|We|we)\ requests?\ that\ you|You\ (?:should|must)\ (?:respond|notify|reply|provide|submit|send))\b
+     .*(?i:\bin\ writing|written|respon[ds]|reply|notif|e-?mail)
+ | (?![^.]*\brationale\b)(?:[Ii]nclude|(?:Your|The|This)\ (?:written\ )?(?:response|reply|notification)\ should\ (?:also\ )?(?:include|describe|contain))\b
+     .*(?:explanation\ of\ each|each\ step|necessary\ to\ show|copies\ of\ (?:related|relevant)|copy\ of\ this\ letter|unique\ identifier|case\ identification|subject\ line|reference\ )
+ | [Ii]f\ you\ (?:cannot|can\ not|are\ unable\ to|need\ additional\ time|do\ not\ believe|believe|think|disagree|have\ (?:any\ |further\ |additional\ )*questions?|should\ have\ (?:any\ )?questions?|receive\ a\ validation\ error)\b
+     .*(?:reasons?\ (?:for|and)|reasoning|contact|call|e-?mail|questions)
+ | [Ii]f\ (?:the\ )?correct(?:ions?|ive)\b[^.]*cannot\ be\ completed\ within\b.*reason\ for
+ | [Rr]efer\ to\ (?:the\ identification\ number\ )?CMS\b.*when\ replying
+ | contact\ .{0,250}(?:for\ confirmation\ of\ the\ meeting|using\ the\ information\ below)
+ | We\ encourage\ you\ to\ contact\ FDA.{0,120}@.*for\ assistance
+ | Upon\ submission\ of\ your\ response\ to\ this\ letter,\ e-?mail\ .*to\ schedule\ a\ meeting
+ | [Ii]f\ the\ IRB\ has\ any\ questions
+ | With\ regard\ to\ the\ advertising\ claims\ [^.]*within\ .*notify
+ | [Ss]hould\ you\ have\ (?:any\ )?questions\b
+ | (?:[Dd]irect|[Ss]end|[Ss]ubmit|[Aa]ddress|[Ee]-?mail|[Ff]orward|also\ e-?mail)\ (?:your|any|all|the|an?)\ [^.]*?(?i:response|reply|replies|inquir|correspondence|questions|request\ to)
+ | (?:Your|All|Any|The)\ [^.]{0,60}?(?i:response|reply|correspondence|notification)[^.]{0,140}?\ (?:should|must|may|can)\ (?:also\ )?(?:be\ (?:sent|directed|addressed|submitted|e-?mailed|forwarded)|include\ (?:a\ subject|the\ case|CMS|reference))
+ | [Ii]dentify\ your\ (?:response|reply)\ with
+ | (?:[Rr]eference|[Ii]nclude\ reference)\ [^.]*(?:documents|submissions|correspondence|e-?mail)
+ | [Yy]ou\ may\ (?:also\ )?e-?mail\ |[Yy]ou\ may\ (?:also\ )?(?:respond|reply)\ by
+ | be\ advised\ that\ only\ written\ communications
+ | We\ (?:also\ )?request\ that\ you\ send\ a\ copy\ of\ your\ response
+ | (?:In\ (?:your\ )?(?:written\ )?response\ to\ this\ letter,\ you|You)\ may\ provide\ (?:additional\ )?information\ for\ our\ consideration
+ )""" % {"due": _WL_REPLY_DUE.replace(" ", r"\ ")}, re.X)
+_WL_REPLY_CONTACT_RE = re.compile(r"(?i)" + _WL_REPLY_DUE + r"|@|\(?\d{3}\)?[-–. ]\s?\d{3}[-–. ]\d{4}")
+_WL_REPLY_ADDRESS_RE = re.compile(r"(?i:new\s+hampshire|silver\s+spring|food\s+and\s+drug\s+administration|compliance\s+officer|division\s+of|office\s+of|document\s+control|building|\bsuite\b|avenue|\bstreet\b|\battn\b|@|\bstop\b|\b\d{5}\b)")
+_WL_REPLY_NOT_ADDRESS_RE = re.compile(
+    r"(?i)\b(?:is|are|was|were|may|must|should|have|has|did|failed?|we|you|your|violat\w*|request\w*)\b"
+)
+_WL_REPLY_ADDRESS_NOTE_RE = re.compile(r"(?i)please include.{0,90}$")
+_WL_REPLY_ADDRESS_MAX = 500
+
+
+def _wl_reply_sentences(text: str) -> list[str]:
+    """이어 붙이면 원문 그대로인 문장 조각."""
+    out, start = [], 0
+    for match in _WL_REPLY_SENTENCE_END_RE.finditer(text):
+        if (_WL_REPLY_ABBREVIATION_RE.search(text[max(start, match.start() - 12):match.start() + 1])
+                and not _WL_REPLY_SENTENCE_HEAD_RE.match(text, match.end())):
+            continue
+        out.append(text[start:match.end()])
+        start = match.end()
+    return [*out, text[start:]]
+
+
+def _wl_is_reply_address(sentence: str) -> bool:
+    if (len(sentence) >= _WL_REPLY_ADDRESS_MAX
+            or _WL_REPLY_NOT_ADDRESS_RE.search(_WL_REPLY_ADDRESS_NOTE_RE.sub("", sentence))):
+        return False
+    return bool(_WL_REPLY_CONTACT_RE.search(sentence) or _WL_REPLY_ADDRESS_RE.search(sentence)
+                or (len(sentence) < 60 and re.search(r"[A-Za-z]{2}", sentence)      # '3.' 은 다음 지적의 번호다
+                    and not re.search(r"\b[a-z]{3,}\b", sentence)))
+
+
+def _drop_wl_reply_guidance(text: str) -> str:
+    """회신 안내 문장만 뺀다. 나머지는 글자 그대로 둔다."""
+    kept, started, after_reply = [], False, False
+    for piece in _wl_reply_sentences(text):
+        sentence = piece.strip()
+        is_reply = bool(_WL_REPLY_RE.match(sentence))
+        started = started or (is_reply and bool(_WL_REPLY_CONTACT_RE.search(sentence)))
+        after_reply = started and (is_reply or (after_reply and _wl_is_reply_address(sentence)))
+        if not after_reply:
+            kept.append(piece)
+    return "".join(kept).rstrip() if started else text
 
 
 # [2026-12-10 Exela] 앞 항목이 마침표 없이 끝나는 서한(회신 요구 글머리표 목록의 마지막 줄이 HTML→텍스트

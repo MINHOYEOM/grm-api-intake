@@ -1373,8 +1373,11 @@ _WL_REPLY_SENTENCE_END_RE = re.compile(
 _WL_REPLY_ABBREVIATION_RE = re.compile(r"(?:\b(?:U\.S(?:\.C)?|M[rs]s?|Dr|Pharm\.D|Ph\.D|R\.Ph|M\.[DS]|M\.P\.H|No|Inc|Ltd|Co|Corp|D\.C|Jr|Sr|St|[A-Z])\.)$")
 _WL_REPLY_SENTENCE_HEAD_RE = re.compile(r"(?:Your?|Please|If|Within|This|We|Include|All|Should|After|Failure|In|It)\b")
 _WL_REPLY_DUE = r"(?:within|in)\s+(?:the\s+next\s+)?(?:\w+\s*)?(?:\(?\d+\)?\s*)?-?(?:(?:working|business|calendar)[\s-]+days?|days|hours)\b"
+# 회신이 아니라 자료를 내라거나 등록 현황을 확인하라는 요구는 시정 요구다 — 기한이 있어도 남긴다.
+_WL_REPLY_DEMAND = (r"(?i:[^.]*\b(?:provide|submit|send)\s+(?!(?:(?:fda|us|this|the|office|agency|your|an?|any|written|formal|electronic)\s+)*"
+                    r"(?:response|reply|notification|e-?mail)\b)|respond\b[^.]*\bto\s+(?:confirm|update)\b)")
 _WL_REPLY_RE = re.compile(r"""(?:In\ addition,\ |Additionally,\ |Alternatively,\ |Furthermore,\ )?(?:[Pp]lease\ )?(?:
-   (?=[^.]*(?i:\b%(due)s))(?:[Ww]ithin|[Aa]fter\ you\ receive|[Nn]otify|[Rr]espond|[Pp]rovide|[Ss]end|[Ss]ubmit|[Rr]eply|(?:FDA|We|we)\ requests?\ that\ you|You\ (?:should|must)\ (?:respond|notify|reply|provide|submit|send))\b
+   (?=[^.]*(?i:\b%(due)s))(?!%(demand)s)(?:[Ww]ithin|[Aa]fter\ you\ receive|[Nn]otify|[Rr]espond|[Pp]rovide|[Ss]end|[Ss]ubmit|[Rr]eply|(?:FDA|We|we)\ requests?\ that\ you|You\ (?:should|must)\ (?:respond|notify|reply|provide|submit|send))\b
      .*(?i:\bin\ writing|written|respon[ds]|reply|notif|e-?mail)
  | (?![^.]*\brationale\b)(?:[Ii]nclude|(?:Your|The|This)\ (?:written\ )?(?:response|reply|notification)\ should\ (?:also\ )?(?:include|describe|contain))\b
      .*(?:explanation\ of\ each|each\ step|necessary\ to\ show|copies\ of\ (?:related|relevant)|copy\ of\ this\ letter|unique\ identifier|case\ identification|subject\ line|reference\ )
@@ -1390,19 +1393,19 @@ _WL_REPLY_RE = re.compile(r"""(?:In\ addition,\ |Additionally,\ |Alternatively,\
  | [Ss]hould\ you\ have\ (?:any\ )?questions\b
  | (?:[Dd]irect|[Ss]end|[Ss]ubmit|[Aa]ddress|[Ee]-?mail|[Ff]orward|also\ e-?mail)\ (?:your|any|all|the|an?)\ [^.]*?(?i:response|reply|replies|inquir|correspondence|questions|request\ to)
  | (?:Your|All|Any|The)\ [^.]{0,60}?(?i:response|reply|correspondence|notification)[^.]{0,140}?\ (?:should|must|may|can)\ (?:also\ )?(?:be\ (?:sent|directed|addressed|submitted|e-?mailed|forwarded)|include\ (?:a\ subject|the\ case|CMS|reference))
- | [Ii]dentify\ your\ (?:response|reply)\ with
+ | [Ii]dentify\ your\ (?:written\ )?(?:response|reply)\ with
  | (?:[Rr]eference|[Ii]nclude\ reference)\ [^.]*(?:documents|submissions|correspondence|e-?mail)
  | [Yy]ou\ may\ (?:also\ )?e-?mail\ |[Yy]ou\ may\ (?:also\ )?(?:respond|reply)\ by
  | be\ advised\ that\ only\ written\ communications
  | We\ (?:also\ )?request\ that\ you\ send\ a\ copy\ of\ your\ response
  | (?:In\ (?:your\ )?(?:written\ )?response\ to\ this\ letter,\ you|You)\ may\ provide\ (?:additional\ )?information\ for\ our\ consideration
- )""" % {"due": _WL_REPLY_DUE.replace(" ", r"\ ")}, re.X)
+ )""" % {"due": _WL_REPLY_DUE.replace(" ", r"\ "), "demand": _WL_REPLY_DEMAND}, re.X)
 _WL_REPLY_CONTACT_RE = re.compile(r"(?i)" + _WL_REPLY_DUE + r"|@|\(?\d{3}\)?[-–. ]\s?\d{3}[-–. ]\d{4}")
 _WL_REPLY_ADDRESS_RE = re.compile(r"(?i:new\s+hampshire|silver\s+spring|food\s+and\s+drug\s+administration|compliance\s+officer|division\s+of|office\s+of|document\s+control|building|\bsuite\b|avenue|\bstreet\b|\battn\b|@|\bstop\b|\b\d{5}\b)")
 _WL_REPLY_NOT_ADDRESS_RE = re.compile(
     r"(?i)\b(?:is|are|was|were|may|must|should|have|has|did|failed?|we|you|your|violat\w*|request\w*)\b"
 )
-_WL_REPLY_ADDRESS_NOTE_RE = re.compile(r"(?i)please include.{0,90}$")
+_WL_REPLY_ADDRESS_NOTE_RE = re.compile(r"(?i)please include.{0,90}$|\S+@\S+")      # 이메일 속 낱말(…Request@)은 문장이 아니다
 _WL_REPLY_ADDRESS_MAX = 500
 
 

@@ -63,6 +63,19 @@ LETTERS = {
         ("All correspondence should include a subject line that clearly identifies the submission as a Response to Warning Letter.", False),
         ("If you have questions regarding the contents of this letter, please contact compounding@example.gov.", False),
     ],
+    "dea": [
+        ("Please notify DEA and FDA, in writing, within 15 working days of receipt of this letter describing the specific steps you have taken.", False),
+        ("After 15 days, DEA and FDA may take any additional actions that they determine to be necessary.", True),
+        ("Your response to DEA should be sent to the following e-mail address:", False),
+        ("Pharmacy.Request@example.gov.", False),
+        ("Please direct any inquiries regarding this letter to DEA and FDA at the e-mail addresses provided.", False),
+    ],
+    "unresponsive": [
+        ("After you receive this letter, respond to this office in writing within 15 working days.", False),
+        ("Send your electronic reply to desk@example.gov.", False),
+        ("Identify your written response with FEI 1234567890 and ATTN:", False),
+        ("Jane Doe.", False),
+    ],
     "cber": [
         ("For further information about IND requirements, please contact the Center for Biologics Evaluation and Research at (555) 555-0100.", True),
         ("Please notify this office in writing within 15 working days describing the specific steps you have taken to address any violations.", False),
@@ -75,6 +88,12 @@ UNTOUCHED = (
     "Your response is inadequate because it did not address the root cause within 15 working days.",
     "In your response, you committed to retest retained samples within 30 days and to notify customers.",
     "In response to this letter, provide test results for all retained lots within 30 calendar days of receipt of this letter.",
+    # 기한이 있어도 자료 제출·등록 확인 요구는 회신 안내가 아니다
+    "Provide a written summary of all batches distributed within 30 days of receipt of this letter.",
+    "Within 30 working days, submit a written protocol for your retrospective review.",
+    "Within fifteen (15) working days, please provide the requested records and a written explanation for the delay.",
+    "You should submit a list of all drug products, in writing, within 15 working days.",
+    "Respond to this letter within 48 hours to confirm or update your registration and/or drug listing status and indicate whether you will respond to the request for records and other information.",
     "Provide a detailed CAPA plan, including timelines, and an explanation of each step of the investigation.",
     "Field alert reports must be submitted within three working days of becoming aware of the problem.",
     "Your response should address your capability to detect a wide array of impurities.",

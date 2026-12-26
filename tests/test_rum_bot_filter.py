@@ -154,3 +154,34 @@ class CountrySpikeMigrationTests(unittest.TestCase):
         body = self.SQL.split("function public.rum_anomaly_summary")[1]
         for key in ("'excluded_days'", "'capped_paths'", "'capped_countries'", "'basis'"):
             self.assertIn(key, body)
+
+
+class ExcessMergeMigrationTests(unittest.TestCase):
+    """216 — 경로·나라 초과분을 더하지 않고 큰 쪽만 뺀다. 실제 실행은 tests/sql/rum_excess_merge.sql."""
+
+    MIG = Path(__file__).resolve().parents[1] / "web" / "migrations"
+    SQL = (MIG / "216_rum_excess_merge.sql").read_text(encoding="utf-8")
+    DOWN = (MIG / "rollback" / "216_rum_excess_merge_down.sql").read_text(encoding="utf-8")
+
+    @staticmethod
+    def _view(sql, name):
+        return sql.split(f"create or replace view public.{name} ")[1].split(";\n")[0]
+
+    def test_all_three_views_subtract_the_same_merged_excess(self):
+        self.assertIn("greatest(coalesce(p.excess, 0), coalesce(c.excess, 0))", self._view(self.SQL, "rum_anomaly_excess"))
+        for view in ("rum_daily_clean", "rum_referrer_daily_clean", "rum_device_daily_clean"):
+            body = self._view(self.SQL, view)
+            self.assertIn("join public.rum_anomaly_excess k", body, view)
+            self.assertNotIn("rum_anomaly_paths", body, view)
+            self.assertNotIn("rum_anomaly_countries", body, view)
+            self.assertIn("security_invoker = true", body, view)
+
+    def test_rollback_restores_the_188_bodies(self):
+        old = CountrySpikeMigrationTests.SQL
+        for view in ("rum_daily_clean", "rum_referrer_daily_clean", "rum_device_daily_clean"):
+            self.assertEqual(self._view(self.DOWN, view), self._view(old, view), view)
+        fn = "create or replace function public.rum_anomaly_summary"
+        self.assertEqual(self.DOWN.split(fn)[1].split("$$;")[0], old.split(fn)[1].split("$$;")[0])
+
+    def test_summary_carries_the_marker_readers_look_for(self):
+        self.assertIn("'excess_merge', 'max'", self.SQL)

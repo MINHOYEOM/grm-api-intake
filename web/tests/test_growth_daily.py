@@ -128,10 +128,68 @@ class BotExcludedIsNotMissingTest(unittest.TestCase):
         p["growth"]["trend_14d"] = [r for r in TREND if r["date"] not in ("2026-11-05", "2026-11-07")]
         p["rum_anomalies"] = {"excluded_days": [{"date": "2026-11-05", "visits": 900, "baseline": 60}]}
         md = gd.render_daily(p)
-        self.assertIn("| 11-05(목) | 급증 제외 | — |", md)
+        self.assertIn("| 11-05(목) | 급증 제외(원래 900) | — |", md)
         self.assertIn("| 11-07(토) | 미집계 | — |", md)
         self.assertIn("미집계일: 11-07 —", md)
         self.assertNotIn("미집계일: 11-05", md)
+
+
+class ExcludedDaysAreVisibleTest(unittest.TestCase):
+    """[12-26] 제외일이 조용히 빠지거나 0 으로 보이지 않고, 같은 봇을 두 번 빼지 않는다."""
+
+    ANOM = {"excluded_days": [{"date": "2026-11-05", "visits": 3000, "baseline": 60}],
+            "capped_paths": [{"date": "2026-11-06", "path": "/en/findings/firm/", "visits": 254,
+                              "baseline": 4, "excess": 250}],
+            "capped_countries": [{"date": "2026-11-06", "country": "SG", "visits": 502, "baseline": 1.5, "excess": 500},
+                                 {"date": "2026-11-06", "country": "MY", "visits": 100, "baseline": 0, "excess": 100}]}
+
+    def _p(self, report_date="2026-11-07", anom=None):
+        p = _payload(report_date=report_date, rum_anomalies=anom or self.ANOM)
+        p["growth"]["trend_14d"] = [dict(r, visits=150, page_views=220) if r["date"] == "2026-11-06" else r
+                                    for r in TREND if r["date"] not in ("2026-11-01", "2026-11-05")]
+        p["growth"]["week_compare"] = {"this_week": {"start": "2026-11-01", "end": "2026-11-07", "visits": 544},
+                                       "prev_week": {"start": "2026-10-25", "end": "2026-10-31", "visits": 382}}
+        return p
+
+    def test_overlap_adds_back_only_the_smaller_excess(self):
+        p = self._p()
+        fixed = gd.fix_overlap(p)
+        row = [r for r in fixed["growth"]["trend_14d"] if r["date"] == "2026-11-06"][0]
+        self.assertEqual((row["visits"], row["page_views"]), (400, 470))     # 1000 − 600
+        self.assertEqual(fixed["growth"]["week_compare"]["this_week"]["visits"], 544 + 250)
+        self.assertEqual(fixed["growth"]["week_compare"]["prev_week"]["visits"], 382)
+        self.assertEqual(fixed["growth"]["day"]["best_visits"], 55, "겹친 날이 아니면 그대로")
+        self.assertEqual([r["visits"] for r in p["growth"]["trend_14d"] if r["date"] == "2026-11-06"], [150],
+                         "입력은 바꾸지 않는다")
+
+    def test_overlap_on_report_day_follows_the_measured_source(self):
+        p = self._p("2026-11-06")
+        p["growth"]["day"] = {"best_visits": 150, "best_visits_source": "totals"}
+        self.assertEqual(gd.fix_overlap(p)["growth"]["day"]["best_visits"], 400)
+        p["growth"]["day"] = {"best_visits": 400, "best_visits_source": "devices"}
+        self.assertEqual(gd.fix_overlap(p)["growth"]["day"]["best_visits"], 400)
+
+    def test_no_correction_when_db_already_merges_or_only_one_rule_hit(self):
+        for anom in (dict(self.ANOM, excess_merge="max"), dict(self.ANOM, capped_countries=[]),
+                     dict(self.ANOM, capped_paths=[])):
+            p = self._p(anom=anom)
+            self.assertIs(gd.fix_overlap(p), p)
+
+    def test_week_cell_says_how_many_days_are_out(self):
+        md = gd.render_daily(self._p())
+        self.assertIn("(자동 접속으로 1일 제외)", md)
+        self.assertIn("이번 7일은 자동 접속으로 1일 제외", md)
+        self.assertIn("| 11-05(목) | 급증 제외(원래 3,000) | — |", md)
+        self.assertIn("제외일 신청은 분자에 남아 있어", md)
+
+    def test_excluded_report_day_is_unknown_not_zero(self):
+        p = self._p("2026-11-05")
+        p["growth"]["day"] = {"best_visits": None}
+        p["growth"]["referrers"]["day"] = []
+        md = gd.render_daily(p)
+        self.assertIn("방문 자동 접속으로 제외(원래 3,000) · 검색 유입 — ·", md)
+        self.assertIn("| 방문 | 자동 접속으로 제외(원래 3,000) |", md)
+        self.assertIn("| 네이버 | — | 173 |", md)
 
 
 class ForeignSkewTest(unittest.TestCase):

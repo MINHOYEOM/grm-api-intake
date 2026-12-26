@@ -63,6 +63,17 @@ LETTERS = {
         ("All correspondence should include a subject line that clearly identifies the submission as a Response to Warning Letter.", False),
         ("If you have questions regarding the contents of this letter, please contact compounding@example.gov.", False),
     ],
+    "such steps": [
+        ("Within fifteen (15) working days of receipt of this letter, please provide a written response to the Office of Compounding Quality and Compliance.", False),
+        ("Please include an explanation of each step being taken to prevent the recurrence of any violations, as well as copies of related documentation.", True),
+        ("Such steps may include: 1) Identifying the entities that produce the compounded drug products.", True),
+        ("If you have questions regarding the contents of this letter, please contact desk@example.gov.", False),
+    ],
+    "named step": [
+        ("Please notify this office in writing within 15 working days of the steps you have taken.", False),
+        ("Include an explanation of each step being taken to prevent the recurrence of violations, including steps you will take to ensure that the marketplace will no longer deliver unapproved new drugs.", True),
+        ("Please direct any inquiries to FDA at desk@example.gov.", False),
+    ],
     "dea": [
         ("Please notify DEA and FDA, in writing, within 15 working days of receipt of this letter describing the specific steps you have taken.", False),
         ("After 15 days, DEA and FDA may take any additional actions that they determine to be necessary.", True),

@@ -1433,9 +1433,12 @@ def _wl_is_reply_address(sentence: str) -> bool:
 def _drop_wl_reply_guidance(text: str) -> str:
     """회신 안내 문장만 뺀다. 나머지는 글자 그대로 둔다."""
     kept, started, after_reply = [], False, False
-    for piece in _wl_reply_sentences(text):
+    pieces = _wl_reply_sentences(text)
+    for piece, following in zip(pieces, pieces[1:] + [""]):
         sentence = piece.strip()
-        is_reply = bool(_WL_REPLY_RE.match(sentence))
+        # 'Such steps may include: 1) …' 이 가리키는 문장과, 할 조치를 직접 적은 문장은 시정 요구의 일부다.
+        is_reply = (bool(_WL_REPLY_RE.match(sentence)) and not following.lstrip().startswith("Such steps")
+                    and "including steps you will take" not in sentence)
         started = started or (is_reply and bool(_WL_REPLY_CONTACT_RE.search(sentence)))
         after_reply = started and (is_reply or (after_reply and _wl_is_reply_address(sentence)))
         if not after_reply:

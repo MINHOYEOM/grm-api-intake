@@ -26,7 +26,7 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ALERT_RE = re.compile(r"^\d{2}-\d{2}$")
 _HANGUL_RE = re.compile(r"[ㄱ-ㆎ가-힣]")
 
-# ISO2 → 한국어 국가명. web/assets/findings.js COUNTRY_LABELS_KO 와 같은 표(68코드).
+# ISO2 → 한국어 국가명. web/assets/findings.js COUNTRY_LABELS_KO 와 같은 표(77코드).
 COUNTRY_LABELS_KO: dict[str, str] = {
     "US": "미국", "KR": "대한민국", "PR": "푸에르토리코", "IN": "인도", "CN": "중국",
     "JP": "일본", "DE": "독일", "CA": "캐나다", "FR": "프랑스", "GB": "영국",
@@ -42,25 +42,26 @@ COUNTRY_LABELS_KO: dict[str, str] = {
     "HR": "크로아티아", "HK": "홍콩", "CO": "콜롬비아", "NZ": "뉴질랜드", "BG": "불가리아",
     "DO": "도미니카공화국", "LV": "라트비아", "OM": "오만", "CR": "코스타리카", "EG": "이집트",
     "MO": "마카오", "PH": "필리핀", "UY": "우루과이", "AW": "아루바", "EE": "에스토니아",
-    "AE": "아랍에미리트",
+    "AE": "아랍에미리트", "TC": "터크스 케이커스 제도", "AL": "알바니아", "RU": "러시아", "HN": "온두라스",
+    "AM": "아르메니아", "UA": "우크라이나", "GT": "과테말라", "PA": "파나마", "VU": "바누아투",
 }
 
-# [2026-11-10] 위 68코드 표 밖의 나라(수입경보에만 나온다) — 한국어 화면 전용 보충 표.
+# [2026-11-10] 위 표 밖의 나라(수입경보에만 나온다) — 한국어 화면 전용 보충 표.
 # 위 표는 grm_findings._COUNTRY_CODE_MAP·마이그레이션 055 와 파리티로 묶여 있어 여기서 넓히지 않는다.
 # 키 = country_key 의 'x-' 키(FDA 표기 정규화). 영어 화면은 FDA 표기 그대로(en.json 키를 늘리지 않는다).
 # 새 나라가 스냅샷에 들어오면 FDA 표기로 보이다가 이 표에 한 줄 더하면 바뀐다.
 EXTRA_COUNTRY_LABELS_KO: dict[str, str] = {
     "x-nigeria": "나이지리아", "x-pakistan": "파키스탄", "x-ghana": "가나",
-    "x-ivory-coast": "코트디부아르", "x-el-salvador": "엘살바도르", "x-russia": "러시아",
-    "x-ukraine": "우크라이나", "x-bahamas": "바하마", "x-peru": "페루",
-    "x-saudi-arabia": "사우디아라비아", "x-vanuatu": "바누아투", "x-panama": "파나마",
+    "x-ivory-coast": "코트디부아르", "x-el-salvador": "엘살바도르",
+    "x-bahamas": "바하마", "x-peru": "페루",
+    "x-saudi-arabia": "사우디아라비아",
     "x-jamaica": "자메이카", "x-trinidad-tobago": "트리니다드토바고", "x-saint-lucia": "세인트루시아",
     "x-dominica": "도미니카연방", "x-guyana": "가이아나", "x-nepal": "네팔", "x-togo": "토고",
-    "x-armenia": "아르메니아", "x-honduras": "온두라스", "x-tunisia": "튀니지",
+    "x-tunisia": "튀니지",
     "x-venezuela": "베네수엘라", "x-azerbaijan": "아제르바이잔", "x-belize": "벨리즈",
     "x-british-virgin-islands": "영국령 버진아일랜드", "x-cameroon": "카메룬",
     "x-ecuador": "에콰도르", "x-georgia": "조지아", "x-yemen": "예멘", "x-zimbabwe": "짐바브웨",
-    "x-guatemala": "과테말라", "x-barbados": "바베이도스", "x-bermuda": "버뮤다",
+    "x-barbados": "바베이도스", "x-bermuda": "버뮤다",
     "x-congo-dem-rep-of-kinshasa": "콩고민주공화국", "x-curacao": "퀴라소", "x-fiji": "피지",
     "x-gambia-the": "감비아", "x-grenada": "그레나다", "x-haiti": "아이티", "x-kenya": "케냐",
     "x-nicaragua": "니카라과", "x-paraguay": "파라과이", "x-senegal": "세네갈",

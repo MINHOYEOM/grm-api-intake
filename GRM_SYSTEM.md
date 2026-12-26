@@ -814,6 +814,7 @@ grm-api-intake/
 │  ├─ migrations/212_search_term_daily.sql # 사이트 안 검색어 날짜별 합계(`search_term_daily`: 날짜·언어·검색어·찾은 횟수·누른 횟수·결과 건수, 사람을 알아볼 값·시각 없음, 90일 보관). anon 쓰기 `search_term_bump`(꼴 거르기·하루 상한), 관리자 읽기 `search_term_report`. 화면은 `partials/search_log_js.html`(base.html `[155]` 안) — `render.py` `SEARCH_LOG_ENABLED` 기본 꺼짐, 처리방침 시행 뒤에만 켠다
 │  ├─ migrations/213_findings_ncr_documents.sql # EU·MHRA 부적합 문서의 원문 칸 공개 읽기 RPC(공개 지적이 있는 문서만) — findings_docs_refresh 가 읽어 data/ncr_doc_notes.json 을 쓴다(비어 있으면 화면은 "지적 N건" 그대로)
 │  ├─ migrations/214_intake_exclusion_evidence.sql # 제외 장부에 시설 유형·걸린 낱말 열 — 비어 온 값은 이미 적힌 값을 덮지 않는다
+│  ├─ migrations/215_country_names_wl.sql # 나라 이름표(grm_normalize_country, 055 → 057 → 215)에 9개 나라와 'Puerto Rico' 추가 — 표는 건드리지 않는다. 이 파일을 적용한 뒤에 빈칸 행을 채운다
 │  ├─ migrations/rollback/                 # 운영 적용 뒤 되돌리기 SQL(번호 glob 밖, 적용 담당이 실행) — 203_firm_mfds_timeline_down.sql
 │  ├─ render.py, linkcheck.py, newsletter.py, announce.py(서비스 업데이트 안내 — 주간 삽입 + 독립 공지)
 │  ├─ newsletter_case.py          # [2026-12-22] 주간 메일 코너 '회신이 왜 통하지 않았나' — data/newsletter_cases/{발행일}.json + 원문 대조
@@ -947,6 +948,7 @@ grm-api-intake/
    ├─ grm-similar-cache-sql-check.yml    # [유사 캐시] 197 갱신의 멈춤 조건(예산·느린 행·바쁨)과 198 계산이 옛 식과 같은 답을 내는지를 격리 PostgreSQL 에서 확인 — PR 경로 필터, 비밀값 없음. 갱신 대상 3,294건·한 바퀴 약 6.3일(회차당 13건, 2026-12-23 한 회차 기준. 197 주석의 2,034행·11일은 낡은 값)
    ├─ grm-ops-center-sql-check.yml       # [운영 센터] 122·123·124·127(시드)·125(결정 쓰기)·126(업무 지시)·128(자동 측정) 를 격리 PostgreSQL 에서 실행 + 뮤테이션 — PR 경로 필터, 비밀값 없음
    ├─ grm-intake-exclusion-sql-check.yml  # [제외 장부] 130 위에 214 를 격리 PostgreSQL 에서 실행(저장·보존·권한·되돌리기) — PR 경로 필터, 비밀값 없음
+   ├─ grm-country-names-sql-check.yml  # [나라 이름표] 057 위에 215 를 격리 PostgreSQL 에서 실행(함수 번호·권한·표 재작성·잠금·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-search-term-sql-check.yml      # [검색어 모으기] 212 를 격리 PostgreSQL 에서 실행(거르기·상한·권한·보관·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-web-deploy.yml, grm-web-publish.yml, grm-delta-bridge.yml, grm-publish-watchdog.yml, grm-schedule-catchup.yml, grm-schedule-failure-issue.yml
    ├─ grm-newsletter-send.yml, grm-watchlist-notify.yml, grm-admin-backend-deploy.yml

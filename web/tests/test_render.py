@@ -5167,7 +5167,7 @@ class WebFindingsZoneComparisonTest(unittest.TestCase):
         pairs = dict(re.findall(r'([A-Z]{2}):\s*(?:_t\()?"([^"]+)"\)?,?', body))
 
         canon_codes = set(grm_findings._COUNTRY_CODE_MAP.values())
-        self.assertEqual(len(canon_codes), 68, "매핑 정본 코드 수가 68이 아님(전제 재확인 필요)")
+        self.assertEqual(len(canon_codes), 77, "매핑 정본 코드 수가 77이 아님(전제 재확인 필요)")
         self.assertEqual(
             set(pairs), canon_codes,
             f"COUNTRY_LABELS_KO 코드 집합이 매핑 정본과 다름 — "
@@ -5194,6 +5194,9 @@ class WebFindingsZoneComparisonTest(unittest.TestCase):
             "OM": "오만", "CR": "코스타리카", "EG": "이집트", "MO": "마카오",
             "PH": "필리핀", "UY": "우루과이", "AW": "아루바", "EE": "에스토니아",
             "AE": "아랍에미리트",
+            # [215] 경고서한에 적힌 나라 9곳.
+            "TC": "터크스 케이커스 제도", "AL": "알바니아", "RU": "러시아", "HN": "온두라스",
+            "AM": "아르메니아", "UA": "우크라이나", "GT": "과테말라", "PA": "파나마", "VU": "바누아투",
         }
         self.assertEqual(pairs, expected, "COUNTRY_LABELS_KO 값이 고정 계약과 다름")
 

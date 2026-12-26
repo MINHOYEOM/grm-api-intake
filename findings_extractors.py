@@ -1035,7 +1035,8 @@ def _from_warning_letter(
     raw_blocks = _split_wl_violation_blocks(body)
     example_flags = _wl_example_list_flags(body)
     lead = _wl_evidence_lead(body)
-    headings = _wl_evidence_headings(body) if lead else _wl_section_headings(body)
+    by_heading = lead or _wl_numbers_all_quoted(body, _wl_numbered_candidates(body))
+    headings = _wl_evidence_headings(body) if by_heading else _wl_section_headings(body)
     parts, example_parts, part_headings = [], set(), []
     for index, block in enumerate(raw_blocks):
         block_parts = _wl_block_parts(block, cut_off=not full_text and index == len(raw_blocks) - 1)
@@ -1386,7 +1387,42 @@ _WL_PAREN_ITEM_RE = re.compile(r"(?<![\w(])(\d{1,2})\)\s*(?=Failure\s+(?:to|of)\
 _WL_SINGLE_ITEM_LEAD_RE = re.compile(r"^1\.\s+(?=" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + ")")
 
 
+# [2026-12-26] 의약품 판매 서한은 제품의 사용법·홍보 글을 그대로 인용하고, 그 안에 '1. Apply … 2. Cover …' 같은 번호가 있다. 이 번호를
+# 위반 항목으로 읽어 앞의 위반 설명은 버리고 사용법 한 토막을 지적으로 냈다(8통). 따옴표 개수로는 못 가린다 — 짝이 안 맞는 서한이 흔하다.
+# 번호 바로 앞뒤의 따옴표가 '여는 것 · 닫는 것'인지만 본다. 방향은 띄어쓰기로 정한다('right away.“ [from …' 처럼 모양이 틀린 것이 있다).
+_WL_QUOTE_MARK_RE = re.compile("[“”\"]")
+
+
+def _wl_quote_opens(text: str, index: int) -> bool | None:
+    """따옴표가 여는 것이면 True, 닫는 것이면 False, 모르면 None."""
+    before = text[index - 1] if index else " "
+    after = text[index + 1] if index + 1 < len(text) else " "
+    space_before = before.isspace() or before in "([…"
+    space_after = after.isspace() or after in ".,;:)]"
+    if space_before != space_after:
+        return space_before
+    return {"“": True, "”": False}.get(text[index])
+
+
+def _wl_inside_quotation(text: str, index: int) -> bool:
+    """index 가 인용문 안인가 — 바로 앞 따옴표가 여는 것이고 바로 뒤 따옴표가 닫는 것일 때만."""
+    before = max(text.rfind(mark, 0, index) for mark in "“”\"")
+    after = _WL_QUOTE_MARK_RE.search(text, index)
+    return (before >= 0 and after is not None
+            and _wl_quote_opens(text, before) is True and _wl_quote_opens(text, after.start()) is False)
+
+
+def _wl_numbers_all_quoted(text: str, anchors: list[tuple[int, int]]) -> bool:
+    """번호가 모두 인용문 안인가. 진짜 항목이 하나라도 있으면 False — 이미 공개된 항목의 순번(finding_id)을 바꾸지 않는다."""
+    return bool(anchors) and all(_wl_inside_quotation(text, start) for start, _end in anchors)
+
+
 def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
+    anchors = _wl_numbered_candidates(text)
+    return [] if _wl_numbers_all_quoted(text, anchors) else anchors
+
+
+def _wl_numbered_candidates(text: str) -> list[tuple[int, int]]:
     anchors: list[tuple[int, int]] = []
     last_number = 0
     for match in _WL_NUMBERED_ITEM_RE.finditer(text):

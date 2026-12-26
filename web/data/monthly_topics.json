@@ -4265,20 +4265,6 @@
        ]
       },
       {
-       "id": "finding-80677ddbaca1322d29ebca49",
-       "doc": "06d62503deb8",
-       "ag": "FDA",
-       "src": "FDA Warning Letter",
-       "firm": "Wizcure Pharmaa Private Limited",
-       "ctry": "India",
-       "date": "2026-06-30",
-       "text": "During our inspection, our investigators observed specific violations including, but not limited to, the following. 1. Your firm failed to ensure that laboratory records included complete data derived from all tests necessary to ensure compliance with established specifications and standards (21 CFR 211.194(a)). You lacked complete and original laboratory data demonstrating that the required testing was performed. For example, our investigator observed (b)(4) personnel monitoring microbial plates in your laboratory incubator with visible microbial growth. The next day, our investigator observed microbial plates with the same identification information with no growth. Both management and a microbiologist confirmed that the original microbial plates were discarded and replaced with new plates. This false data misrepresented the ISO 5 environmental conditions of your aseptic processing line. Additionally, our inspection found that you frequently failed to collect environmental monitoring, personnel monitoring, and (b)(4) samples, as required by your procedure. For example, personnel monitoring contact plates were not collected on November 29, 2025, during the manufacturing of (b)(4) solution USP (b)(4) batches (b)(4) and (b)(4) . We also identified critical discrepancies in your sample test results. We found that you failed to reliably incubate samples and record accurate microbial counts. For example, our inspection repeatedly found unreliable and incorrect microbiology data, i",
-       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/wizcure-pharmaa-private-limited-726378-06242026",
-       "cl": [
-        "21 CFR 211.194"
-       ]
-      },
-      {
        "id": "finding-937f15684ef7b1013cbcbb69",
        "doc": "06d62503deb8",
        "ag": "FDA",

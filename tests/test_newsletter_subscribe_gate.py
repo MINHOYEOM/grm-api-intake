@@ -497,6 +497,7 @@ globalThis.setTimeout=(f,ms)=>{delays.push(ms);timers.push(f);};const timers=[];
 function post(p){asks.push(p);return Promise.resolve(REPLY);}
 function toEmail(f,u,quiet){u.stage="email";u.pid="";log.push(["email",quiet===true]);}
 function say(u,t){log.push(["say",t]);}
+function others(){}
 BLOCK
 (async()=>{const u={stage:"code",pid:"p1",busy:false};watchBounce({},u);if(CHANGE)u.pid="p2";
 for(const f of timers){f();for(let i=0;i<5;i++)await null;}
@@ -534,6 +535,40 @@ console.log(JSON.stringify({asks,delays,log,stage:u.stage}));})();
             self.assertIn(hint, pend, rel)
             sent = re.search(r"\n    sent:'(.*?)',\n", s).group(1)
             self.assertIn({"스팸함": "이 화면은 닫아도 됩니다", "spam folder": "you can close this page"}[hint], sent, rel)
+
+    def test_code_can_be_sent_after_coming_back(self):
+        """[2026-12-26] 돌아온 칸은 이메일이 비어 있다 — 숨긴 필수 칸이 제출을 말없이 막지 않게 검사에서 뺀다.
+        이메일 칸으로 돌아가면 다시 필수로 살아난다."""
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        code = script[script.index("function toCode("):script.index("function toEmail(")]
+        email = script[script.index("function emailBox("):script.index("function codeActs(")]
+        self.assertIn("u.email.style.display='none';u.email.disabled=true;", code)
+        self.assertIn("u.email.style.display='';u.email.disabled=false;", email)
+
+    def test_pasted_code_keeps_six_digits(self):
+        """메일에서 붙여 넣은 빈칸·글자는 걷고 숫자 여섯을 남긴다. 글자 수 제한은 앞 빈칸을 세어 끝자리를 잘랐다."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("maxLength", script)
+        fn = re.search(r"\n  function digits\([^\n]*\}\n", script).group(0)
+        r = subprocess.run([node, "-e", fn + "console.log([' 693316','693 316','코드 693316','\uff16\uff19\uff13\uff13\uff11\uff16','6933','6933160'].map(digits).join())"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.strip(), "693316,693316,693316,693316,6933,693316")
+
+    def test_every_box_on_the_page_moves_together(self):
+        """하단 팝업에서 신청한 뒤 팝업이 비키거나 닫혀도 화면의 구독 칸이 코드 입력으로 남는다. 확정·이메일 바꾸기도 함께."""
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("watchBounce(f,u);follow(f,u);return;", script)
+        self.assertIn("emailBox(f,u);others(f,function(g,gu){if(gu.stage==='code')emailBox(g,gu);});", script)
+        self.assertIn("pendClear();u.stage='done';rest(f);", script)
+        self.assertIn("if(u.busy||u.stage==='done')return;", script)
+
+    def test_dead_code_offers_a_way_to_sign_up_again(self):
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("dead&&!u.addr?[[T.again,function(){toEmail(f,u);}]]:codeActs(f,u)", script)
 
     def test_mask_hides_local_part(self):
         node = shutil.which("node")

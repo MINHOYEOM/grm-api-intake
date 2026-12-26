@@ -982,6 +982,9 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 .sub-form input.grm-code{width:220px;max-width:100%;height:52px;border:1.5px solid var(--line-2);border-radius:var(--rad-s);background:var(--canvas);padding:0 18px;font-family:var(--sans);font-size:18px;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)}
 .grm-inl-form input.grm-code:focus,.sub-form input.grm-code:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-tint)}
 .grm-cta-form input.grm-code{min-width:150px;font-variant-numeric:tabular-nums}
+/* 확인 메일을 기다리는 동안(html.grm-sub-wait) — 오른쪽 아래 홍보 카드가 코드 넣는 하단 팝업을 덮지 않게 내리고, 팝업 안내 글자를 읽히는 크기로. */
+.grm-sub-wait .grm-promo{display:none!important}
+.grm-sub-wait .grm-cta-txt span{font-size:13px}
 .grm-ts{flex:1 0 100%}
 </style>
 <script>
@@ -996,7 +999,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     codeLabel:'{{ _("메일로 받은 6자리 코드")|js_sq }}',codePh:'{{ _("6자리 코드")|js_sq }}',confirm:'{{ _("확인")|js_sq }}',
     sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르면 끝나니 이 화면은 닫아도 됩니다. 6자리 코드를 여기에 입력해도 됩니다. 24시간 동안 유효합니다. 회사 메일은 늦게 오거나 스팸함·격리함에 있을 수 있습니다.")|js_sq }}',
     pending:'{{ _("{m} 로 확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 회사 메일은 늦게 오거나 스팸함·격리함에 있을 수 있습니다.", m="{m}")|js_sq }}',
-    resend:'{{ _("코드 다시 받기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
+    resend:'{{ _("코드 다시 받기")|js_sq }}',again:'{{ _("다시 신청하기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
     bad:'{{ _("코드가 맞지 않습니다. 다시 확인해 주세요.")|js_sq }}',expired:'{{ _("코드가 만료되었거나 없습니다. 코드를 다시 받아 주세요.")|js_sq }}',
     bounced:'{{ _("확인 메일이 되돌아왔습니다. 이메일 주소를 확인하고 다시 신청해 주세요.")|js_sq }}',
     tooMany:'{{ _("시도 횟수를 넘었습니다. 코드를 다시 받아 주세요.")|js_sq }}',limit:'{{ _("요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
@@ -1115,13 +1118,30 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       default:return T.generic;
     }
   }
+  function digits(s){return String(s).replace(/[\uFF10-\uFF19]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-65248);}).replace(/[^0-9]/g,'').slice(0,6);}
+  // 이 화면의 다른 구독 칸들 — 신청·확정·이메일 바꾸기를 한 칸에서 하면 나머지도 같은 단계로 맞춘다.
+  function others(f,fn){for(var i=0;i<forms.length;i++)if(forms[i]!==f)fn(forms[i],ui(forms[i]));}
+  // 하단 팝업에서 신청하고 팝업이 비켜나거나 닫혀도, 화면의 구독 칸에서 코드를 이어 넣을 수 있게 한다.
+  function follow(f,u){
+    others(f,function(g,gu){
+      gu.pid=u.pid;gu.addr=u.addr;gu.lang=u.lang;gu.masked=mask(u.addr);
+      if(gu.stage==='email')toCode(g,gu,true);
+      say(gu,T.pending.replace('{m}',gu.masked),codeActs(g,gu));
+    });
+  }
   function toCode(f,u,quiet){
     u.stage='code';
-    u.email.style.display='none';
+    // [코드가 안 보내지던 결함 2026-12-26] 다른 화면·새로고침으로 돌아온 칸은 이메일이 비어 있다. 숨긴 필수 칸이 비면
+    // 브라우저가 제출을 말없이 막아 코드를 넣어도 아무 일이 없었다 — 숨기는 동안은 검사에서 뺀다(disabled).
+    u.email.style.display='none';u.email.disabled=true;
+    document.documentElement.classList.add('grm-sub-wait');
     var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='none';
     if(!u.code){
       var c=document.createElement('input');
-      c.type='text';c.className='grm-code';c.required=true;c.maxLength=6;c.pattern='[0-9]{6}';
+      c.type='text';c.className='grm-code';c.required=true;c.pattern='[0-9]{6}';
+      // 메일에서 붙여 넣으면 빈칸·글자가 섞인다 — 숫자 여섯만 남긴다(글자 수 제한은 앞 빈칸을 세어 끝자리를 잘랐다).
+      c.addEventListener('input',function(e){if(e.isComposing)return;var v=digits(c.value);if(v!==c.value)c.value=v;});
+      c.addEventListener('compositionend',function(){c.value=digits(c.value);});
       c.setAttribute('inputmode','numeric');c.setAttribute('autocomplete','one-time-code');
       c.setAttribute('aria-label',T.codeLabel);c.placeholder=T.codePh;
       u.email.parentNode.insertBefore(c,u.email.nextSibling);u.code=c;
@@ -1131,13 +1151,17 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     if(!quiet){try{u.code.focus();}catch(_){}}
   }
   function toEmail(f,u,quiet){
+    emailBox(f,u);others(f,function(g,gu){if(gu.stage==='code')emailBox(g,gu);});
+    if(!quiet){try{u.email.focus();}catch(_){}}
+  }
+  function emailBox(f,u){
     u.stage='email';u.pid='';pendClear();
     if(u.code)u.code.style.display='none';
-    u.email.style.display='';
+    u.email.style.display='';u.email.disabled=false;
+    document.documentElement.classList.remove('grm-sub-wait');
     var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='';
     if(u.btn)u.btn.textContent=u.label;
     say(u,'');
-    if(!quiet){try{u.email.focus();}catch(_){}}
   }
   // 다시 받기는 이 화면에서 이메일을 넣은 경우에만(다른 화면에서 이어 온 경우엔 주소를 모른다).
   function codeActs(f,u){var a=[];if(u.addr)a.push([T.resend,function(){if(!u.busy)send(f,u);}]);a.push([T.change,function(){toEmail(f,u);}]);return a;}
@@ -1150,6 +1174,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     post({action:'status',pid:pid}).then(function(j){
       if(j.bounced!==true||u.stage!=='code'||u.pid!==pid||u.busy)return;
       toEmail(f,u,true);say(u,T.bounced);
+      others(f,function(g,gu){say(gu,T.bounced);});
     },function(){});
   }
   function watchBounce(f,u){var pid=u.pid;[10,30,90].forEach(function(s){setTimeout(function(){if(u.pid===pid)askBounce(f,u);},s*1000);});}
@@ -1160,13 +1185,25 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       return post({action:'request',email:u.addr,lang:u.lang,path:sp(location.pathname),hp:hp?hp.value:'',token:tok,slot:slotOf(f)})
         .then(function(j){
           busy(u,false);
-          if(j.ok){if(j.pid){u.pid=String(j.pid);pendSet(u);}toCode(f,u);say(u,T.sent,codeActs(f,u));watchBounce(f,u);return;}
+          if(j.ok){if(j.pid){u.pid=String(j.pid);pendSet(u);}toCode(f,u);say(u,T.sent,codeActs(f,u));watchBounce(f,u);follow(f,u);return;}
           say(u,errText(j),u.stage==='code'?codeActs(f,u):null);
         },function(){busy(u,false);say(u,T.generic,u.stage==='code'?codeActs(f,u):null);});
     },function(){busy(u,false);say(u,T.human,u.stage==='code'?codeActs(f,u):null);});
   }
+  // 한 칸에서 확정되면 코드를 기다리던 나머지 칸도 끝낸다(홈 구독 밴드는 완료 표시, 그 밖의 칸은 숨기고 팝업은 내린다).
+  function rest(f){
+    others(f,function(g,gu){
+      if(gu.stage!=='code')return;
+      gu.stage='done';
+      var pop=g.closest&&g.closest('.grm-cta');if(pop)pop.classList.remove('on');
+      var box=g.closest&&(g.closest('.grm-inl')||g.closest('.subscribe'));
+      if(!box)return;
+      var inn=box.querySelector('.grm-inl-in'),done=box.querySelector('.grm-inl-done');
+      if(box.classList.contains('grm-inl--band')&&inn&&done){inn.hidden=true;done.hidden=false;}else box.hidden=true;
+    });
+  }
   function finish(f,u){
-    pendClear();
+    pendClear();u.stage='done';rest(f);
     try{localStorage.setItem('grm-sub-ok','1');}catch(_){}
     f.hidden=true;
     var row=f.closest&&f.closest('.grm-inl');
@@ -1202,15 +1239,17 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       if(j.ok&&j.status==='subscribed'){finish(f,u);return;}
       if(j.ok&&j.status==='blocked_unsubscribed'){pendClear();say(u,T.blocked,[[T.change,function(){toEmail(f,u);}]]);return;}
       // 만료·한도 초과면 기억한 대기 상태도 버린다(다른 화면에서 다시 열리지 않게).
-      if(j.error==='expired'||j.error==='too_many_attempts')pendClear();
-      say(u,errText(j),codeActs(f,u));
+      // 다시 온 칸은 주소를 몰라 '코드 다시 받기'가 없다 — 코드가 죽었으면 다시 신청할 길을 바로 준다.
+      var dead=j.error==='expired'||j.error==='too_many_attempts';
+      if(dead)pendClear();
+      say(u,errText(j),dead&&!u.addr?[[T.again,function(){toEmail(f,u);}]]:codeActs(f,u));
     },function(){busy(u,false);say(u,T.generic,codeActs(f,u));});
   }
   for(var i=0;i<forms.length;i++)(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var u=ui(f);
-      if(u.busy)return;
+      if(u.busy||u.stage==='done')return;
       if(u.stage==='code'){if(u.code&&u.code.checkValidity())confirmCode(f,u);else say(u,T.bad,codeActs(f,u));return;}
       if(!u.email||!u.email.checkValidity()){say(u,T.badEmail);return;}
       var r=f.querySelector('input[name=grm_sub_lang]:checked');
@@ -1247,7 +1286,10 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   // 다른 탭(메일 링크 확정 화면)에서 확정되면 이 탭의 칸도 끝낸다.
   function settleAll(){
     if(!subOk())return;
-    for(var k=0;k<forms.length;k++){var fu=ui(forms[k]);if(fu.stage==='code')finish(forms[k],fu);}
+    // 떠 있는 팝업이 있으면 그 칸에, 없으면 첫 칸에 완료를 보인다(나머지는 finish 가 정리한다).
+    var pick=null;
+    for(var k=0;k<forms.length;k++){if(ui(forms[k]).stage!=='code')continue;if(!pick||(forms[k].closest&&forms[k].closest('.grm-cta.on')))pick=forms[k];}
+    if(pick)finish(pick,ui(pick));
   }
   restore();
   window.addEventListener('storage',function(e){if(e.key==='grm-sub-ok'||e.key===null)settleAll();});
@@ -1369,7 +1411,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     return false;
   }
   // 국문 오른쪽 아래 카드(site-promo.js .one)도 같은 질문지를 말한다 — 떠 있는 동안은 이 창이 기다린다(쓰는 중이면 그대로 둔다).
-  function cardUp(){var p=document.querySelector('.grm-promo.one');return !!p&&p.style.visibility!=='hidden';}
+  function cardUp(){var p=document.querySelector('.grm-promo.one');return !!p&&p.getClientRects().length>0&&p.style.visibility!=='hidden';}
   function tick(){
     if(el.hasAttribute('data-done'))return;                      // 방금 여기서 구독을 마쳤다 — 받기 링크를 닫기 전까지 둔다
     if(hidden()){el.classList.remove('on');return;}

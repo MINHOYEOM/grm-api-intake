@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T09:44:55Z",
+ "generated_at": "2026-12-26T10:49:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51936698457,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T10:46:44Z",
+    "updatedAt": "2026-12-26T10:46:52Z",
+    "headBranch": "automation/findings-facets-auto-51936006951",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51936698457"
+   },
+   {
+    "databaseId": 51935951258,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T10:39:43Z",
+    "updatedAt": "2026-12-26T10:48:26Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2718)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51935951258"
+   },
+   {
+    "databaseId": 51934358493,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T10:24:58Z",
+    "updatedAt": "2026-12-26T10:30:42Z",
+    "headBranch": "automation/findings-docs-auto-51930823319",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51934358493"
+   },
+   {
+    "databaseId": 51931906094,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T10:02:35Z",
+    "updatedAt": "2026-12-26T10:09:38Z",
+    "headBranch": "automation/findings-docs-auto-51930823319",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51931906094"
+   },
+   {
     "databaseId": 51929050139,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(구독): 돌아온 화면에서 코드를 넣어도 보내지지 않던 결함 등 5건 (#2715)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51929050139"
-   },
-   {
-    "databaseId": 51928398250,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-26T09:29:50Z",
-    "updatedAt": "2026-12-26T09:35:43Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2714)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51928398250"
-   },
-   {
-    "databaseId": 51927477661,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T09:21:06Z",
-    "updatedAt": "2026-12-26T09:28:47Z",
-    "headBranch": "claude/subscribe-stuck-1226",
-    "displayTitle": "fix(구독): 돌아온 화면에서 코드를 넣어도 보내지지 않던 결함 등 5건",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927477661"
-   },
-   {
-    "databaseId": 51927283243,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T09:19:22Z",
-    "updatedAt": "2026-12-26T09:26:36Z",
-    "headBranch": "main",
-    "displayTitle": "feat(db): 216 방문 통계에서 같은 봇을 두 번 빼지 않는다(파일만, 미적용) (#2713)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927283243"
-   },
-   {
-    "databaseId": 51927244288,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-26T09:19:00Z",
-    "updatedAt": "2026-12-26T09:19:31Z",
-    "headBranch": "main",
-    "displayTitle": "fix(admin): 자동 접속으로 뺀 날을 방문 표·성장 일보에 남기고 두 번 뺀 방문을 되돌린다 (#2712)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927244288"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51936877291,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T10:48:27Z",
+    "updatedAt": "2026-12-26T10:48:50Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51936877291"
+   },
+   {
     "databaseId": 51929960821,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927301009"
-   },
-   {
-    "databaseId": 51926700454,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T09:13:57Z",
-    "updatedAt": "2026-12-26T09:14:21Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51926700454"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51930673798,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T09:51:01Z",
+    "updatedAt": "2026-12-26T09:51:52Z",
+    "headBranch": "main",
+    "displayTitle": "번역: 경고서한 글 5건에서 문장 사이에 낀 쪽머리를 뺀다 (#2717)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51930673798"
+   },
    {
     "databaseId": 51919388604,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(483): 빠진 관찰 177건 국문(입력 적용 뒤) (#2658)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876603474"
-   },
-   {
-    "databaseId": 51876180754,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T01:15:37Z",
-    "updatedAt": "2026-12-26T01:16:10Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 빠진 관찰 4건 국문(입력 적용 뒤) (#2650)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876180754"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

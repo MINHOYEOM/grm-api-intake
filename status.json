@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T05:02:22Z",
+ "generated_at": "2026-12-26T05:31:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51902088403,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T05:19:28Z",
+    "updatedAt": "2026-12-26T05:30:23Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh monthly topic roundups (#2708)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51902088403"
+   },
+   {
     "databaseId": 51899948897,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-26T04:59:21Z",
-    "updatedAt": "2026-12-26T04:59:39Z",
+    "updatedAt": "2026-12-26T05:04:41Z",
     "headBranch": "automation/monthly-topics-51899436188",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51899948897"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "나라 이름표에 경고서한 9개 나라와 Puerto Rico 추가 (migration 215, 미적용) (#2704)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51896907777"
-   },
-   {
-    "databaseId": 51896885171,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-26T04:29:32Z",
-    "updatedAt": "2026-12-26T04:29:50Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2703)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51896885171"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51903228491,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T05:30:25Z",
+    "updatedAt": "2026-12-26T05:30:47Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51903228491"
+   },
+   {
     "databaseId": 51899938261,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51893024024"
-   },
-   {
-    "databaseId": 51887674585,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T03:02:38Z",
-    "updatedAt": "2026-12-26T03:03:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51887674585"
    }
   ],
   "grm-findings-translate-apply.yml": [

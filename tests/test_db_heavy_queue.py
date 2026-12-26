@@ -7,10 +7,9 @@ GitHub concurrency 의 기본값은 그룹마다 대기 1건만 남기고 나머
 """
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
-
-import yaml
 
 WF = Path(__file__).resolve().parent.parent / ".github" / "workflows"
 HEAVY = {
@@ -25,39 +24,66 @@ HEAVY = {
 }
 
 
-def _load(name: str) -> dict:
-    return yaml.safe_load((WF / name).read_text(encoding="utf-8"))
+def _text(name: str) -> str:
+    return (WF / name).read_text(encoding="utf-8")
+
+
+def _block(text: str, key: str, indent: int) -> str:
+    """`key:` 아래에 더 깊게 들여 쓴 부분. 그 깊이에 정확히 하나 있어야 한다(없거나 둘이면 실패)."""
+    lines = text.splitlines()
+    pad = " " * indent
+    heads = [i for i, l in enumerate(lines) if re.match(rf"{pad}{re.escape(key)}:\s*(#.*)?$", l)]
+    if len(heads) != 1:
+        raise AssertionError(f"{key}: (들여쓰기 {indent}) 가 {len(heads)}개 — 1개여야 한다")
+    out = []
+    for line in lines[heads[0] + 1:]:
+        if line.strip() and not line.lstrip().startswith("#") and len(line) - len(line.lstrip()) <= indent:
+            break
+        out.append(line)
+    return "\n".join(out)
+
+
+def _concurrency(text: str, indent: int) -> dict[str, str]:
+    """concurrency 블록의 모든 값(주석 제외). 같은 키가 두 번이면 실패."""
+    pairs = re.findall(r"(?m)^\s*([\w-]+):\s*([^#\n]*?)\s*(?:#.*)?$", _block(text, "concurrency", indent))
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise AssertionError(f"concurrency 키 중복: {pairs}")
+    return out
+
+
+def _name(name: str) -> str:
+    return re.search(r"(?m)^name:\s*(.+?)\s*$", _text(name)).group(1)
 
 
 class HeavyQueue(unittest.TestCase):
     def test_heavy_jobs_share_one_queue_without_cancelling(self):
         for name, job in HEAVY.items():
-            self.assertEqual(_load(name)["jobs"][job]["concurrency"],
-                             {"group": "grm-db-heavy", "cancel-in-progress": False, "queue": "max"}, name)
+            self.assertEqual(_concurrency(_block(_block(_text(name), "jobs", 0), job, 2), 4),
+                             {"group": "grm-db-heavy", "cancel-in-progress": "false", "queue": "max"}, name)
 
     def test_nobody_joins_the_group_with_other_settings(self):
-        users = {p.name for p in WF.glob("*.yml") if "group: grm-db-heavy" in p.read_text(encoding="utf-8")}
+        users = {p.name for p in WF.glob("*.yml") if re.search(r"group:\s*[\"']?grm-db-heavy", p.read_text(encoding="utf-8"))}
         self.assertEqual(users, set(HEAVY))
 
     def test_push_applies_never_lose_a_batch_while_waiting(self):
         for name in ("grm-findings-translate-apply.yml", "grm-findings-detail-apply.yml"):
-            c = _load(name)["concurrency"]
-            self.assertEqual((c["cancel-in-progress"], c["queue"]), (False, "max"), name)
+            self.assertEqual(_concurrency(_text(name), 0),
+                             {"group": name[len("grm-"):-len(".yml")], "cancel-in-progress": "false", "queue": "max"}, name)
 
     def test_no_job_waits_for_another_member(self):
         # 줄 안의 잡이 같은 줄의 다른 워크플로를 부르고 기다리면 영원히 멈춘다.
         for name in HEAVY:
-            text = (WF / name).read_text(encoding="utf-8")
+            text = _text(name)
             for other in HEAVY:
                 self.assertNotIn(f"gh workflow run {other}", text, name)
 
     def test_health_check_follows_heavy_work(self):
-        wf = _load("grm-db-io-health.yml")
-        on = wf.get("on", wf.get(True))
-        names = {_load(n)["name"] for n in HEAVY}
-        self.assertTrue(on["workflow_run"]["workflows"])
-        self.assertLessEqual(set(on["workflow_run"]["workflows"]), names)
-        self.assertEqual(on["workflow_run"]["types"], ["completed"])
+        run = _block(_block(_text("grm-db-io-health.yml"), "on", 0), "workflow_run", 2)
+        listed = re.findall(r"(?m)^\s*-\s+(.+?)\s*$", _block(run, "workflows", 4))
+        self.assertEqual(set(listed), {_name(n) for n in (
+            "grm-kg-link.yml", "grm-findings-translate-apply.yml", "grm-findings-detail-apply.yml", "grm-findings-docs.yml")})
+        self.assertRegex(run, r"(?m)^    types: \[completed\]$")
 
 
 if __name__ == "__main__":

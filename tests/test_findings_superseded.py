@@ -102,6 +102,19 @@ class SupersedeCoverageTest(unittest.TestCase):
         self.assertFalse(rbf.stale_covered(old, [first + "…"]))
         self.assertFalse(rbf.stale_covered(old, ["Your firm failed to clean equipment.", second]))
 
+    def test_insanitary_conditions_heading_is_cut_but_its_sentence_is_compared(self):
+        first = "Your firm manufactures homeopathic and over-the-counter (OTC) drug products."
+        old = ("During our inspection, our investigator observed specific violations including, but not limited to, "
+               f"the following. Insanitary Conditions {first}")
+        self.assertTrue(rbf.stale_covered(old, [first]))
+        self.assertEqual(rbf.missing_sentences(old, [first]), [])
+        # 제목만 봐준다 — 뒤 문장이 새 글에 없거나, 문장의 주어로 쓰인 말이면 여전히 덮이지 않음
+        other = "Your firm manufactures sterile injectable drug products."
+        self.assertFalse(rbf.stale_covered(old, [other]))
+        self.assertEqual(rbf.missing_sentences(old, [other]), [first])
+        subject = "Insanitary Conditions were observed in the production area."
+        self.assertFalse(rbf.stale_covered(subject, ["were observed in the production area."]))
+
     def test_number_at_the_very_end_is_still_compared(self):
         old = "Your firm failed to investigate the rejected batches of lot 12."
         self.assertFalse(rbf.stale_covered(old, ["Your firm failed to investigate the rejected batches of lot 13."]))

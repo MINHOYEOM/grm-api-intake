@@ -27,7 +27,7 @@
       "title_ko": "절차서가 정한 조사를 개시하지 않았다",
       "title_en": "Investigations called for by the procedure were not opened",
       "quotes": [
-        { "finding_id": "finding-9432918cbf2aec9ccc7a8e94", "raw_signal_id": "rawsig-f5f374d1f04d9f593c054afd", "document_id": "4db9e979bf04", "source": "FDA Warning Letter",
+        { "finding_id": "finding-1001d4996810ebe09088f39b", "raw_signal_id": "rawsig-f5f374d1f04d9f593c054afd", "document_id": "4db9e979bf04", "source": "FDA Warning Letter",
           "firm": "UCSF Radiopharmaceutical Facility", "date": "2026-04-21",
           "quote_ko": "귀사의 품질부서(QU)는 표준작업절차서(SOP) SOP Q043 \"Laminar Flow Hood Environmental Monitoring\"이 요구하는 대로 생산 구역의 불리한 EM 추세를 조사하지 않았다.",
           "quote_en": "Your quality unit (QU) did not investigate adverse EM trends in your production areas as required by your standard operating procedure (SOP), SOP Q043 “Laminar Flow Hood Environmental Monitoring.”" },

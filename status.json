@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T09:20:08Z",
+ "generated_at": "2026-12-26T09:27:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51927283243,
+    "databaseId": 51927477661,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T09:21:06Z",
+    "updatedAt": "2026-12-26T09:21:15Z",
+    "headBranch": "claude/subscribe-stuck-1226",
+    "displayTitle": "fix(구독): 돌아온 화면에서 코드를 넣어도 보내지지 않던 결함 등 5건",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927477661"
+   },
+   {
+    "databaseId": 51927283243,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-26T09:19:22Z",
-    "updatedAt": "2026-12-26T09:19:38Z",
+    "updatedAt": "2026-12-26T09:26:36Z",
     "headBranch": "main",
     "displayTitle": "feat(db): 216 방문 통계에서 같은 봇을 두 번 빼지 않는다(파일만, 미적용) (#2713)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927283243"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings document pages (#2711)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51925769563"
-   },
-   {
-    "databaseId": 51924578098,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T08:54:17Z",
-    "updatedAt": "2026-12-26T08:59:31Z",
-    "headBranch": "claude/rum-excess-merge-216",
-    "displayTitle": "feat(db): 216 방문 통계에서 같은 봇을 두 번 빼지 않는다 (파일만, 운영 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51924578098"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51928073758,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T09:26:38Z",
+    "updatedAt": "2026-12-26T09:27:05Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51928073758"
+   },
+   {
     "databaseId": 51927301009,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51899938261"
-   },
-   {
-    "databaseId": 51897576550,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T04:35:58Z",
-    "updatedAt": "2026-12-26T04:40:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51897576550"
    }
   ],
   "grm-findings-translate-apply.yml": [

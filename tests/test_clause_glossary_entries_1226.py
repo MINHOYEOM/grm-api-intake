@@ -67,5 +67,52 @@ class StoredGlossaryTest(unittest.TestCase):
         self.assertGreater(seen, 25)
 
 
+class BoldHeadTest(unittest.TestCase):
+    """용어 정의 조항의 표제만 굵게 — 세 조항의 국·영에만, 글자는 그대로."""
+
+    @classmethod
+    def setUpClass(cls):
+        import clause_text_page as ctp
+        import render
+        cls.ctp, cls.render = ctp, render
+        cls.pages = list(ctp.pages(ctp.build(ctp.for_lang(ctp.load_sources(), "ko"))))
+
+    def _hit(self):
+        for d, c in self.pages:
+            src, ko = self.ctp.entry_head_lengths(d["source_key"], d["key"], c)
+            if any(src) or any(ko):
+                yield d, c, src, ko
+
+    def test_only_the_three_glossary_clauses(self):
+        self.assertEqual({(d["key"], c["number"]) for d, c, _s, _k in self._hit()},
+                         {(doc, number) for doc, (number, _h) in ctc.EU_ENTRY_HEADS.items()})
+
+    def test_every_entry_has_a_head_in_both_languages_and_no_sentence_is_a_head(self):
+        for d, c, src, ko in self._hit():
+            heads = ctc.EU_ENTRY_HEADS[d["key"]][1]
+            self.assertEqual(list(heads), [p[:n] for p, n in zip(c["paras"], src) if n])
+            self.assertEqual([bool(n) for n in src], [bool(n) for n in ko], d["key"])
+            for p, n in zip(c["ko_paras"], ko):
+                if n:
+                    with self.subTest(p[:n]):
+                        self.assertRegex(p[:n], r"[^다][.:]$")
+                        self.assertNotIn("다.", p[:n - 1].split("(")[0])
+                        self.assertTrue(p[n:].strip())
+
+    def test_a_korean_sentence_is_not_taken_as_a_head(self):
+        c = {"number": "5", "paras": ["Importer. The holder."] * 3,
+             "ko_paras": ["허가를 받은 사람이다. 뒤 문장.", "수입업자. 허가의 보유자.", "가" * 41 + ". 뒤 문장."]}
+        self.assertEqual(self.ctp.entry_head_lengths("eu_gmp", "annex16", c)[1], [0, 5, 0])
+        self.assertEqual(self.ctp.entry_head_lengths("eu_gmp", "annex16", {**c, "ko_paras": ["수입업자. 짝 없음."]})[1], [])
+
+    def test_bold_wraps_the_head_and_keeps_every_letter(self):
+        M = self.render.Markup
+        ps = [M('<a class="ct-term" href="x">R&amp;D</a> 표제. 뜻'), M("머리 문장"), M('가 <a href="x">나다라</a>. 뜻')]
+        out = self.render.clause_bold_heads(ps, [7, 0, 3])
+        self.assertEqual(out[0], '<strong><a class="ct-term" href="x">R&amp;D</a> 표제.</strong> 뜻')
+        self.assertEqual(out[1:], ps[1:])                       # 표제 없음 · 경계가 링크 안
+        self.assertEqual([p.striptags() for p in ps], [p.striptags() for p in out])
+
+
 if __name__ == "__main__":
     unittest.main()

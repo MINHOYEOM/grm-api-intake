@@ -7169,6 +7169,28 @@ def firm_import_alerts(names, index: dict[str, list[dict[str, Any]]]) -> list[di
     return out
 
 
+_SUB_BULLET = re.compile(r"(?:^|(?<=[.:;]) )o (?=\S)")
+_SUB_BULLET_LOOSE = re.compile(r"(?:^|\s)o (?=\S)")
+
+
+def request_rows(requests: "list[str]") -> "list[dict[str, Any]]":
+    """FDA 요구 문장 → 목록 줄 [{text, sub}]. 원문의 둘째 단계 글머리표 'o' 로 시작하는 줄은 sub=True 이고 text 에서 'o' 를 뺀다.
+
+    줄 첫머리이거나 앞 글이 마침표·쌍점으로 끝난 'o' 만 글머리표로 본다. 끝 표시 없이 이어 붙은 'o' 가 섞인 문장은
+    마지막 항목이 어디서 끝나는지 알 수 없어 나누지 않고 그대로 둔다."""
+    out: list[dict[str, Any]] = []
+    for row in requests:
+        marks = list(_SUB_BULLET.finditer(row))
+        if not marks or len(marks) != len(_SUB_BULLET_LOOSE.findall(row)):
+            out.append({"text": row, "sub": False})
+            continue
+        if marks[0].start():
+            out.append({"text": row[:marks[0].start()], "sub": False})
+        for m, nxt in zip(marks, [*(x.start() for x in marks[1:]), len(row)]):
+            out.append({"text": row[m.end():nxt], "sub": True})
+    return out
+
+
 def doc_finding_anatomy(doc: dict[str, Any], f: dict[str, Any], lang: str,
                         link) -> "dict[str, Any] | None":
     """경고서한 지적 1건을 '지적 내용·회사 회신·FDA 판단·FDA 요구'로 나눈 표시용 뷰.
@@ -7190,7 +7212,7 @@ def doc_finding_anatomy(doc: dict[str, Any], f: dict[str, Any], lang: str,
         "lead": link(parts["lead"]),
         "issues": [{k: (link(v) if v else "") for k, v in it.items()} for it in parts["issues"]],
         "request_head": link(parts["request_head"]) if parts["request_head"] else "",
-        "requests": [link(r) for r in parts["requests"]],
+        "requests": [{**r, "text": link(r["text"])} for r in request_rows(parts["requests"])],
     }
 
 

@@ -873,6 +873,7 @@ grm-api-intake/
 │  ├─ fixtures/mfds_attendees/      # 실사자 표 익명화 텍스트(정답 2건·복수 표 3건)
 │  ├─ js/mfds_inspector_ui.js       # 네트워크 없는 UI 계약 검증
 │  ├─ fixtures/mfds_dosage_group_values_1224.json · test_firm_dosage_group_1224.py # 식약처 적합판정 제형 칸 운영 값 251가지(값·행 수만) + firm.js 제형 묶음 규칙 node 시험(등급·제제류·제형·세부 제형 손실 0, 표시 줄에 없는 글자가 있으면 '제형 원문')
+│  ├─ test_wl_sub_bullets_1226.py   # 경고서한 문서 'FDA 요구사항' 목록의 원문 글머리표 'o' → 안쪽 목록 줄(render.request_rows, 끝이 불분명한 줄은 그대로)
 │  ├─ test_firm_site_view_1225.py   # 업체 화면 '제조소별 기록' node 시험(제조소=FEI, 이름이 같아도 FEI 가 다르면 다른 줄, FEI 없는 기록은 '제조소 확인 안 됨'으로 남겨 합=전체, 최근 5곳+더 보기, 고르면 두 줄, 1곳이면 종전 화면)
 │  ├─ js/ops_home_render.js · fixtures/ops_home_sample.json · test_ops_center_home_ui.py # 운영 센터 홈 렌더러 Node 시험(직원 태그=DB 필드만·4상태 글자·결재 버튼 상태(처리 중·처리됨·오류)·금지 디자인·금지 문구) + admin 배선 계약(중복 id·숫자 옮겨 오기·테마 토큰·ops_decide 잠금)
 │  ├─ test_ops_center_task.py       # 126 텍스트 계약(검사 순서·42501·권한·10초 중복) + 127 시드 오프라인 검사(행·선 순서·멱등·124 불변) + 업무 지시 시트·이번 주 일 Node 시험·admin 배선(잠금·새로고침)

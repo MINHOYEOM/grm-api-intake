@@ -67,6 +67,8 @@
   .fd-part{border-left:3px solid var(--line-2);padding:2px 0 2px 14px}
   .fd-part p,.fd-part li{font-family:var(--sans);font-size:15px;line-height:1.8;color:var(--body);margin:0;word-break:keep-all}
   .fd-part ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+  .fd-part li.fd-sub{margin-left:18px;list-style:circle}
+  .fd-o{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
   .fd-lab{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
   .fd-resp{border-left-color:var(--muted)}
   .fd-judg{border-left-color:var(--coral)}
@@ -330,7 +332,7 @@
           {%- if an.requests %}
           <div class="fd-part fd-req"><span class="fd-lab">{{ _('FDA 요구사항') }}</span>
             <p>{{ an.request_head }}</p>
-            <ul>{% for r in an.requests %}<li>{{ r }}</li>{% endfor %}</ul>
+            <ul>{% for r in an.requests %}<li{% if r.sub %} class="fd-sub"><span class="fd-o" aria-hidden="true">o </span>{% else %}>{% endif %}{{ r.text }}</li>{% endfor %}</ul>
           </div>
           {%- endif %}
           {%- elif an %}

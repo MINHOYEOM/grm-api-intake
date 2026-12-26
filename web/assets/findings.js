@@ -145,7 +145,7 @@
 
   // [동기화 규칙 — 056] ISO 3166-1 alpha-2 코드 → 한국어 국가명. 매핑 정본은
   // web/migrations/055_findings_country_key.sql 의 public.grm_normalize_country() /
-  // grm_findings.py 의 _COUNTRY_CODE_MAP(고유 코드 68개) — trends.js COUNTRY_LABELS_KO 와
+  // grm_findings.py 의 _COUNTRY_CODE_MAP(고유 코드 77개) — trends.js COUNTRY_LABELS_KO 와
   // 동일 계약을 복제한다(다른 파일이라 import 불가, 계약만 복제하는 기존 관례).
   // 매핑에 없는 코드는 코드 자체를 그대로 보여준다(빈칸/추측 번역 금지).
   var COUNTRY_LABELS_KO = {
@@ -222,6 +222,16 @@
     AW: _t("아루바"),
     EE: _t("에스토니아"),
     AE: _t("아랍에미리트"),
+    // [215] 경고서한에 적혔지만 이름표에 없던 나라.
+    TC: _t("터크스 케이커스 제도"),
+    AL: _t("알바니아"),
+    RU: _t("러시아"),
+    HN: _t("온두라스"),
+    AM: _t("아르메니아"),
+    UA: _t("우크라이나"),
+    GT: _t("과테말라"),
+    PA: _t("파나마"),
+    VU: _t("바누아투"),
   };
 
   // country_key='' 버킷은 findings_search(056) 에서 sentinel 값 "UNKNOWN" 으로 필터링한다

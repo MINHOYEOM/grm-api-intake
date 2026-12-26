@@ -21,8 +21,8 @@ fresh `create or replace` (same signature, 27 more `when` pairs -- FDA Data
 Dashboard API CountryName coverage for the new fda_inspections table, 058).
 055's own copy of the function is left untouched as a historical snapshot
 (the repo's supersede convention -- see 010/013/029 headers), so it is no
-longer the *live* definition. `SqlPythonParityTest` below therefore parses
-057 (the current source of truth), not 055, for the parity check against
+longer the *live* definition. 2026-12-26: 215 supersedes 057 the same way (10
+more pairs), so `SqlPythonParityTest` below parses 215 for the parity check against
 grm_findings._COUNTRY_CODE_MAP. `Ddapi057ExtensionTest` separately pins the
 055→057 relationship (27 additive pairs, no removals, no other object
 touched) and the Python dict's DDAPI-block shape.
@@ -40,6 +40,8 @@ import grm_findings
 _MIGRATIONS_DIR = Path(__file__).resolve().parent.parent / "web" / "migrations"
 _COUNTRY_KEY_MIGRATION_PATH = _MIGRATIONS_DIR / "055_findings_country_key.sql"
 _COUNTRY_KEY_EXT_MIGRATION_PATH = _MIGRATIONS_DIR / "057_grm_normalize_country_ddapi.sql"
+_COUNTRY_NAMES_215_PATH = _MIGRATIONS_DIR / "215_country_names_wl.sql"
+_COUNTRY_NAMES_215_DOWN_PATH = _MIGRATIONS_DIR / "rollback" / "215_country_names_wl_down.sql"
 _ZONE_CATEGORY_MIGRATION_PATH = _MIGRATIONS_DIR / "038_findings_zone_category.sql"
 
 
@@ -282,8 +284,8 @@ class CountryTermTest(unittest.TestCase):
                 self.assertEqual(grm_findings.match_country_term(value), "")
 
 
-# Part 2: 057_grm_normalize_country_ddapi.sql (the *live* grm_normalize_country
-# body -- 055 superseded, see module docstring) <-> grm_findings._COUNTRY_CODE_MAP
+# Part 2: 215_country_names_wl.sql (the *live* grm_normalize_country body --
+# 055·057 superseded) <-> grm_findings._COUNTRY_CODE_MAP
 # parity.
 # ----------------------------------------------------------------------------
 
@@ -292,18 +294,16 @@ class SqlPythonParityTest(unittest.TestCase):
     """The SQL CASE/WHEN mapping and the Python _COUNTRY_CODE_MAP dict must
     encode the exact same (lowercased variant -> ISO2 code) pairs.
 
-    Parses 057 (not 055) because 057's `create or replace` is what actually
-    runs in production now -- 055's copy of the function body is a frozen
-    historical snapshot (see module docstring / 010-style supersede
-    convention), no longer the live definition.
+    Parses 215, the last `create or replace` of the function (055 → 057 → 215);
+    the earlier copies are frozen historical snapshots.
     """
 
     def setUp(self) -> None:
         self.assertTrue(
-            _COUNTRY_KEY_EXT_MIGRATION_PATH.is_file(),
-            f"missing {_COUNTRY_KEY_EXT_MIGRATION_PATH}",
+            _COUNTRY_NAMES_215_PATH.is_file(),
+            f"missing {_COUNTRY_NAMES_215_PATH}",
         )
-        self.sql = _COUNTRY_KEY_EXT_MIGRATION_PATH.read_text(encoding="utf-8")
+        self.sql = _COUNTRY_NAMES_215_PATH.read_text(encoding="utf-8")
         match = re.search(
             r"create or replace function public\.grm_normalize_country\(p_raw text\)"
             r".*?\$\$(.*?)\$\$;",
@@ -322,9 +322,10 @@ class SqlPythonParityTest(unittest.TestCase):
     def test_sql_has_expected_pair_count(self) -> None:
         # 055 시절 80개 고유 when 절(47 코드) + 057 이 추가한 27개 DDAPI 변종
         # (6개는 기존 코드 재사용, 21개는 신규 코드) = 107개 고유 when 절, 68개
-        # 고유 코드. SqlPythonParityTest.test_sql_and_python_map_are_identical
-        # 이 이 107개가 파이썬 사전과 정확히 일치하는지 별도로 고정한다.
-        self.assertEqual(len(self.sql_pairs), 107)
+        # 고유 코드. 215 가 10개(신규 코드 9개 + 'puerto rico')를 더해 117개·77개다.
+        # SqlPythonParityTest.test_sql_and_python_map_are_identical
+        # 이 이 117개가 파이썬 사전과 정확히 일치하는지 별도로 고정한다.
+        self.assertEqual(len(self.sql_pairs), 117)
 
     def test_sql_and_python_map_are_identical(self) -> None:
         sql_map = dict(self.sql_pairs)
@@ -335,14 +336,14 @@ class SqlPythonParityTest(unittest.TestCase):
         sql_codes = {code for _, code in self.sql_pairs}
         py_codes = set(grm_findings._COUNTRY_CODE_MAP.values())
         self.assertEqual(sql_codes, py_codes)
-        self.assertEqual(len(sql_codes), 68)
+        self.assertEqual(len(sql_codes), 77)
 
     def test_else_branch_returns_empty_string(self) -> None:
         self.assertIn("else ''", self.body)
 
-    def test_055_pairs_are_a_strict_subset_of_057_pairs(self) -> None:
-        # Regression guard: 057 must not have dropped or altered any of 055's
-        # original 80 pairs while appending the 27 new ones (a pure additive
+    def test_055_pairs_are_a_strict_subset_of_live_pairs(self) -> None:
+        # Regression guard: later files must not have dropped or altered any of 055's
+        # original 80 pairs while appending new ones (a pure additive
         # `create or replace`, never a narrowing one).
         old_sql = _COUNTRY_KEY_MIGRATION_PATH.read_text(encoding="utf-8")
         old_match = re.search(
@@ -363,6 +364,52 @@ class SqlPythonParityTest(unittest.TestCase):
 
     def test_case_subject_lowercases_trims_and_collapses_whitespace(self) -> None:
         self.assertIn("lower(regexp_replace(trim(coalesce(p_raw, '')), '\\s+', ' ', 'g'))", self.body)
+
+
+# ----------------------------------------------------------------------------
+class CountryNames215Test(unittest.TestCase):
+    """215 — 057 본문에 when 절 10개만 더한다. 표는 건드리지 않는다."""
+
+    ADDED = {
+        "turks & caicos islands": "TC", "albania": "AL", "russia": "RU", "honduras": "HN",
+        "armenia": "AM", "ukraine": "UA", "guatemala": "GT", "panama": "PA", "vanuatu": "VU",
+        "puerto rico": "PR",
+    }
+
+    @staticmethod
+    def _function(path: Path) -> str:
+        sql = path.read_text(encoding="utf-8")
+        return re.search(
+            r"create or replace function public\.grm_normalize_country\(p_raw text\).*?\n\$\$;\n",
+            sql, re.DOTALL).group(0)
+
+    def test_only_ten_lines_added_to_057(self) -> None:
+        old = self._function(_COUNTRY_KEY_EXT_MIGRATION_PATH).splitlines()
+        new = self._function(_COUNTRY_NAMES_215_PATH).splitlines()
+        added = [line for line in new if line not in old]
+        self.assertEqual([line for line in new if line in old], old)
+        pairs = re.findall(r"when '([^']*)'\s+then '([A-Z]{2})'", "\n".join(added))
+        self.assertEqual(dict(pairs), self.ADDED)
+        self.assertEqual(len(added), 11)  # 주석 1줄 + when 10줄
+
+    def test_rollback_restores_057_body(self) -> None:
+        self.assertEqual(self._function(_COUNTRY_NAMES_215_DOWN_PATH),
+                         self._function(_COUNTRY_KEY_EXT_MIGRATION_PATH))
+
+    def test_touches_no_table(self) -> None:
+        for path in (_COUNTRY_NAMES_215_PATH, _COUNTRY_NAMES_215_DOWN_PATH):
+            code = _strip_sql_comments(path.read_text(encoding="utf-8")).lower()
+            for word in ("alter table", "update ", "insert ", "delete ", "drop ", "grant ", "revoke "):
+                self.assertNotIn(word, code)
+
+    def test_names_as_written_in_letters(self) -> None:
+        for name, code in self.ADDED.items():
+            with self.subTest(name=name):
+                self.assertEqual(grm_findings.normalize_country(name.title()), code)
+                self.assertEqual(grm_findings.match_country_term(name.upper()), code)
+        self.assertEqual(grm_findings.normalize_country("푸에르토리코"), "PR")
+        # 미국 주와 이름이 같은 나라는 넣지 않았다.
+        self.assertEqual(grm_findings.normalize_country("Georgia"), "")
 
 
 # ----------------------------------------------------------------------------

@@ -136,7 +136,7 @@ class ListViewTest(unittest.TestCase):
                     self.assertEqual(view["rows"][0]["country_label"], expected)
 
     def test_extra_country_korean_only_on_ko(self):
-        # [2026-11-10] 68코드 표 밖 나라는 한국어 화면에서만 보충 표로 — 영어 화면은 FDA 표기 그대로.
+        # [2026-11-10] ISO2 표 밖 나라는 한국어 화면에서만 보충 표로 — 영어 화면은 FDA 표기 그대로.
         ko = iap.list_view(self._one("PAKISTAN"), tr=render.Translator("ko"), lang="ko")
         en = iap.list_view(self._one("PAKISTAN"), tr=render.Translator("en"), lang="en")
         self.assertEqual((ko["rows"][0]["country_key"], ko["rows"][0]["country_label"]),
@@ -186,7 +186,7 @@ class CountryLabelsSyncTest(unittest.TestCase):
         m = re.search(r"var COUNTRY_LABELS_KO = \{(.*?)\n  \};", src, re.S)
         self.assertIsNotNone(m)
         js = dict(re.findall(r'\b([A-Z]{2}): _t\("([^"]+)"\)', m.group(1)))
-        self.assertGreaterEqual(len(js), 68)
+        self.assertGreaterEqual(len(js), 77)
         self.assertEqual(iap.COUNTRY_LABELS_KO, js)
 
 

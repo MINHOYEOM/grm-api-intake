@@ -1,0 +1,50 @@
+{
+  "schema": "grm-483-missing-observations/v1",
+  "documents": [
+    {
+      "document_id": "fda483-135414",
+      "cut": [],
+      "add": [
+        {
+          "number": "6",
+          "deficiency": "SOP# 3.020 entitled, \"Cleaning and Maintenance of the Clean Room Facility\" (Effective date: 11/9/15) does not identify the contact time used for various disinfectants including [redacted] and [redacted].",
+          "detail": "In addition, there is no documentation to substantiate the [redacted] contact time currently in use.",
+          "finding_id": "finding-75b348ac79a480d141dab8f6"
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "document_id": "fda483-79433",
+      "cut": [],
+      "add": [
+        {
+          "number": "5",
+          "deficiency": "The responsibilities and procedures, applicable to the quality control unit are not in writing and fully followed.",
+          "detail": "Specifically, NDA Field Alert procedure, effective [redacted] is not followed in that Field Alert investigations fail to include complete documentation. Among other items the investigations fail to include documentation from the [redacted] and notification to the Johnson & Johnson affiliates possibly impacted by the field alert condition.",
+          "finding_id": "finding-441c4ac5cfefbf009e3347ea"
+        },
+        {
+          "number": "9",
+          "deficiency": "Reprocessing was performed without the review and approval of the quality control unit.",
+          "detail": "Specifically, bottles removed from the packaging lines are placed in rework bins and reworked by packaging operators without the review and approval of the quality control unit. On [redacted] the following unlabeled bottles were in re-work bins awaiting rework; unlabeled bottles of St. Joseph's Aspirin lot [redacted] were for rework on line [redacted] unlabeled bottles of Tylenol Arthritis lot [redacted] were for rework on line [redacted] Notably, there is no in-process trending for the amount of reworks generated during packaging.",
+          "finding_id": "finding-680a76b7d29ddad6fdc20c77"
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "document_id": "fda483-78981",
+      "cut": [],
+      "add": [
+        {
+          "number": "3",
+          "deficiency": "You did not adequately evaluate and qualify your contract testing laboratory.",
+          "detail": "",
+          "finding_id": "finding-1c5799ef8e5cb7abdde98e83"
+        }
+      ],
+      "dropped": []
+    }
+  ]
+}

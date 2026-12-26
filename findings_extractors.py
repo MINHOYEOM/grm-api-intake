@@ -1450,16 +1450,20 @@ def _wl_section_headings(text: str) -> list[str]:
 # (사용 목적의 근거)과 안전성 우려를 소제목 **앞에** 적고, 첫 절을 'Based on the above labeling evidence …' 로 시작한다.
 # 앞을 버리면 '위 근거'가 없는 지적이 된다(12통). 첫 절이 스스로 앞을 가리킬 때만 앞부분을 붙인다 — 그 밖의 머리말은 종전대로 버린다.
 _WL_POINTS_ABOVE_RE = re.compile(r"\s*Based on the above\b")
+# FDA 가 제품을 직접 구했다는 사실(시료 확보, 주문했더니 다른 표시의 제품이 왔다)도 머리말에만 적힌다. 절은 그 시료의 검사 결과부터 말하므로
+# 앞을 버리면 어디서 구한 제품인지 사라진다. 검토 시기·불량 판정 같은 정형 머리말은 여기 해당하지 않는다.
+_WL_PRODUCT_OBTAINED_RE = re.compile(r"\bFDA (?:obtained|purchased|attempted to purchase)\b")
 
 
 def _wl_evidence_lead(text: str) -> str:
-    """첫 소제목 절이 '위 근거'를 가리키면 그 앞부분 전체, 아니면 빈 문자열."""
+    """첫 소제목 절이 '위 근거'를 가리키거나 앞부분에 FDA 가 제품을 구한 사실이 있으면 그 앞부분 전체, 아니면 빈 문자열."""
     if _wl_item_and_section_anchors(text):
         return ""
     anchors = _wl_heading_anchors(text)
-    if len(anchors) < 2 or not _WL_POINTS_ABOVE_RE.match(text, anchors[0][1]):
+    if len(anchors) < 2:
         return ""
-    return _compact(text[:anchors[0][0]])
+    lead = _compact(text[:anchors[0][0]])
+    return lead if _WL_POINTS_ABOVE_RE.match(text, anchors[0][1]) or _WL_PRODUCT_OBTAINED_RE.search(lead) else ""
 
 
 def _wl_evidence_headings(text: str) -> list[str]:

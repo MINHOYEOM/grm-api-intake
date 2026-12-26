@@ -153,6 +153,49 @@ class EvidenceBeforeHeadingTest(unittest.TestCase):
         self.assertFalse(any("Opening words" in t for t in texts))
 
 
+class ProductObtainedByFdaTest(unittest.TestCase):
+    def test_every_rule_takes_part_in_choosing_letters_for_the_preview(self):
+        self.assertEqual(set(wr._LEGACY), set(wr.CAUSES))
+
+    """FDA 가 제품을 직접 구한 사실은 머리말에만 있다 — 소제목으로만 나뉜 서한에서 그 사실이 지적에 남아야 한다(12-26)."""
+
+    OPENING = "FDA Review Violations were identified and documented during a review of your website in May 2026. "
+    FACTS = ("In addition, FDA obtained a sample of your \u201cBalm A\u201d through your website. ",
+             "In addition, FDA attempted to purchase \u201cBalm A\u201d through your website, but instead received \u201cBalm B\u201d from your firm. ",
+             "In addition, FDA purchased \u201cBalm A\u201d through your website. ")
+    FIRST = "Based on a review of your website, \u201cBalm A\u201d is a drug under section 201(g)(1) of the FD&C Act. "
+    SECOND = "\u201cBalm A\u201d is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a)."
+
+    def body(self, fact):
+        return (self.OPENING + fact + "Unapproved New Drug Violations " + self.FIRST + "Misbranded Drug Violations " + self.SECOND)
+
+    def test_the_fact_stays_in_the_first_finding(self):
+        for fact in self.FACTS:
+            with self.subTest(fact):
+                texts = [r["finding_text"] for r in _wl_findings(self.body(fact))]
+                self.assertEqual(texts, [self.OPENING + fact + self.FIRST.strip(), self.SECOND])
+                self.assertEqual(rbf.missing_sentences(self.body(fact), texts), [])
+
+    def test_other_openings_are_still_dropped(self):
+        for fact in ("", "This review was conducted as part of FDA\u2019s public health responsibility. ",
+                     "You obtained a sample of your product. "):
+            with self.subTest(fact):
+                self.assertEqual([r["finding_text"] for r in _wl_findings(self.body(fact))], [self.FIRST.strip(), self.SECOND])
+
+    def test_the_fact_inside_a_section_does_not_pull_in_the_opening(self):
+        body = self.body("") + " FDA obtained a sample of this product."
+        self.assertTrue(_wl_findings(body)[0]["finding_text"].startswith("Based on a review"))
+
+    def test_numbered_letter_is_unchanged(self):
+        body = self.OPENING + self.FACTS[0] + ("1. Your firm failed to test each batch (21 CFR 211.165(a)). "
+                                               "2. Your firm failed to clean equipment (21 CFR 211.67(a)). "
+                                               "Unapproved New Drug Violations " + self.FIRST
+                                               + "Misbranded Drug Violations " + self.SECOND)
+        texts = [r["finding_text"] for r in _wl_findings(body)]
+        self.assertEqual(len(texts), 4)
+        self.assertFalse(any("obtained" in t for t in texts))
+
+
 class LeadInOnlyMissingTest(unittest.TestCase):
     def test_confirmed_lead_ins_and_titles_are_not_content(self):
         item = "Your firm failed to thoroughly investigate any unexplained discrepancy (21 CFR 211.192)."

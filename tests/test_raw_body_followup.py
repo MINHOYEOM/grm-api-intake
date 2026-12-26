@@ -247,6 +247,52 @@ class FollowupTest(unittest.TestCase):
         texts = [c["head"] for c in summary["per_row"][0]["insert_preview"]]
         self.assertTrue(any(t.startswith("Your firm failed to establish an adequate quality unit") for t in texts), texts)
 
+    def _scheduled(self, old, new, live, **kw):
+        appended = []
+
+        def append(b, k, findings):
+            appended.extend(findings)
+            return len(findings), 0, False, []
+        summary, _ = rbf.followup("https://x.supabase.co", "k", [(old, new)], dry_run=False,
+                                  get_rows=lambda *a: live, append_fn=append, **kw)
+        return summary, [f["finding_text"] for f in appended]
+
+    def test_scheduled_run_holds_findings_made_by_a_new_rule(self):
+        """옛 본문에서도 뽑히는데 DB 에 없는 글은 규칙이 바뀌어 생긴 것 — 공개 글이 있는 서한이면 넣지 않고 알린다."""
+        whole = _NEW_BODY.index("1. Your firm")
+        old, new = _record(_NEW_BODY), _record("Dear Sir: thank you for your letter. " + _NEW_BODY)
+        texts = [f["finding_text"] for f in rbf.fe.findings_from_raw_signal(new)]
+        self.assertEqual(texts, [f["finding_text"] for f in rbf.fe.findings_from_raw_signal(old)])
+        self.assertGreater(len(texts), 1)
+        shown = {"finding_id": "finding-old", "raw_signal_id": new["raw_signal_id"], "finding_text": _NEW_BODY[whole:],
+                 "scope_status": "ok", "review_status": "accepted", "finding_text_ko": "국문"}
+        summary, added = self._scheduled(old, new, [shown], hold_rule_made=True)
+        self.assertEqual(added, [])
+        self.assertEqual(len(summary["rule_made_held"]), len(texts))
+        self.assertEqual(rbf.unresolved(summary), [])
+        for live, hold in (([shown], False), ([], True), ([dict(shown, review_status="rejected")], True)):
+            summary, added = self._scheduled(old, new, live, hold_rule_made=hold)
+            self.assertEqual((added, summary["rule_made_held"]), (texts, []), (len(live), hold))
+
+    def test_scheduled_run_still_adds_what_the_new_body_brought(self):
+        old, new = self._pair()
+        shown = {"finding_id": "finding-old", "raw_signal_id": new["raw_signal_id"], "finding_text": "옛 글",
+                 "scope_status": "ok", "review_status": "accepted", "finding_text_ko": "국문"}
+        summary, added = self._scheduled(old, new, [shown], hold_rule_made=True)
+        before = {f["finding_text"] for f in rbf.fe.findings_from_raw_signal(old)}
+        self.assertTrue(added)
+        self.assertFalse(set(added) & before)
+        self.assertEqual({h["head"] for h in summary["rule_made_held"]} & {t[:20] for t in added}, set())
+
+    def test_only_the_scheduled_run_holds(self):
+        for argv, hold in ((["--since-days", "14", "--apply"], True), (["--doc-ids", "abc", "--apply"], False)):
+            with mock.patch.object(rbf, "fetch_changed_pairs", return_value=[]), \
+                    mock.patch.object(rbf, "followup", side_effect=RuntimeError("stop")) as spy, \
+                    mock.patch.dict("os.environ", {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}):
+                with self.assertRaises(RuntimeError):
+                    rbf.main(argv)
+            self.assertEqual(spy.call_args.kwargs["hold_rule_made"], hold)
+
     def test_unchanged_body_is_skipped(self):
         old = _record(_NEW_BODY)
         summary, _ = rbf.followup("https://x.supabase.co", "k", [(old, dict(old))], dry_run=False,

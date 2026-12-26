@@ -3,7 +3,7 @@
   "measured_on": "2026-12-26",
   "min_findings": 20,
   "totals": {
-    "findings": 29134,
+    "findings": 29133,
     "documents": 7039
   },
   "agency_labels": {
@@ -21,12 +21,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4244,
+          "findings": 4243,
           "documents": 1552,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3897
+              "c": 3896
             },
             {
               "v": "HC",
@@ -2768,12 +2768,12 @@
           "key": "IN",
           "slug": "in",
           "label_ko": "인도",
-          "findings": 2335,
+          "findings": 2334,
           "documents": 475,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1822
+              "c": 1821
             },
             {
               "v": "HC",
@@ -5319,12 +5319,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 17029,
+          "findings": 17028,
           "documents": 3639,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 17029
+              "c": 17028
             }
           ],
           "top_firms": [
@@ -5871,7 +5871,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3897,
+        "findings": 3896,
         "documents": 1353,
         "top_firms": [
           {

@@ -872,6 +872,7 @@ grm-api-intake/
 ├─ tests/                          # unittest + pytest (golden·fixtures 포함)
 │  ├─ fixtures/mfds_attendees/      # 실사자 표 익명화 텍스트(정답 2건·복수 표 3건)
 │  ├─ js/mfds_inspector_ui.js       # 네트워크 없는 UI 계약 검증
+│  ├─ test_clause_term_fragments_1226.py # 조항 '핵심 용어': 이름의 괄호에서 떨어진 토막(iii·analytical·qualification …)이 다른 뜻에 붙지 않는다(clause_text_page.FRAGMENT_RULES)
 │  ├─ fixtures/mfds_dosage_group_values_1224.json · test_firm_dosage_group_1224.py # 식약처 적합판정 제형 칸 운영 값 251가지(값·행 수만) + firm.js 제형 묶음 규칙 node 시험(등급·제제류·제형·세부 제형 손실 0, 표시 줄에 없는 글자가 있으면 '제형 원문')
 │  ├─ test_firm_site_view_1225.py   # 업체 화면 '제조소별 기록' node 시험(제조소=FEI, 이름이 같아도 FEI 가 다르면 다른 줄, FEI 없는 기록은 '제조소 확인 안 됨'으로 남겨 합=전체, 최근 5곳+더 보기, 고르면 두 줄, 1곳이면 종전 화면)
 │  ├─ js/ops_home_render.js · fixtures/ops_home_sample.json · test_ops_center_home_ui.py # 운영 센터 홈 렌더러 Node 시험(직원 태그=DB 필드만·4상태 글자·결재 버튼 상태(처리 중·처리됨·오류)·금지 디자인·금지 문구) + admin 배선 계약(중복 id·숫자 옮겨 오기·테마 토큰·ops_decide 잠금)

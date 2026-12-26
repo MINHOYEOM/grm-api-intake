@@ -746,6 +746,61 @@ def topic_labels(src: str, doc: str, number: str) -> list[str]:
     return list(t.get(top) or t.get("*") or [])
 
 
+#: 이름의 괄호를 떼어 만든 토막 가운데 조항 본문에서 다른 뜻으로 읽히는 것(2026-12-26 본문 전수 확인).
+#: 값 None = 쓰지 않는다. 문자열 = 그 꼴(정규식)일 때만 쓴다. 이름 전체와 별칭은 그대로 잇는다.
+FRAGMENT_RULES: dict[tuple[str, str], "str | None"] = {
+    ("recall-classification", "iii"): None,            # 항 번호 (iii)
+    ("linearity", "response"): None, ("linearity", "analytical"): None, ("reproducibility", "analytical"): None,
+    ("assay", "content"): None,                        # content of the record · water content
+    ("yield", "theoretical"): None, ("yield", "actual"): None,   # 'theoretical yield' 는 yield 로 이어진다
+    ("impurity-qualification", "of impurities"): None,
+    ("business-operator-recall", "korea"): None,
+    ("records-request-704a4", "section 704"): None,    # 704(a)(4) 의 앞 토막
+    ("field-alert", "far"): "(?-i:FAR)",               # as far as possible
+    ("responsible-person", "책임자"): r"책임자(?=\(Responsible person\))",   # 공정 책임자 · 유럽 혈액원 책임자(RP)
+    ("study-director", "시험책임자"): None,             # 임상시험의 Principal Investigator
+    ("process-design", "1단계"): None, ("process-qualification", "2단계"): None,
+    ("periodic-skip-testing", "주기적 시험"): None,
+    ("continuous-manufacturing", "연속 공정"): "연속 공정(?! 확인)",   # 연속 공정 확인 = continuous process verification
+    ("retesting", "재시험"): "재시험(?! ?(?:일자|예정일|기간|이전|전까지))",   # retest date
+}
+
+
+def _term_names(t: dict[str, Any], lang: str) -> set[str]:
+    """용어의 온전한 이름(소문자) — 제목·별칭과 ' / ' 로 나란히 적은 이름. 괄호는 떼지 않는다."""
+    names = [t.get("term_ko") if lang == "ko" else t.get("term_en")]
+    names += [a for a in t.get("aliases") or [] if bool(_HANGUL.search(a)) == (lang == "ko")]
+    return {y.strip().lower() for n in names if n for y in (n, *re.split(r"\s/\s", n))} - {""}
+
+
+def _clause_surfaces(terms: "list[dict[str, Any]]", lang: str) -> dict[str, dict[str, str]]:
+    """용어 id → {표기: 정규식}. 이름의 괄호를 떼어 만든 토막은 다른 용어의 이름이면 그 용어에 넘기고,
+    두 용어 이상이 나눠 가지면 이름이 그 말로 시작하는 용어만 갖는다. 나머지 예외는 FRAGMENT_RULES."""
+    owner: dict[str, set[str]] = {}
+    frag: dict[str, set[str]] = {}
+    names = {t.get("id") or "": _term_names(t, lang) for t in terms}
+    found = {t.get("id") or "": _term_surfaces(t, lang) for t in terms}
+    for tid, ss in found.items():
+        for n in names[tid]:
+            owner.setdefault(n, set()).add(tid)
+        for x in ss:
+            if x.lower() not in names[tid]:
+                frag.setdefault(x.lower(), set()).add(tid)
+    out: dict[str, dict[str, str]] = {}
+    for tid, ss in found.items():
+        keep = {}
+        for x in ss:
+            low, rx = x.lower(), re.escape(x)
+            if low not in names[tid]:
+                if owner.get(low) or (len(frag[low]) > 1 and not any(n.startswith(low) for n in names[tid])):
+                    continue
+                rx = FRAGMENT_RULES.get((tid, low), rx)
+            if rx:
+                keep[x] = rx
+        out[tid] = keep
+    return out
+
+
 def _term_surfaces(t: dict[str, Any], lang: str) -> set[str]:
     names = [t.get("term_ko") if lang == "ko" else t.get("term_en")]
     names += [a for a in t.get("aliases") or [] if bool(_HANGUL.search(a)) == (lang == "ko")]
@@ -806,14 +861,15 @@ def _key_term_hits(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] |
 
     표기가 본문에 글자로도 없으면 정규식을 돌리지 않는다(결과는 같고, 사이트 빌드의 1/3 을 쓰던 자리다)."""
     pats = []
+    surfaces = _clause_surfaces(glossary_terms or [], lang)
     for t in glossary_terms or []:
         tid = t.get("id") or ""
         if not tid or (term_ids is not None and tid not in term_ids):
             continue
-        ss = _term_surfaces(t, lang)
+        ss = surfaces[tid]
         if not ss or not (t.get("easy_ko") if lang == "ko" else t.get("easy_en")):
             continue
-        rx = re.compile("|".join(r"(?<![A-Za-z0-9가-힣])" + re.escape(s) + r"(?![A-Za-z0-9가-힣])"
+        rx = re.compile("|".join(r"(?<![A-Za-z0-9가-힣])" + ss[s] + r"(?![A-Za-z0-9가-힣])"
                                  for s in sorted(ss, key=len, reverse=True)), 0 if lang == "ko" else re.I)
         # 거르기용 표기. None = 거르지 않고 늘 정규식(영문 트리의 비ASCII 표기는 대소문자 규칙이 단순하지 않다).
         need = tuple(ss) if lang == "ko" else tuple(x.lower() for x in ss) if all(map(str.isascii, ss)) else None

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T09:36:39Z",
+ "generated_at": "2026-12-26T09:44:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51929050139,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-26T09:35:40Z",
-    "updatedAt": "2026-12-26T09:35:51Z",
+    "updatedAt": "2026-12-26T09:44:17Z",
     "headBranch": "main",
     "displayTitle": "fix(구독): 돌아온 화면에서 코드를 넣어도 보내지지 않던 결함 등 5건 (#2715)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51929050139"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51929960821,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T09:44:19Z",
+    "updatedAt": "2026-12-26T09:44:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51929960821"
+   },
+   {
     "databaseId": 51929059069,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51926700454"
-   },
-   {
-    "databaseId": 51903228491,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T05:30:25Z",
-    "updatedAt": "2026-12-26T05:30:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51903228491"
    }
   ],
   "grm-findings-translate-apply.yml": [

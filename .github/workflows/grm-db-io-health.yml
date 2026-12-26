@@ -8,6 +8,15 @@ on:
   schedule:
     # 매시 :17·:47 UTC (표본 :04·:32 뒤, 캐시 갱신 묶음 :00~:03 과 겹치지 않게).
     - cron: '17,47 * * * *'
+  # [12-26] GitHub 예약은 실제로 하루 5번 안팎만 돌았다(그날 마지막 점검 01:50Z, 멈춤 04:03Z). 무거운 작업이 끝날 때마다
+  # 한 번 더 본다. 이름은 각 워크플로의 name 과 같아야 한다(tests/test_db_heavy_queue.py).
+  workflow_run:
+    workflows:
+      - GRM KG Link
+      - GRM Findings Translate Apply (M9b)
+      - GRM Findings Detail Apply (483 구체 내용)
+      - GRM Findings Doc Pages Refresh
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -61,7 +70,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update db-io issue
-        if: failure() && github.event_name == 'schedule'
+        if: failure() && github.event_name != 'workflow_dispatch'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -75,11 +84,11 @@ jobs:
               if ((report.problems || []).length) lines = report.problems.map((p) => `- ${p}`);
             } catch (err) { lines = [`(report 파싱 실패: ${err.message})`]; }
             const body = [
-              'DB 디스크 또는 WAL 보관 상태가 기준을 넘었습니다.',
+              'DB 디스크·WAL 보관·메모리 상태가 기준을 넘었거나 DB 가 답하지 않습니다.',
               '',
               ...lines,
               '',
-              '**왜 중요한가**: 2026-12-03 05:07 KST 디스크가 가득 차 DB 가 읽기 전용이 돼 사이트·admin 이 멈췄다. pg_wal 이 부풀거나 WAL 보관이 막히면 같은 길이다.',
+              '**왜 중요한가**: 2026-12-03 05:07 KST 디스크가 가득 차 DB 가 읽기 전용이 돼 사이트·admin 이 멈췄다. pg_wal 이 부풀거나 WAL 보관이 막히면 같은 길이다. 2026-12-26 13:02 KST 에는 메모리와 스왑이 바닥나 20분 동안 멈췄다.',
               '',
               '확인(SQL 에디터): `select jsonb_pretty(public.grm_db_health_status());` · `select * from pg_stat_archiver;` · ' +
                 '`select pg_size_pretty(sum(size)) from pg_ls_waldir();`. 대응은 대표 확인 뒤(재시작·디스크 확장·max_wal_size 조정).',
@@ -108,7 +117,7 @@ jobs:
             }
 
       - name: Close db-io issue on recovery
-        if: success() && github.event_name == 'schedule'
+        if: success() && github.event_name != 'workflow_dispatch'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |

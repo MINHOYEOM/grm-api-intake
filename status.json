@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T12:02:44Z",
+ "generated_at": "2026-12-26T14:24:04Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51943807839,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T11:52:47Z",
-    "updatedAt": "2026-12-26T12:02:10Z",
-    "headBranch": "main",
-    "displayTitle": "EU GMP Annex 11·15·16 용어 정의를 용어마다 한 문단으로 (#2722)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51943807839"
-   },
-   {
-    "databaseId": 51941893897,
+    "databaseId": 51959499303,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-26T11:34:53Z",
-    "updatedAt": "2026-12-26T11:40:40Z",
-    "headBranch": "fix/eu-annex-glossary-split-1226",
-    "displayTitle": "EU GMP Annex 11·15·16 용어 정의를 용어마다 한 문단으로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51941893897"
+    "createdAt": "2026-12-26T14:13:20Z",
+    "updatedAt": "2026-12-26T14:20:39Z",
+    "headBranch": "fix/wl-sub-bullets-1226",
+    "displayTitle": "경고서한 요구 목록의 글머리표 'o' 를 목록 줄로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959499303"
    },
    {
-    "databaseId": 51941053745,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T11:27:05Z",
-    "updatedAt": "2026-12-26T11:35:48Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh monthly topic roundups (#2721)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51941053745"
-   },
-   {
-    "databaseId": 51939530701,
+    "databaseId": 51959468303,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-26T11:12:58Z",
-    "updatedAt": "2026-12-26T11:19:05Z",
-    "headBranch": "automation/monthly-topics-51938945879",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51939530701"
+    "createdAt": "2026-12-26T14:13:04Z",
+    "updatedAt": "2026-12-26T14:18:08Z",
+    "headBranch": "fix/clause-term-heads-1226",
+    "displayTitle": "EU GMP 용어 정의 조항의 표제를 굵게",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959468303"
    },
    {
-    "databaseId": 51938816465,
+    "databaseId": 51958550648,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-26T11:06:31Z",
-    "updatedAt": "2026-12-26T11:13:53Z",
+    "createdAt": "2026-12-26T14:05:12Z",
+    "updatedAt": "2026-12-26T14:16:50Z",
     "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2719)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51938816465"
+    "displayTitle": "관리 화면 방문표: 뺀 날도 숫자를 같은 칸에 (#2725)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51958550648"
+   },
+   {
+    "databaseId": 51957863064,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T13:59:24Z",
+    "updatedAt": "2026-12-26T14:04:55Z",
+    "headBranch": "fix/live-check-1226",
+    "displayTitle": "경고서한 목록·조항 용어 풀이가 약어에서 끊기던 화면을 고친다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51957863064"
+   },
+   {
+    "databaseId": 51956248884,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T13:44:41Z",
+    "updatedAt": "2026-12-26T13:49:34Z",
+    "headBranch": "claude/admin-rum-plain-rows-1226",
+    "displayTitle": "관리 화면 방문표: 뺀 날도 숫자를 같은 칸에",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51956248884"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51959901158,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T14:16:52Z",
+    "updatedAt": "2026-12-26T14:20:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959901158"
+   },
+   {
     "databaseId": 51944821206,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51936877291"
-   },
-   {
-    "databaseId": 51929960821,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T09:44:19Z",
-    "updatedAt": "2026-12-26T09:44:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51929960821"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51959110811,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T14:10:02Z",
+    "updatedAt": "2026-12-26T14:13:01Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 글 끝 회신 안내 빼기 408건 + 인용문 번호 수리분 7건 국문 (#2726)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959110811"
+   },
    {
     "databaseId": 51930673798,
     "status": "completed",
@@ -499,20 +510,20 @@
     "headBranch": "main",
     "displayTitle": "경고서한 2차 15통: 새 글 28건 국문 (#2690)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876785474"
-   },
-   {
-    "databaseId": 51876603474,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T01:19:25Z",
-    "updatedAt": "2026-12-26T01:21:27Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 빠진 관찰 177건 국문(입력 적용 뒤) (#2658)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876603474"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
+   {
+    "databaseId": 51952820053,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-26T13:14:04Z",
+    "updatedAt": "2026-12-26T13:52:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51952820053"
+   },
    {
     "databaseId": 51795582849,
     "status": "completed",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51078133446"
-   },
-   {
-    "databaseId": 50834833485,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-21T15:31:24Z",
-    "updatedAt": "2026-12-21T16:10:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50834833485"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 51956294060,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-26T13:45:06Z",
+    "updatedAt": "2026-12-26T13:45:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51956294060"
+   },
+   {
     "databaseId": 51910388578,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51650867589"
-   },
-   {
-    "databaseId": 51529013339,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-24T06:42:37Z",
-    "updatedAt": "2026-12-24T06:45:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51529013339"
    }
   ],
   "grm-cloud-request.yml": [

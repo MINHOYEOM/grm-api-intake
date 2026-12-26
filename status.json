@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T02:13:36Z",
+ "generated_at": "2026-12-26T02:39:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51882174398,
+    "databaseId": 51885054076,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-26T02:37:42Z",
+    "updatedAt": "2026-12-26T02:37:49Z",
+    "headBranch": "automation/monthly-topics-51884547610",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51885054076"
+   },
+   {
+    "databaseId": 51884506841,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T02:32:40Z",
+    "updatedAt": "2026-12-26T02:39:01Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2697)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51884506841"
+   },
+   {
+    "databaseId": 51882174398,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-26T02:11:20Z",
-    "updatedAt": "2026-12-26T02:11:28Z",
+    "updatedAt": "2026-12-26T02:19:00Z",
     "headBranch": "automation/findings-facets-auto-51881426376",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51882174398"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "시험 임시 폴더: 강제 종료로 남은 것을 12시간 뒤 치우고, 정상 종료면 반드시 지운다 (#2692)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51879533768"
-   },
-   {
-    "databaseId": 51878721055,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T01:39:05Z",
-    "updatedAt": "2026-12-26T01:46:15Z",
-    "headBranch": "automation/findings-docs-auto-51877519571",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51878721055"
-   },
-   {
-    "databaseId": 51877569629,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T01:28:20Z",
-    "updatedAt": "2026-12-26T01:35:06Z",
-    "headBranch": "claude/test-tmp-sweep-1226",
-    "displayTitle": "시험 임시 폴더: 강제 종료로 남은 grmweb_* 를 12시간 뒤 치우고, 정상 종료면 반드시 지운다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51877569629"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51885192428,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T02:39:03Z",
+    "updatedAt": "2026-12-26T02:39:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51885192428"
+   },
+   {
     "databaseId": 51882351021,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51847697528"
-   },
-   {
-    "databaseId": 51844699166,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T20:37:49Z",
-    "updatedAt": "2026-12-25T20:42:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51844699166"
    }
   ],
   "grm-findings-translate-apply.yml": [

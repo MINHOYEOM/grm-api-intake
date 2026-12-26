@@ -3,7 +3,7 @@
   "measured_on": "2026-12-26",
   "min_findings": 20,
   "totals": {
-    "findings": 29122,
+    "findings": 29133,
     "documents": 7039
   },
   "agency_labels": {
@@ -21,12 +21,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4243,
+          "findings": 4244,
           "documents": 1552,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3896
+              "c": 3897
             },
             {
               "v": "HC",
@@ -145,12 +145,12 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 3446,
-          "documents": 2296,
+          "findings": 3454,
+          "documents": 2302,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1800
+              "c": 1808
             },
             {
               "v": "HC",
@@ -989,8 +989,8 @@
           "key": "stability_storage",
           "slug": "stability-storage",
           "label_ko": "안정성/보관",
-          "findings": 1505,
-          "documents": 1321,
+          "findings": 1506,
+          "documents": 1322,
           "by_agency": [
             {
               "v": "HC",
@@ -998,7 +998,7 @@
             },
             {
               "v": "FDA",
-              "c": 636
+              "c": 637
             },
             {
               "v": "MFDS",
@@ -1337,12 +1337,12 @@
           "key": "contamination_control",
           "slug": "contamination-control",
           "label_ko": "오염/교차오염 관리",
-          "findings": 977,
+          "findings": 978,
           "documents": 819,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 601
+              "c": 602
             },
             {
               "v": "HC",
@@ -2416,12 +2416,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 13307,
-          "documents": 2693,
+          "findings": 13370,
+          "documents": 2703,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 12908
+              "c": 12971
             },
             {
               "v": "HC",
@@ -2536,8 +2536,8 @@
           "key": "CA",
           "slug": "ca",
           "label_ko": "캐나다",
-          "findings": 8774,
-          "documents": 1619,
+          "findings": 8783,
+          "documents": 1621,
           "by_agency": [
             {
               "v": "HC",
@@ -2545,7 +2545,7 @@
             },
             {
               "v": "FDA",
-              "c": 145
+              "c": 154
             },
             {
               "v": "MFDS",
@@ -2768,12 +2768,12 @@
           "key": "IN",
           "slug": "in",
           "label_ko": "인도",
-          "findings": 2298,
-          "documents": 468,
+          "findings": 2334,
+          "documents": 475,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1785
+              "c": 1821
             },
             {
               "v": "HC",
@@ -2794,14 +2794,14 @@
           ],
           "top_firms": [
             {
+              "firm_name": "Sun Pharmaceutical Industries Ltd.",
+              "firm_key": "sun pharmaceutical industries",
+              "c": 100
+            },
+            {
               "firm_name": "Lupin Limited",
               "firm_key": "lupin",
               "c": 99
-            },
-            {
-              "firm_name": "Sun Pharmaceutical Industries Ltd.",
-              "firm_key": "sun pharmaceutical industries",
-              "c": 93
             },
             {
               "firm_name": "Dr. Reddy's Laboratories Ltd.",
@@ -2892,12 +2892,12 @@
           "key": "CN",
           "slug": "cn",
           "label_ko": "중국",
-          "findings": 578,
+          "findings": 579,
           "documents": 178,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 523
+              "c": 524
             },
             {
               "v": "MFDS",
@@ -3016,12 +3016,12 @@
           "key": "JP",
           "slug": "jp",
           "label_ko": "일본",
-          "findings": 207,
-          "documents": 49,
+          "findings": 202,
+          "documents": 48,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 149
+              "c": 144
             },
             {
               "v": "MFDS",
@@ -3132,12 +3132,12 @@
           "key": "DE",
           "slug": "de",
           "label_ko": "독일",
-          "findings": 159,
-          "documents": 45,
+          "findings": 161,
+          "documents": 46,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 140
+              "c": 142
             },
             {
               "v": "MFDS",
@@ -4609,6 +4609,122 @@
           ]
         },
         {
+          "key": "PR",
+          "slug": "pr",
+          "label_ko": "푸에르토리코",
+          "findings": 35,
+          "documents": 7,
+          "by_agency": [
+            {
+              "v": "HC",
+              "c": 24
+            },
+            {
+              "v": "FDA",
+              "c": 10
+            },
+            {
+              "v": "MFDS",
+              "c": 1
+            }
+          ],
+          "top_firms": [
+            {
+              "firm_name": "Galephar Pharmaceutical Research Inc.",
+              "firm_key": "galephar pharmaceutical research",
+              "c": 10
+            },
+            {
+              "firm_name": "Viatris Pharmaceutical LLC",
+              "firm_key": "viatris pharmaceutical",
+              "c": 8
+            },
+            {
+              "firm_name": "Fresenius Kabi AG",
+              "firm_key": "fresenius kabi ag",
+              "c": 6
+            },
+            {
+              "firm_name": "Ortho Biologics LLC",
+              "firm_key": "ortho biologics",
+              "c": 6
+            },
+            {
+              "firm_name": "Master Paints & Chemicals Corp.",
+              "firm_key": "master paints & chemicals",
+              "c": 3
+            }
+          ],
+          "samples": [
+            {
+              "finding_id": "finding-036d0d3785538f0aa4bb803a",
+              "text_ko": "시험실 분야의 기타 지적사항이다. [별표 1] 제7.1호와 관련하여, 조제 시액에 대한 유효기간 설정 근거를 마련해야 한다.",
+              "text_orig": "시험실 기타 [별표 1] 제7.1호 조제 시액에 대한 유효기간 설정 근거를 마련할 것",
+              "agency": "MFDS",
+              "firm_name": "Janssen-Ortho LLC",
+              "published_date": "2026-09-15",
+              "category_label_ko": "기타 품질시스템",
+              "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q2a5UEfhl1",
+              "document_id": "gmpinspect-1Q2a5UEfhl1"
+            },
+            {
+              "finding_id": "finding-a65f5cea682c5d564b9f1785",
+              "text_ko": "미국 식품의약국(FDA)은 귀사의 웹사이트 https://www.cellebration.com/conditions (최종 방문 2025년 9월)를 검토했습니다. 귀사는 이 웹사이트를 통해 자폐증, 뇌성마비, 만성 통증, 대장염, 크론병, 퇴행성 질환, 통풍, 간경변, 다발성 경화증, 신경계 질환, 파킨슨병, 척추 및 디스크 질환, 스포츠 손상, 관절염 등 다양한 질병 또는 상태의 치료나 예방에 사용하는 제대혈 유래 세포 제품을 제공하고 있습니다. 따라서 귀사의 제품은 FD&C Act 제201(g)(1)조, 21 U.S.C. § 321(g)(1)에 정의된 의약품이자 PHS Act 제351(i)조, 42 U.S.C. § 262(i)에 정의된 생물의약품(biological product)입니다. FD&C Act 제704(a)조, 21 U.S.C. § 374(a)에서 요구하는 기록의 열람 또는 복사를 거부하는 것은 연방 식품·의약품·화장품법(FD&C Act) 제301(e)조, 21 U.S.C. § 331(e)에 따라 금지된 행위입니다. FD&C Act 제704(a)(4)조, 21 U.S.C. § 374(a)(4)에 따라 귀사는 FDA가 제704조에 따라 실사할 수 있는 기록 또는 정보를 요청받으면 합리적인 기간 내에, 합리적인 범위에서, 합리적인 방식으로 제공해야 합니다. 그러나 귀사는 이 요건을 준수하지 않았습니다. 구체적으로, FDA는 2024년 10월 18일 FD&C Act 제704(a)(4)조에 따라 기록 및 기타 정보에 대한 전자 요청을 위 주소로 보냈습니다. 2024년 11월 5일 귀사는 제출 기한의 30일 연장을 요청했습니다. 귀사는 추가 시간이 “모든 기준을 충족하고 종합적으로 답변하기 위해 법률 자문과 긴밀히 협력”할 수 있게 한다고 언급하였습니다. FDA는 2024년 11월 13일 연장 요청을 승인하였습니다. 2025년 1월 3일 귀사는 휴일과 예상치 못한 질병을 이유로 두 번째 30일 연장을 요청했습니다. FDA는 2025년 1월 10일 이 요청을 승인하였습니다. 귀사가 최초 기록 요청에 답변하지 않았으므로 FDA는 2025년 4월 23일 이메일로 두 번째 요청을 보냈습니다. 귀사는 2025년 4월 28일 수 주 전에 답변을 보냈다고 밝혔으나 FDA 기록에는 그러한 답변을 수령한 사실이 없습니다. 2025년 5월 19일 FDA는 귀사 이메일에서 언급한 답변을 다시 보내도록 요청했습니다. 이에 귀사는 FDA가 무엇을 요구하는지 명확하지 않다고 진술하였습니다. 2025년 5월 21일과 5월 28일 FDA는 요청된 기록을 제공하도록 다시 요청하는 추가 후속 이메일을 보냈습니다. FDA의 요청과 후속 연락에서 요구한 기록을 충분하고 명확하게 설명했음에도 현재까지 FDA는 요청에 대한 답변을 받지 못했습니다. 제704(a)조, 21 U.S.C. § 374(a)에서 요구하는 기록에 대한 접근 또는 복사를 허용하지 않은 것은 FD&C Act 제301(e)조, 21 U.S.C. § 331(e)를 위반합니다. 이 서한에 대한 답변으로, (b)(6) San Juan, PR, 00909에 위치한 Cellebration과 귀사의 제대혈 유래 세포 제품에 관하여 FDA가 요청한 정보 및 기록을 다시 제공하도록 요청합니다. 귀사는 이 사안을 해소하기 위해 즉시 조치를 취해야 합니다. 이 서한은 FDA의 우려사항을 귀사에 통지하고 이를 해소할 기회를 제공합니다. 이 사안을 적절히 해소하지 못할 경우 압류 및/또는 금지명령을 포함하되 이에 국한되지 않는 법적 조치가 추가 통지 없이 FDA에 의해 개시될 수 있습니다. 이 서한을 수령한 날로부터 15영업일 이내에 서면으로 답변할 것을 요청합니다. 15영업일 이내에 이 사안을 해소할 수 없는 경우 지연 사유와 완료 기간을 설명하십시오. 귀사 제품이 FD&C Act, PHS Act 또는 적용 가능한 규정을 위반하지 않는다고 판단하는 경우, FDA가 고려할 수 있도록 그 근거와 뒷받침 정보를 포함하십시오. 전자 답변 및 이 서한에 관한 질문은 CBERDCMRecommendations@fda.hhs.gov로 보내십시오.",
+              "text_orig": "The United States Food and Drug Administration (FDA) reviewed your company’s website, https://www.cellebration.com/conditions (last visited September 2025), through which your company offers cellular products derived from cord blood for use in the treatment or prevention of various diseases or conditions, such as autism, cerebral palsy, chronic pain, colitis, Crohn’s disease, degenerative disease, gout, liver cirrhosis, multiple sclerosis, neurological disorders, Parkinson’s disease, spine and disc conditions, sports injuries, and arthritis. As a result, your products are drugs as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and biological products as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i). It is a prohibited act under section 301(e) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), 21 U.S.C. § 331(e), to refuse to permit access to or copying of any record as required by section 704(a) of the FD&C Act, 21 U.S.C. § 374(a). Under section 704(a)(4) of the FD&C Act, 21 U.S.C. § 374(a)(4), you are required to provide within a reasonable timeframe, within reasonable limits, and in a reasonable manner, requested records or information that FDA may inspect under section 704. However, your firm failed to comply with this requirement. Specifically, on October 18, 2024, FDA sent an electronic request for records and other information pursuant to section 704(a)(4) of the FD&C Act to the above address. On November 5, 2024, you requested a 30-day extension to the submission deadline. You noted the additional time would allow your firm to “work closely with legal counsel to meet all standards and respond comprehensively.” On November 13, 2024, FDA approved your extension request. On January 3, 2025, your firm requested a second 30-day extension due to the holidays and an unexpected illness. FDA approved this request on January 10, 2025. As you failed to answer our initial request for records, we sent a second request via e-mail on April 23, 2025. You indicated on April 28, 2025, that you had sent your response weeks earlier; however, our records reflect that no such response was received. On May 19, 2025, FDA requested that you resend the response referenced in your email. In response, you stated that you were unclear about what we were seeking. On May 21 and May 28, 2025, we sent additional follow-up emails again asking you to provide the requested records. FDA has not received a response to its request to date even though FDA’s request and follow-up communications sufficiently and clearly described the records sought. Your refusal to permit access to or copying of any record required by section 704(a), 21 U.S.C. § 374(a), violates section 301(e) of the FD&C Act, 21 U.S.C. § 331(e). In response to this letter, we again ask you to provide the information and records requested by FDA pertaining to Cellebration, located at (b)(6) San Juan, PR, 00909, and your cellular products derived from cord blood. Your firm should take prompt action to address this matter. This letter notifies you of our concerns and provides you an opportunity to address them. Failure to adequately address this matter may result in legal action being initiated by FDA without further notice, including, without limitation, seizure and/or injunction. We request that you respond in writing within fifteen (15) working days from your receipt of this letter. If you cannot address this matter within fifteen (15) working days, please explain the reason for your delay and the timeframe for completion. If you do not believe your products are in violation of the FD&C Act, PHS Act, or applicable regulations, include your reasoning and any supporting information for our consideration. Send your electronic response and any questions regarding this letter to CBERDCMRecommendations@fda.hhs.gov.",
+              "agency": "FDA",
+              "firm_name": "Cellebration LLC",
+              "published_date": "2025-09-23",
+              "category_label_ko": "규제보고/변경관리",
+              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cellebration-llc-713252-09122025",
+              "document_id": "7f9a04b7435b"
+            },
+            {
+              "finding_id": "finding-455716989122fa619c606eb3",
+              "text_ko": "일탈(deviation)·보고 및 후속조치에 대한 조사가 미흡했다.",
+              "text_orig": "Investigations into deviations, reports, and/or follow-up actions were inadequate.",
+              "agency": "HC",
+              "firm_name": "Viatris Pharmaceutical LLC",
+              "published_date": "2025-06-09",
+              "category_label_ko": "일탈/CAPA/조사",
+              "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86184",
+              "document_id": "hc-insp-86184"
+            },
+            {
+              "finding_id": "finding-2342e107d862146ad851cb3f",
+              "text_ko": "귀사의 품질관리부서는 제조된 의약품이 CGMP를 준수하고 확인(identity), 함량(strength), 품질, 순도에 대해 정해진 규격을 충족하도록 보장할 책임을 이행하지 않았다(21 CFR 211.22). 귀사의 품질부서(QU)는 의약품 제조에 대해 적절한 감독을 제공하지 않았다. 예를 들어, QU는 다음 사항을 보장하지 못했다. 􀁸 생산 및 공정 관리에 대한 적절한 문서화된 절차(21 CFR 211.100(a)). 􀁸 적절한 지속적 안정성 프로그램의 수립(21 CFR 211.166(a)). 􀁸 OTC 의약품 제조 설비를 적절한 주기로 세척하는 것(21 CFR 211.67(a)). 본 서한의 중대한 지적사항은 귀사가 CGMP에 부합하는 효과적인 품질 시스템을 운영하지 않음을 보여준다. 생산 운영에 대한 효과적인 경영진 감독이 없다는 점에 더해, 귀사의 QU가 적절한 권한을 행사할 수 있도록 뒷받침되지 않았거나 자신의 책임을 불충분하게 이행하고 있는 것으로 확인되었다. 경영진은 귀사의 시스템, 공정, 제품이 FDA 요구사항에 부합하는지 보장하기 위해 전 세계 제조 운영을 즉시 포괄적으로 평가해야 한다. 의약품 품질을 일관되게 보장하려면 모든 제조 운영을 감독하는 적절한 QU가 필요하다. CGMP 규정 21 CFR parts 210 및 211의 요구사항을 충족하는 품질 시스템과 위험관리 접근법의 도입에 관해서는 FDA 가이던스 문서 Quality Systems Approach to Pharmaceutical CGMP Regulations(https://www.fda.gov/media/71023/download)를 참조하라. 본 서한에 대한 회신에서 다음을 제공하라. 􀁸 QU가 효과적으로 기능하도록 권한과 자원을 부여받게 하는 포괄적 평가 및 개선 계획. 이 평가에는 다음이 포함되어야 하며 이에 국한되지 않는다. o 귀사가 사용하는 절차가 견고하고 적절한지에 대한 판단. o 적절한 관행의 준수 여부를 평가하기 위해 운영 전반에 걸쳐 QU가 감독하도록 하는 방안. o QU의 판정 결정 전에 각 배치와 관련 정보를 완전하고 최종적으로 검토하는 것. o 조사에 대한 감독과 승인, 그리고 모든 의약품의 확인, 함량, 품질, 순도를 보장하기 위한 그 밖의 모든 QU 업무의 이행. CGMP 컨설턴트 권고 귀사에서 확인된 위반의 성격으로 볼 때, 귀사는 21 CFR 211.34에 규정된 자격을 갖춘 컨설턴트를 선임하여 운영을 평가하고 CGMP 요구사항 충족을 지원받아야 한다. 해당 자격을 갖춘 컨설턴트는 FDA와의 규제 준수 상태 해소를 추진하기 전에 전체 운영에 대한 CGMP 준수 여부의 포괄적 6개 시스템 감사(six-system audit) 2를 수행하고 시정 및 예방조치(CAPA)의 완료 여부와 효과를 평가해야 한다. 컨설턴트를 활용하더라도 CGMP를 준수할 귀사의 의무가 면제되지 않는다. 모든 결함과 체계적 결함을 해소하여 CGMP 준수를 지속적으로 보장할 책임은 여전히 귀사 경영진에게 있다.",
+              "text_orig": "Your firm’s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22). Your quality unit (QU) did not provide adequate oversight for the manufacture of your drug products. For example, your QU failed to ensure the following: 􀁸 Adequate written procedures for production and process controls (21 CFR 211.100(a)). 􀁸 Establishment of an adequate ongoing stability program (21 CFR 211.166(a)). 􀁸 Manufacturing equipment for OTC drug products is cleaned at appropriate intervals (21 CFR 211.67(a)). Significant findings in this letter demonstrate that your firm does not operate an effective quality system in accordance with CGMP. In addition to the lack of effective management oversight of your production operations, we found that your QU is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities. Executive management should immediately and comprehensively assess your company’s global manufacturing operations to ensure that your systems, processes, and products conform to FDA requirements. An adequate QU overseeing all manufacturing operations is necessary to consistently ensure drug quality. See FDA’s guidance document Quality Systems Approach to Pharmaceutical CGMP Regulations for help implementing quality systems and risk management approaches to meet the requirements of CGMP regulations 21 CFR, parts 210 and 211 at https://www.fda.gov/media/71023/download. In response to this letter, provide: 􀁸 A comprehensive assessment and remediation plan to ensure your QU is given the authority and resources to function effectively. The assessment should also include, but not be limited to: o A determination of whether procedures used by your firm are robust and appropriate. o Provisions for QU oversight throughout your operations to evaluate adherence to appropriate practices. o A complete and final review of each batch and its related information before the QU disposition decision. o Oversight and approval of investigations and discharging of all other QU duties to ensure identity, strength, quality, and purity of all drug products. CGMP Consultant Recommended Based upon the nature of the violations we identified at your firm, you should engage a consultant qualified as set forth in 21 CFR 211.34 to evaluate your operations and to assist your firm in meeting CGMP requirements. The qualified consultant should also perform a comprehensive six-system audit 2 of your entire operation for CGMP compliance and evaluate the completion and efficacy of your CAPA before you pursue resolution of your firm’s compliance status with FDA. Your use of a consultant does not relieve your firm’s obligation to comply with CGMP. Your firm’s executive management remains responsible for resolving all deficiencies and systemic flaws to ensure ongoing CGMP compliance.",
+              "agency": "FDA",
+              "firm_name": "Master Paints & Chemicals Corp.",
+              "published_date": "2024-04-16",
+              "category_label_ko": "품질부서 관리감독",
+              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/master-paints-chemicals-corp-672462-03132024",
+              "document_id": "9afdf4abda3e"
+            },
+            {
+              "finding_id": "finding-00266e29ba429dda304c28b4",
+              "text_ko": "의약품의 품질과 안전한 유통을 유지할 수 있는 보관 및/또는 운송 조건을 보장하기 위한 지침 또는 절차가 미흡했다.",
+              "text_orig": "The guidelines and/or procedures were inadequate in ensuring storage and/or transportation conditions would maintain the quality and safe distribution of the drug.",
+              "agency": "HC",
+              "firm_name": "Galephar Pharmaceutical Research Inc.",
+              "published_date": "2024-01-29",
+              "category_label_ko": "안정성/보관",
+              "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82711",
+              "document_id": "hc-insp-82711"
+            },
+            {
+              "finding_id": "finding-1687db2f5d3e5aca611dd29c",
+              "text_ko": "구성성분, 공정 중 물질, 의약품이 확인(identity), 함량(strength), 품질, 순도에 관한 적절한 기준에 부합함을 보증하도록 설계된, 과학적으로 타당하고 적절한 규격, 기준, 시험 방법을 포함하는 시험관리를 확립하지 않았다 [21 CFR 211.160(b)]. 예를 들면 다음과 같다. a. 멸균 전 생물부하(bioburden) 결과가 TNTC인 미멸균 완제 단위 로트에 대해 SAL을 계산하는 귀사의 방식은 과학적으로 타당하지 않다. 귀사는 결과가 TNTC로 나왔을 때 (b)(4) 값을 사용하여 SAL을 계산했다. 귀사가 실사 중 언급했듯이 TNTC는 숫자가 아니므로 SAL 계산에 사용할 수 없다. 귀사는 이 잘못된 계산을 사용하여 TNTC 결과가 관련 로트의 무균보증에 미치는 영향을 판단했다. b. Anticoagulant Citrate Dextrose Solution, USP, Formula A (ACD-A)에 대해, ACD-A 존재 하에서 다양한 미생물을 검출할 수 있음을 입증하는 생물부하 시험법의 적합성 연구를 수행하지 않았다. 1988년에 수행한 정균(bacteriostatic) 시험은 시험 균주로 Bacillus subtilis와 Candida Albicans만 포함했다. ACD-A는 귀사의 Alyx 및 Amicus 구성 용액 중 하나이다. c. 실사 중 당 조사관은 Citrate Phosphate Dextrose (CPD) 벌크 용액의 생물부하 탱크 시료 71643에서 시험 플레이트의 대부분과 가장자리 둘레에 경계가 뚜렷하지 않은 미생물 증식을 관찰했다. 귀사의 품질 관리자(Quality Manager)는 관찰된 플레이트 증식을 1 CFU로만 기록할 것이라고 진술했다. CPD는 귀사 BPU 제품의 일부이다. FDA는 Form FDA-483에 대한 회신으로 시정조치를 제시한 귀사의 2022년 10월 17일, 2022년 11월 14일, 2022년 12월 16일, 2023년 1월 19일, 2023년 2월 14일, 2023년 3월 17일, 2023년 4월 17일, 2023년 5월 12일, 2023년 7월 25일자 서신을 접수했음을 확인한다. 귀사가 제시한 시정조치를 검토했다. 일부 시정조치에 대해서는 그 적절성을 평가할 만큼 충분한 세부 내용을 제공하지 않았다. 예를 들어, 혼합 탱크와 충전 단위의 생물부하를 줄이기 위한 시정조치가 효과적이라는 충분한 증거를 제공하지 않았다. 더 주목할 점은, 귀사의 약속이 반복되는 위반 사항, 특히 적절한 실패 조사(failure investigation)를 수행하지 못한 문제를 적절히 해결하지 못한다는 것이다. 품질부서(quality unit)를 포함한 귀사는 위반 사항을 적절히 시정하지 못했고, 이전 실사에서 FDA가 관찰한 위반 사항에 대해서는 재발을 방지하지도 못했다. 실제로 위반의 성격은 귀사의 품질관리부서가 확인, 함량, 품질, 순도에 대해 정해진 규격에 부합하는 의약품을 제조하도록 보증하지 못했음을 보여준다. 또한 이 서한에서 지적한 CGMP 일탈은 제품이 미생물에 오염되었을 중대한 위험을 초래한다. FDA는 귀사 시설과 제품의 생물부하 시료에서 이전에 분리된 미생물이 Acinetobacter 종 및 Staphylococcus saprophyticus 3 에 의한 패혈 반응 임상 사례에서 분리된 균주와 유전적으로 일치했음을 확인한다. 또한 생물부하 시험에서 TNTC가 나타난 사례가 Amicus 로트 (b)(4) 에서 발생했으며, 이 로트는 패혈성 수혈 반응과 관련된 혈소판을 채취하는 데 사용되었다. 더 최근에는 귀사의 2023년 4월 회신에 따르면, 2023년 3월 24일 Amicus 로트 (b)(4) 에 사용된 탱크에서, 그리고 2022년 11월 01일 환경모니터링 시료에서 Acinetobacter baumanni가 분리되었다. 이 서한이나 실사 종료 시 귀사와 논의한 Form FDA-483의 지적사항은 귀사 제품과 관련될 수 있는 결함을 모두 망라한 목록이 아니다. 귀사의 시설이 FD&C Act, 공중보건서비스법(PHS Act) 및 모든 해당 규정을 완전히 준수하도록 보장할 책임은 귀사에 있다. 이러한 위반을 시정하기 위해 즉시 조치를 취해야 한다. 이 서한은 FDA의 확인 사항을 귀사에 통지하고 이를 해명할 기회를 제공하는 것이다. 이 사항들을 적절히 시정하지 않으면 추가 통지 없이 규제 조치가 취해질 수 있다. 그러한 조치에는 압류(seizure) 및/또는 금지명령(injunction)이 포함된다. 이 서한을 접수한 날부터 영업일 기준 15일 이내에, 위반 사항을 해결하고 재발을 방지하기 위해 취했거나 취할 계획인 구체적인 조치를 서면으로 회신할 것을 요청한다. 해당 사항이 해결되었음을 보여주는 데 필요한 문서를 포함하라. 귀사의 제품이 FD&C Act, PHS Act 또는 해당 규정을 위반하지 않았다고 판단하는 경우, 그 이유와 FDA가 검토할 수 있는 뒷받침 정보를 포함하라. 영업일 기준 15일 이내에 이 사항을 완전히 해결할 수 없는 경우, 지연 사유와 완료 일정을 설명하라. 회신은 다음 이메일 주소로 Colleen Aspinwall(Compliance Officer), Valerie Grecek-Trinh(Compliance Officer) 또는 LT Yvesna Blaise(Compliance Officer)에게 보내라: Colleen.Aspinwall@fda.hhs.gov, Valerie.grecektrinh@fda.hhs.gov 또는 Yvesna.blaise@fda.hhs.gov. 문의 사항이 있으면 Ms. Aspinwall (561) 416-1065 내선 1105, Ms. Grecek-Trinh (904) 353-4560 내선 118, LT Blaise (240) 381-4722로 연락하거나 이메일로 문의하라. (b)(7)(C)…",
+              "text_orig": "Failure to establish laboratory controls that include scientifically sound and appropriate specifications, standards, and test procedures designed to assure that components, in-process material, and drug products conform to appropriate standards of identity, strength, quality, and purity [21 CFR 211.160(b)]. For example: a. Your approach to calculating the SAL for lots of finished unsterilized units of your products with TNTC pre-sterilization bioburden results is not scientifically sound. Your firm calculated the SAL using a value of (b)(4) when the results obtained were TNTC. As noted by your firm during the inspection, TNTC is not a number and cannot be used to calculate the SAL. Your firm has used this erroneous calculation to determine the impact of TNTC results on the sterility assurance of the involved lots. b. You did not conduct a study to demonstrate the suitability of your bioburden test method for Anticoagulant Citrate Dextrose Solution, USP, Formula A (ACD-A) that demonstrates your ability to detect a variety of organisms in the presence of ACD-A. Your bacteriostatic study, performed in 1988, only included Bacillus subtilis and Candida Albicans as test organisms. ACD-A is one of your Alyx and Amicus component solutions. c. During the inspection, our investigator observed microbial growth over the majority of the test plate and around the perimeter with no defined edges for bioburden tank sample 71643 for Citrate Phosphate Dextrose (CPD) bulk solution. Your Quality Manager stated that the observed plate growth would only be documented as 1 CFU. CPD is part of your BPU product. We acknowledge receipt of your letters dated October 17, 2022, November 14, 2022, December 16, 2022, January 19, 2023, February 14, 2023, March 17, 2023, April 17, 2023, May 12, 2023, and July 25, 2023, which respond to the Form FDA-483 and set forth your corrective actions. We have reviewed your represented corrective actions. For some of your corrective actions, you have not provided sufficient detail to assess their adequacy. For example, your firm has not provided sufficient evidence that corrective actions to reduce bioburden in mixing tanks and filled units are effective. More notably, your commitments do not adequately resolve your recurring violations, including your firm’s failure to conduct adequate failure investigations. Your firm, including your quality unit, continuously has failed to adequately correct your violations and—for those violations that FDA has observed during previous inspections—prevent their recurrence. Indeed, the nature of your violations demonstrates that your quality control unit has failed to ensure that your firm manufactures drug products that meet established specifications for identity, strength, quality, and purity. Additionally, the CGMP deviations cited in this letter pose a significant risk that the products may be contaminated with microorganisms. We note that organisms previously recovered in your facility and bioburden samples of your products were genetically matched to isolates from clinical cases of septic reactions involving Acinetobacter species and Staphylococcus saprophyticus 3 . In addition, an instance of TNTC in bioburden testing occurred in Amicus lot (b)(4) , which was used to collect platelets implicated in a septic transfusion reaction. More recently, according to your April 2023 response, Acinetobacter baumanni was recovered from a tank used for Amicus lot (b)(4) on March 24, 2023, and an environmental monitoring sample on November 01, 2022. Neither this letter nor the observations noted on the Form FDA-483, which were discussed with you at the conclusion of the inspection, are intended to be an all-inclusive list of deficiencies that may be associated with your products. It is your responsibility to ensure that your establishment fully complies with the FD&C Act, the Public Health Service Act (PHS Act), and all applicable regulations. You should take prompt action to correct these violations. This letter notifies you of our findings and provides you an opportunity to address them. Failure to adequately correct these matters may lead to regulatory action without further notice. Such actions include seizure and/or injunction. We request that you respond in writing within fifteen (15) working days from your receipt of this letter, outlining the specific steps you have taken or plan to take to address any violations and prevent their recurrence. Include any documentation necessary to show that the matters have been addressed. If you do not believe your products are in violation of the FD&C Act, PHS Act, or applicable regulations, include your reasoning and any supporting information for our consideration. If you cannot address these matters completely within fifteen (15) working days, please explain the reason for your delay and the timeframe for completion. Your response should be sent to Colleen Aspinwall, Compliance Officer; Valerie Grecek-Trinh, Compliance Officer; or LT Yvesna Blaise, Compliance Officer, at the following email addresses: Colleen.Aspinwall@fda.hhs.gov, Valerie.grecektrinh@fda.hhs.gov or Yvesna.blaise@fda.hhs.gov. If you have any questions, please contact Ms. Aspinwall at (561) 416-1065, ext. 1105, Ms. Grecek-Trinh at (904) 353-4560 ext. 118 or LT Blaise at (240) 381-4722, or via e-mail. (b)(7)(C)…",
+              "agency": "FDA",
+              "firm_name": "Fresenius Kabi AG",
+              "published_date": "2023-09-29",
+              "category_label_ko": "무균보증/무균공정",
+              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-ag-657085-09142023",
+              "document_id": "56a010b76178"
+            }
+          ]
+        },
+        {
           "key": "IE",
           "slug": "ie",
           "label_ko": "아일랜드",
@@ -5010,97 +5126,12 @@
               "document_id": "186968"
             }
           ]
-        },
-        {
-          "key": "PR",
-          "slug": "pr",
-          "label_ko": "푸에르토리코",
-          "findings": 25,
-          "documents": 4,
-          "by_agency": [
-            {
-              "v": "HC",
-              "c": 24
-            },
-            {
-              "v": "MFDS",
-              "c": 1
-            }
-          ],
-          "top_firms": [
-            {
-              "firm_name": "Galephar Pharmaceutical Research Inc.",
-              "firm_key": "galephar pharmaceutical research",
-              "c": 10
-            },
-            {
-              "firm_name": "Viatris Pharmaceutical LLC",
-              "firm_key": "viatris pharmaceutical",
-              "c": 8
-            },
-            {
-              "firm_name": "Ortho Biologics LLC",
-              "firm_key": "ortho biologics",
-              "c": 6
-            },
-            {
-              "firm_name": "Janssen-Ortho LLC",
-              "firm_key": "janssen-ortho",
-              "c": 1
-            }
-          ],
-          "samples": [
-            {
-              "finding_id": "finding-036d0d3785538f0aa4bb803a",
-              "text_ko": "시험실 분야의 기타 지적사항이다. [별표 1] 제7.1호와 관련하여, 조제 시액에 대한 유효기간 설정 근거를 마련해야 한다.",
-              "text_orig": "시험실 기타 [별표 1] 제7.1호 조제 시액에 대한 유효기간 설정 근거를 마련할 것",
-              "agency": "MFDS",
-              "firm_name": "Janssen-Ortho LLC",
-              "published_date": "2026-09-15",
-              "category_label_ko": "기타 품질시스템",
-              "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q2a5UEfhl1",
-              "document_id": "gmpinspect-1Q2a5UEfhl1"
-            },
-            {
-              "finding_id": "finding-455716989122fa619c606eb3",
-              "text_ko": "일탈(deviation)·보고 및 후속조치에 대한 조사가 미흡했다.",
-              "text_orig": "Investigations into deviations, reports, and/or follow-up actions were inadequate.",
-              "agency": "HC",
-              "firm_name": "Viatris Pharmaceutical LLC",
-              "published_date": "2025-06-09",
-              "category_label_ko": "일탈/CAPA/조사",
-              "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86184",
-              "document_id": "hc-insp-86184"
-            },
-            {
-              "finding_id": "finding-00266e29ba429dda304c28b4",
-              "text_ko": "의약품의 품질과 안전한 유통을 유지할 수 있는 보관 및/또는 운송 조건을 보장하기 위한 지침 또는 절차가 미흡했다.",
-              "text_orig": "The guidelines and/or procedures were inadequate in ensuring storage and/or transportation conditions would maintain the quality and safe distribution of the drug.",
-              "agency": "HC",
-              "firm_name": "Galephar Pharmaceutical Research Inc.",
-              "published_date": "2024-01-29",
-              "category_label_ko": "안정성/보관",
-              "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82711",
-              "document_id": "hc-insp-82711"
-            },
-            {
-              "finding_id": "finding-02ca6da9bb14502d6d1edc21",
-              "text_ko": "보관용 검체(retain sample)에 대한 문서화된 절차와 기록이 미흡했다.",
-              "text_orig": "The written procedures and records for retaining samples were inadequate.",
-              "agency": "HC",
-              "firm_name": "Ortho Biologics LLC",
-              "published_date": "2023-06-19",
-              "category_label_ko": "시험실/품질관리",
-              "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80996",
-              "document_id": "hc-insp-80996"
-            }
-          ]
         }
       ],
       "excluded": [
         {
           "key": "",
-          "findings": 259,
+          "findings": 144,
           "reason": "국가 미상(원문에 표기 없음)"
         },
         {
@@ -5119,12 +5150,12 @@
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "CY",
-          "findings": 15,
+          "key": "VN",
+          "findings": 16,
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "SG",
+          "key": "CY",
           "findings": 15,
           "reason": "표본 미달(<20)"
         },
@@ -5135,6 +5166,11 @@
         },
         {
           "key": "FI",
+          "findings": 14,
+          "reason": "표본 미달(<20)"
+        },
+        {
+          "key": "SG",
           "findings": 14,
           "reason": "표본 미달(<20)"
         },
@@ -5169,18 +5205,13 @@
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "VN",
-          "findings": 10,
+          "key": "DO",
+          "findings": 8,
           "reason": "표본 미달(<20)"
         },
         {
           "key": "MO",
           "findings": 8,
-          "reason": "표본 미달(<20)"
-        },
-        {
-          "key": "DO",
-          "findings": 7,
           "reason": "표본 미달(<20)"
         },
         {
@@ -5200,6 +5231,11 @@
         },
         {
           "key": "CO",
+          "findings": 4,
+          "reason": "표본 미달(<20)"
+        },
+        {
+          "key": "HN",
           "findings": 4,
           "reason": "표본 미달(<20)"
         },
@@ -5283,12 +5319,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 17017,
+          "findings": 17028,
           "documents": 3639,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 17017
+              "c": 17028
             }
           ],
           "top_firms": [
@@ -5835,7 +5871,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3896,
+        "findings": 3897,
         "documents": 1353,
         "top_firms": [
           {
@@ -5941,8 +5977,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1800,
-        "documents": 1193,
+        "findings": 1808,
+        "documents": 1199,
         "top_firms": [
           {
             "firm_name": "H & P Industries, Inc.",
@@ -7194,8 +7230,8 @@
           },
           {
             "finding_id": "finding-0c628970aa8f6b332393bc47",
-            "text_ko": "미국 식품의약국(FDA)은 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ (최종 방문 2026년 10월) 및 https://agelesswellnessptc.com/ (최종 방문 2026년 10월)와 FDA가 입수할 수 있는 그 밖의 정보를 검토했으며, 이를 통해 귀사는 “줄기세포 치료(stem cell therapy)”, “재생의학(regenerative medicine)”, “세포 치료(cell therapy)”, “SVF 치료(SVF therapy)” 등으로 다양하게 기술되는(이하 통칭 “귀사 제품”), 지방 조직에서 유래한 기질혈관분획(stromal vascular fraction) 제품을 자가 사용용으로 판매하고 있다. 이 서한은 귀사가 주간(州間) 거래에서의 배송 후 판매를 위해 보관하는 동안 귀사 제품을 허위표시(misbranding)한 것이 연방 식품·의약품·화장품법(FD&C Act) 제301(k)조, 21 U.S.C. § 331(k)를 위반함을 알리기 위한 것이다. 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ (최종 방문 2026년 10월) 및 https://agelesswellnessptc.com/ (최종 방문 2026년 10월)를 포함해 FDA가 검토한 정보와 기록에 따르면, 주사로 투여되는 귀사 제품은 인체의 질병 또는 상태의 진단, 치유, 완화, 치료 또는 예방에 사용되거나 및/또는 신체의 구조 또는 기능에 영향을 미치도록 의도되어 있다. 예를 들어 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ 에는 다음 문구가 있다: “Lead [sic] by Dr. Jamie Walraven, SCG will work with a multidisciplinary team of physicians to provide investigational SVF therapy to patients that we have screened and believe may obtain a positive response...Current protocols available through Cell Surgical Network include…Lung Disease (COPD and Asthma)…Cardiac Disease (Cardiomyopathy, Post MI, CHF)…Neurologic Conditions that include multiple sclerosis, muscular dystrophy, Parkinsons, Stroke, Neuropathy…Autoimmune Diseases that include Fibromyalgia…CIDP [Chronic Inflammatory Demyelinating Polyneuropathy]…Rheumatoid Arthritis…Auto-Immune Hepatitis…” 귀사의 웹사이트 https://agelesswellnessptc.com/ 는 “Man Experiences Breathing ‘Miracle’ in Treating COPD with Stem Cell Therapy”라는 제목의 “Success Stories”를 게시했으며, 그 내용은 다음과 같다: “[Patient] was diagnosed with lung cancer…[patient] spent countless hours searching the internet looking for anything that could help and toyed with the idea of undergoing stem cell therapy to restore [their] lung function…finally locat[ed] one…in [their] home state of Georgia — Dr. Jamie Walraven of Ageless Wellness Center in Peachtree City…‘our goal with stem cells is to actually help repair or regenerate the damaged lung tissue,’ Walraven explains…Ageless Wellness uses adipocyte-derived stem cells harvested from a patient’s own fat, obtained from a mini liposuction, which is then broken down with an enzyme and processed through a series of washes before being re-injected into the patient… ‘With joints we inject stem cells directly into the joints…the only way to get stem cells to the lungs is through the bloodstream or through breathing it in,’ Walraven says. Therefore to treat COPD, a typical application is concentrated in a bolus via an IV, which passes through the bloodstream and into the lungs pretty fast...results for [the patient] were like night and day. [Patient] gradually got better and better, to the point where [the patient] needed the oxygen less and less.” 따라서 귀사 제품은 FD&C Act 제201(g)(1)조, 21 U.S.C. § 321(g)(1)에서 정의하는 의약품(drug)이며, PHS Act 제351(i)조, 42 U.S.C. § 262(i)에서 정의하는 생물학적 제제(biological product)이다. 귀사의 지방 조직 유래 제품은 또한 21 CFR 1271.3(d)에서 정의하는 인체 세포·조직 및 세포·조직 기반 제품(HCT/P)이며, PHS Act 제361조, 42 U.S.C. § 264의 권한에 따라 공포된 21 CFR 제1271부의 규제를 받는다. 21 CFR 1271.10(a)의 모든 기준을 충족하지 않는 HCT/P는 PHS Act 제361조 및 21 CFR 제1271부에 의해서만 규제되지 않는다. 21 CFR 1271.15의 예외가 적용되지 않는 한, 이러한 제품은 FD&C Act 및/또는 PHS Act에 따라 의약품, 의료기기 및/또는 생물학적 제제로서 규제되며, 해당되는 시판 전 심사를 포함한 추가 규제의 대상이 된다. 관련 자료를 검토한 결과, Ageless Center of Regenerative & Wellness Medicine Inc.는 21 CFR 1271.15의 어떠한 예외에도 해당하지 않으며, 귀사 제품은 21 CFR 1271.10(a)의 모든 기준을 충족하지 못한다. 예를 들어 귀사는 21 CFR 1271.15(b)의 예외에 해당하지 않는다. 이 조항은 “개인으로부터 HCT/P를 제거하여 동일한 수술 절차 중에 동일한 개인에게 해당 HCT/P를 이식하는 시설”을 21 CFR 제1271부의 FDA 규정에서 제외한다. 귀사가 환자에게서 제거하는 HCT/P인 지방 조직은 귀사가 이후 환자에게 투여하는 HCT/P인 귀사 제품과 다르다. 지방 조직은 본래 형태에서 세망섬유 망(reticular fiber network)으로 둘러싸인 세포와 그 사이에 산재한 작은 혈관으로 구성된 구조 조직이다. 1 Cell Surgical Network와의 제휴 및 그 웹사이트(www.cellsurgicalnetwork.com)에 제공된 더 상세한 정보에 비추어, 귀사의 처리에는 (b)(4) 와 함께 지방 조직을 분해하는 효소의 사용이 수반된다. 이러한 처리 후 남는 것은 조직으로 간주되지 않는다. 오히려 지방 조직의 조직화된 구조가 파괴되었으며, 생물학적으로 남는 것은 이질적인 세포 집합체일 것이다. 2 따라서 귀사 제품은 21 CFR 1271.15(b)의 의미에서의 “such HCT/P”가 아니며, 동일 수술 절차 예외는 적용되지 않는다. 더 나아가 귀사 제품은 HCT/P가 “상동 사용(homologous use)만을 위해 의도될 것”이라는 21 CFR 1271.10(a)의 기준도 충족하지 못한다. 상동 사용이란 “표시, 광고 또는 제조업자의 객관적 의도를 나타내는 그 밖의 표시”가 HCT/P가 “수혜자에서 공여자에서와 동일한 기본 기능 또는 기능들”을 수행하도록 의도되었음을 보여주는 것을 의미한다(21 CFR 1271.3(c) 및 1271.10(a)(2)). 귀사 제품은 수혜자에서 공여자에서의 HCT/P와 동일한 기본 기능 또는 기능들만을 수행하도록 의도된 것이 아니라, 공여자에서 해당 조직의 기본 기능이 아닌 폐 질환, 심장 질환, 신경계 질환 및 자가면역 질환의 치료에 사용하도록 의도되어 있다. 3 따라서 이 HCT/P는 PHS Act 제361조, 42 U.S.C. § 264 및 21 CFR 제1271부에 의해서만 규제되지 않는다. 4 21 CFR 1271.20 참조. PHS Act 제361조 및 21 CFR 제1271부에 따른 규제에 더하여, 귀사 제품은 위에서 밝힌 바와 같이 FD&C Act 제201(g)(1)조, 21 U.S.C. § 321(g)(1)에서 정의하는 의약품이자 PHS Act 제351(i)조, 42 U.S.C. § 262(i)에서 정의하는 생물학적 제제로서 규제된다. 생물학적 제제이기도 한 의약품을 합법적으로 판매하려면 유효한 생물학적제제 허가(biologics license)가 있어야 한다. 42 U.S.C. § 262(a). 이러한 허가는 제품이 안전하고 순수하며 역가가 있음이 입증된 후에만 발급된다. 개발 단계의 제품은 FDA 규정에 명시된 대로 시험용 신약 신청(IND)이 유효한 경우에만 임상 사용을 위해 인체에 유통될 수 있다. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. 귀사 제품은 승인된 생물학적제제 허가 신청(BLA)의 대상이 아니며 유효한 IND도 없다. 나아가 귀사 제품은 FD&C Act 제502(f)(1)조, 21 U.S.C. § 352(f)(1)에 따른 허위표시 의약품이다. 의약품이 의도된 용도에 대한 적절한 사용 지침을 표시하지 않으면 제502(f)(1)조에 따라 허위표시된 것이다. “적절한 사용 지침”이란 일반인이 의약품을 안전하게, 그리고 의도된 목적에 맞게 사용할 수 있는 지침을 의미한다. 21 CFR 201.5. FD&C Act 제503(b)(1)(A)조, 21 U.S.C. § 353(b)(1)(A)에서 정의하는 처방 의약품은 면허를 가진 의료인의 지시와 감독 아래에서만 안전하게 사용할 수 있다. 귀사 제품은 면허를 가진 의료인의 감독 없이 자가 진단하거나 치료할 수 없는 하나 이상의 질병의 치료에 사용하도록 의도되어 있다. 따라서 일반인이 귀사 제품을 의도된 목적에 맞게 안전하게 사용하기 위한 적절한 지침을 작성하는 것은 불가능하다. 이에 따라 귀사 제품은 의도된 용도에 대한 적절한 사용 지침을 표시하지 못하므로 FD&C Act 제502(f)(1)조, 21 U.S.C. § 352(f)(1)에 따라 허위표시된 것이다. 의약품 또는 그 하나 이상의 구성 성분의 주간(州間) 거래에서의 배송 후 판매를 위해 보관하는 동안 제품을 허위표시하는 것은 FD&C Act 제301(k)조, 21 U.S.C. § 331(k)에 따라 금지된다. 이 서한은 귀사 제품과 관련하여 존재할 수 있는 모든 결함을 망라하려는 것이 아니다. 귀사는 위반의 원인을 조사하여 확인하고 그 재발 또는 다른 위반의 발생을 방지할 책임이 있다. FD&C Act, PHS Act 및 모든 적용 규정의 모든 해당 요건을 완전히 준수하도록 보장하는 것은 귀사의 책임이다. 이 서한은 FDA의 우려를 알리고 이를 해결할 기회를 제공한다. 이러한 사안을 적절히 해결하지 못하면 압류 및/또는 금지명령을 포함하되 이에 한정되지 않는 조치가 추가 통지 없이 취해질 수 있다. 이 서한을 수령한 날로부터 영업일 기준 15일 이내에, 위반을 해결하고 재발을 방지하기 위해 취했거나 취할 계획인 구체적 조치를 기술한 서면 회신을 제출하라. 해당 사안이 해결되었음을 보여주는 데 필요한 문서를 포함하라. 영업일 기준 15일 이내에 이러한 사안을 해결할 수 없다면 지연 사유와 완료 일정을 설명하라. 귀사 제품이 FD&C Act 또는 적용 규정을 위반하지 않는다고 믿는다면, FDA가 검토할 수 있도록 귀사의 논거와 뒷받침 정보를 포함하라. 회신은 CBERDCMRecommendations@fda.hhs.gov 로 이메일로 보내야 한다. 이 서한에 관해 질문이 있으면 CBER 사례관리과(Division of Case Management)의 CBERDCMRecommendations@fda.hhs.gov 로 문의하라.",
-            "text_orig": "The United States Food and Drug Administration (FDA) reviewed your company’s websites available at https://stemcellcenterofgeorgia.com/ (last visited October 2026) and at https://agelesswellnessptc.com/ (last visited October 2026), as well as other information available to the Agency, through which your company markets a stromal vascular fraction product derived from adipose tissue described variously as “stem cell therapy,” “regenerative medicine,” “cell therapy,” and “SVF therapy” (collectively, “your product”) for autologous use. This letter is to advise you that your misbranding of your product while held for sale after shipment in interstate commerce violates section 301(k) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), 21 U.S.C. § 331(k). Based on information and records reviewed by FDA, including your websites, https://stemcellcenterofgeorgia.com/ (last visited October 2026) and https://agelesswellnessptc.com/ (last visited October 2026), your product, administered by injection, is intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease or conditions in humans and/or intended to affect the structure or function of the body. For example, your website, https://stemcellcenterofgeorgia.com/, contains the following statements: “Lead [sic] by Dr. Jamie Walraven, SCG will work with a multidisciplinary team of physicians to provide investigational SVF therapy to patients that we have screened and believe may obtain a positive response...Current protocols available through Cell Surgical Network include…Lung Disease (COPD and Asthma)…Cardiac Disease (Cardiomyopathy, Post MI, CHF)…Neurologic Conditions that include multiple sclerosis, muscular dystrophy, Parkinsons, Stroke, Neuropathy…Autoimmune Diseases that include Fibromyalgia…CIDP [Chronic Inflammatory Demyelinating Polyneuropathy]…Rheumatoid Arthritis…Auto-Immune Hepatitis…” Your firm’s website, https://agelesswellnessptc.com/, posted a “Success Stories” titled, “Man Experiences Breathing ‘Miracle’ in Treating COPD with Stem Cell Therapy” that states the following: “[Patient] was diagnosed with lung cancer…[patient] spent countless hours searching the internet looking for anything that could help and toyed with the idea of undergoing stem cell therapy to restore [their] lung function…finally locat[ed] one…in [their] home state of Georgia — Dr. Jamie Walraven of Ageless Wellness Center in Peachtree City…‘our goal with stem cells is to actually help repair or regenerate the damaged lung tissue,’ Walraven explains…Ageless Wellness uses adipocyte-derived stem cells harvested from a patient’s own fat, obtained from a mini liposuction, which is then broken down with an enzyme and processed through a series of washes before being re-injected into the patient… ‘With joints we inject stem cells directly into the joints…the only way to get stem cells to the lungs is through the bloodstream or through breathing it in,’ Walraven says. Therefore to treat COPD, a typical application is concentrated in a bolus via an IV, which passes through the bloodstream and into the lungs pretty fast...results for [the patient] were like night and day. [Patient] gradually got better and better, to the point where [the patient] needed the oxygen less and less.” Therefore, your product is a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i). Your adipose tissue derived product is also a human cell, tissue, or cellular or tissue-based product (HCT/P) as defined in 21 CFR 1271.3(d) and is subject to regulation under 21 CFR part 1271, issued under the authority of section 361 of the PHS Act, 42 U.S.C. § 264. HCT/Ps that do not meet all the criteria in 21 CFR 1271.10(a) are not regulated solely under section 361 of the PHS Act and the regulations in 21 CFR part 1271. Unless an exception in 21 CFR 1271.15 applies, such products are regulated as drugs, devices, and/or biological products under the FD&C Act and/or the PHS Act and are subject to additional regulation, including applicable premarket review. Based on a review of relevant materials, Ageless Center of Regenerative & Wellness Medicine Inc. does not qualify for any exception in 21 CFR 1271.15, and your product fails to meet all criteria in 21 CFR 1271.10(a). For example, you do not qualify for the exception in 21 CFR 1271.15(b), which provides that an “establishment that removes HCT/Ps from an individual and implants such HCT/Ps into the same individual during the same surgical procedure” is excepted from FDA regulations in 21 CFR Part 1271. The HCT/P that you remove from patients – adipose tissue – is different from the HCT/P that you later administer to patients – your product. In its original form, adipose tissue is a structural tissue composed of cells surrounded by a reticular fiber network and interspersed small blood vessels. 1 Based on your affiliation with Cell Surgical Network and more detail provided on its website (www.cellsurgicalnetwork.com), your processing involves use of an enzyme to break down the adipose tissue along with (b)(4) . What remains after this processing is not considered tissue. Rather, the organized structure of the adipose tissue has been destroyed and, biologically, what remains would be a heterogeneous collection of cells. 2 Therefore, your product is not “such HCT/P” within the meaning of 21 CFR 1271.15(b), and the same surgical procedure exception does not apply. Furthermore, your product fails to meet the criterion in 21 CFR 1271.10(a) that the HCT/Ps be “intended for homologous use only.” Homologous use means that the “labeling, advertising, or other indications of the manufacturer’s objective intent” demonstrate that the HCT/P is intended to perform “the same basic function or functions in the recipient as in the donor” (21 CFR 1271.3(c) and 1271.10(a)(2)). Your product is not intended solely to perform the same basic function or functions of the HCT/P in the recipient as in the donor rather, your product is intended for use in the treatment of lung disease, cardiac disease, neurologic conditions and autoimmune disease, which are not basic functions of the tissue in the donor 3 Therefore, this HCT/P is not regulated solely under section 361 of the PHS Act, 42 U.S.C. § 264, and the regulations in 21 CFR part 1271. 4 See 21 CFR 1271.20. In addition to being regulated under section 361 of the PHS Act and 21 CFR part 1271, your product is regulated as a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i), as stated above. To lawfully market a drug that is also a biological product, a valid biologics license must be in effect. 42 U.S.C. § 262(a). Such licenses are issued only after a demonstration that the product is safe, pure, and potent. While in the development stage, such products may be distributed for clinical use in humans only if the sponsor has an investigational new drug application (IND) in effect as specified by FDA regulations. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. Your product is not the subject of an approved biologics license application (BLA) nor is there an IND in effect. Furthermore, your product is a misbranded drug under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1). A drug is misbranded under section 502(f)(1) if the drug fails to bear adequate directions for its intended use(s). “Adequate directions for use” means directions under which a layperson can use a drug safely and for the purposes for which it is intended. 21 CFR 201.5. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act, 21 U.S.C. § 353(b)(1)(A), can only be used safely at the direction, and under the supervision, of a licensed practitioner. Your product is intended for use in the treatment of one or more diseases that are not amenable to self-diagnosis or treatment without the supervision of a licensed practitioner. Therefore, it is impossible to write adequate directions for a layperson to use your product safely for its intended purposes. Accordingly, your product fails to bear adequate directions for its intended uses and, therefore, is misbranded under section 502(f)(1) of the Act, 21 U.S.C. § 352(f)(1). Misbranding your product while it is held for sale after shipment of the drug or one or more of its components in interstate commerce is prohibited under section 301(k) of the FD&C Act, 21 U.S.C. § 331(k). This letter is not intended to be an all-inclusive list of deficiencies that may exist in connection with your product. You are responsible for investigating and determining the causes of any violations and for preventing their recurrence or the occurrence of other violations. It is your responsibility to ensure full compliance with all applicable requirements in the FD&C Act, PHS Act, and all applicable regulations. This letter notifies you of our concerns and provides you an opportunity to address them. Failure to adequately address these matters may result in action without further notice including, without limitation, seizure and/or injunction. Please submit your response in writing within fifteen (15) working days from your receipt of this letter, outlining the specific steps you have taken or plan to take to address any violation(s) and prevent their recurrence. Include any documentation necessary to show that the matters have been addressed. If you cannot address these matters within fifteen working days, please explain the reason for the delay and the timeframe for completion. If you believe that your product is not in violation of the FD&C Act or applicable regulations, include your reasoning and any supporting information for our consideration. Your response should be emailed to CBERDCMRecommendations@fda.hhs.gov. If you have any questions regarding this letter, please contact the Division of Case Management, CBER at CBERDCMRecommendations@fda.hhs.gov.",
+            "text_ko": "미국 식품의약국(FDA)은 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ (최종 방문 2026년 10월) 및 https://agelesswellnessptc.com/ (최종 방문 2026년 10월)와 FDA가 입수할 수 있는 그 밖의 정보를 검토했으며, 이를 통해 귀사는 “줄기세포 치료(stem cell therapy)”, “재생의학(regenerative medicine)”, “세포 치료(cell therapy)”, “SVF 치료(SVF therapy)” 등으로 다양하게 기술되는(이하 통칭 “귀사 제품”), 지방 조직에서 유래한 기질혈관분획(stromal vascular fraction) 제품을 자가 사용용으로 판매하고 있다. 이 서한은 귀사가 주간(州間) 거래에서의 배송 후 판매를 위해 보관하는 동안 귀사 제품을 허위표시(misbranding)한 것이 연방 식품·의약품·화장품법(FD&C Act) 제301(k)조, 21 U.S.C. § 331(k)를 위반함을 알리기 위한 것이다. 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ (최종 방문 2026년 10월) 및 https://agelesswellnessptc.com/ (최종 방문 2026년 10월)를 포함해 FDA가 검토한 정보와 기록에 따르면, 주사로 투여되는 귀사 제품은 인체의 질병 또는 상태의 진단, 치유, 완화, 치료 또는 예방에 사용되거나 및/또는 신체의 구조 또는 기능에 영향을 미치도록 의도되어 있다. 예를 들어 귀사의 웹사이트 https://stemcellcenterofgeorgia.com/ 에는 다음 문구가 있다: “Lead [sic] by [company physician], SCG will work with a multidisciplinary team of physicians to provide investigational SVF therapy to patients that we have screened and believe may obtain a positive response...Current protocols available through Cell Surgical Network include…Lung Disease (COPD and Asthma)…Cardiac Disease (Cardiomyopathy, Post MI, CHF)…Neurologic Conditions that include multiple sclerosis, muscular dystrophy, Parkinsons, Stroke, Neuropathy…Autoimmune Diseases that include Fibromyalgia…CIDP [Chronic Inflammatory Demyelinating Polyneuropathy]…Rheumatoid Arthritis…Auto-Immune Hepatitis…” 귀사의 웹사이트 https://agelesswellnessptc.com/ 는 “Man Experiences Breathing ‘Miracle’ in Treating COPD with Stem Cell Therapy”라는 제목의 “Success Stories”를 게시했으며, 그 내용은 다음과 같다: “[Patient] was diagnosed with lung cancer…[patient] spent countless hours searching the internet looking for anything that could help and toyed with the idea of undergoing stem cell therapy to restore [their] lung function…finally locat[ed] one…in [their] home state of Georgia — [company physician] of Ageless Wellness Center in Peachtree City…‘our goal with stem cells is to actually help repair or regenerate the damaged lung tissue,’ [company physician] explains…Ageless Wellness uses adipocyte-derived stem cells harvested from a patient’s own fat, obtained from a mini liposuction, which is then broken down with an enzyme and processed through a series of washes before being re-injected into the patient… ‘With joints we inject stem cells directly into the joints…the only way to get stem cells to the lungs is through the bloodstream or through breathing it in,’ [company physician] says. Therefore to treat COPD, a typical application is concentrated in a bolus via an IV, which passes through the bloodstream and into the lungs pretty fast...results for [the patient] were like night and day. [Patient] gradually got better and better, to the point where [the patient] needed the oxygen less and less.” 따라서 귀사 제품은 FD&C Act 제201(g)(1)조, 21 U.S.C. § 321(g)(1)에서 정의하는 의약품(drug)이며, PHS Act 제351(i)조, 42 U.S.C. § 262(i)에서 정의하는 생물학적 제제(biological product)이다. 귀사의 지방 조직 유래 제품은 또한 21 CFR 1271.3(d)에서 정의하는 인체 세포·조직 및 세포·조직 기반 제품(HCT/P)이며, PHS Act 제361조, 42 U.S.C. § 264의 권한에 따라 공포된 21 CFR 제1271부의 규제를 받는다. 21 CFR 1271.10(a)의 모든 기준을 충족하지 않는 HCT/P는 PHS Act 제361조 및 21 CFR 제1271부에 의해서만 규제되지 않는다. 21 CFR 1271.15의 예외가 적용되지 않는 한, 이러한 제품은 FD&C Act 및/또는 PHS Act에 따라 의약품, 의료기기 및/또는 생물학적 제제로서 규제되며, 해당되는 시판 전 심사를 포함한 추가 규제의 대상이 된다. 관련 자료를 검토한 결과, Ageless Center of Regenerative & Wellness Medicine Inc.는 21 CFR 1271.15의 어떠한 예외에도 해당하지 않으며, 귀사 제품은 21 CFR 1271.10(a)의 모든 기준을 충족하지 못한다. 예를 들어 귀사는 21 CFR 1271.15(b)의 예외에 해당하지 않는다. 이 조항은 “개인으로부터 HCT/P를 제거하여 동일한 수술 절차 중에 동일한 개인에게 해당 HCT/P를 이식하는 시설”을 21 CFR 제1271부의 FDA 규정에서 제외한다. 귀사가 환자에게서 제거하는 HCT/P인 지방 조직은 귀사가 이후 환자에게 투여하는 HCT/P인 귀사 제품과 다르다. 지방 조직은 본래 형태에서 세망섬유 망(reticular fiber network)으로 둘러싸인 세포와 그 사이에 산재한 작은 혈관으로 구성된 구조 조직이다. 1 Cell Surgical Network와의 제휴 및 그 웹사이트(www.cellsurgicalnetwork.com)에 제공된 더 상세한 정보에 비추어, 귀사의 처리에는 (b)(4) 와 함께 지방 조직을 분해하는 효소의 사용이 수반된다. 이러한 처리 후 남는 것은 조직으로 간주되지 않는다. 오히려 지방 조직의 조직화된 구조가 파괴되었으며, 생물학적으로 남는 것은 이질적인 세포 집합체일 것이다. 2 따라서 귀사 제품은 21 CFR 1271.15(b)의 의미에서의 “such HCT/P”가 아니며, 동일 수술 절차 예외는 적용되지 않는다. 더 나아가 귀사 제품은 HCT/P가 “상동 사용(homologous use)만을 위해 의도될 것”이라는 21 CFR 1271.10(a)의 기준도 충족하지 못한다. 상동 사용이란 “표시, 광고 또는 제조업자의 객관적 의도를 나타내는 그 밖의 표시”가 HCT/P가 “수혜자에서 공여자에서와 동일한 기본 기능 또는 기능들”을 수행하도록 의도되었음을 보여주는 것을 의미한다(21 CFR 1271.3(c) 및 1271.10(a)(2)). 귀사 제품은 수혜자에서 공여자에서의 HCT/P와 동일한 기본 기능 또는 기능들만을 수행하도록 의도된 것이 아니라, 공여자에서 해당 조직의 기본 기능이 아닌 폐 질환, 심장 질환, 신경계 질환 및 자가면역 질환의 치료에 사용하도록 의도되어 있다. 3 따라서 이 HCT/P는 PHS Act 제361조, 42 U.S.C. § 264 및 21 CFR 제1271부에 의해서만 규제되지 않는다. 4 21 CFR 1271.20 참조. PHS Act 제361조 및 21 CFR 제1271부에 따른 규제에 더하여, 귀사 제품은 위에서 밝힌 바와 같이 FD&C Act 제201(g)(1)조, 21 U.S.C. § 321(g)(1)에서 정의하는 의약품이자 PHS Act 제351(i)조, 42 U.S.C. § 262(i)에서 정의하는 생물학적 제제로서 규제된다. 생물학적 제제이기도 한 의약품을 합법적으로 판매하려면 유효한 생물학적제제 허가(biologics license)가 있어야 한다. 42 U.S.C. § 262(a). 이러한 허가는 제품이 안전하고 순수하며 역가가 있음이 입증된 후에만 발급된다. 개발 단계의 제품은 FDA 규정에 명시된 대로 시험용 신약 신청(IND)이 유효한 경우에만 임상 사용을 위해 인체에 유통될 수 있다. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. 귀사 제품은 승인된 생물학적제제 허가 신청(BLA)의 대상이 아니며 유효한 IND도 없다. 나아가 귀사 제품은 FD&C Act 제502(f)(1)조, 21 U.S.C. § 352(f)(1)에 따른 허위표시 의약품이다. 의약품이 의도된 용도에 대한 적절한 사용 지침을 표시하지 않으면 제502(f)(1)조에 따라 허위표시된 것이다. “적절한 사용 지침”이란 일반인이 의약품을 안전하게, 그리고 의도된 목적에 맞게 사용할 수 있는 지침을 의미한다. 21 CFR 201.5. FD&C Act 제503(b)(1)(A)조, 21 U.S.C. § 353(b)(1)(A)에서 정의하는 처방 의약품은 면허를 가진 의료인의 지시와 감독 아래에서만 안전하게 사용할 수 있다. 귀사 제품은 면허를 가진 의료인의 감독 없이 자가 진단하거나 치료할 수 없는 하나 이상의 질병의 치료에 사용하도록 의도되어 있다. 따라서 일반인이 귀사 제품을 의도된 목적에 맞게 안전하게 사용하기 위한 적절한 지침을 작성하는 것은 불가능하다. 이에 따라 귀사 제품은 의도된 용도에 대한 적절한 사용 지침을 표시하지 못하므로 FD&C Act 제502(f)(1)조, 21 U.S.C. § 352(f)(1)에 따라 허위표시된 것이다. 의약품 또는 그 하나 이상의 구성 성분의 주간(州間) 거래에서의 배송 후 판매를 위해 보관하는 동안 제품을 허위표시하는 것은 FD&C Act 제301(k)조, 21 U.S.C. § 331(k)에 따라 금지된다. 이 서한은 귀사 제품과 관련하여 존재할 수 있는 모든 결함을 망라하려는 것이 아니다. 귀사는 위반의 원인을 조사하여 확인하고 그 재발 또는 다른 위반의 발생을 방지할 책임이 있다. FD&C Act, PHS Act 및 모든 적용 규정의 모든 해당 요건을 완전히 준수하도록 보장하는 것은 귀사의 책임이다. 이 서한은 FDA의 우려를 알리고 이를 해결할 기회를 제공한다. 이러한 사안을 적절히 해결하지 못하면 압류 및/또는 금지명령을 포함하되 이에 한정되지 않는 조치가 추가 통지 없이 취해질 수 있다. 이 서한을 수령한 날로부터 영업일 기준 15일 이내에, 위반을 해결하고 재발을 방지하기 위해 취했거나 취할 계획인 구체적 조치를 기술한 서면 회신을 제출하라. 해당 사안이 해결되었음을 보여주는 데 필요한 문서를 포함하라. 영업일 기준 15일 이내에 이러한 사안을 해결할 수 없다면 지연 사유와 완료 일정을 설명하라. 귀사 제품이 FD&C Act 또는 적용 규정을 위반하지 않는다고 믿는다면, FDA가 검토할 수 있도록 귀사의 논거와 뒷받침 정보를 포함하라. 회신은 CBERDCMRecommendations@fda.hhs.gov 로 이메일로 보내야 한다. 이 서한에 관해 질문이 있으면 CBER 사례관리과(Division of Case Management)의 CBERDCMRecommendations@fda.hhs.gov 로 문의하라.",
+            "text_orig": "The United States Food and Drug Administration (FDA) reviewed your company’s websites available at https://stemcellcenterofgeorgia.com/ (last visited October 2026) and at https://agelesswellnessptc.com/ (last visited October 2026), as well as other information available to the Agency, through which your company markets a stromal vascular fraction product derived from adipose tissue described variously as “stem cell therapy,” “regenerative medicine,” “cell therapy,” and “SVF therapy” (collectively, “your product”) for autologous use. This letter is to advise you that your misbranding of your product while held for sale after shipment in interstate commerce violates section 301(k) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), 21 U.S.C. § 331(k). Based on information and records reviewed by FDA, including your websites, https://stemcellcenterofgeorgia.com/ (last visited October 2026) and https://agelesswellnessptc.com/ (last visited October 2026), your product, administered by injection, is intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease or conditions in humans and/or intended to affect the structure or function of the body. For example, your website, https://stemcellcenterofgeorgia.com/, contains the following statements: “Lead [sic] by [company physician], SCG will work with a multidisciplinary team of physicians to provide investigational SVF therapy to patients that we have screened and believe may obtain a positive response...Current protocols available through Cell Surgical Network include…Lung Disease (COPD and Asthma)…Cardiac Disease (Cardiomyopathy, Post MI, CHF)…Neurologic Conditions that include multiple sclerosis, muscular dystrophy, Parkinsons, Stroke, Neuropathy…Autoimmune Diseases that include Fibromyalgia…CIDP [Chronic Inflammatory Demyelinating Polyneuropathy]…Rheumatoid Arthritis…Auto-Immune Hepatitis…” Your firm’s website, https://agelesswellnessptc.com/, posted a “Success Stories” titled, “Man Experiences Breathing ‘Miracle’ in Treating COPD with Stem Cell Therapy” that states the following: “[Patient] was diagnosed with lung cancer…[patient] spent countless hours searching the internet looking for anything that could help and toyed with the idea of undergoing stem cell therapy to restore [their] lung function…finally locat[ed] one…in [their] home state of Georgia — [company physician] of Ageless Wellness Center in Peachtree City…‘our goal with stem cells is to actually help repair or regenerate the damaged lung tissue,’ [company physician] explains…Ageless Wellness uses adipocyte-derived stem cells harvested from a patient’s own fat, obtained from a mini liposuction, which is then broken down with an enzyme and processed through a series of washes before being re-injected into the patient… ‘With joints we inject stem cells directly into the joints…the only way to get stem cells to the lungs is through the bloodstream or through breathing it in,’ [company physician] says. Therefore to treat COPD, a typical application is concentrated in a bolus via an IV, which passes through the bloodstream and into the lungs pretty fast...results for [the patient] were like night and day. [Patient] gradually got better and better, to the point where [the patient] needed the oxygen less and less.” Therefore, your product is a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i). Your adipose tissue derived product is also a human cell, tissue, or cellular or tissue-based product (HCT/P) as defined in 21 CFR 1271.3(d) and is subject to regulation under 21 CFR part 1271, issued under the authority of section 361 of the PHS Act, 42 U.S.C. § 264. HCT/Ps that do not meet all the criteria in 21 CFR 1271.10(a) are not regulated solely under section 361 of the PHS Act and the regulations in 21 CFR part 1271. Unless an exception in 21 CFR 1271.15 applies, such products are regulated as drugs, devices, and/or biological products under the FD&C Act and/or the PHS Act and are subject to additional regulation, including applicable premarket review. Based on a review of relevant materials, Ageless Center of Regenerative & Wellness Medicine Inc. does not qualify for any exception in 21 CFR 1271.15, and your product fails to meet all criteria in 21 CFR 1271.10(a). For example, you do not qualify for the exception in 21 CFR 1271.15(b), which provides that an “establishment that removes HCT/Ps from an individual and implants such HCT/Ps into the same individual during the same surgical procedure” is excepted from FDA regulations in 21 CFR Part 1271. The HCT/P that you remove from patients – adipose tissue – is different from the HCT/P that you later administer to patients – your product. In its original form, adipose tissue is a structural tissue composed of cells surrounded by a reticular fiber network and interspersed small blood vessels. 1 Based on your affiliation with Cell Surgical Network and more detail provided on its website (www.cellsurgicalnetwork.com), your processing involves use of an enzyme to break down the adipose tissue along with (b)(4) . What remains after this processing is not considered tissue. Rather, the organized structure of the adipose tissue has been destroyed and, biologically, what remains would be a heterogeneous collection of cells. 2 Therefore, your product is not “such HCT/P” within the meaning of 21 CFR 1271.15(b), and the same surgical procedure exception does not apply. Furthermore, your product fails to meet the criterion in 21 CFR 1271.10(a) that the HCT/Ps be “intended for homologous use only.” Homologous use means that the “labeling, advertising, or other indications of the manufacturer’s objective intent” demonstrate that the HCT/P is intended to perform “the same basic function or functions in the recipient as in the donor” (21 CFR 1271.3(c) and 1271.10(a)(2)). Your product is not intended solely to perform the same basic function or functions of the HCT/P in the recipient as in the donor rather, your product is intended for use in the treatment of lung disease, cardiac disease, neurologic conditions and autoimmune disease, which are not basic functions of the tissue in the donor 3 Therefore, this HCT/P is not regulated solely under section 361 of the PHS Act, 42 U.S.C. § 264, and the regulations in 21 CFR part 1271. 4 See 21 CFR 1271.20. In addition to being regulated under section 361 of the PHS Act and 21 CFR part 1271, your product is regulated as a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i), as stated above. To lawfully market a drug that is also a biological product, a valid biologics license must be in effect. 42 U.S.C. § 262(a). Such licenses are issued only after a demonstration that the product is safe, pure, and potent. While in the development stage, such products may be distributed for clinical use in humans only if the sponsor has an investigational new drug application (IND) in effect as specified by FDA regulations. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. Your product is not the subject of an approved biologics license application (BLA) nor is there an IND in effect. Furthermore, your product is a misbranded drug under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1). A drug is misbranded under section 502(f)(1) if the drug fails to bear adequate directions for its intended use(s). “Adequate directions for use” means directions under which a layperson can use a drug safely and for the purposes for which it is intended. 21 CFR 201.5. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act, 21 U.S.C. § 353(b)(1)(A), can only be used safely at the direction, and under the supervision, of a licensed practitioner. Your product is intended for use in the treatment of one or more diseases that are not amenable to self-diagnosis or treatment without the supervision of a licensed practitioner. Therefore, it is impossible to write adequate directions for a layperson to use your product safely for its intended purposes. Accordingly, your product fails to bear adequate directions for its intended uses and, therefore, is misbranded under section 502(f)(1) of the Act, 21 U.S.C. § 352(f)(1). Misbranding your product while it is held for sale after shipment of the drug or one or more of its components in interstate commerce is prohibited under section 301(k) of the FD&C Act, 21 U.S.C. § 331(k). This letter is not intended to be an all-inclusive list of deficiencies that may exist in connection with your product. You are responsible for investigating and determining the causes of any violations and for preventing their recurrence or the occurrence of other violations. It is your responsibility to ensure full compliance with all applicable requirements in the FD&C Act, PHS Act, and all applicable regulations. This letter notifies you of our concerns and provides you an opportunity to address them. Failure to adequately address these matters may result in action without further notice including, without limitation, seizure and/or injunction. Please submit your response in writing within fifteen (15) working days from your receipt of this letter, outlining the specific steps you have taken or plan to take to address any violation(s) and prevent their recurrence. Include any documentation necessary to show that the matters have been addressed. If you cannot address these matters within fifteen working days, please explain the reason for the delay and the timeframe for completion. If you believe that your product is not in violation of the FD&C Act or applicable regulations, include your reasoning and any supporting information for our consideration. Your response should be emailed to CBERDCMRecommendations@fda.hhs.gov. If you have any questions regarding this letter, please contact the Division of Case Management, CBER at CBERDCMRecommendations@fda.hhs.gov.",
             "agency": "FDA",
             "firm_name": "Ageless Center of Regenerative & Wellness Medicine Inc. DBA Stem Cell Center of Georgia LLC DBA Ageless Wellness Center",
             "published_date": "2026-12-08",
@@ -7319,8 +7355,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 636,
-        "documents": 592,
+        "findings": 637,
+        "documents": 593,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -7425,7 +7461,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 601,
+        "findings": 602,
         "documents": 493,
         "top_firms": [
           {

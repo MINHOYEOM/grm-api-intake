@@ -743,7 +743,7 @@ grm-api-intake/
 ├─ fda483_notion_raw_sync.py           # 미소비 Notion 483 행의 빈 raw를 Supabase 본문으로 보충
 ├─ fda483_ocr_backfill.py              # 스캔 483의 관찰 원문 OCR 소급 복구
 ├─ findings_backlog_monitor.py         # 지적사항 번역 격차·검수 대기·추출 격차 임계 감시
-├─ wl_finding_start.py                 # 새 경고서한 지적이 문장 첫머리에서 시작해 문장 끝에서 끝나는지, 번호 붙은 위반 항목이 빠지지 않았는지 판정(백로그 모니터가 매일 부름)
+├─ wl_finding_start.py                 # 새 경고서한 지적이 문장 첫머리에서 시작해 문장 끝에서 끝나는지, 번호 붙은 위반 항목이 빠지지 않았는지 판정(백로그 모니터가 매일 부름·사람이 판정한 항목은 docs/wl_item_gap_reviewed.json)
 ├─ findings_detail_stale_monitor.py    # 483 상세 재번역(stale)·새 상세(pending) 대기 일일 계수 — 3일 넘게 줄지 않거나 7일 넘게 비면 이슈(읽기 전용)
 ├─ findings_classification_audit.py    # 지적사항 분류 표류 읽기 전용 감사
 ├─ findings_exporter.py                # 수집 원문과 선택적 지적사항을 dry-run으로 내보내기

@@ -5609,8 +5609,8 @@
      "quote": "There were no packaging instructions or representative labels collected.",
      "why": "조항은 포장 지시와 인쇄 자재 견본을 두라고 하는데, 생산 문서에 포장 지시와 대표 라벨이 수집되어 있지 않았다.",
      "quote_ko": "포장 지시서와 대표 라벨이 수집되지 않았다.",
-     "fp": "7d414b770fd3",
-     "fp_ko": "f5947cc6cce0"
+     "fp": "07bafe13b339",
+     "fp_ko": "ced19816da40"
     }
    ]
   },
@@ -5628,8 +5628,8 @@
      "quote": "There is a lack of operator and verifier initials for weighing and material addition steps.",
      "why": "조항 c)는 중요 단계의 작업자·확인자 식별을 요구하는데, 칭량과 원료 투입 단계에 작업자·확인자 서명이 없었다.",
      "quote_ko": "칭량 및 원료 투입 단계에 작업자와 확인자의 이니셜이 없다.",
-     "fp": "7d414b770fd3",
-     "fp_ko": "f5947cc6cce0"
+     "fp": "07bafe13b339",
+     "fp_ko": "ced19816da40"
     },
     {
      "finding_id": "finding-480fc47e6943cf2b66602376",

@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.369` |
+| 문서 버전 | `v1.370` |
 | 최종 수정일 | 2026-12-26 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -567,7 +567,7 @@ grm-api-intake/
 │                                #   화면 `web/clause_eu_page.py` + `findings_clause_eu.html` → `/findings/clause/eu-gmp-<문서>/` 12장(Part I 1~9장·Annex 1·11·15, 한국어 트리만). 지적 문장과 MHRA 집계 행은 화면에 따로 적고, 합친 수는 구글 제외 판정(10건 미만)에만 쓴다
 ├─ doc_gist_kit.py                # [구글 품질 2단계 2026-11-20] 국문 짧은 문서 GRM 요지 키트 — 대상 선정·export·qa·status. 정본 `translations/doc_gist_outbox/*.json`, 검사·뷰 `web/doc_gist.py`(통과한 요지만 국문 문서 페이지에 싣는다)
 ├─ collect_eu_gmp_ncr.py           # EU GMP NCR(EudraGMDP) 수집기 — News+Findings 이중편입
-├─ ema_document.py                # EMA 원문(기사 HTML·문서 PDF) → 전문 공통 판독기(11-25 #8) — 일일 수집기 EMA 경로·빈칸 백필이 같은 함수를 부른다. 저장 단계 절단 없음(article_excerpt, 넘치면 article_excerpt_parts 로 분할)·메타 ema_document·간격 2초/429 재시도. 빈칸은 content_completeness 가 매일 센다
+├─ ema_document.py                # EMA 원문(기사 HTML·문서 PDF) → 전문 공통 판독기(11-25 #8) — 일일 수집기 EMA 경로·빈칸 백필이 같은 함수를 부른다(미판정 소식은 중복 제거 뒤 새 글만 — collect_intake.enrich_new_ema_news). 저장 단계 절단 없음(article_excerpt, 넘치면 article_excerpt_parts 로 분할)·메타 ema_document·간격 2초/429 재시도. 빈칸은 content_completeness 가 매일 센다
 ├─ mfds_attachment.py             # [2026-12-24] 식약처 고시·안내서·예고 첨부(PDF·HWPX·HWP·묶음)와 법령정보센터 본문 → 전문. 매일 수집은 중복 제거 뒤 새 문서만 채운다. 저장 단계 절단 없음(mfds_attachment_text, 넘치면 _parts). 못 읽으면 mfds_attachment_status 에 까닭 — 수집 health 와 content_completeness 가 센다
 ├─ eudragmdp_client.py             # EudraGMDP GMP 비준수 requests 클라이언트(세션·페이징·상세·PDF)
 ├─ collect_mhra_gmp_ncr.py         # MHRA GMP NCR 수집기 — EU NCR 영국판(News+Findings·아카이브 없음)
@@ -587,7 +587,7 @@ grm-api-intake/
 ├─ mfds_gmp_cert_snapshot.py      # 식약처 GMP 적합판정서 월 1회 전체 목록 → mfds_gmp_cert(142) 적재·업체 연결(브리프 무접촉)
 ├─ mfds_inspection_attendees.py · mfds_inspection_attendees_store.py  # MFDS 실사자 표 순수 파서·격리 적재
 ├─ backfill_mfds_inspection_attendees.py # 저장 텍스트 백필(dry-run 기본, 원문 재수집 없음)
-├─ backfill_blank_excerpts.py     # WHOPIR·EMA·ECA·MHRA 원문 빈칸 백필(주간계획 #8, #1908 — dry-run 기본·소스/적재일 범위·grm-blank-excerpts-backfill.yml)
+├─ backfill_blank_excerpts.py     # WHOPIR·EMA·ECA·MHRA 원문 빈칸 백필(주간계획 #8, #1908 — dry-run 기본·소스/적재일/문서 번호 범위·`--record-absent` 는 원문이 404·410 인 EMA·ECA 행에 까닭만 적는다·grm-blank-excerpts-backfill.yml)
 ├─ backfill_483_detail_refresh.py  # 저장된 483 관찰 상세(detail)만 다시 읽어 제자리 교체(쪽 넘김·서명란·가림 표시 수리 소급 — 표제·원문 전문·실사관 불변, dry-run 기본)
 ├─ backfill_483_obs_split.py  # 앞 관찰 상세가 삼킨 483 관찰을 저장 raw 에서 나눔(현행 수집기 앵커 규칙 재사용·PDF 불필요·`raw_signal_apply_version` 경유, dry-run 기본 · OCR 로 표지가 깨진 문서는 `docs/specs/483_obs_split_manual.json` 의 사람 확정 경계로만 나누고, 같은 파일의 PDF 실사일을 raw `inspection_date_verified`·findings.inspection_date 에 남김)
 ├─ raw_versioning.py, raw_signals_rebaseline.py # [원문 갱신 규칙 R1·R2] 정본 원문을 바꾸는 유일한 길(DB 함수 `raw_signal_apply_version`·보관표 `raw_signal_versions`, 148) · 지문이 내용과 어긋난 483·MFDS 행 기준선 재매김(+MFDS 참석자 재동기화, dry-run 기본, `grm-raw-signals-rebaseline.yml`). 직접 PATCH 는 `tests/test_raw_signals_write_guard.py` 가 막는다 — R3: 수리 도구 4개도 이 경로(`replace_raw`·`apply_record`), 함수 밖 원문 변경은 DB 트리거가 거부(150)

@@ -2464,6 +2464,31 @@ def _enrich_ema_article_excerpts(items: list[IntakeItem]) -> None:
         log("INFO", f"EMA 원문 fetch {fetched}건 시도")
 
 
+def enrich_new_ema_news(items: Iterable[IntakeItem]) -> dict[str, int]:
+    """새로 저장할 미판정(Pending) EMA 소식·안내 페이지의 본문을 읽는다(in-place, 상한 EMA_ARTICLE_EXCERPT_CAP).
+
+    수집 함수는 창 안의 글을 매일 다시 훑으므로 관련 글과 문서(PDF)만 읽는다. 그 바람에 미판정 소식은 본문이
+    빈 채로 저장됐다(12-26: 24건). 중복 제거 뒤 새 글만 넘겨받아 한 글을 한 번만 받는다. 무관은 읽지 않는다.
+    """
+    targets = [i for i in items if i.qa_relevance == "Pending" and i.official_url
+               and isinstance(i.raw_payload, dict) and not i.raw_payload.get(ema_document.META_KEY)
+               and not i.raw_payload.get("article_excerpt")]
+    tried = ok = 0
+    for item in targets:
+        if tried >= EMA_ARTICLE_EXCERPT_CAP:
+            break
+        tried += 1
+        doc = ema_document.read_ema_fulltext(item.official_url)
+        ema_document.apply_to_raw(item.raw_payload, doc)
+        ok += int(doc.ok)
+        if not doc.ok:
+            log("WARN", f"EMA 소식 본문 미확보({doc.status}): {truncate(item.official_url, 80)}")
+    health = {"attempted": tried, "ok": ok, "capped": len(targets) - tried}
+    if targets:
+        log("WARN" if health["capped"] else "INFO", f"EMA 새 소식 본문: {health}")
+    return health
+
+
 def collect_mhra_rss(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
     """MHRA Inspectorate Blog RSS(Atom) 수집. Source Type: Official Regulator Blog."""
     return collect_rss_feed(_MHRA_FEED_SPEC, start, end)
@@ -2600,7 +2625,7 @@ def _extract_eca_article_excerpt(html_text: str) -> str:
     return joined[:ECA_ARTICLE_EXCERPT_MAX_CHARS].strip()
 
 
-def _fetch_article_excerpt(url: str, log_label: str) -> str:
+def _fetch_article_excerpt(url: str, log_label: str, fail: dict[str, str] | None = None) -> str:
     """전문지 기사 페이지 fetch → 본문 excerpt(_extract_eca_article_excerpt 재사용 — 내용
     무관 제네릭 <p> 결합 방식이라 ECA 외 소스에도 그대로 쓸 수 있다). 실패(403/timeout/
     네트워크)는 graceful("").
@@ -2609,7 +2634,10 @@ def _fetch_article_excerpt(url: str, log_label: str) -> str:
     옮기고 log_label 로 소스별 로그 문구를 조립한다 — ECA 는 f"{log_label} 기사 본문 403
     — ..." = "ECA 기사 본문 403 — ..." 로 기존과 byte 동일(회귀 tests/test_eca_article_excerpt.py
     보존).
+
+    fail 을 주면 본문을 못 얻은 까닭을 fail["status"] 에 적는다(`http-404`·`fetch-fail:Timeout`·`html-no-paragraph`).
     """
+    fail = {} if fail is None else fail
     try:
         resp = requests.get(url, timeout=ECA_ARTICLE_EXCERPT_FETCH_TIMEOUT, headers={
             "User-Agent": "GRM-Intake/1.1 (+github-actions)",
@@ -2617,21 +2645,25 @@ def _fetch_article_excerpt(url: str, log_label: str) -> str:
         })
         if resp.status_code == 403:
             log("WARN", f"{log_label} 기사 본문 403 — excerpt 건너뜀(카드 그대로): {truncate(url, 80)}")
+            fail["status"] = "http-403"
             return ""
         resp.raise_for_status()
     except requests.RequestException as e:
+        code = getattr(getattr(e, "response", None), "status_code", None)
+        fail["status"] = f"http-{code}" if code else f"fetch-fail:{type(e).__name__}"
         log("WARN", f"{log_label} 기사 본문 fetch 실패(카드 그대로): {truncate(str(e), 120)}")
         return ""
     excerpt = _extract_eca_article_excerpt(resp.text)
     if not excerpt:
         log("INFO", f"{log_label} 기사 본문 <p> 텍스트 미발견 — 카드 그대로: {truncate(url, 80)}")
+        fail["status"] = "html-no-paragraph"
     return excerpt
 
 
-def _fetch_eca_article_excerpt(url: str) -> str:
+def _fetch_eca_article_excerpt(url: str, fail: dict[str, str] | None = None) -> str:
     """ECA 기사 페이지 fetch → 본문 excerpt. 얇은 래퍼 — tests/test_eca_article_excerpt.py
-    가 이 심볼명을 직접 호출/패치하므로 시그니처 불변 유지."""
-    return _fetch_article_excerpt(url, "ECA")
+    가 이 심볼명을 직접 호출/패치하므로 이름과 첫 인자를 유지한다."""
+    return _fetch_article_excerpt(url, "ECA", fail)
 
 
 def _eca_slug(url: str) -> str:
@@ -2850,10 +2882,13 @@ def collect_eca_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
             if not item.official_url:
                 continue
             time.sleep(ECA_ARTICLE_EXCERPT_DELAY_SECONDS)
-            excerpt = _fetch_eca_article_excerpt(item.official_url)
+            fail: dict[str, str] = {}
+            excerpt = _fetch_eca_article_excerpt(item.official_url, fail)
             fetched += 1
             if excerpt:
                 item.raw_payload["eca_article_excerpt"] = excerpt
+            elif fail.get("status"):
+                item.raw_payload["eca_article_status"] = fail["status"]   # 왜 비었는지(field_contract 가 읽는다)
     LAST_CAP_HEALTH["eca"] = cap_health(
         "ECA 발췌", LAST_CAP_HEALTH["eca"]["source_total"], fetched, cap_hit=capped)
     return items, err
@@ -5960,6 +5995,14 @@ def main() -> int:
             stats.whopir_excerpt_capped = int(bool(_h.get("capped")))
         except Exception as e:  # noqa: BLE001
             log("WARN", f"WHOPIR 보강 실패(링크 카드로 유지): {e}")
+
+    # [EMA 소식 2026-12-26] 미판정 소식도 같은 자리에서 새 글만 본문을 읽는다.
+    if ema_items and not args.dry_run and env_flag("ENABLE_EMA_ARTICLE_EXCERPT"):
+        try:
+            enrich_new_ema_news(it for it in ema_items
+                                if f"{it.source}::{it.document_id}" not in existing | queue_only_keys)
+        except Exception as e:  # noqa: BLE001
+            log("WARN", f"EMA 소식 본문 채우기 실패(본문 없이 저장): {type(e).__name__}: {e}")
 
     # [식약처 본문 2026-12-24] 고시·안내서·법령도 같은 자리에서 새 문서만 첨부·본문 전문을 채운다.
     # 못 채운 문서는 까닭(mfds_attachment_status)을 달고 그대로 저장한다.

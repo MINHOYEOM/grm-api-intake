@@ -46,6 +46,8 @@ class Readers:
     # [11-25 #8] EMA 는 기사 HTML·문서 PDF 를 모두 읽는 공통 판독기(ema_document.read_ema_fulltext).
     # 일일 수집기(collect_intake._enrich_ema_article_excerpts)와 같은 함수다. 없으면 article 로 읽는다.
     ema: Callable[[str], "ema_document.EmaDocument"] | None = None
+    # ECA 기사 → (본문, 못 얻은 까닭). 없으면 article 로 읽는다.
+    eca: Callable[[str], tuple[str, str]] | None = None
 
 
 def _object(value: Any) -> dict[str, Any]:
@@ -65,11 +67,27 @@ def _blank(value: Any) -> bool:
 def backfill(
     rows: Iterable[dict[str, Any]], readers: Readers, *,
     apply: bool = False,
+    record_absent: bool = False,
     write: Callable[[dict[str, Any], dict[str, Any], list[str]], None] | None = None,
 ) -> list[dict[str, Any]]:
     if apply and write is None:
         raise ValueError("--apply requires a writer")
     results: list[dict[str, Any]] = []
+
+    def note_absent(row: dict[str, Any], raw: dict[str, Any], status: str, patch: dict[str, Any]) -> str:
+        """원문이 404·410 이면 까닭만 저장(record_absent 일 때). 본문 칸은 건드리지 않는다. → 결과 상태"""
+        if not record_absent or status not in ema_document.GONE_STATUSES:
+            return status
+        if all(raw.get(k) == v for k, v in patch.items()):
+            return "absent_recorded"
+        if not apply or write is None:
+            return "would_record_absent"
+        try:
+            write(row, {**raw, **patch}, sorted(patch))
+        except rv.ApplyVersionError:
+            return "write_failed"
+        return "absent_recorded"
+
     for row in rows:
         source = row["source"]
         field = TARGET_FIELDS.get(source)
@@ -119,8 +137,9 @@ def backfill(
             doc_info = {"format": doc.format, "pages": doc.pages, "chars": len(doc.text),
                         "document_link": ema_document.is_document_url(url), "url": url}
             if not doc.ok:
-                # 실패 사유 메타만 있는 패치는 쓰지 않는다(빈칸은 감시가 사유와 함께 센다).
-                results.append({**result, "status": status, **doc_info})
+                # 실패 사유 메타만 있는 패치는 쓰지 않는다. 원문이 내려간 것(404·410)만 지정했을 때 적는다.
+                results.append({**result, "status": note_absent(row, raw, status, recovered),
+                                "read_status": status, **doc_info})
                 continue
         elif source == SOURCE_WHO:
             _, report, status = readers.whopir(url)
@@ -129,6 +148,14 @@ def backfill(
         elif source == SOURCE_MHRA:
             recovered = {field: readers.mhra(url)}
             status = "empty_body"
+        elif source == SOURCE_ECA and readers.eca is not None:
+            text, why = readers.eca(url)
+            recovered = {field: text}
+            status = why or "empty_excerpt"
+            if not text:
+                results.append({**result, "url": url, "read_status": status, "status": note_absent(
+                    row, raw, status, {"eca_article_status": status})})
+                continue
         else:
             recovered = {field: readers.article(url, "EMA" if source == SOURCE_EMA else "ECA")}
             status = "empty_excerpt"
@@ -159,7 +186,7 @@ def backfill(
 
 # ── 번호 지정 재수집 (수집 완전성 N3) ────────────────────────────────────────────
 IDS_MAX = 100
-_IDS_OK = frozenset({"complete", "already_filled", "excluded_unrelated"})
+_IDS_OK = frozenset({"complete", "already_filled", "excluded_unrelated", "absent_recorded"})
 
 
 def parse_ids(value: str) -> list[str]:
@@ -221,21 +248,30 @@ def _get_article(url: str, sleeper: Callable[[float], None] | None = None) -> An
                                        timeout=intake.ECA_ARTICLE_EXCERPT_FETCH_TIMEOUT)
 
 
-def _read_article(url: str, label: str) -> str:
+def _read_article(url: str, label: str, fail: dict[str, str] | None = None) -> str:
+    fail = {} if fail is None else fail
     time.sleep(max(intake.ECA_ARTICLE_EXCERPT_DELAY_SECONDS, BACKFILL_ARTICLE_DELAY_SECONDS))
     try:
         resp = _get_article(url)
         if resp.status_code == 403:
             intake.log("WARN", f"{label} 기사 본문 403 — excerpt 건너뜀(카드 그대로): {intake.truncate(url, 80)}")
+            fail["status"] = "http-403"
             return ""
         resp.raise_for_status()
     except intake.requests.RequestException as e:
+        code = getattr(getattr(e, "response", None), "status_code", None)
+        fail["status"] = f"http-{code}" if code else f"fetch-fail:{type(e).__name__}"
         intake.log("WARN", f"{label} 기사 본문 fetch 실패(카드 그대로): {intake.truncate(str(e), 120)}")
         return ""
     excerpt = _extract_full_article_excerpt(resp.text)
     if not excerpt:
         intake.log("INFO", f"{label} 기사 본문 <p> 텍스트 미발견 — 카드 그대로: {intake.truncate(url, 80)}")
     return excerpt
+
+
+def _read_eca(url: str) -> tuple[str, str]:
+    fail: dict[str, str] = {}
+    return _read_article(url, "ECA", fail), fail.get("status", "")
 
 
 def _read_ema(url: str) -> "ema_document.EmaDocument":
@@ -256,6 +292,8 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--apply", action="store_true", help="판독 결과를 DB에 저장")
+    parser.add_argument("--record-absent", action="store_true",
+                        help="원문이 404·410 인 EMA·ECA 행에 그 까닭만 적는다(본문 칸은 그대로). 미리보기는 would_record_absent")
     parser.add_argument("--source", action="append", choices=sorted(SOURCE_KEYS),
                         help="이 소스만(여러 번 지정 가능). 없으면 네 소스 전부")
     parser.add_argument("--ingested-since", default="",
@@ -301,8 +339,8 @@ def main(argv: list[str] | None = None) -> int:
                        diff_summary={"changed_fields": fields})
 
     with redirect_stdout(sys.stderr):
-        results = backfill(rows, Readers(_read_whopir, _read_article, _read_mhra, _read_ema),
-                           apply=args.apply, write=write)
+        results = backfill(rows, Readers(_read_whopir, _read_article, _read_mhra, _read_ema, _read_eca),
+                           apply=args.apply, record_absent=args.record_absent, write=write)
     summary: dict[str, dict[str, int]] = {}
     for r in results:
         bucket = summary.setdefault(r["source"], {})
@@ -320,10 +358,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.output:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(out)
-    ok_ids = _IDS_OK | ({"would_apply"} if not args.apply else set())
+    ok_ids = _IDS_OK | ({"would_apply", "would_record_absent"} if not args.apply else set())
     if any(s not in ok_ids for s in id_status.values()):
         return 1
-    return int(any(r["status"] != "excluded_unrelated" and not r.get("complete") for r in results))
+    return int(any(r["status"] not in ("excluded_unrelated", "absent_recorded", "would_record_absent")
+                   and not r.get("complete") for r in results))
 
 
 if __name__ == "__main__":

@@ -47,6 +47,15 @@ USER_AGENT = "GRM-Intake/1.1 (+github-actions)"
 _EMA_HOSTS = ("ema.europa.eu", "www.ema.europa.eu")
 _DOC_PATH_PREFIXES = ("/en/documents/", "/system/files/", "/documents/", "/docs/")
 
+# 원문이 그 주소에서 내려간 상태 — 다시 읽어도 채울 수 없다. 시간 초과·403·5xx 는 아니다.
+GONE_STATUSES = frozenset({"http-404", "http-410"})
+
+
+def retryable(status: str) -> bool:
+    """다시 읽으면 채울 수 있는 실패(시간 초과·연결 실패·403·429·5xx) — 확정된 빈칸이 아니다."""
+    return status.startswith("fetch-fail") or (status.startswith("http-") and status not in GONE_STATUSES)
+
+
 STATUS_HTML_OK = "html-ok"
 STATUS_PDF_OK = "pdf-ok"
 STATUS_PDF_OCR = "pdf-ok-ocr"

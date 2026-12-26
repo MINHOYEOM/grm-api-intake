@@ -28,6 +28,12 @@ concurrency:
 
 jobs:
   refresh:
+    # [12-26 운영 DB 멈춤] 큰 적용과 무거운 갱신은 한 번에 하나만 돈다(목록·이유는 tests/test_db_heavy_queue.py).
+    # queue: max = 대기 실행을 취소하지 않고 줄 세운다(기본값은 대기 1건만 남기고 나머지를 취소한다).
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

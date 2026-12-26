@@ -202,11 +202,15 @@ def judge(contract: str, row: Mapping[str, Any], finding: Mapping[str, Any] | No
         if _blank(raw.get("article_excerpt")) and not ema_document.fulltext(raw).strip():
             missing.append("article_excerpt")
             doc_meta = raw.get(ema_document.META_KEY)
-            if isinstance(doc_meta, dict) and doc_meta.get("status"):
+            if (isinstance(doc_meta, dict) and doc_meta.get("status")
+                    and not ema_document.retryable(str(doc_meta["status"]))):
                 reason = str(doc_meta["status"])   # 404 등 판독 실패 사유
     elif contract == "eca":
         if _blank(raw.get("eca_article_excerpt")):
             missing.append("eca_article_excerpt")
+            import ema_document
+            if raw.get("eca_article_status") in ema_document.GONE_STATUSES:
+                reason = "원문 접근 불가(404)"      # 시간 초과·403 은 다시 읽을 수 있으므로 결손으로 둔다
     elif contract == "mhra_alert":
         meta = _obj(row.get("row_json"))
         url = str(row.get("official_url") or "")

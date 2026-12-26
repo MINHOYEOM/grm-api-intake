@@ -47,6 +47,17 @@ USER_AGENT = "GRM-Intake/1.1 (+github-actions)"
 _EMA_HOSTS = ("ema.europa.eu", "www.ema.europa.eu")
 _DOC_PATH_PREFIXES = ("/en/documents/", "/system/files/", "/documents/", "/docs/")
 
+# 원문이 그 주소에서 내려간 상태 — 다시 읽어도 채울 수 없다. 시간 초과·403·5xx 는 아니다.
+GONE_STATUSES = frozenset({"http-404", "http-410"})
+BLOCKED_STATUSES = frozenset({"http-403", "http-429"})     # 기관이 막은 상태 — 그 회차는 더 묻지 않는다
+NOT_READ = "not-read:"                                     # 요청하지 않고 넘긴 글(뒤에 까닭)
+
+
+def retryable(status: str) -> bool:
+    """다시 읽으면 채울 수 있는 실패(시간 초과·연결 실패·403·429·5xx·이번에 안 읽음) — 확정된 빈칸이 아니다."""
+    return status.startswith(("fetch-fail", NOT_READ)) or (status.startswith("http-") and status not in GONE_STATUSES)
+
+
 STATUS_HTML_OK = "html-ok"
 STATUS_PDF_OK = "pdf-ok"
 STATUS_PDF_OCR = "pdf-ok-ocr"
@@ -199,12 +210,12 @@ def _retry_wait(resp: Any, attempt: int) -> float:
 
 def get_with_retry(url: str, *, accept: str = "text/html",
                    sleeper: Callable[[float], None] | None = None,
-                   timeout: float = FETCH_TIMEOUT) -> Any:
-    """429 는 Retry-After(없으면 30·60초)만큼 쉬고 두 번까지 다시 묻는다(#1938)."""
+                   timeout: float = FETCH_TIMEOUT, retry_429: bool = True) -> Any:
+    """429 는 Retry-After(없으면 30·60초)만큼 쉬고 두 번까지 다시 묻는다(#1938). retry_429=False 면 바로 돌려준다."""
     resp = None
     for attempt in range(len(BACKFILL_429_RETRY_WAITS_SECONDS) + 1):
         resp = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT, "Accept": accept})
-        if resp.status_code != 429 or attempt == len(BACKFILL_429_RETRY_WAITS_SECONDS):
+        if resp.status_code != 429 or not retry_429 or attempt == len(BACKFILL_429_RETRY_WAITS_SECONDS):
             return resp
         (sleeper or time.sleep)(_retry_wait(resp, attempt))
     return resp
@@ -219,7 +230,8 @@ def _is_pdf(resp: Any, url: str) -> bool:
 
 
 def read_ema_fulltext(url: str, *, delay: bool = True,
-                      sleeper: Callable[[float], None] | None = None) -> EmaDocument:
+                      sleeper: Callable[[float], None] | None = None,
+                      timeout: float = FETCH_TIMEOUT, retry_429: bool = True) -> EmaDocument:
     """EMA 원문 URL → 전문. 응답 본문으로 고른다: PDF·Word(.docx)·Excel(.xlsx)·HTML `<p>` 결합. 실패는 graceful.
 
     delay — 요청 전 예의 간격(2초). 수집기·백필 모두 켠다(시험만 끈다).
@@ -229,7 +241,7 @@ def read_ema_fulltext(url: str, *, delay: bool = True,
         (sleeper or time.sleep)(BACKFILL_ARTICLE_DELAY_SECONDS)
     accept = "application/pdf,*/*;q=0.8" if is_document_url(url) else "text/html"
     try:
-        resp = get_with_retry(url, accept=accept, sleeper=sleeper)
+        resp = get_with_retry(url, accept=accept, sleeper=sleeper, timeout=timeout, retry_429=retry_429)
     except requests.RequestException as e:
         return EmaDocument(url, "", f"fetch-fail:{type(e).__name__}")
     code = int(getattr(resp, "status_code", 0) or 0)

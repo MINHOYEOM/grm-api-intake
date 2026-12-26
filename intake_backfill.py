@@ -105,6 +105,7 @@ def read_ema(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[str
     items = [i for i in ci.ema_json_supplement_items(start, end, []) if i.document_id in ids]
     if items and env_flag("ENABLE_EMA_ARTICLE_EXCERPT"):
         ci._enrich_ema_article_excerpts(items)   # 매일 수집과 같은 본문 보강(같은 스위치)
+        ci.enrich_new_ema_news(items)            # 미판정 소식
     return items, {}
 
 

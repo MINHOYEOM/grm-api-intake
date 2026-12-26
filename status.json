@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T10:49:17Z",
+ "generated_at": "2026-12-26T11:14:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51936698457,
+    "databaseId": 51939530701,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-26T11:12:58Z",
+    "updatedAt": "2026-12-26T11:13:07Z",
+    "headBranch": "automation/monthly-topics-51938945879",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51939530701"
+   },
+   {
+    "databaseId": 51938816465,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T11:06:31Z",
+    "updatedAt": "2026-12-26T11:13:53Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2719)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51938816465"
+   },
+   {
+    "databaseId": 51936698457,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-26T10:46:44Z",
-    "updatedAt": "2026-12-26T10:46:52Z",
+    "updatedAt": "2026-12-26T10:52:46Z",
     "headBranch": "automation/findings-facets-auto-51936006951",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51936698457"
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-docs-auto-51930823319",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51934358493"
-   },
-   {
-    "databaseId": 51931906094,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T10:02:35Z",
-    "updatedAt": "2026-12-26T10:09:38Z",
-    "headBranch": "automation/findings-docs-auto-51930823319",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51931906094"
-   },
-   {
-    "databaseId": 51929050139,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T09:35:40Z",
-    "updatedAt": "2026-12-26T09:44:17Z",
-    "headBranch": "main",
-    "displayTitle": "fix(구독): 돌아온 화면에서 코드를 넣어도 보내지지 않던 결함 등 5건 (#2715)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51929050139"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51939629030,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T11:13:55Z",
+    "updatedAt": "2026-12-26T11:14:20Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51939629030"
+   },
+   {
     "databaseId": 51936877291,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51928073758"
-   },
-   {
-    "databaseId": 51927301009,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T09:19:32Z",
-    "updatedAt": "2026-12-26T09:19:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51927301009"
    }
   ],
   "grm-findings-translate-apply.yml": [

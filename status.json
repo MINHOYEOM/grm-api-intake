@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T05:31:00Z",
+ "generated_at": "2026-12-26T08:36:23Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 51919388604,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T08:05:19Z",
+    "updatedAt": "2026-12-26T08:06:06Z",
+    "headBranch": "main",
+    "displayTitle": "번역: 경고서한 Healwell 새 지적 2건 국문 (#2709)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51919388604"
+   },
+   {
     "databaseId": 51892819751,
     "status": "completed",
     "conclusion": "success",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(483): 빠진 관찰 4건 국문(입력 적용 뒤) (#2650)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876180754"
-   },
-   {
-    "databaseId": 51875737744,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T01:11:43Z",
-    "updatedAt": "2026-12-26T01:12:35Z",
-    "headBranch": "main",
-    "displayTitle": "483: 빠진 관찰 62건의 표제·상세 국문 (입력 PR 적용 뒤에 합침) (#2639)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51875737744"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 51910388578,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-26T06:38:58Z",
+    "updatedAt": "2026-12-26T06:39:19Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51910388578"
+   },
+   {
     "databaseId": 51833035887,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51529013339"
-   },
-   {
-    "databaseId": 51463974508,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-23T23:30:24Z",
-    "updatedAt": "2026-12-23T23:30:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51463974508"
    }
   ],
   "grm-cloud-request.yml": [

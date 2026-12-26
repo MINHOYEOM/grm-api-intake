@@ -1047,6 +1047,10 @@ def _from_warning_letter(
             example_parts.add(len(parts))
         parts.append(block_parts)
         part_headings.append(headings[index] if index < len(headings) else "")
+    insanitary = _wl_block_parts(_wl_insanitary_section(body))
+    if insanitary:                           # 순번은 맨 뒤 — 앞에 끼우면 이미 공개된 항목의 finding_id 가 모두 바뀐다
+        parts.append(insanitary)
+        part_headings.append("Insanitary Conditions")
     # [FIND-1 P1 A-S1] 품질 게이트 — 규제 지적 신호(조항 인용 or 위반 문형)가 있는 블록만
     # 방출한다. 화장품/OTC WL 이 인용한 제품 라벨 사용법·2인칭 명령형 지시문은 신호가 없어
     # 여기서 드랍된다(scope_status='ok' 오추출 유입 차단). 정당 위반 블록은 조항/문형을
@@ -1420,6 +1424,22 @@ def _wl_section_anchors(text: str, items: list[tuple[int, int]]) -> list[tuple[i
     return out
 
 
+# [2026-12-26] 번호 항목 **앞에** 'Insanitary Conditions' 절을 따로 둔 서한이 있다. 벌레·설치류·파손 시설 관찰이 여기에만 적혀 있는데
+# 첫 번호 앞이라 머리말로 보고 버렸다(9통). 이 제목이 문장 첫머리에 있고 뒤에 번호 항목이 올 때만 별개의 지적으로 낸다.
+_WL_INSANITARY_RE = re.compile(r"(?:^|(?<=[.:] ))Insanitary Conditions(?= (?:Your|The) )")
+_WL_CGMP_SECTION_RE = re.compile(r"(?:\b[A-Z]\. )?\bCGMP (?:Violations|Deviations|Noncompliance)(?= (?:[A-Z]|\d))")
+
+
+def _wl_insanitary_section(text: str) -> str:
+    """첫 번호 항목 앞의 'Insanitary Conditions' 절(제목과 다음 절 제목은 뺀다). 없으면 빈 문자열."""
+    anchors = _wl_item_and_section_anchors(text)
+    match = _WL_INSANITARY_RE.search(text, 0, anchors[0][0]) if anchors else None
+    if match is None:
+        return ""
+    end = _WL_CGMP_SECTION_RE.search(text, match.end(), anchors[0][1])
+    return text[match.end():end.start() if end else anchors[0][0]].strip()
+
+
 def _wl_section_headings(text: str) -> list[str]:
     """_split_wl_violation_blocks 와 같은 순서로, 각 블록이 의약품 위반 절이면 그 제목, 아니면 빈 문자열."""
     sections = {start: text[start:end] for start, end in _wl_section_anchors(text, _wl_item_anchors(text))}
@@ -1462,6 +1482,8 @@ def _wl_section_category(heading: str, block: str) -> str:
     if "Listing" in heading:
         return "regulatory_reporting"
     code = gf.classify_finding_category(block)
+    if heading.startswith("Insanitary"):     # 해충·파손 시설 관찰은 설비/시설이다. 앞 480자의 소비자 불만·배기 필터 낱말로 갈리지 않게 한다
+        return code if code in ("aseptic_sterility_assurance", "contamination_control") else "equipment_facility"
     if code in _WL_SECTION_CATEGORIES:
         return code
     return "labeling_packaging"

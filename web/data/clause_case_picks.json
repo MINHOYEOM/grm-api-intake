@@ -3416,8 +3416,8 @@
      "quote": "During the investigation of these excursions, CAPAs were proposed but never implemented.",
      "why": "조치 기준 초과 때 조사와 CAPA를 하라는 요구 ↔ 작업자 미생물 조치 기준 초과 조사에서 제안한 CAPA를 실행하지 않았다는 지적",
      "quote_ko": "이 초과에 대한 조사 중 CAPA가 제안되었으나 실행되지 않았다.",
-     "fp": "ab87fc529b29",
-     "fp_ko": "96c888a40993"
+     "fp": "c4a64794553a",
+     "fp_ko": "3a3db3b7fc58"
     }
    ]
   },
@@ -3522,8 +3522,8 @@
      "quote": "Infrequent monitoring during production of the subject drug product may preclude identification of potential microbial contaminants",
      "why": "무균 작업 중 여러 방법으로 자주 미생물 모니터링을 하라는 요구 ↔ 생산 중 접촉·낙하균 채취가 드물다는 지적",
      "quote_ko": "해당 의약품 생산 중 모니터링이 드물게 이루어지면 제품을 불량으로 만들 수 있는 잠재적 미생물 오염원을 식별하지 못할 수 있다.",
-     "fp": "c1fe291c0d00",
-     "fp_ko": "e9217f59f3b9"
+     "fp": "699b5ec1c55a",
+     "fp_ko": "428c168d2bb0"
     },
     {
      "finding_id": "finding-818c06f4967509a2e71fe8c9",
@@ -4410,8 +4410,8 @@
      "quote": "Your firm’s QU failed to provide adequate quality review and approval for your (b)(4) tablet validation reports.",
      "why": "밸리데이션 전 과정의 품질 감독 ↔ 품질부서가 오류·누락이 있는 밸리데이션 보고서를 검토·승인하면서 걸러내지 못함.",
      "quote_ko": "귀사의 QU는 (b)(4) 정제 밸리데이션 보고서에 대해 적절한 품질 검토와 승인을 제공하지 않았다.",
-     "fp": "8fbc68282db0",
-     "fp_ko": "c654c59b2dc9"
+     "fp": "48c30d698d6d",
+     "fp_ko": "a704aaacf677"
     }
    ]
   },
@@ -4832,8 +4832,8 @@
      "quote": "your QU approved validation reports for varying strengths stating no deviations were recorded in the execution of the validation protocols.",
      "why": "결과를 정확히 보고하고 결론 ↔ 보고서에는 일탈이 없다고 적었으나 실제로는 함량 시험 실패와 필수 계산 누락이 있었음.",
      "quote_ko": "QU는 밸리데이션 프로토콜 수행 중 일탈이 기록되지 않았다고 기재된 여러 함량의 밸리데이션 보고서를 승인했다.",
-     "fp": "8fbc68282db0",
-     "fp_ko": "c654c59b2dc9"
+     "fp": "48c30d698d6d",
+     "fp_ko": "a704aaacf677"
     }
    ]
   },
@@ -6743,8 +6743,8 @@
      "quote": "your procedure for customer complaints and inquiries is inadequate. Your approach to determining severity and adverse events resulted in delayed and incomplete investigations.",
      "why": "품질결함 조사 절차는 위험 평가와 의사결정 방법을 담아야 함 ↔ 불만 절차가 부적절해 중대성 판단 방식 때문에 조사가 지연·불완전",
      "quote_ko": "고객 불만 및 문의에 관한 귀사의 절차는 부적절하다. 중대성과 이상반응을 판단하는 귀사의 방식은 조사의 지연과 불완전으로 이어졌다.",
-     "fp": "8b6625731cad",
-     "fp_ko": "ff2de5881bbb"
+     "fp": "9bc863dfc7cc",
+     "fp_ko": "a5b454b196d6"
     },
     {
      "finding_id": "finding-f11699934d247f5fab6484d9",

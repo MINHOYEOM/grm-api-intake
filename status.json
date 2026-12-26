@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T14:52:33Z",
+ "generated_at": "2026-12-26T15:16:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51965653689,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T15:06:46Z",
+    "updatedAt": "2026-12-26T15:13:48Z",
+    "headBranch": "automation/findings-docs-auto-51962453720",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51965653689"
+   },
+   {
     "databaseId": 51963857864,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-26T14:51:18Z",
-    "updatedAt": "2026-12-26T14:51:18Z",
+    "updatedAt": "2026-12-26T14:58:38Z",
     "headBranch": "automation/findings-docs-auto-51962453720",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51963857864"
@@ -271,17 +282,6 @@
     "headBranch": "fix/clause-term-surfaces-1226",
     "displayTitle": "조항 핵심 용어: 엉뚱한 용어로 이어지던 연결을 고친다 (색인 24장 바뀜)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51961936580"
-   },
-   {
-    "databaseId": 51960918893,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T14:25:35Z",
-    "updatedAt": "2026-12-26T14:37:02Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 목록·조항 용어 풀이가 약어에서 끊기던 화면을 고친다 (#2727)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51960918893"
    }
   ],
   "grm-scaffold-mirror.yml": [

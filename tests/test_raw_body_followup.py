@@ -137,6 +137,19 @@ class PlanFindingsTest(unittest.TestCase):
         p = rbf.plan_findings(old, new, live, extract=self._extract)
         self.assertEqual(([f["finding_text"] for f in p["insert"]], p["stale"], p["restore"]), (["Violation B"], [], []))
 
+    def test_reply_guidance_alone_is_the_same_finding(self):
+        """[2026-12-26] 회신 안내가 붙은 채 공개된 글과 안내를 뺀 새 글이 두 건이 되지 않는다. 공개 글을 고칠 계획도 내지 않는다."""
+        text = "Violation A.\nYour response is inadequate."
+        guidance = (" Within 15 working days, please notify this office in writing of the steps you have taken."
+                    " Send your response to desk@example.gov.")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": text + guidance}]
+        for old, new, added in ((text, text, []), (text, text + " | Violation B", ["Violation B"])):
+            p = rbf.plan_findings(self._sig(old), self._sig(new), live, extract=self._extract)
+            self.assertEqual(([f["finding_text"] for f in p["insert"]], p["stale"], p["restore"]), (added, [], []))
+        # 지적 내용이 다르면 다른 글이다.
+        p = rbf.plan_findings(self._sig(text), self._sig("Violation C." + guidance), live, extract=self._extract)
+        self.assertEqual((len(p["insert"]), p["stale"]), (1, ["a"]))
+
     def test_a_longer_body_still_repairs_the_row_stored_with_the_mark(self):
         old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
         live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": "Your firm failed…", "published_date": "2026-11-01"}]

@@ -160,8 +160,9 @@ def body_changed(source: str, old_raw: dict[str, Any], new_raw: dict[str, Any]) 
 def _same_key(text: str) -> str:
     """따옴표 모양(' ↔ ’, " ↔ “”)이나 맨 끝 부호만 다른 글을 같은 글로 보는 열쇠. 저장 글은 바꾸지 않는다.
 
-    [2026-12-26] 추출기가 끝에 '…' 를 붙이던 때 저장한 글은 지금 추출한 글과 끝부호만 다르다 — 다시 넣으면 두 건이 된다."""
-    return str(text or "").translate(_QUOTE_FOLD).rstrip(_TAIL_MARKS)
+    [2026-12-26] 추출기가 끝에 '…' 를 붙이던 때 저장한 글은 지금 추출한 글과 끝부호만 다르다 — 다시 넣으면 두 건이 된다.
+    서한 끝 회신 안내가 붙은 채 저장된 글도 안내를 뺀 글과 같은 지적이다(공개 글 교체는 승인받은 명단으로만 한다)."""
+    return fe._drop_wl_reply_guidance(str(text or "")).translate(_QUOTE_FOLD).rstrip(_TAIL_MARKS)
 
 
 def _md5(text: str) -> str:
@@ -200,8 +201,10 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
     old_ex = _use_stored_ids(old_ex, live_rows)
     pairs = raw_update.pair_findings(old_ex, new_ex, live_by_id)
     # 맨 끝 부호만 다른 행은 고칠 것이 아니다 — 이미 공개된 글을 승인 없이 바꾸지 않는다.
-    restore = [it for it in pairs.pop("restore") if it["finding_text"].rstrip(_TAIL_MARKS)
-               != str(live_by_id[it["finding_id"]].get("finding_text") or "").rstrip(_TAIL_MARKS)]
+    # 회신 안내만 다른 행도 마찬가지다.
+    bare = lambda text: fe._drop_wl_reply_guidance(str(text or "")).rstrip(_TAIL_MARKS)  # noqa: E731
+    restore = [it for it in pairs.pop("restore")
+               if bare(it["finding_text"]) != bare(live_by_id[it["finding_id"]].get("finding_text"))]
     new_texts = {str(f.get("finding_text") or "") for f in new_ex}
     same_ids = {str(r.get("finding_id") or "") for r in live_rows if str(r.get("finding_text") or "") in new_texts}
     live_texts = {str(r.get("finding_text") or "") for r in live_rows}

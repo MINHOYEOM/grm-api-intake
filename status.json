@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T14:24:04Z",
+ "generated_at": "2026-12-26T14:37:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51961936580,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T14:34:26Z",
+    "updatedAt": "2026-12-26T14:34:48Z",
+    "headBranch": "fix/clause-term-surfaces-1226",
+    "displayTitle": "조항 핵심 용어: 엉뚱한 용어로 이어지던 연결을 고친다 (색인 24장 바뀜)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51961936580"
+   },
+   {
+    "databaseId": 51960918893,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T14:25:35Z",
+    "updatedAt": "2026-12-26T14:37:02Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 목록·조항 용어 풀이가 약어에서 끊기던 화면을 고친다 (#2727)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51960918893"
+   },
+   {
     "databaseId": 51959499303,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "관리 화면 방문표: 뺀 날도 숫자를 같은 칸에 (#2725)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51958550648"
-   },
-   {
-    "databaseId": 51957863064,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T13:59:24Z",
-    "updatedAt": "2026-12-26T14:04:55Z",
-    "headBranch": "fix/live-check-1226",
-    "displayTitle": "경고서한 목록·조항 용어 풀이가 약어에서 끊기던 화면을 고친다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51957863064"
-   },
-   {
-    "databaseId": 51956248884,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T13:44:41Z",
-    "updatedAt": "2026-12-26T13:49:34Z",
-    "headBranch": "claude/admin-rum-plain-rows-1226",
-    "displayTitle": "관리 화면 방문표: 뺀 날도 숫자를 같은 칸에",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51956248884"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51962238738,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T14:37:04Z",
+    "updatedAt": "2026-12-26T14:37:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962238738"
+   },
+   {
     "databaseId": 51959901158,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51939629030"
-   },
-   {
-    "databaseId": 51936877291,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T10:48:27Z",
-    "updatedAt": "2026-12-26T10:48:50Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51936877291"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51962309288,
+    "status": "queued",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-26T14:37:41Z",
+    "updatedAt": "2026-12-26T14:37:41Z",
+    "headBranch": "main",
+    "displayTitle": "회신 안내 빼기: 남은 4건이 적용되게 묶음 이름을 뒤 순서로 (#2731)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962309288"
+   },
    {
     "databaseId": 51959110811,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "국문 반영: 빠졌던 경고서한 지적 11건, 역할 표기 12건, 옛 483 구체 내용 505건 (#2702)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51892819751"
-   },
-   {
-    "databaseId": 51876785474,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T01:21:02Z",
-    "updatedAt": "2026-12-26T01:22:11Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 2차 15통: 새 글 28건 국문 (#2690)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51876785474"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

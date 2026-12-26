@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T14:39:17Z",
+ "generated_at": "2026-12-26T14:52:33Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51962407045,
-    "status": "in_progress",
+    "databaseId": 51963857864,
+    "status": "queued",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T14:51:18Z",
+    "updatedAt": "2026-12-26T14:51:18Z",
+    "headBranch": "automation/findings-docs-auto-51962453720",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51963857864"
+   },
+   {
+    "databaseId": 51962407045,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-26T14:38:34Z",
-    "updatedAt": "2026-12-26T14:38:44Z",
+    "updatedAt": "2026-12-26T14:48:09Z",
     "headBranch": "main",
     "displayTitle": "경고서한 요구 목록의 원문 글머리표 'o' 를 글자 대신 안쪽 목록 줄로 (#2730)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962407045"
@@ -252,11 +263,11 @@
    },
    {
     "databaseId": 51961936580,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-26T14:34:26Z",
-    "updatedAt": "2026-12-26T14:34:48Z",
+    "updatedAt": "2026-12-26T14:39:51Z",
     "headBranch": "fix/clause-term-surfaces-1226",
     "displayTitle": "조항 핵심 용어: 엉뚱한 용어로 이어지던 연결을 고친다 (색인 24장 바뀜)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51961936580"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한 목록·조항 용어 풀이가 약어에서 끊기던 화면을 고친다 (#2727)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51960918893"
-   },
-   {
-    "databaseId": 51959499303,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T14:13:20Z",
-    "updatedAt": "2026-12-26T14:20:39Z",
-    "headBranch": "fix/wl-sub-bullets-1226",
-    "displayTitle": "경고서한 요구 목록의 글머리표 'o' 를 목록 줄로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959499303"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51963498166,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T14:48:11Z",
+    "updatedAt": "2026-12-26T14:50:35Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51963498166"
+   },
+   {
     "databaseId": 51962413633,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51944821206"
-   },
-   {
-    "databaseId": 51942001868,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T11:35:50Z",
-    "updatedAt": "2026-12-26T11:39:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51942001868"
    }
   ],
   "grm-findings-translate-apply.yml": [

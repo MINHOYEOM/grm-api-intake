@@ -1,0 +1,231 @@
+[
+ {
+  "finding_id": "finding-d52002c9c7be9b6bf732d3a3",
+  "finding_text_md5": "d69baa95a84f98c5158b463adcf411d0",
+  "detail_text": "Specifically, The REDACTE D [redacted] assembly wi thin th e REDACTED [redacted] are not identified as sterile, and there is no sporicidal treatme nt of the REDACTED [redacted] prior to steri le drug production in the REDACTED [redacted].",
+  "detail_text_ko": "구체적으로, [redacted] 안의 [redacted] 조립체는 멸균품으로 식별되어 있지 않으며, [redacted]에서 무균 의약품을 생산하기 전에 [redacted]에 대한 포자 사멸 처리를 하지 않는다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e8a2767c3b2d2dca67f7eae0",
+  "finding_text_md5": "cb1e9550e37e064971ffaa3973b278fd",
+  "detail_text": "Specifically, On 5/9/2017, we observed sterile drug production pharmacist clean the REDACTE D [redacted], located in an unclassif ied drug production room, with REDACTED [redacted] then replace the refuse bag located inside the ISO 5 zone. This exchange of the bags exposed the ISO 5 zone to the unclassified air. No air pressure monitoring is conduCted to assure unclassified air did not ingress into the ISO 5 zone. ",
+  "detail_text_ko": "구체적으로, 5/9/2017에 실사관은 무균 의약품 생산 약사가 비청정등급 약품 생산실에 있는 [redacted]를 [redacted]로 세척한 다음, ISO 5 구역 안에 있는 폐기물 봉투를 교체하는 것을 관찰했다. 이 봉투 교체로 ISO 5 구역이 비청정등급 공기에 노출되었다. 비청정등급 공기가 ISO 5 구역에 유입되지 않았음을 보장하기 위한 공기압 모니터링은 수행되지 않는다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-95d16eea5a61963d49200400",
+  "finding_text_md5": "102ac90b9b647e2b08c7e8e72d9d6606",
+  "detail_text": "4( l 1. Upon our review of documents contained in your firm's [redacted] shredding bins, we discove red that your firm discarded original documentation, including incidences, deviations and manufactur ing occurrences not elsewhere officia lly documented. We identified the following records in bins intend ed for shredding (i.e. \"trash\"): a) A n \"Environmental - Internal Finding Report\" (IFR) for lot 10204 (Sodium Bicarbonate 8.4%) without a quality assigned \"Access #\" (event number) was observed. The official deviations and internal findings reports were silent to this happening. Related to Observation 6, we identifie d that thi s exact lot was subject to an environmental excursion documented in the \"Summar y an d Analysi s of Area [redacted] Env iron ment and Gown ing Data for Ma y 201 7\". Your firm then confirmed that no IFR had been opene d for this incident. Furthermore, it was never cla rifie d wh y this IF R document a n e nvironmental e xcursion w as d estroyed a nd n ot s peciated. b) T he production schedule for 05/11/2017 with a written instruction stating \"date w/ date we are compounding- not date making the record.\" c) The production schedule for 05/11/2017 states \"No IFR for black specs on caps\". An internal findings report would be an investigation into this event. d) Email dated 03/30/2017 stating \"I have spoken with [redacted] about the confusion surrou nding back dating and missing information.\" e) Numerous original documentation, including \"Non-Controlled Concentrate Container Accountability Form\", \" Labeling a nd B agging F orm A rea\", Redact ed B4> Differenti al Pressu re Readings\", \"Filing Check Weights\". f) For Lot 10347 (Rocuronium Bromide 10 mg/ml) on document titled \"Documentation/Communication of Issues That Arise During the Labeling Process\" the following was recorded: \" [redacted] was 1 syringe under and <Red a cted B4> was 1 syringe over.\" The officla batch records, deviations and IFRs are silent to this happening. syringe over.\" The official batch records, deviations and IFRs are silent to this happening. g) S ticky note indicating \" [redacted] - sticking to floor and peeling onto flo or\". R oom [redacted] is a floor used for aseptic processing. Your firm has no records showing that a deviation or investigation was opened. 2. Your firm appears to have a practice of altering manufacturing records. We observed the followin g batch records containing instructions (on sticky notes) to modify their contents: (a) Batch Record for Neostigmine Methylsulfate 1 mg/ml lot 10355 had four (4) yellow sticky flags instructing an operator to \"rewrite\", \"writeover\" and \"Done B y\" (initial rhe document in the d one by s ection). (b) Batch Record for Neostigmine Methylsulfate 1mg/ml lot 10364 was observed to contain sticky flags t hroughout i nstructing t o c omplete t he b atch record with \" N/A\", \"A dd In itials\", in dicating \"W rong Da te\", specifying \"Writeover on date\", among others. (c) Batch Record for Succinylcholine Chloride 20 mg/ml lot 10376 was observed to contain sticky flags throughout instructing to \"cross out\", \"wrong #s\" on the batch record, instructing \"cross out entries that do not apply\", specifying \"Writeover on date\", among others. (d)Batch Record for Rocuronium Bromide lot 10382 was observed to contain sticky flags throughout i nstructing to \"For when you verified lot #\" (\"Check By:\" Section) and to indicate lot numbers. This practice is not consistent with contemporaneous batch record completion, in accordance to your firm's SOP P&P No. 2.120 (RO) titled \"Good Documentation Practices\" that specifies \"Documentation should be completed at the time of occurrence, action, observation, interaction or intervention or documented in such a manner to denote the actual time, date and outcome as soon as possible. \" 3. We discovered the following \"weight checks\" (testing data) that display anomalies: a) For the Ephedrine Sulfate 50 mg/ml lot 10331: the \"Initial and Delivered Weights for Concentrate B ottles\": The document in the Batch Record is signed and dated \"5.26.17\". A similar document with identical numbers was found in a shred bin, but dated \"6.12.17\". This dating discrepancy was not clarified.  similar document with identical numbers was found in a shred bin, but dated \"6.12.17''. This dating discrepancy was not clarified. b) For the Sodium Bicarbonate lot 10408: The document in the Batch Record is signed at time \"2227\". A simila r document with identical numbers wa s found i n a shred bin signed at tim e \"2220\". This timing discrepancy was not clarified. c) For the Sodium Bicarbonate lot 10402: the \"Initial and Delivered Weights for Concentrate Bottles\": In the shred bin, we observed two versions of this document; however, a different operator signed the version included in the official Batch Record.",
+  "detail_text_ko": "1. 귀사의 [redacted] 파쇄 수거함에 들어 있는 문서를 검토한 결과, 실사관은 귀사가 다른 곳에 공식적으로 기록되지 않은 사건, 일탈, 제조 중 발생 사항을 포함한 원본 문서를 폐기한 것을 발견했다. 실사관은 파쇄 대상(즉, \"쓰레기\") 수거함에서 다음 기록을 확인했다.\na) 품질부서가 부여한 \"Access #\"(사건 번호)가 없는 lot 10204(Sodium Bicarbonate 8.4%)의 \"환경 - 내부 발견 사항 보고서\"(IFR)가 관찰되었다. 공식 일탈 보고서와 내부 발견 사항 보고서에는 이 발생 사항에 대한 언급이 없었다. 관찰사항 6과 관련하여, 실사관은 바로 이 로트가 \"[redacted] 구역의 2017년 5월 환경 및 갱의 데이터 요약 및 분석\"에 문서화된 환경 이탈의 대상이었음을 확인했다. 이후 귀사는 이 사건에 대해 IFR이 개시된 적이 없음을 확인했다. 또한 환경 이탈을 기록한 이 IFR 문서가 왜 파기되었고 왜 균종 동정이 이루어지지 않았는지는 끝내 해명되지 않았다.\nb) 05/11/2017 생산 일정표에 \"기록을 작성하는 날짜가 아니라 조제하는 날짜를 기재할 것\"이라는 서면 지시가 있었다.\nc) 05/11/2017 생산 일정표에는 \"캡의 검은 반점에 대한 IFR 없음\"이라고 적혀 있다. 내부 발견 사항 보고서는 이 사건에 대한 조사가 되었을 것이다.\nd) 03/30/2017자 이메일에는 \"소급 일자 기재와 누락 정보를 둘러싼 혼선에 대해 [redacted]와 이야기했다\"고 적혀 있다.\ne) \"Non-Controlled Concentrate Container Accountability Form\", \"Labeling and Bagging Form Area\", \"[redacted] Differential Pressure Readings\", \"Filing Check Weights\"를 포함한 다수의 원본 문서.\nf) Lot 10347(Rocuronium Bromide 10 mg/ml)의 \"Documentation/Communication of Issues That Arise During the Labeling Process\"라는 제목의 문서에는 \"[redacted]는 주사기 1개가 부족했고 [redacted]는 주사기 1개가 많았다\"고 기록되어 있었다. 공식 배치 기록서, 일탈 보고서, IFR에는 이 발생 사항에 대한 언급이 없다.\ng) \"[redacted] - 바닥에 달라붙고 벗겨져 바닥에 떨어짐\"이라고 적힌 접착 메모지. [redacted] 실은 무균공정에 사용하는 층이다. 귀사에는 일탈이나 조사가 개시되었음을 보여 주는 기록이 없다.\n\n2. 귀사에는 제조 기록을 변경하는 관행이 있는 것으로 보인다. 실사관은 다음 배치 기록서에 내용을 수정하라는 지시(접착 메모지)가 있는 것을 관찰했다.\n(a) Neostigmine Methylsulfate 1 mg/ml lot 10355의 배치 기록서에는 작업자에게 \"다시 쓰기\", \"덮어 쓰기\", \"수행자\"(done by 항에서 문서에 이니셜 기재)를 지시하는 노란색 접착 표시지 네(4) 개가 있었다.\n(b) Neostigmine Methylsulfate 1mg/ml lot 10364의 배치 기록서에는 전반에 걸쳐 접착 표시지가 붙어 있었고, 특히 배치 기록서를 \"N/A\"로 완성할 것, \"이니셜 추가\", \"날짜 틀림\" 표시, \"날짜 위에 덮어 쓰기\" 지정 등이 적혀 있었다.\n(c) Succinylcholine Chloride 20 mg/ml lot 10376의 배치 기록서에는 전반에 걸쳐 접착 표시지가 붙어 있었고, 특히 배치 기록서의 \"틀린 번호\"를 \"줄을 그어 지우기\", \"해당하지 않는 항목은 줄을 그어 지우기\" 지시, \"날짜 위에 덮어 쓰기\" 지정 등이 적혀 있었다.\n(d) Rocuronium Bromide lot 10382의 배치 기록서에는 전반에 걸쳐 접착 표시지가 붙어 있었고, \"lot # 확인한 때를 위해\"(\"Check By:\" 항)와 로트 번호를 표시하라는 지시가 적혀 있었다. 이 관행은 귀사의 SOP P&P No. 2.120 (RO) \"Good Documentation Practices\"에 따른 배치 기록의 동시적 작성과 일치하지 않는다. 해당 SOP는 \"문서 기록은 발생, 조치, 관찰, 상호작용 또는 개입이 있는 시점에 작성하거나, 가능한 한 빨리 실제 시간, 날짜, 결과를 나타내는 방식으로 기록해야 한다\"고 규정한다.\n\n3. 실사관은 이상이 나타나는 다음 \"중량 확인\"(시험 데이터)을 발견했다.\na) Ephedrine Sulfate 50 mg/ml lot 10331의 \"원액 병의 최초 중량 및 인도 중량\": 배치 기록서에 있는 문서는 \"5.26.17\"로 서명하고 날짜를 기재했다. 수치가 동일한 유사 문서가 파쇄 수거함에서 발견되었는데 날짜는 \"6.12.17\"이었다. 이 날짜 불일치는 해명되지 않았다.\nb) Sodium Bicarbonate lot 10408: 배치 기록서에 있는 문서는 \"2227\" 시각에 서명되었다. 수치가 동일한 유사 문서가 파쇄 수거함에서 \"2220\" 시각에 서명된 상태로 발견되었다. 이 시각 불일치는 해명되지 않았다.\nc) Sodium Bicarbonate lot 10402의 \"원액 병의 최초 중량 및 인도 중량\": 실사관은 파쇄 수거함에서 이 문서의 두 가지 판을 관찰했다. 그런데 공식 배치 기록서에 포함된 판에는 다른 작업자가 서명했다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-304367c5698c32a42436ece5",
+  "finding_text_md5": "894eb30b13a4e296b9e41d6c3aaaf489",
+  "detail_text": "On 25 July 2017, we observed: A. The pharmacist touching item on floor and return to processing TPN products without changing gloves. B. The phannacist using a bar code scanner from outside hood and return to processing without sanitizing gloves.",
+  "detail_text_ko": "2017년 7월 25일(25 July 2017)에 실사관은 다음을 관찰했다.\nA. 약사가 바닥의 물건을 만진 후 장갑을 교체하지 않고 TPN 제품 가공으로 돌아갔다.\nB. 약사가 후드 밖에서 바코드 스캐너를 사용한 후 장갑을 소독하지 않고 가공으로 돌아갔다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6113bd0998092ee02ef2adab",
+  "finding_text_md5": "1293a8159308025513b8b59b195e18f3",
+  "detail_text": "A. LAF Hood REDACTED [redacted] has loose panels covering a light fixture directly above aseptic processing area creating a difficult to clean surface. This equipment is intended to create an ISO 5 aseptic processing environment for sterile drugs. 4 B. LAF Hood REDACTED [redacted] has a loose access panel immediately below processing table surface that creates a d ifficult to clean surface. This equipment is intended to create an ISO 5 aseptic processing area. C. Dirt, debris, stains, and one strand of hair proximately 2 inches long was observed in the front recirculation vent immediately below the aseptic processing surface of the ISO 5 hood. D.LAF Hood REDACTED [redacted] is installed on a wood fiber board table with stainless steel, painted, and formica-type sur faces. This multi-surface table creates a difficult to sanitize surface in the clean room. E. There is a office style telephone that creates a difficult to sanitize surface in the clean room. The wiring for the telephone was observed on the floor behind the shelf, creating a difficult to clean space in the ISO 7 room. F. The supply and return air ducts are both located in ceiling of the clean room as well as the ante room. Your pharmacist stated this room is intended to meet ISO 7 and ISO 8 environment standards respectively. G. The door to the ISO 7 clean room is constructed of a wood laminate approximately 15 feet away from the ISO",
+  "detail_text_ko": "A. LAF 후드 [redacted]에는 무균공정 구역 바로 위의 조명 기구를 덮는 패널이 헐거워 세척하기 어려운 표면이 생긴다. 이 장비는 무균 의약품을 위한 ISO 5 무균공정 환경을 만들기 위한 것이다.\nB. LAF 후드 [redacted]에는 작업대 표면 바로 아래에 헐거운 점검 패널이 있어 세척하기 어려운 표면이 생긴다. 이 장비는 ISO 5 무균공정 구역을 만들기 위한 것이다.\nC. ISO 5 후드의 무균 작업면 바로 아래 전면 재순환 통풍구에서 먼지, 부스러기, 얼룩, 약 2인치 길이의 머리카락 한 올이 관찰되었다.\nD. LAF 후드 [redacted]는 스테인리스강, 도장 표면, 포마이카류 표면이 섞인 목재 섬유판 작업대 위에 설치되어 있다. 여러 재질의 표면으로 된 이 작업대는 청정실에 소독하기 어려운 표면을 만든다.\nE. 청정실에 소독하기 어려운 표면을 만드는 사무용 전화기가 있다. 전화기 배선이 선반 뒤 바닥에 있는 것이 관찰되었으며, 이는 ISO 7 실에 세척하기 어려운 공간을 만든다.\nF. 급기 덕트와 환기 덕트는 청정실과 전실 모두 천장에 있다. 귀사의 약사는 이 실이 각각 ISO 7과 ISO 8 환경 기준을 충족하도록 되어 있다고 말했다.\nG. ISO 7 청정실의 문은 ISO (판독 불가)에서 약 15피트 떨어진 곳에 있는 목재 적층재로 만들어져 있다.",
+  "ocr_dropped": [
+   "4"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-64083de5058aec3e2bf11449",
+  "finding_text_md5": "2669384703b9e5be711340b04aa3d4b8",
+  "detail_text": "A dead spider was observed in HEPA filter located in the ceiling of the ISO 7 clean room, approximately 10 feet from the ISO 5 laminar air flow (LAF) hood used for sterile drug processing.",
+  "detail_text_ko": "무균 의약품 가공에 사용하는 ISO 5 층류(LAF) 후드에서 약 10피트 떨어진 ISO 7 청정실 천장의 HEPA 필터에서 죽은 거미가 관찰되었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e8af2769b1977ede0280e9d7",
+  "finding_text_md5": "ec64b3b63a77957acfa9f9990fcc1140",
+  "detail_text": "Specifically, failure to appropriately handle recalls at your firm. For recalled products Magnesium Sulfate Injectable, lots 05-11-2014@8 and 07-01-2015@1; Cyclosporin A 2% Opthalmic Solution, lot 02-09-2015@3, and Pentosan Polysulfate 250 mglmL Injectable, lot 23-12-2014@9, deficiencies include one or more of the following: not knowing why the product was recalled, not knowing if all customers were notified, not knowing if the recalled product was returned by all customers, and not knowing the final disposition of recalled product.",
+  "detail_text_ko": "구체적으로, 귀사는 회수를 적절히 처리하지 못했다. 회수 제품인 Magnesium Sulfate Injectable, 로트 05-11-2014@8 및 07-01-2015@1; Cyclosporin A 2% Opthalmic Solution, 로트 02-09-2015@3; Pentosan Polysulfate 250 mg/mL Injectable, 로트 23-12-2014@9의 경우, 다음 중 하나 이상의 미흡 사항이 있다: 제품이 회수된 이유를 알지 못함, 모든 고객에게 통지되었는지 알지 못함, 회수 제품을 모든 고객이 반품했는지 알지 못함, 회수 제품의 최종 처분을 알지 못함.",
+  "ocr_dropped": [
+   "mglmL"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4432cc3623eae6be99875de6",
+  "finding_text_md5": "48d2e8ffa59200afafbb6651f60b8627",
+  "detail_text": "Specifically, your firm's visual inspection process is deficient. 1. On 07/03/17, we observed your quality assurance personnel REDACT ED [redacted] Hydromorphone 50mg added to 0.9% NaCl Bag 250 mL, Lo t HYDR0-2 3-JUN-17, during the visual inspection process. 2. Thirty-four (34) mislabeled products, from 3 separate lots, failed to be detected by your firm's visual inspection process. 3. The visual inspection of finished products for part iculate matter is not conducted against a contrasting background or adequate lighting to optimize the viewing conditions. 4. Labels affixed to your final product limit the visual inspection process.",
+  "detail_text_ko": "구체적으로, 귀사의 육안검사 공정은 미흡하다.\n1. 07/03/17에 육안검사 공정 중 실사관은 귀사의 품질보증 직원 [redacted] 0.9% NaCl 백 250 mL에 첨가한 Hydromorphone 50mg, Lot HYDR0-23-JUN-17 (판독 불가) 것을 관찰했다.\n2. 3개의 별개 로트에서 나온 서른네(34) 개의 라벨 오류 제품이 귀사의 육안검사 공정에서 검출되지 않았다.\n3. 완제품의 미립자 이물에 대한 육안검사는 관찰 조건을 최적화할 수 있는 대비 배경이나 적절한 조명을 갖추고 수행되지 않는다.\n4. 귀사의 최종 제품에 부착된 라벨은 육안검사 공정을 제한한다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-534b11cc4e5d3cd7628a6012",
+  "finding_text_md5": "22302eb699b68eeb80655e05f0ab45e7",
+  "detail_text": "· Specifically, the gowning is not appropriate for the sterile filtration operation inside the clean room [redacted]. For exa mple, · A. On 6/13/2017 during a walk through inspection, [redacted] operators were observed. with partially exposed skin inside the ISO 7 clean room [redacted]. The facial area around the eyes was not covered. Even though operators used goggles to cover the skin around eyes when working at the ISO 5 LFH, the goggles were put on when operators were inside the ISO 7 room [redacted]. The operators were observed performing aseptic preparation of Magnesium Chloride drug product lot 170613@1 on that day, According to section 3.2.2.11 of SOP-SC-01.1300.02 Gowning and Gowning Certification effective 16-Dec-16, [redacted] B. The goggles used by operators during Magnesium Chloride drug product fot 170613@1- aseptic preparation on 6/13/2017 were not sterile; Section 3.2.7 of SOP-SC-01.1300.02 states <Red acted B4>",
+  "detail_text_ko": "구체적으로, [redacted] 청정실 내부의 여과멸균 작업에 갱의가 적절하지 않다. 예를 들어,\nA. 6/13/2017의 순회 점검 중에 ISO 7 청정실 [redacted] 안에서 [redacted] 작업자들이 피부가 일부 노출된 상태인 것이 관찰되었다. 눈 주위의 얼굴 부위가 덮여 있지 않았다. 작업자들이 ISO 5 LFH에서 작업할 때는 눈 주위 피부를 덮기 위해 고글을 사용했지만, 고글은 작업자들이 ISO 7 실 [redacted] 안에 있을 때 착용되었다. 그날 작업자들이 Magnesium Chloride 의약품 lot 170613@1의 무균 조제를 수행하는 것이 관찰되었다. 16-Dec-16에 발효된 SOP-SC-01.1300.02 \"Gowning and Gowning Certification\"의 3.2.2.11항에 따르면, [redacted]\nB. 6/13/2017의 Magnesium Chloride 의약품 lot 170613@1 무균 조제 중에 작업자가 사용한 고글은 멸균 상태가 아니었다. SOP-SC-01.1300.02의 3.2.7항에는 [redacted]라고 명시되어 있다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-05e541f414d38d9aedd1deee",
+  "finding_text_md5": "c58a00cd1de1587e7aa7b628658a5b45",
+  "detail_text": "Specificallly, On 06/06/2017 during aseptic processing of methylcobalamin 1000 mg, a large patch of white residue was o bserved on the HEPA filter grate of an ISO5 hood being used. Your firm described this residue as a glare that was unable to be cleaned. On 06/07/2017, during the aseptic processing of Bimix (lot #06072017@28), we observed that this residue was no longer present.",
+  "detail_text_ko": "구체적으로, 06/06/2017에 methylcobalamin 1000 mg의 무균공정 중, 사용 중인 ISO 5 후드의 HEPA 필터 그릴에서 넓게 퍼진 흰색 잔류물이 관찰되었다. 귀사는 이 잔류물이 세척할 수 없었던 눈부심(반사광)이라고 설명했다. 06/07/2017에 Bimix(lot #06072017@28)의 무균공정 중에 실사관은 이 잔류물이 더 이상 존재하지 않는 것을 관찰했다.",
+  "ocr_dropped": [
+   "ISO5"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-33a61ad63047c8a6ab78c28d",
+  "finding_text_md5": "4f96f5c5d7b0a2adfd92aad9a795544e",
+  "detail_text": "Specifically, (a) Cleaning wipes used in the ISO 5 aseptic processing area are not sterile. Your firm is currently usi ng the non-sterile wipes, <Redac ted B4> for the sanitization of the ISO 5 laminar flow hood surface areas. (b) Sporicidal agents are not used in your facility's cleanroom and ISO 5 area. Currently, your firm use s non-sterile, <Re dac ted B4> for the disinfection of the ISO 5 laminar flow hood surface areas.",
+  "detail_text_ko": "구체적으로,\n(a) ISO 5 무균공정 구역에서 사용하는 세척 와이프는 멸균 상태가 아니다. 귀사는 현재 ISO 5 층류 후드 표면의 소독에 비멸균 와이프인 [redacted]를 사용하고 있다.\n(b) 귀사 시설의 청정실과 ISO 5 구역에서는 포자 사멸제를 사용하지 않는다. 현재 귀사는 ISO 5 층류 후드 표면의 소독에 비멸균 [redacted]를 사용한다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-32170544abe956cc360ccc32",
+  "finding_text_md5": "0f6d5d3649288dcdbe683b7d6a681848",
+  "detail_text": "The Quality Assurance Unit does not review or approve sterile or non-sterile drug products produced for specific patients pursuant to a prescription; these products are only reviewed and approved by a pharmacist. The firm's SOP entitled, \"Batch Release of Sterile Drug Products\" is only applicable to office use sterile chug products.",
+  "detail_text_ko": "품질보증부서(Quality Assurance Unit)는 처방전에 따라 특정 환자를 위해 생산한 무균 또는 비무균 의약품을 검토하거나 승인하지 않으며, 이 제품들은 약사만 검토하고 승인한다. \"Batch Release of Sterile Drug Products\"라는 제목의 귀사 SOP는 진료실 비치용(office use) 무균 의약품에만 적용된다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-94787df497542ddb54733894",
+  "finding_text_md5": "e6ae7a4a3d233f9f5bff7262cb679866",
+  "detail_text": "Specifically, cleaning procedure EQU-UMR-NJR-007, Cleaning, Disinfection, and Decontamination of Clean Rooms and Equipment, fails to describe in sufficient detail the cleaning techniques and necessary steps to clean and disinfect the laminar air flow hood (ISO 5), used for filling sterile drug products. Additionally, this SOP also fails to describe the method used to clean various fixtures in the ISO 7 filling room such as the plastic curtain, doors, and piping located on the wall. In addition, the effectiveness of the sanitization procedures have not been demonstrated through surface samples before and after cleaning and disinfection of the ISO 7 and laminar air flow hood (ISO 5) areas.",
+  "detail_text_ko": "구체적으로, 세척 절차 EQU-UMR-NJR-007 \"Cleaning, Disinfection, and Decontamination of Clean Rooms and Equipment\"는 무균 의약품 충전에 사용하는 층류 후드(ISO 5)를 세척·소독하는 데 필요한 세척 기법과 단계를 충분히 상세하게 기술하지 않는다. 또한 이 SOP는 플라스틱 커튼, 문, 벽에 있는 배관과 같이 ISO 7 충전실에 있는 여러 설치물의 세척에 사용하는 방법도 기술하지 않는다. 또한 ISO 7 및 층류 후드(ISO 5) 구역의 세척·소독 전후 표면 검체를 통해 소독 절차의 효과가 입증되지 않았다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1ae84c6457787fb6a6b3303d",
+  "finding_text_md5": "2499ab0af0fa378f6b53768e990065b9",
+  "detail_text": "Specifically, the base for the smoke used in the study is REDACTED [redacted] There is no documented cleaning after the smoke study to remove residues from REDACTED [redacted]. There is no verification check to ensure the removal of REDACTED [redacted] from the ISO 5 laminar flow hood after the completion of the smoke study.",
+  "detail_text_ko": "구체적으로, 시험에 사용하는 연기의 원료(base)는 [redacted]이다. 기류 가시화 시험 후에 [redacted]의 잔류물을 제거하기 위한 세척이 문서화되어 있지 않다. 기류 가시화 시험 완료 후 ISO 5 층류 후드에서 [redacted]가 제거되었는지 확인하는 검증 점검이 없다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-17fa0eda720b1f02eab490e2",
+  "finding_text_md5": "7cf914b882ca973a7b51d7c405da93ce",
+  "detail_text": "THIS IS A REPEAT OBSERVATION Specifically, A. No documentation (potency and sterility data) could be provided to support your labeled beyond use date for the sterile drug products that I reviewed: 1. 6 month for Human Chorionic Gonadotropin (2000 IU/vial) 2. 4 months for Testosterone Cypionate (200 mg/mL) B. There is no antimicrobial effectiveness testing to ensure efficacy through the beyond use date for a ll sterile drug products that contain preservatives (e.g., <Redactive B4>).",
+  "detail_text_ko": "이는 반복 지적사항이다.\n구체적으로,\nA. 실사관이 검토한 다음 무균 의약품에 대해, 귀사가 라벨에 표시한 사용기한을 뒷받침하는 문서(역가 및 무균성 데이터)를 제공하지 못했다.\n1. Human Chorionic Gonadotropin(2000 IU/vial)의 6개월\n2. Testosterone Cypionate(200 mg/mL)의 4개월\nB. 보존제가 함유된 모든 무균 의약품(예: [redacted])에 대해, 사용기한까지의 효능을 보장하기 위한 보존력(antimicrobial effectiveness) 시험이 없다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ad395639cd186045b82aaae6",
+  "finding_text_md5": "3a769139c6055a33ddfcecf6258bb81d",
+  "detail_text": "I observed both sterile production technicians leaning into the SO 5 [redacted] laminar airflow hoods. repeatedly breaking the plane of containment, exposing hair, skin, and their \"street clothes\" in the lSO s [redacted] laminar-airflow environment as they performed sterile production procedures.",
+  "detail_text_ko": "실사관은 두 멸균 생산 기술자가 ISO 5 [redacted] 층류 후드 안으로 몸을 기울이는 것을 관찰했다. 이들은 무균 생산 절차를 수행하면서 봉쇄 경계면을 반복해서 넘었고, ISO 5 [redacted] 층류 환경에서 머리카락, 피부, \"평상복(street clothes)\"을 노출했다.",
+  "ocr_dropped": [
+   "lSO"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c22f1c0748d57de98a6d7354",
+  "finding_text_md5": "e8918615b63dd0a0dc4550da9fb51e58",
+  "detail_text": "Specifically, Pressure differentials between the r edacted [redacted] and anteroom and the anteroom and unclassified space are not monitored at least daily. The pressure differentials were monitored during the initial qualification of the rooms in 3/2017 and have not been monitored since. Several products have been processed since this initial room qualification, including Lioresal 2000MCG/ML (2X20ML) SYRINGE for redacted [redacted] (C) on 6/27/17. This is a repeat observation of that written on the FDA 483 dated 2/23/2015.",
+  "detail_text_ko": "구체적으로, [redacted]와 전실 사이, 그리고 전실과 비청정등급 공간 사이의 차압을 적어도 매일 모니터링하지 않는다. 차압은 2017년 3월(3/2017) 해당 실의 최초 적격성평가 중에 모니터링되었으며, 그 이후로는 모니터링되지 않았다. 6/27/17의 [redacted] (C)용 Lioresal 2000MCG/ML (2X20ML) SYRINGE를 포함하여, 이 최초 작업실 적격성평가 이후 여러 제품이 가공되었다. 이는 2/23/2015자 FDA 483에 기재된 지적사항의 반복이다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-48b9e23e56738073bbecedcb",
+  "finding_text_md5": "fbb7bd1798cef30a605c5faaeb909543",
+  "detail_text": " Specifically, your firm's batch sizes for injectable drug products range in volume from Re da cte d B4> to [redacted] and from [redacted] to [redacted]. However, the last media fill performed only consisted of [redacted]. Additionally, media fills previously performed do not simulate all steps for lyophilized products including but not limited [redacted] manipulations, transfer, and lyophilization.",
+  "detail_text_ko": "구체적으로, 귀사의 주사제 의약품 배치 크기는 용량 기준으로 [redacted]에서 [redacted]까지, 그리고 [redacted]에서 [redacted]까지의 범위이다. 그러나 마지막으로 수행한 배지충전 시험은 [redacted]만으로 구성되었다. 또한 이전에 수행한 배지충전 시험은 [redacted] 조작, 이송, 동결건조를 포함하되 이에 국한되지 않는 동결건조 제품의 모든 단계를 모사하지 않는다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d1a0aefc40a982901d9ff69a",
+  "finding_text_md5": "4f96f5c5d7b0a2adfd92aad9a795544e",
+  "detail_text": "Specifically, Your cleaning procedure has insufficient contact time for the use [redacted] cleaning agent. Additionally, your written procedure titled \"Cleaning of classified areas\" (PR-0003, Version 3.0) is deficient in that it: (a) does not include instmctions for pre-cleaning (b) does not state the that disinfectants used in ISO 5 areas are required to be sterile (c) it does not state the recovery time required after the [redacted] opened for cleaning. THIS IS A REPEAT OBSERVATION FROM THE PREVIOUS INSPECTION",
+  "detail_text_ko": "구체적으로, 귀사의 세척 절차는 [redacted] 세척제 사용에 대한 접촉 시간이 불충분하다. 또한 \"청정등급 구역의 세척\"(\"Cleaning of classified areas\", PR-0003, Version 3.0)이라는 제목의 귀사 서면 절차는 다음과 같은 점에서 미흡하다.\n(a) 사전 세척에 대한 지시가 포함되어 있지 않다.\n(b) ISO 5 구역에서 사용하는 소독제가 멸균품이어야 한다고 명시하지 않는다.\n(c) 세척을 위해 [redacted]를 개방한 후 필요한 회복 시간을 명시하지 않는다.\n이는 이전 실사에서의 반복 지적사항이다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f7f13498d1cbc30e4f32d991",
+  "finding_text_md5": "6f211e1b55f8df94f607061536629fec",
+  "detail_text": "Specifically, You have not conducted testing ofthe preservative content or determined the effectiveness ofthe preservative in your Betamethasone Acetate 25mg in 10mL/Betamethasone Sodium Phosphate 40mg in 10mL sterile vials. Lot# Size 01RJ1516A [redacted] vials 01RJ1524A [redacted] vials The following lot numbers of Betamethasone have been released: THIS IS A REPEAT OBSERVATION BUT RELATED A DIFFERENT PRODUCT.",
+  "detail_text_ko": "구체적으로, 귀사의 Betamethasone Acetate 25mg in 10mL/Betamethasone Sodium Phosphate 40mg in 10mL 무균 바이알에 대해 보존제 함량을 시험하지 않았고 보존제의 효력을 판정하지 않았다.\nLot# / 크기\n01RJ1516A / [redacted] 바이알\n01RJ1524A / [redacted] 바이알\n다음의 Betamethasone 로트 번호가 출하되었다:\n이는 반복 지적사항이나, 다른 제품과 관련된 것이다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a56b2f21aa86c58b6a691819",
+  "finding_text_md5": "7de05805175ca4ca0835559ea61b484a",
+  "detail_text": "Specifically, The firm's aseptic process simulations (media fills) were inadequate in that the media fills were not representative of all critical process procedures and were not done at an appropriate scale to demonstrate commercial sterile operations. For example: Aseptic media fills conducted under Qualification Procedure (PP# 03-07-02) indicates that operators will fill a mini-bag by adding 20 portions to the paitially filled bag and then fill (10) syringes to qualify for aseptic simulations however, the average batch size of commercial sterile products are (500) to (600) syringes. The firm had no documented justification for the simulation size. This simulation only represents approximately 2% of routine fills and was not representative of all sterile to sterile operations. This method was used to qualify Operator [redacted] June 1, 2017 and [redacted] July 13, 2017.",
+  "detail_text_ko": "구체적으로, 귀사의 무균공정 모의시험(배지충전 시험)은 모든 핵심 공정 절차를 대표하지 않았고 상업적 무균 작업을 입증할 적절한 규모로 수행되지 않았다는 점에서 부적절했다. 예:\n적격성평가 절차(PP# 03-07-02)에 따라 수행한 무균 배지충전 시험은, 작업자가 일부 채워진 백에 20회 분량을 첨가하여 미니백을 충전한 다음 주사기 (10)개를 충전하여 무균 모의시험의 적격을 받는다고 되어 있으나, 상업용 무균 제품의 평균 배치 크기는 주사기 (500)~(600)개이다. 귀사에는 모의시험 규모에 대한 문서화된 타당성이 없었다. 이 모의시험은 일상 충전의 약 2%만을 대표할 뿐이며, 모든 멸균품 간(sterile to sterile) 작업을 대표하지 않았다. 이 방법은 2017년 6월 1일에 작업자 [redacted]를, 2017년 7월 13일에 [redacted]를 적격성평가하는 데 사용되었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4c35555615143b95c862b91b",
+  "finding_text_md5": "c41750520fb946d90a17e9eb65384708",
+  "detail_text": "Specifically, we observed the technician perform the following poor aseptic practices during production of the following sterile drug products: Ampicillin-Sulbactam, 3 gram/100 mL 0.9% Sodium Chloride in each redacted [redacted] RX # RE DA CTED [redacted]; and Ceftriaxone for Injection USP, 2 grams/20 mL sterile water for injection in ea ch sterile syringe for IV infusion, Rx #redac ted [redacted] 1. The technician donned the sterile gown apparel in a way that may have caused the gown to become contaminated. For example, on 7/19/17 and 7/20/17 in the buffer room, the technician touched the sterile gown with her bare hands before sanitizing her hands. 2. The technician donned the sterile gloves in a way that may have caused the gloves to become contaminated. For example, on 7/20/17, we observed the technician place on her second glove incorrectly. She touched the sterile part of the second glove while trying to put it on.  3. Personnel were observed leaning in the Laminar Air Flow Hood (LAFH). For example, on 7/19/17 we observed the technician leaning into the LAFH to reconstitute the sterile drug product, to withdraw the sterile saline from the bag and to fill the redacted [redacted] with sterile saline, and to add the sterile drug product to the redacted [redacted]. On 7 /20117, we observed the technician leaning into the LAFH to produce the sterile drug product in syringes for IV infusion. On 7/19/17 and 7/20117, the technician was observed leaning into the ISO 5 area of the LAFH with exposed skin around the eyes. 4. Personnel engaged in aseptic processing did not allow time for the redacted [redacted] to dry on her gloves. For example, on 7/19/17, the technician did not change the sterile gloves after cleaning the ISO 5 area in the LAFH, but sprayed them with sterile redacted [redacted] before opening the packages containing the sterile supplies such as the packaging for the sterile redacted [redacted]. She did not allow time for the redacted [redacted] to dry on her gloves before proceeding with further sterile drug production.",
+  "detail_text_ko": "구체적으로, 실사관은 기술자가 다음 무균 의약품을 생산하는 동안 다음과 같은 미흡한 무균 작업을 수행하는 것을 관찰했다: 각 [redacted]의 Ampicillin-Sulbactam, 3 gram/100 mL 0.9% Sodium Chloride, RX # [redacted]; 그리고 정맥 주입용 각 멸균 주사기에 담은 Ceftriaxone for Injection USP, 2 grams/20 mL 멸균 주사용수, Rx # [redacted].\n1. 기술자는 가운이 오염되었을 수 있는 방식으로 멸균 가운을 착용했다. 예를 들어 7/19/17과 7/20/17에 완충실(buffer room)에서 기술자는 손을 소독하기 전에 맨손으로 멸균 가운을 만졌다.\n2. 기술자는 장갑이 오염되었을 수 있는 방식으로 멸균 장갑을 착용했다. 예를 들어 7/20/17에 실사관은 기술자가 두 번째 장갑을 잘못 착용하는 것을 관찰했다. 기술자는 두 번째 장갑을 끼려고 하면서 그 장갑의 멸균 부위를 만졌다.\n3. 작업자가 층류 후드(LAFH) 안으로 몸을 기울이는 것이 관찰되었다. 예를 들어 7/19/17에 실사관은 기술자가 무균 의약품을 재구성하고, 백에서 멸균 생리식염수를 뽑아 [redacted]에 멸균 생리식염수를 채우고, 무균 의약품을 [redacted]에 첨가하기 위해 LAFH 안으로 몸을 기울이는 것을 관찰했다. 7/20/17에 실사관은 기술자가 정맥 주입용 주사기에 무균 의약품을 생산하기 위해 LAFH 안으로 몸을 기울이는 것을 관찰했다. 7/19/17과 7/20/17에 기술자는 눈 주위 피부가 노출된 상태로 LAFH의 ISO 5 구역 안으로 몸을 기울이는 것이 관찰되었다.\n4. 무균공정에 종사하는 작업자는 장갑 위의 [redacted]가 마를 시간을 두지 않았다. 예를 들어 7/19/17에 기술자는 LAFH의 ISO 5 구역을 세척한 후 멸균 장갑을 교체하지 않고, 멸균 [redacted]의 포장과 같은 멸균 물품이 든 포장을 열기 전에 장갑에 멸균 [redacted]를 분무했다. 기술자는 무균 의약품 생산을 계속하기 전에 장갑 위의 [redacted]가 마를 시간을 두지 않았다.",
+  "ocr_dropped": [
+   "20117",
+   "7/20117"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-18fee3e28d18586e02b42689",
+  "finding_text_md5": "87d1db91c09b78e6cc4f12c386b64678",
+  "detail_text": "Specifically, a. The firm does not perform active air sampling for viable and non‐viable particulates within the ISO 5 Laminar Flow Hood during aseptic operations. The firm will only conduct active air sampling along with surface sampling post aseptic operations. Furthermore, the placement of the settle plate which is used for passive sampling in the ISO 5 Laminar Flow Hood during aseptic operations is not located near the majority of aseptic manipulations but located directly under the wall mounted laptop which is used for the electronic batch records. b. The firm does not monitor differential pressure of the ISO 5 Laminar Flow Hoods during sterile to sterile operations but will only take one reading at the beginning of operations. The firm uses four ISO 5 Laminar Flow Hoods to produce sterile products on a routine basis. Since June 22, 2017 the firm has produced (87) lots of sterile products of which two including Phenylephrine 40mcg/mL and Phenylephrine 100mcg/mL have been commercially distributed to Massachusetts hospitals/medical centers. RESPONSE TO OBSERVATION 2a The firm’s Environmental Monitoring (EM) program procedure, PP 03‐01, shall be edited to include active sampling for both viable and non‐viable particulates once those procedures have been established. The testing shall be performed in the vicinity of aseptic manipulations. The firm is in the process of scoping the materials and equipment needed to satisfy viable and non‐viable particulate testing requirements. TIMELINE FOR OBSERVATION 2a Estimated Completion date of 30 Nov 2017 RESPONSE TO OBSERVATION 2b The manufacturer of the firm’s ISO 5 Laminar Flow hoods has provided us with a method to provide real time monitoring based on air pressure differential across the PEC HEPA filter. The firm has committed to install the necessary equipment. TIMELINE FOR OBSERVATION 2b Estimated completion date December 15th 2017 ",
+  "detail_text_ko": "구체적으로,\na. 귀사는 무균 작업 중에 ISO 5 층류 후드 안에서 생균 및 비생균 입자에 대한 능동식 공기 채취를 수행하지 않는다. 귀사는 무균 작업 후에만 표면 검체 채취와 함께 능동식 공기 채취를 실시한다. 또한 무균 작업 중 ISO 5 층류 후드에서 수동식 채취에 사용하는 낙하 평판은 대부분의 무균 조작 근처에 놓여 있지 않고, 전자 배치 기록에 사용하는 벽걸이 노트북 컴퓨터 바로 아래에 놓여 있다.\nb. 귀사는 멸균품 간(sterile to sterile) 작업 중에 ISO 5 층류 후드의 차압을 모니터링하지 않고, 작업 시작 시 한 번만 측정값을 읽는다. 귀사는 4대의 ISO 5 층류 후드를 사용하여 일상적으로 무균 제품을 생산한다. 2017년 6월 22일 이후 귀사는 (87)개 로트의 무균 제품을 생산했으며, 그중 Phenylephrine 40mcg/mL와 Phenylephrine 100mcg/mL를 포함한 2개는 매사추세츠주의 병원/의료센터에 상업적으로 유통되었다.\n\n관찰사항 2a에 대한 답변\n귀사의 환경 모니터링(EM) 프로그램 절차인 PP 03-01은, 생균 및 비생균 입자에 대한 능동식 채취 절차가 확립되면 해당 채취를 포함하도록 개정한다. 시험은 무균 조작 부근에서 수행한다. 귀사는 생균 및 비생균 입자 시험 요건을 충족하는 데 필요한 자재와 장비를 파악하는 중이다.\n\n관찰사항 2a의 일정\n예상 완료일 2017년 11월 30일(30 Nov 2017)\n\n관찰사항 2b에 대한 답변\n귀사의 ISO 5 층류 후드 제조업체는 PEC HEPA 필터 전후의 공기 차압을 기반으로 실시간 모니터링을 하는 방법을 당사에 제공했다. 귀사는 필요한 장비를 설치하기로 약속했다.\n\n관찰사항 2b의 일정\n예상 완료일 2017년 12월 15일",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-33db582e4a3f4dc6d4f5e689",
+  "finding_text_md5": "7de05805175ca4ca0835559ea61b484a",
+  "detail_text": "Specifically, The firm’s aseptic process simulations (media fills) were inadequate in that the media fills were not representative of all critical process procedures and were not done at an appropriate scale to demonstrate commercial sterile operations. For example: Aseptic media fills conducted under Qualification Procedure (PP# 03‐07.02) indicates that operators will fill a mini‐bag by adding 20 portions to the partially filled bag and then fill (10) syringes to qualify for aseptic simulations however, the average batch size of commercial sterile products are (500) to (600) syringes. The firm had no documented justification for the simulation size. This simulation only represents approximately 2% of routine fills and was not representative of all sterile to sterile operations. This method was used to qualify operators [redacted] on June [redacted], 2017 and on July 13, 2017. ",
+  "detail_text_ko": "구체적으로, 귀사의 무균공정 모의시험(배지충전 시험)은 모든 핵심 공정 절차를 대표하지 않았고 상업적 무균 작업을 입증할 적절한 규모로 수행되지 않았다는 점에서 부적절했다. 예:\n적격성평가 절차(PP# 03-07.02)에 따라 수행한 무균 배지충전 시험은, 작업자가 일부 채워진 백에 20회 분량을 첨가하여 미니백을 충전한 다음 주사기 (10)개를 충전하여 무균 모의시험의 적격을 받는다고 되어 있으나, 상업용 무균 제품의 평균 배치 크기는 주사기 (500)~(600)개이다. 귀사에는 모의시험 규모에 대한 문서화된 타당성이 없었다. 이 모의시험은 일상 충전의 약 2%만을 대표할 뿐이며, 모든 멸균품 간(sterile to sterile) 작업을 대표하지 않았다. 이 방법은 2017년 6월 [redacted]일과 2017년 7월 13일에 작업자 [redacted]를 적격성평가하는 데 사용되었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-39cd02ca0d64d6d8a8db80c6",
+  "finding_text_md5": "db2cedeea8981f1132be2b0102c4e097",
+  "detail_text": "Specifically, From June 22, 2017 to July 24, 2017 the firm failed to conduct potency testing for Phenylephrine drug products (40mcg/mL, 80mcg/mL and 100mcg/mL) prefilled syringes. The Quality Unit had released (16) batches without potency testing of which the firm has distributed (4) batches (approximately 1,100 prefilled syringes) to client hospitals. ",
+  "detail_text_ko": "구체적으로, 2017년 6월 22일부터 2017년 7월 24일까지 귀사는 Phenylephrine 의약품(40mcg/mL, 80mcg/mL, 100mcg/mL) 사전 충전 주사기에 대한 역가 시험을 실시하지 않았다. 품질부서는 역가 시험 없이 (16)개 배치를 출하했으며, 귀사는 그중 (4)개 배치(약 1,100개의 사전 충전 주사기)를 고객 병원에 유통했다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-5d3afc67475545b2ff0e6f9d",
+  "finding_text_md5": "0fb3fbe85d949aed537067f31566bf97",
+  "detail_text": "Specifically, The requalification’s of the four Baker ISO 5 Laminar low Hoods were inadequate in that the static and dynamic smokes studies conducted did not demonstrate the actual setup and aseptic operations within the Laminar Flow Hoods as used by the firm during routine sterile to sterile operations. For example, static and dynamic smoke studies were conducted with a smoke stick and in some areas did not show unidirectional air flow. Additionally, routine set up conditions were not captured in these studies. ",
+  "detail_text_ko": "구체적으로, Baker ISO 5 층류 후드 4대의 재적격성평가는, 수행한 정적 및 동적 기류 가시화 시험이 귀사가 일상적인 멸균품 간 작업에서 사용하는 층류 후드 내 실제 설치 상태와 무균 작업을 보여 주지 않았다는 점에서 부적절했다. 예를 들어 정적 및 동적 기류 가시화 시험은 연기 스틱으로 수행되었고, 일부 영역에서는 단일방향 기류가 나타나지 않았다. 또한 이 시험에는 일상적인 설치 조건이 담기지 않았다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-fecb9d6a1f7fcbc87bb9f0c5",
+  "finding_text_md5": "87d1db91c09b78e6cc4f12c386b64678",
+  "detail_text": "Specifically, (a) Active viable air monitoring is not being conducted each day that sterile production is performed. (b) Pressure gauges monitoring the pressure differential of the processing rooms are not continuously monitored. (c) Your firm has no rationale to support the alert and action limits for environmental monitoring surface and settling plates established.",
+  "detail_text_ko": "구체적으로,\n(a) 능동식 생균 공기 모니터링이 무균 생산을 수행하는 날마다 실시되는 것은 아니다.\n(b) 가공실의 차압을 모니터링하는 압력 게이지가 연속적으로 모니터링되지 않는다.\n(c) 귀사에는 환경 모니터링 표면 평판 및 낙하 평판에 대해 설정한 경고 기준과 조치 기준을 뒷받침하는 근거가 없다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-81943ad99b86f9ab606e5bfd",
+  "finding_text_md5": "edf96d6c06b3113ba380893abf28876a",
+  "detail_text": "Specifically,  A. Your firm has not documented rationale why [redacted] complaints ofa similar nature on the same lot are necessary to identify a trend per your procedure Product Complaint Handling SOP-QLC-QLE00702. B. Complaint classifications, listed in GPB-QS1073 Prioritization of Pfizer Product Quality Complaints, are assigned prioritization classifications that are not commensurate with the associated clinical risk (e.g. no dose delivered) based on the alleged complaint. Three complaint prioritization classifications (Expedite, High, Normal) are assigned to complaint classifications. These [redacted] classifications by your firm. There are at least ten product complaint classifications that do not adequately reflect the associated risk including, but not limited to, 'Spontaneous Activation' classified as Normal, 'Container Broken/Cracked/Leaking Prior to Use' classified as Normal, and [redacted] classified as Normal. C. No safety or risk assessment has been completed to establish the acceptability ofthe mean complaint rates received by Pfizer Corporate, which is utilized by your firm to establish the upper and lower confidence limits ofcomplaint.",
+  "detail_text_ko": "구체적으로,\nA. 귀사는 귀사의 절차 \"Product Complaint Handling\" SOP-QLC-QLE00702에 따라 경향을 식별하는 데 왜 동일 로트에 대한 유사한 성격의 불만 [redacted]건이 필요한지에 대한 근거를 문서화하지 않았다.\nB. GPB-QS1073 \"Prioritization of Pfizer Product Quality Complaints\"에 열거된 불만 분류에는, 주장된 불만을 기준으로 할 때 관련 임상적 위험(예: 용량이 전달되지 않음)에 상응하지 않는 우선순위 등급이 부여되어 있다. 불만 분류에는 3가지 불만 우선순위 등급(Expedite, High, Normal)이 부여된다. 귀사의 이 [redacted] 분류. '자발적 작동'이 Normal로, '사용 전 용기 파손/균열/누출'이 Normal로, [redacted]가 Normal로 분류된 것을 포함하되 이에 국한되지 않는, 관련 위험을 적절히 반영하지 않는 제품 불만 분류가 최소 10개 있다.\nC. Pfizer Corporate가 접수한 평균 불만 발생률은 귀사가 불만의 상한 및 하한 신뢰 한계를 설정하는 데 사용하는데, 그 평균 불만 발생률의 허용 가능성을 확립하기 위한 안전성 평가나 위험 평가가 완료된 것이 없다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f2eddcd457e765fc06c121d0",
+  "finding_text_md5": "e9a152347937f76f1c215246ad2d4218",
+  "detail_text": " Specifically, Quality Assurance lacked a sufficient response to the positive sterility test of EpiPen (Epinephrine Injection, 0.3 mg) Lot 7GM063 that occurred on Friday 17 FEB 2017. The microorganism found was Bacillus cereus, a spore-former. For example, as of Thursday 24 FEB 2017: A. <Redac ted B4> batch operations continued on the Epinephrine line and other lines, with no extra controls mandated by QA to increase scrutiny ofthe aseptic processing operation. B. Quality Assurance did not mandate a temporary suspension of batch release while the scope and possible cause ofa sterility failure was being investigated. C. Your procedure SOP-LAB-MlC-00416 Investigation of a Sterility Test Positive, Tested in the [redacted],Version 9.0, only requires an evaluation of whether\" [redacted] lots and [redacted] should be rejected, rather than evaluating if a larger issue exists on the line that could have broader scope. There is no requirement that your firm considers whether other lots manufactured on the line and in the facility may have been affected by the route of contamination.",
+  "detail_text_ko": "구체적으로, 품질보증부서(QA)는 2017년 2월 17일(17 FEB 2017) 금요일에 발생한 EpiPen(Epinephrine Injection, 0.3 mg) Lot 7GM063의 무균시험 양성에 대한 대응이 충분하지 않았다. 검출된 미생물은 포자 형성균인 Bacillus cereus였다. 예를 들어 2017년 2월 24일(24 FEB 2017) 목요일 현재:\nA. Epinephrine 라인과 다른 라인에서 [redacted] 배치 작업이 계속되었으며, 품질보증부서는 무균공정 작업에 대한 감시를 강화하기 위한 추가 관리를 의무화하지 않았다.\nB. 품질보증부서는 무균성 실패의 범위와 가능한 원인을 조사하는 동안 배치 출하의 일시 중단을 의무화하지 않았다.\nC. 귀사의 절차 SOP-LAB-MlC-00416 \"Investigation of a Sterility Test Positive, Tested in the [redacted]\", Version 9.0은, 라인에 범위가 더 넓을 수 있는 더 큰 문제가 있는지를 평가하는 대신, [redacted] 로트와 [redacted]를 부적합 처리해야 하는지에 대한 평가만 요구한다. 라인과 시설에서 제조한 다른 로트가 오염 경로의 영향을 받았을 수 있는지를 귀사가 고려해야 한다는 요건이 없다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8a1801654ce8f5be1a221214",
+  "finding_text_md5": "788f248fa14f7a1733c4943726ef1f14",
+  "detail_text": "Specifically, Your firm's beyond-use dates (BUD) for sterile drug products are not assigned based on adequate stability testing. We reviewed stability study lots and observed DOS results for potency at one or more time points. Your firm assigned BUD based only on the passing results and disregarded the data from failing lots. For example: Oxytocin 30 units in 500ml NS current BUD of 119 days was based on one (1) product lot that had potency testing data within specification at all time points. However, three (3) additional lots on stability were out of specification for potency on days 36, 45, and 113. Lidocaine HCL 1 % buffered has a current BUD of 45 days. However, while one (1) lot is still under testing, three (3) lots on stability were out of specification for potency on days 14, 45, and 60. Midazolam 100 MG (1 MG/ML) in 0.9% Sodium Chloride 100 ML Cassette current BUD of 180 days was based on one (1) product lot that had potency testing data within specification at all time points. However, a second product lot on stability was out of specification for potency on day 120 of the study.",
+  "detail_text_ko": "구체적으로, 귀사의 무균 의약품 사용기한(BUD)은 적절한 안정성 시험을 근거로 부여되지 않는다. 실사관은 안정성 시험 로트를 검토했고, 하나 이상의 시점에서 역가의 기준일탈(OOS) 결과를 관찰했다. 귀사는 적합 결과만을 근거로 BUD를 부여했고 부적합 로트의 데이터는 무시했다. 예:\nOxytocin 30 units in 500ml NS의 현행 BUD 119일은 모든 시점에서 역가 시험 데이터가 기준 이내였던 제품 로트 한(1) 개를 근거로 했다. 그러나 안정성 시험 중인 추가 로트 세(3) 개는 36일, 45일, 113일에 역가가 기준을 벗어났다.\nLidocaine HCL 1% 완충액은 현행 BUD가 45일이다. 그러나 한(1) 개 로트는 아직 시험 중인 반면, 안정성 시험 중인 세(3) 개 로트는 14일, 45일, 60일에 역가가 기준을 벗어났다.\nMidazolam 100 MG (1 MG/ML) in 0.9% Sodium Chloride 100 ML Cassette의 현행 BUD 180일은 모든 시점에서 역가 시험 데이터가 기준 이내였던 제품 로트 한(1) 개를 근거로 했다. 그러나 안정성 시험 중인 두 번째 제품 로트는 시험 120일에 역가가 기준을 벗어났다.",
+  "ocr_dropped": [
+   "DOS"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

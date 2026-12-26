@@ -1,0 +1,261 @@
+[
+ {
+  "finding_id": "finding-c1c8dd93cb699ffdf3e060df",
+  "finding_text_md5": "1de33b6906f3bf236eb4722762c1c63c",
+  "detail_text": "Specifically, BSC Quincy closed ship hold 04-08-018 on 1/18/05 at their facility without accounting for the sales rep stock that was being retumed to Quincy. The disposition of the product for hold 04-08- 018 on the Notification of Shipping Hoki Release dated 12/22/04 did not include \"Sales Rep inventory” a.k.a. Trunk Stock, when it was included on the original hold. The Quincy facility takes the orders from the sales reps, sends them product, tells themif there is a shipping hold, what to return via reservation number, and keeps track of the sales rep stock. Annotation: Promised to correct.",
+  "detail_text_ko": "구체적으로, BSC Quincy는 Quincy로 반송 중이던 영업담당자 재고를 파악하지 않은 채 1/18/05에 해당 시설에서 출하 보류 04-08-018을 종결했다. 12/22/04자 출하 보류 해제 통지서(Notification of Shipping Hold Release)의 보류 04-08-018 제품 처리에는, 최초 보류에는 포함되었던 \"영업담당자 재고(Sales Rep inventory)\", 이른바 트렁크 재고(Trunk Stock)가 포함되어 있지 않았다. Quincy 시설은 영업담당자의 주문을 받아 제품을 보내고, 출하 보류가 있는지와 예약 번호를 통해 무엇을 반송해야 하는지를 알려 주며, 영업담당자 재고를 관리한다.\n주석: 시정하겠다고 약속했다.",
+  "ocr_dropped": [
+   "Hoki"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c83ea8ca1853261ffa1a3184",
+  "finding_text_md5": "7430015780c93753272984c6d35d121b",
+  "detail_text": "The Taxus Express 2 unite had failed initial KDR (Kinetic Drug Release) B. Three shipments of 45-233, Vaxcel Low Profile Ports, were made after the shiphold was received in this facility in Quincy, MA on 8/26/04. The sales reps were notified by BSC Quincy on 8/26/04, Products were either sold or provided as samples by the sales raps on 9/21/04, 12/14/04, and 2/16/2005. They include: Cc.Mache:of Symmetry product (1.6. Balican Dilatation Catheter) from Sterilization 01 were released by BSC Quincy and shippedin September and October 2004 to BSC customers. BSC Quincy received partial release paperwork on 8/24, 9/3, and 9/8/2005 from BSC Gatway releasing particular batches from specific delivery numbers from this -. — stefilization bad, H. Galway had not released these particular batches due to a PRR, Product Review Redueat, Investigation being openfor the Syrwmetry products. This PRR was closed 05. There is n of treMiphaichas ever Lor reieased by Coney. At nts from 1 batches have been distributed.",
+  "detail_text_ko": "Taxus Express 2 제품은 최초 KDR(Kinetic Drug Release) (판독 불가)에 부적합했다.\nB. 45-233, Vaxcel Low Profile Ports의 선적 3건이, 8/26/04에 MA주 Quincy의 이 시설에 출하 보류가 접수된 후에 이루어졌다. BSC Quincy는 8/26/04에 영업담당자에게 통보했다. 제품은 영업담당자가 9/21/04, 12/14/04, 2/16/2005에 판매하거나 견본으로 제공했다. 여기에는 다음이 포함된다:\nC. 멸균 01의 Symmetry 제품(즉, Balloon Dilatation Catheter) (판독 불가)가 BSC Quincy에서 출하되어 2004년 9월과 10월에 BSC 고객에게 선적되었다. BSC Quincy는 8/24, 9/3, 9/8/2005에 BSC Galway로부터 이 멸균 배치의 특정 납품 번호에 해당하는 특정 배치를 출하 승인하는 부분 출하 승인 서류를 받았다. Galway는 Symmetry 제품에 대한 PRR, Product Review (판독 불가), 조사가 진행 중이었기 때문에 이 특정 배치들을 출하 승인하지 않았었다. 이 PRR은 (판독 불가) 05 종결되었다. (판독 불가) 1 배치의 (판독 불가) 유통되었다.",
+  "ocr_dropped": [
+   "1.6"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d5e403e6e667ca6f5b0bde49",
+  "finding_text_md5": "caa6addf6423673ebc62eb6e924df86f",
+  "detail_text": "Specifically: A. Not all sales reps are notified when they sel! product that Is currently on hold. BSC does not havea procedure to notify sales reps when they have soid product that is on ship hold. B. BSC had 9 Shipping holds not signed by an employes in the Quality Department in BSC Quincy upon arrival of the holds at the firm. The W1 Quincy Trans Shipping Hold procedures, $800294- 01, Rev. AP and AN, both state that \"a representative ofthe QA group will review the form and sign the Shipping hold form whether or not the form Is signed from the intlating site.” 1t does not state that only shipping holds for Quincy will be signed. The GA group checks the SAP",
+  "detail_text_ko": "구체적으로:\nA. 모든 영업담당자가 현재 보류 중인 제품을 판매할 때 통보를 받는 것은 아니다. BSC에는 영업담당자가 출하 보류 중인 제품을 판매했을 때 이를 통보하는 절차가 없다.\nB. BSC에는 보류가 회사에 도착했을 때 BSC Quincy 품질 부서 직원이 서명하지 않은 출하 보류가 9건 있었다. W1 Quincy Trans Shipping Hold 절차, $800294-01, Rev. AP 및 AN에는 모두 \"개시 사업장에서 양식에 서명했는지와 관계없이 QA 그룹의 대표자가 양식을 검토하고 출하 보류 양식에 서명한다\"고 기재되어 있다. Quincy의 출하 보류만 서명한다고는 기재되어 있지 않다. GA 그룹은 SAP을 확인한다",
+  "kept_tokens": [
+   "W1"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-dbbbbcf8fdeaabe8b6baf7f7",
+  "finding_text_md5": "0b2758f89a69fbe1eaa9555f50c3e9a0",
+  "detail_text": "a + Specifically, activities for the sale, shipment, receipt, control, and retum of inventory are not adequately: controfied through personnal actions, documentation, and associated procedures.",
+  "detail_text_ko": "구체적으로, 재고의 판매, 선적, 수령, 관리, 반품에 관한 활동이 직원의 조치, 문서화, 관련 절차를 통해 적절히 관리되지 않는다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-ae0dede5dc85402c048df2de",
+  "finding_text_md5": "64be4d85b5f56749ba57a289ea0f5988",
+  "detail_text": "information to assure that oral and written information is consistent and comect. In addition, you do not have an adequate system to assure that relevant or required information is submitted to FDA in a complete, accurate and timely manner. The following are examples of incorrect, incomplete, inconsistent and untimely information obtained during this inspection and in your firm’s communications with the Food & Dmg Administration: a) During this inspection, your personnel repeatedly informed FDA investigators that investigation into the source of benzophenone impurity found in Nasonex Nasal Spray included evaluation of stability samples for lots which were already distributed and within expiration date and also included testing of unlabeled bottles of the product. Your premise is that the benzophenone is leaching from the printed label, through the bottle into the product, Your personne! informed the investigators that test results for the stability samples and the unlabeled bottles found no benzophenone in these samples. When review of the test data was requested to determine the stability intervals tested and the methods used for testing, your personnel reported that the testing had never beenperformed, b) Investigations into out-of-guideline (OOG) resultsfor degradation products and impurities in Celestone Soluspan Suspension. Report that the guideline limit for“seunenieniaiins:obtained at aRR Taga? erate and thatfori qaumagmiaaen: found at a RRTei, However, an internal memo dated 3/5/99 indicates that the analytical ‘guidelines based on a review of a Product Quality Review (PQR) database for i at a RRT of zz Thismemo also indicates hasa with a guideline specification of ¢) The investigation for Celestone Soluspan Suspension under MRB 20-010071 for lot # 1-AHU-2 indicates that the active ingredient with an OOS assay result was Betamethasone dipropionate. The formula for this product records that it consists of  the active Ingredients of betamethasone acetate and betamethasone sodium phosphate. d) Laboratory Investigation # 01-F2-03 for Celestone Soluspan Suspension batches 0-AHU-55 & 56 indicates that the day of the variance was 2/02/01. However, the investigation report was prepared and signed by two different persons on 2/05/00. e) Laboratory investigation 01-F2-15 indicates on the front page that the investigation is related to batches 1-AHU-5 and 1-AHU",
+  "detail_text_ko": "구두 및 서면 정보가 일관되고 정확함을 보증하는 정보. 또한 귀사에는 관련되거나 요구되는 정보가 완전하고 정확하며 적시에 FDA에 제출되도록 보장하는 적절한 시스템이 없다. 다음은 이번 실사 중에, 그리고 귀사가 Food & Drug Administration과 주고받은 소통에서 확인된 부정확하거나, 불완전하거나, 일관되지 않거나, 적시에 제공되지 않은 정보의 예이다: a) 이번 실사 중 귀사 직원은 Nasonex Nasal Spray에서 발견된 벤조페논 불순물의 원인 조사에 이미 유통되었고 유효기간 이내인 로트의 안정성 검체 평가가 포함되었으며 라벨이 부착되지 않은 제품 병의 시험도 포함되었다고 FDA 실사관에게 반복해서 알렸다. 귀사의 전제는 벤조페논이 인쇄 라벨에서 병을 통해 제품 속으로 침출된다는 것이다. 귀사 직원은 안정성 검체와 라벨이 부착되지 않은 병의 시험 결과에서 이들 검체에 벤조페논이 검출되지 않았다고 실사관에게 알렸다. 시험한 안정성 시점과 시험에 사용한 방법을 확인하기 위해 시험 데이터 검토를 요청하자, 귀사 직원은 그 시험이 실시된 적이 없다고 보고했다. b) Celestone Soluspan Suspension의 분해산물 및 불순물에 대한 지침 이탈(OOG) 결과에 관한 조사. 보고서에는 (판독 불가)에 대한 지침 한도가 RRT (판독 불가)에서 얻어졌고 (판독 불가)에 대한 것은 RRT (판독 불가)에서 발견되었다고 되어 있다. 그러나 1999년 3월 5일 자(3/5/99) 내부 메모에는 RRT (판독 불가)에서 (판독 불가)에 대한 제품품질평가(PQR) 데이터베이스 검토에 근거한 분석 (판독 불가) 지침이 (판독 불가)라고 되어 있다. 이 메모에는 또한 (판독 불가)에 지침 규격 (판독 불가)가 있다고 되어 있다. c) 로트 # 1-AHU-2에 대한 MRB 20-010071에 따른 Celestone Soluspan Suspension 조사에는 함량 OOS 결과가 나온 유효성분이 betamethasone dipropionate였다고 되어 있다. 이 제품의 처방에는 유효성분이 betamethasone acetate와 betamethasone sodium phosphate로 구성된다고 기록되어 있다. d) Celestone Soluspan Suspension 배치 0-AHU-55 및 56에 대한 시험실 조사(Laboratory Investigation) # 01-F2-03에는 일탈 발생일이 2/02/01로 되어 있다. 그러나 조사 보고서는 2/05/00에 서로 다른 두 사람이 작성하고 서명했다. e) 시험실 조사 01-F2-15의 첫 페이지에는 이 조사가 배치 1-AHU-5 및 1-AHU",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0d1492dd6bc08268219bc495",
+  "finding_text_md5": "8dd6a1e7c8d287b18c1b38359d5efef5",
+  "detail_text": "The failing delayed release data could not be located in the laboratory notebooks. However, stability data for this product at the 6 and 9 month test intervals was found in the laboratory work books but was not entered on the summary sheets. The summary sheets show evidence of the deletion of data at the 6 and 9 month test intervals. There was no documented investigation or follow-up regarding the 3 month interval test failure.",
+  "detail_text_ko": "지연방출 시험 부적합 데이터는 시험실 기록장에서 찾을 수 없었다. 그러나 이 제품의 6개월 및 9개월 시험 시점의 안정성 데이터는 시험실 업무 기록장에서 발견되었으나 요약서에는 기재되지 않았다. 요약서에는 6개월 및 9개월 시험 시점의 데이터를 삭제한 흔적이 있다. 3개월 시점 시험 부적합에 관한 문서화된 조사나 후속 조치는 없었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-465517bd147f09ce706d2bd7",
+  "finding_text_md5": "1c7f5b7739a41bb10a823c3be8f581c8",
+  "detail_text": "One version of the summary sheets found in a box of papers in the sample retention room included handwritten data for the 18 month test interval showing failure of the phenypephrine HCl to meet the first hour release rate for both bottle sizes. Versions of these same summary sheets maintained in the laboratory had typewitten entries for the 18 month test interval with passing results for the phenylephrine HCl first hour release rate.",
+  "detail_text_ko": "검체 보관실의 서류 상자에서 발견된 요약서의 한 버전에는 18개월 시험 시점의 수기 데이터가 있었는데, 두 병 크기 모두에서 phenylephrine HCl이 1시간 방출률을 충족하지 못했음을 보여 주었다. 시험실에 보관된 동일 요약서의 버전에는 18개월 시험 시점에 타자로 친 기재가 있었고, phenylephrine HCl 1시간 방출률이 적합 결과로 되어 있었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-6867c41f48d8d7e87ceaa2c6",
+  "finding_text_md5": "978307603a13ef8c53116b1adcb545df",
+  "detail_text": "There are no records of any documented investigation of this batch failure.",
+  "detail_text_ko": "이 배치 부적합에 대해 문서화된 조사의 기록이 전혀 없다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a58df6e9f6937508929b26b9",
+  "finding_text_md5": "c2f802d0d3c2a07fd4c7737be3d9c72c",
+  "detail_text": "The green pellets were noticed at the end of the filling of the blended seeds from one of the storage mules. The investigation of this batch is deficient in that:; it did not document any review of what products were blended and encapsulated on the same equipment immediately before and after lot K028H. - the potential sources of the green pellets were not identified in the investigation - analysis of the foreign material was limited to a check for presence of Phenylpropanolamine HCl., Moreover, the 12/5/97 follow-up concluded that to prevent a reoccurrence of the incident, seals would be placed on the mule covers. No such seals were noted in use during this inspection.",
+  "detail_text_ko": "녹색 펠릿은 보관 mule 중 하나에서 나온 혼합 시드의 충전이 끝날 무렵 발견되었다. 이 배치의 조사는 다음과 같은 점에서 결함이 있다: 로트 K028H 직전과 직후에 동일 설비에서 어떤 제품이 혼합 및 캡슐화되었는지 검토한 기록이 없다. - 조사에서 녹색 펠릿의 잠재적 출처를 확인하지 않았다 - 이물 분석은 Phenylpropanolamine HCl의 존재 확인에 한정되었다. 또한 12/5/97 후속 조치에서는 사건의 재발을 방지하기 위해 mule 덮개에 봉인을 부착하겠다고 결론지었다. 이번 실사 중 그러한 봉인이 사용되는 것은 확인되지 않았다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-a96c2864fbd29c651ddac467",
+  "finding_text_md5": "b9865aa67e77ffa63553ef388712b60d",
+  "detail_text": "The batch record for this in-process batch revealed that there was no documentation in the batch record for: a) transfer of blend to mules, blend weight or calculation of yield at this stage b) in-process testing failures for assay of active pellets c) to date there is no documented investigation of the blend testing failures",
+  "detail_text_ko": "이 공정 중 배치의 배치 기록서를 확인한 결과, 배치 기록서에 다음에 관한 문서 기록이 없었다: a) mule로의 혼합물 이송, 혼합물 중량 또는 이 단계의 수율 계산 b) 활성 펠릿 함량에 대한 공정 중 시험 부적합 c) 현재까지 혼합물 시험 부적합에 대해 문서화된 조사가 없다",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e02b206ec604f5751e2d9282",
+  "finding_text_md5": "f105cf72fc01cb171206aff904313ca5",
+  "detail_text": "On finished product testing, both of these batches failed to meet the delayed release requirements. The lots were subsequently reworked using various coating materials including the originally called for qgaiiilp, although not documented in the batch records, management advised that the apple. coat of the tablets from both lots was first removed by washing with QM prior to initiating the above rewor:ing operations. There were no documented investigations into the cause of these batch failures and no record of the review and approval of the reworking operations required by the firm's SOPs.",
+  "detail_text_ko": "완제품 시험에서 이 두 배치는 모두 지연방출 요건을 충족하지 못했다. 이후 이 로트들은 원래 지정되었던 (판독 불가)를 포함한 여러 코팅 물질을 사용하여 재작업되었다. 배치 기록서에는 문서화되어 있지 않으나, 경영진은 위 재작업 작업을 시작하기 전에 두 로트 정제의 (판독 불가) 코팅을 (판독 불가)로 세척하여 먼저 제거했다고 알렸다. 이 배치 부적합의 원인에 대한 문서화된 조사는 없었고, 귀사 SOP가 요구하는 재작업 작업의 검토 및 승인 기록도 없었다.",
+  "ocr_dropped": [
+   "QM"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-efbe3d178edd102c6e55f162",
+  "finding_text_md5": "e3a9b2360f5d728599e736a4344dba50",
+  "detail_text": "a) The batch records do not include any documentation of how this reworking was actually accomplished, what equipment was used, and the quantities and lot numbers of the washing material(s) employed. Additionally, the firm’s rework SOP was not followed in that no rework procedure was prepared and submitted for review and approval by department supervisors. There is no validation data covering the performance of this “washing process”., c) This lot of reworked stock pellets was not put up on the firm’s stability ? program, and the firm did not as:sss the stability of finished product batches { Comhist LA Capsules, M069H and Com-time ER Capsules A025J, which were. manufactured using these stock pellets.",
+  "detail_text_ko": "a) 배치 기록서에는 이 재작업이 실제로 어떻게 수행되었는지, 어떤 설비를 사용했는지, 사용한 세척 물질의 양과 로트 번호에 관한 문서 기록이 전혀 없다. 또한 재작업 절차가 작성되어 부서 감독자의 검토와 승인을 받기 위해 제출되지 않았다는 점에서 귀사의 재작업 SOP가 준수되지 않았다. 이 \"세척 공정\"의 성능을 다루는 밸리데이션 데이터가 없다. c) 이 재작업한 stock pellet 로트는 귀사의 안정성 프로그램에 편입되지 않았으며, 귀사는 이 stock pellet을 사용하여 제조한 완제품 배치 Comhist LA Capsules, M069H 및 Com-time ER Capsules A025J의 안정성을 평가하지 않았다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-678aeebdc2e8e06d91fd2c23",
+  "finding_text_md5": "4087082be974818fbca08e41ea41d804",
+  "detail_text": "Specifically, b. There is no change control procedure to support all of the significant formulation and process changes that have been made: Tecbni-care surgical scrub In 112008 in-process checks were included as a critical manufacturing step to assists in the monitoring ofpH in Techni­ care. In 1/2007 the amount 0 in Techni-care wa to account for the incorporation of the In 112007 the Techni-care pH range was re-established to include its original pH maximum from~~';},.t In 1/2007 there was a chan e in the Techni-care",
+  "detail_text_ko": "구체적으로, b. 이루어진 모든 중대한 처방 및 공정 변경을 뒷받침하는 변경관리 절차가 없다: Techni-care surgical scrub 112008에, Techni-care의 pH 모니터링을 돕기 위해 공정 중 점검이 중요 제조 단계로 포함되었다. 1/2007에 (판독 불가)의 도입을 반영하기 위해 Techni-care의 (판독 불가) 양이 (판독 불가). 112007에 Techni-care의 pH 범위가 (판독 불가)부터 원래의 pH 최댓값을 포함하도록 다시 설정되었다. 1/2007에 Techni-care에 변경이 있었다",
+  "ocr_dropped": [
+   "0"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-37630449944647763d6ee0b3",
+  "finding_text_md5": "1264d10abc3767aa2c0b11e6cd42bcfe",
+  "detail_text": "Specifically: a) There is no data/documentation available to show where stability samples pulled from the stability chambers were stored prior to being tested. The following are examples ofdrug products not inunediately tested with difference (in days) from puIl out date to testing date: Batch # Product lll'me Metformin 1326373 Metformin 1327834 Metformin 1328455 Sertraline 1728799 Sertraline 1728800 Sertraline 1729098 ~\\\\ pack 40zHDPE 40zHDPE TestPoint ­ Test Difference(indays) from onll out to testin!! 18 Month CRT Analytical davs ays.days (lays davs s days days 18 Month CRT Analytical 18 Month CRT Analytical 6 Month CRT Analytical 6 Month CRT Analytical 6 Month CRT Analytical 6 Month CRT Analvtical 18 Month CRT Analvtical H~b 40zHDPE 2 oz Glass 20zGlass 2 oz Glass {f) 16 oz Glass 160zPETE. b) There is no written standard operating procedure in place to control, secure, and allow authorized personnel to access the stability chambers. It appears that currently established system allows access to every employee of the finn with probabilityoto·misplaeecarrdfor\"Changeihe·~tabili1ysampi\"ll\"WitholJt'fotlIDfl1ot'fictal\",haii:rof1OustmIy. -­ tex t information are available as to the whereabouts ofthe units in excess. Examples are and not limited to: Loratadine Oral Solution (STB-006/07), dated 06/29/07 for Lot 2080701 -. Grape Flavor and Loratadine Oral Solution (STB-003/07), dafedlfS125707 for Lof 20 7070 1 uoplCal NUlt Punch ¥lavor. b) Your stability protocols illustrate more samples were collected when compared to the batch reconciliation form of the respective drug products. The following are examples: Piod.uctName Ranitidine Metformin HCI Metformin HCI Metformin HCI",
+  "detail_text_ko": "구체적으로: a) 안정성 챔버에서 꺼낸 안정성 검체가 시험 전에 어디에 보관되었는지 보여 주는 데이터/문서가 없다. 다음은 즉시 시험하지 않은 의약품의 예이며, 인출일부터 시험일까지의 차이(일)를 함께 적었다: 배치 # 제품 (판독 불가) Metformin 1326373 Metformin 1327834 Metformin 1328455 Sertraline 1728799 Sertraline 1728800 Sertraline 1729098 (판독 불가) 포장 40z HDPE 40z HDPE 시험 시점 - 시험 인출일부터 시험일까지의 차이(일) 18 Month CRT Analytical 일 일 일 (판독 불가) 일 일 일 일 18 Month CRT Analytical 18 Month CRT Analytical 6 Month CRT Analytical 6 Month CRT Analytical 6 Month CRT Analytical 6 Month CRT Analytical 18 Month CRT Analytical (판독 불가) 40z HDPE 2 oz Glass 20z Glass 2 oz Glass (판독 불가) 16 oz Glass 160z PETE. b) 안정성 챔버를 통제하고 보안을 유지하며 승인된 직원만 접근하도록 하는 서면 표준작업절차가 없다. 현재 구축된 시스템은 업체의 모든 직원에게 접근을 허용하는 것으로 보이며, (판독 불가) 가능성이 있다. (판독 불가) 초과 수량의 소재에 관해 (판독 불가) 정보 (판독 불가). 예는 다음과 같으며 이에 국한되지 않는다: Loratadine Oral Solution (STB-006/07), 06/29/07 자, 로트 2080701 - Grape Flavor 및 Loratadine Oral Solution (STB-003/07), (판독 불가) 자, 로트 (판독 불가), Tropical Fruit Punch Flavor. b) 귀사의 안정성 시험계획서는 각 의약품의 배치 수불 대조 양식과 비교했을 때 더 많은 검체가 채취되었음을 보여 준다. 다음은 그 예이다: 제품명 Ranitidine Metformin HCI Metformin HCI Metformin HCI",
+  "ocr_dropped": [
+   "40zHDPE",
+   "160zPETE",
+   "20zGlass",
+   "dafedlfS125707",
+   "25707",
+   "7070"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-8ecf2efe4d3bf4484ed5ec19",
+  "finding_text_md5": "a391efa0d64ac553a98196fe3b42aa47",
+  "detail_text": "ttIJi\", Dnring the laboratory walkthrough on 07/13/09, several solutions were observed inside the refrigerator,., with precipitation that apparently are use for system suitability testing with no indication of preparation date, lot number, and expiry dates. Examples are but not limited to:,\" \". \",.•.,.. Solution\" no expira!i9n date and with prec.9n. This solution was used to test the system s1.iJtaolIitY (resolution) in exhibit batch #__1'11111 1-.I:I.IMIiJBlJil.\". \"Ranitidine Oral Solution Assay System Suitability Solution prepared on 07129/07\". This solution was used to test the system suitability (resolution) in commercial batch # 2022676 Ranitidine Oral Solution 15 mg/m!.",
+  "detail_text_ko": "07/13/09 시험실 현장 순회 중, 냉장고 안에서 시스템 적합성 시험에 사용하는 것으로 보이는 침전이 생긴 여러 용액이 관찰되었으며, 조제일, 로트 번호 및 유효기한 표시가 없었다. 예는 다음과 같으며 이에 국한되지 않는다: 유효기한이 없고 침전이 있는 \"(판독 불가) Solution\". 이 용액은 허가 제출용 배치 # (판독 불가)에서 시스템 적합성(분리도) 시험에 사용되었다. 07/29/07에 조제한 \"Ranitidine Oral Solution Assay System Suitability Solution\". 이 용액은 상업용 배치 # 2022676 Ranitidine Oral Solution 15 mg/mL에서 시스템 적합성(분리도) 시험에 사용되었다.",
+  "ocr_dropped": [
+   "11111",
+   "07129/07"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b8092b7f79b5379f2a9aed66",
+  "finding_text_md5": "dd079edc2dbceb79ab85dcae19ed1aec",
+  "detail_text": "Specifically, SOP 054-362 effective date May 02, 2005: a- states that ponsible for notifing the Consumers Affairs Manager the next business day of potentially se rious product issues. Serious is defined in the SOP 054-362 dated 05/02/05 as any inpateint hospitalization. There is n o documentation on the comlaint case status update repo rt to show that Consumers Affairs Manager was notified the next business day for complaint PCA0170441 which resulted in an infant hospitalization. b- states that all complaints are to be reviewed in a timley manner. Documentation shows of lack of timeliness for several complaints including but not limited to PCA0167857 complaint received 5/28/05 response sent to complainant 7/20/05; PCA0157600 received 6/22/05 response sent to complainant 7/20/05; PCA0089577 received 6/2/05 response sent to complainant 7/5/05; and PCA0168920 received 6/30/05 response sent to complainant 07/20/05. c- states that significant trends are to be identified by Consumer Affairs. No trending was identified for the significance of complaints received by product line for products 008 and 289. Significance of complaints being the actual overdose and hospitalization of an infant and the complaints dealing with the possible overdose of infants. d- states that all complaints go through a management review by a member of the consumers affairs team. At the start of the inspection, there was is no documentation of this review being conducted for at least 7 of l3 complaints received after 5/2/0 5 for products 008,289,487, and 514 including but not limited to PCA0170441, PCA0190216, PCA0188486, and PCA0167857. e- states that the evaluation of complaints is to be conducted. There was no documentation for the evaluation of complaint s for 12 of 13 reviewed for product 008 and 289 including justification for not conducting an investigation and the name of th e individual who made that decision. f- Consumer Affairs Manager approval of completed and closed complaint files was not documented for 13 of 13 complaint s received after 5/2/05 for products 008 and 289. g- states that customers are to be informed of progress every two weeks. This was not documented for complaints received after 05/02/05 for product 008 and 289. This includes but is not limited to complaints PCA0168920, PCA0167857 and PCA0089577.",
+  "detail_text_ko": "구체적으로, SOP 054-362(시행일 2005년 5월 2일)는: a- (판독 불가)가 잠재적으로 심각한 제품 문제를 다음 영업일에 소비자 담당 관리자(Consumers Affairs Manager)에게 통지할 책임이 있다고 규정한다. 05/02/05 자 SOP 054-362에서 '심각'은 모든 입원 치료로 정의된다. 영아 입원을 초래한 불만 PCA0170441에 대해 소비자 담당 관리자가 다음 영업일에 통지받았음을 보여 주는 문서가 불만 건 현황 갱신 보고서에 없다. b- 모든 불만은 적시에 검토해야 한다고 규정한다. 문서상 여러 불만에서 적시성이 결여되어 있으며, 다음을 포함하되 이에 국한되지 않는다: PCA0167857 불만 접수 5/28/05, 불만 제기자에게 회신 발송 7/20/05; PCA0157600 접수 6/22/05, 불만 제기자에게 회신 발송 7/20/05; PCA0089577 접수 6/2/05, 불만 제기자에게 회신 발송 7/5/05; PCA0168920 접수 6/30/05, 불만 제기자에게 회신 발송 07/20/05. c- 중대한 경향은 소비자 담당 부서가 식별해야 한다고 규정한다. 제품 008 및 289의 제품군별로 접수된 불만의 중대성에 대한 경향 파악이 이루어지지 않았다. 불만의 중대성은 실제 과량 투여와 영아의 입원, 그리고 영아의 과량 투여 가능성을 다루는 불만이라는 점이다. d- 모든 불만은 소비자 담당 팀의 구성원에 의한 경영 검토를 거친다고 규정한다. 실사 시작 시점에, 제품 008,289,487 및 514에 대해 5/2/05 이후 접수된 13건의 불만 중 최소 7건에 대해 이 검토가 실시되었다는 문서가 없었으며, PCA0170441, PCA0190216, PCA0188486 및 PCA0167857을 포함하되 이에 국한되지 않는다. e- 불만의 평가를 실시해야 한다고 규정한다. 제품 008 및 289에 대해 검토한 13건 중 12건에 대해 불만 평가 문서가 없었으며, 조사를 실시하지 않은 타당한 사유와 그 결정을 내린 사람의 이름도 포함되어 있지 않았다. f- 제품 008 및 289에 대해 5/2/05 이후 접수된 13건의 불만 중 13건에 대해 소비자 담당 관리자의 완료 및 종결 불만 파일 승인이 문서화되지 않았다. g- 고객에게 2주마다 진행 상황을 알려야 한다고 규정한다. 제품 008 및 289에 대해 05/02/05 이후 접수된 불만에서 이것이 문서화되지 않았다. 여기에는 불만 PCA0168920, PCA0167857 및 PCA0089577이 포함되며 이에 국한되지 않는다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-0f96ba2ceed07e1058a227d3",
+  "finding_text_md5": "7607280f743c28f46383c7fa2947df01",
+  "detail_text": "RESPONSE: The cOMP intranet-based training modules are currently being conducted every 12-1 8 months. Training Guidelines, WI-TRN-0007 will be revised to include an outline and schedule for initial cOMP training and refresher training. The intranet-based training modules designed for specific job functions will be administered to new employees as their job function dictates. cOMP refresher training modules are being developed and will be administered to manufacturing departments on a quarterly training schedule starting November 30, 2009. Employees with administrative job functions will continue to receive the intranet-based training module every 12-14 months. The objective of these refresher modules will bc to give the trainee a more applicable and hands-on interpretation of the cOMP regulations as they relate their job functions. In an effort to build and demonstrate GMP leadership, this training will be developed and administered by management of the manufacturing departments. The refresher program will be administered quarterly to all manufacturing departments and will be dynamic in format, such that current manufacturing issues relating to cGMP will be the training topics.",
+  "detail_text_ko": "답변: cGMP 인트라넷 기반 교육 모듈은 현재 12-18개월마다 실시되고 있다. 교육 지침 WI-TRN-0007을 개정하여 최초 cGMP 교육과 보수 교육의 개요와 일정을 포함할 것이다. 특정 직무 기능에 맞게 설계된 인트라넷 기반 교육 모듈은 직무 기능상 필요에 따라 신입 직원에게 실시할 것이다. cGMP 보수 교육 모듈을 개발 중이며, 2009년 11월 30일부터 분기별 교육 일정으로 제조 부서에 실시할 것이다. 행정 직무 기능의 직원은 계속 12-14개월마다 인트라넷 기반 교육 모듈을 받는다. 이 보수 모듈의 목적은 교육생에게 직무 기능과 관련된 cGMP 규정을 더 적용 가능하고 실무적으로 해석해 주는 것이다. GMP 리더십을 구축하고 보여 주기 위한 노력으로, 이 교육은 제조 부서 관리자가 개발하고 실시할 것이다. 보수 프로그램은 모든 제조 부서에 분기마다 실시되며, 현재의 cGMP 관련 제조 현안이 교육 주제가 되도록 유연한 형식으로 운영할 것이다.",
+  "ocr_dropped": [
+   "RESPONSE"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-16ab5b678f571fb5ab289324",
+  "finding_text_md5": "a4b5bb3084b8098e426bdcdbf02019bc",
+  "detail_text": "Specifically, the Infant andlor Adult Glycerin Suppositories, formula # 04-154, are manufactured usin. The quality unit does not approve the reprocessing of the batches prior to production. RESPONSE: Batch record 04-154 for glycerin suppositories is specific for batches manufactured from and requires testing and release by the Quality Lab prior to molding. After reviewing this process, Triad Group hasr edacted text See the attached batch record 04-144 (ATTACHMENT 3) which details the revised handling of redacted tex t The re dacted text The quality Control approval of the scrapings prior to their use is documented on page 4 at step number 200. Training and implementation of this revised batch record will be completed by August 31, 2009.",
+  "detail_text_ko": "구체적으로, 영아용 및/또는 성인용 Glycerin Suppositories(처방 # 04-154)는 (판독 불가)를 사용하여 제조된다. 품질부서는 생산 전에 배치의 재가공을 승인하지 않는다. 답변: 글리세린 좌제의 배치 기록서 04-154는 (판독 불가)로 제조한 배치에 고유한 것이며, 성형 전에 품질 시험실의 시험과 사용 승인을 요구한다. 이 공정을 검토한 후 Triad Group은 [redacted]. [redacted]의 개정된 취급 방법을 상세히 설명한 첨부 배치 기록서 04-144(ATTACHMENT 3)를 참조하기 바란다. [redacted] 긁어낸 잔여물을 사용하기 전 품질관리부서의 승인은 4쪽 단계 번호 200에 문서화되어 있다. 이 개정 배치 기록서의 교육과 시행은 2009년 8월 31일까지 완료할 것이다.",
+  "ocr_dropped": [
+   "RESPONSE"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-c3f2d7332b54731e7f163a61",
+  "finding_text_md5": "a6027b6b700b00aa1d20442db126c0e7",
+  "detail_text": "Specifically, multiple Out of Specification investigations into Hemorrhoidal Suppositories with Phenylephrine were not extended to other products containing Phenylephrine, i.e. Hemorrhoidal Cream and Ointment and Phenylephrine. RESPONSE: During the inspection, documentation of Triad Group CAPA H-09-005 was reviewed. This CAP A, initiated in April 2009, extended the investigation ofone OOS for a specific product, hemorrhoidal ointment, to all products that are emulsions/suspensions. CAP A H-09-005 demonstrates that Triad has, in fact, extended investigations of batch failure into other batches of the same/similar drug product. An additional copy of the CAPA is provided as ATTACHMENT 2.",
+  "detail_text_ko": "구체적으로, Phenylephrine 함유 Hemorrhoidal Suppositories에 대한 여러 규격이탈 조사가 Phenylephrine을 함유한 다른 제품, 즉 Hemorrhoidal Cream 및 Ointment와 Phenylephrine으로 확대되지 않았다. 답변: 실사 중 Triad Group CAPA H-09-005 문서가 검토되었다. 2009년 4월에 개시한 이 CAPA는 특정 제품인 치질 연고의 OOS 1건에 대한 조사를 유제/현탁제인 모든 제품으로 확대했다. CAPA H-09-005는 Triad가 실제로 배치 부적합 조사를 동일/유사 의약품의 다른 배치로 확대했음을 보여 준다. CAPA의 추가 사본을 ATTACHMENT 2로 제출한다.",
+  "ocr_dropped": [
+   "RESPONSE"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-d2b75cc0c4df197a3a60aa3c",
+  "finding_text_md5": "d47bd56426b335537b2f7d38562853ce",
+  "detail_text": "RESPONSE: A draft copy of the new Triad Procedure Responsibilities of the Triad Group Quality Unit is provided as Attacbment 1. This procedure will be implemented with appropriate employee training by August 30, 2009. We will provide documentation of this implementation and training no later than September 18,2009.",
+  "detail_text_ko": "답변: 새 Triad 절차 \"Responsibilities of the Triad Group Quality Unit\"의 초안 사본을 첨부 1(Attachment 1)로 제출한다. 이 절차는 2009년 8월 30일까지 적절한 직원 교육과 함께 시행할 것이다. 이 시행과 교육에 대한 문서는 늦어도 2009년 9월 18일까지 제출하겠다.",
+  "ocr_dropped": [
+   "RESPONSE",
+   "18,2009"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-f07bd46366ed2b0e8e4f3f5b",
+  "finding_text_md5": "01d62388c8adc9cc18e0719fe0823bf5",
+  "detail_text": "In section 7.3.1.3 the docu a ieations rélated-to unexpected stability failures may need additional time to complete in order to obtain data on",
+  "detail_text_ko": "7.3.1.3절에서 (판독 불가) 예상치 못한 안정성 부적합과 관련된 (판독 불가)는 (판독 불가)에 관한 데이터를 확보하기 위해 완료에 추가 시간이 필요할 수 있다",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-1c8c8a8b2e0a64a073b10996",
+  "finding_text_md5": "7e53965c8173d79df10b28b9d52c6883",
+  "detail_text": "Specifically, Yom fum failed to record the lot numbers ofthe following components and supplies utilized in manufactming ofthe Stromal Vascular Fraction: (4) \"~, syringes, 50mL centrifuge tubes and[ [redacted] J Units. These components and supphes were uhliZed for manufactme and used for 1141 patients from August 2010 to November 2011.",
+  "detail_text_ko": "구체적으로, 귀사는 Stromal Vascular Fraction 제조에 사용한 다음 원료 및 소모품의 로트 번호를 기록하지 않았다: [redacted], 주사기, 50mL 원심분리관 및 [redacted] Units. 이 원료와 소모품은 제조에 사용되었으며, 2010년 8월부터 2011년 11월까지 1141명의 환자에게 사용되었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-2325c7c23f4ff0a446bad25a",
+  "finding_text_md5": "fe5a13792e8e258e351d8a37b9fc3e75",
+  "detail_text": "Specifically, Your finn failed to establish a Quality Control Unit and procedures applicable to the Quality Control Unit in order to approve or reject manufactw'ing components, dmg product containers, in-process materials, review production records, and to prevent, investigate and conect en·ors in manufacturing of the Stromal Vascular Fraction.",
+  "detail_text_ko": "구체적으로, 귀사는 Stromal Vascular Fraction 제조에서 제조 원료, 의약품 용기, 공정 중 물질을 승인 또는 부적합 처리하고, 생산 기록을 검토하며, 오류를 예방·조사·시정하기 위한 품질관리부서와 품질관리부서에 적용되는 절차를 수립하지 않았다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-277b5be094b0c191b38a1827",
+  "finding_text_md5": "7495938d8a40d6485efc99781001ef70",
+  "detail_text": "Specifically, Your manufacturing/processing area ceiling had three missing tiles exposing the building's ventilation system. The floor tiles had seams approximately half an inch wide preventing the floor from proper cleaning.",
+  "detail_text_ko": "구체적으로, 귀사의 제조/가공 구역 천장에 타일 세 장이 없어 건물의 환기 시스템이 노출되어 있었다. 바닥 타일에는 폭이 약 0.5인치인 이음새가 있어 바닥을 적절히 청소할 수 없었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-38451a8bb3221ad4b24e27c5",
+  "finding_text_md5": "31132c1ffaff6cf31d653ce6ad47eb60",
+  "detail_text": "Specifically, The Stromal Vascular fraction manufactW'ed at yom fum is injected to the patients intl·avenously or into other locations on their body such as lips, che.eks, knees, scalp and /or buttocks. Your finn failed to perfonn sterility testing on StJ·omal Vascular Fraction for more thanlti11 Autologous Stl·omal Vascular Fraction products manufactured from August 2010 to November 2011.",
+  "detail_text_ko": "구체적으로, 귀사에서 제조한 Stromal Vascular Fraction은 환자에게 정맥 주사되거나 입술, 뺨, 무릎, 두피 및/또는 둔부와 같은 신체의 다른 부위에 주사된다. 귀사는 2010년 8월부터 2011년 11월까지 제조한 (판독 불가) 건 넘는 Autologous Stromal Vascular Fraction 제품에 대해 Stromal Vascular Fraction의 무균시험을 실시하지 않았다.",
+  "ocr_dropped": [
+   "thanlti11"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-4e6379dd90dac293b4333fa3",
+  "finding_text_md5": "8b809632863804c083628b098bc29597",
+  "detail_text": "Specifically, m-orc•ce~;;s and release t. The SVF with 0 to November b) A Stromal Vascular Fraction [redacted]. However, there are no procedures in place and no documentation maintained showing the validation and established working parameters for your Flow Cytometer.",
+  "detail_text_ko": "구체적으로, (판독 불가) 및 출하 (판독 불가). (판독 불가)가 있는 SVF (판독 불가) 11월 (판독 불가) b) Stromal Vascular Fraction [redacted]. 그러나 귀사의 유세포분석기(Flow Cytometer)에 대한 밸리데이션과 설정된 작동 매개변수를 보여 주는 절차가 없으며 문서도 유지되지 않는다.",
+  "ocr_dropped": [
+   "0"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-768ca0fcdd0c0b9bfc205b70",
+  "finding_text_md5": "8da7cfb58e3cbc6bdd85e174492cbd8b",
+  "detail_text": "Specifically, a) The Ultrasonic Processor and a Centrifuge is used during the manufacture of the Stromal Vascular Fraction (SVF). However, the maintenance records for this manufacturing equipment are not documented and maintained by your fum. b) Your finn did not establish any cleaning and sanitizing procedw·es for the equipment and utensils used in manufacturing of Stromal Vascular Fraction. There are no documented records ofsterilizing ofthe equipment and utensils used in manufactw·ing. On 11108/11 and 11/09/ 11, the Medical Assistant could not provide the lot nwnber and the expiration date of the cleaning reagent she was using to clean the Laminar Flow Hood before and after SVF manufacttu·ing.",
+  "detail_text_ko": "구체적으로, a) 초음파 처리기(Ultrasonic Processor)와 원심분리기는 Stromal Vascular Fraction(SVF) 제조에 사용된다. 그러나 이 제조 설비의 유지관리 기록은 귀사에서 문서화하여 보관하지 않는다. b) 귀사는 Stromal Vascular Fraction 제조에 사용하는 설비와 기구의 세척 및 위생처리 절차를 수립하지 않았다. 제조에 사용하는 설비와 기구의 멸균에 대한 문서 기록이 없다. 11/08/11 및 11/09/11에, Medical Assistant는 SVF 제조 전후에 층류 후드(Laminar Flow Hood)를 청소하는 데 사용하던 세척 시약의 로트 번호와 유효기한을 제시하지 못했다.",
+  "ocr_dropped": [
+   "11108/11"
+  ],
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-96e5338f6cd3c261d628227f",
+  "finding_text_md5": "0b345e2efa71c7828a7b1354e77183b5",
+  "detail_text": "Specifically, Yom fum utilizes[D) (4) I solution to dilute Stem Cells during manufacturing ofthe Stromal Vascular Fraction. In addition, a Stromal Vascular Fraction manufactured is added to various amotmts o (b (4) I ~~olution and intravenously injected into the patients. However, there is no procedure in place that:~. storage, and handling ofthis component. There were Sn·omal Vascular Fractions manufactmed from August 201 0 to November 2 011.",
+  "detail_text_ko": "구체적으로, 귀사는 Stromal Vascular Fraction 제조 중에 줄기세포를 희석하기 위해 [redacted] 용액을 사용한다. 또한 제조된 Stromal Vascular Fraction을 다양한 양의 [redacted] 용액에 첨가하여 환자에게 정맥 주사한다. 그러나 (판독 불가) 이 원료의 보관 및 취급에 관한 절차가 없다. 2010년 8월부터 2011년 11월까지 제조된 Stromal Vascular Fraction은 (판독 불가) 건이었다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-b36f79f288eddebebbffdab6",
+  "finding_text_md5": "3670212ce21c70764a525e825ed1c3db",
+  "detail_text": "Specifically, The Stromal Vascular Fraction manufactmed at yow- fum is used to treat yow- autologous donors inn·avenously or through injections at various locations on the patient's body. These injections or procedmes are perfmmed by the physicians or by a dentist at yow- office. However, yow- fum did not establish any procedmes that describe a process ofdocumenting and investigation ofcomplaints relating to yom manufactured product.",
+  "detail_text_ko": "구체적으로, 귀사에서 제조한 Stromal Vascular Fraction은 귀사의 자가 공여자에게 정맥 내로 또는 환자 신체의 여러 부위에 주사하여 치료하는 데 사용된다. 이러한 주사 또는 시술은 귀사의 진료실에서 의사 또는 치과의사가 시행한다. 그러나 귀사는 귀사가 제조한 제품에 관한 불만을 문서화하고 조사하는 절차를 기술한 어떠한 절차도 수립하지 않았다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-e858467b64761854e3cfdb86",
+  "finding_text_md5": "01a5cf931a09ead61984e75329c4f2a9",
+  "detail_text": "Specifically, The Medical Assistant state-d that the filter on the Laminar Flow Hood is periodically changed. However, there is no documented evidence ofthis activity. In addition, the temperature of the manufactw'ing/processing room is not monitored.",
+  "detail_text_ko": "구체적으로, Medical Assistant는 층류 후드의 필터를 주기적으로 교체한다고 진술했다. 그러나 이 활동을 뒷받침하는 문서 증거가 없다. 또한 제조/가공실의 온도를 모니터링하지 않는다.",
+  "expected_detail_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

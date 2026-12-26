@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-25",
+ "measured_on": "2026-12-26",
  "window_days": 60,
  "totals": {
-  "items": 542
+  "items": 538
  },
  "by_source": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "v": "MFDS",
-   "c": 85
+   "c": 86
   },
   {
    "v": "Federal Register",
@@ -20,11 +20,11 @@
   },
   {
    "v": "ECA Academy",
-   "c": 68
+   "c": 65
   },
   {
    "v": "EMA",
-   "c": 57
+   "c": 54
   },
   {
    "v": "WHO",
@@ -35,12 +35,12 @@
    "c": 21
   },
   {
-   "v": "MHRA Inspectorate",
-   "c": 20
+   "v": "Health Canada",
+   "c": 19
   },
   {
-   "v": "Health Canada",
-   "c": 17
+   "v": "MHRA Inspectorate",
+   "c": 19
   },
   {
    "v": "PIC/S",
@@ -48,6 +48,13 @@
   }
  ],
  "items": [
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-24",
+   "title": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16061"
+  },
   {
    "source": "MFDS",
    "source_kind": "guidance-internal",
@@ -61,6 +68,13 @@
    "published_date": "2026-12-23",
    "title": "Determination That VELTASSA (Patiromer) Powder for Oral Suspension, Equivalent to 25.2 Grams, Was Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
    "official_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26195/determination-that-veltassa-patiromer-powder-for-oral-suspension-equivalent-to-252-grams-was-not"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-23",
+   "title": "[HC] Health Canada warns about contaminated unauthorized injectable drugs seized from TGM Pure Peptides",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-contaminated-unauthorized-injectable-drugs-seized-tgm-pure"
   },
   {
    "source": "MFDS",
@@ -250,6 +264,13 @@
    "published_date": "2026-12-18",
    "title": "EMA business hours over holiday period",
    "official_url": "https://www.ema.europa.eu/en/news/ema-business-hours-over-holiday-period-3"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-18",
+   "title": "[HC] TheraTears Lubricant Eye Drops recalled due to risk of infection",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/theratears-lubricant-eye-drops-recalled-due-risk-infection"
   },
   {
    "source": "MFDS",
@@ -3792,55 +3813,6 @@
    "published_date": "2026-10-27",
    "title": "Macleods’s Primaquine pediatric products prequalified",
    "official_url": "https://extranet.who.int/prequal/news/macleodss-primaquine-pediatric-products-prequalified"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-26",
-   "title": "EMA and CMDh Expand List of Nitrosamine Limits",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-and-cmdh-expand-list-of-nitrosamine-limits"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-26",
-   "title": "Inadequate Supplier Oversight and missing Tests: Lessons from an FDA Warning Letter",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/inadequate-supplier-oversight-and-missing-tests-lessons-from-an-fda-warning-letter"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-26",
-   "title": "Survey Results on the Use of AI in Equipment Qualification",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/survey-results-on-the-use-of-ai-in-equipment-qualification"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-26",
-   "title": "Niraparib hard capsules 100 mg and film-coated tablets 100 mg product-specific bioequivalence guidance",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/niraparib-hard-capsules-100-mg-film-coated-tablets-100-mg-product-specific-bioequivalence-guidance_en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-26",
-   "title": "Raltegravir product-specific bioequivalence guidance 400 mg and 600 mg film-coated tablet, 25 and 100 mg chewable tablet, 100 mg granules for oral suspension",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/raltegravir-product-specific-bioequivalence-guidance-400-mg-600-mg-film-coated-tablet-25-100-mg-chewable-tablet-100-mg-granules-oral-suspension_en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-26",
-   "title": "Semaglutide tablet 1.5, 4, 9, 25 and 50 mg product-specific bioequivalence guidance",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/semaglutide-tablet-15-4-9-25-50-mg-product-specific-bioequivalence-guidance_en.pdf"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 2 Medicines Recall",
-   "published_date": "2026-10-26",
-   "title": "Class 2 Medicines Recall: Xeal Pharma, Clopidogrel Oral Liquids (all strengths), EL(26)A/43",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-xeal-pharma-clopidogrel-oral-liquids-all-strengths-el-26-a-slash-43"
   }
  ]
 }

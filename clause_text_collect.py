@@ -995,6 +995,42 @@ def _annex16_paras(paras: list[tuple[str, Line, bool]]) -> list[tuple[str, Line,
     return out
 
 
+#: [12-26] 용어 조항의 항목 머리말 — 공식 PDF 에서 굵은 글씨로 새 문단을 여는 말 그대로, 적힌 순서대로.
+#: PDF 글자에는 문단 사이 간격이 줄 간격과 비슷해 여러 용어가 한 문단으로 붙었다(Annex 15 는 가장 긴 문단이 3,397자였다).
+EU_ENTRY_HEADS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "annex11": ("Glossary", (
+        "Application:", "Bespoke/Customized computerised system:", "Commercial of the shelf software:", "IT Infrastructure:",
+        "Life cycle:", "Process owner:", "System owner:", "Third Party:")),
+    "annex15": ("12", (
+        "Bracketing approach.", "Change Control.", "Cleaning Validation.", "Cleaning verification.", "Concurrent Validation.",
+        "Continuous process verification.", "Control Strategy.", "Critical process parameter (CPP).",
+        "Critical quality attribute (CQA).", "Design qualification (DQ).", "Design Space.", "Installation Qualification (IQ).",
+        "Knowledge management.", "Lifecycle.", "Ongoing Process Verification (also known as continued process verification).",
+        "Operational Qualification (OQ).", "Performance Qualification (PQ).", "Process Validation.", "Product realisation.",
+        "Prospective Validation.", "Quality by design.", "Quality risk management.", "Simulated agents.", "State of control.",
+        "Traditional approach.", "Worst Case.", "User requirements Specification (URS).")),
+    "annex16": ("5", (
+        "Certification of the finished product batch.", "Confirmation (Confirm and confirmed have equivalent meanings).",
+        "Finished product batch.", "Importer.", "Qualified Person (QP).")),
+}
+
+
+def split_entries(text: str, heads: tuple[str, ...]) -> str:
+    """용어 조항을 항목마다 한 문단으로. 글자는 그대로 두고 문단 나눔만 바꾼다(쪽이 넘어가며 갈라진 한 항목은 잇는다).
+
+    머리말을 적힌 순서대로 못 찾으면 원문이 개정된 것이다 — 짐작으로 자르지 않고 멈춘다."""
+    flat = text.replace("\n\n", " ")
+    cuts, at = [], 0
+    for head in heads:
+        found = re.search(r"(?:^|(?<= ))" + re.escape(head) + " ", flat[at:])
+        if not found:
+            raise ValueError(f"용어 머리말을 못 찾음: {head}")
+        cuts.append(at + found.start())
+        at += found.end()
+    parts = [flat[a:b].strip() for a, b in zip([0, *cuts], [*cuts, len(flat)])]
+    return "\n\n".join(p for p in parts if p)
+
+
 def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any]:
     docs, clauses, report = [], [], []
     for spec in specs:
@@ -1125,6 +1161,10 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
                 c["notes"] = keep
         if a2_part_b:
             res["clauses"] = res["clauses"] + a2_part_b
+        if source == "eu_gmp" and key in EU_ENTRY_HEADS:
+            number, heads = EU_ENTRY_HEADS[key]
+            [entry_clause] = [c for c in res["clauses"] if c["number"] == number]
+            entry_clause["text"] = split_entries(entry_clause["text"], heads)
         front_tables: list[dict[str, Any]] = []
         if a2_table:
             import fitz

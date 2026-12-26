@@ -83,6 +83,13 @@ class TimingRefreshTest(unittest.TestCase):
         self.assertIn(f"SHARDS: '{total}'", refresh)
         self.assertIn(f"PROCS: '{procs}'", refresh)
 
+    def test_weekly_refresh_installs_requirements_before_ci_shard(self):
+        # ci_shard.py 는 ci_network_guard 를 거쳐 requests 를 불러온다.
+        refresh = (ROOT / ".github" / "workflows" / "grm-ci-shard-timings.yml").read_text(encoding="utf-8")
+        install = refresh.find("run: pip install -r requirements.txt")
+        self.assertGreater(install, 0)
+        self.assertLess(install, refresh.index("python ci_shard.py"))
+
     def test_every_shard_index_is_in_the_matrix(self):
         """`--total N` 이면 matrix 에 0..N-1 이 빠짐없이 있어야 한다 — 하나라도 빠지면 그 시험들이 조용히 안 돈다."""
         ci = (ROOT / ".github" / "workflows" / "grm-ci.yml").read_text(encoding="utf-8")

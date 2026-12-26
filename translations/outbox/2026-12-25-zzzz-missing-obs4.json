@@ -1,0 +1,30 @@
+[
+  {
+    "finding_id": "finding-75b348ac79a480d141dab8f6",
+    "finding_text": "SOP# 3.020 entitled, \"Cleaning and Maintenance of the Clean Room Facility\" (Effective date: 11/9/15) does not identify the contact time used for various disinfectants including [redacted] and [redacted].",
+    "finding_text_ko": "SOP# 3.020 \"청정실 시설의 세척 및 유지관리\"(발효일: 11/9/15)는 [redacted]와 [redacted]를 포함한 여러 소독제에 사용하는 접촉 시간을 명시하지 않는다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "finding_id": "finding-441c4ac5cfefbf009e3347ea",
+    "finding_text": "The responsibilities and procedures, applicable to the quality control unit are not in writing and fully followed.",
+    "finding_text_ko": "품질관리 부서에 적용되는 책임과 절차가 문서화되어 있지 않고 완전히 준수되지 않는다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "finding_id": "finding-680a76b7d29ddad6fdc20c77",
+    "finding_text": "Reprocessing was performed without the review and approval of the quality control unit.",
+    "finding_text_ko": "품질관리 부서의 검토와 승인 없이 재가공을 수행했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "finding_id": "finding-1c5799ef8e5cb7abdde98e83",
+    "finding_text": "You did not adequately evaluate and qualify your contract testing laboratory.",
+    "finding_text_ko": "귀사는 위탁 시험실에 대한 평가와 적격성평가를 적절히 수행하지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+  }
+]

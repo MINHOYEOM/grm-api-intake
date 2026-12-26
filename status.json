@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T03:03:36Z",
+ "generated_at": "2026-12-26T03:53:36Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51892142248,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T03:44:15Z",
+    "updatedAt": "2026-12-26T03:52:42Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2700)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51892142248"
+   },
+   {
+    "databaseId": 51890094082,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-26T03:24:56Z",
+    "updatedAt": "2026-12-26T03:30:18Z",
+    "headBranch": "automation/news-auto-51889958187",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51890094082"
+   },
+   {
     "databaseId": 51886908069,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2697)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51884506841"
-   },
-   {
-    "databaseId": 51882174398,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T02:11:20Z",
-    "updatedAt": "2026-12-26T02:19:00Z",
-    "headBranch": "automation/findings-facets-auto-51881426376",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51882174398"
-   },
-   {
-    "databaseId": 51881388534,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T02:04:07Z",
-    "updatedAt": "2026-12-26T02:12:58Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2693)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51881388534"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51893024024,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-26T03:52:44Z",
+    "updatedAt": "2026-12-26T03:53:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51893024024"
+   },
+   {
     "databaseId": 51887674585,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51880551636"
-   },
-   {
-    "databaseId": 51850653131,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-25T21:28:56Z",
-    "updatedAt": "2026-12-25T21:29:20Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51850653131"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51892819751,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-26T03:50:46Z",
+    "updatedAt": "2026-12-26T03:51:40Z",
+    "headBranch": "main",
+    "displayTitle": "국문 반영: 빠졌던 경고서한 지적 11건, 역할 표기 12건, 옛 483 구체 내용 505건 (#2702)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51892819751"
+   },
    {
     "databaseId": 51876785474,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "483: 빠진 관찰 62건의 표제·상세 국문 (입력 PR 적용 뒤에 합침) (#2639)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51875737744"
-   },
-   {
-    "databaseId": 51875144323,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T01:06:25Z",
-    "updatedAt": "2026-12-26T01:07:04Z",
-    "headBranch": "main",
-    "displayTitle": "data(483): 새로 갈라낸 관찰 2건과 앞 관찰 1건의 국문 (#2633)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51875144323"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

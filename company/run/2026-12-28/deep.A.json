@@ -1,0 +1,86 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-28",
+ "shard": "A",
+ "items": {
+  "137530cbc9e1": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 211.84(a)",
+      "original": "1. Your firm failed to withhold from use each lot of components, drug product containers, and closures until the lot had been sampled, tested, or examined, as appropriate, and released for use by the quality control unit (21 CFR 211.84(a)). You failed to adequately test and examine components, including ethanol and glycerin, used in the manufacture of your over-the-counter (OTC) drug products. You also relied on your component suppliers’ certificates of analysis (COAs) without conducting your own testing or establishing the reliability of your component suppliers’ testing at appropriate intervals.",
+      "description": "회사는 구성성분·의약품 용기·마개의 각 로트를 시료채취·시험·검사하고 품질관리부서가 사용을 승인할 때까지 사용하지 못하도록 보류하지 않았다(21 CFR 211.84(a)). 회사는 일반의약품 제조에 쓴 에탄올과 글리세린 등 구성성분을 적절히 시험·검사하지 않았다. 또한 공급업체의 시험성적서(COA)에 의존하면서 자체 시험을 하지 않았고, 공급업체 시험의 신뢰성을 적절한 주기로 확인하지도 않았다.",
+      "risk": "시험하지 않은 구성성분이 일반의약품 제조에 쓰여 품질 보증 근거가 공급업체 시험성적서뿐이다(위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.84(a)",
+      "original": "However, you did not determine if this ethyl alcohol met appropriate quantitative limits for organic impurities, including methanol. You accepted this lot of ethyl alcohol using a supplier COA that lacked any analysis for impurities. The use of ethyl alcohol contaminated with methanol has resulted in various lethal poisoning incidents in humans worldwide.",
+      "description": "그러나 회사는 이 에틸알코올이 메탄올을 포함한 유기 불순물의 적절한 정량 한도에 부합하는지 확인하지 않았다. 회사는 불순물 분석이 전혀 없는 공급업체 시험성적서로 이 에틸알코올 로트를 인수했다. 메탄올에 오염된 에틸알코올의 사용은 전 세계에서 사람의 치명적인 중독 사고를 여러 차례 일으켰다.",
+      "risk": "불순물 분석이 없는 시험성적서로 인수한 에틸알코올의 메탄올 한도를 확인하지 못한 채 제조에 쓰였다(위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.84(a)",
+      "original": "Glycerin You accepted and used glycerin in the manufacture of your OTC drug products without conducting specific identity testing for diethylene glycol (b)(4) ethylene glycol (EG) prior to release and use in manufacturing. Instead, you relied on the supplier’s COA for these results without appropriate testing for DEG/EG. Moreover, you accepted these results without establishing the reliability of your supplier’s testing at appropriate intervals. The use of ingredients contaminated with DEG or EG has resulted in various lethal poisoning incidents in humans worldwide.",
+      "description": "회사는 글리세린을 인수해 일반의약품 제조에 사용하면서, 출고·제조 사용 전에 디에틸렌글리콜 [가림] 에틸렌글리콜(EG)에 대한 특정 확인시험을 하지 않았다. 대신 회사는 DEG/EG에 대한 적절한 시험 없이 이 결과를 공급업체 시험성적서에 의존했다. 더구나 공급업체 시험의 신뢰성을 적절한 주기로 확인하지 않은 채 그 결과를 받아들였다. DEG 또는 EG에 오염된 원료의 사용은 전 세계에서 사람의 치명적인 중독 사고를 여러 차례 일으켰다.",
+      "risk": "DEG/EG 시험 없이 공급업체 시험성적서만으로 글리세린을 사용했다(위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "2. Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192). Stability Assay Failures Your firm failed to conduct adequate investigations into out-of-specification (OOS) stability results.",
+      "description": "회사는 배치 또는 그 구성성분이 규격을 충족하지 못하거나 설명되지 않는 불일치가 있을 때, 그 배치가 이미 출하되었는지와 관계없이 철저히 조사하지 않았다(21 CFR 211.192). 안정성 분석 실패: 회사는 기준일탈(OOS) 안정성 시험 결과를 적절히 조사하지 않았다.",
+      "risk": "안정성 시험 기준일탈(OOS) 결과의 원인과 영향 배치가 규명되지 않았다(위반 2)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "From July 2024 through May 2026, your firm identified numerous microbiological recoveries of Ralstonia pickettii, a Gram-negative, biofilm-forming organism, from your water system. During this period, your water system, in several incidents, also exceeded your action limit for microbiological content. Despite these objectionable recoveries, your firm failed to adequately trend microbiological data, investigate the root cause of the recurring contamination, and assess the need for appropriate corrective actions, including sanitization of the (b)(4) system.",
+      "description": "2024년 7월부터 2026년 5월까지 회사는 용수 시스템에서 그람음성 바이오필름 형성 균인 Ralstonia pickettii가 반복해서 검출된 것을 확인했다. 같은 기간 용수 시스템은 여러 차례 미생물 조치한계를 초과하기도 했다. 이처럼 허용할 수 없는(objectionable) 미생물이 검출되었는데도 회사는 미생물 데이터를 적절히 추이 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며, [가림] 시스템의 소독을 포함한 적절한 시정 조치의 필요성을 평가하지 않았다.",
+      "risk": "용수 시스템의 Ralstonia pickettii 반복 검출에 원인 조사와 시정 조치가 없었다(위반 2)."
+     },
+     {
+      "citation": "21 CFR 211.22",
+      "original": "3. Your firm’s quality unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22). Your quality unit (QU) lacked adequate control over your OTC drug product manufacturing operations and failed to ensure that you had adequate procedures. For example, your QU failed to ensure: Establishment of appropriate written procedures for production and process controls, including adequate process validation following significant manufacturing changes (21 CFR 211.100(a)). Use of adequate laboratory control mechanisms (e.g., microbiological method suitability and system suitability controls for analytical testing) (21 CFR 211.160(a)). Establishment of an adequate ongoing stability program (21 CFR 211.166(a)).",
+      "description": "회사의 품질부서는 제조된 의약품이 CGMP를 준수하고 확인(identity)·함량(strength)·품질(quality)·순도(purity)의 정해진 규격을 충족하도록 보증할 책임을 이행하지 못했다(21 CFR 211.22). 품질부서는 일반의약품 제조 작업을 적절히 통제하지 못했고 적절한 절차가 갖춰지도록 보증하지 못했다. 예를 들어 품질부서는 다음을 보증하지 못했다. 중대한 제조 변경 뒤의 적절한 공정 밸리데이션을 포함한 생산·공정관리 서면 절차의 수립(21 CFR 211.100(a)). 적절한 시험실 관리 수단(예: 미생물 시험법 적합성 및 분석 시험의 시스템 적합성 관리)의 사용(21 CFR 211.160(a)). 적절한 지속적 안정성 프로그램의 수립(21 CFR 211.166(a)).",
+      "risk": "품질부서가 생산 절차·시험실 관리·안정성 프로그램을 통제하지 못했다(위반 3)."
+     }
+    ],
+    "fda_evaluation": "FDA는 2026-07-13 회사가 낸 Form 483 회신을 검토했다. 위반 1에서 회사는 제3자 계약 시험실에서 DEG/EG와 메탄올을 시험하고 각 성분의 특정 확인시험을 자체 수행하겠다고 약속했다. FDA는 이 회신이 부적절하다고 평가했다(위반 1). FDA는 회사가 CGMP 결함의 범위와 영향, 이미 출하된 제품에 미칠 영향을 충분히 다루지 않았다고 적었다(위반 1). FDA는 회사가 유통기한 내 글리세린·에틸알코올 전 로트를 평가에 포함하는지 다루지 않았다고 적었다(위반 1). FDA는 출하된 제품에 쓰인 글리세린·에틸알코올 로트의 위험평가가 없다고 적었다(위반 1). FDA는 회사가 에틸알코올 보관시료를 유해 불순물 시험에 쓸지 다루지 않았다고 적었다(위반 1). 위반 2에서 회사는 기준일탈(OOS) 조사 절차를 더 철저한 조사를 요구하도록 개정하고 기존 모니터링·관리 절차를 설명했다. FDA는 이 회신이 부적절하다고 평가했다(위반 2). FDA는 회사가 기준일탈 조사 실패의 범위와 영향을 평가했음을 입증하지 못했다고 적었다(위반 2). FDA는 허용할 수 없는(objectionable) 미생물의 반복 검출 위험을 다루지 않았고 반복 오염을 해결할 시정 조치도 제시하지 않았다고 적었다(위반 2). 위반 3에서 회사는 안정성 챔버와 미생물 시험법의 밸리데이션 시작, 적합성 절차 개정을 약속했다. FDA는 이 회신이 부적절하다고 평가했다(위반 3). FDA는 회사가 품질부서에 제조·시험실 운영에 걸친 결함을 찾아 해결할 권한·자원·감독이 있음을 입증하지 못했다고 적었다(위반 3).",
+    "required_remediation": {
+     "deadline": "서한 수령 후 15영업일 이내 서면 회신(CDER-OC-OMQ-Communications@fda.hhs.gov, 회신에 FEI 1012915 표기). 위반 1의 DEG/EG 시험 결과는 서한일로부터 30일 이내에 제출 약속",
+     "items": [
+      "고위험 구성성분 전 로트의 보관시료로 DEG·EG 시험을 하고 결과를 서한일로부터 30일 이내에 제출하겠다는 약속. 보관시료가 없으면 해당 완제의약품 배치 전체의 보관시료를 DEG·EG 시험(위반 1)",
+      "DEG·EG 오염 위험이 있는 성분(글리세린 포함)을 함유하고 유통기한 내인 의약품의 전체 위험평가(위반 1)",
+      "해당 성분 로트와 관련 의약품의 안전성을 판단하는 즉각적 조치. 오염 로트의 고객 통지·회수 포함(위반 1)",
+      "공급망을 보호하는 추가 시정 및 예방조치(CAPA). 모든 입고 원료 로트가 적격 제조업체 제품이고 안전하지 않은 불순물이 없도록 하는 조치 포함(위반 1)",
+      "성분 로트별로 확인·함량·품질·순도 규격 적합성을 어떻게 시험할지의 설명. 공급업체 시험성적서를 받아들이려면 최초 밸리데이션과 주기적 재밸리데이션으로 신뢰성을 확립하는 방법. 입고 성분 로트마다 최소 한 가지 특정 확인시험을 항상 수행하겠다는 약속(위반 1)",
+      "고위험 성분의 입고 로트 합부 판정에 쓰는 화학 품질관리 규격(위반 1)",
+      "성분·용기·마개의 모든 공급업체가 적격인지, 유통기한 또는 재시험일이 적절히 지정됐는지 판단하는 포괄적·독립적 물질 시스템 검토(위반 1)",
+      "의약품을 시험하는 위탁 시설의 적격성평가·감독 프로그램 요약(위반 1)",
+      "모든 성분 시험으로 각 성분 제조업체 시험성적서의 신뢰성을 평가한 결과 요약과 이 시험성적서 밸리데이션 프로그램의 표준작업절차서(SOP)(위반 1)",
+      "최근 3년간 무효 처리된 모든 기준일탈(OOS) 결과(공정 중·출하·안정성 시험 포함)의 소급 독립 검토와 결과 보고서(위반 2)",
+      "기준일탈 및 한도이탈 결과 조사 시스템의 포괄적 검토·개선 계획. 품질부서의 시험실 조사 감독, 시험실 관리 부적합 경향의 식별, 시험실 편차 원인의 해소, 시험실 원인을 확정하지 못할 때 제조 원인의 철저한 조사 개시, 조사와 시정 및 예방조치의 적절한 범위 설정, 개정된 기준일탈 조사 절차, 한도이탈 결과 처리 시스템의 유사한 검토·개선을 포함(위반 2)",
+      "관찰된 [가림] 실패가 현재 미국에 유통 중이거나 유통기한 내인 모든 의약품 로트의 품질에 미치는 영향의 상세 위험평가와 그에 따른 조치(고객 통지·회수 등)(위반 2)",
+      "품질부서가 효과적으로 기능하도록 권한과 자원을 부여하는 포괄적 평가·개선 계획. 절차의 견고성·적절성 판단, 모든 운영에 걸친 독립적 품질부서 감독, 품질부서 판정 전 각 배치와 관련 정보의 완전한 최종 검토, 조사의 감독·승인과 기타 품질부서 업무 수행, 경영진이 품질보증을 어떻게 지원할지의 설명을 포함(위반 3)",
+      "제품 수명주기 동안의 관리 상태를 보증하는 밸리데이션 프로그램과 관련 절차의 상세 요약. 공정성능적격성평가, 배치 내·배치 간 변동의 지속 모니터링, 설비·시설 적격성평가 프로그램 설명 포함(위반 3)",
+      "시험실의 관행·절차·방법·설비·문서화·감독·분석자 역량의 포괄적 평가와, 그에 근거한 시험실 시스템 개선·효과 평가 계획(위반 3)",
+      "안정성 프로그램의 적절성을 확보하는 포괄적 평가와 시정 및 예방조치 계획. 안정성 지표 시험법, 출하 전 시판 용기·마개 시스템으로 한 안정성 시험, 매년 제품별 대표 배치를 추가하는 지속 프로그램, 시점별 시험 항목의 상세 정의, 이 요소들을 설명하는 모든 절차를 포함(위반 3)"
+     ]
+    },
+    "administrative_risks": "FDA는 해결되지 않은 위반이 다른 연방 기관의 계약 수주를 막을 수 있다고 적었다. FDA는 위반을 해결하지 않으면 수출증명서 발급을 보류할 수 있다고 적었다. FDA는 회사를 제조업체로 적은 신규 신청이나 보충 신청의 승인을 위반이 완전히 해결되고 CGMP 준수를 확인할 때까지 보류할 수 있다고 적었다. FDA는 시정 조치 완료를 확인하려고 재실사를 할 수 있다고 적었다."
+   },
+   "violations_ko": [
+    {
+     "number": "1",
+     "statement_ko": "회사는 구성성분·의약품 용기·마개의 각 로트를 시료채취·시험 또는 적절히 검사하고 품질관리부서가 사용을 승인할 때까지 사용하지 못하도록 보류하지 않았다 (21 CFR 211.84(a))."
+    },
+    {
+     "number": "2",
+     "statement_ko": "회사는 배치 또는 그 구성성분이 규격을 충족하지 못하거나 설명되지 않는 불일치가 있을 때, 그 배치가 이미 출하되었는지와 관계없이 철저히 조사하지 않았다 (21 CFR 211.192)."
+    },
+    {
+     "number": "3",
+     "statement_ko": "회사의 품질부서는 제조된 의약품이 CGMP를 준수하고 확인(identity)·함량(strength)·품질(quality)·순도(purity)의 정해진 규격을 충족하도록 보증할 책임을 이행하지 못했다 (21 CFR 211.22)."
+    }
+   ]
+  }
+ }
+}

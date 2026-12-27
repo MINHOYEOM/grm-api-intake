@@ -1,16 +1,18 @@
 {
  "schema_version": "grm-web-card/v1",
  "brief": {
-  "run_date_kst": "2026-12-24",
-  "window": "2026-12-17 ~ 2026-12-24",
-  "publish_date": "2026-12-24",
+  "run_date_kst": "2026-12-28",
+  "window": "2026-12-21 ~ 2026-12-28",
+  "publish_date": "2026-12-28",
   "agencies": [
+   "EU",
    "FDA",
    "ECA",
    "ISPE",
    "EMA",
    "WHO",
-   "MFDS"
+   "MFDS",
+   "Health Canada"
   ],
   "categories": [
    "Other",
@@ -19,11 +21,11 @@
   ],
   "tldr": [],
   "coverage": {
-   "intake_total": 96,
-   "rendered": 72,
+   "intake_total": 114,
+   "rendered": 86,
    "evidence": {
-    "A": 33,
-    "B": 39,
+    "A": 49,
+    "B": 37,
     "C": 0
    }
   },
@@ -31,8 +33,81 @@
  },
  "cards": [
   {
-   "id": "fda483-197442",
+   "id": "189945",
    "render_order": 0,
+   "group": "글로벌",
+   "group_label": "💊 합성의약품",
+   "agency": "EU",
+   "card_type": "EU GMP 비준수",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "GMP 비준수",
+   "headline_target": "Lincoln Pharmaceuticals Limited",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-10-20"
+    },
+    {
+     "label": "문서번호",
+     "value": "189945"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Lincoln Pharmaceuticals Limited (India)"
+    },
+    {
+     "label": "발행기관(NCA)",
+     "value": "Hungary"
+    },
+    {
+     "label": "제품범위",
+     "value": "Human Medicinal Products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Critical observations: 1.",
+     "translation": ""
+    },
+    {
+     "original": "• Observations related the maintenance and cleanness - Several doors were damaged, with peeling paint, for example at FF011A (no toxical risk assessment prepared for the paintings of the doors).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "eu_gmp_ncr_statement",
+    "authority_country": "Hungary",
+    "product_scope": "Human Medicinal Products",
+    "operations": "1 NON-COMPLIANT MANUFACTURING OPERATIONS 1.2 Non-sterile products 1.2.1 Non-sterile products (processing operations for the following dosage forms) 1.2.1.1 Capsules, hard shell 1.2.1.6 Liquids for internal use 1.2.1.11 Semi-solids 1.2.1.13 Tablets 1.5 Packaging 1.5.1 Primary Packaging 1.5.1.1 Capsules, hard shell 1.5.1.6 Liquids for internal use 1.5.1.11 Semi-solids 1.5.1.13 Tablets 1.5.2 Secondary packaging 1.6 Quality control testing 1.6.2 Microbiological: non-sterility 1.6.3 Chemical/Physical",
+    "nature": "Critical observations: 1. • Observations related the maintenance and cleanness - Several doors were damaged, with peeling paint, for example at FF011A (no toxical risk assessment prepared for the paintings of the doors). In general: use of enamel painted surfaces is not advised in clean areas. - In Tank storage area the wall was damaged. - In room External Manufacturing -02 there were traces of paint and silicone on the wall, the grill did not fit properly against the wall. There was a rust spot on the mixing shaft. - There were large number of damaged wall panels in the corridors of the manufacturing areas. - Some pass box doors were hard to close. Especially the door of pass box LPL2/CAP/SPB/002 could not close properly. - The wheels of Bowl-01 were dusty in the Granulation room 2. - In GF 085 Punch Room some of the tools were dirty; paint was flaking off open-end wrench, the plastic handle of the ratchet wrench was shedding. - There was a separate scrap area, but the scrap was not stored there. - Wash room GF05 lacked ventilation, the high humidity caused the sink cabinet to rot. - In FF046 Washing area the mops were not lint free. The floor of the room was damaged. The silicone used for fixing the panel shed particles. - In room FF-045 the wall was damaged – there were no lint free mops stored in the room. - There were dirty footprints in the corridor in the ointment area. Workers did not wear socks. - In the F-05 Wash utensils room the wheels of the cleaning cart was dirty, moreover it was still contained the used washing fluids. - There were no hand washing possibilities in the sampling booths. - No hand-washing facilities were provided upon entering the oral liquid production area. - In F-04 and F141 air lock the shoes for D area were dusty. - There was a dirt streak on the top of the pass box in the oral liquid block in the filling area (Dolomol suspension 100 ml, BN:CN6009). - The material movement between the floors areas were through elevators. The floor of the Material Lift was damaged. The company failed to provide assessment of contamination risks related to the use of the elevators. - There was no interlock at the material entry passage. - The door of the Utility area was not closed properly. 2. • Weaknesses identified in the equipment cleaning validation: - For rinse sample MACO calculations, the volume of the rinsing liquid was not taken into consideration. - Only SS 316L surface type was considered for spike study; the company had other surface types (for example acrylic) in contact with products. - Chemical analysis (especially RS and unknown impurities) were not required for dirty hold time study. - The company failed to re-evaluate the selection of worst-case molecule for the cleaning validation in the Ointment Department in the light of new HBEL approach required by the EU regulation. - The presented continued cleaning process verification of the Clotrimazol cream did not take into consideration the change in requirements regarding cleaning validation (HBEL approach was also SOP requirement). This lead to a lack of valid cleaning validation. The company failed to establish a 100% cleaning control until the lack of cleaning validation could be solved. The product portfolio contained antimicrobal APIs, the uncontrolled use of which could lead to microbial resistance against the said APIs. Furthermore five major departures from GMP identified, detailed in the relevant inspection report those cannot be reported here due to space constraints.",
+    "action": "Recall of batches already released Critical observations could have effected the quality of products (risk of crosscontamination was also identified). Decision about recalls at the discretion of the NCAs. According to the information the company has not marketed any products in the EU market yet. The following products intended to supply the EU market: - Paracetamol 500 mg tablets, Gabapentin 100 mg capsules, Mupirocin 2.0% w/w ointment, Ondansetron 4 mg/5ml oral solution, Alendronate sodium 70 mg tablets, Allopurinol 100/200/300 mg tablets, Amitriptyline HCl 10/25/50/75 mg tablets, Celecoxib 100/200 mg capsules, Chlorthalidone 12.5/25/50 mg tablets, Clindamycin capsules 150/300 mg, Dicyclomine HCl 10/20 mg tablets, Doxepin HCl 10/25/50/75/100 mg capsules, Doxepin 3/6 mg tablets, Imipramine HCl 10/25/50/75 mg tablets, Leucoverin 5 mg tablets, Pioglitazone 15/30/45 mg tablets, Terazosin 1/2/5/10 mg tablets, Teamzepam USP 15/30 mg capsules. Prohibition of supply The NCPHP proposes halting of supplies, except those for vital treatment. Non-vital supplies are proposed to be halted. Suspension of clinical trials The NCPHP has no information about clinical trials with IMPs from the site"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://eudragmdp.ema.europa.eu/inspections/gmpc/searchGMPNonCompliance.do",
+    "official_url": "https://rfwixqqdljpmtjdlblct.supabase.co/storage/v1/object/public/eudragmdp-ncr/ncr/189945.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "fda483-197442",
+   "render_order": 1,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -124,7 +199,7 @@
   },
   {
    "id": "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
-   "render_order": 1,
+   "render_order": 2,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -185,7 +260,7 @@
   },
   {
    "id": "137530cbc9e1",
-   "render_order": 2,
+   "render_order": 3,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -259,7 +334,7 @@
   },
   {
    "id": "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
-   "render_order": 3,
+   "render_order": 4,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -320,7 +395,7 @@
   },
   {
    "id": "ia-66-40-SWITZERLAND-OPHTAPHARM-2026-12-22",
-   "render_order": 4,
+   "render_order": 5,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -381,7 +456,7 @@
   },
   {
    "id": "4b7c5f80a5e0",
-   "render_order": 5,
+   "render_order": 6,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -432,7 +507,7 @@
   },
   {
    "id": "73246849f97f",
-   "render_order": 6,
+   "render_order": 7,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -483,7 +558,7 @@
   },
   {
    "id": "ia-66-40-ISRAEL-PEERPHARM-2026-12-17",
-   "render_order": 7,
+   "render_order": 8,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -544,7 +619,7 @@
   },
   {
    "id": "ia-66-41-NETHERLANDS-POUCHALLIANCE-2026-12-16",
-   "render_order": 8,
+   "render_order": 9,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -573,72 +648,7 @@
     },
     {
      "label": "소재지",
-     "value": "B, Eendrachtstraat 1, Wormer, Noord-Holland NETHERLANDS"
-    },
-    {
-     "label": "제품범위",
-     "value": "Microdot Glucose Gel Tube"
-    }
-   ],
-   "quotes": [
-    {
-     "original": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be a new drug within the meaning of Section 201(p) without an approved New Drug Application (NDA).",
-     "translation": ""
-    },
-    {
-     "original": "[Unapproved New Drug, Section 505(a)]",
-     "translation": ""
-    }
-   ],
-   "evidence_basis": "Intake raw",
-   "key_facts": [],
-   "implication": "",
-   "checks": [],
-   "source_body_captured": true,
-   "merged_count": 1,
-   "merged_items": [],
-   "sources": {
-    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
-    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_190.html",
-    "official_is_pdf": false,
-    "link_check": {
-     "info": "pending",
-     "official": "pending"
-    }
-   }
-  },
-  {
-   "id": "ia-66-41-NETHERLANDS-POUCHALLIANCEBV-2026-12-16",
-   "render_order": 9,
-   "group": "글로벌",
-   "group_label": "▫️ 기타",
-   "agency": "FDA",
-   "card_type": "FDA 수입경보",
-   "category": "Other",
-   "modality": null,
-   "evidence_level": "A",
-   "signal_tier": 2,
-   "signal_label": "Med",
-   "type_tag": "FDA 수입경보",
-   "headline_target": "POUCH ALLIANCE B.V.",
-   "title_issue": "",
-   "summary": "",
-   "facts": [
-    {
-     "label": "등재일",
-     "value": "2026-12-16"
-    },
-    {
-     "label": "문서번호",
-     "value": "66-41"
-    },
-    {
-     "label": "제조소/업체",
-     "value": "POUCH ALLIANCE B.V."
-    },
-    {
-     "label": "소재지",
-     "value": "Egelskoog 9, Alkmaar, Noord-Holland NETHERLANDS"
+     "value": "B, Eendrachtstraat 1, Wormer, Noord-Holland NETHERLANDS / Egelskoog 9, Alkmaar, Noord-Holland NETHERLANDS"
     },
     {
      "label": "제품범위",
@@ -1037,8 +1047,122 @@
    }
   },
   {
-   "id": "2026-26195",
+   "id": "2026-26316",
    "render_order": 16,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Pharmacy Compounding Advisory Committee; Notice of Meeting;…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-28"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26316"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Pharmacy Compounding Advisory Committee; Notice of Meeting; Establishment of a P…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) announces a forthcoming public advisory committee meeting of the Pharmacy Compounding Advisory Committee (the Committee).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-21&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-28&per_page=100&order=newest&fields%5B%5D=abstract&fields%5B%5D=agencies&fields%5B%5D=document_number&fields%5B%5D=excerpts&fields%5B%5D=html_url&fields%5B%5D=pdf_url&fields%5B%5D=public_inspection_pdf_url&fields%5B%5D=publication_date&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=comments_close_on",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/28/2026-26316/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26324",
+   "render_order": 17,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Recommendations To Reduce the Risk of Transfusion-Transmitte…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-28"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-26324"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Recommendations To Reduce the Risk of Transfusion-Transmitted Malaria; Guidance…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or Agency) is announcing the availability of a final guidance titled \"Recommendations to Reduce the Risk of Transfusion-Transmitted Malaria.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-21&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-28&per_page=100&order=newest&fields%5B%5D=abstract&fields%5B%5D=agencies&fields%5B%5D=document_number&fields%5B%5D=excerpts&fields%5B%5D=html_url&fields%5B%5D=pdf_url&fields%5B%5D=public_inspection_pdf_url&fields%5B%5D=publication_date&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=comments_close_on",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/28/2026-26324/recommendations-to-reduce-the-risk-of-transfusion-transmitted-malaria-guidance-for-industry",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-26195",
+   "render_order": 18,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1095,7 +1219,7 @@
   },
   {
    "id": "2026-26226",
-   "render_order": 17,
+   "render_order": 19,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1152,7 +1276,7 @@
   },
   {
    "id": "0cdb6cf14367",
-   "render_order": 18,
+   "render_order": 20,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1162,7 +1286,7 @@
    "evidence_level": "B",
    "signal_tier": 1,
    "signal_label": "Low",
-   "type_tag": "CGMP",
+   "type_tag": null,
    "headline_target": "Vietnamus.store",
    "title_issue": "",
    "summary": "",
@@ -1225,7 +1349,7 @@
   },
   {
    "id": "3b1e9e4e493b",
-   "render_order": 19,
+   "render_order": 21,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1235,7 +1359,7 @@
    "evidence_level": "B",
    "signal_tier": 1,
    "signal_label": "Low",
-   "type_tag": "CGMP",
+   "type_tag": null,
    "headline_target": "USA Pain Relief Store / www.usapainreliefstore.com",
    "title_issue": "",
    "summary": "",
@@ -1298,7 +1422,7 @@
   },
   {
    "id": "5ae21e293a75",
-   "render_order": 20,
+   "render_order": 22,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1308,7 +1432,7 @@
    "evidence_level": "B",
    "signal_tier": 1,
    "signal_label": "Low",
-   "type_tag": "CGMP",
+   "type_tag": null,
    "headline_target": "Tramotabs / www.tramotabs.com",
    "title_issue": "",
    "summary": "",
@@ -1371,7 +1495,7 @@
   },
   {
    "id": "c3799306594e",
-   "render_order": 21,
+   "render_order": 23,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1381,7 +1505,7 @@
    "evidence_level": "B",
    "signal_tier": 1,
    "signal_label": "Low",
-   "type_tag": "CGMP",
+   "type_tag": null,
    "headline_target": "Dose4Cure / www.dose4cure.com",
    "title_issue": "",
    "summary": "",
@@ -1444,7 +1568,7 @@
   },
   {
    "id": "f93e13c468f9",
-   "render_order": 22,
+   "render_order": 24,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1454,7 +1578,7 @@
    "evidence_level": "B",
    "signal_tier": 1,
    "signal_label": "Low",
-   "type_tag": "CGMP",
+   "type_tag": null,
    "headline_target": "Community Med Store / www.communitymedstore.com",
    "title_issue": "",
    "summary": "",
@@ -1517,7 +1641,7 @@
   },
   {
    "id": "2026-25982",
-   "render_order": 23,
+   "render_order": 25,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1574,7 +1698,7 @@
   },
   {
    "id": "2026-26034",
-   "render_order": 24,
+   "render_order": 26,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1602,8 +1726,8 @@
      "value": "FDA"
     },
     {
-     "label": "주제",
-     "value": "Action Levels for Cadmium in Processed Food Intended for Babies and Young Childr…"
+     "label": "의견기한",
+     "value": "2027-02-22"
     }
    ],
    "quotes": [
@@ -1631,7 +1755,7 @@
   },
   {
    "id": "2026-26035",
-   "render_order": 25,
+   "render_order": 27,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1659,8 +1783,8 @@
      "value": "FDA"
     },
     {
-     "label": "주제",
-     "value": "Evaluating Test Methods in Over-the-Counter (OTC) Monographs for OTC Monograph D…"
+     "label": "의견기한",
+     "value": "2027-01-28"
     }
    ],
    "quotes": [
@@ -1688,7 +1812,7 @@
   },
   {
    "id": "2026-26036",
-   "render_order": 26,
+   "render_order": 28,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1745,7 +1869,7 @@
   },
   {
    "id": "2026-26038",
-   "render_order": 27,
+   "render_order": 29,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1773,8 +1897,8 @@
      "value": "FDA"
     },
     {
-     "label": "주제",
-     "value": "Advancing Consumer Choice Through Early, Efficient Sponsor Support Pilot Meeting…"
+     "label": "의견기한",
+     "value": "2027-02-05"
     }
    ],
    "quotes": [
@@ -1802,7 +1926,7 @@
   },
   {
    "id": "2026-26039",
-   "render_order": 28,
+   "render_order": 30,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1859,7 +1983,7 @@
   },
   {
    "id": "2026-26055",
-   "render_order": 29,
+   "render_order": 31,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1916,7 +2040,7 @@
   },
   {
    "id": "2026-26069",
-   "render_order": 30,
+   "render_order": 32,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1944,8 +2068,8 @@
      "value": "FDA"
     },
     {
-     "label": "주제",
-     "value": "Agency Information Collection Activities; Submission for Office of Management an…"
+     "label": "의견기한",
+     "value": "2027-01-21"
     }
    ],
    "quotes": [
@@ -1973,7 +2097,7 @@
   },
   {
    "id": "8a646223b75f",
-   "render_order": 31,
+   "render_order": 33,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2010,6 +2134,7 @@
    "key_facts": [],
    "implication": "",
    "checks": [],
+   "source_body_captured": true,
    "merged_count": 1,
    "merged_items": [],
    "sources": {
@@ -2024,7 +2149,7 @@
   },
   {
    "id": "0ab7dc6f19da",
-   "render_order": 32,
+   "render_order": 34,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2075,7 +2200,7 @@
   },
   {
    "id": "0adb7bef2c82",
-   "render_order": 33,
+   "render_order": 35,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2126,7 +2251,7 @@
   },
   {
    "id": "b2898be31c38",
-   "render_order": 34,
+   "render_order": 36,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2177,7 +2302,7 @@
   },
   {
    "id": "68dc149e081d",
-   "render_order": 35,
+   "render_order": 37,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2228,7 +2353,7 @@
   },
   {
    "id": "a7538a70a64e",
-   "render_order": 36,
+   "render_order": 38,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2279,7 +2404,7 @@
   },
   {
    "id": "c0224613d9ed",
-   "render_order": 37,
+   "render_order": 39,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2330,7 +2455,7 @@
   },
   {
    "id": "cd33f672c4a8",
-   "render_order": 38,
+   "render_order": 40,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2381,7 +2506,7 @@
   },
   {
    "id": "e2ca189ad69b",
-   "render_order": 39,
+   "render_order": 41,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2432,7 +2557,7 @@
   },
   {
    "id": "f7e35c5cc478",
-   "render_order": 40,
+   "render_order": 42,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2483,7 +2608,7 @@
   },
   {
    "id": "820f1611f022",
-   "render_order": 41,
+   "render_order": 43,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2520,6 +2645,7 @@
    "key_facts": [],
    "implication": "",
    "checks": [],
+   "source_body_captured": true,
    "merged_count": 1,
    "merged_items": [],
    "sources": {
@@ -2534,7 +2660,7 @@
   },
   {
    "id": "1e3f52c6c207",
-   "render_order": 42,
+   "render_order": 44,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2586,7 +2712,7 @@
   },
   {
    "id": "e1bc8ae2c04c",
-   "render_order": 43,
+   "render_order": 45,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2637,7 +2763,7 @@
   },
   {
    "id": "0a9fbb159183",
-   "render_order": 44,
+   "render_order": 46,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2688,7 +2814,7 @@
   },
   {
    "id": "20437f446ec8",
-   "render_order": 45,
+   "render_order": 47,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2740,7 +2866,7 @@
   },
   {
    "id": "e36b64db513b",
-   "render_order": 46,
+   "render_order": 48,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2792,7 +2918,7 @@
   },
   {
    "id": "fcb5c1c14b5e",
-   "render_order": 47,
+   "render_order": 49,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2844,7 +2970,7 @@
   },
   {
    "id": "c8112dee0554",
-   "render_order": 48,
+   "render_order": 50,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2895,7 +3021,7 @@
   },
   {
    "id": "e8c0c908e7e1",
-   "render_order": 49,
+   "render_order": 51,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2946,7 +3072,7 @@
   },
   {
    "id": "8418bfb0f08b",
-   "render_order": 50,
+   "render_order": 52,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -2997,7 +3123,7 @@
   },
   {
    "id": "gmpinspect-1QAVyxNrk5_",
-   "render_order": 51,
+   "render_order": 53,
    "group": "국내",
    "group_label": "GMP실사",
    "agency": "MFDS",
@@ -3053,8 +3179,350 @@
    }
   },
   {
+   "id": "gmpinspect-1QAbRjHVJCk",
+   "render_order": 54,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "Xellia Pharmaceuticals ApS",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAbRjHVJCk"
+    },
+    {
+     "label": "제조소",
+     "value": "Xellia Pharmaceuticals ApS"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-06-02~2026-06-04"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 없음 제조방법 비고 비무균-일반제제-발효 원료",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAbRjHVJCk",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "gmpinspect-1QAbRjHVKla",
+   "render_order": 55,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "Megafine Pharma (P) Ltd.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAbRjHVKla"
+    },
+    {
+     "label": "제조소",
+     "value": "Megafine Pharma (P) Ltd."
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-06-02~2026-06-04"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 없음 제조방법 비고 비무균-일반제제-합성 원료",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAbRjHVKla",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "gmpinspect-1QAbRjHVMF_",
+   "render_order": 56,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "Delta Synthetic Co., Ltd.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAbRjHVMF_"
+    },
+    {
+     "label": "제조소",
+     "value": "Delta Synthetic Co., Ltd."
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-06-09~2026-06-11"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 없음 제조방법 비고 비무균-일반제제-합성 원료",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAbRjHVMF_",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "gmpinspect-1QAbRjHVO26",
+   "render_order": 57,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "Adragos Pharma Maf S.A.S.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAbRjHVO26"
+    },
+    {
+     "label": "제조소",
+     "value": "Adragos Pharma Maf S.A.S."
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-06-16~2026-06-18"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 없음 제형 비고 무균-일반제제-주사제 완제",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAbRjHVO26",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "gmpinspect-1QAbRjHVP2e",
+   "render_order": 58,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "Dishman Carbogen Amcis Limited",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAbRjHVP2e"
+    },
+    {
+     "label": "제조소",
+     "value": "Dishman Carbogen Amcis Limited"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-06-16~2026-06-18"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 없음 제형 비고 비무균-일반제제-합성 원료",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAbRjHVP2e",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "gmpinspect-1QAbRjHVQyK",
+   "render_order": 59,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "LTS Lohmann Therapie-Systeme AG",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAbRjHVQyK"
+    },
+    {
+     "label": "제조소",
+     "value": "LTS Lohmann Therapie-Systeme AG"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-06-23~2026-06-25"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 없음 제형 비고 무균-일반제제-경피흡수제 완제",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAbRjHVQyK",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "admin-2026009236",
-   "render_order": 52,
+   "render_order": 60,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -3111,8 +3579,60 @@
    }
   },
   {
+   "id": "data0010-15328",
+   "render_order": 61,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0010-15328"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0010",
+    "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15328",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "data0011-16059",
-   "render_order": 53,
+   "render_order": 62,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3163,7 +3683,7 @@
   },
   {
    "id": "data0011-16053",
-   "render_order": 54,
+   "render_order": 63,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3213,8 +3733,60 @@
    }
   },
   {
+   "id": "data0011-16061",
+   "render_order": 64,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16061"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16061",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "data0011-16054",
-   "render_order": 55,
+   "render_order": 65,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3264,110 +3836,8 @@
    }
   },
   {
-   "id": "admrul-2100000290170",
-   "render_order": 56,
-   "group": "국내",
-   "group_label": "고시·개정법령",
-   "agency": "MFDS",
-   "card_type": "고시·개정법령",
-   "category": "Guidance",
-   "modality": null,
-   "evidence_level": "B",
-   "signal_tier": 2,
-   "signal_label": "Med",
-   "type_tag": "규정",
-   "headline_target": "식품·의약품분야 시험·검사기관 평가에 관한 규정",
-   "title_issue": "",
-   "summary": "",
-   "facts": [
-    {
-     "label": "발행일",
-     "value": "2026-12-22"
-    },
-    {
-     "label": "문서번호",
-     "value": "admrul-2100000290170"
-    },
-    {
-     "label": "발행기관",
-     "value": "MFDS"
-    },
-    {
-     "label": "주제",
-     "value": "식품·의약품분야 시험·검사기관 평가에 관한 규정"
-    }
-   ],
-   "quotes": [],
-   "evidence_basis": "공식 인덱스 + 보조 출처",
-   "key_facts": [],
-   "implication": "",
-   "checks": [],
-   "merged_count": 1,
-   "merged_items": [],
-   "sources": {
-    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290170&type=HTML&mobileYn=",
-    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290170&type=HTML&mobileYn=",
-    "official_is_pdf": false,
-    "link_check": {
-     "info": "pending",
-     "official": "pending"
-    }
-   }
-  },
-  {
-   "id": "data0005-15000",
-   "render_order": 57,
-   "group": "국내",
-   "group_label": "고시·개정법령",
-   "agency": "MFDS",
-   "card_type": "고시·개정법령",
-   "category": "Guidance",
-   "modality": null,
-   "evidence_level": "B",
-   "signal_tier": 2,
-   "signal_label": "Med",
-   "type_tag": "규정",
-   "headline_target": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」 고시 전문(제2026-92호, 2026.12.22.)",
-   "title_issue": "",
-   "summary": "",
-   "facts": [
-    {
-     "label": "발행일",
-     "value": "2026-12-22"
-    },
-    {
-     "label": "문서번호",
-     "value": "data0005-15000"
-    },
-    {
-     "label": "발행기관",
-     "value": "MFDS"
-    },
-    {
-     "label": "주제",
-     "value": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」 고시 전문(제2026-92호, 2026.12.22.)"
-    }
-   ],
-   "quotes": [],
-   "evidence_basis": "공식 인덱스 + 보조 출처",
-   "key_facts": [],
-   "implication": "",
-   "checks": [],
-   "merged_count": 1,
-   "merged_items": [],
-   "sources": {
-    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0005",
-    "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=15000",
-    "official_is_pdf": false,
-    "link_check": {
-     "info": "pending",
-     "official": "pending"
-    }
-   }
-  },
-  {
    "id": "data0008-15223",
-   "render_order": 58,
+   "render_order": 66,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3417,49 +3887,62 @@
    }
   },
   {
-   "id": "admrul-2100000289918",
-   "render_order": 59,
-   "group": "국내",
-   "group_label": "고시·개정법령",
+   "id": "recall-14b93266512a",
+   "render_order": 67,
+   "group": "Recall",
+   "group_label": null,
    "agency": "MFDS",
-   "card_type": "고시·개정법령",
-   "category": "Guidance",
-   "modality": null,
-   "evidence_level": "B",
-   "signal_tier": 2,
-   "signal_label": "Med",
-   "type_tag": "규정",
-   "headline_target": "임상시험용의약품 표시 등에 관한 규정",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "주식회사 월드허브",
    "title_issue": "",
    "summary": "",
    "facts": [
     {
      "label": "발행일",
-     "value": "2026-12-18"
+     "value": "2026-12-24"
     },
     {
      "label": "문서번호",
-     "value": "admrul-2100000289918"
+     "value": "recall-14b93266512a"
     },
     {
-     "label": "발행기관",
-     "value": "MFDS"
+     "label": "업체",
+     "value": "주식회사 월드허브"
     },
     {
-     "label": "주제",
-     "value": "임상시험용의약품 표시 등에 관한 규정"
+     "label": "제품",
+     "value": "월드유백피"
     }
    ],
-   "quotes": [],
-   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "quotes": [
+    {
+     "original": "관능 (성상) 부적합",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
    "key_facts": [],
    "implication": "",
    "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "200406872",
+    "std_cd": "8800668006404,8800668006411,8800668006428",
+    "bizrno": "5058140127"
+   },
+   "source_body_captured": true,
    "merged_count": 1,
    "merged_items": [],
    "sources": {
-    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289918&type=HTML&mobileYn=",
-    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289918&type=HTML&mobileYn=",
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
     "official_is_pdf": false,
     "link_check": {
      "info": "pending",
@@ -3468,49 +3951,65 @@
    }
   },
   {
-   "id": "admrul-2100000290218",
-   "render_order": 60,
-   "group": "국내",
-   "group_label": "고시·개정법령",
+   "id": "recall-c45366f311f2",
+   "render_order": 68,
+   "group": "Recall",
+   "group_label": null,
    "agency": "MFDS",
-   "card_type": "고시·개정법령",
-   "category": "Guidance",
-   "modality": null,
-   "evidence_level": "B",
-   "signal_tier": 2,
-   "signal_label": "Med",
-   "type_tag": "규정",
-   "headline_target": "희귀의약품 지정에 관한 규정",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "나눔제약주식회사 나눔곡기생 외 1품목",
    "title_issue": "",
    "summary": "",
    "facts": [
     {
      "label": "발행일",
-     "value": "2026-12-18"
+     "value": "2026-12-24"
     },
     {
      "label": "문서번호",
-     "value": "admrul-2100000290218"
+     "value": "recall-c45366f311f2"
     },
     {
-     "label": "발행기관",
-     "value": "MFDS"
+     "label": "업체",
+     "value": "나눔제약주식회사"
     },
     {
-     "label": "주제",
-     "value": "희귀의약품 지정에 관한 규정"
+     "label": "제품",
+     "value": "나눔곡기생 외 1품목"
     }
    ],
-   "quotes": [],
-   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "quotes": [
+    {
+     "original": "관능(성상) 부적합",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
    "key_facts": [],
    "implication": "",
    "checks": [],
-   "merged_count": 1,
-   "merged_items": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "201502016",
+    "std_cd": "8800610002805,8800610002812,8800610044706,8800610044713",
+    "bizrno": "5058176945"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "나눔곡기생",
+    "나눔매괴화"
+   ],
    "sources": {
-    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290218&type=HTML&mobileYn=",
-    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000290218&type=HTML&mobileYn=",
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
     "official_is_pdf": false,
     "link_check": {
      "info": "pending",
@@ -3520,7 +4019,7 @@
   },
   {
    "id": "recall-1dd3ec06e60a",
-   "render_order": 61,
+   "render_order": 69,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3585,8 +4084,72 @@
    }
   },
   {
+   "id": "recall-221c5aede11d",
+   "render_order": 70,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "씨케이(주)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-221c5aede11d"
+    },
+    {
+     "label": "업체",
+     "value": "씨케이(주) "
+    },
+    {
+     "label": "제품",
+     "value": "씨케이곡기생"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(성상)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "200701580",
+    "std_cd": "8800619002301,8800619002318,8800619002325,8800619002332",
+    "bizrno": "2048123491"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "recall-7d01cbdd39c1",
-   "render_order": 62,
+   "render_order": 71,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3649,7 +4212,7 @@
   },
   {
    "id": "recall-8600e40bae25",
-   "render_order": 63,
+   "render_order": 72,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3712,8 +4275,73 @@
    }
   },
   {
+   "id": "hc-83135",
+   "render_order": 73,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Advantage Solutions Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83135"
+    },
+    {
+     "label": "업체",
+     "value": "Advantage Solutions Inc."
+    },
+    {
+     "label": "제품",
+     "value": "TheraTears Lubricant Eye Drops (15 and 30 mL), DIN 02248854"
+    },
+    {
+     "label": "Class",
+     "value": "Type I"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Contamination",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "action": "Do not use the affected product. Return it to your local pharmacy for proper disposal.Consult a healthcare professional if you have used this product and experience signs of infection, such as eye pain, discharge, fever, or facial pain or pressure, or have other health concerns.Contact Medtech Products Inc. by calling 1-800-443-4908 or by email at medicalaffairs@prestigebrands.com if you have questions about this recall.Report any health product-related adverse reactions or complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/theratears-lubricant-eye-drops-recalled-due-risk-infection",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "D-0202-2027",
-   "render_order": 64,
+   "render_order": 74,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -3822,7 +4450,7 @@
   },
   {
    "id": "recall-cc2de001d346",
-   "render_order": 65,
+   "render_order": 75,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3884,8 +4512,276 @@
    }
   },
   {
+   "id": "hc-83161",
+   "render_order": 76,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Bayer Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83161"
+    },
+    {
+     "label": "업체",
+     "value": "Bayer Inc."
+    },
+    {
+     "label": "브랜드",
+     "value": "Tinactin"
+    },
+    {
+     "label": "제품",
+     "value": "Tinactin Powder"
+    },
+    {
+     "label": "Class",
+     "value": "Type III"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Packaging",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "ingredient": "Tolnaftate 1% w/w",
+    "dosage_form": "Powder",
+    "action": "Verify if your product is affected.Consult your healthcare provider prior to discontinuing use of the affected product, or for any health concerns.Contact the recalling firm if you have any questions about the recall.Report any health product related side effects to Health Canada.Report any other health product safety complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/tinactin-powder-affected-lot-may-be-missing-lot-number-and-expiry-date-label",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "hc-83180",
+   "render_order": 77,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Rhinoclear Nasal Care Solutions Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83180"
+    },
+    {
+     "label": "업체",
+     "value": "Rhinoclear Nasal Care Solutions Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Rhinorinse by Rhinoclear Nasal Care Solutions Inc."
+    },
+    {
+     "label": "Class",
+     "value": "Type II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Contamination",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "action": "Do not use the affected product. Return it to your local pharmacy for proper disposal.Seek medical attention if you or your child have used this product and are experiencing persistent or worsening symptoms, such as fevers, or facial pain or pressure. Consult a healthcare professional if you or your child have used this product and have health concerns.Contact Rhinoclear Nasal Care Solutions Inc. by email at solvetpharmacomplaints@avetlabs.com if you have questions about this recall.Report any health product-related side effects or complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "hc-83182",
+   "render_order": 78,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Linde Canada Inc",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83182"
+    },
+    {
+     "label": "업체",
+     "value": "Linde Canada Inc"
+    },
+    {
+     "label": "브랜드",
+     "value": "Nitrogen"
+    },
+    {
+     "label": "제품",
+     "value": "Nitrogen NF"
+    },
+    {
+     "label": "Class",
+     "value": "Type III"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Other",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "ingredient": "Nitrogen 99 %",
+    "dosage_form": "Gas",
+    "action": "Verify if your product is affected.Consult your healthcare provider prior to discontinuing use of the affected product, or for any health concerns.Contact the recalling firm if you have any questions about the recall.Report any health product related side effects to Health Canada.Report any other health product safety complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/nitrogen-nf-affected-lot-was-released-market-without-adequate-testing",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "hc-83178",
+   "render_order": 79,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "[HC] Health Canada warns about contaminated unauthorized inj…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83178"
+    },
+    {
+     "label": "업체",
+     "value": "미확인"
+    },
+    {
+     "label": "제품",
+     "value": "Unauthorized injectable peptides and non-peptide drugs"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Unauthorized product - Contamination",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "action": "If you have used an unauthorized drug and experience adverse effects or feel unwell, seek medical attention. If you develop redness, swelling, or pain at the injection site, fever, or chills, seek immediate medical attention, as these may be signs of a serious infection.Do not buy or use unauthorized health products. Authorized health products have an eight-digit Drug Identification Number (DIN) or Natural Product Number (NPN) on the label. You can also check whether a health product has been authorized for sale by searching Health Canada's Drug Product Database or Licensed Natural Health Products Database.Do not use drugs that are labelled with any variation of “For Research Use Only”. These are intended for lab use, not human use, and can be dangerous to your health.Use prescription drugs under the care of a healthcare professional and only buy prescription drugs from licensed pharmacies. Be aware of the risks of buying health products online.Dispose of unauthorized peptide products by following municipal or regional guidance for chemicals and other hazardous waste or take the product to your local pharmacy for proper disposal.Report any health product-related side effects or complaints to Health Canada. Your reports help identify potentially dangerous products and protect others from harm.Visit Health Canada’s webpage on peptides to learn more about peptides, their health risks, and steps you can take to protect yourself."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-contaminated-unauthorized-injectable-drugs-seized-tgm-pure",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "D-0198-2027",
-   "render_order": 66,
+   "render_order": 80,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -3994,7 +4890,7 @@
   },
   {
    "id": "D-0201-2027",
-   "render_order": 67,
+   "render_order": 81,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4100,7 +4996,7 @@
   },
   {
    "id": "D-0204-2027",
-   "render_order": 68,
+   "render_order": 82,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4210,7 +5106,7 @@
   },
   {
    "id": "D-0205-2027",
-   "render_order": 69,
+   "render_order": 83,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4316,7 +5212,7 @@
   },
   {
    "id": "D-0206-2027",
-   "render_order": 70,
+   "render_order": 84,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4426,7 +5322,7 @@
   },
   {
    "id": "D-0230-2027",
-   "render_order": 71,
+   "render_order": 85,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",

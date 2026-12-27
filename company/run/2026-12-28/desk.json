@@ -1,0 +1,1121 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-28",
+ "handoff_title": "OPEN GRM Routine Handoff 2026-12-28",
+ "handoff_ref": {
+  "date": "2026-12-28",
+  "sha256": "bac7e9863f386fe635b5ced2abe189ed733ec59267419406f31387e3a045c94e",
+  "rows": 114
+ },
+ "rows": [
+  {
+   "source": "EU GMP NCR (EudraGMDP)",
+   "document_id": "189945",
+   "web_card_id": "189945",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "FDA 483",
+   "document_id": "fda483-197442",
+   "web_card_id": "fda483-197442",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
+   "web_card_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
+   "web_card_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "137530cbc9e1",
+   "web_card_id": "137530cbc9e1",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-83135",
+   "web_card_id": "hc-83135",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026009236",
+   "web_card_id": "admin-2026009236",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1QAVyxNrk5_",
+   "web_card_id": "gmpinspect-1QAVyxNrk5_",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-14b93266512a",
+   "web_card_id": "recall-14b93266512a",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-1dd3ec06e60a",
+   "web_card_id": "recall-1dd3ec06e60a",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-221c5aede11d",
+   "web_card_id": "recall-221c5aede11d",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-7d01cbdd39c1",
+   "web_card_id": "recall-7d01cbdd39c1",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-8600e40bae25",
+   "web_card_id": "recall-8600e40bae25",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-96e39488e1c4",
+   "web_card_id": null,
+   "signal_tier": "Tier 3",
+   "merged_into": "MFDS::recall-1dd3ec06e60a",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-c45366f311f2",
+   "web_card_id": "recall-c45366f311f2",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-cc2de001d346",
+   "web_card_id": "recall-cc2de001d346",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-da1f5c49f268",
+   "web_card_id": null,
+   "signal_tier": "Tier 3",
+   "merged_into": "MFDS::recall-c45366f311f2",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0202-2027",
+   "web_card_id": "D-0202-2027",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0203-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 3",
+   "merged_into": "OpenFDA Recall::D-0202-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "4b7c5f80a5e0",
+   "web_card_id": "4b7c5f80a5e0",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "73246849f97f",
+   "web_card_id": "73246849f97f",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-40-ISRAEL-PEERPHARM-2026-12-17",
+   "web_card_id": "ia-66-40-ISRAEL-PEERPHARM-2026-12-17",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "해외 수입경보 — 싣지 않음"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-40-SWITZERLAND-OPHTAPHARM-2026-12-22",
+   "web_card_id": "ia-66-40-SWITZERLAND-OPHTAPHARM-2026-12-22",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "해외 수입경보 — 싣지 않음"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-41-BRAZIL-MCGSUPLEMENTOSALIMENTARESLTDA-2026-12-11",
+   "web_card_id": "ia-66-41-BRAZIL-MCGSUPLEMENTOSALIMENTARESLTDA-2026-12-11",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "해외 수입경보 — 싣지 않음"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-41-INDIA-MSHERBSFOREVER-2026-12-11",
+   "web_card_id": "ia-66-41-INDIA-MSHERBSFOREVER-2026-12-11",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "해외 수입경보 — 싣지 않음"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-41-NETHERLANDS-POUCHALLIANCE-2026-12-16",
+   "web_card_id": "ia-66-41-NETHERLANDS-POUCHALLIANCE-2026-12-16",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "해외 수입경보 — 싣지 않음"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-41-NETHERLANDS-POUCHALLIANCEBV-2026-12-16",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "FDA Import Alert::ia-66-41-NETHERLANDS-POUCHALLIANCE-2026-12-16",
+   "action": "skip",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-41-PAKISTAN-MARHABALABORATORIES-2026-12-16",
+   "web_card_id": "ia-66-41-PAKISTAN-MARHABALABORATORIES-2026-12-16",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "해외 수입경보 — 싣지 않음"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-41-VIETNAM-ROHTOMENTHOLATUMVIETNAM-2026-12-09",
+   "web_card_id": "ia-66-41-VIETNAM-ROHTOMENTHOLATUMVIETNAM-2026-12-09",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "해외 수입경보 — 싣지 않음"
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-83161",
+   "web_card_id": "hc-83161",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-83178",
+   "web_card_id": "hc-83178",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "온라인 무허가 판매 건 — 허가 제조소 아님"
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-83180",
+   "web_card_id": "hc-83180",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-83182",
+   "web_card_id": "hc-83182",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "85b5f2188b0f",
+   "web_card_id": "85b5f2188b0f",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "reflow",
+   "reason": "지난주(12-21) handoff 에 있던 행 재유입"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "e62f6bf61134",
+   "web_card_id": "e62f6bf61134",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "reflow",
+   "reason": "지난주(12-21) handoff 에 있던 행 재유입"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admrul-2100000290170",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "MFDS::data0008-15223",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0005-15000",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "MFDS::data0008-15223",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0008-15223",
+   "web_card_id": "data0008-15223",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0010-15328",
+   "web_card_id": "data0010-15328",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16053",
+   "web_card_id": "data0011-16053",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16059",
+   "web_card_id": "data0011-16059",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1QAbRjHVJCk",
+   "web_card_id": "gmpinspect-1QAbRjHVJCk",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1QAbRjHVKla",
+   "web_card_id": "gmpinspect-1QAbRjHVKla",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1QAbRjHVMF_",
+   "web_card_id": "gmpinspect-1QAbRjHVMF_",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1QAbRjHVO26",
+   "web_card_id": "gmpinspect-1QAbRjHVO26",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1QAbRjHVP2e",
+   "web_card_id": "gmpinspect-1QAbRjHVP2e",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1QAbRjHVQyK",
+   "web_card_id": "gmpinspect-1QAbRjHVQyK",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0198-2027",
+   "web_card_id": "D-0198-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0199-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0198-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0201-2027",
+   "web_card_id": "D-0201-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0204-2027",
+   "web_card_id": "D-0204-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0205-2027",
+   "web_card_id": "D-0205-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0206-2027",
+   "web_card_id": "D-0206-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0207-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0208-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0209-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0210-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0211-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0212-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0213-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0214-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0215-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0216-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0217-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0218-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0219-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0220-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0221-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0222-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0223-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0224-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0225-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0226-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0227-2027",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "OpenFDA Recall::D-0206-2027",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드를 따른다"
+  },
+  {
+   "source": "EMA",
+   "document_id": "0a9fbb159183",
+   "web_card_id": "0a9fbb159183",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "EMA",
+   "document_id": "1e3f52c6c207",
+   "web_card_id": "1e3f52c6c207",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "EMA",
+   "document_id": "20437f446ec8",
+   "web_card_id": "20437f446ec8",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "EMA",
+   "document_id": "820f1611f022",
+   "web_card_id": "820f1611f022",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "EMA",
+   "document_id": "8a646223b75f",
+   "web_card_id": "8a646223b75f",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "EMA",
+   "document_id": "e36b64db513b",
+   "web_card_id": "e36b64db513b",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "EMA",
+   "document_id": "fcb5c1c14b5e",
+   "web_card_id": "fcb5c1c14b5e",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "0cdb6cf14367",
+   "web_card_id": "0cdb6cf14367",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "3b1e9e4e493b",
+   "web_card_id": "3b1e9e4e493b",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "5ae21e293a75",
+   "web_card_id": "5ae21e293a75",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "c3799306594e",
+   "web_card_id": "c3799306594e",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "f93e13c468f9",
+   "web_card_id": "f93e13c468f9",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25982",
+   "web_card_id": "2026-25982",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26034",
+   "web_card_id": "2026-26034",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26035",
+   "web_card_id": "2026-26035",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26036",
+   "web_card_id": "2026-26036",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26038",
+   "web_card_id": "2026-26038",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26039",
+   "web_card_id": "2026-26039",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26055",
+   "web_card_id": "2026-26055",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26069",
+   "web_card_id": "2026-26069",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26195",
+   "web_card_id": "2026-26195",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26226",
+   "web_card_id": "2026-26226",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26316",
+   "web_card_id": "2026-26316",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-26324",
+   "web_card_id": "2026-26324",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16054",
+   "web_card_id": "data0011-16054",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16061",
+   "web_card_id": "data0011-16061",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "render",
+   "reason": "승격 후보(대표 승인) — 식약처 인체세포등 관리업 질의응답집, 첨부 PDF 에서 확인"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0230-2027",
+   "web_card_id": "D-0230-2027",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "0ab7dc6f19da",
+   "web_card_id": "0ab7dc6f19da",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "0adb7bef2c82",
+   "web_card_id": "0adb7bef2c82",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "render",
+   "reason": "승격 후보(대표 승인) — WHO PQ 니트로사민 정책, 본문 PDF 에서 확인"
+  },
+  {
+   "source": "WHO",
+   "document_id": "68dc149e081d",
+   "web_card_id": "68dc149e081d",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "8418bfb0f08b",
+   "web_card_id": "8418bfb0f08b",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "a7538a70a64e",
+   "web_card_id": "a7538a70a64e",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "b2898be31c38",
+   "web_card_id": "b2898be31c38",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "c0224613d9ed",
+   "web_card_id": "c0224613d9ed",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "c8112dee0554",
+   "web_card_id": "c8112dee0554",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "cd33f672c4a8",
+   "web_card_id": "cd33f672c4a8",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "e1bc8ae2c04c",
+   "web_card_id": "e1bc8ae2c04c",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "e2ca189ad69b",
+   "web_card_id": "e2ca189ad69b",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "e8c0c908e7e1",
+   "web_card_id": "e8c0c908e7e1",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  },
+  {
+   "source": "WHO",
+   "document_id": "f7e35c5cc478",
+   "web_card_id": "f7e35c5cc478",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 — 카드 생략"
+  }
+ ],
+ "search_findings": [
+  {
+   "slot": 0,
+   "fact": "WHO PQ 니트로사민 정책: PQT/MED 에 APIMF·FPP 자료를 내는 신청자 대상. 단기 치료 제품은 LTL 방식으로 조정한 AI 한도를 제안할 수 있고(3.2), 검출 시 PQT/MED 에 즉시 알린다. 시행일·제출 기한은 본문에 없다.",
+   "url": "https://extranet.who.int/prequal/sites/default/files/document_files/Nitrosamines%20contamination%20policy.pdf",
+   "related_web_card_id": "0adb7bef2c82"
+  },
+  {
+   "slot": 0,
+   "fact": "식약처 인체세포등 관리업 질의응답집(안내서-1193-02, 2026.12.): 법적 효력이 없는 민원인 안내서. Q3 임상시험용 공급은 인체세포등 관리업 수준 관리가 바람직하다는 권고, Q9 운송 책임은 관리업자에게 있음, Q10 위탁자가 수탁자 시설 적합 여부를 확인, Q12 수출국 제조원 수행 여부를 확인·문서화, Q13 후향적 안전관리 방안 입증 시 검토 후 활용. 시행일·기한 없음, 어느 문항이 새것인지는 확인되지 않음.",
+   "url": "https://www.mfds.go.kr/brd/m_1060/down.do?brd_id=data0011&seq=16061&data_tp=A&file_seq=1",
+   "related_web_card_id": "data0011-16061"
+  }
+ ],
+ "shards": {
+  "delta": {
+   "A": [
+    "189945",
+    "fda483-197442",
+    "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
+    "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
+    "137530cbc9e1",
+    "hc-83135",
+    "admin-2026009236",
+    "gmpinspect-1QAVyxNrk5_",
+    "recall-14b93266512a",
+    "recall-1dd3ec06e60a",
+    "recall-221c5aede11d",
+    "recall-7d01cbdd39c1",
+    "recall-8600e40bae25"
+   ],
+   "B": [
+    "recall-c45366f311f2",
+    "recall-cc2de001d346",
+    "D-0202-2027",
+    "4b7c5f80a5e0",
+    "73246849f97f",
+    "hc-83161",
+    "hc-83180",
+    "hc-83182",
+    "data0008-15223",
+    "data0010-15328",
+    "data0011-16053",
+    "data0011-16059",
+    "gmpinspect-1QAbRjHVJCk"
+   ],
+   "C": [
+    "gmpinspect-1QAbRjHVKla",
+    "gmpinspect-1QAbRjHVMF_",
+    "gmpinspect-1QAbRjHVO26",
+    "gmpinspect-1QAbRjHVP2e",
+    "gmpinspect-1QAbRjHVQyK",
+    "D-0198-2027",
+    "D-0201-2027",
+    "D-0204-2027",
+    "D-0205-2027",
+    "D-0206-2027",
+    "data0011-16061",
+    "0adb7bef2c82"
+   ]
+  },
+  "deep": {
+   "A": [
+    "137530cbc9e1"
+   ],
+   "B": [
+    "189945",
+    "fda483-197442",
+    "admin-2026009236"
+   ]
+  },
+  "tldr": "T"
+ },
+ "counts": {
+  "rows": 114,
+  "render": 65,
+  "skip": 47,
+  "reflow": 2,
+  "error": 0,
+  "defer": 0,
+  "websearch_used": 0,
+  "webfetch_used": 2
+ }
+}

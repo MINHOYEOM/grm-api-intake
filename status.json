@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T02:47:18Z",
+ "generated_at": "2026-12-27T02:52:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52045855192,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-27T02:41:34Z",
-    "updatedAt": "2026-12-27T02:41:42Z",
+    "updatedAt": "2026-12-27T02:48:35Z",
     "headBranch": "automation/monthly-topics-52045451198",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52045855192"

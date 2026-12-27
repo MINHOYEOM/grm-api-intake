@@ -191,7 +191,9 @@ class PlanFiles(unittest.TestCase):
 
     def _run(self, *extra):
         import tempfile
-        d = Path(tempfile.mkdtemp())
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = Path(tmp.name)
         (d / "rows.json").write_text(json.dumps(self.ROWS), encoding="utf-8")
         rc = cp.main(["--input", str(d / "rows.json"), "--output", str(d / "plan.json"),
                       "--advice-output", str(d / "adv.json"), "--summary-md", str(d / "s.md"), *extra])

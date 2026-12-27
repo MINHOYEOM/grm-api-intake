@@ -113,6 +113,14 @@ class Plan(unittest.TestCase):
         # 483 은 저장 당시 본문(정리한 상세)과 detail_text 가 달라 채우지 않는다 — 규칙이 바꾼 것만.
         self.assertIsNone(cp.plan_row(self._row(t, ["21 CFR 207.49(a)(4)"], source="FDA 483")))
 
+    def test_483_section_of_21_cfr_becomes_cfr_not_empty(self):
+        # 운영 DB 에 이 꼴은 한 건(483) — "section 310" 을 지우고 비우지 않고 21 CFR 310.305 로.
+        p = cp.plan_row(self._row("Adverse event reports were not submitted", ["section 310"], source="FDA 483",
+                                  detail="as required through guidance or regulation under section 310.305 of21 CFR. "
+                                         "*DATES OF INSPECTION 2/12/2020"))
+        self.assertEqual(p["new"], ["21 CFR 310.305"])
+        self.assertEqual(p["kinds"], ["cfr_added", "section_number_fixed"])
+
     def test_wl_stale_advice_211_34_is_removed(self):
         p = cp.plan_row(self._row("Failure (21 CFR 211.22). " + ADVICE.replace("21 CFR 211.34", "the regulations"),
                                   ["21 CFR 211.22", "21 CFR 211.34"]))

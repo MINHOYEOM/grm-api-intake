@@ -946,6 +946,56 @@ class FindingsExtractorsTest(unittest.TestCase):
             ["section 301(a)", "section 301(d)"],
         )
 
+    def test_extract_us_legal_refs_wl_clause_fixes_1227(self) -> None:
+        # [2026-12-27] 경고서한 조항칸 전수 대조(1,103건)에서 나온 꼴 — 편지 원문 그대로의 문장들.
+        ref = extractors._extract_us_legal_refs
+        cases = [
+            # 목록 뒤 항목(앞의 21 CFR 를 이어받음) · 같은 부의 두 자리 부 · 붙여 쓴 and
+            ("intervals (21 CFR 211.84(d)(1) and 211.84(d)(2)).", ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"]),
+            ("except as provided in 21 CFR 50.23 and 50.24, no", ["21 CFR 50.23", "21 CFR 50.24"]),
+            ("intervals (21 CFR 211.84(d)(1) and211.84(d)(2)).", ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"]),
+            ("21 CFR 211.84 and 2.5 mL of", ["21 CFR 211.84"]),
+            # 띄어 쓴 괄호 — 가림 표시 (b)(4) 는 조항 끝이 아니다
+            ("possess (21 CFR 211.100 (a)). Lack", ["21 CFR 211.100(a)"]),
+            ("raw data of the study [21 CFR 58.35 (b)(6)]. The", ["21 CFR 58.35(b)(6)"]),
+            ("cleaned per 21 CFR 211.67 (b)(4) times", ["21 CFR 211.67"]),
+            # 번호 뒤 글자(서로 다른 조항)
+            ("conditions of section 503A of the FDCA [21 U.S.C. § 353a] for", ["21 U.S.C. § 353a", "section 503A"]),
+            ("section 582 of the FD&C Act [21 U.S.C. § 360eee-1] if", ["21 U.S.C. § 360eee-1", "section 582"]),
+            ("marketed under section 505G of the FD&C Act cannot", ["section 505G"]),
+            # 권고 문장의 211.34 는 빼고, 위반으로 든 211.34 는 남긴다
+            ("you should engage a consultant qualified as set forth in 21 CFR 211.34 to assist your firm.", []),
+            ("Because you failed to correct repeat violations, we strongly recommend engaging a consultant as set "
+             "forth in 21 CFR 211.34 to assist your firm.", []),
+            ("Your firm failed to ensure that consultants had sufficient training (21 CFR 211.34).", ["21 CFR 211.34"]),
+            # 절차서·의정서·이 편지의 절 번호는 법 조항이 아니다 · 다른 법 조항은 남는다
+            ("Section 18.2 of the protocol states", []),
+            ("Specifically, Section 1 of the informed consent form (ICF) stated", []),
+            ("(discussed in more detail in section 2 below) to", []),
+            ("violates section 5 of the FTC Act", ["section 5"]),
+            ("under section 19(b) of the FTC Act", ["section 19(b)"]),
+            # 절 번호로 쓴 CFR · 붙여 쓴 CFR · C.F.R. · 21 CFR 없이 괄호만 쓴 GMP 조항
+            ("under section 310.305 of title 21, CFR (or any", ["21 CFR 310.305"]),
+            ("under 21 CFR 312.2 (see 21 CFR 312.20 and 312.40(a)). Section 312.2(b)(1) provides",
+             ["21 CFR 312.2", "21 CFR 312.20", "21 CFR 312.40(a)", "21 CFR 312.2(b)(1)"]),
+            ("see 21 CFR211.22.", ["21 CFR 211.22"]),
+            ("as required by [21 CFR § 312.60].", ["21 CFR 312.60"]),
+            ("in compliance with 21 C.F.R. 314.81(b)(1)(ii), as", ["21 CFR 314.81(b)(1)(ii)"]),
+            ("quality, and purity (211.160(b)). You", ["21 CFR 211.160(b)"]),
+            ("under 21 CFR parts 211.192 and 211.22 and", ["21 CFR 211.192", "21 CFR 211.22"]),
+        ]
+        for text, want in cases:
+            with self.subTest(text=text):
+                self.assertEqual(ref(text), want)
+
+    def test_wl_block_gate_keeps_legacy_ref_test_1227(self) -> None:
+        # 블록을 지적으로 내보낼지 가리는 판정은 조항 추출 수리 전 그대로다 — 서한 나누기·글 번호가 흔들리지 않게.
+        gate = extractors._legacy_has_legal_ref
+        self.assertTrue(gate("you should engage a consultant qualified as set forth in 21 CFR 211.34."))
+        self.assertTrue(gate("Section 18.2 of the protocol states"))
+        self.assertFalse(gate("quality, and purity (211.160(b)). You"))
+        self.assertFalse(gate("in compliance with 21 C.F.R. 314.81(b)(1)(ii), as"))
+
     def test_who_whopir_yields_no_findings(self) -> None:
         # [계약 변경 2026-08-10] 종전 이 테스트는 WHOPIR excerpt 가 needs_review finding
         # 1건으로 들어오는 것을 고정했다(`test_who_whopir_excerpt_enters_needs_review_queue`).

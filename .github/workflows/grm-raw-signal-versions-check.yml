@@ -28,6 +28,9 @@ on:
       - 'web/migrations/*findings_ncr_documents*'
       - 'web/migrations/rollback/*findings_ncr_documents*'
       - 'tests/sql/findings_ncr_documents.sql'
+      - 'web/migrations/*wl_fei*'
+      - 'web/migrations/rollback/*wl_fei*'
+      - 'tests/sql/wl_fei_recipient_rule.sql'
       - '.github/workflows/grm-raw-signal-versions-check.yml'
   workflow_dispatch:
 permissions:
@@ -92,3 +95,8 @@ jobs:
         run: |
           sudo -u postgres createdb findings_ncr_documents_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_ncr_documents_test -f tests/sql/findings_ncr_documents.sql
+      # [217 2026-12-27] 경고서한 시설번호 — 읽는 문장·비우는 까닭·본문 바뀐 편지 다시 읽기·권한·되돌리기.
+      - name: Check warning letter FEI rule (217) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb wl_fei_recipient_rule_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d wl_fei_recipient_rule_test -f tests/sql/wl_fei_recipient_rule.sql

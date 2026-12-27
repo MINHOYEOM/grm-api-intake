@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T04:26:07Z",
+ "generated_at": "2026-12-27T04:43:28Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52057558173,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T04:35:29Z",
+    "updatedAt": "2026-12-27T04:42:46Z",
+    "headBranch": "main",
+    "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위) (#2752)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52057558173"
+   },
+   {
     "databaseId": 52055711694,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/wl-clause-data-fix-218",
     "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52052888582"
-   },
-   {
-    "databaseId": 52050601507,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T03:27:32Z",
-    "updatedAt": "2026-12-27T03:37:14Z",
-    "headBranch": "automation/findings-docs-auto-52049440429",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52050601507"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52058281378,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T04:42:47Z",
+    "updatedAt": "2026-12-27T04:43:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52058281378"
+   },
+   {
     "databaseId": 52056540865,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52046378464"
-   },
-   {
-    "databaseId": 52043687137,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T02:21:04Z",
-    "updatedAt": "2026-12-27T02:21:32Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52043687137"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52056979447,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T04:30:00Z",
+    "updatedAt": "2026-12-27T04:32:03Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 분류·겹침·깨진 글자: 고칠 명단과 분류 규칙 초안 (DB 미적용) (#2753)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52056979447"
+   },
    {
     "databaseId": 52054180731,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한 24건: 정부 담당자 이름을 직함으로 바꾸는 교체 묶음과 보호 명단 (#2733)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039412226"
-   },
-   {
-    "databaseId": 51962309288,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T14:37:41Z",
-    "updatedAt": "2026-12-26T14:38:55Z",
-    "headBranch": "main",
-    "displayTitle": "회신 안내 빼기: 남은 4건이 적용되게 묶음 이름을 뒤 순서로 (#2731)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962309288"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

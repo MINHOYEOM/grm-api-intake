@@ -15,6 +15,7 @@ from typing import Any
 import grm_findings as gf
 import ncr_deficiencies
 from wl_body_text import main_body
+from wl_manual_spans import WL_LEADS, WL_SPANS, WL_SPANS_ONLY
 # [WL 절단 수리 · A-2] 문장 경계 절단은 새로 발명하지 않고 card_scaffold 의 기존 검증된
 # 절단기를 재사용한다(§12C admin EXPOSE_CONT 규칙과 동일 알고리즘). card_scaffold.py 는
 # stdlib 외 로컬 의존이 0(순수함수 모듈)이라 여기서 import 해도 순환 import 가 생기지
@@ -1162,12 +1163,24 @@ def _from_warning_letter(
     by_heading = lead or _wl_numbers_all_quoted(body, _wl_numbered_candidates(body))
     headings = _wl_evidence_headings(body) if by_heading else _wl_section_headings(body)
     parts, example_parts, part_headings = [], set(), []
+    document_id = str(raw_signal.get("document_id") or "")
+    letter = _strip_wl_page_headers(_compact(raw.get("wl_body_full")), raw_signal.get("firm_name"))   # 자리표는 머리말까지 본다
+    if document_id in WL_SPANS_ONLY:
+        raw_blocks = []
+    charge = _wl_charge_lead(body)
     for index, block in enumerate(raw_blocks):
+        if index < len(headings) and headings[index]:
+            block = _WL_NEXT_LETTER_RE.sub("", block)
         block_parts = _wl_block_parts(block, cut_off=not full_text and index == len(raw_blocks) - 1)
         if not block_parts:
             continue
         if lead and index == 0:              # 분류 입력(셋째 칸)은 그대로 둔다 — 근거에 인용된 제품 문구로 분류하지 않는다
             block_parts = (f"{lead} {block_parts[0]}", f"{lead} {block_parts[1]}", block_parts[2])
+        opening = charge if index == 0 else ""
+        if not opening and document_id in WL_LEADS and block_parts[0].startswith(WL_LEADS[document_id][0]):
+            opening = _wl_span(letter, *WL_LEADS[document_id][1:])
+        if opening:                          # 분류 입력은 위와 같은 까닭으로 그대로 둔다
+            block_parts = (f"{opening} {block_parts[0]}", f"{opening} {block_parts[1]}", block_parts[2])
         if index < len(example_flags) and example_flags[index]:
             example_parts.add(len(parts))
         parts.append(block_parts)
@@ -1180,6 +1193,13 @@ def _from_warning_letter(
         if block_parts := _wl_block_parts(block):
             parts.append(block_parts)
             part_headings.append("Insanitary Conditions" if "insanitary conditions" in block else "")
+    unnumbered = [] if document_id in WL_SPANS_ONLY else _wl_opening_violations(body)
+    unnumbered += [(heading, _wl_span(letter, start, end)) for heading, start, end in WL_SPANS.get(document_id, ())]
+    for heading, block in unnumbered:                      # 순번은 맨 뒤(위와 같은 까닭)
+        if block_parts := _wl_block_parts(block):
+            example_parts.add(len(parts))    # 위반인 것을 이미 가렸다 — 아래 신호 게이트를 다시 태우지 않는다
+            parts.append(block_parts)
+            part_headings.append(heading)
     # [FIND-1 P1 A-S1] 품질 게이트 — 규제 지적 신호(조항 인용 or 위반 문형)가 있는 블록만
     # 방출한다. 화장품/OTC WL 이 인용한 제품 라벨 사용법·2인칭 명령형 지시문은 신호가 없어
     # 여기서 드랍된다(scope_status='ok' 오추출 유입 차단). 정당 위반 블록은 조항/문형을
@@ -1708,6 +1728,19 @@ _WL_DRUG_SECTION_RE = re.compile(
     + r"(?: (?:Violations?|Charges?))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
     + r")* (?:Violations?|Charges?)(?=\s+[A-Z(\"“‘'])")
 _WL_SECTION_CATEGORIES = ("labeling_packaging", "regulatory_reporting")
+# [2026-12-27] 'Violations' 로 끝나지 않는 절 제목과, 의약품 표시 말고 현장 보고·부작용 보고·실사 거부를 따로 둔 제목. 조제업체 서한은
+# 'Unapproved New Drug Products' 처럼 적는다. 이 제목을 몰라 다른 위반(CGMP 등)의 끝에 붙어 있었다(66건). 문장이 끝난 자리에서만 본다.
+_WL_OTHER_SECTION_RE = re.compile(
+    r"(?:(?<=[.!?\]\"”)] )|(?<=being adulterated )|(?<=\(timepoint\) )|(?<=#_edn\d ))"
+    r"(?:[A-Z]\. )?(?:Violations of the (?:FDCA|FD&C Act) )?"
+    r"(?:Unapproved New Drug(?:s| Products| and Misbranding Violations)|Unapproved Drugs|Misbranded Drug(?:s| Products)"
+    r"|Misbranding and (?:Registration/)?Listing Violations|Drug Registration and Listing(?! System)"
+    r"|Field Alert Reporting(?: Violations)?|Failure to Report Adverse Events"
+    r"|Access to Information During Inspection|(?:Delaying, Denying, Limiting, or Refusing a Drug|Limiting the) Inspection)"
+    r"(?:(?=\s+[A-Z(\"“‘'])|(?<=and Misbranding Violations)(?=\s))")
+_WL_REPORTING_TITLE_RE = re.compile(r"Listing|Field Alert|Adverse Events")
+_WL_REFUSAL_TITLE_RE = re.compile(r"Access to Information|(?:Limiting|Refusing)\b.* Inspection")
+_WL_NEXT_LETTER_RE = re.compile(r" [A-Z]\.\s*$")          # 다음 절의 'D. ' 만 끝에 남은 것
 
 
 def _wl_section_anchors(text: str, items: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -1718,11 +1751,13 @@ def _wl_section_anchors(text: str, items: list[tuple[int, int]]) -> list[tuple[i
     """
     out: list[tuple[int, int]] = []
     unapproved = False                       # 바로 앞 절이 미승인 신약 절인가
-    for match in _WL_DRUG_SECTION_RE.finditer(text):
+    for match in sorted([*_WL_DRUG_SECTION_RE.finditer(text), *_WL_OTHER_SECTION_RE.finditer(text)], key=lambda m: m.start()):
+        if out and match.start() < out[-1][1]:
+            continue
         if not items or match.start() <= items[0][0]:
             continue
         heading = match.group()
-        if unapproved and heading.startswith("Unapproved"):
+        if unapproved and re.match(r"(?:[A-Z]\. )?Unapproved", heading):
             if match.start() - out[-1][1] <= 1:
                 out[-1] = (out[-1][0], match.end())
             continue
@@ -1768,6 +1803,58 @@ def _wl_unnumbered_violations(text: str) -> list[str]:
     return out + [m.group() for m in _WL_CITED_SENTENCE_RE.finditer(head, cgmp.start() if cgmp else 0)]
 
 
+# [2026-12-27] 첫 번호 항목 **앞에** 번호 없이 적힌 위반. 앞을 머리말로 보고 버려, 서한의 가장 무거운 판정이 통째로 빠져 있었다.
+#  - 무허가 생물의약품: 인체세포·조직 제품이 허가(BLA) 없이 유통됐다는 판정. 제조 결함보다 앞에 온다.
+#  - 503A·503B 조건 불충족: 조제 의약품이 면제 조건을 못 갖췄다는 절. 조건이 번호로 나뉜 서한은 그 번호가 이미 지적이라 해당하지 않는다.
+#  - 실사 제한·거부.
+_WL_UNLICENSED_RE = re.compile(r"(?:subjects? of (?:an )?approved|approved) (?:biologics license applications?|BLA)")
+_WL_UNLICENSED_END_RE = re.compile(
+    r"(?:(?:CGMP(?: and/or CGTP)?|Current Good Manufacturing Practice) Violations )?"
+    r"(?:Additionally, during the inspection|FDA’s inspections? of your|During the inspection, FDA investigators also documented)")
+_WL_CONDITION_RE = re.compile(
+    r"Failure to Meet the Conditions of Section 503[AB] (?P<body>During the inspection.*?)"
+    r" (?=In the remainder of this letter|Specific violations are described below)")
+_WL_REFUSAL_RE = re.compile(
+    r"Your firm (?:limited|delayed|denied|refused)[^.:]{0,40} the (?:FDA )?inspection as follows:.*?501\(j\) of the FD&C Act\.")
+
+
+def _wl_opening_violations(text: str) -> list[tuple[str, str]]:
+    """첫 번호 항목 앞에 번호 없이 적힌 위반의 (분류용 절 이름, 글). 번호 있는 서한이 아니면 빈 목록."""
+    anchors = _wl_item_and_section_anchors(text)
+    if not anchors:
+        return []
+    head = text[:anchors[0][0]]
+    out = []
+    verdicts = list(_WL_UNLICENSED_RE.finditer(head))
+    end = _WL_UNLICENSED_END_RE.search(head, verdicts[-1].end()) if verdicts else None
+    if end:
+        out.append(("Unapproved New Drug", head[:end.start()].strip()))
+    out += [("Unapproved New Drug", m.group("body")) for m in _WL_CONDITION_RE.finditer(head)]
+    out += [("documentation_records", m.group()) for m in _WL_REFUSAL_RE.finditer(head)]
+    return out
+
+
+# [2026-12-27] 임상·비임상시험 서한은 'We wish to emphasize the following:' 뒤에 위반과 조항을 적고, 번호는 그 사례에만 단다.
+# 번호부터 자르면 무엇을 어겼는지 없는 사례만 남는다. 그 문단을 첫 사례 앞에 붙인다.
+_WL_CHARGE_MARK_RE = re.compile(r"\bemphasize the following\s*:")
+_WL_CHARGE_MIN_CHARS = 40
+
+
+def _wl_charge_lead(text: str) -> str:
+    """첫 번호 사례 앞의 위반 문단. 없으면 빈 문자열."""
+    anchors = _wl_item_and_section_anchors(text)
+    mark = _WL_CHARGE_MARK_RE.search(text, 0, anchors[0][0]) if anchors else None
+    lead = text[mark.end():anchors[0][0]].strip() if mark else ""
+    return lead if len(lead) > _WL_CHARGE_MIN_CHARS else ""
+
+
+def _wl_span(text: str, start: str, end: str) -> str:
+    """start 로 시작해 end 로 끝나는 구간. 어느 한쪽이라도 없으면 빈 문자열."""
+    begin = text.find(start)
+    finish = text.find(end, begin) if begin >= 0 else -1
+    return text[begin:finish + len(end)] if finish >= 0 else ""
+
+
 def _wl_section_headings(text: str) -> list[str]:
     """_split_wl_violation_blocks 와 같은 순서로, 각 블록이 의약품 위반 절이면 그 제목, 아니면 빈 문자열."""
     sections = {start: text[start:end] for start, end in _wl_section_anchors(text, _wl_item_anchors(text))}
@@ -1807,7 +1894,11 @@ def _wl_section_category(heading: str, block: str) -> str:
 
     [2026-12-26] 허위표시·미승인 신약은 둘 다 표시/포장이다 — 이미 공개된 같은 종류의 글이 대부분 그렇게 분류돼 있다.
     '기타'로 두면 같은 위반이 두 분류로 갈려 분류로 찾는 사람이 절반을 놓친다."""
-    if "Listing" in heading:
+    if heading in gf.FINDING_CATEGORY_CODES:     # 자리표가 분류를 바로 적은 것
+        return heading
+    if _WL_REFUSAL_TITLE_RE.search(heading):
+        return "documentation_records"
+    if _WL_REPORTING_TITLE_RE.search(heading):
         return "regulatory_reporting"
     code = gf.classify_finding_category(block)
     if heading.startswith("Insanitary"):     # 해충·파손 시설 관찰은 설비/시설이다. 앞 480자의 소비자 불만·배기 필터 낱말로 갈리지 않게 한다
@@ -1818,9 +1909,12 @@ def _wl_section_category(heading: str, block: str) -> str:
 
 
 def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
-    """번호 항목(둘 이상)과 그 뒤의 의약품 위반 절. 번호 항목이 둘이 안 되면 빈 목록."""
+    """번호 항목과 그 뒤의 의약품 위반 절. 둘을 합쳐 둘이 안 되면 빈 목록(번호가 하나뿐이어도 그것이 위반 문장이고 뒤에 절이 있으면 가른다)."""
     items = _wl_item_anchors(text)
-    return sorted({*items, *_wl_section_anchors(text, items)}) if len(items) >= 2 else []
+    if len(items) == 1 and not re.match(r"Your?\b", text[items[0][1]:]):      # 각주 번호일 수 있다
+        return []
+    anchors = sorted({*items, *_wl_section_anchors(text, items)})
+    return anchors if len(anchors) >= 2 else []
 
 
 def _split_wl_violation_blocks(text: str) -> list[str]:

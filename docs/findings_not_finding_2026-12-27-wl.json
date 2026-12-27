@@ -1,0 +1,167 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-27",
+  "basis": "저장된 전문 대조. 새 글(2026-12-27-f 묶음)이 공개된 뒤에 쓴다. 그 전에 숨기면 같은 내용이 화면에서 사라진다.",
+  "items": [
+    {
+      "finding_id": "finding-c3de71f62a170d8faab179a7",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-592494fe2dccf4e6f182ff11",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-764f082187952f27b8ecdb5c",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-6a86dfba9952a4f62c6e62e6",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-6dd193905cf9440a198d5ae9",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-fdc7ab187c14485e7ab4109a",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-5a4df2b7092e0e945b381f51",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-6d2b0bd1db122b6990e20805",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-687069302a87dec212751549",
+      "expected_raw_signal_id": "rawsig-f302441088352422f5c2dfa8",
+      "document_id": "d1dccc0cbf10",
+      "firm_name": "Professional Compounding Centers of America dba PCCA",
+      "reason": "evidence_of_other_finding",
+      "evidence": "공급업체 목록 23개 가운데 한 항목만 떨어져 나온 글. 새 글 finding-4f13ba02072940d174560205 에 항목 1~23이 모두 들어 있다"
+    },
+    {
+      "finding_id": "finding-89fdb72094c70284d8bf697f",
+      "expected_raw_signal_id": "rawsig-acdbf6a6a9b85edb43298ec0",
+      "document_id": "1143952aebc7",
+      "firm_name": "Davati Medical Supply LLC",
+      "reason": "closing_notice",
+      "evidence": "시정조치를 촉구하는 맺음 문단. 위반은 새 글에 있다"
+    },
+    {
+      "finding_id": "finding-f0bed75f47a7f0402d40106d",
+      "expected_raw_signal_id": "rawsig-78aba5dcb9e78f9638cbf705",
+      "document_id": "2fc27aed6fe9",
+      "firm_name": "Beach Weekend Management LLC dba Nic and Jet Fuel",
+      "reason": "not_drug_scope",
+      "evidence": "식품 첨가물 규정을 설명한 문장"
+    },
+    {
+      "finding_id": "finding-dc036045ec9b0e2d84c42aab",
+      "expected_raw_signal_id": "rawsig-c5cdffaccc3c266a7f19be3b",
+      "document_id": "ff81d61bc2cb",
+      "firm_name": "Jon B. Cole, MD",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-ef621c1e8e79aed383f3d386",
+      "expected_raw_signal_id": "rawsig-c5cdffaccc3c266a7f19be3b",
+      "document_id": "ff81d61bc2cb",
+      "firm_name": "Jon B. Cole, MD",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-69e1927cf7adbcfae7453e3e",
+      "expected_raw_signal_id": "rawsig-c5cdffaccc3c266a7f19be3b",
+      "document_id": "ff81d61bc2cb",
+      "firm_name": "Jon B. Cole, MD",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-cbd17c77f1c155e736678bdb",
+      "expected_raw_signal_id": "rawsig-7beda976cf47455dd1ca8606",
+      "document_id": "fa29674e588a",
+      "firm_name": "Lauren R. Klein, MD, M.S.",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-50f28e3d70b0038caaf399df",
+      "expected_raw_signal_id": "rawsig-7beda976cf47455dd1ca8606",
+      "document_id": "fa29674e588a",
+      "firm_name": "Lauren R. Klein, MD, M.S.",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-e072d73f696f1acdd47c9338",
+      "expected_raw_signal_id": "rawsig-7beda976cf47455dd1ca8606",
+      "document_id": "fa29674e588a",
+      "firm_name": "Lauren R. Klein, MD, M.S.",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-49d4555bc51956c86ddff01b",
+      "expected_raw_signal_id": "rawsig-8f7c88a82b33d2d8ba027576",
+      "document_id": "19bb40e6fa5d",
+      "firm_name": "Maggie Jeffries, M.D. / Avanti Anesthesiology, LLC",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-4a72a76551dee4955ae1321f",
+      "expected_raw_signal_id": "rawsig-8f7c88a82b33d2d8ba027576",
+      "document_id": "19bb40e6fa5d",
+      "firm_name": "Maggie Jeffries, M.D. / Avanti Anesthesiology, LLC",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    },
+    {
+      "finding_id": "finding-30009889a1576d2c2f2fbc9f",
+      "expected_raw_signal_id": "rawsig-8f7c88a82b33d2d8ba027576",
+      "document_id": "19bb40e6fa5d",
+      "firm_name": "Maggie Jeffries, M.D. / Avanti Anesthesiology, LLC",
+      "reason": "regulation_text",
+      "evidence": "IND 면제 조건을 적은 규정 문장. 업체가 한 일이 아니다"
+    }
+  ]
+}

@@ -2011,7 +2011,7 @@ _WL_WEBSITE_RE = re.compile(r"\b(?:review of|reviewed) .{0,80}\bwebsite", re.I)
 
 def _wl_charge_category(block: str, code: str) -> str:
     """첫머리의 정형 위반 문장으로 정한 분류. 해당 없으면 종전 분류(code)."""
-    head = block[:_WL_CLASSIFY_CHAR_CAP]
+    head = _legacy_cap_for_classify(block)          # 판정에만 쓰는 앞부분. 저장 글은 자르지 않는다
     hits = [(m.start(), charge) for charge, regex in _WL_CHARGE_RES for m in [regex.search(head)] if m]
     if hits:
         charge = min(hits)[1]
@@ -2020,7 +2020,8 @@ def _wl_charge_category(block: str, code: str) -> str:
         if code == "cleaning_validation" and charge == "process_validation" and _WL_CHARGE_CLEANING_RE.search(head):
             return code
         return charge
-    if re.search(r"\b(?:your|the) facility", head[:200], re.I):        # 외주조제시설(503B) 표시·보고 위반
+    facility = re.search(r"\b(?:your|the) facility", head, re.I)
+    if facility and facility.end() <= 200:            # 외주조제시설(503B) 표시·보고 위반
         for charge, regex in _WL_503B_RES:
             if regex.search(head):
                 return charge

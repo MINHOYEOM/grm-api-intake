@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T01:51:49Z",
+ "generated_at": "2026-12-27T02:21:54Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52043522379,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T02:19:34Z",
+    "updatedAt": "2026-12-27T02:19:43Z",
+    "headBranch": "automation/findings-facets-auto-52042806665",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52043522379"
+   },
+   {
+    "databaseId": 52042748760,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T02:12:18Z",
+    "updatedAt": "2026-12-27T02:21:02Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2744)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52042748760"
+   },
+   {
+    "databaseId": 52040914285,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T01:55:07Z",
+    "updatedAt": "2026-12-27T02:01:30Z",
+    "headBranch": "automation/findings-docs-auto-52039817672",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52040914285"
+   },
+   {
     "databaseId": 52039535008,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "조항 핵심 용어: 이름의 괄호에서 떨어진 토막이 다른 뜻의 낱말에 붙지 않게 (#2732)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039504434"
-   },
-   {
-    "databaseId": 52031926749,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T00:31:44Z",
-    "updatedAt": "2026-12-27T00:38:52Z",
-    "headBranch": "claude/wl-fei-fill-1227",
-    "displayTitle": "경고서한 시설번호(FEI) 읽기 규칙 217 (미적용 초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52031926749"
-   },
-   {
-    "databaseId": 51973532858,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T16:13:08Z",
-    "updatedAt": "2026-12-26T16:21:28Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh monthly topic roundups (#2738)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51973532858"
-   },
-   {
-    "databaseId": 51971340791,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T15:54:55Z",
-    "updatedAt": "2026-12-26T15:59:33Z",
-    "headBranch": "automation/monthly-topics-51970874267",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51971340791"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52043687137,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T02:21:04Z",
+    "updatedAt": "2026-12-27T02:21:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52043687137"
+   },
+   {
     "databaseId": 52040514229,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51971835003"
-   },
-   {
-    "databaseId": 51969011267,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T15:35:01Z",
-    "updatedAt": "2026-12-26T15:35:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51969011267"
    }
   ],
   "grm-findings-translate-apply.yml": [

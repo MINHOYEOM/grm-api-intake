@@ -1,0 +1,15 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-27",
+  "basis": "저장된 경고서한 원문과 공개 글 전수 대조. 같은 편지의 다른 글에 문장·조항이 모두 들어 있어 숨겨도 잃는 내용이 없는 글만.",
+  "items": [
+    {
+      "finding_id": "finding-3bcb3e65a33a4d2d6e31cffa",
+      "expected_raw_signal_id": "rawsig-98660439f7c301b8911782d4",
+      "document_id": "14e6dacd44d8",
+      "firm_name": "Exela Pharma Sciences, LLC",
+      "reason": "fragment_of_other_observation",
+      "evidence": "3ad4dfe8098c 에 문장·조항이 전부 있음"
+    }
+  ]
+}

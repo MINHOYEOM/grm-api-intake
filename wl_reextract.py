@@ -47,7 +47,7 @@ SCHEMA_VERSION = "grm-wl-reextract/v1"
 CAUSES = ("numbered", "footer", "example", "single_item",
           "first_after_heading", "paren", "procedures", "glued", "heading_quote", "heading_bracket", "drug_section",
           "points_above", "product_obtained", "insanitary", "page_header", "quoted_list", "reply_guidance",
-          "unnumbered")
+          "unnumbered", "unlicensed", "condition_503", "refusal", "charge", "spans", "spans_only", "leads", "other_section")
 _PAGE_SIZE = 100            # 본문이 커서(행당 ~15KB) 작게 받는다
 
 # ---------------------------------------------------------------------------
@@ -97,6 +97,14 @@ _LEGACY = {
     "insanitary": ("_WL_INSANITARY_RE", _NEVER_RE),          # [2026-12-26] 번호 항목 앞의 비위생 환경 절
     "page_header": ("_WL_PAGE_HEADER_TAIL_RE", _NEVER_RE),   # [2026-12-26] 본문에 낀 서한 쪽머리 떼기
     "unnumbered": ("_WL_CORRECTIVE_SECTION_RE", _NEVER_RE),  # [2026-12-27] 회신 평가에만 번호가 있는 서한의 위반
+    "unlicensed": ("_WL_UNLICENSED_RE", _NEVER_RE),         # [2026-12-27] 첫 번호 앞의 무허가 생물의약품 판정
+    "condition_503": ("_WL_CONDITION_RE", _NEVER_RE),       # [2026-12-27] 첫 번호 앞의 503A·503B 조건 불충족
+    "refusal": ("_WL_REFUSAL_RE", _NEVER_RE),               # [2026-12-27] 첫 번호 앞의 실사 제한·거부
+    "charge": ("_WL_CHARGE_MARK_RE", _NEVER_RE),            # [2026-12-27] 사례 번호 앞의 임상·비임상 위반 문단
+    "spans": ("WL_SPANS", {}),                              # [2026-12-27] 한 통에만 있는 모양의 자리표(wl_manual_spans)
+    "spans_only": ("WL_SPANS_ONLY", frozenset()),
+    "leads": ("WL_LEADS", {}),
+    "other_section": ("_WL_OTHER_SECTION_RE", _NEVER_RE),  # [2026-12-27] Violations 로 끝나지 않는 절 제목
     "quoted_list": ("_wl_numbers_all_quoted", lambda _text, _anchors: False),   # [2026-12-26] 인용문 속 번호
     "reply_guidance": ("_drop_wl_reply_guidance", lambda text: text),   # [2026-12-26] 서한 끝 회신 안내 떼기
     "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", _NEVER_RE),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기

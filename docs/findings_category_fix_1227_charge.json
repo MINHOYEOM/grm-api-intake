@@ -80,13 +80,6 @@
       "reason": "웹사이트의 허위·오인 표시(502조) 위반"
     },
     {
-      "finding_id": "finding-250efddc9b9fe0bb9a93e71d",
-      "from": "equipment_facility",
-      "to": "labeling_packaging",
-      "text_sha256": "dd1895c8745b66d278ee1552e4e3229e5e6a20a2b1ed97a2beb0946271245373",
-      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
-    },
-    {
       "finding_id": "finding-3ff5c73f9d642de3e218ec1a",
       "from": "equipment_facility",
       "to": "labeling_packaging",
@@ -106,13 +99,6 @@
       "to": "labeling_packaging",
       "text_sha256": "666edc28f77ae39c3f45ea8515f944781d3a0d342a49aae6d7850c1d1ee768da",
       "reason": "503B 라벨·용기 기재사항 누락"
-    },
-    {
-      "finding_id": "finding-5493fcf6b2dab9d3463e5afc",
-      "from": "equipment_facility",
-      "to": "labeling_packaging",
-      "text_sha256": "c0b41fdaa4b72e52c22deb78cc3b4ce292aa9d4db3eaad5a97c57fae5437d590",
-      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
     },
     {
       "finding_id": "finding-570c9a2d6d2e5bffcd4170fe",
@@ -171,13 +157,6 @@
       "reason": "503B 라벨·용기 기재사항 누락"
     },
     {
-      "finding_id": "finding-9dbe97c325389d4fcf1a5881",
-      "from": "equipment_facility",
-      "to": "labeling_packaging",
-      "text_sha256": "8609bfb63675149a630b68e84cee9a6481e2550be66c73a9b1b747905503980c",
-      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
-    },
-    {
       "finding_id": "finding-ae7b5e9064c454f6d690601e",
       "from": "equipment_facility",
       "to": "labeling_packaging",
@@ -185,31 +164,10 @@
       "reason": "503B 라벨·용기 기재사항 누락"
     },
     {
-      "finding_id": "finding-b42404ff66973a6c67404b4c",
-      "from": "equipment_facility",
-      "to": "labeling_packaging",
-      "text_sha256": "c295939475e6b12d2a6efa84029f61e2831f78b62b257f6b5638fe95a6113b94",
-      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
-    },
-    {
       "finding_id": "finding-b6690343fb2fceee980e75a1",
       "from": "equipment_facility",
       "to": "labeling_packaging",
       "text_sha256": "f3383a5857acf1ecea4c8d373b56c8ff8bf1ed37d4c699143ab14f2d16da7570",
-      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
-    },
-    {
-      "finding_id": "finding-b76cc9b937cde7a0413369bb",
-      "from": "equipment_facility",
-      "to": "labeling_packaging",
-      "text_sha256": "fbd1a774ba392a8a8d89cafd5dd4c19cfd48913b8b114b2ba6237c7ede5902b5",
-      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
-    },
-    {
-      "finding_id": "finding-b7de60430c59b697efe2d434",
-      "from": "equipment_facility",
-      "to": "labeling_packaging",
-      "text_sha256": "7b8eb81ea9136a7e4879cce9cf4437e023a1ceab7272be235a5b49802b76091b",
       "reason": "웹사이트의 허위·오인 표시(502조) 위반"
     },
     {
@@ -302,13 +260,6 @@
       "to": "material_supplier_control",
       "text_sha256": "d3c0434d362e973ed1a85cf968e9c90d02ca8af689afcf6aedb373f0d69e437d",
       "reason": "수입경보에 오른 공급업체의 원료"
-    },
-    {
-      "finding_id": "finding-74e4539e50d3776c10ce43e7",
-      "from": "complaint_recall",
-      "to": "material_supplier_control",
-      "text_sha256": "601045f9d5249ba91e9b515eb8331951e598d9d7daa5baddbcc99807c7d32c9a",
-      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
     },
     {
       "finding_id": "finding-8dce4cba332631bf3bc5639e",
@@ -1008,13 +959,6 @@
       "from": "complaint_recall",
       "to": "quality_unit_oversight",
       "text_sha256": "a77e0f24bf06d1361675de4f93f2076be197d62ea4f51e26027263eaf14c68f5",
-      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
-    },
-    {
-      "finding_id": "finding-436f68cd217cd96a63a546ae",
-      "from": "deviation_capa",
-      "to": "quality_unit_oversight",
-      "text_sha256": "fa8146179df34fb29643d52db7c00320bf3b837434ddfcc31493f645ab06a477",
       "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
     },
     {

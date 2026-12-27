@@ -3,6 +3,7 @@
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
 end $$;
 
 create table public.findings (
@@ -47,6 +48,16 @@ begin
     raise exception 'EU 분기가 바뀌었다'; end if;
 end $$;
 
+-- 뒤 글자를 살린 FD&C 조항은 제 U.S.C. 조항으로 잇는다(106 에서는 503A 가 대응표에 없어 아무 엣지도 없었다).
+do $$
+begin
+  if (select string_agg(citation_key || citation_paragraph, ',' order by citation_key)
+        from (select * from public.grm_parse_citation('section 503A(b)(1)') union all select * from public.grm_parse_citation('section 505G')
+              union all select * from public.grm_parse_citation('section 506E') union all select * from public.grm_parse_citation('section 503B')) x)
+     <> '21 USC 353a(b)(1),21 USC 353b,21 USC 355g,21 USC 356e' then raise exception '대응표가 다르다'; end if;
+  if (select citation_key from public.grm_parse_citation('section 503')) <> '21 USC 353' then raise exception '503 이 바뀌었다'; end if;
+end $$;
+
 -- 'moved' 는 계획을 만든 뒤 값이 바뀌었다 → 건너뛴다.
 update public.findings set cfr_refs = '["21 CFR 211.22"]' where finding_id = 'moved';
 create table public.t_r as select public.grm_cfr_refs_fix_apply('[
@@ -56,7 +67,7 @@ create table public.t_r as select public.grm_cfr_refs_fix_apply('[
 ]'::jsonb) as j;
 do $$
 begin
-  if (select j from public.t_r) <> '{"plan": 3, "updated": 2, "skipped": 1, "edges_deleted": 2, "edges_inserted": 2}'::jsonb then
+  if (select j from public.t_r) <> '{"plan": 3, "updated": 2, "skipped": 1, "edges_deleted": 2, "edges_inserted": 2, "skipped_ids": ["moved"]}'::jsonb then
     raise exception '적용 결과가 다르다: %', (select j from public.t_r); end if;
   if (select cfr_refs from public.findings where finding_id = 'adv') <> '["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"]' then
     raise exception 'adv 조항칸'; end if;
@@ -78,10 +89,12 @@ do $$ begin if ((select j from public.t_r2) ->> 'updated')::int <> 0 then raise 
 do $$
 declare fn text;
 begin
-  foreach fn in array array['grm_without_advice(text)', 'grm_text_citations(text,text)', 'grm_cfr_refs_fix_apply(jsonb)'] loop
+  foreach fn in array array['grm_without_advice(text)', 'grm_text_citations(text,text)', 'grm_cfr_refs_fix_apply(jsonb)', 'grm_parse_citation(text)'] loop
     if has_function_privilege('anon', 'public.' || fn, 'execute') or has_function_privilege('authenticated', 'public.' || fn, 'execute') then
       raise exception '% 이 열려 있다', fn; end if;
   end loop;
+  if not has_function_privilege('service_role', 'public.grm_cfr_refs_fix_apply(jsonb)', 'execute') then
+    raise exception '워크플로가 적용 함수를 못 부른다'; end if;
 end $$;
 
 -- 되돌리기
@@ -96,6 +109,7 @@ begin
   then raise exception '되돌린 엣지가 다르다'; end if;
   if exists (select 1 from public.axis_fix_backup) then raise exception '기록이 남았다'; end if;
   if to_regprocedure('public.grm_cfr_refs_fix_apply(jsonb)') is not null then raise exception '218 함수가 남았다'; end if;
+  if exists (select 1 from public.grm_parse_citation('section 503A')) then raise exception '106 대응표로 돌아오지 않았다'; end if;
   if not exists (select 1 from public.grm_text_citations('FDA Warning Letter', 'a consultant qualified as set forth in 21 CFR 211.34')) then
     raise exception '113 본문으로 돌아오지 않았다'; end if;
 end $$;

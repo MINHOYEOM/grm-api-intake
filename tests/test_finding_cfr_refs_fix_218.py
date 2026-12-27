@@ -135,6 +135,20 @@ class Plan(unittest.TestCase):
         self.assertEqual((g["letters"], g["mismatches"], g["letters_failed"]), (1, 0, 0))
         self.assertGreater(g["blocks"], 0)
 
+    def test_parse_citation_is_106_plus_three_map_entries(self):
+        s106 = (ROOT / "web" / "migrations" / "106_finding_clause_edges.sql").read_text(encoding="utf-8")
+        s218 = (ROOT / "web" / "migrations" / "218_finding_cfr_refs_fix.sql").read_text(encoding="utf-8")
+        down = (ROOT / "web" / "migrations" / "rollback" / "218_finding_cfr_refs_fix_down.sql").read_text(encoding="utf-8")
+
+        def fn(s):
+            a = s.index("create or replace function public.grm_parse_citation")
+            e = s.index("revoke all on function public.grm_parse_citation(text) from public, anon, authenticated;", a)
+            return s[a:e]
+        old = "      ('704','374'),('801','381')\n"
+        new = "      ('704','374'),('801','381'),\n      ('503a','353a'),('505g','355g'),('506e','356e')\n"
+        self.assertEqual(fn(s218), fn(s106).replace(old, new))
+        self.assertEqual(fn(down), fn(s106))
+
     def test_sql_batches_and_quotes(self):
         items = [{"finding_id": f"f{i}", "old": ["x"], "new": ["it's"]} for i in range(cp.SQL_BATCH + 1)]
         sql = cp.to_sql({"items": items})
@@ -143,6 +157,70 @@ class Plan(unittest.TestCase):
         first = sql.splitlines()[1]
         lit = first[len("select public.grm_cfr_refs_fix_apply('"):-len("'::jsonb);")].replace("''", "'")
         self.assertEqual(len(json.loads(lit)), cp.SQL_BATCH)
+
+
+
+class PlanFiles(unittest.TestCase):
+    """미리보기 산출(계획·조항이 모두 빠지는 글·211.34 문장)과 sha 를 확인한 적용."""
+
+    ROWS = [
+        {"finding_id": "a", "source": "FDA Warning Letter", "finding_text": "Failure (21 CFR 211.22). " + ADVICE,
+         "cfr_refs": ["21 CFR 211.22", "21 CFR 211.34"]},
+        {"finding_id": "b", "source": "FDA Warning Letter", "finding_text": "You failed. " + ADVICE, "cfr_refs": ["21 CFR 211.34"]},
+        {"finding_id": "c", "source": "FDA Warning Letter",
+         "finding_text": "Your firm failed to have a qualified unit (21 CFR 211.34).", "cfr_refs": ["21 CFR 211.34"]},
+    ]
+
+    def test_emptied_findings_are_listed(self):
+        plan = cp.build_plan(self.ROWS)
+        self.assertEqual([x["finding_id"] for x in plan["emptied"]], ["b"])
+        self.assertEqual([x["finding_id"] for x in plan["items"]], ["a", "b"])
+
+    def test_advice_sentences_lists_every_211_34_sentence(self):
+        adv = cp.advice_sentences(self.ROWS)
+        self.assertEqual((adv["findings"], adv["sentences"]), (3, 3))
+        self.assertEqual(adv["findings_with_non_advice_sentence"], ["c"])
+
+    def _run(self, *extra):
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        (d / "rows.json").write_text(json.dumps(self.ROWS), encoding="utf-8")
+        rc = cp.main(["--input", str(d / "rows.json"), "--output", str(d / "plan.json"),
+                      "--advice-output", str(d / "adv.json"), "--summary-md", str(d / "s.md"), *extra])
+        return rc, d
+
+    def test_preview_writes_plan_sha_in_summary(self):
+        rc, d = self._run()
+        self.assertEqual(rc, 0)
+        self.assertIn(cp.file_sha256(d / "plan.json"), (d / "s.md").read_text(encoding="utf-8"))
+
+    def test_apply_refuses_a_different_plan(self):
+        rc, d = self._run()
+        self.assertEqual(cp.main(["--apply", str(d / "plan.json"), "--expect-sha", "0" * 64]), 2)
+
+    def test_apply_batches_sums_and_stops_on_error(self):
+        plan = {"schema": cp.PLAN_SCHEMA,
+                "items": [{"finding_id": f"f{i}", "old": ["x"], "new": []} for i in range(cp.SQL_BATCH * 2 + 1)]}
+        seen = []
+
+        def ok(chunk):
+            seen.append(len(chunk))
+            return {"plan": len(chunk), "updated": len(chunk) - 1, "skipped": 1, "edges_deleted": 2,
+                    "edges_inserted": 0, "skipped_ids": [chunk[0]["finding_id"]]}
+        res = cp.apply_plan(plan, ok)
+        self.assertEqual(seen, [cp.SQL_BATCH, cp.SQL_BATCH, 1])
+        self.assertEqual((res["updated"], res["skipped"], res["batches_done"], res["error"]),
+                         (cp.SQL_BATCH * 2 - 2, 3, 3, ""))
+        self.assertEqual(len(res["skipped_ids"]), 3)
+
+        def fail_second(chunk):
+            if seen and len(seen) >= 3:
+                raise RuntimeError("rpc grm_cfr_refs_fix_apply failed (http_500)")
+            return ok(chunk)
+        res = cp.apply_plan(plan, fail_second)
+        self.assertEqual((res["batches_done"], res["error"]), (0, "rpc grm_cfr_refs_fix_apply failed (http_500)"))
+        with self.assertRaises(ValueError):
+            cp.apply_plan({"items": []}, ok)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,65 @@ update public.findings f
 
 delete from public.axis_fix_backup where reason = '218 cfr_refs';
 
+-- 106 해석기(대응표 원래대로)
+create or replace function public.grm_parse_citation(p_raw text)
+returns table (citation_key text, citation_paragraph text, confidence numeric, basis text)
+language sql
+immutable
+set search_path = public
+as $$
+  -- 21 CFR 절(Part.Section)
+  select '21 CFR ' || m[1] || '.' || m[2], lower(coalesce(m[3], '')), 1.0::numeric, 'cfr'
+    from (select regexp_match(p_raw, '^\s*21\s*CFR\s*(?:Part\s*)?(\d{1,4})\.(\d{1,4})((?:\([A-Za-z0-9]+\))*)\s*$', 'i') as m) t
+   where m is not null
+  union all
+  -- 21 CFR Part 단독
+  select '21 CFR ' || m[1], '', 0.9::numeric, 'cfr_part'
+    from (select regexp_match(p_raw, '^\s*21\s*CFR\s*(?:Part\s*)?(\d{1,4})\s*$', 'i') as m) t
+   where m is not null
+  union all
+  -- 21 U.S.C.
+  select '21 USC ' || lower(m[1]), lower(coalesce(m[2], '')), 1.0::numeric, 'usc'
+    from (select regexp_match(p_raw, '^\s*21\s*U\.?\s*S\.?\s*C\.?\s*(?:§+|section)?\s*(\d{3}[A-Za-z]?(?:-\d+)?)((?:\([A-Za-z0-9]+\))*)\s*$', 'i') as m) t
+   where m is not null
+  union all
+  -- FD&C Act section N -> U.S.C. (대응표에 있는 것만)
+  select '21 USC ' || map.usc, lower(coalesce(m[2], '')), 0.9::numeric, 'fdca_section'
+    from (select regexp_match(p_raw, '^\s*section\s+(\d{3}[A-Za-z]?(?:-\d+)?)((?:\([A-Za-z0-9]+\))*)\s*$', 'i') as m) t
+    join (values
+      ('201','321'),('301','331'),('303','333'),('402','342'),('403','343'),('409','348'),
+      ('501','351'),('502','352'),('503','353'),('503b','353b'),('505','355'),('505-1','355-1'),
+      ('506','356'),('510','360'),('512','360b'),('515','360e'),('519','360i'),('520','360j'),
+      ('704','374'),('801','381')
+    ) as map(fdca, usc) on map.fdca = lower(t.m[1])
+   where m is not null
+  union all
+  -- 식약처 별표: 규칙명 + 표 + 호(여러 개면 호마다 한 행) + 목
+  select coalesce(nullif(btrim(l.law), ''), '[규칙 미상]') || ' 별표' || l.tbl || ' 제' || i.item || '호',
+         coalesce((regexp_match(l.rest, '([가-하])목'))[1] || '목', ''),
+         case when nullif(btrim(l.law), '') is null then 0.7 else 0.95 end::numeric,
+         'mfds_byeolpyo'
+    from (select (regexp_match(p_raw, '^\s*(.*?)\s*\[별표\s*(\d+(?:의\d+)?)\]\s*(.*)$'))[1] as law,
+                 (regexp_match(p_raw, '^\s*(.*?)\s*\[별표\s*(\d+(?:의\d+)?)\]\s*(.*)$'))[2] as tbl,
+                 (regexp_match(p_raw, '^\s*(.*?)\s*\[별표\s*(\d+(?:의\d+)?)\]\s*(.*)$'))[3] as rest) l
+    cross join lateral (
+      select (mm)[1] as item from regexp_matches(l.rest, '제\s*(\d+(?:[.의]\d+)*)\s*호', 'g') as mm
+      union all
+      select (mm)[1] from regexp_matches(l.rest, '^(\d+(?:\.\d+)*)\s*$') as mm
+    ) i
+   where l.tbl is not null and l.law !~ '[*0]{4,}'
+  union all
+  -- 식약처 별표: 항목 없이 표만 (행정처분의 / Ⅰ·Ⅱ 같은 잘린 표기)
+  select coalesce(nullif(btrim(l.law), ''), '[규칙 미상]') || ' 별표' || l.tbl, '', 0.5::numeric, 'mfds_table'
+    from (select (regexp_match(p_raw, '^\s*(.*?)\s*\[별표\s*(\d+(?:의\d+)?)\]\s*(.*)$'))[1] as law,
+                 (regexp_match(p_raw, '^\s*(.*?)\s*\[별표\s*(\d+(?:의\d+)?)\]\s*(.*)$'))[2] as tbl,
+                 (regexp_match(p_raw, '^\s*(.*?)\s*\[별표\s*(\d+(?:의\d+)?)\]\s*(.*)$'))[3] as rest) l
+   where l.tbl is not null and l.law !~ '[*0]{4,}'
+     and l.rest !~ '제\s*\d' and l.rest !~ '^\d+(?:\.\d+)*\s*$'
+$$;
+
+revoke all on function public.grm_parse_citation(text) from public, anon, authenticated;
+
 -- 113 본문
 create or replace function public.grm_text_citations(p_source text, p_text text)
 returns table (citation_key text, citation_paragraph text, confidence numeric, basis text)

@@ -934,6 +934,7 @@ grm-api-intake/
    ├─ grm-findings-review-queue.yml      # [검토 대기] needs_review 큐 나이 감시 — 데이터품질팀 업무
    ├─ grm-findings-review-decide.yml     # [검토 대기] 사람 판정 파일 적용(수동, apply 기본 false=미리보기)
    ├─ grm-wl-findings-fix.yml            # [WL findings 수리] 지적 아님 숨김(exclude)·추출기 수리분 재추출(reextract)·명단대로 분류 변경(category) — 수동, apply 기본 false=미리보기
+   ├─ grm-cfr-refs-fix.yml               # [지적 조항칸 정정 218] cfr_refs_fix_plan.py — 수동, 기본 미리보기(DB 전체 계획·게이트 대조·211.34 문장 첨부), 적용은 미리보기 계획 sha 가 같을 때만(grm-db-heavy 줄)
    ├─ grm-fda-import-alert.yml           # [수입경보] 66-40·66-41 스냅샷(현재 수집 꺼짐)
    ├─ grm-import-alert-seed.yml          # [수입경보] 대표가 승인한 항목(company/editorial/approved/)을 브리프 후보로 넣는 수동 실행 — 기본 미리보기, 있는 행은 건너뜀
    ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] 원장 적재(grm-fda-import-alert.yml) 성공 뒤 자동 — import_alerts_refresh.py(service_role) → 변경 시에만 골든 재동결·PR → `automerge` 라벨(검사 초록일 때 머지)

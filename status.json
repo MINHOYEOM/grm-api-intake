@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T03:13:34Z",
+ "generated_at": "2026-12-27T03:22:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52049594121,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T03:17:50Z",
+    "updatedAt": "2026-12-27T03:18:23Z",
+    "headBranch": "claude/wl-clause-data-fix-218",
+    "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52049594121"
+   },
+   {
+    "databaseId": 52049208939,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T03:14:15Z",
+    "updatedAt": "2026-12-27T03:21:52Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2749)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52049208939"
+   },
+   {
     "databaseId": 52047950597,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "automation/monthly-topics-52045451198",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52045855192"
-   },
-   {
-    "databaseId": 52045415881,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T02:37:20Z",
-    "updatedAt": "2026-12-27T02:46:42Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2746)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52045415881"
-   },
-   {
-    "databaseId": 52043522379,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T02:19:34Z",
-    "updatedAt": "2026-12-27T02:26:43Z",
-    "headBranch": "automation/findings-facets-auto-52042806665",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52043522379"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52050022274,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T03:21:54Z",
+    "updatedAt": "2026-12-27T03:22:31Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52050022274"
+   },
+   {
     "databaseId": 52048631141,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52040514229"
-   },
-   {
-    "databaseId": 52039543691,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T01:41:50Z",
-    "updatedAt": "2026-12-27T01:42:12Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039543691"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -103,6 +103,38 @@ class Plan(unittest.TestCase):
                                   detail="Specifically, see 21 CFR 211.100 (a)."))
         self.assertEqual(p["new"], ["21 CFR 211.100(a)", "section 503A"])
 
+    def test_wl_stale_value_is_filled_from_text(self):
+        """본문을 다시 받은 편지 — 옛·새 규칙이 같아도 본문에서 읽히는 조항이 저장값에 없으면 더한다."""
+        t = "Your firm failed (21 CFR 207.49(a)(4)). See also 21 CFR 207.41(a)."
+        self.assertEqual(cp._legacy_extract(t), cp.fe._extract_us_legal_refs(t))
+        p = cp.plan_row(self._row(t, ["21 CFR 207.49(a)(4)"]))
+        self.assertEqual(p["new"], ["21 CFR 207.49(a)(4)", "21 CFR 207.41(a)"])
+        self.assertEqual(p["kinds"], ["stale_value_filled"])
+        # 483 은 저장 당시 본문(정리한 상세)과 detail_text 가 달라 채우지 않는다 — 규칙이 바꾼 것만.
+        self.assertIsNone(cp.plan_row(self._row(t, ["21 CFR 207.49(a)(4)"], source="FDA 483")))
+
+    def test_wl_stale_advice_211_34_is_removed(self):
+        p = cp.plan_row(self._row("Failure (21 CFR 211.22). " + ADVICE.replace("21 CFR 211.34", "the regulations"),
+                                  ["21 CFR 211.22", "21 CFR 211.34"]))
+        self.assertEqual(p["new"], ["21 CFR 211.22"])
+        self.assertEqual(p["kinds"], ["advice_211_34_removed"])
+
+    def test_gate_check_counts_blocks_and_restores_gate(self):
+        import findings_extractors as fe
+        import grm_findings as gf
+        fx = json.loads((ROOT / "tests" / "golden" / "warning_letter_violations.input.json").read_text(encoding="utf-8"))
+        s = json.loads((ROOT / "tests" / "fixtures" / "wl_violations_1123" / "samples.json")
+                       .read_text(encoding="utf-8"))["samples"][0]
+        raw = {"firm": s["firm"], "posted_date": s["published_date"], "letter_date": "",
+               "issuing_office": s["issuing_office"], "subject": s["subject"],
+               "url": "https://www.fda.gov/warning-letters/fixture", "wl_body_full": s["wl_body_full"]}
+        rs = gf.raw_signal_from_row(fx["row"], raw)   # 편지 전문 경로(구조화 위반 목록이 없는 편지)
+        real = fe._legacy_has_legal_ref
+        g = cp.gate_check([rs])
+        self.assertIs(fe._legacy_has_legal_ref, real)
+        self.assertEqual((g["letters"], g["mismatches"], g["letters_failed"]), (1, 0, 0))
+        self.assertGreater(g["blocks"], 0)
+
     def test_sql_batches_and_quotes(self):
         items = [{"finding_id": f"f{i}", "old": ["x"], "new": ["it's"]} for i in range(cp.SQL_BATCH + 1)]
         sql = cp.to_sql({"items": items})

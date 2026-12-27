@@ -104,7 +104,8 @@ def source_text(row: dict[str, Any]) -> str:
     return row.get("finding_text") or ""
 
 
-def kinds(removed: list[str], added: list[str]) -> list[str]:
+def kinds(removed: list[str], added: list[str], rule_added: list[str] | None = None) -> list[str]:
+    """실제로 빠진·더해진 항목의 꼴. rule_added 밖의 더한 항목은 규칙 수리가 아니라 낡은 저장값을 본문으로 채운 것."""
     out = set()
     for r in removed:
         if r.startswith("21 CFR 211.34"):
@@ -114,7 +115,9 @@ def kinds(removed: list[str], added: list[str]) -> list[str]:
         else:
             out.add("other_removed")
     for r in added:
-        if re.search(r"(?:§ |section )\d+[A-Za-z]", r):
+        if rule_added is not None and r not in rule_added:
+            out.add("stale_value_filled")
+        elif re.search(r"(?:§ |section )\d+[A-Za-z]", r):
             out.add("trailing_letter_kept")
         elif r.startswith("21 CFR"):
             out.add("cfr_added")
@@ -127,12 +130,19 @@ def plan_row(row: dict[str, Any]) -> dict[str, Any] | None:
     text = source_text(row)
     old = _legacy_extract(text)
     new = fe._extract_us_legal_refs(text)
-    if old == new:
-        return None
     stored = row.get("cfr_refs")
     stored = list(stored) if isinstance(stored, list) else []
+    wl = row.get("source") == "FDA Warning Letter"
+    if old == new and not (wl and stored != new):
+        return None
     removed = [r for r in old if r not in new]
     added = [r for r in new if r not in old]
+    if wl:
+        # 경고서한은 본문을 나중에 다시 받은 편지가 있어(옛 480자 절단 복원) 저장값이 본문보다 낡은 행이 있다.
+        # 지금 규칙으로 본문에서 읽히는 조항은 모두 더하고, 권고 문장의 211.34 는 저장값에 남아 있어도 뺀다
+        # (운영 DB 본문의 211.34 563건은 전부 권고 문장이었다). 그 밖의 저장 항목은 규칙이 뺀 것만 뺀다.
+        removed += [r for r in stored if r.startswith("21 CFR 211.34") and r not in new and r not in removed]
+        added = [r for r in new if r not in stored]
     if stored == old:
         target = list(new)
     else:
@@ -140,7 +150,9 @@ def plan_row(row: dict[str, Any]) -> dict[str, Any] | None:
     if target == stored:
         return None
     return {"finding_id": row["finding_id"], "source": row.get("source"), "old": stored, "new": target,
-            "stored_was_legacy": stored == old, "kinds": kinds(removed, added)}
+            "stored_was_legacy": stored == old,
+            "kinds": kinds([r for r in stored if r not in target], [r for r in target if r not in stored],
+                           [r for r in new if r not in old])}
 
 
 def build_plan(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -175,6 +187,40 @@ def fetch_rows(base: str, key: str) -> list[dict[str, Any]]:
     return rows
 
 
+def gate_check(raw_signals: list[dict[str, Any]]) -> dict[str, Any]:
+    """편지 전문마다 지적 나누기를 돌리며, 블록 게이트의 조항 판정(_legacy_has_legal_ref)이 옛 추출(이 파일의
+    _legacy_extract)이 비었는가와 한 번이라도 다른지 센다. 다르면 서한 나누기·finding_id 가 바뀔 수 있다."""
+    calls, mismatches, failed = 0, [], 0
+    real = fe._legacy_has_legal_ref
+
+    def spy(text: str) -> bool:
+        nonlocal calls
+        calls += 1
+        got = real(text)
+        if got != bool(_legacy_extract(text)):
+            mismatches.append((text or "")[:160])
+        return got
+
+    fe._legacy_has_legal_ref = spy
+    try:
+        for rs in raw_signals:
+            try:
+                fe.findings_from_raw_signal(rs)
+            except Exception:  # 나누기 실패는 이 비교 밖 — 세기만 한다
+                failed += 1
+    finally:
+        fe._legacy_has_legal_ref = real
+    return {"letters": len(raw_signals), "blocks": calls, "mismatches": len(mismatches),
+            "mismatch_samples": mismatches[:20], "letters_failed": failed}
+
+
+def fetch_raw_signals(base: str, key: str) -> list[dict[str, Any]]:
+    import findings_supabase_backfill as fsb
+    # 행 그대로 넘긴다 — raw_json 글은 추출기가 스스로 읽는다(findings_supabase_backfill 과 같다).
+    return fsb._fetch_all_pages(base, key, "raw_signals", select="*", page_size=200, order="raw_signal_id.asc",
+                                extra_params={"source": "eq.FDA Warning Letter"})
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -182,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--output", required=True, help="계획 JSON 경로")
     p.add_argument("--sql-output", help="적용 SQL 경로(grm_cfr_refs_fix_apply 호출)")
     p.add_argument("--input", help="DB 대신 이 JSON 행 목록을 읽는다(시험·재현용)")
+    p.add_argument("--gate-check", help="경고서한 편지 전문 전체로 블록 게이트가 옛 판정과 같은지 세어 이 경로에 쓴다")
     p.add_argument("--supabase-url", help="미지정 시 $SUPABASE_URL")
     p.add_argument("--service-role-key", help="미지정 시 $SUPABASE_SERVICE_ROLE_KEY")
     args = p.parse_args(argv)
@@ -200,6 +247,10 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         try:
             rows = fetch_rows(base, creds[1])
+            if args.gate_check:
+                gate = gate_check(fetch_raw_signals(base, creds[1]))
+                Path(args.gate_check).write_text(json.dumps(gate, ensure_ascii=False, indent=1), encoding="utf-8")
+                print(json.dumps({k: v for k, v in gate.items() if k != "mismatch_samples"}, ensure_ascii=False))
         except (RuntimeError, ValueError) as exc:
             print(f"cfr_refs_fix_plan: {exc}", file=sys.stderr)
             return 2

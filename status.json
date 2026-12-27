@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T02:52:07Z",
+ "generated_at": "2026-12-27T03:13:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52047950597,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T03:02:18Z",
+    "updatedAt": "2026-12-27T03:08:42Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh monthly topic roundups (#2747)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52047950597"
+   },
+   {
+    "databaseId": 52047052180,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T02:53:22Z",
+    "updatedAt": "2026-12-27T03:00:16Z",
+    "headBranch": "automation/news-auto-52046957357",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52047052180"
+   },
+   {
     "databaseId": 52045855192,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-facets-auto-52042806665",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52043522379"
-   },
-   {
-    "databaseId": 52042748760,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T02:12:18Z",
-    "updatedAt": "2026-12-27T02:21:02Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2744)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52042748760"
-   },
-   {
-    "databaseId": 52040914285,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T01:55:07Z",
-    "updatedAt": "2026-12-27T02:01:30Z",
-    "headBranch": "automation/findings-docs-auto-52039817672",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52040914285"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52048631141,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T03:08:44Z",
+    "updatedAt": "2026-12-27T03:12:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52048631141"
+   },
+   {
     "databaseId": 52046378464,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039543691"
-   },
-   {
-    "databaseId": 51974564313,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T16:21:30Z",
-    "updatedAt": "2026-12-26T16:22:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51974564313"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52048507148,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T03:07:32Z",
+    "updatedAt": "2026-12-27T03:12:27Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한: 틀린 국문 723건 교체 묶음, 분류 45건 명단 (#2748)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52048507148"
+   },
    {
     "databaseId": 52039433936,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한 글 끝 회신 안내 빼기 408건 + 인용문 번호 수리분 7건 국문 (#2726)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959110811"
-   },
-   {
-    "databaseId": 51930673798,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T09:51:01Z",
-    "updatedAt": "2026-12-26T09:51:52Z",
-    "headBranch": "main",
-    "displayTitle": "번역: 경고서한 글 5건에서 문장 사이에 낀 쪽머리를 뺀다 (#2717)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51930673798"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

@@ -161,6 +161,7 @@ from grm_i18n import (  # noqa: E402
     hide_reply_address, noop as N_,
 )
 from wl_anatomy import split_wl_finding  # noqa: E402
+import wl_reply_eval  # noqa: E402  [회신 평가 2026-12-27] 경고서한의 회신 평가 글을 문서 끝에 모은다
 from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
 from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexNow]
 import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
@@ -6864,7 +6865,8 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
     것만, 같은 업체(정규화 키)는 빼고, 업체당 1건. 데이터 순서(점수순)를 그대로 따른다."""
     if not entries:
         return []
-    numbers = {f.get("finding_id"): i for i, f in enumerate(doc.get("findings") or [], 1)}
+    numbers = wl_reply_eval.finding_numbers(doc)
+    known = {f.get("finding_id") for f in doc.get("findings") or []}
     own = canonical(doc.get("firm_key") or "")
     seen: set[str] = set()
     out: list[dict[str, Any]] = []
@@ -6873,7 +6875,7 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
             continue
         src_fid, tdoc_id, tfid, _score = row
         target = docs_by_id.get(tdoc_id)
-        if target is None or src_fid not in numbers or target is doc:
+        if target is None or src_fid not in known or target is doc:
             continue
         if allowed_slugs is not None and target["slug"] not in allowed_slugs:
             continue
@@ -6892,7 +6894,7 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
             "firm_name": target.get("firm_name") or "",
             "agency": target.get("agency") or "",
             "date": doc_display_date(target),
-            "excerpt": _excerpt(body), "no": numbers[src_fid],
+            "excerpt": _excerpt(body), "no": numbers.get(src_fid),   # 회신 평가에는 번호가 없다
         })
         if len(out) >= limit:
             break
@@ -7499,7 +7501,7 @@ def build_doc_evidence_url_index(
         slug = doc.get("slug") or ""
         if not url or not slug:
             continue
-        index[url] = (slug, len(doc.get("findings") or []))
+        index[url] = (slug, len(wl_reply_eval.shown_findings(doc)))   # 문서 화면의 지적 수
     return index
 
 
@@ -10372,6 +10374,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     facets_en = restrict_facets_to_tree(load_findings_facets(FINDINGS_FACETS_EN_FILE), facets)
     docs_data = load_findings_docs()
     ncr_labels = attach_ncr_notes(docs_data)
+    # [회신 평가 2026-12-27 · 대표 승인] FDA 가 회신을 평가한 글을 문서 끝에 모은다. 어긋난 글은 평소처럼 지적으로 보인다.
+    for _p in wl_reply_eval.attach(docs_data):
+        print(f"::warning::회신 평가 명단 — {_p}", file=sys.stderr)
     # [회신 사례 2026-12-22] 인용문이 저장 원문과 한 글자라도 다르면 여기서 빌드가 멈춘다.
     response_cases = response_cases_page.load_checked(docs_data)
     reply_checklist = reply_page.load_checked(docs_data, response_cases)
@@ -11843,14 +11848,18 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                   if f.get("category_label_ko") else ""}
                                  for f in (doc.get("findings") or [])],
                 }
+                _shown = wl_reply_eval.shown_findings(_doc)
+                if _shown is not _doc.get("findings"):
+                    _doc = {**_doc, "findings": _shown}
                 # [WL 해부 2026-10-31] 지적마다 한 번에 처리한다 — 용어 링크는 페이지에서
                 # 첫 곳 하나라, 나눈 지적과 안 나눈 지적을 따로 돌리면 링크 위치가 바뀐다.
                 _link = (lambda t: link_terms_in_text(t, _sel, _pp.rel_root, _used, lang=_lg))
                 _views = []
-                for f in doc.get("findings") or []:
+                for f in _doc.get("findings") or []:
                     _a = doc_finding_anatomy(doc, f, _lg, _link)
                     _views.append(_a if _a is not None else {"body": _link(finding_body(f, _lg))})
                 _anat = _views if any("lead" in v for v in _views) else None
+                _reply_eval = wl_reply_eval.view(doc, _lg, lambda t: _link(hide_reply_address(t)))
                 # [UI 2단 2026-11-12] 관련 용어 칸 — 본문에 실제로 링크된 용어만(선정 순서).
                 _doc_terms = [{"id": tid, "label": surface} for surface, tid in _sel
                               if tid in _used]
@@ -11922,6 +11931,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # [WL 해부 2026-10-31] 경고서한은 회신·판단·요구로 나눠 그린다. 나눈
                     # 지적이 하나도 없으면 None → 템플릿은 종전 문단만 낸다(바이트 불변).
                     finding_anatomies=_anat,
+                    reply_eval=_reply_eval,
                     # [B1] 이 업체의 정적 페이지가 있으면 그리로(색인 가능·팔로우),
                     # 없으면 종전대로 조회 화면으로(nofollow) — 템플릿이 가른다.
                     # [다국어] 그 언어 트리에 있는 것만 잇는다(_firm_slug_for).

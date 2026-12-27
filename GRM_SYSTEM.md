@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.373` |
+| 문서 버전 | `v1.374` |
 | 최종 수정일 | 2026-12-27 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -525,6 +525,7 @@ FDA 가 경고서한에서 회사 회신을 부족하다고 본 이유를 질문
 - **확인하지 않은 항목은 공개되지 않습니다.** 원문과 대조한 사람이 `python web/reply_cards.py approve <호> <카드> --by 이름` 으로 남긴 내용 지문이 맞아야 나오고, 문장을 고치면 다시 확인할 때까지 내려갑니다. 매주 후보는 `reply_candidates.py` 가 규칙으로 골라 발행 워크플로 요약에 보입니다(읽기만).
 - **이 회사의 그 뒤**(`web/firm_aftermath.py`·`partials/card_aftermath.html`, 자료 `web/data/firm_aftermath.json`): 483 카드에 그 회사의 실사 종료(FDA 판정)·수입경보 등재·경고서한·483 공개를 날짜순으로 보입니다. FEI 와 실사 종료일이 둘 다 같은 공개 기록만 잇고, 기록이 없으면 칸을 만들지 않습니다. 2026-12-28 호부터 보이고(`FROM_ISSUE`) 그 전 호는 그대로입니다. 발행 워크플로가 `firm_aftermath_refresh.py` 로 다시 만듭니다. 그 경고서한에 적힌 회신·판단은 `reply_cards.json` 의 `own` 항목이고 같은 확인을 거치며, 나오면 다른 회사 사례를 대신합니다.
 - **이 실사 뒤**(`web/doc_aftermath.py`, 자료 `web/data/doc_aftermath.json`): 483 문서 페이지 공유 줄 아래에 그 실사의 FDA 판정·수입경보 등재·경고서한을 날짜순으로 보입니다. 연결 조건은 위와 같고 211 연결표(`firm_event_wl_link`)가 이은 서한을 더합니다(이름으로만 이은 쌍은 업체 키가 같을 때만, 공개 지적이 있는 서한만). `grm-findings-docs.yml` 이 `doc_aftermath_refresh.py` 로 다시 만들고, 읽기 실패면 지난 파일, 20% 넘게 줄면 그대로 두고 알림, 20% 넘게 늘면 사람 검토.
+- **FDA의 회신 평가**(`web/wl_reply_eval.py`, 명단 `web/data/wl_reply_eval.json`): 경고서한 53통의 문서 화면에서 FDA 가 회사 회신을 평가한 글을 지적 목록에서 떼어 문서 끝에 묶음별로 모으고, 어느 편지에나 있는 안내는 접습니다(건수 표기 '지적 n건 · 회신 평가 m건', `#finding_id` 앵커 유지). 자료·검색·분류 집계는 그대로입니다. 본문이 바뀌거나 숨겨진 글은 평소처럼 지적으로 보이고 주간 갱신(`grm-findings-docs.yml`)이 이슈로 알립니다.
 - **매주 절차**는 `company/situation-room/reply-cards.md`(반납 전 회신 칸 기자·교열)입니다. `grm-reply-prep` 이 이번 호의 그 뒤 자료와 경고서한 본문(`reply_letters.py`, 공개 지적을 anon 키로 직접 읽음. `findings_docs.json` 은 지적 3건 미만 문서를 싣지 않습니다)을 준비하고, 발행 조립(`grm-web-publish`)이 교열이 통과시킨 카드만 `reply_cards.json` 에 넣습니다. 빈 카드와 까닭은 발행 PR 본문과 이슈에 나옵니다. `본문 통과` 뒤에 본문 세 파일이 바뀐 호는 반납 도구(`reply_stage.py finish`)와 브릿지가 막습니다(`return_body_check.py`, 기준은 마지막 `본문 통과` 커밋). 다시 통과시키는 길은 `reply_stage.py recheck` 입니다.
 - DB 함수 `findings_checklist`(043→080→136)·`findings_clause_excerpt`(080)는 남겨 두었지만 **부르는 화면이 없습니다**. 공개 키로 계속 부를 수 있으므로 SQL 계약 시험(`ChecklistSqlContractTest`)은 유지합니다.
 
@@ -833,6 +834,7 @@ grm-api-intake/
 │  ├─ naver_blog_slot.py         # [2026-11-26] 네이버 블로그 '왜 중요한가' 슬롯 도구 — `--candidate`(빌드와 같은 483·근거 자료)·`--check`(게이트 = `render.naver_blog_slot_problems`: 같은 카드·2~3문장·새 숫자 금지·사이트 카드 겹침 ≤25%). 슬롯 `data/naver_blog/<발행일>.json` 은 대외홍보팀 Routine(`company/outreach/naver-blog-why.md`)이 쓰고 PR `naver-blog(why):` 를 워치독이 초록 30분 뒤 머지, 빌드가 원고에 '왜 중요한가' 칸으로 넣는다(게이트 미통과면 그 칸만 뺀다)
 │  ├─ utm.py                     # [성장 2026-09-23] UTM 부착 헬퍼 + 채널 사전 `CHANNELS`(링크드인·주간/영문/서비스 안내 메일 본문·전달·용어집 PDF·구독 확인 메일 — 내보내는 모든 링크의 단일 정본, 2026-11-04). RUM(Cloudflare)은 쿼리를 안 읽으므로 소비자는 base.html 의 first-touch 계측(087 가입 시·104 도착 시 정수 카운트)뿐
 │  ├─ wl_anatomy.py              # [WL 해부 2026-10-31] 경고서한 국문 지적을 '지적 내용·회사 회신·FDA 판단·FDA 요구'로 나눈다(FDA 문장 무변형·이으면 원문·확신 없으면 None). 문서 페이지(findings_doc.html)와 브리프 카드 문서 링크 문구가 쓴다
+│  ├─ wl_reply_eval.py           # [회신 평가 2026-12-27] 경고서한의 회신 평가 글을 문서 끝에 모은다 — 사람이 편지와 대조한 명단(data/wl_reply_eval.json: 글 번호·묶음·짝 지적·조각 자리·본문 해시). 어긋나면 지적으로 되돌리고 알린다
 │  ├─ detail_footer.py           # [영문 483 정적 상세 2026-12-14] 483 '구체 내용' 끝의 양식 바닥글을 화면에서만 걷는다(doc-detail.js trimFormFooter 와 같은 규칙·실데이터 10,515건 대조 일치). 영문 문서 페이지가 상세를 서버 렌더로 실을 때 쓴다
 │  ├─ glossary_clause_links.py    # [4축 용어→조항 2026-12-17] 용어 카드의 '이 용어가 연결된 조항' — 조항 페이지(/clauses/·/findings/clause/)가 실제로 건 용어 링크를 빌드 산출물에서 읽어 거꾸로 싣는다(근거 없는 연결 0, 조항 페이지를 다 쓴 뒤 용어 카드를 쓴다). 게이트 `tests/test_web_glossary_clause_links.py`: 양방향 일치·없는 페이지 금지(국·영 전수)
 │  ├─ guideline_backlinks.py      # [4축 가이드라인→용어·조항 2026-12-17] 자료실 항목이 건 용어·조항 연결(library_guideline_meta.json)의 역방향 — 용어 카드·조항 문서 페이지의 '관련 가이드라인'(대체됨·초안·폐지는 상태 칩). 자료실 항목 `<li id="lib-<id>">` 앵커로 되돌림. 게이트 `tests/test_web_guideline_backlinks.py`

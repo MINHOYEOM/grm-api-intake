@@ -1,0 +1,321 @@
+{
+ "schema_version": "grm-findings-category-fix/v1",
+ "source": "FDA Warning Letter",
+ "items": [
+  {
+   "finding_id": "finding-02b33ab4ba90188d5d014602",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "abb36af50f8ac24aa0ef0547ab3a6261a399dbda97f846e8af9fb63a21c065a2",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-0ca0f608fd0be3b413e0e724",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "9a29ed70b462beb6493617a3303daf83d8d2114dc8d09f6b8d6bb836cd4d1a69",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-19186407afc9af3164e7289c",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "46c73f42fa912dd5377709fe47b747dfdd0497a9ad690c701143f9b81f466a29",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-228aa329a93757b601b1f508",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "273ebfba640985572dc2884432ceda48917fcc93d1167b756300198a4e46fb3f",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-2665ec33087a7e0f882bc12c",
+   "from": "deviation_capa",
+   "to": "equipment_facility",
+   "text_sha256": "09e9a3b2fa92ab3bcd48df5efd002ab544dfffe4849e2262a4bd9d04c7a801a6",
+   "reason": "건물의 청결·위생 상태(21 CFR 211.56) 위반"
+  },
+  {
+   "finding_id": "finding-31e46f6e424b76f0127c4108",
+   "from": "complaint_recall",
+   "to": "labeling_packaging",
+   "text_sha256": "a550d8d0f516298d0428f6ba1d8d04de1397fe8ff766e0c234e062d16870209c",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-329d70c6bf1c7c020f7db33c",
+   "from": "labeling_packaging",
+   "to": "regulatory_reporting",
+   "text_sha256": "90ae6e405c9d9a6edef7b048775335c3fe5dae17c5c85c7573a30a2a0d2008d3",
+   "reason": "의약품 목록 신고(510(j)·207) 위반"
+  },
+  {
+   "finding_id": "finding-3560b39c05412dab396ad276",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "e1ddc132bf59c262f58337dc90dfb273b29ed827cf45065767dfc1ad2f6fe126",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-3a921fec21b8f23d0964f7b3",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "09582ef9bd749f4c1cdf9e8659599f6c42a9556a3d5ceec90334ba4748d5faac",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-3cbeb2315733737a0215d110",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "7118b2bc430bb00dd49034f4832e5d639cfd0648a3af61053a9373ed077818eb",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-4acca9c775cba304cf515f2e",
+   "from": "aseptic_sterility_assurance",
+   "to": "qc_lab_controls",
+   "text_sha256": "26cb3f04bd83baaf330a5e591ea0f063ed8bbbf11109cf053f935677be74aa82",
+   "reason": "시험실 관리·완제 시험·시험기록(21 CFR 211.160·165·194) 위반"
+  },
+  {
+   "finding_id": "finding-4c8183f2ddfb9af6ef408bc6",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "0a76073474e46368429801f4855e7d1cdf9195aac132152ab0a53c0887d3cf48",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-5008f39742f7da0bc5615c1b",
+   "from": "aseptic_sterility_assurance",
+   "to": "qc_lab_controls",
+   "text_sha256": "b1389d8f0ace6c5e45a840abb3cd5d62602ae05f97029bbacd665bf6d676be4a",
+   "reason": "시험실 관리·완제 시험·시험기록(21 CFR 211.160·165·194) 위반"
+  },
+  {
+   "finding_id": "finding-503ae12c9b21e1be34d538e1",
+   "from": "complaint_recall",
+   "to": "documentation_records",
+   "text_sha256": "5c912a567278c0f8e36384e854c5036ad9dad4b55b3c6b3fae2c054dfb6241f9",
+   "reason": "제조·유통 기록 보관(21 CFR 211.180(a)) 위반"
+  },
+  {
+   "finding_id": "finding-6675e8d8f0c56844c6af348e",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "f17f4d53bfbe4e2b78bef8aaf87517843fa4fec80ad731d49c67dc1ca03c343c",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-6d4457face71b3cf96bef9c3",
+   "from": "complaint_recall",
+   "to": "qc_lab_controls",
+   "text_sha256": "e7bb9d00166872c2bc93489d76ff05dcdcc5d21fd08361c3a0c3f6d13cdc999f",
+   "reason": "시험실 관리·완제 시험·시험기록(21 CFR 211.160·165·194) 위반"
+  },
+  {
+   "finding_id": "finding-735cc7df49996583f6662bb5",
+   "from": "complaint_recall",
+   "to": "stability_storage",
+   "text_sha256": "44c16cb2d6f02142931a42164abc23f3ab2364d5b587e1857c87ce4c1d74ed1c",
+   "reason": "안정성 시험 계획(21 CFR 211.166) 위반"
+  },
+  {
+   "finding_id": "finding-7b0b118bae226b73e4885d94",
+   "from": "environmental_monitoring",
+   "to": "equipment_facility",
+   "text_sha256": "d312fe5d59fe50dfc4868517eed294ba695409239ea2d28d6a0ba1271387af4a",
+   "reason": "건물의 청결·위생 상태(21 CFR 211.56) 위반"
+  },
+  {
+   "finding_id": "finding-7baf1315b9ddc1ef527a5821",
+   "from": "complaint_recall",
+   "to": "process_validation",
+   "text_sha256": "9694921cda60ef160254420889363c8e5bd9bd92d5447864bfe7c615153da210",
+   "reason": "제조·공정관리 절차와 밸리데이션(21 CFR 211.100·110) 위반"
+  },
+  {
+   "finding_id": "finding-7e479a775d3938dfc8e18c29",
+   "from": "documentation_records",
+   "to": "aseptic_sterility_assurance",
+   "text_sha256": "282458508ec6193c1623976019e1436d4df96f5afa87e3262316149c43c09acc",
+   "reason": "무균시험(21 CFR 610.12) 위반"
+  },
+  {
+   "finding_id": "finding-821a168fad8023fbb5683ff3",
+   "from": "qc_lab_controls",
+   "to": "material_supplier_control",
+   "text_sha256": "0b0fdf620e7e7384cc401c8fe280a481cb366cacd023174379cac00567960fd1",
+   "reason": "원료 확인시험(21 CFR 211.84) 위반"
+  },
+  {
+   "finding_id": "finding-837a2917d0ba187cca85d501",
+   "from": "deviation_capa",
+   "to": "material_supplier_control",
+   "text_sha256": "0e6aa850ab6be4e78f1f16e9190d7323b1ee1618decacf5997a9f2ef3488cac4",
+   "reason": "원료 확인시험(21 CFR 211.84) 위반"
+  },
+  {
+   "finding_id": "finding-897f2b1e05c71e3687cc3d24",
+   "from": "aseptic_sterility_assurance",
+   "to": "cleaning_validation",
+   "text_sha256": "66e0ca90695e6c504127ab533e8670c1f557927ba2d54d05bbf4018bc0d75459",
+   "reason": "설비 세척(21 CFR 211.67)과 세척 밸리데이션 위반"
+  },
+  {
+   "finding_id": "finding-89fdb72094c70284d8bf697f",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "747efca6c38c8dd7f5e7d59f1f9a24799664dd9dc8c8ee344356a0628f2f1c97",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-901f7ef387429c4bbb90ec51",
+   "from": "deviation_capa",
+   "to": "process_validation",
+   "text_sha256": "2dd002f06b1d6d8ca599c762d271fc26801eb1c916f51d0c77c3b3bdd8691d8a",
+   "reason": "제조·공정관리 절차와 밸리데이션(21 CFR 211.100·110) 위반"
+  },
+  {
+   "finding_id": "finding-9941c6e78c9cdbe6b66641f4",
+   "from": "aseptic_sterility_assurance",
+   "to": "qc_lab_controls",
+   "text_sha256": "371f5b60fba59760190a7f70f9cf180d8b4466ce8b879dafa8e19f6525d00b24",
+   "reason": "시험실 관리·완제 시험·시험기록(21 CFR 211.160·165·194) 위반"
+  },
+  {
+   "finding_id": "finding-9c1dd2156cf41843b5fa3de3",
+   "from": "labeling_packaging",
+   "to": "regulatory_reporting",
+   "text_sha256": "d79e7535e124fbfc0c2a62918bbc5a2581f8667dbc44dadb901e4a8006c3f89a",
+   "reason": "의약품 목록 신고(510(j)·207) 위반"
+  },
+  {
+   "finding_id": "finding-a134a5e0de2c9e416c77a99a",
+   "from": "complaint_recall",
+   "to": "deviation_capa",
+   "text_sha256": "55a406f5d454bb43b28c45154a5d71433355d5c3b4c400a14df57603801846b6",
+   "reason": "설명되지 않은 불일치 조사(21 CFR 211.192) 위반"
+  },
+  {
+   "finding_id": "finding-a844f4e0ec98c110b34e2188",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "6e788289254d3dc2a080a29677da1388a5dddcfb03de3ead087ad35a8662c834",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-ac550f4b5ad6c342fa7b7c82",
+   "from": "aseptic_sterility_assurance",
+   "to": "process_validation",
+   "text_sha256": "1834f6a4f2d083187144768047a02fcba61ca12c1c9f7b3f0d194a06daf908de",
+   "reason": "제조·공정관리 절차와 밸리데이션(21 CFR 211.100·110) 위반"
+  },
+  {
+   "finding_id": "finding-ac8f5c1d1e3c849f8b65b3b7",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "0362ab232c216b89d1956a767aa54ce531b632434b49384ebaadc0cd0af79a50",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-b1ca5167019df94fe663f9ae",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "8eb8fefd4177a1ab3c33d9c8ed29f14ef22f1a3de436f9b07225a159e78ef135",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-b9c15c13ef3136b8e4be40da",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "79b6ca328aa7a590915715858ad4f8c6bf244f605d7f9741f3d015c9fc2182ac",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-ba6e36f5498620315f8cb6e5",
+   "from": "deviation_capa",
+   "to": "stability_storage",
+   "text_sha256": "94ddd02590a3dcaf832b5382db43c9c3fde9fc8c7ebb39ab9a88b613519290c2",
+   "reason": "안정성 시험 계획(21 CFR 211.166) 위반"
+  },
+  {
+   "finding_id": "finding-bccc4aee02511805e16fc172",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "358fd133e00a72c7ed61cd629c1e8da3eb62222c6546d4e64c795a408c5eada1",
+   "reason": "의약품 목록 신고(510(j)·207) 위반"
+  },
+  {
+   "finding_id": "finding-c244c7cbbefa939433e8c234",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "f266f394bb141fd82e90102f26046ad731033b7e6fee0926732d3d4e9c18dee5",
+   "reason": "시험실 관리·완제 시험·시험기록(21 CFR 211.160·165·194) 위반"
+  },
+  {
+   "finding_id": "finding-cb7ca2c8eb3562f6c9135d3b",
+   "from": "aseptic_sterility_assurance",
+   "to": "qc_lab_controls",
+   "text_sha256": "eb74e1e1fb9562b8bb3a31fbb7edb7abe4dad722eb285b4c4d169b6deed95ec9",
+   "reason": "시험실 관리·완제 시험·시험기록(21 CFR 211.160·165·194) 위반"
+  },
+  {
+   "finding_id": "finding-da7c9dcf324710da4547ad2e",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "602677320444ab8a88af9bf91d436db844cd8514e6923fc8a55b6cf471e36c31",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-e1b20e0168d27784e687c168",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "2bbc328e7fee9b633f696633a7839238a143b99f95d1a8b97333b4016338aeb2",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-e3db65125dd5883b4e356597",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "ec9d528801a4de9eb18a11e23f17fb66ac96651ca1a5bdaf8115972181bd0d17",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-f3729b3d333045a08c81caf1",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "b7eda8edf8c30e9c6ca2c2ad86418b48d99b3c4e5a4ea6b8a44242a1f040a61e",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-f3891c8ce8c66fa38e3f8c0f",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "9e396c1f6bd43ec3fa383e7febd58acd2586d0121e1991ce65ac504e4f9deaf2",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-f3f97d22fac440c819a26a16",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "4b3a55a555998d956f6e0559d9c3761858adf48c2b29044e4068c35cfa4055e2",
+   "reason": "허위표시(misbranded) 위반을 든 글"
+  },
+  {
+   "finding_id": "finding-f6df81d1d3c6478c09369d96",
+   "from": "data_integrity",
+   "to": "cleaning_validation",
+   "text_sha256": "65bfe07d200efa4e92b7fc8a0f11ed4955a3ba847a7dd65ae6c69ebd99931029",
+   "reason": "설비 세척(21 CFR 211.67)과 세척 밸리데이션 위반"
+  },
+  {
+   "finding_id": "finding-fee26d224e9c4b65c4f15564",
+   "from": "aseptic_sterility_assurance",
+   "to": "process_validation",
+   "text_sha256": "0100407cce166ca4e69b9d8d973283e61e5ef2dd78a7651ebf0568b17e0058b3",
+   "reason": "제조·공정관리 절차와 밸리데이션(21 CFR 211.100·110) 위반"
+  }
+ ]
+}

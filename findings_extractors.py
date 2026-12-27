@@ -1177,6 +1177,10 @@ def _from_warning_letter(
     if insanitary:                           # 순번은 맨 뒤 — 앞에 끼우면 이미 공개된 항목의 finding_id 가 모두 바뀐다
         parts.append(insanitary)
         part_headings.append("Insanitary Conditions")
+    for block in _wl_unnumbered_violations(body):          # 순번은 맨 뒤(위와 같은 까닭)
+        if block_parts := _wl_block_parts(block):
+            parts.append(block_parts)
+            part_headings.append("Insanitary Conditions" if "insanitary conditions" in block else "")
     # [FIND-1 P1 A-S1] 품질 게이트 — 규제 지적 신호(조항 인용 or 위반 문형)가 있는 블록만
     # 방출한다. 화장품/OTC WL 이 인용한 제품 라벨 사용법·2인칭 명령형 지시문은 신호가 없어
     # 여기서 드랍된다(scope_status='ok' 오추출 유입 차단). 정당 위반 블록은 조항/문형을
@@ -1624,7 +1628,19 @@ def _wl_inside_quotation(text: str, index: int) -> bool:
 
 def _wl_numbers_all_quoted(text: str, anchors: list[tuple[int, int]]) -> bool:
     """번호가 모두 인용문 안인가. 진짜 항목이 하나라도 있으면 False — 이미 공개된 항목의 순번(finding_id)을 바꾸지 않는다."""
-    return bool(anchors) and all(_wl_inside_quotation(text, start) for start, _end in anchors)
+    return bool(anchors) and (all(_wl_inside_quotation(text, start) for start, _end in anchors)
+                              or _wl_numbers_in_claims(text, anchors))
+
+
+# [2026-12-27] 인용문 안에 닫는 따옴표가 끼어 있으면('2. Antiviral” . . . CARDAMOM OIL') 위의 따옴표 판정이 안 된다. 홍보 문구 예시를 여는
+# 문장 뒤에만 번호가 있고 어느 것도 위반 문형으로 시작하지 않으면 제품 글의 번호로 본다. 앞의 위반 판정이 통째로 버려진 서한 2통.
+_WL_CLAIMS_LEAD_RE = re.compile(r"(?i)\bexamples? of (?:the )?(?:claims|statements|labeling)[^.:]{0,300}:")
+
+
+def _wl_numbers_in_claims(text: str, anchors: list[tuple[int, int]]) -> bool:
+    lead = _WL_CLAIMS_LEAD_RE.search(text)
+    return (lead is not None and anchors[0][0] >= lead.end()
+            and not any(_WL_FIRST_ITEM_HEAD_RE.match(text, end) for _start, end in anchors))
 
 
 def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
@@ -1685,12 +1701,13 @@ def _wl_heading_anchors(text: str) -> list[tuple[int, int]]:
 # [2026-12-25] 번호 목록이 있는 서한은 소제목을 보지 않아, 마지막 제조 위반 항목에 뒤따르는 '미승인 신약'·'허위표시'·'의약품 목록 등록'
 # 절이 통째로 붙었다(공개된 지적 51건을 읽어 확인). 번호 항목 뒤에 이 제목이 나오면 거기서 끊고 별개의 위반으로 낸다.
 # 제목 글자 그대로만 본다 — 소문자로 이어지는 본문의 'misbranding violations' 는 안 걸린다.
+# [2026-12-27] 제목이 단수('Misbranded Drug Violation')인 서한 7통도 같은 까닭으로 붙어 있어 단수도 제목으로 본다.
 # 제목 앞의 제품군·등록 말('External Analgesics …', 'Establishment Registration and …')도 제목이다 — 빼면 앞 지적 끝에 남는다.
 _WL_DRUG_SECTION_NAME = r"(?:Unapproved New Drugs?|Misbranded Drugs?|Misbranding(?: Drugs?)?|Drug Listing)"
 _WL_DRUG_SECTION_RE = re.compile(
     r"(?:(?<=[.!?\]\"”)] )(?:[A-Z][A-Za-z]+ (?:and )?){1,3}?)?(?<!\w)" + _WL_DRUG_SECTION_NAME
-    + r"(?: (?:Violations|Charges))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
-    + r")* (?:Violations|Charges)(?=\s+[A-Z(\"“‘'])")
+    + r"(?: (?:Violations?|Charges?))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
+    + r")* (?:Violations?|Charges?)(?=\s+[A-Z(\"“‘'])")
 _WL_SECTION_CATEGORIES = ("labeling_packaging", "regulatory_reporting")
 
 
@@ -1729,6 +1746,27 @@ def _wl_insanitary_section(text: str) -> str:
         return ""
     end = _WL_CGMP_SECTION_RE.search(text, match.end(), anchors[0][1])
     return text[match.end():end.start() if end else anchors[0][0]].strip()
+
+
+# [2026-12-27] 위반은 번호 없이 적고 'Corrective Actions' 절의 회신 평가에만 번호를 단 서한이 있다. 번호만 보면 위반은 모두 빠지고
+# 회신 평가만 지적으로 남는다. 첫 번호가 그 절 뒤에 있을 때만, 앞의 비위생 관찰과 조항을 괄호로 든 문장을 하나씩 지적으로 낸다.
+_WL_CORRECTIVE_SECTION_RE = re.compile(r"\b(?:[A-Z]\. )?Corrective Actions?(?= We )")
+_WL_INSANITARY_LEAD_RE = re.compile(r"(?:FDA|The) investigators? (?:also )?noted that drug products[^.]*?insanitary conditions")
+_WL_CGMP_LEAD_RE = re.compile(r"FDA investigators? also noted CGMP violations")
+_WL_CITED_SENTENCE_RE = re.compile(r"(?:Your firm|You) (?:failed|did not)\b[^.]*?\(21 CFR 21[01]\.[^.;]*?\)\.")
+
+
+def _wl_unnumbered_violations(text: str) -> list[str]:
+    """회신 평가에만 번호가 있는 서한의 위반. 그런 서한이 아니면 빈 목록."""
+    anchors = _wl_item_and_section_anchors(text)
+    section = _WL_CORRECTIVE_SECTION_RE.search(text)
+    if not anchors or section is None or anchors[0][0] < section.start():
+        return []
+    head = text[:section.start()]
+    cgmp = _WL_CGMP_LEAD_RE.search(head)
+    insanitary = _WL_INSANITARY_LEAD_RE.search(head, 0, cgmp.start() if cgmp else len(head))
+    out = [head[insanitary.start():cgmp.start() if cgmp else len(head)].strip()] if insanitary else []
+    return out + [m.group() for m in _WL_CITED_SENTENCE_RE.finditer(head, cgmp.start() if cgmp else 0)]
 
 
 def _wl_section_headings(text: str) -> list[str]:
@@ -1913,7 +1951,7 @@ _WL_FDA_TESTED_RE = re.compile(
 # 미생물·비위생(501(a)(1)·501(a)(2)(A))을 든 서한은 시험 부적합이 아니라 오염·무균 문제라 종전 분류에 맡긴다.
 _WL_FILTH_CHARGE_RE = re.compile(r"501\(a\)\((?:1\)|2\)\(A\))")
 _WL_PROMOTION_RE = re.compile(
-    r"Office of Prescription Drug Promotion|promotional communication|sponsored links? misbrand", re.I)
+    r"Office of Prescription Drug Promotion|promotional communication|Direct-to-Consumer broadcast advertisement|sponsored links? misbrand", re.I)
 _WL_RECORDS_REFUSED_RE = re.compile(
     r"attempted communications or otherwise provide the requested records"
     r"|(?:failed to|did not) respond to the (?:section )?704\(a\)\(4\)"

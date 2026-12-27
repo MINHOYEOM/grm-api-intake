@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T06:35:05Z",
+ "generated_at": "2026-12-27T07:06:54Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52072745549,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T07:05:28Z",
+    "updatedAt": "2026-12-27T07:05:35Z",
+    "headBranch": "automation/findings-facets-auto-52072026893",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52072745549"
+   },
+   {
+    "databaseId": 52071978647,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T06:58:12Z",
+    "updatedAt": "2026-12-27T07:06:03Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2764)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52071978647"
+   },
+   {
+    "databaseId": 52070313252,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T06:41:33Z",
+    "updatedAt": "2026-12-27T06:48:58Z",
+    "headBranch": "automation/findings-docs-auto-52068921480",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52070313252"
+   },
+   {
     "databaseId": 52068763431,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/glossary-quote-pick-1227",
     "displayTitle": "용어 인용: 업체 이름이 든 문장은 빼고, 같은 기관 두 건보다 다른 기관 인용을 먼저 쓴다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52066947849"
-   },
-   {
-    "databaseId": 52062745417,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T05:27:10Z",
-    "updatedAt": "2026-12-27T05:34:34Z",
-    "headBranch": "automation/findings-docs-auto-52061576196",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52062745417"
-   },
-   {
-    "databaseId": 52057558173,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T04:35:29Z",
-    "updatedAt": "2026-12-27T04:42:46Z",
-    "headBranch": "main",
-    "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위) (#2752)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52057558173"
-   },
-   {
-    "databaseId": 52055711694,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T04:17:31Z",
-    "updatedAt": "2026-12-27T04:24:09Z",
-    "headBranch": "claude/wl-clause-data-fix-218",
-    "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52055711694"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52072814031,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T07:06:05Z",
+    "updatedAt": "2026-12-27T07:06:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52072814031"
+   },
+   {
     "databaseId": 52069542225,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52050022274"
-   },
-   {
-    "databaseId": 52048631141,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T03:08:44Z",
-    "updatedAt": "2026-12-27T03:12:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52048631141"
    }
   ],
   "grm-findings-translate-apply.yml": [

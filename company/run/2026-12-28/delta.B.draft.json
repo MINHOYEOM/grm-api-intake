@@ -1,0 +1,293 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-28",
+ "shard": "B",
+ "cards": {
+  "recall-c45366f311f2": {
+   "title_issue": "관능(성상) 부적합 회수",
+   "hook_line": "나눔곡기생 외 1품목, 관능(성상) 부적합으로 회수명령(강제)",
+   "summary": "나눔곡기생 외 1품목이 동일 사유인 관능(성상) 부적합으로 일괄 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 관능(성상) 부적합",
+    "제품·범위: 나눔곡기생 외 1품목(동일 사유 2품목)",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for organoleptic (appearance) failure",
+    "hook_line": "Two products recalled for failing the organoleptic (appearance) test (mandatory)",
+    "summary": "Two products were recalled together for the same reason, failing the organoleptic (appearance) test (mandatory recall order).",
+    "key_facts": [
+     "Reason: organoleptic (appearance) test failure",
+     "Product and scope: two products recalled for the same reason",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-cc2de001d346": {
+   "title_issue": "인장강도·점착력 품질부적합 회수",
+   "hook_line": "1회용 멸균반창고, 인장강도 및 점착력 품질부적합으로 회수명령(강제)",
+   "summary": "맘스덤네오드레싱(멸균반창고(1회용))이 품질부적합(인장강도 및 점착력)으로 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 품질부적합(인장강도 및 점착력)",
+    "제품·범위: 맘스덤네오드레싱(멸균반창고(1회용))",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for tensile strength and adhesion failure",
+    "hook_line": "Single-use sterile bandage recalled for tensile strength and adhesion failure (mandatory)",
+    "summary": "A single-use sterile adhesive bandage product was recalled for a quality failure in tensile strength and adhesion (mandatory recall order).",
+    "key_facts": [
+     "Reason: quality failure (tensile strength and adhesion)",
+     "Product and scope: a single-use sterile adhesive bandage product",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "D-0202-2027": {
+   "title_issue": "니트로사민 불순물 허용 한도 초과",
+   "hook_line": "프라조신 캡슐, 니트로사민 불순물이 허용 섭취 한도 초과",
+   "summary": "프라조신염산염 캡슐 2 mg·5 mg 2품목이 CGMP 이탈과 니트로사민 불순물(N-nitroso-prazosin Impurity C)의 FDA 허용 섭취 한도 초과로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: CGMP 이탈, 니트로사민 불순물 N-nitroso-prazosin Impurity C가 FDA 허용 섭취 한도 초과",
+    "제품·범위: 프라조신염산염 캡슐 2 mg·5 mg(동일 사유 2품목), 2 mg 제품 21,744병",
+    "등급: Class II",
+    "조치: 업체 자진회수, 2026-11-19 착수, 서한으로 통보"
+   ],
+   "implication": "2 mg 제품은 미국 전역에 유통됐다. 회수는 진행 중이다.",
+   "checks": [
+    "프라조신염산염 제품에 대해 N-nitroso-prazosin Impurity C 위험 평가와 시험을 했는가?",
+    "니트로사민 불순물 결과를 FDA 허용 섭취 한도와 대조해 출하 판정에 반영하는가?"
+   ],
+   "quotes_translation": [
+    "CGMP 이탈: 원료의약품 유래 니트로사민 불순물(NDSRI)인 N-nitroso-prazosin Impurity C가 FDA 허용 섭취 한도를 넘어 검출됨."
+   ],
+   "en": {
+    "title_issue": "NDSRI above FDA acceptable intake limit",
+    "hook_line": "Prazosin capsules had a nitrosamine impurity above the FDA acceptable intake limit",
+    "summary": "Prazosin hydrochloride capsules, 2 mg and 5 mg (two products), were recalled for CGMP deviations and the presence of the NDSRI N-nitroso-prazosin Impurity C above the FDA acceptable intake limit (Class II).",
+    "key_facts": [
+     "Reason: CGMP deviations; NDSRI N-nitroso-prazosin Impurity C above the FDA acceptable intake limit",
+     "Product and scope: prazosin hydrochloride capsules 2 mg and 5 mg (two products, same reason), 21,744 bottles of the 2 mg product",
+     "Class: Class II",
+     "Action: voluntary recall initiated by the firm on 2026-11-19, notified by letter"
+    ],
+    "implication": "The 2 mg product was distributed nationwide within the USA. The recall is ongoing.",
+    "checks": [
+     "Have you assessed and tested prazosin hydrochloride products for N-nitroso-prazosin Impurity C?",
+     "Do you compare nitrosamine impurity results against the FDA acceptable intake limit in release decisions?"
+    ]
+   }
+  },
+  "4b7c5f80a5e0": {
+   "title_issue": "GMP 감사자 협회 활동 소식",
+   "summary": "ECA가 GMP Auditor Association의 2026년 5~8월 활동 소식을 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "GMP Auditor Association update",
+    "summary": "ECA published an update on GMP Auditor Association developments from May through August 2026.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "73246849f97f": {
+   "title_issue": "육안검사 그룹 활동 소식",
+   "summary": "ECA가 Visual Inspection Group의 2026년 5~8월 활동 소식을 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Visual Inspection Group update",
+    "summary": "ECA published an update on Visual Inspection Group developments from May through August 2026.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "hc-83161": {
+   "title_issue": "라벨 로트 번호·사용기한 누락 회수",
+   "hook_line": "톨나프테이트 분말, 라벨에 로트 번호·사용기한이 빠졌을 수 있음",
+   "summary": "Tinactin Powder(톨나프테이트 1% w/w 분말)가 포장 문제로 회수됐다(Type III). 해당 로트 라벨에 로트 번호와 사용기한이 빠졌을 수 있다.",
+   "key_facts": [
+    "사유: 포장 — 해당 로트 라벨에 로트 번호와 사용기한이 빠졌을 수 있음",
+    "제품·범위: Tinactin Powder(톨나프테이트 1% w/w, 분말)",
+    "등급: Type III"
+   ],
+   "implication": "",
+   "checks": [
+    "포장 공정에서 라벨의 로트 번호와 사용기한 인쇄를 확인하는 단계가 있는가?",
+    "출하 전 포장 검사에 로트 번호·사용기한 누락 확인 항목이 들어 있는가?"
+   ],
+   "quotes_translation": [
+    "포장"
+   ],
+   "en": {
+    "title_issue": "Label may lack lot number and expiry date",
+    "hook_line": "Tolnaftate powder lot may be missing lot number and expiry date on the label, Type III",
+    "summary": "Tinactin Powder (tolnaftate 1% w/w) was recalled for a packaging issue (Type III). The affected lot may be missing the lot number and expiry date on the label.",
+    "key_facts": [
+     "Reason: packaging — affected lot may be missing the lot number and expiry date on the label",
+     "Product and scope: Tinactin Powder (tolnaftate 1% w/w, powder)",
+     "Class: Type III"
+    ],
+    "implication": "",
+    "checks": [
+     "Does your packaging process include a step to verify lot number and expiry date printing on labels?",
+     "Does pre-release packaging inspection check for missing lot numbers and expiry dates?"
+    ]
+   }
+  },
+  "hc-83180": {
+   "title_issue": "세균 오염 회수",
+   "hook_line": "천연 건강제품, 세균 오염으로 Type II 회수",
+   "summary": "Rhinorinse 1개 로트가 세균 오염으로 회수됐다(Type II).",
+   "key_facts": [
+    "사유: 오염 — 세균 오염",
+    "제품·범위: Rhinorinse 1개 로트(천연 건강제품)",
+    "등급: Type II",
+    "조치: 해당 제품 사용 중지, 약국에 반납해 폐기"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "오염"
+   ],
+   "en": {
+    "title_issue": "Recall for bacterial contamination",
+    "hook_line": "Natural health product recalled for bacterial contamination, Type II",
+    "summary": "One lot of Rhinorinse was recalled due to bacterial contamination (Type II).",
+    "key_facts": [
+     "Reason: contamination — bacterial contamination",
+     "Product and scope: one lot of Rhinorinse (natural health product)",
+     "Class: Type II",
+     "Action: do not use the affected product, return it to a local pharmacy for disposal"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "hc-83182": {
+   "title_issue": "적절한 시험 없이 출하 회수",
+   "hook_line": "질소 가스 로트, 적절한 시험 없이 출하돼 Type III 회수",
+   "summary": "Nitrogen NF(질소 99 %, 가스)가 해당 로트를 적절한 시험 없이 출하한 사유로 회수됐다(Type III).",
+   "key_facts": [
+    "사유: 기타 — 해당 로트가 적절한 시험 없이 출하됨",
+    "제품·범위: Nitrogen NF(질소 99 %, 가스)",
+    "등급: Type III"
+   ],
+   "implication": "",
+   "checks": [
+    "의료용 가스 로트마다 출하 전 시험 결과가 승인된 뒤에만 출하되는가?",
+    "출하 판정 기록에서 시험 항목 누락을 확인하는 단계가 있는가?"
+   ],
+   "quotes_translation": [
+    "기타"
+   ],
+   "en": {
+    "title_issue": "Released without adequate testing",
+    "hook_line": "Nitrogen gas lot released to market without adequate testing, Type III",
+    "summary": "Nitrogen NF (nitrogen 99 %, gas) was recalled because the affected lot was released to market without adequate testing (Type III).",
+    "key_facts": [
+     "Reason: other — affected lot released to market without adequate testing",
+     "Product and scope: Nitrogen NF (nitrogen 99 %, gas)",
+     "Class: Type III"
+    ],
+    "implication": "",
+    "checks": [
+     "Is each medical gas lot released only after its test results are approved?",
+     "Does the release record review check for missing test items?"
+    ]
+   }
+  },
+  "data0008-15223": {
+   "title_issue": "시험·검사기관 평가 규정 일부개정",
+   "summary": "식약처가 「식품·의약품분야 시험·검사기관 평가에 관한 규정」 일부개정을 고시했다(제2026-92호).",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Testing laboratory evaluation rule amended",
+    "summary": "MFDS issued a partial amendment to its regulation on the evaluation of food and drug testing and inspection laboratories (Notice No. 2026-92).",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0010-15328": {
+   "title_issue": "바이오 위탁개발생산 적합인증 절차",
+   "summary": "식약처가 바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차를 공개했다. 「바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법」 시행에 따른 것이다.",
+   "key_facts": [
+    "적용 대상: 바이오의약품 위탁개발생산업체"
+   ],
+   "implication": "절차에는 변경적합인증 평가신청서, 적합인증서, 적합인증 갱신신청서, 영문증명서 서식이 붙임으로 실렸다. 바이오의약품 위탁개발생산 업체 평가 절차 지침 적용 사례가 참고로 실렸다.",
+   "checks": [],
+   "en": {
+    "title_issue": "Bio CDMO certification evaluation procedure",
+    "summary": "MFDS published an evaluation procedure for certification of biopharmaceutical contract development and manufacturing against manufacturing and quality control standards. It follows the enforcement of the special act on regulatory support for biopharmaceutical contract development and manufacturing companies.",
+    "key_facts": [
+     "Applies to: biopharmaceutical contract development and manufacturing organizations"
+    ],
+    "implication": "The procedure attaches forms for a change certification evaluation application, the certificate, a certification renewal application and an English certificate. Application examples of the evaluation procedure for these companies are included for reference.",
+    "checks": []
+   }
+  },
+  "data0011-16053": {
+   "title_issue": "AI 디지털의료기기 품질관리 사례집",
+   "summary": "식약처가 2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집을 공개했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Case book on AI digital device quality",
+    "summary": "MFDS published a 2026 case book on technical support for quality management of digital medical devices that apply AI technology.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0011-16059": {
+   "title_issue": "의약외품 영업자 회수 가이드라인",
+   "summary": "식약처가 의약외품 영업자 회수 가이드라인을 공개했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Guideline on quasi-drug voluntary recalls",
+    "summary": "MFDS published a guideline on recalls of quasi-drugs carried out by business operators.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "gmpinspect-1QAbRjHVJCk": {
+   "title_issue": "덴마크 발효 원료 제조소 지적 없음",
+   "hook_line": "덴마크 발효 원료 제조소 사후 실사, 지적(보완)사항 없음",
+   "summary": "식약처가 덴마크 Xellia Pharmaceuticals ApS의 원료(단일) 제조소를 사후 실사했고 지적(보완)사항은 없었다. 제조방법은 비무균 일반제제 발효 원료다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "No deficiencies at Danish drug substance site",
+    "hook_line": "Danish fermentation drug substance site inspected, no deficiencies",
+    "summary": "MFDS conducted a post-approval inspection of the single-ingredient API site of Xellia Pharmaceuticals ApS in Denmark and found no deficiencies. The manufacturing method is non-sterile fermentation API.",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  }
+ }
+}

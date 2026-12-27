@@ -4,7 +4,7 @@
  "min_findings": 3,
  "totals": {
   "documents": 3905,
-  "findings": 25564,
+  "findings": 25563,
   "firm_records": 3140,
   "retained_below_floor": 6
  },
@@ -53232,12 +53232,6 @@
      "text_ko": "무균공정(aseptic processing)에 종사하는 직원이 가운 착의(gowning apparel)를 교체하지 않은 채 비관리구역(non-classified areas)에서 청정실(cleanroom)을 나갔다가 재입실하는 것이 관찰되었다.",
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Personnel engaged in aseptic processing were observed leaving and re-entering the cleanroom from non- classified areas without first replacing gowning apparel."
-    },
-    {
-     "finding_id": "finding-4eb822259b174f8a8f9d0ece",
-     "text_ko": "미국 보건복지부(Department of Health and Human Services) 산하 식품의약국(Food and Drug Administration), 관할지청 주소 및 연락처.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "DEPART~1E1'.'T OF HEALTH AND HUMAN SERVICES FOOD AND DRUG AD:..ilNISTRA no;.: OISHHCT Aocn...,s AN-;!"
     },
     {
      "finding_id": "finding-5008afbad2111ad8b40018e0",

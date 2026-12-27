@@ -54,7 +54,23 @@ MHRA_GMP_NCR_SEARCH_URL = (
 # 조용히 evidence_url 로 승격되던 경로).
 HC_INSPECTION_SEARCH_URL = "https://www.drug-inspections.canada.ca/gmp/"
 
-_CFR_RE = re.compile(r"\b21\s*CFR\s*(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*", re.I)
+_CFR_RE = re.compile(
+    # "21 CFR (211.160(b))" 의 여는 괄호는 절 번호(N.N) 앞에서만 — "21 CFR (21 U.S.C. 360…" 을 "21 CFR 21" 로 읽지 않는다.
+    r"\b21\s*C\.?\s?F\.?\s?R\.?\s*(?:§\s*)?(?:\((?=\d+\.\d))?(?:Parts?\s*(?=\d+\.\d))?(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*"
+    # [2026-12-27] "211.100 (a)" — 띄어 쓴 첫 괄호도 조항 끝이다. 소문자 한두 자만("211.100 (1) …; (2) …" 같은
+    # 나열 번호는 받지 않는다), 가림 표시 "(b)(4)"·"(b)(6)" 은 조항이 아니라 FDA 가림막이라 받지 않는다.
+    r"(?:\s(?-i:\((?!b\)\s*\([46]\)(?!\s*[\]);,]))[a-z]{1,2}\))(?:\([a-z0-9]+\))*)?",
+    re.I,
+)
+# [2026-12-27] "21 CFR 211.84(d)(1) and 211.84(d)(2)" — 앞의 "21 CFR" 을 이어받는 목록 항목. 뒤 항목을
+# 버리던 것(경고서한 325건)을 읽는다. 항목은 앞 항목과 같은 부(part)의 절 번호만 — "211.84 and 100.5 mg"
+# 같은 수를 조항으로 읽지 않는다(공개 경고서한의 목록 항목 39개는 모두 같은 부였다). 띄어 쓴 괄호는 _CFR_RE 와 같다.
+_CFR_CONT_RE = re.compile(
+    r"\s*(?:,\s*and|,\s*or|,|and|or|&)\s*(?:§\s*)?"
+    r"((\d{1,4})\.\d+(?:\([a-z0-9]+\))*(?:\s(?-i:\((?!b\)\s*\([46]\)(?!\s*[\]);,]))[a-z]{1,2}\))(?:\([a-z0-9]+\))*)?)"
+    r"(?!\d)(?!\.\d)(?!\s*CFR)",
+    re.I,
+)
 
 # [FIND-1 M11] 법조항 추출 강화 -- 21 CFR 만 잡던 옛 `_extract_cfr_refs`(단일 패턴, `_CFR_RE`)를
 # 21 U.S.C./FD&C Act section 까지 잡는 `_extract_us_legal_refs` 로 승격한다. `_CFR_RE`(21 CFR 단일
@@ -68,33 +84,86 @@ _CFR_RE = re.compile(r"\b21\s*CFR\s*(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*"
 # 목록의 계속 절은 바로 뒤에 "CFR" 이 오면 소비하지 않도록 부정 전방탐색을 둔다.
 _LIST_SEP = r"(?:,\s*and\s+|,\s*|and\s+)"  # "and"/","/", and " -- longest-alt-first
 _CFR_PARTS_LIST_RE = re.compile(
-    r"21\s*CFR\s*parts\s+(\d+(?:\s*" + _LIST_SEP + r"\d+)*)", re.I
+    r"21\s*CFR\s*parts\s+(\d++(?!\.\d)(?:\s*" + _LIST_SEP + r"\d++(?!\.\d))*)", re.I
 )
 _USC_PREFIX_RE = re.compile(r"21\s*U\.S\.C\.\s*§?\s*", re.I)
+# 조항 번호 하나. [2026-12-27] 숫자 바로 뒤 글자(503A·503B·353a·360eee-1)를 버리면 다른 조항이 된다
+# (503A 와 503B 는 서로 다른 요건) — 붙은 글자 1~3자와 그 뒤 "-1" 까지 번호다. 서수(1st·2nd)는 아니다.
+_NUM = r"\d++(?:(?!(?:st|nd|rd|th)\b)[A-Za-z]{1,3}+(?![A-Za-z])(?:-\d++)?)?+(?:\([a-zA-Z0-9]+\))*+"
+_NUM_FIND_RE = re.compile(r"\d+(?:(?!(?:st|nd|rd|th)\b)[A-Za-z]{1,3}(?![A-Za-z])(?:-\d+)?)?(?:\([a-zA-Z0-9]+\))*")
 # NOTE: `\d++` (possessive) not `\d+` -- a plain greedy `\d+` can backtrack to a
 # shorter digit run (e.g. "21" -> "2") purely to *satisfy* the trailing
 # `(?!\s*CFR)` negative lookahead, which defeats the guard it's there for
 # (observed live on "... and 21 CFR parts 210 ..." matching a phantom "2").
 # Possessive quantifiers (Python 3.11+) forbid that backtrack.
 _USC_RE = re.compile(
-    r"21\s*U\.S\.C\.\s*§?\s*\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)"
-    r"(?:\s*" + _LIST_SEP + r"§?\s*\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR))*",
+    r"21\s*U\.S\.C\.\s*§?\s*" + _NUM + r"(?!\s*CFR)"
+    r"(?:\s*" + _LIST_SEP + r"§?\s*" + _NUM + r"(?!\s*CFR))*",
     re.I,
 )
+# [2026-12-27] "21 CFR" 없이 괄호에 든 GMP 조항 — "(211.160(b))"·"(211.100)". 210·211·212 부만, 괄호가 조항 하나를
+# 온전히 감쌀 때만 읽는다(다른 수와 섞이지 않게).
+_CFR_BARE_RE = re.compile(r"(?<![\w.§])\((21[012]\.\d+(?:\([a-z0-9]+\))*)\)")
+# [2026-12-27] "section 21 U.S.C. …" 의 21 은 법전 번호다(U.S.C. pass 가 따로 읽는다).
+_NOT_CODE = r"(?!\s*(?:CFR|U\.\s?S\.\s?C))"
 _SECTION_RE = re.compile(
-    r"sections?\s+\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)"
-    r"(?:\s*" + _LIST_SEP + r"\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR))*",
+    r"sections?\s+" + _NUM + _NOT_CODE
+    + r"(?:\s*" + _LIST_SEP + _NUM + _NOT_CODE + r")*",
     re.I,
 )
+# [2026-12-27] 법 조항이 아닌 section — 절차서·의정서·동의서·이 편지의 절 번호(“section 6.4.11 of SOP”,
+# “Section 18.2 of the protocol”, “Section 2.A. of this letter”, “Section 1 of the informed consent form”).
+# 뒤에 하위 번호(.4 · .A.)가 이어지거나, 괄호·글자 없는 한두 자리 번호인데 가까이에 법(Act·U.S.C.) 이름이
+# 없으면 조항이 아니다. FTC 법 “section 19(b)”·“section 5 of the FTC Act” 같은 다른 법 조항은 남는다.
+_SECTION_SUBNUM_RE = re.compile(r"\.(?:\d|[A-Za-z]\b)")
+# "section 310.305 of title 21, Code of Federal Regulations" 는 21 CFR 310.305 다(절 번호로 버리지 않는다).
+_SECTION_TITLE21_RE = re.compile(r"\.(\d+(?:\([a-z0-9]+\))*)\s+of\s+title\s+21\b", re.I)
+# "21 CFR 312.2 (…). Section 312.2(b)(1) provides …" — 바로 앞에 같은 부의 21 CFR 인용이 있으면 CFR 절이다.
+_SECTION_CFR_SUB_RE = re.compile(r"\.(\d+(?:\([a-z0-9]+\))*)")
+_SECTION_LAW_NEAR_RE = re.compile(r"\bAct\b|U\.\s?S\.\s?C|\bFTC\b|\bCFR\b")
+# [2026-12-27] 권고 문장의 211.34 — “you should engage a consultant qualified as set forth in 21 CFR 211.34”
+# 는 위반 조항이 아니라 컨설턴트 자격의 출처다(경고서한 410건). 컨설턴트를 권하지 않는 문장의 211.34 는 남긴다.
+# 판정: 문장에 consultant 가 있고 권하는 말(recommend·engage·retain·hire·set forth in)이 있으면 권고다.
+# “Because you failed to correct repeat violations, we strongly recommend engaging a consultant …” 도 권고다.
+_CONSULTANT_ADVICE_RE = re.compile(
+    r"(?i)\bconsultant.*\b(?:recommend\w*|engag\w*|retain\w*|hire|set\s+forth\s+in)\b"
+    r"|\b(?:recommend\w*|engag\w*|retain\w*|hire|set\s+forth\s+in)\b.*\bconsultant"
+)
+
+
+def _sentence_around(text: str, start: int, end: int) -> str:
+    s = max(text.rfind(". ", 0, start), text.rfind("\n", 0, start))
+    e_candidates = [i for i in (text.find(". ", end), text.find("\n", end)) if i != -1]
+    e = min(e_candidates) if e_candidates else len(text)
+    return text[s + 1:e]
+
+
+def _is_consultant_advice(text: str, start: int, end: int) -> bool:
+    sent = _sentence_around(text, start, end)
+    return bool(_CONSULTANT_ADVICE_RE.search(sent))
+
+
+def _is_document_section(text: str, item_end: int, number: str) -> bool:
+    if _SECTION_SUBNUM_RE.match(text, item_end):
+        return True
+    if re.fullmatch(r"\d{1,2}", number):
+        return not _SECTION_LAW_NEAR_RE.search(text, item_end, item_end + 80)
+    return False
+
+
+def _norm_cfr(ref: str) -> str:
+    ref = re.sub(r"\s+", " ", ref).strip()
+    ref = re.sub(r"(?i)^21 ?C\.? ?F\.? ?R\.? ?(?:§ ?)?\(?(?:parts ?(?=\d+\.\d))?(?:part ?)?",
+                 lambda m: "21 CFR Part " if re.search(r"(?i)part\b", m.group(0)) else "21 CFR ", ref)
+    return re.sub(r" \(", "(", ref)
 
 
 def _extract_us_legal_refs(text: str) -> list[str]:
     """Extract+normalize+dedupe 21 CFR / 21 U.S.C. / FD&C Act section references.
 
-    List forms ("21 CFR parts 210 and 211", "sections 301(a), 301(d)") are
-    expanded into one ref per item where feasible; a form that resists clean
-    expansion is kept as the original matched string (better a coarse ref than
-    a dropped one).
+    List forms ("21 CFR parts 210 and 211", "sections 301(a), 301(d)",
+    "21 CFR 211.84(d)(1) and 211.84(d)(2)") are expanded into one ref per item.
+
     """
     haystack = text or ""
     seen: set[str] = set()
@@ -119,26 +188,81 @@ def _extract_us_legal_refs(text: str) -> list[str]:
     for match in _CFR_RE.finditer(haystack):
         if _overlaps(match.span()):
             continue
-        ref = re.sub(r"\s+", " ", match.group(0)).strip()
-        ref = re.sub(r"(?i)\bcfr\b", "CFR", ref)
-        ref = re.sub(r"(?i)\bpart\b", "Part", ref)
-        _add(ref)
+        ref = _norm_cfr(match.group(0))
+        items = [(ref, match.start(), match.end())]
+        if "." in ref:
+            head_part = re.search(r"(\d+)\.", ref).group(1)
+            pos = match.end()
+            while True:
+                cont = _CFR_CONT_RE.match(haystack, pos)
+                if not cont or cont.group(2) != head_part:
+                    break
+                items.append((_norm_cfr("21 CFR " + cont.group(1)), cont.start(1), cont.end(1)))
+                pos = cont.end()
+        for item, s, e in items:
+            if item.startswith("21 CFR 211.34") and _is_consultant_advice(haystack, s, e):
+                continue
+            _add(item)
+
+    for match in _CFR_BARE_RE.finditer(haystack):
+        if not _overlaps(match.span()):
+            _add("21 CFR " + match.group(1))
 
     for match in _USC_RE.finditer(haystack):
         consumed.append(match.span())
         prefix = _USC_PREFIX_RE.match(match.group(0))
         body = match.group(0)[prefix.end():] if prefix else match.group(0)
-        for number in re.findall(r"\d+(?:\([a-zA-Z0-9]+\))*", body):
+        for number in _NUM_FIND_RE.findall(body):
             _add(f"21 U.S.C. § {number}")
 
     for match in _SECTION_RE.finditer(haystack):
         if _overlaps(match.span()):
             continue
         consumed.append(match.span())
-        for number in re.findall(r"\d+(?:\([a-zA-Z0-9]+\))*", match.group(0)):
+        base = match.start()
+        for item in _NUM_FIND_RE.finditer(match.group(0)):
+            number = item.group(0)
+            title21 = _SECTION_TITLE21_RE.match(haystack, base + item.end())
+            if title21 and number.isdigit():
+                _add(f"21 CFR {number}.{title21.group(1)}")   # "section 310.305 of title 21, CFR"
+                continue
+            cfr_sub = _SECTION_CFR_SUB_RE.match(haystack, base + item.end())
+            if (cfr_sub and re.fullmatch(r"\d{2,4}", number)
+                    and re.search(r"21\s*CFR\s*(?:§\s*)?" + number + r"\.", haystack[max(0, base - 300):base])):
+                _add(f"21 CFR {number}.{cfr_sub.group(1)}")   # "… 21 CFR 312.2 … Section 312.2(b)(1) provides"
+                continue
+            if _is_document_section(haystack, base + item.end(), number):
+                continue
             _add(f"section {number}")
 
     return refs
+
+
+# [2026-12-27] 서한 블록을 지적으로 내보낼지 가리는 게이트(_wl_block_is_regulatory)의 "조항처럼 생긴 것이
+# 있는가" 판정은 조항 추출을 고치기 전 그대로 둔다 — 새로 읽는 꼴(§·C.F.R.·괄호만 쓴 조항)이나 빼는 문맥
+# (권고 문장·절차서 절)이 게이트에 닿으면 서한 나누기가 바뀌고 글 번호(finding_id)가 흔들린다.
+# 옛 판정은 "옛 추출 결과가 비어 있지 않은가"였다. 옛 추출의 네 갈래(parts 목록·CFR·U.S.C.·section)는
+# 맞기만 하면 반드시 조항 하나를 냈으므로, 네 식 가운데 하나라도 맞는가와 같다. 식은 옛 코드 그대로다.
+_LEGACY_LIST_SEP = r"(?:,\s*and\s+|,\s*|and\s+)"
+_LEGACY_CFR_PARTS_LIST_RE = re.compile(
+    r"21\s*CFR\s*parts\s+(\d+(?:\s*" + _LEGACY_LIST_SEP + r"\d+)*)", re.I
+)
+_LEGACY_CFR_RE = re.compile(r"\b21\s*CFR\s*(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*", re.I)
+_LEGACY_USC_RE = re.compile(
+    r"21\s*U\.S\.C\.\s*§?\s*\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)"
+    r"(?:\s*" + _LEGACY_LIST_SEP + r"§?\s*\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR))*",
+    re.I,
+)
+_LEGACY_SECTION_RE = re.compile(
+    r"sections?\s+\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)"
+    r"(?:\s*" + _LEGACY_LIST_SEP + r"\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR))*",
+    re.I,
+)
+
+
+def _legacy_has_legal_ref(text: str) -> bool:
+    t = text or ""
+    return any(rx.search(t) for rx in (_LEGACY_CFR_PARTS_LIST_RE, _LEGACY_CFR_RE, _LEGACY_USC_RE, _LEGACY_SECTION_RE))
 
 
 def findings_from_raw_signal(raw_signal: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1303,7 +1427,7 @@ def _wl_block_is_regulatory(full_block: str) -> bool:
     문두 강한 위반 표제도 같은 신호 원천으로 명시적으로 공유한다(현재 일반 위반 신호의 부분집합이라
     판정 범위는 바꾸지 않음)."""
     return (
-        bool(_extract_us_legal_refs(full_block))
+        _legacy_has_legal_ref(full_block)
         or wl_violation_signal_present(full_block)
         or wl_strong_violation_heading_present(full_block)
     )

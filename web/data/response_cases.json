@@ -1377,8 +1377,7 @@
    },
    "observation": {
     "en": "During our inspection, we observed inadequate cleaning and inadequate contamination control throughout your manufacturing facility where sterile drug products are assembled and packaged.",
-    "ko": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 부적절한 오염 관리를 확인했다.",
-    "ko_view": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 부적절한 오염 관리를 확인했다."
+    "ko": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 부적절한 오염 관리를 확인했다."
    },
    "response": {
     "en": "You conducted a risk assessment of your cleaning program and concluded that existing process controls at various manufacturing stages would detect and reject products containing residues, contaminants, or microorganisms beyond acceptable limits.",

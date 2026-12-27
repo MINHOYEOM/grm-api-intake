@@ -1030,6 +1030,16 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(ex("(21 CFR 211.137 and 211.166."), ["21 CFR 211.137", "21 CFR 211.166"])
         self.assertEqual(ex("(21 CFR 211.84(d)(1) and 211.84 (d)(2))."), ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"])
         self.assertEqual(ex("(21 CFR 211.113(b) and 212.70)."), ["21 CFR 211.113(b)"])
+        # 옛 483 OCR 오독: 503B(a) 뒤 (l0)·(I0)·(lO)·(IO)·(1O) 는 (10) · 가운데가 띄어진 "50 3B"·"5 03B" — 조항만 고친다
+        for bad in ("l0", "I0", "lO", "IO", "1O"):
+            self.assertEqual(ex(f"required by section 503B(a)({bad})(A) of the Act"), ["section 503B(a)(10)(A)"], bad)
+        self.assertEqual(ex("section 503B(a)(l0)(A) and section 503B(a)(10)(A) of the FD&C Act"), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("21 U.S.C. § 353b(a)(l0)(A)"), ["21 U.S.C. § 353b(a)(10)(A)"])
+        self.assertEqual(ex("section 502(f)(l) of the Act"), ["section 502(f)(l)"])        # 다른 조항의 (l) 은 그대로
+        self.assertEqual(ex("section 503B(a)(11) and section 503B(a)(1)"), ["section 503B(a)(11)", "section 503B(a)(1)"])
+        self.assertEqual(ex("required by section 50 3B(a)(10)(A) and (b)."), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("as required by section 5 03B(a)(10)(A):"), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("see section 6 03 of SOP"), [])
         self.assertEqual(ex("under section 510of the FD&C Act"), ["section 510"])
         self.assertEqual(ex("sections 503B and 505G of the Act"), ["section 503B", "section 505G"])
 

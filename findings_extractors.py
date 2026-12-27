@@ -160,6 +160,24 @@ def _norm_cfr(ref: str) -> str:
     return re.sub(r" \(", "(", ref)
 
 
+# [2026-12-27] 옛 483 OCR 의 글자 오독 — 조항을 읽을 때만 고친다(본문은 그대로). 길이를 바꾸지 않는다(위치 계산 보존).
+#  · 503B(a) 뒤 괄호의 "l0"·"I0"·"lO"·"IO"·"1O" 는 (10) 이다. 503B(a) 의 항은 (1)~(11) 뿐이라 이 자리로만 좁힌다
+#    (다른 조항의 진짜 (I)·(l) 항은 건드리지 않는다). 21 U.S.C. 353b(a) 도 같은 항이다.
+#  · "section 50 3B(a)" · "section 5 03B(a)" 처럼 번호 가운데가 띄어진 FD&C 조항(합쳐 세 자리 + 글자 + 괄호)은 붙인다.
+_OCR_503B_A_TEN_RE = re.compile(r"(?:(?<=503B\(a\)\()|(?<=353b\(a\)\())(?!10\))[lI1][0Oo](?=\))", re.I)
+_OCR_SPLIT_SECTION_RE = re.compile(r"\b(sections?)(\s+)(\d{1,2}) (\d{1,2})([A-Za-z]\()", re.I)
+
+
+def _ocr_fix_legal_refs(text: str) -> str:
+    text = _OCR_503B_A_TEN_RE.sub("10", text)
+
+    def _join(m: re.Match) -> str:
+        if len(m.group(3) + m.group(4)) != 3:
+            return m.group(0)
+        return m.group(1) + m.group(2) + " " + m.group(3) + m.group(4) + m.group(5)
+    return _OCR_SPLIT_SECTION_RE.sub(_join, text)
+
+
 def _extract_us_legal_refs(text: str) -> list[str]:
     """Extract+normalize+dedupe 21 CFR / 21 U.S.C. / FD&C Act section references.
 
@@ -167,7 +185,7 @@ def _extract_us_legal_refs(text: str) -> list[str]:
     "21 CFR 211.84(d)(1) and 211.84(d)(2)") are expanded into one ref per item.
 
     """
-    haystack = text or ""
+    haystack = _ocr_fix_legal_refs(text or "")
     seen: set[str] = set()
     refs: list[str] = []
     consumed: list[tuple[int, int]] = []

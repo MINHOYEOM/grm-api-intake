@@ -25,7 +25,7 @@
           "quote_en": "For example, you changed the manufacturing process for (b)(4) to rephase the formulation without revalidation and outside of your change management system." },
         { "finding_id": "finding-2d93361a3e33fce3b10f38b4", "raw_signal_id": "rawsig-14b4bf6270770688f8918bfa", "document_id": "f33dd20d4788", "source": "FDA Warning Letter",
           "firm": "Aruba Aloe Balm N.V.", "date": "2024-05-28",
-          "quote_ko": "또한 (b)(4) 제형의 점도에 대한 민원에 대응하여, 귀사는 적절한 변경관리나 정당화 없이 두 가지 성분의 농도를 변경했으며, 변경된 공정을 밸리데이션하지 않은 것에 대한 근거도 없다.",
+          "quote_ko": "또한 (b)(4) 제형의 점도에 대한 불만에 대응하여, 귀사는 적절한 변경관리나 정당화 없이 두 가지 성분의 농도를 변경했으며, 변경된 공정을 밸리데이션하지 않은 것에 대한 근거도 없다.",
           "quote_en": "In addition, in response to complaints regarding the viscosity of your (b)(4) formula, you changed the concentration of two ingredients without an adequate change control or justification for failing to validate this revised process." }
       ] },
     { "title_ko": "변경이 미칠 영향을 충분히 평가하지 않았다", "title_en": "The impact of the change was not sufficiently assessed",

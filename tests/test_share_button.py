@@ -98,8 +98,15 @@ def check_page(case: unittest.TestCase, kind: str, rel: str, page: str) -> None:
         m = re.search(r"(\d+)", summary)
         case.assertIsNotNone(m, rel)
         case.assertEqual(int(m.group(1)), n_items, f"{rel}: 요약의 지적 건수가 화면의 지적 수와 다르다: {summary!r}")
-        chip = re.search(r'<span class="fd-chip">(\d+ findings?|지적 \d+건)</span>', page)
+        # [회신 평가 2026-12-27] FDA 의 회신 평가를 끝에 모은 문서는 건수가 '지적 n건 · 회신 평가 m건' 이다.
+        # 평가 칸이 있는 문서에서만 그렇게 적고, m 은 화면의 평가 줄 수이며, 복사 문안도 같은 말이다.
+        ev = re.search(r'<section class="fd-ev" id="reply-eval">(.*?)</section>', page, re.S)
+        chip = re.search(r'<span class="fd-chip">((?:\d+ findings?|지적 \d+건)'
+                         + (r" · (?:(\d+) response assessments?|회신 평가 (\d+)건)" if ev else "") + r")</span>", page)
         case.assertIsNotNone(chip, rel)
+        if ev:
+            case.assertEqual(int(chip.group(2) or chip.group(3)), ev.group(1).count("<li "), f"{rel}: 회신 평가 건수")
+            case.assertTrue(summary.startswith(chip.group(1) + " · "), f"{rel}: 복사 문안의 건수 {summary!r}")
         case.assertEqual(int(re.search(r"\d+", chip.group(1)).group()), n_items, rel)
         case.assertTrue("link to the original" in summary if en else "원문 링크" in summary, rel)
     if en:

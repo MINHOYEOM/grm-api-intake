@@ -179,6 +179,16 @@ jobs:
           cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"
 
+      # [회신 평가 2026-12-27] 명단(web/data/wl_reply_eval.json)의 글이 숨겨지거나 본문이 바뀌면 화면은 그 글을 평소처럼
+      # 지적으로 보인다. 갱신은 멈추지 않고 이슈로 알린다(사람이 편지와 다시 대조해 명단을 고친다).
+      - name: Check reply-assessment list against refreshed documents
+        id: reply_eval
+        run: |
+          if ! python -X utf8 web/wl_reply_eval.py --docs "$DATA_PATH" > "$RUNNER_TEMP/reply-eval.md"; then
+            echo "warn=true" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$RUNNER_TEMP/reply-eval.md" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Detect meaningful changes
         id: changes
         run: |
@@ -295,6 +305,36 @@ jobs:
               await github.rest.issues.createComment({
                 owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
                 body: `다시 걸렸습니다 — 실행 ${context.runId}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [label],
+                assignees: [context.repo.owner],
+              });
+            }
+
+      - name: Open or update reply-assessment issue
+        if: always() && steps.reply_eval.outputs.warn == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[findings-docs] 회신 평가 명단이 새 문서 자료와 어긋났습니다';
+            const label = 'automation-warning';
+            const list = require('fs').readFileSync(`${process.env.RUNNER_TEMP}/reply-eval.md`, 'utf8').slice(0, 20000);
+            const body = [
+              '아래 글은 문서 화면에서 회신 평가가 아니라 지적으로 보입니다. 편지와 다시 대조해 `web/data/wl_reply_eval.json` 을 고쳐 주세요.',
+              '',
+              list || '검사기가 결과 없이 끝났습니다 — 실행 로그를 보세요.',
+              '',
+              `실행: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            ].join('\n');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 50,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body,
               });
             } else {
               await github.rest.issues.create({

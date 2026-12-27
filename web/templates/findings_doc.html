@@ -343,6 +343,9 @@
           {%- if reply_links and f.finding_id in reply_links %}
           <p class="fd-reply"><a href="{{ rel_root }}findings/reply/index.html#{{ reply_links[f.finding_id] }}">{{ _('내 회신도 이 점을 다뤘는지 점검하기') }}</a></p>
           {%- endif %}
+          {%- if reply_eval and f.finding_id in reply_eval.links %}
+          <p class="fd-reply"><a href="#{{ reply_eval.links[f.finding_id] }}">{{ reply_eval.title }}</a></p>
+          {%- endif %}
           {#- [영문 483 정적 상세 2026-12-14] doc-detail.js 와 같은 자리·같은 모양. 있으면 런타임이 다시 붙이지 않는다. -#}
           {%- set sd = static_details[loop.index0] if static_details else none %}
           {%- if sd %}
@@ -360,6 +363,59 @@
       <details class="fd-detail"><summary>{{ _('기관이 함께 적은 내용') }}</summary>{% for t in _rest %}<p>{{ t }}</p>{% endfor %}</details>
       {%- endif %}
     </section>
+    {#- [회신 평가 2026-12-27 · 대표 승인 시안] FDA 가 회사 회신을 평가한 글(wl_reply_eval.view). 지적 카드가 아니라 줄 목록이고,
+        어느 편지에나 있는 안내만 접는다. 명단에 없는 문서에는 아무것도 나오지 않는다. -#}
+    {%- if reply_eval %}
+    <style>
+      .fd-reply{margin-top:4px}
+      .fd-ev{margin-top:30px}
+      .fd-ev .n{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--muted);margin-left:4px}
+      .fd-ev>.fd-text{margin-top:16px}
+      .ev-g{margin-top:40px}
+      .ev-g h3{font-family:var(--sans);font-size:16.5px;font-weight:600;color:var(--ink);margin:0}
+      .ev-l{font-family:var(--sans);font-size:14.5px;line-height:1.7;color:var(--muted);margin:6px 0 14px;word-break:keep-all}
+      .ev-g ol{list-style:none;margin:0;padding:0}
+      .ev-g li{border-top:1px solid var(--line);padding:18px 0}
+      .ev-g li>a{display:inline-block;margin:8px 16px 0 0;font-family:var(--sans);font-size:14px;color:var(--coral-2);text-decoration:underline;text-underline-offset:3px}
+      .also .fd-detail{margin-top:22px}
+      .also summary::before{content:"+";margin-right:8px;font-family:var(--mono)}
+      .also details[open]>summary::before{content:"\2212"}
+    </style>
+    <section class="fd-ev" id="reply-eval">
+      <h2 class="fd-sec-h">{{ reply_eval.title }} <span class="n">{{ reply_eval.count }}</span></h2>
+      {%- for p in reply_eval.intro %}
+      <p class="fd-text">{{ p }}</p>
+      {%- endfor %}
+      {%- for g in reply_eval.groups %}
+      <div class="ev-g">
+        {%- if g.title %}
+        <h3>{{ g.title }} <span class="n">{{ g.n }}</span></h3>
+        {%- endif %}
+        {%- if g.lead %}
+        <p class="ev-l">{{ g.lead }}</p>
+        {%- endif %}
+        <ol>
+          {%- for i in g['items'] %}
+          <li id="{{ i.id }}"><p class="fd-text">{{ i.text }}</p>
+            {%- for p in i.pairs %}<a href="#{{ p.id }}">{{ p.label }}</a>{% endfor %}
+            {%- if reply_links and i.id in reply_links %}<a href="{{ rel_root }}findings/reply/index.html#{{ reply_links[i.id] }}">{{ _('내 회신도 이 점을 다뤘는지 점검하기') }}</a>{% endif %}</li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- endfor %}
+    </section>
+    {%- if reply_eval.also or reply_eval.common %}
+    <section class="fd-ev also">
+      <h2 class="fd-sec-h">{{ reply_eval.also_title }}</h2>
+      {%- for p in reply_eval.also %}
+      <p class="fd-text">{{ p }}</p>
+      {%- endfor %}
+      {%- if reply_eval.common %}
+      <details class="fd-detail"><summary>{{ reply_eval.common_title }}</summary>{% for p in reply_eval.common %}<p>{{ p }}</p>{% endfor %}</details>
+      {%- endif %}
+    </section>
+    {%- endif %}
+    {%- endif %}
     {#- [구독 문맥 자리 2026-12-11 · 대표 확정] 지적 목록 바로 뒤 — 관련 조항·비슷한 지적·하단 링크 앞. 칸은 페이지에 이것 하나(tests/test_subscribe_placement.py). -#}
     {%- if not _sub_early %}{{ _sub_box }}{% endif +%}
 
@@ -374,7 +430,7 @@
       <ul class="fd-sim">
         {%- for s in similar_cases %}
         <li><a href="{{ rel_root }}findings/doc/{{ s.slug }}/#{{ s.finding_id }}">
-          <span class="fd-sim-h"><b>{{ s.firm_name }}</b><span>{{ s.date }} · {{ agency_labels.get(s.agency, s.agency) }}</span><span class="fd-sim-no">{{ _('{n}번 지적과 비슷', n=s.no) }}</span></span>
+          <span class="fd-sim-h"><b>{{ s.firm_name }}</b><span>{{ s.date }} · {{ agency_labels.get(s.agency, s.agency) }}</span>{% if s.no %}<span class="fd-sim-no">{{ _('{n}번 지적과 비슷', n=s.no) }}</span>{% endif %}</span>
           <span class="fd-sim-ex">{{ s.excerpt }}</span>
         </a></li>
         {%- endfor %}

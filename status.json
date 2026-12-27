@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T09:16:40Z",
+ "generated_at": "2026-12-27T09:53:09Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52089809393,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T09:43:06Z",
+    "updatedAt": "2026-12-27T09:52:32Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2771)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52089809393"
+   },
+   {
+    "databaseId": 52087954185,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T09:26:28Z",
+    "updatedAt": "2026-12-27T09:31:57Z",
+    "headBranch": "automation/findings-docs-auto-52086368558",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52087954185"
+   },
+   {
     "databaseId": 52085897727,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/wl-reply-eval",
     "displayTitle": "feat(findings): 경고서한 53통 — FDA 의 회신 평가를 문서 끝에 모은다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52081548636"
-   },
-   {
-    "databaseId": 52077239950,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T07:48:40Z",
-    "updatedAt": "2026-12-27T07:57:56Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh monthly topic roundups (#2767)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52077239950"
-   },
-   {
-    "databaseId": 52075173613,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T07:28:38Z",
-    "updatedAt": "2026-12-27T07:35:02Z",
-    "headBranch": "automation/monthly-topics-52074759196",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52075173613"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52090859003,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T09:52:33Z",
+    "updatedAt": "2026-12-27T09:52:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52090859003"
+   },
+   {
     "databaseId": 52086747502,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52072814031"
-   },
-   {
-    "databaseId": 52069542225,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T06:34:07Z",
-    "updatedAt": "2026-12-27T06:34:37Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52069542225"
    }
   ],
   "grm-findings-translate-apply.yml": [

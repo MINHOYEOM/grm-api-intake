@@ -1560,12 +1560,13 @@ def _wl_heading_anchors(text: str) -> list[tuple[int, int]]:
 # [2026-12-25] 번호 목록이 있는 서한은 소제목을 보지 않아, 마지막 제조 위반 항목에 뒤따르는 '미승인 신약'·'허위표시'·'의약품 목록 등록'
 # 절이 통째로 붙었다(공개된 지적 51건을 읽어 확인). 번호 항목 뒤에 이 제목이 나오면 거기서 끊고 별개의 위반으로 낸다.
 # 제목 글자 그대로만 본다 — 소문자로 이어지는 본문의 'misbranding violations' 는 안 걸린다.
+# [2026-12-27] 제목이 단수('Misbranded Drug Violation')인 서한 7통도 같은 까닭으로 붙어 있어 단수도 제목으로 본다.
 # 제목 앞의 제품군·등록 말('External Analgesics …', 'Establishment Registration and …')도 제목이다 — 빼면 앞 지적 끝에 남는다.
 _WL_DRUG_SECTION_NAME = r"(?:Unapproved New Drugs?|Misbranded Drugs?|Misbranding(?: Drugs?)?|Drug Listing)"
 _WL_DRUG_SECTION_RE = re.compile(
     r"(?:(?<=[.!?\]\"”)] )(?:[A-Z][A-Za-z]+ (?:and )?){1,3}?)?(?<!\w)" + _WL_DRUG_SECTION_NAME
-    + r"(?: (?:Violations|Charges))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
-    + r")* (?:Violations|Charges)(?=\s+[A-Z(\"“‘'])")
+    + r"(?: (?:Violations?|Charges?))?(?:(?:,| and|, and) " + _WL_DRUG_SECTION_NAME
+    + r")* (?:Violations?|Charges?)(?=\s+[A-Z(\"“‘'])")
 _WL_SECTION_CATEGORIES = ("labeling_packaging", "regulatory_reporting")
 
 

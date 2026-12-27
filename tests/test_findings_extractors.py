@@ -1027,6 +1027,8 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(ex("(21 CFR 211.137 and 211.166."), ["21 CFR 211.137", "21 CFR 211.166"])
         self.assertEqual(ex("(21 CFR 211.84(d)(1) and 211.84 (d)(2))."), ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"])
         self.assertEqual(ex("(21 CFR 211.113(b) and 212.70)."), ["21 CFR 211.113(b)"])
+        self.assertEqual(ex("under section 510of the FD&C Act"), ["section 510"])
+        self.assertEqual(ex("sections 503B and 505G of the Act"), ["section 503B", "section 505G"])
 
     def test_who_whopir_yields_no_findings(self) -> None:
         # [계약 변경 2026-08-10] 종전 이 테스트는 WHOPIR excerpt 가 needs_review finding

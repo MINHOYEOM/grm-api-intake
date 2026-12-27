@@ -88,9 +88,9 @@ _CFR_PARTS_LIST_RE = re.compile(
 )
 _USC_PREFIX_RE = re.compile(r"21\s*U\.S\.C\.\s*§?\s*", re.I)
 # 조항 번호 하나. [2026-12-27] 숫자 바로 뒤 글자(503A·503B·353a·360eee-1)를 버리면 다른 조항이 된다
-# (503A 와 503B 는 서로 다른 요건) — 붙은 글자 1~3자와 그 뒤 "-1" 까지 번호다. 서수(1st·2nd)는 아니다.
-_NUM = r"\d++(?:(?!(?:st|nd|rd|th)\b)[A-Za-z]{1,3}+(?![A-Za-z])(?:-\d++)?)?+(?:\([a-zA-Z0-9]+\))*+"
-_NUM_FIND_RE = re.compile(r"\d+(?:(?!(?:st|nd|rd|th)\b)[A-Za-z]{1,3}(?![A-Za-z])(?:-\d+)?)?(?:\([a-zA-Z0-9]+\))*")
+# (503A 와 503B 는 서로 다른 요건) — 붙은 글자 1~3자와 그 뒤 "-1" 까지 번호다. 서수(1st·2nd)와 띄어쓰기가 빠진 낱말("510of the")은 아니다.
+_NUM = r"\d++(?:(?!(?:st|nd|rd|th|of|or|an|and|as|at|to|in|by|if|is|on|the|for)\b)[A-Za-z]{1,3}+(?![A-Za-z])(?:-\d++)?)?+(?:\([a-zA-Z0-9]+\))*+"
+_NUM_FIND_RE = re.compile(r"\d+(?:(?!(?:st|nd|rd|th|of|or|an|and|as|at|to|in|by|if|is|on|the|for)\b)[A-Za-z]{1,3}(?![A-Za-z])(?:-\d+)?)?(?:\([a-zA-Z0-9]+\))*")
 # NOTE: `\d++` (possessive) not `\d+` -- a plain greedy `\d+` can backtrack to a
 # shorter digit run (e.g. "21" -> "2") purely to *satisfy* the trailing
 # `(?!\s*CFR)` negative lookahead, which defeats the guard it's there for

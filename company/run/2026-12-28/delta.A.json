@@ -1,0 +1,392 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-28",
+ "shard": "A",
+ "cards": {
+  "189945": {
+   "title_issue": "시설 청결·세척 밸리데이션 중대 지적",
+   "hook_line": "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 반영하지 않음",
+   "summary": "헝가리 당국이 인도의 Lincoln Pharmaceuticals Limited 제조소에 GMP 비준수 판정을 내렸다. 시설 유지·청결과 세척 밸리데이션에서 중대(critical) 지적을 했다.",
+   "key_facts": [
+    "중대(critical): 시설 유지·청결 미흡 — 문 손상과 페인트 벗겨짐, 벽 패널 손상, 제대로 닫히지 않는 패스박스 문",
+    "중대(critical): 세척 밸리데이션 미흡 — 헹굼액 부피를 뺀 잔류 한도 계산, 건강기반 노출한도 접근 미반영",
+    "중요(major): 5건 — 세부는 실사 보고서에 기재",
+    "당국 조치: 출하 배치 회수는 각국 당국이 결정, 생명 유지용 외 공급 중단 제안"
+   ],
+   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C2). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
+   "checks": [
+    "청정구역 문의 도장면에 대해 독성 위험평가를 했는가? (C1)",
+    "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 넣는가? (C2)",
+    "세척 밸리데이션의 최악 조건 성분을 건강기반 노출한도 기준으로 다시 골랐는가? (C2)"
+   ],
+   "quotes_translation": [
+    "중대(critical) 관찰사항: 1.",
+    "• 유지관리·청결 관련 관찰사항 - 여러 문이 손상되어 페인트가 벗겨져 있었다. 예: FF011A(문 도장에 대한 독성 위험평가가 작성되지 않았다)."
+   ],
+   "en": {
+    "title_issue": "Critical findings: hygiene, cleaning validation",
+    "hook_line": "Rinse sample residue limits ignored the volume of rinsing liquid",
+    "summary": "The Hungarian authority issued a GMP non-compliance statement for the Lincoln Pharmaceuticals Limited site in India, citing critical observations on facility maintenance and cleanliness and on cleaning validation.",
+    "key_facts": [
+     "Critical: maintenance and cleanliness — damaged doors with peeling paint, damaged wall panels, pass box doors that did not close properly",
+     "Critical: cleaning validation weaknesses — rinsing liquid volume left out of residue limit calculations, HBEL approach not applied",
+     "Major: five departures, detailed in the inspection report",
+     "Agency action: recall decisions left to the NCAs; halting of non-vital supplies proposed"
+    ],
+    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C2). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. The company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
+    "checks": [
+     "Have you prepared a toxicological risk assessment for painted door surfaces in clean areas? (C1)",
+     "Do rinse sample residue limit calculations include the rinsing liquid volume? (C2)",
+     "Have you re-selected the worst-case molecule for cleaning validation using the HBEL approach? (C2)"
+    ]
+   }
+  },
+  "fda483-197442": {
+   "title_issue": "무균 모니터링·모의시험 미흡",
+   "hook_line": "곰팡이가 환경 모니터링에서 검출됐으나 위험평가·조사 없음",
+   "summary": "FDA가 아웃소싱 시설(503B) Molecular PharmaGroup LLC에 Form 483(관찰사항 5건)을 발행했다. 무균 제품 미생물 오염 방지 절차와 일탈 조사, 육안검사 판정 기준, 공정 중 검사 기준, 수율 계산을 지적했다.",
+   "key_facts": [
+    "관찰 1: 무균 제품 미생물 오염 방지 절차 미흡 — 환경·인원 모니터링, 무균공정 모의시험, 무균 작업 기법",
+    "관찰 2: 최종 백 누출 일탈 조사를 그 백 로트로 만든 제품 배치까지 넓히지 않음",
+    "관찰 3: 100% 육안검사에서 중요·경미 결함을 합산 불량률 조치 한도 하나로만 관리",
+    "관찰 4: 제조기록서에 충전 중 품질 점검의 판정 기준이 없음"
+   ],
+   "implication": "실사관은 2026-11-03 무균 충전 중 지원 인력으로 분류된 작업자가 장갑 낀 손을 ISO 5 후드 안에 넣는 것을 관찰했다(관찰 1). 실제 생산 배치의 개입 횟수가 무균공정 모의시험에서 모사한 횟수를 넘었으나 일탈을 열지 않았다(관찰 1). 누출 백과 같은 로트로 만든 Ethanol 70% Injection (v/v) Lot # MFG-PC004(B)-024-26 은 출하됐다(관찰 2). 회사는 실제 수율을 이론 수율과 직접 비교하지 않았고, 계산 손실을 분자에 더한 수율 공식만 썼다(관찰 5).",
+   "checks": [
+    "생산 중 개입 횟수가 무균공정 모의시험의 개입 횟수를 넘으면 일탈을 여는가? (관찰 1)",
+    "부자재 누출 일탈 때 같은 부자재 로트로 만든 출하 배치까지 조사하는가? (관찰 2)",
+    "육안검사에서 중요·경미 결함별로 조치 한도를 따로 두는가? (관찰 3)"
+   ],
+   "en": {
+    "title_issue": "Aseptic monitoring and process simulation gaps",
+    "hook_line": "Fungus recovered in environmental monitoring without risk assessment or investigation",
+    "summary": "FDA issued a Form 483 with five observations to Molecular PharmaGroup LLC, an outsourcing facility, citing contamination-prevention procedures for sterile products, deviation investigations, visual inspection limits, in-process check criteria and yield calculations.",
+    "key_facts": [
+     "Observation 1: procedures to prevent microbiological contamination of sterile products deficient — environmental and personnel monitoring, aseptic process simulation, aseptic technique",
+     "Observation 2: investigation of a final bag leak not extended to drug product batches made with that bag lot",
+     "Observation 3: major and minor defects in 100% visual inspection grouped under a single combined reject rate action limit",
+     "Observation 4: batch production record lacks acceptance criteria for in-process quality checks during filling"
+    ],
+    "implication": "On 11/03/2026 investigators observed an operator classified as support personnel make direct gloved hand entry into the ISO 5 hood (Observation 1). Interventions in production batches exceeded the number simulated in the APS, and no deviation was initiated (Observation 1). Ethanol 70% Injection (v/v) Lot # MFG-PC004(B)-024-26, made with the affected bag lot, was released for distribution (Observation 2). The firm did not compare actual yield directly with theoretical yield; its formula added calculated losses to the numerator (Observation 5).",
+    "checks": [
+     "Do you open a deviation when production interventions exceed those simulated in the APS? (Observation 1)",
+     "When a component leaks, do you investigate distributed batches made with the same component lot? (Observation 2)",
+     "Do you set separate action limits for major and minor visual inspection defects? (Observation 3)"
+    ]
+   }
+  },
+  "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22": {
+   "title_issue": "제천 137번지 공장 수입경보 66-40 등재",
+   "hook_line": "제천 137 Bio Valley-Ro 공장의 모든 의약품이 대상",
+   "summary": "FDA가 2026년 12월 22일 휴온스의 제천 137 Bio Valley-Ro 공장을 수입경보 66-40에 올렸다. 4월에 먼저 오른 100 Bio-Valley-Ro 공장과 다른 곳이다.",
+   "key_facts": [
+    "적용 조항: 연방식품의약품화장품법 501(a)(2)(B), CGMP(경보 66-40에 오른 업체에 공통인 문구)",
+    "당국 조치: 미국 수입 시 물리적 검사 없이 억류 대상",
+    "이전 기록: 다른 공장(100 Bio-Valley-Ro)이 2026-04-03 등재, 같은 100번지 공장의 경고서한 2026-06-23 게시·Form 483 2026-11-12 게시"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "137 Bio Valley-Ro site on Import Alert 66-40",
+    "hook_line": "All drugs from the 137 Bio Valley-Ro site in Jecheon are covered",
+    "summary": "FDA added the Huons site at 137 Bio Valley-Ro, Jecheon, to Import Alert 66-40 on December 22, 2026. It is a different site from 100 Bio-Valley-Ro, which was listed in April.",
+    "key_facts": [
+     "Cited provision: Section 501(a)(2)(B), CGMP (wording common to all firms on Import Alert 66-40)",
+     "Agency action: subject to detention without physical examination at U.S. import",
+     "Earlier records: a different site (100 Bio-Valley-Ro) was listed 2026-04-03; the warning letter posted 2026-06-23 and the Form 483 posted 2026-11-12 are for that 100 Bio-Valley-Ro site"
+    ],
+    "implication": "",
+    "checks": []
+   },
+   "quotes_translation": [
+    "해당 물품은 801(a)(3)에 따라 수입 거부 대상이다. 의약품 등의 제조·가공·포장·보관에 쓰인 방법과 관리가 501(a)(2)(B)에서 말하는 현행 CGMP에 맞지 않는 것으로 보이기 때문이다."
+   ]
+  },
+  "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17": {
+   "title_issue": "평택 공장 수입경보 66-40 등재",
+   "hook_line": "평택 공장의 모든 의약품이 대상",
+   "summary": "FDA가 2026년 12월 17일 KM PHARMACEUTICAL의 평택 공장을 수입경보 66-40에 올렸다. 대상은 모든 의약품이다.",
+   "key_facts": [
+    "적용 조항: 연방식품의약품화장품법 501(a)(2)(B), CGMP(경보 66-40에 오른 업체에 공통인 문구)",
+    "당국 조치: 미국 수입 시 물리적 검사 없이 억류 대상",
+    "이전 기록: 같은 주소 공장의 경고서한 2023-08-08 게시"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Pyeongtaek site on Import Alert 66-40",
+    "hook_line": "All drugs from the Pyeongtaek site are covered",
+    "summary": "FDA added the KM PHARMACEUTICAL site in Pyeongtaek to Import Alert 66-40 on December 17, 2026. The listing covers all drugs and drug products.",
+    "key_facts": [
+     "Cited provision: Section 501(a)(2)(B), CGMP (wording common to all firms on Import Alert 66-40)",
+     "Agency action: subject to detention without physical examination at U.S. import",
+     "Earlier records: a warning letter to the site at the same address was posted 2023-08-08"
+    ],
+    "implication": "",
+    "checks": []
+   },
+   "quotes_translation": [
+    "해당 물품은 801(a)(3)에 따라 수입 거부 대상이다. 의약품 등의 제조·가공·포장·보관에 쓰인 방법과 관리가 501(a)(2)(B)에서 말하는 현행 CGMP에 맞지 않는 것으로 보이기 때문이다."
+   ]
+  },
+  "137530cbc9e1": {
+   "title_issue": "원료 시험 없이 공급업체 시험성적서 의존",
+   "hook_line": "글리세린을 디에틸렌글리콜 시험 없이 공급업체 시험성적서로 사용함",
+   "summary": "FDA가 애틀랜타의 일반의약품 제조소 S.S.S. Company - International에 경고서한을 발행했다. 원료 시험 미실시, 기준일탈(OOS) 조사 미흡, 품질부서 책임 미이행 등 위반 3건을 지적했다.",
+   "key_facts": [
+    "위반 1: 에탄올·글리세린 등 원료를 직접 시험하지 않고 공급업체 시험성적서(COA)에 의존 (21 CFR 211.84(a))",
+    "위반 2: 안정성 기준일탈 조사 미흡, 용수 시스템의 Ralstonia pickettii 반복 검출 미조사 (21 CFR 211.192)",
+    "위반 3: 품질부서 책임 미이행 — 공정 밸리데이션·시험실 관리·안정성 프로그램 (21 CFR 211.22)",
+    "당국 조치: 15영업일 안에 서면 회신, CGMP 컨설턴트 고용 권고"
+   ],
+   "implication": "회사는 2026-07-13 회신에서 디에틸렌글리콜·에틸렌글리콜과 메탄올 시험을 외부 시험기관에 맡기겠다고 약속했다(위반 1). FDA는 이미 유통된 제품을 포함한 영향 범위와 위험을 다루지 않았다며 회신을 받아들이지 않았다(위반 1). FDA는 서한일로부터 30일 안에 고위험 원료 보관 검체의 디에틸렌글리콜·에틸렌글리콜 시험 결과를 내겠다는 약속을 요구했다(위반 1). 한 로트는 12개월 안정성 시점에서 기준일탈이 나왔고, 회사는 병에서 시료가 증발했다고 보고 새 시료 두 개로 재시험했다(위반 2). FDA는 최초 결과를 무효화할 과학적 근거가 부족했다고 판단했다(위반 2). 2024년 7월부터 2026년 5월까지 Ralstonia pickettii가 반복 검출됐고 미생물 조치 한도도 여러 번 넘었다(위반 2). 회사는 기준일탈 조사 절차 개정을 회신했으나 FDA는 반복 오염의 위험과 재발 방지 조치가 빠졌다고 판단했다(위반 2). FDA는 품질부서가 권한·자원·감독을 갖췄음을 회신이 보여 주지 못했다고 판단했다(위반 3).",
+   "checks": [
+    "에탄올 원료 로트마다 메탄올 시험을 직접 하는가? (위반 1)",
+    "글리세린 로트마다 디에틸렌글리콜·에틸렌글리콜 시험을 직접 하는가? (위반 1)",
+    "안정성 기준일탈을 시료 문제로 무효화할 때 과학적 근거를 기록하는가? (위반 2)"
+   ],
+   "en": {
+    "title_issue": "Components used on supplier COAs without testing",
+    "hook_line": "Glycerin used on supplier certificates without testing for diethylene glycol",
+    "summary": "FDA issued a warning letter to S.S.S. Company - International, an OTC drug manufacturer in Atlanta, citing three violations including failure to test components, inadequate OOS investigations and quality unit failures.",
+    "key_facts": [
+     "Violation 1: components including ethanol and glycerin not tested; reliance on supplier certificates of analysis (21 CFR 211.84(a))",
+     "Violation 2: inadequate stability OOS investigations; recurring Ralstonia pickettii in the water system not investigated (21 CFR 211.192)",
+     "Violation 3: quality unit responsibilities not fulfilled — process validation, laboratory controls, stability program (21 CFR 211.22)",
+     "Agency action: written response within 15 business days; CGMP consultant recommended"
+    ],
+    "implication": "In its July 13, 2026 response the firm committed to using a third-party contract laboratory for DEG/EG and methanol testing (Violation 1). FDA found the response inadequate because it did not address the scope and impact on products already distributed (Violation 1). FDA asked for a commitment to provide DEG and EG results from retains of all high-risk component lots no later than 30 calendar days from the letter (Violation 1). One lot failed at the 12-month stability interval; the firm attributed the OOS result to evaporation of the sample and retested two new samples (Violation 2). FDA found insufficient scientific justification to invalidate the initial result (Violation 2). From July 2024 through May 2026 Ralstonia pickettii was recovered repeatedly and the action limit was exceeded in several incidents (Violation 2). The firm described an updated OOS procedure, but FDA found the recurring contamination risk and corrective actions unaddressed (Violation 2). FDA found the response did not show the quality unit has the authority, resources and oversight needed (Violation 3).",
+    "checks": [
+     "Do you test every ethanol component lot for methanol yourself? (Violation 1)",
+     "Do you test every glycerin lot for DEG and EG yourself? (Violation 1)",
+     "When you invalidate a stability OOS result as a sample problem, do you document the scientific justification? (Violation 2)"
+    ]
+   }
+  },
+  "hc-83135": {
+   "title_issue": "점안액 오염 회수",
+   "hook_line": "윤활 점안액 15·30 mL, 오염으로 Type I 회수",
+   "summary": "TheraTears Lubricant Eye Drops(15·30 mL)가 오염으로 회수됐다(Health Canada, Type I).",
+   "key_facts": [
+    "사유: 오염(Contamination)",
+    "제품·범위: TheraTears Lubricant Eye Drops 15 mL·30 mL, DIN 02248854",
+    "등급: Type I",
+    "조치: 사용 중지, 약국에 반납해 폐기"
+   ],
+   "implication": "Health Canada는 감염 위험을 회수 이유로 들었다. 사용 뒤 눈 통증·분비물·발열·얼굴 통증이나 압박감 같은 감염 징후가 있으면 의료 전문가와 상담하라고 안내했다.",
+   "checks": [],
+   "quotes_translation": [
+    "오염"
+   ],
+   "en": {
+    "title_issue": "Eye drops recalled for contamination",
+    "hook_line": "Lubricant eye drops, 15 and 30 mL, recalled for contamination (Type I)",
+    "summary": "TheraTears Lubricant Eye Drops (15 and 30 mL) were recalled for contamination (Health Canada, Type I).",
+    "key_facts": [
+     "Reason: contamination",
+     "Product and scope: TheraTears Lubricant Eye Drops 15 and 30 mL, DIN 02248854",
+     "Class: Type I",
+     "Action: do not use; return to a pharmacy for disposal"
+    ],
+    "implication": "Health Canada cited a risk of infection. It advised consulting a healthcare professional if signs of infection such as eye pain, discharge, fever, or facial pain or pressure occur after use.",
+    "checks": []
+   }
+  },
+  "admin-2026009236": {
+   "title_issue": "첨부문서 교환 문구 누락·반품 시험 미흡",
+   "hook_line": "첨부 문서 교환 안내 누락, 판매 15일·수입 3개월 정지",
+   "summary": "식약처가 에스티인터내셔널주식회사에 해당 품목 판매업무정지 15일과 수입업무정지 3개월을 처분했다. 수입 의약품 첨부 문서에 변질 의약품 교환 내용을 적지 않았고, 반품 건의 시험검사를 철저히 하지 않았다.",
+   "key_facts": [
+    "위반: 첨부 문서에 사용기한 경과·변질 의약품의 교환 대상과 교환방법을 기재하지 않고 수입·판매",
+    "위반: 반품 건에 입고부터 출고까지 필요한 시험검사·검정을 철저히 하지 않음",
+    "처분: 해당 품목 판매업무정지 15일(2026-12-24~2027-01-07), 수입업무정지 3개월(2026-12-24~2027-03-23)"
+   ],
+   "implication": "",
+   "checks": [
+    "반품된 의약품을 다시 출고하기 전에 시험검사를 하는가?",
+    "수입 의약품 첨부 문서에 변질·오염 의약품의 교환 대상과 방법이 적혀 있는가?"
+   ],
+   "en": {
+    "title_issue": "Exchange notice missing; returns not tested",
+    "hook_line": "Package insert lacked exchange notice; 15-day sales and 3-month import suspension",
+    "summary": "MFDS suspended an importer's sales operations for the product for 15 days and import operations for 3 months. The package insert lacked the exchange notice for expired or spoiled products, and returned goods were not thoroughly tested.",
+    "key_facts": [
+     "Violation: imported and sold without stating in the package insert which expired or spoiled products are exchanged and how",
+     "Violation: required testing or inspection of returned goods from receipt to release not performed thoroughly",
+     "Sanction: 15-day suspension of sales (2026-12-24~2027-01-07) and 3-month suspension of imports (2026-12-24~2027-03-23) for the product"
+    ],
+    "implication": "",
+    "checks": [
+     "Do you test returned products before releasing them again?",
+     "Does the package insert of each imported product state which spoiled or contaminated products are exchanged and how?"
+    ]
+   }
+  },
+  "gmpinspect-1QAVyxNrk5_": {
+   "title_issue": "데이터 완전성·적격성평가 지적",
+   "hook_line": "질소 가스 분배시스템 적격성평가 미흡, 이행계획서 타당",
+   "summary": "식약처(서울지방식품의약품안전청)가 (주)셀비온의 무균 주사제 제조소 정기 실태조사에서 지적(보완)사항이 있다고 판정했다. 지적은 모두 기타 등급이다.",
+   "key_facts": [
+    "지적 1: 자동화장치 등 데이터 완전성(백업, 표준시계, 권한) 미흡 — 보완완료",
+    "지적 2: 작업복 최대 세탁 횟수·멸균 주기를 포함한 적격성평가 실시 — 이행계획서 타당",
+    "평가 결과: 지적(보완)사항 있음, 모두 기타",
+    "후속: 데이터 완전성·포장 공정·반품 보관 건은 보완완료, 나머지는 이행계획서 타당"
+   ],
+   "implication": "실사 대상 제형은 동결건조주사제와 주사제다. 일탈·기준일탈 조사와 공급업체 평가 미흡도 지적됐다(이행계획서 타당). 시험 기록 관련 데이터 완전성 미흡도 지적됐다(보완완료). 반품 보관용 케이지의 온·습도 점검도 지적됐다(보완완료). 기타 지적은 이행계획 확인 후 타당성이 인정되면 GMP 적합판정서를 발급한다.",
+   "checks": [
+    "자동화장치의 백업·표준시계·권한을 데이터 완전성 기준으로 관리하는가? (지적 1)",
+    "작업복 적격성평가에 최대 세탁 횟수와 멸균 주기가 들어 있는가? (지적 2)",
+    "질소 가스 분배시스템의 적격성평가를 했는가? (지적 3)"
+   ],
+   "en": {
+    "title_issue": "Data integrity and qualification findings",
+    "hook_line": "Nitrogen gas distribution system qualification deficient; action plan accepted",
+    "summary": "MFDS (Seoul Regional Office) found deficiencies in a routine GMP inspection of a sterile injectable manufacturing site. All findings were classed as other.",
+    "key_facts": [
+     "Finding 1: data integrity of automated equipment (backup, standard clock, access rights) deficient — corrected",
+     "Finding 2: qualification including maximum gown washing count and sterilization cycles required — action plan accepted",
+     "Outcome: deficiencies found, all classed as other",
+     "Follow-up: data integrity, packaging process and returns storage findings corrected; the rest accepted on action plans"
+    ],
+    "implication": "The dosage forms inspected were lyophilized injections and injections. Deviation and OOS investigations and supplier evaluation were also cited (action plan accepted). Data integrity of test records was also cited (corrected). Temperature and humidity checks of the returns storage cage were also cited (corrected). For findings classed as other, a GMP certificate is issued once the action plan is confirmed as appropriate.",
+    "checks": [
+     "Do you control backup, standard clock and access rights of automated equipment as data integrity requirements? (Finding 1)",
+     "Does gown qualification include the maximum washing count and sterilization cycles? (Finding 2)",
+     "Have you qualified the nitrogen gas distribution system? (Finding 3)"
+    ]
+   }
+  },
+  "recall-14b93266512a": {
+   "title_issue": "관능(성상) 부적합 회수",
+   "hook_line": "월드유백피, 관능(성상) 부적합으로 회수명령(강제)",
+   "summary": "월드유백피가 관능(성상) 부적합으로 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 관능(성상) 부적합",
+    "제품·범위: 월드유백피",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for failed organoleptic (appearance) test",
+    "hook_line": "One product recalled for failed organoleptic (appearance) test (mandatory)",
+    "summary": "One product was recalled for failing the organoleptic (appearance) test (mandatory recall order).",
+    "key_facts": [
+     "Reason: organoleptic test (appearance) failure",
+     "Product and scope: one product",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-1dd3ec06e60a": {
+   "title_issue": "외부 포장 제조번호·사용기한 미기재",
+   "hook_line": "가글액 외 1품목, 포장 제조번호·사용기한 미기재로 회수",
+   "summary": "키와어린이농축가글액(세틸피리디늄염화물) 등 2품목이 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)로 회수됐다(회수명령, 강제). 동일 사유 2품목 일괄 회수다.",
+   "key_facts": [
+    "사유: 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+    "제품·범위: 키와어린이농축가글액(세틸피리디늄염화물) 외 1품목, 동일 사유 2품목 일괄 회수",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [
+    "출하 전 외부 포장에 제조번호와 사용기한이 인쇄됐는지 확인하는가?",
+    "포장 기재사항 확인 결과를 제조번호별로 기록하는가?"
+   ],
+   "en": {
+    "title_issue": "Batch number and expiry missing from outer package",
+    "hook_line": "Gargle and one other product recalled; batch number and expiry missing from package",
+    "summary": "A children's concentrated gargle (cetylpyridinium chloride) and one other product were recalled because the outer package lacked some required labeling (batch number and expiry date) (mandatory recall order). Two products were recalled together for the same reason.",
+    "key_facts": [
+     "Reason: some outer package labeling missing (batch number and expiry date)",
+     "Product and scope: a children's concentrated gargle (cetylpyridinium chloride) and one other product, recalled together for the same reason",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": [
+     "Do you verify before shipment that the batch number and expiry date are printed on the outer package?",
+     "Do you record package labeling checks for each batch?"
+    ]
+   }
+  },
+  "recall-221c5aede11d": {
+   "title_issue": "품질부적합(성상) 회수",
+   "hook_line": "씨케이곡기생, 품질부적합(성상)으로 회수명령(강제)",
+   "summary": "씨케이곡기생이 품질부적합(성상)으로 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 품질부적합(성상)",
+    "제품·범위: 씨케이곡기생",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for quality failure (appearance)",
+    "hook_line": "One product recalled for quality failure (appearance) (mandatory)",
+    "summary": "One product was recalled for a quality failure (appearance) (mandatory recall order).",
+    "key_facts": [
+     "Reason: quality failure (appearance)",
+     "Product and scope: one product",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-7d01cbdd39c1": {
+   "title_issue": "품질부적합(형상) 회수",
+   "hook_line": "KF94 방역마스크(대형), 품질부적합(형상)으로 회수명령(강제)",
+   "summary": "클린앤영화이트소프트황사방역마스크(KF94)(대형)가 품질부적합(형상)으로 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 품질부적합(형상)",
+    "제품·범위: 클린앤영화이트소프트황사방역마스크(KF94)(대형)",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for quality failure (shape)",
+    "hook_line": "KF94 mask (large) recalled for quality failure (shape) (mandatory)",
+    "summary": "A KF94 mask product (large) was recalled for a quality failure (shape) (mandatory recall order).",
+    "key_facts": [
+     "Reason: quality failure (shape)",
+     "Product and scope: a KF94 mask product (large)",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-8600e40bae25": {
+   "title_issue": "PTP포장 충전 불량(누락) 회수",
+   "hook_line": "카나브젯정, 포장 중 충전 불량(누락)으로 영업자 회수",
+   "summary": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)이 PTP포장 중 충전 불량(누락)으로 회수됐다(영업자 회수).",
+   "key_facts": [
+    "사유: PTP포장 중 충전 불량(누락)",
+    "제품·범위: 카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)",
+    "구분: 영업자 회수"
+   ],
+   "implication": "",
+   "checks": [
+    "PTP포장 공정에서 포켓마다 정제 충전 누락을 확인하는가?",
+    "충전 누락이 나온 포장 라인의 다른 제조번호도 확인하는가?"
+   ],
+   "en": {
+    "title_issue": "Recall for missing tablets in blister packaging",
+    "hook_line": "Fimasartan combination tablet recalled for missing fill in blister packaging (voluntary)",
+    "summary": "A fimasartan potassium, atorvastatin and ezetimibe combination tablet product was recalled for missing fill during PTP blister packaging (voluntary recall).",
+    "key_facts": [
+     "Reason: missing fill during PTP blister packaging",
+     "Product and scope: a fimasartan potassium, atorvastatin and ezetimibe 30/20/10 mg combination tablet product",
+     "Type: voluntary recall"
+    ],
+    "implication": "",
+    "checks": [
+     "Do you check every blister pocket for missing tablets during PTP packaging?",
+     "When missing fill is found, do you also check other batches on the same packaging line?"
+    ]
+   }
+  }
+ }
+}

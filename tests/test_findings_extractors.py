@@ -995,6 +995,38 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertTrue(gate("Section 18.2 of the protocol states"))
         self.assertFalse(gate("quality, and purity (211.160(b)). You"))
         self.assertFalse(gate("in compliance with 21 C.F.R. 314.81(b)(1)(ii), as"))
+        # 옛 추출의 parts 목록 갈래 — 이 표현만 있는 블록도 지적으로 남는다.
+        self.assertTrue(gate("These violations are in violation of 21 CFR parts 210 and 211."))
+        self.assertTrue(gate("21 U.S.C. § 351(a)(2)(B)"))
+        self.assertFalse(gate("Please respond within 15 working days."))
+
+    def test_wl_block_gate_equals_legacy_extraction_1227(self) -> None:
+        # 옛 판정 = "옛 추출 결과가 비어 있지 않은가" = 옛 네 갈래 식 가운데 하나라도 맞는가.
+        texts = [
+            "in violation of 21 CFR parts 210 and 211", "21 CFR Parts 210, 211, and 212 apply",
+            "See 21 CFR 211.22(d).", "21CFR211.84", "section 501(a)(2)(B) of the FD&C Act",
+            "sections 301(a) and 301(k)", "21 U.S.C. § 331(a), 351", "Section 18.2 of the protocol",
+            "21 CFR (211.160(b))", "(211.160(b))", "21 C.F.R. 211.198", "21 CFR § 312.60", "no reference here",
+        ]
+        for t in texts:
+            with self.subTest(text=t):
+                legacy = extractors._LEGACY_CFR_PARTS_LIST_RE.search(t) or extractors._LEGACY_CFR_RE.search(t) \
+                    or extractors._LEGACY_USC_RE.search(t) or extractors._LEGACY_SECTION_RE.search(t)
+                self.assertEqual(extractors._legacy_has_legal_ref(t), bool(legacy))
+        # 얼린 식이 옛 코드의 식과 글자 그대로 같다.
+        self.assertEqual(extractors._LEGACY_CFR_RE.pattern, r"\b21\s*CFR\s*(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*")
+        self.assertEqual(extractors._LEGACY_CFR_PARTS_LIST_RE.pattern,
+                         r"21\s*CFR\s*parts\s+(\d+(?:\s*(?:,\s*and\s+|,\s*|and\s+)\d+)*)")
+
+    def test_new_list_and_spacing_rules_do_not_misread_1227(self) -> None:
+        ex = extractors._extract_us_legal_refs
+        self.assertEqual(ex("tested per 21 CFR 211.84 and 100.5 mg of the sample"), ["21 CFR 211.84"])
+        self.assertEqual(ex("as required by 21 CFR 211.100 (1) written procedures; (2) review"), ["21 CFR 211.100"])
+        self.assertEqual(ex("21 CFR (21 U.S.C. 360(j)(1), 21 CFR 207.17 and 207.41), all"),
+                         ["21 CFR 207.17", "21 CFR 207.41", "21 U.S.C. § 360(j)(1)"])
+        self.assertEqual(ex("(21 CFR 211.137 and 211.166."), ["21 CFR 211.137", "21 CFR 211.166"])
+        self.assertEqual(ex("(21 CFR 211.84(d)(1) and 211.84 (d)(2))."), ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"])
+        self.assertEqual(ex("(21 CFR 211.113(b) and 212.70)."), ["21 CFR 211.113(b)"])
 
     def test_who_whopir_yields_no_findings(self) -> None:
         # [계약 변경 2026-08-10] 종전 이 테스트는 WHOPIR excerpt 가 needs_review finding

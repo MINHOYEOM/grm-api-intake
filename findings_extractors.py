@@ -55,17 +55,20 @@ MHRA_GMP_NCR_SEARCH_URL = (
 HC_INSPECTION_SEARCH_URL = "https://www.drug-inspections.canada.ca/gmp/"
 
 _CFR_RE = re.compile(
-    r"\b21\s*C\.?\s?F\.?\s?R\.?\s*(?:§\s*)?\(?(?:Parts?\s*(?=\d+\.\d))?(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*"
-    # [2026-12-27] "211.100 (a)" — 띄어 쓴 첫 괄호도 조항 끝이다. 소문자·숫자 한두 자만, 가림 표시
-    # "(b)(4)"·"(b)(6)" 은 조항이 아니라 FDA 가림막이라 받지 않는다.
-    r"(?:\s(?-i:\((?!b\)\s*\([46]\)(?!\s*[\]);,]))[a-z0-9]{1,2}\))(?:\([a-z0-9]+\))*)?",
+    # "21 CFR (211.160(b))" 의 여는 괄호는 절 번호(N.N) 앞에서만 — "21 CFR (21 U.S.C. 360…" 을 "21 CFR 21" 로 읽지 않는다.
+    r"\b21\s*C\.?\s?F\.?\s?R\.?\s*(?:§\s*)?(?:\((?=\d+\.\d))?(?:Parts?\s*(?=\d+\.\d))?(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*"
+    # [2026-12-27] "211.100 (a)" — 띄어 쓴 첫 괄호도 조항 끝이다. 소문자 한두 자만("211.100 (1) …; (2) …" 같은
+    # 나열 번호는 받지 않는다), 가림 표시 "(b)(4)"·"(b)(6)" 은 조항이 아니라 FDA 가림막이라 받지 않는다.
+    r"(?:\s(?-i:\((?!b\)\s*\([46]\)(?!\s*[\]);,]))[a-z]{1,2}\))(?:\([a-z0-9]+\))*)?",
     re.I,
 )
 # [2026-12-27] "21 CFR 211.84(d)(1) and 211.84(d)(2)" — 앞의 "21 CFR" 을 이어받는 목록 항목. 뒤 항목을
-# 버리던 것(경고서한 325건)을 읽는다. 항목은 세 자리 이상 부(part)이거나 앞 항목과 같은 부의 절 번호만
-# (“and 2.5 mL” 같은 수 제외 · “21 CFR 50.23 and 50.24” 는 같은 부라 읽는다).
+# 버리던 것(경고서한 325건)을 읽는다. 항목은 앞 항목과 같은 부(part)의 절 번호만 — "211.84 and 100.5 mg"
+# 같은 수를 조항으로 읽지 않는다(공개 경고서한의 목록 항목 39개는 모두 같은 부였다). 띄어 쓴 괄호는 _CFR_RE 와 같다.
 _CFR_CONT_RE = re.compile(
-    r"\s*(?:,\s*and|,\s*or|,|and|or|&)\s*(?:§\s*)?((\d{2,4})\.\d+(?:\s?\([a-z0-9]+\))*)(?!\s*CFR)",
+    r"\s*(?:,\s*and|,\s*or|,|and|or|&)\s*(?:§\s*)?"
+    r"((\d{1,4})\.\d+(?:\([a-z0-9]+\))*(?:\s(?-i:\((?!b\)\s*\([46]\)(?!\s*[\]);,]))[a-z]{1,2}\))(?:\([a-z0-9]+\))*)?)"
+    r"(?!\d)(?!\.\d)(?!\s*CFR)",
     re.I,
 )
 
@@ -192,7 +195,7 @@ def _extract_us_legal_refs(text: str) -> list[str]:
             pos = match.end()
             while True:
                 cont = _CFR_CONT_RE.match(haystack, pos)
-                if not cont or (len(cont.group(2)) < 3 and cont.group(2) != head_part):
+                if not cont or cont.group(2) != head_part:
                     break
                 items.append((_norm_cfr("21 CFR " + cont.group(1)), cont.start(1), cont.end(1)))
                 pos = cont.end()
@@ -238,14 +241,28 @@ def _extract_us_legal_refs(text: str) -> list[str]:
 # [2026-12-27] 서한 블록을 지적으로 내보낼지 가리는 게이트(_wl_block_is_regulatory)의 "조항처럼 생긴 것이
 # 있는가" 판정은 조항 추출을 고치기 전 그대로 둔다 — 새로 읽는 꼴(§·C.F.R.·괄호만 쓴 조항)이나 빼는 문맥
 # (권고 문장·절차서 절)이 게이트에 닿으면 서한 나누기가 바뀌고 글 번호(finding_id)가 흔들린다.
+# 옛 판정은 "옛 추출 결과가 비어 있지 않은가"였다. 옛 추출의 네 갈래(parts 목록·CFR·U.S.C.·section)는
+# 맞기만 하면 반드시 조항 하나를 냈으므로, 네 식 가운데 하나라도 맞는가와 같다. 식은 옛 코드 그대로다.
+_LEGACY_LIST_SEP = r"(?:,\s*and\s+|,\s*|and\s+)"
+_LEGACY_CFR_PARTS_LIST_RE = re.compile(
+    r"21\s*CFR\s*parts\s+(\d+(?:\s*" + _LEGACY_LIST_SEP + r"\d+)*)", re.I
+)
 _LEGACY_CFR_RE = re.compile(r"\b21\s*CFR\s*(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*", re.I)
-_LEGACY_USC_RE = re.compile(r"21\s*U\.S\.C\.\s*§?\s*\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)", re.I)
-_LEGACY_SECTION_RE = re.compile(r"sections?\s+\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)", re.I)
+_LEGACY_USC_RE = re.compile(
+    r"21\s*U\.S\.C\.\s*§?\s*\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)"
+    r"(?:\s*" + _LEGACY_LIST_SEP + r"§?\s*\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR))*",
+    re.I,
+)
+_LEGACY_SECTION_RE = re.compile(
+    r"sections?\s+\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR)"
+    r"(?:\s*" + _LEGACY_LIST_SEP + r"\d++(?:\([a-zA-Z0-9]+\))*+(?!\s*CFR))*",
+    re.I,
+)
 
 
 def _legacy_has_legal_ref(text: str) -> bool:
     t = text or ""
-    return bool(_LEGACY_CFR_RE.search(t) or _LEGACY_USC_RE.search(t) or _LEGACY_SECTION_RE.search(t))
+    return any(rx.search(t) for rx in (_LEGACY_CFR_PARTS_LIST_RE, _LEGACY_CFR_RE, _LEGACY_USC_RE, _LEGACY_SECTION_RE))
 
 
 def findings_from_raw_signal(raw_signal: dict[str, Any]) -> list[dict[str, Any]]:

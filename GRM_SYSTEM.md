@@ -599,6 +599,7 @@ grm-api-intake/
 ├─ backfill_wl_recipient_country.py # [192] 과거 FDA WL 편지를 다시 받아 수신인 주소의 나라만 읽는다(드라이런 JSON, DB 쓰기 없음)
 ├─ backfill_wl_violations_reextract.py # 저장 본문(wl_body_full)만으로 경고서한 위반항목 재추출(외부 요청 0) — 수집과 같은 build_wl_item→extract_wl_violations_detail(F1·F1b·F2·F3·F3b·F4·F5·F6 — F5 연속 번호 표제(API·HCT/P·DSCSA), F6 번호 없는 BIMO `You failed … [21 CFR …]`; 카드 행은 `card_scaffold.wl_violation_row` 한 함수로 heading·heading_ko 까지 전달)·글자 그대로 검사·옛 목록 축소 금지·raw 두 칸(wl_violations·wl_violations_status)만 raw_signal_apply_version(reextract)·dry 기본·`grm-wl-violations-reextract.yml`
 ├─ backfill_wl_truncation_restore.py # 옛 480자 상한으로 잘린 WL findings 복원 계획(지금 추출기로 재추출→기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
+├─ cfr_refs_fix_plan.py # 지적 조항칸(cfr_refs) 정정 계획 — 옛·새 추출기로 같은 본문을 다시 읽어 바뀐 지적만 {finding_id, old, new} 로 낸다(읽기 전용). 적용은 migration 218
 ├─ backfill_eu_ncr_additional_plan.py # EU NCR ncr_additional(후속 설명) 소급 계획(같은 계획 스키마·기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
 ├─ ncr_deficiencies.py            # EU·MHRA 부적합 문서에서 기관이 적은 결함 개수와 번호로 나눈 결함 자리(순수 함수 — 개수와 줄 수가 맞을 때만 나누고 아니면 통째 1건) + 화면용 칸
 ├─ backfill_ncr_split.py          # 한 줄로 담긴 부적합 문서를 결함별 줄로(docs/specs/ncr_split_1225.json 만 · preview 기본 · apply/rollback 모두 지우지 않고 숨김)
@@ -807,6 +808,7 @@ grm-api-intake/
 │  ├─ migrations/139_rum_anomaly_filter.sql # 방문 통계 자동 접속 급증 거르기(제외일은 관리 화면·성장 일보에 원래 방문 수와 함께 한 줄로 남는다) — 제외일(≥200·28일 중앙값×8)·급증 경로(≥100·×20) 판정 보기 + `rum_*_clean` 보기 6개, 보고 함수 4개(077·089·135·087)를 _clean 에 연결. 분석·보고는 원본 `rum_*` 대신 `_clean` 을 읽는다. 수동 판정은 `rum_anomaly_overrides`
 │  ├─ migrations/188_rum_country_spike_filter.sql # 방문 통계 나라 단위 급증 거르기 — 한국 제외, 나라 하루 ≥20·평소 중앙값×10·직접 유입 동반이면 평소 값으로 깎고 직접·데스크톱·일 합계에서 같은 양 차감. 판정 내역 `rum_anomaly_countries`(cut·watch), 요약 `capped_countries`
 │  ├─ migrations/217_wl_fei_recipient_rule.sql # 경고서한 지적의 시설번호(FEI) 읽기 규칙 — 회신 안내·첫 문장의 여러 꼴을 읽고, 번호가 둘 이상·웹사이트 검토·FDA 자료와 이름이나 나라가 어긋나는 편지는 비워 까닭을 남긴다(`grm_wl_fei_plan`). 매일 연결이 본문이 바뀐 편지도 다시 본다(**미적용**, 대표 승인 뒤). 시험 `tests/test_wl_fei_recipient_rule_217.py`·`tests/sql/wl_fei_recipient_rule.sql`
+│  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
 │  ├─ migrations/160_funnel_inline_keys.sql # 구독 깔때기 허용 키 가산 — 본문 속 줄형 구독 칸 `inline_top_*`·`inline_mid_*`·`inline_end_*`(view/submit)(060·071·076 CHECK·RPC, 084·087 은 제출 키만). 기존 키·인자·반환 형태 무변경

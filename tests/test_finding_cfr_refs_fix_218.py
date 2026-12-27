@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""218 지적 조항칸 정정 — 정적 계약 + 계획 스크립트(cfr_refs_fix_plan.py) + 본문 직접 인용 권고문 제외.
+동작 시험(SQL)은 tests/sql/finding_cfr_refs_fix.sql(격리 PostgreSQL)이 한다. 오프라인."""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+import cfr_refs_fix_plan as cp
+import kg_clause_text as k
+
+ROOT = Path(__file__).resolve().parent.parent
+MIG = ROOT / "web" / "migrations"
+UP = (MIG / "218_finding_cfr_refs_fix.sql").read_text(encoding="utf-8")
+DOWN = (MIG / "rollback" / "218_finding_cfr_refs_fix_down.sql").read_text(encoding="utf-8")
+M113 = (MIG / "113_finding_clause_from_text.sql").read_text(encoding="utf-8")
+
+ADVICE = ("We strongly recommend that you engage a consultant qualified as set forth in 21 CFR 211.34 "
+          "to assist your firm in meeting CGMP requirements.")
+
+
+def _code(sql: str) -> str:
+    return re.sub(r"\s+", " ", "\n".join(line.split("--")[0] for line in sql.splitlines()))
+
+
+def _fn(sql: str, name: str) -> str:
+    m = re.search(r"create or replace function public\." + name + r"\(.*?\n\$\$;", sql, re.S)
+    assert m, name
+    return m.group(0)
+
+
+class Migration218(unittest.TestCase):
+    def test_applying_the_file_writes_no_rows(self):
+        code = _code(UP)
+        self.assertNotRegex(code, r"(select|perform) public\.grm_cfr_refs_fix_apply\(")
+        self.assertEqual(code.count("update public.findings"), 1)
+        self.assertIn("set cfr_refs = x.new_refs", code)
+
+    def test_only_rows_still_equal_to_plan_old_are_changed(self):
+        code = _code(UP)
+        self.assertIn("and f.cfr_refs = p.old_refs", code)
+        self.assertIn("and f.cfr_refs = x.old_refs", code)
+        self.assertNotRegex(code, r"set (finding_id|finding_text|detail_text)")
+
+    def test_every_change_is_backed_up(self):
+        self.assertEqual(_code(UP).count("insert into public.axis_fix_backup"), 3)
+
+    def test_text_citations_keeps_113_shape_and_other_branches(self):
+        new, old = _code(_fn(UP, "grm_text_citations")), _code(_fn(M113, "grm_text_citations"))
+        self.assertEqual(new.replace("public.grm_without_advice(p_text)", "coalesce(p_text, '')", 1), old)
+
+    def test_rollback_restores_113_body(self):
+        self.assertEqual(_code(_fn(DOWN, "grm_text_citations")), _code(_fn(M113, "grm_text_citations")))
+        self.assertIn("drop function if exists public.grm_cfr_refs_fix_apply(jsonb)", DOWN)
+
+    def test_sql_advice_rule_mirrors_python(self):
+        self.assertIn(r"'\. |\n'", UP)
+        for word in (r"recommend\w*", r"engag\w*", r"retain\w*", "hire", r"set\s+forth\s+in"):
+            self.assertIn(word, UP)
+            self.assertIn(word, k._ADVICE.pattern)
+
+
+class TextCitationsAdvice(unittest.TestCase):
+    def test_advice_sentence_is_not_read(self):
+        self.assertEqual(k.parse_text_citations("FDA Warning Letter", ADVICE), [])
+
+    def test_violation_in_same_text_is_still_read(self):
+        t = "Your firm failed to establish a quality unit (21 CFR 211.22(a)). " + ADVICE
+        self.assertEqual([c[:2] for c in k.parse_text_citations("FDA Warning Letter", t)], [("21 CFR 211.22", "(a)")])
+
+    def test_211_34_as_violation_is_read(self):
+        t = "Your firm failed to provide consultants with adequate qualifications (21 CFR 211.34)."
+        self.assertEqual([c[0] for c in k.parse_text_citations("FDA Warning Letter", t)], ["21 CFR 211.34"])
+
+
+class Plan(unittest.TestCase):
+    def _row(self, text, stored, fid="f1", source="FDA Warning Letter", detail=None):
+        return {"finding_id": fid, "source": source, "finding_text": text, "detail_text": detail, "cfr_refs": stored}
+
+    def test_unchanged_text_is_not_in_plan(self):
+        self.assertIsNone(cp.plan_row(self._row("Failure (21 CFR 211.22).", ["21 CFR 211.22"])))
+
+    def test_legacy_stored_value_becomes_new(self):
+        t = "Your firm failed to test (21 CFR 211.84(d)(1) and 211.84(d)(2)). " + ADVICE
+        old = cp._legacy_extract(t)
+        self.assertEqual(old, ["21 CFR 211.84(d)(1)", "21 CFR 211.34"])
+        p = cp.plan_row(self._row(t, old))
+        self.assertEqual(p["new"], ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"])
+        self.assertTrue(p["stored_was_legacy"])
+        self.assertEqual(p["kinds"], ["advice_211_34_removed", "cfr_added"])
+
+    def test_hand_edited_value_keeps_its_own_items(self):
+        t = "Compounded under section 503B of the FD&C Act."
+        p = cp.plan_row(self._row(t, ["section 503", "21 CFR 211.22"]))
+        self.assertEqual(p["new"], ["21 CFR 211.22", "section 503B"])
+        self.assertFalse(p["stored_was_legacy"])
+
+    def test_483_reads_title_and_detail(self):
+        p = cp.plan_row(self._row("Section 503A conditions not met", ["section 503"], source="FDA 483",
+                                  detail="Specifically, see 21 CFR 211.100 (a)."))
+        self.assertEqual(p["new"], ["21 CFR 211.100(a)", "section 503A"])
+
+    def test_sql_batches_and_quotes(self):
+        items = [{"finding_id": f"f{i}", "old": ["x"], "new": ["it's"]} for i in range(cp.SQL_BATCH + 1)]
+        sql = cp.to_sql({"items": items})
+        self.assertEqual(sql.count("select public.grm_cfr_refs_fix_apply("), 2)
+        self.assertIn("it''s", sql)
+        first = sql.splitlines()[1]
+        lit = first[len("select public.grm_cfr_refs_fix_apply('"):-len("'::jsonb);")].replace("''", "'")
+        self.assertEqual(len(json.loads(lit)), cp.SQL_BATCH)
+
+
+if __name__ == "__main__":
+    unittest.main()

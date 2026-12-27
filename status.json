@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T07:33:03Z",
+ "generated_at": "2026-12-27T07:58:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52077239950,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T07:48:40Z",
+    "updatedAt": "2026-12-27T07:57:56Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh monthly topic roundups (#2767)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52077239950"
+   },
+   {
     "databaseId": 52075173613,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-27T07:28:38Z",
-    "updatedAt": "2026-12-27T07:28:47Z",
+    "updatedAt": "2026-12-27T07:35:02Z",
     "headBranch": "automation/monthly-topics-52074759196",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52075173613"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings document pages (#2764)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52071978647"
-   },
-   {
-    "databaseId": 52070313252,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T06:41:33Z",
-    "updatedAt": "2026-12-27T06:48:58Z",
-    "headBranch": "automation/findings-docs-auto-52068921480",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52070313252"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52078184039,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T07:57:57Z",
+    "updatedAt": "2026-12-27T07:58:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52078184039"
+   },
+   {
     "databaseId": 52075570313,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52058281378"
-   },
-   {
-    "databaseId": 52056540865,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T04:25:34Z",
-    "updatedAt": "2026-12-27T04:25:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52056540865"
    }
   ],
   "grm-findings-translate-apply.yml": [

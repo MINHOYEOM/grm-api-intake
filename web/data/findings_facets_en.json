@@ -1,7 +1,7 @@
 {
   "schema_version": "grm-findings-facets/v2",
   "orig_lang": "en",
-  "measured_on": "2026-12-26",
+  "measured_on": "2026-12-27",
   "min_findings": 20,
   "totals": {
     "findings": 26706,
@@ -2337,12 +2337,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 13365,
+          "findings": 13366,
           "documents": 2700,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 12974
+              "c": 12975
             },
             {
               "v": "HC",
@@ -4992,7 +4992,7 @@
       "excluded": [
         {
           "key": "",
-          "findings": 82,
+          "findings": 81,
           "reason": "국가 미상(원문에 표기 없음)"
         },
         {

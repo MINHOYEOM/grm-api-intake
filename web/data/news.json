@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-26",
+ "measured_on": "2026-12-27",
  "window_days": 60,
  "totals": {
-  "items": 538
+  "items": 531
  },
  "by_source": [
   {
@@ -12,31 +12,31 @@
   },
   {
    "v": "MFDS",
-   "c": 86
+   "c": 85
   },
   {
    "v": "Federal Register",
-   "c": 72
+   "c": 70
   },
   {
    "v": "ECA Academy",
-   "c": 65
+   "c": 62
   },
   {
    "v": "EMA",
-   "c": 54
-  },
-  {
-   "v": "WHO",
-   "c": 23
-  },
-  {
-   "v": "ISPE",
-   "c": 21
+   "c": 53
   },
   {
    "v": "Health Canada",
-   "c": 19
+   "c": 22
+  },
+  {
+   "v": "WHO",
+   "c": 21
+  },
+  {
+   "v": "ISPE",
+   "c": 20
   },
   {
    "v": "MHRA Inspectorate",
@@ -48,6 +48,27 @@
   }
  ],
  "items": [
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-24",
+   "title": "[HC] Nitrogen NF: Affected lot was released to market without adequate testing.",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/nitrogen-nf-affected-lot-was-released-market-without-adequate-testing"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-24",
+   "title": "[HC] Rhinorinse by Rhinoclear: One lot recalled due to bacterial contamination",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-24",
+   "title": "[HC] Tinactin Powder: Affected lot may be missing the lot number and expiry date on the label",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/tinactin-powder-affected-lot-may-be-missing-lot-number-and-expiry-date-label"
+  },
   {
    "source": "MFDS",
    "source_kind": "guidance-industry",
@@ -3743,76 +3764,6 @@
    "published_date": "2026-10-28",
    "title": "10th Invitation to Manufacturers of Medicinal Products for Treatment of Neglected Tropical Diseases to Submit an Expression of Interest (EOI) for Product Evaluation to the WHO Prequalification Unit",
    "official_url": "https://extranet.who.int/prequal/news/10th-invitation-manufacturers-medicinal-products-treatment-neglected-tropical-diseases-submit"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "Draft Reflection Paper on Drug Interactions of Herbal Medicinal Products",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/draft-reflection-paper-on-drug-interactions-of-herbal-medicinal-products"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "EMA Updates User Manual for XEVMPDweb",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-updates-user-manual-for-xevmpdweb"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "FDA Warning Letter for a microbially contaminated Sterile Solution",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-warning-letter-for-a-microbially-contaminated-sterile-solution"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-27",
-   "title": "Tofacitinib, prolonged-release tablets, 11 mg product-specific bioequivalence guidance",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/tofacitinib-prolonged-release-tablets-11-mg-product-specific-bioequivalence-guidance_en.pdf"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-27",
-   "title": "Determination That PEPCID RPD (Famotidine) Orally Disintegrating Tablets, 20 Milligrams and 40 Milligrams Were Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21897/determination-that-pepcid-rpd-famotidine-orally-disintegrating-tablets-20-milligrams-and-40"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-27",
-   "title": "U.S.-Origin Statements on Seafood; Draft Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21838/us-origin-statements-on-seafood-draft-guidance-for-industry-availability"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "From Documents to Records to Intelligence: The Next Digital Frontier in Life Sciences",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/documents-records-intelligence-next-digital-frontier-life"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-27",
-   "title": "의약품동등성시험 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15973"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-27",
-   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
-   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-27"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-27",
-   "title": "Macleods’s Primaquine pediatric products prequalified",
-   "official_url": "https://extranet.who.int/prequal/news/macleodss-primaquine-pediatric-products-prequalified"
   }
  ]
 }

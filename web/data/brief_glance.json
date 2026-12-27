@@ -161,13 +161,13 @@
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026": {
-   "c": "",
+   "c": "US",
    "k": [
     "aseptic_sterility_assurance"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-medical-care-ag-co-kgaa-730319-08252026": {
-   "c": "",
+   "c": "US",
    "k": [
     "aseptic_sterility_assurance",
     "complaint_recall"
@@ -416,7 +416,7 @@
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/rohto-pharmaceutical-co-ltd-733215-10142026": {
-   "c": "JP",
+   "c": "VN",
    "k": [
     "aseptic_sterility_assurance",
     "labeling_packaging",
@@ -477,6 +477,7 @@
    "k": [
     "cleaning_validation",
     "documentation_records",
+    "equipment_facility",
     "qc_lab_controls",
     "quality_unit_oversight"
    ]
@@ -1105,7 +1106,7 @@
    ]
   },
   "https://www.fda.gov/media/193581/download": {
-   "c": "",
+   "c": "IN",
    "k": [
     "deviation_capa",
     "other_quality_system"
@@ -3398,7 +3399,7 @@
    ]
   },
   "https://www.fda.gov/media/196253/download": {
-   "c": "",
+   "c": "IN",
    "k": [
     "computer_system_validation",
     "documentation_records",
@@ -5326,6 +5327,6 @@
    ]
   }
  },
- "measured_on": "2026-12-26",
+ "measured_on": "2026-12-27",
  "schema": "grm-brief-glance/v1"
 }

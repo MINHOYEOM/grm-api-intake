@@ -1377,8 +1377,7 @@
    },
    "observation": {
     "en": "During our inspection, we observed inadequate cleaning and inadequate contamination control throughout your manufacturing facility where sterile drug products are assembled and packaged.",
-    "ko": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 유해 미생물 오염 관리를 확인했다.",
-    "ko_view": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 부적절한 오염 관리를 확인했다."
+    "ko": "실사 중 FDA는 무균의약품을 조립하고 포장하는 귀사 제조 시설 전반에서 부적절한 세척과 부적절한 오염 관리를 확인했다."
    },
    "response": {
     "en": "You conducted a risk assessment of your cleaning program and concluded that existing process controls at various manufacturing stages would detect and reject products containing residues, contaminants, or microorganisms beyond acceptable limits.",
@@ -1421,7 +1420,7 @@
    },
    "response": {
     "en": "You state that there was no intentional or accidental contact of the gloved hand with the (b)(4) during inspection. You also state the SOP for filling and sealing on the ampoule line “specifically stated that operators are not allowed to touch the (b)(4) .”",
-    "ko": "귀사는 점검 중 장갑 낀 손이 (b)(4)에 의도적이거나 우발적으로 접촉한 일은 없었다고 진술한다. 또한 앰플 라인 충전 및 밀봉 SOP가 \"작업자는 (b)(4)를 만질 수 없음을 구체적으로 명시했다\"고 진술한다.",
+    "ko": "귀사는 실사 중 장갑 낀 손이 (b)(4)에 의도적이거나 우발적으로 접촉한 일은 없었다고 진술한다. 또한 앰플 라인 충전 및 밀봉 SOP가 \"작업자는 (b)(4)를 만질 수 없음을 구체적으로 명시했다\"고 진술한다.",
     "ko_view": "귀사는 회신에서 실사 중 장갑 낀 손이 의도적으로든 우발적으로든 (b)(4)에 닿은 일이 없었다고 밝혔다. 앰플 라인의 충전·밀봉 SOP에 “작업자는 (b)(4)를 만질 수 없다고 구체적으로 명시되어 있다”고도 밝혔다."
    },
    "judgment": {

@@ -33,5 +33,100 @@
   "finding_id": "finding-9ccc6442fdcf62867b652e2c",
   "detail_text_md5": "b7d434f4af8edaaff00b23cd2f48ef72",
   "reason": "앞부분을 읽을 수 없고 뒤에는 다른 관찰의 글이 붙어 있음"
+ },
+ {
+  "finding_id": "finding-06e4b7f4ae91c1016685b99e",
+  "detail_text_md5": "2c0840e43c76819d96bbe83eb3d467c3",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-112d6ee52ea95b9e8a2f1cf0",
+  "detail_text_md5": "225192ac08e232aeb11c9671607f0933",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-1df193056fd12095666850cc",
+  "detail_text_md5": "0798f031af9e25d4d4f65c2408a89979",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-1ed5df006ca3772a7500f9c0",
+  "detail_text_md5": "39a2ee394ea084644d3d4d2573d17d67",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-2e2313606f3c7b2ab42a937b",
+  "detail_text_md5": "ce53af68119674b56ebb43ac55cd2c81",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-3df101b1e15a938c55f2e2da",
+  "detail_text_md5": "78e53ec9249d1b5dd7fbb9e40214df34",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-43ecf08966b156dd177a939c",
+  "detail_text_md5": "0c123314b8ed8ade92018e6ec750dcb9",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-6ac84c468fbdccfdb4744900",
+  "detail_text_md5": "790b69ed33ca13358abd5b891c72c2a4",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-6ace0ddce0745ab2e999f795",
+  "detail_text_md5": "ae5f73d54f23e5c2885562f7fbbb8e6a",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-6e420ff9d1d4c32c6d35afc2",
+  "detail_text_md5": "0c3b7588eb084bca08db10b96cf9a12c",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-6f9571be7aa98a356a538c51",
+  "detail_text_md5": "cf99a4036bdbb182ac4f3c2be52dc2ab",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-74cbb1f859b31d0bb84d008c",
+  "detail_text_md5": "28c3679ffde8fed14160e6cb654dfc05",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-9d48f887a5025cea4160cf27",
+  "detail_text_md5": "c4058664b06e7107219eab29f0e48744",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-a2c3df2ace2e248ff4be5fa3",
+  "detail_text_md5": "480ccc1d6d8b8674253dea08bd3ca323",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-b9176c985ac051a14f9b8457",
+  "detail_text_md5": "7eca95f1c2a2deb4600dc0b031b9861e",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-bd789977b9a33151948dfc04",
+  "detail_text_md5": "ac5a1819e35bad42491c2d7afdc26ec6",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-cfe0d973eccc699320c161bd",
+  "detail_text_md5": "e0f1249375b8409ca2bc917ce6039777",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-d30ddf3e616be3ebc222402c",
+  "detail_text_md5": "bf267e767ed592588071f51d403ae8c8",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-e781909f84bb3268f3162d9f",
+  "detail_text_md5": "60ddbfef2567bbf5954b7223361b6e4a",
+  "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
  }
 ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T07:06:54Z",
+ "generated_at": "2026-12-27T07:33:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52072745549,
+    "databaseId": 52075173613,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-27T07:28:38Z",
+    "updatedAt": "2026-12-27T07:28:47Z",
+    "headBranch": "automation/monthly-topics-52074759196",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52075173613"
+   },
+   {
+    "databaseId": 52074692662,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T07:23:52Z",
+    "updatedAt": "2026-12-27T07:32:23Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2766)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52074692662"
+   },
+   {
+    "databaseId": 52072745549,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-27T07:05:28Z",
-    "updatedAt": "2026-12-27T07:05:35Z",
+    "updatedAt": "2026-12-27T07:12:06Z",
     "headBranch": "automation/findings-facets-auto-52072026893",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52072745549"
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-docs-auto-52068921480",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52070313252"
-   },
-   {
-    "databaseId": 52068763431,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T06:26:43Z",
-    "updatedAt": "2026-12-27T06:34:05Z",
-    "headBranch": "main",
-    "displayTitle": "용어 인용: 업체 이름이 든 문장은 빼고, 같은 기관 두 건보다 다른 기관 인용을 먼저 쓴다 (#2763)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52068763431"
-   },
-   {
-    "databaseId": 52066947849,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T06:09:10Z",
-    "updatedAt": "2026-12-27T06:14:40Z",
-    "headBranch": "claude/glossary-quote-pick-1227",
-    "displayTitle": "용어 인용: 업체 이름이 든 문장은 빼고, 같은 기관 두 건보다 다른 기관 인용을 먼저 쓴다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52066947849"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52075570313,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T07:32:25Z",
+    "updatedAt": "2026-12-27T07:32:49Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52075570313"
+   },
+   {
     "databaseId": 52072814031,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52056540865"
-   },
-   {
-    "databaseId": 52050022274,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T03:21:54Z",
-    "updatedAt": "2026-12-27T03:22:31Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52050022274"
    }
   ],
   "grm-findings-translate-apply.yml": [

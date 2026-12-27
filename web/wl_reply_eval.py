@@ -197,6 +197,8 @@ def view(doc: dict[str, Any], lang: str, show: Callable[[str], Any]) -> "dict[st
 
 
 def main(argv: "list[str] | None" = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="회신 평가 명단이 지금 문서 자료와 맞는지 본다(어긋나면 1).")
     ap.add_argument("--docs", type=Path, default=DATA_FILE.parent / "findings_docs.json")
     got = problems(json.loads(ap.parse_args(argv).docs.read_text(encoding="utf-8")))

@@ -7,6 +7,7 @@ CI(`unittest discover -s tests`)는 `tests/test_web_wl_reply_eval.py` shim 으�
 from __future__ import annotations
 
 import copy
+import html
 import pathlib
 import re
 import sys
@@ -31,6 +32,80 @@ def _flat(s: str) -> str:
 def _tail(s: str) -> str:
     """묶음 안내 문장 끝의 ':'·'…'는 화면에서 마침표가 된다 — 그 자리만 같게 본다."""
     return re.sub(r"[:….,]+$", "", _flat(s))
+
+
+def _plain(x: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", x))
+
+
+def _norm(x: str) -> str:
+    return re.sub(r"\s+", " ", x).strip()
+
+
+def _paras(x: str) -> list[str]:
+    return [_plain(t) for t in re.findall(r"<p\b[^>]*>(.*?)</p>", x, re.S)]
+
+
+def check_page(case: unittest.TestCase, page: str, doc: dict, lang: str) -> None:
+    """지어진 화면의 글을 명단 순서로 다시 이으면 저장 본문과 글자까지 같다(태그는 벗기고 공백만 고른다).
+
+    화면에 없는 것은 `mark` 조각과 묶음 안내 문장의 끝 표시뿐이고, 저장 본문에 없는 글도 없다.
+    사이트를 실제로 짓는 test_render.WebFindingsDocPageTest.test_finding_text_is_verbatim 이 명단 문서마다 부른다.
+    """
+    field, slug = w.LANG_FIELD[lang], f"{doc['slug']} {lang}"
+
+    def same(got: str, want: str, why: str) -> None:
+        case.assertEqual(_norm(got), _norm(render.hide_reply_address(want.strip())), f"{slug} {why}")
+
+    # 지적 카드 — shown_findings 와 순서·본문이 같다.
+    cards = re.findall(r'<article class="fd-item" id="([^"]+)">(.*?)</article>', page, re.S)
+    shown = w.shown_findings(doc)
+    case.assertEqual([c[0] for c in cards], [f["finding_id"] for f in shown], f"{slug} 지적 순서·개수")
+    for f, (_, art) in zip(shown, cards):
+        # 우리 말(짝 링크·문단 라벨)만 뗀다. 짝 링크가 가리키는 평가 줄은 이 화면에 있어야 한다.
+        for target in re.findall(r'<p class="fd-reply"><a href="#([^"]+)">', art):
+            case.assertIn(f'<li id="{target}">', page, slug)
+        art = re.sub(r'<p class="fd-reply">.*?</p>|<span class="fd-lab">.*?</span>', "", art, flags=re.S)
+        got = [_plain(m.group(2)) for m in re.finditer(r"<(p|h3|li)\b[^>]*>(.*?)</\1>", art, re.S)]
+        same(" ".join(got), f[field], f["finding_id"])
+
+    # 문서 끝 두 칸을 읽는다.
+    secs = re.findall(r'<section class="fd-ev[^>]*>(.*?)</section>', page, re.S)
+    case.assertIn(len(secs), (1, 2), slug)
+    first, *blocks = secs[0].split('<div class="ev-g">')
+    also, _, common = (secs[1] if len(secs) == 2 else "").partition("<details")
+    queue = {"intro": _paras(first), "also": _paras(also), "common": _paras(common)}
+    leads_shown: dict[str, str] = {}
+    replies: dict[str, str] = {}
+    for block in blocks:
+        title = re.search(r"<h3>(.*?)<span", block, re.S)
+        lead = re.search(r'<p class="ev-l">(.*?)</p>', block, re.S)
+        case.assertEqual(len(_paras(block)), block.count("<li ") + bool(lead), f"{slug} 묶음에 군글")
+        if lead:
+            leads_shown[_norm(title.group(1)) if title else ""] = _tail(_plain(lead.group(1)))
+        for rid, li in re.findall(r'<li id="([^"]+)">(.*?)</li>', block, re.S):
+            case.assertNotIn(rid, replies, slug)
+            (replies[rid],) = _paras(li)
+
+    # 명단 순서로 하나씩 꺼내 맞춘다.
+    by_id = {f["finding_id"]: f for f in doc["findings"]}
+    leads: dict[str, str] = {}
+    for item in doc["reply_eval"]["items"]:
+        reply = ""
+        for role, text in w.pieces(item, lang, by_id[item["finding_id"]][field]):
+            if role in queue:
+                n = sum(1 for p in re.split(r"\n\s*\n", text) if p.strip())
+                same(" ".join(queue[role][:n]), text, f"{role} {item['finding_id']}")
+                del queue[role][:n]
+            elif role.startswith("lead:"):
+                leads[role[5:]] = leads.get(role[5:], "") + text
+            elif role == "reply":
+                reply += text
+        if reply:
+            case.assertIn(w.anchor(item), replies, slug)
+            same(replies.pop(w.anchor(item)), reply, f"reply {item['finding_id']}")
+    case.assertEqual(leads_shown, {w.LABELS[lang][g]: _tail(t) for g, t in leads.items()}, f"{slug} 묶음 안내")
+    case.assertEqual((queue, replies), ({"intro": [], "also": [], "common": []}, {}), f"{slug} 저장 본문에 없는 글")
 
 
 class ManifestTest(unittest.TestCase):

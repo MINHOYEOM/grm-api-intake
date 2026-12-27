@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T23:38:36Z",
+ "generated_at": "2026-12-27T01:42:23Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52039535008,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-27T01:41:45Z",
+    "updatedAt": "2026-12-27T01:42:04Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 시설번호(FEI) 읽기 규칙 217 — 받는 회사 문장만, 본문 바뀐 편지 다시 읽기 (미적용) (#2742)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039535008"
+   },
+   {
+    "databaseId": 52039504434,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-27T01:41:28Z",
+    "updatedAt": "2026-12-27T01:41:48Z",
+    "headBranch": "main",
+    "displayTitle": "조항 핵심 용어: 이름의 괄호에서 떨어진 토막이 다른 뜻의 낱말에 붙지 않게 (#2732)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039504434"
+   },
+   {
+    "databaseId": 52031926749,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T00:31:44Z",
+    "updatedAt": "2026-12-27T00:38:52Z",
+    "headBranch": "claude/wl-fei-fill-1227",
+    "displayTitle": "경고서한 시설번호(FEI) 읽기 규칙 217 (미적용 초안)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52031926749"
+   },
+   {
     "databaseId": 51973532858,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "automation/monthly-topics-51970874267",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51971340791"
-   },
-   {
-    "databaseId": 51970782425,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T15:50:09Z",
-    "updatedAt": "2026-12-26T15:59:15Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2737)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51970782425"
-   },
-   {
-    "databaseId": 51968588303,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-26T15:31:25Z",
-    "updatedAt": "2026-12-26T15:38:35Z",
-    "headBranch": "automation/findings-facets-auto-51967948203",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51968588303"
-   },
-   {
-    "databaseId": 51967923491,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T15:25:42Z",
-    "updatedAt": "2026-12-26T15:35:00Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2735)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51967923491"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52039543691,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T01:41:50Z",
+    "updatedAt": "2026-12-27T01:42:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039543691"
+   },
+   {
     "databaseId": 51974564313,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,31 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51963498166"
-   },
-   {
-    "databaseId": 51962413633,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T14:38:38Z",
-    "updatedAt": "2026-12-26T14:39:02Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962413633"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52039433936,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-27T01:40:50Z",
+    "updatedAt": "2026-12-27T01:41:45Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 5건: 빠진 앞부분을 되돌리는 교체 묶음, 국문 조사 두 곳 (#2734)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039433936"
+   },
+   {
+    "databaseId": 52039412226,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T01:40:38Z",
+    "updatedAt": "2026-12-27T01:41:38Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 24건: 정부 담당자 이름을 직함으로 바꾸는 교체 묶음과 보호 명단 (#2733)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039412226"
+   },
    {
     "databaseId": 51962309288,
     "status": "completed",
@@ -488,28 +510,6 @@
     "headBranch": "main",
     "displayTitle": "번역: 경고서한 글 5건에서 문장 사이에 낀 쪽머리를 뺀다 (#2717)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51930673798"
-   },
-   {
-    "databaseId": 51919388604,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T08:05:19Z",
-    "updatedAt": "2026-12-26T08:06:06Z",
-    "headBranch": "main",
-    "displayTitle": "번역: 경고서한 Healwell 새 지적 2건 국문 (#2709)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51919388604"
-   },
-   {
-    "databaseId": 51892819751,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T03:50:46Z",
-    "updatedAt": "2026-12-26T03:51:40Z",
-    "headBranch": "main",
-    "displayTitle": "국문 반영: 빠졌던 경고서한 지적 11건, 역할 표기 12건, 옛 483 구체 내용 505건 (#2702)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51892819751"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

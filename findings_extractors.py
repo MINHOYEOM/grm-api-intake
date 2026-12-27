@@ -2011,7 +2011,7 @@ _WL_WEBSITE_RE = re.compile(r"\b(?:review of|reviewed) .{0,80}\bwebsite", re.I)
 
 def _wl_charge_category(block: str, code: str) -> str:
     """첫머리의 정형 위반 문장으로 정한 분류. 해당 없으면 종전 분류(code)."""
-    head = _legacy_cap_for_classify(block)          # 판정에만 쓰는 앞부분. 저장 글은 자르지 않는다
+    head = _legacy_cap_for_classify(block, True)      # 판정에만 쓰는 앞부분 — 저장 글은 자르지 않는다
     hits = [(m.start(), charge) for charge, regex in _WL_CHARGE_RES for m in [regex.search(head)] if m]
     if hits:
         charge = min(hits)[1]

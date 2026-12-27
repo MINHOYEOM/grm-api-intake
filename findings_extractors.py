@@ -1216,10 +1216,11 @@ def _from_warning_letter(
             # 그래서 분류만 옛 480자 절단본에 묶어 둔다(_legacy_cap_for_classify).
             # 이 수리의 범위는 **표시**이고 재분류는 별도 변경이다 -- 사유는 그 함수 주석에.
             # 483/MFDS/EU NCR 등 다른 호출부는 category_code 를 안 넘기던 그대로라 무변경.
-            category_code=(_wl_subject_category(full_block)
-                           or (_wl_section_category(heading, classify_src) if heading
-                               else _wl_whole_body_category(classify_src) if whole_body
-                               else gf.classify_finding_category(classify_src))),
+            category_code=_wl_charge_category(
+                full_block, _wl_subject_category(full_block)
+                or (_wl_section_category(heading, classify_src) if heading
+                    else _wl_whole_body_category(classify_src) if whole_body
+                    else gf.classify_finding_category(classify_src))),
             confidence=0.72,
             review_status="needs_review",
         ))
@@ -1972,6 +1973,61 @@ def _wl_subject_category(block: str) -> str:
     if _WL_PROMOTION_RE.search(lead) and re.search(r"misbrand|misleading", block, re.I):
         return "labeling_packaging"
     return "documentation_records" if _WL_RECORDS_REFUSED_RE.search(block) else ""
+
+
+# [2026-12-27] FDA 가 위반을 밝히는 정형 문장으로 정하는 분류. 낱말 규칙은 앞 480자에 낱말 하나("facility", "recall",
+# "investigations", "sterile")만 있어도 그 분류로 읽어, 품질부서 책임·공정관리·시험실 관리 위반이 불만·일탈·설비로 갔다.
+# 공개된 경고서한 글을 모두 대조해 정했다. 경고서한에만 쓴다 — 483 등 다른 기관이 쓰는 공용 낱말 규칙은 그대로다.
+_WL_CHARGE_RES = tuple((code, re.compile(pattern, re.I)) for code, pattern in (
+    ("quality_unit_oversight",
+     r"quality (?:control )?unit (?:has |have |had )?(?:failed|did not|fails) (?:to )?(?:adequately |fully |effectively )?exercise"
+     r"|failure of your quality unit to exercise"
+     r"|(?:lacks?|lacked|fail\w* to (?:have|establish)) (?:an? )?(?:adequate )?quality (?:control )?unit\b"
+     r"|responsibilities and procedures applicable to the quality (?:control )?unit"),
+    ("process_validation", r"written procedures? for production and process controls?,? designed to assure"),
+    ("qc_lab_controls",
+     r"establish(?:ment of)? laboratory controls that include"
+     r"|required laboratory control mechanisms"
+     r"|acceptance criteria for the sampling and testing conducted by the quality control unit"
+     r"|appropriate laboratory determination of satisfactory conformance|appropriate laboratory testing, as necessary"
+     r"|accuracy, sensitivity, specificity,? and reproducibility of (?:(?:its|your|the|all) )?test methods"),
+    ("material_supplier_control",
+     r"withhold (?:from use )?each lot of components|each lot of components\b[^.]{0,60}withheld from use"
+     r"|at least one (?:specific )?(?:identity )?test to verify the identity of each component"
+     r"|samples of each component for identity"),
+))
+# 무균 위반을 함께 든 문장은 무균, 세척을 다룬 공정관리 위반은 세척으로 둔다.
+_WL_CHARGE_STERILE_RE = re.compile(r"microbiological contamination of drug products purporting|211\.113|211\.167|\b610\.12\b", re.I)
+_WL_CHARGE_CLEANING_RE = re.compile(r"\bclean", re.I)
+_WL_503B_RES = (
+    ("material_supplier_control", re.compile(r"(?:is|was) not a registered establishment under section 510", re.I)),
+    ("regulatory_reporting", re.compile(
+        r"adverse event reports? to (?:the )?FDA|submit (?:a )?reports? to (?:the )?FDA\b.{0,160}identifying the drug products", re.I)),
+    ("labeling_packaging", re.compile(
+        r"drug products?\b.{0,260}?\bdid not (?:include|contain|bear)\b.{0,200}?\bon the (?:label|container)", re.I)),
+)
+_WL_WEBSITE_RE = re.compile(r"\b(?:review of|reviewed) .{0,80}\bwebsite", re.I)
+
+
+def _wl_charge_category(block: str, code: str) -> str:
+    """첫머리의 정형 위반 문장으로 정한 분류. 해당 없으면 종전 분류(code)."""
+    head = block[:_WL_CLASSIFY_CHAR_CAP]
+    hits = [(m.start(), charge) for charge, regex in _WL_CHARGE_RES for m in [regex.search(head)] if m]
+    if hits:
+        charge = min(hits)[1]
+        if code == "data_integrity" or (code == "aseptic_sterility_assurance" and _WL_CHARGE_STERILE_RE.search(head)):
+            return code
+        if code == "cleaning_validation" and charge == "process_validation" and _WL_CHARGE_CLEANING_RE.search(head):
+            return code
+        return charge
+    if re.search(r"\b(?:your|the) facility", head[:200], re.I):        # 외주조제시설(503B) 표시·보고 위반
+        for charge, regex in _WL_503B_RES:
+            if regex.search(head):
+                return charge
+    if (_WL_WEBSITE_RE.search(head) and not re.search(r"\binvestigators?\b|insanitary", block, re.I)
+            and re.search(r"\b502\((?:a|bb)\)", block) and re.search(r"false or misleading|misbranded", block, re.I)):
+        return "labeling_packaging"
+    return code
 
 
 def _wl_whole_body_category(body: str) -> str:

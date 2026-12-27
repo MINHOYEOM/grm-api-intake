@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T02:21:54Z",
+ "generated_at": "2026-12-27T02:47:18Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52043522379,
+    "databaseId": 52045855192,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-27T02:41:34Z",
+    "updatedAt": "2026-12-27T02:41:42Z",
+    "headBranch": "automation/monthly-topics-52045451198",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52045855192"
+   },
+   {
+    "databaseId": 52045415881,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T02:37:20Z",
+    "updatedAt": "2026-12-27T02:46:42Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2746)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52045415881"
+   },
+   {
+    "databaseId": 52043522379,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-27T02:19:34Z",
-    "updatedAt": "2026-12-27T02:19:43Z",
+    "updatedAt": "2026-12-27T02:26:43Z",
     "headBranch": "automation/findings-facets-auto-52042806665",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52043522379"
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-docs-auto-52039817672",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52040914285"
-   },
-   {
-    "databaseId": 52039535008,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T01:41:45Z",
-    "updatedAt": "2026-12-27T01:51:09Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 시설번호(FEI) 읽기 규칙 217 — 받는 회사 문장만, 본문 바뀐 편지 다시 읽기 (미적용) (#2742)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039535008"
-   },
-   {
-    "databaseId": 52039504434,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-27T01:41:28Z",
-    "updatedAt": "2026-12-27T01:41:48Z",
-    "headBranch": "main",
-    "displayTitle": "조항 핵심 용어: 이름의 괄호에서 떨어진 토막이 다른 뜻의 낱말에 붙지 않게 (#2732)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039504434"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52046378464,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T02:46:43Z",
+    "updatedAt": "2026-12-27T02:47:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52046378464"
+   },
+   {
     "databaseId": 52043687137,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51974564313"
-   },
-   {
-    "databaseId": 51971835003,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T15:59:17Z",
-    "updatedAt": "2026-12-26T15:59:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51971835003"
    }
   ],
   "grm-findings-translate-apply.yml": [

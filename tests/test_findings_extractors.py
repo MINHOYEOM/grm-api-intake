@@ -1040,6 +1040,24 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(ex("required by section 50 3B(a)(10)(A) and (b)."), ["section 503B(a)(10)(A)"])
         self.assertEqual(ex("as required by section 5 03B(a)(10)(A):"), ["section 503B(a)(10)(A)"])
         self.assertEqual(ex("see section 6 03 of SOP"), [])
+        # 새 값 전수 꼴 점검(2026-12-27): 문서 절 번호 + 글자 · U.S.C. 소문자 · OCR (bX2XA)·(S)·(8)·(to)·(0)·503(B)(d)
+        self.assertEqual(ex("(p4, section 2d). Ceilings (p4 section 2e). The modified contract section 2c states"), [])
+        self.assertEqual(ex("per section XIll, sub section 3B. Chromatogram"), [])
+        self.assertEqual(ex("under 505G of the FD&C Act, 21 U.S.C. 355G."), ["21 U.S.C. § 355g"])
+        self.assertEqual(ex("under 21 U.S.C. 356C(b) and"), ["21 U.S.C. § 356c(b)"])
+        self.assertEqual(ex("21 U.S.C. § 355h and 21 U.S.C. 355H"), ["21 U.S.C. § 355h"])      # 소문자로 맞춘 뒤 한 번만
+        self.assertEqual(ex("as required by section 503B(bX2XA). Specifically"), ["section 503B(b)(2)(A)"])
+        self.assertEqual(ex("within the meaning of sections 503B(a)(S) and 503B(d)(2)."),
+                         ["section 503B(a)(5)", "section 503B(d)(2)"])
+        self.assertEqual(ex("within the meaning of sections 503B(a)(5) and 503(B)(d)(2)."),
+                         ["section 503B(a)(5)", "section 503B(d)(2)"])
+        self.assertEqual(ex("required by section 503B(a)(10)(8) of the FD&C Act"), ["section 503B(a)(10)(B)"])
+        self.assertEqual(ex("required by section 503B(a)(to)(A) of the FD&C Act"), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("section 502(o) of the Act (21 U.S.C. § 352(0)), in"), ["21 U.S.C. § 352(o)", "section 502(o)"])
+        self.assertEqual(ex("section 503(b)(1) of the Act"), ["section 503(b)(1)"])           # 진짜 503(b) 는 그대로
+        self.assertEqual(ex("section 503B(a)(8) and section 503B(a)(10)(A)"), ["section 503B(a)(8)", "section 503B(a)(10)(A)"])
+        self.assertEqual(ex("21 U.S.C. § 331(a) and 21 U.S.C. § 352"), ["21 U.S.C. § 331(a)", "21 U.S.C. § 352"])  # 뒤 21 은 항목 아님
+        self.assertEqual(ex("violates section 5 of the FTC Act"), ["section 5"])
         self.assertEqual(ex("under section 510of the FD&C Act"), ["section 510"])
         self.assertEqual(ex("sections 503B and 505G of the Act"), ["section 503B", "section 505G"])
 

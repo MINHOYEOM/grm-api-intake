@@ -99,7 +99,7 @@ _NUM_FIND_RE = re.compile(r"\d+(?:(?!(?:st|nd|rd|th|of|or|an|and|as|at|to|in|by|
 # Possessive quantifiers (Python 3.11+) forbid that backtrack.
 _USC_RE = re.compile(
     r"21\s*U\.S\.C\.\s*§?\s*" + _NUM + r"(?!\s*CFR)"
-    r"(?:\s*" + _LIST_SEP + r"§?\s*" + _NUM + r"(?!\s*CFR))*",
+    r"(?:\s*" + _LIST_SEP + r"§?\s*" + _NUM + r"(?!\s*(?:CFR|U\.\s?S\.\s?C)))*",   # "… and 21 U.S.C. § 352" 의 21 은 항목이 아니다
     re.I,
 )
 # [2026-12-27] "21 CFR" 없이 괄호에 든 GMP 조항 — "(211.160(b))"·"(211.100)". 210·211·212 부만, 괄호가 조항 하나를
@@ -164,18 +164,42 @@ def _norm_cfr(ref: str) -> str:
 #  · 503B(a) 뒤 괄호의 "l0"·"I0"·"lO"·"IO"·"1O" 는 (10) 이다. 503B(a) 의 항은 (1)~(11) 뿐이라 이 자리로만 좁힌다
 #    (다른 조항의 진짜 (I)·(l) 항은 건드리지 않는다). 21 U.S.C. 353b(a) 도 같은 항이다.
 #  · "section 50 3B(a)" · "section 5 03B(a)" 처럼 번호 가운데가 띄어진 FD&C 조항(합쳐 세 자리 + 글자 + 괄호)은 붙인다.
-_OCR_503B_A_TEN_RE = re.compile(r"(?:(?<=503B\(a\)\()|(?<=353b\(a\)\())(?!10\))[lI1][0Oo](?=\))", re.I)
+_OCR_503B_A_TEN_RE = re.compile(r"(?:(?<=503B\(a\)\()|(?<=353b\(a\)\())(?!10\))[lI1t][0Oo](?=\))", re.I)
+#  · 같은 자리의 "(S)" 는 (5), 503B(a)(10) 뒤 "(8)" 은 (B) 다(503B(a)(10) 의 아래 항은 (A)·(B) 뿐).
+_OCR_503B_A_FIVE_RE = re.compile(r"(?:(?<=503B\(a\)\()|(?<=353b\(a\)\())S(?=\))")
+_OCR_503B_A10_B_RE = re.compile(r"(?:(?<=503B\(a\)\(10\)\()|(?<=353b\(a\)\(10\)\())8(?=\))")
 _OCR_SPLIT_SECTION_RE = re.compile(r"\b(sections?)(\s+)(\d{1,2}) (\d{1,2})([A-Za-z]\()", re.I)
 
 
 def _ocr_fix_legal_refs(text: str) -> str:
     text = _OCR_503B_A_TEN_RE.sub("10", text)
+    text = _OCR_503B_A_FIVE_RE.sub("5", text)
+    text = _OCR_503B_A10_B_RE.sub("B", text)
 
     def _join(m: re.Match) -> str:
         if len(m.group(3) + m.group(4)) != 3:
             return m.group(0)
         return m.group(1) + m.group(2) + " " + m.group(3) + m.group(4) + m.group(5)
     return _OCR_SPLIT_SECTION_RE.sub(_join, text)
+
+
+# [2026-12-27] 읽어 낸 조항 한 개의 꼴 맞춤(본문은 그대로).
+#  · U.S.C. 번호 뒤 글자는 소문자(미국 법전 표기 — 355G → 355g · 356C → 356c). FD&C 조항(section 503B)은 대문자 그대로.
+#  · "(bX2XA)" — OCR 이 ")(" 를 X 로 읽었다 → (b)(2)(A)
+#  · "section 503(B)(d)(2)" — 503(b) 에는 (d) 항이 없다. 대문자 괄호 뒤에 다시 괄호가 오면 503B(d)(2)
+#  · "(0)" — 법 조항의 항은 0 이 아니다(“section 502(o) … (21 U.S.C. § 352(0))”) → (o)
+_REF_USC_UPPER_RE = re.compile(r"^(21 U\.S\.C\. § \d+)([A-Z]+)")
+_REF_OCR_X_RE = re.compile(r"\(([a-z])X(\d{1,2})X([A-Z])\)")
+_REF_503_PAREN_LETTER_RE = re.compile(r"^section 503\(([AB])\)(?=\()")
+
+
+def _normalize_ref(ref: str) -> str:
+    ref = _REF_USC_UPPER_RE.sub(lambda m: m.group(1) + m.group(2).lower(), ref)
+    ref = _REF_OCR_X_RE.sub(r"(\1)(\2)(\3)", ref)
+    ref = _REF_503_PAREN_LETTER_RE.sub(r"section 503\1", ref)
+    if ref.startswith(("section ", "21 U.S.C.")):
+        ref = ref.replace("(0)", "(o)")
+    return ref
 
 
 def _extract_us_legal_refs(text: str) -> list[str]:
@@ -191,6 +215,7 @@ def _extract_us_legal_refs(text: str) -> list[str]:
     consumed: list[tuple[int, int]] = []
 
     def _add(ref: str) -> None:
+        ref = _normalize_ref(ref)
         key = ref.lower()
         if key not in seen:
             seen.add(key)
@@ -251,6 +276,8 @@ def _extract_us_legal_refs(text: str) -> list[str]:
                     and re.search(r"21\s*CFR\s*(?:§\s*)?" + number + r"\.", haystack[max(0, base - 300):base])):
                 _add(f"21 CFR {number}.{cfr_sub.group(1)}")   # "… 21 CFR 312.2 … Section 312.2(b)(1) provides"
                 continue
+            if re.match(r"\d{1,2}[A-Za-z]", number):
+                continue   # "section 2c"·"sub section 3B" — 한두 자리 번호에 글자가 붙은 것은 문서 절 번호다
             if _is_document_section(haystack, base + item.end(), number):
                 continue
             _add(f"section {number}")

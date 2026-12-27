@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T04:43:28Z",
+ "generated_at": "2026-12-27T06:35:05Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52068763431,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T06:26:43Z",
+    "updatedAt": "2026-12-27T06:34:05Z",
+    "headBranch": "main",
+    "displayTitle": "용어 인용: 업체 이름이 든 문장은 빼고, 같은 기관 두 건보다 다른 기관 인용을 먼저 쓴다 (#2763)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52068763431"
+   },
+   {
+    "databaseId": 52066947849,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T06:09:10Z",
+    "updatedAt": "2026-12-27T06:14:40Z",
+    "headBranch": "claude/glossary-quote-pick-1227",
+    "displayTitle": "용어 인용: 업체 이름이 든 문장은 빼고, 같은 기관 두 건보다 다른 기관 인용을 먼저 쓴다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52066947849"
+   },
+   {
+    "databaseId": 52062745417,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T05:27:10Z",
+    "updatedAt": "2026-12-27T05:34:34Z",
+    "headBranch": "automation/findings-docs-auto-52061576196",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52062745417"
+   },
+   {
     "databaseId": 52057558173,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/wl-clause-data-fix-218",
     "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52055711694"
-   },
-   {
-    "databaseId": 52055696524,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T04:17:23Z",
-    "updatedAt": "2026-12-27T04:25:32Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2754)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52055696524"
-   },
-   {
-    "databaseId": 52053574368,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T03:56:45Z",
-    "updatedAt": "2026-12-27T04:01:56Z",
-    "headBranch": "automation/findings-docs-auto-52049440429",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52053574368"
-   },
-   {
-    "databaseId": 52052888582,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T03:49:49Z",
-    "updatedAt": "2026-12-27T03:54:57Z",
-    "headBranch": "claude/wl-clause-data-fix-218",
-    "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52052888582"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52069542225,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T06:34:07Z",
+    "updatedAt": "2026-12-27T06:34:37Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52069542225"
+   },
+   {
     "databaseId": 52058281378,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,31 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52048631141"
-   },
-   {
-    "databaseId": 52046378464,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T02:46:43Z",
-    "updatedAt": "2026-12-27T02:47:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52046378464"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52066064371,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T06:00:36Z",
+    "updatedAt": "2026-12-27T06:03:25Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 섞인 위반 나누기 국문 151·앞글 줄이기 90·말투 9·광고 서한 2 (#2761)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52066064371"
+   },
+   {
+    "databaseId": 52060870038,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T05:08:56Z",
+    "updatedAt": "2026-12-27T05:10:35Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한: 잘린 앞부분 21건·빠진 위반 새 글 78건 국문 (행을 넣은 뒤 합치기) (#2757)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52060870038"
+   },
    {
     "databaseId": 52056979447,
     "status": "completed",
@@ -488,28 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한: 틀린 국문 723건 교체 묶음, 분류 45건 명단 (#2748)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52048507148"
-   },
-   {
-    "databaseId": 52039433936,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T01:40:50Z",
-    "updatedAt": "2026-12-27T01:42:52Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 5건: 빠진 앞부분을 되돌리는 교체 묶음, 국문 조사 두 곳 (#2734)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039433936"
-   },
-   {
-    "databaseId": 52039412226,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T01:40:38Z",
-    "updatedAt": "2026-12-27T01:41:38Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 24건: 정부 담당자 이름을 직함으로 바꾸는 교체 묶음과 보호 명단 (#2733)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039412226"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 52069472868,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-27T06:33:25Z",
+    "updatedAt": "2026-12-27T06:34:00Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52069472868"
+   },
+   {
     "databaseId": 52017808567,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51833035887"
-   },
-   {
-    "databaseId": 51743477748,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-25T06:57:40Z",
-    "updatedAt": "2026-12-25T07:01:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51743477748"
    }
   ],
   "grm-cloud-request.yml": [

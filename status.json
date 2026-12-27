@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T01:42:23Z",
+ "generated_at": "2026-12-27T01:51:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52039535008,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-27T01:41:45Z",
-    "updatedAt": "2026-12-27T01:42:04Z",
+    "updatedAt": "2026-12-27T01:51:09Z",
     "headBranch": "main",
     "displayTitle": "경고서한 시설번호(FEI) 읽기 규칙 217 — 받는 회사 문장만, 본문 바뀐 편지 다시 읽기 (미적용) (#2742)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039535008"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52040514229,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T01:51:10Z",
+    "updatedAt": "2026-12-27T01:51:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52040514229"
+   },
+   {
     "databaseId": 52039543691,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51969011267"
-   },
-   {
-    "databaseId": 51963498166,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-26T14:48:11Z",
-    "updatedAt": "2026-12-26T14:50:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51963498166"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 52039433936,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-27T01:40:50Z",
-    "updatedAt": "2026-12-27T01:41:45Z",
+    "updatedAt": "2026-12-27T01:42:52Z",
     "headBranch": "main",
     "displayTitle": "경고서한 5건: 빠진 앞부분을 되돌리는 교체 묶음, 국문 조사 두 곳 (#2734)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52039433936"

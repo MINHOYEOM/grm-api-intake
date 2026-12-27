@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T03:22:46Z",
+ "generated_at": "2026-12-27T04:26:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52049594121,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 52055711694,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-27T03:17:50Z",
-    "updatedAt": "2026-12-27T03:18:23Z",
+    "createdAt": "2026-12-27T04:17:31Z",
+    "updatedAt": "2026-12-27T04:24:09Z",
     "headBranch": "claude/wl-clause-data-fix-218",
     "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52049594121"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52055711694"
    },
    {
-    "databaseId": 52049208939,
+    "databaseId": 52055696524,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-27T03:14:15Z",
-    "updatedAt": "2026-12-27T03:21:52Z",
+    "createdAt": "2026-12-27T04:17:23Z",
+    "updatedAt": "2026-12-27T04:25:32Z",
     "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2749)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52049208939"
+    "displayTitle": "chore: refresh findings document pages (#2754)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52055696524"
    },
    {
-    "databaseId": 52047950597,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T03:02:18Z",
-    "updatedAt": "2026-12-27T03:08:42Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh monthly topic roundups (#2747)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52047950597"
-   },
-   {
-    "databaseId": 52047052180,
+    "databaseId": 52053574368,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-27T02:53:22Z",
-    "updatedAt": "2026-12-27T03:00:16Z",
-    "headBranch": "automation/news-auto-52046957357",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52047052180"
+    "createdAt": "2026-12-27T03:56:45Z",
+    "updatedAt": "2026-12-27T04:01:56Z",
+    "headBranch": "automation/findings-docs-auto-52049440429",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52053574368"
    },
    {
-    "databaseId": 52045855192,
+    "databaseId": 52052888582,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-27T02:41:34Z",
-    "updatedAt": "2026-12-27T02:48:35Z",
-    "headBranch": "automation/monthly-topics-52045451198",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52045855192"
+    "createdAt": "2026-12-27T03:49:49Z",
+    "updatedAt": "2026-12-27T03:54:57Z",
+    "headBranch": "claude/wl-clause-data-fix-218",
+    "displayTitle": "218 지적 조항칸 정정 — 계획·적용 함수·되돌리기 (#2750 위)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52052888582"
+   },
+   {
+    "databaseId": 52050601507,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T03:27:32Z",
+    "updatedAt": "2026-12-27T03:37:14Z",
+    "headBranch": "automation/findings-docs-auto-52049440429",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52050601507"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52056540865,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T04:25:34Z",
+    "updatedAt": "2026-12-27T04:25:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52056540865"
+   },
+   {
     "databaseId": 52050022274,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52043687137"
-   },
-   {
-    "databaseId": 52040514229,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T01:51:10Z",
-    "updatedAt": "2026-12-27T01:51:38Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52040514229"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52054180731,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T04:02:44Z",
+    "updatedAt": "2026-12-27T04:03:55Z",
+    "headBranch": "main",
+    "displayTitle": "경고서한 빠진 위반 새 글 15건 국문 (#2755)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52054180731"
+   },
    {
     "databaseId": 52048507148,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "회신 안내 빼기: 남은 4건이 적용되게 묶음 이름을 뒤 순서로 (#2731)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51962309288"
-   },
-   {
-    "databaseId": 51959110811,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-26T14:10:02Z",
-    "updatedAt": "2026-12-26T14:13:01Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 글 끝 회신 안내 빼기 408건 + 인용문 번호 수리분 7건 국문 (#2726)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51959110811"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

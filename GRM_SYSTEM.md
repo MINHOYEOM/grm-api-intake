@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.373` |
+| 문서 버전 | `v1.374` |
 | 최종 수정일 | 2026-12-27 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -684,6 +684,7 @@ grm-api-intake/
 ├─ findings_outbox_archive.py  # 반영 끝난 outbox 배치 → translations/applied/ (머지 커밋의 반영 체크로 판정)
 ├─ findings_translate_pick.py  # 일일 번역 대상 고르기(글자 예산·두 줄 교대·건너뛰기 없음·적체 신호)
 ├─ findings_detail_export.py, findings_detail_apply.py, findings_detail_qa.py  # 483 관찰 상세 번역 대기열 내보내기(읽기 전용, finding↔raw 관찰 짝)·국문 배치 반영·결정론 번역 검증(수치·코드·가림 표시·한자·길이)
+├─ findings_detail_edit.py         # 상세 칸 좁은 고침: 이름만 가리기(지문·위치로 확인)·양식 칸뿐인 상세 비우기(승인 명단). 옛 값은 axis_fix_backup
 ├─ findings_search_export.py, findings_search_page.py  # 검색 export · 오프라인 뷰어
 ├─ findings_backfill.py            # 지적사항 내부 백필 dry-run 계획 생성
 ├─ findings_backfill_apply.py      # 백필 계획의 SQLite 파일 반영
@@ -870,6 +871,7 @@ grm-api-intake/
 │  ├─ data/  (briefs·deltas·library/ 11카탈로그 502건 + library_guideline_meta.json 가이드라인 상태·확인일·대체·분야·용어/조항 연결 + library_currency_report.json 주간 최신성 점검 결과 + library_updates.json 변경 이력·glossary.json 226어 + glossary_cases.json 사례연결 정본(items 177·excluded 49) + glossary_case_curation.json 용어 화면에서 빼거나 앞세울 지적 인용(사람이 읽고 정함) + **glossary_fig_review.json 용어 그림 검토 장부**(redo 다시 그릴 그림·skip 그리지 않기로 한 용어, 사유 — 일일 그림 배치가 읽는다)·guide_content.md + **guide_content_en.md(영문 이용안내 정본 — 번역 파일이 아니라 같은 h2 구조의 다른 정본)**·**about_content.md + about_content_en.md(소개 페이지 /about/ 정본 — 같은 규율)**·**contact.json(이메일 — 빈 값이면 푸터·소개의 링크 미출력. LinkedIn 은 2026-10-11 사이트에서 걷었다)**·quiz_bank.json 61문항(전량 영문 3필드 가산)·announcements/ 서비스 업데이트 안내·**findings_facets.json 분류·국가·기관 모음 페이지 정본**·**findings_detail_en.json 영문 FDA 483 문서 지적의 원문 상세(detail_text, 무절단 — findings_docs_refresh.py 가 anon·지적 id 로 주 1회 갱신·실패 시 지난 파일 유지, 영문 문서 페이지 '구체 내용' 정적 렌더의 정본. 국문 페이지는 종전대로 런타임) + findings_similar.json 문서별 다른 업체의 비슷한 지적(문서당 업체 5곳, findings_docs_refresh.py 가 137 RPC 로 갱신·실패 시 지난 파일 유지 — 문서·업체 페이지 GRM 맥락 블록의 정본) + **findings_clauses.json 문서별 DB 인용 조항(21 CFR 섹션·캐나다 C.02.xxx·식약처 규칙 별표 1·1의2 호, findings_docs_refresh.py 가 189 RPC 로 갱신·실패 시 지난 파일 유지 — 문서 페이지 "이 문서가 인용한 조항"이 본문 cfr_refs 와 합쳐 쓴다)** + findings_docs.json 문서 단위 페이지 정본(3,202문서·지적 21,344건·8MB)**·**i18n/en.json 영어 문구 카탈로그(키=한국어 원문, 정렬 유지·`grm_i18n.py lint` 가 결손/고아 검사)** — 전 링크 실검증 커밋 데이터) · **import_alerts.json(FDA 수입경보 공개 스냅샷 — import_alerts_refresh.py, 없으면 업체 페이지 표시·`/findings/import-alerts/` 목록 생략)** · **mfds_gmp_cert.json(식약처 GMP 적합판정 — 업체와 연결된 판정서만·사업자번호 제외, findings_docs_refresh.py 가 142 공개 RPC 로 주 1회 갱신·실패 시 지난 파일 유지, 한국어 업체 페이지 "식약처 GMP 적합판정 이력" 한 줄의 정본 + `new_firms` 배열 = 지식 그래프 새 업체 노드)** · **fda_citation_firms.json(FDA 지적 조항 × 제조소 집계 — fda_citation_firms_refresh.py, 없으면 업체·조항 페이지 블록 생략)**
 ├─ translations/
 │  ├─ detail_outbox/               # [483 구체 내용] 관찰 상세 원문·국문 배치 → findings.detail_text·detail_text_ko(140). findings_detail_apply.py·grm-findings-detail-apply.yml
+│  ├─ detail_edit/                 # 이름만 가리기·상세 비우기 항목(글 번호·지문·위치만, 이름·원문 없음). 배치 적용 뒤 늘 다시 맞춘다
 │  ├─ detail_hold.json            # 판독이 깨져 상세를 옮기지 않은 관찰 — finding_id·원문 상세 md5·까닭(원문이 고쳐지면 다시 대기)
 │  ├─ outbox/                      # [FIND-1 M9] 번역 배치 큐(CI가 읽어 Supabase 반영·최신 우선). 미반영 배치만 유지
 │  └─ applied/                     # 반영 완료 배치 아카이브(누적 시 apply 10분 timeout 기아 → 번역 세션이 apply green 확인 후 이동)

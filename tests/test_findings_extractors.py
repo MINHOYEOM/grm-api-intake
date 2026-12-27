@@ -976,6 +976,9 @@ class FindingsExtractorsTest(unittest.TestCase):
             ("under section 19(b) of the FTC Act", ["section 19(b)"]),
             # 절 번호로 쓴 CFR · 붙여 쓴 CFR · C.F.R. · 21 CFR 없이 괄호만 쓴 GMP 조항
             ("under section 310.305 of title 21, CFR (or any", ["21 CFR 310.305"]),
+            ("regulation under section 310.305 of21 CFR. *DATES OF INSPECTION", ["21 CFR 310.305"]),
+            ("under section 310.305(c) of 21 C.F.R. and", ["21 CFR 310.305(c)"]),
+            ("SOP 01027, section 6.3.3 of 21 days", []),
             ("under 21 CFR 312.2 (see 21 CFR 312.20 and 312.40(a)). Section 312.2(b)(1) provides",
              ["21 CFR 312.2", "21 CFR 312.20", "21 CFR 312.40(a)", "21 CFR 312.2(b)(1)"]),
             ("see 21 CFR211.22.", ["21 CFR 211.22"]),
@@ -1027,6 +1030,8 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(ex("(21 CFR 211.137 and 211.166."), ["21 CFR 211.137", "21 CFR 211.166"])
         self.assertEqual(ex("(21 CFR 211.84(d)(1) and 211.84 (d)(2))."), ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"])
         self.assertEqual(ex("(21 CFR 211.113(b) and 212.70)."), ["21 CFR 211.113(b)"])
+        self.assertEqual(ex("under section 510of the FD&C Act"), ["section 510"])
+        self.assertEqual(ex("sections 503B and 505G of the Act"), ["section 503B", "section 505G"])
 
     def test_who_whopir_yields_no_findings(self) -> None:
         # [계약 변경 2026-08-10] 종전 이 테스트는 WHOPIR excerpt 가 needs_review finding

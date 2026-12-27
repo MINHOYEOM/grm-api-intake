@@ -14,6 +14,8 @@ _ROOT = Path(__file__).resolve().parent.parent
 _MIG = _ROOT / "web" / "migrations"
 _S106 = (_MIG / "106_finding_clause_edges.sql").read_text(encoding="utf-8")
 _S107 = (_MIG / "107_finding_term_edges.sql").read_text(encoding="utf-8")
+# 해석기(grm_parse_citation) 의 지금 정의 — 106 을 218 이 대응표만 늘려 다시 만든다.
+_S218 = (_MIG / "218_finding_cfr_refs_fix.sql").read_text(encoding="utf-8")
 
 
 def _code(s: str) -> str:
@@ -74,7 +76,8 @@ class ClauseParser(unittest.TestCase):
 
 class ClauseSqlContract(unittest.TestCase):
     def test_section_map_matches_python(self):
-        block = _code(_S106).split("join (values", 1)[1].split(") as map", 1)[0]
+        block = _code(_S218).split("create or replace function public.grm_parse_citation", 1)[1]
+        block = block.split("join (values", 1)[1].split(") as map", 1)[0]
         sql_map = dict(re.findall(r"\('([^']+)','([^']+)'\)", block))
         self.assertEqual(sql_map, kg_edges.FDCA_TO_USC)
 

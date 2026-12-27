@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T09:53:09Z",
+ "generated_at": "2026-12-27T15:32:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52129627054,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-27T15:23:21Z",
+    "updatedAt": "2026-12-27T15:31:24Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2773)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52129627054"
+   },
+   {
+    "databaseId": 52127909360,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-27T15:09:49Z",
+    "updatedAt": "2026-12-27T15:14:31Z",
+    "headBranch": "automation/findings-docs-auto-52126156326",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52127909360"
+   },
+   {
     "databaseId": 52089809393,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(findings): 경고서한 53통 — FDA 의 회신 평가를 문서 끝에 모은다 (#2768)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52085897727"
-   },
-   {
-    "databaseId": 52083692185,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T08:48:39Z",
-    "updatedAt": "2026-12-27T08:55:12Z",
-    "headBranch": "claude/wl-reply-eval",
-    "displayTitle": "feat(findings): 경고서한 53통 — FDA 의 회신 평가를 문서 끝에 모은다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52083692185"
-   },
-   {
-    "databaseId": 52081548636,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T08:28:59Z",
-    "updatedAt": "2026-12-27T08:35:29Z",
-    "headBranch": "claude/wl-reply-eval",
-    "displayTitle": "feat(findings): 경고서한 53통 — FDA 의 회신 평가를 문서 끝에 모은다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52081548636"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52130634049,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-27T15:31:26Z",
+    "updatedAt": "2026-12-27T15:31:54Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52130634049"
+   },
+   {
     "databaseId": 52090859003,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52075570313"
-   },
-   {
-    "databaseId": 52072814031,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T07:06:05Z",
-    "updatedAt": "2026-12-27T07:06:32Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52072814031"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 52115353176,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-27T13:25:59Z",
+    "updatedAt": "2026-12-27T14:04:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52115353176"
+   },
+   {
     "databaseId": 51952820053,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51349047005"
-   },
-   {
-    "databaseId": 51078133446,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-22T14:09:09Z",
-    "updatedAt": "2026-12-22T14:51:41Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51078133446"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 52119110381,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-27T13:57:56Z",
+    "updatedAt": "2026-12-27T13:58:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52119110381"
+   },
+   {
     "databaseId": 52069472868,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51910388578"
-   },
-   {
-    "databaseId": 51833035887,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-25T18:59:53Z",
-    "updatedAt": "2026-12-25T19:00:12Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51833035887"
    }
   ],
   "grm-cloud-request.yml": [

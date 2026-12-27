@@ -42,6 +42,17 @@ class DrugSectionTest(unittest.TestCase):
         self.assertTrue(out[2]["finding_text"].startswith("“Balm A” is a drug"))
         self.assertTrue(out[3]["finding_text"].startswith("“Balm A” is misbranded"))
 
+    def test_a_singular_heading_is_a_heading_too(self):
+        for head in ("Misbranded Drug Violation ", "Misbranding Violation ", "Unapproved New Drug Charge "):
+            with self.subTest(head):
+                out = rows(GMP + head + LABEL + END)
+                self.assertEqual(3, len(out))
+                self.assertTrue(out[1]["finding_text"].endswith("You lack stability data."))
+                self.assertTrue(out[2]["finding_text"].startswith("“Balm A” is misbranded"))
+        # 본문 속의 단수 표현은 제목이 아니다
+        out = rows(GMP + "This is a misbranding violation. You must correct it. " + END)
+        self.assertEqual(2, len(out))
+
     def test_words_before_the_heading_go_with_it(self):
         for lead, body in (("Establishment Registration and Drug Listing Violations ", LISTING),
                            ("External Analgesics Misbranded Drug Violations ", LABEL),

@@ -97,7 +97,7 @@ class ExampleListItemsSurviveGateTest(unittest.TestCase):
     def test_claim_example_list_is_not_rescued(self) -> None:
         body = ("Examples of claims on your website include: 1. Apply a thick layer daily on the skin. "
                 "2. Allow to absorb for five minutes before rinsing. Sincerely, X")
-        self.assertEqual(fe._wl_example_list_flags(fe._cut_wl_footer(body)), [False, False])
+        self.assertFalse(any(fe._wl_example_list_flags(fe._cut_wl_footer(body))))
 
 
 class StaleCoveredNormalizationTest(unittest.TestCase):

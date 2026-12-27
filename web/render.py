@@ -40,7 +40,7 @@ import shutil
 import sys
 import unicodedata
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from xml.sax.saxutils import escape as _x
@@ -4111,6 +4111,65 @@ def load_glossary_case_curation(path: Path = GLOSSARY_CASE_CURATION_FILE) -> dic
     return {k: {tid: list(ids) for tid, ids in (data.get(k) or {}).items()} for k in ("drop", "first")}
 
 
+# 업체 이름 — 'A LLC dba B' 는 A·B 둘 다, 법인 꼬리(Inc.·LLC·(주))를 뗀 줄기까지 본다.
+_GLOSSARY_FIRM_ALIAS_SPLIT = re.compile(
+    r"[\s,(;/]*(?<![A-Za-z0-9])(?:d\.?/?b\.?/?a|a/?k/?a|f/?k/?a|doing business as|formerly(?: known as)?)"
+    r"(?![A-Za-z0-9])[\s.,:]*", re.IGNORECASE)
+_GLOSSARY_FIRM_TAIL = re.compile(
+    r"[\s,]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|Co|Company|LP|L\.P|PLC|GmbH|AG|S\.?A|S\.?p\.?A"
+    r"|S\.?r\.?l|B\.?V|N\.?V|KG|Pvt|Private|Pty|PLLC|P\.?C)\.?$", re.IGNORECASE)
+_GLOSSARY_FIRM_KEY = 3          # 이름 색인의 앞 글자 수 — 이보다 짧은 줄기('AQ')는 흔한 약어와 겹쳐 보지 않는다
+
+
+def _glossary_firm_names(firm_name: str) -> set[str]:
+    """업체 표기 하나 → 문장에서 찾을 이름들(전체 · dba 앞뒤 · 법인 꼬리를 뗀 줄기)."""
+    full = _html.unescape(firm_name or "").strip()
+    names = {full, *(p.strip(" ,()") for p in _GLOSSARY_FIRM_ALIAS_SPLIT.split(full))}
+    for name in list(names):
+        stem = name
+        while _GLOSSARY_FIRM_TAIL.search(stem):
+            stem = _GLOSSARY_FIRM_TAIL.sub("", stem).strip(" ,")
+        names.add(stem)
+        # 한글 이름은 네 글자부터 — '보령'·'대원' 은 땅 이름·보통 말과 겹친다.
+        hangul = name.replace("(주)", "").replace("주식회사", "").strip()
+        if len(hangul) >= 4:
+            names.add(hangul)
+    return {n for n in names if len(n) >= _GLOSSARY_FIRM_KEY}
+
+
+def _glossary_firm_matcher(documents: list[dict[str, Any]]) -> "Callable[[str], bool]":
+    """문장에 **어느 업체든** 이름이 들어 있는지 보는 함수. 그 문서의 업체만 보면 다른 업체를 적은 문장이 샌다.
+
+    이름 앞 세 글자로 색인해 문장마다 이름 수천 개를 훑지 않는다. 영문은 낱말 경계로 보고, 한 낱말짜리
+    이름('Advanced'·'Compass')은 보통 말과 겹치므로 적힌 대로이거나 모두 대문자일 때만 업체로 본다.
+    """
+    by_head: dict[str, set[tuple[str, str]]] = {}
+    for firm in {d.get("firm_name") or "" for d in documents}:
+        for name in _glossary_firm_names(firm):
+            folded = name.casefold()
+            by_head.setdefault(folded[:_GLOSSARY_FIRM_KEY], set()).add((folded, name))
+    memo: dict[str, bool] = {}
+
+    def _edge(ch: str) -> bool:
+        return not (ch.isascii() and ch.isalnum())
+
+    def _scan(sentence: str) -> bool:
+        text = sentence.casefold()
+        for i in range(len(text) - _GLOSSARY_FIRM_KEY + 1):
+            for folded, name in by_head.get(text[i:i + _GLOSSARY_FIRM_KEY], ()):
+                end = i + len(folded)
+                if (text.startswith(folded, i) and _edge(text[i - 1:i]) and _edge(text[end:end + 1])
+                        and (" " in name or name in sentence or name.upper() in sentence)):
+                    return True
+        return False
+
+    def names_a_firm(sentence: str) -> bool:
+        if sentence not in memo:
+            memo[sentence] = _scan(sentence)
+        return memo[sentence]
+    return names_a_firm
+
+
 def build_glossary_case_excerpts(
     terms: list[dict[str, Any]],
     docs_payload: "dict[str, Any] | None",
@@ -4157,6 +4216,7 @@ def build_glossary_case_excerpts(
              for doc, fid, sents in index]
 
     curation = load_glossary_case_curation()
+    names_a_firm = _glossary_firm_matcher(documents)      # 용어에 걸린 문장만 본다(전 문장을 훑지 않는다)
 
     def _candidates(term: dict[str, Any]) -> list[dict[str, Any]]:
         probes = glossary_case_probes(
@@ -4180,7 +4240,7 @@ def build_glossary_case_excerpts(
                 tok = next((p for p, p_cf in probes_cf
                             if p_cf in sent_cf and _glossary_token_in(sent, p, names)
                             and not _glossary_incidental(sent, p)), None)
-                if tok:
+                if tok and not names_a_firm(sent):
                     found.append({"quote": sent, "token": tok,
                                   "agency": doc.get("agency") or "",
                                   "source": doc.get("source") or "",
@@ -4203,7 +4263,56 @@ def build_glossary_case_excerpts(
         picked = _glossary_pick_by_agency(pool[tid], used, used_quotes)
         if len(picked) >= _GLOSSARY_CASE_MIN:
             out[tid] = picked
+    _glossary_spread_agencies(out, pool, curation["first"])
     return out
+
+
+def _glossary_spread_agencies(picked: dict[str, list[dict[str, Any]]], pool: dict[str, list[dict[str, Any]]],
+                              first: dict[str, list[str]]) -> None:
+    """같은 기관 인용이 두 건인 용어에, 다른 용어가 먼저 가져간 다른 기관 인용을 돌려준다(`picked` 를 고친다).
+
+    희소한 용어부터 고르므로 EMA·MHRA 처럼 건수가 적은 기관의 문장은 먼저 고른 용어가 셋째·넷째 인용으로
+    가져가고, 뒤 용어는 후보가 있는데도 같은 기관 두 건이 된다. 가져간 용어가 ① 같은 기관의 남은 후보로
+    바꿀 수 있거나 ② 그 인용을 빼도 최소 건수와 기관 구성이 지켜질 때만 옮긴다. 사람이 앞세운(first) 인용은 두고,
+    어느 쪽도 안 되면 그대로 둔다.
+    """
+    def holders(c: dict[str, Any]) -> list[str]:
+        return [t for t in dict.fromkeys((by_id.get(c["finding_id"]), by_quote.get(c["quote"]))) if t]
+
+    def swap(tid: str, old: dict[str, Any], new: "dict[str, Any] | None") -> None:
+        del by_id[old["finding_id"]], by_quote[old["quote"]]
+        rows = [c for c in picked[tid] if c is not old]
+        if new:
+            by_id[new["finding_id"]] = by_quote[new["quote"]] = tid
+            rows.append(new)
+        picked[tid] = sorted(rows, key=lambda c: _glossary_agency_rank(c["agency"]))
+
+    def release(c: dict[str, Any], owner: str) -> bool:
+        rows = [r for r in picked[owner] if r["finding_id"] == c["finding_id"] or r["quote"] == c["quote"]]
+        if len(rows) != 1 or rows[0]["finding_id"] in (first.get(owner) or ()):
+            return False
+        held = rows[0]
+        spare = next((r for r in pool[owner] if r["agency"] == held["agency"] and not holders(r)
+                      and r["finding_id"] != c["finding_id"] and r["quote"] != c["quote"]), None)
+        if spare is None and len(picked[owner]) <= _GLOSSARY_CASE_MIN:
+            return False
+        swap(owner, held, spare)
+        return True
+
+    by_id = {c["finding_id"]: t for t, rows in picked.items() for c in rows}
+    by_quote = {c["quote"]: t for t, rows in picked.items() for c in rows}
+    for tid in list(picked):
+        agencies = [c["agency"] for c in picked[tid]]
+        if len(set(agencies)) == len(agencies):
+            continue
+        others = sorted((c for c in pool[tid] if c["agency"] not in agencies),
+                        key=lambda c: _glossary_agency_rank(c["agency"]))
+        for cand in others:
+            owners = holders(cand)
+            if tid in owners or len(owners) > 1 or (owners and not release(cand, owners[0])):
+                continue
+            swap(tid, picked[tid][-1], cand)
+            break
 
 
 def _glossary_apply_curation(tid: str, cands: list[dict[str, Any]],

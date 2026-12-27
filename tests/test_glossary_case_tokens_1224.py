@@ -56,6 +56,46 @@ class TokenRuleTest(unittest.TestCase):
         self.assertNotIn("Korea", render.glossary_case_probes({"term_ko": "영업자 회수", "term_en": "Recall by the Business Operator (Korea)"}))
 
 
+class PickRuleTest(unittest.TestCase):
+    """인용 고르기 — 업체 이름이 든 문장은 빼고, 같은 기관 두 건보다 다른 기관 인용을 먼저 쓴다."""
+
+    def test_sentences_naming_any_firm_are_not_quoted(self):
+        firms = ["Acme Cord Bank LLC dba Acme Cell Bank", "Advanced Inc.", "Novo &amp; Sons Ltd.", "(주)가나다라제약"]
+        named = render._glossary_firm_matcher([{"firm_name": f} for f in firms])
+        for text in ("귀사들, 즉 Acme Cord Bank LLC(이하 귀사)", "Acme Cell Bank가 만든 제품", "ACME CORD BANK 시설",
+                     "Advanced의 회신", "Novo & Sons 의 시험", "및 가나다라제약 제1공장"):
+            self.assertTrue(named(text), text)
+        for text in ("an advanced cell bank system", "세포은행(cell bank) 관리", "NonAdvanced", ""):
+            self.assertFalse(named(text), text)
+
+        body = "품질시스템이 문서화된 감독 없이 운영되어 일탈 조사와 시정조치가 누락되고 {}번 현장 배치가 출하된 것이 확인되었습니다."
+        rows = [("Acme Cord Bank LLC dba Acme Cell Bank", ""), ("Other Co.", "Acme Cell Bank 의 "), ("Third Co.", "")]
+        docs = {"documents": [
+            {"document_id": f"d{i}", "slug": f"d{i}", "agency": "FDA", "source": "483", "firm_name": firm,
+             "published_date": f"2026-02-0{i}", "findings": [{"finding_id": f"f{i}", "text_ko": pre + body.format(i)}]}
+            for i, (firm, pre) in enumerate(rows, 1)]}
+        term = {"id": "qs", "term_ko": "품질시스템", "term_en": "Quality System"}
+        got = render.build_glossary_case_excerpts([term], docs, {"qs": {"q": "품질시스템", "findings": 3}})["qs"]
+        self.assertEqual({c["finding_id"] for c in got}, {"f1", "f3"})      # f2 는 다른 문서의 업체를 적었다
+
+    def test_other_agency_quote_goes_to_the_term_that_would_repeat_one(self):
+        def c(fid, agency):
+            return {"finding_id": fid, "quote": "q" + fid, "agency": agency}
+        m1, m2, e1, e2 = c("m1", "MFDS"), c("m2", "MFDS"), c("e1", "EMA"), c("e2", "EMA")
+        f1, h1 = c("f1", "FDA"), c("h1", "HC")
+
+        def run(owner, owner_pool, first=None):
+            picked = {"owner": list(owner), "t": [m1, m2]}
+            render._glossary_spread_agencies(picked, {"owner": owner_pool, "t": [m1, m2, e1]}, first or {})
+            ids = [r["finding_id"] for rows in picked.values() for r in rows]
+            self.assertEqual(len(ids), len(set(ids)), "한 지적이 두 용어에 실렸다")
+            return [[r["finding_id"] for r in picked[k]] for k in ("owner", "t")]
+        self.assertEqual(run([f1, e1], [f1, e1, e2]), [["f1", "e2"], ["m1", "e1"]])       # 같은 기관 다음 후보로 바꾼다
+        self.assertEqual(run([f1, e1, h1], [f1, e1, h1]), [["f1", "h1"], ["m1", "e1"]])   # 내줘도 최소 건수가 남는다
+        self.assertEqual(run([f1, e1], [f1, e1]), [["f1", "e1"], ["m1", "m2"]])           # 내주면 모자란다 — 그대로
+        self.assertEqual(run([f1, e1, h1], [f1, e1, h1], {"owner": ["e1"]})[1], ["m1", "m2"])   # 사람이 앞세운 인용
+
+
 class RealDataTest(unittest.TestCase):
     """커밋된 사전·지적 데이터 전부에서 실제로 뽑히는 문장을 본다."""
     @classmethod

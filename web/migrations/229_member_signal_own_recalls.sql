@@ -1,0 +1,141 @@
+-- 229 회원 시그널: 직접 해당하는 회수·행정처분 + sources[].kinds (미적용, 대표 승인 뒤)
+--
+-- 앞선 것: 221·222·223·224. 224 의 member_signal_list_for 를 같은 서명으로 바꿔 넣는다(권한은 224 그대로).
+-- 더하는 것
+--   - 등록 회사 제품에 223 이 이은 회수·처분(match.seqs = 그 제품, match.check_seqs = 같은 업체 제품 후보가 여럿).
+--   - 그 회사가 받은 처분 가운데 회사·적합판정·제형 전체에 미치는 것(scope·forms 를 원문 범위 그대로, 판정하지 않는다).
+--   - sources[].kinds: 그 자료로 확인한 갈래. 재평가 공고 term, 회수·처분 own. 허가 자료는 갈래가 아니다([]).
+--     회수·처분의 ok_at 은 link_mfds_signal_products.py 가 끝까지 성공했을 때 적는 sync_state job='signal_link'. 없으면 null.
+-- 옮기지 않는 것: 회수 사유·처분 본문(raw_signals 가 정본), 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
+-- 되돌리기: rollback/229_member_signal_own_recalls_down.sql(224 함수 본문으로 돌린다).
+
+create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+set statement_timeout = '5s'
+as $$
+  with firms as (
+    select split_part(m.item_key, '|', 1) as k, split_part(m.item_key, '|', 2) as no
+      from public.member_item m
+     where p_entp_key is null and m.user_id = p_user and m.kind = 'company'
+     -- 줄 수로 자르지 않는다: 한 회사가 허가번호 여럿이면 줄이 5개를 넘는다(회사 5곳 상한은 221 이 지킨다).
+  ), prods as (
+    select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name) as nk,
+           public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr
+      from public.mfds_permit_item i
+      -- 허가번호가 빈 품목은 222 가 null 로 둔다. 221 회사 키는 번호 칸을 비울 수 없어 '업체 키|-' 로 받는다.
+      join firms f on i.entp_key = f.k and coalesce(i.entp_no, '-') = f.no
+    union all
+    -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 저장·기록하지 않는다. 로그인 확인은 바깥 함수.
+    -- 두 갈래를 or 로 묶으면 색인(entp_key, entp_no)을 못 타 허가 표 전체를 읽는다. 값이 있으면 firms 는 비어 겹치지 않는다.
+    select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name),
+           public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, ''))
+      from public.mfds_permit_item i
+     where p_entp_key is not null and i.entp_key = p_entp_key
+  ), hits as (
+    select t.signal_id, 'seqs'::text as how, p.item_seq
+      from public.mfds_member_signal_target t join prods p on t.item_seq = p.item_seq
+    union
+    select t.signal_id, 'check_seqs', p.item_seq
+      from public.mfds_member_signal_target t
+      join prods p on t.item_seq is null and t.entp_key is not null
+                  and t.name_key = p.nk and t.entp_key = p.entp_key
+  ), fam as (
+    select s.id
+      from public.mfds_member_signal s
+     where s.active and s.match_by = 'families'
+       and exists (select 1
+                     from prods p,
+                          jsonb_array_elements(s.match_rule -> 'families') f,
+                          jsonb_array_elements_text(f -> 'stems') st
+                    where char_length(public.mfds_ingr_norm(st)) >= 2
+                      and strpos(p.ingr, public.mfds_ingr_norm(st)) > 0)
+  ), own_link as (
+    -- 등록 회사 제품에 이어진 회수·처분(223). code·name = 그 제품, check = 같은 업체 제품 후보가 여럿(확인 필요).
+    select sp.raw_signal_id,
+           jsonb_agg(distinct sp.item_seq) filter (where sp.basis in ('code', 'name')) as seqs,
+           jsonb_agg(distinct sp.item_seq) filter (where sp.basis = 'check') as check_seqs
+      from public.mfds_signal_product sp
+      join prods p on p.item_seq = sp.item_seq
+     group by sp.raw_signal_id
+  ), own_scope as (
+    -- 그 회사가 받은 처분 가운데 제품 이름 없이 회사·적합판정·제형 전체에 미치는 것
+    select sc.raw_signal_id, sc.scopes, sc.forms
+      from public.mfds_signal_scope sc
+     where sc.source_kind = 'admin-action'
+       and sc.scopes && array['firm', 'gmp_cert', 'dosage_form']::text[]
+       and public.mfds_entp_key(sc.firm_name) in (select distinct p.entp_key from prods p)
+  ), own as (
+    select r.raw_signal_id, r.source_kind, r.title, r.published_date, r.official_url,
+           l.seqs, l.check_seqs, o.scopes, o.forms
+      from (select raw_signal_id from own_link union select raw_signal_id from own_scope) x
+      join public.raw_signals r on r.raw_signal_id = x.raw_signal_id
+      left join own_link l on l.raw_signal_id = x.raw_signal_id
+      left join own_scope o on o.raw_signal_id = x.raw_signal_id
+     where r.source = 'MFDS' and r.source_kind in ('recall-quality', 'admin-action')
+       and r.published_date ~ '^\d{4}-\d{2}-\d{2}$'
+  ), picked as (
+    select s.*,
+           case when s.match_by = 'families' then s.match_rule
+                else jsonb_build_object(s.match_by,
+                       (select jsonb_agg(h.item_seq order by h.item_seq) from hits h
+                         where h.signal_id = s.id and h.how = s.match_by))
+           end as match
+      from public.mfds_member_signal s
+     where s.active
+       and ((s.match_by in ('seqs', 'check_seqs')
+             and exists (select 1 from hits h where h.signal_id = s.id and h.how = s.match_by))
+            or s.id in (select id from fam))
+  )
+  select jsonb_build_object(
+    'sources', jsonb_build_array(
+      jsonb_build_object('name', '식약처 허가 자료', 'name_en', 'MFDS product permits', 'kinds', '[]'::jsonb,
+                         'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
+                                    where st.job = 'delta')),
+      jsonb_build_object('name', '식약처 재평가 공고', 'name_en', 'MFDS re-evaluation notices',
+                         'kinds', '["term"]'::jsonb, 'ok_at', null),
+      -- 회수·처분을 제품에 이은 마지막 성공(link_mfds_signal_products.py --apply 가 끝 상태 0 일 때 적는다).
+      jsonb_build_object('name', '식약처 회수·행정처분', 'name_en', 'MFDS recalls and administrative actions',
+                         'kinds', '["own"]'::jsonb,
+                         'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
+                                    where st.job = 'signal_link'))),
+    'items', coalesce((
+      select jsonb_agg(obj order by pub desc, oid) from (
+      select p.published as pub, p.id as oid,
+               jsonb_build_object(
+                 'id', p.id, 'kind_code', p.kind_code, 'kind', p.kind, 'kind_en', p.kind_en,
+                 'src', p.src, 'src_en', p.src_en, 'title', p.title, 'title_en', p.title_en,
+                 'summary', p.summary, 'summary_en', p.summary_en, 'published', p.published,
+                 'url', p.url, 'ref', p.ref, 'match', p.match)
+               || jsonb_strip_nulls(jsonb_build_object(
+                 'due', p.due, 'due_label', p.due_label, 'due_label_en', p.due_label_en,
+                 'stages', nullif(p.stages, '[]'::jsonb), 'asks', nullif(p.asks, '[]'::jsonb),
+                 'steps', nullif(p.steps, '[]'::jsonb), 'steps_for', p.steps_for, 'steps_for_en', p.steps_for_en,
+                 'refs', nullif(p.refs, '[]'::jsonb),
+                 -- 원문 업체명이 비어 어느 회원에게도 이어지지 않는 대상 줄 수(빠진 줄로 보이게)
+                 'unlinked', nullif((select count(*) from public.mfds_member_signal_target t
+                                     where t.signal_id = p.id and t.item_seq is null and t.entp_key is null), 0))) as obj
+        from picked p
+      union all
+      -- 회수·처분 원문(raw_signals)의 제목·주소·공개일만. 사유·처분 본문은 옮기지 않는다(원문이 정본).
+      select o.published_date::date, 'mfds-raw:' || o.raw_signal_id,
+             jsonb_build_object(
+               'id', 'mfds-raw:' || o.raw_signal_id,
+               'kind_code', case when o.source_kind = 'recall-quality' then 'recall' else 'action' end,
+               'kind', case when o.source_kind = 'recall-quality' then '회수' else '행정처분' end,
+               'kind_en', case when o.source_kind = 'recall-quality' then 'Recall' else 'Administrative action' end,
+               'src', '식약처', 'src_en', 'MFDS', 'title', o.title, 'title_en', null,
+               'summary', '', 'summary_en', null, 'published', o.published_date,
+               'url', case when o.official_url ~ '^https://' then o.official_url end, 'ref', false,
+               'match', jsonb_strip_nulls(jsonb_build_object('seqs', o.seqs, 'check_seqs', o.check_seqs)))
+             || jsonb_strip_nulls(jsonb_build_object(
+               'scope', case when o.scopes is not null then to_jsonb(o.scopes) end,
+               'forms', case when cardinality(o.forms) > 0 then to_jsonb(o.forms) end))
+        from own o
+      ) all_items), '[]'::jsonb));
+$$;
+
+revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated, service_role;

@@ -1,0 +1,139 @@
+\set ON_ERROR_STOP on
+-- 별도 빈 테스트 DB 에서만 실행한다. 221·222·223·224 위에 229 를 얹어, 등록 회사에 직접 해당하는 회수·처분만 나오는지 본다.
+-- 업체·제품·시그널 번호는 지어낸 것이다. 준비는 tests/sql/member_signal_list.sql 과 같다.
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
+end $$;
+grant usage on schema public to anon, authenticated, service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+create schema private;
+grant usage on schema private to authenticated;
+create schema auth;
+grant usage on schema auth to anon, authenticated, service_role;
+create table auth.users (id uuid primary key);
+create function auth.uid() returns uuid language sql stable as $$
+  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+-- 수집 정본 raw_signals 는 이 시험에 필요한 칸만(운영 표의 칸 이름·형 그대로)
+create table public.raw_signals (
+  raw_signal_id text primary key, source text, source_kind text, published_date text, title text, firm_name text,
+  official_url text, raw_json text, row_json text);
+\ir ../../web/migrations/221_member_items.sql
+\ir ../../web/migrations/222_mfds_permit_store.sql
+\ir ../../web/migrations/223_mfds_signal_product.sql
+\ir ../../web/migrations/224_member_signal_list.sql
+\set payload `cat tests/sql/_member_signals_payload.json`
+select (public.mfds_member_signal_load(:'payload'::jsonb))->>'targets_changed';
+\ir ../../web/migrations/229_member_signal_own_recalls.sql
+
+create function pg_temp.upsert_ok(r jsonb) returns jsonb language plpgsql as $$
+begin
+  if coalesce((r->>'n_failed')::int, -1) <> 0 then raise exception 'mfds_permit_upsert 실패 줄: %', r; end if;
+  return r;
+end $$;
+select pg_temp.upsert_ok(public.mfds_permit_upsert(jsonb_build_array(
+  jsonb_build_object('item_seq', '300000001', 'item_name', '가상정', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
+                     'entp_no', '11', 'cancel_name', '정상', 'content_sha', repeat('a', 64)),
+  jsonb_build_object('item_seq', '300000002', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
+                     'entp_no', '11', 'cancel_name', '정상', 'content_sha', repeat('b', 64)),
+  jsonb_build_object('item_seq', '300000009', 'item_name', '남의정', 'entp_name', '남의제약(주)', 'entp_key', '남의제약',
+                     'entp_no', '99', 'cancel_name', '정상', 'content_sha', repeat('c', 64))
+), false, '2026-12-28'));
+
+insert into auth.users values ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
+insert into public.member_item (user_id, kind, item_key, label, mark) values
+  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|11', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000002', 'company', '남의제약|99', '남의제약', null);
+
+insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json) values
+  ('mfds-recall-1', 'MFDS', 'recall-quality', '2026-12-20', '가상정 회수', '가상제약(주)', 'https://example.test/r1', '{"PRDUCT":"비밀 사유"}'),
+  ('mfds-recall-2', 'MFDS', 'recall-quality', '2026-12-21', '남의정 회수', '남의제약(주)', 'https://example.test/r2', '{}'),
+  ('mfds-action-1', 'MFDS', 'admin-action', '2026-12-22', '가상제약 해당제형 제조업무정지', '가상제약(주)', 'https://example.test/a1', '{}'),
+  ('mfds-action-2', 'MFDS', 'admin-action', '2026-12-23', '가상 후보 둘', '가상제약(주)', 'http://example.test/a2', '{}'),
+  ('mfds-guide-1', 'MFDS', 'guidance-industry', '2026-12-24', '안내서', '', 'https://example.test/g1', '{}');
+insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version) values
+  ('mfds-recall-1', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('1', 64), 't'),
+  ('mfds-recall-2', 'recall-quality', '남의제약(주)', '{items}', '{}', repeat('2', 64), 't'),
+  ('mfds-action-1', 'admin-action', '가상제약(주)', '{dosage_form}', '{정제}', repeat('3', 64), 't'),
+  ('mfds-action-2', 'admin-action', '가상제약(주)', '{items}', '{}', repeat('4', 64), 't');
+insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role, mention, firm_name) values
+  ('mfds-recall-1', 1, '300000001', 'code', 'holder', '가상정', '가상제약(주)'),
+  ('mfds-recall-2', 1, '300000009', 'code', 'holder', '남의정', '남의제약(주)'),
+  ('mfds-action-2', 1, '300000001', 'check', 'holder', '가상', '가상제약(주)'),
+  ('mfds-action-2', 2, '300000002', 'check', 'holder', '가상', '가상제약(주)');
+
+-- 회원 1: 자기 회사 회수·처분만, 남의 회수는 없다
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+do $$
+declare r jsonb := public.member_signal_list(); x jsonb; ids text;
+begin
+  select string_agg(i->>'id', ',' order by i->>'id') into ids
+    from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%';
+  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-recall-1' then
+    raise exception '직접 해당: %', ids; end if;
+  select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-1';
+  if x->>'kind_code' <> 'recall' or x->'match'->'seqs' <> '["300000001"]' or x->'match' ? 'check_seqs' then raise exception '회수 한 건: %', x; end if;
+  if x->>'url' <> 'https://example.test/r1' or x->>'published' <> '2026-12-20' or x->>'ref' <> 'false' then raise exception '회수 칸: %', x; end if;
+  if x::text like '%비밀 사유%' then raise exception '원문 본문을 옮겼다'; end if;
+  select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-1';
+  if x->>'kind_code' <> 'action' or x->'scope' <> '["dosage_form"]' or x->'forms' <> '["정제"]' or x->'match' <> '{}' then
+    raise exception '제형 범위 처분: %', x; end if;
+  select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-2';
+  if x->'match'->'check_seqs' <> '["300000001", "300000002"]' or x->'match' ? 'seqs' then raise exception '후보 둘: %', x; end if;
+  if x ? 'url' and x->>'url' is not null then raise exception 'https 가 아닌 주소를 실었다'; end if;
+  -- 갈래: 재평가 term, 회수·처분 own. 회수·처분 연결 기록이 없으면 ok_at 은 null(지어내지 않는다)
+  if (select s->'kinds' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 회수·행정처분') <> '["own"]' then
+    raise exception 'kinds: %', r->'sources'; end if;
+  if (select s->'kinds' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 재평가 공고') <> '["term"]' then
+    raise exception '재평가 kinds'; end if;
+  if (select s->>'ok_at' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 회수·행정처분') is not null then
+    raise exception '연결 기록 없이 ok_at 이 있다'; end if;
+end $$;
+
+-- 연결 기록이 생기면 그 시각을 보인다
+insert into public.mfds_permit_sync_state (job, state) values ('signal_link', '{"last_ok": {"at": "2026-12-29T00:10:00+00:00"}}');
+do $$ begin
+  if (select s->>'ok_at' from jsonb_array_elements(public.member_signal_list()->'sources') s
+       where s->>'name' = '식약처 회수·행정처분') <> '2026-12-29T00:10:00+00:00' then raise exception 'ok_at'; end if;
+end $$;
+
+-- 회원 2: 남의제약 회수 하나만
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+do $$
+declare ids text;
+begin
+  select string_agg(i->>'id', ',' order by i->>'id') into ids
+    from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' like 'mfds-raw:%';
+  if ids is distinct from 'mfds-raw:mfds-recall-2' then raise exception '회원 2: %', ids; end if;
+end $$;
+
+-- 미리 보기(등록 전 후보 업체 키)도 같은 규칙
+do $$
+declare ids text;
+begin
+  select string_agg(i->>'id', ',' order by i->>'id') into ids
+    from jsonb_array_elements(public.member_signal_list('가상제약')->'items') i where i->>'id' like 'mfds-raw:%';
+  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-recall-1' then raise exception '미리 보기: %', ids; end if;
+end $$;
+
+-- 권한은 224 그대로: 안쪽 함수는 아무 역할에도 열지 않는다
+do $$ begin
+  if has_function_privilege('service_role', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수가 서버 열쇠에 열렸다'; end if;
+  if has_function_privilege('authenticated', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수가 회원에게 열렸다'; end if;
+  if not has_function_privilege('authenticated', 'public.member_signal_list(text)', 'execute') then raise exception '바깥 함수 회원 불가'; end if;
+end $$;
+
+-- 되돌리기: 224 본문으로 — 회수·처분이 빠지고 공고는 남는다
+reset request.jwt.claim.sub;
+\ir ../../web/migrations/rollback/229_member_signal_own_recalls_down.sql
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+do $$
+declare r jsonb := public.member_signal_list();
+begin
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%') then raise exception '되돌린 뒤 회수가 남았다'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'sources') s where s ? 'kinds') then raise exception '되돌린 뒤 kinds 가 남았다'; end if;
+end $$;
+\ir ../../web/migrations/229_member_signal_own_recalls.sql
+select 'ok';

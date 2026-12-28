@@ -650,7 +650,7 @@ grm-api-intake/
 ├─ completeness_daily.py           # 수집 완전성 N6 일보 — 문서 대조·매일 장부·칸 대조·구독 확인 이탈(⑤)을 모아 소스별 정상/메우는 중/사람 필요 한 줄(칸 대조: 근거가 적힌 확정 빈칸은 '확정된 빈칸(총수)' 줄에만, 어제 없던 결손은 그 번호만 사람 필요, 근거 없이 줄지 않는 결손은 계속 사람 필요), [GRM 문제] 일보 이슈 하나를 돌려쓴다(grm-completeness-daily.yml, 23:07 KST)
 ├─ partial_detail_map.py          # 483 구체 내용 "원문 일부" 대상 표 — content_completeness.partial_detail_notice 판정을 관찰 번호→지적 id 로 옮겨 web/data/partial_detail_findings.json 에 적는다(관리자 SQL 로 뽑은 행 입력)
 ├─ backfill_raw_signals_modality.py  # raw_signals.modality 빈칸을 수집기와 같은 compute_modality 로 소급(빈칸만·근거 없으면 그대로·dry 기본)
-├─ link_mfds_signal_products.py    # 회수·처분 ↔ 허가 제품 연결 채우기(223) — 기본 미리보기, 허가 자료(222)에 없는 코드만 --max-lookups 만큼 조회, 다시 돌리면 남은 것부터
+├─ link_mfds_signal_products.py    # 회수·처분 ↔ 허가 제품 연결 채우기(223) — 기본 미리보기, 허가 자료(222)에 없는 코드만 --max-lookups 만큼 조회, 다시 돌리면 남은 것부터, 전부 성공한 --apply 판은 sync_state signal_link 에 시각을 적는다(229 화면 확인 시각)
 ├─ hc_inspection_migration_check.py # HC 실사 DB(DHPID) 중단·복구 감시(공식 안내 페이지의 중단 공지·GMP 링크·응답)
 ├─ findings_review_queue.py        # needs_review 큐 나이 측정 + 사람 판정 적용(grm-findings-review-queue·-decide)
 ├─ findings_exclude.py            # 지적 아님(not_finding, migration 183) 명단 파일 미리보기·적용(grm-wl-findings-fix mode=exclude, apply 기본 false)
@@ -826,6 +826,7 @@ grm-api-intake/
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
 │  ├─ migrations/222_mfds_permit_store.sql # 식약처 허가 품목 표(품목코드 1줄, 코드 없는 성분 배열 포함)·성분 코드 사전(같은 물질 여러 코드 = group_key)·바뀐 칸 이력(한국 날짜)·이어하기 지점. 표는 service_role 만, 읽기는 authenticated jsonb 함수 4개(회사 찾기·회사 품목(키+번호, 총 건수·쪽)·품목 상세·성분 역검색). **미적용**. 시험 `tests/test_mfds_permit_store_222.py`
 │  ├─ migrations/224_member_signal_list.sql # 회원 시그널 목록 member_signal_list(p_entp_key 기본 null — 값이 있으면 등록 전 미리 보기, 없으면 auth.uid() 로 등록 회사(221 상한 5곳)의 허가번호 줄을 모두 읽는다) + 시그널 표·대상 품목 표 + 넣기 함수 mfds_member_signal_load(service_role 만 — 정본에 없는 시그널·대상 줄 감소·지문 불일치면 멈춤, 다시 넣어도 같음). 자료는 싣지 않는다(정본 JSON → mfds_permit_sync.py --mode signals). 221·222 뒤에 적용, **미적용**. 시험 `tests/test_mfds_reeval.py`
+│  ├─ migrations/229_member_signal_own_recalls.sql # 224 의 member_signal_list_for 를 같은 서명으로 바꿔, 등록 회사 제품에 223 이 이은 회수·처분(match.seqs·check_seqs)과 그 회사가 받은 회사·적합판정·제형 범위 처분(scope·forms 원문 그대로)을 더하고 sources[].kinds(재평가 term·회수·처분 own)를 준다. 회수·처분 확인 시각 = sync_state job='signal_link'(link_mfds_signal_products.py --apply 가 끝까지 성공한 판만 적는다). 되돌리기는 224 본문. **미적용**. 시험 `tests/test_member_signal_own_recalls_229.py`·`tests/sql/member_signal_own_recalls.sql`
 │  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 메모(`member_note`)·제품별 답(`member_answer`) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)

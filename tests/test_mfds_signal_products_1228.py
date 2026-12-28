@@ -251,6 +251,35 @@ class ToolTest(unittest.TestCase):
     def run_tool(self, db: FakeDb, **kw: object) -> dict:
         return tool.run(db, lookup=self.lookup, sleep=lambda _s: None, **kw)
 
+    def test_last_ok_only_after_a_whole_clean_apply(self) -> None:
+        # 229 회원 화면의 '식약처 회수·행정처분' 확인 시각 — 끝까지 성공한 --apply 판만 적는다
+        saved: list[tuple[str, list[dict]]] = []
+
+        class Db:
+            def __init__(self, *_a: object) -> None: ...
+            def upsert(self, table: str, rows: list[dict]) -> None: saved.append((table, rows))
+
+        ok = {"mode": "apply", "deferred": {}, "lookups_left": 0, "rule_version": "t",
+              "counts": {"signals": {"recall-quality": 3, "recall-quality:no_product": 1, "admin-action": 2}}}
+        env = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        cases = [(["--apply"], ok, 1), ([], dict(ok, mode="dry-run"), 0), (["--apply", "--limit", "5"], ok, 0),
+                 (["--apply"], dict(ok, lookups_left=2), 0), (["--apply"], dict(ok, error="x"), 0)]
+        for argv, rep, want in cases:
+            saved.clear()
+            with mock.patch.dict("os.environ", env), mock.patch.object(tool, "Db", Db), \
+                    mock.patch.object(tool, "run", lambda *_a, rep=rep, **_k: rep), \
+                    mock.patch("builtins.open", mock.mock_open()):
+                tool.main(argv + ["--report", "r.json"])
+            self.assertEqual(len(saved), want, (argv, rep))
+        with mock.patch.dict("os.environ", env), mock.patch.object(tool, "Db", Db), \
+                mock.patch.object(tool, "run", lambda *_a, **_k: ok), mock.patch("builtins.open", mock.mock_open()):
+            tool.main(["--apply"])
+        table, rows = saved[-1]
+        self.assertEqual(table, "mfds_permit_sync_state")
+        self.assertEqual(rows[0]["job"], "signal_link")
+        self.assertEqual(rows[0]["state"]["last_ok"]["signals"], 5)
+        self.assertRegex(rows[0]["state"]["last_ok"]["at"], r"^\d{4}-\d{2}-\d{2}T")
+
     def test_preview_writes_nothing_and_calls_nothing(self) -> None:
         db = FakeDb()
         rep = self.run_tool(db, apply=False)

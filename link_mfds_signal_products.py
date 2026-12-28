@@ -273,6 +273,14 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
     return report
 
 
+def record_ok(db: Any, report: dict[str, Any]) -> None:
+    """끝까지 성공한 판만 적는다(229 회원 화면의 '식약처 회수·행정처분' 확인 시각). 일부만 돈 판·남은 것이 있는 판은 적지 않는다."""
+    now = datetime.now(timezone.utc).isoformat()
+    db.upsert("mfds_permit_sync_state", [{"job": "signal_link", "updated_at": now, "state": {"last_ok": {
+        "at": now, "signals": sum(v for k, v in (report.get("counts") or {}).get("signals", {}).items() if ":" not in k),
+        "rule_version": report.get("rule_version")}}}])
+
+
 def exit_code(report: dict[str, Any]) -> int:
     if report.get("error"):
         return 2
@@ -308,7 +316,10 @@ def main(argv: list[str] | None = None) -> int:
         log("ERROR", "mfds_permit_sync.py 가 없다 — 허가 자료 저장(222)이 먼저 들어와야 한다")
         return 2
 
-    report = run(Db(url, key), apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit)
+    db = Db(url, key)
+    report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit)
+    if args.apply and not args.limit and exit_code(report) == 0:
+        record_ok(db, report)
     with open(args.report, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)
     log("ERROR" if report.get("error") else "INFO", json.dumps(report, ensure_ascii=False))

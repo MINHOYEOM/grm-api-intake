@@ -100,7 +100,8 @@ jobs:
             echo ""
             if [ -f permit_stdout.json ]; then
               echo '```'
-              python -c "import json,sys; d=json.load(open('permit_stdout.json',encoding='utf-8')); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','line','days','since','permits','signals_read','skipped','buckets','material','missing_items','form_actions','reeval_name_links','permit_api_check','firms_without_active_items','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
+              # 로그 줄(grm_common.log)도 stdout 에 섞인다 — 마지막 JSON 덩어리만 읽는다
+              python -c "import json,sys; s=open('permit_stdout.json',encoding='utf-8').read(); i=s.rfind(chr(10)+'{'+chr(10)); d=json.loads(s[i+1:] if i>=0 else s); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','line','days','since','permits','signals_read','skipped','buckets','material','missing_items','form_actions','reeval_name_links','permit_api_check','firms_without_active_items','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

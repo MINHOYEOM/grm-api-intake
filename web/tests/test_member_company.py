@@ -360,6 +360,12 @@ globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
   GRM_MEMBER_SOURCE.listSignals = c => src(c).then(r => ({...r, items: r.items.map(i => i.id === 'recall-own' ? {...i, url: null} : i)}));
   D.clear(); const ns = await D.load(co); GRM_MEMBER_SOURCE.listSignals = src;
   out.nourl = [ns.signals.some(x => x.id === 'recall-own'), !!ns.covered.own, s.signals.every(x => /^https:/.test(x.url))];
+  const extra = async items => { GRM_MEMBER_SOURCE.listSignals = c => src(c).then(r => ({...r, items: r.items.concat(items)})); D.clear(); const x = await D.load(co); GRM_MEMBER_SOURCE.listSignals = src; return x; };
+  const W = s.signals.find(x => x.id === 'action-firm'), U = {url: 'https://example.com/x', published: '2026-12-01', title: 't', src: 's'};
+  out.whole = W ? [W.whole, W.own, W.hits.length] : null;
+  const x = await extra([{...U, id: 'u1', kind_code: 'action', scope: ['clinical'], match: {}}, {...U, id: 'u2', kind_code: 'recall', match: {seqs: ['999999999']}}, {...U, id: 'u3', stages: [{key: 'a', due: '2027-01-01'}], match: {}},
+    {...U, id: 'u4', ref: true, match: {actives: ['없는성분']}}, {...U, id: 'u5', kind_code: 'action', scope: ['gmp_cert'], forms: ['주사제'], match: {}, url: null}, {...U, id: 'u6', kind_code: 'recall', match: {check_seqs: [s.products[0] && s.products[0].seq]}}]);
+  out.lost = [s.lost, x.lost, Object.keys(x.covered).sort(), x.signals.filter(y => /^u/.test(y.id)).map(y => [y.id, y.own])];
   out.changes = s.changes.map(c => c.kind);
   if (s.signals[0]) { const id = s.signals[0].id; out.saved = await D.check(s, id, true).then(() => true, () => false); out.checked = s.signals.find(x => x.id === id).checked; }
   const p = (a, b, c, st) => ({name: 'x', status: st || 'active', permit_date: a, change_date: b, ended: c});
@@ -416,6 +422,27 @@ class StateTest(unittest.TestCase):
     def test_a_signal_without_a_source_link_is_not_shown(self):
         o = _state("home")
         self.assertEqual(o["nourl"], [False, False, True])          # 뺀 갈래는 0 이라고 하지 않는다
+
+    def test_an_action_on_the_whole_company_is_shown(self):
+        o = _state("home")
+        self.assertEqual(o["whole"], [["firm"], True, 0])           # 이어진 제품이 없어도 회수·처분에 남는다
+        self.assertIn("return x.whole.length; }).concat(", UI)      # 맨 앞
+        for word in ("회사 전체", "GMP 적합판정", "처분 범위"):
+            self.assertIn(word, UI)
+        self.assertIsNone(_state("none")["whole"])                  # 다른 회사에는 나오지 않는다
+
+    def test_an_unlinked_signal_is_never_dropped_silently(self):
+        for mode in ("home", "none"):
+            lost = _state(mode)["lost"]
+            self.assertEqual(lost[0], {})
+            # 범위를 모르는 처분, 등록 제품에 없는 품목, 원문 없는 회사 단위 처분은 own, 제품 없는 공고는 term. 성분으로 견줘 걸리지 않은 u4 는 해당 없음.
+            self.assertEqual((lost[1], lost[2], lost[3]), ({"own": 3, "term": 1}, ["cases", "regs"], [["u6", True]]))
+        self.assertIn("if (state.lost[k]) line(", UI)
+        self.assertIn("return state.lost[x[0]] ||", UI)
+
+    def test_the_reason_is_read_with_the_title(self):
+        self.assertEqual(UI.count('k === "own" && tx(g, "summary") || tx(g, "src")'), 2)   # 제품 목록, 제품 한 건
+        self.assertIn('kind === "own" && tx(g, "summary") ? tx(g, "summary") : tx(g, "src")', UI)   # 첫 화면
 
     def test_a_reviewed_deadline_stays_until_it_passes(self):
         self.assertIn("return x.checked && !x.plan.next_due;", UI)

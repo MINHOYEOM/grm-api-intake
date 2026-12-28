@@ -170,58 +170,6 @@
      "text_ko": "[시험실 · 기타] [별표 1] 제6.3호, 제7.1호, 제7.2호 — 시판 후 안정성 시험에 대하여 장기보존시험 절차로 진행될 수 있도록 보완할 것."
     }
    ]
-  },
-  {
-   "document_id": "gmpinspect-1P2hKsqMr6T",
-   "raw_signal_id": "rawsig-263dcc6def2196af7a5e36b4",
-   "published_date": "2024-07-15",
-   "hidden": [
-    "finding-d4e01ffc4faeccf581f55199"
-   ],
-   "siblings": [
-    "finding-1e1fc1a75caf2477ccb57e05",
-    "finding-c97638277821c6c7d3f0dc78"
-   ],
-   "pieces": [
-    {
-     "no": 1,
-     "finding_id": "finding-202fe2f1c21431a2d40cadf0",
-     "from": "finding-d4e01ffc4faeccf581f55199",
-     "category_code": "qc_lab_controls",
-     "mfds_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"
-     ],
-     "text": "품질 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제7호 대한 품질시험을 적절하게 수행할 것",
-     "text_ko": "[품질관리 · 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 제7호 — [비공개]에 대한 품질시험을 적절하게 수행할 것."
-    }
-   ]
-  },
-  {
-   "document_id": "gmpinspect-1P41wm3_bah",
-   "raw_signal_id": "rawsig-4579158bf24267ed89128279",
-   "published_date": "2024-07-30",
-   "hidden": [
-    "finding-057b5200e18974aa84809ab3",
-    "finding-72dd3b093c5df1ddc57d5fcc",
-    "finding-fe2b6dfcadc24036f7575cba"
-   ],
-   "siblings": [
-    "finding-7cdcd049480ae1d6a91174d5",
-    "finding-ee2dda3ba66c5467c1db5f5e"
-   ],
-   "pieces": [
-    {
-     "no": 1,
-     "finding_id": "finding-2d29f45ca1a38db42ed0c54d",
-     "from": "finding-fe2b6dfcadc24036f7575cba",
-     "category_code": "qc_lab_controls",
-     "mfds_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"
-     ],
-     "text": "품질 관리 기타 의약품 등의 안전에 관한 규칙 [별표 1] 제7호 입고시험을 적절하게 수행할 것",
-     "text_ko": "[품질관리 · 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 제7호 — [비공개] 입고 시험을 적절하게 수행할 것."
-    }
-   ]
   }
  ]
 }

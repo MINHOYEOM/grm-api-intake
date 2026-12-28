@@ -1,6 +1,7 @@
 """[2026-12-28] 가린 글이 섞여 숨긴 식약처 실사에서 보이는 지적만 넣기 — 숨긴 글이 되살아나지 않는가. 네트워크 없음."""
 from __future__ import annotations
 
+import copy
 import sys
 import unittest
 from datetime import date
@@ -11,7 +12,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import backfill_mfds_masked_restore as tool  # noqa: E402
 import grm_findings as gf  # noqa: E402
 
-SPEC = tool.load_spec()
+REAL = tool.load_spec()
+
+
+def made_up(entry, tag):
+    """문서를 섞어 다루는지 보려고 실제 항목을 본떠 만든 시험용 문서. 남은 공개 줄(siblings)이 있는 모양이다."""
+    e = copy.deepcopy(entry)
+    e.update(document_id=f"gmpinspect-{tag}", raw_signal_id=f"rawsig-{tag}", hidden=[f"finding-{tag}-hidden"],
+             siblings=[f"finding-{tag}-shown"], pieces=e["pieces"][:1])
+    p = e["pieces"][0]
+    p["from"] = e["hidden"][0]
+    p["finding_id"] = tool.build_rows(e, {r["finding_id"]: r for r in old_rows(e)})[0]["finding_id"]
+    return e
+
+
 DAY = date(2026, 12, 28)
 
 
@@ -23,6 +37,9 @@ def old_rows(entry):
              "translation_method": "llm_assisted", "evidence_level": "A", "confidence": 0.9, "evidence_url": "https://nedrug.mfds.go.kr/x",
              "extraction_method": "deterministic", "review_status": "accepted", "scope_status": scope, "category_code": "qc_lab_controls"}
             for scope, ids in (("not_finding", entry["hidden"]), ("ok", entry["siblings"])) for i in ids]
+
+
+SPEC = REAL + [made_up(REAL[0], "A"), made_up(REAL[0], "B")]
 
 
 class FakeStore:
@@ -68,8 +85,8 @@ class RestoreTest(unittest.TestCase):
         return {i for i, r in self.store.rows.items() if r["scope_status"] == "ok"}
 
     def test_spec(self):
-        self.assertEqual((len(SPEC), len(self.new), len(self.hidden)), (3, 13, 9))
-        for e in SPEC:
+        self.assertEqual((len(REAL), sum(len(e["pieces"]) for e in REAL), sum(len(e["hidden"]) for e in REAL)), (1, 11, 5))
+        for e in REAL:
             for p in e["pieces"]:
                 self.assertIn(p["from"], e["hidden"])
                 self.assertIn(p["category_code"], gf.CATEGORY_BY_CODE)

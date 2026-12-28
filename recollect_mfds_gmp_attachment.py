@@ -50,6 +50,7 @@ from typing import Any, Callable
 
 import requests
 
+import findings_extractors as fe
 import mfds_inspection_attendees_store as mas
 import raw_versioning as rv
 
@@ -153,6 +154,12 @@ def plan_recollect(row: dict[str, Any], attachment: Any) -> dict[str, Any]:
     fields = g.attachment_payload_fields(attachment, g.attachment_manual_review(attachment))
     updated = {k: v for k, v in payload.items() if k not in _ATTACHMENT_KEYS}
     updated.update(fields)
+    old_rows = [r for r in payload.get("gmp_deficiencies") or [] if isinstance(r, dict)]
+    if old_rows and updated.get("gmp_deficiencies"):
+        # 이미 공개된 지적의 번호가 자리 때문에 바뀌지 않게 옛 순번을 물려준다.
+        updated["gmp_deficiencies"] = fe.carry_gmp_ordinals(
+            [(fe.gmp_row_ordinal(r, i), fe._gmp_table_text(r), r) for i, r in enumerate(old_rows, start=1)],
+            updated["gmp_deficiencies"])[0]
     if updated == payload:
         return {"kind": "unchanged"}
     return {

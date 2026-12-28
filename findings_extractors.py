@@ -999,6 +999,8 @@ _GMP_LABEL_TOKENS = frozenset((
 ))
 # 정형문·라벨·기호·숫자를 걷어낸 뒤 남아야 하는 최소 실질 글자 수.
 _GMP_MIN_SUBSTANTIVE_CHARS = 12
+# 표의 요약 칸만 볼 때의 최소 실질 글자 수('차압 관리 미흡' = 6). 가린 표시·기호·한 글자는 0 이다.
+_GMP_MIN_SUMMARY_CHARS = 6
 
 
 def _gmp_substantive_residual(text: str) -> str:
@@ -1088,14 +1090,16 @@ def _from_mfds_gmp_table(
             continue
         # 표 경로에도 빈 셀만 남은 행이 온다(실측: summary 가 'b' / '-' 인 1글자 finding 2건).
         # 같은 실질내용 기준을 적용한다 — 표에서 왔다는 사실이 내용을 보장하지 않는다.
-        if _gmp_is_boilerplate(text):
+        # [2026-12-28] 다만 '차압 관리 미흡' 처럼 짧아도 요약 칸에 말이 있으면 지적이다(전체 글 12자 기준에 걸려 빠졌다).
+        if (_gmp_is_boilerplate(text)
+                and len(_gmp_substantive_residual(_gmp_summary_text(item))) < _GMP_MIN_SUMMARY_CHARS):
             continue
         legal_basis = _compact(item.get("legal_basis") or item.get("basis") or item.get("law_ref"))
         refs = [legal_basis] if legal_basis else _extract_mfds_refs(text)
         out.append(gf.finding_from_raw_signal(
             raw_signal,
             finding_text=text,
-            ordinal=index,
+            ordinal=gmp_row_ordinal(item, index),
             category_code=_classify_gmp_summary(_gmp_summary_text(item), "gmp-inspection"),
             evidence_level="A",
             evidence_url=evidence_url,
@@ -2336,6 +2340,54 @@ def _evidence_url(
         if text and not gf.evidence_url_quality_error(text):
             return text
     return fallback
+
+
+def gmp_row_ordinal(item: dict[str, Any], position: int) -> int:
+    """지적 번호를 만드는 순번. 줄에 적어 둔 `ordinal` 이 있으면 그것, 없으면 목록에서의 자리(1부터)."""
+    value = item.get("ordinal")
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else position
+
+
+def carry_gmp_ordinals(
+    anchors: list[tuple[int, str, dict[str, Any]]], rows: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[tuple[int, int]], list[int]]:
+    """다시 읽은 지적 줄에 옛 순번을 물려준다 → (줄, [(옛 자리, 새 자리)] 뒷부분이 붙은 짝, 짝 없는 옛 자리).
+
+    [2026-12-28] 지적 번호는 순번과 글로 만든다. 빠졌던 첫 쪽 줄이 앞에 끼면 자리가 밀려 이미 공개된 지적의 번호가
+    모두 바뀌므로, 글이 같은 줄은 옛 순번을 그대로 쓰고 새 줄은 옛 순번이 끝난 다음부터 받는다.
+    anchors = (순번, 글, 줄). 같은 글이 여럿이면 차례대로 하나씩 짝짓는다. 쪽 경계에서 갈렸던 지적은 네 칸이 모두
+    옛 칸으로 시작하고 짝이 서로 하나뿐일 때만 같은 지적으로 본다. 순번이 모두 자리와 같으면 `ordinal` 을 적지 않는다.
+    """
+    fields = ("area", "severity", "legal_basis", "summary")
+
+    def key(text: str, row: dict[str, Any]) -> str:
+        # 내용이 가려져 글이 없는 줄도 나머지 칸으로 짝지어야 다시 돌릴 때 순번이 흔들리지 않는다.
+        return text or "\0".join(["", *(_compact(row.get(k)) for k in fields)])
+
+    keys = [key(_gmp_table_text(row), row) for row in rows]
+    given: dict[int, int] = {}
+    left: list[int] = []
+    for i, (ordinal, text, old) in enumerate(anchors):
+        j = next((j for j, k in enumerate(keys) if k == key(text, old) and j not in given), None)
+        if j is None:
+            left.append(i)
+        else:
+            given[j] = ordinal
+    longer = {i: [j for j, row in enumerate(rows) if j not in given and _compact(anchors[i][2].get("summary"))
+                  and all(_compact(row.get(k)).startswith(_compact(anchors[i][2].get(k))) for k in fields)]
+              for i in left}
+    grown = [(i, js[0]) for i, js in longer.items()
+             if len(js) == 1 and sum(js[0] in other for other in longer.values()) == 1]
+    given.update({j: anchors[i][0] for i, j in grown})
+    top = max([a[0] for a in anchors], default=0)
+    for j in range(len(rows)):
+        if j not in given:
+            top += 1
+            given[j] = top
+    plain = [{k: v for k, v in row.items() if k != "ordinal"} for row in rows]
+    if any(given[j] != j + 1 for j in range(len(rows))):
+        plain = [{**row, "ordinal": given[j]} for j, row in enumerate(plain)]
+    return plain, grown, [i for i in left if i not in {g[0] for g in grown}]
 
 
 def _gmp_table_text(item: dict[str, Any]) -> str:

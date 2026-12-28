@@ -168,6 +168,24 @@ def hold_lead_backfill(source: str, stored: dict[str, Any], today: dict[str, Any
     return {k: v for k, v in today.items() if k not in ("wl_body_full", *POSITION_KEYS)}
 
 
+def hold_reparsed_gmp_table(source: str, stored: dict[str, Any], today: dict[str, Any]
+                            ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """[2026-12-28] 식약처 실사도 483 과 같다 — 결과서 글은 그대로인데 지적 표만 달라졌으면 우리가 표를 더 잘 읽게 된 것이다.
+
+    그대로 갱신하면 한 줄로 뭉친 옛 글이 공개된 채 새 줄이 나란히 들어가고, 줄에 적어 둔 순번(`ordinal`)도 사라진다.
+    저장된 문서의 표는 `refill_mfds_gmp_findings.py` 로만 고친다. 저장된 글이 없거나 달라졌으면 종전 규칙 그대로다."""
+    key = "gmp_deficiencies"
+    if source != SOURCE_MFDS or _empty(today.get(key)):
+        return today, None
+    old, new = _normalize(stored.get(key)) or [], _normalize(today[key])
+    body = _normalize(stored.get("attachment_text") or "")
+    if (gf.canonical_json(old) == gf.canonical_json(new) or not body
+            or body != _normalize(today.get("attachment_text") or "")):
+        return today, None
+    return ({k: v for k, v in today.items() if k not in (key, "gmp_deficiency_table_status")},
+            {"observations": [len(old), len(new)], "reason": "same_body"})
+
+
 def hold_reparsed_483(source: str, stored: dict[str, Any], today: dict[str, Any]
                       ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """[2026-12-25] 저장된 483 의 전문은 그대로인데 관찰만 달라졌으면 FDA 가 고친 것이 아니라 **우리 추출기가
@@ -227,12 +245,12 @@ def worse_reasons(source: str, old: dict[str, Any], new: dict[str, Any]) -> list
 def decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
     """문서 하나의 판정(순수). kind: same|no_body_today|rejected_worse|update|unknown_source.
 
-    고칠 판정(update)인데 483 관찰만 우리 쪽에서 달라진 것이면 관찰을 옛 판으로 두고 다시 판정하고
+    고칠 판정(update)인데 483 관찰(식약처 실사는 지적 표)만 우리 쪽에서 달라진 것이면 관찰을 옛 판으로 두고 다시 판정하고
     `observations_held` 를 붙인다(hold_reparsed_483). 나머지 판정은 어차피 쓰지 않는다."""
     d = _decide(source, stored, today)
     if d["kind"] != "update":
         return d
-    kept, hold = hold_reparsed_483(source, stored, today)
+    kept, hold = (hold_reparsed_gmp_table if source == SOURCE_MFDS else hold_reparsed_483)(source, stored, today)
     return d if hold is None else {**_decide(source, stored, kept), "observations_held": hold}
 
 

@@ -25,7 +25,7 @@ class SpecTest(unittest.TestCase):
             n = by_unit.setdefault(e["unit"][:2], [0, 0])
             n[0] += 1
             n[1] += len(e["pieces"])
-        self.assertEqual(by_unit, {"실사": [12, 73], "처분": [70, 186]})
+        self.assertEqual(by_unit, {"실사": [1, 3], "처분": [70, 186]})
         for key in ("document_id", "finding_id", "raw_signal_id"):
             self.assertEqual(len({e[key] for e in SPEC}), len(SPEC), key)
 

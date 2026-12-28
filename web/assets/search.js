@@ -634,7 +634,9 @@
     if (f.certs) bits.push(_t("적합판정 {n}건", { n: fmt(f.certs) }));
     (f.a || []).forEach(function (x) { bits.push(label(AGENCY_LABEL, x)); });
     if (f.l) bits.push(_t("최근 공개 {date}", { date: f.l }));
-    return bits.join(" · ");
+    var m = el("span", "sr-meta");
+    bits.forEach(function (b, i) { m.appendChild(el("span", "sr-nb", (i ? "· " : "") + b)); if (i < bits.length - 1) m.appendChild(document.createTextNode(" ")); });
+    return m;
   }
   function renderFirms(r, lk, open) {
     bestEl.textContent = "";
@@ -647,7 +649,7 @@
       var a = el("a", big ? "sr-best-t" : "sr-firm-n", plainName(f.n));
       a.href = firmHref(f, lk);
       row.appendChild(a);
-      row.appendChild(el("span", "sr-meta", firmMeta(f)));
+      row.appendChild(firmMeta(f));
       if (big) bestEl.appendChild(row);
       else {
         if (!box) { box = el("div", "sr-firms"); bestEl.appendChild(box); }
@@ -675,7 +677,7 @@
   }
   // 업체의 지적은 업체 키로만 읽는다 — 문장 속 우연한 글자 일치가 섞이지 않는다. 먼저 목록(가벼운 칸)을 한 번에
   // 받아 건수·필터를 만들고, 보이는 열 건만 본문을 읽는다.
-  function runFirms(r, lk, fallback) {
+  function runFirms(r, lk) {
     var seq = ++runSeq, all = [], shown = 10;
     var owner = {};
     r.list.forEach(function (f) { f.keys.forEach(function (k) { owner[k] = f; }); });
@@ -764,7 +766,12 @@
       renderFirms(r, lk, r.open);
       logTerm(all.length);
       return draw();
-    }).catch(function () { if (seq === runSeq) fallback(); });
+    }).catch(function () {   // 못 받은 것을 '없다' 로 적지 않는다 — 문장 검색으로 돌아가지 않고 다시 시도를 둔다.
+      if (seq !== runSeq) return;
+      setBusy(false);
+      hitsEl.textContent = "";
+      failNote(function () { runFirms(r, lk); });
+    });
   }
   // 국내 업체는 유효한 적합판정 수를 함께 적는다(203). 늦거나 실패하면 그 칸만 없다.
   function addCerts(r, lk) {
@@ -1022,6 +1029,15 @@
     try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u.toString() : "")); } catch (e) {}
   }
 
+  function failNote(again) {
+    noteEl.hidden = false;
+    noteBox("err");
+    noteEl.textContent = _t("지적 문장을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주십시오.") + " ";
+    var b = el("button", "sr-retry", _t("다시 시도"));
+    b.type = "button";
+    b.addEventListener("click", again);
+    noteEl.appendChild(b);
+  }
   function logTerm(n) { if (window.GRM_TERM) window.GRM_TERM.result(Q, n || (bestEl.hidden ? 0 : 1)); }
 
   // textOnly: 본문만(기본) / 업체명·문서 정보까지(업체가 답이거나 본문 일치가 0건일 때).
@@ -1127,13 +1143,7 @@
       if (seq !== runSeq) return;
       setBusy(false);
       hitsEl.textContent = "";
-      noteEl.hidden = false;
-      noteBox("err");
-      noteEl.textContent = _t("지적 문장을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주십시오.") + " ";
-      var b = el("button", "sr-retry", _t("다시 시도"));
-      b.type = "button";
-      b.addEventListener("click", rerun);
-      noteEl.appendChild(b);
+      failNote(rerun);
     });
   }
 
@@ -1175,7 +1185,7 @@
       if (firms) {
         renderFirms(firms, lk);
         renderPills(other.slice(0, 8));
-        runFirms(firms, lk, function () { legacy(lk, ranked); });
+        runFirms(firms, lk);
         addCerts(firms, lk);
         certFirms.then(function (items) {   // 지적은 없고 적합판정만 있는 업체도 같은 자리에
           var add = certEntities(items, lk, []).filter(function (e) {

@@ -88,13 +88,14 @@ class ReadFirmsTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
 class ScreenTests(unittest.TestCase):
-    def go(self, q: str, lang: str = "ko") -> dict:
+    def go(self, q: str, lang: str = "ko", down: bool = False) -> dict:
         rows = [{"finding_id": f"f{i}", "source": "MFDS", "document_type": t, "agency": "MFDS", "published_date": d, "firm_key": k}
                 for i, (t, d, k) in enumerate([("gmp-inspection", "2026-06-25", "동아제약(주)"), ("admin-action", "2026-05-01", "동아에스티(주)"),
                                                ("recall-quality", "2026-04-15", "동아제약(주)")])]
         h = H.replace("  return resp(404, {});\n}", """
   if (u.endsWith('firm-names.json')) return resp(200, sc.names);
   if (u.endsWith('/rpc/firm_mfds_timeline')) return resp(200, { certs: [{}, {}], events: [] });
+  if (u.includes('/rest/v1/findings?') && sc.restDown) return resp(503, {});
   if (u.includes('/rest/v1/findings?')) { const q = decodeURIComponent(u);
     return resp(200, q.includes('finding_text') ? sc.rows.map(r => ({ finding_id: r.finding_id, finding_text: '문장 ' + r.finding_id, finding_text_ko: '', evidence_url: 'https://e.example/' + r.finding_id, document_id: r.finding_id }))
       : sc.rows.filter(r => q.includes('"' + r.firm_key + '"'))); }
@@ -102,7 +103,7 @@ class ScreenTests(unittest.TestCase):
 }""", 1)
         i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
         sc = {"q": q, "lang": lang, "lookup": LOOKUP, "names": NAMES, "rows": rows, "i18n": i18n,
-              "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, "certMs": 200}
+              "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, "certMs": 200, "restDown": down}
         with tempfile.TemporaryDirectory() as td:
             sp = Path(td) / "sc.json"
             sp.write_text(json.dumps(sc, ensure_ascii=False), encoding="utf-8")
@@ -119,6 +120,12 @@ class ScreenTests(unittest.TestCase):
 
     def test_firm_text_never_uses_sentence_search(self) -> None:
         self.assertNotIn("findings_search", self.go("동아")["calls"])
+
+    def test_failure_is_not_reported_as_nothing(self) -> None:
+        r = self.go("동아", down=True)
+        self.assertNotIn("findings_search", r["calls"])
+        self.assertIn("불러오지 못했습니다", r["end"]["note"])
+        self.assertIn("동아에스티(주)", r["end"]["best"])
 
     def test_english_screen_shows_firm_not_zero(self) -> None:
         r = self.go("동아ST", "en")["end"]

@@ -257,10 +257,60 @@ class SharedDeadlineCases(unittest.TestCase):
 
 
 class Migration224(unittest.TestCase):
-    def test_seed_block_is_generated_from_the_json(self):
-        a = MIG.index(rv.SEED_BEGIN)
-        b = MIG.index(rv.SEED_END) + len(rv.SEED_END)
-        self.assertEqual(MIG[a:b], rv.seed_sql(DOC))
+    def test_migration_holds_no_notice_data(self):
+        # 224 에는 표·함수·권한만. 공고 자료는 정본 JSON → mfds_member_signal_load 한 길로만 들어간다.
+        n = _norm(MIG)
+        self.assertLess(len(MIG.encode("utf-8")), 40_000)
+        self.assertNotRegex(n, r"insert into public\.mfds_member_signal(_target)? \([^)]*\) values")
+        self.assertNotIn("ntc0004", n)
+        self.assertNotIn("usp-carbomer-omission", n)
+
+    def test_load_function_guards(self):
+        n = _norm(MIG)
+        body = n[n.index("create or replace function public.mfds_member_signal_load(p_signals jsonb)"):]
+        body = body[:body.index("$$;")]
+        self.assertIn("security definer", body)
+        self.assertIn("정본에 없는 시그널이 표에 있다", body)
+        self.assertIn("if n_new < n_old then", body)                       # 줄이 줄면 멈춘다
+        self.assertIn("is not distinct from sig.fingerprint then n_same := n_same + 1; continue;", body)
+        self.assertIn("넣은 뒤 지문이 정본과 다르다", body)
+        self.assertNotIn("member_", body.replace("mfds_member_signal", ""))   # 회원 표를 읽지 않는다
+        upd = body[body.index("on conflict (id) do update set"):]
+        upd = upd[:upd.index(";")]
+        self.assertNotIn("created_at", upd)
+        for fn in ("mfds_member_signal_load(jsonb)", "mfds_member_signal_counts()", "mfds_member_signal_fingerprint(text)"):
+            self.assertIn(f"revoke all on function public.{fn} from public, anon, authenticated;", n)
+            self.assertIn(f"grant execute on function public.{fn} to service_role;", n)
+
+    def test_fingerprint_rule_is_the_same_in_sql(self):
+        n = _norm(MIG)
+        self.assertIn("coalesce(t.item_seq, t.name_key || '|' || coalesce(t.entp_key, ''))", n)
+        self.assertIn("left(encode(sha256(convert_to(string_agg(k, e'\\n' order by k collate \"c\"), 'utf8')), 'hex'), 16)", n)
+        # 파이썬 쪽: 품목코드, 없으면 '제품명 키|업체 키'(업체명이 비면 빈 글자) — 글자 순서(코드포인트)로 정렬
+        fp = {e["signal"]["id"]: e["signal"]["fingerprint"] for e in rv.payload(DOC)}
+        for x in DOC["notices"]:
+            self.assertEqual(fp[rv.signal_id(x)], rv.item_fingerprint(x))
+        self.assertIsNone(fp["usp-carbomer-omission"])                       # 대상 줄 없음 → 표에서 센 지문도 null
+
+    def test_payload_matches_table_and_json(self):
+        p = rv.payload(DOC)
+        self.assertEqual([e["signal"]["id"] for e in p][-1], "usp-carbomer-omission")
+        self.assertEqual(len(p), len(DOC["notices"]) + 1)
+        self.assertEqual(sum(len(e["targets"]) for e in p), sum(len(x["items"]) for x in DOC["notices"]))
+        for e in p:
+            self.assertEqual(tuple(e["signal"]), rv.SIGNAL_COLS)
+            self.assertNotIn("created_at", e["signal"])
+            for c in ("summary", "ref", "stages", "asks", "steps", "refs", "match_rule", "active"):
+                self.assertIsNotNone(e["signal"][c], c)                      # 표의 not null 칸
+            keys = [(t["grp"], t["no"]) for t in e["targets"]]
+            self.assertEqual(len(keys), len(set(keys)))                       # 대상 키 겹침 없음
+            for t in e["targets"]:
+                self.assertTrue(t["item_seq"] is None or re.fullmatch(r"\d{6,12}", t["item_seq"]))
+                self.assertEqual(t["entp_key"] is None, not t["entp_name"])   # 업체명이 비면 이름으로 잇지 않는다
+        blank = [t for e in p for t in e["targets"] if not t["item_seq"] and not t["entp_name"]]
+        self.assertEqual(len(blank), 1)                                       # 491 이뮤코텔주1mg
+        with self.assertRaises(ValueError):
+            rv._signal_row({"id": "x", "created_at": "2026-01-01"})
 
     def test_name_key_rule_matches_python(self):
         self.assertIn("regexp_replace(replace(replace(coalesce(p, ''), '［', '['), '］', ']'), '\\s+', '', 'g')", MIG)
@@ -273,7 +323,7 @@ class Migration224(unittest.TestCase):
         self.assertIn("else public.member_signal_list_for(auth.uid(), p_entp_key) end;", n)
         self.assertIn("revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated, service_role;", n)
         self.assertNotRegex(n, r"grant [^;]*member_signal_list_for")      # 아무 역할에도 열지 않는다
-        self.assertEqual(n.count("on conflict (id) do update set"), 6)    # 시드 다시 넣기(공고 5 + 카보머)
+        self.assertEqual(n.count("on conflict (id) do update set"), 1)    # 넣기 함수 하나
         self.assertNotRegex(n, r"on conflict \(id\) do update set [^;]*created_at")
         self.assertIn("created_at timestamptz not null default now()", n)
         self.assertIn("where p_entp_key is null and m.user_id = p_user and m.kind = 'company'", n)
@@ -295,7 +345,7 @@ class Migration224(unittest.TestCase):
         self.assertIn("st.state -> 'last_ok' ->> 'at'", n)
 
     def test_carbomer_never_judges_replacement_grades(self):
-        row = MIG[MIG.index("'usp-carbomer-omission'"):]
+        row = json.dumps(rv.load_ingredients()["signals"][0], ensure_ascii=False, separators=(",", ":"))
         for g in ("974p", "980", "981", "971p", "5984"):
             # hit 없음, 대신 제조원 확인으로 넘긴다
             self.assertRegex(row, r'\{"v":"%s","ko":"[^"]+","en":"[^"]+","need":"제조원 확인 필요",'
@@ -308,6 +358,8 @@ class Migration224(unittest.TestCase):
     def test_rollback(self):
         d = _norm(DOWN)
         for x in ("drop function if exists public.member_signal_list(text)", "drop function if exists public.member_signal_list_for(uuid, text)", "drop function if exists public.mfds_name_key(text)",
+                  "drop function if exists public.mfds_member_signal_load(jsonb)", "drop function if exists public.mfds_member_signal_counts()",
+                  "drop function if exists public.mfds_member_signal_fingerprint(text)",
                   "drop table if exists public.mfds_member_signal_target", "drop table if exists public.mfds_member_signal"):
             self.assertIn(x, d)
 

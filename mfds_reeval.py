@@ -115,6 +115,10 @@ def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str
        (question 'due_result', YYYY-MM-DD)이 있으면 그 날을 쓴다. 공고에 적힌 날짜는 덮지 않는다.
     5. 남은 단계 중 오늘 이후 가장 이른 날 → open. 남은 날짜가 없고 날짜 없는 단계가 남으면 → waiting_notice
        (남은 날도 '지남'도 없음). 그 밖에는 → overdue.
+       open·waiting_notice·overdue 에는 missed(지났는데 내지 않은 단계 key 목록)를 함께 준다.
+    6. 'exclusion' == 'requested'(제외 신청)는 상태를 바꾸지 않고 exclusion 칸만 더한다. 결과가 나오기 전이라 기한은 그대로다.
+    갈래를 바꾸면 새 갈래의 단계 key 로만 제출 표시를 본다(key 는 갈래마다 다르다). 공고 날짜가 바뀌어도 key 는 그대로다.
+    되돌리면 그 답(submitted_<key>)이 지워지고 다시 계산된다. 'yes' 가 아닌 값은 내지 않은 것으로 본다.
     날짜는 ISO 문자열(YYYY-MM-DD)이라 글자 비교로 앞뒤를 정한다. 그날 당일은 아직 지나지 않은 것으로 본다.
     """
     del item_seq  # 상태는 답으로만 정한다(대상 여부는 match·target 답이 정함)
@@ -140,12 +144,17 @@ def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str
     own = answers.get("due_result") or ""
     if _ISO_RE.fullmatch(own):
         left = [dict(x, due=own) if x.get("due") is None else x for x in left]
+    # 지난 단계를 내지 않았으면 다음 기한이 있어도 함께 남긴다(놓친 신청서가 사라지지 않게).
+    missed = [x["key"] for x in left if x.get("due") and x["due"] < today]
+    extra = {"missed": missed}
+    if answers.get("exclusion") == "requested":   # 제외 신청: 결과 전이라 기한·남은 날은 그대로 보인다
+        extra["exclusion"] = "requested"
     ahead = sorted(x["due"] for x in left if x.get("due") and x["due"] >= today)
     if ahead:
-        return {"state": "open", "due": ahead[0], "stages": left}
+        return dict({"state": "open", "due": ahead[0], "stages": left}, **extra)
     if any(x.get("due") is None for x in left):
-        return {"state": "waiting_notice", "due": None, "stages": left}
-    return {"state": "overdue", "due": None, "stages": left}
+        return dict({"state": "waiting_notice", "due": None, "stages": left}, **extra)
+    return dict({"state": "overdue", "due": None, "stages": left}, **extra)
 
 
 def watch_codes(doc: dict[str, Any]) -> dict[str, str]:

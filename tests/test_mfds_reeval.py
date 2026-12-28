@@ -222,6 +222,56 @@ class Signals(unittest.TestCase):
         for x in sig["stages"]:
             self.assertRegex("submitted_" + x["key"], r"^[a-z][a-z0-9_]{0,39}$")   # 221 question 규칙
 
+    def _sig527(self):
+        it = BY_ID["2026-527"]["items"][0]
+        return it["item_seq"], rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
+
+    def test_stage_keys_belong_to_one_track_so_switching_track_resets(self):
+        for n in DOC["notices"]:
+            keys = [x["key"] for x in n["stages"]]
+            self.assertEqual(len(keys), len(set(keys)), n["id"])          # 공고 안에서 key 가 겹치지 않는다
+        seq, sig = self._sig527()
+        # 생동으로 신청서·계획서를 냈다가 생체외로 바꾸면 생체외 단계는 아직 내지 않은 것
+        ans = {"track": "in_vitro", "submitted_application": "yes"}
+        st = rv.item_deadline_state(sig, seq, ans, "2027-04-01")
+        self.assertEqual((st["state"], st["due"]), ("open", "2027-06-30"))
+        self.assertEqual([x["key"] for x in st["stages"]], ["in_vitro"])
+
+    def test_postponed_date_keeps_key_and_submission(self):
+        seq, sig = self._sig527()
+        moved = dict(sig, stages=[dict(x, due="2028-06-30") if x["key"] == "bioequivalence" else x for x in sig["stages"]])
+        ans = {"track": "bioequivalence", "submitted_application": "yes"}
+        st = rv.item_deadline_state(moved, seq, ans, "2027-12-28")
+        self.assertEqual((st["state"], st["due"], st["missed"]), ("open", "2028-06-30", []))   # 바뀐 날짜가 보인다
+        st = rv.item_deadline_state(moved, seq, dict(ans, submitted_bioequivalence="yes"), "2027-12-28")
+        self.assertEqual(st["state"], "submitted")                                             # 낸 것은 낸 것
+
+    def test_undo_brings_the_deadline_back(self):
+        seq, sig = self._sig527()
+        done = {"track": "bioequivalence", "submitted_application": "yes", "submitted_bioequivalence": "yes"}
+        self.assertEqual(rv.item_deadline_state(sig, seq, done, "2027-04-01")["state"], "submitted")
+        undone = {k: v for k, v in done.items() if k != "submitted_bioequivalence"}
+        st = rv.item_deadline_state(sig, seq, undone, "2027-04-01")
+        self.assertEqual((st["state"], st["due"]), ("open", "2027-12-31"))
+        st = rv.item_deadline_state(sig, seq, dict(undone, submitted_bioequivalence="no"), "2027-04-01")
+        self.assertEqual(st["state"], "open")                                                  # yes 아닌 값은 안 냄
+
+    def test_missed_past_stage_stays_visible(self):
+        seq, sig = self._sig527()
+        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2027-04-01")
+        self.assertEqual((st["state"], st["due"], st["missed"]), ("open", "2027-12-31", ["application"]))
+        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence", "submitted_application": "yes"}, "2027-04-01")
+        self.assertEqual(st["missed"], [])
+        seq, sig = self._sig164()
+        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2026-12-28")
+        self.assertEqual((st["due"], st["missed"]), ("2026-12-31", ["application"]))
+
+    def test_exclusion_request_keeps_the_deadline(self):
+        seq, sig = self._sig527()
+        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro", "exclusion": "requested"}, "2027-04-01")
+        self.assertEqual((st["state"], st["due"], st["exclusion"]), ("open", "2027-06-30", "requested"))
+        self.assertRegex("exclusion", r"^[a-z][a-z0-9_]{0,39}$")
+
     def test_target_answer_comes_first(self):
         sig = self._sig526()
         self.assertEqual(rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2026-12-28"),
@@ -288,13 +338,15 @@ class SharedDeadlineCases(unittest.TestCase):
         for c in CASES["cases"]:
             with self.subTest(c["name"]):
                 st = rv.item_deadline_state(c["signal"], c["item_seq"], c["answers"], c["today"])
-                self.assertEqual({"state": st["state"], "due": st["due"]}, c["expect"])
+                self.assertEqual({k: st[k] for k in c["expect"]}, c["expect"])
+                self.assertEqual(set(st) - {"stages"}, set(c["expect"]))
                 self.assertIn(c["expect"]["state"], CASES["states"])
 
     def test_case_signals_are_the_current_shape(self):
         by_id = {}
         for c in CASES["cases"]:
-            by_id.setdefault(c["signal"]["id"], c["signal"])
+            if "미뤄짐" not in c["name"]:          # 날짜를 바꾼 경우는 일부러 지금 자료와 다르다
+                by_id.setdefault(c["signal"]["id"], c["signal"])
         for n in DOC["notices"]:
             sid = rv.signal_id(n)
             if sid in by_id:

@@ -747,6 +747,7 @@ grm-api-intake/
 ├─ backfill_recall_detail.py           # 기존 발행 회수 카드에 결정론 상세 소급 병합
 ├─ collect_rum_referrer_paths.py       # RUM 유입 출처와 도착 경로 교차 집계
 ├─ db_backup_verify.py                # DB 덤프와 라이브의 표별 행 수 대조
+├─ db_backup_cron.py                  # [2026-12-28] DB 예약(pg_cron) 목록을 주간 백업에 담고 꺼진 상태로 되살리는 문장을 만든다. 명령에 주소·열쇠가 보이면 담지 않고 실패 (grm-db-backup.yml)
 ├─ db_restore_drill.py              # [되살리기 연습 2026-12-28] 백업을 임시 Postgres 에 되살려 행 수·연결·권한·화면 조회 대조. 운영 DB 쓰기 없음, 로그에 자료·열쇠 없음 (grm-db-restore-drill.yml)
 ├─ db_io_health.py                    # DB 디스크·WAL 보관 지연·체크포인트 sync 시간 30분 점검(174) + 메모리 85%·스왑 90% 동시 초과. 무거운 작업이 끝날 때마다 한 번 더 돈다
 ├─ db_size_health.py                  # DB 크기의 한도 도달 시점과 갑작스러운 증가 주간 점검

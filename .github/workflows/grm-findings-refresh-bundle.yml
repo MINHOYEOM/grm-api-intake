@@ -141,6 +141,17 @@ jobs:
       - name: "[문서] Regenerate files derived from document data"
         run: python -X utf8 clause_eu_findings.py
 
+      # [원문 번호 2026-12-29] 새 경고서한과 양식이 여럿인 483 의 지적 차례 — 저장된 원문(raw_signals)이 anon 에 열려 있지 않아
+      # service-role 로 읽는다. 공개 문서 정본에 있는 지적의 차례·번호만 적는다. 실패하면 지난 파일을 두고 갱신은 계속한다.
+      - name: "[문서] Fill original order of new findings (service-role, public rows only)"
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if ! python -X utf8 web/finding_order.py; then
+            echo "새 문서의 지적 차례를 채우지 못했습니다(번호 없이 보입니다). 다음 갱신이 다시 채웁니다." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: "[문서] Refresh after-inspection records (service-role, public rows only)"
         id: aftermath
         env:

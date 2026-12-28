@@ -2,6 +2,7 @@
 """지적의 원문 차례와 번호(web/finding_order.py). CI 는 `tests/test_web_finding_order.py` 로 순회한다."""
 from __future__ import annotations
 
+import json
 import pathlib
 import sys
 import tempfile
@@ -34,8 +35,16 @@ def _doc(source: str, ordinals: list[int]) -> dict:
 
 def _built(doc: dict, previous=None, raw=RAW) -> dict:
     orders = fo.build([doc], {f["finding_id"]: raw for f in doc["findings"]} if raw else {}, previous)
-    fo.attach({"documents": [doc]}, orders, {})
+    fo.attach({"documents": [doc]}, orders)
     return orders
+
+
+def _signal(observations: list[tuple[int, str]]) -> dict:
+    raw = {"fda_483_observations": [{"number": n, "deficiency": t, "detail": ""} for n, t in observations]}
+    signal = {k: "x" for k in gf.RAW_SIGNAL_REQUIRED_FIELDS}
+    return {**signal, "schema_version": gf.RAW_SIGNAL_SCHEMA_VERSION, "raw_signal_id": RAW, "document_id": "F",
+            "source": "FDA 483", "source_kind": "483", "published_date": "2026-12-01", "official_url": "https://www.fda.gov/media/1/download",
+            "raw_json": json.dumps(raw), "row_json": "{}", "raw_sha256": "0" * 64}
 
 
 class FindingOrderTest(unittest.TestCase):
@@ -61,29 +70,84 @@ class FindingOrderTest(unittest.TestCase):
 
     def test_unknown_finding_has_no_number_and_goes_last(self):
         doc = _doc("FDA 483", [1, 2, 3])
-        lost = next(f for f in doc["findings"] if f["text_ko"] == "국문 1")
-        lost["text_orig"] = "고친 글"
-        _built(doc)
+        by = {f["text_ko"][-1]: f["finding_id"] for f in doc["findings"]}
+        fo.attach({"documents": [doc]}, {"D": {by["1"]: [None, None], by["2"]: [2, 2], by["3"]: [3, 3]}})
         self.assertEqual(self._page(doc), [("국문 2", 2), ("국문 3", 3), ("국문 1", None)])
 
-    def test_repeated_number_is_not_shown(self):
-        doc = _doc("FDA 483", [1, 2, 2, 3])
-        _built(doc)
-        self.assertEqual([n for _, n in self._page(doc)], [1, None, None, 3])
+    def test_unsolved_or_repeated_waits_for_the_original(self):
+        lost = _doc("FDA 483", [1, 2, 3])
+        lost["findings"][0]["text_orig"] = "고친 글"
+        for doc in (lost, _doc("FDA 483", [1, 2, 2, 3]), _doc("FDA Warning Letter", [1, 2, 3])):
+            self.assertEqual(_built(doc), {})
+            self.assertTrue(fo.missing(doc, {}))
 
     def test_position_is_not_a_printed_number(self):
-        for source in ("MFDS", "FDA Warning Letter"):
-            doc = _doc(source, [3, 1, 2])
-            _built(doc)
-            self.assertEqual(self._page(doc), [("국문 1", None), ("국문 2", None), ("국문 3", None)], source)
-            part = _doc(source, [3, 1, 2])
-            part["findings"][0]["text_orig"] = "고친 글"
-            self.assertEqual(_built(part), {}, source)       # 일부만 알면 차례를 바꾸지 않는다
+        doc = _doc("MFDS", [3, 1, 2])
+        _built(doc)
+        self.assertEqual(self._page(doc), [("국문 1", None), ("국문 2", None), ("국문 3", None)])
 
-    def test_fixed_rows_win_and_references_stay_unambiguous(self):
+    def test_stray_numbers_are_dropped(self):
+        def nos(*ns):
+            return [v[1] for v in fo.drop_stray_numbers({f"f{i:02}": [i + 1, n] for i, n in enumerate(ns)}).values()]
+        self.assertEqual(nos(7, 8, 40, 11, 12), [7, 8, None, 11, 12])
+        self.assertEqual(nos(1, 2, 14, 3), [1, 2, None, 3])
+        self.assertEqual(nos(1, 2, 3, 1, 2), [1, 2, 3, 1, 2])           # 절마다 다시 센다
+        self.assertEqual(nos(1, 2, 4, 3, 5), [1, 2, 4, 3, 5])
+        self.assertEqual(nos(1, 2, 5, 9, 10), [1, 2, 5, 9, 10])         # 건너뛴 번호는 그대로
+
+    def test_warning_letter_from_the_stored_letter(self):
+        texts = ["Your firm failed to clean.", "Your firm failed to test.", "Repeat observations at the site.",
+                 "The scope of the investigation was narrow."]
+        doc = {"document_id": "W", "source": "FDA Warning Letter",
+               "findings": [{"finding_id": f"finding-{i}", "text_ko": "국문", "text_orig": t}
+                            for i, t in zip("dbca", texts)]}
+        body = (f"Intro. 1. {texts[0]} More text.\n 2. {texts[1]} See OOS No. 14. {texts[3]} "
+                f"Misbranded drugs 1) {texts[2]}")
+        orders: dict = {}
+        self.assertEqual(fo.fill([doc], orders, {"W": {"raw_json": json.dumps({"wl_body_full": body})}}), ["W"])
+        self.assertEqual(orders["W"], {"finding-d": [1, 1], "finding-b": [2, 2], "finding-a": [3, None],
+                                       "finding-c": [4, 1]})
+        self.assertFalse(fo.missing(doc, orders))
+        gone: dict = {}
+        fo.fill([doc], gone, {"W": {"raw_json": "{}"}})                # 원문에서 못 찾아도 다시 읽지 않는다
+        self.assertEqual(gone["W"]["finding-a"], [None, None])
+        self.assertFalse(fo.missing(doc, gone))
+
+    def test_483_with_two_forms_follows_the_original_list(self):
+        obs = [(1, "Written procedures are not followed for cleaning."), (2, "Laboratory records are not complete."),
+               (1, "Equipment is not maintained at suitable intervals."), (2, "Employees are not trained in their duties.")]
+        signal = _signal(obs)
+        import findings_extractors as fx
+        found = fx.findings_from_raw_signal(signal)
+        self.assertEqual(len(found), 4)
+        doc = {"document_id": "F", "source": "FDA 483", "findings": sorted(
+            ({"finding_id": f["finding_id"], "text_ko": "국문", "text_orig": f["finding_text"]} for f in found),
+            key=lambda f: f["finding_id"])}
+        orders: dict = {}
+        fo.fill([doc], orders, {"F": signal})
+        self.assertEqual(list(orders["F"]), [f["finding_id"] for f in found])
+        self.assertEqual(list(orders["F"].values()), [[1, 1], [2, 2], [3, 1], [4, 2]])
+
+    def test_fill_never_touches_the_file_on_failure(self):
+        class Broken:
+            @staticmethod
+            def get(*a, **k):
+                raise OSError("down")
+        with tempfile.TemporaryDirectory() as tmp:
+            docs, out = pathlib.Path(tmp) / "d.json", pathlib.Path(tmp) / "o.json"
+            doc = _doc("FDA Warning Letter", [1, 2])
+            docs.write_text(json.dumps({"measured_on": "2026-12-29", "documents": [doc]}), encoding="utf-8")
+            argv = ["--docs", str(docs), "--out", str(out), "--supabase-url", "https://x.supabase.co",
+                    "--service-role-key", "k"]
+            self.assertEqual(fo.main(argv, http=Broken), 3)
+            self.assertFalse(out.exists())
+            fo.write(out, {"D": {f["finding_id"]: [1, None] for f in doc["findings"]}}, "2026-12-29")
+            self.assertEqual(fo.main(argv, http=Broken), 0)              # 새 문서가 없으면 읽지 않는다
+
+    def test_repeated_numbers_show_and_references_stay_unambiguous(self):
         doc = _doc("FDA 483", [1, 2, 3])
         ids = [f["finding_id"] for f in doc["findings"]]
-        fo.attach({"documents": [doc]}, {}, {"D": {ids[2]: [1, 1], ids[0]: [2, 2], ids[1]: [3, 2]}})
+        fo.attach({"documents": [doc]}, {"D": {ids[2]: [1, 1], ids[0]: [2, 2], ids[1]: [3, 2]}})
         self.assertEqual([f["finding_id"] for f in wl_reply_eval.shown_findings(doc)], [ids[2], ids[0], ids[1]])
         self.assertEqual(fo.numbers(doc), {ids[2]: 1, ids[0]: 2, ids[1]: 2})
         self.assertEqual(wl_reply_eval.finding_numbers(doc), {ids[2]: 1})      # '2번 지적'은 어느 것인지 모른다
@@ -113,12 +177,13 @@ class FindingOrderTest(unittest.TestCase):
             refresh.fetch_raw_ids("", "", get=lambda last: pages[""], pacing=0)
 
     def test_committed_data(self):
-        orders, fixed = fo.load(), fo.load(fo.FIXED_FILE)
-        self.assertGreater(len(orders), 3000)
-        six = orders["fda483-82552"]
-        self.assertEqual([n for _, n in six.values()], [1, 2, 3, 5, 9, 10])
-        self.assertEqual(six["finding-94dc755c5b0989159e0afb93"], [1, 1])
-        self.assertTrue(fixed)
+        orders = fo.load()
+        docs = json.loads(fo.DOCS_FILE.read_text(encoding="utf-8"))["documents"]
+        self.assertLess(sum(fo.missing(d, orders) for d in docs), 40)
+        self.assertEqual([n for _, n in orders["fda483-82552"].values()], [1, 2, 3, 5, 9, 10])
+        self.assertEqual(orders["fda483-82552"]["finding-94dc755c5b0989159e0afb93"], [1, 1])
+        self.assertTrue(all(n is None for d in docs if d["source"] == "MFDS"
+                            for _, n in orders.get(d["document_id"], {}).values()))
 
     def test_daily_refresh_commits_the_file(self):
         for name in ("grm-findings-docs.yml", "grm-findings-refresh-bundle.yml"):
@@ -126,6 +191,9 @@ class FindingOrderTest(unittest.TestCase):
             self.assertIn("FINDING_ORDER_PATH: web/data/finding_order.json", wf)
             self.assertEqual(wf.count('"$FINDING_ORDER_PATH"'), 2, name)
             self.assertNotIn("--skip-order", wf)
+            run = wf.index("python -X utf8 web/finding_order.py")
+            self.assertLess(wf.index("findings_docs_refresh.py \\"), run)
+            self.assertLess(run, wf.index("name: Freeze renderer-produced goldens"))
 
 
 if __name__ == "__main__":

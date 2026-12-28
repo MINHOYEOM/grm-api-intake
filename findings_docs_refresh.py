@@ -1251,10 +1251,12 @@ def main(argv: "list[str] | None" = None) -> int:
 
     if not args.dry_run and not args.skip_order:
         try:
-            raw_ids = fetch_raw_ids(base_url, args.supabase_anon_key)
-            if not raw_ids:
+            known = finding_order.load(args.order_out)
+            todo = any(finding_order.missing(d, known) for d in docs)      # 새 지적이 없으면 읽지 않는다
+            raw_ids = fetch_raw_ids(base_url, args.supabase_anon_key) if todo else {}
+            if todo and not raw_ids:
                 raise RuntimeError("지적 0건")
-            orders = finding_order.build(docs, raw_ids, finding_order.load(args.order_out))
+            orders = finding_order.build(docs, raw_ids, known)
             n_ord = finding_order.write(args.order_out, orders, payload["measured_on"])
             log(f"원문 차례: 지적 {n_ord:,}건 · 문서 {len(orders):,}건 ({args.order_out})")
         except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다

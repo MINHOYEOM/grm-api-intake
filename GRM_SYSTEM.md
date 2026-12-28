@@ -847,7 +847,7 @@ grm-api-intake/
 │  ├─ migrations/203_firm_mfds_timeline.sql # 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline(공개 회수·행정처분·GMP 실사 + 오늘 유효한 적합판정, 사업자번호 미반환) + 삼현제약 별칭 1행
 │  ├─ migrations/211_firm_event_wl_link.sql # 업체 화면 규제 이력 — 받는 회사 이름이 달라 끊기던 경고서한을 같은 실사의 483 에 잇는 표 firm_event_wl_link(같은 FEI·적힌 실사 날짜만, 매일 07:34 KST) + firm_event_timeline 가산(**미적용**, 대표 승인 뒤)
 │  ├─ migrations/212_search_term_daily.sql # 사이트 안 검색어 날짜별 합계(`search_term_daily`: 날짜·언어·검색어·찾은 횟수·누른 횟수·결과 건수, 사람을 알아볼 값·시각 없음, 90일 보관). anon 쓰기 `search_term_bump`(꼴 거르기·하루 상한), 관리자 읽기 `search_term_report`. 화면은 `partials/search_log_js.html`(base.html `[155]` 안) — `render.py` `SEARCH_LOG_ENABLED` 기본 꺼짐, 처리방침 시행 뒤에만 켠다
-│  ├─ finding_order.py             # [원문 번호 2026-12-29] 문서 화면의 지적을 원문 차례로 놓고 원문 번호를 아는 지적만 번호를 단다. data/finding_order.json(매일 findings_docs_refresh 가 다시 씀)·finding_order_fixed.json(사람이 확인한 보정)
+│  ├─ finding_order.py             # [원문 번호 2026-12-29] 문서 화면의 지적을 원문 차례로 놓고 원문 번호를 아는 지적만 번호를 단다. data/finding_order.json 은 지난 값을 잇고 문서 갱신이 새 문서만 붙인다(findings_docs_refresh, 경고서한 등은 이 파일을 직접 실행 · service_role 읽기)
 │  ├─ migrations/213_findings_ncr_documents.sql # EU·MHRA 부적합 문서의 원문 칸 공개 읽기 RPC(공개 지적이 있는 문서만) — findings_docs_refresh 가 읽어 data/ncr_doc_notes.json 을 쓴다(비어 있으면 화면은 "지적 N건" 그대로)
 │  ├─ migrations/214_intake_exclusion_evidence.sql # 제외 장부에 시설 유형·걸린 낱말 열 — 비어 온 값은 이미 적힌 값을 덮지 않는다
 │  ├─ migrations/215_country_names_wl.sql # 나라 이름표(grm_normalize_country, 055 → 057 → 215)에 9개 나라와 'Puerto Rico' 추가 — 표는 건드리지 않는다. 이 파일을 적용한 뒤에 빈칸 행을 채운다

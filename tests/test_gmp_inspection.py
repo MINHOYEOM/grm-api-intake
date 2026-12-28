@@ -784,6 +784,39 @@ class TestHwpxDeficiencyTable(unittest.TestCase):
         self.assertEqual(rows[0]["legal_basis"], "[별표 1의2] 제6.4호")
         self.assertEqual(rows[1]["summary"], "품질관리기록서에 근거자료 미첨부")
 
+    def _merged(self, rows, addressed=True):
+        """rows = 줄마다 (열, 걸친 줄 수, 글). 합쳐진 칸은 첫 줄에만 적힌다."""
+        import io
+        import zipfile
+        body = "".join("<hp:tr>" + "".join(
+            f"<hp:tc><hp:t>{text}</hp:t>" + (
+                f'<hp:cellAddr colAddr="{col}" rowAddr="{r}"/><hp:cellSpan colSpan="1" rowSpan="{span}"/>'
+                if addressed else "") + "</hp:tc>"
+            for col, span, text in row) + "</hp:tr>" for r, row in enumerate(rows))
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("Contents/section0.xml", f'<s xmlns:hp="h"><hp:tbl>{body}</hp:tbl></s>')
+        return g._extract_hwpx_deficiency_table(buf.getvalue())
+
+    def test_merged_cells_keep_every_value_in_its_column(self):
+        head = [(c, 1, t) for c, t in enumerate(self.HEADER)]
+        rows = self._merged([
+            head,
+            [(0, 3, "제조"), (1, 2, "기타"), (2, 1, "제1호"), (3, 1, "가"), (4, 1, "완료")],
+            [(2, 1, "제2호"), (3, 1, "나"), (4, 1, "완료")],
+            [(1, 1, "중요"), (2, 1, "제3호"), (3, 1, "다"), (4, 1, "완료")],
+            [(0, 1, ""), (1, 2, "-*"), (2, 1, "제4호"), (3, 1, "라"), (4, 1, "")],
+            [(0, 1, "시험실"), (2, 1, "제5호"), (3, 1, "마"), (4, 1, "")]])
+        self.assertEqual([[r[k] for k in g._DEFICIENCY_FIELDS] for r in rows], [
+            ["제조", "기타", "제1호", "가", "완료"], ["제조", "기타", "제2호", "나", "완료"],
+            ["제조", "중요", "제3호", "다", "완료"], ["", "-*", "제4호", "라", ""],
+            ["시험실", "", "제5호", "마", ""]])
+        self.assertEqual([r.get("merged_cells") for r in rows], [
+            None, {"area": "merged", "severity": "merged"}, {"area": "merged"}, None, None])
+        tall = self._merged([[(0, 2, "분야"), *head[1:]], [(c, 1, t) for c, t in enumerate("abcd", 1)]])
+        self.assertEqual([r["area"] for r in tall], [""])
+        self.assertEqual(len(self._merged([head, [(c, 1, "제조") for c in range(5)]], False)), 1)
+
     def test_non_deficiency_table_is_ignored(self):
         """제조소 현황 표 등은 헤더 토큰이 없어 채택되지 않는다(오탐 0 실측과 동형)."""
         data = _hwpx_bytes([[["제조소명", "소재지"], ["A사", "서울"]]])
@@ -1653,6 +1686,114 @@ class TestContinuedTable(unittest.TestCase):
         self.assertEqual(same["kind"], "same")
         more = raw_update.decide(g.SOURCE_MFDS, old, {"attachment_text": text, "gmp_deficiencies": today})
         self.assertEqual(more["merged"]["gmp_deficiencies"][0]["summary"], "세척 밸 리데이션을 할 것")
+
+    def _spans(self, pages, bar=None):
+        """pages = (y 시작, 줄마다 [(열, 걸친 줄 수, 글)], 옮긴 x). bar = (쪽, 줄, 열) 칸을 막대로 덮는다."""
+        import fitz
+        doc = fitz.open()
+        for number, (top, rows, *moved) in enumerate(pages):
+            page = doc.new_page()
+            xs = [x + sum(moved) for x in self.X]
+            for r, row in enumerate(rows):
+                for c, span, text in row:
+                    y = top + r * 26
+                    page.draw_rect(fitz.Rect(xs[c], y, xs[c + 1], y + 26 * span), width=0.7)
+                    page.insert_text((xs[c] + 3, y + 16), text, fontname="korea", fontsize=8)
+                    if bar == (number, r, c):
+                        page.draw_rect(fitz.Rect(xs[c] + 2, y + 18, xs[c + 1] - 2, y + 25),
+                                       color=(0, 0, 0), fill=(0, 0, 0))
+        rows = g._extract_deficiency_table(doc.tobytes(), "doc")
+        doc.close()
+        return [(r["area"], r["severity"], r.get("merged_cells")) for r in rows]
+
+    def _line(self, n, *front):
+        return [*front, (2, 1, f"제{n}호"), (3, 1, f"지적 {n}번"), (4, 1, "완료")]
+
+    def test_merged_cells_are_filled_and_blank_cells_stay_blank(self):
+        head = [(c, 1, t) for c, t in enumerate(self.KO)]
+        both = {"area": "merged", "severity": "merged"}
+        page = (400, [
+            head, self._line(1, (0, 2, "제조"), (1, 3, "기타")), self._line(2), self._line(3, (0, 1, "")),
+            self._line(4, (0, 2, "시험실"), (1, 2, "-*")), self._line(5)])
+        self.assertEqual(self._spans([page]), [
+            ("제조", "기타", None), ("제조", "기타", both), ("", "기타", {"severity": "merged"}),
+            ("시험실", "-*", None), ("시험실", "", {"area": "merged"})])
+        self.assertEqual(self._spans([page], bar=(0, 1, 0))[1], ("", "기타", {"severity": "merged"}))
+
+    def test_area_carries_to_the_first_row_of_the_next_page_only(self):
+        head = [(c, 1, t) for c, t in enumerate(self.KO)]
+        first = (400, [head, self._line(1, (0, 1, "제조"), (1, 1, "기타"))])
+        rest = [self._line(2, (0, 2, ""), (1, 1, "기타")), self._line(3, (1, 1, "중요")),
+                self._line(4, (0, 1, ""), (1, 1, "기타"))]
+        prev = {"area": "prev_page"}
+        want = [("제조", "기타", None), ("제조", "기타", prev), ("제조", "중요", prev), ("", "기타", None)]
+        self.assertEqual(self._spans([first, (60, rest)]), want)
+        self.assertEqual(self._spans([first, (60, [head, *rest])]), want)
+        self.assertEqual(self._spans([first, (60, [head, *rest], 10)])[1], ("", "기타", None))
+        self.assertEqual(self._spans([first, (60, rest)], bar=(0, 1, 3))[0], ("", "기타", None))
+        blank = self._line(2, (0, 1, "시험실"), (1, 1, ""))
+        self.assertEqual(self._spans([first, (60, [blank, self._line(3, (0, 1, "제조"), (1, 1, "기타"))])])[1],
+                         ("시험실", "", None))
+        self.assertEqual(self._spans([first, (60, [head, self._line(2, (0, 1, ""), (1, 1, ""))])])[1],
+                         ("", "", None))
+        self.assertEqual(self._spans([first, (60, []), (60, [head, *rest])])[1], ("", "기타", None))
+
+    def test_merged_grade_cell_that_crosses_the_page(self):
+        """합쳐진 중대도 칸이 쪽을 넘어와도 지적이 빠지거나 앞 지적에 붙지 않는다. 중대도는 짐작하지 않는다."""
+        ko = [(c, 1, t) for c, t in enumerate(self.KO)]
+
+        def line(n, *front, basis=None):
+            return [*front, (2, 1, f"별표 {n}" if basis is None else basis), (3, 1, f"지적 {n}번"), (4, 1, "완료")]
+        first = (400, [ko, line(1, (0, 1, "제조"), (1, 1, "기타"))])
+        prev = {"area": "prev_page"}
+        new = [line(2, (0, 1, "시험실"), (1, 2, "")), line(3, (0, 1, "원자재"))]
+        self.assertEqual(self._spans([first, (60, new)])[1:], [("시험실", "", None), ("원자재", "", None)])
+        self.assertEqual(len(self._spans([first, (60, [new[0], line(3, (0, 1, "원자재"), basis="없음")])])), 1)
+        self.assertEqual(len(self._spans([first, (60, [new[0], line(3, (0, 1, "원자재"), (1, 1, "합계"))])])), 1)
+        tail = line("끝", (0, 2, ""), (1, 2, ""), basis="")
+        self.assertEqual(self._spans([first, (60, [tail, line(2)])]),
+                         [("제조", "기타", None), ("제조", "", prev)])
+        self.assertEqual(self._spans([first, (60, [tail, line("또", basis="")])]), [("제조", "기타", None)])
+        # 첫 줄은 근거까지 두 쪽에 걸쳐 갈릴 수 있어 앞 지적에 잇는다.
+        split = [(0, 1, ""), (1, 1, ""), (2, 1, "제2호"), (3, 1, "할 것"), (4, 1, "")]
+        self.assertEqual(self._spans([first, (60, [split])]), [("제조", "기타", None)])
+
+    def test_only_a_cell_that_reaches_the_row_is_copied(self):
+        import fitz
+
+        def fill(cells, texts, **more):
+            rows = [_StubRow(c) for c in cells]
+            for n, row in enumerate(rows):
+                row.bbox = (0, n * 10, 20, n * 10 + 10)
+            texts = [list(t) for t in texts]
+            marks, start = more.pop("marks", []), more.pop("start", 0)
+            made = g._fill_merged_cells(_StubTable(rows, (0, 0, 20, len(rows) * 10)), texts,
+                                        {"area": 0, "severity": 1}, (0., 10., 20.), 0, marks,
+                                        more.pop("above", ""), start)
+            return texts, made
+        tall, short, sev = (0, 0, 10, 20), (0, 0, 10, 10), [(10, 0, 20, 10), (10, 10, 20, 20)]
+        texts = [["제조", "기타"], [None, "기타"]]
+        filled = [["제조", "기타"], ["제조", "기타"]]
+        self.assertEqual(fill([[tall, sev[0]], [None, sev[1]]], texts), (filled, {1: {"area": "merged"}}))
+        self.assertEqual(fill([[short, sev[0]], [None, sev[1]]], texts), (texts, {}))
+        self.assertEqual(fill([[tall, sev[0]], [None, sev[1]]], texts, marks=[fitz.Rect(1, 12, 9, 18)]),
+                         (texts, {}))
+        self.assertEqual(fill([[tall, sev[0]], [None, sev[1]]], texts, start=2), (texts, {}))
+        hollow = [["시험실", ""], ["시험실", None]]
+        self.assertEqual(fill([[short, (10, 0, 20, 20)], [(0, 10, 10, 20), None]], hollow, above="제조"),
+                         (hollow, {}))
+        for text, value in (("시설\n장비", "시설 장비"), ("-*", ""), ("**", ""), ("시험" + "0" * 12, ""), (None, "")):
+            self.assertEqual(g._merged_value(text), value)
+
+    def test_stored_rows_survive_merged_cell_values(self):
+        def row(*cells, **extra):
+            return {**dict(zip(g._DEFICIENCY_FIELDS, cells)), **extra}
+        stored = [row("", "기타", "제1호", "가", "완료"), row("기타", "제2호", "나", "완료", "")]
+        today = [row("제조", "기타", "제1호", "가", "완료", merged_cells={"area": "merged"}),
+                 row("제조", "기타", "제2호", "나", "완료", merged_cells={"area": "merged"}),
+                 row("제조", "기타", "제3호", "다", "완료", merged_cells={"area": "merged"})]
+        self.assertEqual(g.keep_stored_wording(stored, today), [*stored, today[2]])
+        self.assertEqual(g.keep_stored_wording([row("시험실", "기타", "제3호", "다", "완료")], today[2:]), today[2:])
 
     def test_partly_hidden_row_on_a_page_without_header(self):
         import fitz

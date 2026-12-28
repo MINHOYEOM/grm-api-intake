@@ -157,6 +157,8 @@ _DEFICIENCY_COLUMN_TOKENS = {
     "followup": ("비고", "후속", "조치"),
 }
 _DEFICIENCY_FIELDS = ("area", "severity", "legal_basis", "summary", "followup")
+# 여러 줄에 걸쳐 합쳐진 칸의 값을 아랫줄에도 적는 열. 채운 칸은 `merged_cells` 에 출처를 남긴다.
+_MERGED_FIELDS = ("area", "severity")
 _DEFICIENCY_TABLE_MAX_ROWS = 200  # 폭주 방어(정상 최대 수십 행)
 # 지적 표로 채택하려면 서로 다른 열이 최소 이만큼 매핑돼야 한다(붕괴 colmap 가드).
 _DEFICIENCY_MIN_COLUMNS = 3
@@ -803,6 +805,7 @@ def _normalize_deficiency_table(
     *,
     redacted_rows: frozenset[int] = frozenset(),
     hidden_items: dict[int, int] | None = None,
+    merged_cells: dict[int, dict[str, str]] | None = None,
 ) -> list[dict[str, Any]]:
     """`Table.extract()` 표(행=셀 리스트)를 지적사항 dict 목록으로 정규화(순수·결정론).
 
@@ -816,7 +819,7 @@ def _normalize_deficiency_table(
     함께 걸러 낸다. 두 가드 모두 **행을 통째로 버린다**(근거는 상단 상수 블록 주석).
 
     `hidden_items` = 일부 항목만 통째로 가려진 행의 가려진 항목 수. 그 행에만 같은 이름의
-    키로 남긴다.
+    키로 남긴다. `merged_cells` = 합쳐진 칸에서 값을 옮겨 온 열과 출처(`_fill_merged_cells`).
     """
     if not rows:
         return []
@@ -845,6 +848,8 @@ def _normalize_deficiency_table(
             continue
         if hidden_items and row_index in hidden_items:
             rec["hidden_items"] = hidden_items[row_index]
+        if merged_cells and row_index in merged_cells:
+            rec["merged_cells"] = merged_cells[row_index]
         out.append(rec)
         if len(out) >= _DEFICIENCY_TABLE_MAX_ROWS:
             break
@@ -930,6 +935,7 @@ class _CarriedTable:
     last_kept: bool = False
     last_ends_hidden: bool = False   # 마지막 줄이 가려진 항목으로 끝났는가
     last_open: bool = False          # 마지막 글줄이 낱말 중간에서 끝났을 수 있는가
+    last_area: str = ""              # 마지막 줄의 분야 — 다음 쪽 첫 줄의 빈 분야 칸이 물려받는다
 
 
 def _table_column_edges(table: Any) -> tuple[float, ...]:
@@ -975,6 +981,55 @@ def _is_split_word(left: str, right: str) -> bool:
     if head + tail in words:
         return known < 2
     return known == 0 and min(len(head), len(tail)) == 1 and not {head, tail} & _ONE_LETTER_WORDS
+
+
+def _merged_value(text: str | None) -> str:
+    """합쳐진 칸에서 옮겨 적어도 되는 값. 기호('-*'·'**')나 가려진 값은 옮기지 않는다."""
+    value = _clean_deficiency_cell(text)
+    return value if re.search(r"[가-힣]", value) and not _is_zero_masked(value) else ""
+
+
+def _fill_merged_cells(
+    table: Any, rows: list[list[str | None]], colmap: dict[str, int | None],
+    edges: tuple[float, ...], first: int, marks: list[Any], above_area: str = "", start: int = 0,
+) -> dict[int, dict[str, str]]:
+    """합쳐진 분야·중대도 칸의 값을 그 칸이 걸친 아랫줄에 적는다(`rows` 를 고친다).
+
+    {줄: {열: 출처}} 를 돌려준다. 출처 `merged` = 같은 쪽에서 칸이 실제로 이 줄까지 걸쳐 있다.
+    `prev_page` = 쪽의 첫 줄이고 분야만 비었다 — 앞 쪽 마지막 줄의 분야(`above_area`)를 잇는다.
+    제 칸이 따로 있는데 빈 줄은 원문이 빈칸이므로 그대로 둔다. 중대도는 쪽을 넘겨 잇지 않는다.
+    `marks` = 막대와 가려진 단어의 자리. 거기에 닿은 칸의 값은 옮기지 않는다. `start` 앞의 줄은
+    앞 쪽 지적의 뒷부분이라 채우지 않는다.
+    """
+    filled: dict[int, dict[str, str]] = {}
+    if len(rows) != len(table.rows):
+        return filled
+    import fitz  # type: ignore[import-not-found]
+    before = [list(row) for row in rows]
+    def blank(index: int, column: int | None) -> bool:
+        return column is None or not _clean_deficiency_cell(before[index][column])
+    for name in _MERGED_FIELDS:
+        column = colmap.get(name)
+        if column is None or column + 1 >= len(edges):
+            continue
+        middle = (edges[column] + edges[column + 1]) / 2
+        for index in range(max(first, start), len(rows)):
+            if not blank(index, column):
+                continue
+            y = (table.rows[index].bbox[1] + table.rows[index].bbox[3]) / 2
+            source, cell = next(
+                ((i, c) for i in range(index, first - 1, -1) for c in table.rows[i].cells
+                 if c and c[0] <= middle <= c[2] and c[1] <= y <= c[3]), (None, None))
+            if source is None or any(_bar_touches(mark, fitz.Rect(cell)) for mark in marks):
+                continue
+            value, origin = _merged_value(before[source][column]), "merged"
+            if (not value and name == "area" and source == first and blank(first, column)
+                    and (index > first or not blank(first, colmap.get("severity")))):
+                value, origin = above_area, "prev_page"
+            if value:
+                rows[index][column] = value
+                filled.setdefault(index, {})[name] = origin
+    return filled
 
 
 def _join_split_words(
@@ -1039,19 +1094,26 @@ def keep_stored_wording(stored: Any, today: Any) -> Any:
     """저장된 지적 줄과 **빈칸만** 다른 오늘 줄은 저장된 글을 그대로 둔다. 순수 함수.
 
     지적 번호가 문장으로 정해지므로, 우리 쪽 빈칸 처리가 바뀌었다고 이미 공개된 글과 번호가
-    바뀌면 안 된다. 글자가 다르거나 새로 읽은 줄은 오늘 글을 쓴다.
+    바뀌면 안 된다. 글자가 다르거나 새로 읽은 줄은 오늘 글을 쓴다. 합쳐진 칸에서 옮겨 온 값
+    (`merged_cells`)만 다른 줄도 저장된 글을 둔다 — 그 값도 지적 문장에 들어간다. 칸이 밀려 저장된
+    줄도 알아보도록 칸을 나누지 않고 이어 붙인 글로 견준다. 저장된 줄을 바로잡는 일은 따로 한다.
     """
     if not isinstance(stored, list) or not isinstance(today, list):
         return today
-    def compact(row: dict[str, Any]) -> tuple[str, ...]:
-        return tuple(re.sub(r"\s+", "", str(row.get(k) or "")) for k in _DEFICIENCY_FIELDS)
-    known: dict[tuple[str, ...], list[dict[str, Any]]] = {}
+    def compact(row: dict[str, Any], skip: Any = ()) -> str:
+        return re.sub(r"\s+", "", "".join(
+            str(row.get(k) or "") for k in _DEFICIENCY_FIELDS if k not in skip))
+    known: dict[str, list[dict[str, Any]]] = {}
     for row in stored:
         if isinstance(row, dict):
             known.setdefault(compact(row), []).append(row)
     out = []
     for row in today:
         old = known.get(compact(row)) if isinstance(row, dict) else None
+        if old is None and isinstance(row, dict) and row.get("merged_cells"):
+            old = known.get(compact(row, row["merged_cells"]))
+            if old:
+                row = {k: v for k, v in row.items() if k != "merged_cells"}
         out.append({**row, **{k: old[0][k] for k in _DEFICIENCY_FIELDS if k in old[0]}} if old else row)
         if old and len(old) > 1:
             old.pop(0)
@@ -1088,7 +1150,9 @@ def _continues_table(
 
     `rows` 는 앞 표의 열에 맞춘 줄이다(`_fit_carried_columns`, 안 맞으면 None). 쪽이 바로
     이어지고(사이에 다른 표가 끼면 호출부가 `carried` 를 비운다), 중대도 칸에
-    중대·중요·기타가 있어야 한다(갈린 뒷부분만 넘어온 표는 예외). 하나라도 어긋나면 다른 표로 보고 물려주지 않는다.
+    중대·중요·기타가 있어야 한다. 예외는 둘이다: 갈린 뒷부분만 넘어온 표, 그리고 합쳐진 중대도 칸이
+    쪽을 넘어와 그 칸이 통째로 빈 표(모든 줄의 근거에 '별표'가 있을 때만). 하나라도 어긋나면 다른
+    표로 보고 물려주지 않는다.
     """
     if carried is None or page_no != carried.page + 1 or not rows:
         return False
@@ -1097,13 +1161,56 @@ def _continues_table(
         return False
     if any(_clean_deficiency_cell(row[severity]) in _DEFICIENCY_SEVERITIES for row in rows):
         return True
+    basis = carried.colmap.get("legal_basis")
+    if basis is not None and all(not _clean_deficiency_cell(row[severity])
+                                 and "별표" in _clean_deficiency_cell(row[basis]) for row in rows):
+        return True
     return all(_is_split_row(row, carried.colmap) for row in rows)
+
+
+def _tail_row_count(rows: list[list[str | None]], colmap: dict[str, int | None]) -> int:
+    """이어진 쪽 첫머리에서 앞 지적의 뒷부분인 줄 수.
+
+    둘째 줄부터는 근거와 지적이 모두 적혀 있으면 새 지적이다 — 합쳐진 분야·중대도 칸이 쪽을
+    넘어오면 그 두 칸은 새 지적에서도 비어 있다.
+    """
+    needed = [colmap[name] for name in ("legal_basis", "summary") if colmap.get(name) is not None]
+    return next((i for i, row in enumerate(rows) if not _is_split_row(row, colmap)
+                 or (i and all(_clean_deficiency_cell(row[c]) for c in needed))), len(rows))
 
 
 def _is_split_row(row: list[str | None], colmap: dict[str, int | None]) -> bool:
     """쪽 경계에서 갈린 지적의 뒷부분인가 — 이어진 쪽의 첫 줄에 분야와 중대도가 모두 없다."""
     return not any(_clean_deficiency_cell(row[index])
                    for index in (colmap.get("area"), colmap.get("severity")) if index is not None)
+
+
+def _hwpx_grid(tbl: Any) -> tuple[list[list[str]], dict[tuple[int, int], int]]:
+    """HWPX 표 → (열 자리를 맞춘 줄들, {(줄, 열): 그 자리까지 걸친 칸이 시작한 줄}).
+
+    위아래로 합쳐진 칸은 첫 줄에만 적혀 있어, 칸을 차례로 읽으면 아랫줄 값이 왼쪽으로 밀린다.
+    칸마다 적힌 자리(`cellAddr`·`cellSpan`)로 놓는다. 자리가 없는 표는 적힌 차례대로 읽는다.
+    """
+    def kind(e: Any) -> str:
+        return e.tag.rsplit("}", 1)[-1]
+    lines = [[tc for tc in tr if kind(tc) == "tc"] for tr in tbl if kind(tr) == "tr"]
+    def text(tc: Any) -> str:
+        return " ".join(e.text for e in tc.iter() if kind(e) == "t" and e.text).strip()
+    placed: dict[tuple[int, int], str] = {}
+    spans: dict[tuple[int, int], int] = {}
+    try:
+        for tc in (tc for line in lines for tc in line):
+            at = next(e for e in tc if kind(e) == "cellAddr")
+            size = next(e for e in tc if kind(e) == "cellSpan")
+            row, col = int(at.get("rowAddr")), int(at.get("colAddr"))
+            placed[row, col] = text(tc)
+            for below in range(row + 1, row + int(size.get("rowSpan"))):
+                spans[below, col] = row
+    except (StopIteration, TypeError, ValueError):
+        return [[text(tc) for tc in line] for line in lines], {}
+    width = max((col for _row, col in placed), default=-1) + 1
+    height = max([len(lines), *(row + 1 for row, _col in (*placed, *spans))])
+    return [[placed.get((r, c), "") for c in range(width)] for r in range(height)], spans
 
 
 def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
@@ -1126,7 +1233,7 @@ def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
     도형이 없다는 뜻은 아니다 — hwpx 셀 위에 도형을 덧그린 문서가 나오면 이 경로에도
     같은 계열의 가드가 필요해진다(현재 16문서 전건에서는 미관측).
     """
-    tables: list[list[list[str]]] = []
+    tables: list[tuple[list[list[str]], dict[tuple[int, int], int]]] = []
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
             names = sorted(
@@ -1142,22 +1249,23 @@ def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
                 for tbl in root.iter():
                     if tbl.tag.rsplit("}", 1)[-1] != "tbl":
                         continue
-                    rows: list[list[str]] = []
-                    for tr in tbl:
-                        if tr.tag.rsplit("}", 1)[-1] != "tr":
-                            continue
-                        rows.append([
-                            " ".join(e.text for e in tc.iter()
-                                     if e.tag.rsplit("}", 1)[-1] == "t" and e.text).strip()
-                            for tc in tr if tc.tag.rsplit("}", 1)[-1] == "tc"
-                        ])
+                    rows, spans = _hwpx_grid(tbl)
                     if rows:
-                        tables.append(rows)
+                        tables.append((rows, spans))
     except (zipfile.BadZipFile, Exception):        # noqa: B014 — 첨부 붕괴는 degrade
         return []
     out: list[dict[str, str]] = []
-    for rows in tables:
-        out.extend(_normalize_deficiency_table(rows))
+    for rows, spans in tables:
+        header_idx, colmap = _match_deficiency_header(rows)
+        filled: dict[int, dict[str, str]] = {}
+        for name in _MERGED_FIELDS if header_idx is not None else ():
+            column = colmap.get(name)
+            for (row, col), source in spans.items():
+                value = _merged_value(rows[source][col]) if col == column and source > header_idx else ""
+                if value:
+                    rows[row][col] = value
+                    filled.setdefault(row, {})[name] = "merged"
+        out.extend(_normalize_deficiency_table(rows, merged_cells=filled))
     return out
 
 
@@ -1247,8 +1355,16 @@ def _extract_deficiency_table(
                     (colmap, edges) if header_idx is not None else
                     (carried.colmap, carried.edges) if carried else ({}, ()))
                 lead = 0
+                marks = [*bars, *covered]
+                above = carried.last_area if carried and carried.page + 1 == page_no else ""
                 if header_idx is not None:
+                    if not (carried and len(edges) == len(carried.edges) and all(
+                            abs(a - b) <= _CARRIED_EDGE_TOLERANCE_PT
+                            for a, b in zip(edges, carried.edges))):
+                        above = ""
                     carried = _CarriedTable(extracted[header_idx], colmap, edges, page_no)
+                    filled = _fill_merged_cells(
+                        table, extracted, colmap, edges, header_idx + 1, marks, above)
                     last_open = _join_split_words(page, table, extracted, colmap.get("summary"), edges)
                 elif _continues_table(carried, page_no, fitted := (
                         _fit_carried_columns(extracted, edges, carried.edges)
@@ -1256,8 +1372,9 @@ def _extract_deficiency_table(
                     extracted = fitted
                     last_open = _join_split_words(
                         page, table, extracted, carried.colmap.get("summary"), carried.edges)
-                    lead = next((i for i, row in enumerate(extracted)
-                                 if not _is_split_row(row, carried.colmap)), len(extracted))
+                    lead = _tail_row_count(extracted, carried.colmap)
+                    filled = _fill_merged_cells(
+                        table, extracted, carried.colmap, carried.edges, 0, marks, above, lead)
                     # 첫머리의 `lead` 줄은 앞 쪽 마지막 지적의 뒷부분이다. 앞뒤 어느 한쪽이라도
                     # 가려졌으면 둘 다 버린다 — 남은 반쪽만 실으면 온전한 지적처럼 읽힌다.
                     for index in range(lead if carried.last_kept else 0):
@@ -1284,6 +1401,7 @@ def _extract_deficiency_table(
                     redacted = frozenset(i + 1 for i in redacted)
                     whole = [i + 1 for i in whole]
                     partial = {i + 1: v for i, v in partial.items()}
+                    filled = {i - lead + 1: v for i, v in filled.items() if i >= lead}
                     header_idx = 0
                     carried.page = page_no
                 else:
@@ -1298,13 +1416,18 @@ def _extract_deficiency_table(
                 whole = [i for i in whole if i not in partial]
                 rows = _normalize_deficiency_table(
                     extracted, redacted_rows=redacted,
-                    hidden_items={i: count for i, (count, _end) in partial.items()})
+                    hidden_items={i: count for i, (count, _end) in partial.items()},
+                    merged_cells=filled)
                 out.extend(rows)
                 unlocated_tables += not located
                 guarded_rows += sum(i > header_idx for i in whole) + sum(
                     any(_is_zero_masked(cell) for cell in row)
                     for i, row in enumerate(extracted) if i > header_idx and i not in redacted)
                 if len(extracted) > 1:
+                    area = carried.colmap.get("area")
+                    last = len(extracted) - 1
+                    carried.last_area = ("" if area is None or last in redacted
+                                         else _merged_value(extracted[last][area]))
                     carried.last_kept = len(rows) > len(_normalize_deficiency_table(
                         extracted[:-1], redacted_rows=redacted))
                     carried.last_ends_hidden = partial.get(len(extracted) - 1, (0, False))[1]

@@ -220,6 +220,19 @@ set role authenticated;
 select public.t_is(public.member_alert_status() #>> '{lost,0,items,0,title}', '제목 fresh', 'title of a recall or action');
 reset role;
 
+-- 연결 뒤 실행과 예비 실행이 같은 날 모두 돌 때: 둘째는 줄을 잡지 못한다(발송 코드의 claim 과 같은 두 문장). 확실히 못 보낸 줄만 다시 잡는다.
+create temp table claim_log (n integer);
+grant all on claim_log to service_role;
+set role service_role;
+with w as (insert into public.member_alert_mail (user_id, day, status, keys, counts, items)
+  values (:'b', '2027-01-05', 'sending', array['x|new'], '{}', '[]') on conflict do nothing returning 1) insert into claim_log select count(*) from w;
+with w as (insert into public.member_alert_mail (user_id, day, status, keys, counts, items)
+  values (:'b', '2027-01-05', 'sending', array['y|new'], '{}', '[]') on conflict do nothing returning 1) insert into claim_log select count(*) from w;
+with w as (update public.member_alert_mail set status = 'sending' where user_id = :'b' and day = '2027-01-05' and status = 'failed' returning 1) insert into claim_log select count(*) from w;
+select public.t_is((select array_agg(n order by ctid) from claim_log), array[1, 0, 0], 'second run of the day cannot claim');
+select public.t_is((select keys from public.member_alert_mail where user_id = :'b' and day = '2027-01-05'), array['x|new'], 'first claim is kept');
+reset role;
+
 -- 9. 되돌리기 뒤에도 221 의 지우기가 돈다
 \i :down
 select public.t_is(to_regclass('public.member_alert_mail') is null and to_regclass('public.member_alert_pref') is null, true, 'rollback');

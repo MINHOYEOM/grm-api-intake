@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T03:49:55Z",
+ "generated_at": "2026-12-28T05:02:51Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 52225359748,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-28T04:36:18Z",
+    "updatedAt": "2026-12-28T04:36:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52225359748"
+   },
+   {
     "databaseId": 52214105277,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52206519799"
-   },
-   {
-    "databaseId": 52201396878,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-28T01:19:36Z",
-    "updatedAt": "2026-12-28T01:20:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52201396878"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52227668257,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T04:55:31Z",
+    "updatedAt": "2026-12-28T05:01:39Z",
+    "headBranch": "main",
+    "displayTitle": "fix: 편집팀 중간 저장 승인 대기 제거, 메일 발송 응답 끊김 때 상태 조회 (#2782)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52227668257"
+   },
+   {
+    "databaseId": 52225264149,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T04:35:31Z",
+    "updatedAt": "2026-12-28T04:41:31Z",
+    "headBranch": "claude/editorial-save-no-approval",
+    "displayTitle": "편집팀 중간 저장 승인 대기 제거 · 메일 발송 응답 끊김 때 상태 조회",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52225264149"
+   },
+   {
     "databaseId": 52218535814,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "publish(web): 2026-12-28 주간 브리프 (자동 조립) (#2779)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52216130455"
-   },
-   {
-    "databaseId": 52214380664,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T03:06:48Z",
-    "updatedAt": "2026-12-28T03:16:28Z",
-    "headBranch": "publish/brief-2026-12-28",
-    "displayTitle": "publish(web): 2026-12-28 주간 브리프",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52214380664"
-   },
-   {
-    "databaseId": 52213173583,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T02:56:51Z",
-    "updatedAt": "2026-12-28T03:03:16Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-12-28 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52213173583"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52228390129,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T05:01:40Z",
+    "updatedAt": "2026-12-28T05:02:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52228390129"
+   },
+   {
     "databaseId": 52219565771,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52185791607"
-   },
-   {
-    "databaseId": 52130634049,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T15:31:26Z",
-    "updatedAt": "2026-12-27T15:31:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52130634049"
    }
   ],
   "grm-findings-translate-apply.yml": [

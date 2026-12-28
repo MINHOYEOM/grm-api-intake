@@ -220,13 +220,54 @@ class ReevalNameLinks(unittest.TestCase):
             {"item_seq": "3", "item_name": "가상주3mg", "entp_name": "가상제약(주)", "cancel_name": "정상"}]
         got = sv.reeval_name_links(permits, doc)
         self.assertEqual(list(got), ["n1"])
-        self.assertEqual(got["n1"], {"items": 5, "linked": 2, "linked_active": 1, "name_only": 2, "none": 1})
+        self.assertEqual(got["n1"], {"items": 5, "linked": 2, "linked_active": 1, "name_only": 2, "none": 1,
+                                     "unlinked_rows": ["#3", "#4", "#5"]})
+
+    def test_match_fields_are_the_keys(self):
+        # 허가 화면 표기(match_*)가 있으면 그것으로 잇는다 — 공고 글자로는 이어지지 않는 줄
+        doc = {"notices": [{"id": "n1", "match": "name_and_firm", "items": [
+            {"no": 1, "group": "가상A", "item_name": "가상주(가상원)", "entp_name": "가상제약(주)", "match_item_name": "가상주(가상1)"},
+            {"no": 2, "group": "가상A", "item_name": "가상정", "entp_name": "옛가상(주)", "match_entp_name": "새가상(주)"},
+            {"no": 3, "group": "가상A", "item_name": "가상환", "entp_name": "가상제약(주)"}]}]}
+        permits = [
+            {"item_seq": "1", "item_name": "가상주(가상1)", "entp_name": "가상제약(주)", "cancel_name": "정상"},
+            {"item_seq": "2", "item_name": "가상정", "entp_name": "새가상(주)", "cancel_name": "정상"}]
+        self.assertEqual(sv.reeval_name_links(permits, doc)["n1"],
+                         {"items": 3, "linked": 2, "linked_active": 2, "name_only": 0, "none": 1, "unlinked_rows": ["가상A#3"]})
+
+    def test_all_68_rows_link_when_permits_carry_their_keys(self):
+        # 정본 68줄: 줄마다 잇기 열쇠와 같은 허가가 있으면 모두 이어진다(491 의 취하 둘은 유효에서 빠진다)
+        doc = sv.rv.load()
+        permits = []
+        for n in doc["notices"]:
+            if n["match"] != "name_and_firm":
+                continue
+            for it in n["items"]:
+                firm = it.get("match_entp_name") or it.get("entp_name")
+                if not firm:
+                    continue
+                gone = n["id"] == "2026-491" and it.get("group") == "싸이모신알파1" and it["no"] in (11, 20)
+                permits.append({"item_seq": str(len(permits) + 1), "item_name": it.get("match_item_name") or it["item_name"],
+                                "entp_name": firm, "cancel_name": "취하" if gone else "정상"})
+        got = sv.reeval_name_links(permits, doc)
+        self.assertEqual(sum(v["linked"] for v in got.values()) + sum(v["name_only"] + v["none"] for v in got.values()), 68)
+        blank = sum(1 for n in doc["notices"] if n["match"] == "name_and_firm"
+                    for it in n["items"] if not (it.get("match_entp_name") or it.get("entp_name")))
+        self.assertEqual(sum(v["linked"] for v in got.values()), 68 - blank)
+        self.assertEqual(sum(v["linked_active"] for v in got.values()), 66 - blank)
 
     def test_real_notices_are_counted_and_only_numbers_leave(self):
         got = sv.reeval_name_links([], sv.rv.load())
         self.assertEqual(sorted(got), ["2026-491", "2026-494", "2026-526"])
         self.assertEqual(sum(v["items"] for v in got.values()), 68)
-        self.assertTrue(all(isinstance(x, int) for v in got.values() for x in v.values()))
+        self.assertTrue(all(isinstance(x, int) for v in got.values() for k, x in v.items() if k != "unlinked_rows"))
+        # 줄 번호는 '성분 묶음#번호' 만 — 제품명·업체명은 나가지 않는다
+        names = {w for n in sv.rv.load()["notices"] for it in n["items"]
+                 for w in (it.get("item_name"), it.get("entp_name"), it.get("match_item_name"), it.get("match_entp_name")) if w}
+        for v in got.values():
+            for r in v["unlinked_rows"]:
+                self.assertRegex(r, r"^[^#]*#\d+$")
+                self.assertNotIn(r.split("#")[0], names)
 
 
 class NeverWrites(unittest.TestCase):

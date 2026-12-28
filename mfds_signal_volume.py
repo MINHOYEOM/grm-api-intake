@@ -357,11 +357,13 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     return out
 
 
-def reeval_name_links(permits: Iterable[dict[str, Any]], doc: dict[str, Any]) -> dict[str, dict[str, int]]:
+def reeval_name_links(permits: Iterable[dict[str, Any]], doc: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """이름·업체로 잇는 재평가 공고(224 와 같은 열쇠: rv.name_key·rv.entp_key)의 대상 줄이 허가 자료와 몇 개 이어지나.
 
     공고마다 숫자만: items(대상 줄), linked(같은 이름·같은 업체 허가가 있음), linked_active(그중 정상 허가),
     name_only(이름은 있는데 업체가 다르거나 원문 업체명이 빔), none(같은 이름 허가 없음). 이름·업체·코드는 돌려주지 않는다.
+    unlinked_rows: 안 이어진 줄의 공고 번호('성분 묶음#번호', 묶음이 없으면 '#번호') — 새 공고 줄이 안 이어지면 드러나게.
+    잇기 열쇠는 224 와 같이 match_item_name·match_entp_name(허가 화면 표기)이 있으면 그것을 먼저 쓴다.
     """
     pairs: dict[tuple[str, str], bool] = {}
     names: set[str] = set()
@@ -376,18 +378,20 @@ def reeval_name_links(permits: Iterable[dict[str, Any]], doc: dict[str, Any]) ->
     for n in doc.get("notices", []):
         if n.get("match") != "name_and_firm":
             continue
-        c = {"items": 0, "linked": 0, "linked_active": 0, "name_only": 0, "none": 0}
+        c: dict[str, Any] = {"items": 0, "linked": 0, "linked_active": 0, "name_only": 0, "none": 0}
+        rows: list[str] = []
         for it in n.get("items", []):
             c["items"] += 1
-            nk = rv.name_key(it.get("item_name"))
-            k = (nk, rv.entp_key(it.get("entp_name"))) if it.get("entp_name") else None
+            nk = rv.name_key(it.get("match_item_name") or it.get("item_name"))
+            firm = it.get("match_entp_name") or it.get("entp_name")
+            k = (nk, rv.entp_key(firm)) if firm else None
             if k is not None and k in pairs:
                 c["linked"] += 1
                 c["linked_active"] += pairs[k]
-            elif nk in names:
-                c["name_only"] += 1
-            else:
-                c["none"] += 1
+                continue
+            c["name_only" if nk in names else "none"] += 1
+            rows.append(f"{it.get('group') or ''}#{it.get('no')}")
+        c["unlinked_rows"] = rows
         out[n["id"]] = c
     return out
 

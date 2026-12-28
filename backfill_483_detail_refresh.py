@@ -590,7 +590,7 @@ def run(
                 continue
             report.from_pdf += 1
         try:
-            new = c._extract_483_observations_from_text(text, _hints(raw))
+            new = c.extract_483_observations_for(bool(raw.get("fda_483_page_seam")), text, _hints(raw))
         except Exception as exc:  # noqa: BLE001
             report.failed += 1
             report.errors.append(f"{doc}: extract_raised:{type(exc).__name__}")

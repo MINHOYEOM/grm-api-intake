@@ -808,6 +808,8 @@ def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
     #   접기 판정이 "결정론 상세도 심층분석도 없음"이므로, 원문 재추출로 관찰이 되살아나는
     #   카드를 접은 **뒤에** 주입하면 그 카드는 이미 사라진 뒤다 — 실제로 관찰이 있는 483 이
     #   "스캔·비공개" 목록으로 접혀 나갔다(전수 점검 실측 2건).
+    if not deep_deltas:
+        _refresh_483_observations({"cards": adopted_cards}, {}, report)   # 다시 뽑을 원문이 없어도 표지는 뗀다
     if deep_deltas:
         # ★ 번역(observations_ko) 병합 **전에** 483 관찰을 원문에서 재추출한다 — 순서 불가침.
         #   병합이 number 를 키로 쓰므로, 스캐폴드의 관찰 번호가 틀린 채로 병합하면 번역이
@@ -1052,6 +1054,7 @@ def _refresh_483_observations(out: dict[str, Any], deep_deltas: dict[str, Any],
 
     for card in out.get("cards", []):
         dd = card.get("deterministic_detail")
+        page_seam = bool(isinstance(dd, dict) and dd.pop("page_seam", False))   # 발행본에는 싣지 않는다
         if isinstance(dd, dict):
             if dd.get("type") != "fda_483_observations":
                 continue                  # 다른 결정론 블록 보유 — 덮어쓰지 않는다
@@ -1062,7 +1065,7 @@ def _refresh_483_observations(out: dict[str, Any], deep_deltas: dict[str, Any],
         if not (isinstance(source_text, str) and source_text.strip()):
             continue
         seen: list[str] = []
-        fresh = _f._extract_483_observations_from_text(source_text, seen=seen)
+        fresh = _f.extract_483_observations_for(page_seam, source_text, seen=seen)
         if not fresh:
             continue                      # degrade — 기존 관찰 유지
         # [2026-11-23] 건수는 rows 길이가 아니라 원문 번호 표제에서 센다(fda483_observation_count

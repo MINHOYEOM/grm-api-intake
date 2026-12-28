@@ -819,7 +819,7 @@
           var soft = (o.soft || []).filter(function (g) { return findMarks(near, [g]).length; }).length;
           // 낱말끼리 가까울수록, 한 낱말이면 글 앞쪽에 나올수록 먼저.
           var far = o.groups.length === 1 ? Math.min(3, Math.floor(t.at / 70)) : t.n < 2 ? 0 : t.gap <= 12 ? 0 : t.gap <= 40 ? 3 : t.gap <= 90 ? 5 : 7;
-          return { x: x, i: k, s: rough(body) * 2 + (ASK.test(near) ? 5 : 0) - t.n * 8 - soft * 3 + far - (o.typed && findMarks(body, [o.typed]).length ? (o.groups.length > 1 ? 6 : 2) : 0), t: near };
+          return { x: x, i: k, s: rough(body) * 2 + (listy(near) ? 7 : 0) + (ASK.test(near) ? 5 : 0) - t.n * 8 - soft * 3 + far - (o.typed && findMarks(body, [o.typed]).length ? (o.groups.length > 1 ? 6 : 2) : 0), t: near };
         }).sort(function (a, b) { return a.s - b.s || a.i - b.i; }).map(function (y) {   // 같은 글이 여러 문서에 있으면 하나만 앞에
           if (seen[y.t]) y.s += 20;
           seen[y.t] = 1;
@@ -1590,6 +1590,8 @@
   }
   // 지적이 아니라 회신에 넣으라는 목록(경고서한 끝의 정해진 문구)
   var ASK = /제출하라|제공하라|제출하시오|제공하시오|제출하겠다|제공하겠다|[;:.] ?o [가-힣A-Z(]| o [가-힣A-Z(][^]{5,160} o [가-힣A-Z(]|provide the following|in response to this letter/i; /* i18n-ignore */
+  // 할 일이나 지적을 줄줄이 늘어놓은 목록 — 낱말은 스치듯 있을 뿐이라 뒤로 둔다.
+  function listy(t) { return (t.match(/[;:] ?[-–•·▪] /g) || []).length >= 3; }
   function rough(t) {
     // 가림 표기((b)(4))·판독이 깨진 글(`~r> (.iJ)`)은 뒤로, 그다음 긴 문단.
     return (/\(b\)\s*\(\d\)|판독 누락|�|\(\.\w+\)/.test(t) || (t.match(/[~<>{}|^]/g) || []).length >= 2 ? 2 : 0) + (t.length > 260 ? 1 : 0); /* i18n-ignore */

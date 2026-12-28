@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T16:18:33Z",
+ "generated_at": "2026-12-28T17:05:42Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52334867805,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 52342469589,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T16:16:51Z",
-    "updatedAt": "2026-12-28T16:17:00Z",
-    "headBranch": "fix/live-check-1229",
-    "displayTitle": "업체 화면: 하루뿐인 기간은 한 번만, 483으로만 아는 FDA 실사도 요약에 센다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52334867805"
+    "createdAt": "2026-12-28T16:59:25Z",
+    "updatedAt": "2026-12-28T17:04:13Z",
+    "headBranch": "claude/member-signal-own-recalls-229",
+    "displayTitle": "229 회원 시그널: 직접 해당하는 회수·행정처분 + sources[].kinds",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52342469589"
    },
    {
-    "databaseId": 52333463346,
+    "databaseId": 52342453853,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T16:59:19Z",
+    "updatedAt": "2026-12-28T17:04:23Z",
+    "headBranch": "feat/zero-suggest-1229",
+    "displayTitle": "지적 검색: 0건이면 건수가 있는 비슷한 검색어를 권한다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52342453853"
+   },
+   {
+    "databaseId": 52342444681,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-28T16:09:11Z",
-    "updatedAt": "2026-12-28T16:17:54Z",
+    "createdAt": "2026-12-28T16:59:16Z",
+    "updatedAt": "2026-12-28T17:04:56Z",
     "headBranch": "main",
-    "displayTitle": "통합 검색: 옛 이름·줄임말로도 맞는 회사가 나오고, 용어를 식약처 원문까지 찾는다 (#2844)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52333463346"
+    "displayTitle": "회원 시그널 목록 224 — 재평가 공고·카보머, 품목 기한 상태(초안) (#2837)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52342444681"
    },
    {
-    "databaseId": 52330302888,
+    "databaseId": 52340356292,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T15:51:38Z",
-    "updatedAt": "2026-12-28T15:59:33Z",
+    "createdAt": "2026-12-28T16:47:21Z",
+    "updatedAt": "2026-12-28T16:52:55Z",
     "headBranch": "claude/member-company-live-1228",
     "displayTitle": "회원 마이페이지: 회사만 등록하면 제품과 기한이 보이는 화면 (스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52330302888"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52340356292"
    },
    {
-    "databaseId": 52330286813,
+    "databaseId": 52335949865,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T15:51:32Z",
-    "updatedAt": "2026-12-28T15:56:58Z",
-    "headBranch": "claude/brief-prev4-fix-1228",
-    "displayTitle": "정정: 11월 이후 발행 카드 40장의 빠진 지적·조치 표기·잘못 읽힌 글자를 원문대로 고침",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52330286813"
-   },
-   {
-    "databaseId": 52330266010,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T15:51:25Z",
-    "updatedAt": "2026-12-28T15:57:13Z",
-    "headBranch": "claude/golden-conflicts-1225",
-    "displayTitle": "골든 자산 해시를 자리표로 — 값은 실제 파일과 대조, PR 끼리의 충돌 줄이기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52330266010"
+    "createdAt": "2026-12-28T16:22:49Z",
+    "updatedAt": "2026-12-28T16:31:48Z",
+    "headBranch": "claude/member-company-live-1228",
+    "displayTitle": "회원 마이페이지: 회사만 등록하면 제품과 기한이 보이는 화면 (스위치 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52335949865"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52343476541,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T17:04:58Z",
+    "updatedAt": "2026-12-28T17:05:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52343476541"
+   },
+   {
     "databaseId": 52335070723,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52316274101"
-   },
-   {
-    "databaseId": 52315097777,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T14:26:58Z",
-    "updatedAt": "2026-12-28T14:41:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52315097777"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 52340256854,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-28T16:46:47Z",
+    "updatedAt": "2026-12-28T16:46:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52340256854"
+   },
+   {
     "databaseId": 52115353176,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51599638338"
-   },
-   {
-    "databaseId": 51349047005,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-23T13:54:00Z",
-    "updatedAt": "2026-12-23T14:36:02Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51349047005"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

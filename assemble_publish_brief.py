@@ -1060,12 +1060,14 @@ def _refresh_483_observations(out: dict[str, Any], deep_deltas: dict[str, Any],
                 continue                  # 다른 결정론 블록 보유 — 덮어쓰지 않는다
         elif not str(card.get("id", "")).startswith("fda483-"):
             continue                      # 블록 없음 + 483 아님 — 대상 아님
+        if page_seam and dd.get("observations"):
+            continue                      # 저장된 글이 곧 공개 지적의 글 — 업체 정보 없이 다시 뽑으면 둘이 갈라진다
         payload = deep_deltas.get(card.get("id")) or {}
         source_text = payload.get("source_text") if isinstance(payload, dict) else None
         if not (isinstance(source_text, str) and source_text.strip()):
             continue
         seen: list[str] = []
-        fresh = _f.extract_483_observations_for(page_seam, source_text, seen=seen)
+        fresh = _f._extract_483_observations_from_text(source_text, seen=seen)
         if not fresh:
             continue                      # degrade — 기존 관찰 유지
         # [2026-11-23] 건수는 rows 길이가 아니라 원문 번호 표제에서 센다(fda483_observation_count

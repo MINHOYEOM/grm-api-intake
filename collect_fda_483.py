@@ -3567,8 +3567,8 @@ def extract_483_observations_joined(
     """쪽 넘김 양식 글자를 걷고 앞뒤 글을 이은 관찰. 인자·반환은 `_extract_483_observations_from_text` 와 같다.
 
     [2026-12-29] 일일 수집기가 새로 들어오는 문서에만 쓴다. 이미 공개된 글을 다시 뽑는 도구들은 종전 함수를
-    그대로 쓴다. 결과가 종전과 달라진 문서에는 `fda_483_page_seam` 표지를 실어, 뒤에 원문에서 다시 뽑는 자리(브리프
-    조립·상세 새로고침)도 `extract_483_observations_for` 로 같은 함수를 고르게 한다. 종전 결과를 먼저 내고
+    그대로 쓴다. 결과가 종전과 달라진 문서에는 `fda_483_page_seam` 표지를 실어, 상세 새로고침은
+    `extract_483_observations_for` 로 같은 함수를 고르고 브리프 조립기는 저장된 글을 다시 뽑지 않는다. 종전 결과를 먼저 내고
     관찰마다 나아진 것만 바꾸므로(`fda483_page_seam.merge_rows`) 종전에 관찰이 없던 문서는 여기서도 없다.
     """
     old_seen: list[str] = []

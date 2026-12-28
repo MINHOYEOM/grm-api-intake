@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import assemble_publish_brief as apb  # noqa: E402
 import card_scaffold  # noqa: E402
-import collect_fda_483 as c  # noqa: E402
+import collect_fda_483 as c
+import findings_extractors as fx  # noqa: E402
 import fda483_page_seam as s  # noqa: E402
 
 HINTS = {"establishment_type": "Sterile Drug Manufacturer", "fei_number": "3000000000", "firm_name": "Example Pharma LLC"}
@@ -117,6 +118,19 @@ class CleanPageSeams(unittest.TestCase):
         self.assertTrue(known.match("22 Placeholder Industrial Road"))
         self.assertFalse(known.match("Cefazolin 100 mg"))
 
+    def test_repeat_observation_line_is_body(self) -> None:
+        for line in ("THIS IS A REPEAT OBSERVATION", "THIS JS A REPEAT OBSERVATION", "REPEAT OBSERVATION FROM THE 2019 INSPECTION"):
+            self.assertEqual(s.form_kind(line), "", line)
+            doc = OBS1.rstrip("\n") + "\n" + line + "\n" + FOOT_BROKEN + TOP_BROKEN + "OBSERVATION 2\nNext title is here.\n"
+            self.assertIn(line, s.clean_page_seams(doc).text)
+
+    def test_checkbox_and_spaced_signer_lines_are_form(self) -> None:
+        for line in ("Use this checi< box to generate", "use 1his check box to generate", "the required 483 statement on page",
+                     "1 for medical deVice observations.", "Alex B. S ample, Invest i gator", "FORM FD,\\ 483 (09/08)", "PAC£ 4 OF 6 PAGES",
+                     "PAGB 3 OF 4 PAGBS", "PAGE101' 11 PAGES", "PAGG 4 Of8 PAGES"):
+            self.assertIn(s.form_kind(line), ("F", "H"), line)
+        self.assertEqual(s.form_kind("The operator did not use the check list for medical device lots."), "")
+
     def test_a_single_look_alike_line_is_not_a_page_break(self) -> None:
         doc = TOP + INTRO + OBS1 + "01/02/2026\n" + OBS1_REST
         self.assertEqual(clean(doc).dropped, [])
@@ -176,6 +190,51 @@ class MergeRows(unittest.TestCase):
         self.assertEqual(self.merge(old, [self.OLD]), old)
 
 
+class BodyLineInsideTheBlock(unittest.TestCase):
+    """양식 줄 사이에 끼어 걷힌 본문 줄 — 종전 글에 있던 말이면 종전 행을 지킨다."""
+
+    def test_short_body_line_between_form_lines_keeps_the_old_row(self) -> None:
+        foot = FOOT_BROKEN.replace("OATE lSSUEO", "HEPA recertification.\nOATE lSSUEO")
+        doc = TOP + INTRO + OBS1 + foot + TOP_BROKEN + DOC.split(TOP_BROKEN)[1]
+        seams = c._page_seams(doc, HINTS)
+        self.assertIn("HEPA recertification.", seams.between)
+        old = [{"number": "1", "deficiency": "Title one.", "detail": "The hood had no HEPA recertification."}]
+        new = [{"number": "1", "deficiency": "Title one.", "detail": "The hood had no records of any kind during the inspection."}]
+        self.assertEqual(s.merge_rows(old, new, seams, c.lost_483_text, c._is_lost_prose), old)
+
+
+    def _merged(self, line: str, vocab: str = "") -> bool:
+        """양식 줄 사이의 `line` 이 종전 행에만 있을 때 종전 행을 지키는가."""
+        old = [{"number": "1", "deficiency": "Title one.", "detail": f"The results were late. {line}"}]
+        new = [{"number": "1", "deficiency": "Title one.", "detail": "The results were late. The missing records were found after the batch was shipped."}]
+        seams = s.Seams("The results were late.\n" + vocab, ["DATE ISSUED", *line.split("\n")], set(), line.split("\n"))
+        return s.merge_rows(old, new, seams, c.lost_483_text, c._is_lost_prose) == old
+
+    def test_table_values_and_table_heads_are_body(self) -> None:
+        self.assertTrue(self._merged("[redacted]: 83.3% vs. 43.3%"))
+        self.assertTrue(self._merged("Assay Result", "each assay was repeated and the result was not reported"))
+        self.assertTrue(self._merged("07/10/2015\n07/11/2015"))
+        self.assertFalse(self._merged("Placeholder Example"))       # 이름·주소처럼 본문에 안 나오는 말
+
+    def test_repeat_mark_is_never_dropped(self) -> None:
+        self.assertTrue(self._merged("(REPEAT OBSERVATION)"))
+        # 양식 줄과 한 줄에 찍혀 양식 몫으로 걷힌 꼴
+        line = "REPEAT SEE REVERSE"
+        old = [{"number": "1", "deficiency": "Title one.", "detail": f"The results were late. {line}"}]
+        new = [{"number": "1", "deficiency": "Title one.", "detail": "The results were late."}]
+        self.assertEqual(s.merge_rows(old, new, s.Seams("", [line]), c.lost_483_text, c._is_lost_prose), old)
+        row = {"number": "1", "deficiency": "Title one.", "detail": "The log was blank. (REPEAT OBSERVATION) ISSUED"}
+        self.assertEqual(s._trim_tail(row, {"detail": "The log was"}, ["DATE ISSUED"]), row)
+
+    def test_more_form_text_than_before_is_worse(self) -> None:
+        values = {s.line_key("Example Valley District")}
+        old = [{"number": "1", "deficiency": "Title one.", "detail": "The log was blank. Example Valley District"}]
+        body = " The supervisor signed the blank log without any review of the entries."
+        for junk in (" Example Valley District Example Valley District", " Example Valley District Alex Sample, tnve atigator"):
+            new = [{"number": "1", "deficiency": "Title one.", "detail": "The log was blank." + junk + body}]
+            self.assertEqual(s.merge_rows(old, new, s.Seams("", ["DATE ISSUED"], values), c.lost_483_text, c._is_lost_prose), old, junk)
+
+
 class Wiring(unittest.TestCase):
     def test_joined_result_has_no_header_and_keeps_the_sentence(self) -> None:
         seen: list[str] = []
@@ -208,8 +267,18 @@ class Wiring(unittest.TestCase):
         new, old = c.extract_483_observations_joined(DOC, HINTS), c._extract_483_observations_from_text(DOC, HINTS)
         self.assertNotEqual(new, old)
         dd = self._assembled({"fda_483_observations": new, "fda_483_page_seam": True})
-        self.assertEqual(dd["observations"], c.extract_483_observations_joined(DOC))
+        self.assertEqual(dd["observations"], new)
         self.assertNotIn("page_seam", dd)
+
+    def test_card_and_findings_carry_the_same_text(self) -> None:
+        """업체 정보 없이 다시 뽑으면 글이 달라지는 문서 — 카드와 지적이 갈라지면 안 된다."""
+        new = c.extract_483_observations_joined(DOC, HINTS)
+        new[0]["detail"] += " Stored wording."
+        raw = {"fda_483_observations": new, "fda_483_page_seam": True, "establishment_type": "Sterile Drug Manufacturer"}
+        dd = self._assembled(raw)
+        found = fx._fda_483_observation_rows({"document_id": "fda483-1", "source": "FDA 483"}, raw, {})
+        self.assertEqual([o["detail"] for o in dd["observations"]], [detail for _f, _n, detail in found])
+        self.assertEqual([o["deficiency"] for o in dd["observations"]], [f["finding_text"] for f, _n, _d in found])
 
     def test_unmarked_document_is_reassembled_as_before(self) -> None:
         old = c._extract_483_observations_from_text(DOC, HINTS)

@@ -939,7 +939,7 @@ def _detail_fda_483_observations(row: dict[str, Any], raw: dict[str, Any]) -> di
     if str(raw.get("fda483_text_status") or "").split(":", 1)[0] == "pdf-ok-ocr":
         detail["text_source"] = "ocr"
     if raw.get("fda_483_page_seam"):
-        detail["page_seam"] = True      # 조립기가 원문에서 다시 뽑을 함수를 고르는 표지 — 발행본에서는 뺀다
+        detail["page_seam"] = True      # 조립기가 다시 뽑지 않고 이 글을 그대로 쓰게 하는 표지 — 발행본에서는 뺀다
     # [실사관 표기 2026-07-30] 서명블록에서 뽑은 실사관 이름(`raw.fda483_inspectors` —
     # collect_fda_483._extract_483_inspectors 산출, ENABLE_FDA_483_OBSERVATIONS/DEEP 과
     # 독립인 순수 결정론 층). 이 함수는 raw 값을 있는 그대로 옮기기만 한다 — 방어적 정제

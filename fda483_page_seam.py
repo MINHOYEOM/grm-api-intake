@@ -14,7 +14,7 @@
 from __future__ import annotations
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Callable
@@ -36,18 +36,24 @@ _HEADER_LABEL_RE = re.compile(
 _HEADER_VALUE_RE = re.compile(
     r"Industry\s*[I1l]nform|www\.\s*fda|fda\.\s*gov|hhs\.\s*gov|Fax\s*:|\(\s*\d{3}\s*\)\s*\d{3}\s*-\s*\d{4}", re.I)
 _FOOTER_LABEL_RE = re.compile(
-    r"EMP\S{0,6}?O[YV]|SEE\s*REV|REVERSE\s*(?:OF|$)|\bOF\s*TH[I1l]S\s*PAGE|DATE\s*[I1l]SSU|F[O0]RM\s*F\s?DA|PREV\S{2,5}\s*ED"
+    r"EMP\S{0,6}?O[YV]|SEE\s*REV|REVERSE\s*(?:OF|$)|\bOF\s*TH[I1l]S\s*PAGE|DATE\s*[I1l]SSU|F[O0]RM\s*F\s?D(?:A|\S{1,3}\s*483)|PREV\S{2,5}\s*ED"
     r"|[I1l]NSP\S{2,7}\s*O\S{0,2}BS?\.?SER|EDIT\S{2,3}\s*OBS|\bPA[GO]E\s*\S{1,3}\s*(?:[O0]F|of)\s*\S{1,3}(?:\s*PAGES?)?\s*$|^\s*(?:SEE|REVERSE|PAGES?|AMENDMENT\s*\d*)\s*$")
 _FOOTER_ONLY_RE = re.compile(
     r"^\W*(?:EMP\S{0,6}?O[YV]E\S*\s*S[I1l]G|SEE\s*REVERSE|(?:REVERSE\s*)?OF\s*TH[I1l]S\s*PAGE|DATE\s*ISSUED|F[O0]RM\s*FDA|[I1l]NSPECTIONAL\s*OBSERV"
     r"|TYPE\s*(?:OF\s*)?ESTABL|CITY\s*[,.]\s*STATE\s*[,.]\s*Z|DISTRICT\s*(?:OFFICE\s*)?ADDRESS|NAME\s*AND\s*TITLE\s*OF)")
 _STAMP_RE = re.compile(
     r"\b(?:D|O|o)\S{5,9}\s*s\S{1,3}n\S{1,2}\s*[bB]|^\W*\S{0,2}ate:?\s*\d{4}\.\d\d|^\W*\d\d:\d\d:\d\d\s*[-+]\d\d|^\W*X\s*$|^\s*Signed\s+By\b|\bDate\s+Signed\b", re.I)
-_CHECKBOX_RE = re.compile(r"^\W*Us\w\s+t\w{2,4}\s+c\w{3,4}\s*box\b", re.I)      # 전자서명 칸 안내
+# 의료기기용 체크박스 안내(`Use this check box to generate the required 483 statement on page 1 for medical device observations`) — 여러 줄로 갈린다.
+_CHECKBOX_RE = re.compile(
+    r"\bus\w\s+\S{3,5}\s+c\S{3,5}\s*box\b|required\s*483\s*s\w{4,9}\s*on\s*page|^\W*[1Il]?\s*for\s+medical\s+de\S{3,5}\s+ob\S{6,12}\W*$", re.I)
+# 지적 끝의 `THIS IS A REPEAT OBSERVATION` — 대문자 한 줄이지만 본문이다.
+_REPEAT_RE = re.compile(r"\bREPEAT\S{0,2}\s*(?:483\s*)?O\s?B\s?S\s?E|\bREPEAT\b.{0,40}(?:INSPECTION|483)", re.I)
 _SIGNER_RE = re.compile(
-    r",\s*(?:[A-Z][A-Za-z]{1,5}\s+)?(?:[I1l]nvestigat|Consumer\s+Safety|CSO\b|Microbiolog|Chemist|Biologist|Compliance\s+Off"
+    r",\s*(?:[A-Z][A-Za-z]{1,5}\s+)?(?:[I1l]\s?n\s?v\s?e\s?s\s?t\s?i\s?g\s?a\s?t|Consumer\s+Safety|CSO\b|Microbiolog|Chemist|Biologist|Compliance\s+Off"
     r"|National\s+Expert|Drug\s+Special|Staff\s+Fellow|Regulatory\s+Off|FDA\s+Center|Generic\s+Drug|Office\s+of\s+(?:Int|Reg|Pharm))")
-_PAGE_NO_RE = re.compile(r"^\W*P[A-Z0]{1,2}E?S?\s*\S{1,3}\s*[o0][fl1ij]?\s*\S{1,3}\s*(?:P\S{2,5})?\W*$", re.I)
+_PAGE_NO_RE = re.compile(r"^\W*P[A-Z0]{1,2}[E£€]?S?\s*\S{1,3}\s*[o0][fl1ij]?\s*\S{1,3}\s*(?:P\S{2,5})?\W*$", re.I)
+# 글자가 깨진 쪽 번호(`PAGB 3 OF 4 PAGBS`·`PAGE101' 11 PAGES`)
+_PAGE_NO_LOOSE_RE = re.compile(r"^\W*(?:P|l'|I')[A-Z]\S{1,3}\s*\S{1,3}\s*\S{0,3}\s*\S{0,3}\s*P[A-Z]\S{2,5}\W*$")
 _FORM_VOCAB = ("ADDRESS", "PHONENUMBER", "INSPECTION", "INDIVIDUAL", "REPORTISSUED", "STREETADDRESS", "ZIPCODE", "COUNTRY",
                "ESTABLISHMENT", "INSPECTED", "DEPARTMENT", "SERVICES", "ADMINISTRATION", "DISTRICT", "EMPLOYEE",
                "SIGNATURE", "REVERSE", "OBSOLETE", "EDITION", "PREVIOUS", "INSPECTIONAL", "OBSERVATIONS", "FEINUMBER", "FIRMNAME")
@@ -62,12 +68,13 @@ _NOTICE_MAX_LINES = 14
 _LIST_END_RE = re.compile(
     r"observations?\s+of\s+objectionable|Section\s+704|Pursuant\s+to\s+Sec|Annotations?\s+to\s+Observ|^\s*Dear\b|\*?\s*DATES\s+OF\s+INSP", re.I)
 _OBS_HEAD_RE = re.compile(r"^\s*O\s?B\s?S\s?E\s?R\s?V\S{2,6}?\W{0,3}\s*(?:#|No\.?)?\s*[0-9IlL|]{1,3}\b", re.I)
+_PLAIN_WORD_RE = re.compile(r"(?<!\S)[(\"'“]?[a-z]{2,}[.,;:)\"'”]*(?!\S)")       # 띄어쓰기로 갈린 온전한 낱말
 _LOWER_WORD_RE = re.compile(r"(?<![A-Za-z])[a-z]{2,}(?![A-Za-z])")
 
 
 def _is_sentence(line: str) -> bool:
     """본문인 줄 — 항목 표지로 시작하거나 be 동사·조동사가 든 글, 함량·로트·건 번호가 든 표 줄. 머리말 값(주소·직함·시설 유형)에는 없다."""
-    return bool(_BODY_RE.search(line) or re.match(r"\s*(?:\(?(?:[ivx]{1,4}|[A-Za-z]|\d{1,2})[.)]\s+\S|[•·\-–]\s+[A-Z])", line) and _lower_words(line) >= 2
+    return bool(_BODY_RE.search(line) or _REPEAT_RE.search(line) or re.match(r"\s*(?:\(?(?:[ivx]{1,4}|[A-Za-z]|\d{1,2})[.)]\s+\S|[•·\-–]\s+[A-Z])", line) and _lower_words(line) >= 2
                 or _lower_words(line) >= 3 and _VERB_RE.search(line)
                 or re.match(r"\s*(?:Specifically|For example)\b", line))
 
@@ -109,11 +116,11 @@ def form_kind(line: str) -> str:
     s = line.strip()
     if not s or _is_heading(s):
         return ""
-    if _CHECKBOX_RE.match(s):
+    if _CHECKBOX_RE.search(s):
         return "F"
     if _BODY_RE.search(s) or _is_sentence(s) and not _HEADER_VALUE_RE.search(s) or _lower_words(s) >= 6 and not _HEADER_VALUE_RE.search(s):
         return ""                                    # 본문 줄에 표지가 붙은 꼴 — 줄 단위로는 손대지 않는다
-    if re.search(r"\d", s) and _PAGE_NO_RE.match(s) or _FOOTER_LABEL_RE.search(s) or _STAMP_RE.search(s) or (len(s) < 90 and _SIGNER_RE.search(s)):
+    if re.search(r"\d", s) and (_PAGE_NO_RE.match(s) or len(s) < 28 and _PAGE_NO_LOOSE_RE.match(s)) or _FOOTER_LABEL_RE.search(s) or _STAMP_RE.search(s) or (len(s) < 90 and _SIGNER_RE.search(s)):
         return "F"
     if _HEADER_LABEL_RE.search(s) or _HEADER_VALUE_RE.search(s):
         return "H"
@@ -177,10 +184,10 @@ _GAP_MAX = 7
 
 def _is_text_line(line: str) -> bool:
     """본문일 수 있는 줄 — 소문자 낱말이 둘 이상이고 글자가 대부분이거나, 함량·로트·건 번호가 든 줄."""
-    if _BODY_RE.search(line) or _lower_words(line) >= 4 or re.match(r"\W*(?:Specifically|For\s+example)\b", line):
+    if _BODY_RE.search(line) or _REPEAT_RE.search(line) or _lower_words(line) >= 4 or re.match(r"\W*(?:Specifically|For\s+example)\b", line):
         return True
     s = re.sub(r"\s+", "", line)
-    return _lower_words(line) >= 2 and sum(c.isalpha() for c in s) >= 0.6 * len(s)
+    return len(_PLAIN_WORD_RE.findall(line)) >= 2 and sum(c.isalpha() for c in s) >= 0.6 * len(s)
 
 
 _TERMINATED_RE = re.compile(r"[.;:?!][\"'”)]?\s*$")
@@ -220,6 +227,7 @@ class Seams:
     text: str
     dropped: list[str] = field(default_factory=list)     # 걷은 양식 줄
     values: set[str] = field(default_factory=set)        # 이 문서에서 배운 머리말·서명란 값(`line_key` 꼴)
+    between: list[str] = field(default_factory=list)     # 그 가운데 양식 근거 없이 사이에 끼어 걷힌 줄(본문일 수 있다)
 
 
 def _repeated_lines(lines: list[str]) -> set[str]:
@@ -243,7 +251,9 @@ def clean_page_seams(text: str, establishment_type: str = "", fei_number: str = 
         if pos >= start:
             break
         pos += len(ln) + 1
+    often = Counter(line_key(ln) for ln in lines)
     drop: set[int] = set()
+    sure: set[int] = set()
     i, n = first, len(lines)
     while i < n:
         if not strong[i]:
@@ -277,9 +287,10 @@ def clean_page_seams(text: str, establishment_type: str = "", fei_number: str = 
             continue
         top = _edge_junk_above(lines, block[0], first)
         above = next((lines[t] for t in range(top - 1, first - 1, -1) if lines[t].strip()), "")
+        sure.update(b for b in block if kinds[b] != "V" or "-" in lines[b] or often[line_key(lines[b])] > 1)
         drop.update(range(top, _edge_junk_below(lines, last, _is_heading(above)) + 1))
     return Seams("\n".join(ln for i, ln in enumerate(lines) if i not in drop), [lines[i] for i in sorted(drop)],
-                 known.keys | known.signers | _repeated_lines(lines))
+                 known.keys | known.signers | _repeated_lines(lines), [lines[i] for i in sorted(drop - sure)])
 
 
 # ── 새 결과를 쓸지 ─────────────────────────────────────────────────────────
@@ -326,7 +337,7 @@ def _trim_tail(new: dict[str, str], old: dict[str, str], dropped: list[str]) -> 
     # 종전 글이 끝난 바로 그 자리 뒤는 너그럽게(시설 유형·서명 스탬프), 다른 자리 뒤는 낱말이 거의 없을 때만.
     for cut, limit in ((at, 5), (stops[-1] if stops else 0, 2)):
         tail = detail[cut:].strip() if cut else ""
-        if tail and tail not in before and len(_real_words(strip_form_words(tail, dropped))) < limit:
+        if tail and tail not in before and "REPEAT" not in tail and len(_real_words(strip_form_words(tail, dropped))) < limit:
             return {**new, "detail": detail[:cut].rstrip()}
     return new
 
@@ -347,13 +358,49 @@ def _ends_worse(old: dict[str, str], new: dict[str, str]) -> bool:
 _LOOSE_MARK_RE = re.compile(r"\bOF\s*TH[I1l]S\s*PAGE|EMPLOYEE\(S\)|EMPLOYEE\S{0,3}\s*SIGNATURE|FDA\s*4\S{2}\s*\(\S|\bPAGE\s*\S{1,3}\s*OF\b", re.I)
 
 
-def _form_marks(row: dict[str, str], values: set[str]) -> set[str]:
-    """그 관찰에 남아 있는 양식 글자 — 배운 값과 라벨."""
-    text = f"{row.get('deficiency') or ''} {row.get('detail') or ''}"
+def _signer_titles(text: str) -> int:
+    """직함이 깨진 서명자(`…, tnve atigator`·`…, CSC`)까지 센 수 — '새로 붙었나' 를 볼 때만 쓴다."""
+    n = len(re.findall(r"[a-z][,.]\s*(?:DDC|CS[COo])\b", text))
+    for m in re.finditer(r"[,.]\s*(?=(\S[\w\s.~'|]{8,16}))", text):
+        word = re.sub(r"[^a-z]", "", m.group(1).lower())
+        n += any(SequenceMatcher(None, word[:k], "investigator").ratio() >= 0.8 for k in (10, 11, 12, 13))
+    return n
+
+
+def _row_text(row: dict[str, str]) -> str:
+    return f"{row.get('deficiency') or ''} {row.get('detail') or ''}"
+
+
+def _form_marks(row: dict[str, str], values: set[str]) -> Counter[str]:
+    """그 관찰에 남아 있는 양식 글자(배운 값·라벨·서명자)와 나온 횟수."""
+    text = _row_text(row)
     key = line_key(text)
-    return {v for v in values if len(v) >= 8 and v in key} | {
-        re.sub(r"\W", "", m.group(0))[:6] for rx in (_HEADER_LABEL_RE, _HEADER_VALUE_RE, _FOOTER_LABEL_RE, _SIGNER_RE, _LOOSE_MARK_RE)
-        for m in rx.finditer(text)}
+    marks = Counter({v: key.count(v) for v in values if len(v) >= 8 and v in key})
+    marks["signer"] = _signer_titles(text)
+    return marks + Counter(
+        re.sub(r"\W", "", m.group(0))[:6] for rx in (_HEADER_LABEL_RE, _HEADER_VALUE_RE, _FOOTER_LABEL_RE, _SIGNER_RE, _LOOSE_MARK_RE, _CHECKBOX_RE)
+        for m in rx.finditer(text))
+
+
+# 표 값 — 백분율·로트 꼴 번호. 양식 줄 사이에 끼어 있어도 본문이다.
+_DATA_RE = re.compile(r"\d\s*%|\b[A-Z]{1,3}\d{3,}\b|\bvs\b", re.A)
+_REDACTED_RE = re.compile(r"[<\[(]*\s*redact\w*(?:\s*b\s*\(?\d\)?)?\s*[>\])]*", re.I)
+
+
+def _lost_body_line(old: dict[str, str], new: list[dict[str, str]], seams: Seams, vocab: set[str]) -> bool:
+    """끼어 걷힌 줄 가운데 본문(표 값·본문에 나오는 낱말로 된 표 머리·낱개 날짜 여럿)이 이 관찰에서 빠졌는가.
+
+    대문자로 시작하는 표 머리(`Assay Result`)는 이름·주소와 생김새가 같아, 그 문서 본문이 소문자로 쓰는 낱말인지로 가른다."""
+    was, now, dates = line_key(_row_text(old)), line_key(" ".join(map(_row_text, new))), 0
+    for ln in seams.between:
+        parts = [line_key(p) for p in _REDACTED_RE.split(ln)]
+        if not any(len(k) >= 4 and k in was and k not in now for k in parts):
+            continue
+        words = {w.lower() for w in re.findall(r"[A-Za-z]{5,}", _REDACTED_RE.sub(" ", ln))} - _HEADER_VOCAB
+        if _DATA_RE.search(ln) or len(words & vocab) >= 2 or words and words <= vocab:
+            return True
+        dates += bool(_DATE_RE.search(ln))
+    return dates >= 2
 
 
 def merge_rows(old: list[dict[str, str]], new: list[dict[str, str]], seams: Seams,
@@ -365,11 +412,19 @@ def merge_rows(old: list[dict[str, str]], new: list[dict[str, str]], seams: Seam
     · 종전 글에 없던 양식 글자가 붙거나 읽히지 않는 글자가 늘거나 문장이 끊긴 채 끝나면 종전 행.
     · 글이 늘지도, 양식 글자가 빠지지도 않았으면 종전 행(찌꺼기만 붙은 꼴)."""
     dropped = seams.dropped
-    form = {w.lower() for ln in dropped for w in _tokens(ln)} | (_HEADER_VOCAB if dropped else set())
+    between = set(seams.between)
+    sure = [ln for ln in dropped if ln not in between]       # 끼어 걷힌 줄의 낱말은 양식 몫으로 치지 않는다
+    form = {w.lower() for ln in sure for w in _tokens(ln)} | (_HEADER_VOCAB if dropped else set())
+
+    vocab = {w for ln in seams.text.split("\n") if _is_text_line(ln) for w in re.findall(r"(?<![A-Za-z])[a-z]{5,}", ln)}
 
     def lost(a: list[dict[str, str]], b: list[dict[str, str]]) -> bool:
+        if any(_lost_body_line(row, b, seams, vocab) for row in a):
+            return True
         for x in lost_text(a, b):
-            words = [w for w in _real_words(strip_form_words(x, dropped)) if w not in form]
+            if _REPEAT_RE.search(x):
+                return True
+            words = [w for w in _real_words(strip_form_words(x, sure)) if w not in form]
             if len(words) >= 2 or any(len(w) >= 5 for w in words):
                 return True
         return False
@@ -380,18 +435,22 @@ def merge_rows(old: list[dict[str, str]], new: list[dict[str, str]], seams: Seam
             return True                                  # 표제 앞에 찌꺼기가 붙었다
         return _ends_worse(a, b) or bool(_form_marks(b, seams.values) - _form_marks(a, seams.values))
 
+    def repeats(*rows: dict[str, str]) -> int:
+        return sum(len(re.findall(r"\bREPEAT", _row_text(r))) for r in rows)
+
     if not new or not old:
         return old
+    unmarked = repeats(*old) > repeats(*new)             # `THIS IS A REPEAT OBSERVATION` 이 어딘가에서 빠졌다
     a, b = [r["number"] for r in old], [r["number"] for r in new]
     if a != b:
         nums = [int(x) for x in b if x.isdigit()]
         grown = len(nums) == len(b) and nums == sorted(set(nums)) and set(a) < set(b)
         was = {r["number"]: r for r in old}
         broke = any(worse(was[r["number"]], r) for r in new if r["number"] in was)
-        return new if grown and not broke and not lost(old, new) else old
+        return new if grown and not broke and not unmarked and not lost(old, new) else old
     out = []
     for o, n in zip(old, new):
-        if o == n or lost([o], new):
+        if o == n or unmarked and repeats(o) > repeats(n) or lost([o], new):
             out.append(o)
             continue
         gained = any(is_prose(x) for x in lost_text([n], [o]))

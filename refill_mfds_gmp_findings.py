@@ -5,10 +5,10 @@
 (3) 뭉친 글 1건뿐이던 문서에서 표가 처음 나온다. 자리대로 번호를 매기면 공개된 지적의 번호가 바뀌므로 이 도구는
 
   · 이미 있는 지적은 **지적 문장이 같은 줄을 찾아 번호·국문·상태를 그대로 둔다**(숨기거나 반려한 줄도 되살리지 않는다).
-    분야·중대도는 보지 않는다. 같은 문장이 둘 이상이면 근거 조항, 그다음 차례로 가르고 `same_sentence` 에 센다.
+    분야·중대도·띄어쓰기는 보지 않는다. 같은 문장이 둘 이상이면 근거 조항, 그다음 차례로 가르고 `same_sentence` 에 센다.
   · 다시 읽었을 때 나오지 않는 옛 지적은 지우지도 숨기지도 않는다. 원문의 줄도 두고 `absent` 에 번호만 적는다.
   · 새 줄에만 옛 순번 다음 번호를 주고, 순번을 원문의 줄(`ordinal`)에 적어 다시 돌려도 같은 번호가 나오게 한다.
-  · 쪽 경계에서 갈렸거나 빈 분야·중대도가 채워진 지적은 새로 넣지 않는다. 옛 글을 새 글로 바꿀 목록만 내고, 번역 세션이
+  · 쪽 경계에서 갈렸거나 빈 분야·중대도가 채워졌거나 띄어쓰기가 바뀐 지적은 새로 넣지 않는다. 옛 글을 새 글로 바꿀 목록만 내고, 번역 세션이
     `findings_translate.py --export-restore` 로 원문과 국문을 함께 바꾼다(번호 유지).
   · 뭉친 글 1건은 새 줄이 모두 공개된 것을 다시 읽어 확인한 뒤에 숨긴다(지우지 않는다).
 
@@ -160,6 +160,13 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     if len({a[0] for a in anchors}) != len(anchors):
         why.append("옛 순번이 겹침")
     numbered, grown, lost = fe.carry_gmp_ordinals(anchors, rows)
+    # 숨기거나 반려한 지적은 글이 달라져도 옛 줄을 둔다 — 새 글을 적으면 다시 뽑을 때 새 지적으로 되살아난다.
+    by_text = {str(f.get("finding_text") or ""): f for f in live}
+    held = [(i, j) for i, j in grown if anchors[i][2] and anchors[i][1] in by_text and not split.is_public(by_text[anchors[i][1]])]
+    grown = [g for g in grown if g not in held]
+    for i, j in held:
+        numbered[j] = {**anchors[i][2], "ordinal": anchors[i][0]}
+        rows[j], texts[j] = anchors[i][2], anchors[i][1]
     # 새 표에 없는 옛 줄은 순번과 함께 뒤에 남긴다 — 공개된 지적의 근거 줄이 원문에서 사라지지 않는다.
     stay = [{**anchors[i][2], "ordinal": anchors[i][0]} for i in lost if anchors[i][2]]
     raw = {**new_raw, "gmp_deficiencies": numbered + stay} if rows or stay else dict(new_raw)
@@ -168,7 +175,6 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     signal = {**row, "raw_json": gf.canonical_json(raw)}
     bad_signal = gf.validate_raw_signal(signal)        # 검사에 걸리면 추출기는 조용히 0건을 낸다
     made = {f["finding_text"]: f for f in fe.findings_from_raw_signal(signal)}
-    by_text = {str(f.get("finding_text") or ""): f for f in live}
     grown_items, grown_texts = [], set()
     for i, j in grown:
         f = by_text.get(anchors[i][1])

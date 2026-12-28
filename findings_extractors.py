@@ -2410,22 +2410,28 @@ def carry_gmp_ordinals(
 
     [2026-12-28] 지적 번호는 순번과 글로 만든다. 빠졌던 첫 쪽 줄이 앞에 끼면 자리가 밀려 이미 공개된 지적의 번호가
     모두 바뀌므로, 같은 지적은 옛 순번을 그대로 쓰고 새 줄은 옛 순번이 끝난 다음부터 받는다. anchors = (순번, 글, 줄).
-    같은 지적인지는 **지적 문장**으로 정한다. 분야·중대도는 병합 칸이라 비었다가 나중에 채워지므로 보지 않는다. 같은 문장이
+    같은 지적인지는 **지적 문장**으로 정한다. 분야·중대도는 병합 칸이라 비었다가 나중에 채워지므로 보지 않는다. 띄어쓰기도
+    보지 않는다(줄바꿈에 갈린 낱말을 나중에 붙인다). 같은 문장이
     여럿이면 근거 조항까지 같은 것끼리 먼저, 그다음은 차례대로 하나씩 짝짓는다. 쪽 경계에서 갈렸던 지적은 네 칸이 모두 옛 칸으로
     시작하고 짝이 서로 하나뿐일 때만 같은 지적으로 본다. 순번이 모두 자리와 같으면 `ordinal` 을 적지 않는다.
     """
     fields = ("area", "severity", "legal_basis", "summary")
-    texts, sentences = [_gmp_table_text(r) for r in rows], [_gmp_summary_text(r) for r in rows]
-    basis = [_compact(r.get("legal_basis")) for r in rows]
+
+    def tight(value: Any) -> str:
+        return re.sub(r"\s+", "", str(value or ""))
+
+    texts, sentences = [_gmp_table_text(r) for r in rows], [tight(_gmp_summary_text(r)) for r in rows]
+    basis = [tight(r.get("legal_basis")) for r in rows]
 
     def same(i: int, j: int, with_basis: bool) -> bool:
         _n, text, old = anchors[i]
         if not old:                         # 줄 없이 글만 아는 옛 지적: 글이 같거나 그 문장으로 끝난다
-            return text == texts[j] if with_basis else len(sentences[j]) >= _GMP_MIN_SUMMARY_CHARS and text.endswith(sentences[j])
-        if _gmp_summary_text(old) != sentences[j]:
+            return (tight(text) == tight(texts[j]) if with_basis
+                    else len(sentences[j]) >= _GMP_MIN_SUMMARY_CHARS and tight(text).endswith(sentences[j]))
+        if tight(_gmp_summary_text(old)) != sentences[j]:
             return False
         if with_basis:
-            return _compact(old.get("legal_basis")) == basis[j]
+            return tight(old.get("legal_basis")) == basis[j]
         return bool(_gmp_substantive_residual(sentences[j]))        # '****' 뿐인 줄은 조항까지 같아야 한다
 
     given: dict[int, int] = {}
@@ -2436,8 +2442,8 @@ def carry_gmp_ordinals(
             if j is not None:
                 given[j], pair[i] = anchors[i][0], j
     left = [i for i in range(len(anchors)) if i not in pair]
-    longer = {i: [j for j, row in enumerate(rows) if j not in given and _compact(anchors[i][2].get("summary"))
-                  and all(_compact(row.get(k)).startswith(_compact(anchors[i][2].get(k))) for k in fields)]
+    longer = {i: [j for j, row in enumerate(rows) if j not in given and tight(anchors[i][2].get("summary"))
+                  and all(tight(row.get(k)).startswith(tight(anchors[i][2].get(k))) for k in fields)]
               for i in left}
     grown = [(i, js[0]) for i, js in longer.items()
              if len(js) == 1 and sum(js[0] in other for other in longer.values()) == 1]

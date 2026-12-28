@@ -149,6 +149,27 @@ class PlanTest(unittest.TestCase):
         text = fe._gmp_table_text(old[1])
         self.assertEqual(fe.carry_gmp_ordinals([(7, text, {})], [line(9), new[1]])[0][1]["ordinal"], 7)
 
+    def test_joined_words_keep_the_number(self):
+        old, new = [line(1, "세척 밸 리데이션 결과를 검 토할 것"), line(2)], [line(9), line(1, "세척 밸리데이션 결과를 검토할 것"), line(2)]
+        p = plan(old, new)
+        first = live_of(stored(old))[0]
+        self.assertEqual((p["why"], len(p["insert"]), p["absent"]), ([], 1, []))
+        self.assertEqual([(g["finding_id"], g["finding_text"]) for g in p["grown"]], [(first["finding_id"], fe._gmp_table_text(new[1]))])
+        self.assertEqual([r["ordinal"] for r in p["raw"]["gmp_deficiencies"]], [3, 1, 2])
+        self.assertEqual(fe.carry_gmp_ordinals([(7, first["finding_text"], {})], new)[0][1]["ordinal"], 7)
+
+    def test_hidden_row_keeps_its_old_words(self):
+        old, new = [line(1, "원자재 입고 검 토 기록을 남길 것"), line(2)], [line(9), line(1, "원자재 입고 검토 기록을 남길 것"), line(2), line(3)]
+        live = live_of(stored(old))
+        live[0]["review_status"] = "rejected"
+        p = plan(old, new, live)
+        self.assertEqual((p["why"], p["grown"], len(p["insert"])), ([], [], 2))
+        self.assertEqual(p["raw"]["gmp_deficiencies"][1], {**old[0], "ordinal": 1})
+        self.assertIn(live[0]["finding_id"], self.after(stored(old), p))
+        again = tool.plan_document({**stored(old), "raw_json": json.dumps(p["raw"])}, payload(new),
+                                   live + [{**f, "scope_status": "ok"} for f in p["insert"]], today=DAY)
+        self.assertEqual((again["todo"], again["raw"]), (False, p["raw"]))
+
     def test_same_sentence_is_split_by_basis_then_order(self):
         said = "기록서 작성 절차를 마련할 것"
         old = [line(1, said, area=""), line(2, said, area="")]

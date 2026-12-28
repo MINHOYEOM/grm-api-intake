@@ -89,7 +89,7 @@
       e.preventDefault(); go(v, id);
     } } }, text);
   }
-  function button(cls, text, fn, k) { return el("button", { type: "button", "class": cls, "data-k": k, on: { click: fn } }, text); }
+  function button(cls, text, fn, k, name) { return el("button", { type: "button", "class": cls, "data-k": k, "aria-label": name, on: { click: fn } }, text); }
   var keep = null;   // 다시 그릴 때 초점을 돌려줄 자리
   var miss = el("p", { "class": "mc-err mc-lost" });   // 다른 화면으로 옮긴 뒤에 실패한 저장 — 다음 이동까지 보인다
   var ANY = "a,button,select,input,textarea,summary";
@@ -382,7 +382,7 @@
     var g = groups(state), a = agenda(g.term), n = a.n;
     var asks = g.regs.filter(function (x) { return x.count.ask; }).length, news = g.cases.filter(function (x) { return x.published && daysTo(x.published) >= -NEW_DAYS; });
     var soon = n.next + g.regs.filter(function (x) { return x.due && !past(x.due) && daysTo(x.due) <= SOON; }).length;
-    var needs = a.pick.map(function (e) { var q = trackOf(e.g); return q ? tx(q, "label") : ""; }), same = needs.length && needs.every(function (x) { return x && x === needs[0]; });
+    var needs = a.pick.map(pickName), same = needs.length && needs.every(function (x) { return x === needs[0]; });
     var tiles = [n.late && [n.late, T("기한 지난 제출", "Past due"), true], g.own.length && [g.own.length, T("회수·처분", "Recalls and actions"), true],
       n.pick && [n.pick, same ? T(needs[0] + " 확인", needs[0] + " to confirm") : T("기한을 정할 제품", "Deadline to confirm"), true],
       [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days")], n.wait && [n.wait, T("기한 통보 대기", "Awaiting a date")],
@@ -447,26 +447,32 @@
       el("span", { "class": "mc-sub" }, state2), el("span", null, T("제품 " + N(e.rows.length) + "개", cnt(e.rows.length, "product"))));
   }
   function due(e) {
-    var n = left(e).length || e.rows.length, q = e.kind === "pick" && trackOf(e.g), few = open[e.id] ? e.rows : e.rows.slice(0, 3);
+    var n = left(e).length || e.rows.length, few = open[e.id] ? e.rows : e.rows.slice(0, 3);
     var held = e.rows.filter(function (r) { return few.indexOf(r) < 0 && (r.held || r.q || (r.s && flash[key(e.g, r.h, r.s.stage.key)])); });
     few = few.concat(held);
     var count = T("제품 " + N(n) + "개", cnt(n, "product"));
-    var side = e.kind === "pick" ? [el("b", { "class": "mc-w" }, q ? T(q.label + " 확인", "Confirm: " + tx(q, "label")) : T("대상 확인", "Confirm")), el("span", null, count)]
+    var side = e.kind === "pick" ? [el("b", { "class": "mc-w" }, T(pickName(e) + " 확인", "Confirm: " + pickName(e))), el("span", null, count)]
       : e.kind === "wait" ? [el("b", { "class": "mc-w" }, T("기한 통보 대기", "Awaiting a date")), el("span", null, count)]
       : [el("b", null, el("time", { datetime: e.due }, e.due)), el("span", null, e.kind === "late" ? T("기한 지남", "Past due") : dday(e.due))];
     return el("article", { "class": "mc-du" }, el("div", { "class": "mc-du-d" }, side),
       el("div", { "class": "mc-du-b" }, el("h3", null, link("", "signal", e.g.id, dueTitle(e), "due|" + e.id)), el("span", { "class": "mc-sub" }, tx(e.g, "src")),
-        e.kind === "wait" ? el("span", { "class": "mc-sub" }, tx(e.x, "due_text")) : null, e.kind === "pick" ? trackTable(e.g) : null,
+        e.kind === "wait" ? el("span", { "class": "mc-sub" }, tx(e.x, "due_text")) : null, e.kind === "pick" ? trackTable(e.g, !e.rows.some(function (r) { return r.h.status !== "yes" || (r.h.deadline && r.h.deadline.state === "choose_track" && r.h.deadline.due); })) : null,
         el("ul", { "class": "mc-prs" }, few.map(function (r) { return dueRow(e, r); })),
         e.rows.length > few.length ? more(e.id, e.rows.length - few.length) : null,
         e.kind === "next" && e.x ? later(e) : null),
       original(e.g));
   }
-  function trackTable(g) {
+  // 날짜를 정할 묶음이 묻는 것 — 대상 여부가 먼저고, 그다음이 갈래다.
+  function pickName(e) {
+    var q = trackOf(e.g);
+    return !q || e.rows.some(function (r) { return r.h.status !== "yes"; }) ? T("대상 여부", "In scope") : tx(q, "label");
+  }
+  // sure 가 아니면(대상인지 모르거나 갈래마다 첫 기한이 같으면) 날짜만 적고 '기한 지남'으로 단정하지 않는다.
+  function trackTable(g, sure) {
     var q = trackOf(g);
     return el("ul", { "class": "mc-trk" }, g.stages.map(function (x) {
       var o = q && q.options.filter(function (y) { return y.track === x.track; })[0];
-      return el("li", null, el("span", null, o ? T(o.ko, o.en) : ""), el("span", null, tx(x, "label")), x.due ? el("span", null, el("time", { datetime: x.due }, x.due), past(x.due) ? el("small", null, T("기한 지남", "Past due")) : null) : el("small", null, tx(x, "due_text")));
+      return el("li", null, el("span", null, o ? T(o.ko, o.en) : ""), el("span", null, tx(x, "label")), x.due ? el("span", null, el("time", { datetime: x.due }, x.due), sure && past(x.due) ? el("small", null, T("기한 지남", "Past due")) : null) : el("small", null, tx(x, "due_text")));
     }));
   }
   // 날짜가 아직 없는 다음 단계는 앞 단계 아래에 한 줄로 알린다.
@@ -490,7 +496,7 @@
       k = g.id + "|" + h.seq + "|track|" + e.id;
       if (o && qs.indexOf(t.id) < 0) {
         if (open[k]) qs.push(t.id);
-        else info.push(el("span", { "class": "mc-sub" }, T(o.ko, o.en), " ", button("mc-lnk mc-in", T("바꾸기", "Change"), function () { open[k] = true; keep = key(g, h, t.id); redraw(); }, k)));
+        else info.push(el("span", { "class": "mc-sub" }, T(o.ko, o.en), " ", button("mc-lnk mc-in", T("바꾸기", "Change"), function () { open[k] = true; keep = key(g, h, t.id); redraw(); }, k, pname(h.product) + " " + tx(e.x, "label") + ", " + T(t.label + " 바꾸기", "change " + tx(t, "label").toLowerCase()))));
       }
       if (s.sent) info.push(dot(true, T("제출함", "Submitted")));
       else if (h.excluded) info.push(dot(false, T("제외 신청함, 결과 확인 필요", "Exemption requested, result to confirm")));

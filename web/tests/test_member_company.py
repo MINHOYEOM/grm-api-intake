@@ -150,58 +150,36 @@ globalThis.location = {hostname: HOST, search: ''};
   out.count = [s.products.length, s.total, s.products.filter(p => p.status === 'active').length, s.blank];
   out.kinds = [...new Set(s.products.map(p => p.entp_no))].sort();
   const g = id => s.signals.find(x => x.id === id);
-  const need = id => Object.fromEntries(g(id).hits.map(h => [h.product.name, h.need || '']));
-  out.need = need('carbomer');
-  const st = id => Object.fromEntries(g(id).hits.map(h => [h.product.name, h.status]));
-  out.before = st('carbomer');
+  const why = id => Object.fromEntries(g(id).hits.map(h => [h.product.name, h.grade]));
+  out.grades = why('carbomer');
   const seq = n => s.products.find(p => p.name === n).seq;
-  await D.answer(s, 'carbomer', [seq('새봄나프록센현탁액')], 'grade', '980');
-  await D.answer(s, 'carbomer', [seq('새봄디클로페낙겔')], 'grade', '940');
-  await D.answer(s, 'carbomer', [seq('새봄케토프로펜겔')], 'maker', 'benzene');
-  await D.answer(s, 'carbomer', [seq('새봄트로메타몰점안겔')], 'grade', '974P');
-  await D.answer(s, 'carbomer', [seq('새봄트로메타몰점안겔')], 'maker', 'free');
-  out.after = st('carbomer'); out.need2 = need('carbomer');
-  await D.answer(s, 'carbomer', [seq('새봄나프록센현탁액')], 'grade', '');
-  out.undone = st('carbomer')['새봄나프록센현탁액'];
   const ib = g('ibuprofen').hits.map(h => h.product.name);
   out.dex = ib.filter(n => n.includes('덱시'));
-  const c0 = g('ibuprofen').count.ref;
-  await D.report(s, 'ibuprofen', g('ibuprofen').hits[0].seq, 'wrong'); out.reported = c0 - g('ibuprofen').count.ref;
-  out.refs = ['glycerin', 'ibuprofen', 'carbomer-kr'].map(id => [...new Set(g(id).hits.map(h => h.status))]);
+  out.cases3 = ['glycerin', 'ibuprofen', 'carbomer-kr'].map(id => [g(id).ref, 'status' in g(id).hits[0]]);
   out.own = g('recall-own').own; out.due = g('carbomer').due;
   out.ended = s.signals.flatMap(x => x.hits).filter(h => P.ended(h.product)).length;
   const cb = GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'carbomer');
-  const one = (names, ans) => { const h = P.judge(cb, P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: names}), ans); return h && [h.status, h.need || '']; };
+  const one = names => { const h = P.judge(cb, P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: names})); return h && h.grade; };
   out.names = Object.fromEntries(['카보머934', '카보머941', '카보머1342', '카르보머934P', '카르복시비닐폴리머940', '카보머호모폴리머', '카보머호머폴리머', '카르보머스', '카보머 인터폴리머', '카보머971G', '카보머980', '카보머(940)', '카보머나트륨혼합물', '정제수'].map(n => [n, one(n)]));
   out.hist = P.parseHistory('제조원/수입원 변경, 2020-01-02/성상변경, 2019-03-04');
   out.blankOn = ['carbomer', 'glycerin', 'ibuprofen'].map(id => g(id).blank.length);
-  out.soft = one('카보머', {grade: '974P', maker: 'benzene'});
-  out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
-  const day = P.deadline;
-  out.cases = CASES.map(c => { const r = day(c.signal, c.answers, c.today); delete r.stages; delete r.all; return [c.name, r, c.expect]; });
-  out.unknown = day(CASES[0].signal, {track: 'renamed'}, '2026-01-01').state;
-  const nd = () => s.signals.find(x => x.id === 'sample-notice'), two = () => s.signals.find(x => x.id === 'sample-notice-2');
-  const see = g => [g.hits.map(h => h.status + '/' + (h.deadline ? h.deadline.state : '-')), g.due, g.choose];
-  out.term = [see(nd()), see(two())];
-  await D.answer(s, 'sample-notice', [nd().hits[0].seq], 'track', 'bioequivalence');
-  await D.answer(s, 'sample-notice', [nd().hits[1].seq], 'track', 'in_vitro');
-  await D.answer(s, 'sample-notice-2', [two().hits[0].seq], 'target', 'yes');
-  out.term.push(see(nd()), see(two()));
-  await D.answer(s, 'sample-notice', [nd().hits[1].seq], 'submitted_in_vitro', 'yes');
-  await D.answer(s, 'sample-notice-2', [two().hits[0].seq], 'target', 'no');
-  out.term.push(see(nd()), see(two()));
-  const ck = {id: 'n', match: {check_seqs: ['1']}, asks: [{id: 'target', label: '대상', need: '제품명과 업체명 일치, 확인 필요', options: [{v: 'yes', ko: '대상', hit: true}, {v: 'no', ko: '대상 아님', hit: false}]}]};
-  const p1 = P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: '정제수'}), jj = (x, a) => { const h = P.judge(x, p1, a); return [h.status, h.need || '', h.field]; };
-  out.check = [jj(ck), jj(ck, {target: 'yes'}), jj(ck, {target: 'no'}), jj({match: {excipients: ['정제수']}})];
+  out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P')];
+  out.cases = CASES.map(c => [c.name, P.deadlines(c.signal, c.today), c.expect]);
+  out.single = [P.deadlines({due: '2026-01-02', due_label: 'x'}, '2026-01-02'), P.deadlines({}, '2026-01-02')];
+  const see = id => { const x = g(id); return [x.hits.map(h => h.field), x.plan.next_due, x.plan.tracks.map(t => t.stages.map(y => y.passed))]; };
+  out.term = [see('sample-notice'), see('sample-notice-2')];
+  const p1 = P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: '정제수'}), jj = m => { const h = P.judge({match: m}, p1); return h && [h.field, h.text]; };
+  out.check = [jj({check_seqs: ['1']}), jj({seqs: ['1']}), jj({excipients: ['정제수']}), jj({excipients: ['정제']})];
   const sc = await D.load(GRM_MEMBER_SAMPLE.db[4].info), sg = id => sc.signals.find(x => x.id === id);
   out.notice = [sg('mfds-notice:ntc0004:16397').hits.map(h => h.seq).sort(), sg('mfds-notice:ntc0004:16255').hits.length, sg('mfds-notice:ntc0004:16255').ended.map(h => h.seq)];
   // 저장이 실패하면 숫자도 판정도 그대로다
-  const all = () => JSON.stringify([s.answers, s.reports, s.notes, s.signals.map(g => [g.count, g.choose, g.late, g.due, g.due_items, g.hits.map(h => [h.status, h.deadline])])]);
-  const was = all(), src = GRM_MEMBER_SOURCE, real3 = [src.saveAnswers, src.saveReport, src.saveNote], no = async () => { throw new Error('x'); };
-  src.saveAnswers = src.saveReport = src.saveNote = no; out.unsaved = [];
-  for (const f of [() => D.answer(s, 'sample-notice', [nd().hits[0].seq], 'submitted_application', 'yes'), () => D.report(s, 'carbomer', seq('새봄디클로페낙겔'), 'wrong'), () => D.note(s, 'carbomer', {status: 'done'})])
-    out.unsaved.push(await f().then(() => 'ok', () => 'rejected'), all() === was);
-  [src.saveAnswers, src.saveReport, src.saveNote] = real3;
+  const all = () => JSON.stringify([s.notes, s.signals.map(g => [g.checked, g.note, g.hits.length])]);
+  const was = all(), src = GRM_MEMBER_SOURCE, real3 = src.saveNote;
+  src.saveNote = async () => { throw new Error('x'); };
+  out.unsaved = [await D.check(s, 'carbomer', true).then(() => 'ok', () => 'rejected'), all() === was];
+  src.saveNote = real3; s.notes.carbomer = {status: 'open', memo: '전에 적은 글'};
+  await D.check(s, 'carbomer', true); out.checked = [g('carbomer').checked, s.notes.carbomer.memo];
+  await D.check(s, 'carbomer', false); out.checked.push(g('carbomer').checked, g('carbomer').note.status);
   out.fictional = s.signals.filter(x => /^mfds-notice/.test(x.id)).length;
   const real = GRM_MEMBER_SAMPLE.db.filter(c => c.info.id[0] === 'a').flatMap(c => c.rows).map(P.detail);
   out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, docs: Object.keys(P.detail({...GRM_MEMBER_SAMPLE.db.flatMap(c => c.rows).find(r => r.item_seq === p.seq), doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE', ud: 'javascript:alert(1)', nb: 'https://example.com/a'}}).docs), exp: p.exported, form: p.form, kind: p.permit_kind, chart: p.chart, contract: p.contract, permit: p.permit_date, st: p.status, chg: p.change_date}));
@@ -227,7 +205,7 @@ globalThis.location = {hostname: HOST, search: ''};
 
 # 실제 자료 연결을 가짜 서버(221·222·224 함수와 같은 이름·모양)로 돌린다.
 LIVE = r"""
-const calls = [], seen = [], S = {items: [], ans: [], notes: [], mail: false}; let fail = '', at = 0;
+const calls = [], seen = [], S = {items: [], notes: [], mail: false}; let fail = '', at = 0;
 const row = i => ({item_seq: String(200000000 + i), item_name: '가상정' + i, entp_name: '가상제약', entp_no: '1', cancel_name: '정상', main_ingr_raw: '[M1]가상성분', ingr_raw: '[M2]가상첨가제'});
 const rows = Array.from({length: 1203}, (_, i) => row(i));
 const FN = {
@@ -241,14 +219,11 @@ const FN = {
   member_item_list: () => S.items,
   member_item_add: a => { a.p_items.forEach(x => { S.items = S.items.filter(y => y.key !== x.key).concat({...x, mark: null, created_at: new Date(1e12 + 1000 * at++).toISOString()}); }); return 1; },
   member_item_remove: a => { S.items = S.items.filter(y => !a.p_keys.includes(y.key)); return 1; },
-  member_answer_set: a => { a.p_items.forEach(i => { S.ans = S.ans.filter(y => !(y.signal === a.p_signal && y.item === i && y.question === a.p_question)).concat({signal: a.p_signal, item: i, question: a.p_question, answer: a.p_answer}); }); return 1; },
-  member_answer_remove: a => { S.ans = S.ans.filter(y => !(y.signal === a.p_signal && a.p_items.includes(y.item) && y.question === a.p_question)); return 1; },
-  member_answer_list: () => S.ans,
   member_note_set: a => { S.notes = [{signal: a.p_signal, status: a.p_status, memo: a.p_memo, updated_at: 'x'}]; return null; },
   member_note_list: () => S.notes,
   member_alert_status: () => ({enabled: S.mail, lang: 'ko', last_ok: null, lost_since: null, lost_count: 0, reason: null, lost: []}),
   member_alert_set: a => { S.mail = a.p_enabled; S.lang = a.p_lang; return {enabled: stuck ? !S.mail : S.mail, reason: null}; },
-  member_data_clear: () => { S.mail = false; S.items = []; S.ans = []; S.notes = []; return 3; }
+  member_data_clear: () => { S.mail = false; S.items = []; S.notes = []; return 3; }
 };
 let auth, optin = {data: {ok: true, status: 'none'}}, asked = [], stuck = false;
 globalThis.document = {getElementById: () => ({getAttribute: k => k})};
@@ -266,16 +241,15 @@ globalThis.supabase = {createClient: () => ({
   await new Promise(r => setTimeout(r, 5)); auth('SIGNED_OUT', null); await new Promise(r => setTimeout(r, 5)); out.who = who;
   out.before = await D.registration();
   const f = await D.searchCompanies('가상'); out.found = f.map(c => [c.id, c.name_en, c.entps.length]);
+  out.dash = [];
+  await D.register('번호없음'); out.dash = [S.items.map(x => x.key), f.find(c => c.id === '번호없음').entps.map(e => e.no)];
   await D.load(f[0]); await D.register('둘째'); await D.load(f[0]); await D.register('가상제약');
   out.items = S.items.map(x => [x.kind, x.key, x.label]);
   const c = (await D.registration()).company; out.company = [c.id, c.name, c.entps.map(e => e.no)];
   const s = await D.load(c); out.seen = seen.slice(); out.load = [s.products.length, s.total, s.stale, s.as_of, s.signals.map(x => x.hits.length)];
-  await D.answer(s, 'n:1', ['200000001'], 'submitted_plan', 'yes'); await D.report(s, 'n:1', '200000001', 'wrong');
-  await D.note(s, 'n:1', {status: 'doing', memo: 'm'});
-  D.clear(); let t = await D.load(c); out.saved = JSON.parse(JSON.stringify([t.answers, t.reports, t.notes]));
-  const n = calls.filter(x => x[0] === 'member_answer_list').length; D.clear(); await D.load(c); out.lists = calls.filter(x => x[0] === 'member_answer_list').length - n;
-  await D.answer(t, 'n:1', ['200000001'], 'submitted_plan', ''); await D.report(t, 'n:1', '200000001', ''); out.undone = S.ans.length;
-  const k = calls.length; await GRM_MEMBER_SOURCE.saveAnswers('n:1', Array.from({length: 4500}, (_, i) => String(200000000 + i)), 'track', 'data'); out.chunks = calls.length - k;
+  await D.check(s, 'n:1', true);
+  D.clear(); let t = await D.load(c); out.saved = [t.signals[0].checked, t.notes['n:1'].status];
+  await D.check(t, 'n:1', false); out.undone = S.notes[0].status;
   out.detail = (await D.product('200000007')).docs;
   fail = 'mfds_permit_items_for_firm'; D.clear(); out.error = await D.load(c).then(() => 'ok', e => e.message); fail = '';
   const flip = on => D.setAlerts(on, 'en').then(r => r.enabled, e => e.blocked ? 'blocked' : 'failed'), saved = () => S.mail;
@@ -312,8 +286,7 @@ class LiveSourceTest(unittest.TestCase):
         cls.o = json.loads(r.stdout)
 
     def test_only_the_agreed_functions_and_never_in_the_address(self):
-        known = {"member_item_add", "member_item_remove", "member_item_list", "member_note_set", "member_note_list", "member_answer_set",
-                 "member_answer_remove", "member_answer_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
+        known = {"member_item_add", "member_item_remove", "member_item_list", "member_note_set", "member_note_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
                  "mfds_permit_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
@@ -337,22 +310,22 @@ class LiveSourceTest(unittest.TestCase):
 
     def test_registration(self):
         self.assertIsNone(self.o["before"])
-        self.assertEqual(self.o["found"], [["가상제약", "Gasang", 2], ["둘째", "", 1]])
+        self.assertEqual(self.o["found"], [["가상제약", "Gasang", 2], ["둘째", "", 1], ["번호없음", "", 1]])
         self.assertEqual(self.o["items"], [["company", "가상제약|1", "가상제약(주)"], ["company", "가상제약|2", "가상제약(주)"]])
         self.assertEqual(self.o["company"], ["가상제약", "가상제약(주)", ["1", "2"]])
-        self.assertEqual(self.o["after"], [{"items": [], "ans": [], "notes": []}, None])
+        self.assertEqual(self.o["after"], [{"items": [], "notes": []}, None])
 
     def test_candidate_is_previewed_and_the_registered_one_is_not_named(self):
         # 등록 전, 다른 회사를 등록한 채 새 후보를 고를 때, 등록한 뒤
         self.assertEqual(self.o["seen"], ["가상제약", "가상제약", None])
 
-    def test_all_pages_and_saved_answers(self):
+    def test_all_pages_and_the_check_mark(self):
         self.assertEqual(self.o["load"], [1203, 1203, False, "2026-12-28T09:40:00Z", [1]])
-        ans, rep, notes = self.o["saved"]
-        self.assertEqual((ans, rep), ({"n:1|200000001": {"submitted_plan": "yes"}}, {"n:1|200000001": "wrong"}))
-        self.assertEqual((notes["n:1"]["status"], notes["n:1"]["memo"]), ("doing", "m"))
-        self.assertEqual((self.o["undone"], self.o["chunks"], self.o["lists"]), (0, 3, 1))
+        self.assertEqual((self.o["saved"], self.o["undone"]), ([True, "done"], "open"))   # 메일도 done 을 보고 그 시그널을 뺀다
         self.assertEqual(self.o["detail"], {"ee": "https://nedrug.mfds.go.kr/x/EE"})
+
+    def test_a_blank_permit_number_is_stored_as_a_dash(self):
+        self.assertEqual(self.o["dash"], [["번호없음|-"], ["-"]])
 
     def test_errors_carry_no_member_values(self):
         self.assertEqual(self.o["error"], "member: mfds_permit_items_for_firm")
@@ -382,46 +355,43 @@ class DataTest(unittest.TestCase):
         self.assertEqual(self.o["kinds"], ["90001", "90002"])
         self.assertEqual(self.o["count"][0], self.o["count"][1])
 
-    def test_unknown_stays_to_confirm(self):
-        b, a = self.o["before"], self.o["after"]
-        self.assertEqual(b["새봄나프록센현탁액"], "ask")          # 등급 모름
-        self.assertEqual(set(b.values()), {"ask"})                # 허가 표기만으로는 아무것도 확정하지 않는다
-        self.assertEqual(self.o["need"]["새봄나프록센현탁액"], "사용 등급 확인 필요")
-        self.assertEqual(self.o["need"]["새봄케토프로펜겔"], "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요")
-        self.assertEqual(self.o["need2"]["새봄디클로페낙겔"], "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요")
-        self.assertEqual(a["새봄트로메타몰점안겔"], "no")
-        self.assertEqual((a["새봄나프록센현탁액"], a["새봄디클로페낙겔"], a["새봄케토프로펜겔"]), ("ask", "ask", "yes"))
-        # 대상 목록에 없는 등급을 골라도 그것만으로 해당 아님이 되지 않는다
-        self.assertEqual(self.o["need2"]["새봄나프록센현탁액"], "제조원 확인 필요")
-        self.assertEqual(self.o["soft"], ["ask", ""])
-        self.assertEqual(self.o["undone"], "ask")
+    def test_only_what_the_licence_says(self):
+        n = self.o["grades"]
+        self.assertEqual((n["새봄나프록센현탁액"], n["새봄케토프로펜겔"], n["새봄트로메타몰점안겔"]), ("blank", "listed", ""))
+        self.assertEqual(list(n.values())[:2], ["listed"] * 2)    # 공지에 적힌 등급을 먼저 보인다
         self.assertEqual(self.o["count"][3], 1)                   # 첨가제 칸이 빈 제품은 따로 센다
+
+    def test_the_member_is_asked_nothing(self):
+        # 대표 결정: 회원이 하는 일은 회사 등록이고, 누를 수 있는 것은 '확인함' 하나다.
+        for word in ("answer", "report", "asks", "radio", "textarea", '"date"', "제출함", "미제출", "해당 아님", "맞지 않음"):
+            self.assertNotIn(word, UI, word)
+        self.assertNotIn("member_answer", LIVE_JS)
+        self.assertEqual(UI.count("D.check("), 1)
 
     def test_matching_is_by_whole_name_and_active_products(self):
         self.assertEqual(self.o["dex"], [])
         self.assertEqual(self.o["ended"], 0)
-        self.assertEqual(self.o["reported"], 1)
         self.assertTrue(self.o["own"])
         self.assertEqual(self.o["due"], "2026-08-01")
 
     def test_other_companies_cases_get_no_verdict(self):
-        self.assertEqual(self.o["refs"], [["ref"]] * 3)
+        self.assertEqual(self.o["cases3"], [[True, False]] * 3)
 
     def test_carbomer_names_on_real_permits(self):
-        maker, grade = ["ask", "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요"], ["ask", "사용 등급 확인 필요"]
         n = self.o["names"]
         for name in ("카보머934", "카보머941", "카보머1342", "카르보머934P", "카르복시비닐폴리머940", "카보머(940)"):
-            self.assertEqual(n[name], maker, name)
-        for name in ("카보머호모폴리머", "카보머호머폴리머", "카르보머스", "카보머 인터폴리머", "카보머971G", "카보머980"):
-            self.assertEqual(n[name], grade, name)
+            self.assertEqual(n[name], "listed", name)
+        for name in ("카보머호모폴리머", "카보머호머폴리머", "카르보머스", "카보머 인터폴리머"):
+            self.assertEqual(n[name], "blank", name)
+        for name in ("카보머971G", "카보머980"):
+            self.assertEqual(n[name], "", name)
         self.assertIsNone(n["카보머나트륨혼합물"])
         self.assertIsNone(n["정제수"])
         # 둘이 함께 있으면 순서와 무관하게 대상 등급이 이긴다
-        self.assertEqual(self.o["two"], [maker, maker, ["yes", ""]])
+        self.assertEqual(self.o["two"], ["listed", "listed"])
 
-    def test_name_match_waits_for_the_member(self):
-        self.assertEqual(self.o["check"], [["ask", "제품명과 업체명 일치, 확인 필요", "name"], ["yes", "", "name"], ["no", "", "name"],
-                                           ["ask", "", "excipient"]])   # 물을 것이 없는 이름 일치도 해당이 되지 않는다
+    def test_why_a_product_is_linked(self):
+        self.assertEqual(self.o["check"], [["name", "x"], ["product", "x"], ["excipient", "정제수"], None])
 
     def test_history_splits_after_dates_only(self):
         self.assertEqual(self.o["hist"], [{"what": "제조원/수입원 변경", "date": "2020-01-02"}, {"what": "성상변경", "date": "2019-03-04"}])
@@ -430,31 +400,23 @@ class DataTest(unittest.TestCase):
         self.assertEqual(self.o["blankOn"], [1, 1, 0])
 
     def test_deadline_rule_is_the_mail_rule(self):
-        # 같은 파일을 파이썬 시험(mfds_reeval.item_deadline_state)도 읽는다 — 화면과 메일이 다른 날을 말하지 않게.
-        self.assertGreaterEqual(len(self.o["cases"]), 36)
-        self.assertEqual({c[1]["state"] for c in self.o["cases"]}, {"confirm_target", "not_target", "choose_track", "open", "waiting_notice", "overdue", "submitted"})
+        # 같은 파일을 파이썬 시험(mfds_reeval.deadlines)도 읽는다 — 화면과 메일이 다른 날을 말하지 않게.
+        self.assertGreaterEqual(len(self.o["cases"]), 13)
         for name, got, want in self.o["cases"]:
             self.assertEqual(got, want, name)
-        self.assertEqual(self.o["unknown"], "choose_track")       # 모르는 갈래를 '지남'으로 말하지 않는다
+        one, nothing = self.o["single"]
+        self.assertEqual((one["next_due"], one["tracks"][0]["track"], one["tracks"][0]["stages"][0]["passed"]), ("2026-01-02", None, False))
+        self.assertEqual(nothing, {"next_due": None, "next": [], "tracks": []})
 
-    def test_no_single_date_until_the_member_chooses(self):
-        t, d = self.o["term"], lambda n: (datetime.now(timezone(timedelta(hours=9))) + timedelta(days=n)).date().isoformat()
-        self.assertEqual(t[0], [["yes/choose_track"] * 3, "", 3])
-        self.assertEqual(t[1], [["ask/confirm_target"], d(16), 0])   # 갈래마다 첫 기한이 같으면 답하기 전에도 보인다
-        self.assertEqual(sorted(t[2][0]), ["yes/choose_track", "yes/open", "yes/overdue"])
-        self.assertEqual(t[2][1:], [d(3), 1])
-        self.assertEqual(t[3], [["yes/choose_track"], d(16), 1])
-        self.assertEqual((sorted(t[4][0])[-1], t[4][1]), ("yes/submitted", d(3)))
-        self.assertEqual(t[5], [["no/-"], "", 0])
+    def test_every_deadline_is_shown_without_asking(self):
+        d = lambda n: (datetime.now(timezone(timedelta(hours=9))) + timedelta(days=n)).date().isoformat()
+        self.assertEqual(self.o["term"], [[["product"] * 3, d(3), [[True, False], [True], [True]]], [["name"], d(16), [[False], [False, None]]]])
 
     def test_a_failed_save_changes_nothing(self):
-        self.assertEqual(self.o["unsaved"], ["rejected", True] * 3)
-
-    def test_the_screen_saves_through_one_place(self):
-        # 저장 결과를 보이지 않는 길이 생기지 않게 — 답은 save() 를 거치는 칸의 run 에서만 보낸다.
-        self.assertEqual(len(re.findall(r"D\.answer\(", UI)), len(re.findall(r"run: function \(\w\) \{ return D\.answer\(|put1 = function \(q, v\) \{ return D\.answer\(", UI)))
-        self.assertIn("저장하지 못함, 저장된 상태: ", UI)
-        self.assertIn("다시 저장", UI)
+        self.assertEqual(self.o["unsaved"], ["rejected", True])
+        self.assertEqual(self.o["checked"], [True, "전에 적은 글", False, "open"])
+        self.assertIn("저장하지 못했습니다", UI)
+        self.assertIn("저장하지 못함: ", UI)
 
     def test_a_source_without_a_check_time_is_not_an_outage(self):
         self.assertEqual(self.o["fixed"], [False, "2999"])

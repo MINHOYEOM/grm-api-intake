@@ -93,7 +93,7 @@
  {
   "finding_id": "finding-95bafeb10510f2e8a55e6955",
   "finding_text": "The firm did not conduct a Performance Qualification (PQ) study ofthe) ,, Thermo | mw (Freezers, prior to use, to determine the ‘i for units ofSource Plasma placed into the a +~——~—s~«~«*é«diRreezerrs, The freezers have been used to initially —_., Source Plasma units collected since the center opened on February 20, 2024 without completing the freezer qualification to demonstrate this equipment performs as it was designed, to ensure compliance with manufacturing requirements for Source Plasma.",
-  "finding_text_ko": "회사는 (판독 불가) Thermo (판독 불가) 냉동고에 대해 냉동고에 넣는 원료혈장 단위의 (판독 불가)을(를) 확인하기 위한 성능적격성평가를 사용 전에 실시하지 않았다. 해당 냉동고는 센터 개소일인 2024년 2월 20일 이후 채취된 원료혈장 단위를 처음 (판독 불가)하는 데 사용되어 왔으며, 이 장비가 설계대로 성능을 발휘함을 입증하여 원료혈장 제조 요건 준수를 보장하기 위한 냉동고 적격성평가를 완료하지 않았다.",
+  "finding_text_ko": "회사는 (판독 불가) Thermo (판독 불가) 냉동고에 대해 냉동고에 넣는 원료혈장 단위의 (판독 불가)을(를) 확인하기 위한 성능적격성평가를 사용 전에 실시하지 않았다. 해당 냉동고는 센터 개소일인 2024년 2월 20일 이후 채취된 원료혈장 단위를 처음 (판독 불가)하는 데 사용되어 왔으며, 이 설비가 설계대로 성능을 발휘함을 입증하여 원료혈장 제조 요건 준수를 보장하기 위한 냉동고 적격성평가를 완료하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "9c2e5f17f529f2902837d7365a4e84e2"
  },
@@ -170,7 +170,7 @@
  {
   "finding_id": "finding-a80f6356c25808315d64641b",
   "finding_text": "The validation associated with the cleaning of the equipment used in the campaign manufacturing of»@ ©©® ‘joes not address potential build-up and carry-over of contaminants.",
-  "finding_text_ko": "(판독 불가)의 캠페인 생산에 사용한 장비의 세척 밸리데이션에서 오염물질이 축적되거나 다음 생산으로 이월될 가능성을 다루지 않았다.",
+  "finding_text_ko": "(판독 불가)의 캠페인 생산에 사용한 설비의 세척 밸리데이션에서 오염물질이 축적되거나 다음 생산으로 이월될 가능성을 다루지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "993ac79579552863d8526ab2f7741e6d"
  },
@@ -212,7 +212,7 @@
  {
   "finding_id": "finding-b6f7344049db06e5f40dcc67",
   "finding_text": "The~b) <4l !Automated Cell Thawing System equipment ID: E00501 and E00502 in thJCb) <4ll (b) <4l jarea are not properly qualified to comply with their intended performance.",
-  "finding_text_ko": "[redacted] 구역에 있는 [redacted] Automated Cell Thawing System 장비 ID: E00501 및 E00502는 의도된 성능에 부합하도록 적절히 적격성평가되지 않았다.",
+  "finding_text_ko": "[redacted] 구역에 있는 [redacted] Automated Cell Thawing System 설비 ID: E00501 및 E00502는 의도된 성능에 부합하도록 적절히 적격성평가되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "bfc4553648b392efe29646b6f8eb2834"
  },
@@ -478,7 +478,7 @@
  {
   "finding_id": "finding-afaefc477294d7dd2a2e3f5d",
   "finding_text": "Equipment used during laboratory operations and production of an intermediate or API are not appropriately } identified.",
-  "finding_text_ko": "시험실 작업 및 중간체 또는 API 생산에 사용되는 장비가 적절히 식별되지 않았다.",
+  "finding_text_ko": "시험실 작업 및 중간체 또는 API 생산에 사용되는 설비가 적절히 식별되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "19993eda05aa79d5d54e7d6787b9e2d7"
  },
@@ -499,7 +499,7 @@
  {
   "finding_id": "finding-5cd47182eda7c1d6fe890b8e",
   "finding_text": "(D) ( 4) and then cleaning the work surfaces and equtpment insiac of the ISO 5 LAFW bench area.",
-  "finding_text_ko": "[redacted] 그런 다음 ISO 5 LAFW 벤치 구역 내부의 작업 표면 및 장비를 세척하는 것.",
+  "finding_text_ko": "[redacted] 그런 다음 ISO 5 LAFW 벤치 구역 내부의 작업 표면 및 설비를 세척하는 것.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "4949a54ecc50c5d19206caf36742fc23"
  },
@@ -821,7 +821,7 @@
  {
   "finding_id": "finding-ff2c931b7d872aa6b4dbc795",
   "finding_text": "Written procedures are not established and followed for the cleaning and maintenance of equipment, including (Bb) (4), used in the manufacture, processing, packing or holding of a drug product.",
-  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비([redacted] 포함)의 세척 및 유지관리에 관한 문서화된 절차가 수립·이행되지 않았다.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 설비([redacted] 포함)의 세척 및 유지관리에 관한 문서화된 절차가 수립·이행되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d0f37e59bed5d2c26170d3dd84f7285b"
  },
@@ -870,7 +870,7 @@
  {
   "finding_id": "finding-9a04a8db14317553942f17d8",
   "finding_text": "Equipment used in the manufacture, processing.",
-  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비가 의도된 용도의 작업을 원활히 하도록 적절하게 설계되어 있지 않다.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 설비가 의도된 용도의 작업을 원활히 하도록 적절하게 설계되어 있지 않다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b93b7f8267adff8b4b554b9e3661893"
  },
@@ -933,7 +933,7 @@
  {
   "finding_id": "finding-05d9988c6ac11f14e61a0c71",
   "finding_text": "There is no non-viable air sampling or active viable air sampling during production in the | restricted access barrier system used tg aseptically fill and seal canisters of (©) @) (b) (4) sterile drug substance on line it",
-  "finding_text_ko": "(판독 불가) 라인에서 [redacted] 멸균 원료의약품 캐니스터를 무균 충전·밀봉하는 데 사용되는 제한접근장벽시스템(RABS)에서 생산 중 부유입자 공기 샘플링이나 능동 부유균 공기 샘플링이 이루어지지 않는다.",
+  "finding_text_ko": "(판독 불가) 라인에서 (b)(4) 멸균 원료의약품 캐니스터를 무균 충전·밀봉하는 데 사용되는 제한접근장벽시스템(RABS)에서 생산 중 부유입자 공기 샘플링이나 능동 부유균 공기 샘플링이 이루어지지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c105aaa495a61eedcd2487ce0f93efa8"
  },
@@ -1073,7 +1073,7 @@
  {
   "finding_id": "finding-bb54409967cc712eef1307fe",
   "finding_text": "In process product is hot adequately labeled to identify the contents of the product: Specifically, (BY) (b) (4) in (64) (G)@), and only (B)(4)\": has a (HY) »,(b) (4) : (0)(4) therefore, it is possible-for this label to’be fost orremoved-before labeling of the finished-product.",
-  "finding_text_ko": "공정 중 제품에 내용물을 식별할 수 있는 표시가 적절히 되어 있지 않다. 구체적으로, [redacted]이(가) [redacted]에 있고 [redacted]에만 (판독 불가) 표시가 있다. 따라서 최종 제품에 표시하기 전에 이 라벨이 분실되거나 떨어질 수 있다.",
+  "finding_text_ko": "공정 중 제품에 내용물을 식별할 수 있는 표시가 적절히 되어 있지 않다. 구체적으로, (b)(4)이(가) (b)(4)에 있고 (b)(4)에만 (b)(4) 표시가 있다. 따라서 최종 제품에 표시하기 전에 이 라벨이 분실되거나 떨어질 수 있다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c6e6305cd65e59925e6094aa53b3f486"
  },
@@ -1115,7 +1115,7 @@
  {
   "finding_id": "finding-b656d2c4eef2cdcd156077a2",
   "finding_text": "Equipment and(b) (4) are not maintained at appropriate intervals to prevent that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "설비와 [redacted]가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 (판독 불가)을(를) 방지하도록 적절한 주기로 유지관리되지 않는다.",
+  "finding_text_ko": "설비와 (b)(4)가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변화시킬 수 있는 (판독 불가)을(를) 방지하도록 적절한 주기로 유지관리되지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "a67f6f90e83179230bac9593a990c736"
  },
@@ -1220,7 +1220,7 @@
  {
   "finding_id": "finding-2a17ccbb34aae5a9f678110f",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "75c39dd085efd88829a2e57915e7fbc0"
  },
@@ -1234,28 +1234,28 @@
  {
   "finding_id": "finding-432227a7dc69ae928450df69",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "3edcb144f89d1595fb27440d010aed6d"
  },
  {
   "finding_id": "finding-44509267bd686dafaed2d479",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "4974845144dc66066a949d751eb28194"
  },
  {
   "finding_id": "finding-4cdcc18a0feff23f2897d2ce",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "95de350026dc8d9cfb79388dbbf36177"
  },
  {
   "finding_id": "finding-61e1be12fa2ca5e3f5c07b62",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "4974845144dc66066a949d751eb28194"
  },
@@ -1269,7 +1269,7 @@
  {
   "finding_id": "finding-ac8d8d397bbfadcb9acdf1d1",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "95de350026dc8d9cfb79388dbbf36177"
  },
@@ -1283,7 +1283,7 @@
  {
   "finding_id": "finding-cca2f9a2dfe029fb40bc0ed3",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "95de350026dc8d9cfb79388dbbf36177"
  },
@@ -1535,7 +1535,7 @@
  {
   "finding_id": "finding-fb3273208760f76a38ce6905",
   "finding_text": "During the inspection, multiple critical and major deficiencies were identified across the facility, particularly in areas directly associated with the aseptic manufacture of medicinal products. The nature and extent of these deficiencies demonstrate systemic weaknesses in contamination control, aseptic behaviour, equipment integrity, data governance, and quality control practices, which collectively pose a significant risk to the sterility, safety and overall quality of the products manufactured in Block A. Critical failures were observed in facility design and pressure cascade maintenance, including inadequate differential pressures between classified and non classified areas, reversed pressure gradients, and layout constraints that resulted in sterile API being exposed in Grade B. These issues undermine the fundamental environmental controls required for aseptic processing. Serious concerns were also identified regarding personnel behaviour and aseptic practices, with operators failing to comply with gowning requirements, aseptic discipline, RABS handling procedures, and environmental protection measures. Such behaviours directly compromise sterility assurance and indicate insufficient training and oversight. The inspection further revealed equipment in poor condition, including rusted pass box, unclean balance and step ladder, and the use of open containers for rejected materials and IPC samples within Grade B. These deficiencies represent unacceptable contamination risks within critical manufacturing areas. Significant weaknesses were found in the organisation and control of materials and GMP documentation, including the presence of operational documents, microbiology records, Petri dishes, and other materials stored in uncontrolled areas such as the expansion zone. The discovery of a deteriorated and unidentified gas cylinder connected to a pipeline used for aseptic filling further heightened concerns regarding uncontrolled substances potentially coming into contact with the product. Critical data integrity failures were identified, including missing records, inconsistent entries, unclear terminology, and analytical activities reported but not performed. These issues undermine the reliability of GMP documentation and raise concerns regarding the accuracy of batch release decisions. In the Quality Control laboratories, essential tests for APIs were not performed by the manufacturer, retention samples were improperly stored, finished product samples lacked proper identification, and sterility testing was conducted using unsuitable equipment. These deficiencies critically affect the validity of analytical results and the assurance of product quality. Major gaps were also identified in the Contamination Control Strategy (CCS), which was implemented late and failed to address several contamination risks, including API exposure in Grade B, environmental monitoring vulnerabilities, personnel limits, HEPA filter replacement rationale, and disinfectant approval. Finally, batch documentation lacked evidence of required sampling and incomplete line clearance verification, compromising batch traceability and readiness for aseptic operations.\n\nAction taken/proposed by the NCA: Others The Portuguese market is not impacted, as no medicinal products have been placed on the market by the manufacturer concerned, and alternative manufacturers with medicinal products containing the same active substance and strength are authorised in Portugal. It was decided that, for the manufacturer concerned, a Non-Compliance Report (NCR) was issued until all critical and major deficiencies have been adequately addressed and their implementation confirmed through a follow-up inspection.",
-  "finding_text_ko": "실사 기간 중 해당 시설 전반에서, 특히 의약품의 무균제조와 직접 관련된 영역에서 다수의 중대(critical) 및 주요(major) 결함이 확인되었다. 이러한 결함의 성격과 범위는 오염관리, 무균 행위(aseptic behaviour), 설비 완전성, 데이터 거버넌스 및 품질관리 실무 전반의 시스템적 취약성을 보여주며, 이는 종합적으로 Block A에서 제조되는 제품의 무균성, 안전성 및 전반적 품질에 중대한 위험을 초래한다. 시설 설계 및 차압 체계 유지에서 중대한 결함이 관찰되었으며, 여기에는 청정등급 구역과 비청정등급 구역 간 차압 부족, 역전된 압력 구배, 그리고 무균 원료의약품(API)이 Grade B에서 노출되는 결과를 초래한 배치 제약이 포함된다. 이러한 문제는 무균공정에 요구되는 기본적인 환경관리를 저해한다. 작업자의 행위 및 무균 실무와 관련해서도 심각한 우려가 확인되었는데, 작업자들이 갱의 요건, 무균 규율, RABS 취급 절차 및 환경 보호 조치를 준수하지 않았다. 이러한 행위는 무균성 보증을 직접적으로 훼손하며 교육훈련과 감독이 불충분함을 시사한다. 실사에서는 또한 녹슨 패스박스, 청결하지 않은 저울과 발판 사다리 등 상태가 불량한 설비와, Grade B 내에서 불합격 자재 및 IPC 검체에 개방형 용기를 사용하는 사례가 확인되었다. 이러한 결함은 중요 제조구역 내에서 허용될 수 없는 오염 위험에 해당한다. 자재 및 GMP 문서의 정리와 관리에서도 중대한 취약성이 발견되었으며, 여기에는 운영 문서, 미생물 기록, 페트리 접시 및 기타 자재가 증축구역 등 관리되지 않는 구역에 보관되어 있던 사례가 포함된다. 무균 충전에 사용되는 배관에 연결된, 노후화되고 식별되지 않은 가스 실린더가 발견되어 관리되지 않는 물질이 제품과 접촉할 가능성에 대한 우려가 더욱 커졌다. 기록 누락, 일관성 없는 기재, 불명확한 용어 사용, 그리고 수행되지 않았음에도 보고된 분석 활동 등 중대한 데이터 완전성 결함이 확인되었다. 이러한 문제는 GMP 문서의 신뢰성을 저해하고 배치 출하 결정의 정확성에 대한 우려를 야기한다. 품질관리 시험실에서는 원료의약품(API)에 대한 필수 시험이 제조업자에 의해 수행되지 않았고, 보관용 검체가 부적절하게 보관되었으며, 완제의약품 검체에 적절한 식별표시가 없었고, 무균시험이 부적합한 장비를 사용하여 수행되었다. 이러한 결함은 분석 결과의 타당성과 제품 품질 보증에 중대한 영향을 미친다. 오염관리전략에서도 주요 미비점이 확인되었는데, CCS는 뒤늦게 시행되었고 Grade B에서의 API 노출, 환경모니터링 취약성, 인원 제한, HEPA 필터 교체 근거, 소독제 승인 등 여러 오염 위험을 다루지 못하였다. 마지막으로, 배치 문서에는 요구되는 검체채취에 대한 증빙이 없고 라인 클리어런스 검증이 불완전하여 배치 추적성과 무균 작업 준비 상태가 훼손되었다.\n\nNCA가 취하였거나 제안한 조치: 기타. 해당 제조소가 시장에 출시한 의약품이 없고, 동일한 유효성분 및 함량을 함유한 의약품을 보유한 대체 제조소가 포르투갈에서 허가되어 있으므로 포르투갈 시장에는 영향이 없다. 해당 제조소에 대해서는 모든 중대 및 주요 결함이 적절히 조치되고 그 이행이 후속 실사를 통해 확인될 때까지 비준수 보고서를 발행하기로 결정되었다.",
+  "finding_text_ko": "실사 기간 중 해당 시설 전반에서, 특히 의약품의 무균제조와 직접 관련된 영역에서 다수의 중대(critical) 및 주요(major) 결함이 확인되었다. 이러한 결함의 성격과 범위는 오염관리, 무균 행위(aseptic behaviour), 설비 완전성, 데이터 거버넌스 및 품질관리 실무 전반의 시스템적 취약성을 보여주며, 이는 종합적으로 Block A에서 제조되는 제품의 무균성, 안전성 및 전반적 품질에 상당한 위험을 초래한다. 시설 설계 및 차압 체계 유지에서 중대한 결함이 관찰되었으며, 여기에는 청정등급 구역과 비청정등급 구역 간 차압 부족, 역전된 압력 구배, 그리고 무균 원료의약품(API)이 Grade B에서 노출되는 결과를 초래한 배치 제약이 포함된다. 이러한 문제는 무균공정에 요구되는 기본적인 환경관리를 저해한다. 작업자의 행위 및 무균 실무와 관련해서도 심각한 우려가 확인되었는데, 작업자들이 갱의 요건, 무균 규율, RABS 취급 절차 및 환경 보호 조치를 준수하지 않았다. 이러한 행위는 무균성 보증을 직접적으로 훼손하며 교육훈련과 감독이 불충분함을 시사한다. 실사에서는 또한 녹슨 패스박스, 청결하지 않은 저울과 발판 사다리 등 상태가 불량한 설비와, Grade B 내에서 불합격 자재 및 IPC 검체에 개방형 용기를 사용하는 사례가 확인되었다. 이러한 결함은 중요 제조구역 내에서 허용될 수 없는 오염 위험에 해당한다. 자재 및 GMP 문서의 정리와 관리에서도 상당한 취약성이 발견되었으며, 여기에는 운영 문서, 미생물 기록, 페트리 접시 및 기타 자재가 증축구역 등 관리되지 않는 구역에 보관되어 있던 사례가 포함된다. 무균 충전에 사용되는 배관에 연결된, 노후화되고 식별되지 않은 가스 실린더가 발견되어 관리되지 않는 물질이 제품과 접촉할 가능성에 대한 우려가 더욱 커졌다. 기록 누락, 일관성 없는 기재, 불명확한 용어 사용, 그리고 수행되지 않았음에도 보고된 분석 활동 등 중대한 데이터 완전성 결함이 확인되었다. 이러한 문제는 GMP 문서의 신뢰성을 저해하고 배치 출하 결정의 정확성에 대한 우려를 야기한다. 품질관리 시험실에서는 원료의약품(API)에 대한 필수 시험이 제조업자에 의해 수행되지 않았고, 보관용 검체가 부적절하게 보관되었으며, 완제의약품 검체에 적절한 식별표시가 없었고, 무균시험이 부적합한 설비를 사용하여 수행되었다. 이러한 결함은 분석 결과의 타당성과 제품 품질 보증에 중대한 영향을 미친다. 오염관리전략(CCS)에서도 주요 미비점이 확인되었는데, CCS는 뒤늦게 시행되었고 Grade B에서의 API 노출, 환경모니터링 취약성, 인원 제한, HEPA 필터 교체 근거, 소독제 승인 등 여러 오염 위험을 다루지 못하였다. 마지막으로, 배치 문서에는 요구되는 검체채취에 대한 증빙이 없고 라인 클리어런스 검증이 불완전하여 배치 추적성과 무균 작업 준비 상태가 훼손되었다.\n\nNCA가 취하였거나 제안한 조치: 기타. 해당 제조소가 시장에 출시한 의약품이 없고, 동일한 유효성분 및 함량을 함유한 의약품을 보유한 대체 제조소가 포르투갈에서 허가되어 있으므로 포르투갈 시장에는 영향이 없다. 해당 제조소에 대해서는 모든 중대 및 주요 결함이 적절히 조치되고 그 이행이 후속 실사를 통해 확인될 때까지 비준수 보고서를 발행하기로 결정되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "a1f4eab5c784206c4c344abcf7b7dab2"
  },
@@ -1633,21 +1633,21 @@
  {
   "finding_id": "finding-0a55e2e983b25e4a6c3249da",
   "finding_text": "Equipment was not disinfected prior to entering the aseptic processing areas.",
-  "finding_text_ko": "장비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
+  "finding_text_ko": "설비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "e67c67cc4c0bd9266036db3f0e3d2575"
  },
  {
   "finding_id": "finding-172396a302a0dec008df8200",
   "finding_text": "Equipment was not disinfected p1ior to entering the aseptic processing areas.",
-  "finding_text_ko": "장비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
+  "finding_text_ko": "설비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "e67c67cc4c0bd9266036db3f0e3d2575"
  },
  {
   "finding_id": "finding-2497df9e9ca814208886f118",
   "finding_text": "Equipment was not disinfected prior to entering the aseptic processing areas.",
-  "finding_text_ko": "장비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
+  "finding_text_ko": "설비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "e67c67cc4c0bd9266036db3f0e3d2575"
  },
@@ -1885,14 +1885,14 @@
  {
   "finding_id": "finding-6ac06b664df7f0051b3f1ad5",
   "finding_text": "The ISO 5 classified aseptic processing areas had difficult to clean equipment or surface.",
-  "finding_text_ko": "ISO 5 등급 무균공정 구역에 세척이 어려운 장비 또는 표면이 있었다.",
+  "finding_text_ko": "ISO 5 등급 무균공정 구역에 세척이 어려운 설비 또는 표면이 있었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "1bd2cf7182ba560233685b830067235a"
  },
  {
   "finding_id": "finding-eb9df0654162c1b70bc963f3",
   "finding_text": "The ISO 5 classified aseptic processing areas had difficult to clean equipment or surface.",
-  "finding_text_ko": "ISO 5 등급 무균공정 구역에 세척이 어려운 장비 또는 표면이 있었다.",
+  "finding_text_ko": "ISO 5 등급 무균공정 구역에 세척이 어려운 설비 또는 표면이 있었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "1bd2cf7182ba560233685b830067235a"
  },
@@ -1934,217 +1934,217 @@
  {
   "finding_id": "finding-7072446f01934581c7928102",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-707a0f5070140caff29a794c",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-710ac1e862583a85cbd0cee4",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-712157d6bcaf524140c15c18",
   "finding_text": "A septic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-71cbcfe2e76d4b4fb0de18d6",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-72887ada54572921feddd683",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-730842e65c810f231d46ff61",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the ro om and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-7483a80188d06dade92654a8",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-74d01c0905f6c56465a02e28",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce a septic con ditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-75a004cadcdcd446dc8f449e",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-76c2f243c471cb1e9fef40a6",
   "finding_text": "Aseptic processing areas are deficient re garding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-78b996d0463d428cf722ee9e",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-7a475e8b09cff08b0c2a8ad9",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-7eb4d13bc4569387b3b89281",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-7f74640dbe4534e5a3b6b28f",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce a se ptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-8163c81de35d9db1507174e1",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-82fddf1eff99f58df1ae528b",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-85062f2abbf092fe8fd76282",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-85dd7ab0030f0b9bc5be4c25",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-8885652347ec27ba2e6626ee",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-92ab0b2fff2081b8fdc347cc",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-9b5b47cd664cf078dca27fee",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-9ee799113eb5e8e1d1648733",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-9f8a559a8c36128c3f5e232e",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning a nd disinfecting the room and e quipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-a9d2eb4dadc0b3e81ecf1366",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-ab63a5d7d267649e4d7c9882",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-ab9073e3ebe216caefd72d14",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-ae1559f8c29777014c360468",
   "finding_text": "Aseptic processing areac; are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-ae675268e60a02b15d73a6e2",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-affb3780e14436768fb770d2",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
  {
   "finding_id": "finding-b04cf5608fa7895c305deafc",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "5b2737a03d8081351c0ec35e34500d0a"
  },
@@ -2725,112 +2725,112 @@
  {
   "finding_id": "finding-72194bfa2fd92d70fbffaf0a",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-729dffd45dd39e8edd212950",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-73363de555a5b96c799db2bb",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-7c08981edef70c6c246c852d",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-7d08cf3171669b92bfa09257",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-818fe0ea187be276dcc10ea8",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equ ipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-8274349914716b7a6a7e0108",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-831173a189f7664134bcd268",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-89a92b4d56b1534e5b9ad1f5",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions .",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-8b43502d75e9a4e6bace5ccd",
   "finding_text": "Aseptic processing areas are defi cie nt regarding systems for maintaining any equipment used to control the aseptic co nditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-8d9158bdd2c0fae5ca42e9b9",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to coolrol the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-9daeb2f6c633504fe9914547",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-a309ef74a418f74e9b0e4954",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-a5061d03f1af4c4e8b4cdfde",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-a85d23255d4b0323420725de",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
  {
   "finding_id": "finding-aff7cdc4ab87a204627f288a",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "15c992e67837f28c92329fb5d77a1ddb"
  },
@@ -2900,21 +2900,21 @@
  {
   "finding_id": "finding-80670f5d3dc75f757ab52f78",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 장비 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 설비 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "61c494ce4a4a55b49b43374ca3094e83"
  },
  {
   "finding_id": "finding-8f8d67fa16ea4b503bb654af",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 장비 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 설비 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "61c494ce4a4a55b49b43374ca3094e83"
  },
  {
   "finding_id": "finding-80841b5f6e687c3944757220",
   "finding_text": "equipment materials and or supplies are not disinfected prior to entering the aseptic processing areas.",
-  "finding_text_ko": "장비, 자재 또는 소모품이 무균공정 구역에 반입되기 전에 소독되지 않았다.",
+  "finding_text_ko": "설비, 자재 또는 소모품이 무균공정 구역에 반입되기 전에 소독되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "6b9d5cb662e2897ba8b19b963f005208"
  },
@@ -2942,7 +2942,7 @@
  {
   "finding_id": "finding-88a41bd7ef65b0b459f946ab",
   "finding_text": "The ISO 5 classified aseptic processing areas had difficult to clean equipment or surface.",
-  "finding_text_ko": "ISO 5 등급 무균공정 구역에 세척이 어려운 장비 또는 표면이 있었다.",
+  "finding_text_ko": "ISO 5 등급 무균공정 구역에 세척이 어려운 설비 또는 표면이 있었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8e683ffe49e80f5e39b8638ad61461f1"
  },
@@ -2977,14 +2977,14 @@
  {
   "finding_id": "finding-8b99f9128bb1d4810333dba3",
   "finding_text": "Equipment was not disinfected prior to entering the aseptic processing areas.",
-  "finding_text_ko": "장비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
+  "finding_text_ko": "설비가 무균공정 구역에 반입되기 전에 소독되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "baeb2e60bad71b224f8bbb0f747ee081"
  },
  {
   "finding_id": "finding-93639be635b2c0110bfb5793",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to ensure aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 보장하기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 보장하기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "31b3d12d6f8388f3ea9c5cf5d04b7aa8"
  },
@@ -3061,7 +3061,7 @@
  {
   "finding_id": "finding-a42576cc287e1d35696af156",
   "finding_text": "Equipment, materials, and/or supplies are not adequately disinfected prior to entering the aseptic processing areas.",
-  "finding_text_ko": "장비, 자재 및/또는 소모품이 무균공정 구역에 반입되기 전에 적절히 소독되지 않았다.",
+  "finding_text_ko": "설비, 자재 및/또는 소모품이 무균공정 구역에 반입되기 전에 적절히 소독되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "85c4f214819b21ddc2ecc234c37e00a4"
  },
@@ -3089,7 +3089,7 @@
  {
   "finding_id": "finding-aa7577b1d2e69bc411a64a0c",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment Sporicidal disinfection of aseptic manufacturing areas is only performed redacted b4.",
-  "finding_text_ko": "무균공정 구역의 작업실 및 장비의 세척·소독 시스템이 미흡했다. 무균 제조 구역의 포자살균 소독은 [redacted]로만 수행되었다.",
+  "finding_text_ko": "무균공정 구역의 작업실 및 설비의 세척·소독 시스템이 미흡했다. 무균 제조 구역의 포자살균 소독은 [redacted]만 수행되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "fb18b52b85875f2651c56c87a5196e7b"
  },
@@ -3390,140 +3390,140 @@
  {
   "finding_id": "finding-0132a70bbf00156898b1ceed",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-0f0932cc90f1adc1392cf2f0",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-207a3d7a394420123c66b62f",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-2136ce7d9c429b55ae73d89f",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-2dd95ff81159f2d2e475acbc",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-3ac5155f226785ba356a4cea",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-3c51993c09a12bdf9cc6f609",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-57483d17e172f4e19f178d01",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-5df287d12458f07fd6b3664b",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-6025ce09d0b89540451a3089",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-7796544ec418bc490c444e10",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-897b56e3e7d3f12bef911375",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-a49fbc6f734df3cfa4a34f06",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-a8dd25554af7b6ff0795dceb",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-ab310038b036141604974f2a",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-cf688dc7743eaefdd8d44c41",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 장비의 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 작업실 및 설비의 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "771500b8aa9de9228f154ae883acd529"
  },
  {
   "finding_id": "finding-03678caaeb717050d5292260",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "be7d82d7b5c81942365d846bdd492bdd"
  },
  {
   "finding_id": "finding-4fc4283a7f31bffbc94b5d3a",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "be7d82d7b5c81942365d846bdd492bdd"
  },
  {
   "finding_id": "finding-c54f2a9579e887a71ad7db49",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "be7d82d7b5c81942365d846bdd492bdd"
  },
  {
   "finding_id": "finding-c96a8f997d58da340583f9df",
   "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 장비의 유지관리 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 관리하는 데 쓰는 설비의 유지관리 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "be7d82d7b5c81942365d846bdd492bdd"
  },
@@ -3747,35 +3747,35 @@
  {
   "finding_id": "finding-2d7255e41787e39827c2e399",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 장비 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 설비 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c7e1cebb971c4a82e06b35db11e61a57"
  },
  {
   "finding_id": "finding-45aca4fe75dac9ab95991160",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 장비 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 설비 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c7e1cebb971c4a82e06b35db11e61a57"
  },
  {
   "finding_id": "finding-a1bb797a5ed6e967ca8f5d40",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 장비 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 설비 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c7e1cebb971c4a82e06b35db11e61a57"
  },
  {
   "finding_id": "finding-f07a548bf0f11dd43ac96ea2",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 장비 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 설비 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c7e1cebb971c4a82e06b35db11e61a57"
  },
  {
   "finding_id": "finding-f66d100f35c7f2f60ff6bb72",
   "finding_text": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the equipment to produce aseptic conditions.",
-  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 장비 세척·소독 시스템이 미흡했다.",
+  "finding_text_ko": "무균공정 구역의 무균 조건을 만들기 위한 설비 세척·소독 시스템이 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c7e1cebb971c4a82e06b35db11e61a57"
  },
@@ -4433,28 +4433,28 @@
  {
   "finding_id": "finding-a404e3b77afc643d2e523790",
   "finding_text": "Personnel conducted aseptic manipulations and placed equipment/supplies in an area that blocked the movement of first pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c0c490f96ea53e3a6363ed1d89fd25ee"
  },
  {
   "finding_id": "finding-e7bf7bbc9997c4c29a04077b",
   "finding_text": "Personnel conducted aseptic manipulations and placed equipment/supplies in an area that blocked the movement offirst pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c0c490f96ea53e3a6363ed1d89fd25ee"
  },
  {
   "finding_id": "finding-c39f48e93d2939a8bbea2f99",
   "finding_text": "Personnel were observed conducting aseptic manipulations or placing equipment/supplies in an area that blocked the movement of first pass air around an open unit, whether before or after it is filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 장비·소모품을 놓는 것이 관찰되었다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 설비·소모품을 놓는 것이 관찰되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "fd5c4b33cacb56f1f3edbbd50e036a0c"
  },
  {
   "finding_id": "finding-0419a553f217afe271887006",
   "finding_text": "Personnel were observed conducting aseptic manipulations or placing equipment/supplies in an area that blocked the movement of first pass air around an open unit, whether before or after it is filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 장비·소모품을 놓는 것이 관찰되었다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 설비·소모품을 놓는 것이 관찰되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "82e4ad3974ba51820635c3de76d6860a"
  },
@@ -4503,49 +4503,49 @@
  {
   "finding_id": "finding-19f131bf9b04c201d3ac58d2",
   "finding_text": "Personnel were observed conducting aseptic manipulations or placing equipment/supplies in an area that blocked the movement of first pass air around an open unit, whether before or after it is filled with sterile product Specifically, A.",
-  "finding_text_ko": "직원이 무균 제품 충전 전 또는 후의 개방된 용기 주변의 일차 공기(first pass air) 흐름을 차단하는 구역에서 무균 조작을 수행하거나 장비/소모품을 배치하는 것이 관찰되었다. 구체적으로, A. (판독 불가)",
+  "finding_text_ko": "직원이 무균 제품 충전 전 또는 후의 개방된 용기 주변의 일차 공기(first pass air) 흐름을 차단하는 구역에서 무균 조작을 수행하거나 설비/소모품을 배치하는 것이 관찰되었다. 구체적으로, A. (판독 불가)",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8ce510fcf815d8ea7ef94e1a203991ec"
  },
  {
   "finding_id": "finding-313552a48b39ae3e600ca1cf",
   "finding_text": "Personnel were observed conducting aseptic manipulations or placing equipment/supplies in an area that blocked the movement of first pass air around an open unit, whether before or after it is filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 장비·소모품을 놓는 것이 관찰되었다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 설비·소모품을 놓는 것이 관찰되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "070fcdf234d8ffaffcef40861a843156"
  },
  {
   "finding_id": "finding-32ceb0c323a26c276cf384fc",
   "finding_text": "Personnel were observed·conducting aseptic manipulations or placing equipment/supplies in an area that blocked the movement of first pass air around an open unit, whether before or after it is filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 장비·소모품을 놓는 것이 관찰되었다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하거나 설비·소모품을 놓는 것이 관찰되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "f51b7c66cdcd3936d5edbf9660beb536"
  },
  {
   "finding_id": "finding-42b1f0eca918d4508d6a9796",
   "finding_text": "Personnel conducted aseptic manipulations and placed equipment/supplies in an area that blocked the movement of first pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8c3530a03d6c332a4e7e665b12c6b460"
  },
  {
   "finding_id": "finding-a9b13b6c41c6c36e7236d4a5",
   "finding_text": "Personnel conducted aseptic manipulations and placed equipment/supplies in an area that blocked the movement of first pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8c3530a03d6c332a4e7e665b12c6b460"
  },
  {
   "finding_id": "finding-d8c125916cea2bf807e1401b",
   "finding_text": "Personnel conducted aseptic manipulations and placed equipment/supplies in an area that blocked the movement of first pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8c3530a03d6c332a4e7e665b12c6b460"
  },
  {
   "finding_id": "finding-5c1e4ddcdb14db71e27f858b",
   "finding_text": "Your sterile technician conducted aseptic manipulation and placed equipment/supplies in an area that blocks the movement of first pass air around an open unit.",
-  "finding_text_ko": "귀사의 무균 기술자가 개방된 용기 주변의 일차 공기(first pass air) 흐름을 차단하는 구역에서 무균 조작을 수행하고 장비/소모품을 배치했다.",
+  "finding_text_ko": "귀사의 무균 기술자가 개방된 용기 주변의 일차 공기(first pass air) 흐름을 차단하는 구역에서 무균 조작을 수행하고 설비/소모품을 배치했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "1a21b81ce5fc53d45ae5f34763528c42"
  },
@@ -4559,7 +4559,7 @@
  {
   "finding_id": "finding-a583c61fc8ddf5a2fdcec944",
   "finding_text": "Personnel were observed conducting aseptic manipulations or placing equipment/supplies in an area that blocked the movement of first pass air around uncapped syringes, whether before or after it is filled with sterile product.",
-  "finding_text_ko": "직원이 무균 제품 충전 전후에 뚜껑이 없는 주사기 주변의 일차 공기(first pass air) 흐름을 차단하는 구역에서 무균 조작을 수행하거나 장비/소모품을 배치하는 것이 관찰되었다.",
+  "finding_text_ko": "직원이 무균 제품 충전 전후에 뚜껑이 없는 주사기 주변의 일차 공기(first pass air) 흐름을 차단하는 구역에서 무균 조작을 수행하거나 설비/소모품을 배치하는 것이 관찰되었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "e189ab876469b844a991fc1abf443bb8"
  },
@@ -4580,14 +4580,14 @@
  {
   "finding_id": "finding-e2fb070db3d2aecabfa43008",
   "finding_text": "Personnel conducted aseptic manipulations and placed equipment/supplies in an area that blocked the movement of first pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "cfc5721f71215ee0b8b2dd44149a7ab7"
  },
  {
   "finding_id": "finding-e79729ed1b9047ec213dc40c",
   "finding_text": "Personnel conducted aseptic manipulations and placed equipment/supplies in an area that blocked the movement of first pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에서 무균 조작을 수행하고 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "2ef3e84e0b74f380e476c6b14b2d9926"
  },
@@ -4608,7 +4608,7 @@
  {
   "finding_id": "finding-fa999aca1997404105754253",
   "finding_text": "Personnel placed equipment/supplies in an area that blocked the movement of first pass air around an open unit, either before or after it was filled with sterile product.",
-  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에 장비·소모품을 놓았다.",
+  "finding_text_ko": "작업자가 무균 제품 충전 전 또는 후의 개방 용기 주변 일차 공기(first pass air) 흐름을 막는 구역에 설비·소모품을 놓았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "938da5034d93923f5d28cf16c674bc2d"
  },
@@ -4811,7 +4811,7 @@
  {
   "finding_id": "finding-0ff35d8ddd3427be83ed0c13",
   "finding_text": "Cleaning of production and processing areas, equipment and utensils used for the production of highly potent and beta-lactam containing drugs is inadequate to prevent potential cross-contamination.",
-  "finding_text_ko": "고활성 및 베타락탐 함유 의약품 생산에 사용되는 생산·가공 구역, 장비 및 기구의 세척이 잠재적 교차오염을 방지하기에 미흡했다.",
+  "finding_text_ko": "고활성 및 베타락탐 함유 의약품 생산에 사용되는 생산·가공 구역, 설비 및 기구의 세척이 잠재적 교차오염을 방지하기에 미흡했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "12edc8e1885c5938cfef9fba0a86e2f7"
  },
@@ -5602,7 +5602,7 @@
  {
   "finding_id": "finding-468314f3cb5caa4182df0f73",
   "finding_text": "There is a lack of adequate separation within facility design and equipment placement within the ISO classified and non-classified areas to prevent contamination.",
-  "finding_text_ko": "오염 방지를 위해 ISO 등급 구역과 비등급 구역의 시설 설계 및 장비 배치에서 적절한 분리가 이루어지지 않았다.",
+  "finding_text_ko": "오염 방지를 위해 ISO 등급 구역과 비등급 구역의 시설 설계 및 설비 배치에서 적절한 분리가 이루어지지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "9bb5b5788ee7282cb0503d9cc4e8cd8c"
  },
@@ -6253,91 +6253,91 @@
  {
   "finding_id": "finding-76f20d60cfc56ee73ebce90c",
   "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8858e4095d3cd502576f3ed0575a64c0"
  },
  {
   "finding_id": "finding-7f520dbcdb74f2dc1d1e14a5",
   "finding_text": "Equipment and utensils are not cleaned, maintained, and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8858e4095d3cd502576f3ed0575a64c0"
  },
  {
   "finding_id": "finding-959104b7e03c9e788f052f7d",
   "finding_text": "Equipment and utensils are not cleaned, maintained, and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the dmg product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8858e4095d3cd502576f3ed0575a64c0"
  },
  {
   "finding_id": "finding-9e154b5cfbbb8833d32f6ed1",
   "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product .",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8858e4095d3cd502576f3ed0575a64c0"
  },
  {
   "finding_id": "finding-9fca1eddc2cf74d58561b5b7",
   "finding_text": "Equipment and utensils are not cleaned, maintained, and sanitized at appropriate intervals to prevent contamination that would alter the safary, identity, strength, quality or purity ofthe drug product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "8858e4095d3cd502576f3ed0575a64c0"
  },
  {
   "finding_id": "finding-79053e0a29ce1b5ffb843451",
   "finding_text": "Records are not kept for the sanitizing of equipment.",
-  "finding_text_ko": "장비의 위생처리 기록이 보관되지 않았다.",
+  "finding_text_ko": "설비의 위생처리 기록이 보관되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "b1ae0796ae2e60dd8842c0817caf9c8b"
  },
  {
   "finding_id": "finding-7b1c5372a87c419f9515c76c",
   "finding_text": "Equipment and utensils are not cleaned, maintained, and sanitized at appropriate intervals to prevent malfunctions and contamination that would alter the safety, identity, strength, quality or purity of tbe drug product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오작동 및 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오작동 및 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "32649d4dcddf15a7fa03ea25a1b9d46d"
  },
  {
   "finding_id": "finding-a8684133ae74df09fb4d4f93",
   "finding_text": "Equipment and utensils are not cleaned, maintained and sanitized at appropriate intervals to prevent malfunctions and contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오작동 및 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오작동 및 오염을 방지하도록 적절한 간격으로 세척, 유지관리 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "32649d4dcddf15a7fa03ea25a1b9d46d"
  },
  {
   "finding_id": "finding-8845a80aa668686cae347f1f",
   "finding_text": "Records are not kept for the cleaning and sanitizing of equipment.",
-  "finding_text_ko": "장비의 세척 및 위생처리 기록이 보관되지 않았다.",
+  "finding_text_ko": "설비의 세척 및 위생처리 기록이 보관되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c92a0fc9a8a6463661a027463359b24f"
  },
  {
   "finding_id": "finding-8ac77df7657180af5009c8b9",
   "finding_text": "Records are not kept for the cleaning and sanitizing of equipment.",
-  "finding_text_ko": "장비의 세척 및 위생처리 기록이 보관되지 않았다.",
+  "finding_text_ko": "설비의 세척 및 위생처리 기록이 보관되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c92a0fc9a8a6463661a027463359b24f"
  },
  {
   "finding_id": "finding-8f8758f33cca8ff86bcf731d",
   "finding_text": "Equipment and utensils are not cleaned and sanitized at appropriate intervals to prevent that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 (판독 불가)을(를) 방지하도록 적절한 간격으로 세척 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 (판독 불가)을(를) 방지하도록 적절한 간격으로 세척 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c2a48829cdc02b799e6e589dc381f3da"
  },
  {
   "finding_id": "finding-aebc3a27c6804eda2c112720",
   "finding_text": "Equipment and utensils are not cleaned and sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
-  "finding_text_ko": "장비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 (판독 불가)을(를) 방지하도록 적절한 간격으로 세척 및 위생처리되지 않았다.",
+  "finding_text_ko": "설비와 기구가 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 변경할 수 있는 오염을 방지하도록 적절한 간격으로 세척 및 위생처리되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "c2a48829cdc02b799e6e589dc381f3da"
  },
  {
   "finding_id": "finding-93bdd5ea611f415a32585bca",
   "finding_text": "Your firm failed to clean, maintain, and, as appropriate for the nature of the drug, sanitize and/or sterilize equipment and utensils at appropriate intervals to prevent malfunctions or contamination that would alter th e safety, identity, strength, quality, or purity of the drug product beyond the official or other establishe d requirements.",
-  "finding_text_ko": "업체는 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 공식 또는 기타 설정 요건을 벗어나 변경할 수 있는 오작동 또는 오염을 방지하도록, 의약품 특성에 적절하게 장비와 기구를 적절한 간격으로 세척, 유지관리, 위생처리 및/또는 멸균하지 않았다.",
+  "finding_text_ko": "귀사는 의약품의 안전성, 동일성, 함량, 품질 또는 순도를 공식 또는 기타 설정 요건을 벗어나 변경할 수 있는 오작동 또는 오염을 방지하도록, 설비와 기구를 적절한 간격으로 세척, 유지관리하고 의약품의 특성에 맞게 위생처리 및/또는 멸균하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "e675805c206c30dc12cd3bb461505a3e"
  },
@@ -6484,7 +6484,7 @@
  {
   "finding_id": "finding-8ae7097fc5654beed39f3003",
   "finding_text": "Written procedures for cleaning and maintenance fail to include description in sufficient detail of methods, equipment and materials used, description in sufficient detail fo the methods of disassembling and reeassembling equipment is necessary to assure proper cleaning and maintenance and parameters relevant to the operation.",
-  "finding_text_ko": "세척 및 유지관리 서면 절차에는 사용되는 방법, 장비 및 자재에 대한 충분히 상세한 설명, 적절한 세척 및 유지관리를 보장하기 위해 필요한 장비 분해 및 재조립 방법에 대한 충분히 상세한 설명, 그리고 작업 관련 변수가 포함되지 않았다.",
+  "finding_text_ko": "세척 및 유지관리 서면 절차에는 사용되는 방법, 설비 및 자재에 대한 충분히 상세한 설명, 적절한 세척 및 유지관리를 보장하기 위해 필요한 설비 분해 및 재조립 방법에 대한 충분히 상세한 설명, 그리고 작업 관련 변수가 포함되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "36263152719050bc61c22d9d138c0760"
  },
@@ -6519,7 +6519,7 @@
  {
   "finding_id": "finding-922d7aa5dd553bad4f28734a",
   "finding_text": "Failure to sign and date equipment validation/revalidation records.",
-  "finding_text_ko": "장비 밸리데이션/재밸리데이션 기록에 서명 및 날짜가 기재되지 않았다.",
+  "finding_text_ko": "설비 밸리데이션/재밸리데이션 기록에 서명 및 날짜가 기재되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "b4f010e1e3e3da2e247ba3c324e784e1"
  },
@@ -6533,7 +6533,7 @@
  {
   "finding_id": "finding-963e6a50b8b6940112fe6286",
   "finding_text": "Written procedures are not followed for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product Specifically, several leaks were noted in the high purity water system, including one from a sample port atHDIOlwhich is hard plumbed to the wall mounted tester unit, dripping at an observed rate of several drops per second.",
-  "finding_text_ko": "기구를 포함하여 의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비의 세척 및 유지관리에 대한 서면 절차가 준수되지 않았다. 구체적으로 고순도수 시스템에서 HDI01 검체채취구의 누수를 포함해 여러 누수가 확인되었고, 해당 채취구는 벽에 부착된 시험기에 배관으로 고정 연결되어 관찰 시 초당 여러 방울이 떨어졌다.",
+  "finding_text_ko": "기구를 포함하여 의약품의 제조, 가공, 포장 또는 보관에 사용되는 설비의 세척 및 유지관리에 대한 서면 절차가 준수되지 않았다. 구체적으로 고순도수 시스템에서 HDI01 검체채취구의 누수를 포함해 여러 누수가 확인되었고, 해당 채취구는 벽에 부착된 시험기에 배관으로 고정 연결되어 관찰 시 초당 여러 방울이 떨어졌다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d243cb37ad8a1bb209ffbc2ac32259c6"
  },
@@ -6575,7 +6575,7 @@
  {
   "finding_id": "finding-9d0a1b04bf043bfc5438bd95",
   "finding_text": "Equipment used in the manufacture, processing, packing or holding of drug products is not of appropriate design to facilitate operations for its intended use and cleaning and maintenance, Specifically, • The Infant and AQult Glycerin Suppository filling line is not appropriate for the manufacture ofthe OTC drug products in that there were cracked ejector pins on the glycerin press.",
-  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 장비가 의도된 용도와 세척 및 유지관리에 따른 작업을 용이하게 하기에 적절한 설계가 아니었다. 구체적으로 Infant and Adult Glycerin Suppository 충전 라인은 글리세린 프레스에 균열이 있는 이젝터 핀이 있어 OTC 의약품 제조에 적합하지 않았다.",
+  "finding_text_ko": "의약품의 제조, 가공, 포장 또는 보관에 사용되는 설비가 의도된 용도의 작업과 세척 및 유지관리를 하기 쉽게 설계되어 있지 않았다. 구체적으로 Infant and Adult Glycerin Suppository 충전 라인은 글리세린 프레스에 균열이 있는 이젝터 핀이 있어 OTC 의약품 제조에 적합하지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "52facd2751471e35a90bfb0436a0c959"
  },
@@ -6694,7 +6694,7 @@
  {
   "finding_id": "finding-c18d274c79886f448db6b855",
   "finding_text": "Records of inspections of automatic, mechanical or electronic equipment, including computers or related systems, are not the infant and Adult Glycerin Suppository Molding Press Machine and Scale Automatic Weighing Machine (used for packaging the Glycerin Suppositories) have no records of qualification.",
-  "finding_text_ko": "컴퓨터 또는 관련 시스템을 포함한 자동, 기계식 또는 전자 장비의 점검 기록이 없었으며, Infant and Adult Glycerin Suppository Molding Press Machine 및 Glycerin Suppositories 포장에 사용되는 Scale Automatic Weighing Machine에 적격성평가 기록이 없었다.",
+  "finding_text_ko": "컴퓨터 또는 관련 시스템을 포함한 자동, 기계식 또는 전자 설비의 점검 기록이 (판독 불가) 않았으며, Infant and Adult Glycerin Suppository Molding Press Machine 및 Glycerin Suppositories 포장에 사용되는 Scale Automatic Weighing Machine에 적격성평가 기록이 없었다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "b273bff88c2c54061b972317ba5f5772"
  },
@@ -7306,5 +7306,12 @@
   "finding_text_ko": "FDA의 검토 결과, 이 제품은 연방 식품·의약품·화장품법(FD&C Act) 제505(a)조, 21 U.S.C. § 355(a)를 위반하여 판매되는 미승인 신약(unapproved new drug)입니다. 또한, 본 제품은 FD&C법 제502조, 21 U.S.C. § 352에 따라 허위표시된 의약품입니다. 본 제품을 주간 통상에 반입하거나 반입을 위해 인도하는 행위는 FD&C법 제301조(a)항 및 (d)항, 21 U.S.C. § 331(a) 및 (d)에 따라 금지됩니다. 현재 \"중증급성호흡기증후군 코로나바이러스-2(SARS-CoV-2)\"로 명명된 신종 코로나바이러스로 인한 호흡기질환의 전 세계적 대유행이 진행 중입니다. 이 바이러스로 인한 질병은 \"코로나바이러스감염증-2019(COVID-19)\"로 명명되었습니다. 2020년 1월 31일, 미국 보건복지부(HHS)는 COVID-19와 관련한 공중보건 비상사태를 선포하고 HHS 산하 부서를 동원하였습니다. [3] 또한, 2020년 3월 13일에는 COVID-19에 대응하여 국가 비상사태에 대한 대통령 선포가 있었습니다. [4] 이에 따라 FDA는 사람의 COVID-19를 완화, 예방, 치료, 진단 또는 치유한다고 주장하면서도 FDA의 승인이나 허가를 받지 않은 특정 제품으로부터 소비자를 보호하기 위한 긴급 조치를 취하고 있습니다. 아래에서 설명하는 바와 같이, 귀사는 사람의 COVID-19를 완화, 예방, 치료, 진단 또는 치유하기 위한 것으로 의도된 제품을 판매하고 있습니다. FDA는 귀사가 COVID-19의 완화, 예방, 치료, 진단 또는 치유를 위한 미승인 및 미허가 제품의 판매를 즉시 중단하는 조치를 취할 것을 요청합니다. 귀사의 웹사이트 및/또는 표시에서 확인된, 귀사 제품의 사용 목적을 입증하고 이를 COVID-19의 치료 또는 예방에 안전하고/하거나 효과적인 것으로 오도하여 표현하는 주장의 예는 다음과 같습니다: 귀사 제품에 동봉된 제품 첨부문서의 \"언제 물티슈를 교체해야 하나요\"라는 항목 아래: \"그러나 COVID-19가 쉽게 전파되는 질병이라는 점을 감안하여, 안전을 위해 짙은 검은색에서 색이 바래거나 변색이 시작될 때 교체해 주시기를 권장합니다. 이는 활성 성분인 요오드가 고갈되기 시작했다는 신호입니다(그래서 저희는 \"작동하는 것을 눈으로 확인할 수 있습니다\"라고 말합니다). 저희는 COVID-19 관련 시험을 진행하는 동안, 당분간 이러한 보다 보수적인 조치를 권장하고 있습니다. COVID-19는 신체 밖에서는 매우 쉽게 파괴되는 바이러스이며, 본 물티슈는 훨씬 더 강한 병원체에 대해서도 시험을 거쳤다는 점을 유념하시기 바랍니다.\" \"체스트넛힐(Chestnut Hill)의 한 가족이 30일간 지속되며 600회까지 사용할 수 있는 살균 물티슈를 생산하고 있습니다... 거의 91세에 가까운 나이에도 발명가 솔로몬 로젠블랫(Solomon Rosenblatt)은 여전히 박테리아, 진균, 바이러스를 닦아내는 새로운 방법을 고안해 내고 있습니다. 그의 최신 제품은 특히 COVID-19 상황에서 유의미합니다. IoWipe는 손을 닦는 데 사용할 수 있는 재사용 가능한 요오드 기반 스펀지입니다.\" [귀사의 웹페이지 www.cp.camacenter.com/iomedia에서 발췌, 귀사는 또한 이를 \"(IoWipe.com에서 구매 가능)\"이라는 괄호 문구와 함께 2020년 9월 2일 귀사의 소셜미디어 웹페이지 https://www.facebook.com/IoWipe/에 게시하였습니다] \"힐(Hill)의 90세 과학자, 'IoWipe' 발명; 팬데믹에 맞서다... 이 발명품은 수년 전에 만들어졌지만, COVID-19 세계적 대유행이 발생하기 전까지는 그에 대한 강한 수요가 존재하지 않는 것처럼 보였습니다. 이 제품은 2019년 말, 즉 수요가 구체화되기 직전에 탄생했습니다... '전 세계적 대유행과 앞으로 더욱 빈번하게 발생할 것으로 예상되는 미래의 대유행에 비추어 볼 때, 지금 IoWipe에 대한 명백한 수요가 존재합니다. 이는 안전한 양의 요오드를 방출하는 개인용, 편리하고 재사용 가능하며 비용 효율적인 물티슈입니다. 저는 이것이 알코올 젤이나 일회용 물티슈에 비해 더 우수한 선택지라고 믿습니다.'\" [귀사의 웹페이지 www.cp.camacenter.com/iomedia에서 발췌] \"환자들에게 CAMA(저희 침술원)의 임시 휴업에 관한 COVID-19 이메일을 발송하면서 저희 항바이러스 물티슈인 IoWipes에 대해 언급한 후, 저희는 그중 다수가 지역 주민인 30건의 주문을 받았습니다. 그래서 오늘 밤 저희는 파티백에 담은 항바이러스 손 물티슈와 휴대폰 물티슈를 친구들과 환자들에게[원문 그대로] 배달하기 위해 차를 몰고 다니고 있습니다!\" 귀사는 또한 귀사의 게시물에 \"IoWipes - 재사용 가능한 손 물티슈, iowipe.com에서 구매 가능\"이라고 답글을 달았습니다 [2020년 3월 24일 귀사의 소셜미디어 웹페이지 https://www.facebook.com/IoWipe/ 게시물에서 발췌] 귀사는 이 서한에서 인용된 위반사항을 해결하기 위해 즉각적인 조치를 취해야 합니다. 이 서한은 귀사의 제품 또는 운영과 관련하여 존재하는 위반사항의 전체 목록을 의도한 것이 아닙니다. 귀사가 판매하는 제품이 FD&C법 및 FDA의 시행 규정을 준수하도록 보장하는 것은 귀사의 책임입니다. FDA는 귀사가 웹사이트, 제품 라벨 및 기타 표시와 판촉 자료를 검토하여, FDA로부터 승인받지 않은 COVID-19 관련 용도에 대해 귀사의 제품을 안전하고 효과적인 것으로 오도하여 표현하지 않고, FD&C법을 위반하여 제품을 허위표시하는 주장을 하지 않도록 할 것을 권고합니다. 위반사항을 적절히 시정하지 못할 경우, 압류 및 금지명령을 포함하되 이에 국한되지 않는 법적 조치가 취해질 수 있습니다. FDA는 소비자에게 FDA의 승인, 허가 또는 인가를 받지 않았으면서 COVID-19의 치료 또는 예방에 안전하고/하거나 효과적이라고 오도하여 표현되는 특정 제품을 구매하거나 사용하지 말 것을 권고하고 있습니다. 귀사는 FD&C법을 위반하여 COVID-19 관련 제품을 판매 또는 유통함으로써 FDA로부터 경고서한을 받은 업체 및 웹사이트의 FDA 웹사이트 게시 목록에 등재될 예정입니다. 이 목록은 http://www.fda.gov/consumers/health-fraud-scams/fraudulent-coronavirus-disease-covid-19-products 에서 확인할 수 있습니다. 귀사가 COVID-19의 완화, 예방, 치료, 진단 또는 치유를 위한 미승인 및 미허가 제품의 판매를 해결하기 위한 조치를 취하고, FDA가 적절한 시정조치를 확인한 이후에는, 귀사가 이러한 시정조치를 취했음을 나타내도록 게시된 목록이 갱신될 것입니다. 이 서한은 FDA의 우려 사항을 귀사에 통지하고 이를 해결할 기회를 제공하기 위한 것입니다. 귀사가 미국에 소재하지 않는 경우, 허위표시되거나 미승인된 신약으로 보이는 제품은 미국으로의 수입을 위해 제공될 경우 억류되거나 반입이 거부될 수 있음을 유의하시기 바랍니다. FDA는 귀사가 운영하는 국가의 관계 규제당국에 FDA가 위에서 언급한 귀사의 제품을 미국 소비자에게 합법적으로 판매될 수 없는 미승인 및 허위표시 제품으로 간주하고 있다는 점을 통지할 수 있습니다. 또한, 15 U.S.C. § 41 이하에 규정된 FTC법에 따라, 해당 주장이 제기된 시점에 그 주장이 사실임을 입증하는 충분하고 신뢰할 수 있는 과학적 증거(적절한 경우 잘 통제된 인체 임상연구를 포함)를 보유하지 않은 상태에서 제품이 인체 질병을 예방, 치료 또는 치유할 수 있다고 광고하는 것은 불법입니다. COVID-19의 경우, 위에서 언급한 제품에 대해 현재 이러한 연구가 존재한다고 알려진 바가 없습니다. 따라서, 해당 제품과 관련한 코로나바이러스 관련 예방 주장은 충분하고 신뢰할 수 있는 과학적 증거로 뒷받침되지 않습니다. 귀사는 이러한 모든 주장을 즉시 중단해야 합니다. FTC법 위반은 연방지방법원의 금지명령 및 소비자에게 대금을 환불하도록 명령하는 법적 조치로 이어질 수 있습니다. 또한, 2021년도 통합세출법(Consolidated Appropriations Act, 2021, P.L. 116-260) 제FF편(Division FF) 제1401조에 규정된 COVID-19 소비자보호법(COVID-19 Consumer Protection Act)에 따라, COVID-19의 치료, 치유, 예방 또는 완화에 관하여 기만적인 주장을 하는 마케팅 업체는 위반 건당 최대 43,792달러의 민사 벌금을 부과받을 수 있습니다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "94c2f7de02c2770e05dbd513a8af2be9"
+ },
+ {
+  "finding_id": "finding-417e3f67264fa24b7d3fabfd",
+  "finding_text": "Your firm failed to test individual batches of final API for conformity with all appropriate specifications such as purity, strength, and identity prior to Specifically, your firm does not analyze for assay for all final API batches prior to The following final API products were found to not be analyzed for assay: ‘Active Pharmaceutical Number of final batches not | Number of final batches not Ingredient analyzed for Assay prior to | analyzed for Assay prior to (b) (4) P (b) (4) F in2016 in2017 ahi ( DMF 4) batches “=\" batches (b) (4) me) DMFH?@ batches batches oe (DMF#O® batches batches a (DMF#®® batches Mb atches Set.",
+  "finding_text_ko": "귀사는 최종 원료의약품(API) 개별 배치에 대해 순도, 함량, 동일성 등 모든 적절한 규격에 부합하는지 시험하지 않았다. 구체적으로, 귀사는 모든 최종 API 배치에 대해 출하 전 함량 시험을 하지는 않는다. 다음 최종 API 제품은 2016년과 2017년에 함량 시험을 하지 않은 최종 배치가 있는 것으로 확인되었다: (b)(4)",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "0b4da30f3775ae2d4482d2f4f4970a67"
  }
 ]

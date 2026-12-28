@@ -106,7 +106,8 @@ class SubscribePlacementTest(unittest.TestCase):
                 else:
                     self.assertFalse(lang == "ko" and after, f"{rel}: 한국어 면은 목록 뒤 그대로")
                     self.assertGreater(i, html.rindex('class="fd-item"'), f"{rel}: 칸이 지적 목록보다 앞이다")
-                    for later in ('id="similar"', 'id="clauses"', 'class="fd-rel"'):
+                    for later in ('id="after"', 'class="fd-top"', 'class="fd-insp"', 'class="fd-rel3"',
+                                  'id="similar"', 'id="clauses"', 'class="fd-rel"'):
                         if later in html:
                             self.assertLess(i, html.index(later), f"{rel}: 칸이 {later} 뒤로 밀렸다")
             form = html[i:html.index("</aside>", i)]
@@ -118,6 +119,36 @@ class SubscribePlacementTest(unittest.TestCase):
         for key, n in seen.items():
             self.assertGreater(n, 0, f"시험 빌드에 {key} 면이 없다 — 가드가 비어 돈다: {seen}")
         self.assertGreater(early["doc"], 0, f"지적 4건 이상 영문 문서가 시험 빌드에 없다 — 앞당김 가드가 비어 돈다: {early}")
+
+    def test_doc_opens_with_findings_and_jump_links_match_the_blocks(self):
+        """[내용부터 2026-12-28 · 대표 승인 시안] 지적 문서는 머리말 → 지적 → 나머지 칸 순서다. 뒤로 옮긴 세 칸은 머리의
+        바로가기가 잇는데, 링크는 그 칸이 있을 때만 · 칸 제목 그대로 · 빠짐없이 있어야 한다(없는 칸으로 가는 링크 금지)."""
+        blocks = {"after": 0, "clause-peers": 0, "same-firm": 0}
+        none = 0
+        for kind, rel, html in self._pages():
+            if kind != "doc":
+                continue
+            main = html[html.index("<main"):html.index("</main>")]
+            first, last = main.index('class="fd-item"'), main.rindex('class="fd-item"')
+            for later in ('class="fd-after"', 'class="fd-top"', 'class="fd-insp"', 'class="fd-rel3"', 'class="fd-about"'):
+                if later in main:
+                    self.assertGreater(main.index(later), last, f"{rel}: {later} 가 지적보다 앞이다")
+            for gone in ('class="fd-chip', 'class="kick"'):
+                self.assertNotIn(gone, main, rel)
+            have = [b for b in blocks if f'id="{b}"' in main]
+            nav = re.search(r'<nav class="fd-jump"[^>]*>(.*?)</nav>', main, re.S)
+            links = re.findall(r'<a href="#([^"]+)">([^<]+)</a>', nav.group(1)) if nav else []
+            self.assertEqual([k for k, _ in links], have, f"{rel}: 바로가기와 칸이 다르다")
+            none += not have
+            if nav:
+                self.assertLess(nav.start(), first, rel)
+            for key, label in links:
+                blocks[key] += 1
+                part = main[main.index(f'id="{key}"'):]
+                self.assertEqual(re.search(r"<h2[^>]*>([^<]+)</h2>", part).group(1), label, f"{rel}: #{key}")
+        for key, n in blocks.items():
+            self.assertGreater(n, 0, f"{key} 칸이 있는 문서가 시험 빌드에 없다: {blocks}")
+        self.assertGreater(none, 0, "세 칸이 모두 없는 문서가 시험 빌드에 없다 — '없으면 링크도 없다'가 비어 돈다")
 
     def test_copy(self):
         for kind, rel, html in self._pages():

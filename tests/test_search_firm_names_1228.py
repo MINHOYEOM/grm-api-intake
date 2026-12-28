@@ -30,11 +30,11 @@ FIRMS = [["동아제약(주)", ["동아제약(주)"], 2], ["동아에스티(주)
          ["Pfizer Inc.", ["pfizer"], 6], ["Hospira Inc. A Pfizer Company", ["hospira a pfizer"], 32],
          ["Sun Pharmaceutical Industries Limited", ["sun pharmaceutical industries"], 126],
          ["Zhejiang Hisun Pharmaceuticals", ["zhejiang hisun pharmaceuticals"], 7],
-         ["Dr. Reddy&#039;s Laboratories Ltd.", ["dr reddy's laboratories", "dr reddys laboratories"], 110],
+         ["Colgate-Palmolive/Tom&#039;s of Maine, Inc.", ["colgate-palmolive/tom's of maine"], 3],
          ["The Compounding Pharmacy", ["compounding pharmacy"], 2], ["Par Sterile Products LLC", ["par sterile products"], 3]]
 NAMES = {"schema": "grm-firm-names/v1", "firms": FIRMS,
          "common": ["compounding", "pharmacy", "sterile", "products", "대한"],
-         "ko": [{"k": ["화이자"], "q": ["pfizer"]}, {"k": ["닥터레디스"], "q": ["dr. reddy"]}],
+         "ko": [{"k": ["화이자"], "q": ["pfizer"]}, {"k": ["콜게이트파몰리브"], "q": ["colgate"]}],
          "pairs": [{"ko": "휴온스", "en": "Huons Co., Ltd.", "k": ["(주)휴온스", "huons"], "s": True}]}
 LOOKUP = {"schema": "grm-lookup/v1", "lang": "ko", "clauses": [], "firms": [
     {"slug": "donga-st", "n": "동아에스티(주)", "d": 2, "f": 6, "a": ["MFDS"], "l": "2026-06-25", "m": "동아에스티(주) | 동아에스티(주)"}],
@@ -76,11 +76,11 @@ class ReadFirmsTests(unittest.TestCase):
         self.assertEqual(sorted(en[:2]), ["(주)휴온스", "Huons Co., Ltd."])
 
     def test_foreign_names(self) -> None:
-        pf, sun, reddy = self.read("화이자", "Sun Pharma", "dr reddys")
+        pf, sun, colgate = self.read("화이자", "Sun Pharma", "colgate palmolive toms")
         self.assertEqual(pf, ["Pfizer Inc.", "|", "Hospira Inc. A Pfizer Company"])
         self.assertEqual(sun, ["|", "Sun Pharmaceutical Industries Limited"], "Hisun 은 Sun 이 아니다")
-        self.assertEqual(reddy, ["|", "Dr. Reddy&#039;s Laboratories Ltd."])
-        self.assertEqual(self.read("닥터레디")[0], reddy)
+        self.assertEqual(colgate, ["|", "Colgate-Palmolive/Tom&#039;s of Maine, Inc."])
+        self.assertEqual(self.read("콜게이트")[0], colgate)
 
     def test_ordinary_words_are_not_firms(self) -> None:
         self.assertEqual(self.read("대한", "sterile products", "pharmacy", "minimal manipulation", "ㄷㅇ"), [None] * 5)

@@ -243,6 +243,38 @@ def _source_less_row(card: dict[str, Any]) -> bool:
     return card_family(card) == FAMILY_RULE and card.get("card_weight") == "row"
 
 
+_REF_RE = re.compile(r"\(([CMO]\d+)\)")
+
+
+def _stems(text: str) -> set[str]:
+    """낱말 앞 두 글자(한글) — 조사·어미가 달라도 같은 말로 본다."""
+    return {w[:2] for w in re.findall(r"[가-힣]{2,}", text)} - {"있는", "않는", "하는", "했는", "않았", "회사", "기준", "따로"}
+
+
+def ref_mismatches(card: dict[str, Any]) -> list[str]:
+    """점검 질문 끝 번호가 화면 지적 목록(`inspection.items[].no`)과 맞는가.
+
+    ① 목록에 없는 번호 ② 그 번호의 지적과 겹치는 말이 하나도 없는데 다른 번호와는 둘 이상 겹침.
+    483·경고서한의 '(관찰 N)'·'(위반 N)' 은 보지 않는다(일부만 공개된 목록이 있어 없는 번호가 오류가 아니다).
+    2026-12-28 호 189945: 질문은 원문 큰 번호(1·2)로 C2 를 달았는데 화면의 C2 는 벽 손상이었다."""
+    insp = card.get("inspection")
+    items = {str(i.get("no")): i for i in ((insp or {}).get("items") or []) if isinstance(i, dict) and i.get("no")}
+    if not items:
+        return []
+    out = []
+    for q in _checks(card):
+        for ref in _REF_RE.findall(q):
+            if ref not in items:
+                out.append(f"({ref}) 은 지적 목록에 없는 번호")
+                continue
+            words = _stems(q)
+            score = {k: len(words & _stems(str(i.get("text") or ""))) for k, i in items.items()}
+            best = max(score, key=lambda k: score[k])
+            if score[ref] == 0 and score[best] >= 2:
+                out.append(f"({ref}) 이 가리키는 지적과 질문이 다름 — ({best}) 인지 확인")
+    return out
+
+
 def lint_card(card: dict[str, Any]) -> list[CardFinding]:
     cid = str(card.get("id") or "?")
     fam = card_family(card)
@@ -270,6 +302,9 @@ def lint_card(card: dict[str, Any]) -> list[CardFinding]:
     if tag and checks and any(re.match(rf"{tag}{_NUM}:", f.strip()) for f in facts):
         if any(not re.search(rf"\({tag}\s?\d", c) for c in checks):
             add("FRAME-CHECK-TAG", f"점검에 출처 번호 '({tag} N)' 없음")
+
+    for detail in ref_mismatches(card):
+        add("REF-MISMATCH", detail)
 
     # ── 말투(산문 칸만) ──
     quotes = card.get("quotes")

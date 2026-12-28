@@ -129,13 +129,13 @@
     "중대(critical): 시설 유지·청결 미흡 — 문 손상과 페인트 벗겨짐, 벽 패널 손상, 제대로 닫히지 않는 패스박스 문",
     "중대(critical): 세척 밸리데이션 미흡 — 헹굼액 부피를 뺀 잔류 한도 계산, 건강기반 노출한도 접근 미반영",
     "중요(major): 5건 — 세부는 실사 보고서에 기재",
-    "당국 조치: 출하 배치 회수는 각국 당국이 결정, 생명 유지용 외 공급 중단 제안"
+    "당국 조치: 출하 배치 회수는 각국 당국이 결정, 필수 치료용 외 공급 중단 제안"
    ],
-   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C2). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 당국 정보에 따르면 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
+   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C26). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 당국 정보에 따르면 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
    "checks": [
     "청정구역 문의 도장면에 대해 독성 위험평가를 했는가? (C1)",
-    "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 넣는가? (C2)",
-    "세척 밸리데이션의 최악 조건 성분을 건강기반 노출한도 기준으로 다시 골랐는가? (C2)"
+    "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 넣는가? (C21)",
+    "세척 밸리데이션의 최악 조건 성분을 건강기반 노출한도 기준으로 다시 골랐는가? (C24)"
    ],
    "deterministic_detail": {
     "type": "eu_gmp_ncr_statement",
@@ -296,7 +296,7 @@
    "en": {
     "title_issue": "Critical findings: hygiene, cleaning validation",
     "summary": "The Hungarian authority issued a GMP non-compliance statement for the Lincoln Pharmaceuticals Limited site in India, citing critical observations on facility maintenance and cleanliness and on cleaning validation.",
-    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C2). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. According to the information, the company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
+    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C26). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. According to the information, the company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
     "key_facts": [
      "Critical: maintenance and cleanliness — damaged doors with peeling paint, damaged wall panels, pass box doors that did not close properly",
      "Critical: cleaning validation weaknesses — rinsing liquid volume left out of residue limit calculations, HBEL approach not applied",
@@ -305,8 +305,8 @@
     ],
     "checks": [
      "Have you prepared a toxicological risk assessment for painted door surfaces in clean areas? (C1)",
-     "Do rinse sample residue limit calculations include the rinsing liquid volume? (C2)",
-     "Have you re-selected the worst-case molecule for cleaning validation using the HBEL approach? (C2)"
+     "Do rinse sample residue limit calculations include the rinsing liquid volume? (C21)",
+     "Have you re-selected the worst-case molecule for cleaning validation using the HBEL approach? (C24)"
     ],
     "hook_line": "Rinse sample residue limits ignored the volume of rinsing liquid"
    },
@@ -471,11 +471,7 @@
       "no": "C26"
      }
     ],
-    "actions": [
-     "prohibition_of_supply",
-     "recall",
-     "clinical_trial_suspension"
-    ],
+    "actions": [],
     "authority": {
      "country": "Hungary"
     }

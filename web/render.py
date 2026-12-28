@@ -955,6 +955,13 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     dd = card.get("deterministic_detail") or {}
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
+
+    def sev_text(sev: str) -> str:
+        # EU·MHRA 의 critical 은 카드 본문과 같은 말 '중대'로 쓴다(식약처 원문 등급 '치명'은 그대로).
+        # 번역 키 '중대'는 FDA 실사 등급(OAI)이 이미 쓰고 있어 영문은 '치명' 키(Critical)로 읽는다.
+        if sev == "critical" and not mfds and lang == DEFAULT_LANG:
+            return "중대"
+        return tr(sev_label[sev])
     chips: list[dict[str, Any]] = []
     for c in blk.get("counts") or []:
         sev, n = c.get("sev"), c.get("n")
@@ -965,7 +972,7 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
         elif sev == "violation":
             chips.append({"text": tr("위반 {n}건", n=n), "cls": "obs"})
         elif sev in sev_label:
-            chips.append({"text": f"{tr(sev_label[sev])} {n}", "cls": sev})
+            chips.append({"text": f"{sev_text(sev)} {n}", "cls": sev})
     items: list[dict[str, Any]] = []
     for it in blk.get("items") or []:
         # 한국어 트리 = 국문 한 줄(없으면 원문). 영어 트리 = 원문(영문)만 — 원문이 한국어뿐인
@@ -979,7 +986,7 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
         sev = it.get("sev")
         items.append({
             "no": it.get("no", ""),
-            "sev": tr(sev_label[sev]) if sev in sev_label else "",
+            "sev": sev_text(sev) if sev in sev_label else "",
             "sev_cls": sev if sev in sev_label else "",
             "text": text, "more": more or "",
             "area": (it.get("area") or "") if lang == DEFAULT_LANG else "",

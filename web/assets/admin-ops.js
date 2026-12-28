@@ -386,7 +386,7 @@
       "</form></div>";
   }
 
-  // ── 멈춘 서비스와 남은 알림(131·222) ─────────────────────────────────────────
+  // ── 멈춘 서비스와 남은 알림(131·225) ─────────────────────────────────────────
   // 빨간 띠 = 지금 멈춘 서비스(data.alarms.stops)만. 나머지 알림(todos)은 접힌 할 일로 둔다. 둘 다 없으면 빈 문자열.
   // 문장은 web/ops_alarm_sync.py STOPS 와 같다(tests/test_ops_alarm.py 가 대조).
   var STOP_TEXT = {
@@ -409,7 +409,7 @@
     if (!p) return "";
     return (q && p.join() === q.join() ? clockText(since, now) : p[1] + "월 " + p[2] + "일") + "부터";
   }
-  // 서비스마다 마지막으로 확인한 때. 정한 시간을 넘기면 '확인하지 못했습니다'(기준은 DB 222 ops_alarm_summary).
+  // 서비스마다 마지막으로 확인한 때. 정한 시간을 넘기면 '확인하지 못했습니다'(기준은 DB 225 ops_alarm_summary).
   function renderChecks(checks, now) {
     if (!checks.length) return "";
     var unknown = checks.filter(function (c) { return c.state === "unknown"; }).length;

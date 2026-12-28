@@ -37,7 +37,7 @@ revoke all on public.admin_audit_log from anon, authenticated;
 \ir ../../web/migrations/125_ops_decision_write.sql
 
 \ir ../../web/migrations/131_ops_alarm_tasks.sql
-\ir ../../web/migrations/222_ops_alarm_stops.sql
+\ir ../../web/migrations/225_ops_alarm_stops.sql
 
 create function pg_temp.assert_true(ok boolean, message text) returns void language plpgsql as $$
 begin if ok is distinct from true then raise exception 'assertion failed: %', message; end if; end $$;
@@ -280,8 +280,8 @@ reset role;
 -- 이미 생긴 중복 업무 정리: 옛 판이 만든 업무만 완료되고 원래 업무는 그대로다. 두 번 실행해도 같다.
 insert into public.ops_task (team_id, title, lane, reason, created_kind) select id, '방치 경보: 옛 판', 'inbox', 'fix', 'secretary' from public.ops_team where slug = 'situation-room';
 update public.ops_alarm set neglect_task_id = (select id from public.ops_task where title = '방치 경보: 옛 판') where issue_number = 54;
-\ir ../../web/migrations/222_ops_alarm_stops.sql
-\ir ../../web/migrations/222_ops_alarm_stops.sql
+\ir ../../web/migrations/225_ops_alarm_stops.sql
+\ir ../../web/migrations/225_ops_alarm_stops.sql
 select pg_temp.assert_eq((select lane from public.ops_task where title = '방치 경보: 옛 판'), 'done', 'old duplicate finished');
 select pg_temp.assert_eq((select lane from public.ops_task where title = '할 일 옛것'), 'inbox', 'original task untouched');
 

@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "web"))
 import ops_alarm_sync as al  # noqa: E402
 
 MIG = ROOT / "web" / "migrations" / "131_ops_alarm_tasks.sql"
-MIG222 = ROOT / "web" / "migrations" / "222_ops_alarm_stops.sql"
+MIG225 = ROOT / "web" / "migrations" / "225_ops_alarm_stops.sql"
 WF = ROOT / ".github" / "workflows" / "grm-ops-alarm.yml"
 OPS_JS = ROOT / "web" / "assets" / "admin-ops.js"
 FIXTURE = ROOT / "tests" / "fixtures" / "ops_home_sample.json"
@@ -283,10 +283,10 @@ class StopTest(unittest.TestCase):
             self.assertIn(need, job)
 
 
-class Migration222Test(unittest.TestCase):
+class Migration225Test(unittest.TestCase):
     def test_contract(self):
-        raw = MIG222.read_text(encoding="utf-8")
-        self.assertNotIn(b"\r\n", MIG222.read_bytes())
+        raw = MIG225.read_text(encoding="utf-8")
+        self.assertNotIn(b"\r\n", MIG225.read_bytes())
         n = " ".join(_code(raw).split())
         self.assertEqual(sorted(re.findall(r"create or replace function ([a-z_]+\.[a-z_]+)\(", n)),
                          ["private.ops_alarm_summary", "public.ops_alarm_checks", "public.ops_alarm_neglect_scan"])
@@ -413,7 +413,7 @@ class MigrationContractTest(unittest.TestCase):
 
     def test_not_defined_in_other_migrations(self):
         for p in sorted(MIG.parent.glob("*.sql")):
-            if p.name in (MIG.name, MIG222.name):   # 222 는 같은 두 함수의 새 판
+            if p.name in (MIG.name, MIG225.name):   # 225 는 같은 두 함수의 새 판
                 continue
             code = _code(p.read_text(encoding="utf-8"))
             for token in ("ops_alarm", "private.ops_alarm_summary"):
@@ -493,7 +493,7 @@ class RenderTest(unittest.TestCase):
         out = self._run("none")
         self.assertEqual(out["a"], "")
         self.assertEqual(out["all"], out["before"])
-        # 222 적용 전 자료(stops·todos 없음)로도 깨지지 않고, 옛 '방치' 띠를 그리지 않는다
+        # 225 적용 전 자료(stops·todos 없음)로도 깨지지 않고, 옛 '방치' 띠를 그리지 않는다
         out = self._run(json.dumps({"open": 3, "neglected": 2, "neglect_days": 3, "items": [{"issue": 1, "title": "x", "url": "", "days": 4, "team": "dev"}]}))
         self.assertEqual(out["a"], "")
         self.assertEqual(out["all"], out["before"])

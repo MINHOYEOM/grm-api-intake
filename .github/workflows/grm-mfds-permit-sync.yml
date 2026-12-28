@@ -105,3 +105,12 @@ jobs:
           path: permit_report.json
           retention-days: 14
           if-no-files-found: warn
+
+  failure-issue:
+    needs: sync
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.sync.result }}

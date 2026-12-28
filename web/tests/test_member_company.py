@@ -156,7 +156,7 @@ globalThis.location = {hostname: HOST, search: ''};
   out.ended = s.signals.flatMap(x => x.hits).filter(h => P.ended(h.product)).length;
   const cb = GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'carbomer');
   const one = (names, ans) => { const h = P.judge(cb, P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: names}), ans); return h && [h.status, h.need || '']; };
-  out.names = Object.fromEntries(['카보머934', '카보머941', '카보머1342', '카르보머934P', '카르복시비닐폴리머940', '카보머호모폴리머', '카보머 인터폴리머', '카보머971G', '카보머980', '카보머(940)', '카보머나트륨혼합물', '정제수'].map(n => [n, one(n)]));
+  out.names = Object.fromEntries(['카보머934', '카보머941', '카보머1342', '카르보머934P', '카르복시비닐폴리머940', '카보머호모폴리머', '카보머호머폴리머', '카르보머스', '카보머 인터폴리머', '카보머971G', '카보머980', '카보머(940)', '카보머나트륨혼합물', '정제수'].map(n => [n, one(n)]));
   out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
   out.sched = [P.schedule(cb0().stages, '2026-12-28'), P.schedule(cb0().stages, '2027-01-05')].map(x => [x.due, x.rows.map(r => r.state), x.rows[0].due]);
   function cb0() { return GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'mfds-2026-164'); }
@@ -240,7 +240,7 @@ class DataTest(unittest.TestCase):
         n = self.o["names"]
         for name in ("카보머934", "카보머941", "카보머1342", "카르보머934P", "카르복시비닐폴리머940", "카보머(940)"):
             self.assertEqual(n[name], maker, name)
-        for name in ("카보머호모폴리머", "카보머 인터폴리머", "카보머971G", "카보머980"):
+        for name in ("카보머호모폴리머", "카보머호머폴리머", "카르보머스", "카보머 인터폴리머", "카보머971G", "카보머980"):
             self.assertEqual(n[name], grade, name)
         self.assertIsNone(n["카보머나트륨혼합물"])
         self.assertIsNone(n["정제수"])

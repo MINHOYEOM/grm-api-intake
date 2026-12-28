@@ -144,7 +144,7 @@
     { id: "carbomer", kind: "원료 규제", kind_en: "Ingredient", src: "미국약전(USP)", src_en: "USP", title: "카보머 등급의 USP 수재 삭제", title_en: "USP omission of benzene-made carbomer grades",
       summary: "벤젠으로 제조하는 934·934P·940·941·1342 등급의 USP 수재 삭제가 공지됐습니다.", summary_en: "USP announced the omission of grades 934, 934P, 940, 941 and 1342, which are made with benzene.",
       published: "2024-02-01", due: "2026-08-01", due_label: "USP가 공지한 삭제일", due_label_en: "Omission date announced by USP",
-      match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머인터폴리머", "카보머공중합체", "Carbomer"], ask: "grade" }] },
+      match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머인터폴리머", "카보머공중합체", "카보머호머폴리머", "카르보머스", "Carbomer"], ask: "grade" }] },
       asks: [{ id: "grade", label: "사용 등급", label_en: "Grade used", need: "사용 등급 확인 필요", need_en: "Confirm the grade used", options: GRADES },
         { id: "maker", label: "제조원 확인", label_en: "Manufacturer", need: "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요", need_en: "Grade listed for USP omission: confirm with the manufacturer",
           options: [{ v: "benzene", ko: "벤젠으로 제조", en: "Made with benzene", hit: true }, { v: "free", ko: "벤젠 없이 제조", en: "Made without benzene", hit: false }] }],

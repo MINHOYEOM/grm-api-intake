@@ -148,7 +148,7 @@ class When(unittest.TestCase):
         self.assertEqual(kinds(m, "2026-12-28"), {"new": 1})
         self.assertEqual(kinds(m, "2026-12-28", {m["signals"][0]["id"] + "|new"}), {})
         self.assertEqual(kinds(dict(m, active=[]), "2026-12-28"), {})
-        firm_wide = {"id": "a1", "kind_code": "action", "match": {}, "scope": ["firm"]}      # 회사 전체 처분: 이어진 제품 없음
+        firm_wide = {"id": "a1", "kind_code": "action", "match": {}, "reach": ["firm"]}      # 회사 전체 처분: 이어진 제품 없음
         self.assertEqual(kinds(dict(m, signals=[firm_wide], active=[]), "2026-12-28"), {"new": 1})
         recall = {"id": "r1", "kind_code": "recall", "match": {"seqs": [SEQ]}}
         self.assertEqual(kinds(dict(m, signals=[recall], active=[]), "2026-12-28"), {"new": 1})
@@ -236,6 +236,18 @@ class Run(unittest.TestCase):
         self.go(st, ml); self.go(st, ml)
         self.assertEqual(len(ml.sent), 1)
         self.assertEqual(st.rows[(UID, "2027-06-25")]["status"], "sent")
+
+    def test_firm_wide_action_without_products_goes_once(self):
+        """이어진 제품이 없는 처분(match 가 비고 reach 만 있음): 새 시그널로 한 번 나가고 이튿날에는 나가지 않는다."""
+        s = {"id": "mfds-raw:1", "kind_code": "action", "match": {}, "reach": ["firm"], "published": "2027-06-24"}
+        m = dict(self.m, signals=[s], active=[], seen=[])
+        st, ml = FakeStore([m]), FakeMailer()
+        self.go(st, ml)
+        row = st.rows[(UID, "2027-06-25")]
+        self.assertEqual((len(ml.sent), row["keys"], row["counts"]), (1, ["mfds-raw:1|new"], {"new": 1}))
+        st.m = [dict(m, told=row["keys"])]
+        ma.run(st, ml, send=True, now=NOW + timedelta(days=1))
+        self.assertEqual((len(ml.sent), len(st.rows)), (1, 1))
 
     def test_unknown_result_is_not_resent_the_same_day(self):
         st, ml = FakeStore([self.m]), FakeMailer([("unknown", "")])

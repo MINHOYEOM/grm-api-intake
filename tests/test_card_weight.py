@@ -208,6 +208,8 @@ class FindingTotalTest(unittest.TestCase):
     def test_refs(self):
         self.assertEqual(cw.finding_refs("가(관찰 2~4) 나(위반 1, 3) 다(관찰 7·9)"), {1, 2, 3, 4, 7, 9})
         self.assertEqual(cw.finding_refs("관찰 14건 (2026-11)"), set())
+        # 붙임표는 하위 번호다(11-23호 Rohto·HG Medical) — 1~4번 범위로 읽으면 멀쩡한 카드가 어긋남으로 뜬다.
+        self.assertEqual(cw.finding_refs("가(관찰 1-1~4) 나(관찰 1-6, 1-7) 다(관찰 3-2)"), {1, 3})
 
     def test_conflicting_total_is_hidden_and_blocks_from_1228(self):
         bad = self._card483(n=1, rows=("가(관찰 1)", "나(관찰 3)"))

@@ -20,22 +20,28 @@ create function auth.uid() returns uuid language sql stable as $$
 \ir ../../web/migrations/221_member_items.sql
 \ir ../../web/migrations/222_mfds_permit_store.sql
 \ir ../../web/migrations/224_member_signal_list.sql
+create function pg_temp.upsert_ok(r jsonb) returns jsonb language plpgsql as $$
+begin
+  if coalesce((r->>'n_failed')::int, -1) <> 0 then raise exception 'mfds_permit_upsert 실패 줄: %', r; end if;
+  return r;
+end $$;
 
 insert into auth.users values ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
-insert into public.member_item (user_id, kind, item_key) values
-  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|11'),
-  ('00000000-0000-0000-0000-000000000001', 'company', '구주제약|22'),
+-- 221 규칙: label not null(1~300자), product 는 mark 'added'|'hidden' 필수, company 는 mark null, 회사 키 '업체 키|번호'
+insert into public.member_item (user_id, kind, item_key, label, mark) values
+  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|11', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000001', 'company', '구주제약|22', '구주제약', null),
   -- 한 회사의 허가번호 여럿(줄 6개): 줄 수로 자르면 '가상제약|11' 품목이 빠진다
-  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|01'),
-  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|02'),
-  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|03'),
-  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|04'),
-  ('00000000-0000-0000-0000-000000000001', 'product', '198500227'),
+  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|01', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|02', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|03', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|04', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000001', 'product', '198500227', '가상주', 'added'),
   -- 허가번호가 빈 회사: 222 는 null 로 두고, 회사 키는 '업체 키|-'
-  ('00000000-0000-0000-0000-000000000001', 'company', '무번호제약|-');
+  ('00000000-0000-0000-0000-000000000001', 'company', '무번호제약|-', '무번호제약', null);
 
 -- 198500227 = 527호 목록 1번 품목코드(업체는 지어낸 것). 199900001 = 취하 품목, 527호 2번 코드.
-select public.mfds_permit_upsert(jsonb_build_array(
+select pg_temp.upsert_ok(public.mfds_permit_upsert(jsonb_build_array(
   jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
                      'entp_no', '11', 'cancel_name', '정상', 'content_sha', repeat('a', 64),
                      'ingr_raw', '[M000001]카보머 940|[M000002]정제수'),
@@ -48,7 +54,7 @@ select public.mfds_permit_upsert(jsonb_build_array(
   -- 이름은 같지만 등록하지 않은 번호(33) → 걸리면 안 된다
   jsonb_build_object('item_seq', '201000002', 'item_name', '쎄레브로민주(돼지뇌펩티드)', 'entp_name', '구주제약(주)',
                      'entp_key', '구주제약', 'entp_no', '33', 'cancel_name', '정상', 'content_sha', repeat('d', 64))
-), false, '2026-12-28');
+), false, '2026-12-28'));
 insert into public.mfds_permit_sync_state (job, state) values ('delta', '{"last_ok": {"until": "2026-12-28", "at": "2026-12-28T09:40:00+00:00"}}');
 
 -- 회원 1
@@ -113,17 +119,17 @@ begin
     raise exception '미리 보기가 회원 항목을 썼다'; end if;
 end $$;
 -- 품목이 많은 업체 미리 보기: 600 품목(절반은 카보머) + 다른 업체 2만 품목. 1초 안, 색인을 탄다.
-select public.mfds_permit_upsert((
+select pg_temp.upsert_ok(public.mfds_permit_upsert((
   select jsonb_agg(jsonb_build_object(
            'item_seq', (300000000 + g)::text, 'item_name', '대형주' || g, 'entp_name', '대형제약(주)', 'entp_key', '대형제약',
            'entp_no', (g % 7)::text, 'cancel_name', '정상', 'content_sha', md5(g::text) || md5(g::text),
            'ingr_raw', case when g % 2 = 0 then '[M000001]카보머 940|[M000002]정제수' else '[M000002]정제수' end))
-    from generate_series(1, 600) g), false, '2026-12-28');
-select public.mfds_permit_upsert((
+    from generate_series(1, 600) g), false, '2026-12-28'));
+select pg_temp.upsert_ok(public.mfds_permit_upsert((
   select jsonb_agg(jsonb_build_object(
            'item_seq', (400000000 + g)::text, 'item_name', '기타주' || g, 'entp_name', '기타' || (g % 2000) || '(주)',
            'entp_key', '기타' || (g % 2000), 'entp_no', '1', 'cancel_name', '정상', 'content_sha', md5(g::text) || md5(g::text)))
-    from generate_series(1, 20000) g), false, '2026-12-28');
+    from generate_series(1, 20000) g), false, '2026-12-28'));
 analyze public.mfds_permit_item;
 do $$
 declare t0 timestamptz; ms numeric; r jsonb; plan text;
@@ -203,14 +209,14 @@ do $$ begin
 end $$;
 
 -- 222 변경 번호: 같은 변경을 다른 날 다시 받아도 한 줄
-select public.mfds_permit_upsert(jsonb_build_array(
+select pg_temp.upsert_ok(public.mfds_permit_upsert(jsonb_build_array(
   jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
-                     'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('e', 64), 'change_date', '2026-12-20')), true, '2026-12-29');
+                     'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('e', 64), 'change_date', '2026-12-20')), true, '2026-12-29'));
 delete from public.mfds_permit_item_change;
 update public.mfds_permit_item set content_sha = repeat('a', 64), cancel_name = '정상' where item_seq = '198500227';
-select public.mfds_permit_upsert(jsonb_build_array(
+select pg_temp.upsert_ok(public.mfds_permit_upsert(jsonb_build_array(
   jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
-                     'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('e', 64), 'change_date', '2026-12-20')), true, '2027-01-05');
+                     'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('e', 64), 'change_date', '2026-12-20')), true, '2027-01-05'));
 do $$ begin
   if (select change_key from public.mfds_permit_item_change) <> '198500227:changed:2026-12-20:aaaaaaaaaaaa:eeeeeeeeeeee' then
     raise exception 'change_key: %', (select change_key from public.mfds_permit_item_change); end if;

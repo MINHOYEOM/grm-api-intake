@@ -10,7 +10,7 @@
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listSignals(company)         {sources:[{name, name_en, ok_at}], items:[시그널]}
+     listSignals(company)         {sources:[{name, name_en, ok_at|null}], items:[시그널]}
      getAnswers()                 {"시그널|품목코드": {질문: 값}}
      saveAnswers(signalId, seqs, question, value)
      getReports() / saveReport(signalId, seq, reason)   reason 이 "" 면 취소
@@ -31,7 +31,7 @@
 (function (root) {
   "use strict";
   var TIMEOUT_MS = 30000;
-  var STALE_MS = 24 * 3600 * 1000;
+  var STALE_MS = 36 * 3600 * 1000;   // 허가 자료는 하루 한 번 받는다 — 예약이 늦는 날을 멈춤으로 보지 않게 여유를 둔다
 
   function clean(s) { return String(s == null ? "" : s).replace(/[\s\u3000]+/g, " ").trim(); }
 
@@ -275,10 +275,12 @@
         });
         var state = { products: products, total: r[0].total, as_of: r[0].as_of, sources: r[1].sources || [],
           raw: r[1].items || [], answers: r[2] || {}, reports: r[3] || {}, notes: r[4] || {} };
-        state.sources.forEach(function (s) { s.stale = !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
-        state.stale = !state.sources.length || state.sources.some(function (s) { return s.stale; });
+        // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
+        var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
+        timed.forEach(function (s) { s.stale = !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
+        state.stale = !timed.length || timed.some(function (s) { return s.stale; });
         // 화면의 확인 시각은 가장 최근 것이 아니라 가장 오래된 것이다.
-        state.checked = state.sources.map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
+        state.checked = timed.map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
         recount(state);
         return state;
       });

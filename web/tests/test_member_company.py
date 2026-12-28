@@ -25,6 +25,7 @@ M = WEB_DIR / "member"
 UI = (M / "member-company.js").read_text(encoding="utf-8")
 DATA = (M / "member-company-data.js").read_text(encoding="utf-8")
 SAMPLE = (M / "member-company-sample.js").read_text(encoding="utf-8")
+LIVE_JS = (M / "member-company-source.js").read_text(encoding="utf-8")
 CASES = json.loads((WEB_DIR.parent / "tests/fixtures/member_deadline_cases.json").read_text(encoding="utf-8"))["cases"]
 ON = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_ANON_KEY": "k"}
 
@@ -43,9 +44,11 @@ class SwitchTest(unittest.TestCase):
     def test_live_switch_never_ships_the_sample(self):
         files, out = self.files("1")
         self.assertNotIn("member-company-sample.js", files)
-        if not (M / "member-company-source.js").is_file():
-            self.assertEqual(files, [])
-            self.assertIn("::warning::", out)
+        self.assertIn("member-company-source.js", files)
+        with mock.patch.object(render, "MEMBER_DIR", M / "none"):   # 파일이 없으면 켜지 않고 알린다
+            files, out = self.files("1")
+        self.assertEqual(files, [])
+        self.assertIn("::warning::", out)
 
     def test_sample_preview_loads_screen_last(self):
         files, _ = self.files("sample")
@@ -200,6 +203,10 @@ globalThis.location = {hostname: HOST, search: ''};
   out.status = ['정상', '유효기간만료', '취하', '허가취소', '', '새로운상태'].map(P.status);
   GRM_MEMBER_SOURCE.listSignals = async () => ({sources: [{name: 'a', ok_at: new Date(Date.now() - 50 * 3600e3).toISOString()}, {name: 'b', ok_at: new Date().toISOString()}], items: []});
   D.clear(); out.stale = await D.load(co).then(x => [x.stale, x.sources.map(y => y.stale)]);
+  GRM_MEMBER_SOURCE.listSignals = async () => ({sources: [{name: 'a', ok_at: '2020-01-01T00:00:00Z'.replace('2020', '2999')}, {name: 'b', ok_at: null}], items: []});
+  D.clear(); out.fixed = await D.load(co).then(x => [x.stale, x.checked.slice(0, 4)]);
+  GRM_MEMBER_SOURCE.listSignals = async () => ({sources: [{name: 'b', ok_at: null}], items: []});
+  D.clear(); out.untimed = await D.load(co).then(x => x.stale);
   GRM_MEMBER_SOURCE.listSignals = async () => ({sources: [], items: []});
   D.clear(); out.nosource = await D.load(co).then(x => x.stale);
   GRM_MEMBER_SOURCE.listProducts = async () => { throw new Error('x'); };
@@ -211,12 +218,115 @@ globalThis.location = {hostname: HOST, search: ''};
 """
 
 
+# 실제 자료 연결을 가짜 서버(221·222·224 함수와 같은 이름·모양)로 돌린다.
+LIVE = r"""
+const calls = [], T = [], S = {items: [], ans: [], notes: []}; let fail = '', at = 0;
+const row = i => ({item_seq: String(200000000 + i), item_name: '가상정' + i, entp_name: '가상제약', entp_no: '1', cancel_name: '정상', main_ingr_raw: '[M1]가상성분', ingr_raw: '[M2]가상첨가제'});
+const rows = Array.from({length: 1203}, (_, i) => row(i));
+const FN = {
+  mfds_permit_firm_search: a => ({items: [
+    {entp_key: '가상제약', entp_name: '가상제약(주)', entp_eng_name: 'Gasang', total: 1203, active: 1203, sample_items: ['가상정0'], numbers: [{entp_no: '1', entp_name: '가상제약(주)'}, {entp_no: '2', entp_name: '가상제약'}]},
+    {entp_key: '둘째', entp_name: '둘째', total: 1, active: 1, numbers: [{entp_no: '9', entp_name: '둘째'}]},
+    {entp_key: '번호없음', entp_name: '번호없음', total: 1, active: 1, numbers: [{entp_no: null, entp_name: '번호없음'}]}]}),
+  mfds_permit_items_for_firm: a => ({total: rows.length, items: rows.slice(a.p_offset, a.p_offset + a.p_limit), synced: {at: '2026-12-28T09:40:00Z'}}),
+  mfds_permit_item_detail: a => ({...row(0), item_seq: a.p_item_seq, doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE'}}),
+  member_signal_list: () => ({sources: [{name: 'p', ok_at: new Date().toISOString()}, {name: 'n', ok_at: null}], items: [{id: 'n:1', title: 't', match: {seqs: ['200000001']}}]}),
+  member_item_list: () => S.items,
+  member_item_add: a => { a.p_items.forEach(x => { S.items = S.items.filter(y => y.key !== x.key).concat({...x, mark: null, created_at: new Date(1e12 + 1000 * at++).toISOString()}); }); return 1; },
+  member_item_remove: a => { S.items = S.items.filter(y => !a.p_keys.includes(y.key)); return 1; },
+  member_answer_set: a => { a.p_items.forEach(i => { S.ans = S.ans.filter(y => !(y.signal === a.p_signal && y.item === i && y.question === a.p_question)).concat({signal: a.p_signal, item: i, question: a.p_question, answer: a.p_answer}); }); return 1; },
+  member_answer_remove: a => { S.ans = S.ans.filter(y => !(y.signal === a.p_signal && a.p_items.includes(y.item) && y.question === a.p_question)); return 1; },
+  member_answer_list: () => S.ans,
+  member_note_set: a => { S.notes = [{signal: a.p_signal, status: a.p_status, memo: a.p_memo, updated_at: 'x'}]; return null; },
+  member_note_list: () => S.notes,
+  member_data_clear: () => { S.items = []; S.ans = []; S.notes = []; return 3; }
+};
+let auth;
+globalThis.document = {getElementById: () => ({getAttribute: k => k})};
+globalThis.supabase = {createClient: () => ({
+  auth: {onAuthStateChange: f => { auth = f; }},
+  rpc: (fn, args, opt) => { calls.push([fn, Object.keys(args), opt === undefined]); return Promise.resolve(fn === fail ? {error: {message: '가상제약 비밀'}} : {data: JSON.parse(JSON.stringify(FN[fn](args)))}); }
+})};
+%s
+%s
+(async () => {
+  const D = GRM_MEMBER_DATA, out = {}, who = [];
+  D.onSession(u => who.push(u && u.id));
+  auth('INITIAL_SESSION', {user: {id: 'u1', email: 'x'}}); out.sync = who.length;
+  await new Promise(r => setTimeout(r, 5)); auth('SIGNED_OUT', null); await new Promise(r => setTimeout(r, 5)); out.who = who;
+  out.before = await D.registration();
+  const f = await D.searchCompanies('가상'); out.found = f.map(c => [c.id, c.name_en, c.entps.length]);
+  await D.register('둘째'); await D.register('가상제약');
+  out.items = S.items.map(x => [x.kind, x.key, x.label]);
+  const c = (await D.registration()).company; out.company = [c.id, c.name, c.entps.map(e => e.no)];
+  const s = await D.load(c); out.load = [s.products.length, s.total, s.stale, s.as_of, s.signals.map(x => x.hits.length)];
+  await D.answer(s, 'n:1', ['200000001'], 'submitted_plan', 'yes'); await D.report(s, 'n:1', '200000001', 'wrong');
+  await D.note(s, 'n:1', {status: 'doing', memo: 'm'});
+  D.clear(); let t = await D.load(c); out.saved = JSON.parse(JSON.stringify([t.answers, t.reports, t.notes]));
+  const n = calls.filter(x => x[0] === 'member_answer_list').length; D.clear(); await D.load(c); out.lists = calls.filter(x => x[0] === 'member_answer_list').length - n;
+  await D.answer(t, 'n:1', ['200000001'], 'submitted_plan', ''); await D.report(t, 'n:1', '200000001', ''); out.undone = S.ans.length;
+  const k = calls.length; await GRM_MEMBER_SOURCE.saveAnswers('n:1', Array.from({length: 4500}, (_, i) => String(200000000 + i)), 'track', 'data'); out.chunks = calls.length - k;
+  out.detail = (await D.product('200000007')).docs;
+  fail = 'mfds_permit_items_for_firm'; D.clear(); out.error = await D.load(c).then(() => 'ok', e => e.message); fail = '';
+  await D.unregister(); out.after = [S, await D.registration()];
+  out.fns = [...new Set(calls.map(x => x[0]))].sort(); out.post = calls.every(x => x[2]);
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
 def _node(host):
     r = subprocess.run([shutil.which("node"), "-"], input=f"const HOST={json.dumps(host)}, CASES={json.dumps(CASES)};" + NODE % (DATA, SAMPLE),
                        capture_output=True, text=True, encoding="utf-8", timeout=60)
     if r.returncode:
         raise AssertionError(r.stderr[-1500:])
     return json.loads(r.stdout)
+
+
+@unittest.skipUnless(shutil.which("node"), "node 없음")
+class LiveSourceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        r = subprocess.run([shutil.which("node"), "-"], input=LIVE % (DATA, LIVE_JS), capture_output=True, text=True, encoding="utf-8", timeout=60)
+        if r.returncode:
+            raise AssertionError(r.stderr[-1500:])
+        cls.o = json.loads(r.stdout)
+
+    def test_only_the_agreed_functions_and_never_in_the_address(self):
+        known = {"member_item_add", "member_item_remove", "member_item_list", "member_note_set", "member_note_list", "member_answer_set",
+                 "member_answer_remove", "member_answer_list", "member_data_clear", "member_signal_list",
+                 "mfds_permit_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
+        self.assertEqual(set(self.o["fns"]), known)
+        self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
+        code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LIVE_JS, flags=re.S)
+        for word in (".from(", "fetch(", "/rest/", "console.", "location", "localStorage"):
+            self.assertNotIn(word, code)
+        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
+        for fn in known - {"member_signal_list"}:   # 224 는 아직 main 에 없다
+            self.assertIn(f"function public.{fn}(", sql)
+        for arg in set(re.findall(r"\bp_[a-z_]+(?=:)", code)):
+            self.assertRegex(sql, rf"\b{arg}\b")
+
+    def test_session_is_told_after_the_auth_callback(self):
+        self.assertEqual((self.o["sync"], self.o["who"]), (0, ["u1", None]))
+
+    def test_registration(self):
+        self.assertIsNone(self.o["before"])
+        self.assertEqual(self.o["found"], [["가상제약", "Gasang", 2], ["둘째", "", 1]])
+        self.assertEqual(self.o["items"], [["company", "가상제약|1", "가상제약(주)"], ["company", "가상제약|2", "가상제약(주)"]])
+        self.assertEqual(self.o["company"], ["가상제약", "가상제약(주)", ["1", "2"]])
+        self.assertEqual(self.o["after"], [{"items": [], "ans": [], "notes": []}, None])
+
+    def test_all_pages_and_saved_answers(self):
+        self.assertEqual(self.o["load"], [1203, 1203, False, "2026-12-28T09:40:00Z", [1]])
+        ans, rep, notes = self.o["saved"]
+        self.assertEqual((ans, rep), ({"n:1|200000001": {"submitted_plan": "yes"}}, {"n:1|200000001": "wrong"}))
+        self.assertEqual((notes["n:1"]["status"], notes["n:1"]["memo"]), ("doing", "m"))
+        self.assertEqual((self.o["undone"], self.o["chunks"], self.o["lists"]), (0, 3, 1))
+        self.assertEqual(self.o["detail"], {"ee": "https://nedrug.mfds.go.kr/x/EE"})
+
+    def test_errors_carry_no_member_values(self):
+        self.assertEqual(self.o["error"], "member: mfds_permit_items_for_firm")
 
 
 @unittest.skipUnless(shutil.which("node"), "node 없음")
@@ -307,6 +417,10 @@ class DataTest(unittest.TestCase):
         self.assertEqual(t[3], [["yes/choose_track"], "", 1])
         self.assertEqual((sorted(t[4][0])[-1], t[4][1]), ("yes/submitted", d(110)))
         self.assertEqual(t[5], [["no/-"], "", 0])
+
+    def test_a_source_without_a_check_time_is_not_an_outage(self):
+        self.assertEqual(self.o["fixed"], [False, "2999"])
+        self.assertTrue(self.o["untimed"])
 
     def test_notice_targets(self):
         # 공고 목록에 있어도 취하된 제품(200100903)은 제출 대상으로 세지 않는다

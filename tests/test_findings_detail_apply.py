@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -373,6 +374,117 @@ class ApplyTest(unittest.TestCase):
         rep = self._run([_item()], send)
         self.assertEqual(rep["succeeded"], 1)
         self.assertEqual(rep["unchanged"], 0)
+
+    # [국문 대조 · 2026-12-25] expected_detail_ko_md5 — 준비한 뒤 국문이 바뀐 행은 덮어쓰지 않는다.
+    # 뮤테이션: apply_item 의 대조 분기를 지우면 test_expected_ko_mismatch_is_skipped_and_reported 가 깨진다.
+    def test_expected_ko_match_is_written(self):
+        send, calls = self._send_live(EN, "옛 번역")
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["succeeded"], rep["ko_changed"]), (1, 0))
+        self.assertEqual([c[0] for c in calls], ["get", "patch"])
+        self.assertEqual(set(calls[-1][2]), {"detail_text", "detail_text_ko"})
+
+    def test_expected_ko_mismatch_is_skipped_and_reported(self):
+        send, calls = self._send_live(EN, "그 사이 고친 번역")
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["succeeded"], rep["ko_changed"], rep["errored"]), (0, 1, 0))
+        self.assertEqual([c[0] for c in calls], ["get"])
+        self.assertTrue(any(e.startswith("f1: ") for e in rep["errors"]), rep["errors"])
+
+    def test_expected_ko_already_applied_is_unchanged(self):
+        send, calls = self._send_live(EN, KO)
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["unchanged"], rep["ko_changed"]), (1, 0))
+        self.assertEqual([c[0] for c in calls], ["get"])
+
+    def test_expected_ko_of_empty_live_value(self):
+        send, _calls = self._send_live(None, None)
+        rep = self._run([_item(expected_detail_ko_md5=app.md5_text(""))], send)
+        self.assertEqual(rep["succeeded"], 1)
+
+    def test_expected_ko_holds_across_timeout_retry(self):
+        """시간 초과로 기다리는 사이 국문이 바뀌면, 처음 대조를 통과했어도 다시 쓰지 않는다."""
+        old = {"finding_text": "Heading.", "detail_text": EN, "detail_text_ko": "옛 번역"}
+        reads, calls = [old, dict(old, detail_text_ko="그 사이 고친 번역")], []
+
+        def send(verb, *_a, **_kw):
+            calls.append(verb)
+            return (200, [reads.pop(0)], "") if verb == "get" else (0, None, "timeout")
+
+        with mock.patch.object(app.time, "sleep"):
+            rep = self._run([_item(expected_detail_ko_md5=app.md5_text("옛 번역"))], send)
+        self.assertEqual((rep["succeeded"], rep["errored"]), (0, 1))
+        self.assertEqual(calls, ["get", "patch", "get"])
+
+    def test_malformed_expected_ko_is_not_sent(self):
+        send = _Send()
+        rep = self._run([_item(expected_detail_ko_md5=v) for v in ("x", None, "", "A" * 32)], send)
+        self.assertEqual(rep["invalid"], 4)
+        self.assertEqual(send.calls, [])
+
+    def test_ko_changed_fails_the_run(self):
+        report = {"errored": 0, "invalid": 0, "ko_changed": 1}
+        with mock.patch.object(app, "run", return_value=report), \
+                mock.patch.object(app, "_resolve_credentials", return_value=("https://x.supabase.co", "k")):
+            self.assertEqual(app.main(["--files"]), 1)
+            report["ko_changed"] = 0
+            self.assertEqual(app.main(["--files"]), 0)
+
+
+class PatchTimeoutTest(unittest.TestCase):
+    """PATCH 시간 초과 → 다시 읽어 확인, 안 들어갔으면 한 번만 더 (2026-12-25)."""
+
+    OLD = {"finding_text": "Heading.", "detail_text": None, "detail_text_ko": None}
+    NEW = {"finding_text": "Heading.", "detail_text": EN, "detail_text_ko": KO}
+
+    def _apply(self, *replies):
+        """replies = (동사, 응답) 순서대로. 남거나 모자라면 실패한다."""
+        left = list(replies)
+
+        def send(verb, base, key, *, params=None, json_body=None, **_kw):
+            want, reply = left.pop(0)
+            self.assertEqual(verb, want)
+            return reply
+
+        with mock.patch.object(app.time, "sleep") as sleep:
+            got = app.apply_item("https://x", "k", _item(), send=send)
+        self.assertEqual(left, [])
+        return got, sleep.call_count
+
+    @staticmethod
+    def _get(*rows):
+        return "get", (200, list(rows), "")
+
+    PATCH_OK = ("patch", (200, [{}], ""))
+    TIMEOUT = ("patch", (0, None, "timeout"))
+
+    def test_saved_despite_timeout_is_success_without_second_patch(self):
+        for err in ("timeout", "http_504"):
+            got, waits = self._apply(self._get(self.OLD), ("patch", (0, None, err)), self._get(self.NEW))
+            self.assertEqual((got, waits), (("succeeded", ""), 1))
+
+    def test_not_saved_is_sent_once_more(self):
+        got, _ = self._apply(self._get(self.OLD), self.TIMEOUT, self._get(self.OLD), self.PATCH_OK)
+        self.assertEqual(got, ("succeeded", ""))
+
+    def test_second_failure_stays_an_error(self):
+        for err in ("timeout", "http_500"):
+            got, waits = self._apply(self._get(self.OLD), self.TIMEOUT, self._get(self.OLD), ("patch", (0, None, err)))
+            self.assertEqual((got, waits), (("errored", f"f1: PATCH {err}"), 1))
+
+    def test_value_changed_by_someone_else_is_not_overwritten(self):
+        for now in (dict(self.OLD, detail_text=EN, detail_text_ko="다른 번역"), dict(self.NEW, finding_text="Other.")):
+            got, _ = self._apply(self._get(self.OLD), self.TIMEOUT, self._get(now))
+            self.assertEqual(got[0], "errored")
+
+    def test_missing_row_or_failed_recheck_is_an_error(self):
+        for reply in (self._get(), ("get", (0, None, "timeout"))):
+            self.assertEqual(self._apply(self._get(self.OLD), self.TIMEOUT, reply)[0][0], "errored")
+
+    def test_other_errors_are_not_retried(self):
+        for err in ("http_400", "http_500", "ConnectionError"):
+            got, waits = self._apply(self._get(self.OLD), ("patch", (0, None, err)))
+            self.assertEqual((got, waits), (("errored", f"f1: PATCH {err}"), 0))
 
 
 if __name__ == "__main__":

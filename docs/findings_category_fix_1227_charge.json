@@ -1,0 +1,1350 @@
+{
+  "schema_version": "grm-findings-category-fix/v1",
+  "source": "FDA Warning Letter",
+  "items": [
+    {
+      "finding_id": "finding-1ed3db86345467cc95075502",
+      "from": "qc_lab_controls",
+      "to": "cleaning_validation",
+      "text_sha256": "347bd10114b8ac929de42fc1d1cc61cf0b94a31c1664650e4cda25d9a8b0f867",
+      "reason": "첫 문장이 21 CFR 211.67(장비 세척) 위반"
+    },
+    {
+      "finding_id": "finding-43e0d51b542795890e6fadbf",
+      "from": "aseptic_sterility_assurance",
+      "to": "cleaning_validation",
+      "text_sha256": "f006cc9dab3a573a0339047cfd3e36abec9a5dd0398d409197d606ed00ca3dd4",
+      "reason": "첫 문장이 21 CFR 211.67(장비 세척) 위반"
+    },
+    {
+      "finding_id": "finding-a50c924af7578b3e94759c52",
+      "from": "complaint_recall",
+      "to": "contamination_control",
+      "text_sha256": "37ebffeaf15e612a8f42ecf17068dc90331425411d25a1b30cfbbb54dc75d9b5",
+      "reason": "FDA 시험에서 미생물 오염이 나온 제품"
+    },
+    {
+      "finding_id": "finding-f49b9479749dc04176203918",
+      "from": "complaint_recall",
+      "to": "contamination_control",
+      "text_sha256": "aa9239d81a3aec339ea59b086e04fe4b5b0f221039e6cdb8fc02abe957d9a9af",
+      "reason": "FDA 시험에서 미생물 오염이 나온 제품"
+    },
+    {
+      "finding_id": "finding-0dbcff3d09d6bde1f1cb42a5",
+      "from": "equipment_facility",
+      "to": "data_integrity",
+      "text_sha256": "19311dabec8a943e51014ba89434fce9d3aeeb4f69427dc6c409e34e552ba2a9",
+      "reason": "시험보고서를 거짓으로 바꿈"
+    },
+    {
+      "finding_id": "finding-9311e54546cbf22b3ce7781a",
+      "from": "equipment_facility",
+      "to": "data_integrity",
+      "text_sha256": "d36de19b0e55de51acbf075265e0e2d91933475b0058f779e53d5c99d519df5b",
+      "reason": "시험보고서를 거짓으로 바꿈"
+    },
+    {
+      "finding_id": "finding-d0d39a6dc7e2bcdfe15a70aa",
+      "from": "equipment_facility",
+      "to": "data_integrity",
+      "text_sha256": "03145c8cef41cf1f3971c618757ed6afa2294eb8f7dc2c2f52bd7b933502e517",
+      "reason": "시험보고서를 거짓으로 바꿈"
+    },
+    {
+      "finding_id": "finding-c27b63b34bf4016a9d7af412",
+      "from": "complaint_recall",
+      "to": "deviation_capa",
+      "text_sha256": "482a816d5aba5c9855b1414a630cede60c4ce8ef950c2ac6714b9c9fd24221fb",
+      "reason": "규격 부적합 조사 미흡"
+    },
+    {
+      "finding_id": "finding-39f79711aac9acee745959b4",
+      "from": "quality_unit_oversight",
+      "to": "equipment_facility",
+      "text_sha256": "bf9e9090610be92247b06dbcdc823acfbddb492ded3a9d7369afbe7799d38a4f",
+      "reason": "용수설비·배관 누수 등 설비 정비 위반(211.67)"
+    },
+    {
+      "finding_id": "finding-035122d45b4afdfdbfa3b7ba",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "b7a0d31a8277d5e2d916c3a0d45a8ef6c6e363e8f69a452bc0b35ffc30948424",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-139eba87c04db1d6220b077c",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "185ca074d30d94e8dc78fa26abb5fe98dc70564502eec9dbec2922cbef23eb87",
+      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
+    },
+    {
+      "finding_id": "finding-3ff5c73f9d642de3e218ec1a",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "359c2728a9105210c7fc70282efd3cdb1861d350383df5c4c8be088436b5fad8",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-4be35891d76cae9a02e21816",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "7c1f436cb39a41702af85136c45fb3e983202e6aa4f90cfb40cf3db7eab2a1f7",
+      "reason": "503B 라벨 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-4f033db8dff80e04e4a1e987",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "666edc28f77ae39c3f45ea8515f944781d3a0d342a49aae6d7850c1d1ee768da",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-570c9a2d6d2e5bffcd4170fe",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "247353e3105f497efae29761c6d342f5a0c6acd1bef316df2b25c9726e2b4754",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-5b203f62b3efff0d8062cce3",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "8131b22c925c74f709761c9828293b575542aa324e53988b1ff113763fa30e64",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-713499e08513687659019ff4",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "dfd900fc845a2da03c044fda8a1eff09f11d451c0507893b4f7223f31fc614ba",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-71e5b615021c87f5fda3ced8",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "61c1ae5511c42e707b47fcb780cbbbee94f69a291415b5422ae2b905b977c3b1",
+      "reason": "503B 라벨 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-7cf54fd2492091ef4e833bcf",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "ebfcf276d629781b2bfb029990cddc5197e04c10c0152cc0a750828b4bdd7cbe",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-818c379a49524253e4fb2d23",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "c637a06275a067ced9a22aaf8a59d0ed507a6010221f92d202920781467a395c",
+      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
+    },
+    {
+      "finding_id": "finding-8c0b37669f8cfebe324227d7",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "605af4757f9996fa22f6764b7fac33499350e06cb378cfa0fbb54bbc91c06117",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-9da7ed55a2317eddc092f65b",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "ffbdb995a101b184e7cf93dca12ee42edec21fa0d933df6abb70f2db77de0f7d",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-ae7b5e9064c454f6d690601e",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "373345bb9ceae8e1fa105de20c5681a3fa33c23ade6348b98392ac34431e695d",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-b6690343fb2fceee980e75a1",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "f3383a5857acf1ecea4c8d373b56c8ff8bf1ed37d4c699143ab14f2d16da7570",
+      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
+    },
+    {
+      "finding_id": "finding-bc51a0f41ac4e4942ee11dad",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "c5056ceb419cff87b3e785c6bd635dad51df9fe95ee075f364a240e7a856bc00",
+      "reason": "웹사이트의 허위·오인 표시(502조) 위반"
+    },
+    {
+      "finding_id": "finding-cb2e558878ed96b94e450d0f",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "64d36b4cf693f565cabb5e1d8bae53ca5ef82b2de0e3c1679e56de69c6c38c7f",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-dbee03b3e245358993d41265",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "d589958a196f327f59e4dc8c18e156c957cef81a68b00f886d4cc080ce4e0f67",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-e3f330e8270964bd7a55e456",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "b5a77c9b53e4b78ee0c1e2d43f229534bfe76c5a9cab2bd1d132444a289f511e",
+      "reason": "503B 라벨 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-e829b523b09abe629a85123b",
+      "from": "equipment_facility",
+      "to": "labeling_packaging",
+      "text_sha256": "68e8ab7f1d8777316e51a986c89a391f6a5c3819aed148c98327f7e0c96a830c",
+      "reason": "503B 라벨·용기 기재사항 누락"
+    },
+    {
+      "finding_id": "finding-14c563085dc392a3ff6de577",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "9715ac4417789f5f03257063d1be55876b25b1e88e26cb3598987cf7ecaef0d7",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-156e32384a2a4ea989f9e52a",
+      "from": "equipment_facility",
+      "to": "material_supplier_control",
+      "text_sha256": "c692c4d79a9f921e09ce88f12ce63cc88e6c5246e6e54db7e2de38f1ebafa85f",
+      "reason": "원자재의 엔도톡신 미확인 — 똑같은 문장의 다른 글과 같은 분류"
+    },
+    {
+      "finding_id": "finding-28e9608a1ae084676d3ae65d",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "02927291ce5d9adbc746b416acf22fe90f8ed5195d9084f7b4a8c5723ff88f1a",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-29e166b206328456163cc03a",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "c6962b0eda35ada5ca213e21ae230268ae0eadad785a3f54d8efc866504c30dc",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-29e52e0dcc88262b5d8193ce",
+      "from": "qc_lab_controls",
+      "to": "material_supplier_control",
+      "text_sha256": "a6479188087b3f2c4137dd976e4e5c4d0d12c307367bf1bc09c1962f3d895000",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-369c6462c091c27a1fcbc92a",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "0be107c9faa1a1ea2723c0316ed194ffc77e057c78ce06407387be2ba6068e2d",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-662349936f396818b31fd1e8",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "19ad90f66c731ba81dd8e22622f4b220877d7c4b623890425c8a3ce04573f88f",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-6dd193905cf9440a198d5ae9",
+      "from": "complaint_recall",
+      "to": "material_supplier_control",
+      "text_sha256": "d3c0434d362e973ed1a85cf968e9c90d02ca8af689afcf6aedb373f0d69e437d",
+      "reason": "수입경보에 오른 공급업체의 원료"
+    },
+    {
+      "finding_id": "finding-8dce4cba332631bf3bc5639e",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "f65e99e9448dd2c78fde6b9d758259302f0dbd6533366648e3917a7c5de1582e",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-9ff434e1ff38de72b70c9a00",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "2627290ef26c44755ead70fdd4e208a00053cb78eaa744f473db7f0bf666cde1",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-ab56bb514b5e38517803e2b7",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "c4b733790bfce9b3e7b45b7a5a7f86e1c9a7a2a968a7d8e8b4b7419fdea11787",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-c1ff14ea3415e8ad9336b42c",
+      "from": "equipment_facility",
+      "to": "material_supplier_control",
+      "text_sha256": "1ab8dcfd365a55ff711113a3166c52344acc3e8f08dbbfc3dc6a8df837aeb831",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-c2b5140855bdbfb41d42db1d",
+      "from": "aseptic_sterility_assurance",
+      "to": "material_supplier_control",
+      "text_sha256": "329176f9ae85e061237bcc174e3b31b5a7745b22e1b724cba199ed46167ec2ca",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-cccd80769b0873cf741290a4",
+      "from": "qc_lab_controls",
+      "to": "material_supplier_control",
+      "text_sha256": "c29d9aec73a618e4ed4195920235f416ca6bc382a012713771a330c402e3344a",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-d526f42178058d013d9f5fb8",
+      "from": "complaint_recall",
+      "to": "material_supplier_control",
+      "text_sha256": "ef2788c6c64db74ce7a7c9e323887b88feb51b231054b40b65bb68e981326fa0",
+      "reason": "공급업체 재평가 체계 위반"
+    },
+    {
+      "finding_id": "finding-e084850351d0b07342ba45a0",
+      "from": "equipment_facility",
+      "to": "material_supplier_control",
+      "text_sha256": "02529e9cf625243870dbc42978fa6e4880c2db6e087b5600f88da88d3119644f",
+      "reason": "미등록 시설의 원료의약품 사용"
+    },
+    {
+      "finding_id": "finding-f7e5c15adb028bc15e0fabbd",
+      "from": "equipment_facility",
+      "to": "material_supplier_control",
+      "text_sha256": "02529e9cf625243870dbc42978fa6e4880c2db6e087b5600f88da88d3119644f",
+      "reason": "미등록 시설의 원료의약품 사용"
+    },
+    {
+      "finding_id": "finding-f964931a9dc3c84c6e0c1bee",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "256f6467cf365950eba2121ad1c9da4cccb946851b14f6e09db5950dfb2e2c4b",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-f999f9d186103a4ceb203c5d",
+      "from": "quality_unit_oversight",
+      "to": "material_supplier_control",
+      "text_sha256": "cc460b6a577c1ab5bf2d0b94dd5fe5d7717b257700b385ab188a5a0f053803ff",
+      "reason": "첫 문장이 21 CFR 211.84(원자재 시험·사용 보류) 위반"
+    },
+    {
+      "finding_id": "finding-5cee5634f819435db77d381b",
+      "from": "equipment_facility",
+      "to": "other_quality_system",
+      "text_sha256": "33bfecb65eb2d2690f66e61d6be3ed35b696b77d867c4c6fda0c98f64427d8c0",
+      "reason": "실사 지연·거부(501(j))"
+    },
+    {
+      "finding_id": "finding-fb72494c8e8e0e444040aac6",
+      "from": "complaint_recall",
+      "to": "other_quality_system",
+      "text_sha256": "9d6f1561c51effcdfdb53cf8a67436412c42954c2a286d7fc6efcacbee679ebc",
+      "reason": "의약품 공급망법(582조) 거래 위반 — 같은 조항의 다른 글과 같은 분류"
+    },
+    {
+      "finding_id": "finding-070638623beb1f9abfb83082",
+      "from": "aseptic_sterility_assurance",
+      "to": "process_validation",
+      "text_sha256": "6379a2b1887fa4949c5a9925116713244e87332771408ffd0beec9c3c7f9b8ce",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반"
+    },
+    {
+      "finding_id": "finding-10dbb021745004f28350c7f0",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "1340737c36e63155f58b1ee281d3b9f781a37bb527bf71c42690ff31cd048cda",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-13ecf94014b800df65e11e7b",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "bbc2d48cbbf1b21c06226ba611eae108ed148283a31e3bce158cdacd8e72cdf0",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-17633f5b111492ab58dcf62a",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "56b087e36209383615fec2074e00192816a07180661e978563ed1b75bdc63b49",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-1d60b5198a364b8c7419f4d1",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "93a2d7a8516ba3231b72be3ab0b0dd5671839930cd6f7c7ec3432a46c423cbc3",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-259e6448cb417d05da20d63b",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "14f9024213c001f297378d2d6144cb31cb6a0e0ffb84ea49e0d61807c3bd1cf7",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-32aef5b240ff66569fa49355",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "b9d8cb080a11a25af2feba76a2f1c0488da0b8f9bcd8cc76bab708ab4ca96530",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-4d6827497797e16647f9289e",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "70c8209b7c93e053624210f98f7d984220ab75cbd380e00a20a431c78c13e0ea",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-51d172c638ddcabe412f672a",
+      "from": "complaint_recall",
+      "to": "process_validation",
+      "text_sha256": "3f37ce1e8b55f4963452137e80ea8fac76961d04affb4aecda7e3c560c8fbfe4",
+      "reason": "공정 밸리데이션 미실시(21 CFR 1271.230(a))"
+    },
+    {
+      "finding_id": "finding-52ac35e32fb2a778eafcae34",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "cf32afc7015c89bef2ee314a6f252a04ac893b243be28526b00817fb5f13438b",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-5cbeae2f4daf179424ec91f1",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "c94f1afdfffa32eb4e21ac6f9092511ac3c50663d2d6600d1ab2b75767a5e527",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-792effd3e63515a0c7a606a4",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "ea9168e470115162d4fe959809267c463e4b162a1b1f4a8f71abfb58013a56b0",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-841112ab517237103a5e1d51",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "5d57f2e709fd6efabe177c37f7647c234f8d3884fae34e31bc0f0795b150e9a9",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-8bbe7075641a72b259a4cba6",
+      "from": "aseptic_sterility_assurance",
+      "to": "process_validation",
+      "text_sha256": "6c388e67a58dc20148040490df1e7ecee5ef8da97c6b8e35bca78a47181097c6",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반"
+    },
+    {
+      "finding_id": "finding-926875bdbc2706fca0eb087a",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "8601fac19575ca0a35e371ae2c0b376a86eb6ec7abbabdbe903e8446f23cd3e3",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-968a806630ceb90c81c9b6bc",
+      "from": "aseptic_sterility_assurance",
+      "to": "process_validation",
+      "text_sha256": "bd80e700115fc9cefc7067da55430a58e7262e34f7fd6e5eb38787c82e9b3b16",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반"
+    },
+    {
+      "finding_id": "finding-985569023d1be928c6100033",
+      "from": "aseptic_sterility_assurance",
+      "to": "process_validation",
+      "text_sha256": "f3dfdae1f7544b2b1abefaa00acf03f8929f167817057c391e4bf313a58e1947",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반"
+    },
+    {
+      "finding_id": "finding-9cb597448ca025087621edb6",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "63ec052eea7756694c1d6b78cfbe56496a61b761b4577ca53bb2fa9ac77b1b22",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-9d6b0659c55c985fa8802a62",
+      "from": "deviation_capa",
+      "to": "process_validation",
+      "text_sha256": "0b9472a459c2851bdb709a4f106dd5df1d8698b292050168b538710afb0f9b85",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반"
+    },
+    {
+      "finding_id": "finding-ac4a2fa3dc3b4192b5b84a61",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "a9fb8e3c0eb84f18da8854776cce75d3e6ebc7b12d11b32e3f967171ba1ccd93",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-b0607134b7a34136b813d1fb",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "0c68a30eea59219cf936f80180e9ed06182bcb8af08660b93aa2c351009fc46f",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-b3c97cebf8c8616619c203ad",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "81d6897cb3221be5b6a177a3c03dd0f0a65ed698c4f45d5e7ee0a4b14f9b5282",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-b44499587e5525702c90f15b",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "7a553e7615d940d29de9a868a7674025364a4c4cf3527e176e02edf03f5c80c3",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-b73a423cac34b4cb13bb34ac",
+      "from": "deviation_capa",
+      "to": "process_validation",
+      "text_sha256": "5ccb4ab90d455ed106a68b9d304dee747d3c76d9b06b3b912ec086e8a43823f2",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반"
+    },
+    {
+      "finding_id": "finding-b74a118f31f8892ce5158b27",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "c504890e82dcdec55d1895c908c24f7a1edb180b921cf40a77e386b4d08a7efa",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-cf6b69939fb242a40b78d28e",
+      "from": "aseptic_sterility_assurance",
+      "to": "process_validation",
+      "text_sha256": "e3a44ebed0b0f19a430180f4a621bb1ec6d2f712695127ccf1f953ebcc6c605e",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반"
+    },
+    {
+      "finding_id": "finding-d1979c456d9f119653d58f60",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "7fe9530a687be35672f07c6dbcf08df4b11f8a138738741e3a186446326ab9b5",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-dcd07655caa43c87bc533f8c",
+      "from": "documentation_records",
+      "to": "process_validation",
+      "text_sha256": "27f514c0a5ef9870c4df34873012a702f137e902103b690d2dea405131a6f851",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-e25f746c4846712af9fb802a",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "38aa28b58449e840f2f84af75a64ba151c1b0e515fdac09239fdbac1611fdc9d",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-e426704a4237248893272eb9",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "2cc89130f9a2d87698f9d4c770ad3e59f08921ba9821429f5c96d5669a1f407e",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-e76d8c4fede2e31bfc45f470",
+      "from": "quality_unit_oversight",
+      "to": "process_validation",
+      "text_sha256": "02740799dfb5f8cc28d4f57f4b8783a27683dcfe50c4484648a434c7e0b9b10f",
+      "reason": "첫 문장이 21 CFR 211.100(생산·공정관리 절차) 위반이고 내용이 공정 밸리데이션·공정관리"
+    },
+    {
+      "finding_id": "finding-0359ec7379999fa7352e5ea2",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "99c4bbc9456e10c00b2385a2a28fc91bdd19329f965a9c98f5fdf69e19927b91",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-0a97c8bd6d552b8ffdd464f3",
+      "from": "documentation_records",
+      "to": "qc_lab_controls",
+      "text_sha256": "8b498dee6749dbc5bf5af3f4aed608b2c258858c886ee4d34e931a39a7bfce68",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-1687db2f5d3e5aca611dd29c",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "ebfcabfc2de4462c409dccb5f49be8b6d70707664934046f30d2fa3a764d1ac1",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-16cfafcd331afed9d649ccb7",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "dffd513cd4b98d64a891a320ec01c343c329b1cc87e9ad612d303de72271f763",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-1f7aa688d7f63c2f8be8f93f",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "bbb509a78c795376bbfeadd84ab0af939a320bb0374c27a3db4d8b0a4b55a7b7",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-2424de0893953cba370af737",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "ea388f746b6cac6ae54f6d6d7a3f7087d987f02b69e9a3881a33badcfa331c2f",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-2da70f1e69ad397c3b4134c3",
+      "from": "documentation_records",
+      "to": "qc_lab_controls",
+      "text_sha256": "3c7ca262596b4027251b00a91f37944df7d2347135a80933b8546e94df1f475c",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-38b400c9c3a7ed8e46e3f1d2",
+      "from": "deviation_capa",
+      "to": "qc_lab_controls",
+      "text_sha256": "57195a11f6f15a8edfa398ba17a7903b219be61a5a3a389eaa24682dc1c10ce6",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-3e5a726f45b47a801769f6b9",
+      "from": "documentation_records",
+      "to": "qc_lab_controls",
+      "text_sha256": "382fd943be038af8fc05c662eb94dfd1e30404202d2af7ce12a9c98d3cb5d428",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-4879509720e4532d945e3ec6",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "1e5d4466eb1f08ca512512f92365984f5243e42e898f1e200142aa76dee3f1bd",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-504eddeea193c76a454794e9",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "f435a406927f4c7d641bf4d74d86295f27fdf6ea68151f753d15eab39807aae3",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-5a07222f88cf123674009d83",
+      "from": "documentation_records",
+      "to": "qc_lab_controls",
+      "text_sha256": "387cbf603620c0f1bcc137d0de1a506accfe276ba450790956c678a47b774e45",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-6668c0684ab48d1357ad80c5",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "0acddd8388134478979b57d336e9f45eb34b405385761a747f54fe548c93a9a2",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-693eaf8b681468cb1b956a8f",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "7933c4442ff1442c598cab51d943d67d9e266d4621a0e65df6c3f31e05097209",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-6bcbd064ab5115166dcead1c",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "80d0a67fee56c1988d568707d4e96b92a77612becf337bf575154f3b6ed45961",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-6cb19b2466c68a78f0eb1a11",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "b5d1abdb2f67a8b9a777cfa7bda44439ff109bdce703575801afaae1251f3abd",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-6cfdf462df58d217142034ca",
+      "from": "deviation_capa",
+      "to": "qc_lab_controls",
+      "text_sha256": "e7c1e0e4c4f199518bb651a0196ea39a2f39584dbb1b46375e65f0e835d8ae05",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-7405cf70cd157939b57f35ac",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "65d3b6bea43739269f1ea894f24594e96b47041bffa243f12821f10eb63a544f",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-775d6bb052612ae258e0921b",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "c9b5995c94679c048c858af3d8612c6a22537f9d3bbc1789eb9e1c2190eef56e",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-7b83e26f179523eafa85489f",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "bf0f01bb65d1cf2229f24b420aa0abd6dfb85cdf422e9d90e0f395167847d585",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-7c138c07b408ea36cb962d47",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "e3d6873bdcef357260c95c8549c1255e298b60083e28d39d6eac326a167195ee",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-9356945aba25bb00a9b0e69d",
+      "from": "documentation_records",
+      "to": "qc_lab_controls",
+      "text_sha256": "65734d95f441eaaa718eee9b2e14f988dcd0198d953a8bfe0ef095b35090686b",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-95721f2d1c96e303396d8508",
+      "from": "data_integrity",
+      "to": "qc_lab_controls",
+      "text_sha256": "8e2db7b9d3b00e245b54a4533beabac0c2438df80081fbec67609efd8a458c4c",
+      "reason": "시험방법·검체채취 계획 위반(원료의약품)"
+    },
+    {
+      "finding_id": "finding-958a8b496dd403aa911dd8ef",
+      "from": "environmental_monitoring",
+      "to": "qc_lab_controls",
+      "text_sha256": "4783a2f57e8fb57d37b18363bf911b20fbfe8cd80ff25d4f7b451cb724f07296",
+      "reason": "시험방법 밸리데이션 위반(원료의약품)"
+    },
+    {
+      "finding_id": "finding-9d7ba562a46ab4873c3ce9f0",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "37a7a2fd0f0db371efe9d89a4fd96266f57efb018f61efbea4838dc40f73659c",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-a515e0cf16e93377c9e41ec2",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "83079f7c27b745c591a05852290556f9dcda3b6e2197fd4e6ba5fd99c37345e8",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-a81947df8774d8e862538493",
+      "from": "documentation_records",
+      "to": "qc_lab_controls",
+      "text_sha256": "8fa70b10b057af61fe4a19fbd2cc01e50e153101516f6b0f2b9a4c04d0238b29",
+      "reason": "첫 문장이 21 CFR 211.165(출하 전 시험) 위반"
+    },
+    {
+      "finding_id": "finding-ab028c18fccf7d7c3cbceef9",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "9ff81b8a8894a7193da6b6d64ba2949b5b6e3b11713da52ac992f90ba4e4c552",
+      "reason": "첫 문장이 21 CFR 211.165(d)(검체채취·시험 합격기준) 위반"
+    },
+    {
+      "finding_id": "finding-b746a5825fdcbac013c1cbbb",
+      "from": "equipment_facility",
+      "to": "qc_lab_controls",
+      "text_sha256": "faa4b2af531eb0813836ace7c2e840699a94c6cc5adf64683eaea0615d190dde",
+      "reason": "배지 성장촉진 시험 미실시"
+    },
+    {
+      "finding_id": "finding-cbb2dd4be4110f650e87dba0",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "6a1f4fb512ebd72df5856adad71bc79c9edf13e62ca55e821e0431212cc38bee",
+      "reason": "첫 문장이 21 CFR 211.165(d)(검체채취·시험 합격기준) 위반"
+    },
+    {
+      "finding_id": "finding-cd812880c62647e69266dfd7",
+      "from": "deviation_capa",
+      "to": "qc_lab_controls",
+      "text_sha256": "363799f41da9707e4ffe9040f34fdb1f20ab214492e140b7e55c9664d76674d1",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-ede0ced63a1a3f8e24e66961",
+      "from": "quality_unit_oversight",
+      "to": "qc_lab_controls",
+      "text_sha256": "1d0d20eb658326c5bc15e6f0bf9c427f056fcc430c35f4785c40f1853aee431b",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-f6e5a0101e4590e2147fad94",
+      "from": "aseptic_sterility_assurance",
+      "to": "qc_lab_controls",
+      "text_sha256": "a099f5792c08a126f1663e3c29c678adf533d4b2b5478d9ec23085adb58b1b78",
+      "reason": "첫 문장이 21 CFR 211.160(시험실 관리) 위반"
+    },
+    {
+      "finding_id": "finding-082a8b45d09e4f9fbd35bb99",
+      "from": "aseptic_sterility_assurance",
+      "to": "quality_unit_oversight",
+      "text_sha256": "beed53458d70968b7af21a82b68e59b2805fba5a4cb21b10ff15a35d3269ffcb",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-0880b9f515ed4c6594284337",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "30f68cd81c5e7099120adaa2784597ded78452039c04db2a6da7633ae411bebe",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-0951b746e73ef895a6d50eab",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "d5dada3fa9f66652ff8fb70222c7eaf0cb812d4006f9443d6d16b8bc242b137a",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-0efac8beea7171b4dcaf38d3",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "d107e981abb1abdbee47f924e9ba4e326da2bc9d04967164954d53a08fc37d83",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-11ece477b6b847c806324ad5",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "cab847307b5540d34051abf0b3082e8046fb5047df234ec7a42c77240b7e9b11",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-152e286cee3f3abc29d69780",
+      "from": "aseptic_sterility_assurance",
+      "to": "quality_unit_oversight",
+      "text_sha256": "4aad09f6b52bb4ba4d0bdebbc1166774091a6ed9c73e62d940cae94137b7bad4",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-1a75ab650aeceb448f9fa68c",
+      "from": "data_integrity",
+      "to": "quality_unit_oversight",
+      "text_sha256": "106f4cdd65701375c63974df5e9309ec555996d53d6a5ae003c06667a917a16d",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-1b7a071a08b8697b8297871f",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "29289a9873e266da487aec89cd60869dec98792b8e27b7c2a5f7fef51e99ee32",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-1c479254efb281edfd229db2",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "e84134e711ebf89b6067ff437413343163b42e3aed970710cddace78402ff0f6",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-1eef75b91b2c86cbfdc73417",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "efdb6aacc60e00a7aa7a06e1c5fd6bf60be81d04d4a1f0c1ba4210581851a8da",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-21d3bf246af9d5e9d2d512f1",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "a63861619d9c06e996fe5be176fdd14b116ea8da08430ecf213aaae975abe3bf",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-24f393c271ff2452fcf25d73",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "7443664e1e204b8a234e2185a5e7d0783816f5b1745f9e38ad55eb3b00babd12",
+      "reason": "첫 문장이 품질부서 책임 위반"
+    },
+    {
+      "finding_id": "finding-25938174919edcb75607cbc2",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "2341b486714c428b30c9176f08570744cfb9634633fac50cd498219d76fbb6b3",
+      "reason": "취소된 색소 사용을 품질부서가 걸러내지 못함(211.22)"
+    },
+    {
+      "finding_id": "finding-265350f56df0f545c93c34da",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "eb1d825d5216f7079ce60f2bc21fe06ccf21306d5ffa2b02487cfec0fe728c56",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-2bda363bce6ecb7b0f3a277c",
+      "from": "cleaning_validation",
+      "to": "quality_unit_oversight",
+      "text_sha256": "5ec70850d6171bb463b30c17dc945bbc4a3d1ac86c5437acbf6dbe7e077248a4",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-3511ee84b18718f1bad6d059",
+      "from": "aseptic_sterility_assurance",
+      "to": "quality_unit_oversight",
+      "text_sha256": "c6df2f64f5e6b119537fdb2e21ec4d9f9718a44b5c231d33c84e46dcc99712e0",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-3966a6d6f859e7073407c43c",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "41068746106a86c3886d4d189e5ba70b03d75d9f821fafdf9a573ead1c68772a",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-3a1d1827ce0727ecbb00ff6e",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "de178751a6283ce0526785771a813ade635518a0b5f426c59360a60968b96743",
+      "reason": "첫 문장이 품질부서 책임 위반"
+    },
+    {
+      "finding_id": "finding-3a7b93c391381e083b5a1537",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "176cf10616e9504ae18ccc4d920b5eb091bb2890321420a71a622e938e2b2c63",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-3c9061fd1a8167d8db185358",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "346e63d89995bd81dbcf18f1ded07dbd449532c511279c29ab7be6d7b2c952d2",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-3fa91ed8b5e0e99b67321bd3",
+      "from": "data_integrity",
+      "to": "quality_unit_oversight",
+      "text_sha256": "7b14e34ea4bddc762540db3bb847de3d8e0d659c4425c51910a2cd9b51d360fc",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-3fb6f250535dc65982640b54",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "bde883ca92243563789a291139635b07f40fd7a67dc1e26a7100c923aa176e08",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-41e4726f0e4f9b5781d2bc67",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "a77e0f24bf06d1361675de4f93f2076be197d62ea4f51e26027263eaf14c68f5",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-44e845b8b3cee4aa4bc686e3",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "354e9afe73b57c4b32bfecb2fce723a73a881c667b3bbfb26a1b60cd19f13a34",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-48581aedc47295e33b77be63",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "6d6560ec49475ead0d1169ec55b032d84654f989f11ccb1df946bd4ebb98da97",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-48acaa3df8fcdd4744162b9b",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "c96be10af6fce9a0defbee8093b1a8663e3dd3bc5a4631b034eeb89445def3d7",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-4a25b96e660f89cea3afb797",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "83c4d8758947b978f109a882dc83cfe1ac18c1006ae6d71a6e0a7578b8155e57",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-513a54301fb559ac5cadb10a",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "5d71235b1fd2a3dd9ba40486fdc2b30bbeb0fe4dc764cbd683dddd4370bf2113",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-58a1dadb05f1c648d32500b0",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "b60f935bb01fc8a1ac8e8cff85440ce441162d975a8e265d6be3b433c54ead11",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-58aed0c773236cec17a9b149",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "7f64579c945f2fed84c860dd3807c5372660391c88a45b352775605d3100abc9",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-6a3ca348cf21205b2ec3f4c9",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "1c73abe33daf6c9383b9e8c0291ea29dd009d78a61bd8b5986f27fd6473a8e43",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-72853581733bc7c832f7b14c",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "f1309fba246a4323a83ece3595f669ebea355116c397be79e9ff1993c78e27c3",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-763e0d3fc0a21f008c6af6f7",
+      "from": "data_integrity",
+      "to": "quality_unit_oversight",
+      "text_sha256": "8c0a58ccc86685cbe0d47462791642f23259ee82fe92692d11c6cd19cb4b666f",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-7d52e663e4b270003f71e5ab",
+      "from": "cleaning_validation",
+      "to": "quality_unit_oversight",
+      "text_sha256": "6263978be6c798ff201adbce23bae127efa9f72b449013348b2f4d8555278837",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-858f40b3e147e1b0c7e89195",
+      "from": "cleaning_validation",
+      "to": "quality_unit_oversight",
+      "text_sha256": "4d313017a5657c62fe5990e41f17d56d30a5dae5d42e40c4bdfbc871e176e545",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-89017a08b9a19da59098df26",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "a0c120f1bb57f2d6f0a139ab454c91b3b1b9d5f2edcb52d76e4ba7188ae5bf66",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-8f6f6c60ed2bff39e8be5b49",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "97dc955fc29d2731503575b184fe4ff6b3c1413ec1d9612ed3a7d7b0e0993e40",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-923172790a6e93c262cba328",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "e123670c45246863a35afd0df65bc78271bf349d1e0bdef9031447b6478deb7d",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-93ab76aa533268067d39e89a",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "deabd215d4add0d4639318e256ee362d3f5b48bf1d0bf0d00ae1a95ccbb4e32d",
+      "reason": "첫 문장이 품질부서 책임 위반"
+    },
+    {
+      "finding_id": "finding-9682eddb144e9370deda6184",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "84c617410e0ec64c61f8eef942de7ec7e47e34597d704015d49ae600efee9caa",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-99618012a3496d6c93e4aa7e",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "53877fc9e287a3ecbd1343b376d7a641ab68eb55882515716bfe975ac45171f2",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-9ab21ab289a8356a3d8a2e34",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "c316c2563a24666609e6a0472273245187a1c9ad10a7d7a41d33d97477d093f9",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-a051f805c7998d7ea5deb1ac",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "55e81300730789b1f659fafeef63de70e5f6e5293b907a86351ced0a05035d3a",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-a053dc2ccf9395ace7c2e5b0",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "7981eb1d8080b4cc3facefe10fbf72a0dd85e3864506f7cff29609deb39ad1ce",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-a38b5d057cacd3691b94d03a",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "6d70d568fc26019a06fca1422c6c2f7baffacaeea5bbc779a5660e8db40e1186",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-a3cf6eba1b35b9023db25cf9",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "0fa7433956975464ce5fc869b1b62676e25418013c7ffaf5ccd939b4a7b9e542",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-a3fe18bcedda251f9558ffae",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "99726503b540dcf19f4c3f469b7159ff7e7a5985f2226d0a00a63f16c5265ea0",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-a428188344cb19c8287e9ba9",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "2adbf0b53fb89523456c9f6a21922d29f480b16079575e09fb3276a14ea3ddf6",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-aa04ebb7f3361da7ff97fc10",
+      "from": "aseptic_sterility_assurance",
+      "to": "quality_unit_oversight",
+      "text_sha256": "52f4712360707c8b04cfcd42b1ce07cc3f8a2416209e5c2c55ceba4010fafd38",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-b251228f3b856c08a6c49264",
+      "from": "aseptic_sterility_assurance",
+      "to": "quality_unit_oversight",
+      "text_sha256": "6afd381436f23ecf23a93dbfe5505eceb228dcc277d983428bf6208d68898aaf",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-bd2e12e2d684d6a40cb78a62",
+      "from": "aseptic_sterility_assurance",
+      "to": "quality_unit_oversight",
+      "text_sha256": "0a209c1371d56832a0c0e5641b28f13a6ce0d3f369f608e788645c6235478226",
+      "reason": "첫 문장이 품질부서 책임 위반"
+    },
+    {
+      "finding_id": "finding-be17fade6ecad48f123da78f",
+      "from": "complaint_recall",
+      "to": "quality_unit_oversight",
+      "text_sha256": "138d4372d2146ceacd708a9ac940cc6e37fefeb945bac0cd504d0007b8691b25",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-be6d4ae13a84b8a7a1905b30",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "456fa445aa20747e38f660fc479aa4fcd47c2bffba85f4b4655429b39f708473",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-d0cedb571afb0ab7e570d6d6",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "e5db07d5a7721f6aead70b30fa44efc951837dea5826de51ca7cbbada8e07217",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-d1f2d327c96188c2f9c4aeeb",
+      "from": "aseptic_sterility_assurance",
+      "to": "quality_unit_oversight",
+      "text_sha256": "dc557975dee1c1b417e22ec8010dfebf9434f7e6c11e4c64a65e35f8b9769628",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-dfe6acc42cfc319e5e88d82e",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "c2b6d75713a12d471328130e7a5c82f8b1ca33b5ded662868dbea953598d1b1a",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-ef371973ea3a89eb6099c0cf",
+      "from": "documentation_records",
+      "to": "quality_unit_oversight",
+      "text_sha256": "019b61e9e205ffe5c206c76eda0ee567ec0101f0c55537143f9f74d624c00f5f",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-f6bc4883e43e4562372f745c",
+      "from": "cleaning_validation",
+      "to": "quality_unit_oversight",
+      "text_sha256": "85d9424aebe0eececc9140c71c93c144c02855c2842d549f7502b987935b29aa",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-f89c0a13ff515ad620f31aa2",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "cf87f74b424154e32be168bb5603fafdafa5cb73ec7eeb0c06dfbfed8b610af8",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-fe431f9d0bfebf31d0d8e9a6",
+      "from": "deviation_capa",
+      "to": "quality_unit_oversight",
+      "text_sha256": "88c58545e511339db0e6a557a654f039e8629779730bfd5f58881a5d9fdb858c",
+      "reason": "첫 문장이 품질부서 책임(21 CFR 211.22) 위반"
+    },
+    {
+      "finding_id": "finding-06a719026634a98656c7c9c4",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "bbef925284c05592daecf6b2fdfbe3a6d0fff0d1228b9c4c7c7be5420962b87c",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-275419d1c70ee5c4f7b0af3a",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "3d91c4d99141a3c9c0847f07f52a3bd5d283feda34ed2760c7044a3029c802c4",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-76f35296103f6bc01e68f879",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "17ff1ba13d2f3239c908aeb04a2b4da0453aec78c9ecf6b393edde8c0b25bcf8",
+      "reason": "503B 제조 제품 보고서 미제출·누락"
+    },
+    {
+      "finding_id": "finding-8eae0b598b7dbb32780f1cc8",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "3a16d4fed57d452c608b180a528336204e7e3027669b44335c7ea7b773f376b5",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-937b22492ae070bd6ec5e67d",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "924f4696caf20bd7f810b7a785acd4e0facc2cdefa3a37298d04d743fe9d2b0f",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-9948d1ce4734d74026039788",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "fb6c6e309227ce60b5d5b1745dc3f27f073307f9b561d935000703d847ede4dc",
+      "reason": "503B 제조 제품 보고서 미제출·누락"
+    },
+    {
+      "finding_id": "finding-b40f6646d8031ee7c2f01f3a",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "d404e39a1442e9b3face9e1b4e599c655e7445ed05ce424c5b10efc39b3908bf",
+      "reason": "503B 제조 제품 보고서 미제출·누락"
+    },
+    {
+      "finding_id": "finding-c74dee3fd3cdbee293b1add6",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "d4c0417c0a31aef41bb4ae4dc18444acc9029cf2366252144b392b8af493e99a",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-e63f8f0faeb59f8e8e36505b",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "5c545c95f0933ad650c8cc4b5142f77bf71f2faafac28c04efed280bd5491253",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-eb7e47e896d9546af090b8c5",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "d890568aae60de37def6236089be43431cc0753f9369f4d5fd56a80c019fa36e",
+      "reason": "503B 부작용 보고 절차 위반"
+    },
+    {
+      "finding_id": "finding-ed117e7577a2f4cec5446f33",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "c9fbfa4947dae8368e0a1061a24625a6bfba16b5967e198780349937c33df640",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-ee7c0ca939970515f86fb49c",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "a159a701254160c100537d6b90deb19135065a527dcc71b62d4c4f93d69e438b",
+      "reason": "503B 제조 제품 보고서 미제출·누락"
+    },
+    {
+      "finding_id": "finding-f13f4efaebbfadc92c419847",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "170e79fc22bf63866048f9cbceb52d867195646939c50e52f9c1934d86fbc417",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-f6fe9fb2d3a22e479f1b944b",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "bc9afa87abe1b8fcbda3c3cff87dbb6066bde823996ba6dae2d95cbe7c8c4ecd",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-fd36cc5a1ceb3e9aba34ee12",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "02131894de543057bf6047d0d50345a5d7a0c81cbfffa547c76d9b0dccdda755",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-fff33ac564e8a725849c2655",
+      "from": "equipment_facility",
+      "to": "regulatory_reporting",
+      "text_sha256": "50105ee668e1416d07e6cb62f78bfabfef74933e6d3c804799dc7a495ac7cefc",
+      "reason": "503B 부작용 보고 절차·제출 위반"
+    },
+    {
+      "finding_id": "finding-85125735091e7f8000423a38",
+      "from": "equipment_facility",
+      "to": "training_personnel",
+      "text_sha256": "3c027c5f2a98d3f0461399f47b0c34fa8dad47789f9c1bd1e2d6995b92c491ab",
+      "reason": "육안검사원 재교육·적격성 자료 부족"
+    },
+    {
+      "finding_id": "finding-3ad4dfe8098cc3ed0429b296",
+      "from": "aseptic_sterility_assurance",
+      "to": "deviation_capa",
+      "text_sha256": "6589ec2789a5279f0dddd6c42f28d179703492729938bcf1738eb7fc6106a782",
+      "reason": "첫 문장이 21 CFR 211.192 조사 부실. 같은 내용의 글 3bcb3e65a33a(일탈)를 숨기므로 분류를 맞춘다"
+    }
+  ]
+}

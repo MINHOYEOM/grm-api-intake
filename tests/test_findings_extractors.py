@@ -584,6 +584,57 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertIn("사실대로 작성할 것", findings[0]["finding_text"])
 
+    def test_gmp_masked_summary_is_not_a_finding(self) -> None:
+        """요약이 '*****'·'- -' 뿐인 줄은 지적으로 내지 않고, 뒤 지적의 번호는 그대로 둔다."""
+        row = {"area": "품질관리", "severity": "기타",
+               "legal_basis": "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"}
+        real = {**row, "summary": "시험기록서에 근거자료를 첨부할 것"}
+        part = {**row, "summary": "***** 의 세척 절차를 마련할 것"}
+
+        def build(rows: list[dict]) -> list[dict]:
+            fx = _load_input("gmp_inspection_periodic")
+            fx["raw"]["gmp_deficiencies"] = rows
+            return extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], fx["raw"]))
+
+        masked = [{**row, "summary": s} for s in ("*" * 30, "****** ****", "- - -")]
+        self.assertEqual(build(masked), [])
+        found = build([*masked, real, part])
+        self.assertEqual(len(found), 2)
+        self.assertIn("근거자료를 첨부할 것", found[0]["finding_text"])
+        self.assertIn("세척 절차를 마련할 것", found[1]["finding_text"])
+        plain = build([{**row, "summary": f"제조기록서 {n}권을 사실대로 작성할 것"} for n in (1, 2, 3)]
+                      + [real, part])
+        self.assertEqual([f["finding_id"] for f in found],
+                         [f["finding_id"] for f in plain[3:]])
+
+    def test_gmp_table_row_content_is_judged_by_summary_not_length(self) -> None:
+        """짧은 지적은 싣고, 내용이 아닌 말은 근거 법령이 길어도 싣지 않는다."""
+        def build(summaries: tuple[str, ...], basis: str) -> list[str]:
+            fx = _load_input("gmp_inspection_periodic")
+            fx["raw"]["gmp_deficiencies"] = [
+                {"area": "품질경영", "severity": "기타", "legal_basis": basis, "summary": s}
+                for s in summaries]
+            return [f["finding_text"] for f in extractors.findings_from_raw_signal(
+                gf.raw_signal_from_row(fx["row"], fx["raw"]))]
+
+        short, long = "[별표 1] 제5.1호", "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"
+        real = ("차압 관리 미흡", "절차서를 적절하게 관리할 것", "시험 기록 없음", "문서 이상",
+                "품질 기준 미흡", "지적사항 조치 미흡")
+        empty = ("해당 없음", "해당없음", "해당사항 없음", "지적사항 없음", "지적(보완)사항 없음.",
+                 "지적 사항 없음", "특이사항 없습니다", "없음", "-", "- - -", "b", "",
+                 "지적(보완)사항 요약", "지적 (보완) 사항 요약", "분야 구분 근거 법령",
+                 "품질경영 기타", "0000 0000000")
+        for basis in (short, long):
+            for text in real:
+                with self.subTest(basis=basis, text=text):
+                    self.assertEqual(build((text,), basis), [f"품질경영 기타 {basis} {text}"])
+            for text in empty:
+                with self.subTest(basis=basis, text=text):
+                    self.assertEqual(build((text,), basis), [])
+        # 한글이 없는 요약은 전과 같은 기준으로 본다.
+        self.assertEqual(build(("QC",), short), [])
+        self.assertEqual(len(build(("Calibration records missing",), short)), 1)
+
     def test_gmp_table_labels_alone_are_not_content(self) -> None:
         """★표가 비면 **칸 이름만** 줄줄이 남는다 — 분야·중대도는 열거형 라벨이지 지적이 아니다.
 
@@ -945,6 +996,121 @@ class FindingsExtractorsTest(unittest.TestCase):
             extractors._extract_us_legal_refs("sections 301(a), 301(d)"),
             ["section 301(a)", "section 301(d)"],
         )
+
+    def test_extract_us_legal_refs_wl_clause_fixes_1227(self) -> None:
+        # [2026-12-27] 경고서한 조항칸 전수 대조(1,103건)에서 나온 꼴 — 편지 원문 그대로의 문장들.
+        ref = extractors._extract_us_legal_refs
+        cases = [
+            # 목록 뒤 항목(앞의 21 CFR 를 이어받음) · 같은 부의 두 자리 부 · 붙여 쓴 and
+            ("intervals (21 CFR 211.84(d)(1) and 211.84(d)(2)).", ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"]),
+            ("except as provided in 21 CFR 50.23 and 50.24, no", ["21 CFR 50.23", "21 CFR 50.24"]),
+            ("intervals (21 CFR 211.84(d)(1) and211.84(d)(2)).", ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"]),
+            ("21 CFR 211.84 and 2.5 mL of", ["21 CFR 211.84"]),
+            # 띄어 쓴 괄호 — 가림 표시 (b)(4) 는 조항 끝이 아니다
+            ("possess (21 CFR 211.100 (a)). Lack", ["21 CFR 211.100(a)"]),
+            ("raw data of the study [21 CFR 58.35 (b)(6)]. The", ["21 CFR 58.35(b)(6)"]),
+            ("cleaned per 21 CFR 211.67 (b)(4) times", ["21 CFR 211.67"]),
+            # 번호 뒤 글자(서로 다른 조항)
+            ("conditions of section 503A of the FDCA [21 U.S.C. § 353a] for", ["21 U.S.C. § 353a", "section 503A"]),
+            ("section 582 of the FD&C Act [21 U.S.C. § 360eee-1] if", ["21 U.S.C. § 360eee-1", "section 582"]),
+            ("marketed under section 505G of the FD&C Act cannot", ["section 505G"]),
+            # 권고 문장의 211.34 는 빼고, 위반으로 든 211.34 는 남긴다
+            ("you should engage a consultant qualified as set forth in 21 CFR 211.34 to assist your firm.", []),
+            ("Because you failed to correct repeat violations, we strongly recommend engaging a consultant as set "
+             "forth in 21 CFR 211.34 to assist your firm.", []),
+            ("Your firm failed to ensure that consultants had sufficient training (21 CFR 211.34).", ["21 CFR 211.34"]),
+            # 절차서·의정서·이 편지의 절 번호는 법 조항이 아니다 · 다른 법 조항은 남는다
+            ("Section 18.2 of the protocol states", []),
+            ("Specifically, Section 1 of the informed consent form (ICF) stated", []),
+            ("(discussed in more detail in section 2 below) to", []),
+            ("violates section 5 of the FTC Act", ["section 5"]),
+            ("under section 19(b) of the FTC Act", ["section 19(b)"]),
+            # 절 번호로 쓴 CFR · 붙여 쓴 CFR · C.F.R. · 21 CFR 없이 괄호만 쓴 GMP 조항
+            ("under section 310.305 of title 21, CFR (or any", ["21 CFR 310.305"]),
+            ("regulation under section 310.305 of21 CFR. *DATES OF INSPECTION", ["21 CFR 310.305"]),
+            ("under section 310.305(c) of 21 C.F.R. and", ["21 CFR 310.305(c)"]),
+            ("SOP 01027, section 6.3.3 of 21 days", []),
+            ("under 21 CFR 312.2 (see 21 CFR 312.20 and 312.40(a)). Section 312.2(b)(1) provides",
+             ["21 CFR 312.2", "21 CFR 312.20", "21 CFR 312.40(a)", "21 CFR 312.2(b)(1)"]),
+            ("see 21 CFR211.22.", ["21 CFR 211.22"]),
+            ("as required by [21 CFR § 312.60].", ["21 CFR 312.60"]),
+            ("in compliance with 21 C.F.R. 314.81(b)(1)(ii), as", ["21 CFR 314.81(b)(1)(ii)"]),
+            ("quality, and purity (211.160(b)). You", ["21 CFR 211.160(b)"]),
+            ("under 21 CFR parts 211.192 and 211.22 and", ["21 CFR 211.192", "21 CFR 211.22"]),
+        ]
+        for text, want in cases:
+            with self.subTest(text=text):
+                self.assertEqual(ref(text), want)
+
+    def test_wl_block_gate_keeps_legacy_ref_test_1227(self) -> None:
+        # 블록을 지적으로 내보낼지 가리는 판정은 조항 추출 수리 전 그대로다 — 서한 나누기·글 번호가 흔들리지 않게.
+        gate = extractors._legacy_has_legal_ref
+        self.assertTrue(gate("you should engage a consultant qualified as set forth in 21 CFR 211.34."))
+        self.assertTrue(gate("Section 18.2 of the protocol states"))
+        self.assertFalse(gate("quality, and purity (211.160(b)). You"))
+        self.assertFalse(gate("in compliance with 21 C.F.R. 314.81(b)(1)(ii), as"))
+        # 옛 추출의 parts 목록 갈래 — 이 표현만 있는 블록도 지적으로 남는다.
+        self.assertTrue(gate("These violations are in violation of 21 CFR parts 210 and 211."))
+        self.assertTrue(gate("21 U.S.C. § 351(a)(2)(B)"))
+        self.assertFalse(gate("Please respond within 15 working days."))
+
+    def test_wl_block_gate_equals_legacy_extraction_1227(self) -> None:
+        # 옛 판정 = "옛 추출 결과가 비어 있지 않은가" = 옛 네 갈래 식 가운데 하나라도 맞는가.
+        texts = [
+            "in violation of 21 CFR parts 210 and 211", "21 CFR Parts 210, 211, and 212 apply",
+            "See 21 CFR 211.22(d).", "21CFR211.84", "section 501(a)(2)(B) of the FD&C Act",
+            "sections 301(a) and 301(k)", "21 U.S.C. § 331(a), 351", "Section 18.2 of the protocol",
+            "21 CFR (211.160(b))", "(211.160(b))", "21 C.F.R. 211.198", "21 CFR § 312.60", "no reference here",
+        ]
+        for t in texts:
+            with self.subTest(text=t):
+                legacy = extractors._LEGACY_CFR_PARTS_LIST_RE.search(t) or extractors._LEGACY_CFR_RE.search(t) \
+                    or extractors._LEGACY_USC_RE.search(t) or extractors._LEGACY_SECTION_RE.search(t)
+                self.assertEqual(extractors._legacy_has_legal_ref(t), bool(legacy))
+        # 얼린 식이 옛 코드의 식과 글자 그대로 같다.
+        self.assertEqual(extractors._LEGACY_CFR_RE.pattern, r"\b21\s*CFR\s*(?:Part\s*)?\d+(?:\.\d+)?(?:\([a-z0-9]+\))*")
+        self.assertEqual(extractors._LEGACY_CFR_PARTS_LIST_RE.pattern,
+                         r"21\s*CFR\s*parts\s+(\d+(?:\s*(?:,\s*and\s+|,\s*|and\s+)\d+)*)")
+
+    def test_new_list_and_spacing_rules_do_not_misread_1227(self) -> None:
+        ex = extractors._extract_us_legal_refs
+        self.assertEqual(ex("tested per 21 CFR 211.84 and 100.5 mg of the sample"), ["21 CFR 211.84"])
+        self.assertEqual(ex("as required by 21 CFR 211.100 (1) written procedures; (2) review"), ["21 CFR 211.100"])
+        self.assertEqual(ex("21 CFR (21 U.S.C. 360(j)(1), 21 CFR 207.17 and 207.41), all"),
+                         ["21 CFR 207.17", "21 CFR 207.41", "21 U.S.C. § 360(j)(1)"])
+        self.assertEqual(ex("(21 CFR 211.137 and 211.166."), ["21 CFR 211.137", "21 CFR 211.166"])
+        self.assertEqual(ex("(21 CFR 211.84(d)(1) and 211.84 (d)(2))."), ["21 CFR 211.84(d)(1)", "21 CFR 211.84(d)(2)"])
+        self.assertEqual(ex("(21 CFR 211.113(b) and 212.70)."), ["21 CFR 211.113(b)"])
+        # 옛 483 OCR 오독: 503B(a) 뒤 (l0)·(I0)·(lO)·(IO)·(1O) 는 (10) · 가운데가 띄어진 "50 3B"·"5 03B" — 조항만 고친다
+        for bad in ("l0", "I0", "lO", "IO", "1O"):
+            self.assertEqual(ex(f"required by section 503B(a)({bad})(A) of the Act"), ["section 503B(a)(10)(A)"], bad)
+        self.assertEqual(ex("section 503B(a)(l0)(A) and section 503B(a)(10)(A) of the FD&C Act"), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("21 U.S.C. § 353b(a)(l0)(A)"), ["21 U.S.C. § 353b(a)(10)(A)"])
+        self.assertEqual(ex("section 502(f)(l) of the Act"), ["section 502(f)(l)"])        # 다른 조항의 (l) 은 그대로
+        self.assertEqual(ex("section 503B(a)(11) and section 503B(a)(1)"), ["section 503B(a)(11)", "section 503B(a)(1)"])
+        self.assertEqual(ex("required by section 50 3B(a)(10)(A) and (b)."), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("as required by section 5 03B(a)(10)(A):"), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("see section 6 03 of SOP"), [])
+        # 새 값 전수 꼴 점검(2026-12-27): 문서 절 번호 + 글자 · U.S.C. 소문자 · OCR (bX2XA)·(S)·(8)·(to)·(0)·503(B)(d)
+        self.assertEqual(ex("(p4, section 2d). Ceilings (p4 section 2e). The modified contract section 2c states"), [])
+        self.assertEqual(ex("per section XIll, sub section 3B. Chromatogram"), [])
+        self.assertEqual(ex("under 505G of the FD&C Act, 21 U.S.C. 355G."), ["21 U.S.C. § 355g"])
+        self.assertEqual(ex("under 21 U.S.C. 356C(b) and"), ["21 U.S.C. § 356c(b)"])
+        self.assertEqual(ex("21 U.S.C. § 355h and 21 U.S.C. 355H"), ["21 U.S.C. § 355h"])      # 소문자로 맞춘 뒤 한 번만
+        self.assertEqual(ex("as required by section 503B(bX2XA). Specifically"), ["section 503B(b)(2)(A)"])
+        self.assertEqual(ex("within the meaning of sections 503B(a)(S) and 503B(d)(2)."),
+                         ["section 503B(a)(5)", "section 503B(d)(2)"])
+        self.assertEqual(ex("within the meaning of sections 503B(a)(5) and 503(B)(d)(2)."),
+                         ["section 503B(a)(5)", "section 503B(d)(2)"])
+        self.assertEqual(ex("required by section 503B(a)(10)(8) of the FD&C Act"), ["section 503B(a)(10)(B)"])
+        self.assertEqual(ex("required by section 503B(a)(to)(A) of the FD&C Act"), ["section 503B(a)(10)(A)"])
+        self.assertEqual(ex("section 502(o) of the Act (21 U.S.C. § 352(0)), in"), ["21 U.S.C. § 352(o)", "section 502(o)"])
+        self.assertEqual(ex("section 503(b)(1) of the Act"), ["section 503(b)(1)"])           # 진짜 503(b) 는 그대로
+        self.assertEqual(ex("section 503B(a)(8) and section 503B(a)(10)(A)"), ["section 503B(a)(8)", "section 503B(a)(10)(A)"])
+        self.assertEqual(ex("21 U.S.C. § 331(a) and 21 U.S.C. § 352"), ["21 U.S.C. § 331(a)", "21 U.S.C. § 352"])  # 뒤 21 은 항목 아님
+        self.assertEqual(ex("violates section 5 of the FTC Act"), ["section 5"])
+        self.assertEqual(ex("under section 510of the FD&C Act"), ["section 510"])
+        self.assertEqual(ex("sections 503B and 505G of the Act"), ["section 503B", "section 505G"])
 
     def test_who_whopir_yields_no_findings(self) -> None:
         # [계약 변경 2026-08-10] 종전 이 테스트는 WHOPIR excerpt 가 needs_review finding

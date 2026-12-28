@@ -3,7 +3,7 @@
  "as_of": "2026-12-20",
  "target_lang": "ko",
  "total": 2148,
- "total_chars": 1746929,
+ "total_chars": 1746964,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -7673,8 +7673,8 @@
   {
    "id": "eu_gmp/annex11/glossary",
    "code": "EU GMP Annex 11 Glossary",
-   "chars": 1020,
-   "sha": "f4f8c43d6aca2ca8",
+   "chars": 1027,
+   "sha": "bfc931bbc0a89a99",
    "status": "done"
   },
   {
@@ -9304,8 +9304,8 @@
   {
    "id": "eu_gmp/annex15/12",
    "code": "EU GMP Annex 15 12",
-   "chars": 6698,
-   "sha": "f8c391bcc90e0b74",
+   "chars": 6721,
+   "sha": "5976c45ff04c0bf4",
    "status": "done"
   },
   {
@@ -9696,8 +9696,8 @@
   {
    "id": "eu_gmp/annex16/5",
    "code": "EU GMP Annex 16 5",
-   "chars": 1688,
-   "sha": "c231ff5a88d1814b",
+   "chars": 1693,
+   "sha": "21f3e94ff75d1b16",
    "status": "done"
   },
   {

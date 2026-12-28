@@ -50,7 +50,7 @@ jobs:
           printf '%s' "$SHA" | grep -qE '^[0-9a-f]{40}$' || { echo "::error::sha 형식"; exit 1; }
           REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 2 "$REMOTE" "$SHA"
-          FILES=$(git diff-tree --no-commit-id --name-only --diff-filter=A -r --root "$SHA" -- 'company/requests/*.json' | head -3)
+          FILES=$(git diff-tree --no-commit-id --name-only --diff-filter=A -r --root "$SHA" -- 'company/requests/*.json' | sed -n 1,3p)
           [ -n "$FILES" ] || { echo "추가된 요청 파일 없음"; exit 0; }
           # 처리 이력 사본(중복·과다 판정용)
           rm -rf _res && mkdir _res

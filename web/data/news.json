@@ -1,53 +1,95 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-25",
+ "measured_on": "2026-12-28",
  "window_days": 60,
  "totals": {
-  "items": 542
+  "items": 489
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 176
+   "c": 145
   },
   {
    "v": "MFDS",
-   "c": 85
+   "c": 84
   },
   {
    "v": "Federal Register",
-   "c": 72
+   "c": 66
   },
   {
    "v": "ECA Academy",
-   "c": 68
+   "c": 62
   },
   {
    "v": "EMA",
-   "c": 57
-  },
-  {
-   "v": "WHO",
-   "c": 23
-  },
-  {
-   "v": "ISPE",
-   "c": 21
-  },
-  {
-   "v": "MHRA Inspectorate",
-   "c": 20
+   "c": 50
   },
   {
    "v": "Health Canada",
-   "c": 17
+   "c": 22
+  },
+  {
+   "v": "ISPE",
+   "c": 20
+  },
+  {
+   "v": "WHO",
+   "c": 20
+  },
+  {
+   "v": "MHRA Inspectorate",
+   "c": 18
   },
   {
    "v": "PIC/S",
-   "c": 3
+   "c": 2
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-28",
+   "title": "Pharmacy Compounding Advisory Committee; Notice of Meeting; Establishment of a Public Docket; Request for Comments-Bulk Drug Substances Nominated for Inclusion on the Section 503A Bulk Drug Substances List",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/28/2026-26316/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-28",
+   "title": "Recommendations To Reduce the Risk of Transfusion-Transmitted Malaria; Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/28/2026-26324/recommendations-to-reduce-the-risk-of-transfusion-transmitted-malaria-guidance-for-industry"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-24",
+   "title": "[HC] Nitrogen NF: Affected lot was released to market without adequate testing.",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/nitrogen-nf-affected-lot-was-released-market-without-adequate-testing"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-24",
+   "title": "[HC] Rhinorinse by Rhinoclear: One lot recalled due to bacterial contamination",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-24",
+   "title": "[HC] Tinactin Powder: Affected lot may be missing the lot number and expiry date on the label",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/tinactin-powder-affected-lot-may-be-missing-lot-number-and-expiry-date-label"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-24",
+   "title": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16061"
+  },
   {
    "source": "MFDS",
    "source_kind": "guidance-internal",
@@ -61,6 +103,13 @@
    "published_date": "2026-12-23",
    "title": "Determination That VELTASSA (Patiromer) Powder for Oral Suspension, Equivalent to 25.2 Grams, Was Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
    "official_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26195/determination-that-veltassa-patiromer-powder-for-oral-suspension-equivalent-to-252-grams-was-not"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-23",
+   "title": "[HC] Health Canada warns about contaminated unauthorized injectable drugs seized from TGM Pure Peptides",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-contaminated-unauthorized-injectable-drugs-seized-tgm-pure"
   },
   {
    "source": "MFDS",
@@ -250,6 +299,13 @@
    "published_date": "2026-12-18",
    "title": "EMA business hours over holiday period",
    "official_url": "https://www.ema.europa.eu/en/news/ema-business-hours-over-holiday-period-3"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-18",
+   "title": "[HC] TheraTears Lubricant Eye Drops recalled due to risk of infection",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/theratears-lubricant-eye-drops-recalled-due-risk-infection"
   },
   {
    "source": "MFDS",
@@ -3414,433 +3470,6 @@
    "published_date": "2026-10-29",
    "title": "WHO publishes first acknowledged lists of contraceptive products",
    "official_url": "https://extranet.who.int/prequal/news/who-publishes-first-acknowledged-lists-contraceptive-products"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-28",
-   "title": "Considerations regarding the implementation of ICH M13B on bioequivalence for immediate-release solid oral dosage forms",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/considerations-regarding-implementation-ich-m13b-bioequivalence-immediate-release-solid-oral-dosage-forms_en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "inspections",
-   "published_date": "2026-10-28",
-   "title": "Notice to sponsors on validation and qualification of computerised systems used in clinical trials",
-   "official_url": "https://www.ema.europa.eu/system/files/documents/regulatory-procedural-guideline/notice-sponsors_computerised-systems-clinical-trials_rev1-en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "regulatory-guidelines",
-   "published_date": "2026-10-28",
-   "title": "Notice to sponsors on validation and qualification of computerised systems used in clinical trials",
-   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/notice-sponsors-validation-qualification-computerised-systems-used-clinical-trials_en.pdf"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-28",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Application for Participation in Food and Drug Administration Fellowship and Traineeship Programs",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21914/agency-information-collection-activities-proposed-collection-comment-request-application-for"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-28",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Electronic Records; Electronic Signatures",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21908/agency-information-collection-activities-proposed-collection-comment-request-electronic-records"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-28",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Food and Drug Administration Rapid Response Surveys",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21912/agency-information-collection-activities-proposed-collection-comment-request-food-and-drug"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-28",
-   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Color Additive Certification",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21913/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-28",
-   "title": "Electronic Submission Template for Investigational Device Exemption (IDE) Applications; Draft Guidance for Sponsors and Food and Drug Administration Staff; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21953/electronic-submission-template-for-investigational-device-exemption-ide-applications-draft-guidance"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-28",
-   "title": "Individualized Human Genome Editing Products: Considerations for BLA Submission and Postapproval Management; Draft Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21954/individualized-human-genome-editing-products-considerations-for-bla-submission-and-postapproval"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-28",
-   "title": "의약품 허가·심사 세부업무방안 등의 관리 매뉴얼",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15308"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Clinical Trials",
-   "published_date": "2026-10-28",
-   "title": "Six months of progress under the UK’s new clinical trials regulations",
-   "official_url": "https://mhrainspectorate.blog.gov.uk/2026/10/28/six-months-of-progress-under-the-uks-new-clinical-trials-regulations/"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class I",
-   "published_date": "2026-10-28",
-   "title": "Argatroban Injection, USP, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Manufactured for: Endo USA, Malvern,PA 19355/ Argatroban Injection, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Distributed by: Par Pharmaceutical, Cranbury, NJ 08512, NDC 42023-182-89.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class I",
-   "published_date": "2026-10-28",
-   "title": "Argatroban Injection, USP, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Manufactured for: Endo USA, Malvern,PA 19355/Argatroban Injection, 250 mg/2.5mL (100 mg/mL), 2.5 mL x 1 Single Dose Vial, Rx only, Distributed by: Par Pharmaceutical, Chestnut Ridge, NY 10977, NDC 42023-182-01.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class I",
-   "published_date": "2026-10-28",
-   "title": "Brevital Sodium (Methohexital Sodium), For Injection, USP, 500 mg/vial, 500 mg Multiple Dose Vial,, Rx only, Distributed by: Par Pharmaceutical, Chestnut Ridge, NY 10977, NDC: 42023-105-01.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class I",
-   "published_date": "2026-10-28",
-   "title": "Glutathione Injection (Glutathione-L, Ascorbic Acid, Sodium Hydroxide, Bacteriostatic Water), 200 mg/mL, 10 mL multi-dose vial, Rx only, Subcutaneous Only, Greenwich Rx.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "ARU, Toothpaste, Cavity Protection, 9 Ingredients, Cool Mint, (sodium fluoride 0.243%) Net Wt 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-785-35, Item # 88785, UPC 8 10147 88785",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "ARU, Toothpaste, Gum Health, 9 Ingredients, Soothing Mint, (stannous fluoride 0.45%) Net Wt 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-786-35, Item # 88786 UPC 8 10147 88786 6",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Abirtega (abiraterone acetate) USP, 250 mg, 120-count bottles, Rx only, Rx only, Mfd for: Hikma Pharmaceuticals USA Inc., Berkley Heights, NJ 07922 USA by: Arab Pharmaceuticals Manufacturing PSC PO Box 41, Sahab-Jordon, NDC 82249-011-12.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Amitriptyline Hydrochloride, Tablets, USP, 10 mg, 5 x 10 Unit dose cards in paper cartons, Rx only, Manufactured for AvKARE, Pulaski, TN 38478, NDC 50268-037-15.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Amlodipine and Olmesartan Medoxomil Tablets, 10mg/40mg, 30 Tablets, Rx only, Manufactured by: Alkem Laboratories Ltd., INDIA, Distributed by: Ascend Laboratories, LLC, Parsippany, NJ 07054, NDC 67877-502-30.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "BB (Brush Buddies) Advanced Whitening, Anti-Cavity Fluoride Toothpaste, (sodium fluoride 0,24%) Peppermint, Net Wt 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-885-42, Item # 88542, UPC 8 10147 88542 8",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "BB (Brush Buddies) Cavity Protection, Anti-Cavity Fluoride Toothpaste, (sodium monofluorophosphate 0.76%) Cool Mint, 2 Value Pack, Two 3.5 oz (99g) tubes, Total Net Wt 7 oz (198g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-035-10, Item # 88543, UPC 8 10147 88543 5",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Barbie, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Bubble Gum Flavor, Net Wt. 4.0 oz (113g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-001-40, Item# 88022, UPC 8 10147 88022 5",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Chocolate Ice Cream Flavored Toothpaste, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Net Wt. 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-518-35, Item # 88518, UPC 8 10147 88518 3",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Cookies 'n Cream Ice Cream Flavored Toothpaste, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Net Wt. 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-519-35, Item # 88519, UPC 8 10147 88519 0",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Crayola Silly Scents, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Strawberry Flavor, Net Wt. 4.0 oz (113g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-005-40, Item # 32732, UPC 8 50048 32732 0",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Crayola, Silly Scents, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Bubble Gum Flavor, Net Wt. 4.0 oz (113g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-003-40, Item # 32731, UPC 8 50048 32731 3",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Crayola, Silly Scents, Anticavity Fluoride Toothpaste, (sodium fluoride0.243%) Watermelon Flavor, Net Wt. 4.0 oz (113g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-004-40, Item # Product code: 32730, UPC 8 50048 32730 6.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Hot Wheels, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Strawberry Flavor, Net Wt. 4.0 oz (113g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-002-40, Item # 88047, UPC 8 10147 88047 8",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Mint Chocolate Chip Ice Cream Flavored Toothpaste, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Net Wt. 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-520-35, Item # 88520, UPC 8 10147 88520 6",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, My Little Pony Scents Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Bubble Gum Flavor, Net Wt. 4.0 oz (113g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-008-40, Item# 88270, UPC 8 10147 88270 0.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Vanilla Ice Cream Flavored Toothpaste, Anticavity Fluoride Toothpaste, (sodium fluoride 0.243%) Net Wt. 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-517-35, Item # 88517, UPC 8 10147 88517 6",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Brush Buddies, Whitening Anti-cavity Fluoride Toothpaste, with Baking Soda, (sodium monofluorophosphate 0.76%) Cool Mint, Net Wt. 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-007-07, ITEM # 999131, 8 50010 84249 3",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Cinacalcet Tablets, 30 mg, 30-count bottle, Rx only, Manufactured by: Strides Pharma Science Ltd. Puducherry, 605 014, India; Distributed by: Strides Pharma Inc. Bridgewater, NJ 08807, NDC 64380-883-04",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Heparin Sodium Injection, USP, 5,000 USP Units/mL, 1mL Multi dose vial x 25 vials per carton, Distributed by: Hepalink USA Inc., Langhome, PA 19047-1885. Carton NDC: NDC 81952-111-06, Vial NDC: 81942-111-01",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Levoxyl (levothyroxine sodium tablets, USP), tablets, 175 mcg, 100 tablet bottle, Rx only, Distributed by Pfizer Inc., New York, NY 10017, Made in Austria. NDC 60793-859-01.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Levoxyl (levothyroxine sodium tablets, USP), tablets, 175 mcg, 1000-count bottle, Rx only, Distributed by Pfizer Inc., New York, NY 10017, Made in Austria. NDC 60793-859-10",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Testosterone Cypionate / Testosterone Propionate 200/10 mg/mL, 30mL vials, This Is A Compounded Drug, Intramuscular Use, Office Use Only, 8400 Esters Blvd, STE 190, Irving, TX 75063. NDC 73271-1229-1",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "Testosterone Cypionate, 200 mg/mL, packaged in a) 5 mL vials (NDC 73271-1225-1) and b) 30 m vials ( NDC 73271-1226-2) This Is A Compounded Dug, Intramuscular Use, Office Use Only, 8400 Esters Blvd, STE 190, Irving, TX 75063.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "evo, Advanced Whitening, Anticavity Fluoride Toothpaste, (sodium fluoride 0.24%) Peppermint, Net Wt. 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-886-19, Item# 88619, UPC 8 10147 88619 7",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-28",
-   "title": "evo, Sensitive, Anticavity Fluoride Toothpaste, (potassium nitrate 5%, sodium fluoride 0.24%) Sweet Mint, Net Wt. 3.5 oz (99g), Distributed by Ashtel Studios Inc., Ontario, California 91761, NDC 84140-620-35, Item # 88620 UPC8 10147 88620 3",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class III",
-   "published_date": "2026-10-28",
-   "title": "Telmisartan and Amlodipine, Tablets, USP, 40mg/5 mg, 30-count Bottle, Rx only, Manufactured for: Mylan Pharmaceuticals Inc., Morgantown, WV 26505 USA, Made in India, NDC 0378-1075-93.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "PIC/S",
-   "source_kind": "PIC/S",
-   "published_date": "2026-10-28",
-   "title": "Adoption and Entry into force of PIC/S Recommendation (PI 058-1) - Interpretation of the most important changes in the Annex 1 on the Manufacture of Sterile Products (2022)",
-   "official_url": "http://www.picscheme.org/en/news/150/adoption-and-entry-into-force-of-pics-recommendation-pi-058"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-28",
-   "title": "10th Invitation to Manufacturers of Medicinal Products for Treatment of Neglected Tropical Diseases to Submit an Expression of Interest (EOI) for Product Evaluation to the WHO Prequalification Unit",
-   "official_url": "https://extranet.who.int/prequal/news/10th-invitation-manufacturers-medicinal-products-treatment-neglected-tropical-diseases-submit"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "Draft Reflection Paper on Drug Interactions of Herbal Medicinal Products",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/draft-reflection-paper-on-drug-interactions-of-herbal-medicinal-products"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "EMA Updates User Manual for XEVMPDweb",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-updates-user-manual-for-xevmpdweb"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "FDA Warning Letter for a microbially contaminated Sterile Solution",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-warning-letter-for-a-microbially-contaminated-sterile-solution"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-27",
-   "title": "Tofacitinib, prolonged-release tablets, 11 mg product-specific bioequivalence guidance",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/tofacitinib-prolonged-release-tablets-11-mg-product-specific-bioequivalence-guidance_en.pdf"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-27",
-   "title": "Determination That PEPCID RPD (Famotidine) Orally Disintegrating Tablets, 20 Milligrams and 40 Milligrams Were Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21897/determination-that-pepcid-rpd-famotidine-orally-disintegrating-tablets-20-milligrams-and-40"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-27",
-   "title": "U.S.-Origin Statements on Seafood; Draft Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21838/us-origin-statements-on-seafood-draft-guidance-for-industry-availability"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-27",
-   "title": "From Documents to Records to Intelligence: The Next Digital Frontier in Life Sciences",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/documents-records-intelligence-next-digital-frontier-life"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-27",
-   "title": "의약품동등성시험 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15973"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-27",
-   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
-   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-27"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-27",
-   "title": "Macleods’s Primaquine pediatric products prequalified",
-   "official_url": "https://extranet.who.int/prequal/news/macleodss-primaquine-pediatric-products-prequalified"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-26",
-   "title": "EMA and CMDh Expand List of Nitrosamine Limits",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-and-cmdh-expand-list-of-nitrosamine-limits"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-26",
-   "title": "Inadequate Supplier Oversight and missing Tests: Lessons from an FDA Warning Letter",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/inadequate-supplier-oversight-and-missing-tests-lessons-from-an-fda-warning-letter"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-26",
-   "title": "Survey Results on the Use of AI in Equipment Qualification",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/survey-results-on-the-use-of-ai-in-equipment-qualification"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-26",
-   "title": "Niraparib hard capsules 100 mg and film-coated tablets 100 mg product-specific bioequivalence guidance",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/niraparib-hard-capsules-100-mg-film-coated-tablets-100-mg-product-specific-bioequivalence-guidance_en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-26",
-   "title": "Raltegravir product-specific bioequivalence guidance 400 mg and 600 mg film-coated tablet, 25 and 100 mg chewable tablet, 100 mg granules for oral suspension",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/raltegravir-product-specific-bioequivalence-guidance-400-mg-600-mg-film-coated-tablet-25-100-mg-chewable-tablet-100-mg-granules-oral-suspension_en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "EMA Guideline",
-   "published_date": "2026-10-26",
-   "title": "Semaglutide tablet 1.5, 4, 9, 25 and 50 mg product-specific bioequivalence guidance",
-   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/semaglutide-tablet-15-4-9-25-50-mg-product-specific-bioequivalence-guidance_en.pdf"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 2 Medicines Recall",
-   "published_date": "2026-10-26",
-   "title": "Class 2 Medicines Recall: Xeal Pharma, Clopidogrel Oral Liquids (all strengths), EL(26)A/43",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-xeal-pharma-clopidogrel-oral-liquids-all-strengths-el-26-a-slash-43"
   }
  ]
 }

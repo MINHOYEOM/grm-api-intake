@@ -535,7 +535,7 @@ def collect_keys(web_dir: Path = WEB_DIR) -> dict[str, list[str]]:
     for p in asset_files(web_dir):
         for line, key in iter_js_keys(p):
             add(key, f"{p.name}:{line}")
-    for name in ("render.py", "firm_aftermath.py"):
+    for name in ("render.py", "firm_aftermath.py", "doc_aftermath.py"):
         if (web_dir / name).is_file():
             for line, key in iter_py_keys(web_dir / name):
                 add(key, f"{name}:{line}")

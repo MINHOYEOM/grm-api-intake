@@ -10,7 +10,8 @@ ENABLE_HC=true 또는 --sources hc 일 때 collect_intake.main() 에서 호출�
 
   필드: NID, Title, URL(항목별 절대 링크), Organization, Product, Issue,
         "What you should do", Category, "Recall class", "Last updated"(YYYY-MM-DD), Archived
-  - Organization == "Drugs and health products"  → 의약품/건강기능식품 (TC/CFIA/Medical devices 제외)
+  - Organization 이 TARGET_ORGS 이고(주기관이 아니면) Category 가 의약품/건강제품인 것만
+  - 처음 보는 Organization 은 수집하지 않되 이름·건수를 LAST_HEALTH 로 남긴다(운영 경고)
   - Recall class: 의약품은 "Type I/II/III" (Type I = 최고위험) / 기기는 "Class 1/2/3"
 
 설계:
@@ -92,6 +93,16 @@ TARGET_ORGS = frozenset({
     TARGET_ORG,
     "communications and public affairs branch",
     "marketed health products",
+    # [2026-12-26] 규제약물·대마 부서. 11월부터 의약품 경고·회수도 이 이름으로 낸다 — TheraTears 점안액
+    # 무균성 우려 회수(12-18, Type I)·오염된 무허가 주사제 경고(11-06·11-12) 등 5건을 놓쳤다. 이 부서의
+    # 대마·소비재 공지는 아래 Category 규칙이 거른다.
+    "controlled substances and cannabis",
+})
+# 우리 범위가 아닌 것으로 확인된 기관(차량·식품·소비재·의료기기). 두 목록 어디에도 없는 이름은 기관
+# 개편이나 이름 변경일 수 있으므로 out_of_scope_org 와 섞지 않고 unknown_org 로 따로 남긴다.
+KNOWN_OUT_OF_SCOPE_ORGS = frozenset({
+    "tc", "transport canada", "cfia", "canadian food inspection agency",
+    "consumer product safety", "medical devices",
 })
 # Category 는 " - " 로 복수 병기된다("Drugs - Medical devices"). 토큰 중 하나라도 이 집합에
 # 있어야 의약품/건강제품으로 본다(비-주기관에만 적용 — 주기관은 종전 배제 규칙 그대로).
@@ -126,6 +137,16 @@ def _record_in_scope(rec: dict[str, Any]) -> bool:
     if tokens & _EXCLUDED_CATEGORY_TOKENS:
         return False
     return bool(tokens & _HEALTH_PRODUCT_CATEGORY_TOKENS)
+
+
+def _exclusion_reason(rec: dict[str, Any]) -> str:
+    """범위 밖 레코드의 제외 사유 — 처음 보는 기관은 'unknown_org' 로 구분한다."""
+    org = _text(rec, "Organization").lower()
+    return "out_of_scope_org" if org in TARGET_ORGS or org in KNOWN_OUT_OF_SCOPE_ORGS else "unknown_org"
+
+
+# 직전 collect_hc 실행의 관측값. unknown_orgs = {기관 이름: 창 안 건수} → grm_health 가 경고로 올린다.
+LAST_HEALTH: dict[str, Any] = {}
 TYPE_HC_RECALL = "hc-recall"
 LANGUAGE_EN = "EN"
 REGION_HC = "Canada (Health Canada)"
@@ -295,7 +316,7 @@ def exclusion_rule_version() -> str:
     """HC 범위 규칙(기관·Category·정정 판정)의 AST 지문."""
     if not _RULE_VERSION_CACHE:
         _RULE_VERSION_CACHE.append(_xl.rule_fingerprint(
-            ("_record_in_scope", "_EXCLUDED_CATEGORIES", "_FIRST_PUBLISHED_KEY"), ("collect_hc",)))
+            ("_record_in_scope", "_exclusion_reason", "_EXCLUDED_CATEGORIES", "_FIRST_PUBLISHED_KEY"), ("collect_hc",)))
     return _RULE_VERSION_CACHE[0]
 
 
@@ -421,6 +442,7 @@ def collect_hc(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
     - 피드 fetch 실패/비배열/0레코드(구조 깨짐) → error.
     - 의약품 레코드는 있으나 윈도우 내 0건 → 정상(빈 리스트, error 없음).
     """
+    LAST_HEALTH.clear()
     log("INFO", f"HC 수집: {HC_OPENDATA_URL}")
     try:
         data = http_get_json(HC_OPENDATA_URL, timeout=60, retries=2)
@@ -436,6 +458,7 @@ def collect_hc(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
     seen: set[str] = set()
     # 상세 보강 시도/실패를 run 단위로 집계(건별 INFO 는 흩어져 대량 실패가 묻힘).
     detail_stats: dict[str, int] = {"attempted": 0, "failed": 0}
+    unknown_orgs: dict[str, int] = {}
 
     def _fetcher(u: str) -> dict[str, str]:
         return _fetch_recall_detail(u, detail_stats)
@@ -445,7 +468,11 @@ def collect_hc(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
             continue
         if not _record_in_scope(rec):
             if _within_window(_feed_date(rec), start, end):
-                _record_exclusion(rec, "out_of_scope_org")
+                reason = _exclusion_reason(rec)
+                _record_exclusion(rec, reason)
+                if reason == "unknown_org":
+                    org = _text(rec, "Organization") or "(기관 이름 없음)"
+                    unknown_orgs[org] = unknown_orgs.get(org, 0) + 1
             continue
         org_total += 1
         item = _to_item(rec, start, end, detail_fetcher=_fetcher)
@@ -453,6 +480,11 @@ def collect_hc(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
             continue
         seen.add(item.document_id)
         items.append(item)
+
+    LAST_HEALTH["unknown_orgs"] = unknown_orgs
+    if unknown_orgs:
+        log("WARN", "HC 처음 보는 기관 이름(수집 안 함): "
+            + ", ".join(f"{name} {n}건" for name, n in sorted(unknown_orgs.items())))
 
     if org_total == 0:
         # 전체 피드에 의약품/건강제품 채널(TARGET_ORGS) 레코드가 하나도 없음 = 필드/값 변경 의심

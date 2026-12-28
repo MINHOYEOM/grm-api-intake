@@ -29,7 +29,16 @@ name: GRM Publish Watchdog (routine 침묵실패 탐지)
 on:
   schedule:
     - cron: '43 4,5,7 * * 1'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      monitor_only:
+        description: '감시만(브릿지·조립을 기동하지 않고 확인·경보만). 예약 보완기가 이 값으로 부른다'
+        type: boolean
+        default: false
+
+# 예약 실행에는 입력이 없어 빈 문자열이다 — 'true' 일 때만 감시 전용이고, 예약의 자가 복구는 그대로다.
+env:
+  MONITOR_ONLY: ${{ github.event.inputs.monitor_only }}
 
 permissions:
   contents: read
@@ -118,11 +127,12 @@ jobs:
           ARGS=(dispatch --dispatches-today "${{ steps.check.outputs.dispatches_today }}")
           [ "${{ steps.check.outputs.found }}"     = "true" ] && ARGS+=(--delta-exists)      || true
           [ "${{ steps.check.outputs.pr_exists }}" = "true" ] && ARGS+=(--publish-pr-exists) || true
+          [ "$MONITOR_ONLY" = "true" ] && ARGS+=(--monitor-only) || true
           python publish_watchdog.py "${ARGS[@]}" | tee -a "$GITHUB_OUTPUT"
 
       - name: 자가 복구 — 델타 브릿지 직접 기동 후 재확인
         id: recover
-        if: steps.decide.outputs.dispatch == 'true'
+        if: steps.decide.outputs.dispatch == 'true' && github.event.inputs.monitor_only != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           DELTA: ${{ steps.check.outputs.delta_path }}
@@ -158,11 +168,12 @@ jobs:
                 --assembles-today "${{ steps.check.outputs.assembles_today }}")
           [ "${{ steps.check.outputs.found }}"     = "true" ] && ARGS+=(--delta-exists)      || true
           [ "${{ steps.check.outputs.pr_exists }}" = "true" ] && ARGS+=(--publish-pr-exists) || true
+          [ "$MONITOR_ONLY" = "true" ] && ARGS+=(--monitor-only) || true
           python publish_watchdog.py "${ARGS[@]}" | tee -a "$GITHUB_OUTPUT"
 
       - name: 자가 복구 ② — 조립(grm-web-publish) 재기동 후 재확인
         id: reassemble
-        if: steps.decide_assemble.outputs.assemble == 'true'
+        if: steps.decide_assemble.outputs.assemble == 'true' && github.event.inputs.monitor_only != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PUB_DATE: ${{ steps.check.outputs.pub_date }}
@@ -200,6 +211,7 @@ jobs:
           [ "${{ steps.check.outputs.pr_exists }}"   = "true" ] && ARGS+=(--publish-pr-exists) || true
           [ "${{ steps.recover.outputs.recovered }}" = "true" ] && ARGS+=(--recovered)         || true
           [ "${{ steps.reassemble.outputs.assemble_recovered }}" = "true" ] && ARGS+=(--assemble-recovered) || true
+          [ "$MONITOR_ONLY" = "true" ] && ARGS+=(--monitor-only) || true
           python publish_watchdog.py "${ARGS[@]}" | tee -a "$GITHUB_OUTPUT"
 
       - name: 실행 요약(step summary) — 조용한 복구 방지

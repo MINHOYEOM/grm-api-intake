@@ -14,6 +14,7 @@ from pathlib import Path
 import findings_exclude as fx
 import findings_extractors as fe
 import grm_findings as gf
+import raw_body_followup as rbf
 import wl_reextract as wr
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -131,6 +132,48 @@ class SelectAndRunTest(unittest.TestCase):
         self.assertEqual(summary["pending_insert"], 2)
         self.assertEqual(summary["findings"]["stale"], 1)
         self.assertEqual(summary["supersede_due"], 0)   # 새 글이 아직 DB 에 없다 → 숨기지 않는다
+
+
+class InsertIdsTest(unittest.TestCase):
+    """승인받은 finding_id 만 넣는다. 명단이 어긋나면 하나도 쓰지 않는다."""
+
+    def _run(self, insert_ids, dry_run=False):
+        text = "Violations 1. Your firm failed to test (21 CFR 211.165(a)). 2. Your firm failed to record (21 CFR 211.188). Unapproved New Drug Violations “A” is an unapproved new drug under section 505(a)."
+        row = _signal("r1", text)
+        self.ids = [f["finding_id"] for f in fe.findings_from_raw_signal(row)]
+        self.assertEqual(len(self.ids), 3)
+        written: list[str] = []
+
+        def append(_base, _key, rows):
+            written.extend(r["finding_id"] for r in rows)
+            return len(rows), 0, False, []
+
+        def followup(base, key, pairs, **kw):
+            return rbf.followup(base, key, pairs, get_rows=lambda *_a, **_k: [], append_fn=append, **kw)
+        report = wr.run([row], base_url="u", service_key="k", dry_run=dry_run, supersede=False, changed_by="t",
+                        followup_fn=followup, force=True, insert_ids=insert_ids(self.ids))
+        return report, written
+
+    def test_only_the_approved_finding_is_written(self) -> None:
+        report, written = self._run(lambda ids: ids[1:2])
+        self.assertEqual(written, self.ids[1:2])
+        self.assertEqual((report["inserted"], report["pending_insert"], report["insert_refused"]), (1, 0, []))
+
+    def test_one_unknown_id_stops_every_write(self) -> None:
+        bad = "finding-" + "0" * 24
+        report, written = self._run(lambda ids: [ids[0], bad])
+        self.assertEqual((written, report["insert_refused"], report["dry_run"]), ([], [bad], True))
+        self.assertIn(bad, wr._markdown(report))
+
+    def test_preview_writes_nothing_and_no_list_keeps_the_old_behavior(self) -> None:
+        report, written = self._run(lambda ids: ids[:1], dry_run=True)
+        self.assertEqual((written, report["pending_insert"]), ([], 1))
+        self.assertEqual(self._run(lambda ids: [])[1], self.ids)
+
+    def test_workflow_passes_the_list_through_env(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "grm-wl-findings-fix.yml").read_text(encoding="utf-8")
+        self.assertIn("INSERT_IDS: ${{ inputs.insert_ids }}", wf)
+        self.assertIn('[[ -n "$INSERT_IDS" ]] && args+=(--insert-ids "$INSERT_IDS")', wf)
 
 
 class ExcludeToolTest(unittest.TestCase):

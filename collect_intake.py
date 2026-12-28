@@ -465,6 +465,9 @@ FR_FIELDS = (
     "abstract", "agencies", "document_number", "excerpts", "html_url", "pdf_url",
     "public_inspection_pdf_url", "publication_date", "title", "type",
     "comments_close_on",
+    # [2026-12-28] 시행일 — 기본 칸에 없어 저장된 연방관보 462건 전부 비어 있었다(effective_on 0/462).
+    # effective_on 은 API 가 준 날짜 그대로, dates 는 원문 DATES 단락 문장 그대로 raw 에 남긴다(해석·추정 없음).
+    "effective_on", "dates",
 )
 OPENFDA_LIMIT = 100  # no-key 한도, key 있어도 안전치
 OPENFDA_MAX_TOTAL = 200  # 안전 상한 (의약품 리콜 주간 통상 < 50)
@@ -647,6 +650,7 @@ class CollectionStats:
     gmp_deficiency_table_extracted: int = 0
     gmp_deficiency_table_failed: int = 0
     gmp_deficiency_table_warnings: list[str] = field(default_factory=list)
+    gmp_deficiency_row_gaps: list[str] = field(default_factory=list)   # 원문보다 적게 읽은 결과서
     # ── P1: ICH (직접 모니터링) ────────────────────────────────────────────
     ich_fetched: int = 0
     ich_inserted: int = 0
@@ -664,6 +668,7 @@ class CollectionStats:
     # WHY-1 #1 P1: WHOPIR excerpt 관측 — collect_who.LAST_HEALTH 집계분. 실패/cap 은
     # graceful(링크 카드 유지)이라 warning 으로만 표면화(flag off 면 0 → 무발생).
     # 식약처 고시·안내서·법령 본문 채우기(mfds_attachment) — 새 문서 중 본문을 못 채운 까닭별 건수.
+    ema_news_body: dict[str, Any] = field(default_factory=dict)   # enrich_new_ema_news 결과
     mfds_body_attempted: int = 0
     mfds_body_gaps: dict[str, int] = field(default_factory=dict)
     mfds_body_gap_docs: list[str] = field(default_factory=list)
@@ -682,6 +687,7 @@ class CollectionStats:
     hc_insert_failed: int = 0
     hc_error: bool = False
     hc_error_msg: str = ""
+    hc_unknown_orgs: dict[str, int] = field(default_factory=dict)   # 처음 보는 기관 이름 → 창 안 건수
     # ── WHY-1 #3: FDA 483 ──────────────────────────────────────────────────
     fda483_fetched: int = 0
     fda483_inserted: int = 0
@@ -2463,6 +2469,66 @@ def _enrich_ema_article_excerpts(items: list[IntakeItem]) -> None:
         log("INFO", f"EMA 원문 fetch {fetched}건 시도")
 
 
+EMA_NEWS_BUDGET_SECONDS = 240      # 새 소식 본문 읽기 전체에 쓰는 시간
+EMA_NEWS_FETCH_TIMEOUT = 20        # 소식 한 건의 응답 대기
+
+
+def enrich_new_ema_news(items: Iterable[IntakeItem], known: Iterable[str] = (), *,
+                        clock: Callable[[], float] = time.monotonic,
+                        budget_seconds: float = EMA_NEWS_BUDGET_SECONDS) -> dict[str, Any]:
+    """새로 저장할 미판정(Pending) EMA 소식·안내 페이지의 본문을 읽는다(in-place).
+
+    수집 함수는 창 안의 글을 매일 다시 훑으므로 관련 글과 문서(PDF)만 읽는다. 그 바람에 미판정 소식은 본문이
+    빈 채로 저장됐다(12-26: 24건). 중복 제거 뒤 불러 이미 있는 글(known = `소스::문서번호`)은 건너뛴다.
+    무관은 읽지 않는다. 문서(PDF)는 글자 판독이 오래 걸릴 수 있어 여기서 다루지 않는다.
+
+    건수(EMA_ARTICLE_EXCERPT_CAP)·전체 시간(budget_seconds) 상한에 닿거나 403·429 를 만나면 거기서 멈추고,
+    남은 글에는 까닭(`not-read:…`)만 적는다 — 칸 대조가 결손으로 세어 다시 읽을 대상이 된다.
+    """
+    items, known = list(items), set(known)
+
+    def status_of(item: IntakeItem) -> str:
+        meta = item.raw_payload.get(ema_document.META_KEY) if isinstance(item.raw_payload, dict) else None
+        return str(meta.get("status") or "") if isinstance(meta, dict) else ""
+
+    targets = [i for i in items if i.qa_relevance == "Pending" and i.official_url
+               and f"{i.source}::{i.document_id}" not in known and isinstance(i.raw_payload, dict)
+               and not ema_document.is_document_url(i.official_url)
+               and not status_of(i) and not i.raw_payload.get("article_excerpt")]
+    # 같은 회차의 앞 단계에서 이미 막혔으면 한 건도 묻지 않는다.
+    stop = "blocked" if any(status_of(i) in ema_document.BLOCKED_STATUSES for i in items) else ""
+    health: dict[str, Any] = {"targets": len(targets), "attempted": 0, "ok": 0, "reasons": {}, "docs": []}
+    deadline = clock() + budget_seconds
+    for item in targets:
+        # 요청 전 간격까지 쓰고 나면 남는 시간이 없을 때도 멈춘다.
+        left = deadline - clock() - ema_document.BACKFILL_ARTICLE_DELAY_SECONDS
+        if not stop and health["attempted"] >= EMA_ARTICLE_EXCERPT_CAP:
+            stop = "count-limit"
+        if not stop and left < 1:
+            stop = "time-limit"
+        if stop:
+            status = ema_document.NOT_READ + stop
+            item.raw_payload[ema_document.META_KEY] = {"status": status}
+        else:
+            doc = ema_document.read_ema_fulltext(
+                item.official_url, timeout=min(EMA_NEWS_FETCH_TIMEOUT, left), retry_429=False)
+            health["attempted"] += 1
+            ema_document.apply_to_raw(item.raw_payload, doc)
+            if doc.ok:
+                health["ok"] += 1
+                continue
+            status = doc.status
+            if status in ema_document.BLOCKED_STATUSES:
+                stop = "blocked"
+        health["reasons"][status] = health["reasons"].get(status, 0) + 1
+        health["docs"].append(item.document_id)
+    if targets:
+        log("WARN" if health["reasons"] else "INFO",
+            f"EMA 새 소식 본문: 대상 {len(targets)} · 요청 {health['attempted']} · 읽음 {health['ok']} · "
+            f"못 읽음 {health['reasons'] or 0}")
+    return health
+
+
 def collect_mhra_rss(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
     """MHRA Inspectorate Blog RSS(Atom) 수집. Source Type: Official Regulator Blog."""
     return collect_rss_feed(_MHRA_FEED_SPEC, start, end)
@@ -2599,7 +2665,7 @@ def _extract_eca_article_excerpt(html_text: str) -> str:
     return joined[:ECA_ARTICLE_EXCERPT_MAX_CHARS].strip()
 
 
-def _fetch_article_excerpt(url: str, log_label: str) -> str:
+def _fetch_article_excerpt(url: str, log_label: str, fail: dict[str, str] | None = None) -> str:
     """전문지 기사 페이지 fetch → 본문 excerpt(_extract_eca_article_excerpt 재사용 — 내용
     무관 제네릭 <p> 결합 방식이라 ECA 외 소스에도 그대로 쓸 수 있다). 실패(403/timeout/
     네트워크)는 graceful("").
@@ -2608,7 +2674,10 @@ def _fetch_article_excerpt(url: str, log_label: str) -> str:
     옮기고 log_label 로 소스별 로그 문구를 조립한다 — ECA 는 f"{log_label} 기사 본문 403
     — ..." = "ECA 기사 본문 403 — ..." 로 기존과 byte 동일(회귀 tests/test_eca_article_excerpt.py
     보존).
+
+    fail 을 주면 본문을 못 얻은 까닭을 fail["status"] 에 적는다(`http-404`·`fetch-fail:Timeout`·`html-no-paragraph`).
     """
+    fail = {} if fail is None else fail
     try:
         resp = requests.get(url, timeout=ECA_ARTICLE_EXCERPT_FETCH_TIMEOUT, headers={
             "User-Agent": "GRM-Intake/1.1 (+github-actions)",
@@ -2616,21 +2685,25 @@ def _fetch_article_excerpt(url: str, log_label: str) -> str:
         })
         if resp.status_code == 403:
             log("WARN", f"{log_label} 기사 본문 403 — excerpt 건너뜀(카드 그대로): {truncate(url, 80)}")
+            fail["status"] = "http-403"
             return ""
         resp.raise_for_status()
     except requests.RequestException as e:
+        code = getattr(getattr(e, "response", None), "status_code", None)
+        fail["status"] = f"http-{code}" if code else f"fetch-fail:{type(e).__name__}"
         log("WARN", f"{log_label} 기사 본문 fetch 실패(카드 그대로): {truncate(str(e), 120)}")
         return ""
     excerpt = _extract_eca_article_excerpt(resp.text)
     if not excerpt:
         log("INFO", f"{log_label} 기사 본문 <p> 텍스트 미발견 — 카드 그대로: {truncate(url, 80)}")
+        fail["status"] = "html-no-paragraph"
     return excerpt
 
 
-def _fetch_eca_article_excerpt(url: str) -> str:
+def _fetch_eca_article_excerpt(url: str, fail: dict[str, str] | None = None) -> str:
     """ECA 기사 페이지 fetch → 본문 excerpt. 얇은 래퍼 — tests/test_eca_article_excerpt.py
-    가 이 심볼명을 직접 호출/패치하므로 시그니처 불변 유지."""
-    return _fetch_article_excerpt(url, "ECA")
+    가 이 심볼명을 직접 호출/패치하므로 이름과 첫 인자를 유지한다."""
+    return _fetch_article_excerpt(url, "ECA", fail)
 
 
 def _eca_slug(url: str) -> str:
@@ -2849,10 +2922,13 @@ def collect_eca_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
             if not item.official_url:
                 continue
             time.sleep(ECA_ARTICLE_EXCERPT_DELAY_SECONDS)
-            excerpt = _fetch_eca_article_excerpt(item.official_url)
+            fail: dict[str, str] = {}
+            excerpt = _fetch_eca_article_excerpt(item.official_url, fail)
             fetched += 1
             if excerpt:
                 item.raw_payload["eca_article_excerpt"] = excerpt
+            elif fail.get("status"):
+                item.raw_payload["eca_article_status"] = fail["status"]   # 왜 비었는지(field_contract 가 읽는다)
     LAST_CAP_HEALTH["eca"] = cap_health(
         "ECA 발췌", LAST_CAP_HEALTH["eca"]["source_total"], fetched, cap_hit=capped)
     return items, err
@@ -4050,11 +4126,13 @@ _wl_retry_sleep: Callable[[float], None] = time.sleep   # 테스트가 패치한
 # 주소의 **마지막 낱말들**이 나라 이름이다. 본문(`wl_body_full`)은 인사말 뒤부터라 이 블록이 없다.
 # 나라 이름은 `grm_findings.normalize_country` 가 아는 표기만 받는다 — 모르는 표기·블록 없음은 ''(추정 금지).
 _WL_RECIPIENT_BLOCK_RE = re.compile(r"\bRecipient:\s*(.{5,600}?)\s+Issuing Office:", re.S)
-_WL_RECIPIENT_TAIL_WORDS = 6
 # 나라 이름이 될 수 없는 낱말: 이메일 · URL(앞 글자가 잘린 'ttps://' 포함) · 도메인(소문자 최상위 도메인) · FOIA 가림 '(b)(6)'
 _WL_RECIPIENT_NOISE_RE = re.compile(r"@|^(?:[Hh]?ttps?:|[Ww][Ww][Ww]\.)|^\S+\.[a-z]{2,}/?$|\(b\)")
 # 같은 실행 안에서 편지 HTML 을 받은 URL → 수신인 주소의 나라 표기. build_wl_item 이 읽는다.
 _WL_RECIPIENT_COUNTRY: dict[str, str] = {}
+# 같은 실행 안에서 받은 URL → 실사한 제조소의 나라 표기. 편지에 제조소 주소가 있을 때만 키가 있다.
+# 값 '' = 주소는 있으나 나라를 읽지 못했고 수신인 주소와도 다른 곳(수신인 나라로 채우면 안 된다).
+_WL_FACILITY_COUNTRY: dict[str, str] = {}
 
 
 def wl_recipient_country(text: str) -> str:
@@ -4063,7 +4141,7 @@ def wl_recipient_country(text: str) -> str:
     주소 끝에서 1~6 낱말을 길게부터 잘라 `normalize_country` 가 아는 표기인지 본다.
     'Republic of Korea' 처럼 여러 낱말 나라 이름이 'Korea' 로 짧게 잘려 잡히지 않게 긴 쪽이 먼저다.
     """
-    from grm_findings import normalize_country  # 지연 import — 수집기 기동 경로를 무겁게 하지 않는다
+    from site_country_evidence import country_at_end
 
     m = _WL_RECIPIENT_BLOCK_RE.search(text or "")
     if not m:
@@ -4071,11 +4149,18 @@ def wl_recipient_country(text: str) -> str:
     # 주소 뒤에 이메일·웹 주소·가림 표시가 붙는 편지가 있다
     # ("… United States info@x.com Issuing Office:", "… Japan (b)(4) Issuing Office:") — 그 낱말은 뺀다.
     words = [w for w in m.group(1).replace(",", " ").split() if not _WL_RECIPIENT_NOISE_RE.search(w)]
-    for n in range(min(_WL_RECIPIENT_TAIL_WORDS, len(words)), 0, -1):
-        tail = " ".join(words[-n:])
-        if normalize_country(tail):
-            return tail
-    return ""
+    return country_at_end(" ".join(words))
+
+
+def wl_facility_country(text: str) -> str | None:
+    """WL 편지 평탄화 텍스트 → 실사한 제조소의 나라 표기. 제조소 주소가 없는 편지는 None."""
+    from site_country_evidence import wl_facility_address, wl_site_country
+
+    address = wl_facility_address(text)
+    if not address:
+        return None
+    m = _WL_RECIPIENT_BLOCK_RE.search(text or "")
+    return wl_site_country(address, m.group(1) if m else "", wl_recipient_country(text))
 
 
 def _fetch_wl_letter_html(url: str, label: str = "") -> tuple[str, str]:
@@ -4100,9 +4185,13 @@ def _fetch_wl_letter_html(url: str, label: str = "") -> tuple[str, str]:
             resp.raise_for_status()
             if attempt > 1:
                 log("INFO", f"FDA WL 본문{label} 재시도 {attempt}회차 성공: {truncate(url, 80)}")
-            country = wl_recipient_country(_wl_html_to_text(resp.text))
+            letter_text = _wl_html_to_text(resp.text)
+            country = wl_recipient_country(letter_text)
             if country:
                 _WL_RECIPIENT_COUNTRY[url] = country
+            facility_country = wl_facility_country(letter_text)
+            if facility_country is not None:
+                _WL_FACILITY_COUNTRY[url] = facility_country
             return resp.text, WL_BODY_STATUS_OK
         except FdaBotBlockError:
             return "", WL_BODY_STATUS_BOT_BLOCK
@@ -4167,11 +4256,13 @@ def build_wl_item(
     full: tuple[str, str] | None,
     record_tier: bool = True,
     recipient_country: str = "",
+    facility_country: str | None = None,
 ) -> IntakeItem:
     """WL 목록 행 + 본문 fetch 결과 → IntakeItem (네트워크 0 · 결정론).
 
     `recipient_country` 는 저장 raw 를 다시 만들 때(`raw_body_followup.rebuild_wl_item`) 넘긴다. 비어 있으면
-    이 실행에서 편지를 받았을 때 읽어 둔 값(`_WL_RECIPIENT_COUNTRY`)을 쓴다.
+    이 실행에서 편지를 받았을 때 읽어 둔 값(`_WL_RECIPIENT_COUNTRY`)을 쓴다. `facility_country`(실사한
+    제조소의 나라)도 같다 — None 이면 제조소 주소가 없는 편지이고, 그때만 수신인 나라가 소재국이 된다.
 
     `record_tier=False` 는 본문 교체 후속(`raw_body_followup`)이 **이미 저장된 행**의 분류를 다시
     계산할 때 쓴다 — 같은 판정을 두 번 세면 tier 관측 계기가 부푼다(`record_tier_decision`).
@@ -4205,6 +4296,11 @@ def build_wl_item(
                          or (_WL_RECIPIENT_COUNTRY.get(wl_href, "") if wl_href else ""))
     if recipient_country:
         wl_raw["recipient_country"] = recipient_country
+    # [국가 축 2026-12-26] 수신인은 본사일 때가 많다. 편지에 실사한 제조소 주소가 있으면 그 나라가 소재국이다.
+    if facility_country is None and wl_href:
+        facility_country = _WL_FACILITY_COUNTRY.get(wl_href)
+    if facility_country is not None:
+        wl_raw["facility_country"] = facility_country
 
     # [사유 전파 2026-07-20] 본문을 확보하지 못한 경우에만 wl_body_status 를 남긴다 —
     # 성공은 사유가 없다(골든 additive, 기존 카드는 키가 안 생겨 불변).
@@ -4275,7 +4371,7 @@ def build_wl_item(
         firm=firm,
         body=subject,
         api_query=FDA_WL_URL,
-        site_country=recipient_country,
+        site_country=recipient_country if facility_country is None else facility_country,
         qa_relevance=relevance,
         osd_relevance="N/A",
         source_type=SRC_TYPE_OFFICIAL_PAGE,
@@ -4851,6 +4947,7 @@ def _health_payload(
         "collection_caps": dict(stats.collection_caps),
         "collect_backlog": dict(stats.collect_backlog),
         "mfds_reconcile_health": stats.mfds_reconcile_health,
+        "ema_news_body": dict(stats.ema_news_body),
         # 제외 장부 - 소스별 excluded 가 원천 대조(원천=수집+제외+미뤄짐)의 '제외' 항이다(가산 키).
         "exclusion_ledger": dict(stats.exclusion_ledger),
         # [대기열 0단계] 저장 순서·두 저장소 성패·중복 판정 기준(가산 키).
@@ -4978,7 +5075,8 @@ def _eu_ncr_known_refs(
 _EXCLUSION_LEDGER_SOURCES = (SOURCE_FDA_483, SOURCE_FDA_WL, SOURCE_MFDS,
                              # 2026-11 원천 대조 확장에서 연결: MHRA 경보(의료기기 FSN)·ISPE(홍보성)·
                              # HC 회수(범위 밖 기관·Category·정정)·WHO RSS(범위 밖 프로그램)
-                             SOURCE_MHRA, SOURCE_ISPE, SOURCE_HC, SOURCE_WHO)
+                             SOURCE_MHRA, SOURCE_ISPE, SOURCE_HC, SOURCE_WHO,
+                             SOURCE_ICH)   # 2026-12-26: 지침 번호가 있는데 버린 줄
 
 
 def _configure_exclusion_ledger(dry_run: bool, active: set[str], cfg: RunConfig,
@@ -5329,6 +5427,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         stats.gmp_deficiency_table_extracted = int(deficiency_table_health.get("extracted") or 0)
         stats.gmp_deficiency_table_failed = int(deficiency_table_health.get("failed") or 0)
         stats.gmp_deficiency_table_warnings = list(deficiency_table_health.get("warnings") or [])
+        stats.gmp_deficiency_row_gaps = list(deficiency_table_health.get("row_gaps") or [])
         if stats.gmp_deficiency_table_failed:
             log("WARN", "MFDS GMP 지적 표 추출 degrade "
                         f"{stats.gmp_deficiency_table_failed}건(요약카드 유지): "
@@ -5389,9 +5488,10 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
     if enable_hc:
         log("INFO", "=== Health Canada 수집 시작 ===")
         try:
-            from collect_hc import collect_hc
+            import collect_hc as hc_module
             # recall/advisory 이므로 지연공개 대비 enforcement 윈도우 사용
-            hc_items, hc_err = collect_hc(enf_start, end)
+            hc_items, hc_err = hc_module.collect_hc(enf_start, end)
+            stats.hc_unknown_orgs = dict(hc_module.LAST_HEALTH.get("unknown_orgs") or {})
         except Exception as e:  # noqa: BLE001
             hc_items, hc_err = [], str(e)
         stats.hc_fetched = len(hc_items)
@@ -5958,6 +6058,14 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             log("WARN", f"WHOPIR 보강 실패(링크 카드로 유지): {e}")
 
+    # [EMA 소식 2026-12-26] 미판정 소식도 같은 자리에서 새 글만 본문을 읽는다.
+    if ema_items and not args.dry_run and env_flag("ENABLE_EMA_ARTICLE_EXCERPT"):
+        try:
+            stats.ema_news_body = enrich_new_ema_news(ema_items, existing | queue_only_keys)
+        except Exception as e:  # noqa: BLE001
+            stats.ema_news_body = {"reasons": {f"enrich-fail:{type(e).__name__}": 1}, "docs": []}
+            log("WARN", f"EMA 소식 본문 채우기 실패(본문 없이 저장): {type(e).__name__}: {e}")
+
     # [식약처 본문 2026-12-24] 고시·안내서·법령도 같은 자리에서 새 문서만 첨부·본문 전문을 채운다.
     # 못 채운 문서는 까닭(mfds_attachment_status)을 달고 그대로 저장한다.
     _new_mfds = [it for it in (*mfds_items, *mfds_law_items)
@@ -6118,16 +6226,19 @@ def main() -> int:
     # ★handoff **앞**에서 조회한다 — 무음 판정이 handoff 의 coverage 줄에도 실려야 한다
     #   (`PIC/S 0(점검필요)`). health 직전에 두면 발행 줄이 무음과 한산한 주를 구별하지
     #   못한다: 2026-09-14호가 6개 소스 정지를 `MHRA 0 · PIC/S 0 · …` 으로 찍어 발행했다.
-    #   당일 insert 는 이미 끝났으므로 여기서 본 마지막 수집일은 health 시점과 같다.
+    #   대기열 넣기는 이 뒤(run_shadow)라 조회에는 오늘 저장분이 없다 — with_stored_today 로 합친다.
     source_last_seen: dict[str, Any] | None = None
     source_silence_errors: tuple[str, ...] = ()
     coverage_silent_sources: set[str] = set()
     if env_flag("ENABLE_SOURCE_SILENCE_WATCHDOG", True) and findings_supabase and not args.dry_run:
         try:
-            from source_silence import evaluate_silence, query_last_seen_supabase, watched_sources
+            from source_silence import (
+                evaluate_silence, query_last_seen_supabase, watched_sources, with_stored_today)
             _seen, _errs, _hist = query_last_seen_supabase(
                 findings_supabase[0], findings_supabase[1],
                 [w.notion_source for w in watched_sources()], run_date=run_date)
+            _seen = with_stored_today(
+                _seen, {item.source for item in queue_new_items or ()}, run_date=run_date)
             store_counters.setdefault("monitor", {})["silence"] = {
                 "basis": "intake_queue",
                 "history_start": _hist.isoformat() if _hist else "",

@@ -1582,6 +1582,70 @@
       "doc_type": "guidance-industry",
       "published_date": "2026-12-21",
       "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053"
+    },
+    {
+      "id": "data0011-16061",
+      "title_en": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+      "title_ko": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-24",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16061"
+    },
+    {
+      "id": "data0010-15328",
+      "title_en": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차",
+      "title_ko": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-12-24",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15328"
+    },
+    {
+      "id": "data0011-16059",
+      "title_en": "의약외품 영업자 회수 가이드라인",
+      "title_ko": "의약외품 영업자 회수 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-23",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16059"
+    },
+    {
+      "id": "data0005-15000",
+      "title_en": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」 고시 전문(제2026-92호, 2026.12.22.)",
+      "title_ko": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」 고시 전문(제2026-92호, 2026.12.22.)",
+      "doc_type": "notice-final",
+      "published_date": "2026-12-22",
+      "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=15000"
+    },
+    {
+      "id": "data0011-16051",
+      "title_en": "의료용 마약류 프로포폴 안전사용기준",
+      "title_ko": "의료용 마약류 프로포폴 안전사용기준",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-15",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16051"
+    },
+    {
+      "id": "data0011-16050",
+      "title_en": "의료용 마약류 ADHD치료제 안전사용기준",
+      "title_ko": "의료용 마약류 ADHD치료제 안전사용기준",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-15",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16050"
+    },
+    {
+      "id": "data0011-16049",
+      "title_en": "의료용 마약류 진통제 안전사용기준",
+      "title_ko": "의료용 마약류 진통제 안전사용기준",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-15",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16049"
+    },
+    {
+      "id": "data0010-15311",
+      "title_en": "개량신약 인정제도 운영지침",
+      "title_ko": "개량신약 인정제도 운영지침",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-10-30",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15311"
     }
   ]
 }

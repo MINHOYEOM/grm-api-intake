@@ -26,8 +26,8 @@ import re
 from typing import Any
 
 # 문장 경계 — 국문 본문은 "…다." 로 끝나는 문장과 "시설 유지관리의 결함." 같은 짧은
-# 소제목이 섞여 있다. 마침표·물음표 뒤 공백에서 자른다(약어 "e.g." 류는 국문 번역에
-# 거의 남지 않고, 남아도 한 문장이 둘로 갈릴 뿐 내용은 잃지 않는다).
+# 소제목이 섞여 있다. 마침표·물음표 뒤 공백에서 자른다(약어 "U.S.C."·생략 표시
+# ". . ." 뒤는 _sentences_ko 가 다시 잇는다).
 # 마침표 뒤에 닫는 따옴표가 붙은 문장(…하겠다." 귀사의 회신은 …)도 문장 끝이다.
 _SENT_SPLIT = re.compile(r"(?<=[.?!])\s+|(?<=다\.[\"”])\s+")
 
@@ -73,6 +73,10 @@ _EN_SENT_SPLIT = re.compile(
     r"(?<=[.?!])\s+(?=[A-Z(\"“])"
     r"|(?<=[.?!][\"”])\s+(?=(?:You|Your|However|We|This|These|The|In|Additionally|Furthermore|Although|It|FDA|Our)\b)")
 _EN_ABBREV_END = re.compile(r"(?:\b(?:e\.g|i\.e|U\.S|No|Nos|Inc|Ltd|Co|Corp|Dr|Mr|Ms|vs|etc|approx|Fig|St)\.|\b[A-Z]\.)$")
+# 국문 번역문에 남은 영문 약어. 국문 문장은 "다." 로 끝나므로 약어 뒤는 늘 같은 문장이다.
+_KO_ABBREV_END = re.compile(r"(?:\b(?:e\.g|i\.e|No|Nos|Inc|Ltd|Co|Corp|vs|St)\.|\b[A-Z]\.[A-Z]\.(?:[A-Z]\.)?)$")
+_ONLY_DOTS = re.compile(r"^[.…]+$")
+_ELLIPSIS_END = re.compile(r"(?:^|\s)\.\s\.$|\s\.\s\.\s\.$")
 _EN_RESPONSE_HEAD = re.compile(
     r"^.{0,80}?\b(?:[Ii]n|[Ww]ithin)\s+(?:your|its|the firm's|your firm's)\b[^.]{0,60}?\b(?:response|reply)\b"
     r"|^(?:Your|The firm's|Its)\s+(?:\w+\s+){0,4}?(?:response|reply)\s+(?:states?|stated|indicates?|indicated|says|said|commits?|committed|notes?|noted|describes?|described|includes?|included|explains?|explained|provides?|provided|proposes?|proposed)\b"
@@ -169,7 +173,14 @@ def _sentences_en(text: str) -> "list[tuple[str, bool]]":
 
 
 def _sentences_ko(text: str) -> "list[tuple[str, bool]]":
-    return [(s, _is_heading(s)) for s in _SENT_SPLIT.split(text.strip()) if s]
+    raw: list[str] = []
+    for piece in _SENT_SPLIT.split(text.strip()):
+        # "21 U.S.C. 321(g)"·라벨 인용의 생략 표시 ". . ." 에서 자르지 않는다. 자르면 점만 있는 목록 줄이 생긴다.
+        if raw and piece and (_ONLY_DOTS.match(piece) or _ELLIPSIS_END.search(raw[-1]) or _KO_ABBREV_END.search(raw[-1])):
+            raw[-1] = raw[-1] + " " + piece
+        else:
+            raw.append(piece)
+    return [(s, _is_heading(s)) for s in raw if s]
 
 
 def _is_heading(sentence: str) -> bool:

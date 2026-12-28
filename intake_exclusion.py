@@ -22,7 +22,7 @@
   정합성 장치가 아니다(정합성은 적재 dedup 이 책임진다). 장부를 못 읽으면 전량 재판정(오늘과 동일 동작).
 
 쓰기 경로
-  Supabase RPC `intake_exclusion_record` / `intake_exclusion_release`(migration 130) — service role 키만.
+  Supabase RPC `intake_exclusion_record` / `intake_exclusion_release`(migration 130·214) — service role 키만.
   기존 raw_signals append(`findings_supabase_append`)와 같은 PostgREST + service role 방식이고, 오류 요약은
   예외 문구가 아니라 `timeout`/예외 타입/`http_<status>` 로만 남긴다(키가 로그에 새지 않게).
 """
@@ -293,7 +293,7 @@ class ExclusionLedger:
             "published_date": _iso_or_none(published_date),
             "reason_code": reason_code, "rule_version": rule_version[:64],
             "basis": basis, "seen_on": self._run_date,
-            # DB 열이 아직 없다 — 130 의 함수는 모르는 키를 무시한다(열을 더하는 SQL 이 적용되면 저장된다).
+            # migration 214 의 열. 적용 전 함수(130)는 모르는 키를 무시한다. 비어 가면 DB 가 이미 적힌 값을 지킨다.
             "establishment_type": _clip(establishment_type, 200) or None,
             "rule_detail": _clip(rule_detail, 300) or None,
         }

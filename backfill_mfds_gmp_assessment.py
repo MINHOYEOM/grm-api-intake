@@ -179,7 +179,10 @@ def plan_row(row: dict[str, Any]) -> dict[str, Any] | None:
     rows_n = _row_count(payload)
     new = assess_deficiency_with_rows(text, rows_n)
     old_excerpt = str(payload.get("attachment_deficiency_excerpt") or "")
-    new_excerpt = _extract_deficiency_excerpt(text)
+    # 가려진 글이 있어 수집기가 요약을 보류한 문서는 여기서도 채우지 않는다.
+    hidden = payload.get("attachment_covered_words") or payload.get("gmp_deficiency_withheld_rows") or any(
+        row.get("hidden_items") for row in payload.get("gmp_deficiencies") or [])
+    new_excerpt = "" if hidden else _extract_deficiency_excerpt(text)
 
     if new != old and not is_upgrade(old, new):
         return {"kind": "downgrade_blocked", "old": old, "new": new}

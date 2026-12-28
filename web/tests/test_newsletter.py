@@ -12,6 +12,7 @@ import pathlib
 import re
 import sys
 import unittest
+from unittest import mock
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent          # …/web
 sys.path.insert(0, str(WEB_DIR))
@@ -223,39 +224,46 @@ class NewsletterTeaserTest(unittest.TestCase):
         self.assertTrue(report.ok, report.text())
 
 
-# ── 로그 마스킹(공개 저장소) ──────────────────────────────────────────────────
-class NewsletterLogMaskingTest(unittest.TestCase):
-    """테스트 수신 주소가 공개 Actions 로그에 원문으로 남지 않는다.
+# ── 로그에는 인원 수만 ────────────────────────────────────────────────────────
+class NewsletterLogCountsTest(unittest.TestCase):
+    """받는 사람은 인원 수로만 적고, 오류 문구에 섞인 주소는 지운다."""
 
-    이 저장소는 PUBLIC 이고 `GRM_NEWSLETTER_TEST_EMAILS` 는 secret 이 아니라 **변수**라
-    GitHub 자동 마스킹이 걸리지 않는다 — 출력부가 직접 가려야 한다.
-    """
+    def test_people_count(self):
+        self.assertEqual(newsletter.people_count(["one@corp.example", " ", None, "two@corp.example"]), "2명")
+        self.assertEqual(newsletter.people_count([]), "0명")
 
-    def test_masks_local_and_domain(self):
-        self.assertEqual(newsletter.mask_email("yeomminho1472@gmail.com"), "ye***@g***.com")
-        self.assertEqual(newsletter.mask_email("a@b.co.kr"), "a***@b***.kr")
+    def test_brevo_error_message_has_no_address(self):
+        class R:
+            status_code = 400
 
-    def test_degenerate_input_is_fully_masked(self):
-        for bad in ("", "   ", "no-at-sign", None):
-            self.assertEqual(newsletter.mask_email(bad), "***", repr(bad))
+            @staticmethod
+            def json():
+                return {"code": "invalid_parameter", "message": "one@corp.example is not valid"}
+        with self.assertRaises(RuntimeError) as cm:
+            newsletter.BrevoSender._check(R)
+        self.assertIn("invalid_parameter", str(cm.exception))
+        self.assertIn("is not valid", str(cm.exception))
+        self.assertNotIn("corp.example", str(cm.exception))
 
-    def test_list_keeps_the_count_but_not_the_address(self):
-        out = newsletter.mask_emails(["yeomminho1472@gmail.com", "hichj95@huons.com"])
-        self.assertIn("2명", out)
-        self.assertNotIn("yeomminho1472", out)
-        self.assertNotIn("huons.com", out)
-        self.assertEqual(newsletter.mask_emails([]), "0명")
+    def test_quarantine_list_failure_has_no_address(self):
+        sender = newsletter.BrevoSender.__new__(newsletter.BrevoSender)
+        with mock.patch.object(sender, "find_suspect_emails", return_value=["one@corp.example"]), \
+                mock.patch.object(sender, "ensure_quarantine_list", side_effect=RuntimeError("no folder")), \
+                mock.patch.object(newsletter, "_env", return_value=""), \
+                self.assertRaises(RuntimeError) as cm:
+            sender.prepare_recipients([1])
+        self.assertIn("1명", str(cm.exception))
+        self.assertIn("no folder", str(cm.exception))
+        self.assertNotIn("@", str(cm.exception))
 
-    def test_send_paths_never_join_raw_addresses(self):
-        """★출력부가 마스킹을 거치는지 소스로 잠근다 — 헬퍼만 있고 안 쓰면 의미가 없다.
-        (두 모듈 모두 test 모드에서 수신 주소를 찍던 자리다.)"""
-        import pathlib
+    def test_send_paths_do_not_format_addresses(self):
+        """출력부가 주소 목록을 문자열로 잇거나 가린 꼴로 적지 않는다."""
         web = pathlib.Path(newsletter.__file__).resolve().parent
-        for name in ("newsletter.py", "announce.py"):
+        for name in ("newsletter.py", "newsletter_en.py", "announce.py", "growth_weekly.py"):
             src = (web / name).read_text(encoding="utf-8")
-            self.assertNotIn("', '.join(test_emails)", src, name)
-            self.assertNotIn("', '.join(x.strip() for x in test_emails)", src, name)
-            self.assertIn("mask_emails(", src, name)
+            self.assertNotIn("mask_emails(", src, name)
+            self.assertNotRegex(src, r"join\([^)\n]*(?:emails|recipients|suspects)", name)
+            self.assertIn("people_count(", src, name)
 
 
 # ── 발송 게이트 ────────────────────────────────────────────────────────────────
@@ -550,6 +558,42 @@ class BrevoSenderTest(unittest.TestCase):
         self.assertTrue(any(u.endswith("/emailCampaigns/42/sendNow") for u in urls))
         test_call = [c for c in sess.calls if c[1].endswith("/emailCampaigns/42/sendTest")][0]
         self.assertEqual(json.loads(test_call[2]), {"emailTo": ["a@x.com", "b@x.com"]})
+
+    def _send_with_lost_reply(self, statuses):
+        """sendNow 응답이 끊기고, 이어지는 상태 조회가 statuses 를 차례로 돌려준다."""
+        s, sess = self._sender()
+        s._assert_no_suspects = lambda cid: None
+        posts, seq = [], iter(statuses)
+
+        def post(url, **kw):
+            posts.append(url)
+            raise TimeoutError("read timed out")
+
+        def get(url, **kw):
+            st = next(seq)
+            if isinstance(st, Exception):
+                raise st
+            return mock.Mock(status_code=200, json=lambda: {"status": st})
+
+        sess.post, sess.get = post, get
+        with mock.patch.object(newsletter.time, "sleep"):
+            try:
+                s.send_campaign("42")
+                err = None
+            except TimeoutError as e:
+                err = e
+        return err, posts
+
+    def test_lost_send_reply_confirmed_by_status(self):
+        for seq in (["sent"], ["draft", "queued"], [OSError("x"), "sent"]):
+            err, posts = self._send_with_lost_reply(seq)
+            self.assertIsNone(err)
+            self.assertEqual(len(posts), 1)                      # 다시 보내지 않는다
+
+    def test_lost_send_reply_unconfirmed_still_fails(self):
+        err, posts = self._send_with_lost_reply(["draft", "suspended", "draft"])
+        self.assertIsInstance(err, TimeoutError)
+        self.assertEqual(len(posts), 1)
 
 
 # ── 호 로딩 + issue 번호(render 파생 재사용) ──────────────────────────────────

@@ -1,0 +1,20 @@
+{
+ "schema_version": "grm-findings-category-fix/v1",
+ "source": "FDA Warning Letter",
+ "items": [
+  {
+   "finding_id": "finding-b807302c1c35648f2f72bb71",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "edee2260c84d6cfeb6742f437dadc124c3da75cfb2969d43cdce6a9421618471",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ac2e65447efb5846a286dde5",
+   "from": "other_quality_system",
+   "to": "labeling_packaging",
+   "text_sha256": "8715dd431b0618c150dd16e2ed8d945446295366714b7d945d2171b8d6aa2e4b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  }
+ ]
+}

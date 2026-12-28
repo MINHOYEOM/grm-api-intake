@@ -1,0 +1,151 @@
+name: GRM DB Restore Drill
+
+# 백업에서 실제로 되살아나는지 GitHub 실행 안의 임시 데이터베이스로 확인한다. 수동 전용, 비용 0.
+# 운영 DB 에는 쓰지 않는다(덤프와 공개 조회 읽기만).
+#   source=fresh    주간 백업과 같은 명령으로 지금 떠서 되살린다. 새 비밀값이 필요 없다.
+#   source=artifact 저장된 최근 암호화 백업을 내려받아 풀어 되살린다. 비밀값 DB_BACKUP_GPG_PRIVATE_KEY 가 있어야 한다.
+#
+# ★공개 저장소라 이 실행의 로그와 첨부는 누구나 본다.
+#   - 첨부를 올리지 않는다. 로그에는 개수·표 이름·오류 코드만 나간다(db_restore_drill.py 머리말).
+#   - 데이터베이스는 네트워크 없이(--network none), 컨테이너 로그 없이(--log-driver none) 뜬다.
+#   - 비밀값은 쓰는 단계의 env 에만 둔다. 마지막 단계가 컨테이너와 평문을 지우고, 남아 있으면 실패한다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'fresh = 지금 떠서 되살리기 · artifact = 저장된 최근 암호화 백업'
+        type: choice
+        options: [fresh, artifact]
+        default: fresh
+
+permissions:
+  contents: read
+  actions: read   # 백업 첨부 내려받기
+
+# 주간 백업과 겹쳐 덤프를 두 번 뜨지 않는다.
+concurrency:
+  group: grm-db-backup
+  cancel-in-progress: false
+
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SOURCE: ${{ inputs.source }}
+      CONTAINER: grm-restore-drill
+      # pgvector/pgvector:0.8.2-pg17 — 운영과 같은 Postgres 17 · vector 0.8.2
+      IMAGE: pgvector/pgvector@sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+
+      - name: Prepare private work folder
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$RUNNER_TEMP/drill"
+          echo "WORK=$RUNNER_TEMP/drill" >> "$GITHUB_ENV"
+
+      - name: Read live screen counts (anon)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: python db_restore_drill.py live --out "$WORK/live.json"
+
+      - uses: supabase/setup-cli@afb1b15109756ea5cf9d8985a359d9095235ca2b # v2.1.2
+        if: inputs.source == 'fresh'
+        with:
+          github-token: ${{ github.token }}
+
+      - name: "[fresh] Dump with the weekly backup commands"
+        if: inputs.source == 'fresh'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p work
+          python -m pip install --quiet "requests>=2.32,<3"
+          supabase link --project-ref "$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+          start=$SECONDS
+          supabase db dump --linked -s public,private -p "$SUPABASE_DB_PASSWORD" -f work/schema.sql
+          python db_backup_verify.py counts --schema work/schema.sql --out work/counts.json
+          supabase db dump --linked -s public,private --data-only --use-copy -p "$SUPABASE_DB_PASSWORD" -f work/data.sql
+          echo "- 운영에서 뜨기 $((SECONDS - start))초 · 자료 파일 $(( $(wc -c < work/data.sql) / 1048576 ))MB" >> "$GITHUB_STEP_SUMMARY"
+          python db_backup_cron.py dump --out work/cron.json
+          mv work/schema.sql work/data.sql work/counts.json work/cron.json "$WORK/"
+
+      - name: "[artifact] Download latest encrypted backup"
+        if: inputs.source == 'artifact'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow grm-db-backup.yml --branch main --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          test -n "$RUN"
+          start=$SECONDS
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" --dir "$WORK/enc"
+          mapfile -t FILES < <(find "$WORK/enc" -name 'grm-db-*.tar.gz.gpg')
+          if [ "${#FILES[@]}" -ne 1 ]; then echo "::error::백업 파일이 1개가 아닙니다(${#FILES[@]}개)"; exit 1; fi
+          mv "${FILES[0]}" "$WORK/backup.gpg"
+          echo "- 사용한 백업: $(basename "${FILES[0]}") · 내려받기 $((SECONDS - start))초" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "[artifact] Decrypt"
+        if: inputs.source == 'artifact'
+        env:
+          DB_BACKUP_GPG_PRIVATE_KEY: ${{ secrets.DB_BACKUP_GPG_PRIVATE_KEY }}
+          DB_BACKUP_GPG_PASSPHRASE: ${{ secrets.DB_BACKUP_GPG_PASSPHRASE }}
+        run: |
+          umask 077
+          python db_restore_drill.py unpack --enc "$WORK/backup.gpg" --out "$WORK"
+
+      - name: Start throwaway database (no network, no log)
+        run: |
+          set -euo pipefail
+          docker pull --quiet "$IMAGE"
+          docker run -d --name "$CONTAINER" --network none --log-driver none --shm-size 1g \
+            -e POSTGRES_HOST_AUTH_METHOD=trust "$IMAGE" > /dev/null
+          # 첫 기동은 준비용 서버가 한 번 떴다 내려간다 — TCP 로 응답할 때가 진짜 준비다.
+          for i in $(seq 60); do
+            if docker exec "$CONTAINER" pg_isready -q -h 127.0.0.1 -U postgres; then exit 0; fi
+            sleep 1
+          done
+          echo "::error::임시 데이터베이스가 뜨지 않았습니다"; exit 1
+
+      - name: Restore and compare
+        run: |
+          set -euo pipefail
+          # 저장된 백업은 최대 일주일 전 것이라 운영 값과의 차이를 더 넓게 본다. 덤프와의 대조는 언제나 정확히 같아야 한다.
+          TOLERANCE=0.05; if [ "$SOURCE" = "artifact" ]; then TOLERANCE=0.10; fi
+          python db_restore_drill.py restore --dir "$WORK" --container "$CONTAINER" --live "$WORK/live.json" \
+            --live-tolerance "$TOLERANCE" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check provider daily backups (list only)
+        if: always()
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          set -euo pipefail
+          python db_restore_drill.py provider-backups | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Destroy database and plaintext
+        if: always()
+        run: |
+          set -uo pipefail
+          docker rm -f -v "$CONTAINER" > /dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/drill" work
+          if [ -n "$(docker ps -aq --filter "name=^${CONTAINER}$")" ] || [ -e "$RUNNER_TEMP/drill" ] || [ -e work ]; then
+            echo "::error::임시 데이터베이스나 평문이 남아 있습니다"; exit 1
+          fi
+          echo "- 임시 데이터베이스와 평문을 지웠습니다" >> "$GITHUB_STEP_SUMMARY"

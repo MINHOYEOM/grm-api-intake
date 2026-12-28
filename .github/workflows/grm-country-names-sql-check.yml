@@ -1,0 +1,21 @@
+name: Country names SQL check
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/215_country_names_wl.sql'
+      - 'web/migrations/rollback/215_country_names_wl_down.sql'
+      - 'tests/sql/country_names_wl.sql'
+      - '.github/workflows/grm-country-names-sql-check.yml'
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run migration 215 in an isolated PostgreSQL database
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb country_names_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d country_names_test -f tests/sql/country_names_wl.sql

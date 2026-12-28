@@ -35,6 +35,7 @@ import json
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import date as _date, datetime as _datetime, timedelta as _timedelta, timezone as _timezone
 from pathlib import Path
@@ -363,13 +364,8 @@ def build_teaser(brief_obj: dict[str, Any], *, site_base_url: str, issue_no: int
             "section_count": len(groups)}
 
 
-# ── 로그 마스킹 ────────────────────────────────────────────────────────────────
-# 이 저장소는 PUBLIC 이고 GitHub Actions 로그도 공개다. 테스트 수신 주소는
-# `vars.GRM_NEWSLETTER_TEST_EMAILS`(secret 이 아니라 **변수**)라 GitHub 자동 마스킹이
-# 걸리지 않는다 — 그대로 찍으면 이메일 주소가 공개 기록으로 남는다.
-# watchlist_notify_service.mask_email 과 같은 규칙이되, web/ 모듈은 루트 모듈을 import
-# 하지 않는 구조라 여기 따로 둔다(두 곳 다 "가린다"는 계약만 지키면 되고, 표기가 조금
-# 달라져도 안전성은 변하지 않는다).
+# ── 로그에 적는 사람 정보 ─────────────────────────────────────────────────────
+# 실행 로그는 공개다. 받는 사람은 인원 수(people_count)로만 적고, 오류 문구는 scrub 을 거친다.
 def mask_email(addr: str) -> str:
     """`ab***@d***.com` 형태로 마스킹. `@` 가 없거나 빈 값이면 `***`."""
     text = str(addr or "").strip()
@@ -386,11 +382,17 @@ def mask_email(addr: str) -> str:
     return f"{local_mask}@{domain_mask}"
 
 
-def mask_emails(addrs) -> str:
-    """주소 목록 → 로그용 마스킹 문자열. 개수도 함께 밝힌다(발송 대상 수는 사실이고
-    개인정보가 아니다 — "몇 명에게 갔나"는 운영 판단에 필요하다)."""
-    masked = [mask_email(a) for a in addrs if str(a or "").strip()]
-    return f"{len(masked)}명({', '.join(masked)})" if masked else "0명"
+_EMAIL_RE = re.compile(r"[^\s,;<>()\[\]\"']+@[^\s,;<>()\[\]\"']+")
+
+
+def scrub(text: Any) -> str:
+    """오류 문구에 섞인 주소를 통째로 지운다."""
+    return _EMAIL_RE.sub("<주소>", str(text))
+
+
+def people_count(addrs) -> str:
+    """받는 사람은 인원 수로만 적는다."""
+    return f"{sum(1 for a in addrs if str(a or '').strip())}명"
 
 
 # ── 멱등 키(발송 기록 = 캠페인명) ─────────────────────────────────────────────
@@ -612,7 +614,7 @@ class BrevoSender(NewsletterSender):
         detail = ""
         try:
             body = r.json() or {}
-            detail = f" — code={body.get('code')!s} message={str(body.get('message') or '')[:200]}"
+            detail = f" — code={body.get('code')!s} message={scrub(body.get('message') or '')[:200]}"
         except Exception:
             pass
         raise RuntimeError(f"Brevo HTTP {r.status_code}{detail}")
@@ -777,8 +779,8 @@ class BrevoSender(NewsletterSender):
                     qid = [self.ensure_quarantine_list()]
                 except Exception as exc:
                     raise RuntimeError(
-                        f"발송 중단: 가입 경로(SIGNUP_PATH) 없는 신규 가입 {len(suspects)}명 "
-                        f"({mask_emails(suspects[:3])} …)을 격리할 리스트를 만들지 못했다 — {exc}") from exc
+                        f"발송 중단: 가입 경로(SIGNUP_PATH) 없는 신규 가입 {len(suspects)}명을 "
+                        f"격리할 리스트를 만들지 못했다 — {scrub(exc)}") from exc
             self.quarantine(qid[0], suspects)
             recipients["exclusionListIds"] = qid[:1]
             print(f"가드: 가입 경로 없는 신규 가입 {len(suspects)}명을 격리 리스트 {qid[0]} 로 "
@@ -843,8 +845,30 @@ class BrevoSender(NewsletterSender):
 
     def send_campaign(self, campaign_id: str) -> None:
         self._assert_no_suspects(campaign_id)
-        r = self.s.post(self._url(f"/emailCampaigns/{campaign_id}/sendNow"), timeout=self.timeout)
+        try:
+            r = self.s.post(self._url(f"/emailCampaigns/{campaign_id}/sendNow"), timeout=self.timeout)
+        except Exception as exc:
+            # 12-28 영문 캠페인: Brevo 는 발송했는데 응답이 늦어 실패로 끝났다.
+            # 다시 보내지 않고 상태만 조회한다 — 발송이 확인되지 않으면 원래 오류를 그대로 낸다.
+            if not self._dispatched_after_error(campaign_id):
+                raise
+            print(f"sendNow 응답 없음({type(exc).__name__}) — 상태 조회로 발송 확인: 캠페인 {campaign_id}")
+            return
         self._check(r)
+
+    def _dispatched_after_error(self, campaign_id: str, *, tries: int = 3, wait: float = 10.0) -> bool:
+        for i in range(tries):
+            if i:
+                time.sleep(wait)
+            try:
+                r = self.s.get(self._url(f"/emailCampaigns/{campaign_id}"), timeout=self.timeout)
+                self._check(r)
+                status = str((r.json() or {}).get("status") or "").lower()
+            except Exception:
+                continue
+            if status in _DISPATCHED_STATUSES - {"suspended"}:      # 보류는 발송 확인이 아니다
+                return True
+        return False
 
     def schedule_campaign(self, campaign_id: str, scheduled_at: str) -> None:
         """미발송 캠페인에 발송 시각을 건다(`scheduledAt`, UTC). Brevo 서버가 그 시각에 보낸다 —
@@ -1231,7 +1255,7 @@ def main(argv: "list[str] | None" = None) -> int:
                                      html=teaser2["html"], list_ids=list_ids,
                                      sender_name=sender_name, sender_email=sender_email)
         sender.send_test(cid, [x.strip() for x in test_emails])
-        print(f"테스트 발송 완료(캠페인 {cid}) → {mask_emails(x.strip() for x in test_emails)}")
+        print(f"테스트 발송 완료(캠페인 {cid}) → {people_count(test_emails)}")
         return 0
 
     # mode == send — 멱등(③) 후 실발송.

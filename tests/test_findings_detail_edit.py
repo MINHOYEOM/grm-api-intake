@@ -1,0 +1,285 @@
+"""findings 상세 칸 좁은 고침(이름만 가리기·비우기) — 거부해야 할 경우와 되돌릴 옛 값. 이름·원문은 모두 지어낸 것."""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import findings_detail_edit as ed  # noqa: E402
+
+NAME = "Zed Q. Placeholder"
+EN = (f"Specifically, lot 24-117 was released on 3/14/2024 per 21 CFR 211.84(d). TO: {NAME}, Plant Manager "
+      "FIRM NAME Example Works.")
+KO = f"구체적으로, 로트 24-117 은 3/14/2024 에 출하되었다. 수신: {NAME}, 공장 관리자"
+FORM = f"DISTRICT ADDRESS AND PHONE NUMBER TO: {NAME}, Owner FIRM NAME Example Works CITY, STATE"
+HEAD = "Heading."
+
+
+def _span(text, piece):
+    a = text.index(piece)
+    return [a, a + len(piece)]
+
+
+def _mask_item(en=EN, ko=KO, spans=None, spans_ko=None, **over):
+    spans = [_span(en, NAME)] if spans is None else spans
+    spans_ko = [_span(ko, NAME)] if spans_ko is None else spans_ko
+    it = {"op": "mask_names", "finding_id": "finding-1", "finding_text_md5": ed.md5_text(HEAD),
+          "old_detail_md5": ed.md5_text(en), "old_detail_ko_md5": ed.md5_text(ko),
+          "new_detail_md5": ed.md5_text(ed.mask(en, spans, "[name omitted]")),
+          "new_detail_ko_md5": ed.md5_text(ed.mask(ko, spans_ko, "[이름 생략]")), "spans": spans, "spans_ko": spans_ko}
+    return {**it, **over}
+
+
+def _clear_item(en=FORM, ko="수신: 양식", **over):
+    return {"op": "clear_detail", "finding_id": "finding-1", "finding_text_md5": ed.md5_text(HEAD),
+            "old_detail_md5": ed.md5_text(en), "old_detail_ko_md5": ed.md5_text(ko), **over}
+
+
+class _Db:
+    """findings 한 행과 백업 표. log 는 요청 순서."""
+
+    def __init__(self, en=EN, ko=KO, head=HEAD, backup_err="", drop_backup=False, patch_errs=(), save_on_error=False):
+        self.row = {"finding_text": head, "detail_text": en, "detail_text_ko": ko}
+        self.backup, self.log = [], []
+        self.backup_err, self.drop_backup = backup_err, drop_backup
+        self.patch_errs, self.save_on_error = list(patch_errs), save_on_error
+
+    def send(self, verb, base, key, *, params=None, json_body=None, **_):
+        self.log.append(verb)
+        if verb == "get":
+            return 200, [dict(self.row)], ""
+        err = self.patch_errs.pop(0) if self.patch_errs else ""
+        if not err or self.save_on_error:
+            self.row.update(json_body)
+        return (0, None, err) if err else (200, [dict(self.row)], "")
+
+    def send_backup(self, verb, base, key, *, params=None, json_body=None, **_):
+        self.log.append(f"backup_{verb}")
+        if verb == "get":
+            return 200, [dict(r) for r in self.backup], ""
+        if self.backup_err:
+            return 0, None, self.backup_err
+        if not self.drop_backup:
+            self.backup.extend(json_body)
+        return 201, [], ""
+
+
+class _Case(unittest.TestCase):
+    def go(self, item, db=None, approved=("finding-1",), dry=False):
+        db = db or _Db()
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ed.time, "sleep"):
+            p = Path(d, "a.json")
+            p.write_text(json.dumps(item if isinstance(item, list) else [item], ensure_ascii=False), encoding="utf-8")
+            return ed.run([p], "https://x", "k", set(approved), dry_run=dry, send=db.send,
+                          send_backup=db.send_backup), db
+
+    def assert_not_written(self, rep, db, outcome, why=""):
+        self.assertEqual(rep[outcome], 1, rep)
+        self.assertEqual(rep["succeeded"], 0)
+        self.assertNotIn("patch", db.log)
+        self.assertTrue(ed.failed(rep))
+        self.assertIn(why, " ".join(rep["errors"]))
+        self.assertNotIn(NAME, json.dumps(rep, ensure_ascii=False))
+
+
+class MaskTest(_Case):
+    def test_only_names_change_and_old_values_are_kept_first(self):
+        rep, db = self.go(_mask_item())
+        self.assertEqual((rep["succeeded"], rep["errors"]), (1, []))
+        self.assertEqual(db.row["detail_text"], EN.replace(NAME, "[name omitted]"))
+        self.assertEqual(db.row["detail_text_ko"], KO.replace(NAME, "[이름 생략]"))
+        self.assertEqual({(b["column_name"], b["old_value"]) for b in db.backup},
+                         {("detail_text", EN), ("detail_text_ko", KO)})
+        self.assertEqual({(b["table_name"], b["row_key"], b["reason"]) for b in db.backup},
+                         {("findings", "finding-1", "483 detail mask_names")})
+        self.assertLess(db.log.index("backup_post"), db.log.index("patch"))
+        self.assertFalse(ed.failed(rep))
+
+    def test_second_run_only_reads(self):
+        _rep, db = self.go(_mask_item())
+        db.log.clear()
+        rep, _ = self.go(_mask_item(), db)
+        self.assertEqual((rep["unchanged"], db.log), (1, ["get"]))
+
+    def test_old_batch_reapplied_is_masked_again_without_a_second_backup(self):
+        _rep, db = self.go(_mask_item())
+        db.row.update(detail_text=EN, detail_text_ko=KO)
+        rep, _ = self.go(_mask_item(), db)
+        self.assertEqual((rep["succeeded"], len(db.backup)), (1, 2))
+
+    def test_untouched_korean_is_not_sent(self):
+        ko = "구체적으로, 로트 24-117 은 출하되었다."
+        rep, db = self.go(_mask_item(ko=ko, spans_ko=[]), _Db(ko=ko))
+        self.assertEqual(rep["succeeded"], 1)
+        self.assertEqual([b["column_name"] for b in db.backup], ["detail_text"])
+
+    def test_changed_live_text_is_refused(self):
+        for kw in ({"en": EN + " "}, {"ko": KO + "."}):
+            with self.subTest(kw=list(kw)):
+                rep, db = self.go(_mask_item(), _Db(**kw))
+                self.assert_not_written(rep, db, "changed")
+        rep, db = self.go(_mask_item(), _Db(head="Other."))
+        self.assert_not_written(rep, db, "matched_zero")
+
+    def test_result_must_match_the_approved_result(self):
+        """위치가 한 글자만 밀려도, 다른 글자가 함께 바뀐 글의 지문이어도 거부."""
+        a, b = _span(EN, NAME)
+        good = _mask_item()
+        rep, db = self.go({**good, "spans": [[a, b - 1]]})
+        self.assert_not_written(rep, db, "refused", "new_md5_mismatch")
+        other = EN.replace(NAME, "[name omitted]").replace("Plant", "plant")
+        rep, db = self.go({**good, "new_detail_md5": ed.md5_text(other)})
+        self.assert_not_written(rep, db, "refused", "new_md5_mismatch")
+
+    def test_protected_text_inside_a_span_is_refused(self):
+        for piece in ("3/14/2024", "24-117", "LOT24B", "25mg", "21 CFR 211.84(d)", "CFR", "Section 501", "[redacted]", "(b)(4)",
+                      "March 3", "was released on time", "not reviewed", "of potency", "operators touched vials", "2024년", "제5조", "출하되었다."):
+            with self.subTest(piece=piece):
+                en = f"Zed Placeholder {piece} Works."
+                rep, db = self.go(_mask_item(en=en, spans=[_span(en, piece)]), _Db(en=en))
+                self.assert_not_written(rep, db, "refused", "detail_text: ")
+
+    def test_protected_text_in_korean_span_is_refused(self):
+        ko = "귀사는 시험하지 않았다. 수신"
+        rep, db = self.go(_mask_item(ko=ko, spans_ko=[_span(ko, "시험하지 않았다.")]), _Db(ko=ko))
+        self.assert_not_written(rep, db, "refused", "detail_text_ko: looks_like_prose")
+
+    def test_names_broken_into_fragments_by_ocr_are_accepted(self):
+        for piece in ("Zed Plac ehol der", "Z~d.plac:e Hol", "Mr s. Ze d Pla", "Wa11ace Zed"):
+            self.assertEqual(ed.removed_problem(piece), "", piece)
+
+    def test_bad_spans_are_refused_before_any_request(self):
+        good = _mask_item()
+        for spans, why in (([[0, 41]], "span_too_long"), ([[5, 9], [8, 12]], "overlap"), ([[9, 9]], "order"),
+                           ([[-1, 4]], "order"), ([[0, True]], "integers"), ([[i * 3, i * 3 + 1] for i in range(9)], "many"),
+                           ("x", "list")):
+            with self.subTest(why=why):
+                rep, db = self.go({**good, "spans": spans})
+                self.assert_not_written(rep, db, "invalid", why)
+                self.assertEqual(db.log, [])
+        rep, db = self.go({**good, "spans": [], "spans_ko": []})
+        self.assert_not_written(rep, db, "invalid", "no_spans")
+        rep, db = self.go({**good, "spans": [[len(EN) - 3, len(EN) + 3]]})
+        self.assert_not_written(rep, db, "refused", "out_of_range")
+
+    def test_item_cannot_carry_text_or_miss_a_fingerprint(self):
+        good = _mask_item()
+        bad = [{**good, "detail_text": "x"}, {k: v for k, v in good.items() if k != "old_detail_ko_md5"},
+               {**good, "old_detail_md5": "x"}, {**good, "op": "replace"}, {**good, "finding_id": "a,b"}]
+        for it in bad:
+            rep, db = self.go(it)
+            self.assert_not_written(rep, db, "invalid")
+        rep, _ = self.go([good, good])
+        self.assertEqual((rep["succeeded"], rep["invalid"]), (1, 1))
+
+    def test_no_write_without_a_confirmed_backup(self):
+        for kw, why in (({"backup_err": "http_500"}, "backup POST"), ({"drop_backup": True}, "backup_not_saved"),
+                        ({"backup_err": "timeout"}, "backup_not_saved")):
+            with self.subTest(why=why, kw=kw):
+                rep, db = self.go(_mask_item(), _Db(**kw))
+                self.assert_not_written(rep, db, "errored", why)
+                self.assertEqual(db.row["detail_text"], EN)
+
+    def test_timeout_is_checked_by_reading_again(self):
+        rep, db = self.go(_mask_item(), _Db(patch_errs=["timeout"], save_on_error=True))
+        self.assertEqual((rep["succeeded"], db.log.count("patch")), (1, 1))
+        rep, db = self.go(_mask_item(), _Db(patch_errs=["timeout"]))
+        self.assertEqual((rep["succeeded"], db.log.count("patch")), (1, 2))
+        rep, db = self.go(_mask_item(), _Db(patch_errs=["timeout", "timeout"]))
+        self.assertEqual((rep["errored"], db.log.count("patch")), (1, 2))
+
+    def test_saved_value_must_be_the_planned_one(self):
+        db = _Db()
+        real = db.send
+
+        def odd(verb, *a, **kw):
+            code, rows, err = real(verb, *a, **kw)
+            return (code, [{**rows[0], "detail_text": "다른 값"}], err) if verb == "patch" else (code, rows, err)
+        db.send = odd
+        rep, _ = self.go(_mask_item(), db)
+        self.assertEqual(rep["errored"], 1)
+
+    def test_dry_run_plans_without_writing(self):
+        rep, db = self.go(_mask_item(), dry=True)
+        self.assertEqual((rep["planned"], db.log, db.backup), (1, ["get"], []))
+
+
+class DiffTest(unittest.TestCase):
+    def test_diff_finds_exactly_the_masked_places(self):
+        m = "[name omitted]"
+        self.assertEqual(ed.diff_spans(EN, EN.replace(NAME, m), m), [_span(EN, NAME)])
+        self.assertEqual(ed.diff_spans(EN, EN, m), [])
+        two = f"A {NAME} B {NAME}"
+        spans = ed.diff_spans(two, two.replace(NAME, m), m)
+        self.assertEqual(ed.mask(two, spans, m), two.replace(NAME, m))
+
+    def test_any_other_difference_is_none(self):
+        m = "[name omitted]"
+        new = EN.replace(NAME, m)
+        for bad in (new.replace("3/14/2024", "3/15/2024"), new + ".", "x" + new, EN.replace("lot", "Lot"),
+                    EN + m):
+            self.assertIsNone(ed.diff_spans(EN, bad, m), bad)
+        self.assertIsNone(ed.diff_spans(new, new, m))
+
+
+class ClearTest(_Case):
+    def test_both_cells_are_cleared_and_kept_in_backup(self):
+        rep, db = self.go(_clear_item(), _Db(FORM, "수신: 양식"))
+        self.assertEqual(rep["succeeded"], 1, rep)
+        self.assertEqual((db.row["detail_text"], db.row["detail_text_ko"], db.row["finding_text"]), (None, None, HEAD))
+        self.assertEqual({b["old_value"] for b in db.backup}, {FORM, "수신: 양식"})
+        rep, _ = self.go(_clear_item(), db)
+        self.assertEqual(rep["unchanged"], 1)
+
+    def test_not_on_the_approved_list_is_refused(self):
+        rep, db = self.go(_clear_item(), _Db(FORM, "수신: 양식"), approved=("finding-2",))
+        self.assert_not_written(rep, db, "invalid", "not_in_approved_list")
+        self.assertEqual(db.log, [])
+
+    def test_changed_live_text_is_refused(self):
+        for db in (_Db(FORM + "x", "수신: 양식"), _Db(FORM, "그 사이 고친 글")):
+            rep, db = self.go(_clear_item(), db)
+            self.assert_not_written(rep, db, "changed")
+
+    def test_text_with_a_finding_in_it_is_refused(self):
+        for en in ("Your firm did not disinfect carts before moving them.",
+                   FORM + " Your firm failed to clean the filling line and did not record who opened the door before use.",
+                   "NAME AND TITLE 0123456789 " * 25 + "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda omicron sigma",
+                   "X " * 500):
+            with self.subTest(en=en[:30]):
+                rep, db = self.go(_clear_item(en=en), _Db(en, "수신: 양식"))
+                self.assert_not_written(rep, db, "refused", "has_finding_body")
+
+
+class RepoTest(unittest.TestCase):
+    def test_superseded_items_are_named(self):
+        old = {"finding_id": "finding-1", "detail_text": EN, "detail_text_ko": KO}
+        self.assertEqual(ed.superseded([_mask_item()], [old]), [])
+        self.assertEqual(ed.superseded([_mask_item()], [old, {**old, "detail_text_ko": "새 번역"}]), ["finding-1"])
+        self.assertEqual(ed.superseded([_mask_item()], []), [])
+
+    def test_committed_items_are_valid_and_not_superseded(self):
+        items, errors = ed.load_items(sorted((ROOT / ed.DEFAULT_DIR).glob("*.json")))
+        approved = ed.load_approved(str(ROOT / ed.APPROVED_PATH))
+        self.assertEqual(errors, [])
+        self.assertEqual({i["finding_id"]: w for i in items if (w := ed.validate_item(i, approved))}, {})
+        self.assertEqual(len({i["finding_id"] for i in items}), len(items))
+        if items:
+            outbox, _ = ed.load_items(sorted((ROOT / ed.OUTBOX_DIR).glob("*.json")))
+            self.assertEqual(ed.superseded(items, outbox), [], "새 번역이 들어온 글의 항목은 detail_edit 에서 지운다")
+
+    def test_workflow_runs_edits_after_the_batches(self):
+        wf = (ROOT / ".github" / "workflows" / "grm-findings-detail-apply.yml").read_text(encoding="utf-8")
+        self.assertIn("- 'translations/detail_edit/**'", wf)
+        self.assertLess(wf.rindex("python findings_detail_apply.py"), wf.index("python findings_detail_edit.py"))
+        self.assertIn("if: ${{ !cancelled() }}", wf)
+
+
+if __name__ == "__main__":
+    unittest.main()

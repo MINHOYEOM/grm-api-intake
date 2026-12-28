@@ -13,10 +13,12 @@
   - finding_text_md5 = 배치를 만들 때의 findings.finding_text md5. 라이브 표제가 바뀌었으면
     (재추출·복원) 그 관찰과의 대응이 깨졌을 수 있으므로 쓰지 않는다(matched_zero).
   - detail_text·detail_text_ko 는 둘 다 비어 있지 않아야 한다(반쪽 행을 만들지 않는다).
+  - expected_detail_ko_md5(선택) = 배치를 만들 때의 라이브 detail_text_ko md5. 있으면 지금 국문이 그대로일
+    때만 쓰고, 다르면 건너뛰고 ko_changed 로 보고한다. 칸이 없으면 검사하지 않는다.
 
 멱등: 같은 배치를 다시 적용하면 라이브가 이미 같은 값인 항목은 PATCH 하지 않는다(unchanged, 2026-11-20).
 git 쓰기 없음.
-exit code: 자격증명/URL 오류 또는 항목 오류(errored>0) → 1, 그 외 0.
+exit code: 자격증명/URL 오류 또는 항목 오류(errored·invalid·ko_changed>0) → 1, 그 외 0.
 """
 from __future__ import annotations
 
@@ -25,6 +27,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Callable
 
@@ -36,6 +39,9 @@ DEFAULT_OUTBOX_DIR = "translations/detail_outbox"
 ITEM_KEYS = ("finding_id", "finding_text_md5", "detail_text", "detail_text_ko")
 # GET 투영: 표제 대조용 finding_text + 같은 값이면 PATCH 를 건너뛰기 위한 두 칸(2026-11-20).
 GET_SELECT = "finding_text,detail_text,detail_text_ko"
+# 응답만 늦고 저장은 됐을 수 있는 오류. 이때는 다시 읽어 확인한다(2026-12-25, 139건 중 1건이 저장되고도 실패로 남음).
+TIMEOUT_ERRORS = ("timeout", "http_504")
+RECHECK_WAIT_SECONDS = 5
 _MD5_RE = re.compile(r"[0-9a-f]{32}")
 _HANGUL_RE = re.compile(r"[가-힣]")
 
@@ -53,6 +59,10 @@ def validate_item(item: Any) -> str:
         return "empty_finding_id"
     if not _MD5_RE.fullmatch(str(item["finding_text_md5"])):
         return "invalid_md5"
+    if "expected_detail_ko_md5" in item:
+        expected = item["expected_detail_ko_md5"]
+        if not (isinstance(expected, str) and _MD5_RE.fullmatch(expected)):
+            return "invalid_expected_detail_ko_md5"
     if not str(item["detail_text"]).strip() or not str(item["detail_text_ko"]).strip():
         return "empty_detail"
     if not _HANGUL_RE.search(str(item["detail_text_ko"])):
@@ -79,9 +89,27 @@ def load_items(paths: list[Path]) -> tuple[list[dict[str, Any]], list[str]]:
 Sender = Callable[..., tuple[int, list[dict[str, Any]] | None, str]]
 
 
+def _recheck_after_timeout(base: str, key: str, item: dict[str, Any], before: dict[str, Any],
+                           body: dict[str, str], *, send: Sender) -> tuple[bool, str]:
+    """PATCH 시간 초과 뒤 그 행을 다시 읽는다. (이미 저장됨, 오류 사유) — 둘 다 비면 한 번 더 보내도 된다."""
+    time.sleep(RECHECK_WAIT_SECONDS)
+    _s, rows, err = send("get", base, key,
+                         params={"finding_id": f"eq.{item['finding_id']}", "select": GET_SELECT})
+    if err:
+        return False, f"recheck GET {err}"
+    if len(rows or []) != 1 or md5_text(str(rows[0].get("finding_text") or "")) != item["finding_text_md5"]:
+        return False, "recheck heading_changed_or_missing"
+    now = {k: str(rows[0].get(k) or "") for k in body}
+    if now == body:
+        return True, ""
+    if now != {k: str(before.get(k) or "") for k in body}:   # 그 사이 다른 쪽이 고쳤다 — 덮어쓰지 않는다
+        return False, "recheck value_changed"
+    return False, ""
+
+
 def apply_item(base: str, key: str, item: dict[str, Any], *, send: Sender = _send_findings_request
                ) -> tuple[str, str]:
-    """(outcome, detail) — outcome ∈ succeeded·matched_zero·unchanged·errored."""
+    """(outcome, detail) — outcome ∈ succeeded·matched_zero·unchanged·ko_changed·errored."""
     fid = str(item["finding_id"])
     _s, rows, err = send("get", base, key, params={"finding_id": f"eq.{fid}", "select": GET_SELECT})
     if err:
@@ -94,7 +122,21 @@ def apply_item(base: str, key: str, item: dict[str, Any], *, send: Sender = _sen
     # 수정된 배치 파일 재적용이 detail_text(TOAST 큰 칸)를 같은 값으로 통째로 다시 써 findings 빈자리를 키웠다(11-11 6회).
     if all(k in live[0] for k in body) and all(str(live[0].get(k) or "") == v for k, v in body.items()):
         return "unchanged", ""
+    # [국문 대조 · 2026-12-25] 표제 적용기의 expected_ko_md5 와 같은 규칙. 이미 새 값인 행은 위에서 unchanged 로
+    # 끝나므로 재실행·시간 초과 뒤 재시도에서 헛경보가 없다.
+    if "expected_detail_ko_md5" in item:
+        live_md5 = md5_text(str(live[0].get("detail_text_ko") or ""))
+        if live_md5 != item["expected_detail_ko_md5"]:
+            return "ko_changed", (f"{fid}: live detail_text_ko changed since the batch was prepared "
+                                  f"(expected md5 {item['expected_detail_ko_md5']}, live {live_md5}) — not written")
     _s, prows, perr = send("patch", base, key, params={"finding_id": f"eq.{fid}"}, json_body=body)
+    if perr in TIMEOUT_ERRORS:
+        saved, why = _recheck_after_timeout(base, key, item, live[0], body, send=send)
+        if saved:
+            return "succeeded", ""
+        if why:
+            return "errored", f"{fid}: PATCH {perr}, {why}"
+        _s, prows, perr = send("patch", base, key, params={"finding_id": f"eq.{fid}"}, json_body=body)
     if perr:
         return "errored", f"{fid}: PATCH {perr}"
     n = len(prows or [])
@@ -110,7 +152,7 @@ def run(paths: list[Path], base: str, key: str, *, dry_run: bool = False,
     items, errors = load_items(paths)
     report: dict[str, Any] = {"mode": "dry_run" if dry_run else "apply", "files": [p.name for p in paths],
                               "items_total": len(items), "invalid": 0, "succeeded": 0,
-                              "matched_zero": 0, "unchanged": 0, "errored": 0, "errors": errors}
+                              "matched_zero": 0, "unchanged": 0, "ko_changed": 0, "errored": 0, "errors": errors}
     for item in items:
         why = validate_item(item)
         if why:
@@ -156,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     print(payload)
     if args.output:
         Path(args.output).write_text(payload + "\n", encoding="utf-8")
-    return 1 if (report["errored"] or report["invalid"]) else 0
+    return 1 if (report["errored"] or report["invalid"] or report["ko_changed"]) else 0
 
 
 if __name__ == "__main__":

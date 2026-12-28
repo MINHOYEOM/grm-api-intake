@@ -14,6 +14,8 @@ _ROOT = Path(__file__).resolve().parent.parent
 _MIG = _ROOT / "web" / "migrations"
 _S106 = (_MIG / "106_finding_clause_edges.sql").read_text(encoding="utf-8")
 _S107 = (_MIG / "107_finding_term_edges.sql").read_text(encoding="utf-8")
+# 해석기(grm_parse_citation) 의 지금 정의 — 106 을 218 이 대응표만 늘려 다시 만든다.
+_S218 = (_MIG / "218_finding_cfr_refs_fix.sql").read_text(encoding="utf-8")
 
 
 def _code(s: str) -> str:
@@ -74,7 +76,8 @@ class ClauseParser(unittest.TestCase):
 
 class ClauseSqlContract(unittest.TestCase):
     def test_section_map_matches_python(self):
-        block = _code(_S106).split("join (values", 1)[1].split(") as map", 1)[0]
+        block = _code(_S218).split("create or replace function public.grm_parse_citation", 1)[1]
+        block = block.split("join (values", 1)[1].split(") as map", 1)[0]
         sql_map = dict(re.findall(r"\('([^']+)','([^']+)'\)", block))
         self.assertEqual(sql_map, kg_edges.FDCA_TO_USC)
 
@@ -188,6 +191,17 @@ class ExtendedSurfaces(unittest.TestCase):
         e = self._edges("x", "The quality of the batch record and production procedure, accurate and legible; "
                              "non-viable cells; quality audit; logbook.")
         self.assertEqual(e, {})
+
+    def test_qualifiers_and_everyday_words_are_not_term_names(self):
+        # 2026-12-28 전수: 주소의 Korea → 영업자 회수, 발작(seizures) → 압류·금지명령처럼 뜻이 다른 말로 이어졌다.
+        for text in ("South Korea, into the United States", "Methanol exposure can cause seizures and coma.",
+                     "comparable to approval of prescription drugs", "unacceptable levels of impurities"):
+            self.assertFalse({"business-operator-recall", "seizure-injunction", "comparability", "impurity-qualification"}
+                             & set(self._edges(text, text)), text)
+        self.assertIn("seizure-injunction", self._edges("x", "legal action including seizure and injunction"))
+        names = {s for s, _t in kg_edges._load_render().build_doc_term_link_index(self.terms)}
+        self.assertFalse({"Korea", "Non-viable", "Gijunseo"} & names)
+        self.assertLessEqual({"GDocP", "CoA", "QbD", "SOP"}, names)
 
     def test_korean_alias_and_acronym_paren_base(self):
         # 2026-11-16: 품질경영시스템은 PQS 별칭에서 떼어 별도 용어(quality-management-system)가 됐다.

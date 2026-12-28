@@ -186,6 +186,23 @@ def audit_reply_checklist(data: dict[str, Any], docs: dict[str, Any],
     return out
 
 
+def audit_reply_topics(topics: dict[str, Any], docs: dict[str, Any]) -> list[dict[str, Any]]:
+    """web/reply_page.py topic_problems() 의 근거 문장 대조(공백 접기, 문서 페이지가 없어진 지적은 건너뜀)."""
+    out: list[dict[str, Any]] = []
+    pub = reply_page.published(docs)
+    for c in reply_page.topic_cases(topics):
+        hit = pub.get(c.get("finding_id"))
+        if not hit:
+            continue
+        text = hit[1].get("text_orig") or ""
+        for key, rows in c["evidence"].items():
+            for i, quote in enumerate(rows):
+                if not reply_page.quoted_in(quote, text):
+                    out.append(_miss(f"/{reply_page.ROUTE} 주제별 사례 {c['id']}", f"evidence.{key}[{i}]",
+                                     c["finding_id"], hit[0].get("slug", ""), "en", quote, text))
+    return out
+
+
 def real_problems(docs: dict[str, Any]) -> list[str]:
     """빌드가 실제로 쓰는 검사들의 메시지 전부(render.render_site 와 같은 순서·입력)."""
     errs: list[str] = []
@@ -194,6 +211,8 @@ def real_problems(docs: dict[str, Any]) -> list[str]:
         errs += [f"[회신 사례] {e}" for e in rcp.problems(cases, docs)]
     checklist = json.loads(reply_page.DATA_FILE.read_text(encoding="utf-8"))
     errs += [f"[회신 점검] {e}" for e in reply_page.problems(checklist, docs, cases)]
+    topics = json.loads(reply_page.TOPICS_FILE.read_text(encoding="utf-8"))
+    errs += [f"[회신 점검] {e}" for e in reply_page.topic_problems(topics, checklist, docs, cases)]
     try:
         card_data = reply_cards.load(None)
         import firm_aftermath
@@ -211,6 +230,7 @@ def run(docs: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
     checklist = json.loads(reply_page.DATA_FILE.read_text(encoding="utf-8"))
     misses = (audit_response_cases(cases, docs) if cases else []) \
         + audit_reply_checklist(checklist, docs, cases) \
+        + audit_reply_topics(json.loads(reply_page.TOPICS_FILE.read_text(encoding="utf-8")), docs) \
         + audit_inspection_notes(inp.load_notes(), docs)
     # 진짜 검사의 메시지 가운데 위에서 설명한 인용 실패(…원문에 없음)는 빼고 나머지를 싣는다.
     explained = re.compile(r"인용문이 저장된 원문에 없음|이 저장된 원문에 없음|지적이 문서 정본에 없음|가 문서 정본과 다름")

@@ -305,5 +305,49 @@ class DownstreamTest(unittest.TestCase):
         self.assertEqual(got, {"blank": 1, "before_fill": 1, "by_reason": {"scan-no-text": 1}, "docs": ["data0011-3"]})
 
 
+class TestPdfReadingOrder(unittest.TestCase):
+    """글꼴이 다른 숫자·괄호를 쪽 끝에 몰아 적은 PDF — 붙어 있던 자리로 되돌린다."""
+
+    def _pdf(self, pieces) -> bytes:
+        import fitz
+        doc = fitz.open()
+        page = doc.new_page()
+        for x, y, text in pieces:
+            page.insert_text((x, y), text, fontsize=10, fontname="korea")
+        return doc.tobytes()
+
+    def _shifted(self) -> bytes:
+        body = [p for n in range(4) for p in ((50, 60 + 30 * n, "약사법 제"), (106, 60 + 30 * n, "조에 따른다"))]
+        return self._pdf(body + [(97, 60 + 30 * n, str(n + 5)) for n in range(4)])
+
+    def test_stray_digits_return_to_their_line(self):
+        data = self._shifted()
+        from collect_mfds_gmp_inspection import _extract_pdf_text
+        self.assertNotIn("제5", _extract_pdf_text(data)[0].replace(" ", ""))     # 자료가 정말 밀려 있다
+        text, status, pages = ma._pdf_text(data)
+        self.assertEqual((status, pages), ("pdf-ok", 1))
+        for n in range(4):
+            self.assertIn(f"약사법제{n + 5}조에따른다", text.replace(" ", ""))
+
+    def test_no_character_is_lost(self):
+        from collect_mfds_gmp_inspection import _extract_pdf_text
+        data = self._shifted()
+        self.assertEqual(sorted("".join(ma._pdf_text(data)[0].split())),
+                         sorted("".join(_extract_pdf_text(data)[0].split())))
+
+    def test_table_cells_and_normal_pages_are_unchanged(self):
+        from collect_mfds_gmp_inspection import _extract_pdf_text
+        cells = [p for n in range(5) for p in ((50, 60 + 20 * n, f"시험 항목 {n}"), (200, 60 + 20 * n, str(n)),
+                                               (300, 60 + 20 * n, "적합"))]
+        for pieces in (cells, [(50, 60, "본문 한 줄"), (50, 80, "제5조(목적) 둘째 줄")]):
+            data = self._pdf(pieces)
+            self.assertEqual(ma._reordered_pdf_text(data), "")
+            self.assertEqual(ma._pdf_text(data)[0], _extract_pdf_text(data)[0])
+
+    def test_failure_keeps_original_text(self):
+        with patch.object(ma, "_page_chars", side_effect=RuntimeError):
+            self.assertIn("약사법", ma._pdf_text(self._shifted())[0])
+
+
 if __name__ == "__main__":
     unittest.main()

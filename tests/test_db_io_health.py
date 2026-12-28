@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -124,6 +125,41 @@ class EvaluateTest(unittest.TestCase):
                 'node_filesystem_size_bytes{device="x",mountpoint="/"} 1.0e+10\n')
         self.assertEqual(h.parse_filesystem_metrics(text), (8589934592.0, 5.0e9))
         self.assertIsNone(h.parse_filesystem_metrics("nothing"))
+
+    MEM = ('# HELP node_memory_MemTotal_bytes x\n'
+           'node_memory_MemTotal_bytes{supabase_project_ref="r"} 1.0e+09\n'
+           'node_memory_MemAvailable_bytes{supabase_project_ref="r"} %s\n'
+           'node_memory_SwapTotal_bytes 1.0e+09\nnode_memory_SwapFree_bytes %s\n'
+           'node_memory_Committed_AS_bytes{supabase_project_ref="r"} 3.145728e+09\n')
+
+    def test_memory_metrics_parse(self):
+        m = h.parse_memory_metrics(self.MEM % ("4.0e+08", "7.0e+08"))
+        self.assertEqual((m["used_ratio"], m["swap_used_ratio"], m["committed_mb"]), (0.6, 0.3, 3000))
+        self.assertIsNone(h.parse_memory_metrics("node_memory_MemTotal_bytes 1.0e+09\n"))
+        self.assertIsNone(h.parse_memory_metrics(""))
+
+    def test_memory_alarm_needs_both(self):
+        def ev(avail, swap_free):
+            return h.evaluate(health(), now=NOW, memory=h.parse_memory_metrics(self.MEM % (avail, swap_free)))
+        problems, m = ev("1.0e+08", "5.0e+07")
+        self.assertTrue(any("메모리 90%·스왑 95%" in p for p in problems))
+        self.assertEqual(m["memory"]["swap_used_ratio"], 0.95)
+        self.assertEqual(ev("1.0e+08", "5.0e+08")[0], [])   # 스왑 여유
+        self.assertEqual(ev("5.0e+08", "5.0e+07")[0], [])   # 메모리 여유
+        self.assertEqual((h.MEM_WARN_RATIO, h.SWAP_WARN_RATIO), (0.85, 0.90))
+
+    def test_dead_db_still_reports_memory(self):
+        # 12-26: DB 가 답하지 않으면 보고서 파일조차 없어 이슈에 까닭이 남지 않았다.
+        with tempfile.TemporaryDirectory() as d, \
+             mock.patch.object(h, "fetch_metrics_text", return_value=self.MEM % ("5.0e+07", "0")), \
+             mock.patch.object(h, "fetch_status", side_effect=RuntimeError("RPC HTTP 522")):
+            out = Path(d) / "r.json"
+            rc = h.main(["--supabase-url", "https://x.supabase.co", "--service-role-key", "SECRETKEY", "--output", str(out)])
+            body = out.read_text(encoding="utf-8")
+        self.assertEqual(rc, 2)
+        self.assertIn("답하지 않음", body)
+        self.assertIn("스왑 100%", body)
+        self.assertNotIn("SECRETKEY", body)
 
     def test_cli_status_json(self):
         with tempfile.TemporaryDirectory() as d:

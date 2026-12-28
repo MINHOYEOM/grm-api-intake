@@ -1,0 +1,114 @@
+name: GRM CFR Refs Fix
+
+# [2026-12-27] 지적 조항칸(cfr_refs) 정정 — migration 218 적용 뒤, 수동 실행 전용(예약 없음).
+# 로컬 PC 에 service-role 키를 두지 않기 위해 저장소 secret 으로 cfr_refs_fix_plan.py 를 부른다.
+#   apply=false(기본, 미리보기 — 읽기만): DB 전체(숨긴 글 포함) 경고서한·483 지적으로 계획을 만들고, 경고서한 편지 전문
+#     전체로 블록 게이트를 옛 판정과 대조한다. 첨부(cfr-refs-fix-plan): 계획(글 번호·지금 값·바꿀 값·까닭),
+#     게이트 차이, 211.34 가 든 문장 전부, 표. 계획 파일 sha256 은 step summary 에 있다.
+#   apply=true: plan_run_id(미리보기 실행 번호)의 계획 파일을 내려받아 sha256 이 plan_sha 와 같을 때만 적용한다.
+#     계획과 적용 사이에 값이 바뀐 행은 건너뛰고 수·글 번호를 남긴다. 되돌리기: rollback/218_finding_cfr_refs_fix_down.sql
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'DB 에 적용 (미리보기 계획을 확인한 뒤에만 true)'
+        required: false
+        type: boolean
+        default: false
+      plan_run_id:
+        description: 'apply 전용. 계획을 만든 미리보기 실행 번호(run id)'
+        required: false
+        type: string
+        default: ''
+      plan_sha:
+        description: 'apply 전용. 미리보기 표에 있는 계획 파일 sha256'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  fix:
+    # 편지 전문 전체 읽기·큰 적용 — 무거운 DB 작업 줄에 선다(tests/test_db_heavy_queue.py).
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
+    name: CFR refs fix (${{ inputs.apply && 'apply' || 'preview' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 입력은 env 로만 넘긴다(run 스크립트에 표현식 직접 삽입 금지).
+      - name: Run
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ inputs.apply }}
+          PLAN_RUN_ID: ${{ inputs.plan_run_id }}
+          PLAN_SHA: ${{ inputs.plan_sha }}
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$SUPABASE_SERVICE_ROLE_KEY"
+          mkdir -p out
+          if [[ "$APPLY" == "true" ]]; then
+            if [[ ! "$PLAN_RUN_ID" =~ ^[0-9]+$ ]]; then echo "::error::plan_run_id 는 숫자(미리보기 실행 번호)"; exit 2; fi
+            if [[ ! "$PLAN_SHA" =~ ^[0-9a-fA-F]{64}$ ]]; then echo "::error::plan_sha 는 sha256 64자"; exit 2; fi
+            gh run download "$PLAN_RUN_ID" -R "$GITHUB_REPOSITORY" -n cfr-refs-fix-plan -D prev
+            python -X utf8 cfr_refs_fix_plan.py --apply prev/cfr_plan.json --expect-sha "$PLAN_SHA" \
+              --report out/cfr_apply.json --summary-md out/cfr_summary.md
+          else
+            python -X utf8 cfr_refs_fix_plan.py --output out/cfr_plan.json --gate-check out/cfr_gate.json \
+              --advice-output out/cfr_211_34_sentences.json --summary-md out/cfr_summary.md
+          fi
+
+      - name: Write step summary
+        if: always()
+        run: |
+          if [ -f out/cfr_summary.md ]; then
+            cat out/cfr_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload plan artifact
+        if: always() && !inputs.apply
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cfr-refs-fix-plan
+          path: |
+            out/cfr_plan.json
+            out/cfr_gate.json
+            out/cfr_211_34_sentences.json
+            out/cfr_summary.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload apply report
+        if: always() && inputs.apply
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cfr-refs-fix-apply
+          path: |
+            out/cfr_apply.json
+            out/cfr_summary.md
+          if-no-files-found: ignore
+          retention-days: 90

@@ -468,6 +468,16 @@ class EvaluateHealthInfoAndWarningTest(unittest.TestCase):
         self.assertIn("'pdf-ok': 2", warning.detail)
         self.assertEqual(health.exit_code, 0)
 
+    def test_gmp_row_gap_is_warning(self) -> None:
+        """실사 결과서의 지적을 원문보다 적게 읽으면 수집 경보에 문서별로 나온다."""
+        stats = ci.CollectionStats()
+        stats.gmp_deficiency_row_gaps = ["gmpinspect-a: 읽은 줄 2", "gmpinspect-b: 읽은 줄 0"]
+        health = ci._evaluate_health(**_health_kwargs(
+            stats=stats, enable_mfds_gmp_inspection=True))
+        details = [w.detail for w in health.warnings if w.code == "gmp-deficiency-row-gap"]
+        self.assertEqual(details, stats.gmp_deficiency_row_gaps)
+        self.assertEqual(health.exit_code, 0)
+
     def test_modality_preflight_degraded_is_warning(self) -> None:
         health = ci._evaluate_health(**_health_kwargs(
             modality_preflight_disabled=True))
@@ -528,6 +538,24 @@ class EvaluateHealthExcerptDegradedTest(unittest.TestCase):
         health = ci._evaluate_health(**_health_kwargs(
             stats=ci.CollectionStats(), enable_who=True))
         self.assertNotIn("whopir-inspection-date-missing", _codes(health.warnings))
+
+    def test_hc_unknown_org_is_warning_per_name(self) -> None:
+        # 기관 이름이 바뀌면 의약품 공지가 조용히 빠진다(2026-11 'Controlled substances and cannabis').
+        stats = ci.CollectionStats()
+        stats.hc_unknown_orgs = {"New branch": 2, "Other branch": 1}
+        health = ci._evaluate_health(**_health_kwargs(stats=stats, enable_hc=True))
+        codes = _codes(health.warnings)
+        self.assertIn("hc-unknown-org:New branch", codes)
+        self.assertIn("hc-unknown-org:Other branch", codes)
+        self.assertEqual(health.failures, [])
+        self.assertEqual(health.exit_code, 0)
+        message = next(w for w in health.warnings if w.code == "hc-unknown-org:New branch").message
+        self.assertIn("New branch", message)
+        self.assertIn("2건", message)
+
+    def test_hc_known_orgs_emit_no_warning(self) -> None:
+        health = ci._evaluate_health(**_health_kwargs(stats=ci.CollectionStats(), enable_hc=True))
+        self.assertFalse([c for c in _codes(health.warnings) if c.startswith("hc-unknown-org")])
 
     def test_wl_body_failed_is_warning_not_failure(self) -> None:
         stats = ci.CollectionStats()

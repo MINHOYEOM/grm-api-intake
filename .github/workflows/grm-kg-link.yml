@@ -67,8 +67,14 @@ concurrency:
 jobs:
   link:
     name: Link new findings into the knowledge graph
+    # [12-26 운영 DB 멈춤] 큰 적용과 무거운 갱신은 한 번에 하나만 돈다(목록·이유는 tests/test_db_heavy_queue.py).
+    # queue: max = 대기 실행을 취소하지 않고 줄 세운다(기본값은 대기 1건만 남기고 나머지를 취소한다).
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20  # [12-26] 유사 지적 단계가 쉬어 가며 돌아 8분(수동 백필 10분)까지 쓴다
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -111,6 +117,14 @@ jobs:
             ARGS="--days $DAYS --term-plan"   # 읽기만 한다 — dry_run(네트워크 0)·다른 선택보다 우선
           fi
           python kg_link_new.py $ARGS
+
+      # [219 2026-12-28] 같은 공장(FEI)의 식약처 실사·EU/영국 부적합·수입경보 — 후보는 넣지 않는다. 219 미적용이면 건너뛴다.
+      - name: Link other agencies' records to the same plant
+        if: ${{ inputs.dry_run != 'true' && inputs.term_plan != 'true' }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python firm_site_link.py --apply
 
       - name: Link quality check (one line)
         if: ${{ inputs.dry_run != 'true' && inputs.term_plan != 'true' }}

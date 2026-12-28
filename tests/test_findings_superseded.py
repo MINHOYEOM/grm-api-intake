@@ -102,6 +102,19 @@ class SupersedeCoverageTest(unittest.TestCase):
         self.assertFalse(rbf.stale_covered(old, [first + "…"]))
         self.assertFalse(rbf.stale_covered(old, ["Your firm failed to clean equipment.", second]))
 
+    def test_insanitary_conditions_heading_is_cut_but_its_sentence_is_compared(self):
+        first = "Your firm manufactures homeopathic and over-the-counter (OTC) drug products."
+        old = ("During our inspection, our investigator observed specific violations including, but not limited to, "
+               f"the following. Insanitary Conditions {first}")
+        self.assertTrue(rbf.stale_covered(old, [first]))
+        self.assertEqual(rbf.missing_sentences(old, [first]), [])
+        # 제목만 봐준다 — 뒤 문장이 새 글에 없거나, 문장의 주어로 쓰인 말이면 여전히 덮이지 않음
+        other = "Your firm manufactures sterile injectable drug products."
+        self.assertFalse(rbf.stale_covered(old, [other]))
+        self.assertEqual(rbf.missing_sentences(old, [other]), [first])
+        subject = "Insanitary Conditions were observed in the production area."
+        self.assertFalse(rbf.stale_covered(subject, ["were observed in the production area."]))
+
     def test_number_at_the_very_end_is_still_compared(self):
         old = "Your firm failed to investigate the rejected batches of lot 12."
         self.assertFalse(rbf.stale_covered(old, ["Your firm failed to investigate the rejected batches of lot 13."]))
@@ -181,7 +194,7 @@ class SupersedeCoverageTest(unittest.TestCase):
 
 
 class FollowupSupersedeTest(unittest.TestCase):
-    """followup(supersede=True) — 조회 칸·호출·미적용 경고·어긋남 검사."""
+    """followup(supersede=True, supersede_ids=명단) — 조회 칸·호출·미적용 경고·어긋남 검사."""
 
     def _sig(self, body):
         import json
@@ -195,7 +208,7 @@ class FollowupSupersedeTest(unittest.TestCase):
         body = json.loads(sig["raw_json"])["fda483_body_full"]
         return [{"finding_id": f"x-{t}", "finding_text": t} for t in body.split("|")]
 
-    def _run(self, supersede_fn, dry_run=False):
+    def _run(self, supersede_fn, dry_run=False, ids=("old",)):
         live = [_row("old", "Specifically, blob"), _row("n1", "1. A Specifically, blob")]
         selects = []
 
@@ -205,8 +218,8 @@ class FollowupSupersedeTest(unittest.TestCase):
         return rbf.followup("https://x.supabase.co", "k",
                             [(self._sig("Specifically, blob"), self._sig("1. A Specifically, blob"))], dry_run=dry_run,
                             get_rows=get_rows, append_fn=lambda *a: (0, 0, False, []),
-                            extract=self._extract, supersede=True, supersede_fn=supersede_fn,
-                            changed_by="t")[0], selects
+                            extract=self._extract, supersede=True, supersede_ids=ids,
+                            supersede_fn=supersede_fn, changed_by="t")[0], selects
 
     def test_calls_rpc_with_items_and_counts(self):
         calls = []
@@ -220,6 +233,17 @@ class FollowupSupersedeTest(unittest.TestCase):
         self.assertEqual([it["finding_id"] for it in calls[0][0]], ["old"])
         self.assertEqual((summary["supersede_due"], summary["superseded"]), (1, 1))
         self.assertEqual(rbf.unresolved(summary), [])
+
+    def test_without_a_list_candidates_are_counted_but_never_hidden(self):
+        summary, _ = self._run(lambda *a: self.fail("명단 없이 숨기지 않는다"), ids=())
+        self.assertEqual((summary["supersede_due"], summary["superseded"]), (1, 0))
+        self.assertEqual([t["finding_id"] for t in summary["supersede_review"]], ["old"])
+        self.assertEqual(rbf.unresolved(summary), [])
+
+    def test_one_unknown_id_stops_the_whole_list(self):
+        summary, _ = self._run(lambda *a: self.fail("명단이 하나라도 틀리면 아무것도 숨기지 않는다"), ids=("old", "other"))
+        self.assertEqual(summary["supersede_refused"], ["other"])
+        self.assertTrue(any(r.startswith("supersede_refused") for r in rbf.unresolved(summary)))
 
     def test_dry_run_counts_without_calling(self):
         summary, _ = self._run(lambda *a: self.fail("dry-run 은 숨기지 않는다"), dry_run=True)

@@ -26,6 +26,7 @@ CLI:
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime as _dt
 import json
 import os
@@ -219,6 +220,47 @@ def anomaly_lines(anom: "dict[str, Any] | None", d: str) -> "list[str]":
     return out
 
 
+def excluded_days(anom: "dict[str, Any] | None") -> "dict[str, Any]":
+    """139 날짜 규칙이 통째로 뺀 날 → 원래 방문 수."""
+    days = anom.get("excluded_days") if isinstance(anom, dict) else None
+    return {str(x.get("date")): x.get("visits") for x in days or [] if isinstance(x, dict)}
+
+
+def fix_overlap(p: "dict[str, Any]") -> "dict[str, Any]":
+    """_clean 보기가 같은 봇을 두 번 뺀 날을 되돌린 사본(관리 화면 admin.js rumFixOverlap 과 같은 규칙).
+
+    rum_daily_clean 은 급증 경로 초과분과 급증 나라 초과분을 더해서 뺀다. 한 나라 봇이 한 경로를 훑으면
+    둘은 같은 방문이다(그래서 직접 방문이 방문보다 컸다, 12-26). 겹친 만큼(작은 쪽)을 더한다.
+    DB 가 큰 쪽만 빼면(`excess_merge` = "max") 손대지 않는다."""
+    anom = p.get("rum_anomalies")
+    if not isinstance(anom, dict) or anom.get("excess_merge") == "max":
+        return p
+    sums: "dict[str, dict[str, int]]" = {"capped_paths": {}, "capped_countries": {}}
+    for key, by in sums.items():
+        for x in anom.get(key) or []:
+            if isinstance(x, dict):
+                by[str(x.get("date"))] = by.get(str(x.get("date")), 0) + int(x.get("excess") or 0)
+    twice = {d: min(v, sums["capped_countries"][d]) for d, v in sums["capped_paths"].items()
+             if d in sums["capped_countries"]}
+    if not twice:
+        return p
+    p = copy.deepcopy(p)
+    g = p.get("growth") or {}
+    for r in g.get("trend_14d") or []:
+        for k in ("visits", "page_views"):
+            if r.get("date") in twice and r.get(k) is not None:
+                r[k] = int(r[k]) + twice[r["date"]]
+    day = g.get("day") or {}
+    add = twice.get(str(p.get("report_date") or g.get("report_date") or ""), 0)
+    # 국가합·기기합으로 잰 best_visits 는 경로 초과분을 빼지 않았다 — 총합표로 잰 값만 되돌린다.
+    if day.get("best_visits") is not None and day.get("best_visits_source", "totals") == "totals":
+        day["best_visits"] = int(day["best_visits"]) + add
+    for wk in (g.get("week_compare") or {}).values():
+        if isinstance(wk, dict) and wk.get("visits") is not None and wk.get("start") and wk.get("end"):
+            wk["visits"] = int(wk["visits"]) + sum(v for d, v in twice.items() if wk["start"] <= d <= wk["end"])
+    return p
+
+
 def foreign_skew(countries_day: "list[dict[str, Any]]", day_visits: Any) -> "dict[str, Any] | None":
     """한국 외 한 나라가 하루 방문의 FOREIGN_SHARE 이상이면 그 나라를 돌려준다."""
     try:
@@ -319,6 +361,7 @@ def lang_view(sv: "dict[str, Any]", by_lang: "dict[str, Any] | None") -> "dict[s
 
 
 def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) -> str:
+    p = fix_overlap(p)
     g = p.get("growth") or {}
     s = p.get("search") or {}
     mail = p.get("mail") or {}
@@ -343,6 +386,7 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     skew = foreign_skew((g.get("countries") or {}).get("day"), best)
     dq = g.get("data_quality") or {}
 
+    bot_days = excluded_days(p.get("rum_anomalies"))
     warn = anomaly_lines(p.get("rum_anomalies"), d)
     if d in spikes:
         warn.append(f"⚠ {d} 방문 급증(평소의 {SPIKE_RATIO}배 이상) — 봇·스크래핑 의심, 성장으로 읽지 않음")
@@ -356,7 +400,11 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     gweek = (s.get("week_compare") or {}).get("this_week") or {}
     out: "list[str]" = []
     out.append(f"# 📈 GRM 성장 일보 — {d}({weekday(d)})\n\n")
-    summary = (f"방문 **{n(best)}**({precision(si)}) · 검색 유입 {n(search_visits(refs.get('day')))} · "
+    visits_now = (f"방문 자동 접속으로 제외(원래 {n(bot_days[d])})" if d in bot_days
+                  else f"방문 **{n(best)}**({precision(si)})")
+    # 제외일의 유입 행은 _clean 보기에 없다 — 0 이 아니라 모르는 값이다.
+    search_now = None if d in bot_days else search_visits(refs.get("day"))
+    summary = (f"{visits_now} · 검색 유입 {n(search_now)} · "
                f"구독 신청 {n(fday.get('submits'))} · 구독자 **{n(sv['total'])}**"
                f"({signed(sv['d_prev'])}, 7일 {signed(sv['d_7d'])}) · "
                f"영문 구독자 **{n(lv['en'])}**({signed(lv['en_d_prev'])}) · 구독자 합계 **{n(lv['total'])}** · "
@@ -364,15 +412,16 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     out.append(("  \n".join(warn) + "  \n" if warn else "") + summary + "\n\n")
 
     # 1. 이어 보기
-    wk_note = ""
+    week_bots = [x for x in missing_dates(trend, d, 7) if x in bot_days]
+    wk_note = f" (자동 접속으로 {len(week_bots)}일 제외)" if week_bots else ""
     if wk["excluded"]:
-        wk_note = f" (급증일 {', '.join(wk['excluded'])} 제외 · 포함 시 {n(wk['total'])})"
+        wk_note += f" (급증일 {', '.join(wk['excluded'])} 제외 · 포함 시 {n(wk['total'])})"
     week_visits_clean = wk["clean"]
     out.append("## 1. 방문에서 메일 클릭까지\n\n")
     rows = [
-        ["방문", n(best), f"{n(week_visits_clean)}{wk_note}",
+        ["방문", f"자동 접속으로 제외(원래 {n(bot_days[d])})" if d in bot_days else n(best), f"{n(week_visits_clean)}{wk_note}",
          f"Cloudflare RUM(봇 제외·운영자 제외), {precision(si)}"],
-        ["검색으로 들어온 방문", n(search_visits(refs.get("day"))), n(search_visits(refs.get("this_week"))),
+        ["검색으로 들어온 방문", n(search_now), n(search_visits(refs.get("this_week"))),
          "RUM 유입 경로 중 구글·네이버·기타 검색"],
         ["└ 구글 검색 클릭", f"{n(gday.get('clicks'))} (노출 {n(gday.get('impressions'))}, {s.get('report_date') or '—'})",
          f"{n(gweek.get('clicks'))} (노출 {n(gweek.get('impressions'))})",
@@ -387,7 +436,8 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
         ["최근 주간 메일 클릭", f"{n(clicks)} / 수신 {n((w or {}).get('delivered'))}",
          "—", f"{click_basis} · {(w or {}).get('sent_at_kst') or '—'} 발송"],
         ["방문 → 신청 전환", pct(fday.get("submits"), best),
-         pct(funnel.get("this_week_submits"), week_visits_clean), "신청 ÷ 방문(7일은 급증일 제외 방문)"],
+         pct(funnel.get("this_week_submits"), week_visits_clean), "신청 ÷ 방문(7일은 급증일 제외 방문)"
+         + (" — 제외일 신청은 분자에 남아 있어 실제보다 높게 나온다" if week_bots else "")],
     ]
     if inline:
         # [161] 본문 칸 제출 — 077 차분(밴드·배너)과 원천이 달라 합치지 않고 바로 아래 한 줄로 둔다.
@@ -402,16 +452,13 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     # 2. 14일 흐름
     out.append("\n## 2. 방문 14일 흐름\n\n")
     # 139 _clean 보기는 급증일 행을 지운다 — 그 날은 '미집계'가 아니라 '급증 제외'다(수집은 됐다).
-    anom = p.get("rum_anomalies")
-    bot_days = {str(x.get("date")) for x in ((anom or {}).get("excluded_days") or [])
-                if isinstance(anom, dict) and isinstance(x, dict)}
     gaps = missing_dates(trend, d)
     miss = [x for x in gaps if x not in bot_days]
     trows = []
     for r in sorted(trend + [{"date": x, "missing": True} for x in gaps], key=lambda r: r["date"]):
         label = f"{r['date'][5:]}({r.get('weekday') or weekday(r['date'])})"
         if r.get("missing"):
-            trows.append([label, "급증 제외" if r["date"] in bot_days else "미집계", "—"])
+            trows.append([label, f"급증 제외(원래 {n(bot_days[r['date']])})" if r["date"] in bot_days else "미집계", "—"])
             continue
         mark = " ⚠급증" if r["date"] in spikes else ""
         v = n(r.get("visits"))
@@ -422,7 +469,8 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     wc = g.get("week_compare") or {}
     tw, pw = wc.get("this_week") or {}, wc.get("prev_week") or {}
     out.append(f"\n이번 7일 {n(tw.get('visits'))} vs 직전 7일 {n(pw.get('visits'))}"
-               + (f" — 급증일을 빼면 이번 7일 {n(week_visits_clean)}" if wk["excluded"] else "") + ".\n")
+               + (f" — 급증일을 빼면 이번 7일 {n(week_visits_clean)}" if wk["excluded"] else "")
+               + (f" — 이번 7일은 자동 접속으로 {len(week_bots)}일 제외" if week_bots else "") + ".\n")
     sw = same_weekday_compare(trend, d, spikes)
     line = (f"같은 요일끼리({sw['pairs']}쌍): 이번 {n(sw['this'])} vs 직전 {n(sw['prev'])}"
             f" ({change(sw['this'], sw['prev'])})")
@@ -444,7 +492,7 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     # 3. 어디서 왔나 · 상위 페이지
     out.append("\n## 3. 어디서 왔나 · 많이 본 페이지\n\n")
     out.append(table(["유입 묶음", "어제", "최근 7일"],
-                     _merge_groups(refs.get("day") or [], refs.get("this_week") or [])))
+                     _merge_groups(None if d in bot_days else refs.get("day") or [], refs.get("this_week") or [])))
     out.append("\n")
     prow = [[f"`{x.get('path')}`", x.get("zone") or "", n(x.get("visits"))] for x in (pages.get("day") or [])[:5]]
     out.append("어제 상위 페이지\n\n" + table(["경로", "구역", "방문"], prow))
@@ -492,14 +540,14 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     return "".join(out)
 
 
-def _merge_groups(day: "list[dict[str, Any]]", week: "list[dict[str, Any]]") -> "list[list[str]]":
+def _merge_groups(day: "list[dict[str, Any]] | None", week: "list[dict[str, Any]]") -> "list[list[str]]":
     label = {"direct": "직접(주소창·북마크)", "google": "구글", "naver": "네이버", "other_search": "기타 검색",
              "ai": "AI 검색", "newsletter": "뉴스레터", "teams": "Teams", "linkedin": "링크드인", "other": "기타"}
-    dmap = {x.get("group"): x.get("visits") for x in day}
+    dmap = {x.get("group"): x.get("visits") for x in day or []}
     rows = []
     for x in week:
         grp = x.get("group")
-        rows.append([label.get(grp, grp), n(dmap.get(grp, 0)), n(x.get("visits"))])
+        rows.append([label.get(grp, grp), n(None if day is None else dmap.get(grp, 0)), n(x.get("visits"))])
     return rows
 
 

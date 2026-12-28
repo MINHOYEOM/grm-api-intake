@@ -61,7 +61,8 @@ class PhraseAndTermTest(unittest.TestCase):
         for text, label in [("품질 관리가 문제라는 신호다.", "신호다"),
                             ("일반적으로 설비 손상과 연관될 수 있다.", "일반적으로"),
                             ("원문 확인이 필요하다.", "원문 확인"),
-                            ("우리 현장을 확인할 차례다.", "차례다")]:
+                            ("우리 현장을 확인할 차례다.", "차례다"),
+                            ("적합 여부를 확인하도록 답했다(검색 확인).", "검색 확인")]:
             self.assertTrue(any(label in l for l in self._lines(implication=text)), text)
 
     def test_raw_values(self):
@@ -118,6 +119,32 @@ class AssemblerWiringTest(unittest.TestCase):
         self.assertTrue(text.startswith("[style-lint] 맺음 반복 100%"))
         self.assertIn("\n- ", text)
         self.assertTrue(text.endswith("\n"))
+
+
+class ReaderWordsOnPublicPagesTest(unittest.TestCase):
+    """[2026-12-28] 공개 화면·발행본에 작업 표시와 화면에 없는 표시 이름이 남지 않는다."""
+
+    def test_published_cards_have_no_search_marker(self):
+        found = []
+        for path in sorted((ROOT / "web" / "data" / "briefs").glob("brief_web_*.json")):
+            if path.stem == "brief_web_2026_12_28":     # 28일호 정정 묶음이 따로 고친다
+                continue
+            text = path.read_text(encoding="utf-8")
+            found += [f"{path.name}: {w}" for w in ("검색 확인)", "confirmed by search") if w in text]
+        self.assertEqual(found, [])
+
+    def test_guide_describes_what_the_card_shows(self):
+        """카드 머리글은 기관·문서 종류·제품군이다 — 등급 표시는 브리프 목록·검색에만 있다."""
+        ko = (ROOT / "web" / "data" / "guide_content.md").read_text(encoding="utf-8")
+        en = (ROOT / "web" / "data" / "guide_content_en.md").read_text(encoding="utf-8")
+        self.assertIn("**머리글**: 발행 기관·문서 종류·제품군", ko)
+        self.assertIn("**Header line**: issuing authority, document type and product group", en)
+        for word in ("**배지**", "Signal T", "**Badges**"):
+            self.assertNotIn(word, ko + en)
+        js = (ROOT / "web" / "assets" / "archive.js").read_text(encoding="utf-8")
+        self.assertIn('_t("우선순위 T{n}"', js)
+        self.assertIn('_t("근거 수준 {level}"', js)
+        self.assertNotIn("Signal T", js)
 
 
 if __name__ == "__main__":

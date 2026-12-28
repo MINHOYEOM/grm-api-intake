@@ -13,6 +13,7 @@ import collect_fda_import_alert as ia
 import findings_extractors
 import findings_store
 import grm_findings as gf
+import grm_handoff as gh
 import grm_queue as gq
 import import_alert_candidates as iac
 from findings_supabase_append import SupabaseRawSignalAppendResult
@@ -139,6 +140,53 @@ class CardTest(unittest.TestCase):
 
     def test_regulator_is_fda(self):
         self.assertEqual(cs._regulator(iac.SOURCE_FDA_IMPORT_ALERT), "FDA")
+
+
+class SameFirmTwoNamesTest(unittest.TestCase):
+    """2026-12-16 실측: Pouch Alliance BV(Wormer)와 POUCH ALLIANCE B.V.(Alkmaar)가 카드 두 장으로 나왔다."""
+
+    def _row(self, firm, address, *, scope=("Microdot Glucose Gel Tube",), country="NETHERLANDS",
+             day="2026-12-16", alert="66-41"):
+        doc = iac.document_id(alert, ia.firm_key(alert, country, firm), day)
+        raw = {"alert_no": alert, "firm": firm, "country": country, "listed_on": day, "product_scope": list(scope),
+               "import_alert_charge": _CHARGE + ".", "sites": [{"address": address, "listed_on": day}],
+               "other_listed_sites": [], "listing_notes": [], "related_records": []}
+        return {"source": iac.SOURCE_FDA_IMPORT_ALERT, "document_id": doc, "date": day, "firm": firm,
+                "headline": f"{firm} — FDA Import Alert {alert}", "type_or_class": iac.TYPE_OR_CLASS, "body": _CHARGE,
+                "signal_tier": "Tier 2", "language": "EN", "evidence_candidate": "A", "raw": raw, "raw_fetch_ok": True}
+
+    def _live(self, *rows):
+        return [c for c in gh.build_cards(list(rows)) if not c.merged_into]
+
+    def test_two_spellings_become_one_card_with_both_sites(self):
+        rows = [self._row("POUCH ALLIANCE B.V.", "Egelskoog 9, Alkmaar"),
+                self._row("Pouch Alliance BV", "Eendrachtstraat 1, Wormer")]
+        self.assertNotEqual(rows[0]["document_id"], rows[1]["document_id"])
+        for order in (rows, rows[::-1]):
+            (rep,) = self._live(*order)
+            self.assertIn("POUCHALLIANCE-2026-12-16", rep.card_id)
+            site = rep.prose_input["w2_facts"]["소재지"]
+            self.assertIn("Alkmaar", site)
+            self.assertIn("Wormer", site)
+            self.assertEqual(len(rep.prose_input["sites"]), 2)
+        brief = gh.build_web_brief_payload_v2(rows, dt.date(2026, 12, 28), 7)
+        (card,) = brief["cards"]
+        self.assertIn("Alkmaar", next(f["value"] for f in card["facts"] if f["label"] == "소재지"))
+        payload = gh.build_routine_handoff_payload_v2(rows, dt.date(2026, 12, 28), 7, _NOW)
+        self.assertEqual([r.get("merged_into") for r in payload["rows"]], [rep.card_id, None])
+
+    def test_anything_else_different_stays_apart(self):
+        base = self._row("Pouch Alliance BV", "A")
+        for other in (self._row("Pouch Alliances B.V.", "B"),
+                      self._row("Pouch Alliance B.V.", "B", scope=("Other Gel",)),
+                      self._row("Pouch Alliance B.V.", "B", country="BELGIUM"),
+                      self._row("Pouch Alliance B.V.", "B", day="2026-12-17"),
+                      self._row("Pouch Alliance B.V.", "B", alert="66-40")):
+            self.assertEqual(len(self._live(base, other)), 2, other["document_id"])
+
+    def test_unknown_scope_is_not_merged(self):
+        self.assertEqual(len(self._live(self._row("Pouch Alliance BV", "A", scope=()),
+                                        self._row("Pouch Alliance B.V.", "B", scope=()))), 2)
 
 
 class QueueStateTest(unittest.TestCase):

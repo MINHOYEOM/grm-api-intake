@@ -303,6 +303,8 @@ class RunBackfillExecuteTest(unittest.TestCase):
                          return_value=[fda_483, wl]), \
              mock.patch("findings_supabase_backfill.fetch_existing_finding_raw_ids",
                          return_value=set()), \
+             mock.patch("findings_supabase_backfill._get_page",       # 저장된 같은 글 조회 — 없음
+                         return_value=(200, [], {}, "")), \
              mock.patch("findings_supabase_append.requests.post",
                          side_effect=[raw_resp_fda, raw_resp_wl]) as post:
             report = backfill.run_backfill(_BASE_URL, _SERVICE_KEY, dry_run=False)

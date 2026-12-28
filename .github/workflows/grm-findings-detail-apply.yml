@@ -5,11 +5,14 @@ name: GRM Findings Detail Apply (483 구체 내용)
 # 번역은 세션(구독 경로)에서 이미 끝나 JSON 으로 고정돼 온다 — 이 워크플로에 LLM 은 없다.
 # git 쓰기 없음. 이번 push 로 추가·변경된 배치 파일만 적용한다(쌓인 배치를 매번 다시 쓰지 않게).
 # 수동 실행(workflow_dispatch)은 폴더 전체를 다시 적용한다(멱등).
+# [2026-12-27] translations/detail_edit/ = 이름만 가리기·상세 칸 비우기(findings_detail_edit.py). 옛 번역 배치를 다시
+# 적용하면 가린 이름이 되살아나므로, 배치 적용 뒤에 그 폴더 전체를 늘 다시 맞춘다(이미 맞으면 읽기만 한다).
 on:
   push:
     branches: [main]
     paths:
       - 'translations/detail_outbox/**'
+      - 'translations/detail_edit/**'
   workflow_dispatch: {}
 
 permissions:
@@ -18,10 +21,19 @@ permissions:
 concurrency:
   group: findings-detail-apply
   cancel-in-progress: false
+  # [12-26] 앞 실행이 grm-db-heavy 차례를 기다리는 동안 push 가 두 번 더 오면 기본값은 가운데 push 의 실행을
+  # 취소한다 — 그 push 의 배치가 조용히 빠질 수 있어 모두 줄 세운다.
+  queue: max
 
 jobs:
   apply:
     name: Apply 483 detail outbox → Supabase
+    # [12-26 운영 DB 멈춤] 큰 적용과 무거운 갱신은 한 번에 하나만 돈다(목록·이유는 tests/test_db_heavy_queue.py).
+    # queue: max = 대기 실행을 취소하지 않고 줄 세운다(기본값은 대기 1건만 남기고 나머지를 취소한다).
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 120  # 11-11: 수동 전체 재적용(폴더 전체 약 1만 건)이 30분을 넘겨 두 번 취소됐다
     steps:
@@ -59,6 +71,13 @@ jobs:
             python findings_detail_apply.py --output detail_apply_report.json
           fi
 
+      - name: Apply narrow detail edits (names masked, form-only cells cleared)
+        if: ${{ !cancelled() }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python findings_detail_edit.py --output detail_edit_report.json
+
       - name: Write step summary
         if: always()
         run: |
@@ -70,5 +89,10 @@ jobs:
               echo '```'
             else
               echo "리포트 없음 — 자격 증명 또는 실행 실패를 확인하세요."
+            fi
+            if [ -f detail_edit_report.json ]; then
+              echo '```json'
+              head -c 6000 detail_edit_report.json
+              echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

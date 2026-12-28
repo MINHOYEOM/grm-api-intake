@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "web"))
 
 import clause_text_page  # noqa: E402
 from watchlist_notify_service import (  # noqa: E402
-    DISCLOSURE_EN, DISCLOSURE_KO, _WRAP, _headers, _request_with_retry, mask_email,
+    DISCLOSURE_EN, DISCLOSURE_KO, _WRAP, _headers, _request_with_retry, crash_note,
 )
 
 PUBLISHED_WINDOW_DAYS = 21
@@ -318,7 +318,7 @@ def run(cfg: Config, *, send: bool, today: "date | None" = None,
             if mail is None:
                 continue
             if not send:
-                row.setdefault("would_send", []).append(mask_email(r.email))
+                row["would_send"] = row.get("would_send", 0) + 1
                 continue
             if budget <= 0:
                 report["errors"].append("send_cap_reached")
@@ -365,7 +365,11 @@ def main(argv: "list[str] | None" = None) -> int:
                  sender_name=_env("GRM_NEWSLETTER_SENDER_NAME", "GRM Solutions Brief"),
                  sender_email=_env("GRM_NEWSLETTER_SENDER_EMAIL"),
                  site_base_url=_env("GRM_SITE_BASE_URL", SITE_BASE_URL_DEFAULT), list_ids=ids)
-    report = run(cfg, send=args.send)
+    try:
+        report = run(cfg, send=args.send)
+    except Exception as exc:
+        print(crash_note(exc), file=sys.stderr)
+        return 1
     text = json.dumps(report, ensure_ascii=False, indent=2)
     print(text)
     if args.output:

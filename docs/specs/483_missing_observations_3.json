@@ -1,0 +1,566 @@
+{
+ "schema": "grm-483-missing-observations/v1",
+ "documents": [
+  {
+   "document_id": "fda483-196715",
+   "cut": [],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "Personnel monitoring is inadequate.",
+     "detail": "Specifically, following Grade A critical RABS setup operations, [redacted] for the introduction of packaged and bagged sterile components into the filling line prior to RABS [redacted] sanitization, air operators are not monitored via finger dab plates for those Grade A operations in Sterile [redacted] and Sterile [redacted].",
+     "finding_id": "finding-5f6fe204be8fd4c76c0f8875"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-196546",
+   "cut": [],
+   "add": [
+    {
+     "number": "3",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+     "detail": "The environmental monitoring (EM) program for vial Line [redacted] during aseptic filling operations of [redacted] Injection USP is not adequately designed to assess environmental conditions under routine and worst-case manufacturing scenarios. For example, A. There is a failure to establish and follow an adequate environmental monitoring program that includes all critical product-contact and aseptic processing locations. Specifically, your Risk Assessment Report AR-003-14/07, titled “Monitoreo Ambiental de Planta Farmacéutica Linea [redacted]” approved on April 1, 2026, is inadequate. The risk assessment does not identify or include the [redacted] of vial Line [redacted] as part of the EM program. The [redacted] represent a critical product-contact surface within the Grade A aseptic processing zone. However, there is no documented evidence that demonstrates that these components are monitored for microbiological contamination or evaluated as part of the EM sampling plan. B. Environmental monitoring (EM) is not performed during process interventions involving [redacted] RABS [redacted] on Vial Line [redacted]. The current practice is to remove the settle plates from the aseptic core (Grade A) area immediately after [redacted] RABS [redacted], and prior to performing non-routine process interventions. As a result, environmental conditions are not monitored during activities that may disrupt unidirectional airflow and compromise Grade A aseptic conditions. Therefore, the firm’s Quality Unit is unable to assess the impact of these interventions on the aseptic environment or detect potential contamination events. C. Failure to establish an environmental monitoring program that is representative of routine aseptic processing conditions. Active air monitoring is not representative of routine commercial operations. The monitoring is conducted for approximately [redacted], during filling set-up activities (e.g., volume adjustment); however, this duration does not reflect the actual conditions during commercial filling operations of [redacted] Injection USP, which typically range from approximately [redacted]. The limited duration of monitoring does not provide assurance that environmental conditions are adequately controlled throughout the full duration of aseptic processing. D. Your Quality Unit does not perform environmental monitoring (EM) during vial Line [redacted] assembly activities. For example, no settle plates or active air sampling are performed during these activities. However, filling line assembly represents a critical intervention within the Grade A aseptic processing area where sterile product-contact components are exposed. The absence of EM during these activities does not provide assurance that potential contamination events are detected during these interventions. E. Your environmental monitoring (EM) program does not include routine microbiological monitoring of high-traffic and frequently handled equipment located within Filling Room [redacted] (Line [redacted]) which is used for aseptic filling operations of [redacted] Injection USP. Examples of surfaces and areas not included in the EM program include the control panel of the filling line (Grade A air supply) area and the [redacted] located within the filling room (e.g., vial transfer and [redacted] Grade A areas where vials are exposed. Your Quality Unit has not established procedures to monitor or assess the microbiological state of these surfaces, nor has it developed a risk-based assessment to scientifically justify their exclusion from the EM program.",
+     "finding_id": "finding-7728dd8054e814957ff31cf9"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-196514",
+   "cut": [
+    {
+     "number": "14",
+     "deficiency_md5": "dbbfd1fa720e446ff88b7634ae36757c",
+     "detail_before": "Employees engaged in the processing, packing of a drug product lack the training and experience required to perform their assigned functions. Specifically, there are no assurances that the final products 100% visual inspections and the Quality Assurance (QA) AQL personnel are adequately trained. For example: A. After the 100% final containers, visual inspections of product batches by manufacturing and AQL personnel, there have been several instances that additional defective vials were culled out during the product license holder SS 100% visual inspection. For example, i. See Observation #5 above. ii. Per Deviation Report #23747 dated October 24, 2016, 10 vials with glass particles were found during additional 100% visual inspections by the license holder. B. After the 100% final containers, visual inspections of product batches by manufacturing personnel, there have been several instances that additional defective vials were culled during the AQL inspections. For example, i. Per Deviation Report #28105 dated December 01, 2017, after the 100% vials inspection, 137 additional vials with glass particulates were observed and culled out during the AQL inspection. C. The actual drug product container defects that were culled out during the visual inspections of the drug product batches including lyophilized products are not used in the training of the 100% vial inspection, AQL and in the qualifications of vial inspection personnel. Defective drug product containers that are created by the production unit are used. 8. Results of inspection of packaging and labeled product vials are not adequately documented in the batch production records. Specifically, A. Documentation of production vials reconciliation in the batch record is inadequate. The “Reconciliation” portion of Aplisol finished/packaging batch #318159 dated April 25, 2018, Batch Record Form 927.7 (1/6/2009) indicated percent Contro! Limit of plus/minus o [redacted] % for labeled vials increase or decrease in final product labeled and packaged vials. As such, the above Aplisol batch #318159 containing [redacted] product vials after the vials visual inspection can have up to Aplisol product vials missing or increase b [redacted] product vials at the end of the labeling operation without an investigation. The batch had 10 missing vials that were not accounted for and the batch was released without any deviation or investigation into the missing vials. B. The vial defects noted during the 100% re-inspection of a product batch are not accumulative, are not evaluated and are not included in the final determination of the re-inspected batch for release. oo C. The currently used [redacted] Software that replaced the un-validated [redacted] Excel Spreadsheet Program used for visual inspection Upper Control Limits (UCL) on final product prior to release cited during the inspection of 2014 has not been adequately validated for its UCL cGMP application. Furthermore, the [redacted] Software calculations of upper control limits performed on 100% re-inspected final product batch prior to release is based on the initial/first 100% visual inspection results. The calculation does not include the additional defective vials that are culled out during the 100% and AQL re-inspection of the batch. 9. Inspection of the filling, packaging, labeling facilities immediately before use is inadequate to assure that all drug products have been removed from previous operations. Specifically, the documentation of packaging and labeling line clearances in the batch records are deficient in that, the specific areas of the vials inspection, labeling and packaging machines that are inspected by the Production Unit are not documented in the batch record. Furthermore, the inspected areas of the machines by the Production Unit are not documented and verified in the batch record by the Quality Unit. Only the signatures of th [redacted], production personnel that conducted the line clearance inspection are documented. 10. Access to the storage area for labels and labeling materials is not limited to authorized personnel. Specifically, during the inspection of the warehouse on August 06, 2018, storage shelves of the warehouse assigned to the storage of drug product labels and labeling materials were not adequately protected and secured to prevent unauthorized access to the drug product labels and labeling materials. 11. Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to the receipt, identification, storage, and withholding from use of components, drug product containers, closures, pending sampling, testing, or examination by the quality control unit before release for manufacturing or packaging. Specifically, on August 06, 2018, it was observed that there is a lack of adequate segregation of the incoming, outgoing of manufacturing products, components, and maintenance equipment in the Receipt of Goods Warehouse. 12. Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product. Specifically, There are no hold times validation for the [redacted]. assigned to the [redacted] and [redacted]. assigned to the [redacted] used in the manufacture of Aplisol, [redacted] and [redacted] Solution for [redacted] Furthermore, the hold time of [redacted] —°: validation of Phenol Solution used in the manufacture of Aplisol is inadequate. There are no documentation of conductivity and bioburden acceptance limits. 13. Procedures for the preparation of master production and control records are not described in a written procedure. Specifically, The “In-process container/closure check” form which is used to document in-process visual inspections of container/closures after capping is not controlled in that operators may print blank versions of this form at will and there is no process in place to reconcile these forms.",
+     "detail_after": ""
+    }
+   ],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+     "detail": "Specifically, A. As observed during the setup for the aseptic filling of [redacted] Batch [redacted] on Line [redacted] no environmental monitoring of any kind was performed for the aseptic connections performed during setup. As per Document Number PAR-ROC-SOP00334 Revision 44 contact plates need to be exposed at the end of setup operations in Grade A and Grade B areas and setup completion is considered to be the point in which all product contact parts have been assembled and affixed to the filling line. The contact plates were reportedly exposed prior to the aseptic connection. B. As per Document Number PAR-ROC-SOP-00339 Revision 10 and Document Number PAR-ROC-SOP-0034 Revision 44 settle plates are not required to be exposed continuously during aseptic operations. The settle plates are only exposed for [redacted] per [redacted] during setup or filling for all filling lines at the firm. C. Environmental monitoring sample and personnel monitoring sample plates are routinely incubated in closed sterile [redacted]. The impact of this incubation practice on the growth of microorganisms has not been evaluated. D. As per Document Number PAR-ROC-SOP-00334 Revision 44 nonviable particulate monitoring is conducted at only [redacted] (near the [redacted]) for all commercial filling lines at the firm. E. As per Document Number PAR-ROC-SOP-00334 Revision 44 the nonviable particulate monitoring probe related to the lyophilizer located in Building, Room [redacted] is placed [redacted] the lyophilizer door; not in proximity to the working area where manual drug product lyophilizer loading activities are conducted. F. As per Document Number PAR-ROC-SOP-00334 Revision 44 the nonviable particulate monitoring probes related to the [redacted] located in Building [redacted] Room [redacted] are placed [redacted] doors; not in proximity to the working area where manual [redacted] activities are conducted. In addition to drug products, the PPD Drug Substance (API) used in Aplisol is [redacted] in this area ([redacted]).",
+     "finding_id": "finding-7ae1263645325c0689954d00"
+    },
+    {
+     "number": "2",
+     "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic process.",
+     "detail": "Specifically, There is a lack of assurance that all integral vials were incubated for Process Simulation Batch [redacted] which is the most recent simulation of the current [redacted] aseptic filling process. As documented on page 29 of the Sterile Fill batch record [redacted] integral vials were theoretically filled however only [redacted] vials were present during an actual manual count of the vials.",
+     "finding_id": "finding-950882bddbfa56e806ea568c"
+    },
+    {
+     "number": "3",
+     "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established or followed.",
+     "detail": "Specifically, A. During the setup for the aseptic filling of [redacted] Batch [redacted] open product contact tubing was exposed to the Grade B area of the Line filling room. B. During the aseptic filling of Coly-Mycin M Batch [redacted] on Line [redacted] the following was observed: i. The trays and frames used hold the partially stoppered vials that are manually placed into the [redacted] were being stored in the Grade B area of the filling room. The frames are placed into the lyophilizer during lyophilization of this product. These trays and frames are not monitored on a batch specific basis. ii. A container reportedly containing Sterile Water for Injection (SWFI) was observed to be stored in the Grade B area of the filling room. An operator was observed to remove a portion of the water using a syringe in the Grade B area and then apply water from the syringe to the [redacted] which is located in the Grade A area of the filling line. As per the written procedure governing this practice (Document Number PAR-ROC-SOP-00190 Revision 59) the bottle containing the SWFI should have been discarded if it was brought out of the Grade A area after opening. C. Aseptic filling interventions are not documented during routine filling operations for any drug products filled by the firm. D. No time limit has been established for the amount of time aseptic filling operators may be present in a filling room before a change of gowning is required.",
+     "finding_id": "finding-acc3d15a64c5e0d57435d34a"
+    },
+    {
+     "number": "4",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+     "detail": "Specifically, A. As per Document Number PAR-ROC-SOP-00190 Revision 59 Water for Injection that is used to wipe surfaces in Grade A areas and for the dilution of [redacted] that is used in Grade A areas of all filling lines at the firm is not required to be sterile.",
+     "finding_id": "finding-0b54b2d8bb2b6a7cbffbb27f"
+    },
+    {
+     "number": "5",
+     "deficiency": "Written records of investigations into unexplained discrepancies do not always include the conclusions and follow-up.",
+     "detail": "Specifically, A. Per Deviation Record #17043 dated February 16, 2015, and Investigation Report #17124 dated February 25, 2015, during the inspection of [redacted] batch [redacted] on line [redacted] a vial containing an atypical foreign particle was culled out and the particle in the vial was identified as a Rove Beetle. The product license holder was informed of the insect contaminated vial and a second 100% vial inspection of batch [redacted] was conducted by the license holder staff at this site (PAR). During the license holder second 100% inspection of the batch one additional vial was culled out for the same insect defect. Furthermore, the license holder notified the firm of two (2) additional vials that were culled out during the internal 100% manual inspection of batch [redacted] that had been 100% and AQL inspected and released by PAR to the license holder. The contaminants in the two vials were identified as Campodeiform beetle larva and the other vial as containing Psocoptera (Booklice). No corrective and prevent actions were instituted and no justifications were provided, For example: i. There is no documentation that the investigation conducted included investigation and/or that corrective and preventive actions were instituted into the failure of the PAR vials washing process to remove the insects from the vials during the cleaning process. The two [redacted] product batches were rejected by the license holder and the license holder investigation noted that the insects were present in the license owner’s pre-released vial batches used in the filling of [redacted] batch [redacted] and batch [redacted] when they were received at PAR. ii. Although the firm’s 100% vial inspection and AQL inspection failed to culled out all the insects containing vials in both [redacted] batch [redacted] and [redacted] the deviation report indicated that no CAPA was necessary. There was no documentation that retaining of the 100% and AQL visual inspection personnel were conducted for the failures of the personnel to identify all of the insects contaminated vials. B. Manufacturing non-conformances corrective and preventive actions to prevent reoccurrences are not closed in a timely manner, in that some CAPAs are closed after approximately 180 days. Furthermore, corrective and preventive action SOP: PAR-ROC-SOP-00242, Revision 10, titled: CAPA Management System is inadequate, the SOP fails to include requirements to assure that CAPAs are closed in a timely manner.",
+     "finding_id": "finding-bb5395b18100d5128a9d86bf"
+    },
+    {
+     "number": "6",
+     "deficiency": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.",
+     "detail": "Specifically, A. Deviation SOP PAR-ROC-00241, Revision 28, titled: Deviation/Investigation Management, is inadequate. The definitions of products manufacturing nonconformances: “Incident Report” (IR), “Event” and “Deviation” are not adequately defined in the SOP to assure that nonconformances are evaluated, investigated and corrective and preventive actions are instituted if necessary. For example, the following nonconformances were documented as IRs and were not adequately evaluated, investigated, trended and no corrective and preventive actions instituted: i. There has been documentation of unlabeled vials found during the vial packaging process. For example, Incident Report (IR) #23157 dated September 07, 2016, was documented for a critical defect of one unlabeled vial discovered on the infeed turntable to [redacted] during packaging of Aplisol line. The firm recently received Complaint #28607 dated January 25, 2018, that an individual vial of Aplisol was received by the customer without a primary vial label, which was also reported as BPDR to the agency. The instituted CAPA into the vial with missing primary label complaint did not included evaluations of the maintenance of the electronic equipment and the training of the visual inspection personnel that per the investigation root cause, contributed to the complaint. ii. Although the firm has documentation of: chipped, cracked, chattered, fractured and severed vials that were found during the vials processing, filling, labeling and packaging operations however, these occurrences are documented as IRs/Events Only. iii. Although per Incident Report #27144 dated August 24, 2017 the firm has had 10 previous occurrences in the past 12 months of a critical defect of broken vial that was again found by Packaging on line during the Packaging of Aplisol, the occurrence was documented as IR/Event and not as deviation that would have required additional investigation and CAPA if necessary. B. PR 19702 was opened due to an initial sterility test failure for [redacted] Batch [redacted] filled on Line [redacted] on [redacted] (the contaminating organism was identified as Staphylococcus epidermidis). The investigation ultimately concluded that the sterility test failure was due to laboratory error and the initial test result was invalidated by the firm, the product was retested with passing results and released to the client who ultimately rejected the lot. Part of the justification for the invalidation of the initial sterility test was the detection of S. epidermidis from the sterility testing analysts’ hands and the [redacted] of the sterility testing [redacted]. These recoveries, along with the recovery from the initial sterility test were sent to an offsite laboratory for identification confirmation to the strain level. The strains were found to match. There is no documentation that the firm sent a recovery of S. epidermidis from a personnel monitoring sample recovered from a Line [redacted] operator on 09SEP2015 to the outside laboratory for identification confirmation to the strain level or an explanation as to why this could not be done. C. Observation 14 of the Form FDA 483 dated November 22, 2014 has not been corrected in that the current version of Document Number PAR-ROC-SOP-00170 (Revision 64) does not require the initiation of an investigation (as committed to in the response) if the funnel used in [redacted] manufacturing is not clean after the cleaning process has been performed in the [redacted].",
+     "finding_id": "finding-de91295ee256d3a85c02647d"
+    },
+    {
+     "number": "7",
+     "deficiency": "Employees engaged in the processing, packing of a drug product lack the training and experience required to perform their assigned functions.",
+     "detail": "Specifically, there are no assurances that the final products 100% visual inspections and the Quality Assurance (QA) AQL personnel are adequately trained. For example: A. After the 100% final containers, visual inspections of product batches by manufacturing and AQL personnel, there have been several instances that additional defective vials were culled out during the product license holder [redacted] 100% visual inspection. For example, i. See Observation #5 above. ii. Per Deviation Report #23747 dated October 24, 2016, 10 vials with glass particles were found during additional 100% visual inspections by the license holder. B. After the 100% final containers, visual inspections of product batches by manufacturing personnel, there have been several instances that additional defective vials were culled during the AQL inspections. For example, i. Per Deviation Report #28105 dated December 01, 2017, after the 100% vials inspection, 137 additional vials with glass particulates were observed and culled out during the AQL inspection. C. The actual drug product container defects that were culled out during the visual inspections of the drug product batches including lyophilized products are not used in the training of the 100% vial inspection, AQL and in the qualifications of vial inspection personnel. Defective drug product containers that are created by the production unit are used.",
+     "finding_id": "finding-f20c3640e0edb05e787b2802"
+    },
+    {
+     "number": "8",
+     "deficiency": "Results of inspection of packaging and labeled product vials are not adequately documented in the batch production records.",
+     "detail": "Specifically, A. Documentation of production vials reconciliation in the batch record is inadequate. The “Reconciliation” portion of Aplisol finished/packaging batch #318159 dated April 25, 2018, Batch Record Form 927.7 (1/6/2009) indicated percent Control Limit of plus/minus of [redacted]% for labeled vials increase or decrease in final product labeled and packaged vials. As such, the above Aplisol batch #318159 containing [redacted] product vials after the vials visual inspection can have up to [redacted] Aplisol product vials missing or increase by [redacted] product vials at the end of the labeling operation without an investigation. The batch had 10 missing vials that were not accounted for and the batch was released without any deviation or investigation into the missing vials. B. The vial defects noted during the 100% re-inspection of a product batch are not accumulative, are not evaluated and are not included in the final determination of the re-inspected batch for release. C. The currently used [redacted] Software that replaced the un-validated [redacted] Excel Spreadsheet Program used for visual inspection Upper Control Limits (UCL) on final product prior to release cited during the inspection of 2014 has not been adequately validated for its UCL cGMP application. Furthermore, the [redacted] Software calculations of upper control limits performed on 100% re-inspected final product batch prior to release is based on the initial/first 100% visual inspection results. The calculation does not include the additional defective vials that are culled out during the 100% and AQL re-inspection of the batch.",
+     "finding_id": "finding-c5537ee589f58febb438ee64"
+    },
+    {
+     "number": "9",
+     "deficiency": "Inspection of the filling, packaging, labeling facilities immediately before use is inadequate to assure that all drug products have been removed from previous operations.",
+     "detail": "Specifically, the documentation of packaging and labeling line clearances in the batch records are deficient in that, the specific areas of the vials inspection, labeling and packaging machines that are inspected by the Production Unit are not documented in the batch record. Furthermore, the inspected areas of the machines by the Production Unit are not documented and verified in the batch record by the Quality Unit. Only the signatures of the [redacted] production personnel that conducted the line clearance inspection are documented.",
+     "finding_id": "finding-494ac3c49a5a16910e4f707d"
+    },
+    {
+     "number": "10",
+     "deficiency": "Access to the storage area for labels and labeling materials is not limited to authorized personnel.",
+     "detail": "Specifically, during the inspection of the warehouse on August 06, 2018, storage shelves of the warehouse assigned to the storage of drug product labels and labeling materials were not adequately protected and secured to prevent unauthorized access to the drug product labels and labeling materials.",
+     "finding_id": "finding-e90235dcda466c063151c3c5"
+    },
+    {
+     "number": "11",
+     "deficiency": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to the receipt, identification, storage, and withholding from use of components, drug product containers, closures, pending sampling, testing, or examination by the quality control unit before release for manufacturing or packaging.",
+     "detail": "Specifically, on August 06, 2018, it was observed that there is a lack of adequate segregation of the incoming, outgoing of manufacturing products, components, and maintenance equipment in the Receipt of Goods Warehouse.",
+     "finding_id": "finding-0fa0bc6de6c992252a6ab721"
+    },
+    {
+     "number": "12",
+     "deficiency": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+     "detail": "Specifically, There are no hold times validation for the [redacted] assigned to the [redacted] and [redacted] assigned to the [redacted] used in the manufacture of Aplisol, [redacted] and [redacted] Solution for [redacted]. Furthermore, the hold time of [redacted] validation of Phenol Solution used in the manufacture of Aplisol is inadequate. There are no documentation of conductivity and bioburden acceptance limits.",
+     "finding_id": "finding-38f81a7f320055695a40bea4"
+    },
+    {
+     "number": "13",
+     "deficiency": "Procedures for the preparation of master production and control records are not described in a written procedure.",
+     "detail": "Specifically, The “In-process container/closure check” form which is used to document in-process visual inspections of container/closures after capping is not controlled in that operators may print blank versions of this form at will and there is no process in place to reconcile these forms.",
+     "finding_id": "finding-b09d955808761e2dfcfbf439"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-196513",
+   "cut": [
+    {
+     "number": "1",
+     "deficiency_md5": "1dcfd90e898f47beba66193e1e53688d",
+     "detail_before": "a. Deviations 03520, 03282. 01048, & 01045 describe the HEPA filter failures as having a full concentrated leak due to material/debris from the room being sucked into the air returns and transferred to the top side of the filters. No CAPAs were initiated to address the airflow conditions in Grade A and B which create material/debris. b. There were 38 HEPA filter failures from January 2019 to June 2021, and 30 ofthe failures were in the Grade A andB areas in the sterile core of Suites (lines [redacted]). An overall investigation into the failure of the HEPA filters that are within the expiry has not been performed. c. Document PAR-ROC-SOP-00013 Rev. 21 effective 23 August 2021, Test Repair and Replacement of Environmental Air and Laminar Filters is deficient in that there is no tracking and trending of the HEPA filter failures. which are managed in the(BY) system but not inGPP There were six HEPA filter failures in Grade A & B between December 2020 & June 2021. pg epee gente teenie a a ITEM 3 Hand washing facilities are not accessible. There is an absence of a hand washing station in the visitor's gowning/changing rooms located in Building [redacted]. The area is used by visitors to gown into the controlled unclassified corridor and Grade D areas, There are no additional handing stations prior to entering the Grade D areas. ee ITEM 4 Computer software used for environmental monitoring defaults to acceptance criteria. The (6) Environmental Data Collection System supplement IQ, OQ, and PQ, conducted under PAR-ROC- MVP-021 14 effective 28 December 2020, is deficient in that the software defaults to a zero (0) value for colony forming units for bacteria and mold rather than defaulting to a blank entry field. The result input section which captures environmental data from Grades A, B, C, and D for contact plates, active air samples, passive air samples and personnel monitoring automatically defaults to “0” unless the technician inputs a value. An environmental monitoring result of “zero” indicates no colony forming units in the classified area. SEE MPLO NATURE i",
+     "detail_after": ""
+    }
+   ],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established.",
+     "detail": "Specifically, a. Disinfectant Efficacy Study Protocol No. SA-2012 SUM approved 01 October 2013, conducted to qualify the disinfectants used in the aseptic manufacturing operations for Aplisol, [redacted], and [redacted] have not been adequately qualified for its intended purpose. The acceptance criteria state a 3-log reduction is required for vegetative bacteria during a predetermined time, however your study results show that the organism Pseudomonas aeruginosa (Pa) did not achieve a 3-log reduction when used with disinfectant [redacted] contact time. However, your study concluded that the [redacted] time as an efficacious sanitizer on the surfaces in the manufacturing area. b. Current written procedure PAR-ROC-SOP-00182 Rev.49 Environmental Control Sanitation describes the Sanitization agent and the frequency used to perform cleaning and sanitization of Grade A, B & C manufacturing rooms. Your procedure, which requires [redacted] to be used in all classified areas with a [redacted] minimum contact time, is not supported by the findings in the disinfectant efficacy study mentioned above. The study showed that the Pseudomonas aeruginosa failed to meet a 3-log reduction at [redacted] on the [redacted] surface. c. During a walkthrough of the manufacturing facility on 19 October 2021, a red brownish discoloration was observed in the silicone tubing which delivers [redacted] to vials in the vial washer (asset # 12321) on Filling Line [redacted]. Line [redacted] is used for aseptic filling of the drug product [redacted] and Tuberculin PPD drug substance which is used in the manufacture of Aplisol drug product. The preventative maintenance frequency is [redacted] however the task for inspection of the tubing for discoloration and roughing is not addressed in the preventative maintenance plan. The Quality Unit has not performed identification of the red-brownish discoloration and no risk assessment was performed prior to the observation made during this inspection.",
+     "finding_id": "finding-e8e2aeb6b2326101a264c399"
+    },
+    {
+     "number": "2",
+     "deficiency": "Written records of investigations into unexplained discrepancies do not always include the conclusions and follow-up.",
+     "detail": "Specifically, Reoccurring HEPA filter failures are not investigated and/or are not assigned a CAPA to prevent reoccurrence. a. Deviations 03520, 03282, 01048, & 01045 describe the HEPA filter failures as having a full concentrated leak due to material/debris from the room being sucked into the air returns and transferred to the top side of the filters. No CAPAs were initiated to address the airflow conditions in Grade A and B which create material/debris. b. There were 38 HEPA filter failures from January 2019 to June 2021, and 30 of the failures were in the Grade A and B areas in the sterile core of Suites [redacted] (lines [redacted]). An overall investigation into the failure of the HEPA filters that are within the [redacted] expiry has not been performed. c. Document PAR-ROC-SOP-00013 Rev. 21 effective 23 August 2021, Test Repair and Replacement of Environmental Air and Laminar Filters is deficient in that there is no tracking and trending of the HEPA filter failures, which are managed in the [redacted] system but not in GPP [redacted]. There were six HEPA filter failures in Grade A & B between December 2020 & June 2021.",
+     "finding_id": "finding-d9306b893bf3cc970ba62ae2"
+    },
+    {
+     "number": "3",
+     "deficiency": "Hand washing facilities are not accessible.",
+     "detail": "There is an absence of a hand washing station in the visitor's gowning/changing rooms located in Building [redacted]. The area is used by visitors to gown into the controlled unclassified corridor and Grade D areas. There are no additional handing stations prior to entering the Grade D areas.",
+     "finding_id": "finding-a3712f133e5863b5d0e21f62"
+    },
+    {
+     "number": "4",
+     "deficiency": "Computer software used for environmental monitoring defaults to acceptance criteria.",
+     "detail": "The [redacted] Environmental Data Collection System supplement IQ, OQ, and PQ, conducted under PAR-ROC-MVP-02114 effective 28 December 2020, is deficient in that the software defaults to a zero (0) value for colony forming units for bacteria and mold rather than defaulting to a blank entry field. The result input section which captures environmental data from Grades A, B, C, and D for contact plates, active air samples, passive air samples and personnel monitoring automatically defaults to “0” unless the technician inputs a value. An environmental monitoring result of “zero” indicates no colony forming units in the classified area.",
+     "finding_id": "finding-0f3083ddc2d00b04c3d1dff7"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-196259",
+   "cut": [],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "Equipment and utensils are not cleaned at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+     "detail": "Specifically, Your firm’s cleaning validation studies and cleaning procedures for non-dedicated equipment, including [redacted] equipment, are inadequate. A. On March 16, 2026, residues were observed in the [redacted] ducts of [redacted] that had been documented as cleaned and released for use. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on March 13, 2026; however, [redacted] residues were observed in the [redacted] duct. Your firm’s swab results identified multiple active pharmaceutical ingredients (APIs) from previously manufactured drug products within the [redacted] duct, including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] duct. The cleaning procedure for [redacted] does not specify to clean this area. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on March 11, 2026; however, [redacted] residues were observed in the [redacted] duct. Your firm’s swab results identified multiple APIs from previously manufactured drug products within the [redacted] duct, including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] duct. The cleaning procedure for [redacted] does not specify to clean this area. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on January 15, 2026; however, [redacted] residues were observed in the [redacted] duct. Your firm’s swab results identified multiple APIs from previously manufactured drug products within the [redacted] duct, including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] duct. The cleaning procedure for [redacted] does not specify to clean this area. [redacted] are used in the manufacture of U.S. drug products. These units were not examined during the inspection; however, the associated cleaning validation studies and cleaning procedures do not include evaluation or cleaning of [redacted] ducts. Your firm’s swab results identified multiple, different APIs in these [redacted]. B. On March 16, 2026, residues were observed in the [redacted] ducts, and chambers of [redacted] equipment that had been documented as cleaned and released for use. [redacted] non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned on December 31, 2025, and verified on January 1, 2026; however, [redacted] residues were observed within the [redacted] equipment. Your firm’s swab results identified multiple APIs from previously manufactured drug products within [redacted] including: [redacted]. This [redacted] is non-dedicated and used for commercial manufacture of the following drug products: [redacted] was documented as cleaned and verified on January 29, 2026; however, [redacted] residues were observed within the [redacted] equipment. Your firm’s swab results identified multiple APIs from previously manufactured drug products within [redacted] including: [redacted]. The cleaning validation for [redacted] does not evaluate the [redacted] ducts. The cleaning procedure for [redacted] does not specify to clean the [redacted] ducts. [redacted] equipment [redacted] are used in the manufacture of U.S. drug products. These units were not examined during the inspection; however, the associated cleaning validation studies and cleaning procedures do not include evaluation or cleaning of [redacted] ducts. Your firm’s swab results identified multiple, different APIs in these [redacted] equipment.",
+     "finding_id": "finding-4086ba4cf6d74809a7d1aa8f"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-195499",
+   "cut": [],
+   "add": [
+    {
+     "number": "3",
+     "deficiency": "There is no data to demonstrate that the potency of the [redacted] reference standard Lot [redacted] used for potency determination of [redacted] and DP has no significant change between the initial qualification performed in September 2021 and the re-qualification of the [redacted] reference standard performed in January 2022.",
+     "detail": "",
+     "finding_id": "finding-3da42f3e0cbef0f5e88ca069"
+    },
+    {
+     "number": "8",
+     "deficiency": "Equipment cleaning following preventive maintenance was not performed on the [redacted] used in [redacted] manufacturing.",
+     "detail": "As a result, [redacted] batch failed endotoxin testing.",
+     "finding_id": "finding-fe7b5695fcf76ca73450530d"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-195478",
+   "cut": [],
+   "add": [
+    {
+     "number": "2",
+     "deficiency": "Your firm does not appear to have qualified airflow effectiveness of [redacted] to address normal operating conditions, including addressing the apparent risk of [redacted].",
+     "detail": "A. Your firm’s performance qualification protocol report, [redacted], addresses the qualification of airflow dynamics with use of an [redacted] study which is captured on [redacted]. One commercial product manufactured in [redacted]; [redacted] is a sterile [redacted]. Associated with the qualification is a [redacted] showing the application of an [redacted] and the following objectionable conditions were observed in the [redacted]: i. No operators ([redacted]) were observed engaging in [redacted] operations. ii. The overall unidirectional air flow of the [redacted]/fog cannot be discerned. iii. Verification of the function of [redacted] ports was done using [redacted], but the instrument was [redacted] and not in a fashion which would provide confidence that the ports would function as intended. B. In addition, the above airflow visualization [redacted] shows the use of [redacted]. The risk of using such [redacted] has not been addressed via qualification regarding your firm’s not disassembling the [redacted] and cleaning them, and the risk of, for example, accumulation and presence of particles due to potential degradation because of repeated exposure to [redacted] or routine surface cleaning. C. Your firm’s approach to [redacted] studies and the use of [redacted], was reported to be the same for other [redacted], such as for [redacted].",
+     "finding_id": "finding-fcffe3b13e71499b6d7ee8fe"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-195409",
+   "cut": [],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "The CIP cleaning validation of Vessel [redacted] documented under Document [redacted] entitled “CIP for [redacted] vessel [redacted]” on [redacted] did not include a justification for not [redacted] an area of the vessel (vessel [redacted]) that is known to not be [redacted] by the [redacted].",
+     "detail": "This vessel is used to contain non-US plasma (not used for [redacted] as well as [redacted]. The [redacted] is used to [redacted] to and [redacted] the [redacted], centrifuges and for the swelling of the [redacted] used in the [redacted] manufacturing process.",
+     "finding_id": "finding-d53f5926d07ae4e6ddfe4896"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-195249",
+   "cut": [],
+   "add": [
+    {
+     "number": "3",
+     "deficiency": "Equipment and utensils are not maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+     "detail": "Specifically, You do not protect cleaned drug product contact equipment from contamination in accordance with your procedure, SOP-000041556, Cleaning and Sanitizing Procedure for Major Manufacturing Equipment which requires clean and dry equipment to be covered. For example: a) During inspection of Building [redacted], suite [redacted] on 05/04/2026 we observed the Manufacturing Kettle [redacted], documented in clean status, was uncovered with the lid open. The tank was designated for manufacture of [redacted] Spray [redacted], batch #[redacted]. b) During inspection of the Building [redacted] equipment storage room on 05/04/2026, we observed Pump [redacted] ([redacted]) documented in clean status uncovered with product contact areas exposed. Pump [redacted] ([redacted]) is used for drug products including [redacted] Lotion, lot #[redacted] manufactured on [redacted].",
+     "finding_id": "finding-66ad5089ba0ee50ede3f0f00"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-189747",
+   "cut": [],
+   "add": [
+    {
+     "number": "8",
+     "deficiency": "Employees engaged in the manufacture, processing, packing and holding of a drug product lack the education, training and experience required to perform their assigned functions.",
+     "detail": "Your firm utilizes visual inspection kits ([redacted] Kits) for some configurations of select drug products including vials destined for the U.S market consisting of the same configuration: [redacted] vials with [redacted] rejects with the following reject groups of [redacted] major, [redacted] minor, and [redacted] critical. This set up configuration of your test kits has not undergone any change within, at least, the past seven (7) years. When your operators complete their training/qualification/re-qualification, they receive a Certificate for Optical Inspector Qualification (SOP/QA/103-F06) in which a percentage of the acceptance criteria is documented, signifying if the operator is qualified or not. We reviewed qualification certificates of [redacted] operators from [redacted], [redacted] operators from [redacted] and [redacted] operators from [redacted], all the results for each of these operators were the following: 100% for critical rejection, 100% for major rejection, and 100% for minor rejection. These operators are considered qualified to perform the 100% [redacted] visual inspection on all products manufactured, including US product, at your facility. Additionally, you do not have any scientific rationale to support the qualification of your operators with kits that are not a representative of your worst-case products such as the [redacted] Injection USP which is described as a \"[redacted] solution filled in [redacted] glass vial\" in which [redacted] is defined by your Managing Director as \"[redacted]\". This product is currently within expiry and distributed to the USA Market.",
+     "finding_id": "finding-3b4147d4f37f2015a2018824"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-186008",
+   "cut": [],
+   "add": [
+    {
+     "number": "9",
+     "deficiency": "Raw material management is inadequate.",
+     "detail": "Specifically, [redacted] for [redacted] manufacturing is dedicated for either the US market or the China market. According to the information in the raw material management system, GS ERP, the [redacted] raw material ID [redacted] was released for China commercial manufacturing only, however, it was used in the current batch for intended US manufacturing. The GS ERP data management system is not designed to detect mix-ups of raw materials that are dedicated to either US or foreign markets.",
+     "finding_id": "finding-1530cdca838b536ca55d78ba"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-177225",
+   "cut": [],
+   "add": [
+    {
+     "number": "3",
+     "deficiency": "Environmental monitoring was not performed in your aseptic processing areas.",
+     "detail": "Specifically, environmental Monitoring and measurement frequency of microbiological contamination (viable/non-viable monitoring) of the air in the ISO 5 zone is inadequate. Your pharmacy fail to establish a viable monitoring program during sterile drug production within the ISO 5 LAFU. Additionally, during a review of your pharmacy's cleanroom re-certification for VIABLE Report 1.27.2021, which documents the [redacted] assessment of air, and Surface contaminates within ISO 7 and ISO 8 Ante-room, fail to include the ISO 5 LAFU.",
+     "finding_id": "finding-d28a4d2920072ca09b577654"
+    },
+    {
+     "number": "6",
+     "deficiency": "You produced hazardous drugs without providing adequate segregation, cleaning of work surfaces and cleaning of utensils to prevent cross-contamination.",
+     "detail": "Specifically, your pharmacy produces the non-sterile hazardous drug, Testosterone Cream 100 mg/mL and Estradiol 0.1MG/GM Cream without adequate segregation, deactivation, and adequate cleaning program to prevent cross-contamination. All non-sterile compounded drugs are compounded in the same designated drug production area without adequate cleaning requirements. Your firm's hazardous material SOP, Hazardous Material_4.9.6, Handling Hazardous Material - Pharmacy procedure failed to include cleaning requirements to deactivate hazardous drug products and components. Your pharmacy technician report you firm uses dish detergent to wash and allow to [redacted]. Equipment is wiped using [redacted]. Repeat Observation",
+     "finding_id": "finding-a92a2b8f908fdee134c946c0"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-136251",
+   "cut": [],
+   "add": [
+    {
+     "number": "6",
+     "deficiency": "Each batch of drug product purporting to be sterile and pyrogen-free is not laboratory tested to determine conformance to such requirements.",
+     "detail": "Specifically, not all batches of sterile drug products prepared by your firm were tested for sterility and/or endotoxin before release. For example, Your firm prepared Omnipaque Injection sterile drug product for doctor office stock by using commercially purchased sterile product to repackage it to smaller volume through [redacted]. However, no sterility and/or endotoxin tests were performed on each batch before release. For example, A. Omnipaque 300 mg/mL Injection product lot 10042017@44 ([redacted] units of 10 mL vial distributed) and lot 11282017@34 ([redacted] units of 3 mL vial distributed) were not tested for sterility and endotoxin. B. Omnipaque 300 mg/mL Injection product lot 10132017@4 ([redacted] units of 6 mL vial distributed) and lot 11032017@40 ([redacted] units of 10 mL vial distributed) were only tested for sterility, but not endotoxin.",
+     "finding_id": "finding-248949578c0f5253bc03bd24"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-131975",
+   "cut": [],
+   "add": [
+    {
+     "number": "7",
+     "deficiency": "Your firm produced non-sterile drugs while [redacted] without adequate controls to prevent contamination of the production environment and product.",
+     "detail": "Examples include: Rx# [redacted] FacState NY NJ DispDt Drug C-SANTYL/MUPIROCIN OINT 1:1 C-VANCOMYCIN 250MG/5ML SUSP Packaged On Rx# [redacted] FacState NY NJ 10/6/2016 Drug C-SANTYL/MUPIROCIN OINT 1:1 C-VANCOMYCIN 250MG/5ML SUSP 10/6/16 9:10AM FacState NY NJ 10/9/2016 Drug C-SANTYL/MUPIROCIN OINT 1:1 C-VANCOMYCIN 250MG/5ML SUSP 10/9/16 10:17 AM",
+     "finding_id": "finding-d6cb4242e43ffc13f50727d2"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-120927",
+   "cut": [],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "The eligibility of an HCT/P donor was not determined and documented by a responsible person, based on results of donor screening and donor testing.",
+     "detail": "A. Since operations began in mid-2017, there has been no documentation on whether donors of umbilical cord blood stem cells are eligible or not and there are no donor eligibility determination statements made by Genetech, Inc. B. Relevant medical records, including the medical/social history interview and physical exams, are not consistently received from the umbilical cord blood recovery hospitals (suppliers). When these records are received from the supplier, they are not reviewed. The only records reviewed by Genetech, Inc. to determine whether to process the cord blood are communicable disease test results and sterility results. One supplier only provides a certificate of analysis. This supplier does not perform and/or does not provide relevant medical records which are needed to evaluate the donor for risk factors for and clinical evidence of communicable disease agents and diseases. C. For all products distributed since mid-2017, there is no completed summary of records and accompanying records provided by Genetech, Inc. The only information provided to the distributor is the communicable disease test results and sterility test results.",
+     "finding_id": "finding-b44dfe0c0290989557e17bb4"
+    },
+    {
+     "number": "2",
+     "deficiency": "Communicable disease agent tests were not FDA-licensed, approved or cleared donor screening tests.",
+     "detail": "A. All umbilical cord blood collections received by one of the suppliers (recovery hospital) only comes with a certificate of analysis. This certificate states FDA licensed or approved test kits were used for communicable diseases, testing was performed in a \"CLIA Lab\", and results were negative, but the laboratory performing this testing, the test kit manufacturers, and actual test kits used are not known. B. Umbilical cord blood collected from donor [redacted] recovered and processed on 8/31/17, did not have appropriate test kits used. The test results received specifically state on the report provided that the HBV, HCV, and HIV [redacted] or [redacted] assay should not be used for screening donors of HCT/Ps. The CMV test results show a total CMV test was not performed as is required; the results show IgG and IgM results separately. There are no HTLV I/II and WNV test results included. Additionally, this supplier did not perform and/or did not provide relevant medical records.",
+     "finding_id": "finding-c8d296fc4c973daf421ecd9d"
+    },
+    {
+     "number": "3",
+     "deficiency": "Procedures for all steps performed in the determining of donor eligibility of HCT/Ps were not established, implemented, followed and reviewed.",
+     "detail": "Specifically, there are no donor eligibility determination procedures.",
+     "finding_id": "finding-ead39b3a49334b0c4917d573"
+    },
+    {
+     "number": "4",
+     "deficiency": "There is no quality control unit.",
+     "detail": "A. Umbilical cord blood stem cell Lot#: [redacted] showed growth (failed sterility) and was discarded. Speciation was not performed. No investigation was conducted and/or documented, including but not limited to, reviewing environmental monitoring, equipment review, and review of production activities. B. There are no written procedures that establish a quality unit. C. There is no documented final review/approval of products before release to the distributor. D. Procedure GEN-SOP-004, (Purification of Hematopoietic Progenitor Stem Cells from Human Umbilical Cord Blood), does not provide any incoming acceptance criteria for receipt of umbilical cord blood. E. The following procedures in use were prepared but not approved. For example: 1) GEN-SOP-001, Laboratory Safety and Security, prepared 3/24/18 2) GEN-SOP-002, Cord Blood Receipt and Handling Protocol, prepared 3/28/18 3) GEN-SOP-003, Clean Room Operating and Maintenance Protocol, prepared 3/28/18 4) GEN-SOP-004, Purification of Hematopoietic Progenitor Stem Cells from Human Umbilical Cord Blood, prepared 4/2/18. 5) SOP: Product Recall/Adverse Events, prepared 5/24/18 F. Incoming supplies used during aseptic processing of umbilical cord blood are not verified by certificate of analysis or other acceptance criteria before use. For example, the sterile [redacted] with [redacted], sterile [redacted] spray bottles, ISO CLASS 5 Nitrite Clean Room Gloves, and sterile [redacted] used during aseptic processing within the [redacted].",
+     "finding_id": "finding-efcb3b77ad25b62e8bbe371d"
+    },
+    {
+     "number": "5",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+     "detail": "A. There are no written environmental monitoring procedures. Environmental monitoring has been done once (May 2018), since operations began in mid-2017. And there is no documented rationale for determining that monitoring will begin being performed once every 2 months. B. There is no gowning procedure. And there has been no personnel monitoring.",
+     "finding_id": "finding-825a6acdced8728ce392737c"
+    },
+    {
+     "number": "6",
+     "deficiency": "The batch production and control records are deficient in that they do not include documentation of the accomplishment of each significant step in processing.",
+     "detail": "Specifically, the aseptic processing steps described in GEN-SOP-004 (Purification of Hematopoietic Progenitor Stem Cells from Human Umbilical Cord Blood) are not documented to assure all steps were performed as directed. For example: that the proper amount of [redacted] was added, proper centrifuge parameters were performed, proper amount of [redacted] were added, proper incubation times and temperatures were performed, and proper controlled rate freezing was performed. On 6/20/18, I observed aseptic processing of donor [redacted]. The calculation performed did not follow step [redacted] and labeling of the vials as instructed in step [redacted] of GEN-SOP-004 was not done.",
+     "finding_id": "finding-30586d83c593eec3d6cb5136"
+    },
+    {
+     "number": "7",
+     "deficiency": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+     "detail": "Specifically, the aseptic process used to manufacture umbilical cord blood stem cells was not validated, does not have an established incoming bioburden of collected umbilical cord blood, and was not revalidated after changing the cryopreserving agent.",
+     "finding_id": "finding-9daac5fac2009a205bb76ec5"
+    },
+    {
+     "number": "8",
+     "deficiency": "There is no written testing program designed to assess the stability characteristics of drug products.",
+     "detail": "Specifically, a 1 year expiration date is assigned to products shipped to the distributor without supporting data. Additionally, the potency or cell concentration (total nucleated cells) stated on the label is determined by a calculation prior to adding the cryopreserving agent and freezing.",
+     "finding_id": "finding-c948ea4d73278443e9654f1b"
+    },
+    {
+     "number": "9",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+     "detail": "Specifically, the cleaning process has not been validated. A. There was no data or rationale provided to determine the selection of cleaning agents and rotation being used to clean the room and [redacted] used in aseptic processing. Cleaning agents include [redacted]. B. There was no information on whether the cleaning agents require dilutions and contact times. Cleaning records do not document whether dilutions or contact times occurred.",
+     "finding_id": "finding-5379e1d83d30b091e1bc7f2e"
+    },
+    {
+     "number": "10",
+     "deficiency": "Distribution records do not contain the name and address of consignee and date and quantity shipped.",
+     "detail": "Specifically, there are no distribution records.",
+     "finding_id": "finding-23a6431262d5e59e8ecfa070"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-116191",
+   "cut": [],
+   "add": [
+    {
+     "number": "5",
+     "deficiency": "Written procedures are not for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product.",
+     "detail": "Specifically, A) You performed equipment cleaning verification activities for a specific number of batches after you identified [redacted] as a high risk product. During the cleaning verification you did not perform analyses for the detergent residues nor did you perform bio-burden testing. Your Deputy General Manager Quality Assurance stated that you are no longer performing sampling and testing for equipment utilized in the manufacture of [redacted] drug products and are awaiting commercialization before completing cleaning validation activities. B) Your Vice President Operations stated that you did not conduct cleaning validation activities for the [redacted] used inside the capsule filling equipment to remove capsules and [redacted] and consequently ensure no risk of cross contamination between drug products.",
+     "finding_id": "finding-a2edce41e489d6a7930c9d99"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-115338",
+   "cut": [],
+   "add": [
+    {
+     "number": "5",
+     "deficiency": "Your firm confirmed the presence of [redacted] on the surface of the culture fluid in the [redacted] L bioreactor as stated in deviation report DE-P2-17-170.",
+     "detail": "The [redacted] were first documented in 2017, during post PPQ [redacted] bioreactor runs. Your firm has not identified the composition of these [redacted].",
+     "finding_id": "finding-191cc1ace04d407ec7efadde"
+    },
+    {
+     "number": "6",
+     "deficiency": "On July 11, 2018, during the walkthrough of the [redacted] unit operation, we observed the transfer of [redacted] harvest tank to the [redacted] load tank.",
+     "detail": "The distance the harvest [redacted] must travel from the [redacted] harvest tank to the [redacted] load tank is [redacted] and requires connecting [redacted] transfer hoses between the [redacted]. All [redacted] connections are performed in an open ISO 8 environment without environmental monitoring during [redacted] unit operation. The [redacted] connection requires more than [redacted] of open exposure because [redacted] of [redacted] must be [redacted] from the transfer line, prior to making the open hose connection to the [redacted]. In addition, your firm identified the open hose connections as the root cause for the out-of-specification bioburden result for [redacted] load, lot # [redacted] documented in Deviation DE-P2-17-167.",
+     "finding_id": "finding-800fbfab594a27fa16eecbeb"
+    },
+    {
+     "number": "7",
+     "deficiency": "During the walkthrough of the [redacted] unit operation in Suite [redacted], we observed [redacted] product, formulation [redacted] and excipient [redacted] on the floor and [redacted] basin.",
+     "detail": "While walking through the room, our shoe covers were [redacted] to the floor which was attributed to the [redacted] in the excipient [redacted]. Your firm had no procedures in place to address downstream spills. Lastly, there are no additional purifications steps as this is the final unit operation prior to transfer into a holding bag and drug substance filling.",
+     "finding_id": "finding-b1aaf2c14d2f2efb90e9f58f"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-113612",
+   "cut": [
+    {
+     "number": "4",
+     "deficiency_md5": "ba79773dbcd739cdd75feba9d73b7614",
+     "detail_before": "In addition, the effectiveness of this cycle to depyrogenate the glassware has not been verified through performance of an endotoxin challenge. Additionally, you have no data to support that your glassware remains sterile throughout the storage period. ITEM 9 The ISO 5 classified aseptic processing areas and segregated production areas surrounding the ISO 5 classified aseptic processing area contained dust-collecting overhangs without adequate and frequent cleaning. Specifically, there are horizontal, flat surfaces above the ISO Shood. Those are not cleaned during routine cleaning, and the hired [redacted] cleaning services do not include the ISO 5 hood. In addition, there are other such surfaces in the ISO 7 clean room including but not limited to the top of the pass through.",
+     "detail_after": "In addition, the effectiveness of this cycle to depyrogenate the glassware has not been verified through performance of an endotoxin challenge. Additionally, you have no data to support that your glassware remains sterile throughout the storage period."
+    }
+   ],
+   "add": [
+    {
+     "number": "1",
+     "deficiency": "Personnel touched equipment or other surfaces located outside of the ISO 5 classified aseptic processing area with gloved hands and then engaged in aseptic processing without changing or sanitizing gloves.",
+     "detail": "Specifically during production of Lido/Dex/Hep/Gent/Sodium Bicarbonate Bladder Irrigation Solution lot 051518-1CR for Rx [redacted] the technician was observed touching non-sterile components and equipment on the cart outside of the ISO 5 classified area and then continuing with aseptic processing without first sanitizing hands with [redacted] each time or changing gloves.",
+     "finding_id": "finding-39c83dae7a41cefb43177cf4"
+    },
+    {
+     "number": "2",
+     "deficiency": "Personnel engaged in aseptic processing were observed with exposed hair.",
+     "detail": "Specifically, during production of Lido/Dex/Hep/Gent/Sodium Bicarbonate Bladder Irrigation Solution lot 051518-1CR for Rx [redacted], Cefazolin 50 mg/mL Ophthalmic solution lot 151618-1CR for Rx [redacted] and Tobramycin 14 mg/mL Ophthalmic solution lot 151618-2CR for Rx [redacted] the technician's hair was observed as not fully covered while working in the ISO 5 hood.",
+     "finding_id": "finding-7917cd0592b6c92c03e545c7"
+    },
+    {
+     "number": "3",
+     "deficiency": "Equipment was and Materials or supplies were not disinfected prior to entering the aseptic processing areas.",
+     "detail": "Specifically, the technician was repeatedly observed handling packaged and unpackaged components with bare hands before and while disinfecting the components with [redacted] immediately before introduction into the pass through. In addition, during production of Lido/Dex/Hep/Gent/Sodium Bicarbonate Bladder Irrigation Solution lot 051518-1CR for Rx [redacted], the technician was observed introducing non-sterile pliers into the ISO 5 critical zone without first disinfecting the surface of the pliers that was used to remove the closure of a sterile 100 mL glass bottle.",
+     "finding_id": "finding-50ec50ead880e80992ebd7b1"
+    },
+    {
+     "number": "4",
+     "deficiency": "The use of sporicidal agents in the ISO 5 classified aseptic processing area was inadequate.",
+     "detail": "Specifically, the [redacted] and the [redacted] used to disinfect the ISO 5 area and the clean room are not effective as sporicidal agents at the specified concentration and contact time.",
+     "finding_id": "finding-e6e5463177feeb8615934b7c"
+    },
+    {
+     "number": "5",
+     "deficiency": "Disinfecting agents and cleaning wipes used in the ISO 5 classified aseptic processing areas were not sterile.",
+     "detail": "Specifically, the [redacted] the firm prepares and uses in the ISO 5 hood is not sterile. Non-sterile lint free wipes are used to clean and disinfect the ISO 5 hood. The technician uses these non-sterile wipes that are kept in a stack, with no covering, on a cart in the clean room.",
+     "finding_id": "finding-9633276e1321f049b3063283"
+    },
+    {
+     "number": "6",
+     "deficiency": "Your facility was designed and/or operated in a way that permits poor flow of personnel and materials.",
+     "detail": "Specifically, The Prep room is unclassified and is where in-house sterilized glassware used in the aseptic preparation of drug products is stored. The technician was observed to move repeatedly between the ISO 8 classified gowning room and unclassified areas to retrieve components and transit through plastic curtains that are also contacted by employees who are not properly gowned. Between the general pharmacy and the gowning room, and between the gowning room and the Prep room, are plastic curtains that are not cleaned. Before production of Tobramycin 14 mg/mL Ophthalmic solution lot 151618-2CR for Rx [redacted] the pharmacist checking the formula worksheets and components was observed without gowning walking from the unclassified general pharmacy through the gowning room (ISO 8) before entering the Prep room to perform the checks and then back from the unclassified Prep room through the gowning room to exit. Immediately before production of Lido/Dex/Hep/Gent/Sodium Bicarbonate Bladder Irrigation Solution lot 051518-1CR for Rx [redacted] Cefazolin 50 mg/mL Ophthalmic solution lot 151618-1CR for Rx [redacted] and Tobramycin 14 mg/mL Ophthalmic solution lot 151618-2CR for Rx [redacted] the technician was observed donning sterile gloves inside the ISO 5 hood.",
+     "finding_id": "finding-b8d1d4dc36214322b5081698"
+    },
+    {
+     "number": "7",
+     "deficiency": "Non-microbial contamination was observed in your production area.",
+     "detail": "Specifically, white residue was observed on the face panel of the HEPA filter supplying air to the ISO 5 area. In addition, the floor of the ISO 7 clean room has visible dirt, stains, or residue that are not removed during routine cleaning.",
+     "finding_id": "finding-361b1c9edab95fe1c5981972"
+    },
+    {
+     "number": "8",
+     "deficiency": "Procedures designed to identify and prevent insanitary conditions are not established and followed by your firm.",
+     "detail": "Specifically, 1. Your firm did not ensure appropriate certification of your aseptic processing areas. For example, a. During certification of your aseptic processing area on 02/12/18, testing showed pressure differential failure between the gowning room and the unclassified general pharmacy. This failure was not corrected until 03/15/18. Between 02/12/18 and 03/15/18, your firm produced approximately [redacted] sterile drug products. b. Your aseptic processing areas were certified on 02/12/18 and 08/09/17. However, the certification reports issued indicate that HEPA filter leak testing was not conducted. In addition, the 08/09/17 certification report indicates that a smoke study was not conducted. c. The smoke study performed in your firm's ISO 5 hood on 02/12/18 did not assess airflow at the work surface under dynamic operational conditions. The video showed the smoke stream was localized near the middle back of the hood and the tube from which the smoke emanated remained stationary throughout the test.",
+     "finding_id": "finding-ea2bce4b0ef86e68fb83e7ef"
+    },
+    {
+     "number": "9",
+     "deficiency": "The ISO 5 classified aseptic processing areas and segregated production areas surrounding the ISO 5 classified aseptic processing area contained dust-collecting overhangs without adequate and frequent cleaning.",
+     "detail": "Specifically, there are horizontal, flat surfaces above the ISO 5 hood. Those are not cleaned during routine cleaning, and the hired [redacted] cleaning services do not include the ISO 5 hood. In addition, there are other such surfaces in the ISO 7 clean room including but not limited to the top of the pass through.",
+     "finding_id": "finding-55a496e8fad5cb6f26256ebf"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-112693",
+   "cut": [],
+   "add": [
+    {
+     "number": "2",
+     "deficiency": "The cycle parameter [redacted] used for [redacted] of product intended to be sterile are not verified to be lethal [redacted] microorganisms.",
+     "detail": "Specifically, a. Your firm performs all compounding and filling operations for [redacted] pellet products in an unclassified Biosafety Cabinet, located in an unclassified room. Pellet products include: • Estradiol, 10mg, 12.5mg, 15mg, 20mg, 25mg, 35mg, 40mg, 50mg, 55mg Pellets • Naltrexone, 200mg Pellets • Pregnenolone, 50mg, 100mg Pellets • Progesterone, 50mg Pellets • Testosterone/Anastrozole 120/8mg; 180/12mg; 200/20mg; 60/1mg; 60/4mg Pellets • Testosterone/Estradiol 60/6 mg Pellets • Testosterone 100 mg, 200 mg, 25 mg, 37.5 mg, 40 mg, 50 mg, 55 mg, 80 mg Pellets • Testosterone/Finasteride 60/5 mg, 80/8mg Pellets • Testosterone/Finasteride/Anastrozole 120/10/4 mg Pellets b. Your firm uses the [redacted] for both [redacted] sterilization and sterilization of container-closures, such as stoppers and final product vials. Effectiveness of [redacted] is verified using [redacted] Biological Indicators. The manufactured recommends incubation conditions of [redacted] for [redacted] Biological Indicator [redacted] incubator is not calibrated to ensure the temperature can maintain [redacted]. The [redacted] does not contain a visual thermometer to monitor the temperature during BI incubation. c. Your firm conducts [redacted] sterilization on sealed vials containing pellet products, using an [redacted]. There is no adequate scientific justification for the [redacted] used to [redacted] sterilize implantable pellets, including consideration of [redacted] and the pellets themselves. There is no assurance that [redacted] is adequate for pellets in sealed containers.",
+     "finding_id": "finding-88b125f1cc82acb68694f6e9"
+    },
+    {
+     "number": "3",
+     "deficiency": "The final containers/closures used for drug product intended to be sterile have not been sterilized or depyrogenated.",
+     "detail": "Specifically, a. Your firm does not depyrogenate the non-sterile stoppers and vials before conducting filling operation for all aseptically filled drug products. b. Your firm does not depyrogenate the non-sterile stoppers and vials before conducting filling operation for all [redacted] sterilized pellet drug products.",
+     "finding_id": "finding-1e27ab55c64aadc7b28ddc07"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-111108",
+   "cut": [],
+   "add": [
+    {
+     "number": "11",
+     "deficiency": "Data is not recorded contemporaneously.",
+     "detail": "1. Production and laboratory personnel do not document contemporaneously. The practice of signing for multiple steps all at once is permitted. 2. Supervisors reviewing logs signed one page rather than each individual page requiring a signature. 3. Microbiologists enter results into the electronic [redacted] system for multiple samples all at one time during plate reading. 4. Microbiologists document in the [redacted] system that all settle plates are exposed before starting to put out the settle plates.",
+     "finding_id": "finding-6c65ae35b207dacd899ec718"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-110603",
+   "cut": [],
+   "add": [
+    {
+     "number": "12",
+     "deficiency": "The labels of your outsourcing facility's drug products do not include information required by section 503B(a)(10)(A).",
+     "detail": "Specifically, The following information is not found on your drug product labels: a) The date that the drug was compounded. b) A list of active and inactive ingredients, identified by established name and the quantity or proportion of each ingredient. Examples of drug product labels that do not contain this information include: • Oxytocin 30 units added to 500 mL 0.9% Sodium Chloride Injection USP (503 mL total volume) • NORepinephrine Bitartrate 4 mg added to 250 mL 0.9% Sodium Chloride Injection USP (16 mcg per mL) (254.00 mL total volume) • EPINEPHrine HCl 4 mg added to 250 mL 5% Dextrose Injection USP (16 mcg per mL) (254.00 mL total volume) • Magnesium Sulfate 2 g (4 mL of 50% Injection) added to 50 mL 0.9% Sodium Chloride Injection USP (54.00 mL total volume) • Diltiazem HCl 125 mg in 125 mL 0.9% Sodium Chloride Injection USP (1 mg per mL) • Calcium GLUCOnate 1 g (10 mg per mL) in Dextrose 5% (100 mL total volume in a 150 mL Intravia bag) • 0.2% Ropivacaine HCl in 0.9% Sodium Chloride (60 mL total volume in 60 mL BD Syringe) • PHENYLephrine HCl 20 mg added to 250 mL 0.9% Sodium Chloride Injection USP (80 mcg per mL) (252.00 mL total volume) • Heparin Sodium Injection USP 25,000 USP Units added to 250 mL 0.9% Sodium Chloride Injection USP (100 units per mL) (255.00 mL total volume) • Vasopressin 50 units added to 50 mL 0.9% Sodium Chloride Injection USP (1 unit per mL) (52.50 mL total volume) • Sodium PHOSphate added to 0.9% Sodium Chloride 15 mMol 250 mL bag (255.00 mL total volume) • Oxytocin 20 units added to 1000 mL 0.9% Sodium Chloride Injection USP (1002.00 mL total volume) • Oxytocin 40 units added to 1000 mL 0.9% Sodium Chloride Injection USP (1004.00 mL total volume) • Magnesium Sulfate 2 g (4 mL of 50% Injection) added to 50 mL 5% Dextrose injection USP (54.00 mL total volume) • 0.25% Bupivacaine HCl in 0.9% Sodium Chloride Injection (500 mL total volume in an ON-Q Pump) THIS IS A REPEAT OBSERVATION",
+     "finding_id": "finding-521b149673a426096c4a374d"
+    },
+    {
+     "number": "13",
+     "deficiency": "Your outsourcing facility has not submitted a report to FDA identifying a product compounded during the December 1, 2016, through May 31, 2017, reporting period as required by section 503B(b)(2)(A).",
+     "detail": "Specifically, the following products were compounded and not identified on your June 2017 report: • 10 mEq Potassium Chloride and 10 mg Lidocaine added to 0.9% Sodium Chloride • 20 mEq Potassium Chloride and 10 mg Lidocaine added to 5% Dextrose",
+     "finding_id": "finding-5726663d41138ad5b22f732a"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-107880",
+   "cut": [],
+   "add": [
+    {
+     "number": "5",
+     "deficiency": "Your firm does not have adequate [redacted] cleaning instructions (Issue Control#5) for the major equipment in the [redacted] Pharma block for [redacted].",
+     "detail": "Major equipment in the pharma blocks include: [redacted]. The [redacted] batch cleaning record does not have detailed step by step instructions for how to clean the equipment, what parts to dismantle, supplies needed for cleaning, water temperature or pressure, and the volume of water needed for flushing the equipment.",
+     "finding_id": "finding-fbdd13f27d922d5790293747"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-102220",
+   "cut": [],
+   "add": [
+    {
+     "number": "4",
+     "deficiency": "Production Master Batch Records are incomplete.",
+     "detail": "Specifically, Your Master Batch Record for the production of [redacted] and [redacted] does not include the issuance of Remarks Form # GP-0004-D07 and # GP-0004-1D08 ver 2, effective 12-15-2014 used to capture the following: deviations, documenting additional operations, comments, observations, and additional sampling. Some examples, but not limited to 21 omitted numbers used to identify Remarks Form for batch # [redacted] and # [redacted] missing supervisor signatures and duplicate form numbers. Some examples of comments in these Remarks form include time period change for batch to reach required [redacted] sampling request, and change in production directions.",
+     "finding_id": "finding-ff0cd253440862771d0c7131"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-101860",
+   "cut": [],
+   "add": [
+    {
+     "number": "2",
+     "deficiency": "Laboratory records do not include complete data derived from all tests, examinations and assay necessary to assure compliance with established specifications and standards.",
+     "detail": "Specifically, There is a failure to document repeat testing in the laboratory equipment logbook when samples are reanalyzed from the same sample preparation vial. On October 29, 2016, [redacted] raw material batch [redacted] was tested twice for [redacted] and [redacted] content via Atomic Absorption Spectrometry (AAS) due to invalidated runs. However, the AAS equipment logbook does not show that repeat analysis was performed. In addition on April 27, 2016, [redacted] batch [redacted] was tested for [redacted] content via AAS three times due to invalidated runs but the equipment logbook only shows that the batch was tested twice.",
+     "finding_id": "finding-1f3599a9e4aa78d2da7cc33f"
+    }
+   ],
+   "dropped": []
+  }
+ ]
+}

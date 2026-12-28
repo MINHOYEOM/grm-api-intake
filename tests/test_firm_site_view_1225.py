@@ -204,6 +204,17 @@ class FirmSiteViewTest(unittest.TestCase):
         self.assertIsNone(re.search(r"[가-힣]", picked["text"]), picked["text"])
 
 
+class FirmCountFontTest(unittest.TestCase):
+    def test_korean_counts_are_not_mono(self):
+        """'14건'·'문서 7건'은 한글이 섞인 글자 — 고정폭 글꼴에 두면 윈도우에서 굴림체로 떨어진다. 기타 줄은 빈 막대도 없다."""
+        css = TEMPLATE.read_text(encoding="utf-8")
+        for cls in (".fp-cat-count{", ".fp-rep-docs{"):
+            rule = css[css.index(cls):]
+            self.assertNotIn("var(--mono)", rule[:rule.index("}")], cls)
+        self.assertIn(".fp-cat-track.none{background:transparent}", css)
+        self.assertIn('"fp-cat-track" + (rest ? " none" : "")', FIRM_JS.read_text(encoding="utf-8"))
+
+
 class FirmSiteViewContractTest(unittest.TestCase):
     def test_no_explainer_and_no_pill(self):
         src = FIRM_JS.read_text(encoding="utf-8")

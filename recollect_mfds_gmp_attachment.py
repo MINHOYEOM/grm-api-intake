@@ -126,7 +126,8 @@ _ATTACHMENT_KEYS = (
     "attachment_parse_status", "attachment_file_format", "attachment_bytes", "attachment_pages",
     "attachment_deficiency_assessment", "manual_review_required", "attachment_parse_error",
     "attachment_text", "attachment_deficiency_excerpt", "gmp_deficiencies",
-    "gmp_deficiency_table_status",
+    "gmp_deficiency_table_status", "attachment_covered_words",
+    "gmp_deficiency_withheld_rows", "gmp_deficiency_unlocated_tables",
 )
 
 
@@ -140,7 +141,9 @@ def plan_recollect(row: dict[str, Any], attachment: Any) -> dict[str, Any]:
     new_text = str(getattr(attachment, "text", "") or "")
     if not new_text.strip():
         return {"kind": "no_text", "status": str(getattr(attachment, "status", ""))}
-    if old_text.strip() and len(new_text) < len(old_text):
+    # 가려진 글자를 뺀 본문은 옛 본문보다 짧은 것이 정상이다.
+    if (old_text.strip() and len(new_text) < len(old_text)
+            and not getattr(attachment, "covered_words", 0)):
         return {"kind": "length_regress", "old_len": len(old_text), "new_len": len(new_text)}
 
     old_assess = str(payload.get("attachment_deficiency_assessment") or "unknown")
@@ -149,6 +152,9 @@ def plan_recollect(row: dict[str, Any], attachment: Any) -> dict[str, Any]:
         return {"kind": "assess_regress", "old": old_assess, "new": new_assess}
 
     fields = g.attachment_payload_fields(attachment, g.attachment_manual_review(attachment))
+    if fields.get("gmp_deficiencies"):
+        fields["gmp_deficiencies"] = g.keep_stored_wording(
+            payload.get("gmp_deficiencies"), fields["gmp_deficiencies"])
     updated = {k: v for k, v in payload.items() if k not in _ATTACHMENT_KEYS}
     updated.update(fields)
     if updated == payload:

@@ -104,6 +104,7 @@ KNOWN_RAW_KEYS = frozenset({
     "wl_body_status", "wl_violations_status",
     *POSITION_KEYS,  # 판정 구간 위치(wl_body_text) — 앞은 머리말
     "recipient_country",   # 192 국가 축: 편지 머리 수신인 주소의 나라(collect_intake.wl_recipient_country)
+    "facility_country",    # 편지 첫 문단의 실사 제조소 주소의 나라(collect_intake.wl_facility_country)
 })
 # 다시 읽어도 결과가 같을 사유. 이 표식이 붙은 행은 후보가 아니다(재시도가 끊긴다).
 DEFINITIVE_STATUSES = ("no-anchor",)

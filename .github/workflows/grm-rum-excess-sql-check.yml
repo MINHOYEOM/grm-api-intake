@@ -1,0 +1,21 @@
+name: RUM excess merge SQL check
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/216_rum_excess_merge.sql'
+      - 'web/migrations/rollback/216_rum_excess_merge_down.sql'
+      - 'tests/sql/rum_excess_merge.sql'
+      - '.github/workflows/grm-rum-excess-sql-check.yml'
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run migration 216 in an isolated PostgreSQL database
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb rum_excess_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d rum_excess_test -f tests/sql/rum_excess_merge.sql

@@ -1,0 +1,16 @@
+[
+ {
+  "finding_id": "finding-a43974e9ba892b539bd3a86e",
+  "finding_text": "Field Alert Report was not submitted within three working days of receipt of information concerning a failure of one or more distributed batches of a drug to meet the specifications established for it in the application.",
+  "finding_text_ko": "유통된 의약품 배치 하나 이상이 허가신청서에 정한 규격을 충족하지 못했다는 정보를 접수한 후 3근무일 이내에 현장경보보고(Field Alert Report)를 제출하지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-55b77ddf09a7d0b4cb914423",
+  "finding_text": "Written production and process control procedures are not followed in the execution of production and process control functions.",
+  "finding_text_ko": "제조 및 공정 관리 업무를 수행할 때 문서화된 제조 및 공정 관리 절차를 따르지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

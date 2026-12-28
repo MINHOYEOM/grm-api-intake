@@ -2135,11 +2135,11 @@ class WebFindingsRenderTest(unittest.TestCase):
         self.assertIn(".fnd-hl", self.html)
 
     def test_refs_missing_chip_marker_present(self):
-        """cfr_refs/mfds_refs 가 둘 다 비어있으면 회색 '조항 미추출' 칩을 렌더한다
+        """cfr_refs/mfds_refs 가 둘 다 비어있으면 회색 '조항 미확인' 칩을 렌더한다
         (한글이므로 .fnd-ref 재사용 없이 별도 클래스, mono 미적용)."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         self.assertIn("fnd-ref-missing", js_src)
-        self.assertIn("조항 미추출", js_src)
+        self.assertIn("조항 미확인", js_src)
         # CSS: .fnd-ref-missing 은 .fnd-ref 와 달리 font-family mono 를 쓰지 않는다.
         import re as _re
         m = _re.search(r'\.fnd-ref-missing\{([^}]*)\}', self.html)
@@ -2465,10 +2465,10 @@ class WebFindingsRenderTest(unittest.TestCase):
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         for title in (
             "Evidence A — 1차 공식문서에서 직접 추출(신뢰도 높음)",
-            "Evidence B — 공식 인덱스+보조 자료 기반(원문 대조 권장)",
-            "Evidence C — 보조 출처 단독(참고용)",
+            "Evidence B — 공식 자료 기반(원문 대조 권장)",
+            "Evidence C — 공식 원문 없음(참고용)",
             "AI 추출 후 사람 검수 전 — 원문 대조 필수",
-            "결정론 추출 규칙 통과(자동 승인)",
+            "자동 점검을 통과한 항목",
         ):
             self.assertIn(title, js_src)
         self.assertNotIn("사람 검수 완료", js_src)
@@ -2517,8 +2517,12 @@ class WebFindingsRenderTest(unittest.TestCase):
         # [UI 2단 2026-11-12 지적 한 줄] 문서 카드 안(inDoc)에서는 날짜를 다시 적지 않는다
         # (문서 머리에 한 번) — 홀로 쓰이는 카드에서만 head 의 마지막 자식으로 붙는다.
         self.assertTrue(head_block.rstrip().endswith(
-            'if (!inDoc) head.appendChild(el("span", "fnd-b date", row.published_date || ""));'
+            'if (!inDoc) head.appendChild(el("span", "fnd-b date", _pubDateText(row)));'
         ), "date 배지가 head 의 마지막 자식으로 추가되지 않음(우측 고정 깨짐)")
+        # [2026-12-28] 글자만 바뀌었다 — FDA 483·경고서한은 '… 공개', 그 밖은 날짜 그대로. 값이 없으면 빈 글자.
+        fn = js_src[js_src.index("function _pubDateText(row)"):js_src.index("function _fillInspDates()")]
+        self.assertIn('var d = row.published_date || "";', fn)
+        self.assertIn('_t("{date} 공개", { date: d }) : d;', fn)
 
     def test_translation_note_generated_inside_orig_details(self):
         """[M14 §2] "AI 번역 — 원문 대조 권장" 은 원문 <details> 내부(summary 아래·원문
@@ -2567,8 +2571,8 @@ class WebFindingsRenderTest(unittest.TestCase):
     # ── [공개 범위 투명성] 검색 페이지 커버리지 노트 ─────────────────────────────
     def test_coverage_note_shell_present_hidden_and_positioned(self):
         """정적 셸은 hidden 빈 노트만 렌더(골든 결정론) — findings.js 가 런타임에 채운다.
-        기존 .imp(시사점) 토큰을 재사용하므로 신규 CSS 는 0 이어야 한다. 위치는 대시보드
-        섹션 아래·검색 결과 섹션 위(필터 영역 아래·결과 목록 상단)."""
+        기존 .imp(시사점) 토큰을 재사용하므로 신규 CSS 는 0 이어야 한다. 위치는 검색 결과
+        뒤·대시보드 뒤([2026-12-28 대표 승인 시안] 첫 화면에는 결과부터)."""
         self.assertIn(
             '<div class="imp" id="fnd-coverage-note" hidden><p id="fnd-coverage-text"></p></div>',
             self.html,
@@ -2576,8 +2580,8 @@ class WebFindingsRenderTest(unittest.TestCase):
         dash_idx = self.html.index('id="fnd-dash"')
         note_idx = self.html.index('id="fnd-coverage-note"')
         results_idx = self.html.index('aria-label="검색 결과"')
-        self.assertTrue(dash_idx < note_idx < results_idx,
-                         "커버리지 노트가 대시보드~검색결과 사이에 있지 않음")
+        self.assertTrue(results_idx < dash_idx < note_idx,
+                         "순서가 검색결과 → 대시보드 → 커버리지 노트가 아님")
 
 
     def test_coverage_note_independent_fetch_and_silent_fallback(self):
@@ -3116,7 +3120,9 @@ class WebFindingsRenderTest(unittest.TestCase):
         stats_fn = js_src[js_src.index("function renderDashStats(stats)"):]
         stats_fn = stats_fn[:stats_fn.index("\n  }\n") + 4]
         self.assertIn('if (a.unit === "documents") {', stats_fn)
-        self.assertIn("문서 기준 집계 미제공", stats_fn)
+        # 문서 축이 없을 때는 지적사항 수만 적는다(문서 수로 읽힐 말을 붙이지 않는다).
+        self.assertIn('_t("{agency} — 지적사항 {findings}건", {', stats_fn)
+        self.assertNotIn("집계 미제공", stats_fn)
 
     def test_dash_months_use_document_axis_with_unit_label(self):
         """[문서 축 054] 월 추이는 '유입량' 지표라 문서가 자연 단위다 — 지적사항으로 세면
@@ -4328,7 +4334,7 @@ class WebTrendsRenderTest(unittest.TestCase):
 
     def test_year_trend_caveat_note_present(self):
         # [존 재편] 연도별 공개량은 '데이터 현황' 면으로 옮겼다(수집량이지 트렌드가 아니다).
-        self.assertIn("소스마다 거슬러 올라간 범위가 다르기 때문", self.coverage)
+        self.assertIn("자료마다 거슬러 올라간 범위가 다르기 때문", self.coverage)
         self.assertIn("하한치", self.coverage)
         # ★[롤링 표현 금지 2026-08-12] 처음엔 "캐나다 실사는 최근 5년치만"이라고 썼는데,
         # 실제 백필 시작점은 collect_hc_inspection_backfill.DEFAULT_FROM_DATE = 2021-01-01
@@ -4370,10 +4376,10 @@ class WebTrendsRenderTest(unittest.TestCase):
         # 표본 부족으로 제외한 연도를 적을 자리도 셸에 hidden 으로 있어야 한다.
         self.assertIn('<p class="tr-note" id="tr-heatmap-note" hidden></p>', self.coverage)
         # 배치 계약도 옮겼다: 소스 구성 → 연도별 공개량 → 구성비 → 수집량 상위 업체.
-        src_idx = self.coverage.index('aria-label="소스 구성"')
+        src_idx = self.coverage.index('aria-label="자료별 비중"')
         year_idx = self.coverage.index('aria-label="연도별 공개량"')
         heatmap_idx = self.coverage.index('id="tr-heatmap-block"')
-        firms_idx = self.coverage.index('aria-label="수집량 상위 업체"')
+        firms_idx = self.coverage.index('aria-label="문서가 많은 업체"')
         self.assertTrue(src_idx < year_idx < heatmap_idx < firms_idx,
                         "데이터 현황 면의 섹션 순서가 어긋났다")
 
@@ -5168,7 +5174,7 @@ class WebFindingsZoneComparisonTest(unittest.TestCase):
         pairs = dict(re.findall(r'([A-Z]{2}):\s*(?:_t\()?"([^"]+)"\)?,?', body))
 
         canon_codes = set(grm_findings._COUNTRY_CODE_MAP.values())
-        self.assertEqual(len(canon_codes), 68, "매핑 정본 코드 수가 68이 아님(전제 재확인 필요)")
+        self.assertEqual(len(canon_codes), 77, "매핑 정본 코드 수가 77이 아님(전제 재확인 필요)")
         self.assertEqual(
             set(pairs), canon_codes,
             f"COUNTRY_LABELS_KO 코드 집합이 매핑 정본과 다름 — "
@@ -5195,6 +5201,9 @@ class WebFindingsZoneComparisonTest(unittest.TestCase):
             "OM": "오만", "CR": "코스타리카", "EG": "이집트", "MO": "마카오",
             "PH": "필리핀", "UY": "우루과이", "AW": "아루바", "EE": "에스토니아",
             "AE": "아랍에미리트",
+            # [215] 경고서한에 적힌 나라 9곳.
+            "TC": "터크스 케이커스 제도", "AL": "알바니아", "RU": "러시아", "HN": "온두라스",
+            "AM": "아르메니아", "UA": "우크라이나", "GT": "과테말라", "PA": "파나마", "VU": "바누아투",
         }
         self.assertEqual(pairs, expected, "COUNTRY_LABELS_KO 값이 고정 계약과 다름")
 
@@ -5634,8 +5643,8 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
         by_source(cur/prev)로 두 기간 구성을 나란히 적는다(하드코딩 금지)."""
         fn = self._fn("renderMoverSourceLine")
         self.assertIn("s.prev_cnt", fn)
-        self.assertIn('_t("두 기간의 소스 구성: {list}.", {', fn)
-        self.assertIn("소스 구성이 달라지면 위 증감도 함께 움직입니다.", fn)
+        self.assertIn('_t("두 기간의 자료별 비중: {list}.", {', fn)
+        self.assertIn("자료별 비중이 달라지면 위 증감도 함께 움직입니다.", fn)
         self.assertIn("moveSourceEl.textContent =", fn)
         # 분모는 증감과 같은 단위(지적 건수)여야 독자가 두 수치를 견줄 수 있다.
         self.assertIn("shareOf(s.cnt, curFindings)", fn)
@@ -5755,7 +5764,7 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
         조건과 같아야 한다 — 표본 검사 조건은 OR 이므로 '두 기간 모두 적다'가 아니라
         '한쪽 기간이 적다'다. (식약처는 807/174 라 표본이 아니라 배율로 걸린다.)"""
         line = self._fn("renderMoverSourceLine")
-        self.assertIn("비교에서 뺀 소스: ", line)
+        self.assertIn("비교에서 뺀 자료: ", line)
         self.assertIn('s.reason === "thin"', line)
         self.assertIn("한쪽 기간이 ", line)
         self.assertIn("두 기간 자료량 차이가 큼", line)
@@ -8064,16 +8073,18 @@ class WebRenderHardeningTest(_HardeningBase):
         en = (out / "en" / "briefs" / "2026-06-01" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("Intake raw", ko)
         self.assertNotIn("Intake raw", en)
-        self.assertIn("근거: 수집기가 보존한 공식 원문", ko)
-        self.assertIn("Basis: official source record kept by the collector", en)
-        # 대조: Evidence B 라벨은 그대로 방문자 문구라 손대지 않는다.
+        self.assertIn("근거: 공식 원문", ko)
+        self.assertIn("Basis: official source text", en)
+        # [2026-12-28] Evidence B 의 '공식 인덱스 + 보조 출처' 도 독자가 모르는 말 — 근거 줄을 그리지 않는다.
         b2 = _minimal_brief("2026-06-02", card={
             "evidence_basis": "공식 인덱스 + 보조 출처",
             "key_facts": ["시험 결과 부적합 확인"],
         })
         out2 = self._render_site([b2])
         ko2 = (out2 / "briefs" / "2026-06-02" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("근거: 공식 인덱스 + 보조 출처", ko2)
+        self.assertIn("시험 결과 부적합 확인", ko2)
+        for word in ("공식 인덱스", "보조 출처", "근거:"):
+            self.assertNotIn(word, ko2)
 
     def test_merged_into_member_excluded(self):
         # 적대 입력: 병합 멤버(merged_into)를 cards[]에 직접 주입 → 렌더 부재.
@@ -8771,8 +8782,8 @@ class WebHeadersFileTest(unittest.TestCase):
                 f"/briefs/:date/{render.NAVER_BLOG_PAGE.removesuffix('.html')}")
         # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/) — 목록·sitemap 에 없고
         # 메일로만 가는 주소라 /welcome/ 과 같은 이유로 noindex 한 줄을 더한다(다른 규칙은 없다 — 아래 루프가 지킨다).
-        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", "/subscribe/*", *blog})
-        for path in ("/files/*", "/welcome/*", "/subscribe/*", *blog):
+        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", "/subscribe/*", "/en/subscribe/*", *blog})
+        for path in ("/files/*", "/welcome/*", "/subscribe/*", "/en/subscribe/*", *blog):
             self.assertEqual(blocks[path], ["  X-Robots-Tag: noindex"], path)
 
     def test_headers_written_to_dist_root(self):
@@ -10817,6 +10828,40 @@ class WebFindingsFacetPageTest(unittest.TestCase):
                     self.assertIn(ex["key"], html,
                                   f'제외 항목 미고지: {meta["path"]}/{ex["key"]}')
 
+    def test_excluded_items_read_as_names_not_internal_notes(self):
+        """[2026-12-28] 화면에 "TH 18건(표본 미달(<20))" 이 그대로 실렸다 — 나라는 이름으로, 내부 사유는 뺀다."""
+        checked = 0
+        for tree, facets in (("", render.load_findings_facets()),
+                             ("en/", render.load_findings_facets(render.FINDINGS_FACETS_EN_FILE))):
+            tr = render._KO if not tree else grm_i18n.Translator(
+                "en", json.loads(grm_i18n.catalog_path("en").read_text(encoding="utf-8")))
+            axis = next(a for a in facets["axes"] if a["axis"] == "country")
+            html = (self.single / tree / "findings" / "country" / "index.html").read_text(encoding="utf-8")
+            tail = html[html.index(tr("여기에 없는 것")):]
+            tail = tail[:tail.index("</div>")]
+            text = re.sub(r"<[^>]+>", "", tail)
+            for word in ("표본", "미달", "정본", "too few", "canonical", "<20", "))"):
+                self.assertNotIn(word, text)
+            self.assertIsNone(re.search(r"\b[A-Z]{2} \d", text), text[:200])
+            for ex in axis["excluded"]:
+                name = render.import_alerts_page.COUNTRY_LABELS_KO.get(ex["key"], "국가 미상" if not ex["key"] else "")
+                self.assertTrue(name, f"나라 이름이 없는 코드: {ex['key']}")
+                self.assertIn(tr("{name} {n}건", name=tr(name), n=f"{ex['findings']:,}"), text)
+                if ex["key"]:
+                    self.assertIn(f"findings/index.html?country={ex['key']}\"", tail)
+                checked += 1
+        self.assertGreater(checked, 0)
+
+    def test_excluded_item_without_a_name_is_counted_not_shown_as_code(self):
+        view = render.facet_excluded_view("country", [
+            {"key": "TH", "findings": 18, "reason": "표본 미달(<20)"},
+            {"key": "ZZ", "findings": 3, "reason": "표본 미달(<20)"},
+            {"key": "", "findings": 5, "reason": "국가 미상(원문에 표기 없음)"}])
+        self.assertEqual(view, [
+            {"name": "태국", "findings": 18, "query": "country=TH"},
+            {"name": "기타", "findings": 3, "query": ""},
+            {"name": "국가 미상", "findings": 5, "query": ""}])
+
     def test_filter_deeplink_uses_findings_query_key(self):
         for axis, meta in self._axes():
             for item in axis["items"][:3]:
@@ -11811,8 +11856,23 @@ class WebFindingsDocPageTest(unittest.TestCase):
         def _norm(x: str) -> str:
             return re.sub(r"\s+", " ", x).strip()
 
+        # [회신 평가 2026-12-27] 명단(wl_reply_eval.json)의 문서는 FDA 의 회신 평가가 문서 끝 칸에 있다. 표본에
+        # 들어오는지에 기대지 않고 명단 문서 전부를 국·영 화면에서 같은 엄격함(전체 일치)으로 본다.
+        import test_wl_reply_eval as reply_page
+        import wl_reply_eval
+        docs = [dict(d) for d in self.data["documents"]]
+        wl_reply_eval.attach({"documents": docs})
+        listed = {d["slug"]: d for d in docs if "reply_eval" in d}
+        self.assertGreater(len(listed), 0)
+        for slug, doc in listed.items():
+            reply_page.check_page(self, self._page(slug), doc, "ko")
+            en = self.out / "en" / "findings" / "doc" / slug / "index.html"
+            reply_page.check_page(self, en.read_bytes().decode("utf-8"), doc, "en")
+
         checked = split_checked = 0
         for doc in self._sample_docs(8):
+            if doc["slug"] in listed:
+                continue                                     # 위에서 전체 일치로 확인했다
             page = self._page(doc["slug"])
             articles = re.findall(r'<article class="fd-item" id="([^"]+)">(.*?)</article>', page, re.S)
             self.assertEqual([a[0] for a in articles], [f["finding_id"] for f in doc["findings"]],
@@ -12146,8 +12206,10 @@ class WebFindingsDocPageTest(unittest.TestCase):
         self.assertTrue(multi, "문서 2건 이상 업체가 없다(배선 확인)")
         for doc in multi:
             html = self._page(doc["slug"])
-            self.assertIn("같은 업체의 다른 기록", html, doc["slug"])
-            section = html.split("같은 업체의 다른 기록", 1)[1].split("</section>", 1)[0]
+            # [내용부터 2026-12-28] 첫 등장은 머리의 바로가기다 — 칸은 id 로 찾고, 바로가기가 그 칸을 가리키는지도 본다.
+            self.assertIn('<a href="#same-firm">같은 업체의 다른 기록</a>', html, doc["slug"])
+            section = html.split('id="same-firm"', 1)[1].split("</section>", 1)[0]
+            self.assertIn(">같은 업체의 다른 기록</h2>", section, doc["slug"])
             targets = _re.findall(r"findings/doc/([A-Za-z0-9._-]+)/", section)
             self.assertTrue(targets, f"같은 업체 링크 0건: {doc['slug']}")
             self.assertNotIn(doc["slug"], targets, "자기 자신을 링크했다")
@@ -13465,9 +13527,11 @@ class WebSiteQa1224Test(unittest.TestCase):
         self.assertIn(".mt-tb thead{display:none}", read("templates/partials/monthly_topics_style.html"))
         self.assertIn("e.key==='Escape'&&_nm.classList.contains('open')", read("templates/base.html"))
         for name, c in (("findings_clause", "fx"), ("findings_clause_eu", "fx"), ("findings_clause_index", "fx"),
-                        ("findings_facet", "fx"), ("findings_doc", "fd"), ("findings_doc_list", "dl"),
+                        ("findings_facet", "fx"), ("findings_doc_list", "dl"),
                         ("findings_firm_page", "ff")):
             self.assertIn(f".{c}-crumb + .kick{{margin-top:18px}}", read(f"templates/{name}.html"), name)
+        # [내용부터 2026-12-28 · 대표 승인] 지적 문서 화면은 제목 위 영문 줄을 뺐다 — 다시 생기면 위 규칙도 함께 필요하다.
+        self.assertNotIn('class="kick"', read("templates/findings_doc.html"))
         base = read("templates/base.html")
         self.assertIn(":where(main) > .wrap.page-head:where(:first-child){padding-top:24px}", base)
         self.assertNotIn("#grm-me{padding:40px 0", base)
@@ -16638,6 +16702,22 @@ class WebDiscoveryHubTest(unittest.TestCase):
         self.assertEqual(hrefs[0], expected[0]["slug"],
                          "첫 항목은 최신 공개 문서를 가리켜야 한다")
 
+    def test_search_shell_static_docs_show_both_dates(self):
+        """[2026-12-28] 공개일과 실사일이 다른 문서는 둘 다 이름을 붙여 적는다 — 옛 실사가 최근 지적으로 읽히지 않게."""
+        docs = {d["slug"]: d for d in json.loads(render.FINDINGS_DOCS_FILE.read_text(encoding="utf-8"))["documents"]}
+        both = 0
+        for html, pub, insp in ((self.html, "{} 공개", "{} 실사"), (self.en_html, "Published {}", "Inspected {}")):
+            for slug, head in re.findall(r'fnd-static-item" href="\.\./findings/doc/([^/"]+)/">\s*<span class="fnd-rc-head">'
+                                         r'(.*?)<span class="fnd-rc-src">', html, re.S):
+                d = docs[slug]
+                texts = re.findall(r">([^<]+)</span>", head)
+                if d.get("inspection_date") and d["inspection_date"] != d["published_date"]:
+                    both += 1
+                    self.assertEqual(texts, [pub.format(d["published_date"]), insp.format(d["inspection_date"])], slug)
+                else:
+                    self.assertEqual(texts, [d["published_date"]], slug)
+        self.assertGreater(both, 0, "두 날짜가 다른 문서가 없다 — 가드가 비어 돈다")
+
     def test_search_shell_static_docs_no_placeholder_leak(self):
         block = fnd_results_block(self.html)
         self.assertIsNone(re.search(r"\bNone\b", block), "정적 항목에 None 이 새면 안 된다")
@@ -16675,16 +16755,20 @@ class WebDiscoveryHubTest(unittest.TestCase):
         self.assertNotIn("?q=", src)
 
     def test_findings_js_still_replaces_results_wholesale_on_first_render(self):
-        """findings.js 의 render() 는 여전히 `resultsEl.textContent = ""` 로 #fnd-results
-        를 통째로 비운 뒤 다시 채운다 — 정적 목록이 그 자리에 있어도 첫 성공 응답이
-        오면 자동으로 사라진다(별도 정리 코드 불필요). 이 가드가 깨지면 정적 목록과
-        라이브 결과가 함께 쌓여 화면에 중복 노출된다."""
+        """findings.js 의 render() 는 `clearResults()` 로 #fnd-results 를 비운 뒤 다시
+        채운다 — 정적 목록이 그 자리에 있어도 첫 성공 응답이 오면 자동으로 사라진다.
+        [내용부터 2026-12-28] 남는 것은 목록 속 구독 칸 하나뿐이다(칸이 없으면 통째로 비운다).
+        이 가드가 깨지면 정적 목록과 라이브 결과가 함께 쌓여 화면에 중복 노출된다.
+        실제로 돌린 결과는 tests/test_subscribe_prompts.py 가 본다."""
         fn = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         render_fn = js_function_body(fn, "  function render() {")
-        self.assertIn('resultsEl.textContent = "";', render_fn)
-        self.assertLess(render_fn.index('resultsEl.textContent = "";'),
-                        render_fn.index("resultsEl.appendChild(frag);"),
+        self.assertIn("clearResults();", render_fn)
+        self.assertLess(render_fn.index("clearResults();"),
+                        render_fn.index("fillResults(cards);"),
                         "비우기가 채우기보다 먼저여야 정적 목록이 새 결과와 섞이지 않는다")
+        clear_fn = js_function_body(fn, "  function clearResults() {")
+        self.assertIn('if (!subBox) { resultsEl.textContent = ""; return; }', clear_fn)
+        self.assertIn("if (n !== subBox) resultsEl.removeChild(n);", clear_fn)
 
     def test_findings_js_error_path_does_not_touch_results(self):
         """RPC 가 실패하면(#fnd-error 노출) 정적 목록이 그대로 남아야 한다 — showState()
@@ -18508,6 +18592,8 @@ class WebEnBriefTest(unittest.TestCase):
                         # EVIDENCE_BASIS_LABELS 로 방문자 문구가 되므로, 실제로 tr() 을 타는 값을 본다.
                         if key == "evidence_basis":
                             v = render.EVIDENCE_BASIS_LABELS.get(str(v), str(v))
+                            if not v:      # 근거 줄을 그리지 않는 값 — tr() 을 타지 않는다
+                                continue
                         seen.add(str(v))
                 for f in c.get("facts") or []:
                     if f.get("label"):
@@ -19523,6 +19609,35 @@ class WebEnGlossaryTest(unittest.TestCase):
         cls.dir = cls.out / "en" / "glossary"
 
     # ── 데이터 ──────────────────────────────────────────────────────────────
+    def test_english_source_drops_our_korean_notes_but_keeps_document_names(self):
+        """[2026-12-26] 영문 출처에는 실제 문서·법령 이름만 한국어로 남는다 — 우리가 덧붙인 설명은 뺀다."""
+        f = render._glossary_source_for_lang
+        for src, want in (
+                ("ICH Q13 (2022), §1.2 Scope(용어집 정의 조항 없음, 범위 서술); §2.1 Different Modes of CM",
+                 "ICH Q13 (2022), §1.2 Scope; §2.1 Different Modes of CM"),
+                ("ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Shelf Life (p.75). 종전 Q1A(R2) 는 Q1 으로 대체됨",
+                 "ICH Q1 (2026-11-17) §16 Glossary — Shelf Life (p.75)")):
+            self.assertEqual(f(src, "en"), (want, False))
+            self.assertEqual(f(src, "ko"), (src, False))
+        law = "「약사법」 제39조제1항(위해의약품등의 회수)"
+        self.assertEqual(f(law, "en"), (law, True))
+        left = [(t["id"], p) for t in self.terms for p in f(t["definition_source"], "en")[0].split("; ")
+                if re.search(r"[가-힣]", p) and "「" not in p
+                and not re.match(r"의약품 (제조 및 품질관리에 관한 규정|등의 안전에 관한 규칙)", p)]
+        self.assertEqual(left, [])
+
+    def test_ich_sources_carry_the_copyright_line(self):
+        """ICH 는 저작권 표시와 번역 사실 표시를 조건으로 이용을 허락한다 — ICH 가 든 출처에만 붙인다."""
+        f = render._glossary_source_credit
+        for src in ("ICH Q9(R1), Glossary", "「규정」 [별표 13] 용어 (ICH Q8(R2) Glossary)"):
+            self.assertEqual((f(src, "ko"), f(src, "en")), ("© ICH · 국문은 GRM 번역", "© ICH"))
+        for src in ("EU GMP Annex 15, §12 Glossary", "WHO TRS 1044, LICHEN"):
+            self.assertEqual((f(src, "ko"), f(src, "en")), ("", ""))
+        for t in self.terms:
+            html = (self.dir / t["id"] / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count('<span class="gt-src-c">© ICH</span>'),
+                             int(bool(f(t["definition_source"], "en"))), t["id"])
+
     def test_every_term_has_english_definition(self):
         """빠짐이 있으면 그 페이지만 한국어가 된다 — 부분 영어를 만들지 않는다."""
         self.assertGreater(len(self.terms), 200)
@@ -19590,7 +19705,7 @@ class WebEnGlossaryTest(unittest.TestCase):
         """거르지 않는 대신 **밝힌다** — 밝히지 않으면 번역 누락으로 읽힌다."""
         idx = (self.dir / "index.html").read_text(encoding="utf-8")
         n = sum(1 for t in self.terms
-                if re.search(r"[가-힣]", t.get("definition_source") or "")
+                if render._glossary_source_for_lang(t.get("definition_source") or "", "en")[1]  # 화면에 남는 값
                 or any(re.search(r"[가-힣]", str(r)) for r in (t.get("reg_refs") or [])))
         self.assertGreater(n, 0, "이 가드가 아무것도 안 지킨다")
         self.assertIn(f"For {n:,} of these terms", idx.replace(",", ",")) if n >= 1000 \
@@ -21283,6 +21398,8 @@ class WebGlossarySaveTest(unittest.TestCase):
             para = html[line:html.index("</p>", line)]
             self.assertIn(str(_esc(t["definition_source"])), para,
                           f'출처 줄의 값이 정본과 다르다: {t["id"]}')
+            self.assertEqual("© ICH · 국문은 GRM 번역" in para,
+                             bool(render._glossary_source_credit(t["definition_source"], "ko")), t["id"])
 
     # ── ⑦ 런타임 층 얕은 가드(정적 검사가 원리적으로 못 보는 자리) ───────────
     def test_reactions_js_wires_the_pending_save_and_the_terms_list(self):
@@ -22175,7 +22292,7 @@ class WebVisitorCopyFixSweepTest(unittest.TestCase):
     # ── D5 ──────────────────────────────────────────────────────────────────
     def test_status_label_accepted_relabeled_and_card_badge_suppressed(self):
         self.assertNotIn("검토 완료", self.findings_js)
-        self.assertIn('accepted: _t("자동 게이트 통과")', self.findings_js)
+        self.assertIn('accepted: _t("자동 점검 통과")', self.findings_js)
         # 카드 배지 렌더 분기 — accepted 는 명시적으로 배지 생성에서 제외돼야 한다.
         self.assertIn('row.review_status !== "accepted"', self.findings_js)
         # facet 필터 라벨(ACTIVE_FILTER_DEFS·selectOptionLabel)은 STATUS_LABEL 을 그대로
@@ -22375,7 +22492,7 @@ class WebSitePopupTest(unittest.TestCase):
 
 
 class WebSitePromoTest(unittest.TestCase):
-    """홍보 카드(2026-12-18) — 오른쪽 아래 비모달 카드. 캠페인 id·종료일·한/영 문안은
+    """홍보 카드(2026-12-18, 2026-12-28 부터 본문 맨 끝에 놓인다 — 떠서 가리지 않는다). 캠페인 id·종료일·한/영 문안은
     assets/site-promo.json 한 곳, 페이지에는 스크립트 태그 한 줄(두 언어 트리 공통). 스크립트는
     <html lang> 으로 JSON 의 ko/en 칸을 고른다(템플릿은 언어를 고르지 않는다). 렌더 결과(문안·링크)와
     종료일은 node 로 스크립트를 최소 DOM 대역 위에서 실제로 돌려 확인한다(node 가 없으면 그 시험만 건너뜀)."""
@@ -22395,14 +22512,16 @@ class WebSitePromoTest(unittest.TestCase):
         cls.js = (WEB_DIR / "assets" / "site-promo.js").read_text(encoding="utf-8")
         cls.cfg = json.loads((WEB_DIR / "assets" / "site-promo.json").read_text(encoding="utf-8"))
 
-    def _run(self, lang, now, store=None, click=None, pathname=None, box=None):
+    def _run(self, lang, now, store=None, click=None, pathname=None, view=None, host=None):
         if not self.NODE:
             self.skipTest("node 없음")
         env = dict(os.environ)
         if click is not None:
             env["PROMO_CLICK"] = str(click)
-        if box is not None:
-            env["PROMO_BOX"] = ",".join(map(str, box))
+        if view is not None:
+            env["PROMO_VIEW"] = ",".join(map(str, view))
+        if host is not None:
+            env["PROMO_HOST"] = host
         args = [self.NODE, str(self.HARNESS), lang, now, json.dumps(store or {})]
         if pathname:
             args.append(pathname)
@@ -22447,8 +22566,7 @@ class WebSitePromoTest(unittest.TestCase):
         self.assertRegex(c["ko"]["id"], r"^grm_promo_[a-z0-9_]+$")
         self.assertNotEqual(c["ko"]["id"], c["id"])
         self.assertEqual(c["ko"]["until"], self.CAMPAIGN_END)
-        self.assertEqual(c["show_after_ms"], 4000)
-        self.assertEqual(c["show_after_scroll_px"], 400)
+        self.assertEqual([k for k in c if k.startswith("show_after")], [], "본문 끝 카드는 기다렸다 뜨지 않는다")
         self.assertIn("/admin/", c["skip_paths"])
         # 코드에는 한글이 문안으로 없어야 한다(주석은 허용) — 문장은 전부 JSON.
         code_only = re.sub(r"/\*.*?\*/", "", self.js, flags=re.S)
@@ -22458,8 +22576,7 @@ class WebSitePromoTest(unittest.TestCase):
     def test_language_strings_and_clause_term_hrefs_ko_and_en(self):
         ko = self._run("ko", "2026-12-18T00:00:00Z")
         en = self._run("en", "2026-12-18T00:00:00Z")
-        self.assertEqual(ko["delay"], 4000)
-        self.assertEqual(ko["role"], "dialog")
+        self.assertEqual((ko["tag"], ko["role"]), ("aside", None), "본문 속 칸이지 대화상자가 아니다")
         self.assertTrue(ko["label"] and en["label"])
         for s in ("483 회신 점검", "질문지 PDF", "회신을 내기 전에", "사례 보기", "무료 구독",
                   "오늘 하루 보지 않기", "다시 보지 않기"):
@@ -22499,14 +22616,36 @@ class WebSitePromoTest(unittest.TestCase):
             self.assertEqual(self._run("ko", now, pathname=path)["scheduled"], 0, path)
         self.assertEqual(self._run("en", now, pathname="/en/glossary/capa/")["scheduled"], 1)
 
-    def test_korean_card_waits_while_a_subscribe_box_is_on_screen(self):
-        """국문 카드와 구독 칸은 같은 질문지를 말한다 — 칸이 보이면 기다렸다가 칸이 나간 뒤 뜨고, 다시 보이면 비킨다.
-        칸이 없는 페이지와 영문 카드는 종전대로 바로 뜬다."""
+    def test_card_sits_at_the_end_of_the_body_and_covers_nothing(self):
+        """[내용부터 2026-12-28 · 대표 승인] 카드는 본문 흐름 안에 자리를 차지한다 — 두 언어 모두 body 에 떠 붙지 않고,
+        바로 놓이며(타이머 0), 스크롤에 따라 숨거나 움직이지 않는다. 종전에는 오른쪽 아래에 떠서 글과 이메일 칸을 덮었다."""
         now = "2026-12-23T00:00:00Z"
-        self.assertEqual(self._run("ko", now, box=[1, 1, 0, 1, 0])["steps"], ["none", "none", "shown", "aside", "shown"])
-        self.assertEqual(self._run("ko", now, box=[0, 1])["steps"], ["shown", "aside"])
-        self.assertTrue(self._run("ko", now)["rendered"])
-        self.assertEqual(self._run("en", now, box=[1, 0, 1])["steps"], ["shown", "shown", "shown"])
+        for lang in ("ko", "en"):
+            for host, cls in ((None, "wrap"), ("ct-body", "wrap ct-body"), ("fd-body", "wrap fd-body")):
+                with self.subTest(lang=lang, host=host):
+                    r = self._run(lang, now, host=host, view=[0, 1, 0, 1])
+                    self.assertTrue(r["rendered"])
+                    self.assertEqual(r["overlay"], 0, "카드가 본문 밖(body)에 떠 붙었다")
+                    self.assertEqual(r["hostClass"], cls)
+                    self.assertEqual(r["timers"], 0)
+                    self.assertEqual(r["style"], {}, "스크롤에 따라 숨기거나 옮긴다")
+            self.assertFalse(self._run(lang, now, host="none")["rendered"])
+        css = self.js[self.js.index("var CSS ="):self.js.index("function run(")]
+        self.assertNotRegex(css, r"position:(fixed|sticky)")
+        roots = re.findall(r"\.grm-promo(?:\.one)?\{([^{}]*)\}", css)
+        self.assertGreaterEqual(len(roots), 3)
+        self.assertIn("position:relative", roots[0])
+        for rule in roots:
+            self.assertNotRegex(rule, r"position:absolute|z-index|margin[^;]*[ :]-")
+        # 자리를 고르는 코드는 끝에 붙이기뿐이다 — 글 사이나 앞에 끼지 않는다.
+        self.assertNotIn("insertBefore", self.js)
+
+    def test_shown_is_counted_once_and_only_when_on_screen(self):
+        now = "2026-12-23T00:00:00Z"
+        for lang in ("ko", "en"):
+            self.assertEqual(self._run(lang, now, view=[0, 0])["seen"], [])
+            self.assertEqual(self._run(lang, now, view=[0, 1, 0, 1])["seen"], ["promo-shown"])
+            self.assertEqual(self._run(lang, now, view=[1, 1])["seen"], ["promo-shown"])
 
     def test_korean_card_questions_and_case_link_come_from_the_checklist(self):
         sheet = json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))
@@ -22544,10 +22683,10 @@ class WebSitePromoTest(unittest.TestCase):
         never = self._run("ko", now_ms, click=1)
         self.assertEqual(never["store"][cid + ".never"], "1")
 
-    def test_non_modal_esc_close_and_mobile_compact_in_code(self):
-        for banned in ("aria-modal", ".focus(", "backdrop"):
+    def test_non_modal_and_mobile_compact_in_code(self):
+        # Esc 로 닫지 않는다 — 떠 있지 않은 칸이 Esc 에 사라지면 까닭을 알 수 없다(× 와 두 단추로 닫는다).
+        for banned in ("aria-modal", ".focus(", "backdrop", "Escape"):
             self.assertNotIn(banned, self.js)
-        self.assertIn('"Escape"', self.js)
         self.assertIn("prefers-reduced-motion", self.js)
         self.assertIn("focus-visible", self.js)
         self.assertIn("max-width:559px", self.js)
@@ -22706,7 +22845,12 @@ class WebTier1BarsAndDatesTest(unittest.TestCase):
         head = js[js.index("function buildDocHead(rows)"):]
         head = head[:head.index("function ", 10)]
         self.assertIn('"fnd-doc-count fnd-doc-insp"', head)
-        self.assertIn('_t("실사일")', head)
+        self.assertIn("_showInspDate(inspSpot, inspD)", head)
+        # [2026-12-28] 두 날짜에 모두 이름이 붙는다 — 맵이 늦게 와도 같은 함수가 채운다.
+        fn = js[js.index("function _showInspDate(spot, d)"):js.index("function _pubDateText(row)")]
+        self.assertIn('_t("{date} 실사", { date: d })', fn)
+        self.assertIn('pub.textContent = _t("{date} 공개", { date: pub.textContent })', fn)
+        self.assertIn("_showInspDate(spots[i], d)", js[js.index("function _fillInspDates()"):js.index("function _fetchInspDates(")])
         # 공개일 표기는 그대로 앞에 남는다(정렬 기준 원칙 불변)
         self.assertLess(head.index('"fnd-doc-date", head.published_date'), head.index("fnd-doc-insp"))
 

@@ -276,7 +276,7 @@ class SimilarRetryOn5xx(unittest.TestCase):
 
     def test_transient_500_at_min_batch_recovers_after_wait(self):
         ok = self._resp(200, {"processed": 3, "edges": 2, "pending": 0})
-        seq = [self._resp(500), self._resp(500), self._resp(500), ok]  # 20→10→5 에서 실패 후 대기 재시도 성공
+        seq = [self._resp(500), self._resp(500), self._resp(500), ok]  # 30·60·90초 물러난 뒤 성공
         with mock.patch("kg_link_new.requests.post", side_effect=seq),              mock.patch("kg_link_new.time.sleep") as sl:
             out = kg_link_new.link_similar("https://x", "k", 7)
         self.assertEqual(out["processed"], 3)

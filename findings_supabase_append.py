@@ -27,16 +27,17 @@ result object — only exception types and HTTP status codes are summarized.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Iterable
 
 import requests
 
 import findings_extractors
+import findings_hand_worded
 import findings_store
 import grm_findings as gf
 from grm_cli import BULK_BATCH_MAX, BulkWriteError, BulkWriteRun
 from grm_cli import normalize_supabase_url as _normalize_base_url
-from grm_common import SOURCE_EU_GMP_NCR, SOURCE_MHRA_GMP_NCR
+from grm_common import SOURCE_EU_GMP_NCR, SOURCE_FDA_WL, SOURCE_MHRA_GMP_NCR, log
 
 
 DEFAULT_TIMEOUT_SECONDS = 15
@@ -251,18 +252,69 @@ def _append_findings_row_by_row(
     return inserted, duplicate, bool(errors), errors
 
 
+def _without_stored_twins(
+    base_url: str, service_key: str, findings: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """(저장된 경고서한 지적과 끝부호·따옴표만 다른 글을 뺀 목록, 저장된 번호들). 조회 실패는 RuntimeError.
+
+    [2026-12-26] finding_id 도 유니크 인덱스도 글에서 나온다. 추출기가 끝에 '…' 를 붙이던 때 저장한 글을 지금 다시
+    뽑으면 번호가 달라, 같은 지적이 두 건이 된다. 수집·보강·재추출이 모두 이 함수로 넣으므로 여기서 막는다."""
+    raw_ids = sorted({str(f.get("raw_signal_id") or "") for f in findings if f.get("source") == SOURCE_FDA_WL} - {""})
+    if not raw_ids:
+        return findings, set()
+    from findings_supabase_backfill import _fetch_all_pages
+    from raw_body_followup import _same_key
+
+    stored: dict[tuple[str, str], set[str]] = {}
+    for start in range(0, len(raw_ids), _EXISTING_IDS_CHUNK):
+        for row in _fetch_all_pages(
+            base_url, service_key, "findings", select="finding_id,raw_signal_id,finding_text",
+            page_size=500, order="finding_id.asc",
+            extra_params={"raw_signal_id": f"in.({','.join(raw_ids[start:start + _EXISTING_IDS_CHUNK])})"},
+        ):
+            key = (str(row.get("raw_signal_id") or ""), _same_key(row.get("finding_text")))
+            stored.setdefault(key, set()).add(str(row.get("finding_id") or ""))
+    kept = []
+    for f in findings:
+        ids = stored.get((str(f.get("raw_signal_id") or ""), _same_key(f.get("finding_text"))), set())
+        if not ids or str(f.get("finding_id") or "") in ids:
+            kept.append(f)
+    return kept, {i for ids in stored.values() for i in ids}
+
+
 def _append_findings_batch(
     base_url: str,
     service_key: str,
     findings: list[dict[str, Any]],
     *,
     bulk: BulkWriteRun | None = None,
+    new_document: bool = False,
+    approved_ids: Iterable[str] = (),
 ) -> tuple[int, int, bool, list[str]]:
+    """findings 를 넣는다. new_document=True 는 방금 처음 저장한 문서(견줄 옛 글이 없다)일 때만 준다.
+
+    표기를 사람이 정한 서한(`findings_hand_worded`)의 새 글은 넣지 않고 번호를 errors 에 담아 알린다(실패로 세지 않는다).
+    approved_ids = 사람이 승인한 글 번호."""
     if not findings:
         return 0, 0, False, []
 
     inserted = 0
     duplicate = 0
+    notices: list[str] = []
+    stored_ids: set[str] = set()
+    if not new_document:
+        try:
+            kept, stored_ids = _without_stored_twins(base_url, service_key, findings)
+        except RuntimeError as exc:     # 견줄 수 없으면 넣지 않는다 — 두 건이 되는 것보다 다음 실행이 낫다
+            return 0, 0, True, [str(exc)]
+        duplicate = len(findings) - len(kept)
+        findings = kept
+    findings, held = findings_hand_worded.split_held(findings, stored_ids, approved_ids)
+    if held:
+        notices.append(findings_hand_worded.held_message(held))
+        log("WARN", notices[0])
+    if not findings:
+        return 0, duplicate, False, notices
     errors: list[str] = []
 
     def send(batch, _offset):
@@ -290,7 +342,7 @@ def _append_findings_batch(
         (bulk or BulkWriteRun()).write(findings, send)
     except BulkWriteError as exc:
         errors.append(str(exc))
-    return inserted, duplicate, bool(errors), errors
+    return inserted, duplicate, bool(errors), notices + errors
 
 
 def _append_raw_signal_with_findings(
@@ -316,6 +368,12 @@ def _append_raw_signal_with_findings(
             and str(raw_signal.get("source") or "") in (SOURCE_EU_GMP_NCR, SOURCE_MHRA_GMP_NCR)):
         findings = []
 
+    # [2026-12-28] 저장된 식약처 실사도 같다 — 표를 더 잘 읽게 되면 뭉친 옛 1건 옆에 줄마다 새 지적이 들어간다.
+    if (raw_result.status == "duplicate" and findings
+            and (raw_signal.get("source"), raw_signal.get("source_kind")) == ("MFDS", "gmp-inspection")):
+        log("WARN", f"이미 저장된 식약처 실사 {raw_signal.get('document_id')}: 읽은 지적 {len(findings)}건은 여기서 넣지 않음")
+        findings = []
+
     invalid = 0
     errors: list[str] = []
     valid_findings: list[dict[str, Any]] = []
@@ -332,7 +390,7 @@ def _append_raw_signal_with_findings(
         valid_findings.append(finding)
 
     inserted, duplicate, had_error, batch_errors = _append_findings_batch(
-        base_url, service_key, valid_findings,
+        base_url, service_key, valid_findings, new_document=raw_result.status == "inserted",
     )
     errors.extend(batch_errors)
 

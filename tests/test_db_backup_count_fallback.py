@@ -84,6 +84,23 @@ class LiveCountsFallbackTest(unittest.TestCase):
         self.assertEqual(len(get.calls), 1)
 
 
+    def test_counts_ask_for_one_column_not_whole_rows(self) -> None:
+        # 221 member_note 는 서비스 키가 memo 를 못 읽어 select=* 가 거부된다. 첫 칸만 물어야 백업이 산다.
+        schema = ('CREATE TABLE IF NOT EXISTS "public"."member_note" (\n    "user_id" "uuid" NOT NULL,\n    "memo" "text"\n);\n'
+                  "CREATE TABLE public.findings (\n    id text NOT NULL\n);\n")
+        columns = dbv.first_columns(schema)
+        self.assertEqual(columns, {"member_note": "user_id", "findings": "id"})
+        asked: list[tuple[str, str]] = []
+
+        def get(url, headers, params, timeout):
+            asked.append((headers["Prefer"], params["select"]))
+            return _Resp(504) if headers["Prefer"] == "count=exact" else _Resp(206, "3")
+
+        out = dbv.live_counts(self.URL, "k", ["member_note"], get=get, sleep=lambda s: None, columns=columns)
+        self.assertEqual(out["member_note"], 3)
+        self.assertEqual(set(asked), {("count=exact", "user_id"), ("count=planned", "user_id")})
+
+
 class CompareApproxTest(unittest.TestCase):
     def _cmp(self, live, dumped, approx=()):
         return dbv.compare(dict(live), dict(dumped), min_ratio=0.99,
@@ -124,12 +141,15 @@ class VerifyCliApproxTest(unittest.TestCase):
                 "COPY public.admin_audit_log (id) FROM stdin;\n" + "x\n" * 9 + "\\.\n")
         with tempfile.TemporaryDirectory() as d:
             dump, counts, report = (os.path.join(d, n) for n in ("data.sql", "counts.json", "r.md"))
+            schema = os.path.join(d, "schema.sql")
+            with open(schema, "w", encoding="utf-8") as fh:
+                fh.write("CREATE TABLE public.findings (\n    id text\n);\n")
             with open(dump, "w", encoding="utf-8") as fh:
                 fh.write(data)
             with open(counts, "w", encoding="utf-8") as fh:
                 json.dump({"findings": 3, "admin_audit_log": 12, dbv.APPROX_KEY: ["admin_audit_log"]}, fh)
             env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
-            rc = subprocess.run([sys.executable, dbv.__file__, "verify", "--dump", dump,
+            rc = subprocess.run([sys.executable, dbv.__file__, "verify", "--schema", schema, "--dump", dump,
                                  "--counts", counts, "--report", report, "--min-tables", "1",
                                  "--require", "findings"], env=env, capture_output=True).returncode
             self.assertEqual(rc, 0)

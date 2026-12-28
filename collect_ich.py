@@ -36,6 +36,7 @@ import re
 import time
 from datetime import date
 
+import intake_exclusion as _xl
 from grm_common import http_get_html, log
 from collect_intake import (
     IntakeItem,
@@ -65,6 +66,7 @@ MAX_LINE_CHARS = 140   # 이보다 길면 본문 문단으로 보고 제외(제�
 
 # ICH 토픽 코드 토큰 (Q1.., M1..). 제목은 코드로 시작하거나 코드를 포함한다.
 _CODE_RE = re.compile(r"\b([QM]\d{1,2}[A-Z]?)\b")
+_ANY_TOPIC_RE = re.compile(r"\b[QMES]\d{1,2}[A-Z]?\b")   # 버린 줄 가운데 지침으로 보이는 것(장부용)
 _TAG_RE = re.compile(r"<[^>]+>")
 _SCRIPT_STYLE_RE = re.compile(r"(?is)<(script|style)[^>]*>.*?</\1>")
 
@@ -117,6 +119,32 @@ def _candidate_titles(blocks: list[str]) -> list[str]:
     return out
 
 
+def _excluded_titles(blocks: list[str]) -> list[tuple[str, str]]:
+    """지침 번호가 있는데 `_candidate_titles` 가 버린 줄과 까닭(제외 장부용).
+
+    번호가 없는 줄은 메뉴·로그인·안내 문장이라 문서로 세지 않는다."""
+    kept = {t.lower() for t in _candidate_titles(blocks)}
+    out: dict[str, tuple[str, str]] = {}
+    for line in blocks:
+        if line.lower() in kept or not _ANY_TOPIC_RE.search(line):
+            continue
+        if not _CODE_RE.search(line):
+            reason = "other_topic_series"      # E(유효성)·S(안전성) 지침
+        elif len(line.split()) < 2:
+            reason = "code_only"
+        else:
+            reason = "title_too_long"
+        out.setdefault(line.lower(), (line, reason))
+    return list(out.values())
+
+
+def _record_excluded_titles(slug: str, blocks: list[str]) -> None:
+    for line, reason in _excluded_titles(blocks):
+        _xl.record(source=SOURCE_ICH, document_id=_document_id(slug, line), official_url=PUBLIC_BASE + slug,
+                   title=line, reason_code=reason, basis=_xl.BASIS_METADATA,
+                   rule_version=_xl.rule_fingerprint(("_candidate_titles",), ("collect_ich",)))
+
+
 def _relevance(blob: str) -> str:
     b = blob.lower()
     return "Likely" if any(t in b for t in _ICH_QA_TERMS) else "Possible"
@@ -163,7 +191,9 @@ def _collect_page(slug: str, type_or_class: str, required: bool,
     except RuntimeError as e:
         return [], f"ICH 페이지 수집 실패({admin_url}): {e}"
 
-    titles = _candidate_titles(_text_blocks(html_text))
+    blocks = _text_blocks(html_text)
+    titles = _candidate_titles(blocks)
+    _record_excluded_titles(slug, blocks)
 
     items: list[IntakeItem] = []
     for title in titles:

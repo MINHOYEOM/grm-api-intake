@@ -65,7 +65,8 @@ runs:
       shell: bash
       run: |
         set +e
-        has_eng() { tesseract --list-langs 2>/dev/null | tail -n +2 | grep -qx eng; }
+        # grep -q 를 파이프 끝에 두지 않는다 — 먼저 끝나면 앞 명령이 SIGPIPE 로 죽어 '없음'이 된다(pipefail).
+        has_eng() { local langs; langs="$(tesseract --list-langs 2>/dev/null | tail -n +2)" && grep -qx eng <<< "$langs"; }
         if command -v tesseract >/dev/null 2>&1 && has_eng; then
           echo "apt 경로로 설치됨 — 대체 경로 생략"
           exit 0

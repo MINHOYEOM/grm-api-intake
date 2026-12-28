@@ -648,6 +648,14 @@ def _evaluate_health(
             warning[:240],
         )
 
+    for gap in stats.gmp_deficiency_row_gaps:
+        health.add_warning(
+            "gmp-deficiency-row-gap",
+            "MFDS GMP Inspection",
+            "GMP 실사 지적을 원문보다 적게 읽음",
+            gap[:240],
+        )
+
     for label, cap in stats.collection_caps.items():
         if cap["cap_hit"]:
             health.add_warning("collection-cap-hit", label, cap["cap_warning"])
@@ -657,6 +665,17 @@ def _evaluate_health(
             "mfds-admin-total-count",
             "MFDS Admin",
             stats.mfds_admin_total_count_warning,
+        )
+
+    # [2026-12-26] 본문을 못 읽은 새 EMA 소식 — 상한·차단으로 넘긴 글도 까닭별로 센다.
+    news = stats.ema_news_body
+    if news.get("reasons"):
+        health.add_warning(
+            "ema-news-body-gap",
+            "EMA",
+            f"EMA 새 소식 본문 빈칸 {sum(news['reasons'].values())}건 / 대상 {news.get('targets', 0)}건 — "
+            + " · ".join(f"{k} {v}건" for k, v in sorted(news["reasons"].items())),
+            ", ".join(news["docs"][:20]),
         )
 
     # [2026-12-24] 식약처 첨부·법령 본문을 못 채운 문서 — 카드는 남기되 까닭별 건수를 드러낸다.
@@ -697,6 +716,15 @@ def _evaluate_health(
             f"WHOPIR 실사일 {stats.whopir_dateless}건 미추출 — 카드 날짜 미확인 + "
             "해당 건 findings raw_signals 미생성",
             f"dateless={stats.whopir_dateless}",
+        )
+    # 기관 이름마다 코드를 따로 둔다 — 경고 이슈가 새 이름마다 '신규'로 알린다.
+    for org, count in sorted(stats.hc_unknown_orgs.items()):
+        health.add_warning(
+            f"hc-unknown-org:{org}",
+            "Health Canada",
+            f"Health Canada 회수 목록에 처음 보는 기관 이름 '{org}' {count}건 — 수집하지 않음",
+            "의약품 공지가 섞여 있는지 확인하고 collect_hc 의 TARGET_ORGS 또는 "
+            "KNOWN_OUT_OF_SCOPE_ORGS 에 넣으세요.",
         )
     if stats.wl_body_failed > 0:
         health.add_warning(

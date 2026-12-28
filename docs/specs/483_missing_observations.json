@@ -1845,6 +1845,46 @@
     }
    ],
    "dropped": []
+  },
+  {
+   "document_id": "fda483-196551",
+   "cut": [
+    {
+     "number": "3",
+     "deficiency_md5": "1605f1d41d9132c700003a119502c95f",
+     "detail_before": "Specifically, Burkholderia cepacia, was isolated thirteen times during routine monitoring of your system in the Hosur Steriles Facility since March 13, 2021. According to your Qu Burkholderia cepacia is not considered an objectionable organism and no investigation was performed to determine the impact of recovering Burkholderia cepacia, a gram negative microorganism in your system. Youri 6 to clean non-dedicated equipment such as filling a fer tanks used in the aseptic production of sterile drug roducts. Furthermore is a raw component used in the manufacture of O TION 4 ield Alert Report was not submitted within three working days of receipt of information con g a failure of one or more distributed batches of a drug to meet the specifications established for it in the application. Specifically, Your firm failed to submiterat ield Alert Report (FAR) within three working days upon awareness ofan OOS failure during the 9M assay stability testing for4 Vinjection Suspension USP yeeulBatchPOhat was distributed in the United States. The investigation P #3341427 was initiated on November 25, 2023. Your Quality Director evaluated the investigation and determined that a FAR was not required. However, a Phase(>) manufacturing investigation was initiated and was not completed until January 11, 2024.",
+     "detail_after": "Specifically, Burkholderia cepacia, was isolated thirteen times during routine monitoring of your system in the Hosur Steriles Facility since March 13, 2021. According to your Qu Burkholderia cepacia is not considered an objectionable organism and no investigation was performed to determine the impact of recovering Burkholderia cepacia, a gram negative microorganism in your system. Youri 6 to clean non-dedicated equipment such as filling a fer tanks used in the aseptic production of sterile drug roducts. Furthermore is a raw component used in the manufacture of"
+    }
+   ],
+   "add": [
+    {
+     "number": "4",
+     "deficiency": "Field Alert Report was not submitted within three working days of receipt of information concerning a failure of one or more distributed batches of a drug to meet the specifications established for it in the application.",
+     "detail": "Specifically, Your firm failed to submiterat ield Alert Report (FAR) within three working days upon awareness ofan OOS failure during the 9M assay stability testing for4 Vinjection Suspension USP yeeulBatchPOhat was distributed in the United States. The investigation P #3341427 was initiated on November 25, 2023. Your Quality Director evaluated the investigation and determined that a FAR was not required. However, a Phase(>) manufacturing investigation was initiated and was not completed until January 11, 2024.",
+     "finding_id": "finding-a43974e9ba892b539bd3a86e"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "document_id": "fda483-196702",
+   "cut": [
+    {
+     "number": "4",
+     "deficiency_md5": "ca1431a283d47628e785691fa4437699",
+     "detail_before": "Your for bioburden follows which states to However, your operational procedure titled states to OBSERAVTION 5 Written production and process control procedures are not followed in the execution of production and process control functions. Specifically, on April 7, 2026, during the a manufacturing operator The manufacturing operator proceeded to conduct the desniteinstructions providedin n controlled/classified areas. sole \\A 9 uf yi",
+     "detail_after": "Your for bioburden follows which states to However, your operational procedure titled states to"
+    }
+   ],
+   "add": [
+    {
+     "number": "5",
+     "deficiency": "Written production and process control procedures are not followed in the execution of production and process control functions.",
+     "detail": "Specifically, on April 7, 2026, during the a manufacturing operator The manufacturing operator proceeded to conduct the desniteinstructions providedin n controlled/classified areas.",
+     "finding_id": "finding-55b77ddf09a7d0b4cb914423"
+    }
+   ],
+   "dropped": []
   }
  ]
 }

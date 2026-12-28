@@ -19,6 +19,14 @@ on:
         description: '적재일 하한(YYYY-MM-DD). 비우면 전 기간'
         type: string
         default: ''
+      ids:
+        description: '이 문서 번호만(쉼표 구분, 최대 100). 비우면 빈 행 전부'
+        type: string
+        default: ''
+      record_absent:
+        description: '원문이 404·410 인 EMA·ECA 행에 그 까닭만 적는다(본문 칸은 그대로)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,6 +67,8 @@ jobs:
           IN_APPLY: ${{ inputs.apply }}
           IN_SOURCES: ${{ inputs.sources }}
           IN_SINCE: ${{ inputs.ingested_since }}
+          IN_IDS: ${{ inputs.ids }}
+          IN_ABSENT: ${{ inputs.record_absent }}
         run: |
           set -uo pipefail
           args=(--output blank_excerpts_report.json)
@@ -73,6 +83,11 @@ jobs:
               case "$s" in who|ema|eca|mhra) args+=(--source "$s") ;; *) echo "::error::알 수 없는 소스: $s"; exit 2 ;; esac
             done
           fi
+          if [ -n "${IN_IDS:-}" ]; then
+            if ! grep -qE '^[A-Za-z0-9_, -]+$' <<< "$IN_IDS"; then echo "::error::ids 는 문서 번호(쉼표 구분)"; exit 2; fi
+            args+=(--ids "$IN_IDS")
+          fi
+          if [ "${IN_ABSENT:-false}" = "true" ]; then args+=(--record-absent); fi
           if [ "${IN_APPLY:-false}" = "true" ]; then args+=(--apply); fi
           # 러너 기본 셸은 bash -e 라 `rc=$?` 앞에서 exit 1(못 채운 행 있음)이 단계를 죽였다(11-25 dry run 45530338720).
           rc=0

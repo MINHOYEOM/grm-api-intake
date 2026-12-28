@@ -163,6 +163,10 @@ class FetchOutcome:
     source_received: int | None = None
     source_items: dict[str, str] | None = None
     source_firms: dict[str, str] | None = None     # 같은 색인의 document_id → 업체명(업체명 변경 짝 표시용)
+    # [2026-12-28] 피드를 실제로 읽었다는 증거: 창과 상관없이 게시일이 있는 글 수(피드가 여럿이면 가장 적은 피드)와
+    # 가장 새 글의 게시일. 창 안 0건이 '원천이 조용함'인지 '빈 응답'인지 주간 낙차 점검이 가른다.
+    feed_entries: int = 0
+    feed_newest: str = ""
 
 
 @dataclass(frozen=True)
@@ -199,6 +203,8 @@ class SourceResult:
     notes: list[str] = field(default_factory=list)
     # 규칙상 일부러 뺀 글 — 사유별 건수(장부 사유 + 독립 목록에서만 본 규칙 제외). 놓침과 따로 센다.
     excluded_reasons: dict[str, int] = field(default_factory=dict)
+    feed_entries: int = 0
+    feed_newest: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -209,6 +215,7 @@ class SourceResult:
             "deferred": list(self.deferred), "pre_ledger": list(self.pre_ledger),
             "error": self.error, "partial": self.partial, "notes": list(self.notes),
             "excluded_reasons": dict(self.excluded_reasons),
+            "feed": {"entries": self.feed_entries, "newest": self.feed_newest},
         }
 
 
@@ -304,7 +311,8 @@ def reconcile_source(
         key=spec.key, source=spec.source, label=spec.label, slug=spec.slug, verdict=V_OK,
         window_start=window[0].isoformat(), window_end=window[1].isoformat(), counts=counts,
         partial=outcome.partial, notes=list(outcome.notes),
-        excluded_reasons={f"{k}(RSS 밖 목록)": v for k, v in sorted(outcome.rule_excluded.items())})
+        excluded_reasons={f"{k}(RSS 밖 목록)": v for k, v in sorted(outcome.rule_excluded.items())},
+        feed_entries=outcome.feed_entries, feed_newest=outcome.feed_newest)
     if outcome.undated:
         res.notes.append(f"게시일 없는 항목 {outcome.undated}건은 창 판정이 불가능해 세지 않았다")
     if not outcome.enabled:
@@ -680,6 +688,8 @@ def fetch_mfds_rss(start: date, end: date) -> FetchOutcome:
 MFDS_BOARD_LIST_PATHS: dict[str, str] = {
     "data0013": "m_218", "data0011": "m_1060", "data0010": "m_1059", "data0009": "m_209",
     "data0008": "m_207", "data0005": "m_211", "seohan001": "m_1067",
+    # 공고·공지·보도자료(ENABLE_MFDS_NOTICE_BOARDS 일 때만 수집기·대조기에 들어온다, 2026-12-28)
+    "ntc0004": "m_76", "ntc0003": "m_74", "ntc0021": "m_99",
 }
 MFDS_BOARD_LIST_MAX_PAGES = 8          # 쪽당 10건 — 기본 창(7일)은 보통 1~2쪽, 몰아 올린 주도 80건까지
 _MFDS_LIST_ITEM_RE = re.compile(r'<a\s+href="\./view\.do\?seq=(\d+)[^"]*"[^>]*class="title"[^>]*>(.*?)</a>', re.S)
@@ -822,6 +832,7 @@ def fetch_rss_spec(feed_spec: Any, start: date, end: date) -> FetchOutcome:
     notes: list[str] = []
     failed: list[str] = []
     undated = 0
+    dated: list[list[str]] = []
     for feed_name, feed_url in feed_spec.feeds:
         try:
             root = ci.http_get_xml(feed_url)
@@ -832,12 +843,16 @@ def fetch_rss_spec(feed_spec: Any, start: date, end: date) -> FetchOutcome:
         got, n_undated = rss_docs_from_root(feed_spec, root, feed_name, feed_url, start, end)
         docs.extend(got)
         undated += n_undated
+        dated.append([f.date_iso for el in feed_spec.iter_items(root)
+                      if (f := feed_spec.extract(el, feed_name, feed_url)).date_iso])
     if len(failed) == len(feed_spec.feeds):
         raise SourceFetchError("; ".join(notes)[:300] or f"{feed_spec.label} 전 피드 실패")
     partial = bool(failed)
     if partial:
         notes.insert(0, f"피드 {len(failed)}/{len(feed_spec.feeds)} 실패({', '.join(failed)}) — 목록이 전수가 아닐 수 있다")
-    return FetchOutcome(docs=_dedupe(docs), partial=partial, notes=notes, undated=undated)
+    return FetchOutcome(docs=_dedupe(docs), partial=partial, notes=notes, undated=undated,
+                        feed_entries=min((len(d) for d in dated), default=0),
+                        feed_newest=max((d for ds in dated for d in ds), default=""))
 
 
 def fetch_eca(start: date, end: date) -> FetchOutcome:

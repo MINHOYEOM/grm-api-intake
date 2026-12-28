@@ -17,6 +17,11 @@ newsletter-en)이 생겨야 한다. 그 판정을 워크플로 `if` 식에 두�
 본문 아무 데나 `publish/brief-` 가 들어 있다고 발행으로 보지 않는다(브랜치 이름을 언급한
 수리 커밋이 발송을 깨우면 안 된다). 제목만 본다.
 
+배포가 밀린 경우(2026-12-25) — main 배포는 다음 머지가 오면 취소된다(cancel-in-progress). 발행 배포가 취소되면
+그 호는 뒤이은 배포로 라이브에 오르는데, 그 커밋 제목은 발행이 아니라서 발송이 생기지 않는다. 그래서 성공한
+배포의 커밋 제목이 발행이 아니면 그 배포에 들어 있는 최근 커밋 제목(RECENT_TITLES)에서 발행을 찾는다.
+이미 보낸 호는 발송 쪽 캠페인 이름 확인이 걸러 두 번 나가지 않는다.
+
 CLI: `python publish_trigger.py` — 환경변수 EVENT_NAME·WR_CONCLUSION·HEAD_MESSAGE 를 읽어
 stdout 에 `is_publish=…`·`publish_date=…`·`reason=…` 라인을 낸다(GITHUB_OUTPUT 에 그대로
 append). 종료코드는 늘 0 — 결과는 값으로만 전달한다. 표준 라이브러리만 쓴다.
@@ -53,13 +58,21 @@ def classify_commit(message: str | None) -> tuple[bool, str, str | None]:
     return False, f"발행 커밋 아님: {title[:80]}", None
 
 
-def decide(event_name: str, wr_conclusion: str, head_message: str | None) -> tuple[bool, str, str | None]:
+def decide(event_name: str, wr_conclusion: str, head_message: str | None,
+           recent_titles: str = "") -> tuple[bool, str, str | None]:
     """발송 잡을 만들 것인가. workflow_run 이 아니면(예약·수동) 늘 참 — 그쪽은 기존 경로."""
     if event_name != "workflow_run":
         return True, f"{event_name or '(없음)'} — 발행 판정 대상 아님(기존 경로)", None
     if wr_conclusion != "success":
         return False, f"배포 결과 {wr_conclusion or '(없음)'} — 성공한 배포만", None
-    return classify_commit(head_message)
+    ok, reason, pub = classify_commit(head_message)
+    if ok:
+        return ok, reason, pub
+    for title in recent_titles.splitlines():          # 최신 커밋부터 — 이 배포에 함께 들어 있는 커밋들
+        found, _, pub = classify_commit(title)
+        if found:
+            return True, f"이 배포에 최근 발행 커밋이 들어 있음(앞 배포가 밀렸을 수 있음): {title[:80]}", pub
+    return False, reason, None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -70,7 +83,8 @@ def main(argv: list[str] | None = None) -> int:
             pass
     ok, reason, pub = decide(os.environ.get("EVENT_NAME", ""),
                              os.environ.get("WR_CONCLUSION", ""),
-                             os.environ.get("HEAD_MESSAGE", ""))
+                             os.environ.get("HEAD_MESSAGE", ""),
+                             os.environ.get("RECENT_TITLES", ""))
     # 사유는 한 줄로(GITHUB_OUTPUT 줄 형식 보호).
     reason = reason.replace("\n", " ").replace("\r", " ")
     sys.stdout.write(f"is_publish={'true' if ok else 'false'}\n")

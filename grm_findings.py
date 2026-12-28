@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import html
 import json
 import re
 import unicodedata
@@ -1300,6 +1301,22 @@ def strip_fda483_page_header(
     return " ".join(cleaned.split())
 
 
+_LABEL_ENTITY_RE = re.compile(r"&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
+
+
+def clean_label(value: Any) -> str:
+    """업체명·제목에 남은 HTML 기호(`&#039;`·`&quot;`·`&amp;` 등)를 푼다(한 겹만).
+
+    원문이 빈 따옴표 한 쌍(`&quot;&quot;`)으로 시작하는 이름이 있어 푼 뒤 빈 따옴표도 뗀다.
+    기호가 없는 글은 그대로 돌려준다. raw_json·row_json 은 원문이라 여기서 바꾸지 않는다.
+    """
+    text = _text(value)
+    if not _LABEL_ENTITY_RE.search(text):
+        return text
+    text = _LABEL_ENTITY_RE.sub(lambda m: html.unescape(m.group(0)), text)
+    return " ".join(text.replace('""', "").split())
+
+
 def raw_signal_from_row(
     row: dict[str, Any],
     raw: dict[str, Any],
@@ -1326,9 +1343,9 @@ def raw_signal_from_row(
         "document_id": document_id,
         "published_date": _text(row.get("date")) or None,   # 게시일 없음 = null(migration 147)
         "collected_at": _text(collected_at),
-        "title": _text(row.get("headline")),
-        "firm_name": _first_text(row.get("firm"), raw.get("firm"), raw.get("company"), raw.get("manufacturer")),
-        "site_name": _first_text(raw.get("manufacturer"), raw.get("company"), raw.get("firm"), row.get("firm")),
+        "title": clean_label(_text(row.get("headline"))),
+        "firm_name": clean_label(_first_text(row.get("firm"), raw.get("firm"), raw.get("company"), raw.get("manufacturer"))),
+        "site_name": clean_label(_first_text(raw.get("manufacturer"), raw.get("company"), raw.get("firm"), row.get("firm"))),
         "site_country": _first_text(row.get("site_country"), raw.get("site_country"), raw.get("country"), raw.get("Site Country")),
         "modality": _text(row.get("modality")),
         "source_url": _first_text(row.get("source_url"), row.get("api_query")),
@@ -1807,7 +1824,7 @@ def canonical_firm_key(firm_key: str) -> str:
 
 # ----------------------------------------------------------------------------
 # 국가 정규화(country_key) — web/migrations/055_findings_country_key.sql 의
-# public.grm_normalize_country 가 이 사전/함수의 SQL 복제본이다(순서는 무관하되 키
+# public.grm_normalize_country(지금 정의는 215) 가 이 사전/함수의 SQL 복제본이다(순서는 무관하되 키
 # 집합·값은 반드시 일치 -- 파리티는 tests/test_findings_country_key.py 로 고정).
 #
 # 매핑 정본: 왼쪽 주석 = ISO 3166-1 alpha-2 코드, 오른쪽 = 소문자로 접힌 원문 변종.
@@ -1942,6 +1959,17 @@ _COUNTRY_CODE_MAP: dict[str, str] = {
     "aruba": "AW",
     "estonia": "EE",
     "united arab emirates": "AE",
+    # [215] 경고서한에 적혔지만 이름표에 없던 나라 9곳 + 푸에르토리코 영문 표기.
+    "turks & caicos islands": "TC",
+    "albania": "AL",
+    "russia": "RU",
+    "honduras": "HN",
+    "armenia": "AM",
+    "ukraine": "UA",
+    "guatemala": "GT",
+    "panama": "PA",
+    "vanuatu": "VU",
+    "puerto rico": "PR",
 }
 _COUNTRY_WHITESPACE_RE = re.compile(r"\s+")
 _COUNTRY_HANGUL_RE = re.compile(r"[가-힣]")
@@ -1949,6 +1977,8 @@ _COUNTRY_HANGUL_RE = re.compile(r"[가-힣]")
 # 화면 표시용 보충 표기. 기존 한국어 라벨은 _COUNTRY_CODE_MAP에서 가져온다.
 _COUNTRY_LABELS_KO_ADDITIONS = {
     "AE": "아랍에미리트",
+    "AL": "알바니아",
+    "AM": "아르메니아",
     "AR": "아르헨티나",
     "AW": "아루바",
     "BD": "방글라데시",
@@ -1962,7 +1992,9 @@ _COUNTRY_LABELS_KO_ADDITIONS = {
     "DO": "도미니카공화국",
     "EE": "에스토니아",
     "EG": "이집트",
+    "GT": "과테말라",
     "HK": "홍콩",
+    "HN": "온두라스",
     "HR": "크로아티아",
     "HU": "헝가리",
     "IS": "아이슬란드",
@@ -1979,15 +2011,19 @@ _COUNTRY_LABELS_KO_ADDITIONS = {
     "NG": "나이지리아",
     "NZ": "뉴질랜드",
     "OM": "오만",
+    "PA": "파나마",
     "PH": "필리핀",
     "PL": "폴란드",
     "RU": "러시아",
     "SA": "사우디아라비아",
     "SG": "싱가포르",
     "SK": "슬로바키아",
+    "TC": "터크스 케이커스 제도",
     "TH": "태국",
     "TR": "튀르키예",
+    "UA": "우크라이나",
     "UY": "우루과이",
+    "VU": "바누아투",
 }
 
 
@@ -2019,7 +2055,6 @@ _COUNTRY_TERMS = {
     "luxembourg": "LU",
     "niger": "NE",
     "nigeria": "NG",
-    "russia": "RU",
     "russian federation": "RU",
     "saudi arabia": "SA",
     "사우디": "SA",
@@ -2048,9 +2083,9 @@ def normalize_country(value: str) -> str:
 
     web/migrations/055_findings_country_key.sql 이 원본 47코드 매핑을 만들었고
     057_grm_normalize_country_ddapi.sql 이 FDA Data Dashboard API(inspections_
-    classifications) CountryName 표기 27종을 추가했다(47→68 코드로 확장). 두 SQL
-    파일의 public.grm_normalize_country 정의(057 이 055 를 create or replace 로
-    완전히 대체)가 이 함수의 SQL 복제본이며 반드시 동일 결과를 내야 한다(파리티는
+    classifications) CountryName 표기 27종을 추가했다(47→68 코드로 확장).
+    215_country_names_wl.sql 이 10종을 더했다(68→77 코드). 마지막 파일(215)의
+    public.grm_normalize_country 정의가 이 함수의 SQL 복제본이며 반드시 동일 결과를 내야 한다(파리티는
     tests/test_findings_country_key.py 로 고정).
 
     처리: trim → 연속 공백 1칸 축약 → 소문자 비교 → 매핑 정본(_COUNTRY_CODE_MAP) 조회.

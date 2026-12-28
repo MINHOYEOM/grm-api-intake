@@ -40,7 +40,7 @@ import shutil
 import sys
 import unicodedata
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from xml.sax.saxutils import escape as _x
@@ -147,6 +147,7 @@ from grm_findings import fda483_bare_signature_is_prose as _gf_bare_signature_is
 # 매 빌드가 브리프 JSON 을 다시 렌더하므로(재수집 없음) 과거 호도 이 판정으로 첫 화면에 오른다.
 from card_scaffold import whopir_outcome_parts as _whopir_outcome_parts  # noqa: E402
 import ncr_deficiencies  # noqa: E402  [부적합 문서 개수 2026-12-25] 기관이 적은 결함 개수 글
+from inspection_card import MFDS_SEV as _MFDS_SEV  # noqa: E402  [식약처 등급 2026-12-28]
 import card_weight as _cw  # noqa: E402  [카드 무게 2026-11-10] 지적 건수·무지적 판정 공유
 import firm_groups as _fg  # noqa: E402  [업체 그룹 묶음 2026-11-23] 등록 근거로만 묶는다
 
@@ -161,12 +162,14 @@ from grm_i18n import (  # noqa: E402
     hide_reply_address, noop as N_,
 )
 from wl_anatomy import split_wl_finding  # noqa: E402
+import wl_reply_eval  # noqa: E402  [회신 평가 2026-12-27] 경고서한의 회신 평가 글을 문서 끝에 모은다
 from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
 from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexNow]
 import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import reply_cards  # noqa: E402  [브리프 회신 칸 2026-12-23]
+import doc_aftermath  # noqa: E402  [이 실사 뒤 2026-12-25] 483 문서 페이지의 다음 공개 기록
 import reply_page  # noqa: E402  [483 회신 점검 2026-12-23] /findings/reply/
 import response_cases_page  # noqa: E402  [회신 사례 2026-12-22] 조항 원문 페이지 '회신이 왜 통하지 않았나'
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
@@ -202,8 +205,9 @@ SECTION_ICON = {"글로벌": "ti-world", "국내": "ti-map-pin", "Recall": "ti-a
 # (docs/GRM_card_spec_v16.md:287)이지 방문자 문구가 아니다 — 08-31 발행분 21장 중 20장이
 # 그 토큰을 그대로 노출했다. 이미 발행된 브리프 JSON 도 매 빌드 재렌더되므로 프로듀서/
 # 스펙 쪽 토큰은 그대로 두고(백필 불필요) **렌더 시점에만** 사람이 읽는 문구로 바꾼다.
-# Evidence B 라벨("공식 인덱스 + 보조 출처")은 이미 방문자 문구라 그대로 둔다.
-EVIDENCE_BASIS_LABELS = {"Intake raw": N_("수집기가 보존한 공식 원문")}
+# [2026-12-28] "수집기가 보존한"·"공식 인덱스 + 보조 출처" 도 독자가 모르는 말이라 걷었다. 원문을
+# 확보한 카드만 "공식 원문"이라 적고, 나머지는 빈 값 — 근거 줄을 그리지 않는다(출처 링크는 그대로).
+EVIDENCE_BASIS_LABELS = {"Intake raw": N_("공식 원문"), "공식 인덱스 + 보조 출처": ""}
 _SECTION_ICON_DEFAULT = "ti-folder"
 MARKS = "①②③④⑤"
 
@@ -446,14 +450,37 @@ def _detail_for_lang(detail: "dict[str, Any] | None", lang: str,
     return None if detail_is_korean(out) else out
 
 
-def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO) -> str:
+def _count_conflict(card: dict[str, Any]) -> bool:
+    """맨 위 지적 건수가 같은 카드의 다른 칸과 어긋나는가."""
+    known = card.get("_count_conflict")
+    return known if isinstance(known, bool) else bool(_cw.finding_total_problems(card))
+
+
+def _deep_count(card: dict[str, Any], tr: Translator = _KO) -> str:
+    """상세 분석 머리의 건수 — **원문** 지적 건수다. 모르면 "".
+
+    2026-12-28: 설명 칸 수를 세어 '위반 N건' 이라 적었다(관찰 5건인 483 이 '위반 4건', 위반 3건인
+    경고서한이 '위반 6건'). 한 칸이 지적 둘을 묶거나 한 지적을 두 칸으로 나누므로 칸 수는 건수가 아니다.
+    상세가 전체의 일부만 다루면 'N건 중 M건'. 이 블록은 한국어 화면에만 있다(영어 카드엔 해설층 없음)."""
+    total = _cw.source_total(card)
+    kv = (card.get("deep_analysis") or {}).get("key_violations")
+    if not total or not isinstance(kv, list) or not kv:
+        return ""
+    is_483 = (card.get("deterministic_detail") or {}).get("type") == "fda_483_observations"
+    label = tr("Observation {n}건", n=total) if is_483 else tr("위반 {n}건", n=total)
+    per_row = [_cw.finding_refs(v) for v in kv]
+    covered = set().union(*per_row)
+    if all(per_row) and len(covered) < total and lang_is_ko(tr):
+        return f"{label} 중 {len(covered)}건"
+    return label
+
+
+def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO, count: str = "") -> str:
     """분석층(deep) 접힘 summary 에 붙는 내용 힌트 — 펼치기 전에 무엇이 들었는지 스캔용.
     유형별 ②섹션명으로 구분: admin=처분근거(disposition_basis)·483=실사의미
     (inspectional_significance)·WL=대응조치(기본). 결정론(값 재생성 0)."""
     if not isinstance(da, dict):
         return ""
-    kv = da.get("key_violations")
-    n = len(kv) if isinstance(kv, list) else 0
     # [2026-11-16 브리프 품질 ①] 483 은 ②·④ 칸을 비울 수 있다 — 빈 칸은 화면에서 숨기므로 힌트에도
     # 넣지 않는다. 네 칸이 다 찬 카드(WL·admin·종전 483)는 종전 문자열 그대로다.
     if da.get("disposition_basis"):
@@ -464,7 +491,7 @@ def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO) -> str:
         mid = tr("대응조치")
     risk = tr("행정리스크") if (str(da.get("administrative_risks") or "").strip()
                               or "inspectional_significance" not in da) else ""
-    parts = ([tr("위반 {n}건", n=n)] if n else []) + [x for x in (mid, risk) if x]
+    parts = ([count] if count else []) + [x for x in (mid, risk) if x]
     return " · ".join(parts)
 
 
@@ -934,7 +961,8 @@ def _tidy_card(card: dict[str, Any], facts: list[dict[str, Any]],
 # ★블록이 없는 카드(이미 발행된 호 전부)는 None → card.html 이 종전 모양 그대로 그린다.
 INSPECTION_FRONT_ITEMS = 5
 _INSPECTION_SEV_LABEL = {"critical": N_("치명"), "major": N_("주요"), "other": N_("기타")}
-_INSPECTION_SEV_LABEL_MFDS = {"critical": N_("치명"), "major": N_("중요"), "other": N_("기타")}
+_INSPECTION_SEV_LABEL_MFDS = {"critical": N_("치명"),  # 한국어 화면은 원문 낱말 "중대"(_inspection_view)
+                              "major": N_("중요"), "other": N_("기타")}
 _INSPECTION_ACTION_LABEL = {
     "prohibition_of_supply": N_("공급 금지"),
     "recall": N_("출하 배치 회수"),
@@ -953,17 +981,22 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     dd = card.get("deterministic_detail") or {}
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
+    sev_text = {s: tr(label) for s, label in sev_label.items()}
+    if mfds and lang == DEFAULT_LANG:
+        # 영문 카탈로그의 "중대"는 FDA 실사 결과(Official action)라 그 키를 쓰면 영문이 틀린다.
+        sev_text["critical"] = "중대"
     chips: list[dict[str, Any]] = []
+    conflict = _count_conflict(card)   # 다른 칸과 어긋난 건수는 화면에 쓰지 않는다
     for c in blk.get("counts") or []:
         sev, n = c.get("sev"), c.get("n")
-        if not isinstance(n, int) or n <= 0:
+        if not isinstance(n, int) or n <= 0 or (conflict and sev in ("observation", "violation")):
             continue
         if sev == "observation":
             chips.append({"text": tr("Observation {n}건", n=n), "cls": "obs"})
         elif sev == "violation":
             chips.append({"text": tr("위반 {n}건", n=n), "cls": "obs"})
         elif sev in sev_label:
-            chips.append({"text": f"{tr(sev_label[sev])} {n}", "cls": sev})
+            chips.append({"text": f"{sev_text[sev]} {n}", "cls": sev})
     items: list[dict[str, Any]] = []
     for it in blk.get("items") or []:
         # 한국어 트리 = 국문 한 줄(없으면 원문). 영어 트리 = 원문(영문)만 — 원문이 한국어뿐인
@@ -977,7 +1010,7 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
         sev = it.get("sev")
         items.append({
             "no": it.get("no", ""),
-            "sev": tr(sev_label[sev]) if sev in sev_label else "",
+            "sev": sev_text.get(sev, ""),
             "sev_cls": sev if sev in sev_label else "",
             "text": text, "more": more or "",
             "area": (it.get("area") or "") if lang == DEFAULT_LANG else "",
@@ -1116,7 +1149,7 @@ def _finding_tag(card: dict[str, Any], tr: Translator,
     """실사 결과 카드의 지적 건수 꼬리표. 셀 수 없으면 ""."""
     if _cw.is_no_finding_inspection(card):
         return tr("지적 없음")
-    n = _cw.finding_count(card)
+    n = None if _count_conflict(card) else _cw.finding_count(card)
     if card.get("type_tag") == "483" and n:
         return tr("Observation {n}건", n=n)
     if card.get("card_type") == "Warning Letter" and n:
@@ -1177,7 +1210,9 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
     # [다국어 5단계] 서사 다섯은 언어에 따라 **다른 출력**을 쓴다(번역이 아니라 같은
     # 요약의 다른 언어판 — 설계 문서 §4). 영어 슬롯이 없으면 한국어 그대로다.
     hook_line = _valid_hook_line(card, lang)
+    conflict = _count_conflict(card)          # 영문 글을 덮기 전 카드로 판정한다(두 언어 같은 결과)
     card = _card_with_english_narrative(card, lang)
+    card = {**card, "_count_conflict": conflict}
     quotes_in = card.get("quotes") or []
     multi = len(quotes_in) > 1
     any_trans = any(q.get("translation") for q in quotes_in)  # null·"" 둘 다 falsy
@@ -1342,6 +1377,9 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
                        card.get("group_label"),
         "group_label_raw": card.get("group_label"),   # '기타' 판정용 원래 값
         "group_head": None,                            # 섹션 조립 시 결정
+        # Open Government Licence – Canada 로 공개된 자료(회수 목록·실사 DB) 카드인가 — brief.html 이 출처 문장을 단다.
+        "ogl_canada": any(h in (sources["official"]["url"] or "")
+                          for h in ("recalls-rappels.canada.ca", "drug-inspections.canada.ca")),
         "is_evA": card.get("evidence_level") == "A",
         "card_type": tr(card["card_type"]) if card.get("card_type") else "",
         "agency": card.get("agency", ""),
@@ -1397,8 +1435,8 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
         # [D2 2026-09-11] tr() 에 넘기기 전에 내부 계약 토큰을 방문자 문구로 먼저
         #   바꾼다(EVIDENCE_BASIS_LABELS) — card_scaffold 의 "Intake raw" 토큰 자체는
         #   손대지 않는다.
-        "evidence_basis": (tr(EVIDENCE_BASIS_LABELS.get(card["evidence_basis"], card["evidence_basis"]))
-                           if card.get("evidence_basis") else card.get("evidence_basis", "")),
+        "evidence_basis": (tr(_basis) if (_basis := EVIDENCE_BASIS_LABELS.get(
+            card.get("evidence_basis") or "", card.get("evidence_basis") or "")) else ""),
         "implication": implication,
         "checks": checks,
         # [WL 심층분석 fan-out 2026-07-01] 7번째·선택 슬롯 그대로 통과(사실/URL 무변형 원칙과
@@ -1431,7 +1469,8 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
         "detail_omitted_ko": (lang != DEFAULT_LANG and detail is not None
                               and _detail_for_lang(detail, lang, tr) is None),
         # [소스확장 2026-07-02 · UI 보강] 접힘 미리보기 태그(결정론 파생 — 사실 재작성 0).
-        "deep_preview": _deep_preview(card.get("deep_analysis"), tr),
+        "deep_preview": _deep_preview(card.get("deep_analysis"), tr, _deep_count(card, tr)),
+        "count_conflict": conflict,
         "detail_preview": _detail_preview(card.get("deterministic_detail"), tr),
         "sources": sources,
         # [S-06] 빈 문자열/0 이 기본값 — card.html 은 `{% if card.doc_href %}` 로만 연다
@@ -3504,6 +3543,29 @@ def _glossary_case_count(case: "dict[str, Any] | None") -> int:
 _GLOSSARY_SOURCE_AGENCY_EN = {"식품의약품안전처": "MFDS"}
 
 
+def _drop_ko_source_note(part: str) -> str:
+    """영문 출처 한 토막에서 **우리가 덧붙인 한국어 메모**만 뺀다(문서 이름·조항·쪽수는 그대로).
+
+    '§1.2 Scope(용어집 정의 조항 없음, 범위 서술)' 처럼 문서 이름이 아닌 설명이 영문 화면에
+    남아 있었다. 「」 가 든 토막은 한국어 문서·법령의 실제 이름이라 손대지 않는다. 괄호는 쉼표로
+    나눠 한글이 든 칸만 빼고, 줄표 뒤나 마침표 뒤의 한국어 설명은 통째로 뺀다."""
+    if "「" in part or not _HANGUL_RE.search(part):
+        return part
+
+    def _paren(m: "re.Match[str]") -> str:
+        if not _HANGUL_RE.search(m.group(2)):
+            return m.group(0)
+        keep = [x for x in m.group(2).split(", ") if not _HANGUL_RE.search(x)]
+        return f"{m.group(1)}({', '.join(keep)})" if keep else ""
+
+    part = re.sub(r"(\s*)\(([^()]*)\)", _paren, part)
+    first = _HANGUL_RE.search(part)
+    if first:  # 첫 한글 바로 앞의 줄표·마침표에서 끊는다(그 앞의 표제어·쪽수는 남는다).
+        cuts = [m.start() for m in re.finditer(r" — |(?<=[)'])\. ", part[:first.start()])]
+        part = part[:cuts[-1]] if cuts else part
+    return part.strip()
+
+
 def _glossary_source_for_lang(source: str, lang: str) -> "tuple[str, bool]":
     """영어 트리의 출처 문자열 1개 → (표시 문자열, 한국어 원문이 남아 있는가).
 
@@ -3513,10 +3575,24 @@ def _glossary_source_for_lang(source: str, lang: str) -> "tuple[str, bool]":
     """
     if lang == DEFAULT_LANG:
         return source, False
-    text = source
+    text = "; ".join(filter(None, map(_drop_ko_source_note, source.split("; "))))
     for ko, en in _GLOSSARY_SOURCE_AGENCY_EN.items():
         text = text.replace(ko, en)
     return text, bool(_HANGUL_RE.search(text))
+
+
+_ICH_SOURCE_RE = re.compile(r"(?<![A-Za-z])ICH(?![A-Za-z])")
+
+
+def _glossary_source_credit(source: str, lang: str) -> str:
+    """출처에 ICH 문서가 든 용어의 저작권 표시. 없으면 빈 문자열.
+
+    ICH 는 저작권을 표시하면 이용·번역을 허락하고, 번역했으면 그 사실을 밝히라고 한다
+    (https://ich.org/legal-mentions/). 출처 값은 문서 이름이라 건드리지 않고 따로 넘긴다.
+    """
+    if not _ICH_SOURCE_RE.search(source):
+        return ""
+    return "© ICH · 국문은 GRM 번역" if lang == DEFAULT_LANG else "© ICH"
 
 
 def build_glossary_view(
@@ -3655,6 +3731,7 @@ def build_glossary_view(
             "easy_ko": t["easy_ko"],
             "definition_source": definition_source,
             "source_has_ko_original": source_has_ko_original,
+            "source_credit": _glossary_source_credit(t["definition_source"], lang),
             # v2: 출처 공식 링크(있으면 출처 표기를 새 탭 링크로 — 값 무변형·안전 URL 만).
             "source_url": _safe_url(t.get("source_url") or ""),
             "related": related,
@@ -3875,6 +3952,68 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
     return out
 
 
+FIRM_KO_EN_FILE = WEB_DIR / "data" / "firm_ko_en.json"
+FIRM_COMMON_WORD_DOCS = 8   # 다른 업체의 문서 이만큼에 나오는 낱말은 이름의 앞말만으로 업체라 읽지 않는다
+
+
+def _load_firm_pairs(p: Path = FIRM_KO_EN_FILE) -> "list[dict[str, Any]]":
+    """국문·영문 이름이 확인된 국내 업체(경과 연결 정본). 파일이 없으면 빈 값.
+
+    `s` = 주소까지 맞은 쌍만 True — 그 이름을 그대로 쳤을 때 함께 맨 위에 놓는다. 나머지는 나란히만 보인다."""
+    if not p.exists():
+        return []
+    out = []
+    for r in json.loads(p.read_text(encoding="utf-8")).get("firms") or []:
+        out.append({"ko": r.get("ko") or "", "en": r.get("en") or "",
+                    "k": [*(r.get("ko_keys") or []), *(r.get("en_keys") or [])],
+                    "s": r.get("evidence") == "address"})
+    return out
+
+
+def build_firm_names(documents: list[dict[str, Any]], firm_records: list[dict[str, Any]],
+                     firm_ko: "list[dict[str, Any]] | None" = None,
+                     pairs: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+    """[2026-12-28] 통합 검색의 업체 이름표(assets/firm-names.json) — 공개 지적이 있는 업체 전부.
+
+    lookup.json 에는 업체 페이지가 있는 업체(문서 2건 이상)의 대표 이름만 있어 나머지 업체는 이름으로 찾을 수
+    없었다. firms = [표시 이름, [업체 키…], 지적 수], common = 다른 업체의 글에도 흔한 이름 앞말('대한'·'oral')."""
+    names: dict[str, dict[str, int]] = {}
+    keys: dict[str, set[str]] = {}
+    count: dict[str, int] = {}
+    word_docs: dict[str, dict[str, int]] = {}
+    token_re = re.compile(r"[a-z]{2,}|[가-힣]{2,}")
+    for d in (*documents, *firm_records):
+        raw = d.get("firm_key") or ""
+        key = _canonical_firm_key(raw)
+        name = (d.get("firm_name") or "").strip()
+        if not key or not name:
+            continue
+        names.setdefault(key, {})
+        names[key][name] = names[key].get(name, 0) + 1
+        keys.setdefault(key, set()).add(raw)
+        count[key] = count.get(key, 0) + firm_doc_findings(d)
+        text = " ".join([d.get("gist") or "", *(
+            f"{f.get('text_ko') or ''} {f.get('text_orig') or ''}" for f in d.get("findings") or [])])
+        for w in set(token_re.findall(text.lower())):
+            by = word_docs.setdefault(w, {})
+            by[key] = by.get(key, 0) + 1
+    firms = []
+    heads: dict[str, set[str]] = {}
+    for key in sorted(names):
+        name = max(names[key], key=lambda n: (names[key][n], len(n), n))
+        firms.append([name, sorted(keys[key]), count[key]])
+        core = _FIRM_SORT_PREFIX.sub("", name).strip().lower()
+        for w in token_re.findall(core):
+            for x in ({w, w[:2], w[:3], w[:4]} if "가" <= w[0] <= "힣" else {w}):
+                heads.setdefault(x, set()).add(key)
+    common = sorted(w for w, own in heads.items()
+                    if sum(n for k, n in (word_docs.get(w) or {}).items() if k not in own)
+                    >= FIRM_COMMON_WORD_DOCS)
+    return {"schema": "grm-firm-names/v1", "firms": firms, "common": common,
+            "ko": [{"k": list(r["ko"]), "q": list(r["q"])} for r in firm_ko or [] if r.get("ko") and r.get("q")],
+            "pairs": list(pairs or [])}
+
+
 # ── [용어사전 낱개] 검색 유입용 per-term 페이지의 SEO 파생(결정론 — 값 무변형 절단·조립) ──
 # 색인 페이지 1건으로는 226 어가 URL 하나에 묶여 "OOS 뜻" 같은 실제 검색어에 걸릴 대상이
 # 없다. 용어당 페이지를 내고 각각에 description·JSON-LD 를 준다. 문구는 **생성하지 않고**
@@ -4087,6 +4226,65 @@ def load_glossary_case_curation(path: Path = GLOSSARY_CASE_CURATION_FILE) -> dic
     return {k: {tid: list(ids) for tid, ids in (data.get(k) or {}).items()} for k in ("drop", "first")}
 
 
+# 업체 이름 — 'A LLC dba B' 는 A·B 둘 다, 법인 꼬리(Inc.·LLC·(주))를 뗀 줄기까지 본다.
+_GLOSSARY_FIRM_ALIAS_SPLIT = re.compile(
+    r"[\s,(;/]*(?<![A-Za-z0-9])(?:d\.?/?b\.?/?a|a/?k/?a|f/?k/?a|doing business as|formerly(?: known as)?)"
+    r"(?![A-Za-z0-9])[\s.,:]*", re.IGNORECASE)
+_GLOSSARY_FIRM_TAIL = re.compile(
+    r"[\s,]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|Co|Company|LP|L\.P|PLC|GmbH|AG|S\.?A|S\.?p\.?A"
+    r"|S\.?r\.?l|B\.?V|N\.?V|KG|Pvt|Private|Pty|PLLC|P\.?C)\.?$", re.IGNORECASE)
+_GLOSSARY_FIRM_KEY = 3          # 이름 색인의 앞 글자 수 — 이보다 짧은 줄기('AQ')는 흔한 약어와 겹쳐 보지 않는다
+
+
+def _glossary_firm_names(firm_name: str) -> set[str]:
+    """업체 표기 하나 → 문장에서 찾을 이름들(전체 · dba 앞뒤 · 법인 꼬리를 뗀 줄기)."""
+    full = _html.unescape(firm_name or "").strip()
+    names = {full, *(p.strip(" ,()") for p in _GLOSSARY_FIRM_ALIAS_SPLIT.split(full))}
+    for name in list(names):
+        stem = name
+        while _GLOSSARY_FIRM_TAIL.search(stem):
+            stem = _GLOSSARY_FIRM_TAIL.sub("", stem).strip(" ,")
+        names.add(stem)
+        # 한글 이름은 네 글자부터 — '보령'·'대원' 은 땅 이름·보통 말과 겹친다.
+        hangul = name.replace("(주)", "").replace("주식회사", "").strip()
+        if len(hangul) >= 4:
+            names.add(hangul)
+    return {n for n in names if len(n) >= _GLOSSARY_FIRM_KEY}
+
+
+def _glossary_firm_matcher(documents: list[dict[str, Any]]) -> "Callable[[str], bool]":
+    """문장에 **어느 업체든** 이름이 들어 있는지 보는 함수. 그 문서의 업체만 보면 다른 업체를 적은 문장이 샌다.
+
+    이름 앞 세 글자로 색인해 문장마다 이름 수천 개를 훑지 않는다. 영문은 낱말 경계로 보고, 한 낱말짜리
+    이름('Advanced'·'Compass')은 보통 말과 겹치므로 적힌 대로이거나 모두 대문자일 때만 업체로 본다.
+    """
+    by_head: dict[str, set[tuple[str, str]]] = {}
+    for firm in {d.get("firm_name") or "" for d in documents}:
+        for name in _glossary_firm_names(firm):
+            folded = name.casefold()
+            by_head.setdefault(folded[:_GLOSSARY_FIRM_KEY], set()).add((folded, name))
+    memo: dict[str, bool] = {}
+
+    def _edge(ch: str) -> bool:
+        return not (ch.isascii() and ch.isalnum())
+
+    def _scan(sentence: str) -> bool:
+        text = sentence.casefold()
+        for i in range(len(text) - _GLOSSARY_FIRM_KEY + 1):
+            for folded, name in by_head.get(text[i:i + _GLOSSARY_FIRM_KEY], ()):
+                end = i + len(folded)
+                if (text.startswith(folded, i) and _edge(text[i - 1:i]) and _edge(text[end:end + 1])
+                        and (" " in name or name in sentence or name.upper() in sentence)):
+                    return True
+        return False
+
+    def names_a_firm(sentence: str) -> bool:
+        if sentence not in memo:
+            memo[sentence] = _scan(sentence)
+        return memo[sentence]
+    return names_a_firm
+
+
 def build_glossary_case_excerpts(
     terms: list[dict[str, Any]],
     docs_payload: "dict[str, Any] | None",
@@ -4133,6 +4331,7 @@ def build_glossary_case_excerpts(
              for doc, fid, sents in index]
 
     curation = load_glossary_case_curation()
+    names_a_firm = _glossary_firm_matcher(documents)      # 용어에 걸린 문장만 본다(전 문장을 훑지 않는다)
 
     def _candidates(term: dict[str, Any]) -> list[dict[str, Any]]:
         probes = glossary_case_probes(
@@ -4156,7 +4355,7 @@ def build_glossary_case_excerpts(
                 tok = next((p for p, p_cf in probes_cf
                             if p_cf in sent_cf and _glossary_token_in(sent, p, names)
                             and not _glossary_incidental(sent, p)), None)
-                if tok:
+                if tok and not names_a_firm(sent):
                     found.append({"quote": sent, "token": tok,
                                   "agency": doc.get("agency") or "",
                                   "source": doc.get("source") or "",
@@ -4179,7 +4378,56 @@ def build_glossary_case_excerpts(
         picked = _glossary_pick_by_agency(pool[tid], used, used_quotes)
         if len(picked) >= _GLOSSARY_CASE_MIN:
             out[tid] = picked
+    _glossary_spread_agencies(out, pool, curation["first"])
     return out
+
+
+def _glossary_spread_agencies(picked: dict[str, list[dict[str, Any]]], pool: dict[str, list[dict[str, Any]]],
+                              first: dict[str, list[str]]) -> None:
+    """같은 기관 인용이 두 건인 용어에, 다른 용어가 먼저 가져간 다른 기관 인용을 돌려준다(`picked` 를 고친다).
+
+    희소한 용어부터 고르므로 EMA·MHRA 처럼 건수가 적은 기관의 문장은 먼저 고른 용어가 셋째·넷째 인용으로
+    가져가고, 뒤 용어는 후보가 있는데도 같은 기관 두 건이 된다. 가져간 용어가 ① 같은 기관의 남은 후보로
+    바꿀 수 있거나 ② 그 인용을 빼도 최소 건수와 기관 구성이 지켜질 때만 옮긴다. 사람이 앞세운(first) 인용은 두고,
+    어느 쪽도 안 되면 그대로 둔다.
+    """
+    def holders(c: dict[str, Any]) -> list[str]:
+        return [t for t in dict.fromkeys((by_id.get(c["finding_id"]), by_quote.get(c["quote"]))) if t]
+
+    def swap(tid: str, old: dict[str, Any], new: "dict[str, Any] | None") -> None:
+        del by_id[old["finding_id"]], by_quote[old["quote"]]
+        rows = [c for c in picked[tid] if c is not old]
+        if new:
+            by_id[new["finding_id"]] = by_quote[new["quote"]] = tid
+            rows.append(new)
+        picked[tid] = sorted(rows, key=lambda c: _glossary_agency_rank(c["agency"]))
+
+    def release(c: dict[str, Any], owner: str) -> bool:
+        rows = [r for r in picked[owner] if r["finding_id"] == c["finding_id"] or r["quote"] == c["quote"]]
+        if len(rows) != 1 or rows[0]["finding_id"] in (first.get(owner) or ()):
+            return False
+        held = rows[0]
+        spare = next((r for r in pool[owner] if r["agency"] == held["agency"] and not holders(r)
+                      and r["finding_id"] != c["finding_id"] and r["quote"] != c["quote"]), None)
+        if spare is None and len(picked[owner]) <= _GLOSSARY_CASE_MIN:
+            return False
+        swap(owner, held, spare)
+        return True
+
+    by_id = {c["finding_id"]: t for t, rows in picked.items() for c in rows}
+    by_quote = {c["quote"]: t for t, rows in picked.items() for c in rows}
+    for tid in list(picked):
+        agencies = [c["agency"] for c in picked[tid]]
+        if len(set(agencies)) == len(agencies):
+            continue
+        others = sorted((c for c in pool[tid] if c["agency"] not in agencies),
+                        key=lambda c: _glossary_agency_rank(c["agency"]))
+        for cand in others:
+            owners = holders(cand)
+            if tid in owners or len(owners) > 1 or (owners and not release(cand, owners[0])):
+                continue
+            swap(tid, picked[tid][-1], cand)
+            break
 
 
 def _glossary_apply_curation(tid: str, cands: list[dict[str, Any]],
@@ -4286,8 +4534,9 @@ def build_doc_term_link_index(
         if lang == DEFAULT_LANG:
             # 한국어 출력의 기존 선정 규칙은 바이트까지 불변이어야 한다.
             cands = [p.strip() for p in (t.get("term_ko") or "").split("·")]
+            # 괄호 속이 약어(대문자·숫자가 둘 이상, 또는 Rx)일 때만 — `(Korea)`·`(Non-viable)` 같은 한정어는 표기가 아니다.
             m = re.search(r"\(([A-Z][A-Za-z0-9/-]{1,9})\)", t.get("term_en") or "")
-            if m:
+            if m and (len(re.findall(r"[A-Z0-9]", m.group(1))) >= 2 or m.group(1) == "Rx"):
                 cands.append(m.group(1))
         else:
             cands = [str(t.get("term_en") or "").strip()]
@@ -4916,6 +5165,25 @@ def clause_term_paragraphs(
         out.append(str(_escape(text[cursor:])))
         rendered.append(Markup("".join(out)))
     return rendered
+
+
+def clause_bold_heads(paragraphs: "list[Markup]", lengths: "list[int]") -> "list[Markup]":
+    """문단 앞 lengths[i] 글자를 <strong> 으로 감싼다. 글자는 그대로다. 경계가 용어 링크 안이면 그 문단은 두고 간다."""
+    if not lengths:
+        return paragraphs
+    out = []
+    for p, n in zip(paragraphs, lengths, strict=True):
+        at = seen = depth = 0
+        for m in re.finditer(r"<(/?)[^>]*>|&[^;\s]+;|.", str(p), re.S):
+            if seen == n:
+                break
+            if m.group().startswith("<"):
+                depth += -1 if m.group(1) else 1
+            else:
+                seen += 1
+            at = m.end()
+        out.append(Markup(f"<strong>{str(p)[:at]}</strong>{str(p)[at:]}") if n and not depth else p)
+    return out
 
 
 # ── [조항 읽기 블록 2026-12-16] 조항별 지적사례 페이지(`/findings/clause/<slug>/`)의 '조항 내용' ─────────────
@@ -6205,20 +6473,6 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
     }
 
 
-# [다국어 2026-09-04] 모음 축의 **제외 사유**는 생산자가 만든 문장이라 소스에 리터럴이
-# 없다(추출기가 못 본다). 어휘가 닫혀 있으므로 여기에 등록하고, 모르는 사유를 만나면
-# **실패**한다 — 조용히 한국어를 내보내는 것보다 빌드가 멈추는 편이 낫다
-# (`AGENCY_LABELS_KO` 에 없는 기관 코드를 생산자가 거부하는 것과 같은 규율).
-FACET_REASON_KEYS: tuple[str, ...] = (
-    N_("한국어 표기 없음(정본 맵 미수록)"), N_("국가 미상(원문에 표기 없음)"),
-    N_("조회 실패"), N_("표본 미달(<{n})"),
-    N_("분류 독점({a}/{b}={pct}%) — 부모 페이지의 복제본"),
-)
-_FACET_REASON_SHORTFALL = re.compile(r"^표본 미달\(<(\d+)\)$")
-_FACET_REASON_DOMINANT = re.compile(
-    r"^분류 독점\((\d[\d,]*)/(\d[\d,]*)=([\d.]+)%\) — 부모 페이지의 복제본$")
-
-
 def facet_tree_paths(facets_data: "dict[str, Any] | None") -> "set[str]":
     """이 정본이 만들어 낼 면 집합 — 렌더와 테스트가 **같은 함수**에서 파생한다."""
     if not facets_data:
@@ -6287,20 +6541,30 @@ def facets_axes(facets_data: "dict[str, Any] | None") -> "list[dict[str, str]]":
             if f"findings/{FACET_AXES[key]['path']}/" in paths]
 
 
-def facet_excluded_reason(reason: str, tr: Translator = _KO) -> str:
-    """제외 사유 한 줄 — 값이 박힌 사유는 값만 뽑아 번역문에 다시 끼운다."""
-    m = _FACET_REASON_SHORTFALL.match(reason)
-    if m:
-        return tr("표본 미달(<{n})", n=m.group(1))
-    m = _FACET_REASON_DOMINANT.match(reason)
-    if m:
-        return tr("분류 독점({a}/{b}={pct}%) — 부모 페이지의 복제본",
-                  a=m.group(1), b=m.group(2), pct=m.group(3))
-    if reason in FACET_REASON_KEYS:
-        return tr(reason)
-    raise MissingTranslation(
-        f"모르는 모음 제외 사유: {reason!r} — FACET_REASON_KEYS 에 등록하세요"
-        " (조용히 한국어를 내보내지 않습니다).")
+def facet_excluded_view(axis_key: str, excluded: "list[dict[str, Any]] | None",
+                        tr: Translator = _KO) -> "list[dict[str, Any]]":
+    """따로 페이지가 없는 항목 — 이름·건수·검색 화면 주소만 넘긴다.
+
+    뺀 사유("표본 미달(<20)" 등)는 정본(JSON)과 갱신 로그에만 둔다. 화면에 약어 코드와 함께
+    그대로 실리던 것을 걷었다(2026-12-28). 이름이 없는 코드는 화면에 코드로 내보내지 않고
+    '기타'로 합쳐 건수만 남긴다 — 조용히 빼지 않는다."""
+    named: list[dict[str, Any]] = []
+    unknown = rest = 0
+    for ex in excluded or []:
+        key, n = ex.get("key") or "", int(ex.get("findings") or 0)
+        name = import_alerts_page.COUNTRY_LABELS_KO.get(key, "") if axis_key == "country" else ""
+        if name:
+            named.append({"name": tr(name), "findings": n,
+                          "query": f"{FACET_AXES[axis_key]['query_key']}={key}"})
+        elif key:
+            rest += n
+        else:
+            unknown += n
+    if rest:
+        named.append({"name": tr("기타"), "findings": rest, "query": ""})
+    if unknown:
+        named.append({"name": tr("국가 미상"), "findings": unknown, "query": ""})
+    return named
 
 
 def build_facet_item_view(item: dict[str, Any],
@@ -6394,7 +6658,7 @@ BRIEF_LABEL_KEYS: tuple[str, ...] = (
     # "Intake raw" 는 EVIDENCE_BASIS_LABELS 가 여기 도달하기 전에 방문자 문구로 바꾸므로
     # 그 문구를 등록한다(D2 2026-09-11) — 등록은 위 dict 정의에서도 이뤄지지만 이 표가
     # evidence_basis 어휘 전체를 한눈에 보여주는 문서 역할이라 함께 적어 둔다.
-    N_("공식 인덱스 + 보조 출처"), N_("수집기가 보존한 공식 원문"),
+    N_("공식 원문"),
     # ★영어처럼 보이는 값도 사전을 거친다. `tr()` 에는 항등 폴백이 없어 결손이면
     #   영어 빌드가 MissingTranslation 으로 **멈춘다** — 한글이 없으니 아래 등록
     #   검사(한글만 훑는 판)로는 안 잡혀서, 라벨 어휘는 언어와 무관하게 등록한다.
@@ -6712,7 +6976,8 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
     것만, 같은 업체(정규화 키)는 빼고, 업체당 1건. 데이터 순서(점수순)를 그대로 따른다."""
     if not entries:
         return []
-    numbers = {f.get("finding_id"): i for i, f in enumerate(doc.get("findings") or [], 1)}
+    numbers = wl_reply_eval.finding_numbers(doc)
+    known = {f.get("finding_id") for f in doc.get("findings") or []}
     own = canonical(doc.get("firm_key") or "")
     seen: set[str] = set()
     out: list[dict[str, Any]] = []
@@ -6721,7 +6986,7 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
             continue
         src_fid, tdoc_id, tfid, _score = row
         target = docs_by_id.get(tdoc_id)
-        if target is None or src_fid not in numbers or target is doc:
+        if target is None or src_fid not in known or target is doc:
             continue
         if allowed_slugs is not None and target["slug"] not in allowed_slugs:
             continue
@@ -6740,7 +7005,7 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
             "firm_name": target.get("firm_name") or "",
             "agency": target.get("agency") or "",
             "date": doc_display_date(target),
-            "excerpt": _excerpt(body), "no": numbers[src_fid],
+            "excerpt": _excerpt(body), "no": numbers.get(src_fid),   # 회신 평가에는 번호가 없다
         })
         if len(out) >= limit:
             break
@@ -7017,6 +7282,20 @@ def firm_gmp_cert_index(snapshot: "dict[str, Any] | None", canon) -> dict[str, l
     return out
 
 
+def firm_gmp_current(index: dict[str, list[dict[str, Any]]], measured_on: str) -> dict[str, list[dict[str, Any]]]:
+    """업체 페이지에 싣는 판정서 — 조회 화면(205 firm_mfds_timeline)과 같이 지금 목록에 있고 기한이 남은 것만.
+
+    갱신된 판정서는 옛 행이 원장에 남아, 새 판정서가 있는 업체에 '현재 목록에 없음' 줄이 함께 보였다(2026-12-28 15곳).
+    205 의 안전판도 같은 뜻으로 둔다: 목록에서 본 행이 전체의 절반이 안 되면 덜 받은 날이라 보고 거르지 않는다.
+    기한은 빌드 날짜가 아니라 확인한 날로 견준다(같은 입력 = 같은 화면).
+    """
+    rows = [r for v in index.values() for r in v]
+    if 2 * sum(r["listed_now"] for r in rows) < len(rows):
+        return index
+    kept = {k: [r for r in v if r["listed_now"] and r["valid_until"] >= measured_on] for k, v in index.items()}
+    return {k: v for k, v in kept.items() if v}
+
+
 # ── [수입경보 1단계 2026-11-10] 업체 페이지 상단 "FDA 수입경보 대상" ─────────────────────
 # 원천 표 import_alert_listing(132)은 RLS 로 닫혀 있다(service_role 전용) → 공개 필드만 뽑은
 # 스냅샷(web/data/import_alerts.json, import_alerts_refresh.py)을 커밋하고 정적으로 렌더한다.
@@ -7126,6 +7405,28 @@ def firm_import_alerts(names, index: dict[str, list[dict[str, Any]]]) -> list[di
     return out
 
 
+_SUB_BULLET = re.compile(r"(?:^|(?<=[.:;]) )o (?=\S)")
+_SUB_BULLET_LOOSE = re.compile(r"(?:^|\s)o (?=\S)")
+
+
+def request_rows(requests: "list[str]") -> "list[dict[str, Any]]":
+    """FDA 요구 문장 → 목록 줄 [{text, sub}]. 원문의 둘째 단계 글머리표 'o' 로 시작하는 줄은 sub=True 이고 text 에서 'o' 를 뺀다.
+
+    줄 첫머리이거나 앞 글이 마침표·쌍점으로 끝난 'o' 만 글머리표로 본다. 끝 표시 없이 이어 붙은 'o' 가 섞인 문장은
+    마지막 항목이 어디서 끝나는지 알 수 없어 나누지 않고 그대로 둔다."""
+    out: list[dict[str, Any]] = []
+    for row in requests:
+        marks = list(_SUB_BULLET.finditer(row))
+        if not marks or len(marks) != len(_SUB_BULLET_LOOSE.findall(row)):
+            out.append({"text": row, "sub": False})
+            continue
+        if marks[0].start():
+            out.append({"text": row[:marks[0].start()], "sub": False})
+        for m, nxt in zip(marks, [*(x.start() for x in marks[1:]), len(row)]):
+            out.append({"text": row[m.end():nxt], "sub": True})
+    return out
+
+
 def doc_finding_anatomy(doc: dict[str, Any], f: dict[str, Any], lang: str,
                         link) -> "dict[str, Any] | None":
     """경고서한 지적 1건을 '지적 내용·회사 회신·FDA 판단·FDA 요구'로 나눈 표시용 뷰.
@@ -7147,7 +7448,7 @@ def doc_finding_anatomy(doc: dict[str, Any], f: dict[str, Any], lang: str,
         "lead": link(parts["lead"]),
         "issues": [{k: (link(v) if v else "") for k, v in it.items()} for it in parts["issues"]],
         "request_head": link(parts["request_head"]) if parts["request_head"] else "",
-        "requests": [link(r) for r in parts["requests"]],
+        "requests": [{**r, "text": link(r["text"])} for r in request_rows(parts["requests"])],
     }
 
 
@@ -7325,7 +7626,7 @@ def build_doc_evidence_url_index(
         slug = doc.get("slug") or ""
         if not url or not slug:
             continue
-        index[url] = (slug, len(doc.get("findings") or []))
+        index[url] = (slug, len(wl_reply_eval.shown_findings(doc)))   # 문서 화면의 지적 수
     return index
 
 
@@ -7501,6 +7802,10 @@ def build_doc_page_titles(documents: list[dict[str, Any]],
             out[d["slug"]] = tr("{title} · 문서 {no}", title=widened,
                                 no=d["document_id"].rsplit("-", 1)[-1])
     return out
+
+
+# [이 실사 뒤 2026-12-25] 같은 업체의 다른 기록 — 문서 종류 표기(없으면 종전대로 기관명).
+SAME_FIRM_KIND = {"FDA 483": N_("FDA 483"), "FDA Warning Letter": N_("FDA 경고서한")}
 
 
 def doc_display_date(doc: dict[str, Any]) -> str:
@@ -8915,7 +9220,7 @@ def build_headers_txt() -> str:
     # [네이버 블로그 원고 쪽 2026-11-26] 대표가 붙여 넣을 원고 — 페이지 meta 와 두 겹. Pages 는 .html 을
     # 확장자 없는 주소로 308 하므로 두 꼴 모두 건다.
     # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/)도 같은 이유로 막는다.
-    for path in ("/files/*", "/welcome/*", "/subscribe/*",
+    for path in ("/files/*", "/welcome/*", "/subscribe/*", "/en/subscribe/*",
                  f"/briefs/:date/{NAVER_BLOG_PAGE}", f"/briefs/:date/{NAVER_BLOG_PAGE.removesuffix('.html')}"):
         lines += [path, "  X-Robots-Tag: noindex"]
     return "\n".join(lines) + "\n"
@@ -8977,7 +9282,7 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         " 많이 인용된 조항",
         f"- [FDA 실사 결과]({base_url}/findings/inspections/): FDA GMP 실사 등급"
         "(NAI·VAI·OAI) 연도별·국가별 집계",
-        f"- [데이터 현황]({base_url}/findings/coverage/): 소스 구성 · 연도별 확보량 ·"
+        f"- [데이터 현황]({base_url}/findings/coverage/): 자료별 비중 · 연도별 확보량 ·"
         " 수집 범위와 한계",
         f"- [업체 조회]({base_url}/findings/firm/): 업체명으로 그 업체의 지적 이력 조회",
         f"- [483 회신 점검]({base_url}/findings/reply/): FDA가 회사 회신을 부족하다고 본"
@@ -9425,6 +9730,22 @@ MEMBER_NUDGE_STATUS = os.environ.get("GRM_MEMBER_NUDGE_STATUS", "").strip() == "
 # (예: eu-gmp/annex1/9-30)를 실어 같은 sibforms 폼으로 보낸다. Brevo 에 연락처 속성 CLAUSE_WATCH(텍스트)와
 # 폼 필드를 만든 **뒤에** 켠다 — 기본 꺼짐이라 이 PR 만 머지해서는 라이브 폼이 바뀌지 않는다.
 CLAUSE_WATCH_FIELD = os.environ.get("GRM_CLAUSE_WATCH", "").strip() == "1"
+# [회원 마이페이지 2026-12-28] 회사 등록·제품·시그널 화면(web/member/). 비어 있으면(기본) 페이지도 파일도 나가지 않는다.
+# "sample" = 표본 자료로 미리 보기(표본은 공개 도메인에서 스스로 멈춘다), "1" = 실제 자료(member-company-source.js).
+MEMBER_COMPANY = os.environ.get("GRM_MEMBER_COMPANY", "").strip()
+MEMBER_DIR = WEB_DIR / "member"
+
+
+def member_company_files() -> list[str]:
+    """마이페이지에 실을 파일(싣는 순서). 빈 목록 = 꺼짐. 실제 자료 파일이 없는데 "1" 이면 켜지 않고 알린다 —
+    표본이 회원에게 나가는 것도, 스위치 하나 때문에 브리프 배포가 멈추는 것도 막는다."""
+    source = {"1": "member-company-source.js", "sample": "member-company-sample.js"}.get(MEMBER_COMPANY)
+    if not source or not reactions_enabled():
+        return []
+    if not (MEMBER_DIR / source).is_file():
+        print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {source} 가 없어 마이페이지를 켜지 않음")
+        return []
+    return ["member-company.css", "member-company-data.js", source, "member-company.js"]
 
 # 웹 카드 반응 계층(하트·스크랩·회원, S1) — env-param(공개값). SUPABASE_URL·SUPABASE_ANON_KEY
 # 둘 다 설정돼야 활성(reactions_enabled). 미설정(기본·테스트)이면 반응 블록 전체 미출력 →
@@ -9495,7 +9816,7 @@ INSPECTION_NOTE_SOURCE_LABELS = {"FDA Warning Letter": N_("FDA 경고서한")}
 CITATION_FIRMS_DESCRIPTION = N_("FDA 실사에서 21 CFR 조항 지적을 받은 제조소 {n}곳 전부 — 국가·실사 수·최근 실사일·지적된 조항을 필터로 찾기.")
 IMPORT_ALERTS_DESCRIPTION = N_("FDA 수입경보 66-40·66-41 에 오른 의약품 제조소 {n}곳(한국 {k}곳) — "
                                "국가·경보 번호·등재일·상태와 FDA 원문 링크.")
-COVERAGE_DESCRIPTION = N_("GRM 규제 지적사항 데이터의 수집 현황 — 기관별 소스 구성, 연도별 확보량, "
+COVERAGE_DESCRIPTION = N_("GRM 규제 지적사항 데이터의 수집 현황 — 기관별 자료 비중, 연도별 확보량, "
                           "연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다.")
 FIRM_DESCRIPTION = N_("특정 업체의 FDA 483·Warning Letter·캐나다 실사·식약처·EU/영국 GMP 비준수 지적사항 "
                       "누적 이력을 카테고리·연도별 추이·문서 이력으로 한 곳에서 확인하는 업체 프로파일.")
@@ -9518,7 +9839,7 @@ ABOUT_DESCRIPTION = N_("Global Regulatory Monitor 소개 — 국내외 의약품
 # 정확히 말하는 것이다.
 RSS_TITLE = N_("GRM 주간 브리프 · 글로벌 규제 인텔리전스")
 RSS_DESCRIPTION = N_("전 세계·국내 제약 GMP/품질 규제 소식을 매주 한국어로 정리해 드립니다. "
-                   "FDA·EMA·식약처·캐나다 보건부 등의 공개 자료가 원천입니다.")
+                   "FDA·EMA·식약처·캐나다 보건부 등의 공개 자료를 바탕으로 합니다.")
 GLOSSARY_DESCRIPTION = N_("제약 GMP·규제 용어사전 — GMP·CAPA·데이터 완전성·무균 공정·ICH 등 "
                           "핵심 용어를 쉬운 풀이와 공식 출처로 설명합니다.")
 QUIZ_DESCRIPTION = N_("GRM 주간 퀴즈 — 규제·품질 용어와 최근 공개 사례를 짧게 복습하는 "
@@ -9835,6 +10156,7 @@ def _make_env(lang: str = DEFAULT_LANG,
     # 영어는 카탈로그 결손 시 즉시 실패. 슬롯 `{name}` 값은 escape 된다.
     tr = translator or Translator(lang)
     env.globals["_"] = tr.template_gettext()
+    env.globals["mfds_grades"] = frozenset(_MFDS_SEV)
     # [구독 권유 정리 2026-11-26] 구독 칸·하단 밴드·팝업이 말하는 기관 목록은 여기 한 곳에서만
     # 정한다. 곳마다 따로 적다가 "FDA·EU·영국·WHO·캐나다·식약처"·"FDA·EMA·PIC/S·식약처"·
     # "FDA·EU·식약처"가 한 화면에 섞였다. 템플릿은 {{ sub_agencies }}·{{ sub_agency_n }} 만 쓴다
@@ -9985,6 +10307,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["reactions_enabled"] = reactions_enabled()
     env.globals["admin_enabled"] = env.globals["reactions_enabled"]
     env.globals["search_log_enabled"] = SEARCH_LOG_ENABLED
+    member_files = member_company_files()
+    env.globals["member_assets"] = [
+        (n, hashlib.sha1((MEMBER_DIR / n).read_bytes()).hexdigest()[:8]) for n in member_files]
+    env.globals["nav_me_label"] = "마이페이지" if member_files else ""
     env.globals["supabase_url"] = _supa_url
     env.globals["supabase_anon_key"] = SUPABASE_ANON_KEY
     env.globals["reactionsjs_ver"] = _asset_ver("reactions.js")
@@ -10088,6 +10414,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         if af.is_file():
             shutil.copyfile(af, dist_assets / af.name)
             written.append(f"assets/{af.name}")
+    for _mf in member_files:
+        shutil.copyfile(MEMBER_DIR / _mf, dist_assets / _mf)
+        written.append(f"assets/{_mf}")
     # [홍보 카드 2026-12-18] 탭 옆 '더 많은 부속서' 목록은 손으로 적지 않고, 빌드 시점에 실제로
     # 조항 페이지가 나오는 EU GMP 부속서에서 뽑아 dist 의 site-promo.json 에만 채운다(원본은 그대로).
     _promo = assets_dir / "site-promo.json"
@@ -10130,6 +10459,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     for _k, _v in env.globals.items():
         en_env.globals.setdefault(_k, _v)
     en_env.globals["_"] = en_tr.template_gettext()
+    en_env.globals["member_assets"] = env.globals["member_assets"]
+    en_env.globals["nav_me_label"] = "My page" if member_files else ""
     en_env.globals["og_locale"] = LANG_OG_LOCALE["en"]
     # [영문 구독 2026-10-18] 영어 페이지는 영문 리스트 폼만 본다(비면 구독 문 없음). 영문 메일의
     # 주인공은 그 주 새 지적 기록이라 실물 링크도 지적사항 면으로 보낸다.
@@ -10194,9 +10525,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     facets_en = restrict_facets_to_tree(load_findings_facets(FINDINGS_FACETS_EN_FILE), facets)
     docs_data = load_findings_docs()
     ncr_labels = attach_ncr_notes(docs_data)
+    # [회신 평가 2026-12-27 · 대표 승인] FDA 가 회신을 평가한 글을 문서 끝에 모은다. 어긋난 글은 평소처럼 지적으로 보인다.
+    for _p in wl_reply_eval.attach(docs_data):
+        print(f"::warning::회신 평가 명단 — {_p}", file=sys.stderr)
     # [회신 사례 2026-12-22] 인용문이 저장 원문과 한 글자라도 다르면 여기서 빌드가 멈춘다.
     response_cases = response_cases_page.load_checked(docs_data)
     reply_checklist = reply_page.load_checked(docs_data, response_cases)
+    reply_topics = reply_page.load_topics(reply_checklist, docs_data, response_cases)
     reply_links = reply_page.finding_links(reply_checklist, response_cases)
     reply_card_data = reply_cards.load_checked(docs_data, reply_checklist, response_cases_page.load())
     env.globals["reply_links"] = en_env.globals["reply_links"] = reply_links
@@ -10481,6 +10816,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             agency_label = tr_(raw_label) if raw_label != agency else agency
             out.append({
                 "date": d.get("published_date", ""),
+                # 공개일과 다를 때만 — 옛 실사가 최근 지적으로 읽히지 않게 두 날짜를 함께 적는다.
+                "insp": (d.get("inspection_date") or "") if d.get("inspection_date") != d.get("published_date") else "",
                 "src_label": doc_source_label(d) or agency_label,
                 "firm": d.get("firm_name", ""),
                 "slug": d.get("slug", ""),
@@ -10567,10 +10904,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 483 회신 점검 — 질문·인용·사례가 모두 커밋 자료라 빌드에서 다 그린다(네트워크 0).
     emit("reply_check.html", page(reply_page.ROUTE),
         auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("483 회신 점검"), None)],
-        page_title=tr("483 회신 점검 · GRM"),
+        page_title=reply_topics["ui"][DEFAULT_LANG]["page_title"] if reply_topics else tr("483 회신 점검 · GRM"),
         nav_active="findings",
         description=tr(REPLY_DESCRIPTION),
         groups=reply_page.page_view(reply_checklist, docs_data, response_cases, DEFAULT_LANG),
+        topics=reply_page.topics_view(reply_topics, reply_checklist, docs_data, response_cases, DEFAULT_LANG),
+        ui=reply_topics["ui"][DEFAULT_LANG] if reply_topics else {},
     )
 
     # 실사관 프로파일(FDA 483 서명 실사관 집계, firm 프로파일의 미러링) — findings/firm 과
@@ -10818,18 +11157,22 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
 
     # [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=…).
     # 링크를 여는 것만으로는 아무것도 보내지 않는다 — 화면의 버튼을 사람이 눌러야 창구에 POST(confirm_link)가 간다
-    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 한·영 메일이 같은 화면으로 오고 `l=en` 이면 영어 문구를 보인다.
+    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 메일 링크는 두 언어 모두 국문 주소로 오고, `l=en` 이면 국문 화면이
+    # 영문 화면(/en/subscribe/confirm/)으로 넘긴다 — 함수 배포와 사이트 배포의 순서에 매이지 않는다(2026-12-25).
     # 창구(sub_api)가 켜진 빌드에서만 낸다 — 꺼진 빌드(로컬·CI 골든)는 출력 0. 목록·sitemap 에 없고 noindex.
     if env.globals["sub_api"]:
-        emit("subscribe_confirm.html", page("subscribe/confirm/"),
-            page_title=tr("구독 확정 · GRM"),
-            nav_active="subscribe",
-            description=tr("GRM 주간 브리프 구독을 확정합니다."),
-            glossary_pdf_href=GLOSSARY_PDF_PATH,
-            checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
-            hide_subscribe=True,
-            canonical="",
-        )
+        for _emit, _page, _tr, _en_href in ((emit, page, tr, "../../en/subscribe/confirm/"),
+                                            (en_emit, en_page, en_tr, "")):
+            _emit("subscribe_confirm.html", _page("subscribe/confirm/"),
+                page_title=_tr("구독 확정 · GRM"),
+                nav_active="subscribe",
+                description=_tr("GRM 주간 브리프 구독을 확정합니다."),
+                glossary_pdf_href=GLOSSARY_PDF_PATH,
+                checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
+                en_confirm_href=_en_href,
+                hide_subscribe=True,
+                canonical="",
+            )
 
     # [검색 유입] 분류·국가·기관 모음 페이지 — 축 색인 3장 + 항목 페이지 N장.
     # 축 색인을 함께 내는 이유: 항목 페이지가 sitemap 에만 있으면 사이트 구조에서 그
@@ -10879,9 +11222,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             for _v in items:
                 _v["label"] = tr(_v["label_ko"])
             siblings = [{"slug": it["slug"], "label": it["label"]} for it in items]
-            excluded_view = [
-                {**ex, "reason": facet_excluded_reason(ex.get("reason", ""), tr)}
-                for ex in (axis.get("excluded") or [])]
+            excluded_view = facet_excluded_view(axis_key, axis.get("excluded"), tr)
 
             axis_page = mkpage(f"findings/{meta['path']}/")
             emit_page("findings_facet_index.html", axis_page,
@@ -11542,6 +11883,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [구글 품질 2단계 2026-11-20] GRM 요지(translations/doc_gist_outbox) — 지적 본문 해시가 같고 검사를 통과한 것만.
         doc_gists = doc_gist.load_outbox() if render_doc_pages else {}
         docs_by_id = {d["document_id"]: d for d in documents}
+        # [이 실사 뒤 2026-12-25 · 대표 승인] 정본 파일만 읽는다(grm-findings-docs.yml 이 만든다). 검사에 걸리면 빌드를 멈춘다.
+        aftermath_docs = doc_aftermath.load_checked()["docs"] if render_doc_pages else {}
+        wl_slug_by_tail = {doc_aftermath.tail(d.get("evidence_url")): d["slug"] for d in documents
+                           if d.get("source") == "FDA Warning Letter"}
+        # 수입경보 목록은 그 목록에 있는 번호만 거를 수 있다(없는 번호를 넘기면 전체가 보인다) — 그 밖의 번호는 잇지 않는다.
+        ia_alert_nos = {str(r.get("alert_no") or "") for r in ((import_alerts_data or {}).get("listings") or [])
+                        if isinstance(r, dict)}
         clause_labels_by_lang = {_lg: clause_text_page.href_labels(_v)
                                  for _lg, _v in clause_text_views.items()}
         clause_by_section_by_lang = {
@@ -11608,8 +11956,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             #  연도로 묶인 축이라 공개일이 맞고, 페이지 문구도 "…년에 공개한"이다.)
             same_firm = [{"slug": s["slug"], "published_date": doc_display_date(s),
                           "agency": s["agency"], "count": len(s["findings"]),
-                          "stated_label": s.get("stated_label")}
+                          "stated_label": s.get("stated_label"),
+                          # [이 실사 뒤 2026-12-25] 기관 대신 문서 종류(경고서한·483)와 그 날짜가 무슨 날인지를 적는다 —
+                          # '이 실사 뒤'에 오른 서한이 여기에도 나오므로 같은 기록임을 알아보게 한다.
+                          "kind": SAME_FIRM_KIND.get(s.get("source") or "", ""),
+                          "dated": "inspected" if (s.get("inspection_date") or "").strip() else "published"}
                          for s in siblings[:6]]
+            _after = aftermath_docs.get(doc["document_id"]) if doc.get("source") == "FDA 483" else None
             # [다국어 4단계] 언어 트리마다 한 장씩 — 뷰모델은 같고 **본문과 라벨만** 언어를
             # 따른다. 영어판은 원문이 실제로 영어인 문서에만 낸다(doc_is_english).
             for _lg, _mkpage, _emit, _tr in trees:
@@ -11646,14 +11999,18 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                   if f.get("category_label_ko") else ""}
                                  for f in (doc.get("findings") or [])],
                 }
+                _shown = wl_reply_eval.shown_findings(_doc)
+                if _shown is not _doc.get("findings"):
+                    _doc = {**_doc, "findings": _shown}
                 # [WL 해부 2026-10-31] 지적마다 한 번에 처리한다 — 용어 링크는 페이지에서
                 # 첫 곳 하나라, 나눈 지적과 안 나눈 지적을 따로 돌리면 링크 위치가 바뀐다.
                 _link = (lambda t: link_terms_in_text(t, _sel, _pp.rel_root, _used, lang=_lg))
                 _views = []
-                for f in doc.get("findings") or []:
+                for f in _doc.get("findings") or []:
                     _a = doc_finding_anatomy(doc, f, _lg, _link)
                     _views.append(_a if _a is not None else {"body": _link(finding_body(f, _lg))})
                 _anat = _views if any("lead" in v for v in _views) else None
+                _reply_eval = wl_reply_eval.view(doc, _lg, lambda t: _link(hide_reply_address(t)))
                 # [UI 2단 2026-11-12] 관련 용어 칸 — 본문에 실제로 링크된 용어만(선정 순서).
                 _doc_terms = [{"id": tid, "label": surface} for surface, tid in _sel
                               if tid in _used]
@@ -11713,10 +12070,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     related_categories=(related if _lg == DEFAULT_LANG else []),
                     same_firm=(same_firm if _lg == DEFAULT_LANG else
                                [s for s in same_firm if s["slug"] in en_doc_slugs]),
+                    # 경고서한은 그 언어 트리에 우리 문서가 있으면 그리로, 없으면 FDA 원문으로 보낸다.
+                    aftermath_rows=(doc_aftermath.rows(
+                        _after, _tr,
+                        letter_href=lambda u, _lg=_lg: (
+                            f"findings/doc/{_s}/" if (_s := wl_slug_by_tail.get(doc_aftermath.tail(u)))
+                            and _s in _doc_slugs_by_lang[_lg] else u),
+                        alert_href=lambda no: f"findings/import-alerts/?alert={no}" if no in ia_alert_nos else "")
+                        if _after else []),
                     finding_bodies=(None if _anat else [v["body"] for v in _views]),
                     # [WL 해부 2026-10-31] 경고서한은 회신·판단·요구로 나눠 그린다. 나눈
                     # 지적이 하나도 없으면 None → 템플릿은 종전 문단만 낸다(바이트 불변).
                     finding_anatomies=_anat,
+                    reply_eval=_reply_eval,
                     # [B1] 이 업체의 정적 페이지가 있으면 그리로(색인 가능·팔로우),
                     # 없으면 종전대로 조회 화면으로(nofollow) — 템플릿이 가른다.
                     # [다국어] 그 언어 트리에 있는 것만 잇는다(_firm_slug_for).
@@ -11764,9 +12130,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                           _ia_index)
             for fp in firm_pages} if _ia_index else {}
         import_alerts_on = (_ia_snapshot or {}).get("measured_on", "")
+        if _ia_index:
+            # [두 화면 맞추기 2026-12-28] 조회 화면(firm.js)도 위 매칭 결과를 읽는다 — 등재일·등재 유무가 갈리지 않게.
+            _write_json(dist_assets / "firm-alerts.json", import_alerts_page.firm_alerts_asset(
+                _ia_snapshot, import_alerts_by_key, FIRM_KEY_ALIASES))
+            written.append("assets/firm-alerts.json")
         _gmp_snapshot = load_mfds_gmp_certs(MFDS_GMP_CERT_FILE) if render_doc_pages else None
-        gmp_certs_by_key = firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key)
         gmp_certs_on = (_gmp_snapshot or {}).get("measured_on", "")
+        gmp_certs_by_key = firm_gmp_current(firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key), gmp_certs_on)
         if render_doc_pages:
             for _lg, _fps in ((DEFAULT_LANG, firm_pages), ("en", en_firm_pages)):
                 for fp in sorted(_fps, key=lambda f: f["slug"]):
@@ -11981,6 +12352,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     clause_blank_tables(_c["paras"], _c["tables"]), _ct_tooltip_surfaces.get(_source_lang, []),
                     _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
                     _used.get(_source_lang, set()), _source_lang)
+                _head_src, _head_ko = clause_text_page.entry_head_lengths(_d["source_key"], _d["key"], _c)
+                _paras = clause_bold_heads(_paras, _head_src)
+                _ko_paras = clause_bold_heads(_ko_paras, _head_ko) if _ko_paras else _ko_paras
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
                 _cite = _ct_cite.get(_c["href"])
                 _cases_href = (f"findings/clause/{clause_slug(_sec)}/"
@@ -12196,6 +12570,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [전역 검색 2026-11-12] 검색 결과 화면(/search/)과 그 '가장 가까운 답' 색인. 화면은
     # 셸만 정적이고 결과는 search.js 가 채운다(검색어가 URL 쿼리라 빌드시 고정 불가).
     # 개인화·검색 결과 면이라 색인하지 않는다(noindex·sitemap 제외).
+    _write(dist_assets / "firm-names.json", json.dumps(build_firm_names(
+        (docs_data or {}).get("documents") or [], (docs_data or {}).get("firm_records") or [],
+        firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs()),
+        ensure_ascii=False, separators=(",", ":")) + "\n")
+    written.append("assets/firm-names.json")
     for _lg, _mkpage, _emit, _tr in trees:
         _lk = build_lookup_index(
             lookup_glossary_views.get(_lg), glossary_terms,
@@ -12240,8 +12619,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
 
         interest_vocab = _interest_vocab(tr)
         # 개인화 페이지 — canonical 을 템플릿에 넘기지 않던 종전 계약 그대로(비색인).
-        emit("me.html", page("me/"),
-            page_title=tr("관심 목록 · GRM"),
+        me_template = "me_company.html" if member_files else "me.html"
+        emit(me_template, page("me/"),
+            page_title="마이페이지 · GRM" if member_files else tr("관심 목록 · GRM"),
             nav_active="me",
             show_pet=True,
             canonical="",
@@ -12251,8 +12631,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # 관심 업체·구름이는 reactions.js(_t 125개)·growth.js(25개)가 런타임에 사전으로
         # 그린다. 빠져 있던 건 라우트 하나뿐이었다. Admin 은 운영자 전용 한국어 콘솔이라
         # 짝을 내지 않는다(영어 트리 선언에도 없다).
-        en_emit("me.html", en_page("me/"),
-            page_title=en_tr("관심 목록 · GRM"),
+        en_emit(me_template, en_page("me/"),
+            page_title="My page · GRM" if member_files else en_tr("관심 목록 · GRM"),
             nav_active="me",
             show_pet=True,
             canonical="",
@@ -12486,10 +12866,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     )
     en_emit("reply_check.html", en_page(reply_page.ROUTE),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("483 회신 점검"), None)],
-        page_title=en_tr("483 회신 점검 · GRM"),
+        page_title=reply_topics["ui"]["en"]["page_title"] if reply_topics else en_tr("483 회신 점검 · GRM"),
         nav_active="findings",
         description=en_tr(REPLY_DESCRIPTION),
         groups=reply_page.page_view(reply_checklist, docs_data, response_cases, "en"),
+        topics=reply_page.topics_view(reply_topics, reply_checklist, docs_data, response_cases, "en"),
+        ui=reply_topics["ui"]["en"] if reply_topics else {},
     )
     en_emit("firm.html", en_page("findings/firm/"),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("업체"), None)],
@@ -12998,6 +13380,26 @@ def validate_whopir_ko(cards_or_briefs: list[dict[str, Any]]) -> list[str]:
     return violations
 
 
+# 이 호부터 막는다 — 앞 호의 어긋남은 정정 PR 이 따로 고친다(소급하면 배포가 전부 멈춘다).
+FINDING_TOTAL_GATE_FROM = "2026-12-28"
+
+
+class FindingTotalValidationError(RuntimeError):
+    """맨 위 지적 건수가 같은 카드의 다른 칸과 어긋난다."""
+
+
+def validate_finding_totals(briefs: list[dict[str, Any]]) -> list[str]:
+    """483·경고서한 맨 위 건수 ↔ 본문 번호·요약 건수(판정은 card_weight 하나)."""
+    out: list[str] = []
+    for b in briefs:
+        date = str((b.get("brief") or {}).get("publish_date") or "")
+        if date < FINDING_TOTAL_GATE_FROM:
+            continue
+        for c in b.get("cards") or []:
+            out += [f"{date} / card {c.get('id')} / {p}" for p in _cw.finding_total_problems(c)]
+    return out
+
+
 def _validate_briefs_or_raise(data_dir: Path) -> None:
     """main() 전용 fail-closed 게이트 호출부. 실제 배포 대상(`--data`) 브리프를 로드해
     검증하고, 위반이 하나라도 있으면 즉시 raise(빌드 전체 실패 → CI red)."""
@@ -13020,6 +13422,10 @@ def _validate_briefs_or_raise(data_dir: Path) -> None:
             "WHOPIR 상세 국문 병기 게이트 위반 — 발행 차단(brief file / card id / "
             "field / fail code):\n" + "\n".join(f"  · {v}" for v in whopir_missing)
         )
+    totals = validate_finding_totals(briefs)
+    if totals:
+        raise FindingTotalValidationError(
+            "지적 건수 게이트 위반 — 발행 차단(발행일 / card id / 사유):\n" + "\n".join(f"  · {v}" for v in totals))
     # [다국어 5단계] 영문 서사가 없는 수치를 말하면 발행을 막는다(생성 경로 하나 = 게이트 하나).
     en_invented = validate_brief_en_facts(briefs)
     if en_invented:

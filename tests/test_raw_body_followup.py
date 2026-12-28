@@ -130,6 +130,55 @@ class PlanFindingsTest(unittest.TestCase):
         self.assertEqual(len(p["insert"]), 1)
         self.assertEqual(p["stale"], ["a", "b"])
 
+    def test_ending_mark_alone_is_the_same_finding(self):
+        """[2026-12-26] 추출기가 끝에 '…' 를 붙이던 때 저장한 글을 다시 넣지도, 옛 것으로 치지도 않는다."""
+        old, new = self._sig("Violation A as follows:"), self._sig("Violation A as follows: | Violation B")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": "Violation A as follows…"}]
+        p = rbf.plan_findings(old, new, live, extract=self._extract)
+        self.assertEqual(([f["finding_text"] for f in p["insert"]], p["stale"], p["restore"]), (["Violation B"], [], []))
+
+    def test_reply_guidance_alone_is_the_same_finding(self):
+        """[2026-12-26] 회신 안내가 붙은 채 공개된 글과 안내를 뺀 새 글이 두 건이 되지 않는다. 공개 글을 고칠 계획도 내지 않는다."""
+        text = "Violation A.\nYour response is inadequate."
+        guidance = (" Within 15 working days, please notify this office in writing of the steps you have taken."
+                    " Send your response to desk@example.gov.")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": text + guidance}]
+        for old, new, added in ((text, text, []), (text, text + " | Violation B", ["Violation B"])):
+            p = rbf.plan_findings(self._sig(old), self._sig(new), live, extract=self._extract)
+            self.assertEqual(([f["finding_text"] for f in p["insert"]], p["stale"], p["restore"]), (added, [], []))
+        # 지적 내용이 다르면 다른 글이다.
+        p = rbf.plan_findings(self._sig(text), self._sig("Violation C." + guidance), live, extract=self._extract)
+        self.assertEqual((len(p["insert"]), p["stale"]), (1, ["a"]))
+
+    def test_reply_guidance_does_not_hide_a_new_opening(self):
+        """[2026-12-26] 앞 문장이 붙은 새 글이 나온 서한: 공개 글에 회신 안내가 남아 있어도 같은 지적을 새로 넣지 않는다.
+        안내를 뗀 뒤에는 종전처럼 앞 문장을 붙일 계획(prepended)이 나온다."""
+        text = "Your firm failed to validate the process. " * 6 + "Your response is inadequate."
+        guidance = (" Within 15 working days, please notify this office in writing of the steps you have taken."
+                    " Send your response to desk@example.gov.")
+        opening = "FDA inspected your facility. "
+        row = {"finding_id": "a", "raw_signal_id": "r1", "published_date": "2026-11-01"}
+        plan = lambda new, live: rbf.plan_findings(self._sig("blob"), self._sig(new), [live], extract=self._extract)  # noqa: E731
+        p = plan(opening + text, dict(row, finding_text=text + guidance))
+        self.assertEqual((p["insert"], p["stale"], p["restore"], p["counts"]["guidance_held"]), ([], [], [], 1))
+        p = plan(opening + text, dict(row, finding_text=text))
+        self.assertEqual(([it["finding_id"] for it in p["restore"]], p["insert"], p["counts"]["guidance_held"]), (["a"], [], 0))
+        # 같은 서한의 다른 지적은 그대로 넣고, 숨긴 행은 새 글을 막지 않는다.
+        p = plan(opening + text + " | Violation B", dict(row, finding_text=text + guidance))
+        self.assertEqual([f["finding_text"] for f in p["insert"]], ["Violation B"])
+        p = plan(opening + text, dict(row, finding_text=text + guidance, scope_status="superseded"))
+        self.assertEqual(len(p["insert"]), 1)
+        p = plan(opening + text + " And more.", dict(row, finding_text=text + guidance))
+        self.assertEqual((len(p["insert"]), p["stale"]), (1, ["a"]))
+
+    def test_a_longer_body_still_repairs_the_row_stored_with_the_mark(self):
+        old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
+        live = [{"finding_id": "a", "raw_signal_id": "r1", "finding_text": "Your firm failed…", "published_date": "2026-11-01"}]
+        p = rbf.plan_findings(old, new, live, extract=self._extract)
+        self.assertEqual([it["finding_id"] for it in p["restore"]], ["a"])
+        self.assertEqual((p["insert"], p["stale"]), ([], []))
+        self.assertEqual(rbf.missing_sentences("Your firm failed to do so…", ["Your firm failed to do so"]), [])
+
     def test_restore_target_is_not_inserted_twice(self):
         old, new = self._sig("Your firm failed"), self._sig("Your firm failed to validate.")
         live = [{"finding_id": "f-0-x", "raw_signal_id": "r1", "finding_text": "Your firm failed",
@@ -231,6 +280,52 @@ class FollowupTest(unittest.TestCase):
                                   get_rows=lambda *a: [], append_fn=lambda *a: (0, 0, False, []))
         texts = [c["head"] for c in summary["per_row"][0]["insert_preview"]]
         self.assertTrue(any(t.startswith("Your firm failed to establish an adequate quality unit") for t in texts), texts)
+
+    def _scheduled(self, old, new, live, **kw):
+        appended = []
+
+        def append(b, k, findings):
+            appended.extend(findings)
+            return len(findings), 0, False, []
+        summary, _ = rbf.followup("https://x.supabase.co", "k", [(old, new)], dry_run=False,
+                                  get_rows=lambda *a: live, append_fn=append, **kw)
+        return summary, [f["finding_text"] for f in appended]
+
+    def test_scheduled_run_holds_findings_made_by_a_new_rule(self):
+        """옛 본문에서도 뽑히는데 DB 에 없는 글은 규칙이 바뀌어 생긴 것 — 공개 글이 있는 서한이면 넣지 않고 알린다."""
+        whole = _NEW_BODY.index("1. Your firm")
+        old, new = _record(_NEW_BODY), _record("Dear Sir: thank you for your letter. " + _NEW_BODY)
+        texts = [f["finding_text"] for f in rbf.fe.findings_from_raw_signal(new)]
+        self.assertEqual(texts, [f["finding_text"] for f in rbf.fe.findings_from_raw_signal(old)])
+        self.assertGreater(len(texts), 1)
+        shown = {"finding_id": "finding-old", "raw_signal_id": new["raw_signal_id"], "finding_text": _NEW_BODY[whole:],
+                 "scope_status": "ok", "review_status": "accepted", "finding_text_ko": "국문"}
+        summary, added = self._scheduled(old, new, [shown], hold_rule_made=True)
+        self.assertEqual(added, [])
+        self.assertEqual(len(summary["rule_made_held"]), len(texts))
+        self.assertEqual(rbf.unresolved(summary), [])
+        for live, hold in (([shown], False), ([], True), ([dict(shown, review_status="rejected")], True)):
+            summary, added = self._scheduled(old, new, live, hold_rule_made=hold)
+            self.assertEqual((added, summary["rule_made_held"]), (texts, []), (len(live), hold))
+
+    def test_scheduled_run_still_adds_what_the_new_body_brought(self):
+        old, new = self._pair()
+        shown = {"finding_id": "finding-old", "raw_signal_id": new["raw_signal_id"], "finding_text": "옛 글",
+                 "scope_status": "ok", "review_status": "accepted", "finding_text_ko": "국문"}
+        summary, added = self._scheduled(old, new, [shown], hold_rule_made=True)
+        before = {f["finding_text"] for f in rbf.fe.findings_from_raw_signal(old)}
+        self.assertTrue(added)
+        self.assertFalse(set(added) & before)
+        self.assertEqual({h["head"] for h in summary["rule_made_held"]} & {t[:20] for t in added}, set())
+
+    def test_only_the_scheduled_run_holds(self):
+        for argv, hold in ((["--since-days", "14", "--apply"], True), (["--doc-ids", "abc", "--apply"], False)):
+            with mock.patch.object(rbf, "fetch_changed_pairs", return_value=[]), \
+                    mock.patch.object(rbf, "followup", side_effect=RuntimeError("stop")) as spy, \
+                    mock.patch.dict("os.environ", {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}):
+                with self.assertRaises(RuntimeError):
+                    rbf.main(argv)
+            self.assertEqual(spy.call_args.kwargs["hold_rule_made"], hold)
 
     def test_unchanged_body_is_skipped(self):
         old = _record(_NEW_BODY)

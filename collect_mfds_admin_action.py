@@ -386,6 +386,27 @@ def _record_exclusion(raw: dict[str, Any], title: str, date_iso: str, reason: st
                reason_code=reason, rule_version=rule_version, basis=_xl.BASIS_METADATA)
 
 
+SITE_COUNTRY_KR = "대한민국"
+# 수입 건이 아닌데 '수입' 글자가 들어가는 법령 이름·상투문. 이 글자 때문에 국내 제조업자 처분이 수입 건으로
+# 읽혀 국가가 비었다(2026-12-26 실측 10건). 판정 전에 이 문구만 지운다.
+_IMPORT_WORD_IN_LAW_RE = re.compile(
+    r"제조업\s*및\s*수입자의\s*시설\s*기준(?:령)?|품목\s*제조\s*금지나\s*품목\s*수입\s*금지")
+_KR_MAKER_RE = re.compile(r"제조(?!번호|일자|원)")   # 제품의 제조번호·제조일자 언급은 제조업 처분이 아니다
+_KR_ADDRESS_RE = re.compile(
+    r"^(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|충북|충남|전라|전북|전남|경상|경북|경남|제주)")
+
+
+def _site_country(raw: dict[str, Any]) -> str:
+    """국내 제조업자 처분이면 '대한민국'. 수입 건이거나 주소가 없으면 ''(수입품의 제조소는 국외이고 원문에 없다).
+
+    근거 셋이 다 있어야 한다: 업체 주소가 국내 시·도로 시작 · 처분명에 제조 · 법령 이름을 뺀 글에 '수입' 없음.
+    """
+    if not _KR_ADDRESS_RE.match(_text(raw, "ADDR")) or not _KR_MAKER_RE.search(_text(raw, "ADM_DISPS_NAME")):
+        return ""
+    text = " ".join(_text(raw, k) for k in ("ADM_DISPS_NAME", "EXPOSE_CONT", "BEF_APPLY_LAW", "ITEM_NAME"))
+    return "" if "수입" in _IMPORT_WORD_IN_LAW_RE.sub("", text) else SITE_COUNTRY_KR
+
+
 def _to_item(raw: dict[str, Any], api_query_url: str) -> IntakeItem | None:
     firm = _text(raw, "ENTP_NAME")
     subject = _text(raw, "ITEM_NAME") or _text(raw, "ADM_DISPS_NAME")
@@ -453,6 +474,7 @@ def _to_item(raw: dict[str, Any], api_query_url: str) -> IntakeItem | None:
         source_type=SRC_TYPE_OFFICIAL_API,
         signal_tier=signal_tier,
         raw_payload=raw_payload,
+        site_country=_site_country(raw),
         language=LANGUAGE_KO,
         region_jurisdiction=REGION_MFDS,
     )

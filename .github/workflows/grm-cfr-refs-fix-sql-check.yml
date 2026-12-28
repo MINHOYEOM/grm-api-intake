@@ -1,0 +1,21 @@
+name: cfr_refs fix SQL check
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/218_finding_cfr_refs_fix.sql'
+      - 'web/migrations/rollback/218_finding_cfr_refs_fix_down.sql'
+      - 'tests/sql/finding_cfr_refs_fix.sql'
+      - '.github/workflows/grm-cfr-refs-fix-sql-check.yml'
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run migration 218 in an isolated PostgreSQL database
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb cfr_refs_fix_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d cfr_refs_fix_test -f tests/sql/finding_cfr_refs_fix.sql

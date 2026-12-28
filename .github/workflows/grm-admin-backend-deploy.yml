@@ -155,12 +155,13 @@ jobs:
           # (함수와 아무 상관 없는 이유로). 그래서 이 드리프트만 경고로 통과시키고,
           # 그 밖의 실패(SQL 오류·인증·네트워크)는 종전대로 배포를 막는다.
           set -uo pipefail
-          out="$(printf 'y\n' | supabase db push --linked --password "$SUPABASE_DB_PASSWORD" 2>&1)" && rc=0 || rc=$?
+          # 'y' 는 파이프로 넣지 않는다 — supabase 가 입력을 안 읽고 끝나면 앞 명령이 SIGPIPE 로 죽어 성공이 141 이 된다.
+          out="$(supabase db push --linked --password "$SUPABASE_DB_PASSWORD" 2>&1 <<< 'y')" && rc=0 || rc=$?
           printf '%s\n' "$out"
           if [ "$rc" -eq 0 ]; then
             exit 0
           fi
-          if printf '%s' "$out" | grep -qF 'Remote migration versions not found in local migrations directory'; then
+          if grep -qF 'Remote migration versions not found in local migrations directory' <<< "$out"; then
             printf '::warning::원격 이력에 CLI 가 모르는 버전이 있습니다(web/migrations 수동 적용분). 마이그레이션 push 는 건너뛰고 Edge Function 배포를 계속합니다.\n'
             exit 0
           fi

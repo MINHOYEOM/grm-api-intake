@@ -1,0 +1,25 @@
+{
+  "_note": "2026-12-28 검토 대기 4행 판정안(이슈 #2778 후속). 모두 scope ok 이고 원문이 완결된 지적이다. 조항 번호가 없어 자동승격 규칙이 판정하지 못했다.",
+  "decisions": [
+    {
+      "finding_id": "finding-f66c61ee2aa3fe5a756b6d8d",
+      "decision": "accepted",
+      "reason": "AgelessRX WL. 조제약의 품질·안전성이 보장된다는 주장에 대한 위반 서술. 같은 서한의 다른 글과 겹치지 않는다."
+    },
+    {
+      "finding_id": "finding-636b9fb5252a0c733fa7c706",
+      "decision": "accepted",
+      "reason": "Joe Wise Pharmacy WL. ISO 5 작업대를 비등급 구역에 둔 시설 설계 지적."
+    },
+    {
+      "finding_id": "finding-0911d473a1dd9567a852b3bd",
+      "decision": "accepted",
+      "reason": "Nantong Furuida WL. 장기 안정성 시험 근거와 안정성 프로그램 문서 미제출 지적."
+    },
+    {
+      "finding_id": "finding-ca3e2c1f64da5e386c1f1233",
+      "decision": "accepted",
+      "reason": "Sovereign Pharmaceuticals WL. 허가 없는 생물학적 제제 유통 지적."
+    }
+  ]
+}

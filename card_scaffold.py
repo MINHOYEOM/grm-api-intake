@@ -48,6 +48,7 @@ from typing import Any
 # evidence_url 품질 분류기(EVIDENCE_URL_BLOCKLIST)를 단일 진실원으로 재사용한다
 # (2026-09-10 정보출처 링크 게이트, 아래 _dual_links 주석 참조).
 from grm_findings import evidence_url_quality_error
+from inspection_card import MFDS_SEV
 from law_links import public_law_links
 # 업체명 칸이 사람 이름(개인 농장·개인 사업자)이면 '개인 사업자' — 표기·판정 단일 출처(11-21 대표 결정·#1876 과 같은 표).
 from grm_findings import redact_person_firm
@@ -261,6 +262,37 @@ def _rss_news_type_tag(row: dict[str, Any], raw: dict[str, Any]) -> str:
             else _RSS_NEWS_GENERAL_TAG)
 
 
+_WL_CGMP_SUBJECT_RE = re.compile(r"\bC?GMP\b|Current Good Manufacturing|Adulterated", re.I)
+_WL_CGMP_BASIS_RE = re.compile(r"21\s*CFR\s*(?:Parts?\s*)?21[0-2]\b|501\(a\)\(2\)\(B\)", re.I)
+
+
+def _wl_type_tag(row: dict[str, Any], raw: dict[str, Any]) -> str:
+    """경고서한 카드의 유형태그. 제조(CGMP) 위반이 아닌 서한에는 `CGMP` 를 붙이지 않는다.
+
+    FDA 가 적은 제목(subject)이 CGMP·불량의약품을 말하거나, 뽑아 둔 위반 항목이 제조 조항을 인용하면 `CGMP`.
+    제목이 있는데 둘 다 아니면(인터넷 약국·미승인 신약·허위표시·임상시험 등) 빈 값 = 태그 없음 —
+    카드 종류 `Warning Letter` 는 그대로 보인다. 제목을 모르면 종전대로 `CGMP`.
+    수집기는 제목이 비면 `headline` 에 업체명이나 `FDA Warning Letter` 를 넣는다 — 그 값은 제목이 아니다."""
+    subject = str((raw or {}).get("subject") or "").strip()
+    if not subject:
+        head = str(row.get("headline") or "").strip()
+        firms = {str(x or "").strip() for x in (row.get("firm"), (raw or {}).get("firm"))}
+        subject = "" if head in firms | {"FDA Warning Letter"} else head
+    if not subject or _WL_CGMP_SUBJECT_RE.search(subject):
+        return "CGMP"
+    for v in (raw or {}).get("wl_violations") or []:
+        if isinstance(v, dict) and _WL_CGMP_BASIS_RE.search(" ".join(str(x) for x in v.values())):
+            return "CGMP"
+    return ""
+
+
+def _type_tag(kind: str, row: dict[str, Any], raw: dict[str, Any]) -> str:
+    """카드 유형태그 한 곳 — Notion 배지와 웹 카드가 같은 값을 쓴다."""
+    if kind == "warning-letter":
+        return _wl_type_tag(row, raw)
+    return _kind_meta(kind)[2]
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 2. CardScaffold — 산출물 (markdown 문자열 + 구조 필드)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -466,7 +498,7 @@ class CardScaffold:
             "signal_tier": _signal_tier_num(self.signal_tier),
             "signal_label": _signal_level(self.signal_tier),
             "type_tag": (_rss_news_type_tag(row, raw) if kind == "rss-news"
-                         else (_kind_meta(kind)[2] or None)),
+                         else (_type_tag(kind, row, raw) or None)),
             "headline_target": headline_target,
             "title_issue": "",            # LLM
             "summary": "",                # LLM
@@ -848,8 +880,8 @@ def _detail_gmp_deficiencies(row: dict[str, Any], raw: dict[str, Any]) -> dict[s
         return None
     severity_summary: dict[str, int] = {}
     for r in norm:
-        sev = r["severity"]
-        if sev:
+        sev = r["severity"].strip()
+        if sev in MFDS_SEV:      # 등급이 아닌 값('-*'·'**'·밀려 든 근거 법령)은 등급으로 세지 않는다
             severity_summary[sev] = severity_summary.get(sev, 0) + 1
     return {
         "type": "gmp_deficiencies",
@@ -1855,14 +1887,15 @@ def _signal_badge(signal_tier: str) -> str:
     return m.get(signal_tier, "Signal Low (T1)")
 
 
-def _w1_badges(kind: str, evidence: str, row: dict[str, Any], cfg: FixedConfig) -> list[str]:
+def _w1_badges(kind: str, evidence: str, row: dict[str, Any], cfg: FixedConfig,
+               raw: "dict[str, Any] | None" = None) -> list[str]:
     badges = [_code(f"Evidence {evidence}"), _code(row.get("source", "") or "?"),
               _code(_signal_badge(row.get("signal_tier", "Tier 1")))]
     modality = row.get("modality", "")
     if modality and not _spec(kind).normative:
         # 배지에는 한글명만(이모지+한글) — §13.1 D5
         badges.append(_code(cfg.modality_badge.get(modality, modality)))
-    _, _, core_tag = _kind_meta(kind)
+    core_tag = _type_tag(kind, row, raw or {})
     if core_tag:
         badges.append(_code(core_tag))
     return badges[:5]
@@ -1972,7 +2005,7 @@ def build_card_scaffold(row: dict[str, Any], raw: dict[str, Any] | None,
     # 제목
     blocks.append(_title(kind, row))
     # W1 — 한 줄 요약(파랑) + 배지
-    badges = " · ".join(_w1_badges(kind, evidence, row, cfg))
+    badges = " · ".join(_w1_badges(kind, evidence, row, cfg, raw))
     blocks.append(_callout([SLOT_W1, badges], icon="📌", color=cfg.color_w1))
     # W2 — 사실표(무채색, 라벨 이모지 없음)
     blocks.append(_table(_w2_rows(kind, row, raw)))

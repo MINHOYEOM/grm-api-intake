@@ -257,6 +257,13 @@ class SupabaseSilenceShadowTest(unittest.TestCase):
         self.assertEqual(seen, {"WHO": date(2026, 9, 10), "PIC/S": date(2026, 7, 30), "ICH": None})
         self.assertEqual((errors, hist), ([], date(2026, 1, 1)))
 
+    def test_sources_stored_in_this_run_count_as_seen_today(self) -> None:
+        from source_silence import with_stored_today
+        seen = {"WHO": date(2026, 1, 1), "PIC/S": None}
+        got = with_stored_today(seen, {"WHO", "ICH", ""}, run_date=RUN)
+        self.assertEqual(got, {"WHO": RUN, "PIC/S": None, "ICH": RUN})
+        self.assertEqual(seen, {"WHO": date(2026, 1, 1), "PIC/S": None})      # 입력은 바꾸지 않는다
+
     def test_short_queue_history_does_not_report_silence(self) -> None:
         # 대기열 기록이 룩백(120일)보다 짧다 — 행이 없는 소스는 '모름'이지 '무음'이 아니다.
         seen, _errors, hist = self._query({"WHO": "2026-09-10"}, history="2026-09-01")

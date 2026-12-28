@@ -12,7 +12,8 @@
    게이트(같은 실사 공식 인용과 일치율)가 기준 미만이면 적재하지 않고 실행을 실패로 끝낸다(나머지 단계는 돈다).
 
 3) 유사 지적 엣지(114): RPC `grm_link_finding_similar` 를 대기열이 빌 때까지(또는 시간 예산까지) 반복 호출한다.
-   한 번에 p_limit 건만 계산하므로 호출마다 짧다. 본문이 바뀐 지적·30일 넘은 계산은 다시 잡힌다.
+   한 번에 p_limit 건만 계산하고 걸린 시간만큼 쉰다. 느려지거나 5xx 면 물러나고, 남은 수를 적어 다음 실행으로 넘긴다.
+   본문이 바뀐 지적·30일 넘은 계산은 다시 잡힌다.
 
 `--only-product` 는 제품군 단계만 돈다(RPC 가 긴 창에서 타임아웃 나는 과거분 백필용).
 RPC/표가 아직 없으면(108·107 적용 전) 그 단계만 건너뛰고 0 으로 끝난다. 수집 경로는 건드리지 않는다.
@@ -77,56 +78,100 @@ def link_text_clauses(base: str, key: str, days: int, timeout: float = 120.0) ->
     return int(resp.json())
 
 
-RETRY_WAIT_S = 25.0  # 최소 배치에서도 5xx 일 때 다시 시도하기 전 대기(pg_cron 캐시 갱신 ~20초 회피)
-# 연속 5xx 재시도 횟수. 5회 × (25초 대기 + ~8초 타임아웃) ≈ 2분 45초 — 다른 워크플로의 무거운 읽기(~2분)가
-# 겹쳐도 버틴다(12-10 09:55Z: 483 상세 stale 감시와 겹쳐 3회 재시도 75초 안에 못 벗어나 실행 실패).
-RETRY_5XX = 5
+# [12-26 운영 DB 멈춤] 유사 지적 단계의 속도 조절. 그날 이 단계는 4분 동안 87번을 쉼 없이 불렀고(보통 1~3초,
+# 길게 5~8초) 그동안 공개 화면 조회도 2~9초로 느려졌다. DB 는 이 단계가 끝난 1분 38초 뒤에 멈췄다(직접 원인인지는 미확인).
+SIMILAR_LIMIT = 10      # 한 번에 계산할 지적 수. 20 은 부하가 있을 때 8초 제한에 걸렸다. 호출마다 고정 비용이 있어 더 줄이면 손해다.
+SIMILAR_BUDGET_S = 480.0  # 쉼을 포함한 시간 예산. 쉼 때문에 줄어드는 하루 처리량을 시간으로 메운다.
+SLOW_CALL_S = 4.0       # 이보다 오래 걸리면 '느림'. 두 번 연속이면 물러난다.
+PAUSE_MIN_S = 1.0       # 호출 뒤 쉼 = 방금 걸린 시간만큼(최소 1초) — DB 가 이 일에 쓰는 시간을 절반 이하로 묶는다.
+# 물러날 때(5xx, 또는 연속 느림) 기다리는 시간. 연속으로 이만큼 물러나고도 풀리지 않으면 멈추고 다음 실행으로 넘긴다.
+# 합계 3분 — 다른 작업의 무거운 읽기(~2분, 12-10 09:55Z)와 pg_cron 캐시 갱신(~20초)은 이 안에 지나간다.
+BACKOFF_WAITS_S = (30.0, 60.0, 90.0)
 
 
-def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: float = 240.0,
+def link_similar(base: str, key: str, days: int, *, limit: int = SIMILAR_LIMIT, budget_s: float = SIMILAR_BUDGET_S,
                  stale_days: int | None = 30, timeout: float = 60.0) -> dict[str, Any] | None:
-    """유사 지적 엣지(114). 대기열이 빌 때까지 또는 budget_s 초까지 반복. 114 미적용이면 None.
+    """유사 지적 엣지(114). 대기열이 빌 때까지 또는 budget_s 초까지 천천히 반복. 114 미적용이면 None.
 
-    호출이 실패하면(타임아웃 등) 배치를 절반으로 줄여 다시 시도하고, 5건에서도 실패하면 예외.
+    호출마다 걸린 시간만큼 쉰다. 5xx 이거나 느린 응답이 두 번 이어지면 배치를 절반(최소 5)으로 줄이고
+    BACKOFF_WAITS_S 만큼 물러난다. 연속으로 다 물러나도 안 풀리면 멈춘다 — 이미 처리한 것이 있으면
+    `stop` 에 이유를 적어 돌려주고(남은 `pending` 은 DB 대기열에 그대로 있어 다음 실행이 이어 받는다),
+    한 건도 못 했으면 예외로 실행을 실패시킨다.
 
     [12-15] **한 번도 계산하지 않은 지적은 나이와 무관하게** 대기열에 넣는다(p_since='-infinity').
     전에는 p_since=최근 `days` 일이라, 실행이 실패한 날(11-27~12-03 7일 연속)이나 번역이 늦게 채워진
     지적은 창을 벗어나는 순간 영영 계산되지 않았다(12-15 실측 922건 — 483 655·경고서한 267).
     RPC 는 미계산(computed_at null)을 먼저 잡으므로 낡은 재계산(p_stale_days)보다 앞선다. `days` 는 호환용.
     """
-    since = "-infinity"
     total: dict[str, Any] = {"calls": 0, "processed": 0, "edges": 0, "pending": None}
     t0 = time.monotonic()
-    retries_left = RETRY_5XX
+    backoffs = 0       # 연속으로 물러난 횟수 — 제때 온 응답이 하나 있으면 0 으로 돌아간다
+    prev_slow = False
+
+    def stop(reason: str, error: str) -> dict[str, Any]:
+        if total["processed"] == 0:
+            raise RuntimeError(error)
+        return {**total, "stop": reason}
+
     while True:
-        payload: dict[str, Any] = {"p_since": since, "p_limit": limit}
+        payload: dict[str, Any] = {"p_since": "-infinity", "p_limit": limit}
         if stale_days is not None:
             payload["p_stale_days"] = stale_days
-        resp = _call(lambda: requests.post(f"{base}/rest/v1/rpc/grm_link_finding_similar",
-                                           headers=_headers(key), json=payload, timeout=timeout))
+        started = time.monotonic()
+        try:
+            resp = _call(lambda: requests.post(f"{base}/rest/v1/rpc/grm_link_finding_similar",
+                                               headers=_headers(key), json=payload, timeout=timeout))
+        except RuntimeError as exc:  # 60초 동안 답이 없거나 연결이 끊김 — 더 두드리지 않는다
+            return stop("응답 없음", str(exc))
+        took = time.monotonic() - started
         if resp.status_code == 404 and total["calls"] == 0:
             return None
-        if resp.status_code != 200:
-            if limit > 5:
-                limit = max(5, limit // 2)
-                continue
-            # 5건에서도 실패 = 같은 시각 pg_cron 캐시 갱신(:02·:03, 각 ~20초)과 겹친 일시 타임아웃인 경우가 많다.
-            # 곧바로 실패로 끝내지 말고 잠시 기다렸다가 몇 번 더 시도한다(12-03 21:05Z 3회 연속 500 → 실행 통째 실패).
-            if resp.status_code >= 500 and retries_left > 0:
-                retries_left -= 1
-                time.sleep(RETRY_WAIT_S)
-                continue
+        if resp.status_code == 200:
+            data = resp.json()
+            total["calls"] += 1
+            total["processed"] += int(data.get("processed", 0))
+            total["edges"] += int(data.get("edges", 0))
+            total["pending"] = int(data.get("pending", 0))
+            if total["pending"] == 0 or int(data.get("processed", 0)) == 0:
+                return total
+            slow = took > SLOW_CALL_S
+            trouble = f"응답 {SLOW_CALL_S:g}초 초과가 이어짐" if slow and prev_slow else ""
+            prev_slow = slow
+            if not slow:
+                backoffs = 0
+            error = "grm_link_finding_similar 응답이 계속 느림"
+        elif resp.status_code >= 500:
+            trouble = error = f"grm_link_finding_similar HTTP {resp.status_code}"
+            prev_slow = True
+        else:  # 4xx 는 기다려도 풀리지 않는다(권한·계약 오류) — 숨기지 않고 실패로 알린다
             raise RuntimeError(f"grm_link_finding_similar HTTP {resp.status_code}")
-        data = resp.json()
-        # 재시도 횟수는 '연속' 실패 기준 — 성공하면 다시 채운다. 실행 전체 누적으로 세면 6분 동안
-        # 수십 번 부르는 사이 띄엄띄엄 난 타임아웃 3번에 실행이 통째로 실패했다(12-07 02:51Z 등 6회 중 2회).
-        retries_left = RETRY_5XX
-        total["calls"] += 1
-        total["processed"] += int(data.get("processed", 0))
-        total["edges"] += int(data.get("edges", 0))
-        total["pending"] = int(data.get("pending", 0))
-        if total["pending"] == 0 or int(data.get("processed", 0)) == 0 or time.monotonic() - t0 > budget_s:
-            return total
+        wait = max(PAUSE_MIN_S, took)
+        if trouble:
+            if backoffs >= len(BACKOFF_WAITS_S):
+                return stop(trouble, error)
+            wait = BACKOFF_WAITS_S[backoffs]
+            backoffs += 1
+            limit = max(min(limit, 5), limit // 2)
+        if time.monotonic() - t0 + wait > budget_s:
+            return stop(trouble or "시간 예산", error)
+        time.sleep(wait)
+
+
+def _similar_line(r: dict[str, Any] | None) -> str:
+    """로그 한 줄. 남은 것이 있으면 몇 건을 왜 다음 실행으로 넘겼는지 적는다."""
+    if r is None:
+        return "SKIP(114 미적용)"
+    line = json.dumps(r, ensure_ascii=False)
+    if r.get("pending"):
+        line += f" · 남은 {r['pending']:,}건은 다음 실행으로 넘김({r.get('stop') or '이번에 처리할 것 없음'})"
+    return line
+
+
+def _report_similar(r: dict[str, Any] | None, label: str) -> None:
+    print(f"[kg-link] {label}: {_similar_line(r)}")
+    # 시간 예산으로 멈춘 것은 평소 일이다. DB 가 버거워 멈춘 것만 실행 화면에 경고로 띄운다.
+    if r and r.get("stop") and r["stop"] != "시간 예산":
+        print(f"::warning::유사 지적 연결을 일찍 멈췄습니다({r['stop']}). 남은 {r['pending']:,}건은 다음 실행이 이어 받습니다.")
 
 
 # [12-15] 용어·제품군 단계의 창(일). 일일 연결의 `--days`(7) 와 따로 둔다 — 한국어 본문은 수집 뒤
@@ -311,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--std-clause-dry-run", action="store_true",
                     help="483 표준 관찰문 조항 단계를 쓰지 않고 연결 예정 수·게이트 결과만 출력(RPC 읽기 호출은 한다)")
     ap.add_argument("--skip-similar", action="store_true", help="유사 지적 엣지 단계를 건너뛴다")
-    ap.add_argument("--similar-budget", type=float, default=240.0, help="유사 지적 단계 시간 예산(초)")
+    ap.add_argument("--similar-budget", type=float, default=SIMILAR_BUDGET_S, help="유사 지적 단계 시간 예산(초, 쉼 포함)")
     ap.add_argument("--text-days", type=int, default=TEXT_WINDOW_DAYS,
                     help="용어·제품군 단계 창(일). 번역이 늦게 채워져도 잡히도록 --days 보다 넓다(최소 --days)")
     ap.add_argument("--term-plan", action="store_true",
@@ -350,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.only_similar:
             r = link_similar(base, key, a.days, budget_s=a.similar_budget)
-            print("[kg-link] 유사 지적(only): " + (json.dumps(r, ensure_ascii=False) if r is not None else "SKIP(114 미적용)"))
+            _report_similar(r, "유사 지적(only)")
             return 0
         if a.only_product:
             n_prod, sent_prod = kg_product.link_recent(base, key, text_since, bulk=bulk)
@@ -414,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[kg-link] 용어 실패(다음 단계는 계속): {exc}", file=sys.stderr)
         if not a.skip_similar:
             r = link_similar(base, key, a.days, budget_s=a.similar_budget)
-            print("[kg-link] 유사 지적: " + (json.dumps(r, ensure_ascii=False) if r is not None else "SKIP(114 미적용)"))
+            _report_similar(r, "유사 지적")
     except (RuntimeError, OSError, ValueError) as exc:
         failed.append(str(exc))
     if failed:

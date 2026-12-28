@@ -1,0 +1,39 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-25",
+  "basis": "저장된 전문 대조. docs/specs/483_missing_observations_3.json 을 적용한 뒤에 쓴다(그 전에는 문서의 유일한 행이라 숨기지 않는다).",
+  "items": [
+    {
+      "finding_id": "finding-fd3b708b2c70d687b3b16ed2",
+      "expected_raw_signal_id": "rawsig-a6a08753cc27534151e46b00",
+      "document_id": "fda483-196514",
+      "firm_name": "Par Sterile Products LLC",
+      "reason": "fragment_of_other_observation",
+      "evidence": "6번 관찰 안의 문장(Observation 14 of the Form FDA 483…) 중간에서 잘려 관찰로 들어온 조각"
+    },
+    {
+      "finding_id": "finding-828f98804fa3fe35a6f71c93",
+      "expected_raw_signal_id": "rawsig-f9964f0cf0b624405c96a4d7",
+      "document_id": "fda483-196513",
+      "firm_name": "Par Sterile Products LLC",
+      "reason": "fragment_of_other_observation",
+      "evidence": "2번 관찰 상세의 첫 문장이 표제로 들어온 조각"
+    },
+    {
+      "finding_id": "finding-cfbc17c200956438d1705250",
+      "expected_raw_signal_id": "rawsig-a47be95fe5634a3b4c310c75",
+      "document_id": "fda483-120927",
+      "firm_name": "Genetech, Inc.",
+      "reason": "fragment_of_other_observation",
+      "evidence": "4번 관찰 안의 절차서 목록 한 줄이 관찰로 들어온 조각"
+    },
+    {
+      "finding_id": "finding-d84c2396366a5b3d70a83b04",
+      "expected_raw_signal_id": "rawsig-a47be95fe5634a3b4c310c75",
+      "document_id": "fda483-120927",
+      "firm_name": "Genetech, Inc.",
+      "reason": "fragment_of_other_observation",
+      "evidence": "4번 관찰 안의 절차서 목록 한 줄이 관찰로 들어온 조각"
+    }
+  ]
+}

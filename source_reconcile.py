@@ -680,6 +680,8 @@ def fetch_mfds_rss(start: date, end: date) -> FetchOutcome:
 MFDS_BOARD_LIST_PATHS: dict[str, str] = {
     "data0013": "m_218", "data0011": "m_1060", "data0010": "m_1059", "data0009": "m_209",
     "data0008": "m_207", "data0005": "m_211", "seohan001": "m_1067",
+    # 공고·공지·보도자료(ENABLE_MFDS_NOTICE_BOARDS 일 때만 수집기·대조기에 들어온다, 2026-12-28)
+    "ntc0004": "m_76", "ntc0003": "m_74", "ntc0021": "m_99",
 }
 MFDS_BOARD_LIST_MAX_PAGES = 8          # 쪽당 10건 — 기본 창(7일)은 보통 1~2쪽, 몰아 올린 주도 80건까지
 _MFDS_LIST_ITEM_RE = re.compile(r'<a\s+href="\./view\.do\?seq=(\d+)[^"]*"[^>]*class="title"[^>]*>(.*?)</a>', re.S)

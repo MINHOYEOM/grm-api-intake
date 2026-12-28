@@ -550,7 +550,7 @@ grm-api-intake/
 ├─ automerge_gate.py               # [12-16] `automerge` 라벨 PR 자동 머지 판정(grm-automerge.yml). 필수 검사 test(+web/ 변경 시 build-deploy) 초록·충돌 없음일 때만 head 고정 squash 머지. 발행 PR·do-not-merge·포크는 거부+코멘트 1회. tests/test_automerge_gate.py
 ├─ findings_search_cache_health.py # [151] 검색 캐시 daily 갱신 감시(실패·신선 부족 → exit 1, grm-findings-search-cache-health.yml)
 ├─ indexnow_submit.py              # [검색 노출 2026-11-10] IndexNow 제출 — 배포 직후 새/변경 URL 을 네이버·빙에 통지(키 상수=공개값, render 가 /{키}.txt 방출). 수동 전수는 grm-indexnow-full.yml. tests/test_indexnow_submit.py
-├─ collect_mfds.py                 # 식약처 수집기
+├─ collect_mfds.py                 # 식약처 수집기 — 공고·공지·보도자료 3보드는 ENABLE_MFDS_NOTICE_BOARDS 로만 켠다(기본 꺼짐, 제목 거름 notice_* 는 제외 장부에 남김, 12-28)
 ├─ collect_mfds_admin_action.py    # 식약처 행정처분 수집기
 ├─ collect_mfds_gmp_cert.py        # 식약처 GMP 적합판정서·상태 수집기
 ├─ collect_mfds_gmp_inspection.py  # 식약처 GMP 실사 결과 수집기
@@ -768,6 +768,8 @@ grm-api-intake/
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
 ├─ kg_fda_std_clause.py               # FDA 483 표준 인용(21 CFR)→조항 연결
 ├─ firm_event_link.py                 # 업체 사건 표 firm_event 수동 보고·갱신(일일 갱신은 pg_cron, 179)
+├─ firm_site_link.py                  # 같은 공장(FEI)의 식약처 해외 실사·EU/영국 부적합·수입경보를 firm_site_link(219)에 넣는 일일 작업(grm-kg-link, 기본 미리보기). 국내 업체는 web/data/firm_ko_en.json(국문·영문 이름과 주소를 사람이 맞춘 정본)을 읽는다
+├─ firm_site_match.py                 # 위 작업의 규칙 — 이름만 같으면 잇지 않고 주소·우편번호·도시까지 맞을 때만 확정(순수 함수)
 ├─ kg_product.py                      # 명시된 근거로 지적·제품군 연결
 ├─ measure_mfds_modality_signal.py    # 식약처 허가정보 API의 제품군 판정 가능 비율 측정
 ├─ probe_datago.py                    # 공공데이터포털 식약처 API 응답 스키마 진단
@@ -813,6 +815,8 @@ grm-api-intake/
 │  ├─ migrations/139_rum_anomaly_filter.sql # 방문 통계 자동 접속 급증 거르기(제외일은 관리 화면·성장 일보에 원래 방문 수와 함께 한 줄로 남는다) — 제외일(≥200·28일 중앙값×8)·급증 경로(≥100·×20) 판정 보기 + `rum_*_clean` 보기 6개, 보고 함수 4개(077·089·135·087)를 _clean 에 연결. 분석·보고는 원본 `rum_*` 대신 `_clean` 을 읽는다. 수동 판정은 `rum_anomaly_overrides`
 │  ├─ migrations/188_rum_country_spike_filter.sql # 방문 통계 나라 단위 급증 거르기 — 한국 제외, 나라 하루 ≥20·평소 중앙값×10·직접 유입 동반이면 평소 값으로 깎고 직접·데스크톱·일 합계에서 같은 양 차감. 판정 내역 `rum_anomaly_countries`(cut·watch), 요약 `capped_countries`
 │  ├─ migrations/217_wl_fei_recipient_rule.sql # 경고서한 지적의 시설번호(FEI) 읽기 규칙 — 회신 안내·첫 문장의 여러 꼴을 읽고, 번호가 둘 이상·웹사이트 검토·FDA 자료와 이름이나 나라가 어긋나는 편지는 비워 까닭을 남긴다(`grm_wl_fei_plan`). 매일 연결이 본문이 바뀐 편지도 다시 본다(**미적용**, 대표 승인 뒤). 시험 `tests/test_wl_fei_recipient_rule_217.py`·`tests/sql/wl_fei_recipient_rule.sql`
+│  ├─ migrations/219_firm_site_link.sql # 같은 공장의 다른 기관 기록 표와 읽기 함수 firm_site_records(FEI 목록) — 업체 화면이 식약처 실사 등을 같은 이력에 놓는다
+│  ├─ migrations/220_wl_fei_inspection_statement.sql # 경고서한 첫 문장(공장·FEI·실사일) 162통 — 빠진 483 연결과 빈 FEI 를 FDA 실사 자료와 맞을 때만 되찾는다
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)

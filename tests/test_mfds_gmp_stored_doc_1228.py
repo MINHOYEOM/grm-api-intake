@@ -99,6 +99,19 @@ class DailyUpdateTest(unittest.TestCase):
         self.assertEqual(summary["stored_doc_held"], [{"document_id": "gmpinspect-X1", "insert": 1}])
         self.assertEqual((summary["findings_inserted"], summary["findings_pending_insert"]), (0, 0))
 
+    def test_held_findings_leave_number_and_count_but_no_text(self):
+        changed = TEXT + "\n보완 완료 여부를 다시 확인하였음"
+        for today, reason in ((raw(ROWS), "전문은 그대로"), (raw(ROWS, changed), "전문도 달라짐")):
+            with mock.patch.object(ru, "log") as log:
+                summary, _applied, _inserted = self.run_daily(raw(), today)
+            lines = [c.args[1] for c in log.call_args_list if "관찰 보류" in c.args[1]]
+            self.assertEqual(len(lines), 1)
+            self.assertIn("gmpinspect-X1: 관찰 0건 → 오늘 2건", lines[0])
+            self.assertIn(reason, lines[0])
+            kept = json.dumps(summary, ensure_ascii=False) + lines[0]      # summary 는 실행 결과 파일에 그대로 실린다
+            for secret in ("작업소 청정도", "시험 기록", "가상제약"):
+                self.assertNotIn(secret, kept)
+
 
 class RefetchedAsNewTest(unittest.TestCase):
     """원문은 있는데 대기열에 없어 새 문서처럼 다시 들어오는 길."""
@@ -116,7 +129,10 @@ class RefetchedAsNewTest(unittest.TestCase):
         return len(sent), out.status
 
     def test_only_a_new_document_gets_findings(self):
-        self.assertEqual(self.send("duplicate", row(raw(ROWS))), (0, "duplicate"))
+        with mock.patch.object(fsa, "log") as log:
+            self.assertEqual(self.send("duplicate", row(raw(ROWS))), (0, "duplicate"))
+        self.assertIn("gmpinspect-X1: 읽은 지적 2건", log.call_args.args[1])
+        self.assertNotIn("작업소", log.call_args.args[1])
         self.assertEqual(self.send("inserted", row(raw(ROWS))), (2, "inserted"))
 
     def test_other_mfds_documents_keep_the_old_rule(self):

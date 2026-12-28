@@ -160,7 +160,8 @@ as $$
                  coalesce(r.j ->> 'attachment_deficiency_assessment', '') = 'none' and coalesce(r.j ->> 'attachment_text', '') ~ '(지적|보완)\s*(\(?보완\)?)?\s*사항\s*(\(Deficiencies\))?\s*없음' end,
              'passed', case when r.kind = 'mfds_gmp_inspection' then
                  coalesce(r.j ->> 'attachment_deficiency_assessment', '') = 'none' and coalesce(r.j ->> 'attachment_text', '') !~ '(지적|보완)\s*(\(?보완\)?)?\s*사항\s*(\(Deficiencies\))?\s*없음'
-                 and coalesce(r.j ->> 'attachment_text', '') ~ '적합' end,
+                 and coalesce(r.j ->> 'attachment_text', '') ~ '적합'
+                 and coalesce(r.j ->> 'attachment_text', '') !~ '[부불]\s*적\s*합|적\s*합\s*하지' end,   -- '부적합'이 none 으로 잘못 분류돼도 '적합'이라 하지 않는다
              'pdf', case when r.j ->> 'download_url' like 'https://nedrug.mfds.go.kr/%' then r.j ->> 'download_url' end,
              'doc', case when r.cnt > 0 then jsonb_build_object('raw_signal_id', r.source_ref, 'published_date', r.published_on,
                                                                 'source', r.source, 'obs_cnt', case when k.sure then r.cnt end, 'public_obs_cnt', r.cnt) end) as v

@@ -89,9 +89,13 @@ class Count(unittest.TestCase):
 
     def test_views(self):
         small = self.b["≤10"]
-        # 기본안: direct + same_form + 제형 처분 — 구주 = r2·r1·a1 = 3, 가상 = r1·a1 = 2
-        self.assertEqual(small["view_default"]["max"], 3)
-        self.assertEqual(small["view_default"]["median"], 2.5)
+        # 기본안(12-29): 직접 + 주성분·제형 같은 회수(제형 모름 포함) + 주성분·제형 같은 품목 처분
+        #   구주 = r2(직접)·r1(같은 성분·정제) = 2, 가상 = r1(직접) = 1 — r2(시럽)·a1(제형만 같은 처분)은 빠진다
+        self.assertEqual(small["view_default"]["max"], 2)
+        self.assertEqual(small["view_default"]["median"], 1.5)
+        # 옛 기본안(직접 + 제형 같음 + 제형 처분 둘) — 견주기용
+        self.assertEqual(small["view_prev"]["max"], 3)
+        self.assertEqual(small["view_prev"]["median"], 2.5)
 
     def test_skips_are_counted_not_guessed(self):
         self.assertEqual(self.res["skipped"]["modality_blank"], 1)
@@ -119,6 +123,66 @@ class Count(unittest.TestCase):
         if "var DOSE" in t:                      # 화면 쪽 표가 이 가지에 있을 때만(2838)
             for pat, name in sv._DOSE:
                 self.assertIn(f'["{pat}", "{name}"', t)
+
+
+class ActionsAndDiagnostics(unittest.TestCase):
+    """12-29 티로 확인 요청: 처분을 주성분까지 맞춘 수 · 원료 값 · 허가 자료에 없는 코드 · 제형 처분 0."""
+
+    PERMITS = PERMITS + [
+        _p("200000031", "남의아세트정", "남의제약(주)", "[M000001]아세트아미노펜"),
+        _p("200000032", "가상패취", "가상제약(주)", "[M000004]케토프로펜"),
+        _p("200000033", "구주패취", "구주제약(주)", "[M000004]케토프로펜", status="취소"),
+    ]
+    SIGNALS = [
+        # 남의제약 정제(아세트아미노펜) 품목 처분 → 같은 주성분 정제를 가진 가상·구주 = case_ingr_form_action
+        _sig("a2", "admin-action", {"ENTP_NAME": "남의제약(주)", "ADM_DISPS_NAME": "해당품목 제조업무정지 1개월",
+                                    "ITEM_NAME": "남의아세트정", "ITEM_SEQ": "200000031", "EXPOSE_CONT": ""}),
+        # '해당 제형: 첩부제' 처분 → 첩부제를 만드는 가상제약 = case_form_action(12-29 전에는 0)
+        _sig("a3", "admin-action", {"ENTP_NAME": "없는제약(주)", "ITEM_NAME": "", "ITEM_SEQ": "", "EXPOSE_CONT": "",
+                                    "ADM_DISPS_NAME": "○ 해당 제형* 제조업무정지 15일(2026. 11. 18. ~ 2026. 12. 2.)\n * 해당 제형: 첩부제"}),
+        # 허가 자료에 없는 코드 셋: 의약외품 조회 기록 · 같은 업체 같은 이름 허가가 있는 것 · 기록 없는 것
+        _sig("r9", "recall-quality", {"ENTRPS": "가상제약(주)", "PRDUCT": "가상외품", "ITEM_SEQ": "201900099",
+                                      "mfds_gubun_lookup": "ok", "mfds_item_gubun": "의약외품"}),
+        _sig("r8", "recall-quality", {"ENTRPS": "가상제약(주)", "PRDUCT": "가상아세트정10mg", "ITEM_SEQ": "202600088"}),
+        _sig("r7", "recall-quality", {"ENTRPS": "가상제약(주)", "PRDUCT": "없는약", "ITEM_SEQ": "202300077"}),
+    ]
+
+    def setUp(self):
+        self.res = sv.count(self.PERMITS, self.SIGNALS)
+
+    def test_action_matched_down_to_ingredient_and_form(self):
+        small = self.res["buckets"]["≤10"]
+        self.assertEqual(small["case_ingr_form_action"]["max"], 1)    # 가상·구주 모두 a2
+        self.assertEqual(small["case_ingr_form_action"]["median"], 1)
+        self.assertEqual(small["case_item_action"]["max"], 1)
+
+    def test_patch_dosage_form_action_matches(self):
+        self.assertEqual(sv.form_dose("첩부제"), "첩부제")
+        self.assertEqual(sv.form_dose("정제"), "정제")
+        self.assertEqual(sv.form_dose("주사제"), "주사제")
+        small = self.res["buckets"]["≤10"]
+        self.assertEqual(small["case_form_action"]["max"], 1)   # 가상제약(가상패취)
+        self.assertEqual(self.res["form_actions"],
+                         {"scope_dosage_form": 1, "forms_named": 1, "forms_mapped": 1, "forms_unmapped": 0})
+
+    def test_material_flag_values_are_counted(self):
+        m = self.res["material"]
+        self.assertEqual(m["flag_values"]["all"], {"완제의약품": 69, "원료의약품": 1})
+        self.assertEqual(m["flag_values"]["active"], {"완제의약품": 68, "원료의약품": 1})
+        self.assertEqual((m["firms_with_any"], m["firms_share_over_half"]), (1, 1))
+
+    def test_missing_codes_are_sorted_into_kinds(self):
+        miss = self.res["missing_items"]
+        self.assertEqual(miss["codes"], 3)
+        self.assertEqual(miss["by_gubun"], {"(조회 기록 없음)": 2, "의약외품": 1})
+        self.assertEqual(miss["same_firm_same_name"], 1)       # r8: 같은 업체에 같은 이름 허가(코드가 바뀐 것으로 보임)
+        self.assertEqual(miss["by_code_year"], {"2020–2025": 1, "2026": 1, "~2019": 1})
+        self.assertEqual(miss["by_kind"], {"recall-quality": 3})
+
+    def test_diagnostics_have_no_names_or_codes(self):
+        text = json.dumps({k: self.res[k] for k in ("material", "missing_items", "form_actions")}, ensure_ascii=False)
+        for bad in ("제약", "가상", "구주", "2000000", "2019000", "M00000", "아세트", "첩부"):   # 품목구분(의약외품 등)·허가 구분 값은 분류 이름이라 남긴다
+            self.assertNotIn(bad, text)
 
 
 class NeverWrites(unittest.TestCase):

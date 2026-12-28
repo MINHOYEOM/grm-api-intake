@@ -12,10 +12,13 @@
   same_form_unknown 주성분 묶음은 같은데 어느 한쪽의 제형을 제품명으로 알 수 없는 것
   same_ingr_only    주성분 묶음은 같고 제형이 다른 것
   case_form_action  다른 회사의 '해당 제형' 처분 가운데 그 제형을 이 회사도 만드는 것
-  case_item_action  다른 회사의 품목 처분 가운데 처분 품목의 제형을 이 회사도 만드는 것
+  case_item_action  다른 회사의 품목 처분 가운데 처분 품목의 제형을 이 회사도 만드는 것(주성분은 보지 않는다)
+  case_ingr_form_action  다른 회사의 품목 처분 가운데 처분 품목과 주성분 묶음·제형이 모두 같은 제품이 이 회사에 있는 것
+  case_ingr_form_unknown 위와 주성분 묶음은 같은데 어느 한쪽의 제형을 제품명으로 알 수 없는 것
   case_type_inspect 다른 회사 실사(지적 있음) 가운데 제조 형태(완제·원료)가 같은 것
-화면 기본안 = direct + same_form + case_form_action + case_item_action. 넓힌 안 = 기본안 + same_form_unknown.
-(case_type_inspect·same_ingr_only 는 따로 센다 — 기본안에 넣을지는 숫자를 보고 정한다.)
+화면 기본안(12-29 티로 기준) = direct + same_form + same_form_unknown + case_ingr_form_action + case_ingr_form_unknown.
+  제형을 모르는 것은 '주성분이 같은 제품'으로 넣는다. 성분만 같고 제형이 다른 것·제형만 같은 처분·같은 제조 형태 실사는 뺀다.
+옛 기본안(view_prev = direct + same_form + case_form_action + case_item_action)도 함께 내 견준다.
 
 남기는 것: 크기 칸, 회사 수, 갈래마다 가운데값·상위 10%·최댓값·0건 비율, 빠진 수(modality 빈 줄·허가 자료에 없는 품목).
 남기지 않는 것: 업체 이름·키·허가번호·사업자번호·품목명·원자료 응답. 오류가 나도 예외 이름만 찍는다. 파일을 쓰지 않는다.
@@ -35,9 +38,11 @@ import grm_mfds_signal_products as gsp
 
 KINDS = ("recall-quality", "admin-action", "gmp-inspection")
 CATS = ("direct", "same_form", "same_form_unknown", "same_ingr_only",
-        "case_form_action", "case_item_action", "case_type_inspect")
-DEFAULT_VIEW = ("direct", "same_form", "case_form_action", "case_item_action")
-WIDE_VIEW = DEFAULT_VIEW + ("same_form_unknown",)
+        "case_form_action", "case_item_action", "case_ingr_form_action", "case_ingr_form_unknown",
+        "case_type_inspect")
+DEFAULT_VIEW = ("direct", "same_form", "same_form_unknown", "case_ingr_form_action", "case_ingr_form_unknown")
+PREV_VIEW = ("direct", "same_form", "case_form_action", "case_item_action")
+VIEWS = {"view_default": DEFAULT_VIEW, "view_prev": PREV_VIEW}
 BUCKETS = ("≤10", "11–50", "51–200", "201–499", "≥500", "원료")
 PERMIT_FIELDS = ("item_seq", "item_name", "entp_name", "cancel_name", "make_material_flag", "main_ingr_raw")
 SIGNAL_SELECT = "raw_signal_id,source_kind,firm_name,published_date,raw_json,row_json"
@@ -61,7 +66,7 @@ def dose(name: str | None) -> str:
 def form_dose(text: str | None) -> str:
     """처분 원문의 제형 이름('정제'·'경질캡슐제'·'주사제') → 같은 제형 이름. 끝의 '제'를 떼고 제품명 규칙에 넣는다."""
     t = " ".join((text or "").split())
-    return dose(t[:-1] if t.endswith("제") else t)
+    return dose(t) or (dose(t[:-1]) if t.endswith("제") else "")
 
 
 def _material(flag: str | None) -> bool:
@@ -107,7 +112,12 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     item: dict[str, tuple[str, str, frozenset[str]]] = {}    # 품목코드 → (회사 키, 제형, 주성분 묶음)
     by_ingr: dict[frozenset[str], list[tuple[str, str]]] = defaultdict(list)
     index_rows: list[gsp.Permit] = []
+    flags: dict[str, dict[str, int]] = {"all": defaultdict(int), "active": defaultdict(int)}
     for p in permits:
+        flag = (p.get("make_material_flag") or "").strip() or "(빈 값)"
+        flags["all"][flag] += 1
+        if (p.get("cancel_name") or "") == "정상":
+            flags["active"][flag] += 1
         fk = gsp.firm_key(p.get("entp_name") or "")
         if not fk or not p.get("item_seq"):
             continue
@@ -131,6 +141,9 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     skipped = {"modality_blank": 0, "item_not_in_permits": 0, "recall_ingr_unknown": 0, "no_firm": 0,
                "inspect_no_finding": 0}
     seen = {k: 0 for k in KINDS}
+    # 허가 자료에 없는 품목코드(서로 다른 코드 단위): 수집 때 조회한 품목구분 · 같은 업체에 같은 이름 허가가 있는지 · 코드의 연도
+    missing: dict[str, dict[str, Any]] = {}
+    form_actions = {"scope_dosage_form": 0, "forms_named": 0, "forms_mapped": 0, "forms_unmapped": 0}
     for s in signals:
         kind = s.get("source_kind")
         if kind not in KINDS:
@@ -160,11 +173,21 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
         if not own_fk:
             skipped["no_firm"] += 1
         linked = [lk.item_seq for lk in found.links if lk.item_seq]
-        for seq in linked:
+        first_seq = (gsp.split_item_seqs(str(raw.get("ITEM_SEQ") or "")) or [""])[0]
+        for lk in found.links:
+            seq = lk.item_seq
+            if not seq:
+                continue
             if seq in item:
                 hits[item[seq][0]]["direct"].add(sid)
-            else:
-                skipped["item_not_in_permits"] += 1
+                continue
+            skipped["item_not_in_permits"] += 1
+            m = missing.setdefault(seq, {"gubun": "", "renamed": False, "kinds": set()})
+            m["kinds"].add(kind)
+            if seq == first_seq and raw.get("mfds_gubun_lookup") == "ok" and raw.get("mfds_item_gubun"):
+                m["gubun"] = str(raw["mfds_item_gubun"])
+            if lk.mention.text and index.find(gsp.Mention(lk.mention.text, lk.mention.firm))[0]:
+                m["renamed"] = True
         if kind == "recall-quality" and own_fk in firms and not any(q in item for q in linked):
             hits[own_fk]["direct"].add(sid)          # 그 회사가 회수했으나 제품을 잇지 못한 줄
         if kind == "admin-action" and own_fk in firms and set(found.scopes) & {gsp.SCOPE_FIRM, gsp.SCOPE_GMP_CERT, gsp.SCOPE_FORM}:
@@ -190,6 +213,12 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
                     hits[fk][cat].add(sid)
         else:
             forms = {form_dose(x) for x in found.forms} - {""}
+            if gsp.SCOPE_FORM in found.scopes:
+                form_actions["scope_dosage_form"] += 1
+                form_actions["forms_named"] += bool(found.forms)
+                form_actions["forms_mapped"] += bool(forms)
+                # 원문 글은 찍지 않는다(제형 칸에 제품명이 섞여 올 수 있다) — 맞추지 못한 수만
+                form_actions["forms_unmapped"] += sum(1 for x in found.forms if not form_dose(x))
             item_forms = {item[q][1] for q in linked if q in item and item[q][1]}
             for other, f in firms.items():
                 if other in owners:
@@ -198,6 +227,25 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
                     hits[other]["case_form_action"].add(sid)
                 elif item_forms & f.doses:
                     hits[other]["case_item_action"].add(sid)
+            # 처분 품목과 주성분 묶음까지 같은 제품을 가진 다른 회사(회수의 same_form 과 같은 규칙)
+            best_a: dict[str, str] = {}
+            for seq in linked:
+                if seq not in item or not item[seq][2]:
+                    continue
+                _, ad, aingr = item[seq]
+                for fk, d in by_ingr.get(aingr, ()):
+                    if fk in owners:
+                        continue
+                    if d and ad and d == ad:
+                        cat = "case_ingr_form_action"
+                    elif not (d and ad):
+                        cat = "case_ingr_form_unknown"
+                    else:
+                        continue
+                    if _rank(cat) < _rank(best_a.get(fk, "")):
+                        best_a[fk] = cat
+            for fk, cat in best_a.items():
+                hits[fk][cat].add(sid)
 
     per_bucket: dict[str, list[dict[str, int]]] = {b: [] for b in BUCKETS}
     no_active = 0
@@ -207,18 +255,37 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
             continue
         h = hits.get(fk, {})
         n = {c: len(h.get(c, ())) for c in CATS}
-        n["view_default"] = len(set().union(*(h.get(c, set()) for c in DEFAULT_VIEW)))
-        n["view_wide"] = len(set().union(*(h.get(c, set()) for c in WIDE_VIEW)))
+        for v, cats in VIEWS.items():
+            n[v] = len(set().union(*(h.get(c, set()) for c in cats)))
         per_bucket[bucket_of(f.active, f.material / f.active)].append(n)
     out = {"buckets": {}, "firms_without_active_items": no_active, "signals_read": seen, "skipped": skipped}
     for b, rows in per_bucket.items():
         out["buckets"][b] = {"firms": len(rows),
-                             **{c: _stats([r[c] for r in rows]) for c in CATS + ("view_default", "view_wide")}}
+                             **{c: _stats([r[c] for r in rows]) for c in CATS + tuple(VIEWS)}}
+    # 진단 — 값의 종류와 수만(업체·제품을 가리키지 않는다)
+    share = [f.material / f.active for f in firms.values() if f.active]
+    out["material"] = {
+        "flag_values": {k: dict(sorted(v.items())) for k, v in flags.items()},
+        "firms_with_any": sum(1 for x in share if x > 0),
+        "firms_share_over_half": sum(1 for x in share if x > 0.5),
+    }
+    miss = {"codes": len(missing), "by_gubun": defaultdict(int), "same_firm_same_name": 0,
+            "by_code_year": defaultdict(int), "by_kind": defaultdict(int)}
+    for seq, m in missing.items():
+        miss["by_gubun"][m["gubun"] or "(조회 기록 없음)"] += 1
+        miss["same_firm_same_name"] += m["renamed"]
+        y = seq[:4] if seq[:4].isdigit() else ""
+        miss["by_code_year"]["2026" if y >= "2026" else "2020–2025" if y >= "2020" else "~2019" if y else "(형식 다름)"] += 1
+        for k in m["kinds"]:
+            miss["by_kind"][k] += 1
+    out["missing_items"] = {k: (dict(sorted(v.items())) if isinstance(v, defaultdict) else v) for k, v in miss.items()}
+    out["form_actions"] = form_actions
     return out
 
 
 def _rank(cat: str) -> int:
-    return {"same_form": 0, "same_form_unknown": 1, "same_ingr_only": 2}.get(cat, 9)
+    return {"same_form": 0, "same_form_unknown": 1, "same_ingr_only": 2,
+            "case_ingr_form_action": 0, "case_ingr_form_unknown": 1}.get(cat, 9)
 
 
 def _json(v: Any) -> dict[str, Any]:

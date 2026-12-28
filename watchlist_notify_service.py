@@ -30,7 +30,8 @@
      사실을 명시한다.
   6. **키·개인정보 비노출** — SUPABASE_SERVICE_ROLE_KEY/Brevo API 키는 로그·리포트 어디에도
      등장하지 않는다(findings_translate_apply_service.py 관례 — 예외 타입명·HTTP 상태
-     코드만 노출). 이메일 주소·user_id 는 리포트에 마스킹(`ab***@d***.com`)해서만 남긴다.
+     코드만 노출). 리포트에는 합계만 남긴다 — 사람마다의 줄(주소·user_id·업체 수)은
+     가려서도 적지 않는다.
 
 아키텍처(findings_translate_apply_service.py 관례 재사용):
   · service-role 키로 PostgREST 직접 호출(anon 키 없음 — 이 표들은 애초에 anon 조회 대상이
@@ -51,6 +52,8 @@ import argparse
 import json
 import os
 import sys
+import traceback
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from html import escape as _esc
@@ -85,30 +88,6 @@ DISCLOSURE_EN = ("This digest is AI-generated from primary sources; interpretati
 
 _WRAP = ("font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',"
          "Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif")
-
-
-# ── 마스킹(리포트 전용 -- 이메일 발송 자체는 원본 주소 사용) ──────────────────
-def mask_email(addr: str) -> str:
-    """`ab***@d***.com` 형태로 마스킹. `@`가 없거나 빈 값이면 `***`."""
-    text = str(addr or "").strip()
-    if "@" not in text:
-        return "***"
-    local, _, domain = text.partition("@")
-    local_mask = (local[:2] if len(local) >= 2 else local) + "***"
-    if "." in domain:
-        head, _, rest = domain.partition(".")
-        tld = rest.rsplit(".", 1)[-1] if rest else ""
-        domain_mask = (head[:1] if head else "") + "***" + (f".{tld}" if tld else "")
-    else:
-        domain_mask = (domain[:1] if domain else "") + "***"
-    return f"{local_mask}@{domain_mask}"
-
-
-def mask_user_id(user_id: str) -> str:
-    """uuid 앞 조각만 남기고 마스킹(`3fa85f64-***`). uuid 형태가 아니어도 안전 폴백."""
-    text = str(user_id or "")
-    head = text.split("-", 1)[0]
-    return f"{head}-***" if head else "***"
 
 
 # ── 시간 창(순수) ─────────────────────────────────────────────────────────────
@@ -553,7 +532,7 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
        sender_name: str, sender_email: str, site_base_url: str,
        dry_run: bool, now: "datetime | None" = None,
        cap: int = MAX_SENDS_PER_RUN) -> dict[str, Any]:
-    """전체 절차(a~h, 모듈 docstring 참조). 반환=리포트(마스킹된 사람 읽기용 dict)."""
+    """전체 절차(a~h, 모듈 docstring 참조). 반환=리포트(합계만 담은 dict)."""
     now = now or datetime.now(timezone.utc)
     window = time_window_params(now)
     report: dict[str, Any] = {
@@ -565,7 +544,6 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
         "findings_notified_total": 0,
         "emails_sent": 0,
         "emails_failed": 0,
-        "recipients": [],       # 마스킹된 사람별 요약
         "warnings": [],         # 발송은 계속하되 사람이 봐야 하는 것(exit code 불변)
         "errors": [],
     }
@@ -628,12 +606,6 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
 
     if dry_run:
         report["users_notified"] = len(user_matches)
-        for user_id, firms in sorted(user_matches.items()):
-            report["recipients"].append({
-                "user_id": mask_user_id(user_id),
-                "firms": len(firms),
-                "findings": sum(len(m.finding_ids) for m in firms.values()),
-            })
         return report
 
     if findings_total > BULK_RUN_MAX:
@@ -658,36 +630,27 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
     sender = WatchlistNotifySender(brevo_api_key, sender_name=sender_name,
                                    sender_email=sender_email)
     sent_pairs: list[tuple[str, str]] = []
+    failures: Counter[str] = Counter()  # 까닭별 인원 — 누구인지는 남기지 않는다
     for user_id, firms in sorted(user_matches.items()):
         email_addr = emails.get(user_id, "")
-        recipient_summary = {
-            "user_id": mask_user_id(user_id),
-            "email": mask_email(email_addr) if email_addr else "(no-email)",
-            "firms": len(firms),
-            "findings": sum(len(m.finding_ids) for m in firms.values()),
-            "sent": False,
-        }
         if not email_addr:
             report["emails_failed"] += 1
-            report["errors"].append(f"user_id={mask_user_id(user_id)}: 이메일 미발견(Auth 조회)")
-            report["recipients"].append(recipient_summary)
+            failures["이메일 미발견(Auth 조회)"] += 1
             continue
 
         mail = build_email(firms, site_base_url=site_base_url)
         ok, send_err = sender.send(email_addr, mail["subject"], mail["html"], mail["text"])
         if not ok:
             report["emails_failed"] += 1
-            report["errors"].append(f"user_id={mask_user_id(user_id)}: 발송 실패({send_err})")
-            report["recipients"].append(recipient_summary)
+            failures[f"발송 실패({send_err})"] += 1
             continue
 
-        recipient_summary["sent"] = True
-        report["recipients"].append(recipient_summary)
         report["emails_sent"] += 1
         for m in firms.values():
             for fid in m.finding_ids:
                 sent_pairs.append((user_id, fid))
 
+    report["errors"].extend(f"{reason}: {n}명" for reason, n in sorted(failures.items()))
     report["users_notified"] = report["emails_sent"]
 
     log_err = insert_notification_log(supabase_url, service_role_key, sent_pairs)
@@ -698,6 +661,12 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
         )
 
     return report
+
+
+def crash_note(exc: BaseException) -> str:
+    """예상 밖 예외를 종류와 코드 위치로만 적는다(예외 문구에는 처리하던 값이 실릴 수 있다)."""
+    where = [f"{Path(f.filename).name}:{f.lineno}" for f in traceback.extract_tb(exc.__traceback__)[-3:]]
+    return f"예상 밖 오류: {type(exc).__name__} ({' > '.join(where)})"
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
@@ -733,11 +702,14 @@ def main(argv: "list[str] | None" = None) -> int:
     sender_email = _env("GRM_NEWSLETTER_SENDER_EMAIL")
     site_base_url = _env("GRM_SITE_BASE_URL", SITE_BASE_URL_DEFAULT)
 
-    report = run(
-        supabase_url=supabase_url, service_role_key=service_role_key,
-        brevo_api_key=brevo_api_key, sender_name=sender_name, sender_email=sender_email,
-        site_base_url=site_base_url, dry_run=args.dry_run,
-    )
+    try:
+        report = run(
+            supabase_url=supabase_url, service_role_key=service_role_key,
+            brevo_api_key=brevo_api_key, sender_name=sender_name, sender_email=sender_email,
+            site_base_url=site_base_url, dry_run=args.dry_run,
+        )
+    except Exception as exc:
+        report = {"warnings": [], "errors": [crash_note(exc)]}
     _write_report(args.output, report)
     for warning in report["warnings"]:
         print(f"::warning title=GRM Watchlist Notify::{warning}", file=sys.stderr)
@@ -745,7 +717,7 @@ def main(argv: "list[str] | None" = None) -> int:
 
 
 __all__ = [
-    "mask_email", "mask_user_id", "time_window_params", "filter_candidate_findings",
+    "time_window_params", "filter_candidate_findings",
     "build_user_firm_matches", "exclude_already_notified", "apply_send_cap",
     "build_subject", "build_email", "firm_profile_url",
     "fetch_all_watchlist", "fetch_firm_aliases", "fetch_candidate_findings", "fetch_already_notified",

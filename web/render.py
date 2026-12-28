@@ -9715,6 +9715,22 @@ MEMBER_NUDGE_STATUS = os.environ.get("GRM_MEMBER_NUDGE_STATUS", "").strip() == "
 # (예: eu-gmp/annex1/9-30)를 실어 같은 sibforms 폼으로 보낸다. Brevo 에 연락처 속성 CLAUSE_WATCH(텍스트)와
 # 폼 필드를 만든 **뒤에** 켠다 — 기본 꺼짐이라 이 PR 만 머지해서는 라이브 폼이 바뀌지 않는다.
 CLAUSE_WATCH_FIELD = os.environ.get("GRM_CLAUSE_WATCH", "").strip() == "1"
+# [회원 마이페이지 2026-12-28] 회사 등록·제품·시그널 화면(web/member/). 비어 있으면(기본) 페이지도 파일도 나가지 않는다.
+# "sample" = 표본 자료로 미리 보기(표본은 공개 도메인에서 스스로 멈춘다), "1" = 실제 자료(member-company-source.js).
+MEMBER_COMPANY = os.environ.get("GRM_MEMBER_COMPANY", "").strip()
+MEMBER_DIR = WEB_DIR / "member"
+
+
+def member_company_files() -> list[str]:
+    """마이페이지에 실을 파일(싣는 순서). 빈 목록 = 꺼짐. 실제 자료 파일이 없는데 "1" 이면 켜지 않고 알린다 —
+    표본이 회원에게 나가는 것도, 스위치 하나 때문에 브리프 배포가 멈추는 것도 막는다."""
+    source = {"1": "member-company-source.js", "sample": "member-company-sample.js"}.get(MEMBER_COMPANY)
+    if not source or not reactions_enabled():
+        return []
+    if not (MEMBER_DIR / source).is_file():
+        print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {source} 가 없어 마이페이지를 켜지 않음")
+        return []
+    return ["member-company.css", "member-company-data.js", source, "member-company.js"]
 
 # 웹 카드 반응 계층(하트·스크랩·회원, S1) — env-param(공개값). SUPABASE_URL·SUPABASE_ANON_KEY
 # 둘 다 설정돼야 활성(reactions_enabled). 미설정(기본·테스트)이면 반응 블록 전체 미출력 →
@@ -10276,6 +10292,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["reactions_enabled"] = reactions_enabled()
     env.globals["admin_enabled"] = env.globals["reactions_enabled"]
     env.globals["search_log_enabled"] = SEARCH_LOG_ENABLED
+    member_files = member_company_files()
+    env.globals["member_assets"] = [
+        (n, hashlib.sha1((MEMBER_DIR / n).read_bytes()).hexdigest()[:8]) for n in member_files]
+    env.globals["nav_me_label"] = "마이페이지" if member_files else ""
     env.globals["supabase_url"] = _supa_url
     env.globals["supabase_anon_key"] = SUPABASE_ANON_KEY
     env.globals["reactionsjs_ver"] = _asset_ver("reactions.js")
@@ -10379,6 +10399,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         if af.is_file():
             shutil.copyfile(af, dist_assets / af.name)
             written.append(f"assets/{af.name}")
+    for _mf in member_files:
+        shutil.copyfile(MEMBER_DIR / _mf, dist_assets / _mf)
+        written.append(f"assets/{_mf}")
     # [홍보 카드 2026-12-18] 탭 옆 '더 많은 부속서' 목록은 손으로 적지 않고, 빌드 시점에 실제로
     # 조항 페이지가 나오는 EU GMP 부속서에서 뽑아 dist 의 site-promo.json 에만 채운다(원본은 그대로).
     _promo = assets_dir / "site-promo.json"
@@ -10421,6 +10444,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     for _k, _v in env.globals.items():
         en_env.globals.setdefault(_k, _v)
     en_env.globals["_"] = en_tr.template_gettext()
+    en_env.globals["member_assets"] = env.globals["member_assets"]
+    en_env.globals["nav_me_label"] = "My page" if member_files else ""
     en_env.globals["og_locale"] = LANG_OG_LOCALE["en"]
     # [영문 구독 2026-10-18] 영어 페이지는 영문 리스트 폼만 본다(비면 구독 문 없음). 영문 메일의
     # 주인공은 그 주 새 지적 기록이라 실물 링크도 지적사항 면으로 보낸다.
@@ -12577,8 +12602,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
 
         interest_vocab = _interest_vocab(tr)
         # 개인화 페이지 — canonical 을 템플릿에 넘기지 않던 종전 계약 그대로(비색인).
-        emit("me.html", page("me/"),
-            page_title=tr("관심 목록 · GRM"),
+        me_template = "me_company.html" if member_files else "me.html"
+        emit(me_template, page("me/"),
+            page_title="마이페이지 · GRM" if member_files else tr("관심 목록 · GRM"),
             nav_active="me",
             show_pet=True,
             canonical="",
@@ -12588,8 +12614,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # 관심 업체·구름이는 reactions.js(_t 125개)·growth.js(25개)가 런타임에 사전으로
         # 그린다. 빠져 있던 건 라우트 하나뿐이었다. Admin 은 운영자 전용 한국어 콘솔이라
         # 짝을 내지 않는다(영어 트리 선언에도 없다).
-        en_emit("me.html", en_page("me/"),
-            page_title=en_tr("관심 목록 · GRM"),
+        en_emit(me_template, en_page("me/"),
+            page_title="My page · GRM" if member_files else en_tr("관심 목록 · GRM"),
             nav_active="me",
             show_pet=True,
             canonical="",

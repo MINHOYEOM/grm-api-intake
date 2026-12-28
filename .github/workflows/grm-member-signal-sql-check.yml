@@ -4,7 +4,11 @@ on:
     paths:
       - 'web/migrations/221_member_items.sql'
       - 'web/migrations/222_mfds_permit_store.sql'
+      - 'web/migrations/223_mfds_signal_product.sql'
       - 'web/migrations/224_member_signal_list.sql'
+      - 'web/migrations/227_member_signal_own_recalls.sql'
+      - 'web/migrations/rollback/227_member_signal_own_recalls_down.sql'
+      - 'tests/sql/member_signal_own_recalls.sql'
       - 'web/migrations/rollback/224_member_signal_list_down.sql'
       - 'tests/sql/member_signal_list.sql'
       - 'mfds_reeval.py'
@@ -26,3 +30,6 @@ jobs:
           sudo systemctl start postgresql
           sudo -u postgres createdb member_signal_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_signal_test -f tests/sql/member_signal_list.sql
+          # 227 직접 해당하는 회수·처분 — 빈 DB 하나 더
+          sudo -u postgres createdb member_signal_own_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_signal_own_test -f tests/sql/member_signal_own_recalls.sql

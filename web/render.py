@@ -3981,7 +3981,7 @@ def _load_firm_aliases(p: Path = FIRM_ALIASES_FILE) -> "list[dict[str, Any]]":
     d = json.loads(p.read_text(encoding="utf-8"))
     if d.get("schema") != "grm-firm-aliases/v1":
         raise ValueError(f"{p}: schema {d.get('schema')!r}")
-    return [{"k": r["k"], "q": r["q"], **({"o": 1} if r["kind"] in ("former", "merged") else {})}
+    return [{"k": r["k"], "q": r["q"], **({"o": 1} if r["kind"] in ("former", "merged") else {}), **({"x": 1} if r.get("only") else {})}
             for r in d.get("names") or [] if r.get("source")]
 
 

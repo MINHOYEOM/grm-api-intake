@@ -10,7 +10,7 @@
   · 다시 읽었을 때 나오지 않는 옛 지적은 지우지도 숨기지도 않는다. 원문의 줄도 두고 `absent` 에 번호만 적는다.
   · 새 줄에만 옛 순번 다음 번호를 주고, 순번을 원문의 줄(`ordinal`)에 적어 다시 돌려도 같은 번호가 나오게 한다.
   · 쪽 경계에서 갈렸거나 빈 분야·중대도가 채워진 지적은 새로 넣지 않고 저장된 글을 둔다(`text_kept` 에 번호만 적는다).
-    `--fill-text` 를 주면 옛 글을 새 글로 바꿀 목록을 내고, 번역 세션이
+    묶음의 `text` 에 적힌 지적(또는 `--fill-text`)만 옛 글을 새 글로 바꿀 목록에 올리고, 번역 세션이
     `findings_translate.py --export-restore` 로 원문과 국문을 함께 바꾼다(번호 유지).
   · 뭉친 글 1건은 새 줄이 모두 공개된 것을 다시 읽어 확인한 뒤에 숨긴다(지우지 않는다).
 
@@ -23,7 +23,8 @@
     python refill_mfds_gmp_findings.py --ids … --mode apply --expect-path 묶음.json --report-path r.json --restore-plan-path p.json   # 승인 뒤에만
     python refill_mfds_gmp_findings.py --ids … --mode rollback --expect-path 묶음.json   # 묶음에 적힌 그 문서의 줄만 되돌린다
 
-운영에서는 `.github/workflows/grm-mfds-refill.yml` 로만 돌린다. 승인받은 묶음 = docs/specs/mfds_gmp_refill_1228.json(번호만).
+운영에서는 `.github/workflows/grm-mfds-refill.yml` 로만 돌린다. 승인받은 묶음 = docs/specs/mfds_gmp_refill_1228.json.
+끊긴 문장의 새 글은 docs/specs/mfds_gmp_refill_text_1228.json — translations/outbox/ 로 옮기면 번호를 지키며 바뀐다(순서는 어느 쪽이 먼저여도 된다).
 """
 from __future__ import annotations
 
@@ -178,10 +179,10 @@ def spec_documents() -> set[str]:
 
 
 def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[str, Any]], *, today: date,
-                  spec_ids: "set[str] | frozenset[str]" = frozenset(), fill: bool = False) -> dict[str, Any]:
+                  spec_ids: "set[str] | frozenset[str]" = frozenset(), fill: "bool | set[str]" = False) -> dict[str, Any]:
     """저장된 문서·다시 읽은 원문·저장된 지적 → 할 일(순수). `why` 가 비어야 쓴다.
 
-    raw = 순번을 적은 새 원문, insert = 넣을 지적, grown = 글만 바꿀 지적(번호 유지, `fill` 일 때),
+    raw = 순번을 적은 새 원문, insert = 넣을 지적, grown = 글만 바꿀 지적(번호 유지, `fill` 이 참이거나 그 번호가 든 집합일 때),
     text_kept = 새로 읽은 글이 다르지만 저장된 글을 둔 지적, hide = 숨길 뭉친 글.
     """
     old_raw = recollect._payload(row.get("raw_json"))
@@ -192,7 +193,9 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     anchors: list[tuple[int, str, dict[str, Any]]] = [
         (fe.gmp_row_ordinal(r, i), fe._gmp_table_text(r), r)
         for i, r in enumerate(old_raw.get("gmp_deficiencies") or [], start=1)]
-    blobs = []
+    blobs: list[dict[str, Any]] = []
+    saved, waiting = {str(f.get("finding_text") or "") for f in live}, {}
+    chosen = {f["finding_id"] for f in live} if fill is True else set(fill or ())
     for f in live:
         text, known = str(f.get("finding_text") or ""), None
         # 발췌에서 온 뭉친 글(근거 등급 B)은 표의 줄이 아니라 순번을 물려줄 것이 없다.
@@ -201,6 +204,14 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
             continue
         n = stored_ordinal(row, f)
         known = next((i for i, a in enumerate(anchors) if a[1] == text), None)
+        if known is None and n is None:         # 지적의 글만 먼저 바뀐 문서: 저장된 줄이 아직 옛 글이면 번호로 짝을 찾는다
+            if any(gf.finding_from_raw_signal(row, finding_text=a[1], ordinal=a[0])["finding_id"] == f["finding_id"] for a in anchors):
+                continue
+        elif known is None:                     # 원문만 먼저 바뀐 문서: 글 바꾸기가 아직 남았다
+            known = next((i for i, a in enumerate(anchors) if a[0] == n and a[1] not in saved and f["finding_id"] in chosen and split.is_public(f)), None)
+            if known is not None:
+                waiting[anchors[known][1]] = f
+                continue
         if known is None and n is None:
             why.append(f"옛 순번을 찾지 못함: {f['finding_id']}")
         elif known is None:
@@ -222,9 +233,9 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
         rows[j], texts[j] = numbered[j], fe._gmp_table_text(numbered[j])
     grown = [(i, j) for i, j in grown if anchors[i][1] != texts[j]]
     # 글이 달라져도 옛 줄을 둔다(`fill` 이면 공개된 지적만 새 글로 바꿀 목록에 올린다). 숨기거나 반려한 지적은 언제나 옛 줄이다 — 새 글을 적으면 다시 뽑을 때 새 지적으로 되살아난다.
-    by_text = {str(f.get("finding_text") or ""): f for f in live}
+    by_text = {str(f.get("finding_text") or ""): f for f in live} | waiting
     held = [(i, j) for i, j in grown if anchors[i][2] and anchors[i][1] in by_text
-            and not (fill and split.is_public(by_text[anchors[i][1]]))]
+            and not (by_text[anchors[i][1]]["finding_id"] in chosen and split.is_public(by_text[anchors[i][1]]))]
     grown = [g for g in grown if g not in held]
     for i, j in held:
         numbered[j] = {**anchors[i][2], "ordinal": anchors[i][0]}
@@ -250,6 +261,10 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
                             "published_date": str(f.get("published_date") or ""),
                             "finding_text_old_md5": split.md5(f["finding_text"]), "finding_text": texts[j],
                             "old_chars": len(f["finding_text"]), "new_chars": len(texts[j]), "legacy_match": False})
+    grown_items += [{"finding_id": f["finding_id"], "raw_signal_id": f["raw_signal_id"], "published_date": str(f.get("published_date") or ""),
+                     "finding_text_old_md5": split.md5(f["finding_text"]), "finding_text": t, "old_chars": len(f["finding_text"]),
+                     "new_chars": len(t), "legacy_match": False} for t, f in waiting.items()]
+    still = {f["finding_id"] for f in waiting.values()}
     covered = {t for t, r in zip(texts, rows) if masked_only(r)}
     insert = [f for t, f in made.items() if rows and t not in by_text and t not in grown_texts and t not in covered]
     dropped = sorted({t for t in texts if t and t not in made and t not in by_text} - covered)
@@ -285,17 +300,17 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
             why.append("새 번호가 옛 번호와 겹침")
     # 4) 원문에 순번을 적은 뒤 다시 뽑아도 옛 번호가 나오는가
     for text, f in by_text.items():
-        if text in made and made[text]["finding_id"] != f["finding_id"] and stored_ordinal(row, f) is not None:
+        if text in made and text not in waiting and made[text]["finding_id"] != f["finding_id"] and stored_ordinal(row, f) is not None:
             why.append(f"번호가 바뀜: {f['finding_id']}")
     why += bad_signal
     # 넣을 것이 없어도, 줄 없이 글만 저장된 문서는 공개된 글 그대로 줄을 적어 둔다(다시 뽑을 때 다른 번호로 또 들어가지 않게).
     seed = bool(rows and any(f.get("evidence_level") != "B" for f in live) and not old_raw.get("gmp_deficiencies"))
-    todo = bool(insert or grown_items or hide or bad_signal or seed)
+    todo = bool(insert or hide or bad_signal or seed or any(g["finding_id"] not in still for g in grown_items))
     return {"document_id": row.get("document_id"), "raw": raw, "insert": insert, "grown": grown_items, "hide": hide,
             "text_kept": [by_text[anchors[i][1]]["finding_id"] for i, _ in held],
             "kept": len(live) - len(hide) - len(grown_items), "masked": len(covered - set(by_text)),
             "too_short": len(dropped), "absent": [f["finding_id"] for f in absent],
-            "same_sentence": _repeated(rows), "seed": seed, "todo": todo, "why": why if todo else []}
+            "same_sentence": _repeated(rows), "seed": seed, "text_waiting": sorted(still), "todo": todo, "why": why if todo else []}
 
 
 def _write(plan: dict[str, Any], row: dict[str, Any], store: Any, item: dict[str, Any]) -> None:
@@ -354,7 +369,8 @@ def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: st
         fill: bool = False, expect: "dict[str, Any] | None" = None) -> dict[str, Any]:
     """mode: preview | apply. store = rows·findings·replace_raw·insert·supersede. 문서 하나씩 끝낸다.
 
-    expect = {문서: {"insert": [번호], "hide": [번호]}}(승인받은 묶음). 주면 한 건이라도 다른 문서는 쓰지 않는다."""
+    expect = {문서: {"insert": [번호], "hide": [번호], "text": {번호: 새 글의 md5}}}(승인받은 묶음). 주면 한 건이라도 다른 문서는
+    쓰지 않고, 글도 `text` 에 적힌 지적만 바꿀 목록에 올린다."""
     report: dict[str, Any] = {"mode": mode, "documents": len(doc_ids), "new_rows": 0, "hidden_rows": 0, "grown_rows": 0,
                               "written": 0, "blocked": 0, "failed": 0, "items": [], "restore_items": []}
     stored, spec_ids = store.rows(doc_ids), spec_documents()
@@ -371,13 +387,15 @@ def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: st
             item.update(outcome="막음", why=[f"다시 읽은 원문이 옛 원문보다 나쁨: {fresh['kind']}"])
             report["blocked"] += 1
             continue
+        want = (expect or {}).get(doc) or {}
         plan = plan_document(row, fresh.get("raw_json") or recollect._payload(row.get("raw_json")),
-                             store.findings(row["raw_signal_id"]), today=today, spec_ids=spec_ids, fill=fill)
-        item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence", "text_kept", "seed")}, new=len(plan["insert"]),
+                             store.findings(row["raw_signal_id"]), today=today, spec_ids=spec_ids,
+                             fill=fill if expect is None else set(want.get("text") or ()))
+        item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence", "text_kept", "seed", "text_waiting")}, new=len(plan["insert"]),
                     grown=len(plan["grown"]), hide=len(plan["hide"]))
         live = store.findings(row["raw_signal_id"])
         try:
-            again = expect is not None and _show_again(expect.get(doc) or {}, live, store, row["raw_signal_id"], item, mode == "apply")
+            again = expect is not None and _show_again(want, live, store, row["raw_signal_id"], item, mode == "apply")
         except Exception as exc:  # noqa: BLE001 — 문서별 격리
             item.update(outcome="실패", why=[f"{type(exc).__name__}: {exc}"])
             report["failed"] += 1
@@ -387,12 +405,14 @@ def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: st
             report["written"] += mode == "apply"
             continue
         if expect is not None and plan["todo"]:
-            want = expect.get(doc) or {}
-            if doc not in expect or any(sorted(want.get(k) or []) != sorted(got) for k, got in (
+            swapped = {f["finding_id"]: split.md5(str(f.get("finding_text") or "")) for f in live}       # 이미 새 글로 바뀐 지적은 끝난 것
+            text = {i: m for i, m in (want.get("text") or {}).items() if swapped.get(i) != m}
+            if doc not in expect or text != {g["finding_id"]: split.md5(g["finding_text"]) for g in plan["grown"]} or any(sorted(want.get(k) or []) != sorted(got) for k, got in (
                     ("insert", [f["finding_id"] for f in plan["insert"]]), ("hide", plan["hide"]))):
                 plan["why"].append("승인받은 묶음과 다름")
         if not plan["todo"] or plan["why"]:
-            item["outcome"] = "막음" if plan["why"] else "그대로"
+            item["outcome"] = "막음" if plan["why"] else "글 바꾸기 남음" if plan["text_waiting"] else "그대로"
+            report["restore_items"] += [] if plan["why"] else plan["grown"]
             item.update({"why": plan["why"]} if plan["why"] else {})
             report["blocked"] += bool(plan["why"])
             continue

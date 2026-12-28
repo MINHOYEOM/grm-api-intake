@@ -1,0 +1,75 @@
+name: GRM Member Alert Mail
+
+# 회원 시그널 알림 메일(member_alert_service.py). 하루 한 번, 회원마다 많아야 한 통.
+# 저장소 변수 GRM_MEMBER_ALERT 이 비어 있으면(기본) 아무것도 읽지 않는다. 'dry' = 읽기만, 'send' = 실제 발송.
+# 이 기록은 누구나 볼 수 있다. 리포트에는 됐는지와 오류 종류만 있고 이메일·회원 번호·회사·건수는 없다. 파일로도 남기지 않는다.
+# 비용: GitHub Actions 무료분 + Brevo 무료 티어. 새 비밀값 없음.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true=읽기만 · false=실발송(GRM_MEMBER_ALERT=send 일 때만)'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+  schedule:
+    # 매일 23:20 UTC = 08:20 KST. 허가 자료 받기(18:37 KST)와 수집(03:17 KST) 뒤.
+    - cron: '20 23 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grm-member-alert-mail
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: ${{ vars.GRM_MEMBER_ALERT == 'dry' || vars.GRM_MEMBER_ALERT == 'send' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run member alert mail
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+          GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}
+          GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME || 'Global Regulatory Monitor' }}
+          GRM_SITE_BASE_URL: ${{ vars.GRM_SITE_BASE_URL || 'https://grm-solutions.com' }}
+          SWITCH: ${{ vars.GRM_MEMBER_ALERT }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          if [ "$SWITCH" = "send" ] && { [ "$EVENT_NAME" = "schedule" ] || [ "$INPUT_DRY_RUN" = "false" ]; }; then
+            python member_alert_service.py --send
+          else
+            python member_alert_service.py
+          fi
+
+  failure-issue:
+    needs: notify
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.notify.result }}

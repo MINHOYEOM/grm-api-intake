@@ -344,6 +344,9 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 .fnd-langnote[hidden]{display:none}
 .fnd-langnote-btn{font:inherit;font-size:12.5px;font-weight:600;color:var(--coral-2);background:transparent;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .fnd-langnote-btn:hover{color:var(--coral)}
+/* [2026-12-29] 'Advanced filters'·'Most relevant' 이 길어 끝 두 칸을 넓힌다(종전 비율이면 단추가 줄 밖으로 18px). */
+.fnd-filters{grid-template-columns:minmax(0,1.7fr) minmax(0,2.23fr) minmax(0,1.26fr) minmax(0,1.72fr) minmax(0,1.75fr) minmax(0,1.62fr)}
+.fnd-adv-toggle{padding:0 8px}
 {% endif %}
 .fnd-active-clearall:hover{color:var(--coral)}
 /* [M2c] 1행이 좁아지면 열 수를 줄여 접는다 — 7개를 억지로 한 줄에 눌러 담으면 셀렉트가

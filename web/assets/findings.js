@@ -104,6 +104,19 @@
   // 영어 화면이 /en/assets/... 로 가서 404 — 실제로 그렇게 죽어 있었다).
   var assetRoot = (cfg.getAttribute("data-asset-root") || "").trim();
 
+  // [내용부터 2026-12-28] 구독 칸은 #fnd-results 안에 하나 있다(셋째 문서 뒤). 목록을 갈 때 칸은 제자리에 두고
+  // 둘레만 바꾼다 — 칸을 떼었다 붙이면 이메일을 쓰던 사람의 커서가 사라진다. 칸이 없는 화면에서는 종전과 같다.
+  var subBox = resultsEl.querySelector ? resultsEl.querySelector(".grm-inl") : null;
+  function clearResults() {
+    if (!subBox) { resultsEl.textContent = ""; return; }
+    Array.prototype.slice.call(resultsEl.childNodes).forEach(function (n) { if (n !== subBox) resultsEl.removeChild(n); });
+  }
+  function fillResults(cards) {
+    cards.forEach(function (n, i) {
+      if (subBox && i < 3) resultsEl.insertBefore(n, subBox); else resultsEl.appendChild(n);
+    });
+  }
+
   function showState(which) {
     loadingEl.hidden = which !== "loading";
     errorEl.hidden = which !== "error";
@@ -632,6 +645,7 @@
     state.category_code = state.category_code === code ? "" : code;
     if (sel) sel.value = state.category_code;
     currentPage = 1; // [페이지네이션] 필터 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -642,6 +656,7 @@
     state.month = state.month === month ? "" : month;
     if (sel) sel.value = state.month;
     currentPage = 1; // [페이지네이션] 필터 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -651,6 +666,7 @@
     state.q = state.q === name ? "" : name;
     if (qInput) qInput.value = state.q;
     currentPage = 1; // [페이지네이션] 검색어 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -695,7 +711,7 @@
       if (a.unit === "documents") {
         block.title = _t("{agency} — 문서 {docs}건 · 지적사항 {findings}건", { agency: a.agency, docs: a.docs, findings: a.findings });
       } else {
-        block.title = _t("{agency} — 지적사항 {findings}건(문서 기준 집계 미제공)", { agency: a.agency, findings: a.findings });
+        block.title = _t("{agency} — 지적사항 {findings}건", { agency: a.agency, findings: a.findings });
       }
       dashStatsEl.appendChild(block);
     });
@@ -960,16 +976,26 @@
   // [목록 실사일 2026-11-12] 문서 → 실사일(공개일과 다를 때만). 목록 정렬은 공개일 그대로이고,
   // 줄에 실사일을 같이 적어 옛 실사가 이번 주 일로 읽히지 않게 한다. 맵이 늦게 오면 이미
   // 그린 줄의 빈 자리(.fnd-doc-insp[data-doc-id])를 그때 채운다. 실패하면 아무것도 안 적는다.
+  // [2026-12-28] 두 날짜가 다른 문서는 둘 다 이름을 붙인다("2026-11-13 공개" · "2013-01-25 실사") — 이름 없는
+  // 공개일이 앞에 서면 13년 전 실사가 최근 지적으로 읽힌다.
   var _INSP_DATES = null;
+  function _showInspDate(spot, d) {
+    spot.textContent = _t("{date} 실사", { date: d });
+    spot.hidden = false;
+    var pub = spot.previousSibling;
+    if (pub && pub.className === "fnd-doc-date") pub.textContent = _t("{date} 공개", { date: pub.textContent });
+  }
+  // 문서 번호를 모르는 줄(유사 지적) — 공개일과 실사일이 늘 다른 FDA 문서만 날짜에 이름을 붙인다.
+  function _pubDateText(row) {
+    var d = row.published_date || "";
+    return d && /^FDA (483|Warning Letter)$/.test(String(row.source || "")) ? _t("{date} 공개", { date: d }) : d;
+  }
   function _fillInspDates() {
     if (!_INSP_DATES) return;
     var spots = document.querySelectorAll(".fnd-doc-insp[data-doc-id]");
     for (var i = 0; i < spots.length; i++) {
       var d = _INSP_DATES[spots[i].getAttribute("data-doc-id")];
-      if (d && !spots[i].textContent) {
-        spots[i].textContent = _t("실사일") + " " + d;
-        spots[i].hidden = false;
-      }
+      if (d && !spots[i].textContent) _showInspDate(spots[i], d);
     }
   }
   function _fetchInspDates(assetRoot) {
@@ -1070,18 +1096,18 @@
   }
 
   var EVIDENCE_LABEL = { A: "Evidence A", B: "Evidence B", C: "Evidence C" };
-  var STATUS_LABEL = { needs_review: _t("검토 필요"), accepted: _t("자동 게이트 통과"), rejected: _t("반려") };
+  var STATUS_LABEL = { needs_review: _t("검토 필요"), accepted: _t("자동 점검 통과"), rejected: _t("반려") };
   // [M13a] 배지 의미 툴팁 — 증거등급/검토상태가 "무엇을 뜻하는지" title 로 즉답한다
   // (setAttribute("title", ...) 뿐이라 XSS 무관). accepted 는 사람이 검토를 마쳤다는
   // 뜻이 아니라 결정론 규칙 기반 자동 승인이므로, 그렇게 오해될 문구는 쓰지 않는다.
   var EVIDENCE_TITLE = {
     A: _t("Evidence A — 1차 공식문서에서 직접 추출(신뢰도 높음)"),
-    B: _t("Evidence B — 공식 인덱스+보조 자료 기반(원문 대조 권장)"),
-    C: _t("Evidence C — 보조 출처 단독(참고용)"),
+    B: _t("Evidence B — 공식 자료 기반(원문 대조 권장)"),
+    C: _t("Evidence C — 공식 원문 없음(참고용)"),
   };
   var STATUS_TITLE = {
     needs_review: _t("AI 추출 후 사람 검수 전 — 원문 대조 필수"),
-    accepted: _t("결정론 추출 규칙 통과(자동 승인)"),
+    accepted: _t("자동 점검을 통과한 항목"),
   };
 
   // [M10b P1] 본문(국문 우선, 없으면 원문). 접힘 상태에서도 항상 보이므로 card 에 직접
@@ -1163,7 +1189,7 @@
     extra.appendChild(details);
   }
 
-  // [M10b P0] 조항(refs) 상태 명시 — 있으면 기존 칩, 없으면 "조항 미추출" 회색 칩
+  // [M10b P0] 조항(refs) 상태 명시 — 있으면 기존 칩, 없으면 "조항 미확인" 회색 칩
   // (한글이므로 .fnd-ref 를 재사용하지 않고 별도 클래스 .fnd-ref-missing, mono 미적용).
   function appendRefs(extra, row) {
     var refs = ([]).concat(row.cfr_refs || [], row.mfds_refs || []);
@@ -1173,7 +1199,7 @@
         if (r) refsWrap.appendChild(el("span", "fnd-ref", r));
       });
     } else {
-      refsWrap.appendChild(el("span", "fnd-ref-missing", _t("조항 미추출")));
+      refsWrap.appendChild(el("span", "fnd-ref-missing", _t("조항 미확인")));
     }
     extra.appendChild(refsWrap);
   }
@@ -1348,7 +1374,7 @@
       head.appendChild(firm);
     }
     if (item.published_date) {
-      var date = el("span", null, item.published_date);
+      var date = el("span", null, _pubDateText(item));
       date.style.cssText = "font-family:var(--mono);font-size:11.5px;color:var(--muted)";
       head.appendChild(date);
     }
@@ -1528,7 +1554,7 @@
       ocrBadge.setAttribute("title", _t("원문 PDF 판독 과정에서 깨진 글자가 섞여 있습니다. 원문과 대조가 필요합니다."));
       head.appendChild(ocrBadge);
     }
-    if (!inDoc) head.appendChild(el("span", "fnd-b date", row.published_date || ""));
+    if (!inDoc) head.appendChild(el("span", "fnd-b date", _pubDateText(row)));
     card.appendChild(head);
 
     var extra = el("div", "fnd-extra"); // 접힘 상태에서 숨기는 부가 섹션(원문/refs/번역고지/메타)
@@ -1677,9 +1703,9 @@
       var inspSpot = el("span", "fnd-doc-count fnd-doc-insp");
       inspSpot.setAttribute("data-doc-id", String(head.document_id));
       var inspD = _INSP_DATES && _INSP_DATES[String(head.document_id)];
-      if (inspD) inspSpot.textContent = _t("실사일") + " " + inspD;
-      else inspSpot.hidden = true;
+      inspSpot.hidden = true;
       meta.appendChild(inspSpot);
+      if (inspD) _showInspDate(inspSpot, inspD);
     }
     meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
     // 개수가 있는 EU·MHRA 문서만 같은 칸의 글을 바꾼다 — 칸은 늘지 않는다.
@@ -2191,10 +2217,10 @@
     showState("none");
     hidePager();
     if (hasDash) dashEl.hidden = true; // 문서 1건뿐이라 대시보드는 의미가 없다(파괴 아님 — 숨김만)
-    resultsEl.textContent = "";
+    clearResults();
     countEl.textContent = "";
     var doc = buildDocCard(deepLinkDocRows, "");
-    resultsEl.appendChild(doc.card);
+    fillResults([doc.card]);
     showDeepLinkFoundBanner();
     var targetId = deepLinkParam;
     // 마무리(펼침·측정·도달)는 rAF + setTimeout 이중 스케줄(finalized 가드로 1회만 실행)
@@ -2358,18 +2384,18 @@
     showState("none");
     hidePager();
     if (hasDash) dashEl.hidden = true;
-    resultsEl.textContent = "";
+    clearResults();
     countEl.textContent = "";
     countEl.appendChild(document.createTextNode(_t("유사 문구 {n}건", { n: items.length.toLocaleString("ko-KR") })));
-    var frag = document.createDocumentFragment();
+    var cards = [];
     items.forEach(function (item) {
       var row = mapSimilarItemToRow(item);
       var built = buildCard(row, "");
       appendSimilarDupBadge(built.card, item);
       appendSimilarDeepLink(built.card, item.finding_id);
-      frag.appendChild(built.card);
+      cards.push(built.card);
     });
-    resultsEl.appendChild(frag);
+    fillResults(cards);
   }
 
   // 토글 아이콘/on-상태만 갱신(DOM 재생성 없음) — buildFacetSkeleton() 옵션 갱신 관례와 동형.
@@ -2504,7 +2530,7 @@
 
     syncStateToUrl(); // [페이지네이션] ?page= 도 여기서 함께 반영(currentPage 확정 이후)
 
-    resultsEl.textContent = "";
+    clearResults();
     if (!LAST.documents.length) {
       showState("empty");
       hidePager();
@@ -2520,16 +2546,16 @@
       if (n.indexOf(" ") !== -1) HL_EXTRA.push(n.replace(/\s+/g, ""));
     });
     if (query && query.indexOf(" ") === -1 && /[가-힣]/.test(query)) HL_EXTRA.push(query);
-    var frag = document.createDocumentFragment();
+    var cards = [];
     var built = [];
     // doc.findings = 이 문서에서 **매치된 지적만**(문서 전체가 아니다). 페이지 경계에서
     // 문서가 쪼개지지 않는 것은 서버가 문서 단위로 페이지를 나눈 결과다.
     LAST.documents.forEach(function (doc) {
       var d = buildDocCard(doc.findings, query);
-      frag.appendChild(d.card);
+      cards.push(d.card);
       built = built.concat(d.built);
     });
-    resultsEl.appendChild(frag);
+    fillResults(cards);
     renderPager(currentPage, totalPages, false); // moreMayExist=false — 총 페이지가 exact 라 "+" 표기가 성립하지 않는다
     // [M10b P1] "자세히 보기" 버튼 표시 여부 — DOM 삽입 후(레이아웃 확정) 1회 rAF 로 판정.
     // 본문이 3줄을 넘겨 잘렸거나(scrollHeight>clientHeight) 부가 섹션이 있으면 노출,

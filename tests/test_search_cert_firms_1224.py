@@ -54,11 +54,11 @@ function snap() { const $ = id => document.getElementById(id);
     pills: links($('sr-pills')), note: $('sr-note').hidden ? '' : $('sr-note').textContent,
     hits: $('sr-hits').children.filter(c => c.className === 'sr-hit').length, head: $('sr-hits-h').textContent }; }
 setTimeout(() => { const early = snap();
-  setTimeout(() => process.stdout.write(JSON.stringify({ early, end: snap(), calls })), (sc.certMs || 0) + 150); }, 150);
+  setTimeout(() => process.stdout.write(JSON.stringify({ early, end: snap(), calls })), (sc.certMs || 0) + 1500); }, 150);
 """
 
 AIR = "에어리퀴드코리아(주)"
-ZERO = "일치하는 지적 문장이 없습니다"
+ZERO = "이 검색어로 찾은 글이 없습니다"
 HUGEL = {"slug": "hugel-4ae5806d", "n": "Hugel, Inc.", "d": 2, "f": 7, "a": ["FDA"], "l": "2024-09-23",
          "m": "hugel, inc. | hugel"}
 HUGEL_CA = {"slug": "hugel-canada-76ae29d1", "n": "Hugel Canada Inc.", "d": 2, "f": 7, "a": ["HC"], "l": "2023-08-22",

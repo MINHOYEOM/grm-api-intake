@@ -258,5 +258,5 @@
     {#- [구독 권유 정리 2026-11-26] 본문 끝 줄형 구독 칸은 뺐다 — 바로 아래 하단 밴드와 같은 자리였다(한 화면 구독 칸 하나 + 팝업 하나). 아래 set 은 줄바꿈 처리를 종전과 같게 두는 자리표시다. -#}
     {%- set _sub_end = none +%}
   </div>
-</main>
+{% if firm.groups | map(attribute='documents') | sum(start=[]) | selectattr('agency', 'equalto', 'HC') | list %}{% include "partials/ogl_canada_credit.html" %}{% endif %}</main>
 {% endblock %}

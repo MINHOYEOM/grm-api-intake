@@ -140,7 +140,7 @@
       탭 3묶음(찾기·경향·점검)은 폐기하고 찾아보기 색인(/browse/)과 헤더 검색이 대신한다.
       자료실·용어사전·이용안내는 찾아보기 안에서 켜진다. 관심 목록 = 마이페이지(관심 업체·
       관심 범위·저장 용어) — 반응 계층이 꺼진 빌드에는 없다. 주간 퀴즈는 바닥글에만 남긴다. -#}
-  <nav id="navmenu">{% if lang == 'ko' or 'archive/' in en_paths %}<a href="{{ rel_root }}archive/index.html"{% if nav_active == 'board' %} class="on"{% endif %}>{{ _("주간 브리프") }}</a>{% endif %}<a href="{{ rel_root }}browse/index.html"{% if nav_active in ('browse', 'findings', 'trends', 'glossary', 'library', 'guide') %} class="on"{% endif %}>{{ _("찾아보기") }}</a>{% if reactions_enabled %}<a href="{{ rel_root }}me/index.html"{% if nav_active == 'me' %} class="on"{% endif %}>{{ _("관심 목록") }}</a>{% endif %}{% if alt_other %}<span class="navmore"><a class="navmore-lang" href="{{ alt_other.rel_href }}" hreflang="{{ alt_other.lang }}" lang="{{ alt_other.lang }}">{{ alt_other.label }}</a></span>{% endif %}</nav>
+  <nav id="navmenu">{% if lang == 'ko' or 'archive/' in en_paths %}<a href="{{ rel_root }}archive/index.html"{% if nav_active == 'board' %} class="on"{% endif %}>{{ _("주간 브리프") }}</a>{% endif %}<a href="{{ rel_root }}browse/index.html"{% if nav_active in ('browse', 'findings', 'trends', 'glossary', 'library', 'guide') %} class="on"{% endif %}>{{ _("찾아보기") }}</a>{% if reactions_enabled %}<a href="{{ rel_root }}me/index.html"{% if nav_active == 'me' %} class="on"{% endif %}>{{ nav_me_label or _("관심 목록") }}</a>{% endif %}{% if alt_other %}<span class="navmore"><a class="navmore-lang" href="{{ alt_other.rel_href }}" hreflang="{{ alt_other.lang }}" lang="{{ alt_other.lang }}">{{ alt_other.label }}</a></span>{% endif %}</nav>
   <span class="sp"></span>
   {#- [전역 검색 2026-11-12 · 대표 확정안 1] 헤더 검색칸 — 모든 화면에서 검색 결과 화면(/search/)으로. 검색 결과 화면 자신은 본문에 큰 검색칸이 있어 헤더 칸을 내지 않는다. 좁은 폭(≤1000px)에서는 돋보기 버튼만 남는다(빈 검색어로 보내면 검색 화면이 입력칸에 초점을 둔다). -#}
 {% if nav_active != 'search' %}  <form class="nav-search" action="{{ rel_root }}search/index.html" method="get" role="search"><input name="q" type="search" autocomplete="off" placeholder="{{ _('업체명, 조항, 용어') }}" aria-label="{{ _('검색어') }}"><button type="submit" aria-label="{{ _('검색') }}"><i class="ti ti-search" aria-hidden="true"></i></button></form>
@@ -982,8 +982,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 .sub-form input.grm-code{width:220px;max-width:100%;height:52px;border:1.5px solid var(--line-2);border-radius:var(--rad-s);background:var(--canvas);padding:0 18px;font-family:var(--sans);font-size:18px;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)}
 .grm-inl-form input.grm-code:focus,.sub-form input.grm-code:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-tint)}
 .grm-cta-form input.grm-code{min-width:150px;font-variant-numeric:tabular-nums}
-/* 확인 메일을 기다리는 동안(html.grm-sub-wait) — 오른쪽 아래 홍보 카드가 코드 넣는 하단 팝업을 덮지 않게 내리고, 팝업 안내 글자를 읽히는 크기로. */
-.grm-sub-wait .grm-promo{display:none!important}
+/* 확인 메일을 기다리는 동안(html.grm-sub-wait) — 팝업 안내 글자를 읽히는 크기로. */
 .grm-sub-wait .grm-cta-txt span{font-size:13px}
 .grm-ts{flex:1 0 100%}
 </style>
@@ -1410,8 +1409,9 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     }
     return false;
   }
-  // 국문 오른쪽 아래 카드(site-promo.js .one)도 같은 질문지를 말한다 — 떠 있는 동안은 이 창이 기다린다(쓰는 중이면 그대로 둔다).
-  function cardUp(){var p=document.querySelector('.grm-promo.one');return !!p&&p.getClientRects().length>0&&p.style.visibility!=='hidden';}
+  // 국문 안내 카드(site-promo.js .one, 본문 맨 끝)도 같은 질문지를 말한다 — 카드가 **화면에 보이는 동안만** 이 창이 기다린다(쓰는 중이면 그대로 둔다).
+  // 카드는 늘 페이지에 있으므로 '있다'로 판정하면 국문에서 이 창이 영영 안 뜬다.
+  function cardUp(){var p=document.querySelector('.grm-promo.one'),r=p&&p.getBoundingClientRect();return !!r&&r.height>0&&r.top<innerHeight&&r.bottom>0;}
   function tick(){
     if(el.hasAttribute('data-done'))return;                      // 방금 여기서 구독을 마쳤다 — 받기 링크를 닫기 전까지 둔다
     if(hidden()){el.classList.remove('on');return;}

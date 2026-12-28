@@ -16,21 +16,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import sys
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import newsletter as nl  # noqa: E402
-
-_EMAIL_RE = re.compile(r"[^\s,;<>()\[\]\"']+@[^\s,;<>()\[\]\"']+")
-
-
-def scrub(text: str) -> str:
-    """오류 문구에 주소가 섞여도 로그에 남지 않게 마스킹한다."""
-    return _EMAIL_RE.sub(lambda m: nl.mask_email(m.group(0)), str(text))
-
+from newsletter import scrub  # noqa: E402
 
 def target_list_ids() -> "list[int]":
     """발송 워크플로가 쓰는 같은 환경변수(KO·EN)."""

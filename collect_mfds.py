@@ -87,7 +87,18 @@ MFDS_RSS_BOARDS: list[tuple[str, str]] = [
     ("data0005", TYPE_NOTICE_FINAL),         # 고시전문
     ("seohan001", TYPE_SAFETY_LETTER),       # 안전성 서한 (watch)
 ]
-_MFDS_RSS_BOARD_MAP = dict(MFDS_RSS_BOARDS)
+# [2026-12-28] 공고·공지·보도자료 — 재평가 실시 공고(제출 기한)·대조약·국가출하승인 공고가 여기에만 올라온다.
+# 기본 꺼짐(ENABLE_MFDS_NOTICE_BOARDS=true 일 때만 받는다). Type 은 자료실(MFDS_TYPES)·고시 분기에 걸리지 않는 새 이름.
+TYPE_PUBLIC_NOTICE = "public-notice"      # 공고 (m_76)
+TYPE_ANNOUNCEMENT = "announcement"        # 공지 (m_74)
+TYPE_PRESS_RELEASE = "press-release"      # 보도자료 (m_99)
+MFDS_NOTICE_BOARDS: list[tuple[str, str]] = [
+    ("ntc0004", TYPE_PUBLIC_NOTICE),
+    ("ntc0003", TYPE_ANNOUNCEMENT),
+    ("ntc0021", TYPE_PRESS_RELEASE),
+]
+_MFDS_NOTICE_TYPES = {t for _b, t in MFDS_NOTICE_BOARDS}
+_MFDS_RSS_BOARD_MAP = dict(MFDS_RSS_BOARDS + MFDS_NOTICE_BOARDS)
 _MFDS_RSS_RESIDUAL_BOARD_IDS = {"data0013", "data0011", "data0010"}
 # 입법예고 RSS 보드 (ogLmPp fallback이 사용)
 LEGISLATIVE_RSS_BRDID = "data0009"
@@ -173,6 +184,39 @@ MFDS_KO_RESCUE_TERMS = [
     "우수의약품제조관리기준", "gmp",
 ]
 
+# 공고·공지·보도자료 제목 거름 — 이 보드들은 식품·화장품·의료기기·행사 글이 대부분이다.
+# 'gmp' 낱말 하나로 의료기기 GMP·화장품 CGMP 가 살아나던 것을 막으려고, 구제어에서 gmp 를 뺀 목록으로 제목만 본다.
+# 걸린 글은 버리지 않고 제외 장부에 까닭(reason_code)과 함께 남긴다.
+_NOTICE_TITLE_DOMAIN_TERMS = MFDS_KO_EXCLUDE_TERMS + ["HACCP", "GMO", "유전자변형", "위생용품"]
+_NOTICE_TITLE_PHARMA_TERMS = [t for t in MFDS_KO_RESCUE_TERMS if t != "gmp"] + [
+    "마약류", "임상시험", "의료제품", "대조약", "생물학적동등성", "재평가", "재심사", "국가출하승인",
+]
+_NOTICE_OFFTOPIC_RE = re.compile(r"(채용|연구개발과제|연구개발사업|공모|업무협약|MOU|기념식|캠페인|사칭)")
+
+
+def _notice_board_title_exclusion(title: str) -> str:
+    """공고·공지·보도자료 보드 전용 제목 거름. 통과면 '', 거르면 제외 장부 reason_code."""
+    t = title or ""
+    if _NOTICE_OFFTOPIC_RE.search(t):
+        return "notice_offtopic"
+    if any(d in t for d in _NOTICE_TITLE_DOMAIN_TERMS) and not any(p in t for p in _NOTICE_TITLE_PHARMA_TERMS):
+        return "notice_other_domain"
+    return ""
+
+
+# 공고·공지·보도자료 보드에서만: 제목 거름을 통과했고 관련성이 Pending 인 글이 이 말을 제목에 가지면 Possible 로 올린다.
+# RSS 본문이 짧거나(45~93자) 비어 생동 인정품목 공고·항암 주문제조 보도가 Pending 으로 빠졌다(90일 실측 4건).
+# '가이드라인'·'의약품'은 넣지 않는다 — 의료기기 가이드라인·ICH 교육 소식까지 올라온다.
+_NOTICE_RESCUE_RE = re.compile(r"(생물학적동등성|항암|항생제|백신|첨단\s?바이오|바이오의약품|대조약\s?(?:선정|변경))")
+
+
+def _notice_title_rescue(type_or_class: str, title: str, relevance: str) -> str:
+    """공고·공지·보도자료 보드의 Pending 을 제목 말로만 Possible 로 올린다. 다른 보드·다른 관련성은 그대로."""
+    if relevance == "Pending" and type_or_class in _MFDS_NOTICE_TYPES and _NOTICE_RESCUE_RE.search(title or ""):
+        return "Possible"
+    return relevance
+
+
 _SEQ_RE = re.compile(r"[?&]seq=(\d+)")
 _DATAGO_FIELD_NAMES = {
     "ogLmPpSeq", "lsNm", "lsClsNm", "asndOfiNm", "pntcNo", "pntcDt",
@@ -220,6 +264,11 @@ def _exclusion_rule_version() -> str:
         _RULE_VERSION_CACHE.append(_xl.rule_fingerprint(
             ("_mfds_relevance",), ("collect_mfds", "grm_taxonomy")))
     return _RULE_VERSION_CACHE[0]
+
+
+def _notice_rule_version() -> str:
+    """공고·공지·보도자료 제목 거름의 지문 — 기존 관련성 게이트 지문과 따로 둔다(기존 장부 행을 흔들지 않는다)."""
+    return _xl.rule_fingerprint(("_notice_board_title_exclusion",), ("collect_mfds",))
 
 
 def _mfds_relevance(title: str, body: str) -> str:
@@ -286,7 +335,7 @@ def _build_item(*, brd_id: str, type_or_class: str, feed_url: str,
     title = (title or "").strip()
     link = (link or "").strip()
     body = (body or "").strip()
-    relevance = _mfds_relevance(title, body)
+    relevance = _notice_title_rescue(type_or_class, title, _mfds_relevance(title, body))
     # P0 개선: 안전성 서한은 정의상 즉시성 안전 신호다. 관련성 게이트(Pending)로
     # 떨어뜨리지 않고 최소 Possible로 올려, 아래 _mfds_tier의 Tier 3 floor까지 보낸다.
     if relevance == "Pending" and type_or_class == TYPE_SAFETY_LETTER:
@@ -521,7 +570,16 @@ def _collect_rss_feed(type_or_class: str, brd_id: str,
             if not date_iso:
                 skipped_no_date += 1
             continue
-        relevance = _mfds_relevance(title, desc)
+        notice_reason = (_notice_board_title_exclusion(title)
+                         if type_or_class in _MFDS_NOTICE_TYPES else "")
+        if notice_reason:
+            skipped_out_of_scope += 1
+            _xl.record(source=SOURCE_MFDS, document_id=_doc_id(brd_id, link, title, date_iso),
+                       official_url=link, title=title, published_date=date_iso,
+                       reason_code=notice_reason,
+                       rule_version=_notice_rule_version(), basis=_xl.BASIS_METADATA)
+            continue
+        relevance = _notice_title_rescue(type_or_class, title, _mfds_relevance(title, desc))
         # P0 개선: 안전성 서한 보드는 Pending이어도 드롭하지 않는다(_build_item에서 floor 처리).
         if relevance == "Pending" and type_or_class != TYPE_SAFETY_LETTER:
             skipped_out_of_scope += 1
@@ -577,7 +635,10 @@ def _configured_rss_boards() -> list[tuple[str, str]]:
         ]
     if mode and mode != "all":
         log("WARN", f"MFDS_RSS_BOARD_MODE={mode!r} 미지원 — 기본 전체 보드 사용")
-    return list(MFDS_RSS_BOARDS)
+    boards = list(MFDS_RSS_BOARDS)
+    if os.environ.get("ENABLE_MFDS_NOTICE_BOARDS", "").strip().lower() in ("1", "true", "yes", "on"):
+        boards += MFDS_NOTICE_BOARDS
+    return boards
 
 
 def _collect_legislative_datago(start: date, end: date, key: str) -> list[IntakeItem] | None:

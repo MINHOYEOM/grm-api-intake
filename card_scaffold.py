@@ -48,6 +48,7 @@ from typing import Any
 # evidence_url 품질 분류기(EVIDENCE_URL_BLOCKLIST)를 단일 진실원으로 재사용한다
 # (2026-09-10 정보출처 링크 게이트, 아래 _dual_links 주석 참조).
 from grm_findings import evidence_url_quality_error
+from inspection_card import MFDS_SEV
 from law_links import public_law_links
 # 업체명 칸이 사람 이름(개인 농장·개인 사업자)이면 '개인 사업자' — 표기·판정 단일 출처(11-21 대표 결정·#1876 과 같은 표).
 from grm_findings import redact_person_firm
@@ -879,8 +880,8 @@ def _detail_gmp_deficiencies(row: dict[str, Any], raw: dict[str, Any]) -> dict[s
         return None
     severity_summary: dict[str, int] = {}
     for r in norm:
-        sev = r["severity"]
-        if sev:
+        sev = r["severity"].strip()
+        if sev in MFDS_SEV:      # 등급이 아닌 값('-*'·'**'·밀려 든 근거 법령)은 등급으로 세지 않는다
             severity_summary[sev] = severity_summary.get(sev, 0) + 1
     return {
         "type": "gmp_deficiencies",

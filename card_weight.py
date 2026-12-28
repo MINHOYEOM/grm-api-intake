@@ -89,6 +89,72 @@ def finding_count(card: dict[str, Any]) -> "int | None":
     return None
 
 
+# ── 원문 지적 번호 — 상세 분석 머리 건수·발행 점검이 같이 쓴다(2026-12-28) ──
+# '(관찰 2)'·'(위반 1, 3)'·'(관찰 2~5)' — 한 괄호 안의 번호를 모두 읽는다.
+_REF_RE = re.compile(r"\((?:관찰|위반)\s?(\d{1,2}(?:\s?[~\-–,·]\s?(?:관찰\s?|위반\s?)?\d{1,2})*)\)")
+
+
+def finding_refs(value: Any) -> "set[int]":
+    """글 안의 근거 번호 집합. 범위('2~5')는 펼친다."""
+    if isinstance(value, dict):
+        return set().union(*(finding_refs(v) for v in value.values())) if value else set()
+    if isinstance(value, list):
+        return set().union(*(finding_refs(v) for v in value)) if value else set()
+    out: "set[int]" = set()
+    for m in _REF_RE.finditer(value if isinstance(value, str) else ""):
+        for part in re.split(r"[,·]", m.group(1)):
+            nums = [int(x) for x in re.findall(r"\d+", part)]
+            if nums and re.search(r"\d\s?-\s?\d", part):   # 붙임표는 하위 번호('1-3' = 관찰 1의 3번)
+                out.add(nums[0])
+            elif nums:
+                out.update(range(nums[0], nums[-1] + 1) if nums[-1] >= nums[0] else nums)
+    return out
+
+
+def _listed_numbers(card: dict[str, Any]) -> "list[int]":
+    """483·경고서한 상세 목록에 실린 원문 번호. 번호 없는 행은 순번으로 센다."""
+    dd = card.get("deterministic_detail") or {}
+    rows = dd.get({"fda_483_observations": "observations", "wl_violations": "violations"}.get(dd.get("type"), ""))
+    out = []
+    for i, r in enumerate(rows if isinstance(rows, list) else [], 1):
+        m = re.match(r"\s*(\d+)", str((r or {}).get("number") or "")) if isinstance(r, dict) else None
+        out.append(int(m.group(1)) if m else i)
+    return out
+
+
+# 카드 자기 문서의 건수를 말하는 자리(요약). '이전 실사 관찰 3건' 같은 딴 문서 건수는 잡지 않는다.
+_SUMMARY_TOTAL_RE = {"fda_483_observations": re.compile(r"Form 483\(관찰사항\s?(\d+)건\)"),
+                     "wl_violations": re.compile(r"위반\s?(\d+)건을 지적")}
+
+
+def finding_total_problems(card: dict[str, Any]) -> "list[str]":
+    """맨 위 건수가 같은 카드의 다른 칸과 어긋나는 점(없으면 [])."""
+    dd = card.get("deterministic_detail") or {}
+    if dd.get("type") not in _SUMMARY_TOTAL_RE or (card.get("merged_count") or 1) > 1:
+        return []
+    n, listed = finding_count(card), _listed_numbers(card)
+    if not n or not listed:
+        return []
+    out = []
+    top = max(max(listed), n)
+    refs = finding_refs([card.get(k) for k in ("key_facts", "implication", "checks", "deep_analysis")])
+    over = sorted(r for r in refs if r > top)
+    if over:
+        out.append(f"맨 위 {n}건인데 본문은 {over[-1]}번까지 가리킨다")
+    m = _SUMMARY_TOTAL_RE[dd["type"]].search(str(card.get("summary") or ""))
+    if m and int(m.group(1)) != n:
+        out.append(f"맨 위 {n}건인데 요약은 {m.group(1)}건")
+    return out
+
+
+def source_total(card: dict[str, Any]) -> "int | None":
+    """원문 지적 건수 — 1번부터 빠짐없이 실렸고 다른 칸과 어긋나지 않을 때만. 모르면 None."""
+    listed = _listed_numbers(card)
+    if not listed or sorted(listed) != list(range(1, len(listed) + 1)) or finding_total_problems(card):
+        return None
+    return len(listed) if finding_count(card) == len(listed) else None
+
+
 def is_no_finding_inspection(card: dict[str, Any]) -> bool:
     """지적이 없었던 GMP 실사 결과(식약처 결과 문구 기준 — 단건·묶음 카드 둘 다)."""
     if card.get("card_type") != "GMP실사":

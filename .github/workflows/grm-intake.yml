@@ -238,6 +238,8 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MFDS_RSS_BOARD_MODE: ${{ vars.MFDS_RSS_BOARD_MODE || 'all' }}
           MFDS_RSS_BOARD_IDS: ${{ vars.MFDS_RSS_BOARD_IDS || '' }}
+          # 식약처 공고·공지·보도자료 보드(collect_mfds.MFDS_NOTICE_BOARDS) — 기본 꺼짐. 수집기와 대조기가 같은 값을 본다.
+          ENABLE_MFDS_NOTICE_BOARDS: ${{ vars.ENABLE_MFDS_NOTICE_BOARDS || 'false' }}
           # workflow_dispatch 입력을 env 변수로만 받아 shell 본문에 직접 삽입 금지
           GRM_DRY_RUN: ${{ inputs.dry_run }}
           GRM_WINDOW_DAYS: ${{ inputs.window_days }}

@@ -84,6 +84,9 @@ PUBLIC_RPCS = {
     # 203 firm page domestic (MFDS) history, called with the visitor key. Security definer, so its
     # document set repeats the findings_public_read policy and certificates are limited to valid ones.
     "public.firm_mfds_timeline(text)",
+    # 219 same-plant records from other agencies, called with the visitor key. Security definer, so its
+    # documents repeat the findings_public_read policy; the link table itself stays closed.
+    "public.firm_site_records(text[])",
 }
 AUTHENTICATED_RPCS = {
     # Supabase admin hardening grants the private RLS helper to authenticated policies.
@@ -104,6 +107,18 @@ AUTHENTICATED_RPCS = {
     "public.ops_decide(bigint, text, text)",
     "public.ops_home()",
     "public.ops_task_create(text, text, text, date, text)",
+    # 222 MFDS permit data (public source, members only): firm search, firm product list,
+    # item detail, ingredient reverse lookup and the shared normalizers. Security definer, read only.
+    "public.mfds_permit_firm_search(text, integer)",
+    "public.mfds_permit_items_for_firm(text, text, integer, integer)",
+    "public.mfds_permit_item_detail(text)",
+    "public.mfds_permit_items_by_ingredient(text, text, integer, integer)",
+    "public.mfds_ingr_norm(text)",
+    "public.mfds_entp_key(text)",
+    "public.mfds_kst_today()",
+    # 224 member signal list (reads the caller's own registered companies via auth.uid()) and the product-name key.
+    "public.member_signal_list(text)",
+    "public.mfds_name_key(text)",
 }
 
 # Existing gaps from both migration histories. Full signatures and migration names

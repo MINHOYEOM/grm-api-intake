@@ -29,10 +29,12 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+import db_backup_cron as dbc
 import db_backup_verify as dbv
 
 EXPECTED_FPR = "23C48C109F69820B410C3612F21828B7E6566191"
 MEMBERS = ("schema.sql", "data.sql", "counts.json", "verify_report.md")
+CRON_MEMBER = "cron.json"   # 2026-12-28 까지의 백업에는 없다
 # 로그인하지 않은 사람에게 한 줄도 보이면 안 되는 표. 되살린 DB 에서 권한까지 살아났는지 본다.
 MEMBER_TABLES = ("firm_watchlist", "user_interest", "user_feedback", "admin_user", "admin_audit_log", "newsletter_dispatch_log")
 SELF_TOLERANCE = 0.01
@@ -56,6 +58,15 @@ create publication supabase_realtime;
 alter database postgres set search_path to "$user", public, extensions;
 """
 
+# 임시 DB 에는 예약 확장(pg_cron)이 없다. 같은 이름·같은 인자의 표와 함수로 되살리는 문장만 돌려 본다. 예약은 실행되지 않는다.
+CRON_STUB = """
+create schema cron;
+create table cron.job (jobid bigint generated always as identity, jobname text, schedule text, command text, database text, active boolean);
+create function cron.schedule_in_database(job_name text, schedule text, command text, database text, username text default null, active boolean default true)
+  returns bigint language sql as $$ insert into cron.job (jobname, schedule, command, database, active) values ($1, $2, $3, $4, $6) returning jobid $$;
+"""
+_CALL = re.compile(r"\b(public|private)\.(\w+)\s*\(")
+
 # 화면이 실제로 부르는 공개 조회. (이름, 부를 문장, 개수를 꺼내는 길)
 SCREENS = (
     ("findings_search", "public.findings_search()", ("totals", "findings")),
@@ -63,6 +74,14 @@ SCREENS = (
     ("fda_inspection_stats", "public.fda_inspection_stats()", ("totals", "inspections")),
     ("mfds_inspector_index", "public.mfds_inspector_index()", ()),
 )
+
+# 화면에 나오는 지적의 조건. findings_stats_compute()(085)와 공개 읽기 정책이 쓰는 것과 같다(tests/test_db_restore_drill.py 가 대조).
+# 나머지는 일부러 숨긴 행이다: 의약품 아님·잘린 조각·새 글로 대체됨·지적 아님·검수에서 반려.
+FINDINGS_SHOWN = "scope_status = 'ok' and review_status <> 'rejected'"
+
+_PRIVATE_FUNCTION = re.compile(r'^CREATE (?:OR REPLACE )?FUNCTION "?private"?\.', re.M)
+_PRIVATE_TABLE = re.compile(r'^CREATE TABLE (?:IF NOT EXISTS )?"?private"?\."?(\w+)"?', re.M)
+_PRIVATE_COPY = re.compile(r'^COPY "?private"?\."?(\w+)"? ')
 
 _ERR = re.compile(r"^psql:<stdin>:(\d+): (?:ERROR|FATAL|PANIC):\s+([0-9A-Z]{5})\s*$")
 _STATEMENT = re.compile(r"^(CREATE|ALTER|COMMENT|GRANT|REVOKE|DROP|SELECT|SET|COPY)\b")
@@ -137,7 +156,8 @@ def unpack(enc: Path, out: Path, key: str, passphrase: str = "", expected_fpr: s
             raise DrillError("백업을 풀지 못했습니다(파일이 상했거나 열쇠·암호가 다릅니다)") from None
         try:
             with tarfile.open(plain) as tar:
-                for name in MEMBERS:
+                has_cron = CRON_MEMBER in tar.getnames()
+                for name in (*MEMBERS, CRON_MEMBER) if has_cron else MEMBERS:
                     src = tar.extractfile(name)
                     if src is None:
                         raise KeyError(name)
@@ -149,6 +169,25 @@ def unpack(enc: Path, out: Path, key: str, passphrase: str = "", expected_fpr: s
         plain.unlink(missing_ok=True)   # 상한 백업은 풀리다 만 평문을 남긴다 — 실패해도 지운다
         subprocess.run(["gpgconf", "--kill", "all"], env=env, capture_output=True)
         shutil.rmtree(home, ignore_errors=True)
+
+
+def private_row_counts(lines) -> dict[str, int]:
+    """data.sql 안 private 표의 행 수(db_backup_verify 는 public 만 센다)."""
+    counts: dict[str, int] = {}
+    current, copying = None, False
+    for raw in lines:
+        line = raw.rstrip("\n")
+        if copying:
+            if line == "\\.":
+                copying = False
+            elif current:
+                counts[current] += 1
+        elif line.startswith("COPY ") and line.endswith("FROM stdin;"):
+            copying, m = True, _PRIVATE_COPY.match(line)
+            current = m[1] if m else None
+            if current:
+                counts[current] = 0
+    return counts
 
 
 # ── restore ───────────────────────────────────────────────────────────────────
@@ -190,18 +229,41 @@ FK_SQL = """select coalesce(json_agg(json_build_object('table', c.conrelid::regc
   from pg_constraint c where c.contype = 'f' and c.connamespace = 'public'::regnamespace"""
 
 
+def restore_cron(folder: Path, db: Database) -> tuple[list[str], list[str]]:
+    """예약 목록을 꺼진 상태로 넣어 보고, 예약이 부르는 함수가 되살아났는지 본다."""
+    path = folder / CRON_MEMBER
+    if not path.exists():
+        return ["- DB 예약: 이 백업에는 목록이 없습니다"], []
+    jobs = json.loads(path.read_text(encoding="utf-8"))
+    sql = folder / "cron.sql"
+    sql.write_text(CRON_STUB + dbc.restore_sql(jobs), encoding="utf-8")
+    if errors := db.load(sql):
+        return [], ["DB 예약을 넣지 못함: " + ", ".join(sorted({c for _, c in errors}))]
+    bad = []
+    got = db.json("select coalesce(json_agg(json_build_array(jobname, schedule, command, database, active) order by jobid), '[]') from cron.job")
+    if not jobs or got != [[j["jobname"], j["schedule"], j["command"], j["database"], False] for j in jobs]:
+        bad.append(f"DB 예약: 백업 {len(jobs)}개와 되살린 {len(got)}개가 다릅니다")
+    known = {tuple(f) for f in db.json("select json_agg(distinct array[n.nspname::text, p.proname::text]) from pg_proc p "
+                                       "join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'private')")}
+    bad += [f"DB 예약 {j['jobid']}: 부르는 함수가 되살아나지 않음" for j in jobs if set(_CALL.findall(j["command"])) - known]
+    return [f"- DB 예약 {len(got)}개를 꺼진 상태로 넣어 백업과 대조(원래 켜져 있던 것 {sum(j['active'] is True for j in jobs)}개)"], bad
+
+
 def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float, min_tables: int = 20) -> tuple[list[str], list[str]]:
     """(보고 줄, 불합격 사유)."""
     lines, bad = [], []
     schema_text = (folder / "schema.sql").read_text(encoding="utf-8")
+    hide = dbv.member_tables(schema_text)   # 대조는 하되 행 수를 내보내지 않는 회원 표
     counts = json.loads((folder / "counts.json").read_text(encoding="utf-8"))
     approx = set(counts.pop(dbv.APPROX_KEY, []))
     with open(folder / "data.sql", encoding="utf-8", newline="\n") as fh:
         dumped = dbv.copy_row_counts(fh)
+        fh.seek(0)
+        private_dumped = private_row_counts(fh)
 
     # 1. 파일 자체: 백업 때 센 운영 행 수와 덤프 안 행 수
     ok, _, problems = dbv.compare(counts, dict(dumped), min_ratio=0.99, require=["findings", "raw_signals"],
-                                  min_tables=min_tables, approx=approx)
+                                  min_tables=min_tables, approx=approx, hide=hide)
     bad += [f"덤프 파일: {p}" for p in problems]
     dumped.pop("__truncated__", None)
 
@@ -237,17 +299,42 @@ def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float
         if name in existing:
             restored[name] = db.json(f"select count(*) from public.{ident(name)}")
             if restored[name] != dumped.get(name, 0):
-                bad.append(f"{name}: 덤프 {dumped.get(name, 0)}행인데 되살린 표 {restored[name]}행")
-    lines.append(f"- 표 {len(restored)}/{len(tables)}개 · 행 {sum(restored.values()):,}개를 덤프와 하나씩 대조")
+                bad.append(f"{name}: 덤프와 되살린 표의 행 수가 다름(행 수 가림)" if name in hide else
+                           f"{name}: 덤프 {dumped.get(name, 0)}행인데 되살린 표 {restored[name]}행")
+    lines.append(f"- 표 {len(restored)}/{len(tables)}개 · 행 {sum(n for t, n in restored.items() if t not in hide):,}개를 덤프와 하나씩 대조(회원 표 "
+                 f"{len(hide & restored.keys())}개도 대조했고 그 행 수는 뺐습니다)")
+
+    # private: 권한 함수와 방아쇠가 여기 있다. 백업 파일에 있는 만큼 되살아났는지 센다.
+    functions = len(_PRIVATE_FUNCTION.findall(schema_text))
+    private_tables = _PRIVATE_TABLE.findall(schema_text)
+    got = db.json("select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'private'")
+    if not functions or got != functions:
+        bad.append(f"private 함수 {got}개(백업 스키마 {functions}개)")
+    private_rows = 0
+    for name in private_tables:
+        try:
+            n = db.json(f"select count(*) from private.{ident(name)}")
+        except DrillError as e:
+            bad.append(f"private.{name}: 읽지 못함({e})")
+            continue
+        private_rows += n
+        if n != private_dumped.get(name):
+            bad.append(f"private.{name}: 덤프 {private_dumped.get(name)}행인데 되살린 표 {n}행")
+    lines.append(f"- private 스키마: 함수 {got}개 · 표 {len(private_tables)}개 · 행 {private_rows:,}개")
+
+    cron_lines, cron_bad = restore_cron(folder, db)
+    lines += cron_lines
+    bad += cron_bad
 
     # 4. 표 사이 연결. 자료 적재 중에는 외래키 검사가 꺼지므로(session_replication_role) 여기서 센다.
-    unlinked = 0
+    unlinked = False
     for fk in db.json(FK_SQL):
         n = db.json(f"select count(*) from {fk['table']} t where {fk['filled']} and not exists (select 1 from {fk['ref']} r where {fk['on']})")
         if fk["auth"]:
-            unlinked += n
+            unlinked = unlinked or n > 0
         elif n:
-            bad.append(f"{fk['name']}: 가리키는 행이 없는 행 {n}개")
+            hidden_fk = fk["table"].split(".")[-1].strip('"') in hide
+            bad.append(f"{fk['name']}: 가리키는 행이 없는 행 {'있음(행 수 가림)' if hidden_fk else f'{n}개'}")
     lines.append("- 로그인 계정은 이 백업에 없습니다" + (" — 회원 표의 행은 있지만 계정과 이어지지 않습니다(Supabase 일일 백업에서만 되살아남)" if unlinked else ""))
 
     # 5. 권한: 로그인하지 않은 사람에게 회원 표가 보이지 않아야 한다
@@ -276,10 +363,26 @@ def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float
         if not numbers[name]:
             bad.append(f"화면 조회 {name}: 빈 결과")
     if "findings" in existing:
-        for name, role in (("findings_search", "anon"), ("findings_stats", "")):
-            direct = db.json("select count(*) from public.findings", role=role)
-            if numbers.get(name) and not close(numbers[name], direct, SELF_TOLERANCE):
-                bad.append(f"화면 조회 {name}: {numbers[name]}인데 표에서 직접 세면 {direct}")
+        states = db.json("select coalesce(json_agg(json_build_array(k, n) order by n desc, k), '[]') from (select case when "
+                         f"{FINDINGS_SHOWN} then '' when scope_status <> 'ok' then scope_status else 'rejected' end k, count(*) n "
+                         "from public.findings group by 1) s")
+        shown = next((n for k, n in states if not k), 0)
+        hidden = [(k, n) for k, n in states if k]
+        lines.append(f"- 지적 {sum(n for _, n in states):,}건 = 화면에 나오는 {shown:,} + 숨긴 {sum(n for _, n in hidden):,}"
+                     + (f"({', '.join(f'{k} {n:,}' for k, n in hidden)})" if hidden else ""))
+        # 계산 함수는 표를 그 자리에서 세므로 한 건도 다르면 안 된다.
+        try:
+            computed = number_of(db.json("select public.findings_stats_compute()"), ("totals", "findings"))
+        except DrillError as e:
+            computed = None
+            bad.append(f"findings_stats_compute: 실패({e})")
+        else:
+            if computed != shown:
+                bad.append(f"findings_stats_compute: {computed}인데 표에서 직접 세면 {shown}")
+        # 화면 조회 둘은 저장해 둔 값(085·086)을 돌려줄 수 있어 몇 시간 늦은 만큼만 봐준다.
+        for name in ("findings_search", "findings_stats"):
+            if numbers.get(name) and not close(numbers[name], shown, SELF_TOLERANCE):
+                bad.append(f"화면 조회 {name}: {numbers[name]}인데 표에서 직접 세면 {shown}")
     for name, value in numbers.items():
         if live is None:
             continue

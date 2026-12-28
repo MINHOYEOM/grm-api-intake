@@ -103,6 +103,15 @@ class PlanRecollectTest(unittest.TestCase):
         old = dict(_BARE, attachment_text="x", attachment_deficiency_assessment="unknown")
         self.assertEqual(r.plan_recollect(_row(old), _att())["kind"], "update")
 
+    def test_spacing_only_change_keeps_the_stored_wording(self):
+        """빈칸만 달라진 지적은 저장된 글 그대로 — 공개된 글과 번호가 바뀌지 않는다."""
+        def row(summary):
+            return {"area": "제조", "severity": "기타", "legal_basis": "제1호", "summary": summary, "followup": ""}
+        stored = dict(_BARE, attachment_text=_NONE_TEXT, gmp_deficiencies=[row("세척 밸 리데이션을 할 것")])
+        att = _att(rows=[row("세척 밸리데이션을 할 것"), row("기록할 것")], table_status="extracted")
+        out = r.plan_recollect(_row(stored), att)["raw_json"]
+        self.assertEqual([x["summary"] for x in out["gmp_deficiencies"]], ["세척 밸 리데이션을 할 것", "기록할 것"])
+
     def test_rerun_is_idempotent(self):
         first = r.plan_recollect(_row(_BARE), _att())
         second = r.plan_recollect(_row(first["raw_json"]), _att())

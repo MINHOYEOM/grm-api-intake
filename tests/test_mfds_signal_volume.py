@@ -104,7 +104,46 @@ class Count(unittest.TestCase):
 
     def test_signal_firms_outside_permits_are_counted(self):
         # r1 가상·r2 구주는 허가 자료에 있고, a1 없는제약은 없다(회사 찾기에 안 나오는 곳)
-        self.assertEqual(self.res["signal_firms"], {"distinct": 3, "not_in_permits": 1, "no_active_items": 0})
+        sf = self.res["signal_firms"]
+        self.assertEqual({k: sf[k] for k in ("distinct", "not_in_permits", "no_active_items")},
+                         {"distinct": 3, "not_in_permits": 1, "no_active_items": 0})
+        self.assertEqual(sf["outside"]["firms"], 1)
+
+    def test_firms_outside_permits_are_split_by_reason_numbers_only(self):
+        permits = PERMITS + [dict(_p("200000031", "표기정", "표기제약(주)", "[M000001]아세트아미노펜"), entp_no="77")]
+        sigs = [
+            # 허가번호가 같다 → 이름 표기 차이
+            _sig("o1", "admin-action", {"ENTP_NAME": "표기제약 주식회사(본사)", "ENTP_NO": "77", "ADM_DISPS_NAME": "제조업무정지",
+                                        "ITEM_NAME": "", "ITEM_SEQ": "", "EXPOSE_CONT": ""}),
+            # 원문 코드가 허가 자료에 있다(다른 업체 이름으로) → 이름 표기 차이
+            _sig("o2", "recall-quality", {"ENTRPS": "가상제약 판매", "PRDUCT": "가상주사액", "ITEM_SEQ": "200000003"}),
+            # 수집 때 조회한 품목구분
+            _sig("o3", "recall-quality", {"ENTRPS": "한방원(주)", "PRDUCT": "가상환", "ITEM_SEQ": "201900001",
+                                          "mfds_gubun_lookup": "ok", "mfds_item_gubun": "한약(생약)제제등"}),
+            _sig("o4", "recall-quality", {"ENTRPS": "외품(주)", "PRDUCT": "가상가글", "ITEM_SEQ": "201900002"}),
+            _sig("o5", "admin-action", {"ENTP_NAME": "가스(주)", "ADM_DISPS_NAME": "의료용 산소 제조업무정지",
+                                        "ITEM_NAME": "", "ITEM_SEQ": "", "EXPOSE_CONT": ""}),
+            _sig("o6", "admin-action", {"ENTP_NAME": "원료(주)", "ADM_DISPS_NAME": "원료의약품 등록 사항 위반",
+                                        "ITEM_NAME": "", "ITEM_SEQ": "", "EXPOSE_CONT": ""}),
+            _sig("o7", "admin-action", {"ENTP_NAME": "문닫음(주)", "ADM_DISPS_NAME": "제조업 허가 취소",
+                                        "ITEM_NAME": "", "ITEM_SEQ": "", "EXPOSE_CONT": ""}),
+            _sig("o8", "admin-action", {"ENTP_NAME": "모름(주)", "ADM_DISPS_NAME": "광고업무정지",
+                                        "ITEM_NAME": "", "ITEM_SEQ": "", "EXPOSE_CONT": ""}),
+        ]
+        res = sv.count(permits, sigs)
+        out = res["signal_firms"]["outside"]
+        self.assertEqual(out["firms"], 8)
+        self.assertEqual(out["primary"], {"name_differs": 2, "herbal": 1, "quasi_drug": 1, "api": 1, "medical_gas": 1,
+                                          "closed": 1, "narcotic": 0, "unknown": 1})
+        self.assertEqual(out["name_differs_by"], {"entp_no": 1, "loose_name": 0, "code_in_permits": 1})
+        text = json.dumps(res["signal_firms"], ensure_ascii=False)
+        for bad in ("제약", "주식회사", "77", "2000000", "2019", "가글", "산소"):
+            self.assertNotIn(bad, text)
+
+    def test_loose_key_only_drops_legal_words_and_marks(self):
+        self.assertEqual(sv.loose_firm_key("농업회사법인 가나(주)"), sv.loose_firm_key("가나"))
+        self.assertEqual(sv.loose_firm_key("가나·제약"), sv.loose_firm_key("가나제약"))
+        self.assertNotEqual(sv.loose_firm_key("가나제약"), sv.loose_firm_key("가나약품"))
 
     def test_stats(self):
         self.assertEqual(sv._stats([0, 0, 1, 5, 9, 2, 0, 0, 3, 4]),

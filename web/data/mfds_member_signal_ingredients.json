@@ -158,8 +158,8 @@
      "text_en": "Do not release batches above 2 ppm benzene"
     }
    ],
-   "steps_for": "FDA 지침, 미국 허가 제품이 있을 때",
-   "steps_for_en": "FDA guidance, if you have US-approved products",
+   "steps_for": "FDA 지침, 미국에 파는 제품이 있을 때",
+   "steps_for_en": "FDA guidance, if you market products in the US",
    "refs": [
     {
      "org": "USP",

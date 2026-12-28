@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T12:59:46Z",
+ "generated_at": "2026-12-28T13:09:05Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52298821351,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-28T12:51:54Z",
-    "updatedAt": "2026-12-28T12:58:04Z",
+    "updatedAt": "2026-12-28T13:04:37Z",
     "headBranch": "claude/mfds-permit-link-1228",
     "displayTitle": "식약처 회수·처분 ↔ 허가 제품 연결: 같은 성분 규칙·표·채우기 도구(초안, 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52298821351"
    },
    {
     "databaseId": 52298776282,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T12:51:37Z",
-    "updatedAt": "2026-12-28T12:51:53Z",
+    "updatedAt": "2026-12-28T13:08:25Z",
     "headBranch": "main",
     "displayTitle": "이용안내를 실제 카드에 맞추고 남은 내부 표현 고치기(국문·영문) (#2816)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52298776282"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52301535685,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T13:08:27Z",
+    "updatedAt": "2026-12-28T13:08:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52301535685"
+   },
+   {
     "databaseId": 52298824282,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293828570"
-   },
-   {
-    "databaseId": 52291077780,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T12:04:28Z",
-    "updatedAt": "2026-12-28T12:13:43Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52291077780"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -9,7 +9,7 @@
 --   거절 문구에는 받은 값을 되돌려 적지 않는다.
 -- ★방문 통계에 안 남기기: 회사·제품·원료 이름을 화면 주소(경로·물음표 뒤)나 rum_ui_bump·search_term_bump 의
 --   인자로 넘기지 않는다.
--- ★운영 작업: service_role 은 읽기만 된다(알림 대상 고르기·백업 행 수 대조). 실행 기록은 누구나 볼 수 있으니
+-- ★운영 작업: service_role 은 읽기만 되고, 메모(memo)와 답(answer)은 읽지 못한다. 칸 이름을 대고 읽는다(select=* 는 거부된다). 실행 기록은 누구나 볼 수 있으니
 --   작업은 합계만 적는다.
 -- ★제품은 복사해 담지 않는다: 회사만 담으면 제품은 허가 자료(mfds_permit_item)에서 그때 나온다. 새 허가도 저절로 들어온다.
 --   product 줄은 예외만 담는다 — mark 'added' = 회원이 직접 더한 제품(예: 위탁 제조), 'hidden' = 목록에서 뺀 제품.
@@ -22,6 +22,7 @@
 -- 적용 후 확인:
 --   select table_name, grantee, privilege_type from information_schema.role_table_grants
 --    where table_name in ('member_item', 'member_note', 'member_answer') and grantee in ('anon', 'authenticated', 'service_role');
+--   select table_name, column_name from information_schema.role_column_grants where grantee = 'service_role' and table_name in ('member_note', 'member_answer');
 --   select routine_name, grantee from information_schema.routine_privileges where routine_name like 'member\_%';
 -- 되돌리기: rollback/221_member_items_down.sql (담긴 자료도 함께 지워진다)
 
@@ -99,7 +100,10 @@ grant select, insert, delete on public.member_note to authenticated;
 grant update (status, memo, updated_at) on public.member_note to authenticated;
 grant select, insert, delete on public.member_answer to authenticated;
 grant update (answer, updated_at) on public.member_answer to authenticated;
-grant select on public.member_item, public.member_note, public.member_answer to service_role;
+-- 운영 작업에는 회원이 직접 쓴 글(메모, 답·까닭)을 열지 않는다. 행 수 세기는 칸 하나만 읽을 수 있어도 된다.
+grant select on public.member_item to service_role;
+grant select (user_id, signal_id, status, updated_at) on public.member_note to service_role;
+grant select (user_id, signal_id, item_seq, question, updated_at) on public.member_answer to service_role;
 
 -- 상한 — 넣은 뒤에 센다. 회원별 잠금 뒤에 세므로 동시에 넣어도 넘지 않는다.
 create function private.enforce_member_item_cap() returns trigger

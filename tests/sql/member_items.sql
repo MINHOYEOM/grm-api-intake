@@ -118,9 +118,18 @@ select public.t_denied(q, '42501') from unnest(array[
   'select public.member_note_set(''s'', ''open'', ''SECRET'')', 'select public.member_note_remove(array[''s''])']) q;
 reset role;
 
--- 4. 운영 작업(service_role)은 읽기만
+-- 4. 운영 작업(service_role)은 읽기만. 회원이 쓴 메모와 답은 읽지 못한다
 set role service_role;
 select public.t_is((select count(*) from public.member_item), 3::bigint, 'service reads');
+select public.t_is((select count(*) from public.member_answer), 3::bigint, 'service counts answers');
+select public.t_is((select count(*) > 0 from public.member_note), true, 'service counts notes');
+-- 주간 백업은 표의 첫 칸으로 행 수를 센다(db_backup_verify.first_columns)
+select public.t_is((select bool_and(has_column_privilege('service_role', attrelid, attnum, 'SELECT')) from pg_attribute where attnum = 1 and attrelid in ('public.member_item'::regclass, 'public.member_note'::regclass, 'public.member_answer'::regclass)), true, 'first column readable');
+select public.t_is((select count(*) > 0 from (select user_id, signal_id, status, updated_at from public.member_note) x), true, 'service reads note columns');
+select public.t_is((select count(*) from (select user_id, signal_id, item_seq, question, updated_at from public.member_answer) x), 3::bigint, 'service reads answer columns');
+select public.t_denied(q, '42501') from unnest(array[
+  'select memo from public.member_note', 'select * from public.member_note', 'select 1 from public.member_note where memo like ''S%''',
+  'select answer from public.member_answer', 'select * from public.member_answer', 'select 1 from public.member_answer where answer like ''S%''']) q;
 select public.t_denied(q, '42501') from unnest(array[
   'delete from public.member_answer', 'update public.member_answer set answer = ''x''',
   'delete from public.member_item', 'delete from public.member_note', 'update public.member_note set memo = ''x''',

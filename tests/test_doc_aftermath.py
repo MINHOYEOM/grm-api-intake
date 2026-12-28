@@ -237,7 +237,10 @@ class ScreenTest(unittest.TestCase):
         self.assertIn('href="../../../findings/import-alerts/?alert=66-40"', block)
         self.assertIn('href="../../../findings/doc/wl1/"', block)
         self.assertIn(">FDA 경고서한</a> · 2026-08-01 공개 · 지적 3건", h)
-        self.assertLess(h.index('class="grm-share-row"'), h.index('class="fd-after"'))
+        # [내용부터 2026-12-28 · 대표 승인] 칸은 지적 뒤, 머리의 바로가기가 그 칸을 가리킨다.
+        self.assertLess(h.rindex('class="fd-item"'), h.index('class="fd-after"'))
+        self.assertLess(h.index('<a href="#after">이 실사 뒤</a>'), h.index('class="fd-item"'))
+        self.assertIn('<section class="fd-after" id="after"', h)
         empty = env.get_template("findings_doc.html").render(aftermath_rows=[], **kw)
         self.assertNotIn("fd-after", empty.replace(".fd-after", ""))
         self.assertNotIn("이 실사 뒤", empty)

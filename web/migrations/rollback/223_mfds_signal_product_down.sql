@@ -6,3 +6,4 @@ drop table if exists public.mfds_signal_product;
 drop table if exists public.mfds_signal_scope;
 drop table if exists public.mfds_item_unlisted;
 drop table if exists public.mfds_ingredient_key;
+drop index if exists public.mfds_permit_item_main_uncoded_gin;

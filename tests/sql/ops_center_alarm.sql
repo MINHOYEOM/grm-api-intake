@@ -37,6 +37,7 @@ revoke all on public.admin_audit_log from anon, authenticated;
 \ir ../../web/migrations/125_ops_decision_write.sql
 
 \ir ../../web/migrations/131_ops_alarm_tasks.sql
+\ir ../../web/migrations/222_ops_alarm_stops.sql
 
 create function pg_temp.assert_true(ok boolean, message text) returns void language plpgsql as $$
 begin if ok is distinct from true then raise exception 'assertion failed: %', message; end if; end $$;
@@ -168,16 +169,14 @@ begin
   r := public.ops_alarm_neglect_scan('2026-11-08 09:00+09');
   perform pg_temp.assert_eq(jsonb_array_length(r)::text, (select count(*)::text from public.ops_alarm_neglected('2026-11-08 09:00+09')), 'scan flags every neglected issue');
   perform pg_temp.assert_true(exists (select 1 from jsonb_array_elements(r) x where (x->>'issue')::int = 1274 and (x->>'days')::int = 4), '1274 flagged at day 4');
-  perform pg_temp.assert_true(exists (select 1 from public.ops_task t join public.ops_team tm on tm.id = t.team_id
-                                      where tm.slug = 'situation-room' and t.title like '방치 경보: #1274 %' and t.lane = 'inbox'
-                                        and t.result_url like '%/issues/1274'), 'neglect task in situation-room');
+  perform pg_temp.assert_eq((select count(*)::text from public.ops_task), (select count(*)::text from public.ops_alarm), 'scan adds no task');
+  perform pg_temp.assert_true((select (x->>'task_id')::bigint = (select task_id from public.ops_alarm where issue_number = 1274)
+                                 from jsonb_array_elements(r) x where (x->>'issue')::int = 1274), 'scan returns the original task');
   r := public.ops_alarm_neglect_scan('2026-11-09 09:00+09');
   perform pg_temp.assert_eq(jsonb_array_length(r)::text, '0', 'second scan flags nothing (once per issue)');
-  perform pg_temp.assert_eq((select count(*)::text from public.ops_task where title like '방치 경보: #1274 %'), '1', 'one neglect task');
+  perform pg_temp.assert_eq((select count(*)::text from public.ops_task where result_url like '%/issues/1274'), '1', 'still one task for the issue');
 
-  -- 이슈가 닫히면 방치 업무도 완료
   perform public.ops_alarm_upsert(1274, 'x', 'https://github.com/MINHOYEOM/grm-api-intake/issues/1274', 'closed', array['reconciliation'], 'infra', '2026-11-10 09:00+09');
-  perform pg_temp.assert_eq((select lane from public.ops_task where title like '방치 경보: #1274 %'), 'done', 'neglect task closed with the issue');
   -- 닫힌 뒤 다시 열리면 방치 표시가 초기화되어 다시 올릴 수 있다
   perform public.ops_alarm_upsert(1274, 'x', 'https://github.com/MINHOYEOM/grm-api-intake/issues/1274', 'open', array['reconciliation'], 'infra', '2026-11-11 09:00+09');
   perform pg_temp.assert_true((select neglect_flagged_at is null and neglect_task_id is null from public.ops_alarm where issue_number = 1274), 'neglect mark reset on reopen');
@@ -204,7 +203,7 @@ select pg_temp.assert_eq(
   'alarms,anomalies,decisions,decisions_more,flow,generated_at,publish_approval,summary,teams,tree,upcoming',
   'ops_home keys = old keys + alarms');
 select pg_temp.assert_eq(
-  (select string_agg(k, ',' order by k) from h, jsonb_object_keys(j->'alarms') k), 'items,neglect_days,neglected,open',
+  (select string_agg(k, ',' order by k) from h, jsonb_object_keys(j->'alarms') k), 'items,neglect_days,neglected,open,stops,todo_count,todos',
   'alarms shape');
 select pg_temp.assert_eq((select (j->'alarms'->>'neglect_days') from h), '3', 'neglect_days 3');
 -- 원래 본체 반환은 그대로(123 키 10개)
@@ -222,6 +221,40 @@ begin
   perform pg_temp.assert_true((s->'items'->0->>'days')::int >= 8, 'item carries days');
   perform pg_temp.assert_eq(private.ops_alarm_summary('2026-11-01 10:00+09')->>'neglected', '0', 'nothing neglected right after creation');
 end $$;
+
+-- ── 6. 멈춘 서비스(stops)와 할 일(todos) ─────────────────────────────────────────────────────
+do $$
+declare s jsonb; u text := 'https://github.com/MINHOYEOM/grm-api-intake/issues/'; t0 timestamptz := '2026-12-01 09:00+09';
+begin
+  update public.ops_alarm set issue_state = 'closed';
+  perform public.ops_alarm_upsert(51, '로그인', u || 51, 'open', array['automation-failure','stop:login','stop:search'], 'dev', t0);
+  perform public.ops_alarm_upsert(52, '수집 1', u || 52, 'open', array['stop:intake'], 'infra', t0 + interval '1 day');
+  perform public.ops_alarm_upsert(53, '수집 2', u || 53, 'open', array['stop:intake'], 'infra', t0 + interval '2 days');
+  perform public.ops_alarm_upsert(54, '할 일 옛것', u || 54, 'open', array['reconciliation'], 'infra', t0);
+  perform public.ops_alarm_upsert(55, '할 일 새것', u || 55, 'open', array['reconciliation'], 'infra', t0 + interval '5 days');
+  perform public.ops_alarm_upsert(56, '끝낸 할 일', u || 56, 'open', array['reconciliation'], 'infra', t0);
+  update public.ops_task set lane = 'done', done_at = now() where result_url in (u || 56, u || 52);
+  update public.ops_task set lane = 'doing', updated_at = t0 + interval '3 days' where result_url = u || 51;
+  s := private.ops_alarm_summary(t0 + interval '6 days');
+  -- 영역마다 한 줄, 수집은 두 이슈 중 오래된 것. 사람이 업무를 끝냈어도 이슈가 열려 있으면 남는다.
+  perform pg_temp.assert_eq((select string_agg(x->>'area', ',' order by x->>'area') from jsonb_array_elements(s->'stops') x), 'intake,login,search', 'one line per stopped service');
+  perform pg_temp.assert_eq((select x->>'url' from jsonb_array_elements(s->'stops') x where x->>'area' = 'intake'), u || 52, 'oldest issue of the area, even if task is done');
+  perform pg_temp.assert_true((select (x->>'since')::timestamptz = t0 and (x->>'working')::boolean and x->>'team' = '개발팀'
+                                 from jsonb_array_elements(s->'stops') x where x->>'area' = 'login'), 'since survives a lane move, team name, working');
+  perform pg_temp.assert_eq((select string_agg(x->>'title', ',') from jsonb_array_elements(s->'todos') x), '할 일 옛것,할 일 새것', 'todos: no stops, no done, oldest first');
+  perform pg_temp.assert_eq(s->>'todo_count', '2', 'todo_count');
+  perform pg_temp.assert_eq(s->'todos'->0->>'days', '6', 'todo days');
+  perform public.ops_alarm_upsert(51, '로그인', u || 51, 'closed', array['automation-failure'], 'dev', t0 + interval '7 days');
+  perform pg_temp.assert_eq((select string_agg(x->>'area', ',') from jsonb_array_elements(private.ops_alarm_summary(now())->'stops') x), 'intake', 'closed issue leaves the band');
+end $$;
+
+-- 이미 생긴 중복 업무 정리: 옛 판이 만든 업무만 완료되고 원래 업무는 그대로다. 두 번 실행해도 같다.
+insert into public.ops_task (team_id, title, lane, reason, created_kind) select id, '방치 경보: 옛 판', 'inbox', 'fix', 'secretary' from public.ops_team where slug = 'situation-room';
+update public.ops_alarm set neglect_task_id = (select id from public.ops_task where title = '방치 경보: 옛 판') where issue_number = 54;
+\ir ../../web/migrations/222_ops_alarm_stops.sql
+\ir ../../web/migrations/222_ops_alarm_stops.sql
+select pg_temp.assert_eq((select lane from public.ops_task where title = '방치 경보: 옛 판'), 'done', 'old duplicate finished');
+select pg_temp.assert_eq((select lane from public.ops_task where title = '할 일 옛것'), 'inbox', 'original task untouched');
 
 -- 관리자 아님 -> 42501
 set local role authenticated;

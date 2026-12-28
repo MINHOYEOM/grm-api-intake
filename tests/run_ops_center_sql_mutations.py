@@ -18,6 +18,7 @@ M126 = ROOT / "web/migrations/126_ops_task_create.sql"
 M127 = ROOT / "web/migrations/127_ops_center_seed_planning.sql"
 M128 = ROOT / "web/migrations/128_ops_measure.sql"
 M131 = ROOT / "web/migrations/131_ops_alarm_tasks.sql"
+M222 = ROOT / "web/migrations/222_ops_alarm_stops.sql"
 DB = "ops_center_test"
 SQL_HOME = "tests/sql/ops_center.sql"
 SQL_DECIDE = "tests/sql/ops_center_decide.sql"
@@ -277,9 +278,19 @@ MUTATIONS_ALARM = [
     ("neglect 2 days", M131,
      "and p_now - t.updated_at > interval '3 days'", "and p_now - t.updated_at > interval '2 days'"),
     ("neglect ignores lane", M131, "     and t.lane = 'inbox'\n", ""),
-    ("neglect never marked flagged", M131,
-     "update public.ops_alarm set neglect_task_id = v_id, neglect_flagged_at = p_now, updated_at = p_now",
-     "update public.ops_alarm set neglect_task_id = v_id, updated_at = p_now"),
+    ("neglect never marked flagged", M222, "set neglect_flagged_at = p_now, updated_at = p_now", "set updated_at = p_now"),
+    ("scan returns wrong task", M222, "'task_id', r.task_id));", "'task_id', null));"),
+    ("stops lost when task done", M222, "     where l like 'stop:%'\n     order by", "     where l like 'stop:%' and a.lane <> 'done'\n     order by"),
+    ("newest issue wins", M222, "order by area, a.since, a.issue_number", "order by area, a.since desc, a.issue_number"),
+    ("one line per issue", M222, "select distinct on (area) substr", "select distinct on (area, a.issue_number) substr"),
+    ("closed issues stay in the band", M222, "     where al.issue_state = 'open'\n", ""),
+    ("since moves with the lane", M222, "case when t.lane = 'inbox' then t.updated_at else al.created_at end", "t.updated_at"),
+    ("stops repeated in todos", M222, " and not exists (select 1 from unnest(a.labels) l where l like 'stop:%')", ""),
+    ("done tasks in todos", M222, "select * from a where lane <> 'done' and", "select * from a where true and"),
+    ("old duplicates left open", M222, "where neglect_task_id is not null);", "where false);"),
+    ("cleanup finishes everything", M222, "where lane <> 'done' and id in (select neglect_task_id from public.ops_alarm where neglect_task_id is not null);", "where lane <> 'done';"),
+    ("members call summary", M222, "revoke all on function private.ops_alarm_summary(timestamptz) from public, anon, authenticated;",
+     "grant execute on function private.ops_alarm_summary(timestamptz) to authenticated;"),
     ("closed issue not completed", M131,
      "set lane = 'done', done_at = coalesce(done_at, p_now), updated_at = p_now\n     where id = v_task.id and lane <> 'done';",
      "set updated_at = p_now\n     where id = v_task.id and lane <> 'done';"),
@@ -317,6 +328,7 @@ def main() -> None:
     originals = {p: p.read_text(encoding="utf-8") for p in (M122, M123, M125, M126, M127)}
     originals[M128] = M128.read_text(encoding="utf-8")
     originals[M131] = M131.read_text(encoding="utf-8")
+    originals[M222] = M222.read_text(encoding="utf-8")
     plan = [(SQL_HOME, MUTATIONS), (SQL_DECIDE, MUTATIONS_DECIDE), (SQL_TASK, MUTATIONS_TASK), (SQL_PLAN, MUTATIONS_PLAN),
             (SQL_MEASURE, MUTATIONS_MEASURE), (SQL_ALARM, MUTATIONS_ALARM)]
     try:

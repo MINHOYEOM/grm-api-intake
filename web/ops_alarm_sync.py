@@ -2,7 +2,8 @@
 """경보 이슈 -> 운영 센터 업무 (131). grm-ops-alarm.yml 이 부른다.
 
 자동 감시가 GitHub 이슈로 경보를 열어도 처리하는 사람이 없었다. 경보 라벨이 붙은 이슈 1건을 담당 팀의 업무(ops_task) 1건으로
-만들고, 이슈가 닫히면 완료, 다시 열리면 되살리며, 3일 넘게 지시함에서 안 움직이면 종합상황실에 '방치 경보' 업무를 올린다.
+만들고, 이슈가 닫히면 완료, 다시 열리면 되살린다. 3일 넘게 지시함에서 안 움직이면 이슈에 댓글을 한 번 단다(업무를 새로 만들지 않는다 · 222).
+서비스가 멈춘 알림에는 'stop:<영역>' 을 붙여 보낸다 -> 운영 센터 첫 화면의 빨간 띠는 이것만 보여준다. 나머지는 할 일이다.
 
 모드(--mode):
   event    issues 이벤트 한 건(GITHUB_EVENT_PATH) -> 업무 upsert.
@@ -18,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from typing import Any
@@ -36,6 +38,12 @@ LABEL_TEAM: tuple[tuple[str, str], ...] = (
     ("growth-weekly", "growth"),
     ("findings-backlog", "translation"),
     ("findings-review-queue", "quality"),
+    ("findings-detail-pending", "translation"),
+    ("findings-detail-stale", "translation"),
+    ("findings-docs", "quality"),
+    ("monthly-topics", "quality"),
+    ("newsletter-send-failed", "brief"),
+    ("newsletter-rehearsal", "brief"),
     ("taxonomy-drift", "quality"),
     ("classification-audit", "quality"),
     ("findings-facets", "quality"),
@@ -60,6 +68,58 @@ FALLBACK_TEAM = "situation-room"
 NEGLECT_MARK = "<!-- ops-alarm-neglect -->"
 TITLE_MAX = 120
 
+# ── 멈춘 서비스 ─────────────────────────────────────────────────────────────
+# 영역 -> (볼 팀, 화면 문장). 화면(web/assets/admin-ops.js STOP_TEXT)과 같은 문장이다(tests/test_ops_alarm.py 가 대조).
+STOPS: dict[str, tuple[str, str]] = {
+    "site": ("dev", "사이트 일부 화면이 열리지 않습니다"),
+    "search": ("dev", "지적사항 검색이 되지 않거나 너무 느립니다"),
+    "login": ("dev", "회원이 로그인하지 못합니다"),
+    "mail": ("brief", "뉴스레터 발송이 끝나지 않았습니다"),
+    "intake": ("infra", "매일 하는 자료 수집이 실패했습니다"),
+}
+PLAIN_FALLBACK = "자동으로 도는 작업에 확인할 문제가 있습니다"
+PROBE_TITLE = "사이트 합성 점검 실패"
+STOP_MARK = re.compile(r"<!-- grm-stop:([a-z ]*)-->")   # site_probe.py 의 stop_areas 를 grm-site-probe.yml 이 이슈 본문에 적는다
+
+# ── 할 일 문장 ──────────────────────────────────────────────────────────────
+# (라벨과 같거나 제목에 들어 있는 말, 화면 문장). 위에서 처음 맞는 것을 쓴다. 없으면 이슈 제목에서
+# [머리표]만 떼고, 그래도 작업 이름 같은 영문이 남으면 PLAIN_FALLBACK 을 쓴다.
+PLAIN: tuple[tuple[str, str], ...] = (
+    (PROBE_TITLE, "사이트 점검에서 고칠 것이 나왔습니다"),
+    ("HC 실사 주간 재수집 실패", "캐나다 실사 자료를 새로 받지 못하고 있습니다"),
+    ("예약 지각 보완기", "정해진 시각에 돌지 않은 작업이 있습니다"),
+    ("조항 원문 개정 감시", "규정 원문이 바뀌었는지 일부 확인하지 못했습니다"),
+    ("배치 PR 방치", "자동으로 만든 번역·퀴즈 변경이 반영되지 못하고 있습니다"),
+    ("DB 백업 실패", "주간 자료 백업이 실패했습니다"),
+    ("site-errors", "어제 사이트 오류가 평소보다 많았습니다"),
+    ("grm-publish-watchdog", "주간 브리프가 제때 준비되지 않았습니다"),
+    ("grm-fda-coverage", "브리프에 실을 FDA 자료 일부에 본문이 없습니다"),
+    ("GRM Intake 운영 경고", "매일 수집에서 확인할 문제가 있습니다"),
+    ("newsletter-rehearsal", "월요일 뉴스레터의 발송 연습이 실패했습니다"),
+    ("quiz-freshness", "이번 주 퀴즈가 만들어지지 않았습니다"),
+    ("completeness-daily", "수집하지 못한 자료가 있어 사람이 확인해야 합니다"),
+    ("content-completeness", "저장한 자료 일부가 잘렸거나 비어 있습니다"),
+    ("findings-review-queue", "사람이 확인할 지적사항이 기한을 넘겼습니다"),
+    ("findings-detail-pending", "FDA 실사 지적 일부의 상세 번역이 비어 있습니다"),
+    ("findings-detail-stale", "FDA 실사 지적 일부의 번역을 다시 해야 합니다"),
+    ("findings-backlog", "지적사항 번역에 확인할 문제가 있습니다"),
+    ("reconcile-staleness", "수집한 자료를 원본과 맞춰 보는 일이 늦어지고 있습니다"),
+    ("reconcile-monitor", "수집한 자료를 원본과 맞춰 보지 못했습니다"),
+    ("reconciliation", "수집한 자료 수가 원본과 맞지 않습니다"),
+    ("db-size-health", "자료 저장 공간을 확인해야 합니다"),
+    ("db-io-health", "자료 저장소 상태를 확인해야 합니다"),
+    ("keepalive", "자료 저장소가 응답하지 않은 적이 있습니다"),
+    ("findings-search-cache-", "지적사항 검색이 느려질 수 있습니다"),
+    ("taxonomy-drift", "지적사항 분류를 다시 맞춰야 합니다"),
+    ("classification-audit", "지적사항 분류를 점검하지 못했습니다"),
+    ("findings-facets", "지적사항 검색 조건 목록이 갱신되지 않았습니다"),
+    ("findings-docs", "지적사항 문서 페이지가 갱신되지 않았습니다"),
+    ("monthly-topics", "월간 주제 모음이 갱신되지 않았습니다"),
+    ("source-verify", "발행한 브리프에 원문보다 적게 실린 내용이 있습니다"),
+    ("growth-weekly", "주간 성장 보고가 나가지 않았습니다"),
+    ("grm-findings", "지적사항 수집·번역 작업이 실패했습니다"),
+)
+
 
 def is_alarm(labels: list[str]) -> bool:
     known = {k for k, _ in LABEL_TEAM}
@@ -78,17 +138,45 @@ def team_for(labels: list[str]) -> str:
     return FALLBACK_TEAM
 
 
+def stop_areas(iss: dict[str, Any]) -> list[str]:
+    """이 이슈가 알리는 '지금 멈춘 서비스' 영역. 없으면 빈 목록 = 할 일. 자동 감시가 붙이는 라벨이 있어야 한다."""
+    have = set(iss["labels"])
+    out: set[str] = set()
+    if have & {"newsletter-send-failed", "newsletter-freshness"}:
+        out.add("mail")
+    if {"grm-intake", "automation-failure"} <= have:
+        out.add("intake")
+    if iss["title"] == PROBE_TITLE and "automation-failure" in have:
+        m = STOP_MARK.search(iss["body"])
+        out |= set(m[1].split()) if m else set()
+    return [a for a in STOPS if a in out]
+
+
+def plain_title(iss: dict[str, Any]) -> str:
+    """운영 센터에 보이는 한 줄: 지금 무엇이 안 되는가."""
+    stops = stop_areas(iss)
+    if stops:
+        return " · ".join(STOPS[a][1] for a in stops)[:TITLE_MAX]
+    for needle, sentence in PLAIN:
+        if needle in iss["title"] or any(l.startswith(needle) for l in iss["labels"]):
+            return sentence
+    rest = re.sub(r"^(\[[^\]]*\]\s*)+", "", iss["title"]).strip()[:TITLE_MAX]
+    return rest if rest and not re.search(r"[A-Za-z]{2}", rest) else PLAIN_FALLBACK
+
+
 def issue_view(raw: dict[str, Any]) -> dict[str, Any]:
     """GitHub 이슈 JSON(API·이벤트 공통) -> 우리가 쓰는 필드."""
     labels = sorted(str(l.get("name") if isinstance(l, dict) else l) for l in raw.get("labels") or [])
     return {"number": int(raw["number"]), "title": str(raw.get("title") or "")[:TITLE_MAX * 2],
             "url": str(raw.get("html_url") or ""), "state": "closed" if raw.get("state") == "closed" else "open",
-            "labels": labels, "is_pr": "pull_request" in raw}
+            "labels": labels, "is_pr": "pull_request" in raw, "body": str(raw.get("body") or "")}
 
 
 def rpc_args(iss: dict[str, Any]) -> dict[str, Any]:
-    return {"p_issue": iss["number"], "p_title": iss["title"], "p_url": iss["url"], "p_state": iss["state"],
-            "p_labels": iss["labels"], "p_team": team_for(iss["labels"])}
+    stops = stop_areas(iss)
+    return {"p_issue": iss["number"], "p_title": plain_title(iss), "p_url": iss["url"], "p_state": iss["state"],
+            "p_labels": [l for l in iss["labels"] if not l.startswith("stop:")] + [f"stop:{a}" for a in stops],
+            "p_team": STOPS[stops[0]][0] if stops else team_for(iss["labels"])}
 
 
 def plan_sync(open_issues: list[dict[str, Any]], linked_open: set[int]) -> dict[str, list[int]]:
@@ -143,9 +231,8 @@ class Rest:
         return {int(x["issue_number"]) for x in r.json()}
 
 
-def neglect_comment(days: int, team: str) -> str:
-    return (f"{NEGLECT_MARK}\n이 경보는 운영 센터 업무(담당: {team})로 등록된 뒤 {days}일째 지시함에서 움직이지 않았습니다. "
-            "종합상황실에 '방치 경보' 업무를 올렸습니다. 담당을 정하거나 이슈를 처리해 주세요.")
+def neglect_comment(days: int) -> str:
+    return f"{NEGLECT_MARK}\n이 알림은 운영 센터 할 일에 {days}일째 그대로 남아 있습니다. 담당을 정하거나 이슈를 처리해 주세요."
 
 
 def comment(repo: str, number: int, body: str) -> None:
@@ -175,10 +262,10 @@ def run_neglect(repo: str, rest: "Rest | None", log: list[str]) -> None:
     except Exception as exc:
         log.append(f"::warning::방치 감시 실패 {type(exc).__name__}")
         return
-    log.append(f"방치 경보 새로 올림 {len(flagged)}건")
+    log.append(f"오래 남은 알림 새로 표시 {len(flagged)}건")
     for f in flagged:
         try:
-            comment(repo, int(f["issue"]), neglect_comment(int(f["days"]), str(f["team"])))
+            comment(repo, int(f["issue"]), neglect_comment(int(f["days"])))
         except Exception as exc:
             log.append(f"::warning::#{f.get('issue')} 방치 댓글 실패 {type(exc).__name__}")
 

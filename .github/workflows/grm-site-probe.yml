@@ -79,9 +79,11 @@ jobs:
             const title = '사이트 합성 점검 실패';
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
 
+            let stops = [];
             let failLines = ['(probe_report.json 을 읽지 못함 — Actions 로그 참조)'];
             try {
               const report = JSON.parse(fs.readFileSync('probe_report.json', 'utf8'));
+              stops = report.stop_areas || [];
               const failing = (report.checks || []).filter((c) => c.status === 'fail');
               if (failing.length > 0) {
                 failLines = failing.map(
@@ -101,6 +103,8 @@ jobs:
               '',
               '확인 순서: ① Cloudflare Pages 배포 상태 ② Supabase 프로젝트 상태(일시정지?) '
                 + '③ RPC 지연은 079/068 마이그레이션 이력 참조.',
+              '',
+              `<!-- grm-stop: ${stops.join(' ')} -->`,   // 운영 센터 빨간 띠(web/ops_alarm_sync.py)
             ].join('\n');
 
             const { data: open } = await github.rest.issues.listForRepo({
@@ -113,6 +117,8 @@ jobs:
               });
               return;
             }
+            // 멈춘 영역은 날마다 바뀔 수 있어 본문은 늘 최신으로 둔다(댓글은 20시간에 한 번).
+            await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
             const { data: comments } = await github.rest.issues.listComments({
               owner, repo, issue_number: existing.number, per_page: 100,
             });

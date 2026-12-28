@@ -4329,7 +4329,7 @@ class WebTrendsRenderTest(unittest.TestCase):
 
     def test_year_trend_caveat_note_present(self):
         # [존 재편] 연도별 공개량은 '데이터 현황' 면으로 옮겼다(수집량이지 트렌드가 아니다).
-        self.assertIn("소스마다 거슬러 올라간 범위가 다르기 때문", self.coverage)
+        self.assertIn("자료마다 거슬러 올라간 범위가 다르기 때문", self.coverage)
         self.assertIn("하한치", self.coverage)
         # ★[롤링 표현 금지 2026-08-12] 처음엔 "캐나다 실사는 최근 5년치만"이라고 썼는데,
         # 실제 백필 시작점은 collect_hc_inspection_backfill.DEFAULT_FROM_DATE = 2021-01-01

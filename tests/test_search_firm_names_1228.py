@@ -134,11 +134,21 @@ class ScreenTests(unittest.TestCase):
         words = {"schema": "grm-search-synonyms/v1", "groups": [], "soft": []}
         r = self.go("동아재약", words=words)["end"]   # 앞이름이 그대로고 뒷말만 틀렸다 — 글까지 보이되 무엇으로 찾았는지 적는다
         self.assertTrue(r["best"].startswith("비슷한 이름의 업체"), r["best"])
-        self.assertIn("‘동아제약’(으)로 찾았습니다", r["note"])
+        self.assertIn("‘동아제약’(으)로 찾았습니다", r["fix"])
         self.assertEqual(r["hits"], 2)
         r = self.go("동마제약", words=words)["end"]   # 앞이름이 틀렸어도 비슷한 업체가 하나뿐이면 글까지
-        self.assertIn("‘동마제약’ 결과가 없어 ‘동아제약’(으)로 찾았습니다", r["note"])
-        self.assertEqual(r["hits"], 2)
+        self.assertIn("‘동마제약’ 결과가 없어 ‘동아제약’(으)로 찾았습니다", r["fix"])
+        self.assertEqual((r["hits"], r["note"]), (2, ""))
+
+    def test_corrected_name_is_said_right_under_the_search_box(self) -> None:
+        """고쳐 찾았다는 말은 검색창 바로 아래, 업체 칸 위. 고치지 않았으면 비어 있다."""
+        words = {"schema": "grm-search-synonyms/v1", "groups": [], "soft": []}
+        page = (ROOT / "web/templates/search.html").read_text(encoding="utf-8")
+        at = [page.index(x) for x in ('class="sr-form"', 'id="sr-fix"', 'id="sr-best"', 'id="sr-hits"', 'id="sr-note"')]
+        self.assertEqual(at, sorted(at))
+        en = self.go("동마제약", "en", words=words)["end"]
+        self.assertEqual((en["fix"], en["note"]), ("No results for ‘동마제약’ — showing results for ‘동아제약’.", ""))
+        self.assertEqual(self.go("동아")["end"]["fix"], "")
 
     def test_two_similar_names_leave_no_loading_bars(self) -> None:
         """비슷한 업체가 둘이면 고르게 두고, 기다리는 동안 그린 회색 막대는 남기지 않는다."""
@@ -156,7 +166,7 @@ class ScreenTests(unittest.TestCase):
         words = {"schema": "grm-search-synonyms/v1", "groups": [], "soft": []}
         r = self.go("동마제약", words=words, cert={"items": [{"certs": 1, "firm_key": "동마제약(주)", "firm_name": "동마제약(주)"}]})["end"]
         self.assertIn("동마제약(주)", r["best"])
-        self.assertNotIn("동아제약", r["best"] + r["note"])
+        self.assertNotIn("동아제약", r["best"] + r["fix"] + r["note"])
         # 적합판정 목록을 묻지 못했으면 진짜 업체일 수 있다 — 이름만 후보로 두고 글로 잇지 않는다.
         for bad in ({"certStatus": 500}, {"cert": {"message": "x"}}):
             r = self.go("동마제약", words=words, **bad)["end"]

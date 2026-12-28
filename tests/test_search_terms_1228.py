@@ -101,7 +101,7 @@ class TermSearchTests(unittest.TestCase):
     def test_never_ends_at_zero_when_a_word_is_known(self) -> None:
         r = self.go("장갑 냉장고")["end"]
         self.assertEqual(r["head"], "지적 문장 2건")
-        self.assertIn("‘장갑 냉장고’ 결과가 없어 ‘장갑’(으)로 찾았습니다.", r["note"])
+        self.assertIn("‘장갑 냉장고’ 결과가 없어 ‘장갑’(으)로 찾았습니다.", r["fix"])
 
     def test_agency_word_and_clause(self) -> None:
         self.assertEqual(self.head("식약처 안정성시험"), "지적 문장 1건")
@@ -112,7 +112,7 @@ class TermSearchTests(unittest.TestCase):
             self.assertEqual(self.head(q), "지적 문장 1건", q)
         r = self.go("21 CFR 211.192(a)")["end"]   # 항이 없는 조 — 조 번호로 찾고 그렇게 적는다
         self.assertEqual(r["head"], "지적 문장 1건")
-        self.assertIn("‘211.192’(으)로 찾았습니다.", r["note"])
+        self.assertIn("‘211.192’(으)로 찾았습니다.", r["fix"])
         # 별표 1 은 별표 1의2·별표 12 가 아니다. 붙여 써도 같다.
         rows = [["a%d" % i, "MFDS", "2026-01-0%d" % i, t, t, []] for i, t in enumerate(
             ("[별표 1] 6.4 세척", "(별표 1 제2.1호)", "[별표1] 7.1 시험", "[별표 1의2] 8.1", "[별표 12] 3"), 1)]

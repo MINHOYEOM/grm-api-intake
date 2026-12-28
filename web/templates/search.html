@@ -42,6 +42,8 @@
   .sr-prog i{animation:none;width:100%;opacity:.55}
   .sr-sk span{animation:none}
 }
+.sr-fix{margin:-6px 0 14px;color:var(--body);font-size:14px;line-height:1.6;word-break:keep-all}
+.sr-fix[hidden]{display:none}
 .sr-best{border:1px solid var(--line-2);background:var(--soft);border-radius:var(--rad);padding:18px 22px;margin:0 0 28px;display:flex;flex-direction:column;gap:6px}
 .sr-best[hidden]{display:none}
 .sr-kind{font-size:12.5px;color:var(--muted)}
@@ -130,6 +132,7 @@
       <button type="submit" id="sr-go">{{ _("검색") }}</button>
     </form>
     <div class="sr-prog" id="sr-prog" aria-hidden="true"><i></i></div>
+    <p class="sr-fix" id="sr-fix" role="status" hidden></p>
     <div class="sr-best" id="sr-best" hidden></div>
     <div class="sr-bar" id="sr-bar" hidden>
       <div class="sr-tabs" id="sr-f-agency" role="tablist" aria-label="{{ _('기관') }}"></div>

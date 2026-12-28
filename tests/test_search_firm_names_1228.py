@@ -76,7 +76,7 @@ class ReadFirmsTests(unittest.TestCase):
         self.assertEqual(sorted(en[:2]), ["(주)휴온스", "Huons Co., Ltd."])
 
     def test_foreign_names(self) -> None:
-        pf, sun, reddy = self.read("화이자", "Sun Pharma", "Dr. Reddys")
+        pf, sun, reddy = self.read("화이자", "Sun Pharma", "Dr Reddys")
         self.assertEqual(pf, ["Pfizer Inc.", "|", "Hospira Inc. A Pfizer Company"])
         self.assertEqual(sun, ["|", "Sun Pharmaceutical Industries Limited"], "Hisun 은 Sun 이 아니다")
         self.assertEqual(reddy, ["|", "Dr. Reddy&#039;s Laboratories Ltd."])

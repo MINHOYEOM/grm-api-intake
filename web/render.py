@@ -449,14 +449,37 @@ def _detail_for_lang(detail: "dict[str, Any] | None", lang: str,
     return None if detail_is_korean(out) else out
 
 
-def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO) -> str:
+def _count_conflict(card: dict[str, Any]) -> bool:
+    """맨 위 지적 건수가 같은 카드의 다른 칸과 어긋나는가."""
+    known = card.get("_count_conflict")
+    return known if isinstance(known, bool) else bool(_cw.finding_total_problems(card))
+
+
+def _deep_count(card: dict[str, Any], tr: Translator = _KO) -> str:
+    """상세 분석 머리의 건수 — **원문** 지적 건수다. 모르면 "".
+
+    2026-12-28: 설명 칸 수를 세어 '위반 N건' 이라 적었다(관찰 5건인 483 이 '위반 4건', 위반 3건인
+    경고서한이 '위반 6건'). 한 칸이 지적 둘을 묶거나 한 지적을 두 칸으로 나누므로 칸 수는 건수가 아니다.
+    상세가 전체의 일부만 다루면 'N건 중 M건'. 이 블록은 한국어 화면에만 있다(영어 카드엔 해설층 없음)."""
+    total = _cw.source_total(card)
+    kv = (card.get("deep_analysis") or {}).get("key_violations")
+    if not total or not isinstance(kv, list) or not kv:
+        return ""
+    is_483 = (card.get("deterministic_detail") or {}).get("type") == "fda_483_observations"
+    label = tr("Observation {n}건", n=total) if is_483 else tr("위반 {n}건", n=total)
+    per_row = [_cw.finding_refs(v) for v in kv]
+    covered = set().union(*per_row)
+    if all(per_row) and len(covered) < total and lang_is_ko(tr):
+        return f"{label} 중 {len(covered)}건"
+    return label
+
+
+def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO, count: str = "") -> str:
     """분석층(deep) 접힘 summary 에 붙는 내용 힌트 — 펼치기 전에 무엇이 들었는지 스캔용.
     유형별 ②섹션명으로 구분: admin=처분근거(disposition_basis)·483=실사의미
     (inspectional_significance)·WL=대응조치(기본). 결정론(값 재생성 0)."""
     if not isinstance(da, dict):
         return ""
-    kv = da.get("key_violations")
-    n = len(kv) if isinstance(kv, list) else 0
     # [2026-11-16 브리프 품질 ①] 483 은 ②·④ 칸을 비울 수 있다 — 빈 칸은 화면에서 숨기므로 힌트에도
     # 넣지 않는다. 네 칸이 다 찬 카드(WL·admin·종전 483)는 종전 문자열 그대로다.
     if da.get("disposition_basis"):
@@ -467,7 +490,7 @@ def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO) -> str:
         mid = tr("대응조치")
     risk = tr("행정리스크") if (str(da.get("administrative_risks") or "").strip()
                               or "inspectional_significance" not in da) else ""
-    parts = ([tr("위반 {n}건", n=n)] if n else []) + [x for x in (mid, risk) if x]
+    parts = ([count] if count else []) + [x for x in (mid, risk) if x]
     return " · ".join(parts)
 
 
@@ -957,9 +980,10 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
     chips: list[dict[str, Any]] = []
+    conflict = _count_conflict(card)   # 다른 칸과 어긋난 건수는 화면에 쓰지 않는다
     for c in blk.get("counts") or []:
         sev, n = c.get("sev"), c.get("n")
-        if not isinstance(n, int) or n <= 0:
+        if not isinstance(n, int) or n <= 0 or (conflict and sev in ("observation", "violation")):
             continue
         if sev == "observation":
             chips.append({"text": tr("Observation {n}건", n=n), "cls": "obs"})
@@ -1119,7 +1143,7 @@ def _finding_tag(card: dict[str, Any], tr: Translator,
     """실사 결과 카드의 지적 건수 꼬리표. 셀 수 없으면 ""."""
     if _cw.is_no_finding_inspection(card):
         return tr("지적 없음")
-    n = _cw.finding_count(card)
+    n = None if _count_conflict(card) else _cw.finding_count(card)
     if card.get("type_tag") == "483" and n:
         return tr("Observation {n}건", n=n)
     if card.get("card_type") == "Warning Letter" and n:
@@ -1180,7 +1204,9 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
     # [다국어 5단계] 서사 다섯은 언어에 따라 **다른 출력**을 쓴다(번역이 아니라 같은
     # 요약의 다른 언어판 — 설계 문서 §4). 영어 슬롯이 없으면 한국어 그대로다.
     hook_line = _valid_hook_line(card, lang)
+    conflict = _count_conflict(card)          # 영문 글을 덮기 전 카드로 판정한다(두 언어 같은 결과)
     card = _card_with_english_narrative(card, lang)
+    card = {**card, "_count_conflict": conflict}
     quotes_in = card.get("quotes") or []
     multi = len(quotes_in) > 1
     any_trans = any(q.get("translation") for q in quotes_in)  # null·"" 둘 다 falsy
@@ -1437,7 +1463,8 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
         "detail_omitted_ko": (lang != DEFAULT_LANG and detail is not None
                               and _detail_for_lang(detail, lang, tr) is None),
         # [소스확장 2026-07-02 · UI 보강] 접힘 미리보기 태그(결정론 파생 — 사실 재작성 0).
-        "deep_preview": _deep_preview(card.get("deep_analysis"), tr),
+        "deep_preview": _deep_preview(card.get("deep_analysis"), tr, _deep_count(card, tr)),
+        "count_conflict": conflict,
         "detail_preview": _detail_preview(card.get("deterministic_detail"), tr),
         "sources": sources,
         # [S-06] 빈 문자열/0 이 기본값 — card.html 은 `{% if card.doc_href %}` 로만 연다
@@ -13287,6 +13314,26 @@ def validate_whopir_ko(cards_or_briefs: list[dict[str, Any]]) -> list[str]:
     return violations
 
 
+# 이 호부터 막는다 — 앞 호의 어긋남은 정정 PR 이 따로 고친다(소급하면 배포가 전부 멈춘다).
+FINDING_TOTAL_GATE_FROM = "2026-12-28"
+
+
+class FindingTotalValidationError(RuntimeError):
+    """맨 위 지적 건수가 같은 카드의 다른 칸과 어긋난다."""
+
+
+def validate_finding_totals(briefs: list[dict[str, Any]]) -> list[str]:
+    """483·경고서한 맨 위 건수 ↔ 본문 번호·요약 건수(판정은 card_weight 하나)."""
+    out: list[str] = []
+    for b in briefs:
+        date = str((b.get("brief") or {}).get("publish_date") or "")
+        if date < FINDING_TOTAL_GATE_FROM:
+            continue
+        for c in b.get("cards") or []:
+            out += [f"{date} / card {c.get('id')} / {p}" for p in _cw.finding_total_problems(c)]
+    return out
+
+
 def _validate_briefs_or_raise(data_dir: Path) -> None:
     """main() 전용 fail-closed 게이트 호출부. 실제 배포 대상(`--data`) 브리프를 로드해
     검증하고, 위반이 하나라도 있으면 즉시 raise(빌드 전체 실패 → CI red)."""
@@ -13309,6 +13356,10 @@ def _validate_briefs_or_raise(data_dir: Path) -> None:
             "WHOPIR 상세 국문 병기 게이트 위반 — 발행 차단(brief file / card id / "
             "field / fail code):\n" + "\n".join(f"  · {v}" for v in whopir_missing)
         )
+    totals = validate_finding_totals(briefs)
+    if totals:
+        raise FindingTotalValidationError(
+            "지적 건수 게이트 위반 — 발행 차단(발행일 / card id / 사유):\n" + "\n".join(f"  · {v}" for v in totals))
     # [다국어 5단계] 영문 서사가 없는 수치를 말하면 발행을 막는다(생성 경로 하나 = 게이트 하나).
     en_invented = validate_brief_en_facts(briefs)
     if en_invented:

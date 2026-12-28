@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T11:24:37Z",
+ "generated_at": "2026-12-28T11:28:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52283576439,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T11:16:32Z",
-    "updatedAt": "2026-12-28T11:20:55Z",
+    "updatedAt": "2026-12-28T11:28:07Z",
     "headBranch": "main",
     "displayTitle": "feat(glossary): ICH 문서가 출처인 용어의 출처 줄에 © ICH 표시 (#2815)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52283576439"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52285447816,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T11:28:08Z",
+    "updatedAt": "2026-12-28T11:28:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52285447816"
+   },
+   {
     "databaseId": 52283624247,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52276247929"
-   },
-   {
-    "databaseId": 52270277356,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T09:53:15Z",
-    "updatedAt": "2026-12-28T09:53:48Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52270277356"
    }
   ],
   "grm-findings-translate-apply.yml": [

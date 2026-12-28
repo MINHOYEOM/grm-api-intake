@@ -966,6 +966,7 @@ grm-api-intake/
    ├─ grm-similar-cache-sql-check.yml    # [유사 캐시] 197 갱신의 멈춤 조건(예산·느린 행·바쁨)과 198 계산이 옛 식과 같은 답을 내는지를 격리 PostgreSQL 에서 확인 — PR 경로 필터, 비밀값 없음. 갱신 대상 3,294건·한 바퀴 약 6.3일(회차당 13건, 2026-12-23 한 회차 기준. 197 주석의 2,034행·11일은 낡은 값)
    ├─ grm-ops-center-sql-check.yml       # [운영 센터] 122·123·124·127(시드)·125(결정 쓰기)·126(업무 지시)·128(자동 측정) 를 격리 PostgreSQL 에서 실행 + 뮤테이션 — PR 경로 필터, 비밀값 없음
    ├─ grm-intake-exclusion-sql-check.yml  # [제외 장부] 130 위에 214 를 격리 PostgreSQL 에서 실행(저장·보존·권한·되돌리기) — PR 경로 필터, 비밀값 없음
+   ├─ grm-mfds-signal-product-sql-check.yml # [회수·처분 연결] 222 위에 223 을 격리 PostgreSQL 에서 실행(저장·같은 성분·못 이은 까닭·권한·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-country-names-sql-check.yml  # [나라 이름표] 057 위에 215 를 격리 PostgreSQL 에서 실행(함수 번호·권한·표 재작성·잠금·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-rum-excess-sql-check.yml     # [방문 통계] 188 상태 위에 216 을 격리 PostgreSQL 에서 실행(겹침·합계 일치·권한·되돌리기) — PR 경로 필터, 비밀값·운영 DB 없음
    ├─ grm-search-term-sql-check.yml      # [검색어 모으기] 212 를 격리 PostgreSQL 에서 실행(거르기·상한·권한·보관·되돌리기) — PR 경로 필터, 비밀값 없음

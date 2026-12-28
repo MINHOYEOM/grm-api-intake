@@ -1475,6 +1475,144 @@ class TestContinuedTable(unittest.TestCase):
             self.assertEqual(self._withheld(data)[1], {"rows": 0, "tables": 0})
         self.assertEqual([len(k) for k in seen], [3, 3])
 
+    BAR = "█"
+
+    def _items_page(self, page, top, lines, *, head=True, side_bar=False, cells=True):
+        """요약 칸에 여러 글줄이 든 표 한 줄. 글줄 앞 두 칸 = 들여쓰기, █ = 거기서 끝까지 막대,
+        █(글) = 막대 아래에 글자가 남음."""
+        import fitz
+        font, xs, y = {"fontname": "korea", "fontsize": 8}, self.X, top
+        if head:
+            for c, text in enumerate(self.KO):
+                page.draw_rect(fitz.Rect(xs[c], y, xs[c + 1], y + 26), width=0.7)
+                page.insert_text((xs[c] + 3, y + 16), text, **font)
+            y += 26
+        bottom = y + 8 + 15 * len(lines)
+        for c, text in enumerate(["제조", "기타", "[별표 1] 6.2", "", "보완완료"] if cells else [""] * 5):
+            page.draw_rect(fitz.Rect(xs[c], y, xs[c + 1], bottom), width=0.7)
+            page.insert_text((xs[c] + 3, y + 16), text, **font)
+        for n, line in enumerate(lines):
+            base = y + 14 + 15 * n
+            shown, _, under = line.partition(self.BAR)
+            indent = 10 if shown[:2] == "  " else 0
+            x = xs[3] + 4 + indent
+            page.insert_text((x, base), shown.strip(), **font)
+            if self.BAR in line:
+                if shown.strip():
+                    x += 10 if shown.strip() == "-" else 90
+                page.insert_text((x + 4, base), under, **font)
+                page.draw_rect(fitz.Rect(x, base - 8, xs[4] - 6, base + 2),
+                               color=(0, 0, 0), fill=(0, 0, 0))
+        if side_bar:
+            page.draw_rect(fitz.Rect(xs[2] + 4, y + 20, xs[3] - 6, y + 30),
+                           color=(0, 0, 0), fill=(0, 0, 0))
+        return bottom
+
+    def _items(self, *lines, tail=(), **kw):
+        import fitz
+        doc = fitz.open()
+        self._items_page(doc.new_page(), 500, lines, **kw)
+        if tail:
+            page = doc.new_page()
+            y = self._items_page(page, 60, tail, head=False, cells=False)
+            for c, text in enumerate(self._row(3)):
+                page.draw_rect(fitz.Rect(self.X[c], y, self.X[c + 1], y + 26), width=0.7)
+                page.insert_text((self.X[c] + 3, y + 16), text, fontname="korea", fontsize=8)
+        count = {}
+        rows = g._extract_deficiency_table(doc.tobytes(), "doc", count)
+        doc.close()
+        return rows, count["rows"]
+
+    def test_whole_items_survive_when_other_items_are_hidden(self):
+        """식약처가 몇 항목만 통째로 가린 줄 — 남은 항목은 온전하니 싣고, 가린 수를 남긴다."""
+        cases = {
+            "가운데": (["- 첫째 항목을", "  마련할 것", "█", "  █", "- 셋째 항목을 정할 것"], 1),
+            "앞과 뒤": (["█", "- 둘째 항목을 정할 것", "█", "  █"], 2),
+            "잇달아": (["- 첫째 항목을 정할 것", "█", "█", "  █"], 2),
+            "항목 표시가 보임": (["- 첫째 항목을 정할 것", "- █", "  █", "- █"], 2),
+        }
+        for name, (lines, hidden) in cases.items():
+            with self.subTest(name):
+                rows, withheld = self._items(*lines)
+                self.assertEqual((len(rows), withheld), (1, 0))
+                self.assertEqual(rows[0]["hidden_items"], hidden)
+                self.assertIn("항목을 정할 것", rows[0]["summary"])
+
+    def test_row_is_dropped_when_any_condition_fails(self):
+        whole = "- 첫째 항목을 정할 것"
+        cases = {
+            "막대가 항목 첫머리에서 시작하지 않음": [whole, "- 둘째 항목은", "  █"],
+            "첫 글줄이 들여쓴 막대": ["  █", whole, "█"],
+            "막대와 같은 줄에 보이는 글": [whole, "- 앞말 █"],
+            "막대 다음 글이 새 항목이 아님": [whole, "█", "  뒷말을 정할 것"],
+            "막대 아래 글자가 남음": [whole, "█가려진 글자", "- 셋째 항목을 정할 것"],
+            "막대 아래 줄표가 남음": [whole, "█-", "- 셋째 항목을 정할 것"],
+            "항목 표시가 없음": ["첫째 항목을 정할 것", "█"],
+            "모두 가려짐": ["- █", "- █"],
+        }
+        for name, lines in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self._items(*lines), ([], 1))
+        with self.subTest("다른 칸에도 막대"):
+            self.assertEqual(self._items(whole, "█", side_bar=True), ([], 1))
+
+    def test_untouched_rows_carry_no_mark(self):
+        rows, withheld = self._items("- 첫째 항목을 정할 것", "- 둘째 항목을 정할 것")
+        self.assertEqual((len(rows), withheld), (1, 0))
+        self.assertNotIn("hidden_items", rows[0])
+
+    def test_partly_hidden_row_across_pages(self):
+        whole = "- 첫째 항목을 정할 것"
+        cases = {
+            "보이는 문장이 이어짐": ([whole, "█", "- 셋째 항목을"], ["  마련할 것"], 2, 0),
+            "가려진 채 끝나고 새 항목": ([whole, "█"], ["- 셋째 항목을 정할 것"], 2, 0),
+            "가려진 항목의 뒷말이 보임": ([whole, "█"], ["  뒷말을 정할 것"], 1, 1),
+            "뒷부분에 막대": ([whole, "█"], ["- 셋째 항목을 정할 것", "█"], 1, 1),
+        }
+        for name, (lines, tail, kept, dropped) in cases.items():
+            with self.subTest(name):
+                rows, withheld = self._items(*lines, tail=tail)
+                self.assertEqual((len(rows), withheld), (kept, dropped))
+                self.assertEqual(rows[-1]["summary"], "지적 3번 내용")
+                self.assertEqual(rows[0].get("hidden_items"), 1 if kept == 2 else None)
+
+    def test_partly_hidden_row_on_a_page_without_header(self):
+        import fitz
+        doc = fitz.open()
+        self._items_page(doc.new_page(), 500, ["- 첫째 항목을 정할 것"])
+        self._items_page(doc.new_page(), 60, ["- 둘째 항목을 정할 것", "█"], head=False)
+        rows = g._extract_deficiency_table(doc.tobytes(), "doc")
+        doc.close()
+        self.assertEqual([r.get("hidden_items") for r in rows], [None, 1])
+
+    def test_row_split_by_bar_edges_is_not_trusted(self):
+        import fitz
+        table = _StubTable([_StubRow([(x, 0, x + 9, 20) for x in (0, 10, 20, 30)]),
+                            _StubRow([None, None, None, (30, 20, 39, 40)])], (0, 0, 40, 40))
+        table.rows[0].bbox = (0, 0, 40, 20)
+        columns = ({"area": 0, "severity": 1, "legal_basis": 2, "summary": 3}, (0., 10., 20., 30., 40.))
+        with mock.patch.object(g, "_hidden_item_count", return_value=(1, False)):
+            def found(t):
+                return g._partly_hidden_rows(None, t, [0], [fitz.Rect(30, 2, 39, 12)], [],
+                                             (0., 10., 20.), columns)
+            self.assertEqual(found(table), {})
+            self.assertEqual(found(_StubTable(table.rows[:1], (0, 0, 40, 20))), {0: (1, False)})
+
+    def test_partly_hidden_rows_hold_the_summary_text(self):
+        rows = [{"area": "제조", "severity": "기타", "legal_basis": "제1호", "summary": "- 가", "followup": ""}]
+        text = "의약품 제조소 정기 실태조사 결과 지적(보완)사항 있음 품질경영 기타 [별표 1] 제1호 앞말"
+        for hidden in (0, 2):
+            marked = [{**rows[0], **({"hidden_items": hidden} if hidden else {})}]
+            with self.subTest(hidden), mock.patch.object(g, "_get_bytes", return_value=b"%PDF-1.7"), \
+                    mock.patch.object(g.time, "sleep"), \
+                    mock.patch.object(g, "_pdf_uncovered", return_value=(b"x", 0)), \
+                    mock.patch.object(g, "_extract_pdf_text", return_value=(text, "pdf-ok")), \
+                    mock.patch.object(g, "_extract_deficiency_excerpt", return_value="요약"), \
+                    mock.patch.object(g, "_parse_deficiency_table", return_value=(marked, "extracted")):
+                parsed = g._parse_attachment("doc")
+                self.assertEqual(parsed.deficiency_excerpt, "" if hidden else "요약")
+                self.assertEqual(g.attachment_payload_fields(parsed, False)["gmp_deficiencies"], marked)
+
     def test_withheld_count_reaches_the_payload_and_holds_the_summary(self):
         """줄을 모두 뺀 결과서가 끊긴 요약문으로 대신 실리지 않는다."""
         title = "의약품 제조소 정기 실태조사 결과"

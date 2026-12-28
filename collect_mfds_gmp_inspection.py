@@ -165,6 +165,10 @@ _CARRIED_EDGE_TOLERANCE_PT = 3.0
 _HEADER_SEARCH_MARGIN_PT = 30.0
 # 막대가 이만큼은 겹쳐야 그 줄에 닿은 것으로 본다(괘선 두께·반올림 오차 제외).
 _REDACTION_BAR_TOUCH_PT = 2.0
+# 요약 칸의 항목("- …할 것") 판정: 항목 표시, 같은 글줄로 볼 세로 차이, 첫머리로 볼 가로 차이.
+_ITEM_DASHES = "-–·∙•"
+_ITEM_LINE_GAP_PT = 5.0
+_ITEM_START_TOLERANCE_PT = 4.0
 _DEFICIENCY_SEVERITIES = frozenset(("중대", "중요", "기타"))
 # 적힌 총 건수와 원문에 보이는 지적 줄(공백을 모두 뺀 본문 기준) — `deficiency_row_gap`.
 _STATED_TOTAL_RE = re.compile(
@@ -787,7 +791,8 @@ def _normalize_deficiency_table(
     rows: list[list[str | None]],
     *,
     redacted_rows: frozenset[int] = frozenset(),
-) -> list[dict[str, str]]:
+    hidden_items: dict[int, int] | None = None,
+) -> list[dict[str, Any]]:
     """`Table.extract()` 표(행=셀 리스트)를 지적사항 dict 목록으로 정규화(순수·결정론).
 
     헤더행·주석행(구조 컬럼 전무)·빈행·반복 헤더 제외. 각 행은 근거법령 또는 지적내용이
@@ -798,6 +803,9 @@ def _normalize_deficiency_table(
     전체를 훑으며 건너뛴다 — 슬라이스하면 인덱스가 헤더 위치만큼 밀린다.
     HWPX 경로는 좌표가 없어 항상 비어 있지만, 텍스트층 `0000…` 가림은 아래에서 두 경로가
     함께 걸러 낸다. 두 가드 모두 **행을 통째로 버린다**(근거는 상단 상수 블록 주석).
+
+    `hidden_items` = 일부 항목만 통째로 가려진 행의 가려진 항목 수. 그 행에만 같은 이름의
+    키로 남긴다.
     """
     if not rows:
         return []
@@ -824,10 +832,55 @@ def _normalize_deficiency_table(
         # 읽힌다. 정상 칸이 통째로 0 넷 이상인 경우는 없으므로 오탐 여지가 없다.
         if any(_is_zero_masked(rec[field_name]) for field_name in _DEFICIENCY_FIELDS):
             continue
+        if hidden_items and row_index in hidden_items:
+            rec["hidden_items"] = hidden_items[row_index]
         out.append(rec)
         if len(out) >= _DEFICIENCY_TABLE_MAX_ROWS:
             break
     return out
+
+
+def _hidden_item_count(
+    page: Any, row_rect: Any, cell_rect: Any, bars: list[Any], covered: list[Any],
+) -> tuple[int, bool]:
+    """(통째로 가려진 항목 수, 마지막이 가려졌는가). 남은 항목이 온전하지 않으면 (0, False).
+
+    요약 칸에 "- …할 것" 항목이 여럿이고 그중 몇 개만 통째로 가려진 줄은 남은 항목이
+    온전한 지적이다. 다음을 모두 지킬 때만 그렇게 본다: 막대가 항목 첫머리에서 시작하고,
+    막대와 같은 줄에 보이는 글이 없고, 막대 다음 글이 새 항목으로 시작하고, 막대 아래
+    글자가 지워졌다. 막대는 모두 요약 칸 안에 있어야 한다.
+    """
+    slack = _REDACTION_BAR_TOUCH_PT
+    if any(not (word & row_rect).is_empty for word in covered):
+        return 0, False
+    bars = [bar for bar in bars if _bar_touches(bar, row_rect)]
+    if not bars or any(
+            bar.x0 < cell_rect.x0 - slack or bar.x1 > cell_rect.x1 + slack
+            or bar.y0 < cell_rect.y0 - slack or bar.y1 > cell_rect.y1 + slack for bar in bars):
+        return 0, False
+    marks = [((bar.y0 + bar.y1) / 2, bar.x0, "") for bar in bars]
+    for x0, y0, x1, y1, text, *_rest in page.get_text("words"):
+        if (cell_rect.x0 <= (x0 + x1) / 2 <= cell_rect.x1
+                and cell_rect.y0 <= (y0 + y1) / 2 <= cell_rect.y1):
+            marks.append(((y0 + y1) / 2, x0, text))
+    lines: list[list[tuple[float, float, str]]] = []
+    for mark in sorted(marks):
+        if lines and mark[0] - lines[-1][-1][0] <= _ITEM_LINE_GAP_PT:
+            lines[-1].append(mark)
+        else:
+            lines.append([mark])
+    firsts = [min(line, key=lambda mark: mark[1]) for line in lines]
+    dashes = [x for _y, x, text in firsts if text[:1] in _ITEM_DASHES and text]
+    if not dashes:
+        return 0, False
+    starts = [x <= min(dashes) + _ITEM_START_TOLERANCE_PT for _y, x, _text in firsts]
+    hidden = [any(not text for _y, _x, text in line) for line in lines]
+    shown = [bool("".join(text for _y, _x, text in line).strip(_ITEM_DASHES)) for line in lines]
+    if any(h and s for h, s in zip(hidden, shown)) or not any(shown) or not starts[0]:
+        return 0, False
+    if any(hidden[i] != hidden[i - 1] and not starts[i] for i in range(1, len(lines))):
+        return 0, False
+    return sum(h and s for h, s in zip(hidden, starts)), hidden[-1]
 
 
 def _pdf_page_tables(page: Any) -> list[Any]:
@@ -864,6 +917,7 @@ class _CarriedTable:
     edges: tuple[float, ...]
     page: int
     last_kept: bool = False
+    last_ends_hidden: bool = False   # 마지막 줄이 가려진 항목으로 끝났는가
 
 
 def _table_column_edges(table: Any) -> tuple[float, ...]:
@@ -982,6 +1036,32 @@ def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
     return out
 
 
+def _partly_hidden_rows(
+    page: Any, table: Any, rows: list[int], bars: list[Any], covered: list[Any],
+    key_edges: tuple[float, ...], columns: tuple[dict[str, int | None], tuple[float, ...]],
+) -> dict[int, tuple[int, bool]]:
+    """가려진 줄 가운데 남은 항목이 온전한 줄 → (가려진 항목 수, 마지막이 가려졌는가)."""
+    import fitz  # type: ignore[import-not-found]
+    colmap, edges = columns
+    summary = colmap.get("summary")
+    if summary is None or summary >= len(edges):
+        return {}
+    found: dict[int, tuple[int, bool]] = {}
+    for index in rows:
+        # 막대 테두리가 줄을 조각낸 곳은 칸 글이 온전히 읽혔다고 볼 수 없다.
+        if index + 1 < len(table.rows) and _is_row_piece(table.rows[index + 1], key_edges):
+            continue
+        cell = next((c for c in table.rows[index].cells if c and abs(
+            float(c[0]) - edges[summary]) <= _CARRIED_EDGE_TOLERANCE_PT), None)
+        if cell is None:
+            continue
+        count, ends_hidden = _hidden_item_count(
+            page, fitz.Rect(table.rows[index].bbox), fitz.Rect(cell), bars, covered)
+        if count:
+            found[index] = (count, ends_hidden)
+    return found
+
+
 def _extract_deficiency_table(
     data: bytes, doc_id: str = "", withheld: dict[str, int] | None = None,
 ) -> list[dict[str, str]]:
@@ -1037,6 +1117,10 @@ def _extract_deficiency_table(
                 # 조각은 앞줄에 딸린 것이라 세지 않는다.
                 whole = [i for i in redacted
                          if not (located and _is_row_piece(table.rows[i], key_edges))]
+                partial = _partly_hidden_rows(
+                    page, table, whole if located else [], bars, covered, key_edges,
+                    (colmap, edges) if header_idx is not None else
+                    (carried.colmap, carried.edges) if carried else ({}, ()))
                 lead = 0
                 if header_idx is not None:
                     carried = _CarriedTable(extracted[header_idx], colmap, edges, page_no)
@@ -1051,7 +1135,9 @@ def _extract_deficiency_table(
                     for index in range(lead if carried.last_kept else 0):
                         tail = {name: _clean_deficiency_cell(extracted[index][column])
                                 for name, column in carried.colmap.items() if column is not None}
-                        if redacted.intersection(range(lead)) or any(
+                        cut = (index == 0 and carried.last_ends_hidden
+                               and tail.get("summary", "")[:1] not in tuple(_ITEM_DASHES))
+                        if cut or redacted.intersection(range(lead)) or any(
                                 map(_is_zero_masked, tail.values())):
                             out.pop()
                             guarded_rows += 1
@@ -1062,10 +1148,12 @@ def _extract_deficiency_table(
                     extracted = extracted[lead:]
                     redacted = frozenset(i - lead for i in redacted if i >= lead)
                     whole = [i - lead for i in whole if i >= lead]
+                    partial = {i - lead: v for i, v in partial.items() if i >= lead}
                     # 제목 줄을 앞에 붙이므로 가려진 줄 번호도 한 칸씩 민다.
                     extracted = [carried.header, *extracted]
                     redacted = frozenset(i + 1 for i in redacted)
                     whole = [i + 1 for i in whole]
+                    partial = {i + 1: v for i, v in partial.items()}
                     header_idx = 0
                     carried.page = page_no
                 else:
@@ -1075,7 +1163,11 @@ def _extract_deficiency_table(
                         unread_pages.append(page_no)
                     carried = None
                     continue
-                rows = _normalize_deficiency_table(extracted, redacted_rows=redacted)
+                redacted -= partial.keys()
+                whole = [i for i in whole if i not in partial]
+                rows = _normalize_deficiency_table(
+                    extracted, redacted_rows=redacted,
+                    hidden_items={i: count for i, (count, _end) in partial.items()})
                 out.extend(rows)
                 unlocated_tables += not located
                 guarded_rows += sum(i > header_idx for i in whole) + sum(
@@ -1084,6 +1176,7 @@ def _extract_deficiency_table(
                 if len(extracted) > 1:
                     carried.last_kept = len(rows) > len(_normalize_deficiency_table(
                         extracted[:-1], redacted_rows=redacted))
+                    carried.last_ends_hidden = partial.get(len(extracted) - 1, (0, False))[1]
     # 가드가 조용히 먹으면 "표가 없는 문서"와 구분이 안 된다 — 원천이 감춘 것과 우리가
     # 못 읽은 것은 다른 값이다. 수를 로그와 raw_payload(`gmp_deficiency_withheld_rows`)에 남긴다.
     if withheld is not None:
@@ -1260,6 +1353,7 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
         deficiency=deficiency,
         # 가려진 데가 하나라도 있으면 요약은 싣지 않는다 — 남은 글만 이으면 온전한 지적처럼 읽힌다.
         deficiency_excerpt=("" if covered_words or withheld.get("rows")
+                            or any(row.get("hidden_items") for row in deficiencies)
                             else _extract_deficiency_excerpt(text)),
         covered_words=covered_words,
         withheld_rows=withheld.get("rows", 0),

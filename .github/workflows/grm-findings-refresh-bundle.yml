@@ -1,0 +1,690 @@
+name: GRM Findings Refresh Bundle (docs, facets, monthly)
+
+# 문서(/findings/doc/)·모음(/findings/{c|country|agency}/)·월간(/en/topics/) 자료를 차례로 받아 골든을 한 번만 굳히고
+# PR 하나·CI 한 번으로 낸다. 글을 고친 뒤 grm-findings-docs → grm-findings-facets → grm-monthly-topics 를 따로 돌리던 일을 대신한다.
+# 세 워크플로의 예약과 수동 실행은 그대로다. 이 묶음에는 예약이 없다(수동 전용).
+#
+# ★하나라도 실패하면 PR 없음(셋 다 그대로) · 문지기에 하나라도 걸리면 PR 은 열되 셋 다 사람 검토. 판정은 findings_refresh_bundle.py.
+#   급한 자료만 먼저 내려면 원본 워크플로를 따로 돌린다.
+# ★키: 문서·집계는 anon, '이 실사 뒤'와 월간 단계만 service-role(각 단계 env 에만 둔다). 이유는 원본 워크플로 머리말.
+# ★세 원본과 같은 줄(grm-db-heavy)에 서므로 동시에 돌지 않는다. 줄을 선 뒤에 main 을 받으므로 앞 실행의 결과 위에서 시작한다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      min_findings:
+        description: '[문서] 페이지를 만들 최소 지적 건수(미만은 제외·사유 기록)'
+        required: true
+        default: '3'
+      shrink_review_percent:
+        description: '[문서] 문서 수가 이 비율(%) 이상 줄면 자동 머지 대신 사람 검토'
+        required: true
+        default: '10'
+      facets_min_findings:
+        description: '[집계] 페이지를 만들 최소 지적 건수(미만은 제외·사유 기록)'
+        required: true
+        default: '20'
+      facets_shrink_review_percent:
+        description: '[집계] 항목 수가 이 비율(%) 이상 줄면 자동 머지 대신 사람 검토로 남김'
+        required: true
+        default: '20'
+      max_drop_pct:
+        description: '[월간] 어떤 달의 지적 수가 직전 대비 이 비율(%) 넘게 줄면 실패(PR 없음)'
+        required: true
+        default: '20'
+      start_ref:
+        description: '시작 가지(기본 main). 인용을 고친 가지를 넣으면 그 위에 갱신을 얹어 한 PR 로 낸다'
+        required: false
+        default: 'main'
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+  issues: write   # 갱신 실패·경고 이슈 전용
+
+concurrency:
+  group: grm-findings-refresh-bundle
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # 큰 적용과 무거운 갱신은 한 번에 하나만 돈다(목록·이유는 tests/test_db_heavy_queue.py).
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 120   # 문서 원본 상한 75분 + 집계(재시도 포함)·월간 읽기 몫
+    env:
+      MIN_FINDINGS: ${{ inputs.min_findings || '3' }}
+      SHRINK_PCT: ${{ inputs.shrink_review_percent || '10' }}
+      FACETS_MIN_FINDINGS: ${{ inputs.facets_min_findings || '20' }}
+      FACETS_SHRINK_PCT: ${{ inputs.facets_shrink_review_percent || '20' }}
+      MAX_DROP_PCT: ${{ inputs.max_drop_pct || '20' }}
+      # 입력값은 셸 명령에 끼우지 않고 env 로만 넘긴다(아래 검증 스텝이 모양을 확인한다).
+      START_REF: ${{ inputs.start_ref || 'main' }}
+      BRANCH: automation/findings-refresh-bundle-${{ github.run_id }}
+      GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
+      # [문서]
+      DATA_PATH: web/data/findings_docs.json
+      SIMILAR_PATH: web/data/findings_similar.json
+      GMP_CERT_PATH: web/data/mfds_gmp_cert.json
+      CLAUSES_PATH: web/data/findings_clauses.json
+      DETAIL_EN_PATH: web/data/findings_detail_en.json
+      NCR_NOTES_PATH: web/data/ncr_doc_notes.json
+      EU_FINDINGS_PATH: web/data/clauses/eu_gmp_findings.json
+      DOC_AFTERMATH_PATH: web/data/doc_aftermath.json
+      # [집계]
+      FACETS_PATH: web/data/findings_facets.json
+      FACETS_PATH_EN: web/data/findings_facets_en.json
+      # [월간]
+      MONTHLY_PATH: web/data/monthly_topics.json
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # 아래 [문서]·[집계]·[월간] 단계는 원본 워크플로와 같은 내용이다. 원본만 고치면 tests/test_findings_refresh_bundle.py 가 막는다.
+      - name: "[문서] Check out start branch"
+        if: env.START_REF != 'main'
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$START_REF" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' \
+             || printf '%s' "$START_REF" | grep -Eq '\.\.|//|\.lock$|/$'; then
+            echo "::error::start_ref 형식이 올바르지 않습니다: $START_REF"
+            exit 1
+          fi
+          case "$START_REF" in automation/findings-docs-auto-*|automation/findings-refresh-bundle-*) echo "::error::자동 갱신 가지는 시작 가지로 쓸 수 없습니다"; exit 1;; esac
+          git fetch --no-tags origin "refs/heads/$START_REF:refs/remotes/origin/$START_REF"
+          git checkout --detach "refs/remotes/origin/$START_REF"
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::$START_REF 가 origin/main 을 품고 있지 않습니다 — main 을 먼저 합친 뒤 다시 돌리세요."
+            exit 1
+          fi
+          echo "시작 가지: \`$START_REF\` ($(git rev-parse --short HEAD))" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Create isolated candidate branch
+        run: git switch -c "$BRANCH"
+
+      - name: "[문서] Record pre-refresh document count"
+        id: before
+        run: |
+          set -euo pipefail
+          if [ -f "$DATA_PATH" ]; then
+            echo "docs=$(jq '.documents | length' "$DATA_PATH")" >> "$GITHUB_OUTPUT"
+          else
+            echo "docs=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "[문서] Refresh document data (findings_search RPC, anon)"
+        id: refresh
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          python findings_docs_refresh.py \
+            --supabase-url "$SUPABASE_URL" \
+            --supabase-anon-key "$SUPABASE_ANON_KEY" \
+            --min-findings "$MIN_FINDINGS"
+
+      - name: "[문서] Regenerate files derived from document data"
+        run: python -X utf8 clause_eu_findings.py
+
+      - name: "[문서] Refresh after-inspection records (service-role, public rows only)"
+        id: aftermath
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          count() { if [ -f "$DOC_AFTERMATH_PATH" ]; then jq '.docs | length' "$DOC_AFTERMATH_PATH"; else echo 0; fi; }
+          BEFORE=$(count)
+          status=0
+          python -X utf8 doc_aftermath_refresh.py || status=$?
+          # [12-25 대장] 한 번에 20% 넘게 늘면(첫 전체 실행 162→약 750 등) 자동 합침하지 않고 사람이 표본을 본다.
+          AFTER=$(count)
+          if [ "$status" = "0" ] && [ $(( (AFTER - BEFORE) * 100 )) -gt $(( BEFORE * 20 )) ]; then
+            echo "review=true" >> "$GITHUB_OUTPUT"
+            echo "'이 실사 뒤' 문서 ${BEFORE} → ${AFTER} (20% 초과 증가) — 자동 합침 대신 사람 검토로 남깁니다." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          case "$status" in
+            0|10) ;;
+            3) echo "'이 실사 뒤' 자료를 읽지 못해 지난 파일을 그대로 둡니다." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) git checkout -- "$DOC_AFTERMATH_PATH" 2>/dev/null || true
+               echo "warn=true" >> "$GITHUB_OUTPUT"
+               echo "'이 실사 뒤' 자료가 크게 줄었거나 검사에 걸려(종료 $status) 바꾸지 않았습니다." >> "$GITHUB_STEP_SUMMARY" ;;
+          esac
+
+      - name: "[문서] Check quotes against refreshed documents"
+        id: quotes
+        run: |
+          set -euo pipefail
+          python -X utf8 findings_quote_audit.py --report "$RUNNER_TEMP/quote-audit.md" \
+            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" || status=$?
+          cat "$RUNNER_TEMP/quote-audit.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "${status:-0}"
+
+      - name: "[문서] Check reply-assessment list against refreshed documents"
+        id: reply_eval
+        run: |
+          if ! python -X utf8 web/wl_reply_eval.py --docs "$DATA_PATH" > "$RUNNER_TEMP/reply-eval.md"; then
+            echo "warn=true" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$RUNNER_TEMP/reply-eval.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "[문서] Detect meaningful changes"
+        id: changes
+        run: |
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "[문서] Gate on document-count shrink"
+        if: steps.changes.outputs.changed == 'true'
+        id: gate
+        run: |
+          set -euo pipefail
+          AFTER=$(jq '.documents | length' "$DATA_PATH")
+          BEFORE='${{ steps.before.outputs.docs }}'
+          echo "after=$AFTER" >> "$GITHUB_OUTPUT"
+          if [ "$BEFORE" -eq 0 ]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          elif [ $(( (BEFORE - AFTER) * 100 )) -ge $(( BEFORE * SHRINK_PCT )) ]; then
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "문서 수 ${BEFORE} → ${AFTER} (축소 ${SHRINK_PCT}% 이상) — 사람 검토로 남깁니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "[집계] Record pre-refresh page counts"
+        id: facets_before
+        env:
+          DATA_PATH: ${{ env.FACETS_PATH }}
+          DATA_PATH_EN: ${{ env.FACETS_PATH_EN }}
+        run: |
+          set -euo pipefail
+          count() { [ -f "$1" ] && jq '[.axes[].items[], (.combos.items // [])[]] | length' "$1" || echo 0; }
+          # ★[2026-09-05 정정] 종전엔 두 언어를 **합쳐서** 셌다. 그 근거("따로 세면 한쪽이
+          #   사라져도 침묵한다")는 거꾸로였다 — 언어마다 자기 숫자를 보면 그 언어가 0 이
+          #   되는 순간 그 검사가 걸린다. 반대로 **합산은 한쪽 붕괴를 다른 쪽 증가로 가린다**
+          #   (영어 57 → 0 인데 한국어가 57 늘면 총합이 그대로라 통과한다).
+          echo "items_ko=$(count "$DATA_PATH")" >> "$GITHUB_OUTPUT"
+          echo "items_en=$(count "$DATA_PATH_EN")" >> "$GITHUB_OUTPUT"
+
+      - name: "[집계] Refresh facet data (findings_search RPC, anon)"
+        id: facets_refresh
+        env:
+          DATA_PATH: ${{ env.FACETS_PATH }}
+          DATA_PATH_EN: ${{ env.FACETS_PATH_EN }}
+          MIN_FINDINGS: ${{ env.FACETS_MIN_FINDINGS }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          # [2026-09-03] 재시도 추가 — 09-01 스케줄 실행이 findings_search RPC 의 일시적
+          # 500 하나로 실패했고(런 33559232503), 이 워크플로는 주 1회라 공개 퍼셋 숫자가
+          # 한 주 내내 낡은 채로 나갔다. 스크립트는 위반이면 **아무것도 쓰지 않고** exit 1
+          # 하므로 재시도가 안전하다(멱등). 결정론적 실패(0건 가드·표본 미달·기관 코드)는
+          # 3회 모두 같게 실패해 잡이 그대로 빨강으로 남는다 — 게이트는 약해지지 않는다.
+          # [다국어 2026-09-04] 갈래가 둘이다 — 한국어(전체 모집단)와 영어(원문이 영어인
+          # 지적만). 영어면에 한국어 집계를 실으면 화면의 건수와 그 페이지가 보내는 검색
+          # 결과가 갈리므로, 사후 필터가 아니라 **서버에 다시 물어** 따로 만든다.
+          run_pass() {                       # $1=라벨  $2=출력경로  $3=--orig-lang 값
+            for attempt in 1 2 3; do
+              if python findings_facets_refresh.py \
+                   --supabase-url "$SUPABASE_URL" \
+                   --supabase-anon-key "$SUPABASE_ANON_KEY" \
+                   --min-findings "$MIN_FINDINGS" \
+                   --orig-lang "$3" \
+                   --out "$2"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                echo "::warning::$1 퍼셋 갱신 실패(${attempt}/3) — 60초 후 재시도"
+                sleep 60
+              fi
+            done
+            echo "::error::$1 퍼셋 갱신 3회 모두 실패 — 결정론적 실패이거나 Supabase 지속 장애"
+            return 1
+          }
+          # ★한쪽만 갱신된 상태를 커밋하지 않는다. 두 파일은 같은 화면의 두 언어판이라,
+          #   한쪽이 낡으면 같은 페이지의 한국어판과 영어판이 다른 주를 말하게 된다.
+          run_pass "한국어" "$DATA_PATH" "" || exit 1
+          run_pass "영어" "$DATA_PATH_EN" "en" || exit 1
+
+      - name: "[집계] Detect meaningful changes"
+        id: facets_changes
+        env:
+          DATA_PATH: ${{ env.FACETS_PATH }}
+          DATA_PATH_EN: ${{ env.FACETS_PATH_EN }}
+        run: |
+          if git diff --quiet -- "$DATA_PATH" "$DATA_PATH_EN"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "모음 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "[집계] Gate on page-count shrink"
+        if: steps.facets_changes.outputs.changed == 'true'
+        id: facets_gate
+        env:
+          DATA_PATH: ${{ env.FACETS_PATH }}
+          DATA_PATH_EN: ${{ env.FACETS_PATH_EN }}
+          SHRINK_PCT: ${{ env.FACETS_SHRINK_PCT }}
+        run: |
+          set -euo pipefail
+          count() { [ -f "$1" ] && jq '[.axes[].items[], (.combos.items // [])[]] | length' "$1" || echo 0; }
+          # GHA 표현식에는 산술이 없다 — 계산은 전부 셸에서 한다.
+          # 언어마다 따로 본다(합산은 한쪽 붕괴를 다른 쪽 증가로 가린다 — before 단계 주석).
+          ALLOWED=true
+          check_shrink() {                   # $1=라벨  $2=이전  $3=정본경로
+            local before="$2" after; after=$(count "$3")
+            if [ "$before" -gt 0 ] && [ $(( (before - after) * 100 )) -ge $(( before * SHRINK_PCT )) ]; then
+              ALLOWED=false
+              echo "$1 페이지 수 ${before} → ${after} (축소 ${SHRINK_PCT}% 이상) — 사람 검토로 남깁니다." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+          check_shrink "한국어" '${{ steps.facets_before.outputs.items_ko }}' "$DATA_PATH"
+          check_shrink "영어" '${{ steps.facets_before.outputs.items_en }}' "$DATA_PATH_EN"
+          echo "after=$(( $(count "$DATA_PATH") + $(count "$DATA_PATH_EN") ))" >> "$GITHUB_OUTPUT"
+          echo "allowed=$ALLOWED" >> "$GITHUB_OUTPUT"
+
+      - name: "[월간] Build snapshot (service-role read)"
+        id: snap
+        env:
+          DATA_PATH: ${{ env.MONTHLY_PATH }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set +e
+          python monthly_topics_refresh.py --out "$DATA_PATH" --max-drop-pct "$MAX_DROP_PCT"
+          RC=$?
+          set -e
+          if [ "$RC" -eq 0 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ "$RC" -eq 10 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "월간 주제 모음 정본 변경 없음 - PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "스냅샷 실패(rc=$RC) - PR 없이 실패합니다. 위 로그 참조." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      # 여기까지 왔으면 세 자료가 모두 읽기·검사를 통과했다. 문지기에 하나라도 걸렸으면 auto=false.
+      - name: Decide one outcome for the bundle
+        id: decide
+        env:
+          DOCS_CHANGED: ${{ steps.changes.outputs.changed }}
+          DOCS_ALLOWED: ${{ steps.gate.outputs.allowed }}
+          AFTERMATH_REVIEW: ${{ steps.aftermath.outputs.review }}
+          FACETS_CHANGED: ${{ steps.facets_changes.outputs.changed }}
+          FACETS_ALLOWED: ${{ steps.facets_gate.outputs.allowed }}
+          MONTHLY_CHANGED: ${{ steps.snap.outputs.changed }}
+        run: |
+          set -euo pipefail
+          python -X utf8 findings_refresh_bundle.py --body "$RUNNER_TEMP/pr-body.md" \
+            --clause-report "$RUNNER_TEMP/clause-picks.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Freeze renderer-produced goldens
+        if: steps.decide.outputs.changed == 'true'
+        run: python web/tests/test_render.py --freeze
+
+      - name: Commit and open candidate PR
+        if: steps.decide.outputs.changed == 'true'
+        id: pr
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" \
+            "$FACETS_PATH" "$FACETS_PATH_EN" "$MONTHLY_PATH" web/tests/golden
+          git commit -m "chore: refresh findings documents, facets and monthly topics"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "chore: refresh findings documents, facets and monthly topics" \
+            --body-file "$RUNNER_TEMP/pr-body.md"
+          echo "number=$(gh pr view "$BRANCH" --json number -q .number)" >> "$GITHUB_OUTPUT"
+
+      - name: Mark review-required candidate
+        if: steps.decide.outputs.changed == 'true' && steps.decide.outputs.auto != 'true'
+        run: gh pr edit "${{ steps.pr.outputs.number }}" --add-label automation-warning
+
+      - name: Dispatch CI gate
+        if: steps.decide.outputs.changed == 'true' && steps.decide.outputs.auto == 'true'
+        run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)" --watch
+
+      - name: Merge only after green CI
+        if: steps.decide.outputs.changed == 'true' && steps.decide.outputs.auto == 'true'
+        run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch
+
+      # 이슈 제목·라벨은 원본과 같다 — 어느 쪽 실행에서 나아지든 같은 이슈가 닫힌다.
+      - name: "[문서] Open or update after-inspection warning issue"
+        if: always() && steps.aftermath.outputs.warn == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = "[findings-docs] '이 실사 뒤' 자료가 크게 줄어 바꾸지 않았습니다";
+            const label = 'automation-warning';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              "483 문서 페이지 '이 실사 뒤' 정본(`web/data/doc_aftermath.json`)을 새로 만들었더니 문서 수가 20% 이상 줄었거나 " +
+                '검사(경과 순서·FEI·같은 서한 두 번)에 걸려 지난 파일을 그대로 두었습니다. 로그의 `Refresh after-inspection records` 를 보세요.',
+              '',
+              `실행: ${runUrl}`,
+            ].join('\n');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 50,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
+                body: `다시 걸렸습니다 — 실행 ${context.runId}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [label],
+                assignees: [context.repo.owner],
+              });
+            }
+
+      - name: "[문서] Open or update reply-assessment issue"
+        if: always() && steps.reply_eval.outputs.warn == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[findings-docs] 회신 평가 명단이 새 문서 자료와 어긋났습니다';
+            const label = 'automation-warning';
+            const list = require('fs').readFileSync(`${process.env.RUNNER_TEMP}/reply-eval.md`, 'utf8').slice(0, 20000);
+            const body = [
+              '아래 글은 문서 화면에서 회신 평가가 아니라 지적으로 보입니다. 편지와 다시 대조해 `web/data/wl_reply_eval.json` 을 고쳐 주세요.',
+              '',
+              list || '검사기가 결과 없이 끝났습니다 — 실행 로그를 보세요.',
+              '',
+              `실행: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            ].join('\n');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 50,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [label],
+                assignees: [context.repo.owner],
+              });
+            }
+
+      - name: "[문서] Open or update docs-refresh issue"
+        if: failure() && steps.refresh.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[findings-docs] 주간 문서 페이지 갱신이 실패했습니다';
+            const label = 'findings-docs';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              '문서 페이지 정본 갱신(`grm-findings-docs.yml`)이 실패해 이번 주 PR 을 만들지 않았습니다.',
+              '',
+              '대개 `findings_search` RPC 일시 오류로 일부 페이지를 재시도 후에도 못 읽은 경우입니다 ' +
+                '(불완전한 스냅샷은 확정하지 않습니다). 로그의 사유를 확인하고 workflow_dispatch 로 재실행하세요.',
+              '',
+              `실행: ${runUrl}`,
+              '',
+              '_갱신이 성공하면 자동으로 닫힙니다._',
+            ].join('\n');
+            async function ensureLabel(name, color, description) {
+              try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name }); }
+              catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name, color, description });
+              }
+            }
+            await ensureLabel(label, 'd93f0b', '주간 findings 문서 페이지 갱신 실패');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: label, per_page: 20,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: existing.number, body: `다시 실패했습니다 — 실행 ${context.runId}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: [label], assignees: [context.repo.owner],
+              });
+            }
+
+      - name: "[문서] Open or update quote-mismatch issue"
+        if: failure() && steps.quotes.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const title = '[findings-docs] 인용문이 새 문서 정본과 어긋나 갱신이 멈췄습니다';
+            const label = 'findings-docs';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let audit = '';
+            try { audit = fs.readFileSync(`${process.env.RUNNER_TEMP}/quote-audit.md`, 'utf8'); }
+            catch (e) { audit = '(보고서 파일이 없습니다 — 로그의 Check quotes 스텝을 보세요)'; }
+            const LIMIT = 60000;   // 이슈 본문 상한(65,536자) 아래로
+            if (audit.length > LIMIT) audit = audit.slice(0, LIMIT) + `\n\n…(잘림 — 전체는 실행 요약에 있습니다)`;
+            const body = [
+              `실행: ${runUrl} · 시작 가지 \`${process.env.START_REF}\``,
+              '',
+              '새로 읽은 문서 정본(지적 국문·원문)에 견줘 아래 인용이 글자 그대로 들어 있지 않아 골든 동결 전에 멈췄습니다. ' +
+                '인용을 새 문장으로 고친 가지를 만들고 workflow_dispatch 의 `start_ref` 에 그 가지를 넣어 다시 돌리면 ' +
+                '인용 교정과 새 정본이 한 PR 로 나옵니다.',
+              '',
+              audit,
+              '',
+              '_인용 대조가 통과하면 자동으로 닫힙니다._',
+            ].join('\n');
+            try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label }); }
+            catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label, color: 'd93f0b', description: '주간 findings 문서 페이지 갱신 실패' });
+            }
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: [label], assignees: [context.repo.owner],
+              });
+            }
+
+      - name: "[집계] Open or update facets-refresh issue"
+        if: failure() && steps.facets_refresh.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[facets] 주간 facet 갱신이 실패했습니다';
+            const label = 'findings-facets';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              '분류·국가·기관 모음 페이지 정본 갱신(`grm-findings-facets.yml`)이 한국어/영어 ' +
+                '각 3회 재시도 후에도 실패했습니다.',
+              '',
+              '**왜 이 알림이 중요한가**: 이 파일이 `/findings/{c|country|agency}/` 페이지에 ' +
+                '박히는 건수·최근 사례의 정본이다 — 갱신이 멈추면 화면이 조용히 낡는다 ' +
+                '(틀린 숫자가 검색 결과 설명문에 그대로 나간다).',
+              '',
+              `실행: ${runUrl}`,
+              '',
+              '결정론적 실패(0건 가드·표본 미달·모르는 기관 코드·실패율 상한)라면 데이터 ' +
+                '문제이니 findings_facets_refresh.py 의 게이트 사유를 로그에서 확인하고, ' +
+                '3회 모두 같은 방식으로 실패했다면 Supabase 지속 장애일 수 있습니다.',
+              '',
+              '_다음 주 갱신이 성공하면 자동으로 닫힙니다._',
+            ].join('\n');
+
+            async function ensureLabel(name, color, description) {
+              try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name }); }
+              catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name, color, description });
+              }
+            }
+            await ensureLabel(label, 'd93f0b', '주간 findings facet 갱신 실패');
+
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: label, per_page: 20,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: existing.number, body: `다시 실패했습니다 — 실행 ${context.runId}`,
+              });
+              core.notice(`기존 이슈 #${existing.number} 에 댓글`);
+            } else {
+              const { data: created } = await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: [label], assignees: [context.repo.owner],
+              });
+              core.notice(`이슈 #${created.number} 생성`);
+            }
+
+      - name: "[월간] Open or update refresh-failure issue"
+        if: failure() && steps.snap.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[monthly-topics] 월간 주제 모음 갱신이 실패했습니다';
+            const label = 'monthly-topics';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            async function ensureLabel(name, color, description) {
+              try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name }); }
+              catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name, color, description });
+              }
+            }
+            await ensureLabel(label, 'd93f0b', '월간 주제 모음 갱신 실패');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20 });
+            const existing = open.find(i => i.title === title);
+            const body = `월간 주제 모음 정본 갱신(\`grm-monthly-topics.yml\`)이 실패했습니다(0행·형식 위반·달별 급감 게이트 또는 DB 오류). 로그의 사유를 확인하고 workflow_dispatch 로 재실행하세요.\n\n실행: ${runUrl}\n\n_갱신이 성공하면 자동으로 닫힙니다._`;
+            if (existing) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: existing.number, body: `다시 실패했습니다 — 실행 ${context.runId}` });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: [label], assignees: [context.repo.owner] });
+            }
+
+      # 닫기는 원본보다 엄격하다: 다른 자료가 실패하면 아무것도 나가지 않으므로 세 자료가 모두 통과했을 때만 닫는다.
+      - name: "[문서] Close quote-mismatch issue on recovery"
+        if: always() && steps.quotes.outcome == 'success' && steps.decide.outcome == 'success'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[findings-docs] 인용문이 새 문서 정본과 어긋나 갱신이 멈췄습니다';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: 'findings-docs', per_page: 20,
+            });
+            for (const issue of open.filter(i => i.title === title)) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number,
+                body: `인용 대조가 통과해 자동으로 닫습니다 (실행 ${context.runId}).`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed',
+              });
+            }
+
+      - name: "[문서] Close docs-refresh issue on recovery"
+        if: always() && steps.refresh.outcome == 'success' && steps.decide.outcome == 'success'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[findings-docs] 주간 문서 페이지 갱신이 실패했습니다';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: 'findings-docs', per_page: 20,
+            });
+            for (const issue of open.filter(i => i.title === title)) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `갱신이 정상 복귀해 자동으로 닫습니다 (실행 ${context.runId}).`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, state: 'closed',
+              });
+            }
+
+      - name: "[집계] Close facets-refresh issue on recovery"
+        if: always() && steps.facets_refresh.outcome == 'success' && steps.decide.outcome == 'success'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[facets] 주간 facet 갱신이 실패했습니다';
+            const label = 'findings-facets';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: label, per_page: 20,
+            });
+            for (const issue of open.filter(i => i.title === title)) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `갱신이 정상 복귀해 자동으로 닫습니다 (실행 ${context.runId}).`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, state: 'closed',
+              });
+              core.notice(`이슈 #${issue.number} 자동 종료`);
+            }
+
+      - name: "[월간] Close refresh-failure issue on recovery"
+        if: always() && steps.snap.outcome == 'success' && steps.decide.outcome == 'success'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[monthly-topics] 월간 주제 모음 갱신이 실패했습니다';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'monthly-topics', per_page: 20 });
+            for (const issue of open.filter(i => i.title === title)) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, body: `갱신이 정상 복귀해 자동으로 닫습니다 (실행 ${context.runId}).` });
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, state: 'closed' });
+            }
+
+      - name: Summary
+        if: always()
+        env:
+          RESULT: 문서 ${{ steps.refresh.outcome }} · 인용문 ${{ steps.quotes.outcome }} · 집계 ${{ steps.facets_refresh.outcome }} · 월간 ${{ steps.snap.outcome }} · 판정 ${{ steps.decide.outcome }}
+        run: |
+          echo "$RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "판정이 success 가 아니면 세 자료 모두 바뀌지 않았고 PR 도 없습니다." >> "$GITHUB_STEP_SUMMARY"

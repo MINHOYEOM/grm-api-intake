@@ -8,6 +8,125 @@
       "held_in_md5": "f3e56f8bc2805a419640c2109b1eb30a",
       "reviewed_on": "2026-12-26",
       "reason": "1번 항목 전체가 finding-c739d31264f8ed73af7652c4 뒷부분에 있다. 앞부분(비위생 조건 위반·검토 경위)은 다른 지적에 없어 나누지 않기로 했다."
+    },
+    {
+      "raw_signal_id": "rawsig-0a9908b528e7cff45d9464e0",
+      "item": 1,
+      "held_in_md5": "768fe019160059fe69216ec84f874029",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-51d172c638ddcabe412f672a 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-223314ecd1d3127b4e208c6a",
+      "item": 1,
+      "held_in_md5": "95b031815bff382278a8e50a53b42611",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-958c489012555d838bcd3a58 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-42409d42f7ab94a1fe4f9cac",
+      "item": 1,
+      "held_in_md5": "b918ac81e6d9c23085cc537809837d18",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-8a9d63677eedee02a1634112 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-4985711c8b2109628f093b1e",
+      "item": 1,
+      "held_in_md5": "e7dd9eb5224d05c23686e27db90bf608",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-ff09662c52957f14a1314824 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-4edcf3672e06c9ea290c2646",
+      "item": 1,
+      "held_in_md5": "c9f465d00020398acf3373bea2fd3adc",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-0f776d47ac450f910bfe6ae5 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-77dff3d354483e3a3958ab19",
+      "item": 1,
+      "held_in_md5": "aae5e5845e092ae5354f1bcb80967523",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-f6ab43d09630a999802be34d 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-84ba3b8bd950e53dfc844954",
+      "item": 1,
+      "held_in_md5": "1c6fecf2f877ff7ec6e5f6161f74b1b2",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-78786e554af1e8832e37ba19 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-8552426a9deb66c914a19528",
+      "item": 1,
+      "held_in_md5": "5db9eeb6d9e1d1ba6ca57889d999a3a1",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-37948c65154b8104dd360d3b 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-880ab323695f78bfba421f90",
+      "item": 1,
+      "held_in_md5": "dba16a8ca73aa359080b2724852ca91e",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-0dba219dd5b9ce91ec7bd1c7 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-a37533bea66de44128948650",
+      "item": 1,
+      "held_in_md5": "56425bd6076d3021693af3541c52119c",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-fcb3d877f5d133a37dd4fce1 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-a9f4b54597269122f42be475",
+      "item": 1,
+      "held_in_md5": "4edfa3566624d97493e1100fe246d5ea",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-fe81a37871826effa4fa26dc 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-ad7545178651e7219b9735f5",
+      "item": 1,
+      "held_in_md5": "db8ae8ae23c47e98efaea135f71885aa",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-dfb35d2cfd7767fd019d5fd9 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-ae1bfe61d930f7afa16f3494",
+      "item": 1,
+      "held_in_md5": "ce141834853657a832955aeb2d247b5e",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-bce4d2f6094c30e88c32a846 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-cf213ee336edf3ba11bb9292",
+      "item": 1,
+      "held_in_md5": "2e8516ed9bb0ff37f9b4d32b018b0109",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-e328d865c23a093048b8ae09 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-d31dcfd3898e6be75582ec2e",
+      "item": 1,
+      "held_in_md5": "f85a6d1f5b26812f774637c6882502f8",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-8ea260ba615e2c38bf060f5e 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-d8647245ee50a855a0d05283",
+      "item": 1,
+      "held_in_md5": "e57b8885361fd7c1701ab591739f5427",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-3ab0153c489b32da0e49bd6a 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
+    },
+    {
+      "raw_signal_id": "rawsig-fb710f49ead0bf3490d13926",
+      "item": 1,
+      "held_in_md5": "ca0c8b06bfeb553164848483c237606b",
+      "reviewed_on": "2026-12-28",
+      "reason": "1번 항목이 finding-caf8d3bbc086dfaed1a7298e 안에 서한 도입문(실사·검토 경위와 근거 법령)에 이어 온전히 들어 있다. 도입문에 다른 위반 항목은 없다."
     }
   ]
 }

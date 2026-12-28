@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -24,6 +25,7 @@ M = WEB_DIR / "member"
 UI = (M / "member-company.js").read_text(encoding="utf-8")
 DATA = (M / "member-company-data.js").read_text(encoding="utf-8")
 SAMPLE = (M / "member-company-sample.js").read_text(encoding="utf-8")
+CASES = json.loads((WEB_DIR.parent / "tests/fixtures/member_deadline_cases.json").read_text(encoding="utf-8"))["cases"]
 ON = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_ANON_KEY": "k"}
 
 
@@ -172,14 +174,25 @@ globalThis.location = {hostname: HOST, search: ''};
   out.blankOn = ['carbomer', 'glycerin', 'ibuprofen'].map(id => g(id).blank.length);
   out.soft = one('카보머', {grade: '974P', maker: 'benzene'});
   out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
-  out.sched = [P.schedule(cb0().stages, '2026-12-28'), P.schedule(cb0().stages, '2027-01-05')].map(x => [x.due, x.rows.map(r => r.state), x.rows[0].due]);
+  const day = P.deadline;
+  out.cases = CASES.map(c => { const r = day(c.signal, c.answers, c.today); return [c.name, {state: r.state, due: r.due}, c.expect]; });
+  out.unknown = day(CASES[0].signal, {track: 'renamed'}, '2026-01-01').state;
+  const nd = () => s.signals.find(x => x.id === 'sample-notice'), two = () => s.signals.find(x => x.id === 'sample-notice-2');
+  const see = g => [g.hits.map(h => h.status + '/' + (h.deadline ? h.deadline.state : '-')), g.due, g.choose];
+  out.term = [see(nd()), see(two())];
+  await D.answer(s, 'sample-notice', [nd().hits[0].seq], 'track', 'bioequivalence');
+  await D.answer(s, 'sample-notice', [nd().hits[1].seq], 'track', 'in_vitro');
+  await D.answer(s, 'sample-notice-2', [two().hits[0].seq], 'target', 'yes');
+  out.term.push(see(nd()), see(two()));
+  await D.answer(s, 'sample-notice', [nd().hits[1].seq], 'submitted', 'yes');
+  await D.answer(s, 'sample-notice-2', [two().hits[0].seq], 'target', 'no');
+  out.term.push(see(nd()), see(two()));
   const ck = {id: 'n', match: {check_seqs: ['1']}, asks: [{id: 'target', label: '대상', need: '제품명과 업체명 일치, 확인 필요', options: [{v: 'yes', ko: '대상', hit: true}, {v: 'no', ko: '대상 아님', hit: false}]}]};
   const p1 = P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: '정제수'}), jj = (x, a) => { const h = P.judge(x, p1, a); return [h.status, h.need || '', h.field]; };
   out.check = [jj(ck), jj(ck, {target: 'yes'}), jj(ck, {target: 'no'}), jj({match: {excipients: ['정제수']}})];
-  function cb0() { return GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'mfds-2026-164'); }
   const sc = await D.load(GRM_MEMBER_SAMPLE.db[4].info), sg = id => sc.signals.find(x => x.id === id);
-  out.notice = [sg('mfds-2026-527').hits.map(h => h.seq).sort(), sg('mfds-2026-164').hits.length, sg('mfds-2026-164').ended.map(h => h.seq)];
-  out.fictional = s.signals.filter(x => /^mfds-/.test(x.id)).length;
+  out.notice = [sg('mfds-notice:ntc0004:16397').hits.map(h => h.seq).sort(), sg('mfds-notice:ntc0004:16255').hits.length, sg('mfds-notice:ntc0004:16255').ended.map(h => h.seq)];
+  out.fictional = s.signals.filter(x => /^mfds-notice/.test(x.id)).length;
   const real = GRM_MEMBER_SAMPLE.db.filter(c => c.info.id[0] === 'a').flatMap(c => c.rows).map(P.detail);
   out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, docs: Object.keys(P.detail({...GRM_MEMBER_SAMPLE.db.flatMap(c => c.rows).find(r => r.item_seq === p.seq), doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE', ud: 'javascript:alert(1)', nb: 'https://example.com/a'}}).docs), exp: p.exported, form: p.form, kind: p.permit_kind, chart: p.chart, contract: p.contract, permit: p.permit_date, st: p.status, chg: p.change_date}));
   out.partial = await D.load(GRM_MEMBER_SAMPLE.db[3].info).then(x => [x.products.length, x.total]);
@@ -199,7 +212,7 @@ globalThis.location = {hostname: HOST, search: ''};
 
 
 def _node(host):
-    r = subprocess.run([shutil.which("node"), "-"], input=f"const HOST={json.dumps(host)};" + NODE % (DATA, SAMPLE),
+    r = subprocess.run([shutil.which("node"), "-"], input=f"const HOST={json.dumps(host)}, CASES={json.dumps(CASES)};" + NODE % (DATA, SAMPLE),
                        capture_output=True, text=True, encoding="utf-8", timeout=60)
     if r.returncode:
         raise AssertionError(r.stderr[-1500:])
@@ -277,8 +290,25 @@ class DataTest(unittest.TestCase):
     def test_blank_excipients_reach_excipient_signals_only(self):
         self.assertEqual(self.o["blankOn"], [1, 1, 0])
 
-    def test_staged_dates(self):
-        self.assertEqual(self.o["sched"], [["2026-12-31", ["next", "past", "past"], "2026-12-31"], ["2026-12-31", ["past"] * 3, "2026-03-31"]])
+    def test_deadline_rule_is_the_mail_rule(self):
+        # 같은 파일을 파이썬 시험(mfds_reeval.item_deadline_state)도 읽는다 — 화면과 메일이 다른 날을 말하지 않게.
+        self.assertGreaterEqual(len(self.o["cases"]), 19)
+        self.assertEqual({c[1]["state"] for c in self.o["cases"]}, {"choose_track", "open", "waiting_notice", "overdue", "submitted"})
+        for name, got, want in self.o["cases"]:
+            self.assertEqual(got, want, name)
+        self.assertEqual(self.o["unknown"], "choose_track")       # 모르는 갈래를 '지남'으로 말하지 않는다
+
+    def test_no_single_date_until_the_member_chooses(self):
+        t, d = self.o["term"], lambda n: (datetime.now(timezone(timedelta(hours=9))) + timedelta(days=n)).date().isoformat()
+        self.assertEqual(t[0], [["yes/choose_track"] * 3, "", 3])
+        self.assertEqual(t[1], [["ask/-"], "", 0])                # 대상인지 답하기 전에는 기한이 없다
+        self.assertEqual(sorted(t[2][0]), ["yes/choose_track", "yes/open", "yes/open"])
+        self.assertEqual(t[2][1:], [d(20), 1])
+        self.assertEqual(t[3], [["yes/choose_track"], "", 1])
+        self.assertEqual((sorted(t[4][0])[-1], t[4][1]), ("yes/submitted", d(110)))
+        self.assertEqual(t[5], [["no/-"], "", 0])
+
+    def test_notice_targets(self):
         # 공고 목록에 있어도 취하된 제품(200100903)은 제출 대상으로 세지 않는다
         self.assertEqual(self.o["notice"], [["199200930", "200711399"], 0, ["200100903"]])
         # 가상 제품을 실제 공고의 대상으로 보이지 않는다

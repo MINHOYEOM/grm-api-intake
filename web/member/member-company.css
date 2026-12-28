@@ -51,10 +51,18 @@
 .mc-v-no::before{height:1.5px;top:.8em;border-radius:0;background:var(--muted)}
 .mc-v-ref{font-weight:500}
 .mc-v-ref::before{background:none;border:1.5px solid var(--muted)}
-.mc-stages{margin-bottom:34px;border-top:1px solid var(--line-2)}
+.mc-tracks{display:grid;gap:26px;margin-bottom:34px}
+.mc-tracks>div>p{margin-bottom:8px}
+.mc-pick b{font-size:18px}
+.mc-term{display:block;font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.mc-term .mc-sub{font-weight:400}
+.mc-term.mc-sub{font-weight:400;color:var(--muted)}
+.mc-term.mc-late{color:var(--coral-2)}
+.mc-own{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.mc-own input{min-height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.mc-stages{border-top:1px solid var(--line-2)}
 .mc-stages li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px}
 .mc-stages time{font-variant-numeric:tabular-nums}
-.mc-st-next{font-weight:600}.mc-st-next time,.mc-st-next span:last-child{color:var(--coral-2)}
 .mc-stages .mc-st-past{color:var(--muted);font-weight:400}
 .mc-ans select{margin-top:8px}
 /* 첫 화면 */

@@ -16,8 +16,10 @@
      getReports() / saveReport(signalId, seq, reason)   reason 이 "" 면 취소
      getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·doing·done·not_applicable
    removeRegistration 은 답·알림·처리 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
-   시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{due, label}], steps[], refs[]} (글 칸은 _en 짝)
-     ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다. stages 가 있으면 due 는 그날그날 다음 단계로 정해진다.
+   시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
+     ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다.
+     stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. 갈래 질문(options 에 track)이 있으면 회원이 고르기 전에는 기한 하나를 정하지 않는다.
+     품목별 답 track·submitted("yes")·due(YYYY-MM-DD)는 기한에만 쓴다.
    저장: 답과 알림은 member_answer_set/remove(질문 이름은 소문자·숫자·밑줄, 알림은 'mismatch'), 처리 기록은 member_note_set.
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
    허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
@@ -150,8 +152,9 @@
     }
     var out = { seq: p.seq, field: field, text: hits.map(function (h) { return h.name; }).join(", "), names: hits.map(function (h) { return h.name; }), asks: [], given: [] };
     if (sig.ref) { out.status = "ref"; return out; }
-    var no = false, open = null, soft = null;   // soft = 고른 답이 해당도 해당 아님도 가르지 않음(hit 없음)
+    var no = false, open = null, soft = null, track = trackAsk(sig);   // soft = 고른 답이 해당도 해당 아님도 가르지 않음(hit 없음)
     (sig.asks || []).forEach(function (q) {
+      if (q === track) return;
       var find = function (v) { return v ? q.options.filter(function (x) { return x.v.toLowerCase() === String(v).toLowerCase(); })[0] : null; };
       var marked = hits.map(function (h) { return find(h.known[q.id]); }), bad = marked.filter(function (o) { return o && o.hit; })[0];
       marked.forEach(function (o) { if (o && !out.given.some(function (g) { return g.o === o; })) out.given.push({ q: q, o: o }); });
@@ -166,15 +169,27 @@
     if (out.status === "ask") { var by = open ? soft || open : {}; out.need = by.need; out.need_en = by.need_en; }
     return out;
   }
-  // 단계가 여럿인 기한 — 다음에 올 날이 기한이고, 모두 지났으면 마지막 날이다.
   function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
-  function schedule(list, today) {
-    var all = (list || []).slice().sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
-    var next = all.filter(function (x) { return x.due >= today; })[0], at = next ? next.due : all.length ? all[all.length - 1].due : "";
-    var rows = all.map(function (x) { return { due: x.due, label: x.label, label_en: x.label_en, state: x.due < today ? "past" : x.due === at ? "next" : "later" }; });
-    var same = rows.filter(function (x) { return x.due === at; });
-    return { due: at, label: same.map(function (x) { return x.label; }).join(", "), label_en: same.map(function (x) { return x.label_en || x.label; }).join(", "),
-      rows: rows.filter(function (x) { return x.state !== "past"; }).concat(rows.filter(function (x) { return x.state === "past"; })) };
+  // 갈래(시험 종류·제출 자료)를 묻는 질문은 기한만 정하고 판정에는 쓰지 않는다.
+  function trackAsk(sig) { return (sig.asks || []).filter(function (q) { return q.options.some(function (o) { return o.track; }); })[0]; }
+  // 한 품목의 기한 상태 — 메일이 쓰는 mfds_reeval.item_deadline_state 와 같은 규칙이다. 두 쪽을 한 시험 자료로 견준다.
+  //   갈래를 고르기 전에는 기한 하나를 고르지 않는다. 날짜 없는 단계만 회원이 적은 날로 채운다. 당일은 남은 날이다.
+  function deadline(sig, ans, today) {
+    ans = ans || {};
+    if (ans.submitted === "yes") return { state: "submitted", due: null, stages: [] };
+    var list = sig.stages && sig.stages.length ? sig.stages : [{ due: sig.due || null, label: sig.due_label, label_en: sig.due_label_en }];
+    if (list.some(function (x) { return x.track; })) {
+      var mine = list.filter(function (x) { return ans.track && x.track === ans.track; });
+      if (!mine.length) return { state: "choose_track", due: null, stages: list };
+      list = mine;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ans.due || "")) list = list.map(function (x) {
+      if (x.due) return x;
+      var c = {}; Object.keys(x).forEach(function (k) { c[k] = x[k]; }); c.due = ans.due; c.typed = true; return c;
+    });
+    var ahead = list.map(function (x) { return x.due; }).filter(function (d) { return d && d >= today; }).sort();
+    if (ahead.length) return { state: "open", due: ahead[0], stages: list };
+    return { state: list.some(function (x) { return !x.due; }) ? "waiting_notice" : "overdue", due: null, stages: list };
   }
 
   var RANK = { ask: 0, yes: 1, ref: 2, no: 3 };
@@ -187,6 +202,12 @@
       if (!h) return;
       if (h.field === "blank") { if (p.status === "active") blank.push(p.seq); return; }
       h.product = p; h.reported = reports[key] || "";
+      // 기한은 대상으로 정해진 정상 제품에만 둔다.
+      if (sig.stages && h.status === "yes" && !ended(p)) {
+        var a = answers[key] || {}, q = trackAsk(sig);
+        h.deadline = deadline(sig, a, kstToday()); h.typed = a.due || ""; h.submitted = a.submitted === "yes";
+        if (q) h.track = { id: q.id, label: q.label, label_en: q.label_en, need: q.need, need_en: q.need_en, options: q.options, value: h.deadline.state === "choose_track" ? "" : a.track || "" };
+      }
       (ended(p) ? old : hits).push(h);
     });
     var byRank = function (a, b) { return RANK[a.status] - RANK[b.status] || a.product.name.localeCompare(b.product.name, "ko"); };
@@ -200,8 +221,10 @@
     v.own = live.concat(old).some(function (h) { return h.own; });
     v.due = sig.due || "";
     if (sig.stages) {
-      var d = schedule(sig.stages, kstToday());
-      v.due = d.due; v.due_label = d.label; v.due_label_en = d.label_en; v.stages = d.rows;
+      var on = live.filter(function (h) { return h.deadline; }), of = function (s) { return on.filter(function (h) { return h.deadline.state === s; }); };
+      v.choose = of("choose_track").length; v.late = of("overdue").length; v.waiting = of("waiting_notice").length;
+      v.due = of("open").map(function (h) { return h.deadline.due; }).sort()[0] || "";
+      v.due_items = of("open").filter(function (h) { return h.deadline.due === v.due; }).length;
     }
     return v;
   }
@@ -291,5 +314,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, schedule: schedule, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    signalView: signalView, deadline: deadline, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

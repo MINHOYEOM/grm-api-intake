@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T20:34:19Z",
+ "generated_at": "2026-12-28T20:43:36Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52379360700,
+    "databaseId": 52381620641,
     "status": "in_progress",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-28T20:42:50Z",
+    "updatedAt": "2026-12-28T20:43:01Z",
+    "headBranch": "main",
+    "displayTitle": "회원 마이페이지: 허가 자료 범위, 허가 목록에서 찾지 못한 제품, 처분받은 업체 (스위치 꺼짐) (#2861)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52381620641"
+   },
+   {
+    "databaseId": 52381565280,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-28T20:42:30Z",
+    "updatedAt": "2026-12-28T20:42:53Z",
+    "headBranch": "main",
+    "displayTitle": "통합 검색: 업체 이름 오타에 글까지 보이고, 뜻이 다른 글을 걷어 낸다 (#2862)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52381565280"
+   },
+   {
+    "databaseId": 52379360700,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-28T20:29:32Z",
-    "updatedAt": "2026-12-28T20:29:40Z",
+    "updatedAt": "2026-12-28T20:35:47Z",
     "headBranch": "feat/zero-suggest-1229",
     "displayTitle": "지적 검색: 0건이면 건수가 있는 비슷한 검색어를 권한다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52379360700"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "운영 센터: 멈춘 서비스만 빨간 띠, 나머지는 할 일로 + 로그인 점검 (#2810)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52376864118"
-   },
-   {
-    "databaseId": 52376758128,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T20:14:24Z",
-    "updatedAt": "2026-12-28T20:20:46Z",
-    "headBranch": "claude/search-typo-1229",
-    "displayTitle": "통합 검색: 업체 이름 오타에 글까지 보이고, 뜻이 다른 글을 걷어 낸다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52376758128"
-   },
-   {
-    "databaseId": 52376725834,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T20:14:13Z",
-    "updatedAt": "2026-12-28T20:18:33Z",
-    "headBranch": "claude/member-company-scope-1229",
-    "displayTitle": "회원 마이페이지: 허가 자료 범위, 허가 목록에서 찾지 못한 제품, 처분받은 업체 (스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52376725834"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52381634953,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T20:42:55Z",
+    "updatedAt": "2026-12-28T20:43:20Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52381634953"
+   },
+   {
     "databaseId": 52380072404,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52373140102"
-   },
-   {
-    "databaseId": 52371887679,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T19:46:27Z",
-    "updatedAt": "2026-12-28T19:46:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52371887679"
    }
   ],
   "grm-findings-translate-apply.yml": [

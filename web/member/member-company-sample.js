@@ -132,7 +132,7 @@
     .concat(["971P", "974P", "980", "981", "5984"].map(function (g) { return { v: g, ko: g, en: g, need: "제조원 확인 필요", need_en: "Confirm with the manufacturer" }; }));
   var STUDY = {"id": "track", "label": "시험 종류", "label_en": "Study type", "need": "시험 종류 확인 필요", "need_en": "Confirm the study type", "options": [{"v": "bioequivalence", "ko": "생물학적동등성시험", "en": "Bioequivalence study", "track": "bioequivalence"}, {"v": "in_vitro", "ko": "생체외시험", "en": "In vitro study", "track": "in_vitro"}, {"v": "done", "ko": "시험을 이미 마침", "en": "Testing already completed", "track": "done"}]};
   var TARGET = {"id": "target", "label": "재평가 대상 여부", "label_en": "Re-evaluation target", "need": "제품명과 업체명 일치, 확인 필요", "need_en": "Product and company names match: please confirm", "options": [{"v": "yes", "ko": "대상", "en": "Target", "hit": true}, {"v": "no", "ko": "대상 아님", "en": "Not a target", "hit": false}]};
-  var SUBMISSION = {"id": "track", "label": "제출 자료", "label_en": "Submission", "need": "제출 자료 확인 필요", "need_en": "Confirm the submission", "options": [{"v": "data", "ko": "자료 제출", "en": "Data submitted", "track": "data"}, {"v": "plan", "ko": "계획서 제출", "en": "Plan submitted", "track": "plan"}]};
+  var SUBMISSION = {"id": "track", "label": "제출 자료", "label_en": "Submission", "need": "제출 자료 확인 필요", "need_en": "Confirm the submission", "options": [{"v": "data", "ko": "자료 제출", "en": "Data submission", "track": "data"}, {"v": "plan", "ko": "계획서 제출", "en": "Plan submission", "track": "plan"}]};
   var SIGNALS = [
     { id: "sample-notice", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions",
       summary: "", summary_en: "", published: day(-120), match: { seqs: inj }, asks: [STUDY],
@@ -200,7 +200,7 @@
     },
     listSignals: function () {
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
-      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS permits, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3) }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3) }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: SIGNALS });
+      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS licences, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3) }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3) }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4) }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: SIGNALS });
     },
     getAnswers: function () { return reply(store().answers || {}); },
     saveAnswers: function (sid, seqs, q, v) {

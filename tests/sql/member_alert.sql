@@ -85,11 +85,9 @@ declare r record; t text;
 begin
   select * into r from public.member_alert_inputs();
   t := row_to_json(r)::text;
-  if t ~ 'SECRET|가상제약|가상주|use_grade' then raise exception '답·메모·이름이 섞였다'; end if;
+  if t ~ 'SECRET|가상제약|가상주|use_grade|doing' then raise exception '답·메모·이름이 섞였다'; end if;
   perform public.t_is(r.active, '["198500227"]'::jsonb, 'active items only');
-  perform public.t_is(r.answers, '[{"item": "198500227", "answer": "in_vitro", "signal": "mfds-notice:ntc0004:16397", "question": "track"}]'::jsonb, 'deadline answers');
-  perform public.t_is(jsonb_array_length(r.reported), 1, 'mismatch without the reason');
-  perform public.t_is(r.notes, '[{"signal": "mfds-notice:ntc0004:16397", "status": "doing"}]'::jsonb, 'status without memo');
+  perform public.t_is(r.since, (now() at time zone 'Asia/Seoul')::date, 'joined today');
   perform public.t_is(r.told, '[]'::jsonb, 'nothing told');
   if not r.seen @> '["mfds-notice:ntc0004:16397"]' then raise exception '켜기 전 시그널이 새것으로 나간다: %', r.seen; end if;
   if (select count(*) from jsonb_array_elements(r.signals) s where s ->> 'kind_code' = 'reevaluation' and jsonb_array_length(s -> 'stages') > 0) < 1 then
@@ -100,6 +98,17 @@ reset role;
 update public.mfds_member_signal set created_at = now() + interval '1 hour' where id = 'mfds-notice:ntc0004:16397';
 set role service_role;
 select public.t_is((select seen @> '["mfds-notice:ntc0004:16397"]' from public.member_alert_inputs()), false, 'later signal is new');
+
+-- '확인함' 을 누른 시그널만 빠지고, 되돌리면 다시 나온다. 답 표는 읽지 않는다.
+reset role;
+select public.t_is((select prosrc ~ 'member_answer|memo' from pg_proc where oid = 'public.member_alert_inputs(uuid, integer)'::regprocedure), false, 'answers are never read');
+update public.member_note set status = 'done' where user_id = :'a';
+set role service_role;
+select public.t_is((select signals @> '[{"id": "mfds-notice:ntc0004:16397"}]' from public.member_alert_inputs()), false, 'confirmed signal is left out');
+reset role;
+update public.member_note set status = 'open' where user_id = :'a';
+set role service_role;
+select public.t_is((select signals @> '[{"id": "mfds-notice:ntc0004:16397"}]' from public.member_alert_inputs()), true, 'undo brings it back');
 
 -- 3. 하루 한 줄, 알린 것과 닿지 못한 것
 insert into public.member_alert_mail (user_id, day, status, keys, counts, items)

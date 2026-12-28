@@ -4,7 +4,7 @@
 -- member_alert_mail: 회원·날짜마다 한 줄이라 하루 한 통을 표가 막는다. keys 는 '시그널|품목|기한 날짜|구간'.
 --   이메일 주소, 회사·제품 이름, 메일 본문, 열어 봤는지는 담지 않는다.
 -- member_alert_pref: 켬·끔과 언어. 회원이 직접 켠 줄만 보낸다. 줄이 없으면 끔이다.
--- 서버 작업은 회원의 답 표를 읽지 못한다(221). 기한 계산에 쓰는 답만 member_alert_inputs 가 준다. 메모와 '맞지 않음' 까닭은 주지 않는다.
+-- 서버 작업은 회원의 답과 메모를 받지 않는다. member_alert_inputs 가 회원의 표시에서 보는 것은 '확인함'뿐이고, 그것도 시그널을 빼는 데만 쓴다.
 -- 보관: 1년이 지난 보낸 기록은 발송 작업이 지운다(member_alert_prune). 담긴 기한이 아직 남은 줄은 그 기한까지 둔다.
 -- 탈퇴(on delete cascade)와 한꺼번에 지우기(member_data_clear) 때 함께 지워진다.
 
@@ -54,8 +54,7 @@ grant select on public.member_alert_pref to service_role;
 
 -- 발송 작업의 입력. 알림을 직접 켰고, 회사를 등록했고, 메일 주소를 확인한 회원만. 번호 순서로 p_limit 명씩.
 create function public.member_alert_inputs(p_after uuid default null, p_limit integer default 20)
-returns table (user_id uuid, lang text, signals jsonb, active jsonb, seen jsonb,
-               answers jsonb, reported jsonb, notes jsonb, told jsonb, lost jsonb)
+returns table (user_id uuid, lang text, since date, signals jsonb, active jsonb, seen jsonb, told jsonb, lost jsonb)
 language sql stable security definer set search_path = '' as $$
   with who as (
     select m.user_id as uid, p.lang, greatest(max(m.created_at), p.enabled_at) as joined
@@ -68,15 +67,16 @@ language sql stable security definer set search_path = '' as $$
   ), sig as materialized (
     select w.uid, w.joined, s.item
       from who w cross join lateral jsonb_array_elements(public.member_signal_list_for(w.uid) -> 'items') s(item)
+     where not exists (select 1 from public.member_note n   -- 확인함(done). 예전 값 not_applicable 도 같다
+       where n.user_id = w.uid and n.signal_id = s.item ->> 'id' and n.status in ('done', 'not_applicable'))
   ), seqs as (
     select distinct g.uid, q.seq
       from sig g cross join lateral (
         select jsonb_array_elements_text(coalesce(g.item #> '{match,seqs}', '[]'::jsonb))
         union all select jsonb_array_elements_text(coalesce(g.item #> '{match,check_seqs}', '[]'::jsonb))) q(seq)
   )
-  select w.uid, w.lang,
-    coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', g.item -> 'id', 'kind_code', g.item -> 'kind_code',
-        'ref', g.item -> 'ref', 'match', g.item -> 'match', 'due', g.item -> 'due', 'asks', g.item -> 'asks'))
+  select w.uid, w.lang, (w.joined at time zone 'Asia/Seoul')::date,
+    coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', g.item -> 'id', 'kind_code', g.item -> 'kind_code', 'match', g.item -> 'match'))
         || case when g.item ? 'stages' then jsonb_build_object('stages', g.item -> 'stages') else '{}'::jsonb end)
       from sig g where g.uid = w.uid), '[]'::jsonb),
     coalesce((select jsonb_agg(q.seq) from seqs q join public.mfds_permit_item i on i.item_seq = q.seq
@@ -84,13 +84,6 @@ language sql stable security definer set search_path = '' as $$
     -- 회사를 등록하고 알림을 켜기 전부터 있던 시그널은 화면에서 본 것이다. 오래된 것은 기록을 지운 뒤에도 새것이 되지 않게 함께 뺀다.
     coalesce((select jsonb_agg(d.id) from sig g join public.mfds_member_signal d on d.id = g.item ->> 'id'
       where g.uid = w.uid and (d.created_at <= w.joined or d.created_at < now() - interval '330 days')), '[]'::jsonb),
-    coalesce((select jsonb_agg(jsonb_build_object('signal', a.signal_id, 'item', a.item_seq, 'question', a.question, 'answer', a.answer))
-      from public.member_answer a where a.user_id = w.uid
-       and (a.question in ('target', 'track', 'due_result', 'exclusion') or a.question like 'submitted\_%')), '[]'::jsonb),
-    coalesce((select jsonb_agg(jsonb_build_object('signal', a.signal_id, 'item', a.item_seq))
-      from public.member_answer a where a.user_id = w.uid and a.question = 'mismatch'), '[]'::jsonb),
-    coalesce((select jsonb_agg(jsonb_build_object('signal', n.signal_id, 'status', n.status))
-      from public.member_note n where n.user_id = w.uid), '[]'::jsonb),
     coalesce((select jsonb_agg(distinct k) from public.member_alert_mail a, unnest(a.keys) k
       where a.user_id = w.uid and a.status in ('sending', 'sent', 'delivered')), '[]'::jsonb),
     coalesce((select jsonb_agg(distinct k) from public.member_alert_mail a, unnest(a.keys) k

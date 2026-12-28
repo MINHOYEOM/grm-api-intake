@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """회원 시그널 알림 메일 — 하루 한 통, 건수와 마이페이지 주소만(LLM 0, 기본 꺼짐).
 
-언제: 새 시그널이 나온 날, 기한 90·30·7일 전, 기한이 지난 날.
-기한 상태는 mfds_reeval.item_deadline_state 를 그대로 부른다. 여기서는 그 답을 '알릴 일'로만 바꾼다.
+언제: 새 시그널이 나온 날, 기한 90·30·7일 전, 기한이 지난 다음 날(한 번).
+회원에게 묻지 않는다. 제품이 공고 대상이면 해당할 수 있는 기한 날짜를 모두 센다(mfds_reeval.item_deadline_state 의 '답 없음' 결과).
+지난 기한은 날짜가 지났다는 사실만 알린다. 냈는지는 모르므로 미제출이라고 적지 않는다.
 
 알릴 일의 열쇠 = 시그널|품목|기한 날짜|구간(90·30·7·over). 표 member_alert_mail 에 남고 같은 열쇠는 다시 보내지 않는다.
   - 구간은 '오늘 들어 있는 가장 급한 칸'이다. 30일 전 실행이 빠졌으면 29일 전에 30 칸으로 나간다. 지나간 90 칸은 따로 보내지 않는다.
   - 날짜가 열쇠에 있어 공고 날짜가 바뀌면 새 열쇠가 되어 다시 센다.
-  - 대상 여부·시험 종류를 고르지 않은 품목(confirm_target·choose_track)은 공고의 모든 갈래 날짜로 센다. 같은 날짜·구간이면
-    고른 뒤에도 열쇠가 같아, 화면에서 답한 다음 날 같은 일로 또 보내지 않는다.
   - 반송·막힘으로 닿지 못한 줄의 열쇠는 '알린 것'으로 치지 않는다. 주소가 고쳐지면 그때도 남은 일만 다시 나간다.
-보내지 않는 것: 제출함으로 표시한 단계, 대상 아님, '맞지 않음'으로 알린 품목, 처리 상태가 완료·해당 없음인 시그널, 정상이 아닌 품목.
+보내지 않는 것: '확인함'을 누른 시그널(표 함수가 아예 주지 않는다), 정상이 아닌 품목, 회사를 등록하고 알림을 켜기 전에 이미 지난 기한.
 
 받는 사람: 마이페이지에서 알림 메일을 직접 켠 회원만(표의 기본은 끔). 켜지 않은 회원의 자료는 읽지도 않는다.
 
@@ -68,22 +67,14 @@ def bucket(due: str, today: str) -> str:
     return next((str(b) for b in BUCKETS if left <= b), "")
 
 
-def item_todos(signal: dict[str, Any], seq: str, answers: dict[str, str], today: str) -> list[Todo]:
+def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "") -> list[Todo]:
     sid = signal["id"]
-    key = lambda d: f"{sid}|{seq}|{d}|{bucket(d, today)}"  # noqa: E731
-    r = item_deadline_state(signal, seq, answers, today)
-    if r["state"] in ("confirm_target", "choose_track"):
-        days = {x.get("due") for x in signal.get("stages") or [{"due": signal.get("due")}]}
-        keys = tuple(sorted(key(d) for d in days if d and bucket(d, today)))
-        return [Todo("check", keys, (sid, seq), sid)] if keys else []
+    stages = item_deadline_state(signal, seq, {}, today)["stages"] or signal.get("stages") or []
     out = []
-    late = set(r.get("missed") or [])
-    for x in r["stages"]:
-        if x["key"] in late and bucket(x["due"], today):
-            out.append(Todo("late", (key(x["due"]),), (sid, seq, x["key"]), sid))
-    b = bucket(r["due"], today) if r["due"] else ""
-    if b:
-        out.append(Todo("due" + b, (key(r["due"]),), (sid, r["due"]), sid))
+    for d in sorted({x["due"] for x in stages if x.get("due")}):
+        b = bucket(d, today)
+        if b and not (b == "over" and d < since):
+            out.append(Todo("late" if b == "over" else "due" + b, (f"{sid}|{seq}|{d}|{b}",), (sid, d), sid))
     return out
 
 
@@ -91,26 +82,18 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
     """회원 한 사람의 자료(member_alert_inputs 의 줄) → 오늘 기준 알릴 일 전부(이미 알린 것 포함)."""
     active = set(m.get("active") or [])
     seen = set(m.get("seen") or [])
-    answers: dict[tuple[str, str], dict[str, str]] = {}
-    for a in m.get("answers") or []:
-        answers.setdefault((a["signal"], a["item"]), {})[a["question"]] = a["answer"]
-    wrong = {(x["signal"], x["item"]) for x in m.get("reported") or []}
-    closed = {x["signal"] for x in m.get("notes") or [] if x["status"] in ("done", "not_applicable")}
     out: list[Todo] = []
     for s in m.get("signals") or []:
         sid, match = s["id"], s.get("match") or {}
-        if sid in closed:
-            continue
-        seqs = [q for q in [*(match.get("seqs") or []), *(match.get("check_seqs") or [])] if (sid, q) not in wrong]
+        seqs = [*(match.get("seqs") or []), *(match.get("check_seqs") or [])]
         live = [q for q in seqs if q in active]
         # 회수·처분은 만료·취하 제품에도 남는다. 원료 규제(families)는 품목을 화면에서 가리므로 새 시그널로만 알린다.
         shown = live or (seqs if s.get("kind_code") in ("recall", "action") else []) or match.get("families")
         if shown and sid not in seen:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
-        if s.get("kind_code") != "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
-            continue
-        for q in live:
-            out += item_todos(s, q, answers.get((sid, q), {}), today)
+        if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
+            for q in live:
+                out += item_todos(s, q, today, m["since"])
     return out
 
 

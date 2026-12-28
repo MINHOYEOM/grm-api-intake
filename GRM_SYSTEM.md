@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.375` |
+| 문서 버전 | `v1.376` |
 | 최종 수정일 | 2026-12-28 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -785,6 +785,8 @@ grm-api-intake/
 ├─ reconciliation_service.py          # 소스별 주간 수집량의 비정상 낙차 판정
 ├─ site_probe.py                      # 방문자가 받는 GRM 사이트 응답 일일 점검
 ├─ watchlist_notify_service.py        # GRM 워치리스트 주간 이메일 발송
+├─ member_alert_service.py            # 회원 시그널 알림 메일 — 새 시그널, 기한 90·30·7일 전, 지난 다음 날 한 번. 회원에게 묻지 않고 공고의 날짜마다 센다. 하루 한 통, 직접 켠 회원만, 공개 기록에 회원·건수 없음(스위치 `GRM_MEMBER_ALERT` 꺼짐)
+├─ member_alert_copy.py               # 위 메일의 문구·모양(국문·영문, COPY 한곳). 회사·제품 이름 없이 건수와 마이페이지 링크만
 ├─ reply_candidates.py            # 브리프 회신 칸 주간 후보·남은 일(--todo)·영문 초안(--draft)(규칙·읽기만, §4.6)
 ├─ reply_letters.py               # 회신 칸이 볼 경고서한 본문을 공개 지적에서 직접 읽기(anon, 읽기만, §4.6)
 ├─ return_body_check.py           # 반납 직전 본문 대조 — `본문 통과` 뒤 바뀐 카드·칸 찾기(reply_stage finish·delta_bridge)
@@ -826,6 +828,7 @@ grm-api-intake/
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
 │  ├─ migrations/222_mfds_permit_store.sql # 식약처 허가 품목 표(품목코드 1줄, 코드 없는 성분 배열 포함)·성분 코드 사전(같은 물질 여러 코드 = group_key)·바뀐 칸 이력(한국 날짜)·이어하기 지점. 표는 service_role 만, 읽기는 authenticated jsonb 함수 4개(회사 찾기·회사 품목(키+번호, 총 건수·쪽)·품목 상세·성분 역검색). **미적용**. 시험 `tests/test_mfds_permit_store_222.py`
 │  ├─ migrations/224_member_signal_list.sql # 회원 시그널 목록 member_signal_list(p_entp_key 기본 null — 값이 있으면 등록 전 미리 보기, 없으면 auth.uid() 로 등록 회사(221 상한 5곳)의 허가번호 줄을 모두 읽는다) + 시그널 표·대상 품목 표. 재평가 공고 5건 시드(mfds_reeval.py seed 로 생성)·카보머 원료 규제 1건. 221·222 뒤에 적용, **미적용**. 시험 `tests/test_mfds_reeval.py`
+│  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함' 시그널 제외)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)
 │  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 메모(`member_note`)·제품별 답(`member_answer`) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
@@ -899,6 +902,7 @@ grm-api-intake/
 │  ├─ test_clause_term_fragments_1226.py # 조항 '핵심 용어': 이름의 괄호에서 떨어진 토막(iii·analytical·qualification …)이 다른 뜻에 붙지 않는다(clause_text_page.FRAGMENT_RULES)
 │  ├─ fixtures/mfds_dosage_group_values_1224.json · test_firm_dosage_group_1224.py # 식약처 적합판정 제형 칸 운영 값 251가지(값·행 수만) + firm.js 제형 묶음 규칙 node 시험(등급·제제류·제형·세부 제형 손실 0, 표시 줄에 없는 글자가 있으면 '제형 원문')
 │  ├─ fixtures/member_deadline_cases.json · test_mfds_reeval.py # 재평가 품목 기한 상태(item_deadline_state) 공용 시험 자료 — 화면 JS·메일이 같은 답(confirm_target·not_target·choose_track·open·waiting_notice·overdue·submitted)을 내는지 견준다
+│  ├─ test_member_alert_service.py · sql/member_alert.sql # 알림 메일: 언제·한 번만·한도·멈춘 발송·공개 기록 + 표 권한(격리 PostgreSQL)
 │  ├─ test_wl_sub_bullets_1226.py   # 경고서한 문서 'FDA 요구사항' 목록의 원문 글머리표 'o' → 안쪽 목록 줄(render.request_rows, 끝이 불분명한 줄은 그대로)
 │  ├─ test_firm_site_view_1225.py   # 업체 화면 '제조소별 기록' node 시험(제조소=FEI, 이름이 같아도 FEI 가 다르면 다른 줄, FEI 없는 기록은 '제조소 확인 안 됨'으로 남겨 합=전체, 최근 5곳+더 보기, 고르면 두 줄, 1곳이면 종전 화면)
 │  ├─ js/ops_home_render.js · fixtures/ops_home_sample.json · test_ops_center_home_ui.py # 운영 센터 홈 렌더러 Node 시험(직원 태그=DB 필드만·4상태 글자·결재 버튼 상태(처리 중·처리됨·오류)·금지 디자인·금지 문구) + admin 배선 계약(중복 id·숫자 옮겨 오기·테마 토큰·ops_decide 잠금)
@@ -981,6 +985,8 @@ grm-api-intake/
    ├─ grm-ops-center-sql-check.yml       # [운영 센터] 122·123·124·127(시드)·125(결정 쓰기)·126(업무 지시)·128(자동 측정) 를 격리 PostgreSQL 에서 실행 + 뮤테이션 — PR 경로 필터, 비밀값 없음
    ├─ grm-intake-exclusion-sql-check.yml  # [제외 장부] 130 위에 214 를 격리 PostgreSQL 에서 실행(저장·보존·권한·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-member-signal-sql-check.yml   # [회원 시그널] 222 위에 224 를 격리 PostgreSQL 에서 실행(자기 회사만·seqs/check_seqs·anon 불가·시드 수·change_key·되돌리기) — PR 경로 필터, 비밀값 없음
+   ├─ grm-member-alert-mail.yml          # [회원 알림 메일] 매일 08:20 KST, 저장소 변수 GRM_MEMBER_ALERT 가 비면 안 돈다(dry=읽기만, send=발송)
+   ├─ grm-member-alert-sql-check.yml     # [회원 알림 메일] 221·222·224 위에 알림 표를 격리 PostgreSQL 에 얹어 권한·보관·되돌리기를 본다 — PR 경로 필터, 비밀값 없음
    ├─ grm-mfds-signal-product-sql-check.yml # [회수·처분 연결] 222 위에 223 을 격리 PostgreSQL 에서 실행(저장·같은 성분·못 이은 까닭·권한·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-country-names-sql-check.yml  # [나라 이름표] 057 위에 215 를 격리 PostgreSQL 에서 실행(함수 번호·권한·표 재작성·잠금·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-rum-excess-sql-check.yml     # [방문 통계] 188 상태 위에 216 을 격리 PostgreSQL 에서 실행(겹침·합계 일치·권한·되돌리기) — PR 경로 필터, 비밀값·운영 DB 없음

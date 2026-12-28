@@ -7,7 +7,7 @@ from __future__ import annotations
 from html import escape
 
 # 급한 순서. 메일의 줄 순서와 제목에 쓰는 갈래, 하루 한도가 찼을 때 먼저 보낼 순서가 모두 이것이다.
-KINDS = ("late", "due7", "check", "due30", "due90", "new")
+KINDS = ("due7", "late", "due30", "due90", "new")
 
 OFF = "#alerts"               # 마이페이지의 켬·끔 자리
 
@@ -16,11 +16,10 @@ COPY = {
         "subject": "GRM 알림: {label}({value})",
         "head": "마이페이지에서 확인할 일",
         "cta": "마이페이지 열기", "path": "/me/",
-        "foot": "마이페이지에 회사를 등록한 회원에게 보내는 메일입니다.",
+        "foot": "마이페이지에서 알림 메일을 켠 회원에게 보내는 메일입니다.",
         "off": "알림 메일 끄기",
-        "late": ("기한이 지난 제출", "{n}건", "{n}건"),
+        "late": ("지난 기한", "{n}건", "{n}건"),
         "due7": ("7일 안 기한", "{n}건", "{n}건"),
-        "check": ("대상 여부·시험 종류 확인 필요", "제품 {n}개", "제품 {n}개"),
         "due30": ("30일 안 기한", "{n}건", "{n}건"),
         "due90": ("90일 안 기한", "{n}건", "{n}건"),
         "new": ("새 시그널", "{n}건", "{n}건"),
@@ -29,11 +28,10 @@ COPY = {
         "subject": "GRM alert: {label} ({value})",
         "head": "Items to check on My page",
         "cta": "Open My page", "path": "/en/me/",
-        "foot": "You receive this email because you added a company on your GRM My page.",
+        "foot": "You receive this email because you turned on alert emails on your GRM My page.",
         "off": "Turn off alert emails",
-        "late": ("Past due", "{n} submission", "{n} submissions"),
+        "late": ("Past deadlines", "{n} deadline", "{n} deadlines"),
         "due7": ("Due within 7 days", "{n} deadline", "{n} deadlines"),
-        "check": ("Scope or study type to confirm", "{n} product", "{n} products"),
         "due30": ("Due within 30 days", "{n} deadline", "{n} deadlines"),
         "due90": ("Due within 90 days", "{n} deadline", "{n} deadlines"),
         "new": ("New signals", "{n} signal", "{n} signals"),

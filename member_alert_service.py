@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""회원 시그널 알림 메일 — 하루 한 통, 건수와 마이페이지 주소만(LLM 0, 기본 꺼짐).
+
+언제: 새 시그널이 나온 날, 기한 90·30·7일 전, 기한이 지난 날.
+기한 상태는 mfds_reeval.item_deadline_state 를 그대로 부른다. 여기서는 그 답을 '알릴 일'로만 바꾼다.
+
+알릴 일의 열쇠 = 시그널|품목|기한 날짜|구간(90·30·7·over). 표 member_alert_mail 에 남고 같은 열쇠는 다시 보내지 않는다.
+  - 구간은 '오늘 들어 있는 가장 급한 칸'이다. 30일 전 실행이 빠졌으면 29일 전에 30 칸으로 나간다. 지나간 90 칸은 따로 보내지 않는다.
+  - 날짜가 열쇠에 있어 공고 날짜가 바뀌면 새 열쇠가 되어 다시 센다.
+  - 대상 여부·시험 종류를 고르지 않은 품목(confirm_target·choose_track)은 공고의 모든 갈래 날짜로 센다. 같은 날짜·구간이면
+    고른 뒤에도 열쇠가 같아, 화면에서 답한 다음 날 같은 일로 또 보내지 않는다.
+  - 반송·막힘으로 닿지 못한 줄의 열쇠는 '알린 것'으로 치지 않는다. 주소가 고쳐지면 그때도 남은 일만 다시 나간다.
+보내지 않는 것: 제출함으로 표시한 단계, 대상 아님, '맞지 않음'으로 알린 품목, 처리 상태가 완료·해당 없음인 시그널, 정상이 아닌 품목.
+
+하루 한 통: (회원, 날짜) 줄을 먼저 잡고(status sending) 보낸다. 줄을 못 잡으면 보내지 않는다. 발송 요청은 한 번만 하고 되풀이하지
+않는다(끊긴 요청을 다시 보내면 두 통이 된다). 결과를 모르는 줄은 다음 실행이 Brevo 기록으로 확인한다.
+한도: Brevo 무료 하루 300통을 뉴스레터·구독 확인 메일과 함께 쓴다. 한 번에 MAX_SENDS 통까지, 급한 순서로 보낸다.
+  넘친 회원은 기록을 남기지 않아 다음 날 다시 계산돼 나간다. Brevo 가 한도로 거절하면 그 자리에서 멈춘다.
+
+공개 실행 기록에는 이메일·회원 번호·회사·건수를 적지 않는다. 리포트는 됐는지와 오류 종류뿐이다. 건수는 표에만 있다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Callable
+from urllib.parse import quote
+
+import requests
+
+import member_alert_copy
+from mfds_reeval import item_deadline_state
+from watchlist_notify_service import (
+    SITE_BASE_URL_DEFAULT, _headers, _request_with_retry, crash_note, fetch_user_emails,
+)
+
+KST = timezone(timedelta(hours=9))
+BUCKETS = (7, 30, 90)
+MAX_SENDS = 100
+CHECK_DAYS = 3                 # 도착 여부를 Brevo 기록에서 되짚는 날수
+PAGE = 20
+TABLE = "member_alert_mail"
+_BREVO = "https://api.brevo.com/v3"
+
+
+# ── 알릴 일(순수) ─────────────────────────────────────────────────────────────
+@dataclass(frozen=True)
+class Todo:
+    kind: str                  # member_alert_copy.KINDS
+    keys: tuple[str, ...]      # 이 일로 '알림'이 되는 열쇠
+    unit: tuple[str, ...]      # 건수를 세는 단위(화면 위쪽 숫자와 같은 단위)
+    signal: str
+
+
+def bucket(due: str, today: str) -> str:
+    left = (date.fromisoformat(due) - date.fromisoformat(today)).days
+    if left < 0:
+        return "over"
+    return next((str(b) for b in BUCKETS if left <= b), "")
+
+
+def item_todos(signal: dict[str, Any], seq: str, answers: dict[str, str], today: str) -> list[Todo]:
+    sid = signal["id"]
+    key = lambda d: f"{sid}|{seq}|{d}|{bucket(d, today)}"  # noqa: E731
+    r = item_deadline_state(signal, seq, answers, today)
+    if r["state"] in ("confirm_target", "choose_track"):
+        days = {x.get("due") for x in signal.get("stages") or [{"due": signal.get("due")}]}
+        keys = tuple(sorted(key(d) for d in days if d and bucket(d, today)))
+        return [Todo("check", keys, (sid, seq), sid)] if keys else []
+    out = []
+    late = set(r.get("missed") or [])
+    for x in r["stages"]:
+        if x["key"] in late:
+            out.append(Todo("late", (key(x["due"]),), (sid, seq, x["key"]), sid))
+    b = bucket(r["due"], today) if r["due"] else ""
+    if b:
+        out.append(Todo("due" + b, (key(r["due"]),), (sid, r["due"]), sid))
+    return out
+
+
+def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
+    """회원 한 사람의 자료(member_alert_inputs 의 줄) → 오늘 기준 알릴 일 전부(이미 알린 것 포함)."""
+    active = set(m.get("active") or [])
+    seen = set(m.get("seen") or [])
+    answers: dict[tuple[str, str], dict[str, str]] = {}
+    for a in m.get("answers") or []:
+        answers.setdefault((a["signal"], a["item"]), {})[a["question"]] = a["answer"]
+    wrong = {(x["signal"], x["item"]) for x in m.get("reported") or []}
+    closed = {x["signal"] for x in m.get("notes") or [] if x["status"] in ("done", "not_applicable")}
+    out: list[Todo] = []
+    for s in m.get("signals") or []:
+        sid, match = s["id"], s.get("match") or {}
+        if sid in closed:
+            continue
+        seqs = [q for q in [*(match.get("seqs") or []), *(match.get("check_seqs") or [])] if (sid, q) not in wrong]
+        live = [q for q in seqs if q in active]
+        # 회수·처분은 만료·취하 제품에도 남는다. 원료 규제(families)는 품목을 화면에서 가리므로 새 시그널로만 알린다.
+        shown = live or (seqs if s.get("kind_code") in ("recall", "action") else []) or match.get("families")
+        if shown and sid not in seen:
+            out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
+        if s.get("ref") or not (s.get("stages") or s.get("due")):
+            continue
+        for q in live:
+            out += item_todos(s, q, answers.get((sid, q), {}), today)
+    return out
+
+
+def pending(todos: list[Todo], told: set[str]) -> list[Todo]:
+    return [t for t in todos if any(k not in told for k in t.keys)]
+
+
+def tally(todos: list[Todo]) -> dict[str, int]:
+    return {k: n for k in member_alert_copy.KINDS if (n := len({t.unit for t in todos if t.kind == k}))}
+
+
+def by_signal(todos: list[Todo]) -> list[dict[str, Any]]:
+    """마이페이지의 '메일로 받지 못한 알림' 줄: 시그널마다 가장 급한 갈래 하나."""
+    best: dict[str, str] = {}
+    for t in sorted(todos, key=lambda t: member_alert_copy.KINDS.index(t.kind)):
+        best.setdefault(t.signal, t.kind)
+    return [{"signal": s, "kind": k} for s, k in best.items()]
+
+
+def urgency(counts: dict[str, int]) -> int:
+    return min(member_alert_copy.KINDS.index(k) for k in counts)
+
+
+# ── 바깥(회원 자료·발송 기록·Brevo) ───────────────────────────────────────────
+class Failed(Exception):
+    """오류 종류만 담는다. 서버가 돌려준 글은 담지 않는다."""
+
+
+class Store:
+    def __init__(self, url: str, key: str):
+        self.url, self.key = url.rstrip("/"), key
+
+    def _call(self, method: str, path: str, what: str, *, params=None, body=None, prefer: str = "") -> Any:
+        headers = dict(_headers(self.key))
+        if prefer:
+            headers["Prefer"] = prefer
+        _s, data, err = _request_with_retry(method, f"{self.url}/rest/v1/{path}", headers=headers,
+                                            params=params, json_body=body)
+        if err:
+            raise Failed(f"{what}:{err}")
+        return data
+
+    def members(self) -> list[dict[str, Any]]:
+        out, after = [], None
+        while True:
+            rows = self._call("POST", "rpc/member_alert_inputs", "members", body={"p_after": after, "p_limit": PAGE}) or []
+            out += rows
+            if len(rows) < PAGE:
+                return out
+            after = rows[-1]["user_id"]
+
+    def emails(self, ids: set[str]) -> dict[str, str]:
+        out, err = fetch_user_emails(self.url, self.key, ids)
+        if err:
+            raise Failed(f"emails:{err}")
+        return out
+
+    def open_mails(self, since: str) -> list[dict[str, Any]]:
+        return self._call("GET", TABLE, "mails", params={
+            "select": "user_id,day,status,message_id", "status": "in.(sending,sent)", "day": f"gte.{since}",
+            "order": "day,user_id", "limit": 1000}) or []
+
+    def claim(self, row: dict[str, Any]) -> bool:
+        """오늘 줄을 잡는다. 이미 있으면 False. 같은 날 확실히 못 보낸 줄(failed)만 다시 잡는다."""
+        got = self._call("POST", TABLE, "claim", body=row, prefer="resolution=ignore-duplicates,return=representation")
+        if got:
+            return True
+        return bool(self._call("PATCH", TABLE, "claim", params={
+            "user_id": f"eq.{row['user_id']}", "day": f"eq.{row['day']}", "status": "eq.failed"},
+            body={k: v for k, v in row.items() if k not in ("user_id", "day")}, prefer="return=representation"))
+
+    def mark(self, user_id: str, day: str, **change: Any) -> None:
+        self._call("PATCH", TABLE, "mark", params={"user_id": f"eq.{user_id}", "day": f"eq.{day}"},
+                   body=change, prefer="return=minimal")
+
+
+class Mailer:
+    def __init__(self, api_key: str, sender_name: str, sender_email: str):
+        self.headers = {"api-key": api_key, "accept": "application/json", "content-type": "application/json"}
+        self.sender = {"name": sender_name, "email": sender_email}
+
+    def refused(self, email: str) -> str:
+        """이 주소가 막혀 있으면 까닭('bounce'·'unsubscribed'), 아니면 ''. Brevo 의 막힘 목록과 연락처의 수신 거부를 본다."""
+        code = self.blocked().get(email.lower())
+        if code:
+            return "bounce" if code in ("hardBounce", "adminBlocked") else "unsubscribed"
+        s, data, err = _request_with_retry("GET", f"{_BREVO}/contacts/{quote(email, safe='')}", headers=self.headers)
+        if s == 404:
+            return ""
+        if err:
+            raise Failed(f"contact:{err}")
+        return "unsubscribed" if (data or {}).get("emailBlacklisted") is True else ""
+
+    def blocked(self) -> dict[str, str]:
+        if not hasattr(self, "_blocked"):
+            out: dict[str, str] = {}
+            for off in range(0, 100_000, 100):
+                _s, data, err = _request_with_retry("GET", f"{_BREVO}/smtp/blockedContacts", headers=self.headers,
+                                                    params={"limit": 100, "offset": off})
+                if err:
+                    raise Failed(f"blocked:{err}")
+                rows = (data or {}).get("contacts") or []
+                for r in rows:
+                    out[str(r.get("email") or "").lower()] = str((r.get("reason") or {}).get("code") or "unknown")
+                if len(rows) < 100:
+                    break
+            self._blocked = out
+        return self._blocked
+
+    def events(self, email: str, since: str, until: str) -> list[dict[str, Any]]:
+        _s, data, err = _request_with_retry("GET", f"{_BREVO}/smtp/statistics/events", headers=self.headers, params={
+            "email": email, "startDate": since, "endDate": until, "tags": "member-alert", "limit": 100})
+        if err:
+            raise Failed(f"events:{err}")
+        return (data or {}).get("events") or []
+
+    def send(self, to: str, mail: dict[str, str]) -> tuple[str, str]:
+        """(결과, 메시지 번호). 결과: sent · limit(한도) · failed(확실히 안 나감) · unknown(나갔는지 모름). 한 번만 요청한다."""
+        body = {"sender": self.sender, "to": [{"email": to}], "replyTo": {"email": self.sender["email"]},
+                "subject": mail["subject"], "htmlContent": mail["html"], "textContent": mail["text"],
+                "headers": {"List-Unsubscribe": f"<mailto:{self.sender['email']}?subject=unsubscribe-member-alert>"},
+                "tags": ["member-alert"]}
+        try:
+            r = requests.post(f"{_BREVO}/smtp/email", headers=self.headers, json=body, timeout=20)
+        except requests.exceptions.RequestException:
+            return "unknown", ""
+        if r.status_code in (402, 429):
+            return "limit", ""
+        if r.status_code >= 500:
+            return "unknown", ""
+        if r.status_code >= 400:
+            try:
+                code = str((r.json() or {}).get("code") or "")
+            except (ValueError, AttributeError):
+                code = ""
+            return ("limit" if code == "not_enough_credits" else "failed"), ""
+        try:
+            return "sent", str((r.json() or {}).get("messageId") or "")
+        except (ValueError, AttributeError):
+            return "sent", ""
+
+
+def outcome(row: dict[str, Any], events: list[dict[str, Any]]) -> str:
+    """Brevo 기록으로 본 이 줄의 상태. 바꿀 것이 없으면 ''. 열어 봤는지는 보지 않는다."""
+    mine = [e for e in events if not row.get("message_id") or e.get("messageId") == row["message_id"]]
+    names = {str(e.get("event") or "") for e in mine}
+    if "delivered" in names:
+        return "delivered"
+    if names & {"hardBounces", "bounces", "blocked", "invalid", "error"}:
+        return "bounced"
+    if names:
+        return "sent" if row["status"] == "sending" else ""
+    return "failed" if row["status"] == "sending" else ""
+
+
+# ── 실행 ──────────────────────────────────────────────────────────────────────
+def settle(store: Store, mailer: Mailer, today: str, note: Callable[[str], None]) -> None:
+    """지난 며칠 보낸 줄의 도착·반송을 적는다. 오늘 줄은 건드리지 않는다(아직 기록이 안 왔을 수 있다)."""
+    since = (date.fromisoformat(today) - timedelta(days=CHECK_DAYS)).isoformat()
+    rows = [r for r in store.open_mails(since) if r["day"] < today]
+    emails = store.emails({r["user_id"] for r in rows}) if rows else {}
+    for r in rows:
+        if not emails.get(r["user_id"]):
+            continue
+        try:
+            new = outcome(r, mailer.events(emails[r["user_id"]], r["day"], today))
+            if new:
+                store.mark(r["user_id"], r["day"], status=new, reason="bounce" if new == "bounced" else None)
+        except Failed as exc:
+            note(str(exc))
+
+
+def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str = SITE_BASE_URL_DEFAULT,
+        now: "datetime | None" = None, cap: int = MAX_SENDS) -> dict[str, Any]:
+    today = (now or datetime.now(timezone.utc)).astimezone(KST).date().isoformat()
+    report: dict[str, Any] = {"mode": "send" if send else "dry_run", "day": today, "finished": False,
+                              "stopped_at_limit": False, "errors": []}
+
+    def note(what: str) -> None:
+        if what not in report["errors"]:
+            report["errors"].append(what)
+
+    try:
+        if send:
+            settle(store, mailer, today, note)
+        queue = []
+        for m in store.members():
+            if not m.get("enabled", True):
+                continue
+            left = pending(member_todos(m, today), set(m.get("told") or []))
+            if left:
+                queue.append((urgency(tally(left)), m["user_id"], m, left))
+        queue.sort(key=lambda x: x[:2])
+        if not send:
+            report["finished"] = True
+            return report
+        emails = store.emails({q[1] for q in queue}) if queue else {}
+    except Failed as exc:
+        note(str(exc))
+        return report
+
+    used = 0
+    for _u, uid, m, left in queue:
+        email = emails.get(uid)
+        if not email:
+            note("no_email")
+            continue
+        row = {"user_id": uid, "day": today, "keys": sorted({k for t in left for k in t.keys}),
+               "counts": tally(left), "items": by_signal(left), "message_id": None, "reason": None}
+        try:
+            why = mailer.refused(email)
+            if why:
+                # 보내지 않고 '받지 못한 알림'으로만 남긴다. 이미 남긴 일로 날마다 줄을 늘리지 않는다.
+                if pending(left, set(m.get("lost") or [])):
+                    store.claim(dict(row, status="blocked", reason=why))
+                continue
+            if used >= cap:
+                report["stopped_at_limit"] = True
+                break
+            if not store.claim(dict(row, status="sending")):
+                continue
+            used += 1
+            mail = member_alert_copy.build(row["counts"], lang=m.get("lang") or "ko", site_base_url=site_base_url)
+            result, message_id = mailer.send(email, mail)
+            if result == "sent":
+                store.mark(uid, today, status="sent", message_id=message_id or None)
+            elif result in ("limit", "failed"):
+                store.mark(uid, today, status="failed")
+                if result == "limit":
+                    report["stopped_at_limit"] = True
+                    break
+                note("send_failed")
+            else:
+                note("send_unknown")   # 줄은 sending 으로 남고 다음 실행이 확인한다
+        except Failed as exc:
+            note(str(exc))
+    report["finished"] = True
+    return report
+
+
+def main(argv: "list[str] | None" = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+    ap = argparse.ArgumentParser(description="회원 시그널 알림 메일(기본: 읽기만)")
+    ap.add_argument("--send", action="store_true", help="실제로 보낸다")
+    ap.add_argument("--output")
+    args = ap.parse_args(argv)
+    env = lambda k, d="": os.environ.get(k, d).strip()  # noqa: E731
+    url, key = env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY")
+    brevo, sender = env("NEWSLETTER_API_KEY"), env("GRM_NEWSLETTER_SENDER_EMAIL")
+    if not (url and key) or (args.send and not (brevo and sender)):
+        print("member_alert_service: 설정이 비어 있음", file=sys.stderr)
+        return 2
+    mailer = Mailer(brevo, env("GRM_NEWSLETTER_SENDER_NAME", "Global Regulatory Monitor"), sender) if args.send else None
+    try:
+        report = run(Store(url, key), mailer, send=args.send,
+                     site_base_url=env("GRM_SITE_BASE_URL") or SITE_BASE_URL_DEFAULT)
+    except Exception as exc:
+        report = {"finished": False, "errors": [crash_note(exc)]}
+    text = json.dumps(report, ensure_ascii=False, indent=2)
+    print(text)
+    if args.output:
+        with open(args.output, "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+    if report.get("stopped_at_limit"):
+        print("::warning title=회원 알림 메일::하루 한도에 닿아 남은 알림은 다음 실행으로 넘김", file=sys.stderr)
+    return 1 if report["errors"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

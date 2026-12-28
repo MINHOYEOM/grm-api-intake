@@ -421,6 +421,15 @@ class StateTest(unittest.TestCase):
         self.assertIn("return x.checked && !x.plan.next_due;", UI)
         self.assertIn('var k = away(x) ? "seen" : kindOf(x);', UI)
 
+    def test_numbers_agree_between_screens(self):
+        # 후보의 제품 수는 등록 뒤 첫 화면과 같은 정상 허가 수, 제품 한 건의 시그널 수는 목록과 같은 최근 것.
+        self.assertIn("act = c.active == null ? c.total : c.active;", UI)
+        self.assertNotIn("N(c.total)", UI)
+        self.assertIn("var hits = recent(p), old = sigs(p)", UI)
+
+    def test_mail_rule_for_reviewed_signals_is_written(self):
+        self.assertIn('T("확인함을 누른 시그널", "Signals marked reviewed"), T("기한 7일 전 한 번"', UI)
+
     def test_registration_has_no_mail_choice(self):
         self.assertNotIn("checkbox", UI)
         self.assertNotIn("mc-mail", UI)

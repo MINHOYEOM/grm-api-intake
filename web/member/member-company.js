@@ -233,7 +233,8 @@
     add(bell, [el("h2", { tabindex: "-1" }, T("알림 메일", "Email alerts")),
       d === undefined ? el("p", { "class": "mc-m" }, T("불러오는 중", "Loading")) : d === null ? el("p", null, T("알림 메일 상태를 확인하지 못했습니다", "Could not check email alerts"))
         : facts([[T("받는 주소", "Sent to"), user && user.email], [T("상태", "Status"), !d.enabled ? T("꺼짐", "Off") : d.reason === "bounce" ? T("반송", "Bounced") : d.reason === "unsubscribed" ? T("수신 거부한 주소", "Unsubscribed address") : T("켜짐", "On")],
-          [T("마지막 도착", "Last delivered"), d.last_ok], [T("보내는 날", "Sent on"), T("새 시그널이 나온 날, 기한 90일·30일·7일 전, 기한이 지난 날", "New signals; 90, 30 and 7 days before a deadline; when a deadline passes")]]),
+          [T("마지막 도착", "Last delivered"), d.last_ok], [T("보내는 날", "Sent on"), T("새 시그널이 나온 날, 기한 90일·30일·7일 전, 기한이 지난 날", "New signals; 90, 30 and 7 days before a deadline; when a deadline passes")],
+          [T("확인함을 누른 시그널", "Signals marked reviewed"), T("기한 7일 전 한 번", "Once, 7 days before the deadline")]]),
       b, mail.err ? el("p", { "class": "mc-err" }, mail.err) : null]);
     if (had && b) b.focus({ preventScroll: true });
     if (!d || !d.enabled || !d.reason || !d.lost_count) return;
@@ -270,13 +271,15 @@
         live.textContent = rows.length ? T("후보 " + rows.length + "곳", rows.length + " matches") : T("찾은 회사 없음", "No company found");
         if (!rows.length) { add(list, el("li", null, live.textContent)); return; }
         rows.forEach(function (c) {
-          var now = company && company.id === c.id, sub = c.reps.slice(0, 2).map(function (p) { return p.name; }).join(", ");
+          var now = company && company.id === c.id, act = c.active == null ? c.total : c.active;   // 첫 화면과 같은 수(정상 허가). 모를 때만 전체 수
+          // 쉼표만 다음 줄에 남지 않게 이름 끝 두 글자와 묶는다.
+          var sub = c.reps.slice(0, 2).map(function (p, i, l) { return i < l.length - 1 ? [p.name.slice(0, -2), el("span", { "class": "mc-nb" }, p.name.slice(-2) + ","), " "] : p.name; });
           var b = button("mc-ok", now ? T("등록됨", "Added") : T("등록", "Add"), function () { pick(c, b); }, null, cname(c) + " " + (now ? T("등록됨", "added") : T("등록", "add")));
           b.disabled = !!now;
           add(list, el("li", null, el("div", null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
             c.former.length ? el("small", null, T("이전 이름 ", "Formerly "), ko("span", "", c.former.join(", "))) : null,
-            c.total ? ko("small", "", sub) : el("small", null, T("허가 제품 없음", "No licensed products"))),
-            el("span", { "class": "mc-m" }, T("제품 " + N(c.total) + "개", cnt(c.total, "product"))), b));
+            act ? el("small", { lang: EN ? "ko" : null }, sub) : el("small", null, T("허가 제품 없음", "No licensed products"))),
+            el("span", { "class": "mc-m" }, T("제품 " + N(act) + "개", cnt(act, "product"))), b));
         });
       }).catch(function () {
         if (n !== seq || mine !== turn) return;
@@ -398,7 +401,7 @@
     part("own", own, g.own);
     part("term", term, g.term);
     part("regs", regs, g.regs);
-    part("cases", KIND.cases, g.cases, g.older.length ? fold("older", T("이전 사례 보기", "Show earlier cases"), T(N(g.older.length) + "건, ", N(g.older.length) + " ") + g.older[0].published, cards(g.older), "mc-wide") : null);
+    part("cases", KIND.cases, g.cases, g.older.length ? fold("older", T("이전 사례 보기", "Show earlier cases"), T(N(g.older.length) + "건, ", N(g.older.length) + ", ") + g.older[0].published, cards(g.older), "mc-wide") : null);
     if (!any && state.sources.length) out.push(sec(!(ok.own && ok.term && ok.regs && ok.cases) ? T("확인한 자료에서 걸리는 시그널 없음", "No matching signals in the sources checked") : T("걸리는 시그널 없음", "No matching signals"),
       el("ul", { "class": "mc-zero" }, [[own, ok.own], [term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]].map(function (x) { return el("li", null, x[0], x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
     if (state.changes.length) out.push(changes());
@@ -445,7 +448,7 @@
     // 기관이 공개를 끝낸 원문은 빈 화면으로 이어지므로 링크 대신 끝난 날을 적는다.
     if (g.closed && daysTo(g.closed) < 0) return el("span", { "class": "mc-gone" }, tx(g, "closed_by"), T(" 공개 종료 ", " posting ended "), el("time", { datetime: g.closed }, g.closed));
     if (!/^https:\/\//.test(g.url || "")) return null;
-    var t = g.stages ? T("공고 원문", "Notice (Korean)") : T("원문", /[가-힣]/.test(g.src || "") && !/^FDA/.test(g.src) ? "Source (Korean)" : "Source");
+    var t = g.stages ? T("공고 원문", "Notice (Korean)") : T("원문", /^https:\/\/[^/]+\.kr\//.test(g.url) ? "Source (Korean)" : "Source");
     return el("a", { "class": "mc-lnk", href: g.url, target: "_blank", rel: "noopener noreferrer", "aria-label": tx(g, "src") + ", " + t }, t);
   }
   // 이어진 까닭 — 허가 자료와 공고에 적힌 대로만. 영문 성분 이름은 자료가 줄 때만 옮긴다.
@@ -482,10 +485,10 @@
   // 기한표 — 갈래마다 날짜가 달라도 모두 보인다. 지난 것은 날짜가 지났다는 사실만 적는다(냈는지는 모른다).
   function dueName(g) { return tx(g.words, "track") ? T(g.words.track + "별 기한", "Deadlines by " + tx(g.words, "track").toLowerCase()) : term1; }
   var term1 = T("제출 기한", "Submission deadlines");
-  function dueText(x, bare) {
+  function dueText(x) {
     if (!x.due) return el("span", { "class": "mc-m" }, tx(x, "due_text").replace(/^제출기한은 /, "") || T("날짜 없음", "No date given"));
     var d = el("time", { datetime: x.due }, x.due);
-    return x.passed ? el("span", { "class": "mc-past" }, bare ? "" : T("기한 ", ""), d, T(" 지남", " past")) : el("span", { "class": "mc-when" }, d, " ", el("small", null, left(x.due)));
+    return x.passed ? el("span", { "class": "mc-past" }, d, T(" 지남", " past")) : el("span", { "class": "mc-when" }, d, " ", el("small", null, left(x.due)));
   }
   function byDate(a, b) { var x = a.x.due || "9", y = b.x.due || "9"; return x < y ? -1 : x > y ? 1 : 0; }
   // 90일 넘게 지난 기한은 접고, 접힌 줄에도 날짜를 적는다. 남은 줄이 없으면 접지 않는다.
@@ -573,7 +576,7 @@
         kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : null, original(g))), check(g)),
       tx(g, "summary") ? el("p", { "class": "mc-sum" }, tx(g, "summary")) : null, gaps(g),
       el("div", { "class": "mc-split" }, el("div", null,
-        g.stages ? sec(dueName(g), table([tx(g.words, "track") || T("구분", "Type"), T("제출 자료", "Submission"), T("기한", "Deadline")], every(g).sort(byDate).map(function (r) { return [el("b", null, tx(r.t, "label")), tx(r.x, "label"), dueText(r.x, true)]; }))) : null,
+        g.stages ? sec(dueName(g), table([tx(g.words, "track") || T("구분", "Type"), T("제출 자료", "Submission"), T("기한", "Deadline")], every(g).sort(byDate).map(function (r) { return [el("b", null, tx(r.t, "label")), tx(r.x, "label"), dueText(r.x)]; }))) : null,
         g.hits.length ? sec(about(g, g.hits), rows(g.hits)) : null,
         g.ended.length ? sec(T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product")), rows(g.ended)) : null,
         (g.tables || []).filter(function (t) { return !t.after; }).map(tableOf),
@@ -594,7 +597,7 @@
   function byName(a, b) { return a.name.localeCompare(b.name, "ko", { numeric: true }); }
   // 회사·제품에 난 것, 기한, 규제, 다른 회사 사례 순. 확인함은 맨 뒤로 보낸다.
   function rankOf(x) { var g = x.sig; return away(g) ? 4 : { own: 0, term: 1, regs: 2, cases: 3 }[sortOf(g)]; }
-  // 첫 화면에서 접은 이전 사례는 목록에 붙이지 않는다. 제품 한 건에는 모두 보인다.
+  // 첫 화면에서 접은 이전 사례는 목록과 수에 넣지 않는다. 제품 한 건에서는 접어 둔다.
   function recent(p) { return sigs(p).filter(function (x) { return sortOf(x.sig) !== "cases" || daysTo(x.sig.published) >= -SOON; }); }
   function sigs(p) { return (state.bySeq[p.seq] || []).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
   function ptable(list, withSig) {
@@ -646,7 +649,7 @@
   }
   // 첨가제 옆 표시와 시그널은 이어진 자료가 있을 때만 나온다. 없을 때 괜찮다는 말을 적지 않는다.
   function productView(p) {
-    var hits = sigs(p), mats = p.materials.length ? p.materials : p.actives, ST = T("규격", "Standard"), AM = T("분량", "Amount");
+    var hits = recent(p), old = sigs(p).filter(function (x) { return hits.indexOf(x) < 0 && !hits.some(function (y) { return y.sig === x.sig; }); }), mats = p.materials.length ? p.materials : p.actives, ST = T("규격", "Standard"), AM = T("분량", "Amount");
     function sigline(x) {
       var g = x.sig, k = sortOf(g), w = when(g), t = el("time", { datetime: w[0] }, w[0]);
       return el("li", null, el("span", { "class": "mc-m" }, KIND[k]), el("div", null, link("mc-p", "signal", g.id, tx(g, "title")),
@@ -663,7 +666,8 @@
       el("p", { "class": "mc-meta" }, EN && p.name_en ? el("span", null, p.name_en) : null, kinds(p).map(function (k) { return ko("span", "", k); }), el("span", null, pstatus(p) + (p.ended ? " " + p.ended : "")),
         state.as_of ? el("span", { "class": "mc-num" }, T("식약처 허가 자료 ", "MFDS licence data ") + stamp(state.as_of)) : null))), gaps(null, "sources"),
       el("div", { "class": "mc-split" }, el("div", null,
-        hits.length ? sec(T("시그널 " + N(hits.length) + "건", cnt(hits.length, "signal")), el("ul", { "class": "mc-sg" }, hits.map(sigline))) : null,
+        hits.length || old.length ? sec(hits.length ? T("시그널 " + N(hits.length) + "건", cnt(hits.length, "signal")) : T("시그널", "Signals"), [hits.length ? el("ul", { "class": "mc-sg" }, hits.map(sigline)) : null,
+          old.length ? fold("pold", T("이전 사례 보기", "Show earlier cases"), T(N(old.length) + "건, ", N(old.length) + ", ") + old[0].sig.published, el("ul", { "class": "mc-sg" }, old.map(sigline)), "mc-wide") : null]) : null,
         sec(T("주성분", "Active ingredient"), table([T("성분", "Ingredient"), AM, ST], mats.map(function (m) { return [ko("b", "", ingr(p, m.name)), ko("span", "", [m.per && m.per + " 중", m.amount].filter(Boolean).join(" ")), m.spec ? ko("span", "", m.spec) : null]; }))),
         sec(p.excipients_known ? T("첨가제 " + N(ex.length) + "개", cnt(ex.length, "excipient")) : T("첨가제", "Excipients"),
           p.excipients_known ? el("ul", { "class": "mc-ig" }, ex.map(function (x) { return el("li", null, ko("b", "", x.i.name), x.m.length ? el("span", null, x.m.map(function (y) { return link("mc-lnk", "signal", y.sig.id, tx(y.sig, "tag") || tx(y.sig, "src").split(",")[0]); })) : null); }))

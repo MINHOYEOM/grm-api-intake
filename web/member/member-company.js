@@ -328,6 +328,9 @@
   function sec(title, body) { return body ? el("section", { "class": "mc-sec" }, el("h2", null, title), body) : null; }
 
   // ── 시그널 첫 화면 ────────────────────────────────────────
+  // 회사 단위 처분은 처분 이름만 제목으로, 기간은 따로 적는다. 원문 제목은 근거에 그대로 있다.
+  function ttl(g) { return EN && g.title_en || (g.brief ? g.brief.name : tx(g, "title")); }
+  function term2(g) { return !g.brief ? null : el("span", { "class": "mc-num" }, el("time", { datetime: g.brief.from }, g.brief.from), " ~ ", el("time", { datetime: g.brief.to }, g.brief.to)); }
   function newest(a, b) { return (a.published || "") < (b.published || "") ? 1 : -1; }
   function every(g) { return g.plan.tracks.reduce(function (l, t) { return l.concat(t.stages.map(function (x) { return { t: t, x: x }; })); }, []); }
   function lastDue(g) { return every(g).map(function (r) { return r.x.due || ""; }).sort().pop() || ""; }
@@ -450,12 +453,12 @@
   function card(g) {
     var w = when(g), all = g.hits.length ? g.hits : g.ended, hot = g.plan.next_due && daysTo(g.plan.next_due) <= HOT, kind = sortOf(g), body;
     if (kind === "own") body = el("div", null, (g.lines || []).map(function (x) { return el("p", { "class": "mc-x" }, tx(x, "text")); }),
-      g.whole.length ? el("p", { "class": "mc-x" }, el("b", null, reach(g))) : null,
+      g.brief ? el("p", { "class": "mc-x" }, term2(g)) : null, g.whole.length ? el("p", { "class": "mc-x" }, el("b", null, reach(g))) : null,
       !all.length ? null : all.length > 1 || g.firmwide ? el("div", { "class": "mc-one" }, prods(g, all, 4)) : el("p", { "class": "mc-x" }, T("제품 상태: ", "Licence status: ") + pstatus(all[0].product)));
     else if (g.stages) body = el("div", { "class": "mc-two" }, prods(g, all, 3), el("div", null, el("h4", null, dueName(g)), dues(g)));
     else body = el("div", { "class": "mc-one mc-grid" }, prods(g, all, 4));
     return el("article", { "class": "mc-k" + (hot ? " mc-hot" : "") }, el("div", { "class": "mc-d" }, w[0] ? el("b", null, el("time", { datetime: w[0] }, w[0])) : null, el("span", null, w[1])),
-      el("div", { "class": "mc-b" }, el("h3", null, link("mc-t", "signal", g.id, tx(g, "title"), "open|" + g.id)),
+      el("div", { "class": "mc-b" }, el("h3", null, link("mc-t", "signal", g.id, ttl(g), "open|" + g.id)),
         kind === "own" && long(g) ? [el("p", { "class": "mc-m mc-cl" }, tx(g, "summary")), el("p", { "class": "mc-m mc-src" }, original(g))]
           : el("p", { "class": "mc-m" }, kind === "own" && tx(g, "summary") ? tx(g, "summary") : tx(g, "src"), " ", original(g)), body), check(g));
   }
@@ -535,7 +538,7 @@
   function fresh() { saving = {}; open = {}; said = ""; miss.textContent = ""; }
   function check(g) {
     var st = saving[g.id], t = T("확인함", "Reviewed");
-    return el("div", { "class": "mc-okw" }, el("button", { type: "button", "class": "mc-ok", "data-k": "ok|" + g.id, "aria-pressed": String(g.checked), "aria-busy": st === "ing" ? "true" : null, "aria-label": tx(g, "title") + ", " + t,
+    return el("div", { "class": "mc-okw" }, el("button", { type: "button", "class": "mc-ok", "data-k": "ok|" + g.id, "aria-pressed": String(g.checked), "aria-busy": st === "ing" ? "true" : null, "aria-label": ttl(g) + ", " + t,
       on: { click: function () { if (saving[g.id] !== "ing") save(g); } } }, ic(g.checked ? "circle-check" : "circle"), st === "ing" ? T("저장 중", "Saving") : t),
       st === "no" ? el("span", { "class": "mc-err" }, T("저장하지 못했습니다", "Not saved")) : null);
   }
@@ -555,7 +558,7 @@
     }, function () {
       if (who !== user) return;
       mine[g.id] = "no"; live.textContent = T("저장하지 못했습니다", "Not saved");
-      if (mine !== saving) miss.textContent = live.textContent = T("저장하지 못함: ", "Not saved: ") + tx(g, "title");
+      if (mine !== saving) miss.textContent = live.textContent = T("저장하지 못함: ", "Not saved: ") + ttl(g);
       redraw();
     });
   }
@@ -586,13 +589,13 @@
           /^https:\/\//.test(r.url || "") ? el("a", { "class": "mc-lnk", href: r.url, target: "_blank", rel: "noopener noreferrer", "aria-label": tx(r, "org") + ", " + tx(r, "text") + ", " + T("원문 보기", "View source") }, T("원문 보기", "View source")) : tx(r, "note") ? el("span", { "class": "mc-m" }, tx(r, "note")) : null);
       })) : null;
     }
-    put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top" }, el("div", null, el("p", { "class": "mc-kind" }, KIND[kind] + (kind === "regs" ? " · " + tx(g, "src") : "")), h1(tx(g, "title_short") || tx(g, "title")),
+    put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, KIND[kind] + (kind === "regs" ? " · " + tx(g, "src") : "")), h1(tx(g, "title_short") || ttl(g)),
       el("p", { "class": "mc-meta" }, kind === "regs" && g.due ? el("span", null, tx(g, "due_label") + " ", el("time", { datetime: w[0] }, w[0]), daysTo(g.due) < 0 ? T(" 지남", ", past") : ", " + left(g.due)) : el("span", null, tx(g, "src")),
         kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : null, original(g))), check(g)),
       tx(g, "summary") ? el("p", { "class": "mc-sum" }, tx(g, "summary")) : null, gaps(g),
       el("div", { "class": "mc-split" }, el("div", null,
         g.stages ? sec(dueName(g), table([tx(g.words, "track") || T("구분", "Type"), T("제출 자료", "Submission"), T("기한", "Deadline")], every(g).sort(byDate).map(function (r) { return [el("b", null, tx(r.t, "label")), tx(r.x, "label"), dueText(r.x)]; }))) : null,
-        g.whole.length ? sec(T("처분 범위", "Scope of the action"), el("p", null, reach(g))) : null,
+        g.whole.length ? sec(T("처분 범위", "Scope of the action"), el("ul", { "class": "mc-zero" }, el("li", null, reach(g), term2(g)))) : null,
         g.hits.length ? sec(about(g, g.hits), rows(g.hits)) : null,
         g.ended.length ? sec(T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product")), rows(g.ended)) : null,
         (g.tables || []).filter(function (t) { return !t.after; }).map(tableOf),
@@ -621,7 +624,7 @@
       var sub = p.status === "active" ? (EN ? "" : doseOf(p) || word(p.otc)) : pstatus(p) + (p.ended ? " " + p.ended : "");
       return [[name(p), sub ? ko("small", "", sub) : null], ko("span", "", EN && p.actives_en.length ? p.actives_en.join(", ") : p.actives.map(function (i) { return i.name; }).join(", ") || T("주성분 표기 없음", "Not stated"))].concat(withSig ? [recent(p).map(function (x) {
         var g = x.sig, k = sortOf(g);
-        return el("span", { "class": "mc-sl" }, tx(g, "title"), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" ? why(g, x.hit) : k === "own" && tx(g, "summary") ? "" : tx(g, "src"), g.checked ? T("확인함", "Reviewed") : ""].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null);
+        return el("span", { "class": "mc-sl" }, ttl(g), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" ? why(g, x.hit) : k === "own" && tx(g, "summary") ? "" : tx(g, "src"), g.checked ? T("확인함", "Reviewed") : ""].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null);
       })] : []);
     }), withSig ? "mc-pt mc-pz" : "mc-pt");
   }
@@ -668,7 +671,7 @@
     var hits = recent(p), old = sigs(p).filter(function (x) { return hits.indexOf(x) < 0 && !hits.some(function (y) { return y.sig === x.sig; }); }), mats = p.materials.length ? p.materials : p.actives, ST = T("규격", "Standard"), AM = T("분량", "Amount");
     function sigline(x) {
       var g = x.sig, k = sortOf(g), w = when(g), t = el("time", { datetime: w[0] }, w[0]);
-      return el("li", null, el("span", { "class": "mc-m" }, KIND[k]), el("div", null, link("mc-p", "signal", g.id, tx(g, "title")),
+      return el("li", null, el("span", { "class": "mc-m" }, KIND[k]), el("div", null, link("mc-p", "signal", g.id, ttl(g)),
         el("small", null, [x.hit.field === "product" ? "" : x.hit.field === "name" ? why(g, x.hit) : T("허가 표기 ", "") + why(g, x.hit), k === "regs" || k === "own" && tx(g, "summary") ? "" : tx(g, "src"), g.checked ? T("확인함", "Reviewed") : ""].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null),
         k === "regs" && g.due ? el("span", { "class": "mc-past" }, T(g.due_label + " ", ""), t, daysTo(g.due) < 0 ? T(" 지남", " past") : "") : k === "term" ? el("span", { "class": "mc-when" }, t, " ", el("small", null, w[1])) : el("span", null, t));
     }

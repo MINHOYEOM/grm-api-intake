@@ -457,6 +457,17 @@ class StateTest(unittest.TestCase):
         self.assertEqual(o["newcode"], [True, []])                  # 모르는 코드는 제목과 원문만. 코드를 적지 않는다
         self.assertIsNone(_state("none")["whole"])                  # 다른 회사에는 나오지 않는다
 
+    def test_only_the_known_title_shape_is_shortened(self):
+        t = "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"
+        same = [f"[행정처분] {t} — 예시제약(주)", "[행정처분] ○ 전(全) 제조업무정지 1개월(2027.1.11.~2027.2.10.) — 주식회사 예시제약"]
+        other = [f"[행정처분] {t} — 예시바이오", f"[행정처분] {t}", f"{t} — 예시제약(주)", "[행정처분] 의약품 제조업 허가취소(2027. 4. 20.자) — 예시제약(주)", f"[행정처분] {t} 및 경고 — 예시제약(주)",
+                 "[행정처분] 해당품목 판매업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.): 예시정 — 예시제약(주)", "[회수·판매중지] 예시정 — 예시제약(주)", ""]
+        got = _pure("console.log(JSON.stringify(%s.map(t => P.brief(t, {name: '예시제약(주)'}))));" % json.dumps(same + other))
+        self.assertEqual(got[0], {"name": "전 제조업무정지 1개월", "from": "2027-01-11", "to": "2027-02-10"})
+        self.assertEqual((got[1]["name"], got[1]["to"]), ("전(全) 제조업무정지 1개월", "2027-02-10"))
+        self.assertEqual(got[2:], [None] * len(other))               # 꼴이 다르면 원문 제목 그대로
+        self.assertIn("[{ text: g.title, text_en: g.title_en", UI)   # 근거에는 원문 제목
+
     def test_an_unlinked_signal_is_never_dropped_silently(self):
         for mode in ("home", "none"):
             lost = _state(mode)["lost"]

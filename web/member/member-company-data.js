@@ -237,6 +237,15 @@
     return { next_due: next, next: list.filter(function (x) { return next && x.due === next; }).map(function (x) { return { track: or(x.track), key: x.key }; }), tracks: tracks };
   }
 
+  // 회사 단위 처분의 제목 "[행정처분] 처분 이름(시작 ~ 끝) — 업체명" 을 처분 이름과 기간으로 가른다.
+  // 화면에서만 줄인다. 꼴이 조금이라도 다르거나 업체명이 등록 회사와 다르면 null — 제목을 그대로 보인다.
+  function brief(title, company) {
+    var d = "(\\d{4})\\. ?(\\d{1,2})\\. ?(\\d{1,2})\\.", m = new RegExp("^\\[행정처분\\] (?:[○￮] ?)?([가-힣一-龥0-9 ()]{2,40}?) ?\\(" + d + " ?~ ?" + d + "\\) — ([^—]+)$").exec(clean(title));
+    if (!m || !company || companyKey(m[8]) !== companyKey(company.name)) return null;
+    var on = function (i) { return m[i] + "-" + ("0" + m[i + 1]).slice(-2) + "-" + ("0" + m[i + 2]).slice(-2); };
+    return { name: m[1], from: on(2), to: on(5) };
+  }
+
   function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
   // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
   function signalView(sig, products, note) {
@@ -317,7 +326,7 @@
           if (!x.seq || seen[x.seq]) return false;
           seen[x.seq] = 1; return true;
         });
-        var state = { products: products, total: r[0].total, as_of: r[0].as_of, sources: r[1].sources || [],
+        var state = { company: company, products: products, total: r[0].total, as_of: r[0].as_of, sources: r[1].sources || [],
           raw: r[1].items || [], notes: r[2] || {}, loaded: new Date().toISOString() };
         // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
         var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
@@ -368,7 +377,7 @@
     clear: function () { cache = {}; bell = null; }
   };
   function recount(state) {
-    state.signals = state.raw.map(function (s) { return signalView(s, state.products, state.notes[s.id]); });
+    state.signals = state.raw.map(function (s) { var v = signalView(s, state.products, state.notes[s.id]); v.brief = v.firmwide ? brief(s.title, state.company) : null; return v; });
     state.blank = state.products.filter(function (p) { return p.status === "active" && !p.excipients_known; }).length;
     state.bySeq = {};
     state.signals.forEach(function (s) {
@@ -379,5 +388,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

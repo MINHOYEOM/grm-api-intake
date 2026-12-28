@@ -46,6 +46,7 @@
 /* 머리 */
 .mc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 40px}
 .mc-top>div{min-width:0;max-width:100%}
+@media(min-width:641px){.mc-sh{flex-wrap:nowrap}.mc-sh>.mc-okw{flex:none}}
 .mc-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-size:15px;color:var(--muted);padding-top:14px}
 .mc-priv{display:inline-flex;align-items:center;gap:7px;font-size:13.5px}.mc-priv .ti{font-size:16px}
 .mc-kind{font-size:14px;color:var(--coral-2);font-weight:600;margin-bottom:12px}

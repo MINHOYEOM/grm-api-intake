@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T19:20:08Z",
+ "generated_at": "2026-12-28T19:36:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52367548484,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T19:21:20Z",
+    "updatedAt": "2026-12-28T19:28:12Z",
+    "headBranch": "claude/golden-conflicts-1225",
+    "displayTitle": "골든 자산 해시를 자리표로 — 값은 실제 파일과 대조, PR 끼리의 충돌 줄이기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52367548484"
+   },
+   {
+    "databaseId": 52367341661,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T19:20:11Z",
+    "updatedAt": "2026-12-28T19:25:16Z",
+    "headBranch": "claude/mfds-reeval-source-fixes-1229",
+    "displayTitle": "재평가 자료 원문 대조 정정 7건(491·494·527·164·526호, 카보머 조건)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52367341661"
+   },
+   {
     "databaseId": 52367212319,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T19:19:27Z",
-    "updatedAt": "2026-12-28T19:19:39Z",
+    "updatedAt": "2026-12-28T19:28:08Z",
     "headBranch": "main",
     "displayTitle": "회원 마이페이지: 회사만 등록하면 제품과 기한이 보이는 화면 (스위치 꺼짐) (#2838)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52367212319"
@@ -252,36 +274,14 @@
    },
    {
     "databaseId": 52366826002,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-28T19:17:13Z",
-    "updatedAt": "2026-12-28T19:17:21Z",
+    "updatedAt": "2026-12-28T19:21:56Z",
     "headBranch": "claude/member-alert-mail-1228",
     "displayTitle": "회원 시그널 알림 메일: 계산·표·발송 작업(스위치 꺼짐, 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52366826002"
-   },
-   {
-    "databaseId": 52344340212,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T17:09:41Z",
-    "updatedAt": "2026-12-28T17:15:18Z",
-    "headBranch": "fix/live-check-1229",
-    "displayTitle": "업체 화면: 하루뿐인 기간은 한 번만, 483으로만 아는 FDA 실사도 요약에 센다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52344340212"
-   },
-   {
-    "databaseId": 52344338935,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T17:09:41Z",
-    "updatedAt": "2026-12-28T17:15:17Z",
-    "headBranch": "claude/member-company-live-1228",
-    "displayTitle": "회원 마이페이지: 회사만 등록하면 제품과 기한이 보이는 화면 (스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52344338935"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52368730392,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T19:28:10Z",
+    "updatedAt": "2026-12-28T19:31:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52368730392"
+   },
+   {
     "databaseId": 52367227948,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52329174532"
-   },
-   {
-    "databaseId": 52320960217,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T15:00:18Z",
-    "updatedAt": "2026-12-28T15:01:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52320960217"
    }
   ],
   "grm-findings-translate-apply.yml": [

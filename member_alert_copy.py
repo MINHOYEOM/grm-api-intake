@@ -59,7 +59,7 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str) -> dict[str,
     html = (
         f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8" />'
         '<meta name="viewport" content="width=device-width,initial-scale=1" />'
-        f'<title>{e(subject)}</title></head><body style="margin:0;padding:0;background:#FAF9F5;{_FONT}">'
+        f'<title>{e(subject)}</title></head><body style="margin:0;padding:0;background:#FAF9F5;word-break:keep-all;{_FONT}">'
         '<div style="max-width:560px;margin:0 auto;padding:40px 24px;color:#3D3D3A;font-size:16px;line-height:1.6">'
         '<div style="font-size:13px;font-weight:600;color:#A14B30">Global Regulatory Monitor</div>'
         f'<h1 style="font-size:22px;line-height:1.35;color:#141413;margin:12px 0 24px">{e(c["head"])}</h1>'

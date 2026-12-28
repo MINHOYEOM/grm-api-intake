@@ -204,6 +204,31 @@ class ActionsAndDiagnostics(unittest.TestCase):
             self.assertNotIn(bad, text)
 
 
+class ReevalNameLinks(unittest.TestCase):
+    def test_counts_by_the_224_keys(self):
+        doc = {"notices": [
+            {"id": "n1", "match": "name_and_firm", "items": [
+                {"no": 1, "item_name": "가상주 1mg", "entp_name": "가상제약(주)"},     # 공백·(주) 는 열쇠에서 빠진다
+                {"no": 2, "item_name": "가상주2mg", "entp_name": "가상제약(주)"},      # 취하만 있음
+                {"no": 3, "item_name": "가상주3mg", "entp_name": "다른제약(주)"},      # 이름만 맞음
+                {"no": 4, "item_name": "가상주3mg", "entp_name": None},               # 원문 업체명 빔
+                {"no": 5, "item_name": "없는주", "entp_name": "가상제약(주)"}]},
+            {"id": "n2", "match": "item_seq", "items": [{"no": 1, "item_seq": "1"}]}]}
+        permits = [
+            {"item_seq": "1", "item_name": "가상주1mg", "entp_name": "가상제약 주식회사", "cancel_name": "정상"},
+            {"item_seq": "2", "item_name": "가상주2mg", "entp_name": "(주)가상제약", "cancel_name": "취하"},
+            {"item_seq": "3", "item_name": "가상주3mg", "entp_name": "가상제약(주)", "cancel_name": "정상"}]
+        got = sv.reeval_name_links(permits, doc)
+        self.assertEqual(list(got), ["n1"])
+        self.assertEqual(got["n1"], {"items": 5, "linked": 2, "linked_active": 1, "name_only": 2, "none": 1})
+
+    def test_real_notices_are_counted_and_only_numbers_leave(self):
+        got = sv.reeval_name_links([], sv.rv.load())
+        self.assertEqual(sorted(got), ["2026-491", "2026-494", "2026-526"])
+        self.assertEqual(sum(v["items"] for v in got.values()), 68)
+        self.assertTrue(all(isinstance(x, int) for v in got.values() for x in v.values()))
+
+
 class NeverWrites(unittest.TestCase):
     SRC = (ROOT / "mfds_signal_volume.py").read_text(encoding="utf-8")
 

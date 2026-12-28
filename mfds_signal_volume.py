@@ -35,6 +35,7 @@ from typing import Any, Callable, Iterable
 
 import grm_ingredient_match as gim
 import grm_mfds_signal_products as gsp
+import mfds_reeval as rv
 
 KINDS = ("recall-quality", "admin-action", "gmp-inspection")
 CATS = ("direct", "same_form", "same_form_unknown", "same_ingr_only",
@@ -356,6 +357,41 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     return out
 
 
+def reeval_name_links(permits: Iterable[dict[str, Any]], doc: dict[str, Any]) -> dict[str, dict[str, int]]:
+    """이름·업체로 잇는 재평가 공고(224 와 같은 열쇠: rv.name_key·rv.entp_key)의 대상 줄이 허가 자료와 몇 개 이어지나.
+
+    공고마다 숫자만: items(대상 줄), linked(같은 이름·같은 업체 허가가 있음), linked_active(그중 정상 허가),
+    name_only(이름은 있는데 업체가 다르거나 원문 업체명이 빔), none(같은 이름 허가 없음). 이름·업체·코드는 돌려주지 않는다.
+    """
+    pairs: dict[tuple[str, str], bool] = {}
+    names: set[str] = set()
+    for p in permits:
+        nk = rv.name_key(p.get("item_name"))
+        if not nk:
+            continue
+        k = (nk, rv.entp_key(p.get("entp_name")))
+        pairs[k] = pairs.get(k, False) or (p.get("cancel_name") or "") == "정상"
+        names.add(nk)
+    out: dict[str, dict[str, int]] = {}
+    for n in doc.get("notices", []):
+        if n.get("match") != "name_and_firm":
+            continue
+        c = {"items": 0, "linked": 0, "linked_active": 0, "name_only": 0, "none": 0}
+        for it in n.get("items", []):
+            c["items"] += 1
+            nk = rv.name_key(it.get("item_name"))
+            k = (nk, rv.entp_key(it.get("entp_name"))) if it.get("entp_name") else None
+            if k is not None and k in pairs:
+                c["linked"] += 1
+                c["linked_active"] += pairs[k]
+            elif nk in names:
+                c["name_only"] += 1
+            else:
+                c["none"] += 1
+        out[n["id"]] = c
+    return out
+
+
 def _rank(cat: str) -> int:
     return {"same_form": 0, "same_form_unknown": 1, "same_ingr_only": 2,
             "case_ingr_form_action": 0, "case_ingr_form_unknown": 1}.get(cat, 9)
@@ -402,6 +438,7 @@ def run(fetch_permits: Callable[[Callable[[list[dict[str, Any]]], None]], None],
         fetch_permits(lambda rows: permits.extend({k: r.get(k) for k in PERMIT_FIELDS} for r in rows))
         since = (today - timedelta(days=days)).isoformat()
         res = count(permits, read(since))
+        res["reeval_name_links"] = reeval_name_links(permits, rv.load())
         return {"mode": "volume", "ok": True, "days": days, "since": since, "permits": len(permits), **res}
     except Exception as e:   # noqa: BLE001 — 오류 글에 업체·제품 값이 섞일 수 있어 이름만 남긴다
         return {"mode": "volume", "ok": False, "error": type(e).__name__}

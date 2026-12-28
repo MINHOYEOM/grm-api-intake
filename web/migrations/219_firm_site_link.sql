@@ -144,7 +144,13 @@ as $$
              'inspected_on', coalesce(nullif(r.j ->> 'inspection_end', ''), nullif(r.j ->> 'inspection_end_date', '')),
              'published_on', coalesce(nullif(r.j ->> 'registered_date', ''), nullif(r.j ->> 'issue_date', ''), r.published_date),
              'name', coalesce(r.j ->> 'manufacturer', r.j ->> 'site_name'),
-             'no_findings', case when r.kind = 'mfds_gmp_inspection' then r.j ->> 'attachment_deficiency_assessment' = 'none' end,
+             -- 수집기의 none 은 '지적(보완)사항 없음'과 '평가 결과: 적합' 둘을 함께 담는다(12-28 운영 221·159건).
+             -- 결과서에 적힌 말대로 가른다: 앞의 것만 no_findings, 나머지 none 은 passed('적합').
+             'no_findings', case when r.kind = 'mfds_gmp_inspection' then
+                 coalesce(r.j ->> 'attachment_deficiency_assessment', '') = 'none' and coalesce(r.j ->> 'attachment_text', '') ~ '(지적|보완)\s*(\(?보완\)?)?\s*사항\s*(\(Deficiencies\))?\s*없음' end,
+             'passed', case when r.kind = 'mfds_gmp_inspection' then
+                 coalesce(r.j ->> 'attachment_deficiency_assessment', '') = 'none' and coalesce(r.j ->> 'attachment_text', '') !~ '(지적|보완)\s*(\(?보완\)?)?\s*사항\s*(\(Deficiencies\))?\s*없음'
+                 and coalesce(r.j ->> 'attachment_text', '') ~ '적합' end,
              'pdf', case when r.j ->> 'download_url' like 'https://nedrug.mfds.go.kr/%' then r.j ->> 'download_url' end,
              'doc', case when r.cnt > 0 then jsonb_build_object('raw_signal_id', r.source_ref, 'published_date', r.published_on,
                                                                 'source', r.source, 'obs_cnt', r.cnt, 'public_obs_cnt', r.cnt) end) as v

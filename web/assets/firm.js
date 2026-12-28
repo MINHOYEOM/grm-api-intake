@@ -1079,8 +1079,10 @@
       // [219] 해외 공장 실사는 FDA 기록과 한 화면에 놓이므로 어느 제조소인지 적는다(공장을 하나 고른 목록에서는 뺀다).
       var gs = g.fei && g.site ? evSiteLine(g, ctx.manySites, ctx.oneSite) : null;
       if (gs) b.appendChild(gs);
-      // 지적 없음은 식약처 결과서에 그렇게 적힌 것만. 있음·모름은 단정하지 않고 결과서로 보낸다.
+      // 결과서에 적힌 말 그대로: '지적(보완)사항 없음' → 지적 없음, '적합'만 적힌 것 → 적합. 있음·모름은 단정하지 않는다.
+      // ★영문은 직접 적는다 — 사전의 "적합" 은 FDA 등급 NAI 의 번역(No action)이라 식약처 결과에 쓰면 틀린다.
       if (g.no_findings === true) b.appendChild(el("p", "fh-kr-r", _t("지적 없음")));
+      else if (g.passed === true) b.appendChild(el("p", "fh-kr-r", _isEn ? "Compliant" : _t("적합")));
       if (g.pdf) {
         var gp = el("p", "fh-kr-r");
         gp.appendChild(extLink(g.pdf, _t("PDF 원문")));

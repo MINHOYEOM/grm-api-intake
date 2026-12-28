@@ -57,6 +57,30 @@
      "due_raw": "’26.12.31.까지"
     }
    ],
+   "track_ask": {
+    "label": "시험 종류",
+    "label_en": "Study type",
+    "need": "시험 종류 확인 필요",
+    "need_en": "Confirm the study type",
+    "options": [
+     {
+      "v": "bioequivalence",
+      "ko": "생물학적동등성시험",
+      "en": "Bioequivalence study"
+     },
+     {
+      "v": "in_vitro",
+      "ko": "생체외시험",
+      "en": "In vitro study"
+     },
+     {
+      "v": "done",
+      "ko": "시험을 이미 마침",
+      "en": "Testing already completed"
+     }
+    ]
+   },
+   "track_source": "공고 제출기한 문단: '재평가 신청서 및 생물학적동등성시험계획서는 …까지, 재평가 신청서 및 이화학적동등성시험 등 생체외 시험 결과보고서는 …까지, 생물학적동등성시험 결과보고서는 …까지' · '이미 완료한 업체의 경우 결과보고서를 …까지'. 붙임 목록 칸은 연번·(제조/수입)·업소명·품목기준코드·품목명뿐이라 품목별 갈래가 없다.",
    "items": [
     {
      "no": 1,
@@ -1450,8 +1474,7 @@
      "item_name": "페리돌주(할로페리돌)",
      "entp_name": "환인제약(주)"
     }
-   ],
-   "track_source": "공고 제출기한 문단: '재평가 신청서 및 생물학적동등성시험계획서는 …까지, 재평가 신청서 및 이화학적동등성시험 등 생체외 시험 결과보고서는 …까지, 생물학적동등성시험 결과보고서는 …까지' · '이미 완료한 업체의 경우 결과보고서를 …까지'. 붙임 목록 칸은 연번·(제조/수입)·업소명·품목기준코드·품목명뿐이라 품목별 갈래가 없다."
+   ]
   },
   {
    "id": "2026-491",
@@ -1474,13 +1497,51 @@
    "match": "name_and_firm",
    "stages": [
     {
-     "key": "application",
-     "label": "재평가 신청서·임상시험성적 자료(또는 계획서)",
+     "key": "data",
+     "track": "data",
+     "label": "신청서·임상시험성적 자료",
+     "label_en": "Application with clinical data",
      "due": "2027-01-13",
-     "due_raw": "‘27.01.13.(수)까지",
-     "label_en": "Application with clinical data (or protocol)"
+     "due_raw": "‘27.01.13.(수)까지"
+    },
+    {
+     "key": "plan",
+     "track": "plan",
+     "label": "신청서·임상시험계획서 또는 자료제출계획서",
+     "label_en": "Application with clinical trial plan or data submission plan",
+     "due": "2027-01-13",
+     "due_raw": "‘27.01.13.(수)까지"
+    },
+    {
+     "key": "plan_result",
+     "track": "plan",
+     "label": "임상시험 결과·허가신청 자료",
+     "label_en": "Clinical trial results and application data",
+     "due": null,
+     "due_raw": "검토결과 통보시 결정하여 통지",
+     "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+     "due_text_en": "Deadline set when the plan review result is notified"
     }
    ],
+   "track_ask": {
+    "label": "제출 자료",
+    "label_en": "Submission",
+    "need": "제출 자료 확인 필요",
+    "need_en": "Confirm the submission",
+    "options": [
+     {
+      "v": "data",
+      "ko": "자료 제출",
+      "en": "Data submitted"
+     },
+     {
+      "v": "plan",
+      "ko": "계획서 제출",
+      "en": "Plan submitted"
+     }
+    ]
+   },
+   "track_source": "공고 제출기한 문단: '재평가신청서와 임상시험성적에 관한 자료(국내 임상시험을 실시하려는 경우 임상시험계획서) … 를 …까지 제출하여야 하며, 임상시험계획서 … 제출품목에 대한 임상시험결과 … 제출기한은 해당 … 계획서 검토결과 통보시 결정하여 통지됨'. 붙임 목록에는 품목별 제출 방식이 없다.",
    "items": [
     {
      "no": 1,
@@ -1656,13 +1717,51 @@
    "match": "name_and_firm",
    "stages": [
     {
-     "key": "application",
-     "label": "재평가 신청서·임상시험성적 자료",
+     "key": "data",
+     "track": "data",
+     "label": "신청서·임상시험성적 자료",
+     "label_en": "Application with clinical data",
      "due": "2027-01-13",
-     "due_raw": "‘27.1.13.(수)까지",
-     "label_en": "Application with clinical data"
+     "due_raw": "‘27.1.13.(수)까지"
+    },
+    {
+     "key": "plan",
+     "track": "plan",
+     "label": "신청서·임상시험계획서 또는 자료제출계획서",
+     "label_en": "Application with clinical trial plan or data submission plan",
+     "due": "2027-01-13",
+     "due_raw": "‘27.1.13.(수)까지"
+    },
+    {
+     "key": "plan_result",
+     "track": "plan",
+     "label": "임상시험 결과·허가신청 자료",
+     "label_en": "Clinical trial results and application data",
+     "due": null,
+     "due_raw": "검토결과 통보시 결정하여 통지",
+     "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+     "due_text_en": "Deadline set when the plan review result is notified"
     }
    ],
+   "track_ask": {
+    "label": "제출 자료",
+    "label_en": "Submission",
+    "need": "제출 자료 확인 필요",
+    "need_en": "Confirm the submission",
+    "options": [
+     {
+      "v": "data",
+      "ko": "자료 제출",
+      "en": "Data submitted"
+     },
+     {
+      "v": "plan",
+      "ko": "계획서 제출",
+      "en": "Plan submitted"
+     }
+    ]
+   },
+   "track_source": "공고 제출기한 문단: '재평가신청서와 임상시험성적에 관한 자료(국내 임상시험을 실시하려는 경우 임상시험계획서) … 를 …까지 제출하여야 하며, 임상시험계획서 … 제출품목에 대한 임상시험결과 … 제출기한은 해당 … 계획서 검토결과 통보시 결정하여 통지됨'. 붙임 목록에는 품목별 제출 방식이 없다.",
    "items": [
     {
      "no": 1,
@@ -1887,13 +1986,51 @@
    "match": "name_and_firm",
    "stages": [
     {
-     "key": "application",
-     "label": "재평가 신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
+     "key": "data",
+     "track": "data",
+     "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
+     "label_en": "Application with clinical data or in vitro study report",
      "due": "2027-02-01",
-     "due_raw": "’27.2.1.까지",
-     "label_en": "Application with clinical data or in vitro report"
+     "due_raw": "’27.2.1.까지"
+    },
+    {
+     "key": "plan",
+     "track": "plan",
+     "label": "신청서·임상시험계획서",
+     "label_en": "Application with clinical trial plan",
+     "due": "2027-02-01",
+     "due_raw": "’27.2.1.까지"
+    },
+    {
+     "key": "plan_result",
+     "track": "plan",
+     "label": "임상시험 결과",
+     "label_en": "Clinical trial results",
+     "due": null,
+     "due_raw": "검토결과 통보시 결정하여 통지",
+     "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+     "due_text_en": "Deadline set when the plan review result is notified"
     }
    ],
+   "track_ask": {
+    "label": "제출 자료",
+    "label_en": "Submission",
+    "need": "제출 자료 확인 필요",
+    "need_en": "Confirm the submission",
+    "options": [
+     {
+      "v": "data",
+      "ko": "자료 제출",
+      "en": "Data submitted"
+     },
+     {
+      "v": "plan",
+      "ko": "계획서 제출",
+      "en": "Plan submitted"
+     }
+    ]
+   },
+   "track_source": "공고 제출기한 문단: '재평가신청서와 임상시험성적에 관한 자료(국내 임상시험을 실시하려는 경우 임상시험계획서) … 를 …까지 제출하여야 하며, 임상시험계획서 … 제출품목에 대한 임상시험결과 … 제출기한은 해당 … 계획서 검토결과 통보시 결정하여 통지됨'. 붙임 목록에는 품목별 제출 방식이 없다.",
    "items": [
     {
      "no": 1,
@@ -1966,6 +2103,30 @@
      "due_raw": "’27.12.31.까지"
     }
    ],
+   "track_ask": {
+    "label": "시험 종류",
+    "label_en": "Study type",
+    "need": "시험 종류 확인 필요",
+    "need_en": "Confirm the study type",
+    "options": [
+     {
+      "v": "bioequivalence",
+      "ko": "생물학적동등성시험",
+      "en": "Bioequivalence study"
+     },
+     {
+      "v": "in_vitro",
+      "ko": "생체외시험",
+      "en": "In vitro study"
+     },
+     {
+      "v": "done",
+      "ko": "시험을 이미 마침",
+      "en": "Testing already completed"
+     }
+    ]
+   },
+   "track_source": "공고 제출기한 문단: '재평가 신청서 및 생물학적동등성시험계획서는 …까지, 재평가 신청서 및 이화학적동등성시험 등 생체외 시험 결과보고서는 …까지, 생물학적동등성시험 결과보고서는 …까지' · '이미 완료한 업체의 경우 결과보고서를 …까지'. 붙임 목록 칸은 연번·(제조/수입)·업소명·품목기준코드·품목명뿐이라 품목별 갈래가 없다.",
    "items": [
     {
      "no": 1,
@@ -3052,8 +3213,7 @@
      "entp_name": "아주약품(주)",
      "mfg_type": "제조"
     }
-   ],
-   "track_source": "공고 제출기한 문단: '재평가 신청서 및 생물학적동등성시험계획서는 …까지, 재평가 신청서 및 이화학적동등성시험 등 생체외 시험 결과보고서는 …까지, 생물학적동등성시험 결과보고서는 …까지' · '이미 완료한 업체의 경우 결과보고서를 …까지'. 붙임 목록 칸은 연번·(제조/수입)·업소명·품목기준코드·품목명뿐이라 품목별 갈래가 없다."
+   ]
   }
  ]
 }

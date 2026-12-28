@@ -64,8 +64,14 @@ begin
              or (select count(distinct st->>'track') from jsonb_array_elements(x->'stages') st) <> 3
         from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397') then
     raise exception '527호 track 질문·갈래'; end if;
-  if (select x->>'due' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395') <> '2027-02-01' then
-    raise exception '526호 due'; end if;
+  -- 526: 자료 제출·계획서 제출 두 갈래, 계획서 제출 품목의 결과 단계는 날짜 없이 글만
+  if (select (x ? 'due') or x->'asks'->1->>'id' <> 'track'
+             or (select string_agg(coalesce(st->>'due', '-') || ':' || (st->>'track'), ',') from jsonb_array_elements(x->'stages') st)
+                <> '2027-02-01:data,2027-02-01:plan,-:plan'
+             or (select st->>'due_text' from jsonb_array_elements(x->'stages') st where st->'due' = 'null'::jsonb)
+                <> '제출기한은 계획서 검토 결과 통보 때 정해짐'
+        from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395') then
+    raise exception '526호 갈래·단계'; end if;
   if (select count(*) from jsonb_array_elements(r->'items') x where x ? 'summary' and x->>'summary' <> ''
         and x->>'kind_code' = 'reevaluation') <> 0 then raise exception '재평가 summary 는 빈 글'; end if;
   if (r->'sources'->0->>'ok_at') <> '2026-12-28T09:40:00+00:00' or (r->'sources'->1->'ok_at') <> 'null'::jsonb then

@@ -6,7 +6,7 @@
   match.check_seqs(확인 필요) + asks 'target'. 업체명이 빈 원문 줄은 이름만으로 잇지 않는다.
 - 취하·유효기간만료 품목도 그대로 넣는다(화면이 허가 자료 상태로 기한에서 뺀다).
 - stages 는 지난 단계까지 모두, label 은 단계 이름만. 지난 기한·다음 기한은 화면이 오늘 날짜로 정한다.
-  단계가 하나인 공고는 due·due_label 로 준다. 164·527 은 단계마다 track(bioequivalence·in_vitro·done)이 있고
+  단계가 하나인 공고는 due·due_label 로 준다. 다섯 공고 모두 단계마다 track 이 있고(164·527: 시험 종류, 491·494·526: 제출 자료)
   품목별 갈래는 공고에 없어 asks 'track' 으로 회원이 고른다(답 전에는 화면이 기한 하나를 고르지 않는다).
 - `python mfds_reeval.py seed` → migration 224 의 시드 블록(원문 자료와 시드가 갈리지 않게 시험이 대조한다).
 """
@@ -21,18 +21,21 @@ from typing import Any, Iterable
 
 DATA = Path(__file__).resolve().parent / "web" / "data" / "mfds_reevaluation_notices.json"
 _ENTP_STRIP_RE = re.compile(r"\(주\)|㈜|\(유\)|\(재\)|\(사\)|주식회사|유한회사|유한책임회사|\s+")
+_ISO_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 TARGET_ASK = {"id": "target", "label": "재평가 대상 여부", "label_en": "Re-evaluation target",
               "need": "제품명과 업체명 일치, 확인 필요", "need_en": "Product and company names match: please confirm",
               "options": [{"v": "yes", "ko": "대상", "en": "Target", "hit": True},
                           {"v": "no", "ko": "대상 아님", "en": "Not a target", "hit": False}]}
-# 품목별 시험 종류는 공고(본문·붙임 목록)에 없다(자료 파일 track_source). 화면에는 설명 대신 짧은 need 만 둔다. 화면은 답이 오기 전에는 한 기한을 고르지 않고 모든 단계를 보인다.
-# 답(track)을 받으면 stages 중 track 이 같은 단계만 그 품목의 기한이다.
-TRACK_ASK = {"id": "track", "label": "시험 종류", "label_en": "Study type",
-             "need": "시험 종류 확인 필요",
-             "need_en": "Confirm the study type",
-             "options": [{"v": "bioequivalence", "ko": "생물학적동등성시험", "en": "Bioequivalence study", "track": "bioequivalence"},
-                         {"v": "in_vitro", "ko": "생체외시험", "en": "In vitro study", "track": "in_vitro"},
-                         {"v": "done", "ko": "시험을 이미 마침", "en": "Testing already completed", "track": "done"}]}
+# 질문 모양은 다섯 공고가 같다(asks 'track'). 갈래 목록만 공고마다 다르다(자료 파일 track_ask).
+# - 164·527: 시험 종류(생동·생체외·이미 마침) — 품목별 구분은 공고(본문·붙임 목록)에 없다(track_source).
+# - 491·494·526: 제출 자료(자료 제출·계획서 제출) — 계획서를 내면 결과 기한은 '검토 결과 통보 시 결정'(공고에 날짜 없음).
+# 화면에는 설명 대신 짧은 need 만 둔다. 답이 오기 전에는 기한 하나를 고르지 않는다.
+
+
+def track_ask(notice: dict[str, Any]) -> dict[str, Any]:
+    t = notice["track_ask"]
+    return {"id": "track", "label": t["label"], "label_en": t["label_en"], "need": t["need"], "need_en": t["need_en"],
+            "options": [dict(o, track=o["v"]) for o in t["options"]]}
 
 
 def load(path: Path = DATA) -> dict[str, Any]:
@@ -64,12 +67,14 @@ def _base(n: dict[str, Any]) -> dict[str, Any]:
         out.update(due=s["due"], due_label=s["label"], due_label_en=s["label_en"])
     else:
         out["stages"] = [dict({"due": s["due"], "label": s["label"], "label_en": s["label_en"]},
-                              **({"track": s["track"]} if s.get("track") else {})) for s in n["stages"]]
+                              **({"track": s["track"]} if s.get("track") else {}),
+                              **({"due_text": s["due_text"], "due_text_en": s["due_text_en"]} if s.get("due_text") else {}))
+                         for s in n["stages"]]
     asks = []
     if n["match"] == "name_and_firm":
         asks.append(TARGET_ASK)
     if any(s.get("track") for s in n["stages"]):
-        asks.append(TRACK_ASK)
+        asks.append(track_ask(n))
     if asks:
         out["asks"] = asks
     return out
@@ -103,7 +108,10 @@ def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str
     - 'submitted' == 'yes' → submitted(회원이 제출함으로 바꿈). 남은 날 없음.
     - 단계에 track 이 있는데 'track' 답이 없으면 → choose_track. 기한 하나를 고르지 않는다(due None, 남은 날 없음).
       가장 이른 날짜를 대표로 쓰면 생체외 품목이 이미 지난 기한인데도 생동 기한으로 '남음'이 나간다.
-    - 답한 갈래(또는 단계 하나)의 남은 단계 중 가장 이른 날 → open, 모두 지났으면 → overdue.
+    - 날짜 없는 단계(due None, 계획서 검토 결과 통보 때 정해짐)는 회원이 '기한 직접 추가'로 적은 날
+      (member_answer question 'due', YYYY-MM-DD)이 있으면 그 날을 쓴다. 공고에 적힌 날짜는 덮지 않는다.
+    - 답한 갈래(또는 단계 하나)의 남은 단계 중 가장 이른 날 → open.
+      남은 날짜가 없고 날짜 없는 단계가 남아 있으면 → waiting_notice(남은 날도 '지남'도 없음). 그 밖에는 → overdue.
     날짜는 ISO 문자열(YYYY-MM-DD)이라 글자 비교로 앞뒤를 정한다. 그날 당일은 아직 지나지 않은 것으로 본다.
     """
     del item_seq  # 상태는 답으로만 정한다(대상 여부는 match 가 이미 정함)
@@ -118,9 +126,14 @@ def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str
             stages = [s for s in stages if s.get("track") == track]
     else:
         stages = [{"due": signal["due"], "label": signal.get("due_label")}]
-    ahead = sorted(s["due"] for s in stages if s["due"] >= today)
+    own = answers.get("due") or ""
+    if _ISO_RE.fullmatch(own):
+        stages = [dict(x, due=own) if x.get("due") is None else x for x in stages]
+    ahead = sorted(x["due"] for x in stages if x.get("due") and x["due"] >= today)
     if ahead:
         return {"state": "open", "due": ahead[0], "stages": stages}
+    if any(x.get("due") is None for x in stages):
+        return {"state": "waiting_notice", "due": None, "stages": stages}
     return {"state": "overdue", "due": None, "stages": stages}
 
 

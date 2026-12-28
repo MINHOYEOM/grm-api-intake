@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -66,6 +67,10 @@ class Data(unittest.TestCase):
     def test_stage_dates_are_the_raw_dates(self):
         for n in DOC["notices"]:
             for s in n["stages"]:
+                if s["due"] is None:                 # 계획서 제출 품목의 결과 — 공고에 날짜 없음
+                    self.assertIn("통보시 결정", s["due_raw"])
+                    self.assertEqual(s["due_text"], "제출기한은 계획서 검토 결과 통보 때 정해짐")
+                    continue
                 y, m, d = (int(x) for x in s["due"].split("-"))
                 m_raw = re.search(r"(\d{2})\.(\d{1,2})\.(\d{1,2})\.", s["due_raw"])
                 self.assertIsNotNone(m_raw, s["due_raw"])
@@ -170,16 +175,49 @@ class Signals(unittest.TestCase):
         st = rv.item_deadline_state(sig, seq, {"track": "done"}, "2026-12-28")
         self.assertEqual(st["state"], "overdue")
 
-    def test_single_due_notice(self):
+    def _sig526(self):
         it = BY_ID["2026-526"]["items"][0]
-        sig = rv.signals_for(DOC, [_permit("201000001", it["item_name"], it["entp_name"])])[0]
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2026-12-28"),
-                         {"state": "open", "due": "2027-02-01", "stages": [{"due": "2027-02-01", "label": sig["due_label"]}]})
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2027-02-02")["state"], "overdue")
+        return rv.signals_for(DOC, [_permit("201000001", it["item_name"], it["entp_name"])])[0]
 
-    def test_single_stage_notices_have_no_track(self):
-        for nid in ("2026-491", "2026-494", "2026-526"):
-            self.assertNotIn("track", BY_ID[nid]["stages"][0])
+    def test_plan_route_never_counts_down_or_goes_overdue_without_a_date(self):
+        sig = self._sig526()
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2026-12-28")["state"], "choose_track")
+        st = rv.item_deadline_state(sig, "201000001", {"track": "plan"}, "2026-12-28")
+        self.assertEqual((st["state"], st["due"]), ("open", "2027-02-01"))      # 계획서 제출 기한
+        st = rv.item_deadline_state(sig, "201000001", {"track": "plan"}, "2027-03-01")
+        self.assertEqual((st["state"], st["due"]), ("waiting_notice", None))    # 결과 기한은 통보 때 — '지남' 아님
+        res = [x for x in st["stages"] if x["due"] is None][0]
+        self.assertEqual(res["due_text"], "제출기한은 계획서 검토 결과 통보 때 정해짐")
+
+    def test_member_added_date_fills_only_the_undated_stage(self):
+        sig = self._sig526()
+        st = rv.item_deadline_state(sig, "201000001", {"track": "plan", "due": "2027-09-30"}, "2027-03-01")
+        self.assertEqual((st["state"], st["due"]), ("open", "2027-09-30"))
+        st = rv.item_deadline_state(sig, "201000001", {"track": "plan", "due": "2027-09-30"}, "2027-10-01")
+        self.assertEqual(st["state"], "overdue")
+        # 공고에 적힌 날짜는 덮지 않는다
+        st = rv.item_deadline_state(sig, "201000001", {"track": "data", "due": "2027-09-30"}, "2027-03-01")
+        self.assertEqual((st["state"], st["due"]), ("overdue", None))
+        # 날짜 모양이 아니면 쓰지 않는다
+        st = rv.item_deadline_state(sig, "201000001", {"track": "plan", "due": "9월 말"}, "2027-03-01")
+        self.assertEqual(st["state"], "waiting_notice")
+
+    def test_data_route_has_one_dated_stage(self):
+        sig = self._sig526()
+        st = rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2026-12-28")
+        self.assertEqual((st["state"], st["due"]), ("open", "2027-02-01"))
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2027-02-02")["state"], "overdue")
+
+    def test_same_question_shape_for_all_five(self):
+        keys = set()
+        for n in DOC["notices"]:
+            ask = rv.track_ask(n)
+            keys.add(tuple(sorted(ask)))
+            self.assertEqual({o["track"] for o in ask["options"]}, {x["track"] for x in n["stages"]})
+            for o in ask["options"]:
+                self.assertEqual(sorted(o), ["en", "ko", "track", "v"])         # hit 없음
+        self.assertEqual(keys, {("id", "label", "label_en", "need", "need_en", "options")})
+        self.assertEqual({o["v"] for o in rv.track_ask(BY_ID["2026-491"])["options"]}, {"data", "plan"})
 
     def test_named_notice_goes_to_check_seqs_with_target_ask(self):
         it = BY_ID["2026-526"]["items"][0]
@@ -189,7 +227,8 @@ class Signals(unittest.TestCase):
         self.assertEqual(sig["asks"][0]["id"], "target")
         self.assertEqual(sig["asks"][0]["need"], "제품명과 업체명 일치, 확인 필요")
         self.assertEqual([o["hit"] for o in sig["asks"][0]["options"]], [True, False])
-        self.assertEqual((sig["due"], sig["due_label"]), ("2027-02-01", BY_ID["2026-526"]["stages"][0]["label"]))
+        self.assertEqual([a["id"] for a in sig["asks"]], ["target", "track"])
+        self.assertNotIn("due", sig)
 
     def test_named_needs_both_and_skips_blank_firm(self):
         it = BY_ID["2026-526"]["items"][0]
@@ -204,6 +243,34 @@ class Signals(unittest.TestCase):
     def test_fingerprint_changes_when_target_dropped(self):
         n = BY_ID["2026-164"]
         self.assertNotEqual(rv.item_fingerprint(n), rv.item_fingerprint(dict(n, items=n["items"][1:])))
+
+
+CASES = json.loads((ROOT / "tests" / "fixtures" / "member_deadline_cases.json").read_text(encoding="utf-8"))
+
+
+class SharedDeadlineCases(unittest.TestCase):
+    """화면 JS·메일이 견주는 공용 시험 자료(tests/fixtures/member_deadline_cases.json)가 함수·자료와 갈리지 않게."""
+
+    def test_cases_match_the_function(self):
+        self.assertGreaterEqual(len(CASES["cases"]), 15)
+        for c in CASES["cases"]:
+            with self.subTest(c["name"]):
+                st = rv.item_deadline_state(c["signal"], c["item_seq"], c["answers"], c["today"])
+                self.assertEqual({"state": st["state"], "due": st["due"]}, c["expect"])
+                self.assertIn(c["expect"]["state"], CASES["states"])
+
+    def test_case_signals_are_the_current_shape(self):
+        by_id = {}
+        for c in CASES["cases"]:
+            by_id.setdefault(c["signal"]["id"], c["signal"])
+        for n in DOC["notices"]:
+            sid = rv.signal_id(n)
+            if sid in by_id:
+                got = dict(rv._base(n), match=by_id[sid]["match"])
+                self.assertEqual(by_id[sid], got, sid)
+
+    def test_every_state_is_covered(self):
+        self.assertEqual({c["expect"]["state"] for c in CASES["cases"]}, set(CASES["states"]))
 
 
 class Migration224(unittest.TestCase):

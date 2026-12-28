@@ -130,6 +130,22 @@ class SourceTextTest(unittest.TestCase):
     def test_address_carries_only_the_screen_kind(self):
         self.assertEqual(re.findall(r"history\.\w+State\([^\n]*", UI), ['history.pushState({ mc: { id: id } }, "", "#" + v);'])
 
+    def test_what_stays_in_the_browser_is_a_time_only(self):
+        # 방문 통계·오류 기록으로 나갈 길이 없고, 브라우저에 두는 것은 마지막으로 불러온 때뿐이다.
+        self.assertEqual(set(re.findall(r"localStorage\.\w+\(([^)]*)\)", UI)), {'"grm-mc-at"', '"grm-mc-at", v'})
+        self.assertEqual(sorted(re.findall(r"\bmark\(([^)]*)\)", UI)), sorted(["v", "", "s.loaded", '""']))
+        for word in ("document.title", "sendBeacon", "gtag", "dispatchEvent", "GRM_PET", "grmTrack", "sessionStorage", "location.search", "new Error"):
+            self.assertNotIn(word, UI, word)
+
+    def test_account_menu_follows_the_header_name(self):
+        js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
+        self.assertIn("""querySelector('#navmenu a[href$="me/index.html"]')""", js)
+        self.assertIn("esc(meName) + '</a>'", js)
+
+    def test_a_missing_link_is_not_called_fine(self):
+        for word in ("문제없음", "문제 없음", "이상 없음", "안전함", "No issues", "Compliant"):
+            self.assertNotIn(word, UI, word)
+
     def test_sample_stops_on_the_public_domain(self):
         self.assertIn(r"/(^|\.)grm-solutions\.com$/.test(loc.hostname)) return;", SAMPLE)
 
@@ -266,6 +282,70 @@ globalThis.supabase = {createClient: () => ({
   console.log(JSON.stringify(out));
 })();
 """
+
+
+# 표본의 상태마다 따로 띄운다 — 공고 다섯 건, 제품 500개 넘는 회사, 시그널 없는 회사, 불러오기 실패, 저장 실패.
+STATES = r"""
+globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
+%s
+%s
+(async () => {
+  const D = GRM_MEMBER_DATA, P = GRM_MEMBER_PURE, out = {}, co = GRM_MEMBER_SAMPLE.db[MODE === 'none' ? 1 : 0].info;
+  const s = await D.load(co).catch(() => null);
+  if (!s) { console.log(JSON.stringify({failed: true})); return; }
+  out.products = s.products.length; out.active = s.products.filter(p => p.status === 'active').length; out.signals = s.signals.length;
+  out.linked = s.signals.filter(x => x.hits.length + x.ended.length).length;
+  out.notices = s.signals.filter(x => x.stages).map(x => [x.hits.length, x.plan.tracks.length, x.plan.next_due, x.plan.tracks.reduce((n, t) => n + t.stages.length, 0), x.stages.length]);
+  out.unlinked = s.signals.map(x => x.unlinked || 0).reduce((a, b) => a + b, 0);
+  out.changes = s.changes.map(c => c.kind);
+  if (s.signals[0]) { const id = s.signals[0].id; out.saved = await D.check(s, id, true).then(() => true, () => false); out.checked = s.signals.find(x => x.id === id).checked; }
+  const p = (a, b, c, st) => ({name: 'x', status: st || 'active', permit_date: a, change_date: b, ended: c});
+  out.pure = P.changes([p('2026-12-20', '2026-12-20', ''), p('2026-11-01', '2026-12-01', ''), p('2010-01-01', '2026-11-29', ''), p('2010-01-01', '', '2026-12-10', 'withdrawn'), p('2010-01-01', '2026-12-28', '2026-01-10', 'withdrawn'), p('2027-01-05', '', '')], '2026-12-29').map(c => [c.kind, c.date]);
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+def _state(mode):
+    r = subprocess.run([shutil.which("node"), "-"], input=f"const MODE={json.dumps(mode)};" + STATES % (DATA, SAMPLE),
+                       capture_output=True, text=True, encoding="utf-8", timeout=60)
+    if r.returncode:
+        raise AssertionError(r.stderr[-1500:])
+    return json.loads(r.stdout)
+
+
+@unittest.skipUnless(shutil.which("node"), "node 없음")
+class StateTest(unittest.TestCase):
+    def test_five_notices_on_one_company(self):
+        o = _state("five")
+        self.assertEqual(len(o["notices"]), 5)
+        for hits, tracks, _, shown, stages in o["notices"]:
+            self.assertGreater(hits, 0)
+            self.assertIn(tracks, (2, 3))
+            self.assertEqual(shown, stages)          # 어떤 단계도 빠뜨리지 않는다
+        self.assertEqual(sum(n[2] is None for n in o["notices"]), 1)   # 날짜가 모두 지난 공고도 남는다
+        self.assertEqual(o["unlinked"], 1)
+
+    def test_a_company_with_more_than_500_products(self):
+        o = _state("home")
+        self.assertGreater(o["active"], 500)
+        self.assertGreater(o["products"], o["active"])
+        self.assertEqual(o["changes"], ["new", "ended"])
+
+    def test_a_company_without_signals(self):
+        o = _state("none")
+        self.assertEqual((o["products"], o["linked"]), (9, 0))
+
+    def test_load_failure_and_save_failure(self):
+        self.assertEqual(_state("error"), {"failed": True})
+        o = _state("nosave")
+        self.assertEqual((o["saved"], o["checked"]), (False, False))
+        o = _state("home")
+        self.assertEqual((o["saved"], o["checked"]), (True, True))
+
+    def test_licence_changes_are_the_last_30_days_only(self):
+        # 오래전에 끝난 허가, 앞날, 31일 전은 넣지 않는다. 한 제품은 한 줄이다.
+        self.assertEqual(_state("home")["pure"], [["new", "2026-12-20"], ["ended", "2026-12-10"], ["changed", "2026-12-01"], ["changed", "2026-11-29"]])
 
 
 def _node(host):

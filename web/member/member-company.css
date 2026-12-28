@@ -24,7 +24,7 @@
 .mc-wait,.mc-empty{color:var(--muted)}
 .mc-empty{padding:48px 0}
 /* 링크와 단추 */
-.mc-p{display:inline-block;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:4px;padding:3px 0;overflow-wrap:anywhere}
+.mc-p{display:inline-block;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:4px;padding:3px 0;margin:-3px 0;overflow-wrap:anywhere}
 .mc-t{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;padding:2px 0}
 .mc-p:hover,.mc-t:hover{text-decoration-color:var(--coral-2)}
 .mc-lnk{display:inline-block;background:none;border:0;padding:3px 0;font-size:14.5px;font-weight:500;color:var(--coral-2);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -58,7 +58,7 @@
 .mc-warn{margin-top:36px;padding:18px 22px;background:var(--coral-tint);font-size:15px;line-height:1.6;color:var(--ink)}
 .mc-warn li,div.mc-warn{display:flex;flex-wrap:wrap;gap:2px 20px}.mc-warn li+li{margin-top:8px}
 .mc-warn b{font-weight:600}.mc-warn span{color:#63584f}
-.mc-warn .mc-lnk{padding:1px 0}
+.mc-warn .mc-lnk{padding:4px 0;margin:-4px 0;min-height:26px}
 .mc-sec{margin-top:76px}
 section:empty{display:none}
 /* 시그널 한 줄 */
@@ -68,7 +68,7 @@ section:empty{display:none}
 .mc-d b{display:block;font-size:19px;font-weight:600;color:var(--ink);line-height:1.5}
 .mc-d span{font-size:14.5px;color:var(--muted)}
 .mc-hot .mc-d :is(b,span){color:var(--coral-2)}.mc-hot .mc-d span{font-weight:600}
-.mc-b>.mc-m{padding-top:4px}.mc-b>.mc-m .mc-lnk{margin-left:12px}
+.mc-b>.mc-m{padding-top:4px}.mc-b>.mc-m :is(.mc-lnk,.mc-gone){margin-left:12px}
 .mc-x{font-size:15px;line-height:1.7}.mc-m+div>.mc-x:first-child{padding-top:12px}
 .mc-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px 48px;margin-top:26px}
 .mc-one{margin-top:22px}
@@ -124,6 +124,7 @@ section:empty{display:none}
 .mc-ig b{font-weight:500;overflow-wrap:anywhere}
 .mc-ig li>span{display:flex;flex-wrap:wrap;gap:2px 18px}
 .mc-sg li{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6}
+.mc-tb2{margin-top:36px}
 .mc-steps li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink)}
 .mc-fail{border-top:1px solid var(--line-2);padding-top:44px}.mc-fail h2{padding-bottom:6px}.mc-fail .mc-ok{margin-top:26px}
 /* 등록·찾기 */
@@ -145,7 +146,7 @@ section:empty{display:none}
 .mc-end{margin-top:64px;padding-top:18px;border-top:1px solid var(--line-2)}
 .mc-ends{margin-top:64px;border-top:1px solid var(--line-2)}.mc-ends .mc-fold{border-bottom:1px solid var(--line)}.mc-ends summary{padding:16px 0;color:var(--ink)}
 /* 알림 메일 */
-.mc-bell .mc-ok{margin-top:20px}
+.mc-bell .mc-ok{margin-top:20px;max-width:100%;white-space:normal}
 .mc-lost-h{margin-top:26px}
 .mc-old>h2:first-of-type{margin-top:0}
 /* 폭 — 화면이 아니라 글자 크기에 맞춘 폭으로 바꾼다 */

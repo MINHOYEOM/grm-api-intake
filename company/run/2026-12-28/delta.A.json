@@ -164,11 +164,11 @@
    }
   },
   "hc-83135": {
-   "title_issue": "점안액 오염 회수",
-   "hook_line": "윤활 점안액 15·30 mL, 오염으로 Type I 회수",
-   "summary": "TheraTears Lubricant Eye Drops(15·30 mL)가 오염으로 회수됐다(Health Canada, Type I).",
+   "title_issue": "점안액 감염 위험 회수",
+   "hook_line": "윤활 점안액 15·30 mL, 감염 위험으로 Type I 회수",
+   "summary": "Health Canada가 TheraTears Lubricant Eye Drops(15·30 mL)의 감염 위험 회수를 알렸다(Type I). 회수 사유 분류는 오염(Contamination)이다.",
    "key_facts": [
-    "사유: 오염(Contamination)",
+    "사유: 감염 위험, 당국 사유 분류는 오염(Contamination)",
     "제품·범위: TheraTears Lubricant Eye Drops 15 mL·30 mL, DIN 02248854",
     "등급: Type I",
     "조치: 사용 중지, 약국에 반납해 폐기"
@@ -179,11 +179,11 @@
     "오염"
    ],
    "en": {
-    "title_issue": "Eye drops recalled for contamination",
-    "hook_line": "Lubricant eye drops, 15 and 30 mL, recalled for contamination (Type I)",
-    "summary": "TheraTears Lubricant Eye Drops (15 and 30 mL) were recalled for contamination (Health Canada, Type I).",
+    "title_issue": "Eye drops recalled due to risk of infection",
+    "hook_line": "Lubricant eye drops, 15 and 30 mL, recalled due to risk of infection (Type I)",
+    "summary": "Health Canada announced the recall of TheraTears Lubricant Eye Drops (15 and 30 mL) due to risk of infection (Type I). The recall issue category is contamination.",
     "key_facts": [
-     "Reason: contamination",
+     "Reason: risk of infection; issue category contamination",
      "Product and scope: TheraTears Lubricant Eye Drops 15 and 30 mL, DIN 02248854",
      "Class: Type I",
      "Action: do not use; return to a pharmacy for disposal"

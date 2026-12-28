@@ -1,0 +1,310 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-28",
+ "shard": "C",
+ "cards": {
+  "gmpinspect-1QAbRjHVKla": {
+   "title_issue": "인도 Nashik 합성 원료 제조소 지적 없음",
+   "hook_line": "식약처 의약품관리과·서울청 현지실사, 지적(보완)사항 없음",
+   "summary": "식약처가 인도 Megafine Pharma (P) Ltd.의 원료(단일) 제조소를 사후 현지실사했고 지적(보완)사항은 없었다. 실사 대상은 비무균 일반제제 합성 원료다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+   ],
+   "implication": "실사는 수입의약품 해외제조소의 GMP 준수 여부를 확인하려고 약사법 제69조의5에 따라 실시됐다. 실사는 식약처 의약품관리과와 서울지방식품의약품안전청 의약품안전관리과가 맡았다.",
+   "checks": [],
+   "en": {
+    "title_issue": "No deficiencies at Nashik synthetic API site",
+    "hook_line": "On-site inspection by MFDS HQ and the Seoul Regional Office found no deficiencies",
+    "summary": "MFDS conducted a post-approval on-site inspection of the API manufacturing site of Megafine Pharma (P) Ltd. in India and found no deficiencies. The scope was non-sterile synthetic API.",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "implication": "The inspection was conducted under Article 69-5 of the Pharmaceutical Affairs Act to check GMP compliance of an overseas site of imported medicines. It was conducted by the MFDS Drug Management Division and the Seoul Regional Office.",
+    "checks": []
+   }
+  },
+  "gmpinspect-1QAbRjHVMF_": {
+   "title_issue": "대만 합성 원료 제조소 지적 없음",
+   "hook_line": "경인청·대구청 현지실사, 지적(보완)사항 없음",
+   "summary": "식약처가 대만 Delta Synthetic Co., Ltd.의 원료(단일) 제조소를 사후 현지실사했고 지적(보완)사항은 없었다. 실사 대상은 비무균 일반제제 합성 원료다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+   ],
+   "implication": "실사는 수입의약품 해외제조소의 GMP 준수 여부를 확인하려고 약사법 제69조의5에 따라 실시됐다. 실사는 경인지방식품의약품안전청 의료제품실사과와 대구지방식품의약품안전청 의료제품안전과가 맡았다.",
+   "checks": [],
+   "en": {
+    "title_issue": "No deficiencies at Taiwanese synthetic API site",
+    "hook_line": "On-site inspection by the Gyeongin and Daegu Regional Offices found no deficiencies",
+    "summary": "MFDS conducted a post-approval on-site inspection of the API manufacturing site of Delta Synthetic Co., Ltd. in Taiwan and found no deficiencies. The scope was non-sterile synthetic API.",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "implication": "The inspection was conducted under Article 69-5 of the Pharmaceutical Affairs Act to check GMP compliance of an overseas site of imported medicines. It was conducted by the Gyeongin and Daegu Regional Offices.",
+    "checks": []
+   }
+  },
+  "gmpinspect-1QAbRjHVO26": {
+   "title_issue": "프랑스 무균 주사제 제조소 지적 없음",
+   "hook_line": "서울·경인·대전청 현지실사, 지적(보완)사항 없음",
+   "summary": "식약처가 프랑스 Adragos Pharma Maf S.A.S.의 완제(단일) 제조소를 사후 현지실사했고 지적(보완)사항은 없었다. 실사 대상은 무균 일반제제 주사제 완제다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+   ],
+   "implication": "실사는 수입의약품 해외제조소의 GMP 준수 여부를 확인하려고 약사법 제69조의5에 따라 실시됐다. 실사는 서울·경인·대전지방식품의약품안전청이 맡았다.",
+   "checks": [],
+   "en": {
+    "title_issue": "No deficiencies at French sterile injectable site",
+    "hook_line": "Seoul, Gyeongin and Daejeon regional offices inspected on site, no deficiencies",
+    "summary": "MFDS conducted a post-approval on-site inspection of the finished product manufacturing site of Adragos Pharma Maf S.A.S. in France and found no deficiencies. The scope was sterile injectable finished product.",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "implication": "The inspection was conducted under Article 69-5 of the Pharmaceutical Affairs Act to check GMP compliance of an overseas site of imported medicines. It was conducted by the Seoul, Gyeongin and Daejeon Regional Offices.",
+    "checks": []
+   }
+  },
+  "gmpinspect-1QAbRjHVP2e": {
+   "title_issue": "인도 Naroda 합성 원료 제조소 지적 없음",
+   "hook_line": "식약처 의약품관리과·대전청 현지실사, 지적(보완)사항 없음",
+   "summary": "식약처가 인도 Dishman Carbogen Amcis Limited의 원료(단일) 제조소를 사후 현지실사했고 지적(보완)사항은 없었다. 실사 대상은 비무균 일반제제 합성 원료다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+   ],
+   "implication": "실사는 수입의약품 해외제조소의 GMP 준수 여부를 확인하려고 약사법 제69조의5에 따라 실시됐다. 실사는 식약처 의약품관리과와 대전지방식품의약품안전청 의료제품안전과가 맡았다.",
+   "checks": [],
+   "en": {
+    "title_issue": "No deficiencies at Naroda synthetic API site",
+    "hook_line": "On-site inspection by MFDS HQ and the Daejeon Regional Office found no deficiencies",
+    "summary": "MFDS conducted a post-approval on-site inspection of the API manufacturing site of Dishman Carbogen Amcis Limited in India and found no deficiencies. The scope was non-sterile synthetic API.",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "implication": "The inspection was conducted under Article 69-5 of the Pharmaceutical Affairs Act to check GMP compliance of an overseas site of imported medicines. It was conducted by the MFDS Drug Management Division and the Daejeon Regional Office.",
+    "checks": []
+   }
+  },
+  "gmpinspect-1QAbRjHVQyK": {
+   "title_issue": "독일 경피흡수제 제조소 지적 없음",
+   "hook_line": "경인청 의료제품안전과 현지실사, 지적(보완)사항 없음",
+   "summary": "식약처가 독일 LTS Lohmann Therapie-Systeme AG의 완제(단일) 제조소를 사후 현지실사했고 지적(보완)사항은 없었다. 실사 대상은 무균 일반제제 경피흡수제 완제다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+   ],
+   "implication": "실사는 수입의약품 해외제조소의 GMP 준수 여부를 확인하려고 약사법 제69조의5에 따라 실시됐다. 실사는 경인지방식품의약품안전청 의료제품안전과가 맡았다.",
+   "checks": [],
+   "en": {
+    "title_issue": "No deficiencies at German transdermal site",
+    "hook_line": "On-site inspection by the Gyeongin Regional Office found no deficiencies",
+    "summary": "MFDS conducted a post-approval on-site inspection of the finished product manufacturing site of LTS Lohmann Therapie-Systeme AG in Germany and found no deficiencies. The scope was sterile transdermal finished product.",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "implication": "The inspection was conducted under Article 69-5 of the Pharmaceutical Affairs Act to check GMP compliance of an overseas site of imported medicines. It was conducted by the Gyeongin Regional Office.",
+    "checks": []
+   }
+  },
+  "D-0198-2027": {
+   "title_issue": "무균성 보증 결여(누출 의심) 회수",
+   "hook_line": "복막투석액 백 인쇄 부위 미세 천공 누출 의심 불만, Class II",
+   "summary": "DELFLEX 복막투석액(2.5% 포도당) 2품목이 무균성 보증 결여로 회수됐다(Class II). 해당 제조번호의 1차 백 인쇄 부위 미세 천공으로 누출이 의심된다는 불만이 접수됐다.",
+   "key_facts": [
+    "사유: 무균성 보증 결여 — 1차 백 인쇄 부위 미세 천공에 따른 누출 의심 불만 접수",
+    "제품·범위: DELFLEX 복막투석액 2.5% 포도당 2,000 mL·2,500 mL 단회용 백(동일 사유 2품목)",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [
+    "백 제품의 인쇄 부위에서 미세 천공을 확인하는 검사가 있는가?",
+    "누출 관련 불만이 들어오면 해당 제조번호의 무균성 보증을 평가하는가?"
+   ],
+   "quotes_translation": [
+    "무균성 보증 결여: 해당 제조번호의 1차 백 인쇄 부위에 생긴 작은 천공으로 누출이 의심된다는 불만이 접수됐다."
+   ],
+   "en": {
+    "title_issue": "Lack of sterility assurance (potential leaks)",
+    "hook_line": "Complaints of leaks from small perforations in the print area of the primary bag, Class II",
+    "summary": "Two DELFLEX peritoneal dialysis solution products (2.5% dextrose) were recalled for lack of assurance of sterility (Class II). Complaints were received about potential leaks from small perforations in the print area on the primary bag in the affected lots.",
+    "key_facts": [
+     "Reason: lack of assurance of sterility — complaints of potential leaks from small perforations in the primary bag print area",
+     "Product and scope: DELFLEX peritoneal dialysis solution 2.5% dextrose, 2,000 mL and 2,500 mL single dose bags (two products, same reason)",
+     "Class: Class II"
+    ],
+    "implication": "The products were distributed nationwide in the USA.",
+    "checks": [
+     "Do you inspect the print area of bag products for small perforations?",
+     "When a leak complaint is received, do you assess sterility assurance for the affected lots?"
+    ]
+   }
+  },
+  "D-0201-2027": {
+   "title_issue": "CGMP 규정 관련 회수",
+   "hook_line": "콜타르 2% 보습 연고가 CGMP 규정 사유로 회수, Class II",
+   "summary": "콜타르 2% 함유 Psoriasin 보습 연고(119 g)가 CGMP 규정을 사유로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: CGMP 규정(cGMP regulations)",
+    "제품·범위: Psoriasin Deep Moisturizing Ointment(콜타르 2%) 119 g 1품목",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [],
+   "quotes_translation": [
+    "CGMP 규정"
+   ],
+   "en": {
+    "title_issue": "Recall citing cGMP regulations",
+    "hook_line": "Coal tar 2% moisturizing ointment recalled citing cGMP regulations, Class II",
+    "summary": "A Psoriasin moisturizing ointment with coal tar 2% (119 g) was recalled citing cGMP regulations (Class II).",
+    "key_facts": [
+     "Reason: cGMP regulations",
+     "Product and scope: Psoriasin Deep Moisturizing Ointment (coal tar 2%), 119 g, one product",
+     "Class: Class II"
+    ],
+    "implication": "The product was distributed nationwide in the USA.",
+    "checks": []
+   }
+  },
+  "D-0204-2027": {
+   "title_issue": "안정성 자료 유효기간 미뒷받침 회수",
+   "hook_line": "리도카인 5% 항문 크림, 안정성 자료가 유효기간을 뒷받침 못 함",
+   "summary": "리도카인 5% 항문용 크림(30 g)이 안정성 자료가 유효기간을 뒷받침하지 못해 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 안정성 자료가 유효기간을 뒷받침하지 못함",
+    "제품·범위: Anecream5 리도카인 5% 항문용 크림 30 g 1품목",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [
+    "출하 제품에 표시한 유효기간이 안정성 자료로 뒷받침되는가?",
+    "안정성 자료가 표시 유효기간을 뒷받침하지 못하면 출하 제품을 평가하는 절차가 있는가?"
+   ],
+   "quotes_translation": [
+    "안정성 자료가 유효기간을 뒷받침하지 못함"
+   ],
+   "en": {
+    "title_issue": "Stability data does not support expiry",
+    "hook_line": "Lidocaine 5% anorectal cream recalled as stability data does not support expiry",
+    "summary": "A lidocaine 5% anorectal cream (30 g) was recalled because stability data does not support the expiry (Class II).",
+    "key_facts": [
+     "Reason: stability data does not support expiry",
+     "Product and scope: Anecream5 lidocaine 5% anorectal cream, 30 g, one product",
+     "Class: Class II"
+    ],
+    "implication": "The product was distributed nationwide in the USA.",
+    "checks": [
+     "Is the labeled expiry of released products supported by stability data?",
+     "Do you have a procedure to assess released products when stability data does not support the labeled expiry?"
+    ]
+   }
+  },
+  "D-0205-2027": {
+   "title_issue": "정제 표면 알루미늄 입자 회수",
+   "hook_line": "이부프로펜 800 mg 정 표면 알루미늄 입자 오염, Class II",
+   "summary": "이부프로펜 800 mg 정(500정 병)이 이물 혼입으로 회수됐다(Class II). 정제 표면에 국한된 알루미늄 입자 오염이 사유다.",
+   "key_facts": [
+    "사유: 이물 혼입 — 정제 표면에 국한된 알루미늄 입자 오염",
+    "제품·범위: 이부프로펜 800 mg 정 500정 병 1품목",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [
+    "정제 육안검사에서 표면 금속 입자를 찾아 걸러 내는가?",
+    "정제 공정에 금속 이물을 검출하는 장치나 검사가 있는가?"
+   ],
+   "quotes_translation": [
+    "이물 혼입: 정제 표면에 국한된 알루미늄 입자 오염."
+   ],
+   "en": {
+    "title_issue": "Aluminum particulates on tablet surface",
+    "hook_line": "Ibuprofen 800 mg tablets with aluminum particulate contamination on the surface, Class II",
+    "summary": "Ibuprofen 800 mg tablets (500-count bottle) were recalled for presence of foreign substance (Class II). The reason is aluminum particulate contamination localized on the surface of the tablets.",
+    "key_facts": [
+     "Reason: presence of foreign substance — aluminum particulate contamination localized on the tablet surface",
+     "Product and scope: ibuprofen 800 mg tablets, 500-count bottle, one product",
+     "Class: Class II"
+    ],
+    "implication": "The product was distributed nationwide in the USA.",
+    "checks": [
+     "Does visual inspection of tablets detect and reject surface metal particles?",
+     "Does the tablet process include a device or test that detects metal foreign matter?"
+    ]
+   }
+  },
+  "D-0206-2027": {
+   "title_issue": "CGMP 이탈, 22품목 일괄 회수",
+   "hook_line": "세팔렉신 캡슐 등 CGMP 이탈로 일괄 회수, Class II",
+   "summary": "세팔렉신 500 mg 캡슐 등 22품목이 동일 사유인 CGMP 이탈로 일괄 회수됐다(Class II).",
+   "key_facts": [
+    "사유: CGMP 이탈",
+    "제품·범위: 세팔렉신 500 mg 캡슐 외 21품목(동일 사유 22품목)",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [],
+   "quotes_translation": [
+    "CGMP 이탈"
+   ],
+   "en": {
+    "title_issue": "CGMP deviations, 22 products recalled",
+    "hook_line": "Cephalexin capsules and 21 other products recalled for CGMP deviations, Class II",
+    "summary": "Cephalexin 500 mg capsules and 21 other products (22 in total) were recalled for the same reason, CGMP deviations (Class II).",
+    "key_facts": [
+     "Reason: CGMP deviations",
+     "Product and scope: cephalexin 500 mg capsules and 21 other products (22 products, same reason)",
+     "Class: Class II"
+    ],
+    "implication": "The products were distributed nationwide in the USA.",
+    "checks": []
+   }
+  },
+  "data0011-16061": {
+   "title_issue": "인체세포등 관리업 질의응답집",
+   "summary": "식약처가 첨단재생바이오법 인체세포등 관리업 분야의 자주 묻는 질의응답집을 공개했다.",
+   "key_facts": [
+    "적용 대상: 첨단재생바이오법 인체세포등 관리업 분야"
+   ],
+   "implication": "이 질의응답집은 법적 효력이 없는 민원인 안내서다(검색 확인). 인체세포등 운송 책임은 관리업자에게 있다고 답했다(검색 확인). 위탁자가 수탁자 시설의 적합 여부를 확인하도록 답했다(검색 확인). 수출국 제조원의 수행 여부를 확인·문서화하도록 답했다(검색 확인).",
+   "checks": [
+    "인체세포등 운송 책임을 관리업자가 지도록 절차서에 정해 두었는가?",
+    "위탁 시 수탁자 시설의 적합 여부를 확인한 기록이 있는가?"
+   ],
+   "en": {
+    "title_issue": "Q&A on human cell processing business",
+    "summary": "MFDS published a frequently asked questions document on the human cell processing business under the Advanced Regenerative Bio Act.",
+    "key_facts": [
+     "Applies to: human cell processing business under the Advanced Regenerative Bio Act"
+    ],
+    "implication": "The Q&A is a guidance for petitioners with no legal force (confirmed by search). It states that the processing business holder is responsible for transport of human cells (confirmed by search). It states that the contract giver should confirm the suitability of the contract acceptor's facility (confirmed by search). It states that performance by the manufacturer in the exporting country should be confirmed and documented (confirmed by search).",
+    "checks": [
+     "Do your procedures assign responsibility for transporting human cells to the processing business holder?",
+     "When outsourcing, do you have records confirming the suitability of the contract acceptor's facility?"
+    ]
+   }
+  },
+  "0adb7bef2c82": {
+   "title_issue": "니트로사민 오염 정책 개정",
+   "hook_line": "원료의약품·완제의약품 니트로사민 오염 정책 개정판 게시",
+   "summary": "WHO 의약품 사전적격성평가팀이 원료의약품(API)과 완제의약품의 니트로사민 오염 정책 개정판을 게시했다.",
+   "key_facts": [
+    "적용 대상: 사전적격성평가팀에 원료의약품 마스터파일·완제의약품 자료를 내는 신청자(검색 확인)"
+   ],
+   "implication": "단기 치료 제품은 노출 기간에 맞춰 조정한 허용 섭취 한도를 제안할 수 있다(검색 확인). 니트로사민이 검출되면 사전적격성평가팀에 즉시 알린다(검색 확인).",
+   "checks": [
+    "사전적격성평가 품목의 니트로사민 검출 시 사전적격성평가팀에 즉시 알리는 절차가 있는가?",
+    "단기 치료 제품의 니트로사민 허용 섭취 한도를 노출 기간에 맞춰 조정할 근거 자료가 있는가?"
+   ],
+   "en": {
+    "title_issue": "Updated nitrosamines contamination policy",
+    "hook_line": "WHO prequalification team updates nitrosamine policy for drug substances and products",
+    "summary": "The WHO Prequalification Team - Medicines published an updated nitrosamines contamination policy for active pharmaceutical ingredients (APIs) and finished pharmaceutical products (FPPs).",
+    "key_facts": [
+     "Applies to: applicants submitting APIMF or FPP dossiers to the Prequalification Team (confirmed by search)"
+    ],
+    "implication": "For short-term treatment products, applicants may propose acceptable intake limits adjusted to the duration of exposure (confirmed by search). Detected nitrosamines are to be reported to the Prequalification Team immediately (confirmed by search).",
+    "checks": [
+     "Do you have a procedure to notify the Prequalification Team immediately when nitrosamines are detected in prequalified products?",
+     "Do you have supporting data to adjust nitrosamine acceptable intake limits to exposure duration for short-term treatment products?"
+    ]
+   }
+  }
+ }
+}

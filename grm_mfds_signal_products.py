@@ -187,6 +187,8 @@ def _clean_name(raw: str) -> tuple[str, str]:
     """이름 한 조각 → (제품 이름, 허가일자)."""
     m = _META.search(raw)
     name, tail = (raw[:m.start()], raw[m.start():]) if m else (raw, "")
+    # '의약품 ‘가나정’에 대하여', '의약품(한약재) ‘가나녹용’' — 따옴표 앞의 갈래 말은 이름이 아니다
+    name = re.sub(rf"^\s*(?:의약품|의약외품)(?:\s*\([^()]*\))?(?:\s*수입\s*품목)?\s*(?=[{re.escape(_QUOTES)}])", "", name)
     name = re.sub(rf"^[\s\-*·:：{re.escape(_QUOTES)}]+|[\s.\-*{re.escape(_QUOTES)}]+$", "", name)
     more = _MORE.search(name)
     if more:

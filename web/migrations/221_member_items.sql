@@ -11,7 +11,12 @@
 --   인자로 넘기지 않는다.
 -- ★운영 작업: service_role 은 읽기만 된다(알림 대상 고르기·백업 행 수 대조). 실행 기록은 누구나 볼 수 있으니
 --   작업은 합계만 적는다.
--- ★상한: 회사 5 · 제품 2,000 · 원료 500 · 메모 2,000건, 메모 한 건 2,000자.
+-- ★제품은 복사해 담지 않는다: 회사만 담으면 제품은 허가 자료(mfds_permit_item)에서 그때 나온다. 새 허가도 저절로 들어온다.
+--   product 줄은 예외만 담는다 — mark 'added' = 회원이 직접 더한 제품(예: 위탁 제조), 'hidden' = 목록에서 뺀 제품.
+--   보여 줄 제품 = 회사의 허가 제품 − hidden + added. 뺀 것을 되돌리려면 그 줄을 지운다.
+-- ★키: company = '업체 키|업체 허가번호'(entp_key|entp_no — 이름이 같은 회사가 섞이지 않게), product = 품목기준코드(item_seq),
+--   ingredient = 성분 묶음 키(group_key).
+-- ★상한: 회사 5 · 제품 예외 500 · 원료 500 · 메모 2,000건, 메모 한 건 2,000자.
 -- ★삭제: 하나씩, 한꺼번에(member_data_clear), 계정 삭제 때 함께(on delete cascade).
 --
 -- 적용 후 확인:
@@ -27,8 +32,16 @@ create table public.member_item (
   kind       text not null check (kind in ('company', 'product', 'ingredient')),
   item_key   text not null check (char_length(item_key) between 1 and 200),
   label      text not null check (char_length(label) between 1 and 300),
+  mark       text,
   created_at timestamptz not null default now(),
-  primary key (user_id, kind, item_key)
+  primary key (user_id, kind, item_key),
+  constraint member_item_key_shape check (case kind
+    when 'company' then item_key ~ '^[^|]+[|][^|]+$'
+    when 'product' then item_key ~ '^[0-9]{6,12}$'
+    else true end),
+  constraint member_item_mark check (case kind
+    when 'product' then mark is not null and mark in ('added', 'hidden')
+    else mark is null end)
 );
 
 create table public.member_note (
@@ -40,7 +53,7 @@ create table public.member_note (
   primary key (user_id, signal_id)
 );
 
-comment on table public.member_item is '221: 회원이 고른 회사·제품·원료. 본인만. 화면은 member_item_* 함수로만 부른다.';
+comment on table public.member_item is '221: 회원이 고른 회사·원료와 제품 예외(mark: added 더한 것·hidden 뺀 것). 본인만. 화면은 member_item_* 함수로만 부른다.';
 comment on table public.member_note is '221: 회원의 처리 상태와 메모. 본인만. 화면은 member_note_* 함수로만 부른다.';
 
 alter table public.member_item enable row level security;
@@ -48,6 +61,8 @@ alter table public.member_note enable row level security;
 
 create policy member_item_select_own on public.member_item for select to authenticated using ((select auth.uid()) = user_id);
 create policy member_item_insert_own on public.member_item for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy member_item_update_own on public.member_item for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy member_item_delete_own on public.member_item for delete to authenticated using ((select auth.uid()) = user_id);
 
 create policy member_note_select_own on public.member_note for select to authenticated using ((select auth.uid()) = user_id);
@@ -59,6 +74,7 @@ create policy member_note_delete_own on public.member_note for delete to authent
 -- Supabase 는 public 의 새 표·함수에 anon·authenticated·service_role 권한을 기본으로 준다. 이름을 대고 모두 거둔다.
 revoke all on public.member_item, public.member_note from public, anon, authenticated, service_role;
 grant select, insert, delete on public.member_item to authenticated;
+grant update (label, mark) on public.member_item to authenticated;
 grant select, insert, delete on public.member_note to authenticated;
 grant update (status, memo, updated_at) on public.member_note to authenticated;
 grant select on public.member_item, public.member_note to service_role;
@@ -71,7 +87,7 @@ begin
   for u in select distinct n.user_id from new_rows n order by 1 loop
     perform pg_catalog.pg_advisory_xact_lock(221, pg_catalog.hashtext(u::text));
     if exists (select 1 from public.member_item m where m.user_id = u group by m.kind
-               having count(*) > case m.kind when 'company' then 5 when 'product' then 2000 else 500 end) then
+               having count(*) > case m.kind when 'company' then 5 else 500 end) then
       raise exception 'member_item: limit reached' using errcode = '54000';
     end if;
   end loop;
@@ -99,25 +115,34 @@ create trigger member_item_cap after insert on public.member_item
 create trigger member_note_cap after insert on public.member_note
   referencing new table as new_rows for each statement execute function private.enforce_member_note_cap();
 
--- 담기: [{"kind":"product","key":"…","label":"…"}, …] 한 번에 2,000개까지. 이미 있는 것은 그대로 둔다. 새로 담긴 수를 돌려준다.
+-- 담기: [{"kind":"company","key":"업체 키|허가번호","label":"…"}, {"kind":"product","key":"품목기준코드","label":"…","mark":"hidden"}, …]
+-- 한 번에 500개까지. 이미 있으면 label·mark 만 새 값으로 바꾼다(한 묶음에 같은 것이 둘이면 뒤의 것). 새로 담기거나 바뀐 수를 돌려준다.
 create function public.member_item_add(p_items jsonb) returns integer
 language plpgsql security invoker set search_path = '' as $$
 declare n integer;
 begin
   if auth.uid() is null then raise exception 'member_item: sign in' using errcode = '42501'; end if;
-  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 2000 then
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 500 then
     raise exception 'member_item: bad list' using errcode = '22023';
   end if;
   if exists (
     select 1 from jsonb_array_elements(p_items) e
      where coalesce(e->>'kind', '') not in ('company', 'product', 'ingredient')
         or char_length(btrim(coalesce(e->>'key', ''))) not between 1 and 200
-        or char_length(btrim(coalesce(e->>'label', ''))) not between 1 and 300) then
+        or char_length(btrim(coalesce(e->>'label', ''))) not between 1 and 300
+        or (e->>'kind' = 'company' and btrim(e->>'key') !~ '^[^|]+[|][^|]+$')
+        or (e->>'kind' = 'product' and btrim(e->>'key') !~ '^[0-9]{6,12}$')
+        or (e->>'kind' = 'product' and coalesce(e->>'mark', '') not in ('added', 'hidden'))
+        or (e->>'kind' <> 'product' and e->>'mark' is not null)) then
     raise exception 'member_item: bad item' using errcode = '22023';
   end if;
-  insert into public.member_item (user_id, kind, item_key, label)
-  select auth.uid(), e->>'kind', btrim(e->>'key'), btrim(e->>'label') from jsonb_array_elements(p_items) e
-  on conflict do nothing;
+  insert into public.member_item as t (user_id, kind, item_key, label, mark)
+  select distinct on (e->>'kind', btrim(e->>'key'))
+         auth.uid(), e->>'kind', btrim(e->>'key'), btrim(e->>'label'), e->>'mark'
+    from jsonb_array_elements(p_items) with ordinality as x(e, n)
+   order by e->>'kind', btrim(e->>'key'), n desc
+  on conflict (user_id, kind, item_key) do update set label = excluded.label, mark = excluded.mark
+   where (t.label, t.mark) is distinct from (excluded.label, excluded.mark);
   get diagnostics n = row_count;
   return n;
 end $$;
@@ -135,7 +160,7 @@ end $$;
 
 create function public.member_item_list() returns jsonb
 language sql stable security invoker set search_path = '' as $$
-  select coalesce(jsonb_agg(jsonb_build_object('kind', m.kind, 'key', m.item_key, 'label', m.label, 'created_at', m.created_at)
+  select coalesce(jsonb_agg(jsonb_build_object('kind', m.kind, 'key', m.item_key, 'label', m.label, 'mark', m.mark, 'created_at', m.created_at)
                             order by m.kind, m.label, m.item_key), '[]'::jsonb)
     from public.member_item m where m.user_id = auth.uid();
 $$;

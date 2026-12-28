@@ -46,10 +46,16 @@ begin if p_got is distinct from p_want then raise exception '%: got %, want %', 
 -- 1. 회원 A 가 담는다
 set role authenticated;
 select set_config('request.jwt.claim.sub', :'a', false);
-select public.t_is(public.member_item_add('[{"kind":"company","key":"co-1","label":"SECRET 제약"},
-  {"kind":"product","key":"p-1","label":"SECRET 정"},{"kind":"product","key":"p-1","label":"겹침"},
+select public.t_is(public.member_item_add('[{"kind":"company","key":"가나|101","label":"SECRET 제약"},
+  {"kind":"product","key":"200000001","label":"SECRET 정","mark":"added"},{"kind":"product","key":"200000001","label":"SECRET 정","mark":"hidden"},
   {"kind":"ingredient","key":"i-1","label":"SECRET 원료"}]'), 3, 'add');
-select public.t_is(public.member_item_add('[{"kind":"company","key":"co-1","label":"다른 이름"}]'), 0, 'add again');
+select public.t_is(public.member_item_add('[{"kind":"company","key":"가나|101","label":"SECRET 제약"}]'), 0, 'add again');
+select public.t_is((select mark from public.member_item where kind = 'product'), 'hidden', 'last one in a batch wins');
+select public.t_is(public.member_item_add('[{"kind":"product","key":"200000001","label":"SECRET 정","mark":"added"}]'), 1, 'mark changes');
+select public.t_is((select mark from public.member_item where kind = 'product'), 'added', 'mark changed');
+-- 이름이 같아도 허가번호가 다르면 다른 회사다
+select public.t_is(public.member_item_add('[{"kind":"company","key":"가나|102","label":"SECRET 제약"}]'), 1, 'same name, other number');
+select public.t_is(public.member_item_remove('company', array['가나|102']), 1, 'remove one');
 select public.member_note_set('sig-1', 'open', 'SECRET 메모');
 select public.member_note_set('sig-1', 'done', 'SECRET 메모 고침');
 select public.t_is(jsonb_array_length(public.member_item_list()), 3, 'A list');
@@ -61,7 +67,7 @@ select public.t_is(public.member_item_list(), '[]'::jsonb, 'B items');
 select public.t_is(public.member_note_list(), '[]'::jsonb, 'B notes');
 select public.t_is((select count(*) from public.member_item), 0::bigint, 'B reads table');
 select public.t_is((select count(*) from public.member_note), 0::bigint, 'B reads notes');
-select public.t_is(public.member_item_remove('company', array['co-1']), 0, 'B remove');
+select public.t_is(public.member_item_remove('company', array['가나|101']), 0, 'B remove');
 select public.t_is(public.member_note_remove(array['sig-1']), 0, 'B note remove');
 select public.t_is(public.member_data_clear(), 0, 'B clear');
 with d as (delete from public.member_item where user_id = :'a' returning 1) select public.t_is((select count(*) from d), 0::bigint, 'B deletes A');
@@ -71,14 +77,16 @@ select public.t_denied(format('insert into public.member_item (user_id, kind, it
 select public.t_denied(format('insert into public.member_note (user_id, signal_id, status, memo) values (%L, ''s'', ''open'', ''SECRET'')', :'a'), '42501');
 select public.member_note_set('sig-1', 'open', 'B 메모');   -- 같은 시그널에 적어도 A 의 메모는 그대로다
 select public.t_denied(format('update public.member_note set user_id = %L', :'a'), '42501');   -- 내 줄을 남에게 넘기지 못한다
-select public.t_denied('update public.member_item set label = ''x''', '42501');
+with d as (update public.member_item set label = 'x' where user_id = :'a' returning 1) select public.t_is((select count(*) from d), 0::bigint, 'B edits A item');
+select public.t_denied(format('update public.member_item set user_id = %L', :'a'), '42501');
+select public.t_denied('update public.member_item set item_key = ''x''', '42501');
 select public.t_denied('truncate public.member_item', '42501');
 select public.t_denied('truncate public.member_note', '42501');
 
 -- 3. 회원 번호가 없는 세션과 비로그인
 select set_config('request.jwt.claim.sub', '', false);
 select public.t_is(public.member_item_list(), '[]'::jsonb, 'no sub');
-select public.t_denied('select public.member_item_add(''[{"kind":"company","key":"k","label":"SECRET"}]'')', '42501');
+select public.t_denied('select public.member_item_add(''[{"kind":"company","key":"k|1","label":"SECRET"}]'')', '42501');
 select public.t_denied('select public.member_data_clear()', '42501');
 reset role;
 set role anon;
@@ -104,35 +112,41 @@ set role authenticated;
 select set_config('request.jwt.claim.sub', :'b', false);
 select public.t_denied(format('select public.member_item_add(%L)', v), '22023') from unnest(array[
   '{"kind":"company"}', '[{"kind":"SECRET","key":"k","label":"l"}]', '[{"kind":"company","key":"","label":"SECRET"}]',
-  '[{"kind":"company","key":"SECRET"}]', '["SECRET"]',
-  '[{"kind":"company","key":"' || repeat('k', 201) || '","label":"SECRET"}]',
-  '[{"kind":"company","key":"SECRET","label":"' || repeat('l', 301) || '"}]']) v;
+  '[{"kind":"company","key":"SECRET|1"}]', '["SECRET"]',
+  '[{"kind":"company","key":"SECRET","label":"SECRET"}]', '[{"kind":"company","key":"SECRET|","label":"SECRET"}]',
+  '[{"kind":"company","key":"SECRET|1","label":"SECRET","mark":"added"}]',
+  '[{"kind":"product","key":"SECRET","label":"SECRET","mark":"added"}]', '[{"kind":"product","key":"200000001","label":"SECRET"}]',
+  '[{"kind":"product","key":"200000001","label":"SECRET","mark":"SECRET"}]',
+  '[{"kind":"company","key":"' || repeat('k', 200) || '|1","label":"SECRET"}]',
+  '[{"kind":"company","key":"SECRET|1","label":"' || repeat('l', 301) || '"}]']) v;
 select public.t_denied('select public.member_item_add(null)', '22023');
 select public.t_denied('select public.member_note_set(''s'', ''SECRET'', '''')', '22023');
 select public.t_denied(format('select public.member_note_set(''s'', ''open'', %L)', 'SECRET' || repeat('m', 2000)), '22023');
 -- 표에 직접 넣어 제약에 걸려도 줄 내용이 오류 글에 실리지 않는다
 select public.t_denied(format('insert into public.member_note (user_id, signal_id, status, memo) values (%L, ''s2'', ''bad'', ''SECRET'')', :'b'), '23514');
+select public.t_denied(format('insert into public.member_item (user_id, kind, item_key, label) values (%L, ''product'', ''200000009'', ''SECRET'')', :'b'), '23514');
 
 -- 6. 상한 — 딱 맞으면 되고 하나 넘으면 통째로 거절한다. 다른 회원 몫과 섞이지 않는다
 select set_config('request.jwt.claim.sub', :'c', false);
 create function pg_temp.items(k text, n int, start int default 1) returns jsonb language sql as $$
-  select jsonb_agg(jsonb_build_object('kind', k, 'key', 'SECRET' || g, 'label', 'SECRET')) from generate_series(start, start + n - 1) g $$;
+  select jsonb_agg(jsonb_build_object('kind', k, 'label', 'SECRET', 'mark', case k when 'product' then 'hidden' end,
+    'key', case k when 'company' then 'SECRET|' || g when 'product' then (200000000 + g)::text else 'SECRET' || g end)) from generate_series(start, start + n - 1) g $$;
 select public.t_is(public.member_item_add(pg_temp.items('company', 5)), 5, 'company cap');
-select public.t_is(public.member_item_add(pg_temp.items('product', 2000)), 2000, 'product cap');
+select public.t_is(public.member_item_add(pg_temp.items('product', 500)), 500, 'product cap');
 select public.t_is(public.member_item_add(pg_temp.items('ingredient', 500)), 500, 'ingredient cap');
-select public.t_is(public.member_item_add(pg_temp.items('product', 2000)), 0, 'same again at the cap');
+select public.t_is(public.member_item_add(pg_temp.items('product', 500)), 0, 'same again at the cap');
 select public.t_denied(format('select public.member_item_add(%L)', pg_temp.items(k, 1, 9000)), '54000') from unnest(array['company', 'product', 'ingredient']) k;
-select public.t_denied(format('select public.member_item_add(%L)', pg_temp.items('product', 2001)), '22023');
+select public.t_denied(format('select public.member_item_add(%L)', pg_temp.items('product', 501)), '22023');
 insert into public.member_note (user_id, signal_id, status) select auth.uid(), 's' || g, 'open' from generate_series(1, 2000) g;
 select public.member_note_set('s1', 'done', '상한에서도 고치기는 된다');
 select public.t_denied('select public.member_note_set(''s2001'', ''open'', ''SECRET'')', '54000');
-select public.t_is(jsonb_array_length(public.member_item_list()), 2505, 'C list');
+select public.t_is(jsonb_array_length(public.member_item_list()), 1005, 'C list');
 
 -- 7. 지우기 — 한꺼번에 지워도 남의 것은 그대로다
-select public.t_is(public.member_data_clear(), 4505, 'C clear');
+select public.t_is(public.member_data_clear(), 3005, 'C clear');
 select public.t_is(public.member_item_list(), '[]'::jsonb, 'C empty');
 select set_config('request.jwt.claim.sub', :'a', false);
-select public.t_is(public.member_item_remove('product', array['p-1', 'none']), 1, 'A remove');
+select public.t_is(public.member_item_remove('product', array['200000001', 'none']), 1, 'A remove');
 select public.t_is(public.member_note_list()->0->>'memo', 'SECRET 메모 고침', 'A note untouched');
 reset role;
 delete from auth.users where id = :'a';
@@ -141,7 +155,7 @@ select public.t_is((select count(*) from public.member_note where user_id = :'b'
 -- 지운 계정의 아직 살아 있는 토큰으로 다시 담지 못한다
 set role authenticated;
 select set_config('request.jwt.claim.sub', :'a', false);
-select public.t_denied('select public.member_item_add(''[{"kind":"company","key":"SECRET","label":"SECRET"}]'')', '23503');
+select public.t_denied('select public.member_item_add(''[{"kind":"company","key":"SECRET|1","label":"SECRET"}]'')', '23503');
 reset role;
 
 -- 8. 남이 내 이름으로 부를 틈이 없는지: 회원 번호를 받는 인자가 없고, 모두 security invoker 다

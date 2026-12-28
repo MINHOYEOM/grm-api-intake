@@ -1,0 +1,23 @@
+name: Member items SQL checks
+# 221(회원의 회사·제품·원료·메모)을 격리 PostgreSQL 에 얹고, 다른 회원·비로그인으로 접근해 막히는지 본다.
+# 실서비스 DB 에는 닿지 않는다(비밀값 없음).
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/*member_item*'
+      - 'web/migrations/rollback/*member_item*'
+      - 'tests/sql/member_items.sql'
+      - '.github/workflows/grm-member-items-sql-check.yml'
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run migration 221 in an isolated PostgreSQL database
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_items_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_items_test -f tests/sql/member_items.sql

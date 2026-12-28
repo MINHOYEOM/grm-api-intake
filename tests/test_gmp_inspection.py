@@ -1576,6 +1576,84 @@ class TestContinuedTable(unittest.TestCase):
                 self.assertEqual(rows[-1]["summary"], "지적 3번 내용")
                 self.assertEqual(rows[0].get("hidden_items"), 1 if kept == 2 else None)
 
+    def test_split_word_is_joined_only_when_sure(self):
+        joined = [("세척 밸", "리데이션을 실시할 것"), ("절차를 마", "련할 것"), ("시험에 사용", "되는 장비"),
+                  ("제조설비에 대하여 청결", "을 유지할 것"), ("데이터를 관리", "할 것"), ("공정에 대한 평", "가를 수행")]
+        apart = [("추가 설명", "자료를 제출할 것"), ("교차오염 방지 세부", "방안을 마련할 것"),
+                 ("절차 및", "주기 등을 마련할 것"), ("점검을", "할 것"), ("오염되지 않도록", "할 것"),
+                 ("평가가", "되지 않음"), ("구성요소", "(시험자 등)"), ("미흡,", "정기청소"), ("관련한", "이 장비"),
+                 ("시료를 본", "균주에"),
+                 ("크로마토", "이 장비"), ("엑셀 스프", "레드시트에")]
+        for left, right in joined:
+            with self.subTest(left):
+                self.assertTrue(g._is_split_word(left, right))
+        for left, right in apart:
+            with self.subTest(left):
+                self.assertFalse(g._is_split_word(left, right))
+        with mock.patch.object(g, "_known_words", return_value=frozenset()):
+            self.assertFalse(any(g._is_split_word(*pair) for pair in joined))
+
+    def _narrow(self, lines, tail=()):
+        """요약 칸 글줄을 적힌 그대로(줄 끝 빈칸까지) 찍은 표."""
+        import fitz
+        font, xs = {"fontname": "korea", "fontsize": 8}, (40, 90, 130, 230, 230 + 8 * 8 + 8)
+        doc = fitz.open()
+
+        def row(page, y, cells, texts):
+            bottom = y + 10 + 14 * len(texts)
+            for c in range(4):
+                page.draw_rect(fitz.Rect(xs[c], y, xs[c + 1], bottom), width=0.7)
+                if c < 3:
+                    page.insert_text((xs[c] + 3, y + 14), cells[c], **font)
+            for n, text in enumerate(texts):
+                page.insert_text((xs[3] + 4, y + 14 + 14 * n), text, **font)
+            return bottom
+        page = doc.new_page()
+        y = row(page, 600, self.KO[:3], [self.KO[3]])
+        row(page, y, ["제조", "기타", "제6.2호"], lines)
+        if tail:
+            page = doc.new_page()
+            y = row(page, 60, ["", "", ""], tail)
+            row(page, y, ["시험실", "기타", "제7호"], ["가나다라마바관리", "할 것"])
+        rows = g._extract_deficiency_table(doc.tobytes(), "doc")
+        doc.close()
+        return [r["summary"] for r in rows]
+
+    def test_line_end_space_decides_the_joint(self):
+        cases = {
+            "낱말 중간": (["가나다라마바 밸", "리데이션을"], "가나다라마바 밸리데이션을"),
+            "빈칸 글자가 있음": (["가나다라마바관리 ", "할 것"], "가나다라마바관리 할 것"),
+            "짧은 줄": (["데이터 관리", "할 것을 정하"], "데이터 관리 할 것을 정하"),
+        }
+        for name, (lines, text) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self._narrow(lines), [text])
+
+    def test_split_word_across_pages(self):
+        self.assertEqual(self._narrow(["가나다라마바관리"], ["할 것"]), ["가나다라마바관리할 것"] * 2)
+        self.assertEqual(self._narrow(["가나다라마바관리 "], ["할 것"])[0], "가나다라마바관리 할 것")
+
+    def test_stored_wording_survives_a_spacing_change(self):
+        def row(summary, **extra):
+            return {"area": "제조", "severity": "기타", "legal_basis": "제1호", "summary": summary,
+                    "followup": "", **extra}
+        stored = [row("세척 밸 리데이션을 할 것"), row("기록할 것")]
+        today = [row("세척 밸리데이션을 할 것", hidden_items=1), row("기록할 것"), row("새 지 적")]
+        kept = g.keep_stored_wording(stored, today)
+        self.assertEqual([r["summary"] for r in kept], ["세척 밸 리데이션을 할 것", "기록할 것", "새 지 적"])
+        self.assertEqual(kept[0]["hidden_items"], 1)
+        self.assertEqual(today[0]["summary"], "세척 밸리데이션을 할 것")
+        self.assertEqual(g.keep_stored_wording(None, today), today)
+
+        import raw_update
+        text = "본문 " * 40
+        old = {"attachment_text": text, "gmp_deficiencies": stored}
+        same = raw_update.decide(g.SOURCE_MFDS, old, {"attachment_text": text, "gmp_deficiencies": [
+            row("세척 밸리데이션을 할 것"), row("기록할 것")]})
+        self.assertEqual(same["kind"], "same")
+        more = raw_update.decide(g.SOURCE_MFDS, old, {"attachment_text": text, "gmp_deficiencies": today})
+        self.assertEqual(more["merged"]["gmp_deficiencies"][0]["summary"], "세척 밸 리데이션을 할 것")
+
     def test_partly_hidden_row_on_a_page_without_header(self):
         import fitz
         doc = fitz.open()

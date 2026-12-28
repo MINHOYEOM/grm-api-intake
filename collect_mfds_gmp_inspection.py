@@ -7,6 +7,7 @@ HTML board, then best-effort extracts public attachment text.
 
 from __future__ import annotations
 
+import functools
 import io
 import re
 import time
@@ -16,6 +17,7 @@ import zipfile
 from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
+from pathlib import Path
 from typing import Any
 
 from grm_common import cap_health, env_flag, http_get_bytes, log
@@ -169,6 +171,15 @@ _REDACTION_BAR_TOUCH_PT = 2.0
 _ITEM_DASHES = "-–·∙•"
 _ITEM_LINE_GAP_PT = 5.0
 _ITEM_START_TOLERANCE_PT = 4.0
+# 좁은 칸에서 낱말 중간에 바뀐 줄을 붙일 때 쓴다(`_is_split_word`·`_join_split_words`).
+_WORDS_PATH = Path(__file__).resolve().parent / "mfds_gmp_words.txt"
+_PARTICLES = frozenset("을 를 의 에 에서 에게 과 와 은 는 으로 로".split())
+_VERB_ENDINGS = frozenset("하여 하고 하는 하지 하도록 할 한 되도록 되지 되는 되어 된 될".split())
+_SPACED_BEFORE_VERB = ("을", "를", "도록", "게", "은", "는", "로", "여", "며", "한", "된", "할", "될", "의", "및")
+_ONE_LETTER_WORDS = frozenset(
+    "본 동 당 타 각 매 총 전 현 구 신 그 이 저 및 등 중 후 시 내 외 간 별 때 수 것 바 더 안 못 잘 또 즉 약 단 꼭 차 회 건 년 월 일".split())
+_SAME_LINE_PT = 3.0          # 같은 글줄로 볼 세로 차이
+_LINE_END_SPACE_PT = 3.0     # 줄 끝 빈칸은 칸 선에 걸릴 수 있다
 _DEFICIENCY_SEVERITIES = frozenset(("중대", "중요", "기타"))
 # 적힌 총 건수와 원문에 보이는 지적 줄(공백을 모두 뺀 본문 기준) — `deficiency_row_gap`.
 _STATED_TOTAL_RE = re.compile(
@@ -918,6 +929,7 @@ class _CarriedTable:
     page: int
     last_kept: bool = False
     last_ends_hidden: bool = False   # 마지막 줄이 가려진 항목으로 끝났는가
+    last_open: bool = False          # 마지막 글줄이 낱말 중간에서 끝났을 수 있는가
 
 
 def _table_column_edges(table: Any) -> tuple[float, ...]:
@@ -931,6 +943,119 @@ def _table_column_edges(table: Any) -> tuple[float, ...]:
         return tuple(float(c[0]) for c in best) + (float(best[-1][2]),) if best else ()
     except Exception:      # noqa: BLE001 — 좌표를 모르면 물려주지 않는다
         return ()
+
+
+@functools.lru_cache(maxsize=1)
+def _known_words() -> frozenset[str]:
+    """실사 문서 둘 이상에서 **줄 중간에** 온전히 나온 낱말. 파일이 없으면 빈 집합(아무것도 붙이지 않는다)."""
+    try:
+        return frozenset(_WORDS_PATH.read_text(encoding="utf-8").split())
+    except OSError:
+        return frozenset()
+
+
+def _is_split_word(left: str, right: str) -> bool:
+    """꽉 찬 줄이 빈칸 글자 없이 끝났을 때, 두 글줄 사이가 낱말 중간인가. 애매하면 False.
+
+    한글 문서는 띄어쓰기 자리에서 줄이 바뀌면 줄 끝에 빈칸 글자를 남기지만, 그 빈칸이 칸
+    밖으로 밀리면 남지 않는다. 그래서 빈칸이 없다는 것만으로는 붙이지 않고 낱말을 본다.
+    """
+    words = _known_words()
+    before, after = re.search(r"[가-힣]+$", left), re.match(r"[가-힣]+", right)
+    if not (words and before and after):
+        return False
+    head, tail = before.group(), after.group()
+    if tail in _PARTICLES:
+        return True
+    if tail in _VERB_ENDINGS or tail == "이":
+        # "관리를|할", "않도록|할", "평가가|되지", "관련한|이 장비" 는 띄어 쓰는 자리다.
+        return not (head.endswith(_SPACED_BEFORE_VERB) or head[:-1] in words and head[-1] in "이가"
+                    or tail == "이" and head not in words)
+    known = (head in words) + (tail in words)
+    if head + tail in words:
+        return known < 2
+    return known == 0 and min(len(head), len(tail)) == 1 and not {head, tail} & _ONE_LETTER_WORDS
+
+
+def _join_split_words(
+    page: Any, table: Any, rows: list[list[str | None]], column: int | None,
+    edges: tuple[float, ...],
+) -> bool:
+    """요약 칸에서 낱말 중간에 바뀐 줄을 붙인다(`rows` 를 고친다). 마지막 글줄이 낱말 중간일 수 있으면 True.
+
+    글자는 바꾸지 않고 줄바꿈만 없앤다. 줄을 원문 좌표와 못 맞추면 그대로 둔다(빈칸이 된다).
+    """
+    if column is None or len(rows) != len(table.rows):
+        return False
+    import fitz  # type: ignore[import-not-found]
+    chars = [
+        ((c["bbox"][1] + c["bbox"][3]) / 2, c["bbox"][0], c["bbox"][2], c["c"])
+        for block in page.get_text("rawdict", flags=fitz.TEXT_PRESERVE_WHITESPACE)["blocks"]
+        for line in block.get("lines", ()) for span in line["spans"] for c in span["chars"]]
+    last_open = False
+    for row, place in zip(rows, table.rows):
+        last_open = False
+        cell = place.cells[column] if len(row) == len(place.cells) and column < len(place.cells) else None
+        if cell is None and column + 1 < len(edges):
+            cell = (edges[column], place.bbox[1], edges[column + 1], place.bbox[3])
+        text = row[column] if column < len(row) else None
+        if not (cell and text):
+            continue
+        lines: list[list[tuple[float, float, float, str]]] = []
+        for char in sorted(c for c in chars if cell[1] <= c[0] < cell[3]
+                           and cell[0] <= c[1] < cell[2] + _LINE_END_SPACE_PT):
+            if lines and char[0] - lines[-1][-1][0] <= _SAME_LINE_PT:
+                lines[-1].append(char)
+            else:
+                lines.append([char])
+        ends: list[tuple[str, bool, float, float]] = []   # 글, 빈칸으로 끝남, 오른쪽 끝, 글자 너비
+        for line in lines:
+            line.sort(key=lambda c: c[1])
+            seen = [c for c in line if c[3].strip()]
+            if seen:
+                ends.append(("".join(c[3] for c in seen), not line[-1][3].strip(),
+                             seen[-1][2], max(c[2] - c[1] for c in seen)))
+        right = max((end[2] for end in ends), default=0.0)
+        parts = text.split("\n")
+        joined, at = parts[0], 0
+        for index, part in enumerate(parts):
+            compact = re.sub(r"\s+", "", part)
+            found = next((i for i in range(at, len(ends)) if ends[i][0] == compact), None)
+            full = False
+            if found is not None:
+                at = found + 1
+                _text, spaced, x1, width = ends[found]
+                full = not spaced and right - x1 <= width and cell[2] - x1 <= width * 1.5
+            if index + 1 < len(parts):
+                after = parts[index + 1]
+                joined += ("" if full and _is_split_word(part, after) else "\n") + after
+            else:
+                last_open = full
+        row[column] = joined
+    return last_open
+
+
+def keep_stored_wording(stored: Any, today: Any) -> Any:
+    """저장된 지적 줄과 **빈칸만** 다른 오늘 줄은 저장된 글을 그대로 둔다. 순수 함수.
+
+    지적 번호가 문장으로 정해지므로, 우리 쪽 빈칸 처리가 바뀌었다고 이미 공개된 글과 번호가
+    바뀌면 안 된다. 글자가 다르거나 새로 읽은 줄은 오늘 글을 쓴다.
+    """
+    if not isinstance(stored, list) or not isinstance(today, list):
+        return today
+    def compact(row: dict[str, Any]) -> tuple[str, ...]:
+        return tuple(re.sub(r"\s+", "", str(row.get(k) or "")) for k in _DEFICIENCY_FIELDS)
+    known: dict[tuple[str, ...], list[dict[str, Any]]] = {}
+    for row in stored:
+        if isinstance(row, dict):
+            known.setdefault(compact(row), []).append(row)
+    out = []
+    for row in today:
+        old = known.get(compact(row)) if isinstance(row, dict) else None
+        out.append({**row, **{k: old[0][k] for k in _DEFICIENCY_FIELDS if k in old[0]}} if old else row)
+        if old and len(old) > 1:
+            old.pop(0)
+    return out
 
 
 def _fit_carried_columns(
@@ -1124,10 +1249,13 @@ def _extract_deficiency_table(
                 lead = 0
                 if header_idx is not None:
                     carried = _CarriedTable(extracted[header_idx], colmap, edges, page_no)
+                    last_open = _join_split_words(page, table, extracted, colmap.get("summary"), edges)
                 elif _continues_table(carried, page_no, fitted := (
                         _fit_carried_columns(extracted, edges, carried.edges)
                         if carried else None)):
                     extracted = fitted
+                    last_open = _join_split_words(
+                        page, table, extracted, carried.colmap.get("summary"), carried.edges)
                     lead = next((i for i, row in enumerate(extracted)
                                  if not _is_split_row(row, carried.colmap)), len(extracted))
                     # 첫머리의 `lead` 줄은 앞 쪽 마지막 지적의 뒷부분이다. 앞뒤 어느 한쪽이라도
@@ -1144,7 +1272,9 @@ def _extract_deficiency_table(
                             carried.last_kept = False
                             break
                         for name, text in tail.items():
-                            out[-1][name] = f"{out[-1][name]} {text}".strip()
+                            split = (index == 0 and name == "summary" and carried.last_open
+                                     and _is_split_word(out[-1][name], text))
+                            out[-1][name] = f"{out[-1][name]}{'' if split else ' '}{text}".strip()
                     extracted = extracted[lead:]
                     redacted = frozenset(i - lead for i in redacted if i >= lead)
                     whole = [i - lead for i in whole if i >= lead]
@@ -1163,6 +1293,7 @@ def _extract_deficiency_table(
                         unread_pages.append(page_no)
                     carried = None
                     continue
+                carried.last_open = last_open
                 redacted -= partial.keys()
                 whole = [i for i in whole if i not in partial]
                 rows = _normalize_deficiency_table(

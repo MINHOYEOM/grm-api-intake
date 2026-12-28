@@ -82,7 +82,8 @@ jobs:
           python db_backup_verify.py counts --schema work/schema.sql --out work/counts.json
           supabase db dump --linked -s public,private --data-only --use-copy -p "$SUPABASE_DB_PASSWORD" -f work/data.sql
           echo "- 운영에서 뜨기 $((SECONDS - start))초 · 자료 파일 $(( $(wc -c < work/data.sql) / 1048576 ))MB" >> "$GITHUB_STEP_SUMMARY"
-          mv work/schema.sql work/data.sql work/counts.json "$WORK/"
+          python db_backup_cron.py dump --out work/cron.json
+          mv work/schema.sql work/data.sql work/counts.json work/cron.json "$WORK/"
 
       - name: "[artifact] Download latest encrypted backup"
         if: inputs.source == 'artifact'

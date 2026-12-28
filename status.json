@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T09:40:49Z",
+ "generated_at": "2026-12-28T09:54:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52267896724,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T09:38:24Z",
-    "updatedAt": "2026-12-28T09:38:24Z",
+    "updatedAt": "2026-12-28T09:53:13Z",
     "headBranch": "main",
     "displayTitle": "캐나다 자료가 보이는 화면에 Open Government Licence 출처 문장 추가 (#2808)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52267896724"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52270277356,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T09:53:15Z",
+    "updatedAt": "2026-12-28T09:53:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52270277356"
+   },
+   {
     "databaseId": 52267673619,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52259850033"
-   },
-   {
-    "databaseId": 52252137564,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T07:57:01Z",
-    "updatedAt": "2026-12-28T07:57:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52252137564"
    }
   ],
   "grm-findings-translate-apply.yml": [

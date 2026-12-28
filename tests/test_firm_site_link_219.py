@@ -153,6 +153,23 @@ class ScreenTest(hist.FirmHistoryRenderTest):
     def test_no_claim_when_result_is_not_none(self):
         self.assertNotIn("지적 없음", self.show([dict(MFDS_REC, no_findings=False)])["text"])
 
+    def test_passed_is_not_called_no_findings(self):
+        rec = dict(MFDS_REC, no_findings=False, passed=True)
+        ko, base = self.show([rec])["text"], self.show([dict(rec, passed=False)])["text"]
+        self.assertNotIn("지적 없음", ko)
+        self.assertEqual(ko.count("적합"), base.count("적합") + 1)
+        en = self.show([rec], lang="en")["text"]
+        self.assertIn("Compliant", en)
+
+    def test_unsure_count_is_left_blank(self):
+        doc = {"raw_signal_id": "rawsig-kr", "published_date": "2026-04-14", "source": "MFDS", "obs_cnt": 5, "public_obs_cnt": 5}
+        rec = dict(MFDS_REC, no_findings=False, doc=doc)
+        self.assertIn("지적 5건", self.show([rec])["text"])
+        blank = dict(rec, doc=dict(doc, obs_cnt=None))
+        self.assertNotIn("지적 5건", self.show([blank])["text"])
+        # 프로파일이 같은 문서를 건수와 함께 주더라도 비운다.
+        self.assertNotIn("지적 5건", self.show([blank], docs=(hist.DOC_WL, hist.DOC_483, doc))["text"])
+
     def test_known_record_is_not_doubled(self):
         for only in (True, False):
             self.assertEqual(self.show([alert_rec(only)])["text"].count("FDA 수입경보 66-40"), 1)

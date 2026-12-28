@@ -657,7 +657,8 @@
     var countText = _t("지적 {n}건", { n: fmtNum(obsCnt) }) +
       // 병기 괄호 앞에 공백 하나 — 영어에서 "5 findings(3 available)" 처럼 붙어버리는 것을 막는다.
       (partiallyPublic ? " " + _t("(국문 열람 가능 {n}건)", { n: fmtNum(doc.public_obs_cnt) }) : "");
-    main.appendChild(el("span", "fp-doc-count", countText));
+    // [219] obs_cnt 가 null 이면 결과서 표를 다 읽었는지 확인하지 못한 문서다 — 모자란 건수를 적지 않는다.
+    if (doc.obs_cnt !== null) main.appendChild(el("span", "fp-doc-count", countText));
 
     var detail = document.createElement("div");
     detail.className = "fp-doc-detail";
@@ -784,6 +785,9 @@
     siteRecords().forEach(function (x) {
       var where = site[x.fei] || { name: x.name || "" };
       var have = byRef[x.source_ref];
+      if (x.doc && x.doc.obs_cnt === null && docById[x.source_ref]) {
+        docById[x.source_ref] = Object.assign({}, docById[x.source_ref], { obs_cnt: null });
+      }
       if (have) {
         if (!have.e.fei && x.only_site) {
           have.e = Object.assign({}, have.e, { fei: x.fei, site: where });
@@ -1079,8 +1083,10 @@
       // [219] 해외 공장 실사는 FDA 기록과 한 화면에 놓이므로 어느 제조소인지 적는다(공장을 하나 고른 목록에서는 뺀다).
       var gs = g.fei && g.site ? evSiteLine(g, ctx.manySites, ctx.oneSite) : null;
       if (gs) b.appendChild(gs);
-      // 지적 없음은 식약처 결과서에 그렇게 적힌 것만. 있음·모름은 단정하지 않고 결과서로 보낸다.
+      // 결과서에 적힌 말 그대로: '지적(보완)사항 없음' → 지적 없음, '적합'만 적힌 것 → 적합. 있음·모름은 단정하지 않는다.
+      // ★영문은 직접 적는다 — 사전의 "적합" 은 FDA 등급 NAI 의 번역(No action)이라 식약처 결과에 쓰면 틀린다.
       if (g.no_findings === true) b.appendChild(el("p", "fh-kr-r", _t("지적 없음")));
+      else if (g.passed === true) b.appendChild(el("p", "fh-kr-r", _isEn ? "Compliant" : _t("적합")));
       if (g.pdf) {
         var gp = el("p", "fh-kr-r");
         gp.appendChild(extLink(g.pdf, _t("PDF 원문")));
@@ -1094,7 +1100,7 @@
       var gn = Number((gdoc && gdoc.public_obs_cnt) || 0)
         || String(gall).split(/\n+/).filter(function (x) { return x.trim(); }).length;
       if (gt) b.appendChild(el("p", "fh-kr-r c2", gt));
-      if (gt && gn > 1) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
+      if (gt && gn > 1 && !(gdoc && gdoc.obs_cnt === null)) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
     }
     if (it.kr !== "recall") {
       var doc = ctx.docById[(it.e && it.e.ref) || ""] || (it.e && it.e.doc);

@@ -19,7 +19,8 @@
    removeRegistration 은 알림 메일과 확인함 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), closed(기관이 원문 공개를 끝낸 날)·closed_by(기관 이름), tag(첨가제 옆 짧은 이름), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]], after(할 일 뒤에 놓기)}],
-       steps[].sub, refs[].kr(국내 자료)·note, match.within[품목코드]·form(제형까지 맞춘 제품만), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
+       steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 정제·시럽제 등 DOSE 의 이름), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
+     url 이 없는 시그널은 보이지 않고, 그 갈래는 확인하지 못한 것으로 적는다. closed 가 있으면 url 대신 끝난 날을 보인다.
      ref 는 다른 회사 사례라는 뜻이다. unlinked 는 공고 대상 가운데 제품과 잇지 못한 줄 수(0 이면 칸이 없다).
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. asks 는 회원에게 묻지 않는다 — 갈래 이름과 공지에 적힌 등급을 읽는 데만 쓴다.
    저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔, 시그널의 '확인함'(member_note_set 의 status done, 되돌리면 open)뿐이다.
@@ -92,6 +93,14 @@
     return "unknown";   // 모르는 말은 정상으로 보지 않고 원문 그대로 보인다
   }
 
+  // 제형 — 허가 자료에 따로 온 칸이 없어 제품명 끝의 제형 말로만 안다. 모르면 null 이고, 짐작하지 않는다.
+  var DOSE = [["점안[가-힣]*겔", "점안겔", "Ophthalmic gel"], ["점안[가-힣]*현탁액", "점안현탁제", "Ophthalmic suspension"], ["점안액", "점안액", "Eye drops"], ["현탁액", "현탁제", "Suspension"], ["시럽", "시럽제", "Syrup"],
+    ["주사액|주사|주", "주사제", "Injection"], ["캡슐|캅셀|캅슐", "캡슐제", "Capsule"], ["연고", "연고제", "Ointment"], ["크림", "크림제", "Cream"], ["겔", "겔제", "Gel"], ["과립", "과립제", "Granules"], ["좌제|좌약", "좌제", "Suppository"],
+    ["패취|패치|첩부제", "첩부제", "Patch"], ["정", "정제", "Tablet"], ["액", "액제", "Solution"]].map(function (d) { return { re: new RegExp("(?:" + d[0] + ")(?=[\\d\\s]|$)"), ko: d[1], en: d[2] }; });
+  function dose(name) {
+    var n = clean(name).normalize("NFKC").replace(/\([^()]*\)/g, " ").trim(), d = DOSE.filter(function (x) { return x.re.test(n); })[0];
+    return d ? { ko: d.ko, en: d.en } : null;
+  }
   function product(r) {
     var ex = parseIngr(r.ingr_raw);
     return {
@@ -103,6 +112,7 @@
       status: status(r.cancel_name), status_raw: clean(r.cancel_name), ended: ymd(r.cancel_date),
       otc: clean(r.etc_otc), form: clean(r.make_material_flag), permit_kind: clean(r.permit_kind),
       // 수출용은 따로 온 칸이 없고 제품명 안의 표기로만 안다.
+      dose: dose(r.item_name),
       exported: /수출용/.test(clean(r.item_name)),
       permit_date: ymd(r.item_permit_date), change_date: ymd(r.change_date)
     };
@@ -138,8 +148,8 @@
     var m = sig.match || {}, hits = [], field = "", listed = false, bare = false, swap = "";
     if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "product", text: p.name, names: [], own: !sig.stages && !sig.ref };
     if ((m.check_seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "name", text: p.name, names: [] };
-    // within = 제형까지 맞춘 품목코드. 정제 회수를 시럽에 잇지 않는다.
-    if (m.within && m.within.indexOf(p.seq) < 0) return null;
+    // 정제 회수를 시럽에 잇지 않는다. 제형을 모르는 제품은 빼지 않고, 화면이 '주성분이 같은 제품'으로만 적는다.
+    if (m.form && p.dose && p.dose.ko !== m.form) return null;
     [["active", p.actives, m.actives], ["excipient", p.excipients, m.excipients]].forEach(function (x) {
       var names = (x[2] || []).map(ingrKey), fams = x[0] === "excipient" ? m.families || [] : [];
       if (!x[2] && !fams.length) return;
@@ -212,10 +222,11 @@
     }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); });
   }
 
-  // 확인한 갈래 — 0 이라고 적어도 되는 곳만 고른다. 밀린 자료나 갈래를 밝히지 않은 자료로는 0 을 말하지 않는다.
+  // 확인한 갈래 — 0 이라고 적어도 되는 곳만 고른다. 한 갈래를 보는 자료가 하나라도 밀렸거나 갈래를 밝히지 않았으면 0 을 말하지 않는다.
   function covered(sources) {
-    var out = {};
-    sources.forEach(function (x) { if (!x.stale) (x.kinds || (/재평가/.test(x.name || "") ? ["term"] : [])).forEach(function (k) { out[k] = true; }); });
+    var out = {}, of = function (x) { return x.kinds || (/재평가/.test(x.name || "") ? ["term"] : []); };
+    sources.forEach(function (x) { of(x).forEach(function (k) { out[k] = true; }); });
+    sources.forEach(function (x) { if (x.stale) of(x).forEach(function (k) { delete out[k]; }); });
     return out;
   }
 
@@ -258,10 +269,17 @@
         var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
         timed.forEach(function (s) { s.stale = !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
         state.stale = !timed.length || timed.some(function (s) { return s.stale; });
-        // 화면의 확인 시각은 가장 최근 것이 아니라 가장 오래된 것이다.
-        state.checked = timed.map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
+        // 화면의 확인 시각은 가장 최근 것이 아니라 가장 오래된 것이다. 밀린 자료는 따로 밝히므로 여기서 뺀다.
+        state.checked = timed.filter(function (s) { return !s.stale; }).map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
         state.changes = changes(products, kstToday());
         state.covered = covered(state.sources);
+        // 원문 주소가 없는 시그널은 보이지 않는다. 뺀 갈래는 0 이 아니라 확인하지 못한 것으로 남긴다.
+        var sourced = function (x) { return /^https:\/\//.test(x.url || ""); };
+        state.raw.filter(function (x) { return !sourced(x); }).forEach(function (x) {
+          var v = signalView(x, products);
+          if (v.hits.length || v.ended.length) delete state.covered[v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs"];
+        });
+        state.raw = state.raw.filter(sourced);
         recount(state);
         return state;
       });
@@ -305,5 +323,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, changes: changes, covered: covered, deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    signalView: signalView, changes: changes, covered: covered, dose: dose, deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

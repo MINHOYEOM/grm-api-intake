@@ -1,7 +1,7 @@
 /* 표본 자료 — 화면을 만들고 시험할 때만 쓴다. 공개 사이트 주소에서는 켜지지 않는다.
-   · 새봄제약·새봄바이오: 가상의 회사와 제품. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보 그대로.
-   · 안국약품·삼천당제약: 같은 API 를 2026-12-28 에 읽은 기록의 실제 줄 4개와 식약처 제품 화면에서 읽은 3개. 전체 수도 그 기록의 값이라
-     "342개 중 2개만 불러옴"이 실제로 나온다.
+   회사와 제품은 모두 가상이다. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보와 같다.
+   · 예시제약: 제품 500개 넘는 회사. 예시바이오: 시그널이 없는 회사. 예시원료: 허가 제품이 없는 회사.
+   · 가상약품·가상메디: 전체 수보다 적게 불러온 회사("342개 중 2개만 불러옴").
    주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건를 본다. */
 (function (root) {
   "use strict";
@@ -24,9 +24,9 @@
   function add(name, en, api, apiEn, ex, x) {
     no++;
     var r = {
-      item_seq: String(999000000 + no), item_name: "새봄" + name, item_eng_name: "Saebom " + en,
-      entp_name: no % 6 === 0 ? "새봄제약(주) 오창공장" : "새봄제약(주)", entp_eng_name: "Saebom Pharm", entp_no: no % 6 === 0 ? "90002" : "90001",
-      item_permit_date: String(2002 + no % 20) + "0418", cnsgn_manuf: no % 2 === 0 ? "새봄바이오(주)" : "",
+      item_seq: String(999000000 + no), item_name: "예시" + name, item_eng_name: "Yesi " + en,
+      entp_name: no % 6 === 0 ? "예시제약(주) 오창공장" : "예시제약(주)", entp_eng_name: "Yesi Pharm", entp_no: no % 6 === 0 ? "90002" : "90001",
+      item_permit_date: String(2002 + no % 20) + "0418", cnsgn_manuf: no % 2 === 0 ? "예시바이오(주)" : "",
       etc_otc: no % 4 === 0 ? "일반의약품" : "전문의약품", chart: "흰색의 정제",
       material_raw: "총량 : " + ((x || {}).pack_unit ? "1밀리리터" : "1정") + " 중|성분명 : " + api + "|분량 : 10|단위 : 밀리그램|규격 : KP|성분정보 : ",
       storage_method: "기밀용기, 실온보관", valid_term: "제조일로부터 36 개월", pack_unit: "30정/병, 100정/병",
@@ -71,48 +71,48 @@
   rows[513].cancel_date = day(-8).replace(/-/g, "");
   var bio = rows.slice(30, 39).map(function (r, i) {
     var c = {}; Object.keys(r).forEach(function (k) { c[k] = r[k]; });
-    c.item_seq = String(998000001 + i); c.item_name = r.item_name.replace("새봄", "새봄바이오"); c.item_eng_name = r.item_eng_name.replace("Saebom", "Saebom Bio");
-    c.entp_name = "새봄바이오(주)"; c.entp_no = "90011"; return c;
+    c.item_seq = String(998000001 + i); c.item_name = r.item_name.replace("예시", "예시바이오"); c.item_eng_name = r.item_eng_name.replace("Yesi", "Yesi Bio");
+    c.entp_name = "예시바이오(주)"; c.entp_no = "90011"; return c;
   });
-  // 실제 기록 4줄 — 2026-12-28 식약처 허가정보.
-  var REAL = [
-    { item_seq: "197000073", item_name: "투수크친시럽(수출용)", item_eng_name: "Tusscochin Syrup(for export)", entp_name: "안국약품(주)", entp_no: "1362", item_permit_date: "19700128", cnsgn_manuf: "", etc_otc: "일반의약품", chart: "주황색의 투명액체   ",
-      material_raw: "총량 : 100밀리리터중|성분명 : 염산노스카핀|분량 : 150|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 100밀리리터중|성분명 : 말레인산클로르페니라민|분량 : 20|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 100밀리리터중|성분명 : 디엘 염산메칠에페드린|분량 : 262.5|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 100밀리리터중|성분명 : 구아야콜설폰산칼륨|분량 : 675|단위 : 밀리그램|규격 : KP|성분정보 : ",
-      storage_method: "기밀용기", valid_term: "제조일로부터 60 개월", pack_unit: "30,75,120,500밀리리터(의료보험용: 500밀리리터) ", permit_kind: "허가", cancel_date: "", cancel_name: "정상", change_date: "20151217",
-      change_history_raw: "사용상주의사항변경(부작용포함), 2015-12-17/용법용량변경, 2015-12-17/사용상주의사항변경(부작용포함), 2015-02-14/용법용량변경, 2015-02-14/제품명칭변경, 2014-01-08",
+  // 식약처 허가 자료의 여러 칸 꼴(코드 겹침, 여러 성분, 빈 칸, 날짜 꼴 둘)을 담은 줄. 회사, 제품, 번호, 날짜, 분량은 모두 가상이다.
+  var SHAPES = [
+    { item_seq: "997000001", item_name: "가상기침시럽(수출용)", item_eng_name: "Gasang Cough Syrup(for export)", entp_name: "가상약품(주)", entp_no: "90031", item_permit_date: "19690109", cnsgn_manuf: "", etc_otc: "일반의약품", chart: "주황색의 투명액체   ",
+      material_raw: "총량 : 100밀리리터중|성분명 : 염산노스카핀|분량 : 120|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 100밀리리터중|성분명 : 말레인산클로르페니라민|분량 : 25|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 100밀리리터중|성분명 : 디엘 염산메칠에페드린|분량 : 250|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 100밀리리터중|성분명 : 구아야콜설폰산칼륨|분량 : 600|단위 : 밀리그램|규격 : KP|성분정보 : ",
+      storage_method: "기밀용기", valid_term: "제조일로부터 60 개월", pack_unit: "30,75,120,500밀리리터(의료보험용: 500밀리리터) ", permit_kind: "허가", cancel_date: "", cancel_name: "정상", change_date: "20141226",
+      change_history_raw: "사용상주의사항변경(부작용포함), 2014-12-26/용법용량변경, 2014-12-26/사용상주의사항변경(부작용포함), 2014-02-23/용법용량변경, 2014-02-23/제품명칭변경, 2013-01-17",
       atc_code: "R05FA02",
       main_ingr_raw: "[M040060]염산노스카핀|[M040616]말레인산클로르페니라민|[M050059]구아야콜설폰산칼륨|[M207450]디엘 염산메칠에페드린",
       ingr_raw: "[M007131]정제수|[M040043]글리세린|[M040046]아미노초산|[M040160]P-옥시안식향산메칠|[M040426]염화나트륨|[M040735]P-옥시안식향산프로필|[M050521]바닐린|[M089972]체리엣센스|[M096245]에데트산나트륨|[M101350]구연산|[M207642]백당|[M236261]염산|[M240301]황색5호|[M240795]레몬에센스|[M284425]에탄올(95)",
       main_ingr_eng: "Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Noscapine Hydrochloride/Potassium Guaiacolsulfonate" },
-    { item_seq: "197400199", item_name: "안국니트로푸라존연고", item_eng_name: "Ahngook Nitrofurazone Oint.", entp_name: "안국약품(주)", entp_no: "1362", item_permit_date: "19740319", cnsgn_manuf: "시믹씨엠오코리아주식회사", etc_otc: "일반의약품", chart: "황색의 불투명한 연고제",
-      material_raw: "총량 : 1그램 중|성분명 : 니트로푸라존|분량 : 2|단위 : 밀리그램|규격 : 영국약전80|성분정보 :", storage_method: "기밀용기,실온보관", valid_term: "제조일로부터 36 개월", pack_unit: "450그램/통", permit_kind: "신고", cancel_date: "", cancel_name: "정상", change_date: "20020127",
-      change_history_raw: "효능효과변경, 2002-01-27/용법용량변경, 2002-01-27/사용상주의사항변경(부작용포함), 2002-01-27/저장방법 및 유효기간(사용기간)변경, 1985-07-02",
+    { item_seq: "997000002", item_name: "가상니트로푸라존연고", item_eng_name: "Gasang Nitrofurazone Oint.", entp_name: "가상약품(주)", entp_no: "90031", item_permit_date: "19730328", cnsgn_manuf: "가상위탁주식회사", etc_otc: "일반의약품", chart: "황색의 불투명한 연고제",
+      material_raw: "총량 : 1그램 중|성분명 : 니트로푸라존|분량 : 2|단위 : 밀리그램|규격 : 영국약전80|성분정보 :", storage_method: "기밀용기,실온보관", valid_term: "제조일로부터 36 개월", pack_unit: "450그램/통", permit_kind: "신고", cancel_date: "", cancel_name: "정상", change_date: "20010108",
+      change_history_raw: "효능효과변경, 2001-01-08/용법용량변경, 2001-01-08/사용상주의사항변경(부작용포함), 2001-01-08/저장방법 및 유효기간(사용기간)변경, 1984-07-11",
       atc_code: "D08AF01",
       main_ingr_raw: "[M040066]니트로푸라존", ingr_raw: "[M007131]정제수|[M080697]소르비탄모노라우레이트|[M090157]소르비탄모노스테아레이트|[M218411]폴리에칠렌글리콜 4000|[M240788]폴리에칠렌글리콜400", main_ingr_eng: "Nitrofurazone" },
-    { item_seq: "198700641", item_name: "삼천당산화마그네슘정250밀리그람", item_eng_name: "Samchundang Magnesium Oxide Tab.250mg", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "19870610", cnsgn_manuf: "", etc_otc: "일반의약품", chart: "백색의 원형정제",
-      material_raw: "총량 : 1정(290밀리그램) 중|성분명 : 산화마그네슘|분량 : 250|단위 : 밀리그램|규격 : USP|성분정보 :", storage_method: "밀폐용기, 실온(1~30℃)보관", valid_term: "제조일로부터 36 개월", pack_unit: "1000정/병", permit_kind: "신고", cancel_date: "", cancel_name: "정상", change_date: "20160315",
-      change_history_raw: "용법용량변경, 2016-03-15/사용상주의사항변경(부작용포함), 2016-03-15/사용상주의사항변경(부작용포함), 2009-06-20", atc_code: "A02AA02",
+    { item_seq: "997000003", item_name: "가상산화마그네슘정250밀리그람", item_eng_name: "Gasang Magnesium Oxide Tab.250mg", entp_name: "가상메디(주)", entp_no: "90041", item_permit_date: "19860619", cnsgn_manuf: "", etc_otc: "일반의약품", chart: "백색의 원형정제",
+      material_raw: "총량 : 1정(290밀리그램) 중|성분명 : 산화마그네슘|분량 : 250|단위 : 밀리그램|규격 : USP|성분정보 :", storage_method: "밀폐용기, 실온(1~30℃)보관", valid_term: "제조일로부터 36 개월", pack_unit: "1000정/병", permit_kind: "신고", cancel_date: "", cancel_name: "정상", change_date: "20150324",
+      change_history_raw: "용법용량변경, 2015-03-24/사용상주의사항변경(부작용포함), 2015-03-24/사용상주의사항변경(부작용포함), 2008-06-01", atc_code: "A02AA02",
       main_ingr_raw: "[M040262]산화마그네슘", ingr_raw: "[M040531]젤라틴|[M204045]포비돈K30|[M223374]카르복시메틸셀룰로오스칼슘|[M223556]스테아르산마그네슘", main_ingr_eng: "Magnesium Oxide" },
-    { item_seq: "198800752", item_name: "뉴로메틴캅셀500마이크로그람(메코발라민)(수출명:필발라민캡슐)(수출용)", item_eng_name: "Neuromethyn Cap.500mcg (Mecobalamin)(For Export)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "19880525", cnsgn_manuf: "(주)동구바이오제약, 한국코러스(주)", etc_otc: "일반의약품", chart: "적색반점이 있는 백색　또는 엷은 적색의 분말이 든 상하 적색 캅셀제",
-      material_raw: "총량 : 밀리그램262밀리그램|성분명 : 메코발라민|분량 : 500|단위 : 마이크로그램|규격 : JP|성분정보 : ;총량 : 밀리그램326밀리그램|성분명 : 메코발라민|분량 : 500|단위 : 마이크로그램|규격 : JP|성분정보 :", storage_method: "차광기밀용기, 실온보관", valid_term: "제조일로부터 36 개월", pack_unit: "30캡슐/병, 300캡슐/병, 50캡슐(10캡슐/PTPX5), 100캡슐(10캡슐/PTPX10) ", permit_kind: "신고", cancel_date: "", cancel_name: "정상", change_date: "20210317",
-      change_history_raw: "제품명칭변경, 2021-03-17/성상변경, 2007-05-28/효능효과변경, 2006-02-04", atc_code: "B03BA05",
+    { item_seq: "997000004", item_name: "가상메코발라민캅셀500마이크로그람(메코발라민)(수출명:가상비캡슐)(수출용)", item_eng_name: "Gasang Mecobalamin Cap.500mcg (Mecobalamin)(For Export)", entp_name: "가상메디(주)", entp_no: "90041", item_permit_date: "19870506", cnsgn_manuf: "(주)가상위탁, 가상제조(주)", etc_otc: "일반의약품", chart: "적색반점이 있는 백색　또는 엷은 적색의 분말이 든 상하 적색 캅셀제",
+      material_raw: "총량 : 밀리그램262밀리그램|성분명 : 메코발라민|분량 : 500|단위 : 마이크로그램|규격 : JP|성분정보 : ;총량 : 밀리그램326밀리그램|성분명 : 메코발라민|분량 : 500|단위 : 마이크로그램|규격 : JP|성분정보 :", storage_method: "차광기밀용기, 실온보관", valid_term: "제조일로부터 36 개월", pack_unit: "30캡슐/병, 300캡슐/병, 50캡슐(10캡슐/PTPX5), 100캡슐(10캡슐/PTPX10) ", permit_kind: "신고", cancel_date: "", cancel_name: "정상", change_date: "20200326",
+      change_history_raw: "제품명칭변경, 2020-03-26/성상변경, 2006-05-09/효능효과변경, 2005-02-13", atc_code: "B03BA05",
       main_ingr_raw: "[M050436]메코발라민|[M050436]메코발라민", ingr_raw: "[M071119]전분글리콜산나트륨|[M071119]전분글리콜산나트륨|[M089598]캡슐|[M089598]캡슐|[M223367]유당수화물|[M223556]스테아르산마그네슘|[M244534]스테아르산마그네슘|[M244712]콜로이드성이산화규소|[M244712]콜로이드성이산화규소|[M254581]유당수화물|[M254581]유당수화물", main_ingr_eng: "Mecobalamin" },
-    // 아래 3줄은 2026-12-28 식약처 제품 화면에서 읽었다. 화면에 없는 칸(허가/신고, 성분 코드 등)은 비워 둔다.
-    { item_seq: "199200930", item_name: "삼천당아미카신주250mg(아미카신황산염)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "1992-10-20", cancel_name: "정상", change_date: "2023-09-13", cnsgn_manuf: "아주약품(주)", etc_otc: "전문의약품", chart: "무색 내지 미황색의 투명한 액이 충진된 무색투명한 앰플제",
-      material_raw: "총량 : 1mL 중|성분명 : 아미카신황산염|분량 : 125.0|단위 : 밀리그램|규격 : 별규", main_ingr_raw: "아미카신황산염", ingr_raw: "황산|주사용수|시트르산나트륨수화물|아황산수소나트륨", change_history_raw: "사용상주의사항변경(부작용포함), 2023-09-13/사용상주의사항변경(부작용포함), 2022-03-31/성상변경, 2017-01-20/제품명칭변경, 2015-06-18" },
-    { item_seq: "200711399", item_name: "세포탐주2g(세포탁심나트륨)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "2007-10-17", cancel_name: "정상", change_date: "2024-09-11", cnsgn_manuf: "(주)경보제약", etc_otc: "전문의약품", chart: "흰색~엷은 황백색의 결정성 분말이 든 바이알",
-      material_raw: "총량 : 1바이알 중|성분명 : 세포탁심나트륨|분량 : 2|단위 : 그램|규격 : 별규", main_ingr_raw: "세포탁심나트륨", ingr_raw: "", change_history_raw: "사용상주의사항변경(부작용포함), 2024-09-11/성상변경, 2020-02-14/저장방법 및 유효기간(사용기간)변경, 2020-02-14/사용상주의사항변경(부작용포함), 2019-12-18" },
-    // 공고 제2026-164호 목록에 있지만 공고 사흘 뒤 취하됐다 — 목록과 상태를 함께 봐야 하는 까닭.
-    { item_seq: "200100903", item_name: "클로낙주2mL(디클로페낙β-디메틸아미노에탄올)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "2001-07-06", cancel_name: "취하", cancel_date: "2026-04-02", change_date: "2025-04-15", cnsgn_manuf: "주식회사제뉴원사이언스", etc_otc: "전문의약품", chart: "무색~연한 노란색의 투명한 액이 든 갈색의 앰플주사제",
-      material_raw: "총량 : 1밀리리터 중|성분명 : 디클로페낙β-디메틸아미노에탄올|분량 : 45|단위 : 밀리그램|규격 : KP", main_ingr_raw: "디클로페낙β-디메틸아미노에탄올", ingr_raw: "프로필렌글리콜|주사용수|리도카인|D-만니톨|벤질알코올|아황산수소나트륨|수산화나트륨", change_history_raw: "사용상주의사항변경(부작용포함), 2025-04-15/사용상주의사항변경(부작용포함), 2024-05-22" }
+    // 아래 3줄은 허가/신고, 성분 코드 칸이 빈 꼴이다.
+    { item_seq: "997000005", item_name: "가상아미카신주250mg(아미카신황산염)", entp_name: "가상메디(주)", entp_no: "90041", item_permit_date: "1991-10-01", cancel_name: "정상", change_date: "2022-09-22", cnsgn_manuf: "가상제조(주)", etc_otc: "전문의약품", chart: "무색 내지 미황색의 투명한 액이 충진된 무색투명한 앰플제",
+      material_raw: "총량 : 1mL 중|성분명 : 아미카신황산염|분량 : 125.0|단위 : 밀리그램|규격 : 별규", main_ingr_raw: "아미카신황산염", ingr_raw: "황산|주사용수|시트르산나트륨수화물|아황산수소나트륨", change_history_raw: "사용상주의사항변경(부작용포함), 2022-09-22/사용상주의사항변경(부작용포함), 2021-03-12/성상변경, 2016-01-01/제품명칭변경, 2014-06-27" },
+    { item_seq: "997000006", item_name: "가상세포탁심주2g(세포탁심나트륨)", entp_name: "가상메디(주)", entp_no: "90041", item_permit_date: "2006-10-26", cancel_name: "정상", change_date: "2023-09-20", cnsgn_manuf: "(주)가상위탁", etc_otc: "전문의약품", chart: "흰색~엷은 황백색의 결정성 분말이 든 바이알",
+      material_raw: "총량 : 1바이알 중|성분명 : 세포탁심나트륨|분량 : 2|단위 : 그램|규격 : 별규", main_ingr_raw: "세포탁심나트륨", ingr_raw: "", change_history_raw: "사용상주의사항변경(부작용포함), 2023-09-20/성상변경, 2019-02-23/저장방법 및 유효기간(사용기간)변경, 2019-02-23/사용상주의사항변경(부작용포함), 2018-12-27" },
+    // 공고 목록에 있지만 공고 뒤 취하된 제품 — 목록과 상태를 함께 봐야 하는 까닭.
+    { item_seq: "997000007", item_name: "가상디클로페낙주2mL(디클로페낙β-디메틸아미노에탄올)", entp_name: "가상메디(주)", entp_no: "90041", item_permit_date: "2000-07-15", cancel_name: "취하", cancel_date: "2026-04-10", change_date: "2024-04-24", cnsgn_manuf: "가상위탁주식회사", etc_otc: "전문의약품", chart: "무색~연한 노란색의 투명한 액이 든 갈색의 앰플주사제",
+      material_raw: "총량 : 1밀리리터 중|성분명 : 디클로페낙β-디메틸아미노에탄올|분량 : 45|단위 : 밀리그램|규격 : KP", main_ingr_raw: "디클로페낙β-디메틸아미노에탄올", ingr_raw: "프로필렌글리콜|주사용수|리도카인|D-만니톨|벤질알코올|아황산수소나트륨|수산화나트륨", change_history_raw: "사용상주의사항변경(부작용포함), 2024-04-24/사용상주의사항변경(부작용포함), 2023-05-03" }
   ];
 
-  REAL.slice(0, 4).forEach(function (r) { r.make_material_flag = "완제의약품"; });
+  SHAPES.slice(0, 4).forEach(function (r) { r.make_material_flag = "완제의약품"; });
   function links(seq) {
     var o = {};
-    // 첨부문서는 식약처 칸 값과 실제 파일이 어긋난다 — 2026-12-28 에 열리는 것을 본 제품만 잇는다.
+    // 첨부문서는 열리는 것을 확인한 제품에만 잇는다 — 표본에서는 한 제품.
     ["ee", "ud", "nb", "ii"].forEach(function (k) {
-      if (k !== "ii" || seq === "198800752") o[k] = "https://nedrug.mfds.go.kr/pbp/cmn/pdfDownload/" + seq + "/" + k.toUpperCase();
+      if (k !== "ii" || seq === "997000004") o[k] = "https://nedrug.mfds.go.kr/pbp/cmn/pdfDownload/" + seq + "/" + k.toUpperCase();
     });
     return o;
   }
@@ -123,11 +123,11 @@
       reps: list.slice(0, 3).map(function (r) { return { name: r.item_name, name_en: r.item_eng_name }; }) }, rows: list, total: total || list.length };
   }
   var DB = [
-    company("s1", "새봄제약(주)", "Saebom Pharm Co., Ltd.", [{ no: "90001", name: "새봄제약(주)" }, { no: "90002", name: "새봄제약(주) 오창공장" }], rows, 0, ["새봄약품공업(주)"]),
-    company("s2", "새봄바이오(주)", "Saebom Bio Inc.", [{ no: "90011", name: "새봄바이오(주)" }], bio),
-    company("s3", "새봄원료(주)", "Saebom Chemical", [{ no: "90021", name: "새봄원료(주)" }], []),
-    company("a1", "안국약품(주)", "Ahngook Pharm", [{ no: "1362", name: "안국약품(주)" }], REAL.slice(0, 2), 342),
-    company("a2", "삼천당제약(주)", "Sam-chun-dang Pharm", [{ no: "1335", name: "삼천당제약(주)" }], REAL.slice(2), 312)
+    company("s1", "예시제약(주)", "Yesi Pharm Co., Ltd.", [{ no: "90001", name: "예시제약(주)" }, { no: "90002", name: "예시제약(주) 오창공장" }], rows, 0, ["예시약품공업(주)"]),
+    company("s2", "예시바이오(주)", "Yesi Bio Inc.", [{ no: "90011", name: "예시바이오(주)" }], bio),
+    company("s3", "예시원료(주)", "Yesi Chemical", [{ no: "90021", name: "예시원료(주)" }], []),
+    company("a1", "가상약품(주)", "Gasang Pharm", [{ no: "90031", name: "가상약품(주)" }], SHAPES.slice(0, 2), 342),
+    company("a2", "가상메디(주)", "Gasang Medi", [{ no: "90041", name: "가상메디(주)" }], SHAPES.slice(2), 312)
   ];
   function find(id) { return DB.filter(function (c) { return c.info.id === id; })[0]; }
 
@@ -138,15 +138,15 @@
   var SUBMISSION = {"id": "track", "label": "제출 자료", "label_en": "Submission", "need": "제출 자료 확인 필요", "need_en": "Confirm the submission", "options": [{"v": "data", "ko": "자료 제출", "en": "Submit data", "track": "data"}, {"v": "plan", "ko": "계획서 제출", "en": "Submit a plan", "track": "plan"}]};
   var CARB = { "카보머": "carbomer", "카르보머": "carbomer", "카르복시비닐폴리머": "carboxyvinyl polymer" };
   var SIGNALS = [
-    { id: "sample-notice", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions",
+    { id: "sample-notice", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", url: "https://example.com/notice-1", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions",
       summary: "", summary_en: "", published: day(-120), match: { seqs: inj }, asks: [STUDY],
       stages: [{"due": day(-45), "key": "application", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"due": day(-45), "key": "done_report", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"due": day(-15), "key": "in_vitro", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"due": day(3), "key": "bioequivalence", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}] },
-    { id: "sample-notice-2", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "시럽제 재평가 자료 제출", title_en: "Syrups: re-evaluation submissions",
+    { id: "sample-notice-2", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", url: "https://example.com/notice-2", title: "시럽제 재평가 자료 제출", title_en: "Syrups: re-evaluation submissions",
       summary: "", summary_en: "", published: day(-60), match: { check_seqs: [rows[14].item_seq] }, asks: [TARGET, SUBMISSION],
       stages: [{"due": day(16), "key": "data", "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서", "label_en": "Application with clinical data or in vitro study report", "track": "data"}, {"due": day(16), "key": "plan", "label": "신청서·임상시험계획서", "label_en": "Application with clinical trial plan", "track": "plan"}, {"due": null, "key": "plan_result", "label": "임상시험 결과", "label_en": "Clinical trial results", "track": "plan", "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐", "due_text_en": "Deadline set when the plan review result is notified"}] },
-    // 실제 공고 두 건(제2026-164호·제2026-527호). 대상 품목코드는 공고 첨부 목록에서 표본에 있는 제품만 옮겼다.
-    {"id": "mfds-notice:ntc0004:16255", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-164호", "src_en": "MFDS Notice 2026-164", "title": "2026년도 의약품동등성 재평가 변경공고", "title_en": "2026 drug equivalence re-evaluation (amended notice)", "summary": "", "summary_en": null, "published": "2026-03-30", "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16255", "ref": false, "stages": [{"key": "application", "due": "2026-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2026-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2026-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2026-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["200100903"]}},
-    {"id": "mfds-notice:ntc0004:16397", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-527호", "src_en": "MFDS Notice 2026-527", "title": "2027년도 의약품동등성 재평가 실시 공고", "title_en": "2027 drug equivalence re-evaluation", "summary": "", "summary_en": null, "published": "2026-10-30", "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397", "ref": false, "stages": [{"key": "application", "due": "2027-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2027-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2027-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2027-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["199200930", "200711399"]}},
+    // 식약처 공고 꼴의 가상 공고 두 건 — 취하된 제품만 걸린 것과 정상 제품이 걸린 것.
+    {"id": "sample-mfds-1", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-가상1호", "src_en": "MFDS Notice 2026-sample-1", "title": "2026년도 의약품동등성 재평가 변경공고", "title_en": "2026 drug equivalence re-evaluation (amended notice)", "summary": "", "summary_en": null, "published": "2026-03-30", "url": "https://example.com/notice-3", "ref": false, "stages": [{"key": "application", "due": "2026-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2026-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2026-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2026-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["997000007"]}},
+    {"id": "sample-mfds-2", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-가상2호", "src_en": "MFDS Notice 2026-sample-2", "title": "2027년도 의약품동등성 재평가 실시 공고", "title_en": "2027 drug equivalence re-evaluation", "summary": "", "summary_en": null, "published": "2026-10-30", "url": "https://example.com/notice-4", "ref": false, "stages": [{"key": "application", "due": "2027-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2027-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2027-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2027-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["997000005", "997000006"]}},
     { id: "carbomer", kind: "원료 규제", kind_en: "Ingredient", src: "미국약전(USP)", src_en: "United States Pharmacopeia (USP)", tag: "USP 수재 삭제 공지", tag_en: "USP omission notice", url: "https://www.uspnf.com/notices/carbomer-omission-ext-imp-date-pub-annc-20240201", title_short: "카보머 5개 등급 USP 수재 삭제", title_short_en: "USP omission of five carbomer grades", title: "카보머 934·934P·940·941·1342 등급, USP 수재 삭제", title_en: "USP omission of carbomer grades 934, 934P, 940, 941 and 1342",
       summary: "", summary_en: "", published: "2024-02-01", due: "2026-08-01", due_label: "삭제일", due_label_en: "Omission date",
       match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머인터폴리머", "카보머공중합체", "카보머호머폴리머", "카르보머스", "Carbomer"], ask: "grade" }], en: CARB },
@@ -169,11 +169,11 @@
     { id: "glycerin", ref: true, kind: "원료 시험", kind_en: "Ingredient testing", src: "FDA 경고서한, 21 CFR 211.84(a)", src_en: "FDA warning letter, 21 CFR 211.84(a)", url: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sss-company-738500-international", title: "글리세린을 DEG·EG 확인시험 없이 사용", title_en: "Glycerin used without DEG and EG identity testing",
       summary: "공급업체 시험성적서만 보고 글리세린을 사용한 제조소에 21 CFR 211.84(a) 위반을 지적했습니다.", summary_en: "A manufacturer was cited under 21 CFR 211.84(a) for releasing glycerin on the supplier's certificate alone.",
       published: "2026-12-22", match: { excipients: ["글리세린", "농글리세린"], en: { "글리세린": "glycerin", "농글리세린": "concentrated glycerin" } } },
-    { id: "recall-own", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", title: "새봄케토티펜시럽 회수", title_en: "Saebom Ketotifen Syrup recall",
+    { id: "recall-own", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", url: "https://example.com/recall-1", title: "예시케토티펜시럽 회수", title_en: "Yesi Ketotifen Syrup recall",
       lines: [{ text: "제조번호 SB24011, SB24012", text_en: "Lots SB24011, SB24012" }], summary: "안정성 시험 일부 항목(함량) 부적합", summary_en: "Out-of-specification assay result in stability testing", published: "2026-12-18", match: { seqs: [rows[14].item_seq] } },
     { id: "ibuprofen", ref: true, kind: "회수", kind_en: "Recall", src: "FDA 회수 Class II", src_en: "FDA recall, Class II", url: "https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0205-2027%22", title: "이부프로펜 800 mg 정 회수, 알루미늄 입자", title_en: "Ibuprofen 800 mg tablets recalled: aluminum particles",
-      summary: "정제 표면에서 알루미늄 입자 확인", summary_en: "Aluminum particles found on the tablet surface", published: "2026-12-16", match: { actives: ["이부프로펜"], form: "정제", form_en: "tablet", within: rows.filter(function (r) { return /정\d/.test(r.item_name); }).map(function (r) { return r.item_seq; }) } },
-    { id: "carbomer-kr", ref: true, kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분, 의약외품", src_en: "MFDS action, quasi-drug", title: "손소독 겔의 에탄올·카보머 원료시험 일부 미실시, 품목 제조업무정지 3개월", title_en: "Hand sanitizer gel: ethanol and carbomer raw material tests partly skipped, three-month suspension of the product", closed: "2026-11-17", closed_by: "식약처", closed_by_en: "MFDS",
+      summary: "정제 표면에서 알루미늄 입자 확인", summary_en: "Aluminum particles found on the tablet surface", published: "2026-12-16", match: { actives: ["이부프로펜"], form: "정제", form_en: "tablet" } },
+    { id: "carbomer-kr", ref: true, kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분, 의약외품", src_en: "MFDS action, quasi-drug", url: "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026003114", title: "손소독 겔의 에탄올·카보머 원료시험 일부 미실시, 품목 제조업무정지 3개월", title_en: "Hand sanitizer gel: ethanol and carbomer raw material tests partly skipped, three-month suspension of the product", closed: "2026-11-17", closed_by: "식약처", closed_by_en: "MFDS",
       summary: "", summary_en: "", published: "2026-05-04", match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머"], ask: "grade" }], en: CARB } }
   ];
 
@@ -225,7 +225,7 @@
     },
     listSignals: function () {
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
-      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS licences, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["own", "cases"] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: mode === "five" ? five() : SIGNALS });
+      return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: mode === "five" ? five() : SIGNALS });
     },
     getAlerts: function () {
       var day = function (n) { return new Date(Date.now() + 9 * 3600e3 - n * 864e5).toISOString().slice(0, 10); }, s = store();

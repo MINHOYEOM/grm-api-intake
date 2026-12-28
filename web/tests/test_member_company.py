@@ -50,6 +50,20 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(files, [])
         self.assertIn("::warning::", out)
 
+    def test_deploy_passes_only_the_live_value(self):
+        # 변수에 sample 을 잘못 넣어도 배포본에는 표본이 없다. sample 은 짓고 검사만 하는 작업에만 있다.
+        y = (WEB_DIR.parent / ".github" / "workflows" / "grm-web-deploy.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"GRM_MEMBER_COMPANY: (.+)", y), ["${{ vars.GRM_MEMBER_COMPANY == '1' && '1' || '' }}", "sample"])
+        job = y[y.index("  member-company-build:"):]
+        for word in ("wrangler", "secrets.", "upload-artifact", "deploy-pages"):
+            self.assertNotIn(word, job, word)
+
+    def test_sample_companies_are_made_up(self):
+        names = re.findall(r'(?:entp_name|cnsgn_manuf): "([^"]+)"', SAMPLE)
+        self.assertTrue(names)
+        for n in names:
+            self.assertRegex(n, "예시|가상")
+
     def test_sample_preview_loads_screen_last(self):
         files, _ = self.files("sample")
         self.assertEqual(files[-1], "member-company.js")
@@ -159,7 +173,7 @@ globalThis.location = {hostname: HOST, search: ''};
   if (!globalThis.GRM_MEMBER_SOURCE) { console.log(JSON.stringify({stopped: true})); return; }
   const names = async q => (await D.searchCompanies(q)).map(c => c.id);
   out.find = {};
-  for (const q of ['새봄', '(주) 새봄 제약', '주식회사 새봄제약', 'saebom pharm', '새봄약품공업', '안국약품(주)', 'Ahngook', '90002', '없는회사', '새'])
+  for (const q of ['예시', '(주) 예시 제약', '주식회사 예시제약', 'yesi pharm', '예시약품공업', '가상약품(주)', 'gasang medi', '90002', '없는회사', '예'])
     out.find[q] = await names(q);
   const co = GRM_MEMBER_SAMPLE.db[0].info, s = await D.load(co);
   out.entps = co.entps.length;
@@ -188,7 +202,7 @@ globalThis.location = {hostname: HOST, search: ''};
   const p1 = P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: '정제수'}), jj = m => { const h = P.judge({match: m}, p1); return h && [h.field, h.text]; };
   out.check = [jj({check_seqs: ['1']}), jj({seqs: ['1']}), jj({excipients: ['정제수']}), jj({excipients: ['정제']})];
   const sc = await D.load(GRM_MEMBER_SAMPLE.db[4].info), sg = id => sc.signals.find(x => x.id === id);
-  out.notice = [sg('mfds-notice:ntc0004:16397').hits.map(h => h.seq).sort(), sg('mfds-notice:ntc0004:16255').hits.length, sg('mfds-notice:ntc0004:16255').ended.map(h => h.seq)];
+  out.notice = [sg('sample-mfds-2').hits.map(h => h.seq).sort(), sg('sample-mfds-1').hits.length, sg('sample-mfds-1').ended.map(h => h.seq)];
   // 저장이 실패하면 숫자도 판정도 그대로다
   const all = () => JSON.stringify([s.notes, s.signals.map(g => [g.checked, g.note, g.hits.length])]);
   const was = all(), src = GRM_MEMBER_SOURCE, real3 = src.saveNote;
@@ -197,7 +211,7 @@ globalThis.location = {hostname: HOST, search: ''};
   src.saveNote = real3; s.notes.carbomer = {status: 'open', memo: '전에 적은 글'};
   await D.check(s, 'carbomer', true); out.checked = [g('carbomer').checked, s.notes.carbomer.memo];
   await D.check(s, 'carbomer', false); out.checked.push(g('carbomer').checked, g('carbomer').note.status);
-  out.fictional = s.signals.filter(x => /^mfds-notice/.test(x.id)).length;
+  out.fictional = s.signals.filter(x => /^mfds-notice|제\d+-\d+호/.test(x.id + x.src)).length;
   const real = GRM_MEMBER_SAMPLE.db.filter(c => c.info.id[0] === 'a').flatMap(c => c.rows).map(P.detail);
   out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, docs: Object.keys(P.detail({...GRM_MEMBER_SAMPLE.db.flatMap(c => c.rows).find(r => r.item_seq === p.seq), doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE', ud: 'javascript:alert(1)', nb: 'https://example.com/a'}}).docs), exp: p.exported, form: p.form, kind: p.permit_kind, chart: p.chart, contract: p.contract, permit: p.permit_date, st: p.status, chg: p.change_date}));
   out.partial = await D.load(GRM_MEMBER_SAMPLE.db[3].info).then(x => [x.products.length, x.total]);
@@ -232,7 +246,7 @@ const FN = {
     {entp_key: '번호없음', entp_name: '번호없음', total: 1, active: 1, numbers: [{entp_no: null, entp_name: '번호없음'}]}]}),
   mfds_permit_items_for_firm: a => ({total: rows.length, items: rows.slice(a.p_offset, a.p_offset + a.p_limit), synced: {at: '2026-12-28T09:40:00Z'}}),
   mfds_permit_item_detail: a => ({...row(0), item_seq: a.p_item_seq, doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE'}}),
-  member_signal_list: a => (seen.push(a.p_entp_key || null), {sources: [{name: 'p', ok_at: new Date().toISOString()}, {name: 'n', ok_at: null}], items: [{id: 'n:1', title: 't', match: {seqs: ['200000001']}}]}),
+  member_signal_list: a => (seen.push(a.p_entp_key || null), {sources: [{name: 'p', ok_at: new Date().toISOString()}, {name: 'n', ok_at: null}], items: [{id: 'n:1', title: 't', url: 'https://example.com/n', match: {seqs: ['200000001']}}]}),
   member_item_list: () => S.items,
   member_item_add: a => { a.p_items.forEach(x => { S.items = S.items.filter(y => y.key !== x.key).concat({...x, mark: null, created_at: new Date(1e12 + 1000 * at++).toISOString()}); }); return 1; },
   member_item_remove: a => { S.items = S.items.filter(y => !a.p_keys.includes(y.key)); return 1; },
@@ -300,7 +314,14 @@ globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
   out.unlinked = s.signals.map(x => x.unlinked || 0).reduce((a, b) => a + b, 0);
   out.covered = Object.keys(s.covered).sort();
   out.cover224 = P.covered([{name: '식약처 허가 자료', ok_at: 'x'}, {name: '식약처 재평가 공고', ok_at: null}]);
-  out.coverStale = P.covered([{name: 'a', kinds: ['own', 'cases'], stale: true}, {name: 'b', kinds: ['cases']}]);
+  out.coverStale = P.covered([{name: 'a', kinds: ['own', 'cases'], stale: true}, {name: 'b', kinds: ['cases', 'regs']}]);
+  out.dose = ['예시정5밀리그램', '예시시럽', '예시주250mg(가상성분)', '예시캡슐', '가상젤로다정500', '예시점안겔', '예시점안현탁액', '예시1호', '정제수'].map(n => (P.dose(n) || {}).ko || null);
+  const one = (n, form) => { const h = P.judge({match: {actives: ['가'], form}}, P.product({item_seq: '1', item_name: n, cancel_name: '정상', main_ingr_raw: '가'})); return !!h; };
+  out.form = [one('예시정5', '정제'), one('예시시럽', '정제'), one('예시1호', '정제'), one('예시시럽')];
+  const src = GRM_MEMBER_SOURCE.listSignals;
+  GRM_MEMBER_SOURCE.listSignals = c => src(c).then(r => ({...r, items: r.items.map(i => i.id === 'recall-own' ? {...i, url: null} : i)}));
+  D.clear(); const ns = await D.load(co); GRM_MEMBER_SOURCE.listSignals = src;
+  out.nourl = [ns.signals.some(x => x.id === 'recall-own'), !!ns.covered.own, s.signals.every(x => /^https:/.test(x.url))];
   out.changes = s.changes.map(c => c.kind);
   if (s.signals[0]) { const id = s.signals[0].id; out.saved = await D.check(s, id, true).then(() => true, () => false); out.checked = s.signals.find(x => x.id === id).checked; }
   const p = (a, b, c, st) => ({name: 'x', status: st || 'active', permit_date: a, change_date: b, ended: c});
@@ -344,9 +365,27 @@ class StateTest(unittest.TestCase):
         # 224 함수가 지금 주는 두 자료로는 회수·처분과 다른 회사 사례를 확인하지 않는다 — 0 이라고 적지 않는다.
         o = _state("none")
         self.assertEqual(o["covered"], ["cases", "own", "regs", "term"])
-        self.assertEqual((o["cover224"], o["coverStale"]), ({"term": True}, {"cases": True}))
+        self.assertEqual((o["cover224"], o["coverStale"]), ({"term": True}, {"regs": True}))
         self.assertIn('T("확인하지 못함", "Not checked")', UI)
         self.assertIn("return x[0] || x[2];", UI)
+
+    def test_a_recall_is_matched_down_to_the_dosage_form(self):
+        o = _state("home")
+        self.assertEqual(o["dose"], ["정제", "시럽제", "주사제", "캡슐제", "정제", "점안겔", "점안현탁제", None, None])
+        self.assertEqual(o["form"], [True, False, True, True])      # 제형을 모르면 빼지 않는다
+        self.assertIn('(same ? m.form : "제품")', UI)
+
+    def test_a_signal_without_a_source_link_is_not_shown(self):
+        o = _state("home")
+        self.assertEqual(o["nourl"], [False, False, True])          # 뺀 갈래는 0 이라고 하지 않는다
+
+    def test_a_reviewed_deadline_stays_until_it_passes(self):
+        self.assertIn("return x.checked && !x.plan.next_due;", UI)
+        self.assertIn('var k = away(x) ? "seen" : kindOf(x);', UI)
+
+    def test_registration_has_no_mail_choice(self):
+        self.assertNotIn("checkbox", UI)
+        self.assertNotIn("mc-mail", UI)
 
     def test_load_failure_and_save_failure(self):
         self.assertEqual(_state("error"), {"failed": True})
@@ -435,12 +474,12 @@ class DataTest(unittest.TestCase):
 
     def test_company_search(self):
         f = self.o["find"]
-        self.assertEqual(f["새봄"], ["s1", "s2", "s3"])
-        for q in ("(주) 새봄 제약", "주식회사 새봄제약", "saebom pharm", "새봄약품공업", "90002"):
+        self.assertEqual(f["예시"], ["s1", "s2", "s3"])
+        for q in ("(주) 예시 제약", "주식회사 예시제약", "yesi pharm", "예시약품공업", "90002"):
             self.assertEqual(f[q], ["s1"], q)
-        self.assertEqual(f["안국약품(주)"], ["a1"])
-        self.assertEqual(f["Ahngook"], ["a1"])
-        self.assertEqual(f["없는회사"] + f["새"], [])
+        self.assertEqual(f["가상약품(주)"], ["a1"])
+        self.assertEqual(f["gasang medi"], ["a2"])
+        self.assertEqual(f["없는회사"] + f["예"], [])
 
     def test_two_permit_numbers_become_one_company(self):
         self.assertEqual(self.o["entps"], 2)
@@ -449,7 +488,7 @@ class DataTest(unittest.TestCase):
 
     def test_only_what_the_licence_says(self):
         n = self.o["grades"]
-        self.assertEqual((n["새봄나프록센현탁액"], n["새봄케토프로펜겔"], n["새봄트로메타몰점안겔"]), ("blank", "listed", ""))
+        self.assertEqual((n["예시나프록센현탁액"], n["예시케토프로펜겔"], n["예시트로메타몰점안겔"]), ("blank", "listed", ""))
         self.assertEqual(list(n.values())[:2], ["listed"] * 2)    # 공지에 적힌 등급을 먼저 보인다
         self.assertEqual(self.o["count"][3], 1)                   # 첨가제 칸이 빈 제품은 따로 센다
 
@@ -471,7 +510,7 @@ class DataTest(unittest.TestCase):
     def test_other_companies_cases_get_no_verdict(self):
         self.assertEqual(self.o["cases3"], [[True, False]] * 3)
 
-    def test_carbomer_names_on_real_permits(self):
+    def test_carbomer_names_on_permits(self):
         n = self.o["names"]
         for name in ("카보머934", "카보머941", "카보머1342", "카르보머934P", "카르복시비닐폴리머940", "카보머(940)"):
             self.assertEqual(n[name], "listed", name)
@@ -517,16 +556,16 @@ class DataTest(unittest.TestCase):
         self.assertTrue(self.o["untimed"])
 
     def test_notice_targets(self):
-        # 공고 목록에 있어도 취하된 제품(200100903)은 제출 대상으로 세지 않는다
-        self.assertEqual(self.o["notice"], [["199200930", "200711399"], 0, ["200100903"]])
+        # 공고 목록에 있어도 취하된 제품(997000007)은 제출 대상으로 세지 않는다
+        self.assertEqual(self.o["notice"], [["997000005", "997000006"], 0, ["997000007"]])
         # 가상 제품을 실제 공고의 대상으로 보이지 않는다
         self.assertEqual(self.o["fictional"], 0)
 
-    def test_real_permit_rows_parse(self):
+    def test_permit_rows_parse(self):
         syrup, oint, mgo, cap = self.o["real"][:4]
         self.assertEqual((syrup["act"], len(syrup["mat"]), len(syrup["ex"]), syrup["hist"]), (4, 4, 15, 5))
-        self.assertEqual(syrup["permit"], "1970-01-28")
-        self.assertEqual(syrup["mat"][0], {"name": "염산노스카핀", "amount": "150밀리그램", "per": "100밀리리터", "spec": "KP"})
+        self.assertEqual(syrup["permit"], "1969-01-09")
+        self.assertEqual(syrup["mat"][0], {"name": "염산노스카핀", "amount": "120밀리그램", "per": "100밀리리터", "spec": "KP"})
         self.assertEqual(oint["mat"][0]["spec"], "영국약전80")
         # 같은 이름은 코드가 달라도(M223556·M244534) 한 번만
         self.assertEqual(cap["act"], 1)
@@ -535,7 +574,7 @@ class DataTest(unittest.TestCase):
         self.assertEqual(mgo["st"], "active")
         self.assertEqual([p["exp"] for p in self.o["real"][:4]], [True, False, False, True])
         self.assertEqual((syrup["form"], syrup["kind"], oint["kind"]), ("완제의약품", "허가", "신고"))
-        self.assertEqual((mgo["chart"], mgo["contract"], oint["contract"]), ("백색의 원형정제", "", "시믹씨엠오코리아주식회사"))
+        self.assertEqual((mgo["chart"], mgo["contract"], oint["contract"]), ("백색의 원형정제", "", "가상위탁주식회사"))
         self.assertEqual(syrup["docs"], ["ee"])                    # 식약처 주소가 아닌 것은 버린다
 
     def test_gaps_are_visible(self):

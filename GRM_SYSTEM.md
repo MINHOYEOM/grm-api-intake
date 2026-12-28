@@ -317,7 +317,7 @@ flowchart TD
 - **0건 판정:** 저빈도 소스의 일일 0건은 정상으로 봅니다.
 
 **클라우드 감시 워크플로(2026-09-10 기준):**
-- `grm-publish-watchdog.yml` — 월요일 07:30 KST Routine 이 조용히 미실행되는 침묵실패 탐지(델타 파일 부재). 자가 복구(브릿지 dispatch) 후에도 없으면 `GRM Intake 운영 경고` 이슈 재사용.
+- `grm-publish-watchdog.yml` — 월요일 07:30 KST Routine 이 조용히 미실행되는 침묵실패 탐지(델타 파일 부재). 자가 복구(브릿지 dispatch) 후에도 없으면 `GRM Intake 운영 경고` 이슈 재사용. 예약이 1시간 넘게 늦으면 예약 지각 보완기가 `monitor_only` 로 대신 띄운다(확인·경보만, 브릿지·조립 기동 없음).
 - `grm-quiz-freshness.yml` — 이번 주 주간 퀴즈 문항이 실제로 생성됐는지(데스크톱 로컬 예약 태스크 침묵 감시). 이슈 `[quiz-freshness] 이번 주 퀴즈 문항이 생성되지 않았습니다`.
 - `grm-newsletter-freshness.yml` — 이번 주 뉴스레터가 실제로 발송됐는지 Brevo 캠페인 상태로 직접 확인(스케줄 성공·dispatch_log 는 진실이 아니다). 이슈 `[newsletter-freshness] 이번 주 뉴스레터가 발송되지 않았습니다`.
 - `grm-findings-backlog-monitor.yml` — 미번역 격차·검수 백로그 임계 초과 감시(`findings_stats()` RPC). 이슈 `[findings-backlog] 번역/검수 백로그가 임계를 초과했습니다`.

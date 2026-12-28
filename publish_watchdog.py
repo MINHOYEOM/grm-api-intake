@@ -34,9 +34,13 @@ DEFAULT_ASSEMBLE_CAP = 1
 # 경보는 늦게 한다 — "일찍 고치고, 늦게 소리친다".
 DEFAULT_QUIET_BEFORE_KST_HOUR = 14
 
+# 예약 보완기(schedule_catchup.py)가 빠진 감시를 대신 띄울 때 — 확인과 경보만 하고 발행 단계는 건드리지 않는다.
+MONITOR_ONLY_REASON = "감시 전용 실행 — 발행 단계를 기동하지 않음"
+
 
 def decide_dispatch(delta_exists: bool, publish_pr_exists: bool,
-                    dispatches_today: int, cap: int = DEFAULT_DISPATCH_CAP) -> tuple[bool, str]:
+                    dispatches_today: int, cap: int = DEFAULT_DISPATCH_CAP,
+                    monitor_only: bool = False) -> tuple[bool, str]:
     """브릿지를 기동할 것인가. 반환 = (기동 여부, 사유).
 
     멱등 계약 — 이미 결과가 있으면 절대 기동하지 않는다:
@@ -50,6 +54,8 @@ def decide_dispatch(delta_exists: bool, publish_pr_exists: bool,
         return False, "델타가 이미 main 에 있음 — 이관 완료(기동 불필요)"
     if publish_pr_exists:
         return False, "발행 PR 이 이미 존재 — 조립까지 완료(기동 불필요)"
+    if monitor_only:
+        return False, MONITOR_ONLY_REASON
     if dispatches_today >= cap:
         return False, f"오늘 브릿지 기동 {dispatches_today}회로 상한({cap}) 도달 — 추가 기동 중단"
     return True, f"델타·발행PR 모두 부재 — 브릿지 기동({dispatches_today + 1}/{cap})"
@@ -57,7 +63,8 @@ def decide_dispatch(delta_exists: bool, publish_pr_exists: bool,
 
 def decide_assemble(delta_exists: bool, publish_pr_exists: bool, kst_hour: int,
                     assembles_today: int, cap: int = DEFAULT_ASSEMBLE_CAP,
-                    quiet_before_hour: int = DEFAULT_QUIET_BEFORE_KST_HOUR) -> tuple[bool, str]:
+                    quiet_before_hour: int = DEFAULT_QUIET_BEFORE_KST_HOUR,
+                    monitor_only: bool = False) -> tuple[bool, str]:
     """조립(grm-web-publish)을 재기동할 것인가. 반환 = (기동 여부, 사유).
 
     [2026-09-03 신설] 브릿지 기동(decide_dispatch)은 **델타가 없을 때**를 위한 것이다.
@@ -75,6 +82,8 @@ def decide_assemble(delta_exists: bool, publish_pr_exists: bool, kst_hour: int,
         return False, "발행 PR 이 이미 존재 — 조립 완료(재기동 불필요)"
     if not delta_exists:
         return False, "델타 부재 — 조립할 입력이 없음(브릿지 기동 판정 소관)"
+    if monitor_only:
+        return False, MONITOR_ONLY_REASON
     if kst_hour < quiet_before_hour:
         return False, (f"이른 회차({kst_hour}시 < {quiet_before_hour}시) — 조립이 아직 진행 "
                        f"중일 수 있어 재기동하지 않음")
@@ -86,7 +95,8 @@ def decide_assemble(delta_exists: bool, publish_pr_exists: bool, kst_hour: int,
 def decide_escalate(delta_exists: bool, recovered: bool, kst_hour: int,
                     quiet_before_hour: int = DEFAULT_QUIET_BEFORE_KST_HOUR,
                     publish_pr_exists: bool = False,
-                    assemble_recovered: bool = False) -> tuple[bool, str]:
+                    assemble_recovered: bool = False,
+                    monitor_only: bool = False) -> tuple[bool, str]:
     """운영 경고 이슈로 표면화할 것인가. 반환 = (경보 여부, 사유).
 
     복구됐거나 애초에 정상이면 경보하지 않는다(과알림 0). 이른 회차의 부재는 Routine
@@ -116,6 +126,8 @@ def decide_escalate(delta_exists: bool, recovered: bool, kst_hour: int,
     if kst_hour < quiet_before_hour:
         return False, (f"이른 회차({kst_hour}시 < {quiet_before_hour}시) — 복구만 시도하고 "
                        f"경보는 다음 회차로 미룸(Routine 예치 지연과 구분 불가)")
+    if monitor_only:
+        return True, f"{kst_hour}시 기준 델타 부재 — 감시 전용 실행이라 복구는 시도하지 않음"
     return True, f"{kst_hour}시 기준 델타 부재 + 자가 복구 실패 — 경보"
 
 
@@ -160,20 +172,24 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--publish-pr-exists", action="store_true")
     e.add_argument("--assemble-recovered", action="store_true")
 
+    for p in (d, a, e):
+        p.add_argument("--monitor-only", action="store_true")
+
     args = ap.parse_args(argv)
     if args.cmd == "dispatch":
         ok, reason = decide_dispatch(args.delta_exists, args.publish_pr_exists,
-                                     args.dispatches_today, args.cap)
+                                     args.dispatches_today, args.cap, args.monitor_only)
         _emit({"dispatch": ok, "dispatch_reason": reason})
     elif args.cmd == "assemble":
         ok, reason = decide_assemble(args.delta_exists, args.publish_pr_exists,
                                      args.kst_hour, args.assembles_today,
-                                     args.cap, args.quiet_before_hour)
+                                     args.cap, args.quiet_before_hour, args.monitor_only)
         _emit({"assemble": ok, "assemble_reason": reason})
     else:
         ok, reason = decide_escalate(args.delta_exists, args.recovered,
                                      args.kst_hour, args.quiet_before_hour,
-                                     args.publish_pr_exists, args.assemble_recovered)
+                                     args.publish_pr_exists, args.assemble_recovered,
+                                     args.monitor_only)
         _emit({"escalate": ok, "escalate_reason": reason})
     return 0
 

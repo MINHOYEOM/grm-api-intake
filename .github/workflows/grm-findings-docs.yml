@@ -95,7 +95,7 @@ jobs:
             echo "::error::start_ref 형식이 올바르지 않습니다: $START_REF"
             exit 1
           fi
-          case "$START_REF" in automation/findings-docs-auto-*) echo "::error::자동 갱신 가지는 시작 가지로 쓸 수 없습니다"; exit 1;; esac
+          case "$START_REF" in automation/findings-docs-auto-*|automation/findings-refresh-bundle-*) echo "::error::자동 갱신 가지는 시작 가지로 쓸 수 없습니다"; exit 1;; esac
           git fetch --no-tags origin "refs/heads/$START_REF:refs/remotes/origin/$START_REF"
           git checkout --detach "refs/remotes/origin/$START_REF"
           if ! git merge-base --is-ancestor origin/main HEAD; then

@@ -41,7 +41,9 @@ class StartKindTest(unittest.TestCase):
                              ("your program. Misbranding Violation ", "ISLAND REMEDY is misbranded."),
                              ("Failure to register i. Misrepresentation in your registration ", "Your firm failed."),
                              ("B. Failure to Meet the Conditions of Section 503B ", "During the inspection, it failed."),
-                             ("21 CFR 201.10(c)(4). Alpha 5% Roll-On ", name)):
+                             ("21 CFR 201.10(c)(4). Alpha 5% Roll-On ", name),
+                             ("and 331(d). Misbranded Drug Violations Alpha 5% Roll-On ", name),
+                             ("section 502(f)(2). Alpha 5% Roll-On and Beta Cream ", "Lastly, " + name)):
             self.assertEqual(w.start_kind(before + text, text), w.START_OK, before)
         for before, text in (("We reviewed your product ", name), ("We reviewed Alpha 5% Roll-On ", name),
                              ("product labeling for ", name), ("Marketing of ", "Xerac AC products are drugs.")):

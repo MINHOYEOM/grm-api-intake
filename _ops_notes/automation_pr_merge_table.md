@@ -10,6 +10,7 @@
 | [grm-fda-citations-snapshot.yml](../.github/workflows/grm-fda-citations-snapshot.yml) | `automation/fda-citations-snapshot-` | 사람 · 월간 예약과 수동 실행 모두 PR 생성까지 |
 | [grm-findings-docs.yml](../.github/workflows/grm-findings-docs.yml) | `automation/findings-docs-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |
 | [grm-findings-facets.yml](../.github/workflows/grm-findings-facets.yml) | `automation/findings-facets-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |
+| [grm-findings-refresh-bundle.yml](../.github/workflows/grm-findings-refresh-bundle.yml) | `automation/findings-refresh-bundle-` | 자동머지 · 문서·집계·월간을 한 PR 로. 검토 게이트를 모두 통과하고 명시적으로 시작한 CI 성공 후. 하나라도 걸리면 사람 |
 | [grm-glossary-cases.yml](../.github/workflows/grm-glossary-cases.yml) | `automation/glossary-cases-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |
 | [grm-import-alerts-refresh.yml](../.github/workflows/grm-import-alerts-refresh.yml) | `automation/import-alerts-snapshot-` | 자동머지 · 원장 적재 성공 뒤 PR 생성, `automerge` 라벨로 검사 초록일 때 |
 | [grm-library-staging.yml](../.github/workflows/grm-library-staging.yml) | `automation/library-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |

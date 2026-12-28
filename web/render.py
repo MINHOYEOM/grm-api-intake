@@ -204,8 +204,9 @@ SECTION_ICON = {"글로벌": "ti-world", "국내": "ti-map-pin", "Recall": "ti-a
 # (docs/GRM_card_spec_v16.md:287)이지 방문자 문구가 아니다 — 08-31 발행분 21장 중 20장이
 # 그 토큰을 그대로 노출했다. 이미 발행된 브리프 JSON 도 매 빌드 재렌더되므로 프로듀서/
 # 스펙 쪽 토큰은 그대로 두고(백필 불필요) **렌더 시점에만** 사람이 읽는 문구로 바꾼다.
-# Evidence B 라벨("공식 인덱스 + 보조 출처")은 이미 방문자 문구라 그대로 둔다.
-EVIDENCE_BASIS_LABELS = {"Intake raw": N_("수집기가 보존한 공식 원문")}
+# [2026-12-28] "수집기가 보존한"·"공식 인덱스 + 보조 출처" 도 독자가 모르는 말이라 걷었다. 원문을
+# 확보한 카드만 "공식 원문"이라 적고, 나머지는 빈 값 — 근거 줄을 그리지 않는다(출처 링크는 그대로).
+EVIDENCE_BASIS_LABELS = {"Intake raw": N_("공식 원문"), "공식 인덱스 + 보조 출처": ""}
 _SECTION_ICON_DEFAULT = "ti-folder"
 MARKS = "①②③④⑤"
 
@@ -448,14 +449,37 @@ def _detail_for_lang(detail: "dict[str, Any] | None", lang: str,
     return None if detail_is_korean(out) else out
 
 
-def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO) -> str:
+def _count_conflict(card: dict[str, Any]) -> bool:
+    """맨 위 지적 건수가 같은 카드의 다른 칸과 어긋나는가."""
+    known = card.get("_count_conflict")
+    return known if isinstance(known, bool) else bool(_cw.finding_total_problems(card))
+
+
+def _deep_count(card: dict[str, Any], tr: Translator = _KO) -> str:
+    """상세 분석 머리의 건수 — **원문** 지적 건수다. 모르면 "".
+
+    2026-12-28: 설명 칸 수를 세어 '위반 N건' 이라 적었다(관찰 5건인 483 이 '위반 4건', 위반 3건인
+    경고서한이 '위반 6건'). 한 칸이 지적 둘을 묶거나 한 지적을 두 칸으로 나누므로 칸 수는 건수가 아니다.
+    상세가 전체의 일부만 다루면 'N건 중 M건'. 이 블록은 한국어 화면에만 있다(영어 카드엔 해설층 없음)."""
+    total = _cw.source_total(card)
+    kv = (card.get("deep_analysis") or {}).get("key_violations")
+    if not total or not isinstance(kv, list) or not kv:
+        return ""
+    is_483 = (card.get("deterministic_detail") or {}).get("type") == "fda_483_observations"
+    label = tr("Observation {n}건", n=total) if is_483 else tr("위반 {n}건", n=total)
+    per_row = [_cw.finding_refs(v) for v in kv]
+    covered = set().union(*per_row)
+    if all(per_row) and len(covered) < total and lang_is_ko(tr):
+        return f"{label} 중 {len(covered)}건"
+    return label
+
+
+def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO, count: str = "") -> str:
     """분석층(deep) 접힘 summary 에 붙는 내용 힌트 — 펼치기 전에 무엇이 들었는지 스캔용.
     유형별 ②섹션명으로 구분: admin=처분근거(disposition_basis)·483=실사의미
     (inspectional_significance)·WL=대응조치(기본). 결정론(값 재생성 0)."""
     if not isinstance(da, dict):
         return ""
-    kv = da.get("key_violations")
-    n = len(kv) if isinstance(kv, list) else 0
     # [2026-11-16 브리프 품질 ①] 483 은 ②·④ 칸을 비울 수 있다 — 빈 칸은 화면에서 숨기므로 힌트에도
     # 넣지 않는다. 네 칸이 다 찬 카드(WL·admin·종전 483)는 종전 문자열 그대로다.
     if da.get("disposition_basis"):
@@ -466,7 +490,7 @@ def _deep_preview(da: dict[str, Any] | None, tr: Translator = _KO) -> str:
         mid = tr("대응조치")
     risk = tr("행정리스크") if (str(da.get("administrative_risks") or "").strip()
                               or "inspectional_significance" not in da) else ""
-    parts = ([tr("위반 {n}건", n=n)] if n else []) + [x for x in (mid, risk) if x]
+    parts = ([count] if count else []) + [x for x in (mid, risk) if x]
     return " · ".join(parts)
 
 
@@ -956,9 +980,10 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
     chips: list[dict[str, Any]] = []
+    conflict = _count_conflict(card)   # 다른 칸과 어긋난 건수는 화면에 쓰지 않는다
     for c in blk.get("counts") or []:
         sev, n = c.get("sev"), c.get("n")
-        if not isinstance(n, int) or n <= 0:
+        if not isinstance(n, int) or n <= 0 or (conflict and sev in ("observation", "violation")):
             continue
         if sev == "observation":
             chips.append({"text": tr("Observation {n}건", n=n), "cls": "obs"})
@@ -1118,7 +1143,7 @@ def _finding_tag(card: dict[str, Any], tr: Translator,
     """실사 결과 카드의 지적 건수 꼬리표. 셀 수 없으면 ""."""
     if _cw.is_no_finding_inspection(card):
         return tr("지적 없음")
-    n = _cw.finding_count(card)
+    n = None if _count_conflict(card) else _cw.finding_count(card)
     if card.get("type_tag") == "483" and n:
         return tr("Observation {n}건", n=n)
     if card.get("card_type") == "Warning Letter" and n:
@@ -1179,7 +1204,9 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
     # [다국어 5단계] 서사 다섯은 언어에 따라 **다른 출력**을 쓴다(번역이 아니라 같은
     # 요약의 다른 언어판 — 설계 문서 §4). 영어 슬롯이 없으면 한국어 그대로다.
     hook_line = _valid_hook_line(card, lang)
+    conflict = _count_conflict(card)          # 영문 글을 덮기 전 카드로 판정한다(두 언어 같은 결과)
     card = _card_with_english_narrative(card, lang)
+    card = {**card, "_count_conflict": conflict}
     quotes_in = card.get("quotes") or []
     multi = len(quotes_in) > 1
     any_trans = any(q.get("translation") for q in quotes_in)  # null·"" 둘 다 falsy
@@ -1344,6 +1371,9 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
                        card.get("group_label"),
         "group_label_raw": card.get("group_label"),   # '기타' 판정용 원래 값
         "group_head": None,                            # 섹션 조립 시 결정
+        # Open Government Licence – Canada 로 공개된 자료(회수 목록·실사 DB) 카드인가 — brief.html 이 출처 문장을 단다.
+        "ogl_canada": any(h in (sources["official"]["url"] or "")
+                          for h in ("recalls-rappels.canada.ca", "drug-inspections.canada.ca")),
         "is_evA": card.get("evidence_level") == "A",
         "card_type": tr(card["card_type"]) if card.get("card_type") else "",
         "agency": card.get("agency", ""),
@@ -1399,8 +1429,8 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
         # [D2 2026-09-11] tr() 에 넘기기 전에 내부 계약 토큰을 방문자 문구로 먼저
         #   바꾼다(EVIDENCE_BASIS_LABELS) — card_scaffold 의 "Intake raw" 토큰 자체는
         #   손대지 않는다.
-        "evidence_basis": (tr(EVIDENCE_BASIS_LABELS.get(card["evidence_basis"], card["evidence_basis"]))
-                           if card.get("evidence_basis") else card.get("evidence_basis", "")),
+        "evidence_basis": (tr(_basis) if (_basis := EVIDENCE_BASIS_LABELS.get(
+            card.get("evidence_basis") or "", card.get("evidence_basis") or "")) else ""),
         "implication": implication,
         "checks": checks,
         # [WL 심층분석 fan-out 2026-07-01] 7번째·선택 슬롯 그대로 통과(사실/URL 무변형 원칙과
@@ -1433,7 +1463,8 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
         "detail_omitted_ko": (lang != DEFAULT_LANG and detail is not None
                               and _detail_for_lang(detail, lang, tr) is None),
         # [소스확장 2026-07-02 · UI 보강] 접힘 미리보기 태그(결정론 파생 — 사실 재작성 0).
-        "deep_preview": _deep_preview(card.get("deep_analysis"), tr),
+        "deep_preview": _deep_preview(card.get("deep_analysis"), tr, _deep_count(card, tr)),
+        "count_conflict": conflict,
         "detail_preview": _detail_preview(card.get("deterministic_detail"), tr),
         "sources": sources,
         # [S-06] 빈 문자열/0 이 기본값 — card.html 은 `{% if card.doc_href %}` 로만 연다
@@ -6358,20 +6389,6 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
     }
 
 
-# [다국어 2026-09-04] 모음 축의 **제외 사유**는 생산자가 만든 문장이라 소스에 리터럴이
-# 없다(추출기가 못 본다). 어휘가 닫혀 있으므로 여기에 등록하고, 모르는 사유를 만나면
-# **실패**한다 — 조용히 한국어를 내보내는 것보다 빌드가 멈추는 편이 낫다
-# (`AGENCY_LABELS_KO` 에 없는 기관 코드를 생산자가 거부하는 것과 같은 규율).
-FACET_REASON_KEYS: tuple[str, ...] = (
-    N_("한국어 표기 없음(정본 맵 미수록)"), N_("국가 미상(원문에 표기 없음)"),
-    N_("조회 실패"), N_("표본 미달(<{n})"),
-    N_("분류 독점({a}/{b}={pct}%) — 부모 페이지의 복제본"),
-)
-_FACET_REASON_SHORTFALL = re.compile(r"^표본 미달\(<(\d+)\)$")
-_FACET_REASON_DOMINANT = re.compile(
-    r"^분류 독점\((\d[\d,]*)/(\d[\d,]*)=([\d.]+)%\) — 부모 페이지의 복제본$")
-
-
 def facet_tree_paths(facets_data: "dict[str, Any] | None") -> "set[str]":
     """이 정본이 만들어 낼 면 집합 — 렌더와 테스트가 **같은 함수**에서 파생한다."""
     if not facets_data:
@@ -6440,20 +6457,30 @@ def facets_axes(facets_data: "dict[str, Any] | None") -> "list[dict[str, str]]":
             if f"findings/{FACET_AXES[key]['path']}/" in paths]
 
 
-def facet_excluded_reason(reason: str, tr: Translator = _KO) -> str:
-    """제외 사유 한 줄 — 값이 박힌 사유는 값만 뽑아 번역문에 다시 끼운다."""
-    m = _FACET_REASON_SHORTFALL.match(reason)
-    if m:
-        return tr("표본 미달(<{n})", n=m.group(1))
-    m = _FACET_REASON_DOMINANT.match(reason)
-    if m:
-        return tr("분류 독점({a}/{b}={pct}%) — 부모 페이지의 복제본",
-                  a=m.group(1), b=m.group(2), pct=m.group(3))
-    if reason in FACET_REASON_KEYS:
-        return tr(reason)
-    raise MissingTranslation(
-        f"모르는 모음 제외 사유: {reason!r} — FACET_REASON_KEYS 에 등록하세요"
-        " (조용히 한국어를 내보내지 않습니다).")
+def facet_excluded_view(axis_key: str, excluded: "list[dict[str, Any]] | None",
+                        tr: Translator = _KO) -> "list[dict[str, Any]]":
+    """따로 페이지가 없는 항목 — 이름·건수·검색 화면 주소만 넘긴다.
+
+    뺀 사유("표본 미달(<20)" 등)는 정본(JSON)과 갱신 로그에만 둔다. 화면에 약어 코드와 함께
+    그대로 실리던 것을 걷었다(2026-12-28). 이름이 없는 코드는 화면에 코드로 내보내지 않고
+    '기타'로 합쳐 건수만 남긴다 — 조용히 빼지 않는다."""
+    named: list[dict[str, Any]] = []
+    unknown = rest = 0
+    for ex in excluded or []:
+        key, n = ex.get("key") or "", int(ex.get("findings") or 0)
+        name = import_alerts_page.COUNTRY_LABELS_KO.get(key, "") if axis_key == "country" else ""
+        if name:
+            named.append({"name": tr(name), "findings": n,
+                          "query": f"{FACET_AXES[axis_key]['query_key']}={key}"})
+        elif key:
+            rest += n
+        else:
+            unknown += n
+    if rest:
+        named.append({"name": tr("기타"), "findings": rest, "query": ""})
+    if unknown:
+        named.append({"name": tr("국가 미상"), "findings": unknown, "query": ""})
+    return named
 
 
 def build_facet_item_view(item: dict[str, Any],
@@ -6547,7 +6574,7 @@ BRIEF_LABEL_KEYS: tuple[str, ...] = (
     # "Intake raw" 는 EVIDENCE_BASIS_LABELS 가 여기 도달하기 전에 방문자 문구로 바꾸므로
     # 그 문구를 등록한다(D2 2026-09-11) — 등록은 위 dict 정의에서도 이뤄지지만 이 표가
     # evidence_basis 어휘 전체를 한눈에 보여주는 문서 역할이라 함께 적어 둔다.
-    N_("공식 인덱스 + 보조 출처"), N_("수집기가 보존한 공식 원문"),
+    N_("공식 원문"),
     # ★영어처럼 보이는 값도 사전을 거친다. `tr()` 에는 항등 폴백이 없어 결손이면
     #   영어 빌드가 MissingTranslation 으로 **멈춘다** — 한글이 없으니 아래 등록
     #   검사(한글만 훑는 판)로는 안 잡혀서, 라벨 어휘는 언어와 무관하게 등록한다.
@@ -11069,9 +11096,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             for _v in items:
                 _v["label"] = tr(_v["label_ko"])
             siblings = [{"slug": it["slug"], "label": it["label"]} for it in items]
-            excluded_view = [
-                {**ex, "reason": facet_excluded_reason(ex.get("reason", ""), tr)}
-                for ex in (axis.get("excluded") or [])]
+            excluded_view = facet_excluded_view(axis_key, axis.get("excluded"), tr)
 
             axis_page = mkpage(f"findings/{meta['path']}/")
             emit_page("findings_facet_index.html", axis_page,
@@ -13218,6 +13243,26 @@ def validate_whopir_ko(cards_or_briefs: list[dict[str, Any]]) -> list[str]:
     return violations
 
 
+# 이 호부터 막는다 — 앞 호의 어긋남은 정정 PR 이 따로 고친다(소급하면 배포가 전부 멈춘다).
+FINDING_TOTAL_GATE_FROM = "2026-12-28"
+
+
+class FindingTotalValidationError(RuntimeError):
+    """맨 위 지적 건수가 같은 카드의 다른 칸과 어긋난다."""
+
+
+def validate_finding_totals(briefs: list[dict[str, Any]]) -> list[str]:
+    """483·경고서한 맨 위 건수 ↔ 본문 번호·요약 건수(판정은 card_weight 하나)."""
+    out: list[str] = []
+    for b in briefs:
+        date = str((b.get("brief") or {}).get("publish_date") or "")
+        if date < FINDING_TOTAL_GATE_FROM:
+            continue
+        for c in b.get("cards") or []:
+            out += [f"{date} / card {c.get('id')} / {p}" for p in _cw.finding_total_problems(c)]
+    return out
+
+
 def _validate_briefs_or_raise(data_dir: Path) -> None:
     """main() 전용 fail-closed 게이트 호출부. 실제 배포 대상(`--data`) 브리프를 로드해
     검증하고, 위반이 하나라도 있으면 즉시 raise(빌드 전체 실패 → CI red)."""
@@ -13240,6 +13285,10 @@ def _validate_briefs_or_raise(data_dir: Path) -> None:
             "WHOPIR 상세 국문 병기 게이트 위반 — 발행 차단(brief file / card id / "
             "field / fail code):\n" + "\n".join(f"  · {v}" for v in whopir_missing)
         )
+    totals = validate_finding_totals(briefs)
+    if totals:
+        raise FindingTotalValidationError(
+            "지적 건수 게이트 위반 — 발행 차단(발행일 / card id / 사유):\n" + "\n".join(f"  · {v}" for v in totals))
     # [다국어 5단계] 영문 서사가 없는 수치를 말하면 발행을 막는다(생성 경로 하나 = 게이트 하나).
     en_invented = validate_brief_en_facts(briefs)
     if en_invented:

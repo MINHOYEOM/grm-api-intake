@@ -1,10 +1,10 @@
 {
   "schema_version": "grm-findings-facets/v2",
-  "measured_on": "2026-12-27",
+  "measured_on": "2026-12-28",
   "min_findings": 20,
   "totals": {
-    "findings": 29360,
-    "documents": 7047
+    "findings": 29344,
+    "documents": 7042
   },
   "agency_labels": {
     "FDA": "미국 FDA",
@@ -145,8 +145,8 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 3393,
-          "documents": 2274,
+          "findings": 3392,
+          "documents": 2273,
           "by_agency": [
             {
               "v": "FDA",
@@ -158,7 +158,7 @@
             },
             {
               "v": "MFDS",
-              "c": 122
+              "c": 121
             }
           ],
           "top_firms": [
@@ -261,8 +261,8 @@
           "key": "qc_lab_controls",
           "slug": "qc-lab-controls",
           "label_ko": "시험실/품질관리",
-          "findings": 2970,
-          "documents": 2067,
+          "findings": 2964,
+          "documents": 2062,
           "by_agency": [
             {
               "v": "FDA",
@@ -274,7 +274,7 @@
             },
             {
               "v": "MFDS",
-              "c": 146
+              "c": 140
             },
             {
               "v": "EMA",
@@ -505,16 +505,16 @@
           "key": "other_quality_system",
           "slug": "other-quality-system",
           "label_ko": "기타 품질시스템",
-          "findings": 1938,
-          "documents": 1244,
+          "findings": 1935,
+          "documents": 1243,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1355
+              "c": 1354
             },
             {
               "v": "MFDS",
-              "c": 342
+              "c": 340
             },
             {
               "v": "HC",
@@ -625,12 +625,12 @@
           "key": "complaint_recall",
           "slug": "complaint-recall",
           "label_ko": "불만/회수",
-          "findings": 1706,
+          "findings": 1705,
           "documents": 1595,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 925
+              "c": 924
             },
             {
               "v": "HC",
@@ -869,8 +869,8 @@
           "key": "documentation_records",
           "slug": "documentation-records",
           "label_ko": "문서화/기록관리",
-          "findings": 1608,
-          "documents": 1350,
+          "findings": 1607,
+          "documents": 1349,
           "by_agency": [
             {
               "v": "HC",
@@ -882,7 +882,7 @@
             },
             {
               "v": "MFDS",
-              "c": 122
+              "c": 121
             },
             {
               "v": "EMA",
@@ -1221,12 +1221,12 @@
           "key": "labeling_packaging",
           "slug": "labeling-packaging",
           "label_ko": "표시/포장",
-          "findings": 1357,
+          "findings": 1358,
           "documents": 1136,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1086
+              "c": 1087
             },
             {
               "v": "HC",
@@ -1288,6 +1288,17 @@
               "document_id": "recall-1dd3ec06e60a"
             },
             {
+              "finding_id": "finding-67dd43dd98c4c364c9704430",
+              "text_ko": "“Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따라 허위표시(misbranded)다. FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따르면 표시사항이 어느 점에서든 허위이거나 오인을 일으키면 그 의약품은 허위표시다. FD&C Act 제201(n)조, 21 U.S.C. 321(n)은 물품의 표시사항 또는 광고가 “오인을 일으키는지 판단할 때에는 … 표시 또는 암시된 내용뿐 아니라 … 표시사항 또는 광고가 그 내용에 비추어 중요한 사실을 밝히지 않은 정도도 고려해야 한다”고 규정한다. 귀사 “Yuan Bone” 제품의 표시사항에는 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있다는 내용이 기재되어 있지 않다. 앞서 언급했듯 FDA는 시험실 분석으로 귀사 “Yuan Bone” 제품에 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있음을 확인했다. 소비자는 심각한 해를 일으키거나 다른 약물과 위험하게 상호작용할 수 있는 성분이 들어 있는 줄 모른 채 이 제품을 구매하고 사용할 수 있다. 제품 표시사항에 아세트아미노펜, 클로르페니라민, 디클로페낙을 밝히지 않은 것은 귀사 제품을 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시로 만든다. 이 허위표시 의약품을 주간(州間) 거래에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(a)조, 21 U.S.C. 331(a)에 따른 금지행위다. 또한 귀사 웹사이트 https://www.vietnamus.store 가 “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 및 “Linsen Double Caulis Plus” 3 을 미국 소비자에게 판매하고 있음을 확인했다. 귀사 웹사이트에서 판매하는 “Nhan Sam Tuyet Lien Truy Phong Hoan”, “Vy & Tea”, “Linsen Double Caulis Plus”와 유사한 이름의 제품에 대한 과거 FDA 시험실 분석에서 이들 제품에 표시되지 않은 의약품 성분이 들어 있음이 밝혀졌다. FDA는 귀사 재고에 있는 이들 변형 제품의 검체를 아직 채취해 시험하지 않았으나, 이 서한은 이들 제품의 안전성에 대한 우리의 심각한 우려를 표명한다. 귀사가 판매하는 제품에 표시되지 않았거나 잠재적으로 해로운 성분이 들어 있지 않도록 하고 해당 법규에 맞게 판매하는 것은 연방법상 귀사의 법적 책임임을 강조한다.",
+              "text_orig": "“Yuan Bone” is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). Under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), a drug is misbranded if its labeling is false or misleading in any particular. Section 201(n) of the FD&C Act, 21 U.S.C. 321(n), provides that in determining whether an article’s labeling or advertising “is misleading there shall be taken into account . . . not only representations made or suggested . . . but also the extent to which the labeling or advertising fails to reveal facts material in light of such representations.” The labeling for your “Yuan Bone” product does not declare that it contains acetaminophen, chlorpheniramine, and diclofenac. As previously mentioned, FDA confirmed through laboratory analysis that your “Yuan Bone” product contains acetaminophen, chlorpheniramine, and diclofenac. Consumers may purchase and use the product without knowing it contains an ingredient that may cause serious harm or interact dangerously with other medications. The failure to disclose acetaminophen, chlorpheniramine, and diclofenac in the product labeling renders your product misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). The introduction or delivery for introduction into interstate commerce of this misbranded drug product is a prohibited act under section 301(a) of the FD&C Act, 21 U.S.C. 331(a). We also observed that your website https://www.vietnamus.store offers “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 and “Linsen Double Caulis Plus” 3 for sale to consumers in the United States. Previous FDA lab analyses of products similarly named to “Nhan Sam Tuyet Lien Truy Phong Hoan,” “Vy & Tea” and “Linsen Double Caulis Plus” sold on your website revealed these products contained undeclared drug ingredients. While the Agency has not sampled and tested these product variations from your inventory to date, this letter expresses our serious concern about the safety of these products. We emphasize that it is your legal responsibility under federal law to ensure that products you sell do not contain any undeclared or potentially harmful ingredients, and that they are marketed in compliance with applicable laws.",
+              "agency": "FDA",
+              "firm_name": "Vietnamus.store",
+              "published_date": "2026-12-22",
+              "category_label_ko": "표시/포장",
+              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vietnamusstore-741102-12152026",
+              "document_id": "0cdb6cf14367"
+            },
+            {
               "finding_id": "finding-7cd18c214ca7849902c07ac5",
               "text_ko": "의약품은 표시에 적절한 사용법(adequate directions for use)이 기재되어 있지 않으면 FD&C Act 섹션 502(f)(1)에 따라 허위표시(misbranded)된 것이다. “적절한 사용법”이란 일반인이 의약품을 안전하게, 그리고 의도한 목적에 맞게 사용할 수 있는 방법을 말한다(21 CFR 201.5 참조). FD&C Act 섹션 503(b)(1)에서 정의하는 전문의약품에는 독성이나 그 밖의 해로운 영향 가능성, 사용 방법 또는 사용에 필요한 부수적 조치 때문에 법에 따라 그 투여를 허가받은 의료인의 감독 없이는 사용하기에 안전하지 않은 것이 포함된다. FD&C Act 섹션 503(b)(1)(A)(21 U.S.C. 353(b)(1)(A))에서 정의하는 전문의약품은 면허를 가진 의료인의 지시와 감독 아래서만 안전하게 사용할 수 있다. 귀사는 주간(interstate) 상거래에 도입한 이 의약품들의 표시에 적절한 사용법을 기재하지 않았다. 위 의약품들은 일반인이 스스로 진단하고 치료하기에 적합하지 않은 질환을 대상으로 하는 전문의약품이므로, 일반인이 의도한 용도에 안전하게 사용할 수 있도록 적절한 사용법을 작성하는 것이 불가능하다. 따라서 이 의약품들의 표시는 적절한 사용법을 기재하지 않아 FD&C Act 섹션 502(f)(1)에 따라 허위표시된 것이다. 이 의약품들은 미국에서 승인되지 않았으므로 21 CFR 201.115(a)에 따른 FD&C Act 섹션 502(f)(1) 요건의 면제 대상도 아니다. www.dose4cure.com은 이 의약품을 미국 소비자에게 판매용으로 제공함으로써 FD&C Act 섹션 301(a)를 위반하여 허위표시된 의약품이 주간 상거래에 도입되게 하고 있다. 또한 미국 법에 따르면 전문의약품은 전문의약품 투여를 법으로 허가받은 의료인의 처방에 따라서만 조제할 수 있다. www.dose4cure.com은 위 의약품을 처방전 요구 없이 제공함으로써 환자 안전을 위태롭게 하고 FD&C Act 섹션 503(b)(1)에 따라 해당 의약품을 허위표시한 것이다.",
               "text_orig": "A drug is misbranded under section 502(f)(1) of the FD&C Act if its labeling fails to bear adequate directions for use. \"Adequate directions for use\" means directions under which a layperson can use a drug safely and for the purposes for which it is intended (see 21 CFR 201.5). Prescription drugs, as defined in section 503(b)(1) of the FD&C Act include those that, because of their toxicity or other potentiality for harmful effect, or the method of their use, or the collateral measures necessary for their use, are not safe for use except under supervision of a practitioner licensed by law to administer them. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act (21 U.S.C. 353(b)(1)(A)), can be used safely only at the direction, and under the supervision, of a licensed practitioner. You failed to bear adequate directions for use on the labeling for these drug products that you have introduced into interstate commerce. Because the aforementioned drugs are prescription drugs intended for conditions that are not amenable to self-diagnosis and treatment by a layperson, adequate directions cannot be written such that a layperson can use these products safely for their intended use. Consequently, the labeling for these drug products fail to bear adequate directions for use, causing them to be misbranded under section 502(f)(1) of the FD&C Act. Because these drugs are not approved in the United States, they are also not exempt under 21 CFR 201.115(a) from the requirements of section 502(f)(1) of the FD&C Act. By offering these drugs for sale to U.S. consumers, www.dose4cure.com is causing the introduction of misbranded drugs into interstate commerce in violation of section 301(a) of the FD&C Act. Furthermore, under U.S. law, prescription drugs can be dispensed only pursuant to a prescription from a health care practitioner licensed by law to administer prescription drugs. By offering the aforementioned drug products without requiring a prescription, www.dose4cure.com jeopardizes patient safety and misbrands the drug products under section 503(b)(1) of the FD&C Act.",
@@ -1319,17 +1330,6 @@
               "category_label_ko": "표시/포장",
               "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tramotabs-wwwtramotabscom-741633-12112026",
               "document_id": "5ae21e293a75"
-            },
-            {
-              "finding_id": "finding-d4fae419ff7a4ef0002b546d",
-              "text_ko": "의약품은 표시사항에 적절한 사용 지침이 없으면 FD&C Act 제502(f)(1)조에 따라 허위표시다. “적절한 사용 지침”이란 일반인이 의약품을 안전하게, 그리고 의도된 목적에 맞게 사용할 수 있는 지침을 뜻한다(21 CFR 201.5 참조). FD&C Act 제503(b)(1)조에 정의된 전문의약품에는 독성이나 그 밖의 유해 가능성, 사용 방법 또는 사용에 필요한 부수 조치 때문에 법에 따라 그 의약품을 투여할 면허를 가진 의료인의 감독 없이는 안전하게 사용할 수 없는 의약품이 포함된다. FD&C Act 제503(b)(1)(A)조(21 U.S.C. 353(b)(1)(A))에 정의된 전문의약품은 면허를 가진 의료인의 지시와 감독 아래에서만 안전하게 사용할 수 있다. 귀사는 주간 통상에 도입한 이 의약품의 표시사항에 적절한 사용 지침을 기재하지 않았다. 이 의약품은 일반인이 스스로 진단하고 치료하기에 적합하지 않은 질환을 대상으로 하는 전문의약품이므로, 일반인이 의도된 용도로 제품을 안전하게 사용할 수 있도록 적절한 지침을 작성하는 것이 불가능하다. 결과적으로 이 의약품의 표시사항에는 적절한 사용 지침이 없으며, 이로 인해 FD&C Act 제502(f)(1)조에 따라 허위표시가 된다. 이 의약품은 미국에서 승인되지 않았으므로 21 CFR 201.115(a)에 따른 FD&C Act 제502(f)(1)조 요건의 면제 대상도 아니다. 이 의약품을 미국 소비자에게 판매함으로써 www.communitymedstore.com 은 FD&C Act 제301(a)조를 위반하여 허위표시 의약품이 주간 통상에 도입되게 하고 있다. 또한 미국법상 전문의약품은 전문의약품을 투여할 면허를 가진 의료인의 처방에 따라서만 조제할 수 있다. 처방을 요구하지 않고 이 의약품을 판매함으로써 www.communitymedstore.com 은 환자 안전을 위태롭게 하며, FD&C Act 제503(b)(1)조에 따라 이 의약품을 허위표시로 만든다.",
-              "text_orig": "A drug is misbranded under section 502(f)(1) of the FD&C Act if its labeling fails to bear adequate directions for use. \"Adequate directions for use\" means directions under which a layperson can use a drug safely and for the purposes for which it is intended (see 21 CFR 201.5). Prescription drugs, as defined in section 503(b)(1) of the FD&C Act include those that, because of their toxicity or other potentiality for harmful effect, or the method of their use, or the collateral measures necessary for their use, are not safe for use except under supervision of a practitioner licensed by law to administer them. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act (21 U.S.C. 353(b)(1)(A)), can be used safely only at the direction, and under the supervision, of a licensed practitioner. You failed to bear adequate directions for use on the labeling for this drug product that you have introduced into interstate commerce. Because the aforementioned drug is a prescription drug intended for conditions that are not amenable to self-diagnosis and treatment by a layperson, adequate directions cannot be written such that a layperson can use the product safely for their intended use. Consequently, the labeling for this drug product fails to bear adequate directions for use, causing it to be misbranded under section 502(f)(1) of the FD&C Act. Because this drug is not approved in the United States, it is also not exempt under 21 CFR 201.115(a) from the requirements of section 502(f)(1) of the FD&C Act. By offering this drug for sale to U.S. consumers, www.communitymedstore.com is causing the introduction of misbranded drugs into interstate commerce in violation of section 301(a) of the FD&C Act. Furthermore, under U.S. law, prescription drugs can be dispensed only pursuant to a prescription from a health care practitioner licensed by law to administer prescription drugs. By offering the aforementioned drug product without requiring a prescription, www.communitymedstore.com jeopardizes patient safety and misbrands the drug product under section 503(b)(1) of the FD&C Act.",
-              "agency": "FDA",
-              "firm_name": "Community Med Store / www.communitymedstore.com",
-              "published_date": "2026-12-22",
-              "category_label_ko": "표시/포장",
-              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/community-med-store-wwwcommunitymedstorecom-741182-12112026",
-              "document_id": "f93e13c468f9"
             }
           ]
         },
@@ -1693,8 +1693,8 @@
           "key": "regulatory_reporting",
           "slug": "regulatory-reporting",
           "label_ko": "규제보고/변경관리",
-          "findings": 745,
-          "documents": 724,
+          "findings": 744,
+          "documents": 723,
           "by_agency": [
             {
               "v": "HC",
@@ -1706,7 +1706,7 @@
             },
             {
               "v": "MFDS",
-              "c": 116
+              "c": 115
             }
           ],
           "top_firms": [
@@ -1809,8 +1809,8 @@
           "key": "training_personnel",
           "slug": "training-personnel",
           "label_ko": "교육/작업자",
-          "findings": 744,
-          "documents": 704,
+          "findings": 743,
+          "documents": 703,
           "by_agency": [
             {
               "v": "FDA",
@@ -1822,7 +1822,7 @@
             },
             {
               "v": "MFDS",
-              "c": 15
+              "c": 14
             }
           ],
           "top_firms": [
@@ -1925,8 +1925,8 @@
           "key": "cleaning_validation",
           "slug": "cleaning-validation",
           "label_ko": "세척밸리데이션",
-          "findings": 467,
-          "documents": 418,
+          "findings": 465,
+          "documents": 417,
           "by_agency": [
             {
               "v": "HC",
@@ -1934,7 +1934,7 @@
             },
             {
               "v": "MFDS",
-              "c": 143
+              "c": 141
             },
             {
               "v": "FDA",
@@ -2285,12 +2285,12 @@
           "key": "data_integrity",
           "slug": "data-integrity",
           "label_ko": "데이터 완전성",
-          "findings": 200,
-          "documents": 184,
+          "findings": 199,
+          "documents": 183,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 80
+              "c": 79
             },
             {
               "v": "FDA",
@@ -2520,15 +2520,15 @@
               "document_id": "5ae21e293a75"
             },
             {
-              "finding_id": "finding-9b648032fc5979e5cf997f45",
-              "text_ko": "의약품은 그 표시에 적절한 사용 방법이 기재되어 있지 않으면 FD&C Act 제502(f)(1)조에 따라 허위표시(misbranded)된 것이다. “적절한 사용 방법(adequate directions for use)”이란 일반인이 의약품을 안전하게, 그리고 의도된 목적에 맞게 사용할 수 있는 사용 방법을 의미한다(21 CFR 201.5 참조). FD&C Act 제503(b)(1)조에 정의된 처방의약품에는 독성이나 그 밖의 유해 영향 가능성, 사용 방법, 또는 사용에 필요한 부수적 조치 때문에 법에 따라 이를 투여할 면허를 가진 의료인의 감독 없이는 안전하게 사용할 수 없는 의약품이 포함된다. FD&C Act 제503(b)(1)(A)조(21 U.S.C. 353(b)(1)(A))에 정의된 처방의약품은 면허를 가진 의료인의 지시와 감독 하에서만 안전하게 사용할 수 있다. 귀사는 주간 통상에 반입한 이 의약품의 표시에 적절한 사용 방법을 기재하지 않았다. 앞서 언급한 의약품은 일반인이 스스로 진단하고 치료하기에 적합하지 않은 상태를 대상으로 하는 처방의약품이므로, 일반인이 의도된 용도로 제품을 안전하게 사용할 수 있도록 적절한 사용 방법을 작성하는 것이 불가능하다. 따라서 이 의약품의 표시는 적절한 사용 방법이 기재되어 있지 않아 FD&C Act 제502(f)(1)조에 따라 허위표시된 것이다. 이 의약품은 미국에서 승인되지 않았으므로 21 CFR 201.115(a)에 따른 FD&C Act 제502(f)(1)조 요건의 면제 대상도 아니다. www.usapainreliefstore.com 은 이 의약품을 미국 소비자에게 판매 제공함으로써 FD&C Act 제301(a)조를 위반하여 허위표시된 의약품이 주간 통상에 반입되게 하고 있다. 나아가 미국 법상 처방의약품은 처방의약품을 투여할 면허를 가진 의료인의 처방에 따라서만 조제할 수 있다. www.usapainreliefstore.com 은 앞서 언급한 의약품을 처방전을 요구하지 않고 판매 제공함으로써 환자 안전을 위태롭게 하고 FD&C Act 제503(b)(1)조에 따라 해당 의약품을 허위표시되게 한다.",
-              "text_orig": "A drug is misbranded under section 502(f)(1) of the FD&C Act if its labeling fails to bear adequate directions for use. \"Adequate directions for use\" means directions under which a layperson can use a drug safely and for the purposes for which it is intended (see 21 CFR 201.5). Prescription drugs, as defined in section 503(b)(1) of the FD&C Act include those that, because of their toxicity or other potentiality for harmful effect, or the method of their use, or the collateral measures necessary for their use, are not safe for use except under supervision of a practitioner licensed by law to administer them. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act (21 U.S.C. 353(b)(1)(A)), can be used safely only at the direction, and under the supervision, of a licensed practitioner. You failed to bear adequate directions for use on the labeling for this drug product that you have introduced into interstate commerce. Because the aforementioned drug is a prescription drug intended for conditions that are not amenable to self-diagnosis and treatment by a layperson, adequate directions cannot be written such that a layperson can use the product safely for their intended use. Consequently, the labeling for this drug product fails to bear adequate directions for use, causing it to be misbranded under section 502(f)(1) of the FD&C Act. Because this drug is not approved in the United States, it is also not exempt under 21 CFR 201.115(a) from the requirements of section 502(f)(1) of the FD&C Act. By offering this drug for sale to U.S. consumers, www.usapainreliefstore.com is causing the introduction of misbranded drugs into interstate commerce in violation of section 301(a) of the FD&C Act. Furthermore, under U.S. law, prescription drugs can be dispensed only pursuant to a prescription from a health care practitioner licensed by law to administer prescription drugs. By offering the aforementioned drug product without requiring a prescription, www.usapainreliefstore.com jeopardizes patient safety and misbrands the drug product under section 503(b)(1) of the FD&C Act.",
+              "finding_id": "finding-67dd43dd98c4c364c9704430",
+              "text_ko": "“Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따라 허위표시(misbranded)다. FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따르면 표시사항이 어느 점에서든 허위이거나 오인을 일으키면 그 의약품은 허위표시다. FD&C Act 제201(n)조, 21 U.S.C. 321(n)은 물품의 표시사항 또는 광고가 “오인을 일으키는지 판단할 때에는 … 표시 또는 암시된 내용뿐 아니라 … 표시사항 또는 광고가 그 내용에 비추어 중요한 사실을 밝히지 않은 정도도 고려해야 한다”고 규정한다. 귀사 “Yuan Bone” 제품의 표시사항에는 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있다는 내용이 기재되어 있지 않다. 앞서 언급했듯 FDA는 시험실 분석으로 귀사 “Yuan Bone” 제품에 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있음을 확인했다. 소비자는 심각한 해를 일으키거나 다른 약물과 위험하게 상호작용할 수 있는 성분이 들어 있는 줄 모른 채 이 제품을 구매하고 사용할 수 있다. 제품 표시사항에 아세트아미노펜, 클로르페니라민, 디클로페낙을 밝히지 않은 것은 귀사 제품을 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시로 만든다. 이 허위표시 의약품을 주간(州間) 거래에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(a)조, 21 U.S.C. 331(a)에 따른 금지행위다. 또한 귀사 웹사이트 https://www.vietnamus.store 가 “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 및 “Linsen Double Caulis Plus” 3 을 미국 소비자에게 판매하고 있음을 확인했다. 귀사 웹사이트에서 판매하는 “Nhan Sam Tuyet Lien Truy Phong Hoan”, “Vy & Tea”, “Linsen Double Caulis Plus”와 유사한 이름의 제품에 대한 과거 FDA 시험실 분석에서 이들 제품에 표시되지 않은 의약품 성분이 들어 있음이 밝혀졌다. FDA는 귀사 재고에 있는 이들 변형 제품의 검체를 아직 채취해 시험하지 않았으나, 이 서한은 이들 제품의 안전성에 대한 우리의 심각한 우려를 표명한다. 귀사가 판매하는 제품에 표시되지 않았거나 잠재적으로 해로운 성분이 들어 있지 않도록 하고 해당 법규에 맞게 판매하는 것은 연방법상 귀사의 법적 책임임을 강조한다.",
+              "text_orig": "“Yuan Bone” is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). Under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), a drug is misbranded if its labeling is false or misleading in any particular. Section 201(n) of the FD&C Act, 21 U.S.C. 321(n), provides that in determining whether an article’s labeling or advertising “is misleading there shall be taken into account . . . not only representations made or suggested . . . but also the extent to which the labeling or advertising fails to reveal facts material in light of such representations.” The labeling for your “Yuan Bone” product does not declare that it contains acetaminophen, chlorpheniramine, and diclofenac. As previously mentioned, FDA confirmed through laboratory analysis that your “Yuan Bone” product contains acetaminophen, chlorpheniramine, and diclofenac. Consumers may purchase and use the product without knowing it contains an ingredient that may cause serious harm or interact dangerously with other medications. The failure to disclose acetaminophen, chlorpheniramine, and diclofenac in the product labeling renders your product misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). The introduction or delivery for introduction into interstate commerce of this misbranded drug product is a prohibited act under section 301(a) of the FD&C Act, 21 U.S.C. 331(a). We also observed that your website https://www.vietnamus.store offers “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 and “Linsen Double Caulis Plus” 3 for sale to consumers in the United States. Previous FDA lab analyses of products similarly named to “Nhan Sam Tuyet Lien Truy Phong Hoan,” “Vy & Tea” and “Linsen Double Caulis Plus” sold on your website revealed these products contained undeclared drug ingredients. While the Agency has not sampled and tested these product variations from your inventory to date, this letter expresses our serious concern about the safety of these products. We emphasize that it is your legal responsibility under federal law to ensure that products you sell do not contain any undeclared or potentially harmful ingredients, and that they are marketed in compliance with applicable laws.",
               "agency": "FDA",
-              "firm_name": "USA Pain Relief Store / www.usapainreliefstore.com",
+              "firm_name": "Vietnamus.store",
               "published_date": "2026-12-22",
               "category_label_ko": "표시/포장",
-              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/usa-pain-relief-store-wwwusapainreliefstorecom-741632-12112026",
-              "document_id": "3b1e9e4e493b"
+              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vietnamusstore-741102-12152026",
+              "document_id": "0cdb6cf14367"
             }
           ]
         },
@@ -2656,12 +2656,12 @@
           "key": "KR",
           "slug": "kr",
           "label_ko": "대한민국",
-          "findings": 2394,
-          "documents": 1511,
+          "findings": 2383,
+          "documents": 1507,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2190
+              "c": 2179
             },
             {
               "v": "FDA",
@@ -2692,7 +2692,7 @@
             {
               "firm_name": "주식회사 케이앤제이씨",
               "firm_key": "주식회사 케이앤제이씨",
-              "c": 30
+              "c": 29
             }
           ],
           "samples": [
@@ -3132,7 +3132,7 @@
           "key": "DE",
           "slug": "de",
           "label_ko": "독일",
-          "findings": 161,
+          "findings": 160,
           "documents": 46,
           "by_agency": [
             {
@@ -3141,7 +3141,7 @@
             },
             {
               "v": "MFDS",
-              "c": 18
+              "c": 17
             },
             {
               "v": "EMA",
@@ -3480,7 +3480,7 @@
           "key": "IT",
           "slug": "it",
           "label_ko": "이탈리아",
-          "findings": 76,
+          "findings": 73,
           "documents": 24,
           "by_agency": [
             {
@@ -3489,7 +3489,7 @@
             },
             {
               "v": "MFDS",
-              "c": 9
+              "c": 6
             },
             {
               "v": "EMA",
@@ -3518,8 +3518,8 @@
               "c": 8
             },
             {
-              "firm_name": "Bracco Imaging S.p.A.",
-              "firm_key": "bracco imaging spa",
+              "firm_name": "GlaxoSmithKline Vaccines Srl",
+              "firm_key": "glaxosmithkline vaccines",
               "c": 5
             }
           ],
@@ -3820,8 +3820,8 @@
           "key": "TW",
           "slug": "tw",
           "label_ko": "대만",
-          "findings": 58,
-          "documents": 14,
+          "findings": 57,
+          "documents": 13,
           "by_agency": [
             {
               "v": "FDA",
@@ -3829,7 +3829,7 @@
             },
             {
               "v": "MFDS",
-              "c": 6
+              "c": 5
             },
             {
               "v": "EMA",
@@ -5411,15 +5411,15 @@
               "document_id": "5ae21e293a75"
             },
             {
-              "finding_id": "finding-9b648032fc5979e5cf997f45",
-              "text_ko": "의약품은 그 표시에 적절한 사용 방법이 기재되어 있지 않으면 FD&C Act 제502(f)(1)조에 따라 허위표시(misbranded)된 것이다. “적절한 사용 방법(adequate directions for use)”이란 일반인이 의약품을 안전하게, 그리고 의도된 목적에 맞게 사용할 수 있는 사용 방법을 의미한다(21 CFR 201.5 참조). FD&C Act 제503(b)(1)조에 정의된 처방의약품에는 독성이나 그 밖의 유해 영향 가능성, 사용 방법, 또는 사용에 필요한 부수적 조치 때문에 법에 따라 이를 투여할 면허를 가진 의료인의 감독 없이는 안전하게 사용할 수 없는 의약품이 포함된다. FD&C Act 제503(b)(1)(A)조(21 U.S.C. 353(b)(1)(A))에 정의된 처방의약품은 면허를 가진 의료인의 지시와 감독 하에서만 안전하게 사용할 수 있다. 귀사는 주간 통상에 반입한 이 의약품의 표시에 적절한 사용 방법을 기재하지 않았다. 앞서 언급한 의약품은 일반인이 스스로 진단하고 치료하기에 적합하지 않은 상태를 대상으로 하는 처방의약품이므로, 일반인이 의도된 용도로 제품을 안전하게 사용할 수 있도록 적절한 사용 방법을 작성하는 것이 불가능하다. 따라서 이 의약품의 표시는 적절한 사용 방법이 기재되어 있지 않아 FD&C Act 제502(f)(1)조에 따라 허위표시된 것이다. 이 의약품은 미국에서 승인되지 않았으므로 21 CFR 201.115(a)에 따른 FD&C Act 제502(f)(1)조 요건의 면제 대상도 아니다. www.usapainreliefstore.com 은 이 의약품을 미국 소비자에게 판매 제공함으로써 FD&C Act 제301(a)조를 위반하여 허위표시된 의약품이 주간 통상에 반입되게 하고 있다. 나아가 미국 법상 처방의약품은 처방의약품을 투여할 면허를 가진 의료인의 처방에 따라서만 조제할 수 있다. www.usapainreliefstore.com 은 앞서 언급한 의약품을 처방전을 요구하지 않고 판매 제공함으로써 환자 안전을 위태롭게 하고 FD&C Act 제503(b)(1)조에 따라 해당 의약품을 허위표시되게 한다.",
-              "text_orig": "A drug is misbranded under section 502(f)(1) of the FD&C Act if its labeling fails to bear adequate directions for use. \"Adequate directions for use\" means directions under which a layperson can use a drug safely and for the purposes for which it is intended (see 21 CFR 201.5). Prescription drugs, as defined in section 503(b)(1) of the FD&C Act include those that, because of their toxicity or other potentiality for harmful effect, or the method of their use, or the collateral measures necessary for their use, are not safe for use except under supervision of a practitioner licensed by law to administer them. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act (21 U.S.C. 353(b)(1)(A)), can be used safely only at the direction, and under the supervision, of a licensed practitioner. You failed to bear adequate directions for use on the labeling for this drug product that you have introduced into interstate commerce. Because the aforementioned drug is a prescription drug intended for conditions that are not amenable to self-diagnosis and treatment by a layperson, adequate directions cannot be written such that a layperson can use the product safely for their intended use. Consequently, the labeling for this drug product fails to bear adequate directions for use, causing it to be misbranded under section 502(f)(1) of the FD&C Act. Because this drug is not approved in the United States, it is also not exempt under 21 CFR 201.115(a) from the requirements of section 502(f)(1) of the FD&C Act. By offering this drug for sale to U.S. consumers, www.usapainreliefstore.com is causing the introduction of misbranded drugs into interstate commerce in violation of section 301(a) of the FD&C Act. Furthermore, under U.S. law, prescription drugs can be dispensed only pursuant to a prescription from a health care practitioner licensed by law to administer prescription drugs. By offering the aforementioned drug product without requiring a prescription, www.usapainreliefstore.com jeopardizes patient safety and misbrands the drug product under section 503(b)(1) of the FD&C Act.",
+              "finding_id": "finding-67dd43dd98c4c364c9704430",
+              "text_ko": "“Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따라 허위표시(misbranded)다. FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따르면 표시사항이 어느 점에서든 허위이거나 오인을 일으키면 그 의약품은 허위표시다. FD&C Act 제201(n)조, 21 U.S.C. 321(n)은 물품의 표시사항 또는 광고가 “오인을 일으키는지 판단할 때에는 … 표시 또는 암시된 내용뿐 아니라 … 표시사항 또는 광고가 그 내용에 비추어 중요한 사실을 밝히지 않은 정도도 고려해야 한다”고 규정한다. 귀사 “Yuan Bone” 제품의 표시사항에는 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있다는 내용이 기재되어 있지 않다. 앞서 언급했듯 FDA는 시험실 분석으로 귀사 “Yuan Bone” 제품에 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있음을 확인했다. 소비자는 심각한 해를 일으키거나 다른 약물과 위험하게 상호작용할 수 있는 성분이 들어 있는 줄 모른 채 이 제품을 구매하고 사용할 수 있다. 제품 표시사항에 아세트아미노펜, 클로르페니라민, 디클로페낙을 밝히지 않은 것은 귀사 제품을 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시로 만든다. 이 허위표시 의약품을 주간(州間) 거래에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(a)조, 21 U.S.C. 331(a)에 따른 금지행위다. 또한 귀사 웹사이트 https://www.vietnamus.store 가 “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 및 “Linsen Double Caulis Plus” 3 을 미국 소비자에게 판매하고 있음을 확인했다. 귀사 웹사이트에서 판매하는 “Nhan Sam Tuyet Lien Truy Phong Hoan”, “Vy & Tea”, “Linsen Double Caulis Plus”와 유사한 이름의 제품에 대한 과거 FDA 시험실 분석에서 이들 제품에 표시되지 않은 의약품 성분이 들어 있음이 밝혀졌다. FDA는 귀사 재고에 있는 이들 변형 제품의 검체를 아직 채취해 시험하지 않았으나, 이 서한은 이들 제품의 안전성에 대한 우리의 심각한 우려를 표명한다. 귀사가 판매하는 제품에 표시되지 않았거나 잠재적으로 해로운 성분이 들어 있지 않도록 하고 해당 법규에 맞게 판매하는 것은 연방법상 귀사의 법적 책임임을 강조한다.",
+              "text_orig": "“Yuan Bone” is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). Under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), a drug is misbranded if its labeling is false or misleading in any particular. Section 201(n) of the FD&C Act, 21 U.S.C. 321(n), provides that in determining whether an article’s labeling or advertising “is misleading there shall be taken into account . . . not only representations made or suggested . . . but also the extent to which the labeling or advertising fails to reveal facts material in light of such representations.” The labeling for your “Yuan Bone” product does not declare that it contains acetaminophen, chlorpheniramine, and diclofenac. As previously mentioned, FDA confirmed through laboratory analysis that your “Yuan Bone” product contains acetaminophen, chlorpheniramine, and diclofenac. Consumers may purchase and use the product without knowing it contains an ingredient that may cause serious harm or interact dangerously with other medications. The failure to disclose acetaminophen, chlorpheniramine, and diclofenac in the product labeling renders your product misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). The introduction or delivery for introduction into interstate commerce of this misbranded drug product is a prohibited act under section 301(a) of the FD&C Act, 21 U.S.C. 331(a). We also observed that your website https://www.vietnamus.store offers “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 and “Linsen Double Caulis Plus” 3 for sale to consumers in the United States. Previous FDA lab analyses of products similarly named to “Nhan Sam Tuyet Lien Truy Phong Hoan,” “Vy & Tea” and “Linsen Double Caulis Plus” sold on your website revealed these products contained undeclared drug ingredients. While the Agency has not sampled and tested these product variations from your inventory to date, this letter expresses our serious concern about the safety of these products. We emphasize that it is your legal responsibility under federal law to ensure that products you sell do not contain any undeclared or potentially harmful ingredients, and that they are marketed in compliance with applicable laws.",
               "agency": "FDA",
-              "firm_name": "USA Pain Relief Store / www.usapainreliefstore.com",
+              "firm_name": "Vietnamus.store",
               "published_date": "2026-12-22",
               "category_label_ko": "표시/포장",
-              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/usa-pain-relief-store-wwwusapainreliefstorecom-741632-12112026",
-              "document_id": "3b1e9e4e493b"
+              "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vietnamusstore-741102-12152026",
+              "document_id": "0cdb6cf14367"
             }
           ]
         },
@@ -5535,12 +5535,12 @@
           "key": "MFDS",
           "slug": "mfds",
           "label_ko": "식품의약품안전처",
-          "findings": 2430,
-          "documents": 1576,
+          "findings": 2414,
+          "documents": 1571,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2430
+              "c": 2414
             }
           ],
           "top_firms": [
@@ -5567,7 +5567,7 @@
             {
               "firm_name": "주식회사 케이앤제이씨",
               "firm_key": "주식회사 케이앤제이씨",
-              "c": 30
+              "c": 29
             }
           ],
           "samples": [
@@ -6295,7 +6295,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1355,
+        "findings": 1354,
         "documents": 768,
         "top_firms": [
           {
@@ -6613,7 +6613,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1086,
+        "findings": 1087,
         "documents": 890,
         "top_firms": [
           {
@@ -6643,6 +6643,17 @@
           }
         ],
         "samples": [
+          {
+            "finding_id": "finding-67dd43dd98c4c364c9704430",
+            "text_ko": "“Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따라 허위표시(misbranded)다. FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따르면 표시사항이 어느 점에서든 허위이거나 오인을 일으키면 그 의약품은 허위표시다. FD&C Act 제201(n)조, 21 U.S.C. 321(n)은 물품의 표시사항 또는 광고가 “오인을 일으키는지 판단할 때에는 … 표시 또는 암시된 내용뿐 아니라 … 표시사항 또는 광고가 그 내용에 비추어 중요한 사실을 밝히지 않은 정도도 고려해야 한다”고 규정한다. 귀사 “Yuan Bone” 제품의 표시사항에는 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있다는 내용이 기재되어 있지 않다. 앞서 언급했듯 FDA는 시험실 분석으로 귀사 “Yuan Bone” 제품에 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있음을 확인했다. 소비자는 심각한 해를 일으키거나 다른 약물과 위험하게 상호작용할 수 있는 성분이 들어 있는 줄 모른 채 이 제품을 구매하고 사용할 수 있다. 제품 표시사항에 아세트아미노펜, 클로르페니라민, 디클로페낙을 밝히지 않은 것은 귀사 제품을 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시로 만든다. 이 허위표시 의약품을 주간(州間) 거래에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(a)조, 21 U.S.C. 331(a)에 따른 금지행위다. 또한 귀사 웹사이트 https://www.vietnamus.store 가 “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 및 “Linsen Double Caulis Plus” 3 을 미국 소비자에게 판매하고 있음을 확인했다. 귀사 웹사이트에서 판매하는 “Nhan Sam Tuyet Lien Truy Phong Hoan”, “Vy & Tea”, “Linsen Double Caulis Plus”와 유사한 이름의 제품에 대한 과거 FDA 시험실 분석에서 이들 제품에 표시되지 않은 의약품 성분이 들어 있음이 밝혀졌다. FDA는 귀사 재고에 있는 이들 변형 제품의 검체를 아직 채취해 시험하지 않았으나, 이 서한은 이들 제품의 안전성에 대한 우리의 심각한 우려를 표명한다. 귀사가 판매하는 제품에 표시되지 않았거나 잠재적으로 해로운 성분이 들어 있지 않도록 하고 해당 법규에 맞게 판매하는 것은 연방법상 귀사의 법적 책임임을 강조한다.",
+            "text_orig": "“Yuan Bone” is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). Under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), a drug is misbranded if its labeling is false or misleading in any particular. Section 201(n) of the FD&C Act, 21 U.S.C. 321(n), provides that in determining whether an article’s labeling or advertising “is misleading there shall be taken into account . . . not only representations made or suggested . . . but also the extent to which the labeling or advertising fails to reveal facts material in light of such representations.” The labeling for your “Yuan Bone” product does not declare that it contains acetaminophen, chlorpheniramine, and diclofenac. As previously mentioned, FDA confirmed through laboratory analysis that your “Yuan Bone” product contains acetaminophen, chlorpheniramine, and diclofenac. Consumers may purchase and use the product without knowing it contains an ingredient that may cause serious harm or interact dangerously with other medications. The failure to disclose acetaminophen, chlorpheniramine, and diclofenac in the product labeling renders your product misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). The introduction or delivery for introduction into interstate commerce of this misbranded drug product is a prohibited act under section 301(a) of the FD&C Act, 21 U.S.C. 331(a). We also observed that your website https://www.vietnamus.store offers “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 and “Linsen Double Caulis Plus” 3 for sale to consumers in the United States. Previous FDA lab analyses of products similarly named to “Nhan Sam Tuyet Lien Truy Phong Hoan,” “Vy & Tea” and “Linsen Double Caulis Plus” sold on your website revealed these products contained undeclared drug ingredients. While the Agency has not sampled and tested these product variations from your inventory to date, this letter expresses our serious concern about the safety of these products. We emphasize that it is your legal responsibility under federal law to ensure that products you sell do not contain any undeclared or potentially harmful ingredients, and that they are marketed in compliance with applicable laws.",
+            "agency": "FDA",
+            "firm_name": "Vietnamus.store",
+            "published_date": "2026-12-22",
+            "category_label_ko": "표시/포장",
+            "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vietnamusstore-741102-12152026",
+            "document_id": "0cdb6cf14367"
+          },
           {
             "finding_id": "finding-7cd18c214ca7849902c07ac5",
             "text_ko": "의약품은 표시에 적절한 사용법(adequate directions for use)이 기재되어 있지 않으면 FD&C Act 섹션 502(f)(1)에 따라 허위표시(misbranded)된 것이다. “적절한 사용법”이란 일반인이 의약품을 안전하게, 그리고 의도한 목적에 맞게 사용할 수 있는 방법을 말한다(21 CFR 201.5 참조). FD&C Act 섹션 503(b)(1)에서 정의하는 전문의약품에는 독성이나 그 밖의 해로운 영향 가능성, 사용 방법 또는 사용에 필요한 부수적 조치 때문에 법에 따라 그 투여를 허가받은 의료인의 감독 없이는 사용하기에 안전하지 않은 것이 포함된다. FD&C Act 섹션 503(b)(1)(A)(21 U.S.C. 353(b)(1)(A))에서 정의하는 전문의약품은 면허를 가진 의료인의 지시와 감독 아래서만 안전하게 사용할 수 있다. 귀사는 주간(interstate) 상거래에 도입한 이 의약품들의 표시에 적절한 사용법을 기재하지 않았다. 위 의약품들은 일반인이 스스로 진단하고 치료하기에 적합하지 않은 질환을 대상으로 하는 전문의약품이므로, 일반인이 의도한 용도에 안전하게 사용할 수 있도록 적절한 사용법을 작성하는 것이 불가능하다. 따라서 이 의약품들의 표시는 적절한 사용법을 기재하지 않아 FD&C Act 섹션 502(f)(1)에 따라 허위표시된 것이다. 이 의약품들은 미국에서 승인되지 않았으므로 21 CFR 201.115(a)에 따른 FD&C Act 섹션 502(f)(1) 요건의 면제 대상도 아니다. www.dose4cure.com은 이 의약품을 미국 소비자에게 판매용으로 제공함으로써 FD&C Act 섹션 301(a)를 위반하여 허위표시된 의약품이 주간 상거래에 도입되게 하고 있다. 또한 미국 법에 따르면 전문의약품은 전문의약품 투여를 법으로 허가받은 의료인의 처방에 따라서만 조제할 수 있다. www.dose4cure.com은 위 의약품을 처방전 요구 없이 제공함으로써 환자 안전을 위태롭게 하고 FD&C Act 섹션 503(b)(1)에 따라 해당 의약품을 허위표시한 것이다.",
@@ -6686,17 +6697,6 @@
             "category_label_ko": "표시/포장",
             "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/community-med-store-wwwcommunitymedstorecom-741182-12112026",
             "document_id": "f93e13c468f9"
-          },
-          {
-            "finding_id": "finding-f2124073d1925601abd9d259",
-            "text_ko": "FDA 검토 2026년 11월 귀사 웹사이트 https://www.vietnamus.store 를 검토하는 과정에서 위반 사항이 확인·기록되었다. 또한 FDA는 귀사 웹사이트를 통해 “Yuan Bone” 샘플을 입수했다. 검토 결과 “Yuan Bone”, “Sancoba Japanese Eye Drops”, “Khop Thong Phong (Gout)”, “Nano Curcumin”은 연방식품의약품화장품법(FD&C Act) 제505(a)조, 21 U.S.C. 355(a)에 따른 미승인 신약이다. 아래에서 상세히 설명하듯, 이들 제품을 주간(州間) 통상에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(d)조 및 제505(a)조, 21 U.S.C. 331(d) 및 355(a)를 위반한다. 또한 “Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시(misbranded) 의약품이며, FD&C Act 제301(a)조, 21 U.S.C. 331(a)를 위반하여 주간 통상에 도입되었거나 도입 목적으로 인도되었다. 이 검토는 안전하지 않거나 효과가 없거나 품질이 불량한 의약품으로부터 대중을 보호하는 FDA의 공중보건 책임의 일환으로 수행되었다. 연방식품의약품화장품법 위반 사항 다음은 이번 검토에서 확인된 위반 사항이다. 참고로 이는 귀사 제품 또는 운영과 관련해 존재할 수 있는 모든 위반 사항을 망라한 목록이 아니다. 미승인 신약 위반 귀사 웹사이트 검토 결과, “Yuan Bone”, “Sancoba Japanese Eye Drops”, “Khop Thong Phong (Gout)”, “Nano Curcumin”은 질병의 진단, 치료, 완화, 처치 또는 예방에 사용할 목적이거나 신체의 구조 또는 기능에 영향을 줄 목적이므로 FD&C Act 제201(g)(1)조, 21 U.S.C. 321(g)(1)에 따른 의약품이다. 귀사 웹사이트를 포함한 제품 표시사항 중 이들 제품이 의약품으로서의 의도된 사용(21 CFR 201.128에 정의)임을 보여주는 예는 다음과 같으며 이에 국한되지 않는다. Yuan Bone 제품 포장: “통증 및 쑤심, 골관절염, 류마티스 관절염, 골관절염, 퇴행성 척추, 좌골신경통, 통풍, 추간판 탈출, 어깨·목의 통증과 피로, 늑간신경통(neuralgiaintercostal [sic]), 팔다리 마비(patsied limbs [sic]), 류마티스 관절염, 척추 골극, 두통, 요통, 무릎 통증 등의 치료” 웹페이지 https://www.vietnamus.store/products/4-boxes-vien-uong-giam-dau-nhuc-xuong-khop-yuan-bone?_pos=2&_sid=2dce910fb&_ss=r (베트남어 번역): “Yuan Bone은 뼈와 관절 통증, 관절염, 류머티즘, 퇴행성 관절 질환, 좌골신경통, 척추 퇴행, 추간판 탈출, 통풍, 두통, 요통, 척추 골극을 치료하는 데 쓰는 의약품이다.” Sancoba Japanese Eye Drops 웹페이지 https://www.vietnamus.store/products/02-boxs-5ml-nh%E1%BB%8F-m%E1%BA%AFt-sancoba-nh%E1%BA%ADt-b%E1%BA%A3n-ch%E1%BB%91ng-c%E1%BA%ADn-th%E1%BB%8B-5ml?_pos=8&_sid=66802c54f&_ss=r (베트남어 번역): “Sancoba Japanese Eye Drops 근시 방지” “근시를 줄여 주는 점안액” “근시 예방” “근시 진행 감소” “건조하고 피로한 눈 개선” Khop Thong Phong (Gout) 웹페이지 https://www.vietnamus.store/products/kh%E1%BB%9Bp-th%E1%BB%91ng-phong-gout-chinh-hang-malaysia-h%E1%BB%97-tr%E1%BB%A3-gout-va-x%C6%B0%C6%A1ng-kh%E1%BB%9Bp-24-vien?_pos=2&_sid=854abbaac&_ss=r (베트남어 번역): “Khop Thong Phong (Gout)은 통풍과 관절 질환의 치료를 돕는다. Khop Thong Phong (Gout)은 천연 약초에서 유래한 성분으로 통풍을 효과적으로 치료하는 수입 의약품 중 하나다. Khop Thong Phong (Gout)은 많은 환자에서 통풍과 관절 질환 치료에 효과가 입증되어 긍정적인 결과를 냈다. 이 제품을 사용하면 통증이 점차 줄고 관절의 부기와 염증이 감소하며 회복이 나아지는 것을 느끼게 된다.” Nano Curcumin 웹페이지 https://www.vietnamus.store/products/nano-curcumin-tam-th%E1%BA%A5t-x%E1%BA%A1-den-h%E1%BB%8Dc-vi%E1%BB%87n-quan-y?_pos=5&_sid=77b78a04a&_ss=r (베트남어 번역): “위염과 십이지장궤양의 증상을 줄이고 상처 치유를 빠르게 한다. 면역력을 높이고 항암화학요법과 방사선요법의 부작용을 줄이며 신체 저항력 강화를 돕는다. 피부를 아름답게 하고 기미와 잡티를 옅게 한다. 산화성 활성산소로 인한 종양 위험을 최소화한다.” “Yuan Bone”, “Sancoba Japanese Eye Drops”, “Khop Thong Phong (Gout)”, “Nano Curcumin”은 표시사항에 규정·권장·제안된 사용 조건에서 안전하고 유효한 것으로 일반적으로 인정(GRASE)되지 않으므로 FD&C Act 제201(p)조, 21 U.S.C. 321(p)에 따른 “신약”이다. 여기에 해당하지 않는 일부 예외를 제외하고, 신약은 FD&C Act 제505(a)조, 21 U.S.C. 355(a)에 규정된 대로 FDA가 승인하여 효력이 있는 신청이 없으면 주간 통상에 도입하거나 도입 목적으로 인도할 수 없다. 이들 제품에는 FD&C Act 제505조, 21 U.S.C. 355에 따라 승인되어 효력이 있는 신청이 없다. 따라서 이들 제품은 미승인 신약이다. 이들 미승인 신약 제품을 주간 통상에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(d)조 및 제505(a)조, 21 U.S.C. 331(d) 및 355(a)를 위반한다. 허위표시 의약품 위반 “Yuan Bone”은 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따라 허위표시(misbranded)다. FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따르면 표시사항이 어느 점에서든 허위이거나 오인을 일으키면 그 의약품은 허위표시다. FD&C Act 제201(n)조, 21 U.S.C. 321(n)은 물품의 표시·광고가 “오인을 일으키는지 판단할 때에는 … 표시 또는 암시된 내용뿐 아니라, 표시·광고가 그 내용에 비추어 중요한 사실을 밝히지 않은 정도도 고려해야 한다”고 규정한다. 귀사 “Yuan Bone” 제품의 표시사항에는 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있다는 내용이 기재되어 있지 않다. 앞서 언급했듯 FDA는 시험실 분석으로 귀사 “Yuan Bone” 제품에 아세트아미노펜, 클로르페니라민, 디클로페낙이 들어 있음을 확인했다. 소비자는 심각한 해를 일으키거나 다른 약물과 위험하게 상호작용할 수 있는 성분이 들어 있는 줄 모른 채 이 제품을 구매하고 사용할 수 있다. 제품 표시사항에 아세트아미노펜, 클로르페니라민, 디클로페낙을 밝히지 않은 것은 귀사 제품을 FD&C Act 제502(a)조, 21 U.S.C. 352(a)에 따른 허위표시로 만든다. 이 허위표시 의약품을 주간 통상에 도입하거나 도입 목적으로 인도하는 것은 FD&C Act 제301(a)조, 21 U.S.C. 331(a)에 따른 금지행위다. 또한 귀사 웹사이트 https://www.vietnamus.store 가 “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 및 “Linsen Double Caulis Plus” 3 을 미국 소비자에게 판매하고 있음을 확인했다. 귀사 웹사이트에서 판매하는 “Nhan Sam Tuyet Lien Truy Phong Hoan”, “Vy & Tea”, “Linsen Double Caulis Plus”와 유사한 이름의 제품에 대한 과거 FDA 시험실 분석에서 이들 제품에 표시되지 않은 의약품 성분이 들어 있음이 밝혀졌다. FDA는 귀사 재고의 이들 제품 변형을 아직 시료채취·시험하지 않았으나, 이 서한은 이들 제품의 안전성에 대한 FDA의 심각한 우려를 표명한다. 귀사가 판매하는 제품에 표시되지 않았거나 잠재적으로 해로운 성분이 들어 있지 않도록 하고 해당 법규에 맞게 판매하는 것은 연방법상 귀사의 법적 책임임을 강조한다.",
-            "text_orig": "FDA Review Violations were identified and documented during a review of your website https://www.vietnamus.store in November 2026. In addition, FDA obtained a sample of your “Yuan Bone” through your website. Based on our review, “Yuan Bone,” “Sancoba Japanese Eye Drops,” “Khop Thong Phong (Gout),” and “Nano Curcumin” are unapproved new drugs under section 505(a) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), 21 U.S.C. 355(a). As explained further below, introducing or delivering these products for introduction into interstate commerce violates sections 301(d) and 505(a) of the FD&C Act, 21 U.S.C. 331(d) and 355(a). Furthermore, “Yuan Bone” is a misbranded drug under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), introduced or delivered for introduction into interstate commerce in violation of section 301(a) of the FD&C Act, 21 U.S.C. 331(a). This review was conducted as part of FDA’s public health responsibility to protect the public from unsafe, ineffective, and poor-quality drugs. Violations of the Federal Food, Drug, and Cosmetic Act The following are violations identified during our review. As a reminder, this is not an all-inclusive list of violations that may exist in connection with your products or operations. Unapproved New Drug Violations Based on a review of your website, “Yuan Bone,” “Sancoba Japanese Eye Drops,” “Khop Thong Phong (Gout),” and “Nano Curcumin” are drugs under section 201(g)(1) of the FD&C Act, 21 U.S.C. 321(g)(1), because they are intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease, and/or intended to affect the structure or any function of the body. Examples from your product labeling, including on your website, that provide evidence of the intended use (as defined in 21 CFR 201.128) of these products as drugs include, but may not be limited to, the following: Yuan Bone On the product packaging: “Treatment of aches and pains osteoarthritis, rheumatoid arthritis, osteoarthritis, degenerative spine sciatica, gout, disc herniation, pain tired shoulder neck, neuralgiaintercostal [sic], patsied limbs [sic], rheumatoid arthritis spinal spines, headaches, back pain knee pain etc.” On the webpage https://www.vietnamus.store/products/4-boxes-vien-uong-giam-dau-nhuc-xuong-khop-yuan-bone?_pos=2&_sid=2dce910fb&_ss=r (translated from Vietnamese): “Yuan Bone is a medication used to treat bone and joint pain, arthritis, rheumatism, degenerative joint disease, sciatica, spinal degeneration, herniated discs, gout, headaches, back pain, and spinal spurs.” Sancoba Japanese Eye Drops On the webpage https://www.vietnamus.store/products/02-boxs-5ml-nh%E1%BB%8F-m%E1%BA%AFt-sancoba-nh%E1%BA%ADt-b%E1%BA%A3n-ch%E1%BB%91ng-c%E1%BA%ADn-th%E1%BB%8B-5ml?_pos=8&_sid=66802c54f&_ss=r (translated from Vietnamese): “Sancoba Japanese Eye Drops Anti-Myopia” “Eye Drops Reduce Myopia” “Preventing Nearsightedness” “Reduce the increase in myopia” “Improve dry/tired eyes” Khop Thong Phong (Gout) On the webpage https://www.vietnamus.store/products/kh%E1%BB%9Bp-th%E1%BB%91ng-phong-gout-chinh-hang-malaysia-h%E1%BB%97-tr%E1%BB%A3-gout-va-x%C6%B0%C6%A1ng-kh%E1%BB%9Bp-24-vien?_pos=2&_sid=854abbaac&_ss=r (translated from Vietnamese): “Khop Thong Phong (Gout) supports the treatment of gout and joint diseases. Khop Thong Phong (Gout) is one of the imported pharmaceuticals that effectively treats gout with ingredients derived from natural herbs. Khop Thong Phong (Gout) has been proven effective in treating gout and joint diseases in many patients, yielding positive results. Using this product, you will gradually feel the pain lessen, the swelling and inflammation in the joints decrease, and recovery improves.” Nano Curcumin On the webpage https://www.vietnamus.store/products/nano-curcumin-tam-th%E1%BA%A5t-x%E1%BA%A1-den-h%E1%BB%8Dc-vi%E1%BB%87n-quan-y?_pos=5&_sid=77b78a04a&_ss=r (translated from Vietnamese): “Helps reduce symptoms of gastritis and duodenal ulcers, and promotes faster wound healing. Boosts immunity, reduces side effects of chemotherapy and radiation therapy, and helps strengthen the body's resistance. Helps beautify the skin, fading and reducing dark spots and blemishes. Minimizes the risk of tumors caused by oxidative free radicals.” “Yuan Bone,” “Sancoba Japanese Eye Drops,” “Khop Thong Phong (Gout),” and “Nano Curcumin” are “new drugs” under section 201(p) of the FD&C Act, 21 U.S.C. 321(p), because they are not generally recognized as safe and effective (GRASE) for use under the conditions prescribed, recommended, or suggested in their labeling. With certain exceptions not applicable here, a new drug may not be introduced or delivered for introduction into interstate commerce without an approved application from FDA in effect, as described in section 505(a) of the FD&C Act, 21 U.S.C. 355(a). No approved applications pursuant to section 505 of the FD&C Act, 21 U.S.C. 355, are in effect for these products. Accordingly, these products are unapproved new drugs. The introduction or delivery for introduction into interstate commerce of these unapproved new drug products violates sections 301(d) and 505(a) of the FD&C Act, 21 U.S.C. 331(d) and 355(a). Misbranded Drug Violations “Yuan Bone” is misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). Under section 502(a) of the FD&C Act, 21 U.S.C. 352(a), a drug is misbranded if its labeling is false or misleading in any particular. Section 201(n) of the FD&C Act, 21 U.S.C. 321(n), provides that in determining whether an article’s labeling or advertising “is misleading there shall be taken into account . . . not only representations made or suggested . . . but also the extent to which the labeling or advertising fails to reveal facts material in light of such representations.” The labeling for your “Yuan Bone” product does not declare that it contains acetaminophen, chlorpheniramine, and diclofenac. As previously mentioned, FDA confirmed through laboratory analysis that your “Yuan Bone” product contains acetaminophen, chlorpheniramine, and diclofenac. Consumers may purchase and use the product without knowing it contains an ingredient that may cause serious harm or interact dangerously with other medications. The failure to disclose acetaminophen, chlorpheniramine, and diclofenac in the product labeling renders your product misbranded under section 502(a) of the FD&C Act, 21 U.S.C. 352(a). The introduction or delivery for introduction into interstate commerce of this misbranded drug product is a prohibited act under section 301(a) of the FD&C Act, 21 U.S.C. 331(a). We also observed that your website https://www.vietnamus.store offers “Nhan Sam Tuyet Lien Truy Phong Hoan,” 1 “Vy & Tea” 2 and “Linsen Double Caulis Plus” 3 for sale to consumers in the United States. Previous FDA lab analyses of products similarly named to “Nhan Sam Tuyet Lien Truy Phong Hoan,” “Vy & Tea” and “Linsen Double Caulis Plus” sold on your website revealed these products contained undeclared drug ingredients. While the Agency has not sampled and tested these product variations from your inventory to date, this letter expresses our serious concern about the safety of these products. We emphasize that it is your legal responsibility under federal law to ensure that products you sell do not contain any undeclared or potentially harmful ingredients, and that they are marketed in compliance with applicable laws.",
-            "agency": "FDA",
-            "firm_name": "Vietnamus.store",
-            "published_date": "2026-12-22",
-            "category_label_ko": "표시/포장",
-            "evidence_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vietnamusstore-741102-12152026",
-            "document_id": "0cdb6cf14367"
           },
           {
             "finding_id": "finding-14437bf4a780e5148c0bf22d",
@@ -7037,7 +7037,7 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 925,
+        "findings": 924,
         "documents": 923,
         "top_firms": [
           {
@@ -8309,8 +8309,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 342,
-        "documents": 255,
+        "findings": 340,
+        "documents": 254,
         "top_firms": [
           {
             "firm_name": "OPHTECS Manufacturing Ltd.",
@@ -9574,112 +9574,6 @@
         ]
       },
       {
-        "key": "qc_lab_controls|MFDS",
-        "category_key": "qc_lab_controls",
-        "category_slug": "qc-lab-controls",
-        "category_label_ko": "시험실/품질관리",
-        "agency_key": "MFDS",
-        "agency_label_ko": "식품의약품안전처",
-        "slug": "mfds",
-        "findings": 146,
-        "documents": 109,
-        "top_firms": [
-          {
-            "firm_name": "대원제약(주)",
-            "firm_key": "대원제약(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "제이더블유생명과학(주)",
-            "firm_key": "제이더블유생명과학(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "한국코러스(주)",
-            "firm_key": "한국코러스(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "한솔신약(주)",
-            "firm_key": "한솔신약(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "Kaigen Pharma Co., Ltd. Okusawa Factory",
-            "firm_key": "kaigen pharma okusawa factory",
-            "c": 3
-          }
-        ],
-        "samples": [
-          {
-            "finding_id": "finding-56919ef33dbd4fa8aa507a99",
-            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급함. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고: 제조 / 기타 / [별표 1] 제4.1 / 제조공정관리 중 공정검사의 방법 기준서가 없었음 / 보완완료 / 의약품안전관리과.",
-            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 제조 기타 [별표 1] 제4.1 제조공정관리 중 공정검사의 방법 기준서가 없었음 보완완료 의약품안전관리과",
-            "agency": "MFDS",
-            "firm_name": "대화제약(주)",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8kqEmMgUy",
-            "document_id": "gmpinspect-1Q8kqEmMgUy"
-          },
-          {
-            "finding_id": "finding-7c9acab28bf485436c871cfb",
-            "text_ko": "[별표 1] 제4.2호: 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것.",
-            "text_orig": "[별표 1] 제4.2호 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것",
-            "agency": "MFDS",
-            "firm_name": "주식회사삼현제약",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhpKt",
-            "document_id": "gmpinspect-1Q8m5grhpKt"
-          },
-          {
-            "finding_id": "finding-a415be63585181031eceaf8e",
-            "text_ko": "시험실 기타 [별표 1의2] 제11.1호: 공정서 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것.",
-            "text_orig": "시험실 기타 [별표 1의2] 제11.1호 공정서의 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것",
-            "agency": "MFDS",
-            "firm_name": "화일약품(주)",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8mE6bJeCz",
-            "document_id": "gmpinspect-1Q8mE6bJeCz"
-          },
-          {
-            "finding_id": "finding-ba00ac0bec6148d49822cadd",
-            "text_ko": "기타 [별표 1] 제7.1호: 의약품과 접촉하는 질소를 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
-            "text_orig": "기타 [별표 1] 제7.1호 의약품과 접촉하는 질소는 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
-            "agency": "MFDS",
-            "firm_name": "(주)비보존제약",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhkv0",
-            "document_id": "gmpinspect-1Q8m5grhkv0"
-          },
-          {
-            "finding_id": "finding-96aed7700a41921e1bf528c7",
-            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성했다. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고 ‘기타’ 건은 시정·보완하도록 했다. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개된다. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급한다. 분야: 품질경영 / 구분: 기타 / 근거 법령: [별표1] 제3.1 / 지적(보완)사항 요약: 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 / 비고: 보완완료 / 의약품안전관리과.",
-            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 품질경영 기타 [별표1] 제3.1 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 보완완료 의약품안전관리과",
-            "agency": "MFDS",
-            "firm_name": "삼성서울병원",
-            "published_date": "2026-11-26",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8MhRPjDvN",
-            "document_id": "gmpinspect-1Q8MhRPjDvN"
-          },
-          {
-            "finding_id": "finding-4c1badc8e694c708c67baf46",
-            "text_ko": "정제수(원료) 및 완제품의 시험검사를 하지 않고 시험성적서를 임의로 작성하여 제조·판매했다.",
-            "text_orig": "• 정제수(원료) 및 완제품의 시험검사를 하지 않고, 시험성적서를 임의 작성하여 제조 및 판매",
-            "agency": "MFDS",
-            "firm_name": "(주)성원제약",
-            "published_date": "2026-11-23",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008555",
-            "document_id": "admin-2026008555"
-          }
-        ]
-      },
-      {
         "key": "cleaning_validation|MFDS",
         "category_key": "cleaning_validation",
         "category_slug": "cleaning-validation",
@@ -9687,8 +9581,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 143,
-        "documents": 106,
+        "findings": 141,
+        "documents": 105,
         "top_firms": [
           {
             "firm_name": "(주)엔탭허브",
@@ -9711,8 +9605,8 @@
             "c": 4
           },
           {
-            "firm_name": "대원제약(주)",
-            "firm_key": "대원제약(주)",
+            "firm_name": "동화약품(주)",
+            "firm_key": "동화약품(주)",
             "c": 4
           }
         ],
@@ -9782,6 +9676,112 @@
             "category_label_ko": "세척밸리데이션",
             "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q6VfHVap_U",
             "document_id": "gmpinspect-1Q6VfHVap_U"
+          }
+        ]
+      },
+      {
+        "key": "qc_lab_controls|MFDS",
+        "category_key": "qc_lab_controls",
+        "category_slug": "qc-lab-controls",
+        "category_label_ko": "시험실/품질관리",
+        "agency_key": "MFDS",
+        "agency_label_ko": "식품의약품안전처",
+        "slug": "mfds",
+        "findings": 140,
+        "documents": 104,
+        "top_firms": [
+          {
+            "firm_name": "제이더블유생명과학(주)",
+            "firm_key": "제이더블유생명과학(주)",
+            "c": 4
+          },
+          {
+            "firm_name": "한국코러스(주)",
+            "firm_key": "한국코러스(주)",
+            "c": 4
+          },
+          {
+            "firm_name": "한솔신약(주)",
+            "firm_key": "한솔신약(주)",
+            "c": 4
+          },
+          {
+            "firm_name": "Kaigen Pharma Co., Ltd. Okusawa Factory",
+            "firm_key": "kaigen pharma okusawa factory",
+            "c": 3
+          },
+          {
+            "firm_name": "대원제약(주)",
+            "firm_key": "대원제약(주)",
+            "c": 3
+          }
+        ],
+        "samples": [
+          {
+            "finding_id": "finding-56919ef33dbd4fa8aa507a99",
+            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급함. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고: 제조 / 기타 / [별표 1] 제4.1 / 제조공정관리 중 공정검사의 방법 기준서가 없었음 / 보완완료 / 의약품안전관리과.",
+            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 제조 기타 [별표 1] 제4.1 제조공정관리 중 공정검사의 방법 기준서가 없었음 보완완료 의약품안전관리과",
+            "agency": "MFDS",
+            "firm_name": "대화제약(주)",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8kqEmMgUy",
+            "document_id": "gmpinspect-1Q8kqEmMgUy"
+          },
+          {
+            "finding_id": "finding-7c9acab28bf485436c871cfb",
+            "text_ko": "[별표 1] 제4.2호: 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것.",
+            "text_orig": "[별표 1] 제4.2호 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것",
+            "agency": "MFDS",
+            "firm_name": "주식회사삼현제약",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhpKt",
+            "document_id": "gmpinspect-1Q8m5grhpKt"
+          },
+          {
+            "finding_id": "finding-a415be63585181031eceaf8e",
+            "text_ko": "시험실 기타 [별표 1의2] 제11.1호: 공정서 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것.",
+            "text_orig": "시험실 기타 [별표 1의2] 제11.1호 공정서의 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것",
+            "agency": "MFDS",
+            "firm_name": "화일약품(주)",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8mE6bJeCz",
+            "document_id": "gmpinspect-1Q8mE6bJeCz"
+          },
+          {
+            "finding_id": "finding-ba00ac0bec6148d49822cadd",
+            "text_ko": "기타 [별표 1] 제7.1호: 의약품과 접촉하는 질소를 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
+            "text_orig": "기타 [별표 1] 제7.1호 의약품과 접촉하는 질소는 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
+            "agency": "MFDS",
+            "firm_name": "(주)비보존제약",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhkv0",
+            "document_id": "gmpinspect-1Q8m5grhkv0"
+          },
+          {
+            "finding_id": "finding-96aed7700a41921e1bf528c7",
+            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성했다. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고 ‘기타’ 건은 시정·보완하도록 했다. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개된다. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급한다. 분야: 품질경영 / 구분: 기타 / 근거 법령: [별표1] 제3.1 / 지적(보완)사항 요약: 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 / 비고: 보완완료 / 의약품안전관리과.",
+            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 품질경영 기타 [별표1] 제3.1 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 보완완료 의약품안전관리과",
+            "agency": "MFDS",
+            "firm_name": "삼성서울병원",
+            "published_date": "2026-11-26",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8MhRPjDvN",
+            "document_id": "gmpinspect-1Q8MhRPjDvN"
+          },
+          {
+            "finding_id": "finding-4c1badc8e694c708c67baf46",
+            "text_ko": "정제수(원료) 및 완제품의 시험검사를 하지 않고 시험성적서를 임의로 작성하여 제조·판매했다.",
+            "text_orig": "• 정제수(원료) 및 완제품의 시험검사를 하지 않고, 시험성적서를 임의 작성하여 제조 및 판매",
+            "agency": "MFDS",
+            "firm_name": "(주)성원제약",
+            "published_date": "2026-11-23",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008555",
+            "document_id": "admin-2026008555"
           }
         ]
       },
@@ -9899,8 +9899,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 122,
-        "documents": 112,
+        "findings": 121,
+        "documents": 111,
         "top_firms": [
           {
             "firm_name": "(주)듀켐바이오",
@@ -10005,8 +10005,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 122,
-        "documents": 86,
+        "findings": 121,
+        "documents": 85,
         "top_firms": [
           {
             "firm_name": "(주)퍼슨",
@@ -10111,8 +10111,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 116,
-        "documents": 114,
+        "findings": 115,
+        "documents": 113,
         "top_firms": [
           {
             "firm_name": "(주)엔엠제약",
@@ -10217,8 +10217,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 80,
-        "documents": 71,
+        "findings": 79,
+        "documents": 70,
         "top_firms": [
           {
             "firm_name": "(주)킵스바이오파마",
@@ -11919,7 +11919,7 @@
       },
       {
         "key": "training-personnel/MFDS",
-        "findings": 15,
+        "findings": 14,
         "reason": "표본 미달(<20)"
       },
       {

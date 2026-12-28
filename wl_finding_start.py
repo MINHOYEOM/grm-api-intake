@@ -51,7 +51,8 @@ _BREAK_RE = re.compile(r"(?:[.!?:][”\"’)\]]*(?:\s+\d{1,2})?|\bViolations|\bC
 _HEADING_RE = re.compile(r"\b(?:(?:Unapproved|Misbranded|Adulterated)(?: New)? Drugs?(?: Products?| Violation)?"
                          r"|Misbranding Violation|Insanitary Conditions)\s+$")
 # 문장 중간이면 소문자로 적는 낱말 — 대문자면 앞이 무엇이든 새 문장이다.
-_OPENER_RE = re.compile(r"(?:A|As|Based|During|Further|In|It|Statements|The|These|This|Under|We|You|Your)\s")
+_OPENER_RE = re.compile(r"(?:A|As|Based|During|Further|In|It|Statements|The|These|This|Under|We|You|Your)\s"
+                        r"|(?:Additionally|Finally|Furthermore|Lastly|Moreover),\s")
 _QUOTED_NAME_RE = re.compile(r"[“\"]([^”\"]{3,120})[”\"]")
 _NUMBER_RE = re.compile(r"(?:^|\s)\(?\d{1,2}[.)]\s*$")     # '1.Your firm' 처럼 붙여 쓴 서한도 있다
 _ABBREV_RE = re.compile(r"(?:\bU\.S|\bInc|\bLtd|\bCo|\bCorp|\bNo|\bDr|\bMr|\bMs|\bi\.e|\be\.g)\.[)\]”\"]*\s+$")
@@ -87,8 +88,10 @@ def start_kind(body: str, finding_text: str) -> str:
     if _BREAK_RE.search(before) or _HEADING_RE.search(before) or _OPENER_RE.match(text):
         return START_OK
     name = _QUOTED_NAME_RE.match(text)         # 제품명이 그대로 소제목인 서한
-    if name and re.search(r"[.!?]\s+" + re.escape(name.group(1)) + r"\s+$", before):
-        return START_OK
+    if name and before.rstrip().endswith(name.group(1)):
+        above = before.rstrip()[:-len(name.group(1))]
+        if re.search(r"[.!?]\s+$", above) or _BREAK_RE.search(above) or _HEADING_RE.search(above):
+            return START_OK
     return START_MID
 
 

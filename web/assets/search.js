@@ -726,7 +726,7 @@
     // 먼저 고른 글(early)이 한 화면을 채우면 그 안에서만 견준다 — 나머지 글을 더 읽느라 기다리지 않는다.
     function firstWindow(rows) {
       var n = rows.filter(function (x) { return x.early; }).length;
-      return n >= SCREEN ? n : o.window;
+      return n >= READY ? n : o.window;
     }
     // 관련순 = 친 말이 그대로 있는 글, 친 낱말이 한자리에 모인 글, 온전하고 짧은 글 먼저. 같으면 최신순.
     function ranked(rows) {
@@ -1393,7 +1393,7 @@
     if (g.k) g.k.slice(1).forEach(function (v) { c.push(g.k[0] + '.cs."[\\"' + v + '\\"]"'); });
     return "or(" + c.join(",") + ")";
   }
-  var SCREEN = 10, PAGE = 1000, MAXROWS = 5000, WINDOW = 40, WIDE = 60;   // 낱말이 여럿이면 더 넓게 읽어 한자리에 모인 글을 앞에 둔다
+  var READY = 3, PAGE = 1000, MAXROWS = 5000, WINDOW = 40, WIDE = 60;   // 낱말이 여럿이면 더 넓게 읽어 한자리에 모인 글을 앞에 둔다
   function termRows(groups, plan, ahead) {
     var LIGHT = "finding_id,source,document_type,agency,published_date,firm_name,firm_key";
     var tail = (_isEn ? "&original_is_english=is.true" : "") + (plan.agency ? "&agency=eq." + encodeURIComponent(plan.agency) : "")
@@ -1411,7 +1411,7 @@
       + (early && groups.length === 1 ? "&document_type=neq.warning-letter" : "") + (early ? where(true) + tail : cond) + size)
       .then(function (t) {
         fillText(t, t, early);
-        if (ahead !== true && !plan.source && t.length >= (early ? SCREEN : size)) ahead(t);
+        if (ahead !== true && !plan.source && t.length >= (early ? READY : size)) ahead(t);
         return t;
       }).catch(function () { return null; }) : Promise.resolve(null);
     // 천 줄이 차면 두 쪽씩 더 읽는다. 건수를 따로 묻지 않는 것은 서버가 전체를 한 번 더 훑기 때문이다.

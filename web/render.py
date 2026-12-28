@@ -4528,8 +4528,9 @@ def build_doc_term_link_index(
         if lang == DEFAULT_LANG:
             # 한국어 출력의 기존 선정 규칙은 바이트까지 불변이어야 한다.
             cands = [p.strip() for p in (t.get("term_ko") or "").split("·")]
+            # 괄호 속이 약어(대문자·숫자가 둘 이상, 또는 Rx)일 때만 — `(Korea)`·`(Non-viable)` 같은 한정어는 표기가 아니다.
             m = re.search(r"\(([A-Z][A-Za-z0-9/-]{1,9})\)", t.get("term_en") or "")
-            if m:
+            if m and (len(re.findall(r"[A-Z0-9]", m.group(1))) >= 2 or m.group(1) == "Rx"):
                 cands.append(m.group(1))
         else:
             cands = [str(t.get("term_en") or "").strip()]

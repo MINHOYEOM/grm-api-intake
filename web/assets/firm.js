@@ -1841,7 +1841,10 @@
       last = t.last_inspection_end_date || "";
     }
     // [203] 국내 기록 건수(묶기 전 문서 수) · 유효한 적합판정 곳 수 — 0 인 항목은 적지 않는다.
+    // 다른 등록 이름의 실사는 맨 앞에 둔다(이 업체 실사 수 바로 뒤).
     var kr = [];
+    if (other) kr.push(otherOai
+      ? _t("다른 등록 이름의 실사 {n}건(OAI {k}건)", { n: other, k: otherOai }) : _t("다른 등록 이름의 실사 {n}건", { n: other }));
     if (historyMode()) {
       var nR = 0, nA = 0, nG = 0;
       mfdsEvents().forEach(function (e) {
@@ -1858,14 +1861,12 @@
       var nC = mfdsCerts().length;
       if (nC) kr.push(_t("적합판정 {n}곳", { n: nC }));
     }
-    if (!total && !other && !kr.length) { inspSubEl.textContent = ""; return; }
+    if (!total && !kr.length) { inspSubEl.textContent = ""; return; }
     var sub_ = "";
     if (total) {
       sub_ = _t("실사 {n}건", { n: total });
       if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
-    if (other) sub_ += (sub_ ? " · " : "") + (otherOai
-      ? _t("다른 등록 이름의 실사 {n}건(OAI {k}건)", { n: other, k: otherOai }) : _t("다른 등록 이름의 실사 {n}건", { n: other }));
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
     inspSubEl.textContent = sub_;
     if (first && last) {

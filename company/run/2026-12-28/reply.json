@@ -1,0 +1,54 @@
+{
+ "issue": "2026-12-28",
+ "by": "회신 칸 기자 2026-12-28",
+ "wl": [
+  {
+   "issue": "2026-12-28",
+   "card_id": "137530cbc9e1",
+   "rows": [
+    {
+     "no": "1",
+     "finding_id": "finding-29e166b206328456163cc03a",
+     "clause": "21 CFR 211.84(a)",
+     "label_ko": "원료 시험",
+     "response_en": "In your response, you commit to using a third-party contract laboratory to perform DEG/EG and methanol testing. You also commit to continue to perform at least one specific identity test in-house on each of these components.",
+     "judgment_en": "Your response is inadequate. You failed to fully address the scope and impact of the identified CGMP deficiencies or the associated risks to drug product quality and safety, including the potential impact on products that have already been distributed.",
+     "response_ko": "외부 위탁시험기관에 디에틸렌글리콜·에틸렌글리콜과 메탄올 시험을 맡기겠다고 했다. 원료마다 특이적 확인시험을 적어도 하나는 사내에서 계속 하겠다고 했다.",
+     "judgment_ko": "CGMP 결함의 범위와 영향, 의약품 품질과 안전성에 미치는 위험을 충분히 다루지 않았다. 이미 유통한 제품이 받을 수 있는 영향도 충분히 다루지 않았다."
+    },
+    {
+     "no": "2",
+     "finding_id": "finding-86114a47faa34d632f1254b0",
+     "clause": "21 CFR 211.192",
+     "label_ko": "기준일탈 조사",
+     "response_en": "In your response, you describe corrective actions to address the OOS stability results, including an update to your OOS investigation procedure to require more thorough investigations, and outline your existing monitoring and control procedures for your (b)(4) System.",
+     "judgment_en": "Your response is inadequate. You have not demonstrated that the full scope and impact of your OOS investigation failures have been assessed, nor have you adequately addressed the risks posed by the recurrent recovery of objectionable microorganisms in your (b)(4) System to your (b)(4) . Moreover, you have not identified corrective actions to address the recurring contamination and prevent its recurrence.",
+     "response_ko": "안정성시험 기준일탈에 대해, 더 철저히 조사하도록 기준일탈 조사 절차를 고치는 등의 시정조치를 적었다. 시스템의 기존 모니터링·관리 절차도 설명했다.",
+     "judgment_ko": "기준일탈 조사 부실의 전체 범위와 영향을 평가했음을 보이지 못했다. 되풀이 검출된 유해 미생물의 위험도 충분히 다루지 않았다. 되풀이되는 오염을 해결하고 재발을 막을 시정조치도 제시하지 않았다."
+    },
+    {
+     "no": "3",
+     "finding_id": "finding-a348ada466b4bb1defa88fd3",
+     "clause": "21 CFR 211.22",
+     "label_ko": "품질부서",
+     "response_en": "In your response, you commit to corrective actions to address individual deficiencies, including initiating validation protocols for the stability chamber and (b)(4) microbiological test methods and revising your suitability procedure for analytical analysis.",
+     "judgment_en": "Your response is inadequate. You have not demonstrated that your QU has the authority, resources, and oversight necessary to identify and remediate systemic CGMP deficiencies across your manufacturing and laboratory operations, nor have you provided sufficient evidence that your proposed actions will ensure sustained compliance.",
+     "response_ko": "안정성 챔버와 미생물 시험법의 밸리데이션 계획서에 착수하고 분석시험의 적합성 절차를 고치는 등, 개별 결함의 시정조치를 약속했다.",
+     "judgment_ko": "품질부서에 제조와 시험 전반의 구조적인 CGMP 결함을 찾아 고칠 권한·자원·감독이 있음을 보이지 못했다. 제안한 조치로 지속적인 준수가 보장된다는 근거도 충분히 내지 않았다."
+    }
+   ],
+   "drop": {
+    "ko": "회사는 2026-07-13 회신에서 디에틸렌글리콜·에틸렌글리콜과 메탄올 시험을 외부 시험기관에 맡기겠다고 약속했다(위반 1). FDA는 이미 유통된 제품을 포함한 영향 범위와 위험을 다루지 않았다며 회신을 받아들이지 않았다(위반 1).",
+    "en": "In its July 13, 2026 response the firm committed to using a third-party contract laboratory for DEG/EG and methanol testing (Violation 1). FDA found the response inadequate because it did not address the scope and impact on products already distributed (Violation 1)."
+   }
+  }
+ ],
+ "own": [],
+ "fda483": [],
+ "none": [
+  {
+   "card_id": "fda483-197442",
+   "reason": "관찰 4는 충전 중 품질 점검의 합격 기준과 허용 결함 수를 정하지 않은 것이고, 사례 후보 K.C. Pharmaceuticals 는 100% 육안검사를 하지 않은 것이라 같은 문제가 아님"
+  }
+ ]
+}

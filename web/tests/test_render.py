@@ -11413,9 +11413,12 @@ class WebFirmPageTest(unittest.TestCase):
         #   머리글의 단정과 자기 화면이 어긋나 있었다.
         #   지키려던 뜻은 "날짜의 정체를 말한다"이지 "그 문장이 있다"가 아니었으므로,
         #   행 라벨이 실제로 붙어 있는지로 잰다 — 화면이 스스로 말하는 편이 더 정확하다.
-        self.assertIn("행마다 날짜의 종류", html)
-        for label in ("공개", "실사"):
-            self.assertIn(label, html, f"타임라인 행이 날짜 종류('{label}')를 적지 않는다")
+        #   [2026-12-29] 머리글의 안내 문장은 뺐다. 문서 줄마다 날짜 바로 옆의 종류를 정본과 대조한다.
+        for key in list(self.expected)[:200]:
+            page = (self.root / render._firm_slug(key) / "index.html").read_text(encoding="utf-8")
+            got = re.findall(r'<span class="ff-doc-when"><span class="ff-doc-dt">([^<]+)</span> ([^<]+)</span>', page)
+            want = [(d["published_date"], "실사" if d["agency"] == "HC" else "공개") for d in self.expected[key]]
+            self.assertEqual(sorted(got), sorted(want), f"{key}: 문서 줄의 날짜 종류")
         self.assertIn("그 시점의 기록입니다", html)  # 후속 시정 고지(11-15 한 줄로)
         self.assertIn(self.data.get("measured_on", ""), html)
 
@@ -11455,7 +11458,7 @@ class WebFirmPageTest(unittest.TestCase):
             html = (self.root / slug / "index.html").read_text(encoding="utf-8")
             rows = html.count('class="ff-doc-row"')
             want = len(self.expected[slug_by_key[slug]])
-            head = re.search(r"규제기관이 공개한 문서 <b>([\d,]+)건</b>", html)
+            head = re.search(r'<p class="ff-lede">공개 문서 <b>([\d,]+)건</b>', html)
             got_head = int(head.group(1).replace(",", "")) if head else -1
             if rows != want or got_head != want:
                 bad.append((slug, want, rows, got_head))

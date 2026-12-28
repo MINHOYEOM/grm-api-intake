@@ -84,6 +84,9 @@ PUBLIC_RPCS = {
     # 203 firm page domestic (MFDS) history, called with the visitor key. Security definer, so its
     # document set repeats the findings_public_read policy and certificates are limited to valid ones.
     "public.firm_mfds_timeline(text)",
+    # 219 same-plant records from other agencies, called with the visitor key. Security definer, so its
+    # documents repeat the findings_public_read policy; the link table itself stays closed.
+    "public.firm_site_records(text[])",
 }
 AUTHENTICATED_RPCS = {
     # Supabase admin hardening grants the private RLS helper to authenticated policies.

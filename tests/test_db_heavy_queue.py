@@ -17,6 +17,8 @@ HEAVY = {
     "grm-findings-translate-apply.yml": "apply",
     "grm-findings-detail-apply.yml": "apply",
     "grm-findings-docs.yml": "refresh",
+    "grm-findings-facets.yml": "refresh",
+    "grm-findings-refresh-bundle.yml": "refresh",
     "grm-monthly-topics.yml": "refresh",
     "grm-deficiency-cases-refresh.yml": "refresh",
     "grm-clause-outcome-refresh.yml": "refresh",
@@ -83,7 +85,8 @@ class HeavyQueue(unittest.TestCase):
         run = _block(_block(_text("grm-db-io-health.yml"), "on", 0), "workflow_run", 2)
         listed = re.findall(r"(?m)^\s*-\s+(.+?)\s*$", _block(run, "workflows", 4))
         self.assertEqual(set(listed), {_name(n) for n in (
-            "grm-kg-link.yml", "grm-findings-translate-apply.yml", "grm-findings-detail-apply.yml", "grm-findings-docs.yml")})
+            "grm-kg-link.yml", "grm-findings-translate-apply.yml", "grm-findings-detail-apply.yml", "grm-findings-docs.yml",
+            "grm-findings-refresh-bundle.yml")})
         self.assertRegex(run, r"(?m)^    types: \[completed\]$")
 
 

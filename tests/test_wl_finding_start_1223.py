@@ -33,6 +33,22 @@ class StartKindTest(unittest.TestCase):
                        "August 1, 2025 WARNING LETTER ", "FDA Inspection "):
             self.assertEqual(w.start_kind(before + SENT, SENT), w.START_OK, before)
 
+    def test_heading_without_a_period_is_a_real_start(self):
+        """12-28: 새로 나눈 글 130건이 마침표 없는 소제목 뒤에서 시작한다고 잘못 걸렸다."""
+        name = "“Alpha 5% Roll-On” is misbranded."
+        for before, text in (("of the FDCA. Misbranded Drug Products ", "FDA investigators noted it."),
+                             ("being adulterated Unapproved New Drug Products ", "Xerac AC products are drugs."),
+                             ("your program. Misbranding Violation ", "ISLAND REMEDY is misbranded."),
+                             ("Failure to register i. Misrepresentation in your registration ", "Your firm failed."),
+                             ("B. Failure to Meet the Conditions of Section 503B ", "During the inspection, it failed."),
+                             ("21 CFR 201.10(c)(4). Alpha 5% Roll-On ", name),
+                             ("and 331(d). Misbranded Drug Violations Alpha 5% Roll-On ", name),
+                             ("section 502(f)(2). Alpha 5% Roll-On and Beta Cream ", "Lastly, " + name)):
+            self.assertEqual(w.start_kind(before + text, text), w.START_OK, before)
+        for before, text in (("We reviewed your product ", name), ("We reviewed Alpha 5% Roll-On ", name),
+                             ("product labeling for ", name), ("Marketing of ", "Xerac AC products are drugs.")):
+            self.assertEqual(w.start_kind(before + text, text), w.START_MID, before)
+
     def test_same_product_list_in_an_earlier_sentence(self):
         names = "“Alpha Instant Rosacea and Acne Stopper Face Balm,” “Beta Body Acne Balm for Face and Body,” and “Gamma Joint and Muscle Repair Balm”"
         text = names + " are misbranded drugs."

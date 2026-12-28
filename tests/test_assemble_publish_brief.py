@@ -739,6 +739,16 @@ class MergeNoFindingInspectionsTest(unittest.TestCase):
         for site in ("가제조소", "나제조소"):
             self.assertIn(site, joined)
 
+    def test_ko_and_en_slots_are_paired(self):
+        """시사점은 국·영 모두 비우고(대표 카드의 해석이 새지 않게), 점검은 같은 수로 싣는다."""
+        cards = [self._card("gmp-1", "가제조소"), self._card("gmp-2", "나제조소")]
+        cards[0]["implication"] = "대표 1건의 시사점"
+        cards[0]["en"]["implication"] = "one card's implication"
+        rep = apb.merge_no_finding_inspections(cards)[0]
+        self.assertEqual((rep["implication"], rep["en"]["implication"]), ("", ""))
+        self.assertEqual(len(rep["checks"]), len(rep["en"]["checks"]))
+        self.assertEqual(len(rep["key_facts"]), len(rep["en"]["key_facts"]))
+
     def test_judged_by_result_line_not_title(self):
         """제목이 '무지적' 이 아니어도 결과 문구가 있으면 대상이다(그 반대도)."""
         c = self._card("gmp-1", "가제조소")

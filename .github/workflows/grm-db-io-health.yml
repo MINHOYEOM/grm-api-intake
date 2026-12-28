@@ -16,6 +16,7 @@ on:
       - GRM Findings Translate Apply (M9b)
       - GRM Findings Detail Apply (483 구체 내용)
       - GRM Findings Doc Pages Refresh
+      - GRM Findings Refresh Bundle (docs, facets, monthly)
     types: [completed]
   workflow_dispatch:
 

@@ -28,6 +28,9 @@ insert into public.raw_signals values ('m4', 'MFDS', 'gmp-inspection', 'IN', '20
 insert into public.raw_signals values
   ('m5', 'MFDS', 'gmp-inspection', 'IN', '2021-02-01', '{"manufacturer":"Demo Pharma Ltd","address":"Plot 7","country":"인도","inspection_end":"2021-01-01","attachment_deficiency_assessment":"present","gmp_deficiency_table_status":"extracted","attachment_text":"지적(보완)사항 중요 1건, 기타 1건"}'),
   ('m6', 'MFDS', 'gmp-inspection', 'IN', '2020-02-01', '{"manufacturer":"Demo Pharma Ltd","address":"Plot 7","country":"인도","inspection_end":"2020-01-01","attachment_deficiency_assessment":"present","gmp_deficiency_table_status":"extracted","attachment_text":"지적(보완)사항 기타 2건"}');
+insert into public.raw_signals values
+  ('m7', 'MFDS', 'gmp-inspection', 'IN', '2019-02-01', '{"manufacturer":"Demo Pharma Ltd","address":"Plot 7","country":"인도","inspection_end":"2019-01-01","attachment_deficiency_assessment":"none","attachment_text":"평가 결과: 부적합"}'),
+  ('m8', 'MFDS', 'gmp-inspection', 'IN', '2018-02-01', '{"manufacturer":"Demo Pharma Ltd","address":"Plot 7","country":"인도","inspection_end":"2018-01-01","attachment_deficiency_assessment":"none","attachment_text":"평가 결과: 부 적합"}');
 insert into public.raw_signals select 'm3', source, source_kind, site_country, published_date, raw_json from public.raw_signals where raw_signal_id = 'm1';
 insert into public.findings (raw_signal_id, source, firm_name, country_key, fei, published_date, review_status) values
   ('n1', 'EU GMP', 'Demo Pharma', 'IN', null, '2025-05-05', 'ok'), ('n2', 'EU GMP', 'Demo Pharma', 'IN', null, '2025-05-06', 'rejected'),
@@ -45,7 +48,7 @@ insert into public.import_alert_listing values
 do $$ declare v jsonb; r jsonb; begin
   -- 견줄 자료: 여섯 갈래, 나눠 읽기, 모르는 이름은 멈춤.
   v := public.grm_firm_site_inputs('mfds');
-  assert jsonb_array_length(v) = 6 and v -> 0 ->> 'n' = 'Demo Pharma Ltd' and v -> 0 ->> 'c' = '인도', 'mfds ' || v::text;
+  assert jsonb_array_length(v) = 8 and v -> 0 ->> 'n' = 'Demo Pharma Ltd' and v -> 0 ->> 'c' = '인도', 'mfds ' || v::text;
   assert jsonb_array_length(public.grm_firm_site_inputs('mfds', 'm1', 1)) = 1, 'paging';
   assert public.grm_firm_site_inputs('ncr') -> 0 ->> 'a' = 'Plot 7 , Demo , 1', 'ncr address';
   assert jsonb_array_length(public.grm_firm_site_inputs('alert')) = 1 and public.grm_firm_site_inputs('alert') -> 0 ->> 'id' = '66-40|66-40|INDIA|DEMO', 'active alerts only';
@@ -61,23 +64,27 @@ do $$ declare v jsonb; r jsonb; begin
          {"source_ref":"m3","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_city"},
          {"source_ref":"m5","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_zip"},
          {"source_ref":"m6","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_zip"},
+         {"source_ref":"m7","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_zip"},
+         {"source_ref":"m8","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_zip"},
          {"source_ref":"m4","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_zip"},
          {"source_ref":"n1","fei":"3000000001","kind":"eu_ncr","basis":"name_address"},
          {"source_ref":"n2","fei":"3000000001","kind":"eu_ncr","basis":"name_address"},
          {"source_ref":"66-40|66-40|INDIA|DEMO","fei":"3000000001","kind":"fda_import_alert","basis":"name_address","only_site":false},
          {"source_ref":"66-40|66-40|INDIA|GONE","fei":"3000000001","kind":"fda_import_alert","basis":"name_address"}]';
-  assert (public.grm_apply_firm_site_links(r) ->> 'rows')::int = 10 and not exists (select 1 from public.firm_site_link), 'dry run';
+  assert (public.grm_apply_firm_site_links(r) ->> 'rows')::int = 12 and not exists (select 1 from public.firm_site_link), 'dry run';
   perform public.grm_apply_firm_site_links(r, false);
   perform public.grm_apply_firm_site_links(r, false);
-  assert (select count(*) from public.firm_site_link) = 10, 'applied';
-  assert (public.grm_apply_firm_site_links('[]', false) ->> 'skipped')::boolean and (select count(*) from public.firm_site_link) = 10, 'half guard';
+  assert (select count(*) from public.firm_site_link) = 12, 'applied';
+  assert (public.grm_apply_firm_site_links('[]', false) ->> 'skipped')::boolean and (select count(*) from public.firm_site_link) = 12, 'half guard';
 
   -- 화면: 지적 없음은 적힌 것만, 다른 곳 링크는 버리고, 거절된 문서와 등재가 풀린 경보는 나오지 않는다.
   v := public.firm_site_records(array['3000000001', 'x'' or 1=1', null]) -> 'records';
   assert (select array_agg(e ->> 'source_ref' order by o) from jsonb_array_elements(v) with ordinality t(e, o))
-         = array['m1', 'n1', 'm2', '66-40|66-40|INDIA|DEMO', 'm4', 'm5', 'm6'], 'records ' || v::text;
+         = array['m1', 'n1', 'm2', '66-40|66-40|INDIA|DEMO', 'm4', 'm5', 'm6', 'm7', 'm8'], 'records ' || v::text;
   assert (v -> 0 ->> 'no_findings')::boolean and v -> 0 ->> 'pdf' like 'https://nedrug%' and v -> 0 -> 'doc' = 'null'::jsonb and v -> 0 ->> 'at' = '2025-10-23', 'm1';
   assert not (v -> 0 ->> 'passed')::boolean and not (v -> 2 ->> 'passed')::boolean and v -> 1 -> 'passed' = 'null'::jsonb, 'passed only when said';
+  assert not (v -> 7 ->> 'passed')::boolean and not (v -> 7 ->> 'no_findings')::boolean
+     and not (v -> 8 ->> 'passed')::boolean and not (v -> 8 ->> 'no_findings')::boolean, 'm7·m8: 부적합은 적합이 아니다';
   assert (v -> 5 -> 'doc' ->> 'obs_cnt')::int = 2, 'm5: 결과서 총 건수와 같으면 건수를 준다';
   assert v -> 6 -> 'doc' -> 'obs_cnt' = 'null'::jsonb and v -> 2 -> 'doc' -> 'obs_cnt' = 'null'::jsonb, 'm6·m2: 모자라거나 확인할 수 없으면 비운다';
   assert (v -> 1 -> 'doc' ->> 'obs_cnt')::int = 1, 'n1: 식약처가 아니면 그대로';

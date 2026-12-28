@@ -1,8 +1,8 @@
 name: GRM MFDS Signal Products
 
-# [회수·처분 ↔ 허가 제품 · 2026-12-28] 식약처 회수·행정처분을 품목코드로 허가 제품에 잇는다(migration 222).
+# [회수·처분 ↔ 허가 제품 · 2026-12-28] 식약처 회수·행정처분을 품목코드로 허가 제품에 잇는다(migration 223).
 # link_mfds_signal_products.py. 기본은 미리보기(apply=false) — 아무것도 쓰지 않고 건수만 보고한다.
-# 앞서 있어야 하는 것: migration 221·222 적용, mfds_permit_sync.py 전체 받기.
+# 앞서 있어야 하는 것: migration 222·223 적용, mfds_permit_sync.py 전체 받기.
 # 허가 자료에 없는 코드만 max_lookups 만큼 조회한다(기본 0 = 외부 호출 없음). 재실행은 남은 것부터 잇는다.
 on:
   workflow_dispatch:

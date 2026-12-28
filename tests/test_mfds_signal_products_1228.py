@@ -1,4 +1,4 @@
-"""식약처 회수·처분 ↔ 허가 제품 연결: 성분 견주기, 처분문에서 제품·범위 꺼내기, 채우기 도구, 222 표.
+"""식약처 회수·처분 ↔ 허가 제품 연결: 성분 견주기, 처분문에서 제품·범위 꺼내기, 채우기 도구, 223 표.
 
 성분·제품 이름과 처분문은 운영에 저장된 실제 꼴에서 가져왔다(사람 이름은 넣지 않는다).
 """
@@ -300,8 +300,8 @@ class ToolTest(unittest.TestCase):
 
 
 class MigrationTest(unittest.TestCase):
-    SQL = (ROOT / "web/migrations/222_mfds_signal_product.sql").read_text(encoding="utf-8")
-    DOWN = (ROOT / "web/migrations/rollback/222_mfds_signal_product_down.sql").read_text(encoding="utf-8")
+    SQL = (ROOT / "web/migrations/223_mfds_signal_product.sql").read_text(encoding="utf-8")
+    DOWN = (ROOT / "web/migrations/rollback/223_mfds_signal_product_down.sql").read_text(encoding="utf-8")
 
     def test_closed_to_clients_and_reversible(self) -> None:
         tables = re.findall(r"create table if not exists public\.(\w+)", self.SQL)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""식약처 회수·행정처분을 허가 제품에 잇는다 → 222(mfds_signal_scope·mfds_signal_product·mfds_ingredient_key).
+"""식약처 회수·행정처분을 허가 제품에 잇는다 → 223(mfds_signal_scope·mfds_signal_product·mfds_ingredient_key).
 
-앞서 있어야 하는 것: 221 허가 자료(mfds_permit_sync.py 의 전체 받기). 이 도구는 거기에 **없는 품목코드만** 따로 조회한다.
+앞서 있어야 하는 것: 222 허가 자료(mfds_permit_sync.py 의 전체 받기). 이 도구는 거기에 **없는 품목코드만** 따로 조회한다.
 
 하는 일
   1. raw_signals 의 회수·처분에서 품목코드 전부·본문의 제품·처분 범위를 꺼낸다(grm_mfds_signal_products).
@@ -100,7 +100,7 @@ def input_sha(raw: dict[str, Any]) -> str:
 
 
 def permit_firm_key(name: str) -> str:
-    """221 의 entp_key 와 같은 규칙. 표에서 업체를 찾을 때만 쓴다."""
+    """222 의 entp_key 와 같은 규칙. 표에서 업체를 찾을 때만 쓴다."""
     import mfds_permit_sync
     return mfds_permit_sync.entp_key(name)
 
@@ -178,7 +178,7 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
     for part in _chunks(codes):
         present |= {p["item_seq"] for p in db.rows("mfds_permit_item", "item_seq", "item_seq.asc", item_seq=_in(part))}
     if codes and not present:
-        report["error"] = "허가 자료(221)가 비어 있다 — mfds_permit_sync.py 전체 받기가 먼저다"
+        report["error"] = "허가 자료(222)가 비어 있다 — mfds_permit_sync.py 전체 받기가 먼저다"
         return report
 
     unlisted_known = {u["item_seq"] for u in db.rows("mfds_item_unlisted", "item_seq", "item_seq.asc")}
@@ -297,7 +297,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         import mfds_permit_sync  # noqa: F401
     except ImportError:
-        log("ERROR", "mfds_permit_sync.py 가 없다 — 허가 자료 저장(221)이 먼저 들어와야 한다")
+        log("ERROR", "mfds_permit_sync.py 가 없다 — 허가 자료 저장(222)이 먼저 들어와야 한다")
         return 2
 
     report = run(Db(url, key), apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit)

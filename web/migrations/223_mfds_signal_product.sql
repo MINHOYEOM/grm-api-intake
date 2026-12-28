@@ -1,7 +1,7 @@
 -- ============================================================================
--- 222_mfds_signal_product.sql — 식약처 회수·행정처분 ↔ 허가 제품 연결, '같은 성분' 찾기
+-- 223_mfds_signal_product.sql — 식약처 회수·행정처분 ↔ 허가 제품 연결, '같은 성분' 찾기
 --
--- 먼저 적용할 것: 221_mfds_permit_store.sql (mfds_permit_item · mfds_ingredient_code)
+-- 먼저 적용할 것: 222_mfds_permit_store.sql (mfds_permit_item · mfds_ingredient_code)
 -- 표
 --   mfds_signal_scope     시그널 1건 = 1줄. 처분 범위(품목·제형·공장 전체·적합판정·임상·마약류)와 처리한 원문 지문.
 --   mfds_signal_product   시그널 1건 × 제품 1개 = 1줄. 못 이은 이름도 item_seq 없이 남긴다.
@@ -12,7 +12,7 @@
 --   - 성분을 모르는 제품은 결과에서 조용히 빠지지 않는다: mfds_signal_product_gaps 가 까닭과 함께 돌려준다.
 --   - 회수 사유·처분 본문은 옮겨 담지 않는다(raw_signals 가 정본). 사업자번호도 담지 않는다.
 -- 권한: 표와 함수 모두 service_role 만. 회원 화면을 붙일 때 그 화면의 함수에서 연다.
--- 되돌리기: rollback/222_mfds_signal_product_down.sql
+-- 되돌리기: rollback/223_mfds_signal_product_down.sql
 -- ============================================================================
 
 create table if not exists public.mfds_signal_scope (

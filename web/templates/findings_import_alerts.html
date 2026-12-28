@@ -5,6 +5,7 @@
     데이터 = web/data/import_alerts.json(1단계 스냅샷) → import_alerts_page.list_view. 네트워크 0.
     ★전 행을 서버가 HTML 로 낸다(검색엔진이 읽는다). 필터·검색은 아래 인라인 스크립트가 행에
       hidden 을 붙였다 뗄 뿐이고, 스크립트가 없으면 필터 막대는 숨은 채 전체 목록이 그대로 보인다.
+    ★[2026-12-28] 스크립트가 있으면 조건에 맞는 줄을 50곳씩 편다 — 2,200줄이 한 번에 서면 휴대폰에서 35만 px 이었다.
     ★등재 사실만 — 원천에 위반 사유 서술이 없어 해석·사유 문구를 쓰지 않는다. 주소·품목은 FDA 원문.
     ★업체 링크는 1단계 업체 페이지 블록과 같은 매칭 결과로, 그 언어 트리에 선 페이지만. -#}
 <style>
@@ -46,6 +47,10 @@
   .ia-sites summary{cursor:pointer}
   .ia-sites ul{list-style:none;margin:5px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
   .ia-off td{color:var(--muted)}
+  .ia-more{margin:18px 0 0;text-align:center}
+  .ia-more button{font-family:var(--sans);font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line-2);border-radius:var(--rad-s);padding:11px 22px;cursor:pointer}
+  .ia-more button:hover,.ia-more button:focus-visible{border-color:var(--coral);color:var(--coral)}
+  .ia-more[hidden]{display:none}
   .ia-empty{font-family:var(--sans);font-size:14px;color:var(--muted);margin:14px 0 0}
   .ia-empty[hidden]{display:none}
 </style>
@@ -107,6 +112,7 @@
       {%- endfor %}
       </tbody>
     </table></div>
+    <p class="ia-more" id="ia-more" hidden><button type="button" data-more="{{ _('더 보기 (남은 {n}건)', n='{n}') }}"></button></p>
     <p class="ia-empty" id="ia-empty" hidden>{{ _('조건에 맞는 업체가 없습니다.') }}</p>
   </div>
 </main>
@@ -128,16 +134,35 @@
     for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) return true;
     return false;
   }
-  function apply() {
-    var term = (q.value || "").trim().toLowerCase(), n = 0;
+  {#- 한 번에 50곳. 더 보기를 누를 때마다 50곳씩, 조건을 바꾸면 처음부터. -#}
+  var STEP = 50, limit = STEP;
+  var more = document.getElementById("ia-more"), moreBtn = more.firstChild;
+  moreBtn.addEventListener("click", function () {
+    var from = limit;
+    limit += STEP;
+    draw();
+    var next = rows.filter(function (r) { return r.ok; })[from];{# 키보드로 누른 사람은 새로 펴진 첫 줄에서 잇는다 #}
+    if (next) { next.tr.tabIndex = -1; next.tr.focus({ preventScroll: true }); }
+  });
+  function draw() {
+    var n = 0;
     rows.forEach(function (r) {
-      var ok = (!c.value || r.c === c.value) && (!a.value || r.a === a.value) &&
-               (!s.value || r.s === s.value) && (!term || r.name.indexOf(term) >= 0);
-      r.tr.hidden = !ok;
-      if (ok) n++;
+      if (r.ok) n++;
+      r.tr.hidden = !r.ok || n > limit;
     });
     shown.textContent = n.toLocaleString("en-US");
     empty.hidden = n > 0;
+    more.hidden = n <= limit;
+    moreBtn.textContent = moreBtn.getAttribute("data-more").replace("{n}", (n - limit).toLocaleString("en-US"));
+  }
+  function apply() {
+    var term = (q.value || "").trim().toLowerCase();
+    rows.forEach(function (r) {
+      r.ok = (!c.value || r.c === c.value) && (!a.value || r.a === a.value) &&
+               (!s.value || r.s === s.value) && (!term || r.name.indexOf(term) >= 0);
+    });
+    limit = STEP;
+    draw();
   }
   function setCountry(v) {
     c.value = hasOpt(c, v) ? v : "";

@@ -115,6 +115,12 @@ COUNTS = {"raw_signals": ROWS, "findings": ROWS, "admin_user": 1, "firm_watchlis
 LIVE = {"findings_search": SHOWN, "findings_stats": SHOWN, "fda_inspection_stats": 7, "mfds_inspector_index": 2}
 
 
+CRON = [{"jobid": 1, "jobname": "stats", "schedule": "55 14 * * *", "command": "set statement_timeout = '20s'; select public.findings_stats()",
+         "database": "postgres", "username": "postgres", "active": True},
+        {"jobid": 7, "jobname": "o'clock", "schedule": "1,31 * * * *", "command": "select private.is_admin(), E'a\\\\b'",
+         "database": "postgres", "username": "postgres", "active": False}]
+
+
 def swap(text: str, old: str, new: str) -> str:
     assert text.count(old) == 1, (text.count(old), old)
     return text.replace(old, new)
@@ -133,6 +139,7 @@ CASES = {
     "운영보다 행이 크게 모자람": (SCHEMA, data(findings=150), COUNTS, LIVE, "findings: 덤프 150"),
     "지적 표가 빔": (SCHEMA, data(findings=0), COUNTS, LIVE, "덤프 0행"),
     "같은 회원 행이 두 번(중복 열쇠)": (SCHEMA, data(members=((U1, CANARY), (U1, CANARY))), COUNTS, LIVE, "자료 적재 오류: 23505"),
+    "회원 표의 행이 덤프에서 빠짐": (SCHEMA, data(members=()), COUNTS, LIVE, "firm_watchlist: 라이브에는 행이 있는데 덤프 0행"),
     "회원 자료의 형식이 틀림": (SCHEMA, data(members=((CANARY, CANARY), (U2, "x"))), COUNTS, LIVE, "자료 적재 오류: 22P02"),
     "가리키는 원문이 없음": (SCHEMA, swap(data(), "f5\tr5\t", "f5\tr99999\t"), COUNTS, LIVE, "findings_raw_fkey: 가리키는 행이 없는 행 1개"),
     "표 만들기가 빠짐": (swap(SCHEMA, 'CREATE TABLE IF NOT EXISTS "public"."findings" (', 'CREATE TABLE IF NOT EXISTS "public"."findings" (oops'), data(), COUNTS, LIVE,
@@ -159,6 +166,13 @@ CASES = {
 }
 
 
+# 이름 -> (예약 목록, 불합격 사유에 있어야 할 말)
+CRON_CASES = {
+    "예약이 부르는 함수가 없음": ([CRON[0], dict(CRON[1], command="select public.gone()")], "DB 예약 7: 부르는 함수가 되살아나지 않음"),
+    "예약 목록이 빔": ([], "DB 예약: 백업 0개와"),
+}
+
+
 def start_database() -> None:
     subprocess.run(["docker", "rm", "-f", "-v", NAME], capture_output=True)
     subprocess.run(["docker", "run", "-d", "--name", NAME, "--network", "none", "--log-driver", "none",
@@ -176,12 +190,13 @@ def cli(*args: str, **env: str) -> tuple[int, str]:
     return r.returncode, r.stdout + r.stderr
 
 
-def write(folder: Path, schema: str, rows: str, counts: dict) -> None:
+def write(folder: Path, schema: str, rows: str, counts: dict, cron: list | None = None) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "schema.sql").write_text(schema, encoding="utf-8")
     (folder / "data.sql").write_text(rows, encoding="utf-8")
     (folder / "counts.json").write_text(json.dumps(counts), encoding="utf-8")
     (folder / "verify_report.md").write_text("x\n", encoding="utf-8")
+    (folder / "cron.json").write_text(json.dumps(CRON if cron is None else cron), encoding="utf-8")
 
 
 def main() -> int:
@@ -218,13 +233,15 @@ def main() -> int:
             return enc
 
         full = lock("full", drill.MEMBERS)
+        with_cron = lock("cron", (*drill.MEMBERS, drill.CRON_MEMBER))
         broken = td / "broken.gpg"
         raw = bytearray(full.read_bytes())
         raw[len(raw) // 2] ^= 0xFF
         broken.write_bytes(raw)
         ok = {"DB_BACKUP_GPG_PRIVATE_KEY": keys[0], "DB_BACKUP_GPG_PASSPHRASE": "pw-canary-1", "DRILL_EXPECTED_FPR": fprs[0]}
         for name, enc, env, want in (
-            ("암호화 백업을 푼다", full, ok, None),
+            ("암호화 백업을 푼다", with_cron, ok, None),
+            ("예약 목록이 없던 때의 백업을 푼다", full, ok, None),
             ("열쇠가 없음", full, dict(ok, DB_BACKUP_GPG_PRIVATE_KEY=""), "개인키(DB_BACKUP_GPG_PRIVATE_KEY)가 없습니다"),
             ("열쇠 글자가 깨짐", full, dict(ok, DB_BACKUP_GPG_PRIVATE_KEY=keys[0][:200]), "개인키를 읽지 못했습니다"),
             ("다른 열쇠", full, dict(ok, DB_BACKUP_GPG_PRIVATE_KEY=keys[1]), "지문이 백업을 잠근 열쇠와 다릅니다"),
@@ -235,7 +252,7 @@ def main() -> int:
             out_dir = td / f"o{len(list(td.iterdir()))}"
             code, out = cli("unpack", "--enc", str(enc), "--out", str(out_dir), **env)
             good = (code == 0 and (out_dir / "data.sql").read_text(encoding="utf-8") == data()) if want is None else (code == 1 and want in out)
-            good = good and not (out_dir / "backup.tar.gz").exists()
+            good = good and not (out_dir / "backup.tar.gz").exists() and (want is not None or (out_dir / "cron.json").exists() == (enc is with_cron))
             check(name, good, out, ("pw-canary-1",))
 
         for i, (name, (schema, rows, counts, live, want)) in enumerate(CASES.items()):
@@ -244,8 +261,18 @@ def main() -> int:
             (folder / "live.json").write_text(json.dumps(live), encoding="utf-8")
             start_database()
             code, out = cli("restore", "--dir", str(folder), "--container", NAME, "--live", str(folder / "live.json"), "--min-tables", "4")
-            extra = "= 화면에 나오는 160 + 숨긴 40(non_pharma 20, rejected 20)" in out and "함수 2개 · 표 1개 · 행 3개" in out
+            extra = "= 화면에 나오는 160 + 숨긴 40(non_pharma 20, rejected 20)" in out and "함수 2개 · 표 1개 · 행 3개" in out and "예약 2개를 꺼진 상태로" in out
+            extra = extra and "행 400개를" in out and "회원 표 2개도" in out
             check(name, (code == 0 and "연습: 합격" in out and extra) if want is None else (code == 1 and want in out), out)
+        for i, (name, (cron, want)) in enumerate(CRON_CASES.items()):
+            write(td / f"s{i}", SCHEMA, data(), COUNTS, cron)
+            start_database()
+            code, out = cli("restore", "--dir", str(td / f"s{i}"), "--container", NAME, "--min-tables", "4")
+            check(name, code == 1 and want in out, out)
+        (td / "c0" / "cron.json").unlink()
+        start_database()
+        code, out = cli("restore", "--dir", str(td / "c0"), "--container", NAME, "--min-tables", "4")
+        check("예약 목록이 없던 때의 백업", code == 0 and "이 백업에는 목록이 없습니다" in out, out)
         subprocess.run(["docker", "rm", "-f", "-v", NAME], capture_output=True)
         code, out = cli("restore", "--dir", str(td / "c0"), "--container", NAME, "--min-tables", "4")
         check("데이터베이스가 없음", code == 1 and "연습: 합격" not in out, out)

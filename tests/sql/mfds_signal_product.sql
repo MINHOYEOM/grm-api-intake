@@ -11,22 +11,7 @@ grant usage on schema public to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 
--- 222 가 저장소에 있으면 진짜를 쓰고, 아직 없으면 223 이 기대는 칸만 같은 형으로 만든다.
-\set has222 `test -f web/migrations/222_mfds_permit_store.sql && echo 1 || echo 0`
-\if :has222
-  \echo '222: 저장소의 migration 사용'
-  \ir ../../web/migrations/222_mfds_permit_store.sql
-\else
-  \echo '222: 아직 없어 시험용 표 사용'
-  create table public.mfds_permit_item (
-    item_seq text primary key check (item_seq ~ '^[0-9]{6,12}$'), item_name text not null, entp_name text not null,
-    entp_key text not null, item_permit_date date, main_codes text[] not null default '{}',
-    main_uncoded text[] not null default '{}', content_sha text not null check (content_sha ~ '^[0-9a-f]{64}$'));
-  create table public.mfds_ingredient_code (
-    m_code text primary key check (m_code ~ '^M[0-9]{5,8}$'), name_raw text not null, name_norm text not null,
-    group_key text not null);
-\endif
-
+\ir ../../web/migrations/222_mfds_permit_store.sql
 -- 두 번 돌려도 같다
 \ir ../../web/migrations/223_mfds_signal_product.sql
 \ir ../../web/migrations/223_mfds_signal_product.sql
@@ -148,6 +133,66 @@ begin
     end loop;
   end loop;
 end $$;
+
+-- ── 허가 품목 2만 건: 1초 안에 끝나고, 허가 표를 통째로 훑지 않는다 ──
+begin;
+insert into public.mfds_ingredient_key (m_code, name_key, base_key, rule_version)
+select 'M1' || lpad(n::text, 5, '0'), '성분' || n, '뿌리' || (n / 2), 'v1' from generate_series(0, 1999) n;
+insert into public.mfds_ingredient_code (m_code, name_raw, name_norm, group_key)
+select m_code, name_key, name_key, name_key from public.mfds_ingredient_key where m_code like 'M1%';
+-- 13번째마다 흔한 성분(0번), 5번째마다 복합제, 50번째마다 코드 없이 이름만. 줄 너비는 실제(약 1.5KB)에 맞춘다.
+insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, main_codes, main_uncoded, ingr_raw, content_sha)
+select (300000000 + g)::text, '품목' || g, '업체' || g % 700, '업체' || g % 700,
+       case when g % 50 = 0 then '{}'
+            when g % 5 = 1 then array[c.one, 'M1' || lpad(((g * 31) % 2000)::text, 5, '0')] else array[c.one] end,
+       case when g % 50 = 0 then array['성분' || g % 400] else '{}' end,
+       (select string_agg(md5(g::text || k), '') from generate_series(1, 45) k), repeat('0', 64)
+  from generate_series(1, 20000) g
+  cross join lateral (select 'M1' || lpad((case when g % 13 = 0 then 0 else (g * 7) % 2000 end)::text, 5, '0') as one) c;
+insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, main_codes, content_sha)
+select '300090000', '열두 성분', '가', '가', array_agg('M1' || lpad((n * 14)::text, 5, '0')), repeat('0', 64)
+  from generate_series(0, 11) n;
+insert into public.mfds_signal_scope (raw_signal_id, source_kind, scopes, input_sha, rule_version)
+select 'big' || n, 'admin-action', array['items'], repeat('b', 64), 'v1' from generate_series(1, 3000) n;
+insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role)
+select 'big' || n, 1, (300000000 + 1 + (n * 7) % 20000)::text, 'code', 'holder' from generate_series(1, 3000) n;
+analyze public.mfds_permit_item;
+analyze public.mfds_ingredient_key;
+analyze public.mfds_signal_product;
+do $$
+declare r record; t0 timestamptz; ms numeric; scans bigint; n bigint; missing bigint; bad text := '';
+begin
+  for r in select * from (values ('흔한 성분', '300000013'), ('드문 성분', '300000002'), ('복합제', '300000006'),
+                                 ('이름만 온 성분', '300000050'), ('열두 성분', '300090000')) as v(what, seq) loop
+    scans := pg_stat_get_xact_numscans('public.mfds_permit_item'::regclass);
+    t0 := clock_timestamp();
+    select count(*) into n from public.mfds_signals_same_ingredient(r.seq);
+    ms := round(extract(epoch from clock_timestamp() - t0) * 1000, 1);
+    scans := pg_stat_get_xact_numscans('public.mfds_permit_item'::regclass) - scans;
+    -- 색인을 쓰지 않고 정의 그대로 센 제품과 하나도 다르지 않아야 한다
+    with ing as (
+      select i.item_seq, k.base_key from public.mfds_permit_item i cross join unnest(i.main_codes) c(code)
+        join public.mfds_ingredient_key k on k.m_code = c.code
+      union
+      select i.item_seq, k.base_key from public.mfds_permit_item i cross join unnest(i.main_uncoded) u(name)
+        join public.mfds_ingredient_key k on k.name_key = u.name
+    ), expected as (
+      select distinct o.item_seq from ing m join ing o on o.base_key = m.base_key
+        join public.mfds_signal_product p on p.item_seq = o.item_seq where m.item_seq = r.seq
+    ), got as (
+      select distinct item_seq from public.mfds_signals_same_ingredient(r.seq)
+    )
+    select count(*) into missing from expected e full join got g on g.item_seq = e.item_seq
+     where e.item_seq is null or g.item_seq is null;
+    raise notice '품목 2만 건 · %: % ms · 결과 %줄 · 허가 표 전체 훑기 %번', r.what, ms, n, scans;
+    if n = 0 then bad := bad || r.what || ' 결과 없음; '; end if;
+    if missing > 0 then bad := bad || r.what || ' 제품 ' || missing || '개 어긋남; '; end if;
+    if ms >= 1000 then bad := bad || r.what || ' 1초 넘음; '; end if;
+    if scans > 0 then bad := bad || r.what || ' 전체 훑기; '; end if;
+  end loop;
+  if bad <> '' then raise exception '%', bad; end if;
+end $$;
+rollback;
 
 -- ── 되돌리기: 223 것만 사라지고 222 자료는 남는다 ──
 \ir ../../web/migrations/rollback/223_mfds_signal_product_down.sql

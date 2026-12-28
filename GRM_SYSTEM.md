@@ -440,7 +440,7 @@ flowchart TD
 | 실사 결과 | `/findings/inspections/` | 실사는 어떻게 끝나고 있나 | 058/059 `fda_inspection_stats` |
 | 데이터 현황 | `/findings/coverage/` | 이 숫자를 어디까지 믿나 | 007 + 008 `findings_category_matrix` |
 
-**[메뉴 3개·찾아보기·전역 검색 2026-11-12 · 대표 확정안] 상단 nav 는 주간 브리프 / 찾아보기 / 관심 목록**(관심 목록 = `/me/`, 반응 계층이 켜진 빌드만 · 서랍은 언어 전환만). "지적사항" 메뉴와 탭 3묶음(찾기·경향·점검, 옛 `partials/findings_seg.html`)은 폐기했습니다. 그 면들은 URL 그대로이고, 사이트 색인 **`/browse/`**(`browse.html`, render.py `BROWSE_SECTIONS` — 그 트리에 실제로 쓰인 면만 그림)가 대상·기관·영역·문서·자료로 잇습니다. 옛 둘러보기 주소 `/findings/browse/` 는 `_redirects` 로 `/browse/` 에 301. 분류 모음의 보기 전환(분류·기관·국가)만 `partials/facet_views.html` 로 남았습니다. **헤더 검색칸**(넓은 화면 입력칸, ≤1000px 돋보기)은 **`/search/`**(`search.html` + `assets/search.js`, noindex·sitemap 제외)로 보냅니다 — 맨 위 '가장 가까운 답' 한 칸(빌드 파생 `assets/lookup.json`·`lookup.en.json`: 용어·업체·조항, 공백 무시·한글 초성 일치, 실사관은 싣지 않음) → 지적 문장(`findings_search` 본문 전용 모드, 업체가 답이거나 0건이면 전체 모드) → 오른쪽 필터 두 묶음(기관·문서 종류). 나머지 조건은 '상세 필터' = `/findings/`(지적 문장 검색 화면, 제목 '지적 문장 검색')에 그대로 있습니다. 푸터 '찾아보기' 열은 찾아보기 색인의 대표 면과 같은 이름입니다. 검색 면 첫 화면은 제목·한 줄 → 검색창 → 건수 한 줄 → 결과이고, 세부 지표(카테고리·월별·업체 상위)는 기본 접힘입니다. 용어 낱장·문서·업체 페이지 본문 끝에는 `partials/next_strip.html`('다음으로 볼 것' — 이번 주 브리프·체크리스트·구독, render.py `next_strip=True`)이 붙습니다. 자기 빵부스러기가 없던 하위 면(지적 문장 검색·트렌드·실사 결과·데이터 현황·체크리스트·실사관·FDA 지적 조항)은 `partials/crumbs.html`(render.py `auto_crumbs`)로 "홈 › 찾아보기 › 면" 위치 표시를 답니다. URL 은 하나도 바뀌지 않았습니다 — 실제 `<a>` 라 JS 없이도 오갈 수 있고, 크롤러가 두 신설 면을 발견하는 경로이기도 합니다. 셸의 `cfg data-page` 로 공용 `trends.js` 가 **그 면이 그릴 수 있는 것만 fetch** 하고(불필요 RPC 0), 각 면의 **주 데이터**가 로딩 해제를 책임집니다(부 데이터는 실패해도 자기 블록만 hidden — 종전 원칙 그대로). 하드 게이트는 셸 4개(cfg/loading/error/content)로 줄이고 섹션 렌더러마다 null 가드를 뒀습니다 — 섹션 엘리먼트가 게이트에 남아 있으면 "자기 면에 없는 섹션" 하나 때문에 그 면이 통째로 죽습니다.
+**[메뉴 3개·찾아보기·전역 검색 2026-11-12 · 대표 확정안] 상단 nav 는 주간 브리프 / 찾아보기 / 관심 목록**(관심 목록 = `/me/`, 반응 계층이 켜진 빌드만 · 서랍은 언어 전환만). "지적사항" 메뉴와 탭 3묶음(찾기·경향·점검, 옛 `partials/findings_seg.html`)은 폐기했습니다. 그 면들은 URL 그대로이고, 사이트 색인 **`/browse/`**(`browse.html`, render.py `BROWSE_SECTIONS` — 그 트리에 실제로 쓰인 면만 그림)가 대상·기관·영역·문서·자료로 잇습니다. 옛 둘러보기 주소 `/findings/browse/` 는 `_redirects` 로 `/browse/` 에 301. 분류 모음의 보기 전환(분류·기관·국가)만 `partials/facet_views.html` 로 남았습니다. **헤더 검색칸**(넓은 화면 입력칸, ≤1000px 돋보기)은 **`/search/`**(`search.html` + `assets/search.js`, noindex·sitemap 제외)로 보냅니다 — 맨 위 '가장 가까운 답' 한 칸(빌드 파생 `assets/lookup.json`·`lookup.en.json`: 용어·업체·조항, 공백 무시·한글 초성 일치, 실사관은 싣지 않음) → 지적 문장(`findings_search` 본문 전용 모드, 업체가 답이거나 0건이면 전체 모드) → 오른쪽 필터 두 묶음(기관·문서 종류). 나머지 조건은 '상세 필터' = `/findings/`(지적 문장 검색 화면, 제목 '지적 문장 검색')에 그대로 있습니다. 푸터 '찾아보기' 열은 찾아보기 색인의 대표 면과 같은 이름입니다. 검색 면 첫 화면은 제목·한 줄 → 검색창 → 건수 한 줄 → 결과이고, 세부 지표(카테고리·월별·업체 상위)는 기본 접힘입니다. 용어 낱장·문서·업체 페이지 본문 끝에는 `partials/next_strip.html`('다음으로 볼 것' — 이번 주 브리프·체크리스트·구독, render.py `next_strip=True`)이 붙습니다. 자기 빵부스러기가 없던 하위 면(지적 문장 검색·트렌드·실사 결과·데이터 현황·체크리스트·실사관·FDA 지적 조항)은 `partials/crumbs.html`(render.py `auto_crumbs`)로 "홈 › 찾아보기 › 면" 위치 표시를 답니다. URL 은 하나도 바뀌지 않았습니다 — 실제 `<a>` 라 JS 없이도 오갈 수 있고, 크롤러가 두 신설 면을 발견하는 경로이기도 합니다. 셸의 `cfg data-page` 로 공용 `trends.js` 가 **그 면이 그릴 수 있는 것만 fetch** 하고(불필요 RPC 0), 각 면의 **주 데이터**가 로딩 해제를 책임집니다(부 데이터는 실패해도 자기 블록만 hidden — 종전 원칙 그대로). 하드 게이트는 셸 4개(cfg/loading/error/content)로 줄이고 섹션 렌더러마다 null 가드를 뒀습니다 — 섹션 엘리먼트가 게이트에 남아 있으면 "자기 면에 없는 섹션" 하나 때문에 그 면이 통째로 죽습니다. **업체 이름(2026-12-28)**: 검색어가 업체 이름으로 읽히면 `assets/firm-names.json`(빌드가 `findings_docs.json` 에서 만드는 공개 업체 전부의 이름·키·지적 수, `render.build_firm_names`)으로 걸리는 업체를 나란히 보이고, 글은 문장 일치가 아니라 `firm_key` 로 읽는다(카드의 건수 합 = 목록 건수). 영문 글자↔한글 읽기·로마자·띄어쓰기는 규칙으로, 국문·영문 이름 쌍은 `data/firm_ko_en.json`(있을 때)으로 잇고, 용어·조항·기관 이름과 같은 말은 그쪽이 먼저다.
 
 **같은 축을 재던 표 셋을 한 자리로.** 재편 전에는 카테고리별 지적 순위를 재는 표가 분모만 다른 채 **세 개의 별개 섹션**(최근 12개월 / 전 기간 누적 / 해외vs미국)으로 흩어져 있었고, 그 오독을 막으려고 섹션 사이에 구분선(`.tr-divider`)과 해설 문단까지 두고 있었습니다. 이제 셋은 **같은 자리의 보기 전환**(`#tr-rank-block` 탭 3개)이고, 두 수치가 나란히 보이지 않으므로 그 오독이 애초에 생기지 않습니다 — **해설로 막던 것을 구조로 막았습니다**(구분선은 삭제). ★데이터 모델은 합치지 않습니다: 세 pane 은 기존 렌더러의 컨테이너를 그대로 옮긴 것이고 전환은 표시 계층에서만 합니다(세 RPC 의 분모를 하나로 뭉개면 정확히 그 오독을 코드가 저지릅니다). ★탭은 **데이터가 실제로 도착한 보기만** 노출합니다(빈 탭 금지). ★기본 보기는 값이 아니라 `RANK_VIEWS` 선언 순서가 정합니다 — 초기값을 박아 두면 fetch 도착 순서에 따라 fallback 이 그 값을 덮어써 기본 보기가 엉뚱하게 굳습니다(로컬 프리뷰에서 실제로 038 이 041 보다 먼저 도착해 '해외vs미국'이 기본이 된 것을 잡았습니다).
 
@@ -610,6 +610,7 @@ grm-api-intake/
 ├─ backfill_modality_published_briefs.py  # 발행 브리프의 제품군 배지 소급 재분류(raw_signals 의 raw_json/row_json 으로 compute_modality 재생 — `--verify-replay` 가 구 분류기로 발행본 전건 재현을 먼저 증명·raw_signals 불변)
 ├─ backfill_wl_violation_ko.py     # WL 위반항목 국문(violations_ko) 소급 병합 — deep 델타 → 발행 브리프 JSON(재조립 없이, inject_slots 병합 함수 재사용)
 ├─ grm_mfds_item_class.py          # 국내 품목기준코드(ITEM_SEQ) → MFDS 허가정보 ATC·주성분 + 의약품안전나라 `품목구분`(한약·의약외품 포함) 조회 — 제품군 **근거**만 raw_payload 에 싣고 판정은 compute_modality 가 한다(조회 0건을 '의약외품'으로 단정하지 않음·프로세스당 조회 상한)
+├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
 ├─ grm_common.py                   # 공통 HTTP·유틸 — KR egress 프록시(`kr_egress_get`: 홉 실패 시 직결 1회 폴백 + 회로차단기(홉 실패 후 600초 프록시 생략) · `probe_kr_egress_proxy`: TCP 도달 preflight)
 ├─ grm_http_policy.py              # 외부 HTTP 호스트별 요청 간격·재시도 기본값 한 곳(#1927 — www.fda.gov 경로별 기존 값 유지·CLI 재정의 허용)
 ├─ grm_health.py, source_silence.py  # health 판정(소스 오류·`kr-egress-proxy-unreachable`·`source-silent:*` 전부 warning) · Supabase 마지막 수집일 기반 무음 판정(레지스트리 `silence_days` 3단 10/21/35일 · ICH 는 제외)
@@ -768,6 +769,8 @@ grm-api-intake/
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
 ├─ kg_fda_std_clause.py               # FDA 483 표준 인용(21 CFR)→조항 연결
 ├─ firm_event_link.py                 # 업체 사건 표 firm_event 수동 보고·갱신(일일 갱신은 pg_cron, 179)
+├─ firm_site_link.py                  # 같은 공장(FEI)의 식약처 해외 실사·EU/영국 부적합·수입경보를 firm_site_link(219)에 넣는 일일 작업(grm-kg-link, 기본 미리보기). 국내 업체는 web/data/firm_ko_en.json(국문·영문 이름과 주소를 사람이 맞춘 정본)을 읽는다
+├─ firm_site_match.py                 # 위 작업의 규칙 — 이름만 같으면 잇지 않고 주소·우편번호·도시까지 맞을 때만 확정(순수 함수)
 ├─ kg_product.py                      # 명시된 근거로 지적·제품군 연결
 ├─ measure_mfds_modality_signal.py    # 식약처 허가정보 API의 제품군 판정 가능 비율 측정
 ├─ probe_datago.py                    # 공공데이터포털 식약처 API 응답 스키마 진단
@@ -813,7 +816,11 @@ grm-api-intake/
 │  ├─ migrations/139_rum_anomaly_filter.sql # 방문 통계 자동 접속 급증 거르기(제외일은 관리 화면·성장 일보에 원래 방문 수와 함께 한 줄로 남는다) — 제외일(≥200·28일 중앙값×8)·급증 경로(≥100·×20) 판정 보기 + `rum_*_clean` 보기 6개, 보고 함수 4개(077·089·135·087)를 _clean 에 연결. 분석·보고는 원본 `rum_*` 대신 `_clean` 을 읽는다. 수동 판정은 `rum_anomaly_overrides`
 │  ├─ migrations/188_rum_country_spike_filter.sql # 방문 통계 나라 단위 급증 거르기 — 한국 제외, 나라 하루 ≥20·평소 중앙값×10·직접 유입 동반이면 평소 값으로 깎고 직접·데스크톱·일 합계에서 같은 양 차감. 판정 내역 `rum_anomaly_countries`(cut·watch), 요약 `capped_countries`
 │  ├─ migrations/217_wl_fei_recipient_rule.sql # 경고서한 지적의 시설번호(FEI) 읽기 규칙 — 회신 안내·첫 문장의 여러 꼴을 읽고, 번호가 둘 이상·웹사이트 검토·FDA 자료와 이름이나 나라가 어긋나는 편지는 비워 까닭을 남긴다(`grm_wl_fei_plan`). 매일 연결이 본문이 바뀐 편지도 다시 본다(**미적용**, 대표 승인 뒤). 시험 `tests/test_wl_fei_recipient_rule_217.py`·`tests/sql/wl_fei_recipient_rule.sql`
+│  ├─ migrations/219_firm_site_link.sql # 같은 공장의 다른 기관 기록 표와 읽기 함수 firm_site_records(FEI 목록) — 업체 화면이 식약처 실사 등을 같은 이력에 놓는다
+│  ├─ migrations/220_wl_fei_inspection_statement.sql # 경고서한 첫 문장(공장·FEI·실사일) 162통 — 빠진 483 연결과 빈 FEI 를 FDA 실사 자료와 맞을 때만 되찾는다
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
+│  ├─ migrations/222_mfds_permit_store.sql # 식약처 허가 품목 표(품목코드 1줄, 코드 없는 성분 배열 포함)·성분 코드 사전(같은 물질 여러 코드 = group_key)·바뀐 칸 이력(한국 날짜)·이어하기 지점. 표는 service_role 만, 읽기는 authenticated jsonb 함수 4개(회사 찾기·회사 품목(키+번호, 총 건수·쪽)·품목 상세·성분 역검색). **미적용**. 시험 `tests/test_mfds_permit_store_222.py`
+│  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 메모(`member_note`)·제품별 답(`member_answer`) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
 │  ├─ migrations/160_funnel_inline_keys.sql # 구독 깔때기 허용 키 가산 — 본문 속 줄형 구독 칸 `inline_top_*`·`inline_mid_*`·`inline_end_*`(view/submit)(060·071·076 CHECK·RPC, 084·087 은 제출 키만). 기존 키·인자·반환 형태 무변경
@@ -968,6 +975,7 @@ grm-api-intake/
    ├─ grm-country-names-sql-check.yml  # [나라 이름표] 057 위에 215 를 격리 PostgreSQL 에서 실행(함수 번호·권한·표 재작성·잠금·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-rum-excess-sql-check.yml     # [방문 통계] 188 상태 위에 216 을 격리 PostgreSQL 에서 실행(겹침·합계 일치·권한·되돌리기) — PR 경로 필터, 비밀값·운영 DB 없음
    ├─ grm-search-term-sql-check.yml      # [검색어 모으기] 212 를 격리 PostgreSQL 에서 실행(거르기·상한·권한·보관·되돌리기) — PR 경로 필터, 비밀값 없음
+   ├─ grm-member-items-sql-check.yml     # [회원 자료] 221 을 격리 PostgreSQL 에 얹고 다른 회원·비로그인으로 접근해 본다 — PR 경로 필터, 비밀값 없음
    ├─ grm-web-deploy.yml, grm-web-publish.yml, grm-delta-bridge.yml, grm-publish-watchdog.yml, grm-schedule-catchup.yml, grm-schedule-failure-issue.yml
    ├─ grm-newsletter-send.yml, grm-watchlist-notify.yml, grm-admin-backend-deploy.yml
    ├─ grm-brief-audit.yml, grm-reconciliation.yml, grm-supabase-keepalive.yml
@@ -978,6 +986,7 @@ grm-api-intake/
    ├─ grm-eu-ncr-backfill.yml            # [FIND-1] EU GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mhra-ncr-backfill.yml          # [FIND-1] MHRA GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mfds-gmp-cert-monthly.yml     # 식약처 GMP 적합판정서 월간 스냅샷(매달 2일 03:40 KST·dispatch mode probe|dry-run|apply)
+   ├─ grm-mfds-permit-sync.yml         # 식약처 허가 자료 받기(기본 꺼짐 vars.ENABLE_MFDS_PERMIT_SYNC — 매일 18:37 KST delta·매달 3일 19:37 KST full 대조, dispatch survey|delta|full|firm·기본 저장 안 함, mfds-backfill 줄)
    ├─ grm-mfds-backfill.yml              # [FIND-1] MFDS data.go.kr 과거분 딥백필(workflow_dispatch·source 선택·dry_run 기본 true·max_pages 상향)
    ├─ grm-mfds-recall-sweep.yml          # [FIND-1] 식약처 회수 주간 전체 훑기(수 14:07 KST) — 원천 전체에서 정본에 없는 document_id 만 넘긴다(collect_mfds_backfill --only-missing). 쓰기는 변수 GRM_MFDS_RECALL_SWEEP_APPLY='true' 일 때만, intake_queue 무접촉(브리프 후보 아님)
    ├─ grm-mfds-admin-violation-refill.yml # 식약처 행정처분 위반내용 번호 지정 재채움(workflow_dispatch·apply 기본 false·KR egress·mfds-backfill 그룹)

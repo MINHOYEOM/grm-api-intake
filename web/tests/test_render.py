@@ -19593,6 +19593,18 @@ class WebEnGlossaryTest(unittest.TestCase):
                 and not re.match(r"의약품 (제조 및 품질관리에 관한 규정|등의 안전에 관한 규칙)", p)]
         self.assertEqual(left, [])
 
+    def test_ich_sources_carry_the_copyright_line(self):
+        """ICH 는 저작권 표시와 번역 사실 표시를 조건으로 이용을 허락한다 — ICH 가 든 출처에만 붙인다."""
+        f = render._glossary_source_credit
+        for src in ("ICH Q9(R1), Glossary", "「규정」 [별표 13] 용어 (ICH Q8(R2) Glossary)"):
+            self.assertEqual((f(src, "ko"), f(src, "en")), ("© ICH · 국문은 GRM 번역", "© ICH"))
+        for src in ("EU GMP Annex 15, §12 Glossary", "WHO TRS 1044, LICHEN"):
+            self.assertEqual((f(src, "ko"), f(src, "en")), ("", ""))
+        for t in self.terms:
+            html = (self.dir / t["id"] / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count('<span class="gt-src-c">© ICH</span>'),
+                             int(bool(f(t["definition_source"], "en"))), t["id"])
+
     def test_every_term_has_english_definition(self):
         """빠짐이 있으면 그 페이지만 한국어가 된다 — 부분 영어를 만들지 않는다."""
         self.assertGreater(len(self.terms), 200)
@@ -21353,6 +21365,8 @@ class WebGlossarySaveTest(unittest.TestCase):
             para = html[line:html.index("</p>", line)]
             self.assertIn(str(_esc(t["definition_source"])), para,
                           f'출처 줄의 값이 정본과 다르다: {t["id"]}')
+            self.assertEqual("© ICH · 국문은 GRM 번역" in para,
+                             bool(render._glossary_source_credit(t["definition_source"], "ko")), t["id"])
 
     # ── ⑦ 런타임 층 얕은 가드(정적 검사가 원리적으로 못 보는 자리) ───────────
     def test_reactions_js_wires_the_pending_save_and_the_terms_list(self):

@@ -7,6 +7,7 @@ name: GRM MFDS Row Split
 #   · mode=rollback — 옛 줄을 다시 보이고 새 줄을 숨긴다(지우지 않음). main 에서 띄운 실행만.
 # 권하는 순서: preview → 문서 1건 apply → rollback → 다시 apply → 나머지 → GRM Findings Docs 갱신.
 #   · table=restore — 가린 글이 섞여 숨긴 실사 줄은 그대로 두고, 막대 밖에 보이는 지적만 새 줄로 넣는다(backfill_mfds_masked_restore.py).
+#   · table=names — 위반 내용 자리에 처분 이름이 실린 행정처분 8줄을 숨긴다(backfill_mfds_admin_name_hide.py · 넣는 글 없음).
 # 트리거는 workflow_dispatch 뿐이다. 입력은 env 로만 받는다(셸 본문 직접 삽입 금지).
 
 on:
@@ -18,12 +19,12 @@ on:
         options: [preview, apply, rollback]
         default: preview
       table:
-        description: 'split(기본) = 뭉친 글 나누기 · restore = 가린 글이 섞여 숨긴 실사에서 보이는 지적만 넣기'
+        description: 'split(기본) = 뭉친 글 나누기 · restore = 가린 글이 섞여 숨긴 실사에서 보이는 지적만 넣기 · names = 처분 이름만 실린 줄 숨기기'
         type: choice
-        options: [split, restore]
+        options: [split, restore, names]
         default: split
       doc_ids:
-        description: '선택(split 만): 문서 id 목록(쉼표). 비우면 표의 나눌 문서 전부.'
+        description: '선택(split·names 만): 문서 id 목록(쉼표). 비우면 표의 나눌 문서 전부.'
         type: string
         default: ''
 
@@ -77,6 +78,10 @@ jobs:
           if [ "${IN_TABLE}" = "restore" ]; then
             if [ -n "${IN_DOC_IDS}" ]; then echo "::error::restore 는 문서 목록을 받지 않는다."; exit 1; fi
             python backfill_mfds_masked_restore.py "--mode=${IN_MODE}" --report-path mfds_row_split_report.json
+            exit $?
+          fi
+          if [ "${IN_TABLE}" = "names" ]; then
+            python backfill_mfds_admin_name_hide.py "--mode=${IN_MODE}" "--doc-ids=${IN_DOC_IDS}" --report-path mfds_row_split_report.json
             exit $?
           fi
           python backfill_mfds_row_split.py "--mode=${IN_MODE}" "--doc-ids=${IN_DOC_IDS}" --report-path mfds_row_split_report.json

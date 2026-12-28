@@ -605,6 +605,7 @@ grm-api-intake/
 ├─ backfill_eu_ncr_additional_plan.py # EU NCR ncr_additional(후속 설명) 소급 계획(같은 계획 스키마·기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
 ├─ ncr_deficiencies.py            # EU·MHRA 부적합 문서에서 기관이 적은 결함 개수와 번호로 나눈 결함 자리(순수 함수 — 개수와 줄 수가 맞을 때만 나누고 아니면 통째 1건) + 화면용 칸
 ├─ backfill_ncr_split.py          # 한 줄로 담긴 부적합 문서를 결함별 줄로(docs/specs/ncr_split_1225.json 만 · preview 기본 · apply/rollback 모두 지우지 않고 숨김)
+├─ backfill_mfds_admin_name_hide.py # 위반 내용 자리에 처분 이름이 실린 행정처분 줄 숨기기(docs/specs/mfds_admin_name_hide_1229.json 만 · preview 기본 · 옳은 줄이 공개일 때만 · rollback)
 ├─ backfill_mfds_masked_restore.py # 가린 글이 섞여 숨긴 식약처 실사 줄은 그대로 두고 막대 밖에 보이는 지적만 새 줄로(docs/specs/mfds_masked_restore_1228.json 만 · preview 기본 · 숨긴 줄이 하나라도 공개면 멈춤 · rollback)
 ├─ backfill_mfds_row_split.py     # 여러 지적이 한 줄에 뭉친 식약처 실사·행정처분을 지적별 줄로(docs/specs/mfds_row_split_1228.json 만 · preview 기본 · 새 줄이 모두 공개된 뒤에만 옛 줄을 숨김 · rollback)
 ├─ refill_mfds_gmp_findings.py    # 다시 읽은 식약처 실사 표에서 빠졌던 지적만 저장된 문서에 넣는다(글이 같은 줄은 번호·국문·상태 그대로, 새 줄은 옛 순번 다음 번호를 원문 줄 `ordinal` 에 적음 · 뭉친 글은 내용이 새 줄에 다 있을 때만 숨김 · 승인받은 묶음 docs/specs/mfds_gmp_refill_1228.json 과 다르면 쓰지 않음 · preview 기본 · rollback)
@@ -950,6 +951,7 @@ grm-api-intake/
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_masked_restore_1228.json         # 가린 글이 섞여 숨긴 실사 1문서에서 막대 밖에 보이는 지적 11줄 — backfill_mfds_masked_restore 가 읽음
 │  ├─ specs/mfds_row_split_1228.json              # 식약처 실사 1행·행정처분 70행을 나눈 새 줄(번호·분류·조항·국문) — backfill_mfds_row_split 이 읽음
+│  ├─ specs/mfds_admin_name_hide_1229.json        # 처분 이름만 실린 행정처분 8줄과 같은 문서의 옳은 줄 — backfill_mfds_admin_name_hide 가 읽음
 │  ├─ specs/mfds_gmp_refill_1228.json             # 다시 채우기 승인 묶음: 문서별로 넣을 지적·숨길 뭉친 글의 번호, 글을 바꿀 지적의 새 글 md5 — refill_mfds_gmp_findings 가 대조
 │  ├─ specs/mfds_gmp_refill_text_1228.json        # 쪽이 갈려 끊긴 지적 3건의 이어진 글·국문(번역 outbox 와 같은 모양) — 승인 뒤 translations/outbox/ 로 옮겨 적용
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선

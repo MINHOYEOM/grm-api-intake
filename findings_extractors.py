@@ -1186,6 +1186,11 @@ def _from_mfds_gmp_table(
     return out
 
 
+# collect_mfds_admin_action._body 가 위반내용 뒤에 붙이는 줄의 이름.
+_ADMIN_BODY_LABEL_RE = re.compile(
+    r"(?:처분명|적용법령|최종처분일자|공개종료일자|업체주소|업체번호|사업자등록번호|품목기준코드)\s*:")
+
+
 def _from_mfds_admin_action(
     raw_signal: dict[str, Any],
     raw: dict[str, Any],
@@ -1208,8 +1213,10 @@ def _from_mfds_admin_action(
     # 첫 줄만 취할 때는 개행이 살아있는 원본에서 잘라야 한다 -- _compact() 는 개행도
     # 공백 하나로 접어버려 "첫 줄" 경계 자체가 사라진다(admin_body_full 은 위반상세/
     # 처분명/적용법령이 개행으로 구분된 다단락 텍스트, collect_mfds_admin_action._body).
+    # [2026-12-29] 위반내용이 비면 첫 줄이 '처분명: …'이다. 처분 이름은 지적이 아니므로 내지 않는다 — 위반내용이
+    # 채워지면(raw_update·recollect_mfds_admin_violation) 그때 지적이 나온다.
     finding_text = expose_cont or _compact(admin_body_full_raw.split("\n", 1)[0])
-    if not finding_text:
+    if not finding_text or (not expose_cont and _ADMIN_BODY_LABEL_RE.match(finding_text)):
         return []
 
     bef_apply_law = _compact(raw.get("BEF_APPLY_LAW"))

@@ -58,6 +58,7 @@ select public.t_483('d1', 'Pliva Demo c/o Parent', 'pliva demo c/o parent', '310
 select public.t_insp(41, 'PLIVA Local d.o.o.', 'pliva local', '3100000004', '2020-11-27', 'VAI', 'HR');
 -- 원문 번호가 틀린 것으로 확인한 문서.
 select public.t_483('rawsig-8867b417bdd44afb3eea0171', 'Wrong Number', 'wrong number', '3100000005', '2016-12-23');
+select public.t_483('rawsig-a63800a99116c97a768b093e', 'Wrong Number Two', 'wrong number two', '3100000005', '2015-07-28');
 select public.t_insp(51, 'Right Plant', 'right plant', '3100000005', '2024-11-15', 'OAI');
 
 \ir ../../web/migrations/202_firm_event_timeline.sql
@@ -77,7 +78,7 @@ do $$ begin
   assert public.t_list('demo pharma') = '11* 12*', 'spelling: ' || public.t_list('demo pharma');
   assert public.t_list('old owner') = '21 22*', 'owner: ' || public.t_list('old owner');
   assert public.t_list('new owner') = '21* 22 23', 'new owner: ' || public.t_list('new owner');
-  assert public.t_list('univ lab') = '' and public.t_list('wrong number') = '', 'wrong fei stays out';
+  assert public.t_list('univ lab') = '' and public.t_list('wrong number') = '' and public.t_list('wrong number two') = '', 'wrong fei stays out';
   assert public.t_list('pliva demo c/o parent') = '41*', 'country label differs, same first word';
   assert public.firm_event_timeline('demo pharma') -> 'names' = '["Demo Pharma Co."]', 'names';
   -- 다른 이름의 483 은 종전대로 싣지 않는다.

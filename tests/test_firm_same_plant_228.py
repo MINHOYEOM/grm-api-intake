@@ -37,7 +37,11 @@ SAME = [("Samchundang Pharma Co., Ltd.", "Samchundang Pharm Co., Ltd."), ("Dr. R
 OTHER = [("Baxter Oncology GmbH", "Simtra Deutschland GmbH"), ("Pfizer, Inc.", "King Pharmaceuticals LLC"),
          ("Aurobindo Pharma Ltd. Unit 8", "Apitoria Pharma Private Limited"), ("Suven Life Sciences Ltd.", "Cohance Lifesciences Limited"),
          ("Mylan Pharmaceuticals Inc.", "Viatris Inc."), ("Pharma Labs Inc.", "Pharmaceutical Laboratories LLC"),
-         ("First Cah Co., Ltd.", "FirstCham Co., Ltd.")]
+         ("First Cah Co., Ltd.", "FirstCham Co., Ltd."),
+         # 같은 공장으로 보이지만 같은 회사인지 근거를 못 찾은 세 곳 — 이름을 꼭 적는다.
+         ("Ambient Healthcare of Central Florida", "Avenue Pharmacy"),
+         ("Compounded Solutions in Pharmacy LLC", "Reliant Compounded Solutions Monroe LLC"),
+         ("Jacobus Pharmaceutical Company, Inc.", "Everest Life Sciences LLC")]
 
 
 def _insp(n, at, verdict, name, other):
@@ -148,6 +152,13 @@ class MigrationTest(unittest.TestCase):
         lost = [l[2:].strip() for l in difflib.ndiff(old.splitlines(), new.splitlines()) if l.startswith("- ")]
         self.assertEqual(lost, ["and e.firm_key in (select firm_key from ekeys)"])
         self.assertEqual(self.body("rollback/228_firm_event_same_plant_down.sql"), old)
+
+    def test_documents_with_a_wrong_number_stay_out(self):
+        sql = (MIG / "228_firm_event_same_plant.sql").read_text(encoding="utf-8")
+        listed = re.search(r"a\.source_ref not in \(([^)]*)\)", sql).group(1)
+        self.assertEqual(set(re.findall(r"'([^']+)'", listed)),
+                         {"rawsig-8867b417bdd44afb3eea0171", "rawsig-a63800a99116c97a768b093e"})
+        self.assertRegex(sql, r"i\.country_key <> a\.country_key\s+and split_part")
 
     def test_no_alias_or_data_change(self):
         sql = re.sub(r"--[^\n]*", "", (MIG / "228_firm_event_same_plant.sql").read_text(encoding="utf-8")).lower()

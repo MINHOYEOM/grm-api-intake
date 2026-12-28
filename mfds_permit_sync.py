@@ -15,6 +15,10 @@
   delta   --since ~ --until(기본: 지난 성공 끝날-3일 ~ 오늘) 변경분. 첫 delta 는 첫 full 을 시작한 날의 3일 전부터.
   firm    --entp-name 한 회사.
   survey  저장 없이 전체를 받아 길이·날짜·코드 형식·중복·업체 수·카보머류 코드를 센다(--out 에 결과, 로그엔 숫자만).
+  signals 회원 시그널 정본(web/data/mfds_reevaluation_notices.json·mfds_member_signal_ingredients.json)을
+          224 mfds_member_signal_load 로 넣는다. 식약처에 묻지 않는다. 기본은 미리보기(넣을 시그널 id·대상 줄 수·지문).
+          --apply 면 넣고 표에서 다시 센 줄 수·지문을 정본과 견줘 한 줄로 찍는다(회원 표는 읽지 않는다).
+          정본에 없는 시그널이 표에 있거나 대상 줄이 줄면 DB 함수가 아무것도 바꾸지 않고 멈춘다. 두 번 돌려도 같다.
 기본은 받기만(dry-run) — 저장은 --apply 와 SUPABASE_URL·SUPABASE_SERVICE_ROLE_KEY 가 있을 때만(survey 는 저장 불가).
 
 조용히 빠지지 않게(실패면 이어하기 지점·성공 기록을 옮기지 않는다):
@@ -282,7 +286,8 @@ class Store:
         return int(self.rpc("mfds_permit_seen_since", {"p_since": since}) or 0)
 
     def save(self, rows: list[dict[str, Any]], *, record_new: bool, today: str) -> dict[str, Any]:
-        tot: dict[str, Any] = {"new": 0, "changed": 0, "same": 0, "codes": 0, "n_failed": 0, "failed": []}
+        tot: dict[str, Any] = {"new": 0, "changed": 0, "same": 0, "codes": 0, "n_failed": 0, "failed": [],
+                               "failed_why": []}
         codes = code_rows(rows)
         for i in range(0, len(codes), RPC_BATCH * 4):
             tot["codes"] += int(self.rpc("mfds_ingredient_code_upsert",
@@ -293,6 +298,7 @@ class Store:
             for k in ("new", "changed", "same", "n_failed"):
                 tot[k] += int(got.get(k, 0))
             tot["failed"] = (tot["failed"] + list(got.get("failed") or []))[:50]
+            tot["failed_why"] = (tot["failed_why"] + list(got.get("failed_why") or []))[:50]
         return tot
 
 
@@ -300,6 +306,16 @@ def _add_saved(acc: dict[str, Any], got: dict[str, Any]) -> None:
     for k in ("new", "changed", "same", "codes", "n_failed"):
         acc[k] = acc.get(k, 0) + int(got.get(k, 0))
     acc["failed"] = (acc.get("failed", []) + list(got.get("failed") or []))[:50]
+    acc["failed_why"] = (acc.get("failed_why", []) + list(got.get("failed_why") or []))[:50]
+
+
+def _reeval_watch() -> dict[str, str]:
+    """재평가 공고 대상 품목코드(web/data/mfds_reevaluation_notices.json). 파일이 없으면 빈 값."""
+    try:
+        import mfds_reeval
+        return mfds_reeval.watch_codes(mfds_reeval.load())
+    except (ImportError, OSError, ValueError, KeyError):
+        return {}
 
 
 class Survey:
@@ -308,7 +324,10 @@ class Survey:
     LEN_FIELDS = ("item_name", "entp_name", "main_ingr_raw", "ingr_raw", "material_raw", "change_history_raw",
                   "storage_method", "pack_unit", "cnsgn_manuf")
 
-    def __init__(self) -> None:
+    def __init__(self, watch: dict[str, str] | None = None) -> None:
+        # watch: 품목코드 → 공고 id(재평가 공고 대상). 허가 전체 자료에 있는지·상태별로 센다.
+        self.watch = watch or {}
+        self.watch_seen: dict[str, str] = {}             # 품목코드 → cancel_name
         self.received = 0
         self.dropped = 0
         self.seqs: dict[str, int] = {}
@@ -331,6 +350,8 @@ class Survey:
                 self.dropped += 1
                 continue
             self.seqs[row["item_seq"]] = self.seqs.get(row["item_seq"], 0) + 1
+            if row["item_seq"] in self.watch:
+                self.watch_seen[row["item_seq"]] = row.get("cancel_name") or "(빈 값)"
             for f in self.LEN_FIELDS:
                 n = len(row.get(f) or "")
                 self.max_len[f] = max(self.max_len[f], n)
@@ -389,7 +410,21 @@ class Survey:
             "max_len": self.max_len, "over_len": self.over, "bad_date": self.bad_date,
             "ingredient_pieces": self.pieces, "status": self.status,
             "carbomer_codes": len([c for c in self.carbomer if c != "(코드 없음)"]),
+            "watch": self._watch_numbers(),
         }
+
+    def _watch_numbers(self) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for seq, nid in self.watch.items():
+            w = out.setdefault(nid, {"targets": 0, "found": 0, "missing": 0, "status": {}})
+            w["targets"] += 1
+            st = self.watch_seen.get(seq)
+            if st is None:
+                w["missing"] += 1
+            else:
+                w["found"] += 1
+                w["status"][st] = w["status"].get(st, 0) + 1
+        return out
 
     def report(self) -> dict[str, Any]:
         """--out 파일용: 숫자 + 예시(공개 업체명·성분명). 사업자번호는 애초에 읽지 않는다."""
@@ -404,6 +439,8 @@ class Survey:
             "examples_entp_no_on_multi_keys": [sorted(v) for v in self.no_keys.values() if len(v) >= 2][:30],
             "dup_item_seq_examples": [s for s, n in self.seqs.items() if n > 1][:30],
             "carbomer": {k: v for k, v in sorted(self.carbomer.items())},
+            "watch_missing": sorted(s for s in self.watch if s not in self.watch_seen),
+            "watch_not_active": sorted(s for s, st in self.watch_seen.items() if st != "정상"),
         }
 
 
@@ -421,6 +458,12 @@ def summarize(rows: list[dict[str, Any]], window: tuple[str, str] | None = None)
         s["change_date_in_window"] = sum(1 for r in rows if r.get("change_date") and lo <= r["change_date"] <= hi)
         s["change_date_out_of_window"] = s["rows"] - s["change_date_in_window"]
     return s
+
+
+def _failed_list(saved: dict[str, Any]) -> list[dict[str, Any]]:
+    """저장 실패 줄: 품목코드와 까닭(SQLSTATE·제약·칸 이름). 222 가 까닭을 주지 않던 판이면 품목코드만."""
+    why = {w.get("item_seq"): w for w in saved.get("failed_why") or []}
+    return [dict(why.get(s) or {"item_seq": s}) for s in saved.get("failed") or []][:50]
 
 
 def _now() -> str:
@@ -463,9 +506,10 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
 
     rows_kept: list[dict[str, Any]] = []
     seen: set[str] = set()
-    saved: dict[str, Any] = {"new": 0, "changed": 0, "same": 0, "codes": 0, "n_failed": 0, "failed": []}
+    saved: dict[str, Any] = {"new": 0, "changed": 0, "same": 0, "codes": 0, "n_failed": 0, "failed": [],
+                             "failed_why": []}
     dropped = 0
-    survey = Survey() if args.mode == "survey" else None
+    survey = Survey(_reeval_watch()) if args.mode == "survey" else None
 
     def on_page(page: int, items: list[dict], total: int) -> None:
         nonlocal dropped
@@ -535,14 +579,16 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
         if out["ok"]:
             st = dict(st, last_ok={"since": window[0], "until": window[1], "rows": res["received"],
                                    "total": res["total"], "at": _now()})
-        st["last_run"] = {"ok": out["ok"], "error": out.get("error", "")[:200], "at": _now()}
+        st["last_run"] = {"ok": out["ok"], "error": out.get("error", "")[:200], "at": _now(),
+                          **({"failed": _failed_list(saved)} if saved["n_failed"] else {})}
         store.set_state("delta", st)
     elif args.mode == "full" and res["complete"]:
         # 다 받았으면(성공이든 대조 실패든) 다음 판은 1쪽부터 새로.
         missed = None if args.no_record_new else saved["new"] + saved["changed"]
         result = {"ok": out["ok"], "started_on": started_on, "finished_at": _now(), "total": res["total"],
                   "distinct": out.get("distinct_item_seq"), "total_drift": res["total_drift"],
-                  "missed_by_delta": missed, "error": out.get("error", "")[:200]}
+                  "missed_by_delta": missed, "error": out.get("error", "")[:200],
+                  **({"failed": _failed_list(saved)} if saved["n_failed"] else {})}
         st = {k: v for k, v in full_state.items() if k not in ("next_page", "started_on")}
         st.update(next_page=1, started_on=None, last_run=result)
         if out["ok"]:
@@ -557,11 +603,43 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
     return out
 
 
+def _short_id(sid: str) -> str:
+    return sid.rsplit(":", 1)[-1]
+
+
+def run_signals(store: Store | None) -> dict[str, Any]:
+    """정본 → 224 시그널 표. 출력에는 시그널 id·줄 수·지문만(업체·제품 이름은 싣지 않는다)."""
+    import mfds_reeval as rv
+    p = rv.payload()
+    want = {e["signal"]["id"]: (len(e["targets"]), e["signal"]["fingerprint"]) for e in p}
+    rows = " ".join(f"{_short_id(i)}={n}" for i, (n, _) in sorted(want.items()))
+    out: dict[str, Any] = {"mode": "signals", "apply": bool(store), "signals": len(want),
+                           "rows": sum(n for n, _ in want.values())}
+    if not store:
+        out["ok"] = True
+        out["line"] = f"미리보기 시그널 {len(want)} · {rows}"
+        return out
+    try:
+        got = store.rpc("mfds_member_signal_load", {"p_signals": p}) or {}
+    except RuntimeError as e:
+        out.update(ok=False, error=str(e)[:300], line=f"멈춤(바꾼 것 없음) · {str(e)[:160]}")
+        return out
+    back = {r["id"]: (int(r["rows"]), r.get("fingerprint"), r.get("computed")) for r in got.get("signals") or []}
+    bad = sorted({i for i, (n, fp) in want.items() if back.get(i) != (n, fp, fp)} | (set(back) - set(want)))
+    out.update(ok=not bad, mismatch=[_short_id(i) for i in bad],
+               targets_changed=int(got.get("targets_changed") or 0), targets_same=int(got.get("targets_same") or 0))
+    ok_n = len(want) - len([i for i in bad if i in want])
+    out["line"] = (f"{'일치' if not bad else '불일치'} {ok_n}/{len(want)} · {rows} · "
+                   f"대상 바뀜 {out['targets_changed']} 같음 {out['targets_same']}"
+                   + (f" · 다른 것 {' '.join(out['mismatch'])}" if bad else ""))
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--mode", choices=("full", "delta", "firm", "survey"), required=True)
+    ap.add_argument("--mode", choices=("full", "delta", "firm", "survey", "signals"), required=True)
     ap.add_argument("--entp-name", default="")
     ap.add_argument("--since", default="")
     ap.add_argument("--until", default="")
@@ -583,7 +661,11 @@ def main(argv: list[str] | None = None) -> int:
         if not cred:
             raise SystemExit("--apply 인데 SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY 없음")
         store = Store(*cred)
-    res = run(args, store=store)
+    if args.mode == "signals":
+        res = run_signals(store)
+        print(res["line"], file=sys.stderr)
+    else:
+        res = run(args, store=store)
     report = res.pop("_report", None)
     # 로그(표준 출력)에는 숫자만 — 업체명·성분명 예시는 --out 파일에만.
     print(json.dumps(res, ensure_ascii=False, indent=1))

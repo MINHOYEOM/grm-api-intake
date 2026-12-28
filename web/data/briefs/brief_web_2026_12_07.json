@@ -5849,7 +5849,7 @@
    "type_tag": "483",
    "headline_target": "Ultragenyx Pharmaceutical Inc.",
    "title_issue": "마스터 제조기록서 오류·천장 잔류물",
-   "summary": "FDA가 원료의약품 제조소 Ultragenyx Pharmaceutical Inc.에 Form 483(관찰사항 4건)을 발행했다. 마스터 제조기록서 검토 미흡과 제조 공간 청소 미흡 등을 지적했다.",
+   "summary": "FDA가 원료의약품 제조소 Ultragenyx Pharmaceutical Inc.에 Form 483(관찰사항 5건)을 발행했다. 마스터 제조기록서 검토 미흡과 제조 공간 청소 미흡 등을 지적했다.",
    "facts": [
     {
      "label": "발행일",
@@ -5887,7 +5887,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 4,
+    "count": 5,
     "observations": [
      {
       "number": "1",
@@ -5913,9 +5913,16 @@
      {
       "number": "4",
       "deficiency": "is not representative of and manufacturing processe or products.",
-      "detail": "Your for bioburden follows which states to However, your operational procedure titled states to OBSERAVTION 5 Written production and process control procedures are not followed in the execution of production and process control functions. Specifically, on April 7, 2026, during the a manufacturing operator The manufacturing operator proceeded to conduct the desniteinstructions providedin n controlled/classified areas. sole \\A 9 uf yi",
+      "detail": "Your for bioburden follows which states to However, your operational procedure titled states to",
       "deficiency_ko": "[가림]은 [가림] 및 제조 공정 또는 제품을 대표하지 않는다.",
-      "detail_ko": "회사의 생물부하 [가림]은 [가림]를 따르며 이 문서는 [가림]라고 정한다. 그러나 회사의 운영 절차 [가림]은 [가림]라고 정한다. 같은 블록에 다음 관찰 5의 표제가 이어 붙어 있다. 관찰 5. 서면 생산·공정 관리 절차를 생산·공정 관리 기능 수행 시 따르지 않았다. 구체적으로, 2026-04-07 [가림] 중 제조 작업자가 [가림]. 제조 작업자는 [가림] 지시가 있었는데도 통제·분류 구역에서 [가림] 작업을 진행했다."
+      "detail_ko": "회사의 생물부하 [가림]은 [가림]를 따르며 이 문서는 [가림]라고 정한다. 그러나 회사의 운영 절차 [가림]은 [가림]라고 정한다."
+     },
+     {
+      "number": "5",
+      "deficiency": "Written production and process control procedures are not followed in the execution of production and process control functions.",
+      "detail": "Specifically, on April 7, 2026, during the a manufacturing operator The manufacturing operator proceeded to conduct the desniteinstructions providedin n controlled/classified areas.",
+      "deficiency_ko": "서면 생산·공정 관리 절차를 생산·공정 관리 기능 수행 시 따르지 않았다.",
+      "detail_ko": "구체적으로, 2026-04-07 [가림] 중 제조 작업자가 [가림]. 제조 작업자는 [가림] 지시가 있었는데도 통제·분류 구역에서 [가림] 작업을 진행했다."
      }
     ]
    },
@@ -5963,7 +5970,7 @@
    "hook_line": "청소 완료 상태로 제조 준비된 방 천장에서 미확인 잔류물 발견",
    "en": {
     "title_issue": "Master batch record errors, ceiling residue",
-    "summary": "FDA issued a Form 483 with 4 observations to drug substance manufacturer Ultragenyx Pharmaceutical Inc., citing inadequate review of master batch records and inadequate cleaning of manufacturing spaces.",
+    "summary": "FDA issued a Form 483 with 5 observations to drug substance manufacturer Ultragenyx Pharmaceutical Inc., citing inadequate review of master batch records and inadequate cleaning of manufacturing spaces.",
     "implication": "Deviation QE-006853 became a major deviation because it was considered a repeat deviation (Observation 1). Its corrective and preventive actions did not prevent later documentation errors in batch records (Observation 1). A master batch record was not aligned with the Manufacturing Process Control Document under change control QE-007097 (Observation 1). Some areas of the residue had a grainy texture (Observation 3).",
     "key_facts": [
      "Observation 1: master batch records are not adequately reviewed before approval, and operators identify errors while using them",
@@ -5982,7 +5989,7 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 4
+      "n": 5
      }
     ],
     "items": [
@@ -6009,6 +6016,12 @@
       "sev": "observation",
       "orig": "is not representative of and manufacturing processe or products.",
       "text": "[가림]은 [가림] 및 제조 공정 또는 제품을 대표하지 않는다."
+     },
+     {
+      "no": "5",
+      "sev": "observation",
+      "orig": "Written production and process control procedures are not followed in the execution of production and process control functions.",
+      "text": "서면 생산·공정 관리 절차를 생산·공정 관리 기능 수행 시 따르지 않았다."
      }
     ],
     "actions": []

@@ -743,6 +743,7 @@ grm-api-intake/
 ├─ backfill_recall_detail.py           # 기존 발행 회수 카드에 결정론 상세 소급 병합
 ├─ collect_rum_referrer_paths.py       # RUM 유입 출처와 도착 경로 교차 집계
 ├─ db_backup_verify.py                # DB 덤프와 라이브의 표별 행 수 대조
+├─ db_restore_drill.py              # [되살리기 연습 2026-12-28] 백업을 임시 Postgres 에 되살려 행 수·연결·권한·화면 조회 대조. 운영 DB 쓰기 없음, 로그에 자료·열쇠 없음 (grm-db-restore-drill.yml)
 ├─ db_io_health.py                    # DB 디스크·WAL 보관 지연·체크포인트 sync 시간 30분 점검(174) + 메모리 85%·스왑 90% 동시 초과. 무거운 작업이 끝날 때마다 한 번 더 돈다
 ├─ db_size_health.py                  # DB 크기의 한도 도달 시점과 갑작스러운 증가 주간 점검
 ├─ deficiency_ko_apply.py              # PMDA·MHRA 지적 사례의 한국어 칸 반영
@@ -952,6 +953,8 @@ grm-api-intake/
    ├─ grm-en-search-demand-refresh.yml # [구글 개방 K1] 주 1회 화 10:41 KST — en_search_demand_refresh.py → 명단 바뀌면 PR(자동 머지 없음)
    ├─ grm-ci-shard-timings.yml       # CI 샤드 배분 기록 주간 갱신(토 14:05 KST) — 최근 성공 실행 실측 중앙값, 8% 이상 나아질 때만 PR·CI green 뒤 머지
    ├─ grm-monthly-topics.yml         # [월간 주제 모음] 주 1회 — monthly_topics_refresh.py → 변경 시 PR·골든 재동결·CI green 뒤 머지
+   ├─ grm-db-restore-drill.yml       # [되살리기 연습 2026-12-28] 수동 전용 — 지금 뜨거나(fresh) 저장된 암호화 백업(artifact)을 네트워크 없는 임시 DB 에 되살려 대조, 끝나면 삭제
+   ├─ grm-db-restore-drill-check.yml # [되살리기 연습] PR 검사 — 지어낸 백업을 일부러 깨뜨려 도구가 잡는지 확인
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST

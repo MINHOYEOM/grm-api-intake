@@ -3965,9 +3965,24 @@ def _load_firm_pairs(p: Path = FIRM_KO_EN_FILE) -> "list[dict[str, Any]]":
     return out
 
 
+FIRM_ALIASES_FILE = WEB_DIR / "data" / "firm_aliases.json"
+
+
+def _load_firm_aliases(p: Path = FIRM_ALIASES_FILE) -> "list[dict[str, Any]]":
+    """옛 이름·영문 이름·줄임말 → 자료에 적힌 이름(근거 주소가 있는 것만). `o` = 업체 칸에 옛 이름을 함께 적는다."""
+    if not p.exists():
+        return []
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("schema") != "grm-firm-aliases/v1":
+        raise ValueError(f"{p}: schema {d.get('schema')!r}")
+    return [{"k": r["k"], "q": r["q"], **({"o": 1} if r["kind"] in ("former", "merged") else {})}
+            for r in d.get("names") or [] if r.get("source")]
+
+
 def build_firm_names(documents: list[dict[str, Any]], firm_records: list[dict[str, Any]],
                      firm_ko: "list[dict[str, Any]] | None" = None,
-                     pairs: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+                     pairs: "list[dict[str, Any]] | None" = None,
+                     aliases: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
     """[2026-12-28] 통합 검색의 업체 이름표(assets/firm-names.json) — 공개 지적이 있는 업체 전부.
 
     lookup.json 에는 업체 페이지가 있는 업체(문서 2건 이상)의 대표 이름만 있어 나머지 업체는 이름으로 찾을 수
@@ -4006,7 +4021,7 @@ def build_firm_names(documents: list[dict[str, Any]], firm_records: list[dict[st
                     >= FIRM_COMMON_WORD_DOCS)
     return {"schema": "grm-firm-names/v1", "firms": firms, "common": common,
             "ko": [{"k": list(r["ko"]), "q": list(r["q"])} for r in firm_ko or [] if r.get("ko") and r.get("q")],
-            "pairs": list(pairs or [])}
+            "pairs": list(pairs or []), "alias": list(aliases or [])}
 
 
 # ── [용어사전 낱개] 검색 유입용 per-term 페이지의 SEO 파생(결정론 — 값 무변형 절단·조립) ──
@@ -12524,7 +12539,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 개인화·검색 결과 면이라 색인하지 않는다(noindex·sitemap 제외).
     _write(dist_assets / "firm-names.json", json.dumps(build_firm_names(
         (docs_data or {}).get("documents") or [], (docs_data or {}).get("firm_records") or [],
-        firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs()),
+        firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs(), aliases=_load_firm_aliases()),
         ensure_ascii=False, separators=(",", ":")) + "\n")
     written.append("assets/firm-names.json")
     _write(dist_assets / "search-words.json", json.dumps(

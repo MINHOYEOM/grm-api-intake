@@ -122,6 +122,21 @@ class TermSearchTests(unittest.TestCase):
         rows = ROWS + [("kr-x", "FDA", "2026-01-01", "한국 공장", "The plant in Korea.", [])]
         self.assertNotIn("1", self.head("Kolmar Korea", rows=rows))
 
+    def test_short_word_is_not_found_inside_other_words(self) -> None:
+        """'UDI' 가 audit 에 걸리지 않는다. 복수형과 한글이 붙은 꼴은 찾는다."""
+        rows = [("aud", "FDA", "2026-01-03", "감사추적이 없다.", "No audit trail.", []),
+                ("capas", "FDA", "2026-01-02", "시정조치가 늦었다.", "CAPAs were late.", []),
+                ("oosko", "MFDS", "2026-01-01", "OOS결과를 조사할 것.", "OOS결과를 조사할 것.", [])]
+        r = self.go("UDI", rows=rows)
+        self.assertEqual(r["end"]["hits"], 0)
+        self.assertNotIn("findings_search", r["calls"])
+        self.assertEqual([self.head(q, rows=rows) for q in ("CAPA", "OOS")], ["지적 문장 1건"] * 2)
+
+    def test_other_name_of_a_glossary_term_shows_its_card(self) -> None:
+        lk = {**LOOKUP, "terms": LOOKUP["terms"] + [{"id": "qrm", "n": "품질위험관리", "s": "", "m": "quality risk management (qrm)",
+                                                     "e": "", "q": "", "c": 1, "r": [], "g": []}]}
+        self.assertIn("품질위험관리", self.go("품질 리스크 관리", lookup=lk)["end"]["best"])
+
     def test_names_that_differ_by_one_letter_stay_apart(self) -> None:
         """'폴리에틸렌글리콜' 은 에틸렌글리콜이 아니다."""
         rows = [("peg", "FDA", "2026-01-02", "폴리에틸렌글리콜을 썼다.", "PEG was used.", []),

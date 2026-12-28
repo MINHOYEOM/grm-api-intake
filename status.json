@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T19:47:19Z",
+ "generated_at": "2026-12-28T19:54:38Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,33 +230,33 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52371963430,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-28T19:46:54Z",
-    "updatedAt": "2026-12-28T19:47:03Z",
+    "updatedAt": "2026-12-28T19:53:39Z",
     "headBranch": "claude/ops-alarm-band-1228",
     "displayTitle": "운영 센터: 멈춘 서비스만 빨간 띠, 나머지는 할 일로 + 로그인 점검",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52371963430"
    },
    {
     "databaseId": 52371929327,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-28T19:46:42Z",
-    "updatedAt": "2026-12-28T19:46:49Z",
+    "updatedAt": "2026-12-28T19:50:49Z",
     "headBranch": "claude/member-signal-own-recalls-229",
     "displayTitle": "229 회원 시그널: 직접 해당하는 회수·행정처분 + sources[].kinds",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52371929327"
    },
    {
     "databaseId": 52371870130,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T19:46:21Z",
-    "updatedAt": "2026-12-28T19:46:34Z",
+    "updatedAt": "2026-12-28T19:53:46Z",
     "headBranch": "main",
     "displayTitle": "재평가 자료 원문 대조 정정 7건(491·494·527·164·526호, 카보머 조건) (#2856)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52371870130"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52373140102,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T19:53:47Z",
+    "updatedAt": "2026-12-28T19:54:10Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52373140102"
+   },
+   {
     "databaseId": 52371887679,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52343476541"
-   },
-   {
-    "databaseId": 52335070723,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T16:17:57Z",
-    "updatedAt": "2026-12-28T16:18:20Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52335070723"
    }
   ],
   "grm-findings-translate-apply.yml": [

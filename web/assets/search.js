@@ -556,6 +556,8 @@
   // 업체 이름 오타. 돌려주는 값: { names, sure } — sure 면 그 업체의 글까지 보이고, 아니면 이름만 후보로 보인다.
   // 한 글자만 달라도 다른 회사인 일이 많다(동구제약·동국제약, Patheon·Pantheon): 한글은 앞이름이 네 글자부터,
   // 영문은 이름표에 한글로도 적힌 업체와 한 글자 다를 때만 sure 다. 나머지는 후보로만 둔다.
+  // one: 한글 후보가 하나뿐. 적합판정 목록까지 보고 친 이름의 업체가 정말 없을 때만 글까지 보인다(부르는 쪽).
+  var KO_END = /(?:제약공업|약품공업|바이오제약|제약|약품|화학|케미칼|신약|파마|팜)$/; /* i18n-ignore */
   function nearFirms(idx, lk, fn, q) {
     var raw = String(q || "").trim(), got = {}, names;
     if (!fn || !raw || IS_CHO.test(raw)) return null;
@@ -566,14 +568,15 @@
         var c = koKey(n);
         if (!/^[가-힣]+$/.test(c) || Math.abs(c.length - k.length) > 1 || got[c] || dist(kj, jamo(c), 1) !== 1) return; /* i18n-ignore */
         if (c.length !== k.length && k.length < 4) return;
-        got[c] = { n: show || n };
+        var core = c.replace(KO_END, "");
+        got[c] = { n: show || n, sure: core.length >= 4 || (core.length >= 2 && core !== c && k.indexOf(core) === 0) };
       };
       idx.forEach(function (f) { if (f.ko) look(f.n, bareFirm(f.n)); });
       (fn.ko || []).forEach(function (r) { r.k.forEach(function (n) { look(n); }); });
       (fn.alias || []).forEach(function (r) { r.k.forEach(function (n) { if (_HANGUL.test(n)) look(n); }); });
       names = Object.keys(got);
-      sure = names.length === 1;   // 하나뿐이면 무엇으로 찾았는지 밝히고 글까지. 적합판정만 있는 업체는 이미 앞에서 걸러진다.
-      return names.length && names.length <= 3 ? { names: names.map(function (c) { return got[c].n; }), sure: sure } : null;
+      sure = names.length === 1 && got[names[0]].sure;
+      return names.length && names.length <= 3 ? { names: names.map(function (c) { return got[c].n; }), sure: sure, one: names.length === 1 } : null;
     }
     var w = enWords(raw);
     if (!/^[a-z]{5,}$/.test(w)) return null;
@@ -947,7 +950,7 @@
   // lookup.json 에는 공개 문서가 있는 업체의 대표 이름만 있다. 적합판정만 있는 업체와 한글 이름으로만
   // 찾히는 업체(휴젤 → hugel)는 mfds_cert_firm_search(209)로 찾는다. 화면을 열 때 한 번만 부르고,
   // 늦거나 실패해도 나머지 결과는 기다리지 않는다('0건' 안내만 이 답을 본 뒤에 낸다).
-  var certHits = [];
+  var certHits = [], certDown = false;   // certDown: 묻지 못했다 — 빈 답과 다르다
   // 적합판정 목록의 이름은 한글이다: 'SK바이오사이언스'·'SK bioscience' → 에스케이바이오사이언스
   function certName(q) {
     if (_HANGUL.test(q)) return koKey(q);
@@ -962,8 +965,9 @@
       headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ p_q: certName(q || Q), p_limit: 20 })
     }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      return d && Array.isArray(d.items) ? d.items : [];
-    }).catch(function () { return []; });
+      certDown = !(d && Array.isArray(d.items));
+      return certDown ? [] : d.items;
+    }).catch(function () { certDown = true; return []; });
   }
   // lookup 의 업체에는 키 칸이 없고 찾는 말(m)의 마지막이 업체 키다("hugel, inc. | hugel").
   function hasFirmKey(f, key) {
@@ -1698,13 +1702,13 @@
       setBusy(true);
       Promise.all([termRows(plan.groups, plan), certFirms]).then(function (r) {
         if (r[0].length || r[1].length) { legacy(lk, ranked); return; }
-        var f = { list: [], one: false, near: true }, seen = {};
+        var f = { list: [], one: false, near: true }, seen = {}, sure = near.sure || (near.one && !certDown);
         near.names.forEach(function (n) {
           var x = readNames(firmIdx, lk, FN, n);
-          (x ? x.list : []).forEach(function (y) { if (!seen[y.n] && (near.sure || !x.one || y.rank === 0)) { seen[y.n] = 1; f.list.push(y); } });
+          (x ? x.list : []).forEach(function (y) { if (!seen[y.n] && (sure || !x.one || y.rank === 0)) { seen[y.n] = 1; f.list.push(y); } });
         });
         if (!f.list.length) { legacy(lk, ranked); return; }
-        if (near.sure) {
+        if (sure) {
           f.note = _t("‘{from}’ 결과가 없어 ‘{fixed}’(으)로 찾았습니다.", { from: Q, fixed: near.names[0] });
           renderFirms(f, lk); runFirms(f, lk); addCerts(f, lk);
           return;

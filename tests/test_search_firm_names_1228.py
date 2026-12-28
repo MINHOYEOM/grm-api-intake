@@ -157,6 +157,11 @@ class ScreenTests(unittest.TestCase):
         r = self.go("동마제약", words=words, cert={"items": [{"certs": 1, "firm_key": "동마제약(주)", "firm_name": "동마제약(주)"}]})["end"]
         self.assertIn("동마제약(주)", r["best"])
         self.assertNotIn("동아제약", r["best"] + r["note"])
+        # 적합판정 목록을 묻지 못했으면 진짜 업체일 수 있다 — 이름만 후보로 두고 글로 잇지 않는다.
+        for bad in ({"certStatus": 500}, {"cert": {"message": "x"}}):
+            r = self.go("동마제약", words=words, **bad)["end"]
+            self.assertEqual((r["hits"], r["kids"]), (0, 0), bad)
+            self.assertIn("고르십시오", r["note"])
 
     def test_former_name_opens_the_current_firm(self) -> None:
         r = self.go("엘지생명")["end"]

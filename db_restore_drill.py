@@ -110,6 +110,7 @@ def unpack(enc: Path, out: Path, key: str, passphrase: str = "", expected_fpr: s
         raise DrillError("개인키(DB_BACKUP_GPG_PRIVATE_KEY)가 없습니다 — 저장된 백업은 열 수 없습니다")
     # gpg-agent 소켓 경로는 길이 제한이 있어 짧은 임시 폴더를 쓴다. 끝나면 열쇠째 지운다.
     home = Path(tempfile.mkdtemp(prefix="gd"))
+    plain = out / "backup.tar.gz"
     env = {**{k: v for k, v in os.environ.items() if not k.startswith("DB_BACKUP_GPG")}, "GNUPGHOME": str(home)}
     try:
         home.chmod(0o700)
@@ -129,7 +130,6 @@ def unpack(enc: Path, out: Path, key: str, passphrase: str = "", expected_fpr: s
         if expected_fpr not in fprs:
             raise DrillError("개인키 지문이 백업을 잠근 열쇠와 다릅니다")
         out.mkdir(parents=True, exist_ok=True, mode=0o700)
-        plain = out / "backup.tar.gz"
         try:
             gpg("--yes", "--pinentry-mode", "loopback", "--passphrase-fd", "0", "--output", str(plain),
                 "--decrypt", str(enc), data=passphrase + "\n")
@@ -145,9 +145,8 @@ def unpack(enc: Path, out: Path, key: str, passphrase: str = "", expected_fpr: s
                         shutil.copyfileobj(src, dst)
         except (tarfile.TarError, KeyError, EOFError, OSError):
             raise DrillError("백업 묶음 안의 파일이 모자라거나 상했습니다") from None
-        finally:
-            plain.unlink(missing_ok=True)
     finally:
+        plain.unlink(missing_ok=True)   # 상한 백업은 풀리다 만 평문을 남긴다 — 실패해도 지운다
         subprocess.run(["gpgconf", "--kill", "all"], env=env, capture_output=True)
         shutil.rmtree(home, ignore_errors=True)
 

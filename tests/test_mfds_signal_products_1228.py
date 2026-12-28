@@ -262,14 +262,14 @@ class ToolTest(unittest.TestCase):
         return rec
 
     def main_saves(self, argv: list[str], rep: dict, intake: object = None, present: dict | None = None) -> list:
-        # 229 회원 화면의 '식약처 회수·행정처분' 확인 시각 — 쓰는 줄만 모은다
+        # 227 회원 화면의 '식약처 회수·행정처분' 확인 시각 — 쓰는 줄만 모은다
         saved: list[tuple[str, list[dict]]] = []
         ran: list[int] = []
 
         class Db:
             def __init__(self, *_a: object) -> None: ...
             def upsert(self, table: str, rows: list[dict]) -> None: saved.append((table, rows))
-            def present(self) -> dict: return present or {"223": True, "229": True}
+            def present(self) -> dict: return present or {"signal_product": True, "own_recalls": True}
 
         def run(*_a: object, **_k: object) -> dict:
             ran.append(1)
@@ -323,8 +323,8 @@ class ToolTest(unittest.TestCase):
                           (["--apply"], dict(self.OK, lookups_left=2)), (["--apply"], dict(self.OK, error="x"))):
             self.assertEqual(self.main_saves(argv, rep, self.intake()), [], argv)
 
-    def test_auto_does_nothing_without_223_or_229(self) -> None:
-        for present in ({"223": False, "229": False}, {"223": True, "229": False}):
+    def test_auto_does_nothing_without_223_or_227(self) -> None:
+        for present in ({"signal_product": False, "own_recalls": False}, {"signal_product": True, "own_recalls": False}):
             self.assertEqual(self.main_saves(["--apply", "--auto"], self.OK, self.intake(), present), [])
             self.assertEqual((self.last_ran, self.last_code), (False, 0))
 

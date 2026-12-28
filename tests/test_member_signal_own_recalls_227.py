@@ -1,4 +1,4 @@
-"""229 정적 검사 — 직접 해당하는 회수·처분과 sources[].kinds. 실행 검사는 tests/sql/member_signal_own_recalls.sql."""
+"""227 정적 검사 — 직접 해당하는 회수·처분과 sources[].kinds. 실행 검사는 tests/sql/member_signal_own_recalls.sql."""
 from __future__ import annotations
 
 import re
@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIG = ROOT / "web" / "migrations"
-UP = (MIG / "229_member_signal_own_recalls.sql").read_text(encoding="utf-8")
-DOWN = (MIG / "rollback" / "229_member_signal_own_recalls_down.sql").read_text(encoding="utf-8")
+UP = (MIG / "227_member_signal_own_recalls.sql").read_text(encoding="utf-8")
+DOWN = (MIG / "rollback" / "227_member_signal_own_recalls_down.sql").read_text(encoding="utf-8")
 M224 = (MIG / "224_member_signal_list.sql").read_text(encoding="utf-8")
 
 
@@ -17,7 +17,7 @@ def body(sql: str) -> str:
     return sql[a:sql.index("$$;", a) + 3]
 
 
-class Migration229(unittest.TestCase):
+class Migration227(unittest.TestCase):
     def test_rollback_is_224_body_verbatim(self) -> None:
         self.assertEqual(body(DOWN), body(M224))
 
@@ -69,10 +69,10 @@ class Migration229(unittest.TestCase):
     def test_https_only_url(self) -> None:
         self.assertIn("case when o.official_url ~ '^https://' then o.official_url end", body(UP))
 
-    def test_sql_check_runs_229(self) -> None:
+    def test_sql_check_runs_227(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "grm-member-signal-sql-check.yml").read_text(encoding="utf-8")
         self.assertIn("tests/sql/member_signal_own_recalls.sql", wf)
-        self.assertIn("web/migrations/229_member_signal_own_recalls.sql", wf)
+        self.assertIn("web/migrations/227_member_signal_own_recalls.sql", wf)
 
 
 class AutoLink(unittest.TestCase):

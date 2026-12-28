@@ -1,4 +1,4 @@
--- 229 회원 시그널: 직접 해당하는 회수·행정처분 + sources[].kinds (미적용, 대표 승인 뒤)
+-- 227 회원 시그널: 직접 해당하는 회수·행정처분 + sources[].kinds (미적용, 대표 승인 뒤)
 --
 -- 앞선 것: 221·222·223·224. 224 의 member_signal_list_for 를 같은 서명으로 바꿔 넣는다(권한은 224 그대로).
 -- 더하는 것
@@ -9,7 +9,7 @@
 --   - summary: 이미 공개된 국문 지적(findings.finding_text_ko, 공개 조건 그대로)을 그대로 잇는다. 공개된 글이 없는 원문은 싣지 않는다.
 -- 옮기지 않는 것: raw_signals 원문 본문, 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
 -- 회수·처분 ok_at 은 앞선 수집이 식약처 회수·행정처분 원천을 오류 없이 읽은 시각이다(연결 시각이 아니다).
--- 되돌리기: rollback/229_member_signal_own_recalls_down.sql(224 함수 본문으로 돌리고 표지 함수를 지운다).
+-- 되돌리기: rollback/227_member_signal_own_recalls_down.sql(224 함수 본문으로 돌리고 표지 함수를 지운다).
 
 create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null)
 returns jsonb
@@ -154,12 +154,12 @@ $$;
 
 revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated, service_role;
 
--- 자동 연결(grm-mfds-signal-products.yml)이 229 가 운영에 있는지 묻는 표지. 서버 열쇠에만 연다.
+-- 자동 연결(grm-mfds-signal-products.yml)이 이 migration 이 운영에 있는지 묻는 표지(번호가 바뀌어도 그대로 1). 서버 열쇠에만 연다.
 create or replace function public.mfds_member_signal_own_ready()
 returns integer
 language sql
 immutable
 set search_path = public
-as $$ select 229 $$;
+as $$ select 1 $$;
 revoke all on function public.mfds_member_signal_own_ready() from public, anon, authenticated;
 grant execute on function public.mfds_member_signal_own_ready() to service_role;

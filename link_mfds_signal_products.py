@@ -69,14 +69,14 @@ class Db:
         self._post(f"rpc/{name}", body, "return=minimal")
 
     def present(self) -> dict[str, bool]:
-        """운영에 223 표와 229 함수가 있는지. 없으면 404(PostgREST 가 모르는 이름) — 그 밖의 오류는 그대로 올린다."""
+        """운영에 223 표(signal_product)와 227 표지 함수(own_recalls)가 있는지. 없으면 404(PostgREST 가 모르는 이름) — 그 밖의 오류는 그대로 올린다."""
         import requests
         head = {"apikey": self._key, "Authorization": f"Bearer {self._key}", "Content-Type": "application/json"}
         got = {}
-        for name, call in (("223", lambda: requests.get(f"{self.url}/rest/v1/mfds_signal_scope",
+        for name, call in (("signal_product", lambda: requests.get(f"{self.url}/rest/v1/mfds_signal_scope",
                                                         params={"select": "raw_signal_id", "limit": "0"},
                                                         headers=head, timeout=30)),
-                           ("229", lambda: requests.post(f"{self.url}/rest/v1/rpc/mfds_member_signal_own_ready",
+                           ("own_recalls", lambda: requests.post(f"{self.url}/rest/v1/rpc/mfds_member_signal_own_ready",
                                                          json={}, headers=head, timeout=30))):
             resp = call()
             if resp.status_code == 404:
@@ -292,7 +292,7 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
     return report
 
 
-# 229 화면의 '식약처 회수·행정처분' 확인 시각을 올리려면 앞선 수집이 이 원천들을 오류 없이 읽었어야 한다.
+# 227 화면의 '식약처 회수·행정처분' 확인 시각을 올리려면 앞선 수집이 이 원천들을 오류 없이 읽었어야 한다.
 INTAKE_SOURCES = ("mfds_recall", "mfds_admin")
 
 
@@ -346,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0, help="시그널을 앞에서 몇 건만(0=전부)")
     ap.add_argument("--report", default="mfds_signal_product_report.json")
     ap.add_argument("--intake-counts", default="", help="앞선 수집의 grm-intake-counts JSON — 원천을 오류 없이 읽었을 때만 확인 시각을 올린다")
-    ap.add_argument("--auto", action="store_true", help="매일 수집 뒤 자동 실행: 223·229 가 운영에 없으면 아무것도 하지 않고 0 으로 끝낸다")
+    ap.add_argument("--auto", action="store_true", help="매일 수집 뒤 자동 실행: 223·227 이 운영에 없으면 아무것도 하지 않고 0 으로 끝낸다")
     args = ap.parse_args(argv)
     if args.max_lookups < 0 or args.limit < 0 or args.delay < 1.0:
         ap.error("--max-lookups·--limit 는 0 이상, --delay 는 1초 이상")

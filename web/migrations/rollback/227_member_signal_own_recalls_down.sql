@@ -1,4 +1,4 @@
--- 229 되돌리기: member_signal_list_for 를 224 본문으로(224 파일에서 잘라 만든 것)
+-- 227 되돌리기: member_signal_list_for 를 224 본문으로(224 파일에서 잘라 만든 것)
 
 create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null)
 returns jsonb

@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB 에서만 실행한다. 221·222·223·224 위에 229 를 얹어, 등록 회사에 직접 해당하는 회수·처분만 나오는지 본다.
+-- 별도 빈 테스트 DB 에서만 실행한다. 221·222·223·224 위에 227 을 얹어, 등록 회사에 직접 해당하는 회수·처분만 나오는지 본다.
 -- 업체·제품·시그널 번호는 지어낸 것이다. 준비는 tests/sql/member_signal_list.sql 과 같다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
@@ -20,7 +20,7 @@ create function auth.uid() returns uuid language sql stable as $$
 create table public.raw_signals (
   raw_signal_id text primary key, source text, source_kind text, published_date text, title text, firm_name text,
   official_url text, raw_json text, row_json text, ingested_at timestamptz not null default now());
--- 공개 지적사항 findings 도 229 가 읽는 칸만(운영 칸 이름·형 그대로)
+-- 공개 지적사항 findings 도 227 이 읽는 칸만(운영 칸 이름·형 그대로)
 create table public.findings (
   finding_id text primary key, raw_signal_id text, finding_text text, finding_text_ko text, finding_language text,
   scope_status text, review_status text);
@@ -30,7 +30,7 @@ create table public.findings (
 \ir ../../web/migrations/224_member_signal_list.sql
 \set payload `cat tests/sql/_member_signals_payload.json`
 select (public.mfds_member_signal_load(:'payload'::jsonb))->>'targets_changed';
-\ir ../../web/migrations/229_member_signal_own_recalls.sql
+\ir ../../web/migrations/227_member_signal_own_recalls.sql
 
 create function pg_temp.upsert_ok(r jsonb) returns jsonb language plpgsql as $$
 begin
@@ -162,7 +162,7 @@ end $$;
 
 -- 되돌리기: 224 본문으로 — 회수·처분이 빠지고 공고는 남는다
 reset request.jwt.claim.sub;
-\ir ../../web/migrations/rollback/229_member_signal_own_recalls_down.sql
+\ir ../../web/migrations/rollback/227_member_signal_own_recalls_down.sql
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 do $$
 declare r jsonb := public.member_signal_list();
@@ -171,5 +171,5 @@ begin
   if exists (select 1 from jsonb_array_elements(r->'sources') s where s ? 'kinds') then raise exception '되돌린 뒤 kinds 가 남았다'; end if;
   if to_regprocedure('public.mfds_member_signal_own_ready()') is not null then raise exception '되돌린 뒤 표지가 남았다'; end if;
 end $$;
-\ir ../../web/migrations/229_member_signal_own_recalls.sql
+\ir ../../web/migrations/227_member_signal_own_recalls.sql
 select 'ok';

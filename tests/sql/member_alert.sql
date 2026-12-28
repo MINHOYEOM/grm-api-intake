@@ -92,6 +92,7 @@ begin
   if t ~ 'SECRET|가상제약|가상주|use_grade|doing' then raise exception '답·메모·이름이 섞였다'; end if;
   perform public.t_is(r.active, '["198500227"]'::jsonb, 'active items only');
   perform public.t_is(r.since, (now() at time zone 'Asia/Seoul')::date, 'joined today');
+  perform public.t_is(r.confirmed, '[]'::jsonb, 'doing is not confirmed');
   perform public.t_is(r.told, '[]'::jsonb, 'nothing told');
   if not r.seen @> '["mfds-notice:ntc0004:16397"]' then raise exception '켜기 전 시그널이 새것으로 나간다: %', r.seen; end if;
   if (select count(*) from jsonb_array_elements(r.signals) s where s ->> 'kind_code' = 'reevaluation' and jsonb_array_length(s -> 'stages') > 0) < 1 then
@@ -103,16 +104,19 @@ update public.mfds_member_signal set created_at = now() + interval '1 hour' wher
 set role service_role;
 select public.t_is((select seen @> '["mfds-notice:ntc0004:16397"]' from public.member_alert_inputs()), false, 'later signal is new');
 
--- '확인함' 을 누른 시그널만 빠지고, 되돌리면 다시 나온다. 답 표는 읽지 않는다.
+-- '확인함' 은 시그널과 날짜만 나오고, 되돌리면 사라진다. 다른 상태(doing)는 나오지 않는다. 답 표는 읽지 않는다.
 reset role;
 select public.t_is((select prosrc ~ 'member_answer|memo' from pg_proc where oid = 'public.member_alert_inputs(uuid, integer)'::regprocedure), false, 'answers are never read');
 update public.member_note set status = 'done' where user_id = :'a';
 set role service_role;
-select public.t_is((select signals @> '[{"id": "mfds-notice:ntc0004:16397"}]' from public.member_alert_inputs()), false, 'confirmed signal is left out');
+select public.t_is((select confirmed from public.member_alert_inputs()), jsonb_build_array(jsonb_build_object(
+  'signal', 'mfds-notice:ntc0004:16397', 'day', (now() at time zone 'Asia/Seoul')::date)), 'confirmed signal and day only');
+select public.t_is((select signals @> '[{"id": "mfds-notice:ntc0004:16397"}]' from public.member_alert_inputs()), true, 'confirmed signal still counts for 7 days before');
 reset role;
 update public.member_note set status = 'open' where user_id = :'a';
 set role service_role;
-select public.t_is((select signals @> '[{"id": "mfds-notice:ntc0004:16397"}]' from public.member_alert_inputs()), true, 'undo brings it back');
+select public.t_is((select signals @> '[{"id": "mfds-notice:ntc0004:16397"}]' from public.member_alert_inputs()), true, 'undo keeps the signal');
+select public.t_is((select confirmed from public.member_alert_inputs()), '[]'::jsonb, 'undo clears the mark');
 
 -- 3. 하루 한 줄, 알린 것과 닿지 못한 것
 insert into public.member_alert_mail (user_id, day, status, keys, counts, items)

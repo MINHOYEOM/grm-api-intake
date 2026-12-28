@@ -10,7 +10,9 @@
   - 구간은 '오늘 들어 있는 가장 급한 칸'이다. 30일 전 실행이 빠졌으면 29일 전에 30 칸으로 나간다. 지나간 90 칸은 따로 보내지 않는다.
   - 날짜가 열쇠에 있어 공고 날짜가 바뀌면 새 열쇠가 되어 다시 센다.
   - 반송·막힘으로 닿지 못한 줄의 열쇠는 '알린 것'으로 치지 않는다. 주소가 고쳐지면 그때도 남은 일만 다시 나간다.
-보내지 않는 것: '확인함'을 누른 시그널(표 함수가 아예 주지 않는다), 정상이 아닌 품목, 회사를 등록하고 알림을 켜기 전에 이미 지난 기한.
+'확인함'을 누른 시그널: 7일 전 알림만 한 번 보낸다(일찍 읽고 누른 회원이 기한을 놓치지 않게). 누른 날이 이미 7일 안이면 그것도
+  보내지 않는다. 누른 날은 기한마다 따로 견주고, 되돌리면 원래 규칙이다.
+보내지 않는 것: 정상이 아닌 품목, 회사를 등록하고 알림을 켜기 전에 이미 지난 기한.
 
 받는 사람: 마이페이지에서 알림 메일을 직접 켠 회원만(표의 기본은 끔). 켜지 않은 회원의 자료는 읽지도 않는다.
 
@@ -68,12 +70,16 @@ def bucket(due: str, today: str) -> str:
     return next((str(b) for b in BUCKETS if left <= b), "")
 
 
-def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "") -> list[Todo]:
+def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "",
+               confirmed: str = "") -> list[Todo]:
+    """confirmed = 이 시그널에 '확인함'을 누른 날(KST), 안 눌렀으면 ''."""
     sid = signal["id"]
     stages = [x for t in deadlines(signal, today)["tracks"] for x in t["stages"]]
     out = []
     for d in sorted({x["due"] for x in stages if x["due"]}):
         b = bucket(d, today)
+        if confirmed and (b != "7" or (date.fromisoformat(d) - date.fromisoformat(confirmed)).days <= 7):
+            continue
         if b and not (b == "over" and d < since):
             out.append(Todo("late" if b == "over" else "due" + b, (f"{sid}|{seq}|{d}|{b}",), (sid, d), sid))
     return out
@@ -83,6 +89,7 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
     """회원 한 사람의 자료(member_alert_inputs 의 줄) → 오늘 기준 알릴 일 전부(이미 알린 것 포함)."""
     active = set(m.get("active") or [])
     seen = set(m.get("seen") or [])
+    confirmed = {x["signal"]: x["day"] for x in m.get("confirmed") or []}
     out: list[Todo] = []
     for s in m.get("signals") or []:
         sid, match = s["id"], s.get("match") or {}
@@ -90,11 +97,11 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
         live = [q for q in seqs if q in active]
         # 회수·처분은 만료·취하 제품에도 남는다. 원료 규제(families)는 품목을 화면에서 가리므로 새 시그널로만 알린다.
         shown = live or (seqs if s.get("kind_code") in ("recall", "action") else []) or match.get("families")
-        if shown and sid not in seen:
+        if shown and sid not in seen and sid not in confirmed:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
         if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
             for q in live:
-                out += item_todos(s, q, today, m["since"])
+                out += item_todos(s, q, today, m["since"], confirmed.get(sid, ""))
     return out
 
 

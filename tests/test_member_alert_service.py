@@ -118,6 +118,31 @@ class When(unittest.TestCase):
         self.assertTrue(kinds(self.m, "2027-06-25"))
         self.assertEqual(kinds(dict(self.m, active=[]), "2027-06-25"), {})
 
+    def test_confirmed_signal_still_gets_the_7_day_mail(self):
+        sid = self.m["signals"][0]["id"]
+        ack = lambda day: [{"signal": sid, "day": day}]  # noqa: E731
+        plain, stages = self.m, self.m["signals"][0]["stages"]
+        self.m["signals"][0]["stages"] = [x for x in stages if x["due"] == "2027-06-30"]
+        # 90일 전 확인 → 30일 전 없음 → 7일 전 한 통 → 다음 날도, 기한이 지난 뒤에도 없음
+        self.m = dict(plain, confirmed=ack("2027-04-01"))
+        self.assertEqual(self.walk("2027-04-01", 120), [("2027-06-23", {"due7": 1})])
+        # 7일 전 실행이 빠졌으면 다음 날 보낸다
+        self.assertEqual(self.walk("2027-04-01", 120, skip=("2027-06-23",)), [("2027-06-24", {"due7": 1})])
+        # 5일 전, 딱 7일 전, 지난 뒤 확인 → 없음. 8일 전 확인 → 한 통
+        for day, want in (("2027-06-25", []), ("2027-06-23", []), ("2027-07-01", []), ("2027-06-22", [("2027-06-23", {"due7": 1})])):
+            self.m = dict(plain, confirmed=ack(day))
+            self.assertEqual(self.walk(day, 60), want, day)
+        # 되돌리면 원래 규칙
+        self.m = dict(plain, confirmed=[])
+        self.assertEqual([k for _, k in self.walk("2027-04-01", 120)], [{"due90": 1}, {"due30": 1}, {"due7": 1}, {"late": 1}])
+        # 새 시그널은 보내지 않고, 다른 시그널에는 번지지 않는다
+        self.assertEqual(kinds(dict(plain, seen=[], confirmed=ack("2026-12-28")), "2026-12-28"), {})
+        self.assertEqual(kinds(dict(plain, confirmed=[{"signal": "other", "day": "2027-04-01"}]), "2027-05-31"), {"due30": 1})
+
+    def test_confirming_early_covers_each_date_of_the_notice(self):
+        self.m["confirmed"] = [{"signal": self.m["signals"][0]["id"], "day": "2027-03-27"}]   # 첫 기한은 이미 7일 안
+        self.assertEqual(self.walk("2027-03-27", 400), [("2027-06-23", {"due7": 1}), ("2027-12-24", {"due7": 1})])
+
     def test_new_signal_once(self):
         m = dict(self.m, seen=[])
         self.assertEqual(kinds(m, "2026-12-28"), {"new": 1})

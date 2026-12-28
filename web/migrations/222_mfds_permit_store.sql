@@ -71,12 +71,14 @@ create table if not exists public.mfds_permit_item (
   permit_kind         text,
   induty_type         text,
   main_ingr_raw       text,            -- MAIN_ITEM_INGR 원문 "[M코드]이름|…"
+  main_ingr_eng       text,            -- MAIN_INGR_ENG 영문 주성분 원문
   main_codes          text[] not null default '{}',
   main_uncoded        text[] not null default '{}',  -- 코드 없이 이름만 온 주성분(정규화 이름)
   ingr_raw            text,            -- INGR_NAME 원문(첨가제) "[M코드]이름|…"
   ingr_codes          text[] not null default '{}',
   ingr_uncoded        text[] not null default '{}',  -- 코드 없이 이름만 온 첨가제(정규화 이름) — 배열에서 빠지지 않게
   material_raw        text,            -- MATERIAL_NAME 원문(총량·성분명·분량·단위·규격 KP/USP/JP …)
+  chart               text,            -- CHART 성상 원문
   storage_method      text,
   valid_term          text,
   pack_unit           text,
@@ -120,7 +122,9 @@ create table if not exists public.mfds_permit_item_change (
   kind      text not null check (kind in ('new', 'changed')),
   fields    text[] not null,
   before    jsonb,
-  after     jsonb
+  after     jsonb,
+  -- 내용으로 정해지는 번호(품목코드:본 날:종류:새 지문 앞 12자). 이력을 다시 채워도 같은 변경은 같은 번호.
+  change_key text not null unique
 );
 create index if not exists mfds_permit_item_change_seen_idx on public.mfds_permit_item_change (seen_on);
 create index if not exists mfds_permit_item_change_item_idx on public.mfds_permit_item_change (item_seq, seen_on desc);
@@ -173,7 +177,7 @@ declare
     'item_permit_date','change_date','etc_otc','permit_kind','induty_type','main_ingr_raw','main_codes',
     'main_uncoded','ingr_raw','ingr_codes','ingr_uncoded','material_raw','storage_method','valid_term',
     'pack_unit','cnsgn_manuf','reexam_target','reexam_date','atc_code','edi_code','rare_drug_yn',
-    'make_material_flag','change_history_raw'];
+    'make_material_flag','change_history_raw','main_ingr_eng','chart'];
 begin
   if p_rows is null or jsonb_typeof(p_rows) <> 'array' then
     return jsonb_build_object('new', 0, 'changed', 0, 'same', 0, 'n_failed', 0, 'failed', '[]'::jsonb);
@@ -193,13 +197,13 @@ begin
         item_permit_date, change_date, etc_otc, permit_kind, induty_type, main_ingr_raw, main_codes, main_uncoded,
         ingr_raw, ingr_codes, ingr_uncoded, material_raw, storage_method, valid_term, pack_unit, cnsgn_manuf,
         reexam_target, reexam_date, atc_code, edi_code, rare_drug_yn, make_material_flag, change_history_raw,
-        content_sha, first_seen, last_seen)
+        main_ingr_eng, chart, content_sha, first_seen, last_seen)
       select x.item_seq, x.item_name, x.item_eng_name, x.entp_name, x.entp_key, x.entp_no, x.entp_eng_name,
              x.cancel_name, x.cancel_date, x.item_permit_date, x.change_date, x.etc_otc, x.permit_kind, x.induty_type,
              x.main_ingr_raw, coalesce(x.main_codes, '{}'), coalesce(x.main_uncoded, '{}'), x.ingr_raw,
              coalesce(x.ingr_codes, '{}'), coalesce(x.ingr_uncoded, '{}'), x.material_raw, x.storage_method,
              x.valid_term, x.pack_unit, x.cnsgn_manuf, x.reexam_target, x.reexam_date, x.atc_code, x.edi_code,
-             x.rare_drug_yn, x.make_material_flag, x.change_history_raw, x.content_sha, d, d
+             x.rare_drug_yn, x.make_material_flag, x.change_history_raw, x.main_ingr_eng, x.chart, x.content_sha, d, d
         from jsonb_populate_record(null::public.mfds_permit_item, r) as x
       on conflict (item_seq) do update set
         item_name = excluded.item_name, item_eng_name = excluded.item_eng_name, entp_name = excluded.entp_name,
@@ -214,14 +218,17 @@ begin
         cnsgn_manuf = excluded.cnsgn_manuf, reexam_target = excluded.reexam_target,
         reexam_date = excluded.reexam_date, atc_code = excluded.atc_code, edi_code = excluded.edi_code,
         rare_drug_yn = excluded.rare_drug_yn, make_material_flag = excluded.make_material_flag,
-        change_history_raw = excluded.change_history_raw, content_sha = excluded.content_sha,
+        change_history_raw = excluded.change_history_raw, main_ingr_eng = excluded.main_ingr_eng,
+        chart = excluded.chart, content_sha = excluded.content_sha,
         last_seen = greatest(t.last_seen, d), fetched_at = now();
       select to_jsonb(t) into new_row from public.mfds_permit_item t where t.item_seq = r->>'item_seq';
       if old_row is null then
         n_new := n_new + 1;
         if p_record_new then
-          insert into public.mfds_permit_item_change (item_seq, seen_on, kind, fields, before, after)
-          values (r->>'item_seq', d, 'new', '{}', null, null);
+          insert into public.mfds_permit_item_change (item_seq, seen_on, kind, fields, before, after, change_key)
+          values (r->>'item_seq', d, 'new', '{}', null, null,
+                  concat_ws(':', r->>'item_seq', to_char(d, 'YYYY-MM-DD'), 'new', left(r->>'content_sha', 12)))
+          on conflict (change_key) do nothing;
         end if;
       else
         changed := '{}'; b := '{}'::jsonb; a := '{}'::jsonb;
@@ -234,8 +241,10 @@ begin
         end loop;
         n_chg := n_chg + 1;
         if cardinality(changed) > 0 then
-          insert into public.mfds_permit_item_change (item_seq, seen_on, kind, fields, before, after)
-          values (r->>'item_seq', d, 'changed', changed, b, a);
+          insert into public.mfds_permit_item_change (item_seq, seen_on, kind, fields, before, after, change_key)
+          values (r->>'item_seq', d, 'changed', changed, b, a,
+                  concat_ws(':', r->>'item_seq', to_char(d, 'YYYY-MM-DD'), 'changed', left(r->>'content_sha', 12)))
+          on conflict (change_key) do nothing;
         end if;
       end if;
     exception when others then
@@ -304,7 +313,9 @@ grant execute on function public.mfds_permit_seen_since(date) to service_role;
 -- ---------------------------------------------------------------------------
 -- 읽기 1: 회사 찾기(회사 등록 화면). 법인 표기·띄어쓰기를 무시하고 이름 일부로, 영문명도.
 --   한 회사(업체 키) = 한 줄, 그 안에 업체 허가번호별 품목 수(numbers). 허가번호가 빈 품목은 entp_no=null 로 따로.
---   반환: {"query", "items":[{entp_key, entp_name, entp_eng_name, active, total, numbers:[{entp_no, entp_name, active, total}]}], "more"}
+--   숫자만 넣으면 업체 허가번호로 찾는다. 대표 제품 = 정상 품목 이름순 앞 3개.
+--   반환: {"query", "items":[{entp_key, entp_name, entp_eng_name, active, total, sample_items:[…],
+--          numbers:[{entp_no, entp_name, active, total}]}], "more"}
 -- ---------------------------------------------------------------------------
 create or replace function public.mfds_permit_firm_search(p_query text, p_limit integer default 20)
 returns jsonb
@@ -319,21 +330,32 @@ as $$
            lower(regexp_replace(coalesce(p_query, ''), '\s+', '', 'g')) as e,
            least(greatest(coalesce(p_limit, 20), 1), 50) as lim
   ), hits as (
-    select i.entp_key, i.entp_no, i.entp_name, i.entp_eng_name, (i.cancel_name = '정상') as act
+    select i.entp_key, i.entp_no, i.entp_name, i.entp_eng_name, i.item_name, (i.cancel_name = '정상') as act
       from public.mfds_permit_item i, q
-     where char_length(q.k) >= 2
-       and (strpos(i.entp_key, q.k) > 0
-            or strpos(lower(regexp_replace(coalesce(i.entp_eng_name, ''), '\s+', '', 'g')), q.e) > 0)
+     where (q.k ~ '^[0-9]+$' and i.entp_no = q.k)
+        or (q.k !~ '^[0-9]+$' and char_length(q.k) >= 2
+            and (strpos(i.entp_key, q.k) > 0
+                 or strpos(lower(regexp_replace(coalesce(i.entp_eng_name, ''), '\s+', '', 'g')), q.e) > 0))
+  ), keys as (
+    select distinct entp_key from hits
+  ), allrows as (
+    -- 허가번호로 찾았어도 그 회사(업체 키)의 다른 번호까지 한 줄로 묶는다
+    select i.entp_key, i.entp_no, i.entp_name, i.entp_eng_name, i.item_name, (i.cancel_name = '정상') as act
+      from public.mfds_permit_item i join keys using (entp_key)
   ), nums as (
     select entp_key, entp_no, mode() within group (order by entp_name) as entp_name,
            max(entp_eng_name) as entp_eng_name,
            count(*) filter (where act) as active, count(*) as total
-      from hits group by entp_key, entp_no
+      from allrows group by entp_key, entp_no
+  ), samples as (
+    select entp_key, (array_agg(item_name order by act desc, item_name))[1:3] as sample_items
+      from allrows group by entp_key
   ), firms as (
     select entp_key,
            (array_agg(entp_name order by active desc, total desc))[1] as entp_name,
            max(entp_eng_name) as entp_eng_name,
            sum(active)::integer as active, sum(total)::integer as total,
+           (select to_jsonb(s.sample_items) from samples s where s.entp_key = nums.entp_key) as sample_items,
            jsonb_agg(jsonb_build_object('entp_no', entp_no, 'entp_name', entp_name,
                                         'active', active, 'total', total)
                      order by active desc, total desc) as numbers
@@ -379,7 +401,9 @@ as $$
       select jsonb_agg(jsonb_build_object(
                'item_seq', x.item_seq, 'item_name', x.item_name, 'entp_name', x.entp_name, 'entp_no', x.entp_no,
                'cancel_name', x.cancel_name, 'cancel_date', x.cancel_date, 'item_permit_date', x.item_permit_date,
-               'change_date', x.change_date, 'etc_otc', x.etc_otc, 'main_ingr_raw', x.main_ingr_raw)
+               'change_date', x.change_date, 'etc_otc', x.etc_otc, 'main_ingr_raw', x.main_ingr_raw,
+               'item_eng_name', x.item_eng_name, 'main_ingr_eng', x.main_ingr_eng, 'ingr_raw', x.ingr_raw,
+               'permit_kind', x.permit_kind, 'make_material_flag', x.make_material_flag, 'chart', x.chart)
              order by x.ord)
         from (select f.*, row_number() over (order by (f.cancel_name = '정상') desc nulls last, f.item_name, f.item_seq) as ord
                 from f order by ord limit lim.l offset lim.o) x), '[]'::jsonb),
@@ -412,7 +436,7 @@ as $$
           from public.mfds_ingredient_code c
          where c.m_code = any(i.main_codes || i.ingr_codes)), '[]'::jsonb),
       'changes', coalesce((
-        select jsonb_agg(jsonb_build_object('id', ch.id, 'seen_on', ch.seen_on, 'kind', ch.kind, 'fields', ch.fields,
+        select jsonb_agg(jsonb_build_object('id', ch.id, 'change_key', ch.change_key, 'seen_on', ch.seen_on, 'kind', ch.kind, 'fields', ch.fields,
                                             'before', ch.before, 'after', ch.after) order by ch.seen_on desc, ch.id desc)
           from (select * from public.mfds_permit_item_change x
                  where x.item_seq = i.item_seq order by x.seen_on desc, x.id desc limit 20) ch), '[]'::jsonb),

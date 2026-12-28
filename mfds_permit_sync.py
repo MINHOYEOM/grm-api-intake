@@ -51,7 +51,8 @@ RPC_BATCH = 250
 KST = timezone(timedelta(hours=9))
 OK_RESULT_CODES = {"00", "0", "000", "INFO-000"}
 
-# 원천 칸 → 저장 칸. 여기 없는 칸(BIZRNO·*_DOC_DATA·CHART·BAR_CODE·TOTAL_CONTENT·INSERT_FILE 등)은 버린다.
+# 원천 칸 → 저장 칸. 여기 없는 칸(BIZRNO·*_DOC_DATA·BAR_CODE·TOTAL_CONTENT·INSERT_FILE 등)은 버린다.
+# INSERT_FILE 은 실제 PDF 유무와 맞지 않아(칸에 주소가 있는데 404, 비었는데 열림) 싣지 않는다.
 FIELD_MAP: dict[str, str] = {
     "ITEM_SEQ": "item_seq", "ITEM_NAME": "item_name", "ITEM_ENG_NAME": "item_eng_name",
     "ENTP_NAME": "entp_name", "ENTP_NO": "entp_no", "ENTP_ENG_NAME": "entp_eng_name",
@@ -62,7 +63,7 @@ FIELD_MAP: dict[str, str] = {
     "PACK_UNIT": "pack_unit", "CNSGN_MANUF": "cnsgn_manuf", "REEXAM_TARGET": "reexam_target",
     "REEXAM_DATE": "reexam_date", "ATC_CODE": "atc_code", "EDI_CODE": "edi_code",
     "RARE_DRUG_YN": "rare_drug_yn", "MAKE_MATERIAL_FLAG": "make_material_flag",
-    "GBN_NAME": "change_history_raw",
+    "GBN_NAME": "change_history_raw", "MAIN_INGR_ENG": "main_ingr_eng", "CHART": "chart",
 }
 DATE_FIELDS = {"cancel_date", "item_permit_date", "change_date"}
 NEVER_STORE = {"BIZRNO"}
@@ -383,6 +384,7 @@ class Survey:
             "firms_with_empty_entp_no": sum(1 for v in self.firm_nos.values() if "" in v),
             "firms_only_empty_entp_no": sum(1 for v in self.firm_nos.values() if set(v) == {""}),
             "firms_multi_entp_no": len(multi),
+            "max_entp_no_per_firm": max((len([n for n in v if n]) for v in self.firm_nos.values()), default=0),
             "entp_no_on_multi_keys": sum(1 for v in self.no_keys.values() if len(v) >= 2),
             "max_len": self.max_len, "over_len": self.over, "bad_date": self.bad_date,
             "ingredient_pieces": self.pieces, "status": self.status,

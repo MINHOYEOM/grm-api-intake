@@ -39,6 +39,7 @@ SAMPLE = {
     "MAIN_ITEM_INGR": "[M040262]산화마그네슘",
     "INGR_NAME": "[M040531]젤라틴|[M204045]포비돈K30|[M223556]스테아르산마그네슘|[M223556]스테아르산마그네슘",
     "GBN_NAME": "용법용량변경, 2016-03-15/사용상주의사항변경(부작용포함), 2016-03-15",
+    "CHART": "흰색의 원형 정제", "MAIN_INGR_ENG": "Magnesium Oxide",
     "STORAGE_METHOD": "기밀용기, 실온보관", "VALID_TERM": "제조일로부터 36 개월", "CNSGN_MANUF": "",
     "BIZRNO": "0000000000",
     "EE_DOC_DATA": "<DOC title=\"효능효과\" type=\"EE\">…</DOC>", "NB_DOC_DATA": "<DOC>…</DOC>",
@@ -418,6 +419,32 @@ class Migration(unittest.TestCase):
         self.assertIn("'total'", body)
         self.assertIn("'entp_no', x.entp_no", body)
         self.assertIn("least(greatest(coalesce(p_limit, 200), 1), 500)", body)
+
+    def test_change_key_is_content_based(self):
+        n = _norm(UP)
+        self.assertIn("change_key text not null unique", n)
+        self.assertEqual(n.count("on conflict (change_key) do nothing"), 2)
+        self.assertIn("concat_ws(':', r->>'item_seq', to_char(d, 'yyyy-mm-dd'), 'changed', left(r->>'content_sha', 12))", n)
+        self.assertIn("'change_key', ch.change_key", n)
+
+    def test_firm_search_by_number_groups_whole_firm_and_samples(self):
+        n = _norm(UP)
+        body = n[n.index("create or replace function public.mfds_permit_firm_search("):]
+        body = body[:body.index("$$;")]
+        self.assertIn("(q.k ~ '^[0-9]+$' and i.entp_no = q.k)", body)
+        self.assertIn("join keys using (entp_key)", body)        # 번호로 찾아도 그 회사의 다른 번호까지
+        self.assertIn("as sample_items", body)
+
+    def test_for_firm_returns_screen_fields(self):
+        n = _norm(UP)
+        body = n[n.index("create or replace function public.mfds_permit_items_for_firm("):]
+        body = body[:body.index("$$;")]
+        for col in ("item_eng_name", "main_ingr_eng", "ingr_raw", "permit_kind", "make_material_flag", "chart"):
+            self.assertIn(f"'{col}', x.{col}", body, col)
+
+    def test_no_insert_file_link(self):
+        self.assertNotIn("INSERT_FILE", ps.FIELD_MAP)
+        self.assertNotIn("'ii'", _norm(UP))
 
     def test_kst_dates(self):
         n = _norm(UP)

@@ -245,7 +245,8 @@
     statsEl.appendChild(buildStat(fmtNum(totals.documents), _t("실사 문서")));
     statsEl.appendChild(buildStat(fmtNum(totals.findings), _t("지적")));
     statsEl.appendChild(buildStat(fmtNum(totals.firms), _t("업체")));
-    var period = (totals.first_seen || "?") + " ~ " + (totals.last_seen || "?");
+    var from = totals.first_seen || "?", to = totals.last_seen || "?";
+    var period = from === to ? from : from + " ~ " + to;   // 하루뿐이면 한 번만
     statsEl.appendChild(buildStat(period, _t("기간")));
   }
 

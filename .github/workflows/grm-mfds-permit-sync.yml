@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'delta = 변경분 / full = 전체(이어하기) / survey = 저장 없이 세기 / firm = 한 회사'
+        description: 'delta = 변경분 / full = 전체(이어하기) / survey = 저장 없이 세기 / firm = 한 회사 / signals = 회원 시그널 정본 넣기'
         type: choice
-        options: ['survey', 'delta', 'full', 'firm']
+        options: ['survey', 'delta', 'full', 'firm', 'signals']
         default: 'survey'
       apply:
         description: 'true = Supabase 에 저장(survey 는 언제나 저장하지 않는다)'
@@ -80,6 +80,11 @@ jobs:
               if [ "$GRM_NO_RECORD_NEW" = "true" ]; then ARGS+=(--no-record-new); fi
               if [ "$GRM_RESTART" = "true" ]; then ARGS+=(--restart); fi
               ;;
+            signals)
+              # 식약처에 묻지 않는다. 기본 미리보기, apply 면 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다.
+              ARGS+=(--out permit_report.json)
+              if [ "$GRM_APPLY" = "true" ]; then ARGS+=(--apply); fi
+              ;;
             *) echo "unknown mode $GRM_MODE"; exit 2 ;;
           esac
           python mfds_permit_sync.py "${ARGS[@]}" | tee permit_stdout.json
@@ -92,7 +97,7 @@ jobs:
             echo ""
             if [ -f permit_stdout.json ]; then
               echo '```'
-              python -c "import json,sys; d=json.load(open('permit_stdout.json',encoding='utf-8')); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
+              python -c "import json,sys; d=json.load(open('permit_stdout.json',encoding='utf-8')); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','line','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

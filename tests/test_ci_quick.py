@@ -103,27 +103,29 @@ class QuickCheckTest(unittest.TestCase):
             (Path(td) / "sub" / "bad.py").write_text("def f(:\n", encoding="utf-8")
             self.assertIn("sub/bad.py:1", ci_quick.syntax_errors(Path(td))[0])
 
-    def test_stale_asset_hash_is_found(self):
+    def test_golden_holding_a_hash_or_a_missing_file_is_found(self):
         with tempfile.TemporaryDirectory() as td:
             golden, assets = Path(td) / "g", Path(td) / "a"
             golden.mkdir()
             assets.mkdir()
-            check = lambda: ci_quick.stale_golden_hashes(golden, assets, {"made.js": b"made"})  # noqa: E731
-            self.assertEqual(len(check()), 1)                       # 해시가 하나도 없으면 실패
-            (assets / "x.js").write_bytes(b"one")
             page = golden / "p.expected.html"
-            page.write_text("/assets/x.js?v=fe05bcdc /assets/made.js?v=a2ebb7a2", encoding="utf-8")
-            first = check()
-            page.write_text(re.sub("a2ebb7a2", ci_quick.hashlib.sha1(b"made").hexdigest()[:8], page.read_text(encoding="utf-8")), encoding="utf-8")
-            self.assertEqual(len(first) - len(check()), 1)          # 만들어 내는 자산도 본다
-            self.assertEqual(check(), [])
-            (assets / "x.js").write_bytes(b"two")
-            self.assertIn("p.expected.html", check()[0])
-            (assets / "x.js").unlink()
-            self.assertIn("파일이 없다", check()[0])
+            self.assertEqual(len(ci_quick.bad_golden_assets(golden, assets)), 1)      # 주소가 하나도 없으면 실패
+            (assets / "x.js").write_bytes(b"one")
+            for written, problems in (("@HASH@", 0), ("fe05bcdc", 1), ("", 1), ("@HASH", 1)):
+                for name in ("x.js", "i18n-en.js"):
+                    page.write_text(f'<script src="/assets/{name}?v={written}"></script>', encoding="utf-8")
+                    found = ci_quick.bad_golden_assets(golden, assets)
+                    self.assertEqual(len(found), problems, (name, written, found))
+                    self.assertTrue(all("p.expected.html" in line for line in found))
+            page.write_text('<script src="/assets/y.js?v=@HASH@"></script>', encoding="utf-8")
+            self.assertIn("파일이 없다", ci_quick.bad_golden_assets(golden, assets)[0])
 
-    def test_goldens_match_right_now(self):
-        self.assertEqual(ci_quick.stale_golden_hashes(), [])
+    def test_goldens_are_clean_and_placeholder_matches_the_full_check(self):
+        self.assertEqual(ci_quick.bad_golden_assets(), [])
+        full = (ROOT / "web" / "tests" / "golden_assets.py").read_text(encoding="utf-8")
+        self.assertIn(f'PLACEHOLDER = b"{ci_quick.PLACEHOLDER}"\n', full)
+        for name in ci_quick.GENERATED:
+            self.assertIn(f'if name == "{name}":', full)
 
 
 class EmptyTest(unittest.TestCase):

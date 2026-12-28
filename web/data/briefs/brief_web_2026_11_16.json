@@ -11372,8 +11372,8 @@
    "signal_label": "Med",
    "type_tag": "Recall",
    "headline_target": "Pendopharm Division of Pharmascience Inc.",
-   "title_issue": "불순물 기준일탈 회수",
-   "summary": "Pendopharm의 PDP-DIPHENHYDRAMINE 25 mg·50 mg 캡슐이 불순물 기준일탈로 회수됐다(Type II).",
+   "title_issue": "불순물 기준일탈 우려 회수",
+   "summary": "Pendopharm의 PDP-DIPHENHYDRAMINE 25 mg·50 mg 캡슐이 불순물(N-니트로소-N-데스메틸 디펜히드라민)이 규격을 벗어났을 우려로 회수됐다(Type II).",
    "facts": [
     {
      "label": "발행일",
@@ -11408,7 +11408,7 @@
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 제품 품질 — 불순물 기준일탈(Out-of-specification (Impurity))",
+    "사유: 제품 품질 — 불순물(N-니트로소-N-데스메틸 디펜히드라민)이 규격을 벗어날 수 있음",
     "제품·범위: PDP-DIPHENHYDRAMINE 25 mg·50 mg 캡슐",
     "등급: Type II",
     "조치: 해당 제품인지 확인하고, 사용 중단 전이나 건강 문제가 있으면 의료인과 상담하도록 안내"
@@ -11433,19 +11433,19 @@
      "official": "pending"
     }
    },
-   "hook_line": "디펜히드라민 캡슐 불순물 기준일탈로 회수",
+   "hook_line": "디펜히드라민 캡슐, 니트로사민 불순물 규격 초과 우려로 회수",
    "en": {
-    "title_issue": "Recall over impurity out of specification",
-    "summary": "Pendopharm's PDP-DIPHENHYDRAMINE 25 mg and 50 mg capsules were recalled over an out-of-specification impurity result (Type II).",
+    "title_issue": "Recall for possible impurity OOS",
+    "summary": "Pendopharm's PDP-DIPHENHYDRAMINE 25 mg and 50 mg capsules were recalled because an impurity, N-nitroso-N-desmethyl diphenhydramine, may be out of specification (Type II).",
     "implication": "",
     "key_facts": [
-     "Reason: Product quality — out-of-specification (impurity)",
+     "Reason: product quality — an impurity (N-nitroso-N-desmethyl diphenhydramine) may be out of specification",
      "Product and scope: PDP-DIPHENHYDRAMINE 25 mg and 50 mg capsules",
      "Class: Type II",
      "Action: Consumers are told to verify whether their product is affected and consult a healthcare provider before stopping use or for any health concerns"
     ],
     "checks": [],
-    "hook_line": "Diphenhydramine capsules recalled over an out-of-specification impurity"
+    "hook_line": "Diphenhydramine capsules recalled over a nitrosamine impurity that may be out of specification"
    },
    "card_weight": "standard"
   },

@@ -15964,7 +15964,8 @@
     "위반 1: 배치마다 출하 전 확인·함량 시험과 미생물 시험을 하지 않았고 무균 표시 제품의 무균시험도 하지 않음(21 CFR 211.165(a))",
     "위반 2: 공정 밸리데이션 절차와 연구가 없고 무균을 보증하는 공정 연구도 없음(21 CFR 211.100(a))",
     "위반 3: 품질부서가 시험실 관리 절차와 안정성 프로그램을 갖추지 못함(21 CFR 211.22)",
-    "당국 조치: 2026-09-30 수입경보 66-40 등재, 무균 표시 전 로트 회수(2026-10-22 회사 동의), 15영업일 안에 회신"
+    "당국 조치: 2026-09-30 수입경보 66-40 등재, 15영업일 안에 회신 요구",
+    "업체 조치: 무균 표시 전 로트 회수에 동의(2026-10-22)"
    ],
    "implication": "FDA는 2026-01-20 요청에 따라 회사가 제출한 기록을 FD&C Act 704(a)(4)에 근거해 검토했다. 회사는 회신에서 완제품 배치마다 출하 전 규격 시험을 하지 않는다고 밝혔다(위반 1). 회사 회신에 따르면 공정 밸리데이션 절차나 연구가 없다(위반 2). FDA는 2026-10-21 전화 회의에서 무균임을 입증하지 못한 무균 표시 제품의 유효기간 내 전 로트 회수를 권고했다. FDA는 자격을 갖춘 CGMP 컨설턴트를 고용해 운영 전체를 감사하라고 권고했다.",
    "checks": [
@@ -16051,7 +16052,8 @@
      "Violation 1: no release testing for identity, strength or microbiology of each batch, including no sterility testing of products labeled sterile (21 CFR 211.165(a))",
      "Violation 2: no process validation procedures or studies, including none demonstrating sterility assurance (21 CFR 211.100(a))",
      "Violation 3: the quality unit failed to ensure adequate laboratory control procedures and a stability program (21 CFR 211.22)",
-     "Agency action: placed on Import Alert 66-40 on 2026-09-30, recall of all sterile-labeled lots agreed on 2026-10-22, response due within 15 business days"
+     "Agency action: placed on Import Alert 66-40 on 2026-09-30, response due within 15 business days",
+     "Firm action: agreed on 2026-10-22 to recall all sterile-labeled lots"
     ],
     "checks": [
      "Is sterility test result confirmed for every batch of a sterile-labeled product before release? (Violation 1)",
@@ -16135,7 +16137,8 @@
     "위반 1: 2021년 이후 함량·유연물질·미생물·용수 관련 기준일탈 300건 넘게 제대로 조사하지 않았고, 그중 200건 넘게 무효화함",
     "위반 2: 탱크 제품 접촉면 박리, '세척 완료' 탱크의 잔류물, 이송 배관 고인 물, 살아 있는 곤충 등 설비·시설을 청결하게 유지하지 않음",
     "회신과 FDA 판단: 회사는 종결된 조사 재평가와 3년 소급 검토를 약속했으나, FDA는 잘못 무효화된 배치의 임시 관리와 출하 배치 위험평가 근거가 없다며 받아들이지 않음",
-    "당국 조치: 15영업일 안에 회신 요구"
+    "당국 조치: 15영업일 안에 회신 요구",
+    "FDA 권고: CGMP 컨설턴트 고용"
    ],
    "implication": "FDA 실사관이 기준일탈 조사 기록 30건을 검토한 결과, 1단계에서 시험실 오류가 확인되지 않아도 2단계 조사를 하지 않거나 시험자·절차 오류로 돌리고 재분석 합격만으로 처음 결과를 무효화했다(위반 1). 시험실 오류가 원인이 아니라고 확인된 경우에도 시험자 재교육을 시정조치로 일률적으로 적용했다(위반 1). 총호기성미생물수 기준을 넘은 원료의약품 시료 조사에서 미생물 동정을 하지 않았고, 이 문제는 2018년 실사에서도 지적됐다(위반 1). 반복된 이물 불만의 추정 원인을 분석으로 확인하지 않았다(위반 1). 이송 배관이 제대로 배수되도록 설계되지 않았는데도 반복해서 '세척 완료'로 승인된 경위를 회사는 설명하지 못했다(위반 2).",
    "checks": [
@@ -16202,7 +16205,8 @@
      "Violation 1: over 300 OOS results for assay, related substances, microbiological monitoring and water quality since 2021 were not adequately investigated, and more than 200 were invalidated",
      "Violation 2: equipment and facilities not kept clean, including peeling material on a tank product contact surface, residues in tanks documented as clean, stagnant water in a transfer line and live insects",
      "Response and FDA's assessment: the firm committed to reevaluating closed investigations and a three-year retrospective review, but FDA found no interim controls for batches with improperly invalidated results and no data supporting its risk assessment",
-     "Agency action: response due within 15 business days"
+     "Agency action: response due within 15 business days",
+     "FDA recommendation: engage a CGMP consultant"
     ],
     "checks": [
      "Do OOS results without proven laboratory error at Phase I proceed to a manufacturing investigation? (Violation 1)",

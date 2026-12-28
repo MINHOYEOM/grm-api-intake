@@ -286,7 +286,8 @@
     "위반 1: 건물 수리 상태 유지와 설비 세척·유지관리 절차 미흡(21 CFR 211.58, 21 CFR 211.67(b))",
     "위반 2: 여러 채취 지점에서 반복된 미생물 초과를 충분히 조사하지 않음(21 CFR 211.192)",
     "회신과 FDA 판단: 회사는 벽 청소와 공기 필터 교체를 회신했으나 FDA는 출하 제품 위험평가와 환경 샘플링이 없다며 받아들이지 않았다",
-    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구, CGMP 컨설턴트 고용 권고"
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구",
+    "FDA 권고: CGMP 컨설턴트 고용"
    ],
    "implication": "실사관은 여러 생산 구역에서 손상된 바닥, 곰팡이로 보이는 오염된 환기 그릴, 노출된 천장 플레넘, 통제되지 않은 제품 누출을 관찰했다(위반 1). 같은 설비 세척 결함이 이전 FDA 실사에서도 지적됐다(위반 1). 회사는 탱크 내부 자국이 정상 마모라는 탱크 제조사 의견을 회신했으나 FDA는 잔류물 조사와 세척 적정성 근거가 없다며 받아들이지 않았다(위반 1). 회사 조사는 분배 시스템 데드레그 안의 바이오필름을 추정 근본원인으로 기록했으나 시스템 설계는 평가하지 않았다(위반 2). 회사는 데드레그가 없다고 회신했으나 FDA는 이를 뒷받침할 근거를 내지 않았다고 판단했다(위반 2).",
    "checks": [
@@ -376,7 +377,8 @@
      "Violation 1: buildings not maintained in a good state of repair and inadequate equipment cleaning and maintenance procedures (21 CFR 211.58, 21 CFR 211.67(b))",
      "Violation 2: recurring microbial excursions at multiple sampling sites not adequately investigated (21 CFR 211.192)",
      "Response and FDA's assessment: the firm cleaned walls and replaced air filters, but FDA found the response inadequate without a risk assessment of released drug product or environmental sampling",
-     "Agency action: written response requested within 15 business days, CGMP consultant recommended"
+     "Agency action: written response requested within 15 business days",
+     "FDA recommendation: engage a CGMP consultant"
     ],
     "checks": [
      "Does a procedure prevent equipment with visible residue after cleaning from being documented as clean? (Violation 1)",

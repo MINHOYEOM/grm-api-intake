@@ -8936,7 +8936,8 @@
     "위반 1: 새 공급업체 첨가제로 용출 저하를 2021년에 확인하고도 2025년 3월 기준일탈(OOS)·경향이탈 결과가 나올 때까지 조사하지 않았고, 깨지고 젖은 정제 불만 조사도 미흡함(21 CFR 211.192)",
     "위반 2: 정제 공정 변수 규격을 과학적 근거 없이 정하고 바꿔 용출 부적합이 2021년부터 반복됨(21 CFR 211.100(a))",
     "위반 3: 2024년 1월~2026년 4월 손상돼 폐기한 기계 부품의 품질 영향을 평가할 체계가 없음(21 CFR 211.67(b))",
-    "당국 조치: 회사가 미국 시장용 해당 정제 생산 일시 중단을 약속했고, FDA는 자격 있는 컨설턴트의 6개 시스템 감사와 15영업일 안 회신을 요구함"
+    "당국 조치: 자격 있는 컨설턴트의 6개 시스템 감사와 15영업일 안 회신을 요구함",
+    "업체 조치: 미국 시장용 해당 정제 생산 일시 중단을 약속함"
    ],
    "implication": "회사는 해당 배치가 2025년 8월 6개월 안정성 시점에야 기준일탈에 이르렀고 공급업체 평가 절차의 공백은 보완했다고 회신했다. FDA는 이 회신이 시판 정제 전반의 품질 경향을 찾지 못한 체계적 실패를 설명하지 못하고, 이전 공급업체 평가를 소급 검토하지 않는다며 받아들이지 않았다(위반 1). FDA 시험에서도 한 배치가 용출 부적합으로 나왔고, 회사는 2024년 7월~2025년 8월 제조된 미국 시장용 배치를 회수했다(위반 1). 2025년 9월 이후 미국에서 깨지고 젖은 정제 불만이 약 38건 접수됐고, 시정 및 예방조치(CAPA) 뒤에도 깨짐 불만이 이어졌으며, 현장 경보 보고서는 실사가 시작된 뒤에야 제출됐다(위반 1). 회사는 공정 변수 규격이 과학적 연구가 아니라 과거 경향 자료에서 나왔다고 인정했고, FDA는 변경관리로 추가한 한계값의 과학적 근거가 없다며 받아들이지 않았다(위반 2). 2026-03-27 세척·보관한 설비에서 2026-04-20 녹 같은 변색이 발견됐다(위반 3).",
    "checks": [
@@ -9033,7 +9034,8 @@
      "Violation 1: a dissolution decline with excipients from new suppliers seen in 2021 was not investigated until OOS and OOT results in March 2025, and complaints of broken and wet tablets were inadequately investigated (21 CFR 211.192)",
      "Violation 2: tableting process parameter specifications were set and changed without scientific justification, with repeated dissolution failures since 2021 (21 CFR 211.100(a))",
      "Violation 3: no adequate system to assess quality impact of machine parts reported damaged and destroyed between January 2024 and April 2026 (21 CFR 211.67(b))",
-     "Agency action: the firm committed to suspend production of the tablets for the US market, and FDA requested a qualified consultant's six-system audit and a response within fifteen business days"
+     "Agency action: requested a qualified consultant's six-system audit and a response within fifteen business days",
+     "Firm action: committed to suspend production of the tablets for the US market"
     ],
     "checks": [
      "Is the impact on finished product attributes such as dissolution assessed when a new material supplier is introduced? (Violation 1)",
@@ -13473,8 +13475,8 @@
    "signal_label": "Med",
    "type_tag": "Recall",
    "headline_target": "Xenex Laboratories Inc.",
-   "title_issue": "제품 품질 회수",
-   "summary": "Xenex Laboratories Inc.의 벤조카인·하이드로퀴논 결정 분말과 콜타르 외용액이 제품 품질 문제로 회수됐다.",
+   "title_issue": "GMP 미비에 따른 품질 우려 회수",
+   "summary": "Xenex Laboratories Inc.의 벤조카인·하이드로퀴논 결정 분말과 콜타르 외용액이 GMP 미비에 따른 품질 우려로 회수됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -13505,7 +13507,7 @@
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 제품 품질",
+    "사유: 제품 품질 — GMP 미비에 따른 품질 우려",
     "제품·범위: Benzocaine Crystalline Powder USP, Hydroquinone Crystalline Powder USP, Coal Tar Topical Solution USP",
     "등급: Type III"
    ],
@@ -13531,11 +13533,11 @@
    },
    "hook_line": "벤조카인·하이드로퀴논 분말 등, 제품 품질로 Type III 회수",
    "en": {
-    "title_issue": "Recall for product quality",
-    "summary": "Benzocaine and hydroquinone crystalline powders and a coal tar topical solution from Xenex Laboratories Inc. were recalled for product quality.",
+    "title_issue": "Recall over GMP deficiencies",
+    "summary": "Benzocaine and hydroquinone crystalline powders and a coal tar topical solution from Xenex Laboratories Inc. were recalled over quality concerns due to GMP deficiencies.",
     "implication": "",
     "key_facts": [
-     "Reason: product quality",
+     "Reason: product quality — quality concerns due to GMP deficiencies",
      "Product and scope: Benzocaine Crystalline Powder USP, Hydroquinone Crystalline Powder USP, Coal Tar Topical Solution USP",
      "Class: Type III"
     ],

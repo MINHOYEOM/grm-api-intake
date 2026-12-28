@@ -6679,7 +6679,8 @@
    "key_facts": [
     "위반 1: 무균 완제의약품 조제용 비무균 원료의약품의 출하 규격과 시험성적서(COA)에 엔도톡신 규격이 없음",
     "위반 2: 원료의약품 제조 단계에 쓰는 [가림] 물 시스템을 엔도톡신에 대해 평가하지 않음",
-    "당국 조치: 수령 후 15영업일 안에 서면 회신 요구, CGMP 컨설턴트 고용 권고"
+    "당국 조치: 수령 후 15영업일 안에 서면 회신 요구",
+    "FDA 권고: CGMP 컨설턴트 고용"
    ],
    "implication": "회사는 엔도톡신 시험을 고객 요청이 있을 때만 한다고 답했다(위반 1). 회사는 물 시스템의 주 분배 배출구에서만 총세균수·곰팡이·효모·대장균군 등을 시험했다고 답했다(위반 2). FDA는 엔도톡신 시험을 주 분배 배출구로 한정하고 미생물 관리 없이 출하한 제품의 위험평가가 없어 회신이 미흡하다고 판단했다(위반 2). FDA는 2026-08-27 [가림] 사용 뒤 환자 최소 30명의 중대한 이상반응 보고를 알게 됐다. 수입 기록에서 이 회사 제품이 서로 다른 용도로 신고된 건이 여러 건 확인됐다.",
    "checks": [
@@ -6759,7 +6760,8 @@
     "key_facts": [
      "Violation 1: the release specifications and certificate of analysis for a non-sterile API intended for sterile finished dosage forms do not include a bacterial endotoxin specification",
      "Violation 2: the [redacted] water system used in API manufacturing steps has not been evaluated for bacterial endotoxins",
-     "Agency action: written response required within 15 business days of receipt; engagement of a CGMP consultant recommended"
+     "Agency action: written response required within 15 business days of receipt",
+     "FDA recommendation: engage a CGMP consultant"
     ],
     "checks": [
      "Do release specifications for materials used in sterile products include endotoxin? (Violation 1)",
@@ -6974,7 +6976,8 @@
    "key_facts": [
     "위반 1: 균열·부식·녹이 있고 제대로 세척할 수 없는 [가림] 탱크를 정비 기록과 외부 업체 보고서가 수리 불가로 보고 교체를 권고했는데도 계속 사용(21 CFR 211.63)",
     "위반 2: 한 배치에 불만 네 건이 접수됐으나 시정조치를 모니터링 강화로 한정하고, 절차서가 정한 세 번째 불만 때의 조사 확대를 하지 않음(21 CFR 211.192)",
-    "당국 조치: 수령 후 15영업일 안에 회신 요구, 자격 있는 컨설턴트의 6대 시스템 감사 권고"
+    "당국 조치: 수령 후 15영업일 안에 회신 요구",
+    "FDA 권고: 자격 있는 컨설턴트의 6대 시스템 감사"
    ],
    "implication": "회사는 [가림] 탱크를 2027년 3분기부터 2028년 말까지 폐기하겠다고 회신했다(위반 1). FDA는 결함의 심각성에 비춰 교체 일정을 받아들일 수 없다고 판단했다(위반 1). FDA는 회사의 제품 위험평가가 주로 [가림] 미검출에 기대고 있어 불충분하다고 봤다(위반 1). 회사는 배관 내 제품 축적이 원인에 기여했을 수 있다고 기록하고도 더 조사하지 않았다(위반 2). 회사는 2026년 불만을 소급 검토해 품질 영향이 없다고 회신했다(위반 2). FDA는 그 검토가 문서 결함의 영향 확인에 그치고 2026년 접수분으로 한정돼 불충분하다고 판단했다(위반 2).",
    "checks": [
@@ -7046,7 +7049,8 @@
     "key_facts": [
      "Violation 1: [redacted] tanks with cracks, corrosion and rust that could not be properly cleaned remained in operation despite maintenance records and contractor reports identifying them as nonrepairable and recommending replacement (21 CFR 211.63)",
      "Violation 2: four complaints for a single batch led only to increased monitoring, and the investigation was not escalated upon the third complaint as the procedure requires (21 CFR 211.192)",
-     "Agency action: response required within 15 business days of receipt; a six-system audit by a qualified consultant recommended"
+     "Agency action: response required within 15 business days of receipt",
+     "FDA recommendation: a six-system audit by a qualified consultant"
     ],
     "checks": [
      "Does the quality unit decide whether equipment recommended for replacement must be taken out of use? (Violation 1)",

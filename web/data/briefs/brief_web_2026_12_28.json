@@ -798,7 +798,8 @@
     "위반 1: 에탄올·글리세린 등 원료를 직접 시험하지 않고 공급업체 시험성적서(COA)에 의존 (21 CFR 211.84(a))",
     "위반 2: 안정성 기준일탈 조사 미흡, 용수 시스템의 Ralstonia pickettii 반복 검출 미조사 (21 CFR 211.192)",
     "위반 3: 품질부서 책임 미이행 — 공정 밸리데이션·시험실 관리·안정성 프로그램 (21 CFR 211.22)",
-    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신, CGMP 컨설턴트 고용 권고"
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구",
+    "FDA 권고: CGMP 컨설턴트 고용"
    ],
    "implication": "회사는 2026-07-13 회신에서 디에틸렌글리콜·에틸렌글리콜과 메탄올 시험을 외부 시험기관에 맡기겠다고 약속했다(위반 1). FDA는 이미 유통된 제품을 포함한 영향 범위와 위험을 다루지 않았다며 회신을 받아들이지 않았다(위반 1). FDA는 서한일로부터 30일 안에 고위험 원료 보관 검체의 디에틸렌글리콜·에틸렌글리콜 시험 결과를 내겠다는 약속을 요구했다(위반 1). 한 로트는 12개월 안정성 시점에서 기준일탈이 나왔고, 회사는 병에서 시료가 증발했다고 보고 새 시료 두 개로 재시험했다(위반 2). FDA는 최초 결과를 무효화할 과학적 근거가 부족했다고 판단했다(위반 2). 2024년 7월부터 2026년 5월까지 Ralstonia pickettii가 반복 검출됐고 미생물 조치 한도도 여러 번 넘었다(위반 2). 회사는 기준일탈 조사 절차 개정을 회신했으나 FDA는 반복 오염의 위험과 재발 방지 조치가 빠졌다고 판단했다(위반 2). FDA는 품질부서가 권한·자원·감독을 갖췄음을 회신이 보여 주지 못했다고 판단했다(위반 3).",
    "checks": [
@@ -914,7 +915,8 @@
      "Violation 1: components including ethanol and glycerin not tested; reliance on supplier certificates of analysis (21 CFR 211.84(a))",
      "Violation 2: inadequate stability OOS investigations; recurring Ralstonia pickettii in the water system not investigated (21 CFR 211.192)",
      "Violation 3: quality unit responsibilities not fulfilled — process validation, laboratory controls, stability program (21 CFR 211.22)",
-     "Agency action: written response within 15 business days of receipt; CGMP consultant recommended"
+     "Agency action: written response within 15 business days of receipt",
+     "FDA recommendation: engage a CGMP consultant"
     ],
     "checks": [
      "Do you test every ethanol component lot for methanol yourself? (Violation 1)",

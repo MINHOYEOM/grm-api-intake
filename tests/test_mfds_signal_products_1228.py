@@ -291,6 +291,29 @@ class ToolTest(unittest.TestCase):
         self.assertEqual((rep["lookups_left"], tool.exit_code(rep)), (1, 1))
         self.assertEqual([u["item_seq"] for u in db.t["mfds_item_unlisted"]], ["200000008"])
 
+    def test_save_permits_matches_the_222_tool_and_reports_failed_rows(self) -> None:
+        seen: dict = {}
+
+        class Store:
+            failed = 0
+
+            def __init__(self, url: str, key: str) -> None:
+                pass
+
+            def save(self, rows: list, *, record_new: bool, today: str) -> dict:   # mfds_permit_sync.Store.save 와 같은 꼴
+                seen.update(rows=rows, record_new=record_new, today=today)
+                return {"n_failed": self.failed}
+
+        sys.modules["mfds_permit_sync"].Store = Store
+        db = tool.Db.__new__(tool.Db)
+        db.url, db._key = "https://x", "k"
+        db.save_permits([{"item_seq": "200000001"}])
+        self.assertFalse(seen["record_new"])
+        self.assertRegex(seen["today"], r"^\d{4}-\d{2}-\d{2}$")
+        Store.failed = 1
+        with self.assertRaises(RuntimeError):
+            db.save_permits([{"item_seq": "200000001"}])
+
     def test_lookup_code_does_not_settle_a_drug_as_missing(self) -> None:
         import grm_mfds_item_class as mic
         sync = sys.modules["mfds_permit_sync"]

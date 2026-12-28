@@ -121,35 +121,42 @@ stable
 set search_path = public
 set statement_timeout = '5s'
 as $$
-  with mine as (
-    select distinct c.code, coalesce(k.name_key, c.code) as name_key, coalesce(k.base_key, c.code) as base_key
+  with targets as (
+    select distinct p.item_seq from public.mfds_signal_product p where p.item_seq is not null
+  ), ingr as (
+    -- 코드가 붙은 성분과, 코드 없이 이름만 온 성분(222 main_uncoded). 이름만 온 것도 이름 전체가 같아야 같은 성분이다.
+    select i.item_seq, c.code, coalesce(k.name_key, c.code) as name_key, coalesce(k.base_key, c.code) as base_key,
+           coalesce(d.name_raw, c.code) as shown
       from public.mfds_permit_item i
       cross join lateral unnest(i.main_codes) as c(code)
       left join public.mfds_ingredient_key k on k.m_code = c.code
-     where i.item_seq = p_item_seq
+      left join public.mfds_ingredient_code d on d.m_code = c.code
+     where i.item_seq = p_item_seq or i.item_seq in (select t.item_seq from targets t)
+    union
+    select i.item_seq, null, u.name,
+           coalesce((select min(k.base_key) from public.mfds_ingredient_key k where k.name_key = u.name), u.name), u.name
+      from public.mfds_permit_item i
+      cross join lateral unnest(i.main_uncoded) as u(name)
+     where i.item_seq = p_item_seq or i.item_seq in (select t.item_seq from targets t)
+  ), mine as (
+    select g.code, g.name_key, g.base_key from ingr g where g.item_seq = p_item_seq
   ), mine_n as (
     select count(distinct base_key) as n from mine
   ), usage as (
     select b.base_key,
            (select count(*) from public.mfds_permit_item i
              where i.main_codes && (array(select k.m_code from public.mfds_ingredient_key k where k.base_key = b.base_key)
-                                    || array(select m.code from mine m where m.base_key = b.base_key))) as n
+                                    || array(select m.code from mine m where m.base_key = b.base_key and m.code is not null))
+                or i.main_uncoded && (array(select k.name_key from public.mfds_ingredient_key k where k.base_key = b.base_key)
+                                      || array(select m.name_key from mine m where m.base_key = b.base_key))) as n
       from (select distinct base_key from mine) b
-  ), targets as (
-    select distinct p.item_seq from public.mfds_signal_product p where p.item_seq is not null
   ), theirs as (
-    select distinct i.item_seq, c.code, coalesce(k.name_key, c.code) as name_key, coalesce(k.base_key, c.code) as base_key,
-           coalesce(d.name_raw, c.code) as shown
-      from targets t
-      join public.mfds_permit_item i on i.item_seq = t.item_seq
-      cross join lateral unnest(i.main_codes) as c(code)
-      left join public.mfds_ingredient_key k on k.m_code = c.code
-      left join public.mfds_ingredient_code d on d.m_code = c.code
+    select g.* from ingr g join targets t on t.item_seq = g.item_seq
   ), theirs_n as (
     select h.item_seq, count(distinct h.base_key) as n from theirs h group by h.item_seq
   ), hit as (
     select h.item_seq, h.base_key, min(h.shown) as shown,
-           bool_or(h.code = m.code or h.name_key = m.name_key) as same_form
+           bool_or(coalesce(h.code = m.code, false) or h.name_key = m.name_key) as same_form
       from theirs h join mine m on m.base_key = h.base_key
      group by h.item_seq, h.base_key
   ), scored as (
@@ -186,13 +193,18 @@ as $$
               when p.basis = 'check' then 'several_candidates'
               when i.item_seq is null and u.gubun is not null then 'not_in_permit_data'
               when i.item_seq is null then 'permit_not_loaded'
-              else 'no_main_ingredient' end,
+              when cardinality(i.main_codes) + cardinality(i.main_uncoded) = 0 then 'no_main_ingredient'
+              else 'uncoded_ingredient' end,
          u.gubun
     from public.mfds_signal_product p
     join public.mfds_signal_scope s on s.raw_signal_id = p.raw_signal_id
     left join public.mfds_permit_item i on i.item_seq = p.item_seq
     left join public.mfds_item_unlisted u on u.item_seq = p.item_seq
-   where p.basis in ('none', 'check') or i.item_seq is null or cardinality(i.main_codes) = 0
+   where p.basis in ('none', 'check') or i.item_seq is null
+      or cardinality(i.main_codes) + cardinality(i.main_uncoded) = 0
+      -- 이름만 온 성분인데 성분 사전에 같은 이름이 없으면 염이 다른 제품을 놓칠 수 있다
+      or exists (select 1 from unnest(i.main_uncoded) as n(name)
+                  where not exists (select 1 from public.mfds_ingredient_key k where k.name_key = n.name))
    order by p.raw_signal_id, p.ordinal;
 $$;
 

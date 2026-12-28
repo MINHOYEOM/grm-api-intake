@@ -21,7 +21,7 @@ alter default privileges in schema public grant all on tables to anon, authentic
   create table public.mfds_permit_item (
     item_seq text primary key check (item_seq ~ '^[0-9]{6,12}$'), item_name text not null, entp_name text not null,
     entp_key text not null, item_permit_date date, main_codes text[] not null default '{}',
-    content_sha text not null check (content_sha ~ '^[0-9a-f]{64}$'));
+    main_uncoded text[] not null default '{}', content_sha text not null check (content_sha ~ '^[0-9a-f]{64}$'));
   create table public.mfds_ingredient_code (
     m_code text primary key check (m_code ~ '^M[0-9]{5,8}$'), name_raw text not null, name_norm text not null,
     group_key text not null);
@@ -42,6 +42,9 @@ select v.seq, v.nm, v.firm, v.firm, v.codes, repeat('0', 64) from (values
   ('200000007', '유당정이', '사', array['M000007']),            -- 이름은 같고 코드만 다르다
   ('200000008', '열쇠없는정', '아', array['M000099'])            -- 키를 아직 안 만든 성분
 ) as v(seq, nm, firm, codes);
+insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, main_uncoded, content_sha) values
+  ('200000011', '이름만정', '자', '자', array['에스오메프라졸마그네슘'], repeat('0', 64)),  -- 코드 없이 이름만, 사전에 있는 이름
+  ('200000012', '낯선정', '차', '차', array['모르는성분'], repeat('0', 64));               -- 사전에도 없는 이름
 insert into public.mfds_ingredient_code (m_code, name_raw, name_norm, group_key) values
   ('M000001', '에스오메프라졸마그네슘삼수화물', 'x', 'x'), ('M000002', '오메프라졸', 'x', 'x'),
   ('M000003', '에스오메프라졸마그네슘', 'x', 'x'), ('M000004', '나프록센', 'x', 'x');
@@ -81,6 +84,8 @@ select pg_temp.sig('s4', jsonb_build_array(pg_temp.p('200000005', 'code'), pg_te
                                            pg_temp.p('200000002', 'check')));
 select pg_temp.sig('s5', jsonb_build_array(pg_temp.p('200000007', 'code'), pg_temp.p('200000008', 'code')));
 select pg_temp.sig('s6', '[]'::jsonb);     -- 공장 전체 정지처럼 제품이 없는 처분도 범위는 남는다
+select pg_temp.sig('s7', jsonb_build_array(pg_temp.p('200000011', 'code')));
+select pg_temp.sig('s8', jsonb_build_array(pg_temp.p('200000012', 'code')));
 select pg_temp.want('빈 입력', public.mfds_signal_product_replace(null)::text, '0');
 select pg_temp.want('순서', (select string_agg(ordinal || ':' || coalesce(item_seq, '-'), ' ' order by ordinal)
                               from public.mfds_signal_product where raw_signal_id = 's4'),
@@ -95,21 +100,22 @@ create function pg_temp.same(p_seq text) returns text language sql as $$
          basis, is_same_item, coverage, same_form, shared_names, products_with_ingredient, ord) $$;
 -- 오메프라졸(200000002)은 나오지 않는다. 자기 제품 → 구성이 같은 것 → 일부만 같은 것 순서.
 select pg_temp.want('에스오메프라졸', pg_temp.same('200000001'),
-  's1/200000001/자기/all/같은꼴 s3/200000004/남/all/다른꼴 s3/200000003/남/part/다른꼴');
+  's1/200000001/자기/all/같은꼴 s3/200000004/남/all/다른꼴 s7/200000011/남/all/다른꼴 s3/200000003/남/part/다른꼴');
 select pg_temp.want('오메프라졸', pg_temp.same('200000002'), 's2/200000002/자기/all/같은꼴 s4/200000002/자기/all/같은꼴');
 select pg_temp.want('복합제', pg_temp.same('200000003'),
-  's3/200000003/자기/all/같은꼴 s3/200000004/남/part/같은꼴 s1/200000001/남/part/다른꼴');
+  's3/200000003/자기/all/같은꼴 s3/200000004/남/part/같은꼴 s7/200000011/남/part/같은꼴 s1/200000001/남/part/다른꼴');
 select pg_temp.want('코드만 다른 같은 이름', pg_temp.same('200000006'), 's5/200000007/남/all/같은꼴');
 select pg_temp.want('키 없는 성분은 코드로', pg_temp.same('200000008'), 's5/200000008/자기/all/같은꼴');
+select pg_temp.want('이름만 온 성분', pg_temp.same('200000012'), 's8/200000012/자기/all/같은꼴');
 select pg_temp.want('주성분을 모르는 제품', pg_temp.same('200000005'), null);
 select pg_temp.want('이어진 이름과 쓰는 제품 수',
   (select shared_names::text || products_with_ingredient from public.mfds_signals_same_ingredient('200000001')
-    where item_seq = '200000003'), '{에스오메프라졸마그네슘}3');
+    where item_seq = '200000003'), '{에스오메프라졸마그네슘}4');
 
 -- ── 못 이은 까닭 ──
 select pg_temp.want('까닭', (select string_agg(raw_signal_id || ordinal || '=' || reason || coalesce('(' || gubun || ')', ''),
                                                ' ' order by raw_signal_id, ordinal) from public.mfds_signal_product_gaps()),
-  's41=no_main_ingredient s42=permit_not_loaded s43=not_in_permit_data(의약외품) s44=product_not_found s45=several_candidates');
+  's41=no_main_ingredient s42=permit_not_loaded s43=not_in_permit_data(의약외품) s44=product_not_found s45=several_candidates s81=uncoded_ingredient');
 
 -- ── 다시 쓰면 통째로 바뀐다. 한 건이 틀리면 그 묶음은 아무것도 남기지 않는다 ──
 select pg_temp.sig('s4', jsonb_build_array(pg_temp.p('200000001', 'code')));
@@ -149,7 +155,7 @@ select pg_temp.want('남은 표', (select string_agg(relname::text, ' ' order by
     join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'
      and relname in ('mfds_signal_scope', 'mfds_signal_product', 'mfds_item_unlisted', 'mfds_ingredient_key')), null);
 select pg_temp.want('남은 함수', (select string_agg(proname::text, ' ') from pg_proc where proname like 'mfds\_signal%'), null);
-select pg_temp.want('허가 자료', (select count(*)::text from public.mfds_permit_item), '8');
+select pg_temp.want('허가 자료', (select count(*)::text from public.mfds_permit_item), '10');
 \ir ../../web/migrations/rollback/223_mfds_signal_product_down.sql
 \ir ../../web/migrations/223_mfds_signal_product.sql
 \echo 'mfds_signal_product: ok'

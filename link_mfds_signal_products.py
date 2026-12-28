@@ -24,6 +24,7 @@ import os
 import sys
 import time
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Iterable
 
 import findings_supabase_append as fsa
@@ -33,6 +34,7 @@ import grm_mfds_signal_products as gsp
 from grm_cli import BulkWriteRun
 from grm_common import log
 
+KST = timezone(timedelta(hours=9))
 KINDS = ("recall-quality", "admin-action")
 INPUT_FIELDS = ("ITEM_SEQ", "PRDUCT", "ENTRPS", "ITEM_NAME", "ENTP_NAME", "ADM_DISPS_NAME", "EXPOSE_CONT")
 # 키를 만드는 규칙이 바뀌면 올린다 — 저장된 키를 모두 다시 계산한다.
@@ -71,7 +73,10 @@ class Db:
 
     def save_permits(self, rows: list[dict[str, Any]]) -> None:
         import mfds_permit_sync
-        mfds_permit_sync.Store(self.url, self._key).save(rows, record_new=False)
+        got = mfds_permit_sync.Store(self.url, self._key).save(
+            rows, record_new=False, today=datetime.now(KST).date().isoformat())
+        if got.get("n_failed"):    # 222 는 걸린 줄을 건너뛰고 세어 준다 — 저장된 것으로 넘기지 않는다
+            raise RuntimeError(f"허가 품목 {got['n_failed']}건을 저장하지 못했다")
 
 
 def _in(values: Iterable[str]) -> str:

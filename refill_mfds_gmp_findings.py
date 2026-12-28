@@ -162,7 +162,7 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     numbered, grown, lost = fe.carry_gmp_ordinals(anchors, rows)
     # 새 표에 없는 옛 줄은 순번과 함께 뒤에 남긴다 — 공개된 지적의 근거 줄이 원문에서 사라지지 않는다.
     stay = [{**anchors[i][2], "ordinal": anchors[i][0]} for i in lost if anchors[i][2]]
-    raw = {**new_raw, "gmp_deficiencies": numbered + stay} if rows else dict(new_raw)
+    raw = {**new_raw, "gmp_deficiencies": numbered + stay} if rows or stay else dict(new_raw)
 
     # 2) 지금 추출기로 뽑은 것과 저장된 지적을 글로 견준다
     signal = {**row, "raw_json": gf.canonical_json(raw)}
@@ -186,7 +186,7 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     dropped = sorted({t for t in texts if t and t not in made and t not in by_text} - covered)
 
     # 3) 잃는 것이 없는가
-    absent = [by_text[anchors[i][1]] for i in lost if anchors[i][1] in by_text] if rows else []
+    absent = [by_text[anchors[i][1]] for i in lost if anchors[i][1] in by_text]
     alike = [f["finding_id"] for f in absent if re.search("[A-Za-z가-힣]", f["finding_text"]) and any(
         _alike(f["finding_text"], n["finding_text"]) for n in insert)]
     if alike:

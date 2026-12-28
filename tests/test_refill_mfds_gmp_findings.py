@@ -27,6 +27,11 @@ def line(n, summary="", area="제조", sev="기타"):
             "summary": summary or f"{n}번째 기록서 작성 절차를 마련할 것", "followup": "보완완료"}
 
 
+def hidden(n):
+    """요약 칸이 가린 표시뿐이고 조항 글이 길어, 이미 지적으로 공개된 모양의 줄."""
+    return {**line(n, "****", area="시험실"), "legal_basis": f"의약품 제조소 작업장 공기조화장치 운영 세부지침 제{n}항"}
+
+
 def payload(rows, excerpt="", text="결과서 본문"):
     raw = {"download_url": "https://nedrug.mfds.go.kr/x", "attachment_text": text,
            "attachment_deficiency_assessment": "present", "attachment_deficiency_excerpt": excerpt}
@@ -108,7 +113,7 @@ class PlanTest(unittest.TestCase):
         self.assertEqual((p["why"], [f["finding_text"] for f in p["insert"]]), ([], [fe._gmp_table_text(line(3))]))
 
     def test_old_row_that_is_no_longer_read_stays(self):
-        gone, masked = line(1, "작업소 출입 통제 기준이 없음"), line(2, "****", area="시험실")
+        gone, masked = line(1, "작업소 출입 통제 기준이 없음"), hidden(2)
         old, new = [gone, masked, line(3)], [line(3), line(4, "세척 밸리데이션 결과를 보완할 것", area="시설장비", sev="중요")]
         row = stored(old)
         p = plan(old, new)
@@ -120,6 +125,12 @@ class PlanTest(unittest.TestCase):
         again = tool.plan_document({**row, "raw_json": json.dumps(p["raw"])}, payload(new),
                                    live + [{**f, "scope_status": "ok"} for f in p["insert"]], today=DAY)
         self.assertEqual((again["todo"], again["raw"], again["absent"]), (False, p["raw"], p["absent"]))
+
+    def test_table_that_comes_back_empty_keeps_everything(self):
+        old = [line(1), line(2)]
+        p = plan(old, [])
+        self.assertEqual((p["todo"], p["absent"]), (False, ids(live_of(stored(old)))))
+        self.assertEqual([r["summary"] for r in p["raw"]["gmp_deficiencies"]], [r["summary"] for r in old])
 
     def test_old_row_read_differently_is_not_doubled(self):
         p = plan([line(1, "원자재 시험성적서를 확인한 기록을 남길 것")], [line(1, "원자재 시험 성적서 확인한 기록을 남길 것임")])
@@ -147,7 +158,8 @@ class PlanTest(unittest.TestCase):
         self.assertEqual((len(p["insert"]), p["same_sentence"]), (1, 3))
 
     def test_masked_rows_never_trade_places(self):
-        old, new = [line(1, "****"), line(2, "****")], [line(2, "****"), line(3, "****")]
+        old, new = [hidden(1), hidden(2)], [hidden(2), hidden(3)]
+        self.assertEqual(len(live_of(stored(old))), 2)
         p = plan(old, new)
         self.assertEqual((p["grown"], p["insert"], p["absent"]), ([], [], ids(live_of(stored(old))[:1])))
 

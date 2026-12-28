@@ -380,7 +380,8 @@ class Migration224(unittest.TestCase):
         self.assertIn("create or replace function public.member_signal_list(p_entp_key text default null) returns jsonb", n)
         self.assertIn("where p_entp_key is null and m.user_id = auth.uid() and m.kind = 'company'", n)
         self.assertNotRegex(n, r"limit \d")       # 허가번호 줄을 자르면 한 회사의 둘째 번호 품목이 빠진다
-        self.assertIn("exists (select 1 from firms f where i.entp_key = f.k and i.entp_no = f.no)", n)
+        self.assertIn("join firms f on i.entp_key = f.k and i.entp_no = f.no union all", n)
+        self.assertNotIn(" or (p_entp_key", n)   # or 로 묶으면 색인을 못 탄다
         self.assertIn("security definer", n)
         self.assertIn("revoke all on function public.member_signal_list(text) from public, anon, authenticated;", n)
         self.assertIn("grant execute on function public.member_signal_list(text) to authenticated;", n)

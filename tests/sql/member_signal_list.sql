@@ -98,6 +98,33 @@ begin
   if (select count(*) from public.member_item where user_id = '00000000-0000-0000-0000-000000000002') <> 0 then
     raise exception '미리 보기가 회원 항목을 썼다'; end if;
 end $$;
+-- 품목이 많은 업체 미리 보기: 600 품목(절반은 카보머) + 다른 업체 2만 품목. 1초 안, 색인을 탄다.
+select public.mfds_permit_upsert((
+  select jsonb_agg(jsonb_build_object(
+           'item_seq', (300000000 + g)::text, 'item_name', '대형주' || g, 'entp_name', '대형제약(주)', 'entp_key', '대형제약',
+           'entp_no', (g % 7)::text, 'cancel_name', '정상', 'content_sha', md5(g::text) || md5(g::text),
+           'ingr_raw', case when g % 2 = 0 then '[M000001]카보머 940|[M000002]정제수' else '[M000002]정제수' end))
+    from generate_series(1, 600) g), false, '2026-12-28');
+select public.mfds_permit_upsert((
+  select jsonb_agg(jsonb_build_object(
+           'item_seq', (400000000 + g)::text, 'item_name', '기타주' || g, 'entp_name', '기타' || (g % 2000) || '(주)',
+           'entp_key', '기타' || (g % 2000), 'entp_no', '1', 'cancel_name', '정상', 'content_sha', md5(g::text) || md5(g::text)))
+    from generate_series(1, 20000) g), false, '2026-12-28');
+analyze public.mfds_permit_item;
+do $$
+declare t0 timestamptz; ms numeric; r jsonb; plan text;
+begin
+  t0 := clock_timestamp();
+  r := public.member_signal_list('대형제약');
+  ms := extract(epoch from clock_timestamp() - t0) * 1000;
+  raise notice '미리 보기(600 품목) % ms, 시그널 %건', round(ms), jsonb_array_length(r->'items');
+  if ms > 1000 then raise exception '미리 보기가 1초를 넘었다: % ms', round(ms); end if;
+  if not exists (select 1 from jsonb_array_elements(r->'items') x where x->>'id' = 'usp-carbomer-omission') then
+    raise exception '600 품목 미리 보기에 카보머가 없다'; end if;
+  execute 'explain (format text) select i.item_seq from public.mfds_permit_item i where i.entp_key = ''대형제약''' into plan;
+  raise notice '허가 표 계획: %', plan;
+  if plan !~ 'Index|Bitmap' then raise exception '업체 키로 색인을 타지 않는다: %', plan; end if;
+end $$;
 -- 회원 1 이 미리 보기를 부르면 등록 회사가 아니라 그 업체만
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 do $$

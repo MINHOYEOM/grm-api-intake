@@ -93,9 +93,14 @@ as $$
     select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name) as nk,
            public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr
       from public.mfds_permit_item i
-     where exists (select 1 from firms f where i.entp_key = f.k and i.entp_no = f.no)
-        -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 로그인한 사람만. 저장·기록하지 않는다.
-        or (p_entp_key is not null and auth.uid() is not null and i.entp_key = p_entp_key)
+      join firms f on i.entp_key = f.k and i.entp_no = f.no
+    union all
+    -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 로그인한 사람만. 저장·기록하지 않는다.
+    -- 두 갈래를 or 로 묶으면 색인(entp_key, entp_no)을 못 타 허가 표 전체를 읽는다. 값이 있으면 firms 는 비어 겹치지 않는다.
+    select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name),
+           public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, ''))
+      from public.mfds_permit_item i
+     where p_entp_key is not null and auth.uid() is not null and i.entp_key = p_entp_key
   ), hits as (
     select t.signal_id, 'seqs'::text as how, p.item_seq
       from public.mfds_member_signal_target t join prods p on t.item_seq = p.item_seq

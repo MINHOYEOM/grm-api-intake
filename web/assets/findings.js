@@ -3107,6 +3107,43 @@
     }
   }
 
+  // [12-29] 고쳐 찾아도 0건이면 '검색 결과가 없습니다.' 아래에 건수가 있는 말을 권한다. 없으면 아무것도 더하지 않는다.
+  var offerEl = null;
+  function clearOffer() {
+    if (offerEl && offerEl.parentNode) offerEl.parentNode.removeChild(offerEl);
+    offerEl = null;
+  }
+  function offerWords(token) {
+    var q = state.q.trim();
+    if (!q || similarMode) return;
+    loadLookup().then(function (lk) { return suggestWords(lk, q); }).then(function (words) {
+      if (token !== navToken || similarMode || state.q.trim() !== q || !words.length) return;
+      clearOffer();
+      offerEl = document.createElement("div");
+      offerEl.className = "fnd-offer";
+      var head = document.createElement("p");
+      head.textContent = _t("비슷한 검색어");
+      offerEl.appendChild(head);
+      words.forEach(function (w) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var name = document.createElement("span");
+        name.textContent = w.q;
+        btn.appendChild(name);
+        btn.appendChild(document.createTextNode(" · " + _t("지적 {n}건", { n: w.n.toLocaleString("ko-KR") })));
+        btn.addEventListener("click", function () {
+          clearTimeout(debounceTimer);
+          state.q = w.q;
+          if (qInput) qInput.value = w.q;
+          currentPage = 1;
+          goToPage(1);
+        });
+        offerEl.appendChild(btn);
+      });
+      emptyEl.appendChild(offerEl);
+    }).catch(function () {});
+  }
+
   function goToPage(n) {
     var target = Math.max(1, Math.floor(n) || 1);
     navToken += 1;
@@ -3134,8 +3171,10 @@
         }
         LAST = data;
         currentPage = target;
+        clearOffer();
         render(); // render() 가 pager 를 통째로 재생성하므로 로딩 상태는 자연히 정리된다.
         if (data._info) searchNotice("info", data._info);
+        if (!data.totals.findings) offerWords(myToken);
         // [212] 검색어 모으기(켜진 빌드에서만 있다). 조건을 건 결과 건수는 검색어의 건수가 아니라서 싣지 않는다.
         if (window.GRM_TERM && !similarMode) {
           var narrowed = state.text_only || ACTIVE_FILTER_DEFS.some(function (def) { return def[0] !== "q" && !!state[def[0]]; });
@@ -3401,6 +3440,7 @@
       // 단독 렌더, notfound/일반=목록 렌더 — 첫 응답이 이미 LAST 에 있어 재요청 없음).
       maybeFinishInit();
       if (data._info && deepLinkStatus !== "found") searchNotice("info", data._info);
+      if (!data.totals.findings && deepLinkStatus !== "found") offerWords(initToken);
     })
     .catch(function () {
       // [PR-0 딥링크] 목록 fetch 가 실패해도 이미 확정된 딥링크 단건 렌더는 덮어쓰지 않는다.

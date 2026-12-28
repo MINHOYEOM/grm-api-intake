@@ -302,13 +302,25 @@ def _add_saved(acc: dict[str, Any], got: dict[str, Any]) -> None:
     acc["failed"] = (acc.get("failed", []) + list(got.get("failed") or []))[:50]
 
 
+def _reeval_watch() -> dict[str, str]:
+    """재평가 공고 대상 품목코드(web/data/mfds_reevaluation_notices.json). 파일이 없으면 빈 값."""
+    try:
+        import mfds_reeval
+        return mfds_reeval.watch_codes(mfds_reeval.load())
+    except (ImportError, OSError, ValueError, KeyError):
+        return {}
+
+
 class Survey:
     """저장 없이 전체를 받아 센다. 원천 줄은 쪽마다 버린다(문서 칸 때문에 쌓으면 수백 MB). BIZRNO 는 보지 않는다."""
 
     LEN_FIELDS = ("item_name", "entp_name", "main_ingr_raw", "ingr_raw", "material_raw", "change_history_raw",
                   "storage_method", "pack_unit", "cnsgn_manuf")
 
-    def __init__(self) -> None:
+    def __init__(self, watch: dict[str, str] | None = None) -> None:
+        # watch: 품목코드 → 공고 id(재평가 공고 대상). 허가 전체 자료에 있는지·상태별로 센다.
+        self.watch = watch or {}
+        self.watch_seen: dict[str, str] = {}             # 품목코드 → cancel_name
         self.received = 0
         self.dropped = 0
         self.seqs: dict[str, int] = {}
@@ -331,6 +343,8 @@ class Survey:
                 self.dropped += 1
                 continue
             self.seqs[row["item_seq"]] = self.seqs.get(row["item_seq"], 0) + 1
+            if row["item_seq"] in self.watch:
+                self.watch_seen[row["item_seq"]] = row.get("cancel_name") or "(빈 값)"
             for f in self.LEN_FIELDS:
                 n = len(row.get(f) or "")
                 self.max_len[f] = max(self.max_len[f], n)
@@ -389,7 +403,21 @@ class Survey:
             "max_len": self.max_len, "over_len": self.over, "bad_date": self.bad_date,
             "ingredient_pieces": self.pieces, "status": self.status,
             "carbomer_codes": len([c for c in self.carbomer if c != "(코드 없음)"]),
+            "watch": self._watch_numbers(),
         }
+
+    def _watch_numbers(self) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for seq, nid in self.watch.items():
+            w = out.setdefault(nid, {"targets": 0, "found": 0, "missing": 0, "status": {}})
+            w["targets"] += 1
+            st = self.watch_seen.get(seq)
+            if st is None:
+                w["missing"] += 1
+            else:
+                w["found"] += 1
+                w["status"][st] = w["status"].get(st, 0) + 1
+        return out
 
     def report(self) -> dict[str, Any]:
         """--out 파일용: 숫자 + 예시(공개 업체명·성분명). 사업자번호는 애초에 읽지 않는다."""
@@ -404,6 +432,8 @@ class Survey:
             "examples_entp_no_on_multi_keys": [sorted(v) for v in self.no_keys.values() if len(v) >= 2][:30],
             "dup_item_seq_examples": [s for s, n in self.seqs.items() if n > 1][:30],
             "carbomer": {k: v for k, v in sorted(self.carbomer.items())},
+            "watch_missing": sorted(s for s in self.watch if s not in self.watch_seen),
+            "watch_not_active": sorted(s for s, st in self.watch_seen.items() if st != "정상"),
         }
 
 
@@ -465,7 +495,7 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
     seen: set[str] = set()
     saved: dict[str, Any] = {"new": 0, "changed": 0, "same": 0, "codes": 0, "n_failed": 0, "failed": []}
     dropped = 0
-    survey = Survey() if args.mode == "survey" else None
+    survey = Survey(_reeval_watch()) if args.mode == "survey" else None
 
     def on_page(page: int, items: list[dict], total: int) -> None:
         nonlocal dropped

@@ -38,7 +38,7 @@ OTHER = [("Baxter Oncology GmbH", "Simtra Deutschland GmbH"), ("Pfizer, Inc.", "
          ("Aurobindo Pharma Ltd. Unit 8", "Apitoria Pharma Private Limited"), ("Suven Life Sciences Ltd.", "Cohance Lifesciences Limited"),
          ("Mylan Pharmaceuticals Inc.", "Viatris Inc."), ("Pharma Labs Inc.", "Pharmaceutical Laboratories LLC"),
          ("First Cah Co., Ltd.", "FirstCham Co., Ltd."),
-         # 같은 공장으로 보이지만 같은 회사인지 근거를 못 찾은 세 곳 — 이름을 꼭 적는다.
+         # 근거를 못 찾아 SQL 에서 빼는 세 곳 — 혹시 실려도 이름은 꼭 적힌다.
          ("Ambient Healthcare of Central Florida", "Avenue Pharmacy"),
          ("Compounded Solutions in Pharmacy LLC", "Reliant Compounded Solutions Monroe LLC"),
          ("Jacobus Pharmaceutical Company, Inc.", "Everest Life Sciences LLC")]
@@ -88,11 +88,15 @@ class SamePlantScreenTest(unittest.TestCase):
         letter = {**ev["events"][0], "kind": "fda_warning_letter", "doc": hist.DOC_WL}      # 받는 회사 이름
         self.assertNotIn("FDA 등록 이름", self.draw({**ev, "events": [letter]})["text"])
 
-    def test_summary_counts_every_inspection_of_the_plant(self):
-        ev = _events("Baxter Oncology GmbH", "Simtra Deutschland GmbH")
-        self.assertTrue(self.draw(ev)["sub"].startswith("실사 2건 · 중대 지적(OAI) 2건"))
+    def test_summary_keeps_other_names_apart(self):
+        ev = _events("Baxter Oncology GmbH", "Simtra Deutschland GmbH")      # 첫 실사는 이 화면 483 이 나온 실사
+        want = "실사 1건 · 중대 지적(OAI) 1건 · 다른 등록 이름의 실사 1건"
+        self.assertTrue(self.draw(ev)["sub"].startswith(want), self.draw(ev)["sub"])
+        self.assertTrue(self.draw(_events("Excelvision - Fareva", "Excel Vision"))["sub"].startswith("실사 2건 · 중대 지적(OAI) 2건 · 20"))
+        alone = self.draw({**ev, "events": ev["events"][1:]})["sub"]      # 483 이 없으면 남의 중대 지적을 세지 않는다
+        self.assertTrue(alone.startswith("다른 등록 이름의 실사 2건 · 20"), alone)
         picked = self.draw(ev, clickCat=True)      # 분류로 좁혀도 같은 수
-        self.assertTrue(picked["sub"].startswith("실사 2건 · 중대 지적(OAI) 2건"), picked["sub"])
+        self.assertTrue(picked["sub"].startswith(want), picked["sub"])
         self.assertIn("실사 2건은 분류가 없어", picked["filter"])
 
     def test_the_483_sits_inside_its_inspection(self):
@@ -103,6 +107,7 @@ class SamePlantScreenTest(unittest.TestCase):
         res = self.draw(_events("Baxter Oncology GmbH", "Simtra Deutschland GmbH"), lang="en",
                         alerts={"schema": "grm-firm-alerts/v1", "pairs": {"huons": {"key": "(주)휴온스", "to": "mfds"}}})
         self.assertIn("FDA-registered name: Simtra Deutschland GmbH", res["text"])
+        self.assertIn("1 inspection under another registered name", res["sub"])
         self.assertIsNone(re.search(r"[가-힣]", res["text"] + res["sub"]))
         self.assertEqual(res["links"][0][0], "MFDS records")
 
@@ -153,12 +158,13 @@ class MigrationTest(unittest.TestCase):
         self.assertEqual(lost, ["and e.firm_key in (select firm_key from ekeys)"])
         self.assertEqual(self.body("rollback/228_firm_event_same_plant_down.sql"), old)
 
-    def test_documents_with_a_wrong_number_stay_out(self):
+    def test_unconfirmed_plants_are_not_listed(self):
         sql = (MIG / "228_firm_event_same_plant.sql").read_text(encoding="utf-8")
-        listed = re.search(r"a\.source_ref not in \(([^)]*)\)", sql).group(1)
-        self.assertEqual(set(re.findall(r"'([^']+)'", listed)),
-                         {"rawsig-8867b417bdd44afb3eea0171", "rawsig-a63800a99116c97a768b093e"})
-        self.assertRegex(sql, r"i\.country_key <> a\.country_key\s+and split_part")
+        listed = re.findall(r"\('(\d{7,10})', '([a-z0-9]+)'\)", sql)
+        self.assertEqual((len(listed), len(set(listed))), (69, 69))
+        self.assertIn(("3010840309", "sagent"), listed)
+        # 다른 회사이거나 관계를 확인하지 못한 시설번호는 목록에 어떤 이름으로도 없다.
+        self.assertFalse({"3005057567", "3008563008", "2243092", "3010810839", "3012039582", "3005531475"} & {f for f, _ in listed})
 
     def test_no_alias_or_data_change(self):
         sql = re.sub(r"--[^\n]*", "", (MIG / "228_firm_event_same_plant.sql").read_text(encoding="utf-8")).lower()

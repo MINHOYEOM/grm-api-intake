@@ -51,15 +51,19 @@ select public.t_insp(22, 'New Owner', 'new owner', '3100000002', '2024-01-10', '
 select public.t_483('b2', 'New Owner', 'new owner', '3100000002', '2024-01-10');
 -- 다른 공장(같은 이름)의 실사는 끌려오지 않는다.
 select public.t_insp(23, 'New Owner', 'new owner', '3100000099', '2025-01-10', 'OAI');
--- 문서의 번호가 다른 나라·다른 이름의 공장 것 → 넓히지 않는다. 나라 표기만 다르고 첫 낱말이 같으면 넓힌다.
+-- 근거가 없는 다른 이름의 공장 → 넓히지 않는다. 나라 표기만 다르고 첫 낱말이 같으면 넓힌다.
 select public.t_483('c1', 'Univ Lab', 'univ lab', '3100000003', '2025-02-04', 'CN');
 select public.t_insp(31, 'Food Lab Inc', 'food lab', '3100000003', '2024-05-17', 'OAI', 'US');
 select public.t_483('d1', 'Pliva Demo c/o Parent', 'pliva demo c/o parent', '3100000004', '2018-05-31', 'US');
 select public.t_insp(41, 'PLIVA Local d.o.o.', 'pliva local', '3100000004', '2020-11-27', 'VAI', 'HR');
--- 원문 번호가 틀린 것으로 확인한 문서.
-select public.t_483('rawsig-8867b417bdd44afb3eea0171', 'Wrong Number', 'wrong number', '3100000005', '2016-12-23');
-select public.t_483('rawsig-a63800a99116c97a768b093e', 'Wrong Number Two', 'wrong number two', '3100000005', '2015-07-28');
+-- 같은 나라라도 이름이 다르고 근거가 없으면 빠진다(번호가 잘못 적힌 문서).
+select public.t_483('w1', 'Wrong Number', 'wrong number', '3100000005', '2016-12-23');
+select public.t_483('w2', 'Wrong Number Two', 'wrong number two', '3100000005', '2015-07-28');
 select public.t_insp(51, 'Right Plant', 'right plant', '3100000005', '2024-11-15', 'OAI');
+-- 확인 목록에 있는 곳은 이름·날짜가 달라도 넓힌다. 같은 번호라도 목록에 없는 이름은 빠진다.
+select public.t_483('s1', 'The Tranzonic Demo', 'tranzonic demo', '3010034070', '2016-01-10');
+select public.t_483('s2', 'Someone Else', 'someone else', '3010034070', '2016-02-10');
+select public.t_insp(61, 'Innocore Demo', 'innocore demo', '3010034070', '2024-03-10', 'OAI');
 
 \ir ../../web/migrations/202_firm_event_timeline.sql
 \ir ../../web/migrations/211_firm_event_wl_link.sql
@@ -79,6 +83,10 @@ do $$ begin
   assert public.t_list('old owner') = '21 22*', 'owner: ' || public.t_list('old owner');
   assert public.t_list('new owner') = '21* 22 23', 'new owner: ' || public.t_list('new owner');
   assert public.t_list('univ lab') = '' and public.t_list('wrong number') = '' and public.t_list('wrong number two') = '', 'wrong fei stays out';
+  assert public.t_list('tranzonic demo') = '61*' and public.t_list('someone else') = '', 'confirmed list';
+  -- 근거가 없는 번호로 찾은 남의 회사 이름은 문서 줄에도 적지 않는다. 확인된 곳은 그대로 적는다.
+  assert public.firm_event_timeline('wrong number') #> '{events,0,site}' = 'null', 'no foreign name';
+  assert public.firm_event_timeline('demo pharma') #>> '{events,0,site,name}' = 'Demo Pharm Co.', 'site kept';
   assert public.t_list('pliva demo c/o parent') = '41*', 'country label differs, same first word';
   assert public.firm_event_timeline('demo pharma') -> 'names' = '["Demo Pharma Co."]', 'names';
   -- 다른 이름의 483 은 종전대로 싣지 않는다.
@@ -86,11 +94,11 @@ do $$ begin
   -- 끊기는 것 0: 종전 사건은 그대로이고, 는 것은 모두 다른 이름의 실사다. 제조소 수도 같다.
   assert not exists (
     select 1 from public.t_before b, jsonb_array_elements(b.j -> 'events') o
-     where not exists (select 1 from jsonb_array_elements(public.firm_event_timeline(b.k) -> 'events') n where n - 'other_name' = o)), 'nothing lost';
+     where not exists (select 1 from jsonb_array_elements(public.firm_event_timeline(b.k) -> 'events') n where n - 'other_name' - 'site' = o - 'site')), 'nothing lost';
   assert not exists (
     select 1 from public.t_before b, jsonb_array_elements(public.firm_event_timeline(b.k) -> 'events') n
      where not coalesce((n ->> 'other_name')::boolean, false)
-       and not exists (select 1 from jsonb_array_elements(b.j -> 'events') o where n - 'other_name' = o)), 'only inspections added';
+       and not exists (select 1 from jsonb_array_elements(b.j -> 'events') o where n - 'other_name' - 'site' = o - 'site')), 'only inspections added';
   assert not exists (select 1 from public.t_before b where b.j -> 'sites' <> public.firm_event_timeline(b.k) -> 'sites'), 'sites unchanged';
   assert public.firm_event_timeline('') -> 'events' = '[]' and public.firm_event_timeline('') -> 'names' = '[]', 'empty key';
   assert has_function_privilege('anon', 'public.firm_event_timeline(text)', 'execute'), 'anon';

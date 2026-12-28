@@ -291,7 +291,7 @@
     // [P1.5-3] 분류 필터는 문서에만 적용된다 — 실사에는 분류가 없어
     // 시간축에서 빠진다. 그 사실을 말하지 않으면 "이 업체는 실사 기록이 없다"로
     // 오독된다(부재 어휘 규율). 실사가 없는 업체에서는 아무 말도 하지 않는다.
-    var inspN = inspTally().total;
+    var tally = inspTally(), inspN = tally.total + tally.other;
     if (inspN > 0) {
       filterEl.appendChild(el("span", "fp-filter-side",
         _t("실사 {n}건은 분류가 없어 이 필터에서 제외됩니다", { n: fmtNum(inspN) })));
@@ -982,9 +982,10 @@
     return !!((LAST_EVENTS && (LAST_EVENTS.events || []).length) || mfdsEvents().length || mfdsCerts().length);
   }
   // 이력에 놓이는 실사(사건 + 사건에 없어 종전 행으로 남은 실사)의 건수. 분류로 좁혀 보는 중에도 같은 수를 말한다.
-  // [228] 등록 이름이 다른 실사도 같은 공장의 기록이라 함께 센다(어느 이름인지는 줄마다 적는다).
+  // [228] 등록 이름이 다른 실사는 이 업체의 건수·중대 지적에 넣지 않고 따로 센다(인수한 회사의 결과를 이 업체 것으로 읽지 않게).
+  //       이 화면의 483 이 나온 실사는 이름이 바뀌었어도 이 업체의 실사다.
   function inspTally() {
-    var out = { total: 0, oai: 0, first: "", last: "" };
+    var out = { total: 0, oai: 0, other: 0, first: "", last: "" };
     historyItems().items.forEach(function (it) {
       if (it.at && (!out.first || it.at < out.first)) out.first = it.at;
       if (it.at && (!out.last || it.at > out.last)) out.last = it.at;
@@ -992,6 +993,7 @@
       if (it.e && it.e.kind === "fda_inspection") code = it.e.verdict || "";
       else if (it.insp) code = it.insp.classification_code || "";
       else return;
+      if (it.e && !it.kids.length && otherName(it.e)) { out.other += 1; return; }
       out.total += 1;
       if (code === "OAI") out.oai += 1;
     });
@@ -1789,11 +1791,11 @@
   function renderInspSummary() {
     if (inspNoteEl) { inspNoteEl.textContent = ""; inspNoteEl.hidden = true; }
     if (!inspSubEl) return;
-    var total = 0, oai = 0, first = "", last = "";
+    var total = 0, oai = 0, other = 0, first = "", last = "";
     if (historyMode() || eventRows(LAST_EVENTS).length) {
       // 기간은 실사만이 아니라 **이력 전체**(첫 줄 ~ 마지막 줄) — 바로 아래 줄들과 어긋나 보이지 않게(2026-12-23 지시).
       var n = inspTally();
-      total = n.total; oai = n.oai; first = n.first; last = n.last;
+      total = n.total; oai = n.oai; other = n.other; first = n.first; last = n.last;
     } else if (LAST_INSP && LAST_INSP.totals) {
       var t = LAST_INSP.totals;
       total = Number(t.inspections || 0);
@@ -1819,12 +1821,13 @@
       var nC = mfdsCerts().length;
       if (nC) kr.push(_t("적합판정 {n}곳", { n: nC }));
     }
-    if (!total && !kr.length) { inspSubEl.textContent = ""; return; }
+    if (!total && !other && !kr.length) { inspSubEl.textContent = ""; return; }
     var sub_ = "";
     if (total) {
       sub_ = _t("실사 {n}건", { n: total });
       if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
+    if (other) sub_ += (sub_ ? " · " : "") + _t("다른 등록 이름의 실사 {n}건", { n: other });
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
     if (first && last) sub_ += " · " + first + " ~ " + last;
     inspSubEl.textContent = sub_;

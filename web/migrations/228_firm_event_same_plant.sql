@@ -1,8 +1,9 @@
--- [228 2026-12-28] 업체 화면 — 시설번호(FEI)가 같으면 같은 공장이므로 FDA 실사를 모두 보인다.
+-- [228 2026-12-28] 업체 화면 — 시설번호(FEI)가 같고 근거가 있으면 등록 이름이 달라도 FDA 실사를 모두 보인다.
 --
 -- 종전에는 시설번호가 같아도 이름 키까지 같은 실사만 실어, 지적 문서와 실사 자료의 이름이 다르면(철자 차이·주인 바뀜)
--- 실사가 통째로 빠졌다. 바뀐 것은 읽기 함수 firm_event_timeline 하나이고, 211 본문에 [228] 표시 네 곳만 더했다.
+-- 실사가 통째로 빠졌다. 바뀐 것은 읽기 함수 firm_event_timeline 하나이고, 211 본문에 [228] 표시 다섯 곳만 더했다.
 --   * 실사만 넓힌다. 483·경고서한·수입경보가 실리는 조건은 그대로다.
+--   * 근거(첫 낱말·같은 실사·확인 목록)가 없는 번호는 넓히지 않고, 그 번호로 찾은 회사 이름도 문서 줄에 적지 않는다.
 --   * 응답에 'names'(화면 문서의 업체 이름들)와 사건별 'other_name' 이 는다. 기존 키는 그대로다.
 --   * FDA 실사 자료의 legal_name 은 실사 당시가 아니라 **지금 등록된 이름**이다 → 화면은 'FDA 등록 이름'으로 적는다.
 --   * firm_alias 는 건드리지 않는다(검색·묶음이 함께 바뀐다).
@@ -58,23 +59,45 @@ as $$
     select fei from page_insp where coalesce(fei, '') <> ''
   ),
   same_plant as (
-    -- [228] 등록 이름이 달라도 실사를 모두 보일 시설번호. 문서에 적힌 번호가 다른 공장의 것이면 넓히지 않는다:
-    --   ① 문서와 FDA 실사 자료의 나라가 다르고 이름 첫 낱말도 다르다
-    --      (중국 대학 시험기관의 경고서한에 적힌 번호가 실사 자료에서는 미국 시험소의 것)
-    --   ② 저장된 번호가 483 원문과 다른 문서 두 건(2026-12-28 원문 확인). 저장값을 바로잡으면 빼도 된다.
-    --      rawsig-8867b417…: 원문 3006072852, 저장된 3008563008 은 다른 회사(노스캐롤라이나) 공장
-    --      rawsig-a63800a9…: 원문 3010813678, 저장된 2243092 는 다른 회사(뉴저지) 공장
+    -- [228] 등록 이름이 달라도 실사를 모두 보일 시설번호. 근거가 있는 것만 넣는다(없으면 종전대로 이름까지 같은 실사만).
+    --   ① 문서의 업체 이름과 FDA 등록 이름의 첫 낱말이 같다
+    --   ② 문서의 483 이 그 시설번호의 실사와 종료일까지 같다(같은 실사)
+    --   ③ 인수·이름 변경·모회사를 하나씩 확인한 곳(시설번호, 문서 이름의 첫 낱말) — 2026-12-29 전수 확인
+    -- 일부러 뺀 곳: 3005057567(중국 대학 서한, 실사 자료는 미국 시험소) · 3008563008, 2243092(483 원문의 번호가 저장값과 다르다)
+    --   · 2243092 Jacobus, 3010810839 Ambient·Franck's, 3012039582 Compounded Solutions, 3005531475 Akorn AG(지금 등록된 회사와의 관계를 확인하지 못함)
     select fei from page_insp where coalesce(fei, '') <> ''
     union
     select a.fei from anchor a
      where a.match_basis = 'fei' and coalesce(a.fei, '') <> ''
-       and a.source_ref not in ('rawsig-8867b417bdd44afb3eea0171', 'rawsig-a63800a99116c97a768b093e')
-       and not exists (
-         select 1 from public.fda_inspections i
-          where i.fei_number = a.fei
-            and coalesce(a.country_key, '') <> '' and coalesce(i.country_key, '') <> ''
-            and i.country_key <> a.country_key
-            and split_part(lower(i.legal_name), ' ', 1) <> split_part(lower(coalesce(a.firm_name, '')), ' ', 1)
+       and (
+         exists (
+           select 1 from public.fda_inspections i
+            where i.fei_number = a.fei
+              and ((a.event_kind = 'fda_483' and i.inspection_end_date = a.occurred_on)
+                   or (split_part(btrim(regexp_replace(regexp_replace(lower(coalesce(a.firm_name, '')), '^[^a-z0-9]*the[^a-z0-9]+', ''), '[^a-z0-9]+', ' ', 'g')), ' ', 1) <> ''
+                       and split_part(btrim(regexp_replace(regexp_replace(lower(i.legal_name), '^[^a-z0-9]*the[^a-z0-9]+', ''), '[^a-z0-9]+', ' ', 'g')), ' ', 1)
+                         = split_part(btrim(regexp_replace(regexp_replace(lower(a.firm_name), '^[^a-z0-9]*the[^a-z0-9]+', ''), '[^a-z0-9]+', ' ', 'g')), ' ', 1)))
+         )
+         or (a.fei, split_part(btrim(regexp_replace(regexp_replace(lower(coalesce(a.firm_name, '')), '^[^a-z0-9]*the[^a-z0-9]+', ''), '[^a-z0-9]+', ' ', 'g')), ' ', 1)) in (values
+      ('1000158477', 'integrity'), ('1000171152', 'recipharm'), ('1000623515', 'suven'), ('1021343', '1021343'),
+      ('1110315', 'mylan'), ('1218077', 'colgate'), ('1220423', 'sanofi'), ('1419498', 'akorn'),
+      ('1811666', 'perrigo'), ('1818911', 'accura'), ('1818977', 'endo'), ('1818977', 'jhp'),
+      ('1876582', 'pfizer'), ('1911445', 'novartis'), ('1931484', 'apotheca'), ('1940465', 'care'),
+      ('1950222', '1950222'), ('1972829', 'ssm'), ('2011222', 'pers'), ('2246315', 'genzyme'),
+      ('2411192', 'nice'), ('2510184', 'mcneil'), ('2517008', 'chemical'), ('3000209996', 'cmc'),
+      ('3001576820', 'apothecary'), ('3001833549', 'app'), ('3002468086', 'unique'), ('3002806849', 'wasserburg'),
+      ('3002807048', 'capua'), ('3002984011', 'cadila'), ('3003194604', 'andrx'), ('3003348498', 'pharmacy'),
+      ('3003348498', 'quot'), ('3003434972', 'leiter'), ('3004021253', 'aurobindo'), ('3004066112', 'medlmmune'),
+      ('3004562873', 'cape'), ('3004575449', 'ajinomoto'), ('3004610460', 'claris'), ('3005430968', 'cadila'),
+      ('3005734706', 'master'), ('3005949964', 'cook'), ('3006316363', 'amylin'), ('3006503102', 'jabil'),
+      ('3007058211', 'excelvision'), ('3008226137', 'laboratoire'), ('3008386908', 'hospira'), ('3008461619', 'aurobindo'),
+      ('3009192575', 'talon'), ('3009569638', 'amwiner'), ('3009724085', 'lowlite'), ('3009883410', 'auronext'),
+      ('3010034070', 'tranzonic'), ('3010199915', 'zs'), ('3010348724', 'fh'), ('3010840309', 'sagent'),
+      ('3010960741', 'tentamus'), ('3011566408', 'gadea'), ('3011761882', 'eht'), ('3011773798', 'spirit'),
+      ('3012144557', 'berkshire'), ('3012384835', 'sincerus'), ('3012465222', 'ram'), ('3012590153', 'akina'),
+      ('3012890460', 'avella'), ('3013118095', 'jacobs'), ('3013712903', 'liva'), ('3014549846', 'pinnacle'),
+      ('3024609429', 'veganicskn')
+         )
        )
   ),
   ekeys as (
@@ -194,6 +217,8 @@ as $$
                  select jsonb_build_object('name', s.legal_name, 'city', s.city, 'state', s.state, 'country', s.country_name)
                    from public.fda_inspections s
                   where p.match_basis = 'fei' and s.fei_number = p.fei
+                    -- [228] 이 회사의 공장인지 확인되지 않은 번호면 남의 회사 이름을 적지 않는다.
+                    and (p.event_kind = 'fda_inspection' or p.fei in (select fei from same_plant))
                   order by (s.inspection_id::text = p.source_ref) desc, s.inspection_end_date desc nulls last
                   limit 1
                ) end

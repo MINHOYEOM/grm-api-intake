@@ -636,6 +636,7 @@ grm-api-intake/
 ├─ pr_merge_plan.py                 # 열린 PR 머지 순서·파일 겹침 예측(읽기 전용)
 ├─ audit_483_inspector_blanks.py    # FDA 483 실사관 빈칸 사유 판정(dry)
 ├─ wl_pair_restore.py               # WL 본문만 바뀐 짝 findings restore 계획 도구(기본 dry)
+├─ ci_quick.py                     # PR 의 전체 시험 앞에서 1분 안팎에 먼저 보는 것(문법·migration 번호·출력 인코딩·파일 목록·골든 자산 해시). 통과해야 샤드가 열리고, 전체 시험은 그대로 다 돈다
 ├─ ci_shard.py                     # CI unittest 샤딩 러너(클래스 단위 LPT 균형, tests/ci_shard_timings.json) — grm-ci.yml 6 샤드 × 3 프로세스
 ├─ intake_exclusion.py             # 수집 제외 장부 — 원천에서 받았지만 규칙으로 의도적으로 버린 문서의 기록(130·214: 483 은 시설 유형과 걸린 낱말까지). 식약처 법령·ICH 도 남긴다. 규칙 버전이 같을 때만 재수신 생략(483 은 12-23 규칙 수정 전에 버린 행을 묶어 두어 자동으로 다시 받지 않음). 시설 유형·걸린 낱말도 함께 보내나 DB 열이 아직 없어 저장되지 않음
 ├─ raw_drift.py                    # [원문 갱신 규칙 R0] 이미 받은 문서의 오늘 판을 정본 raw_json 과 비교해 소스별 같음·다름·흔들린 칸·줄어듦을 health `store.drift` 로 **보고만**(쓰기 없음, `RAW_DRIFT_MEASURE`)

@@ -19,7 +19,7 @@
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다.
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. 갈래 질문(options 에 track)이 있으면 회원이 고르기 전에는 기한 하나를 정하지 않는다.
-     품목별 답 track·submitted_<단계 key>("yes")·due_result(YYYY-MM-DD)·exclusion("requested")은 기한에만 쓴다.
+     품목별 답 track·submitted_<단계 key>("yes"|"preparing", 준비 중은 기한을 바꾸지 않는다)·due_result(YYYY-MM-DD)·exclusion("requested")은 기한에만 쓴다.
    저장: 답과 알림은 member_answer_set/remove(질문 이름은 소문자·숫자·밑줄, 알림은 'mismatch'), 처리 기록은 member_note_set.
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
    허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
@@ -216,7 +216,7 @@
       if (sig.stages && h.status === "yes" && !ended(p)) {
         var a = answers[key] || {}, q = trackAsk(sig);
         h.deadline = deadline(sig, a, kstToday()); h.typed = a.due_result || ""; h.excluded = a.exclusion === "requested";
-        h.steps = h.deadline.all.map(function (x) { return { stage: x, sent: a["submitted_" + x.key] === "yes" }; });
+        h.steps = h.deadline.all.map(function (x) { var v = a["submitted_" + x.key] || ""; return { stage: x, value: v, sent: v === "yes" }; });
         if (q) h.track = { id: q.id, label: q.label, label_en: q.label_en, need: q.need, need_en: q.need_en, options: q.options, value: h.deadline.state === "choose_track" ? "" : a.track || "" };
       }
       (ended(p) ? old : hits).push(h);

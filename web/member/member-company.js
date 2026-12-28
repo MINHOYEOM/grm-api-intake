@@ -398,6 +398,7 @@
     if (h.deadline) term(g, h, box);
     return box;
   }
+  var SENT = { label: "제출 상태", label_en: "Status", options: [{ v: "preparing", ko: "준비 중", en: "In preparation" }, { v: "yes", ko: "제출함", en: "Submitted" }] };
   // 대상으로 정해진 품목의 기한 — 갈래를 고르면 그 갈래의 단계마다 날짜와 제출함이 나온다.
   function term(g, h, box) {
     var k = g.id + "|" + h.seq + "|", who = pname(h.product) + ", ";
@@ -411,11 +412,10 @@
         i.addEventListener("change", function () { commit(i, id + "|due", save("due_result", i.value), function () { i.value = h.typed; }); });
       }
       return el("li", { "class": s.sent ? "mc-st-past" : (h.deadline.missed || []).indexOf(x.key) >= 0 ? "mc-st-now" : null },
-        el("b", null, s.sent ? T("제출함", "Submitted") : x.due ? x.due + ", " + dday(x.due) : ""), el("span", { "class": "mc-sub" }, tx(x, "label")),
+        el("b", null, x.due ? x.due + (s.sent ? "" : ", " + dday(x.due)) : ""), el("span", { "class": "mc-sub" }, tx(x, "label")),
         own && !x.due ? el("span", { "class": "mc-sub" }, tx(x, "due_text")) : null,
         i ? el("label", { "class": "mc-own" }, T("기한 직접 추가", "Add a date"), i) : null,
-        el("button", { type: "button", "class": "mc-lnk", "data-k": id, "aria-label": who + tx(x, "label") + ", " + (s.sent ? T("제출함 되돌리기", "Undo submitted") : T("제출함으로 표시", "Mark as submitted")),
-          on: { click: function (e) { commit(e.currentTarget, id, save("submitted_" + x.key, s.sent ? "" : "yes")); } } }, s.sent ? T("되돌리기", "Undo") : T("제출함으로 표시", "Mark as submitted")));
+        chooser(SENT, who + tx(x, "label") + ", " + tx(SENT, "label"), s.value, id, function (v) { return save("submitted_" + x.key, v); }));
     })));
     if (h.deadline.state === "submitted") return;
     if (h.excluded) box.appendChild(el("span", { "class": "mc-sub" }, T("제외 신청함", "Exclusion requested")));

@@ -55,6 +55,7 @@
 .mc-tracks>div>p{margin-bottom:8px}
 .mc-pick b{font-size:18px}
 .mc-terms{display:grid;gap:18px;padding-top:6px}
+.mc-terms li select{width:100%}
 .mc-terms li{display:grid;gap:3px;justify-items:start}
 .mc-terms b{font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .mc-terms .mc-st-now b{color:var(--coral-2)}

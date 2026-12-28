@@ -292,7 +292,7 @@ class DataTest(unittest.TestCase):
 
     def test_deadline_rule_is_the_mail_rule(self):
         # 같은 파일을 파이썬 시험(mfds_reeval.item_deadline_state)도 읽는다 — 화면과 메일이 다른 날을 말하지 않게.
-        self.assertGreaterEqual(len(self.o["cases"]), 32)
+        self.assertGreaterEqual(len(self.o["cases"]), 33)
         self.assertEqual({c[1]["state"] for c in self.o["cases"]}, {"confirm_target", "not_target", "choose_track", "open", "waiting_notice", "overdue", "submitted"})
         for name, got, want in self.o["cases"]:
             self.assertEqual(got, want, name)

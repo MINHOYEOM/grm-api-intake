@@ -6,7 +6,8 @@
 --   - 그 회사가 받은 처분 가운데 회사·적합판정·제형 전체에 미치는 것(scope·forms 를 원문 범위 그대로, 판정하지 않는다).
 --   - sources[].kinds: 그 자료로 확인한 갈래. 재평가 공고 term, 회수·처분 own. 허가 자료는 갈래가 아니다([]).
 --     회수·처분의 ok_at 은 sync_state job='signal_link'. 없으면 null(화면은 '확인하지 못함').
--- 옮기지 않는 것: 회수 사유·처분 본문(raw_signals 가 정본), 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
+--   - summary: 이미 공개된 국문 지적(findings.finding_text_ko, 공개 조건 그대로)을 그대로 잇는다. 공개된 글이 없는 원문은 싣지 않는다.
+-- 옮기지 않는 것: raw_signals 원문 본문, 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
 -- 회수·처분 ok_at 은 앞선 수집이 식약처 회수·행정처분 원천을 오류 없이 읽은 시각이다(연결 시각이 아니다).
 -- 되돌리기: rollback/229_member_signal_own_recalls_down.sql(224 함수 본문으로 돌리고 표지 함수를 지운다).
 
@@ -78,6 +79,11 @@ as $$
       left join own_scope o on o.raw_signal_id = x.raw_signal_id
      where r.source = 'MFDS' and r.source_kind in ('recall-quality', 'admin-action')
        and r.published_date ~ '^\d{4}-\d{2}-\d{2}$'
+       -- 지적사항 공개 조건(findings_public_read 와 같은 식)을 만족하는 글이 하나도 없는 원문은 뺀다.
+       -- 운영 12-29: 회수 16건이 모두 겹친 글로 묶여 superseded — 같은 제목·업체의 공개된 쪽이 남는다.
+       and exists (select 1 from public.findings f
+                    where f.raw_signal_id = r.raw_signal_id and f.scope_status = 'ok' and f.review_status <> 'rejected'
+                      and (f.finding_text_ko <> '' or f.finding_language = 'KO'))
   ), picked as (
     select s.*,
            case when s.match_by = 'families' then s.match_rule
@@ -121,7 +127,7 @@ as $$
                                      where t.signal_id = p.id and t.item_seq is null and t.entp_key is null), 0))) as obj
         from picked p
       union all
-      -- 회수·처분 원문(raw_signals)의 제목·주소·공개일만. 사유·처분 본문은 옮기지 않는다(원문이 정본).
+      -- 회수·처분: 원문(raw_signals)의 제목·주소·공개일 + 공개된 국문 지적. 원문 본문은 옮기지 않는다.
       select o.published_date::date, 'mfds-raw:' || o.raw_signal_id,
              jsonb_build_object(
                'id', 'mfds-raw:' || o.raw_signal_id,
@@ -129,7 +135,12 @@ as $$
                'kind', case when o.source_kind = 'recall-quality' then '회수' else '행정처분' end,
                'kind_en', case when o.source_kind = 'recall-quality' then 'Recall' else 'Administrative action' end,
                'src', '식약처', 'src_en', 'MFDS', 'title', o.title, 'title_en', null,
-               'summary', '', 'summary_en', null, 'published', o.published_date,
+               -- 사유 = 이미 공개된 국문 지적 그대로(새로 요약하지 않는다). 영문 공개본은 없어 null.
+               'summary', coalesce((select string_agg(f.finding_text_ko, E'\n' order by f.finding_id)
+                                      from public.findings f
+                                     where f.raw_signal_id = o.raw_signal_id and f.scope_status = 'ok'
+                                       and f.review_status <> 'rejected' and f.finding_text_ko <> ''), ''),
+               'summary_en', null, 'published', o.published_date,
                'url', case when o.official_url ~ '^https://' then o.official_url end, 'ref', false,
                'match', jsonb_strip_nulls(jsonb_build_object('seqs', o.seqs, 'check_seqs', o.check_seqs)))
              || jsonb_strip_nulls(jsonb_build_object(

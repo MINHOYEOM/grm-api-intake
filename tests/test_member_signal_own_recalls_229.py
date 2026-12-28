@@ -49,6 +49,14 @@ class Migration229(unittest.TestCase):
         self.assertNotIn("mfds_signals_same_ingredient", b)
         self.assertIn("'ref', false", b)
 
+    def test_hidden_findings_stay_hidden_and_reason_is_the_public_text(self) -> None:
+        b = body(UP)
+        public = ("f.scope_status = 'ok' and f.review_status <> 'rejected'\n"
+                  "                      and (f.finding_text_ko <> '' or f.finding_language = 'KO')")
+        self.assertIn(public, b)          # findings_public_read 와 같은 식
+        self.assertIn("string_agg(f.finding_text_ko, E'\\n' order by f.finding_id)", b)
+        self.assertIn("'summary_en', null", b)
+
     def test_https_only_url(self) -> None:
         self.assertIn("case when o.official_url ~ '^https://' then o.official_url end", body(UP))
 

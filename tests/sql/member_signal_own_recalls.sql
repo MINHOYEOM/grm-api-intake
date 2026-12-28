@@ -20,6 +20,10 @@ create function auth.uid() returns uuid language sql stable as $$
 create table public.raw_signals (
   raw_signal_id text primary key, source text, source_kind text, published_date text, title text, firm_name text,
   official_url text, raw_json text, row_json text);
+-- 공개 지적사항 findings 도 229 가 읽는 칸만(운영 칸 이름·형 그대로)
+create table public.findings (
+  finding_id text primary key, raw_signal_id text, finding_text text, finding_text_ko text, finding_language text,
+  scope_status text, review_status text);
 \ir ../../web/migrations/221_member_items.sql
 \ir ../../web/migrations/222_mfds_permit_store.sql
 \ir ../../web/migrations/223_mfds_signal_product.sql
@@ -52,17 +56,32 @@ insert into public.raw_signals (raw_signal_id, source, source_kind, published_da
   ('mfds-recall-2', 'MFDS', 'recall-quality', '2026-12-21', '남의정 회수', '남의제약(주)', 'https://example.test/r2', '{}'),
   ('mfds-action-1', 'MFDS', 'admin-action', '2026-12-22', '가상제약 해당제형 제조업무정지', '가상제약(주)', 'https://example.test/a1', '{}'),
   ('mfds-action-2', 'MFDS', 'admin-action', '2026-12-23', '가상 후보 둘', '가상제약(주)', 'http://example.test/a2', '{}'),
+  ('mfds-action-3', 'MFDS', 'admin-action', '2026-12-25', '가상제약 제조업무 전체 정지', '가상제약(주)', 'https://example.test/a3', '{}'),
+  -- 겹친 글로 묶여 숨긴 회수(운영 16건과 같은 모양): 같은 제목·업체의 공개된 쪽(recall-1)만 남아야 한다
+  ('mfds-recall-3', 'MFDS', 'recall-quality', '2026-12-20', '가상정 회수', '가상제약(주)', 'https://example.test/r3', '{}'),
   ('mfds-guide-1', 'MFDS', 'guidance-industry', '2026-12-24', '안내서', '', 'https://example.test/g1', '{}');
 insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version) values
   ('mfds-recall-1', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('1', 64), 't'),
   ('mfds-recall-2', 'recall-quality', '남의제약(주)', '{items}', '{}', repeat('2', 64), 't'),
   ('mfds-action-1', 'admin-action', '가상제약(주)', '{dosage_form}', '{정제}', repeat('3', 64), 't'),
-  ('mfds-action-2', 'admin-action', '가상제약(주)', '{items}', '{}', repeat('4', 64), 't');
+  ('mfds-action-2', 'admin-action', '가상제약(주)', '{items}', '{}', repeat('4', 64), 't'),
+  ('mfds-action-3', 'admin-action', '가상제약(주)', '{firm}', '{}', repeat('5', 64), 't'),
+  ('mfds-recall-3', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('6', 64), 't');
 insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role, mention, firm_name) values
   ('mfds-recall-1', 1, '300000001', 'code', 'holder', '가상정', '가상제약(주)'),
   ('mfds-recall-2', 1, '300000009', 'code', 'holder', '남의정', '남의제약(주)'),
   ('mfds-action-2', 1, '300000001', 'check', 'holder', '가상', '가상제약(주)'),
-  ('mfds-action-2', 2, '300000002', 'check', 'holder', '가상', '가상제약(주)');
+  ('mfds-action-2', 2, '300000002', 'check', 'holder', '가상', '가상제약(주)'),
+  ('mfds-recall-3', 1, '300000001', 'code', 'holder', '가상정', '가상제약(주)');
+insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status) values
+  ('f-r1', 'mfds-recall-1', '원문 사유', '표시기재 오류로 회수', 'KO', 'ok', 'accepted'),
+  ('f-r2', 'mfds-recall-2', '원문', '함량 부적합', 'KO', 'ok', 'accepted'),
+  ('f-a1', 'mfds-action-1', '원문', '정제 제조업무정지 1개월', 'KO', 'ok', 'accepted'),
+  ('f-a2a', 'mfds-action-2', '원문', '첫째 사유', 'KO', 'ok', 'accepted'),
+  ('f-a2b', 'mfds-action-2', '원문', '둘째 사유', 'KO', 'ok', 'accepted'),
+  ('f-a2c', 'mfds-action-2', '원문', '거절한 글', 'KO', 'ok', 'rejected'),
+  ('f-a3', 'mfds-action-3', '원문', '제조업무 전체 정지 3개월', 'KO', 'ok', 'accepted'),
+  ('f-r3', 'mfds-recall-3', '원문', '표시기재 오류로 회수', 'KO', 'superseded', 'accepted');
 
 -- 회원 1: 자기 회사 회수·처분만, 남의 회수는 없다
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
@@ -71,12 +90,23 @@ declare r jsonb := public.member_signal_list(); x jsonb; ids text;
 begin
   select string_agg(i->>'id', ',' order by i->>'id') into ids
     from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%';
-  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-recall-1' then
+  -- 숨긴 회수(recall-3)는 없고, 같은 회수는 공개된 쪽(recall-1)으로 남는다. 회사 전체 처분(action-3)은 제품 없이도 나온다.
+  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-recall-1' then
     raise exception '직접 해당: %', ids; end if;
+  select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-3';
+  if x->'scope' <> '["firm"]' or x->'match' <> '{}' or x->>'summary' <> '제조업무 전체 정지 3개월' then raise exception '회사 전체 처분: %', x; end if;
+  -- 사유 = 공개된 국문 지적 그대로, 여럿이면 줄로 잇고 거절한 글은 뺀다. 영문 공개본은 없어 null.
+  if (select i->>'summary' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-2') <> E'첫째 사유\n둘째 사유' then
+    raise exception '사유 여럿'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%' and coalesce(i->>'summary', '') = '') then
+    raise exception '사유가 빈 회수·처분'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%' and i->>'summary_en' is not null) then
+    raise exception '영문 사유를 지어냈다'; end if;
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-1';
   if x->>'kind_code' <> 'recall' or x->'match'->'seqs' <> '["300000001"]' or x->'match' ? 'check_seqs' then raise exception '회수 한 건: %', x; end if;
   if x->>'url' <> 'https://example.test/r1' or x->>'published' <> '2026-12-20' or x->>'ref' <> 'false' then raise exception '회수 칸: %', x; end if;
-  if x::text like '%비밀 사유%' then raise exception '원문 본문을 옮겼다'; end if;
+  if x::text like '%비밀 사유%' or x::text like '%원문 사유%' then raise exception '원문 본문을 옮겼다'; end if;
+  if x->>'summary' <> '표시기재 오류로 회수' then raise exception '회수 사유: %', x->>'summary'; end if;
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-1';
   if x->>'kind_code' <> 'action' or x->'scope' <> '["dosage_form"]' or x->'forms' <> '["정제"]' or x->'match' <> '{}' then
     raise exception '제형 범위 처분: %', x; end if;
@@ -115,7 +145,7 @@ declare ids text;
 begin
   select string_agg(i->>'id', ',' order by i->>'id') into ids
     from jsonb_array_elements(public.member_signal_list('가상제약')->'items') i where i->>'id' like 'mfds-raw:%';
-  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-recall-1' then raise exception '미리 보기: %', ids; end if;
+  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-recall-1' then raise exception '미리 보기: %', ids; end if;
 end $$;
 
 -- 권한은 224 그대로: 안쪽 함수는 아무 역할에도 열지 않는다

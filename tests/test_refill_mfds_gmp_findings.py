@@ -467,6 +467,11 @@ class ChosenTextTest(unittest.TestCase):
             self.assertEqual((q["todo"], q["insert"], q["absent"], q["text_waiting"], q["raw"]), (False, [], [], waiting, p["raw"]))
             self.assertEqual([(g["finding_id"], g["finding_text"]) for g in q["grown"]], [(i, self.text) for i in waiting])
 
+        q = tool.plan_document(row, payload(self.NEW), self.live, today=DAY, fill={self.fid})      # 새 줄까지 아직 안 들어간 때
+        self.assertEqual((q["why"], ids(q["insert"]), ids(q["grown"])), ([], ids(p["insert"]), [self.fid]))
+        self.live[1]["scope_status"] = "not_finding"                                               # 그사이 사람이 숨겼으면 글을 바꾸지 않는다
+        self.assertEqual(tool.plan_document(row, payload(self.NEW), self.live, today=DAY, fill={self.fid})["grown"], [])
+
     def test_text_swapped_first(self):
         p, q = plan(self.OLD, self.NEW, fill={self.fid}), plan(self.OLD, self.NEW, self.swapped, fill={self.fid})
         self.assertEqual((q["why"], q["grown"], ids(q["insert"]), q["raw"]), ([], [], ids(p["insert"]), p["raw"]))

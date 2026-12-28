@@ -205,10 +205,8 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
         n = stored_ordinal(row, f)
         known = next((i for i, a in enumerate(anchors) if a[1] == text), None)
         if known is None and n is None:         # 지적의 글만 먼저 바뀐 문서: 저장된 줄이 아직 옛 글이면 번호로 짝을 찾는다
-            known = next((i for i, a in enumerate(anchors) if a[2] and gf.finding_from_raw_signal(
-                row, finding_text=a[1], ordinal=a[0])["finding_id"] == f["finding_id"]), None)
-            if known is not None:
-                anchors[known] = (anchors[known][0], text, {})
+            if any(gf.finding_from_raw_signal(row, finding_text=a[1], ordinal=a[0])["finding_id"] == f["finding_id"] for a in anchors):
+                continue
         elif known is None:                     # 원문만 먼저 바뀐 문서: 글 바꾸기가 아직 남았다
             known = next((i for i, a in enumerate(anchors) if a[0] == n and a[1] not in saved and f["finding_id"] in chosen and split.is_public(f)), None)
             if known is not None:

@@ -7,17 +7,25 @@ name: GRM MFDS 의약품 허가 자료 받기
 # ★손으로 돌릴 때 기본은 저장 없음. survey = 저장 없이 전체를 받아 길이·날짜·코드·업체 수·카보머류 코드를 센다.
 #   로그에는 숫자만, 업체명·성분명 예시는 아티팩트(14일)에만. 사업자번호 칸은 수집 도구가 읽자마자 버린다.
 # ★exit 2 = 응답 이상·빈 쪽·줄 수 부족·저장 실패·끊김 → 이어하기 지점과 성공 기록을 옮기지 않고 빨갛게 끝난다.
+# ★공고 정본이 main 에 들어오면(아래 push 경로) signals 를 넣는다 — 저장소 변수 GRM_MEMBER_SIGNALS_AUTO='true' 일 때만
+#   (migration 224 적용 뒤 켠다). 식약처에 묻지 않는다. 넣기 함수가 줄 수·지문을 정본과 견주고 어긋나면 아무것도 바꾸지 않는다.
 
 on:
   schedule:
     - cron: '37 9 * * *'
     - cron: '37 10 3 * *'
+  push:
+    branches: [main]
+    paths:
+      - 'web/data/mfds_reevaluation_notices.json'
+      - 'web/data/mfds_member_signal_ingredients.json'
+      - 'mfds_reeval.py'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'delta = 변경분 / full = 전체(이어하기) / survey = 저장 없이 세기 / firm = 한 회사 / signals = 회원 시그널 정본 넣기'
+        description: 'delta = 변경분 / full = 전체(이어하기) / survey = 저장 없이 세기 / firm = 한 회사 / signals = 회원 시그널 정본 넣기 / volume = 회사 크기별 시그널 수 세기(저장·첨부 없음)'
         type: choice
-        options: ['survey', 'delta', 'full', 'firm', 'signals']
+        options: ['survey', 'delta', 'full', 'firm', 'signals', 'volume']
         default: 'survey'
       apply:
         description: 'true = Supabase 에 저장(survey 는 언제나 저장하지 않는다)'
@@ -35,6 +43,14 @@ on:
         description: 'full 을 1쪽부터 새로'
         type: boolean
         default: false
+      page_delay:
+        description: '쪽(500품목) 사이 쉬는 초. 첫 전체 적재는 60 — 쓰기(WAL)를 시간에 고르게 편다'
+        type: string
+        default: '2'
+      days:
+        description: 'volume 일 때 최근 며칠의 시그널을 세나'
+        type: string
+        default: '90'
 
 permissions:
   contents: read
@@ -45,7 +61,10 @@ concurrency:
 
 jobs:
   sync:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_MFDS_PERMIT_SYNC == 'true' }}
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.ENABLE_MFDS_PERMIT_SYNC == 'true') ||
+      (github.event_name == 'push' && vars.GRM_MEMBER_SIGNALS_AUTO == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -63,13 +82,18 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # schedule 이벤트엔 inputs 가 빈 문자열 → 매달 3일 칸이면 full, 아니면 delta. 예약 실행은 저장한다.
-          GRM_MODE: ${{ inputs.mode || (github.event.schedule == '37 10 3 * *' && 'full' || 'delta') }}
-          GRM_APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+          # push(공고 정본이 바뀜) = signals 넣기.
+          GRM_MODE: ${{ inputs.mode || (github.event_name == 'push' && 'signals') || (github.event.schedule == '37 10 3 * *' && 'full' || 'delta') }}
+          GRM_APPLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.apply == true }}
           GRM_ENTP: ${{ inputs.entp_name }}
           GRM_NO_RECORD_NEW: ${{ inputs.no_record_new == true }}
           GRM_RESTART: ${{ inputs.restart == true }}
+          GRM_PAGE_DELAY: ${{ inputs.page_delay || '2' }}
+          GRM_DAYS: ${{ inputs.days || '90' }}
         run: |
           set -o pipefail
+          case "$GRM_PAGE_DELAY" in ''|*[!0-9]*) echo "page_delay 는 0~300 정수만"; exit 2 ;; esac
+          if [ "$GRM_PAGE_DELAY" -gt 300 ]; then echo "page_delay 는 0~300 정수만"; exit 2; fi
           ARGS=(--mode "$GRM_MODE")
           case "$GRM_MODE" in
             survey) ARGS+=(--out permit_report.json) ;;
@@ -79,6 +103,12 @@ jobs:
               if [ "$GRM_APPLY" = "true" ]; then ARGS+=(--apply); fi
               if [ "$GRM_NO_RECORD_NEW" = "true" ]; then ARGS+=(--no-record-new); fi
               if [ "$GRM_RESTART" = "true" ]; then ARGS+=(--restart); fi
+              ARGS+=(--delay "$GRM_PAGE_DELAY")
+              ;;
+            volume)
+              # 저장 없음·첨부 없음(--out 금지): 허가 자료 전체를 메모리로 받고 raw_signals 를 GET 으로만 읽어 크기 칸별 숫자만 찍는다.
+              case "$GRM_DAYS" in ''|*[!0-9]*) echo "days 는 숫자만"; exit 2 ;; esac
+              ARGS+=(--days "$GRM_DAYS")
               ;;
             signals)
               # 식약처에 묻지 않는다. 기본 미리보기, apply 면 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다.
@@ -97,7 +127,8 @@ jobs:
             echo ""
             if [ -f permit_stdout.json ]; then
               echo '```'
-              python -c "import json,sys; d=json.load(open('permit_stdout.json',encoding='utf-8')); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','line','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
+              # 로그 줄(grm_common.log)도 stdout 에 섞인다 — 마지막 JSON 덩어리만 읽는다
+              python -c "import json,sys; s=open('permit_stdout.json',encoding='utf-8').read(); i=s.rfind(chr(10)+'{'+chr(10)); d=json.loads(s[i+1:] if i>=0 else s); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','line','days','since','permits','signals_read','skipped','buckets','material','missing_items','form_actions','reeval_name_links','permit_api_check','firms_without_active_items','signal_firms','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

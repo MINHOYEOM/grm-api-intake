@@ -51,7 +51,7 @@ function links(n) { let r = n.tagName === 'A' ? [{ text: n.textContent, href: n.
   n.children.forEach(c => { r = r.concat(links(c)); }); return r; }
 function snap() { const $ = id => document.getElementById(id);
   return { best: $('sr-best').hidden ? null : $('sr-best').textContent, bestLinks: $('sr-best').hidden ? [] : links($('sr-best')),
-    pills: links($('sr-pills')), note: $('sr-note').hidden ? '' : $('sr-note').textContent,
+    pills: links($('sr-pills')), fix: $('sr-fix').hidden ? '' : $('sr-fix').textContent, note: $('sr-note').hidden ? '' : $('sr-note').textContent,
     hits: $('sr-hits').children.filter(c => c.className === 'sr-hit').length, head: $('sr-hits-h').textContent }; }
 setTimeout(() => { const early = snap();
   setTimeout(() => process.stdout.write(JSON.stringify({ early, end: snap(), calls })), (sc.certMs || 0) + 1500); }, 150);

@@ -159,6 +159,9 @@ globalThis.location = {hostname: HOST, search: ''};
   out.names = Object.fromEntries(['카보머934', '카보머941', '카보머1342', '카르보머934P', '카르복시비닐폴리머940', '카보머호모폴리머', '카보머호머폴리머', '카르보머스', '카보머 인터폴리머', '카보머971G', '카보머980', '카보머(940)', '카보머나트륨혼합물', '정제수'].map(n => [n, one(n)]));
   out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
   out.sched = [P.schedule(cb0().stages, '2026-12-28'), P.schedule(cb0().stages, '2027-01-05')].map(x => [x.due, x.rows.map(r => r.state), x.rows[0].due]);
+  const ck = {id: 'n', match: {check_seqs: ['1']}, asks: [{id: 'target', label: '대상', need: '제품명과 업체명 일치, 확인 필요', options: [{v: 'yes', ko: '대상', hit: true}, {v: 'no', ko: '대상 아님', hit: false}]}]};
+  const p1 = P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: '정제수'}), jj = (x, a) => { const h = P.judge(x, p1, a); return [h.status, h.need || '', h.field]; };
+  out.check = [jj(ck), jj(ck, {target: 'yes'}), jj(ck, {target: 'no'}), jj({match: {excipients: ['정제수']}})];
   function cb0() { return GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'mfds-2026-164'); }
   const sc = await D.load(GRM_MEMBER_SAMPLE.db[4].info), sg = id => sc.signals.find(x => x.id === id);
   out.notice = [sg('mfds-2026-527').hits.map(h => h.seq).sort(), sg('mfds-2026-164').hits.length, sg('mfds-2026-164').ended.map(h => h.seq)];
@@ -246,6 +249,10 @@ class DataTest(unittest.TestCase):
         self.assertIsNone(n["정제수"])
         # 둘이 함께 있으면 순서와 무관하게 대상 등급이 이긴다
         self.assertEqual(self.o["two"], [maker, maker, ["yes", ""]])
+
+    def test_name_match_waits_for_the_member(self):
+        self.assertEqual(self.o["check"], [["ask", "제품명과 업체명 일치, 확인 필요", "name"], ["yes", "", "name"], ["no", "", "name"],
+                                           ["ask", "", "excipient"]])   # 물을 것이 없는 이름 일치도 해당이 되지 않는다
 
     def test_staged_dates(self):
         self.assertEqual(self.o["sched"], [["2026-12-31", ["next", "past", "past"], "2026-12-31"], ["2026-12-31", ["past"] * 3, "2026-03-31"]])

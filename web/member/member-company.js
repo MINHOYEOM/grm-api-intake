@@ -59,7 +59,7 @@
   function verdict(s, h) { return el("span", { "class": "mc-v mc-v-" + s }, (s === "ask" && h && tx(h, "need")) || VERDICT[s]); }
   function basis(h) {
     var lab = { active: T("허가 주성분: ", "Active ingredient on permit: "), excipient: T("허가 첨가제: ", "Excipient on permit: "),
-      product: T("품목기준코드 일치: ", "Item code match: ") }[h.field] || "";
+      product: T("품목기준코드 일치: ", "Item code match: "), name: T("제품명과 업체명 일치: ", "Product and firm name match: ") }[h.field] || "";
     return ko("span", "mc-sub", lab + (h.field === "product" ? h.seq : h.text));
   }
 

@@ -121,7 +121,7 @@
 
   // ── 판정 — 해당(yes) / 확인 필요(ask) / 해당 아님(no) / 다른 회사 사례(ref). 걸리는 데가 없으면 null.
   // 허가 표기만으로는 '해당'도 '해당 아님'도 내지 않는다. 둘은 품목기준코드가 같거나 회원이 답했을 때만 나온다.
-  // 시그널의 match: seqs(품목기준코드), actives·excipients(이름 완전 일치), codes(성분 코드),
+  // 시그널의 match: seqs(품목기준코드), check_seqs(제품명·업체명으로 맞춘 품목 — 회원이 대상인지 고른다), actives·excipients(이름 완전 일치), codes(성분 코드),
   //   families [{stems, ask}] — 이름 앞부분이 같고 뒤가 등급 표기뿐인 것. 그 등급이 ask 질문의 허가 표기 값이 된다.
   function graded(name, fam) {
     var k = ingrKey(name).replace(/[()\[\]]/g, ""), best = "";
@@ -133,6 +133,7 @@
   function judge(sig, p, ans) {
     var m = sig.match || {}, hits = [], field = "";
     if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, status: "yes", field: "product", text: p.name, own: !sig.stages, asks: [], given: [] };
+    if ((m.check_seqs || []).indexOf(p.seq) >= 0) { hits.push({ name: p.name, known: {} }); field = "name"; }
     [["active", p.actives, m.actives], ["excipient", p.excipients, m.excipients]].forEach(function (x) {
       var names = (x[2] || []).map(ingrKey), fams = x[0] === "excipient" ? m.families || [] : [];
       if (!x[2] && !fams.length) return;
@@ -160,8 +161,8 @@
       if (o && o.hit === false) no = true;
       if (!o && !open) open = q;
     });
-    out.status = no ? "no" : open ? "ask" : "yes";
-    if (out.status === "ask") { out.need = open.need; out.need_en = open.need_en; }
+    out.status = no ? "no" : open || !out.asks.length ? "ask" : "yes";   // 물을 것이 없는 이름 일치는 해당으로 올리지 않는다
+    if (open && !no) { out.need = open.need; out.need_en = open.need_en; }
     return out;
   }
   // 단계가 여럿인 기한 — 다음에 올 날이 기한이고, 모두 지났으면 마지막 날이다.

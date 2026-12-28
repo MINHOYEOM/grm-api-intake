@@ -368,6 +368,12 @@ def _append_raw_signal_with_findings(
             and str(raw_signal.get("source") or "") in (SOURCE_EU_GMP_NCR, SOURCE_MHRA_GMP_NCR)):
         findings = []
 
+    # [2026-12-28] 저장된 식약처 실사도 같다 — 표를 더 잘 읽게 되면 뭉친 옛 1건 옆에 줄마다 새 지적이 들어간다.
+    if (raw_result.status == "duplicate" and findings
+            and (raw_signal.get("source"), raw_signal.get("source_kind")) == ("MFDS", "gmp-inspection")):
+        log("WARN", f"이미 저장된 식약처 실사 {raw_signal.get('document_id')}: 읽은 지적 {len(findings)}건은 여기서 넣지 않음")
+        findings = []
+
     invalid = 0
     errors: list[str] = []
     valid_findings: list[dict[str, Any]] = []

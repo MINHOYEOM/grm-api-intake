@@ -6,8 +6,10 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -288,6 +290,40 @@ class CliContractTest(unittest.TestCase):
             _, out = self._run(argv)
             for v in out.values():
                 self.assertNotIn("\n", v)
+
+
+class MonitorOnlyTest(unittest.TestCase):
+    """[2026-12-28] 예약 보완기가 대신 띄운 감시는 어떤 상태에서도 발행 단계를 기동하지 않는다."""
+
+    WF = (Path(w.__file__).parent / ".github/workflows/grm-publish-watchdog.yml").read_text(encoding="utf-8")
+
+    def test_never_starts_a_publish_step(self):
+        for delta in (False, True):
+            for pr in (False, True):
+                for n in range(4):
+                    self.assertFalse(w.decide_dispatch(delta, pr, n, monitor_only=True)[0])
+                    for hour in range(24):
+                        self.assertFalse(w.decide_assemble(delta, pr, hour, n, monitor_only=True)[0])
+
+    def test_alarm_verdict_is_the_same_as_a_failed_recovery(self):
+        for delta in (False, True):
+            for pr in (False, True):
+                for hour in range(24):
+                    self.assertEqual(w.decide_escalate(delta, False, hour, publish_pr_exists=pr, monitor_only=True)[0],
+                                     w.decide_escalate(delta, False, hour, publish_pr_exists=pr)[0])
+        self.assertNotIn("자가 복구 실패", w.decide_escalate(False, False, 16, monitor_only=True)[1])
+
+    def test_every_starting_step_is_closed_in_monitor_only(self):
+        steps = self.WF.split("\n      - ")
+        starts = [s for s in steps if re.search(r"(?m)^\s+(?:if ! )?gh workflow run|/dispatches|createWorkflowDispatch|createDispatchEvent", s)]
+        self.assertEqual(len(starts), 2)            # 브릿지·조립. 늘면 여기서 다시 판단한다
+        for s in starts:
+            self.assertRegex(s, r"\n        if: [^\n]*&& github\.event\.inputs\.monitor_only != 'true'\n")
+        self.assertEqual(self.WF.count("ARGS+=(--monitor-only)"), self.WF.count("python publish_watchdog.py "))
+
+    def test_watchdog_has_no_mail_path(self):
+        self.assertNotRegex(self.WF.lower(), r"brevo|smtp|newsletter")
+        self.assertEqual(set(re.findall(r"secrets\.(\w+)", self.WF)), set())
 
 
 if __name__ == "__main__":

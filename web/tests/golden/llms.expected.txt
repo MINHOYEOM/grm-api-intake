@@ -17,7 +17,7 @@
 - [문서로 찾기](https://grm-solutions.com/findings/docs/): 실사 문서 단위 한국어 정리 3,903건 — 기관·연도별 색인
 - [지적 경향](https://grm-solutions.com/findings/trends/): 최근 12개월 지적 영역 순위 · 많이 인용된 조항
 - [FDA 실사 결과](https://grm-solutions.com/findings/inspections/): FDA GMP 실사 등급(NAI·VAI·OAI) 연도별·국가별 집계
-- [데이터 현황](https://grm-solutions.com/findings/coverage/): 소스 구성 · 연도별 확보량 · 수집 범위와 한계
+- [데이터 현황](https://grm-solutions.com/findings/coverage/): 자료별 비중 · 연도별 확보량 · 수집 범위와 한계
 - [업체 조회](https://grm-solutions.com/findings/firm/): 업체명으로 그 업체의 지적 이력 조회
 - [483 회신 점검](https://grm-solutions.com/findings/reply/): FDA가 회사 회신을 부족하다고 본 이유로 만든 질문과 근거 경고서한 문장
 

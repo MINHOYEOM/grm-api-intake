@@ -79,6 +79,8 @@ CHECK_INPUTS: dict[str, dict[str, str]] = {
     "grm-delta-bridge.yml": {"compare_only": "true", "publish_date": PUBLISH_DATE_KST},
     "grm-mfds-gmp-cert-monthly.yml": {"mode": "dry-run"},
     "grm-rum-analytics.yml": {"probe": "true"},
+    # 발행 감시는 그대로 띄우면 브릿지·조립까지 기동한다. 감시만 대신하고, 복구를 겸한 본실행의 누락은 계속 알린다.
+    "grm-publish-watchdog.yml": {"monitor_only": "true"},
 }
 
 

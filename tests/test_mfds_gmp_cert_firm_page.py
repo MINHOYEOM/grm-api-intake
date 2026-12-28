@@ -49,6 +49,28 @@ class GmpCertSnapshotTests(unittest.TestCase):
         # 별칭 키는 정본으로 접힌다(grm_findings.FIRM_KEY_ALIASES = firm_alias 시드)
         self.assertIn(render._canonical_firm_key("akorn ag"), idx)
 
+    def test_page_shows_only_current_like_lookup_screen(self):
+        """조회 화면(205)과 같은 줄: 갱신 전 옛 판정서·기한 지난 것은 싣지 않는다."""
+        row = lambda until, on=True: {"valid_until": until, "listed_now": on}
+        idx = {"a": [row("2030-02-21"), row("2027-02-21", False)], "b": [row("2026-12-01")], "c": [row("2028-01-01")]}
+        got = render.firm_gmp_current(idx, "2026-12-24")
+        self.assertEqual(got, {"a": [row("2030-02-21")], "c": [row("2028-01-01")]})
+        # 목록을 덜 받은 날(대부분 '목록에 없음')에는 판정서를 통째로 지우지 않는다
+        partial = {"a": [row("2030-02-21"), row("2028-01-01", False), row("2029-01-01", False)]}
+        self.assertEqual(render.firm_gmp_current(partial, "2026-12-24"), partial)
+        self.assertEqual(render.firm_gmp_current({}, ""), {})
+
+    def test_committed_snapshot_page_rows_are_all_current(self):
+        snap = render.load_mfds_gmp_certs(render.MFDS_GMP_CERT_FILE)
+        if not snap:
+            self.skipTest("스냅샷 없음")
+        full = render.firm_gmp_cert_index(snap, render._canonical_firm_key)
+        rows = render.firm_gmp_current(full, snap["measured_on"])
+        self.assertTrue(rows)
+        self.assertTrue(all(r["listed_now"] for v in rows.values() for r in v))
+        self.assertEqual({k for k, v in full.items() if any(r["listed_now"] and r["valid_until"] >= snap["measured_on"]
+                                                             for r in v)}, set(rows))
+
     def test_empty_or_bad_rpc_keeps_last_file(self):
         with self.assertRaises(RuntimeError):
             fdr.write_gmp_certs(Path(tempfile.gettempdir()) / "never.json", [])

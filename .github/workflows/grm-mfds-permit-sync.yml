@@ -35,6 +35,10 @@ on:
         description: 'full 을 1쪽부터 새로'
         type: boolean
         default: false
+      days:
+        description: 'volume 일 때 최근 며칠의 시그널을 세나'
+        type: string
+        default: '90'
 
 permissions:
   contents: read
@@ -68,6 +72,7 @@ jobs:
           GRM_ENTP: ${{ inputs.entp_name }}
           GRM_NO_RECORD_NEW: ${{ inputs.no_record_new == true }}
           GRM_RESTART: ${{ inputs.restart == true }}
+          GRM_DAYS: ${{ inputs.days || '90' }}
         run: |
           set -o pipefail
           ARGS=(--mode "$GRM_MODE")
@@ -82,6 +87,8 @@ jobs:
               ;;
             volume)
               # 저장 없음·첨부 없음(--out 금지): 허가 자료 전체를 메모리로 받고 raw_signals 를 GET 으로만 읽어 크기 칸별 숫자만 찍는다.
+              case "$GRM_DAYS" in ''|*[!0-9]*) echo "days 는 숫자만"; exit 2 ;; esac
+              ARGS+=(--days "$GRM_DAYS")
               ;;
             signals)
               # 식약처에 묻지 않는다. 기본 미리보기, apply 면 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다.
@@ -101,7 +108,7 @@ jobs:
             if [ -f permit_stdout.json ]; then
               echo '```'
               # 로그 줄(grm_common.log)도 stdout 에 섞인다 — 마지막 JSON 덩어리만 읽는다
-              python -c "import json,sys; s=open('permit_stdout.json',encoding='utf-8').read(); i=s.rfind(chr(10)+'{'+chr(10)); d=json.loads(s[i+1:] if i>=0 else s); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','line','days','since','permits','signals_read','skipped','buckets','material','missing_items','form_actions','reeval_name_links','permit_api_check','firms_without_active_items','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
+              python -c "import json,sys; s=open('permit_stdout.json',encoding='utf-8').read(); i=s.rfind(chr(10)+'{'+chr(10)); d=json.loads(s[i+1:] if i>=0 else s); print(json.dumps({k:d.get(k) for k in ('mode','ok','error','line','days','since','permits','signals_read','skipped','buckets','material','missing_items','form_actions','reeval_name_links','permit_api_check','firms_without_active_items','signal_firms','total','received','pages','distinct_item_seq','missed_by_delta','total_drift')}, ensure_ascii=False, indent=1))" || cat permit_stdout.json
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

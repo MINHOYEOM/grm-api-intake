@@ -218,6 +218,7 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     # 허가 자료에 없는 품목코드(서로 다른 코드 단위): 수집 때 조회한 품목구분 · 같은 업체에 같은 이름 허가가 있는지 · 코드의 연도
     missing: dict[str, dict[str, Any]] = {}
     form_actions = {"scope_dosage_form": 0, "forms_named": 0, "forms_mapped": 0, "forms_unmapped": 0}
+    signal_firms: set[str] = set()       # 회수·처분을 받은 업체 키(수만 내보낸다)
     for s in signals:
         kind = s.get("source_kind")
         if kind not in KINDS:
@@ -246,6 +247,8 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
         own_fk = gsp.firm_key(raw.get("ENTRPS") or raw.get("ENTP_NAME") or s.get("firm_name") or "")
         if not own_fk:
             skipped["no_firm"] += 1
+        else:
+            signal_firms.add(own_fk)
         linked = [lk.item_seq for lk in found.links if lk.item_seq]
         first_seq = (gsp.split_item_seqs(str(raw.get("ITEM_SEQ") or "")) or [""])[0]
         for lk in found.links:
@@ -333,6 +336,10 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
             n[v] = len(set().union(*(h.get(c, set()) for c in cats)))
         per_bucket[bucket_of(f.active, f.material / f.active)].append(n)
     out = {"buckets": {}, "firms_without_active_items": no_active, "signals_read": seen, "skipped": skipped}
+    # 회수·처분 업체 가운데 허가 자료(완제·원료 의약품)에 없는 곳 = 회사 찾기·등록에 안 나오는 곳. 유효 품목이 없는 곳은 따로.
+    out["signal_firms"] = {"distinct": len(signal_firms),
+                           "not_in_permits": sum(1 for k in signal_firms if k not in firms),
+                           "no_active_items": sum(1 for k in signal_firms if k in firms and not firms[k].active)}
     for b, rows in per_bucket.items():
         out["buckets"][b] = {"firms": len(rows),
                              **{c: _stats([r[c] for r in rows]) for c in CATS + tuple(VIEWS)}}

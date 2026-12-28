@@ -102,6 +102,10 @@ class Count(unittest.TestCase):
         self.assertEqual(self.res["skipped"]["inspect_no_finding"], 1)
         self.assertEqual(self.res["signals_read"], {"recall-quality": 2, "admin-action": 1, "gmp-inspection": 2})
 
+    def test_signal_firms_outside_permits_are_counted(self):
+        # r1 가상·r2 구주는 허가 자료에 있고, a1 없는제약은 없다(회사 찾기에 안 나오는 곳)
+        self.assertEqual(self.res["signal_firms"], {"distinct": 3, "not_in_permits": 1, "no_active_items": 0})
+
     def test_stats(self):
         self.assertEqual(sv._stats([0, 0, 1, 5, 9, 2, 0, 0, 3, 4]),
                          {"median": 1.5, "p90": 5, "max": 9, "zero_ratio": 0.4})

@@ -2841,6 +2841,10 @@
     return "";
   }
 
+  function _bareFirm(n) {
+    return n.replace(/\(주\)|㈜|주식회사/g, " ").trim() /* i18n-ignore */
+      .replace(/(?:[\s,]+(?:incorporated|inc|limited|ltd|llc|corporation|corp|company|co|gmbh|ag|plc|pvt|private)\.?)+$/i, "").trim();
+  }
   // [12-25] 0건일 때만 — 문장에 없는 꼴로 적힌 이름을 문장에 있는 꼴로 바꾼다({q, alts}). 통합 검색(search.js)과 같은 규칙.
   // '21CFR211.100' → 211.100 · '부속서 1' → EU GMP Annex 1 · 'Dr Reddys' → Dr. Reddy's … · '셀트리옹' → 셀트리온
   function renameQuery(lk, q) {
@@ -2855,14 +2859,10 @@
         return n !== String(doc.t || "").toLowerCase() && _cmp(n) !== qc && _cmp(n) !== _cmp(doc.n);
       }).slice(0, 15) };
     }
-    var bare = function (n) {
-      return n.replace(/\(주\)|㈜|주식회사/g, " ").trim() /* i18n-ignore */
-        .replace(/(?:[\s,]+(?:incorporated|inc|limited|ltd|llc|corporation|corp|company|co|gmbh|ag|plc|pvt|private)\.?)+$/i, "").trim();
-    };
     if (qc.length >= 5) {
       var firm = (lk.firms || []).filter(function (f) { return _cmp(f.n).indexOf(qc) === 0; })
         .sort(function (a, b) { return (b.f || 0) - (a.f || 0); })[0];
-      if (firm && _cmp(bare(firm.n)) !== qc) return { q: bare(firm.n), alts: [] };
+      if (firm && _cmp(_bareFirm(firm.n)) !== qc) return { q: _bareFirm(firm.n), alts: [] };
     }
     if (qc.length < 4 || !/^[가-힣]+$/.test(qc)) return null; /* i18n-ignore */
     var qj = qc.normalize("NFD"), best = "", many = false;
@@ -2873,9 +2873,65 @@
       best = best || n;
     };
     (lk.terms || []).forEach(function (t) { _termNames(t).forEach(look); });
-    (lk.firms || []).forEach(function (f) { look(bare(f.n)); });
+    (lk.firms || []).forEach(function (f) { look(_bareFirm(f.n)); });
     (lk.firm_ko || []).forEach(function (r) { (r.k || []).forEach(look); });
     return best && !many ? { q: best, alts: [] } : null;   // 비슷한 이름이 둘 이상이면 고르지 않는다
+  }
+
+  // [12-29] 끝까지 0건일 때 권할 말 — 사전 용어·업체 이름 가운데 검색어에 들어 있거나(가장 긴 것부터) 표기가 가까운 말.
+  // 넓은 말(1,000건 이상)은 권하지 않는다. 지금 켜 둔 거르개까지 넣어 실제로 세어 보고, 0건인 말은 뺀다.
+  function suggestCandidates(lk, q) {
+    var qc = _cmp(q), w = q.trim().split(/\s+/), seen = {}, out = [];
+    if (!lk || qc.length < 2) return out;
+    var add = function (word, c, rank, id) {
+      var k = id ? "t:" + id : _cmp(word), old = seen[k];   // 같은 용어의 다른 표기는 하나만
+      if (!_cmp(word) || _cmp(word) === qc || (c || 0) >= NARROW_MAX_CASES) return;
+      if (!old) { out.push(seen[k] = { q: word, c: c || 0, rank: rank }); return; }
+      if (rank < old.rank) { old.q = word; old.rank = rank; }
+    };
+    var firms = (lk.firms || []).map(function (f) { return { n: _bareFirm(f.n), c: f.f }; });
+    for (var i = 0; i < w.length; i++) {
+      for (var len = 1; len <= w.length - i; len++) {
+        var sub = w.slice(i, i + len).join(" "), t = _matchTerm(lk, sub), sc = _cmp(sub);
+        if (t) { add(sub, t.c, 100 - sc.length, t.id); continue; }
+        firms.forEach(function (f) { if (_cmp(f.n) === sc) add(f.n, f.c, 100 - sc.length); });
+      }
+    }
+    // 표기가 가까운 말은 검색어 전체와 낱말 하나하나로 본다(자모 하나 차이, 긴 말은 둘까지).
+    var typed = (w.length > 1 ? [qc].concat(w.map(_cmp)) : [qc]).filter(function (x) { return x.length >= 3; })
+      .map(function (x) { var j = x.normalize("NFD"); return { j: j, max: j.length >= 12 ? 2 : 1 }; });
+    var near = function (n, c, id) {
+      var nc = _cmp(n), nj = nc.normalize("NFD");
+      if (nc.length < 3) return;
+      if (qc.indexOf(nc) >= 0) { add(n, c, 200 - nc.length, id); return; }   // 붙여 쓴 '세척밸리데이션기준'
+      typed.forEach(function (x) {
+        var d = _dist(x.j, nj, x.max);
+        if (d <= x.max) add(n, c, 300 + d, id);
+      });
+    };
+    (lk.terms || []).forEach(function (t) {
+      _termNames(t).forEach(function (n) { if (n.length <= 40) n.split("·").forEach(function (x) { near(x.trim(), t.c, t.id); }); });
+    });
+    firms.forEach(function (f) { near(f.n, f.c); });
+    return out.sort(function (a, b) { return a.rank - b.rank || b.c - a.c; }).slice(0, 6);
+  }
+  // → Promise [{q, n}] 최대 3개. n = 그 말을 눌렀을 때 나오는 건수. 실패하면 빈 목록.
+  function suggestWords(lk, q) {
+    var list = suggestCandidates(lk, String(q || "")), got = [];
+    if (!list.length || RANKED_OFF || state.text_only) return Promise.resolve([]);
+    var next = function (from) {
+      var part = list.slice(from, from + 3);
+      if (!part.length || got.length >= 3) return Promise.resolve(got.slice(0, 3));
+      return Promise.all(part.map(function (x) {
+        return fetchRanked(1, x.q, expandQuery(lk, x.q)).then(function (d) { return d.totals.findings || 0; }, function () { return 0; });
+      })).then(function (n) {
+        part.forEach(function (x, k) {
+          if (n[k] > 0 && n[k] < NARROW_MAX_CASES) got.push({ q: x.q, n: n[k] });
+        });
+        return next(from + 3);
+      });
+    };
+    return next(0).catch(function () { return []; });
   }
 
   function fetchSearch(page) {
@@ -3051,6 +3107,43 @@
     }
   }
 
+  // [12-29] 고쳐 찾아도 0건이면 '검색 결과가 없습니다.' 아래에 건수가 있는 말을 권한다. 없으면 아무것도 더하지 않는다.
+  var offerEl = null;
+  function clearOffer() {
+    if (offerEl && offerEl.parentNode) offerEl.parentNode.removeChild(offerEl);
+    offerEl = null;
+  }
+  function offerWords(token) {
+    var q = state.q.trim();
+    if (!q || similarMode) return;
+    loadLookup().then(function (lk) { return suggestWords(lk, q); }).then(function (words) {
+      if (token !== navToken || similarMode || state.q.trim() !== q || !words.length) return;
+      clearOffer();
+      offerEl = document.createElement("div");
+      offerEl.className = "fnd-offer";
+      var head = document.createElement("p");
+      head.textContent = _t("비슷한 검색어");
+      offerEl.appendChild(head);
+      words.forEach(function (w) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var name = document.createElement("span");
+        name.textContent = w.q;
+        btn.appendChild(name);
+        btn.appendChild(document.createTextNode(" · " + _t("지적 {n}건", { n: w.n.toLocaleString("ko-KR") })));
+        btn.addEventListener("click", function () {
+          clearTimeout(debounceTimer);
+          state.q = w.q;
+          if (qInput) qInput.value = w.q;
+          currentPage = 1;
+          goToPage(1);
+        });
+        offerEl.appendChild(btn);
+      });
+      emptyEl.appendChild(offerEl);
+    }).catch(function () {});
+  }
+
   function goToPage(n) {
     var target = Math.max(1, Math.floor(n) || 1);
     navToken += 1;
@@ -3078,8 +3171,10 @@
         }
         LAST = data;
         currentPage = target;
+        clearOffer();
         render(); // render() 가 pager 를 통째로 재생성하므로 로딩 상태는 자연히 정리된다.
         if (data._info) searchNotice("info", data._info);
+        if (!data.totals.findings) offerWords(myToken);
         // [212] 검색어 모으기(켜진 빌드에서만 있다). 조건을 건 결과 건수는 검색어의 건수가 아니라서 싣지 않는다.
         if (window.GRM_TERM && !similarMode) {
           var narrowed = state.text_only || ACTIVE_FILTER_DEFS.some(function (def) { return def[0] !== "q" && !!state[def[0]]; });
@@ -3345,6 +3440,7 @@
       // 단독 렌더, notfound/일반=목록 렌더 — 첫 응답이 이미 LAST 에 있어 재요청 없음).
       maybeFinishInit();
       if (data._info && deepLinkStatus !== "found") searchNotice("info", data._info);
+      if (!data.totals.findings && deepLinkStatus !== "found") offerWords(initToken);
     })
     .catch(function () {
       // [PR-0 딥링크] 목록 fetch 가 실패해도 이미 확정된 딥링크 단건 렌더는 덮어쓰지 않는다.

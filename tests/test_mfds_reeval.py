@@ -230,8 +230,63 @@ class Signals(unittest.TestCase):
         for nid in ("2026-491", "2026-494", "2026-526"):
             for i, it in enumerate(BY_ID[nid]["items"]):
                 n += 1
-                rows = [_permit(f"20900{i:04d}", it["item_name"], "가상다른제약(주)")]
-                self.assertEqual(rv.signals_for(DOC, rows), [], (nid, it["no"]))
+                for name in {it["item_name"], rv.match_name(it)}:
+                    rows = [_permit(f"20900{i:04d}", name, "가상다른제약(주)")]
+                    self.assertEqual(rv.signals_for(DOC, rows), [], (nid, it["no"]))
+        self.assertEqual(n, 68)
+
+    def test_match_fields_keep_notice_text(self):
+        # 허가 화면 표기와 다른 두 줄: 공고 글자는 그대로, 잇기용 칸과 근거(허가 화면 사실)만 더한다
+        by = {(x.get("group"), x["no"]): x for x in BY_ID["2026-491"]["items"]}
+        heri, alpha = by[("싸이모신알파1", 2)], by[("싸이모신알파1", 16)]
+        self.assertEqual((heri["item_name"], heri["entp_name"]), ("헤리주사(싸이모신알파원)", "싸이젠코리아(주)"))
+        self.assertEqual(heri["match_item_name"], "헤리주사(싸이모신알파1)")
+        self.assertNotIn("match_entp_name", heri)
+        self.assertEqual((alpha["item_name"], alpha["entp_name"]), ("알파모신주(싸이모신알파1)", "한국유니온제약(주)"))
+        self.assertEqual(alpha["match_entp_name"], "부광유니파마(주)")
+        self.assertNotIn("match_item_name", alpha)
+        self.assertIn("품목기준코드 200901797", heri["match_source"])
+        self.assertIn("품목기준코드 202007386", alpha["match_source"])
+        # 근거는 허가 화면의 사실만: 이름 변경·양도양수를 단정하지 않는다
+        for x in (heri, alpha):
+            for w in ("변경", "양도", "양수", "합병", "인수"):
+                self.assertNotIn(w, x["match_source"])
+        # 잇기 칸은 이 두 줄뿐이고, 있으면 근거도 있다
+        rows = [(n["id"], x["no"]) for n in DOC["notices"] for x in n["items"]
+                if x.get("match_item_name") or x.get("match_entp_name") or x.get("match_source")]
+        self.assertEqual(rows, [("2026-491", 2), ("2026-491", 16)])
+        for n in DOC["notices"]:
+            for x in n["items"]:
+                if x.get("match_item_name") or x.get("match_entp_name"):
+                    self.assertTrue(x.get("match_source"), (n["id"], x["no"]))
+
+    def test_match_fields_link_and_payload_keeps_notice_text(self):
+        by = {(x.get("group"), x["no"]): x for x in BY_ID["2026-491"]["items"]}
+        alpha = by[("싸이모신알파1", 16)]
+        sig = rv.signals_for(DOC, [_permit("202007386", alpha["item_name"], "부광유니파마(주)")])
+        self.assertEqual([x["match"] for x in sig], [{"check_seqs": ["202007386"]}])
+        heri = by[("싸이모신알파1", 2)]
+        # 이 코드는 527호 목록에도 같은 이름으로 있다(그 공고는 코드로 잇는다). 여기서는 491 만 본다.
+        sid = rv.signal_id(BY_ID["2026-491"])
+        sig = [x for x in rv.signals_for(DOC, [_permit("200901797", "헤리주사(싸이모신알파1)", heri["entp_name"])]) if x["id"] == sid]
+        self.assertEqual([x["match"] for x in sig], [{"check_seqs": ["200901797"]}])
+        pay = [x for x in rv.payload(DOC) if x["signal"]["id"] == rv.signal_id(BY_ID["2026-491"])][0]
+        t = {(x["grp"], x["no"]): x for x in pay["targets"]}
+        self.assertEqual(t[("싸이모신알파1", 16)]["entp_name"], "한국유니온제약(주)")
+        self.assertEqual(t[("싸이모신알파1", 16)]["entp_key"], rv.entp_key("부광유니파마(주)"))
+        self.assertEqual(t[("싸이모신알파1", 2)]["item_name"], "헤리주사(싸이모신알파원)")
+        self.assertEqual(t[("싸이모신알파1", 2)]["name_key"], rv.name_key("헤리주사(싸이모신알파1)"))
+
+    def test_all_68_named_rows_link_with_their_keys(self):
+        # 이름으로 잇는 68줄: 잇기 열쇠(제품명·업체명)가 같은 허가가 있으면 모두 그 공고에 이어진다
+        n = 0
+        for nid in ("2026-491", "2026-494", "2026-526"):
+            sid = rv.signal_id(BY_ID[nid])
+            for i, it in enumerate(BY_ID[nid]["items"]):
+                n += 1
+                seq = f"21000{i:04d}"
+                sig = [x for x in rv.signals_for(DOC, [_permit(seq, rv.match_name(it), rv.match_firm(it))]) if x["id"] == sid]
+                self.assertEqual([x["match"] for x in sig], [{"check_seqs": [seq]}], (nid, it["no"]))
         self.assertEqual(n, 68)
 
     def test_every_item_has_a_name(self):

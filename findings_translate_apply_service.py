@@ -69,6 +69,7 @@ from typing import Any
 import requests
 
 import findings_hand_worded
+import ko_wording_guard
 from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 
@@ -225,6 +226,7 @@ def _apply_one_finding(
 
     Returns (outcome, error_detail) where outcome is one of "succeeded",
     "ko_changed" (expected_ko_md5 가 라이브 국문과 다름 — 쓰지 않음, 2026-12-23),
+    "ko_wording_held" (식약처 요구가 사라졌거나 문서에 대한 말이 든 국문 — 쓰지 않음, 2026-12-29),
     "matched_zero", "unchanged" (live row already holds these values -- no
     PATCH sent, 2026-11-20), or "errored" -- the same three-way accounting the previous
     single-PATCH design produced. No request URL ever carries finding_text
@@ -246,6 +248,11 @@ def _apply_one_finding(
         return "errored", f"finding_id={finding_id} finding_text_ko contains a tool-output truncation mark"
     if _KO_BROKEN_ENDING_RE.search(finding_text_ko):
         return "errored", f"finding_id={finding_id} finding_text_ko has a broken Korean ending"
+    # -0.5) [2026-12-29] 식약처 한국어 원문의 요구('~할 것')가 사라진 국문, 국문에 '원문 말미에…·미확인이다' 같이 옮긴이가
+    #       문서에 대해 한 말이 든 국문은 쓰지 않는다. 쓰기 전 판정이라 요청을 보내지 않고, 이유를 남긴다.
+    hold = ko_wording_guard.wording_hold_reason(finding_text, finding_text_ko)
+    if hold:
+        return "ko_wording_held", f"finding_id={finding_id} ko wording held ({hold}) — skipped, not written"
     # 0) restore 항목의 형식 가드 — 어긋나면 요청을 보내지 않는다(쓰기 0).
     if kind == RESTORE_KIND:
         if not _MD5_RE.fullmatch(old_md5):
@@ -454,6 +461,7 @@ def apply_outbox(
         "items_unchanged": 0,   # 2026-11-20: 라이브가 이미 같은 값 — PATCH 안 보냄(쓰기 0)
         "items_superseded_by_newer": 0,  # 2026-12-23: 더 새 파일에 같은 finding_id 가 있어 옛 파일의 행을 건너뜀(실패 아님)
         "items_ko_changed": 0,  # 2026-12-23: expected_ko_md5 가 라이브 국문과 달라 건너뜀(쓰기 0, 실행 실패)
+        "items_ko_wording_held": 0,  # 2026-12-29: 식약처 요구가 사라졌거나 '원문 말미에…·미확인이다' 가 든 국문이라 건너뜀(쓰기 0, 실행 실패)
         "items_errored": 0,
         "lookup_requests": 0,
         "incomplete": False,
@@ -515,7 +523,13 @@ def apply_outbox(
                 continue
 
             if dry_run:
-                report["items_succeeded"] += 1
+                hold = ko_wording_guard.wording_hold_reason(
+                    str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or ""))
+                if hold:   # 미리보기에서도 막힐 항목을 미리 보인다
+                    report["items_ko_wording_held"] += 1
+                    report["errors"].append(f"{path.name}: finding_id={fid} ko wording held ({hold}) — skipped, not written")
+                else:
+                    report["items_succeeded"] += 1
                 continue
 
             # Read-before-write apply keyed on finding_id only (see
@@ -538,6 +552,9 @@ def apply_outbox(
                 report["items_unchanged"] += 1
             elif outcome == "ko_changed":
                 report["items_ko_changed"] += 1
+                report["errors"].append(f"{path.name}: {detail}")
+            elif outcome == "ko_wording_held":
+                report["items_ko_wording_held"] += 1
                 report["errors"].append(f"{path.name}: {detail}")
             else:
                 report["items_errored"] += 1

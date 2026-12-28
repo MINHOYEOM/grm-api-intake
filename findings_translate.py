@@ -63,6 +63,7 @@ import requests
 
 import findings_views as views
 import grm_findings as gf
+import ko_wording_guard
 from findings_supabase import pg_quote_text
 from grm_cli import header_ci as _header_ci
 from grm_cli import load_json_object as _load_json
@@ -521,8 +522,30 @@ def _held_broken_ending(item: dict[str, Any]) -> dict[str, Any] | None:
     return {"finding_id": str(item.get("finding_id") or ""), "reason": "ko_broken_ending", "forms": forms}
 
 
+# [2026-12-29] 식약처 실사 원문은 '~할 것'이라는 보완 요구인데 국문이 '~하지 않았다'로 단정했다(공개 식약처 108건, 그중 104건 확인).
+# 식약처가 하지 않은 말이 되므로 그 항목만 보류한다. 두 번째로 국문에 '원문 말미에…·미확인이다' 같은 문서에 대한 말이 든 항목도 보류한다.
+# 규칙은 ko_wording_guard.py 한 곳에 있고 적용 서비스(findings_translate_apply_service)도 같은 판정을 쓴다.
+def ko_demand_lost(source: str, ko: str) -> bool:
+    """한국어 원문의 요구('~할 것')가 국문 어디에도 요구로 남아 있지 않은가."""
+    return ko_wording_guard.demand_lost(source, ko)
+
+
+def _held_demand_lost(item: dict[str, Any]) -> dict[str, Any] | None:
+    if not ko_demand_lost(str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or "")):
+        return None
+    return {"finding_id": str(item.get("finding_id") or ""), "reason": "ko_demand_lost"}
+
+
+def _held_remark(item: dict[str, Any]) -> dict[str, Any] | None:
+    if not ko_wording_guard.is_korean_source(str(item.get("finding_text") or "")):
+        return None
+    if not ko_wording_guard.remark_about_document(str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or "")):
+        return None
+    return {"finding_id": str(item.get("finding_id") or ""), "reason": ko_wording_guard.REMARK_ABOUT_DOCUMENT}
+
+
 def _held_item(item: dict[str, Any]) -> dict[str, Any] | None:
-    return _held_short_ko(item) or _held_broken_ending(item)
+    return _held_short_ko(item) or _held_broken_ending(item) or _held_demand_lost(item) or _held_remark(item)
 
 
 def _numbers(text: str) -> set[str]:

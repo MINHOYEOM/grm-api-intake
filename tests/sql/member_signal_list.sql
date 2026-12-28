@@ -244,6 +244,10 @@ begin
   if exists (select 1 from _ca c join public.mfds_member_signal s using (id) where s.created_at <> c.created_at) then
     raise exception '다시 넣었더니 created_at 이 바뀌었다'; end if;
   if (select count(*) from public.mfds_member_signal_target) <> 455 then raise exception '다시 넣었더니 대상이 겹쳤다'; end if;
+  -- 같은 내용이면 두 표 모두 쓰기 0(넣기 자동 실행이 mfds_reeval.py 만 바뀌어도 돈다)
+  if (select coalesce(sum(n_tup_ins + n_tup_upd + n_tup_del), 0) from pg_stat_xact_user_tables
+       where relname in ('mfds_member_signal', 'mfds_member_signal_target')) <> 0 then
+    raise exception '같은 자료를 다시 넣었더니 줄을 썼다'; end if;
 end $$;
 
 -- 멈춤: 대상 줄이 줄거나, 정본에 없는 시그널이 표에 있거나, 지문이 안 맞으면 아무것도 바꾸지 않는다

@@ -59,14 +59,6 @@ select public.t_is(public.member_item_remove('company', array['가나|102']), 1,
 select public.member_note_set('sig-1', 'open', 'SECRET 메모');
 select public.member_note_set('sig-1', 'doing', 'SECRET 메모');
 select public.member_note_set('sig-1', 'done', 'SECRET 메모 고침');
-select public.t_is(public.member_answer_set('sig-1', array['200000001', '200000002', '200000002'], 'use_grade', 'SECRET'), 2, 'answer many');
-select public.t_is(public.member_answer_set('sig-1', array['200000001', '200000002'], 'use_grade', 'SECRET'), 0, 'same answer');
-select public.t_is(public.member_answer_set('sig-1', array['200000002'], 'use_grade', '주사용'), 1, 'answer changes');
-select public.t_is(public.member_answer_set('sig-1', array['200000001'], 'mismatch', 'SECRET 까닭'), 1, 'mismatch');
-select public.t_is(public.member_answer_set('sig-2', array['200000001'], 'use_grade', '경구용'), 1, 'other signal');
-select public.t_is(jsonb_array_length(public.member_answer_list('sig-1')), 3, 'answers of one signal');
-select public.t_is(jsonb_array_length(public.member_answer_list()), 4, 'all answers');
-select public.t_is(public.member_answer_remove('sig-1', array['200000001'], 'mismatch'), 1, 'mismatch undone');
 select public.t_is(jsonb_array_length(public.member_item_list()), 3, 'A list');
 select public.t_is(public.member_note_list()->0->>'memo', 'SECRET 메모 고침', 'A note');
 
@@ -78,14 +70,6 @@ select public.t_is((select count(*) from public.member_item), 0::bigint, 'B read
 select public.t_is((select count(*) from public.member_note), 0::bigint, 'B reads notes');
 select public.t_is(public.member_item_remove('company', array['가나|101']), 0, 'B remove');
 select public.t_is(public.member_note_remove(array['sig-1']), 0, 'B note remove');
-select public.t_is(public.member_answer_list(), '[]'::jsonb, 'B answers');
-select public.t_is((select count(*) from public.member_answer), 0::bigint, 'B reads answers');
-select public.t_is(public.member_answer_remove('sig-1', array['200000001', '200000002']), 0, 'B answer remove');
-with d as (delete from public.member_answer where user_id = :'a' returning 1) select public.t_is((select count(*) from d), 0::bigint, 'B deletes A answer');
-with d as (update public.member_answer set answer = 'x' where user_id = :'a' returning 1) select public.t_is((select count(*) from d), 0::bigint, 'B edits A answer');
-select public.t_denied(format('insert into public.member_answer (user_id, signal_id, item_seq, question, answer) values (%L, ''s'', ''200000001'', ''q'', ''SECRET'')', :'a'), '42501');
-select public.t_denied(format('update public.member_answer set user_id = %L', :'a'), '42501');
-select public.t_denied('truncate public.member_answer', '42501');
 select public.t_is(public.member_data_clear(), 0, 'B clear');
 with d as (delete from public.member_item where user_id = :'a' returning 1) select public.t_is((select count(*) from d), 0::bigint, 'B deletes A');
 with d as (delete from public.member_note where user_id = :'a' returning 1) select public.t_is((select count(*) from d), 0::bigint, 'B deletes A note');
@@ -111,27 +95,21 @@ select public.t_denied(q, '42501') from unnest(array[
   'select 1 from public.member_item', 'select 1 from public.member_note',
   'insert into public.member_item (user_id, kind, item_key, label) values (gen_random_uuid(), ''company'', ''SECRET'', ''SECRET'')',
   'delete from public.member_item', 'delete from public.member_note', 'truncate public.member_item',
-  'select 1 from public.member_answer', 'delete from public.member_answer', 'select public.member_answer_list()',
-  'select public.member_answer_set(''s'', array[''200000001''], ''q'', ''SECRET'')', 'select public.member_answer_remove(''s'', array[''200000001''])',
   'select public.member_item_list()', 'select public.member_note_list()', 'select public.member_data_clear()',
   'select public.member_item_add(''[]'')', 'select public.member_item_remove(''company'', array[''k''])',
   'select public.member_note_set(''s'', ''open'', ''SECRET'')', 'select public.member_note_remove(array[''s''])']) q;
 reset role;
 
--- 4. 운영 작업(service_role)은 읽기만. 회원이 쓴 메모와 답은 읽지 못한다
+-- 4. 운영 작업(service_role)은 읽기만. 회원이 쓴 메모는 읽지 못한다
 set role service_role;
 select public.t_is((select count(*) from public.member_item), 3::bigint, 'service reads');
-select public.t_is((select count(*) from public.member_answer), 3::bigint, 'service counts answers');
 select public.t_is((select count(*) > 0 from public.member_note), true, 'service counts notes');
 -- 주간 백업은 표의 첫 칸으로 행 수를 센다(db_backup_verify.first_columns)
-select public.t_is((select bool_and(has_column_privilege('service_role', attrelid, attnum, 'SELECT')) from pg_attribute where attnum = 1 and attrelid in ('public.member_item'::regclass, 'public.member_note'::regclass, 'public.member_answer'::regclass)), true, 'first column readable');
+select public.t_is((select bool_and(has_column_privilege('service_role', attrelid, attnum, 'SELECT')) from pg_attribute where attnum = 1 and attrelid in ('public.member_item'::regclass, 'public.member_note'::regclass)), true, 'first column readable');
 select public.t_is((select count(*) > 0 from (select user_id, signal_id, status, updated_at from public.member_note) x), true, 'service reads note columns');
-select public.t_is((select count(*) from (select user_id, signal_id, item_seq, question, updated_at from public.member_answer) x), 3::bigint, 'service reads answer columns');
 select public.t_denied(q, '42501') from unnest(array[
-  'select memo from public.member_note', 'select * from public.member_note', 'select 1 from public.member_note where memo like ''S%''',
-  'select answer from public.member_answer', 'select * from public.member_answer', 'select 1 from public.member_answer where answer like ''S%''']) q;
+  'select memo from public.member_note', 'select * from public.member_note', 'select 1 from public.member_note where memo like ''S%''']) q;
 select public.t_denied(q, '42501') from unnest(array[
-  'delete from public.member_answer', 'update public.member_answer set answer = ''x''',
   'delete from public.member_item', 'delete from public.member_note', 'update public.member_note set memo = ''x''',
   'insert into public.member_item (user_id, kind, item_key, label) values (gen_random_uuid(), ''company'', ''SECRET'', ''SECRET'')']) q;
 reset role;
@@ -150,11 +128,6 @@ select public.t_denied(format('select public.member_item_add(%L)', v), '22023') 
   '[{"kind":"company","key":"SECRET|1","label":"' || repeat('l', 301) || '"}]']) v;
 select public.t_denied('select public.member_item_add(null)', '22023');
 select public.t_denied('select public.member_note_set(''s'', ''SECRET'', '''')', '22023');
-select public.t_denied(q, '22023') from unnest(array[
-  'select public.member_answer_set('''', array[''200000001''], ''q'', ''SECRET'')', 'select public.member_answer_set(''s'', array[''SECRET''], ''q'', ''a'')',
-  'select public.member_answer_set(''s'', array[]::text[], ''q'', ''SECRET'')', 'select public.member_answer_set(''s'', null, ''q'', ''SECRET'')',
-  'select public.member_answer_set(''s'', array[''200000001'', null], ''q'', ''SECRET'')', 'select public.member_answer_set(''s'', array[''200000001''], ''SECRET'', ''a'')',
-  'select public.member_answer_set(''s'', array[''200000001''], ''q'', '' '')', 'select public.member_answer_set(''s'', array[''200000001''], ''q'', ''SECRET' || repeat('a', 300) || ''')']) q;
 select public.t_denied(format('select public.member_note_set(''s'', ''open'', %L)', 'SECRET' || repeat('m', 2000)), '22023');
 -- 표에 직접 넣어 제약에 걸려도 줄 내용이 오류 글에 실리지 않는다
 select public.t_denied(format('insert into public.member_note (user_id, signal_id, status, memo) values (%L, ''s2'', ''bad'', ''SECRET'')', :'b'), '23514');
@@ -179,20 +152,16 @@ insert into public.member_note (user_id, signal_id, status) select auth.uid(), '
 select public.member_note_set('s1', 'done', '상한에서도 고치기는 된다');
 select public.t_denied('select public.member_note_set(''s2001'', ''open'', ''SECRET'')', '54000');
 select public.t_is(jsonb_array_length(public.member_item_list()), 1005, 'C list');
-insert into public.member_answer (user_id, signal_id, item_seq, question, answer) select auth.uid(), 's' || (g / 2000), (200000000 + g)::text, 'q', 'a' from generate_series(1, 20000) g;
-select public.t_denied('select public.member_answer_set(''s'', array[''200000001''], ''q'', ''SECRET'')', '54000');
 
 -- 7. 지우기 — 한꺼번에 지워도 남의 것은 그대로다
-select public.t_is(public.member_data_clear(), 23005, 'C clear');
-select public.t_is(public.member_answer_list(), '[]'::jsonb, 'C answers empty');
+select public.t_is(public.member_data_clear(), 3005, 'C clear');
 select public.t_is(public.member_item_list(), '[]'::jsonb, 'C empty');
 select set_config('request.jwt.claim.sub', :'a', false);
 select public.t_is(public.member_item_remove('product', array['200000001', 'none']), 1, 'A remove');
 select public.t_is(public.member_note_list()->0->>'memo', 'SECRET 메모 고침', 'A note untouched');
-select public.t_is(jsonb_array_length(public.member_answer_list()), 3, 'A answers untouched');
 reset role;
 delete from auth.users where id = :'a';
-select public.t_is((select count(*) from public.member_item where user_id = :'a') + (select count(*) from public.member_note where user_id = :'a') + (select count(*) from public.member_answer where user_id = :'a'), 0::bigint, 'account delete');
+select public.t_is((select count(*) from public.member_item where user_id = :'a') + (select count(*) from public.member_note where user_id = :'a'), 0::bigint, 'account delete');
 select public.t_is((select count(*) from public.member_note where user_id = :'b'), 1::bigint, 'B stays');
 -- 지운 계정의 아직 살아 있는 토큰으로 다시 담지 못한다
 set role authenticated;
@@ -201,9 +170,11 @@ select public.t_denied('select public.member_item_add(''[{"kind":"company","key"
 reset role;
 
 -- 8. 남이 내 이름으로 부를 틈이 없는지: 회원 번호를 받는 인자가 없고, 모두 security invoker 다
-select public.t_is((select count(*) from pg_proc where pronamespace = 'public'::regnamespace and proname like 'member\_%'), 10::bigint, 'function count');
+select public.t_is((select count(*) from pg_proc where pronamespace = 'public'::regnamespace and proname like 'member\_%'), 7::bigint, 'function count');
 select public.t_is((select count(*) from pg_proc where pronamespace = 'public'::regnamespace and proname like 'member\_%'
   and (prosecdef or 'uuid'::regtype::oid = any (proargtypes::oid[]))), 0::bigint, 'invoker, no user argument');
+
+select public.t_is(to_regclass('public.member_answer') is null, true, 'no per-product answers');
 
 -- 9. 되돌리기
 \ir ../../web/migrations/rollback/221_member_items_down.sql

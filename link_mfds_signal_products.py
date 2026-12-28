@@ -68,6 +68,25 @@ class Db:
     def rpc(self, name: str, body: dict[str, Any]) -> None:
         self._post(f"rpc/{name}", body, "return=minimal")
 
+    def present(self) -> dict[str, bool]:
+        """운영에 223 표(signal_product)와 227 표지 함수(own_recalls)가 있는지. 없으면 404(PostgREST 가 모르는 이름) — 그 밖의 오류는 그대로 올린다."""
+        import requests
+        head = {"apikey": self._key, "Authorization": f"Bearer {self._key}", "Content-Type": "application/json"}
+        got = {}
+        for name, call in (("signal_product", lambda: requests.get(f"{self.url}/rest/v1/mfds_signal_scope",
+                                                        params={"select": "raw_signal_id", "limit": "0"},
+                                                        headers=head, timeout=30)),
+                           ("own_recalls", lambda: requests.post(f"{self.url}/rest/v1/rpc/mfds_member_signal_own_ready",
+                                                         json={}, headers=head, timeout=30))):
+            resp = call()
+            if resp.status_code == 404:
+                got[name] = False
+            elif resp.status_code < 300:
+                got[name] = True
+            else:
+                raise RuntimeError(f"{name} 확인 HTTP {resp.status_code}")
+        return got
+
     def upsert(self, table: str, rows: list[dict[str, Any]]) -> None:
         self._post(table, rows, "resolution=merge-duplicates,return=minimal")
 
@@ -183,8 +202,12 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
                     for p in db.rows("mfds_permit_item", "item_seq,item_name,entp_name,item_permit_date",
                                      "item_seq.asc", entp_key=_in(part))]
     present: set[str] = set()
-    for part in _chunks(codes):
-        present |= {p["item_seq"] for p in db.rows("mfds_permit_item", "item_seq", "item_seq.asc", item_seq=_in(part))}
+    for part in _chunks(codes):     # 코드의 허가 업체도 읽는다 — 다른 업체 코드는 check 로 둔다
+        rows = db.rows("mfds_permit_item", "item_seq,item_name,entp_name,item_permit_date", "item_seq.asc",
+                       item_seq=_in(part))
+        present |= {p["item_seq"] for p in rows}
+        permits += [gsp.Permit(p["item_seq"], p["item_name"], p["entp_name"], p.get("item_permit_date") or "")
+                    for p in rows]
     if codes and not present:
         report["error"] = "허가 자료(222)가 비어 있다 — mfds_permit_sync.py 전체 받기가 먼저다"
         return report
@@ -273,6 +296,39 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
     return report
 
 
+# 227 화면의 '식약처 회수·행정처분' 확인 시각을 올리려면 앞선 수집이 이 원천들을 오류 없이 읽었어야 한다.
+INTAKE_SOURCES = ("mfds_recall", "mfds_admin")
+
+
+def intake_ok(rec: Any) -> tuple[bool, str]:
+    """수집 실행의 소스별 건수 기록(grm-intake-counts/v1) → (확인 시각을 올려도 되는가, 까닭).
+    새 회수가 0건인 날도 원천을 오류 없이 읽었으면 올린다. 기록이 없거나 원천 하나라도 실패·빠짐이면 올리지 않는다."""
+    if not isinstance(rec, dict) or rec.get("schema") != "grm-intake-counts/v1":
+        return False, "수집 기록 없음"
+    if rec.get("dry_run"):
+        return False, "수집이 미리보기"
+    if not rec.get("created_at"):
+        return False, "수집 시각 없음"
+    active = set(rec.get("active") or [])
+    rows = {r.get("key"): r for r in rec.get("sources") or [] if isinstance(r, dict)}
+    for key in INTAKE_SOURCES:
+        if key not in active or key not in rows:
+            return False, f"{key} 를 읽지 않음"
+        if rows[key].get("error"):
+            return False, f"{key} 오류"
+    return True, "ok"
+
+
+def record_ok(db: Any, report: dict[str, Any], intake: dict[str, Any]) -> None:
+    """시각은 연결이 끝난 때가 아니라 수집이 원천을 읽고 끝난 때다(수집이 멈춘 날 '오늘 확인'으로 보이지 않게)."""
+    now = datetime.now(timezone.utc).isoformat()
+    db.upsert("mfds_permit_sync_state", [{"job": "signal_link", "updated_at": now, "state": {"last_ok": {
+        "at": intake["created_at"], "intake_run": intake.get("run_id"), "intake_date": intake.get("run_date_kst"),
+        "linked_at": now,
+        "signals": sum(v for k, v in (report.get("counts") or {}).get("signals", {}).items() if ":" not in k),
+        "rule_version": report.get("rule_version")}}}])
+
+
 def exit_code(report: dict[str, Any]) -> int:
     if report.get("error"):
         return 2
@@ -293,6 +349,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--delay", type=float, default=1.5, help="조회 사이 쉬는 초")
     ap.add_argument("--limit", type=int, default=0, help="시그널을 앞에서 몇 건만(0=전부)")
     ap.add_argument("--report", default="mfds_signal_product_report.json")
+    ap.add_argument("--intake-counts", default="", help="앞선 수집의 grm-intake-counts JSON — 원천을 오류 없이 읽었을 때만 확인 시각을 올린다")
+    ap.add_argument("--auto", action="store_true", help="매일 수집 뒤 자동 실행: 223·227 이 운영에 없으면 아무것도 하지 않고 0 으로 끝낸다")
     args = ap.parse_args(argv)
     if args.max_lookups < 0 or args.limit < 0 or args.delay < 1.0:
         ap.error("--max-lookups·--limit 는 0 이상, --delay 는 1초 이상")
@@ -308,7 +366,24 @@ def main(argv: list[str] | None = None) -> int:
         log("ERROR", "mfds_permit_sync.py 가 없다 — 허가 자료 저장(222)이 먼저 들어와야 한다")
         return 2
 
-    report = run(Db(url, key), apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit)
+    db = Db(url, key)
+    if args.auto:
+        got = db.present()
+        if not all(got.values()):
+            log("INFO", "운영에 " + "·".join(k for k, v in got.items() if not v) + " 없음 — 아무것도 하지 않는다")
+            return 0
+    report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit)
+    intake: Any = None
+    if args.intake_counts:
+        try:
+            with open(args.intake_counts, encoding="utf-8") as fh:
+                intake = json.load(fh)
+        except (OSError, ValueError):
+            intake = None
+    ok, why = intake_ok(intake)
+    report["checked_at"] = "올림" if ok else f"그대로({why})"
+    if ok and args.apply and not args.limit and exit_code(report) == 0:
+        record_ok(db, report, intake)
     with open(args.report, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)
     log("ERROR" if report.get("error") else "INFO", json.dumps(report, ensure_ascii=False))

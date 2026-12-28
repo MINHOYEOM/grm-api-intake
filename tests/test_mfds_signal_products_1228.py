@@ -60,6 +60,13 @@ class IngredientMatchTest(unittest.TestCase):
     def test_heptahydrate_is_not_respelled(self) -> None:
         self.assertEqual(gim.name_key("황산아연칠수화물"), "황산아연칠수화물")
 
+    def test_acid_then_alcohol_is_an_ester_not_a_salt(self) -> None:
+        # 뒤집으면 '글리콜'만 남아 다른 산의 글리콜 에스테르와 묶였다
+        for name in ("살리실산글리콜", "스테아르산글리콜", "살리실산에틸렌글리콜"):
+            self.assertEqual(gim.base_key(name), name)
+        self.assertEqual(kind("살리실산글리콜", "스테아르산글리콜"), gim.MATCH_NONE)
+        self.assertEqual(gim.base_key("말레산클로르페니라민"), "클로르페니라민")   # 염은 그대로 뒤집는다
+
     def test_excipient_salts_stay_apart(self) -> None:
         self.assertEqual(kind("스테아르산마그네슘", "스테아르산칼슘", gim.ROLE_EXCIPIENT), gim.MATCH_NONE)
         self.assertEqual(kind("유당", "유당수화물", gim.ROLE_EXCIPIENT), gim.MATCH_FORM)
@@ -158,6 +165,42 @@ class ExtractTest(unittest.TestCase):
                                            "RTRVL_RESN": "타사 오메프라졸 혼입"})
         self.assertEqual([(m.item_seq, m.text) for m in x.mentions], [("200000009", "가나정")])
 
+    def test_names_beyond_the_codes_are_read_and_flagged(self) -> None:
+        # 코드는 하나인데 처분명은 원료 셋을 적었다: 코드에 없는 둘을 이름 언급으로 더하고 incomplete 를 켠다.
+        x = action("○ 해당 품목 수입업무정지 3개월(2026. 1. 1. ~ 2026. 3. 31.)\n"
+                   " * 해당 품목: '가상산나트륨(20200101-1-A-1)', '나상염(수1-1-ND(1))'\n"
+                   "○ 해당 품목 수입업무정지 1개월(2026. 1. 1. ~ 2026. 1. 31.)\n"
+                   " * 해당 품목: '가나원료(원료)(수입)(제1호)'",
+                   ITEM_SEQ="200000001", ITEM_NAME="가나원료(원료)(수입)")
+        self.assertEqual([(m.item_seq, m.text) for m in x.mentions],
+                         [("200000001", "가나원료(원료)(수입)"), ("", "가상산나트륨(20200101-1-A-1)"),
+                          ("", "나상염(수1-1-ND(1))")])
+        self.assertEqual((x.uncoded_names, x.incomplete), (2, True))
+
+    def test_names_no_more_than_codes_add_nothing(self) -> None:
+        # 처분명 이름 수가 코드 수를 넘지 않으면 표기가 달라도 같은 제품으로 본다(새 줄·incomplete 없음).
+        for disp, seqs, names in [
+            ("해당 품목 판매업무정지 1개월\n ※ 해당 품목 : 가나의료용가스", "200000001", "가나의료용산소"),
+            ("해당품목 허가취소: ‘가나정10밀리그램’, ‘가나정20밀리그램’", "200000001,200000002",
+             "가나정20밀리그램(가나성분),가나정10밀리그램(가나성분)"),
+        ]:
+            with self.subTest(disp=disp):
+                x = action(disp, ITEM_SEQ=seqs, ITEM_NAME=names)
+                self.assertEqual([m.item_seq for m in x.mentions], seqs.split(","))
+                self.assertEqual((x.uncoded_names, x.incomplete), (0, False))
+
+    def test_kind_word_before_the_quote_is_not_a_name(self) -> None:
+        x = action("의약품 ‘가나정10밀리그램’, ‘가나정20밀리그램’에 대하여 해당품목 허가취소를 명함")
+        self.assertEqual(self.names(x), ["가나정10밀리그램", "가나정20밀리그램"])
+        y = action("의약품(한약재) ‘가나녹용’에 대하여 해당품목 제조업무정지 1개월")
+        self.assertEqual(self.names(y), ["가나녹용"])
+
+    def test_firm_wide_and_item_sanctions_together(self) -> None:
+        x = action("가. 전 제조 업무정지 3개월 (2026. 8. 1. ~ 2026. 10. 31.)\n"
+                   "나. 해당 *품목 제조업무 정지\n  * ①가나정, ②다라캡슐 (제조업무 정지 5개월)",
+                   ITEM_SEQ="200000001,200000002", ITEM_NAME="가나정,다라캡슐")
+        self.assertEqual(x.scopes, ["firm", "items"])
+
 
 class LinkTest(unittest.TestCase):
     INDEX = gsp.PermitIndex([
@@ -176,7 +219,17 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(self.basis("올메텍정20밀리그람(올메사탄메독소밀)"), [("200000001", "name")])
         self.assertEqual(self.basis("올메텍플러스정20/12.5mg"), [("200000002", "name")])
         self.assertEqual(self.basis("올메텍정"), [("", "none")])
+        self.assertEqual(gsp.product_key("가나패취"), gsp.product_key("가나패치"))
         self.assertEqual(self.basis("올메텍정20밀리그램", firm="다라제약(주)"), [("", "none")])
+
+    def test_code_of_another_firm_is_checked_not_settled(self) -> None:
+        # 원천 코드가 허가 자료에서 다른 업체 것이면 holder 로 확정하지 않는다(상호 변경·양도일 수 있어 버리지도 않는다).
+        def coded(code: str, firm: str) -> list[tuple[str, str]]:
+            x = gsp.SignalProducts(["items"], [], [gsp.Mention("", firm, item_seq=code)])
+            return [(k.item_seq, k.basis) for k in gsp.link(x, self.INDEX).links]
+        self.assertEqual(coded("200000005", "(주)가나제약"), [("200000005", "check")])
+        self.assertEqual(coded("200000001", "가나제약 주식회사"), [("200000001", "code")])
+        self.assertEqual(coded("300000001", "(주)가나제약"), [("300000001", "code")])   # 허가 자료에 없는 코드
 
     def test_permit_date_breaks_ties_but_never_vetoes(self) -> None:
         self.assertEqual(self.basis("인사돌정", "1977-10-06"), [("200000003", "name")])
@@ -251,6 +304,88 @@ class ToolTest(unittest.TestCase):
     def run_tool(self, db: FakeDb, **kw: object) -> dict:
         return tool.run(db, lookup=self.lookup, sleep=lambda _s: None, **kw)
 
+    @staticmethod
+    def intake(**over: object) -> dict:
+        rec = {"schema": "grm-intake-counts/v1", "run_id": 7, "created_at": "2026-12-28T18:40:00Z",
+               "run_date_kst": "2026-12-29", "dry_run": False, "active": ["mfds_admin", "mfds_recall", "wl"],
+               "sources": [{"key": "mfds_recall", "fetched": 0, "error": False},
+                           {"key": "mfds_admin", "fetched": 3, "error": False},
+                           {"key": "wl", "fetched": 0, "error": True}]}
+        rec.update(over)
+        return rec
+
+    def main_saves(self, argv: list[str], rep: dict, intake: object = None, present: dict | None = None) -> list:
+        # 227 회원 화면의 '식약처 회수·행정처분' 확인 시각 — 쓰는 줄만 모은다
+        saved: list[tuple[str, list[dict]]] = []
+        ran: list[int] = []
+
+        class Db:
+            def __init__(self, *_a: object) -> None: ...
+            def upsert(self, table: str, rows: list[dict]) -> None: saved.append((table, rows))
+            def present(self) -> dict: return present or {"signal_product": True, "own_recalls": True}
+
+        def run(*_a: object, **_k: object) -> dict:
+            ran.append(1)
+            return dict(rep)
+
+        files = {"r.json": mock.mock_open()()}
+        if intake is not None:
+            files["c.json"] = mock.mock_open(read_data=__import__("json").dumps(intake))()
+
+        def fake_open(path: str, *_a: object, **_k: object):
+            if path not in files:
+                raise OSError(path)
+            return files[path]
+
+        env = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        with mock.patch.dict("os.environ", env), mock.patch.object(tool, "Db", Db), \
+                mock.patch.object(tool, "run", run), mock.patch("builtins.open", fake_open):
+            code = tool.main(argv + ["--report", "r.json"] + (["--intake-counts", "c.json"] if intake is not None else []))
+        self.last_ran = bool(ran)
+        self.last_code = code
+        return saved
+
+    OK = {"mode": "apply", "deferred": {}, "lookups_left": 0, "rule_version": "t",
+          "counts": {"signals": {"recall-quality": 3, "recall-quality:no_product": 1, "admin-action": 2}}}
+
+    def test_normal_day_with_no_new_recall_moves_the_time_to_the_intake_read(self) -> None:
+        saved = self.main_saves(["--apply", "--auto"], self.OK, self.intake())
+        table, rows = saved[-1]
+        self.assertEqual((table, rows[0]["job"]), ("mfds_permit_sync_state", "signal_link"))
+        last = rows[0]["state"]["last_ok"]
+        self.assertEqual(last["at"], "2026-12-28T18:40:00Z")      # 연결 시각이 아니라 수집이 읽은 시각
+        self.assertEqual((last["intake_run"], last["intake_date"], last["signals"]), (7, "2026-12-29", 5))
+
+    def test_failed_or_partial_intake_keeps_the_time(self) -> None:
+        cases = {
+            "수집 기록 없음(수집 실패한 날 — 워크플로가 건너뛰거나 아티팩트가 없다)": None,
+            "회수 원천 하나만 실패": self.intake(sources=[{"key": "mfds_recall", "error": True},
+                                                       {"key": "mfds_admin", "error": False}]),
+            "처분 원천을 읽지 않은 부분 실행": self.intake(active=["mfds_recall"]),
+            "미리보기 수집": self.intake(dry_run=True),
+            "손상된 기록": {"schema": "다른 것"},
+        }
+        for why, rec in cases.items():
+            self.assertEqual(self.main_saves(["--apply", "--auto"], self.OK, rec if rec is not None else None), [], why)
+            self.assertEqual(self.last_code, 0, why)
+        missing_file = self.main_saves(["--apply", "--auto", "--intake-counts", "없는.json"], self.OK)
+        self.assertEqual(missing_file, [])
+
+    def test_only_whole_clean_apply_records(self) -> None:
+        for argv, rep in ((["--auto"], dict(self.OK, mode="dry-run")), (["--apply", "--limit", "5"], self.OK),
+                          (["--apply"], dict(self.OK, lookups_left=2)), (["--apply"], dict(self.OK, error="x"))):
+            self.assertEqual(self.main_saves(argv, rep, self.intake()), [], argv)
+
+    def test_auto_does_nothing_without_223_or_227(self) -> None:
+        for present in ({"signal_product": False, "own_recalls": False}, {"signal_product": True, "own_recalls": False}):
+            self.assertEqual(self.main_saves(["--apply", "--auto"], self.OK, self.intake(), present), [])
+            self.assertEqual((self.last_ran, self.last_code), (False, 0))
+
+    def test_intake_ok_reasons(self) -> None:
+        self.assertEqual(tool.intake_ok(self.intake()), (True, "ok"))
+        self.assertEqual(tool.intake_ok(None)[0], False)
+        self.assertEqual(tool.intake_ok(self.intake(created_at=None))[0], False)
+
     def test_preview_writes_nothing_and_calls_nothing(self) -> None:
         db = FakeDb()
         rep = self.run_tool(db, apply=False)
@@ -272,6 +407,21 @@ class ToolTest(unittest.TestCase):
         rep = self.run_tool(db, apply=True, max_lookups=5)
         self.assertEqual((self.asked, db.writes), (["200000009"], writes))
         self.assertEqual(db.t["mfds_ingredient_key"][0]["base_key"], "도세탁셀")
+
+    def test_coded_item_of_another_firm_reads_its_permit_firm(self) -> None:
+        db = FakeDb()
+        db.t["raw_signals"].append(self.sig_other())
+        db.t["mfds_permit_item"].append({"item_seq": "200000007", "item_name": "마바원료", "entp_name": "사아제약(주)",
+                                         "entp_key": "사아제약", "item_permit_date": None})
+        self.run_tool(db, apply=True)
+        got = [(p["raw_signal_id"], p["item_seq"], p["basis"]) for p in db.t["mfds_signal_product"]
+               if p["raw_signal_id"] in ("s5", "s3")]
+        self.assertEqual(got, [("s3", "200000001", "code"), ("s3", "200000009", "code"), ("s5", "200000007", "check")])
+
+    @staticmethod
+    def sig_other() -> dict:
+        return FakeDb.sig("s5", "admin-action", ITEM_SEQ="200000007", ITEM_NAME="마바원료", ENTP_NAME="가나제약(주)",
+                          ADM_DISPS_NAME="(마약류원료사용자) 업무정지 7일")
 
     def test_changed_source_text_is_linked_again(self) -> None:
         db = FakeDb()

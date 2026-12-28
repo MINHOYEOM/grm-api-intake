@@ -9,7 +9,7 @@ WL_SPANS: dict[str, list[tuple[str, str, str]]] = {
     '91eb33bf0faa': [
         ('',
          'During the inspection, FDA documented evidence of significant violatio',
-         'ponsibility to ensure compliance with the following CGMP requirements:'),
+         'ations for identity, strength, quality, and purity, as required by 21 CFR 211.22.'),
         ('data_integrity',
          'Failure to ensure that laboratory records include complete data derive',
          'ecords were not always traceable or attributable to a specific person.'),

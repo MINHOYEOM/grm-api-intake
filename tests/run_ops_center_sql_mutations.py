@@ -18,6 +18,7 @@ M126 = ROOT / "web/migrations/126_ops_task_create.sql"
 M127 = ROOT / "web/migrations/127_ops_center_seed_planning.sql"
 M128 = ROOT / "web/migrations/128_ops_measure.sql"
 M131 = ROOT / "web/migrations/131_ops_alarm_tasks.sql"
+M226 = ROOT / "web/migrations/226_ops_alarm_stops.sql"
 DB = "ops_center_test"
 SQL_HOME = "tests/sql/ops_center.sql"
 SQL_DECIDE = "tests/sql/ops_center_decide.sql"
@@ -277,9 +278,28 @@ MUTATIONS_ALARM = [
     ("neglect 2 days", M131,
      "and p_now - t.updated_at > interval '3 days'", "and p_now - t.updated_at > interval '2 days'"),
     ("neglect ignores lane", M131, "     and t.lane = 'inbox'\n", ""),
-    ("neglect never marked flagged", M131,
-     "update public.ops_alarm set neglect_task_id = v_id, neglect_flagged_at = p_now, updated_at = p_now",
-     "update public.ops_alarm set neglect_task_id = v_id, updated_at = p_now"),
+    ("neglect never marked flagged", M226, "set neglect_flagged_at = p_now, updated_at = p_now", "set updated_at = p_now"),
+    ("scan returns wrong task", M226, "'task_id', r.task_id));", "'task_id', null));"),
+    ("stops lost when task done", M226, "     where l like 'stop:%'\n     order by", "     where l like 'stop:%' and a.lane <> 'done'\n     order by"),
+    ("newest issue wins", M226, "order by area, a.since, a.issue_number", "order by area, a.since desc, a.issue_number"),
+    ("one line per issue", M226, "select distinct on (area) substr", "select distinct on (area, a.issue_number) substr"),
+    ("closed issues stay in the band", M226, "     where al.issue_state = 'open'\n", ""),
+    ("since moves with the lane", M226, "case when t.lane = 'inbox' then t.updated_at else al.created_at end", "t.updated_at"),
+    ("stops repeated in todos", M226, " and not exists (select 1 from unnest(a.labels) l where l like 'stop:%')", ""),
+    ("done tasks in todos", M226, "from a where lane <> 'done' and", "from a where true and"),
+    ("todos oldest first", M226, "order by d.rank, d.created_at", "order by d.created_at"),
+    ("site stale after 48h", M226, "(1, 'site', interval '36 hours')", "(1, 'site', interval '48 hours')"),
+    ("mail stale daily", M226, "(4, 'mail', interval '9 days')", "(4, 'mail', interval '36 hours')"),
+    ("missing check looks fine", M226, "when k.checked_at > p_now - w.every then 'ok' else 'unknown' end", "when k.checked_at <= p_now - w.every then 'unknown' else 'ok' end"),
+    ("stopped hidden by old check", M226, "case when exists (select 1 from stops s where s.area = w.area) then 'stopped'\n                             when", "case when"),
+    ("check time moves back", M226, "\n   where excluded.checked_at > c.checked_at;", ";"),
+    ("future check accepted", M226, "\n   where (x->>'checked_at')::timestamptz <= p_now + interval '10 minutes'", "\n   where true"),
+    ("members write checks", M226, "revoke all on function public.ops_alarm_checks(jsonb, timestamptz) from public, anon, authenticated;",
+     "grant execute on function public.ops_alarm_checks(jsonb, timestamptz) to authenticated;"),
+    ("old duplicates left open", M226, "where neglect_task_id is not null);", "where false);"),
+    ("cleanup finishes everything", M226, "where lane <> 'done' and id in (select neglect_task_id from public.ops_alarm where neglect_task_id is not null);", "where lane <> 'done';"),
+    ("members call summary", M226, "revoke all on function private.ops_alarm_summary(timestamptz) from public, anon, authenticated;",
+     "grant execute on function private.ops_alarm_summary(timestamptz) to authenticated;"),
     ("closed issue not completed", M131,
      "set lane = 'done', done_at = coalesce(done_at, p_now), updated_at = p_now\n     where id = v_task.id and lane <> 'done';",
      "set updated_at = p_now\n     where id = v_task.id and lane <> 'done';"),
@@ -317,8 +337,10 @@ def main() -> None:
     originals = {p: p.read_text(encoding="utf-8") for p in (M122, M123, M125, M126, M127)}
     originals[M128] = M128.read_text(encoding="utf-8")
     originals[M131] = M131.read_text(encoding="utf-8")
+    originals[M226] = M226.read_text(encoding="utf-8")
     plan = [(SQL_HOME, MUTATIONS), (SQL_DECIDE, MUTATIONS_DECIDE), (SQL_TASK, MUTATIONS_TASK), (SQL_PLAN, MUTATIONS_PLAN),
             (SQL_MEASURE, MUTATIONS_MEASURE), (SQL_ALARM, MUTATIONS_ALARM)]
+    survived: list[str] = []
     try:
         for sql, _ in plan:
             baseline = run(sql)
@@ -335,8 +357,13 @@ def main() -> None:
                 finally:
                     path.write_text(text, encoding="utf-8")
                 if result.returncode == 0:
-                    raise RuntimeError(f"mutation survived (guard is blind): {name}")
+                    # 바로 멈추면 뒤의 깨뜨리기가 안 돈 채로 남는다. 끝까지 돌고 아래에서 실패시킨다.
+                    survived.append(name)
+                    print(f"SURVIVED: {name}")
+                    continue
                 print(f"killed: {name}")
+        if survived:
+            raise RuntimeError(f"mutation survived (guard is blind): {survived}")
         for sql, _ in plan:
             restored = run(sql)
             if restored.returncode:

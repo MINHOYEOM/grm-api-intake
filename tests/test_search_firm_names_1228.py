@@ -89,7 +89,7 @@ class ReadFirmsTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
 class ScreenTests(unittest.TestCase):
-    def go(self, q: str, lang: str = "ko", down: bool = False, words: "dict | None" = None) -> dict:
+    def go(self, q: str, lang: str = "ko", down: bool = False, words: "dict | None" = None, **extra) -> dict:
         rows = [{"finding_id": f"f{i}", "source": "MFDS", "document_type": t, "agency": "MFDS", "published_date": d, "firm_key": k}
                 for i, (t, d, k) in enumerate([("gmp-inspection", "2026-06-25", "동아제약(주)"), ("admin-action", "2026-05-01", "동아에스티(주)"),
                                                ("recall-quality", "2026-04-15", "동아제약(주)")])]
@@ -98,14 +98,15 @@ class ScreenTests(unittest.TestCase):
   if (u.endsWith('search-words.json') && sc.words) return resp(200, sc.words);
   if (u.endsWith('/rpc/firm_mfds_timeline')) return resp(200, { certs: [{}, {}], events: [] });
   if (u.includes('/rest/v1/findings?') && sc.restDown) return resp(503, {});
-  if (u.includes('/rest/v1/findings?')) { const q = decodeURIComponent(u); if (q.includes('imatch')) return resp(200, []);
+  if (u.includes('/rest/v1/findings?')) { const q = decodeURIComponent(u); if (q.includes('imatch')) return resp(200, [], sc.restMs);
     return resp(200, q.includes('finding_text') ? sc.rows.map(r => ({ finding_id: r.finding_id, finding_text: '문장 ' + r.finding_id, finding_text_ko: '', evidence_url: 'https://e.example/' + r.finding_id, document_id: r.finding_id }))
       : sc.rows.filter(r => q.includes('"' + r.firm_key + '"'))); }
   return resp(404, {});
 }""", 1)
         i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
         sc = {"q": q, "lang": lang, "lookup": LOOKUP, "names": NAMES, "rows": rows, "i18n": i18n,
-              "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, "certMs": 200, "restDown": down, "words": words}
+              "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, "certMs": 200, "restDown": down, "words": words, **extra}
+        h = h.replace("hits: $('sr-hits')", "kids: $('sr-hits').children.length, hits: $('sr-hits')", 1)
         with tempfile.TemporaryDirectory() as td:
             sp = Path(td) / "sc.json"
             sp.write_text(json.dumps(sc, ensure_ascii=False), encoding="utf-8")
@@ -133,12 +134,44 @@ class ScreenTests(unittest.TestCase):
         words = {"schema": "grm-search-synonyms/v1", "groups": [], "soft": []}
         r = self.go("동아재약", words=words)["end"]   # 앞이름이 그대로고 뒷말만 틀렸다 — 글까지 보이되 무엇으로 찾았는지 적는다
         self.assertTrue(r["best"].startswith("비슷한 이름의 업체"), r["best"])
-        self.assertIn("‘동아제약’(으)로 찾았습니다", r["note"])
+        self.assertIn("‘동아제약’(으)로 찾았습니다", r["fix"])
         self.assertEqual(r["hits"], 2)
-        r = self.go("동마제약", words=words)["end"]   # 앞이름이 다르다 — 이름만
+        r = self.go("동마제약", words=words)["end"]   # 앞이름이 틀렸어도 비슷한 업체가 하나뿐이면 글까지
+        self.assertIn("‘동마제약’ 결과가 없어 ‘동아제약’(으)로 찾았습니다", r["fix"])
+        self.assertEqual((r["hits"], r["note"]), (2, ""))
+
+    def test_corrected_name_is_said_right_under_the_search_box(self) -> None:
+        """고쳐 찾았다는 말은 검색창 바로 아래, 업체 칸 위. 고치지 않았으면 비어 있다."""
+        words = {"schema": "grm-search-synonyms/v1", "groups": [], "soft": []}
+        page = (ROOT / "web/templates/search.html").read_text(encoding="utf-8")
+        at = [page.index(x) for x in ('class="sr-form"', 'id="sr-fix"', 'id="sr-best"', 'id="sr-hits"', 'id="sr-note"')]
+        self.assertEqual(at, sorted(at))
+        en = self.go("동마제약", "en", words=words)["end"]
+        self.assertEqual((en["fix"], en["note"]), ("No results for ‘동마제약’ — showing results for ‘동아제약’.", ""))
+        self.assertEqual(self.go("동아")["end"]["fix"], "")
+
+    def test_two_similar_names_leave_no_loading_bars(self) -> None:
+        """비슷한 업체가 둘이면 고르게 두고, 기다리는 동안 그린 회색 막대는 남기지 않는다."""
+        words = {"schema": "grm-search-synonyms/v1", "groups": [], "soft": []}
+        names = {**NAMES, "firms": NAMES["firms"] + [["삼아제약(주)", ["삼아제약(주)"], 3], ["삼의제약(주)", ["삼의제약(주)"], 2]]}
+        r = self.go("삼오제약", words=words, names=names, restMs=900)["end"]
         self.assertTrue(r["best"].startswith("비슷한 이름의 업체"), r["best"])
-        self.assertEqual(r["hits"], 0)
-        self.assertIn("찾은 글이 없습니다", r["note"])
+        self.assertIn("삼아제약", r["best"])
+        self.assertIn("삼의제약", r["best"])
+        self.assertIn("비슷한 이름의 업체에서 고르십시오", r["note"])
+        self.assertEqual((r["hits"], r["kids"]), (0, 0))
+
+    def test_certificate_only_firm_is_not_taken_for_a_typo(self) -> None:
+        """지적은 없고 적합판정만 있는 진짜 업체 이름은 비슷한 다른 업체로 바꾸지 않는다."""
+        words = {"schema": "grm-search-synonyms/v1", "groups": [], "soft": []}
+        r = self.go("동마제약", words=words, cert={"items": [{"certs": 1, "firm_key": "동마제약(주)", "firm_name": "동마제약(주)"}]})["end"]
+        self.assertIn("동마제약(주)", r["best"])
+        self.assertNotIn("동아제약", r["best"] + r["fix"] + r["note"])
+        # 적합판정 목록을 묻지 못했으면 진짜 업체일 수 있다 — 이름만 후보로 두고 글로 잇지 않는다.
+        for bad in ({"certStatus": 500}, {"cert": {"message": "x"}}):
+            r = self.go("동마제약", words=words, **bad)["end"]
+            self.assertEqual((r["hits"], r["kids"]), (0, 0), bad)
+            self.assertIn("고르십시오", r["note"])
 
     def test_former_name_opens_the_current_firm(self) -> None:
         r = self.go("엘지생명")["end"]

@@ -1093,6 +1093,24 @@ def _gmp_is_boilerplate(text: str) -> bool:
     return len(_gmp_substantive_residual(text)) < _GMP_MIN_SUBSTANTIVE_CHARS
 
 
+# 요약 칸 **전체가** 이 말일 때만 내용이 아니다('시험 기록 없음' 은 지적이다).
+_GMP_NO_CONTENT_RE = re.compile(
+    r"(?:해당|특이|지적|보완|이상)*(?:사항|내용)?없(?:음|습니다|다)"
+    r"|(?:지적|보완|사항|요약|분류|분야|구분|근거|법령)+")
+
+
+def _gmp_row_is_boilerplate(text: str, summary: str) -> bool:
+    """표에서 읽은 줄에 지적 내용이 없는가.
+
+    글자 수 하한은 산문 발췌용이다. 표는 요약 칸이 따로 있어 '차압 관리 미흡' 처럼 짧은
+    문장도 지적임이 분명하므로, 요약 칸에 한글 내용이 있으면 길이로 버리지 않는다.
+    """
+    content = _gmp_substantive_residual(summary)
+    if not content or _GMP_NO_CONTENT_RE.fullmatch(re.sub(r"[^A-Za-z가-힣]", "", summary)):
+        return True
+    return not re.search(r"[가-힣]{2}", content) and _gmp_is_boilerplate(text)
+
+
 def _from_mfds_gmp(
     raw_signal: dict[str, Any],
     raw: dict[str, Any],
@@ -1144,10 +1162,12 @@ def _from_mfds_gmp_table(
         if not text:
             continue
         # 표 경로에도 빈 셀만 남은 행이 온다(실측: summary 가 'b' / '-' 인 1글자 finding 2건).
-        # 같은 실질내용 기준을 적용한다 — 표에서 왔다는 사실이 내용을 보장하지 않는다.
-        # [2026-12-28] 다만 '차압 관리 미흡' 처럼 짧아도 요약 칸에 말이 있으면 지적이다(전체 글 12자 기준에 걸려 빠졌다).
-        if (_gmp_is_boilerplate(text)
-                and len(_gmp_substantive_residual(_gmp_summary_text(item))) < _GMP_MIN_SUMMARY_CHARS):
+        # 표에서 왔다는 사실이 내용을 보장하지 않으므로 요약 칸을 따로 본다.
+        if _gmp_row_is_boilerplate(text, _gmp_summary_text(item)):
+            continue
+        # 식약처가 지적 문장을 '*****' 로 바꿔 배포한 줄. 근거 법령이 남아 있어 위 기준은
+        # 통과하지만 지적 내용이 없다. `ordinal` 은 표의 줄 순서라 걸러도 뒤 번호는 그대로다.
+        if not re.search(r"[0-9A-Za-z가-힣]", _gmp_summary_text(item)):
             continue
         legal_basis = _compact(item.get("legal_basis") or item.get("basis") or item.get("law_ref"))
         refs = [legal_basis] if legal_basis else _extract_mfds_refs(text)

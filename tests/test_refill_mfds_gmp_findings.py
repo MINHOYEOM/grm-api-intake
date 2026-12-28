@@ -46,9 +46,15 @@ def stored(rows, excerpt="", day="2026-03-02"):
 
 
 def live_of(row):
-    """그 원문으로 이미 저장된 지적. 국문은 번역 세션이 채운 것처럼 둔다."""
-    return [{**f, "scope_status": "ok", "review_status": "accepted", "finding_text_ko": f"국문 {i}"}
-            for i, f in enumerate(fe.findings_from_raw_signal(row))]
+    """그 원문으로 이미 저장된 지적. 국문은 번역 세션이 채운 것처럼 둔다. 지금 추출기는 가린 줄을 내지 않지만
+    운영에는 예전에 실린 그런 지적이 남아 있으므로 여기서도 있는 것으로 친다."""
+    rows = json.loads(row["raw_json"]).get("gmp_deficiencies") or []
+    made = {f["finding_id"]: f for f in fe.findings_from_raw_signal(row)}
+    masked = [gf.finding_from_raw_signal(row, finding_text=fe._gmp_table_text(x), ordinal=fe.gmp_row_ordinal(x, n), evidence_level="A")
+              for n, x in enumerate(rows, 1) if tool.masked_only(x) and len(x["legal_basis"]) > 20]
+    order = {fe._gmp_table_text(x): n for n, x in enumerate(rows)}
+    every = sorted([*made.values(), *(f for f in masked if f["finding_id"] not in made)], key=lambda f: order.get(f["finding_text"], 0))
+    return [{**f, "scope_status": "ok", "review_status": "accepted", "finding_text_ko": f"국문 {i}"} for i, f in enumerate(every)]
 
 
 def plan(old, new, live=None, *, day="2026-03-02", excerpt="", **kw):
@@ -123,7 +129,7 @@ class PlanTest(unittest.TestCase):
         self.assertEqual((p["why"], p["hide"], p["kept"], len(p["insert"])), ([], [], 3, 1))
         self.assertEqual(p["absent"], ids(live[:2]))
         self.assertEqual(p["raw"]["gmp_deficiencies"][2:], [{**gone, "ordinal": 1}, {**masked, "ordinal": 2}])
-        self.assertEqual(set(self.after(row, p)), set(ids(live) + ids(p["insert"])))
+        self.assertEqual(set(self.after(row, p)), set(ids([live[0], live[2]]) + ids(p["insert"])))      # 가린 줄은 추출기가 내지 않는다
         again = tool.plan_document({**row, "raw_json": json.dumps(p["raw"])}, payload(new),
                                    live + [{**f, "scope_status": "ok"} for f in p["insert"]], today=DAY)
         self.assertEqual((again["todo"], again["raw"], again["absent"]), (False, p["raw"], p["absent"]))
@@ -245,8 +251,7 @@ class PlanTest(unittest.TestCase):
         row = stored(old)
         live = live_of(row)
         self.assertEqual(len(live), 2)
-        with mock.patch.object(fe, "_gmp_is_boilerplate", side_effect=lambda t: "차압" in t), \
-                mock.patch.object(fe, "_GMP_MIN_SUMMARY_CHARS", 99):
+        with mock.patch.object(fe, "_gmp_row_is_boilerplate", side_effect=lambda t, _s: "차압" in t):
             self.assertEqual(len(live_of(row)), 1)
             p = plan(old, [line(9)] + old, live)
         self.assertEqual((p["why"], p["hide"], p["absent"], p["grown"], p["kept"], len(p["insert"])), ([], [], [], [], 2, 1))

@@ -128,6 +128,7 @@ _ATTACHMENT_KEYS = (
     "attachment_deficiency_assessment", "manual_review_required", "attachment_parse_error",
     "attachment_text", "attachment_deficiency_excerpt", "gmp_deficiencies",
     "gmp_deficiency_table_status", "attachment_covered_words",
+    "gmp_deficiency_withheld_rows", "gmp_deficiency_unlocated_tables",
 )
 
 
@@ -152,6 +153,9 @@ def plan_recollect(row: dict[str, Any], attachment: Any) -> dict[str, Any]:
         return {"kind": "assess_regress", "old": old_assess, "new": new_assess}
 
     fields = g.attachment_payload_fields(attachment, g.attachment_manual_review(attachment))
+    if fields.get("gmp_deficiencies"):
+        fields["gmp_deficiencies"] = g.keep_stored_wording(
+            payload.get("gmp_deficiencies"), fields["gmp_deficiencies"])
     updated = {k: v for k, v in payload.items() if k not in _ATTACHMENT_KEYS}
     updated.update(fields)
     old_rows = [r for r in payload.get("gmp_deficiencies") or [] if isinstance(r, dict)]

@@ -1,0 +1,28 @@
+name: member signal list SQL check
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/221_member_items.sql'
+      - 'web/migrations/222_mfds_permit_store.sql'
+      - 'web/migrations/224_member_signal_list.sql'
+      - 'web/migrations/rollback/224_member_signal_list_down.sql'
+      - 'tests/sql/member_signal_list.sql'
+      - 'mfds_reeval.py'
+      - 'web/data/mfds_reevaluation_notices.json'
+      - 'web/data/mfds_member_signal_ingredients.json'
+      - '.github/workflows/grm-member-signal-sql-check.yml'
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
+        run: |
+          # 공고 자료는 운영과 같은 길(정본 JSON → mfds_reeval.payload → mfds_member_signal_load)로 넣는다
+          python3 -X utf8 mfds_reeval.py payload > tests/sql/_member_signals_payload.json
+          sudo systemctl start postgresql
+          sudo -u postgres createdb member_signal_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_signal_test -f tests/sql/member_signal_list.sql

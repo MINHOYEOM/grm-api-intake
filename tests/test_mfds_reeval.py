@@ -224,6 +224,16 @@ class Signals(unittest.TestCase):
         n = dict(BY_ID["2026-491"], items=BY_ID["2026-491"]["items"] + [{"no": 99, "item_name": "가상주1mg", "entp_name": None}])
         self.assertEqual(rv._base(n)["unlinked"], 1)
 
+    def test_name_only_match_never_shows_as_target(self):
+        # 이름으로 잇는 68줄 모두: 같은 이름이라도 다른 업체 허가면 시그널이 뜨지 않는다(남의 제품 공고가 뜨지 않게)
+        n = 0
+        for nid in ("2026-491", "2026-494", "2026-526"):
+            for i, it in enumerate(BY_ID[nid]["items"]):
+                n += 1
+                rows = [_permit(f"20900{i:04d}", it["item_name"], "가상다른제약(주)")]
+                self.assertEqual(rv.signals_for(DOC, rows), [], (nid, it["no"]))
+        self.assertEqual(n, 68)
+
     def test_every_item_has_a_name(self):
         for n in DOC["notices"]:
             for it in n["items"]:

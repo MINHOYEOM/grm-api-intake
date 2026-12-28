@@ -118,7 +118,6 @@ AUTHENTICATED_RPCS = {
     "public.mfds_kst_today()",
     # 224 member signal list (reads the caller's own registered companies via auth.uid()) and the product-name key.
     "public.member_signal_list(text)",
-    "public.member_signal_list_for(uuid, text)",
     "public.mfds_name_key(text)",
 }
 

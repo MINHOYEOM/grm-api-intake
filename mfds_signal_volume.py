@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""회원 시그널이 회사마다 몇 건 나올지 센다 — 저장하지 않는 세기 도구(229 거르는 기준을 정하려고).
+
+`python mfds_permit_sync.py --mode volume` 이 부른다(GitHub 실행 전용 — 허가 자료 전체 받기가 이 PC 에서는 금지).
+  1. 식약처 허가 자료 전체를 받는다(222 저장층에 쓰지 않는다 — 받은 줄은 메모리에만).
+  2. raw_signals 의 식약처 회수·행정처분·GMP 실사(최근 --days 일)를 PostgREST GET 으로 읽는다. 쓰는 함수·rpc 는 부르지 않는다.
+  3. 회사(업체 이름 키)마다 갈래별 시그널 수를 세고, 크기 칸으로 묶어 숫자만 낸다.
+
+세는 갈래(근거를 한 줄로 댈 수 있는 것만 — 짐작해 채우지 않는다)
+  direct            그 회사 제품의 회수·처분(품목코드·같은 업체 제품 이름 전체 일치), 그 회사가 받은 회사·제형 범위 처분, 그 회사 제조소 실사
+  same_form         다른 회사 제품 회수 가운데 주성분 묶음이 같고 제형도 같은 것
+  same_form_unknown 주성분 묶음은 같은데 어느 한쪽의 제형을 제품명으로 알 수 없는 것
+  same_ingr_only    주성분 묶음은 같고 제형이 다른 것
+  case_form_action  다른 회사의 '해당 제형' 처분 가운데 그 제형을 이 회사도 만드는 것
+  case_item_action  다른 회사의 품목 처분 가운데 처분 품목의 제형을 이 회사도 만드는 것
+  case_type_inspect 다른 회사 실사(지적 있음) 가운데 제조 형태(완제·원료)가 같은 것
+화면 기본안 = direct + same_form + case_form_action + case_item_action. 넓힌 안 = 기본안 + same_form_unknown.
+(case_type_inspect·same_ingr_only 는 따로 센다 — 기본안에 넣을지는 숫자를 보고 정한다.)
+
+남기는 것: 크기 칸, 회사 수, 갈래마다 가운데값·상위 10%·최댓값·0건 비율, 빠진 수(modality 빈 줄·허가 자료에 없는 품목).
+남기지 않는 것: 업체 이름·키·허가번호·사업자번호·품목명·원자료 응답. 오류가 나도 예외 이름만 찍는다. 파일을 쓰지 않는다.
+"""
+from __future__ import annotations
+
+import json
+import re
+import statistics
+import unicodedata
+from collections import defaultdict
+from datetime import date, timedelta
+from typing import Any, Callable, Iterable
+
+import grm_ingredient_match as gim
+import grm_mfds_signal_products as gsp
+
+KINDS = ("recall-quality", "admin-action", "gmp-inspection")
+CATS = ("direct", "same_form", "same_form_unknown", "same_ingr_only",
+        "case_form_action", "case_item_action", "case_type_inspect")
+DEFAULT_VIEW = ("direct", "same_form", "case_form_action", "case_item_action")
+WIDE_VIEW = DEFAULT_VIEW + ("same_form_unknown",)
+BUCKETS = ("≤10", "11–50", "51–200", "201–499", "≥500", "원료")
+PERMIT_FIELDS = ("item_seq", "item_name", "entp_name", "cancel_name", "make_material_flag", "main_ingr_raw")
+SIGNAL_SELECT = "raw_signal_id,source_kind,firm_name,published_date,raw_json,row_json"
+
+# 회원 화면 member-company-data.js 의 DOSE 와 같은 순서·규칙(제품명 끝의 제형 낱말).
+_DOSE = [("점안[가-힣]*겔", "점안겔"), ("점안[가-힣]*현탁액", "점안현탁제"), ("점안액", "점안액"), ("현탁액", "현탁제"),
+         ("시럽", "시럽제"), ("주사액|주사|주", "주사제"), ("캡슐|캅셀|캅슐", "캡슐제"), ("연고", "연고제"), ("크림", "크림제"),
+         ("겔", "겔제"), ("과립", "과립제"), ("좌제|좌약", "좌제"), ("패취|패치|첩부제", "첩부제"), ("정", "정제"), ("액", "액제")]
+_DOSE_RE = [(re.compile(f"(?:{p})(?=[\\d\\s]|$)"), name) for p, name in _DOSE]
+
+
+def dose(name: str | None) -> str:
+    """제품명 → 제형 이름(모르면 "")."""
+    n = re.sub(r"\([^()]*\)", " ", unicodedata.normalize("NFKC", " ".join((name or "").split()))).strip()
+    for rx, d in _DOSE_RE:
+        if rx.search(n):
+            return d
+    return ""
+
+
+def form_dose(text: str | None) -> str:
+    """처분 원문의 제형 이름('정제'·'경질캡슐제'·'주사제') → 같은 제형 이름. 끝의 '제'를 떼고 제품명 규칙에 넣는다."""
+    t = " ".join((text or "").split())
+    return dose(t[:-1] if t.endswith("제") else t)
+
+
+def _material(flag: str | None) -> bool:
+    return "원료" in (flag or "")
+
+
+def bucket_of(active: int, material_share: float) -> str:
+    if material_share > 0.5:
+        return "원료"
+    if active <= 10:
+        return "≤10"
+    if active <= 50:
+        return "11–50"
+    if active <= 200:
+        return "51–200"
+    if active < 500:
+        return "201–499"
+    return "≥500"
+
+
+def _stats(values: list[int]) -> dict[str, Any]:
+    if not values:
+        return {"median": None, "p90": None, "max": None, "zero_ratio": None}
+    s = sorted(values)
+    p90 = s[max(0, -(-len(s) * 9 // 10) - 1)]     # 가장 가까운 순위
+    return {"median": statistics.median(s), "p90": p90, "max": s[-1],
+            "zero_ratio": round(sum(1 for v in s if v == 0) / len(s), 3)}
+
+
+class _Firm:
+    __slots__ = ("active", "material", "doses", "types")
+
+    def __init__(self) -> None:
+        self.active = 0
+        self.material = 0
+        self.doses: set[str] = set()
+        self.types: set[str] = set()        # 완제·원료
+
+
+def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """순수 함수: 허가 줄·시그널 줄 → 크기 칸별 숫자. 회사·제품을 가리키는 값은 돌려주지 않는다."""
+    firms: dict[str, _Firm] = defaultdict(_Firm)
+    item: dict[str, tuple[str, str, frozenset[str]]] = {}    # 품목코드 → (회사 키, 제형, 주성분 묶음)
+    by_ingr: dict[frozenset[str], list[tuple[str, str]]] = defaultdict(list)
+    index_rows: list[gsp.Permit] = []
+    for p in permits:
+        fk = gsp.firm_key(p.get("entp_name") or "")
+        if not fk or not p.get("item_seq"):
+            continue
+        f = firms[fk]
+        d = dose(p.get("item_name"))
+        mat = _material(p.get("make_material_flag"))
+        if (p.get("cancel_name") or "") == "정상":
+            f.active += 1
+            f.material += mat
+            if d:
+                f.doses.add(d)
+            f.types.add("원료" if mat else "완제")
+        ingr = frozenset(i.base for i in gim.parse(p.get("main_ingr_raw")) if i.base)
+        item[p["item_seq"]] = (fk, d, ingr)
+        if ingr and (p.get("cancel_name") or "") == "정상":
+            by_ingr[ingr].append((fk, d))
+        index_rows.append(gsp.Permit(p["item_seq"], p.get("item_name") or "", p.get("entp_name") or ""))
+    index = gsp.PermitIndex(index_rows)
+
+    hits: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    skipped = {"modality_blank": 0, "item_not_in_permits": 0, "recall_ingr_unknown": 0, "no_firm": 0,
+               "inspect_no_finding": 0}
+    seen = {k: 0 for k in KINDS}
+    for s in signals:
+        kind = s.get("source_kind")
+        if kind not in KINDS:
+            continue
+        seen[kind] += 1
+        sid = s.get("raw_signal_id") or ""
+        raw = _json(s.get("raw_json"))
+        row = _json(s.get("row_json"))
+        if not (row.get("modality") or "").strip():
+            skipped["modality_blank"] += 1          # 셀 뿐, 짐작해 채우지 않는다(갈래 판정에 modality 를 쓰지 않는다)
+        if kind == "gmp-inspection":
+            fk = gsp.firm_key(raw.get("manufacturer") or s.get("firm_name") or "")
+            if fk in firms:
+                hits[fk]["direct"].add(sid)
+            if raw.get("attachment_deficiency_assessment") != "present":
+                skipped["inspect_no_finding"] += 1
+                continue
+            pt = raw.get("product_type") or ""
+            want = {t for t in ("완제", "원료") if t in pt}
+            for other, f in firms.items():
+                if other != fk and want & f.types:
+                    hits[other]["case_type_inspect"].add(sid)
+            continue
+
+        found = gsp.link(gsp.extract(kind, raw), index)
+        own_fk = gsp.firm_key(raw.get("ENTRPS") or raw.get("ENTP_NAME") or s.get("firm_name") or "")
+        if not own_fk:
+            skipped["no_firm"] += 1
+        linked = [lk.item_seq for lk in found.links if lk.item_seq]
+        for seq in linked:
+            if seq in item:
+                hits[item[seq][0]]["direct"].add(sid)
+            else:
+                skipped["item_not_in_permits"] += 1
+        if kind == "recall-quality" and own_fk in firms and not any(q in item for q in linked):
+            hits[own_fk]["direct"].add(sid)          # 그 회사가 회수했으나 제품을 잇지 못한 줄
+        if kind == "admin-action" and own_fk in firms and set(found.scopes) & {gsp.SCOPE_FIRM, gsp.SCOPE_GMP_CERT, gsp.SCOPE_FORM}:
+            hits[own_fk]["direct"].add(sid)
+        owners = {item[q][0] for q in linked if q in item} | ({own_fk} if own_fk else set())
+
+        if kind == "recall-quality":
+            for seq in linked:
+                if seq not in item:
+                    continue
+                _, rd, ringr = item[seq]
+                if not ringr:
+                    skipped["recall_ingr_unknown"] += 1
+                    continue
+                best: dict[str, str] = {}
+                for fk, d in by_ingr.get(ringr, ()):
+                    if fk in owners:
+                        continue
+                    cat = "same_form" if (d and rd and d == rd) else ("same_form_unknown" if not (d and rd) else "same_ingr_only")
+                    if _rank(cat) < _rank(best.get(fk, "")):
+                        best[fk] = cat
+                for fk, cat in best.items():
+                    hits[fk][cat].add(sid)
+        else:
+            forms = {form_dose(x) for x in found.forms} - {""}
+            item_forms = {item[q][1] for q in linked if q in item and item[q][1]}
+            for other, f in firms.items():
+                if other in owners:
+                    continue
+                if gsp.SCOPE_FORM in found.scopes and forms & f.doses:
+                    hits[other]["case_form_action"].add(sid)
+                elif item_forms & f.doses:
+                    hits[other]["case_item_action"].add(sid)
+
+    per_bucket: dict[str, list[dict[str, int]]] = {b: [] for b in BUCKETS}
+    no_active = 0
+    for fk, f in firms.items():
+        if not f.active:
+            no_active += 1
+            continue
+        h = hits.get(fk, {})
+        n = {c: len(h.get(c, ())) for c in CATS}
+        n["view_default"] = len(set().union(*(h.get(c, set()) for c in DEFAULT_VIEW)))
+        n["view_wide"] = len(set().union(*(h.get(c, set()) for c in WIDE_VIEW)))
+        per_bucket[bucket_of(f.active, f.material / f.active)].append(n)
+    out = {"buckets": {}, "firms_without_active_items": no_active, "signals_read": seen, "skipped": skipped}
+    for b, rows in per_bucket.items():
+        out["buckets"][b] = {"firms": len(rows),
+                             **{c: _stats([r[c] for r in rows]) for c in CATS + ("view_default", "view_wide")}}
+    return out
+
+
+def _rank(cat: str) -> int:
+    return {"same_form": 0, "same_form_unknown": 1, "same_ingr_only": 2}.get(cat, 9)
+
+
+def _json(v: Any) -> dict[str, Any]:
+    if isinstance(v, dict):
+        return v
+    try:
+        x = json.loads(v or "{}")
+        return x if isinstance(x, dict) else {}
+    except (TypeError, ValueError):
+        return {}
+
+
+def read_signals(base_url: str, key: str, since: str, *, get: Callable[..., Any] | None = None,
+                 page: int = 200) -> list[dict[str, Any]]:
+    """raw_signals 를 GET 으로만 읽는다(작은 쪽으로 나눠 한 번에 오래 걸리지 않게). 오류 글은 싣지 않는다."""
+    if get is None:
+        import requests
+        get = requests.get
+    h = {"apikey": key, "Authorization": f"Bearer {key}", "Accept": "application/json"}
+    out: list[dict[str, Any]] = []
+    offset = 0
+    while True:
+        params = {"select": SIGNAL_SELECT, "source": "eq.MFDS", "source_kind": f"in.({','.join(KINDS)})",
+                  "published_date": f"gte.{since}", "order": "raw_signal_id.asc",
+                  "limit": str(page), "offset": str(offset)}
+        resp = get(f"{base_url.rstrip('/')}/rest/v1/raw_signals", headers=h, params=params, timeout=30)
+        if resp.status_code >= 300:
+            raise RuntimeError(f"raw_signals HTTP {resp.status_code}")
+        rows = resp.json()
+        out.extend(rows)
+        if len(rows) < page:
+            return out
+        offset += page
+
+
+def run(fetch_permits: Callable[[Callable[[list[dict[str, Any]]], None]], None],
+        read: Callable[[str], list[dict[str, Any]]], *, today: date, days: int = 90) -> dict[str, Any]:
+    """허가 줄은 쪽마다 필요한 칸만 남긴다(메모리). 어떤 오류든 예외 이름만 돌려준다."""
+    try:
+        permits: list[dict[str, Any]] = []
+        fetch_permits(lambda rows: permits.extend({k: r.get(k) for k in PERMIT_FIELDS} for r in rows))
+        since = (today - timedelta(days=days)).isoformat()
+        res = count(permits, read(since))
+        return {"mode": "volume", "ok": True, "days": days, "since": since, "permits": len(permits), **res}
+    except Exception as e:   # noqa: BLE001 — 오류 글에 업체·제품 값이 섞일 수 있어 이름만 남긴다
+        return {"mode": "volume", "ok": False, "error": type(e).__name__}

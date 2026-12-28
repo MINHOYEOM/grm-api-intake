@@ -19,6 +19,8 @@
           224 mfds_member_signal_load 로 넣는다. 식약처에 묻지 않는다. 기본은 미리보기(넣을 시그널 id·대상 줄 수·지문).
           --apply 면 넣고 표에서 다시 센 줄 수·지문을 정본과 견줘 한 줄로 찍는다(회원 표는 읽지 않는다).
           정본에 없는 시그널이 표에 있거나 대상 줄이 줄면 DB 함수가 아무것도 바꾸지 않고 멈춘다. 두 번 돌려도 같다.
+  volume  저장 없이 허가 자료 전체를 받고 raw_signals 를 GET 으로만 읽어, 회사 크기 칸별 시그널 수를 센다
+          (mfds_signal_volume). 숫자만 찍고 파일을 쓰지 않는다. --apply 금지.
 기본은 받기만(dry-run) — 저장은 --apply 와 SUPABASE_URL·SUPABASE_SERVICE_ROLE_KEY 가 있을 때만(survey 는 저장 불가).
 
 조용히 빠지지 않게(실패면 이어하기 지점·성공 기록을 옮기지 않는다):
@@ -635,11 +637,40 @@ def run_signals(store: Store | None) -> dict[str, Any]:
     return out
 
 
+def run_volume(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_json,
+               sleep: Callable[[float], None] = time.sleep, today: date | None = None,
+               read: Callable[[str], list[dict[str, Any]]] | None = None) -> dict[str, Any]:
+    """회사 크기별 시그널 수(저장 없음). 허가 줄은 to_row 로 사업자번호·문서를 버린 뒤 필요한 칸만 남긴다."""
+    import mfds_signal_volume as sv
+    key = (os.environ.get("DATA_GO_KR_SERVICE_KEY") or os.environ.get("DATA_GO_KR_KEY") or "").strip()
+    if not key:
+        raise SystemExit("DATA_GO_KR_SERVICE_KEY 없음")
+    if read is None:
+        from grm_cli import resolve_supabase_service_credentials
+        cred = resolve_supabase_service_credentials(args)
+        if not cred:
+            raise SystemExit("SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY 없음(읽기만 한다)")
+        read = lambda since: sv.read_signals(cred[0], cred[1], since)   # noqa: E731
+    got: dict[str, Any] = {}
+
+    def fetch(keep: Callable[[list[dict[str, Any]]], None]) -> None:
+        def on_page(page: int, items: list[dict], total: int) -> None:
+            keep([r for r in (to_row(it) for it in items) if r is not None])
+        got.update(fetch_all(key, extra=None, start_page=1, max_pages=args.max_pages, on_page=on_page,
+                             get_json=get_json, sleep=sleep, delay=args.delay))
+        if not got.get("complete") or got.get("received", 0) < got.get("total", 0):
+            raise SyncIncomplete("허가 자료를 다 받지 못했다")
+
+    res = sv.run(fetch, read, today=today or datetime.now(KST).date(), days=args.days)
+    res.update({k: got.get(k) for k in ("pages", "received", "total") if k in got})
+    return res
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--mode", choices=("full", "delta", "firm", "survey", "signals"), required=True)
+    ap.add_argument("--mode", choices=("full", "delta", "firm", "survey", "signals", "volume"), required=True)
     ap.add_argument("--entp-name", default="")
     ap.add_argument("--since", default="")
     ap.add_argument("--until", default="")
@@ -647,6 +678,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--delay", type=float, default=2.0)
     ap.add_argument("--restart", action="store_true", help="full: 이어하기 지점을 무시하고 1쪽부터")
     ap.add_argument("--no-record-new", action="store_true", help="첫 전체 적재: 새 품목을 change 에 남기지 않는다")
+    ap.add_argument("--days", type=int, default=90, help="volume: 최근 며칠의 시그널을 세나")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--supabase-url", default="")
     ap.add_argument("--service-role-key", default="")
@@ -654,14 +686,18 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     store = None
     if args.apply:
-        if args.mode == "survey":
-            raise SystemExit("survey 는 저장하지 않는다(--apply 금지)")
+        if args.mode in ("survey", "volume"):
+            raise SystemExit(f"{args.mode} 는 저장하지 않는다(--apply 금지)")
         from grm_cli import resolve_supabase_service_credentials
         cred = resolve_supabase_service_credentials(args)
         if not cred:
             raise SystemExit("--apply 인데 SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY 없음")
         store = Store(*cred)
-    if args.mode == "signals":
+    if args.mode == "volume":
+        if args.out:
+            raise SystemExit("volume 은 파일을 쓰지 않는다(--out 금지)")
+        res = run_volume(args)
+    elif args.mode == "signals":
         res = run_signals(store)
         print(res["line"], file=sys.stderr)
     else:

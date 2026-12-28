@@ -612,6 +612,7 @@ grm-api-intake/
 ├─ grm_mfds_item_class.py          # 국내 품목기준코드(ITEM_SEQ) → MFDS 허가정보 ATC·주성분 + 의약품안전나라 `품목구분`(한약·의약외품 포함) 조회 — 제품군 **근거**만 raw_payload 에 싣고 판정은 compute_modality 가 한다(조회 0건을 '의약외품'으로 단정하지 않음·프로세스당 조회 상한)
 ├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다(저장 실패 줄은 품목코드·까닭을 sync_state last_run.failed 에). `--mode signals` 는 회원 시그널 정본 JSON 을 224 mfds_member_signal_load 로 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
+├─ mfds_signal_volume.py         # 회원 시그널이 회사 크기 칸(≤10·11–50·51–200·201–499·≥500·원료)마다 몇 건 나올지 세기(직접·같은 주성분 제형별·다른 회사 사례 근거별). mfds_permit_sync.py --mode volume 이 GitHub 에서 부른다 — 저장·첨부 없음, raw_signals 는 GET 으로만, 숫자만 찍는다. 시험 tests/test_mfds_signal_volume.py
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
 ├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙
 ├─ grm_common.py                   # 공통 HTTP·유틸 — KR egress 프록시(`kr_egress_get`: 홉 실패 시 직결 1회 폴백 + 회로차단기(홉 실패 후 600초 프록시 생략) · `probe_kr_egress_proxy`: TCP 도달 preflight)
@@ -996,7 +997,7 @@ grm-api-intake/
    ├─ grm-eu-ncr-backfill.yml            # [FIND-1] EU GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mhra-ncr-backfill.yml          # [FIND-1] MHRA GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mfds-gmp-cert-monthly.yml     # 식약처 GMP 적합판정서 월간 스냅샷(매달 2일 03:40 KST·dispatch mode probe|dry-run|apply)
-   ├─ grm-mfds-permit-sync.yml         # 식약처 허가 자료 받기(기본 꺼짐 vars.ENABLE_MFDS_PERMIT_SYNC — 매일 18:37 KST delta·매달 3일 19:37 KST full 대조, dispatch survey|delta|full|firm|signals·기본 저장 안 함, mfds-backfill 줄)
+   ├─ grm-mfds-permit-sync.yml         # 식약처 허가 자료 받기(기본 꺼짐 vars.ENABLE_MFDS_PERMIT_SYNC — 매일 18:37 KST delta·매달 3일 19:37 KST full 대조, dispatch survey|delta|full|firm|signals|volume·기본 저장 안 함, mfds-backfill 줄)
    ├─ grm-mfds-backfill.yml              # [FIND-1] MFDS data.go.kr 과거분 딥백필(workflow_dispatch·source 선택·dry_run 기본 true·max_pages 상향)
    ├─ grm-mfds-recall-sweep.yml          # [FIND-1] 식약처 회수 주간 전체 훑기(수 14:07 KST) — 원천 전체에서 정본에 없는 document_id 만 넘긴다(collect_mfds_backfill --only-missing). 쓰기는 변수 GRM_MFDS_RECALL_SWEEP_APPLY='true' 일 때만, intake_queue 무접촉(브리프 후보 아님)
    ├─ grm-mfds-admin-violation-refill.yml # 식약처 행정처분 위반내용 번호 지정 재채움(workflow_dispatch·apply 기본 false·KR egress·mfds-backfill 그룹)

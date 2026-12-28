@@ -7897,9 +7897,18 @@ class WebMePageTest(unittest.TestCase):
         self.assertEqual(tabs0.count("<a "), 3)                 # 주간 브리프·찾아보기·관심 목록
         self.assertIn("me/index.html", self.reactions_js)        # 계정 메뉴(런타임)
         self.assertNotIn("관심 목록", self.landing_off)          # env-off = 메뉴에도 없다
-        # 헤더 계정 메뉴 항목도 상단 메뉴·페이지 제목과 같은 이름(11-15 '관심 목록'으로 통일).
+        # 헤더 계정 메뉴 항목도 상단 메뉴와 같은 이름. 12-28부터 글자를 따로 적지 않고 상단 메뉴의 /me/ 링크에서
+        # 읽는다(회원 마이페이지를 켠 빌드에서는 두 곳 모두 '마이페이지'). 못 읽으면 꺼진 빌드의 이름이다.
+        # 켠·꺼진 빌드의 이름이 실제로 같은지는 test_member_company 가 renderAuth 를 돌려 본다.
         self.assertIn(
-            "'<i class=\"ti ti-bookmark\" aria-hidden=\"true\"></i>' + _t(\"관심 목록\") + '</a>'",
+            "'<a class=\"grm-acct-item\" role=\"menuitem\" href=\"' + esc(cfgRoot) + 'me/index.html\">' +",
+            self.reactions_js)
+        self.assertIn(
+            "document.querySelector('#navmenu a[href$=\"me/index.html\"]'), "
+            "meName = (meNav && meNav.textContent.trim()) || _t(\"관심 목록\");",
+            self.reactions_js)
+        self.assertIn(
+            "'<i class=\"ti ti-bookmark\" aria-hidden=\"true\"></i>' + esc(meName) + '</a>'",
             self.reactions_js)
 
     def test_no_new_backend_surface(self):

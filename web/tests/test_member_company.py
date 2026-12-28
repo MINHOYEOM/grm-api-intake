@@ -151,10 +151,48 @@ class SourceTextTest(unittest.TestCase):
         for word in ("document.title", "sendBeacon", "gtag", "dispatchEvent", "GRM_PET", "grmTrack", "sessionStorage", "location.search", "new Error"):
             self.assertNotIn(word, UI, word)
 
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
     def test_account_menu_follows_the_header_name(self):
+        # 실제 틀로 그린 위쪽 메뉴를 주고 실제 renderAuth 를 돌려, 계정 메뉴의 /me/ 이름을 견준다.
         js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
-        self.assertIn("""querySelector('#navmenu a[href$="me/index.html"]')""", js)
-        self.assertIn("esc(meName) + '</a>'", js)
+        fn = js[js.index("  function renderAuth() {"):]
+        fn = fn[:fn.index("\n  }") + 4]
+        src = (WEB_DIR / "render.py").read_text(encoding="utf-8")
+        labels = dict(zip(("ko", "en"), re.findall(r'globals\["nav_me_label"\] = "([^"]+)" if member_files else ""', src)))
+        self.assertEqual(labels, {"ko": "마이페이지", "en": "My page"})
+        for lang, off in (("ko", "관심 목록"), ("en", "Watchlist")):
+            for label, want in (("", off), (labels[lang], labels[lang])):
+                page = self._page(lang, label)
+                nav = re.search(r'<nav id="navmenu">(.*?)</nav>', page, re.S).group(1)
+                tab = re.findall(r'<a href="([^"]*me/index\.html)"[^>]*>([^<]*)</a>', nav)
+                self.assertEqual([t[1] for t in tab], [want])
+                self.assertNotIn("me/index.html", page[page.index('<footer class="site">'):])
+                for found in (tab[0][1], None):          # 위쪽 메뉴가 없는 화면에서는 꺼진 빌드의 이름
+                    item = self._account_item(fn, found, off)
+                    self.assertEqual(item, ["me/index.html", found or off], (lang, label))
+
+    def _page(self, lang, label):
+        tr = grm_i18n.Translator(lang)
+        env = render._make_env(lang, tr)
+        if lang == "en":
+            env.globals["_"] = tr.template_gettext()
+        env.globals.update(reactions_enabled=True, en_paths={"me/", "archive/"}, member_assets=[], nav_me_label=label)
+        return env.get_template("me.html").render(lang=lang, rel_root="", asset_root="", nav_active="", interest_vocab=[], page_title="t")
+
+    def _account_item(self, fn, header_name, fallback):
+        code = """
+let html = '';
+const session = {user: {}}, cfgRoot = '', esc = String, acctInitial = () => 'x', _t = k => k === '관심 목록' ? %s : k;
+const ensureAuthEl = () => ({appendChild: w => { html = w.innerHTML; throw new Error('done'); }});
+const document = {createElement: () => ({}), querySelector: q => q === '#navmenu a[href$="me/index.html"]' && %s !== null ? {textContent: ' ' + %s + ' '} : null};
+%s
+try { renderAuth(); } catch (e) { if (e.message !== 'done') throw e; }
+const m = /role="menuitem" href="([^"]*)"><i [^>]*><\\/i>([^<]*)<\\/a>/.exec(html);
+console.log(JSON.stringify(m && [m[1], m[2]]));
+""" % (json.dumps(fallback), json.dumps(header_name), json.dumps(header_name), fn)
+        r = subprocess.run([shutil.which("node"), "-"], input=code, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        return json.loads(r.stdout)
 
     def test_a_missing_link_is_not_called_fine(self):
         for word in ("문제없음", "문제 없음", "이상 없음", "안전함", "No issues", "Compliant"):

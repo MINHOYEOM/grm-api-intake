@@ -28,7 +28,7 @@ create table public.findings (
 -- 시험 밖 스키마에 처음 상태를 적어 둔다(public·private 의 표·보기·순번·함수·트리거·정책)
 create schema t;
 create view t.objects as
-  select 'rel:' || n.nspname || '.' || c.relname || ':' || c.relkind as o
+  select 'rel:' || n.nspname || '.' || c.relname || ':' || c.relkind::text as o
     from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'private')
   union all
   select 'fn:' || p.oid::regprocedure::text from pg_proc p where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)

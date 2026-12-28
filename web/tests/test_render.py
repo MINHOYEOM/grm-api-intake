@@ -18559,6 +18559,8 @@ class WebEnBriefTest(unittest.TestCase):
                         # EVIDENCE_BASIS_LABELS 로 방문자 문구가 되므로, 실제로 tr() 을 타는 값을 본다.
                         if key == "evidence_basis":
                             v = render.EVIDENCE_BASIS_LABELS.get(str(v), str(v))
+                            if not v:      # 근거 줄을 그리지 않는 값 — tr() 을 타지 않는다
+                                continue
                         seen.add(str(v))
                 for f in c.get("facts") or []:
                     if f.get("label"):

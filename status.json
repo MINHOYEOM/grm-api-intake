@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T09:54:00Z",
+ "generated_at": "2026-12-28T10:31:13Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52267896724,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T09:38:24Z",
-    "updatedAt": "2026-12-28T09:53:13Z",
-    "headBranch": "main",
-    "displayTitle": "캐나다 자료가 보이는 화면에 Open Government Licence 출처 문장 추가 (#2808)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52267896724"
-   },
-   {
-    "databaseId": 52266358716,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T09:29:06Z",
-    "updatedAt": "2026-12-28T09:37:01Z",
-    "headBranch": "main",
-    "displayTitle": "용어 5개의 원료의약품 정의 출처를 PIC/S Part II 에서 ICH Q7 §20 으로 교체 (#2809)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52266358716"
-   },
-   {
-    "databaseId": 52266065248,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-28T09:27:16Z",
-    "updatedAt": "2026-12-28T09:29:08Z",
-    "headBranch": "main",
-    "displayTitle": "공개 화면의 내부 메모 같은 말 걷기(국문·영문) (#2803)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52266065248"
-   },
-   {
-    "databaseId": 52265734296,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-28T09:25:17Z",
-    "updatedAt": "2026-12-28T09:27:32Z",
-    "headBranch": "main",
-    "displayTitle": "fix(ops): 발송 작업 출력을 인원 수로 줄이고 수신 주소를 비밀값에서 먼저 읽기 (#2807)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52265734296"
-   },
-   {
-    "databaseId": 52265609488,
+    "databaseId": 52274376195,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T09:24:32Z",
-    "updatedAt": "2026-12-28T09:31:50Z",
-    "headBranch": "claude/mfds-permit-link-1228",
-    "displayTitle": "식약처 회수·처분 ↔ 허가 제품 연결: 같은 성분 규칙·표·채우기 도구(초안, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52265609488"
+    "createdAt": "2026-12-28T10:18:35Z",
+    "updatedAt": "2026-12-28T10:27:29Z",
+    "headBranch": "claude/glossary-ich-copyright-1228",
+    "displayTitle": "용어사전: ICH 출처에 © ICH 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52274376195"
+   },
+   {
+    "databaseId": 52274180757,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T10:17:20Z",
+    "updatedAt": "2026-12-28T10:30:21Z",
+    "headBranch": "main",
+    "displayTitle": "quiz(weekly): 202653 문항 4개 (브리프 2 + 개념 2) (#2788)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52274180757"
+   },
+   {
+    "databaseId": 52272622836,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T10:07:55Z",
+    "updatedAt": "2026-12-28T10:18:41Z",
+    "headBranch": "claude/same-site-1228",
+    "displayTitle": "같은 공장의 식약처 실사·부적합·수입경보를 업체 이력에 잇기 (219·220 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52272622836"
+   },
+   {
+    "databaseId": 52272609065,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T10:07:50Z",
+    "updatedAt": "2026-12-28T10:13:28Z",
+    "headBranch": "claude/deep-count-1228",
+    "displayTitle": "브리프 상세 분석 머리 건수를 원문 지적 건수로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52272609065"
+   },
+   {
+    "databaseId": 52270729105,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T09:56:08Z",
+    "updatedAt": "2026-12-28T10:04:14Z",
+    "headBranch": "claude/brief-1228-hungary-fix",
+    "displayTitle": "정정: 2026-12-28호 카드 8장(헝가리·TheraTears·적합인증 절차 등) + 재발 방지",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52270729105"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52276247929,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T10:30:23Z",
+    "updatedAt": "2026-12-28T10:31:02Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52276247929"
+   },
+   {
     "databaseId": 52270277356,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52266112960"
-   },
-   {
-    "databaseId": 52259850033,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T08:48:04Z",
-    "updatedAt": "2026-12-28T09:14:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52259850033"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52273940907,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T10:15:52Z",
+    "updatedAt": "2026-12-28T10:18:53Z",
+    "headBranch": "main",
+    "displayTitle": "fix(findings): 483 머리글 값(주소·실사일·시설 유형)이 지적 표제 앞에 남던 꼴을 걷고, 저장된 15건 고침…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52273940907"
+   },
    {
     "databaseId": 52235246630,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한 분류·겹침·깨진 글자: 고칠 명단과 분류 규칙 초안 (DB 미적용) (#2753)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52056979447"
-   },
-   {
-    "databaseId": 52054180731,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T04:02:44Z",
-    "updatedAt": "2026-12-27T04:03:55Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 빠진 위반 새 글 15건 국문 (#2755)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52054180731"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

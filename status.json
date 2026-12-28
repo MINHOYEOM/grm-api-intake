@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T03:03:57Z",
+ "generated_at": "2026-12-28T03:07:05Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 52214105277,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-28T03:04:35Z",
+    "updatedAt": "2026-12-28T03:05:10Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52214105277"
+   },
+   {
     "databaseId": 52213111134,
     "status": "completed",
     "conclusion": "success",
@@ -157,27 +168,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52201396878"
-   },
-   {
-    "databaseId": 52199247357,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T01:02:19Z",
-    "updatedAt": "2026-12-28T01:02:52Z",
-    "headBranch": "claude/company-2026-12-28",
-    "displayTitle": "company(copyedit): 2026-12-28 교열 1차 보류 — delta.C·T 미완(10:00)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52199247357"
    }
   ],
   "grm-web-publish.yml": [
    {
     "databaseId": 52213173674,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T02:56:51Z",
-    "updatedAt": "2026-12-28T02:57:00Z",
+    "updatedAt": "2026-12-28T03:06:48Z",
     "headBranch": "main",
     "displayTitle": "bridge(web): 2026-12-28 편집팀 git 반납 (by=editorial) 커밋 (자동)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52213173674"
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52214380664,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T03:06:48Z",
+    "updatedAt": "2026-12-28T03:06:57Z",
+    "headBranch": "publish/brief-2026-12-28",
+    "displayTitle": "publish(web): 2026-12-28 주간 브리프",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52214380664"
+   },
+   {
     "databaseId": 52213173583,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings document pages (#2773)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52129627054"
-   },
-   {
-    "databaseId": 52127909360,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-27T15:09:49Z",
-    "updatedAt": "2026-12-27T15:14:31Z",
-    "headBranch": "automation/findings-docs-auto-52126156326",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52127909360"
    }
   ],
   "grm-scaffold-mirror.yml": [

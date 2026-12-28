@@ -650,6 +650,7 @@ class CollectionStats:
     gmp_deficiency_table_extracted: int = 0
     gmp_deficiency_table_failed: int = 0
     gmp_deficiency_table_warnings: list[str] = field(default_factory=list)
+    gmp_deficiency_row_gaps: list[str] = field(default_factory=list)   # 원문보다 적게 읽은 결과서
     # ── P1: ICH (직접 모니터링) ────────────────────────────────────────────
     ich_fetched: int = 0
     ich_inserted: int = 0
@@ -5426,6 +5427,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         stats.gmp_deficiency_table_extracted = int(deficiency_table_health.get("extracted") or 0)
         stats.gmp_deficiency_table_failed = int(deficiency_table_health.get("failed") or 0)
         stats.gmp_deficiency_table_warnings = list(deficiency_table_health.get("warnings") or [])
+        stats.gmp_deficiency_row_gaps = list(deficiency_table_health.get("row_gaps") or [])
         if stats.gmp_deficiency_table_failed:
             log("WARN", "MFDS GMP 지적 표 추출 degrade "
                         f"{stats.gmp_deficiency_table_failed}건(요약카드 유지): "

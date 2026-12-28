@@ -1,0 +1,106 @@
+name: GRM MFDS Refill
+
+# [2026-12-28] 수집기가 놓쳤던 지적을 이미 저장된 식약처 실사 문서에 넣는다(refill_mfds_gmp_findings.py).
+# 승인받은 묶음(docs/specs/mfds_gmp_refill_1228.json)과 번호가 하나라도 다른 문서는 쓰지 않는다.
+#   · mode=preview(기본) — 아무것도 쓰지 않는다.
+#   · mode=apply — 대표 승인 뒤에만. main 에서 띄운 실행만.
+#   · mode=rollback — 그 문서에 넣은 줄을 숨기고 뭉친 글을 다시 보인다(지우지 않음). main 에서 띄운 실행만.
+# 권하는 순서: preview → 문서 1건 apply → rollback → 다시 apply → 나머지(50건씩) → GRM Findings Docs 갱신.
+# 결과서는 식약처에서 1초 간격으로 다시 받는다(MFDS_HTTP_PROXY). 차단은 우회하지 않는다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview(기본) = 쓰기 없음 · apply = 넣기 · rollback = 되돌리기'
+        type: choice
+        options: [preview, apply, rollback]
+        default: preview
+      doc_ids:
+        description: '문서번호(쉼표, 최대 50)'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mfds-backfill
+  cancel-in-progress: false
+
+jobs:
+  refill:
+    name: 식약처 실사 지적 다시 채우기 (미리보기 기본)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Guard writes to main
+        env:
+          IN_MODE: ${{ inputs.mode }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          if [ "${IN_MODE}" != "preview" ] && [ "${REF_NAME}" != "refs/heads/main" ]; then
+            echo "::error::쓰기는 main 에서 띄운 실행만 허용한다(현재 ref: ${REF_NAME})."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 프록시 도달성 선점검
+        if: inputs.mode != 'rollback'
+        env:
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+        run: |
+          if [ -z "$MFDS_HTTP_PROXY" ]; then
+            echo "::error::MFDS_HTTP_PROXY 미설정 — nedrug 는 러너 IP 를 차단하므로 전건 실패한다"
+            exit 1
+          fi
+          python probe_mfds_egress.py
+
+      - name: Run MFDS refill
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          ENABLE_GMP_DEFICIENCY_TABLE: 'true'
+          IN_MODE: ${{ inputs.mode }}
+          IN_DOC_IDS: ${{ inputs.doc_ids }}
+        run: |
+          set -euo pipefail
+          python refill_mfds_gmp_findings.py "--mode=${IN_MODE}" "--ids=${IN_DOC_IDS}" --expect-path docs/specs/mfds_gmp_refill_1228.json --report-path mfds_refill_report.json
+
+      - name: Write step summary
+        if: always()
+        run: |
+          {
+            echo "### GRM MFDS Refill"
+            if [ -f mfds_refill_report.json ]; then
+              echo '```json'
+              head -c 60000 mfds_refill_report.json
+              echo '```'
+            else
+              echo "mfds_refill_report.json 미생성 — 자격증명·조회 실패."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mfds-refill-report-${{ inputs.mode }}
+          path: mfds_refill_report.json
+          retention-days: 90
+          if-no-files-found: warn

@@ -123,7 +123,7 @@ class TargetsMatchWorkflows(unittest.TestCase):
 
     def test_outbound_send_is_never_a_target_or_allowed(self):
         outbound = {"grm-newsletter-send.yml", "grm-ops-decision-mail.yml", "grm-watchlist-notify.yml",
-                    "grm-clause-watch-notify.yml"}
+                    "grm-clause-watch-notify.yml", "grm-member-alert-mail.yml"}
         names = {t.workflow for t in sc.TARGETS}
         self.assertEqual(outbound.intersection(names | sc.APPLY_INPUTS.keys() | sc.CHECK_INPUTS.keys()), set())
 
@@ -362,7 +362,7 @@ class RunAll(unittest.TestCase):
             "grm-rum-analytics.yml": ("2026-11-23T04:30Z", {"probe": "true"}, "점검"),
             "grm-stranded-batch-pr.yml": ("2026-11-23T08:41Z", None, "경보"),
             "grm-fda-citations-snapshot.yml": ("2026-11-02T16:47Z", None, "경보"),
-            "grm-publish-watchdog.yml": ("2026-11-23T04:43Z", None, "경보"),
+            "grm-publish-watchdog.yml": ("2026-11-23T04:43Z", {"monitor_only": "true"}, "점검"),
             "grm-completeness-daily.yml": ("2026-11-23T14:07Z", None, "경보"),
             "grm-db-backup.yml": ("2026-11-22T20:37Z", {}, "apply"),
         }

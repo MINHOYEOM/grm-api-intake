@@ -86,6 +86,15 @@ do $$ declare bad text; r jsonb; begin
     from want w full join public.grm_wl_fei_record_plan('-infinity') p on p.raw_signal_id = w.ref where (p.fei, p.reason) is distinct from (w.fei, w.reason);
   assert bad is null, 'plan: ' || bad;
 
+  -- 나눠 돌리기: 앞 글자로 나눈 판정을 모으면 한 번에 돌린 판정과 같고, 묶음 밖의 편지는 보지 않는다.
+  assert not exists (
+    (select * from public.grm_wl_fei_record_plan('-infinity')
+     except all select p.* from unnest(array['s', 'i', 'p', 't', 'o', 'd', 'n', 'r']) x, public.grm_wl_fei_record_plan('-infinity', x) p)
+    union all
+    (select p.* from unnest(array['s', 'i', 'p', 't', 'o', 'd', 'n', 'r']) x, public.grm_wl_fei_record_plan('-infinity', x) p
+     except all select * from public.grm_wl_fei_record_plan('-infinity'))), 'split = whole';
+  assert (select string_agg(raw_signal_id, ',') from public.grm_wl_fei_record_plan('-infinity', 'p')) = 'part', 'prefix';
+
   assert public.grm_backfill_wl_fei_by_record('-infinity') = 5 and not exists (select 1 from public.axis_fix_backup), 'dry run';
   -- 매일 연결이 부른다: 창 밖이면 0, 본문이 바뀐 편지는 채운다. 다시 돌리면 0.
   r := public.grm_link_new_findings(7);
@@ -93,12 +102,14 @@ do $$ declare bad text; r jsonb; begin
   insert into public.raw_signal_versions values ('st', 1, now());
   r := public.grm_link_new_findings(7);
   assert (r ->> 'wl_fei_filled')::int = 2, 'daily ' || r::text;
-  assert public.grm_backfill_wl_fei_by_record('-infinity', false) = 3 and public.grm_backfill_wl_fei_by_record('-infinity', false) = 0, 'rest';
+  assert public.grm_backfill_wl_fei_by_record('-infinity', true, 'i') = 2 and public.grm_backfill_wl_fei_by_record('-infinity', false, 'i') = 2
+     and public.grm_backfill_wl_fei_by_record('-infinity', false, 'i') = 0 and public.grm_backfill_wl_fei_by_record('-infinity', false, 'z') = 0, 'one batch';
+  assert public.grm_backfill_wl_fei_by_record('-infinity', false) = 1 and public.grm_backfill_wl_fei_by_record('-infinity', false) = 0, 'rest';
   assert (select fei from public.findings where finding_id = 'diff-2') = '3000000099' and (select fei from public.findings where finding_id = 'diff-1') is null, 'kept';
   assert (select count(*) from public.axis_fix_backup where reason like '220 ok%') = 5, 'backup';
   assert not has_table_privilege('anon', 'public.wl_inspection_statement', 'select')
-     and not has_function_privilege('anon', 'public.grm_wl_fei_record_plan(timestamptz)', 'execute')
-     and not has_function_privilege('anon', 'public.grm_backfill_wl_fei_by_record(timestamptz, boolean)', 'execute')
+     and not has_function_privilege('anon', 'public.grm_wl_fei_record_plan(timestamptz, text)', 'execute')
+     and not has_function_privilege('anon', 'public.grm_backfill_wl_fei_by_record(timestamptz, boolean, text)', 'execute')
      and not has_function_privilege('anon', 'public.grm_backfill_wl_fei_since(timestamptz)', 'execute')
      and not has_function_privilege('anon', 'public.grm_firm_event_wl_links()', 'execute'), 'closed';
 end $$;
@@ -107,7 +118,7 @@ update public.findings set fei = '3000000077' where finding_id = 'in-1';   -- �
 \ir ../../web/migrations/rollback/220_wl_fei_inspection_statement_down.sql
 do $$ begin
   assert (select string_agg(finding_id || '=' || fei, ',' order by finding_id) from public.findings where fei is not null) = 'diff-2=3000000099,in-1=3000000077,part-2=3000000008', 'rolled back';
-  assert to_regclass('public.wl_inspection_statement') is null and to_regprocedure('public.grm_wl_fei_record_plan(timestamptz)') is null, 'dropped';
+  assert to_regclass('public.wl_inspection_statement') is null and to_regprocedure('public.grm_wl_fei_record_plan(timestamptz, text)') is null, 'dropped';
   assert (select count(*) from public.grm_firm_event_wl_links()) = 0 and public.grm_backfill_wl_fei_since('-infinity') = 0, '211 and 217 bodies back';
 end $$;
 select 'wl_fei_inspection_statement: ok' as result;

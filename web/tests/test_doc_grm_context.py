@@ -388,10 +388,17 @@ class RenderedPagesTest(unittest.TestCase):
                 continue
             html = en.read_text(encoding="utf-8")
             want = [v for v in (render.doc_static_details(d, details, partial) or []) if v]
-            got = re.findall(r'<details class="fd-detail"><summary>[^<]*</summary><p>(.*?)</p>', html, re.S)
+            got = re.findall(r'<details class="fd-detail"(?: open)?><summary>[^<]*</summary><p>(.*?)</p>', html, re.S)
             self.assertEqual([_h.unescape(g) for g in got], [v["text"] for v in want], d["slug"])
+            # [2026-12-28] 펼쳐진 것은 첫 지적의 상세뿐 — 첫 지적에 상세가 없으면 하나도 펼치지 않는다.
+            every = render.doc_static_details(d, details, partial) or []
+            first = bool(every and every[0])
+            self.assertEqual(html.count('<details class="fd-detail" open>'), int(first), d["slug"])
+            if first:
+                card = html.split('<article class="fd-item"', 2)[1].split("</article>", 1)[0]
+                self.assertIn('<details class="fd-detail" open>', card, d["slug"])
             if ko.is_file():
-                self.assertNotIn('<details class="fd-detail">', ko.read_text(encoding="utf-8"))
+                self.assertNotIn('<details class="fd-detail"', ko.read_text(encoding="utf-8"))
             seen += bool(want)
         self.assertGreater(seen, 1000)
 

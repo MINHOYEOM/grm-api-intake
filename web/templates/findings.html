@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{#- [구독 권유 정리 2026-11-26] 첫 화면 줄형 칸이 이 화면의 구독 칸이다 — 하단 밴드를 끈다(base.html). -#}
+{#- [구독 권유 정리 2026-11-26] 줄형 칸(결과 셋째 문서 뒤)이 이 화면의 구독 칸이다 — 하단 밴드를 끈다(base.html). -#}
 {% set sub_inline_on = sub_inline_lists %}
 {% block content %}
 {#- FIND-1 M3c — 규제 지적사항 검색(라이브 데이터, Supabase PostgREST 직접 fetch).
@@ -15,16 +15,11 @@
       이 면은 조회 도구다. [찾아보기 2026-11-12] 탭 줄은 폐기 — 위치는 빵부스러기(홈 › 찾아보기 ›
       지적 문장 검색), 다른 면은 찾아보기 색인(/browse/)과 헤더 검색이 잇는다. -#}
   <div class="wrap page-head">
-    <span class="kick reveal" style="animation-delay:.02s">Findings</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ _("지적 문장 검색") }}</h1>
     {#- [탭 3묶음 2026-11-11 · 대표 승인] 첫 화면 우선순위 = 제목·한 줄 → 탭 → 검색창 → 결과.
         기관 나열·건수 긴 문장은 검색창 아래 작은 한 줄(.fnd-total)로 내렸다. -#}
     <p class="reveal" style="animation-delay:.14s">{{ _("세계 규제기관이 제약 현장에서 지적한 내용을 원문 그대로 한국어로 찾아봅니다.") }}</p>
-    {#- [구독 유입 2026-11-17] 첫 화면 줄형 구독 칸 — 켜는 언어는 render.py 가 정한다(sub_inline_lists — 12-15 부터 한국어·영문 모두). -#}
-    {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
-{% if reactions_enabled %}    <p class="fnd-watch">{{ _("관심 업체 알림 — 업체 화면에서 관심 업체로 등록하면 새 지적 기록을 주간 메일로 알려 드립니다.") }} <a href="{{ rel_root }}findings/firm/index.html">{{ _("업체 찾기") }}</a></p>
-<style>.fnd-watch{margin:10px 0 0;font-family:var(--sans);font-size:13.5px;color:var(--muted);word-break:keep-all}.fnd-watch a{color:var(--coral-2);font-weight:600;text-decoration:none}.fnd-watch a:hover{color:var(--coral)}</style>
-{% endif %}  </div>
+  </div>
   <div class="wrap">
     <div id="grm-findings-cfg" data-url="{{ supabase_url }}" data-key="{{ supabase_anon_key }}" data-root="{{ rel_root }}" data-asset-root="{{ asset_root }}"{% if stated_labels %} data-stated='{{ stated_labels | tojson }}'{% endif %} hidden></div>
 
@@ -104,6 +99,52 @@
       <div class="fnd-rc-list" id="fnd-mine-list"></div>
     </section>
 
+    <section aria-label="{{ _('검색 결과') }}">
+      <div class="fnd-state" id="fnd-loading">{{ _("불러오는 중…") }}</div>
+      <div class="fnd-state fnd-state-error" id="fnd-error" hidden>{{ _("데이터를 불러오지 못했습니다.") }}</div>
+      <div class="fnd-state" id="fnd-empty" hidden>{{ _("검색 결과가 없습니다.") }}</div>
+      {#- [문서 단위 페이지네이션] 목록 상단·하단에 동일한 페이지네이션 바 — 문서 24개=
+          1페이지, 페이지 경계에서 문서(같은 raw_signal_id)가 쪼개지지 않는다. 정적 셸은
+          빈 hidden nav 만 렌더하고(골든 결정론), 이전/다음·페이지 번호·처음/끝 버튼은
+          findings.js 의 renderPager() 가 채운다(#fnd-pager-* 부재=구버전 셸 방어와
+          동형 — hasDash 관례 참조). 상단 바는 목록을 다시 스크롤하지 않고 페이지를
+          바꿀 수 있게 해준다(과거 "더 보기" 발견성 신고 대응과 같은 취지). -#}
+      <nav class="fnd-pager" id="fnd-pager-top" aria-label="{{ _('검색 결과 페이지 이동') }}" hidden></nav>
+      {#- [검색엔진 인덱싱 2026-09-11] #fnd-results 정적 초안 — 최근 공개 문서 24건
+          (findings_docs.json 정본, render.py `_findings_hub_static_docs`). 구글이 이
+          면을 열었을 때 findings.js 의 findings_search RPC 응답 전이라도(혹은 크롤러가
+          fetch 를 아예 안 밟아도) 실체 있는 문서 목록을 보게 하는 것이 유일한 목적이다
+          (실측 2026-09-03: 구글 캐시가 "불러오는 중…" 한 줄뿐이었다). findings.js 는
+          첫 성공 응답에서 `resultsEl.textContent = ""` 로 이 영역을 통째로 비우고 다시
+          채운다(기존 render() 계약 — 이 목록은 그 순간까지만 존재하는 초기 콘텐츠).
+          실패 시(#fnd-error 노출)엔 아무 코드도 resultsEl 을 건드리지 않아 이 목록이
+          그대로 남는다 — "오류만 보이는 것"보다 낫다. 마크업은 `.fnd-rc-*` 컴포넌트(옛 둘러보기 면의 "최근 공개된 문서"와 같은 것)를
+          재사용한다(신규 시각 언어를 만들지 않는다 — 아래 CSS 도 그 사본). -#}
+      {#- [구독 칸 자리 2026-12-28 · 대표 승인 시안] 칸은 하나 — 셋째 문서 뒤. findings.js 는 목록을 갈 때 이 칸을 지우지 않는다. -#}
+      {%- set _sub_box %}{%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif %}{% endset %}
+      <div id="fnd-results" class="fnd-results">
+        {%- if static_docs %}
+        <p class="fnd-static-note">{{ _("최근 지적 문서 24건 — 검색·필터를 쓰면 실시간 결과로 바뀝니다") }}</p>
+        <div class="fnd-rc-list">
+          {%- for d in static_docs %}
+          <a class="fnd-rc-row fnd-static-item" href="{{ rel_root }}findings/doc/{{ d.slug }}/">
+            <span class="fnd-rc-head">{% if d.insp %}<span class="fnd-rc-date">{{ _("{date} 공개", date=d.date) }}</span><span class="fnd-rc-date fnd-rc-insp">{{ _("{date} 실사", date=d.insp) }}</span>{% else %}<span class="fnd-rc-date">{{ d.date }}</span>{% endif %}<span class="fnd-rc-src">{{ d.src_label }}</span><span class="fnd-rc-firm">{{ d.firm }}</span>{% if d.cats %}<span class="fnd-rc-cats">{{ d.cats | join(" · ") }}</span>{% endif %}</span>
+            {%- if d.snippet %}<span class="fnd-rc-snippet">{{ d.snippet }}</span>{% endif %}
+          </a>
+          {%- if loop.index == 3 and not loop.last and (_sub_box | trim) %}
+        </div>
+        {{ _sub_box }}
+        <div class="fnd-rc-list">
+          {%- endif %}
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- if not static_docs or static_docs | length <= 3 %}{{ _sub_box }}{% endif %}
+      </div>
+      <nav class="fnd-pager" id="fnd-pager-bottom" aria-label="{{ _('검색 결과 페이지 이동') }}" hidden></nav>
+    </section>
+
+    {#- [내용부터 2026-12-28 · 대표 승인 시안] 검색창 다음이 바로 결과다 — 현황·범위 안내·관심 업체 알림은 결과 뒤로. -#}
     {#- FIND-1 M7 — 대시보드 밴드(콤팩트 조망: 스탯·카테고리 분포·월별 추이·업체 상위).
         정적 셸은 빈 컨테이너+hidden 만 렌더(골든 결정론) — findings.js 가 필터 결과 기준
         render() 마다 재계산해 채운다(데이터 로드 실패/0건이면 hidden 유지).
@@ -138,44 +179,9 @@
         등)하면 이 노트만 조용히 숨김 유지 — 페이지 본기능(검색)엔 전혀 영향 없다. 기존
         .imp(시사점 노트) 토큰을 그대로 재사용 — 신규 CSS 0. -#}
     <div class="imp" id="fnd-coverage-note" hidden><p id="fnd-coverage-text"></p></div>
-
-    <section aria-label="{{ _('검색 결과') }}">
-      <div class="fnd-state" id="fnd-loading">{{ _("불러오는 중…") }}</div>
-      <div class="fnd-state fnd-state-error" id="fnd-error" hidden>{{ _("데이터를 불러오지 못했습니다.") }}</div>
-      <div class="fnd-state" id="fnd-empty" hidden>{{ _("검색 결과가 없습니다.") }}</div>
-      {#- [문서 단위 페이지네이션] 목록 상단·하단에 동일한 페이지네이션 바 — 문서 24개=
-          1페이지, 페이지 경계에서 문서(같은 raw_signal_id)가 쪼개지지 않는다. 정적 셸은
-          빈 hidden nav 만 렌더하고(골든 결정론), 이전/다음·페이지 번호·처음/끝 버튼은
-          findings.js 의 renderPager() 가 채운다(#fnd-pager-* 부재=구버전 셸 방어와
-          동형 — hasDash 관례 참조). 상단 바는 목록을 다시 스크롤하지 않고 페이지를
-          바꿀 수 있게 해준다(과거 "더 보기" 발견성 신고 대응과 같은 취지). -#}
-      <nav class="fnd-pager" id="fnd-pager-top" aria-label="{{ _('검색 결과 페이지 이동') }}" hidden></nav>
-      {#- [검색엔진 인덱싱 2026-09-11] #fnd-results 정적 초안 — 최근 공개 문서 24건
-          (findings_docs.json 정본, render.py `_findings_hub_static_docs`). 구글이 이
-          면을 열었을 때 findings.js 의 findings_search RPC 응답 전이라도(혹은 크롤러가
-          fetch 를 아예 안 밟아도) 실체 있는 문서 목록을 보게 하는 것이 유일한 목적이다
-          (실측 2026-09-03: 구글 캐시가 "불러오는 중…" 한 줄뿐이었다). findings.js 는
-          첫 성공 응답에서 `resultsEl.textContent = ""` 로 이 영역을 통째로 비우고 다시
-          채운다(기존 render() 계약 — 이 목록은 그 순간까지만 존재하는 초기 콘텐츠).
-          실패 시(#fnd-error 노출)엔 아무 코드도 resultsEl 을 건드리지 않아 이 목록이
-          그대로 남는다 — "오류만 보이는 것"보다 낫다. 마크업은 `.fnd-rc-*` 컴포넌트(옛 둘러보기 면의 "최근 공개된 문서"와 같은 것)를
-          재사용한다(신규 시각 언어를 만들지 않는다 — 아래 CSS 도 그 사본). -#}
-      <div id="fnd-results" class="fnd-results">
-        {%- if static_docs %}
-        <p class="fnd-static-note">{{ _("최근 지적 문서 24건 — 검색·필터를 쓰면 실시간 결과로 바뀝니다") }}</p>
-        <div class="fnd-rc-list">
-          {%- for d in static_docs %}
-          <a class="fnd-rc-row fnd-static-item" href="{{ rel_root }}findings/doc/{{ d.slug }}/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">{{ d.date }}</span><span class="fnd-rc-src">{{ d.src_label }}</span><span class="fnd-rc-firm">{{ d.firm }}</span>{% if d.cats %}<span class="fnd-rc-cats">{{ d.cats | join(" · ") }}</span>{% endif %}</span>
-            {%- if d.snippet %}<span class="fnd-rc-snippet">{{ d.snippet }}</span>{% endif %}
-          </a>
-          {%- endfor %}
-        </div>
-        {%- endif %}
-      </div>
-      <nav class="fnd-pager" id="fnd-pager-bottom" aria-label="{{ _('검색 결과 페이지 이동') }}" hidden></nav>
-    </section>
-  </div>
+{% if reactions_enabled %}    <p class="fnd-watch">{{ _("관심 업체 알림 — 업체 화면에서 관심 업체로 등록하면 새 지적 기록을 주간 메일로 알려 드립니다.") }} <a href="{{ rel_root }}findings/firm/index.html">{{ _("업체 찾기") }}</a></p>
+<style>.fnd-watch{margin:26px 0 0;font-family:var(--sans);font-size:13.5px;color:var(--muted);word-break:keep-all}.fnd-watch a{color:var(--coral-2);font-weight:600;text-decoration:none}.fnd-watch a:hover{color:var(--coral)}</style>
+{% endif %}  </div>
 {% include "partials/ogl_canada_credit.html" %}</main>
 <style>
 /* M14 — 한국어 어절 줄바꿈(§1 P0). 이 페이지 범위(main)에만 적용 — grm.css 는 불가침. */
@@ -187,13 +193,14 @@ main{word-break:keep-all;overflow-wrap:anywhere}
    balance 가 아니라 pretty: balance 는 두 줄 길이를 맞추려고 한 줄로 들어갈 문장도 굳이
    쪼갠다. */
 .page-head p{max-width:none;text-wrap:pretty}
+main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 /* [탭 3묶음] 건수 한 줄·내 범위의 최근 공개 */
 .fnd-total{font-size:12.5px;color:var(--muted);margin:-6px 2px 18px}
 .fnd-mine{margin:0 0 26px}
 .fnd-mine-h{font-family:var(--serif);font-size:17px;color:var(--ink);margin:0;font-weight:600}
 .fnd-mine-p{font-size:13.5px;line-height:1.7;color:var(--muted);margin:6px 0 10px}
 /* FIND-1 M7 — 대시보드 밴드. [M14] 통짜 탄색 박스 → 캔버스+보더(경량 카드). */
-.fnd-dash{background:var(--canvas);border:1px solid var(--line-2);border-radius:var(--rad);padding:20px 22px;margin:0 0 22px}
+.fnd-dash{background:var(--canvas);border:1px solid var(--line-2);border-radius:var(--rad);padding:20px 22px;margin:34px 0 22px}
 /* [M14] 스탯 줄 → 스탯 블록(큰 숫자+라벨, 가로 나열, 좌측 정렬). */
 .fnd-dash-stats{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;margin-bottom:18px}
 .fnd-dash-stat{display:flex;flex-direction:column}
@@ -337,6 +344,9 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 .fnd-langnote[hidden]{display:none}
 .fnd-langnote-btn{font:inherit;font-size:12.5px;font-weight:600;color:var(--coral-2);background:transparent;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .fnd-langnote-btn:hover{color:var(--coral)}
+/* [2026-12-29] 'Advanced filters'·'Most relevant' 이 길어 끝 두 칸을 넓힌다(종전 비율이면 단추가 줄 밖으로 18px). */
+.fnd-filters{grid-template-columns:minmax(0,1.7fr) minmax(0,2.23fr) minmax(0,1.26fr) minmax(0,1.72fr) minmax(0,1.75fr) minmax(0,1.62fr)}
+.fnd-adv-toggle{padding:0 8px}
 {% endif %}
 .fnd-active-clearall:hover{color:var(--coral)}
 /* [M2c] 1행이 좁아지면 열 수를 줄여 접는다 — 7개를 억지로 한 줄에 눌러 담으면 셀렉트가
@@ -355,16 +365,26 @@ main{word-break:keep-all;overflow-wrap:anywhere}
   .fnd-filters.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
   .fnd-adv{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fnd-field select{max-width:100%}
-  .fnd-search{flex-wrap:wrap}
-  .fnd-count{flex:1 0 100%;margin-top:6px}
-  /* 돋보기 아이콘은 .fnd-search(position:relative) 기준 top:50% 로 놓여 있었다. 이 폭에서
-     컨테이너가 줄바꿈되면(입력 44 + 유사문구 토글 34 + 결과 카운트 = 132px 실측) 그
-     '50%' 는 입력창이 아니라 **묶음 전체**의 중앙이라, 아이콘이 입력창을 벗어나 토글 줄로
-     내려간다(375px 실측: 입력 612~656 · 아이콘 669~687). 기준점을 컨테이너 중앙에서
-     **첫 줄(=입력창 44px)의 중앙**으로 못박는다(translateY(-50%)는 그대로 두고 top 만
-     교체) — 토글이 같은 줄에 오든 아래로 접히든 값이 변하지 않는다. 데스크톱은 컨테이너가
-     한 줄(44px)이라 50% 가 곧 22px 이었다: 같은 자리, 계산만 폭 무관하게 바뀐다. */
-  .fnd-search i{top:22px}
+  main > .wrap.page-head{padding-top:22px}
+  .page-head h1{margin-bottom:8px}
+  /* [내용부터 2026-12-28] 1줄 = 검색창, 2줄 = 필터·유사 문구·이전/다음, 3줄 = 건수. 위쪽 페이지 바는 2줄의 이전/다음과 겹쳐 숨긴다. */
+  .fnd-tools{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 10px;align-items:center}
+  .fnd-search{display:contents}
+  .fnd-search input{grid-area:1/1/2/-1;width:100%}
+  .fnd-search > button[aria-pressed]{grid-area:2/2;justify-self:start;height:38px!important}
+  .fnd-filters-toggle{grid-area:2/1;margin:0;white-space:nowrap}
+  .fnd-pnav{grid-area:2/3;justify-self:end}
+  .fnd-count{grid-column:1/-1;grid-row:3}
+  .fnd-filters,.fnd-active,.fnd-textonlynote{grid-column:1/-1}
+  #fnd-pager-top{display:none}
+{%- if lang != 'ko' %}
+  .fnd-langnote{grid-column:1/-1}
+  .fnd-count{grid-column:1/-1;padding-right:84px;white-space:normal}
+  .fnd-pnav{grid-area:3/1/auto/-1}
+{%- endif %}
+  /* 돋보기는 묶음이 풀린 이 폭에서 기준점이 없어 숨긴다(입력창 안내 글자가 같은 말을 한다). */
+  .fnd-search i{display:none}
+  .fnd-search input{padding-left:16px}
 }
 .fnd-state{padding:60px 20px;text-align:center;color:var(--muted);font-size:14px}
 .fnd-state-error{color:var(--coral-2)}
@@ -403,6 +423,7 @@ main{word-break:keep-all;overflow-wrap:anywhere}
     있다 — 같은 쿼리를 여기 하나 더 만들면 그 블록의 첫 등장을 앵커로 쓰는
     WebFindingsRenderTest(test_pager_css_touch_target…)가 깨진다. -#}
 .fnd-results{display:flex;flex-direction:column;gap:14px}
+.fnd-results .grm-inl{margin:26px 0}
 /* [검색엔진 인덱싱] #fnd-results 정적 초안(최근 문서 24건) — findings_browse.html 의
    "최근 공개된 문서" `.fnd-rc-*` 컴포넌트를 그대로 옮긴다(신규 시각 언어 0, grm.css
    무접촉 — 이 페이지 자체 스코프 <style> 안이라 §요구사항과 합치). */
@@ -412,7 +433,8 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 .fnd-rc-row:last-child{border-bottom:1px solid var(--line)}
 .fnd-rc-row:hover .fnd-rc-firm{color:var(--coral-2)}
 .fnd-rc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.fnd-rc-date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fnd-rc-date{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted)}
+.fnd-rc-insp{color:var(--ink)}
 .fnd-rc-src{font-size:11.5px;font-weight:600;color:var(--body-s);background:var(--strong);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:2px 7px}
 .fnd-rc-firm{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
 .fnd-rc-cats{font-size:12px;color:var(--muted);word-break:keep-all}
@@ -439,8 +461,9 @@ main{word-break:keep-all;overflow-wrap:anywhere}
    자기 flex-wrap 은 이미 있었으므로, 줄어들 수 있게만 해 주면 children 이 줄을 바꾼다.
    ★min-width:0 이 핵심이다 — 이게 없으면 flex 항목은 min-content 아래로 안 줄어든다. */
 .fnd-doc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:0 1 auto;min-width:0}
-.fnd-doc-date{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.fnd-doc-date{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted);font-weight:500}
 .fnd-doc-count{font-size:11.5px;color:var(--muted);font-weight:600}
+.fnd-doc-count.fnd-doc-insp{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink);font-weight:500}
 .fnd-doc-page{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--coral-2);text-decoration:none}
 .fnd-doc-page:hover,.fnd-doc-page:focus-visible{color:var(--coral);text-decoration:underline}
 .fnd-doc-page .ti{font-size:11px}
@@ -459,7 +482,7 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 /* [M14] 배지 통일: height 22px, font-size 11.5px, padding 0 8px. */
 .fnd-b{display:inline-flex;align-items:center;height:22px;font-size:11.5px;font-weight:600;line-height:1;border-radius:var(--rad-s);padding:0 8px;border:1px solid var(--line-2);background:var(--strong);color:var(--body-s)}
 /* [M14] date 는 배지가 아니라 우측 여백 텍스트 — margin-left:auto 로 head 우측에 고정. */
-.fnd-b.date{margin-left:auto;height:auto;font-family:var(--mono);font-size:12px;background:transparent;border:0;padding:0;color:var(--muted);font-weight:500}
+.fnd-b.date{margin-left:auto;height:auto;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;background:transparent;border:0;padding:0;color:var(--muted);font-weight:500}
 /* M13a — 증거등급(A)은 "신뢰 높음" 신호라 coral(경고색)과 분리한다: 중립 강조(--strong/--ink)로
    또렷하게, 검토상태(needs-review)만 coral-tint 를 "주의" 신호로 전용한다. */
 .fnd-b.ev-a{background:var(--strong);color:var(--ink);border-color:var(--line-2);font-weight:700}

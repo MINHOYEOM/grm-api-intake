@@ -242,6 +242,53 @@ class Runner(unittest.TestCase):
         self.assertNotIn("SECRETKEY", str(cm.exception))
 
 
+class LinkStepsApart(unittest.TestCase):
+    """12-29: 네 단계를 한 호출로 묶어 합이 8초 제한에 걸리자 전부 되돌려지고 219 단계도 건너뛰었다."""
+
+    @staticmethod
+    def _post(status):
+        def post(url, **kw):
+            code = status.get(url.rsplit("/", 1)[1], 200)
+            return mock.Mock(status_code=code, json=mock.Mock(return_value=3))
+        return mock.patch("kg_link_new.requests.post", side_effect=post)
+
+    def test_same_functions_as_the_db_wrapper(self):
+        sql = (_ROOT / "web/migrations/110_wl_fei_backfill.sql").read_text(encoding="utf-8")
+        body = sql[sql.index("function public.grm_link_new_findings("):]
+        called = re.findall(r"public\.(grm_backfill_\w+_since)\(v_since\)", body[:body.index("$$;")])
+        self.assertEqual(sorted(called), sorted(fn for _, fn in kg_link_new.LINK_STEPS))
+
+    def test_each_step_is_its_own_call_with_one_window(self):
+        with self._post({}) as post:
+            out = kg_link_new.link_db("https://x", "k", 7)
+        self.assertEqual([c.args[0].rsplit("/", 1)[1] for c in post.call_args_list], [fn for _, fn in kg_link_new.LINK_STEPS])
+        self.assertEqual(len({c.kwargs["json"]["p_since"] for c in post.call_args_list}), 1)
+        self.assertEqual([out[f] for f, _ in kg_link_new.LINK_STEPS], [3, 3, 3, 3])
+
+    def test_one_failed_step_does_not_stop_the_rest_and_is_reported(self):
+        with self._post({"grm_backfill_wl_fei_since": 500}) as post, self.assertRaises(RuntimeError) as cm:
+            kg_link_new.link_db("https://x", "k", 7)
+        self.assertEqual(post.call_count, 4)
+        self.assertIn("grm_backfill_wl_fei_since HTTP 500", str(cm.exception))
+        self.assertIn('"clause_edges": 3', str(cm.exception))
+
+    def test_a_missing_function_is_left_empty(self):
+        with self._post({"grm_backfill_finding_clause_mfds_rule_since": 404}):
+            self.assertIsNone(kg_link_new.link_db("https://x", "k", 7)["clause_mfds_rule"])
+
+    def test_slow_step_warns_before_the_limit(self):
+        buf = io.StringIO()
+        with self._post({}), mock.patch("kg_link_new.time.monotonic", side_effect=[0, 1, 1, 7, 7, 8, 8, 9]), redirect_stdout(buf):
+            kg_link_new.link_db("https://x", "k", 7)
+        self.assertEqual(buf.getvalue().count("::warning::"), 1)
+        self.assertIn("grm_backfill_wl_fei_since", buf.getvalue())
+
+    def test_plant_step_runs_after_a_failed_link_step(self):
+        for name in ("Link other agencies' records to the same plant", "Link quality check (one line)"):
+            step = _WF[_WF.index("- name: " + name):]
+            self.assertRegex(step[:400], r"if: \$\{\{ !cancelled\(\) && inputs\.dry_run != 'true'")
+
+
 class WorkflowAndDocs(unittest.TestCase):
     def test_workflow_shape(self):
         self.assertIn("cron:", _WF)

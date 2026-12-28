@@ -16,8 +16,10 @@
 --                  어긋난 1통은 편지에 다른 번호가 적혀 있어 이 조건에서 빠진다.)
 --   이미 채운 값은 고치지 않는다. 201afd62969f(중국약과대 분석센터)의 3005057567 은 FDA 표기 오류로 보여 쓰지 않는다.
 --
--- 적용 뒤 1회: select public.grm_backfill_wl_fei_by_record('-infinity', false);
---              select public.grm_refresh_firm_event_wl_link(false);
+-- 적용 뒤 1회: 편지 번호 첫 글자(0~9, a~f)로 16묶음. 한 번에 다 돌리면 공개 검색이 느려질 수 있어 하나씩 돌린다.
+--   편지마다 따로 판정하므로 순서와 상관없이 한 번에 돌린 결과와 같고, 중간에 멈춰도 그 묶음부터 다시 돌리면 된다.
+--              set statement_timeout = '9s'; select public.grm_backfill_wl_fei_by_record('-infinity', false, 'rawsig-0');  -- … 'rawsig-f'
+--   483 연결은 매일 07:34(KST) 갱신이 반영한다. 바로 보려면: select public.grm_refresh_firm_event_wl_link(false);
 -- 되돌리기: web/migrations/rollback/220_wl_fei_inspection_statement_down.sql
 
 create table if not exists public.wl_inspection_statement (
@@ -242,7 +244,8 @@ $$;
 revoke all on function public.grm_firm_event_wl_links() from public, anon, authenticated;
 
 -- (B) 빈 FEI 판정(읽기만). 217 의 판정이 비운 편지를 FDA 실사 자료로 다시 본다.
-create or replace function public.grm_wl_fei_record_plan(p_since timestamptz)
+-- p_id_prefix: 이 글자로 시작하는 편지만 본다(빈 값 = 전부).
+create or replace function public.grm_wl_fei_record_plan(p_since timestamptz, p_id_prefix text default '')
 returns table (raw_signal_id text, firm_name text, empty_rows integer, fei text, reason text)
 language sql
 stable
@@ -254,6 +257,7 @@ as $$
            max(f.ingested_at) filter (where f.fei is null) as last_in
       from public.findings f
      where f.source = 'FDA Warning Letter' and f.raw_signal_id not like 'rawsig-201afd62969f%'
+       and starts_with(f.raw_signal_id, p_id_prefix)
      group by f.raw_signal_id
     having count(*) > count(f.fei)
   ),
@@ -304,10 +308,10 @@ as $$
     ) q
    where s.fei is not null or i.feis is not null;
 $$;
-revoke all on function public.grm_wl_fei_record_plan(timestamptz) from public, anon, authenticated;
+revoke all on function public.grm_wl_fei_record_plan(timestamptz, text) from public, anon, authenticated;
 
 -- (C) 채우기 — 기본은 미리보기. 빈 행만, 채운 행은 axis_fix_backup 에 남긴다.
-create or replace function public.grm_backfill_wl_fei_by_record(p_since timestamptz, p_dry_run boolean default true)
+create or replace function public.grm_backfill_wl_fei_by_record(p_since timestamptz, p_dry_run boolean default true, p_id_prefix text default '')
 returns integer
 language plpgsql
 security invoker
@@ -317,11 +321,11 @@ declare
   v_rows integer;
 begin
   if p_dry_run then
-    select coalesce(sum(p.empty_rows), 0)::integer into v_rows from public.grm_wl_fei_record_plan(p_since) p where p.reason like 'ok%';
+    select coalesce(sum(p.empty_rows), 0)::integer into v_rows from public.grm_wl_fei_record_plan(p_since, p_id_prefix) p where p.reason like 'ok%';
     return v_rows;
   end if;
   with p as materialized (
-    select q.raw_signal_id, q.fei, q.reason from public.grm_wl_fei_record_plan(p_since) q where q.reason like 'ok%'
+    select q.raw_signal_id, q.fei, q.reason from public.grm_wl_fei_record_plan(p_since, p_id_prefix) q where q.reason like 'ok%'
   ),
   u as (
     update public.findings f set fei = p.fei from p
@@ -334,7 +338,7 @@ begin
   return v_rows;
 end;
 $$;
-revoke all on function public.grm_backfill_wl_fei_by_record(timestamptz, boolean) from public, anon, authenticated;
+revoke all on function public.grm_backfill_wl_fei_by_record(timestamptz, boolean, text) from public, anon, authenticated;
 
 -- (D) 매일 연결이 부르는 217 의 함수 — 본문은 그대로, 끝에 (C) 를 한 번 더 부른다. 인자·반환형 그대로.
 create or replace function public.grm_backfill_wl_fei_since(p_since timestamptz)
@@ -369,8 +373,8 @@ revoke all on function public.grm_backfill_wl_fei_since(timestamptz) from public
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then
     grant select on table public.wl_inspection_statement to service_role;
-    grant execute on function public.grm_wl_fei_record_plan(timestamptz) to service_role;
-    grant execute on function public.grm_backfill_wl_fei_by_record(timestamptz, boolean) to service_role;
+    grant execute on function public.grm_wl_fei_record_plan(timestamptz, text) to service_role;
+    grant execute on function public.grm_backfill_wl_fei_by_record(timestamptz, boolean, text) to service_role;
     grant execute on function public.grm_backfill_wl_fei_since(timestamptz) to service_role;
   end if;
 end $$;

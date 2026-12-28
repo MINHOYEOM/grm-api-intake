@@ -192,6 +192,17 @@ class ExtendedSurfaces(unittest.TestCase):
                              "non-viable cells; quality audit; logbook.")
         self.assertEqual(e, {})
 
+    def test_qualifiers_and_everyday_words_are_not_term_names(self):
+        # 2026-12-28 전수: 주소의 Korea → 영업자 회수, 발작(seizures) → 압류·금지명령처럼 뜻이 다른 말로 이어졌다.
+        for text in ("South Korea, into the United States", "Methanol exposure can cause seizures and coma.",
+                     "comparable to approval of prescription drugs", "unacceptable levels of impurities"):
+            self.assertFalse({"business-operator-recall", "seizure-injunction", "comparability", "impurity-qualification"}
+                             & set(self._edges(text, text)), text)
+        self.assertIn("seizure-injunction", self._edges("x", "legal action including seizure and injunction"))
+        names = {s for s, _t in kg_edges._load_render().build_doc_term_link_index(self.terms)}
+        self.assertFalse({"Korea", "Non-viable", "Gijunseo"} & names)
+        self.assertLessEqual({"GDocP", "CoA", "QbD", "SOP"}, names)
+
     def test_korean_alias_and_acronym_paren_base(self):
         # 2026-11-16: 품질경영시스템은 PQS 별칭에서 떼어 별도 용어(quality-management-system)가 됐다.
         self.assertIn("quality-management-system", self._edges("품질경영시스템의 유효성이 미흡했다."))

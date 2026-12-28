@@ -75,7 +75,7 @@ as $$
   select wl_id, f_id, basis, f_d, w_d from by_name where fei_min = fei_max;
 $$;
 
-drop function if exists public.grm_backfill_wl_fei_by_record(timestamptz, boolean);
-drop function if exists public.grm_wl_fei_record_plan(timestamptz);
+drop function if exists public.grm_backfill_wl_fei_by_record(timestamptz, boolean, text);
+drop function if exists public.grm_wl_fei_record_plan(timestamptz, text);
 drop table if exists public.wl_inspection_statement;
 -- 이어진 줄은 다음 날 갱신에서 줄어든다. 바로 되돌리려면: select public.grm_refresh_firm_event_wl_link(false);

@@ -54,7 +54,7 @@ function snap() { const $ = id => document.getElementById(id);
     pills: links($('sr-pills')), note: $('sr-note').hidden ? '' : $('sr-note').textContent,
     hits: $('sr-hits').children.filter(c => c.className === 'sr-hit').length, head: $('sr-hits-h').textContent }; }
 setTimeout(() => { const early = snap();
-  setTimeout(() => process.stdout.write(JSON.stringify({ early, end: snap(), calls })), (sc.certMs || 0) + 150); }, 150);
+  setTimeout(() => process.stdout.write(JSON.stringify({ early, end: snap(), calls })), (sc.certMs || 0) + 1500); }, 150);
 """
 
 AIR = "에어리퀴드코리아(주)"

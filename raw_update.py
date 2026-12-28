@@ -56,6 +56,7 @@ from grm_common import (
     SOURCE_FDA_WL, SOURCE_FR, SOURCE_HANDOFF, SOURCE_HC, SOURCE_ICH, SOURCE_ISPE, SOURCE_MFDS,
     SOURCE_MHRA, SOURCE_MHRA_GMP_NCR, SOURCE_PICS, SOURCE_RAPS, SOURCE_RECALL, SOURCE_WHO, log,
 )
+from collect_mfds_gmp_inspection import keep_stored_wording
 from wl_body_text import POSITION_KEYS, main_body
 
 SOURCE_HC_INSPECTION = "Health Canada Inspection"
@@ -266,6 +267,10 @@ def _decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[
     if not content_fields(source, today):
         return {"kind": "no_body_today"}
     today = hold_lead_backfill(source, stored, today)
+    if source == SOURCE_MFDS and today.get("gmp_deficiencies"):
+        # 빈칸만 다른 줄은 저장된 글 그대로 — 우리 쪽 빈칸 처리가 바뀐 것이지 원문이 고쳐진 게 아니다.
+        today = {**today, "gmp_deficiencies": keep_stored_wording(
+            stored.get("gmp_deficiencies"), today["gmp_deficiencies"])}
     merged = merge_today(stored, today)
     old_sha, new_sha = content_sha256(source, stored), content_sha256(source, merged)
     if old_sha == new_sha:

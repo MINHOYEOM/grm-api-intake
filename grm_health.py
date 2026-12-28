@@ -648,6 +648,14 @@ def _evaluate_health(
             warning[:240],
         )
 
+    for gap in stats.gmp_deficiency_row_gaps:
+        health.add_warning(
+            "gmp-deficiency-row-gap",
+            "MFDS GMP Inspection",
+            "GMP 실사 지적을 원문보다 적게 읽음",
+            gap[:240],
+        )
+
     for label, cap in stats.collection_caps.items():
         if cap["cap_hit"]:
             health.add_warning("collection-cap-hit", label, cap["cap_warning"])

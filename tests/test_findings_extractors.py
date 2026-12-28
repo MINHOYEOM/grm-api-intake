@@ -584,6 +584,57 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertIn("사실대로 작성할 것", findings[0]["finding_text"])
 
+    def test_gmp_masked_summary_is_not_a_finding(self) -> None:
+        """요약이 '*****'·'- -' 뿐인 줄은 지적으로 내지 않고, 뒤 지적의 번호는 그대로 둔다."""
+        row = {"area": "품질관리", "severity": "기타",
+               "legal_basis": "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"}
+        real = {**row, "summary": "시험기록서에 근거자료를 첨부할 것"}
+        part = {**row, "summary": "***** 의 세척 절차를 마련할 것"}
+
+        def build(rows: list[dict]) -> list[dict]:
+            fx = _load_input("gmp_inspection_periodic")
+            fx["raw"]["gmp_deficiencies"] = rows
+            return extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], fx["raw"]))
+
+        masked = [{**row, "summary": s} for s in ("*" * 30, "****** ****", "- - -")]
+        self.assertEqual(build(masked), [])
+        found = build([*masked, real, part])
+        self.assertEqual(len(found), 2)
+        self.assertIn("근거자료를 첨부할 것", found[0]["finding_text"])
+        self.assertIn("세척 절차를 마련할 것", found[1]["finding_text"])
+        plain = build([{**row, "summary": f"제조기록서 {n}권을 사실대로 작성할 것"} for n in (1, 2, 3)]
+                      + [real, part])
+        self.assertEqual([f["finding_id"] for f in found],
+                         [f["finding_id"] for f in plain[3:]])
+
+    def test_gmp_table_row_content_is_judged_by_summary_not_length(self) -> None:
+        """짧은 지적은 싣고, 내용이 아닌 말은 근거 법령이 길어도 싣지 않는다."""
+        def build(summaries: tuple[str, ...], basis: str) -> list[str]:
+            fx = _load_input("gmp_inspection_periodic")
+            fx["raw"]["gmp_deficiencies"] = [
+                {"area": "품질경영", "severity": "기타", "legal_basis": basis, "summary": s}
+                for s in summaries]
+            return [f["finding_text"] for f in extractors.findings_from_raw_signal(
+                gf.raw_signal_from_row(fx["row"], fx["raw"]))]
+
+        short, long = "[별표 1] 제5.1호", "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"
+        real = ("차압 관리 미흡", "절차서를 적절하게 관리할 것", "시험 기록 없음", "문서 이상",
+                "품질 기준 미흡", "지적사항 조치 미흡")
+        empty = ("해당 없음", "해당없음", "해당사항 없음", "지적사항 없음", "지적(보완)사항 없음.",
+                 "지적 사항 없음", "특이사항 없습니다", "없음", "-", "- - -", "b", "",
+                 "지적(보완)사항 요약", "지적 (보완) 사항 요약", "분야 구분 근거 법령",
+                 "품질경영 기타", "0000 0000000")
+        for basis in (short, long):
+            for text in real:
+                with self.subTest(basis=basis, text=text):
+                    self.assertEqual(build((text,), basis), [f"품질경영 기타 {basis} {text}"])
+            for text in empty:
+                with self.subTest(basis=basis, text=text):
+                    self.assertEqual(build((text,), basis), [])
+        # 한글이 없는 요약은 전과 같은 기준으로 본다.
+        self.assertEqual(build(("QC",), short), [])
+        self.assertEqual(len(build(("Calibration records missing",), short)), 1)
+
     def test_gmp_table_labels_alone_are_not_content(self) -> None:
         """★표가 비면 **칸 이름만** 줄줄이 남는다 — 분야·중대도는 열거형 라벨이지 지적이 아니다.
 

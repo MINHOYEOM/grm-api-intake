@@ -3952,6 +3952,7 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
     return out
 
 
+SEARCH_WORDS_FILE = WEB_DIR / "data" / "search_synonyms.json"   # 통합 검색의 같은 뜻 표기 묶음(손으로 고친다)
 FIRM_KO_EN_FILE = WEB_DIR / "data" / "firm_ko_en.json"
 FIRM_COMMON_WORD_DOCS = 8   # 다른 업체의 문서 이만큼에 나오는 낱말은 이름의 앞말만으로 업체라 읽지 않는다
 
@@ -3970,9 +3971,24 @@ def _load_firm_pairs(p: Path = FIRM_KO_EN_FILE) -> "list[dict[str, Any]]":
     return out
 
 
+FIRM_ALIASES_FILE = WEB_DIR / "data" / "firm_aliases.json"
+
+
+def _load_firm_aliases(p: Path = FIRM_ALIASES_FILE) -> "list[dict[str, Any]]":
+    """옛 이름·영문 이름·줄임말 → 자료에 적힌 이름(근거 주소가 있는 것만). `o` = 업체 칸에 옛 이름을 함께 적는다."""
+    if not p.exists():
+        return []
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("schema") != "grm-firm-aliases/v1":
+        raise ValueError(f"{p}: schema {d.get('schema')!r}")
+    return [{"k": r["k"], "q": r["q"], **({"o": 1} if r["kind"] in ("former", "merged") else {}), **({"x": 1} if r.get("only") else {})}
+            for r in d.get("names") or [] if r.get("source")]
+
+
 def build_firm_names(documents: list[dict[str, Any]], firm_records: list[dict[str, Any]],
                      firm_ko: "list[dict[str, Any]] | None" = None,
-                     pairs: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+                     pairs: "list[dict[str, Any]] | None" = None,
+                     aliases: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
     """[2026-12-28] 통합 검색의 업체 이름표(assets/firm-names.json) — 공개 지적이 있는 업체 전부.
 
     lookup.json 에는 업체 페이지가 있는 업체(문서 2건 이상)의 대표 이름만 있어 나머지 업체는 이름으로 찾을 수
@@ -4011,7 +4027,7 @@ def build_firm_names(documents: list[dict[str, Any]], firm_records: list[dict[st
                     >= FIRM_COMMON_WORD_DOCS)
     return {"schema": "grm-firm-names/v1", "firms": firms, "common": common,
             "ko": [{"k": list(r["ko"]), "q": list(r["q"])} for r in firm_ko or [] if r.get("ko") and r.get("q")],
-            "pairs": list(pairs or [])}
+            "pairs": list(pairs or []), "alias": list(aliases or [])}
 
 
 # ── [용어사전 낱개] 검색 유입용 per-term 페이지의 SEO 파생(결정론 — 값 무변형 절단·조립) ──
@@ -4534,8 +4550,9 @@ def build_doc_term_link_index(
         if lang == DEFAULT_LANG:
             # 한국어 출력의 기존 선정 규칙은 바이트까지 불변이어야 한다.
             cands = [p.strip() for p in (t.get("term_ko") or "").split("·")]
+            # 괄호 속이 약어(대문자·숫자가 둘 이상, 또는 Rx)일 때만 — `(Korea)`·`(Non-viable)` 같은 한정어는 표기가 아니다.
             m = re.search(r"\(([A-Z][A-Za-z0-9/-]{1,9})\)", t.get("term_en") or "")
-            if m:
+            if m and (len(re.findall(r"[A-Z0-9]", m.group(1))) >= 2 or m.group(1) == "Rx"):
                 cands.append(m.group(1))
         else:
             cands = [str(t.get("term_en") or "").strip()]
@@ -10815,6 +10832,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             agency_label = tr_(raw_label) if raw_label != agency else agency
             out.append({
                 "date": d.get("published_date", ""),
+                # 공개일과 다를 때만 — 옛 실사가 최근 지적으로 읽히지 않게 두 날짜를 함께 적는다.
+                "insp": (d.get("inspection_date") or "") if d.get("inspection_date") != d.get("published_date") else "",
                 "src_label": doc_source_label(d) or agency_label,
                 "firm": d.get("firm_name", ""),
                 "slug": d.get("slug", ""),
@@ -12569,9 +12588,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 개인화·검색 결과 면이라 색인하지 않는다(noindex·sitemap 제외).
     _write(dist_assets / "firm-names.json", json.dumps(build_firm_names(
         (docs_data or {}).get("documents") or [], (docs_data or {}).get("firm_records") or [],
-        firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs()),
+        firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs(), aliases=_load_firm_aliases()),
         ensure_ascii=False, separators=(",", ":")) + "\n")
     written.append("assets/firm-names.json")
+    _write(dist_assets / "search-words.json", json.dumps(
+        json.loads(SEARCH_WORDS_FILE.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + "\n")
+    written.append("assets/search-words.json")
     for _lg, _mkpage, _emit, _tr in trees:
         _lk = build_lookup_index(
             lookup_glossary_views.get(_lg), glossary_terms,

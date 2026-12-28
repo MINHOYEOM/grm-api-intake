@@ -221,6 +221,19 @@ class FirmMfdsScreenTest(unittest.TestCase):
         res = self.run_case()
         self.assertEqual(res["sub"], "회수 3건 · 행정처분 2건 · 식약처 GMP 실사 1건 · 적합판정 1곳 · 2023-01-05 ~ 2026-11-25")
 
+    def test_summary_counts_inspection_known_only_through_483(self):
+        """[2026-12-29] 실사 사건이 다른 이름 앞에 있어 483 만 온 업체 — 목록이 'FDA 실사 OAI'로 그리므로 요약도 센다.
+        같은 실사의 483 두 장은 한 번, 실사와 잇지 못한 483 은 세지 않는다. 날짜가 하루뿐이면 한 번만 적는다."""
+        def e483(ref, at, same, verdict):
+            return {"kind": "fda_483", "at": at, "occurred_on": at, "published_on": "2026-11-16", "event_id": "fda483|" + ref,
+                    "source_ref": ref, "same_inspection_as": same, "verdict": verdict, "fei": "3008425092"}
+        one = [e483("r1", "2026-05-19", "fdainsp|1", "OAI")]
+        res = self.run_case(mfds={"events": [], "certs": []}, docs=(), events={"events": one, "sites": 1})
+        self.assertEqual(res["sub"], "실사 1건 · 중대 지적(OAI) 1건 · 2026-05-19")
+        more = one + [e483("r2", "2026-05-19", "fdainsp|1", "OAI"), e483("r3", "2024-08-27", None, None)]
+        res = self.run_case(mfds={"events": [], "certs": []}, docs=(), events={"events": more, "sites": 1})
+        self.assertEqual(res["sub"], "실사 1건 · 중대 지적(OAI) 1건 · 2024-08-27 ~ 2026-05-19")
+
     def test_summary_empty_when_no_inspection_and_no_kr(self):
         empty = dict(MFDS, events=[], certs=[])
         res = self.run_case(mfds=empty, events=None, docs=(), insp=None)

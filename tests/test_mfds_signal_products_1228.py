@@ -158,6 +158,36 @@ class ExtractTest(unittest.TestCase):
                                            "RTRVL_RESN": "타사 오메프라졸 혼입"})
         self.assertEqual([(m.item_seq, m.text) for m in x.mentions], [("200000009", "가나정")])
 
+    def test_names_beyond_the_codes_are_read_and_flagged(self) -> None:
+        # 코드는 하나인데 처분명은 원료 셋을 적었다: 코드에 없는 둘을 이름 언급으로 더하고 incomplete 를 켠다.
+        x = action("○ 해당 품목 수입업무정지 3개월(2026. 1. 1. ~ 2026. 3. 31.)\n"
+                   " * 해당 품목: '가상산나트륨(20200101-1-A-1)', '나상염(수1-1-ND(1))'\n"
+                   "○ 해당 품목 수입업무정지 1개월(2026. 1. 1. ~ 2026. 1. 31.)\n"
+                   " * 해당 품목: '가나원료(원료)(수입)(제1호)'",
+                   ITEM_SEQ="200000001", ITEM_NAME="가나원료(원료)(수입)")
+        self.assertEqual([(m.item_seq, m.text) for m in x.mentions],
+                         [("200000001", "가나원료(원료)(수입)"), ("", "가상산나트륨(20200101-1-A-1)"),
+                          ("", "나상염(수1-1-ND(1))")])
+        self.assertEqual((x.uncoded_names, x.incomplete), (2, True))
+
+    def test_names_no_more_than_codes_add_nothing(self) -> None:
+        # 처분명 이름 수가 코드 수를 넘지 않으면 표기가 달라도 같은 제품으로 본다(새 줄·incomplete 없음).
+        for disp, seqs, names in [
+            ("해당 품목 판매업무정지 1개월\n ※ 해당 품목 : 가나의료용가스", "200000001", "가나의료용산소"),
+            ("해당품목 허가취소: ‘가나정10밀리그램’, ‘가나정20밀리그램’", "200000001,200000002",
+             "가나정20밀리그램(가나성분),가나정10밀리그램(가나성분)"),
+        ]:
+            with self.subTest(disp=disp):
+                x = action(disp, ITEM_SEQ=seqs, ITEM_NAME=names)
+                self.assertEqual([m.item_seq for m in x.mentions], seqs.split(","))
+                self.assertEqual((x.uncoded_names, x.incomplete), (0, False))
+
+    def test_firm_wide_and_item_sanctions_together(self) -> None:
+        x = action("가. 전 제조 업무정지 3개월 (2026. 8. 1. ~ 2026. 10. 31.)\n"
+                   "나. 해당 *품목 제조업무 정지\n  * ①가나정, ②다라캡슐 (제조업무 정지 5개월)",
+                   ITEM_SEQ="200000001,200000002", ITEM_NAME="가나정,다라캡슐")
+        self.assertEqual(x.scopes, ["firm", "items"])
+
 
 class LinkTest(unittest.TestCase):
     INDEX = gsp.PermitIndex([
@@ -176,7 +206,17 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(self.basis("올메텍정20밀리그람(올메사탄메독소밀)"), [("200000001", "name")])
         self.assertEqual(self.basis("올메텍플러스정20/12.5mg"), [("200000002", "name")])
         self.assertEqual(self.basis("올메텍정"), [("", "none")])
+        self.assertEqual(gsp.product_key("가나패취"), gsp.product_key("가나패치"))
         self.assertEqual(self.basis("올메텍정20밀리그램", firm="다라제약(주)"), [("", "none")])
+
+    def test_code_of_another_firm_is_checked_not_settled(self) -> None:
+        # 원천 코드가 허가 자료에서 다른 업체 것이면 holder 로 확정하지 않는다(상호 변경·양도일 수 있어 버리지도 않는다).
+        def coded(code: str, firm: str) -> list[tuple[str, str]]:
+            x = gsp.SignalProducts(["items"], [], [gsp.Mention("", firm, item_seq=code)])
+            return [(k.item_seq, k.basis) for k in gsp.link(x, self.INDEX).links]
+        self.assertEqual(coded("200000005", "(주)가나제약"), [("200000005", "check")])
+        self.assertEqual(coded("200000001", "가나제약 주식회사"), [("200000001", "code")])
+        self.assertEqual(coded("300000001", "(주)가나제약"), [("300000001", "code")])   # 허가 자료에 없는 코드
 
     def test_permit_date_breaks_ties_but_never_vetoes(self) -> None:
         self.assertEqual(self.basis("인사돌정", "1977-10-06"), [("200000003", "name")])
@@ -272,6 +312,21 @@ class ToolTest(unittest.TestCase):
         rep = self.run_tool(db, apply=True, max_lookups=5)
         self.assertEqual((self.asked, db.writes), (["200000009"], writes))
         self.assertEqual(db.t["mfds_ingredient_key"][0]["base_key"], "도세탁셀")
+
+    def test_coded_item_of_another_firm_reads_its_permit_firm(self) -> None:
+        db = FakeDb()
+        db.t["raw_signals"].append(self.sig_other())
+        db.t["mfds_permit_item"].append({"item_seq": "200000007", "item_name": "마바원료", "entp_name": "사아제약(주)",
+                                         "entp_key": "사아제약", "item_permit_date": None})
+        self.run_tool(db, apply=True)
+        got = [(p["raw_signal_id"], p["item_seq"], p["basis"]) for p in db.t["mfds_signal_product"]
+               if p["raw_signal_id"] in ("s5", "s3")]
+        self.assertEqual(got, [("s3", "200000001", "code"), ("s3", "200000009", "code"), ("s5", "200000007", "check")])
+
+    @staticmethod
+    def sig_other() -> dict:
+        return FakeDb.sig("s5", "admin-action", ITEM_SEQ="200000007", ITEM_NAME="마바원료", ENTP_NAME="가나제약(주)",
+                          ADM_DISPS_NAME="(마약류원료사용자) 업무정지 7일")
 
     def test_changed_source_text_is_linked_again(self) -> None:
         db = FakeDb()

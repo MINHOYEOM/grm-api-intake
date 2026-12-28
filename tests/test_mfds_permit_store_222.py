@@ -176,7 +176,9 @@ class _Store:
             if r["item_seq"] not in failed:
                 self.db[r["item_seq"]] = today
         return {"new": len(rows) - len(failed), "changed": 0, "same": 0, "codes": 0,
-                "n_failed": len(failed), "failed": failed}
+                "n_failed": len(failed), "failed": failed,
+                "failed_why": [{"item_seq": s, "sqlstate": "23514", "constraint": "mfds_permit_item_item_seq_check",
+                                "column": None} for s in failed]}
 
     def seen_since(self, since):
         return sum(1 for d in self.db.values() if d >= since)
@@ -293,6 +295,34 @@ class Run(unittest.TestCase):
         self.assertFalse(res["ok"])
         self.assertEqual(res["saved"]["failed"], ["198700001"])
         self.assertNotIn("last_ok", store.state["delta"])
+        # 실패 줄은 품목코드와 까닭으로 남는다. 성공한 줄은 그대로 저장된다.
+        self.assertEqual(store.state["delta"]["last_run"]["failed"],
+                         [{"item_seq": "198700001", "sqlstate": "23514",
+                           "constraint": "mfds_permit_item_item_seq_check", "column": None}])
+        self.assertEqual(res["saved"]["new"], 2)
+
+    def test_failed_rows_are_fetched_again_next_delta(self):
+        store = _Store(fail_every={"198700001"})
+        store.state["delta"] = {"last_ok": {"until": "2026-12-25"}}
+        first = _Stub([_items(3)], 3)
+        _run(_args(mode="delta", until="2026-12-28"), first, store)
+        self.assertEqual(store.state["delta"]["last_ok"]["until"], "2026-12-25")   # 실패면 옮기지 않는다
+        store.fail_every = set()
+        again = _Stub([_items(3)], 3)
+        res = _run(_args(mode="delta", until="2026-12-29"), again, store)
+        self.assertTrue(res["ok"])
+        # 다음 판은 같은 지난 성공 끝날에서 다시 시작 → 실패한 줄을 다시 받는다
+        self.assertEqual(again.calls[0]["start_change_date"], first.calls[0]["start_change_date"])
+        self.assertIn("198700001", store.db)
+        self.assertEqual(store.state["delta"]["last_ok"]["until"], "2026-12-29")
+
+    def test_full_with_failed_rows_records_them_and_not_success(self):
+        store = _Store(fail_every={"198700002"})
+        res = _run(_args(mode="full", restart=True, no_record_new=True), _Stub([_items(3)], 3), store)
+        self.assertFalse(res["ok"])
+        self.assertNotIn("last_ok", store.state["full"])
+        self.assertEqual(store.state["full"]["last_run"]["failed"][0]["item_seq"], "198700002")
+        self.assertNotIn("last_ok", store.state.get("delta", {}))
 
     # ---- ③ 받는 동안 밀림 ----
     def test_break3_shifted_pages_caught_by_distinct_count(self):
@@ -458,6 +488,9 @@ class Migration(unittest.TestCase):
         body = body[:body.index("$$;")]
         self.assertIn("exception when others then", body)
         self.assertIn("'n_failed'", body)
+        # 까닭은 SQLSTATE·제약·칸 이름만(값 없음)
+        self.assertIn("get stacked diagnostics e_state = returned_sqlstate, e_cons = constraint_name, e_col = column_name", body)
+        self.assertNotIn("message_text", body)
 
     def test_no_bizrno_or_documents_in_schema(self):
         n = _norm(UP)

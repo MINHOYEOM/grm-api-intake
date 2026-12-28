@@ -212,6 +212,9 @@
     return block;
   }
 
+  // 하루뿐이면 날짜를 한 번만 적는다(2026-12-29).
+  function dateSpan(a, b) { return a === b ? a : a + " ~ " + b; }
+
   function renderStats(totals) {
     statsEl.innerHTML = "";
     statsEl.appendChild(buildStat(fmtNum(totals.findings), _t("총 지적")));
@@ -223,7 +226,7 @@
     if (docs > 0) {
       statsEl.appendChild(buildStat((Math.round((finds / docs) * 10) / 10).toFixed(1), _t("문서당 지적")));
     }
-    var period = (totals.first_seen || "?") + " ~ " + (totals.last_seen || "?");
+    var period = dateSpan(totals.first_seen || "?", totals.last_seen || "?");
     statsEl.appendChild(buildStat(period, _t("기간")));
     statsEl.appendChild(buildStat(fmtNum(totals.public_findings), _t("국문 열람 가능")));
   }
@@ -897,7 +900,9 @@
     });
     // 사건에 없는 실사(063 에만 있는 것) — 종전 행 그대로. 실사 종료일·판정이 같으면 같은 실사로 본다.
     var seen = {};
-    ev.forEach(function (e) { if (e.kind === "fda_inspection") seen[(e.at || "") + "|" + (e.verdict || "")] = true; });
+    ev.forEach(function (e) {
+      if (e.kind === "fda_inspection" || (e.kind === "fda_483" && e.same_inspection_as)) seen[(e.at || "") + "|" + (e.verdict || "")] = true;
+    });
     ((LAST_INSP && LAST_INSP.inspections) || []).forEach(function (r) {
       var k = (r.inspection_end_date || "") + "|" + (r.classification_code || "");
       if (seen[k]) return;
@@ -985,15 +990,21 @@
   // [228] 등록 이름이 다른 실사는 이 업체의 건수·중대 지적에 넣지 않고 따로 센다(인수한 회사의 결과를 이 업체 것으로 읽지 않게).
   //       이 화면의 483 이 나온 실사는 이름이 바뀌었어도 이 업체의 실사다.
   function inspTally() {
-    var out = { total: 0, oai: 0, other: 0, first: "", last: "" };
+    var out = { total: 0, oai: 0, other: 0, first: "", last: "" }, viaDoc = {};
     historyItems().items.forEach(function (it) {
       if (it.at && (!out.first || it.at < out.first)) out.first = it.at;
       if (it.at && (!out.last || it.at > out.last)) out.last = it.at;
-      var code = "";
+      var code = "", via = it.e && it.e.kind === "fda_483" && it.e.same_inspection_as;
       if (it.e && it.e.kind === "fda_inspection") code = it.e.verdict || "";
       else if (it.insp) code = it.insp.classification_code || "";
+      // 실사 사건은 다른 이름 앞에 있고 483 만 이 업체에 온 경우 — 목록이 "FDA 실사"로 그리므로 실사로 센다(같은 실사는 한 번).
+      else if (via) {
+        if (viaDoc[via]) return;
+        viaDoc[via] = true;
+        code = it.e.verdict || "";
+      }
       else return;
-      if (it.e && !it.kids.length && otherName(it.e)) { out.other += 1; return; }
+      if (it.e && !via && !it.kids.length && otherName(it.e)) { out.other += 1; return; }
       out.total += 1;
       if (code === "OAI") out.oai += 1;
     });
@@ -1829,7 +1840,7 @@
     }
     if (other) sub_ += (sub_ ? " · " : "") + _t("다른 등록 이름의 실사 {n}건", { n: other });
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
-    if (first && last) sub_ += " · " + first + " ~ " + last;
+    if (first && last) sub_ += " · " + dateSpan(first, last);
     inspSubEl.textContent = sub_;
   }
 

@@ -213,6 +213,12 @@ SEED_BEGIN = "-- >>> seed: python mfds_reeval.py seed (손으로 고치지 않�
 SEED_END = "-- <<< seed"
 
 
+# 다시 넣을 때 바꾸는 칸. created_at 은 넣지 않는다(바뀌면 옛 시그널이 '새 시그널'로 나간다).
+_UPSERT_SET = ", ".join(f"{c} = excluded.{c}" for c in (
+    "kind_code", "kind", "kind_en", "src", "src_en", "title", "title_en", "summary", "published", "url", "due",
+    "due_label", "due_label_en", "stages", "asks", "match_by", "source_name", "fingerprint"))
+
+
 def seed_sql(doc: dict[str, Any]) -> str:
     lines = [SEED_BEGIN]
     for n in doc["notices"]:
@@ -226,7 +232,8 @@ def seed_sql(doc: dict[str, Any]) -> str:
                          _q(b.get("due_label_en")), _j(b.get("stages", [])), _j(b.get("asks", [])),
                          _q("seqs" if n["match"] == "item_seq" else "check_seqs"), _q("식약처 재평가 공고"),
                          _q(item_fingerprint(n))])
-            + ");")
+            + ") on conflict (id) do update set " + _UPSERT_SET + ";")
+        lines.append("delete from public.mfds_member_signal_target where signal_id = " + _q(b["id"]) + ";")
         vals = []
         for it in n["items"]:
             vals.append("(" + ", ".join([_q(b["id"]), _q(it.get("group") or ""), _q(it["no"]), _q(it.get("item_seq")),

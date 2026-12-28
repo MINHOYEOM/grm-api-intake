@@ -140,7 +140,7 @@ do $$ begin
   if jsonb_array_length(public.member_signal_list('가상제약')->'items') <> 0 then raise exception '로그인 없이 미리 보기'; end if;
 end $$;
 
--- 메일 작업(로그인 없음): 안쪽 함수에 회원을 넘기면 화면과 같은 답
+-- 소유자 권한(member_alert_inputs 자리)으로 안쪽 함수에 회원을 넘기면 화면과 같은 답
 do $$
 declare a jsonb; b jsonb;
 begin
@@ -151,6 +151,24 @@ begin
   if jsonb_array_length(public.member_signal_list_for('00000000-0000-0000-0000-000000000002')->'items') <> 0 then
     raise exception '회원 2 에게 남의 시그널(안쪽)'; end if;
   if (select count(*) from public.mfds_member_signal where created_at is null) <> 0 then raise exception 'created_at 비어 있음'; end if;
+  -- 회원 1 로 로그인한 채로도 회원 2 의 회사·남의 회사 제품이 섞이지 않는다
+  if exists (select 1 from jsonb_array_elements(b->'items') x, jsonb_array_elements_text(coalesce(x->'match'->'check_seqs', '[]')) q
+              where q = '201000002') then raise exception '등록하지 않은 번호 제품이 섞였다'; end if;
+end $$;
+-- 역할별로 직접 부르면 모두 거부
+do $$
+declare r text;
+begin
+  foreach r in array array['anon', 'authenticated', 'service_role'] loop
+    begin
+      execute format('set local role %I', r);
+      perform public.member_signal_list_for('00000000-0000-0000-0000-000000000001');
+      reset role;
+      raise exception '% 가 안쪽 함수를 불렀다', r;
+    exception when insufficient_privilege then
+      reset role;
+    end;
+  end loop;
 end $$;
 
 -- 권한: anon 은 실행 못 한다. 표는 클라이언트 역할이 못 본다.
@@ -159,7 +177,7 @@ do $$ begin
   if not has_function_privilege('authenticated', 'public.member_signal_list(text)', 'execute') then raise exception 'authenticated 실행 불가'; end if;
   if has_function_privilege('anon', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수 anon 실행 가능'; end if;
   if has_function_privilege('authenticated', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수가 회원에게 열려 있다'; end if;
-  if not has_function_privilege('service_role', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '메일 작업이 안쪽 함수를 못 부른다'; end if;
+  if has_function_privilege('service_role', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '서버 열쇠로 안쪽 함수를 부를 수 있다'; end if;
   if has_table_privilege('authenticated', 'public.mfds_member_signal', 'select') then raise exception '시그널 표가 열려 있다'; end if;
   if has_table_privilege('anon', 'public.mfds_permit_item', 'select') then raise exception '허가 표가 열려 있다'; end if;
 end $$;
@@ -185,6 +203,14 @@ do $$ begin
 end $$;
 
 -- 되돌리기 → 다시 적용
+create temp table _ca as select id, created_at from public.mfds_member_signal;
+select pg_sleep(0.01);
+\ir ../../web/migrations/224_member_signal_list.sql
+do $$ begin
+  if exists (select 1 from _ca c join public.mfds_member_signal s using (id) where s.created_at <> c.created_at) then
+    raise exception '시드를 다시 넣었더니 created_at 이 바뀌었다'; end if;
+  if (select count(*) from public.mfds_member_signal_target) <> 455 then raise exception '다시 넣었더니 대상이 겹쳤다'; end if;
+end $$;
 \ir ../../web/migrations/rollback/224_member_signal_list_down.sql
 do $$ begin
   if to_regclass('public.mfds_member_signal') is not null then raise exception '되돌리기 뒤 표가 남았다'; end if;

@@ -404,10 +404,11 @@ class Migration224(unittest.TestCase):
         n = _norm(MIG)
         self.assertIn("create or replace function public.member_signal_list(p_entp_key text default null) returns jsonb", n)
         self.assertIn("create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null) returns jsonb", n)
-        self.assertIn("select public.member_signal_list_for(auth.uid(), case when auth.uid() is not null then p_entp_key end);", n)
-        self.assertIn("revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated;", n)
-        self.assertIn("grant execute on function public.member_signal_list_for(uuid, text) to service_role;", n)
-        self.assertNotIn("member_signal_list_for(uuid, text) to authenticated", n)
+        self.assertIn("else public.member_signal_list_for(auth.uid(), p_entp_key) end;", n)
+        self.assertIn("revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated, service_role;", n)
+        self.assertNotRegex(n, r"grant [^;]*member_signal_list_for")      # 아무 역할에도 열지 않는다
+        self.assertEqual(n.count("on conflict (id) do update set"), 6)    # 시드 다시 넣기(공고 5 + 카보머)
+        self.assertNotRegex(n, r"on conflict \(id\) do update set [^;]*created_at")
         self.assertIn("created_at timestamptz not null default now()", n)
         self.assertIn("where p_entp_key is null and m.user_id = p_user and m.kind = 'company'", n)
         self.assertNotRegex(n, r"limit \d")       # 허가번호 줄을 자르면 한 회사의 둘째 번호 품목이 빠진다

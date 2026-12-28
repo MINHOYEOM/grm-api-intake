@@ -125,7 +125,9 @@ class Signals(unittest.TestCase):
             sig = rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
             self.assertEqual({s["track"] for s in sig["stages"]}, {"bioequivalence", "in_vitro", "done"})
             ask = [a for a in sig["asks"] if a["id"] == "track"][0]
-            self.assertEqual(ask["need"], "품목별 시험 종류를 공고에서 확인할 수 없음")
+            self.assertEqual((ask["need"], ask["need_en"]), ("시험 종류 확인 필요", "Confirm the study type"))
+            self.assertEqual([o["en"] for o in ask["options"]],
+                             ["Bioequivalence study", "In vitro study", "Testing already completed"])
             self.assertEqual({o["track"] for o in ask["options"]}, {"bioequivalence", "in_vitro", "done"})
             for o in ask["options"]:
                 self.assertNotIn("hit", o)                           # 대상 여부를 바꾸지 않는다

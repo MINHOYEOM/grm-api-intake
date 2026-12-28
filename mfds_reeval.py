@@ -25,14 +25,14 @@ TARGET_ASK = {"id": "target", "label": "재평가 대상 여부", "label_en": "R
               "need": "제품명과 업체명 일치, 확인 필요", "need_en": "Product and company names match: please confirm",
               "options": [{"v": "yes", "ko": "대상", "en": "Target", "hit": True},
                           {"v": "no", "ko": "대상 아님", "en": "Not a target", "hit": False}]}
-# 품목별 시험 종류는 공고(본문·붙임 목록)에 없다. 화면은 답이 오기 전에는 한 기한을 고르지 않고 모든 단계를 보인다.
+# 품목별 시험 종류는 공고(본문·붙임 목록)에 없다(자료 파일 track_source). 화면에는 설명 대신 짧은 need 만 둔다. 화면은 답이 오기 전에는 한 기한을 고르지 않고 모든 단계를 보인다.
 # 답(track)을 받으면 stages 중 track 이 같은 단계만 그 품목의 기한이다.
 TRACK_ASK = {"id": "track", "label": "시험 종류", "label_en": "Study type",
-             "need": "품목별 시험 종류를 공고에서 확인할 수 없음",
-             "need_en": "The notice does not say which study applies to each product",
+             "need": "시험 종류 확인 필요",
+             "need_en": "Confirm the study type",
              "options": [{"v": "bioequivalence", "ko": "생물학적동등성시험", "en": "Bioequivalence study", "track": "bioequivalence"},
                          {"v": "in_vitro", "ko": "생체외시험", "en": "In vitro study", "track": "in_vitro"},
-                         {"v": "done", "ko": "시험을 이미 마침", "en": "Study already complete", "track": "done"}]}
+                         {"v": "done", "ko": "시험을 이미 마침", "en": "Testing already completed", "track": "done"}]}
 
 
 def load(path: Path = DATA) -> dict[str, Any]:

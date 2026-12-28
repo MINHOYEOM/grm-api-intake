@@ -291,6 +291,16 @@ class Run(unittest.TestCase):
         ma.run(st, ml, send=True, now=NOW + timedelta(days=1))
         self.assertEqual((len(ml.sent), len(st.rows)), (1, 1))
 
+    def test_inspection_goes_once_and_past_ones_stay_quiet(self):
+        past = [{"id": f"mfds-raw:p{i}", "kind_code": "inspection", "match": {}} for i in range(5)]
+        new = {"id": "mfds-raw:i1", "kind_code": "inspection", "match": {}}
+        m = dict(self.m, signals=[*past, new], active=[], seen=[p["id"] for p in past])
+        self.assertEqual(kinds(m, "2027-06-29"), {"new": 1})
+        self.assertEqual(kinds(m, "2027-06-29", ["mfds-raw:i1|new"]), {})
+        self.assertEqual(kinds(dict(m, seen=[s["id"] for s in m["signals"]]), "2027-06-29"), {})
+        self.assertEqual(kinds(dict(m, confirmed=[{"signal": "mfds-raw:i1", "day": "2027-06-28"}]), "2027-06-29"), {})
+        self.assertEqual(kinds(dict(m, signals=[{"id": "x", "kind_code": "inspection"}], seen=[]), "2027-06-29"), {"new": 1})
+
     def test_unknown_result_is_not_resent_the_same_day(self):
         st, ml = FakeStore([self.m]), FakeMailer([("unknown", "")])
         self.assertIn("send_unknown", self.go(st, ml)["errors"])

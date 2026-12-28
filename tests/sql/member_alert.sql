@@ -197,11 +197,15 @@ delete from auth.users where id = :'c';
 select public.t_is((select count(*) from public.member_alert_mail where user_id = :'c')
   + (select count(*) from public.member_alert_pref where user_id = :'c'), 0::bigint, 'account deletion');
 
--- 8. 회수·처분 줄(시그널 표에 없음): 들어온 때와 공개일로 새것을 가린다. 목록 함수를 같은 모양의 가짜로 바꿔 본다(뒤에 이 함수를 쓰는 시험 없음).
+-- 8. 회수·처분·실사 줄(시그널 표에 없음): 들어온 때와 공개일로 새것을 가린다. 목록 함수를 같은 모양의 가짜로 바꿔 본다(뒤에 이 함수를 쓰는 시험 없음).
 create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null) returns jsonb language sql stable as $$
-  select jsonb_build_object('items', jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', x.id, 'kind_code', 'action', 'title', '제목 ' || x.id,
-    'match', '{}'::jsonb, 'published', (current_date - x.pub)::text, 'added_at', now() + x.added))))
-    from (values ('fresh', 1, interval '1 minute'), ('before', 1, interval '-1 day'), ('backfill', 200, interval '1 minute'), ('unknown', 1, null)) x(id, pub, added) $$;
+  select jsonb_build_object('items', jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', x.id, 'kind_code', x.kind, 'title', '제목 ' || x.id,
+    'match', '{}'::jsonb, 'published', ((now() at time zone 'Asia/Seoul')::date - x.pub)::text, 'added_at', now() + x.added))))
+    from (values ('fresh', 'action', 1, interval '1 minute'), ('before', 'action', 1, interval '-1 day'),
+      ('backfill', 'action', 200, interval '1 minute'), ('unknown', 'action', 1, null),
+      -- 실사: 켠 날 공개된 것만 새것. 켜기 하루 전에 공개된 것·들어온 때가 앞선 것·공개일을 모르는 것은 아니다.
+      ('i-fresh', 'inspection', 0, interval '1 minute'), ('i-old', 'inspection', 1, interval '1 minute'),
+      ('i-before', 'inspection', 0, interval '-1 day'), ('i-nodate', 'inspection', null, interval '1 minute')) x(id, kind, pub, added) $$;
 set role authenticated;
 select set_config('request.jwt.claim.sub', :'b', false);
 select public.member_alert_set(true);
@@ -210,7 +214,7 @@ insert into public.member_alert_mail (user_id, day, status, reason, keys, counts
   values (:'b', '2027-01-02', 'bounced', 'bounce', array['fresh|new'], '{}', '[{"signal":"fresh","kind":"new"}]');
 set role service_role;
 select public.t_is((select string_agg(v, ',' order by v) from public.member_alert_inputs() m, jsonb_array_elements_text(m.seen) v where m.user_id = :'b'),
-  'backfill,before,unknown', 'only a fresh action is new');
+  'backfill,before,i-before,i-nodate,i-old,unknown', 'only a fresh action and an inspection published since opting in are new');
 reset role;
 set role authenticated;
 select public.t_is(public.member_alert_status() #>> '{lost,0,items,0,title}', '제목 fresh', 'title of a recall or action');

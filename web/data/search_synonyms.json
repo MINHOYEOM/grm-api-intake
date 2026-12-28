@@ -1,6 +1,8 @@
 {
   "schema": "grm-search-synonyms/v1",
   "note": "통합 검색(/search/)이 낱말 하나를 어떤 표기로 함께 찾는지. 한 줄 = 같은 뜻 한 묶음. 맨 앞 '=' 는 그대로 같은 말(그 말 하나만 쳤을 때도 쓴다). '=' 없는 묶음은 넓은 말이라 낱말이 둘 이상일 때만, 또는 용어사전에 없는 말일 때 쓴다. 용어사전에 있는 이름은 여기 적지 않아도 함께 쓴다. soft = 있으면 위로 올리되 없어도 빼지 않는 말.",
+  "not_after": {"에틸렌글리콜": "리"},
+  "drop": {"deg": "메탄올 시험|methanol testing|고위험 성분 오염 시험", "eg": "메탄올 시험|methanol testing|고위험 성분 오염 시험"},
   "groups": [
     "차압|압력차|압력 차|양압|음압|압력 구배|differential pressure|pressure differential|pressure gradient|pressure cascade|positive pressure|negative pressure",
     "청정실|클린룸|무균실|무균 작업실|청정 구역|청정구역|무균 구역|무균 처리 구역|cleanroom|clean room|clean area|aseptic processing area|iso 5|iso 7|iso 8",
@@ -23,10 +25,11 @@
     "근본 원인|근본원인|원인 분석|root cause",
     "안정성|stability",
     "시험|검사|분석|test|testing|analysis|assay",
-    "지연|늦|기한을 넘|기한 초과|기한 내|적시에|제때|초과하여 완료|delay|late|overdue|not timely|timely|untimely|past due",
+    "지연|15일|15 calendar|15-day|늦게|늦은|늦었|늦어졌|기한을 넘|기한 초과|기한 내|적시에|제때|초과하여 완료|delay|late|overdue|not timely|timely|untimely|past due",
     "원료|원자재|원료약품|성분|출발 물질|raw material|component|starting material|ingredient",
-    "확인시험|확인 시험|동일성|동일성 시험|identity test|identity testing|identification test|identity",
+    "확인시험|확인 시험|동일성 시험|동일성을 확인|확인(identity)을 검증|identity test|identity testing|identification test|identification testing|verify the identity",
     "공급업체|원료업체|원료 업체|원료 제조업체|원료 제조소|공급자|공급처|제조원|벤더|supplier|vendor",
+    "실사|현장 실사|현장 감사|업체 감사|감사|적격성평가|적격성 평가|audit|audited|auditing|qualification|qualify",
     "위탁|수탁|외주|계약 제조|계약 시험|contract manufacturer|contract laboratory|contract testing|contractor|cmo|outsourced",
     "시험성적서|성적서|분석증명서|분석 증명서|certificate of analysis|coa",
     "기록|문서|기재|record|document|documentation|documented|logbook",
@@ -166,6 +169,8 @@
     "냉장고|냉장|냉동고|냉동|저온 보관|refrigerator|refrigerated|refrigeration|fridge|freezer|cold room",
     "온도 이탈|온도이탈|temperature excursion|temperature deviation",
     "이탈|벗어|초과|excursion|out of range|out of limit",
+    "제품|의약품|product|drug product|medicinal product",
+    "보고|report|reporting|reported",
     "반품|반송|returned|return",
     "재출고|재출하|재유통|재판매|redistribute|resold|resale|returned to stock|reship"
   ],

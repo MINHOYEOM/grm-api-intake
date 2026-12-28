@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T17:05:42Z",
+ "generated_at": "2026-12-28T19:20:08Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52342469589,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T16:59:25Z",
-    "updatedAt": "2026-12-28T17:04:13Z",
-    "headBranch": "claude/member-signal-own-recalls-229",
-    "displayTitle": "229 회원 시그널: 직접 해당하는 회수·행정처분 + sources[].kinds",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52342469589"
-   },
-   {
-    "databaseId": 52342453853,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T16:59:19Z",
-    "updatedAt": "2026-12-28T17:04:23Z",
-    "headBranch": "feat/zero-suggest-1229",
-    "displayTitle": "지적 검색: 0건이면 건수가 있는 비슷한 검색어를 권한다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52342453853"
-   },
-   {
-    "databaseId": 52342444681,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 52367212319,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-28T16:59:16Z",
-    "updatedAt": "2026-12-28T17:04:56Z",
+    "createdAt": "2026-12-28T19:19:27Z",
+    "updatedAt": "2026-12-28T19:19:39Z",
     "headBranch": "main",
-    "displayTitle": "회원 시그널 목록 224 — 재평가 공고·카보머, 품목 기한 상태(초안) (#2837)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52342444681"
+    "displayTitle": "회원 마이페이지: 회사만 등록하면 제품과 기한이 보이는 화면 (스위치 꺼짐) (#2838)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52367212319"
    },
    {
-    "databaseId": 52340356292,
+    "databaseId": 52367164538,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-28T19:19:10Z",
+    "updatedAt": "2026-12-28T19:19:30Z",
+    "headBranch": "main",
+    "displayTitle": "업체 화면: 하루뿐인 기간은 한 번만, 483으로만 아는 FDA 실사도 요약에 센다 (#2851)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52367164538"
+   },
+   {
+    "databaseId": 52366826002,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T19:17:13Z",
+    "updatedAt": "2026-12-28T19:17:21Z",
+    "headBranch": "claude/member-alert-mail-1228",
+    "displayTitle": "회원 시그널 알림 메일: 계산·표·발송 작업(스위치 꺼짐, 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52366826002"
+   },
+   {
+    "databaseId": 52344340212,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T16:47:21Z",
-    "updatedAt": "2026-12-28T16:52:55Z",
-    "headBranch": "claude/member-company-live-1228",
-    "displayTitle": "회원 마이페이지: 회사만 등록하면 제품과 기한이 보이는 화면 (스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52340356292"
+    "createdAt": "2026-12-28T17:09:41Z",
+    "updatedAt": "2026-12-28T17:15:18Z",
+    "headBranch": "fix/live-check-1229",
+    "displayTitle": "업체 화면: 하루뿐인 기간은 한 번만, 483으로만 아는 FDA 실사도 요약에 센다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52344340212"
    },
    {
-    "databaseId": 52335949865,
+    "databaseId": 52344338935,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T16:22:49Z",
-    "updatedAt": "2026-12-28T16:31:48Z",
+    "createdAt": "2026-12-28T17:09:41Z",
+    "updatedAt": "2026-12-28T17:15:17Z",
     "headBranch": "claude/member-company-live-1228",
     "displayTitle": "회원 마이페이지: 회사만 등록하면 제품과 기한이 보이는 화면 (스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52335949865"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52344338935"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52367227948,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T19:19:32Z",
+    "updatedAt": "2026-12-28T19:19:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52367227948"
+   },
+   {
     "databaseId": 52343476541,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52320960217"
-   },
-   {
-    "databaseId": 52316274101,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-28T14:33:33Z",
-    "updatedAt": "2026-12-28T14:43:24Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52316274101"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -515,11 +515,11 @@
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 52340256854,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "createdAt": "2026-12-28T16:46:47Z",
-    "updatedAt": "2026-12-28T16:46:56Z",
+    "updatedAt": "2026-12-28T17:25:46Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52340256854"
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 52344820948,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-28T17:12:18Z",
+    "updatedAt": "2026-12-28T17:14:08Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52344820948"
+   },
+   {
     "databaseId": 52247399092,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52069472868"
-   },
-   {
-    "databaseId": 52017808567,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-26T22:25:05Z",
-    "updatedAt": "2026-12-26T22:25:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52017808567"
    }
   ],
   "grm-cloud-request.yml": [

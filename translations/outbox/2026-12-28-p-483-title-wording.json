@@ -5261,7 +5261,7 @@
   "finding_text_old_md5": "47db369d5a04a7f18db49a6dbd59816e",
   "expected_ko_md5": "244ac6addb8a1edc81903b1181089d83",
   "finding_text": "Procedures for sampling of raw materials were not followed.",
-  "finding_text_ko": "원료 검체 채취 절차를 준수하지 않았다.",
+  "finding_text_ko": "원자재 검체 채취 절차를 준수하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {

@@ -86,6 +86,9 @@ class FederalRegisterCollectorTest(unittest.TestCase):
         # [2026-12-24] fields[] 를 안 주면 API 가 comments_close_on 을 빼고 준다(460건 전부 빈 마감일).
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(stub.urls[0]).query)
         self.assertIn("comments_close_on", q["fields[]"])
+        # [2026-12-28] 시행일도 기본 칸에 없다(저장분 effective_on 0/462).
+        self.assertIn("effective_on", q["fields[]"])
+        self.assertIn("dates", q["fields[]"])
         for default in ("document_number", "title", "type", "abstract", "html_url", "pdf_url", "publication_date"):
             self.assertIn(default, q["fields[]"])
 
@@ -118,6 +121,26 @@ class FederalRegisterCollectorTest(unittest.TestCase):
         stored = _fr_doc(1)
         today = dict(stored, comments_close_on="2027-02-17")
         self.assertNotIn("comments_close_on", raw_update.CONTENT_FIELDS[ci.SOURCE_FR])
+        self.assertEqual(raw_update.decide(ci.SOURCE_FR, stored, today), {"kind": "same"})
+
+    def test_effective_on_and_dates_kept_in_raw_as_written(self) -> None:
+        # 시행일은 API 가 준 값 그대로 raw 에 남는다(해석·추정 없음). 없는 문서는 칸이 없거나 빈 값 그대로.
+        dates_text = "This rule is effective February 1, 2027."
+        stub = _StubHttp([{"results": [_fr_doc(1, effective_on="2027-02-01", dates=dates_text), _fr_doc(2)],
+                           "next_page_url": None}])
+        with _patched(stub):
+            items, _ = ci.collect_federal_register(START, END)
+        self.assertEqual(items[0].raw_payload["effective_on"], "2027-02-01")
+        self.assertEqual(items[0].raw_payload["dates"], dates_text)
+        self.assertNotIn("effective_on", items[1].raw_payload)
+
+    def test_added_effective_fields_do_not_mark_stored_doc_changed(self) -> None:
+        # 이미 저장된 문서가 시행일 칸만 더해져 와도 '내용 바뀜'이 아니다(판을 새로 만들지 않는다).
+        import raw_update
+        stored = _fr_doc(1)
+        today = dict(stored, effective_on="2027-02-01", dates="Effective February 1, 2027.")
+        for f in ("effective_on", "dates"):
+            self.assertNotIn(f, raw_update.CONTENT_FIELDS[ci.SOURCE_FR])
         self.assertEqual(raw_update.decide(ci.SOURCE_FR, stored, today), {"kind": "same"})
 
     def test_network_error_returns_partial_and_error_msg(self) -> None:

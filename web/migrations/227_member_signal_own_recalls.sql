@@ -12,6 +12,12 @@
 --   - sources[].kinds: 그 자료로 확인한 갈래. 재평가 공고 term, 회수·처분 own. 허가 자료는 갈래가 아니다([]).
 --     회수·처분의 ok_at 은 sync_state job='signal_link'. 없으면 null(화면은 '확인하지 못함').
 --   - summary: 이미 공개된 국문 지적(findings.finding_text_ko, 공개 조건 그대로)을 그대로 잇는다. 공개된 글이 없는 원문은 싣지 않는다.
+--   - 허가 자료에 없는 회사(한약제제·의약외품만 만드는 곳 등): 회사 전체 처분과 '허가 목록에서 찾지 못한 제품'은 허가 제품이 아니라
+--     등록한 회사 키로 잇는다. 허가 제품이 0개여도 그 회사 이름으로 받은 회수·처분이 나온다.
+--   - '업체 키|-' 로 등록한 회사: 그 키의 허가번호가 하나뿐일 때만 그 번호 제품을 잇는다(둘 이상이면 이름만 같은 다른 회사일 수 있다).
+--   - sources[] 회수·처분의 held: 이 회사에 이어졌지만 공개된 국문 지적이 아직 없어 싣지 않은 원문 수(겹친 글로 묶인 것은 세지 않는다).
+--     0건이 '확인했고 없음'(ok_at 있음·held 0)인지 '이어졌으나 아직 못 보임'(held > 0)인지 가른다.
+--   - member_firm_search: 222 회사 찾기 + 회수·처분을 받았으나 허가 자료에 없는 업체(permits false). 같은 업체 키는 한 줄.
 -- 옮기지 않는 것: raw_signals 원문 본문, 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
 -- 회수·처분 ok_at 은 앞선 수집이 식약처 회수·행정처분 원천을 오류 없이 읽은 시각이다(연결 시각이 아니다).
 -- 되돌리기: rollback/227_member_signal_own_recalls_down.sql(224 함수 본문으로 돌리고 표지 함수를 지운다).
@@ -34,7 +40,11 @@ as $$
            public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr
       from public.mfds_permit_item i
       -- 허가번호가 빈 품목은 222 가 null 로 둔다. 221 회사 키는 번호 칸을 비울 수 없어 '업체 키|-' 로 받는다.
-      join firms f on i.entp_key = f.k and coalesce(i.entp_no, '-') = f.no
+      join firms f on i.entp_key = f.k
+                  and (coalesce(i.entp_no, '-') = f.no
+                       -- '키|-' 로 등록(찾기 후보로 등록했다가 뒤에 허가가 생긴 회사 등): 그 키의 허가번호가 하나뿐일 때만 잇는다.
+                       or (f.no = '-' and (select count(distinct coalesce(j.entp_no, '-')) from public.mfds_permit_item j
+                                            where j.entp_key = f.k) = 1))
     union all
     -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 저장·기록하지 않는다. 로그인 확인은 바깥 함수.
     -- 두 갈래를 or 로 묶으면 색인(entp_key, entp_no)을 못 타 허가 표 전체를 읽는다. 값이 있으면 firms 는 비어 겹치지 않는다.
@@ -42,6 +52,11 @@ as $$
            public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, ''))
       from public.mfds_permit_item i
      where p_entp_key is not null and i.entp_key = p_entp_key
+  ), fkeys as (
+    -- 회사 단위로 잇는 열쇠: 허가 제품이 아니라 등록한(미리 보는) 회사 키. 허가 제품이 0개인 회사도 여기서 잡힌다.
+    select f.k from firms f where f.k <> ''
+    union
+    select p_entp_key where coalesce(p_entp_key, '') <> ''
   ), hits as (
     select t.signal_id, 'seqs'::text as how, p.item_seq
       from public.mfds_member_signal_target t join prods p on t.item_seq = p.item_seq
@@ -77,7 +92,7 @@ as $$
       from public.mfds_signal_scope sc
      where sc.source_kind = 'admin-action'
        and sc.scopes && array['firm', 'gmp_cert', 'dosage_form']::text[]
-       and public.mfds_entp_key(sc.firm_name) in (select distinct p.entp_key from prods p)
+       and public.mfds_entp_key(sc.firm_name) in (select k from fkeys)
   ), own_unlisted as (
     -- 등록 회사 자신의 제품인데 허가 자료에서 이 회사 품목으로 찾지 못한 것: 품목코드가 허가 표에 없거나(223 basis code),
     -- 품목을 못 찾았거나(none), 코드가 허가 표에서 다른 회사 것인 줄(check). 이 회사 허가 품목이면 own_link 몫이다.
@@ -86,13 +101,20 @@ as $$
       from public.mfds_signal_product sp
      where sp.firm_name <> ''
        and public.mfds_entp_key(sp.firm_name) <> ''
-       and public.mfds_entp_key(sp.firm_name) in (select distinct p.entp_key from prods p)
+       and public.mfds_entp_key(sp.firm_name) in (select k from fkeys)
        and not exists (select 1 from public.mfds_permit_item i
                         where i.item_seq = sp.item_seq and i.entp_key = public.mfds_entp_key(sp.firm_name))
      group by sp.raw_signal_id
-  ), own as (
+  ), own_all as (
     select r.raw_signal_id, r.source_kind, r.title, r.published_date, r.official_url, r.ingested_at,
-           l.seqs, l.check_seqs, l.other_firms, o.scopes, o.forms, (u.raw_signal_id is not null) as unlisted, u.names as unlisted_names
+           l.seqs, l.check_seqs, l.other_firms, o.scopes, o.forms, (u.raw_signal_id is not null) as unlisted, u.names as unlisted_names,
+           -- 지적사항 공개 조건(findings_public_read 와 같은 식)을 만족하는 글이 하나라도 있는가
+           exists (select 1 from public.findings f
+                    where f.raw_signal_id = r.raw_signal_id and f.scope_status = 'ok' and f.review_status <> 'rejected'
+                      and (f.finding_text_ko <> '' or f.finding_language = 'KO')) as pub,
+           -- 겹친 글로 묶여 공개된 쪽이 따로 있는 원문(운영 12-29: 회수 16건)
+           exists (select 1 from public.findings f
+                    where f.raw_signal_id = r.raw_signal_id and f.scope_status = 'superseded') as dup
       from (select raw_signal_id from own_link union select raw_signal_id from own_scope
             union select raw_signal_id from own_unlisted) x
       join public.raw_signals r on r.raw_signal_id = x.raw_signal_id
@@ -101,11 +123,9 @@ as $$
       left join own_unlisted u on u.raw_signal_id = x.raw_signal_id
      where r.source = 'MFDS' and r.source_kind in ('recall-quality', 'admin-action')
        and r.published_date ~ '^\d{4}-\d{2}-\d{2}$'
-       -- 지적사항 공개 조건(findings_public_read 와 같은 식)을 만족하는 글이 하나도 없는 원문은 뺀다.
-       -- 운영 12-29: 회수 16건이 모두 겹친 글로 묶여 superseded — 같은 제목·업체의 공개된 쪽이 남는다.
-       and exists (select 1 from public.findings f
-                    where f.raw_signal_id = r.raw_signal_id and f.scope_status = 'ok' and f.review_status <> 'rejected'
-                      and (f.finding_text_ko <> '' or f.finding_language = 'KO'))
+  ), own as (
+    -- 공개된 글이 하나도 없는 원문은 뺀다(held 로 수만 센다). 겹친 글로 묶인 쪽은 공개된 쪽이 남는다.
+    select * from own_all where pub
   ), picked as (
     select s.*,
            case when s.match_by = 'families' then s.match_rule
@@ -130,7 +150,8 @@ as $$
       jsonb_build_object('name', '식약처 회수·행정처분', 'name_en', 'MFDS recalls and administrative actions',
                          'kinds', '["own"]'::jsonb,
                          'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
-                                    where st.job = 'signal_link'))),
+                                    where st.job = 'signal_link'),
+                         'held', (select count(*) from own_all a where not a.pub and not a.dup))),
     'items', coalesce((
       select jsonb_agg(obj order by pub desc, oid) from (
       select p.published as pub, p.id as oid,
@@ -180,6 +201,69 @@ as $$
 $$;
 
 revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated, service_role;
+
+-- 회사 찾기: 222 결과(permits true) + 회수·처분을 받았으나 허가 자료에 없는 업체(permits false).
+--   후보는 223 mfds_signal_scope 의 업체명 가운데 업체 키가 허가 표에 없고, 회원 목록에 나올 원문(공개된 국문 지적)이 하나 이상인 것.
+--   같은 업체 키는 한 줄(허가 회사와 후보가 같은 키면 허가 쪽 한 줄만). 키가 다르면 두 줄 — permits·회수·처분 수로 구분된다.
+--   후보 줄의 numbers 는 번호 없음 하나(화면은 '키|-' 로 등록). 숫자 찾기(허가번호)는 222 만 본다.
+--   원문 업체명은 223 표에 이미 있는 것을 읽기만 한다. 사업자번호·주소는 읽지 않는다.
+create or replace function public.member_firm_search(p_query text, p_limit integer default 20)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+set statement_timeout = '5s'
+as $$
+  with q as (
+    select public.mfds_entp_key(p_query) as k, least(greatest(coalesce(p_limit, 20), 1), 50) as lim
+  ), base as (
+    select public.mfds_permit_firm_search(p_query, p_limit) as r
+  ), sig as (
+    select public.mfds_entp_key(sc.firm_name) as k, sc.firm_name, sc.source_kind, r.published_date
+      from q, public.mfds_signal_scope sc
+      join public.raw_signals r on r.raw_signal_id = sc.raw_signal_id
+     where q.k !~ '^[0-9]+$' and char_length(q.k) >= 2
+       and sc.firm_name <> ''
+       and strpos(public.mfds_entp_key(sc.firm_name), q.k) > 0
+       and r.source = 'MFDS' and r.source_kind in ('recall-quality', 'admin-action')
+       and r.published_date ~ '^\d{4}-\d{2}-\d{2}$'
+       and exists (select 1 from public.findings f
+                    where f.raw_signal_id = r.raw_signal_id and f.scope_status = 'ok' and f.review_status <> 'rejected'
+                      and (f.finding_text_ko <> '' or f.finding_language = 'KO'))
+  ), cand as (
+    select s.k, mode() within group (order by s.firm_name) as entp_name,
+           count(*) filter (where s.source_kind = 'recall-quality')::integer as recalls,
+           count(*) filter (where s.source_kind = 'admin-action')::integer as actions,
+           max(s.published_date) as last_published
+      from sig s
+     where s.k <> ''
+       and not exists (select 1 from public.mfds_permit_item i where i.entp_key = s.k)
+     group by s.k
+  ), cand_top as (
+    select c.*, row_number() over (order by c.recalls + c.actions desc, c.k) as n
+      from cand c
+  )
+  select jsonb_build_object(
+    'query', p_query,
+    'items', (select coalesce(jsonb_agg(x.it order by x.ord, x.n), '[]'::jsonb) from (
+        select 0 as ord, b.n, b.it || '{"permits": true}'::jsonb as it
+          from base, jsonb_array_elements(base.r -> 'items') with ordinality as b(it, n)
+        union all
+        select 1, c.n,
+               jsonb_build_object('entp_key', c.k, 'entp_name', c.entp_name, 'entp_eng_name', null,
+                                  'active', 0, 'total', 0, 'sample_items', '[]'::jsonb,
+                                  'numbers', jsonb_build_array(jsonb_build_object('entp_no', null, 'entp_name', c.entp_name,
+                                                                                  'active', 0, 'total', 0)),
+                                  'permits', false, 'recalls', c.recalls, 'actions', c.actions,
+                                  'last_published', c.last_published)
+          from cand_top c
+         where c.n <= (select lim from q)) x),
+    'more', coalesce((select (r ->> 'more')::boolean from base), false)
+            or (select count(*) from cand) > (select lim from q));
+$$;
+revoke all on function public.member_firm_search(text, integer) from public, anon, authenticated;
+grant execute on function public.member_firm_search(text, integer) to authenticated, service_role;
 
 -- 자동 연결(grm-mfds-signal-products.yml)이 이 migration 이 운영에 있는지 묻는 표지(번호가 바뀌어도 그대로 1). 서버 열쇠에만 연다.
 create or replace function public.mfds_member_signal_own_ready()

@@ -588,6 +588,8 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--mode", choices=("full", "delta", "firm", "survey"), required=True)
     ap.add_argument("--entp-name", default="")

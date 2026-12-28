@@ -202,8 +202,12 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
                     for p in db.rows("mfds_permit_item", "item_seq,item_name,entp_name,item_permit_date",
                                      "item_seq.asc", entp_key=_in(part))]
     present: set[str] = set()
-    for part in _chunks(codes):
-        present |= {p["item_seq"] for p in db.rows("mfds_permit_item", "item_seq", "item_seq.asc", item_seq=_in(part))}
+    for part in _chunks(codes):     # 코드의 허가 업체도 읽는다 — 다른 업체 코드는 check 로 둔다
+        rows = db.rows("mfds_permit_item", "item_seq,item_name,entp_name,item_permit_date", "item_seq.asc",
+                       item_seq=_in(part))
+        present |= {p["item_seq"] for p in rows}
+        permits += [gsp.Permit(p["item_seq"], p["item_name"], p["entp_name"], p.get("item_permit_date") or "")
+                    for p in rows]
     if codes and not present:
         report["error"] = "허가 자료(222)가 비어 있다 — mfds_permit_sync.py 전체 받기가 먼저다"
         return report

@@ -10665,6 +10665,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             agency_label = tr_(raw_label) if raw_label != agency else agency
             out.append({
                 "date": d.get("published_date", ""),
+                # 공개일과 다를 때만 — 옛 실사가 최근 지적으로 읽히지 않게 두 날짜를 함께 적는다.
+                "insp": (d.get("inspection_date") or "") if d.get("inspection_date") != d.get("published_date") else "",
                 "src_label": doc_source_label(d) or agency_label,
                 "firm": d.get("firm_name", ""),
                 "slug": d.get("slug", ""),

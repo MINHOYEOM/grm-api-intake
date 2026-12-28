@@ -976,16 +976,26 @@
   // [목록 실사일 2026-11-12] 문서 → 실사일(공개일과 다를 때만). 목록 정렬은 공개일 그대로이고,
   // 줄에 실사일을 같이 적어 옛 실사가 이번 주 일로 읽히지 않게 한다. 맵이 늦게 오면 이미
   // 그린 줄의 빈 자리(.fnd-doc-insp[data-doc-id])를 그때 채운다. 실패하면 아무것도 안 적는다.
+  // [2026-12-28] 두 날짜가 다른 문서는 둘 다 이름을 붙인다("2026-11-13 공개" · "2013-01-25 실사") — 이름 없는
+  // 공개일이 앞에 서면 13년 전 실사가 최근 지적으로 읽힌다.
   var _INSP_DATES = null;
+  function _showInspDate(spot, d) {
+    spot.textContent = _t("{date} 실사", { date: d });
+    spot.hidden = false;
+    var pub = spot.previousSibling;
+    if (pub && pub.className === "fnd-doc-date") pub.textContent = _t("{date} 공개", { date: pub.textContent });
+  }
+  // 문서 번호를 모르는 줄(유사 지적) — 공개일과 실사일이 늘 다른 FDA 문서만 날짜에 이름을 붙인다.
+  function _pubDateText(row) {
+    var d = row.published_date || "";
+    return d && /^FDA (483|Warning Letter)$/.test(String(row.source || "")) ? _t("{date} 공개", { date: d }) : d;
+  }
   function _fillInspDates() {
     if (!_INSP_DATES) return;
     var spots = document.querySelectorAll(".fnd-doc-insp[data-doc-id]");
     for (var i = 0; i < spots.length; i++) {
       var d = _INSP_DATES[spots[i].getAttribute("data-doc-id")];
-      if (d && !spots[i].textContent) {
-        spots[i].textContent = _t("실사일") + " " + d;
-        spots[i].hidden = false;
-      }
+      if (d && !spots[i].textContent) _showInspDate(spots[i], d);
     }
   }
   function _fetchInspDates(assetRoot) {
@@ -1364,7 +1374,7 @@
       head.appendChild(firm);
     }
     if (item.published_date) {
-      var date = el("span", null, item.published_date);
+      var date = el("span", null, _pubDateText(item));
       date.style.cssText = "font-family:var(--mono);font-size:11.5px;color:var(--muted)";
       head.appendChild(date);
     }
@@ -1544,7 +1554,7 @@
       ocrBadge.setAttribute("title", _t("원문 PDF 판독 과정에서 깨진 글자가 섞여 있습니다. 원문과 대조가 필요합니다."));
       head.appendChild(ocrBadge);
     }
-    if (!inDoc) head.appendChild(el("span", "fnd-b date", row.published_date || ""));
+    if (!inDoc) head.appendChild(el("span", "fnd-b date", _pubDateText(row)));
     card.appendChild(head);
 
     var extra = el("div", "fnd-extra"); // 접힘 상태에서 숨기는 부가 섹션(원문/refs/번역고지/메타)
@@ -1693,9 +1703,9 @@
       var inspSpot = el("span", "fnd-doc-count fnd-doc-insp");
       inspSpot.setAttribute("data-doc-id", String(head.document_id));
       var inspD = _INSP_DATES && _INSP_DATES[String(head.document_id)];
-      if (inspD) inspSpot.textContent = _t("실사일") + " " + inspD;
-      else inspSpot.hidden = true;
+      inspSpot.hidden = true;
       meta.appendChild(inspSpot);
+      if (inspD) _showInspDate(inspSpot, inspD);
     }
     meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
     // 개수가 있는 EU·MHRA 문서만 같은 칸의 글을 바꾼다 — 칸은 늘지 않는다.

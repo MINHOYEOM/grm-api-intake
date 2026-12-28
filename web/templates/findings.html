@@ -128,7 +128,7 @@
         <div class="fnd-rc-list">
           {%- for d in static_docs %}
           <a class="fnd-rc-row fnd-static-item" href="{{ rel_root }}findings/doc/{{ d.slug }}/">
-            <span class="fnd-rc-head"><span class="fnd-rc-date">{{ d.date }}</span><span class="fnd-rc-src">{{ d.src_label }}</span><span class="fnd-rc-firm">{{ d.firm }}</span>{% if d.cats %}<span class="fnd-rc-cats">{{ d.cats | join(" · ") }}</span>{% endif %}</span>
+            <span class="fnd-rc-head">{% if d.insp %}<span class="fnd-rc-date">{{ _("{date} 공개", date=d.date) }}</span><span class="fnd-rc-date fnd-rc-insp">{{ _("{date} 실사", date=d.insp) }}</span>{% else %}<span class="fnd-rc-date">{{ d.date }}</span>{% endif %}<span class="fnd-rc-src">{{ d.src_label }}</span><span class="fnd-rc-firm">{{ d.firm }}</span>{% if d.cats %}<span class="fnd-rc-cats">{{ d.cats | join(" · ") }}</span>{% endif %}</span>
             {%- if d.snippet %}<span class="fnd-rc-snippet">{{ d.snippet }}</span>{% endif %}
           </a>
           {%- if loop.index == 3 and not loop.last and (_sub_box | trim) %}
@@ -431,6 +431,7 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 .fnd-rc-row:hover .fnd-rc-firm{color:var(--coral-2)}
 .fnd-rc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 .fnd-rc-date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fnd-rc-insp{color:var(--ink)}
 .fnd-rc-src{font-size:11.5px;font-weight:600;color:var(--body-s);background:var(--strong);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:2px 7px}
 .fnd-rc-firm{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
 .fnd-rc-cats{font-size:12px;color:var(--muted);word-break:keep-all}
@@ -459,6 +460,7 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 .fnd-doc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:0 1 auto;min-width:0}
 .fnd-doc-date{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
 .fnd-doc-count{font-size:11.5px;color:var(--muted);font-weight:600}
+.fnd-doc-count.fnd-doc-insp{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:500}
 .fnd-doc-page{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--coral-2);text-decoration:none}
 .fnd-doc-page:hover,.fnd-doc-page:focus-visible{color:var(--coral);text-decoration:underline}
 .fnd-doc-page .ti{font-size:11px}

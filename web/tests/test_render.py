@@ -16693,6 +16693,22 @@ class WebDiscoveryHubTest(unittest.TestCase):
         self.assertEqual(hrefs[0], expected[0]["slug"],
                          "첫 항목은 최신 공개 문서를 가리켜야 한다")
 
+    def test_search_shell_static_docs_show_both_dates(self):
+        """[2026-12-28] 공개일과 실사일이 다른 문서는 둘 다 이름을 붙여 적는다 — 옛 실사가 최근 지적으로 읽히지 않게."""
+        docs = {d["slug"]: d for d in json.loads(render.FINDINGS_DOCS_FILE.read_text(encoding="utf-8"))["documents"]}
+        both = 0
+        for html, pub, insp in ((self.html, "{} 공개", "{} 실사"), (self.en_html, "Published {}", "Inspected {}")):
+            for slug, head in re.findall(r'fnd-static-item" href="\.\./findings/doc/([^/"]+)/">\s*<span class="fnd-rc-head">'
+                                         r'(.*?)<span class="fnd-rc-src">', html, re.S):
+                d = docs[slug]
+                texts = re.findall(r">([^<]+)</span>", head)
+                if d.get("inspection_date") and d["inspection_date"] != d["published_date"]:
+                    both += 1
+                    self.assertEqual(texts, [pub.format(d["published_date"]), insp.format(d["inspection_date"])], slug)
+                else:
+                    self.assertEqual(texts, [d["published_date"]], slug)
+        self.assertGreater(both, 0, "두 날짜가 다른 문서가 없다 — 가드가 비어 돈다")
+
     def test_search_shell_static_docs_no_placeholder_leak(self):
         block = fnd_results_block(self.html)
         self.assertIsNone(re.search(r"\bNone\b", block), "정적 항목에 None 이 새면 안 된다")
@@ -22806,7 +22822,12 @@ class WebTier1BarsAndDatesTest(unittest.TestCase):
         head = js[js.index("function buildDocHead(rows)"):]
         head = head[:head.index("function ", 10)]
         self.assertIn('"fnd-doc-count fnd-doc-insp"', head)
-        self.assertIn('_t("실사일")', head)
+        self.assertIn("_showInspDate(inspSpot, inspD)", head)
+        # [2026-12-28] 두 날짜에 모두 이름이 붙는다 — 맵이 늦게 와도 같은 함수가 채운다.
+        fn = js[js.index("function _showInspDate(spot, d)"):js.index("function _pubDateText(row)")]
+        self.assertIn('_t("{date} 실사", { date: d })', fn)
+        self.assertIn('pub.textContent = _t("{date} 공개", { date: pub.textContent })', fn)
+        self.assertIn("_showInspDate(spots[i], d)", js[js.index("function _fillInspDates()"):js.index("function _fetchInspDates(")])
         # 공개일 표기는 그대로 앞에 남는다(정렬 기준 원칙 불변)
         self.assertLess(head.index('"fnd-doc-date", head.published_date'), head.index("fnd-doc-insp"))
 

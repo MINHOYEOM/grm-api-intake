@@ -152,7 +152,12 @@ select public.t_denied('select public.member_alert_prune()', '42501');
 select public.t_is((select count(*) from public.member_alert_mail), 3::bigint, 'own mails only');
 select public.t_is(public.member_alert_status() - 'enabled' - 'lang',
   '{"last_ok": "2026-12-20", "lost_since": "2026-12-22", "lost_count": 1, "reason": "bounce",
-    "lost": [{"day": "2026-12-22", "items": [{"kind": "due30", "signal": "s"}]}]}'::jsonb, 'lost after the last arrival');
+    "lost": [{"day": "2026-12-22", "items": [{"kind": "due30", "signal": "s", "title": null, "title_en": null}]}]}'::jsonb, 'lost after the last arrival');
+select public.t_is(public.member_alert_set(true), '{"enabled": true, "reason": "bounce"}'::jsonb, 'turning on tells a blocked address');
+reset role;
+update public.member_alert_mail set items = '[{"signal":"mfds-notice:ntc0004:16397","kind":"due30"}]' where user_id = :'a' and status = 'bounced';
+set role authenticated;
+select public.t_is((public.member_alert_status() #>> '{lost,0,items,0,title}') like '%재평가%', true, 'title comes from the signal');
 select set_config('request.jwt.claim.sub', :'b', false);
 select public.t_is((public.member_alert_status() ->> 'lost_count'), '0', 'B sees nothing of A');
 

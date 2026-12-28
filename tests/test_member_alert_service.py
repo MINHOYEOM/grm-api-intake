@@ -159,6 +159,7 @@ class Copy(unittest.TestCase):
         for lang, path in (("ko", "/me/"), ("en", "/en/me/")):
             mail = mc.build({k: 1 for k in mc.KINDS}, lang=lang, site_base_url="https://grm-solutions.com/")
             self.assertIn("https://grm-solutions.com" + path, mail["html"])
+            self.assertIn(f'https://grm-solutions.com{path}#alerts"', mail["html"])
             self.assertEqual(mail["html"].count("href="), 2)
             for k in mc.KINDS:
                 self.assertIn(mc.COPY[lang][k][0], mail["text"])

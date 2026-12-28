@@ -9,6 +9,8 @@ from html import escape
 # 급한 순서. 메일의 줄 순서와 제목에 쓰는 갈래, 하루 한도가 찼을 때 먼저 보낼 순서가 모두 이것이다.
 KINDS = ("late", "due7", "check", "due30", "due90", "new")
 
+OFF = "#alerts"               # 마이페이지의 켬·끔 자리
+
 COPY = {
     "ko": {
         "subject": "GRM 알림: {label}({value})",
@@ -68,8 +70,8 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str) -> dict[str,
         f'<a href="{e(url)}" style="display:inline-block;background:#A14B30;color:#FFFFFF;text-decoration:none;'
         f'font-size:16px;font-weight:600;padding:13px 24px;border-radius:8px">{e(c["cta"])}</a>'
         '<div style="margin-top:48px;font-size:13px;line-height:1.7;color:#6C6A64">'
-        f'{e(c["foot"])}<br /><a href="{e(url)}" style="color:#6C6A64;text-decoration:underline">{e(c["off"])}</a>'
+        f'{e(c["foot"])}<br /><a href="{e(url + OFF)}" style="color:#6C6A64;text-decoration:underline">{e(c["off"])}</a>'
         '</div></div></body></html>')
     text = "\n".join([c["head"], "", *(f"- {a}: {b}" for a, b in rows), "", f'{c["cta"]}: {url}', "",
-                      c["foot"], f'{c["off"]}: {url}'])
+                      c["foot"], f'{c["off"]}: {url}{OFF}'])
     return {"subject": subject, "html": html, "text": text}

@@ -100,8 +100,9 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- 마이페이지의 '알림 메일'과 '메일로 받지 못한 알림'. 마지막으로 닿은 날 뒤에 닿지 못한 것만.
+-- 제목은 저장하지 않고 시그널 표에서 그때 읽는다(회원은 그 표를 직접 못 읽어 소유자 권한으로 돈다. 회원은 auth.uid() 로만 정한다).
 create function public.member_alert_status() returns jsonb
-language sql stable security invoker set search_path = '' as $$
+language sql stable security definer set search_path = '' as $$
   with mine as (
     select m.day, m.status, m.reason, m.items from public.member_alert_mail m where m.user_id = auth.uid()
   ), ok as (select max(day) as day from mine where status in ('sent', 'delivered')),
@@ -114,10 +115,14 @@ language sql stable security invoker set search_path = '' as $$
     'last_ok', (select day from ok),
     'lost_since', (select min(day) from lost), 'lost_count', (select count(*) from lost),
     'reason', (select reason from lost order by day desc limit 1),
-    'lost', coalesce((select jsonb_agg(jsonb_build_object('day', day, 'items', items) order by day desc) from lost), '[]'::jsonb))
+    'lost', coalesce((select jsonb_agg(jsonb_build_object('day', l.day, 'items', (
+        select coalesce(jsonb_agg(i.v || jsonb_build_object('title', s.title, 'title_en', s.title_en) order by i.n), '[]'::jsonb)
+          from jsonb_array_elements(l.items) with ordinality i(v, n)
+          left join public.mfds_member_signal s on s.id = i.v ->> 'signal')) order by l.day desc) from lost l), '[]'::jsonb))
 $$;
 
-create function public.member_alert_set(p_enabled boolean, p_lang text default null) returns boolean
+-- 답: {enabled, reason}. reason 은 이 주소에 마지막으로 닿지 못한 까닭(없으면 null). 켜 두어도 주소가 막혀 있으면 메일은 가지 않는다.
+create function public.member_alert_set(p_enabled boolean, p_lang text default null) returns jsonb
 language plpgsql security invoker set search_path = '' as $$
 begin
   if auth.uid() is null then raise exception 'member_alert: sign in' using errcode = '42501'; end if;
@@ -127,7 +132,7 @@ begin
   values (auth.uid(), p_enabled, coalesce(p_lang, 'ko'), case when p_enabled then now() end)
   on conflict (user_id) do update set enabled = excluded.enabled, lang = coalesce(p_lang, p.lang), updated_at = now(),
     enabled_at = case when excluded.enabled and not p.enabled then now() else p.enabled_at end;
-  return p_enabled;
+  return jsonb_build_object('enabled', p_enabled, 'reason', public.member_alert_status() -> 'reason');
 end $$;
 
 -- 1년 지난 보낸 기록을 지운다. 열쇠의 셋째 칸이 기한 날짜다. 남은 기한이 하나라도 있으면 그 줄은 둔다.

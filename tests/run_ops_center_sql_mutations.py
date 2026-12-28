@@ -340,6 +340,7 @@ def main() -> None:
     originals[M226] = M226.read_text(encoding="utf-8")
     plan = [(SQL_HOME, MUTATIONS), (SQL_DECIDE, MUTATIONS_DECIDE), (SQL_TASK, MUTATIONS_TASK), (SQL_PLAN, MUTATIONS_PLAN),
             (SQL_MEASURE, MUTATIONS_MEASURE), (SQL_ALARM, MUTATIONS_ALARM)]
+    survived: list[str] = []
     try:
         for sql, _ in plan:
             baseline = run(sql)
@@ -356,8 +357,13 @@ def main() -> None:
                 finally:
                     path.write_text(text, encoding="utf-8")
                 if result.returncode == 0:
-                    raise RuntimeError(f"mutation survived (guard is blind): {name}")
+                    # 바로 멈추면 뒤의 깨뜨리기가 안 돈 채로 남는다. 끝까지 돌고 아래에서 실패시킨다.
+                    survived.append(name)
+                    print(f"SURVIVED: {name}")
+                    continue
                 print(f"killed: {name}")
+        if survived:
+            raise RuntimeError(f"mutation survived (guard is blind): {survived}")
         for sql, _ in plan:
             restored = run(sql)
             if restored.returncode:

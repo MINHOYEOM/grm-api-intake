@@ -62,6 +62,10 @@ select pg_temp.assert_true(has_table_privilege('service_role', 'public.ops_alarm
 select pg_temp.assert_true((select relrowsecurity from pg_class where oid = 'public.ops_alarm'::regclass), 'ops_alarm has RLS');
 select pg_temp.assert_true(not has_function_privilege('anon', 'public.ops_alarm_upsert(integer,text,text,text,text[],text,timestamptz)', 'EXECUTE'), 'anon cannot upsert');
 select pg_temp.assert_true(not has_function_privilege('authenticated', 'public.ops_alarm_upsert(integer,text,text,text,text[],text,timestamptz)', 'EXECUTE'), 'members cannot upsert');
+-- 불러 보는 것만으로는 표 권한이 막은 것과 구별되지 않아 함수 권한을 따로 본다.
+select pg_temp.assert_true(not has_function_privilege('anon', 'public.ops_alarm_checks(jsonb,timestamptz)', 'EXECUTE'), 'anon cannot write checks');
+select pg_temp.assert_true(not has_function_privilege('authenticated', 'public.ops_alarm_checks(jsonb,timestamptz)', 'EXECUTE'), 'members cannot write checks');
+select pg_temp.assert_true(has_function_privilege('service_role', 'public.ops_alarm_checks(jsonb,timestamptz)', 'EXECUTE'), 'service_role writes checks');
 select pg_temp.assert_true(not has_function_privilege('authenticated', 'public.ops_alarm_neglect_scan(timestamptz)', 'EXECUTE'), 'members cannot scan');
 select pg_temp.assert_true(not has_function_privilege('authenticated', 'public.ops_alarm_neglected(timestamptz)', 'EXECUTE'), 'members cannot list neglected');
 select pg_temp.assert_true(not has_function_privilege('authenticated', 'private.ops_alarm_summary(timestamptz)', 'EXECUTE'), 'members cannot call summary');

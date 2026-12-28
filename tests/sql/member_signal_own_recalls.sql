@@ -123,6 +123,9 @@ do $$ begin
   if has_function_privilege('service_role', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수가 서버 열쇠에 열렸다'; end if;
   if has_function_privilege('authenticated', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수가 회원에게 열렸다'; end if;
   if not has_function_privilege('authenticated', 'public.member_signal_list(text)', 'execute') then raise exception '바깥 함수 회원 불가'; end if;
+  if not has_function_privilege('service_role', 'public.mfds_member_signal_own_ready()', 'execute') then raise exception '표지 서버 불가'; end if;
+  if has_function_privilege('authenticated', 'public.mfds_member_signal_own_ready()', 'execute')
+     or has_function_privilege('anon', 'public.mfds_member_signal_own_ready()', 'execute') then raise exception '표지가 방문자에게 열렸다'; end if;
 end $$;
 
 -- 되돌리기: 224 본문으로 — 회수·처분이 빠지고 공고는 남는다
@@ -134,6 +137,7 @@ declare r jsonb := public.member_signal_list();
 begin
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%') then raise exception '되돌린 뒤 회수가 남았다'; end if;
   if exists (select 1 from jsonb_array_elements(r->'sources') s where s ? 'kinds') then raise exception '되돌린 뒤 kinds 가 남았다'; end if;
+  if to_regprocedure('public.mfds_member_signal_own_ready()') is not null then raise exception '되돌린 뒤 표지가 남았다'; end if;
 end $$;
 \ir ../../web/migrations/229_member_signal_own_recalls.sql
 select 'ok';

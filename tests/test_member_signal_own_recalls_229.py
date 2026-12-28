@@ -26,7 +26,11 @@ class Migration229(unittest.TestCase):
         for sql in (UP, DOWN):
             self.assertIn("revoke all on function public.member_signal_list_for(uuid, text) "
                           "from public, anon, authenticated, service_role;", sql)
-            self.assertNotRegex(sql, r"grant\s+execute")
+        # 여는 것은 표지 함수 하나, 서버 열쇠에만
+        self.assertEqual(re.findall(r"grant\s+execute[^;]*;", UP),
+                         ["grant execute on function public.mfds_member_signal_own_ready() to service_role;"])
+        self.assertNotRegex(DOWN, r"grant\s+execute")
+        self.assertIn("drop function if exists public.mfds_member_signal_own_ready();", DOWN)
         self.assertIn("security definer", body(UP))
         self.assertIn("set search_path = public", body(UP))
 
@@ -52,6 +56,33 @@ class Migration229(unittest.TestCase):
         wf = (ROOT / ".github" / "workflows" / "grm-member-signal-sql-check.yml").read_text(encoding="utf-8")
         self.assertIn("tests/sql/member_signal_own_recalls.sql", wf)
         self.assertIn("web/migrations/229_member_signal_own_recalls.sql", wf)
+
+
+class AutoLink(unittest.TestCase):
+    WF = (ROOT / ".github" / "workflows" / "grm-mfds-signal-products.yml").read_text(encoding="utf-8")
+
+    def test_runs_after_intake_only_when_switched_on_and_successful(self) -> None:
+        self.assertIn('workflows: ["GRM API Intake (Daily)"]', self.WF)
+        self.assertIn("vars.GRM_MFDS_SIGNAL_LINK_AUTO == 'true'", self.WF)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", self.WF)
+        self.assertIn("github.event.workflow_run.head_branch == 'main'", self.WF)
+
+    def test_auto_run_reads_intake_record_and_calls_nobody_outside(self) -> None:
+        self.assertIn("-n grm-intake-counts -D intake", self.WF)
+        self.assertIn("--intake-counts intake/intake_counts.json", self.WF)
+        self.assertIn("IN_MAX_LOOKUPS: ${{ github.event_name == 'workflow_run' && '0' || inputs.max_lookups }}", self.WF)
+        self.assertIn("args+=(--auto)", self.WF)
+
+    def test_intake_record_names_the_sources_we_check(self) -> None:
+        import link_mfds_signal_products as tool
+        from grm_common import INTAKE_SOURCE_SPECS
+        prefixes = {s.prefix for s in INTAKE_SOURCE_SPECS}
+        self.assertTrue(set(tool.INTAKE_SOURCES) <= prefixes)
+        counts = (ROOT / "company" / "ops" / "intake_counts.py").read_text(encoding="utf-8")
+        self.assertIn('SCHEMA = "grm-intake-counts/v1"', counts)
+        intake = (ROOT / ".github" / "workflows" / "grm-intake.yml").read_text(encoding="utf-8")
+        self.assertIn("name: grm-intake-counts", intake)
+        self.assertRegex(intake, r"(?m)^name: GRM API Intake \(Daily\)$")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,7 @@ HEAVY = {
     "grm-clause-outcome-refresh.yml": "refresh",
     "grm-fda-citation-firms-refresh.yml": "refresh",
     "grm-cfr-refs-fix.yml": "fix",
+    "grm-mfds-signal-products.yml": "link",
 }
 
 

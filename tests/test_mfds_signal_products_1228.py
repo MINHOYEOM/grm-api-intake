@@ -251,34 +251,87 @@ class ToolTest(unittest.TestCase):
     def run_tool(self, db: FakeDb, **kw: object) -> dict:
         return tool.run(db, lookup=self.lookup, sleep=lambda _s: None, **kw)
 
-    def test_last_ok_only_after_a_whole_clean_apply(self) -> None:
-        # 229 회원 화면의 '식약처 회수·행정처분' 확인 시각 — 끝까지 성공한 --apply 판만 적는다
+    @staticmethod
+    def intake(**over: object) -> dict:
+        rec = {"schema": "grm-intake-counts/v1", "run_id": 7, "created_at": "2026-12-28T18:40:00Z",
+               "run_date_kst": "2026-12-29", "dry_run": False, "active": ["mfds_admin", "mfds_recall", "wl"],
+               "sources": [{"key": "mfds_recall", "fetched": 0, "error": False},
+                           {"key": "mfds_admin", "fetched": 3, "error": False},
+                           {"key": "wl", "fetched": 0, "error": True}]}
+        rec.update(over)
+        return rec
+
+    def main_saves(self, argv: list[str], rep: dict, intake: object = None, present: dict | None = None) -> list:
+        # 229 회원 화면의 '식약처 회수·행정처분' 확인 시각 — 쓰는 줄만 모은다
         saved: list[tuple[str, list[dict]]] = []
+        ran: list[int] = []
 
         class Db:
             def __init__(self, *_a: object) -> None: ...
             def upsert(self, table: str, rows: list[dict]) -> None: saved.append((table, rows))
+            def present(self) -> dict: return present or {"223": True, "229": True}
 
-        ok = {"mode": "apply", "deferred": {}, "lookups_left": 0, "rule_version": "t",
-              "counts": {"signals": {"recall-quality": 3, "recall-quality:no_product": 1, "admin-action": 2}}}
+        def run(*_a: object, **_k: object) -> dict:
+            ran.append(1)
+            return dict(rep)
+
+        files = {"r.json": mock.mock_open()()}
+        if intake is not None:
+            files["c.json"] = mock.mock_open(read_data=__import__("json").dumps(intake))()
+
+        def fake_open(path: str, *_a: object, **_k: object):
+            if path not in files:
+                raise OSError(path)
+            return files[path]
+
         env = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
-        cases = [(["--apply"], ok, 1), ([], dict(ok, mode="dry-run"), 0), (["--apply", "--limit", "5"], ok, 0),
-                 (["--apply"], dict(ok, lookups_left=2), 0), (["--apply"], dict(ok, error="x"), 0)]
-        for argv, rep, want in cases:
-            saved.clear()
-            with mock.patch.dict("os.environ", env), mock.patch.object(tool, "Db", Db), \
-                    mock.patch.object(tool, "run", lambda *_a, rep=rep, **_k: rep), \
-                    mock.patch("builtins.open", mock.mock_open()):
-                tool.main(argv + ["--report", "r.json"])
-            self.assertEqual(len(saved), want, (argv, rep))
         with mock.patch.dict("os.environ", env), mock.patch.object(tool, "Db", Db), \
-                mock.patch.object(tool, "run", lambda *_a, **_k: ok), mock.patch("builtins.open", mock.mock_open()):
-            tool.main(["--apply"])
+                mock.patch.object(tool, "run", run), mock.patch("builtins.open", fake_open):
+            code = tool.main(argv + ["--report", "r.json"] + (["--intake-counts", "c.json"] if intake is not None else []))
+        self.last_ran = bool(ran)
+        self.last_code = code
+        return saved
+
+    OK = {"mode": "apply", "deferred": {}, "lookups_left": 0, "rule_version": "t",
+          "counts": {"signals": {"recall-quality": 3, "recall-quality:no_product": 1, "admin-action": 2}}}
+
+    def test_normal_day_with_no_new_recall_moves_the_time_to_the_intake_read(self) -> None:
+        saved = self.main_saves(["--apply", "--auto"], self.OK, self.intake())
         table, rows = saved[-1]
-        self.assertEqual(table, "mfds_permit_sync_state")
-        self.assertEqual(rows[0]["job"], "signal_link")
-        self.assertEqual(rows[0]["state"]["last_ok"]["signals"], 5)
-        self.assertRegex(rows[0]["state"]["last_ok"]["at"], r"^\d{4}-\d{2}-\d{2}T")
+        self.assertEqual((table, rows[0]["job"]), ("mfds_permit_sync_state", "signal_link"))
+        last = rows[0]["state"]["last_ok"]
+        self.assertEqual(last["at"], "2026-12-28T18:40:00Z")      # 연결 시각이 아니라 수집이 읽은 시각
+        self.assertEqual((last["intake_run"], last["intake_date"], last["signals"]), (7, "2026-12-29", 5))
+
+    def test_failed_or_partial_intake_keeps_the_time(self) -> None:
+        cases = {
+            "수집 기록 없음(수집 실패한 날 — 워크플로가 건너뛰거나 아티팩트가 없다)": None,
+            "회수 원천 하나만 실패": self.intake(sources=[{"key": "mfds_recall", "error": True},
+                                                       {"key": "mfds_admin", "error": False}]),
+            "처분 원천을 읽지 않은 부분 실행": self.intake(active=["mfds_recall"]),
+            "미리보기 수집": self.intake(dry_run=True),
+            "손상된 기록": {"schema": "다른 것"},
+        }
+        for why, rec in cases.items():
+            self.assertEqual(self.main_saves(["--apply", "--auto"], self.OK, rec if rec is not None else None), [], why)
+            self.assertEqual(self.last_code, 0, why)
+        missing_file = self.main_saves(["--apply", "--auto", "--intake-counts", "없는.json"], self.OK)
+        self.assertEqual(missing_file, [])
+
+    def test_only_whole_clean_apply_records(self) -> None:
+        for argv, rep in ((["--auto"], dict(self.OK, mode="dry-run")), (["--apply", "--limit", "5"], self.OK),
+                          (["--apply"], dict(self.OK, lookups_left=2)), (["--apply"], dict(self.OK, error="x"))):
+            self.assertEqual(self.main_saves(argv, rep, self.intake()), [], argv)
+
+    def test_auto_does_nothing_without_223_or_229(self) -> None:
+        for present in ({"223": False, "229": False}, {"223": True, "229": False}):
+            self.assertEqual(self.main_saves(["--apply", "--auto"], self.OK, self.intake(), present), [])
+            self.assertEqual((self.last_ran, self.last_code), (False, 0))
+
+    def test_intake_ok_reasons(self) -> None:
+        self.assertEqual(tool.intake_ok(self.intake()), (True, "ok"))
+        self.assertEqual(tool.intake_ok(None)[0], False)
+        self.assertEqual(tool.intake_ok(self.intake(created_at=None))[0], False)
 
     def test_preview_writes_nothing_and_calls_nothing(self) -> None:
         db = FakeDb()

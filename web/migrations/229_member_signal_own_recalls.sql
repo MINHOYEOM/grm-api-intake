@@ -5,9 +5,10 @@
 --   - 등록 회사 제품에 223 이 이은 회수·처분(match.seqs = 그 제품, match.check_seqs = 같은 업체 제품 후보가 여럿).
 --   - 그 회사가 받은 처분 가운데 회사·적합판정·제형 전체에 미치는 것(scope·forms 를 원문 범위 그대로, 판정하지 않는다).
 --   - sources[].kinds: 그 자료로 확인한 갈래. 재평가 공고 term, 회수·처분 own. 허가 자료는 갈래가 아니다([]).
---     회수·처분의 ok_at 은 link_mfds_signal_products.py 가 끝까지 성공했을 때 적는 sync_state job='signal_link'. 없으면 null.
+--     회수·처분의 ok_at 은 sync_state job='signal_link'. 없으면 null(화면은 '확인하지 못함').
 -- 옮기지 않는 것: 회수 사유·처분 본문(raw_signals 가 정본), 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
--- 되돌리기: rollback/229_member_signal_own_recalls_down.sql(224 함수 본문으로 돌린다).
+-- 회수·처분 ok_at 은 앞선 수집이 식약처 회수·행정처분 원천을 오류 없이 읽은 시각이다(연결 시각이 아니다).
+-- 되돌리기: rollback/229_member_signal_own_recalls_down.sql(224 함수 본문으로 돌리고 표지 함수를 지운다).
 
 create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null)
 returns jsonb
@@ -97,7 +98,7 @@ as $$
                                     where st.job = 'delta')),
       jsonb_build_object('name', '식약처 재평가 공고', 'name_en', 'MFDS re-evaluation notices',
                          'kinds', '["term"]'::jsonb, 'ok_at', null),
-      -- 회수·처분을 제품에 이은 마지막 성공(link_mfds_signal_products.py --apply 가 끝 상태 0 일 때 적는다).
+      -- 앞선 수집이 회수·행정처분 원천을 오류 없이 읽은 시각. 그 뒤 연결까지 끝났을 때만 link_mfds_signal_products.py 가 적는다.
       jsonb_build_object('name', '식약처 회수·행정처분', 'name_en', 'MFDS recalls and administrative actions',
                          'kinds', '["own"]'::jsonb,
                          'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
@@ -139,3 +140,13 @@ as $$
 $$;
 
 revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated, service_role;
+
+-- 자동 연결(grm-mfds-signal-products.yml)이 229 가 운영에 있는지 묻는 표지. 서버 열쇠에만 연다.
+create or replace function public.mfds_member_signal_own_ready()
+returns integer
+language sql
+immutable
+set search_path = public
+as $$ select 229 $$;
+revoke all on function public.mfds_member_signal_own_ready() from public, anon, authenticated;
+grant execute on function public.mfds_member_signal_own_ready() to service_role;

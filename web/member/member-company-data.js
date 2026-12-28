@@ -8,15 +8,20 @@
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
      removeRegistration()
-     listProducts(company)        {total, as_of, rows:[식약처 허가정보 줄]}   total 은 식약처가 밝힌 전체 수
-     getProduct(seq)              식약처 상세 줄
+     listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
+     getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
      listSignals(company)         {sources:[{name, name_en, ok_at}], items:[시그널]}
      getAnswers()                 {"시그널|품목코드": {질문: 값}}
      saveAnswers(signalId, seqs, question, value)
      getReports() / saveReport(signalId, seq, reason)   reason 이 "" 면 취소
-     getNotes() / saveNote(signalId, {status, memo, at})   status 는 ""·doing·done·na
+     getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·doing·done·not_applicable
    removeRegistration 은 답·알림·처리 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
+   허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
+     목록: item_seq item_name item_eng_name entp_name entp_no cancel_name cancel_date item_permit_date change_date
+           etc_otc make_material_flag permit_kind main_ingr_raw main_ingr_eng ingr_raw
+     상세: 위 칸 + material_raw chart storage_method valid_term pack_unit cnsgn_manuf change_history_raw
+     doc_links.ii(첨부문서)는 열리는 것을 확인한 제품에만 넣는다. 식약처 칸에 주소가 있어도 404 인 제품이 있다.
    회원이 넣은 답과 알림은 계정마다 따로 저장한다. 주소창·통계·오류 기록에 이름을 남기지 않는다. */
 (function (root) {
   "use strict";
@@ -72,22 +77,6 @@
       return m ? { what: clean(m[1]), date: m[2] } : null;
     }).filter(Boolean);
   }
-  // 효능·용법·주의사항 문서 → 글자만. 식약처 글을 화면에 HTML 로 넣지 않는다.
-  function parseDoc(xml) {
-    if (!clean(xml) || typeof root.DOMParser !== "function") return [];
-    var d = new root.DOMParser().parseFromString(String(xml), "text/xml"), out = [];
-    if (d.getElementsByTagName("parsererror").length) return [];
-    Array.prototype.forEach.call(d.getElementsByTagName("ARTICLE"), function (a) {
-      var t = clean(a.getAttribute("title"));
-      if (t) out.push({ head: true, text: t });
-      Array.prototype.forEach.call(a.getElementsByTagName("PARAGRAPH"), function (p) {
-        var plain = new root.DOMParser().parseFromString(p.textContent || "", "text/html").body.textContent;
-        if (clean(plain)) out.push({ head: false, text: clean(plain) });
-      });
-    });
-    return out;
-  }
-
   function status(name) {
     var n = clean(name);
     if (n === "정상") return "active";
@@ -97,31 +86,32 @@
   }
 
   function product(r) {
-    var ex = parseIngr(r.INGR_NAME);
+    var ex = parseIngr(r.ingr_raw);
     return {
-      seq: clean(r.ITEM_SEQ), name: clean(r.ITEM_NAME), name_en: clean(r.ITEM_ENG_NAME),
-      entp_no: clean(r.ENTP_NO), entp: clean(r.ENTP_NAME),
-      actives: parseIngr(r.MAIN_ITEM_INGR || r.ITEM_INGR_NAME),
-      actives_en: clean(r.MAIN_INGR_ENG).split("/").map(clean).filter(Boolean),
+      seq: clean(r.item_seq), name: clean(r.item_name), name_en: clean(r.item_eng_name),
+      entp_no: clean(r.entp_no), entp: clean(r.entp_name),
+      actives: parseIngr(r.main_ingr_raw),
+      actives_en: clean(r.main_ingr_eng).split("/").map(clean).filter(Boolean),
       excipients: ex, excipients_known: ex.length > 0,
-      status: status(r.CANCEL_NAME), status_raw: clean(r.CANCEL_NAME), ended: ymd(r.CANCEL_DATE),
-      otc: clean(r.ETC_OTC_CODE || r.SPCLTY_PBLC), reexam_end: reexamEnd(r.REEXAM_DATE)
+      status: status(r.cancel_name), status_raw: clean(r.cancel_name), ended: ymd(r.cancel_date),
+      otc: clean(r.etc_otc), form: clean(r.make_material_flag), permit_kind: clean(r.permit_kind),
+      // 수출용은 따로 온 칸이 없고 제품명 안의 표기로만 안다.
+      exported: /수출용/.test(clean(r.item_name)),
+      permit_date: ymd(r.item_permit_date), change_date: ymd(r.change_date)
     };
-  }
-  function reexamEnd(s) {
-    var all = clean(s).match(/\d{4}-?\d{2}-?\d{2}/g);
-    return all ? ymd(all[all.length - 1]) : "";
   }
   function detail(r) {
     var p = product(r);
-    p.materials = parseMaterial(r.MATERIAL_NAME);
-    p.permit_date = ymd(r.ITEM_PERMIT_DATE);
-    p.change_date = ymd(r.CHANGE_DATE);
-    p.permit_kind = clean(r.PERMIT_KIND_NAME);
-    p.chart = clean(r.CHART); p.storage = clean(r.STORAGE_METHOD); p.valid_term = clean(r.VALID_TERM);
-    p.pack = clean(r.PACK_UNIT); p.contract = clean(r.CNSGN_MANUF); p.atc = clean(r.ATC_CODE);
-    p.history = parseHistory(r.GBN_NAME);
-    p.docs = { effect: parseDoc(r.EE_DOC_DATA), dose: parseDoc(r.UD_DOC_DATA), caution: parseDoc(r.NB_DOC_DATA) };
+    p.materials = parseMaterial(r.material_raw);
+    p.chart = clean(r.chart); p.storage = clean(r.storage_method); p.valid_term = clean(r.valid_term);
+    p.pack = clean(r.pack_unit); p.contract = clean(r.cnsgn_manuf);
+    p.history = parseHistory(r.change_history_raw);
+    // 원문은 식약처 PDF 로만 잇는다. 다른 주소가 섞여 오면 버린다.
+    p.docs = {};
+    ["ee", "ud", "nb", "ii"].forEach(function (k) {
+      var u = clean((r.doc_links || {})[k]);
+      if (/^https:\/\/nedrug\.mfds\.go\.kr\//.test(u)) p.docs[k] = u;
+    });
     p.url = /^\d+$/.test(p.seq) ? "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=" + p.seq : "";
     return p;
   }
@@ -131,7 +121,6 @@
   function judge(sig, p, ans) {
     var m = sig.match || {}, hit = null, field = "";
     if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, status: "yes", field: "product", text: p.name, own: true, asks: [], given: [] };
-    if (m.reexam) return p.reexam_end ? { seq: p.seq, status: "yes", field: "reexam", text: p.reexam_end, date: p.reexam_end, asks: [], given: [] } : null;
     [["active", p.actives, m.actives], ["excipient", p.excipients, m.excipients]].forEach(function (x) {
       if (hit || !x[2]) return;
       var names = x[2].map(function (n) { return ingrKey(n.name || n); });
@@ -179,8 +168,7 @@
     Object.keys(sig).forEach(function (k) { v[k] = sig[k]; });
     v.note = note || {}; v.blank = blank; v.hits = hits; v.ended = ended; v.count = n;
     v.own = live.concat(ended).some(function (h) { return h.own; });
-    v.due = sig.due || (sig.match && sig.match.reexam
-      ? live.map(function (h) { return h.date; }).filter(Boolean).sort()[0] || "" : "");
+    v.due = sig.due || "";
     return v;
   }
 

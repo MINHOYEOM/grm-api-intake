@@ -50,12 +50,16 @@
   function cname(c) { return (EN && c.name_en ? c.name_en : c.name).replace(/\s*(\(주\)|주식회사)\s*/g, " ").trim(); }
   function tx(o, k) { return (EN && o[k + "_en"]) || o[k] || ""; }
   var STATUS = { active: T("정상", "Active"), expired: T("유효기간 만료", "Expired"), withdrawn: T("취하·취소", "Withdrawn") };
+  // 식약처가 정한 몇 가지 말만 영문으로 옮기고, 모르는 말은 원문 그대로 둔다.
+  var WORD = { "전문의약품": "Prescription", "일반의약품": "OTC", "완제의약품": "Finished product", "원료의약품": "Drug substance", "허가": "Approved", "신고": "Notified" };
+  function word(s) { return EN ? WORD[s] || s : s; }
+  function kinds(p) { return [word(p.otc), word(p.form), word(p.permit_kind), p.exported ? T("수출용", "For export") : ""].filter(Boolean); }
   function pstatus(p) { return STATUS[p.status] || p.status_raw || T("상태 확인 필요", "Status to confirm"); }
   var VERDICT = { yes: T("해당", "Applies"), ask: T("확인 필요", "To confirm"), no: T("해당 아님", "Does not apply") };
   function verdict(s) { return el("span", { "class": "mc-v mc-v-" + s }, VERDICT[s]); }
   function basis(h) {
     var lab = { active: T("허가 주성분: ", "Active ingredient on permit: "), excipient: T("허가 첨가제: ", "Excipient on permit: "),
-      reexam: T("재심사 기간 종료일: ", "Re-examination ends: "), product: T("품목기준코드 일치: ", "Item code match: ") }[h.field] || "";
+      product: T("품목기준코드 일치: ", "Item code match: ") }[h.field] || "";
     return ko("span", "mc-sub", lab + (h.field === "product" ? h.seq : h.text));
   }
 
@@ -258,7 +262,7 @@
   }
 
   // ── 시그널 첫 화면 ────────────────────────────────────────
-  function closed(g) { return g.note.status === "done" || g.note.status === "na"; }
+  function closed(g) { return g.note.status === "done" || g.note.status === "not_applicable"; }
   function groups(s) {
     var g = { first: [], fresh: [], due: [], past: [], closed: [] };
     s.signals.forEach(function (x) {
@@ -338,7 +342,7 @@
   function rows(list, due) {
     return el("ul", { "class": "mc-rows" }, list.map(function (g) {
       return el("li", null, el("div", { "class": "mc-d" }, due ? [g.due, el("small", null, dday(g.due))] : g.published || g.due),
-        el("div", null, link("mc-p", "signal", g.id, tx(g, "title")), el("span", { "class": "mc-sub" }, due ? tx(g, "due_label") : tx(g, "src")), g.note.status ? el("span", { "class": "mc-sub" }, NOTE[g.note.status]) : null), whom(g));
+        el("div", null, link("mc-p", "signal", g.id, tx(g, "title")), el("span", { "class": "mc-sub" }, due ? tx(g, "due_label") : tx(g, "src")), g.note.status && g.note.status !== "open" ? el("span", { "class": "mc-sub" }, NOTE[g.note.status]) : null), whom(g));
     }));
   }
 
@@ -373,7 +377,7 @@
   }
 
   // ── 시그널 한 건 ──────────────────────────────────────────
-  var NOTE = { "": T("확인 전", "Not started"), doing: T("진행 중", "In progress"), done: T("완료", "Done"), na: T("해당 없음", "Not applicable") };
+  var NOTE = { open: T("확인 전", "Not started"), doing: T("진행 중", "In progress"), done: T("완료", "Done"), not_applicable: T("해당 없음", "Not applicable") };
   function crumb(v, label) { return el("p", { "class": "mc-crumb" }, link("", v, null, label)); }
   function signal(id) {
     if (!state) return;
@@ -412,7 +416,7 @@
   function noteForm(g) {
     var f = el("form", { "class": "mc-rail" }), msg = el("p", { "class": "mc-err", role: "alert" });
     add(f, el("fieldset", null, el("legend", null, T("처리 상태", "Status")), Object.keys(NOTE).map(function (k) {
-      return el("label", null, el("input", { type: "radio", name: "mc-st", value: k, checked: (g.note.status || "") === k, "data-k": "st|" + k }), NOTE[k]);
+      return el("label", null, el("input", { type: "radio", name: "mc-st", value: k, checked: (g.note.status || "open") === k, "data-k": "st|" + k }), NOTE[k]);
     })));
     var memo = el("textarea", { id: "mc-memo", rows: "3", maxlength: "2000" }); memo.value = g.note.memo || "";
     var b = el("button", { type: "submit", "class": "mc-btn mc-pri mc-wide", "data-k": "st|save" }, T("기록 저장", "Save"));
@@ -420,7 +424,7 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault(); b.disabled = true; msg.textContent = "";
       var r = f.querySelector("input:checked");
-      D.note(state, g.id, { status: r ? r.value : "", memo: memo.value.trim(), at: today() }).then(function () { live.textContent = T("저장했습니다", "Saved"); if (here().v === "signal") { keep = "st|save"; signal(g.id); } },
+      D.note(state, g.id, { status: r ? r.value : "open", memo: memo.value.trim(), at: today() }).then(function () { live.textContent = T("저장했습니다", "Saved"); if (here().v === "signal") { keep = "st|save"; signal(g.id); } },
         function () { b.disabled = false; msg.textContent = T("저장하지 못했습니다", "Could not save"); });
     });
     return f;
@@ -432,8 +436,10 @@
     return p.hay || (p.hay = [p.name, p.name_en, p.seq].concat(p.actives_en, p.actives.map(function (i) { return i.name; }), p.excipients.map(function (i) { return i.name; })).map(key).join("\n"));
   }
   function products() {
-    var all = state.products, count = { active: 0, ended: 0 }, ex = {};
-    all.forEach(function (p) { count[p.status === "active" ? "active" : "ended"]++; p.excipients.forEach(function (i) { ex[i.name] = (ex[i.name] || 0) + 1; }); });
+    var all = state.products, count = { active: 0, expired: 0, withdrawn: 0, unknown: 0 }, ex = {};
+    all.forEach(function (p) { count[p.status]++; p.excipients.forEach(function (i) { ex[i.name] = (ex[i.name] || 0) + 1; }); });
+    var lab = [T("제품", "Product"), T("주성분", "Active ingredient"), T("허가", "Permit"), T("시그널", "Signals")];
+    var heads = el("div", { "class": "mc-lh", "aria-hidden": "true" }, lab.map(function (t) { return el("span", null, t); }));
     var body = el("ul", { "class": "mc-list" }), foot = el("div", { "class": "mc-page" }), res = el("p", { "class": "mc-sub mc-res" });
     function sigs(p) { return state.bySeq[p.seq] || []; }
     var RANK = { ask: 0, yes: 1, no: 2 };
@@ -441,7 +447,7 @@
     function draw(focusAt) {
       var words = filter.q.split(/\s+/).map(key).filter(Boolean);
       var list = all.filter(function (p) {
-        if (filter.st && (p.status === "active") !== (filter.st === "active")) return false;
+        if (filter.st && p.status !== filter.st) return false;
         if (filter.ex === "-" ? p.excipients_known : filter.ex && !p.excipients.some(function (i) { return i.name === filter.ex; })) return false;
         return words.every(function (w) { return hay(p).indexOf(w) >= 0; });
       });
@@ -451,8 +457,11 @@
       live.textContent = list.length ? res.textContent : T("찾은 제품 없음", "No products found");
       if (!list.length) add(body, el("li", { "class": "mc-empty" }, live.textContent));
       list.slice(0, filter.n).forEach(function (p) {
-        add(body, el("li", null, el("div", null, link("mc-p", "product", p.seq, pname(p), "p|" + p.seq), p.status === "active" ? null : el("span", { "class": "mc-sub" }, pstatus(p) + (p.ended ? " " + p.ended : ""))),
+        add(body, el("li", null, el("div", null, link("mc-p", "product", p.seq, pname(p), "p|" + p.seq), EN && p.name_en ? ko("span", "mc-sub", p.name) : null, el("span", { "class": "mc-sub mc-num" }, p.seq), p.status === "active" ? null : el("span", { "class": "mc-sub" }, pstatus(p) + (p.ended ? " " + p.ended : ""))),
           ko("div", "", EN && p.actives_en.length ? p.actives_en.join(", ") : p.actives.map(function (i) { return i.name; }).join(", ") || T("주성분 확인 필요", "Active ingredient to confirm")),
+          el("div", { "class": "mc-pm" }, ko("span", "", kinds(p).join(" · ")),
+            p.permit_date ? el("span", { "class": "mc-sub" }, T("허가 ", "Permitted ") + p.permit_date) : null,
+            p.change_date ? el("span", { "class": "mc-sub" }, T("변경 ", "Changed ") + p.change_date) : null),
           el("div", null, sigs(p).map(function (x) { return el("div", { "class": "mc-s" }, verdict(x.hit.status), el("span", null, tx(x.sig, "title"))); }))));
       });
       if (list.length > filter.n) add(foot, [el("span", null, N(filter.n) + " / " + N(list.length)), button("mc-btn", T(Math.min(PAGE, list.length - filter.n) + "개 더 보기", "Show " + Math.min(PAGE, list.length - filter.n) + " more"), function () { var at = filter.n; filter.n += PAGE; draw(at); })]);
@@ -469,8 +478,9 @@
     var names = Object.keys(ex).sort(function (a, b) { return ex[b] - ex[a] || a.localeCompare(b, "ko"); });
     put([head(), el("div", { "class": "mc-filter" }, q,
       sel("ex", T("첨가제", "Excipient"), [["", T("첨가제 전체", "All excipients")]].concat(state.blank ? [["-", T("첨가제 표기 없음", "No excipients listed")]] : [], names.map(function (n) { return [n, n + " (" + N(ex[n]) + ")"]; }))),
-      sel("st", T("상태", "Status"), [["active", T("정상 ", "Active ") + N(count.active)], ["ended", T("만료·취하 ", "Expired or withdrawn ") + N(count.ended)], ["", T("모든 상태 ", "All statuses ") + N(all.length)]]),
-      sel("sort", T("정렬", "Sort"), [["signal", T("시그널 먼저", "Signals first")], ["name", T("이름순", "By name")]])), res, body, foot]);
+      sel("st", T("상태", "Status"), [["active", T("정상 ", "Active ") + N(count.active)], ["expired", T("유효기간 만료 ", "Expired ") + N(count.expired)], ["withdrawn", T("취하·취소 ", "Withdrawn ") + N(count.withdrawn)]]
+        .concat(count.unknown ? [["unknown", T("상태 확인 필요 ", "Status to confirm ") + N(count.unknown)]] : [], [["", T("모든 상태 ", "All statuses ") + N(all.length)]])),
+      sel("sort", T("정렬", "Sort"), [["signal", T("시그널 먼저", "Signals first")], ["name", T("이름순", "By name")]])), res, heads, body, foot]);
     draw();
   }
 
@@ -485,25 +495,28 @@
         return el("div", { "class": "mc-on" }, el("div", null, link("mc-p", "signal", x.sig.id, tx(x.sig, "title")), el("span", { "class": "mc-sub" }, tx(x.sig, "src") + (x.sig.published ? ", " + x.sig.published : "")), basis(x.hit)),
           p.status === "active" ? answer(x.sig, x.hit) : null);
       }
-      function docs(label, list) {
-        return el("details", { "class": "mc-fold" }, el("summary", null, label), list.length ? el("div", { lang: EN ? "ko" : null }, list.map(function (d) { return el("p", { "class": d.head ? "mc-dh" : null }, d.text); }))
-          : el("p", { "class": "mc-sub" }, T("식약처 원문에서 확인", "See the MFDS page")));
-      }
+      var mats = p.materials.length ? p.materials : p.actives;
+      var docs = [["ee", T("효능·효과", "Indications")], ["ud", T("용법·용량", "Dosage")], ["nb", T("사용상의 주의사항", "Precautions")], ["ii", T("첨부문서", "Package insert")]].filter(function (d) { return p.docs[d[0]]; });
+      function hist(list) { return el("ul", { "class": "mc-hist" }, list.map(function (x) { return el("li", null, el("time", { datetime: x.date }, x.date), ko("span", "", x.what)); })); }
       var ex = p.excipients.map(function (i) { return { i: i, m: mark("excipient", i.name) }; });
       ex.sort(function (a, b) { return (b.m.length ? 1 : 0) - (a.m.length ? 1 : 0); });
       put([crumb("products", TABS[1][1]), el("header", { "class": "mc-top" }, el("div", null, ko("h1", "", pname(p)),
-        el("p", { "class": "mc-meta" }, EN && p.name_en ? ko("span", "", p.name) : null, ko("span", "", p.otc), el("span", null, pstatus(p) + (p.ended ? " " + p.ended : "")))),
+        el("p", { "class": "mc-meta" }, EN && p.name_en ? ko("span", "", p.name) : null, kinds(p).map(function (k) { return ko("span", "", k); }), el("span", null, pstatus(p) + (p.ended ? " " + p.ended : "")))),
         p.url ? el("a", { "class": "mc-btn", href: p.url, target: "_blank", rel: "noopener noreferrer" }, T("식약처 원문 보기", "View on MFDS")) : null),
         el("div", { "class": "mc-split" }, el("div", null,
           hits.length ? el("section", null, el("h2", null, T("시그널 " + N(hits.length) + "개", cnt(hits.length, "signal"))), hits.map(sigline)) : null,
-          el("section", null, el("h2", null, T("주성분", "Active ingredients")), facts((p.materials.length ? p.materials : p.actives).map(function (m) { return [m.name, [m.amount, m.per && T(m.per + " 중", "per " + m.per), m.spec].filter(Boolean).join(", ") || "–"]; }))),
+          el("section", null, el("h2", null, T("주성분", "Active ingredients")), el("table", { "class": "mc-tb" }, el("thead", null, el("tr", null, [T("성분", "Ingredient"), T("분량", "Amount"), T("규격", "Standard")].map(function (t) { return el("th", { scope: "col" }, t); }))),
+            el("tbody", null, mats.map(function (m) { return el("tr", null, el("th", { scope: "row", lang: EN ? "ko" : null }, m.name), ko("td", "", [m.per && m.per + " 중", m.amount].filter(Boolean).join(" ") || "–"), ko("td", "", m.spec || "–")); })))),
           el("section", null, el("h2", null, p.excipients_known ? T("첨가제 " + N(ex.length) + "개", cnt(ex.length, "excipient")) : T("첨가제", "Excipients")),
-            p.excipients_known ? el("ul", { "class": "mc-ex" }, ex.map(function (x) { return el("li", null, ko("b", "", x.i.name), x.m.length ? el("span", { "class": "mc-sub" }, T("시그널 " + x.m.length, cnt(x.m.length, "signal"))) : null); }))
+            p.excipients_known ? el("ul", { "class": "mc-ex" }, ex.map(function (x) { return el("li", null, el("div", null, ko("b", "", x.i.name), x.i.codes.length ? el("small", null, x.i.codes.join(", ")) : null), x.m.length ? el("span", { "class": "mc-sub" }, T("시그널 " + x.m.length, cnt(x.m.length, "signal"))) : null); }))
               : el("p", null, verdict("ask"), el("span", { "class": "mc-sub" }, T("허가 자료에 첨가제 표기 없음", "No excipients listed on the permit")))),
-          el("section", null, el("h2", null, T("효능과 용법", "Use and dosage")), docs(T("효능·효과", "Indications"), p.docs.effect), docs(T("용법·용량", "Dosage"), p.docs.dose), docs(T("사용상의 주의사항", "Precautions"), p.docs.caution))),
-          el("aside", null, el("h2", null, T("허가사항", "Permit")), facts([[T("업체", "Company"), p.entp], [T("품목기준코드", "Item code"), p.seq], [T("허가일", "Permitted"), p.permit_date], [T("변경일", "Last changed"), p.change_date], [T("재심사 종료일", "Re-examination ends"), p.reexam_end],
-            [T("성상", "Appearance"), p.chart], [T("저장방법", "Storage"), p.storage], [T("사용기간", "Shelf life"), p.valid_term], [T("포장단위", "Pack"), p.pack], [T("위탁제조업체", "Contract manufacturer"), p.contract]]),
-            p.history.length ? el("details", { "class": "mc-fold" }, el("summary", null, T("변경 이력 " + N(p.history.length) + "건", cnt(p.history.length, "change"))), el("ul", { "class": "mc-hist" }, p.history.map(function (x) { return el("li", null, el("time", null, x.date), ko("span", "", x.what)); }))) : null))]);
+          p.history.length ? el("section", null, el("h2", null, T("변경 이력", "Change history")), hist(p.history.slice(0, 5)),
+            p.history.length > 5 ? el("details", { "class": "mc-fold" }, el("summary", null, T("이전 " + N(p.history.length - 5) + "건", N(p.history.length - 5) + " earlier")), hist(p.history.slice(5))) : null) : null),
+          el("aside", null, el("h2", null, T("허가사항", "Permit")), facts([[T("업체", "Company"), p.entp], [T("품목기준코드", "Item code"), p.seq], [T("허가일", "Permitted"), p.permit_date], [T("변경일", "Last changed"), p.change_date],
+            [T("성상", "Appearance"), p.chart], [T("저장방법", "Storage"), p.storage], [T("유효기간", "Shelf life"), p.valid_term], [T("포장단위", "Pack"), p.pack], [T("위탁제조업체", "Contract manufacturer"), p.contract]]),
+            docs.length ? [el("h2", null, T("식약처 원문", "MFDS documents")), el("ul", { "class": "mc-docs" }, docs.map(function (d) {
+              return el("li", null, el("span", null, d[1]), el("a", { "class": "mc-lnk", href: p.docs[d[0]], target: "_blank", rel: "noopener noreferrer", "aria-label": d[1] + " PDF" }, T("PDF 보기", "PDF")));
+            }))] : null))]);
       settle(moved, view);
     }).catch(function () { if (mine === turn) failed(function () { show(); }); });
   }

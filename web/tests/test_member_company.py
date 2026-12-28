@@ -98,7 +98,11 @@ class SourceTextTest(unittest.TestCase):
             self.assertNotIn("우리 " + "회사", p.read_text(encoding="utf-8"), p.name)
 
     def test_no_business_registration_number(self):
-        self.assertNotIn("BIZRNO", UI + DATA + SAMPLE)
+        self.assertNotIn("bizrno", (UI + DATA + SAMPLE).lower())
+
+    def test_reexamination_has_no_place(self):
+        # 표본에서 모두 빈 칸이라 자리를 만들지 않는다.
+        self.assertIsNone(re.search("reexam|재심사", UI + DATA + SAMPLE, re.I))
 
     def test_no_html_injection_or_logging(self):
         for word in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "console."):
@@ -144,10 +148,10 @@ globalThis.location = {hostname: HOST, search: ''};
   out.dex = ib.filter(n => n.includes('덱시'));
   const c0 = g('ibuprofen').count.yes;
   await D.report(s, 'ibuprofen', g('ibuprofen').hits[0].seq, 'wrong'); out.reported = c0 - g('ibuprofen').count.yes;
-  out.own = g('recall-own').own; out.due = g('reexam').due;
+  out.own = g('recall-own').own; out.due = g('carbomer').due;
   out.ended = s.signals.flatMap(x => x.hits).filter(h => h.product.status !== 'active').length;
   const real = GRM_MEMBER_SAMPLE.db.filter(c => c.info.id[0] === 'a').flatMap(c => c.rows).map(P.detail);
-  out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, permit: p.permit_date, st: p.status, chg: p.change_date}));
+  out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, docs: Object.keys(P.detail({...GRM_MEMBER_SAMPLE.db.flatMap(c => c.rows).find(r => r.item_seq === p.seq), doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE', ud: 'javascript:alert(1)', nb: 'https://example.com/a'}}).docs), exp: p.exported, form: p.form, kind: p.permit_kind, chart: p.chart, contract: p.contract, permit: p.permit_date, st: p.status, chg: p.change_date}));
   out.partial = await D.load(GRM_MEMBER_SAMPLE.db[3].info).then(x => [x.products.length, x.total]);
   out.empty = await D.load(GRM_MEMBER_SAMPLE.db[2].info).then(x => [x.products.length, x.signals.length]);
   out.status = ['정상', '유효기간만료', '취하', '허가취소', '', '새로운상태'].map(P.status);
@@ -210,7 +214,7 @@ class DataTest(unittest.TestCase):
         self.assertEqual(self.o["ended"], 0)
         self.assertEqual(self.o["reported"], 1)
         self.assertTrue(self.o["own"])
-        self.assertEqual(self.o["due"], "2027-03-14")
+        self.assertEqual(self.o["due"], "2026-08-01")
 
     def test_real_permit_rows_parse(self):
         syrup, oint, mgo, cap = self.o["real"]
@@ -223,6 +227,10 @@ class DataTest(unittest.TestCase):
         self.assertEqual(len(cap["ex"]), len(set(cap["ex"])))
         self.assertEqual(cap["codes"][cap["ex"].index("스테아르산마그네슘")], 2)
         self.assertEqual(mgo["st"], "active")
+        self.assertEqual([p["exp"] for p in self.o["real"]], [True, False, False, True])
+        self.assertEqual((syrup["form"], syrup["kind"], oint["kind"]), ("완제의약품", "허가", "신고"))
+        self.assertEqual((mgo["chart"], mgo["contract"], oint["contract"]), ("백색의 원형정제", "", "시믹씨엠오코리아주식회사"))
+        self.assertEqual(syrup["docs"], ["ee"])                    # 식약처 주소가 아닌 것은 버린다
 
     def test_gaps_are_visible(self):
         self.assertEqual(self.o["partial"], [2, 342])

@@ -155,7 +155,7 @@ select '300090000', '열두 성분', '가', '가', array_agg('M1' || lpad((n * 1
 insert into public.mfds_signal_scope (raw_signal_id, source_kind, scopes, input_sha, rule_version)
 select 'big' || n, 'admin-action', array['items'], repeat('b', 64), 'v1' from generate_series(1, 3000) n;
 insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role)
-select 'big' || n, 1, (300000000 + 1 + (n * 6) % 20000)::text, 'code', 'holder' from generate_series(1, 3000) n;
+select 'big' || n, 1, (300000000 + 1 + (n * 7) % 20000)::text, 'code', 'holder' from generate_series(1, 3000) n;
 analyze public.mfds_permit_item;
 analyze public.mfds_ingredient_key;
 analyze public.mfds_signal_product;

@@ -1,10 +1,10 @@
-"""221 회원 자료(회사·제품·원료·메모) — 화면과 작업이 지켜야 할 선. 실제 접근 시험은 tests/sql/member_items.sql."""
+"""221 회원 자료(회사·제품·원료·메모·답) — 화면과 작업이 지켜야 할 선. 실제 접근 시험은 tests/sql/member_items.sql."""
 import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLES = r"member_(?:item|note)"
+TABLES = r"member_(?:item|note|answer)"
 
 
 def _files(*globs):

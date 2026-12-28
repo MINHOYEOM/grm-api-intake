@@ -118,7 +118,8 @@ def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str
        open·waiting_notice·overdue 에는 missed(지났는데 내지 않은 단계 key 목록)를 함께 준다.
     6. 'exclusion' == 'requested'(제외 신청)는 상태를 바꾸지 않고 exclusion 칸만 더한다. 결과가 나오기 전이라 기한은 그대로다.
     갈래를 바꾸면 새 갈래의 단계 key 로만 제출 표시를 본다(key 는 갈래마다 다르다). 공고 날짜가 바뀌어도 key 는 그대로다.
-    되돌리면 그 답(submitted_<key>)이 지워지고 다시 계산된다. 'yes' 가 아닌 값은 내지 않은 것으로 본다.
+    되돌리면 그 답(submitted_<key>)이 지워지고 다시 계산된다. 'yes' 가 아닌 값은 내지 않은 것으로 본다
+    (준비 중 = 'preparing' 은 회원이 고른 값으로 저장되지만 기한 상태는 답 없음과 같다).
     날짜는 ISO 문자열(YYYY-MM-DD)이라 글자 비교로 앞뒤를 정한다. 그날 당일은 아직 지나지 않은 것으로 본다.
     """
     del item_seq  # 상태는 답으로만 정한다(대상 여부는 match·target 답이 정함)

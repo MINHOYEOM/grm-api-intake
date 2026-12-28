@@ -2733,6 +2733,101 @@
    }
   },
   {
+   "name": "527 준비 중 — 저장되지만 답 없음과 같은 기한",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16397",
+    "kind_code": "reevaluation",
+    "kind": "의약품동등성 재평가",
+    "kind_en": "Equivalence re-evaluation",
+    "src": "식약처 공고 제2026-527호",
+    "src_en": "MFDS Notice 2026-527",
+    "title": "2027년도 의약품동등성 재평가 실시 공고",
+    "title_en": "2027 drug equivalence re-evaluation",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-30",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397",
+    "ref": false,
+    "stages": [
+     {
+      "key": "application",
+      "due": "2027-03-31",
+      "label": "신청서·생물학적동등성시험계획서",
+      "label_en": "Application and bioequivalence study protocol",
+      "track": "bioequivalence"
+     },
+     {
+      "key": "done_report",
+      "due": "2027-03-31",
+      "label": "결과보고서(시험을 이미 마친 업체)",
+      "label_en": "Study report where testing is already complete",
+      "track": "done"
+     },
+     {
+      "key": "in_vitro",
+      "due": "2027-06-30",
+      "label": "신청서·생체외시험 결과보고서",
+      "label_en": "Application and in vitro study report",
+      "track": "in_vitro"
+     },
+     {
+      "key": "bioequivalence",
+      "due": "2027-12-31",
+      "label": "생물학적동등성시험 결과보고서",
+      "label_en": "Bioequivalence study report",
+      "track": "bioequivalence"
+     }
+    ],
+    "asks": [
+     {
+      "id": "track",
+      "label": "시험 종류",
+      "label_en": "Study type",
+      "need": "시험 종류 확인 필요",
+      "need_en": "Confirm the study type",
+      "options": [
+       {
+        "v": "bioequivalence",
+        "ko": "생물학적동등성시험",
+        "en": "Bioequivalence study",
+        "track": "bioequivalence"
+       },
+       {
+        "v": "in_vitro",
+        "ko": "생체외시험",
+        "en": "In vitro study",
+        "track": "in_vitro"
+       },
+       {
+        "v": "done",
+        "ko": "시험을 이미 마침",
+        "en": "Testing already completed",
+        "track": "done"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "seqs": [
+      "198500227"
+     ]
+    }
+   },
+   "item_seq": "198500227",
+   "answers": {
+    "track": "bioequivalence",
+    "submitted_application": "preparing"
+   },
+   "today": "2027-04-01",
+   "expect": {
+    "state": "open",
+    "due": "2027-12-31",
+    "missed": [
+     "application"
+    ]
+   }
+  },
+  {
    "name": "527 제외 신청 — 기한은 그대로",
    "signal": {
     "id": "mfds-notice:ntc0004:16397",

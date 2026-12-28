@@ -266,6 +266,14 @@ class Signals(unittest.TestCase):
         st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2026-12-28")
         self.assertEqual((st["due"], st["missed"]), ("2026-12-31", ["application"]))
 
+    def test_preparing_is_stored_but_changes_nothing(self):
+        # 준비 중(submitted_<key>='preparing')은 회원이 고른 값으로 남지만 기한 상태·남은 날은 답 없음과 같다
+        seq, sig = self._sig527()
+        base = {"track": "bioequivalence"}
+        for today in ("2027-03-01", "2027-04-01"):
+            self.assertEqual(rv.item_deadline_state(sig, seq, dict(base, submitted_application="preparing"), today),
+                             rv.item_deadline_state(sig, seq, base, today))
+
     def test_exclusion_request_keeps_the_deadline(self):
         seq, sig = self._sig527()
         st = rv.item_deadline_state(sig, seq, {"track": "in_vitro", "exclusion": "requested"}, "2027-04-01")

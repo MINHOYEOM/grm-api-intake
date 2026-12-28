@@ -144,7 +144,7 @@ jobs:
           set -uo pipefail
           docker rm -f -v "$CONTAINER" > /dev/null 2>&1 || true
           rm -rf "$RUNNER_TEMP/drill" work
-          if docker ps -a --format '{{.Names}}' | grep -qx "$CONTAINER" || [ -e "$RUNNER_TEMP/drill" ] || [ -e work ]; then
+          if [ -n "$(docker ps -aq --filter "name=^${CONTAINER}$")" ] || [ -e "$RUNNER_TEMP/drill" ] || [ -e work ]; then
             echo "::error::임시 데이터베이스나 평문이 남아 있습니다"; exit 1
           fi
           echo "- 임시 데이터베이스와 평문을 지웠습니다" >> "$GITHUB_STEP_SUMMARY"

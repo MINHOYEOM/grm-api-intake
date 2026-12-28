@@ -165,6 +165,7 @@ def write(folder: Path, schema: str, rows: str, counts: dict) -> None:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     failed = []
 
     def check(name: str, good: bool, out: str, extra: tuple[str, ...] = ()) -> None:

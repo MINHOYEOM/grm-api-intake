@@ -4,8 +4,13 @@ from __future__ import annotations
 
 import datetime as dt
 import io
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import textwrap
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -55,6 +60,22 @@ class WiringTest(unittest.TestCase):
         self.assertIn("if: always()", last)
         for piece in ('docker rm -f -v "$CONTAINER"', 'rm -rf "$RUNNER_TEMP/drill" work', "docker ps -a", "exit 1"):
             self.assertIn(piece, last)
+
+    @unittest.skipUnless(shutil.which("bash"), "bash 필요")
+    def test_cleanup_really_deletes_and_reports_leftovers(self):
+        script = textwrap.dedent(steps(DRILL)["Destroy database and plaintext"].split("run: |\n", 1)[1])
+        # (docker ps 가 내는 것, rm 을 막는가) -> 종료 코드
+        for left, blocked, want in (("", False, 0), ("abc123", False, 1), ("", True, 1)):
+            with self.subTest(left=left, blocked=blocked), tempfile.TemporaryDirectory() as td:
+                for folder in ("drill", "work"):
+                    (Path(td) / folder).mkdir()
+                    (Path(td) / folder / "data.sql").write_text("x", encoding="utf-8")
+                head = f'docker() {{ if [ "$1" = ps ]; then printf "%s" "{left}"; fi; }}\n' + ("rm() { :; }\n" if blocked else "")
+                r = subprocess.run([shutil.which("bash"), "-c", head + script], cwd=td, capture_output=True, timeout=60,
+                                   env={**os.environ, "RUNNER_TEMP": ".", "CONTAINER": "c", "GITHUB_STEP_SUMMARY": "s.md"})
+                self.assertEqual(r.returncode, want, r.stderr.decode("utf-8", "replace"))
+                self.assertEqual((Path(td) / "drill").exists(), blocked)
+                self.assertEqual((Path(td) / "s.md").exists(), want == 0)
 
     def test_fresh_dump_uses_the_backup_commands(self):
         dump = lambda t: re.findall(r"(?m)^\s+(supabase db dump --linked .+)$", t)  # noqa: E731

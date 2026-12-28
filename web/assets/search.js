@@ -1565,7 +1565,7 @@
       if (n > best.n || (n === best.n && gap < best.gap)) best = { n: n, s: m.s, gap: gap };
     });
     if (best.n && best.s > 60) {
-      var back = text.slice(0, best.s), cut = Math.max(back.lastIndexOf(". "), back.lastIndexOf("; "), back.lastIndexOf("다. "));
+      var back = text.slice(0, best.s), cut = Math.max(back.lastIndexOf(". "), back.lastIndexOf("; "), back.lastIndexOf("다. ")); /* i18n-ignore */
       from = best.s - cut <= 110 && cut >= 0 ? cut + 2 : back.lastIndexOf(" ", best.s - 40) + 1;
       if (from < 2) from = 0;
     }

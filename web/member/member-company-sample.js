@@ -157,7 +157,7 @@
         { after: true, head: [{ text: "제형", text_en: "Dosage form" }, { text: "비슷한 양으로 교체", text_en: "Similar amount" }, { text: "그 밖의 변경", text_en: "Other changes" }, { text: "시험 자료", text_en: "Data" }], rows: [
           [{ text: "겔제", text_en: "Topical gel" }, { text: "CBE-30" }, { text: "PAS" }, { text: "체외방출시험(IVRT)", text_en: "In vitro release test (IVRT)" }],
           [{ text: "경구 현탁제", text_en: "Oral suspension" }, { text: "CBE-30", sub: "같은 양일 때", sub_en: "Same amount only" }, { text: "PAS" }, { text: "가속 안정성 3개월 1배치, 장기 안정성 1배치", text_en: "Accelerated stability, 3 months, 1 batch; long-term stability, 1 batch" }]] }],
-      steps_for: "미국 허가 제품의 조치", steps_for_en: "For products approved in the US",
+      steps_for: "FDA 지침, 미국에 파는 제품이 있을 때", steps_for_en: "FDA guidance, if you market products in the US",
       steps: [{ text: "벤젠 없이 제조한 등급으로 대체", text_en: "Replace with a grade made without benzene", sub: "화학 조성과 물리적 특성이 비슷한 등급", sub_en: "Similar chemical composition and physical properties" },
         { text: "벤젠 2 ppm 초과 배치는 출하하지 않기", text_en: "Do not release batches above 2 ppm benzene", sub: "유통 중인 배치는 FDA와 자발적 회수 협의", sub_en: "Discuss a voluntary recall with FDA for batches on the market" }],
       refs: [{ kr: true, org: "식약처 행정처분, 의약외품", org_en: "MFDS action, quasi-drug", text: "손소독 겔의 에탄올·카보머 원료시험 일부 미실시, 품목 제조업무정지 3개월", text_en: "Hand sanitizer gel: ethanol and carbomer raw material tests partly skipped, three-month suspension of the product", date: "2026-05-04", note: "식약처 공개 종료 2026-11-17", note_en: "MFDS posting ended 2026-11-17" },

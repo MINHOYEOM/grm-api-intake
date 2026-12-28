@@ -234,7 +234,7 @@ class FirmHistoryRenderTest(unittest.TestCase):
         top = self.items(res)
         self.assertIn("fp-doc-row", [c for c, _ in top])
         self.assertIn("2024", [o for c, o in top if c == "fh-year"])
-        self.assertIn("MFDS", res["text"])
+        self.assertIn("식약처", res["text"])
 
     def test_standalone_483_and_unknown_site(self):
         ev = json.loads(json.dumps(EVENTS))

@@ -640,6 +640,16 @@
     if (src) container.insertBefore(src, container.firstChild);
   }
 
+  // [2026-12-29] 문서 종류 이름 — 저장된 source 는 영문이라 화면에서만 옮긴다. 표에 없는 값은 그대로 둔다.
+  function docName(source) {
+    return source === "FDA 483" ? _t("FDA 483")
+      : source === "FDA Warning Letter" ? _t("FDA 경고서한")
+      : source === "Health Canada Inspection" ? _t("캐나다 실사 보고서")
+      : source === "EU GMP NCR (EudraGMDP)" ? _t("EU GMP 비준수")
+      : source === "MHRA GMP NCR" ? _t("UK GMP 비준수")
+      : source === "MFDS" ? _t("식약처") : source || "";
+  }
+
   function buildDocRow(doc) {
     var row = document.createElement("div");
     row.className = "fp-doc-row";
@@ -649,7 +659,7 @@
     main.appendChild(el("span", "fp-doc-date", doc.published_date || ""));
     main.appendChild(el("span", "fp-tl-when", _t("공개")));      // [P1.5-3] 날짜 종류
     main.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
-    if (doc.source) main.appendChild(el("span", "fp-b", doc.source));
+    if (doc.source) main.appendChild(el("span", "fp-b", docName(doc.source)));
 
     var canExpand = (doc.public_obs_cnt || 0) > 0;
     var obsCnt = doc.obs_cnt || 0;
@@ -670,7 +680,7 @@
     if (canExpand) {
       main.appendChild(el("span", "fp-doc-chev", "▸"));
       var loaded = false;
-      makeClickableRow(main, _t("{source} {date} 지적사항 펼치기", { source: doc.source || "", date: doc.published_date || "" }),
+      makeClickableRow(main, _t("{source} {date} 지적사항 펼치기", { source: docName(doc.source), date: doc.published_date || "" }),
         function () {
           var open = row.classList.toggle("open");
           detail.hidden = !open;
@@ -916,8 +926,24 @@
     return { items: items, docById: docById, manySites: manySites };
   }
 
+  // 사건으로 잡히지 않은 문서(캐나다 실사 보고서 등)도 다른 줄과 같은 모양으로 둔다. 모르는 출처는 종전 행.
+  function buildLooseDoc(doc, ctx) {
+    if (docName(doc.source) === (doc.source || "") && doc.source !== "FDA 483" || doc.source === "MFDS") return buildDocRow(doc);
+    var row = el("div", "fh-item"), d = el("div", "fh-d", doc.published_date || ""), b = el("div", "fh-b"), t = el("p", "fh-t");
+    d.appendChild(el("small", null, _t("공개")));
+    t.appendChild(el("span", "fp-tl-kind", doc.source === "FDA 483" ? "483" : _t("문서{s}", { n: 1 })));
+    t.appendChild(document.createTextNode(docName(doc.source)));
+    b.appendChild(t);
+    var s = evSiteLine({}, ctx.manySites, ctx.oneSite);
+    if (s) b.appendChild(s);
+    b.appendChild(evDocBox(doc, ""));
+    row.appendChild(d);
+    row.appendChild(b);
+    return row;
+  }
+
   function buildHistoryItem(it, ctx) {
-    if (it.doc) return buildDocRow(it.doc);
+    if (it.doc) return buildLooseDoc(it.doc, ctx);
     if (it.insp) return buildInspRow(it.insp);
     if (it.kr) return buildMfdsItem(it, ctx);
     var e = it.e;
@@ -990,7 +1016,7 @@
   // [228] 등록 이름이 다른 실사는 이 업체의 건수·중대 지적에 넣지 않고 따로 센다(인수한 회사의 결과를 이 업체 것으로 읽지 않게).
   //       이 화면의 483 이 나온 실사는 이름이 바뀌었어도 이 업체의 실사다.
   function inspTally() {
-    var out = { total: 0, oai: 0, other: 0, first: "", last: "" }, viaDoc = {};
+    var out = { total: 0, oai: 0, other: 0, otherOai: 0, first: "", last: "" }, viaDoc = {};
     historyItems().items.forEach(function (it) {
       if (it.at && (!out.first || it.at < out.first)) out.first = it.at;
       if (it.at && (!out.last || it.at > out.last)) out.last = it.at;
@@ -1004,7 +1030,7 @@
         code = it.e.verdict || "";
       }
       else return;
-      if (it.e && !via && !it.kids.length && otherName(it.e)) { out.other += 1; return; }
+      if (it.e && !via && !it.kids.length && otherName(it.e)) { out.other += 1; if (code === "OAI") out.otherOai += 1; return; }
       out.total += 1;
       if (code === "OAI") out.oai += 1;
     });
@@ -1802,11 +1828,11 @@
   function renderInspSummary() {
     if (inspNoteEl) { inspNoteEl.textContent = ""; inspNoteEl.hidden = true; }
     if (!inspSubEl) return;
-    var total = 0, oai = 0, other = 0, first = "", last = "";
+    var total = 0, oai = 0, other = 0, otherOai = 0, first = "", last = "";
     if (historyMode() || eventRows(LAST_EVENTS).length) {
       // 기간은 실사만이 아니라 **이력 전체**(첫 줄 ~ 마지막 줄) — 바로 아래 줄들과 어긋나 보이지 않게(2026-12-23 지시).
       var n = inspTally();
-      total = n.total; oai = n.oai; other = n.other; first = n.first; last = n.last;
+      total = n.total; oai = n.oai; other = n.other; otherOai = n.otherOai; first = n.first; last = n.last;
     } else if (LAST_INSP && LAST_INSP.totals) {
       var t = LAST_INSP.totals;
       total = Number(t.inspections || 0);
@@ -1838,10 +1864,16 @@
       sub_ = _t("실사 {n}건", { n: total });
       if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
-    if (other) sub_ += (sub_ ? " · " : "") + _t("다른 등록 이름의 실사 {n}건", { n: other });
+    if (other) sub_ += (sub_ ? " · " : "") + (otherOai
+      ? _t("다른 등록 이름의 실사 {n}건(OAI {k}건)", { n: other, k: otherOai }) : _t("다른 등록 이름의 실사 {n}건", { n: other }));
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
-    if (first && last) sub_ += " · " + dateSpan(first, last);
     inspSubEl.textContent = sub_;
+    if (first && last) {
+      inspSubEl.textContent = sub_ + " · ";
+      var span = el("span", null, dateSpan(first, last));
+      span.style.whiteSpace = "nowrap";      // 휴대폰에서 날짜 중간('2018-')에 줄이 갈리지 않게
+      inspSubEl.appendChild(span);
+    }
   }
 
   // [두 화면 맞추기 2026-12-28] 수입경보는 정적 업체 페이지와 같은 자료(assets/firm-alerts.json)로 맞춘다.

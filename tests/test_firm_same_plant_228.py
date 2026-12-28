@@ -90,14 +90,31 @@ class SamePlantScreenTest(unittest.TestCase):
 
     def test_summary_keeps_other_names_apart(self):
         ev = _events("Baxter Oncology GmbH", "Simtra Deutschland GmbH")      # 첫 실사는 이 화면 483 이 나온 실사
-        want = "실사 1건 · 중대 지적(OAI) 1건 · 다른 등록 이름의 실사 1건"
+        want = "실사 1건 · 중대 지적(OAI) 1건 · 다른 등록 이름의 실사 1건(OAI 1건) · 20"
         self.assertTrue(self.draw(ev)["sub"].startswith(want), self.draw(ev)["sub"])
         self.assertTrue(self.draw(_events("Excelvision - Fareva", "Excel Vision"))["sub"].startswith("실사 2건 · 중대 지적(OAI) 2건 · 20"))
         alone = self.draw({**ev, "events": ev["events"][1:]})["sub"]      # 483 이 없으면 남의 중대 지적을 세지 않는다
-        self.assertTrue(alone.startswith("다른 등록 이름의 실사 2건 · 20"), alone)
+        self.assertTrue(alone.startswith("다른 등록 이름의 실사 2건(OAI 2건) · 20"), alone)
         picked = self.draw(ev, clickCat=True)      # 분류로 좁혀도 같은 수
         self.assertTrue(picked["sub"].startswith(want), picked["sub"])
         self.assertIn("실사 2건은 분류가 없어", picked["filter"])
+
+    def test_other_names_without_oai_say_no_oai(self):
+        ev = _events("Baxter Oncology GmbH", "Simtra Deutschland GmbH")
+        ev["events"][2]["verdict"] = "VAI"
+        self.assertIn("다른 등록 이름의 실사 1건 · 20", self.draw(ev)["sub"])
+
+    def test_document_without_event_looks_like_other_rows(self):
+        """캐나다 실사 보고서 — 사건이 없어도 같은 모양의 줄, 국문 이름. 영문 화면에는 한글이 없다."""
+        ca = {"raw_signal_id": "rawsig-ca", "published_date": "2022-09-19", "source": "Health Canada Inspection",
+              "obs_cnt": 4, "public_obs_cnt": 4, "categories": []}
+        ev = _events("Samchundang Pharma Co., Ltd.", "Samchundang Pharm Co., Ltd.")
+        for lang, name in (("ko", "캐나다 실사 보고서"), ("en", "Health Canada inspection report")):
+            res = self.draw(ev, lang=lang, profile={**hist._profile([hist.DOC_483, ca]), "display_name": ev["names"][0]})
+            self.assertIn(name, res["text"])
+            self.assertNotIn("Health Canada Inspection", res["text"])
+            self.assertFalse([n for n in res["tree"] if n.get("d") == 1 and n.get("cls") == "fp-doc-row"], res["tree"])
+        self.assertIsNone(re.search(r"[가-힣]", res["text"]))
 
     def test_the_483_sits_inside_its_inspection(self):
         text = self.draw(_events("Samchundang Pharma Co., Ltd.", "Samchundang Pharm Co., Ltd."))["text"]
@@ -107,7 +124,7 @@ class SamePlantScreenTest(unittest.TestCase):
         res = self.draw(_events("Baxter Oncology GmbH", "Simtra Deutschland GmbH"), lang="en",
                         alerts={"schema": "grm-firm-alerts/v1", "pairs": {"huons": {"key": "(주)휴온스", "to": "mfds"}}})
         self.assertIn("FDA-registered name: Simtra Deutschland GmbH", res["text"])
-        self.assertIn("1 inspection under another registered name", res["sub"])
+        self.assertIn("1 inspection under another registered name (1 OAI)", res["sub"])
         self.assertIsNone(re.search(r"[가-힣]", res["text"] + res["sub"]))
         self.assertEqual(res["links"][0][0], "MFDS records")
 

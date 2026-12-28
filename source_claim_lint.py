@@ -191,6 +191,11 @@ def lines(cards: Iterable[dict[str, Any]]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):     # 한국어 Windows 콘솔(cp949)에서 '—' 로 죽지 않게
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+        except (AttributeError, ValueError):
+            pass
     for path in (sys.argv[1:] if argv is None else argv):
         with open(path, encoding="utf-8") as f:
             cards = json.load(f).get("cards") or []

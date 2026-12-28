@@ -96,6 +96,34 @@ def signals_for(doc: dict[str, Any], firm_rows: Iterable[dict[str, Any]]) -> lis
     return out
 
 
+def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str, str], today: str) -> dict[str, Any]:
+    """한 품목의 기한 상태(화면·메일이 같은 규칙을 쓰게 하는 기준 구현).
+
+    answers = 그 회원·시그널·품목의 member_answer {question: answer}.
+    - 'submitted' == 'yes' → submitted(회원이 제출함으로 바꿈). 남은 날 없음.
+    - 단계에 track 이 있는데 'track' 답이 없으면 → choose_track. 기한 하나를 고르지 않는다(due None, 남은 날 없음).
+      가장 이른 날짜를 대표로 쓰면 생체외 품목이 이미 지난 기한인데도 생동 기한으로 '남음'이 나간다.
+    - 답한 갈래(또는 단계 하나)의 남은 단계 중 가장 이른 날 → open, 모두 지났으면 → overdue.
+    날짜는 ISO 문자열(YYYY-MM-DD)이라 글자 비교로 앞뒤를 정한다. 그날 당일은 아직 지나지 않은 것으로 본다.
+    """
+    del item_seq  # 상태는 답으로만 정한다(대상 여부는 match 가 이미 정함)
+    if answers.get("submitted") == "yes":
+        return {"state": "submitted", "due": None, "stages": []}
+    if signal.get("stages"):
+        stages = signal["stages"]
+        if any(s.get("track") for s in stages):
+            track = answers.get("track")
+            if not track:
+                return {"state": "choose_track", "due": None, "stages": stages}
+            stages = [s for s in stages if s.get("track") == track]
+    else:
+        stages = [{"due": signal["due"], "label": signal.get("due_label")}]
+    ahead = sorted(s["due"] for s in stages if s["due"] >= today)
+    if ahead:
+        return {"state": "open", "due": ahead[0], "stages": stages}
+    return {"state": "overdue", "due": None, "stages": stages}
+
+
 def watch_codes(doc: dict[str, Any]) -> dict[str, str]:
     """품목코드 → 공고 id (전체 받기 때 허가 자료에 있는지·상태를 세는 데 쓴다)."""
     out: dict[str, str] = {}

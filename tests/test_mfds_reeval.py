@@ -140,6 +140,43 @@ class Signals(unittest.TestCase):
         self.assertEqual([s["due"] for s in BY_ID["2026-164"]["stages"] if s["track"] == "done"], ["2026-03-31"])
         self.assertIn("품목기준코드·품목명뿐", BY_ID["2026-164"]["track_source"])
 
+    def _sig164(self):
+        it = BY_ID["2026-164"]["items"][0]
+        return it["item_seq"], rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
+
+    def test_unanswered_track_never_gets_the_earliest_or_nearest_date(self):
+        seq, sig = self._sig164()
+        st = rv.item_deadline_state(sig, seq, {}, "2026-12-28")
+        self.assertEqual(st["state"], "choose_track")
+        self.assertIsNone(st["due"])                     # '3일 남음'(12-31) 금지
+        self.assertEqual(len(st["stages"]), 4)           # 갈래별 기한을 모두 보인다
+        # 날짜가 지나기 전에도 마찬가지로 하나를 고르지 않는다
+        self.assertIsNone(rv.item_deadline_state(sig, seq, {}, "2026-01-01")["due"])
+
+    def test_answered_in_vitro_past_deadline_is_overdue_then_submittable(self):
+        seq, sig = self._sig164()
+        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro"}, "2026-12-28")
+        self.assertEqual((st["state"], st["due"]), ("overdue", None))
+        self.assertEqual([s["due"] for s in st["stages"]], ["2026-06-30"])
+        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro", "submitted": "yes"}, "2026-12-28")
+        self.assertEqual((st["state"], st["due"]), ("submitted", None))
+
+    def test_answered_bioequivalence_uses_its_own_next_stage(self):
+        seq, sig = self._sig164()
+        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2026-12-28")
+        self.assertEqual((st["state"], st["due"]), ("open", "2026-12-31"))
+        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2026-12-31")
+        self.assertEqual((st["state"], st["due"]), ("open", "2026-12-31"))   # 당일은 아직 지나지 않음
+        st = rv.item_deadline_state(sig, seq, {"track": "done"}, "2026-12-28")
+        self.assertEqual(st["state"], "overdue")
+
+    def test_single_due_notice(self):
+        it = BY_ID["2026-526"]["items"][0]
+        sig = rv.signals_for(DOC, [_permit("201000001", it["item_name"], it["entp_name"])])[0]
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2026-12-28"),
+                         {"state": "open", "due": "2027-02-01", "stages": [{"due": "2027-02-01", "label": sig["due_label"]}]})
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2027-02-02")["state"], "overdue")
+
     def test_single_stage_notices_have_no_track(self):
         for nid in ("2026-491", "2026-494", "2026-526"):
             self.assertNotIn("track", BY_ID[nid]["stages"][0])

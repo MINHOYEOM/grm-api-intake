@@ -52,6 +52,10 @@ from grm_common import http_get_json, log, mask_service_key
 
 PERMIT_DTL_API = ("https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08"
                   "/getDrugPrdtPrmsnDtlInq08")
+# 같은 서비스의 목록 조회(volume 대조에만 쓴다). 오퍼레이션 이름은 포털 명세에 영문으로 적혀 있지 않아
+# 상세(…DtlInq08)와 같은 짜임으로 부르고, 응답이 정상 꼴이 아니면 'list_error' 로만 센다.
+PERMIT_LIST_API = ("https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08"
+                   "/getDrugPrdtPrmsnInq08")
 PAGE_SIZE = 500
 RPC_BATCH = 250
 KST = timezone(timedelta(hours=9))
@@ -652,9 +656,15 @@ def run_volume(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_
             raise SystemExit("SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY 없음(읽기만 한다)")
         read = lambda since: sv.read_signals(cred[0], cred[1], since)   # noqa: E731
     got: dict[str, Any] = {}
+    narcotic: dict[str, int] = {}
+    induty: dict[str, int] = {}
 
     def fetch(keep: Callable[[list[dict[str, Any]]], None]) -> None:
         def on_page(page: int, items: list[dict], total: int) -> None:
+            for it in items:     # 값의 종류와 수만(업체·제품을 가리키지 않는다)
+                for src, box in (("NARCOTIC_KIND_CODE", narcotic), ("INDUTY_TYPE", induty)):
+                    v = _text(it.get(src)) or "(빈 칸)"
+                    box[v] = box.get(v, 0) + 1
             keep([r for r in (to_row(it) for it in items) if r is not None])
         got.update(fetch_all(key, extra=None, start_page=1, max_pages=args.max_pages, on_page=on_page,
                              get_json=get_json, sleep=sleep, delay=args.delay))
@@ -663,7 +673,57 @@ def run_volume(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_
 
     res = sv.run(fetch, read, today=today or datetime.now(KST).date(), days=args.days)
     res.update({k: got.get(k) for k in ("pages", "received", "total") if k in got})
+    codes = res.pop("_missing_codes", None) or {}
+    if res.get("ok"):
+        res["permit_api_check"] = permit_api_check(key, codes, detail_total=got.get("total"),
+                                                   get_json=get_json, sleep=sleep, delay=args.delay)
+        res["permit_api_check"]["narcotic_kind"] = dict(sorted(narcotic.items()))
+        res["permit_api_check"]["induty_type"] = dict(sorted(induty.items()))
     return res
+
+
+def _count_query(api: str, key: str, extra: dict[str, str], get_json: Callable[..., Any]) -> int:
+    params = {"serviceKey": key, "type": "json", "numOfRows": 1, "pageNo": 1}
+    params.update(extra)
+    try:
+        data = get_json(api, params=params, timeout=60, retries=1)
+    except Exception as e:  # noqa: BLE001
+        raise PermitApiError(type(e).__name__) from None
+    return parse_response(data)[1]
+
+
+def permit_api_check(key: str, codes: dict[str, str], *, detail_total: int | None,
+                     get_json: Callable[..., Any], sleep: Callable[[float], None], delay: float) -> dict[str, Any]:
+    """같은 허가 서비스 안에서: 목록 조회 전체 건수 vs 상세 전체 건수, 허가 자료에 없던 코드를 목록·상세에 하나씩.
+
+    순서대로 한 번에 하나, 호출 사이 delay 초. 숫자와 품목구분별 수만 돌려준다(코드·이름·응답 글은 남기지 않는다).
+    목록 조회는 품목코드 요청 변수가 prdlst_Stdr_code(포털 명세 '품목일련번호'), 상세는 item_seq.
+    """
+    out: dict[str, Any] = {"detail_total": detail_total}
+    try:
+        out["list_total"] = _count_query(PERMIT_LIST_API, key, {}, get_json)
+    except PermitApiError:
+        out["list_total"] = None
+        out["list_error"] = True
+    by: dict[str, dict[str, int]] = {}
+    for seq, gubun in sorted(codes.items()):
+        sleep(delay)
+        row = by.setdefault(gubun, {"list_and_detail": 0, "list_only": 0, "detail_only": 0, "neither": 0, "error": 0})
+        try:
+            in_detail = _count_query(PERMIT_DTL_API, key, {"item_seq": seq}, get_json) > 0
+            sleep(delay)
+            in_list = None if out.get("list_error") else _count_query(PERMIT_LIST_API, key, {"prdlst_Stdr_code": seq}, get_json) > 0
+        except PermitApiError:
+            row["error"] += 1
+            continue
+        if in_list is None:
+            row["detail_only" if in_detail else "neither"] += 1     # 목록을 못 부르면 상세만으로
+            continue
+        row["list_and_detail" if in_list and in_detail else "list_only" if in_list
+            else "detail_only" if in_detail else "neither"] += 1
+    out["missing_codes"] = len(codes)
+    out["missing_lookup"] = dict(sorted(by.items()))
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -340,6 +340,60 @@ class Cli(unittest.TestCase):
         self.assertEqual(res["since"], "2026-09-30")
         self.assertNotIn("1234567890", json.dumps(res))
         self.assertNotRegex(json.dumps(res, ensure_ascii=False), r"제약|200000")
+        self.assertNotIn("_missing_codes", res)
+        chk = res["permit_api_check"]
+        self.assertEqual(chk["detail_total"], len(items))
+        self.assertEqual(chk["narcotic_kind"], {"(빈 칸)": len(items)})
+        self.assertTrue(set(chk["induty_type"]) <= {"(빈 칸)"})
+
+
+class PermitApiCheck(unittest.TestCase):
+    def test_list_vs_detail_and_missing_codes_by_gubun(self):
+        calls = []
+        in_list, in_detail = {"300000001", "300000002"}, {"300000002", "300000003"}
+
+        def get_json(url, params, timeout, retries):
+            calls.append((url.rsplit("/", 1)[1], dict(params)))
+            if url == ps.PERMIT_LIST_API:
+                code = params.get("prdlst_Stdr_code")
+                n = 50000 if code is None else int(code in in_list)
+            else:
+                n = int(params.get("item_seq") in in_detail)
+            return {"header": {"resultCode": "00"}, "body": {"totalCount": n, "items": []}}
+
+        slept = []
+        codes = {"300000001": "한약(생약)제제등", "300000002": "한약(생약)제제등", "300000003": "의약외품",
+                 "300000004": "(조회 기록 없음)"}
+        out = ps.permit_api_check("K", codes, detail_total=42664, get_json=get_json, sleep=slept.append, delay=2)
+        self.assertEqual(out["list_total"], 50000)
+        self.assertEqual(out["detail_total"], 42664)
+        self.assertEqual(out["missing_codes"], 4)
+        self.assertEqual(out["missing_lookup"], {
+            "(조회 기록 없음)": {"list_and_detail": 0, "list_only": 0, "detail_only": 0, "neither": 1, "error": 0},
+            "의약외품": {"list_and_detail": 0, "list_only": 0, "detail_only": 1, "neither": 0, "error": 0},
+            "한약(생약)제제등": {"list_and_detail": 1, "list_only": 1, "detail_only": 0, "neither": 0, "error": 0}})
+        # 한 번에 하나씩, 사이마다 쉰다. 목록은 prdlst_Stdr_code, 상세는 item_seq 로 묻는다.
+        self.assertEqual(len(calls), 1 + 2 * 4)
+        self.assertEqual(slept, [2] * 8)
+        self.assertTrue(all("item_seq" in p for op, p in calls if op.startswith("getDrugPrdtPrmsnDtl")))
+        self.assertTrue(all("item_seq" not in p for op, p in calls if op == "getDrugPrdtPrmsnInq08"))
+        self.assertNotRegex(json.dumps(out, ensure_ascii=False), r"3000000")
+
+    def test_list_failure_is_counted_not_crashed(self):
+        def get_json(url, params, timeout, retries):
+            if url == ps.PERMIT_LIST_API:
+                return {"header": {"resultCode": "12", "resultMsg": "NO_OPENAPI_SERVICE_ERROR"}}
+            if params.get("item_seq") == "300000009":
+                raise RuntimeError("가상제약 응답")
+            return {"header": {"resultCode": "00"}, "body": {"totalCount": 1, "items": []}}
+
+        out = ps.permit_api_check("K", {"300000001": "의약외품", "300000009": "의약외품"}, detail_total=1,
+                                  get_json=get_json, sleep=lambda s: None, delay=0)
+        self.assertIsNone(out["list_total"])
+        self.assertTrue(out["list_error"])
+        self.assertEqual(out["missing_lookup"]["의약외품"],
+                         {"list_and_detail": 0, "list_only": 0, "detail_only": 1, "neither": 0, "error": 1})
+        self.assertNotIn("가상제약", json.dumps(out, ensure_ascii=False))
 
 
 if __name__ == "__main__":

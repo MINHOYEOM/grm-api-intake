@@ -353,6 +353,8 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
         for k in m["kinds"]:
             miss["by_kind"][k] += 1
     out["missing_items"] = {k: (dict(sorted(v.items())) if isinstance(v, defaultdict) else v) for k, v in miss.items()}
+    # 안쪽 칸: 품목코드 → 품목구분. 허가 API 재조회(run_volume)만 쓰고 출력 전에 뺀다(코드는 로그에 찍지 않는다).
+    out["_missing_codes"] = {seq: (m["gubun"] or "(조회 기록 없음)") for seq, m in sorted(missing.items())}
     out["form_actions"] = form_actions
     return out
 

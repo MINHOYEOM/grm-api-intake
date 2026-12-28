@@ -44,11 +44,18 @@
 .mc-nums .mc-hot,.mc-nums .mc-hot dd{color:var(--coral-2)}
 .mc-gaps{margin-top:28px;border-left:3px solid var(--coral);padding:2px 0 2px 16px;font-size:15px;color:var(--ink)}
 /* 판정 — 글자가 먼저고 점 모양은 거든다 */
-.mc-v{position:relative;display:inline-block;padding-left:17px;color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}
+.mc-v{position:relative;display:inline-block;padding-left:17px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.5;word-break:keep-all}
 .mc-v::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--ink)}
 .mc-v-ask::before{background:none;border:1.5px dashed var(--muted)}
 .mc-v-no{color:var(--muted);font-weight:400}
 .mc-v-no::before{height:1.5px;top:.8em;border-radius:0;background:var(--muted)}
+.mc-v-ref{font-weight:500}
+.mc-v-ref::before{background:none;border:1.5px solid var(--muted)}
+.mc-stages{margin-bottom:34px;border-top:1px solid var(--line-2)}
+.mc-stages li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px}
+.mc-stages time{font-variant-numeric:tabular-nums}
+.mc-st-next{font-weight:600}.mc-st-next time,.mc-st-next span:last-child{color:var(--coral-2)}
+.mc-stages .mc-st-past{color:var(--muted);font-weight:400}
 .mc-ans select{margin-top:8px}
 /* 첫 화면 */
 .mc-lead{background:#fff;border:1px solid var(--line-2);border-radius:var(--rad);overflow:hidden}
@@ -177,6 +184,7 @@
  .mc-lnk{padding:10px 0}
  .mc-lead-h{grid-template-columns:minmax(0,1fr);padding:26px 22px;gap:20px}.mc-lead-h>.mc-btn{width:100%}.mc-lead-h h3{font-size:21px}
  .mc-lead-b{padding:22px}
+ .mc-stages li{grid-template-columns:minmax(0,1fr) auto}.mc-stages li span:nth-child(2){grid-column:1/-1;grid-row:2}
  .mc-grid li,.mc-on,.mc-list li,.mc-ex,.mc-two{grid-template-columns:minmax(0,1fr)}
  .mc-card{padding:24px 22px}
  .mc-rows li{grid-template-columns:minmax(0,1fr);padding:20px 0}.mc-rows .mc-who{grid-column:1}

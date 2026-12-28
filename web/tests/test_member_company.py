@@ -135,21 +135,34 @@ globalThis.location = {hostname: HOST, search: ''};
   out.count = [s.products.length, s.total, s.products.filter(p => p.status === 'active').length, s.blank];
   out.kinds = [...new Set(s.products.map(p => p.entp_no))].sort();
   const g = id => s.signals.find(x => x.id === id);
+  const need = id => Object.fromEntries(g(id).hits.map(h => [h.product.name, h.need || '']));
+  out.need = need('carbomer');
   const st = id => Object.fromEntries(g(id).hits.map(h => [h.product.name, h.status]));
   out.before = st('carbomer');
   const seq = n => s.products.find(p => p.name === n).seq;
   await D.answer(s, 'carbomer', [seq('새봄나프록센현탁액')], 'grade', '980');
   await D.answer(s, 'carbomer', [seq('새봄디클로페낙겔')], 'grade', '940');
-  await D.answer(s, 'carbomer', [seq('새봄케토프로펜겔')], 'spec', 'USP');
-  out.after = st('carbomer');
+  await D.answer(s, 'carbomer', [seq('새봄케토프로펜겔')], 'maker', 'benzene');
+  await D.answer(s, 'carbomer', [seq('새봄트로메타몰점안겔')], 'grade', '974P');
+  out.after = st('carbomer'); out.need2 = need('carbomer');
   await D.answer(s, 'carbomer', [seq('새봄나프록센현탁액')], 'grade', '');
   out.undone = st('carbomer')['새봄나프록센현탁액'];
   const ib = g('ibuprofen').hits.map(h => h.product.name);
   out.dex = ib.filter(n => n.includes('덱시'));
-  const c0 = g('ibuprofen').count.yes;
-  await D.report(s, 'ibuprofen', g('ibuprofen').hits[0].seq, 'wrong'); out.reported = c0 - g('ibuprofen').count.yes;
+  const c0 = g('ibuprofen').count.ref;
+  await D.report(s, 'ibuprofen', g('ibuprofen').hits[0].seq, 'wrong'); out.reported = c0 - g('ibuprofen').count.ref;
+  out.refs = ['glycerin', 'ibuprofen', 'carbomer-kr'].map(id => [...new Set(g(id).hits.map(h => h.status))]);
   out.own = g('recall-own').own; out.due = g('carbomer').due;
-  out.ended = s.signals.flatMap(x => x.hits).filter(h => h.product.status !== 'active').length;
+  out.ended = s.signals.flatMap(x => x.hits).filter(h => P.ended(h.product)).length;
+  const cb = GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'carbomer');
+  const one = (names, ans) => { const h = P.judge(cb, P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: names}), ans); return h && [h.status, h.need || '']; };
+  out.names = Object.fromEntries(['카보머934', '카보머941', '카보머1342', '카르보머934P', '카르복시비닐폴리머940', '카보머호모폴리머', '카보머 인터폴리머', '카보머971G', '카보머980', '카보머(940)', '카보머나트륨혼합물', '정제수'].map(n => [n, one(n)]));
+  out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
+  out.sched = [P.schedule(cb0().stages, '2026-12-28'), P.schedule(cb0().stages, '2027-01-05')].map(x => [x.due, x.rows.map(r => r.state), x.rows[0].due]);
+  function cb0() { return GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'mfds-2026-164'); }
+  const sc = await D.load(GRM_MEMBER_SAMPLE.db[4].info), sg = id => sc.signals.find(x => x.id === id);
+  out.notice = [sg('mfds-2026-527').hits.map(h => h.seq).sort(), sg('mfds-2026-164').hits.length, sg('mfds-2026-164').ended.map(h => h.seq)];
+  out.fictional = s.signals.filter(x => /^mfds-/.test(x.id)).length;
   const real = GRM_MEMBER_SAMPLE.db.filter(c => c.info.id[0] === 'a').flatMap(c => c.rows).map(P.detail);
   out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, docs: Object.keys(P.detail({...GRM_MEMBER_SAMPLE.db.flatMap(c => c.rows).find(r => r.item_seq === p.seq), doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE', ud: 'javascript:alert(1)', nb: 'https://example.com/a'}}).docs), exp: p.exported, form: p.form, kind: p.permit_kind, chart: p.chart, contract: p.contract, permit: p.permit_date, st: p.status, chg: p.change_date}));
   out.partial = await D.load(GRM_MEMBER_SAMPLE.db[3].info).then(x => [x.products.length, x.total]);
@@ -203,8 +216,11 @@ class DataTest(unittest.TestCase):
     def test_unknown_stays_to_confirm(self):
         b, a = self.o["before"], self.o["after"]
         self.assertEqual(b["새봄나프록센현탁액"], "ask")          # 등급 모름
-        self.assertEqual(b["새봄케토프로펜겔"], "ask")            # 등급은 표기, 원료 규격은 모름
-        self.assertEqual(b["새봄트로메타몰점안겔"], "no")          # 허가 표기만으로 판정
+        self.assertEqual(set(b.values()), {"ask"})                # 허가 표기만으로는 아무것도 확정하지 않는다
+        self.assertEqual(self.o["need"]["새봄나프록센현탁액"], "사용 등급 확인 필요")
+        self.assertEqual(self.o["need"]["새봄케토프로펜겔"], "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요")
+        self.assertEqual(self.o["need2"]["새봄디클로페낙겔"], "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요")
+        self.assertEqual(a["새봄트로메타몰점안겔"], "no")
         self.assertEqual((a["새봄나프록센현탁액"], a["새봄디클로페낙겔"], a["새봄케토프로펜겔"]), ("no", "ask", "yes"))
         self.assertEqual(self.o["undone"], "ask")
         self.assertEqual(self.o["count"][3], 1)                   # 첨가제 칸이 빈 제품은 따로 센다
@@ -216,8 +232,30 @@ class DataTest(unittest.TestCase):
         self.assertTrue(self.o["own"])
         self.assertEqual(self.o["due"], "2026-08-01")
 
+    def test_other_companies_cases_get_no_verdict(self):
+        self.assertEqual(self.o["refs"], [["ref"]] * 3)
+
+    def test_carbomer_names_on_real_permits(self):
+        maker, grade = ["ask", "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요"], ["ask", "사용 등급 확인 필요"]
+        n = self.o["names"]
+        for name in ("카보머934", "카보머941", "카보머1342", "카르보머934P", "카르복시비닐폴리머940", "카보머(940)"):
+            self.assertEqual(n[name], maker, name)
+        for name in ("카보머호모폴리머", "카보머 인터폴리머", "카보머971G", "카보머980"):
+            self.assertEqual(n[name], grade, name)
+        self.assertIsNone(n["카보머나트륨혼합물"])
+        self.assertIsNone(n["정제수"])
+        # 둘이 함께 있으면 순서와 무관하게 대상 등급이 이긴다
+        self.assertEqual(self.o["two"], [maker, maker, ["yes", ""]])
+
+    def test_staged_dates(self):
+        self.assertEqual(self.o["sched"], [["2026-12-31", ["next", "past", "past"], "2026-12-31"], ["2026-12-31", ["past"] * 3, "2026-03-31"]])
+        # 공고 목록에 있어도 취하된 제품(200100903)은 제출 대상으로 세지 않는다
+        self.assertEqual(self.o["notice"], [["199200930", "200711399"], 0, ["200100903"]])
+        # 가상 제품을 실제 공고의 대상으로 보이지 않는다
+        self.assertEqual(self.o["fictional"], 0)
+
     def test_real_permit_rows_parse(self):
-        syrup, oint, mgo, cap = self.o["real"]
+        syrup, oint, mgo, cap = self.o["real"][:4]
         self.assertEqual((syrup["act"], len(syrup["mat"]), len(syrup["ex"]), syrup["hist"]), (4, 4, 15, 5))
         self.assertEqual(syrup["permit"], "1970-01-28")
         self.assertEqual(syrup["mat"][0], {"name": "염산노스카핀", "amount": "150밀리그램", "per": "100밀리리터", "spec": "KP"})
@@ -227,7 +265,7 @@ class DataTest(unittest.TestCase):
         self.assertEqual(len(cap["ex"]), len(set(cap["ex"])))
         self.assertEqual(cap["codes"][cap["ex"].index("스테아르산마그네슘")], 2)
         self.assertEqual(mgo["st"], "active")
-        self.assertEqual([p["exp"] for p in self.o["real"]], [True, False, False, True])
+        self.assertEqual([p["exp"] for p in self.o["real"][:4]], [True, False, False, True])
         self.assertEqual((syrup["form"], syrup["kind"], oint["kind"]), ("완제의약품", "허가", "신고"))
         self.assertEqual((mgo["chart"], mgo["contract"], oint["contract"]), ("백색의 원형정제", "", "시믹씨엠오코리아주식회사"))
         self.assertEqual(syrup["docs"], ["ee"])                    # 식약처 주소가 아닌 것은 버린다

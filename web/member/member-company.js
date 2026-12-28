@@ -55,8 +55,8 @@
   function word(s) { return EN ? WORD[s] || s : s; }
   function kinds(p) { return [word(p.otc), word(p.form), word(p.permit_kind), p.exported ? T("수출용", "For export") : ""].filter(Boolean); }
   function pstatus(p) { return STATUS[p.status] || p.status_raw || T("상태 확인 필요", "Status to confirm"); }
-  var VERDICT = { yes: T("해당", "Applies"), ask: T("확인 필요", "To confirm"), no: T("해당 아님", "Does not apply") };
-  function verdict(s) { return el("span", { "class": "mc-v mc-v-" + s }, VERDICT[s]); }
+  var VERDICT = { yes: T("해당", "Applies"), ask: T("확인 필요", "To confirm"), no: T("해당 아님", "Does not apply"), ref: T("관련 제품", "Related product") };
+  function verdict(s, h) { return el("span", { "class": "mc-v mc-v-" + s }, (s === "ask" && h && tx(h, "need")) || VERDICT[s]); }
   function basis(h) {
     var lab = { active: T("허가 주성분: ", "Active ingredient on permit: "), excipient: T("허가 첨가제: ", "Excipient on permit: "),
       product: T("품목기준코드 일치: ", "Item code match: ") }[h.field] || "";
@@ -266,21 +266,21 @@
   function groups(s) {
     var g = { first: [], fresh: [], due: [], past: [], closed: [] };
     s.signals.forEach(function (x) {
-      var open = x.count.yes + x.count.ask;
+      var open = x.count.yes + x.count.ask + x.count.ref + (x.own ? x.ended.length : 0);   // 회수·처분은 만료·취하 제품에도 남는다
       if (closed(x)) g.closed.push(x);
-      else if (open && (x.own || (x.due && daysTo(x.due) < 0) || (x.due && x.count.ask))) g.first.push(x);
+      else if (open && (x.own || (x.stages && daysTo(x.due) >= 0) || (x.due && daysTo(x.due) < 0) || (x.due && x.count.ask))) g.first.push(x);
       else if (open && x.due) g.due.push(x);
       else if (open && x.published && daysTo(x.published) >= -NEW_DAYS) g.fresh.push(x);
       else g.past.push(x);
     });
     var byDue = function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; };
-    var late = function (x) { return x.due && daysTo(x.due) < 0 ? 0 : x.own ? 1 : 2; };
+    var late = function (x) { return x.due && daysTo(x.due) >= 0 ? 0 : x.own ? 1 : 2; };   // 다음에 올 기한이 맨 앞
     g.first.sort(function (a, b) { return late(a) - late(b) || byDue(a, b); }); g.due.sort(byDue);
     [g.fresh, g.past, g.closed].forEach(function (l) { l.sort(function (a, b) { return (a.published || "") < (b.published || "") ? 1 : -1; }); });
     return g;
   }
   function tally(c) {
-    return ["yes", "ask", "no"].filter(function (k) { return c[k]; }).map(function (k) { return VERDICT[k] + " " + N(c[k]); }).join(" · ");
+    return ["yes", "ask", "ref", "no"].filter(function (k) { return c[k]; }).map(function (k) { return VERDICT[k] + " " + N(c[k]); }).join(" · ");
   }
   function whom(g) {
     var h = g.hits[0] || g.ended[0], more = (g.hits.length || g.ended.length) - 1;
@@ -309,8 +309,8 @@
   function home() {
     var g = groups(state), all = g.first.concat(g.fresh, g.due, g.past);
     var ask = all.filter(function (x) { return x.count.ask; }).length;
-    var soon = all.filter(function (x) { return x.due && daysTo(x.due) >= 0 && daysTo(x.due) <= SOON; }).length;
-    var nums = el("dl", { "class": "mc-nums" }, [[ask, VERDICT.ask, ask > 0], [g.fresh.length, T("새 시그널", "New")], [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days")]].map(function (x) {
+    var soon = all.filter(function (x) { return x.count.yes + x.count.ask && !closed(x) && x.due && daysTo(x.due) >= 0 && daysTo(x.due) <= SOON; }).length;
+    var nums = el("dl", { "class": "mc-nums" }, [[ask, T("확인할 시그널", "To confirm"), ask > 0], [g.fresh.length, T("새 시그널", "New")], [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days")]].map(function (x) {
       return el("div", { "class": x[2] ? "mc-hot" : null }, el("dt", null, x[1]), el("dd", null, N(x[0])));
     }));
     var out = [head(state.products.length ? nums : null)];
@@ -331,13 +331,20 @@
   function when(g) {
     return g.due ? el("div", { "class": "mc-date" + (daysTo(g.due) < 0 ? " mc-late" : "") }, el("b", null, g.due), tx(g, "due_label") + ", " + dday(g.due)) : null;
   }
+  // 단계가 여럿이면 다음 단계가 먼저, 지난 단계는 뒤에 흐리게.
+  function stages(g) {
+    if (!g.stages || g.stages.length < 2) return null;
+    return el("ol", { "class": "mc-stages" }, g.stages.map(function (x) {
+      return el("li", { "class": "mc-st-" + x.state }, el("time", { datetime: x.due }, x.due), el("span", null, tx(x, "label")), el("span", null, dday(x.due)));
+    }));
+  }
   function lead(g) {
-    var few = g.hits.slice(0, 8);
+    var all = g.hits.length ? g.hits : g.ended, few = all.slice(0, 8);
     return el("article", { "class": "mc-lead" }, el("div", { "class": "mc-lead-h" }, el("div", null, el("p", { "class": "mc-src" }, g.due || !g.published ? null : el("time", { datetime: g.published }, g.published), src(g)), el("h3", null, tx(g, "title")), el("p", null, tx(g, "summary"))),
       when(g), link("mc-btn", "signal", g.id, T("근거와 제품 보기", "View basis and products"), "open|" + g.id)),
-      el("div", { "class": "mc-lead-b" }, el("p", { "class": "mc-hd" }, el("b", null, T("제품 " + N(g.hits.length) + "개", cnt(g.hits.length, "product"))), el("span", { "class": "mc-sub" }, tally(g.count))),
+      el("div", { "class": "mc-lead-b" }, stages(g), el("p", { "class": "mc-hd" }, el("b", null, T("제품 " + N(all.length) + "개", cnt(all.length, "product"))), el("span", { "class": "mc-sub" }, tally(g.count))),
         el("ul", { "class": "mc-grid" }, few.map(function (h) { return el("li", null, el("div", null, link("mc-p", "product", h.seq, pname(h.product)), basis(h)), answer(g, h)); })),
-        g.hits.length > few.length ? link("mc-lnk", "signal", g.id, T(N(g.hits.length - few.length) + "개 더 보기", N(g.hits.length - few.length) + " more")) : null));
+        all.length > few.length ? link("mc-lnk", "signal", g.id, T(N(all.length - few.length) + "개 더 보기", N(all.length - few.length) + " more")) : null));
   }
   function rows(list, due) {
     return el("ul", { "class": "mc-rows" }, list.map(function (g) {
@@ -365,8 +372,8 @@
   function redraw() { var h = here(); if (!state) return; if (h.v === "signal") signal(h.id); else if (h.v === "product") show(); else if (h.v === "signals") home(); }
   function answer(g, h) {
     if (h.reported) return el("div", { "class": "mc-ans" }, el("span", { "class": "mc-sub" }, T("맞지 않음으로 알림", "Reported as wrong")));
-    var box = el("div", { "class": "mc-ans" }, verdict(h.status)), done = false;
-    h.given.forEach(function (x) { if (!x.mine) box.appendChild(el("span", { "class": "mc-sub" }, tx(x.q, "label") + " " + T(x.o.ko, x.o.en) + T(", 허가 표기", ", on permit"))); });
+    var box = el("div", { "class": "mc-ans" }, verdict(h.status, h)), done = false;
+    h.given.forEach(function (x) { box.appendChild(el("span", { "class": "mc-sub" }, tx(x.q, "label") + " " + T(x.o.ko, x.o.en) + T(", 허가 표기", ", on permit"))); });
     h.asks.forEach(function (q) {
       var o = opt(q, q.value);
       if (done || (h.status === "no" && !o)) return;   // 이미 해당 아님이면 더 묻지 않는다
@@ -387,6 +394,7 @@
     var bulk = null;
     // 지금 같은 질문이 떠 있는 제품끼리만 묶는다 — 가장 많은 묶음 하나.
     var next = function (h) { return h.asks.filter(function (a) { return !a.value; })[0]; }, by = {};
+    open = open.filter(function (h) { return !next(h).marked; });   // 허가 표기에 다른 값이 있는 제품은 따로 답한다
     open.forEach(function (h) { var i = next(h).id; (by[i] = by[i] || []).push(h); });
     var most = Object.keys(by).map(function (i) { return by[i]; }).sort(function (a, b) { return b.length - a.length; })[0] || [];
     if (most.length > 2) {
@@ -396,7 +404,7 @@
     }
     function line(h) {
       return el("li", null, el("div", null, link("mc-p", "product", h.seq, pname(h.product)), basis(h), h.product.status === "active" ? null : el("span", { "class": "mc-sub" }, pstatus(h.product) + (h.product.ended ? " " + h.product.ended : ""))),
-        h.product.status === "active" ? answer(g, h) : el("div"),
+        !D.ended(h.product) || h.own ? answer(g, h) : el("div"),
         button("mc-lnk mc-wrong", h.reported ? T("되돌리기", "Undo") : T("맞지 않음", "Not a match"), function (e) {
           var b = e.currentTarget; b.disabled = true;
           D.report(state, g.id, h.seq, h.reported ? "" : "wrong").then(function () { keep = g.id + "|" + h.seq + "|wrong"; signal(id); }, function () { b.disabled = false; b.textContent = T("저장하지 못했습니다", "Could not save"); });
@@ -404,9 +412,10 @@
     }
     put([crumb("signals", TABS[0][1]), el("p", { "class": "mc-src mc-kind" }, src(g)), h1(tx(g, "title")), when(g), tx(g, "summary") ? el("p", { "class": "mc-sum" }, tx(g, "summary")) : null, gaps(),
       el("div", { "class": "mc-split" }, el("div", null,
+        g.stages && g.stages.length > 1 ? el("section", null, el("h2", null, T("제출 기한", "Submission dates")), stages(g)) : null,
         el("section", null, el("div", { "class": "mc-hd" }, el("h2", null, T("제품 " + N(g.hits.length) + "개", cnt(g.hits.length, "product"))), el("span", { "class": "mc-sub" }, tally(g.count))), bulk,
           el("ul", { "class": "mc-hits" }, g.hits.map(line)),
-          g.ended.length ? el("details", { "class": "mc-fold" }, el("summary", null, T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product"))), el("ul", { "class": "mc-hits" }, g.ended.map(line))) : null),
+          g.ended.length ? el("details", { "class": "mc-fold", open: !g.hits.length }, el("summary", null, T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product"))), el("ul", { "class": "mc-hits" }, g.ended.map(line))) : null),
         (g.steps || []).length ? el("section", null, el("div", { "class": "mc-hd" }, el("h2", null, T("할 일", "Actions")), el("span", { "class": "mc-sub" }, tx(g, "steps_for"))), el("ol", { "class": "mc-steps" }, g.steps.map(function (s) { return el("li", null, tx(s, "text")); }))) : null,
         el("section", null, el("h2", null, T("근거", "Basis")), el("ul", { "class": "mc-refs" }, (g.refs || [{ text: g.title, text_en: g.title_en, org: g.src, org_en: g.src_en, date: g.published, url: g.url }]).map(function (r) {
           var safe = /^https:\/\//.test(r.url || "");
@@ -442,8 +451,8 @@
     var heads = el("div", { "class": "mc-lh", "aria-hidden": "true" }, lab.map(function (t) { return el("span", null, t); }));
     var body = el("ul", { "class": "mc-list" }), foot = el("div", { "class": "mc-page" }), res = el("p", { "class": "mc-sub mc-res" });
     function sigs(p) { return state.bySeq[p.seq] || []; }
-    var RANK = { ask: 0, yes: 1, no: 2 };
-    function rank(p) { return sigs(p).reduce(function (m, x) { return Math.min(m, x.hit.reported || closed(x.sig) ? 3 : RANK[x.hit.status]); }, 9); }
+    var RANK = { ask: 0, yes: 1, ref: 2, no: 3 };
+    function rank(p) { return sigs(p).reduce(function (m, x) { return Math.min(m, x.hit.reported || closed(x.sig) ? 4 : RANK[x.hit.status]); }, 9); }
     function draw(focusAt) {
       var words = filter.q.split(/\s+/).map(key).filter(Boolean);
       var list = all.filter(function (p) {
@@ -462,7 +471,7 @@
           el("div", { "class": "mc-pm" }, ko("span", "", kinds(p).join(" · ")),
             p.permit_date ? el("span", { "class": "mc-sub" }, T("허가 ", "Permitted ") + p.permit_date) : null,
             p.change_date ? el("span", { "class": "mc-sub" }, T("변경 ", "Changed ") + p.change_date) : null),
-          el("div", null, sigs(p).map(function (x) { return el("div", { "class": "mc-s" }, verdict(x.hit.status), el("span", null, tx(x.sig, "title"))); }))));
+          el("div", null, sigs(p).map(function (x) { return el("div", { "class": "mc-s" }, el("span", { "class": "mc-v mc-v-" + x.hit.status }, VERDICT[x.hit.status]), el("span", null, tx(x.sig, "title"), x.hit.need ? el("span", { "class": "mc-sub" }, tx(x.hit, "need")) : null)); }))));
       });
       if (list.length > filter.n) add(foot, [el("span", null, N(filter.n) + " / " + N(list.length)), button("mc-btn", T(Math.min(PAGE, list.length - filter.n) + "개 더 보기", "Show " + Math.min(PAGE, list.length - filter.n) + " more"), function () { var at = filter.n; filter.n += PAGE; draw(at); })]);
       if (focusAt != null && body.children[focusAt]) body.children[focusAt].querySelector("a").focus();
@@ -490,10 +499,10 @@
       if (mine !== turn) return;
       if (!p) { put([crumb("products", TABS[1][1]), h1(T("제품을 찾지 못했습니다", "Product not found"))]); return; }
       var hits = state.bySeq[seq] || [];
-      function mark(field, name) { return hits.filter(function (x) { return x.hit.field === field && x.hit.text === name; }); }
+      function mark(field, name) { return hits.filter(function (x) { return x.hit.field === field && (x.hit.names || []).indexOf(name) >= 0; }); }
       function sigline(x) {
         return el("div", { "class": "mc-on" }, el("div", null, link("mc-p", "signal", x.sig.id, tx(x.sig, "title")), el("span", { "class": "mc-sub" }, tx(x.sig, "src") + (x.sig.published ? ", " + x.sig.published : "")), basis(x.hit)),
-          p.status === "active" ? answer(x.sig, x.hit) : null);
+          !D.ended(p) || x.hit.own ? answer(x.sig, x.hit) : null);
       }
       var mats = p.materials.length ? p.materials : p.actives;
       var docs = [["ee", T("효능·효과", "Indications")], ["ud", T("용법·용량", "Dosage")], ["nb", T("사용상의 주의사항", "Precautions")], ["ii", T("첨부문서", "Package insert")]].filter(function (d) { return p.docs[d[0]]; });

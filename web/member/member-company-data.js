@@ -16,6 +16,9 @@
      getReports() / saveReport(signalId, seq, reason)   reason 이 "" 면 취소
      getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·doing·done·not_applicable
    removeRegistration 은 답·알림·처리 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
+   시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{due, label}], steps[], refs[]} (글 칸은 _en 짝)
+     ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다. stages 가 있으면 due 는 그날그날 다음 단계로 정해진다.
+   저장: 답과 알림은 member_answer_set/remove(질문 이름은 소문자·숫자·밑줄, 알림은 'mismatch'), 처리 기록은 member_note_set.
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
    허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
      목록: item_seq item_name item_eng_name entp_name entp_no cancel_name cancel_date item_permit_date change_date
@@ -116,59 +119,88 @@
     return p;
   }
 
-  // ── 판정 — 해당(yes) / 확인 필요(ask) / 해당 아님(no). 걸리는 데가 없으면 null.
-  // 모르는 것이 하나라도 남으면 '해당'도 '해당 아님'도 아니라 '확인 필요'다.
+  // ── 판정 — 해당(yes) / 확인 필요(ask) / 해당 아님(no) / 다른 회사 사례(ref). 걸리는 데가 없으면 null.
+  // 허가 표기만으로는 '해당'도 '해당 아님'도 내지 않는다. 둘은 품목기준코드가 같거나 회원이 답했을 때만 나온다.
+  // 시그널의 match: seqs(품목기준코드), actives·excipients(이름 완전 일치), codes(성분 코드),
+  //   families [{stems, ask}] — 이름 앞부분이 같고 뒤가 등급 표기뿐인 것. 그 등급이 ask 질문의 허가 표기 값이 된다.
+  function graded(name, fam) {
+    var k = ingrKey(name).replace(/[()\[\]]/g, ""), best = "";
+    fam.stems.forEach(function (s) { s = ingrKey(s); if (k.indexOf(s) === 0 && s.length > best.length) best = s; });
+    if (!best) return null;
+    var rest = k.slice(best.length);
+    return /^(타입|type)?[0-9a-z]*$/.test(rest) ? { grade: rest } : null;
+  }
   function judge(sig, p, ans) {
-    var m = sig.match || {}, hit = null, field = "";
-    if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, status: "yes", field: "product", text: p.name, own: true, asks: [], given: [] };
+    var m = sig.match || {}, hits = [], field = "";
+    if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, status: "yes", field: "product", text: p.name, own: !sig.stages, asks: [], given: [] };
     [["active", p.actives, m.actives], ["excipient", p.excipients, m.excipients]].forEach(function (x) {
-      if (hit || !x[2]) return;
-      var names = x[2].map(function (n) { return ingrKey(n.name || n); });
+      var names = (x[2] || []).map(ingrKey), fams = x[0] === "excipient" ? m.families || [] : [];
+      if (!x[2] && !fams.length) return;
       x[1].forEach(function (i) {
-        if (hit) return;
-        var at = names.indexOf(ingrKey(i.name));
-        if (at < 0 && !i.codes.some(function (c) { return (m.codes || []).indexOf(c) >= 0; })) return;
-        hit = i; field = x[0]; hit = { name: i.name, known: (at >= 0 && x[2][at].known) || {} };
+        var known = {}, on = names.indexOf(ingrKey(i.name)) >= 0 || i.codes.some(function (c) { return (m.codes || []).indexOf(c) >= 0; });
+        fams.forEach(function (f) { var g = graded(i.name, f); if (g) { on = true; known[f.ask] = g.grade; } });
+        if (on) { hits.push({ name: i.name, known: known }); field = field || x[0]; }
       });
     });
-    if (!hit) {
+    if (!hits.length) {
       // 첨가제 칸이 빈 제품은 안 쓰는 것이 아니라 모르는 것이다.
-      return m.excipients && !p.excipients_known
+      return (m.excipients || m.families) && !p.excipients_known
         ? { seq: p.seq, status: "ask", field: "blank", text: "", asks: [], given: [] } : null;
     }
-    var asks = [], no = null, given = [];
+    var out = { seq: p.seq, field: field, text: hits.map(function (h) { return h.name; }).join(", "), names: hits.map(function (h) { return h.name; }), asks: [], given: [] };
+    if (sig.ref) { out.status = "ref"; return out; }
+    var no = false, open = null;
     (sig.asks || []).forEach(function (q) {
-      var known = hit.known[q.id], v = known || (ans || {})[q.id] || "";
-      var o = q.options.filter(function (x) { return x.v === v; })[0];
-      if (!known) asks.push({ id: q.id, label: q.label, label_en: q.label_en, options: q.options, value: o ? v : "" });
-      if (o) given.push({ q: q, o: o, mine: !known });
-      if (o && o.hit === false && !no) no = o;
+      var find = function (v) { return v ? q.options.filter(function (x) { return x.v.toLowerCase() === String(v).toLowerCase(); })[0] : null; };
+      var marked = hits.map(function (h) { return find(h.known[q.id]); }), bad = marked.filter(function (o) { return o && o.hit; })[0];
+      marked.forEach(function (o) { if (o && !out.given.some(function (g) { return g.o === o; })) out.given.push({ q: q, o: o }); });
+      if (bad) return;   // 걸린 성분이 여럿이면 하나라도 대상 표기일 때 다음 질문으로 간다
+      var o = find((ans || {})[q.id]);
+      out.asks.push({ id: q.id, label: q.label, label_en: q.label_en, options: q.options, value: o ? o.v : "", marked: marked.some(Boolean) });
+      if (o && o.hit === false) no = true;
+      if (!o && !open) open = q;
     });
-    var open = asks.some(function (a) { return !a.value; });
-    return { seq: p.seq, status: no ? "no" : open ? "ask" : "yes", field: field, text: hit.name, asks: asks, given: given };
+    out.status = no ? "no" : open ? "ask" : "yes";
+    if (out.status === "ask") { out.need = open.need; out.need_en = open.need_en; }
+    return out;
+  }
+  // 단계가 여럿인 기한 — 다음에 올 날이 기한이고, 모두 지났으면 마지막 날이다.
+  function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function schedule(list, today) {
+    var all = (list || []).slice().sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
+    var next = all.filter(function (x) { return x.due >= today; })[0], at = next ? next.due : all.length ? all[all.length - 1].due : "";
+    var rows = all.map(function (x) { return { due: x.due, label: x.label, label_en: x.label_en, state: x.due < today ? "past" : x.due === at ? "next" : "later" }; });
+    var same = rows.filter(function (x) { return x.due === at; });
+    return { due: at, label: same.map(function (x) { return x.label; }).join(", "), label_en: same.map(function (x) { return x.label_en || x.label; }).join(", "),
+      rows: rows.filter(function (x) { return x.state !== "past"; }).concat(rows.filter(function (x) { return x.state === "past"; })) };
   }
 
-  var RANK = { ask: 0, yes: 1, no: 2 };
+  var RANK = { ask: 0, yes: 1, ref: 2, no: 3 };
+  function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
   function signalView(sig, products, answers, reports, note) {
-    var hits = [], ended = [], blank = [];
+    var hits = [], old = [], blank = [];
     products.forEach(function (p) {
       var key = sig.id + "|" + p.seq;
       var h = judge(sig, p, answers[key]);
       if (!h) return;
       if (h.field === "blank") { if (p.status === "active") blank.push(p.seq); return; }
       h.product = p; h.reported = reports[key] || "";
-      (p.status === "active" ? hits : ended).push(h);
+      (ended(p) ? old : hits).push(h);
     });
     var byRank = function (a, b) { return RANK[a.status] - RANK[b.status] || a.product.name.localeCompare(b.product.name, "ko"); };
-    hits.sort(byRank); ended.sort(byRank);
+    hits.sort(byRank); old.sort(byRank);
     var live = hits.filter(function (h) { return !h.reported; });
-    var n = { yes: 0, ask: 0, no: 0 };
+    var n = { yes: 0, ask: 0, no: 0, ref: 0 };
     live.forEach(function (h) { n[h.status]++; });
     var v = {};
     Object.keys(sig).forEach(function (k) { v[k] = sig[k]; });
-    v.note = note || {}; v.blank = blank; v.hits = hits; v.ended = ended; v.count = n;
-    v.own = live.concat(ended).some(function (h) { return h.own; });
+    v.note = note || {}; v.blank = blank; v.hits = hits; v.ended = old; v.count = n;
+    v.own = live.concat(old).some(function (h) { return h.own; });
     v.due = sig.due || "";
+    if (sig.stages) {
+      var d = schedule(sig.stages, kstToday());
+      v.due = d.due; v.due_label = d.label; v.due_label_en = d.label_en; v.stages = d.rows;
+    }
     return v;
   }
 
@@ -254,7 +286,8 @@
     });
   }
 
+  api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    signalView: signalView, schedule: schedule, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

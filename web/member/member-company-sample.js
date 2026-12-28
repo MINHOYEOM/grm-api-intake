@@ -1,6 +1,6 @@
 /* 표본 자료 — 화면을 만들고 시험할 때만 쓴다. 공개 사이트 주소에서는 켜지지 않는다.
    · 새봄제약·새봄바이오: 가상의 회사와 제품. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보 그대로.
-   · 안국약품·삼천당제약: 같은 API 를 2026-12-28 에 읽은 기록의 실제 줄 4개. 전체 수도 그 기록의 값이라
+   · 안국약품·삼천당제약: 같은 API 를 2026-12-28 에 읽은 기록의 실제 줄 4개와 식약처 제품 화면에서 읽은 3개. 전체 수도 그 기록의 값이라
      "342개 중 2개만 불러옴"이 실제로 나온다.
    주소 끝 ?mc=guest·new·slow·error·late·stale 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집을 본다. */
 (function (root) {
@@ -54,6 +54,11 @@
       add(a + "시럽", ["Ibuprofen", "Acetaminophen", "Dexibuprofen", "Ambroxol", "Levocetirizine", "Cetirizine", "Ketotifen", "Erdosteine", "Acetylcysteine", "Chlorpheniramine", "Montelukast", "Domperidone", "Simethicone", "Lactulose"][i] + " Syrup",
         a, ["Ibuprofen", "Acetaminophen", "Dexibuprofen", "Ambroxol", "Levocetirizine", "Cetirizine", "Ketotifen", "Erdosteine", "Acetylcysteine", "Chlorpheniramine", "Montelukast", "Domperidone", "Simethicone", "Lactulose"][i], SUSP, liquid);
     });
+  var inj = ["케토롤락", "온단세트론", "라니티딘"].map(function (a, i) {
+    add(a + "주사액", ["Ketorolac", "Ondansetron", "Ranitidine"][i] + " Injection", a, ["Ketorolac", "Ondansetron", "Ranitidine"][i], ["염화나트륨", "주사용수"], { chart: "무색의 투명한 액", pack_unit: "2밀리리터/앰플, 10앰플/상자" });
+    return rows[rows.length - 1].item_seq;
+  });
+  function day(n) { return new Date(Date.now() + 9 * 3600000 + n * 86400000).toISOString().slice(0, 10); }
   for (var s = 0; rows.length < 336; s++) {
     for (var a = 0; a < AGENTS.length && rows.length < 336; a++) {
       var mg = [5, 10, 20, 40, 80, 100, 200][s], x = {};
@@ -88,10 +93,18 @@
     { item_seq: "198800752", item_name: "뉴로메틴캅셀500마이크로그람(메코발라민)(수출명:필발라민캡슐)(수출용)", item_eng_name: "Neuromethyn Cap.500mcg (Mecobalamin)(For Export)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "19880525", cnsgn_manuf: "(주)동구바이오제약, 한국코러스(주)", etc_otc: "일반의약품", chart: "적색반점이 있는 백색　또는 엷은 적색의 분말이 든 상하 적색 캅셀제",
       material_raw: "총량 : 밀리그램262밀리그램|성분명 : 메코발라민|분량 : 500|단위 : 마이크로그램|규격 : JP|성분정보 : ;총량 : 밀리그램326밀리그램|성분명 : 메코발라민|분량 : 500|단위 : 마이크로그램|규격 : JP|성분정보 :", storage_method: "차광기밀용기, 실온보관", valid_term: "제조일로부터 36 개월", pack_unit: "30캡슐/병, 300캡슐/병, 50캡슐(10캡슐/PTPX5), 100캡슐(10캡슐/PTPX10) ", permit_kind: "신고", cancel_date: "", cancel_name: "정상", change_date: "20210317",
       change_history_raw: "제품명칭변경, 2021-03-17/성상변경, 2007-05-28/효능효과변경, 2006-02-04", atc_code: "B03BA05",
-      main_ingr_raw: "[M050436]메코발라민|[M050436]메코발라민", ingr_raw: "[M071119]전분글리콜산나트륨|[M071119]전분글리콜산나트륨|[M089598]캡슐|[M089598]캡슐|[M223367]유당수화물|[M223556]스테아르산마그네슘|[M244534]스테아르산마그네슘|[M244712]콜로이드성이산화규소|[M244712]콜로이드성이산화규소|[M254581]유당수화물|[M254581]유당수화물", main_ingr_eng: "Mecobalamin" }
+      main_ingr_raw: "[M050436]메코발라민|[M050436]메코발라민", ingr_raw: "[M071119]전분글리콜산나트륨|[M071119]전분글리콜산나트륨|[M089598]캡슐|[M089598]캡슐|[M223367]유당수화물|[M223556]스테아르산마그네슘|[M244534]스테아르산마그네슘|[M244712]콜로이드성이산화규소|[M244712]콜로이드성이산화규소|[M254581]유당수화물|[M254581]유당수화물", main_ingr_eng: "Mecobalamin" },
+    // 아래 3줄은 2026-12-28 식약처 제품 화면에서 읽었다. 화면에 없는 칸(허가/신고, 성분 코드 등)은 비워 둔다.
+    { item_seq: "199200930", item_name: "삼천당아미카신주250mg(아미카신황산염)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "1992-10-20", cancel_name: "정상", change_date: "2023-09-13", cnsgn_manuf: "아주약품(주)", etc_otc: "전문의약품", chart: "무색 내지 미황색의 투명한 액이 충진된 무색투명한 앰플제",
+      material_raw: "총량 : 1mL 중|성분명 : 아미카신황산염|분량 : 125.0|단위 : 밀리그램|규격 : 별규", main_ingr_raw: "아미카신황산염", ingr_raw: "황산|주사용수|시트르산나트륨수화물|아황산수소나트륨", change_history_raw: "사용상주의사항변경(부작용포함), 2023-09-13/사용상주의사항변경(부작용포함), 2022-03-31/성상변경, 2017-01-20/제품명칭변경, 2015-06-18" },
+    { item_seq: "200711399", item_name: "세포탐주2g(세포탁심나트륨)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "2007-10-17", cancel_name: "정상", change_date: "2024-09-11", cnsgn_manuf: "(주)경보제약", etc_otc: "전문의약품", chart: "흰색~엷은 황백색의 결정성 분말이 든 바이알",
+      material_raw: "총량 : 1바이알 중|성분명 : 세포탁심나트륨|분량 : 2|단위 : 그램|규격 : 별규", main_ingr_raw: "세포탁심나트륨", ingr_raw: "", change_history_raw: "사용상주의사항변경(부작용포함), 2024-09-11/성상변경, 2020-02-14/저장방법 및 유효기간(사용기간)변경, 2020-02-14/사용상주의사항변경(부작용포함), 2019-12-18" },
+    // 공고 제2026-164호 목록에 있지만 공고 사흘 뒤 취하됐다 — 목록과 상태를 함께 봐야 하는 까닭.
+    { item_seq: "200100903", item_name: "클로낙주2mL(디클로페낙β-디메틸아미노에탄올)", entp_name: "삼천당제약(주)", entp_no: "1335", item_permit_date: "2001-07-06", cancel_name: "취하", cancel_date: "2026-04-02", change_date: "2025-04-15", cnsgn_manuf: "주식회사제뉴원사이언스", etc_otc: "전문의약품", chart: "무색~연한 노란색의 투명한 액이 든 갈색의 앰플주사제",
+      material_raw: "총량 : 1밀리리터 중|성분명 : 디클로페낙β-디메틸아미노에탄올|분량 : 45|단위 : 밀리그램|규격 : KP", main_ingr_raw: "디클로페낙β-디메틸아미노에탄올", ingr_raw: "프로필렌글리콜|주사용수|리도카인|D-만니톨|벤질알코올|아황산수소나트륨|수산화나트륨", change_history_raw: "사용상주의사항변경(부작용포함), 2025-04-15/사용상주의사항변경(부작용포함), 2024-05-22" }
   ];
 
-  REAL.forEach(function (r) { r.make_material_flag = "완제의약품"; });
+  REAL.slice(0, 4).forEach(function (r) { r.make_material_flag = "완제의약품"; });
   function links(seq) {
     var o = {};
     // 첨부문서는 식약처 칸 값과 실제 파일이 어긋난다 — 2026-12-28 에 열리는 것을 본 제품만 잇는다.
@@ -118,26 +131,36 @@
   var GRADES = ["934", "934P", "940", "941", "1342"].map(function (g) { return { v: g, ko: g, en: g, hit: true }; })
     .concat(["971P", "974P", "980", "981", "5984"].map(function (g) { return { v: g, ko: g, en: g, hit: false }; }));
   var SIGNALS = [
+    { id: "sample-notice", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions",
+      summary: "", summary_en: "", published: day(-120), match: { seqs: inj },
+      stages: [{ due: day(-45), label: "시험계획서", label_en: "Study protocol" }, { due: day(20), label: "결과보고서(생체외시험 대상)", label_en: "In vitro study report" }, { due: day(110), label: "생물학적동등성시험 결과보고서", label_en: "Bioequivalence study report" }] },
+    // 실제 공고 두 건. 대상 품목코드는 공고 첨부 목록에서 표본에 있는 제품만 옮겼다.
+    { id: "mfds-2026-164", kind: "의약품동등성 재평가", kind_en: "Equivalence re-evaluation", src: "식약처 공고 제2026-164호", src_en: "MFDS Notice 2026-164", title: "2026년도 의약품동등성 재평가 자료 제출", title_en: "2026 drug equivalence re-evaluation submissions",
+      summary: "", summary_en: "", published: "2026-03-30", url: "https://www.mfds.go.kr/brd/m_76/view.do?seq=16255", match: { seqs: ["200100903"] },
+      stages: [{ due: "2026-03-31", label: "신청서·시험계획서", label_en: "Application and study protocol" }, { due: "2026-06-30", label: "결과보고서(생체외시험 대상)", label_en: "In vitro study report" }, { due: "2026-12-31", label: "생물학적동등성시험 결과보고서", label_en: "Bioequivalence study report" }] },
+    { id: "mfds-2026-527", kind: "의약품동등성 재평가", kind_en: "Equivalence re-evaluation", src: "식약처 공고 제2026-527호", src_en: "MFDS Notice 2026-527", title: "2027년도 의약품동등성 재평가 자료 제출", title_en: "2027 drug equivalence re-evaluation submissions",
+      summary: "", summary_en: "", published: "2026-10-30", url: "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397", match: { seqs: ["199200930", "200711399"] },
+      stages: [{ due: "2027-03-31", label: "신청서·시험계획서", label_en: "Application and study protocol" }, { due: "2027-03-31", label: "결과보고서(시험을 마친 업체)", label_en: "Study report where testing is complete" }, { due: "2027-06-30", label: "결과보고서(생체외시험 대상)", label_en: "In vitro study report" }, { due: "2027-12-31", label: "생물학적동등성시험 결과보고서", label_en: "Bioequivalence study report" }] },
     { id: "carbomer", kind: "원료 규제", kind_en: "Ingredient", src: "미국약전(USP)", src_en: "USP", title: "카보머 등급의 USP 수재 삭제", title_en: "USP omission of benzene-made carbomer grades",
       summary: "벤젠으로 제조하는 934·934P·940·941·1342 등급의 USP 수재 삭제가 공지됐습니다.", summary_en: "USP announced the omission of grades 934, 934P, 940, 941 and 1342, which are made with benzene.",
       published: "2024-02-01", due: "2026-08-01", due_label: "USP가 공지한 삭제일", due_label_en: "Omission date announced by USP",
-      match: { excipients: ["카보머", "카르복시비닐폴리머", { name: "카보머940", known: { grade: "940" } }, { name: "카보머934P", known: { grade: "934P" } }, { name: "카보머974P", known: { grade: "974P" } }] },
-      asks: [{ id: "grade", label: "사용 등급", label_en: "Grade used", options: GRADES },
-        { id: "spec", label: "원료 규격", label_en: "Compendial standard", options: [{ v: "USP", ko: "USP", en: "USP", hit: true }, { v: "KP", ko: "대한민국약전", en: "KP", hit: false }, { v: "EP", ko: "EP", en: "EP", hit: false }, { v: "own", ko: "별도 규격", en: "In-house", hit: false }] }],
-      steps_for: "FDA 지침, 미국 허가 제품 기준", steps_for_en: "FDA guidance, US-approved products",
+      match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머인터폴리머", "카보머공중합체", "Carbomer"], ask: "grade" }] },
+      asks: [{ id: "grade", label: "사용 등급", label_en: "Grade used", need: "사용 등급 확인 필요", need_en: "Confirm the grade used", options: GRADES },
+        { id: "maker", label: "제조원 확인", label_en: "Manufacturer", need: "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요", need_en: "Grade listed for USP omission: confirm with the manufacturer",
+          options: [{ v: "benzene", ko: "벤젠으로 제조", en: "Made with benzene", hit: true }, { v: "free", ko: "벤젠 없이 제조", en: "Made without benzene", hit: false }] }],
+      steps_for: "FDA 지침, 미국 허가 제품이 있을 때", steps_for_en: "FDA guidance, if you have US-approved products",
       steps: [{ text: "벤젠 없이 제조한 등급으로 대체", text_en: "Replace with a grade made without benzene" }, { text: "벤젠 2 ppm 초과 배치는 출하하지 않기", text_en: "Do not release batches above 2 ppm benzene" }],
       refs: [{ org: "USP", text: "삭제일을 2026-08-01로 연기", text_en: "Omission date moved to 2026-08-01", date: "2024-02-01" },
         { org: "FDA", text: "벤젠으로 제조한 카보머의 대체 지침, FDA-2023-D-5408", text_en: "Guidance on replacing carbomers made with benzene, FDA-2023-D-5408", date: "2023-12" }] },
-    { id: "glycerin", kind: "원료 시험", kind_en: "Ingredient testing", src: "FDA 경고서한", src_en: "FDA warning letter", title: "글리세린 로트별 DEG·EG 시험 미실시 지적", title_en: "Glycerin lots used without DEG/EG identity testing",
+    { id: "glycerin", ref: true, kind: "원료 시험", kind_en: "Ingredient testing", src: "FDA 경고서한", src_en: "FDA warning letter", title: "글리세린 로트별 DEG·EG 시험 미실시 지적", title_en: "Glycerin lots used without DEG/EG identity testing",
       summary: "공급업체 시험성적서만 보고 글리세린을 사용한 제조소에 21 CFR 211.84 위반을 지적했습니다.", summary_en: "A manufacturer was cited under 21 CFR 211.84 for releasing glycerin on the supplier's certificate alone.",
-      published: "2026-12-22", match: { excipients: ["글리세린", "농글리세린"] },
-      asks: [{ id: "us", label: "미국 판매", label_en: "Sold in the US", options: [{ v: "y", ko: "판매함", en: "Yes", hit: true }, { v: "n", ko: "판매하지 않음", en: "No", hit: false }] }] },
+      published: "2026-12-22", match: { excipients: ["글리세린", "농글리세린"] } },
     { id: "recall-own", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", title: "새봄케토티펜시럽 회수", title_en: "Saebom Ketotifen Syrup recall",
       summary: "안정성 시험 일부 항목(함량) 부적합", summary_en: "Out-of-specification assay result in stability testing", published: "2026-12-18", match: { seqs: [rows[14].item_seq] } },
-    { id: "ibuprofen", kind: "회수", kind_en: "Recall", src: "FDA 회수 Class II", src_en: "FDA recall, Class II", title: "이부프로펜 800 mg 정 회수", title_en: "Ibuprofen 800 mg tablets recalled",
+    { id: "ibuprofen", ref: true, kind: "회수", kind_en: "Recall", src: "FDA 회수 Class II", src_en: "FDA recall, Class II", title: "미국 이부프로펜 800 mg 정 1개 로트 회수", title_en: "One US lot of ibuprofen 800 mg tablets recalled",
       summary: "정제 표면에서 알루미늄 입자 확인", summary_en: "Aluminum particles found on the tablet surface", published: "2026-12-16", match: { actives: ["이부프로펜"] } },
-    { id: "carbomer-kr", kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분", src_en: "MFDS action", title: "카보머 원료의 벤젠 순도시험 미실시, 제조업무정지 3개월", title_en: "Three-month suspension for skipping the benzene purity test on carbomer",
-      summary: "", summary_en: "", published: "2026-05-04", match: { excipients: ["카보머", "카르복시비닐폴리머", "카보머940", "카보머934P", "카보머974P"] } }
+    { id: "carbomer-kr", ref: true, kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분, 의약외품", src_en: "MFDS action, quasi-drug", title: "손소독 겔의 에탄올·카보머 원료시험 일부 미실시, 제조업무정지 3개월", title_en: "Hand sanitizer gel: ethanol and carbomer raw material tests partly skipped, three-month suspension",
+      summary: "", summary_en: "", published: "2026-05-04", match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머"], ask: "grade" }] } }
   ];
 
   function store() { try { return JSON.parse(root.sessionStorage.getItem(KEY) || "{}"); } catch (e) { return mem; } }

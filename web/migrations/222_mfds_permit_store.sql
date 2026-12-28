@@ -173,6 +173,10 @@ declare
   n_same   integer := 0;
   n_fail   integer := 0;
   failed   text[] := '{}';
+  why      jsonb := '[]'::jsonb;
+  e_state  text;
+  e_cons   text;
+  e_col    text;
   tracked  constant text[] := array[
     'item_name','item_eng_name','entp_name','entp_key','entp_no','entp_eng_name','cancel_name','cancel_date',
     'item_permit_date','change_date','etc_otc','permit_kind','induty_type','main_ingr_raw','main_codes',
@@ -251,14 +255,18 @@ begin
       end if;
     exception when others then
       -- 한 줄의 실패(형식 위반 등)가 묶음 전체를 넘어뜨리지 않게. 원인은 품목코드로 다시 받아 본다.
+      -- 까닭은 SQLSTATE·제약 이름·칸 이름만(값은 싣지 않는다 — 기록에 업체·제품 글이 남지 않게).
+      get stacked diagnostics e_state = returned_sqlstate, e_cons = constraint_name, e_col = column_name;
       n_fail := n_fail + 1;
       if cardinality(failed) < 50 then
         failed := failed || coalesce(r->>'item_seq', '(없음)');
+        why := why || jsonb_build_object('item_seq', coalesce(r->>'item_seq', '(없음)'), 'sqlstate', e_state,
+                                         'constraint', nullif(e_cons, ''), 'column', nullif(e_col, ''));
       end if;
     end;
   end loop;
   return jsonb_build_object('new', n_new, 'changed', n_chg, 'same', n_same,
-                            'n_failed', n_fail, 'failed', to_jsonb(failed));
+                            'n_failed', n_fail, 'failed', to_jsonb(failed), 'failed_why', why);
 end;
 $$;
 

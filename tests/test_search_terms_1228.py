@@ -117,6 +117,18 @@ class TermSearchTests(unittest.TestCase):
         self.assertEqual([self.head(q, rows=rows) for q in ("별표 1", "별표1", "별표 1의2")],
                          ["지적 문장 3건", "지적 문장 3건", "지적 문장 1건"])
 
+    def test_not_narrowed_to_a_country_name(self) -> None:
+        """'Kolmar Korea' 가 'Korea' 로 좁아지면 엉뚱한 글이 첫 줄에 온다 — 없으면 없다고 한다."""
+        rows = ROWS + [("kr-x", "FDA", "2026-01-01", "한국 공장", "The plant in Korea.", [])]
+        self.assertNotIn("1", self.head("Kolmar Korea", rows=rows))
+
+    def test_names_that_differ_by_one_letter_stay_apart(self) -> None:
+        """'폴리에틸렌글리콜' 은 에틸렌글리콜이 아니다."""
+        rows = [("peg", "FDA", "2026-01-02", "폴리에틸렌글리콜을 썼다.", "PEG was used.", []),
+                ("eg", "FDA", "2026-01-01", "에틸렌글리콜 시험을 하지 않았다.", "No test for ethylene glycol.", [])]
+        out = self.go("에틸렌글리콜", rows=rows)["end"]
+        self.assertEqual(out["head"], "지적 문장 1건")
+
     def test_failure_is_not_zero(self) -> None:
         r = self.go("안정성시험", down=True)
         self.assertIn("불러오지 못했습니다", r["end"]["note"])

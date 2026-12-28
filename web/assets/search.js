@@ -518,13 +518,15 @@
     (lk.firm_ko || []).forEach(function (r) { (r.k || []).forEach(look); });
     return many ? "" : best;   // 비슷한 이름이 둘 이상이면 고르지 않는다(다른 업체로 잘못 보내지 않게).
   }
+  // 이 말만 남겨서는 찾지 않는다: 'Kolmar Korea' 가 'Korea' 로 좁아져 엉뚱한 글 수백 건이 나왔다.
+  var TOO_WIDE = /^(?:korea|japan|china|india|usa?|uk|germany|inc|ltd|co|corp|corporation|company|pharma?|pharmaceuticals?|한국|일본|중국|인도|미국|제약|주식회사)\.?,?$/i; /* i18n-ignore */
   function narrow(lk, q) {
     var w = q.split(/\s+/);
     for (var len = w.length - 1; len >= 1; len--) {
       var got = null;
       for (var i = 0; i + len <= w.length; i++) {
         var sub = w.slice(i, i + len).join(" ");
-        if (compact(sub).length < 2) continue;
+        if (compact(sub).length < 2 || TOO_WIDE.test(sub)) continue;
         rankEntities({ terms: lk.terms }, sub).forEach(function (e) {
           if (e.exact && (e.item.c || 0) < 1000 && (!got || (e.item.c || 0) > (got.e.item.c || 0))) got = { q: sub, e: e };
         });
@@ -1444,6 +1446,8 @@
     }
     var sets = groups.length > 4 ? groups.map(function (g) { return [g]; })
       : groups.map(function (g, i) { return groups.filter(function (x, j) { return j !== i; }); });
+    sets = sets.filter(function (s) { return !s.every(function (g) { return TOO_WIDE.test(g.w); }); });
+    if (!sets.length) return Promise.resolve(null);
     return Promise.all(sets.map(function (s) { return termRows(s, plan); })).then(function (res) {
       var top = null, cost = function (n) { return n < 3 ? 1e6 - n : n; };
       res.forEach(function (rows, i) { if (rows.length && (!top || cost(rows.length) < cost(top.rows.length))) top = { rows: rows, groups: sets[i] }; });

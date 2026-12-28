@@ -105,6 +105,18 @@ class TermSearchTests(unittest.TestCase):
         self.assertEqual(self.head("식약처 안정성시험"), "지적 문장 1건")
         self.assertEqual(self.head("211.192"), "지적 문장 1건")
 
+    def test_clause_spellings_are_one(self) -> None:
+        for q in ("21 CFR 211.192", "21CFR211.192", "CFR 211.192"):
+            self.assertEqual(self.head(q), "지적 문장 1건", q)
+        r = self.go("21 CFR 211.192(a)")["end"]   # 항이 없는 조 — 조 번호로 찾고 그렇게 적는다
+        self.assertEqual(r["head"], "지적 문장 1건")
+        self.assertIn("‘211.192’(으)로 찾았습니다.", r["note"])
+        # 별표 1 은 별표 1의2·별표 12 가 아니다. 붙여 써도 같다.
+        rows = [["a%d" % i, "MFDS", "2026-01-0%d" % i, t, t, []] for i, t in enumerate(
+            ("[별표 1] 6.4 세척", "(별표 1 제2.1호)", "[별표1] 7.1 시험", "[별표 1의2] 8.1", "[별표 12] 3"), 1)]
+        self.assertEqual([self.head(q, rows=rows) for q in ("별표 1", "별표1", "별표 1의2")],
+                         ["지적 문장 3건", "지적 문장 3건", "지적 문장 1건"])
+
     def test_failure_is_not_zero(self) -> None:
         r = self.go("안정성시험", down=True)
         self.assertIn("불러오지 못했습니다", r["end"]["note"])

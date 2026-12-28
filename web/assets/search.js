@@ -1255,14 +1255,20 @@
   // 조항: '21 CFR 211.192' · '211.113(b)' · '별표 1 제3.2호'
   function clauseGroups(q) {
     var out = [];
-    q = q.replace(/(?:21\s*)?(?:cfr\s*)?(?:part\s*)?(?:§+\s*)?\b(\d{2,4}\.\d{1,3})((?:\s*\([a-z0-9]{1,3}\))*)/gi, function (m, no, par) {
+    q = q.replace(/(?:21\s*cfr\s*|\bcfr\s*|\b)(?:part\s*)?(?:§+\s*)?(\d{2,4}\.\d{1,3})((?:\s*\([a-z0-9]{1,3}\))*)/gi, function (m, no, par) {
       if (+no.split(".")[0] < 11) return m;
       par = par.replace(/\s+/g, "").toLowerCase();
-      out.push({ w: no + par, a: [no + par], k: ["cfr_refs", "21 CFR " + no + par], known: true });
+      // 항까지 친 것이 없으면 조 번호로 다시 찾는다(211.192 처럼 항이 없는 조도 있다) — relax 의 up.
+      out.push({ w: no + par, a: [no + par], k: ["cfr_refs", "21 CFR " + no + par], known: true, up: par ? { w: no, a: [no], k: ["cfr_refs", "21 CFR " + no], known: true } : null });
       return " ";
     });
     q = q.replace(/별표\s*(\d+)\s*(?:제\s*)?(\d+(?:\.\d+)*)\s*(?:호|목)?/g, function (m, b, no) { /* i18n-ignore */
       out.push({ w: m.trim(), a: ["별표 " + b + " 제" + no + "호"], k: ["mfds_refs", "[별표 " + b + "] 제" + no + "호", "[별표 " + b + "] " + no], known: true }); /* i18n-ignore */
+      return " ";
+    });
+    q = q.replace(/별표\s*(\d+(?:의\s*\d+)?)(?=\s|$)/g, function (m, b) { /* i18n-ignore */
+      b = b.replace(/\s+/g, "");
+      out.push({ w: "별표 " + b, a: ["별표 " + b], rx: "별표 ?" + b.replace("의", " ?의 ?") + "([^의0-9]|$)", rxe: "", known: true }); /* i18n-ignore */
       return " ";
     });
     return { groups: out, rest: q };
@@ -1383,6 +1389,10 @@
   }
   // 함께 있는 글이 없으면 낱말을 빼 본다: 표에 없는 말부터, 그다음 하나씩. 남은 것 가운데 가장 좁은 말(3건 이상 먼저)이 답이다.
   function relax(groups, plan) {
+    if (groups.some(function (g) { return g.up; })) {   // 211.192(a) → 211.192
+      var up = groups.map(function (g) { return g.up || g; });
+      return termRows(up, plan, true).then(function (rows) { return rows.length ? { rows: rows, groups: up } : relax(up, plan); });
+    }
     if (groups.length < 2) return Promise.resolve(null);
     var known = groups.filter(function (g) { return g.known; });
     if (known.length && known.length < groups.length) {
@@ -1461,7 +1471,7 @@
     noteEl.hidden = false; noteBox(""); noteEl.textContent = _t("지적 문장 검색 중");
     setBusy(true);
     allA.href = advA.href = explorerHref(Q, true);
-    allA.hidden = plan.groups.length > 1 || !!plan.firms;   // 상세 화면은 낱말을 나눠 찾지 않는다
+    allA.hidden = true;   // 상세 화면은 세는 방식이 달라 건수가 갈린다 — 여기서 더 보기로 끝까지 본다
     termRows(groups, plan, !state.agency && !state.source && !state.period).then(function (rows) {
       if (seq !== runSeq) return;
       if (rows.length) return { rows: rows, groups: groups };
@@ -1599,7 +1609,7 @@
       };
       var old = function () { runHits(sq, note, !(best && (best.kind === "firm" || best.kind === "agency"))); };
       // 초성·기관 이름·문서 제목·(이름표에 없는) 업체 이름은 종전대로, 나머지는 낱말로 나눠 찾는다.
-      var plan = URL_ && KEY && !IS_CHO.test(Q) && !(best && best.exact && /^(?:firm|agency|doc)$/.test(best.kind)) ? buildPlan(lk, Q) : null;
+      var plan = URL_ && KEY && !IS_CHO.test(Q) && !(best && best.exact && /^(?:firm|agency|doc)$/.test(best.kind) && !clauseGroups(Q).groups.length) ? buildPlan(lk, Q) : null;
       if (!plan) { old(); return; }
       if (plan.firms && !best) { renderFirms(plan.firms, null); }
       runTerms(plan, old);

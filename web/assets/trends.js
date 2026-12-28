@@ -1678,7 +1678,7 @@
     if (fdaScopeEl) {
       var scopeText = _t("{area} 한정", { area: scope.project_area || _t("GMP 실사") });
       var excluded = scope.excluded_project_areas || [];
-      if (excluded.length) scopeText += " · " + _t("{list} 등 다른 모집단 제외", { list: excluded.join("·") });
+      if (excluded.length) scopeText += " · " + _t("{list} 제외", { list: excluded.join("·") });
       if (typeof scope.fiscal_year_min === "number" && typeof scope.fiscal_year_max === "number") {
         scopeText += " · FY" + scope.fiscal_year_min + "~FY" + scope.fiscal_year_max;
       }

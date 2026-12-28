@@ -476,6 +476,15 @@ class StateTest(unittest.TestCase):
         self.assertNotIn("name(", body)                                             # 제품 화면으로 가는 링크가 없다
         self.assertIn("!state.products.length && !any", UI)
 
+    def test_the_sanctioned_company_is_named(self):
+        got = _pure("""const p = P.product({item_seq: '1', item_name: '예시정', cancel_name: '정상'}), co = {name: '예시제약(주)', former: ['옛예시(주)'], entps: []};
+          const f = (match, firm, x) => P.target(P.signalView({kind_code: 'action', title: '[행정처분] 해당 품목 제조업무정지 1개월' + firm, match, ...x}, [p]), co), S = {seqs: ['1']}, C = {check_seqs: ['1']};
+          console.log(JSON.stringify([f(C, ' — 예시수탁(주)'), f(C, ' — 주식회사 예시제약'), f(S, ' — 예시수탁(주)'), f(S, ' — 예시제약(주)'), f(S, ' — 옛예시(주)'), f(C, ''), f(C, ' — 예시수탁(주)', {ref: true})]));""")
+        self.assertEqual(got, ["예시수탁(주)", "주식회사 예시제약", "예시수탁(주)", "", "", "", ""])
+        self.assertIn('sortOf(g) === "own" ? T("확인 필요"', UI)      # 회수·처분은 이름만 맞춘 것을 '맞춤'이라고 하지 않는다
+        self.assertNotIn("허가 목록에 없는 제품", UI)
+        self.assertIn('"허가 목록에서 찾지 못한 제품"', UI)
+
     def test_the_scope_of_the_licence_data_is_always_stated(self):
         self.assertIn("한약제제·의약외품·원료의약품은 포함하지 않음", UI)
         self.assertIn('ic("search")), base()); }', UI)              # 회사 검색과 제품 목록. 결과가 0건이어도 그대로 있다

@@ -12,8 +12,12 @@
   - 반송·막힘으로 닿지 못한 줄의 열쇠는 '알린 것'으로 치지 않는다. 주소가 고쳐지면 그때도 남은 일만 다시 나간다.
 보내지 않는 것: 제출함으로 표시한 단계, 대상 아님, '맞지 않음'으로 알린 품목, 처리 상태가 완료·해당 없음인 시그널, 정상이 아닌 품목.
 
+받는 사람: 마이페이지에서 알림 메일을 직접 켠 회원만(표의 기본은 끔). 켜지 않은 회원의 자료는 읽지도 않는다.
+
 하루 한 통: (회원, 날짜) 줄을 먼저 잡고(status sending) 보낸다. 줄을 못 잡으면 보내지 않는다. 발송 요청은 한 번만 하고 되풀이하지
-않는다(끊긴 요청을 다시 보내면 두 통이 된다). 결과를 모르는 줄은 다음 실행이 Brevo 기록으로 확인한다.
+않는다(끊긴 요청을 다시 보내면 두 통이 된다). '보내는 중'에 멈춘 줄은 다음 날 실행이 Brevo 기록으로 가른다.
+  기록이 있으면 보낸 것으로, 없으면 못 보낸 것으로 적고 그날 다시 보낸다. 기록을 못 읽으면 그대로 두고 날마다 다시 묻는다(두 번 보내지 않는 쪽).
+보관: 1년 지난 기록은 지운다(기한이 남은 줄은 둔다). 지운 뒤 같은 일이 다시 나가지 않게 STALE_DAYS 넘게 지난 기한은 알리지 않는다.
 한도: Brevo 무료 하루 300통을 뉴스레터·구독 확인 메일과 함께 쓴다. 한 번에 MAX_SENDS 통까지, 급한 순서로 보낸다.
   넘친 회원은 기록을 남기지 않아 다음 날 다시 계산돼 나간다. Brevo 가 한도로 거절하면 그 자리에서 멈춘다.
 
@@ -42,6 +46,7 @@ KST = timezone(timedelta(hours=9))
 BUCKETS = (7, 30, 90)
 MAX_SENDS = 100
 CHECK_DAYS = 3                 # 도착 여부를 Brevo 기록에서 되짚는 날수
+STALE_DAYS = 330               # 보관 1년보다 짧아야 한다
 PAGE = 20
 TABLE = "member_alert_mail"
 _BREVO = "https://api.brevo.com/v3"
@@ -59,7 +64,7 @@ class Todo:
 def bucket(due: str, today: str) -> str:
     left = (date.fromisoformat(due) - date.fromisoformat(today)).days
     if left < 0:
-        return "over"
+        return "over" if left >= -STALE_DAYS else ""
     return next((str(b) for b in BUCKETS if left <= b), "")
 
 
@@ -74,7 +79,7 @@ def item_todos(signal: dict[str, Any], seq: str, answers: dict[str, str], today:
     out = []
     late = set(r.get("missed") or [])
     for x in r["stages"]:
-        if x["key"] in late:
+        if x["key"] in late and bucket(x["due"], today):
             out.append(Todo("late", (key(x["due"]),), (sid, seq, x["key"]), sid))
     b = bucket(r["due"], today) if r["due"] else ""
     if b:
@@ -102,7 +107,7 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
         shown = live or (seqs if s.get("kind_code") in ("recall", "action") else []) or match.get("families")
         if shown and sid not in seen:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
-        if s.get("ref") or not (s.get("stages") or s.get("due")):
+        if s.get("kind_code") != "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
             continue
         for q in live:
             out += item_todos(s, q, answers.get((sid, q), {}), today)
@@ -157,6 +162,9 @@ class Store:
                 return out
             after = rows[-1]["user_id"]
 
+    def prune(self) -> None:
+        self._call("POST", "rpc/member_alert_prune", "prune", body={})
+
     def emails(self, ids: set[str]) -> dict[str, str]:
         out, err = fetch_user_emails(self.url, self.key, ids)
         if err:
@@ -164,8 +172,9 @@ class Store:
         return out
 
     def open_mails(self, since: str) -> list[dict[str, Any]]:
+        """도착을 아직 모르는 줄. '보내는 중'에 멈춘 줄은 풀릴 때까지 날마다 본다."""
         return self._call("GET", TABLE, "mails", params={
-            "select": "user_id,day,status,message_id", "status": "in.(sending,sent)", "day": f"gte.{since}",
+            "select": "user_id,day,status,message_id", "or": f"(status.eq.sending,and(status.eq.sent,day.gte.{since}))",
             "order": "day,user_id", "limit": 1000}) or []
 
     def claim(self, row: dict[str, Any]) -> bool:
@@ -291,10 +300,9 @@ def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str
     try:
         if send:
             settle(store, mailer, today, note)
+            store.prune()
         queue = []
         for m in store.members():
-            if not m.get("enabled", True):
-                continue
             left = pending(member_todos(m, today), set(m.get("told") or []))
             if left:
                 queue.append((urgency(tally(left)), m["user_id"], m, left))

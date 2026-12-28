@@ -28,7 +28,7 @@ def case(name):
 def member(signal, answers=None, **kw):
     seqs = [SEQ]
     s = dict(copy.deepcopy(signal), match={"seqs": seqs})
-    m = {"user_id": UID, "enabled": True, "lang": "ko", "signals": [s], "active": seqs, "seen": [s["id"]],
+    m = {"user_id": UID, "lang": "ko", "signals": [s], "active": seqs, "seen": [s["id"]],
          "answers": [{"signal": s["id"], "item": SEQ, "question": q, "answer": a} for q, a in (answers or {}).items()],
          "reported": [], "notes": [], "told": [], "lost": []}
     return dict(m, **kw)
@@ -139,8 +139,19 @@ class When(unittest.TestCase):
         self.assertEqual(kinds(dict(m, signals=[recall], active=[]), "2026-12-28"), {"new": 1})
 
     def test_single_stage_notice_has_deadlines_too(self):
-        s = {"id": "one", "kind_code": "reevaluation", "due": "2027-01-20", "match": {}}
+        s = {"id": "one", "kind_code": "reevaluation", "stages": [{"key": "a", "due": "2027-01-20", "label": "x"}], "match": {}}
         self.assertEqual(kinds(member(s), "2026-12-28"), {"due30": 1})
+
+    def test_other_dates_are_not_submission_deadlines(self):
+        s = {"id": "usp", "kind_code": "ingredient", "due": "2027-01-20", "match": {}}
+        self.assertEqual(kinds(member(s), "2026-12-28"), {})
+
+    def test_pruned_records_do_not_come_back(self):
+        """1년 뒤 기록이 지워져도(told 가 비어도) 옛 기한을 다시 알리지 않는다."""
+        self.assertLess(ma.STALE_DAYS, 365)
+        self.assertEqual(kinds(self.m, "2027-07-02"), {"late": 1})
+        self.assertEqual(kinds(self.m, "2028-07-02"), {})
+        self.assertEqual(kinds(member(self.c["signal"], {}), "2029-07-02"), {})
 
 
 class Copy(unittest.TestCase):
@@ -163,6 +174,7 @@ class FakeStore:
         self.m, self.rows, self.log = members, mails or {}, []
 
     def members(self): return self.m
+    def prune(self): pass
     def emails(self, ids): return {i: MAIL for i in ids}
     def open_mails(self, since):
         return [dict(r, user_id=k[0], day=k[1]) for k, r in self.rows.items() if r["status"] in ("sending", "sent")]
@@ -218,7 +230,7 @@ class Run(unittest.TestCase):
         self.assertEqual(len(ml.sent), 2)
 
     def test_limit_stops_and_urgent_goes_first(self):
-        late = case("164 생체외 — 지난 기한")
+        late = case("527 지난 신청서를 안 냄")
         other = dict(member(late["signal"], late["answers"]), user_id=UID[:-1] + "9")
         st, ml = FakeStore([self.m, other]), FakeMailer()
         r = self.go(st, ml, cap=1)
@@ -243,12 +255,27 @@ class Run(unittest.TestCase):
         self.go(FakeStore([dict(self.m, lost=row["keys"])]), ok)
         self.assertEqual(len(ok.sent), 1)
 
-    def test_disabled_and_dry_run_send_nothing(self):
-        ml = FakeMailer()
-        self.go(FakeStore([dict(self.m, enabled=False)]), ml)
+    def test_dry_run_writes_nothing(self):
         st = FakeStore([self.m])
         ma.run(st, None, send=False, now=NOW)
-        self.assertEqual((ml.sent, st.rows), ([], {}))
+        self.assertEqual(st.rows, {})
+
+    def test_stuck_in_sending_is_settled_the_next_day(self):
+        """표를 잡은 뒤 끊긴 줄: Brevo 에 없으면 다음 날 다시 보내고, 있으면 다시 보내지 않고, 못 물어보면 그대로 둔다."""
+        def next_day(events):
+            keys = sorted({k for t in ma.member_todos(self.m, "2027-06-24") for k in t.keys})
+            st = FakeStore([dict(self.m)], {(UID, "2027-06-24"): {"status": "sending", "message_id": None, "keys": keys}})
+            st.members = lambda: [dict(self.m, told=[k for r in st.rows.values() if r["status"] in ("sending", "sent", "delivered")
+                                                     for k in r["keys"]])]
+            ml = FakeMailer()
+            ml.events = events
+            return self.go(st, ml), st.rows[(UID, "2027-06-24")]["status"], len(ml.sent)
+
+        def down(*a): raise ma.Failed("events:timeout")
+        self.assertEqual(next_day(lambda *a: [])[1:], ("failed", 1))
+        self.assertEqual(next_day(lambda *a: [{"event": "requests", "messageId": "<z>"}])[1:], ("sent", 0))
+        r, status, sent = next_day(down)
+        self.assertEqual((status, sent, r["errors"]), ("sending", 0, ["events:timeout"]))
 
     def test_settle(self):
         row = {"status": "sent", "message_id": "<a>"}

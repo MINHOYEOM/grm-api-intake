@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T12:15:25Z",
+ "generated_at": "2026-12-28T12:21:58Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52291070343,
-    "status": "queued",
+    "databaseId": 52293834673,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T12:21:15Z",
+    "updatedAt": "2026-12-28T12:21:22Z",
+    "headBranch": "feat/content-first-1228",
+    "displayTitle": "첫 화면에 내용부터: 문서·검색 화면 순서, 안내 카드는 본문 끝으로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293834673"
+   },
+   {
+    "databaseId": 52293775377,
+    "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-28T12:20:53Z",
+    "updatedAt": "2026-12-28T12:21:19Z",
+    "headBranch": "main",
+    "displayTitle": "통합 검색: 업체 이름을 어떻게 치든 그 업체가 나오게 (#2818)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293775377"
+   },
+   {
+    "databaseId": 52291070343,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-28T12:04:25Z",
-    "updatedAt": "2026-12-28T12:04:26Z",
+    "updatedAt": "2026-12-28T12:21:11Z",
     "headBranch": "main",
     "displayTitle": "업체 화면 두 장 맞추기: 조회 화면도 정적 페이지와 같은 수입경보 (#2824)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52291070343"
@@ -260,28 +282,6 @@
     "headBranch": "feat/content-first-1228",
     "displayTitle": "첫 화면에 내용부터: 문서·검색 화면 순서, 안내 카드는 본문 끝으로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52290728606"
-   },
-   {
-    "databaseId": 52290642530,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T12:01:39Z",
-    "updatedAt": "2026-12-28T12:06:44Z",
-    "headBranch": "fix/gmp-severity-label-1228",
-    "displayTitle": "fix(brief): 식약처 실사 카드에 원문에 없는 등급을 붙이지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52290642530"
-   },
-   {
-    "databaseId": 52290616038,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T12:01:28Z",
-    "updatedAt": "2026-12-28T12:06:00Z",
-    "headBranch": "claude/search-firm-1228",
-    "displayTitle": "통합 검색: 업체 이름을 어떻게 치든 그 업체가 나오게",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52290616038"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52293828570,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T12:21:13Z",
+    "updatedAt": "2026-12-28T12:21:37Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293828570"
+   },
+   {
     "databaseId": 52291077780,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52280075589"
-   },
-   {
-    "databaseId": 52277111805,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T10:35:43Z",
-    "updatedAt": "2026-12-28T10:46:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52277111805"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52293373896,
+    "status": "pending",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-28T12:18:28Z",
+    "updatedAt": "2026-12-28T12:18:29Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 483 상세 글에 섞인 쪽 머리글·서명란 108건 삭제, 표제 국문 67건 고침 (#2822)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293373896"
+   },
    {
     "databaseId": 52273940907,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한: 잘린 앞부분 21건·빠진 위반 새 글 78건 국문 (행을 넣은 뒤 합치기) (#2757)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52060870038"
-   },
-   {
-    "databaseId": 52056979447,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T04:30:00Z",
-    "updatedAt": "2026-12-27T04:32:03Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 분류·겹침·깨진 글자: 고칠 명단과 분류 규칙 초안 (DB 미적용) (#2753)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52056979447"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

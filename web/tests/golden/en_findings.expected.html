@@ -34,7 +34,7 @@
 <link rel="alternate" hreflang="ko" href="https://grm-solutions.com/findings/" />
 <link rel="alternate" hreflang="en" href="https://grm-solutions.com/en/findings/" />
 <link rel="alternate" hreflang="x-default" href="https://grm-solutions.com/findings/" />
-<script src="/assets/i18n-en.js?v=78adaca4" defer></script>
+<script src="/assets/i18n-en.js?v=c6be5828" defer></script>
 <style>
   .grm-lang{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:13px;color:var(--body);background:var(--soft);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:6px 11px;text-decoration:none;white-space:nowrap}
   .grm-lang:hover{border-color:var(--coral);color:var(--coral)}
@@ -268,7 +268,7 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
    min-content 는 **가장 긴 option 텍스트**다. 카테고리·소스 옵션은 findings.js 가 런타임에
    채우므로(예: "기타 품질시스템 (4,347)") 정적 폭 계산이 맞아도 데이터가 길어지면 트랙이
    밀려 다시 넘칠 수 있다. .fnd-dash-grid 와 같은 함정·같은 해법이다. */
-.fnd-filters{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1.95fr) minmax(0,.92fr) minmax(0,1.28fr) minmax(0,1.05fr) minmax(max-content,.9fr);gap:14px 16px;align-items:flex-start}
+.fnd-filters{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1.95fr) minmax(0,.92fr) minmax(0,1.28fr) minmax(0,1.05fr) minmax(0,.9fr);gap:14px 16px;align-items:flex-start}
 /* [상세 필터 2026-11-16] 줄 끝 버튼(라벨 높이만큼 내려 셀렉트와 같은 줄) + 펼치면 둘째 줄 전체 폭. */
 .fnd-field--adv{align-self:stretch;justify-content:flex-end;align-items:flex-start}
 .fnd-adv-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;font:inherit;font-size:13px;font-weight:600;color:var(--body);background:transparent;border:1px solid var(--line-2);border-radius:var(--rad-s);padding:0 12px;cursor:pointer;white-space:nowrap}
@@ -312,6 +312,9 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 .fnd-langnote[hidden]{display:none}
 .fnd-langnote-btn{font:inherit;font-size:12.5px;font-weight:600;color:var(--coral-2);background:transparent;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .fnd-langnote-btn:hover{color:var(--coral)}
+/* [2026-12-29] 'Advanced filters'·'Most relevant' 이 길어 끝 두 칸을 넓힌다(종전 비율이면 단추가 줄 밖으로 18px). */
+.fnd-filters{grid-template-columns:minmax(0,1.7fr) minmax(0,2.23fr) minmax(0,1.26fr) minmax(0,1.72fr) minmax(0,1.75fr) minmax(0,1.62fr)}
+.fnd-adv-toggle{padding:0 8px}
 .fnd-active-clearall:hover{color:var(--coral)}
 /* [M2c] 1행이 좁아지면 열 수를 줄여 접는다 — 7개를 억지로 한 줄에 눌러 담으면 셀렉트가
    글자를 자른다. 4열/3열 모두 트랙이 균등해 옛 flex-wrap 처럼 마지막 항목만 덩그러니

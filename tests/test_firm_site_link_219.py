@@ -8,6 +8,7 @@ import json
 import re
 import shutil
 import unittest
+from unittest import mock
 
 import firm_site_link as fsl
 import firm_site_match as fsm
@@ -74,6 +75,39 @@ class DailyJobTest(unittest.TestCase):
         applied = []
         lines, rc = fsl.run(_fake(dict(self.PARTS, inspection=[]), applied), apply=True)
         self.assertEqual((rc, applied), (1, []))
+
+    def test_short_fei_is_held_and_does_not_promote_the_other_plant(self):
+        # 2026-12-28 첫 실행: 실사 자료의 '405' 가 그대로 넘어가 표의 check(23514)에 걸려 전부 되돌아갔다.
+        def insp(fei, name="Demo Pharma Ltd"):
+            return {"id": fei, "n": [name], "city": ["Milan"], "c": ["IT"], "z": None}
+        other = insp("3000000009", "Elsewhere Chem Ltd")
+        letter = [{"id": "w", "fei": "3000000009", "n": "Elsewhere Chem Ltd", "c": "IT", "b": ""}]
+        for plants, held in (([insp("405"), other], 1), ([insp("405"), insp("3000000001")], 0)):
+            applied = []
+            lines, rc = fsl.run(_fake(dict(self.PARTS, inspection=plants, letter=letter), applied), apply=True)
+            self.assertEqual((rc, applied[0]["p_rows"]), (0, []))      # 둘째: 짧은 번호가 있어도 '하나뿐'이 되지 않는다
+            text = "\n".join(lines)
+            self.assertIn("형식이 다른 번호라 보류: 실사 자료 1곳 (405)", text)
+            self.assertEqual("mfds_gmp_inspection held_fei_format: 1" in text, bool(held))
+
+    def test_bad_row_stops_before_sending(self):
+        good = dict(source_ref="m1", fei=FEI, kind="mfds_gmp_inspection", basis="name_city", evidence="", only_site=True)
+        self.assertEqual(fsl.bad_rows([good]), [])
+        for field, value in (("fei", "405"), ("kind", "other"), ("basis", "guess")):
+            self.assertIn("m1: " + field, fsl.bad_rows([dict(good, **{field: value})])[0])
+        self.assertEqual(len(fsl.bad_rows([good, good])), 1)
+        applied = []
+        with mock.patch.object(fsl, "link", return_value=([dict(good, fei="405")], {}, {})):
+            lines, rc = fsl.run(_fake(self.PARTS, applied), apply=True)
+        self.assertEqual((rc, applied), (1, []))
+        self.assertIn("m1: fei='405'", "\n".join(lines))
+
+    def test_row_rules_match_the_table(self):
+        sql = (MIG / "219_firm_site_link.sql").read_text(encoding="utf-8")
+        self.assertIn("check (fei ~ '^([0-9]{7}|[0-9]{10})$')", sql)
+        for field, values in (("kind", fsl.ROW_KINDS), ("basis", fsl.ROW_BASES)):
+            listed = re.search(rf"check \({field} in \(([^)]*)\)", sql).group(1)
+            self.assertEqual(set(re.findall(r"'([^']+)'", listed)), set(values))
 
     def test_domestic_match_needs_whole_name_and_street_number(self):
         plants = fsl.load_domestic()

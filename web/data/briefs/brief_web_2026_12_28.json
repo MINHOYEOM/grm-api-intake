@@ -1,0 +1,3424 @@
+{
+ "schema_version": "grm-web-card/v1",
+ "brief": {
+  "run_date_kst": "2026-12-28",
+  "window": "2026-12-21 ~ 2026-12-28",
+  "publish_date": "2026-12-28",
+  "agencies": [
+   "EU",
+   "FDA",
+   "WHO",
+   "MFDS",
+   "Health Canada",
+   "ECA"
+  ],
+  "categories": [
+   "Other",
+   "Warning Letter",
+   "Guidance"
+  ],
+  "tldr": [
+   "FDA, 휴온스 제천 137 Bio Valley-Ro 공장과 KM PHARMACEUTICAL 평택 공장을 수입경보 66-40에 등재",
+   "아웃소싱 시설 Molecular PharmaGroup에 Form 483 발행, 무균 제품 오염 방지 절차와 누출 백 일탈 조사 등 5건 지적",
+   "Health Canada, TheraTears 점안액 감염 위험으로 Type I 회수"
+  ],
+  "coverage": {
+   "intake_total": 114,
+   "rendered": 31,
+   "evidence": {
+    "A": 23,
+    "B": 8,
+    "C": 0
+   },
+   "resources": 2
+  },
+  "ai_disclosure": true,
+  "en": {
+   "tldr": [
+    "FDA adds the Huons site at 137 Bio Valley-Ro, Jecheon, and the KM PHARMACEUTICAL site in Pyeongtaek to Import Alert 66-40",
+    "FDA issues a Form 483 with five observations to outsourcing facility Molecular PharmaGroup, covering contamination prevention for sterile products and a bag leak investigation",
+    "Health Canada announces a Type I recall of TheraTears eye drops due to risk of infection"
+   ]
+  },
+  "resources": [
+   {
+    "id": "4b7c5f80a5e0",
+    "title": "GMP 감사자 협회 활동 소식",
+    "original_title": "GMP Auditor Association Developments May through August 2026",
+    "agency": "ECA",
+    "type_tag": "GMP News",
+    "sources": {
+     "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+     "official_url": "https://www.gmp-compliance.org/gmp-news/gmp-auditor-association-developments-may-through-august-2026",
+     "official_is_pdf": false,
+     "link_check": {
+      "info": "pending",
+      "official": "pending"
+     }
+    }
+   },
+   {
+    "id": "73246849f97f",
+    "title": "육안검사 그룹 활동 소식",
+    "original_title": "Visual Inspection Group Developments [May through August 202…",
+    "agency": "ECA",
+    "type_tag": "GMP News",
+    "sources": {
+     "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+     "official_url": "https://www.gmp-compliance.org/gmp-news/visual-inspection-group-developments-may-through-august-2026",
+     "official_is_pdf": false,
+     "link_check": {
+      "info": "pending",
+      "official": "pending"
+     }
+    }
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "189945",
+   "render_order": 0,
+   "group": "글로벌",
+   "group_label": "💊 합성의약품",
+   "agency": "EU",
+   "card_type": "EU GMP 비준수",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "GMP 비준수",
+   "headline_target": "Lincoln Pharmaceuticals Limited",
+   "title_issue": "시설 청결·세척 밸리데이션 중대 지적",
+   "summary": "헝가리 당국이 인도의 Lincoln Pharmaceuticals Limited 제조소에 GMP 비준수 판정을 내렸다. 시설 유지·청결과 세척 밸리데이션에서 중대(critical) 지적을 했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-10-20"
+    },
+    {
+     "label": "문서번호",
+     "value": "189945"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Lincoln Pharmaceuticals Limited (India)"
+    },
+    {
+     "label": "발행기관(NCA)",
+     "value": "Hungary"
+    },
+    {
+     "label": "제품범위",
+     "value": "Human Medicinal Products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Critical observations: 1.",
+     "translation": "중대(critical) 관찰사항: 1."
+    },
+    {
+     "original": "• Observations related the maintenance and cleanness - Several doors were damaged, with peeling paint, for example at FF011A (no toxical risk assessment prepared for the paintings of the doors).",
+     "translation": "• 유지관리·청결 관련 관찰사항 - 여러 문이 손상되어 페인트가 벗겨져 있었다. 예: FF011A(문 도장에 대한 독성 위험평가가 작성되지 않았다)."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "중대(critical): 시설 유지·청결 미흡 — 문 손상과 페인트 벗겨짐, 벽 패널 손상, 제대로 닫히지 않는 패스박스 문",
+    "중대(critical): 세척 밸리데이션 미흡 — 헹굼액 부피를 뺀 잔류 한도 계산, 건강기반 노출한도 접근 미반영",
+    "중요(major): 5건 — 세부는 실사 보고서에 기재",
+    "당국 조치: 출하 배치 회수는 각국 당국이 결정, 생명 유지용 외 공급 중단 제안"
+   ],
+   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C2). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 당국 정보에 따르면 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
+   "checks": [
+    "청정구역 문의 도장면에 대해 독성 위험평가를 했는가? (C1)",
+    "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 넣는가? (C2)",
+    "세척 밸리데이션의 최악 조건 성분을 건강기반 노출한도 기준으로 다시 골랐는가? (C2)"
+   ],
+   "deterministic_detail": {
+    "type": "eu_gmp_ncr_statement",
+    "authority_country": "Hungary",
+    "product_scope": "Human Medicinal Products",
+    "operations": "1 NON-COMPLIANT MANUFACTURING OPERATIONS 1.2 Non-sterile products 1.2.1 Non-sterile products (processing operations for the following dosage forms) 1.2.1.1 Capsules, hard shell 1.2.1.6 Liquids for internal use 1.2.1.11 Semi-solids 1.2.1.13 Tablets 1.5 Packaging 1.5.1 Primary Packaging 1.5.1.1 Capsules, hard shell 1.5.1.6 Liquids for internal use 1.5.1.11 Semi-solids 1.5.1.13 Tablets 1.5.2 Secondary packaging 1.6 Quality control testing 1.6.2 Microbiological: non-sterility 1.6.3 Chemical/Physical",
+    "nature": "Critical observations: 1. • Observations related the maintenance and cleanness - Several doors were damaged, with peeling paint, for example at FF011A (no toxical risk assessment prepared for the paintings of the doors). In general: use of enamel painted surfaces is not advised in clean areas. - In Tank storage area the wall was damaged. - In room External Manufacturing -02 there were traces of paint and silicone on the wall, the grill did not fit properly against the wall. There was a rust spot on the mixing shaft. - There were large number of damaged wall panels in the corridors of the manufacturing areas. - Some pass box doors were hard to close. Especially the door of pass box LPL2/CAP/SPB/002 could not close properly. - The wheels of Bowl-01 were dusty in the Granulation room 2. - In GF 085 Punch Room some of the tools were dirty; paint was flaking off open-end wrench, the plastic handle of the ratchet wrench was shedding. - There was a separate scrap area, but the scrap was not stored there. - Wash room GF05 lacked ventilation, the high humidity caused the sink cabinet to rot. - In FF046 Washing area the mops were not lint free. The floor of the room was damaged. The silicone used for fixing the panel shed particles. - In room FF-045 the wall was damaged – there were no lint free mops stored in the room. - There were dirty footprints in the corridor in the ointment area. Workers did not wear socks. - In the F-05 Wash utensils room the wheels of the cleaning cart was dirty, moreover it was still contained the used washing fluids. - There were no hand washing possibilities in the sampling booths. - No hand-washing facilities were provided upon entering the oral liquid production area. - In F-04 and F141 air lock the shoes for D area were dusty. - There was a dirt streak on the top of the pass box in the oral liquid block in the filling area (Dolomol suspension 100 ml, BN:CN6009). - The material movement between the floors areas were through elevators. The floor of the Material Lift was damaged. The company failed to provide assessment of contamination risks related to the use of the elevators. - There was no interlock at the material entry passage. - The door of the Utility area was not closed properly. 2. • Weaknesses identified in the equipment cleaning validation: - For rinse sample MACO calculations, the volume of the rinsing liquid was not taken into consideration. - Only SS 316L surface type was considered for spike study; the company had other surface types (for example acrylic) in contact with products. - Chemical analysis (especially RS and unknown impurities) were not required for dirty hold time study. - The company failed to re-evaluate the selection of worst-case molecule for the cleaning validation in the Ointment Department in the light of new HBEL approach required by the EU regulation. - The presented continued cleaning process verification of the Clotrimazol cream did not take into consideration the change in requirements regarding cleaning validation (HBEL approach was also SOP requirement). This lead to a lack of valid cleaning validation. The company failed to establish a 100% cleaning control until the lack of cleaning validation could be solved. The product portfolio contained antimicrobal APIs, the uncontrolled use of which could lead to microbial resistance against the said APIs. Furthermore five major departures from GMP identified, detailed in the relevant inspection report those cannot be reported here due to space constraints.",
+    "action": "Recall of batches already released Critical observations could have effected the quality of products (risk of crosscontamination was also identified). Decision about recalls at the discretion of the NCAs. According to the information the company has not marketed any products in the EU market yet. The following products intended to supply the EU market: - Paracetamol 500 mg tablets, Gabapentin 100 mg capsules, Mupirocin 2.0% w/w ointment, Ondansetron 4 mg/5ml oral solution, Alendronate sodium 70 mg tablets, Allopurinol 100/200/300 mg tablets, Amitriptyline HCl 10/25/50/75 mg tablets, Celecoxib 100/200 mg capsules, Chlorthalidone 12.5/25/50 mg tablets, Clindamycin capsules 150/300 mg, Dicyclomine HCl 10/20 mg tablets, Doxepin HCl 10/25/50/75/100 mg capsules, Doxepin 3/6 mg tablets, Imipramine HCl 10/25/50/75 mg tablets, Leucoverin 5 mg tablets, Pioglitazone 15/30/45 mg tablets, Terazosin 1/2/5/10 mg tablets, Teamzepam USP 15/30 mg capsules. Prohibition of supply The NCPHP proposes halting of supplies, except those for vital treatment. Non-vital supplies are proposed to be halted. Suspension of clinical trials The NCPHP has no information about clinical trials with IMPs from the site",
+    "nature_ko": "중대(critical) 지적사항: 1. • 유지관리와 청결 관련 지적 - 여러 문이 손상되어 페인트가 벗겨져 있었다. 예를 들어 FF011A이다(문 도장에 대한 독성 위험평가가 작성되지 않았다). 일반적으로 청정 구역에서는 에나멜 도장 표면의 사용을 권하지 않는다. - 탱크 보관 구역의 벽이 손상되어 있었다. - External Manufacturing -02 실의 벽에 페인트와 실리콘 흔적이 있었고 그릴이 벽에 제대로 맞지 않았다. 혼합 축에 녹 얼룩이 있었다. - 제조 구역 복도에 손상된 벽 패널이 많았다. - 일부 패스박스 문이 닫기 어려웠다. 특히 패스박스 LPL2/CAP/SPB/002의 문은 제대로 닫히지 않았다. - 과립실 2의 Bowl-01 바퀴에 먼지가 있었다. - GF 085 펀치실에서 일부 공구가 더러웠다. 오픈엔드 렌치는 페인트가 벗겨지고 있었고 래칫 렌치의 플라스틱 손잡이는 부스러기가 떨어지고 있었다. - 별도의 폐기물 구역이 있었으나 폐기물은 그곳에 보관되지 않았다. - 세척실 GF05는 환기가 부족했고 높은 습도로 싱크 캐비닛이 썩었다. - FF046 세척 구역의 걸레는 보풀이 없는 것이 아니었다. 이 실의 바닥은 손상되어 있었다. 패널 고정에 쓴 실리콘에서 입자가 떨어졌다. - FF-045실의 벽이 손상되어 있었고 이 실에는 보풀 없는 걸레가 보관되어 있지 않았다. - 연고 구역 복도에 더러운 발자국이 있었다. 작업자들은 양말을 신지 않았다. - F-05 기구 세척실에서 청소 카트의 바퀴가 더러웠고, 더구나 사용한 세척액이 그대로 들어 있었다. - 시료채취 부스에 손 씻을 수 있는 설비가 없었다. - 내용액 생산 구역 입구에 손 씻는 설비가 제공되지 않았다. - F-04 및 F141 에어락에서 D 구역용 신발에 먼지가 있었다. - 내용액 블록 충전 구역의 패스박스 상단에 오물 자국이 있었다(Dolomol suspension 100 ml, BN:CN6009). - 층 사이 자재 이동은 승강기로 이루어졌다. 자재 승강기의 바닥은 손상되어 있었다. 회사는 승강기 사용과 관련된 오염 위험 평가를 제시하지 못했다. - 자재 반입 통로에 인터락이 없었다. - 유틸리티 구역의 문이 제대로 닫혀 있지 않았다. 2. • 설비 세척 밸리데이션에서 확인된 미흡 사항: - 헹굼 시료의 MACO 계산에서 헹굼액 부피가 고려되지 않았다. - 스파이크 시험에서 SS 316L 표면 유형만 고려되었으나, 회사에는 제품과 접촉하는 다른 표면 유형(예: 아크릴)이 있었다. - 오염 방치 시간(dirty hold time) 시험에 화학 분석(특히 RS와 미확인 불순물)이 요구되지 않았다. - 회사는 EU 규정이 요구하는 새로운 HBEL 접근법에 비추어 연고 부서 세척 밸리데이션의 최악 조건 분자 선정을 재평가하지 않았다. - 제시된 Clotrimazol 크림의 지속적 세척 공정 확인은 세척 밸리데이션 요구사항의 변경(HBEL 접근법은 표준작업절차서(SOP) 요구사항이기도 했다)을 고려하지 않았다. 이로 인해 유효한 세척 밸리데이션이 없는 상태가 되었다. 회사는 세척 밸리데이션 부재가 해결될 때까지 100% 세척 관리를 수립하지 못했다. 제품군에는 항균 원료의약품(API)이 포함되어 있고, 이를 관리하지 않고 사용하면 해당 API에 대한 미생물 내성이 생길 수 있다. 그 밖에 중요(major) GMP 일탈 5건이 확인되었으며, 지면 제약으로 여기에 보고할 수 없고 해당 실사 보고서에 상세가 있다.",
+    "action_ko": "이미 출하된 배치의 회수. 중대 지적사항은 제품 품질에 영향을 줄 수 있었다(교차오염 위험도 확인되었다). 회수 결정은 각국 규제당국(NCA)의 재량에 따른다. 확인된 정보에 따르면 회사는 아직 EU 시장에 제품을 출시하지 않았다. EU 시장 공급을 목적으로 한 제품은 다음과 같다. - Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고, Ondansetron 4 mg/5 mL 내용액, Alendronate sodium 70 mg 정제, Allopurinol 100/200/300 mg 정제, Amitriptyline HCl 10/25/50/75 mg 정제, Celecoxib 100/200 mg 캡슐, Chlorthalidone 12.5/25/50 mg 정제, Clindamycin 캡슐 150/300 mg, Dicyclomine HCl 10/20 mg 정제, Doxepin HCl 10/25/50/75/100 mg 캡슐, Doxepin 3/6 mg 정제, Imipramine HCl 10/25/50/75 mg 정제, Leucoverin 5 mg 정제, Pioglitazone 15/30/45 mg 정제, Terazosin 1/2/5/10 mg 정제, Teamzepam USP 15/30 mg 캡슐. 공급 금지: NCPHP는 필수 치료용을 제외한 공급 중단을 제안한다. 필수가 아닌 공급은 중단하도록 제안된다. 임상시험 중단: NCPHP는 해당 시설의 임상시험용 의약품(IMP)을 쓰는 임상시험에 관한 정보를 갖고 있지 않다.",
+    "operations_ko": "1 비준수 제조 작업 1.2 비무균 제제 1.2.1 비무균 제제(다음 제형의 가공 작업) 1.2.1.1 경질 캡슐제 1.2.1.6 내용액제 1.2.1.11 반고형제 1.2.1.13 정제 1.5 포장 1.5.1 1차 포장 1.5.1.1 경질 캡슐제 1.5.1.6 내용액제 1.5.1.11 반고형제 1.5.1.13 정제 1.5.2 2차 포장 1.6 품질관리 시험 1.6.2 미생물: 비무균 시험 1.6.3 화학/물리",
+    "findings_ko": [
+     {
+      "sev": "critical",
+      "ko": "문 여러 곳이 손상되어 페인트가 벗겨져 있었고 도장의 독성 위험평가가 없었다",
+      "span": "Several doors were damaged, with peeling paint"
+     },
+     {
+      "sev": "critical",
+      "ko": "탱크 보관 구역의 벽이 손상되어 있었다",
+      "span": "In Tank storage area the wall was damaged"
+     },
+     {
+      "sev": "critical",
+      "ko": "External Manufacturing -02 실 벽에 페인트·실리콘 흔적, 혼합 축에 녹 얼룩",
+      "span": "traces of paint and silicone on the wall"
+     },
+     {
+      "sev": "critical",
+      "ko": "제조 구역 복도에 손상된 벽 패널이 많았다",
+      "span": "There were large number of damaged wall panels"
+     },
+     {
+      "sev": "critical",
+      "ko": "일부 패스박스 문이 제대로 닫히지 않았다",
+      "span": "Some pass box doors were hard to close"
+     },
+     {
+      "sev": "critical",
+      "ko": "과립실 2의 Bowl-01 바퀴에 먼지가 있었다",
+      "span": "The wheels of Bowl-01 were dusty"
+     },
+     {
+      "sev": "critical",
+      "ko": "GF 085 펀치실의 일부 공구가 더럽고 도장이 벗겨지거나 손잡이가 부스러졌다",
+      "span": "some of the tools were dirty"
+     },
+     {
+      "sev": "critical",
+      "ko": "별도 폐기물 구역이 있으나 폐기물이 그곳에 보관되지 않았다",
+      "span": "There was a separate scrap area, but the scrap was not stored there"
+     },
+     {
+      "sev": "critical",
+      "ko": "세척실 GF05의 환기가 부족해 싱크 캐비닛이 썩었다",
+      "span": "Wash room GF05 lacked ventilation"
+     },
+     {
+      "sev": "critical",
+      "ko": "FF046 세척 구역의 걸레가 보풀 없는 것이 아니었고 바닥 손상·실리콘 입자 탈락이 있었다",
+      "span": "the mops were not lint free"
+     },
+     {
+      "sev": "critical",
+      "ko": "FF-045실의 벽이 손상되고 보풀 없는 걸레가 보관되지 않았다",
+      "span": "there were no lint free mops stored in the room"
+     },
+     {
+      "sev": "critical",
+      "ko": "연고 구역 복도에 더러운 발자국이 있었고 작업자가 양말을 신지 않았다",
+      "span": "There were dirty footprints in the corridor in the ointment area"
+     },
+     {
+      "sev": "critical",
+      "ko": "F-05 기구 세척실의 청소 카트 바퀴가 더럽고 사용한 세척액이 남아 있었다",
+      "span": "the wheels of the cleaning cart was dirty"
+     },
+     {
+      "sev": "critical",
+      "ko": "시료채취 부스에 손 씻을 설비가 없었다",
+      "span": "There were no hand washing possibilities in the sampling booths"
+     },
+     {
+      "sev": "critical",
+      "ko": "내용액 생산 구역 입구에 손 씻는 설비가 없었다",
+      "span": "No hand-washing facilities were provided upon entering the oral liquid production area"
+     },
+     {
+      "sev": "critical",
+      "ko": "F-04·F141 에어락의 D 구역용 신발에 먼지가 있었다",
+      "span": "the shoes for D area were dusty"
+     },
+     {
+      "sev": "critical",
+      "ko": "내용액 블록 충전 구역 패스박스 상단에 오물 자국이 있었다",
+      "span": "There was a dirt streak on the top of the pass box"
+     },
+     {
+      "sev": "critical",
+      "ko": "자재 승강기 바닥이 손상되었고 승강기 사용의 오염 위험 평가가 없었다",
+      "span": "The company failed to provide assessment of contamination risks related to the use of the elevators"
+     },
+     {
+      "sev": "critical",
+      "ko": "자재 반입 통로에 인터락이 없었다",
+      "span": "There was no interlock at the material entry passage"
+     },
+     {
+      "sev": "critical",
+      "ko": "유틸리티 구역의 문이 제대로 닫혀 있지 않았다",
+      "span": "The door of the Utility area was not closed properly"
+     },
+     {
+      "sev": "critical",
+      "ko": "헹굼 시료 MACO 계산에 헹굼액 부피가 고려되지 않았다",
+      "span": "the volume of the rinsing liquid was not taken into consideration"
+     },
+     {
+      "sev": "critical",
+      "ko": "스파이크 시험에서 SS 316L 표면만 고려하고 아크릴 등 다른 표면은 제외했다",
+      "span": "Only SS 316L surface type was considered for spike study"
+     },
+     {
+      "sev": "critical",
+      "ko": "오염 방치 시간 시험에 RS·미확인 불순물 화학 분석이 요구되지 않았다",
+      "span": "Chemical analysis (especially RS and unknown impurities) were not required for dirty hold time study"
+     },
+     {
+      "sev": "critical",
+      "ko": "연고 부서 세척 밸리데이션의 최악 조건 분자 선정을 HBEL 기준으로 재평가하지 않았다",
+      "span": "The company failed to re-evaluate the selection of worst-case molecule"
+     },
+     {
+      "sev": "critical",
+      "ko": "Clotrimazol 크림의 지속적 세척 확인이 요구사항 변경을 반영하지 않아 유효한 세척 밸리데이션이 없었다",
+      "span": "did not take into consideration the change in requirements regarding cleaning validation"
+     },
+     {
+      "sev": "critical",
+      "ko": "세척 밸리데이션 부재가 해결될 때까지의 100% 세척 관리를 수립하지 못했다",
+      "span": "The company failed to establish a 100% cleaning control"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://eudragmdp.ema.europa.eu/inspections/gmpc/searchGMPNonCompliance.do",
+    "official_url": "https://rfwixqqdljpmtjdlblct.supabase.co/storage/v1/object/public/eudragmdp-ncr/ncr/189945.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 반영하지 않음",
+   "en": {
+    "title_issue": "Critical findings: hygiene, cleaning validation",
+    "summary": "The Hungarian authority issued a GMP non-compliance statement for the Lincoln Pharmaceuticals Limited site in India, citing critical observations on facility maintenance and cleanliness and on cleaning validation.",
+    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C2). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. According to the information, the company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
+    "key_facts": [
+     "Critical: maintenance and cleanliness — damaged doors with peeling paint, damaged wall panels, pass box doors that did not close properly",
+     "Critical: cleaning validation weaknesses — rinsing liquid volume left out of residue limit calculations, HBEL approach not applied",
+     "Major: five departures, detailed in the inspection report",
+     "Agency action: recall decisions left to the NCAs; halting of non-vital supplies proposed"
+    ],
+    "checks": [
+     "Have you prepared a toxicological risk assessment for painted door surfaces in clean areas? (C1)",
+     "Do rinse sample residue limit calculations include the rinsing liquid volume? (C2)",
+     "Have you re-selected the worst-case molecule for cleaning validation using the HBEL approach? (C2)"
+    ],
+    "hook_line": "Rinse sample residue limits ignored the volume of rinsing liquid"
+   },
+   "inspection": {
+    "v": 1,
+    "counts": [],
+    "items": [
+     {
+      "sev": "critical",
+      "orig": "Several doors were damaged, with peeling paint",
+      "text": "문 여러 곳이 손상되어 페인트가 벗겨져 있었고 도장의 독성 위험평가가 없었다",
+      "no": "C1"
+     },
+     {
+      "sev": "critical",
+      "orig": "In Tank storage area the wall was damaged",
+      "text": "탱크 보관 구역의 벽이 손상되어 있었다",
+      "no": "C2"
+     },
+     {
+      "sev": "critical",
+      "orig": "traces of paint and silicone on the wall",
+      "text": "External Manufacturing -02 실 벽에 페인트·실리콘 흔적, 혼합 축에 녹 얼룩",
+      "no": "C3"
+     },
+     {
+      "sev": "critical",
+      "orig": "There were large number of damaged wall panels",
+      "text": "제조 구역 복도에 손상된 벽 패널이 많았다",
+      "no": "C4"
+     },
+     {
+      "sev": "critical",
+      "orig": "Some pass box doors were hard to close",
+      "text": "일부 패스박스 문이 제대로 닫히지 않았다",
+      "no": "C5"
+     },
+     {
+      "sev": "critical",
+      "orig": "The wheels of Bowl-01 were dusty",
+      "text": "과립실 2의 Bowl-01 바퀴에 먼지가 있었다",
+      "no": "C6"
+     },
+     {
+      "sev": "critical",
+      "orig": "some of the tools were dirty",
+      "text": "GF 085 펀치실의 일부 공구가 더럽고 도장이 벗겨지거나 손잡이가 부스러졌다",
+      "no": "C7"
+     },
+     {
+      "sev": "critical",
+      "orig": "There was a separate scrap area, but the scrap was not stored there",
+      "text": "별도 폐기물 구역이 있으나 폐기물이 그곳에 보관되지 않았다",
+      "no": "C8"
+     },
+     {
+      "sev": "critical",
+      "orig": "Wash room GF05 lacked ventilation",
+      "text": "세척실 GF05의 환기가 부족해 싱크 캐비닛이 썩었다",
+      "no": "C9"
+     },
+     {
+      "sev": "critical",
+      "orig": "the mops were not lint free",
+      "text": "FF046 세척 구역의 걸레가 보풀 없는 것이 아니었고 바닥 손상·실리콘 입자 탈락이 있었다",
+      "no": "C10"
+     },
+     {
+      "sev": "critical",
+      "orig": "there were no lint free mops stored in the room",
+      "text": "FF-045실의 벽이 손상되고 보풀 없는 걸레가 보관되지 않았다",
+      "no": "C11"
+     },
+     {
+      "sev": "critical",
+      "orig": "There were dirty footprints in the corridor in the ointment area",
+      "text": "연고 구역 복도에 더러운 발자국이 있었고 작업자가 양말을 신지 않았다",
+      "no": "C12"
+     },
+     {
+      "sev": "critical",
+      "orig": "the wheels of the cleaning cart was dirty",
+      "text": "F-05 기구 세척실의 청소 카트 바퀴가 더럽고 사용한 세척액이 남아 있었다",
+      "no": "C13"
+     },
+     {
+      "sev": "critical",
+      "orig": "There were no hand washing possibilities in the sampling booths",
+      "text": "시료채취 부스에 손 씻을 설비가 없었다",
+      "no": "C14"
+     },
+     {
+      "sev": "critical",
+      "orig": "No hand-washing facilities were provided upon entering the oral liquid production area",
+      "text": "내용액 생산 구역 입구에 손 씻는 설비가 없었다",
+      "no": "C15"
+     },
+     {
+      "sev": "critical",
+      "orig": "the shoes for D area were dusty",
+      "text": "F-04·F141 에어락의 D 구역용 신발에 먼지가 있었다",
+      "no": "C16"
+     },
+     {
+      "sev": "critical",
+      "orig": "There was a dirt streak on the top of the pass box",
+      "text": "내용액 블록 충전 구역 패스박스 상단에 오물 자국이 있었다",
+      "no": "C17"
+     },
+     {
+      "sev": "critical",
+      "orig": "The company failed to provide assessment of contamination risks related to the use of the elevators",
+      "text": "자재 승강기 바닥이 손상되었고 승강기 사용의 오염 위험 평가가 없었다",
+      "no": "C18"
+     },
+     {
+      "sev": "critical",
+      "orig": "There was no interlock at the material entry passage",
+      "text": "자재 반입 통로에 인터락이 없었다",
+      "no": "C19"
+     },
+     {
+      "sev": "critical",
+      "orig": "The door of the Utility area was not closed properly",
+      "text": "유틸리티 구역의 문이 제대로 닫혀 있지 않았다",
+      "no": "C20"
+     },
+     {
+      "sev": "critical",
+      "orig": "the volume of the rinsing liquid was not taken into consideration",
+      "text": "헹굼 시료 MACO 계산에 헹굼액 부피가 고려되지 않았다",
+      "no": "C21"
+     },
+     {
+      "sev": "critical",
+      "orig": "Only SS 316L surface type was considered for spike study",
+      "text": "스파이크 시험에서 SS 316L 표면만 고려하고 아크릴 등 다른 표면은 제외했다",
+      "no": "C22"
+     },
+     {
+      "sev": "critical",
+      "orig": "Chemical analysis (especially RS and unknown impurities) were not required for dirty hold time study",
+      "text": "오염 방치 시간 시험에 RS·미확인 불순물 화학 분석이 요구되지 않았다",
+      "no": "C23"
+     },
+     {
+      "sev": "critical",
+      "orig": "The company failed to re-evaluate the selection of worst-case molecule",
+      "text": "연고 부서 세척 밸리데이션의 최악 조건 분자 선정을 HBEL 기준으로 재평가하지 않았다",
+      "no": "C24"
+     },
+     {
+      "sev": "critical",
+      "orig": "did not take into consideration the change in requirements regarding cleaning validation",
+      "text": "Clotrimazol 크림의 지속적 세척 확인이 요구사항 변경을 반영하지 않아 유효한 세척 밸리데이션이 없었다",
+      "no": "C25"
+     },
+     {
+      "sev": "critical",
+      "orig": "The company failed to establish a 100% cleaning control",
+      "text": "세척 밸리데이션 부재가 해결될 때까지의 100% 세척 관리를 수립하지 못했다",
+      "no": "C26"
+     }
+    ],
+    "actions": [
+     "prohibition_of_supply",
+     "recall",
+     "clinical_trial_suspension"
+    ],
+    "authority": {
+     "country": "Hungary"
+    }
+   },
+   "card_weight": "deep"
+  },
+  {
+   "id": "fda483-197442",
+   "render_order": 1,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 483 실사 관찰",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "483",
+   "headline_target": "Molecular PharmaGroup LLC",
+   "title_issue": "무균 모니터링·모의시험 미흡",
+   "summary": "FDA가 아웃소싱 시설(503B) Molecular PharmaGroup LLC에 Form 483(관찰사항 5건)을 발행했다. 무균 제품 미생물 오염 방지 절차와 일탈 조사, 육안검사 판정 기준, 공정 중 검사 기준, 수율 계산을 지적했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "fda483-197442"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Molecular PharmaGroup LLC · FEI 3014413265"
+    },
+    {
+     "label": "시설 · 유형",
+     "value": "Outsourcing Facility · 483"
+    },
+    {
+     "label": "실사일",
+     "value": "11/13/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "관찰 1: 무균 제품 미생물 오염 방지 절차 미흡 — 환경·인원 모니터링, 무균공정 모의시험, 무균 작업 기법",
+    "관찰 2: 최종 백 누출 일탈 조사를 그 백 로트로 만든 제품 배치까지 넓히지 않음",
+    "관찰 3: 100% 육안검사에서 중요·경미 결함을 합산 불량률 조치 한도 하나로만 관리",
+    "관찰 4: 제조기록서에 충전 중 품질 점검의 판정 기준이 없음"
+   ],
+   "implication": "실사관은 2026-11-03 무균 충전 중 지원 인력으로 분류된 작업자가 장갑 낀 손을 ISO 5 후드 안에 넣는 것을 관찰했다(관찰 1). 실제 생산 배치의 개입 횟수가 무균공정 모의시험에서 모사한 횟수를 넘었으나 일탈을 열지 않았다(관찰 1). 누출 백과 같은 로트로 만든 Ethanol 70% Injection (v/v) Lot # MFG-PC004(B)-024-26 은 출하됐다(관찰 2). 회사는 실제 수율을 이론 수율과 직접 비교하지 않았고, 계산 손실을 분자에 더한 수율 공식만 썼다(관찰 5).",
+   "checks": [
+    "생산 중 개입 횟수가 무균공정 모의시험의 개입 횟수를 넘으면 일탈을 여는가? (관찰 1)",
+    "부자재 누출 일탈 때 같은 부자재 로트로 만든 출하 배치까지 조사하는가? (관찰 2)",
+    "육안검사에서 중요·경미 결함별로 조치 한도를 따로 두는가? (관찰 3)"
+   ],
+   "deterministic_detail": {
+    "type": "fda_483_observations",
+    "count": 5,
+    "observations": [
+     {
+      "number": "1",
+      "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed.",
+      "detail": "Specifically, 1) The firm's Environmental and Personnel Monitoring.Program is deficient. Examples include: a) The action limit ofu Colony Forming Units (CFU) for fingertip total (Left plus Right Fingertip) for Operator;\\~ utlined in SOP !'lo: S 600201 \"Monitoring of Personnel During Aseptic Filling Operations\" ~ersion No: 02, Effective Date: 11NOV25 lacks adequate scientific justification. Per Section 7.5.2 ofSOP S 600201, Operator£l)s considered a support personnel who does not directly work within the ISO 5 enclosure performing, critical aseptic manipulations. However, on 11/03/2026, during the observation ofsterile filling operations ofEthanol 70% Injection (v/v), Lot # MFG-PC004(B)-045-26, within the ISO 5, [redacted] Laminar Air Flow~{fil Hood, located in the ISO 7 Cleanroom, we observed Operator ' [redacted] remove [redacted] containing filled syringes from the ISO 5 [ [redacted] 1 hood, clean and introduce newJb) (4) into the ISO 5J(bJE hood, and remove used materials which required the direct gloved hand entry of Operator!~(7ifrom the ISO 7 room into the critical ISO 5 [redacted] ] hood. Additionally, the firm initiated in~estigation DEV-2025-063 on 01DEC2025 following the recovery of 1 CFU (Action Level: [{b) (4) I from a surface sample taken from thd b) (4): side of the ISO 5 [ [redacted] hood after sterile filling of Batch No. MFG­ PC004(B)-052-25 (Organism Recovered: Micrococcus luteus). During the same batch personnel monitoring, 1 CFU was recovered from Operatorr (&~(b~and fingertip; because the recovery did not exceed the firm's established action limit, the firm did not conduct identification of the organism and did not include an assessment of the microbial recovery on Operator;rtCJfingertips in the investigation to rule out the operator as the source ofthe ISO S[b) (4)1 hood contamination. b) Procedure SOP No: S 600200 \"Environmental Monitoring of PECs and Supporting Areas\", Version No: 06, Effective Date: 27OCT26 does not include directions for conducting risk assessments when objectionable microorganisms such as fungus/mold are recovered during environmental monitoring. For example, fungus was recovered from environmental monitoring surface samples of the following locations and no risk assessment or investigations were conducted: Sample Date Room (Classification) Sample Location Organisms Recovered Batch# 09SEP26 L 7 EM) Mixing Room lb) <4> (ISO 8) [redacted] 1 CFU of Aspergillus fumiRatus NIA 01SEP26 L H' } ] EM) Mixing Room fbl (4~ (ISO 8) II 1CFU of Acrodontium salmoneum N/A 19NOV25 Gowning Room tbH4l (ISO 7) 1 CFU of Fusarium incarnatum MFG­ PC004(B)­ 050-25 2) The firm's Aseptic Process Simulation (APS) does not closely simulate aseptic manufacturing operations by incorporating, as appropriate, worst-case activities and conditions that challenge the aseptic process. During the APS conducted in October 2025 (Batch No: [ [redacted] -,, operators performed the [ [redacted] Jand [ [redacted] Jintervention [ [redacted] _. times; however, a review of the Batch Record for Ethanol 70% Injection (v/v) Batch MFG­ PC004(B)-009-26 (Filled: Kb) (4).l BUD: 18AUG2026) and Batch MFG-PC004(B)-012-26 (Filled: [ [redacted], BUD:26AUG2026), revealed that the operators performed the [ [redacted] I [ [redacted] J intervention [ [redacted] I) times, respectively, which exceeds the number of times the intervention was simulated in the APS. No deviation was initiated for either batch. Additionally, the firm does not have written procedures in place to trend the number of interventions performed during routine aseptic production and to initiate a deviation when the number of interventions performed during production exceeds those simulated in the APS. 3) During observation of steril~(§)]1[ ] and sterile filling of Ethanol 70% Injection (v/v), Lot# MFG­ PC004(B)-045-26 on 11/03/2026, we observed the following deficiencies: a) During personnel fingertip sampling after sterile~(4) of Ethanol 70% Injection (v/v) Lot #MFG-PC004(B)-045-26, we observed two (2) out oft [redacted] operators did not [redacted] J apply their fingertips to the! [redacted] j) plate in a rolling motion; a quick fingertip tapping motion was used instead. As per SOP #S 600201, \"Monitoring of Personnel During Aseptic Filling Operations,\" Section 7.2.5, \"The operator shal( [redacted] J roll each fingertip onto the (bl<4> surface, ensuring full contact of the fingertip area.\" b) Aseptic technique was not followed when operators transferred components from the ISO 7 Cleanroom into the ISO ~(15) -(4)1 hood. Specifically, an operator was observed using rapid, tossing motions on approximately three (3) occasions when transferring packs containingf b) ( 4) Jsyringe caps from the ISO 7 filling room into the ISO 5, [redacted] J hood during sterile filling operation setup.",
+      "deficiency_ko": "무균이라고 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차가 확립되어 있지 않고, 문서화되어 있지 않으며, 준수되지 않았다.",
+      "detail_ko": "구체적으로, 1) 회사의 환경 및 인원 모니터링 프로그램에 결함이 있다. 예는 다음과 같다.\na) SOP No: S 600201 \"무균 충전 작업 중 인원 모니터링\"(버전 번호: 02, 시행일: 2025-11-11)에 기술된 작업자 [가림]의 손가락 끝 합계(왼손과 오른손 손가락 끝의 합) 조치한계(CFU)는 적절한 과학적 근거가 부족하다. SOP S 600201의 7.5.2항에 따르면 작업자 [가림]은 ISO 5 구역 안에서 중요 무균 조작을 직접 수행하지 않는 지원 인력으로 간주된다. 그러나 2026-11-03에 ISO 7 청정실에 위치한 ISO 5 [가림] 층류 [가림] 후드 안에서 이루어진 Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 충전 작업을 관찰하던 중, 실사관은 작업자 [가림]이 충전된 주사기가 담긴 [가림]을 ISO 5 [가림] 후드에서 꺼내고, 새 [가림]을 세척하여 ISO 5 [가림] 후드에 넣고, 사용한 자재를 제거하는 것을 관찰했다. 이 과정에서 작업자 [가림]의 장갑 낀 손이 ISO 7 실에서 중요 구역인 ISO 5 [가림] 후드 안으로 직접 들어가야 했다. 또한 회사는 배치 번호 MFG-PC004(B)-052-25의 무균 충전 후 ISO 5 [가림] 후드의 [가림] 쪽에서 채취한 표면 시료에서 1 CFU(조치한계: [가림])가 검출됨에 따라 2025-12-01 조사 DEV-2025-063을 개시했다(검출 미생물: Micrococcus luteus). 같은 배치의 인원 모니터링에서 작업자 [가림]의 손가락 끝에서 1 CFU가 검출되었다. 이 검출이 회사가 정한 조치한계를 초과하지 않았다는 이유로 회사는 해당 미생물의 동정을 실시하지 않았고, 작업자가 ISO 5 [가림] 후드의 오염원일 가능성을 배제하기 위한 작업자 [가림]의 손가락 끝 미생물 검출 평가도 조사에 포함하지 않았다.\nb) 절차서 SOP No: S 600200 \"PEC 및 지원 구역의 환경 모니터링\"(버전 번호: 06, 시행일: 2026-10-27)에는 환경 모니터링 중 진균/곰팡이와 같은 유해 미생물이 검출될 때 위험성 평가를 수행하는 지침이 포함되어 있지 않다. 예를 들어, 다음 위치의 환경 모니터링 표면 시료에서 진균이 검출되었으나 위험성 평가나 조사가 수행되지 않았다.\n(시료 채취일 / 실(등급) / 시료 채취 위치 / 검출 미생물 / 배치 번호)\n- 2026-09-09([가림] 환경 모니터링) / 혼합실 [가림](ISO 8) / [가림] / Aspergillus 속 1 CFU / 해당 없음\n- 2026-09-01([가림] 환경 모니터링) / 혼합실 [가림](ISO 8) / (판독 불가) / Acrodontium salmoneum 1 CFU / 해당 없음\n- 2025-11-19 / 갱의실 [가림](ISO 7) / (판독 불가) / Fusarium incarnatum 1 CFU / MFG-PC004(B)-050-25\n2) 회사의 무균공정 모의시험은 무균 공정에 부담을 주는 최악조건의 활동과 조건을 적절히 넣지 않아 무균 제조 작업을 면밀하게 모사하지 못한다. 2025년 10월에 실시한 모의시험(배치 번호: [가림])에서 작업자들은 [가림] 및 [가림] 개입을 [가림]회 수행했다. 그러나 Ethanol 70% Injection (v/v) 배치 MFG-PC004(B)-009-26(충전: [가림], 사용기한: 2026-08-18)과 배치 MFG-PC004(B)-012-26(충전: [가림], 사용기한: 2026-08-26)의 제조기록서를 검토한 결과, 작업자들은 [가림] [가림] 개입을 각각 [가림]회 수행했으며, 이는 모의시험에서 해당 개입을 모사한 횟수를 초과한다. 두 배치 모두 일탈이 개시되지 않았다. 또한 회사에는 일상적인 무균 생산 중 수행한 개입 횟수의 경향을 분석하고, 생산 중 수행한 개입 횟수가 모의시험에서 모사한 횟수를 초과할 때 일탈을 개시하도록 하는 문서화된 절차가 없다.\n3) 2026-11-03에 Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 [가림] 및 무균 충전을 관찰하던 중, 실사관은 다음 결함을 관찰했다.\na) Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 [가림] 후 인원의 손가락 끝 시료를 채취하는 동안, 작업자 [가림]명 중 2명이 손가락 끝을 [가림] 평판에 굴리는 동작으로 [가림] 접촉시키지 않고 빠르게 두드리는 동작을 사용하는 것을 관찰했다. SOP #S 600201 \"무균 충전 작업 중 인원 모니터링\"의 7.2.5항에 따르면 \"작업자는 각 손가락 끝을 [가림] 표면에 [가림] 굴려 손가락 끝 부위가 완전히 닿도록 해야 한다.\"\nb) 작업자들이 ISO 7 청정실에서 ISO 5 [가림] 후드로 자재를 옮길 때 무균 조작법을 따르지 않았다. 구체적으로, 무균 충전 작업 준비 중 한 작업자가 [가림] 주사기 캡이 든 팩을 ISO 7 충전실에서 ISO 5 [가림] 후드로 옮기면서 약 3차례 빠르게 던져 넣는 동작을 하는 것이 관찰되었다."
+     },
+     {
+      "number": "2",
+      "deficiency": "There is a failure to thoroughly review any unexplained discrepancy, the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+      "detail": "Specifically, Deviation DEV-2026-022 was initiated on 27 APR26 for a leak identified at ther [redacted] I [ ~on the sterile final bag (Internal MPG Lot Number: [ [redacted], Manufacturer Lot Number: t [redacted] during Aseptic Process Simulation, Lot #·~ 1 b) (4) The Vendor Corrective Action (VCN-2026-003) report determined that the affected [redacted] Iwere assembled prior to the vendor's implementation of 100% leak testing requirements and that the manufacturer's prior process controls and verification methods utilized during that manufacturing period may not have provided the same level of leak integrity assurance. Although the firm quarantined and rejected the remaining units of the impacted Final Bag (MPG Lot Number# [ [redacted] ·7the investigation did not extend to the approximately:ibfi4l batches ofdrug product which were manufactured using the respective lot ofbags, including Ethanol 70% Injection (v/v), Lot # MFG-PC004(B)-024-26 (Beyond Use Date: 24NOV26) which was released for distribution (Quantity Releasedi [redacted] Syringes).",
+      "deficiency_ko": "설명되지 않은 불일치, 또는 배치나 그 구성 성분이 규격 중 어느 하나라도 충족하지 못한 경우에 대해, 해당 배치가 이미 유통되었는지와 관계없이 철저히 검토하지 않았다.",
+      "detail_ko": "구체적으로, 일탈 DEV-2026-022는 무균공정 모의시험 로트 번호 [가림] 중 무균 최종 백(내부 MPG 로트 번호: [가림], 제조업체 로트 번호: [가림])의 [가림]에서 확인된 누출에 대해 2026-04-27 개시되었다. 공급업체 시정조치(VCN-2026-003) 보고서는 공급업체가 100% 누출 시험 요건을 시행하기 전에 영향을 받은 [가림]이 조립되었으며, 그 제조 기간에 사용된 제조업체의 이전 공정 관리와 확인 방법이 같은 수준의 누출 완전성을 보증하지 못했을 수 있다고 판단했다. 회사는 영향을 받은 최종 백(MPG 로트 번호 [가림])의 남은 수량을 격리하고 불합격 처리했으나, 해당 로트의 백을 사용하여 제조한 약 [가림]개 배치의 의약품으로는 조사를 확대하지 않았다. 여기에는 유통을 위해 출하된 Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-024-26(사용기한: 2026-11-24, 출하 수량: 주사기 [가림]개)이 포함된다."
+     },
+     {
+      "number": "3",
+      "deficiency": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet each appropriate specification as a condition for their approval and release.",
+      "detail": "Specifically, The firm's procedure SOP No: S 700360 \"Particulate Inspection Procedure for Sterile Injectables\", Version No: 04, Effective Date: 07AUG26 has not established separate action limits for major and minor defect categories during 100% visual inspection of Ethanol 70% Injection (v/v) drug products. Specifically, major and minor defects are grouped together under a single combined reject rate action limit o£ [redacted] % (Alert Limit: [redacted] % but (b) <4>%); the combined action limit does not allow for independent detection of, and response to, elevated rate ofmajor or minor defects individually.",
+      "deficiency_ko": "품질관리부서가 수행하는 시료채취와 시험의 합격 기준이, 의약품 배치가 승인·출하의 조건으로 각 적절한 규격을 충족함을 보증하기에 적절하지 않다.",
+      "detail_ko": "구체적으로, 회사의 절차 SOP No: S 700360 \"Particulate Inspection Procedure for Sterile Injectables\"(버전 04, 시행일 2026-08-07)는 Ethanol 70% Injection (v/v) 의약품의 100% 육안검사 중 중요(major) 결함과 경미(minor) 결함 범주별로 조치한계를 따로 정하지 않았다. 구체적으로 중요 결함과 경미 결함이 [가림]%의 단일 합산 불량률 조치한계(경고한계: [가림]%)로 묶여 있으며, 이 합산 조치한계로는 중요 결함 또는 경미 결함 각각의 상승을 독립적으로 감지하고 대응할 수 없다."
+     },
+     {
+      "number": "4",
+      "deficiency": "Your firm failed to establish written procedures for production and process controls designed to assure that the drug products have the identity, strength, purity, and quality that they are purported or represented to possess.",
+      "detail": "Specifically, The Batch Production Record (BPR) for Ethanol 70% Injection (v/v) does not include acceptance criteria for in-process Quality checks performed during filling operations. The BPR instructs Quality personnel to inspect(b) <4>syringes every: [redacted] Iafter the start ofaseptic filling for container closure, fill volume, and defects, and further instructs that ifdefects are identified, an additional !bH•i syringes are to be inspected. However, the BPR does not define acceptance criteria for determining whether the results of either the initial or expanded sample are acceptable or unacceptable, the maximum number of allowable defects before filling operations must be paused, or the conditions under which a deviation investigation must be initiated. For example, a review of the batch record for Ethanol 70% Injection (v/v), Batch No. MFG­ PC004(B)-009-26 (Filled: ~b) (4) I; BUD: 18AUG2026), revealed that during Quality Check'<b>< 4>rfime: f. [redacted] Jtwo (2) syringes with cosmetic defects were identified, and during Quality Check (l>H•i(Time: 1 [redacted] one (1) syringe with cosmetic defect was identified; in both instances, LI additional syringes were inspected and no further defects were found, and filling operations continued without a determination as to whether the identified defects were acceptable.",
+      "deficiency_ko": "회사는 의약품이 표방하거나 표시한 확인(identity), 함량, 순도, 품질을 갖추도록 보장하기 위한 생산 및 공정 관리의 문서화된 절차를 수립하지 않았다.",
+      "detail_ko": "구체적으로, Ethanol 70% Injection (v/v)의 제조기록서(BPR)에는 충전 작업 중 수행하는 공정 중 품질 점검의 합격 기준이 없다. 제조기록서는 품질 담당자에게 무균 충전 시작 후 [가림]마다 용기 마개, 충전량, 결함에 대해 주사기 [가림]개를 검사하게 하고, 결함이 확인되면 주사기를 추가로 [가림]개 검사하게 한다. 그러나 제조기록서에는 최초 시료 또는 확대 시료의 결과가 합격인지 불합격인지 판단하는 합격 기준, 충전 작업을 중단해야 하기 전 허용되는 최대 결함 수, 일탈 조사를 시작해야 하는 조건이 정해져 있지 않다. 예를 들어 Ethanol 70% Injection (v/v) 배치 No. MFG-PC004(B)-009-26(충전일 [가림]; 사용기한 2026-08-18)의 제조기록서를 검토한 결과, 품질 점검 [가림](시간: [가림]) 중 외관상 결함이 있는 주사기 2개가 확인되었고, 품질 점검 [가림](시간: [가림]) 중 외관상 결함이 있는 주사기 1개가 확인되었다. 두 경우 모두 추가 주사기 [가림]개를 검사했고 더 이상의 결함은 발견되지 않았으며, 확인된 결함이 허용 가능한지 판단하지 않은 채 충전 작업이 계속되었다."
+     },
+     {
+      "number": "5",
+      "deficiency": "Actual yield and percentages of theoretical yield are not detennined at the conclusion ofeach appropriate phase ofmanufacturing ofthe drug product.",
+      "detail": "Specifically, The firm does not conduct a direct comparison of actual yield to theoretical yield upon completion of manufacturing. For example, a review ofthe batch record for Ethanol 70% Injection (v/v) Batch# MFG­ PC004(B)-012-26 (Filled:[ [redacted] 1 BUD:26AUG2026) revealed that the firm's percent yield fonnula incorporates both the actual yield [redacted] syringes) and calculated losses f1>><4 syringes) in the numerator prior to dividing by the theoretical yielct\"«6)14}] syringes) which resulted in a reconciled yield off(of(4) L)after sterilef [redacted] f7 and sterile filling processes. However. when the actual yield alone is compared to the theoretical yield, the result is!f6f (r51 o [redacted] I which was not calculated after manufacturing. AdditionalJy, while the firm has established an acceptance criterion for the reconciled yield, it has not established an acceptance criterion for a direct actual-to­ theoretical yield comparison.",
+      "deficiency_ko": "의약품 제조의 각 적절한 단계가 끝날 때 실제 수율과 이론 수율 대비 백분율이 결정되지 않았다.",
+      "detail_ko": "구체적으로, 회사는 제조 완료 시 실제 수율과 이론 수율을 직접 비교하지 않는다. 예를 들어 Ethanol 70% Injection (v/v) 배치# MFG-PC004(B)-012-26(충전일 [가림]; 사용기한 2026-08-26)의 제조기록서를 검토한 결과, 회사의 수율 백분율 공식은 실제 수율([가림] 주사기)과 계산된 손실([가림] 주사기)을 분자에 함께 넣은 뒤 이론 수율([가림] 주사기)로 나누며, 그 결과 멸균 [가림] 및 무균 충전 공정 뒤의 조정 수율이 [가림]으로 나왔다. 그러나 실제 수율만 이론 수율과 비교하면 그 결과는 [가림]이며, 이는 제조 뒤에 계산되지 않았다. 또한 회사는 조정 수율에 대해서는 합격 기준을 정했으나 실제 수율과 이론 수율의 직접 비교에 대해서는 합격 기준을 정하지 않았다."
+     }
+    ],
+    "inspectors": [
+     "Annet R. Rajan",
+     "Amatul H. Marium"
+    ]
+   },
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "지원 인력으로 분류된 작업자의 손가락 끝 조치한계가 과학적 근거 없이 정해져 있었고, 같은 작업자가 ISO 7 실에서 ISO 5 후드 안으로 장갑 낀 손을 직접 넣는 작업을 했다(관찰 1). 회사는 ISO 5 후드 표면에서 Micrococcus luteus 1 CFU가 회수된 뒤 조사 DEV-2025-063을 시작했으나, 같은 배치 작업자 손가락 끝의 1 CFU가 조치한계를 넘지 않았다는 이유로 균 동정과 오염원 평가를 하지 않았다(관찰 1).",
+      "citation": "21 CFR 211.113(b)",
+      "risk": "ISO 5 후드 표면 회수 균의 오염원에서 작업자가 배제되지 않았다(관찰 1)."
+     },
+     {
+      "observation": "곰팡이가 환경 모니터링 표면 시료에서 회수되었으나 위험평가나 조사가 수행되지 않았고, 절차에도 허용할 수 없는(objectionable) 미생물 회수 시의 위험평가 지침이 없다(관찰 1). 2025년 10월 무균공정 모의시험이 모사한 개입 횟수를 두 배치의 제조기록서상 개입 횟수가 초과했으나 일탈은 시작되지 않았다(관찰 1)."
+     },
+     {
+      "observation": "무균공정 모의시험 중 확인된 최종 백 누출에 대한 조사가 그 백 로트로 제조된 의약품 배치로 확대되지 않았다(관찰 2).",
+      "citation": "21 CFR 211.192",
+      "risk": "해당 백 로트로 제조된 Ethanol 70% Injection (v/v) Lot MFG-PC004(B)-024-26이 출하 승인되었다(관찰 2)."
+     },
+     {
+      "observation": "100% 육안검사의 중요(major) 결함과 경미(minor) 결함이 단일 합산 조치한계로 묶여 각각의 상승을 독립적으로 감지할 수 없다(관찰 3). 제조기록서의 공정 중 품질 점검에 합격 기준이 없어 외관상 결함이 확인된 뒤에도 허용 여부 판단 없이 충전이 계속되었다(관찰 4). 회사는 제조 완료 시 실제 수율과 이론 수율을 직접 비교하지 않는다(관찰 5)."
+     }
+    ],
+    "inspectional_significance": "실사는 2026-11-02부터 2026-11-13까지 8일 동안 진행되었다. 회사는 누출이 확인된 백 로트로 제조된 배치 가운데 Ethanol 70% Injection (v/v) Lot MFG-PC004(B)-024-26을 출하 승인했다(관찰 2). 이 배치의 사용기한은 2026-11-24이다(관찰 2). 두 배치의 제조기록서에서 개입 횟수가 무균공정 모의시험이 모사한 횟수를 초과했으나 일탈은 시작되지 않았다(관찰 1).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/about-fda/office-inspections-and-investigations/oii-foia-electronic-reading-room",
+    "official_url": "https://www.fda.gov/media/197442/download",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "곰팡이가 환경 모니터링에서 검출됐으나 위험평가·조사 없음",
+   "en": {
+    "title_issue": "Aseptic monitoring and process simulation gaps",
+    "summary": "FDA issued a Form 483 with five observations to Molecular PharmaGroup LLC, an outsourcing facility, citing contamination-prevention procedures for sterile products, deviation investigations, visual inspection limits, in-process check criteria and yield calculations.",
+    "implication": "On 11/03/2026 investigators observed an operator classified as support personnel make direct gloved hand entry into the ISO 5 hood (Observation 1). Interventions in production batches exceeded the number simulated in the APS, and no deviation was initiated (Observation 1). Ethanol 70% Injection (v/v) Lot # MFG-PC004(B)-024-26, made with the affected bag lot, was released for distribution (Observation 2). The firm did not compare actual yield directly with theoretical yield; its formula added calculated losses to the numerator (Observation 5).",
+    "key_facts": [
+     "Observation 1: procedures to prevent microbiological contamination of sterile products deficient — environmental and personnel monitoring, aseptic process simulation, aseptic technique",
+     "Observation 2: investigation of a final bag leak not extended to drug product batches made with that bag lot",
+     "Observation 3: major and minor defects in 100% visual inspection grouped under a single combined reject rate action limit",
+     "Observation 4: batch production record lacks acceptance criteria for in-process quality checks during filling"
+    ],
+    "checks": [
+     "Do you open a deviation when production interventions exceed those simulated in the APS? (Observation 1)",
+     "When a component leaks, do you investigate distributed batches made with the same component lot? (Observation 2)",
+     "Do you set separate action limits for major and minor visual inspection defects? (Observation 3)"
+    ],
+    "hook_line": "Fungus recovered in environmental monitoring without risk assessment or investigation"
+   },
+   "inspection": {
+    "v": 1,
+    "counts": [
+     {
+      "sev": "observation",
+      "n": 5
+     }
+    ],
+    "items": [
+     {
+      "no": "1",
+      "sev": "observation",
+      "orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed.",
+      "text": "무균이라고 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차가 확립되어 있지 않고, 문서화되어 있지 않으며, 준수되지 않았다."
+     },
+     {
+      "no": "2",
+      "sev": "observation",
+      "orig": "There is a failure to thoroughly review any unexplained discrepancy, the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+      "text": "설명되지 않은 불일치, 또는 배치나 그 구성 성분이 규격 중 어느 하나라도 충족하지 못한 경우에 대해, 해당 배치가 이미 유통되었는지와 관계없이 철저히 검토하지 않았다."
+     },
+     {
+      "no": "3",
+      "sev": "observation",
+      "orig": "Acceptance criteria for the sampling and testing conducted by the quality control unit is not adequate to assure that batches of drug products meet each appropriate specification as a condition for their approval and release.",
+      "text": "품질관리부서가 수행하는 시료채취와 시험의 합격 기준이, 의약품 배치가 승인·출하의 조건으로 각 적절한 규격을 충족함을 보증하기에 적절하지 않다."
+     },
+     {
+      "no": "4",
+      "sev": "observation",
+      "orig": "Your firm failed to establish written procedures for production and process controls designed to assure that the drug products have the identity, strength, purity, and quality that they are purported or represented to possess.",
+      "text": "회사는 의약품이 표방하거나 표시한 확인(identity), 함량, 순도, 품질을 갖추도록 보장하기 위한 생산 및 공정 관리의 문서화된 절차를 수립하지 않았다."
+     },
+     {
+      "no": "5",
+      "sev": "observation",
+      "orig": "Actual yield and percentages of theoretical yield are not detennined at the conclusion ofeach appropriate phase ofmanufacturing ofthe drug product.",
+      "text": "의약품 제조의 각 적절한 단계가 끝날 때 실제 수율과 이론 수율 대비 백분율이 결정되지 않았다."
+     }
+    ],
+    "actions": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
+   "render_order": 2,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "Huons Co., Ltd.",
+   "title_issue": "제천 137번지 공장 수입경보 66-40 등재",
+   "summary": "FDA가 2026년 12월 22일 휴온스의 제천 137 Bio Valley-Ro 공장을 수입경보 66-40에 올렸다. 4월에 먼저 오른 100 Bio-Valley-Ro 공장과 다른 곳이다.",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-40"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "Huons Co., Ltd."
+    },
+    {
+     "label": "소재지",
+     "value": "137 Bio Valley-Ro, Jecheon, Chungcheongbuk KOREA (THE REPUBLIC OF)"
+    },
+    {
+     "label": "제품범위",
+     "value": "All Drugs and Drug Products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+     "translation": "해당 물품은 801(a)(3)에 따라 수입 거부 대상이다. 의약품 등의 제조·가공·포장·보관에 쓰인 방법과 관리가 501(a)(2)(B)에서 말하는 현행 CGMP에 맞지 않는 것으로 보이기 때문이다."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "적용 조항: 연방식품의약품화장품법 501(a)(2)(B), CGMP(경보 66-40에 오른 업체에 공통인 문구)",
+    "당국 조치: 미국 수입 시 물리적 검사 없이 억류 대상",
+    "이전 기록: 다른 공장(100 Bio-Valley-Ro)이 2026-04-03 등재, 같은 100번지 공장의 경고서한 2026-06-23 게시·Form 483 2026-11-12 게시"
+   ],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "제천 137 Bio Valley-Ro 공장의 모든 의약품이 대상",
+   "en": {
+    "title_issue": "137 Bio Valley-Ro site on Import Alert 66-40",
+    "summary": "FDA added the Huons site at 137 Bio Valley-Ro, Jecheon, to Import Alert 66-40 on December 22, 2026. It is a different site from 100 Bio-Valley-Ro, which was listed in April.",
+    "implication": "",
+    "key_facts": [
+     "Cited provision: Section 501(a)(2)(B), CGMP (wording common to all firms on Import Alert 66-40)",
+     "Agency action: subject to detention without physical examination at U.S. import",
+     "Earlier records: a different site (100 Bio-Valley-Ro) was listed 2026-04-03; the warning letter posted 2026-06-23 and the Form 483 posted 2026-11-12 are for that 100 Bio-Valley-Ro site"
+    ],
+    "checks": [],
+    "hook_line": "All drugs from the 137 Bio Valley-Ro site in Jecheon are covered"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "137530cbc9e1",
+   "render_order": 3,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "CGMP",
+   "headline_target": "S.S.S. Company - International",
+   "title_issue": "원료 시험 없이 공급업체 시험성적서 의존",
+   "summary": "FDA가 애틀랜타의 일반의약품 제조소 S.S.S. Company - International에 경고서한을 발행했다. 원료 시험 미실시, 기준일탈(OOS) 조사 미흡, 품질부서 책임 미이행 등 위반 3건을 지적했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "137530cbc9e1"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "S.S.S. Company - International"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/10/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "위반 1: 에탄올·글리세린 등 원료를 직접 시험하지 않고 공급업체 시험성적서(COA)에 의존 (21 CFR 211.84(a))",
+    "위반 2: 안정성 기준일탈 조사 미흡, 용수 시스템의 Ralstonia pickettii 반복 검출 미조사 (21 CFR 211.192)",
+    "위반 3: 품질부서 책임 미이행 — 공정 밸리데이션·시험실 관리·안정성 프로그램 (21 CFR 211.22)",
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신, CGMP 컨설턴트 고용 권고"
+   ],
+   "implication": "회사는 2026-07-13 회신에서 디에틸렌글리콜·에틸렌글리콜과 메탄올 시험을 외부 시험기관에 맡기겠다고 약속했다(위반 1). FDA는 이미 유통된 제품을 포함한 영향 범위와 위험을 다루지 않았다며 회신을 받아들이지 않았다(위반 1). FDA는 서한일로부터 30일 안에 고위험 원료 보관 검체의 디에틸렌글리콜·에틸렌글리콜 시험 결과를 내겠다는 약속을 요구했다(위반 1). 한 로트는 12개월 안정성 시점에서 기준일탈이 나왔고, 회사는 병에서 시료가 증발했다고 보고 새 시료 두 개로 재시험했다(위반 2). FDA는 최초 결과를 무효화할 과학적 근거가 부족했다고 판단했다(위반 2). 2024년 7월부터 2026년 5월까지 Ralstonia pickettii가 반복 검출됐고 미생물 조치 한도도 여러 번 넘었다(위반 2). 회사는 기준일탈 조사 절차 개정을 회신했으나 FDA는 반복 오염의 위험과 재발 방지 조치가 빠졌다고 판단했다(위반 2). FDA는 품질부서가 권한·자원·감독을 갖췄음을 회신이 보여 주지 못했다고 판단했다(위반 3).",
+   "checks": [
+    "에탄올 원료 로트마다 메탄올 시험을 직접 하는가? (위반 1)",
+    "글리세린 로트마다 디에틸렌글리콜·에틸렌글리콜 시험을 직접 하는가? (위반 1)",
+    "안정성 기준일탈을 시료 문제로 무효화할 때 과학적 근거를 기록하는가? (위반 2)"
+   ],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 3,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "Your firm failed to withhold from use each lot of components, drug product containers, and closures until the lot had been sampled, tested, or examined, as appropriate, and released for use by the quality control unit (21 CFR 211.84(a)).",
+      "citation": "21 CFR 211.84(a)",
+      "statement_ko": "회사는 구성성분·의약품 용기·마개의 각 로트를 시료채취·시험 또는 적절히 검사하고 품질관리부서가 사용을 승인할 때까지 사용하지 못하도록 보류하지 않았다 (21 CFR 211.84(a))."
+     },
+     {
+      "number": "2",
+      "statement": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "citation": "21 CFR 211.192",
+      "statement_ko": "회사는 배치 또는 그 구성성분이 규격을 충족하지 못하거나 설명되지 않는 불일치가 있을 때, 그 배치가 이미 출하되었는지와 관계없이 철저히 조사하지 않았다 (21 CFR 211.192)."
+     },
+     {
+      "number": "3",
+      "statement": "Your firm’s quality unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22).",
+      "citation": "21 CFR 211.22",
+      "statement_ko": "회사의 품질부서는 제조된 의약품이 CGMP를 준수하고 확인(identity)·함량(strength)·품질(quality)·순도(purity)의 정해진 규격을 충족하도록 보증할 책임을 이행하지 못했다 (21 CFR 211.22)."
+     }
+    ]
+   },
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 211.84(a)",
+      "original": "1. Your firm failed to withhold from use each lot of components, drug product containers, and closures until the lot had been sampled, tested, or examined, as appropriate, and released for use by the quality control unit (21 CFR 211.84(a)). You failed to adequately test and examine components, including ethanol and glycerin, used in the manufacture of your over-the-counter (OTC) drug products. You also relied on your component suppliers’ certificates of analysis (COAs) without conducting your own testing or establishing the reliability of your component suppliers’ testing at appropriate intervals.",
+      "description": "회사는 구성성분·의약품 용기·마개의 각 로트를 시료채취·시험·검사하고 품질관리부서가 사용을 승인할 때까지 사용하지 못하도록 보류하지 않았다(21 CFR 211.84(a)). 회사는 일반의약품 제조에 쓴 에탄올과 글리세린 등 구성성분을 적절히 시험·검사하지 않았다. 또한 공급업체의 시험성적서(COA)에 의존하면서 자체 시험을 하지 않았고, 공급업체 시험의 신뢰성을 적절한 주기로 확인하지도 않았다.",
+      "risk": "시험하지 않은 구성성분이 일반의약품 제조에 쓰여 품질 보증 근거가 공급업체 시험성적서뿐이다(위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.84(a)",
+      "original": "However, you did not determine if this ethyl alcohol met appropriate quantitative limits for organic impurities, including methanol. You accepted this lot of ethyl alcohol using a supplier COA that lacked any analysis for impurities. The use of ethyl alcohol contaminated with methanol has resulted in various lethal poisoning incidents in humans worldwide.",
+      "description": "그러나 회사는 이 에틸알코올이 메탄올을 포함한 유기 불순물의 적절한 정량 한도에 부합하는지 확인하지 않았다. 회사는 불순물 분석이 전혀 없는 공급업체 시험성적서로 이 에틸알코올 로트를 인수했다. 메탄올에 오염된 에틸알코올의 사용은 전 세계에서 사람의 치명적인 중독 사고를 여러 차례 일으켰다.",
+      "risk": "불순물 분석이 없는 시험성적서로 인수한 에틸알코올의 메탄올 한도를 확인하지 못한 채 제조에 쓰였다(위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.84(a)",
+      "original": "Glycerin You accepted and used glycerin in the manufacture of your OTC drug products without conducting specific identity testing for diethylene glycol (b)(4) ethylene glycol (EG) prior to release and use in manufacturing. Instead, you relied on the supplier’s COA for these results without appropriate testing for DEG/EG. Moreover, you accepted these results without establishing the reliability of your supplier’s testing at appropriate intervals. The use of ingredients contaminated with DEG or EG has resulted in various lethal poisoning incidents in humans worldwide.",
+      "description": "회사는 글리세린을 인수해 일반의약품 제조에 사용하면서, 출고·제조 사용 전에 디에틸렌글리콜 [가림] 에틸렌글리콜(EG)에 대한 특정 확인시험을 하지 않았다. 대신 회사는 DEG/EG에 대한 적절한 시험 없이 이 결과를 공급업체 시험성적서에 의존했다. 더구나 공급업체 시험의 신뢰성을 적절한 주기로 확인하지 않은 채 그 결과를 받아들였다. DEG 또는 EG에 오염된 원료의 사용은 전 세계에서 사람의 치명적인 중독 사고를 여러 차례 일으켰다.",
+      "risk": "DEG/EG 시험 없이 공급업체 시험성적서만으로 글리세린을 사용했다(위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "Your investigations failed to identify a scientifically supported root cause, assess other potentially affected batches, or take appropriate corrective actions. Instead, you relied on unsupported conclusions and continued monitoring despite potential drug product risks.",
+      "description": "회사의 안정성시험 기준일탈(OOS) 조사는 과학적으로 뒷받침되는 근본 원인을 찾지 못했고, 영향을 받았을 수 있는 다른 배치를 평가하지 않았으며, 적절한 시정조치도 하지 않았다 (위반 2). 그 대신 회사는 근거 없는 결론에 의존했고, 의약품에 위험이 있을 수 있는데도 모니터링을 계속했다 (위반 2).",
+      "risk": "원문은 근본 원인을 찾고 영향을 받았을 수 있는 배치를 모두 평가하고 재발을 막으려면, 철저하고 기록이 충분하며 과학적으로 타당한 조사가 꼭 필요하다고 적었다 (위반 2)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "From July 2024 through May 2026, your firm identified numerous microbiological recoveries of Ralstonia pickettii, a Gram-negative, biofilm-forming organism, from your water system. During this period, your water system, in several incidents, also exceeded your action limit for microbiological content. Despite these objectionable recoveries, your firm failed to adequately trend microbiological data, investigate the root cause of the recurring contamination, and assess the need for appropriate corrective actions, including sanitization of the (b)(4) system.",
+      "description": "2024년 7월부터 2026년 5월까지 회사는 용수 시스템에서 그람음성 바이오필름 형성 균인 Ralstonia pickettii가 반복해서 검출된 것을 확인했다. 같은 기간 용수 시스템은 여러 차례 미생물 조치한계를 초과하기도 했다. 이처럼 허용할 수 없는(objectionable) 미생물이 검출되었는데도 회사는 미생물 데이터를 적절히 추이 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며, [가림] 시스템의 소독을 포함한 적절한 시정 조치의 필요성을 평가하지 않았다.",
+      "risk": "용수 시스템의 Ralstonia pickettii 반복 검출에 원인 조사와 시정 조치가 없었다(위반 2)."
+     },
+     {
+      "citation": "21 CFR 211.22",
+      "original": "3. Your firm’s quality unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22). Your quality unit (QU) lacked adequate control over your OTC drug product manufacturing operations and failed to ensure that you had adequate procedures. For example, your QU failed to ensure: Establishment of appropriate written procedures for production and process controls, including adequate process validation following significant manufacturing changes (21 CFR 211.100(a)). Use of adequate laboratory control mechanisms (e.g., microbiological method suitability and system suitability controls for analytical testing) (21 CFR 211.160(a)). Establishment of an adequate ongoing stability program (21 CFR 211.166(a)).",
+      "description": "회사의 품질부서는 제조된 의약품이 CGMP를 준수하고 확인(identity)·함량(strength)·품질(quality)·순도(purity)의 정해진 규격을 충족하도록 보증할 책임을 이행하지 못했다(21 CFR 211.22). 품질부서는 일반의약품 제조 작업을 적절히 통제하지 못했고 적절한 절차가 갖춰지도록 보증하지 못했다. 예를 들어 품질부서는 다음을 보증하지 못했다. 중대한 제조 변경 뒤의 적절한 공정 밸리데이션을 포함한 생산·공정관리 서면 절차의 수립(21 CFR 211.100(a)). 적절한 시험실 관리 수단(예: 미생물 시험법 적합성 및 분석 시험의 시스템 적합성 관리)의 사용(21 CFR 211.160(a)). 적절한 지속적 안정성 프로그램의 수립(21 CFR 211.166(a)).",
+      "risk": "품질부서가 생산 절차·시험실 관리·안정성 프로그램을 통제하지 못했다(위반 3)."
+     }
+    ],
+    "fda_evaluation": "FDA는 위반 1~3에 대한 회신이 모두 미흡하다고 적었다. 위반 1의 회신은 CGMP 결함의 범위와 영향, 의약품 품질과 안전성에 미치는 위험을 충분히 다루지 않았고, 이미 유통한 제품이 받을 수 있는 영향도 충분히 다루지 않았다고 판단했다. 위반 2의 회신은 기준일탈 조사 부실의 전체 범위와 영향을 평가했음을 보이지 못했고, 되풀이되는 오염의 시정조치도 제시하지 않았다고 판단했다. 위반 3의 회신은 품질부서에 CGMP 결함을 찾아 고칠 권한·자원·감독이 있음을 보이지 못했고, 제안한 조치로 지속적인 준수가 보장된다는 근거도 충분히 내지 않았다고 판단했다.",
+    "required_remediation": {
+     "deadline": "서한 수령 후 15영업일 이내 서면 회신(CDER-OC-OMQ-Communications@fda.hhs.gov, 회신에 FEI 1012915 표기). 위반 1의 DEG/EG 시험 결과는 서한일로부터 30일 이내에 제출 약속",
+     "items": [
+      "고위험 구성성분 전 로트의 보관시료로 DEG·EG 시험을 하고 결과를 서한일로부터 30일 이내에 제출하겠다는 약속. 보관시료가 없으면 해당 완제의약품 배치 전체의 보관시료를 DEG·EG 시험(위반 1)",
+      "DEG·EG 오염 위험이 있는 성분(글리세린 포함)을 함유하고 유통기한 내인 의약품의 전체 위험평가(위반 1)",
+      "해당 성분 로트와 관련 의약품의 안전성을 판단하는 즉각적 조치. 오염 로트의 고객 통지·회수 포함(위반 1)",
+      "공급망을 보호하는 추가 시정 및 예방조치(CAPA). 모든 입고 원료 로트가 적격 제조업체 제품이고 안전하지 않은 불순물이 없도록 하는 조치 포함(위반 1)",
+      "성분 로트별로 확인·함량·품질·순도 규격 적합성을 어떻게 시험할지의 설명. 공급업체 시험성적서를 받아들이려면 최초 밸리데이션과 주기적 재밸리데이션으로 신뢰성을 확립하는 방법. 입고 성분 로트마다 최소 한 가지 특정 확인시험을 항상 수행하겠다는 약속(위반 1)",
+      "고위험 성분의 입고 로트 합부 판정에 쓰는 화학 품질관리 규격(위반 1)",
+      "성분·용기·마개의 모든 공급업체가 적격인지, 유통기한 또는 재시험일이 적절히 지정됐는지 판단하는 포괄적·독립적 물질 시스템 검토(위반 1)",
+      "의약품을 시험하는 위탁 시설의 적격성평가·감독 프로그램 요약(위반 1)",
+      "모든 성분 시험으로 각 성분 제조업체 시험성적서의 신뢰성을 평가한 결과 요약과 이 시험성적서 밸리데이션 프로그램의 표준작업절차서(SOP)(위반 1)",
+      "미국용 제품에서 실사 시작일 기준 최근 3년간 무효 처리된 모든 기준일탈(OOS) 결과(공정 중·출하·안정성 시험 포함)의 소급 독립 검토와 결과 보고서(위반 2)",
+      "기준일탈 및 한도이탈 결과 조사 시스템의 포괄적 검토·개선 계획. 품질부서의 시험실 조사 감독, 시험실 관리 부적합 경향의 식별, 시험실 편차 원인의 해소, 시험실 원인을 확정하지 못할 때 제조 원인의 철저한 조사 개시, 조사와 시정 및 예방조치의 적절한 범위 설정, 개정된 기준일탈 조사 절차, 한도이탈 결과 처리 시스템의 유사한 검토·개선을 포함(위반 2)",
+      "관찰된 [가림] 실패가 현재 미국에 유통 중이거나 유통기한 내인 모든 의약품 로트의 품질에 미치는 영향의 상세 위험평가와 그에 따른 조치(고객 통지·회수 등)(위반 2)",
+      "품질부서가 효과적으로 기능하도록 권한과 자원을 부여하는 포괄적 평가·개선 계획. 절차의 견고성·적절성 판단, 모든 운영에 걸친 독립적 품질부서 감독, 품질부서 판정 전 각 배치와 관련 정보의 완전한 최종 검토, 조사의 감독·승인과 기타 품질부서 업무 수행, 경영진이 품질보증을 어떻게 지원할지의 설명을 포함(위반 3)",
+      "제품 수명주기 동안의 관리 상태를 보증하는 밸리데이션 프로그램과 관련 절차의 상세 요약. 공정성능적격성평가, 배치 내·배치 간 변동의 지속 모니터링, 설비·시설 적격성평가 프로그램 설명 포함(위반 3)",
+      "시험실의 관행·절차·방법·설비·문서화·감독·분석자 역량의 포괄적 평가와, 그에 근거한 시험실 시스템 개선·효과 평가 계획(위반 3)",
+      "안정성 프로그램의 적절성을 확보하는 포괄적 평가와 시정 및 예방조치 계획. 안정성 지표 시험법, 출하 전 시판 용기·마개 시스템으로 한 안정성 시험, 매년 제품별 대표 배치를 추가하는 지속 프로그램, 시점별 시험 항목의 상세 정의, 이 요소들을 설명하는 모든 절차를 포함(위반 3)"
+     ]
+    },
+    "administrative_risks": "FDA는 해결되지 않은 위반이 다른 연방 기관의 계약 수주를 막을 수 있다고 적었다. FDA는 위반을 해결하지 않으면 수출증명서 발급을 보류할 수 있다고 적었다. FDA는 회사를 제조업체로 적은 신규 신청이나 보충 신청의 승인을 위반이 완전히 해결되고 CGMP 준수를 확인할 때까지 보류할 수 있다고 적었다. FDA는 시정 조치 완료를 확인하려고 재실사를 할 수 있다고 적었다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sss-company-738500-international",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "글리세린을 디에틸렌글리콜 시험 없이 공급업체 시험성적서로 사용함",
+   "en": {
+    "title_issue": "Components used on supplier COAs without testing",
+    "summary": "FDA issued a warning letter to S.S.S. Company - International, an OTC drug manufacturer in Atlanta, citing three violations including failure to test components, inadequate OOS investigations and quality unit failures.",
+    "implication": "In its July 13, 2026 response the firm committed to using a third-party contract laboratory for DEG/EG and methanol testing (Violation 1). FDA found the response inadequate because it did not address the scope and impact on products already distributed (Violation 1). FDA asked for a commitment to provide DEG and EG results from retains of all high-risk component lots no later than 30 calendar days from the letter (Violation 1). One lot failed at the 12-month stability interval; the firm attributed the OOS result to evaporation of the sample and retested two new samples (Violation 2). FDA found insufficient scientific justification to invalidate the initial result (Violation 2). From July 2024 through May 2026 Ralstonia pickettii was recovered repeatedly and the action limit was exceeded in several incidents (Violation 2). The firm described an updated OOS procedure, but FDA found the recurring contamination risk and corrective actions unaddressed (Violation 2). FDA found the response did not show the quality unit has the authority, resources and oversight needed (Violation 3).",
+    "key_facts": [
+     "Violation 1: components including ethanol and glycerin not tested; reliance on supplier certificates of analysis (21 CFR 211.84(a))",
+     "Violation 2: inadequate stability OOS investigations; recurring Ralstonia pickettii in the water system not investigated (21 CFR 211.192)",
+     "Violation 3: quality unit responsibilities not fulfilled — process validation, laboratory controls, stability program (21 CFR 211.22)",
+     "Agency action: written response within 15 business days of receipt; CGMP consultant recommended"
+    ],
+    "checks": [
+     "Do you test every ethanol component lot for methanol yourself? (Violation 1)",
+     "Do you test every glycerin lot for DEG and EG yourself? (Violation 1)",
+     "When you invalidate a stability OOS result as a sample problem, do you document the scientific justification? (Violation 2)"
+    ],
+    "hook_line": "Glycerin used on supplier certificates without testing for diethylene glycol"
+   },
+   "inspection": {
+    "v": 1,
+    "counts": [
+     {
+      "sev": "violation",
+      "n": 3
+     }
+    ],
+    "items": [
+     {
+      "no": "1",
+      "sev": "violation",
+      "orig": "Your firm failed to withhold from use each lot of components, drug product containers, and closures until the lot had been sampled, tested, or examined, as appropriate, and released for use by the quality control unit (21 CFR 211.84(a)).",
+      "text": "회사는 구성성분·의약품 용기·마개의 각 로트를 시료채취·시험 또는 적절히 검사하고 품질관리부서가 사용을 승인할 때까지 사용하지 못하도록 보류하지 않았다 (21 CFR 211.84(a)).",
+      "clause": "21 CFR 211.84(a)"
+     },
+     {
+      "no": "2",
+      "sev": "violation",
+      "orig": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "text": "회사는 배치 또는 그 구성성분이 규격을 충족하지 못하거나 설명되지 않는 불일치가 있을 때, 그 배치가 이미 출하되었는지와 관계없이 철저히 조사하지 않았다 (21 CFR 211.192).",
+      "clause": "21 CFR 211.192"
+     },
+     {
+      "no": "3",
+      "sev": "violation",
+      "orig": "Your firm’s quality unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22).",
+      "text": "회사의 품질부서는 제조된 의약품이 CGMP를 준수하고 확인(identity)·함량(strength)·품질(quality)·순도(purity)의 정해진 규격을 충족하도록 보증할 책임을 이행하지 못했다 (21 CFR 211.22).",
+      "clause": "21 CFR 211.22"
+     }
+    ],
+    "actions": []
+   },
+   "card_weight": "deep"
+  },
+  {
+   "id": "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
+   "render_order": 4,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "FDA 수입경보",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "FDA 수입경보",
+   "headline_target": "KM PHARMACEUTICAL CO., LTD.",
+   "title_issue": "평택 공장 수입경보 66-40 등재",
+   "summary": "FDA가 2026년 12월 17일 KM PHARMACEUTICAL의 평택 공장을 수입경보 66-40에 올렸다. 대상은 모든 의약품이다.",
+   "facts": [
+    {
+     "label": "등재일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "66-40"
+    },
+    {
+     "label": "제조소/업체",
+     "value": "KM PHARMACEUTICAL CO., LTD."
+    },
+    {
+     "label": "소재지",
+     "value": "121 Pyeongtaekangro268beon-Gil, Poseung-Eup, Pyeongtaek, Gyeonggi KOREA (THE REPUBLIC OF)"
+    },
+    {
+     "label": "제품범위",
+     "value": "All Drugs and Drug Products"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+     "translation": "해당 물품은 801(a)(3)에 따라 수입 거부 대상이다. 의약품 등의 제조·가공·포장·보관에 쓰인 방법과 관리가 501(a)(2)(B)에서 말하는 현행 CGMP에 맞지 않는 것으로 보이기 때문이다."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "적용 조항: 연방식품의약품화장품법 501(a)(2)(B), CGMP(경보 66-40에 오른 업체에 공통인 문구)",
+    "당국 조치: 미국 수입 시 물리적 검사 없이 억류 대상",
+    "이전 기록: 같은 주소 공장의 경고서한 2023-08-08 게시"
+   ],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "평택 공장의 모든 의약품이 대상",
+   "en": {
+    "title_issue": "Pyeongtaek site on Import Alert 66-40",
+    "summary": "FDA added the KM PHARMACEUTICAL site in Pyeongtaek to Import Alert 66-40 on December 17, 2026. The listing covers all drugs and drug products.",
+    "implication": "",
+    "key_facts": [
+     "Cited provision: Section 501(a)(2)(B), CGMP (wording common to all firms on Import Alert 66-40)",
+     "Agency action: subject to detention without physical examination at U.S. import",
+     "Earlier records: a warning letter to the site at the same address was posted 2023-08-08"
+    ],
+    "checks": [],
+    "hook_line": "All drugs from the Pyeongtaek site are covered"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "0adb7bef2c82",
+   "render_order": 5,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "WHO",
+   "headline_target": "Updated nitrosamines contamination policy",
+   "title_issue": "니트로사민 오염 정책 개정",
+   "summary": "WHO 의약품 사전적격성평가팀이 원료의약품(API)과 완제의약품의 니트로사민 오염 정책 개정판을 게시했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "0adb7bef2c82"
+    },
+    {
+     "label": "주제",
+     "value": "Updated nitrosamines contamination policy"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "적용 대상: 사전적격성평가팀에 원료의약품 마스터파일·완제의약품 자료를 내는 신청자(검색 확인)"
+   ],
+   "implication": "단기 치료 제품은 노출 기간에 맞춰 조정한 허용 섭취 한도를 제안할 수 있다(검색 확인). 니트로사민이 검출되면 사전적격성평가팀에 즉시 알린다(검색 확인).",
+   "checks": [
+    "사전적격성평가 품목의 니트로사민 검출 시 사전적격성평가팀에 즉시 알리는 절차가 있는가?",
+    "단기 치료 제품의 니트로사민 허용 섭취 한도를 노출 기간에 맞춰 조정할 근거 자료가 있는가?"
+   ],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/news",
+    "official_url": "https://extranet.who.int/prequal/news/updated-nitrosamines-contamination-policy",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "원료의약품·완제의약품 니트로사민 오염 정책 개정판 게시",
+   "en": {
+    "title_issue": "Updated nitrosamines contamination policy",
+    "summary": "The WHO Prequalification Team - Medicines published an updated nitrosamines contamination policy for active pharmaceutical ingredients (APIs) and finished pharmaceutical products (FPPs).",
+    "implication": "For short-term treatment products, applicants may propose acceptable intake limits adjusted to the duration of exposure (confirmed by search). Detected nitrosamines are to be reported to the Prequalification Team immediately (confirmed by search).",
+    "key_facts": [
+     "Applies to: applicants submitting APIMF or FPP dossiers to the Prequalification Team (confirmed by search)"
+    ],
+    "checks": [
+     "Do you have a procedure to notify the Prequalification Team immediately when nitrosamines are detected in prequalified products?",
+     "Do you have supporting data to adjust nitrosamine acceptable intake limits to exposure duration for short-term treatment products?"
+    ],
+    "hook_line": "WHO prequalification team updates nitrosamine policy for drug substances and products"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "gmpinspect-1QAVyxNrk5_",
+   "render_order": 6,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "GMP실사",
+   "headline_target": "(주)셀비온",
+   "title_issue": "데이터 완전성·적격성평가 지적",
+   "summary": "식약처(서울지방식품의약품안전청)가 (주)셀비온의 무균 주사제 제조소 정기 실태조사에서 지적(보완)사항이 있다고 판정했다. 지적은 모두 기타 등급이다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAVyxNrk5_"
+    },
+    {
+     "label": "제조소",
+     "value": "(주)셀비온"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-04-08~2026-04-10"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 시설장비 기타 [별표1] 제2.2 자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 보완완료 [별표1] 제9.2 작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것 이행계획서 타당 제조 기타 [별표1] 제6.3 질소 가스 분배시스템의 적격성 평가 미흡사항 이행계획서 타당 품질경영 기타 [별표1]…",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "지적 1: 자동화장치 등 데이터 완전성(백업, 표준시계, 권한) 미흡 — 보완완료",
+    "지적 2: 작업복 최대 세탁 횟수·멸균 주기를 포함한 적격성평가 실시 — 이행계획서 타당",
+    "평가 결과: 지적(보완)사항 있음, 모두 기타",
+    "후속: 데이터 완전성·포장 공정·반품 보관 건은 보완완료, 나머지는 이행계획서 타당"
+   ],
+   "implication": "실사 대상 제형은 동결건조주사제와 주사제다. 일탈·기준일탈 조사와 공급업체 평가 미흡도 지적됐다(이행계획서 타당). 시험 기록 관련 데이터 완전성 미흡도 지적됐다(보완완료). 반품 보관용 케이지의 온·습도 점검도 지적됐다(보완완료). 기타 지적은 이행계획 확인 후 타당성이 인정되면 GMP 적합판정서를 발급한다.",
+   "checks": [
+    "자동화장치의 백업·표준시계·권한을 데이터 완전성 기준으로 관리하는가? (지적 1)",
+    "작업복 적격성평가에 최대 세탁 횟수와 멸균 주기가 들어 있는가? (지적 2)",
+    "질소 가스 분배시스템의 적격성평가를 했는가? (지적 3)"
+   ],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAVyxNrk5_",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "질소 가스 분배시스템 적격성평가 미흡, 이행계획서 타당",
+   "en": {
+    "title_issue": "Data integrity and qualification findings",
+    "summary": "MFDS (Seoul Regional Office) found deficiencies in a routine GMP inspection of a sterile injectable manufacturing site. All findings were classed as other.",
+    "implication": "The dosage forms inspected were lyophilized injections and injections. Deviation and OOS investigations and supplier evaluation were also cited (action plan accepted). Data integrity of test records was also cited (corrected). Temperature and humidity checks of the returns storage cage were also cited (corrected). For findings classed as other, a GMP certificate is issued once the action plan is confirmed as appropriate.",
+    "key_facts": [
+     "Finding 1: data integrity of automated equipment (backup, standard clock, access rights) deficient — corrected",
+     "Finding 2: qualification including maximum gown washing count and sterilization cycles required — action plan accepted",
+     "Outcome: deficiencies found, all classed as other",
+     "Follow-up: data integrity, packaging process and returns storage findings corrected; the rest accepted on action plans"
+    ],
+    "checks": [
+     "Do you control backup, standard clock and access rights of automated equipment as data integrity requirements? (Finding 1)",
+     "Does gown qualification include the maximum washing count and sterilization cycles? (Finding 2)",
+     "Have you qualified the nitrogen gas distribution system? (Finding 3)"
+    ],
+    "hook_line": "Nitrogen gas distribution system qualification deficient; action plan accepted"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "gmpinspect-1QAbRjHVJCk",
+   "render_order": 7,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "Xellia Pharmaceuticals ApS 외 5곳",
+   "title_issue": "지적 없는 GMP 실사 결과 6건",
+   "summary": "식약처가 공개한 GMP 실사 결과 가운데 지적(보완)사항이 없었던 6건을 한 장으로 묶었다. 제조소와 실사기간은 이 카드의 목록에 있다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1QAbRjHVJCk"
+    },
+    {
+     "label": "제조소",
+     "value": "Xellia Pharmaceuticals ApS"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-06-02~2026-06-04"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "건수: 6건 (평가 결과 지적(보완)사항 없음)",
+    "출처: 식약처 GMP 실사 결과 공개"
+   ],
+   "implication": "지적이 없었다는 것은 그 제조소가 해당 시점 실사를 통과했다는 사실까지를 말한다. 해외 위탁·수탁 후보를 볼 때 실사 이력이 공개된 제조소인지 자체가 선별 기준이 되므로, 목록에 자사 공급망 제조소가 있는지 확인하는 용도로 쓴다.",
+   "checks": [
+    "목록에 자사 위탁·수탁 제조소가 있는지 확인",
+    "해당 시 실사 시점과 자사 실사·감사 주기의 정합성 점검"
+   ],
+   "source_body_captured": true,
+   "merged_count": 6,
+   "merged_items": [
+    "Xellia Pharmaceuticals ApS · 2026-06-02~2026-06-04",
+    "Megafine Pharma (P) Ltd. · 2026-06-02~2026-06-04",
+    "Delta Synthetic Co., Ltd. · 2026-06-09~2026-06-11",
+    "Adragos Pharma Maf S.A.S. · 2026-06-16~2026-06-18",
+    "Dishman Carbogen Amcis Limited · 2026-06-16~2026-06-18",
+    "LTS Lohmann Therapie-Systeme AG · 2026-06-23~2026-06-25"
+   ],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1QAbRjHVJCk",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "GMP inspections with no findings (6)",
+    "summary": "MFDS published 6 GMP inspection results with no deficiencies raised. The sites and inspection dates are listed on this card.",
+    "implication": "No findings means the site passed that inspection at that time, nothing more. Whether a site has a published inspection record is itself a screening criterion for overseas contract partners, so use this list to check for sites in your own supply chain.",
+    "key_facts": [
+     "Count: 6 inspections with no deficiencies raised",
+     "Source: MFDS published GMP inspection results"
+    ],
+    "checks": [
+     "Check the list for your own contract manufacturing sites"
+    ]
+   },
+   "merged_noun": "건",
+   "merged_multi_firm": true,
+   "card_weight": "row"
+  },
+  {
+   "id": "admin-2026009236",
+   "render_order": 8,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "에스티인터내셔널주식회사",
+   "title_issue": "첨부문서 교환 문구 누락·반품 시험 미흡",
+   "summary": "식약처가 에스티인터내셔널주식회사에 해당 품목 판매업무정지 15일과 수입업무정지 3개월을 처분했다. 수입 의약품 첨부 문서에 변질 의약품 교환 내용을 적지 않았고, 반품 건의 시험검사를 철저히 하지 않았다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-04"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026009236"
+    },
+    {
+     "label": "업체",
+     "value": "에스티인터내셔널주식회사"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목 판매업무정지 15일(2026. 12. 24. ~ 2027. 1. 7.) 및 해당 품목 수입업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n   - 해당 품목: ‘더존오팔레센스에프15%(메론향)‘"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음\n○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "위반: 첨부 문서에 사용기한 경과·변질 의약품의 교환 대상과 교환방법을 기재하지 않고 수입·판매",
+    "위반: 반품 건에 입고부터 출고까지 필요한 시험검사·검정을 철저히 하지 않음",
+    "처분: 해당 품목 판매업무정지 15일(2026-12-24~2027-01-07), 수입업무정지 3개월(2026-12-24~2027-03-23)"
+   ],
+   "implication": "",
+   "checks": [
+    "반품된 의약품을 다시 출고하기 전에 시험검사를 하는가?",
+    "수입 의약품 첨부 문서에 변질·오염 의약품의 교환 대상과 방법이 적혀 있는가?"
+   ],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "「약사법」제58조제1항제4호",
+      "original": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음",
+      "description": "수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 첨부문서에 사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법을 기재하지 않고 수입 및 판매했다."
+     },
+     {
+      "citation": "「약사법」제42조제5항",
+      "original": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+      "description": "수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대해 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않았다."
+     }
+    ],
+    "disposition_basis": "처분은 해당 품목 판매업무정지 15일(2026-12-24~2027-01-07)과 해당 품목 수입업무정지 3개월(2026-12-24~2027-03-23)이다. 해당 품목은 ‘더존오팔레센스에프15%(메론향)’이다. 최종처분일자는 2026-12-04이다. 처분문은 적용법령으로 「약사법」제58조제1항제4호, 제76조, 제42조제5항과 「의약품 등의 안전에 관한 규칙」제70조제1항제4호, 제60조제1항제5호, 제2항제1호 및 [별표6의2]를 적었다. 처분문은 「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」제95조 관련 [별표 8]의 Ⅱ. 개별기준 제38호 라목, Ⅰ. 일반기준 제8호 라목, Ⅱ. 개별기준 제25호 가목도 적용법령으로 적었다.",
+    "required_remediation": {
+     "deadline": "판매업무정지 2026-12-24~2027-01-07, 수입업무정지 2026-12-24~2027-03-23",
+     "items": [
+      "해당 품목 판매업무정지 15일(2026-12-24~2027-01-07)",
+      "해당 품목 수입업무정지 3개월(2026-12-24~2027-03-23)"
+     ]
+    },
+    "administrative_risks": "처분문의 공개종료일자는 2027-06-23이다. 처분문은 「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」제95조 관련 [별표 8]을 적용법령으로 적었다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009236",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "첨부 문서 교환 안내 누락, 판매 15일·수입 3개월 정지",
+   "en": {
+    "title_issue": "Exchange notice missing; return tests inadequate",
+    "summary": "MFDS suspended an importer's sales operations for the product for 15 days and import operations for 3 months. The package insert lacked the exchange notice for expired or spoiled products, and returned goods were not thoroughly tested.",
+    "implication": "",
+    "key_facts": [
+     "Violation: imported and sold without stating in the package insert which expired or spoiled products are exchanged and how",
+     "Violation: required testing or inspection of returned goods from receipt to release not performed thoroughly",
+     "Sanction: 15-day suspension of sales (2026-12-24~2027-01-07) and 3-month suspension of imports (2026-12-24~2027-03-23) for the product"
+    ],
+    "checks": [
+     "Do you test returned products before releasing them again?",
+     "Does the package insert of each imported product state which spoiled or contaminated products are exchanged and how?"
+    ],
+    "hook_line": "Package insert lacked exchange notice; 15-day sales and 3-month import suspension"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "data0010-15328",
+   "render_order": 9,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차",
+   "title_issue": "바이오 위탁개발생산 적합인증 절차",
+   "summary": "식약처가 바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차를 공개했다. 「바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법」 시행에 따른 것이다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0010-15328"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "적용 대상: 바이오의약품 위탁개발생산업체"
+   ],
+   "implication": "절차에는 변경적합인증 평가신청서, 적합인증서, 적합인증 갱신신청서, 영문증명서 서식이 붙임으로 실렸다. 바이오의약품 위탁개발생산 업체 평가 절차 지침 적용 사례가 참고로 실렸다.",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0010",
+    "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15328",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Bio CDMO certification evaluation procedure",
+    "summary": "MFDS published an evaluation procedure for certification of biopharmaceutical contract development and manufacturing against manufacturing and quality control standards. It follows the enforcement of the special act on regulatory support for biopharmaceutical contract development and manufacturing companies.",
+    "implication": "The procedure attaches forms for a change certification evaluation application, the certificate, a certification renewal application and an English certificate. Application examples of the evaluation procedure for these companies are included for reference.",
+    "key_facts": [
+     "Applies to: biopharmaceutical contract development and manufacturing organizations"
+    ],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "data0011-16059",
+   "render_order": 10,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "의약외품 영업자 회수 가이드라인",
+   "title_issue": "의약외품 영업자 회수 가이드라인",
+   "summary": "식약처가 의약외품 영업자 회수 가이드라인을 공개했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16059"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약외품 영업자 회수 가이드라인"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16059",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Guideline on quasi-drug voluntary recalls",
+    "summary": "MFDS published a guideline on recalls of quasi-drugs carried out by business operators.",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "data0011-16053",
+   "render_order": 11,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+   "title_issue": "AI 디지털의료기기 품질관리 사례집",
+   "summary": "식약처가 2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집을 공개했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16053"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Case book on AI digital device quality",
+    "summary": "MFDS published a 2026 case book on technical support for quality management of digital medical devices that apply AI technology.",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "data0011-16061",
+   "render_order": 12,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)",
+   "title_issue": "인체세포등 관리업 질의응답집",
+   "summary": "식약처가 첨단재생바이오법 인체세포등 관리업 분야의 자주 묻는 질의응답집을 공개했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16061"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "적용 대상: 첨단재생바이오법 인체세포등 관리업 분야"
+   ],
+   "implication": "이 질의응답집은 법적 효력이 없는 민원인 안내서다(검색 확인). 인체세포등 운송 책임은 관리업자에게 있다고 답했다(검색 확인). 위탁자가 수탁자 시설의 적합 여부를 확인하도록 답했다(검색 확인). 수출국 제조원의 수행 여부를 확인·문서화하도록 답했다(검색 확인).",
+   "checks": [
+    "인체세포등 운송 책임을 관리업자가 지도록 절차서에 정해 두었는가?",
+    "위탁 시 수탁자 시설의 적합 여부를 확인한 기록이 있는가?"
+   ],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16061",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Q&A on human cell processing business",
+    "summary": "MFDS published a frequently asked questions document on the human cell processing business under the Advanced Regenerative Bio Act.",
+    "implication": "The Q&A is a guidance for petitioners with no legal force (confirmed by search). It states that the processing business holder is responsible for transport of human cells (confirmed by search). It states that the contract giver should confirm the suitability of the contract acceptor's facility (confirmed by search). It states that performance by the manufacturer in the exporting country should be confirmed and documented (confirmed by search).",
+    "key_facts": [
+     "Applies to: human cell processing business under the Advanced Regenerative Bio Act"
+    ],
+    "checks": [
+     "Do your procedures assign responsibility for transporting human cells to the processing business holder?",
+     "When outsourcing, do you have records confirming the suitability of the contract acceptor's facility?"
+    ]
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "data0008-15223",
+   "render_order": 13,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시(제2026-92호,2026.12.22.)",
+   "title_issue": "시험·검사기관 평가 규정 일부개정",
+   "summary": "식약처가 「식품·의약품분야 시험·검사기관 평가에 관한 규정」 일부개정을 고시했다(제2026-92호).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0008-15223"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시(제2026-92호,2026.12.22.)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0008",
+    "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15223",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Testing laboratory evaluation rule amended",
+    "summary": "MFDS issued a partial amendment to its regulation on the evaluation of food and drug testing and inspection laboratories (Notice No. 2026-92).",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "recall-14b93266512a",
+   "render_order": 14,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "주식회사 월드허브",
+   "title_issue": "관능(성상) 부적합 회수",
+   "summary": "월드유백피가 관능(성상) 부적합으로 회수됐다(회수명령, 강제).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-14b93266512a"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사 월드허브"
+    },
+    {
+     "label": "제품",
+     "value": "월드유백피"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "관능 (성상) 부적합",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 관능(성상) 부적합",
+    "제품·범위: 월드유백피",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "200406872",
+    "std_cd": "8800668006404,8800668006411,8800668006428",
+    "bizrno": "5058140127"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "월드유백피, 관능(성상) 부적합으로 회수명령(강제)",
+   "en": {
+    "title_issue": "Recall for failed organoleptic (appearance) test",
+    "summary": "One product was recalled for failing the organoleptic (appearance) test (mandatory recall order).",
+    "implication": "",
+    "key_facts": [
+     "Reason: organoleptic test (appearance) failure",
+     "Product and scope: one product",
+     "Type: mandatory recall order"
+    ],
+    "checks": [],
+    "hook_line": "One product recalled for failed organoleptic (appearance) test (mandatory)"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "recall-c45366f311f2",
+   "render_order": 15,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "나눔제약주식회사 나눔곡기생 외 1품목",
+   "title_issue": "관능(성상) 부적합 회수",
+   "summary": "나눔곡기생 외 1품목이 동일 사유인 관능(성상) 부적합으로 일괄 회수됐다(회수명령, 강제).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-c45366f311f2"
+    },
+    {
+     "label": "업체",
+     "value": "나눔제약주식회사"
+    },
+    {
+     "label": "제품",
+     "value": "나눔곡기생 외 1품목"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "관능(성상) 부적합",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 관능(성상) 부적합",
+    "제품·범위: 나눔곡기생 외 1품목(동일 사유 2품목)",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "201502016",
+    "std_cd": "8800610002805,8800610002812,8800610044706,8800610044713",
+    "bizrno": "5058176945"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "나눔곡기생",
+    "나눔매괴화"
+   ],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "나눔곡기생 외 1품목, 관능(성상) 부적합으로 회수명령(강제)",
+   "en": {
+    "title_issue": "Recall for organoleptic (appearance) failure",
+    "summary": "Two products were recalled together for the same reason, failing the organoleptic (appearance) test (mandatory recall order).",
+    "implication": "",
+    "key_facts": [
+     "Reason: organoleptic (appearance) test failure",
+     "Product and scope: two products recalled for the same reason",
+     "Type: mandatory recall order"
+    ],
+    "checks": [],
+    "hook_line": "Two products recalled for failing the organoleptic (appearance) test (mandatory)"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "recall-1dd3ec06e60a",
+   "render_order": 16,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)성원제약 1.키와어린이농축가글액(세틸피리디늄염화물) 외 1품목",
+   "title_issue": "외부 포장 제조번호·사용기한 미기재",
+   "summary": "키와어린이농축가글액(세틸피리디늄염화물) 등 2품목이 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)로 회수됐다(회수명령, 강제). 동일 사유 2품목 일괄 회수다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-1dd3ec06e60a"
+    },
+    {
+     "label": "업체",
+     "value": "(주)성원제약"
+    },
+    {
+     "label": "제품",
+     "value": "1.키와어린이농축가글액(세틸피리디늄염화물) 외 1품목"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)",
+    "제품·범위: 키와어린이농축가글액(세틸피리디늄염화물) 외 1품목, 동일 사유 2품목 일괄 회수",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [
+    "출하 전 외부 포장에 제조번호와 사용기한이 인쇄됐는지 확인하는가?",
+    "포장 기재사항 확인 결과를 제조번호별로 기록하는가?"
+   ],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202005749",
+    "bizrno": "2048175757"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "1.키와어린이농축가글액(세틸피리디늄염화물)",
+    "1.키와고체치약"
+   ],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "가글액 외 1품목, 포장 제조번호·사용기한 미기재로 회수",
+   "en": {
+    "title_issue": "Batch number and expiry missing from outer package",
+    "summary": "A children's concentrated gargle (cetylpyridinium chloride) and one other product were recalled because the outer package lacked some required labeling (batch number and expiry date) (mandatory recall order). Two products were recalled together for the same reason.",
+    "implication": "",
+    "key_facts": [
+     "Reason: some outer package labeling missing (batch number and expiry date)",
+     "Product and scope: a children's concentrated gargle (cetylpyridinium chloride) and one other product, recalled together for the same reason",
+     "Type: mandatory recall order"
+    ],
+    "checks": [
+     "Do you verify before shipment that the batch number and expiry date are printed on the outer package?",
+     "Do you record package labeling checks for each batch?"
+    ],
+    "hook_line": "Gargle and one other product recalled; batch number and expiry missing from package"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "recall-221c5aede11d",
+   "render_order": 17,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "씨케이(주)",
+   "title_issue": "품질부적합(성상) 회수",
+   "summary": "씨케이곡기생이 품질부적합(성상)으로 회수됐다(회수명령, 강제).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-221c5aede11d"
+    },
+    {
+     "label": "업체",
+     "value": "씨케이(주) "
+    },
+    {
+     "label": "제품",
+     "value": "씨케이곡기생"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(성상)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 품질부적합(성상)",
+    "제품·범위: 씨케이곡기생",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "200701580",
+    "std_cd": "8800619002301,8800619002318,8800619002325,8800619002332",
+    "bizrno": "2048123491"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "씨케이곡기생, 품질부적합(성상)으로 회수명령(강제)",
+   "en": {
+    "title_issue": "Recall for quality failure (appearance)",
+    "summary": "One product was recalled for a quality failure (appearance) (mandatory recall order).",
+    "implication": "",
+    "key_facts": [
+     "Reason: quality failure (appearance)",
+     "Product and scope: one product",
+     "Type: mandatory recall order"
+    ],
+    "checks": [],
+    "hook_line": "One product recalled for quality failure (appearance) (mandatory)"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "recall-7d01cbdd39c1",
+   "render_order": 18,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)대륙공업",
+   "title_issue": "품질부적합(형상) 회수",
+   "summary": "클린앤영화이트소프트황사방역마스크(KF94)(대형)가 품질부적합(형상)으로 회수됐다(회수명령, 강제).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-23"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-7d01cbdd39c1"
+    },
+    {
+     "label": "업체",
+     "value": "(주)대륙공업"
+    },
+    {
+     "label": "제품",
+     "value": "클린앤영화이트소프트황사방역마스크(KF94)(대형)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(형상)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 품질부적합(형상)",
+    "제품·범위: 클린앤영화이트소프트황사방역마스크(KF94)(대형)",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202105347",
+    "bizrno": "8498501376"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "KF94 방역마스크(대형), 품질부적합(형상)으로 회수명령(강제)",
+   "en": {
+    "title_issue": "Recall for quality failure (shape)",
+    "summary": "A KF94 mask product (large) was recalled for a quality failure (shape) (mandatory recall order).",
+    "implication": "",
+    "key_facts": [
+     "Reason: quality failure (shape)",
+     "Product and scope: a KF94 mask product (large)",
+     "Type: mandatory recall order"
+    ],
+    "checks": [],
+    "hook_line": "KF94 mask (large) recalled for quality failure (shape) (mandatory)"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "recall-8600e40bae25",
+   "render_order": 19,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)보령",
+   "title_issue": "PTP포장 충전 불량(누락) 회수",
+   "summary": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)이 PTP포장 중 충전 불량(누락)으로 회수됐다(영업자 회수).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-22"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-8600e40bae25"
+    },
+    {
+     "label": "업체",
+     "value": "(주)보령"
+    },
+    {
+     "label": "제품",
+     "value": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "PTP포장 중 충전 불량(누락)에 따른 영업자 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: PTP포장 중 충전 불량(누락)",
+    "제품·범위: 카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)",
+    "구분: 영업자 회수"
+   ],
+   "implication": "",
+   "checks": [
+    "PTP포장 공정에서 포켓마다 정제 충전 누락을 확인하는가?",
+    "충전 누락이 나온 포장 라인의 다른 제조번호도 확인하는가?"
+   ],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "202600607",
+    "std_cd": "8806419088408,8806419088415",
+    "bizrno": "2088100281"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "카나브젯정, 포장 중 충전 불량(누락)으로 영업자 회수",
+   "en": {
+    "title_issue": "Recall for missing fill in blister packaging",
+    "summary": "A fimasartan potassium, atorvastatin and ezetimibe combination tablet product was recalled for missing fill during PTP blister packaging (voluntary recall).",
+    "implication": "",
+    "key_facts": [
+     "Reason: missing fill during PTP blister packaging",
+     "Product and scope: a fimasartan potassium, atorvastatin and ezetimibe 30/20/10 mg combination tablet product",
+     "Type: voluntary recall"
+    ],
+    "checks": [
+     "Do you check every blister pocket for missing tablets during PTP packaging?",
+     "When missing fill is found, do you also check other batches on the same packaging line?"
+    ],
+    "hook_line": "Fimasartan combination tablet recalled for missing fill in blister packaging (voluntary)"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "hc-83135",
+   "render_order": 20,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Advantage Solutions Inc.",
+   "title_issue": "점안액 감염 위험 회수",
+   "summary": "Health Canada가 TheraTears Lubricant Eye Drops(15·30 mL)의 감염 위험 회수를 알렸다(Type I). 회수 사유 분류는 오염(Contamination)이다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83135"
+    },
+    {
+     "label": "업체",
+     "value": "Advantage Solutions Inc."
+    },
+    {
+     "label": "제품",
+     "value": "TheraTears Lubricant Eye Drops (15 and 30 mL), DIN 02248854"
+    },
+    {
+     "label": "Class",
+     "value": "Type I"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Contamination",
+     "translation": "오염"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 감염 위험, 당국 사유 분류는 오염(Contamination)",
+    "제품·범위: TheraTears Lubricant Eye Drops 15 mL·30 mL, DIN 02248854",
+    "등급: Type I",
+    "조치: 사용 중지, 약국에 반납해 폐기"
+   ],
+   "implication": "Health Canada는 감염 위험을 회수 이유로 들었다. 사용 뒤 눈 통증·분비물·발열·얼굴 통증이나 압박감 같은 감염 징후가 있으면 의료 전문가와 상담하라고 안내했다.",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "action": "Do not use the affected product. Return it to your local pharmacy for proper disposal.Consult a healthcare professional if you have used this product and experience signs of infection, such as eye pain, discharge, fever, or facial pain or pressure, or have other health concerns.Contact Medtech Products Inc. by calling 1-800-443-4908 or by email at medicalaffairs@prestigebrands.com if you have questions about this recall.Report any health product-related adverse reactions or complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/theratears-lubricant-eye-drops-recalled-due-risk-infection",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "윤활 점안액 15·30 mL, 감염 위험으로 Type I 회수",
+   "en": {
+    "title_issue": "Eye drops recalled due to risk of infection",
+    "summary": "Health Canada announced the recall of TheraTears Lubricant Eye Drops (15 and 30 mL) due to risk of infection (Type I). The recall issue category is contamination.",
+    "implication": "Health Canada cited a risk of infection. It advised consulting a healthcare professional if signs of infection such as eye pain, discharge, fever, or facial pain or pressure occur after use.",
+    "key_facts": [
+     "Reason: risk of infection; issue category contamination",
+     "Product and scope: TheraTears Lubricant Eye Drops 15 and 30 mL, DIN 02248854",
+     "Class: Type I",
+     "Action: do not use; return to a pharmacy for disposal"
+    ],
+    "checks": [],
+    "hook_line": "Lubricant eye drops, 15 and 30 mL, recalled due to risk of infection (Type I)"
+   },
+   "card_weight": "deep"
+  },
+  {
+   "id": "D-0202-2027",
+   "render_order": 21,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Granules Pharmaceuticals Inc.",
+   "title_issue": "니트로사민 불순물 허용 한도 초과",
+   "summary": "프라조신염산염 캡슐 2 mg·5 mg 2품목이 CGMP 이탈과 니트로사민 불순물(N-nitroso-prazosin Impurity C)의 FDA 허용 섭취 한도 초과로 회수됐다(Class II).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0202-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Granules Pharmaceuticals Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01) and b) 1000 capsules (NDC 76282-722-10) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432. 외 1품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "CGMP Deviations; presence of Nitrosamine Drug Substance Related Impurity (NDSRI), N-nitroso-prazosin Impurity C, above the FDA acceptable intake limit.",
+     "translation": "CGMP 이탈: 원료의약품 관련 니트로사민 불순물(NDSRI)인 N-nitroso-prazosin Impurity C가 FDA 허용 섭취 한도를 넘어 검출됨."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: CGMP 이탈, 니트로사민 불순물 N-nitroso-prazosin Impurity C가 FDA 허용 섭취 한도 초과",
+    "제품·범위: 프라조신염산염 캡슐 2 mg·5 mg(동일 사유 2품목), 2 mg 제품 21,744병",
+    "등급: Class II",
+    "조치: 업체 자진회수, 2026-11-19 착수, 서한으로 통보"
+   ],
+   "implication": "2 mg 제품은 미국 전역에 유통됐다. 회수는 진행 중이다.",
+   "checks": [
+    "프라조신염산염 제품에 대해 N-nitroso-prazosin Impurity C 위험 평가와 시험을 했는가?",
+    "니트로사민 불순물 결과를 FDA 허용 섭취 한도와 대조해 출하 판정에 반영하는가?"
+   ],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "21,744 bottles",
+    "distribution": "Nationwide within the U.S.A.",
+    "code_info": "a) [100-count] Batch, expiry:  Batch GPC240318A, exp 1/31/2027 and b) [1000-count] Batch, expiry:  GPC240034A , exp 12/31/2026 ; GPC240035A , exp 12/31/2026 ; GPC240036A , exp 12/31/2026 ; GPC240037A , exp 1/31/2027 ; GPC240038A , exp 1/31/2027 ; GPC240039A , exp 1/31/2027 ; GPC240210A , exp 1/31/2027 ; GPC240211A , exp 1/31/2027 ; GPC240212A , exp 1/31/2027 ; GPC240213A , exp 1/31/2027 ; GPC240214A , exp 1/31/2027 ; GPC240215A , exp 1/31/2027 ; GPC240216A , exp 1/31/2027 ; GPC240316A , exp 1/31/2027 ; GPC240317A , exp 1/31/2027 ; GPC240318B , exp 1/31/2027 ; GPC240319A , exp 1/31/2027 ; GPC240320A , exp 1/31/2027 ; GPC240324A , exp 3/31/2027 ; GPC240325A , exp 3/31/2027 ; GPC240552A , exp 3/31/2027 ; GPC240559A , exp 3/31/2027 ; GPC240560A , exp 3/31/2027 ; GPC240561A , exp 3/31/2027 ;",
+    "firm_location": "Chantilly, VA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-19"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-08"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PRAZOSIN HYDROCHLORIDE"
+     },
+     {
+      "label": "성분명",
+      "value": "PRAZOSIN HYDROCHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA214608"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01) and b) 1000 capsules (NDC 76282-722-10) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432.",
+    "Prazosin Hydrochloride Capsules, USP, 5 mg, a) 100 capsules (NDC 76282-723-01) and b) 250 capsules (NDC 76282-723-25) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432."
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "프라조신 캡슐, 니트로사민 불순물이 허용 섭취 한도 초과",
+   "en": {
+    "title_issue": "NDSRI above FDA acceptable intake limit",
+    "summary": "Prazosin hydrochloride capsules, 2 mg and 5 mg (two products), were recalled for CGMP deviations and the presence of the NDSRI N-nitroso-prazosin Impurity C above the FDA acceptable intake limit (Class II).",
+    "implication": "The 2 mg product was distributed nationwide within the USA. The recall is ongoing.",
+    "key_facts": [
+     "Reason: CGMP deviations; NDSRI N-nitroso-prazosin Impurity C above the FDA acceptable intake limit",
+     "Product and scope: prazosin hydrochloride capsules 2 mg and 5 mg (two products, same reason), 21,744 bottles of the 2 mg product",
+     "Class: Class II",
+     "Action: voluntary recall initiated by the firm on 2026-11-19, notified by letter"
+    ],
+    "checks": [
+     "Have you assessed and tested prazosin hydrochloride products for N-nitroso-prazosin Impurity C?",
+     "Do you compare nitrosamine impurity results against the FDA acceptable intake limit in release decisions?"
+    ],
+    "hook_line": "Prazosin capsules had a nitrosamine impurity above the FDA acceptable intake limit"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "recall-cc2de001d346",
+   "render_order": 22,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)네오메디제약",
+   "title_issue": "인장강도·점착력 품질부적합 회수",
+   "summary": "맘스덤네오드레싱(멸균반창고(1회용))이 품질부적합(인장강도 및 점착력)으로 회수됐다(회수명령, 강제).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-cc2de001d346"
+    },
+    {
+     "label": "업체",
+     "value": "(주)네오메디제약"
+    },
+    {
+     "label": "제품",
+     "value": "맘스덤네오드레싱(멸균반창고(1회용))"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(인장강도 및 점착력)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 품질부적합(인장강도 및 점착력)",
+    "제품·범위: 맘스덤네오드레싱(멸균반창고(1회용))",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202105029",
+    "bizrno": "2348106630"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "1회용 멸균반창고, 인장강도 및 점착력 품질부적합으로 회수명령(강제)",
+   "en": {
+    "title_issue": "Recall for tensile strength and adhesion failure",
+    "summary": "A single-use sterile adhesive bandage product was recalled for a quality failure in tensile strength and adhesion (mandatory recall order).",
+    "implication": "",
+    "key_facts": [
+     "Reason: quality failure (tensile strength and adhesion)",
+     "Product and scope: a single-use sterile adhesive bandage product",
+     "Type: mandatory recall order"
+    ],
+    "checks": [],
+    "hook_line": "Single-use sterile bandage recalled for tensile strength and adhesion failure (mandatory)"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "hc-83161",
+   "render_order": 23,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Bayer Inc.",
+   "title_issue": "라벨 로트 번호·사용기한 표시 문제 회수",
+   "summary": "Tinactin Powder(톨나프테이트 1% w/w 분말)가 포장 문제로 회수됐다(Type III). 해당 로트 라벨에 로트 번호와 사용기한이 빠졌을 수 있다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83161"
+    },
+    {
+     "label": "업체",
+     "value": "Bayer Inc."
+    },
+    {
+     "label": "브랜드",
+     "value": "Tinactin"
+    },
+    {
+     "label": "제품",
+     "value": "Tinactin Powder"
+    },
+    {
+     "label": "Class",
+     "value": "Type III"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Packaging",
+     "translation": "포장"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 포장 — 해당 로트 라벨에 로트 번호와 사용기한이 빠졌을 수 있음",
+    "제품·범위: Tinactin Powder(톨나프테이트 1% w/w, 분말)",
+    "등급: Type III"
+   ],
+   "implication": "",
+   "checks": [
+    "포장 공정에서 라벨의 로트 번호와 사용기한 인쇄를 확인하는 단계가 있는가?",
+    "출하 전 포장 검사에 로트 번호·사용기한 누락 확인 항목이 들어 있는가?"
+   ],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "ingredient": "Tolnaftate 1% w/w",
+    "dosage_form": "Powder",
+    "action": "Verify if your product is affected.Consult your healthcare provider prior to discontinuing use of the affected product, or for any health concerns.Contact the recalling firm if you have any questions about the recall.Report any health product related side effects to Health Canada.Report any other health product safety complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/tinactin-powder-affected-lot-may-be-missing-lot-number-and-expiry-date-label",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "톨나프테이트 분말, 라벨에 로트 번호·사용기한이 빠졌을 수 있음",
+   "en": {
+    "title_issue": "Label may lack lot number and expiry date",
+    "summary": "Tinactin Powder (tolnaftate 1% w/w) was recalled for a packaging issue (Type III). The affected lot may be missing the lot number and expiry date on the label.",
+    "implication": "",
+    "key_facts": [
+     "Reason: packaging — affected lot may be missing the lot number and expiry date on the label",
+     "Product and scope: Tinactin Powder (tolnaftate 1% w/w, powder)",
+     "Class: Type III"
+    ],
+    "checks": [
+     "Does your packaging process include a step to verify lot number and expiry date printing on labels?",
+     "Does pre-release packaging inspection check for missing lot numbers and expiry dates?"
+    ],
+    "hook_line": "Tolnaftate powder lot may be missing lot number and expiry date on the label, Type III"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "hc-83180",
+   "render_order": 24,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Rhinoclear Nasal Care Solutions Inc.",
+   "title_issue": "세균 오염 회수",
+   "summary": "Rhinorinse 1개 로트가 세균 오염으로 회수됐다(Type II).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83180"
+    },
+    {
+     "label": "업체",
+     "value": "Rhinoclear Nasal Care Solutions Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Rhinorinse by Rhinoclear Nasal Care Solutions Inc."
+    },
+    {
+     "label": "Class",
+     "value": "Type II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Contamination",
+     "translation": "오염"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 오염 — 세균 오염",
+    "제품·범위: Rhinorinse 1개 로트(천연 건강제품)",
+    "등급: Type II",
+    "조치: 해당 제품 사용 중지, 약국에 반납해 폐기"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "action": "Do not use the affected product. Return it to your local pharmacy for proper disposal.Seek medical attention if you or your child have used this product and are experiencing persistent or worsening symptoms, such as fevers, or facial pain or pressure. Consult a healthcare professional if you or your child have used this product and have health concerns.Contact Rhinoclear Nasal Care Solutions Inc. by email at solvetpharmacomplaints@avetlabs.com if you have questions about this recall.Report any health product-related side effects or complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "천연 건강제품, 세균 오염으로 Type II 회수",
+   "en": {
+    "title_issue": "Recall for bacterial contamination",
+    "summary": "One lot of Rhinorinse was recalled due to bacterial contamination (Type II).",
+    "implication": "",
+    "key_facts": [
+     "Reason: contamination — bacterial contamination",
+     "Product and scope: one lot of Rhinorinse (natural health product)",
+     "Class: Type II",
+     "Action: do not use the affected product, return it to a local pharmacy for disposal"
+    ],
+    "checks": [],
+    "hook_line": "Natural health product recalled for bacterial contamination, Type II"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "hc-83182",
+   "render_order": 25,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Linde Canada Inc",
+   "title_issue": "적절한 시험 없이 출하 회수",
+   "summary": "Nitrogen NF(질소 99 %, 가스)가 해당 로트를 적절한 시험 없이 출하한 사유로 회수됐다(Type III).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-24"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83182"
+    },
+    {
+     "label": "업체",
+     "value": "Linde Canada Inc"
+    },
+    {
+     "label": "브랜드",
+     "value": "Nitrogen"
+    },
+    {
+     "label": "제품",
+     "value": "Nitrogen NF"
+    },
+    {
+     "label": "Class",
+     "value": "Type III"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Other",
+     "translation": "기타"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 기타 — 해당 로트가 적절한 시험 없이 출하됨",
+    "제품·범위: Nitrogen NF(질소 99 %, 가스)",
+    "등급: Type III"
+   ],
+   "implication": "",
+   "checks": [
+    "가스 의약품 로트마다 출하 전 시험 결과가 승인된 뒤에만 출하되는가?",
+    "출하 판정 기록에서 시험 항목 누락을 확인하는 단계가 있는가?"
+   ],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "ingredient": "Nitrogen 99 %",
+    "dosage_form": "Gas",
+    "action": "Verify if your product is affected.Consult your healthcare provider prior to discontinuing use of the affected product, or for any health concerns.Contact the recalling firm if you have any questions about the recall.Report any health product related side effects to Health Canada.Report any other health product safety complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/nitrogen-nf-affected-lot-was-released-market-without-adequate-testing",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "질소 가스 로트, 적절한 시험 없이 출하돼 Type III 회수",
+   "en": {
+    "title_issue": "Released without adequate testing",
+    "summary": "Nitrogen NF (nitrogen 99 %, gas) was recalled because the affected lot was released to market without adequate testing (Type III).",
+    "implication": "",
+    "key_facts": [
+     "Reason: other — affected lot released to market without adequate testing",
+     "Product and scope: Nitrogen NF (nitrogen 99 %, gas)",
+     "Class: Type III"
+    ],
+    "checks": [
+     "Is each medicinal gas lot released only after its test results are approved?",
+     "Does the release record review check for missing test items?"
+    ],
+    "hook_line": "Nitrogen gas lot released to market without adequate testing, Type III"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "D-0198-2027",
+   "render_order": 26,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "NxStage Medical DELFLEX Peritoneal Dialysis Solution with 2.…",
+   "title_issue": "무균성 보증 결여(누출 의심) 회수",
+   "summary": "DELFLEX 복막투석액(2.5% 포도당) 2품목이 무균성 보증 결여로 회수됐다(Class II). 해당 제조번호의 1차 백 인쇄 부위 미세 천공으로 누출이 의심된다는 불만이 접수됐다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0198-2027"
+    },
+    {
+     "label": "업체",
+     "value": "NxStage Medical"
+    },
+    {
+     "label": "제품",
+     "value": "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/Low Calcium and Attached stay safe Exchange Set, 2,000 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. No. 054-20222.  Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC: 46163-209-92 외 1품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Lack of Assurance of Sterility: complaints have been received related to potential leaks from small perforations in the print area on the primary bag in the affected lots.",
+     "translation": "무균성 보증 결여: 해당 제조번호의 1차 백 인쇄 부위에 생긴 작은 천공으로 누출이 의심된다는 불만이 접수됐다."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 무균성 보증 결여 — 1차 백 인쇄 부위 미세 천공에 따른 누출 의심 불만 접수",
+    "제품·범위: DELFLEX 복막투석액 2.5% 포도당 2,000 mL·2,500 mL 단회용 백(동일 사유 2품목)",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [
+    "백 제품의 인쇄 부위에서 미세 천공을 확인하는 검사가 있는가?",
+    "누출 관련 불만이 들어오면 해당 제조번호의 무균성 보증을 평가하는가?"
+   ],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "3,272 cases (5 bags per case)",
+    "distribution": "Nationwide in the USA.",
+    "code_info": "Lot #: 25PGPD026, Exp. Date 5/31/2027; 26AGPD030, Exp. Date 7/31/2027; 25SGPD041, Exp. Date 6/30/2027",
+    "firm_location": "Lawrence, MA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-13"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-04"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "DELFLEX"
+     },
+     {
+      "label": "성분명",
+      "value": "DEXTROSE MONOHYDRATE, SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "INTRAPERITONEAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "NDA020171"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/Low Calcium and Attached stay safe Exchange Set, 2,000 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. No. 054-20222.  Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC: 46163-209-92",
+    "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/ Low Calcium and Attached stay\"safe Exchange Set, 2,500 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. NO. 054-25322. Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC 46163-209-94"
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "복막투석액 백 인쇄 부위 미세 천공 누출 의심 불만, Class II",
+   "en": {
+    "title_issue": "Lack of sterility assurance (potential leaks)",
+    "summary": "Two DELFLEX peritoneal dialysis solution products (2.5% dextrose) were recalled for lack of assurance of sterility (Class II). Complaints were received about potential leaks from small perforations in the print area on the primary bag in the affected lots.",
+    "implication": "The products were distributed nationwide in the USA.",
+    "key_facts": [
+     "Reason: lack of assurance of sterility — complaints of potential leaks from small perforations in the primary bag print area",
+     "Product and scope: DELFLEX peritoneal dialysis solution 2.5% dextrose, 2,000 mL and 2,500 mL single dose bags (two products, same reason)",
+     "Class: Class II"
+    ],
+    "checks": [
+     "Do you inspect the print area of bag products for small perforations?",
+     "When a leak complaint is received, do you assess sterility assurance for the affected lots?"
+    ],
+    "hook_line": "Complaints of potential leaks from small perforations in primary bag print area, Class II"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "D-0201-2027",
+   "render_order": 27,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Kobayashi America Manufacturing, LLC",
+   "title_issue": "CGMP 규정 관련 회수",
+   "summary": "콜타르 2% 함유 Psoriasin 보습 연고(119 g)가 CGMP 규정을 사유로 회수됐다(Class II).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0201-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Kobayashi America Manufacturing, LLC"
+    },
+    {
+     "label": "제품",
+     "value": "Psoriasin Deep Moisturizing Ointment, (Extra Strength with Coal Tar 2%), Net Wt…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "cGMP regulations",
+     "translation": "CGMP 규정"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: CGMP 규정(cGMP regulations)",
+    "제품·범위: Psoriasin Deep Moisturizing Ointment(콜타르 2%) 119 g 1품목",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "136656 units",
+    "distribution": "USA Nationwide",
+    "code_info": "Lot#: 066E5, 068E5, Exp 4/30/2027; 149G5, Exp 6/30/2027; 080L5, Exp 10/31/2027; 081L5, Exp 11/30/2027; 205M5, 206M5, Exp 12/31/2027; 100A6, Exp 2/29/2028; 051F6, 243E6, 108F6, Exp 5/31/2028",
+    "firm_location": "Dalton, GA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-12"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-07"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PSORIASIN"
+     },
+     {
+      "label": "성분명",
+      "value": "COAL TAR"
+     },
+     {
+      "label": "투여경로",
+      "value": "TOPICAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "M032"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "콜타르 2% 보습 연고가 CGMP 규정 사유로 회수, Class II",
+   "en": {
+    "title_issue": "Recall citing cGMP regulations",
+    "summary": "A Psoriasin moisturizing ointment with coal tar 2% (119 g) was recalled citing cGMP regulations (Class II).",
+    "implication": "The product was distributed nationwide in the USA.",
+    "key_facts": [
+     "Reason: cGMP regulations",
+     "Product and scope: Psoriasin Deep Moisturizing Ointment (coal tar 2%), 119 g, one product",
+     "Class: Class II"
+    ],
+    "checks": [],
+    "hook_line": "Coal tar 2% moisturizing ointment recalled citing cGMP regulations, Class II"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "D-0204-2027",
+   "render_order": 28,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "BioMed Laboratories, LLC.",
+   "title_issue": "안정성 자료 유효기간 미뒷받침 회수",
+   "summary": "리도카인 5% 항문용 크림(30 g)이 안정성 자료가 유효기간을 뒷받침하지 못해 회수됐다(Class II).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0204-2027"
+    },
+    {
+     "label": "업체",
+     "value": "BioMed Laboratories, LLC."
+    },
+    {
+     "label": "제품",
+     "value": "Anecream5 Lidocaine 5% Anorectal Cream, Net Wt."
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Stability Data Does Not Support Expiry",
+     "translation": "안정성 자료가 유효기간을 뒷받침하지 못함"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 안정성 자료가 유효기간을 뒷받침하지 못함",
+    "제품·범위: Anecream5 리도카인 5% 항문용 크림 30 g 1품목",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [
+    "출하 제품에 표시한 유효기간이 안정성 자료로 뒷받침되는가?",
+    "안정성 자료가 표시 유효기간을 뒷받침하지 못하면 출하 제품을 평가하는 절차가 있는가?"
+   ],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Two or more of the following: Email, Fax, Letter, Press Release, Telephone, Visit",
+    "notification_ko": "2가지 이상 병행",
+    "quantity": "56,472 tubes",
+    "distribution": "USA Nationwide",
+    "code_info": "Lot#: 010014, Exp 12/31/2026; 0001887140, Exp 6/30/2027;  0001904629, Exp 7/31/2027",
+    "firm_location": "Dallas, TX, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-12-03"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "ANECREAM 5"
+     },
+     {
+      "label": "성분명",
+      "value": "LIDOCAINE 5%"
+     },
+     {
+      "label": "주성분",
+      "value": "LIDOCAINE"
+     },
+     {
+      "label": "투여경로",
+      "value": "TOPICAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "M007"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "리도카인 5% 항문 크림, 안정성 자료가 유효기간을 뒷받침 못 함",
+   "en": {
+    "title_issue": "Stability data does not support expiry",
+    "summary": "A lidocaine 5% anorectal cream (30 g) was recalled because stability data does not support the expiry (Class II).",
+    "implication": "The product was distributed nationwide in the USA.",
+    "key_facts": [
+     "Reason: stability data does not support expiry",
+     "Product and scope: Anecream5 lidocaine 5% anorectal cream, 30 g, one product",
+     "Class: Class II"
+    ],
+    "checks": [
+     "Is the labeled expiry of released products supported by stability data?",
+     "Do you have a procedure to assess released products when stability data does not support the labeled expiry?"
+    ],
+    "hook_line": "Lidocaine 5% anorectal cream recalled as stability data does not support expiry"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "D-0205-2027",
+   "render_order": 29,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Golden State Medical Supply Inc.",
+   "title_issue": "정제 표면 알루미늄 입자 회수",
+   "summary": "이부프로펜 800 mg 정(500정 병)이 이물 혼입으로 회수됐다(Class II). 정제 표면에 국한된 알루미늄 입자 오염이 사유다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0205-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Golden State Medical Supply Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Ibuprofen Tablets, USP 800 mg, 500-count bottle, Rx Only, Marketed by GSMS, Inco…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Presence of Foreign Substance: aluminum particulate contamination localized on the surface of the tablets.",
+     "translation": "이물 혼입: 정제 표면에 국한된 알루미늄 입자 오염."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 이물 혼입 — 정제 표면에 국한된 알루미늄 입자 오염",
+    "제품·범위: 이부프로펜 800 mg 정 500정 병 1품목",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [
+    "정제 육안검사에서 표면 금속 입자를 찾아 걸러 내는가?",
+    "정제 공정에 금속 이물을 검출하는 장치나 검사가 있는가?"
+   ],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "1,521- 500-count bottles",
+    "distribution": "Nationwide in the USA",
+    "code_info": "Lot # GS069303, Exp 01/31/2030.",
+    "firm_location": "Camarillo, CA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-23"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "IBUPROFEN"
+     },
+     {
+      "label": "성분명",
+      "value": "IBUPROFEN"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA075682"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "이부프로펜 800 mg 정 표면 알루미늄 입자 오염, Class II",
+   "en": {
+    "title_issue": "Aluminum particulates on tablet surface",
+    "summary": "Ibuprofen 800 mg tablets (500-count bottle) were recalled for presence of foreign substance (Class II). The reason is aluminum particulate contamination localized on the surface of the tablets.",
+    "implication": "The product was distributed nationwide in the USA.",
+    "key_facts": [
+     "Reason: presence of foreign substance — aluminum particulate contamination localized on the tablet surface",
+     "Product and scope: ibuprofen 800 mg tablets, 500-count bottle, one product",
+     "Class: Class II"
+    ],
+    "checks": [
+     "Does visual inspection of tablets detect and reject surface metal particles?",
+     "Does the tablet process include a device or test that detects metal foreign matter?"
+    ],
+    "hook_line": "Ibuprofen 800 mg tablets with aluminum particulate contamination on the surface, Class II"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "D-0206-2027",
+   "render_order": 30,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "EPM Packaging, Inc.",
+   "title_issue": "CGMP 이탈, 22품목 일괄 회수",
+   "summary": "세팔렉신 500 mg 캡슐 등 22품목이 동일 사유인 CGMP 이탈로 일괄 회수됐다(Class II).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0206-2027"
+    },
+    {
+     "label": "업체",
+     "value": "EPM Packaging, Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 63629-7743-01); b) 20-count bottle (NDC 63629-7742-01); c) 21-count bottle (NDC 63629-7629-01); d) 28-count bottle (NDC 63629-7740-01); e) 30-count bottle (NDC 63629-7618-01); and f) 40-count bottle (NDC 63629-7605-01); Rx only, Manufactured by Alkem Laboratories LTD, India; Distributed by: Bryant Ranch, Burbank CA 91504. 외 21품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "CGMP Deviations",
+     "translation": "CGMP 이탈"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: CGMP 이탈",
+    "제품·범위: 세팔렉신 500 mg 캡슐 외 21품목(동일 사유 22품목)",
+    "등급: Class II"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다.",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Telephone",
+    "notification_ko": "전화",
+    "distribution": "US Nationwide",
+    "code_info": "Lot # 141306X6 (Exp Date: 03/31/2027); Lot # 141307X3 (Exp Date: 03/31/2027); Lot # 141310X4 (Exp Date: 03/31/2027); Lot # 141306X5 (Exp Date: 03/31/2027); Lot # 141307X2 (Exp Date: 03/31/2027); Lot # 141306X4 (Exp Date: 03/31/2027); Lot # 141310X3 (Exp Date: 03/31/2027); Lot # 141306X3 (Exp Date: 03/31/2027); Lot # 141310X2 (Exp Date: 03/31/2027); Lot # 141306X2 (Exp Date: 03/31/2027); Lot # 141307X1 (Exp Date: 03/31/2027); Lot # 141306X1 (Exp Date: 03/31/2027); Lot # 141310X1 (Exp Date: 03/31/2027).",
+    "firm_location": "Lexington, NE, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-10"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 22,
+   "merged_items": [
+    "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 63629-7743-01); b) 20-count bottle (NDC 63629-7742-01); c) 21-count bottle (NDC 63629-7629-01); d) 28-count bottle (NDC 63629-7740-01); e) 30-count bottle (NDC 63629-7618-01); and f) 40-count bottle (NDC 63629-7605-01); Rx only, Manufactured by Alkem Laboratories LTD, India; Distributed by: Bryant Ranch, Burbank CA 91504.",
+    "Cefdinir, 300 mg capsules, 20 count, Rx only, Manufactured by: Alkem Laboratories Ltd, Mumbai, India; Distributed by: Bryant Ranch, Burbank, CA 91504, NDC: 63629-8968-01",
+    "Cefadroxil, 500 mg capsules, 20 count bottle, Rx only, Manufactured By: Lupin Limited Mandideep, India; Distributed by: Bryant Ranch, Burbank, CA 91504; NDC: 63629-9456-1.",
+    "Cephalexin 500 mg capsules packaged in a)10 count bottle (NDC 82868-057-10); b) 20 count bottle (NDC 82868-057-20); c) 21 count bottle (NDC 82868-057-21); d) 28 count bottles (NDC 82868-057-28); and e) 30 count bottle (NDC 82868-057-30); Repackaged from: Aurobindo Pharma USA; Distributed By: Northwind Pharmaceuticals, Indianapolis, IN 46203.",
+    "Cephalexin 500 mg, capsules packaged in a) 14 count bottle (NDC 53002-2182-2); b) 20 count bottle (NDC 53002-2182-3); c) 21 count bottle (NDC 53002-2182-4); d) 28 count bottle (NDC 53002-2182-5); e) 30 count (NDC 53002-2182-6); f) 40 count (NDC 53002-2182-9); Manufactured By: Alkem Laboratories LTD Mumbai India 400 013; Manufactured for: Ascend Laboratories LLC, Parsippany, NJ, 07054, Distributed By: Pharmedix, Union City, CA 94587.",
+    "Cephalexin 500 mg, capsules packaged in a) 14 count bottle (NDC 71205-672-14); b) 15 count bottle (NDC 71205-672-15); c) 20 count bottle (NDC 71205-672-20); d) 28 count bottle (NDC 71205-672-28); e) 30 count bottle (NDC 71205-672-30); f) 40 count bottle (NDC 71205-672-40); Rx only, Manufactured By: Lupin Limited Mandideep 482 046 India; Packaged by: EPM Packaging Lexington, NE 68850; Relabeled by Proficient Rx LP, Thousand Oaks, CA 91320",
+    "Cephalexin 500 mg, capsules, packaged in a) 10-count bottle (NDC 67296-0976-1); b) 14-count bottle (NDC 67296-0976-5); c) 20-count bottle (NDC 67296-0976-2); d) 28-count bottle (NDC 67296-0976-6); e) 30-count bottle (NDC 67296-0976-3); and f) 40-count bottle (NDC 67296-0976-4). Rx only, Manufactured By: Alkem Laboratories LTD, India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefdinir, 300 mg capsules, 20 count, Rx only, Manufactured by: Alkem Laboratories Ltd, Mumbai, India; Distributed by: Northwind Pharmaceuticals, Indianapolis, IN; NDC: 82868-059-20",
+    "Cefdinir, 300 mg capsules, packaged in a) 14 count bottle (NDC 71205-224-14); b) 20 count bottle (NDC 71205-224-20), Rx only; Relabeled by: Proficient Rx LP, Thousand Oaks, CA 91320; Distributed by Rising Health LLC, Saddlebrook , NJ 07663",
+    "Cefdinir, 300 mg capsules, packaged in a) 14 count bottle (NDC 67296-1448-7); b) 20 count bottle (NDC 67296-1448-2), Rx only, Manufactured by: Alkem Laboratories Ltd, India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefadroxil, 500 mg capsules, 14 count bottle, Rx only, Manufactured By: Teva Pharmaceuticals Inc. North Wales, PA; Distributed by: Redpharm Drug INC, Eden Prairie, MN. (NDC 67296-2199-1)",
+    "Cefadroxil, 500 mg capsules, 20 count, Rx only, Manufactured By: Lupin Limited Manideep, India; Relabeled by: Proficient Rx LP, Thousand Oaks, CA, 91320. NDC 63187-883-20.",
+    "Cefuroxime Axetil 500 mg, 14 tablets, Rx only, Mfg: Alkem Laboratories Ltd, India, Distributed by: Redpharm Drug, Eden Prairie, MN 55344, NDC 67296-2168-7",
+    "Cefuroxime Axetil 500 mg, 14 tablets, Rx only, Mfg: Rising Health LLC, Saddlebrook, NJ, 07663, Distributed by: Redpharm Drug, Eden Prairie, MN 55344, NDC 67296-2079-1",
+    "Cephalexin 500mg, capsules, packaged in a) 12-count bottle (NDC 71335-2976-1); b) 14-count bottle (NDC 71335-2685-01); c) 20-count bottle (NDC 63629-5740-1); d) 21-count bottle (NDC 71335-2704-01); and e) 30-count bottle (NDC 63629-5742-01), Rx only,  Mfg by: Aurobindo Pharma LTD, Hyderabad-500 032 India, Distributed by: Bryant Ranch, Burbank CA, 91504",
+    "Cephalexin 500mg, capsules, packaged in a) 10-count bottle (NDC 82868-095-10); and b) 30-count bottle (NDC 82868-095-30).; Repackaged from: Ascend Laboratories, Distributed By: Northwind Pharmaceuticals, Indianapolis, IN 46203",
+    "Cephalexin 500mg, capsules, 28-count bottle, Rx only, Manufactured by: Aurobindo Pharma Limited, Hyderabad, 500 032, India, Distributed By: Redpharm Drug Eden Prairie, MN 55344, NDC: 67296-0246-5",
+    "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 67296-0037-4); and b) 28-count bottle (NDC 67296-0037-7).Rx only, Mfg: Teva Pharmaceuticals USA Inc, North Wales PA 19454, Distributed by: Redpharm Drug, Eden Prairie, MS 55344.",
+    "Cefdinir 300MG, capsules, 20-count bottle, Rx only, Manufactured by Alkem Laboratories, Relabeled by: Proficient Rx LP, Thousand Oaks, CA, 91320, NDC 71205-576-20",
+    "Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-1216-2), Rx only, Manufactured by: Rising Health LLC, Saddlebrook NJ, 07663; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-0526-4), Rx only, Manufactured by: Aurobindo Pharma LTD, Hyderabad-500 032 India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefadroxil, 500 mg capsules, packaged in a) 14 count bottle (NDC 67296-0491-2); b) 20 count bottle (NDC 67296-0491-1) , Rx only, Manufactured By: Lupin Limited Mandideep 462 046  India; Distributed By: Redpharm Drug, Eden Prairie, MN 55344"
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "세팔렉신 캡슐 등 CGMP 이탈로 일괄 회수, Class II",
+   "en": {
+    "title_issue": "CGMP deviations, 22 products recalled",
+    "summary": "Cephalexin 500 mg capsules and 21 other products (22 in total) were recalled for the same reason, CGMP deviations (Class II).",
+    "implication": "The products were distributed nationwide in the USA.",
+    "key_facts": [
+     "Reason: CGMP deviations",
+     "Product and scope: cephalexin 500 mg capsules and 21 other products (22 products, same reason)",
+     "Class: Class II"
+    ],
+    "checks": [],
+    "hook_line": "Cephalexin capsules and 21 other products recalled for CGMP deviations, Class II"
+   },
+   "card_weight": "row"
+  }
+ ]
+}

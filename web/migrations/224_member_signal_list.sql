@@ -2,7 +2,7 @@
 --
 -- 앞선 것: 221 회원 표(member_item, PR #2802)·222 허가 자료(mfds_permit_item, PR #2804). 둘이 먼저 적용돼야 한다.
 -- 회사는 화면이 보내지 않는다. auth.uid() 로 회원이 등록한 회사(member_item kind='company', 키 '업체 키|업체 허가번호',
--- 최대 5개)를 읽어 그 회사들의 허가 품목과 맞춘다. 주소·요청 본문·기록에 회사가 실리지 않는다.
+-- 221 상한: 회사 5곳·허가번호 줄 50개)를 모두 읽어 그 회사들의 허가 품목과 맞춘다. 주소·요청 본문·기록에 회사가 실리지 않는다.
 -- 돌려주는 모양(회원 화면 web/member/member-company-data.js 머리와 같다):
 --   {sources:[{name, name_en, ok_at}], items:[{id, kind_code, kind, kind_en, src, src_en, title, title_en,
 --     summary, summary_en, published, url, ref, match:{seqs|check_seqs|families…}, due, due_label(_en),
@@ -88,8 +88,7 @@ as $$
     select split_part(m.item_key, '|', 1) as k, split_part(m.item_key, '|', 2) as no
       from public.member_item m
      where m.user_id = auth.uid() and m.kind = 'company'
-     order by m.item_key
-     limit 5
+     -- 줄 수로 자르지 않는다: 한 회사가 허가번호 여럿이면 줄이 5개를 넘는다(회사 5곳 상한은 221 이 지킨다).
   ), prods as (
     select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name) as nk,
            public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr

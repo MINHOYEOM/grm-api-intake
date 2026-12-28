@@ -181,7 +181,7 @@ class Migration224(unittest.TestCase):
         n = _norm(MIG)
         self.assertIn("create or replace function public.member_signal_list() returns jsonb", n)
         self.assertIn("where m.user_id = auth.uid() and m.kind = 'company'", n)
-        self.assertIn("limit 5", n)
+        self.assertNotRegex(n, r"limit \d")       # 허가번호 줄을 자르면 한 회사의 둘째 번호 품목이 빠진다
         self.assertIn("join firms f on i.entp_key = f.k and i.entp_no = f.no", n)
         self.assertIn("security definer", n)
         self.assertIn("revoke all on function public.member_signal_list() from public, anon, authenticated;", n)

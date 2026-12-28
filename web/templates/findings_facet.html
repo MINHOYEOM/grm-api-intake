@@ -157,5 +157,5 @@
       <p class="fx-note">{{ _('<b>그 시점의 기록입니다.</b> 이후 시정 결과는 원 기관 발표를 확인하세요. 건수는 {measured_on} 기준입니다.', measured_on=measured_on) }}</p>
     </section>
   </div>
-</main>
+{% if item.slug == 'hc' or item.agency_key == 'HC' or (item.samples or []) | selectattr('agency', 'equalto', 'HC') | list %}{% include "partials/ogl_canada_credit.html" %}{% endif %}</main>
 {% endblock %}

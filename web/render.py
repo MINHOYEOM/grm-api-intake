@@ -1345,6 +1345,9 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
                        card.get("group_label"),
         "group_label_raw": card.get("group_label"),   # '기타' 판정용 원래 값
         "group_head": None,                            # 섹션 조립 시 결정
+        # Open Government Licence – Canada 로 공개된 자료(회수 목록·실사 DB) 카드인가 — brief.html 이 출처 문장을 단다.
+        "ogl_canada": any(h in (sources["official"]["url"] or "")
+                          for h in ("recalls-rappels.canada.ca", "drug-inspections.canada.ca")),
         "is_evA": card.get("evidence_level") == "A",
         "card_type": tr(card["card_type"]) if card.get("card_type") else "",
         "agency": card.get("agency", ""),

@@ -39,6 +39,11 @@ concurrency:
 
 jobs:
   refresh:
+    # 문서·월간·묶음 갱신과 겹치지 않게 같은 줄에 선다(목록·이유는 tests/test_db_heavy_queue.py).
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 60   # [2026-09-11] CI 게이트(gh run watch) 대기가 이 잡 안에 있다 — CI 가 20~40분이라 상한을 60분으로. 15분이던 09-10 주간 런이 대기 중 취소돼 후보 PR 이 영영 미머지로 남았다(#982)
     env:

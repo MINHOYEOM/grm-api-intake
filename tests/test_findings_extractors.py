@@ -724,6 +724,24 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertValidFindings(findings)
         self.assertEqual(findings[0]["finding_text"], "위반상세 첫 줄 요약")
 
+    def test_mfds_admin_action_without_violation_never_uses_a_labelled_line(self) -> None:
+        # [2026-12-29] 위반내용이 빈 채 수집된 8건의 첫 줄 '처분명: …'이 지적으로 공개됐다.
+        import collect_mfds_admin_action as adm
+
+        fx = _load_input("mfds_admin_action")
+        full = {**dict(fx["raw"]), "EXPOSE_CONT": "", "ADM_DISPS_NAME": "제조업무정지 1개월", "BEF_APPLY_LAW": "약사법 제38조",
+                "LAST_SETTLE_DATE": "20261210", "RLS_END_DATE": "20270623", "ADDR": "서울특별시", "ENTP_NO": "1",
+                "BIZRNO": "2", "ITEM_SEQ": "3"}
+        lines = adm._body(full).split("\n")
+        self.assertEqual(len(lines), 8)      # 수집기가 새 이름을 붙이면 여기서 안다
+        for i in range(len(lines)):
+            raw = {**full, "admin_body_full": "\n".join(lines[i:])}
+            self.assertEqual(extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], raw)), [], lines[i])
+        # 위반내용이 채워지면 지적이 나온다.
+        raw = {**full, "EXPOSE_CONT": "기준서 미준수", "admin_body_full": "기준서 미준수\n" + "\n".join(lines)}
+        got = extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], raw))
+        self.assertEqual([f["finding_text"] for f in got], ["기준서 미준수"])
+
     def test_mfds_admin_action_missing_required_fields_returns_no_findings(self) -> None:
         fx = _load_input("mfds_admin_action")
         raw = dict(fx["raw"])

@@ -618,7 +618,7 @@ grm-api-intake/
 ├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다(저장 실패 줄은 품목코드·까닭을 sync_state last_run.failed 에). `--mode signals` 는 회원 시그널 정본 JSON 을 224 mfds_member_signal_load 로 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
-├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙
+├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙(코드가 있어도 처분명에만 나온 제품은 이름으로 더하고 incomplete, 허가 자료에서 다른 업체 코드는 check)
 ├─ grm_common.py                   # 공통 HTTP·유틸 — KR egress 프록시(`kr_egress_get`: 홉 실패 시 직결 1회 폴백 + 회로차단기(홉 실패 후 600초 프록시 생략) · `probe_kr_egress_proxy`: TCP 도달 preflight)
 ├─ grm_http_policy.py              # 외부 HTTP 호스트별 요청 간격·재시도 기본값 한 곳(#1927 — www.fda.gov 경로별 기존 값 유지·CLI 재정의 허용)
 ├─ grm_health.py, source_silence.py  # health 판정(소스 오류·`kr-egress-proxy-unreachable`·`source-silent:*` 전부 warning) · Supabase 마지막 수집일 기반 무음 판정(레지스트리 `silence_days` 3단 10/21/35일 · ICH 는 제외)

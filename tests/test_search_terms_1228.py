@@ -42,7 +42,8 @@ ROWS = [
     ("c192", "FDA", "2026-10-13", "불일치를 조사하지 않았다.", "Discrepancies were not investigated.", ["21 CFR 211.192"]),
 ]
 REST = r"""
-  if (u.endsWith('search-words.json')) return resp(200, sc.words);
+  if (u.endsWith('search-words.json')) return sc.words === 'html' ? Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse('<!doctype html>') })
+    : sc.words ? resp(200, sc.words) : resp(404, {});
   if (u.includes('/rest/v1/findings?')) {
     if (sc.down) return resp(503, {});
     const p = new URL(u).searchParams, all = sc.rows.map(r => ({ finding_id: r[0], source: r[1] === 'MFDS' ? 'MFDS' : 'FDA 483', document_type: r[1] === 'MFDS' ? 'gmp-inspection' : 'fda-483',
@@ -67,6 +68,7 @@ REST = r"""
 class TermSearchTests(unittest.TestCase):
     def go(self, q: str, **extra) -> dict:
         h = H.replace("  return resp(404, {});\n}", REST, 1)
+        h = h.replace("hits: $('sr-hits')", "texts: $('sr-hits').children.filter(c => c.className === 'sr-hit').map(c => c.textContent), hits: $('sr-hits')", 1)
         lang = extra.pop("lang", "ko")
         i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
         sc = {"q": q, "lang": lang, "lookup": LOOKUP, "words": WORDS, "rows": ROWS, "i18n": i18n, "certMs": 50,
@@ -148,6 +150,45 @@ class TermSearchTests(unittest.TestCase):
         r = self.go("안정성시험", down=True)
         self.assertIn("불러오지 못했습니다", r["end"]["note"])
         self.assertNotIn("0건", r["end"]["head"])
+
+    def test_word_list_missing_right_after_deploy(self) -> None:
+        """배포 직후 낱말 자료가 아직 없거나(404) 깨졌으면 종전 검색으로 넘어간다."""
+        found = {"documents": [{"document_id": "d1", "agency": "FDA", "published_date": "2026-12-01", "findings": [
+            {"finding_id": "f1", "document_id": "d1", "source": "FDA 483", "document_type": "fda-483", "agency": "FDA", "firm_name": "업체",
+             "firm_key": "x", "published_date": "2026-12-01", "finding_text_ko": "장갑이 찢어졌다.", "finding_text": "Torn gloves.", "cfr_refs": []}]}],
+                 "totals": {"findings": 7, "documents": 1}, "facets": {}}
+        for words in (None, "html", {"schema": "other"}):
+            r = self.go("장갑 손상", words=words, findings=found)
+            self.assertTrue(any(c.startswith("findings_search") for c in r["calls"]), (words, r["calls"]))
+            self.assertGreater(r["end"]["hits"], 0, words)
+            self.assertNotIn("불러오지 못했습니다", r["end"]["note"], words)
+
+    def test_older_word_list_still_works(self) -> None:
+        """새 search.js 가 칸이 적은 옛 낱말 자료를 받아도 찾는다."""
+        old = {k: WORDS[k] for k in ("schema", "groups", "soft")}
+        self.assertEqual(self.head("장갑 손상", words=old), "지적 문장 1건")
+
+    def test_long_to_do_list_comes_after_a_plain_finding(self) -> None:
+        listing = "생산 전 재평가할 사항: - 청정실 차압 알람의 연속 모니터링; - 청정실의 연기 시험; - 충전라인의 세척밸리데이션; - 여과 시스템"
+        rows = [("list", "FDA", "2026-12-20", listing, "x", []),
+                ("kr", "MFDS", "2024-12-04", "청정도 변경구역의 차압 관리를 적절하게 할 것", "청정도 변경구역의 차압 관리를 적절하게 할 것", []),
+                ("kr2", "MFDS", "2024-09-23", "작업실 간 차압이 적절히 관리될 수 있도록 조치할 것", "작업실 간 차압이 적절히 관리될 수 있도록 조치할 것", []),
+                ("room", "HC", "2024-09-01", "작업실이 식별 표시되지 않았다. 차압 기록이 없다.", "x", [])]
+        r = self.go("청정실 차압", rows=rows)["end"]
+        self.assertEqual(r["head"], "지적 문장 3건")   # '작업실' 만으로는 청정실로 보지 않는다
+        self.assertIn("재평가할 사항", r["texts"][-1])
+
+
+    def test_words_with_another_meaning_do_not_leak(self) -> None:
+        rows = [("paste", "MFDS", "2026-03-01", "치약(침강탄산칼슘) pH 부적합", "치약(침강탄산칼슘) pH 부적합", []),
+                ("plate", "FDA", "2026-02-01", "침강판을 두지 않았다.", "Settle plates were not used.", []),
+                ("di", "FDA", "2026-01-05", "데이터 완전성이 부족하다.", "Lack of data integrity.", []),
+                ("filt", "FDA", "2026-01-04", "필터의 무결성을 시험하지 않았다.", "No filter integrity test was done.", []),
+                ("day", "FDA", "2026-01-03", "2021년 3월 15일 실사했다.", "x", [])]
+        for q in ("낙하균", "완전성 시험", "integrity test"):
+            self.assertEqual(self.head(q, rows=rows), "지적 문장 1건", q)
+        self.assertEqual(self.head("침강", rows=rows), "지적 문장 2건")   # 친 말 그대로는 찾는다
+        self.assertNotIn("1건", self.head("지연", rows=rows))
 
 
 class SynonymFileTests(unittest.TestCase):

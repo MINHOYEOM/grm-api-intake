@@ -16,6 +16,32 @@
       }
       return Object.prototype.hasOwnProperty.call(v, k) ? String(v[k]) : m; }) : r;
   };
+  // <first-open>
+  // [2026-12-28 대표 결정] 첫 지적의 구체 내용만 펼친다 — 접힌 표제만으로는 무엇이 문제였는지 보이지 않는다.
+  // 첫 지적에 상세가 없으면 아무것도 펼치지 않는다. 10줄을 넘으면 6줄만 보이고 '더 보기'로 편다(본문은 HTML 에 그대로).
+  var firstItem = document.querySelector(".fd-list > .fd-item");
+  function openFirst(art) {
+    var box = art && art === firstItem ? art.querySelector(".fd-detail") : null;
+    var p = box && box.querySelector("p");
+    if (!p || box.querySelector(".fd-more")) return;
+    box.open = true;
+    var line = parseFloat(getComputedStyle(p).lineHeight) || 26;
+    if (p.offsetHeight <= line * 10.5) return;
+    p.classList.add("fd-clip");
+    var more = document.createElement("button");
+    more.type = "button";
+    more.className = "fd-more";
+    more.textContent = _t("더 보기");
+    more.addEventListener("click", function () {
+      p.classList.remove("fd-clip");
+      box.removeChild(more);
+      p.tabIndex = -1;                       // 단추가 사라져도 키보드 자리는 본문에 남는다
+      p.focus({ preventScroll: true });
+    });
+    p.parentNode.insertBefore(more, p.nextSibling);
+  }
+  // </first-open>
+  openFirst(firstItem);                      // 영문은 상세가 이미 HTML 에 있다
   var cfg = document.getElementById("fd-detail-cfg");
   if (!cfg || typeof fetch !== "function") return;
   var url = (cfg.getAttribute("data-url") || "").replace(/\/+$/, "");
@@ -144,6 +170,7 @@
           box.appendChild(note);
         }
         art.appendChild(box);
+        openFirst(art);
       });
     })
     .catch(function () {});

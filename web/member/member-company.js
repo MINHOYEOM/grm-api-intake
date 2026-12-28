@@ -284,7 +284,7 @@
       }).catch(function () {
         if (n !== seq || mine !== turn) return;
         list.textContent = "";
-        add(list, el("li", null, el("div", null, T("회사를 찾지 못했습니다. 응답 오류", "Search failed")), button("mc-ok", T("다시 시도", "Try again"), find)));
+        add(list, el("li", null, el("div", null, T("검색이 실패했습니다", "Search failed")), button("mc-ok", T("다시 시도", "Try again"), find)));
       });
     }
     function pick(c, b) {
@@ -365,7 +365,7 @@
     });
     if (only !== "sources") {
       if (state.products.length < state.total) line(T("전체 " + N(state.total) + "개 중 " + N(state.products.length) + "개만 불러옴", "Only " + N(state.products.length) + " of " + N(state.total) + " products loaded"));
-      if (g && g.unlinked) line(T("제품과 잇지 못한 공고 대상 " + N(g.unlinked) + "개", cnt(g.unlinked, "listed item") + " in the notice could not be matched to a product"));
+      if (g && g.unlinked) line(T("제품을 특정하지 못한 공고 대상 " + N(g.unlinked) + "개", cnt(g.unlinked, "listed item") + " in the notice could not be matched to a product"));
       if (blank) line(T("첨가제 자료가 없는 제품 " + N(blank) + "개, 첨가제 시그널 확인하지 못함", cnt(blank, "product") + " with no excipient data: excipient signals not checked"),
         button("mc-lnk", T("제품 보기", "View"), function () { filter = blankFilter(); filter.q = NOEX; go("products"); }));
     }
@@ -406,7 +406,7 @@
     part("term", term, g.term);
     part("regs", regs, g.regs);
     part("cases", KIND.cases, g.cases, g.older.length ? fold("older", T("이전 사례 보기", "Show earlier cases"), T(N(g.older.length) + "건, ", N(g.older.length) + ", ") + g.older[0].published, cards(g.older), "mc-wide") : null);
-    if (!any && state.sources.length) out.push(sec(!(ok.own && ok.term && ok.regs && ok.cases) ? T("확인한 자료에서 걸리는 시그널 없음", "No matching signals in the sources checked") : T("걸리는 시그널 없음", "No matching signals"),
+    if (!any && state.sources.length) out.push(sec(!(ok.own && ok.term && ok.regs && ok.cases) ? T("확인한 자료에서 해당하는 시그널 없음", "No matching signals in the sources checked") : T("해당하는 시그널 없음", "No matching signals"),
       el("ul", { "class": "mc-zero" }, [[own, ok.own], [term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]].map(function (x) { return el("li", null, x[0], x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
     if (state.changes.length) out.push(changes());
     if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));

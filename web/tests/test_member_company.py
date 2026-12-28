@@ -466,6 +466,11 @@ class StateTest(unittest.TestCase):
         self.assertIn("if (state.lost[k]) line(", UI)
         self.assertIn("return state.lost[x[0]] ||", UI)
 
+    def test_plain_words_on_the_screen(self):
+        for word in ("걸리는", "잇지 못한", "응답 오류"):
+            self.assertNotIn(word, "\n".join(re.findall(r'"([^"\n]*)"', UI)), word)
+        self.assertIn("검색이 실패했습니다", UI)                    # '찾은 회사 없음'과 헷갈리지 않게
+
     def test_the_reason_is_read_with_the_title(self):
         self.assertEqual(UI.count('k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null'), 2)   # 제품 목록, 제품 한 건
         self.assertIn("-webkit-line-clamp:3", (M / "member-company.css").read_text(encoding="utf-8"))   # 긴 글은 화면에서만 줄인다

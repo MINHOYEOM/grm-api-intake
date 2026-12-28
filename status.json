@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T13:09:05Z",
+ "generated_at": "2026-12-28T13:20:58Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52302089269,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T13:11:39Z",
+    "updatedAt": "2026-12-28T13:20:14Z",
+    "headBranch": "main",
+    "displayTitle": "업체 정적 페이지의 적합판정을 조회 화면과 같게: 지금 목록에 있는 것만 (#2830)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52302089269"
+   },
+   {
     "databaseId": 52298821351,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/firm-cert-screens-1228",
     "displayTitle": "업체 화면 두 장 맞추기 2: 적합판정은 지금 목록에 있는 것만",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52298240741"
-   },
-   {
-    "databaseId": 52298168153,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-28T12:47:51Z",
-    "updatedAt": "2026-12-28T12:48:51Z",
-    "headBranch": "main",
-    "displayTitle": "fix(brief): 식약처 실사 카드에 원문에 없는 '기타' 등급을 붙이지 않는다 (#2825)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52298168153"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52303550918,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T13:20:16Z",
+    "updatedAt": "2026-12-28T13:20:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52303550918"
+   },
+   {
     "databaseId": 52301535685,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52295161639"
-   },
-   {
-    "databaseId": 52293828570,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T12:21:13Z",
-    "updatedAt": "2026-12-28T12:21:37Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293828570"
    }
   ],
   "grm-findings-translate-apply.yml": [

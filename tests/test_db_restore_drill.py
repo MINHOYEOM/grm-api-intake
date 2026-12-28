@@ -100,6 +100,21 @@ class PureTest(unittest.TestCase):
         self.assertEqual(got, [(12, "23505"), (0, "?????")])
         self.assertNotIn("member", repr(got))
 
+    def test_private_rows_are_counted_from_the_dump(self):
+        dump = ['COPY "public"."a" ("x") FROM stdin;\n', 'COPY "private"."b" ("x") FROM stdin;\n', "\\.\n",
+                'COPY "private"."b" ("x") FROM stdin;\n', "1\n", "2\n", "\\.\n", 'COPY "private"."c" ("x") FROM stdin;\n', "\\.\n"]
+        self.assertEqual(drill.private_row_counts(dump), {"b": 2, "c": 0})
+
+    def test_shown_condition_is_the_one_the_screens_use(self):
+        """통계 함수 본문(034 에서 정의, 085 가 findings_stats_compute 로 이름만 바꿈)의 모든 where 가 이 조건이어야 한다."""
+        head = re.compile(r"function public\.findings_stats(?:_compute)?\(\)\s+returns jsonb.*?as \$\$(.*?)\$\$", re.S | re.I)
+        bodies = [(int(p.name.split("_")[0]), m[1]) for p in (ROOT / "web" / "migrations").glob("*.sql")
+                  if (m := head.search(p.read_text(encoding="utf-8"))) and "from public.findings" in m[1]]
+        body = max(bodies)[1]
+        wheres = re.findall(r"where\s+(scope_status = '\w+' and review_status <> '\w+')", " ".join(body.split()))
+        self.assertGreaterEqual(len(wheres), 8)
+        self.assertEqual(set(wheres), {drill.FINDINGS_SHOWN})
+
     def test_number_of_and_close(self):
         self.assertEqual(drill.number_of({"totals": {"findings": 3}}, ("totals", "findings")), 3)
         self.assertEqual(drill.number_of([1, 2], ()), 2)

@@ -1777,8 +1777,44 @@
     inspSubEl.textContent = sub_;
   }
 
+  // [두 화면 맞추기 2026-12-28] 수입경보는 정적 업체 페이지와 같은 자료(assets/firm-alerts.json)로 맞춘다.
+  // 사건 표는 업체의 첫 등재일 한 줄뿐이고(뒤에 오른 공장의 날짜가 없다) 매칭 조건도 더 좁아,
+  // 같은 업체의 두 화면이 다른 날짜를 말하거나 한쪽에만 경보가 있었다. 자료를 못 받으면 종전 그대로.
+  function fetchFirmAlerts() {
+    return fetch(assetRoot + "assets/firm-alerts.json").then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.schema === "grm-firm-alerts/v1" ? d : null; })
+      .catch(function () { return null; });
+  }
+  function mergeAlerts(ev, data, firmKey) {
+    if (!data || !ev || !Array.isArray(ev.events)) return ev;
+    var sites = data.sites || {}, seen = {}, out = [];
+    function add(base, rows, name) {
+      rows.forEach(function (s) {
+        out.push(Object.assign({}, base, {
+          event_id: "ia|" + base.source_ref + "|" + s[0], at: s[0], published_on: s[0],
+          site: s[1] ? { name: name || "", city: s[1] } : base.site || null,
+        }));
+      });
+    }
+    ev.events.forEach(function (e) {
+      if (!e || e.kind !== "fda_import_alert") { out.push(e); return; }
+      if (!sites[e.source_ref]) { seen[e.source_ref] = true; out.push(e); return; }
+      if (seen[e.source_ref]) return;   // 사건 표가 날짜별 줄을 이미 주더라도 한 번만 편다
+      seen[e.source_ref] = true;
+      add(e, sites[e.source_ref], "");
+    });
+    (Object.prototype.hasOwnProperty.call(data.by_key || {}, firmKey) ? data.by_key[firmKey] : []).forEach(function (a) {
+      if (seen[a.ref]) return;
+      seen[a.ref] = true;
+      add({ kind: "fda_import_alert", source_ref: a.ref, alert_no: a.no, active: true, listed_as_of: data.measured_on,
+            fei: null, occurred_on: null, verdict: null, same_inspection_as: null }, a.sites, a.name);
+    });
+    return Object.assign({}, ev, { events: out });
+  }
+
   // [202] firm_event_timeline — 실패(미적용 404 포함)하면 LAST_EVENTS 는 null 로 남고 종전 목록 그대로.
   function fetchFirmEvents(firmKey) {
+    var alerts = fetchFirmAlerts();
     return _fetchT(rpcEndpoint("firm_event_timeline"), {
       method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
@@ -1786,6 +1822,8 @@
     }).then(function (r) {
       if (!r.ok) throw new Error("firm_event_timeline " + r.status);
       return r.json();
+    }).then(function (ev) {
+      return alerts.then(function (d) { return mergeAlerts(ev, d, firmKey); });
     });
   }
 

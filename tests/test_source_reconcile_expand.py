@@ -171,6 +171,19 @@ class RssKeyAndLedgerTest(unittest.TestCase):
             with self.assertRaises(sr.SourceFetchError):
                 sr.fetch_rss_spec(spec, START, END)
 
+    def test_quiet_feed_leaves_proof_it_was_read(self):
+        atom = """<feed xmlns="http://www.w3.org/2005/Atom">{}</feed>"""
+        entry = ('<entry><title>t</title><link href="https://mhrainspectorate.blog.gov.uk/a/"/>'
+                 '<published>2020-01-02T09:00:00Z</published><updated>2020-01-02T09:00:00Z</updated></entry>')
+        spec = ci._MHRA_FEED_SPEC
+        for body, want in ((entry, (1, "2020-01-02")), ("", (0, ""))):
+            with self.subTest(want), patch.object(ci, "http_get_xml", return_value=ET.fromstring(atom.format(body))):
+                out = sr.fetch_rss_spec(spec, START, END)
+                res = sr.reconcile_source(sr.SPEC_BY_KEY["mhra_blog"], out, run_date=RUN, window=(START, RUN),
+                                          collected=set(), ledger={})
+                self.assertEqual(res.verdict, sr.V_QUIET)
+                self.assertEqual(res.as_dict()["feed"], {"entries": want[0], "newest": want[1]})
+
     def test_eca_ispe_dedup_by_url_like_collector(self):
         self.assertEqual({s.source for s in sr.SPECS if s.url_dedup}, set(ci._CANONICAL_URL_DEDUP_SOURCES))
         spec = sr.SPEC_BY_KEY["eca"]

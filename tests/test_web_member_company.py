@@ -16,7 +16,7 @@ for _name, _obj in inspect.getmembers(_web_mc, inspect.isclass):
         _EXPORTED.append(_name)
 
 
-class WebReplyPageShimCoverageTest(unittest.TestCase):
+class WebMemberCompanyShimCoverageTest(unittest.TestCase):
     def test_every_web_testcase_is_reexported(self):
         src = (_WEB_TESTS / "test_member_company.py").read_text(encoding="utf-8")
         defined = {ln.split("class ", 1)[1].split("(", 1)[0]

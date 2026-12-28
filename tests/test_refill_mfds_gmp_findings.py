@@ -443,6 +443,67 @@ class RunTest(unittest.TestCase):
         self.assertEqual((rep["failed"], store.shown()), (1, blob))
 
 
+class ChosenTextTest(unittest.TestCase):
+    """끊긴 문장 바로잡기: 묶음에 적힌 지적만 번호를 지키며 글을 바꿀 목록에 올린다."""
+    OLD = [line(1), line(2, "원자재 시험성적서를"), line(3, "보관소 온도분포")]
+    NEW = [line(8), line(1), line(2, "원자재 시험성적서를 확인한 기록을 남길 것"), line(3, "보관소 온도분포 시험을 다시 할 것")]
+
+    def setUp(self):
+        self.row = stored(self.OLD)
+        self.live = live_of(self.row)
+        self.fid, self.text = self.live[1]["finding_id"], fe._gmp_table_text(self.NEW[2])
+        self.swapped = [{**f, "finding_text": self.text} if f["finding_id"] == self.fid else f for f in self.live]
+
+    def test_only_the_chosen_finding_changes(self):
+        p = plan(self.OLD, self.NEW, fill={self.fid})
+        self.assertEqual((p["why"], ids(p["grown"]), p["text_kept"], len(p["insert"])), ([], [self.fid], [self.live[2]["finding_id"]], 1))
+
+    def test_running_again_before_or_after_the_text_is_swapped(self):
+        p = plan(self.OLD, self.NEW, fill={self.fid})
+        row = {**self.row, "raw_json": json.dumps(p["raw"], ensure_ascii=False)}
+        added = [{**f, "scope_status": "ok"} for f in p["insert"]]
+        for live, waiting in ((self.live, [self.fid]), (self.swapped, [])):
+            q = tool.plan_document(row, payload(self.NEW), live + added, today=DAY, fill={self.fid})
+            self.assertEqual((q["todo"], q["insert"], q["absent"], q["text_waiting"], q["raw"]), (False, [], [], waiting, p["raw"]))
+            self.assertEqual([(g["finding_id"], g["finding_text"]) for g in q["grown"]], [(i, self.text) for i in waiting])
+
+        q = tool.plan_document(row, payload(self.NEW), self.live, today=DAY, fill={self.fid})      # 새 줄까지 아직 안 들어간 때
+        self.assertEqual((q["why"], ids(q["insert"]), ids(q["grown"])), ([], ids(p["insert"]), [self.fid]))
+        self.live[1]["scope_status"] = "not_finding"                                               # 그사이 사람이 숨겼으면 글을 바꾸지 않는다
+        self.assertEqual(tool.plan_document(row, payload(self.NEW), self.live, today=DAY, fill={self.fid})["grown"], [])
+
+    def test_text_swapped_first(self):
+        p, q = plan(self.OLD, self.NEW, fill={self.fid}), plan(self.OLD, self.NEW, self.swapped, fill={self.fid})
+        self.assertEqual((q["why"], q["grown"], ids(q["insert"]), q["raw"]), ([], [], ids(p["insert"]), p["raw"]))
+
+    def test_hidden_finding_is_not_reworded(self):
+        self.live[1]["scope_status"] = "not_finding"
+        self.assertEqual(plan(self.OLD, self.NEW, self.live, fill={self.fid})["grown"], [])
+
+    def test_bundle_decides(self):
+        first = ids(plan(self.OLD, self.NEW, fill={self.fid})["insert"])
+        good = {"insert": first, "hide": [], "text": {self.fid: tool.split.md5(self.text)}}
+        go = RunTest.go.__get__(self)
+        for want, live, outcome, wrote in (
+                (good, self.live, "넣음", 1), (good, self.swapped, "넣음", 0),
+                ({**good, "text": {}}, self.live, "넣음", 0), ({**good, "text": {self.fid: "0" * 32}}, self.live, "막음", 0)):
+            store = FakeStore(self.row, live)
+            rep = go(store, self.NEW, expect={"TEST": want})
+            self.assertEqual((rep["items"][0]["outcome"], len(rep["restore_items"])), (outcome, wrote))
+            if wrote:       # 원문만 바뀐 상태에서 다시 돌려도 쓰지 않고, 남은 글을 다시 알려 준다
+                store.log.clear()
+                rep = go(store, self.NEW, expect={"TEST": want})
+                self.assertEqual((rep["items"][0]["outcome"], len(rep["restore_items"]), store.log), ("글 바꾸기 남음", 1, []))
+
+    def test_prepared_texts_match_the_bundle(self):
+        folder = Path(tool.__file__).parent / "docs" / "specs"
+        bundle = json.loads((folder / "mfds_gmp_refill_1228.json").read_text(encoding="utf-8"))
+        texts = json.loads((folder / "mfds_gmp_refill_text_1228.json").read_text(encoding="utf-8"))
+        self.assertEqual({t["finding_id"]: tool.split.md5(t["finding_text"]) for t in texts},
+                         {i: m for d in bundle.values() for i, m in (d.get("text") or {}).items()})
+        self.assertEqual({(t["kind"], len(t["finding_text_old_md5"]), len(t["expected_ko_md5"])) for t in texts}, {("restore", 32, 32)})
+
+
 class RepeatedReadTest(unittest.TestCase):
     """매일 수집과 재수집 도구가 순번을 지우거나 새 줄을 앞질러 넣지 않는가."""
 

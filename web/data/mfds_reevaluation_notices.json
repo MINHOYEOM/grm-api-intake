@@ -13,7 +13,7 @@
    "kind_en": "Equivalence re-evaluation",
    "src": "식약처 공고 제2026-164호",
    "src_en": "MFDS Notice 2026-164",
-   "title": "2026년도 의약품동등성 재평가 변경공고",
+   "title": "2026년도 의약품동등성 재평가 실시 변경 공고",
    "title_en": "2026 drug equivalence re-evaluation (amended notice)",
    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16255",
    "scope": "용액주사제(분류번호 100, 200)로서 동등성 미입증 79 개사 232 품목",
@@ -1499,16 +1499,16 @@
     {
      "key": "data",
      "track": "data",
-     "label": "신청서·임상시험성적 자료",
-     "label_en": "Application with clinical data",
+     "label": "신청서·임상시험성적 자료(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+     "label_en": "Application with clinical data (immunocyanin: also application data or a data submission plan)",
      "due": "2027-01-13",
      "due_raw": "‘27.01.13.(수)까지"
     },
     {
      "key": "plan",
      "track": "plan",
-     "label": "신청서·임상시험계획서 또는 자료제출계획서",
-     "label_en": "Application with clinical trial plan or data submission plan",
+     "label": "신청서·임상시험계획서(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+     "label_en": "Application with clinical trial plan (immunocyanin: also application data or a data submission plan)",
      "due": "2027-01-13",
      "due_raw": "‘27.01.13.(수)까지"
     },
@@ -1553,7 +1553,9 @@
      "no": 2,
      "item_name": "헤리주사(싸이모신알파원)",
      "entp_name": "싸이젠코리아(주)",
-     "group": "싸이모신알파1"
+     "group": "싸이모신알파1",
+     "match_item_name": "헤리주사(싸이모신알파1)",
+     "match_source": "의약품안전나라 제품 상세(품목기준코드 200901797, 2026-12-29 확인): 제품명 '헤리주사(싸이모신알파1)', 업체명 '싸이젠코리아(주)'"
     },
     {
      "no": 3,
@@ -1637,7 +1639,9 @@
      "no": 16,
      "item_name": "알파모신주(싸이모신알파1)",
      "entp_name": "한국유니온제약(주)",
-     "group": "싸이모신알파1"
+     "group": "싸이모신알파1",
+     "match_entp_name": "부광유니파마(주)",
+     "match_source": "의약품안전나라 제품 상세(품목기준코드 202007386, 2026-12-29 확인): 제품명 '알파모신주(싸이모신알파1)', 업체명 '부광유니파마(주)'"
     },
     {
      "no": 17,
@@ -1690,9 +1694,8 @@
     {
      "no": 2,
      "item_name": "이뮤코텔주1mg(이뮤노시아닌)",
-     "entp_name": null,
-     "group": "이뮤노시아닌",
-     "entp_note": "원문 업체명 칸 비어 있음"
+     "entp_name": "비오신코리아(주)",
+     "group": "이뮤노시아닌"
     }
    ]
   },
@@ -1719,16 +1722,16 @@
     {
      "key": "data",
      "track": "data",
-     "label": "신청서·임상시험성적 자료",
-     "label_en": "Application with clinical data",
+     "label": "신청서·임상시험성적 자료·허가신청 자료(또는 자료제출계획서)",
+     "label_en": "Application with clinical data and application data (or a data submission plan)",
      "due": "2027-01-13",
      "due_raw": "‘27.1.13.(수)까지"
     },
     {
      "key": "plan",
      "track": "plan",
-     "label": "신청서·임상시험계획서 또는 자료제출계획서",
-     "label_en": "Application with clinical trial plan or data submission plan",
+     "label": "신청서·임상시험계획서·허가신청 자료(또는 자료제출계획서)",
+     "label_en": "Application with clinical trial plan and application data (or a data submission plan)",
      "due": "2027-01-13",
      "due_raw": "‘27.1.13.(수)까지"
     },
@@ -2030,7 +2033,7 @@
      }
     ]
    },
-   "track_source": "공고 제출기한 문단: '재평가신청서와 임상시험성적에 관한 자료(국내 임상시험을 실시하려는 경우 임상시험계획서) … 를 …까지 제출하여야 하며, 임상시험계획서 … 제출품목에 대한 임상시험결과 … 제출기한은 해당 … 계획서 검토결과 통보시 결정하여 통지됨'. 붙임 목록에는 품목별 제출 방식이 없다.",
+   "track_source": "공고 제출기한 문단: '재평가 신청서 및 임상시험성적에 관한 자료(…) 또는 … 생체외 시험 결과보고서는 …까지' · 임상시험계획서 제출 품목의 결과는 '계획서 검토결과 통보시 결정하여 통지됨'. 본문 대상 표에는 품목별 제출 방식이 없다.",
    "items": [
     {
      "no": 1,
@@ -2985,7 +2988,7 @@
     {
      "no": 123,
      "item_seq": "200404836",
-     "item_name": "",
+     "item_name": "트리손키트주사(세프트리악손나트륨수화물)(수출명:ROZECLARTKITFORINTRAVENOUS1G)",
      "entp_name": "(주)유케이케미팜",
      "mfg_type": "제조"
     },

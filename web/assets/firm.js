@@ -212,6 +212,9 @@
     return block;
   }
 
+  // 하루뿐이면 날짜를 한 번만 적는다(2026-12-29).
+  function dateSpan(a, b) { return a === b ? a : a + " ~ " + b; }
+
   function renderStats(totals) {
     statsEl.innerHTML = "";
     statsEl.appendChild(buildStat(fmtNum(totals.findings), _t("총 지적")));
@@ -223,7 +226,7 @@
     if (docs > 0) {
       statsEl.appendChild(buildStat((Math.round((finds / docs) * 10) / 10).toFixed(1), _t("문서당 지적")));
     }
-    var period = (totals.first_seen || "?") + " ~ " + (totals.last_seen || "?");
+    var period = dateSpan(totals.first_seen || "?", totals.last_seen || "?");
     statsEl.appendChild(buildStat(period, _t("기간")));
     statsEl.appendChild(buildStat(fmtNum(totals.public_findings), _t("국문 열람 가능")));
   }
@@ -848,7 +851,9 @@
     });
     // 사건에 없는 실사(063 에만 있는 것) — 종전 행 그대로. 실사 종료일·판정이 같으면 같은 실사로 본다.
     var seen = {};
-    ev.forEach(function (e) { if (e.kind === "fda_inspection") seen[(e.at || "") + "|" + (e.verdict || "")] = true; });
+    ev.forEach(function (e) {
+      if (e.kind === "fda_inspection" || (e.kind === "fda_483" && e.same_inspection_as)) seen[(e.at || "") + "|" + (e.verdict || "")] = true;
+    });
     ((LAST_INSP && LAST_INSP.inspections) || []).forEach(function (r) {
       var k = (r.inspection_end_date || "") + "|" + (r.classification_code || "");
       if (seen[k]) return;
@@ -1728,12 +1733,19 @@
     if (historyMode()) {
       // 이력에 실제로 놓인 실사(사건 + 사건에 없어 종전 행으로 남은 실사)를 센다. 기간은 실사만이 아니라
       // **이력 전체**(첫 줄 ~ 마지막 줄) — 바로 아래 줄들과 어긋나 보이지 않게(2026-12-23 지시).
+      var viaDoc = {};
       historyItems().items.forEach(function (it) {
         if (it.at && (!first || it.at < first)) first = it.at;
         if (it.at && (!last || it.at > last)) last = it.at;
         var at = "", code = "";
         if (it.e && it.e.kind === "fda_inspection") { at = it.e.at || ""; code = it.e.verdict || ""; }
         else if (it.insp) { at = it.insp.inspection_end_date || ""; code = it.insp.classification_code || ""; }
+        // 실사 사건은 다른 이름 앞에 있고 483 만 이 업체에 온 경우 — 목록이 "FDA 실사"로 그리므로 실사로 센다(같은 실사는 한 번).
+        else if (it.e && it.e.kind === "fda_483" && it.e.same_inspection_as) {
+          if (viaDoc[it.e.same_inspection_as]) return;
+          viaDoc[it.e.same_inspection_as] = true;
+          at = it.e.at || ""; code = it.e.verdict || "";
+        }
         else return;
         total += 1;
         if (code === "OAI") oai += 1;
@@ -1773,7 +1785,7 @@
       if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
-    if (first && last) sub_ += " · " + first + " ~ " + last;
+    if (first && last) sub_ += " · " + dateSpan(first, last);
     inspSubEl.textContent = sub_;
   }
 

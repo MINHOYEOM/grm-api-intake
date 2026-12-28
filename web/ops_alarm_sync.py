@@ -105,6 +105,7 @@ PLAIN: tuple[tuple[str, str], ...] = (
     ("findings-backlog", "지적사항 번역에 확인할 문제가 있습니다"),
     ("reconcile-staleness", "수집한 자료를 원본과 맞춰 보는 일이 늦어지고 있습니다"),
     ("reconcile-monitor", "수집한 자료를 원본과 맞춰 보지 못했습니다"),
+    ("원천에 없는데 DB 에 남은", "원본에서 내려간 식약처 회수 문서가 아직 공개돼 있습니다"),
     ("reconciliation", "수집한 자료 수가 원본과 맞지 않습니다"),
     ("db-size-health", "자료 저장 공간을 확인해야 합니다"),
     ("db-io-health", "자료 저장소 상태를 확인해야 합니다"),
@@ -157,6 +158,9 @@ def plain_title(iss: dict[str, Any]) -> str:
     stops = stop_areas(iss)
     if stops:
         return " · ".join(STOPS[a][1] for a in stops)[:TITLE_MAX]
+    m = re.match(r"\[source-reconcile\] (.+?) 원천 대비 수집 누락", iss["title"])
+    if m:   # 기관마다 이슈가 따로 있어 기관 이름을 남긴다
+        return f"{m[1]} 자료 일부가 수집되지 않았습니다"[:TITLE_MAX]
     for needle, sentence in PLAIN:
         if needle in iss["title"] or any(l.startswith(needle) for l in iss["labels"]):
             return sentence

@@ -169,13 +169,18 @@ class StopTest(unittest.TestCase):
         for label in [k for k, _ in al.LABEL_TEAM if k not in generic]:
             s = al.plain_title(_issue(1, [label], title=f"[{label}] raw"))
             self.assertNotEqual(s, al.PLAIN_FALLBACK, label)
+        self.assertEqual(len({s for _, s in al.PLAIN}), len(al.PLAIN), "서로 다른 알림이 같은 문장으로 보이지 않는다")
         for _, s in (*al.PLAIN, *al.STOPS.values(), ("", al.PLAIN_FALLBACK)):
             self.assertRegex(s, r"(니다)$")
             self.assertNotRegex(s.replace("FDA", ""), r"[A-Za-z_\[\]]", s)
             self.assertNotRegex(s, "방치|경보|이슈|워크플로|캐시|델타")
 
     def test_plain_title(self):
+        sys.path.insert(0, str(ROOT))
+        import source_reconcile as sr
         for title, labels, want in (
+                (sr.issue_title("FDA 483"), ["reconciliation"], "FDA 483 자료 일부가 수집되지 않았습니다"),
+                (sr.DB_ONLY_ISSUE_TITLE, ["reconciliation"], "원본에서 내려간 식약처 회수 문서가 아직 공개돼 있습니다"),
                 ("GRM 예약 지각 보완기 경보", ["automation-failure"], "정해진 시각에 돌지 않은 작업이 있습니다"),
                 ("[예약 작업 실패] GRM KG Link", ["automation-failure"], al.PLAIN_FALLBACK),
                 ("[머리] 새로운 문제가 생겼습니다", ["automation-warning"], "새로운 문제가 생겼습니다"),

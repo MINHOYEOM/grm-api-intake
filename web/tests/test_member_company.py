@@ -501,6 +501,14 @@ let H; (async () => { const o = []; for (H of [2, 0, undefined, null]) { GRM_MEM
         self.assertIn('!i && state.held ?', UI)
         self.assertIn('state.held ? T("표시할 시그널 없음"', UI)
 
+    def test_an_inspection_of_the_company_is_its_own_record(self):
+        got = _pure("""const v = x => { const s = P.signalView({kind_code: 'inspection', match: {}, ...x}, []); return [s.own, s.visit]; };
+          console.log(JSON.stringify([v({inspected_on: '2026-10-13', site: '예시제약(주) 오창공장', observations: 0}), v({inspected_on: '2026.10', observations: null}), v({ref: true}), v({kind_code: 'recall'})]));""")
+        self.assertEqual(got[0], [True, {"date": "2026-10-13", "site": "예시제약(주) 오창공장", "count": 0}])
+        self.assertEqual(got[1], [True, {"date": "", "site": "", "count": None}])     # 모르는 지적 수를 0 으로 적지 않는다
+        self.assertEqual((got[2], got[3]), ([False, None], [True, None]))             # 다른 회사 실사, 회수
+        self.assertIn("v.firmwide || v.unlisted || v.visit;", DATA)                   # 제품이 없어도 빠지지 않는다
+
     def test_only_the_known_title_shape_is_shortened(self):
         t = "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"
         same = [f"[행정처분] {t} — 예시제약(주)", "[행정처분] ○ 전(全) 제조업무정지 1개월(2027.1.11.~2027.2.10.) — 주식회사 예시제약"]

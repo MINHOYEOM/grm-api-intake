@@ -187,7 +187,9 @@
     return SIGNALS.concat({ id: "recall-off", kind_code: "recall", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", url: "https://example.com/recall-2", title: "예시감초엑스과립 등 2품목 회수", title_en: "Recall of two herbal granule products",
       summary: "미생물 한도 시험 부적합", summary_en: "Out-of-specification microbial limits", published: "2026-12-21", reach: ["unlisted_item"], unlisted_items: ["예시감초엑스과립", "예시갈근탕엑스과립"], match: {} },
       { id: "action-check", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분", src_en: "MFDS action", url: "https://example.com/action-2", title: "[행정처분] 해당 품목 제조업무정지 1개월 — 예시수탁(주)", title_en: "Manufacture of the listed products suspended for one month",
-        summary: "제조기록서 일부 항목 미기재", summary_en: "Batch record entries missing", published: "2026-12-20", match: { check_seqs: [rows[14].item_seq, rows[1].item_seq] } });
+        summary: "제조기록서 일부 항목 미기재", summary_en: "Batch record entries missing", published: "2026-12-20", match: { check_seqs: [rows[14].item_seq, rows[1].item_seq] } },
+      { id: "inspection-own", kind_code: "inspection", kind: "실사", kind_en: "GMP inspection", src: "식약처 GMP 실사", src_en: "MFDS GMP inspection", url: "https://example.com/inspection-1", title: "예시제약(주) 오창공장 GMP 실사", title_en: "GMP inspection of the Ochang site",
+        inspected_on: "2026-10-13", site: "예시제약(주) 오창공장", observations: 3, summary: "일탈 조사 기록 일부 누락", summary_en: "Deviation investigation records incomplete", published: "2026-12-19", match: {} });
   }
   function five() {
     var pick = function (n) { return rows.slice(n, n + 3).map(function (r) { return r.item_seq; }); }, base = SIGNALS.slice(0, 2);

@@ -818,6 +818,7 @@ grm-api-intake/
 │  ├─ migrations/219_firm_site_link.sql # 같은 공장의 다른 기관 기록 표와 읽기 함수 firm_site_records(FEI 목록) — 업체 화면이 식약처 실사 등을 같은 이력에 놓는다
 │  ├─ migrations/220_wl_fei_inspection_statement.sql # 경고서한 첫 문장(공장·FEI·실사일) 162통 — 빠진 483 연결과 빈 FEI 를 FDA 실사 자료와 맞을 때만 되찾는다
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
+│  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 메모(`member_note`)·제품별 답(`member_answer`) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
 │  ├─ migrations/160_funnel_inline_keys.sql # 구독 깔때기 허용 키 가산 — 본문 속 줄형 구독 칸 `inline_top_*`·`inline_mid_*`·`inline_end_*`(view/submit)(060·071·076 CHECK·RPC, 084·087 은 제출 키만). 기존 키·인자·반환 형태 무변경
@@ -972,6 +973,7 @@ grm-api-intake/
    ├─ grm-country-names-sql-check.yml  # [나라 이름표] 057 위에 215 를 격리 PostgreSQL 에서 실행(함수 번호·권한·표 재작성·잠금·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-rum-excess-sql-check.yml     # [방문 통계] 188 상태 위에 216 을 격리 PostgreSQL 에서 실행(겹침·합계 일치·권한·되돌리기) — PR 경로 필터, 비밀값·운영 DB 없음
    ├─ grm-search-term-sql-check.yml      # [검색어 모으기] 212 를 격리 PostgreSQL 에서 실행(거르기·상한·권한·보관·되돌리기) — PR 경로 필터, 비밀값 없음
+   ├─ grm-member-items-sql-check.yml     # [회원 자료] 221 을 격리 PostgreSQL 에 얹고 다른 회원·비로그인으로 접근해 본다 — PR 경로 필터, 비밀값 없음
    ├─ grm-web-deploy.yml, grm-web-publish.yml, grm-delta-bridge.yml, grm-publish-watchdog.yml, grm-schedule-catchup.yml, grm-schedule-failure-issue.yml
    ├─ grm-newsletter-send.yml, grm-watchlist-notify.yml, grm-admin-backend-deploy.yml
    ├─ grm-brief-audit.yml, grm-reconciliation.yml, grm-supabase-keepalive.yml

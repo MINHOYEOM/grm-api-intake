@@ -430,7 +430,7 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 .fnd-rc-row:last-child{border-bottom:1px solid var(--line)}
 .fnd-rc-row:hover .fnd-rc-firm{color:var(--coral-2)}
 .fnd-rc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.fnd-rc-date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fnd-rc-date{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted)}
 .fnd-rc-insp{color:var(--ink)}
 .fnd-rc-src{font-size:11.5px;font-weight:600;color:var(--body-s);background:var(--strong);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:2px 7px}
 .fnd-rc-firm{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
@@ -458,9 +458,9 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
    자기 flex-wrap 은 이미 있었으므로, 줄어들 수 있게만 해 주면 children 이 줄을 바꾼다.
    ★min-width:0 이 핵심이다 — 이게 없으면 flex 항목은 min-content 아래로 안 줄어든다. */
 .fnd-doc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:0 1 auto;min-width:0}
-.fnd-doc-date{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.fnd-doc-date{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted);font-weight:500}
 .fnd-doc-count{font-size:11.5px;color:var(--muted);font-weight:600}
-.fnd-doc-count.fnd-doc-insp{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:500}
+.fnd-doc-count.fnd-doc-insp{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink);font-weight:500}
 .fnd-doc-page{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--coral-2);text-decoration:none}
 .fnd-doc-page:hover,.fnd-doc-page:focus-visible{color:var(--coral);text-decoration:underline}
 .fnd-doc-page .ti{font-size:11px}

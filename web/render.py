@@ -12082,6 +12082,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                           _ia_index)
             for fp in firm_pages} if _ia_index else {}
         import_alerts_on = (_ia_snapshot or {}).get("measured_on", "")
+        if _ia_index:
+            # [두 화면 맞추기 2026-12-28] 조회 화면(firm.js)도 위 매칭 결과를 읽는다 — 등재일·등재 유무가 갈리지 않게.
+            _write_json(dist_assets / "firm-alerts.json", import_alerts_page.firm_alerts_asset(
+                _ia_snapshot, import_alerts_by_key, FIRM_KEY_ALIASES))
+            written.append("assets/firm-alerts.json")
         _gmp_snapshot = load_mfds_gmp_certs(MFDS_GMP_CERT_FILE) if render_doc_pages else None
         gmp_certs_by_key = firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key)
         gmp_certs_on = (_gmp_snapshot or {}).get("measured_on", "")

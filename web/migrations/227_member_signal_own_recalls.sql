@@ -7,6 +7,8 @@
 --   - 등록 회사 자신의 제품인데 허가 자료(222)에 없는 품목(한약제제·의약외품 등, 또는 223 이 품목을 찾지 못한 제품)의
 --     회수·처분: 그 제품 줄의 업체 키가 회원 회사 키와 같을 때만. reach 에 'unlisted_item', unlisted_items 에 원문 제품명 그대로.
 --     같은 원문이 허가 목록 제품에도 이어졌으면 한 줄로 나온다(match 와 reach 가 함께). 업체 키가 비거나 다른 줄은 잇지 않는다.
+--     품목코드가 허가 자료에서 다른 회사 것인 줄(223 basis check)도 처분·회수 받은 회사 쪽에서는 여기로 나온다.
+--   - 그 코드의 허가 회사 쪽에서는 match.check_seqs(확인 필요)로만 나오고, other_firms 에 원문 업체명을 그대로 싣는다.
 --   - sources[].kinds: 그 자료로 확인한 갈래. 재평가 공고 term, 회수·처분 own. 허가 자료는 갈래가 아니다([]).
 --     회수·처분의 ok_at 은 sync_state job='signal_link'. 없으면 null(화면은 '확인하지 못함').
 --   - summary: 이미 공개된 국문 지적(findings.finding_text_ko, 공개 조건 그대로)을 그대로 잇는다. 공개된 글이 없는 원문은 싣지 않는다.
@@ -62,7 +64,10 @@ as $$
     -- 등록 회사 제품에 이어진 회수·처분(223). code·name = 그 제품, check = 같은 업체 제품 후보가 여럿(확인 필요).
     select sp.raw_signal_id,
            jsonb_agg(distinct sp.item_seq) filter (where sp.basis in ('code', 'name')) as seqs,
-           jsonb_agg(distinct sp.item_seq) filter (where sp.basis = 'check') as check_seqs
+           jsonb_agg(distinct sp.item_seq) filter (where sp.basis = 'check') as check_seqs,
+           -- 원문의 업체가 이 회사가 아니면(코드가 다른 회사 것) 원문 업체명을 그대로 보인다
+           jsonb_agg(distinct sp.firm_name) filter (where sp.firm_name <> ''
+                                                     and public.mfds_entp_key(sp.firm_name) is distinct from p.entp_key) as other_firms
       from public.mfds_signal_product sp
       join prods p on p.item_seq = sp.item_seq
      group by sp.raw_signal_id
@@ -74,20 +79,20 @@ as $$
        and sc.scopes && array['firm', 'gmp_cert', 'dosage_form']::text[]
        and public.mfds_entp_key(sc.firm_name) in (select distinct p.entp_key from prods p)
   ), own_unlisted as (
-    -- 등록 회사 자신의 제품인데 허가 자료에 없는 품목. 품목코드가 허가 표에 없거나(223 basis code) 품목을 못 찾은 줄(none).
-    -- 허가 표에 있는 품목(다른 회사 것 포함)은 여기서 잇지 않는다 — 그건 own_link 몫이다.
+    -- 등록 회사 자신의 제품인데 허가 자료에서 이 회사 품목으로 찾지 못한 것: 품목코드가 허가 표에 없거나(223 basis code),
+    -- 품목을 못 찾았거나(none), 코드가 허가 표에서 다른 회사 것인 줄(check). 이 회사 허가 품목이면 own_link 몫이다.
     select sp.raw_signal_id,
            jsonb_agg(distinct sp.mention order by sp.mention) filter (where sp.mention <> '') as names
       from public.mfds_signal_product sp
      where sp.firm_name <> ''
        and public.mfds_entp_key(sp.firm_name) <> ''
        and public.mfds_entp_key(sp.firm_name) in (select distinct p.entp_key from prods p)
-       and (sp.item_seq is null
-            or not exists (select 1 from public.mfds_permit_item i where i.item_seq = sp.item_seq))
+       and not exists (select 1 from public.mfds_permit_item i
+                        where i.item_seq = sp.item_seq and i.entp_key = public.mfds_entp_key(sp.firm_name))
      group by sp.raw_signal_id
   ), own as (
     select r.raw_signal_id, r.source_kind, r.title, r.published_date, r.official_url, r.ingested_at,
-           l.seqs, l.check_seqs, o.scopes, o.forms, (u.raw_signal_id is not null) as unlisted, u.names as unlisted_names
+           l.seqs, l.check_seqs, l.other_firms, o.scopes, o.forms, (u.raw_signal_id is not null) as unlisted, u.names as unlisted_names
       from (select raw_signal_id from own_link union select raw_signal_id from own_scope
             union select raw_signal_id from own_unlisted) x
       join public.raw_signals r on r.raw_signal_id = x.raw_signal_id
@@ -167,7 +172,9 @@ as $$
                                || case when o.unlisted then '["unlisted_item"]'::jsonb else '[]'::jsonb end, '[]'::jsonb),
                'forms', case when cardinality(o.forms) > 0 then to_jsonb(o.forms) end,
                -- 허가 목록에 없는 제품: 원문에 적힌 제품명 그대로
-               'unlisted_items', o.unlisted_names))
+               'unlisted_items', o.unlisted_names,
+               -- 이 회사 허가 품목 코드가 다른 회사 이름으로 적힌 원문: 그 업체명 그대로
+               'other_firms', o.other_firms))
         from own o
       ) all_items), '[]'::jsonb));
 $$;

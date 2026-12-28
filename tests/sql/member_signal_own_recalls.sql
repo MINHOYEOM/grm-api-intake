@@ -65,7 +65,9 @@ insert into public.raw_signals (raw_signal_id, source, source_kind, published_da
   ('mfds-recall-5', 'MFDS', 'recall-quality', '2026-12-27', '가상주·가상크림 회수', '가상제약(주)', 'https://example.test/r5', '{}'),
   -- 다른 회사의 허가 표 밖 품목, 업체명이 빈 줄, 업체 키가 비는 업체명: 누구에게도 나오면 안 된다
   ('mfds-recall-6', 'MFDS', 'recall-quality', '2026-12-26', '다른환 회수', '다른제약(주)', 'https://example.test/r6', '{}'),
-  ('mfds-recall-7', 'MFDS', 'recall-quality', '2026-12-26', '이름없는 회수', '', 'https://example.test/r7', '{}');
+  ('mfds-recall-7', 'MFDS', 'recall-quality', '2026-12-26', '이름없는 회수', '', 'https://example.test/r7', '{}'),
+  -- 가상제약이 받은 처분인데 원천 품목코드가 남의제약 허가 품목(223 이 check 로 둔다)
+  ('mfds-action-4', 'MFDS', 'admin-action', '2026-12-27', '가상제약 원료 업무정지', '가상제약(주)', 'https://example.test/a4', '{}');
 insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version) values
   ('mfds-recall-1', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('1', 64), 't'),
   ('mfds-recall-2', 'recall-quality', '남의제약(주)', '{items}', '{}', repeat('2', 64), 't'),
@@ -76,7 +78,8 @@ insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, sco
   ('mfds-recall-4', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('7', 64), 't'),
   ('mfds-recall-5', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('8', 64), 't'),
   ('mfds-recall-6', 'recall-quality', '다른제약(주)', '{items}', '{}', repeat('9', 64), 't'),
-  ('mfds-recall-7', 'recall-quality', '', '{items}', '{}', repeat('0', 64), 't');
+  ('mfds-recall-7', 'recall-quality', '', '{items}', '{}', repeat('0', 64), 't'),
+  ('mfds-action-4', 'admin-action', '가상제약(주)', '{narcotic}', '{}', repeat('1', 64), 't');
 insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role, mention, firm_name) values
   ('mfds-recall-1', 1, '300000001', 'code', 'holder', '가상정', '가상제약(주)'),
   ('mfds-recall-2', 1, '300000009', 'code', 'holder', '남의정', '남의제약(주)'),
@@ -88,7 +91,8 @@ insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis,
   ('mfds-recall-5', 2, null, 'none', 'holder', '가상크림', '가상제약(주)'),
   ('mfds-recall-6', 1, '300000051', 'code', 'holder', '다른환', '다른제약(주)'),
   ('mfds-recall-7', 1, null, 'none', 'holder', '가상환', ''),
-  ('mfds-recall-7', 2, null, 'none', 'holder', '가상환', '(주)');
+  ('mfds-recall-7', 2, null, 'none', 'holder', '가상환', '(주)'),
+  ('mfds-action-4', 1, '300000009', 'check', 'holder', '남의원료', '가상제약(주)');
 insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status) values
   ('f-r1', 'mfds-recall-1', '원문 사유', '표시기재 오류로 회수', 'KO', 'ok', 'accepted'),
   ('f-r2', 'mfds-recall-2', '원문', '함량 부적합', 'KO', 'ok', 'accepted'),
@@ -101,7 +105,8 @@ insert into public.findings (finding_id, raw_signal_id, finding_text, finding_te
   ('f-r4', 'mfds-recall-4', '원문', '이물 혼입', 'KO', 'ok', 'accepted'),
   ('f-r5', 'mfds-recall-5', '원문', '안정성 부적합', 'KO', 'ok', 'accepted'),
   ('f-r6', 'mfds-recall-6', '원문', '남의 회수', 'KO', 'ok', 'accepted'),
-  ('f-r7', 'mfds-recall-7', '원문', '업체 없는 회수', 'KO', 'ok', 'accepted');
+  ('f-r7', 'mfds-recall-7', '원문', '업체 없는 회수', 'KO', 'ok', 'accepted'),
+  ('f-a4', 'mfds-action-4', '원문', '원료 업무정지', 'KO', 'ok', 'accepted');
 
 -- 회원 1: 자기 회사 회수·처분만, 남의 회수는 없다
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
@@ -111,7 +116,7 @@ begin
   select string_agg(i->>'id', ',' order by i->>'id') into ids
     from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%';
   -- 숨긴 회수(recall-3)는 없고, 같은 회수는 공개된 쪽(recall-1)으로 남는다. 회사 전체 처분(action-3)은 제품 없이도 나온다.
-  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-recall-1,mfds-raw:mfds-recall-4,mfds-raw:mfds-recall-5' then
+  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-action-4,mfds-raw:mfds-recall-1,mfds-raw:mfds-recall-4,mfds-raw:mfds-recall-5' then
     raise exception '직접 해당: %', ids; end if;
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-3';
   if x->'reach' <> '["firm"]' or x ? 'scope' or x->'match' <> '{}' or x->>'summary' <> '제조업무 전체 정지 3개월' then raise exception '회사 전체 처분: %', x; end if;
@@ -172,7 +177,26 @@ declare ids text;
 begin
   select string_agg(i->>'id', ',' order by i->>'id') into ids
     from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' like 'mfds-raw:%';
-  if ids is distinct from 'mfds-raw:mfds-recall-2' then raise exception '회원 2: %', ids; end if;
+  if ids is distinct from 'mfds-raw:mfds-action-4,mfds-raw:mfds-recall-2' then raise exception '회원 2: %', ids; end if;
+end $$;
+
+-- 다른 회사 코드(check): 허가 회사 쪽은 확인 필요+원문 업체명, 처분 받은 회사 쪽은 허가 목록에서 찾지 못한 제품
+do $$
+declare x jsonb;
+begin
+  select i into x from jsonb_array_elements(public.member_signal_list('남의제약')->'items') i
+   where i->>'id' = 'mfds-raw:mfds-action-4';
+  if x->'match' <> '{"check_seqs": ["300000009"]}' or x->'other_firms' <> '["가상제약(주)"]'
+     or x ? 'reach' or x ? 'unlisted_items' then
+    raise exception '허가 회사 쪽 다른 회사 코드: %', x; end if;
+  select i into x from jsonb_array_elements(public.member_signal_list('가상제약')->'items') i
+   where i->>'id' = 'mfds-raw:mfds-action-4';
+  if x->'match' <> '{}' or x->'reach' <> '["unlisted_item"]' or x->'unlisted_items' <> '["남의원료"]'
+     or x ? 'other_firms' then
+    raise exception '처분 받은 회사 쪽 다른 회사 코드: %', x; end if;
+  -- 이 회사 제품끼리의 연결에는 other_firms 가 붙지 않는다
+  if exists (select 1 from jsonb_array_elements(public.member_signal_list('가상제약')->'items') i where i ? 'other_firms') then
+    raise exception '같은 회사 연결에 other_firms'; end if;
 end $$;
 
 -- 다른 회사(업체 키가 다름)·업체 키가 빈 줄의 허가 표 밖 품목은 어떤 회사로 봐도 나오지 않는다
@@ -197,7 +221,7 @@ declare ids text;
 begin
   select string_agg(i->>'id', ',' order by i->>'id') into ids
     from jsonb_array_elements(public.member_signal_list('가상제약')->'items') i where i->>'id' like 'mfds-raw:%';
-  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-recall-1,mfds-raw:mfds-recall-4,mfds-raw:mfds-recall-5' then raise exception '미리 보기: %', ids; end if;
+  if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-action-4,mfds-raw:mfds-recall-1,mfds-raw:mfds-recall-4,mfds-raw:mfds-recall-5' then raise exception '미리 보기: %', ids; end if;
 end $$;
 
 -- 권한은 224 그대로: 안쪽 함수는 아무 역할에도 열지 않는다

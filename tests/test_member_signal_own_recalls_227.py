@@ -68,7 +68,12 @@ class Migration227(unittest.TestCase):
         b = body(UP)
         self.assertIn("public.mfds_entp_key(sp.firm_name) <> ''", b)
         self.assertIn("public.mfds_entp_key(sp.firm_name) in (select distinct p.entp_key from prods p)", b)
-        self.assertIn("not exists (select 1 from public.mfds_permit_item i where i.item_seq = sp.item_seq)", b)
+        # 이 회사 허가 품목이 아니면(코드가 없거나 허가 표에 없거나 다른 회사 것) 허가 목록에서 찾지 못한 제품
+        self.assertRegex(b, r"not exists \(select 1 from public\.mfds_permit_item i\s+where i\.item_seq = sp\.item_seq "
+                            r"and i\.entp_key = public\.mfds_entp_key\(sp\.firm_name\)\)")
+        # 허가 회사 쪽: 다른 회사 이름으로 적힌 원문은 업체명을 그대로
+        self.assertIn("public.mfds_entp_key(sp.firm_name) is distinct from p.entp_key) as other_firms", b)
+        self.assertIn("'other_firms', o.other_firms", b)
         self.assertIn("'[\"unlisted_item\"]'::jsonb", b)
         self.assertIn("'unlisted_items', o.unlisted_names", b)
         # 한 원문은 한 줄: 세 갈래를 union 으로 묶는다

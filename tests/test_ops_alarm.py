@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,7 @@ sys.path.insert(0, str(ROOT / "web"))
 import ops_alarm_sync as al  # noqa: E402
 
 MIG = ROOT / "web" / "migrations" / "131_ops_alarm_tasks.sql"
+MIG226 = ROOT / "web" / "migrations" / "226_ops_alarm_stops.sql"
 WF = ROOT / ".github" / "workflows" / "grm-ops-alarm.yml"
 OPS_JS = ROOT / "web" / "assets" / "admin-ops.js"
 FIXTURE = ROOT / "tests" / "fixtures" / "ops_home_sample.json"
@@ -29,9 +31,9 @@ def _code(sql: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in sql.splitlines())
 
 
-def _issue(n, labels, state="open", title="t", pr=False):
+def _issue(n, labels, state="open", title="t", pr=False, body=""):
     d = {"number": n, "title": title, "html_url": f"https://github.com/MINHOYEOM/grm-api-intake/issues/{n}",
-         "state": state, "labels": [{"name": x} for x in labels]}
+         "state": state, "body": body, "labels": [{"name": x} for x in labels]}
     if pr:
         d["pull_request"] = {}
     return al.issue_view(d)
@@ -55,6 +57,12 @@ class MappingTest(unittest.TestCase):
         (["automation-warning", "grm-fda-coverage"], "brief"),  # 발행 전 점검은 수집 계열 라벨보다 우선
         (["grm-intake", "automation-warning", "grm-publish-watchdog"], "brief"),
         (["newsletter-freshness"], "brief"),
+        (["newsletter-send-failed"], "brief"),
+        (["newsletter-rehearsal"], "brief"),
+        (["findings-detail-pending"], "translation"),
+        (["findings-detail-stale"], "translation"),
+        (["findings-docs"], "quality"),
+        (["monthly-topics"], "quality"),
         (["quiz-freshness"], "education"),
         (["growth-weekly"], "growth"),
         (["findings-backlog"], "translation"),
@@ -121,9 +129,178 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(al.rpc_args(_issue(7, ["automation-failure"], state="open"))["p_state"], "open")
 
     def test_neglect_comment_has_marker(self):
-        c = al.neglect_comment(4, "infra")
+        c = al.neglect_comment(4)
         self.assertIn(al.NEGLECT_MARK, c)
         self.assertIn("4일째", c)
+
+
+class StopTest(unittest.TestCase):
+    """빨간 띠에 올릴 것과 할 일로 둘 것."""
+
+    def _probe(self, mark, labels=("automation-failure",), title=al.PROBE_TITLE):
+        return _issue(1, list(labels), title=title, body=f"실패한 점검\n{mark}")
+
+    def test_stops(self):
+        for iss, want in (
+                (_issue(1, ["newsletter-send-failed"]), ["mail"]),
+                (_issue(1, ["newsletter-freshness"]), ["mail"]),
+                (_issue(1, ["grm-intake", "automation-failure"], title="GRM Intake 실패 — 2026-12-28"), ["intake"]),
+                (self._probe("<!-- grm-stop: login site -->"), ["site", "login"]),
+                (self._probe("<!-- grm-stop: search -->"), ["search"]),
+                # 아래는 모두 할 일
+                (self._probe("<!-- grm-stop:  -->"), []),                      # 파일·자료 신선도만 실패
+                (self._probe("표시 없음"), []),
+                (self._probe("<!-- grm-stop: nope -->"), []),
+                (self._probe("<!-- grm-stop: login -->", labels=()), []),      # 라벨 없는 남의 이슈
+                (self._probe("<!-- grm-stop: login -->", title="다른 제목"), []),
+                (_issue(1, ["grm-intake", "automation-warning"], title="GRM Intake 운영 경고"), []),
+                (_issue(1, ["newsletter-rehearsal"]), []), (_issue(1, ["site-errors"]), []),
+                (_issue(1, ["automation-failure"], title="HC 실사 주간 재수집 실패"), [])):
+            self.assertEqual(al.stop_areas(iss), want, iss)
+
+    def test_rpc_args_carry_area_team_and_sentence(self):
+        a = al.rpc_args(self._probe("<!-- grm-stop: login search -->"))
+        self.assertEqual((a["p_labels"], a["p_team"]), (["automation-failure", "stop:search", "stop:login"], "dev"))   # 멈춤에는 rank 를 붙이지 않는다
+        self.assertEqual(a["p_title"], "지적사항 검색이 되지 않거나 너무 느립니다 · 회원이 로그인하지 못합니다")
+        # 라벨에 stop: 을 직접 달아도 띠에 올라가지 않는다
+        self.assertEqual(al.rpc_args(_issue(1, ["automation-warning", "stop:login", "rank:0"]))["p_labels"], ["automation-warning"])
+
+    def test_todo_rank_puts_what_visitors_see_first(self):
+        rank = lambda *labels, title="t": int(al.rpc_args(_issue(1, list(labels), title=title))["p_labels"][-1].split(":")[1])  # noqa: E731
+        order = [rank("reconciliation", title="[source-reconcile] 식약처 회수 — 원천에 없는데 DB 에 남은 문서가 있습니다(주간)"),
+                 rank("findings-detail-pending"), rank("completeness-daily"), rank("findings-review-queue"), rank("reconciliation"),
+                 rank("automation-failure", title="GRM 예약 지각 보완기 경보")]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(len(set(order)), len(order))
+
+    def test_counts_and_agencies_come_from_the_issue(self):
+        for title, label, body, want in (
+                ("t", "findings-detail-pending", "- 대기 **42**행(65592자) · 7일 넘음 **41**행(가장 오래된 것", "FDA 483 지적 41건의 상세 번역이 일주일 넘게 비어 있습니다"),
+                ("t", "findings-detail-stale", "- 재번역 대기(stale): **3**행 · 잡문", "FDA 483 지적 3건의 번역을 다시 해야 합니다"),
+                ("t", "findings-review-queue", "기한 3일 초과: **10**건\n- 소스별: FDA Warning Letter 14\n", "사람이 확인할 FDA 경고서한 지적 10건이 기한을 넘겼습니다"),
+                ("t", "findings-review-queue", "기한 3일 초과: **10**건\n- 소스별: FDA Warning Letter 4 · MFDS 6\n", "사람이 확인할 지적 10건이 기한을 넘겼습니다"),
+                ("t", "completeness-daily", "### 사람 필요\n- ECA 칸 — 사람 필요(4) · x\n- FDA 483 칸 — 사람 필요(1794) · y\n- fda483_ocr 자동 메움 — 사람 필요(1)\n\n### 메우는 중\n- EMA 칸 — 메우는 중(2)",
+                 "수집하지 못한 내용이 있습니다: FDA 483 1,794건, ECA 4건"),
+                ("t", "content-completeness", "**잘림 의심 0칸 · 안 쓰이는 칸 0개**\n## EMA 문서(PDF) 본문 빈칸\n\n**2행** — 원문", "EMA 문서 2건의 본문이 비었거나 잘렸습니다"),
+                ("t", "content-completeness", "## 잘림 의심\n\n| 소스 | 칸 | 상한 |\n|---|---|---:|\n| MFDS | `a` | 480 |\n| MFDS | `b` | 480 |\n", "식약처 일부의 본문이 비었거나 잘렸습니다"),
+                ("t", "reconciliation", "  - [silent_drop] MHRA Inspectorate: 이번 주 수집 0건 (기대", "영국 MHRA 소식 자료가 이번 주 0건으로 평소보다 적습니다"),
+                ("t", "reconciliation", "  - [silent_drop] WHO: 이번 주 수집 0건\n  - [soft_drop] EMA: 이번 주 수집 2건", "이번 주에 들어온 자료가 평소보다 적습니다: WHO 0건, EMA 2건"),
+                ("[GRM 경보] 조항 원문 개정 감시", "automation-warning", "### 수동 확인 필요 — 이번 주 자동 확인에 실패한 문서 2개\n\n- `eu_gmp/a` — x\n- `eu_gmp/b` — y\n\n### 상시 수동 확인 문서\n- `ich/q7` — z",
+                 "EU GMP 규정 문서 2개가 바뀌었는지 확인하지 못했습니다"),
+                ("GRM Intake 운영 경고", "automation-warning", "| 코드 | 소스 | 경과 | 내용 |\n|---|---|---|---|\n| `fda483-fulltext-gap` | FDA 483 | **8일째** | 483 전문 결손 531건 — 관찰은 |",
+                 "FDA 483 531건의 전문이 비어 있습니다"),
+                ("[GRM] 배치 PR 방치", "automation-failure", "- #1 https://x\n- #2 https://y", "자동으로 만든 번역·퀴즈 변경 2건이 반영되지 못하고 있습니다")):
+            self.assertEqual(al.plain_title(_issue(1, [label], title=title, body=body)), want)
+        # 읽지 못하거나 0 이면 수를 지어내지 않는다
+        for label in ("findings-detail-pending", "completeness-daily", "content-completeness", "reconciliation", "findings-review-queue"):
+            for body in ("", "모양이 바뀐 본문", "7일 넘음 **0**행"):
+                self.assertEqual(al.plain_title(_issue(1, [label], body=body)), dict(al.PLAIN)[label])
+
+    def test_count_patterns_match_what_the_monitors_write(self):
+        sys.path.insert(0, str(ROOT))
+        import source_reconcile as sr
+        body = sr.issue_body(sr.SourceResult(key="k", source="FDA 483", label="l", slug="s", verdict=sr.V_OK, window_start="a", window_end="b",
+                                             counts={k: 7 for k in ("missed", "listed", "collected", "excluded", "deferred", "pre_ledger", "deferred_recent", "deferred_overdue")}))
+        self.assertEqual(al.plain_title(_issue(1, ["reconciliation"], title=sr.issue_title("FDA 483"), body=body)), "FDA 483 자료 7건이 수집되지 않았습니다")
+        text = "".join((ROOT / p).read_text(encoding="utf-8") for p in ("content_completeness.py", "clause_revision_watch.py", "completeness_daily.py"))
+        for piece in ("## EMA 문서(PDF) 본문 빈칸", "## 식약처 고시·안내서·법령 본문 빈칸", "## 잘림 의심", "자동 확인에 실패한 문서 ", "원문 개정 의심 — 문서 ", "사람 필요"):
+            self.assertIn(piece, text)
+
+    def _get(self, runs, jobs):
+        def get(args):
+            path = args[0]
+            m = re.search(r"actions/workflows/([^/]+)/runs", path)
+            return {"workflow_runs": runs.get(m[1], [])} if m else {"jobs": [{"steps": jobs[int(re.search(r"runs/(\d+)/jobs", path)[1])]}]}
+        return get
+
+    def test_last_checks_counts_only_runs_that_really_checked(self):
+        ok = lambda name, at="2026-12-28T10:00:00Z", c="success": {"name": name, "conclusion": c, "completed_at": at}  # noqa: E731
+        run = lambda i, event="schedule": {"id": i, "event": event, "html_url": f"https://github.com/a/b/actions/runs/{i}"}  # noqa: E731
+        mail = al.CHECKS["mail"][1]
+        got = al.last_checks("a/b", self._get(
+            {"grm-site-probe.yml": [run(3), run(2)], "grm-newsletter-freshness.yml": [run(5, "workflow_dispatch"), run(4)], "grm-intake.yml": [run(6)]},
+            {3: [ok("확인함: site"), ok("확인함: login", c="skipped")], 2: [ok("확인함: site", "2026-12-27T10:00:00Z"), ok("확인함: login", "2026-12-27T10:00:00Z")],
+             5: [ok(mail)], 4: [ok(mail, "2026-12-22T06:00:00Z")], 6: [ok(al.CHECKS["intake"][1], c="skipped")]}))
+        self.assertEqual({c["area"]: c["checked_at"][:10] for c in got}, {"site": "2026-12-28", "login": "2026-12-27", "mail": "2026-12-22"})
+
+    def test_check_steps_exist_in_the_workflows(self):
+        self.assertEqual(set(al.CHECKS), set(al.STOPS))
+        for area, (wf, step, _) in al.CHECKS.items():
+            text = (WF.parent / wf).read_text(encoding="utf-8")
+            self.assertRegex(text, r'- name: "?' + re.escape(step) + r'"?\n', area)
+        probe = (WF.parent / "grm-site-probe.yml").read_text(encoding="utf-8")
+        for area in ("site", "search", "login"):
+            self.assertIn(f"- name: \"확인함: {area}\"\n        if: ${{{{ !cancelled() && contains(steps.checked.outputs.areas, '{area}') }}}}", probe)
+        self.assertLess(probe.index("확인함: login"), probe.index("- name: Surface scheduled failure"))
+
+    def test_check_failure_does_not_stop_the_sync(self):
+        log = []
+        with mock.patch.object(al, "last_checks", side_effect=RuntimeError("secret")):
+            al.run_checks("a/b", None, log)
+        self.assertIn("RuntimeError", log[0])
+        self.assertNotIn("secret", log[0])
+
+    def test_every_known_alarm_has_a_plain_sentence(self):
+        generic = {"automation-failure", "automation-warning", "grm-intake"}
+        for label in [k for k, _ in al.LABEL_TEAM if k not in generic]:
+            s = al.plain_title(_issue(1, [label], title=f"[{label}] raw"))
+            self.assertNotEqual(s, al.PLAIN_FALLBACK, label)
+        self.assertEqual(len({s for _, s in al.PLAIN}), len(al.PLAIN), "서로 다른 알림이 같은 문장으로 보이지 않는다")
+        for _, s in (*al.PLAIN, *al.STOPS.values(), ("", al.PLAIN_FALLBACK)):
+            self.assertRegex(s, r"(니다)$")
+            self.assertNotRegex(s.replace("FDA", ""), r"[A-Za-z_\[\]]", s)
+            self.assertNotRegex(s, "방치|경보|이슈|워크플로|캐시|델타")
+
+    def test_plain_title(self):
+        sys.path.insert(0, str(ROOT))
+        import source_reconcile as sr
+        for title, labels, want in (
+                (sr.issue_title("FDA 483"), ["reconciliation"], "FDA 483 자료 일부가 수집되지 않았습니다"),
+                (sr.DB_ONLY_ISSUE_TITLE, ["reconciliation"], "원본에 없는 식약처 회수 문서가 아직 공개돼 있습니다"),
+                ("GRM 예약 지각 보완기 경보", ["automation-failure"], "정해진 시각에 돌지 않은 작업이 있습니다"),
+                ("[예약 작업 실패] GRM KG Link", ["automation-failure"], al.PLAIN_FALLBACK),
+                ("[머리] 새로운 문제가 생겼습니다", ["automation-warning"], "새로운 문제가 생겼습니다"),
+                ("[source-reconcile] 원천 대조 감시 자체가 실패했습니다", ["reconciliation", "reconcile-monitor"], "수집한 자료를 원본과 맞춰 보지 못했습니다")):
+            self.assertEqual(al.plain_title(_issue(1, labels, title=title)), want)
+
+    def test_areas_match_the_probe_and_the_screen(self):
+        sys.path.insert(0, str(ROOT))
+        import site_probe
+        self.assertLessEqual(set(site_probe.STOP_CHECKS), set(al.STOPS))
+        block = OPS_JS.read_text(encoding="utf-8").split("var STOP_TEXT = {")[1].split("};")[0]
+        self.assertEqual(dict(re.findall(r'(\w+): "([^"]+)"', block)), {k: v[1] for k, v in al.STOPS.items()})
+        probe = (WF.parent / "grm-site-probe.yml").read_text(encoding="utf-8")
+        self.assertIn("`<!-- grm-stop: ${stops.join(' ')} -->`", probe)
+        self.assertIn("title = '" + al.PROBE_TITLE + "'", probe)
+        self.assertIn("issue_number: existing.number, body });", probe)
+        intake = (WF.parent / "grm-intake.yml").read_text(encoding="utf-8")
+        close = intake.split("- name: Close failure issues on recovery")[1].split("- name:")[0]
+        self.assertIn("if: success() && !inputs.dry_run", close)
+        self.assertIn("i.title.startsWith('GRM Intake 실패 — ')", close)
+        send = (WF.parent / "grm-newsletter-send.yml").read_text(encoding="utf-8")
+        job = send.split("  close-on-recovery:")[1].split("  alert-on-failure:")[0]
+        for need in ("outputs.mode == 'send'", "outputs.checked == 'true'", "needs.newsletter-en.result == 'success'", "labels: 'newsletter-send-failed'", "state: 'closed'"):
+            self.assertIn(need, job)
+
+
+class Migration226Test(unittest.TestCase):
+    def test_contract(self):
+        raw = MIG226.read_text(encoding="utf-8")
+        self.assertNotIn(b"\r\n", MIG226.read_bytes())
+        n = " ".join(_code(raw).split())
+        self.assertEqual(sorted(re.findall(r"create or replace function ([a-z_]+\.[a-z_]+)\(", n)),
+                         ["private.ops_alarm_summary", "public.ops_alarm_checks", "public.ops_alarm_neglect_scan"])
+        self.assertEqual(re.findall(r"alter table (\S+)", n), ["public.ops_alarm_check"])
+        self.assertEqual(re.findall(r"insert into (\S+)", n), ["public.ops_alarm_check"])
+        self.assertIn("revoke all on public.ops_alarm_check from public, anon, authenticated;", n)
+        self.assertIn("revoke all on function public.ops_alarm_checks(jsonb, timestamptz) from public, anon, authenticated;", n)
+        areas = re.search(r"check \(area in \(([^)]*)\)\)", n)[1].replace("'", "").split(", ")
+        self.assertEqual(areas, list(al.STOPS))
+        self.assertEqual(re.findall(r"\(\d, '(\w+)', interval", n), list(al.STOPS))
+        for bad in ("drop ", "delete from", "truncate", "cron.", "to authenticated", "to anon"):
+            self.assertNotIn(bad, n, bad)
+        self.assertEqual(n.count("set search_path = public"), 3)
+        self.assertIn("revoke all on function private.ops_alarm_summary(timestamptz) from public, anon, authenticated;", n)
 
 
 class MainTest(unittest.TestCase):
@@ -236,7 +413,7 @@ class MigrationContractTest(unittest.TestCase):
 
     def test_not_defined_in_other_migrations(self):
         for p in sorted(MIG.parent.glob("*.sql")):
-            if p.name == MIG.name:
+            if p.name in (MIG.name, MIG226.name):   # 226 는 같은 두 함수의 새 판
                 continue
             code = _code(p.read_text(encoding="utf-8"))
             for token in ("ops_alarm", "private.ops_alarm_summary"):
@@ -254,6 +431,11 @@ class WorkflowTest(unittest.TestCase):
         # 매시간: GITHUB_TOKEN 으로 닫힌 경보는 이벤트가 없어 동기화만이 업무를 닫는다(11-15)
         self.assertRegex(self.code, r"schedule:\n\s+- cron: '41 \* \* \* \*'")
         self.assertIn("workflow_dispatch:", self.code)
+        names = re.findall(r"'([^']+)'", re.search(r"workflow_run:\n\s+workflows: \[(.+)\]", self.code)[1])
+        self.assertEqual(len(names), 4)
+        real = {re.match(r"name: *(.+)", l)[1].strip(" '\"") for p in WF.parent.glob("*.yml")
+                for l in p.read_text(encoding="utf-8").splitlines()[:3] if l.startswith("name:")}
+        self.assertLessEqual(set(names), real)
         self.assertNotRegex(self.code, r"(?m)^  pull_request(?:_target)?:")
 
     def test_reconcile_staleness_routes_to_ops_and_requires_apply_for_issue_writes(self):
@@ -311,21 +493,64 @@ class RenderTest(unittest.TestCase):
         out = self._run("none")
         self.assertEqual(out["a"], "")
         self.assertEqual(out["all"], out["before"])
-        out = self._run(json.dumps({"open": 3, "neglected": 0, "neglect_days": 3, "items": []}))
+        # 226 적용 전 자료(stops·todos 없음)로도 깨지지 않고, 옛 '방치' 띠를 그리지 않는다
+        out = self._run(json.dumps({"open": 3, "neglected": 2, "neglect_days": 3, "items": [{"issue": 1, "title": "x", "url": "", "days": 4, "team": "dev"}]}))
         self.assertEqual(out["a"], "")
         self.assertEqual(out["all"], out["before"])
 
-    def test_red_banner_with_links_escaped(self):
-        al_ = {"open": 4, "neglected": 7, "neglect_days": 3, "items": [
-            {"issue": 1274, "url": "https://github.com/MINHOYEOM/grm-api-intake/issues/1274", "title": "<img src=x onerror=1> 낙차", "team": "infra", "days": 5},
-            {"issue": 9, "url": "javascript:alert(1)", "title": "나쁜 링크", "team": "dev", "days": 4}]}
-        out = self._run(json.dumps(al_))["a"]
-        self.assertIn('role="alert"', out)
-        self.assertIn("방치된 경보 7건", out)
-        self.assertIn('href="https://github.com/MINHOYEOM/grm-api-intake/issues/1274"', out)
+    STOP = {"area": "login", "url": "https://github.com/a/b/issues/1", "team": "개발팀", "since": "2026-11-06T00:32:00+00:00", "working": False}
+    TODO = {"title": "<img src=x onerror=1> 낙차", "url": "javascript:alert(1)", "team": "데이터품질팀", "days": 5, "working": False}
+
+    def test_only_stops_are_red(self):
+        out = self._run(json.dumps({"stops": [], "todos": [self.TODO], "todo_count": 1}))["a"]
+        self.assertNotIn("oc-alarm", out)
+        self.assertNotIn('role="alert"', out)
+        self.assertIn("할 일로 남은 알림 1<", out)
+        self.assertNotIn("<details open", out)
+        out = self._run(json.dumps({"stops": [self.STOP], "todos": [self.TODO], "todo_count": 9}))["a"]
+        band, todo = out.split("<details", 1)
+        self.assertIn("지금 멈춘 서비스 1<", band)
+        self.assertNotIn("낙차", band)
+        self.assertNotIn("그 밖에", self._run(json.dumps({"todos": [self.TODO] * 5, "todo_count": 5}))["a"])
+
+    def test_rest_opens_in_place_and_keeps_the_given_order(self):
+        todos = [dict(self.TODO, title=f"일{i}", days=i) for i in range(8)]
+        out = self._run(json.dumps({"todos": todos, "todo_count": 8}))["a"]
+        first, more = out.split('<details class="oc-rest"><summary>그 밖에 3건</summary>')
+        self.assertEqual(re.findall(r"일(\d)<", first), list("01234"))
+        self.assertEqual(re.findall(r"일(\d)<", more), list("567"))
+
+    def test_checks(self):
+        now = "2026-11-06T00:32:00+00:00"
+        c = lambda area, state, at=now: {"area": area, "state": state, "checked_at": at}  # noqa: E731
+        text = lambda checks: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", self._run(json.dumps({"stops": [], "checks": checks}))["a"]))  # noqa: E731
+        fine = text([c("site", "ok"), c("mail", "ok")])
+        self.assertIn("멈춘 서비스 없음", fine)
+        self.assertRegex(fine, r"사이트 \S+( \S+)? 09:32 확인 메일")
+        bad = text([c("site", "ok"), c("login", "unknown", "2026-11-01T00:00:00+00:00"), c("mail", "unknown", None)])
+        self.assertNotIn("멈춘 서비스 없음", bad)
+        self.assertIn("확인하지 못한 서비스 2", bad)
+        self.assertIn("로그인 확인하지 못했습니다 마지막 확인 11월 1일 09:00", bad)
+        self.assertIn("메일 확인하지 못했습니다 확인한 기록이 없습니다", bad)
+        stopped = text([c("site", "stopped"), c("mail", "ok")])
+        self.assertIn("사이트 멈춤", stopped)
+        self.assertNotIn("멈춘 서비스 없음", stopped)
+        self.assertIn("확인하지 못했습니다", text([c("site", "새 상태")]))
+
+    def test_one_line_says_what_and_who(self):
+        busy = dict(self.STOP, area="mail", team="브리프편집팀", working=True, since="2026-10-01T00:00:00+00:00")
+        out = self._run(json.dumps({"stops": [self.STOP, busy, dict(self.STOP, area="constructor")]}))["a"]
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", out))
+        self.assertIn("회원이 로그인하지 못합니다 개발팀이 볼 일", text)
+        self.assertIn("뉴스레터 발송이 끝나지 않았습니다 브리프편집팀이 보는 중 10월 1일부터 자세히", text)
+        self.assertIn("멈춘 서비스가 있습니다", text)
+        self.assertNotIn("function", text)
+
+    def test_escaped(self):
+        out = self._run(json.dumps({"stops": [dict(self.STOP, team="<img>", url="javascript:1")], "todos": [self.TODO], "todo_count": 1}))["a"]
         self.assertNotIn("<img", out)
         self.assertNotIn("javascript:", out)
-        self.assertIn("그 밖에 5건", out)
+        self.assertIn("5일째", out)
 
     def test_wiring(self):
         admin = (ROOT / "web" / "assets" / "admin.js").read_text(encoding="utf-8")

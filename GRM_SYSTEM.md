@@ -605,6 +605,7 @@ grm-api-intake/
 ├─ backfill_eu_ncr_additional_plan.py # EU NCR ncr_additional(후속 설명) 소급 계획(같은 계획 스키마·기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
 ├─ ncr_deficiencies.py            # EU·MHRA 부적합 문서에서 기관이 적은 결함 개수와 번호로 나눈 결함 자리(순수 함수 — 개수와 줄 수가 맞을 때만 나누고 아니면 통째 1건) + 화면용 칸
 ├─ backfill_ncr_split.py          # 한 줄로 담긴 부적합 문서를 결함별 줄로(docs/specs/ncr_split_1225.json 만 · preview 기본 · apply/rollback 모두 지우지 않고 숨김)
+├─ backfill_mfds_admin_name_hide.py # 위반 내용 자리에 처분 이름이 실린 행정처분 줄 숨기기(docs/specs/mfds_admin_name_hide_1229.json 만 · preview 기본 · 옳은 줄이 공개일 때만 · rollback)
 ├─ backfill_mfds_masked_restore.py # 가린 글이 섞여 숨긴 식약처 실사 줄은 그대로 두고 막대 밖에 보이는 지적만 새 줄로(docs/specs/mfds_masked_restore_1228.json 만 · preview 기본 · 숨긴 줄이 하나라도 공개면 멈춤 · rollback)
 ├─ backfill_mfds_row_split.py     # 여러 지적이 한 줄에 뭉친 식약처 실사·행정처분을 지적별 줄로(docs/specs/mfds_row_split_1228.json 만 · preview 기본 · 새 줄이 모두 공개된 뒤에만 옛 줄을 숨김 · rollback)
 ├─ refill_mfds_gmp_findings.py    # 다시 읽은 식약처 실사 표에서 빠졌던 지적만 저장된 문서에 넣는다(글이 같은 줄은 번호·국문·상태 그대로, 새 줄은 옛 순번 다음 번호를 원문 줄 `ordinal` 에 적음 · 뭉친 글은 내용이 새 줄에 다 있을 때만 숨김 · 승인받은 묶음 docs/specs/mfds_gmp_refill_1228.json 과 다르면 쓰지 않음 · preview 기본 · rollback)
@@ -617,7 +618,7 @@ grm-api-intake/
 ├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다(저장 실패 줄은 품목코드·까닭을 sync_state last_run.failed 에). `--mode signals` 는 회원 시그널 정본 JSON 을 224 mfds_member_signal_load 로 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
-├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙
+├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙(코드가 있어도 처분명에만 나온 제품은 이름으로 더하고 incomplete, 허가 자료에서 다른 업체 코드는 check)
 ├─ grm_common.py                   # 공통 HTTP·유틸 — KR egress 프록시(`kr_egress_get`: 홉 실패 시 직결 1회 폴백 + 회로차단기(홉 실패 후 600초 프록시 생략) · `probe_kr_egress_proxy`: TCP 도달 preflight)
 ├─ grm_http_policy.py              # 외부 HTTP 호스트별 요청 간격·재시도 기본값 한 곳(#1927 — www.fda.gov 경로별 기존 값 유지·CLI 재정의 허용)
 ├─ grm_health.py, source_silence.py  # health 판정(소스 오류·`kr-egress-proxy-unreachable`·`source-silent:*` 전부 warning) · Supabase 마지막 수집일 기반 무음 판정(레지스트리 `silence_days` 3단 10/21/35일 · ICH 는 제외)
@@ -819,6 +820,7 @@ grm-api-intake/
 │  ├─ migrations/129_ops_center_secretaries.sql # 운영 센터 비서실 방 + 비서 2명(티로·해밀턴)
 │  ├─ migrations/130_intake_exclusion_ledger.sql # 수집 제외 장부 표
 │  ├─ migrations/131_ops_alarm_tasks.sql # 경보 이슈 → 운영 센터 업무 배정(가산)
+│  ├─ migrations/226_ops_alarm_stops.sql # 멈춘 서비스와 할 일을 나눔 · 오래 남은 알림을 업무로 또 만들지 않음 · 서비스마다 마지막 확인 시각(ops_alarm_check)
 │  ├─ migrations/132_fda_import_alert.sql # FDA 수입경보 스냅샷·등재 이력 표 3개
 │  ├─ migrations/133_fda_inspection_citations.sql # FDA 실사 지적 조항 표
 │  ├─ migrations/134_deficiency_examples.sql # PMDA·MHRA 지적 사례 표
@@ -888,7 +890,7 @@ grm-api-intake/
 │  ├─ approval_mail.py            # [결재 메일 11-02] 발행 PR(publish/brief-*) 체크 전부 success → 대표 메일함 1통(Brevo 트랜잭션·수신자 변수 1개·PR 표식 댓글로 중복 0)
 │  ├─ ops_decision_mail.py        # [결정 알림] 운영 센터 대기 결정(pending·mail_sent_at null) → 대표 메일 1건 1통·하루 3통·넘치면 다음 날 아침 묶음·KST 22~08 조용한 시간. 발송·수신자 검사는 approval_mail 재사용
 │  ├─ ops_measure_github.py       # [자동 측정] 운영 센터 GitHub 갈래 — gh api 로 CI test 잡 중앙값·3일 넘은 PR·일일 연결 연속 성공일·24시간 배포 실패·정기 작업 정시율(7일·예정+6시간·하루 4회 이하 예약)·이번 주 용어 사전 증가 → ops_goal_set, 코드 팀원(dq-kg-link·infra-intake) 마지막 성공 → ops_member_touch(더 새로울 때만). 기본 dry-run, 실패는 단계 요약에만
-│  ├─ ops_alarm_sync.py           # [경보 담당] 경보 이슈 1건 = 담당 팀 업무 1건, 닫히면 완료·3일 방치 시 종합상황실 경보(131)
+│  ├─ ops_alarm_sync.py           # [경보 담당] 경보 이슈 1건 = 담당 팀 업무 1건, 닫히면 완료. 멈춘 서비스(사이트·검색·로그인·메일·수집)만 첫 화면 빨간 띠, 나머지는 할 일(131·226)
 │  ├─ growth_daily.py             # [성장 일보 v2] 방문→검색→구독→메일 클릭 판독 JSON → 한국어 마크다운, 주간 검색 개선 리포트(135)
 │  ├─ grm_i18n.py                 # [다국어 2026-09-03] 문구 사전·추출기·검사기 — 키=한국어 원문(템플릿 `_()`·JS `_t()`·py `tr()`/`N_()`), ko 항등·en 결손 시 빌드 실패. 지적 본문 언어별 선택 사본(JS_BODY_SHIM)도 여기가 정본
 │  ├─ quiz_en_merge.py           # [다국어 2026-09-05] 주간 퀴즈 영문 문항 병합기 — 정본에 `question_en`·`choices_en`·`explanation_en` 을 **가산**한다(기존 키·들여쓰기 무변형·멱등). 게이트 3중 = 세 필드 전부거나 전부 없거나 · `choices_en` 길이 일치(`answer_index` 공유) · **EN_INVENTED_NUMBER**(`render.validate_quiz_en_facts` — 렌더와 같은 함수를 불러 사본 0)
@@ -950,6 +952,7 @@ grm-api-intake/
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_masked_restore_1228.json         # 가린 글이 섞여 숨긴 실사 1문서에서 막대 밖에 보이는 지적 11줄 — backfill_mfds_masked_restore 가 읽음
 │  ├─ specs/mfds_row_split_1228.json              # 식약처 실사 1행·행정처분 70행을 나눈 새 줄(번호·분류·조항·국문) — backfill_mfds_row_split 이 읽음
+│  ├─ specs/mfds_admin_name_hide_1229.json        # 처분 이름만 실린 행정처분 8줄과 같은 문서의 옳은 줄 — backfill_mfds_admin_name_hide 가 읽음
 │  ├─ specs/mfds_gmp_refill_1228.json             # 다시 채우기 승인 묶음: 문서별로 넣을 지적·숨길 뭉친 글의 번호, 글을 바꿀 지적의 새 글 md5 — refill_mfds_gmp_findings 가 대조
 │  ├─ specs/mfds_gmp_refill_text_1228.json        # 쪽이 갈려 끊긴 지적 3건의 이어진 글·국문(번역 outbox 와 같은 모양) — 승인 뒤 translations/outbox/ 로 옮겨 적용
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선

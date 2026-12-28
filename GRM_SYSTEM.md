@@ -819,6 +819,7 @@ grm-api-intake/
 │  ├─ migrations/129_ops_center_secretaries.sql # 운영 센터 비서실 방 + 비서 2명(티로·해밀턴)
 │  ├─ migrations/130_intake_exclusion_ledger.sql # 수집 제외 장부 표
 │  ├─ migrations/131_ops_alarm_tasks.sql # 경보 이슈 → 운영 센터 업무 배정(가산)
+│  ├─ migrations/226_ops_alarm_stops.sql # 멈춘 서비스와 할 일을 나눔 · 오래 남은 알림을 업무로 또 만들지 않음 · 서비스마다 마지막 확인 시각(ops_alarm_check)
 │  ├─ migrations/132_fda_import_alert.sql # FDA 수입경보 스냅샷·등재 이력 표 3개
 │  ├─ migrations/133_fda_inspection_citations.sql # FDA 실사 지적 조항 표
 │  ├─ migrations/134_deficiency_examples.sql # PMDA·MHRA 지적 사례 표
@@ -887,7 +888,7 @@ grm-api-intake/
 │  ├─ approval_mail.py            # [결재 메일 11-02] 발행 PR(publish/brief-*) 체크 전부 success → 대표 메일함 1통(Brevo 트랜잭션·수신자 변수 1개·PR 표식 댓글로 중복 0)
 │  ├─ ops_decision_mail.py        # [결정 알림] 운영 센터 대기 결정(pending·mail_sent_at null) → 대표 메일 1건 1통·하루 3통·넘치면 다음 날 아침 묶음·KST 22~08 조용한 시간. 발송·수신자 검사는 approval_mail 재사용
 │  ├─ ops_measure_github.py       # [자동 측정] 운영 센터 GitHub 갈래 — gh api 로 CI test 잡 중앙값·3일 넘은 PR·일일 연결 연속 성공일·24시간 배포 실패·정기 작업 정시율(7일·예정+6시간·하루 4회 이하 예약)·이번 주 용어 사전 증가 → ops_goal_set, 코드 팀원(dq-kg-link·infra-intake) 마지막 성공 → ops_member_touch(더 새로울 때만). 기본 dry-run, 실패는 단계 요약에만
-│  ├─ ops_alarm_sync.py           # [경보 담당] 경보 이슈 1건 = 담당 팀 업무 1건, 닫히면 완료·3일 방치 시 종합상황실 경보(131)
+│  ├─ ops_alarm_sync.py           # [경보 담당] 경보 이슈 1건 = 담당 팀 업무 1건, 닫히면 완료. 멈춘 서비스(사이트·검색·로그인·메일·수집)만 첫 화면 빨간 띠, 나머지는 할 일(131·226)
 │  ├─ growth_daily.py             # [성장 일보 v2] 방문→검색→구독→메일 클릭 판독 JSON → 한국어 마크다운, 주간 검색 개선 리포트(135)
 │  ├─ grm_i18n.py                 # [다국어 2026-09-03] 문구 사전·추출기·검사기 — 키=한국어 원문(템플릿 `_()`·JS `_t()`·py `tr()`/`N_()`), ko 항등·en 결손 시 빌드 실패. 지적 본문 언어별 선택 사본(JS_BODY_SHIM)도 여기가 정본
 │  ├─ quiz_en_merge.py           # [다국어 2026-09-05] 주간 퀴즈 영문 문항 병합기 — 정본에 `question_en`·`choices_en`·`explanation_en` 을 **가산**한다(기존 키·들여쓰기 무변형·멱등). 게이트 3중 = 세 필드 전부거나 전부 없거나 · `choices_en` 길이 일치(`answer_index` 공유) · **EN_INVENTED_NUMBER**(`render.validate_quiz_en_facts` — 렌더와 같은 함수를 불러 사본 0)

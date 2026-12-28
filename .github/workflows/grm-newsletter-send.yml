@@ -130,6 +130,7 @@ jobs:
       mode: ${{ steps.resolve.outputs.mode }}
       publish_date: ${{ steps.resolve.outputs.publish_date }}
       should_send: ${{ steps.precheck.outputs.should_send }}
+      checked: ${{ steps.precheck.outputs.checked }}   # 발송 여부를 실제로 조회했는가(키가 없으면 비어 있다)
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
@@ -188,6 +189,7 @@ jobs:
             send)
               # 이미 발송된 호면 should_send=false(클린 skip·exit 0) → send 잡 미도달·발송 0.
               python web/newsletter.py --mode precheck --publish-date "$PUBLISH_DATE"
+              if [ -n "$NEWSLETTER_API_KEY" ]; then echo "checked=true" >> "$GITHUB_OUTPUT"; fi
               ;;
             test)
               echo "should_send=true" >> "$GITHUB_OUTPUT"
@@ -347,6 +349,28 @@ jobs:
           python web/newsletter_en.py --mode "$MODE" --publish-date "$PUBLISH_DATE" \
             --snapshot "email_preview_en/findings_${PUBLISH_DATE}.json"
 
+  # ── 다시 나갔으면 실패 이슈를 닫는다 ── 안 닫으면 운영 센터에 '뉴스레터 발송이 끝나지 않았습니다'가 계속 남는다.
+  #   국문·영문이 모두 발송됐거나 이미 발송된 것이 확인된 실발송 런만 센다(검증·테스트 런은 닫지 않는다).
+  close-on-recovery:
+    needs: [validate-build, send, newsletter-en]
+    if: ${{ !cancelled() && needs.validate-build.outputs.mode == 'send' && needs.validate-build.outputs.checked == 'true' && needs.validate-build.result == 'success' && (needs.send.result == 'success' || (needs.send.result == 'skipped' && needs.validate-build.outputs.should_send == 'false')) && needs.newsletter-en.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: 'newsletter-send-failed', per_page: 20 });
+            for (const issue of open.filter((i) => !i.pull_request)) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                body: `발송을 확인했습니다: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+            }
+
   # ── 발송 실패 즉시 알림 ─────────────────────────────────────────────────────────
   #   12-07·12-14 연속으로 send 스텝이 실패했는데 freshness 감시는 발행 머지 +2h 또는 월 20:13 KST 에야
   #   울려 발송 창이 지난 뒤에 알았다. send·newsletter-en 이 실패하면 **그 런이 끝나는 즉시** 이슈를 연다
@@ -370,7 +394,7 @@ jobs:
             const label = 'newsletter-send-failed';
             const body = `뉴스레터 발송 런이 실패했습니다 — ${process.env.RESULTS} (호: ${process.env.PUBLISH_DATE || '?'}).\n\n`
               + `실행: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n`
-              + '원인을 고친 뒤 같은 호를 다시 발송하세요(멱등 — 이미 나간 호는 다시 나가지 않음). 확인 후 이 이슈를 직접 닫으세요.';
+              + '원인을 고친 뒤 같은 호를 다시 발송하세요(멱등 — 이미 나간 호는 다시 나가지 않음). 다시 발송되면 이 이슈는 저절로 닫힙니다.';
             try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label }); }
             catch (e) { if (e.status !== 404) throw e;
               await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label, color: 'b60205', description: '뉴스레터 발송 잡 실패' }); }

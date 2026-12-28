@@ -386,21 +386,73 @@
       "</form></div>";
   }
 
-  // ── 방치 경보(131) ───────────────────────────────────────────────────────────
-  // data.alarms 는 가산 키다(없거나 방치 0건이면 빈 문자열 -> 화면에 아무것도 안 그린다). 빨간 띠 + 이슈 링크 최대 5건.
+  // ── 멈춘 서비스와 남은 알림(131·226) ─────────────────────────────────────────
+  // 빨간 띠 = 지금 멈춘 서비스(data.alarms.stops)만. 나머지 알림(todos)은 접힌 할 일로 둔다. 둘 다 없으면 빈 문자열.
+  // 문장은 web/ops_alarm_sync.py STOPS 와 같다(tests/test_ops_alarm.py 가 대조).
+  var STOP_TEXT = {
+    site: "사이트 일부 화면이 열리지 않습니다",
+    search: "지적사항 검색이 되지 않거나 너무 느립니다",
+    login: "회원이 로그인하지 못합니다",
+    mail: "뉴스레터 발송이 끝나지 않았습니다",
+    intake: "매일 하는 자료 수집이 실패했습니다"
+  };
+  var CHECK_NAME = { site: "사이트", search: "검색", login: "로그인", mail: "메일", intake: "수집" };
+  var TODO_FIRST = 5;
+  function clockText(at, now) {
+    var p = kstParts(at), q = kstParts(now);
+    if (!p) return "";
+    var k = new Date(Date.parse(at) + 9 * 3600 * 1000), z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return (q && p.join() === q.join() ? "오늘" : p[1] + "월 " + p[2] + "일") + " " + z(k.getUTCHours()) + ":" + z(k.getUTCMinutes());
+  }
+  function sinceText(since, now) {
+    var p = kstParts(since), q = kstParts(now);
+    if (!p) return "";
+    return (q && p.join() === q.join() ? clockText(since, now) : p[1] + "월 " + p[2] + "일") + "부터";
+  }
+  // 서비스마다 마지막으로 확인한 때. 정한 시간을 넘기면 '확인하지 못했습니다'(기준은 DB 226 ops_alarm_summary).
+  function renderChecks(checks, now) {
+    if (!checks.length) return "";
+    var unknown = checks.filter(function (c) { return c.state === "unknown"; }).length;
+    var stopped = checks.some(function (c) { return c.state === "stopped"; });
+    return '<div class="oc-card oc-chk"' + (unknown ? ' role="status"' : "") + "><h2>" +
+      (unknown ? "확인하지 못한 서비스 " + unknown : stopped ? "서비스 확인" : "멈춘 서비스 없음") + "</h2><ul>" +
+      checks.map(function (c) {
+        var at = clockText(c.checked_at, now), name = CHECK_NAME[c.area] || "";
+        var bad = c.state !== "ok" && c.state !== "stopped";
+        return "<li" + (bad ? ' class="is-unknown"' : "") + "><b>" + esc(name) + "</b><span>" +
+          esc(c.state === "stopped" ? "멈춤" : bad ? "확인하지 못했습니다" : at + " 확인") + "</span>" +
+          (bad ? "<small>" + esc(at ? "마지막 확인 " + at : "확인한 기록이 없습니다") + "</small>" : "") + "</li>";
+      }).join("") + "</ul></div>";
+  }
+  function alarmRow(text, who, when, url) {
+    var u = safeUrl(url);
+    return '<li class="oc-al-r"><span class="oc-al-t">' + esc(text) + '</span><span class="oc-al-w">' + esc(who) +
+      '</span><span class="oc-al-d">' + esc(when) + "</span>" +
+      (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">자세히</a>' : "<span></span>") + "</li>";
+  }
   function renderAlarms(data) {
     var al = data && typeof data === "object" ? data.alarms : null;
-    var n = al ? num(al.neglected) : 0;
-    if (!al || !n || n < 1) return "";
-    var days = num(al.neglect_days) || 3;
-    var rows = arr(al.items).map(function (it) {
-      var u = safeUrl(it.url), t = "#" + esc(it.issue) + " " + esc(it.title);
-      return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>" : t) +
-        ' <span class="oc-m">' + esc(it.days) + "일째 · " + esc(it.team) + "</span></li>";
-    }).join("");
-    var more = n > arr(al.items).length ? '<li class="oc-m">그 밖에 ' + (n - arr(al.items).length) + "건</li>" : "";
-    return '<div class="oc-alarm" role="alert"><b>방치된 경보 ' + n + "건</b> — 지시함에서 " + days + "일 넘게 움직이지 않았습니다." +
-      '<ul class="oc-alarm-list">' + rows + more + "</ul></div>";
+    if (!al) return "";
+    var stops = arr(al.stops), todos = arr(al.todos), n = num(al.todo_count) || todos.length, html = "";
+    if (stops.length) {
+      html += '<div class="oc-alarm" role="alert"><h2>지금 멈춘 서비스 ' + stops.length + '</h2><ul class="oc-al">' +
+        stops.map(function (s) {
+          var team = s.team || "종합상황실";
+          return alarmRow(Object.prototype.hasOwnProperty.call(STOP_TEXT, s.area) ? STOP_TEXT[s.area] : "멈춘 서비스가 있습니다",
+            team + (s.working ? "이 보는 중" : "이 볼 일"), sinceText(s.since, data.generated_at), s.url);
+        }).join("") + "</ul></div>";
+    }
+    html += renderChecks(arr(al.checks), data.generated_at);
+    if (todos.length) {
+      var rows = todos.map(function (t) {
+        return alarmRow(t.title, (t.team || "") + (t.working ? " · 보는 중" : ""), num(t.days) > 0 ? num(t.days) + "일째" : "오늘", t.url);
+      });
+      html += '<details class="oc-card oc-todo"><summary>할 일로 남은 알림 ' + n + '</summary><ul class="oc-al">' +
+        rows.slice(0, TODO_FIRST).join("") + "</ul>" +
+        (n > TODO_FIRST ? '<details class="oc-rest"><summary>그 밖에 ' + (n - TODO_FIRST) + '건</summary><ul class="oc-al">' +
+          rows.slice(TODO_FIRST).join("") + "</ul></details>" : "") + "</details>";
+    }
+    return html;
   }
 
   function render(data, ctx) {

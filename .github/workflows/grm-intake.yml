@@ -510,6 +510,23 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      # 수집이 다시 되면 실패 이슈를 닫는다 — 안 닫으면 운영 센터에 '자료 수집이 실패했습니다'가 계속 남는다.
+      - name: Close failure issues on recovery
+        if: success() && !inputs.dry_run && (inputs.sources == null || inputs.sources == '')
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', labels: 'grm-intake,automation-failure', per_page: 50,
+            });
+            for (const issue of open.filter((i) => !i.pull_request && i.title.startsWith('GRM Intake 실패 — '))) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                body: `수집이 다시 성공했습니다: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+            }
+
       - name: Open issue on failure
         if: failure() && github.event_name == 'schedule'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

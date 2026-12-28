@@ -2,7 +2,7 @@ name: GRM Ops Alarm Owner
 
 # 경보 이슈 -> 운영 센터 업무 (131 · web/ops_alarm_sync.py).
 # 자동 감시가 GitHub 이슈로 경보를 열어도 아무도 처리하지 않았다. 경보 라벨이 붙은 이슈 1건 = 담당 팀 업무 1건(지시함),
-# 이슈가 닫히면 완료, 다시 열리면 되살림, 지시함에서 3일 넘게 안 움직이면 종합상황실에 '방치 경보' 업무 + 이슈 댓글.
+# 이슈가 닫히면 완료, 다시 열리면 되살림, 지시함에서 3일 넘게 안 움직이면 이슈 댓글 한 번(업무를 더 만들지 않는다).
 #
 # ## 실행 경로
 #  - issues 이벤트(opened·reopened·closed·labeled·unlabeled): 한 건 즉시 반영.
@@ -26,6 +26,10 @@ on:
     types: [opened, reopened, closed, labeled, unlabeled]
   schedule:
     - cron: '41 * * * *'      # 매시간 41분(정각을 피한다 — 정각 크론은 밀린다)
+  # 서비스 멈춤을 재는 작업이 끝나면 바로 동기화한다(매시간 예약은 실제로 4~7시간마다 돈다).
+  workflow_run:
+    workflows: ['GRM Site Probe (synthetic, daily)', 'GRM API Intake (Daily)', 'GRM Newsletter Send', 'GRM Newsletter Freshness Monitor']
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -135,6 +139,10 @@ jobs:
     name: sync
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      actions: read      # 점검 작업이 마지막으로 끝난 때를 읽는다
+      contents: read
+      issues: write
     concurrency:
       group: grm-ops-alarm
       cancel-in-progress: false

@@ -30,6 +30,7 @@
   .ff-crumb a:hover{color:var(--coral)}
   .ff-crumb i{font-style:normal;color:var(--line-2)}
   .ff-h1{font-family:var(--serif);font-size:clamp(25px,3.6vw,37px);line-height:1.26;color:var(--ink);margin:12px 0 0;word-break:keep-all}
+  .ff-h1-en{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--muted);margin-left:8px}
   .ff-lede{font-family:var(--sans);font-size:15.5px;line-height:1.8;color:var(--body);margin:14px 0 0;max-width:780px;word-break:keep-all}
   .ff-lede b{color:var(--ink);font-weight:600}
   .ff-meta{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
@@ -129,7 +130,7 @@
     </section>
     {%- endif %}
     <p class="kick">Firm Record</p>
-    <h1 class="ff-h1">{{ firm.name }}</h1>
+    <h1 class="ff-h1">{% if firm_name_ko %}{{ firm_name_ko }} <span class="ff-h1-en">{{ firm.name }}</span>{% else %}{{ firm.name }}{% endif %}</h1>
     {#- [2026-08-28] 종전 문구는 "아래 날짜는 실사한 날이 아니라 문서가 공개된 날"이었다.
         이 페이지의 타임라인은 행마다 '공개'/'실사 종료'를 적고 있어서 **자기 화면과
         모순**이었고, 캐나다 실사는 그 '공개' 자리에 실사일이 들어간다. 한 문장으로

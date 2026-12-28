@@ -62,6 +62,27 @@ def build_rows(entry: dict[str, Any], old: dict[str, Any]) -> list[dict[str, Any
     return rows
 
 
+def hidden_by_hand(entry: dict[str, Any], have: dict[str, dict[str, Any]]) -> list[str]:
+    """이 도구가 아니라 사람·다른 작업이 숨긴 줄(not_finding 등). 나누면 새 줄로, 되돌리면 옛 줄로 숨긴 글이 되살아난다."""
+    why = []
+    for name, ids in (("옛 줄", _old_ids(entry)),
+                      ("새 줄", [p["finding_id"] for p in entry["pieces"]])):
+        for i in ids:
+            row = have.get(i)
+            if row and (row.get("scope_status") not in ("ok", "superseded") or row.get("review_status") != "accepted"):
+                why.append(f"따로 숨긴 {name}: {i}({row.get('scope_status')}·{row.get('review_status')})")
+    return why
+
+
+def window_reasons(row: dict[str, Any], today: date) -> list[str]:
+    """새 줄이 관심 업체 알림 메일로 나갈 수 있으면 사유."""
+    try:
+        age = (today - date.fromisoformat(str(row.get("published_date") or "")[:10])).days
+    except ValueError:
+        return ["공개일 없음"]
+    return [f"공개 {age}일 — 관심 업체 알림 창 안"] if age <= PUBLISHED_WINDOW_DAYS else []
+
+
 def check(entry: dict[str, Any], have: dict[str, dict[str, Any]], today: date) -> list[str]:
     old = have.get(entry["finding_id"])
     if old is None:
@@ -75,25 +96,24 @@ def check(entry: dict[str, Any], have: dict[str, dict[str, Any]], today: date) -
         why.append("문서가 다름")
     if old.get("review_status") != "accepted":
         why.append(f"검토 상태 {old.get('review_status')}")
+    if old.get("scope_status") != "ok":
+        why.append(f"옛 줄이 공개 상태가 아님({old.get('scope_status')})")
+    why += hidden_by_hand(entry, have)
     lost = lost_letters(str(old.get("finding_text") or ""), [p["text"] for p in entry["pieces"]] + entry["rest"])
     if lost:
         why.append(f"사라지는 글자 {lost}")
     ids = [p["finding_id"] for p in entry["pieces"]]
-    strangers = sorted(set(have) - set(ids) - {entry["finding_id"]} - set(entry.get("siblings") or []))
+    missing = [i for i in _old_ids(entry) if i not in have]
+    if missing:
+        why.append("함께 숨길 줄이 없음: " + ", ".join(missing))
+    strangers = sorted(set(have) - set(ids) - set(_old_ids(entry)) - set(entry.get("siblings") or []))
     if strangers:
         why.append("예상하지 않은 지적 행: " + ", ".join(strangers))
     rows = build_rows(entry, old)
     if len(set(ids)) != len(ids) or [r["finding_id"] for r in rows] != ids:
         why.append("새 줄 번호가 표와 다름")
     why += sorted({e for r in rows for e in gf.validate_finding(r)})
-    try:
-        age = (today - date.fromisoformat(str(old.get("published_date") or "")[:10])).days
-    except ValueError:
-        why.append("공개일 없음")
-    else:
-        if age <= PUBLISHED_WINDOW_DAYS:
-            why.append(f"공개 {age}일 — 관심 업체 알림 창 안")
-    return why
+    return why + window_reasons(old, today)
 
 
 def is_public(row: "dict[str, Any] | None") -> bool:
@@ -116,10 +136,16 @@ def _apply(entry: dict[str, Any], rows: list[dict[str, Any]], have: dict[str, di
         _hide_new(entry, after, store)
         raise RuntimeError(f"새 줄 {len(bad)}개가 공개되지 않아 옛 줄을 그대로 둠: {bad[:3]}")
     try:
-        store.supersede([{"finding_id": entry["finding_id"], "raw_signal_id": rid, "superseded_by": ids, "reason": REASON}])
+        store.supersede([{"finding_id": i, "raw_signal_id": rid, "superseded_by": ids, "reason": REASON}
+                         for i in _old_ids(entry) if (after.get(i) or {}).get("scope_status") == "ok"])
     except Exception:
         _hide_new(entry, after, store)
         raise
+
+
+def _old_ids(entry: dict[str, Any]) -> list[str]:
+    """나눈 뒤 숨길 옛 줄. also_hide = 같은 처분 글이 두 번 공개된 겹친 줄."""
+    return [entry["finding_id"], *(entry.get("also_hide") or [])]
 
 
 def _hide_new(entry: dict[str, Any], now: dict[str, dict[str, Any]], store: Any) -> None:
@@ -141,33 +167,38 @@ def run(spec: list[dict[str, Any]], store: Any, *, mode: str, today: date,
         report["items"].append(item)
         have = {f["finding_id"]: f for f in store.findings(entry["raw_signal_id"])}
         old, ids = have.get(entry["finding_id"]) or {}, [p["finding_id"] for p in entry["pieces"]]
+        olds = _old_ids(entry)
         shown = [i for i in ids if (have.get(i) or {}).get("scope_status") == "ok"]
-        split_now = old.get("scope_status") == "superseded" and len(shown) == len(ids)
-        whole_now = old.get("scope_status") == "ok" and not shown
+        split_now = all((have.get(i) or {}).get("scope_status") == "superseded" for i in olds) and len(shown) == len(ids)
+        whole_now = all((have.get(i) or {}).get("scope_status") == "ok" for i in olds) and not shown
         if (mode == "rollback" and whole_now) or (mode != "rollback" and split_now):
             item["outcome"] = "이미 됨"
             report["done"] += 1
             continue
         # 되돌리기는 옛 줄을 다시 보이는 일이라 글이 바뀌었는지·알림 창을 따지지 않는다.
-        why = ([] if old else ["옛 지적 행 없음"]) if mode == "rollback" else check(entry, have, today)
+        if mode == "rollback":
+            why = hidden_by_hand(entry, have) if old else ["옛 지적 행 없음"]
+        else:
+            why = check(entry, have, today)
         if why:
             item.update(outcome="막음", why=why)
             report["blocked"] += 1
             continue
         report["new_rows"] += len(ids)
-        report["hidden_rows"] += 1
+        report["hidden_rows"] += len(olds)
         if mode == "preview":
             item["outcome"] = "나눌 예정"
             continue
         try:
             if mode == "apply":
                 _apply(entry, build_rows(entry, old), have, store)
-                want = {**{i: "ok" for i in ids}, entry["finding_id"]: "superseded"}
+                want = {**{i: "ok" for i in ids}, **{i: "superseded" for i in olds}}
             else:
-                if old.get("scope_status") == "superseded":
-                    store.unsupersede([entry["finding_id"]])
+                back = [i for i in olds if (have.get(i) or {}).get("scope_status") == "superseded"]
+                if back:
+                    store.unsupersede(back)
                 _hide_new(entry, have, store)
-                want = {**{i: "superseded" for i in ids if i in have}, entry["finding_id"]: "ok"}
+                want = {**{i: "superseded" for i in ids if i in have}, **{i: "ok" for i in olds}}
             after = {f["finding_id"]: f for f in store.findings(entry["raw_signal_id"])}
             wrong = [i for i, s in want.items() if (after.get(i) or {}).get("scope_status") != s]
             if wrong:

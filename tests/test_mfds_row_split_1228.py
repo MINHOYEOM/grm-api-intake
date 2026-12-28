@@ -25,7 +25,7 @@ class SpecTest(unittest.TestCase):
             n = by_unit.setdefault(e["unit"][:2], [0, 0])
             n[0] += 1
             n[1] += len(e["pieces"])
-        self.assertEqual(by_unit, {"실사": [55, 230], "처분": [28, 75]})
+        self.assertEqual(by_unit, {"실사": [55, 344], "처분": [70, 186]})
         for key in ("document_id", "finding_id", "raw_signal_id"):
             self.assertEqual(len({e[key] for e in SPEC}), len(SPEC), key)
 
@@ -41,8 +41,33 @@ class SpecTest(unittest.TestCase):
                 seen.add(p["finding_id"])
                 self.assertIn(p["category_code"], gf.CATEGORY_BY_CODE)
                 self.assertRegex(p["text_ko"], "[가-힣]{2}")
-                self.assertTrue(p["mfds_refs"])
+                # 처분 근거에 별표가 없는 문서는 하나뿐이다.
+                self.assertEqual(bool(p["mfds_refs"]), e["document_id"] != "admin-2026007256", e["document_id"])
+                for ref in p["mfds_refs"] if e["document_id"].startswith("admin") else ():
+                    self.assertRegex(ref, r"^\[별표 \d+(의\d+)?\]( (Ⅰ|Ⅱ|제\d+호서목))?$")
                 self.assertNotRegex(p["text"] + p["text_ko"], r"0{6,}|원문에서|마스킹")
+
+    def test_no_loose_ends_in_korean(self):
+        for e in SPEC:
+            for p in e["pieces"]:
+                self.assertNotRegex(p["text_ko"], r"…$|\. \.|\s[,.]|(?<=[.—] )(및|의|을|를|에|은|는) ", p["finding_id"])
+
+    def test_one_finding_per_inspection_row(self):
+        """실사 표 한 칸에 지적이 여러 개면 지적마다 한 조각이어야 한다."""
+        many = {(e["document_id"], p["no"]) for e in SPEC if e["document_id"].startswith("gmp") for p in e["pieces"]
+                if len(re.findall(r"\s- (?=\S)", p["text"])) > 1 or re.search(r"①.*②", p["text"])
+                or len(re.findall(r"할 것|것\.", p["text_ko"].replace("할 것.", "것."))) > 1}
+        self.assertEqual(many, set())
+
+    def test_duplicate_notice_is_hidden_with_the_split(self):
+        self.assertEqual({e["document_id"]: e["also_hide"] for e in SPEC if e.get("also_hide")},
+                         {"admin-2026008495": ["finding-e9cca98d1a3ff923ddb527a4"]})
+
+    def test_apply_from_matches_the_mail_window(self):
+        early = {e["document_id"]: e.get("apply_from") for e in SPEC if tool.window_reasons(e, DAY)}
+        self.assertEqual(early, {"admin-2026008776": "2026-12-29"})
+        for doc, day in early.items():
+            self.assertEqual(tool.window_reasons(next(e for e in SPEC if e["document_id"] == doc), date.fromisoformat(day)), [])
 
     def test_no_table_furniture_in_new_rows(self):
         for e in SPEC:
@@ -184,12 +209,61 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(self.go("apply", {**self.entry, "siblings": [extra["finding_id"]]})["written"], 1)
 
 
+    def test_row_hidden_by_someone_never_comes_back(self):
+        old, new = self.old["finding_id"], self.new[0]
+        for scope, review in (("not_finding", "accepted"), ("non_pharma", "accepted"), ("fragment", "accepted"), ("ok", "rejected")):
+            with self.subTest(scope=scope, review=review):
+                self.store = FakeStore({**self.old, "scope_status": scope, "review_status": review})
+                for mode in ("preview", "apply"):
+                    self.assertEqual(self.go(mode)["blocked"], 1, mode)
+                self.assertEqual(self.go("rollback")["written"], 0)
+                self.assertEqual((self.store.writes, list(self.store.rows)), ([], [old]))
+        # 나눈 뒤 새 줄 하나를 누가 숨겼다: 다시 적용해도 그 줄이 살아나지 않고, 되돌려 옛 줄로 살아나지도 않는다.
+        self.store = FakeStore(self.old)
+        self.go("apply")
+        self.store.rows[new]["scope_status"] = "not_finding"
+        self.store.writes.clear()
+        for mode in ("apply", "rollback"):
+            rep = self.go(mode)
+            self.assertEqual(rep["blocked"], 1, mode)
+            self.assertIn(f"따로 숨긴 새 줄: {new}", self.why(rep))
+        self.assertEqual((self.store.writes, self.store.visible()), ([], self.new[1:]))
+        # 검토에서 떨어뜨린 새 줄(scope 는 ok)
+        self.store.rows[new].update(scope_status="ok", review_status="rejected")
+        self.assertEqual(self.go("apply")["written"], 0)
+        self.assertIn(f"따로 숨긴 새 줄: {new}", self.why(self.go("rollback")))
+        self.assertEqual(self.store.writes, [])
+        self.store.rows[new].update(scope_status="not_finding", review_status="accepted")
+        # 옛 줄은 보이는데 새 줄이 이미 숨겨진 경우
+        self.store.rows[old]["scope_status"] = "ok"
+        self.assertEqual(self.go("apply")["blocked"], 1)
+
+    def test_old_row_replaced_by_something_else_is_not_split(self):
+        self.store = FakeStore({**self.old, "scope_status": "superseded"})     # 다른 글로 대체된 옛 줄, 새 줄 없음
+        self.assertIn("옛 줄이 공개 상태가 아님(superseded)", self.why(self.go("apply")))
+        self.assertEqual(self.store.writes, [])
+
+    def test_duplicate_row_goes_and_comes_back_with_the_old_one(self):
+        twin = {**old_row(), "finding_id": "finding-" + "3" * 24}
+        entry = {**self.entry, "also_hide": [twin["finding_id"]]}
+        self.assertIn("함께 숨길 줄이 없음", self.why(self.go("apply", entry)))
+        self.store.rows[twin["finding_id"]] = twin
+        self.assertEqual(self.go("preview", entry)["hidden_rows"], 2)
+        self.assertEqual(self.go("apply", entry)["written"], 1)
+        self.assertEqual(self.store.visible(), self.new)
+        self.assertEqual(self.go("rollback", entry)["written"], 1)
+        self.assertEqual(self.store.visible(), sorted([self.old["finding_id"], twin["finding_id"]]))
+        twin["scope_status"] = "not_finding"
+        self.assertEqual(self.go("apply", entry)["blocked"], 1)
+
+
 class WorkflowTest(unittest.TestCase):
     def test_preview_default_and_main_only(self):
         wf = (ROOT / ".github/workflows/grm-mfds-row-split.yml").read_text(encoding="utf-8")
         self.assertIn("default: preview", wf)
         self.assertIn('!= "refs/heads/main"', wf)
         self.assertNotIn("schedule:", wf)
+        self.assertIn("backfill_mfds_masked_restore.py", wf)
 
 
 if __name__ == "__main__":

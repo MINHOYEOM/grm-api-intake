@@ -367,7 +367,7 @@ end $$;
 -- 운영 크기로 잰 응답 시간: 허가 42,664품목(회사 3,000곳), 회수·처분 1,326건(허가 없는 업체 110곳 몫 포함), 지적 2만 줄.
 -- 운영 findings 처럼 (raw_signal_id, md5(finding_text)) 색인. 잰 값은 notice 로 남기고, 함수 상한(5초)의 절반을 넘으면 실패.
 reset request.jwt.claim.sub;
-create unique index on public.findings (raw_signal_id, md5(finding_text));
+create index on public.findings (raw_signal_id, md5(finding_text));  -- 위 시험 줄은 원문이 겹쳐 unique 를 못 건다(운영은 unique)
 insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, main_ingr_raw, content_sha)
 select (400000000 + g)::text, '크기정' || g, '크기제약' || (g % 3000) || '(주)', '크기제약' || (g % 3000),
        (5000 + g % 3000)::text, case when g % 5 = 0 then '취하' else '정상' end, '[M000001]크기성분' || (g % 400), repeat('a', 64)

@@ -184,7 +184,7 @@ globalThis.location = {hostname: HOST, search: ''};
   await D.answer(s, 'sample-notice', [nd().hits[1].seq], 'track', 'in_vitro');
   await D.answer(s, 'sample-notice-2', [two().hits[0].seq], 'target', 'yes');
   out.term.push(see(nd()), see(two()));
-  await D.answer(s, 'sample-notice', [nd().hits[1].seq], 'submitted', 'yes');
+  await D.answer(s, 'sample-notice', [nd().hits[1].seq], 'submitted_in_vitro', 'yes');
   await D.answer(s, 'sample-notice-2', [two().hits[0].seq], 'target', 'no');
   out.term.push(see(nd()), see(two()));
   const ck = {id: 'n', match: {check_seqs: ['1']}, asks: [{id: 'target', label: '대상', need: '제품명과 업체명 일치, 확인 필요', options: [{v: 'yes', ko: '대상', hit: true}, {v: 'no', ko: '대상 아님', hit: false}]}]};
@@ -292,8 +292,8 @@ class DataTest(unittest.TestCase):
 
     def test_deadline_rule_is_the_mail_rule(self):
         # 같은 파일을 파이썬 시험(mfds_reeval.item_deadline_state)도 읽는다 — 화면과 메일이 다른 날을 말하지 않게.
-        self.assertGreaterEqual(len(self.o["cases"]), 19)
-        self.assertEqual({c[1]["state"] for c in self.o["cases"]}, {"choose_track", "open", "waiting_notice", "overdue", "submitted"})
+        self.assertGreaterEqual(len(self.o["cases"]), 25)
+        self.assertEqual({c[1]["state"] for c in self.o["cases"]}, {"confirm_target", "not_target", "choose_track", "open", "waiting_notice", "overdue", "submitted"})
         for name, got, want in self.o["cases"]:
             self.assertEqual(got, want, name)
         self.assertEqual(self.o["unknown"], "choose_track")       # 모르는 갈래를 '지남'으로 말하지 않는다

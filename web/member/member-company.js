@@ -398,30 +398,25 @@
     if (h.deadline) term(g, h, box);
     return box;
   }
-  // 대상으로 정해진 품목의 기한 — 갈래 고르기, 다음 기한, 통보받은 날 적기, 제출함.
+  // 대상으로 정해진 품목의 기한 — 갈래를 고르면 그 갈래의 단계마다 날짜와 제출함이 나온다.
   function term(g, h, box) {
-    var d = h.deadline, k = g.id + "|" + h.seq + "|", who = pname(h.product) + ", ";
-    var save = function (q) { return function (v) { return D.answer(state, g.id, [h.seq], q, v); }; };
-    if (h.track && !h.submitted) box.appendChild(chooser(h.track, who + tx(h.track, "label"), h.track.value, k + "track", save("track")));
-    if (d.state === "submitted") box.appendChild(el("span", { "class": "mc-term" }, T("제출함", "Submitted")));
-    if (d.state === "overdue") {
-      var last = d.stages.map(function (x) { return x.due; }).sort().pop();
-      box.appendChild(el("span", { "class": "mc-term mc-late" }, T("기한 지남", "Past due"), el("span", { "class": "mc-sub" }, last)));
-    }
-    if (d.state === "open") {
-      var at = d.stages.filter(function (x) { return x.due === d.due; });
-      box.appendChild(el("span", { "class": "mc-term" }, d.due + ", " + dday(d.due), el("span", { "class": "mc-sub" }, at.map(function (x) { return tx(x, "label"); }).join(", "))));
-    }
-    var blank = d.state === "submitted" || d.state === "choose_track" ? null : d.stages.filter(function (x) { return !x.due || x.typed; })[0];
-    if (blank) {
-      if (d.state === "waiting_notice") box.appendChild(el("span", { "class": "mc-term mc-sub" }, tx(blank, "due_text")));
-      var i = el("input", { type: "date", value: h.typed, "aria-label": who + tx(blank, "label"), "data-k": k + "due" });
-      i.addEventListener("change", function () { commit(i, k + "due", save("due")(i.value), function () { i.value = h.typed; }); });
-      box.appendChild(el("label", { "class": "mc-own" }, T("기한 직접 추가", "Add a date"), i));
-    }
-    if (d.state !== "choose_track") box.appendChild(button("mc-lnk", h.submitted ? T("제출함 되돌리기", "Undo submitted") : T("제출함으로 표시", "Mark as submitted"), function (e) {
-      commit(e.currentTarget, k + "sent", save("submitted")(h.submitted ? "" : "yes"));
-    }, k + "sent"));
+    var k = g.id + "|" + h.seq + "|", who = pname(h.product) + ", ";
+    var save = function (q, v) { return D.answer(state, g.id, [h.seq], q, v); };
+    if (h.track) box.appendChild(chooser(h.track, who + tx(h.track, "label"), h.track.value, k + "track", function (v) { return save("track", v); }));
+    if (!h.steps.length) return;
+    box.appendChild(el("ol", { "class": "mc-terms" }, h.steps.map(function (s) {
+      var x = s.stage, id = k + x.key, own = !s.sent && (!x.due || x.typed), i = null;
+      if (own) {
+        i = el("input", { type: "date", value: h.typed, "aria-label": who + tx(x, "label"), "data-k": id + "|due" });
+        i.addEventListener("change", function () { commit(i, id + "|due", save("due_result", i.value), function () { i.value = h.typed; }); });
+      }
+      return el("li", { "class": s.sent ? "mc-st-past" : x.due === h.deadline.due && x.due ? "mc-st-now" : null },
+        el("b", null, s.sent ? T("제출함", "Submitted") : x.due ? x.due + ", " + dday(x.due) : ""), el("span", { "class": "mc-sub" }, tx(x, "label")),
+        own && !x.due ? el("span", { "class": "mc-sub" }, tx(x, "due_text")) : null,
+        i ? el("label", { "class": "mc-own" }, T("기한 직접 추가", "Add a date"), i) : null,
+        el("button", { type: "button", "class": "mc-lnk", "data-k": id, "aria-label": who + tx(x, "label") + ", " + (s.sent ? T("제출함 되돌리기", "Undo submitted") : T("제출함으로 표시", "Mark as submitted")),
+          on: { click: function (e) { commit(e.currentTarget, id, save("submitted_" + x.key, s.sent ? "" : "yes")); } } }, s.sent ? T("되돌리기", "Undo") : T("제출함으로 표시", "Mark as submitted")));
+    })));
   }
 
   // ── 시그널 한 건 ──────────────────────────────────────────
@@ -431,7 +426,7 @@
     if (!state) return;
     var g = state.signals.filter(function (x) { return x.id === id; })[0];
     if (!g) { put([crumb("signals", TABS[0][1]), h1(T("시그널을 찾지 못했습니다", "Signal not found"))]); return; }
-    var next = function (h) { return h.status === "ask" ? h.asks.filter(function (a) { return !a.value; })[0] : h.track && !h.track.value && !h.submitted ? h.track : null; };
+    var next = function (h) { return h.status === "ask" ? h.asks.filter(function (a) { return !a.value; })[0] : h.track && !h.track.value ? h.track : null; };
     var open = g.hits.filter(function (h) { return !h.reported && next(h); });
     var bulk = null;
     // 지금 같은 질문이 떠 있는 제품끼리만 묶는다 — 가장 많은 묶음 하나.

@@ -16,10 +16,10 @@
      getReports() / saveReport(signalId, seq, reason)   reason 이 "" 면 취소
      getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·doing·done·not_applicable
    removeRegistration 은 답·알림·처리 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
-   시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
+   시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다.
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. 갈래 질문(options 에 track)이 있으면 회원이 고르기 전에는 기한 하나를 정하지 않는다.
-     품목별 답 track·submitted("yes")·due(YYYY-MM-DD)는 기한에만 쓴다.
+     품목별 답 track·submitted_<단계 key>("yes")·due_result(YYYY-MM-DD)는 기한에만 쓴다.
    저장: 답과 알림은 member_answer_set/remove(질문 이름은 소문자·숫자·밑줄, 알림은 'mismatch'), 처리 기록은 member_note_set.
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
    허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
@@ -173,23 +173,30 @@
   // 갈래(시험 종류·제출 자료)를 묻는 질문은 기한만 정하고 판정에는 쓰지 않는다.
   function trackAsk(sig) { return (sig.asks || []).filter(function (q) { return q.options.some(function (o) { return o.track; }); })[0]; }
   // 한 품목의 기한 상태 — 메일이 쓰는 mfds_reeval.item_deadline_state 와 같은 규칙이다. 두 쪽을 한 시험 자료로 견준다.
-  //   갈래를 고르기 전에는 기한 하나를 고르지 않는다. 날짜 없는 단계만 회원이 적은 날로 채운다. 당일은 남은 날이다.
+  //   대상인지 답하기 전, 갈래를 고르기 전에는 기한 하나를 고르지 않는다. 제출함은 단계마다다 — 계획서를 내도 결과보고서 기한은 남는다.
+  //   날짜 없는 단계만 회원이 적은 날로 채운다. 당일은 남은 날이다.
+  function filled(list, ans) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ans.due_result || "")) return list;
+    return list.map(function (x) {
+      if (x.due) return x;
+      var c = {}; Object.keys(x).forEach(function (k) { c[k] = x[k]; }); c.due = ans.due_result; c.typed = true; return c;
+    });
+  }
   function deadline(sig, ans, today) {
     ans = ans || {};
-    if (ans.submitted === "yes") return { state: "submitted", due: null, stages: [] };
-    var list = sig.stages && sig.stages.length ? sig.stages : [{ due: sig.due || null, label: sig.due_label, label_en: sig.due_label_en }];
+    if ((sig.asks || []).some(function (q) { return q.id === "target"; }) && ans.target !== "yes") return { state: ans.target === "no" ? "not_target" : "confirm_target", due: null, stages: [], all: [] };
+    var list = sig.stages && sig.stages.length ? sig.stages : [{ key: "due", due: sig.due || null, label: sig.due_label, label_en: sig.due_label_en }];
     if (list.some(function (x) { return x.track; })) {
       var mine = list.filter(function (x) { return ans.track && x.track === ans.track; });
-      if (!mine.length) return { state: "choose_track", due: null, stages: list };
+      if (!mine.length) return { state: "choose_track", due: null, stages: list, all: [] };
       list = mine;
     }
-    if (/^\d{4}-\d{2}-\d{2}$/.test(ans.due || "")) list = list.map(function (x) {
-      if (x.due) return x;
-      var c = {}; Object.keys(x).forEach(function (k) { c[k] = x[k]; }); c.due = ans.due; c.typed = true; return c;
-    });
-    var ahead = list.map(function (x) { return x.due; }).filter(function (d) { return d && d >= today; }).sort();
-    if (ahead.length) return { state: "open", due: ahead[0], stages: list };
-    return { state: list.some(function (x) { return !x.due; }) ? "waiting_notice" : "overdue", due: null, stages: list };
+    list = filled(list, ans);
+    var left = list.filter(function (x) { return ans["submitted_" + x.key] !== "yes"; });
+    if (!left.length) return { state: "submitted", due: null, stages: list, all: list };
+    var ahead = left.map(function (x) { return x.due; }).filter(function (d) { return d && d >= today; }).sort();
+    if (ahead.length) return { state: "open", due: ahead[0], stages: left, all: list };
+    return { state: left.some(function (x) { return !x.due; }) ? "waiting_notice" : "overdue", due: null, stages: left, all: list };
   }
 
   var RANK = { ask: 0, yes: 1, ref: 2, no: 3 };
@@ -205,7 +212,8 @@
       // 기한은 대상으로 정해진 정상 제품에만 둔다.
       if (sig.stages && h.status === "yes" && !ended(p)) {
         var a = answers[key] || {}, q = trackAsk(sig);
-        h.deadline = deadline(sig, a, kstToday()); h.typed = a.due || ""; h.submitted = a.submitted === "yes";
+        h.deadline = deadline(sig, a, kstToday()); h.typed = a.due_result || "";
+        h.steps = h.deadline.all.map(function (x) { return { stage: x, sent: a["submitted_" + x.key] === "yes" }; });
         if (q) h.track = { id: q.id, label: q.label, label_en: q.label_en, need: q.need, need_en: q.need_en, options: q.options, value: h.deadline.state === "choose_track" ? "" : a.track || "" };
       }
       (ended(p) ? old : hits).push(h);

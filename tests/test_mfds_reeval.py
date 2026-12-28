@@ -304,6 +304,14 @@ class Signals(unittest.TestCase):
         seq, sig = self._sig164()
         self.assertEqual(rv.item_deadline_state(sig, seq, {}, "2026-01-01")["due"], None)
 
+    def test_single_stage_notice_still_gives_stages(self):
+        # 화면(signalView)은 stages 로만 제출 기한을 센다. 단계 하나짜리 공고가 와도 due 만 주면 화면에서 빠진다.
+        n = dict(BY_ID["2026-526"], stages=[dict(BY_ID["2026-526"]["stages"][0], track=None)])
+        n["stages"][0].pop("track")
+        out = rv._base(n)
+        self.assertNotIn("due", out)
+        self.assertEqual([x["key"] for x in out["stages"]], ["data"])
+
     def test_unknown_track_is_not_overdue(self):
         seq, sig = self._sig164()
         st = rv.item_deadline_state(sig, seq, {"track": "renamed_track"}, "2026-12-28")
@@ -395,14 +403,19 @@ class Migration224(unittest.TestCase):
     def test_function_reads_own_companies_only_and_is_not_for_anon(self):
         n = _norm(MIG)
         self.assertIn("create or replace function public.member_signal_list(p_entp_key text default null) returns jsonb", n)
-        self.assertIn("where p_entp_key is null and m.user_id = auth.uid() and m.kind = 'company'", n)
+        self.assertIn("create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null) returns jsonb", n)
+        self.assertIn("select public.member_signal_list_for(auth.uid(), case when auth.uid() is not null then p_entp_key end);", n)
+        self.assertIn("revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated;", n)
+        self.assertIn("grant execute on function public.member_signal_list_for(uuid, text) to service_role;", n)
+        self.assertNotIn("member_signal_list_for(uuid, text) to authenticated", n)
+        self.assertIn("created_at timestamptz not null default now()", n)
+        self.assertIn("where p_entp_key is null and m.user_id = p_user and m.kind = 'company'", n)
         self.assertNotRegex(n, r"limit \d")       # 허가번호 줄을 자르면 한 회사의 둘째 번호 품목이 빠진다
         self.assertIn("join firms f on i.entp_key = f.k and i.entp_no = f.no union all", n)
         self.assertNotIn(" or (p_entp_key", n)   # or 로 묶으면 색인을 못 탄다
         self.assertIn("security definer", n)
         self.assertIn("revoke all on function public.member_signal_list(text) from public, anon, authenticated;", n)
         self.assertIn("grant execute on function public.member_signal_list(text) to authenticated;", n)
-        self.assertIn("p_entp_key is not null and auth.uid() is not null", n)   # 미리 보기도 로그인한 사람만
         self.assertNotRegex(n, r"grant [^;]*\banon\b")
 
     def test_named_match_needs_firm_key(self):
@@ -427,7 +440,7 @@ class Migration224(unittest.TestCase):
 
     def test_rollback(self):
         d = _norm(DOWN)
-        for x in ("drop function if exists public.member_signal_list(text)", "drop function if exists public.mfds_name_key(text)",
+        for x in ("drop function if exists public.member_signal_list(text)", "drop function if exists public.member_signal_list_for(uuid, text)", "drop function if exists public.mfds_name_key(text)",
                   "drop table if exists public.mfds_member_signal_target", "drop table if exists public.mfds_member_signal"):
             self.assertIn(x, d)
 

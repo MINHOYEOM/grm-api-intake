@@ -140,10 +140,26 @@ do $$ begin
   if jsonb_array_length(public.member_signal_list('가상제약')->'items') <> 0 then raise exception '로그인 없이 미리 보기'; end if;
 end $$;
 
+-- 메일 작업(로그인 없음): 안쪽 함수에 회원을 넘기면 화면과 같은 답
+do $$
+declare a jsonb; b jsonb;
+begin
+  a := public.member_signal_list_for('00000000-0000-0000-0000-000000000001');
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', true);
+  b := public.member_signal_list();
+  if a <> b then raise exception '메일과 화면의 시그널이 다르다'; end if;
+  if jsonb_array_length(public.member_signal_list_for('00000000-0000-0000-0000-000000000002')->'items') <> 0 then
+    raise exception '회원 2 에게 남의 시그널(안쪽)'; end if;
+  if (select count(*) from public.mfds_member_signal where created_at is null) <> 0 then raise exception 'created_at 비어 있음'; end if;
+end $$;
+
 -- 권한: anon 은 실행 못 한다. 표는 클라이언트 역할이 못 본다.
 do $$ begin
   if has_function_privilege('anon', 'public.member_signal_list(text)', 'execute') then raise exception 'anon 실행 가능'; end if;
   if not has_function_privilege('authenticated', 'public.member_signal_list(text)', 'execute') then raise exception 'authenticated 실행 불가'; end if;
+  if has_function_privilege('anon', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수 anon 실행 가능'; end if;
+  if has_function_privilege('authenticated', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '안쪽 함수가 회원에게 열려 있다'; end if;
+  if not has_function_privilege('service_role', 'public.member_signal_list_for(uuid, text)', 'execute') then raise exception '메일 작업이 안쪽 함수를 못 부른다'; end if;
   if has_table_privilege('authenticated', 'public.mfds_member_signal', 'select') then raise exception '시그널 표가 열려 있다'; end if;
   if has_table_privilege('anon', 'public.mfds_permit_item', 'select') then raise exception '허가 표가 열려 있다'; end if;
 end $$;

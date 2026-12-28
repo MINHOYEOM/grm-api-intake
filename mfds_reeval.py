@@ -62,14 +62,11 @@ def _base(n: dict[str, Any]) -> dict[str, Any]:
         "src": n["src"], "src_en": n["src_en"], "title": n["title"], "title_en": n["title_en"],
         "summary": "", "summary_en": None, "published": n["published"], "url": n["url"], "ref": False,
     }
-    if len(n["stages"]) == 1:
-        s = n["stages"][0]
-        out.update(due=s["due"], due_label=s["label"], due_label_en=s["label_en"])
-    else:
-        out["stages"] = [dict({"key": s["key"], "due": s["due"], "label": s["label"], "label_en": s["label_en"]},
-                              **({"track": s["track"]} if s.get("track") else {}),
-                              **({"due_text": s["due_text"], "due_text_en": s["due_text_en"]} if s.get("due_text") else {}))
-                         for s in n["stages"]]
+    # 단계가 하나여도 stages 로 준다(화면은 stages 로만 제출 기한을 센다). 시그널 due 는 공고 밖 참고일(카보머 공식일 등) 몫.
+    out["stages"] = [dict({"key": s["key"], "due": s["due"], "label": s["label"], "label_en": s["label_en"]},
+                          **({"track": s["track"]} if s.get("track") else {}),
+                          **({"due_text": s["due_text"], "due_text_en": s["due_text_en"]} if s.get("due_text") else {}))
+                     for s in n["stages"]]
     asks = []
     if n["match"] == "name_and_firm":
         asks.append(TARGET_ASK)

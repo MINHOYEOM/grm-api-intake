@@ -38,6 +38,7 @@ create table if not exists public.mfds_member_signal (
   steps_for     text,
   steps_for_en  text,
   refs          jsonb not null default '[]'::jsonb check (jsonb_typeof(refs) = 'array'),
+  created_at    timestamptz not null default now(),   -- 이 표에 들어온 때(회원 등록 뒤 새 시그널인지 가린다. 공고일로는 늦게 받은 공고를 놓친다)
   -- 어떻게 맞추나: seqs(품목코드 목록)·check_seqs(제품명+업체명)·families(성분 이름 앞부분, match_rule 그대로 화면에)
   match_by      text not null check (match_by in ('seqs', 'check_seqs', 'families')),
   match_rule    jsonb not null default '{}'::jsonb,
@@ -76,7 +77,8 @@ as $$
   select regexp_replace(replace(replace(coalesce(p, ''), '［', '['), '］', ']'), '\s+', '', 'g');
 $$;
 
-create or replace function public.member_signal_list(p_entp_key text default null)
+-- 맞춤은 안쪽 함수 하나에만 둔다. 화면(member_signal_list)과 메일(service_role)이 같은 규칙을 쓴다.
+create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null)
 returns jsonb
 language sql
 stable
@@ -87,7 +89,7 @@ as $$
   with firms as (
     select split_part(m.item_key, '|', 1) as k, split_part(m.item_key, '|', 2) as no
       from public.member_item m
-     where p_entp_key is null and m.user_id = auth.uid() and m.kind = 'company'
+     where p_entp_key is null and m.user_id = p_user and m.kind = 'company'
      -- 줄 수로 자르지 않는다: 한 회사가 허가번호 여럿이면 줄이 5개를 넘는다(회사 5곳 상한은 221 이 지킨다).
   ), prods as (
     select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name) as nk,
@@ -95,12 +97,12 @@ as $$
       from public.mfds_permit_item i
       join firms f on i.entp_key = f.k and i.entp_no = f.no
     union all
-    -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 로그인한 사람만. 저장·기록하지 않는다.
+    -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 저장·기록하지 않는다. 로그인 확인은 바깥 함수.
     -- 두 갈래를 or 로 묶으면 색인(entp_key, entp_no)을 못 타 허가 표 전체를 읽는다. 값이 있으면 firms 는 비어 겹치지 않는다.
     select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name),
            public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, ''))
       from public.mfds_permit_item i
-     where p_entp_key is not null and auth.uid() is not null and i.entp_key = p_entp_key
+     where p_entp_key is not null and i.entp_key = p_entp_key
   ), hits as (
     select t.signal_id, 'seqs'::text as how, p.item_seq
       from public.mfds_member_signal_target t join prods p on t.item_seq = p.item_seq
@@ -154,10 +156,24 @@ as $$
         from picked p), '[]'::jsonb));
 $$;
 
+create or replace function public.member_signal_list(p_entp_key text default null)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+set statement_timeout = '5s'
+as $$
+  -- 회원은 auth.uid() 로만 정한다. 미리 보기도 로그인한 사람만(로그인이 없으면 업체 키를 넘기지 않아 빈 목록).
+  select public.member_signal_list_for(auth.uid(), case when auth.uid() is not null then p_entp_key end);
+$$;
+
 revoke all on function public.mfds_name_key(text) from public, anon, authenticated;
 revoke all on function public.member_signal_list(text) from public, anon, authenticated;
+revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated;
 grant execute on function public.mfds_name_key(text) to authenticated, service_role;
 grant execute on function public.member_signal_list(text) to authenticated;
+grant execute on function public.member_signal_list_for(uuid, text) to service_role;   -- 메일 작업 전용
 
 -- 재평가 공고 5건(web/data/mfds_reevaluation_notices.json 에서 생성)
 -- >>> seed: python mfds_reeval.py seed (손으로 고치지 않는다)

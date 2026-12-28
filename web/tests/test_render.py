@@ -255,6 +255,7 @@ def _build_single(out: pathlib.Path, *, doc_pages: bool = _DOC_PAGES_IN_TESTS) -
 # 설명·안전장치는 shared_site_build.py 참조. 결정론 시험처럼 두 번 짓는 것 자체를 보는 곳은 쓰지 않는다.
 sys.path.insert(0, str(TESTS_DIR))
 import shared_site_build  # noqa: E402
+import golden_assets  # noqa: E402
 
 
 def _build_single_shared(out: pathlib.Path, *, doc_pages: bool = _DOC_PAGES_IN_TESTS) -> None:
@@ -1007,7 +1008,7 @@ class WebRenderGoldenTest(unittest.TestCase):
         _build_resources_shared(cls.resources)
 
     def _assert_golden(self, built_root: pathlib.Path, rel: str, golden_name: str):
-        built = (built_root / rel).read_bytes()
+        built = golden_assets.mask((built_root / rel).read_bytes(), built_root)   # 해시 검증 뒤 자리표
         gpath = GOLDEN_DIR / golden_name
         self.assertTrue(gpath.exists(), f"골든 누락: {golden_name} (먼저 --freeze)")
         golden = gpath.read_bytes()
@@ -7901,9 +7902,18 @@ class WebMePageTest(unittest.TestCase):
         self.assertEqual(tabs0.count("<a "), 3)                 # 주간 브리프·찾아보기·관심 목록
         self.assertIn("me/index.html", self.reactions_js)        # 계정 메뉴(런타임)
         self.assertNotIn("관심 목록", self.landing_off)          # env-off = 메뉴에도 없다
-        # 헤더 계정 메뉴 항목도 상단 메뉴·페이지 제목과 같은 이름(11-15 '관심 목록'으로 통일).
+        # 헤더 계정 메뉴 항목도 상단 메뉴와 같은 이름. 12-28부터 글자를 따로 적지 않고 상단 메뉴의 /me/ 링크에서
+        # 읽는다(회원 마이페이지를 켠 빌드에서는 두 곳 모두 '마이페이지'). 못 읽으면 꺼진 빌드의 이름이다.
+        # 켠·꺼진 빌드의 이름이 실제로 같은지는 test_member_company 가 renderAuth 를 돌려 본다.
         self.assertIn(
-            "'<i class=\"ti ti-bookmark\" aria-hidden=\"true\"></i>' + _t(\"관심 목록\") + '</a>'",
+            "'<a class=\"grm-acct-item\" role=\"menuitem\" href=\"' + esc(cfgRoot) + 'me/index.html\">' +",
+            self.reactions_js)
+        self.assertIn(
+            "document.querySelector('#navmenu a[href$=\"me/index.html\"]'), "
+            "meName = (meNav && meNav.textContent.trim()) || _t(\"관심 목록\");",
+            self.reactions_js)
+        self.assertIn(
+            "'<i class=\"ti ti-bookmark\" aria-hidden=\"true\"></i>' + esc(meName) + '</a>'",
             self.reactions_js)
 
     def test_no_new_backend_surface(self):
@@ -13470,6 +13480,10 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
         self.assertGreater(extra_total, 100)
 
 
+def _freeze_one(root: pathlib.Path, rel: str, name: str) -> None:
+    (GOLDEN_DIR / name).write_bytes(golden_assets.mask((root / rel).read_bytes(), root))
+
+
 def freeze() -> None:
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_freeze_"))
@@ -13480,13 +13494,13 @@ def freeze() -> None:
         _build_multi(multi, tmp)
         _build_resources(resources)
         for rel, name in SINGLE_GOLDENS:
-            shutil.copyfile(single / rel, GOLDEN_DIR / name)
+            _freeze_one(single, rel, name)
             print(f"  froze {name}")
         for rel, name in MULTI_GOLDENS:
-            shutil.copyfile(multi / rel, GOLDEN_DIR / name)
+            _freeze_one(multi, rel, name)
             print(f"  froze {name}")
         for rel, name in RESOURCE_GOLDENS:
-            shutil.copyfile(resources / rel, GOLDEN_DIR / name)
+            _freeze_one(resources, rel, name)
             print(f"  froze {name}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -29,12 +29,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Serif+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="/assets/grm.css?v=73d2ca29">
-<link rel="stylesheet" href="/assets/pet.css?v=4eb979f5">
+<link rel="stylesheet" href="/assets/grm.css?v=@HASH@">
+<link rel="stylesheet" href="/assets/pet.css?v=@HASH@">
 <link rel="alternate" hreflang="ko" href="https://grm-solutions.com/findings/" />
 <link rel="alternate" hreflang="en" href="https://grm-solutions.com/en/findings/" />
 <link rel="alternate" hreflang="x-default" href="https://grm-solutions.com/findings/" />
-<script src="/assets/i18n-en.js?v=c6be5828" defer></script>
+<script src="/assets/i18n-en.js?v=@HASH@" defer></script>
 <style>
   .grm-lang{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:13px;color:var(--body);background:var(--soft);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:6px 11px;text-decoration:none;white-space:nowrap}
   .grm-lang:hover{border-color:var(--coral);color:var(--coral)}
@@ -312,6 +312,9 @@ main > .wrap.page-head{padding-top:34px;padding-bottom:22px}
 .fnd-langnote[hidden]{display:none}
 .fnd-langnote-btn{font:inherit;font-size:12.5px;font-weight:600;color:var(--coral-2);background:transparent;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .fnd-langnote-btn:hover{color:var(--coral)}
+/* [2026-12-29] 'Advanced filters'·'Most relevant' 이 길어 끝 두 칸을 넓힌다(종전 비율이면 단추가 줄 밖으로 18px). */
+.fnd-filters{grid-template-columns:minmax(0,1.7fr) minmax(0,2.23fr) minmax(0,1.26fr) minmax(0,1.72fr) minmax(0,1.75fr) minmax(0,1.62fr)}
+.fnd-adv-toggle{padding:0 8px}
 .fnd-active-clearall:hover{color:var(--coral)}
 /* [M2c] 1행이 좁아지면 열 수를 줄여 접는다 — 7개를 억지로 한 줄에 눌러 담으면 셀렉트가
    글자를 자른다. 4열/3열 모두 트랙이 균등해 옛 flex-wrap 처럼 마지막 항목만 덩그러니
@@ -632,9 +635,9 @@ if(_nt&&_nm){
   }catch(e){}
 })();
 </script>
-<script src="/assets/pet.js?v=4433fce6" defer></script>
-<script src="/assets/site-promo.js?v=90e9a2f1" defer></script>
-<script src="../../assets/findings.js?v=376f9f87" defer></script>
+<script src="/assets/pet.js?v=@HASH@" defer></script>
+<script src="/assets/site-promo.js?v=@HASH@" defer></script>
+<script src="../../assets/findings.js?v=@HASH@" defer></script>
 <style>
 .grm-card-actions{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2,rgba(26,24,21,.09));gap:8px;align-items:center;flex-wrap:wrap}
 body.grm-has-share .grm-card-actions{display:flex}

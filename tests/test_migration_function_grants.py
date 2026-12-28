@@ -119,6 +119,8 @@ AUTHENTICATED_RPCS = {
     # 224 member signal list (reads the caller's own registered companies via auth.uid()) and the product-name key.
     "public.member_signal_list(text)",
     "public.mfds_name_key(text)",
+    # Member alert mail status: the caller's own rows only (auth.uid()), read only. Definer to join signal titles.
+    "public.member_alert_status()",
 }
 
 # Existing gaps from both migration histories. Full signatures and migration names

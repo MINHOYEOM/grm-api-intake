@@ -10,7 +10,7 @@
 | `finding_id`, `raw_signal_id`, `document_id` | 수집 어댑터 | 문서 단위 고유 id. 카드 id 와 같은 형식이면 카드↔지적 조인이 된다 | 문서·카드 연결 불가 |
 | `source`, `agency`, `document_type` | 어댑터 | 기관 코드는 `grm_findings.agency_from_source` 가 아는 값. **`document_type` 에 부서명 변형을 섞지 말 것**(경고서한처럼 수십 변형이 되면 유형 필터가 깨진다) | 유형별 점검(`kg_link_health` 의 source 행) 분류 불가 |
 | `firm_name` → `firm_key` | `firm_key` 는 생성 컬럼(013) | 업체명 원문을 그대로. 표기 변종이 보이면 `grm_findings.FIRM_KEY_ALIASES` + `firm_alias` 시드(105 방식)로 묶는다. 한글 상호는 정규화 v2 가 건드리지 않는다 | 업체 노드(`issued_to`) 누락 |
-| `fei` | **DB 사후 채움**(108 `grm_link_new_findings`) | 원본 `raw_signals.raw_json->>'fei_number'` 에 7~10자리 숫자가 있으면 자동. FEI 에 해당하는 사이트 번호가 다른 키(예: 다른 나라 사업장 번호)면 `grm_backfill_findings_fei_since` 의 `source = 'FDA 483'` 조건과 `raw_json` 키를 **새 규칙으로 확장**하고 형식 CHECK(`^[0-9]{7,10}$`)를 맞춘다 | 사이트 단위 연결·483→실사 판정 불가 |
+| `fei` | **DB 사후 채움**(매일 연결이 `grm_backfill_findings_fei_since` 를 부른다) | 원본 `raw_signals.raw_json->>'fei_number'` 에 7~10자리 숫자가 있으면 자동. FEI 에 해당하는 사이트 번호가 다른 키(예: 다른 나라 사업장 번호)면 `grm_backfill_findings_fei_since` 의 `source = 'FDA 483'` 조건과 `raw_json` 키를 **새 규칙으로 확장**하고 형식 CHECK(`^[0-9]{7,10}$`)를 맞춘다 | 사이트 단위 연결·483→실사 판정 불가 |
 | `country_key` | 생성 컬럼(055) | `site_country` 문자열이 `grm_normalize_country` 사전에 있어야 ISO 코드가 나온다. 새 표기는 사전(SQL+`grm_findings._COUNTRY_CODE_MAP`)에 추가 | 국가 축 누락 |
 | `category_code` | 분류기 | 분류체계 v10 의 20종 중 하나. 새 유형에 맞는 코드가 없으면 `other_quality_system` 으로 떨어진다 — 비율을 점검 | 분류 축 오염 |
 | `cfr_refs` / `mfds_refs` | 추출기 `findings_extractors` | 조항을 본문에서 뽑는 패턴. **새 법체계(예: EU GMP Annex, PMDA)를 쓰면 `grm_parse_citation`(SQL)·`kg_edges.parse_citation`(파이썬)에 분기를 같이 추가**하고 `tests/test_kg_edges.py` 픽스처에 대표 표기를 넣는다. 파서가 모르는 표기는 연결하지 않는다(낮은 confidence 로 억지 연결 금지) | 조항 엣지(`finding_clause`) 0 |

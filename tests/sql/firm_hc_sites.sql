@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 229(캐나다 보고서의 시설 이름·도시). 값은 모두 지어낸 것이다.
+-- 별도 빈 테스트 DB에서만 실행한다. 231(캐나다 보고서의 시설 이름·도시). 값은 모두 지어낸 것이다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
@@ -18,8 +18,8 @@ insert into public.findings (raw_signal_id) values ('a'), ('a'), ('b'), ('d'), (
 insert into public.findings (raw_signal_id, review_status) values ('c', 'rejected');
 insert into public.findings (raw_signal_id, finding_text_ko) values ('c', '');
 
-\ir ../../web/migrations/229_firm_hc_sites.sql
-\ir ../../web/migrations/229_firm_hc_sites.sql
+\ir ../../web/migrations/231_firm_hc_sites.sql
+\ir ../../web/migrations/231_firm_hc_sites.sql
 do $$ begin
   assert public.firm_hc_sites(array['a', 'a', 'b', 'c', 'd', 'e', 'zzz']) =
     '{"a": {"name": "Demo Gas Inc.", "city": "Sydney", "state": "Nova Scotia"}, "b": {"name": "Demo Gas Inc.", "city": "Nepean", "state": ""}}',
@@ -28,5 +28,5 @@ do $$ begin
   assert has_function_privilege('anon', 'public.firm_hc_sites(text[])', 'execute'), 'anon';
   assert not has_table_privilege('anon', 'public.raw_signals', 'select'), 'raw table stays closed';
 end $$;
-\ir ../../web/migrations/rollback/229_firm_hc_sites_down.sql
+\ir ../../web/migrations/rollback/231_firm_hc_sites_down.sql
 do $$ begin assert to_regprocedure('public.firm_hc_sites(text[])') is null, 'rollback'; end $$;

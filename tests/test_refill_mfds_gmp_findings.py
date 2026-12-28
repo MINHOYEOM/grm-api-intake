@@ -154,12 +154,17 @@ class PlanTest(unittest.TestCase):
         p = plan(old, new)
         first = live_of(stored(old))[0]
         self.assertEqual((p["why"], len(p["insert"]), p["absent"]), ([], 1, []))
-        self.assertEqual([(g["finding_id"], g["finding_text"]) for g in p["grown"]], [(first["finding_id"], fe._gmp_table_text(new[1]))])
+        self.assertEqual((p["grown"], p["kept"]), ([], 2))
+        self.assertEqual(p["raw"]["gmp_deficiencies"][1], {**old[0], "ordinal": 1})
+        self.assertIn(first["finding_id"], self.after(stored(old), p))
+        # 빈 분야가 함께 채워지면 분야만 바꾸고 문장의 표기는 저장된 그대로 둔다
+        q = plan([{**old[0], "area": ""}, line(2)], new)
+        self.assertEqual([g["finding_text"] for g in q["grown"]], [fe._gmp_table_text(old[0])])
         self.assertEqual([r["ordinal"] for r in p["raw"]["gmp_deficiencies"]], [3, 1, 2])
         self.assertEqual(fe.carry_gmp_ordinals([(7, first["finding_text"], {})], new)[0][1]["ordinal"], 7)
 
     def test_hidden_row_keeps_its_old_words(self):
-        old, new = [line(1, "원자재 입고 검 토 기록을 남길 것"), line(2)], [line(9), line(1, "원자재 입고 검토 기록을 남길 것"), line(2), line(3)]
+        old, new = [line(1, "원자재 입고 검 토 기록을 남길 것"), line(2)], [line(9), line(1, "원자재 입고 검토 기록을 남길 것", sev="중요"), line(2), line(3)]
         live = live_of(stored(old))
         live[0]["review_status"] = "rejected"
         p = plan(old, new, live)

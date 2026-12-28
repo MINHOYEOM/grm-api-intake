@@ -474,7 +474,7 @@
       });
       out.one = out.one || r.one;
     });
-    if (own) own.list.forEach(function (f) { if (!seen[f.n]) { f.rank = Math.max(1, f.rank); out.list.push(f); } });
+    if (own && !a.x) own.list.forEach(function (f) { if (!seen[f.n]) { f.rank = Math.max(1, f.rank); out.list.push(f); } });
     return out;
   }
 

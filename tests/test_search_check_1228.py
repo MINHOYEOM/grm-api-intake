@@ -75,6 +75,15 @@ const n=X.nearFirms(X.firmIndex(f),{terms:[]},f,q);return !!(n&&n.sure)})))""",
                                                ["Daewon", "daewon"], ["Daewoo", "daewoo"], ["Covalent", "covalent"], ["Pantheon", "pantheon"]]})
         self.assertEqual(got[:6] + got[7:], [False] * 7)
 
+    def test_same_firm_same_list_whatever_the_spelling(self) -> None:
+        sets = [["GSK", "글락소스미스클라인", "지에스케이", "GlaxoSmithKline", "글락소"], ["MSD", "엠에스디"], ["SunPharma", "Sun Pharma", "선 파마", "썬파마"]]
+        got = node("""const ix=X.firmIndex(D.names);process.stdout.write(JSON.stringify(D.q.map(g=>g.map(q=>
+X.readNames(ix,{terms:[]},D.names,q).list.map(f=>f.n).sort()))))""", {"names": self.names, "q": sets})
+        for names, lists in zip(sets, got):
+            for q, x in zip(names, lists):
+                self.assertEqual(x, lists[0], q)
+        self.assertFalse([n for n in got[1][0] if "Nantong" in n], "독일 머크의 공장은 MSD 가 아니다")
+
     def test_every_alias_has_a_public_source(self) -> None:
         d = json.loads(render.FIRM_ALIASES_FILE.read_text(encoding="utf-8"))
         for r in d["names"]:

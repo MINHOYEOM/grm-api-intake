@@ -150,7 +150,7 @@
     }
     var out = { seq: p.seq, field: field, text: hits.map(function (h) { return h.name; }).join(", "), names: hits.map(function (h) { return h.name; }), asks: [], given: [] };
     if (sig.ref) { out.status = "ref"; return out; }
-    var no = false, open = null;
+    var no = false, open = null, soft = null;   // soft = 고른 답이 해당도 해당 아님도 가르지 않음(hit 없음)
     (sig.asks || []).forEach(function (q) {
       var find = function (v) { return v ? q.options.filter(function (x) { return x.v.toLowerCase() === String(v).toLowerCase(); })[0] : null; };
       var marked = hits.map(function (h) { return find(h.known[q.id]); }), bad = marked.filter(function (o) { return o && o.hit; })[0];
@@ -159,10 +159,11 @@
       var o = find((ans || {})[q.id]);
       out.asks.push({ id: q.id, label: q.label, label_en: q.label_en, options: q.options, value: o ? o.v : "", marked: marked.some(Boolean) });
       if (o && o.hit === false) no = true;
+      if (o && o.hit == null) soft = o;
       if (!o && !open) open = q;
     });
-    out.status = no ? "no" : open || !out.asks.length ? "ask" : "yes";   // 물을 것이 없는 이름 일치는 해당으로 올리지 않는다
-    if (open && !no) { out.need = open.need; out.need_en = open.need_en; }
+    out.status = no ? "no" : open || soft || !out.asks.length ? "ask" : "yes";   // 물을 것이 없는 이름 일치는 해당으로 올리지 않는다
+    if (out.status === "ask") { var by = open ? soft || open : {}; out.need = by.need; out.need_en = by.need_en; }
     return out;
   }
   // 단계가 여럿인 기한 — 다음에 올 날이 기한이고, 모두 지났으면 마지막 날이다.

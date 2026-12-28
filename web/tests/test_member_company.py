@@ -144,6 +144,7 @@ globalThis.location = {hostname: HOST, search: ''};
   await D.answer(s, 'carbomer', [seq('새봄디클로페낙겔')], 'grade', '940');
   await D.answer(s, 'carbomer', [seq('새봄케토프로펜겔')], 'maker', 'benzene');
   await D.answer(s, 'carbomer', [seq('새봄트로메타몰점안겔')], 'grade', '974P');
+  await D.answer(s, 'carbomer', [seq('새봄트로메타몰점안겔')], 'maker', 'free');
   out.after = st('carbomer'); out.need2 = need('carbomer');
   await D.answer(s, 'carbomer', [seq('새봄나프록센현탁액')], 'grade', '');
   out.undone = st('carbomer')['새봄나프록센현탁액'];
@@ -157,6 +158,7 @@ globalThis.location = {hostname: HOST, search: ''};
   const cb = GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'carbomer');
   const one = (names, ans) => { const h = P.judge(cb, P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: names}), ans); return h && [h.status, h.need || '']; };
   out.names = Object.fromEntries(['카보머934', '카보머941', '카보머1342', '카르보머934P', '카르복시비닐폴리머940', '카보머호모폴리머', '카보머호머폴리머', '카르보머스', '카보머 인터폴리머', '카보머971G', '카보머980', '카보머(940)', '카보머나트륨혼합물', '정제수'].map(n => [n, one(n)]));
+  out.soft = one('카보머', {grade: '974P', maker: 'benzene'});
   out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
   out.sched = [P.schedule(cb0().stages, '2026-12-28'), P.schedule(cb0().stages, '2027-01-05')].map(x => [x.due, x.rows.map(r => r.state), x.rows[0].due]);
   const ck = {id: 'n', match: {check_seqs: ['1']}, asks: [{id: 'target', label: '대상', need: '제품명과 업체명 일치, 확인 필요', options: [{v: 'yes', ko: '대상', hit: true}, {v: 'no', ko: '대상 아님', hit: false}]}]};
@@ -224,7 +226,10 @@ class DataTest(unittest.TestCase):
         self.assertEqual(self.o["need"]["새봄케토프로펜겔"], "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요")
         self.assertEqual(self.o["need2"]["새봄디클로페낙겔"], "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요")
         self.assertEqual(a["새봄트로메타몰점안겔"], "no")
-        self.assertEqual((a["새봄나프록센현탁액"], a["새봄디클로페낙겔"], a["새봄케토프로펜겔"]), ("no", "ask", "yes"))
+        self.assertEqual((a["새봄나프록센현탁액"], a["새봄디클로페낙겔"], a["새봄케토프로펜겔"]), ("ask", "ask", "yes"))
+        # 대상 목록에 없는 등급을 골라도 그것만으로 해당 아님이 되지 않는다
+        self.assertEqual(self.o["need2"]["새봄나프록센현탁액"], "제조원 확인 필요")
+        self.assertEqual(self.o["soft"], ["ask", ""])
         self.assertEqual(self.o["undone"], "ask")
         self.assertEqual(self.o["count"][3], 1)                   # 첨가제 칸이 빈 제품은 따로 센다
 

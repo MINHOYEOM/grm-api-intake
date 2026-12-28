@@ -129,7 +129,7 @@
   function find(id) { return DB.filter(function (c) { return c.info.id === id; })[0]; }
 
   var GRADES = ["934", "934P", "940", "941", "1342"].map(function (g) { return { v: g, ko: g, en: g, hit: true }; })
-    .concat(["971P", "974P", "980", "981", "5984"].map(function (g) { return { v: g, ko: g, en: g, hit: false }; }));
+    .concat(["971P", "974P", "980", "981", "5984"].map(function (g) { return { v: g, ko: g, en: g, need: "제조원 확인 필요", need_en: "Confirm with the manufacturer" }; }));
   var SIGNALS = [
     { id: "sample-notice", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions",
       summary: "", summary_en: "", published: day(-120), match: { seqs: inj },

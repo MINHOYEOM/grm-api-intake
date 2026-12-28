@@ -201,7 +201,26 @@ delete from auth.users where id = :'c';
 select public.t_is((select count(*) from public.member_alert_mail where user_id = :'c')
   + (select count(*) from public.member_alert_pref where user_id = :'c'), 0::bigint, 'account deletion');
 
--- 8. 되돌리기 뒤에도 221 의 지우기가 돈다
+-- 8. 회수·처분 줄(시그널 표에 없음): 들어온 때와 공개일로 새것을 가린다. 목록 함수를 같은 모양의 가짜로 바꿔 본다(뒤에 이 함수를 쓰는 시험 없음).
+create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null) returns jsonb language sql stable as $$
+  select jsonb_build_object('items', jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', x.id, 'kind_code', 'action', 'title', '제목 ' || x.id,
+    'match', '{}'::jsonb, 'published', (current_date - x.pub)::text, 'added_at', now() + x.added))))
+    from (values ('fresh', 1, interval '1 minute'), ('before', 1, interval '-1 day'), ('backfill', 200, interval '1 minute'), ('unknown', 1, null)) x(id, pub, added) $$;
+set role authenticated;
+select set_config('request.jwt.claim.sub', :'b', false);
+select public.member_alert_set(true);
+reset role;
+insert into public.member_alert_mail (user_id, day, status, reason, keys, counts, items)
+  values (:'b', '2027-01-02', 'bounced', 'bounce', array['fresh|new'], '{}', '[{"signal":"fresh","kind":"new"}]');
+set role service_role;
+select public.t_is((select string_agg(v, ',' order by v) from public.member_alert_inputs() m, jsonb_array_elements_text(m.seen) v where m.user_id = :'b'),
+  'backfill,before,unknown', 'only a fresh action is new');
+reset role;
+set role authenticated;
+select public.t_is(public.member_alert_status() #>> '{lost,0,items,0,title}', '제목 fresh', 'title of a recall or action');
+reset role;
+
+-- 9. 되돌리기 뒤에도 221 의 지우기가 돈다
 \i :down
 select public.t_is(to_regclass('public.member_alert_mail') is null and to_regclass('public.member_alert_pref') is null, true, 'rollback');
 set role authenticated;

@@ -81,8 +81,14 @@ language sql stable security definer set search_path = '' as $$
     coalesce((select jsonb_agg(q.seq) from seqs q join public.mfds_permit_item i on i.item_seq = q.seq
       where q.uid = w.uid and btrim(i.cancel_name) = '정상'), '[]'::jsonb),
     -- 회사를 등록하고 알림을 켜기 전부터 있던 시그널은 화면에서 본 것이다. 오래된 것은 기록을 지운 뒤에도 새것이 되지 않게 함께 뺀다.
-    coalesce((select jsonb_agg(d.id) from sig g join public.mfds_member_signal d on d.id = g.item ->> 'id'
-      where g.uid = w.uid and (d.created_at <= w.joined or d.created_at < now() - interval '330 days')), '[]'::jsonb),
+    -- 들어온 때는 목록의 added_at, 없으면 시그널 표의 created_at. 둘 다 모르면 새것으로 치지 않는다(과거 회수·처분이 한꺼번에 나가지 않게).
+    -- 회수·처분은 공개된 지 90일이 넘었으면 늦게 들어왔어도 새것이 아니다(옛 자료를 채워 넣은 것).
+    coalesce((select jsonb_agg(g.item -> 'id') from sig g
+      left join public.mfds_member_signal d on d.id = g.item ->> 'id'
+      cross join lateral (select coalesce((g.item ->> 'added_at')::timestamptz, d.created_at) as at) a
+      where g.uid = w.uid and (a.at is null or a.at <= w.joined or a.at < now() - interval '330 days'
+        or (g.item ->> 'kind_code' in ('recall', 'action')
+            and left(g.item ->> 'published', 10) < ((now() at time zone 'Asia/Seoul')::date - 90)::text))), '[]'::jsonb),
     -- 확인함(done, 예전 값 not_applicable 도 같다)을 누른 시그널과 누른 날
     coalesce((select jsonb_agg(jsonb_build_object('signal', n.signal_id, 'day', (n.updated_at at time zone 'Asia/Seoul')::date))
       from public.member_note n join sig g on g.uid = n.user_id and g.item ->> 'id' = n.signal_id
@@ -96,7 +102,8 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- 마이페이지의 '알림 메일'과 '메일로 받지 못한 알림'. 마지막으로 닿은 날 뒤에 닿지 못한 것만.
--- 제목은 저장하지 않고 시그널 표에서 그때 읽는다(회원은 그 표를 직접 못 읽어 소유자 권한으로 돈다. 회원은 auth.uid() 로만 정한다).
+-- 제목은 저장하지 않고 회원의 시그널 목록에서 그때 읽는다(안쪽 함수라 소유자 권한으로 돈다. 회원은 auth.uid() 로만 정한다).
+-- 목록은 닿지 못한 것이 있을 때만 읽는다.
 create function public.member_alert_status() returns jsonb
 language sql stable security definer set search_path = '' as $$
   with mine as (
@@ -104,6 +111,10 @@ language sql stable security definer set search_path = '' as $$
   ), ok as (select max(day) as day from mine where status in ('sent', 'delivered')),
   lost as (
     select m.* from mine m, ok where m.status in ('bounced', 'blocked') and (ok.day is null or m.day > ok.day)
+  ), title as materialized (
+    select t.v ->> 'id' as id, t.v ->> 'title' as title, t.v ->> 'title_en' as title_en
+      from jsonb_array_elements(case when exists (select 1 from lost)
+             then public.member_signal_list_for(auth.uid()) -> 'items' else '[]'::jsonb end) t(v)
   )
   select jsonb_build_object(
     'enabled', coalesce((select p.enabled from public.member_alert_pref p where p.user_id = auth.uid()), false),
@@ -114,7 +125,7 @@ language sql stable security definer set search_path = '' as $$
     'lost', coalesce((select jsonb_agg(jsonb_build_object('day', l.day, 'items', (
         select coalesce(jsonb_agg(i.v || jsonb_build_object('title', s.title, 'title_en', s.title_en) order by i.n), '[]'::jsonb)
           from jsonb_array_elements(l.items) with ordinality i(v, n)
-          left join public.mfds_member_signal s on s.id = i.v ->> 'signal')) order by l.day desc) from lost l), '[]'::jsonb))
+          left join title s on s.id = i.v ->> 'signal')) order by l.day desc) from lost l), '[]'::jsonb))
 $$;
 
 -- 답: {enabled, reason}. reason 은 이 주소에 마지막으로 닿지 못한 까닭(없으면 null). 켜 두어도 주소가 막혀 있으면 메일은 가지 않는다.

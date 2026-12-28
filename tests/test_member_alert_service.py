@@ -148,6 +148,8 @@ class When(unittest.TestCase):
         self.assertEqual(kinds(m, "2026-12-28"), {"new": 1})
         self.assertEqual(kinds(m, "2026-12-28", {m["signals"][0]["id"] + "|new"}), {})
         self.assertEqual(kinds(dict(m, active=[]), "2026-12-28"), {})
+        firm_wide = {"id": "a1", "kind_code": "action", "match": {}, "scope": ["firm"]}      # 회사 전체 처분: 이어진 제품 없음
+        self.assertEqual(kinds(dict(m, signals=[firm_wide], active=[]), "2026-12-28"), {"new": 1})
         recall = {"id": "r1", "kind_code": "recall", "match": {"seqs": [SEQ]}}
         self.assertEqual(kinds(dict(m, signals=[recall], active=[]), "2026-12-28"), {"new": 1})
 

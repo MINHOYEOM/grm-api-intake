@@ -1440,6 +1440,41 @@ class TestContinuedTable(unittest.TestCase):
         with mock.patch.object(g, "_pdf_redacted_rows", return_value=(frozenset({0, 1, 2}), False)):
             self.assertEqual(self._withheld(data), ([], {"rows": 2, "tables": 1}))
 
+    def test_row_with_its_own_key_cells_is_not_a_piece(self):
+        """여백 때문에 빈 열이 더 잡힌 표 — 가려진 줄 다음의 멀쩡한 줄까지 버리지 않는다."""
+        import fitz
+        def row(y, *xs):
+            return _StubRow([(x, y, x + 9, y + 20) if x is not None else None for x in xs])
+        n = None
+        table = _StubTable([row(0, 0, 10, 20, 30, 40, 50, 60, 70),
+                            row(20, n, 10, 20, 30, 40, n, n, n),
+                            row(40, n, n, n, n, 40, 50, n, n)], (0, 0, 80, 60))
+        bar = fitz.Rect(40, 4, 49, 14)
+        self.assertEqual(g._pdf_redacted_rows(table, 3, [], [bar], (10.0, 20.0, 30.0)),
+                         (frozenset({0}), True))
+        self.assertEqual(g._pdf_redacted_rows(table, 3, [], [bar]), (frozenset({0, 1, 2}), True))
+        lower = fitz.Rect(40, 44, 49, 54)
+        self.assertEqual(g._pdf_redacted_rows(table, 3, [], [lower], (10.0, 20.0, 30.0)),
+                         (frozenset({1, 2}), True))
+
+    def test_key_column_edges_need_matching_columns(self):
+        colmap = {"area": 0, "severity": 1, "legal_basis": 2, "summary": 3}
+        self.assertEqual(g._key_column_edges(colmap, (1.0, 2.0, 3.0, 4.0, 5.0), 4), (1.0, 2.0, 3.0))
+        self.assertEqual(g._key_column_edges(colmap, (1.0, 2.0, 3.0, 4.0, 5.0), 5), ())
+
+    def test_wide_continued_table_keeps_rows_after_a_covered_tail(self):
+        """앞 쪽 지적의 가려진 뒷말 다음 줄들은 빈 열이 많아도 남는다."""
+        real = g._pdf_redacted_rows
+        seen = []
+        def spy(table, count, covered, bars, key_edges=()):
+            seen.append(key_edges)
+            return real(table, count, covered, bars, key_edges)
+        data = self._pdf([self._first(self._row(1)),
+                          [(self.X, 60, [self._row(2), self._row(3)], ())]])
+        with mock.patch.object(g, "_pdf_redacted_rows", side_effect=spy):
+            self.assertEqual(self._withheld(data)[1], {"rows": 0, "tables": 0})
+        self.assertEqual([len(k) for k in seen], [3, 3])
+
     def test_withheld_count_reaches_the_payload_and_holds_the_summary(self):
         """줄을 모두 뺀 결과서가 끊긴 요약문으로 대신 실리지 않는다."""
         title = "의약품 제조소 정기 실태조사 결과"

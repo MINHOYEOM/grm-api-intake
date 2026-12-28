@@ -651,10 +651,27 @@ def _pdf_covered_word_rects(page: Any, bars: list[Any]) -> list[Any]:
     return covered
 
 
-def _is_row_piece(table_row: Any) -> bool:
-    """막대 테두리가 칸을 쪼개 생긴 조각 줄인가 — 칸 절반 이상이 None."""
+def _is_row_piece(table_row: Any, key_edges: tuple[float, ...] = ()) -> bool:
+    """막대 테두리가 칸을 쪼개 생긴 조각 줄인가 — 칸 절반 이상이 None.
+
+    쪽 여백 때문에 빈 열이 더 잡힌 표는 멀쩡한 줄도 절반이 None 이다. `key_edges`(분야·구분·
+    근거 열의 왼쪽 x)에 제 칸이 하나라도 있으면 조각이 아니다. 모르면 조각으로 본다.
+    """
     cells = list(getattr(table_row, "cells", None) or ())
-    return bool(cells) and sum(not c for c in cells) * 2 >= len(cells)
+    if not cells or sum(not c for c in cells) * 2 < len(cells):
+        return False
+    return not any(abs(float(cell[0]) - x) <= _CARRIED_EDGE_TOLERANCE_PT
+                   for cell in cells if cell for x in key_edges)
+
+
+def _key_column_edges(
+    colmap: dict[str, int | None], edges: tuple[float, ...], column_count: int,
+) -> tuple[float, ...]:
+    """분야·구분·근거 열의 왼쪽 x 좌표. 열과 경계의 수가 안 맞으면 ()."""
+    if len(edges) != column_count + 1:
+        return ()
+    return tuple(edges[colmap[name]] for name in ("area", "severity", "legal_basis")
+                 if colmap.get(name) is not None)
 
 
 def _bar_touches(bar: Any, box: Any) -> bool:
@@ -673,6 +690,7 @@ def _pdf_redacted_row_indices(
 
 def _pdf_redacted_rows(
     table: Any, row_count: int, covered: list[Any], bars: list[Any],
+    key_edges: tuple[float, ...] = (),
 ) -> tuple[frozenset[int], bool]:
     """(가려진 표 행 인덱스 집합, 어느 행인지 가렸는가). 못 가리면 (표 전체, False).
 
@@ -724,7 +742,7 @@ def _pdf_redacted_rows(
     # 조각 하나라도 가려졌으면 그 지적의 조각을 모두 버린다.
     group: list[int] = []
     for row_index, table_row in enumerate([*table_rows, None]):
-        if table_row is not None and _is_row_piece(table_row):
+        if table_row is not None and _is_row_piece(table_row, key_edges):
             group.append(row_index)
             continue
         if hit.intersection(group):
@@ -1007,13 +1025,19 @@ def _extract_deficiency_table(
                 except Exception:
                     carried = None
                     continue
-                redacted, located = _pdf_redacted_rows(table, len(extracted), covered, bars)
-                # 조각은 앞줄에 딸린 것이라 세지 않는다.
-                whole = [i for i in redacted
-                         if not (located and _is_row_piece(table.rows[i]))]
-                lead = 0
                 header_idx, colmap = _match_deficiency_header(extracted)
                 edges = _table_column_edges(table)
+                if header_idx is not None:
+                    key_edges = _key_column_edges(colmap, edges, len(extracted[header_idx]))
+                else:
+                    key_edges = _key_column_edges(
+                        carried.colmap, carried.edges, len(carried.header)) if carried else ()
+                redacted, located = _pdf_redacted_rows(
+                    table, len(extracted), covered, bars, key_edges)
+                # 조각은 앞줄에 딸린 것이라 세지 않는다.
+                whole = [i for i in redacted
+                         if not (located and _is_row_piece(table.rows[i], key_edges))]
+                lead = 0
                 if header_idx is not None:
                     carried = _CarriedTable(extracted[header_idx], colmap, edges, page_no)
                 elif _continues_table(carried, page_no, fitted := (

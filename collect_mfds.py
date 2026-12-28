@@ -207,7 +207,7 @@ def _notice_board_title_exclusion(title: str) -> str:
 # 공고·공지·보도자료 보드에서만: 제목 거름을 통과했고 관련성이 Pending 인 글이 이 말을 제목에 가지면 Possible 로 올린다.
 # RSS 본문이 짧거나(45~93자) 비어 생동 인정품목 공고·항암 주문제조 보도가 Pending 으로 빠졌다(90일 실측 4건).
 # '가이드라인'·'의약품'은 넣지 않는다 — 의료기기 가이드라인·ICH 교육 소식까지 올라온다.
-_NOTICE_RESCUE_RE = re.compile(r"(생물학적동등성|항암|항생제|백신|첨단\s?바이오|바이오의약품)")
+_NOTICE_RESCUE_RE = re.compile(r"(생물학적동등성|항암|항생제|백신|첨단\s?바이오|바이오의약품|대조약\s?(?:선정|변경))")
 
 
 def _notice_title_rescue(type_or_class: str, title: str, relevance: str) -> str:

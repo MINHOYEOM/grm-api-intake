@@ -17,6 +17,8 @@
      reason 은 bounce(반송)·unsubscribed(수신 거부)·null, kind 는 late·due7·due30·due90·new.
    removeRegistration 은 알림 메일과 확인함 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
+     있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]]}],
+       steps[].sub, refs[].kr(국내 자료)·note, match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
      ref 는 다른 회사 사례라는 뜻이다. unlinked 는 공고 대상 가운데 제품과 잇지 못한 줄 수(0 이면 칸이 없다).
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. asks 는 회원에게 묻지 않는다 — 갈래 이름과 공지에 적힌 등급을 읽는 데만 쓴다.
    저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔, 시그널의 '확인함'(member_note_set 의 status done, 되돌리면 open)뿐이다.
@@ -132,7 +134,7 @@
     return /^(타입|type)?[0-9a-z]*$/.test(rest) ? { grade: rest } : null;
   }
   function judge(sig, p) {
-    var m = sig.match || {}, hits = [], field = "", listed = false, bare = false;
+    var m = sig.match || {}, hits = [], field = "", listed = false, bare = false, swap = "";
     if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "product", text: p.name, names: [], own: !sig.stages && !sig.ref };
     if ((m.check_seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "name", text: p.name, names: [] };
     [["active", p.actives, m.actives], ["excipient", p.excipients, m.excipients]].forEach(function (x) {
@@ -145,14 +147,14 @@
           if (!g) return;
           on = true;
           if (!g.grade) bare = true;
-          else if (q && q.options.some(function (o) { return o.hit && o.v.toLowerCase() === g.grade; })) listed = true;
+          else (q ? q.options : []).forEach(function (o) { if (o.hit && o.v.toLowerCase() === g.grade) { listed = true; swap = swap || o.swap || ""; } });
         });
         if (on) { hits.push(i.name); field = field || x[0]; }
       });
     });
     // 첨가제 칸이 빈 제품은 안 쓰는 것이 아니라 모르는 것이다.
     if (!hits.length) return (m.excipients || m.families) && !p.excipients_known ? { seq: p.seq, field: "blank", text: "", names: [] } : null;
-    return { seq: p.seq, field: field, text: hits.join(", "), names: hits, grade: listed ? "listed" : bare ? "blank" : "" };
+    return { seq: p.seq, field: field, text: hits.join(", "), names: hits, grade: listed ? "listed" : bare ? "blank" : "", swap: swap };
   }
   function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
   // 시그널 하나의 기한표 — 메일이 쓰는 mfds_reeval.deadlines 와 같은 규칙이다. 두 쪽을 한 시험 자료로 견준다.
@@ -189,7 +191,22 @@
     v.checked = v.note.status === "done" || v.note.status === "not_applicable";
     v.own = hits.concat(old).some(function (h) { return h.own; });
     v.plan = deadlines(sig, kstToday());
+    // 표와 줄의 이름 — asks 는 묻지 않고 이름만 읽는다. track 은 갈래 이름, 나머지는 공지에 적힌 등급을 부르는 말이다.
+    v.words = {};
+    (sig.asks || []).forEach(function (a) {
+      if (a.id === "track") { v.words.track = a.label; v.words.track_en = a.label_en; return; }
+      ["listed", "mark", "column", "swap"].forEach(function (k) { [k, k + "_en"].forEach(function (n) { if (a[n]) v.words[n] = a[n]; }); });
+    });
     return v;
+  }
+
+  // 최근 30일의 허가 자료 변경 — 허가일·취소일·변경일에서 센다. 한 제품은 한 줄(새 허가, 만료·취하, 변경 순).
+  function changes(products, today) {
+    var from = new Date(Date.parse(today) - 30 * 86400000).toISOString().slice(0, 10), on = function (d) { return d && d >= from && d <= today; };
+    return products.map(function (p) {
+      var k = ended(p) ? (on(p.ended) ? "ended" : "") : on(p.permit_date) ? "new" : on(p.change_date) ? "changed" : "";
+      return k ? { kind: k, date: k === "ended" ? p.ended : k === "new" ? p.permit_date : p.change_date, product: p } : null;
+    }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); });
   }
 
   function guard(p) {
@@ -226,13 +243,14 @@
           seen[x.seq] = 1; return true;
         });
         var state = { products: products, total: r[0].total, as_of: r[0].as_of, sources: r[1].sources || [],
-          raw: r[1].items || [], notes: r[2] || {} };
+          raw: r[1].items || [], notes: r[2] || {}, loaded: new Date().toISOString() };
         // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
         var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
         timed.forEach(function (s) { s.stale = !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
         state.stale = !timed.length || timed.some(function (s) { return s.stale; });
         // 화면의 확인 시각은 가장 최근 것이 아니라 가장 오래된 것이다.
         state.checked = timed.map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
+        state.changes = changes(products, kstToday());
         recount(state);
         return state;
       });
@@ -276,5 +294,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    signalView: signalView, changes: changes, deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

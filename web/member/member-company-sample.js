@@ -2,7 +2,7 @@
    · 새봄제약·새봄바이오: 가상의 회사와 제품. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보 그대로.
    · 안국약품·삼천당제약: 같은 API 를 2026-12-28 에 읽은 기록의 실제 줄 4개와 식약처 제품 화면에서 읽은 3개. 전체 수도 그 기록의 값이라
      "342개 중 2개만 불러옴"이 실제로 나온다.
-   주소 끝 ?mc=guest·new·slow·error·late·stale·nosave 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패를 본다. */
+   주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건를 본다. */
 (function (root) {
   "use strict";
   var loc = root.location || { hostname: "", search: "" };
@@ -59,13 +59,16 @@
     return rows[rows.length - 1].item_seq;
   });
   function day(n) { return new Date(Date.now() + 9 * 3600000 + n * 86400000).toISOString().slice(0, 10); }
-  for (var s = 0; rows.length < 336; s++) {
-    for (var a = 0; a < AGENTS.length && rows.length < 336; a++) {
-      var mg = [5, 10, 20, 40, 80, 100, 200][s], x = {};
-      if (rows.length >= 312) x = rows.length % 3 ? { cancel_name: "유효기간만료", cancel_date: "20240630" } : { cancel_name: "취하", cancel_date: "20230211" };
+  for (var s = 0; rows.length < 565; s++) {
+    for (var a = 0; a < AGENTS.length && rows.length < 565; a++) {
+      var mg = [5, 10, 20, 40, 80, 100, 200, 15, 25, 50, 75, 150][s], x = {};
+      if (rows.length >= 512) x = rows.length % 3 ? { cancel_name: "유효기간만료", cancel_date: "20240630" } : { cancel_name: "취하", cancel_date: "20230211" };
       add(AGENTS[a] + "정" + mg + "밀리그램", EN[a] + " Tab. " + mg + "mg", AGENTS[a], EN[a], rows.length === 60 ? [] : (a % 4 === 0 ? TAB.concat("히프로멜로오스") : TAB), x);
     }
   }
+  // 최근 30일의 허가 변경 — 새 허가 1건, 만료 1건
+  rows[73].item_permit_date = rows[73].change_date = day(-5).replace(/-/g, ""); rows[73].change_history_raw = "";
+  rows[513].cancel_date = day(-8).replace(/-/g, "");
   var bio = rows.slice(30, 39).map(function (r, i) {
     var c = {}; Object.keys(r).forEach(function (k) { c[k] = r[k]; });
     c.item_seq = String(998000001 + i); c.item_name = r.item_name.replace("새봄", "새봄바이오"); c.item_eng_name = r.item_eng_name.replace("Saebom", "Saebom Bio");
@@ -128,11 +131,12 @@
   ];
   function find(id) { return DB.filter(function (c) { return c.info.id === id; })[0]; }
 
-  var GRADES = ["934", "934P", "940", "941", "1342"].map(function (g) { return { v: g, ko: g, en: g, hit: true }; })
+  var GRADES = ["934", "934P", "940", "941", "1342"].map(function (g) { return { v: g, ko: g, en: g, hit: true, swap: { "934P": "974P, 5984", "940": "980" }[g] }; })
     .concat(["971P", "974P", "980", "981", "5984"].map(function (g) { return { v: g, ko: g, en: g, need: "제조원 확인 필요", need_en: "Confirm with the manufacturer" }; }));
   var STUDY = {"id": "track", "label": "시험 종류", "label_en": "Study type", "need": "시험 종류 확인 필요", "need_en": "Confirm the study type", "options": [{"v": "bioequivalence", "ko": "생물학적동등성시험", "en": "Bioequivalence study", "track": "bioequivalence"}, {"v": "in_vitro", "ko": "생체외시험", "en": "In vitro study", "track": "in_vitro"}, {"v": "done", "ko": "시험을 이미 마침", "en": "Testing already completed", "track": "done"}]};
   var TARGET = {"id": "target", "label": "재평가 대상 여부", "label_en": "Re-evaluation target", "need": "제품명과 업체명 일치, 확인 필요", "need_en": "Product and company names match: please confirm", "options": [{"v": "yes", "ko": "대상", "en": "Target", "hit": true}, {"v": "no", "ko": "대상 아님", "en": "Not a target", "hit": false}]};
   var SUBMISSION = {"id": "track", "label": "제출 자료", "label_en": "Submission", "need": "제출 자료 확인 필요", "need_en": "Confirm the submission", "options": [{"v": "data", "ko": "자료 제출", "en": "Submit data", "track": "data"}, {"v": "plan", "ko": "계획서 제출", "en": "Submit a plan", "track": "plan"}]};
+  var CARB = { "카보머": "carbomer", "카르보머": "carbomer", "카르복시비닐폴리머": "carboxyvinyl polymer" };
   var SIGNALS = [
     { id: "sample-notice", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions",
       summary: "", summary_en: "", published: day(-120), match: { seqs: inj }, asks: [STUDY],
@@ -143,27 +147,42 @@
     // 실제 공고 두 건(제2026-164호·제2026-527호). 대상 품목코드는 공고 첨부 목록에서 표본에 있는 제품만 옮겼다.
     {"id": "mfds-notice:ntc0004:16255", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-164호", "src_en": "MFDS Notice 2026-164", "title": "2026년도 의약품동등성 재평가 변경공고", "title_en": "2026 drug equivalence re-evaluation (amended notice)", "summary": "", "summary_en": null, "published": "2026-03-30", "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16255", "ref": false, "stages": [{"key": "application", "due": "2026-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2026-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2026-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2026-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["200100903"]}},
     {"id": "mfds-notice:ntc0004:16397", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-527호", "src_en": "MFDS Notice 2026-527", "title": "2027년도 의약품동등성 재평가 실시 공고", "title_en": "2027 drug equivalence re-evaluation", "summary": "", "summary_en": null, "published": "2026-10-30", "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397", "ref": false, "stages": [{"key": "application", "due": "2027-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2027-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2027-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2027-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["199200930", "200711399"]}},
-    { id: "carbomer", kind: "원료 규제", kind_en: "Ingredient", src: "미국약전(USP)", src_en: "USP", title: "카보머 등급의 USP 수재 삭제", title_en: "USP omission of benzene-made carbomer grades",
-      summary: "벤젠으로 제조하는 934·934P·940·941·1342 등급의 USP 수재 삭제가 공지됐습니다.", summary_en: "USP announced the omission of grades 934, 934P, 940, 941 and 1342, which are made with benzene.",
-      published: "2024-02-01", due: "2026-08-01", due_label: "USP가 공지한 삭제일", due_label_en: "Omission date announced by USP",
-      match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머인터폴리머", "카보머공중합체", "카보머호머폴리머", "카르보머스", "Carbomer"], ask: "grade" }] },
-      asks: [{ id: "grade", label: "사용 등급", label_en: "Grade used", need: "사용 등급 확인 필요", need_en: "Confirm the grade used", options: GRADES },
-        { id: "maker", label: "제조원 확인", label_en: "Manufacturer", need: "USP 수재 삭제 대상 등급 사용, 제조원 확인 필요", need_en: "Grade listed for USP omission: confirm with the manufacturer",
-          options: [{ v: "benzene", ko: "벤젠으로 제조", en: "Made with benzene", hit: true }, { v: "free", ko: "벤젠 없이 제조", en: "Made without benzene", hit: false }] }],
-      steps_for: "FDA 지침, 미국 허가 제품이 있을 때", steps_for_en: "FDA guidance, if you have US-approved products",
-      steps: [{ text: "벤젠 없이 제조한 등급으로 대체", text_en: "Replace with a grade made without benzene" }, { text: "벤젠 2 ppm 초과 배치는 출하하지 않기", text_en: "Do not release batches above 2 ppm benzene" }],
-      refs: [{ org: "USP", text: "삭제일을 2026-08-01로 연기", text_en: "Omission date moved to 2026-08-01", date: "2024-02-01" },
+    { id: "carbomer", kind: "원료 규제", kind_en: "Ingredient", src: "미국약전(USP)", src_en: "United States Pharmacopeia (USP)", title: "카보머 934·934P·940·941·1342 등급, USP 수재 삭제", title_en: "USP omission of carbomer grades 934, 934P, 940, 941 and 1342",
+      summary: "", summary_en: "", published: "2024-02-01", due: "2026-08-01", due_label: "삭제일", due_label_en: "Omission date",
+      match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머인터폴리머", "카보머공중합체", "카보머호머폴리머", "카르보머스", "Carbomer"], ask: "grade" }], en: CARB },
+      asks: [{ id: "grade", label: "사용 등급", label_en: "Grade used", listed: "삭제 공지 등급", listed_en: "grade listed for omission", mark: "삭제 공지", mark_en: "Omission announced", column: "USP 수재", column_en: "USP–NF", swap: "Lubrizol 권고 대체 등급", swap_en: "Replacement listed by Lubrizol", options: GRADES }],
+      tables: [{ title: "USP-NF 카보머 항목", title_en: "Carbomer monographs in USP–NF", head: [{ text: "항목", text_en: "Monograph" }, { text: "USP–NF" }], rows: [
+        [{ text: "934 · 934P · 940 · 941 · 1342", sub: "벤젠으로 제조", sub_en: "Made with benzene" }, { text: "삭제 공지", text_en: "Omission announced", cut: true }],
+        [{ text: "Homopolymer · Copolymer · Interpolymer" }, { text: "유지", text_en: "Retained", sub: "벤젠 2 ppm 이하", sub_en: "Benzene not more than 2 ppm" }]] }],
+      steps_for: "미국 허가 제품의 조치", steps_for_en: "For products approved in the US",
+      steps: [{ text: "벤젠 없이 제조한 등급으로 대체", text_en: "Replace with a grade made without benzene", sub: "화학 조성과 물리적 특성이 비슷한 등급", sub_en: "Similar chemical composition and physical properties" },
+        { text: "벤젠 2 ppm 초과 배치는 출하하지 않기", text_en: "Do not release batches above 2 ppm benzene", sub: "유통 중인 배치는 FDA와 자발적 회수 협의", sub_en: "Discuss a voluntary recall with FDA for batches on the market" }],
+      refs: [{ kr: true, org: "확인하지 못한 항목", org_en: "Not confirmed", text: "식약처의 카보머 등급 전환 공지\n대한민국약전 카보머 항 개정 여부", text_en: "An MFDS notice on carbomer grades\nA change to the Korean Pharmacopoeia monograph" },
+        { org: "USP", text: "삭제일을 2026-08-01로 연기", text_en: "Omission date moved to 2026-08-01", date: "2024-02-01" },
         { org: "FDA", text: "벤젠으로 제조한 카보머의 대체 지침, FDA-2023-D-5408", text_en: "Guidance on replacing carbomers made with benzene, FDA-2023-D-5408", date: "2023-12" }] },
     { id: "glycerin", ref: true, kind: "원료 시험", kind_en: "Ingredient testing", src: "FDA 경고서한", src_en: "FDA warning letter", title: "글리세린 로트별 DEG·EG 시험 미실시 지적", title_en: "Glycerin lots used without DEG/EG identity testing",
       summary: "공급업체 시험성적서만 보고 글리세린을 사용한 제조소에 21 CFR 211.84 위반을 지적했습니다.", summary_en: "A manufacturer was cited under 21 CFR 211.84 for releasing glycerin on the supplier's certificate alone.",
-      published: "2026-12-22", match: { excipients: ["글리세린", "농글리세린"] } },
+      published: "2026-12-22", match: { excipients: ["글리세린", "농글리세린"], en: { "글리세린": "glycerin", "농글리세린": "concentrated glycerin" } } },
     { id: "recall-own", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", title: "새봄케토티펜시럽 회수", title_en: "Saebom Ketotifen Syrup recall",
       summary: "안정성 시험 일부 항목(함량) 부적합", summary_en: "Out-of-specification assay result in stability testing", published: "2026-12-18", match: { seqs: [rows[14].item_seq] } },
     { id: "ibuprofen", ref: true, kind: "회수", kind_en: "Recall", src: "FDA 회수 Class II", src_en: "FDA recall, Class II", title: "미국 이부프로펜 800 mg 정 1개 로트 회수", title_en: "One US lot of ibuprofen 800 mg tablets recalled",
       summary: "정제 표면에서 알루미늄 입자 확인", summary_en: "Aluminum particles found on the tablet surface", published: "2026-12-16", match: { actives: ["이부프로펜"] } },
     { id: "carbomer-kr", ref: true, kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분, 의약외품", src_en: "MFDS action, quasi-drug", title: "손소독 겔의 에탄올·카보머 원료시험 일부 미실시, 제조업무정지 3개월", title_en: "Hand sanitizer gel: ethanol and carbomer raw material tests partly skipped, three-month suspension",
-      summary: "", summary_en: "", published: "2026-05-04", match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머"], ask: "grade" }] } }
+      summary: "", summary_en: "", published: "2026-05-04", match: { families: [{ stems: ["카보머", "카르보머", "카르복시비닐폴리머"], ask: "grade" }], en: CARB } }
   ];
+
+  // 공고 다섯 건이 한 회사에 걸린 모양 — 실제 공고 다섯 건과 같은 단계 꼴(갈래 셋, 갈래 둘과 날짜 없는 단계)이고 제품과 날짜는 가상이다.
+  function five() {
+    var pick = function (n) { return rows.slice(n, n + 3).map(function (r) { return r.item_seq; }); }, base = SIGNALS.slice(0, 2);
+    return SIGNALS.concat([[40, 93, 0], [50, 35, 1], [60, -100, 0]].map(function (x, i) {
+      var b = base[x[2]], c = {}, last = b.stages.reduce(function (d, y) { return y.due > d ? y.due : d; }, ""), by = x[1] * 86400000 - (Date.parse(last) - Date.parse(day(0)));
+      Object.keys(b).forEach(function (k) { c[k] = b[k]; });
+      c.id = "sample-notice-" + (i + 3); c.title = "가상 공고 " + (i + 3) + ", " + b.title; c.title_en = "Fictional notice " + (i + 3) + ": " + b.title_en; c.match = x[2] ? { check_seqs: pick(x[0]) } : { seqs: pick(x[0]) };
+      c.stages = b.stages.map(function (y) { var z = {}; Object.keys(y).forEach(function (k) { z[k] = y[k]; }); if (y.due) z.due = new Date(Date.parse(y.due) + by).toISOString().slice(0, 10); return z; });
+      if (i === 1) c.unlinked = 1;
+      return c;
+    }));
+  }
 
   function store() { try { return JSON.parse(root.sessionStorage.getItem(KEY) || "{}"); } catch (e) { return mem; } }
   var mem = {};
@@ -184,7 +203,7 @@
       }).map(function (c) { return c.info; }));
     },
     getRegistration: function () {
-      var c = find(store().company || (mode && mode !== "new" ? "s1" : ""));
+      var c = find(store().company || (mode === "none" ? "s2" : mode && mode !== "new" ? "s1" : ""));
       return reply(c ? { company: c.info, registered_at: store().at || "2026-12-28" } : null);
     },
     saveRegistration: function (id) { var s = store(); s.company = id; s.at = "2026-12-28"; put(s); return this.getRegistration(); },
@@ -200,7 +219,7 @@
     },
     listSignals: function () {
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
-      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS licences, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3) }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3) }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4) }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: SIGNALS });
+      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS licences, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3) }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3) }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4) }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: mode === "five" ? five() : SIGNALS });
     },
     getAlerts: function () {
       var day = function (n) { return new Date(Date.now() + 9 * 3600e3 - n * 864e5).toISOString().slice(0, 10); }, s = store();

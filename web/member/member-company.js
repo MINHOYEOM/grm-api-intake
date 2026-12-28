@@ -410,13 +410,18 @@
         i = el("input", { type: "date", value: h.typed, "aria-label": who + tx(x, "label"), "data-k": id + "|due" });
         i.addEventListener("change", function () { commit(i, id + "|due", save("due_result", i.value), function () { i.value = h.typed; }); });
       }
-      return el("li", { "class": s.sent ? "mc-st-past" : x.due === h.deadline.due && x.due ? "mc-st-now" : null },
+      return el("li", { "class": s.sent ? "mc-st-past" : (h.deadline.missed || []).indexOf(x.key) >= 0 ? "mc-st-now" : null },
         el("b", null, s.sent ? T("제출함", "Submitted") : x.due ? x.due + ", " + dday(x.due) : ""), el("span", { "class": "mc-sub" }, tx(x, "label")),
         own && !x.due ? el("span", { "class": "mc-sub" }, tx(x, "due_text")) : null,
         i ? el("label", { "class": "mc-own" }, T("기한 직접 추가", "Add a date"), i) : null,
         el("button", { type: "button", "class": "mc-lnk", "data-k": id, "aria-label": who + tx(x, "label") + ", " + (s.sent ? T("제출함 되돌리기", "Undo submitted") : T("제출함으로 표시", "Mark as submitted")),
           on: { click: function (e) { commit(e.currentTarget, id, save("submitted_" + x.key, s.sent ? "" : "yes")); } } }, s.sent ? T("되돌리기", "Undo") : T("제출함으로 표시", "Mark as submitted")));
     })));
+    if (h.deadline.state === "submitted") return;
+    if (h.excluded) box.appendChild(el("span", { "class": "mc-sub" }, T("제외 신청함", "Exclusion requested")));
+    box.appendChild(button("mc-lnk mc-excl", h.excluded ? T("제외 신청 되돌리기", "Undo exclusion request") : T("제외 신청함으로 표시", "Mark exclusion as requested"), function (e) {
+      commit(e.currentTarget, k + "excl", save("exclusion", h.excluded ? "" : "requested"));
+    }, k + "excl"));
   }
 
   // ── 시그널 한 건 ──────────────────────────────────────────

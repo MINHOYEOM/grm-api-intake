@@ -175,7 +175,7 @@ globalThis.location = {hostname: HOST, search: ''};
   out.soft = one('카보머', {grade: '974P', maker: 'benzene'});
   out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
   const day = P.deadline;
-  out.cases = CASES.map(c => { const r = day(c.signal, c.answers, c.today); return [c.name, {state: r.state, due: r.due}, c.expect]; });
+  out.cases = CASES.map(c => { const r = day(c.signal, c.answers, c.today); delete r.stages; delete r.all; return [c.name, r, c.expect]; });
   out.unknown = day(CASES[0].signal, {track: 'renamed'}, '2026-01-01').state;
   const nd = () => s.signals.find(x => x.id === 'sample-notice'), two = () => s.signals.find(x => x.id === 'sample-notice-2');
   const see = g => [g.hits.map(h => h.status + '/' + (h.deadline ? h.deadline.state : '-')), g.due, g.choose];
@@ -292,7 +292,7 @@ class DataTest(unittest.TestCase):
 
     def test_deadline_rule_is_the_mail_rule(self):
         # 같은 파일을 파이썬 시험(mfds_reeval.item_deadline_state)도 읽는다 — 화면과 메일이 다른 날을 말하지 않게.
-        self.assertGreaterEqual(len(self.o["cases"]), 25)
+        self.assertGreaterEqual(len(self.o["cases"]), 32)
         self.assertEqual({c[1]["state"] for c in self.o["cases"]}, {"confirm_target", "not_target", "choose_track", "open", "waiting_notice", "overdue", "submitted"})
         for name, got, want in self.o["cases"]:
             self.assertEqual(got, want, name)

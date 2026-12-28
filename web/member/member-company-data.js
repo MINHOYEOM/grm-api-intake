@@ -19,7 +19,7 @@
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다.
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. 갈래 질문(options 에 track)이 있으면 회원이 고르기 전에는 기한 하나를 정하지 않는다.
-     품목별 답 track·submitted_<단계 key>("yes")·due_result(YYYY-MM-DD)는 기한에만 쓴다.
+     품목별 답 track·submitted_<단계 key>("yes")·due_result(YYYY-MM-DD)·exclusion("requested")은 기한에만 쓴다.
    저장: 답과 알림은 member_answer_set/remove(질문 이름은 소문자·숫자·밑줄, 알림은 'mismatch'), 처리 기록은 member_note_set.
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
    허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
@@ -195,8 +195,11 @@
     var left = list.filter(function (x) { return ans["submitted_" + x.key] !== "yes"; });
     if (!left.length) return { state: "submitted", due: null, stages: list, all: list };
     var ahead = left.map(function (x) { return x.due; }).filter(function (d) { return d && d >= today; }).sort();
-    if (ahead.length) return { state: "open", due: ahead[0], stages: left, all: list };
-    return { state: left.some(function (x) { return !x.due; }) ? "waiting_notice" : "overdue", due: null, stages: left, all: list };
+    var r = { state: ahead.length ? "open" : left.some(function (x) { return !x.due; }) ? "waiting_notice" : "overdue", due: ahead[0] || null, stages: left, all: list };
+    // 지났는데 내지 않은 단계는 다음 기한이 있어도 남긴다. 제외 신청은 결과 전이라 기한을 바꾸지 않는다.
+    r.missed = left.filter(function (x) { return x.due && x.due < today; }).map(function (x) { return x.key; });
+    if (ans.exclusion === "requested") r.exclusion = "requested";
+    return r;
   }
 
   var RANK = { ask: 0, yes: 1, ref: 2, no: 3 };
@@ -212,7 +215,7 @@
       // 기한은 대상으로 정해진 정상 제품에만 둔다.
       if (sig.stages && h.status === "yes" && !ended(p)) {
         var a = answers[key] || {}, q = trackAsk(sig);
-        h.deadline = deadline(sig, a, kstToday()); h.typed = a.due_result || "";
+        h.deadline = deadline(sig, a, kstToday()); h.typed = a.due_result || ""; h.excluded = a.exclusion === "requested";
         h.steps = h.deadline.all.map(function (x) { return { stage: x, sent: a["submitted_" + x.key] === "yes" }; });
         if (q) h.track = { id: q.id, label: q.label, label_en: q.label_en, need: q.need, need_en: q.need_en, options: q.options, value: h.deadline.state === "choose_track" ? "" : a.track || "" };
       }
@@ -230,7 +233,7 @@
     v.due = sig.due || "";
     if (sig.stages) {
       var on = live.filter(function (h) { return h.deadline; }), of = function (s) { return on.filter(function (h) { return h.deadline.state === s; }); };
-      v.choose = of("choose_track").length; v.late = of("overdue").length; v.waiting = of("waiting_notice").length;
+      v.choose = of("choose_track").length; v.late = on.filter(function (h) { return (h.deadline.missed || []).length; }).length; v.waiting = of("waiting_notice").length;
       v.due = of("open").map(function (h) { return h.deadline.due; }).sort()[0] || "";
       v.due_items = of("open").filter(function (h) { return h.deadline.due === v.due; }).length;
     }

@@ -58,6 +58,7 @@
 .mc-terms li{display:grid;gap:3px;justify-items:start}
 .mc-terms b{font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .mc-terms .mc-st-now b{color:var(--coral-2)}
+.mc-ans .mc-excl{justify-self:start;color:var(--muted)}
 .mc-terms .mc-st-past b{color:var(--muted);font-weight:400}
 .mc-own{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .mc-own input{min-height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}

@@ -380,9 +380,13 @@ class RenderedPagesTest(unittest.TestCase):
             self.skipTest("findings_detail_en.json 미존재")
         partial = render.load_partial_detail_ids()
         seen = 0
+        orders = render.finding_order.load()
         for d in self.data["documents"]:
             if d.get("source") != "FDA 483" or not render.doc_is_english(d):
                 continue
+            # [원문 번호 2026-12-29] 화면은 원문 차례다 — 상세도 같은 순서로 짝지어야 한다.
+            d = {**d, "finding_order": orders.get(d["document_id"])}
+            d["findings"] = render.finding_order.in_order(d, d["findings"])
             en = self.out / "en" / "findings" / "doc" / d["slug"] / "index.html"
             ko = self.out / "findings" / "doc" / d["slug"] / "index.html"
             if not en.is_file():

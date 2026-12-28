@@ -827,6 +827,7 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
         self.enterContext(mock.patch.object(fdr, "fetch_gmp_new_firms", return_value=[]))
         self.enterContext(mock.patch.object(fdr, "fetch_details_en", return_value={"f1": "Detail."}))
         self.enterContext(mock.patch.object(fdr, "fetch_ncr_documents", return_value=[]))
+        self.enterContext(mock.patch.object(fdr, "fetch_raw_ids", return_value={"x": "r"}))
 
     def _run(self, stream, extra=()):
         real = sys.stdout
@@ -839,6 +840,7 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
                              "--gmp-cert-out", str(self.out.with_name("gmp_certs.json")),
                              "--detail-en-out", str(self.out.with_name("detail_en.json")),
                              "--ncr-out", str(self.out.with_name("ncr.json")),
+                             "--order-out", str(self.out.with_name("order.json")),
                              *extra])
         finally:
             sys.stdout = real

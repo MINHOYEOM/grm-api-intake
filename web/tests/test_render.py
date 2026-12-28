@@ -11868,8 +11868,10 @@ class WebFindingsDocPageTest(unittest.TestCase):
         # [회신 평가 2026-12-27] 명단(wl_reply_eval.json)의 문서는 FDA 의 회신 평가가 문서 끝 칸에 있다. 표본에
         # 들어오는지에 기대지 않고 명단 문서 전부를 국·영 화면에서 같은 엄격함(전체 일치)으로 본다.
         import test_wl_reply_eval as reply_page
+        import finding_order
         import wl_reply_eval
         docs = [dict(d) for d in self.data["documents"]]
+        finding_order.attach({"documents": docs})
         wl_reply_eval.attach({"documents": docs})
         listed = {d["slug"]: d for d in docs if "reply_eval" in d}
         self.assertGreater(len(listed), 0)
@@ -11879,9 +11881,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
             reply_page.check_page(self, en.read_bytes().decode("utf-8"), doc, "en")
 
         checked = split_checked = 0
+        by_slug = {d["slug"]: d for d in docs}
         for doc in self._sample_docs(8):
             if doc["slug"] in listed:
                 continue                                     # 위에서 전체 일치로 확인했다
+            doc = by_slug[doc["slug"]]                       # [원문 번호 2026-12-29] 화면은 원문 차례다
+            doc["findings"] = finding_order.in_order(doc, doc["findings"])
             page = self._page(doc["slug"])
             articles = re.findall(r'<article class="fd-item" id="([^"]+)">(.*?)</article>', page, re.S)
             self.assertEqual([a[0] for a in articles], [f["finding_id"] for f in doc["findings"]],

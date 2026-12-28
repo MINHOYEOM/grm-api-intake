@@ -2,7 +2,7 @@
    회사와 제품은 모두 가상이다. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보와 같다.
    · 예시제약: 제품 500개 넘는 회사. 예시바이오: 시그널이 없는 회사. 예시원료: 허가 제품이 없는 회사.
    · 가상약품·가상메디: 전체 수보다 적게 불러온 회사("342개 중 2개만 불러옴").
-   주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건를 본다. */
+   주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five·off 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건·허가 목록에 없는 제품을 본다. */
 (function (root) {
   "use strict";
   var loc = root.location || { hostname: "", search: "" };
@@ -180,6 +180,11 @@
   ];
 
   // 공고 다섯 건이 한 회사에 걸린 모양 — 실제 공고 다섯 건과 같은 단계 꼴(갈래 셋, 갈래 둘과 날짜 없는 단계)이고 제품과 날짜는 가상이다.
+  // 허가 목록에 없는 제품의 회수
+  function off() {
+    return SIGNALS.concat({ id: "recall-off", kind_code: "recall", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", url: "https://example.com/recall-2", title: "예시감초엑스과립 등 2품목 회수", title_en: "Recall of two herbal granule products",
+      summary: "미생물 한도 시험 부적합", summary_en: "Out-of-specification microbial limits", published: "2026-12-21", reach: ["unlisted_product"], products: ["예시감초엑스과립", "예시갈근탕엑스과립"], match: {} });
+  }
   function five() {
     var pick = function (n) { return rows.slice(n, n + 3).map(function (r) { return r.item_seq; }); }, base = SIGNALS.slice(0, 2);
     return SIGNALS.concat([[40, 93, 0], [50, 35, 1], [60, -100, 0]].map(function (x, i) {
@@ -230,7 +235,7 @@
       var own = {}; find(c.id).rows.forEach(function (r) { own[r.item_seq] = 1; });
       var mineOf = function (s) { var l = s.match.seqs || s.match.check_seqs; return s.reach ? c.id === "s1" : !l || l.some(function (n) { return own[n]; }); };
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
-      return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: (mode === "five" ? five() : SIGNALS).filter(mineOf) });
+      return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: (mode === "five" ? five() : mode === "off" ? off() : SIGNALS).filter(mineOf) });
     },
     getAlerts: function () {
       var day = function (n) { return new Date(Date.now() + 9 * 3600e3 - n * 864e5).toISOString().slice(0, 10); }, s = store();

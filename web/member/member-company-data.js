@@ -21,6 +21,7 @@
      있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), closed(기관이 원문 공개를 끝낸 날)·closed_by(기관 이름), tag(첨가제 옆 짧은 이름), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]], after(할 일 뒤에 놓기)}],
        steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
      회사 단위 처분: kind_code(recall·action)와 reach 배열(firm 회사 전체·gmp_cert 적합판정·dosage_form 제형 전체), forms 배열(제형 이름). 하나라도 있으면 회사 단위이고, 모르는 코드는 화면에 적지 않는다. summary 는 문서 화면과 같은 글이라 길거나 여러 줄일 수 있다. 이어진 제품이 없어도 회수·처분 맨 앞에 보인다.
+     reach 의 unlisted_product 는 등록 회사의 회수·처분인데 제품이 허가 목록에 없다는 뜻이고 회사 단위가 아니다. products 배열(원문 제품명)을 그대로 보이고 제품 화면으로 잇지 않는다.
      제품과 잇지 못한 시그널은 버리지 않고 그 갈래를 확인하지 못한 것으로 적는다. 성분 이름으로 견줘 걸리지 않은 것만 해당 없음으로 뺀다.
      url 이 없는 시그널은 보이지 않고, 그 갈래는 확인하지 못한 것으로 적는다. closed 가 있으면 url 대신 끝난 날을 보인다.
      ref 는 다른 회사 사례라는 뜻이다. unlinked 는 공고 대상 가운데 제품과 잇지 못한 줄 수(0 이면 칸이 없다).
@@ -262,9 +263,12 @@
     v.note = note || {}; v.blank = blank; v.hits = hits; v.ended = old;
     v.checked = v.note.status === "done" || v.note.status === "not_applicable";
     // 제품이 아니라 회사에 내려진 처분 — 범위는 원문대로 옮기고, 어느 제품이 해당하는지 짐작하지 않는다.
-    v.firmwide = !sig.ref && Array.isArray(sig.reach) && sig.reach.length > 0;
+    var codes = !sig.ref && Array.isArray(sig.reach) ? sig.reach : [];
+    v.firmwide = codes.some(function (k) { return k !== "unlisted_product"; });
+    v.unlisted = codes.indexOf("unlisted_product") >= 0;   // 허가 목록에 없는 제품 — 이름은 원문 그대로
+    v.off = v.unlisted ? (Array.isArray(sig.products) ? sig.products : []).map(clean).filter(function (n, i, l) { return n && l.indexOf(n) === i; }) : [];
     v.whole = v.firmwide ? ["firm", "gmp_cert", "dosage_form"].filter(function (k) { return sig.reach.indexOf(k) >= 0; }) : [];
-    v.own = v.firmwide || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
+    v.own = v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
     v.form = formName((sig.match || {}).form);
     v.plan = deadlines(sig, kstToday());
     // 표와 줄의 이름 — asks 는 묻지 않고 이름만 읽는다. track 은 갈래 이름, 나머지는 공지에 적힌 등급을 부르는 말이다.
@@ -339,7 +343,7 @@
         // 원문 주소가 없거나 제품·회사 어디에도 잇지 못한 시그널은 보이지 않는다. 말없이 버리지 않고 건수를 남기고, 그 갈래를 확인하지 못한 것으로 둔다.
         state.lost = {};
         state.raw = state.raw.filter(function (x) {
-          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide;
+          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted;
           if (on && /^https:\/\//.test(x.url || "")) return true;
           if (!on && (m.actives || m.excipients || m.families)) return false;   // 성분 이름으로 견줘 걸리지 않음 = 해당 없음
           var k = v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs";

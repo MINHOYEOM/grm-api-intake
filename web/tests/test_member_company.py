@@ -367,6 +367,9 @@ globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
   const x = await extra([{...U, id: 'u1', kind_code: 'action', match: {}}, {...U, id: 'u2', kind_code: 'recall', match: {seqs: ['999999999']}}, {...U, id: 'u3', stages: [{key: 'a', due: '2027-01-01'}], match: {}},
     {...U, id: 'u4', ref: true, match: {actives: ['없는성분']}}, {...U, id: 'u5', kind_code: 'action', reach: ['gmp_cert'], forms: ['주사제'], match: {}, url: null}, {...U, id: 'u6', kind_code: 'recall', match: {check_seqs: [s.products[0] && s.products[0].seq]}},
     {...U, id: 'u7', kind_code: 'action', reach: ['new_code'], match: {}}, {...U, id: 'u8', kind_code: 'action', scope: '공고 대상', match: {}}]);
+  const lp = GRM_MEMBER_SOURCE.listProducts; GRM_MEMBER_SOURCE.listProducts = c => lp(c).then(r => ({...r, total: 0, rows: []}));
+  const e = await extra([{...U, id: 'u9', kind_code: 'recall', reach: ['unlisted_product'], products: ['예시환'], match: {}}]); GRM_MEMBER_SOURCE.listProducts = lp; D.clear();
+  out.off = [e.signals.filter(y => y.id === 'u9').map(y => y.off), e.products];
   out.newcode = x.signals.filter(y => y.id === 'u7').map(y => [y.firmwide, y.whole])[0];
   out.lost = [s.lost, x.lost, Object.keys(x.covered).sort(), x.signals.filter(y => /^u/.test(y.id)).map(y => [y.id, y.own])];
   out.changes = s.changes.map(c => c.kind);
@@ -456,6 +459,24 @@ class StateTest(unittest.TestCase):
             self.assertIn(word, UI)
         self.assertEqual(o["newcode"], [True, []])                  # 모르는 코드는 제목과 원문만. 코드를 적지 않는다
         self.assertIsNone(_state("none")["whole"])                  # 다른 회사에는 나오지 않는다
+
+    def test_a_recall_on_a_product_outside_the_licence_list_is_shown_by_its_own_name(self):
+        got = _pure("""const v = x => { const s = P.signalView({kind_code: 'recall', match: {}, ...x}, []); return [s.own, s.unlisted, s.firmwide, s.whole, s.off]; };
+          console.log(JSON.stringify([v({reach: ['unlisted_product'], products: ['예시과립', ' 예시과립 ', '', '예시환']}), v({reach: ['firm', 'unlisted_product'], products: ['예시환']}), v({reach: ['unlisted_product']}), v({reach: ['firm'], products: ['예시환']}), v({ref: true, reach: ['unlisted_product'], products: ['예시환']})]));""")
+        self.assertEqual(got[0], [True, True, False, [], ["예시과립", "예시환"]])     # 회사 단위로 치지 않는다
+        self.assertEqual(got[1], [True, True, True, ["firm"], ["예시환"]])
+        self.assertEqual(got[2], [True, True, False, [], []])                       # 이름을 몰라도 버리지 않는다
+        self.assertEqual(got[3][4], [])
+        self.assertFalse(got[4][1])                                                 # 다른 회사 사례
+        self.assertEqual(_state("home")["off"], [[["예시환"]], []])                    # 허가 제품이 하나도 없는 회사에서도 남는다
+        body = UI[UI.index("function offs(g)"):UI.index("function long(g)")]
+        self.assertNotIn("name(", body)                                             # 제품 화면으로 가는 링크가 없다
+        self.assertIn("!state.products.length && !any", UI)
+
+    def test_the_scope_of_the_licence_data_is_always_stated(self):
+        self.assertIn("한약제제·의약외품·원료의약품은 포함하지 않음", UI)
+        self.assertIn('ic("search")), base()); }', UI)              # 회사 검색과 제품 목록. 결과가 0건이어도 그대로 있다
+        self.assertIn('T("식약처 허가 제품 없음", "No products licensed by MFDS")), base())', UI)
 
     def test_only_the_known_title_shape_is_shortened(self):
         t = "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"

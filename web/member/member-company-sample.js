@@ -170,7 +170,7 @@
       summary: "공급업체 시험성적서만 보고 글리세린을 사용한 제조소에 21 CFR 211.84(a) 위반을 지적했습니다.", summary_en: "A manufacturer was cited under 21 CFR 211.84(a) for releasing glycerin on the supplier's certificate alone.",
       published: "2026-12-22", match: { excipients: ["글리세린", "농글리세린"], en: { "글리세린": "glycerin", "농글리세린": "concentrated glycerin" } } },
     { id: "action-firm", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분", src_en: "MFDS action", url: "https://example.com/action-1", title: "[행정처분] 전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.), 예시제약(주)", title_en: "All manufacturing suspended for one month (2027-01-11 to 2027-02-10)",
-      summary: "제조기록서 일부 거짓 작성", summary_en: "Part of the batch records falsified", published: "2026-12-10", scope: ["firm"], match: {} },
+      summary: "제조기록서 일부 거짓 작성", summary_en: "Part of the batch records falsified", published: "2026-12-10", reach: ["firm"], match: {} },
     { id: "recall-own", kind_code: "recall", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", url: "https://example.com/recall-1", title: "예시케토티펜시럽 회수", title_en: "Yesi Ketotifen Syrup recall",
       lines: [{ text: "제조번호 SB24011, SB24012", text_en: "Lots SB24011, SB24012" }], summary: "안정성 시험 일부 항목(함량) 부적합", summary_en: "Out-of-specification assay result in stability testing", published: "2026-12-18", match: { seqs: [rows[14].item_seq] } },
     { id: "ibuprofen", ref: true, kind: "회수", kind_en: "Recall", src: "FDA 회수 Class II", src_en: "FDA recall, Class II", url: "https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0205-2027%22", title: "이부프로펜 800 mg 정 회수, 알루미늄 입자", title_en: "Ibuprofen 800 mg tablets recalled: aluminum particles",
@@ -228,7 +228,7 @@
     // 서버처럼 그 회사 제품에 걸린 공고와 그 회사가 받은 처분만 준다.
     listSignals: function (c) {
       var own = {}; find(c.id).rows.forEach(function (r) { own[r.item_seq] = 1; });
-      var mineOf = function (s) { var l = s.match.seqs || s.match.check_seqs; return s.scope && Array.isArray(s.scope) ? c.id === "s1" : !l || l.some(function (n) { return own[n]; }); };
+      var mineOf = function (s) { var l = s.match.seqs || s.match.check_seqs; return s.reach ? c.id === "s1" : !l || l.some(function (n) { return own[n]; }); };
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
       return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: (mode === "five" ? five() : SIGNALS).filter(mineOf) });
     },

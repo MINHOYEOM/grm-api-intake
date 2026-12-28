@@ -22,6 +22,6 @@ jobs:
         run: |
           sudo systemctl start postgresql
           sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_alert_test
-          up=$(ls "$PWD"/web/migrations/*_member_alert.sql)
-          down=$(ls "$PWD"/web/migrations/rollback/*_member_alert_down.sql)
+          up=$(ls web/migrations/*_member_alert.sql)
+          down=$(ls web/migrations/rollback/*_member_alert_down.sql)
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v up="$up" -v down="$down" -d member_alert_test -f tests/sql/member_alert.sql

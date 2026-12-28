@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T05:02:51Z",
+ "generated_at": "2026-12-28T06:08:01Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 52236132194,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-28T06:02:00Z",
+    "updatedAt": "2026-12-28T06:02:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52236132194"
+   },
+   {
     "databaseId": 52225359748,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "claude/company-2026-12-28",
     "displayTitle": "company(copyedit): 2026-12-28 본문 통과 — 38장 전수 대조, 반려 3장 고침",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52212710361"
-   },
-   {
-    "databaseId": 52206519799,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-28T02:02:41Z",
-    "updatedAt": "2026-12-28T02:03:16Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52206519799"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52235757883,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T05:59:16Z",
+    "updatedAt": "2026-12-28T06:06:32Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2787)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52235757883"
+   },
+   {
+    "databaseId": 52235235630,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T05:54:59Z",
+    "updatedAt": "2026-12-28T06:00:16Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-28",
+    "displayTitle": "linkedin(anatomy): 2026-12-28 사건 해부 슬롯 a1 — 원료 시험 없이 공급업체 시험성적서 의존",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52235235630"
+   },
+   {
+    "databaseId": 52232847682,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T05:36:15Z",
+    "updatedAt": "2026-12-28T05:44:22Z",
+    "headBranch": "claude/quiz-weekly-202653",
+    "displayTitle": "quiz(weekly): 202653 문항 4개 (브리프 2 + 개념 2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52232847682"
+   },
+   {
+    "databaseId": 52232601245,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T05:34:24Z",
+    "updatedAt": "2026-12-28T05:43:35Z",
+    "headBranch": "automation/findings-docs-auto-52230873158",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52232601245"
+   },
+   {
     "databaseId": 52227668257,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix: 편집팀 중간 저장 승인 대기 제거, 메일 발송 응답 끊김 때 상태 조회 (#2782)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52227668257"
-   },
-   {
-    "databaseId": 52225264149,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T04:35:31Z",
-    "updatedAt": "2026-12-28T04:41:31Z",
-    "headBranch": "claude/editorial-save-no-approval",
-    "displayTitle": "편집팀 중간 저장 승인 대기 제거 · 메일 발송 응답 끊김 때 상태 조회",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52225264149"
-   },
-   {
-    "databaseId": 52218535814,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T03:40:07Z",
-    "updatedAt": "2026-12-28T03:48:38Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2780)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52218535814"
-   },
-   {
-    "databaseId": 52216307302,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T03:21:57Z",
-    "updatedAt": "2026-12-28T03:28:19Z",
-    "headBranch": "automation/news-auto-52216209868",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52216307302"
-   },
-   {
-    "databaseId": 52216130455,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T03:20:31Z",
-    "updatedAt": "2026-12-28T03:28:27Z",
-    "headBranch": "main",
-    "displayTitle": "publish(web): 2026-12-28 주간 브리프 (자동 조립) (#2779)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52216130455"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52236727369,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T06:06:34Z",
+    "updatedAt": "2026-12-28T06:07:47Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52236727369"
+   },
+   {
     "databaseId": 52228390129,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52213951895"
-   },
-   {
-    "databaseId": 52185791607,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T23:07:39Z",
-    "updatedAt": "2026-12-27T23:08:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52185791607"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52235246630,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T05:55:04Z",
+    "updatedAt": "2026-12-28T06:01:13Z",
+    "headBranch": "main",
+    "displayTitle": "data: Vietnamus.store 새 글 2건 국문·영문, 검토 대기 4건 판정안 (#2786)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52235246630"
+   },
    {
     "databaseId": 52066064371,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한 빠진 위반 새 글 15건 국문 (#2755)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52054180731"
-   },
-   {
-    "databaseId": 52048507148,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T03:07:32Z",
-    "updatedAt": "2026-12-27T03:12:27Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한: 틀린 국문 723건 교체 묶음, 분류 45건 명단 (#2748)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52048507148"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

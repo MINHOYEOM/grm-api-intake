@@ -52,6 +52,10 @@ COUNTRY = {   # 원천에 적힌 나라 이름 → 두 글자. 없는 이름은 
 }
 # 국내 공장은 두 기관의 이름 글자(한글·영문)가 달라 규칙으로 못 잇는다. 사람이 주소를 하나씩 맞춰 본 정본만 쓴다.
 KO_EN_FILE = Path(__file__).resolve().parent / "web" / "data" / "firm_ko_en.json"
+# 표(firm_site_link)의 check 규칙과 같은 값. FDA 실사 자료에는 '405'처럼 짧은 번호가 몇 곳 있어 잇지 않고 보류한다.
+FEI_RE = re.compile(r"[0-9]{7}|[0-9]{10}")
+ROW_KINDS = frozenset({"mfds_gmp_inspection", "eu_ncr", "uk_ncr", "fda_import_alert"})
+ROW_BASES = frozenset({"name_address", "name_zip", "by_hand_address", "name_city", "by_hand_city"})
 KINDS = {"mfds": "mfds_gmp_inspection", "alert": "fda_import_alert"}
 
 
@@ -71,7 +75,7 @@ def build_sites(inspection: Iterable[dict], f483: Iterable[dict], letter: Iterab
         x["z"] |= set(filter(None, r.get("z") or []))
     for rows, addresses in ((f483, lambda b: [fsm.fda483_address(b)]), (letter, fsm.letter_addresses)):
         for r in rows:
-            if not re.fullmatch(r"[0-9]{7}|[0-9]{10}", r.get("fei") or ""):
+            if not FEI_RE.fullmatch(r.get("fei") or ""):
                 continue
             x = acc[r["fei"]]
             x["n"].add(r["n"] or "")
@@ -143,12 +147,33 @@ def link(records: dict[str, list[dict]], index: dict) -> tuple[list[dict], Count
             found: dict[str, fsm.Decision] = {}
             for a in addresses:
                 d = fsm.match(r["n"], a, c, sites, city_only_ok=part != "alert")
+                if d.status == "confirmed" and d.fei and not FEI_RE.fullmatch(d.fei):
+                    # 견줄 목록에서 미리 빼면 같은 도시의 다른 공장이 '하나뿐'이 되어 잘못 확정된다. 견준 뒤에 보류한다.
+                    tally[(kind, "held_fei_format")] += 1
+                    continue
                 tally[(kind, d.basis if d.status == "confirmed" else d.status)] += 1
                 if d.status == "confirmed" and d.fei:
                     found.setdefault(d.fei, d)
             for fei, d in found.items():
                 rows.append(dict(source_ref=r["id"], fei=fei, kind=kind, basis=d.basis, evidence=d.evidence, only_site=len(addresses) == 1))
     return rows, tally, unknown
+
+
+def bad_rows(rows: Iterable[dict]) -> list[str]:
+    """표의 규칙에 어긋나는 줄 → 까닭. 하나라도 있으면 DB 가 전부 되돌리므로 보내기 전에 찾는다."""
+    out: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    for r in rows:
+        why = [f"{k}={r.get(k)!r}" for k, ok in (
+            ("fei", bool(FEI_RE.fullmatch(r.get("fei") or ""))), ("kind", r.get("kind") in ROW_KINDS),
+            ("basis", r.get("basis") in ROW_BASES)) if not ok]
+        key = (r.get("source_ref") or "", r.get("fei") or "")
+        if not key[0] or key in seen:
+            why.append("source_ref 가 비었거나 같은 줄이 둘")
+        seen.add(key)
+        if why:
+            out.append(f"{key[0]}: {', '.join(why)}")
+    return out
 
 
 def _rpc(base: str, key: str, name: str, body: dict, timeout: float = 60.0) -> Any | None:
@@ -197,10 +222,16 @@ def run(call: Callable[[str, dict], Any | None], *, apply: bool) -> tuple[list[s
         return [f"[firm-site] 멈춤 · 자료가 비었다: {', '.join(empty)}"], 1
     index = build_sites(data["inspection"], data["f483"], data["letter"])
     rows, tally, unknown = link({p: data[p] for p in ("mfds", "ncr", "alert")}, index)
+    bad = bad_rows(rows)
+    if bad:
+        return ["[firm-site] 멈춤 · 표의 규칙에 어긋나는 줄(아무것도 쓰지 않음)", *(f"[firm-site]   {b}" for b in bad[:20])], 1
     rep = call("grm_apply_firm_site_links", {"p_rows": rows, "p_dry_run": not apply}) or {}
     lines = [f"[firm-site] {'적용' if apply else '미리보기'} · 이은 기록 {rep.get('rows', len(rows))} (이전 {rep.get('rows_before', 0)})"]
     for (kind, status), n in sorted(tally.items()):
         lines.append(f"[firm-site]   {kind} {status}: {n}")
+    short = sorted({r["id"] for r in data["inspection"] if not FEI_RE.fullmatch(r["id"] or "")})
+    if short:
+        lines.append(f"[firm-site] 형식이 다른 번호라 보류: 실사 자료 {len(short)}곳 ({', '.join(short[:20])})")
     if unknown:
         lines.append("[firm-site] 모르는 나라 이름: " + ", ".join(f"{k} {n}" for k, n in unknown.most_common(20)))
     if rep.get("skipped"):

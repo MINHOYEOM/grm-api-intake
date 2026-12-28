@@ -468,6 +468,16 @@ class EvaluateHealthInfoAndWarningTest(unittest.TestCase):
         self.assertIn("'pdf-ok': 2", warning.detail)
         self.assertEqual(health.exit_code, 0)
 
+    def test_gmp_row_gap_is_warning(self) -> None:
+        """실사 결과서의 지적을 원문보다 적게 읽으면 수집 경보에 문서별로 나온다."""
+        stats = ci.CollectionStats()
+        stats.gmp_deficiency_row_gaps = ["gmpinspect-a: 읽은 줄 2", "gmpinspect-b: 읽은 줄 0"]
+        health = ci._evaluate_health(**_health_kwargs(
+            stats=stats, enable_mfds_gmp_inspection=True))
+        details = [w.detail for w in health.warnings if w.code == "gmp-deficiency-row-gap"]
+        self.assertEqual(details, stats.gmp_deficiency_row_gaps)
+        self.assertEqual(health.exit_code, 0)
+
     def test_modality_preflight_degraded_is_warning(self) -> None:
         health = ci._evaluate_health(**_health_kwargs(
             modality_preflight_disabled=True))

@@ -245,6 +245,7 @@
   // [203 2026-12-24] 국내(식약처) 기록 — firm_mfds_timeline(회수·행정처분·GMP 실사 + 오늘 기준 유효한 적합판정).
   // null = 아직 모름(또는 실패·203 미적용) → 국내 칸 없이 종전 화면 그대로(배포 순서 무관).
   var LAST_MFDS = null;
+  var LAST_SITE = null;         // [219] 같은 공장(FEI)의 다른 기관 기록 — 없으면 종전 화면 그대로
   var LAST_NAME = "";
   var filterable = false;
 
@@ -727,6 +728,7 @@
     if (e.kind === "fda_import_alert") return _t("등재");
     if (e.kind === "fda_warning_letter") return _t("공개");
     if (e.kind === "fda_483" && !e.occurred_on) return _t("공개");
+    if ((e.kind === "eu_ncr" || e.kind === "uk_ncr") && !e.inspected_on) return _t("공개");
     return _t("실사 종료");
   }
 
@@ -765,6 +767,35 @@
       code + (INSP_GRADE_KO[code] ? " " + INSP_GRADE_KO[code] : ""));
   }
 
+  // [219 2026-12-28] 같은 공장(FEI)으로 확정된 다른 기관 기록 — 식약처 실사·EU/영국 비준수·수입경보.
+  // ★이름만 같은 기록은 오지 않는다(firm_site_match.py: 주소·우편번호·도시까지 맞은 것만).
+  // ★이미 화면에 있는 기록이면 줄을 더하지 않고 어느 제조소인지만 붙인다. 수입경보에 공장이 여럿 적혀 있으면
+  //   그 한 줄을 한 공장의 것으로 돌리지 않는다(only_site=false → 종전 그대로).
+  function siteRecords() { return (LAST_SITE && LAST_SITE.records) || []; }
+  function addSiteRecords(items, docById, usedDoc) {
+    var byRef = {}, site = {};
+    items.forEach(function (it) {
+      var e = it.e;
+      if (!e) return;
+      if (e.fei && e.site && !site[e.fei]) site[e.fei] = e.site;
+      var ref = e.source_ref || e.ref;
+      if (ref) byRef[ref] = it;
+    });
+    siteRecords().forEach(function (x) {
+      var where = site[x.fei] || { name: x.name || "" };
+      var have = byRef[x.source_ref];
+      if (have) {
+        if (!have.e.fei && x.only_site) {
+          have.e = Object.assign({}, have.e, { fei: x.fei, site: where });
+        }
+        return;
+      }
+      var e = Object.assign({}, x, { site: where, ref: x.source_ref });
+      if (docById[x.source_ref]) { e.doc = docById[x.source_ref]; usedDoc[x.source_ref] = true; }
+      items.push(x.kind === "mfds_gmp_inspection" ? { at: x.at || "", kr: "gmp", e: e } : { at: x.at || "", e: e, kids: [] });
+    });
+  }
+
   function historyItems() {
     var ev = (LAST_EVENTS && LAST_EVENTS.events) || [];
     var manySites = Number((LAST_EVENTS && LAST_EVENTS.sites) || 0) > 1;
@@ -794,6 +825,7 @@
       items.push(it);
       (it.rs || [it.e]).forEach(function (e) { if (e && e.ref) usedDoc[e.ref] = true; });
     });
+    addSiteRecords(items, docById, usedDoc);
     // 국내 기록(203)이 도착했으면 거기에 없는 식약처 문서는 공개 지적이 하나도 없는 문서다(검토에서 뺀 지적만 남음)
     // — 프로파일은 그런 문서도 건수와 함께 돌려주므로 여기서 뺀다. 203 이 없을 때(404·실패)는 종전 그대로.
     // ★식약처 문서 종류는 지금 회수·처분·GMP 실사 셋뿐이고 203 이 셋 모두 돌려준다(2026-12-24 운영 1,572건 일치).
@@ -856,14 +888,15 @@
       }
     } else {
       t.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
-      t.appendChild(document.createTextNode(_t("FDA 경고서한")));
+      t.appendChild(document.createTextNode(e.kind === "eu_ncr" ? _t("EU GMP 비준수")
+        : (e.kind === "uk_ncr" ? _t("UK GMP 비준수") : _t("FDA 경고서한"))));
     }
     b.appendChild(t);
     var s = evSiteLine(e, ctx.manySites, ctx.oneSite);
     if (s) b.appendChild(s);
     if (e.kind === "fda_483") {
       b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
-    } else if (e.kind === "fda_warning_letter") {
+    } else if (e.kind === "fda_warning_letter" || e.kind === "eu_ncr" || e.kind === "uk_ncr") {
       // [211] 같은 실사로 이어진 다른 이름 앞 서한은 화면 문서 목록에 없어 사건이 문서를 함께 준다.
       var wd = ctx.docById[e.source_ref] || e.doc;
       if (wd) b.appendChild(evDocBox(wd, ""));
@@ -1043,6 +1076,16 @@
       t.appendChild(el("span", "fp-tl-kind insp", _t("실사")));
       t.appendChild(document.createTextNode(_t("식약처 GMP 실사")));
       b.appendChild(t);
+      // [219] 해외 공장 실사는 FDA 기록과 한 화면에 놓이므로 어느 제조소인지 적는다(공장을 하나 고른 목록에서는 뺀다).
+      var gs = g.fei && g.site ? evSiteLine(g, ctx.manySites, ctx.oneSite) : null;
+      if (gs) b.appendChild(gs);
+      // 지적 없음은 식약처 결과서에 그렇게 적힌 것만. 있음·모름은 단정하지 않고 결과서로 보낸다.
+      if (g.no_findings === true) b.appendChild(el("p", "fh-kr-r", _t("지적 없음")));
+      if (g.pdf) {
+        var gp = el("p", "fh-kr-r");
+        gp.appendChild(extLink(g.pdf, _t("PDF 원문")));
+        b.appendChild(gp);
+      }
       // 지적이 여럿인 실사는 첫 지적 한 가지만 두 줄로 보이고 건수를 붙인다 — 이어 붙이면 문장이 끊긴 채 넘친다.
       // 나머지 지적은 펼친 칸의 문서 상자(지적 펼치기)에 그대로 있다.
       var gall = mfdsText(g);
@@ -1054,7 +1097,7 @@
       if (gt && gn > 1) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
     }
     if (it.kr !== "recall") {
-      var doc = ctx.docById[(it.e && it.e.ref) || ""];
+      var doc = ctx.docById[(it.e && it.e.ref) || ""] || (it.e && it.e.doc);
       if (doc) { extra.appendChild(evDocBox(doc, "")); hasExtra = true; }
     }
     var clamped = Array.prototype.some.call(b.children, function (c) { return /(^| )c[12]( |$)/.test(c.className || ""); });
@@ -1708,6 +1751,9 @@
         else if (e.kind === "mfds_admin_action") nA += 1;
         else if (e.kind === "mfds_gmp_inspection") nG += 1;
       });
+      siteRecords().forEach(function (x) {
+        if (x.kind === "mfds_gmp_inspection" && !mfdsEvents().some(function (e) { return e.ref === x.source_ref; })) nG += 1;
+      });
       if (nR) kr.push(_t("회수 {n}건", { n: nR }));
       if (nA) kr.push(_t("행정처분 {n}건", { n: nA }));
       if (nG) kr.push(_t("식약처 GMP 실사 {n}건", { n: nG }));
@@ -1735,6 +1781,23 @@
       if (!r.ok) throw new Error("firm_event_timeline " + r.status);
       return r.json();
     });
+  }
+
+  // [219] firm_site_records — 화면에 이미 있는 FEI 로만 묻는다. 실패(미적용 404 포함)하면 종전 화면 그대로.
+  function loadSiteRecords() {
+    var feis = [];
+    eventRows(LAST_EVENTS).forEach(function (e) { if (e && e.fei && feis.indexOf(e.fei) < 0) feis.push(e.fei); });
+    if (!feis.length) return Promise.resolve();
+    return _fetchT(rpcEndpoint("firm_site_records"), {
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_feis: feis.slice(0, 100) }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error("firm_site_records " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (d && Array.isArray(d.records) && d.records.length) { LAST_SITE = d; renderTimeline(); }
+    }).catch(function () { /* 종전 화면 */ });
   }
 
   // [203] firm_mfds_timeline — 실패(미적용 404 포함)하면 LAST_MFDS 는 null 로 남고 종전 화면 그대로.
@@ -1833,6 +1896,7 @@
       renderTimeline();
       showState("content");
       initWatchlist(firmKey, name);
+      loadSiteRecords();
     });
   }
 
@@ -1872,6 +1936,7 @@
             if (ev && typeof ev === "object" && Array.isArray(ev.events)) {
               LAST_EVENTS = ev;
               renderTimeline();
+              loadSiteRecords();
             }
           })
           .catch(function () { /* 종전 목록 유지 */ });

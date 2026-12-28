@@ -1179,6 +1179,23 @@ def _tail_row_count(rows: list[list[str | None]], colmap: dict[str, int | None])
                  or (i and all(_clean_deficiency_cell(row[c]) for c in needed))), len(rows))
 
 
+def _repeated_header_tail_count(
+    rows: list[list[str | None]], first: int, colmap: dict[str, int | None],
+) -> int:
+    """제목 줄이 되풀이된 쪽에서 앞 지적의 뒷부분인 줄 수 — 지적 칸 말고는 모두 빈 첫머리 줄.
+
+    제목 줄이 있으면 새 표일 수도 있어, 근거 칸까지 비어 있을 때만 뒷부분으로 본다. 막대가 쪼갠
+    줄은 지적 칸도 비어 읽히므로 글이 있는지는 따지지 않는다.
+    """
+    summary = colmap.get("summary")
+    if summary is None:
+        return 0
+    def tail(row: list[str | None]) -> bool:
+        return not any(
+            _clean_deficiency_cell(cell) for i, cell in enumerate(row) if i != summary)
+    return next((i for i, row in enumerate(rows[first:]) if not tail(row)), len(rows) - first)
+
+
 def _is_split_row(row: list[str | None], colmap: dict[str, int | None]) -> bool:
     """쪽 경계에서 갈린 지적의 뒷부분인가 — 이어진 쪽의 첫 줄에 분야와 중대도가 모두 없다."""
     return not any(_clean_deficiency_cell(row[index])
@@ -1355,16 +1372,21 @@ def _extract_deficiency_table(
                     (colmap, edges) if header_idx is not None else
                     (carried.colmap, carried.edges) if carried else ({}, ()))
                 lead = 0
+                first = 0                # `extracted` 에서 앞 지적의 뒷부분이 시작하는 줄
+                before = carried
                 marks = [*bars, *covered]
                 above = carried.last_area if carried and carried.page + 1 == page_no else ""
                 if header_idx is not None:
+                    first = header_idx + 1
                     if not (carried and len(edges) == len(carried.edges) and all(
                             abs(a - b) <= _CARRIED_EDGE_TOLERANCE_PT
                             for a, b in zip(edges, carried.edges))):
                         above = ""
+                    elif carried.page + 1 == page_no and carried.colmap == colmap:
+                        lead = _repeated_header_tail_count(extracted, first, colmap)
                     carried = _CarriedTable(extracted[header_idx], colmap, edges, page_no)
                     filled = _fill_merged_cells(
-                        table, extracted, colmap, edges, header_idx + 1, marks, above)
+                        table, extracted, colmap, edges, first, marks, above, first + lead)
                     last_open = _join_split_words(page, table, extracted, colmap.get("summary"), edges)
                 elif _continues_table(carried, page_no, fitted := (
                         _fit_carried_columns(extracted, edges, carried.edges)
@@ -1375,35 +1397,6 @@ def _extract_deficiency_table(
                     lead = _tail_row_count(extracted, carried.colmap)
                     filled = _fill_merged_cells(
                         table, extracted, carried.colmap, carried.edges, 0, marks, above, lead)
-                    # 첫머리의 `lead` 줄은 앞 쪽 마지막 지적의 뒷부분이다. 앞뒤 어느 한쪽이라도
-                    # 가려졌으면 둘 다 버린다 — 남은 반쪽만 실으면 온전한 지적처럼 읽힌다.
-                    for index in range(lead if carried.last_kept else 0):
-                        tail = {name: _clean_deficiency_cell(extracted[index][column])
-                                for name, column in carried.colmap.items() if column is not None}
-                        cut = (index == 0 and carried.last_ends_hidden
-                               and tail.get("summary", "")[:1] not in tuple(_ITEM_DASHES))
-                        if cut or redacted.intersection(range(lead)) or any(
-                                map(_is_zero_masked, tail.values())):
-                            out.pop()
-                            guarded_rows += 1
-                            carried.last_kept = False
-                            break
-                        for name, text in tail.items():
-                            split = (index == 0 and name == "summary" and carried.last_open
-                                     and _is_split_word(out[-1][name], text))
-                            out[-1][name] = f"{out[-1][name]}{'' if split else ' '}{text}".strip()
-                    extracted = extracted[lead:]
-                    redacted = frozenset(i - lead for i in redacted if i >= lead)
-                    whole = [i - lead for i in whole if i >= lead]
-                    partial = {i - lead: v for i, v in partial.items() if i >= lead}
-                    # 제목 줄을 앞에 붙이므로 가려진 줄 번호도 한 칸씩 민다.
-                    extracted = [carried.header, *extracted]
-                    redacted = frozenset(i + 1 for i in redacted)
-                    whole = [i + 1 for i in whole]
-                    partial = {i + 1: v for i, v in partial.items()}
-                    filled = {i - lead + 1: v for i, v in filled.items() if i >= lead}
-                    header_idx = 0
-                    carried.page = page_no
                 else:
                     if any(_clean_deficiency_cell(cell) in _DEFICIENCY_SEVERITIES
                            for index, row in enumerate(extracted) if index not in redacted
@@ -1411,6 +1404,45 @@ def _extract_deficiency_table(
                         unread_pages.append(page_no)
                     carried = None
                     continue
+                if lead:
+                    # 첫머리의 `lead` 줄은 앞 쪽 마지막 지적의 뒷부분이다. 앞뒤 어느 한쪽이라도
+                    # 가려졌으면 둘 다 버린다 — 남은 반쪽만 실으면 온전한 지적처럼 읽힌다.
+                    for index in range(lead if before.last_kept else 0):
+                        tail = {name: _clean_deficiency_cell(extracted[first + index][column])
+                                for name, column in before.colmap.items() if column is not None}
+                        cut = (index == 0 and before.last_ends_hidden
+                               and tail.get("summary", "")[:1] not in tuple(_ITEM_DASHES))
+                        if cut or redacted.intersection(range(first, first + lead)) or any(
+                                map(_is_zero_masked, tail.values())):
+                            out.pop()
+                            guarded_rows += 1
+                            before.last_kept = False
+                            break
+                        for name, text in tail.items():
+                            split = (index == 0 and name == "summary" and before.last_open
+                                     and _is_split_word(out[-1][name], text))
+                            out[-1][name] = f"{out[-1][name]}{'' if split else ' '}{text}".strip()
+                    extracted = extracted[:first] + extracted[first + lead:]
+                    def shift(i: int) -> int:
+                        return i - lead if i >= first + lead else i
+                    gone = range(first, first + lead)
+                    redacted = frozenset(shift(i) for i in redacted if i not in gone)
+                    whole = [shift(i) for i in whole if i not in gone]
+                    partial = {shift(i): v for i, v in partial.items() if i not in gone}
+                    filled = {shift(i): v for i, v in filled.items() if i not in gone}
+                    if header_idx is not None and len(extracted) == first:
+                        # 뒷부분만 있던 쪽이다. 마지막 지적은 여전히 앞 쪽의 그 지적이다.
+                        carried.last_kept, carried.last_ends_hidden, carried.last_area = (
+                            before.last_kept, False, before.last_area)
+                if header_idx is None:
+                    # 제목 줄을 앞에 붙이므로 가려진 줄 번호도 한 칸씩 민다.
+                    extracted = [carried.header, *extracted]
+                    redacted = frozenset(i + 1 for i in redacted)
+                    whole = [i + 1 for i in whole]
+                    partial = {i + 1: v for i, v in partial.items()}
+                    filled = {i + 1: v for i, v in filled.items()}
+                    header_idx = 0
+                    carried.page = page_no
                 carried.last_open = last_open
                 redacted -= partial.keys()
                 whole = [i for i in whole if i not in partial]
@@ -1423,7 +1455,7 @@ def _extract_deficiency_table(
                 guarded_rows += sum(i > header_idx for i in whole) + sum(
                     any(_is_zero_masked(cell) for cell in row)
                     for i, row in enumerate(extracted) if i > header_idx and i not in redacted)
-                if len(extracted) > 1:
+                if len(extracted) > header_idx + 1:
                     area = carried.colmap.get("area")
                     last = len(extracted) - 1
                     carried.last_area = ("" if area is None or last in redacted

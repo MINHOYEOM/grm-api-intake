@@ -1351,6 +1351,64 @@ class TestContinuedTable(unittest.TestCase):
                 self.assertEqual(out[:2], ["지적 1번 내용", "지적 2번 내용 이어진 뒷말"])
                 self.assertEqual(len(out), 2 + len(rest))
 
+    def test_split_row_under_a_repeated_header(self):
+        """제목 줄이 되풀이된 쪽의 첫머리에 지적 칸만 찬 줄은 앞 지적의 뒷부분이다."""
+        tail, more = ["", "", "", "이어진 뒷말", ""], ["", "", "", "끝말", ""]
+        first = self._first(self._row(1), self._row(2))
+        joined = "지적 2번 내용 이어진 뒷말"
+        cases = {
+            "뒤에 더 있음": ([[self.KO, tail, self._row(3)]], [joined, "지적 3번 내용"]),
+            "뒷말만 있음": ([[self.KO, tail]], [joined]),
+            "두 줄": ([[self.KO, tail, more, self._row(3)]], [joined + " 끝말", "지적 3번 내용"]),
+            "세 쪽": ([[self.KO, tail], [self.KO, more, self._row(3)]],
+                     [joined + " 끝말", "지적 3번 내용"]),
+            "근거가 있으면 새 지적": ([[self.KO, ["", "", "[별표 1] 9.1", "새 지적 내용", ""]]],
+                              ["지적 2번 내용", "새 지적 내용"]),
+            "첫머리가 아님": ([[self.KO, self._row(3), tail]],
+                         ["지적 2번 내용", "지적 3번 내용", "이어진 뒷말"]),
+        }
+        for name, (pages, want) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self._summaries(
+                    [first, *([(self.X, 60, rows, ())] for rows in pages)]), ["지적 1번 내용", *want])
+        moved = tuple(x + (0 if i in (0, 5) else 12) for i, x in enumerate(self.X))
+        for name, pages in {"한 쪽 건너뜀": [first, [], [(self.X, 60, [self.KO, tail], ())]],
+                            "열 위치가 다름": [first, [(moved, 60, [self.KO, tail], ())]]}.items():
+            with self.subTest(name):
+                self.assertEqual(self._summaries(pages),
+                                 ["지적 1번 내용", "지적 2번 내용", "이어진 뒷말"])
+
+    def test_split_row_under_a_repeated_header_with_either_half_covered(self):
+        tail = ["", "", "", "이어진 뒷말", ""]
+        for name, first, second, want in (
+                ("앞쪽이 가려짐", (2,), (), ["지적 1번 내용", "지적 3번 내용", "지적 4번 내용"]),
+                ("뒤쪽이 가려짐", (), (1,), ["지적 1번 내용", "지적 3번 내용", "지적 4번 내용"]),
+                ("다음 지적이 가려짐", (), (2,),
+                 ["지적 1번 내용", "지적 2번 내용 이어진 뒷말", "지적 4번 내용"])):
+            with self.subTest(name):
+                self.assertEqual(self._summaries([
+                    self._first(self._row(1), self._row(2), covered=first),
+                    [(self.X, 60, [self.KO, tail, self._row(3), self._row(4)], second)]]), want)
+        # 칸을 꽉 채운 막대는 줄을 쪼개지 않는다. 그때도 앞쪽 반을 남기지 않는다.
+        import fitz
+        with fitz.open(stream=self._pdf([
+                self._first(self._row(1), self._row(2)),
+                [(self.X, 60, [self.KO, tail, self._row(3)], ())]]), filetype="pdf") as doc:
+            doc[1].draw_rect(fitz.Rect(self.X[3], 86, self.X[4], 112), color=(0, 0, 0), fill=(0, 0, 0))
+            data = doc.tobytes()
+        self.assertEqual([r["summary"] for r in g._extract_deficiency_table(data, "doc")],
+                         ["지적 1번 내용", "지적 3번 내용"])
+
+    def test_split_row_over_pages_with_a_title_above_the_header(self):
+        title, tail = ["지적(보완)사항 분류", "", "", "", ""], ["", "", "", "이어진 뒷말", ""]
+        merged = ["", "기타", "[별표 1] 3.1", "지적 3번 내용", ""]
+        rows = g._extract_deficiency_table(self._pdf([
+            self._first(self._row(1)),
+            [(self.X, 60, [title, self.KO, tail], ())],
+            [(self.X, 60, [self.KO, merged], ())]]), "doc")
+        self.assertEqual([(r["area"], r["summary"]) for r in rows],
+                         [("제조", "지적 1번 내용 이어진 뒷말"), ("제조", "지적 3번 내용")])
+
     def test_split_note_keeps_the_finding(self):
         rows = g._extract_deficiency_table(self._pdf([
             self._first(["제조", "기타", "[별표 1] 1.1", "지적 1번 내용", "이행계획서"]),

@@ -95,7 +95,8 @@ as $$
     select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name) as nk,
            public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr
       from public.mfds_permit_item i
-      join firms f on i.entp_key = f.k and i.entp_no = f.no
+      -- 허가번호가 빈 품목은 222 가 null 로 둔다. 221 회사 키는 번호 칸을 비울 수 없어 '업체 키|-' 로 받는다.
+      join firms f on i.entp_key = f.k and coalesce(i.entp_no, '-') = f.no
     union all
     -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 저장·기록하지 않는다. 로그인 확인은 바깥 함수.
     -- 두 갈래를 or 로 묶으면 색인(entp_key, entp_no)을 못 타 허가 표 전체를 읽는다. 값이 있으면 firms 는 비어 겹치지 않는다.
@@ -151,7 +152,10 @@ as $$
                  'due', p.due, 'due_label', p.due_label, 'due_label_en', p.due_label_en,
                  'stages', nullif(p.stages, '[]'::jsonb), 'asks', nullif(p.asks, '[]'::jsonb),
                  'steps', nullif(p.steps, '[]'::jsonb), 'steps_for', p.steps_for, 'steps_for_en', p.steps_for_en,
-                 'refs', nullif(p.refs, '[]'::jsonb)))
+                 'refs', nullif(p.refs, '[]'::jsonb),
+                 -- 원문 업체명이 비어 어느 회원에게도 이어지지 않는 대상 줄 수(빠진 줄로 보이게)
+                 'unlinked', nullif((select count(*) from public.mfds_member_signal_target t
+                                     where t.signal_id = p.id and t.item_seq is null and t.entp_key is null), 0)))
                order by p.published desc, p.id)
         from picked p), '[]'::jsonb));
 $$;

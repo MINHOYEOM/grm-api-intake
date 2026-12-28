@@ -51,8 +51,23 @@ class NoAnswers(unittest.TestCase):
                         self.assertEqual(got[d], kind)
                         self.assertEqual(set(got), {x for x in days if ma.bucket(x, day)})
 
+    def test_next_due_of_the_shared_cases_is_always_told(self):
+        """화면과 메일이 같은 기준(deadlines)을 쓴다: 공용 자료의 next_due 가 90일 안이면 그 날짜가 알릴 일에 있다."""
+        near = 0
+        for c in CASES:
+            d = c["expect"]["next_due"]
+            got = {t.unit[1]: t.kind for t in ma.item_todos(c["signal"], SEQ, c["today"])}
+            if d and ma.bucket(d, c["today"]):
+                near += 1
+                self.assertIn(got.get(d), ("due7", "due30", "due90"), c["name"])
+            for t in c["expect"]["tracks"]:
+                for x in t["stages"]:
+                    if x["passed"] and ma.bucket(x["due"], c["today"]):
+                        self.assertEqual(got[x["due"]], "late", c["name"])
+        self.assertGreater(near, 5)
+
     def test_same_day_deadlines_go_in_one_mail(self):
-        s = case("527 생체외 — 다음 단계")["signal"]        # 두 갈래의 2027-03-31 은 한 건
+        s = case("527 ")["signal"]        # 두 갈래의 2027-03-31 은 한 건
         self.assertEqual(kinds(member(s), "2027-03-25"), {"due7": 1})
         two = dict(copy.deepcopy(s), id="other", match={"seqs": [SEQ]})
         m = member(s)
@@ -62,7 +77,7 @@ class NoAnswers(unittest.TestCase):
 
 class When(unittest.TestCase):
     def setUp(self):
-        self.m = member(case("527 생체외 — 다음 단계")["signal"])   # 기한 2027-03-31, 06-30, 12-31
+        self.m = member(case("527 ")["signal"])   # 기한 2027-03-31, 06-30, 12-31
 
     def walk(self, start, days, skip=()):
         told, out = set(), []
@@ -184,7 +199,7 @@ NOW = datetime(2027, 6, 24, 23, 30, tzinfo=timezone.utc)     # KST 2027-06-25
 
 class Run(unittest.TestCase):
     def setUp(self):
-        self.m = member(case("527 생체외 — 다음 단계")["signal"], since="2027-04-10")
+        self.m = member(case("527 ")["signal"], since="2027-04-10")
 
     def go(self, store, mailer, **kw):
         return ma.run(store, mailer, send=True, now=NOW, **kw)
@@ -208,7 +223,7 @@ class Run(unittest.TestCase):
 
     def test_limit_stops_and_urgent_goes_first(self):
         self.m["signals"][0]["stages"] = [{"key": "a", "due": "2027-07-20", "track": None}]
-        other = dict(member(case("527 생체외 — 다음 단계")["signal"], since="2027-04-10"), user_id=UID[:-1] + "9")
+        other = dict(member(case("527 ")["signal"], since="2027-04-10"), user_id=UID[:-1] + "9")
         st, ml = FakeStore([self.m, other]), FakeMailer()
         r = self.go(st, ml, cap=1)
         self.assertTrue(r["stopped_at_limit"])

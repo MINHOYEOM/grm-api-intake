@@ -1,16 +1,22 @@
 \set ON_ERROR_STOP on
 -- 별도 빈 테스트 DB에서만 실행한다. 221(회원 표)·222(허가 자료) 위에 224(회원 시그널 목록)를 얹고, 회원 둘로 결과·권한·되돌리기를 본다.
+-- 준비는 221 의 자체 시험(tests/sql/member_items.sql)과 같다: private 스키마, 운영과 같은 기본 권한.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
-  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
 end $$;
-
-create schema if not exists auth;
+grant usage on schema public to anon, authenticated, service_role;
+-- 운영과 같은 기본 권한(새 표·함수를 모두에게 연다) — 222·224 가 스스로 거두는지 본다
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+create schema private;
+grant usage on schema private to authenticated;
+create schema auth;
+grant usage on schema auth to anon, authenticated, service_role;
 create table auth.users (id uuid primary key);
-create or replace function auth.uid() returns uuid language sql stable as $$
-  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-$$;
+create function auth.uid() returns uuid language sql stable as $$
+  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 \ir ../../web/migrations/221_member_items.sql
 \ir ../../web/migrations/222_mfds_permit_store.sql
 \ir ../../web/migrations/224_member_signal_list.sql
@@ -24,13 +30,17 @@ insert into public.member_item (user_id, kind, item_key) values
   ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|02'),
   ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|03'),
   ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|04'),
-  ('00000000-0000-0000-0000-000000000001', 'product', '198500227');
+  ('00000000-0000-0000-0000-000000000001', 'product', '198500227'),
+  -- 허가번호가 빈 회사: 222 는 null 로 두고, 회사 키는 '업체 키|-'
+  ('00000000-0000-0000-0000-000000000001', 'company', '무번호제약|-');
 
 -- 198500227 = 527호 목록 1번 품목코드(업체는 지어낸 것). 199900001 = 취하 품목, 527호 2번 코드.
 select public.mfds_permit_upsert(jsonb_build_array(
   jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
                      'entp_no', '11', 'cancel_name', '정상', 'content_sha', repeat('a', 64),
                      'ingr_raw', '[M000001]카보머 940|[M000002]정제수'),
+  jsonb_build_object('item_seq', '198200139', 'item_name', '무번호주', 'entp_name', '무번호제약(주)', 'entp_key', '무번호제약',
+                     'cancel_name', '정상', 'content_sha', repeat('e', 64)),
   jsonb_build_object('item_seq', '201602393', 'item_name', '가상주2', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
                      'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('b', 64)),
   jsonb_build_object('item_seq', '201000001', 'item_name', '쎄레브로민주(돼지뇌펩티드)', 'entp_name', '구주제약(주)',
@@ -46,11 +56,15 @@ set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 do $$
 declare r jsonb := public.member_signal_list(); ids text;
 begin
+  if (select entp_no from public.mfds_permit_item where item_seq = '198200139') is not null then
+    raise exception '빈 허가번호가 null 로 저장되지 않았다'; end if;
+  if (select x->>'unlinked' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397') is not null then
+    raise exception '527 에 이어지지 않는 줄이 있다고 나왔다'; end if;
   select string_agg(x->>'id', ',' order by x->>'id') into ids from jsonb_array_elements(r->'items') x;
   if ids <> 'mfds-notice:ntc0004:16395,mfds-notice:ntc0004:16397,usp-carbomer-omission' then
     raise exception '시그널 목록이 다르다: %', ids; end if;
   if (select x->'match' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397')
-     <> '{"seqs": ["198500227", "201602393"]}'::jsonb then
+     <> '{"seqs": ["198200139", "198500227", "201602393"]}'::jsonb then
     raise exception '527호 seqs(취하 포함)가 다르다: %', r; end if;
   if (select x->'match' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395')
      <> '{"check_seqs": ["201000001"]}'::jsonb then

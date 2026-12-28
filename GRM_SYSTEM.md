@@ -901,7 +901,7 @@ grm-api-intake/
 │  ├─ js/mfds_inspector_ui.js       # 네트워크 없는 UI 계약 검증
 │  ├─ test_clause_term_fragments_1226.py # 조항 '핵심 용어': 이름의 괄호에서 떨어진 토막(iii·analytical·qualification …)이 다른 뜻에 붙지 않는다(clause_text_page.FRAGMENT_RULES)
 │  ├─ fixtures/mfds_dosage_group_values_1224.json · test_firm_dosage_group_1224.py # 식약처 적합판정 제형 칸 운영 값 251가지(값·행 수만) + firm.js 제형 묶음 규칙 node 시험(등급·제제류·제형·세부 제형 손실 0, 표시 줄에 없는 글자가 있으면 '제형 원문')
-│  ├─ fixtures/member_deadline_cases.json · test_mfds_reeval.py # 재평가 품목 기한 상태(item_deadline_state) 공용 시험 자료 — 화면 JS·메일이 같은 답(confirm_target·not_target·choose_track·open·waiting_notice·overdue·submitted)을 내는지 견준다
+│  ├─ fixtures/member_deadline_cases.json · test_mfds_reeval.py # 재평가 기한표(deadlines(signal, today), 회원 답 없음) 공용 시험 자료 — 화면 JS·메일이 같은 답(갈래별 단계·날짜 사실 passed·알림 기준 next_due)을 내는지 견준다
 │  ├─ test_member_alert_service.py · sql/member_alert.sql # 알림 메일: 언제·한 번만·한도·멈춘 발송·공개 기록 + 표 권한(격리 PostgreSQL)
 │  ├─ test_wl_sub_bullets_1226.py   # 경고서한 문서 'FDA 요구사항' 목록의 원문 글머리표 'o' → 안쪽 목록 줄(render.request_rows, 끝이 불분명한 줄은 그대로)
 │  ├─ test_firm_site_view_1225.py   # 업체 화면 '제조소별 기록' node 시험(제조소=FEI, 이름이 같아도 FEI 가 다르면 다른 줄, FEI 없는 기록은 '제조소 확인 안 됨'으로 남겨 합=전체, 최근 5곳+더 보기, 고르면 두 줄, 1곳이면 종전 화면)

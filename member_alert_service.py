@@ -2,7 +2,8 @@
 """회원 시그널 알림 메일 — 하루 한 통, 건수와 마이페이지 주소만(LLM 0, 기본 꺼짐).
 
 언제: 새 시그널이 나온 날, 기한 90·30·7일 전, 기한이 지난 다음 날(한 번).
-회원에게 묻지 않는다. 제품이 공고 대상이면 해당할 수 있는 기한 날짜를 모두 센다(mfds_reeval.item_deadline_state 의 '답 없음' 결과).
+회원에게 묻지 않는다. 제품이 공고 대상이면 해당할 수 있는 기한 날짜를 모두 센다(mfds_reeval.deadlines 의 tracks.
+가장 이른 next_due 하나만 보면 갈래가 다른 뒤 기한의 90일 전 알림이 앞 기한이 지날 때까지 밀린다).
 지난 기한은 날짜가 지났다는 사실만 알린다. 냈는지는 모르므로 미제출이라고 적지 않는다.
 
 알릴 일의 열쇠 = 시그널|품목|기한 날짜|구간(90·30·7·over). 표 member_alert_mail 에 남고 같은 열쇠는 다시 보내지 않는다.
@@ -36,7 +37,7 @@ from urllib.parse import quote
 import requests
 
 import member_alert_copy
-from mfds_reeval import item_deadline_state
+from mfds_reeval import deadlines
 from watchlist_notify_service import (
     SITE_BASE_URL_DEFAULT, _headers, _request_with_retry, crash_note, fetch_user_emails,
 )
@@ -69,9 +70,9 @@ def bucket(due: str, today: str) -> str:
 
 def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "") -> list[Todo]:
     sid = signal["id"]
-    stages = item_deadline_state(signal, seq, {}, today)["stages"] or signal.get("stages") or []
+    stages = [x for t in deadlines(signal, today)["tracks"] for x in t["stages"]]
     out = []
-    for d in sorted({x["due"] for x in stages if x.get("due")}):
+    for d in sorted({x["due"] for x in stages if x["due"]}):
         b = bucket(d, today)
         if b and not (b == "over" and d < since):
             out.append(Todo("late" if b == "over" else "due" + b, (f"{sid}|{seq}|{d}|{b}",), (sid, d), sid))

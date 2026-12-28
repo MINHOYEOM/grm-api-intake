@@ -1,6 +1,6 @@
 {
   "schema": "grm-firm-aliases/v1",
-  "note": "통합 검색(/search/)에서 옛 이름·바뀐 영문 이름·줄임말로 찾은 업체를 지금 이름으로 읽는다. q 는 자료에 적힌 업체 이름이다. 이름 하나마다 공개 자료(source)로 확인한 것만 넣는다 — 비슷하다는 것만으로 넣지 않는다. kind: former=이름을 바꿈 · merged=합병됨 · english=영문 이름 · short=줄임말. former·merged 는 업체 칸에 옛 이름을 함께 적는다.",
+  "note": "통합 검색(/search/)에서 옛 이름·바뀐 영문 이름·줄임말로 찾은 업체를 지금 이름으로 읽는다. q 는 자료에 적힌 업체 이름이다. 이름 하나마다 공개 자료(source)로 확인한 것만 넣는다 — 비슷하다는 것만으로 넣지 않는다. kind: former=이름을 바꿈 · merged=합병됨 · english=영문 이름 · short=줄임말. former·merged 는 업체 칸에 옛 이름을 함께 적는다. only=이름이 같은 다른 회사가 있어(독일 머크) 적은 업체만 쓴다. also=두 번째 근거 주소.",
   "checked_on": "2026-12-28",
   "names": [
     {"k": ["보령제약"], "q": ["보령"], "kind": "former", "since": "2022-03-25", "source": "https://dailypharm.com/user/news/41633"},
@@ -19,8 +19,9 @@
     {"k": ["inno.N"], "q": ["에이치케이이노엔"], "kind": "short", "source": "https://www.inno-n.com/eng/pr/news/view/1/738"},
     {"k": ["CKD", "CKD Pharm", "CKD Pharma"], "q": ["종근당"], "kind": "short", "source": "https://dailypharm.com/user/news/6090"},
     {"k": ["DRL"], "q": ["Dr. Reddy's"], "kind": "short", "source": "https://www.sec.gov/Archives/edgar/data/1135951/000157587221000138/drr0310_20f.htm"},
-    {"k": ["GSK"], "q": ["GlaxoSmithKline", "GSK"], "kind": "short", "since": "2022-05", "source": "https://www.londonstockexchange.com/news-article/GSK/change-of-name-to-gsk-plc/15454280"},
-    {"k": ["MSD"], "q": ["Merck Sharp & Dohme", "MSD", "Merck Canada"], "kind": "english", "source": "https://msd.com/wp-content/uploads/sites/9/2023/08/MSD-ImpactReport_22-23.pdf"},
+    {"k": ["GSK", "지에스케이", "GlaxoSmithKline", "글락소스미스클라인", "글락소"], "q": ["GlaxoSmithKline", "GSK", "글락소스미스클라인"], "kind": "short", "since": "2022-05", "source": "https://www.londonstockexchange.com/news-article/GSK/change-of-name-to-gsk-plc/15454280"},
+    {"k": ["MSD", "엠에스디"], "q": ["Merck Sharp & Dohme", "MSD", "Merck Canada", "Merck Teknika", "한국엠에스디"], "only": true, "kind": "english", "source": "https://msd.com/wp-content/uploads/sites/9/2023/08/MSD-ImpactReport_22-23.pdf", "also": "https://beudamed.com/fda_registrations/e92cc824-fca8-4188-88ac-829de0dfa5bd"},
+    {"k": ["SunPharma"], "q": ["Sun Pharma"], "kind": "english", "source": "https://www.news-medical.net/news/20150325/Sun-Pharma-closes-Ranbaxy-merger.aspx"},
     {"k": ["삼바"], "q": ["삼성바이오로직스"], "kind": "short", "source": "https://www.khan.co.kr/article/202605010711001"},
     {"k": ["에피스", "삼성에피스"], "q": ["삼성바이오에피스"], "kind": "short", "source": "https://dailypharm.com/user/news/335214"},
     {"k": ["SK바사"], "q": ["에스케이바이오사이언스"], "kind": "short", "source": "https://m.dailypharm.com/user/news/27086"}

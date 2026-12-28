@@ -224,7 +224,12 @@
   }
   // 짧은 영문(EMA·APR·OOS)이 다른 낱말 속(Freeman·Capricor)에 걸리지 않게 낱말 첫머리에서만 맞춘다.
   function insideWord(n, q) {
-    if (!/^[a-z0-9+\-]{1,4}$/i.test(q)) return false;
+    if (!/^[a-z0-9+\-]{1,4}$/i.test(q)) {
+      // 띄어쓰기를 뺀 이름에서 낱말 둘에 걸쳐 맞는 것('more than minimally' 속 Hanmi)도 뺀다.
+      var l = q.toLowerCase().replace(/[^a-z0-9]/g, "");
+      return /^[a-z0-9][a-z0-9 .+\-]*$/i.test(q) && compact(n).indexOf(compact(q)) > 0 && String(n).toLowerCase().indexOf(q.toLowerCase()) < 0
+        && !new RegExp("(^|[^a-z0-9])" + l.split("").join("[^a-z0-9]*"), "i").test(n);
+    }
     return !new RegExp("(^|[^a-z0-9])" + q.replace(/[^a-z0-9]/gi, "\\$&"), "i").test(n);
   }
 

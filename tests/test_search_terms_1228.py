@@ -145,5 +145,19 @@ class SynonymFileTests(unittest.TestCase):
             self.assertTrue(all(f == f.strip() and f and not re.search(r'["\\]', f) for f in forms), g)
 
 
+class WordEdgeTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
+    def test_name_does_not_match_across_two_words(self) -> None:
+        """'more than minimally' 속 'hanmi' 처럼 낱말 둘에 걸친 것은 맞은 것이 아니다."""
+        src = SEARCH_JS.read_text(encoding="utf-8")
+        i = src.index("  function insideWord(")
+        fn = src[i:src.index("\n  }", i) + 4]
+        js = ("function compact(s){return String(s).toLowerCase().replace(/[^a-z0-9가-힣]/g,'');}" + fn +
+              "console.log(JSON.stringify([['more than minimally manipulated','Hanmi'],['Hanmi Pharm','Hanmi'],"
+              "['data integrity','dataintegrity'],['nonsterility','sterility'],['Donga','Dong-A ST']].map(x=>insideWord(x[0],x[1]))))")
+        r = subprocess.run(["node", "-e", js], capture_output=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.stdout.strip(), "[true,false,false,false,false]", r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

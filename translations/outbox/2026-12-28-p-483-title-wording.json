@@ -14,7 +14,7 @@
   "finding_text_old_md5": "f8dc56603c24e8f8fd0c2905d5cf2742",
   "expected_ko_md5": "87487e0c2166107ff5c0007dbd332d10",
   "finding_text": "An adequate number of batches of each drug product are not tested nor are records ofsuch data maintained to determine an appropriate expiration date.",
-  "finding_text_ko": "각 의약품에 대해 적절한 유효기간을 결정하기 위한 충분한 수의 배치가 시험되지 않았거나 해당 데이터 기록이 유지되지 않았다.",
+  "finding_text_ko": "각 의약품에 대해 적절한 유효기간을 결정하기 위한 충분한 수의 배치가 시험되지 않았고 해당 데이터 기록도 유지되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -50,7 +50,7 @@
   "finding_text_old_md5": "08e732e99242d9cb33d7f0f0a2e1050d",
   "expected_ko_md5": "01cfaefb87009aac57a8915ed4e63e37",
   "finding_text": "Batch production and control records for each batch of drug product produced do not include an accurate reproduction of the appropriate master production or control record which was checked for accuracy, dated and signed.",
-  "finding_text_ko": "생산된 각 의약품 배치에 대한 배치 생산 및 관리 기록에는 정확성이 확인되고 날짜가 기재되며 서명된 해당 master production 또는 control record의 정확한 복제본이 포함되어 있지 않다.",
+  "finding_text_ko": "생산된 각 의약품 배치에 대한 배치 생산 및 관리 기록에는 정확성이 확인되고 날짜가 기재되며 서명된 해당 마스터 생산 또는 관리 기록의 정확한 복제본이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -131,7 +131,7 @@
   "finding_text_old_md5": "c53fbc68fdccc42d380630b6f3084cfa",
   "expected_ko_md5": "3f06c53fa744d0245146b16457705694",
   "finding_text": "The firm failed to perform specific identification tests on the vendor supplied 9) 9) that is used to create an for the bulk packaging of APIs.",
-  "finding_text_ko": "회사는 API의 대량 포장을 생성하는 데 사용되는 공급업체 9) 9)에 대한 특정 식별 테스트를 수행하지 못했다.",
+  "finding_text_ko": "회사는 API의 벌크 포장에 쓰이는 (판독 불가)을 만드는 데 사용되는, 공급업체가 공급한 (판독 불가)에 대해 특정 확인시험을 수행하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -167,7 +167,7 @@
   "finding_text_old_md5": "aae15b6e4f4509e92a0fe8f6af47b12f",
   "expected_ko_md5": "5de087c2ffa7c99f048d5ed02412a4b0",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any ofits specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 deviation/불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -212,7 +212,7 @@
   "finding_text_old_md5": "e43d5a911d67302e1b4e7b201bfef660",
   "expected_ko_md5": "1a1d33dbcceb0b4f56586c51385f80d9",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy, the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "설명할 수 없는 불일치, 배치의 이미 출하 여부에 관계없이 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를, 배치가 이미 출하되었는지 여부에 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -311,7 +311,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -320,7 +320,7 @@
   "finding_text_old_md5": "8c95c74605fbd37af2a2e1206aec23aa",
   "expected_ko_md5": "3ff871fab926191a3905dbdd13dece87",
   "finding_text": "Written records of investigations into the failure of a batch or any of its components to meet specifications do not always include the conclusions and follow-up.",
-  "finding_text_ko": "배치 또는 그 구성품이 규격을 충족하지 못한 실패에 대한 조사 서면 기록에는 결론과 후속조치가 항상 포함되지 않았다.",
+  "finding_text_ko": "배치 또는 그 구성품이 규격을 충족하지 못한 실패에 대한 조사 서면 기록에는 결론과 후속조치가 항상 포함되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -356,7 +356,7 @@
   "finding_text_old_md5": "326f23867e692a9fe024d6df28e122f5",
   "expected_ko_md5": "3df238559254e27d24363a5aa39599a0",
   "finding_text": "Written records ai·e not always made of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "서면 기록이 항상 설명할 수 없는 deviation/불일치와 배치 또는 해당 구성 요소가 규격을 충족하지 못한 것에 대한 조사로 작성되는 것은 아니다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성요소의 규격 부적합에 대한 조사 기록이 항상 작성되지는 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -428,7 +428,7 @@
   "finding_text_old_md5": "b239b62e65182b5bae0f9251c8bfda9f",
   "expected_ko_md5": "770b27110cc4e3a9900d5075b35d9cfe",
   "finding_text": "All major equipment used during the production ofa batch ofdmg product is not properly identified at all times to indicate.",
-  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 주요 장비가 항상 적절히 식별되도록 표시되지 않았다.",
+  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 주요 장비가 항상 적절히 식별되어 있지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -482,7 +482,7 @@
   "finding_text_old_md5": "8c95c74605fbd37af2a2e1206aec23aa",
   "expected_ko_md5": "81628673bd2c2924ab0e423911ac9264",
   "finding_text": "Written records of investigations into the failure of a batch or any of its components to meet specifications do not always include the conclusions and follow-up.",
-  "finding_text_ko": "배치 또는 그 구성요소가 규격을 충족하지 못한 사항에 대한 서면 조사 기록에 항상 결론과 후속 조치가 포함되어 있지 않았다.",
+  "finding_text_ko": "배치 또는 그 구성요소가 규격을 충족하지 못한 사항에 대한 서면 조사 기록에 결론과 후속 조치가 항상 포함되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -572,7 +572,7 @@
   "finding_text_old_md5": "818d13f888d5efe9fe754d1adfc3e1d2",
   "expected_ko_md5": "4b79c549bf1b26ed2445d126f705ca72",
   "finding_text": "Investigations of an unexplained discrepancy and a failure of a batch or any of its components to meet any of its specifications did not extend to other drug products that may have been associated with the specific failure or discrepancy.",
-  "finding_text_ko": "설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항에 대한 조사가 해당 실패 또는 불일치와 관련되었을 수 있는 다른 의약품까지 확대되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항에 대한 조사가 해당 실패 또는 불일치와 관련되었을 수 있는 다른 의약품까지 확대되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -599,7 +599,7 @@
   "finding_text_old_md5": "ed654affba954193d8f5f398fe5dee7c",
   "expected_ko_md5": "8cef5effe7ecdb02165dcfd79a7de6e6",
   "finding_text": "Written records are not always made of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격에 부합하지 못한 사항에 대한 조사 기록이 항상 작성되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격에 부합하지 못한 사항에 대한 조사 기록이 항상 작성되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -608,7 +608,7 @@
   "finding_text_old_md5": "c8394940cf14a043bc17581872761bb3",
   "expected_ko_md5": "a39de7bdda19a98d61aa21a539af60cb",
   "finding_text": "The batch production and control records are deficient in that they do not include documentation of the accomplishment of each significant step in manufacturing.",
-  "finding_text_ko": "배치 제조 및 관리 기록이 미흡하여, 제조의 각 주요 단계를 완료했다는 문서화 내용이 포함되어 있지 않다.",
+  "finding_text_ko": "배치 제조 및 관리 기록에 제조의 각 주요 단계 수행에 대한 문서화가 포함되어 있지 않아 미흡하다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -653,7 +653,7 @@
   "finding_text_old_md5": "406faff74e4b5ef361b985b7ac186c8d",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -689,7 +689,7 @@
   "finding_text_old_md5": "4f89a50405e66f83279c9730ca2f311d",
   "expected_ko_md5": "51e0a93cd376784f0f9fbf01198ecac4",
   "finding_text": "Inadequate Trending analysis to identify potential issues that could impact product quality.",
-  "finding_text_ko": "제품 품질에 영향을 미칠 수 있는 잠재적인 문제를 식별하기에는 부적절한 추세 분석이다.",
+  "finding_text_ko": "제품 품질에 영향을 줄 수 있는 잠재적 문제를 식별하기에 추세 분석이 부적절하다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -887,7 +887,7 @@
   "finding_text_old_md5": "abed9f1340ce2db7cdb55bef8352e783",
   "expected_ko_md5": "c4531d0f0e52ea9562ff76521dda86dd",
   "finding_text": "Failure to conduct investigations into unexplained discrepancies or the failure of a batch or any of its components to meet speci fica tions: For example, A.",
-  "finding_text_ko": "설명할 수 없는 불일치 또는 배치나 그 구성품이 규격을 충족하지 못한 경우에 대한 조사를 수행하지 않았다. 예: A.",
+  "finding_text_ko": "설명할 수 없는 불일치 또는 배치나 그 구성품이 규격을 충족하지 못한 경우에 대한 조사를 수행하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -950,7 +950,7 @@
   "finding_text_old_md5": "194ecaa995563d3f8bf72d5ddd2e627c",
   "expected_ko_md5": "6d675e286a3fb87c79a41fa4b4a891bd",
   "finding_text": "Samples taken of in-process materials for determination of conformance to specifications are not repre- sentative.",
-  "finding_text_ko": "사양 준수 여부를 결정하기 위해 공정 중 재료에서 채취한 샘플은 대표적인 것이 아니다.",
+  "finding_text_ko": "규격 준수 여부를 결정하기 위해 공정 중 재료에서 채취한 샘플이 대표성을 갖지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -977,7 +977,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1076,7 +1076,7 @@
   "finding_text_old_md5": "406faff74e4b5ef361b985b7ac186c8d",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1202,7 +1202,7 @@
   "finding_text_old_md5": "fe94f25f06e6789fd7458f8b31324910",
   "expected_ko_md5": "7957337b0a3f84a0104d6df6185ef7f9",
   "finding_text": "The following issues were noted during the review ofthe analytical methods used in the finished product release of product for the U.S.",
-  "finding_text_ko": "미국향 완제품 출시에 사용된 분석 방법을 검토하는 동안 다음과 같은 문제가 지적되었다.",
+  "finding_text_ko": "미국향 완제품 출하 시험에 사용된 분석 방법을 검토하는 동안 다음과 같은 문제가 지적되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1400,7 +1400,7 @@
   "finding_text_old_md5": "2d2e2323ab293390f8012d14c0315257",
   "expected_ko_md5": "f054d1a0a598a3c69538c9880cfe9522",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been aheady distributed.",
-  "finding_text_ko": "설명할 수 없는 불일치와 배치의 사전 출하 여부에 관계없이 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를, 배치가 이미 출하되었는지 여부에 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1436,7 +1436,7 @@
   "finding_text_old_md5": "3087d3bf053987ce63f7b3fd3dbde0d5",
   "expected_ko_md5": "28c7c1b20e845122d416007b5c9124fa",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치를 철저히 검토하지 못했다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치를 철저히 검토하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1544,7 +1544,7 @@
   "finding_text_old_md5": "fe22d558ddea849eb8028619baa86ee2",
   "expected_ko_md5": "47a088d2f8a243fb686deb693a44d650",
   "finding_text": "The following dispensed radiophannaceutical batches failed to meet finished product sterility specifications and no investigation was documented regarding these failures; A.",
-  "finding_text_ko": "다음 조제된 방사성의약품 배치는 완제품 무균 규격을 충족하지 못했으며, 이러한 실패에 대한 조사가 문서화되지 않았다. A.",
+  "finding_text_ko": "다음 조제된 방사성의약품 배치는 완제품 무균 규격을 충족하지 못했으며, 이러한 실패에 대한 조사가 문서화되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1607,7 +1607,7 @@
   "finding_text_old_md5": "e9ca514db3c98e6262eb8c9b5fb6871e",
   "expected_ko_md5": "5edd569ff034812e3a4d3c18754dac7c",
   "finding_text": "Iril.porting blood product procedures are not adequate: a.",
-  "finding_text_ko": "혈액 제품 수입 절차가 적절하지 않다. a.",
+  "finding_text_ko": "혈액 제품 수입 절차가 적절하지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1778,7 +1778,7 @@
   "finding_text_old_md5": "b1cbb7b770a81f24354f1cf73aa5403a",
   "expected_ko_md5": "378612ac79ae5f777718245f9b9d2d4f",
   "finding_text": "PEC High Lipase lots averaged into compliance with no investigation: , a.",
-  "finding_text_ko": "PEC High Lipase 로트는 조사 없이 규격 적합하도록 평균 처리되었다. a.",
+  "finding_text_ko": "PEC High Lipase 로트는 조사 없이 규격 적합하도록 평균 처리되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1877,7 +1877,7 @@
   "finding_text_old_md5": "4a103465b4e676bcd9e84c7db1bcd82b",
   "expected_ko_md5": "81f7136410a54db337a9b7b43e999d6e",
   "finding_text": "Gowning used to manufacture sterile drug products is inadequate: a.",
-  "finding_text_ko": "무균 의약품 제조에 사용되는 가운 착용이 부적절하다. a.",
+  "finding_text_ko": "무균 의약품 제조에 사용되는 가운 착용이 부적절하다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2300,7 +2300,7 @@
   "finding_text_old_md5": "c98c46d99a6082c6aba6d9233030a90d",
   "expected_ko_md5": "5de087c2ffa7c99f048d5ed02412a4b0",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been ah-eady distributed.",
-  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 deviation/불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2426,7 +2426,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "5de087c2ffa7c99f048d5ed02412a4b0",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 deviation/불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2453,7 +2453,7 @@
   "finding_text_old_md5": "c98c46d99a6082c6aba6d9233030a90d",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been ah-eady distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2498,7 +2498,7 @@
   "finding_text_old_md5": "4ff6370de482d3cac08ab8a58ad00729",
   "expected_ko_md5": "d99df326732457e2e3e52f8642abdbd1",
   "finding_text": "API product labels intended to be transferred outside the control of the manufacture’s material management system do not contain the retest date or the name and address of the manufacturer.",
-  "finding_text_ko": "제조업체의 재료 관리 시스템 통제 외부로 전송되도록 의도된 API 제품 라벨에는 재시험 날짜나 제조업체의 이름 및 주소가 포함되어 있지 않다.",
+  "finding_text_ko": "제조업체의 자재 관리 시스템의 통제 밖으로 이송될 API 제품의 라벨에는 재시험 날짜나 제조업체의 이름 및 주소가 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2597,7 +2597,7 @@
   "finding_text_old_md5": "ebc451b841ed7d46bf5084b89ff4d022",
   "expected_ko_md5": "b0475e0b63b93f4734f4ff95c1ce3dfd",
   "finding_text": "Your laboratory failure investigations are inadequate in that you re-test without any scientific © justification until passing results are obtained and/or fail to take correctiveactions to prevent recurrence of the possible assigned cause: | a.",
-  "finding_text_ko": "귀사의 실험실 실패 조사는 과학적 정당화 없이 합격 결과가 나올 때까지 재시험하고/하거나 추정된 원인의 재발을 방지하기 위한 시정조치를 취하지 않아 부적절하다. a.",
+  "finding_text_ko": "귀사의 실험실 실패 조사는 과학적 정당화 없이 합격 결과가 나올 때까지 재시험하고/하거나 추정된 원인의 재발을 방지하기 위한 시정조치를 취하지 않아 부적절하다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2642,7 +2642,7 @@
   "finding_text_old_md5": "3e6527f46dcc3362fd0a6d95dc76b195",
   "expected_ko_md5": "0120980e465983153b06dccc56aab213",
   "finding_text": "The DCSC does not always meet the established timeframes required in the System 10 Problem Management Procedures and in the Decree.",
-  "finding_text_ko": "DCSC는 System 10 Problem Management Procedures 및 Decree에서 요구하는 확립된 기한을 항상 충족하지 않는다.",
+  "finding_text_ko": "DCSC는 System 10 Problem Management Procedures 및 Decree에서 요구하는 확립된 기한을 항상 충족하지는 못한다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2678,7 +2678,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2687,7 +2687,7 @@
   "finding_text_old_md5": "304603467a6a8bb8cc13e7da74beedab",
   "expected_ko_md5": "35e61a0d20b77dd62175b0bd57a0fa52",
   "finding_text": "Written records of investigations into unexplained discrepancies do not always include the conclusions and follow-up.",
-  "finding_text_ko": "설명할 수 없는 deviation/불일치에 대한 서면 조사 기록에는 결론과 후속 조치가 항상 포함되는 것은 아니다.",
+  "finding_text_ko": "설명할 수 없는 불일치에 대한 서면 조사 기록에는 결론과 후속 조치가 항상 포함되는 것은 아니다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2695,8 +2695,8 @@
   "kind": "restore",
   "finding_text_old_md5": "953961b3fc701a97c4a76faef12cf299",
   "expected_ko_md5": "6fde609b55cc4feaa33a002642ae25ee",
-  "finding_text": "\"\"'\"'l'JWI~-~ 08/06/2007 - 08/13/2007 FEI~ 3000203232 ................__ 4001 McEwen Rd Ste 100 .,.,..,NIUIHMeiCT-~ Drug Manufacturer batch production and control records do not include a description of drug product containers and closures used ffor each bat ch of drug product produced.",
-  "finding_text_ko": "\"\"'\"'l'JWI~-~ 08/06/2007 - 08/13/2007 FEI~ 3000203232 ................__ 4001 McEwen Rd Ste 100 .,.,..,NIUIHMeiCT-~ 의약품 제조업체의 배치 생산 및 관리 기록에는 생산된 각 의약품 배치에 사용된 의약품 용기 및 마개에 관한 설명이 포함되어 있지 않다.",
+  "finding_text": "Batch production and control records do not include a description of drug product containers and closures used ffor each bat ch of drug product produced.",
+  "finding_text_ko": "배치 생산 및 관리 기록에는 생산된 각 의약품 배치에 사용된 의약품 용기 및 마개에 관한 설명이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2741,7 +2741,7 @@
   "finding_text_old_md5": "f1f3dedbf4faac8e5f2c026ca3073e38",
   "expected_ko_md5": "9cc2da614f7d06233c2c79ac4bf52935",
   "finding_text": "The following investigations were found inadequate: (0)(4) A.",
-  "finding_text_ko": "다음 조사가 부적절하다고 판단되었다. (0)(4) A.",
+  "finding_text_ko": "다음 조사가 부적절하다고 판단되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2885,7 +2885,7 @@
   "finding_text_old_md5": "f310129e839a20747fc6abf7c1bf57d7",
   "expected_ko_md5": "4845ee1e0aa6cd4449ae074fa657f4b9",
   "finding_text": "Corrective Action Plans are not always reviewed by Q A within 5 days as required.",
-  "finding_text_ko": "시정조치 계획은 요구사항대로 항상 5일 이내에 QA의 검토를 받지 않는다.",
+  "finding_text_ko": "시정조치 계획은 요구사항대로 5일 이내에 QA의 검토를 항상 받지는 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3038,7 +3038,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "2a061b6a6daa216f31a4d962597a4527",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치 또는 그 구성성분이 규격(specifications)에 부합하지 못한, 원인이 규명되지 않은 불일치(unexplained discrepancy)에 대해 해당 배치의 유통 여부와 관계없이 철저히 검토하지 않았다.",
+  "finding_text_ko": "원인이 규명되지 않은 불일치(unexplained discrepancy)와 배치 또는 그 구성성분이 규격(specifications)에 부합하지 못한 사항에 대해, 해당 배치의 유통 여부와 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3056,7 +3056,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "2a061b6a6daa216f31a4d962597a4527",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치 또는 그 구성성분이 규격(specifications)에 부합하지 못한, 원인이 규명되지 않은 불일치(unexplained discrepancy)에 대해 해당 배치의 유통 여부와 관계없이 철저히 검토하지 않았다.",
+  "finding_text_ko": "원인이 규명되지 않은 불일치(unexplained discrepancy)와 배치 또는 그 구성성분이 규격(specifications)에 부합하지 못한 사항에 대해, 해당 배치의 유통 여부와 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3191,7 +3191,7 @@
   "finding_text_old_md5": "e5f19c8e796d9aa07a90467e4ce586cb",
   "expected_ko_md5": "bca5cabfd7a08a09bbb51fa651dcc01e",
   "finding_text": "Written procedures are not established and followed for investigating critical deviations or the failure ofa batch of APT to meet specifications.",
-  "finding_text_ko": "APT 배치의 중대한 일탈(deviation) 또는 규격 미충족 실패를 조사하기 위한 서면 절차가 확립 및 준수되지 않았다.",
+  "finding_text_ko": "API 배치의 중대한 일탈(deviation) 또는 규격 미충족 실패를 조사하기 위한 서면 절차가 확립 및 준수되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3407,7 +3407,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "5e7c16c653f7b929c25dd1b6422995c6",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치 또는 그 구성성분이 규격에 부적합한 사실과 관련하여, 해당 배치가 이미 유통되었는지 여부와 관계없이 모든 미설명 불일치(discrepancy)를 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명되지 않은 모든 불일치(discrepancy)와 배치 또는 그 구성성분이 규격에 부적합한 사항을, 해당 배치가 이미 유통되었는지 여부와 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3506,7 +3506,7 @@
   "finding_text_old_md5": "6dcb9ba796ce338d8e990f493448131d",
   "expected_ko_md5": "ddc04c6c1f436c412cd8de9024c94e57",
   "finding_text": "Scientific justification could not be provided for the following sample sizes: A.",
-  "finding_text_ko": "다음과 같은 표본 크기에 대해서는 과학적 정당성을 제공할 수 없다. A.",
+  "finding_text_ko": "다음과 같은 표본 크기에 대해서는 과학적 정당성을 제공할 수 없다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3551,7 +3551,7 @@
   "finding_text_old_md5": "7b8d2809254d29d78d6edb22fac0e495",
   "expected_ko_md5": "99fbff05a36be32c1b5975f26cd2962b",
   "finding_text": "The environmental monitoring and conditions ofthe aseptic core are deficient for the following reasons.: a.",
-  "finding_text_ko": "다음 사유로 무균 핵심 구역의 환경 모니터링 및 조건이 미흡하다. a.",
+  "finding_text_ko": "다음 사유로 무균 핵심 구역의 환경 모니터링 및 조건이 미흡하다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3605,7 +3605,7 @@
   "finding_text_old_md5": "43f822ca563ea264dc2d1e69b000d182",
   "expected_ko_md5": "f7d4080cc593c7816501a3e57891197c",
   "finding_text": "Written procedures is not established and followed for investigating critical deviations or the failure ofa batch of intermediate or API to meet specifications.",
-  "finding_text_ko": "중요한 일탈이나 중간체 또는 API 배치가 규격을 충족하지 못하는 경우를 조사하기 위한 문서화된 절차가 확립되어 있지 않았다.",
+  "finding_text_ko": "중요한 일탈이나 중간체 또는 API 배치가 규격을 충족하지 못하는 경우를 조사하기 위한 문서화된 절차가 확립 및 준수되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3839,7 +3839,7 @@
   "finding_text_old_md5": "1483d89f64eed254c9a697bf25646b06",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any ofits components to meet any ofits specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4037,7 +4037,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "52c968829fe3406ecfb26df7a1042447",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치 또는 그 구성성분이 규격(specification)을 충족하지 못한 것과 관련된 설명되지 않는 불일치를, 해당 배치가 이미 유통되었는지 여부와 관계없이 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성성분이 규격(specification)을 충족하지 못한 사항을, 해당 배치가 이미 유통되었는지 여부와 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4253,7 +4253,7 @@
   "finding_text_old_md5": "662225ff67503792fcf92722c30cfdd8",
   "expected_ko_md5": "828e7b28032ea8a3f63df48c451d868a",
   "finding_text": "Although the formula worksheets state the API an d raw materials are non-sterile and the vials are sterile, pharma cy technican responsible for mixing and filling all compounded products explained that the vials and stoppers are rec ieved non-sterile.",
-  "finding_text_ko": "제조 공식 워크시트에는 API와 원자재가 비무균이고 바이알은 무균이라고 되어 있으나, 모든 조제제품의 혼합 및 충전을 담당하는 약국 기술자는 바이알과 마개가 비무균 상태로 입고된다고 설명했다.",
+  "finding_text_ko": "조제 처방 워크시트에는 API와 원자재가 비무균이고 바이알은 무균이라고 되어 있으나, 모든 조제제품의 혼합 및 충전을 담당하는 약국 기술자는 바이알과 마개가 비무균 상태로 입고된다고 설명했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4586,7 +4586,7 @@
   "finding_text_old_md5": "0928799573749b95e1e298761b8262b1",
   "expected_ko_md5": "d40ad8e13a544fe9014c8c105f919c92",
   "finding_text": "There are a number of non-approved documents or instructions that are used by personnel, for example: a.",
-  "finding_text_ko": "인력이 사용하는 승인되지 않은 문서 또는 지침이 여러 개 있다. 예: a.",
+  "finding_text_ko": "인력이 사용하는 승인되지 않은 문서 또는 지침이 여러 개 있다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4685,7 +4685,7 @@
   "finding_text_old_md5": "3087d3bf053987ce63f7b3fd3dbde0d5",
   "expected_ko_md5": "28c7c1b20e845122d416007b5c9124fa",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치를 철저히 검토하지 못했다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치를 철저히 검토하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4802,7 +4802,7 @@
   "finding_text_old_md5": "fb885e2fb6cc595345febe319b8792e7",
   "expected_ko_md5": "94583b4931026061cbebf461202ca064",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and/or the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "설명할 수 없는 불일치 및/또는 배치가 이미 출하되었는지 여부에 관계없이 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명할 수 없는 불일치 및/또는 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를, 배치가 이미 출하되었는지 여부에 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4856,7 +4856,7 @@
   "finding_text_old_md5": "83a74035f36b6fe560068122a27ea2fd",
   "expected_ko_md5": "5de087c2ffa7c99f048d5ed02412a4b0",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been ah-eady distributed.",
-  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 deviation/불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4982,7 +4982,7 @@
   "finding_text_old_md5": "d09610cfb51130402ce1b7d17c373bc3",
   "expected_ko_md5": "8e829d9c771f3cd655789873d27da495",
   "finding_text": "The identity of each incoming batch of certain raw materials is not verified.",
-  "finding_text_ko": "특정 원자재의 각 입고 배치에 대한 확인이 검증되지 않았다.",
+  "finding_text_ko": "특정 원자재의 각 입고 배치에 대한 동일성이 확인되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5108,7 +5108,7 @@
   "finding_text_old_md5": "47689ab837ac322b563f88396b7b4a34",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any ofits specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5126,7 +5126,7 @@
   "finding_text_old_md5": "6ab192e7ab1a168eb318da54f93989dd",
   "expected_ko_md5": "c2940d50c0d22a0afa13ea09f04f6e6a",
   "finding_text": "Backup data is not assured as exact, complete and secure from alteration, erasure or loss through keeping hard copy or alternate systems.",
-  "finding_text_ko": "백업 데이터는 하드 카피 또는 대체 시스템 보관으로 인해 정확하고 완전하며 변경, 삭제 또는 손실로부터 안전하다고 보장되지 않는다.",
+  "finding_text_ko": "백업 데이터가 하드카피나 대체 시스템 보관을 통해 정확하고 완전하며 변경, 삭제 또는 손실로부터 안전하게 유지된다는 보장이 없다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5666,7 +5666,7 @@
   "finding_text_old_md5": "d68f9506cb3cf45116760ae29b4f0e10",
   "expected_ko_md5": "28c7c1b20e845122d416007b5c9124fa",
   "finding_text": "There is a failure to thoroughly review any tu1explained discrepancy whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치를 철저히 검토하지 못했다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치를 철저히 검토하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5675,7 +5675,7 @@
   "finding_text_old_md5": "7bf8dc7ca32d81355438a1d6bc5a836a",
   "expected_ko_md5": "d104f795aff16a9cd1eaab244853245e",
   "finding_text": "All compounding and storage containers and major equipment used during the production ofa batch of drug product is not properly identified at all times to indicate contents and the phase of processing ofthe batch.",
-  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 조제·보관 용기와 주요 장비가 내용물 및 배치 공정 단계를 표시하도록 항상 적절히 식별되지 않았다.",
+  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 조제·보관 용기와 주요 장비가 내용물 및 배치 공정 단계를 표시하도록 항상 적절히 식별되어 있지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5720,7 +5720,7 @@
   "finding_text_old_md5": "3087d3bf053987ce63f7b3fd3dbde0d5",
   "expected_ko_md5": "a7368512f2bfeff8f01f7609e5b9f545",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 deviation/불일치를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 불일치를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5729,7 +5729,7 @@
   "finding_text_old_md5": "9fa0cbe10445bef2fc01ff317cfdc184",
   "expected_ko_md5": "89ce55ea79c6400bbfbd9da7d94292ee",
   "finding_text": "Control Procedures are not established which monitor the output of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process and the drug products Specifically, the firm has been receiving numerous customer complaints regarding over fill and under fill tablets ranging from one to sixty-three since 2015.",
-  "finding_text_ko": "공정 중 및 의약품 특성의 변동을 야기할 수 있는 제조 공정의 출력을 모니터링하는 관리 절차가 확립되어 있지 않다. 특히 회사는 2015년부터 1~63건에 이르는 과충전 및 과소 충전 정제와 관련하여 수많은 고객 불만을 접수해 왔다.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성의 변동을 야기할 수 있는 제조 공정의 출력을 모니터링하는 관리 절차가 확립되어 있지 않다. 특히 회사는 2015년부터 1정에서 63정에 이르는 정제 과충전 및 과소충전과 관련하여 수많은 고객 불만을 접수해 왔다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5747,7 +5747,7 @@
   "finding_text_old_md5": "ed654affba954193d8f5f398fe5dee7c",
   "expected_ko_md5": "ef7aef516b98028b26abd4e60048292a",
   "finding_text": "Written records are not always made of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "서면 기록이 항상 설명할 수 없는 불일치와 배치 또는 해당 구성 요소가 규격을 충족하지 못한 것에 대한 조사로 작성되는 것은 아니다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성요소의 규격 부적합에 대한 조사 기록이 항상 작성되지는 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5882,7 +5882,7 @@
   "finding_text_old_md5": "72b978cdb4ea7b00b0ceb7035323bc02",
   "expected_ko_md5": "2fd223afec7aa805fd22580448f8fc67",
   "finding_text": "Handling ofin-process samples is inadequate.",
-  "finding_text_ko": "공정 중 샘플을 처리하는 것이 부적절하다.",
+  "finding_text_ko": "공정 중 검체의 취급이 부적절하다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6188,7 +6188,7 @@
   "finding_text_old_md5": "8c95c74605fbd37af2a2e1206aec23aa",
   "expected_ko_md5": "81628673bd2c2924ab0e423911ac9264",
   "finding_text": "Written records of investigations into the failure of a batch or any of its components to meet specifications do not always include the conclusions and follow-up.",
-  "finding_text_ko": "배치 또는 그 구성요소가 규격을 충족하지 못한 사항에 대한 서면 조사 기록에 항상 결론과 후속 조치가 포함되어 있지 않았다.",
+  "finding_text_ko": "배치 또는 그 구성요소가 규격을 충족하지 못한 사항에 대한 서면 조사 기록에 결론과 후속 조치가 항상 포함되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6260,7 +6260,7 @@
   "finding_text_old_md5": "29009263239b6c93c5bb738a9c03c93f",
   "expected_ko_md5": "a7368512f2bfeff8f01f7609e5b9f545",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed .",
-  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 deviation/불일치를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 불일치를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6269,7 +6269,7 @@
   "finding_text_old_md5": "49542d88db908412674b5722af90636e",
   "expected_ko_md5": "09d811ffcb2c80749ad1e092c846cc41",
   "finding_text": "All major equipment used during production ofa batch ofdrug product is not properly identified at all times to indicate contents.",
-  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 주요 장비가 내용물을 표시하도록 항상 적절히 식별되지 않았다.",
+  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 주요 장비가 내용물을 표시하도록 항상 적절히 식별되어 있지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6278,7 +6278,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6296,7 +6296,7 @@
   "finding_text_old_md5": "e75b71680a76bbd242ff983bbfdc1dea",
   "expected_ko_md5": "ca3432b2b891e4eec595d3fb8ce70f1e",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy a its components to meet any of its specifications whether or not the bat Specifically, A.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이, 배치 또는 그 구성요소가 규격을 충족하지 못한 사항 및 설명되지 않은 deviation/불일치를 철저히 검토하지 못했다. 구체적으로 A.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이, 배치 또는 그 구성요소가 규격을 충족하지 못한 사항 및 설명되지 않은 불일치를 철저히 검토하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6422,7 +6422,7 @@
   "finding_text_old_md5": "fc4274c79837841da56cb1eae94a3985",
   "expected_ko_md5": "15622e1dbc4b2ea5c8b1781ebb8d7ea5",
   "finding_text": "For components removed from the original containers, the new container fails to be identified with component name or item code, receiving or control number, weight or measure, and batch for which component was dispensed including product name, strength and lot number.",
-  "finding_text_ko": "원래 용기에서 꺼낸 원자재의 새 용기에 원자재명 또는 품목 코드, 입고 또는 관리 번호, 중량 또는 수량, 그리고 제품명, 함량 및 lot 번호를 포함해 해당 원자재가 조제된 배치가 표시되지 않았다.",
+  "finding_text_ko": "원래 용기에서 꺼낸 원자재의 새 용기에 원자재명 또는 품목 코드, 입고 또는 관리 번호, 중량 또는 수량, 그리고 제품명, 함량 및 lot 번호를 포함해 해당 원자재가 불출된 배치가 표시되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6719,7 +6719,7 @@
   "finding_text_old_md5": "c98c46d99a6082c6aba6d9233030a90d",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been ah-eady distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6881,7 +6881,7 @@
   "finding_text_old_md5": "629b48094fdf15e49a97104645e20754",
   "expected_ko_md5": "eb37a4f869ea9f172a3e08a65b92b0a1",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been aheady distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6935,7 +6935,7 @@
   "finding_text_old_md5": "da8fd0e99fdeb98a0458b1d8375a4eb6",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7007,7 +7007,7 @@
   "finding_text_old_md5": "81cd120b0055d2562841259669c2a3e4",
   "expected_ko_md5": "2b2a2bb36ac7df18f35778d496cea903",
   "finding_text": "Written records are not always made of investigations into unexplained discrepancies and the failure ofa batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7079,7 +7079,7 @@
   "finding_text_old_md5": "a7d89def796bdbcf513fe4e3b1a10f40",
   "expected_ko_md5": "7e8eb75abdaa667c7643243b6179f1fb",
   "finding_text": "Examination and testing of samples is not done to assure that in-process materials confo1m to specifications.",
-  "finding_text_ko": "공정 중 물질이 규격을 준수하는지 확인하기 위해 샘플을 검사하고 테스트하는 것은 아니다.",
+  "finding_text_ko": "공정 중 물질이 규격에 적합한지 확인하기 위한 검체의 검사와 시험을 실시하지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7160,7 +7160,7 @@
   "finding_text_old_md5": "c98c46d99a6082c6aba6d9233030a90d",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been ah-eady distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7223,7 +7223,7 @@
   "finding_text_old_md5": "37a97a49796edb87d1fd172445993920",
   "expected_ko_md5": "9f4b10d2e145a875fd80af13bda33cfa",
   "finding_text": "For components removed from the original containers, the new container fails to be identified with component name or item code, weight or measure, and batch for which component was dispensed including product name, strength and lot number.",
-  "finding_text_ko": "원래 용기에서 제거된 구성품의 경우, 새 용기는 구성품 이름이나 품목 코드, 중량이나 치수, 제품 이름, 함량 및 로트 번호를 포함하여 구성품이 분배된 배치로 식별되지 않았다.",
+  "finding_text_ko": "원래 용기에서 꺼낸 원자재의 새 용기에 원자재명 또는 품목 코드, 중량 또는 계량, 그리고 제품명, 함량 및 로트 번호를 포함해 해당 원자재가 불출된 배치가 표시되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7277,7 +7277,7 @@
   "finding_text_old_md5": "5c6ce5e2910fc562c5a45310bb4c26ea",
   "expected_ko_md5": "7ba36c76ee84a97bcf0afe96533aba85",
   "finding_text": "Each batch of drug product purporting to be sterile and pyrogen-free is not laboratory tested to determine conformance to such requirements.",
-  "finding_text_ko": "무균이고 pyrogen이 없다고 주장하는 의약품의 각 배치는 그러한 요건에 대한 적합성을 결정하기 위한 시험실 시험을 거치지 않다.",
+  "finding_text_ko": "무균이고 pyrogen이 없다고 주장하는 의약품의 각 배치는 그러한 요건에 대한 적합성을 결정하기 위한 시험실 시험을 거치지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7412,7 +7412,7 @@
   "finding_text_old_md5": "4fd0a8d6cdc96968dd3b24c1cbc6597a",
   "expected_ko_md5": "f432e12cc9cfc19ca84099008254919d",
   "finding_text": "Written records of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications do not always include the conclusions and follow-up.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록에는 항상 결론과 후속조치가 포함되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록에는 결론과 후속조치가 항상 포함되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7502,7 +7502,7 @@
   "finding_text_old_md5": "da5d1fd353d136a600619cdb55940d81",
   "expected_ko_md5": "7078992dc1fad15ac8141d718d0a66fe",
   "finding_text": "The following discrepancies were noted during the review of the maintenance and calibration program: 1.",
-  "finding_text_ko": "1. 유지보수 및 교정 프로그램을 검토하는 동안 다음과 같은 불일치가 발견되었다.",
+  "finding_text_ko": "유지보수 및 교정 프로그램을 검토하는 동안 다음과 같은 불일치가 발견되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7592,7 +7592,7 @@
   "finding_text_old_md5": "b91efc3699f18bbd150d8e26daa0ce49",
   "expected_ko_md5": "867ea3def05ac002af4f9b1eee0459f1",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already disti-ibuted.",
-  "finding_text_ko": "설명할 수 없는 deviation/불일치와 배치의 이미 유통 여부에 관계없이 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를, 배치가 이미 유통되었는지 여부에 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7601,7 +7601,7 @@
   "finding_text_old_md5": "ed654affba954193d8f5f398fe5dee7c",
   "expected_ko_md5": "8cef5effe7ecdb02165dcfd79a7de6e6",
   "finding_text": "Written records are not always made of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격에 부합하지 못한 사항에 대한 조사 기록이 항상 작성되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격에 부합하지 못한 사항에 대한 조사 기록이 항상 작성되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7709,7 +7709,7 @@
   "finding_text_old_md5": "22690a36ffd1865562c70aa979314a5b",
   "expected_ko_md5": "87d0c9bfba2879b8c591d0b693b6227a",
   "finding_text": "There isalackofQuality oversight in‘the'review ofprocédures followed in thequality control testing of “4 drug substance and drug product.",
-  "finding_text_ko": "4가지 원료의약품 및 완제의약품의 품질 관리 시험에 따른 절차 검토에 품질 감독이 부족하다.",
+  "finding_text_ko": "원료의약품 및 완제의약품의 품질 관리 시험에 따른 절차 검토에 품질 감독이 부족하다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7943,7 +7943,7 @@
   "finding_text_old_md5": "5ae77101820c73f581a1646fca9aca39",
   "expected_ko_md5": "2b2a2bb36ac7df18f35778d496cea903",
   "finding_text": "Written records are not always made of investigation s into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7970,7 +7970,7 @@
   "finding_text_old_md5": "3087d3bf053987ce63f7b3fd3dbde0d5",
   "expected_ko_md5": "28c7c1b20e845122d416007b5c9124fa",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치를 철저히 검토하지 못했다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치를 철저히 검토하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8087,7 +8087,7 @@
   "finding_text_old_md5": "83a74035f36b6fe560068122a27ea2fd",
   "expected_ko_md5": "ccd7e3c8c091f0bc27c3c5b14816ac28",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any of its components to meet any of its specifications whether or not the batch has been ah-eady distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치 및 배치 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8123,7 +8123,7 @@
   "finding_text_old_md5": "74d038e97bad5f6d799b795c457a1dbc",
   "expected_ko_md5": "7ed967191c899626dcf0d2565bea5727",
   "finding_text": "All processing lines and major equipment used during the production of a batch of drug product is not properly identified at all times to indicate the phase of processing of the batch.",
-  "finding_text_ko": "의약품 배치 생산 중에 사용되는 모든 가공 라인과 주요 장비는 해당 배치의 가공 단계를 나타내기 위해 항상 적절하게 식별되지 않는다.",
+  "finding_text_ko": "의약품 배치 생산 중에 사용되는 모든 가공 라인과 주요 장비는 해당 배치의 가공 단계를 나타내기 위해 항상 적절하게 식별되어 있지는 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8438,7 +8438,7 @@
   "finding_text_old_md5": "780e850061a0afa0f8795851bead1691",
   "expected_ko_md5": "5de087c2ffa7c99f048d5ed02412a4b0",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure ofa batch or any ofits components to meet any ofits specifications whether or not the batch has been already distiibuted.",
-  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 deviation/불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 배포되었는지 여부에 관계없이 설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8456,7 +8456,7 @@
   "finding_text_old_md5": "619ae8ef05f7d8ff752ca1362f6f27fd",
   "expected_ko_md5": "44f5e1e2326a9f9c9cb593e30a22eca9",
   "finding_text": "Written records of investigations into the failure ofa batch or any of its components to meet specifications do not always include the conclusions and follow-up.",
-  "finding_text_ko": "배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록에는 항상 결론과 후속조치가 포함되지 않았다.",
+  "finding_text_ko": "배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록에는 결론과 후속조치가 항상 포함되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8510,7 +8510,7 @@
   "finding_text_old_md5": "ed654affba954193d8f5f398fe5dee7c",
   "expected_ko_md5": "2b2a2bb36ac7df18f35778d496cea903",
   "finding_text": "Written records are not always made of investigations into unexplained discrepancies and the failure of a batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8555,7 +8555,7 @@
   "finding_text_old_md5": "0dd29acef0cb89a98c8f1d33956c9783",
   "expected_ko_md5": "413348eff102036170b3a67f25f832e3",
   "finding_text": "Quality was not performing the following activities: 1.",
-  "finding_text_ko": "품질은 다음 활동을 수행하지 않았다. 1.",
+  "finding_text_ko": "품질부서는 다음 활동을 수행하지 않고 있었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8591,7 +8591,7 @@
   "finding_text_old_md5": "346069ea5bdb6cf489bd250760b2910d",
   "expected_ko_md5": "f054d1a0a598a3c69538c9880cfe9522",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been aheady distributed.",
-  "finding_text_ko": "설명할 수 없는 불일치와 배치의 사전 출하 여부에 관계없이 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를 철저히 검토하지 않았다.",
+  "finding_text_ko": "설명할 수 없는 불일치와 배치 또는 구성 요소가 규격을 충족하지 못하는 경우를, 배치가 이미 출하되었는지 여부에 관계없이 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8699,7 +8699,7 @@
   "finding_text_old_md5": "d21d98a1123f1b6c191987ec82a050dd",
   "expected_ko_md5": "d76a78fc2f45d8b1f77f5ec5076f40c5",
   "finding_text": "The firm does not have a thorough understanding ofthe requirements for submission of OMe ield Alerts.",
-  "finding_text_ko": "회사는 OMe 필드 경고 제출 요구 사항을 철저히 이해하지 못한다.",
+  "finding_text_ko": "회사는 Field Alert 제출 요건을 충분히 이해하지 못한다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8942,7 +8942,7 @@
   "finding_text_old_md5": "81cd120b0055d2562841259669c2a3e4",
   "expected_ko_md5": "2b2a2bb36ac7df18f35778d496cea903",
   "finding_text": "Written records are not always made of investigations into unexplained discrepancies and the failure ofa batch or any of its components to meet specifications.",
-  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지 않았다.",
+  "finding_text_ko": "설명되지 않은 불일치와 배치 또는 그 구성품이 규격을 충족하지 못한 사항에 대한 조사 기록이 항상 작성되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8987,7 +8987,7 @@
   "finding_text_old_md5": "20331d40fa4dcd93f7fbf1066ec8259d",
   "expected_ko_md5": "575f87e3b7c6f2b91da63a5203815a77",
   "finding_text": "All processing lines used during the production of a batcb ofdrug product is not properly identified at all times to indicate the phase ofprocessing ofthe batch..",
-  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 공정 라인은 해당 배치의 공정 단계를 표시하도록 항상 적절히 식별되지 않았다.",
+  "finding_text_ko": "의약품 배치 생산 중 사용되는 모든 공정 라인은 해당 배치의 공정 단계를 표시하도록 항상 적절히 식별되어 있지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8996,7 +8996,7 @@
   "finding_text_old_md5": "629b48094fdf15e49a97104645e20754",
   "expected_ko_md5": "eb37a4f869ea9f172a3e08a65b92b0a1",
   "finding_text": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been aheady distributed.",
-  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치를 철저히 검토하지 않았다.",
+  "finding_text_ko": "배치가 이미 출하되었는지 여부와 관계없이 설명되지 않은 불일치를 철저히 검토하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -9176,7 +9176,7 @@
   "finding_text_old_md5": "2ff56680858ebd2f88cc721b2fa580cd",
   "expected_ko_md5": "07aaab262fc97554232c0bfbc0011a64",
   "finding_text": "During the review of stability monitoring of APIs the following discrepancies were noted: 1.",
-  "finding_text_ko": "API의 안정성 모니터링을 검토하는 동안 다음과 같은 불일치가 발견되었다. 1.",
+  "finding_text_ko": "API의 안정성 모니터링을 검토하는 동안 다음과 같은 불일치가 발견되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -9248,7 +9248,7 @@
   "finding_text_old_md5": "9d83adbd39779c22e22a6c28a7a9b05e",
   "expected_ko_md5": "3ff871fab926191a3905dbdd13dece87",
   "finding_text": "Written records ofinvestigations into the failure of a batch or any of its components to meet specifications do not always include the conclusions and follow-up.",
-  "finding_text_ko": "배치 또는 그 구성품이 규격을 충족하지 못한 실패에 대한 조사 서면 기록에는 결론과 후속조치가 항상 포함되지 않았다.",
+  "finding_text_ko": "배치 또는 그 구성품이 규격을 충족하지 못한 실패에 대한 조사 서면 기록에는 결론과 후속조치가 항상 포함되지는 않았다.",
   "translation_method": "llm_assisted"
  },
  {

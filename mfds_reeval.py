@@ -8,7 +8,9 @@
 - stages 는 지난 단계까지 모두, label 은 단계 이름만. 지난 기한·다음 기한은 화면이 오늘 날짜로 정한다.
   단계가 하나인 공고는 due·due_label 로 준다. 다섯 공고 모두 단계마다 track 이 있고(164·527: 시험 종류, 491·494·526: 제출 자료)
   품목별 갈래는 공고에 없어 asks 'track' 으로 회원이 고른다(답 전에는 화면이 기한 하나를 고르지 않는다).
-- `python mfds_reeval.py seed` → migration 224 의 시드 블록(원문 자료와 시드가 갈리지 않게 시험이 대조한다).
+- `python mfds_reeval.py payload` → 224 mfds_member_signal_load 에 보내는 자료(JSON). 넣는 길은
+  mfds_permit_sync.py --mode signals --apply 하나이고, SQL 시험도 같은 자료를 같은 함수로 넣는다.
+  원료 규제(카보머)는 web/data/mfds_member_signal_ingredients.json 에 사람이 원문을 읽고 적는다.
 """
 from __future__ import annotations
 
@@ -20,6 +22,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 DATA = Path(__file__).resolve().parent / "web" / "data" / "mfds_reevaluation_notices.json"
+INGREDIENTS = DATA.parent / "mfds_member_signal_ingredients.json"
 _ENTP_STRIP_RE = re.compile(r"\(주\)|㈜|\(유\)|\(재\)|\(사\)|주식회사|유한회사|유한책임회사|\s+")
 _ISO_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 TARGET_ASK = {"id": "target", "label": "재평가 대상 여부", "label_en": "Re-evaluation target",
@@ -153,62 +156,48 @@ def item_fingerprint(notice: dict[str, Any]) -> str:
     return hashlib.sha256("\n".join(keys).encode("utf-8")).hexdigest()[:16]
 
 
-def _q(v: Any) -> str:
-    if v is None:
-        return "null"
-    if isinstance(v, bool):
-        return "true" if v else "false"
-    if isinstance(v, int):
-        return str(v)
-    return "'" + str(v).replace("'", "''") + "'"
+# 224 mfds_member_signal 의 칸(created_at 은 넣지 않는다 — 처음 들어온 때를 지킨다). 빠진 칸은 표의 기본값과 같게 채운다.
+SIGNAL_COLS = (
+    "id", "kind_code", "kind", "kind_en", "src", "src_en", "title", "title_en", "summary", "summary_en", "published",
+    "url", "ref", "due", "due_label", "due_label_en", "stages", "asks", "steps", "steps_for", "steps_for_en", "refs",
+    "match_by", "match_rule", "source_name", "fingerprint", "active")
+_COL_DEFAULTS: dict[str, Any] = {"summary": "", "ref": False, "stages": [], "asks": [], "steps": [], "refs": [],
+                                 "match_rule": {}, "active": True}
 
 
-def _j(v: Any) -> str:
-    return _q(json.dumps(v, ensure_ascii=False, separators=(",", ":"))) + "::jsonb"
+def _signal_row(d: dict[str, Any]) -> dict[str, Any]:
+    extra = set(d) - set(SIGNAL_COLS) - {"unlinked"}
+    if extra:
+        raise ValueError(f"표에 없는 칸: {sorted(extra)}")
+    return {c: (d[c] if d.get(c) is not None else _COL_DEFAULTS.get(c)) for c in SIGNAL_COLS}
 
 
-SEED_BEGIN = "-- >>> seed: python mfds_reeval.py seed (손으로 고치지 않는다)"
-SEED_END = "-- <<< seed"
+def load_ingredients(path: Path = INGREDIENTS) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-# 다시 넣을 때 바꾸는 칸. created_at 은 넣지 않는다(바뀌면 옛 시그널이 '새 시그널'로 나간다).
-_UPSERT_SET = ", ".join(f"{c} = excluded.{c}" for c in (
-    "kind_code", "kind", "kind_en", "src", "src_en", "title", "title_en", "summary", "published", "url", "due",
-    "due_label", "due_label_en", "stages", "asks", "match_by", "source_name", "fingerprint"))
-
-
-def seed_sql(doc: dict[str, Any]) -> str:
-    lines = [SEED_BEGIN]
+def payload(doc: dict[str, Any] | None = None, ingredients: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """224 mfds_member_signal_load 에 보내는 자료: [{signal:{칸}, targets:[{grp,no,item_seq,item_name,entp_name,entp_key,name_key}]}]."""
+    doc = doc if doc is not None else load()
+    ingredients = ingredients if ingredients is not None else load_ingredients()
+    out: list[dict[str, Any]] = []
     for n in doc["notices"]:
-        b = _base(n)
-        lines.append(
-            "insert into public.mfds_member_signal (id, kind_code, kind, kind_en, src, src_en, title, title_en, summary, "
-            "published, url, due, due_label, due_label_en, stages, asks, match_by, source_name, fingerprint) values ("
-            + ", ".join([_q(b["id"]), _q(b["kind_code"]), _q(b["kind"]), _q(b["kind_en"]), _q(b["src"]), _q(b["src_en"]),
-                         _q(b["title"]), _q(b["title_en"]), "''", _q(b["published"]) + "::date", _q(b["url"]),
-                         (_q(b["due"]) + "::date") if b.get("due") else "null", _q(b.get("due_label")),
-                         _q(b.get("due_label_en")), _j(b.get("stages", [])), _j(b.get("asks", [])),
-                         _q("seqs" if n["match"] == "item_seq" else "check_seqs"), _q("식약처 재평가 공고"),
-                         _q(item_fingerprint(n))])
-            + ") on conflict (id) do update set " + _UPSERT_SET + ";")
-        lines.append("delete from public.mfds_member_signal_target where signal_id = " + _q(b["id"]) + ";")
-        vals = []
-        for it in n["items"]:
-            vals.append("(" + ", ".join([_q(b["id"]), _q(it.get("group") or ""), _q(it["no"]), _q(it.get("item_seq")),
-                                         _q(it["item_name"]), _q(it.get("entp_name")),
-                                         _q(entp_key(it.get("entp_name")) if it.get("entp_name") else None),
-                                         _q(name_key(it["item_name"]))]) + ")")
-        lines.append("insert into public.mfds_member_signal_target "
-                     "(signal_id, grp, no, item_seq, item_name, entp_name, entp_key, name_key) values\n  "
-                     + ",\n  ".join(vals) + ";")
-    lines.append(SEED_END)
-    return "\n".join(lines)
+        b = dict(_base(n), match_by="seqs" if n["match"] == "item_seq" else "check_seqs",
+                 source_name="식약처 재평가 공고", fingerprint=item_fingerprint(n))
+        targets = [{"grp": it.get("group") or "", "no": it["no"], "item_seq": it.get("item_seq"),
+                    "item_name": it["item_name"], "entp_name": it.get("entp_name"),
+                    "entp_key": entp_key(it.get("entp_name")) if it.get("entp_name") else None,
+                    "name_key": name_key(it["item_name"])} for it in n["items"]]
+        out.append({"signal": _signal_row(b), "targets": targets})
+    for sig in ingredients["signals"]:
+        out.append({"signal": _signal_row(sig), "targets": []})
+    return out
 
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    if sys.argv[1:] == ["seed"]:
-        sys.stdout.write(seed_sql(load()) + "\n")
+    if sys.argv[1:] == ["payload"]:
+        sys.stdout.write(json.dumps(payload(), ensure_ascii=False) + "\n")
     else:
-        sys.exit("usage: python mfds_reeval.py seed")
+        sys.exit("usage: python mfds_reeval.py payload")

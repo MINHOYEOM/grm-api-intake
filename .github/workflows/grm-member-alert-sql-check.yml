@@ -9,6 +9,9 @@ on:
       - 'web/migrations/*_member_alert.sql'
       - 'web/migrations/rollback/*_member_alert_down.sql'
       - 'tests/sql/member_alert.sql'
+      - 'mfds_reeval.py'
+      - 'web/data/mfds_reevaluation_notices.json'
+      - 'web/data/mfds_member_signal_ingredients.json'
       - '.github/workflows/grm-member-alert-sql-check.yml'
 permissions:
   contents: read
@@ -20,6 +23,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Run the member alert migration in an isolated PostgreSQL database
         run: |
+          python3 -X utf8 mfds_reeval.py payload > tests/sql/_member_signals_payload.json
           sudo systemctl start postgresql
           sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_alert_test
           up=$(ls web/migrations/*_member_alert.sql)

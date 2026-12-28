@@ -45,6 +45,10 @@ begin
   raise exception 'was allowed: %', p_sql;
 end $$;
 
+-- 공고 자료는 224 의 넣기 함수로 넣는다. 파일은 워크플로가 mfds_reeval.py payload 로 쓴다.
+\set payload `cat tests/sql/_member_signals_payload.json`
+select public.t_is((public.mfds_member_signal_load(:'payload'::jsonb) ->> 'targets_changed')::int > 0, true, 'signals loaded');
+
 -- 품목은 527호 목록에 있는 번호(업체는 가상). 201602393 은 취하.
 select public.mfds_permit_upsert(jsonb_build_array(
   jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',

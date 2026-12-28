@@ -278,8 +278,8 @@
           b.disabled = !!now;
           add(list, el("li", null, el("div", null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
             c.former.length ? el("small", null, T("이전 이름 ", "Formerly "), ko("span", "", c.former.join(", "))) : null,
-            act ? el("small", { lang: EN ? "ko" : null }, sub) : el("small", null, T("허가 제품 없음", "No licensed products"))),
-            el("span", { "class": "mc-m" }, T("제품 " + N(act) + "개", cnt(act, "product"))), b));
+            act ? el("small", { lang: EN ? "ko" : null }, sub) : el("small", null, c.permits === false ? NOLIC : T("허가 제품 없음", "No licensed products"))),
+            el("span", { "class": "mc-m" }, c.permits === false ? [c.recalls ? T("회수 " + N(c.recalls) + "건", cnt(c.recalls, "recall")) : "", c.actions ? T("처분 " + N(c.actions) + "건", cnt(c.actions, "action")) : ""].filter(Boolean).join(", ") : T("제품 " + N(act) + "개", cnt(act, "product"))), b));
         });
       }).catch(function () {
         if (n !== seq || mine !== turn) return;
@@ -315,7 +315,8 @@
   }
   function search(id, label, input) { return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), base()); }
   // 받는 허가 자료의 범위. 검색 결과가 없을 때도 그대로 보인다.
-  function base() { return el("p", { "class": "mc-base" }, T("완제의약품 허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음", "Finished drug products only. Herbal medicines, quasi-drugs and APIs not included")); }
+  var NOLIC = T("완제의약품 허가 없음", "No finished drug product licences");
+  function base() { return el("p", { "class": "mc-base" }, T("제품은 완제의약품 허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음", "Products: finished drug product licences only. Herbal medicines, quasi-drugs and APIs not included")); }
   function facts(rows) {
     return el("dl", { "class": "mc-dl" }, rows.filter(function (r) { return r && r[1]; }).map(function (r) {
       return el("div", null, el("dt", null, r[0]), r[1].nodeType ? el("dd", null, r[1]) : ko("dd", "", r[1]));
@@ -369,6 +370,7 @@
       if (state.lost[k]) line(T(KIND[k] + " 시그널 " + N(state.lost[k]) + "건 확인하지 못함", KIND[k] + ": " + cnt(state.lost[k], "signal") + " not checked"));
     });
     if (only !== "sources") {
+      if (!g && state.held) line(T("아직 표시하지 않은 회수·처분 " + N(state.held) + "건", N(state.held) + (state.held === 1 ? " recall or action" : " recalls or actions") + " not shown yet"));
       if (state.products.length < state.total) line(T("전체 " + N(state.total) + "개 중 " + N(state.products.length) + "개만 불러옴", "Only " + N(state.products.length) + " of " + N(state.total) + " products loaded"));
       if (g && g.unlinked) line(T("제품을 특정하지 못한 공고 대상 " + N(g.unlinked) + "개", cnt(g.unlinked, "listed item") + " in the notice could not be matched to a product"));
       if (blank) line(T("첨가제 자료가 없는 제품 " + N(blank) + "개, 첨가제 시그널 확인하지 못함", cnt(blank, "product") + " with no excipient data: excipient signals not checked"),
@@ -380,7 +382,7 @@
   function head(nums, on) {
     var act = state.products.filter(function (p) { return p.status === "active"; }).length, t = T("허가 제품 " + N(act) + "개", cnt(act, "product") + " licensed in Korea");
     return [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)),
-      el("p", { "class": "mc-meta" }, on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
+      el("p", { "class": "mc-meta" }, !state.total ? null : on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
         !state.checked ? null : el("span", { "class": "mc-num" }, T("", "Checked ") + stamp(state.checked) + T(" 확인", "")),
         link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")), priv())), nums), gaps()];
   }
@@ -397,11 +399,10 @@
     // 확인하지 못한 갈래는 0 으로 세지 않는다 — 숫자를 빼고 '확인하지 못한 항목'에 적는다.
     var ok = state.covered, tiles = [[g.own.length, KIND.own], [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days"), ok.term], [g.regs.length, T("원료 규제", "Ingredient rules"), ok.regs],
       [g.cases.length, T("최근 " + SOON + "일 사례", "Cases, last " + SOON + " days"), ok.cases], [state.changes.length, T("허가 변경", "Licence changes"), true]];
-    var any = state.signals.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x) { return x[0] || x[2]; }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
+    var any = state.signals.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x) { return x[0] || x[2] && state.total; }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
     out.push(head(any && state.sources.length ? nums : null));
     drawMail(); out.push(lost);
-    if (!state.products.length) out.push(el("div", { "class": "mc-empty" }, el("p", null, T("식약처 허가 제품 없음", "No products licensed by MFDS")), base()));
-    if (!state.products.length && !any) { put(out.concat(bell)); return; }   // 허가 목록에서 찾지 못한 제품의 회수·처분은 제품이 없어도 보인다
+    if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()));   // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다
     function part(k, title, list, more) {
       if (!list.length && !more) return;
       var few = open[k] ? list : list.slice(0, 5), left = list.length - few.length, t = T(N(left) + "건 더 보기", N(left) + " more");
@@ -412,13 +413,13 @@
     part("term", term, g.term);
     part("regs", regs, g.regs);
     part("cases", KIND.cases, g.cases, g.older.length ? fold("older", T("이전 사례 보기", "Show earlier cases"), T(N(g.older.length) + "건, ", N(g.older.length) + ", ") + g.older[0].published, cards(g.older), "mc-wide") : null);
-    if (!any && state.sources.length) out.push(sec(!(ok.own && ok.term && ok.regs && ok.cases) ? T("확인한 자료에서 해당하는 시그널 없음", "No matching signals in the sources checked") : T("해당하는 시그널 없음", "No matching signals"),
-      el("ul", { "class": "mc-zero" }, [[own, ok.own], [term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]].map(function (x) { return el("li", null, x[0], x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
+    if (!any && state.sources.length) out.push(sec(state.held ? T("표시할 시그널 없음", "No signals to show") : !(ok.own && (!state.total || ok.term && ok.regs && ok.cases)) ? T("확인한 자료에서 해당하는 시그널 없음", "No matching signals in the sources checked") : T("해당하는 시그널 없음", "No matching signals"),
+      el("ul", { "class": "mc-zero" }, [[own, ok.own], [term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]].slice(0, state.total ? 4 : 1).map(function (x, i) { return el("li", null, x[0], !i && state.held ? el("span", { "class": "mc-m" }, T("아직 표시하지 않음 " + N(state.held) + "건", N(state.held) + " not shown yet")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
     if (state.changes.length) out.push(changes());
     if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));
     if (g.seen.length) out.push(fold("seen", [T("확인함 ", "Reviewed "), el("b", null, N(g.seen.length)), T("건", "")], "", cards(g.seen), "mc-seen"));
     out.push(el("p", { "class": "mc-say", "aria-hidden": "true" }, said), coverage());
-    if (!any) out.push(plain());
+    if (!any && state.products.length) out.push(plain());
     out.push(bell);
     put(out);
   }

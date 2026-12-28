@@ -127,8 +127,10 @@
     company("s2", "예시바이오(주)", "Yesi Bio Inc.", [{ no: "90011", name: "예시바이오(주)" }], bio),
     company("s3", "예시원료(주)", "Yesi Chemical", [{ no: "90021", name: "예시원료(주)" }], []),
     company("a1", "가상약품(주)", "Gasang Pharm", [{ no: "90031", name: "가상약품(주)" }], SHAPES.slice(0, 2), 342),
-    company("a2", "가상메디(주)", "Gasang Medi", [{ no: "90041", name: "가상메디(주)" }], SHAPES.slice(2), 312)
+    company("a2", "가상메디(주)", "Gasang Medi", [{ no: "90041", name: "가상메디(주)" }], SHAPES.slice(2), 312),
+    company("s4", "예시한방(주)", "", [{ no: "-", name: "예시한방(주)" }], [])
   ];
+  DB[5].info.permits = false; DB[5].info.recalls = 1; DB[5].info.actions = 2;   // 허가 자료에 없고 회수·처분만 받은 업체
   function find(id) { return DB.filter(function (c) { return c.info.id === id; })[0]; }
 
   var GRADES = ["934", "934P", "940", "941", "1342"].map(function (g) { return { v: g, ko: g, en: g, hit: true, swap: { "934P": "974P, 5984", "940": "980" }[g] }; })
@@ -218,7 +220,7 @@
       }).map(function (c) { return c.info; }));
     },
     getRegistration: function () {
-      var c = find(store().company || (mode === "none" ? "s2" : mode && mode !== "new" ? "s1" : ""));
+      var c = find(store().company || (mode === "none" ? "s2" : mode === "nolic" || mode === "held" ? "s4" : mode && mode !== "new" ? "s1" : ""));
       return reply(c ? { company: c.info, registered_at: store().at || "2026-12-28" } : null);
     },
     saveRegistration: function (id) { var s = store(); s.company = id; s.at = "2026-12-28"; put(s); return this.getRegistration(); },
@@ -237,6 +239,7 @@
       var own = {}; find(c.id).rows.forEach(function (r) { own[r.item_seq] = 1; });
       var mineOf = function (s) { var l = s.match.seqs || s.match.check_seqs; return s.reach ? c.id === "s1" : !l || l.some(function (n) { return own[n]; }); };
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
+      if (c.id === "s4") return reply({ sources: [{ name: "식약처 회수·행정처분", name_en: "MFDS recalls and actions", ok_at: at(3), kinds: ["own"], held: mode === "nolic" ? 1 : 2 }], items: mode === "held" ? [] : off().filter(function (s) { return s.id === "recall-off"; }) });
       return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: (mode === "five" ? five() : mode === "off" ? off() : SIGNALS).filter(mineOf) });
     },
     getAlerts: function () {

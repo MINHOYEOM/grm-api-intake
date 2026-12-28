@@ -4,13 +4,15 @@
 
    GRM_MEMBER_SOURCE 가 갖출 것 — 모두 Promise 를 돌려주고, 실패는 reject 한다.
      onSession(cb)                cb(null | {id, email}) — 로그인 상태가 바뀔 때마다
-     searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[]}]
+     searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions}]
+                                  permits 가 false 면 허가 자료에 없고 회수·처분만 받은 업체. 그때 recalls·actions 는 그 건수
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·term·regs·cases]}], items:[시그널]}
+     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·term·regs·cases], held}], items:[시그널]}
+                                  held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분 수. 0 과 가른다
                                   kinds = 그 자료로 확인하는 갈래. 없으면 재평가 공고만 term 으로 보고, 나머지 갈래는 확인하지 못한 것으로 보인다
      getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·done (예전 값 not_applicable 도 확인함으로 읽는다)
      getAlerts()                  {enabled, lang, last_ok, lost_since, lost_count, reason, lost:[{day, items:[{signal, kind, title, title_en}]}]}
@@ -349,6 +351,7 @@
         state.changes = changes(products, kstToday());
         state.covered = covered(state.sources);
         // 원문 주소가 없거나 제품·회사 어디에도 잇지 못한 시그널은 보이지 않는다. 말없이 버리지 않고 건수를 남기고, 그 갈래를 확인하지 못한 것으로 둔다.
+        state.held = state.sources.reduce(function (n, s) { return n + (s.held > 0 ? s.held : 0); }, 0);
         state.lost = {};
         state.raw = state.raw.filter(function (x) {
           var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted;

@@ -13,7 +13,7 @@
     "중요(major): 5건 — 세부는 실사 보고서에 기재",
     "당국 조치: 출하 배치 회수는 각국 당국이 결정, 생명 유지용 외 공급 중단 제안"
    ],
-   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C2). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
+   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C2). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 당국 정보에 따르면 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
    "checks": [
     "청정구역 문의 도장면에 대해 독성 위험평가를 했는가? (C1)",
     "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 넣는가? (C2)",
@@ -33,7 +33,7 @@
      "Major: five departures, detailed in the inspection report",
      "Agency action: recall decisions left to the NCAs; halting of non-vital supplies proposed"
     ],
-    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C2). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. The company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
+    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C2). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. According to the information, the company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
     "checks": [
      "Have you prepared a toxicological risk assessment for painted door surfaces in clean areas? (C1)",
      "Do rinse sample residue limit calculations include the rinsing liquid volume? (C2)",
@@ -137,7 +137,7 @@
     "위반 1: 에탄올·글리세린 등 원료를 직접 시험하지 않고 공급업체 시험성적서(COA)에 의존 (21 CFR 211.84(a))",
     "위반 2: 안정성 기준일탈 조사 미흡, 용수 시스템의 Ralstonia pickettii 반복 검출 미조사 (21 CFR 211.192)",
     "위반 3: 품질부서 책임 미이행 — 공정 밸리데이션·시험실 관리·안정성 프로그램 (21 CFR 211.22)",
-    "당국 조치: 15영업일 안에 서면 회신, CGMP 컨설턴트 고용 권고"
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신, CGMP 컨설턴트 고용 권고"
    ],
    "implication": "회사는 2026-07-13 회신에서 디에틸렌글리콜·에틸렌글리콜과 메탄올 시험을 외부 시험기관에 맡기겠다고 약속했다(위반 1). FDA는 이미 유통된 제품을 포함한 영향 범위와 위험을 다루지 않았다며 회신을 받아들이지 않았다(위반 1). FDA는 서한일로부터 30일 안에 고위험 원료 보관 검체의 디에틸렌글리콜·에틸렌글리콜 시험 결과를 내겠다는 약속을 요구했다(위반 1). 한 로트는 12개월 안정성 시점에서 기준일탈이 나왔고, 회사는 병에서 시료가 증발했다고 보고 새 시료 두 개로 재시험했다(위반 2). FDA는 최초 결과를 무효화할 과학적 근거가 부족했다고 판단했다(위반 2). 2024년 7월부터 2026년 5월까지 Ralstonia pickettii가 반복 검출됐고 미생물 조치 한도도 여러 번 넘었다(위반 2). 회사는 기준일탈 조사 절차 개정을 회신했으나 FDA는 반복 오염의 위험과 재발 방지 조치가 빠졌다고 판단했다(위반 2). FDA는 품질부서가 권한·자원·감독을 갖췄음을 회신이 보여 주지 못했다고 판단했다(위반 3).",
    "checks": [
@@ -153,7 +153,7 @@
      "Violation 1: components including ethanol and glycerin not tested; reliance on supplier certificates of analysis (21 CFR 211.84(a))",
      "Violation 2: inadequate stability OOS investigations; recurring Ralstonia pickettii in the water system not investigated (21 CFR 211.192)",
      "Violation 3: quality unit responsibilities not fulfilled — process validation, laboratory controls, stability program (21 CFR 211.22)",
-     "Agency action: written response within 15 business days; CGMP consultant recommended"
+     "Agency action: written response within 15 business days of receipt; CGMP consultant recommended"
     ],
     "implication": "In its July 13, 2026 response the firm committed to using a third-party contract laboratory for DEG/EG and methanol testing (Violation 1). FDA found the response inadequate because it did not address the scope and impact on products already distributed (Violation 1). FDA asked for a commitment to provide DEG and EG results from retains of all high-risk component lots no later than 30 calendar days from the letter (Violation 1). One lot failed at the 12-month stability interval; the firm attributed the OOS result to evaporation of the sample and retested two new samples (Violation 2). FDA found insufficient scientific justification to invalidate the initial result (Violation 2). From July 2024 through May 2026 Ralstonia pickettii was recovered repeatedly and the action limit was exceeded in several incidents (Violation 2). The firm described an updated OOS procedure, but FDA found the recurring contamination risk and corrective actions unaddressed (Violation 2). FDA found the response did not show the quality unit has the authority, resources and oversight needed (Violation 3).",
     "checks": [
@@ -207,7 +207,7 @@
     "수입 의약품 첨부 문서에 변질·오염 의약품의 교환 대상과 방법이 적혀 있는가?"
    ],
    "en": {
-    "title_issue": "Exchange notice missing; returns not tested",
+    "title_issue": "Exchange notice missing; return tests inadequate",
     "hook_line": "Package insert lacked exchange notice; 15-day sales and 3-month import suspension",
     "summary": "MFDS suspended an importer's sales operations for the product for 15 days and import operations for 3 months. The package insert lacked the exchange notice for expired or spoiled products, and returned goods were not thoroughly tested.",
     "key_facts": [
@@ -373,7 +373,7 @@
     "충전 누락이 나온 포장 라인의 다른 제조번호도 확인하는가?"
    ],
    "en": {
-    "title_issue": "Recall for missing tablets in blister packaging",
+    "title_issue": "Recall for missing fill in blister packaging",
     "hook_line": "Fimasartan combination tablet recalled for missing fill in blister packaging (voluntary)",
     "summary": "A fimasartan potassium, atorvastatin and ezetimibe combination tablet product was recalled for missing fill during PTP blister packaging (voluntary recall).",
     "key_facts": [

@@ -1,9 +1,1208 @@
 {
-  "status": "보류",
-  "round": 1,
-  "published": false,
-  "reason": "10:00 시한까지 delta.C·delta.T 미완 — 합치기 불가 (delta.C 는 델타-2+ 가 draft 만 만들고 save-delta --apply 사람 승인 대기, 점유 stale). 샤드 A·B·deep A·B 는 완료.",
-  "code_gate": {"ran": false, "exit": null, "message": "merge_parts 실행 전 보류"},
-  "cards": [],
-  "counts": {"cards": 0, "pass": 0, "reject": 0, "fails_total": 0, "notes_total": 0}
+ "status": "본문 통과",
+ "round": 2,
+ "published": false,
+ "code_gate": {
+  "ran": true,
+  "exit": 0,
+  "message": "조립·영문·렌더·원문 대조·승인 글 통과"
+ },
+ "cards": [
+  {
+   "web_card_id": "189945",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[3]",
+     "evidence": "'vital treatment' 를 앞면은 '생명 유지용', 심층은 '필수 치료용' 으로 옮겼다."
+    },
+    {
+     "item": "출처 표현",
+     "slot": "implication",
+     "evidence": "'당국 정보에 따르면' — 원문·영문은 'According to the information' 으로 누구의 정보인지 적지 않는다. 당국 문서의 문장이라 반려하지 않는다. 심층은 '확인된 정보에 따르면'."
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 반영하지 않음",
+     "source": "For rinse sample MACO calculations, the volume of the rinsing liquid was not taken into consideration"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "제대로 닫히지 않는 패스박스 문",
+     "source": "Especially the door of pass box LPL2/CAP/SPB/002 could not close properly"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "중요(major): 5건",
+     "source": "five major departures from GMP identified"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "생명 유지용 외 공급 중단 제안",
+     "source": "The NCPHP proposes halting of supplies, except those for vital treatment"
+    },
+    {
+     "slot": "implication",
+     "claim": "교차오염 위험도 확인됐다",
+     "source": "risk of crosscontamination was also identified"
+    },
+    {
+     "slot": "deep.ncr_ko.nature_ko",
+     "claim": "세척실 GF05는 환기가 부족했고",
+     "source": "Wash room GF05 lacked ventilation"
+    },
+    {
+     "slot": "deep.ncr_ko.action_ko",
+     "claim": "Terazosin 1/2/5/10 mg 정제",
+     "source": "Terazosin 1/2/5/10 mg tablets"
+    },
+    {
+     "slot": "implication",
+     "claim": "당국 정보에 따르면 회사는 아직 EU 시장에 제품을 판매하지 않았다",
+     "source": "According to the information the company has not marketed any products in the EU market yet"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-197442",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "균종 표기",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "원문 OCR 'Aspergillus fumiRatus'(= fumigatus)를 'Aspergillus 속' 으로 옮겨 종 이름이 빠졌다. OCR 이 깨진 값이라 반려하지 않는다."
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "같은 fungus 를 앞면 '곰팡이', 관찰 번역 '진균' 으로, objectionable 을 '허용할 수 없는' 과 '유해' 로 썼다."
+    },
+    {
+     "item": "기한 기산점",
+     "slot": "deep.required_remediation.deadline",
+     "evidence": "'15영업일 안에' 가 언제부터인지 없다. 483 심층 지시문의 고정 문장이라 반려하지 않는다."
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "곰팡이가 환경 모니터링에서 검출됐으나 위험평가·조사 없음",
+     "source": "no risk assessment or investigations were"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "그 백 로트로 만든 제품 배치까지 넓히지 않음",
+     "source": "the investigation did not extend to the approximately"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "합산 불량률 조치 한도 하나로만 관리",
+     "source": "major and minor defects are grouped together under a single combined reject rate action limit"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "충전 중 품질 점검의 판정 기준이 없음",
+     "source": "does not include acceptance criteria for in-process Quality checks performed during filling operations"
+    },
+    {
+     "slot": "implication",
+     "claim": "계산 손실을 분자에 더한 수율 공식",
+     "source": "calculated losses"
+    },
+    {
+     "slot": "implication",
+     "claim": "일탈을 열지 않았다(관찰 1)",
+     "source": "deviation was initiated for either batch"
+    },
+    {
+     "slot": "deep.key_violations[2].risk",
+     "claim": "MFG-PC004(B)-024-26",
+     "source": "Beyond Use Date: 24NOV26"
+    },
+    {
+     "slot": "deep.key_violations[0].observation",
+     "claim": "ISO 5 후드 표면에서 Micrococcus luteus 1 CFU",
+     "source": "Organism Recovered: Micrococcus luteus"
+    },
+    {
+     "slot": "deep.inspectional_significance",
+     "claim": "8일 동안 진행되었다",
+     "source": "11/10/2026 (Tue), l 1/ 13/2026(Fri) (8 Days)"
+    },
+    {
+     "slot": "deep.key_violations[1].observation",
+     "claim": "곰팡이가 환경 모니터링 표면 시료에서 회수되었으나",
+     "source": "fungus was recovered from environmental monitoring surface samples of the following locations"
+    },
+    {
+     "slot": "deep.key_violations[0].risk",
+     "claim": "오염원에서 작업자가 배제되지 않았다",
+     "source": "to rule out the operator as the source"
+    }
+   ]
+  },
+  {
+   "web_card_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "제천 137 Bio Valley-Ro 공장의 모든 의약품이 대상",
+     "source": "137 Bio Valley-Ro, Jecheon"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "다른 공장(100 Bio-Valley-Ro)이 2026-04-03 등재",
+     "source": "2026-04-03"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "501(a)(2)(B)",
+     "source": "within the meaning of Section 501(a)(2)(B)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "Form 483 2026-11-12 게시",
+     "source": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "web_card_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "평택 공장의 모든 의약품이 대상",
+     "source": "All Drugs and Drug Products"
+    },
+    {
+     "slot": "summary",
+     "claim": "2026년 12월 17일",
+     "source": "2026-12-17"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "경고서한 2023-08-08 게시",
+     "source": "2023-08-08"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "501(a)(2)(B)",
+     "source": "within the meaning of Section 501(a)(2)(B)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "137530cbc9e1",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "글리세린을 디에틸렌글리콜 시험 없이 공급업체 시험성적서로 사용함",
+     "source": "you relied on the supplier’s COA for these results without appropriate testing for DEG/EG"
+    },
+    {
+     "slot": "summary",
+     "claim": "애틀랜타의 일반의약품 제조소",
+     "source": "71 University Ave S.W., Atlanta"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "Ralstonia pickettii 반복 검출 미조사",
+     "source": "investigate the root cause of the recurring contamination"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "서한 수령 후 15영업일 안에 서면 회신",
+     "source": "within fifteen (15) business days of receipt of this letter"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사는 2026-07-13 회신에서",
+     "source": "We reviewed your July 13, 2026, response to our Form FDA 483"
+    },
+    {
+     "slot": "implication",
+     "claim": "서한일로부터 30일 안에",
+     "source": "no later than 30 calendar days from the date of this letter"
+    },
+    {
+     "slot": "implication",
+     "claim": "새 시료 두 개로 재시험했다",
+     "source": "evaporation of the sample from the bottle and performed retesting on two new samples"
+    },
+    {
+     "slot": "deep.required_remediation.deadline",
+     "claim": "서한 수령 후 15영업일 이내 서면 회신",
+     "source": "Send your written response to CDER-OC-OMQ-Communications@fda.hhs.gov within fifteen (15) business days"
+    },
+    {
+     "slot": "deep.required_remediation.items[9]",
+     "claim": "최근 3년간",
+     "source": "for the last three years from the initial date of inspection"
+    },
+    {
+     "slot": "deep.administrative_risks",
+     "claim": "수출증명서 발급을 보류할 수 있다",
+     "source": "cause FDA to withhold issuance of Export Certificates"
+    },
+    {
+     "slot": "deep.key_violations[5].description",
+     "claim": "21 CFR 211.160(a)",
+     "source": "Use of adequate laboratory control mechanisms"
+    },
+    {
+     "slot": "en.key_facts[3]",
+     "claim": "written response within 15 business days of receipt",
+     "source": "fifteen (15) business days of receipt of this letter"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83135",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 사실 반복",
+     "slot": "implication",
+     "evidence": "첫 문장 '감염 위험을 회수 이유로 들었다' 는 요약·핵심 사실과 같다."
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "윤활 점안액 15·30 mL, 감염 위험으로 Type I 회수",
+     "source": "TheraTears Lubricant Eye Drops recalled due to risk of infection"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "DIN 02248854",
+     "source": "(15 and 30 mL), DIN 02248854"
+    },
+    {
+     "slot": "implication",
+     "claim": "눈 통증·분비물·발열·얼굴 통증이나 압박감",
+     "source": "such as eye pain, discharge, fever, or facial pain or pressure"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "약국에 반납해 폐기",
+     "source": "Return it to your local pharmacy for proper disposal"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026009236",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "사실 칸 머리말 누락",
+     "slot": "key_facts",
+     "evidence": "행정처분 카드에 '근거:' 줄이 없다(brief_card_lint FRAME-FACTS). 근거 조항은 심층에 있다."
+    },
+    {
+     "item": "업체 표기",
+     "slot": "en.summary",
+     "evidence": "국문은 업체명을 적었고 영문은 'an importer' 로 적었다."
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "판매 15일·수입 3개월 정지",
+     "source": "해당 품목 판매업무정지 15일(2026. 12. 24. ~ 2027. 1. 7.)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "수입업무정지 3개월(2026-12-24~2027-03-23)",
+     "source": "수입업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "시험검사·검정을 철저히 하지 않음",
+     "source": "필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "returned goods were not thoroughly tested",
+     "source": "반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "개별기준 제25호 가목",
+     "source": "Ⅱ. 개별기준 제25호 가목"
+    },
+    {
+     "slot": "deep.administrative_risks",
+     "claim": "공개종료일자는 2027-06-23",
+     "source": "공개종료일자: 20270623"
+    },
+    {
+     "slot": "en.title_issue",
+     "claim": "return tests inadequate",
+     "source": "시험검사 또는 검정을 철저히 하지 않은"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1QAVyxNrk5_",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "업체 표기",
+     "slot": "en.summary",
+     "evidence": "국문은 (주)셀비온을 적었고 영문은 'a sterile injectable manufacturing site' 로 적었다."
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "질소 가스 분배시스템 적격성평가 미흡, 이행계획서 타당",
+     "source": "질소 가스 분배시스템의 적격성 평가 미흡사항 이행계획서 타당"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "데이터 완전성(백업, 표준시계, 권한) 미흡",
+     "source": "자동화장치 등 데이터 완전성(백업, 표준시계, 권한)의 미흡사항 보완완료"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "작업복 최대 세탁 횟수·멸균 주기",
+     "source": "작업복 최대 세탁 횟수 및 멸균 주기를 포함한 적격성 평가를 실시할 것"
+    },
+    {
+     "slot": "implication",
+     "claim": "동결건조주사제와 주사제",
+     "source": "무균-일반제제-주사제(동결건조주사제, 주사제)"
+    },
+    {
+     "slot": "implication",
+     "claim": "타당성이 인정되면 GMP 적합판정서를 발급한다",
+     "source": "이행계획 확인 후 타당성이 인정되는 경우"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-14b93266512a",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "월드유백피, 관능(성상) 부적합으로 회수명령(강제)",
+     "source": "관능 (성상) 부적합"
+    },
+    {
+     "slot": "summary",
+     "claim": "회수명령, 강제",
+     "source": "회수명령 (강제)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-1dd3ec06e60a",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "포장 제조번호·사용기한 미기재로 회수",
+     "source": "외부 포장 기재사항 일부 미기재(제조번호 및 사용기한)"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "키와어린이농축가글액(세틸피리디늄염화물) 외 1품목",
+     "source": "1.키와어린이농축가글액(세틸피리디늄염화물) 외 1품목"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "회수명령(강제)",
+     "source": "회수명령 (강제)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-221c5aede11d",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "품질부적합(성상)으로 회수명령(강제)",
+     "source": "품질부적합(성상)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "회수명령(강제)",
+     "source": "회수명령 (강제)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-7d01cbdd39c1",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "품질부적합(형상)으로 회수명령(강제)",
+     "source": "품질부적합(형상)"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "클린앤영화이트소프트황사방역마스크(KF94)(대형)",
+     "source": "클린앤영화이트소프트황사방역마스크(KF94)(대형)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-8600e40bae25",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "포장 중 충전 불량(누락)으로 영업자 회수",
+     "source": "PTP포장 중 충전 불량(누락)에 따른 영업자 회수"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "카나브젯정30/20/10밀리그램",
+     "source": "카나브젯정30/20/10밀리그램(피마사르탄칼륨,아토르바스타틴,에제티미브)"
+    },
+    {
+     "slot": "en.title_issue",
+     "claim": "missing fill in blister packaging",
+     "source": "PTP포장 중 충전 불량(누락)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-c45366f311f2",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "나눔곡기생 외 1품목",
+     "source": "나눔곡기생 외 1품목"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "관능(성상) 부적합",
+     "source": "관능(성상) 부적합"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "회수명령(강제)",
+     "source": "회수명령 (강제)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-cc2de001d346",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "인장강도 및 점착력 품질부적합",
+     "source": "품질부적합(인장강도 및 점착력)"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "맘스덤네오드레싱(멸균반창고(1회용))",
+     "source": "맘스덤네오드레싱(멸균반창고(1회용))"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0202-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "니트로사민 불순물이 허용 섭취 한도 초과",
+     "source": "above the FDA acceptable intake limit"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "2 mg 제품 21,744병",
+     "source": "21,744 bottles"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "2026-11-19 착수",
+     "source": "2026-11-19"
+    },
+    {
+     "slot": "implication",
+     "claim": "미국 전역에 유통됐다",
+     "source": "Nationwide within the U.S.A."
+    }
+   ]
+  },
+  {
+   "web_card_id": "4b7c5f80a5e0",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "GMP Auditor Association의 2026년 5~8월 활동 소식",
+     "source": "GMP Auditor Association Developments May through August 2026"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "GMP Auditor Association developments",
+     "source": "gmp-auditor-association-developments-may-through-august-2026"
+    }
+   ]
+  },
+  {
+   "web_card_id": "73246849f97f",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "Visual Inspection Group의 2026년 5~8월 활동 소식",
+     "source": "Visual Inspection Group Developments [May through August 2026]"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "Visual Inspection Group developments",
+     "source": "visual-inspection-group-developments-may-through-august-2026"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83161",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "라벨에 로트 번호·사용기한이 빠졌을 수 있음",
+     "source": "Affected lot may be missing the lot number and expiry date on the label"
+    },
+    {
+     "slot": "summary",
+     "claim": "톨나프테이트 1% w/w",
+     "source": "Tolnaftate 1% w/w"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "Type III",
+     "source": "등급(Recall class): Type III"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "라벨 로트 번호·사용기한 표시 문제",
+     "source": "missing the lot number and expiry date on the label"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83180",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "세균 오염으로 Type II 회수",
+     "source": "One lot recalled due to bacterial contamination"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "천연 건강제품",
+     "source": "Health products - Natural health products"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "약국에 반납해 폐기",
+     "source": "Return it to your local pharmacy for proper disposal"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83182",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "제목 반복",
+     "slot": "hook_line",
+     "evidence": "제목 '적절한 시험 없이 출하 회수'와 내용이 겹친다(문체)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "해당 로트를 적절한 시험 없이 출하한 사유로 회수됐다",
+     "source": "Affected lot was released to market without adequate testing"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "질소 가스 로트, 적절한 시험 없이 출하돼 Type III 회수",
+     "source": "등급(Recall class): Type III"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "Nitrogen NF(질소 99 %, 가스)",
+     "source": "유효성분/함량: Nitrogen 99 %"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0008-15223",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」",
+     "source": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시"
+    },
+    {
+     "slot": "summary",
+     "claim": "일부개정을 고시했다(제2026-92호)",
+     "source": "(제2026-92호,2026.12.22.)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0010-15328",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차를 공개했다",
+     "source": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차"
+    },
+    {
+     "slot": "summary",
+     "claim": "기업 등의 규제지원에 관한 특별법",
+     "source": "바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법"
+    },
+    {
+     "slot": "implication",
+     "claim": "적합인증 갱신신청서",
+     "source": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 갱신신청서"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0011-16053",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+     "source": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "AI 디지털의료기기 품질관리 사례집",
+     "source": "디지털의료기기 품질관리 기술지원 사례집"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0011-16059",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "en.title_issue",
+     "evidence": "영문 제목은 'voluntary recalls', 영문 요약은 'carried out by business operators'. 용어사전 영업자 회수 = 'Recall by the Business Operator (Korea)', 행정기관 명령 없이 스스로 착수하는 회수라 뜻은 어긋나지 않는다. 제안: 'Guideline on quasi-drug recalls by operators'"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "title_issue",
+     "claim": "의약외품 영업자 회수 가이드라인",
+     "source": "의약외품 영업자 회수 가이드라인"
+    },
+    {
+     "slot": "summary",
+     "claim": "의약외품 영업자 회수 가이드라인을 공개했다",
+     "source": "의약외품 영업자 회수"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1QAbRjHVJCk",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "카드 틀",
+     "slot": "hook_line",
+     "evidence": "다른 실사 5장과 달리 한 줄·시사점이 없다. 원문 실사자 칸에는 서울청 의약품안전관리과·경인청 의료제품안전과가 있다(선택 칸이라 막지 않음)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "덴마크",
+     "source": "국가: 덴마크\n구분: 사후"
+    },
+    {
+     "slot": "summary",
+     "claim": "제조방법은 비무균 일반제제 발효 원료다",
+     "source": "비무균-일반제제-발효 원료"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "지적(보완)사항(Deficiencies) 없음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1QAbRjHVKla",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 상세도",
+     "slot": "en.implication",
+     "evidence": "한국어는 지방청 소속 과까지 적고 영문은 지방청 이름만 적었다. 담당 기관은 같다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "인도",
+     "source": "국가: 인도\n구분: 사후"
+    },
+    {
+     "slot": "summary",
+     "claim": "비무균 일반제제 합성 원료",
+     "source": "비무균-일반제제-합성 원료"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "지적(보완)사항(Deficiencies) 없음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "식약처 의약품관리과·서울청 현지실사, 지적(보완)사항 없음",
+     "source": "식품의약품안전처\n의약품관리과\n서울지방식품의약품안전청\n의약품안전관리과"
+    },
+    {
+     "slot": "implication",
+     "claim": "서울지방식품의약품안전청 의약품안전관리과가 맡았다",
+     "source": "서울지방식품의약품안전청\n의약품안전관리과"
+    },
+    {
+     "slot": "implication",
+     "claim": "약사법 제69조의5에 따라",
+     "source": "「약사법」 제69조의5 및 「의약품 등의 안전에 관한 규칙」 제87조의3"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1QAbRjHVMF_",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 상세도",
+     "slot": "en.implication",
+     "evidence": "한국어는 지방청 소속 과까지 적고 영문은 지방청 이름만 적었다. 담당 기관은 같다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "대만",
+     "source": "국가: 대만\n구분: 사후"
+    },
+    {
+     "slot": "summary",
+     "claim": "비무균 일반제제 합성 원료",
+     "source": "비무균-일반제제-합성 원료"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "지적(보완)사항(Deficiencies) 없음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "경인청·대구청 현지실사, 지적(보완)사항 없음",
+     "source": "경인지방식품의약품안전청\n의료제품실사과\n대구지방식품의약품안전청\n의료제품안전과"
+    },
+    {
+     "slot": "implication",
+     "claim": "경인지방식품의약품안전청 의료제품실사과",
+     "source": "경인지방식품의약품안전청\n의료제품실사과"
+    },
+    {
+     "slot": "implication",
+     "claim": "약사법 제69조의5에 따라",
+     "source": "「약사법」 제69조의5 및 「의약품 등의 안전에 관한 규칙」 제87조의3"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1QAbRjHVO26",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "프랑스",
+     "source": "국가: 프랑스\n구분: 사후"
+    },
+    {
+     "slot": "summary",
+     "claim": "무균 일반제제 주사제 완제",
+     "source": "무균-일반제제-주사제 완제"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "지적(보완)사항(Deficiencies) 없음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "서울·경인·대전청 현지실사, 지적(보완)사항 없음",
+     "source": "경인지방식품의약품안전청\n의료제품안전과\n대전지방식품의약품안전청\n의료제품안전과"
+    },
+    {
+     "slot": "implication",
+     "claim": "서울·경인·대전지방식품의약품안전청이 맡았다",
+     "source": "서울지방식품의약품안전청\n의약품안전관리과\n경인지방식품의약품안전청"
+    },
+    {
+     "slot": "implication",
+     "claim": "약사법 제69조의5에 따라",
+     "source": "「약사법」 제69조의5 및 「의약품 등의 안전에 관한 규칙」 제87조의3"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1QAbRjHVP2e",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 상세도",
+     "slot": "en.implication",
+     "evidence": "한국어는 지방청 소속 과까지 적고 영문은 지방청 이름만 적었다. 담당 기관은 같다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "인도",
+     "source": "국가: 인도\n구분: 사후"
+    },
+    {
+     "slot": "summary",
+     "claim": "비무균 일반제제 합성 원료",
+     "source": "비무균-일반제제-합성 원료"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "지적(보완)사항(Deficiencies) 없음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "식약처 의약품관리과·대전청 현지실사, 지적(보완)사항 없음",
+     "source": "식품의약품안전처\n의약품관리과\n대전지방식품의약품안전청"
+    },
+    {
+     "slot": "implication",
+     "claim": "대전지방식품의약품안전청 의료제품안전과가 맡았다",
+     "source": "대전지방식품의약품안전청\n의료제품안전과"
+    },
+    {
+     "slot": "implication",
+     "claim": "약사법 제69조의5에 따라",
+     "source": "「약사법」 제69조의5 및 「의약품 등의 안전에 관한 규칙」 제87조의3"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1QAbRjHVQyK",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 상세도",
+     "slot": "en.implication",
+     "evidence": "한국어는 지방청 소속 과까지 적고 영문은 지방청 이름만 적었다. 담당 기관은 같다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "독일",
+     "source": "국가: 독일\n구분: 사후"
+    },
+    {
+     "slot": "summary",
+     "claim": "무균 일반제제 경피흡수제 완제",
+     "source": "무균-일반제제-경피흡수제 완제"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "지적(보완)사항(Deficiencies) 없음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "경인청 의료제품안전과 현지실사, 지적(보완)사항 없음",
+     "source": "경인지방식품의약품안전청\n의료제품안전과"
+    },
+    {
+     "slot": "implication",
+     "claim": "경인지방식품의약품안전청 의료제품안전과가 맡았다",
+     "source": "❍ 실사 방식: 현지실사"
+    },
+    {
+     "slot": "implication",
+     "claim": "약사법 제69조의5에 따라",
+     "source": "「약사법」 제69조의5 및 「의약품 등의 안전에 관한 규칙」 제87조의3"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0198-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "복막투석액 백 인쇄 부위 미세 천공 누출 의심 불만, Class II",
+     "source": "potential leaks from small perforations in the print area on the primary bag"
+    },
+    {
+     "slot": "summary",
+     "claim": "무균성 보증 결여로 회수됐다(Class II)",
+     "source": "Lack of Assurance of Sterility"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "2,000 mL·2,500 mL 단회용 백",
+     "source": "2,500 mL Single dose bag"
+    },
+    {
+     "slot": "implication",
+     "claim": "미국 전역에 유통됐다",
+     "source": "Nationwide in the USA."
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "Complaints of potential leaks from small perforations",
+     "source": "complaints have been received related to potential leaks"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0201-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "콜타르 2% 보습 연고가 CGMP 규정 사유로 회수, Class II",
+     "source": "Extra Strength with Coal Tar 2%"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "CGMP 규정(cGMP regulations)",
+     "source": "cGMP regulations"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "119 g 1품목",
+     "source": "Net Wt 4.2 OZ (119 g)"
+    },
+    {
+     "slot": "implication",
+     "claim": "미국 전역에 유통됐다",
+     "source": "USA Nationwide"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0204-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "안정성 자료가 유효기간을 뒷받침 못 함",
+     "source": "Stability Data Does Not Support Expiry"
+    },
+    {
+     "slot": "summary",
+     "claim": "리도카인 5% 항문용 크림(30 g)",
+     "source": "Lidocaine 5% Anorectal Cream, Net Wt. 30 grams"
+    },
+    {
+     "slot": "implication",
+     "claim": "미국 전역에 유통됐다",
+     "source": "USA Nationwide"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0205-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "이부프로펜 800 mg 정 표면 알루미늄 입자 오염, Class II",
+     "source": "aluminum particulate contamination localized on the surface of the tablets"
+    },
+    {
+     "slot": "summary",
+     "claim": "이부프로펜 800 mg 정(500정 병)",
+     "source": "Ibuprofen Tablets, USP 800 mg, 500-count bottle"
+    },
+    {
+     "slot": "implication",
+     "claim": "미국 전역에 유통됐다",
+     "source": "Nationwide in the USA"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0206-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "표현",
+     "slot": "en.hook_line",
+     "evidence": "'21 other products'에는 다른 포장의 세팔렉신도 들어 있다. 22품목 수는 병합 목록 22건과 맞다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "세팔렉신 캡슐 등 CGMP 이탈로 일괄 회수, Class II",
+     "source": "CGMP Deviations"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "세팔렉신 500 mg 캡슐 외 21품목",
+     "source": "Distributed by: Bryant Ranch, Burbank CA 91504. 외 21품목"
+    },
+    {
+     "slot": "implication",
+     "claim": "미국 전역에 유통됐다",
+     "source": "US Nationwide"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0011-16061",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "근거 확인",
+     "slot": "implication",
+     "evidence": "법적 효력 없음·Q9 운송 책임·Q10 수탁자 시설 확인·Q12 수출국 제조원은 desk.json search_findings 의 문항 요지와 맞다"
+    },
+    {
+     "item": "목적어 빠짐",
+     "slot": "implication",
+     "evidence": "'수출국 제조원의 수행 여부'는 무엇의 수행인지 드러나지 않는다(영문도 같다). desk 기록에도 목적어가 없어 PDF Q12 확인 뒤에만 보탠다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "첨단재생바이오법 인체세포등 관리업 분야의 자주 묻는 질의응답집",
+     "source": "첨단재생바이오법 자주묻는 질의응답집(인체세포등 관리업 분야)"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "인체세포등 관리업 분야",
+     "source": "인체세포등 관리업 분야"
+    }
+   ]
+  },
+  {
+   "web_card_id": "0adb7bef2c82",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "근거 확인",
+     "slot": "implication",
+     "evidence": "적용 대상·단기 치료 제품 한도·즉시 통보는 desk.json search_findings(정책 PDF 3.2 등)와 맞다. 시행일·기한은 카드에 없고 desk 도 본문에 없다고 적었다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "원료의약품·완제의약품 니트로사민 오염 정책 개정판 게시",
+     "source": "An updated nitrosamines contamination policy for Active Pharmaceutical Ingredients (APIs) and Finished Pharmaceutical Products (FPPs)"
+    },
+    {
+     "slot": "summary",
+     "claim": "WHO 의약품 사전적격성평가팀이",
+     "source": "published by the WHO Prequalification Team - Medicines"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "cards": 38,
+  "pass": 38,
+  "reject": 0,
+  "fails_total": 0,
+  "notes_total": 20
+ }
 }

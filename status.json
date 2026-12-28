@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T10:31:13Z",
+ "generated_at": "2026-12-28T10:48:05Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52274376195,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T10:18:35Z",
-    "updatedAt": "2026-12-28T10:27:29Z",
-    "headBranch": "claude/glossary-ich-copyright-1228",
-    "displayTitle": "용어사전: ICH 출처에 © ICH 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52274376195"
-   },
-   {
-    "databaseId": 52274180757,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 52277060036,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-28T10:17:20Z",
-    "updatedAt": "2026-12-28T10:30:21Z",
+    "createdAt": "2026-12-28T10:35:24Z",
+    "updatedAt": "2026-12-28T10:43:51Z",
     "headBranch": "main",
-    "displayTitle": "quiz(weekly): 202653 문항 4개 (브리프 2 + 개념 2) (#2788)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52274180757"
+    "displayTitle": "fix(web): 상세 분석 머리 건수를 원문 지적 건수로 — 설명 칸 수를 세지 않는다 (#2813)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52277060036"
    },
    {
-    "databaseId": 52272622836,
+    "databaseId": 52277014755,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T10:35:08Z",
+    "updatedAt": "2026-12-28T10:35:08Z",
+    "headBranch": "claude/search-firm-1228",
+    "displayTitle": "통합 검색: 업체 이름을 어떻게 치든 그 업체가 나오게",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52277014755"
+   },
+   {
+    "databaseId": 52276926374,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T10:34:36Z",
+    "updatedAt": "2026-12-28T10:34:36Z",
+    "headBranch": "claude/brief-4weeks-fix-1228",
+    "displayTitle": "정정: 2026-11-30~12-21호 카드 19장을 원문에 맞춤",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52276926374"
+   },
+   {
+    "databaseId": 52276926084,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T10:07:55Z",
-    "updatedAt": "2026-12-28T10:18:41Z",
-    "headBranch": "claude/same-site-1228",
-    "displayTitle": "같은 공장의 식약처 실사·부적합·수입경보를 업체 이력에 잇기 (219·220 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52272622836"
+    "createdAt": "2026-12-28T10:34:36Z",
+    "updatedAt": "2026-12-28T10:45:31Z",
+    "headBranch": "claude/member-items-draft",
+    "displayTitle": "회원의 회사·제품·원료·메모 표 초안 (221, 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52276926084"
    },
    {
-    "databaseId": 52272609065,
+    "databaseId": 52276917385,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-28T10:07:50Z",
-    "updatedAt": "2026-12-28T10:13:28Z",
-    "headBranch": "claude/deep-count-1228",
-    "displayTitle": "브리프 상세 분석 머리 건수를 원문 지적 건수로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52272609065"
-   },
-   {
-    "databaseId": 52270729105,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T09:56:08Z",
-    "updatedAt": "2026-12-28T10:04:14Z",
-    "headBranch": "claude/brief-1228-hungary-fix",
-    "displayTitle": "정정: 2026-12-28호 카드 8장(헝가리·TheraTears·적합인증 절차 등) + 재발 방지",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52270729105"
+    "createdAt": "2026-12-28T10:34:32Z",
+    "updatedAt": "2026-12-28T10:43:37Z",
+    "headBranch": "claude/mfds-permit-store-1228",
+    "displayTitle": "식약처 허가 자료 저장층(migration 222)·받기 도구·매일 받기 워크플로(기본 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52276917385"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52277111805,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T10:35:43Z",
+    "updatedAt": "2026-12-28T10:46:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52277111805"
+   },
+   {
     "databaseId": 52276247929,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52266369013"
-   },
-   {
-    "databaseId": 52266112960,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T09:27:34Z",
-    "updatedAt": "2026-12-28T09:37:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52266112960"
    }
   ],
   "grm-findings-translate-apply.yml": [

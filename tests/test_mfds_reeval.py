@@ -387,5 +387,54 @@ class SurveyWatch(unittest.TestCase):
         self.assertEqual(res["_report"]["watch_not_active"], [seqs[1]])
 
 
+class _SigStore:
+    """224 mfds_member_signal_load 흉내: 받은 자료로 표를 세어 돌려준다."""
+
+    def __init__(self, fail=None, drift=None):
+        self.calls, self.fail, self.drift = [], fail, drift or {}
+
+    def rpc(self, fn, body):
+        self.calls.append(fn)
+        if self.fail:
+            raise RuntimeError(self.fail)
+        sig = [{"id": e["signal"]["id"], "rows": len(e["targets"]) - self.drift.get(e["signal"]["id"], 0),
+                "fingerprint": e["signal"]["fingerprint"], "computed": e["signal"]["fingerprint"]}
+               for e in body["p_signals"]]
+        return {"targets_changed": 0, "targets_same": len(sig), "signals": sig}
+
+
+class SignalsMode(unittest.TestCase):
+    def test_preview_needs_no_store_and_prints_ids_and_counts_only(self):
+        res = ps.run_signals(None)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["rows"], 455)
+        self.assertTrue(res["line"].startswith("미리보기 시그널 6 · "))
+        self.assertIn("16397=155", res["line"])
+        self.assertNotIn("제약", json.dumps(res, ensure_ascii=False))    # 업체·제품 이름은 싣지 않는다
+
+    def test_apply_compares_readback_in_one_line(self):
+        st = _SigStore()
+        res = ps.run_signals(st)
+        self.assertEqual(st.calls, ["mfds_member_signal_load"])
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["line"].count("\n"), 0)
+        self.assertTrue(res["line"].startswith("일치 6/6 · "))
+        self.assertIn("대상 바뀜 0 같음 6", res["line"])
+
+    def test_readback_mismatch_fails(self):
+        res = ps.run_signals(_SigStore(drift={"mfds-notice:ntc0004:16397": 1}))
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["mismatch"], ["16397"])
+        self.assertIn("불일치 5/6", res["line"])
+
+    def test_refusal_from_db_is_a_stop_not_a_success(self):
+        res = ps.run_signals(_SigStore(fail="mfds_member_signal_load HTTP 400: 대상 줄이 준다"))
+        self.assertFalse(res["ok"])
+        self.assertTrue(res["line"].startswith("멈춤(바꾼 것 없음)"))
+
+    def test_cli_preview_exit_zero(self):
+        self.assertEqual(ps.main(["--mode", "signals"]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

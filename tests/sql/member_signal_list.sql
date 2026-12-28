@@ -26,6 +26,17 @@ begin
   return r;
 end $$;
 
+-- 공고 자료는 운영과 같은 길로 넣는다: 정본 JSON → mfds_reeval.payload()(워크플로가 이 파일로 쓴다) → mfds_member_signal_load.
+\set payload `cat tests/sql/_member_signals_payload.json`
+create table pg_temp.payload as select :'payload'::jsonb as p;
+do $$
+declare r jsonb := public.mfds_member_signal_load((select p from pg_temp.payload));
+begin
+  if (r->>'targets_changed')::int <> 5 or (r->>'targets_same')::int <> 1 then raise exception '첫 넣기: %', r - 'signals'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'signals') x
+              where x->>'fingerprint' is distinct from x->>'computed') then raise exception '넣은 뒤 지문이 다르다'; end if;
+end $$;
+
 insert into auth.users values ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
 -- 221 규칙: label not null(1~300자), product 는 mark 'added'|'hidden' 필수, company 는 mark null, 회사 키 '업체 키|번호'
 insert into public.member_item (user_id, kind, item_key, label, mark) values
@@ -202,10 +213,10 @@ do $$ begin
   if has_table_privilege('anon', 'public.mfds_permit_item', 'select') then raise exception '허가 표가 열려 있다'; end if;
 end $$;
 
--- 시드 수: 공고 5 + 카보머 1, 대상 품목 455
+-- 넣은 수: 공고 5 + 카보머 1, 대상 품목 455
 do $$ begin
-  if (select count(*) from public.mfds_member_signal) <> 6 then raise exception '시그널 시드 수'; end if;
-  if (select count(*) from public.mfds_member_signal_target) <> 455 then raise exception '대상 품목 시드 수: %', (select count(*) from public.mfds_member_signal_target); end if;
+  if (select count(*) from public.mfds_member_signal) <> 6 then raise exception '넣은 시그널 수'; end if;
+  if (select count(*) from public.mfds_member_signal_target) <> 455 then raise exception '넣은 대상 품목 수: %', (select count(*) from public.mfds_member_signal_target); end if;
 end $$;
 
 -- 222 변경 번호: 같은 변경을 다른 날 다시 받아도 한 줄
@@ -222,18 +233,70 @@ do $$ begin
     raise exception 'change_key: %', (select change_key from public.mfds_permit_item_change); end if;
 end $$;
 
--- 되돌리기 → 다시 적용
+-- 다시 넣기: 같은 자료면 대상은 그대로, created_at 도 그대로(migration 을 다시 돌려도 자료는 남는다)
 create temp table _ca as select id, created_at from public.mfds_member_signal;
 select pg_sleep(0.01);
 \ir ../../web/migrations/224_member_signal_list.sql
-do $$ begin
+do $$
+declare r jsonb := public.mfds_member_signal_load((select p from pg_temp.payload));
+begin
+  if (r->>'targets_changed')::int <> 0 or (r->>'targets_same')::int <> 6 then raise exception '다시 넣기가 같지 않다: %', r - 'signals'; end if;
   if exists (select 1 from _ca c join public.mfds_member_signal s using (id) where s.created_at <> c.created_at) then
-    raise exception '시드를 다시 넣었더니 created_at 이 바뀌었다'; end if;
+    raise exception '다시 넣었더니 created_at 이 바뀌었다'; end if;
   if (select count(*) from public.mfds_member_signal_target) <> 455 then raise exception '다시 넣었더니 대상이 겹쳤다'; end if;
 end $$;
+
+-- 멈춤: 대상 줄이 줄거나, 정본에 없는 시그널이 표에 있거나, 지문이 안 맞으면 아무것도 바꾸지 않는다
+do $$
+declare
+  p jsonb := (select p from pg_temp.payload);
+  cut jsonb;
+  bad text[] := '{}';
+begin
+  -- 527 대상 한 줄 빼기
+  select jsonb_agg(case when e->'signal'->>'id' = 'mfds-notice:ntc0004:16397'
+                        then jsonb_set(e, '{targets}', (e->'targets') - 0) else e end) into cut
+    from jsonb_array_elements(p) e;
+  begin perform public.mfds_member_signal_load(cut); bad := bad || 'shrink';
+  exception when others then if sqlerrm not like '%대상 줄이 준다%' then raise; end if; end;
+  -- 카보머 빼기
+  select jsonb_agg(e) into cut from jsonb_array_elements(p) e where e->'signal'->>'id' <> 'usp-carbomer-omission';
+  begin perform public.mfds_member_signal_load(cut); bad := bad || 'missing';
+  exception when others then if sqlerrm not like '%정본에 없는 시그널%' then raise; end if; end;
+  -- 지문만 바꾸기(줄 수 같음): 넣은 뒤 다시 센 지문과 달라 멈춘다
+  select jsonb_agg(case when e->'signal'->>'id' = 'mfds-notice:ntc0004:16395'
+                        then jsonb_set(e, '{signal,fingerprint}', '"0000000000000000"') else e end) into cut
+    from jsonb_array_elements(p) e;
+  begin perform public.mfds_member_signal_load(cut); bad := bad || 'fingerprint';
+  exception when others then if sqlerrm not like '%지문이 정본과 다르다%' then raise; end if; end;
+  -- 같은 id 두 번
+  begin perform public.mfds_member_signal_load(p || jsonb_build_array(p->0)); bad := bad || 'dup';
+  exception when others then if sqlerrm not like '%같은 id%' then raise; end if; end;
+  if cardinality(bad) > 0 then raise exception '멈추지 않았다: %', bad; end if;
+  if (select count(*) from public.mfds_member_signal_target) <> 455 then raise exception '멈춘 뒤 대상 수가 바뀌었다'; end if;
+  if (select fingerprint from public.mfds_member_signal where id = 'mfds-notice:ntc0004:16395') = '0000000000000000' then
+    raise exception '멈춘 넣기의 지문이 남았다'; end if;
+end $$;
+
+-- 넣기·세기 함수는 서버 열쇠만
+do $$ begin
+  if has_function_privilege('authenticated', 'public.mfds_member_signal_load(jsonb)', 'execute') then raise exception '넣기 함수가 회원에게 열려 있다'; end if;
+  if has_function_privilege('anon', 'public.mfds_member_signal_load(jsonb)', 'execute') then raise exception '넣기 함수 anon'; end if;
+  if has_function_privilege('authenticated', 'public.mfds_member_signal_counts()', 'execute') then raise exception '세기 함수가 회원에게 열려 있다'; end if;
+  if not has_function_privilege('service_role', 'public.mfds_member_signal_load(jsonb)', 'execute') then raise exception '서버 열쇠로 못 넣는다'; end if;
+end $$;
+
+-- 되돌리기 → 다시 적용 → 다시 넣기
 \ir ../../web/migrations/rollback/224_member_signal_list_down.sql
 do $$ begin
   if to_regclass('public.mfds_member_signal') is not null then raise exception '되돌리기 뒤 표가 남았다'; end if;
+  if to_regprocedure('public.mfds_member_signal_load(jsonb)') is not null then raise exception '되돌리기 뒤 넣기 함수가 남았다'; end if;
 end $$;
 \ir ../../web/migrations/224_member_signal_list.sql
+do $$
+declare r jsonb := public.mfds_member_signal_load((select p from pg_temp.payload));
+begin
+  if (select count(*) from public.mfds_member_signal) <> 6 or (select count(*) from public.mfds_member_signal_target) <> 455 then
+    raise exception '되돌린 뒤 다시 넣기 수'; end if;
+end $$;
 select 'ok';

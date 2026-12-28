@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "web"))
 
 import clause_text_page  # noqa: E402
 from watchlist_notify_service import (  # noqa: E402
-    DISCLOSURE_EN, DISCLOSURE_KO, _WRAP, _headers, _request_with_retry, mask_email,
+    DISCLOSURE_EN, DISCLOSURE_KO, _WRAP, _headers, _request_with_retry,
 )
 
 PUBLISHED_WINDOW_DAYS = 21
@@ -318,7 +318,7 @@ def run(cfg: Config, *, send: bool, today: "date | None" = None,
             if mail is None:
                 continue
             if not send:
-                row.setdefault("would_send", []).append(mask_email(r.email))
+                row["would_send"] = row.get("would_send", 0) + 1
                 continue
             if budget <= 0:
                 report["errors"].append("send_cap_reached")

@@ -465,6 +465,9 @@ FR_FIELDS = (
     "abstract", "agencies", "document_number", "excerpts", "html_url", "pdf_url",
     "public_inspection_pdf_url", "publication_date", "title", "type",
     "comments_close_on",
+    # [2026-12-28] 시행일 — 기본 칸에 없어 저장된 연방관보 462건 전부 비어 있었다(effective_on 0/462).
+    # effective_on 은 API 가 준 날짜 그대로, dates 는 원문 DATES 단락 문장 그대로 raw 에 남긴다(해석·추정 없음).
+    "effective_on", "dates",
 )
 OPENFDA_LIMIT = 100  # no-key 한도, key 있어도 안전치
 OPENFDA_MAX_TOTAL = 200  # 안전 상한 (의약품 리콜 주간 통상 < 50)

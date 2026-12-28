@@ -60,6 +60,13 @@ class IngredientMatchTest(unittest.TestCase):
     def test_heptahydrate_is_not_respelled(self) -> None:
         self.assertEqual(gim.name_key("황산아연칠수화물"), "황산아연칠수화물")
 
+    def test_acid_then_alcohol_is_an_ester_not_a_salt(self) -> None:
+        # 뒤집으면 '글리콜'만 남아 다른 산의 글리콜 에스테르와 묶였다
+        for name in ("살리실산글리콜", "스테아르산글리콜", "살리실산에틸렌글리콜"):
+            self.assertEqual(gim.base_key(name), name)
+        self.assertEqual(kind("살리실산글리콜", "스테아르산글리콜"), gim.MATCH_NONE)
+        self.assertEqual(gim.base_key("말레산클로르페니라민"), "클로르페니라민")   # 염은 그대로 뒤집는다
+
     def test_excipient_salts_stay_apart(self) -> None:
         self.assertEqual(kind("스테아르산마그네슘", "스테아르산칼슘", gim.ROLE_EXCIPIENT), gim.MATCH_NONE)
         self.assertEqual(kind("유당", "유당수화물", gim.ROLE_EXCIPIENT), gim.MATCH_FORM)

@@ -136,6 +136,16 @@ as $$
       from l join public.raw_signals g on g.raw_signal_id = l.source_ref left join d on d.source_ref = l.source_ref
      where l.kind <> 'fda_import_alert'
   ),
+  -- 식약처 결과서 표가 다음 쪽으로 넘어가면 저장된 지적이 실제보다 적다. 표를 읽었고(extracted) 결과서에 적힌
+  -- 총 건수('중요 2건, 기타 11건'), 그게 없으면 줄마다 적힌 조치 결과 수와 같을 때만 건수를 준다. 아니면 비운다.
+  k as (
+    select r.source_ref, r.fei, r.kind <> 'mfds_gmp_inspection' or (
+             coalesce(r.j ->> 'gmp_deficiency_table_status', '') = 'extracted'
+             and r.cnt = coalesce(
+               (select sum(z[2]::int) from regexp_matches(coalesce(r.j ->> 'attachment_text', ''), '(중대|중요|경미|기타)\s*[:：]?\s*([0-9]{1,3})\s*건', 'g') z),
+               regexp_count(coalesce(r.j ->> 'attachment_text', ''), '보완\s*완료|타당성\s*인정'))) as sure
+      from r where r.cnt > 0
+  ),
   o as (
     select r.fei, r.source_ref, coalesce(nullif(r.j ->> 'inspection_end', ''), nullif(r.j ->> 'inspection_end_date', ''), r.published_date) as at,
            jsonb_build_object(
@@ -153,8 +163,8 @@ as $$
                  and coalesce(r.j ->> 'attachment_text', '') ~ '적합' end,
              'pdf', case when r.j ->> 'download_url' like 'https://nedrug.mfds.go.kr/%' then r.j ->> 'download_url' end,
              'doc', case when r.cnt > 0 then jsonb_build_object('raw_signal_id', r.source_ref, 'published_date', r.published_on,
-                                                                'source', r.source, 'obs_cnt', r.cnt, 'public_obs_cnt', r.cnt) end) as v
-      from r where r.kind = 'mfds_gmp_inspection' or r.cnt > 0
+                                                                'source', r.source, 'obs_cnt', case when k.sure then r.cnt end, 'public_obs_cnt', r.cnt) end) as v
+      from r left join k on k.source_ref = r.source_ref and k.fei = r.fei where r.kind = 'mfds_gmp_inspection' or r.cnt > 0
     union all
     select l.fei, l.source_ref, coalesce(a.firm_published::text, a.first_seen::text),
            jsonb_build_object(

@@ -657,7 +657,8 @@
     var countText = _t("지적 {n}건", { n: fmtNum(obsCnt) }) +
       // 병기 괄호 앞에 공백 하나 — 영어에서 "5 findings(3 available)" 처럼 붙어버리는 것을 막는다.
       (partiallyPublic ? " " + _t("(국문 열람 가능 {n}건)", { n: fmtNum(doc.public_obs_cnt) }) : "");
-    main.appendChild(el("span", "fp-doc-count", countText));
+    // [219] obs_cnt 가 null 이면 결과서 표를 다 읽었는지 확인하지 못한 문서다 — 모자란 건수를 적지 않는다.
+    if (doc.obs_cnt !== null) main.appendChild(el("span", "fp-doc-count", countText));
 
     var detail = document.createElement("div");
     detail.className = "fp-doc-detail";
@@ -784,6 +785,9 @@
     siteRecords().forEach(function (x) {
       var where = site[x.fei] || { name: x.name || "" };
       var have = byRef[x.source_ref];
+      if (x.doc && x.doc.obs_cnt === null && docById[x.source_ref]) {
+        docById[x.source_ref] = Object.assign({}, docById[x.source_ref], { obs_cnt: null });
+      }
       if (have) {
         if (!have.e.fei && x.only_site) {
           have.e = Object.assign({}, have.e, { fei: x.fei, site: where });
@@ -1096,7 +1100,7 @@
       var gn = Number((gdoc && gdoc.public_obs_cnt) || 0)
         || String(gall).split(/\n+/).filter(function (x) { return x.trim(); }).length;
       if (gt) b.appendChild(el("p", "fh-kr-r c2", gt));
-      if (gt && gn > 1) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
+      if (gt && gn > 1 && !(gdoc && gdoc.obs_cnt === null)) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
     }
     if (it.kr !== "recall") {
       var doc = ctx.docById[(it.e && it.e.ref) || ""] || (it.e && it.e.doc);

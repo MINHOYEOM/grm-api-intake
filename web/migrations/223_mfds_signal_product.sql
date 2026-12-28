@@ -55,6 +55,10 @@ create table if not exists public.mfds_ingredient_key (
   updated_at    timestamptz not null default now()
 );
 create index if not exists mfds_ingredient_key_base_idx on public.mfds_ingredient_key (base_key);
+create index if not exists mfds_ingredient_key_name_idx on public.mfds_ingredient_key (name_key);
+-- 222 에는 main_codes 색인만 있다. 이름만 온 주성분은 드물어 그 줄만 담는다.
+create index if not exists mfds_permit_item_main_uncoded_gin on public.mfds_permit_item using gin (main_uncoded)
+  where main_uncoded <> '{}';
 
 alter table public.mfds_signal_scope enable row level security;
 alter table public.mfds_signal_product enable row level security;
@@ -121,37 +125,58 @@ stable
 set search_path = public
 set statement_timeout = '5s'
 as $$
-  with targets as (
-    select distinct p.item_seq from public.mfds_signal_product p where p.item_seq is not null
-  ), ingr as (
-    -- 코드가 붙은 성분과, 코드 없이 이름만 온 성분(222 main_uncoded). 이름만 온 것도 이름 전체가 같아야 같은 성분이다.
-    select i.item_seq, c.code, coalesce(k.name_key, c.code) as name_key, coalesce(k.base_key, c.code) as base_key,
-           coalesce(d.name_raw, c.code) as shown
+  -- 허가 표(4만여 줄)를 통째로 훑지 않는다: 내 성분에서 출발해 색인으로 그 성분의 제품만 읽는다.
+  -- 두 칸 조건을 or 로 묶으면 색인을 못 타므로 union 으로 나눈다. lateral 의 offset 0·limit 1 은 줄마다 색인을 타게 한다.
+  with mine as (
+    select c.code, coalesce(k.name_key, c.code) as name_key, coalesce(k.base_key, c.code) as base_key
       from public.mfds_permit_item i
       cross join lateral unnest(i.main_codes) as c(code)
       left join public.mfds_ingredient_key k on k.m_code = c.code
-      left join public.mfds_ingredient_code d on d.m_code = c.code
-     where i.item_seq = p_item_seq or i.item_seq in (select t.item_seq from targets t)
+     where i.item_seq = p_item_seq
     union
-    select i.item_seq, null, u.name,
-           coalesce((select min(k.base_key) from public.mfds_ingredient_key k where k.name_key = u.name), u.name), u.name
+    -- 코드 없이 이름만 온 성분(222 main_uncoded). 이름 전체가 같아야 같은 성분이다.
+    select null, u.name,
+           coalesce((select min(k.base_key) from public.mfds_ingredient_key k where k.name_key = u.name), u.name)
       from public.mfds_permit_item i
       cross join lateral unnest(i.main_uncoded) as u(name)
-     where i.item_seq = p_item_seq or i.item_seq in (select t.item_seq from targets t)
-  ), mine as (
-    select g.code, g.name_key, g.base_key from ingr g where g.item_seq = p_item_seq
+     where i.item_seq = p_item_seq
   ), mine_n as (
     select count(distinct base_key) as n from mine
-  ), usage as (
+  ), bases as (
     select b.base_key,
-           (select count(*) from public.mfds_permit_item i
-             where i.main_codes && (array(select k.m_code from public.mfds_ingredient_key k where k.base_key = b.base_key)
-                                    || array(select m.code from mine m where m.base_key = b.base_key and m.code is not null))
-                or i.main_uncoded && (array(select k.name_key from public.mfds_ingredient_key k where k.base_key = b.base_key)
-                                      || array(select m.name_key from mine m where m.base_key = b.base_key))) as n
+           array(select k.m_code from public.mfds_ingredient_key k where k.base_key = b.base_key)
+             || array(select m.code from mine m where m.base_key = b.base_key and m.code is not null) as codes,
+           array(select k.name_key from public.mfds_ingredient_key k where k.base_key = b.base_key)
+             || array(select m.name_key from mine m where m.base_key = b.base_key) || b.base_key as names
       from (select distinct base_key from mine) b
+  ), users as (
+    select b.base_key, x.item_seq from bases b
+      cross join lateral (select i.item_seq from public.mfds_permit_item i
+                           where i.main_codes && b.codes offset 0) x
+    union
+    select b.base_key, x.item_seq from bases b
+      cross join lateral (select i.item_seq from public.mfds_permit_item i
+                           where i.main_uncoded <> '{}' and i.main_uncoded && b.names offset 0) x
+  ), usage as (
+    select base_key, count(*) as n from users group by base_key
+  ), targets as (
+    select t.item_seq, x.item_name, x.entp_name, x.main_codes, x.main_uncoded
+      from (select distinct u.item_seq from users u
+             where exists (select 1 from public.mfds_signal_product p where p.item_seq = u.item_seq)) t
+      cross join lateral (select i.item_name, i.entp_name, i.main_codes, i.main_uncoded
+                            from public.mfds_permit_item i where i.item_seq = t.item_seq limit 1) x
   ), theirs as (
-    select g.* from ingr g join targets t on t.item_seq = g.item_seq
+    select t.item_seq, c.code, coalesce(k.name_key, c.code) as name_key, coalesce(k.base_key, c.code) as base_key,
+           coalesce(d.name_raw, c.code) as shown
+      from targets t
+      cross join lateral unnest(t.main_codes) as c(code)
+      left join public.mfds_ingredient_key k on k.m_code = c.code
+      left join public.mfds_ingredient_code d on d.m_code = c.code
+    union
+    select t.item_seq, null, u.name,
+           coalesce((select min(k.base_key) from public.mfds_ingredient_key k where k.name_key = u.name), u.name), u.name
+      from targets t
+      cross join lateral unnest(t.main_uncoded) as u(name)
   ), theirs_n as (
     select h.item_seq, count(distinct h.base_key) as n from theirs h group by h.item_seq
   ), hit as (
@@ -171,7 +196,7 @@ as $$
     from scored s
     cross join mine_n
     join theirs_n tn on tn.item_seq = s.item_seq
-    join public.mfds_permit_item i on i.item_seq = s.item_seq
+    join targets i on i.item_seq = s.item_seq
     join public.mfds_signal_product p on p.item_seq = s.item_seq
    order by (s.item_seq = p_item_seq) desc, (s.n = mine_n.n and s.n = tn.n) desc, s.same_form desc,
             s.rarest, p.raw_signal_id, s.item_seq;

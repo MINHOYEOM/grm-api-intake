@@ -10,7 +10,7 @@
     "kind_en": "Equivalence re-evaluation",
     "src": "식약처 공고 제2026-164호",
     "src_en": "MFDS Notice 2026-164",
-    "title": "2026년도 의약품동등성 재평가 변경공고",
+    "title": "2026년도 의약품동등성 재평가 실시 변경 공고",
     "title_en": "2026 drug equivalence re-evaluation (amended notice)",
     "summary": "",
     "summary_en": null,
@@ -157,7 +157,7 @@
     "kind_en": "Equivalence re-evaluation",
     "src": "식약처 공고 제2026-164호",
     "src_en": "MFDS Notice 2026-164",
-    "title": "2026년도 의약품동등성 재평가 변경공고",
+    "title": "2026년도 의약품동등성 재평가 실시 변경 공고",
     "title_en": "2026 drug equivalence re-evaluation (amended notice)",
     "summary": "",
     "summary_en": null,
@@ -304,7 +304,7 @@
     "kind_en": "Equivalence re-evaluation",
     "src": "식약처 공고 제2026-164호",
     "src_en": "MFDS Notice 2026-164",
-    "title": "2026년도 의약품동등성 재평가 변경공고",
+    "title": "2026년도 의약품동등성 재평가 실시 변경 공고",
     "title_en": "2026 drug equivalence re-evaluation (amended notice)",
     "summary": "",
     "summary_en": null,
@@ -447,7 +447,7 @@
     "kind_en": "Equivalence re-evaluation",
     "src": "식약처 공고 제2026-164호",
     "src_en": "MFDS Notice 2026-164",
-    "title": "2026년도 의약품동등성 재평가 변경공고",
+    "title": "2026년도 의약품동등성 재평가 실시 변경 공고",
     "title_en": "2026 drug equivalence re-evaluation (amended notice)",
     "summary": "",
     "summary_en": null,
@@ -590,7 +590,7 @@
     "kind_en": "Equivalence re-evaluation",
     "src": "식약처 공고 제2026-164호",
     "src_en": "MFDS Notice 2026-164",
-    "title": "2026년도 의약품동등성 재평가 변경공고",
+    "title": "2026년도 의약품동등성 재평가 실시 변경 공고",
     "title_en": "2026 drug equivalence re-evaluation (amended notice)",
     "summary": "",
     "summary_en": null,
@@ -1172,15 +1172,15 @@
      {
       "key": "data",
       "due": "2027-01-13",
-      "label": "신청서·임상시험성적 자료",
-      "label_en": "Application with clinical data",
+      "label": "신청서·임상시험성적 자료(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+      "label_en": "Application with clinical data (immunocyanin: also application data or a data submission plan)",
       "track": "data"
      },
      {
       "key": "plan",
       "due": "2027-01-13",
-      "label": "신청서·임상시험계획서 또는 자료제출계획서",
-      "label_en": "Application with clinical trial plan or data submission plan",
+      "label": "신청서·임상시험계획서(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+      "label_en": "Application with clinical trial plan (immunocyanin: also application data or a data submission plan)",
       "track": "plan"
      },
      {
@@ -1193,7 +1193,6 @@
       "due_text_en": "Deadline set when the plan review result is notified"
      }
     ],
-    "unlinked": 1,
     "asks": [
      {
       "id": "target",
@@ -1265,8 +1264,8 @@
       "stages": [
        {
         "key": "data",
-        "label": "신청서·임상시험성적 자료",
-        "label_en": "Application with clinical data",
+        "label": "신청서·임상시험성적 자료(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+        "label_en": "Application with clinical data (immunocyanin: also application data or a data submission plan)",
         "due": "2027-01-13",
         "passed": false
        }
@@ -1279,8 +1278,8 @@
       "stages": [
        {
         "key": "plan",
-        "label": "신청서·임상시험계획서 또는 자료제출계획서",
-        "label_en": "Application with clinical trial plan or data submission plan",
+        "label": "신청서·임상시험계획서(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+        "label_en": "Application with clinical trial plan (immunocyanin: also application data or a data submission plan)",
         "due": "2027-01-13",
         "passed": false
        },
@@ -1318,15 +1317,15 @@
      {
       "key": "data",
       "due": "2027-01-13",
-      "label": "신청서·임상시험성적 자료",
-      "label_en": "Application with clinical data",
+      "label": "신청서·임상시험성적 자료(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+      "label_en": "Application with clinical data (immunocyanin: also application data or a data submission plan)",
       "track": "data"
      },
      {
       "key": "plan",
       "due": "2027-01-13",
-      "label": "신청서·임상시험계획서 또는 자료제출계획서",
-      "label_en": "Application with clinical trial plan or data submission plan",
+      "label": "신청서·임상시험계획서(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+      "label_en": "Application with clinical trial plan (immunocyanin: also application data or a data submission plan)",
       "track": "plan"
      },
      {
@@ -1339,7 +1338,6 @@
       "due_text_en": "Deadline set when the plan review result is notified"
      }
     ],
-    "unlinked": 1,
     "asks": [
      {
       "id": "target",
@@ -1402,8 +1400,8 @@
       "stages": [
        {
         "key": "data",
-        "label": "신청서·임상시험성적 자료",
-        "label_en": "Application with clinical data",
+        "label": "신청서·임상시험성적 자료(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+        "label_en": "Application with clinical data (immunocyanin: also application data or a data submission plan)",
         "due": "2027-01-13",
         "passed": true
        }
@@ -1416,8 +1414,8 @@
       "stages": [
        {
         "key": "plan",
-        "label": "신청서·임상시험계획서 또는 자료제출계획서",
-        "label_en": "Application with clinical trial plan or data submission plan",
+        "label": "신청서·임상시험계획서(이뮤노시아닌은 허가신청 자료 또는 자료제출계획서도)",
+        "label_en": "Application with clinical trial plan (immunocyanin: also application data or a data submission plan)",
         "due": "2027-01-13",
         "passed": true
        },
@@ -1455,15 +1453,15 @@
      {
       "key": "data",
       "due": "2027-01-13",
-      "label": "신청서·임상시험성적 자료",
-      "label_en": "Application with clinical data",
+      "label": "신청서·임상시험성적 자료·허가신청 자료(또는 자료제출계획서)",
+      "label_en": "Application with clinical data and application data (or a data submission plan)",
       "track": "data"
      },
      {
       "key": "plan",
       "due": "2027-01-13",
-      "label": "신청서·임상시험계획서 또는 자료제출계획서",
-      "label_en": "Application with clinical trial plan or data submission plan",
+      "label": "신청서·임상시험계획서·허가신청 자료(또는 자료제출계획서)",
+      "label_en": "Application with clinical trial plan and application data (or a data submission plan)",
       "track": "plan"
      },
      {
@@ -1547,8 +1545,8 @@
       "stages": [
        {
         "key": "data",
-        "label": "신청서·임상시험성적 자료",
-        "label_en": "Application with clinical data",
+        "label": "신청서·임상시험성적 자료·허가신청 자료(또는 자료제출계획서)",
+        "label_en": "Application with clinical data and application data (or a data submission plan)",
         "due": "2027-01-13",
         "passed": false
        }
@@ -1561,8 +1559,8 @@
       "stages": [
        {
         "key": "plan",
-        "label": "신청서·임상시험계획서 또는 자료제출계획서",
-        "label_en": "Application with clinical trial plan or data submission plan",
+        "label": "신청서·임상시험계획서·허가신청 자료(또는 자료제출계획서)",
+        "label_en": "Application with clinical trial plan and application data (or a data submission plan)",
         "due": "2027-01-13",
         "passed": false
        },

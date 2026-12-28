@@ -123,7 +123,7 @@ class TargetsMatchWorkflows(unittest.TestCase):
 
     def test_outbound_send_is_never_a_target_or_allowed(self):
         outbound = {"grm-newsletter-send.yml", "grm-ops-decision-mail.yml", "grm-watchlist-notify.yml",
-                    "grm-clause-watch-notify.yml"}
+                    "grm-clause-watch-notify.yml", "grm-member-alert-mail.yml"}
         names = {t.workflow for t in sc.TARGETS}
         self.assertEqual(outbound.intersection(names | sc.APPLY_INPUTS.keys() | sc.CHECK_INPUTS.keys()), set())
 

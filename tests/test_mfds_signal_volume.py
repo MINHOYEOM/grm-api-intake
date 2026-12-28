@@ -118,11 +118,30 @@ class Count(unittest.TestCase):
         self.assertEqual(sv.dose("구주아세트"), "")
         self.assertEqual(sv.form_dose("경질캡슐제"), "캡슐제")
         self.assertEqual(sv.form_dose("주사제"), "주사제")
+        # 화면 test_member_company.test_dosage_forms_follow_the_pharmacopoeia 와 같은 끝말(이름은 가상). None = 모르는 제형.
+        want = {"예시플라스타": "첩부제", "예시카타플라스마": "첩부제", "예시패취10": "첩부제", "예시로션": "로션제", "예시엑스산": "산제", "예시산제": "산제", "예시환": "환제", "예시트로키": "트로키제",
+                "예시점이액": "점이제", "예시점비액": "점비제", "예시나잘스프레이": "점비제", "예시비강분무액": "점비제", "예시흡입액": "흡입제", "예시흡입용캡슐": "흡입제", "예시흡입에어로솔": "흡입제",
+                "예시관류액": "관류제", "예시관류용멸균생리식염수": "관류제", "예시복막투석액": "투석제", "예시관장액": "관장제", "예시안연고": "안연고제", "예시점안액0.5%": "점안제", "예시외용에어로솔": "에어로솔제",
+                "예시연조엑스": "엑스제", "예시유동엑스": "유동엑스제", "예시팅크": "틴크제", "예시껌2mg": "껌제", "예시구강붕해필름": "구강용해필름", "예시프리필드시린지": "주사제", "예시시린지주": "주사제",
+                "도네페질정": "정제", "예시건조시럽": "시럽제", "예시외용액": "액제", "예시크림": "크림제",
+                "예시구강스프레이액": None, "예시스프레이": None, "예시에어로솔": None, "예시식염수액": None, "예시유액": None, "예시소프트겔": None, "예시나잘연고": None, "예시가루": None, "예시파스": None, "예시엑스": None,
+                "예시염산": None, "예시탄력밴드": None, "예시병원": None}
+        self.assertEqual({k: sv.dose(k) or None for k in want}, want)
+        self.assertEqual([sv.form_dose(x) for x in ["첩부제", "카타플라스마제", "경피흡수제", "경질캡슐제", "외용액제", "점비액제", "정제", "새제형", "", "산제", "점안제"]],
+                         ["첩부제", "첩부제", "첩부제", "캡슐제", "액제", "점비제", "정제", "", "", "산제", "점안제"])
+
+    def test_tables_are_the_screens_tables(self):
+        # 화면 쪽 표가 이 가지에 있을 때(2838 의 FORM 이 들어온 뒤) 줄 순서·빈 이름 줄까지 같아야 한다
         js = (ROOT / "web" / "member" / "member-company-data.js")
         t = js.read_text(encoding="utf-8") if js.exists() else ""
-        if "var DOSE" in t:                      # 화면 쪽 표가 이 가지에 있을 때만(2838)
-            for pat, name in sv._DOSE:
-                self.assertIn(f'["{pat}", "{name}"', t)
+        if "var FORM = {" not in t:
+            self.skipTest("화면 DOSE·FORM 표가 아직 이 가지에 없다")
+        a, b = t.index("var DOSE = ["), t.index("].map(", t.index("var DOSE = ["))
+        rows = re.findall(r'\[\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*"(?:[^"\\]|\\.)*"\s*\]', t[a:b])
+        self.assertEqual(rows, [(p, k) for p, k in sv._DOSE])
+        fa = t.index("var FORM = {")
+        self.assertEqual(dict(re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', t[fa:t.index("};", fa)])), sv._FORM)
+
 
 
 class ActionsAndDiagnostics(unittest.TestCase):

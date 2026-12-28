@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T20:25:19Z",
+ "generated_at": "2026-12-28T20:34:19Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52379360700,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T20:29:32Z",
+    "updatedAt": "2026-12-28T20:29:40Z",
+    "headBranch": "feat/zero-suggest-1229",
+    "displayTitle": "지적 검색: 0건이면 건수가 있는 비슷한 검색어를 권한다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52379360700"
+   },
+   {
+    "databaseId": 52378680772,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T20:25:27Z",
+    "updatedAt": "2026-12-28T20:33:38Z",
+    "headBranch": "main",
+    "displayTitle": "491호 두 줄 잇기 칸: 공고 글자는 그대로, 허가 화면 표기로 잇는다 (#2859)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52378680772"
+   },
+   {
     "databaseId": 52376864118,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/member-company-scope-1229",
     "displayTitle": "회원 마이페이지: 허가 자료 범위, 허가 목록에서 찾지 못한 제품, 처분받은 업체 (스위치 꺼짐)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52376725834"
-   },
-   {
-    "databaseId": 52376085077,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T20:10:37Z",
-    "updatedAt": "2026-12-28T20:18:00Z",
-    "headBranch": "claude/firm-same-plant-1228",
-    "displayTitle": "업체 화면: 같은 공장의 FDA 실사를 모두 보인다 (228, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52376085077"
-   },
-   {
-    "databaseId": 52373807092,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T19:57:41Z",
-    "updatedAt": "2026-12-28T20:02:31Z",
-    "headBranch": "claude/mfds-reeval-match-names-1229",
-    "displayTitle": "491호 두 줄 잇기 칸: 공고 글자는 그대로, 허가 화면 표기로 잇는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52373807092"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52380072404,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T20:33:40Z",
+    "updatedAt": "2026-12-28T20:34:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52380072404"
+   },
+   {
     "databaseId": 52378482458,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52371887679"
-   },
-   {
-    "databaseId": 52368730392,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T19:28:10Z",
-    "updatedAt": "2026-12-28T19:31:55Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52368730392"
    }
   ],
   "grm-findings-translate-apply.yml": [

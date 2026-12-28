@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T23:08:32Z",
+ "generated_at": "2026-12-28T01:42:10Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,39 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 52201396878,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-28T01:19:36Z",
+    "updatedAt": "2026-12-28T01:20:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52201396878"
+   },
+   {
+    "databaseId": 52199247357,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T01:02:19Z",
+    "updatedAt": "2026-12-28T01:02:52Z",
+    "headBranch": "claude/company-2026-12-28",
+    "displayTitle": "company(copyedit): 2026-12-28 교열 1차 보류 — delta.C·T 미완(10:00)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52199247357"
+   },
+   {
+    "databaseId": 52185964415,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-27T23:09:09Z",
+    "updatedAt": "2026-12-27T23:09:43Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52185964415"
+   },
+   {
     "databaseId": 51473158680,
     "status": "completed",
     "conclusion": "failure",
@@ -135,39 +168,6 @@
     "headBranch": "claude/company-2026-12-26",
     "displayTitle": "연습 3: 본문이 바뀐 반납",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472853815"
-   },
-   {
-    "databaseId": 51472516904,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T00:23:37Z",
-    "updatedAt": "2026-12-24T00:24:10Z",
-    "headBranch": "claude/company-2026-12-26",
-    "displayTitle": "연습 2: 본문 통과",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472516904"
-   },
-   {
-    "databaseId": 51274247263,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T07:16:46Z",
-    "updatedAt": "2026-12-23T07:17:11Z",
-    "headBranch": "claude/company-2026-12-26",
-    "displayTitle": "연습 2: 본문 통과",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274247263"
-   },
-   {
-    "databaseId": 50811198736,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-21T13:28:18Z",
-    "updatedAt": "2026-12-21T13:28:53Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50811198736"
    }
   ],
   "grm-web-publish.yml": [

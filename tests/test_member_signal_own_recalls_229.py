@@ -57,6 +57,12 @@ class Migration229(unittest.TestCase):
         self.assertIn("string_agg(f.finding_text_ko, E'\\n' order by f.finding_id)", b)
         self.assertIn("'summary_en', null", b)
 
+    def test_reach_not_scope(self) -> None:
+        # 화면 계약의 scope 는 공고 대상 글이다 — 회수·처분 줄의 범위 코드는 reach 로만 준다
+        b = body(UP)
+        self.assertIn("'reach', case when o.scopes is not null then to_jsonb(o.scopes) end", b)
+        self.assertNotIn("'scope', case", b)
+
     def test_https_only_url(self) -> None:
         self.assertIn("case when o.official_url ~ '^https://' then o.official_url end", body(UP))
 

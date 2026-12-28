@@ -3,7 +3,7 @@
 -- 앞선 것: 221·222·223·224. 224 의 member_signal_list_for 를 같은 서명으로 바꿔 넣는다(권한은 224 그대로).
 -- 더하는 것
 --   - 등록 회사 제품에 223 이 이은 회수·처분(match.seqs = 그 제품, match.check_seqs = 같은 업체 제품 후보가 여럿).
---   - 그 회사가 받은 처분 가운데 회사·적합판정·제형 전체에 미치는 것(scope·forms 를 원문 범위 그대로, 판정하지 않는다).
+--   - 그 회사가 받은 처분 가운데 회사·적합판정·제형 전체에 미치는 것(reach 코드 배열·forms 를 원문 범위 그대로, 판정하지 않는다). 화면 계약의 scope(공고 대상 글)와 겹치지 않게 이 줄들엔 scope 를 내보내지 않는다.
 --   - sources[].kinds: 그 자료로 확인한 갈래. 재평가 공고 term, 회수·처분 own. 허가 자료는 갈래가 아니다([]).
 --     회수·처분의 ok_at 은 sync_state job='signal_link'. 없으면 null(화면은 '확인하지 못함').
 --   - summary: 이미 공개된 국문 지적(findings.finding_text_ko, 공개 조건 그대로)을 그대로 잇는다. 공개된 글이 없는 원문은 싣지 않는다.
@@ -144,7 +144,7 @@ as $$
                'url', case when o.official_url ~ '^https://' then o.official_url end, 'ref', false,
                'match', jsonb_strip_nulls(jsonb_build_object('seqs', o.seqs, 'check_seqs', o.check_seqs)))
              || jsonb_strip_nulls(jsonb_build_object(
-               'scope', case when o.scopes is not null then to_jsonb(o.scopes) end,
+               'reach', case when o.scopes is not null then to_jsonb(o.scopes) end,
                'forms', case when cardinality(o.forms) > 0 then to_jsonb(o.forms) end))
         from own o
       ) all_items), '[]'::jsonb));

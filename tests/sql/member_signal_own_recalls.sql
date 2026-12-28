@@ -94,7 +94,7 @@ begin
   if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-recall-1' then
     raise exception '직접 해당: %', ids; end if;
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-3';
-  if x->'scope' <> '["firm"]' or x->'match' <> '{}' or x->>'summary' <> '제조업무 전체 정지 3개월' then raise exception '회사 전체 처분: %', x; end if;
+  if x->'reach' <> '["firm"]' or x ? 'scope' or x->'match' <> '{}' or x->>'summary' <> '제조업무 전체 정지 3개월' then raise exception '회사 전체 처분: %', x; end if;
   -- 사유 = 공개된 국문 지적 그대로, 여럿이면 줄로 잇고 거절한 글은 뺀다. 영문 공개본은 없어 null.
   if (select i->>'summary' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-2') <> E'첫째 사유\n둘째 사유' then
     raise exception '사유 여럿'; end if;
@@ -108,7 +108,7 @@ begin
   if x::text like '%비밀 사유%' or x::text like '%원문 사유%' then raise exception '원문 본문을 옮겼다'; end if;
   if x->>'summary' <> '표시기재 오류로 회수' then raise exception '회수 사유: %', x->>'summary'; end if;
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-1';
-  if x->>'kind_code' <> 'action' or x->'scope' <> '["dosage_form"]' or x->'forms' <> '["정제"]' or x->'match' <> '{}' then
+  if x->>'kind_code' <> 'action' or x->'reach' <> '["dosage_form"]' or x->'forms' <> '["정제"]' or x->'match' <> '{}' then
     raise exception '제형 범위 처분: %', x; end if;
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-2';
   if x->'match'->'check_seqs' <> '["300000001", "300000002"]' or x->'match' ? 'seqs' then raise exception '후보 둘: %', x; end if;

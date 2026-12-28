@@ -610,7 +610,7 @@ grm-api-intake/
 ├─ backfill_modality_published_briefs.py  # 발행 브리프의 제품군 배지 소급 재분류(raw_signals 의 raw_json/row_json 으로 compute_modality 재생 — `--verify-replay` 가 구 분류기로 발행본 전건 재현을 먼저 증명·raw_signals 불변)
 ├─ backfill_wl_violation_ko.py     # WL 위반항목 국문(violations_ko) 소급 병합 — deep 델타 → 발행 브리프 JSON(재조립 없이, inject_slots 병합 함수 재사용)
 ├─ grm_mfds_item_class.py          # 국내 품목기준코드(ITEM_SEQ) → MFDS 허가정보 ATC·주성분 + 의약품안전나라 `품목구분`(한약·의약외품 포함) 조회 — 제품군 **근거**만 raw_payload 에 싣고 판정은 compute_modality 가 한다(조회 0건을 '의약외품'으로 단정하지 않음·프로세스당 조회 상한)
-├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기 → 221 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 기본 받기만(--apply 때 저장), 쪽마다 이어하기(**미적용**, 대표 승인 뒤)
+├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
 ├─ grm_common.py                   # 공통 HTTP·유틸 — KR egress 프록시(`kr_egress_get`: 홉 실패 시 직결 1회 폴백 + 회로차단기(홉 실패 후 600초 프록시 생략) · `probe_kr_egress_proxy`: TCP 도달 preflight)
 ├─ grm_http_policy.py              # 외부 HTTP 호스트별 요청 간격·재시도 기본값 한 곳(#1927 — www.fda.gov 경로별 기존 값 유지·CLI 재정의 허용)
 ├─ grm_health.py, source_silence.py  # health 판정(소스 오류·`kr-egress-proxy-unreachable`·`source-silent:*` 전부 warning) · Supabase 마지막 수집일 기반 무음 판정(레지스트리 `silence_days` 3단 10/21/35일 · ICH 는 제외)
@@ -814,7 +814,7 @@ grm-api-intake/
 │  ├─ migrations/188_rum_country_spike_filter.sql # 방문 통계 나라 단위 급증 거르기 — 한국 제외, 나라 하루 ≥20·평소 중앙값×10·직접 유입 동반이면 평소 값으로 깎고 직접·데스크톱·일 합계에서 같은 양 차감. 판정 내역 `rum_anomaly_countries`(cut·watch), 요약 `capped_countries`
 │  ├─ migrations/217_wl_fei_recipient_rule.sql # 경고서한 지적의 시설번호(FEI) 읽기 규칙 — 회신 안내·첫 문장의 여러 꼴을 읽고, 번호가 둘 이상·웹사이트 검토·FDA 자료와 이름이나 나라가 어긋나는 편지는 비워 까닭을 남긴다(`grm_wl_fei_plan`). 매일 연결이 본문이 바뀐 편지도 다시 본다(**미적용**, 대표 승인 뒤). 시험 `tests/test_wl_fei_recipient_rule_217.py`·`tests/sql/wl_fei_recipient_rule.sql`
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
-│  ├─ migrations/221_mfds_permit_store.sql # 식약처 허가 품목 표(품목코드 1줄)·성분 코드 사전(같은 물질 여러 코드 = group_key)·바뀐 칸 이력·이어하기 지점. 표는 service_role 만, 읽기는 authenticated 함수 3개(업체 품목·품목 상세·성분 역검색). **미적용**. 시험 `tests/test_mfds_permit_store_221.py`
+│  ├─ migrations/222_mfds_permit_store.sql # 식약처 허가 품목 표(품목코드 1줄, 코드 없는 성분 배열 포함)·성분 코드 사전(같은 물질 여러 코드 = group_key)·바뀐 칸 이력(한국 날짜)·이어하기 지점. 표는 service_role 만, 읽기는 authenticated jsonb 함수 4개(회사 찾기·회사 품목(키+번호, 총 건수·쪽)·품목 상세·성분 역검색). **미적용**. 시험 `tests/test_mfds_permit_store_222.py`
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
 │  ├─ migrations/160_funnel_inline_keys.sql # 구독 깔때기 허용 키 가산 — 본문 속 줄형 구독 칸 `inline_top_*`·`inline_mid_*`·`inline_end_*`(view/submit)(060·071·076 CHECK·RPC, 084·087 은 제출 키만). 기존 키·인자·반환 형태 무변경
@@ -977,6 +977,7 @@ grm-api-intake/
    ├─ grm-eu-ncr-backfill.yml            # [FIND-1] EU GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mhra-ncr-backfill.yml          # [FIND-1] MHRA GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mfds-gmp-cert-monthly.yml     # 식약처 GMP 적합판정서 월간 스냅샷(매달 2일 03:40 KST·dispatch mode probe|dry-run|apply)
+   ├─ grm-mfds-permit-sync.yml         # 식약처 허가 자료 받기(기본 꺼짐 vars.ENABLE_MFDS_PERMIT_SYNC — 매일 18:37 KST delta·매달 3일 19:37 KST full 대조, dispatch survey|delta|full|firm·기본 저장 안 함, mfds-backfill 줄)
    ├─ grm-mfds-backfill.yml              # [FIND-1] MFDS data.go.kr 과거분 딥백필(workflow_dispatch·source 선택·dry_run 기본 true·max_pages 상향)
    ├─ grm-mfds-recall-sweep.yml          # [FIND-1] 식약처 회수 주간 전체 훑기(수 14:07 KST) — 원천 전체에서 정본에 없는 document_id 만 넘긴다(collect_mfds_backfill --only-missing). 쓰기는 변수 GRM_MFDS_RECALL_SWEEP_APPLY='true' 일 때만, intake_queue 무접촉(브리프 후보 아님)
    ├─ grm-mfds-admin-violation-refill.yml # 식약처 행정처분 위반내용 번호 지정 재채움(workflow_dispatch·apply 기본 false·KR egress·mfds-backfill 그룹)

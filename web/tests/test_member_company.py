@@ -356,6 +356,7 @@ globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
   out.dose = ['예시정5밀리그램', '예시시럽', '예시주250mg(가상성분)', '예시캡슐', '가상젤로다정500', '예시점안겔', '예시점안현탁액', '예시1호', '정제수'].map(n => (P.dose(n) || {}).ko || null);
   const one = (n, form) => { const h = P.judge({match: {actives: ['가'], form}}, P.product({item_seq: '1', item_name: n, cancel_name: '정상', main_ingr_raw: '가'})); return !!h; };
   out.form = [one('예시정5', '정제'), one('예시시럽', '정제'), one('예시1호', '정제'), one('예시시럽')];
+  out.form2 = [one('예시카타플라스마', '첩부제'), one('예시플라스타', '경피흡수제'), one('예시정', '새제형'), one('예시정', '카타플라스마제'), one('예시액', '외용액제')];
   const src = GRM_MEMBER_SOURCE.listSignals;
   GRM_MEMBER_SOURCE.listSignals = c => src(c).then(r => ({...r, items: r.items.map(i => i.id === 'recall-own' ? {...i, url: null} : i)}));
   D.clear(); const ns = await D.load(co); GRM_MEMBER_SOURCE.listSignals = src;
@@ -375,6 +376,13 @@ globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
   console.log(JSON.stringify(out));
 })();
 """
+
+
+def _pure(body):
+    r = subprocess.run([shutil.which("node"), "-"], input=DATA + "\nconst P = GRM_MEMBER_PURE;\n" + body, capture_output=True, text=True, encoding="utf-8", timeout=30)
+    if r.returncode:
+        raise AssertionError(r.stderr[-1500:])
+    return json.loads(r.stdout)
 
 
 def _state(mode):
@@ -417,9 +425,24 @@ class StateTest(unittest.TestCase):
 
     def test_a_recall_is_matched_down_to_the_dosage_form(self):
         o = _state("home")
-        self.assertEqual(o["dose"], ["정제", "시럽제", "주사제", "캡슐제", "정제", "점안겔", "점안현탁제", None, None])
+        self.assertEqual(o["dose"], ["정제", "시럽제", "주사제", "캡슐제", "정제", None, "점안제", None, None])
         self.assertEqual(o["form"], [True, False, True, True])      # 제형을 모르면 빼지 않는다
-        self.assertIn('(same ? m.form : "제품")', UI)
+        self.assertIn('(same ? g.form : "제품")', UI)
+        self.assertEqual(o["form2"], [True, True, True, False, True])   # 카타플라스마도 첩부제, 모르는 제형 이름이면 빼지 않는다
+
+    def test_dosage_forms_follow_the_pharmacopoeia(self):
+        # 이름은 가상이고 끝말만 실제 제품명에서 본 것이다. None 은 뜻이 갈려 모르는 제형으로 두는 말.
+        want = {"예시플라스타": "첩부제", "예시카타플라스마": "첩부제", "예시패취10": "첩부제", "예시로션": "로션제", "예시엑스산": "산제", "예시산제": "산제", "예시환": "환제", "예시트로키": "트로키제",
+                "예시점이액": "점이제", "예시점비액": "점비제", "예시나잘스프레이": "점비제", "예시비강분무액": "점비제", "예시흡입액": "흡입제", "예시흡입용캡슐": "흡입제", "예시흡입에어로솔": "흡입제",
+                "예시관류액": "관류제", "예시관류용멸균생리식염수": "관류제", "예시복막투석액": "투석제", "예시관장액": "관장제", "예시안연고": "안연고제", "예시점안액0.5%": "점안제", "예시외용에어로솔": "에어로솔제",
+                "예시연조엑스": "엑스제", "예시유동엑스": "유동엑스제", "예시팅크": "틴크제", "예시껌2mg": "껌제", "예시구강붕해필름": "구강용해필름", "예시프리필드시린지": "주사제", "예시시린지주": "주사제",
+                "도네페질정": "정제", "예시건조시럽": "시럽제", "예시외용액": "액제", "예시크림": "크림제",
+                "예시구강스프레이액": None, "예시스프레이": None, "예시에어로솔": None, "예시식염수액": None, "예시유액": None, "예시소프트겔": None, "예시나잘연고": None, "예시가루": None, "예시파스": None, "예시엑스": None,
+                "예시염산": None, "예시탄력밴드": None, "예시병원": None}
+        got = _pure("const n = %s; console.log(JSON.stringify([n.map(x => (P.dose(x) || {}).ko || null), ['첩부제', '카타플라스마제', '경피흡수제', '경질캡슐제', '외용액제', '점비액제', '정제', '새제형', ''].map(P.formName), P.doses]));" % json.dumps(list(want)))
+        self.assertEqual(dict(zip(want, got[0])), want)
+        self.assertEqual(got[1], ["첩부제", "첩부제", "첩부제", "캡슐제", "액제", "점비제", "정제", "", ""])
+        self.assertTrue(all(v in got[2] for v in want.values() if v))
 
     def test_a_signal_without_a_source_link_is_not_shown(self):
         o = _state("home")

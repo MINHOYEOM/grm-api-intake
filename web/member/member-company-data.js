@@ -19,7 +19,7 @@
    removeRegistration 은 알림 메일과 확인함 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), closed(기관이 원문 공개를 끝낸 날)·closed_by(기관 이름), tag(첨가제 옆 짧은 이름), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]], after(할 일 뒤에 놓기)}],
-       steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 정제·시럽제 등 DOSE 의 이름), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
+       steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
      회사 단위 처분: kind_code(recall·action)와 reach 배열(firm 회사 전체·gmp_cert 적합판정·dosage_form 제형 전체), forms 배열(제형 이름). 하나라도 있으면 회사 단위이고, 모르는 코드는 화면에 적지 않는다. summary 는 문서 화면과 같은 글이라 길거나 여러 줄일 수 있다. 이어진 제품이 없어도 회수·처분 맨 앞에 보인다.
      제품과 잇지 못한 시그널은 버리지 않고 그 갈래를 확인하지 못한 것으로 적는다. 성분 이름으로 견줘 걸리지 않은 것만 해당 없음으로 뺀다.
      url 이 없는 시그널은 보이지 않고, 그 갈래는 확인하지 못한 것으로 적는다. closed 가 있으면 url 대신 끝난 날을 보인다.
@@ -96,12 +96,59 @@
   }
 
   // 제형 — 허가 자료에 따로 온 칸이 없어 제품명 끝의 제형 말로만 안다. 모르면 null 이고, 짐작하지 않는다.
-  var DOSE = [["점안[가-힣]*겔", "점안겔", "Ophthalmic gel"], ["점안[가-힣]*현탁액", "점안현탁제", "Ophthalmic suspension"], ["점안액", "점안액", "Eye drops"], ["현탁액", "현탁제", "Suspension"], ["시럽", "시럽제", "Syrup"],
-    ["주사액|주사|주", "주사제", "Injection"], ["캡슐|캅셀|캅슐", "캡슐제", "Capsule"], ["연고", "연고제", "Ointment"], ["크림", "크림제", "Cream"], ["겔", "겔제", "Gel"], ["과립", "과립제", "Granules"], ["좌제|좌약", "좌제", "Suppository"],
-    ["패취|패치|첩부제", "첩부제", "Patch"], ["정", "정제", "Tablet"], ["액", "액제", "Solution"]].map(function (d) { return { re: new RegExp("(?:" + d[0] + ")(?=[\\d\\s]|$)"), ko: d[1], en: d[2] }; });
+  // 이름은 대한민국약전 제제총칙을 따른다. 위에서부터 먼저 맞는 것을 쓴다. 이름이 빈 줄은 뜻이 갈려 모르는 제형으로 두는 말이다
+  // (수액 = 주사제·렌즈용 식염수액, 스프레이 = 구강·외용·코, 소프트겔 = 연질캡슐). '질정'은 도네페질정 같은 먹는 정제와 갈려 정제로 둔다.
+  // 세기 도구 mfds_signal_volume.py 가 같은 표를 쓴다 — 바꾸면 함께 바꾼다.
+  var DOSE = [
+    ["흡입[가-힣]*", "흡입제", "Inhalation"],
+    ["점안[가-힣]*겔", "", ""],
+    ["점안[가-힣]*", "점안제", "Eye drops"],
+    ["안연고", "안연고제", "Eye ointment"],
+    ["점이[가-힣]*", "점이제", "Ear drops"],
+    ["(?:나잘|비강)[가-힣]*(?:연고|크림|겔)", "", ""],
+    ["점비[가-힣]*|(?:나잘|비강)[가-힣]*(?:스프레이|분무)액?|(?:나잘|비강)액", "점비제", "Nasal preparation"],
+    ["투석[가-힣]*", "투석제", "Dialysis solution"],
+    ["관류[가-힣]*", "관류제", "Irrigation"],
+    ["관장액?", "관장제", "Enema"],
+    ["외용[가-힣]*에어로[솔졸]", "에어로솔제", "Topical aerosol"],
+    ["스프레이액?|에어로[솔졸]|수액|유액|소프트겔", "", ""],
+    ["현탁액", "현탁제", "Suspension"],
+    ["시럽", "시럽제", "Syrup"],
+    ["엘릭서", "엘릭서제", "Elixir"],
+    ["주사액|주사|주|프리필드[가-힣]*", "주사제", "Injection"],
+    ["캡슐|캅셀|캅슐", "캡슐제", "Capsule"],
+    ["연고", "연고제", "Ointment"],
+    ["크림", "크림제", "Cream"],
+    ["로션", "로션제", "Lotion"],
+    ["리니멘트", "리니멘트제", "Liniment"],
+    ["겔", "겔제", "Gel"],
+    ["과립", "과립제", "Granules"],
+    ["엑스산|외용산|산제", "산제", "Powder"],
+    ["유동엑스", "유동엑스제", "Fluid extract"],
+    ["연조엑스|건조엑스", "엑스제", "Extract"],
+    ["팅크|틴크", "틴크제", "Tincture"],
+    ["환", "환제", "Pill"],
+    ["트로키", "트로키제", "Lozenge"],
+    ["껌", "껌제", "Gum"],
+    ["구강[가-힣]*필름", "구강용해필름", "Orodispersible film"],
+    ["좌제|좌약", "좌제", "Suppository"],
+    ["패취|패치|첩부제|플라스타|플라스터|카타플라스마", "첩부제", "Patch"],
+    ["정", "정제", "Tablet"],
+    ["액", "액제", "Solution"]
+  ].map(function (d) { return { re: new RegExp("(?:" + d[0] + ")(?=[\\d\\s]|$)"), ko: d[1], en: d[2] }; });
   function dose(name) {
     var n = clean(name).normalize("NFKC").replace(/\([^()]*\)/g, " ").trim(), d = DOSE.filter(function (x) { return x.re.test(n); })[0];
-    return d ? { ko: d.ko, en: d.en } : null;
+    return d && d.ko ? { ko: d.ko, en: d.en } : null;
+  }
+  // 회수·처분에 적힌 제형 이름을 위 표의 이름으로 — 제품명만으로는 가르지 못하는 갈래는 넓은 쪽으로 모은다.
+  // 표에 없는 이름이면 빈 글이고, 그때는 제형으로 제품을 빼지 않는다.
+  var FORM = { "외용액제": "액제", "내용액제": "액제", "경구용액제": "액제", "구강용액제": "액제", "가글제": "액제", "경질캡슐제": "캡슐제", "연질캡슐제": "캡슐제", "건조시럽제": "시럽제", "시럽용제": "시럽제",
+    "카타플라스마제": "첩부제", "경피흡수제": "첩부제", "패취제": "첩부제", "패치제": "첩부제", "경고제": "첩부제", "점안액": "점안제", "점안현탁제": "점안제", "점비액제": "점비제", "점비분말제": "점비제",
+    "흡입분말제": "흡입제", "흡입액제": "흡입제", "흡입에어로솔제": "흡입제", "복막투석제": "투석제", "혈액투석제": "투석제", "외용산제": "산제", "외용에어로솔제": "에어로솔제", "질용좌제": "좌제",
+    "동결건조주사제": "주사제", "분말주사제": "주사제", "수액제": "주사제", "연조엑스제": "엑스제", "건조엑스제": "엑스제", "팅크제": "틴크제" };
+  function formName(text) {
+    var t = clean(text).normalize("NFKC").replace(/\s/g, "");
+    return FORM.hasOwnProperty(t) ? FORM[t] : DOSE.some(function (d) { return d.ko && d.ko === t; }) ? t : "";
   }
   function product(r) {
     var ex = parseIngr(r.ingr_raw);
@@ -151,7 +198,8 @@
     if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "product", text: p.name, names: [], own: !sig.stages && !sig.ref };
     if ((m.check_seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "name", text: p.name, names: [] };
     // 정제 회수를 시럽에 잇지 않는다. 제형을 모르는 제품은 빼지 않고, 화면이 '주성분이 같은 제품'으로만 적는다.
-    if (m.form && p.dose && p.dose.ko !== m.form) return null;
+    var form = formName(m.form);
+    if (form && p.dose && p.dose.ko !== form) return null;
     [["active", p.actives, m.actives], ["excipient", p.excipients, m.excipients]].forEach(function (x) {
       var names = (x[2] || []).map(ingrKey), fams = x[0] === "excipient" ? m.families || [] : [];
       if (!x[2] && !fams.length) return;
@@ -208,6 +256,7 @@
     v.firmwide = !sig.ref && Array.isArray(sig.reach) && sig.reach.length > 0;
     v.whole = v.firmwide ? ["firm", "gmp_cert", "dosage_form"].filter(function (k) { return sig.reach.indexOf(k) >= 0; }) : [];
     v.own = v.firmwide || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
+    v.form = formName((sig.match || {}).form);
     v.plan = deadlines(sig, kstToday());
     // 표와 줄의 이름 — asks 는 묻지 않고 이름만 읽는다. track 은 갈래 이름, 나머지는 공지에 적힌 등급을 부르는 말이다.
     v.words = {};
@@ -330,5 +379,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, changes: changes, covered: covered, dose: dose, deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

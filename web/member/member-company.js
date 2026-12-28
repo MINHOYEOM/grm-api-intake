@@ -485,8 +485,8 @@
     var m = g.match || {}, f = all[0].field, n = all.length, base = ((m.families || [])[0] || { stems: [] }).stems[0] || (m.excipients || [])[0] || "", texts = {};
     if (f === "product" || f === "name" || f === "active" && !m.actives) return T("제품 " + N(n) + "개", cnt(n, "product"));
     all.forEach(function (h) { texts[wording(g, h)] = 1; });
-    var same = m.form && all.every(function (h) { return h.product.dose; }), one = Object.keys(texts), last = base.charCodeAt(base.length - 1) - 0xAC00;
-    return [f === "active" ? T("주성분이 같은 " + (same ? m.form : "제품") + " " + N(n) + "개", cnt(n, same ? all[0].product.dose.en.toLowerCase() : "product") + " with the same active ingredient")
+    var same = g.form && all.every(function (h) { return h.product.dose; }), one = Object.keys(texts), last = base.charCodeAt(base.length - 1) - 0xAC00;
+    return [f === "active" ? T("주성분이 같은 " + (same ? g.form : "제품") + " " + N(n) + "개", cnt(n, same ? all[0].product.dose.en.toLowerCase() : "product") + " with the same active ingredient")
       : EN ? [cnt(n, "product") + " with ", ko("span", null, word1(g, base))] : base + (last % 28 ? "이" : "가") + " 든 제품 " + N(n) + "개",
       one.length === 1 && !graded(g) ? [T(", 허가 표기 ", ", licensed as "), ko("span", null, one[0])] : null];
   }

@@ -1924,6 +1924,65 @@ def _is_page_header_value_line(lines: list[str], i: int) -> bool:
     return False
 
 
+# [12-28] 표제 바로 뒤에 온 머리말 **값 줄**. 스캔본은 `OBSERVATION N` 이 머리말 블록 사이에 찍혀, 라벨 몇 개와
+# 값(실사일·FEI·주소·시설 유형)이 관찰 첫머리에 선다(실측 134892 `API Manufacturer` · 172773 `755,769 and 777
+# Jersey ~venue … Repacker/Relabeler` · 88289 `1270 Don' s Lane … outsourcin facility`).
+# 줄이 살아 있는 여기서 걷는다. 확실한 줄(라벨·날짜·번호·시설 유형)이 나오는 데까지만, 그 앞에 문장이 하나도
+# 없을 때만 자른다 — 라벨이나 시설 유형이 하나도 없으면(날짜·번호 표로 시작하는 본문) 손대지 않는다.
+_VALUE_LINE_SCAN = 16
+_VALUE_LABEL_LINE_RE = re.compile(
+    r"(?-i:DATE\S{0,4}\s+OF\s+INS|\bFE[I1l]\s*NUM|\bADDRESS\b|\bA[DO0]{2}RESS\b|\bFIRM\s+NAME\b|\bCITY\s*[,.]"
+    r"|\bTYPE\s+(?:OF\s+)?EST|^\s*EST[A-Z0-9]{6,}\b|\bNAME\s+AND\s+TITLE\b)")
+_VALUE_DATE_TOKEN_RE = re.compile(r"\d{1,2}/\s?\d{1,2}(?:/\s?\d{2,4})?|\d{1,2}[A-Z][a-z]{2}\d{4}")
+_VALUE_BODY_HEAD_RE = re.compile(r"(?:Specifically|For example|The following|During|In addition|Observation)\b", re.I)
+
+
+def _is_date_or_number_line(line: str) -> bool:
+    rest = _VALUE_DATE_TOKEN_RE.sub("", line)
+    return bool(re.search(r"\d", line)) and not re.search(r"[A-Za-z]", rest) and len(re.findall(r"\d", line)) >= 5
+
+
+def _skip_leading_value_lines(chunk: str, est_hint: str = "") -> str:
+    """관찰 첫머리의 머리말 라벨·값 줄을 건너뛴 본문. 확신이 없으면 입력 그대로(줄 단위로만 자른다)."""
+    import findings_extractors as fe
+    lines = (chunk or "").splitlines(keepends=True)
+    cut = offset = seen = 0
+    named = False
+    prev = ""
+    hint_key = re.sub(r"[^a-z]", "", (est_hint or "").lower())
+    for raw in lines:
+        s = raw.strip()
+        offset += len(raw)
+        if not s:
+            continue
+        seen += 1
+        if seen > _VALUE_LINE_SCAN or _VALUE_BODY_HEAD_RE.match(s):
+            break
+        label = bool(_VALUE_LABEL_LINE_RE.search(s))
+        # 시설 유형 값은 두 줄로 나뉘기도 한다(`Medical Device and Pharmaceutical` / `Manufacturer`).
+        est = fe.fda483_is_est_value(s[:1].upper() + s[1:]) or (
+            bool(prev) and fe.fda483_is_est_value(prev[:1].upper() + prev[1:] + " " + s))
+        # 시설 유형 글자가 깨진 줄(`outsourcin facility`) — 바로 앞이 라벨·값 줄이고 힌트와 거의 같을 때만.
+        if not est and named and hint_key:
+            key = re.sub(r"[^a-z]", "", s.lower())
+            est = SequenceMatcher(None, key, hint_key, autojunk=False).ratio() >= 0.9
+        if label or est or _is_date_or_number_line(s):
+            named = named or label or est
+            cut = offset
+        elif len(s) >= 70 or s[-1] in ".:;?" or len(re.findall(r"\b[a-z]{3,}\b", s)) >= 3:
+            break                                    # 문장 — 여기서부터 본문이다
+        prev = s
+    if not (named and cut):
+        return chunk
+    # 남은 첫 줄이 문장일 때만 자른다. 이름·주소가 더 남은 채 일부만 자르면 뒤 단계가 머리말을 알아볼 라벨을
+    # 잃어 오히려 나빠진다(실측 120891·77278·77184).
+    rest = chunk[cut:]
+    first = next((ln.strip() for ln in rest.splitlines() if ln.strip()), "")
+    if re.match(r"[A-Z][A-Za-z0-9]", first) and len(re.findall(r"\b[a-z]{2,}\b", first)) >= 3:
+        return rest
+    return chunk
+
+
 def _clean_observation_chunk(chunk: str) -> str:
     """Observation 본문 chunk 에서 페이지 하단 서명/양식 푸터 블록을 제거(가장 이른 마커에서 절단)."""
     text = re.sub(r"[\r\f]+", "\n", chunk or "")
@@ -3839,7 +3898,8 @@ def _observations_from_anchors(
         seg = body[start:end]
         if _LINE_HEAD_DOT_SEG_RE.match(seg) and _at_line_start(body, obs.start()):
             seg = seg.lstrip(" .\t\r\n")          # 줄 머리 `Observation 1. There is…` 꼴
-        chunk = _clean_observation_chunk(_skip_pagebreak_block(seg))
+        chunk = _clean_observation_chunk(_skip_leading_value_lines(
+            _skip_pagebreak_block(seg), hints.get("establishment_type", "")))
         chunk = gf.strip_fda483_page_header(chunk, **hints)
         deficiency, detail = _first_sentence(chunk)
         # [표제 선행 잡음] **모든 경로**에 적용한다(회수 경로 전용 게이트와 달리) — OCR 로

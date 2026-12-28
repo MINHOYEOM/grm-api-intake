@@ -131,7 +131,7 @@
   "finding_text_old_md5": "c53fbc68fdccc42d380630b6f3084cfa",
   "expected_ko_md5": "3f06c53fa744d0245146b16457705694",
   "finding_text": "The firm failed to perform specific identification tests on the vendor supplied 9) 9) that is used to create an for the bulk packaging of APIs.",
-  "finding_text_ko": "회사는 API의 벌크 포장에 쓰이는 (판독 불가)을 만드는 데 사용되는, 공급업체가 공급한 (판독 불가)에 대해 특정 확인시험을 수행하지 않았다.",
+  "finding_text_ko": "회사는 API의 벌크 포장에 쓰이는 (판독 불가)를 만드는 데 사용되는, 공급업체가 공급한 (판독 불가)에 대해 특정 확인시험을 수행하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2695,7 +2695,7 @@
   "kind": "restore",
   "finding_text_old_md5": "953961b3fc701a97c4a76faef12cf299",
   "expected_ko_md5": "6fde609b55cc4feaa33a002642ae25ee",
-  "finding_text": "Batch production and control records do not include a description of drug product containers and closures used ffor each bat ch of drug product produced.",
+  "finding_text": "Batch production and control records do not include a description of drug product containers and closures used for each batch of drug product produced.",
   "finding_text_ko": "배치 생산 및 관리 기록에는 생산된 각 의약품 배치에 사용된 의약품 용기 및 마개에 관한 설명이 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
@@ -4982,7 +4982,7 @@
   "finding_text_old_md5": "d09610cfb51130402ce1b7d17c373bc3",
   "expected_ko_md5": "8e829d9c771f3cd655789873d27da495",
   "finding_text": "The identity of each incoming batch of certain raw materials is not verified.",
-  "finding_text_ko": "특정 원자재의 각 입고 배치에 대한 동일성이 확인되지 않았다.",
+  "finding_text_ko": "특정 원자재의 각 입고 배치의 동일성이 확인되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6647,7 +6647,7 @@
   "finding_text_old_md5": "c7c078ab82a2bdb8912585bf0be9b3ab",
   "expected_ko_md5": "c45d904e4ba7e4a465a5f4e15cdaee6d",
   "finding_text": "Your firm failed to establish acceptance criteria for the sampling and testing conducted by the quality control unit that are adequate to assure that batches of drug products meet each appropriate specification and appropriate statistical quality control criteria as a condition for their approval and release.",
-  "finding_text_ko": "귀사는 의약품 배치가 각각의 적절한 규격과 승인 및 출하 승인 조건으로 적합한 통계적 품질 관리 기준을 충족하는지 확인하는 데 적합한, 품질 ​​관리 부서에서 수행하는 샘플링 및 시험에 대한 허용 기준을 확립하지 못했다.",
+  "finding_text_ko": "귀사는 의약품 배치가 각각의 적절한 규격과 승인 및 출하 승인 조건으로 적합한 통계적 품질 관리 기준을 충족하는지 확인하는 데 적합한, 품질 관리 부서에서 수행하는 샘플링 및 시험에 대한 허용 기준을 확립하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7223,7 +7223,7 @@
   "finding_text_old_md5": "37a97a49796edb87d1fd172445993920",
   "expected_ko_md5": "9f4b10d2e145a875fd80af13bda33cfa",
   "finding_text": "For components removed from the original containers, the new container fails to be identified with component name or item code, weight or measure, and batch for which component was dispensed including product name, strength and lot number.",
-  "finding_text_ko": "원래 용기에서 꺼낸 원자재의 새 용기에 원자재명 또는 품목 코드, 중량 또는 계량, 그리고 제품명, 함량 및 로트 번호를 포함해 해당 원자재가 불출된 배치가 표시되지 않았다.",
+  "finding_text_ko": "원래 용기에서 꺼낸 원자재의 새 용기에 원자재명 또는 품목 코드, 중량 또는 수량, 그리고 제품명, 함량 및 로트 번호를 포함해 해당 원자재가 불출된 배치가 표시되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7709,7 +7709,7 @@
   "finding_text_old_md5": "22690a36ffd1865562c70aa979314a5b",
   "expected_ko_md5": "87d0c9bfba2879b8c591d0b693b6227a",
   "finding_text": "There isalackofQuality oversight in‘the'review ofprocédures followed in thequality control testing of “4 drug substance and drug product.",
-  "finding_text_ko": "원료의약품 및 완제의약품의 품질 관리 시험에 따른 절차 검토에 품질 감독이 부족하다.",
+  "finding_text_ko": "원료의약품 및 완제의약품의 품질 관리 시험에서 따르는 절차의 검토에 품질 감독이 부족하다.",
   "translation_method": "llm_assisted"
  },
  {

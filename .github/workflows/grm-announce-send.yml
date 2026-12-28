@@ -120,7 +120,7 @@ jobs:
       GRM_NEWSLETTER_QUARANTINE_LIST_ID: ${{ vars.GRM_NEWSLETTER_QUARANTINE_LIST_ID }}
       GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}
       GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME || 'Global Regulatory Monitor' }}
-      GRM_NEWSLETTER_TEST_EMAILS: ${{ vars.GRM_NEWSLETTER_TEST_EMAILS }}
+      GRM_NEWSLETTER_TEST_EMAILS: ${{ secrets.GRM_NEWSLETTER_TEST_EMAILS || vars.GRM_NEWSLETTER_TEST_EMAILS }}
       GRM_SITE_BASE_URL: ${{ vars.GRM_SITE_BASE_URL || 'https://grm-solutions.com' }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

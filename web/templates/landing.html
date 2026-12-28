@@ -180,7 +180,7 @@
     </div>
   </section>
 {% endif %}
-</main>
+{% if showcase and ((showcase.new_docs or []) | selectattr('src_cls', 'equalto', 'hc') | list or (showcase.case and showcase.case.slug.startswith('hc-insp'))) %}{% include "partials/ogl_canada_credit.html" %}{% endif %}</main>
 <style>
 .home{padding:34px 0 56px}
 .home-top{display:flex;flex-direction:column;gap:12px}

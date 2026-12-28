@@ -66,6 +66,17 @@ class Law(_Ledger):
             with self.subTest(t):
                 self.assertIsNone(self._item(_law_fields(t)))
 
+    def test_pharmacopoeia_and_test_method_terms_1228(self):
+        # [2026-12-28] 약전·첨가제·시험방법 검색어를 더했다. 의약품 고시는 들어오고, 같은 낱말의 식품 고시는 여전히 빠진다.
+        for t in ("약전", "첨가제", "시험방법"):
+            self.assertIn(t, law.LAW_QUERY_TERMS)
+        for t in ("대한민국약전", "의약품등의 기준 및 시험방법", "생물학적제제 기준 및 시험방법"):
+            with self.subTest(t):
+                self.assertIsNotNone(self._item(_law_fields(t)))
+        for t in ("식품의 기준 및 규격 시험방법", "식품첨가물의 기준 및 규격"):
+            with self.subTest(t):
+                self.assertIsNone(self._item(_law_fields(t)))
+
     def test_title_words_alone_can_never_lift_the_exclusion(self):
         """제외어를 푸는 말은 모두 그 자체로 의약품·GMP 신호다 → 제목 낱말표로 새로 들어오는 글에는 제외어가 없다."""
         for word in mfds.MFDS_KO_RESCUE_TERMS:

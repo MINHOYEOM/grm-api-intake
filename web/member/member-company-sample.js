@@ -225,7 +225,7 @@
     },
     listSignals: function () {
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
-      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS licences, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3) }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3) }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4) }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: mode === "five" ? five() : SIGNALS });
+      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS licences, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["own", "cases"] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: mode === "five" ? five() : SIGNALS });
     },
     getAlerts: function () {
       var day = function (n) { return new Date(Date.now() + 9 * 3600e3 - n * 864e5).toISOString().slice(0, 10); }, s = store();

@@ -387,9 +387,10 @@
   function cards(list) { return el("div", { "class": "mc-list" }, list.map(card)); }
   function home() {
     var g = groups(state), out = [], soon = g.term.concat(g.regs).filter(function (x) { return x.plan.next_due && daysTo(x.plan.next_due) <= SOON; }).length;
-    var tiles = [[g.own.length, KIND.own], [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days")], [g.regs.length, T("원료 규제", "Ingredient rules")],
-      [g.cases.length, T("최근 " + SOON + "일 사례", "Cases, last " + SOON + " days")], [state.changes.length, T("허가 변경", "Licence changes")]];
-    var any = state.signals.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x, i) { return i || x[0]; }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
+    // 확인하지 못한 갈래는 0 으로 세지 않는다 — 숫자를 빼고 '확인하지 못한 항목'에 적는다.
+    var ok = state.covered, tiles = [[g.own.length, KIND.own], [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days"), ok.term], [g.regs.length, T("원료 규제", "Ingredient rules"), ok.regs],
+      [g.cases.length, T("최근 " + SOON + "일 사례", "Cases, last " + SOON + " days"), ok.cases], [state.changes.length, T("허가 변경", "Licence changes"), true]];
+    var any = state.signals.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x) { return x[0] || x[2]; }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
     out.push(head(any && state.sources.length ? nums : null));
     drawMail(); out.push(lost);
     if (!state.products.length) { put(out.concat(el("p", { "class": "mc-empty" }, T("식약처 허가 제품 없음", "No products licensed by MFDS")), bell)); return; }
@@ -403,8 +404,8 @@
     part("term", term, g.term);
     part("regs", regs, g.regs);
     part("cases", KIND.cases, g.cases, g.older.length ? fold("older", T("이전 사례 보기", "Show earlier cases"), T(N(g.older.length) + "건, ", N(g.older.length) + " ") + g.older[0].published, cards(g.older), "mc-wide") : null);
-    if (!any && state.sources.length) out.push(sec(state.sources.some(function (s) { return s.stale; }) ? T("확인한 자료에서 걸리는 시그널 없음", "No matching signals in the sources checked") : T("걸리는 시그널 없음", "No matching signals"),
-      el("ul", { "class": "mc-zero" }, [own, term, regs, KIND.cases].map(function (t) { return el("li", null, t, el("b", null, "0")); }))));
+    if (!any && state.sources.length) out.push(sec(!(ok.own && ok.term && ok.regs && ok.cases) ? T("확인한 자료에서 걸리는 시그널 없음", "No matching signals in the sources checked") : T("걸리는 시그널 없음", "No matching signals"),
+      el("ul", { "class": "mc-zero" }, [[own, ok.own], [term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]].map(function (x) { return el("li", null, x[0], x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
     if (state.changes.length) out.push(changes());
     if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));
     if (g.seen.length) out.push(fold("seen", [T("확인함 ", "Reviewed "), el("b", null, N(g.seen.length)), T("건", "")], "", cards(g.seen), "mc-seen"));
@@ -508,6 +509,9 @@
     return sec(T("확인 범위", "Coverage"), el("div", { "class": "mc-sc" },
       el("div", null, el("h4", null, T("확인한 자료", "Checked")), el("ul", null, ok.length ? ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }) : row(T("없음", "None")))),
       el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, off.map(function (s) { return row(tx(s, "name"), s.ok_at ? T("마지막 확인 ", "Last checked ") + stamp(s.ok_at) : ""); }),
+        [["own", T("회사와 등록 제품의 회수·처분", "Recalls and actions on this company")], ["regs", T("원료 규제", "Ingredient rules")], ["cases", KIND.cases]].filter(function (x) {
+          return !state.covered[x[0]] && !state.signals.some(function (g) { return sortOf(g) === x[0]; });
+        }).map(function (x) { return row(x[1]); }),
         [T("그 밖의 재평가 공고", "Other re-evaluation notices"), T("업체에 직접 온 공문", "Letters sent directly to the company"), T("품목허가 갱신 기한", "Licence renewal dates"),
           T("원료 제조소", "Drug substance manufacturers"), T("첨가제 규격", "Excipient standards"), T("해외 허가 여부", "Licences outside Korea")].map(function (t) { return row(t); })))));
   }

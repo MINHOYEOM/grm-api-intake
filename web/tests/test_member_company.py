@@ -297,6 +297,9 @@ globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
   out.linked = s.signals.filter(x => x.hits.length + x.ended.length).length;
   out.notices = s.signals.filter(x => x.stages).map(x => [x.hits.length, x.plan.tracks.length, x.plan.next_due, x.plan.tracks.reduce((n, t) => n + t.stages.length, 0), x.stages.length]);
   out.unlinked = s.signals.map(x => x.unlinked || 0).reduce((a, b) => a + b, 0);
+  out.covered = Object.keys(s.covered).sort();
+  out.cover224 = P.covered([{name: '식약처 허가 자료', ok_at: 'x'}, {name: '식약처 재평가 공고', ok_at: null}]);
+  out.coverStale = P.covered([{name: 'a', kinds: ['own', 'cases'], stale: true}, {name: 'b', kinds: ['cases']}]);
   out.changes = s.changes.map(c => c.kind);
   if (s.signals[0]) { const id = s.signals[0].id; out.saved = await D.check(s, id, true).then(() => true, () => false); out.checked = s.signals.find(x => x.id === id).checked; }
   const p = (a, b, c, st) => ({name: 'x', status: st || 'active', permit_date: a, change_date: b, ended: c});
@@ -335,6 +338,14 @@ class StateTest(unittest.TestCase):
     def test_a_company_without_signals(self):
         o = _state("none")
         self.assertEqual((o["products"], o["linked"]), (9, 0))
+
+    def test_zero_is_said_only_for_what_was_checked(self):
+        # 224 함수가 지금 주는 두 자료로는 회수·처분과 다른 회사 사례를 확인하지 않는다 — 0 이라고 적지 않는다.
+        o = _state("none")
+        self.assertEqual(o["covered"], ["cases", "own", "regs", "term"])
+        self.assertEqual((o["cover224"], o["coverStale"]), ({"term": True}, {"cases": True}))
+        self.assertIn('T("확인하지 못함", "Not checked")', UI)
+        self.assertIn("return x[0] || x[2];", UI)
 
     def test_load_failure_and_save_failure(self):
         self.assertEqual(_state("error"), {"failed": True})

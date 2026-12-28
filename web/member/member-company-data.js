@@ -10,7 +10,8 @@
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listSignals(company)         {sources:[{name, name_en, ok_at|null}], items:[시그널]}
+     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·term·regs·cases]}], items:[시그널]}
+                                  kinds = 그 자료로 확인하는 갈래. 없으면 재평가 공고만 term 으로 보고, 나머지 갈래는 확인하지 못한 것으로 보인다
      getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·done (예전 값 not_applicable 도 확인함으로 읽는다)
      getAlerts()                  {enabled, lang, last_ok, lost_since, lost_count, reason, lost:[{day, items:[{signal, kind, title, title_en}]}]}
      saveAlerts(on, "ko"|"en")    {enabled, reason}   수신 거부한 주소면 reject 하고 오류에 blocked: true
@@ -209,6 +210,13 @@
     }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); });
   }
 
+  // 확인한 갈래 — 0 이라고 적어도 되는 곳만 고른다. 밀린 자료나 갈래를 밝히지 않은 자료로는 0 을 말하지 않는다.
+  function covered(sources) {
+    var out = {};
+    sources.forEach(function (x) { if (!x.stale) (x.kinds || (/재평가/.test(x.name || "") ? ["term"] : [])).forEach(function (k) { out[k] = true; }); });
+    return out;
+  }
+
   function guard(p) {
     var t;
     return Promise.race([
@@ -251,6 +259,7 @@
         // 화면의 확인 시각은 가장 최근 것이 아니라 가장 오래된 것이다.
         state.checked = timed.map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
         state.changes = changes(products, kstToday());
+        state.covered = covered(state.sources);
         recount(state);
         return state;
       });
@@ -294,5 +303,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, changes: changes, deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    signalView: signalView, changes: changes, covered: covered, deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

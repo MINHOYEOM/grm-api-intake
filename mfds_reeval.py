@@ -55,6 +55,16 @@ def name_key(name: str | None) -> str:
     return re.sub(r"\s+", "", (name or "").replace("［", "[").replace("］", "]"))
 
 
+def match_name(it: dict[str, Any]) -> str:
+    """잇기에 쓰는 제품명: 공고 글자(item_name)와 허가 화면 표기가 다른 줄만 match_item_name(근거 match_source)."""
+    return it.get("match_item_name") or it["item_name"]
+
+
+def match_firm(it: dict[str, Any]) -> str | None:
+    """잇기에 쓰는 업체명: 공고 뒤 허가 화면의 업체가 다른 줄만 match_entp_name(근거 match_source). 공고 글자는 entp_name 그대로."""
+    return it.get("match_entp_name") or it.get("entp_name")
+
+
 def signal_id(notice: dict[str, Any]) -> str:
     return f"mfds-notice:ntc0004:{notice['seq']}"
 
@@ -70,7 +80,7 @@ def _base(n: dict[str, Any]) -> dict[str, Any]:
                           **({"track": s["track"]} if s.get("track") else {}),
                           **({"due_text": s["due_text"], "due_text_en": s["due_text_en"]} if s.get("due_text") else {}))
                      for s in n["stages"]]
-    unlinked = sum(1 for it in n["items"] if not it.get("item_seq") and not it.get("entp_name"))
+    unlinked = sum(1 for it in n["items"] if not it.get("item_seq") and not match_firm(it))
     if unlinked:
         out["unlinked"] = unlinked          # 원문 업체명이 비어 어느 회원에게도 이어지지 않는 줄
     asks = []
@@ -97,8 +107,8 @@ def signals_for(doc: dict[str, Any], firm_rows: Iterable[dict[str, Any]]) -> lis
             if hit:
                 out.append(dict(_base(n), match={"seqs": hit}))
         else:
-            hit = sorted({s for it in n["items"] if it.get("entp_name")
-                          for s in by_name.get((name_key(it["item_name"]), entp_key(it["entp_name"])), [])})
+            hit = sorted({s for it in n["items"] if match_firm(it)
+                          for s in by_name.get((name_key(match_name(it)), entp_key(match_firm(it))), [])})
             if hit:
                 out.append(dict(_base(n), match={"check_seqs": hit}))
     return out
@@ -151,7 +161,7 @@ def watch_codes(doc: dict[str, Any]) -> dict[str, str]:
 
 def item_fingerprint(notice: dict[str, Any]) -> str:
     """공고 대상 묶음 지문(바뀜 감지용): 품목코드 또는 제품명|업체명을 정렬해 잇는다."""
-    keys = sorted(it.get("item_seq") or f"{name_key(it['item_name'])}|{entp_key(it.get('entp_name'))}"
+    keys = sorted(it.get("item_seq") or f"{name_key(match_name(it))}|{entp_key(match_firm(it))}"
                   for it in notice["items"])
     return hashlib.sha256("\n".join(keys).encode("utf-8")).hexdigest()[:16]
 
@@ -186,8 +196,8 @@ def payload(doc: dict[str, Any] | None = None, ingredients: dict[str, Any] | Non
                  source_name="식약처 재평가 공고", fingerprint=item_fingerprint(n))
         targets = [{"grp": it.get("group") or "", "no": it["no"], "item_seq": it.get("item_seq"),
                     "item_name": it["item_name"], "entp_name": it.get("entp_name"),
-                    "entp_key": entp_key(it.get("entp_name")) if it.get("entp_name") else None,
-                    "name_key": name_key(it["item_name"])} for it in n["items"]]
+                    "entp_key": entp_key(match_firm(it)) if match_firm(it) else None,
+                    "name_key": name_key(match_name(it))} for it in n["items"]]
         out.append({"signal": _signal_row(b), "targets": targets})
     for sig in ingredients["signals"]:
         out.append({"signal": _signal_row(sig), "targets": []})

@@ -5,7 +5,7 @@ name: GRM Editorial Hold Alert
 #
 # ## 안전 장치
 #  - 같은 날짜·단계·사유는 길마다 한 번만(이슈의 숨김 표식). 사유가 바뀌면 새 경보.
-#  - 수신자는 변수 `GRM_APPROVAL_MAIL_TO` 한 곳(주소 1개가 아니면 거부) — 결재 메일과 같다. 로그에는 수신자·키를 남기지 않는다.
+#  - 수신자는 비밀값 `GRM_APPROVAL_MAIL_TO`(없으면 같은 이름의 변수) 한 곳(주소 1개가 아니면 거부) — 결재 메일과 같다. 로그에는 수신자·키를 남기지 않는다.
 #  - 메일 실발송 스위치는 `GRM_EDITORIAL_HOLD_MAIL_ENABLED` — **기본 켜짐**, `false` 일 때만 끈다(대표가 직접 요청한 경보).
 #  - `claude/company-YYYY-MM-DD` 브랜치만(리허설 브랜치 제외). 쓰기 권한은 이슈뿐이다.
 # 비용: GitHub Actions 무료분 + Brevo 무료 티어. 신규 비밀값 없음(기존 NEWSLETTER_API_KEY 등).
@@ -51,7 +51,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           DISPATCH_DRY: ${{ github.event.inputs.dry_run }}
           GRM_EDITORIAL_HOLD_MAIL_ENABLED: ${{ vars.GRM_EDITORIAL_HOLD_MAIL_ENABLED }}
-          GRM_APPROVAL_MAIL_TO: ${{ vars.GRM_APPROVAL_MAIL_TO }}
+          GRM_APPROVAL_MAIL_TO: ${{ secrets.GRM_APPROVAL_MAIL_TO || vars.GRM_APPROVAL_MAIL_TO }}
           NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
           GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME }}
           GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}

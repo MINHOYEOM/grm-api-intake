@@ -1,7 +1,7 @@
 {
- "status": "본문 통과",
+ "status": "완료",
  "round": 2,
- "published": false,
+ "published": true,
  "code_gate": {
   "ran": true,
   "exit": 0,
@@ -1204,5 +1204,17 @@
   "reject": 0,
   "fails_total": 0,
   "notes_total": 20
+ },
+ "reply": {
+  "filled": 1,
+  "blank": [],
+  "saved_text": [],
+  "none": [
+   {
+    "card_id": "fda483-197442",
+    "firm": "Molecular PharmaGroup LLC",
+    "reason": "관찰 4는 충전 중 품질 점검의 합격 기준과 허용 결함 수를 정하지 않은 것이고, 사례 후보 K.C. Pharmaceuticals 는 100% 육안검사를 하지 않은 것이라 같은 문제가 아님"
+   }
+  ]
  }
 }

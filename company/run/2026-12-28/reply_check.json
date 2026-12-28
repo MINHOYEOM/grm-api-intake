@@ -1,0 +1,25 @@
+{
+ "issue": "2026-12-28",
+ "by": "회신 칸 교열 2026-12-28",
+ "reply_sha256": "5a7396f0b3c737979e3dc066acb31b368a991f8b350373ae477c9fe972137180",
+ "cards": [
+  {
+   "kind": "wl",
+   "card_id": "137530cbc9e1",
+   "result": "pass",
+   "against": "FDA 공식 서한",
+   "reason": "",
+   "note": "위반 2 판단의 `(b)(4) .` 은 공식 서한에서 공백 없이 `(b)(4).` 이다. 저장된 본문의 띄어쓰기를 따른 것이고 글자는 같다.",
+   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sss-company-738500-international"
+  },
+  {
+   "kind": "none",
+   "card_id": "fda483-197442",
+   "result": "pass",
+   "against": "저장된 본문",
+   "reason": "",
+   "note": "",
+   "url": ""
+  }
+ ]
+}

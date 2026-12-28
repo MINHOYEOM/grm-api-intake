@@ -183,7 +183,7 @@
   // 허가 목록에 없는 제품의 회수
   function off() {
     return SIGNALS.concat({ id: "recall-off", kind_code: "recall", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", url: "https://example.com/recall-2", title: "예시감초엑스과립 등 2품목 회수", title_en: "Recall of two herbal granule products",
-      summary: "미생물 한도 시험 부적합", summary_en: "Out-of-specification microbial limits", published: "2026-12-21", reach: ["unlisted_product"], products: ["예시감초엑스과립", "예시갈근탕엑스과립"], match: {} });
+      summary: "미생물 한도 시험 부적합", summary_en: "Out-of-specification microbial limits", published: "2026-12-21", reach: ["unlisted_item"], unlisted_items: ["예시감초엑스과립", "예시갈근탕엑스과립"], match: {} });
   }
   function five() {
     var pick = function (n) { return rows.slice(n, n + 3).map(function (r) { return r.item_seq; }); }, base = SIGNALS.slice(0, 2);

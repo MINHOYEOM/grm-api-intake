@@ -248,6 +248,8 @@ def seed_sql(doc: dict[str, Any]) -> str:
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     if sys.argv[1:] == ["seed"]:
         sys.stdout.write(seed_sql(load()) + "\n")
     else:

@@ -252,6 +252,21 @@ class SourceCompareConfirmTest(unittest.TestCase):
         self.assertIn("442건", self._confirm(rows, keys=keys)["MFDS"])
         self.assertEqual(self._confirm(rows[:1], keys=keys), {})
 
+    def test_quiet_feed_counts_only_with_proof_it_was_read(self):
+        """12-28 MHRA: 블로그 새 글 12-18(창 밖), 경보 2건은 규칙상 제외 — 수집 누락이 아니다."""
+        keys = {"MHRA Inspectorate": {"mhra_blog", "mhra_alert"}}
+        alert = self._row(key="mhra_alert", counts={"listed": 2})
+        def blog(**over):
+            return self._row(**{"key": "mhra_blog", "verdict": "source_quiet", "counts": {"listed": 0},
+                                "window": {"start": "2026-12-14"}, "feed": {"entries": 10, "newest": "2026-12-11"}, **over})
+        note = self._confirm([alert, blog()], keys=keys)["MHRA Inspectorate"]
+        self.assertIn("2건 중 놓침 0건", note)
+        self.assertIn("2026-12-11", note)
+        for bad in (dict(feed={}), dict(feed={"entries": 0, "newest": ""}), dict(feed={"entries": 10, "newest": ""}),
+                    dict(feed={"entries": 10, "newest": "2026-12-15"}), dict(partial=True), dict(counts={"listed": 1})):
+            with self.subTest(bad):
+                self.assertEqual(self._confirm([alert, blog(**bad)], keys=keys), {})
+
     def test_newest_report_wins(self):
         reports = [{"generated_at": "2026-12-21T06:55:08+09:00", "sources": [self._row(verdict="missed")]},
                    {"generated_at": "2026-12-20T06:55:08+09:00", "sources": [self._row()]}]

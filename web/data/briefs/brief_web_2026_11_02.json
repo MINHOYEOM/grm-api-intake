@@ -5989,7 +5989,7 @@
    "type_tag": "483",
    "headline_target": "Henogen SRL",
    "title_issue": "바이러스 벡터 제조 관리 데이터 부족",
-   "summary": "FDA가 Henogen SRL 바이러스 벡터 제조소(FEI 3005932318)를 11/22/2024 실사한 483이다. 발췌상 바이러스 벡터 제조에 관한 관리 데이터가 충분하지 않다는 지적으로 하류공정 배치기록(master record 000150367 v6.0) 등 관리기록이 거론됐으며, 관찰 상세는 공식원본 PDF 확인이 필요하다.",
+   "summary": "FDA가 Henogen SRL 바이러스 벡터 제조소(FEI 3005932318)를 11/22/2024 실사한 483이다. 바이러스 벡터 제조에 관한 관리 데이터가 충분하지 않다는 지적으로 하류공정 배치기록(master record 000150367 v6.0) 등 관리기록이 거론됐다. 관찰 상세는 공식원본 PDF에서 볼 수 있다.",
    "facts": [
     {
      "label": "발행일",
@@ -6017,7 +6017,7 @@
    "key_facts": [
     "실사일: 11/22/2024",
     "시설 유형: Viral Vector Manufacturer",
-    "지적(발췌): 바이러스 벡터 제조 관련 관리 데이터 부족",
+    "지적: 바이러스 벡터 제조 관련 관리 데이터 부족",
     "관련 기록: 하류공정 master record 000150367 v6.0"
    ],
    "implication": "하류공정 배치기록이 지적 대상으로 거론된 것은 단계가 많은 바이러스 벡터 공정에서 각 단계의 관리 데이터가 배치기록에 담기는지를 FDA가 본다는 신호다. 지적의 구체 항목은 공식원본 PDF로 확인해 둘 필요가 있다.",
@@ -6079,12 +6079,12 @@
    },
    "en": {
     "title_issue": "Insufficient viral vector control data",
-    "summary": "This is a 483 from the 11/22/2024 inspection by FDA of the Henogen SRL viral vector manufacturing site (FEI 3005932318). The excerpt indicates insufficient control data for viral vector manufacture and mentions control records such as the downstream process batch record (master record 000150367 v6.0); details of the observations need to be confirmed in the official source PDF.",
+    "summary": "This is a 483 from the 11/22/2024 inspection by FDA of the Henogen SRL viral vector manufacturing site (FEI 3005932318). FDA cited insufficient control data for viral vector manufacture, naming control records such as the downstream process batch record (master record 000150367 v6.0). Details of the observations are in the official source PDF.",
     "implication": "Naming the downstream process batch record as a subject of citation signals that FDA checks whether control data for each step of a multi-step viral vector process is captured in the batch record. The specific items cited should be confirmed in the official source PDF.",
     "key_facts": [
      "Inspection date: 11/22/2024",
      "Facility type: Viral Vector Manufacturer",
-     "Citation (excerpt): Insufficient viral vector control data",
+     "Citation: Insufficient viral vector control data",
      "Related record: Downstream process master record 000150367 v6.0"
     ],
     "checks": [

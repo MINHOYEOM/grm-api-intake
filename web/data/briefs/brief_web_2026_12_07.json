@@ -7846,7 +7846,7 @@
     "type": "gmp_deficiencies",
     "count": 6,
     "severity_summary": {
-     "기타": 4
+     "기타": 6
     },
     "rows": [
      {
@@ -7879,14 +7879,14 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제4.2호",
       "summary": "품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제6.3호",
       "summary": "미생물한도시험 적합성 평가의 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
@@ -8218,7 +8218,7 @@
     "type": "gmp_deficiencies",
     "count": 8,
     "severity_summary": {
-     "기타": 3
+     "기타": 8
     },
     "rows": [
      {
@@ -8230,21 +8230,21 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제6.1호 가목",
       "summary": "GMP 문서의 배포, 회수, 폐기 등의 관리 사항에 대한 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제6.1호",
       "summary": "제조(소분) 및 수입 의약품이 명확히 구분 관리됨의 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제15호",
       "summary": "회수방법의 완건성 및 적합성을 확인 하는 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
@@ -8258,7 +8258,7 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제8.1호 가목",
       "summary": "중요공정을 수행한 작업원의 성명, 작업 시간에 대한 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"
@@ -8272,7 +8272,7 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1의2] 제11.1호 나목",
       "summary": "기준일탈 조사에 대한 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"

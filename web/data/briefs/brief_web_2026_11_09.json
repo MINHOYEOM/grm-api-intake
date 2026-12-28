@@ -3495,7 +3495,7 @@
     "type": "gmp_deficiencies",
     "count": 8,
     "severity_summary": {
-     "기타": 7
+     "기타": 8
     },
     "rows": [
      {
@@ -3514,7 +3514,7 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제6.6호",
       "summary": "계산 시 사용하는 스프레드시트의 검증에 대한 추가 설명 자료를 제출할 것",
       "followup": "이행계획서 타당성 인정"

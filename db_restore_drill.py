@@ -29,10 +29,12 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+import db_backup_cron as dbc
 import db_backup_verify as dbv
 
 EXPECTED_FPR = "23C48C109F69820B410C3612F21828B7E6566191"
 MEMBERS = ("schema.sql", "data.sql", "counts.json", "verify_report.md")
+CRON_MEMBER = "cron.json"   # 2026-12-28 까지의 백업에는 없다
 # 로그인하지 않은 사람에게 한 줄도 보이면 안 되는 표. 되살린 DB 에서 권한까지 살아났는지 본다.
 MEMBER_TABLES = ("firm_watchlist", "user_interest", "user_feedback", "admin_user", "admin_audit_log", "newsletter_dispatch_log")
 SELF_TOLERANCE = 0.01
@@ -55,6 +57,15 @@ grant usage on schema extensions, auth to anon, authenticated, service_role;
 create publication supabase_realtime;
 alter database postgres set search_path to "$user", public, extensions;
 """
+
+# 임시 DB 에는 예약 확장(pg_cron)이 없다. 같은 이름·같은 인자의 표와 함수로 되살리는 문장만 돌려 본다. 예약은 실행되지 않는다.
+CRON_STUB = """
+create schema cron;
+create table cron.job (jobid bigint generated always as identity, jobname text, schedule text, command text, database text, active boolean);
+create function cron.schedule_in_database(job_name text, schedule text, command text, database text, username text default null, active boolean default true)
+  returns bigint language sql as $$ insert into cron.job (jobname, schedule, command, database, active) values ($1, $2, $3, $4, $6) returning jobid $$;
+"""
+_CALL = re.compile(r"\b(public|private)\.(\w+)\s*\(")
 
 # 화면이 실제로 부르는 공개 조회. (이름, 부를 문장, 개수를 꺼내는 길)
 SCREENS = (
@@ -145,7 +156,8 @@ def unpack(enc: Path, out: Path, key: str, passphrase: str = "", expected_fpr: s
             raise DrillError("백업을 풀지 못했습니다(파일이 상했거나 열쇠·암호가 다릅니다)") from None
         try:
             with tarfile.open(plain) as tar:
-                for name in MEMBERS:
+                has_cron = CRON_MEMBER in tar.getnames()
+                for name in (*MEMBERS, CRON_MEMBER) if has_cron else MEMBERS:
                     src = tar.extractfile(name)
                     if src is None:
                         raise KeyError(name)
@@ -217,6 +229,26 @@ FK_SQL = """select coalesce(json_agg(json_build_object('table', c.conrelid::regc
   from pg_constraint c where c.contype = 'f' and c.connamespace = 'public'::regnamespace"""
 
 
+def restore_cron(folder: Path, db: Database) -> tuple[list[str], list[str]]:
+    """예약 목록을 꺼진 상태로 넣어 보고, 예약이 부르는 함수가 되살아났는지 본다."""
+    path = folder / CRON_MEMBER
+    if not path.exists():
+        return ["- DB 예약: 이 백업에는 목록이 없습니다"], []
+    jobs = json.loads(path.read_text(encoding="utf-8"))
+    sql = folder / "cron.sql"
+    sql.write_text(CRON_STUB + dbc.restore_sql(jobs), encoding="utf-8")
+    if errors := db.load(sql):
+        return [], ["DB 예약을 넣지 못함: " + ", ".join(sorted({c for _, c in errors}))]
+    bad = []
+    got = db.json("select coalesce(json_agg(json_build_array(jobname, schedule, command, database, active) order by jobid), '[]') from cron.job")
+    if not jobs or got != [[j["jobname"], j["schedule"], j["command"], j["database"], False] for j in jobs]:
+        bad.append(f"DB 예약: 백업 {len(jobs)}개와 되살린 {len(got)}개가 다릅니다")
+    known = {tuple(f) for f in db.json("select json_agg(distinct array[n.nspname::text, p.proname::text]) from pg_proc p "
+                                       "join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'private')")}
+    bad += [f"DB 예약 {j['jobid']}: 부르는 함수가 되살아나지 않음" for j in jobs if set(_CALL.findall(j["command"])) - known]
+    return [f"- DB 예약 {len(got)}개를 꺼진 상태로 넣어 백업과 대조(원래 켜져 있던 것 {sum(j['active'] is True for j in jobs)}개)"], bad
+
+
 def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float, min_tables: int = 20) -> tuple[list[str], list[str]]:
     """(보고 줄, 불합격 사유)."""
     lines, bad = [], []
@@ -286,6 +318,10 @@ def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float
         if n != private_dumped.get(name):
             bad.append(f"private.{name}: 덤프 {private_dumped.get(name)}행인데 되살린 표 {n}행")
     lines.append(f"- private 스키마: 함수 {got}개 · 표 {len(private_tables)}개 · 행 {private_rows:,}개")
+
+    cron_lines, cron_bad = restore_cron(folder, db)
+    lines += cron_lines
+    bad += cron_bad
 
     # 4. 표 사이 연결. 자료 적재 중에는 외래키 검사가 꺼지므로(session_replication_role) 여기서 센다.
     unlinked = 0

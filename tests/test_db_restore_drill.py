@@ -87,7 +87,8 @@ class WiringTest(unittest.TestCase):
 
     def test_key_and_file_names_match_the_backup(self):
         self.assertIn(f"EXPECTED_FPR: {drill.EXPECTED_FPR}\n", BACKUP)
-        self.assertIn("tar -C work -czf \"${NAME}.tar.gz\" " + " ".join(drill.MEMBERS), BACKUP)
+        self.assertIn("tar -C work -czf \"${NAME}.tar.gz\" " + " ".join(drill.MEMBERS) + ' "${CRON[@]}"\n', BACKUP)
+        self.assertIn(f"CRON=({drill.CRON_MEMBER})", BACKUP)
         image = re.search(r"IMAGE: (\S+@sha256:[0-9a-f]{64})", DRILL)[1]
         self.assertIn(f"IMAGE: {image}\n", CHECK)
 

@@ -942,7 +942,8 @@ grm-api-intake/
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
 │  ├─ specs/mfds_masked_restore_1228.json         # 가린 글이 섞여 숨긴 실사 1문서에서 막대 밖에 보이는 지적 11줄 — backfill_mfds_masked_restore 가 읽음
 │  ├─ specs/mfds_row_split_1228.json              # 식약처 실사 1행·행정처분 70행을 나눈 새 줄(번호·분류·조항·국문) — backfill_mfds_row_split 이 읽음
-│  ├─ specs/mfds_gmp_refill_1228.json             # 다시 채우기 승인 묶음: 문서별로 넣을 지적·숨길 뭉친 글의 번호만 — refill_mfds_gmp_findings 가 대조
+│  ├─ specs/mfds_gmp_refill_1228.json             # 다시 채우기 승인 묶음: 문서별로 넣을 지적·숨길 뭉친 글의 번호, 글을 바꿀 지적의 새 글 md5 — refill_mfds_gmp_findings 가 대조
+│  ├─ specs/mfds_gmp_refill_text_1228.json        # 쪽이 갈려 끊긴 지적 3건의 이어진 글·국문(번역 outbox 와 같은 모양) — 승인 뒤 translations/outbox/ 로 옮겨 적용
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선
 │  ├─ specs/GRM_031_적용검증계획_2026-07-18.md             # 031 RPC 적용 전 검증 절차·롤백(2026-07-18 적용 완료)
 │  ├─ specs/GRM_퀴즈_운영설계_addendum_week회전_성장시스템_2026-07-18.md  # week 회전·성장 시스템 운영 규칙

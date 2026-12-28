@@ -369,7 +369,9 @@ end $$;
 reset request.jwt.claim.sub;
 create unique index on public.findings (raw_signal_id, md5(finding_text));
 insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, main_ingr_raw, content_sha)
-select (400000000 + g)::text, '크기정' || g, '크기제약' || (g % 3000) || '(주)', '크기제약' || (g % 3000),
+select (400000000 + g)::text, '크기정' || g,
+       case when g % 3000 >= 2700 then '크기바이오' else '크기제약' end || (g % 3000) || '(주)',
+       case when g % 3000 >= 2700 then '크기바이오' else '크기제약' end || (g % 3000),
        (5000 + g % 3000)::text, case when g % 5 = 0 then '취하' else '정상' end, '[M000001]크기성분' || (g % 400), repeat('a', 64)
   from generate_series(1, 42664) g;
 insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json)
@@ -392,20 +394,26 @@ insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.member_item (user_id, kind, item_key, label, mark)
 select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null
   from generate_series(1, 5) g;
+-- 화면에서 치는 동안 부르는 함수: 두 글자·흔한 말·회사 이름 전체·없는 이름·후보(허가 없는 업체)를 222 단독과 227 찾기로 각각 잰다.
+-- 계획을 한 번 만든 뒤의 값도 보려고 두 번씩 부르고 큰 쪽을 남긴다.
 do $$
-declare t0 timestamptz; ms_search numeric; ms_none numeric; ms_list numeric; ms_cand numeric; n int;
+declare q text; t0 timestamptz; a numeric; b numeric; worst numeric := 0; n int; line text := '';
 begin
-  t0 := clock_timestamp(); n := jsonb_array_length(public.member_firm_search('크기')->'items');
-  ms_search := extract(epoch from clock_timestamp() - t0) * 1000;
-  t0 := clock_timestamp(); perform public.member_firm_search('크기없음1');
-  ms_cand := extract(epoch from clock_timestamp() - t0) * 1000;
-  t0 := clock_timestamp(); perform public.member_firm_search('찾을수없는이름');
-  ms_none := extract(epoch from clock_timestamp() - t0) * 1000;
+  foreach q in array array['크기', '제약', '바이오', '크기제약1234', '크기없음1', '찾을수없는이름'] loop
+    a := 0; b := 0;
+    for i in 1..2 loop
+      t0 := clock_timestamp(); perform public.mfds_permit_firm_search(q, 20);
+      a := greatest(a, extract(epoch from clock_timestamp() - t0) * 1000);
+      t0 := clock_timestamp(); n := jsonb_array_length(public.member_firm_search(q, 20)->'items');
+      b := greatest(b, extract(epoch from clock_timestamp() - t0) * 1000);
+    end loop;
+    line := line || format(' %s[%s줄] 222=%s 227=%s;', q, n, round(a), round(b));
+    worst := greatest(worst, a, b);
+  end loop;
   t0 := clock_timestamp();
   perform public.member_signal_list_for('00000000-0000-0000-0000-0000000000f1'::uuid, null);
-  ms_list := extract(epoch from clock_timestamp() - t0) * 1000;
-  raise notice 'size timing ms: firm_search(broad, % rows)=% firm_search(candidate)=% firm_search(no hit)=% signal_list(5 firms)=%',
-    n, round(ms_search), round(ms_cand), round(ms_none), round(ms_list);
-  if greatest(ms_search, ms_cand, ms_none, ms_list) > 2500 then raise exception '응답 시간이 함수 상한의 절반을 넘었다'; end if;
+  a := extract(epoch from clock_timestamp() - t0) * 1000;
+  raise notice 'size timing ms:% signal_list(5 firms)=%', line, round(a);
+  if greatest(worst, a) > 2500 then raise exception '응답 시간이 함수 상한의 절반을 넘었다'; end if;
 end $$;
 select 'ok';

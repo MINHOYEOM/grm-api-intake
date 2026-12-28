@@ -272,8 +272,9 @@ def _wl_block(detail: dict[str, Any]) -> dict[str, Any] | None:
     return {"v": 1, "counts": [{"sev": "violation", "n": len(items)}], "items": items, "actions": []}
 
 
-# 식약처 결함 등급(원문 한국어) → 공통 코드. 화면 표기는 원문 낱말을 쓴다(아래 `label_ko`).
-_MFDS_SEV = {"치명": "critical", "치명적": "critical", "중요": "major", "기타": "other"}
+# 식약처 결함 등급(원문 한국어) → 공통 코드. 원문은 PIC/S 정의에 따라 중대·중요·기타로 적는다.
+# ★여기 없는 값(빈칸·'-*'·'**' 등)은 등급이 아니다 — '기타'로 채우지 않고 등급 없이 싣는다.
+MFDS_SEV = {"중대": "critical", "치명": "critical", "치명적": "critical", "중요": "major", "기타": "other"}
 
 
 def _mfds_block(detail: dict[str, Any]) -> dict[str, Any] | None:
@@ -282,7 +283,7 @@ def _mfds_block(detail: dict[str, Any]) -> dict[str, Any] | None:
         return None
     items = []
     for i, r in enumerate(rows):
-        sev = _MFDS_SEV.get(str(r.get("severity") or "").strip(), "other")
+        sev = MFDS_SEV.get(str(r.get("severity") or "").strip(), "")
         it = {"no": str(i + 1), "sev": sev, "text": str(r["summary"])}
         if r.get("area"):
             it["area"] = str(r["area"])
@@ -291,7 +292,7 @@ def _mfds_block(detail: dict[str, Any]) -> dict[str, Any] | None:
         if r.get("followup"):
             it["note"] = str(r["followup"])
         items.append(it)
-    items.sort(key=lambda it: SEVERITIES.index(it["sev"]))
+    items.sort(key=lambda it: SEVERITIES.index(it["sev"]) if it["sev"] else len(SEVERITIES))
     counts: dict[str, int] = {}
     for it in items:
         counts[it["sev"]] = counts.get(it["sev"], 0) + 1

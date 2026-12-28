@@ -36,9 +36,11 @@ class Evaluate(unittest.TestCase):
         r = sa.evaluate(rows, now=NOW)
         self.assertEqual((r["new"], r["verdict"]), (0, "ok"))
 
-    def test_sample_is_masked(self):
+    def test_result_has_no_address(self):
         rows = [c(i, "2026-12-04T15:00:00+01:00") for i in range(3)]
-        self.assertTrue(all("user0@example.com" != s for s in sa.evaluate(rows, now=NOW)["sample"]))
+        out = str(sa.evaluate(rows, now=NOW))
+        self.assertNotIn("@", out)
+        self.assertNotIn("***", out)
 
 
 if __name__ == "__main__":

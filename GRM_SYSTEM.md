@@ -550,7 +550,7 @@ grm-api-intake/
 ├─ automerge_gate.py               # [12-16] `automerge` 라벨 PR 자동 머지 판정(grm-automerge.yml). 필수 검사 test(+web/ 변경 시 build-deploy) 초록·충돌 없음일 때만 head 고정 squash 머지. 발행 PR·do-not-merge·포크는 거부+코멘트 1회. tests/test_automerge_gate.py
 ├─ findings_search_cache_health.py # [151] 검색 캐시 daily 갱신 감시(실패·신선 부족 → exit 1, grm-findings-search-cache-health.yml)
 ├─ indexnow_submit.py              # [검색 노출 2026-11-10] IndexNow 제출 — 배포 직후 새/변경 URL 을 네이버·빙에 통지(키 상수=공개값, render 가 /{키}.txt 방출). 수동 전수는 grm-indexnow-full.yml. tests/test_indexnow_submit.py
-├─ collect_mfds.py                 # 식약처 수집기
+├─ collect_mfds.py                 # 식약처 수집기 — 공고·공지·보도자료 3보드는 ENABLE_MFDS_NOTICE_BOARDS 로만 켠다(기본 꺼짐, 제목 거름 notice_* 는 제외 장부에 남김, 12-28)
 ├─ collect_mfds_admin_action.py    # 식약처 행정처분 수집기
 ├─ collect_mfds_gmp_cert.py        # 식약처 GMP 적합판정서·상태 수집기
 ├─ collect_mfds_gmp_inspection.py  # 식약처 GMP 실사 결과 수집기
@@ -746,6 +746,7 @@ grm-api-intake/
 ├─ backfill_recall_detail.py           # 기존 발행 회수 카드에 결정론 상세 소급 병합
 ├─ collect_rum_referrer_paths.py       # RUM 유입 출처와 도착 경로 교차 집계
 ├─ db_backup_verify.py                # DB 덤프와 라이브의 표별 행 수 대조
+├─ db_restore_drill.py              # [되살리기 연습 2026-12-28] 백업을 임시 Postgres 에 되살려 행 수·연결·권한·화면 조회 대조. 운영 DB 쓰기 없음, 로그에 자료·열쇠 없음 (grm-db-restore-drill.yml)
 ├─ db_io_health.py                    # DB 디스크·WAL 보관 지연·체크포인트 sync 시간 30분 점검(174) + 메모리 85%·스왑 90% 동시 초과. 무거운 작업이 끝날 때마다 한 번 더 돈다
 ├─ db_size_health.py                  # DB 크기의 한도 도달 시점과 갑작스러운 증가 주간 점검
 ├─ deficiency_ko_apply.py              # PMDA·MHRA 지적 사례의 한국어 칸 반영
@@ -956,6 +957,8 @@ grm-api-intake/
    ├─ grm-en-search-demand-refresh.yml # [구글 개방 K1] 주 1회 화 10:41 KST — en_search_demand_refresh.py → 명단 바뀌면 PR(자동 머지 없음)
    ├─ grm-ci-shard-timings.yml       # CI 샤드 배분 기록 주간 갱신(토 14:05 KST) — 최근 성공 실행 실측 중앙값, 8% 이상 나아질 때만 PR·CI green 뒤 머지
    ├─ grm-monthly-topics.yml         # [월간 주제 모음] 주 1회 — monthly_topics_refresh.py → 변경 시 PR·골든 재동결·CI green 뒤 머지
+   ├─ grm-db-restore-drill.yml       # [되살리기 연습 2026-12-28] 수동 전용 — 지금 뜨거나(fresh) 저장된 암호화 백업(artifact)을 네트워크 없는 임시 DB 에 되살려 대조, 끝나면 삭제
+   ├─ grm-db-restore-drill-check.yml # [되살리기 연습] PR 검사 — 지어낸 백업을 일부러 깨뜨려 도구가 잡는지 확인
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST

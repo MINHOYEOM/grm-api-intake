@@ -112,6 +112,7 @@ class ViewTest(unittest.TestCase):
         self.b = _d("B", "beta", [_f("b1", ko="비슷한 본문", orig="Similar body")])
         self.b2 = _d("B2", "beta", [_f("b2")])
         self.c = _d("C", "gamma", [_f("c1", orig="한글 원문")])      # 영어판에서 빠진다
+        self.a["finding_order"] = {"a2": [4, 4]}                   # 원문 번호를 아는 지적은 하나
         self.a2 = _d("A2", "alpha", [_f("a3")])
         self.by_id = {d["document_id"]: d for d in (self.a, self.b, self.b2, self.c, self.a2)}
         self.entries = [["a2", "B", "b1", 0.7], ["a1", "B2", "b2", 0.6], ["a1", "C", "c1", 0.5],
@@ -119,7 +120,7 @@ class ViewTest(unittest.TestCase):
 
     def test_doc_view_filters(self):
         rows = render.doc_similar_view(self.a, self.entries, self.by_id, "ko", None)
-        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 2), ("C", 1)])
+        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 4), ("C", None)])
         self.assertEqual(rows[0]["excerpt"], "비슷한 본문")
         en = render.doc_similar_view(self.a, self.entries, self.by_id, "en", None)
         self.assertEqual([r["slug"] for r in en], ["B"])

@@ -484,7 +484,7 @@ class CollectDocumentsTest(unittest.TestCase):
         fdr.post_search = lambda *a, **k: {"pages": 1, "documents": live}
         args = ["--supabase-url", "https://x.supabase.co", "--supabase-anon-key", "k",
                 "--out", str(out), "--skip-similar", "--skip-clauses", "--skip-gmp-cert",
-                "--skip-detail-en", "--skip-ncr"]
+                "--skip-detail-en", "--skip-order", "--skip-ncr"]
         with mock.patch.object(fdr, "enrich_mfds_attendees", return_value=0), \
                 mock.patch("sys.stdout", io.StringIO()):
             for run in (1, 2):

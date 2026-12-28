@@ -423,7 +423,8 @@ begin
 end $$;
 \ir ../../web/migrations/227_member_signal_own_recalls.sql
 
--- 운영 크기로 잰 응답 시간: 허가 42,664품목(회사 3,000곳), 회수·처분 1,326건(허가 없는 업체 110곳 몫 포함), 지적 2만 줄.
+-- 운영 크기로 잰 응답 시간: 허가 42,664품목(회사 3,000곳), 회수·처분 1,326건(허가 없는 업체 110곳 몫 포함), 지적 2만 줄,
+-- 실사 1,000건·지적 4,500줄(운영 12-29 261건·1,172줄의 약 4배). 회원 5곳 가운데 크기제약1~5 는 실사가 이어진다.
 -- 운영 findings 처럼 (raw_signal_id, md5(finding_text)) 색인. 잰 값은 notice 로 남기고, 함수 상한(5초)의 절반을 넘으면 실패.
 reset request.jwt.claim.sub;
 create unique index on public.findings (raw_signal_id, md5(finding_text));
@@ -450,12 +451,12 @@ select 'size-f' || g, case when g <= 1326 then 'size-' || g else 'other-' || g e
   from generate_series(1, 20000) g;
 insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json)
 select 'size-i' || g, 'MFDS', 'gmp-inspection', '2026-10-01', '크기 실사', '크기제약' || (g % 3000) || '(주)', 'https://example.test/i', '{}'
-  from generate_series(1, 261) g;
+  from generate_series(1, 1000) g;
 insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status,
                              source, document_type, firm_name, inspection_date)
-select 'size-if' || g, 'size-i' || (g % 261 + 1), '실사원문' || g, '크기 실사 지적', 'KO', 'ok', 'accepted',
-       'MFDS', 'gmp-inspection', '크기제약' || ((g % 261 + 1) % 3000) || '(주)', '2026-09-01'
-  from generate_series(1, 1172) g;
+select 'size-if' || g, 'size-i' || (g % 1000 + 1), '실사원문' || g, '크기 실사 지적', 'KO', 'ok', 'accepted',
+       'MFDS', 'gmp-inspection', '크기제약' || ((g % 1000 + 1) % 3000) || '(주)', '2026-09-01'
+  from generate_series(1, 4500) g;
 analyze public.mfds_permit_item; analyze public.raw_signals; analyze public.findings;
 analyze public.mfds_signal_scope; analyze public.mfds_signal_product;
 insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
@@ -481,7 +482,9 @@ begin
   t0 := clock_timestamp();
   perform public.member_signal_list_for('00000000-0000-0000-0000-0000000000f1'::uuid, null);
   a := extract(epoch from clock_timestamp() - t0) * 1000;
-  raise notice 'size timing ms:% signal_list(5 firms)=%', line, round(a);
+  raise notice 'size timing ms:% signal_list(5 firms, inspections %)=%', line,
+    (select count(*) from jsonb_array_elements(public.member_signal_list_for('00000000-0000-0000-0000-0000000000f1'::uuid, null)->'items') i
+      where i->>'kind_code' = 'inspection'), round(a);
   if greatest(worst, a) > 2500 then raise exception '응답 시간이 함수 상한의 절반을 넘었다'; end if;
 end $$;
 select 'ok';

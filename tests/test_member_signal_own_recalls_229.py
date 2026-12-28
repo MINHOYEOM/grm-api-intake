@@ -63,6 +63,9 @@ class Migration229(unittest.TestCase):
         self.assertIn("'reach', case when o.scopes is not null then to_jsonb(o.scopes) end", b)
         self.assertNotIn("'scope', case", b)
 
+    def test_added_at_is_ingested_at(self) -> None:
+        self.assertIn("'added_at', o.ingested_at", body(UP))
+
     def test_https_only_url(self) -> None:
         self.assertIn("case when o.official_url ~ '^https://' then o.official_url end", body(UP))
 

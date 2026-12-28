@@ -71,7 +71,7 @@ as $$
        and sc.scopes && array['firm', 'gmp_cert', 'dosage_form']::text[]
        and public.mfds_entp_key(sc.firm_name) in (select distinct p.entp_key from prods p)
   ), own as (
-    select r.raw_signal_id, r.source_kind, r.title, r.published_date, r.official_url,
+    select r.raw_signal_id, r.source_kind, r.title, r.published_date, r.official_url, r.ingested_at,
            l.seqs, l.check_seqs, o.scopes, o.forms
       from (select raw_signal_id from own_link union select raw_signal_id from own_scope) x
       join public.raw_signals r on r.raw_signal_id = x.raw_signal_id
@@ -142,6 +142,8 @@ as $$
                                        and f.review_status <> 'rejected' and f.finding_text_ko <> ''), ''),
                'summary_en', null, 'published', o.published_date,
                'url', case when o.official_url ~ '^https://' then o.official_url end, 'ref', false,
+               -- 알림(225)이 '켠 뒤에 들어온 것'을 가르는 시각. 수집 적재 시각(ignore-duplicates 라 다시 수집해도 그대로).
+               'added_at', o.ingested_at,
                'match', jsonb_strip_nulls(jsonb_build_object('seqs', o.seqs, 'check_seqs', o.check_seqs)))
              || jsonb_strip_nulls(jsonb_build_object(
                'reach', case when o.scopes is not null then to_jsonb(o.scopes) end,

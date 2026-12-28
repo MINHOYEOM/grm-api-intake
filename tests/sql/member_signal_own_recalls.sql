@@ -19,7 +19,7 @@ create function auth.uid() returns uuid language sql stable as $$
 -- 수집 정본 raw_signals 는 이 시험에 필요한 칸만(운영 표의 칸 이름·형 그대로)
 create table public.raw_signals (
   raw_signal_id text primary key, source text, source_kind text, published_date text, title text, firm_name text,
-  official_url text, raw_json text, row_json text);
+  official_url text, raw_json text, row_json text, ingested_at timestamptz not null default now());
 -- 공개 지적사항 findings 도 229 가 읽는 칸만(운영 칸 이름·형 그대로)
 create table public.findings (
   finding_id text primary key, raw_signal_id text, finding_text text, finding_text_ko text, finding_language text,
@@ -100,6 +100,8 @@ begin
     raise exception '사유 여럿'; end if;
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%' and coalesce(i->>'summary', '') = '') then
     raise exception '사유가 빈 회수·처분'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%' and coalesce(i->>'added_at', '') = '') then
+    raise exception 'added_at 이 빈 회수·처분(알림이 조용히 빠진다)'; end if;
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%' and i->>'summary_en' is not null) then
     raise exception '영문 사유를 지어냈다'; end if;
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-1';

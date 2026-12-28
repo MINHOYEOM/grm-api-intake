@@ -67,7 +67,7 @@ jobs:
 
   failure-issue:
     needs: notify
-    if: ${{ always() && github.event_name == 'schedule' && needs.notify.result != 'skipped' }}
+    if: ${{ always() && github.event_name == 'schedule' }}
     permissions:
       issues: write
     uses: ./.github/workflows/grm-schedule-failure-issue.yml

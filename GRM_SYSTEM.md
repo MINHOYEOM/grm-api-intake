@@ -819,6 +819,7 @@ grm-api-intake/
 │  ├─ migrations/219_firm_site_link.sql # 같은 공장의 다른 기관 기록 표와 읽기 함수 firm_site_records(FEI 목록) — 업체 화면이 식약처 실사 등을 같은 이력에 놓는다
 │  ├─ migrations/220_wl_fei_inspection_statement.sql # 경고서한 첫 문장(공장·FEI·실사일) 162통 — 빠진 483 연결과 빈 FEI 를 FDA 실사 자료와 맞을 때만 되찾는다
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
+│  ├─ migrations/227_search_term_rows.sql # (미적용) 통합 검색의 용어·낱말·조항 검색을 한 번에 답하고 저장해 두는 함수, 뜻이 다른 용어 연결 55건 삭제
 │  ├─ migrations/222_mfds_permit_store.sql # 식약처 허가 품목 표(품목코드 1줄, 코드 없는 성분 배열 포함)·성분 코드 사전(같은 물질 여러 코드 = group_key)·바뀐 칸 이력(한국 날짜)·이어하기 지점. 표는 service_role 만, 읽기는 authenticated jsonb 함수 4개(회사 찾기·회사 품목(키+번호, 총 건수·쪽)·품목 상세·성분 역검색). **미적용**. 시험 `tests/test_mfds_permit_store_222.py`
 │  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 메모(`member_note`)·제품별 답(`member_answer`) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)

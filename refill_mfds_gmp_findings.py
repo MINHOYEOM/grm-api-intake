@@ -9,7 +9,8 @@
   · 빈칸만 다르면 저장된 글을 그대로 둔다.
   · 다시 읽었을 때 나오지 않는 옛 지적은 지우지도 숨기지도 않는다. 원문의 줄도 두고 `absent` 에 번호만 적는다.
   · 새 줄에만 옛 순번 다음 번호를 주고, 순번을 원문의 줄(`ordinal`)에 적어 다시 돌려도 같은 번호가 나오게 한다.
-  · 쪽 경계에서 갈렸거나 빈 분야·중대도가 채워진 지적은 새로 넣지 않는다. 옛 글을 새 글로 바꿀 목록만 내고, 번역 세션이
+  · 쪽 경계에서 갈렸거나 빈 분야·중대도가 채워진 지적은 새로 넣지 않고 저장된 글을 둔다(`text_kept` 에 번호만 적는다).
+    `--fill-text` 를 주면 옛 글을 새 글로 바꿀 목록을 내고, 번역 세션이
     `findings_translate.py --export-restore` 로 원문과 국문을 함께 바꾼다(번호 유지).
   · 뭉친 글 1건은 새 줄이 모두 공개된 것을 다시 읽어 확인한 뒤에 숨긴다(지우지 않는다).
 
@@ -149,10 +150,11 @@ def spec_documents() -> set[str]:
 
 
 def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[str, Any]], *, today: date,
-                  spec_ids: "set[str] | frozenset[str]" = frozenset()) -> dict[str, Any]:
+                  spec_ids: "set[str] | frozenset[str]" = frozenset(), fill: bool = False) -> dict[str, Any]:
     """저장된 문서·다시 읽은 원문·저장된 지적 → 할 일(순수). `why` 가 비어야 쓴다.
 
-    raw = 순번을 적은 새 원문, insert = 넣을 지적, grown = 글만 바꿀 지적(번호 유지), hide = 숨길 뭉친 글.
+    raw = 순번을 적은 새 원문, insert = 넣을 지적, grown = 글만 바꿀 지적(번호 유지, `fill` 일 때),
+    text_kept = 새로 읽은 글이 다르지만 저장된 글을 둔 지적, hide = 숨길 뭉친 글.
     """
     old_raw = recollect._payload(row.get("raw_json"))
     rows = [{k: v for k, v in r.items() if k != "ordinal"} for r in new_raw.get("gmp_deficiencies") or []]
@@ -185,9 +187,10 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
         numbered[j] = keep_wording(anchors[i][2] or _cells(anchors[i][1], numbered[j]), numbered[j])
         rows[j], texts[j] = numbered[j], fe._gmp_table_text(numbered[j])
     grown = [(i, j) for i, j in grown if anchors[i][1] != texts[j]]
-    # 숨기거나 반려한 지적은 글이 달라져도 옛 줄을 둔다 — 새 글을 적으면 다시 뽑을 때 새 지적으로 되살아난다.
+    # 글이 달라져도 옛 줄을 둔다(`fill` 이면 공개된 지적만 새 글로 바꿀 목록에 올린다). 숨기거나 반려한 지적은 언제나 옛 줄이다 — 새 글을 적으면 다시 뽑을 때 새 지적으로 되살아난다.
     by_text = {str(f.get("finding_text") or ""): f for f in live}
-    held = [(i, j) for i, j in grown if anchors[i][2] and anchors[i][1] in by_text and not split.is_public(by_text[anchors[i][1]])]
+    held = [(i, j) for i, j in grown if anchors[i][2] and anchors[i][1] in by_text
+            and not (fill and split.is_public(by_text[anchors[i][1]]))]
     grown = [g for g in grown if g not in held]
     for i, j in held:
         numbered[j] = {**anchors[i][2], "ordinal": anchors[i][0]}
@@ -249,6 +252,7 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     why += bad_signal
     todo = bool(insert or grown_items or hide or bad_signal)
     return {"document_id": row.get("document_id"), "raw": raw, "insert": insert, "grown": grown_items, "hide": hide,
+            "text_kept": [by_text[anchors[i][1]]["finding_id"] for i, _ in held],
             "kept": len(live) - len(hide) - len(grown_items), "masked": len(covered - set(by_text)),
             "too_short": len(dropped), "absent": [f["finding_id"] for f in absent],
             "same_sentence": _repeated(rows), "todo": todo, "why": why if todo else []}
@@ -287,7 +291,8 @@ def _hide(store: Any, rid: str, ids: list[str], by: list[str], reason: str) -> N
     store.supersede([{"finding_id": i, "raw_signal_id": rid, "superseded_by": by, "reason": reason} for i in ids])
 
 
-def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: str, today: date) -> dict[str, Any]:
+def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: str, today: date,
+        fill: bool = False) -> dict[str, Any]:
     """mode: preview | apply. store = rows·findings·replace_raw·insert·supersede. 문서 하나씩 끝낸다."""
     report: dict[str, Any] = {"mode": mode, "documents": len(doc_ids), "new_rows": 0, "hidden_rows": 0, "grown_rows": 0,
                               "written": 0, "blocked": 0, "failed": 0, "items": [], "restore_items": []}
@@ -306,8 +311,8 @@ def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: st
             report["blocked"] += 1
             continue
         plan = plan_document(row, fresh.get("raw_json") or recollect._payload(row.get("raw_json")),
-                             store.findings(row["raw_signal_id"]), today=today, spec_ids=spec_ids)
-        item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence")}, new=len(plan["insert"]),
+                             store.findings(row["raw_signal_id"]), today=today, spec_ids=spec_ids, fill=fill)
+        item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence", "text_kept")}, new=len(plan["insert"]),
                     grown=len(plan["grown"]), hide=len(plan["hide"]))
         if not plan["todo"] or plan["why"]:
             item["outcome"] = "막음" if plan["why"] else "그대로"
@@ -397,6 +402,7 @@ def main(argv: "list[str] | None" = None) -> int:
     p.add_argument("--files-dir", help="받아 둔 결과서 폴더(<문서번호>.bin). 주면 식약처에 요청하지 않는다.")
     p.add_argument("--report-path", help="결과 JSON. apply 는 필수(되돌리기에 쓴다), rollback 은 이 파일을 읽는다.")
     p.add_argument("--restore-plan-path", help="글만 바꿀 지적 목록(findings_translate.py --export-restore 입력).")
+    p.add_argument("--fill-text", action="store_true", help="빈 분야·중대도가 채워졌거나 잘린 뒷부분이 이어진 공개 지적도 글 바꿀 목록에 올린다(기본은 저장된 글 유지).")
     p.add_argument("--supabase-url", help="미지정 시 $SUPABASE_URL")
     p.add_argument("--service-role-key", help="미지정 시 $SUPABASE_SERVICE_ROLE_KEY")
     args = p.parse_args(argv)

@@ -92,12 +92,14 @@ class PlanTest(unittest.TestCase):
 
     def test_split_finding_keeps_its_number(self):
         head, whole = line(2, "원자재 시험성적서를"), line(2, "원자재 시험성적서를 확인한 기록을 남길 것")
-        p = plan([line(1), head], [line(1), whole, line(3)])
+        kept = plan([line(1), head], [line(1), whole, line(3)])
+        self.assertEqual((kept["why"], kept["grown"], len(kept["insert"]), kept["kept"]), ([], [], 1, 2))
+        p = plan([line(1), head], [line(1), whole, line(3)], fill=True)
         self.assertEqual((p["why"], len(p["insert"]), p["kept"]), ([], 1, 1))
         item, old = p["grown"][0], live_of(stored([line(1), head]))[1]
         self.assertEqual((item["finding_id"], item["finding_text_old_md5"]), (old["finding_id"], tool.split.md5(old["finding_text"])))
         self.assertEqual(item["finding_text"], fe._gmp_table_text(whole))
-        moved = plan([line(1), head], [line(8), line(1), whole])             # 앞에 새 줄이 끼어도 순번은 2 그대로
+        moved = plan([line(1), head], [line(8), line(1), whole], fill=True)             # 앞에 새 줄이 끼어도 순번은 2 그대로
         self.assertEqual([r["ordinal"] for r in moved["raw"]["gmp_deficiencies"]], [3, 1, 2])
         # 글을 바꾼 뒤 다시 돌려도 그 지적을 새로 넣지 않는다
         row = {**stored([line(1), head]), "raw_json": json.dumps(p["raw"], ensure_ascii=False)}
@@ -139,13 +141,19 @@ class PlanTest(unittest.TestCase):
     def test_blank_area_or_severity_filled_later_keeps_the_number(self):
         old = [line(1), line(2, area="", sev=""), line(3, area="")]
         new = [line(1), line(2, area="제조", sev="중요"), line(3, area="시험실")]
-        p = plan(old, new)
         live = live_of(stored(old))
+        # 기본은 저장된 글을 둔다 — 원문의 줄도 옛 줄이라 다시 뽑아도 같은 번호만 나온다
+        kept = plan(old, [line(9)] + new)
+        self.assertEqual((kept["why"], kept["grown"], len(kept["insert"]), kept["text_kept"]), ([], [], 1, ids(live)[1:]))
+        self.assertEqual(kept["raw"]["gmp_deficiencies"][1:], [{**r, "ordinal": n} for n, r in enumerate(old, 1)])
+        self.assertLessEqual(set(ids(live)), set(self.after(stored(old), kept)))
+        p = plan(old, new, fill=True)
         self.assertEqual((p["why"], p["insert"], p["absent"]), ([], [], []))
         self.assertEqual([(g["finding_id"], g["finding_text"]) for g in p["grown"]],
                          [(live[i]["finding_id"], fe._gmp_table_text(new[i])) for i in (1, 2)])
         # 앞에 새 줄이 끼는 일과 겹쳐도 순번은 그대로다. 줄 없이 글만 아는 옛 지적도 마찬가지다
         self.assertEqual([r["ordinal"] for r in plan(old, [line(9)] + new)["raw"]["gmp_deficiencies"]], [4, 1, 2, 3])
+        self.assertEqual([r["ordinal"] for r in plan(old, [line(9)] + new, fill=True)["raw"]["gmp_deficiencies"]], [4, 1, 2, 3])
         text = fe._gmp_table_text(old[1])
         self.assertEqual(fe.carry_gmp_ordinals([(7, text, {})], [line(9), new[1]])[0][1]["ordinal"], 7)
 
@@ -162,7 +170,7 @@ class PlanTest(unittest.TestCase):
         self.assertEqual((only_text["why"], only_text["grown"], len(only_text["insert"])), ([], [], 1))
         self.assertEqual(only_text["raw"]["gmp_deficiencies"][1]["summary"], old[0]["summary"])
         # 빈 분야가 함께 채워지면 분야만 바꾸고 문장의 표기는 저장된 그대로 둔다
-        q = plan([{**old[0], "area": ""}, line(2)], new)
+        q = plan([{**old[0], "area": ""}, line(2)], new, fill=True)
         self.assertEqual([g["finding_text"] for g in q["grown"]], [fe._gmp_table_text(old[0])])
         self.assertEqual([r["ordinal"] for r in p["raw"]["gmp_deficiencies"]], [3, 1, 2])
         self.assertEqual(fe.carry_gmp_ordinals([(7, first["finding_text"], {})], new)[0][1]["ordinal"], 7)
@@ -171,13 +179,27 @@ class PlanTest(unittest.TestCase):
         old, new = [line(1, "원자재 입고 검 토 기록을 남길 것"), line(2)], [line(9), line(1, "원자재 입고 검토 기록을 남길 것", sev="중요"), line(2), line(3)]
         live = live_of(stored(old))
         live[0]["review_status"] = "rejected"
-        p = plan(old, new, live)
+        p = plan(old, new, live, fill=True)
         self.assertEqual((p["why"], p["grown"], len(p["insert"])), ([], [], 2))
         self.assertEqual(p["raw"]["gmp_deficiencies"][1], {**old[0], "ordinal": 1})
         self.assertIn(live[0]["finding_id"], self.after(stored(old), p))
         again = tool.plan_document({**stored(old), "raw_json": json.dumps(p["raw"])}, payload(new),
                                    live + [{**f, "scope_status": "ok"} for f in p["insert"]], today=DAY)
         self.assertEqual((again["todo"], again["raw"]), (False, p["raw"]))
+
+    def test_stored_finding_the_extractor_now_drops_stays(self):
+        # 짧은 진짜 지적을 추출기가 서식으로 보고 버려도, 저장된 지적은 숨기지도 글을 바꾸지도 않는다
+        old = [line(1), line(2, "차압 관리 미흡")]
+        row = stored(old)
+        live = live_of(row)
+        self.assertEqual(len(live), 2)
+        with mock.patch.object(fe, "_gmp_is_boilerplate", side_effect=lambda t: "차압" in t), \
+                mock.patch.object(fe, "_GMP_MIN_SUMMARY_CHARS", 99):
+            self.assertEqual(len(live_of(row)), 1)
+            p = plan(old, [line(9)] + old, live)
+        self.assertEqual((p["why"], p["hide"], p["absent"], p["grown"], p["kept"], len(p["insert"])), ([], [], [], [], 2, 1))
+        self.assertEqual(p["raw"]["gmp_deficiencies"][2], {**old[1], "ordinal": 2})
+        self.assertIn(live[1]["finding_id"], self.after(row, p))      # 추출기가 고쳐지면 같은 번호로 다시 나온다
 
     def test_same_sentence_is_split_by_basis_then_order(self):
         said = "기록서 작성 절차를 마련할 것"

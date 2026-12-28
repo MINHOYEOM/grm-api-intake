@@ -6,8 +6,8 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.374` |
-| 최종 수정일 | 2026-12-27 |
+| 문서 버전 | `v1.375` |
+| 최종 수정일 | 2026-12-28 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
 | 웹사이트 | https://grm-solutions.com (브리프 `/`·`/archive/`, 지적사항 검색 `/findings/`) |
@@ -813,6 +813,7 @@ grm-api-intake/
 │  ├─ migrations/188_rum_country_spike_filter.sql # 방문 통계 나라 단위 급증 거르기 — 한국 제외, 나라 하루 ≥20·평소 중앙값×10·직접 유입 동반이면 평소 값으로 깎고 직접·데스크톱·일 합계에서 같은 양 차감. 판정 내역 `rum_anomaly_countries`(cut·watch), 요약 `capped_countries`
 │  ├─ migrations/217_wl_fei_recipient_rule.sql # 경고서한 지적의 시설번호(FEI) 읽기 규칙 — 회신 안내·첫 문장의 여러 꼴을 읽고, 번호가 둘 이상·웹사이트 검토·FDA 자료와 이름이나 나라가 어긋나는 편지는 비워 까닭을 남긴다(`grm_wl_fei_plan`). 매일 연결이 본문이 바뀐 편지도 다시 본다(**미적용**, 대표 승인 뒤). 시험 `tests/test_wl_fei_recipient_rule_217.py`·`tests/sql/wl_fei_recipient_rule.sql`
 │  ├─ migrations/218_finding_cfr_refs_fix.sql # 지적 조항칸 정정 — 계획(cfr_refs_fix_plan.py)을 지금 값이 old 와 같은 행에만 적용하고 finding_clause 엣지를 따라 고친다. 모든 변경은 axis_fix_backup. 본문 직접 인용(113)은 컨설턴트 권고 문장을 읽지 않는다(**미적용**, 대표 승인 뒤). 시험 `tests/test_finding_cfr_refs_fix_218.py`·`tests/sql/finding_cfr_refs_fix.sql`
+│  ├─ migrations/221_member_items.sql # 회원의 회사·제품·원료(`member_item`)와 처리 메모(`member_note`) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
 │  ├─ migrations/160_funnel_inline_keys.sql # 구독 깔때기 허용 키 가산 — 본문 속 줄형 구독 칸 `inline_top_*`·`inline_mid_*`·`inline_end_*`(view/submit)(060·071·076 CHECK·RPC, 084·087 은 제출 키만). 기존 키·인자·반환 형태 무변경
@@ -965,6 +966,7 @@ grm-api-intake/
    ├─ grm-country-names-sql-check.yml  # [나라 이름표] 057 위에 215 를 격리 PostgreSQL 에서 실행(함수 번호·권한·표 재작성·잠금·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-rum-excess-sql-check.yml     # [방문 통계] 188 상태 위에 216 을 격리 PostgreSQL 에서 실행(겹침·합계 일치·권한·되돌리기) — PR 경로 필터, 비밀값·운영 DB 없음
    ├─ grm-search-term-sql-check.yml      # [검색어 모으기] 212 를 격리 PostgreSQL 에서 실행(거르기·상한·권한·보관·되돌리기) — PR 경로 필터, 비밀값 없음
+   ├─ grm-member-items-sql-check.yml     # [회원 자료] 221 을 격리 PostgreSQL 에 얹고 다른 회원·비로그인으로 접근해 본다 — PR 경로 필터, 비밀값 없음
    ├─ grm-web-deploy.yml, grm-web-publish.yml, grm-delta-bridge.yml, grm-publish-watchdog.yml, grm-schedule-catchup.yml, grm-schedule-failure-issue.yml
    ├─ grm-newsletter-send.yml, grm-watchlist-notify.yml, grm-admin-backend-deploy.yml
    ├─ grm-brief-audit.yml, grm-reconciliation.yml, grm-supabase-keepalive.yml

@@ -1,22 +1,29 @@
-"""식약처 재평가 공고 → 회원 시그널 자료(공개 화면 미사용 초안).
+"""식약처 재평가 공고 → 회원 시그널(migration 224 member_signal_list 와 같은 모양). 공개 화면 미사용 초안.
 
-자료: web/data/mfds_reevaluation_notices.json (공고 원문에서 읽은 번호·제목·주소·단계별 기한·대상 품목만).
-- 품목코드가 있는 공고(match=item_seq)는 허가 자료 item_seq 로 바로 잇는다.
-- 품목코드가 없는 공고(match=name_and_firm)는 제품명과 업체명이 둘 다 맞을 때만 '확인 필요'로 둔다.
-- 취하·유효기간만료 등 정상이 아닌 품목에는 기한을 띄우지 않는다.
-- 지난 단계는 '지난 기한'으로 구분하고, 다음에 올 기한이 먼저 온다.
+자료: web/data/mfds_reevaluation_notices.json — 공고 원문에서 읽은 번호·제목·주소·단계별 기한·대상 품목만.
+- 시그널 id 는 공고마다 하나: 'mfds-notice:ntc0004:<seq>'. 해당 품목은 match 에 모은다.
+- 품목코드가 있는 공고는 match.seqs(곧바로 해당). 코드 없는 공고는 제품명과 업체명이 둘 다 맞는 품목만
+  match.check_seqs(확인 필요) + asks 'target'. 업체명이 빈 원문 줄은 이름만으로 잇지 않는다.
+- 취하·유효기간만료 품목도 그대로 넣는다(화면이 허가 자료 상태로 기한에서 뺀다).
+- stages 는 지난 단계까지 모두, label 은 단계 이름만. 지난 기한·다음 기한은 화면이 오늘 날짜로 정한다.
+  단계가 하나인 공고는 due·due_label 로 준다.
+- `python mfds_reeval.py seed` → migration 224 의 시드 블록(원문 자료와 시드가 갈리지 않게 시험이 대조한다).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
-from datetime import date
+import sys
 from pathlib import Path
 from typing import Any, Iterable
 
 DATA = Path(__file__).resolve().parent / "web" / "data" / "mfds_reevaluation_notices.json"
-ACTIVE = "정상"
 _ENTP_STRIP_RE = re.compile(r"\(주\)|㈜|\(유\)|\(재\)|\(사\)|주식회사|유한회사|유한책임회사|\s+")
+TARGET_ASK = {"id": "target", "label": "재평가 대상 여부", "label_en": "Re-evaluation target",
+              "need": "제품명과 업체명 일치, 확인 필요", "need_en": "Product and company names match: please confirm",
+              "options": [{"v": "yes", "ko": "대상", "en": "Target", "hit": True},
+                          {"v": "no", "ko": "대상 아님", "en": "Not a target", "hit": False}]}
 
 
 def load(path: Path = DATA) -> dict[str, Any]:
@@ -24,63 +31,53 @@ def load(path: Path = DATA) -> dict[str, Any]:
 
 
 def entp_key(name: str | None) -> str:
-    """mfds_permit_sync.entp_key 와 같은 규칙."""
+    """mfds_permit_sync.entp_key·SQL mfds_entp_key 와 같은 규칙."""
     return _ENTP_STRIP_RE.sub("", name or "")
 
 
 def name_key(name: str | None) -> str:
-    """제품명 비교: 공백과 전각 대괄호만 접는다(글자 포함 비교는 하지 않는다)."""
+    """제품명 비교(SQL mfds_name_key 와 같은 규칙): 전각 대괄호를 반각으로, 공백 제거. 글자 포함 비교는 하지 않는다."""
     return re.sub(r"\s+", "", (name or "").replace("［", "[").replace("］", "]"))
 
 
-def stage_view(notice: dict[str, Any], today: date) -> list[dict[str, Any]]:
-    """단계마다 state = next(다음에 올 기한) / later / past(지난 기한). 다음 기한이 맨 앞, 지난 기한은 맨 뒤."""
-    t = today.isoformat()
-    upcoming = sorted((s for s in notice["stages"] if s["due"] >= t), key=lambda s: (s["due"], s["key"]))
-    past = sorted((s for s in notice["stages"] if s["due"] < t), key=lambda s: (s["due"], s["key"]), reverse=True)
-    out: list[dict[str, Any]] = []
-    first_due = upcoming[0]["due"] if upcoming else None
-    for s in upcoming:
-        out.append(dict(s, state="next" if s["due"] == first_due else "later"))
-    for s in past:
-        out.append(dict(s, state="past", state_label="지난 기한"))
+def signal_id(notice: dict[str, Any]) -> str:
+    return f"mfds-notice:ntc0004:{notice['seq']}"
+
+
+def _base(n: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "id": signal_id(n), "kind_code": n["kind_code"], "kind": n["kind"], "kind_en": n["kind_en"],
+        "src": n["src"], "src_en": n["src_en"], "title": n["title"], "title_en": n["title_en"],
+        "summary": "", "summary_en": None, "published": n["published"], "url": n["url"], "ref": False,
+    }
+    if len(n["stages"]) == 1:
+        s = n["stages"][0]
+        out.update(due=s["due"], due_label=s["label"], due_label_en=s["label_en"])
+    else:
+        out["stages"] = [{"due": s["due"], "label": s["label"], "label_en": s["label_en"]} for s in n["stages"]]
+    if n["match"] == "name_and_firm":
+        out["asks"] = [TARGET_ASK]
     return out
 
 
-def match_firm_items(doc: dict[str, Any], permit_rows: Iterable[dict[str, Any]], today: date) -> list[dict[str, Any]]:
-    """회원 회사의 허가 품목(mfds_permit_item 줄) → 재평가 시그널 줄.
-
-    match: item_seq(품목코드 일치) / name_and_firm(제품명·업체명 둘 다 일치 → 확인 필요).
-    정상이 아닌 품목은 stages 를 비우고 상태만 둔다.
-    """
-    rows = list(permit_rows)
-    by_seq = {r["item_seq"]: r for r in rows}
-    by_name = {(name_key(r.get("item_name")), entp_key(r.get("entp_name"))): r for r in rows}
-    out: list[dict[str, Any]] = []
+def signals_for(doc: dict[str, Any], firm_rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """등록한 회사의 허가 품목(mfds_permit_item 줄) → 시그널. 걸리는 품목이 없는 공고는 뺀다."""
+    rows = list(firm_rows)
+    seqs = {r["item_seq"] for r in rows}
+    by_name: dict[tuple[str, str], list[str]] = {}
+    for r in rows:
+        by_name.setdefault((name_key(r.get("item_name")), entp_key(r.get("entp_name"))), []).append(r["item_seq"])
+    out = []
     for n in doc["notices"]:
-        stages = stage_view(n, today)
-        for it in n["items"]:
-            if n["match"] == "item_seq":
-                r = by_seq.get(it["item_seq"])
-                how = "item_seq"
-            else:
-                if not it.get("entp_name"):
-                    continue                      # 업체명이 없으면 이름만으로 잇지 않는다
-                r = by_name.get((name_key(it["item_name"]), entp_key(it["entp_name"])))
-                how = "name_and_firm"
-            if r is None:
-                continue
-            active = (r.get("cancel_name") or "") == ACTIVE
-            out.append({
-                "id": f"mfds-notice:ntc0004:{n['seq']}:{r['item_seq']}",
-                "kind": "reevaluation", "notice_id": n["id"], "notice_no": n["notice_no"],
-                "title": n["title"], "url": n["url"], "published": n["published"],
-                "item_seq": r["item_seq"], "item_name": r.get("item_name"),
-                "match": how, "check_needed": how != "item_seq",
-                "status": r.get("cancel_name"),
-                "stages": stages if active else [],
-                "due": next((s["due"] for s in stages if s["state"] == "next"), None) if active else None,
-            })
+        if n["match"] == "item_seq":
+            hit = sorted({it["item_seq"] for it in n["items"]} & seqs)
+            if hit:
+                out.append(dict(_base(n), match={"seqs": hit}))
+        else:
+            hit = sorted({s for it in n["items"] if it.get("entp_name")
+                          for s in by_name.get((name_key(it["item_name"]), entp_key(it["entp_name"])), [])})
+            if hit:
+                out.append(dict(_base(n), match={"check_seqs": hit}))
     return out
 
 
@@ -96,7 +93,58 @@ def watch_codes(doc: dict[str, Any]) -> dict[str, str]:
 
 def item_fingerprint(notice: dict[str, Any]) -> str:
     """공고 대상 묶음 지문(바뀜 감지용): 품목코드 또는 제품명|업체명을 정렬해 잇는다."""
-    import hashlib
     keys = sorted(it.get("item_seq") or f"{name_key(it['item_name'])}|{entp_key(it.get('entp_name'))}"
                   for it in notice["items"])
     return hashlib.sha256("\n".join(keys).encode("utf-8")).hexdigest()[:16]
+
+
+def _q(v: Any) -> str:
+    if v is None:
+        return "null"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, int):
+        return str(v)
+    return "'" + str(v).replace("'", "''") + "'"
+
+
+def _j(v: Any) -> str:
+    return _q(json.dumps(v, ensure_ascii=False, separators=(",", ":"))) + "::jsonb"
+
+
+SEED_BEGIN = "-- >>> seed: python mfds_reeval.py seed (손으로 고치지 않는다)"
+SEED_END = "-- <<< seed"
+
+
+def seed_sql(doc: dict[str, Any]) -> str:
+    lines = [SEED_BEGIN]
+    for n in doc["notices"]:
+        b = _base(n)
+        lines.append(
+            "insert into public.mfds_member_signal (id, kind_code, kind, kind_en, src, src_en, title, title_en, summary, "
+            "published, url, due, due_label, due_label_en, stages, asks, match_by, source_name, fingerprint) values ("
+            + ", ".join([_q(b["id"]), _q(b["kind_code"]), _q(b["kind"]), _q(b["kind_en"]), _q(b["src"]), _q(b["src_en"]),
+                         _q(b["title"]), _q(b["title_en"]), "''", _q(b["published"]) + "::date", _q(b["url"]),
+                         (_q(b["due"]) + "::date") if b.get("due") else "null", _q(b.get("due_label")),
+                         _q(b.get("due_label_en")), _j(b.get("stages", [])), _j(b.get("asks", [])),
+                         _q("seqs" if n["match"] == "item_seq" else "check_seqs"), _q("식약처 재평가 공고"),
+                         _q(item_fingerprint(n))])
+            + ");")
+        vals = []
+        for it in n["items"]:
+            vals.append("(" + ", ".join([_q(b["id"]), _q(it.get("group") or ""), _q(it["no"]), _q(it.get("item_seq")),
+                                         _q(it["item_name"]), _q(it.get("entp_name")),
+                                         _q(entp_key(it.get("entp_name")) if it.get("entp_name") else None),
+                                         _q(name_key(it["item_name"]))]) + ")")
+        lines.append("insert into public.mfds_member_signal_target "
+                     "(signal_id, grp, no, item_seq, item_name, entp_name, entp_key, name_key) values\n  "
+                     + ",\n  ".join(vals) + ";")
+    lines.append(SEED_END)
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["seed"]:
+        sys.stdout.write(seed_sql(load()) + "\n")
+    else:
+        sys.exit("usage: python mfds_reeval.py seed")

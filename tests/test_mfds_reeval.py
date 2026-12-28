@@ -77,57 +77,113 @@ class Data(unittest.TestCase):
             self.assertNotIn(w, text)
 
 
-class Stages(unittest.TestCase):
-    def test_past_stages_marked_and_next_first(self):
-        v = rv.stage_view(BY_ID["2026-164"], TODAY)
-        self.assertEqual([(s["key"], s["state"]) for s in v],
-                         [("bioequivalence", "next"), ("in_vitro", "past"), ("application", "past")])
-        self.assertEqual(v[1]["state_label"], "지난 기한")
-
-    def test_same_day_stages_are_both_next(self):
-        v = rv.stage_view(BY_ID["2026-527"], TODAY)
-        self.assertEqual([s["state"] for s in v], ["next", "next", "later", "later"])
-
-    def test_all_past(self):
-        v = rv.stage_view(BY_ID["2026-164"], date(2027, 1, 1))
-        self.assertTrue(all(s["state"] == "past" for s in v))
-
-
 def _permit(seq, name, firm, status="정상"):
     return {"item_seq": seq, "item_name": name, "entp_name": firm, "cancel_name": status}
 
 
-class Match(unittest.TestCase):
-    def test_coded_match_and_inactive_gets_no_deadline(self):
-        a = BY_ID["2026-527"]["items"][0]
-        b = BY_ID["2026-527"]["items"][1]
+MIG = (ROOT / "web" / "migrations" / "224_member_signal_list.sql").read_text(encoding="utf-8")
+DOWN = (ROOT / "web" / "migrations" / "rollback" / "224_member_signal_list_down.sql").read_text(encoding="utf-8")
+
+
+def _norm(sql):
+    return " ".join("\n".join(x.split("--", 1)[0] for x in sql.splitlines()).split()).lower()
+
+
+class Signals(unittest.TestCase):
+    def test_one_signal_per_notice_with_seqs(self):
+        a, b = BY_ID["2026-527"]["items"][0], BY_ID["2026-527"]["items"][1]
         rows = [_permit(a["item_seq"], a["item_name"], a["entp_name"]),
-                _permit(b["item_seq"], b["item_name"], b["entp_name"], "취하")]
-        out = {s["item_seq"]: s for s in rv.match_firm_items(DOC, rows, TODAY)}
-        self.assertEqual(out[a["item_seq"]]["due"], "2027-03-31")
-        self.assertFalse(out[a["item_seq"]]["check_needed"])
-        self.assertEqual(out[a["item_seq"]]["id"], f"mfds-notice:ntc0004:16397:{a['item_seq']}")
-        self.assertEqual(out[b["item_seq"]]["stages"], [])
-        self.assertIsNone(out[b["item_seq"]]["due"])
-        self.assertEqual(out[b["item_seq"]]["status"], "취하")
+                _permit(b["item_seq"], b["item_name"], b["entp_name"], "취하")]       # 취하도 그대로 넣는다
+        out = rv.signals_for(DOC, rows)
+        self.assertEqual(len(out), 1)
+        sig = out[0]
+        self.assertEqual(sig["id"], "mfds-notice:ntc0004:16397")
+        self.assertNotIn("|", sig["id"])
+        self.assertEqual(sig["match"], {"seqs": sorted([a["item_seq"], b["item_seq"]])})
+        self.assertEqual((sig["kind"], sig["kind_code"]), ("의약품동등성 재평가", "reevaluation"))
+        self.assertEqual(sig["summary"], "")                       # 품목 상태를 summary 에 적지 않는다
+        self.assertNotIn("asks", sig)
 
-    def test_named_match_needs_both_name_and_firm(self):
+    def test_stages_are_all_kept_with_plain_labels(self):
+        it = BY_ID["2026-164"]["items"][0]
+        sig = rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
+        self.assertEqual([s["due"] for s in sig["stages"]], ["2026-03-31", "2026-06-30", "2026-12-31"])  # 지난 단계도
+        self.assertEqual([s["label"] for s in sig["stages"]],
+                         ["신청서·시험계획서", "결과보고서(생체외시험 대상)", "생물학적동등성시험 결과보고서"])
+        for s in sig["stages"]:
+            self.assertNotIn("지난", s["label"])
+            self.assertTrue(s["label_en"])
+        self.assertNotIn("due", sig)
+
+    def test_named_notice_goes_to_check_seqs_with_target_ask(self):
         it = BY_ID["2026-526"]["items"][0]
-        ok = rv.match_firm_items(DOC, [_permit("201000001", it["item_name"], it["entp_name"])], TODAY)
-        self.assertEqual(len(ok), 1)
-        self.assertTrue(ok[0]["check_needed"])
-        self.assertEqual(ok[0]["match"], "name_and_firm")
-        self.assertEqual(rv.match_firm_items(DOC, [_permit("201000001", it["item_name"], "다른제약(주)")], TODAY), [])
-        self.assertEqual(rv.match_firm_items(DOC, [_permit("201000001", it["item_name"] + "2", it["entp_name"])], TODAY), [])
+        sig = rv.signals_for(DOC, [_permit("201000001", it["item_name"], it["entp_name"])])[0]
+        self.assertEqual(sig["match"], {"check_seqs": ["201000001"]})
+        self.assertNotIn("seqs", sig["match"])
+        self.assertEqual(sig["asks"][0]["id"], "target")
+        self.assertEqual(sig["asks"][0]["need"], "제품명과 업체명 일치, 확인 필요")
+        self.assertEqual([o["hit"] for o in sig["asks"][0]["options"]], [True, False])
+        self.assertEqual((sig["due"], sig["due_label"]), ("2027-02-01", BY_ID["2026-526"]["stages"][0]["label"]))
 
-    def test_row_without_firm_never_matches_by_name(self):
-        it = [x for x in BY_ID["2026-491"]["items"] if not x.get("entp_name")][0]
-        self.assertEqual(rv.match_firm_items(DOC, [_permit("201000002", it["item_name"], "비오신코리아(주)")], TODAY), [])
+    def test_named_needs_both_and_skips_blank_firm(self):
+        it = BY_ID["2026-526"]["items"][0]
+        self.assertEqual(rv.signals_for(DOC, [_permit("201000001", it["item_name"], "다른제약(주)")]), [])
+        self.assertEqual(rv.signals_for(DOC, [_permit("201000001", it["item_name"] + "2", it["entp_name"])]), [])
+        blank = [x for x in BY_ID["2026-491"]["items"] if not x.get("entp_name")][0]
+        self.assertEqual(rv.signals_for(DOC, [_permit("201000002", blank["item_name"], "비오신코리아(주)")]), [])
+
+    def test_no_signal_without_hits(self):
+        self.assertEqual(rv.signals_for(DOC, [_permit("199999999", "없는정", "없는제약(주)")]), [])
 
     def test_fingerprint_changes_when_target_dropped(self):
         n = BY_ID["2026-164"]
-        fp = rv.item_fingerprint(n)
-        self.assertNotEqual(fp, rv.item_fingerprint(dict(n, items=n["items"][1:])))
+        self.assertNotEqual(rv.item_fingerprint(n), rv.item_fingerprint(dict(n, items=n["items"][1:])))
+
+
+class Migration224(unittest.TestCase):
+    def test_seed_block_is_generated_from_the_json(self):
+        a = MIG.index(rv.SEED_BEGIN)
+        b = MIG.index(rv.SEED_END) + len(rv.SEED_END)
+        self.assertEqual(MIG[a:b], rv.seed_sql(DOC))
+
+    def test_name_key_rule_matches_python(self):
+        self.assertIn("regexp_replace(replace(replace(coalesce(p, ''), '［', '['), '］', ']'), '\\s+', '', 'g')", MIG)
+        self.assertEqual(rv.name_key("가 나［다］"), "가나[다]")
+
+    def test_function_reads_own_companies_only_and_is_not_for_anon(self):
+        n = _norm(MIG)
+        self.assertIn("create or replace function public.member_signal_list() returns jsonb", n)
+        self.assertIn("where m.user_id = auth.uid() and m.kind = 'company'", n)
+        self.assertIn("limit 5", n)
+        self.assertIn("join firms f on i.entp_key = f.k and i.entp_no = f.no", n)
+        self.assertIn("security definer", n)
+        self.assertIn("revoke all on function public.member_signal_list() from public, anon, authenticated;", n)
+        self.assertIn("grant execute on function public.member_signal_list() to authenticated;", n)
+        self.assertNotRegex(n, r"grant [^;]*\banon\b")
+
+    def test_named_match_needs_firm_key(self):
+        n = _norm(MIG)
+        self.assertIn("t.item_seq is null and t.entp_key is not null and t.name_key = p.nk and t.entp_key = p.entp_key", n)
+
+    def test_sources_ok_at_not_invented(self):
+        n = _norm(MIG)
+        self.assertIn("'name', '식약처 재평가 공고', 'name_en', 'mfds re-evaluation notices', 'ok_at', null", n)
+        self.assertIn("st.state -> 'last_ok' ->> 'at'", n)
+
+    def test_carbomer_never_judges_replacement_grades(self):
+        row = MIG[MIG.index("'usp-carbomer-omission'"):]
+        for g in ("974p", "980", "981", "971p", "5984"):
+            self.assertRegex(row, r'\{"v":"%s","ko":"[^"]+","en":"[^"]+"\}' % g)        # hit 없음
+        self.assertIn("USP 수재 삭제 대상 등급 사용, 제조원 확인 필요", row)
+        self.assertIn("카보머호머폴리머", row)
+        self.assertIn("카르보머스", row)
+        self.assertNotIn("해당 아님", row)
+
+    def test_rollback(self):
+        d = _norm(DOWN)
+        for x in ("drop function if exists public.member_signal_list()", "drop function if exists public.mfds_name_key(text)",
+                  "drop table if exists public.mfds_member_signal_target", "drop table if exists public.mfds_member_signal"):
+            self.assertIn(x, d)
 
 
 class SurveyWatch(unittest.TestCase):

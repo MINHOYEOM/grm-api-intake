@@ -8,7 +8,13 @@
    "notice_no": "제2026-164호",
    "seq": 16255,
    "published": "2026-03-30",
+   "kind_code": "reevaluation",
+   "kind": "의약품동등성 재평가",
+   "kind_en": "Equivalence re-evaluation",
+   "src": "식약처 공고 제2026-164호",
+   "src_en": "MFDS Notice 2026-164",
    "title": "2026년도 의약품동등성 재평가 변경공고",
+   "title_en": "2026 drug equivalence re-evaluation (amended notice)",
    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16255",
    "scope": "용액주사제(분류번호 100, 200)로서 동등성 미입증 79 개사 232 품목",
    "submit": [
@@ -22,19 +28,22 @@
      "key": "application",
      "label": "신청서·시험계획서",
      "due": "2026-03-31",
-     "due_raw": "‘26.3.31.까지"
+     "due_raw": "‘26.3.31.까지",
+     "label_en": "Application and study protocol"
     },
     {
      "key": "in_vitro",
-     "label": "생체외시험 결과보고서",
+     "label": "결과보고서(생체외시험 대상)",
      "due": "2026-06-30",
-     "due_raw": "‘26.6.30.까지"
+     "due_raw": "‘26.6.30.까지",
+     "label_en": "In vitro study report"
     },
     {
      "key": "bioequivalence",
-     "label": "생동성시험 결과보고서",
+     "label": "생물학적동등성시험 결과보고서",
      "due": "2026-12-31",
-     "due_raw": "’26.12.31.까지"
+     "due_raw": "’26.12.31.까지",
+     "label_en": "Bioequivalence study report"
     }
    ],
    "items": [
@@ -1437,7 +1446,13 @@
    "notice_no": "제2026-491호",
    "seq": 16382,
    "published": "2026-10-12",
+   "kind_code": "reevaluation",
+   "kind": "의약품 재평가",
+   "kind_en": "Drug re-evaluation",
+   "src": "식약처 공고 제2026-491호",
+   "src_en": "MFDS Notice 2026-491",
    "title": "의약품 재평가 실시 공고",
+   "title_en": "Drug re-evaluation notice",
    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16382",
    "scope": "(싸이모신알파1 단일제) 23개사 23품목, (이뮤노시아닌 단일제) 1개사 2품목",
    "submit": [
@@ -1450,7 +1465,8 @@
      "key": "application",
      "label": "재평가 신청서·임상시험성적 자료(또는 계획서)",
      "due": "2027-01-13",
-     "due_raw": "‘27.01.13.(수)까지"
+     "due_raw": "‘27.01.13.(수)까지",
+     "label_en": "Application with clinical data (or protocol)"
     }
    ],
    "items": [
@@ -1612,7 +1628,13 @@
    "notice_no": "제2026-494호",
    "seq": 16383,
    "published": "2026-10-12",
+   "kind_code": "reevaluation",
+   "kind": "의약품 재평가",
+   "kind_en": "Drug re-evaluation",
+   "src": "식약처 공고 제2026-494호",
+   "src_en": "MFDS Notice 2026-494",
    "title": "의약품 재평가 실시 공고",
+   "title_en": "Drug re-evaluation notice",
    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16383",
    "scope": "(비스쿰알붐 단일제) 3개사 40품목",
    "submit": [
@@ -1625,7 +1647,8 @@
      "key": "application",
      "label": "재평가 신청서·임상시험성적 자료",
      "due": "2027-01-13",
-     "due_raw": "‘27.1.13.(수)까지"
+     "due_raw": "‘27.1.13.(수)까지",
+     "label_en": "Application with clinical data"
     }
    ],
    "items": [
@@ -1836,7 +1859,13 @@
    "notice_no": "제2026-526호",
    "seq": 16395,
    "published": "2026-10-29",
+   "kind_code": "reevaluation",
+   "kind": "한약(생약)제제 동등성 재평가",
+   "kind_en": "Herbal medicine equivalence re-evaluation",
+   "src": "식약처 공고 제2026-526호",
+   "src_en": "MFDS Notice 2026-526",
    "title": "의약품(한약(생약)제제) 동등성 재평가 실시 공고",
+   "title_en": "Equivalence re-evaluation of herbal medicines",
    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16395",
    "scope": "용액주사제로서 동등성 미입증 2개사 3품목",
    "submit": [
@@ -1849,7 +1878,8 @@
      "key": "application",
      "label": "재평가 신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
      "due": "2027-02-01",
-     "due_raw": "’27.2.1.까지"
+     "due_raw": "’27.2.1.까지",
+     "label_en": "Application with clinical data or in vitro report"
     }
    ],
    "items": [
@@ -1875,7 +1905,13 @@
    "notice_no": "제2026-527호",
    "seq": 16397,
    "published": "2026-10-30",
+   "kind_code": "reevaluation",
+   "kind": "의약품동등성 재평가",
+   "kind_en": "Equivalence re-evaluation",
+   "src": "식약처 공고 제2026-527호",
+   "src_en": "MFDS Notice 2026-527",
    "title": "2027년도 의약품동등성 재평가 실시 공고",
+   "title_en": "2027 drug equivalence re-evaluation",
    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397",
    "scope": "용액주사제(분류번호400(431 제외), 600~800) 현탁‧유화 주사로서 동등성 미입증 67개사 155품목",
    "submit": [
@@ -1889,25 +1925,29 @@
      "key": "application",
      "label": "신청서·시험계획서",
      "due": "2027-03-31",
-     "due_raw": "‘27.3.31.까지"
+     "due_raw": "‘27.3.31.까지",
+     "label_en": "Application and study protocol"
     },
     {
      "key": "done_report",
-     "label": "이미 시험을 마친 업체의 결과보고서",
+     "label": "결과보고서(시험을 마친 업체)",
      "due": "2027-03-31",
-     "due_raw": "‘27.3.31.까지"
+     "due_raw": "‘27.3.31.까지",
+     "label_en": "Study report where testing is complete"
     },
     {
      "key": "in_vitro",
-     "label": "생체외시험 결과보고서",
+     "label": "결과보고서(생체외시험 대상)",
      "due": "2027-06-30",
-     "due_raw": "‘27.6.30.까지"
+     "due_raw": "‘27.6.30.까지",
+     "label_en": "In vitro study report"
     },
     {
      "key": "bioequivalence",
-     "label": "생동성시험 결과보고서",
+     "label": "생물학적동등성시험 결과보고서",
      "due": "2027-12-31",
-     "due_raw": "’27.12.31.까지"
+     "due_raw": "’27.12.31.까지",
+     "label_en": "Bioequivalence study report"
     }
    ],
    "items": [

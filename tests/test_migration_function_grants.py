@@ -113,6 +113,9 @@ AUTHENTICATED_RPCS = {
     "public.mfds_ingr_norm(text)",
     "public.mfds_entp_key(text)",
     "public.mfds_kst_today()",
+    # 224 member signal list (reads the caller's own registered companies via auth.uid()) and the product-name key.
+    "public.member_signal_list()",
+    "public.mfds_name_key(text)",
 }
 
 # Existing gaps from both migration histories. Full signatures and migration names

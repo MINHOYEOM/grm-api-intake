@@ -171,6 +171,7 @@ _HEADER_SEARCH_MARGIN_PT = 30.0
 _REDACTION_BAR_TOUCH_PT = 2.0
 # 요약 칸의 항목("- …할 것") 판정: 항목 표시, 같은 글줄로 볼 세로 차이, 첫머리로 볼 가로 차이.
 _ITEM_DASHES = "-–·∙•"
+_SYMBOL_TAIL_RE = re.compile(rf"(?<=\S)(?:\s+[{_ITEM_DASHES}]){{2,}}\s*$")  # 글 없이 되풀이된 항목 표시
 _ITEM_LINE_GAP_PT = 5.0
 _ITEM_START_TOLERANCE_PT = 4.0
 # 좁은 칸에서 낱말 중간에 바뀐 줄을 붙일 때 쓴다(`_is_split_word`·`_join_split_words`).
@@ -1090,17 +1091,30 @@ def _join_split_words(
     return last_open
 
 
+def _drop_bare_symbols(row: dict[str, Any]) -> dict[str, Any]:
+    """기호뿐인 중대도는 빈칸으로 두고, 지적 끝에 기호만 되풀이된 꼬리('- - -')를 뗀다.
+
+    문장 안과 항목 머리의 '-', 끝에 하나만 붙은 '-' 는 그대로 둔다. 가린 표시(`*`)는 꼬리가 아니다.
+    """
+    severity, summary = str(row.get("severity") or ""), str(row.get("summary") or "")
+    fixed = {"severity": severity if re.search(r"[0-9A-Za-z가-힣]", severity) else "",
+             "summary": _SYMBOL_TAIL_RE.sub("", summary) if re.search(r"[가-힣]", summary) else summary}
+    return {**row, **{k: v for k, v in fixed.items() if k in row}}
+
+
 def keep_stored_wording(stored: Any, today: Any) -> Any:
     """저장된 지적 줄과 **빈칸만** 다른 오늘 줄은 저장된 글을 그대로 둔다. 순수 함수.
 
     지적 번호가 문장으로 정해지므로, 우리 쪽 빈칸 처리가 바뀌었다고 이미 공개된 글과 번호가
     바뀌면 안 된다. 글자가 다르거나 새로 읽은 줄은 오늘 글을 쓴다. 합쳐진 칸에서 옮겨 온 값
     (`merged_cells`)만 다른 줄도 저장된 글을 둔다 — 그 값도 지적 문장에 들어간다. 칸이 밀려 저장된
-    줄도 알아보도록 칸을 나누지 않고 이어 붙인 글로 견준다. 저장된 줄을 바로잡는 일은 따로 한다.
+    줄도 알아보도록 칸을 나누지 않고 이어 붙인 글로 견준다. 기호 정리(`_drop_bare_symbols`) 전에
+    저장된 줄도 같은 줄로 본다. 저장된 줄을 바로잡는 일은 따로 한다.
     """
     if not isinstance(stored, list) or not isinstance(today, list):
         return today
     def compact(row: dict[str, Any], skip: Any = ()) -> str:
+        row = _drop_bare_symbols(row)
         return re.sub(r"\s+", "", "".join(
             str(row.get(k) or "") for k in _DEFICIENCY_FIELDS if k not in skip))
     known: dict[str, list[dict[str, Any]]] = {}
@@ -1283,7 +1297,7 @@ def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
                     rows[row][col] = value
                     filled.setdefault(row, {})[name] = "merged"
         out.extend(_normalize_deficiency_table(rows, merged_cells=filled))
-    return out
+    return [_drop_bare_symbols(row) for row in out]
 
 
 def _partly_hidden_rows(
@@ -1474,7 +1488,7 @@ def _extract_deficiency_table(
     if unread_pages:
         log("WARN", f"MFDS GMP 지적 표 — 읽지 못한 표가 있는 쪽 {sorted(set(unread_pages))}"
                     f"{f': {doc_id}' if doc_id else ''}")
-    return out
+    return [_drop_bare_symbols(row) for row in out]
 
 
 def _pdf_page_count(data: bytes) -> int:

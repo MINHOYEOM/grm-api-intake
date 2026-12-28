@@ -809,7 +809,7 @@ class TestHwpxDeficiencyTable(unittest.TestCase):
             [(0, 1, "시험실"), (2, 1, "제5호"), (3, 1, "마"), (4, 1, "")]])
         self.assertEqual([[r[k] for k in g._DEFICIENCY_FIELDS] for r in rows], [
             ["제조", "기타", "제1호", "가", "완료"], ["제조", "기타", "제2호", "나", "완료"],
-            ["제조", "중요", "제3호", "다", "완료"], ["", "-*", "제4호", "라", ""],
+            ["제조", "중요", "제3호", "다", "완료"], ["", "", "제4호", "라", ""],
             ["시험실", "", "제5호", "마", ""]])
         self.assertEqual([r.get("merged_cells") for r in rows], [
             None, {"area": "merged", "severity": "merged"}, {"area": "merged"}, None, None])
@@ -1399,6 +1399,42 @@ class TestContinuedTable(unittest.TestCase):
         self.assertEqual([r["summary"] for r in g._extract_deficiency_table(data, "doc")],
                          ["지적 1번 내용", "지적 3번 내용"])
 
+    def test_bare_symbols_are_dropped_from_new_rows(self):
+        def read(sev, text):
+            row = g._extract_deficiency_table(self._pdf([
+                self._first(["제조", sev, "[별표 1] 1.1", text, ""])]), "doc")[0]
+            return row["severity"], row["summary"]
+        for sev, want in (("-*", ""), ("**", ""), ("-", ""), ("기타", "기타"), ("중요", "중요"),
+                          ("중대", "중대"), ("치명", "치명"), ("기타*", "기타*")):
+            with self.subTest(sev=sev):
+                self.assertEqual(read(sev, "지적 내용")[0], want)
+        for text, want in (("기록할 것 - - -", "기록할 것"), ("기록할 것 · ·", "기록할 것"),
+                           ("- 기록할 것 - 관리할 것", "- 기록할 것 - 관리할 것"),
+                           ("- - 기록할 것", "- - 기록할 것"), ("기록할 것 -", "기록할 것 -"),
+                           ("구역 A - - B 관리", "구역 A - - B 관리"),
+                           ("기록할 것 * *", "기록할 것 * *"), ("- - -", "- - -")):
+            with self.subTest(text=text):
+                self.assertEqual(read("기타", text)[1], want)
+
+    def test_symbols_before_a_page_break_are_not_a_tail(self):
+        out = self._summaries([
+            self._first(["제조", "기타", "[별표 1] 1.1", "- 앞 항목 - -", ""]),
+            [(self.X, 60, [["", "", "", "뒤 항목", ""]], ())]])
+        self.assertEqual(out, ["- 앞 항목 - - 뒤 항목"])
+
+    def test_stored_symbols_stay(self):
+        """이미 저장된 줄은 기호까지 저장된 글 그대로다. 글자가 다르면 오늘 글을 쓴다."""
+        def row(sev, text, **more):
+            return {"area": "제조", "severity": sev, "legal_basis": "[별표 1] 1.1",
+                    "summary": text, "followup": "", **more}
+        stored = [row("-*", "가 기록할 것"), row("기타", "나 기록할 것 - - -"),
+                  row("-*", "다 기록할 것 - -", area="")]
+        today = [row("", "가 기록할 것"), row("기타", "나 기록할 것"),
+                 row("", "다 기록할 것", merged_cells={"area": "merged"})]
+        self.assertEqual(g.keep_stored_wording(stored, today), stored)
+        changed = [row("", "라 기록할 것")]
+        self.assertEqual(g.keep_stored_wording(stored, changed), changed)
+
     def test_split_row_over_pages_with_a_title_above_the_header(self):
         title, tail = ["지적(보완)사항 분류", "", "", "", ""], ["", "", "", "이어진 뒷말", ""]
         merged = ["", "기타", "[별표 1] 3.1", "지적 3번 내용", ""]
@@ -1775,7 +1811,7 @@ class TestContinuedTable(unittest.TestCase):
             self._line(4, (0, 2, "시험실"), (1, 2, "-*")), self._line(5)])
         self.assertEqual(self._spans([page]), [
             ("제조", "기타", None), ("제조", "기타", both), ("", "기타", {"severity": "merged"}),
-            ("시험실", "-*", None), ("시험실", "", {"area": "merged"})])
+            ("시험실", "", None), ("시험실", "", {"area": "merged"})])
         self.assertEqual(self._spans([page], bar=(0, 1, 0))[1], ("", "기타", {"severity": "merged"}))
 
     def test_area_carries_to_the_first_row_of_the_next_page_only(self):

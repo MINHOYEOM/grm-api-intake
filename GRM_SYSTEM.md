@@ -766,7 +766,7 @@ grm-api-intake/
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
 ├─ kg_fda_std_clause.py               # FDA 483 표준 인용(21 CFR)→조항 연결
 ├─ firm_event_link.py                 # 업체 사건 표 firm_event 수동 보고·갱신(일일 갱신은 pg_cron, 179)
-├─ firm_site_link.py                  # 같은 공장(FEI)의 식약처 해외 실사·EU/영국 부적합·수입경보를 확정만 firm_site_link(219)에 넣는 일일 작업(grm-kg-link, 기본 미리보기)
+├─ firm_site_link.py                  # 같은 공장(FEI)의 식약처 해외 실사·EU/영국 부적합·수입경보를 firm_site_link(219)에 넣는 일일 작업(grm-kg-link, 기본 미리보기). 국내 업체는 web/data/firm_ko_en.json(국문·영문 이름과 주소를 사람이 맞춘 정본)을 읽는다
 ├─ firm_site_match.py                 # 위 작업의 규칙 — 이름만 같으면 잇지 않고 주소·우편번호·도시까지 맞을 때만 확정(순수 함수)
 ├─ kg_product.py                      # 명시된 근거로 지적·제품군 연결
 ├─ measure_mfds_modality_signal.py    # 식약처 허가정보 API의 제품군 판정 가능 비율 측정

@@ -6,7 +6,8 @@
 --   한 달 뒤 FDA 실사가 OAI 였는데 두 기록이 한 화면에 없었다.
 -- 무엇: 표 firm_site_link(기록 ↔ FEI)와 읽기 함수 firm_site_records(FEI 목록). findings·firm_event·firm_alias 는 바꾸지 않는다.
 --   잇는 규칙은 저장소의 firm_site_match.py(이름만 같은 것은 잇지 않는다: 주소·우편번호·도시까지 맞을 때만), 일일 실행은
---   firm_site_link.py(grm-kg-link.yml). 표에는 **확정만** 넣는다. 후보는 넣지 않는다.
+--   firm_site_link.py(grm-kg-link.yml). 후보는 표에 넣지 않는다.
+-- 근거 두 단계: 번지·우편번호까지 맞은 것과 이름+도시까지만 맞은 것(*_city)을 나눠 적고, 읽기 함수는 앞의 것만 돌려준다.
 --
 -- 적용 뒤: GitHub Actions 'GRM KG Link' 를 한 번 돌리거나 python firm_site_link.py --apply
 -- 되돌리기: web/migrations/rollback/219_firm_site_link_down.sql (화면은 404 면 종전 그대로)
@@ -15,7 +16,7 @@ create table if not exists public.firm_site_link (
   source_ref   text not null,      -- raw_signal_id, 수입경보는 firm_event.source_ref 와 같은 '경보번호|업체키'
   fei          text not null check (fei ~ '^([0-9]{7}|[0-9]{10})$'),
   kind         text not null check (kind in ('mfds_gmp_inspection', 'eu_ncr', 'uk_ncr', 'fda_import_alert')),
-  basis        text not null check (basis in ('name_address', 'name_zip', 'name_city', 'by_hand')),
+  basis        text not null check (basis in ('name_address', 'name_zip', 'by_hand_address', 'name_city', 'by_hand_city')),
   evidence     text not null default '',
   only_site    boolean not null default true,   -- 그 기록에 적힌 공장이 이것 하나인가(수입경보는 여러 곳일 수 있다)
   refreshed_at timestamptz not null default now(),
@@ -121,6 +122,7 @@ as $$
   with l as (
     select s.* from public.firm_site_link s
      where s.fei = any((select array_agg(x) from (select distinct x from unnest(p_feis) x where x ~ '^[0-9]{7,10}$' limit 100) q)::text[])
+       and s.basis in ('name_address', 'name_zip', 'by_hand_address')   -- 이름+도시까지만 맞은 것은 화면에 내지 않는다
      order by s.source_ref limit 200
   ),
   d as (

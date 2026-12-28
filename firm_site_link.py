@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """같은 공장의 다른 기관 기록 잇기 — 매일 실행(219 · grm-kg-link.yml 의 한 단계, 멱등).
 
-식약처 해외 실사·EU/영국 부적합·수입경보를 FDA 공장(FEI)과 견주어 **확정만** firm_site_link 에 넣는다.
+식약처 해외 실사·EU/영국 부적합·수입경보를 FDA 공장(FEI)과 견주어 firm_site_link 에 넣는다. 후보는 넣지 않는다.
+근거(basis)를 둘로 나눠 적는다: 번지·우편번호까지 맞은 것(*_address, name_zip)과 이름+도시까지만 맞은 것(*_city).
+화면 함수는 앞의 것만 돌려준다.
 규칙은 firm_site_match.py(이름만 같은 것은 잇지 않는다). 기본은 미리보기(쓰기 0), --apply 를 줘야 쓴다.
 219 가 아직 적용되지 않았으면(404) 건너뛰고 0 으로 끝난다. 서비스 키는 출력하지 않는다.
 """
@@ -13,6 +15,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Any, Callable, Iterable
 
 import requests
@@ -47,37 +50,8 @@ COUNTRY = {   # 원천에 적힌 나라 이름 → 두 글자. 없는 이름은 
     "벨라루스": "BY", "인도네시아": "ID", "멕시코": "MX", "남아프리카 공화국": "ZA", "브라질": "BR", "방글라데시": "BD",
     "대한민국": "KR",
 }
-# 국내 공장은 두 기관의 이름 글자(한글·영문)가 달라 규칙으로 못 잇는다. 주소를 사람이 하나씩 맞춰 본 것만.
-# (FEI, 식약처 업체명에서 주식회사 표기를 뺀 것, 주소에 있어야 하는 말)
-DOMESTIC = (
-    ("3003773799", "경보제약", "아산"),
-    ("3012333115", "대웅제약", "화성"),
-    ("3005241015", "셀트리온", "아카데미로 23"),
-    ("3012279978", "셀트리온제약", "청주"),
-    ("3002806679", "종근당바이오", "안산"),
-    ("3009918303", "대화제약", "횡성"),
-    ("1000448124", "대우제약", "사하"),
-    ("3004886113", "한림제약", "용인"),
-    ("3004587193", "한미정밀화학", "시흥"),
-    ("3003663236", "하이텍팜", "음성"),
-    ("3015364229", "하이텍팜", "충주"),
-    ("3022306074", "에이치케이이노엔", "청주"),
-    ("3012163998", "휴젤", "거두단지1길 23"),
-    ("3007163376", "휴온스", "바이오밸리로 100"),
-    ("3008425092", "삼천당제약", "화성"),
-    ("3002277609", "신신제약", "세종"),
-    ("3014286622", "에스케이바이오텍", "세종"),
-    ("3004161413", "에스티팜", "시흥"),
-    ("3012007381", "에스티팜", "안산"),
-    ("3008029795", "태준제약", "용인"),
-    ("3011346725", "태극제약", "부여"),
-    ("3013334711", "유니메드제약", "청주"),
-    ("3005877120", "와이에스생명과학", "화성"),
-    ("3008853591", "유한화학", "화성"),
-    ("3004015296", "유한화학", "안산"),
-    ("3013821133", "제이더블유중외제약", "시흥"),
-    ("3009350213", "한미약품", "평택"),
-)
+# 국내 공장은 두 기관의 이름 글자(한글·영문)가 달라 규칙으로 못 잇는다. 사람이 주소를 하나씩 맞춰 본 정본만 쓴다.
+KO_EN_FILE = Path(__file__).resolve().parent / "web" / "data" / "firm_ko_en.json"
 KINDS = {"mfds": "mfds_gmp_inspection", "alert": "fda_import_alert"}
 
 
@@ -127,10 +101,21 @@ def alert_addresses(raw: str | None) -> list[str]:
     return list(dict.fromkeys(a.strip() for a in out if a.strip()))
 
 
-def domestic_fei(name: str, address: str) -> str:
+def load_domestic(path: Path = KO_EN_FILE) -> list[tuple[str, str, str, str]]:
+    """→ (국문 이름, 빈칸 뺀 주소, FEI, 근거 address|city)."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema") != "grm-firm-ko-en/v1":
+        raise ValueError(f"{path}: schema {data.get('schema')!r}")
+    return [(f["ko"], re.sub(r"\s", "", p["ko_address"]), p["fei"], p["evidence"])
+            for f in data["firms"] for p in f["plants"] if p["fei"]]
+
+
+def domestic_match(name: str, address: str, plants: list[tuple[str, str, str, str]]) -> tuple[str, str] | None:
+    """식약처 업체명(법인 표기를 뺀 글자 전체)과 번지까지 같을 때만 → (FEI, 근거)."""
     bare = re.sub(r"\(주\)|㈜|주식회사|\s", "", name or "")
-    hit = {fei for fei, n, where in DOMESTIC if n == bare and where in (address or "")}
-    return hit.pop() if len(hit) == 1 else ""
+    where = re.sub(r"\s", "", address or "")
+    hit = {(fei, ev) for ko, a, fei, ev in plants if ko == bare and re.search(re.escape(a) + r"(?![0-9-])", where)}
+    return hit.pop() if len(hit) == 1 else None
 
 
 def link(records: dict[str, list[dict]], index: dict) -> tuple[list[dict], Counter, Counter]:
@@ -138,6 +123,7 @@ def link(records: dict[str, list[dict]], index: dict) -> tuple[list[dict], Count
     rows: list[dict] = []
     tally: Counter = Counter()
     unknown: Counter = Counter()
+    domestic = load_domestic()
     for part, items in records.items():
         for r in items:
             c = country_key(r["c"])
@@ -146,17 +132,18 @@ def link(records: dict[str, list[dict]], index: dict) -> tuple[list[dict], Count
                 unknown[r["c"] or "(빈칸)"] += 1
                 continue
             if c == "KR" and part == "mfds":
-                fei = domestic_fei(r["n"], r["a"])
-                tally[(kind, "confirmed" if fei else "domestic")] += 1
-                if fei:
-                    rows.append(dict(source_ref=r["id"], fei=fei, kind=kind, basis="by_hand", evidence="", only_site=True))
+                hit = domestic_match(r["n"], r["a"], domestic)
+                basis = f"by_hand_{hit[1]}" if hit else ""
+                tally[(kind, basis or "domestic")] += 1
+                if hit:
+                    rows.append(dict(source_ref=r["id"], fei=hit[0], kind=kind, basis=basis, evidence="", only_site=True))
                 continue
             sites = index.get(("US" if c == "PR" else c, fsm.name_key(r["n"])), [])
             addresses = alert_addresses(r["a"]) if part == "alert" else [r["a"] or ""]
             found: dict[str, fsm.Decision] = {}
             for a in addresses:
                 d = fsm.match(r["n"], a, c, sites, city_only_ok=part != "alert")
-                tally[(kind, d.status)] += 1
+                tally[(kind, d.basis if d.status == "confirmed" else d.status)] += 1
                 if d.status == "confirmed" and d.fei:
                     found.setdefault(d.fei, d)
             for fei, d in found.items():
@@ -211,7 +198,7 @@ def run(call: Callable[[str, dict], Any | None], *, apply: bool) -> tuple[list[s
     index = build_sites(data["inspection"], data["f483"], data["letter"])
     rows, tally, unknown = link({p: data[p] for p in ("mfds", "ncr", "alert")}, index)
     rep = call("grm_apply_firm_site_links", {"p_rows": rows, "p_dry_run": not apply}) or {}
-    lines = [f"[firm-site] {'적용' if apply else '미리보기'} · 확정 {rep.get('rows', len(rows))} (이전 {rep.get('rows_before', 0)})"]
+    lines = [f"[firm-site] {'적용' if apply else '미리보기'} · 이은 기록 {rep.get('rows', len(rows))} (이전 {rep.get('rows_before', 0)})"]
     for (kind, status), n in sorted(tally.items()):
         lines.append(f"[firm-site]   {kind} {status}: {n}")
     if unknown:

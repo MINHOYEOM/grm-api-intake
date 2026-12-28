@@ -23,6 +23,7 @@ insert into public.raw_signals values
   ('f1', 'FDA 483', 'x', 'India', '2024-01-01', '{"fei_number":"3000000001","firm":"Demo Pharma","country":"India","fda483_body_full":"body"}'),
   ('f2', 'FDA 483', 'x', 'United States', '2024-01-01', '{"fei_number":"3000000009","firm":"US Demo"}'),
   ('w1', 'FDA Warning Letter', 'x', 'India', '2024-05-01', '{"wl_body_full":"FDA inspected Demo Pharma,\n FEI 3000000001, at Plot 7"}');
+insert into public.raw_signals select 'm3', source, source_kind, site_country, published_date, raw_json from public.raw_signals where raw_signal_id = 'm1';
 insert into public.findings (raw_signal_id, source, firm_name, country_key, fei, published_date, review_status) values
   ('n1', 'EU GMP', 'Demo Pharma', 'IN', null, '2025-05-05', 'ok'), ('n2', 'EU GMP', 'Demo Pharma', 'IN', null, '2025-05-06', 'rejected'),
   ('m2', 'MFDS', 'Demo Pharma Ltd', 'IN', null, '2024-03-01', 'ok'), ('w1', 'FDA Warning Letter', 'Demo Pharma', 'IN', '3000000001', '2024-05-01', 'ok');
@@ -37,7 +38,7 @@ insert into public.import_alert_listing values
 do $$ declare v jsonb; r jsonb; begin
   -- 견줄 자료: 여섯 갈래, 나눠 읽기, 모르는 이름은 멈춤.
   v := public.grm_firm_site_inputs('mfds');
-  assert jsonb_array_length(v) = 2 and v -> 0 ->> 'n' = 'Demo Pharma Ltd' and v -> 0 ->> 'c' = '인도', 'mfds ' || v::text;
+  assert jsonb_array_length(v) = 3 and v -> 0 ->> 'n' = 'Demo Pharma Ltd' and v -> 0 ->> 'c' = '인도', 'mfds ' || v::text;
   assert jsonb_array_length(public.grm_firm_site_inputs('mfds', 'm1', 1)) = 1, 'paging';
   assert public.grm_firm_site_inputs('ncr') -> 0 ->> 'a' = 'Plot 7 , Demo , 1', 'ncr address';
   assert jsonb_array_length(public.grm_firm_site_inputs('alert')) = 1 and public.grm_firm_site_inputs('alert') -> 0 ->> 'id' = '66-40|66-40|INDIA|DEMO', 'active alerts only';
@@ -49,16 +50,17 @@ do $$ declare v jsonb; r jsonb; begin
 
   -- 넣기: 미리보기는 쓰지 않는다. 다시 넣으면 같고, 빠진 줄은 지운다. 절반 아래면 쓰지 않는다.
   r := '[{"source_ref":"m1","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_address","evidence":"7","only_site":true},
-         {"source_ref":"m2","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_city"},
+         {"source_ref":"m2","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"by_hand_address"},
+         {"source_ref":"m3","fei":"3000000001","kind":"mfds_gmp_inspection","basis":"name_city"},
          {"source_ref":"n1","fei":"3000000001","kind":"eu_ncr","basis":"name_address"},
          {"source_ref":"n2","fei":"3000000001","kind":"eu_ncr","basis":"name_address"},
          {"source_ref":"66-40|66-40|INDIA|DEMO","fei":"3000000001","kind":"fda_import_alert","basis":"name_address","only_site":false},
          {"source_ref":"66-40|66-40|INDIA|GONE","fei":"3000000001","kind":"fda_import_alert","basis":"name_address"}]';
-  assert (public.grm_apply_firm_site_links(r) ->> 'rows')::int = 6 and not exists (select 1 from public.firm_site_link), 'dry run';
+  assert (public.grm_apply_firm_site_links(r) ->> 'rows')::int = 7 and not exists (select 1 from public.firm_site_link), 'dry run';
   perform public.grm_apply_firm_site_links(r, false);
   perform public.grm_apply_firm_site_links(r, false);
-  assert (select count(*) from public.firm_site_link) = 6, 'applied';
-  assert (public.grm_apply_firm_site_links('[]', false) ->> 'skipped')::boolean and (select count(*) from public.firm_site_link) = 6, 'half guard';
+  assert (select count(*) from public.firm_site_link) = 7, 'applied';
+  assert (public.grm_apply_firm_site_links('[]', false) ->> 'skipped')::boolean and (select count(*) from public.firm_site_link) = 7, 'half guard';
 
   -- 화면: 지적 없음은 적힌 것만, 다른 곳 링크는 버리고, 거절된 문서와 등재가 풀린 경보는 나오지 않는다.
   v := public.firm_site_records(array['3000000001', 'x'' or 1=1', null]) -> 'records';

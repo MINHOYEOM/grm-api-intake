@@ -75,11 +75,33 @@ class DailyJobTest(unittest.TestCase):
         lines, rc = fsl.run(_fake(dict(self.PARTS, inspection=[]), applied), apply=True)
         self.assertEqual((rc, applied), (1, []))
 
-    def test_domestic_list_needs_name_and_address(self):
-        fei, name, where = fsl.DOMESTIC[0]
-        self.assertEqual(fsl.domestic_fei(f"(주){name}", f"앞 {where} 뒤"), fei)
-        self.assertEqual(fsl.domestic_fei(name, "다른 곳"), "")
-        self.assertTrue(all(re.fullmatch(r"\d{7}|\d{10}", f) and n and w for f, n, w in fsl.DOMESTIC))
+    def test_domestic_match_needs_whole_name_and_street_number(self):
+        plants = fsl.load_domestic()
+        self.assertEqual(fsl.domestic_match("(주)휴온스", "충청북도 제천시  바이오밸리로 100", plants), ("3007163376", "address"))
+        for name, where in (("(주)휴온스메디텍", "제천시 바이오밸리로 100"), ("(주)휴온스", "제천시 바이오밸리로 1005"),
+                            ("(주)휴온스", "제천시 바이오밸리로 137"), ("(주)휴온스바이오파마", "제천시 바이오밸리2로 50")):
+            self.assertIsNone(fsl.domestic_match(name, where, plants), name + where)
+        self.assertEqual(fsl.domestic_match("한미약품(주)", "경기도 평택시 팽성읍 추팔산단로 114", plants)[1], "city")
+
+    def test_ko_en_file(self):
+        data = json.loads(fsl.KO_EN_FILE.read_text(encoding="utf-8"))
+        firms = data["firms"]
+        for field in ("ko", "ko_keys", "en_keys", "alerts"):       # 한 이름이 두 업체에 걸리지 않는다
+            values = [v for f in firms for v in ([f[field]] if isinstance(f[field], str) else f[field])]
+            self.assertEqual(len(values), len(set(values)), field)
+        feis = [p["fei"] for f in firms for p in f["plants"] if p["fei"]]
+        self.assertEqual(len(feis), len(set(feis)))
+        for f in firms:
+            self.assertNotIn(f["ko"], f["related"])
+            self.assertEqual(f["evidence"], "address" if any(p["evidence"] == "address" for p in f["plants"]) else "city", f["ko"])
+            for p in f["plants"]:
+                self.assertEqual(bool(p["en_address"]), p["evidence"] == "address", f["ko"])
+                if p["en_address"]:     # 번지 숫자가 양쪽에 모두 있다
+                    number = re.search(r"([0-9][0-9-]*)$", p["ko_address"]).group(1)
+                    self.assertRegex(p["en_address"], rf"(?<![0-9-]){number}(?![0-9-])", f["ko"])
+        by = {f["ko"]: f for f in firms}
+        self.assertIn("휴온스메디텍", by["휴온스"]["related"])
+        self.assertEqual(by["휴온스"]["ko_keys"], ["(주)휴온스"])
 
     def test_alert_addresses(self):
         self.assertEqual(fsl.alert_addresses('[{"address": "A"}, {"address": "A"}, {"address": "B"}]'), ["A", "B"])

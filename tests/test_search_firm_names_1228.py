@@ -1,0 +1,154 @@
+"""[2026-12-28] 통합 검색 — 업체 이름은 이름으로 읽는다(web/assets/search.js readFirms · render.build_firm_names).
+
+- 여러 업체에 걸리는 말은 나란히, 그 이름을 그대로 치면 그 업체가 맨 위.
+- 국문·영문·글자 이름(LG↔엘지)·띄어쓰기·회사 꼴이 달라도 같은 업체. 이름이 비슷하기만 한 업체는 따로.
+- 그 업체들의 글만 업체 키로 읽는다 — '동아' 가 '일동아드리아…' 문장에 걸리지 않는다.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "web")]
+
+from tests.test_search_cert_firms_1224 import H  # noqa: E402
+
+SEARCH_JS = ROOT / "web" / "assets" / "search.js"
+FIRMS = [["동아제약(주)", ["동아제약(주)"], 2], ["동아에스티(주)", ["동아에스티(주)"], 6],
+         ["일동제약(주)", ["일동제약(주)"], 23], ["(주)엘지화학", ["(주)엘지화학"], 15],
+         ["(주)대웅제약", ["(주)대웅제약"], 15], ["대웅바이오(주)", ["대웅바이오(주)"], 8],
+         ["Daewoong Pharmaceutical Co. Ltd.", ["daewoong pharmaceutical"], 10],
+         ["(주)휴온스", ["(주)휴온스"], 9], ["(주)휴온스메디텍", ["(주)휴온스메디텍"], 4], ["Huons Co., Ltd.", ["huons"], 10],
+         ["제이더블유중외제약(주)", ["제이더블유중외제약(주)"], 6], ["한미약품(주)", ["한미약품(주)"], 12],
+         ["(주)유한양행", ["(주)유한양행"], 1], ["대한뉴팜(주)", ["대한뉴팜(주)"], 3],
+         ["Pfizer Inc.", ["pfizer"], 6], ["Hospira Inc. A Pfizer Company", ["hospira a pfizer"], 32],
+         ["Sun Pharmaceutical Industries Limited", ["sun pharmaceutical industries"], 126],
+         ["Zhejiang Hisun Pharmaceuticals", ["zhejiang hisun pharmaceuticals"], 7],
+         ["Dr. Reddy&#039;s Laboratories Ltd.", ["dr reddy's laboratories", "dr reddys laboratories"], 110],
+         ["The Compounding Pharmacy", ["compounding pharmacy"], 2], ["Par Sterile Products LLC", ["par sterile products"], 3]]
+NAMES = {"schema": "grm-firm-names/v1", "firms": FIRMS,
+         "common": ["compounding", "pharmacy", "sterile", "products", "대한"],
+         "ko": [{"k": ["화이자"], "q": ["pfizer"]}, {"k": ["닥터레디스"], "q": ["dr. reddy"]}],
+         "pairs": [{"ko": "휴온스", "en": "Huons Co., Ltd.", "k": ["(주)휴온스", "huons"], "s": True}]}
+LOOKUP = {"schema": "grm-lookup/v1", "lang": "ko", "clauses": [], "firms": [
+    {"slug": "donga-st", "n": "동아에스티(주)", "d": 2, "f": 6, "a": ["MFDS"], "l": "2026-06-25", "m": "동아에스티(주) | 동아에스티(주)"}],
+    "terms": [{"id": "minimal", "n": "최소 조작", "s": "", "m": "minimal manipulation", "e": "", "q": "minimal manipulation", "c": 25, "r": [], "g": []}]}
+
+
+@unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
+class ReadFirmsTests(unittest.TestCase):
+    def read(self, *queries: str) -> list[list[str]]:
+        """[그대로 친 이름이 있나, 그 이름…, '|', 나란히 보일 이름…]"""
+        s = SEARCH_JS.read_text(encoding="utf-8")
+        cut = s[s.index("  var CHO = "):s.index("  // ── 0건일 때")]
+        code = ("const f=()=>new Function(" + json.dumps("var _HANGUL=/[가-힣]/;" + cut + ";return {firmIndex,readFirms};") + ")();const R=f();"
+                "const fn=" + json.dumps(NAMES) + ",lk=" + json.dumps(LOOKUP) + ",ix=R.firmIndex(fn);"
+                "process.stdout.write(JSON.stringify(" + json.dumps(list(queries)) + ".map(q=>{const r=R.readFirms(ix,lk,fn,q);"
+                "return r?r.list.filter(x=>x.rank===0).map(x=>x.n).concat('|',r.list.filter(x=>x.rank).map(x=>x.n)):null})))")
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "t.js"
+            p.write_text(code, encoding="utf-8")
+            r = subprocess.run(["node", str(p)], capture_output=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_shared_head_shows_every_firm(self) -> None:
+        donga, daewoong = self.read("동아", "대웅")
+        self.assertEqual(donga, ["|", "동아에스티(주)", "동아제약(주)"])
+        self.assertEqual(daewoong[:3], ["|", "(주)대웅제약", "대웅바이오(주)"])
+
+    def test_same_firm_other_spellings(self) -> None:
+        for q in ("동아에스티", "동아ST", "동아 에스티", "Dong-A ST", "동아에스티(주)", "(주)동아에스티"):
+            self.assertEqual(self.read(q)[0], ["동아에스티(주)", "|"], q)
+        got = self.read("LG화학", "LG Chem", "유한 양행", "Hanmi", "JW중외")
+        self.assertEqual(got[:3], [["(주)엘지화학", "|"], ["(주)엘지화학", "|"], ["(주)유한양행", "|"]])
+        self.assertEqual(got[3:], [["|", "한미약품(주)"], ["|", "제이더블유중외제약(주)"]])
+
+    def test_confirmed_pair_together_affiliate_apart(self) -> None:
+        ko, en = self.read("휴온스", "Huons")
+        self.assertEqual(ko, ["(주)휴온스", "Huons Co., Ltd.", "|", "(주)휴온스메디텍"])
+        self.assertEqual(sorted(en[:2]), ["(주)휴온스", "Huons Co., Ltd."])
+
+    def test_foreign_names(self) -> None:
+        pf, sun, reddy = self.read("화이자", "Sun Pharma", "Dr. Reddys")
+        self.assertEqual(pf, ["Pfizer Inc.", "|", "Hospira Inc. A Pfizer Company"])
+        self.assertEqual(sun, ["|", "Sun Pharmaceutical Industries Limited"], "Hisun 은 Sun 이 아니다")
+        self.assertEqual(reddy, ["|", "Dr. Reddy&#039;s Laboratories Ltd."])
+        self.assertEqual(self.read("닥터레디")[0], reddy)
+
+    def test_ordinary_words_are_not_firms(self) -> None:
+        self.assertEqual(self.read("대한", "sterile products", "pharmacy", "minimal manipulation", "ㄷㅇ"), [None] * 5)
+
+
+@unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
+class ScreenTests(unittest.TestCase):
+    def go(self, q: str, lang: str = "ko") -> dict:
+        rows = [{"finding_id": f"f{i}", "source": "MFDS", "document_type": t, "agency": "MFDS", "published_date": d, "firm_key": k}
+                for i, (t, d, k) in enumerate([("gmp-inspection", "2026-06-25", "동아제약(주)"), ("admin-action", "2026-05-01", "동아에스티(주)"),
+                                               ("recall-quality", "2026-04-15", "동아제약(주)")])]
+        h = H.replace("  return resp(404, {});\n}", """
+  if (u.endsWith('firm-names.json')) return resp(200, sc.names);
+  if (u.endsWith('/rpc/firm_mfds_timeline')) return resp(200, { certs: [{}, {}], events: [] });
+  if (u.includes('/rest/v1/findings?')) { const q = decodeURIComponent(u);
+    return resp(200, q.includes('finding_text') ? sc.rows.map(r => ({ finding_id: r.finding_id, finding_text: '문장 ' + r.finding_id, finding_text_ko: '', evidence_url: 'https://e.example/' + r.finding_id, document_id: r.finding_id }))
+      : sc.rows.filter(r => q.includes('"' + r.firm_key + '"'))); }
+  return resp(404, {});
+}""", 1)
+        i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
+        sc = {"q": q, "lang": lang, "lookup": LOOKUP, "names": NAMES, "rows": rows, "i18n": i18n,
+              "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, "certMs": 200}
+        with tempfile.TemporaryDirectory() as td:
+            sp = Path(td) / "sc.json"
+            sp.write_text(json.dumps(sc, ensure_ascii=False), encoding="utf-8")
+            r = subprocess.run(["node", "-e", h, str(SEARCH_JS), str(sp)], capture_output=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        return json.loads(r.stdout)
+
+    def test_counts_on_card_add_up_to_list(self) -> None:
+        r = self.go("동아")["end"]
+        self.assertIn("동아제약(주)지적 2건 · 적합판정 2건 · 식약처 · 최근 공개 2026-06-25", r["best"])
+        self.assertIn("동아에스티(주)지적 1건", r["best"])
+        self.assertEqual((r["hits"], r["head"]), (3, "지적 문장 3건"))
+        self.assertIn("findings/firm/donga-st/", " ".join(x["href"] for x in r["bestLinks"]))
+
+    def test_firm_text_never_uses_sentence_search(self) -> None:
+        self.assertNotIn("findings_search", self.go("동아")["calls"])
+
+    def test_english_screen_shows_firm_not_zero(self) -> None:
+        r = self.go("동아ST", "en")["end"]
+        self.assertIn("1 finding", r["best"])
+        self.assertEqual(r["hits"], 1)
+
+
+class NameTableTests(unittest.TestCase):
+    def test_every_public_firm_and_common_words(self) -> None:
+        import render
+        docs = [{"document_id": f"d{i}", "firm_key": f"firm{i}", "firm_name": f"Firm{i} Inc.", "findings": [{"text_ko": "", "text_orig": "oral product"}]}
+                for i in range(render.FIRM_COMMON_WORD_DOCS)]
+        recs = [{"document_id": "r1", "firm_key": "oral science", "firm_name": "Oral Science Inc.", "n_findings": 2, "gist": "aurobindo"},
+                {"document_id": "r2", "firm_key": "(주)하나", "firm_name": "(주)하나", "n_findings": 1, "gist": ""}]
+        out = render.build_firm_names(docs, recs, [{"ko": ["화이자"], "q": ["pfizer"]}], [])
+        self.assertEqual(len(out["firms"]), len(docs) + 2)
+        self.assertIn(["Oral Science Inc.", ["oral science"], 2], out["firms"])
+        self.assertIn("oral", out["common"])
+        self.assertNotIn("science", out["common"])
+
+    def test_pairs_only_address_evidence_is_same_firm(self) -> None:
+        import render
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "x.json"
+            self.assertEqual(render._load_firm_pairs(p), [])
+            p.write_text(json.dumps({"firms": [
+                {"ko": "가", "en": "A", "ko_keys": ["가"], "en_keys": ["a"], "evidence": "address"},
+                {"ko": "나", "en": "B", "ko_keys": ["나"], "en_keys": ["b"], "evidence": "city"}]}), encoding="utf-8")
+            self.assertEqual([(x["k"], x["s"]) for x in render._load_firm_pairs(p)], [(["가", "a"], True), (["나", "b"], False)])
+
+
+if __name__ == "__main__":
+    unittest.main()

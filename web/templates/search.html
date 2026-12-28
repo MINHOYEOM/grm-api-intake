@@ -60,6 +60,14 @@
 .sr-hit mark{background:color-mix(in srgb,var(--coral) 22%,transparent);color:inherit;padding:0 1px;border-radius:2px}
 .sr-note{color:var(--muted);font-size:14px;padding:14px 0;margin:0;line-height:1.6;word-break:keep-all}
 .sr-retry{font:inherit;font-size:13px;margin-left:6px;padding:3px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--canvas);color:var(--ink);cursor:pointer}
+.sr-firm{display:flex;flex-direction:column;gap:4px}
+.sr-firms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px;margin-top:6px}
+.sr-firm-1+.sr-firms{border-top:1px solid var(--line);padding-top:18px;margin-top:12px}
+.sr-firm-n{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;word-break:keep-all}
+.sr-firm-n:hover{color:var(--coral)}
+.sr-firm-more{align-self:flex-start;margin-top:10px;padding:0;border:0;background:none;color:var(--body);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sr-firm-more:hover{color:var(--ink)}
+.sr-hit-more{list-style:none;padding:18px 0 0}
 .sr-more{margin:28px 0 0}
 .sr-more[hidden]{display:none}
 .sr-pills{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px}

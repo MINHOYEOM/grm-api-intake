@@ -1,0 +1,116 @@
+\set ON_ERROR_STOP on
+-- 별도 빈 테스트 DB에서만 실행한다. 222(허가 자료) 위에 224(회원 시그널 목록)를 얹고, 회원 둘로 결과·권한·되돌리기를 본다.
+-- 221 회원 표는 아직 다른 PR 이라 이 시험에 쓰는 칸만 흉내 낸다. 업체·제품 이름은 재평가 공고 원문(공개) 또는 지어낸 것이다.
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
+end $$;
+
+create schema if not exists auth;
+create table auth.users (id uuid primary key);
+create or replace function auth.uid() returns uuid language sql stable as $$
+  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
+$$;
+create table public.member_item (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  kind text not null check (kind in ('company', 'product', 'ingredient')),
+  item_key text not null,
+  label text not null default '',
+  primary key (user_id, kind, item_key));
+
+\ir ../../web/migrations/222_mfds_permit_store.sql
+\ir ../../web/migrations/224_member_signal_list.sql
+
+insert into auth.users values ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
+insert into public.member_item (user_id, kind, item_key) values
+  ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|11'),
+  ('00000000-0000-0000-0000-000000000001', 'company', '구주제약|22'),
+  ('00000000-0000-0000-0000-000000000001', 'product', '198500227');
+
+-- 198500227 = 527호 목록 1번 품목코드(업체는 지어낸 것). 199900001 = 취하 품목, 527호 2번 코드.
+select public.mfds_permit_upsert(jsonb_build_array(
+  jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
+                     'entp_no', '11', 'cancel_name', '정상', 'content_sha', repeat('a', 64),
+                     'ingr_raw', '[M000001]카보머 940|[M000002]정제수'),
+  jsonb_build_object('item_seq', '201602393', 'item_name', '가상주2', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
+                     'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('b', 64)),
+  jsonb_build_object('item_seq', '201000001', 'item_name', '쎄레브로민주(돼지뇌펩티드)', 'entp_name', '구주제약(주)',
+                     'entp_key', '구주제약', 'entp_no', '22', 'cancel_name', '정상', 'content_sha', repeat('c', 64)),
+  -- 이름은 같지만 등록하지 않은 번호(33) → 걸리면 안 된다
+  jsonb_build_object('item_seq', '201000002', 'item_name', '쎄레브로민주(돼지뇌펩티드)', 'entp_name', '구주제약(주)',
+                     'entp_key', '구주제약', 'entp_no', '33', 'cancel_name', '정상', 'content_sha', repeat('d', 64))
+), false, '2026-12-28');
+insert into public.mfds_permit_sync_state (job, state) values ('delta', '{"last_ok": {"until": "2026-12-28", "at": "2026-12-28T09:40:00+00:00"}}');
+
+-- 회원 1
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+do $$
+declare r jsonb := public.member_signal_list(); ids text;
+begin
+  select string_agg(x->>'id', ',' order by x->>'id') into ids from jsonb_array_elements(r->'items') x;
+  if ids <> 'mfds-notice:ntc0004:16395,mfds-notice:ntc0004:16397,usp-carbomer-omission' then
+    raise exception '시그널 목록이 다르다: %', ids; end if;
+  if (select x->'match' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397')
+     <> '{"seqs": ["198500227", "201602393"]}'::jsonb then
+    raise exception '527호 seqs(취하 포함)가 다르다: %', r; end if;
+  if (select x->'match' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395')
+     <> '{"check_seqs": ["201000001"]}'::jsonb then
+    raise exception '526호 check_seqs(등록 번호만)가 다르다: %', r; end if;
+  if (select x->'asks'->0->>'id' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395') <> 'target' then
+    raise exception '526호 asks target 없음'; end if;
+  if (select jsonb_array_length(x->'stages') from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397') <> 4 then
+    raise exception '527호 stages 는 4단계 모두'; end if;
+  if (select x->>'due' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395') <> '2027-02-01' then
+    raise exception '526호 due'; end if;
+  if (select count(*) from jsonb_array_elements(r->'items') x where x ? 'summary' and x->>'summary' <> ''
+        and x->>'kind_code' = 'reevaluation') <> 0 then raise exception '재평가 summary 는 빈 글'; end if;
+  if (r->'sources'->0->>'ok_at') <> '2026-12-28T09:40:00+00:00' or (r->'sources'->1->'ok_at') <> 'null'::jsonb then
+    raise exception 'sources ok_at: %', r->'sources'; end if;
+end $$;
+
+-- 회원 2 — 등록 회사가 없으면 빈 목록
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+do $$ begin
+  if jsonb_array_length(public.member_signal_list()->'items') <> 0 then raise exception '회원 2 에게 남의 시그널'; end if;
+end $$;
+reset request.jwt.claim.sub;
+do $$ begin
+  if jsonb_array_length(public.member_signal_list()->'items') <> 0 then raise exception '로그인 없이 시그널'; end if;
+end $$;
+
+-- 권한: anon 은 실행 못 한다. 표는 클라이언트 역할이 못 본다.
+do $$ begin
+  if has_function_privilege('anon', 'public.member_signal_list()', 'execute') then raise exception 'anon 실행 가능'; end if;
+  if not has_function_privilege('authenticated', 'public.member_signal_list()', 'execute') then raise exception 'authenticated 실행 불가'; end if;
+  if has_table_privilege('authenticated', 'public.mfds_member_signal', 'select') then raise exception '시그널 표가 열려 있다'; end if;
+  if has_table_privilege('anon', 'public.mfds_permit_item', 'select') then raise exception '허가 표가 열려 있다'; end if;
+end $$;
+
+-- 시드 수: 공고 5 + 카보머 1, 대상 품목 455
+do $$ begin
+  if (select count(*) from public.mfds_member_signal) <> 6 then raise exception '시그널 시드 수'; end if;
+  if (select count(*) from public.mfds_member_signal_target) <> 455 then raise exception '대상 품목 시드 수: %', (select count(*) from public.mfds_member_signal_target); end if;
+end $$;
+
+-- 222 변경 번호: 같은 변경을 다른 날 다시 받아도 한 줄
+select public.mfds_permit_upsert(jsonb_build_array(
+  jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
+                     'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('e', 64), 'change_date', '2026-12-20')), true, '2026-12-29');
+delete from public.mfds_permit_item_change;
+update public.mfds_permit_item set content_sha = repeat('a', 64), cancel_name = '정상' where item_seq = '198500227';
+select public.mfds_permit_upsert(jsonb_build_array(
+  jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
+                     'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('e', 64), 'change_date', '2026-12-20')), true, '2027-01-05');
+do $$ begin
+  if (select change_key from public.mfds_permit_item_change) <> '198500227:changed:2026-12-20:aaaaaaaaaaaa:eeeeeeeeeeee' then
+    raise exception 'change_key: %', (select change_key from public.mfds_permit_item_change); end if;
+end $$;
+
+-- 되돌리기 → 다시 적용
+\ir ../../web/migrations/rollback/224_member_signal_list_down.sql
+do $$ begin
+  if to_regclass('public.mfds_member_signal') is not null then raise exception '되돌리기 뒤 표가 남았다'; end if;
+end $$;
+\ir ../../web/migrations/224_member_signal_list.sql
+select 'ok';

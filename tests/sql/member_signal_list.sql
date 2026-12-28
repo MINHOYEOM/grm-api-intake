@@ -24,13 +24,17 @@ insert into public.member_item (user_id, kind, item_key) values
   ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|02'),
   ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|03'),
   ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|04'),
-  ('00000000-0000-0000-0000-000000000001', 'product', '198500227');
+  ('00000000-0000-0000-0000-000000000001', 'product', '198500227'),
+  -- 허가번호가 빈 회사: 222 는 null 로 두고, 회사 키는 '업체 키|-'
+  ('00000000-0000-0000-0000-000000000001', 'company', '무번호제약|-');
 
 -- 198500227 = 527호 목록 1번 품목코드(업체는 지어낸 것). 199900001 = 취하 품목, 527호 2번 코드.
 select public.mfds_permit_upsert(jsonb_build_array(
   jsonb_build_object('item_seq', '198500227', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
                      'entp_no', '11', 'cancel_name', '정상', 'content_sha', repeat('a', 64),
                      'ingr_raw', '[M000001]카보머 940|[M000002]정제수'),
+  jsonb_build_object('item_seq', '198200139', 'item_name', '무번호주', 'entp_name', '무번호제약(주)', 'entp_key', '무번호제약',
+                     'cancel_name', '정상', 'content_sha', repeat('e', 64)),
   jsonb_build_object('item_seq', '201602393', 'item_name', '가상주2', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
                      'entp_no', '11', 'cancel_name', '취하', 'content_sha', repeat('b', 64)),
   jsonb_build_object('item_seq', '201000001', 'item_name', '쎄레브로민주(돼지뇌펩티드)', 'entp_name', '구주제약(주)',
@@ -46,11 +50,15 @@ set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 do $$
 declare r jsonb := public.member_signal_list(); ids text;
 begin
+  if (select entp_no from public.mfds_permit_item where item_seq = '198200139') is not null then
+    raise exception '빈 허가번호가 null 로 저장되지 않았다'; end if;
+  if (select x->>'unlinked' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397') is not null then
+    raise exception '527 에 이어지지 않는 줄이 있다고 나왔다'; end if;
   select string_agg(x->>'id', ',' order by x->>'id') into ids from jsonb_array_elements(r->'items') x;
   if ids <> 'mfds-notice:ntc0004:16395,mfds-notice:ntc0004:16397,usp-carbomer-omission' then
     raise exception '시그널 목록이 다르다: %', ids; end if;
   if (select x->'match' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397')
-     <> '{"seqs": ["198500227", "201602393"]}'::jsonb then
+     <> '{"seqs": ["198200139", "198500227", "201602393"]}'::jsonb then
     raise exception '527호 seqs(취하 포함)가 다르다: %', r; end if;
   if (select x->'match' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395')
      <> '{"check_seqs": ["201000001"]}'::jsonb then

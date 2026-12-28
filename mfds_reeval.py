@@ -67,6 +67,9 @@ def _base(n: dict[str, Any]) -> dict[str, Any]:
                           **({"track": s["track"]} if s.get("track") else {}),
                           **({"due_text": s["due_text"], "due_text_en": s["due_text_en"]} if s.get("due_text") else {}))
                      for s in n["stages"]]
+    unlinked = sum(1 for it in n["items"] if not it.get("item_seq") and not it.get("entp_name"))
+    if unlinked:
+        out["unlinked"] = unlinked          # 원문 업체명이 비어 어느 회원에게도 이어지지 않는 줄
     asks = []
     if n["match"] == "name_and_firm":
         asks.append(TARGET_ASK)
@@ -98,84 +101,39 @@ def signals_for(doc: dict[str, Any], firm_rows: Iterable[dict[str, Any]]) -> lis
     return out
 
 
-def common_first_due(signal: dict[str, Any]) -> str | None:
-    """모든 갈래의 첫 기한(날짜 있는 단계 중 가장 이른 날)이 같으면 그 날짜, 다르거나 없으면 None.
+def deadlines(signal: dict[str, Any], today: str) -> dict[str, Any]:
+    """시그널 하나의 기한표(화면·메일 공통 기준 구현). 회원에게 대상 여부·시험 종류·제출 여부를 묻지 않는다.
 
-    491·494·526 은 자료 제출·계획서 제출 모두 첫 기한이 같아, 대상 여부·갈래를 고르기 전에도 그 날짜를 준다.
-    164·527 은 갈래마다 다르므로 None(하나로 고르면 생체외 품목에 생동 기한이 '남음'으로 나간다).
+    - tracks: 갈래마다 이름과 단계(날짜 그대로). 갈래가 없는 공고는 track None 한 줄.
+      갈래마다 기한이 달라도 하나로 고르지 않고 모두 준다(화면은 표로 보인다).
+    - 단계 passed 는 날짜 사실(due < today)만 뜻한다. 냈는지·안 냈는지는 모른다. 날짜 없는 단계는 None.
+    - next_due: 모든 단계 중 오늘 이후(당일 포함) 가장 이른 날. 알림 기준. 없으면 None.
+      next: 그 날짜인 단계들(track, key).
+    날짜는 ISO 문자열(YYYY-MM-DD)이라 글자 비교로 앞뒤를 정한다.
     """
     stages = signal.get("stages") or []
-    if not stages:
-        return signal.get("due")
-    firsts = {}
+    if not stages and signal.get("due"):
+        stages = [{"key": "due", "due": signal["due"], "label": signal.get("due_label"),
+                   "label_en": signal.get("due_label_en")}]
+    names = {o["v"]: o for a in signal.get("asks", []) if a.get("id") == "track" for o in a.get("options", [])}
+    tracks: list[dict[str, Any]] = []
+    by: dict[Any, dict[str, Any]] = {}
     for x in stages:
-        if x.get("due"):
-            k = x.get("track") or ""
-            firsts[k] = min(firsts.get(k, x["due"]), x["due"])
-    tracks = {x.get("track") or "" for x in stages}
-    if tracks - set(firsts) or len(set(firsts.values())) != 1:
-        return None
-    return next(iter(firsts.values()))
-
-
-def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str, str], today: str) -> dict[str, Any]:
-    """한 품목의 기한 상태(화면·메일이 같은 규칙을 쓰게 하는 기준 구현).
-
-    answers = 그 회원·시그널·품목의 member_answer {question: answer}. 차례대로 본다.
-    1. asks 에 target 이 있으면(이름으로 맞춘 공고) 답부터: 'no' 면 not_target(기한 없음).
-       답이 없으면 confirm_target. due 는 모든 갈래의 첫 기한이 같을 때만 그 날짜(common_first_due), 지났어도 그대로.
-    2. 단계에 track 이 있는데 'track' 답이 없거나 맞는 단계가 없는 값이면 → choose_track. due 는 1 과 같은 규칙,
-       갈래마다 첫 기한이 다르면(164·527) 기한 하나를 고르지 않는다.
-       가장 이른 날짜를 대표로 쓰면 생체외 품목이 이미 지난 기한인데도 생동 기한으로 '남음'이 나간다.
-       모르는 값을 '지남'으로 두면 갈래 이름이 바뀔 때 거짓 '지남'이 나간다.
-    3. 제출함은 단계마다(question 'submitted_<단계 key>' = 'yes'). 낸 단계는 빼고 본다. 모두 냈으면 → submitted.
-       품목 하나로 끝내면 계획서를 낸 뒤 결과보고서 기한까지 사라진다.
-    4. 날짜 없는 단계(due None, 계획서 검토 결과 통보 때 정해짐)는 회원이 '기한 직접 추가'로 적은 날
-       (question 'due_result', YYYY-MM-DD)이 있으면 그 날을 쓴다. 공고에 적힌 날짜는 덮지 않는다.
-    5. 남은 단계 중 오늘 이후 가장 이른 날 → open. 남은 날짜가 없고 날짜 없는 단계가 남으면 → waiting_notice
-       (남은 날도 '지남'도 없음). 그 밖에는 → overdue.
-       open·waiting_notice·overdue 에는 missed(지났는데 내지 않은 단계 key 목록)를 함께 준다.
-    6. 'exclusion' == 'requested'(제외 신청)는 상태를 바꾸지 않고 exclusion 칸만 더한다. 결과가 나오기 전이라 기한은 그대로다.
-    갈래를 바꾸면 새 갈래의 단계 key 로만 제출 표시를 본다(key 는 갈래마다 다르다). 공고 날짜가 바뀌어도 key 는 그대로다.
-    되돌리면 그 답(submitted_<key>)이 지워지고 다시 계산된다. 'yes' 가 아닌 값은 내지 않은 것으로 본다
-    (준비 중 = 'preparing' 은 회원이 고른 값으로 저장되지만 기한 상태는 답 없음과 같다).
-    날짜는 ISO 문자열(YYYY-MM-DD)이라 글자 비교로 앞뒤를 정한다. 그날 당일은 아직 지나지 않은 것으로 본다.
-    """
-    del item_seq  # 상태는 답으로만 정한다(대상 여부는 match·target 답이 정함)
-    none = {"due": None, "stages": []}
-    if any(a.get("id") == "target" for a in signal.get("asks", [])):
-        t = answers.get("target")
-        if t == "no":
-            return dict(none, state="not_target")
-        if t != "yes":
-            # 고르기 전에도 기한이 비면 안 된다: 갈래 첫 기한이 같으면 그 날짜(지났어도 '지남'으로 단정하지 않는다)
-            return dict(none, state="confirm_target", due=common_first_due(signal))
-    if signal.get("stages"):
-        stages = signal["stages"]
-        if any(x.get("track") for x in stages):
-            mine = [x for x in stages if x.get("track") and x["track"] == answers.get("track")]
-            if not mine:
-                return {"state": "choose_track", "due": common_first_due(signal), "stages": stages}
-            stages = mine
-    else:
-        stages = [{"key": "due", "due": signal["due"], "label": signal.get("due_label")}]
-    left = [x for x in stages if answers.get("submitted_" + x["key"]) != "yes"]
-    if not left:
-        return {"state": "submitted", "due": None, "stages": stages}
-    own = answers.get("due_result") or ""
-    if _ISO_RE.fullmatch(own):
-        left = [dict(x, due=own) if x.get("due") is None else x for x in left]
-    # 지난 단계를 내지 않았으면 다음 기한이 있어도 함께 남긴다(놓친 신청서가 사라지지 않게).
-    missed = [x["key"] for x in left if x.get("due") and x["due"] < today]
-    extra = {"missed": missed}
-    if answers.get("exclusion") == "requested":   # 제외 신청: 결과 전이라 기한·남은 날은 그대로 보인다
-        extra["exclusion"] = "requested"
-    ahead = sorted(x["due"] for x in left if x.get("due") and x["due"] >= today)
-    if ahead:
-        return dict({"state": "open", "due": ahead[0], "stages": left}, **extra)
-    if any(x.get("due") is None for x in left):
-        return dict({"state": "waiting_notice", "due": None, "stages": left}, **extra)
-    return dict({"state": "overdue", "due": None, "stages": left}, **extra)
+        t = x.get("track")
+        if t not in by:
+            o = names.get(t, {})
+            by[t] = {"track": t, "label": o.get("ko"), "label_en": o.get("en"), "stages": []}
+            tracks.append(by[t])
+        row = {"key": x["key"], "label": x.get("label"), "label_en": x.get("label_en"), "due": x.get("due"),
+               "passed": (x["due"] < today) if x.get("due") else None}
+        if x.get("due_text"):
+            row.update(due_text=x["due_text"], due_text_en=x.get("due_text_en"))
+        by[t]["stages"].append(row)
+    ahead = sorted({x["due"] for x in stages if x.get("due") and x["due"] >= today})
+    nxt = ahead[0] if ahead else None
+    return {"next_due": nxt,
+            "next": [{"track": x.get("track"), "key": x["key"]} for x in stages if nxt and x.get("due") == nxt],
+            "tracks": tracks}
 
 
 def watch_codes(doc: dict[str, Any]) -> dict[str, str]:

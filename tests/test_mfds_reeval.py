@@ -122,206 +122,62 @@ class Signals(unittest.TestCase):
             self.assertTrue(s["label_en"])
         self.assertNotIn("due", sig)
 
-    def test_track_is_never_picked_for_the_member(self):
-        # 공고는 품목별 시험 종류를 적지 않는다(본문·붙임 목록 모두). 한 기한을 고르지 않고 갈래마다 단계를 준다.
-        for nid in ("2026-164", "2026-527"):
-            n = BY_ID[nid]
-            it = n["items"][0]
-            sig = rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
-            self.assertEqual({s["track"] for s in sig["stages"]}, {"bioequivalence", "in_vitro", "done"})
-            ask = [a for a in sig["asks"] if a["id"] == "track"][0]
-            self.assertEqual((ask["need"], ask["need_en"]), ("시험 종류 확인 필요", "Confirm the study type"))
-            self.assertEqual([o["en"] for o in ask["options"]],
-                             ["Bioequivalence study", "In vitro study", "Testing already completed"])
-            self.assertEqual({o["track"] for o in ask["options"]}, {"bioequivalence", "in_vitro", "done"})
-            for o in ask["options"]:
-                self.assertNotIn("hit", o)                           # 대상 여부를 바꾸지 않는다
-            self.assertNotIn("due", sig)
-            # 갈래마다 기한이 다르다 = 하나를 고르면 틀린 남은 날이 나온다
-            by_track = {}
-            for s_ in sig["stages"]:
-                by_track.setdefault(s_["track"], []).append(s_["due"])
-            self.assertNotEqual(max(by_track["in_vitro"]), max(by_track["bioequivalence"]))
-        self.assertEqual([s["due"] for s in BY_ID["2026-164"]["stages"] if s["track"] == "done"], ["2026-03-31"])
-        self.assertIn("품목기준코드·품목명뿐", BY_ID["2026-164"]["track_source"])
+    def _sig(self, nid, today_seq=None):
+        it = BY_ID[nid]["items"][0]
+        return rv.signals_for(DOC, [_permit(it.get("item_seq") or "201000001", it["item_name"], it["entp_name"])])[0]
 
-    def _sig164(self):
-        it = BY_ID["2026-164"]["items"][0]
-        return it["item_seq"], rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
+    def test_tracks_with_different_dates_are_all_given_not_none(self):
+        d = rv.deadlines(self._sig("2026-527"), "2027-01-10")
+        self.assertEqual([(x["track"], x["label"]) for x in d["tracks"]],
+                         [("bioequivalence", "생물학적동등성시험"), ("done", "시험을 이미 마침"), ("in_vitro", "생체외시험")])
+        self.assertEqual({x["track"]: [s["due"] for s in x["stages"]] for x in d["tracks"]},
+                         {"bioequivalence": ["2027-03-31", "2027-12-31"], "done": ["2027-03-31"], "in_vitro": ["2027-06-30"]})
+        self.assertEqual(d["next_due"], "2027-03-31")
+        self.assertEqual(d["next"], [{"track": "bioequivalence", "key": "application"}, {"track": "done", "key": "done_report"}])
 
-    def test_unanswered_track_never_gets_the_earliest_or_nearest_date(self):
-        seq, sig = self._sig164()
-        st = rv.item_deadline_state(sig, seq, {}, "2026-12-28")
-        self.assertEqual(st["state"], "choose_track")
-        self.assertIsNone(st["due"])                     # '3일 남음'(12-31) 금지
-        self.assertEqual(len(st["stages"]), 4)           # 갈래별 기한을 모두 보인다
-        # 날짜가 지나기 전에도 마찬가지로 하나를 고르지 않는다
-        self.assertIsNone(rv.item_deadline_state(sig, seq, {}, "2026-01-01")["due"])
+    def test_passed_is_only_the_date_fact(self):
+        d = rv.deadlines(self._sig("2026-164"), "2026-12-28")
+        flat = {s["key"]: s["passed"] for x in d["tracks"] for s in x["stages"]}
+        self.assertEqual(flat, {"application": True, "done_report": True, "in_vitro": True, "bioequivalence": False})
+        self.assertEqual(d["next_due"], "2026-12-31")
+        d = rv.deadlines(self._sig("2026-164"), "2026-12-31")        # 당일은 아직 지나지 않음
+        self.assertEqual((d["next_due"], [s["passed"] for x in d["tracks"] for s in x["stages"] if s["key"] == "bioequivalence"]),
+                         ("2026-12-31", [False]))
+        d = rv.deadlines(self._sig("2026-164"), "2027-01-01")
+        self.assertEqual((d["next_due"], d["next"]), (None, []))
+        for x in d["tracks"]:
+            for s in x["stages"]:
+                self.assertEqual(sorted(k for k in s if k not in ("due_text", "due_text_en")),
+                                 ["due", "key", "label", "label_en", "passed"])   # 냈는지·놓쳤는지 칸 없음
 
-    def test_answered_in_vitro_past_deadline_is_overdue_then_submittable(self):
-        seq, sig = self._sig164()
-        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro"}, "2026-12-28")
-        self.assertEqual((st["state"], st["due"]), ("overdue", None))
-        self.assertEqual([s["due"] for s in st["stages"]], ["2026-06-30"])
-        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro", "submitted_in_vitro": "yes"}, "2026-12-28")
-        self.assertEqual((st["state"], st["due"]), ("submitted", None))
+    def test_plan_result_stage_has_no_date_and_no_passed(self):
+        d = rv.deadlines(self._sig("2026-526"), "2027-03-01")
+        plan = next(x for x in d["tracks"] if x["track"] == "plan")
+        last = plan["stages"][-1]
+        self.assertEqual((last["key"], last["due"], last["passed"]), ("plan_result", None, None))
+        self.assertEqual(last["due_text"], "제출기한은 계획서 검토 결과 통보 때 정해짐")
+        self.assertIsNone(d["next_due"])
 
-    def test_answered_bioequivalence_uses_its_own_next_stage(self):
-        seq, sig = self._sig164()
-        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2026-12-28")
-        self.assertEqual((st["state"], st["due"]), ("open", "2026-12-31"))
-        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2026-12-31")
-        self.assertEqual((st["state"], st["due"]), ("open", "2026-12-31"))   # 당일은 아직 지나지 않음
-        st = rv.item_deadline_state(sig, seq, {"track": "done"}, "2026-12-28")
-        self.assertEqual(st["state"], "overdue")
-
-    def _sig526(self):
-        it = BY_ID["2026-526"]["items"][0]
-        return rv.signals_for(DOC, [_permit("201000001", it["item_name"], it["entp_name"])])[0]
-
-    def test_plan_route_never_counts_down_or_goes_overdue_without_a_date(self):
-        sig = self._sig526()
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"target": "yes"}, "2026-12-28")["state"], "choose_track")
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan"}, "2026-12-28")
-        self.assertEqual((st["state"], st["due"]), ("open", "2027-02-01"))      # 계획서 제출 기한
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan"}, "2027-03-01")
-        self.assertEqual((st["state"], st["due"]), ("waiting_notice", None))    # 결과 기한은 통보 때 — '지남' 아님
-        res = [x for x in st["stages"] if x["due"] is None][0]
-        self.assertEqual(res["due_text"], "제출기한은 계획서 검토 결과 통보 때 정해짐")
-
-    def test_member_added_date_fills_only_the_undated_stage(self):
-        sig = self._sig526()
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan", "due_result": "2027-09-30"}, "2027-03-01")
-        self.assertEqual((st["state"], st["due"]), ("open", "2027-09-30"))
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan", "due_result": "2027-09-30"}, "2027-10-01")
-        self.assertEqual(st["state"], "overdue")
-        # 공고에 적힌 날짜는 덮지 않는다
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "data", "due_result": "2027-09-30"}, "2027-03-01")
-        self.assertEqual((st["state"], st["due"]), ("overdue", None))
-        # 날짜 모양이 아니면 쓰지 않는다
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan", "due_result": "9월 말"}, "2027-03-01")
-        self.assertEqual(st["state"], "waiting_notice")
-
-    def test_submitted_is_per_stage(self):
-        # 527 생동: 계획서를 내도 결과보고서 기한은 남는다
-        it = BY_ID["2026-527"]["items"][0]
-        seq = it["item_seq"]
-        sig = rv.signals_for(DOC, [_permit(seq, it["item_name"], it["entp_name"])])[0]
-        self.assertEqual({x["key"] for x in sig["stages"]}, {"application", "done_report", "in_vitro", "bioequivalence"})
-        ans = {"track": "bioequivalence", "submitted_application": "yes"}
-        st = rv.item_deadline_state(sig, seq, ans, "2027-03-30")
-        self.assertEqual((st["state"], st["due"]), ("open", "2027-12-31"))
-        st = rv.item_deadline_state(sig, seq, dict(ans, submitted_bioequivalence="yes"), "2027-03-30")
-        self.assertEqual((st["state"], st["due"]), ("submitted", None))
-        # 계획서만 내지 않은 채 4월이 되면 지난 단계가 남아 있어도 다음 기한(결과보고서)이 보인다
-        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2027-04-01")
-        self.assertEqual((st["state"], st["due"]), ("open", "2027-12-31"))
-        # 옛 이름(품목 하나로 끝내는 'submitted')은 쓰지 않는다
-        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence", "submitted": "yes"}, "2027-03-30")
-        self.assertEqual(st["state"], "open")
-        for x in sig["stages"]:
-            self.assertRegex("submitted_" + x["key"], r"^[a-z][a-z0-9_]{0,39}$")   # 221 question 규칙
-
-    def _sig527(self):
-        it = BY_ID["2026-527"]["items"][0]
-        return it["item_seq"], rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
-
-    def test_stage_keys_belong_to_one_track_so_switching_track_resets(self):
-        for n in DOC["notices"]:
-            keys = [x["key"] for x in n["stages"]]
-            self.assertEqual(len(keys), len(set(keys)), n["id"])          # 공고 안에서 key 가 겹치지 않는다
-        seq, sig = self._sig527()
-        # 생동으로 신청서·계획서를 냈다가 생체외로 바꾸면 생체외 단계는 아직 내지 않은 것
-        ans = {"track": "in_vitro", "submitted_application": "yes"}
-        st = rv.item_deadline_state(sig, seq, ans, "2027-04-01")
-        self.assertEqual((st["state"], st["due"]), ("open", "2027-06-30"))
-        self.assertEqual([x["key"] for x in st["stages"]], ["in_vitro"])
-
-    def test_postponed_date_keeps_key_and_submission(self):
-        seq, sig = self._sig527()
-        moved = dict(sig, stages=[dict(x, due="2028-06-30") if x["key"] == "bioequivalence" else x for x in sig["stages"]])
-        ans = {"track": "bioequivalence", "submitted_application": "yes"}
-        st = rv.item_deadline_state(moved, seq, ans, "2027-12-28")
-        self.assertEqual((st["state"], st["due"], st["missed"]), ("open", "2028-06-30", []))   # 바뀐 날짜가 보인다
-        st = rv.item_deadline_state(moved, seq, dict(ans, submitted_bioequivalence="yes"), "2027-12-28")
-        self.assertEqual(st["state"], "submitted")                                             # 낸 것은 낸 것
-
-    def test_undo_brings_the_deadline_back(self):
-        seq, sig = self._sig527()
-        done = {"track": "bioequivalence", "submitted_application": "yes", "submitted_bioequivalence": "yes"}
-        self.assertEqual(rv.item_deadline_state(sig, seq, done, "2027-04-01")["state"], "submitted")
-        undone = {k: v for k, v in done.items() if k != "submitted_bioequivalence"}
-        st = rv.item_deadline_state(sig, seq, undone, "2027-04-01")
-        self.assertEqual((st["state"], st["due"]), ("open", "2027-12-31"))
-        st = rv.item_deadline_state(sig, seq, dict(undone, submitted_bioequivalence="no"), "2027-04-01")
-        self.assertEqual(st["state"], "open")                                                  # yes 아닌 값은 안 냄
-
-    def test_missed_past_stage_stays_visible(self):
-        seq, sig = self._sig527()
-        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2027-04-01")
-        self.assertEqual((st["state"], st["due"], st["missed"]), ("open", "2027-12-31", ["application"]))
-        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence", "submitted_application": "yes"}, "2027-04-01")
-        self.assertEqual(st["missed"], [])
-        seq, sig = self._sig164()
-        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2026-12-28")
-        self.assertEqual((st["due"], st["missed"]), ("2026-12-31", ["application"]))
-
-    def test_preparing_is_stored_but_changes_nothing(self):
-        # 준비 중(submitted_<key>='preparing')은 회원이 고른 값으로 남지만 기한 상태·남은 날은 답 없음과 같다
-        seq, sig = self._sig527()
-        base = {"track": "bioequivalence"}
-        for today in ("2027-03-01", "2027-04-01"):
-            self.assertEqual(rv.item_deadline_state(sig, seq, dict(base, submitted_application="preparing"), today),
-                             rv.item_deadline_state(sig, seq, base, today))
-
-    def test_exclusion_request_keeps_the_deadline(self):
-        seq, sig = self._sig527()
-        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro", "exclusion": "requested"}, "2027-04-01")
-        self.assertEqual((st["state"], st["due"], st["exclusion"]), ("open", "2027-06-30", "requested"))
-        self.assertRegex("exclusion", r"^[a-z][a-z0-9_]{0,39}$")
-
-    def test_target_answer_comes_first(self):
-        sig = self._sig526()
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2026-12-28"),
-                         {"state": "confirm_target", "due": "2027-02-01", "stages": []})
-        # 지났어도 '지남'으로 단정하지 않고 지난 날짜만 함께
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2027-03-01"),
-                         {"state": "confirm_target", "due": "2027-02-01", "stages": []})
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"target": "no", "track": "data"}, "2026-12-28"),
-                         {"state": "not_target", "due": None, "stages": []})
-
-    def test_common_first_due_only_when_all_tracks_agree(self):
-        for nid, want in (("2026-491", "2027-01-13"), ("2026-494", "2027-01-13"), ("2026-526", "2027-02-01"),
-                          ("2026-164", None), ("2026-527", None)):
-            n = BY_ID[nid]
-            it = n["items"][0]
-            sig = rv.signals_for(DOC, [_permit(it.get("item_seq") or "201000001", it["item_name"], it["entp_name"])])[0]
+    def test_same_first_date_gives_one_next(self):
+        for nid, want in (("2026-491", "2027-01-13"), ("2026-494", "2027-01-13"), ("2026-526", "2027-02-01")):
             with self.subTest(nid):
-                self.assertEqual(rv.common_first_due(sig), want)
-        sig = self._sig526()
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes"}, "2026-12-28")
-        self.assertEqual((st["state"], st["due"]), ("choose_track", "2027-02-01"))
-        seq, sig = self._sig164()
-        self.assertEqual(rv.item_deadline_state(sig, seq, {}, "2026-01-01")["due"], None)
+                d = rv.deadlines(self._sig(nid), "2026-12-28")
+                self.assertEqual(d["next_due"], want)
+                self.assertEqual({x["track"] for x in d["next"]}, {"data", "plan"})
+
+    def test_answers_are_not_used(self):
+        self.assertNotIn("answers", rv.deadlines.__code__.co_varnames)
+        self.assertFalse(hasattr(rv, "item_deadline_state"))
 
     def test_single_stage_notice_still_gives_stages(self):
         # 화면(signalView)은 stages 로만 제출 기한을 센다. 단계 하나짜리 공고가 와도 due 만 주면 화면에서 빠진다.
-        n = dict(BY_ID["2026-526"], stages=[dict(BY_ID["2026-526"]["stages"][0], track=None)])
+        n = dict(BY_ID["2026-526"], stages=[dict(BY_ID["2026-526"]["stages"][0])])
         n["stages"][0].pop("track")
         out = rv._base(n)
         self.assertNotIn("due", out)
         self.assertEqual([x["key"] for x in out["stages"]], ["data"])
-
-    def test_unknown_track_is_not_overdue(self):
-        seq, sig = self._sig164()
-        st = rv.item_deadline_state(sig, seq, {"track": "renamed_track"}, "2026-12-28")
-        self.assertEqual((st["state"], st["due"]), ("choose_track", None))
-
-    def test_data_route_has_one_dated_stage(self):
-        sig = self._sig526()
-        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "data"}, "2026-12-28")
-        self.assertEqual((st["state"], st["due"]), ("open", "2027-02-01"))
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "data"}, "2027-02-02")["state"], "overdue")
+        d = rv.deadlines(out, "2026-12-28")
+        self.assertEqual(([x["track"] for x in d["tracks"]], d["next_due"]), ([None], "2027-02-01"))
 
     def test_same_question_shape_for_all_five(self):
         keys = set()
@@ -352,6 +208,17 @@ class Signals(unittest.TestCase):
         blank = [x for x in BY_ID["2026-491"]["items"] if not x.get("entp_name")][0]
         self.assertEqual(rv.signals_for(DOC, [_permit("201000002", blank["item_name"], "비오신코리아(주)")]), [])
 
+    def test_blank_firm_row_is_counted_as_unlinked(self):
+        # 491 2번 이뮤코텔주1mg: 원문 업체명 칸이 비어 있다(entp_note). 이름만으로 잇지 않고 빠진 줄로 센다.
+        blank = [x for x in BY_ID["2026-491"]["items"] if not x.get("entp_name")]
+        self.assertEqual([(x["no"], x["item_name"], x.get("entp_note")) for x in blank],
+                         [(2, "이뮤코텔주1mg(이뮤노시아닌)", "원문 업체명 칸 비어 있음")])
+        it = BY_ID["2026-491"]["items"][0]
+        sig = rv.signals_for(DOC, [_permit("201000001", it["item_name"], it["entp_name"])])[0]
+        self.assertEqual(sig["unlinked"], 1)
+        for nid in ("2026-164", "2026-494", "2026-526", "2026-527"):
+            self.assertNotIn("unlinked", rv._base(BY_ID[nid]), nid)
+
     def test_no_signal_without_hits(self):
         self.assertEqual(rv.signals_for(DOC, [_permit("199999999", "없는정", "없는제약(주)")]), [])
 
@@ -367,27 +234,26 @@ class SharedDeadlineCases(unittest.TestCase):
     """화면 JS·메일이 견주는 공용 시험 자료(tests/fixtures/member_deadline_cases.json)가 함수·자료와 갈리지 않게."""
 
     def test_cases_match_the_function(self):
-        self.assertGreaterEqual(len(CASES["cases"]), 15)
+        self.assertGreaterEqual(len(CASES["cases"]), 12)
         for c in CASES["cases"]:
             with self.subTest(c["name"]):
-                st = rv.item_deadline_state(c["signal"], c["item_seq"], c["answers"], c["today"])
-                self.assertEqual({k: st[k] for k in c["expect"]}, c["expect"])
-                self.assertEqual(set(st) - {"stages"}, set(c["expect"]))
-                self.assertIn(c["expect"]["state"], CASES["states"])
+                self.assertEqual(rv.deadlines(c["signal"], c["today"]), c["expect"])
+                self.assertNotIn("answers", c)
 
     def test_case_signals_are_the_current_shape(self):
         by_id = {}
         for c in CASES["cases"]:
-            if "미뤄짐" not in c["name"]:          # 날짜를 바꾼 경우는 일부러 지금 자료와 다르다
-                by_id.setdefault(c["signal"]["id"], c["signal"])
+            by_id.setdefault(c["signal"]["id"], c["signal"])
+        self.assertEqual(len(by_id), 5)
         for n in DOC["notices"]:
             sid = rv.signal_id(n)
-            if sid in by_id:
-                got = dict(rv._base(n), match=by_id[sid]["match"])
-                self.assertEqual(by_id[sid], got, sid)
+            got = dict(rv._base(n), match=by_id[sid]["match"])
+            self.assertEqual(by_id[sid], got, sid)
 
-    def test_every_state_is_covered(self):
-        self.assertEqual({c["expect"]["state"] for c in CASES["cases"]}, set(CASES["states"]))
+    def test_cases_cover_before_on_between_after(self):
+        names = " ".join(c["name"] for c in CASES["cases"])
+        for w in ("첫 기한 전", "기한 당일", "사이", "모두 지남", "날짜 없는 단계"):
+            self.assertIn(w, names)
 
 
 class Migration224(unittest.TestCase):
@@ -412,7 +278,7 @@ class Migration224(unittest.TestCase):
         self.assertIn("created_at timestamptz not null default now()", n)
         self.assertIn("where p_entp_key is null and m.user_id = p_user and m.kind = 'company'", n)
         self.assertNotRegex(n, r"limit \d")       # 허가번호 줄을 자르면 한 회사의 둘째 번호 품목이 빠진다
-        self.assertIn("join firms f on i.entp_key = f.k and i.entp_no = f.no union all", n)
+        self.assertIn("join firms f on i.entp_key = f.k and coalesce(i.entp_no, '-') = f.no union all", n)
         self.assertNotIn(" or (p_entp_key", n)   # or 로 묶으면 색인을 못 탄다
         self.assertIn("security definer", n)
         self.assertIn("revoke all on function public.member_signal_list(text) from public, anon, authenticated;", n)

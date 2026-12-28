@@ -26,7 +26,7 @@ name: GRM Watchlist Notify
 #   · 발송 상한 500통/실행 — 초과분은 로그에 남기지 않고 건너뛰어 다음 실행이 자연히
 #     재시도한다.
 #   · 키·개인정보 비노출 — SUPABASE_SERVICE_ROLE_KEY/Brevo 키는 리포트에 절대 등장하지
-#     않고, 이메일 주소/user_id 는 마스킹(`ab***@d***.com`)해서만 리포트에 남는다.
+#     않고, 리포트에는 합계만 남는다(사람별 줄 없음).
 
 on:
   workflow_dispatch:
@@ -123,7 +123,7 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload report (D5 사람 검토 아티팩트 -- 마스킹된 이메일/user_id 만 포함)
+      - name: Upload report (D5 사람 검토 아티팩트 -- 합계만)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

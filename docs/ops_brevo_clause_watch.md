@@ -30,7 +30,7 @@ Brevo 호스팅 폼(sibforms)·같은 확인 메일이고, 숨은 칸 `CLAUSE_WA
 
 1. SQL 에디터로 `web/migrations/193_clause_watch_notified.sql` 적용(보낸 지적 기록 표 — 같은 지적 재발송 방지).
 2. Actions → GRM Clause Watch Notify → Run workflow(dry_run=true). 리포트에서 조항별 `new`(새 지적 수)·
-   `recipients`·`would_send`(마스킹)를 본다. 기록 표가 없으면 `ledger_error` 가 찍힌다.
+   `recipients`·`would_send`(보낼 메일 수)를 본다. 기록 표가 없으면 `ledger_error` 가 찍힌다.
 3. 대표 확인 후 repo var `GRM_CLAUSE_WATCH_SEND` = `1`. 그다음 월요일 크론부터 실발송한다
    (수동 실행도 dry_run=false 를 골라야 실발송). 끄려면 변수를 지운다.
 - 메일에는 업체명·기관·공개일·문서 링크만(지적 본문 없음), 1통에 최대 5건 + 나머지 건수.

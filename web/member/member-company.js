@@ -473,7 +473,7 @@
     if (f === "product" || f === "name" || f === "active" && !m.actives) return T("제품 " + N(n) + "개", cnt(n, "product"));
     all.forEach(function (h) { texts[wording(g, h)] = 1; });
     var one = Object.keys(texts), last = base.charCodeAt(base.length - 1) - 0xAC00;
-    return [f === "active" ? T("주성분이 같은 제품 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient")
+    return [f === "active" ? T("주성분이 같은 " + (m.form || "제품") + " " + N(n) + "개", cnt(n, tx(m, "form") || "product") + " with the same active ingredient")
       : EN ? [cnt(n, "product") + " with ", ko("span", null, word1(g, base))] : base + (last % 28 ? "이" : "가") + " 든 제품 " + N(n) + "개",
       one.length === 1 && !graded(g) ? [T(", 허가 표기 ", ", licensed as "), ko("span", null, one[0])] : null];
   }
@@ -573,7 +573,7 @@
           /^https:\/\//.test(r.url || "") ? el("a", { "class": "mc-lnk", href: r.url, target: "_blank", rel: "noopener noreferrer", "aria-label": tx(r, "org") + ", " + tx(r, "text") + ", " + T("원문 보기", "View source") }, T("원문 보기", "View source")) : tx(r, "note") ? el("span", { "class": "mc-m" }, tx(r, "note")) : null);
       })) : null;
     }
-    put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top" }, el("div", null, el("p", { "class": "mc-kind" }, KIND[kind] + (kind === "regs" ? " · " + tx(g, "src") : "")), h1(tx(g, "title")),
+    put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top" }, el("div", null, el("p", { "class": "mc-kind" }, KIND[kind] + (kind === "regs" ? " · " + tx(g, "src") : "")), h1(tx(g, "title_short") || tx(g, "title")),
       el("p", { "class": "mc-meta" }, kind === "regs" && g.due ? el("span", null, tx(g, "due_label") + " ", el("time", { datetime: w[0] }, w[0]), daysTo(g.due) < 0 ? T(" 지남", ", past") : ", " + left(g.due)) : el("span", null, tx(g, "src")),
         kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : null, original(g))), check(g)),
       tx(g, "summary") ? el("p", { "class": "mc-sum" }, tx(g, "summary")) : null, gaps(g),
@@ -599,11 +599,13 @@
   function byName(a, b) { return a.name.localeCompare(b.name, "ko", { numeric: true }); }
   // 회사·제품에 난 것, 기한, 규제, 다른 회사 사례 순. 확인함은 맨 뒤로 보낸다.
   function rankOf(x) { var g = x.sig; return g.checked ? 4 : { own: 0, term: 1, regs: 2, cases: 3 }[sortOf(g)]; }
+  // 첫 화면에서 접은 이전 사례는 목록에 붙이지 않는다. 제품 한 건에는 모두 보인다.
+  function recent(p) { return sigs(p).filter(function (x) { return sortOf(x.sig) !== "cases" || daysTo(x.sig.published) >= -SOON; }); }
   function sigs(p) { return (state.bySeq[p.seq] || []).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
   function ptable(list, withSig) {
     return table([T("제품", "Product"), T("주성분", "Active ingredient")].concat(withSig ? [T("시그널", "Signals")] : []), list.map(function (p) {
       var sub = p.status === "active" ? word(p.otc) : pstatus(p) + (p.ended ? " " + p.ended : "");
-      return [[name(p), sub ? ko("small", "", sub) : null], ko("span", "", EN && p.actives_en.length ? p.actives_en.join(", ") : p.actives.map(function (i) { return i.name; }).join(", ") || T("주성분 표기 없음", "Not stated"))].concat(withSig ? [sigs(p).map(function (x) {
+      return [[name(p), sub ? ko("small", "", sub) : null], ko("span", "", EN && p.actives_en.length ? p.actives_en.join(", ") : p.actives.map(function (i) { return i.name; }).join(", ") || T("주성분 표기 없음", "Not stated"))].concat(withSig ? [recent(p).map(function (x) {
         var g = x.sig, k = sortOf(g);
         return el("span", { "class": "mc-sl" }, tx(g, "title"), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" ? why(g, x.hit) : tx(g, "src"), g.checked ? T("확인함", "Reviewed") : ""].filter(Boolean).join(", ")));
       })] : []);
@@ -615,8 +617,8 @@
     q.value = filter.q;
     function draw(at) {
       var words = filter.q.split(/\s+/).map(norm).filter(Boolean), found = state.products.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
-      var live2 = found.filter(function (p) { return !D.ended(p); }), hot = live2.filter(function (p) { return sigs(p).length; }), rest = live2.filter(function (p) { return !sigs(p).length; });
-      hot.sort(function (a, b) { return rankOf(sigs(a)[0]) - rankOf(sigs(b)[0]) || byName(a, b); });
+      var live2 = found.filter(function (p) { return !D.ended(p); }), hot = live2.filter(function (p) { return recent(p).length; }), rest = live2.filter(function (p) { return !recent(p).length; });
+      hot.sort(function (a, b) { return rankOf(recent(a)[0]) - rankOf(recent(b)[0]) || byName(a, b); });
       box.textContent = "";
       if (words.length || !found.length) live.textContent = found.length ? T("제품 " + N(found.length) + "개", cnt(found.length, "product")) : T("찾은 제품 없음", "No products found");
       if (!found.length) { add(box, el("p", { "class": "mc-empty" }, live.textContent)); return; }
@@ -631,7 +633,7 @@
       var ends = [["expired", T("유효기간만료 ", "")], ["withdrawn", T("취하·취소 ", "")]].map(function (e) {
         var l = found.filter(function (p) { return p.status === e[0]; });
         if (words.length && l.length) open[e[0]] = true;
-        return l.length ? fold(e[0], T(e[1] + N(l.length) + "개", N(l.length) + " " + STATUS[e[0]].toLowerCase()), T("회수·처분만 표시", "Recalls and actions only"), function () { return ptable(l, l.some(function (p) { return sigs(p).length; })); }) : null;
+        return l.length ? fold(e[0], T(e[1] + N(l.length) + "개", N(l.length) + " " + STATUS[e[0]].toLowerCase()), T("회수·처분만 표시", "Recalls and actions only"), function () { return ptable(l, l.some(function (p) { return recent(p).length; })); }) : null;
       });
       if (ends[0] || ends[1]) add(box, el("div", { "class": "mc-ends" }, ends));
     }

@@ -170,6 +170,7 @@ globalThis.location = {hostname: HOST, search: ''};
   out.grades = why('carbomer');
   const seq = n => s.products.find(p => p.name === n).seq;
   const ib = g('ibuprofen').hits.map(h => h.product.name);
+  out.ibForms = ib.filter(n => !/정\d/.test(n)); out.ibN = ib.length;
   out.dex = ib.filter(n => n.includes('덱시'));
   out.cases3 = ['glycerin', 'ibuprofen', 'carbomer-kr'].map(id => [g(id).ref, 'status' in g(id).hits[0]]);
   out.own = g('recall-own').own; out.due = g('carbomer').due;
@@ -461,6 +462,8 @@ class DataTest(unittest.TestCase):
 
     def test_matching_is_by_whole_name_and_active_products(self):
         self.assertEqual(self.o["dex"], [])
+        self.assertEqual(self.o["ibForms"], [])      # 정제 회수를 시럽에 잇지 않는다
+        self.assertGreater(self.o["ibN"], 0)
         self.assertEqual(self.o["ended"], 0)
         self.assertTrue(self.o["own"])
         self.assertEqual(self.o["due"], "2026-08-01")

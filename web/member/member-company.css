@@ -172,6 +172,7 @@ section:empty{display:none}
 @container (max-width:14em){.mc-tb td[data-l]{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px}}
 @media(max-width:900px){.mc-split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
+.mc-cand li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.mc-cand li>.mc-ok{grid-column:2;grid-row:1/span 2}.mc-cand li>.mc-m{grid-column:1;grid-row:2}
 #grm-me .mc{padding-top:10px}
 .mc-tabs{gap:22px;margin-bottom:34px}
 .mc-view h1{font-size:30px;line-height:1.32}

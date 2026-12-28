@@ -2,7 +2,8 @@ name: GRM DB Backup (weekly, encrypted)
 
 # [2026-09-10] 주 1회 암호화 DB 백업 — 2026-09-02 감사 운영 축 2번("Postgres 백업·복구 지점 없음").
 #
-# 왜 필요한가: Supabase Free 플랜은 PITR 도 자동 백업도 없다. 라이브 raw_signals 7,653행 중
+# 왜 필요한가: (2026-12 부터 Pro 플랜이라 Supabase 일일 백업이 7일치 있다. 프로젝트를 잃으면 그것도 함께 사라지므로
+# 바깥 사본으로 계속 뜬다. 아래는 Free 플랜일 때의 이유다.) 라이브 raw_signals 7,653행 중
 # 5,250행(FDA 483·경고서한·HC 실사·EU/MHRA NCR)은 Notion 을 거치지 않는 백필 수집기가 넣은
 # 것이라 **어디에도 두 번째 사본이 없고**, 483 리딩룸은 봇차단으로 재수집이 막히는 날이 있다.
 # 번역(translations/)·문서 색인(findings_docs.json)은 git 에 있으니, 잃으면 되돌릴 수 없는 것은
@@ -17,7 +18,7 @@ name: GRM DB Backup (weekly, encrypted)
 #
 # 검증은 복원이 아니라 행 수 대조다(db_backup_verify.py 도크스트링): PostgREST `count=exact` 로
 # 덤프 직전 표별 정확 행 수를 받고, data.sql 의 COPY 블록 행 수와 대조한다. 절단·누락·0행이면
-# 빨강. 백업 대상은 `public` 스키마 전체(auth.users 7계정·storage 는 제외 — 재생성 가능).
+# 빨강. 백업 대상은 `public`·`private` 스키마(private 는 회원 표의 권한·방아쇠가 기댄다). auth.users(로그인 계정)·storage 는 제외.
 #
 # 연결: Free 플랜의 직결 호스트(db.<ref>.supabase.co)는 IPv6 전용이라 러너에서 못 붙는다.
 # `supabase link` 뒤 `supabase db dump --linked`(pg_dump 를 컨테이너에서 실행 — 러너에 Docker 있음)
@@ -103,7 +104,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work
-          supabase db dump --linked -s public -p "$SUPABASE_DB_PASSWORD" -f work/schema.sql
+          supabase db dump --linked -s public,private -p "$SUPABASE_DB_PASSWORD" -f work/schema.sql
           test -s work/schema.sql
           echo "schema.sql $(wc -c < work/schema.sql) bytes, CREATE TABLE $(grep -c '^CREATE TABLE' work/schema.sql)개"
 
@@ -118,7 +119,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          supabase db dump --linked -s public --data-only --use-copy -p "$SUPABASE_DB_PASSWORD" -f work/data.sql
+          supabase db dump --linked -s public,private --data-only --use-copy -p "$SUPABASE_DB_PASSWORD" -f work/data.sql
           test -s work/data.sql
           echo "data.sql $(wc -c < work/data.sql) bytes"
 

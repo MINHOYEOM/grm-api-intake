@@ -209,8 +209,8 @@ class MailWorkflowTest(unittest.TestCase):
 
     def test_existing_secrets_only_and_masked(self):
         secrets = sorted(set(re.findall(r"secrets\.([A-Z_]+)", self.wf)))
-        self.assertEqual(secrets, ["NEWSLETTER_API_KEY", "SUPABASE_SERVICE_ROLE_KEY"], "새 비밀값 없음")
-        self.assertIn("GRM_APPROVAL_MAIL_TO: ${{ vars.GRM_APPROVAL_MAIL_TO }}", self.wf, "수신자 = 월요일 결재 메일과 같은 변수")
+        self.assertEqual(secrets, ["GRM_APPROVAL_MAIL_TO", "NEWSLETTER_API_KEY", "SUPABASE_SERVICE_ROLE_KEY"], "쓰는 비밀값은 이 셋뿐")
+        self.assertIn("GRM_APPROVAL_MAIL_TO: ${{ secrets.GRM_APPROVAL_MAIL_TO || vars.GRM_APPROVAL_MAIL_TO }}", self.wf, "수신자 = 월요일 결재 메일과 같은 값")
         for v in ("SUPABASE_SERVICE_ROLE_KEY", "NEWSLETTER_API_KEY", "GRM_APPROVAL_MAIL_TO"):
             self.assertIn(f'echo "::add-mask::${v}"', self.wf, v)
         self.assertIn("python web/ops_decision_mail.py $DRY", self.wf)

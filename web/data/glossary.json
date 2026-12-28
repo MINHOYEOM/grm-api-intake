@@ -113,7 +113,7 @@
     "term_ko": "제조단위·배치·로트",
     "term_en": "Batch (or Lot)",
     "easy_ko": "하나의 공정 또는 일련의 공정에서 처리되어 정해진 범위 안에서 균질할 것으로 기대되는 일정량입니다.",
-    "definition_source": "ICH Q7, §20 Glossary, Batch (or Lot); 식품의약품안전처, 「알기 쉬운 GMP 용어집」, Batch; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Batch (or Lot); PIC/S PE 009-18 Part II §20 Glossary — Batch (or Lot)",
+    "definition_source": "ICH Q7, §20 Glossary, Batch (or Lot); 식품의약품안전처, 「알기 쉬운 GMP 용어집」, Batch; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Batch (or Lot)",
     "related": [
       "batch-number",
       "batch-record",
@@ -125,8 +125,8 @@
       "ICH Q7 §§7–11"
     ],
     "easy_en": "A defined quantity produced in a process or series of processes and expected to be homogeneous within specified limits.",
-    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I(완제의약품): 한 공정 또는 일련의 공정에서 처리되어 균질할 것으로 기대할 수 있는 출발물질·포장재·제품의 정해진 양. PIC/S Part II §20(원료의약품): 한 공정 또는 일련의 공정에서 생산되어 정해진 한도 안에서 균질할 것으로 기대되는 특정한 양의 물질. 연속 생산에서는 생산의 정해진 일부가 배치가 될 수 있고, 배치 크기는 고정된 양이나 고정된 시간 동안 생산한 양으로 정할 수 있습니다.",
-    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"A defined quantity of starting material, packaging material or product processed in one process or series of processes so that it could be expected to be homogeneous.\" PIC/S Part II §20 (APIs): \"A specific quantity of material produced in a process or series of processes so that it is expected to be homogeneous within specified limits. In the case of continuous production, a batch may correspond to a defined fraction of the production.\""
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I(완제의약품): 한 공정 또는 일련의 공정에서 처리되어 균질할 것으로 기대할 수 있는 출발물질·포장재·제품의 정해진 양. ICH Q7 §20(원료의약품): 한 공정 또는 일련의 공정에서 생산되어 정해진 한도 안에서 균질할 것으로 기대되는 특정한 양의 물질. 연속 생산에서는 생산의 정해진 일부가 배치가 될 수 있고, 배치 크기는 고정된 양이나 고정된 시간 동안 생산한 양으로 정할 수 있습니다.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"A defined quantity of starting material, packaging material or product processed in one process or series of processes so that it could be expected to be homogeneous.\" ICH Q7 §20 (APIs): \"A specific quantity of material produced in a process or series of processes so that it is expected to be homogeneous within specified limits. In the case of continuous production, a batch may correspond to a defined fraction of the production.\""
   },
   {
     "id": "batch-number",
@@ -219,7 +219,7 @@
       "공정 중 물질"
     ],
     "easy_ko": "벌크제품이 되기 전에 추가 제조단계를 거쳐야 하는 부분 가공 물질입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Intermediate Product; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Intermediate product; PIC/S PE 009-18 Part II §20 Glossary — Intermediate",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Intermediate Product; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Intermediate product; ICH Q7 §20 Glossary — Intermediate",
     "related": [
       "intermediate",
       "bulk-product",
@@ -231,8 +231,8 @@
       "ICH Q7 §§7–11"
     ],
     "easy_en": "Partly processed material that must undergo further manufacturing steps before it becomes a bulk product.",
-    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I(완제의약품): 벌크제품이 되기 전에 추가 제조 단계를 거쳐야 하는 부분 가공 물질. PIC/S Part II §20(원료의약품): 원료의약품 가공 단계에서 생산되어, 원료의약품이 되기 전에 추가 분자 변화나 정제를 거치는 물질. 중간체는 분리될 수도 있고 분리되지 않을 수도 있습니다.",
-    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"Partly processed material which must undergo further manufacturing steps before it becomes a bulk product.\" PIC/S Part II §20 (APIs): \"A material produced during steps of the processing of an API that undergoes further molecular change or purification before it becomes an API. Intermediates may or may not be isolated.\""
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I(완제의약품): 벌크제품이 되기 전에 추가 제조 단계를 거쳐야 하는 부분 가공 물질. ICH Q7 §20(원료의약품): 원료의약품 가공 단계에서 생산되어, 원료의약품이 되기 전에 추가 분자 변화나 정제를 거치는 물질. 중간체는 분리될 수도 있고 분리되지 않을 수도 있습니다.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"Partly processed material which must undergo further manufacturing steps before it becomes a bulk product.\" ICH Q7 §20 (APIs): \"A material produced during steps of the processing of an API that undergoes further molecular change or purification before it becomes an API. Intermediates may or may not be isolated.\""
   },
   {
     "id": "finished-product",
@@ -468,7 +468,7 @@
       "격리보관"
     ],
     "easy_ko": "출하·부적합·재가공 여부 결정이 내려질 때까지 자재나 제품을 물리적 또는 효과적인 방법으로 분리한 상태입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Quarantine; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Quarantine; PIC/S PE 009-18 Part II §20 Glossary — Quarantine",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Quarantine; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Quarantine; ICH Q7 §20 Glossary — Quarantine",
     "related": [
       "batch-release",
       "reprocessing",
@@ -482,8 +482,8 @@
       "ICH Q7 §10.1"
     ],
     "easy_en": "The status of materials or products held physically or by another effective means apart, pending a decision on release, rejection, or reprocessing.",
-    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 출발물질·포장재·중간제품·벌크·완제품을 출하 또는 거부 결정을 기다리는 동안 물리적으로나 다른 효과적인 방법으로 격리한 상태. PIC/S Part II §20(원료의약품): 이후 승인 또는 거부 결정을 기다리는 동안 물질을 물리적으로나 다른 효과적인 방법으로 격리한 상태.",
-    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"The status of starting or packaging materials, intermediate, bulk or finished products isolated physically or by other effective means whilst awaiting a decision on their release or refusal.\" PIC/S Part II §20: \"The status of materials isolated physically or by other effective means pending a decision on their subsequent approval or rejection.\""
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 출발물질·포장재·중간제품·벌크·완제품을 출하 또는 거부 결정을 기다리는 동안 물리적으로나 다른 효과적인 방법으로 격리한 상태. ICH Q7 §20(원료의약품): 이후 승인 또는 거부 결정을 기다리는 동안 물질을 물리적으로나 다른 효과적인 방법으로 격리한 상태.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"The status of starting or packaging materials, intermediate, bulk or finished products isolated physically or by other effective means whilst awaiting a decision on their release or refusal.\" ICH Q7 §20: \"The status of materials isolated physically or by other effective means pending a decision on their subsequent approval or rejection.\""
   },
   {
     "id": "reprocessing",
@@ -1668,7 +1668,7 @@
     "term_ko": "밸리데이션",
     "term_en": "Validation",
     "easy_ko": "절차·공정·설비·물질·활동 또는 시스템이 실제로 기대한 결과를 낸다는 점을 입증하고 문서화하는 활동입니다.",
-    "definition_source": "EU GMP Annex 15, §12 Glossary, Validation; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Validation; PIC/S PE 009-18 Part II §20 Glossary — Validation",
+    "definition_source": "EU GMP Annex 15, §12 Glossary, Validation; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Validation; ICH Q7 §20 Glossary — Validation",
     "related": [
       "qualification",
       "process-validation",
@@ -1680,8 +1680,8 @@
       "EU GMP Annex 11 §4"
     ],
     "easy_en": "Demonstrating and documenting that a procedure, process, equipment, material, activity, or system actually gives the expected result.",
-    "detail_ko": "밸리데이션은 공정·절차·시스템이 의도한 결과를 일관되게 낸다는 높은 수준의 보증을 문서로 확립하는 수명주기 활동입니다. 실사에서는 사전 승인 기준 없이 결과에 맞춰 기준을 바꾸거나 편차·변경을 종결하지 않은 채 운영한 사례가 지적됩니다. VMP, 위험평가, 계획서·원자료·보고서, 요구사항 추적성과 변경·재밸리데이션 근거를 확인합니다. 출처별 정의: EU GMP 용어집·PIC/S Part I 은 'GMP 원칙에 따라 절차·공정·설비·물질·활동·시스템이 실제로 기대한 결과를 낸다는 것을 입증하는 활동', PIC/S Part II §20(원료의약품)은 '특정 공정·방법·시스템이 미리 정한 허용 기준을 충족하는 결과를 일관되게 낸다는 높은 수준의 보증을 주는 문서화된 프로그램'으로 정의합니다.",
-    "detail_en": "Validation is a lifecycle activity that establishes documented, high level assurance that a process, procedure, or system consistently produces the intended result. Inspections cite criteria altered to fit the results because none were approved in advance, and operation continued with deviations or changes left unclosed. Check the validation master plan, risk assessments, protocols, raw data, and reports, requirements traceability, and the basis for changes and revalidation. By source: EU GMP Glossary / PIC/S Part I: \"Action of proving, in accordance with the principles of Good Manufacturing Practice, that any procedure, process, equipment, material, activity or system actually leads to the expected results.\" PIC/S Part II §20: \"A documented program that provides a high degree of assurance that a specific process, method, or system will consistently produce a result meeting pre-determined acceptance criteria.\""
+    "detail_ko": "밸리데이션은 공정·절차·시스템이 의도한 결과를 일관되게 낸다는 높은 수준의 보증을 문서로 확립하는 수명주기 활동입니다. 실사에서는 사전 승인 기준 없이 결과에 맞춰 기준을 바꾸거나 편차·변경을 종결하지 않은 채 운영한 사례가 지적됩니다. VMP, 위험평가, 계획서·원자료·보고서, 요구사항 추적성과 변경·재밸리데이션 근거를 확인합니다. 출처별 정의: EU GMP 용어집·PIC/S Part I 은 'GMP 원칙에 따라 절차·공정·설비·물질·활동·시스템이 실제로 기대한 결과를 낸다는 것을 입증하는 활동', ICH Q7 §20(원료의약품)은 '특정 공정·방법·시스템이 미리 정한 허용 기준을 충족하는 결과를 일관되게 낸다는 높은 수준의 보증을 주는 문서화된 프로그램'으로 정의합니다.",
+    "detail_en": "Validation is a lifecycle activity that establishes documented, high level assurance that a process, procedure, or system consistently produces the intended result. Inspections cite criteria altered to fit the results because none were approved in advance, and operation continued with deviations or changes left unclosed. Check the validation master plan, risk assessments, protocols, raw data, and reports, requirements traceability, and the basis for changes and revalidation. By source: EU GMP Glossary / PIC/S Part I: \"Action of proving, in accordance with the principles of Good Manufacturing Practice, that any procedure, process, equipment, material, activity or system actually leads to the expected results.\" ICH Q7 §20: \"A documented program that provides a high degree of assurance that a specific process, method, or system will consistently produce a result meeting pre-determined acceptance criteria.\""
   },
   {
     "id": "validation-master-plan",
@@ -1748,7 +1748,7 @@
     "term_ko": "적격성평가",
     "term_en": "Qualification",
     "easy_ko": "시설·시스템과 설비가 올바르게 설치되고 제대로 작동해 기대한 결과를 낸다는 점을 입증하고 문서화하는 활동입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Qualification; PIC/S PE 009-18 Part II §20 Glossary — Qualification; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), §IV.C.1 (p.10) — 유틸리티·설비가 사용 목적에 적합하고 제대로 작동함을 입증하는 활동",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Qualification; ICH Q7 §20 Glossary — Qualification; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), §IV.C.1 (p.10) — 유틸리티·설비가 사용 목적에 적합하고 제대로 작동함을 입증하는 활동",
     "related": [
       "design-qualification",
       "installation-qualification",
@@ -1761,8 +1761,8 @@
       "FDA Process Validation §IV.C.1"
     ],
     "easy_en": "Demonstrating and documenting that facilities, systems, and equipment are correctly installed, work properly, and give the expected results.",
-    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 설비가 올바르게 작동하고 실제로 기대한 결과를 낸다는 것을 입증하는 활동이며, 밸리데이션이라는 말이 적격성평가까지 넓게 포함하기도 합니다. PIC/S Part II §20(원료의약품): 설비나 부대 시스템이 올바르게 설치되고 제대로 작동하며 실제로 기대한 결과를 낸다는 것을 입증하고 문서화하는 활동. 적격성평가는 밸리데이션의 일부이지만, 개별 적격성평가 단계만으로 공정 밸리데이션이 되지는 않습니다.",
-    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"Action of proving that any equipment works correctly and actually leads to the expected results.\" PIC/S Part II §20: \"Action of proving and documenting that equipment or ancillary systems are properly installed, work correctly, and actually lead to the expected results. Qualification is part of validation, but the individual qualification steps alone do not constitute process validation.\""
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 설비가 올바르게 작동하고 실제로 기대한 결과를 낸다는 것을 입증하는 활동이며, 밸리데이션이라는 말이 적격성평가까지 넓게 포함하기도 합니다. ICH Q7 §20(원료의약품): 설비나 부대 시스템이 올바르게 설치되고 제대로 작동하며 실제로 기대한 결과를 낸다는 것을 입증하고 문서화하는 활동. 적격성평가는 밸리데이션의 일부이지만, 개별 적격성평가 단계만으로 공정 밸리데이션이 되지는 않습니다.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"Action of proving that any equipment works correctly and actually leads to the expected results.\" ICH Q7 §20: \"Action of proving and documenting that equipment or ancillary systems are properly installed, work correctly, and actually lead to the expected results. Qualification is part of validation, but the individual qualification steps alone do not constitute process validation.\""
   },
   {
     "id": "user-requirements-specification",

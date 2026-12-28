@@ -6,7 +6,7 @@ name: GRM Ops Decision Mail
 # ## 안전 장치
 #  - 기본은 dry-run(건수·id 만 출력). 저장소 변수 `GRM_OPS_DECISION_MAIL_ENABLED=true` 일 때만 실발송
 #    — 대표 확인 뒤 비서실이 켠다. 수동 실행도 dry_run=false **그리고** 변수가 켜져 있어야 보낸다.
-#  - 수신자는 월요일 결재 메일과 같은 변수 `GRM_APPROVAL_MAIL_TO` 한 곳(주소 1개가 아니면 거부).
+#  - 수신자는 월요일 결재 메일과 같은 `GRM_APPROVAL_MAIL_TO`(비밀값, 없으면 변수) 한 곳(주소 1개가 아니면 거부).
 #  - 하루(KST) 3통 상한, 넘치면 다음 날 아침 묶음 1통, KST 22:00~08:00 조용한 시간. 재알림 없음.
 #  - 링크는 /admin/ 뿐 — 메일만으로는 승인되지 않는다.
 #  - 키·수신자는 로그에서 가린다(::add-mask::). 로그에는 건수·id 만 남는다.
@@ -48,7 +48,7 @@ jobs:
           ENABLED: ${{ vars.GRM_OPS_DECISION_MAIL_ENABLED }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          GRM_APPROVAL_MAIL_TO: ${{ vars.GRM_APPROVAL_MAIL_TO }}
+          GRM_APPROVAL_MAIL_TO: ${{ secrets.GRM_APPROVAL_MAIL_TO || vars.GRM_APPROVAL_MAIL_TO }}
           NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
           GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME }}
           GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}

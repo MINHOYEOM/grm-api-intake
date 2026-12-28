@@ -40,7 +40,6 @@ def evaluate(contacts: list[dict[str, Any]], *, now: datetime, window_hours: int
         "window_hours": window_hours, "new": n, "blank_path": b, "blank_ratio": round(r, 3),
         "alarm": alarm,
         "verdict": "alarm" if alarm else "ok",
-        "sample": [nl.mask_email(str(c.get("email") or "")) for c in blank[:5]],
     }
 
 

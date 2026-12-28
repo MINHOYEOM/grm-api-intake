@@ -76,5 +76,5 @@
       <span>{% if m.next %}<a href="{{ rel_root }}{{ m.next.path }}">{{ m.next.label }} &rarr;</a>{% else %}{{ m.next_label }} &rarr; appears here once that month is complete{% endif %}</span>
     </nav>
   </div>
-</main>
+{% if m.has_hc %}{% include "partials/ogl_canada_credit.html" %}{% endif %}</main>
 {% endblock %}

@@ -19,7 +19,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import newsletter as nl  # noqa: E402
-from quarantine_sweep import scrub  # noqa: E402
+from newsletter import scrub  # noqa: E402
 
 
 def release(sender: Any, contact_id: int, *, quarantine_id: "int | None" = None, apply: bool = False) -> "dict[str, Any]":

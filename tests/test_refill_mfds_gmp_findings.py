@@ -157,6 +157,10 @@ class PlanTest(unittest.TestCase):
         self.assertEqual((p["grown"], p["kept"]), ([], 2))
         self.assertEqual(p["raw"]["gmp_deficiencies"][1], {**old[0], "ordinal": 1})
         self.assertIn(first["finding_id"], self.after(stored(old), p))
+        # 원문에 줄이 없고 글만 저장된 지적도 저장된 글 그대로다
+        only_text = plan([], new, live_of(stored(old)))
+        self.assertEqual((only_text["why"], only_text["grown"], len(only_text["insert"])), ([], [], 1))
+        self.assertEqual(only_text["raw"]["gmp_deficiencies"][1]["summary"], old[0]["summary"])
         # 빈 분야가 함께 채워지면 분야만 바꾸고 문장의 표기는 저장된 그대로 둔다
         q = plan([{**old[0], "area": ""}, line(2)], new)
         self.assertEqual([g["finding_text"] for g in q["grown"]], [fe._gmp_table_text(old[0])])

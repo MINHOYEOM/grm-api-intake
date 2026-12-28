@@ -100,6 +100,19 @@ def leftover(blob: str, rows: list[dict[str, Any]]) -> str:
     return "|".join(p for p in rest.split("|") if len(p) > 1 and p.removeprefix("호") not in _AREAS and not _CITATION.fullmatch(p))
 
 
+def _cells(text: str, row: dict[str, Any]) -> dict[str, Any]:
+    """원문 줄이 없는 저장된 글을 새 줄의 칸 길이(빈칸 뺀 글자 수)대로 자른다. 빈칸 말고도 다르면 빈 것."""
+    keys = ("area", "severity", "legal_basis", "summary")
+    if "".join(text.split()) != "".join("".join(str(row.get(k) or "").split()) for k in keys):
+        return {}
+    out, rest = {}, text
+    for k in keys:
+        size = len("".join(str(row.get(k) or "").split()))
+        cut = re.match(r"(?:\s*\S){%d}" % size, rest)
+        out[k], rest = cut.group().strip(), rest[cut.end():]
+    return out
+
+
 def keep_wording(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
     """새 줄에서 빈칸만 다른 칸을 저장된 표기로 되돌린다."""
     same = {k for k in new if isinstance(new[k], str) and isinstance(old.get(k), str) and "".join(new[k].split()) == "".join(old[k].split())}
@@ -169,7 +182,7 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     numbered, grown, lost = fe.carry_gmp_ordinals(anchors, rows)
     # 빈칸만 다른 칸은 저장된 표기를 쓴다 — 갈린 낱말을 붙였다고 이미 공개된 글을 바꾸지 않는다.
     for i, j in grown:
-        numbered[j] = keep_wording(anchors[i][2], numbered[j])
+        numbered[j] = keep_wording(anchors[i][2] or _cells(anchors[i][1], numbered[j]), numbered[j])
         rows[j], texts[j] = numbered[j], fe._gmp_table_text(numbered[j])
     grown = [(i, j) for i, j in grown if anchors[i][1] != texts[j]]
     # 숨기거나 반려한 지적은 글이 달라져도 옛 줄을 둔다 — 새 글을 적으면 다시 뽑을 때 새 지적으로 되살아난다.

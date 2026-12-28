@@ -605,6 +605,9 @@ grm-api-intake/
 ├─ backfill_eu_ncr_additional_plan.py # EU NCR ncr_additional(후속 설명) 소급 계획(같은 계획 스키마·기존 finding_id 대응·옛 md5) — 읽기 전용, 아티팩트로만 내보냄
 ├─ ncr_deficiencies.py            # EU·MHRA 부적합 문서에서 기관이 적은 결함 개수와 번호로 나눈 결함 자리(순수 함수 — 개수와 줄 수가 맞을 때만 나누고 아니면 통째 1건) + 화면용 칸
 ├─ backfill_ncr_split.py          # 한 줄로 담긴 부적합 문서를 결함별 줄로(docs/specs/ncr_split_1225.json 만 · preview 기본 · apply/rollback 모두 지우지 않고 숨김)
+├─ backfill_mfds_masked_restore.py # 가린 글이 섞여 숨긴 식약처 실사 줄은 그대로 두고 막대 밖에 보이는 지적만 새 줄로(docs/specs/mfds_masked_restore_1228.json 만 · preview 기본 · 숨긴 줄이 하나라도 공개면 멈춤 · rollback)
+├─ backfill_mfds_row_split.py     # 여러 지적이 한 줄에 뭉친 식약처 실사·행정처분을 지적별 줄로(docs/specs/mfds_row_split_1228.json 만 · preview 기본 · 새 줄이 모두 공개된 뒤에만 옛 줄을 숨김 · rollback)
+├─ refill_mfds_gmp_findings.py    # 다시 읽은 식약처 실사 표에서 빠졌던 지적만 저장된 문서에 넣는다(글이 같은 줄은 번호·국문·상태 그대로, 새 줄은 옛 순번 다음 번호를 원문 줄 `ordinal` 에 적음 · 뭉친 글은 내용이 새 줄에 다 있을 때만 숨김 · 승인받은 묶음 docs/specs/mfds_gmp_refill_1228.json 과 다르면 쓰지 않음 · preview 기본 · rollback)
 ├─ backfill_deep_483_past_weeks.py  # 483 심층분석 과거주차(07-12~07-27, 69장) 소급 — 과거 델타 → fan-out 작업 생성 / 응답 병합(placeholder 표지 삽입 + 운영 병합 경로 호출)
 ├─ backfill_deep_original_truncation.py  # D5b(원문 병기 절단)로 병합 보류된 483 심층분석 소급 병합 — 운영 병합 경로(inject_slots) 그대로 호출
 ├─ backfill_gmp_detail_0626.py     # 표 기능 탄생(07-02) 이전 발행 GMP실사 카드의 지적 표 소급 병합(raw_signals rows → 발행 브리프 JSON·card_scaffold 변환 함수 재사용)
@@ -936,6 +939,9 @@ grm-api-intake/
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/483_missing_observations_5.json      # 빠진 483 관찰 4차 입력(37문서·177건·번호 목록 꼴이라 읽지 못한 것) — apply_483_missing_observations 이 input_path 로 읽음
 │  ├─ specs/ncr_split_1225.json                  # 부적합 문서 77건의 개수와 37건의 결함별 자리·분류·번역(사람 확정) — ncr_deficiencies·backfill_ncr_split 이 읽음
+│  ├─ specs/mfds_masked_restore_1228.json         # 가린 글이 섞여 숨긴 실사 1문서에서 막대 밖에 보이는 지적 11줄 — backfill_mfds_masked_restore 가 읽음
+│  ├─ specs/mfds_row_split_1228.json              # 식약처 실사 1행·행정처분 70행을 나눈 새 줄(번호·분류·조항·국문) — backfill_mfds_row_split 이 읽음
+│  ├─ specs/mfds_gmp_refill_1228.json             # 다시 채우기 승인 묶음: 문서별로 넣을 지적·숨길 뭉친 글의 번호만 — refill_mfds_gmp_findings 가 대조
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선
 │  ├─ specs/GRM_031_적용검증계획_2026-07-18.md             # 031 RPC 적용 전 검증 절차·롤백(2026-07-18 적용 완료)
 │  ├─ specs/GRM_퀴즈_운영설계_addendum_week회전_성장시스템_2026-07-18.md  # week 회전·성장 시스템 운영 규칙
@@ -1013,6 +1019,8 @@ grm-api-intake/
    ├─ grm-wl-truncation-restore-plan.yml # WL 절단 복원 계획 생성(workflow_dispatch·GET 만) → 아티팩트 wl-truncation-restore-plan(90일)
    ├─ grm-eu-ncr-additional-plan.yml # EU NCR additional 소급 계획 생성(workflow_dispatch·GET 만) → 아티팩트 eu-ncr-additional-plan(90일)
    ├─ grm-ncr-split.yml               # 부적합 문서 나누기(workflow_dispatch 전용 · preview 기본 · 쓰기는 main 만) → 아티팩트 ncr-split-report-*
+   ├─ grm-mfds-refill.yml             # 식약처 실사에서 빠졌던 지적 다시 채우기(workflow_dispatch 전용 · preview 기본 · 쓰기는 main 만) → 아티팩트 mfds-refill-report-*
+   ├─ grm-mfds-row-split.yml          # 식약처 뭉친 글 나누기(workflow_dispatch 전용 · preview 기본 · 쓰기는 main 만) → 아티팩트 mfds-row-split-report-*
    ├─ grm-raw-signals-modality-backfill.yml # raw_signals.modality 소급(workflow_dispatch·apply 기본 false=dry-run) → 아티팩트 modality-backfill-report(30일)
    ├─ grm-mfds-signal-products.yml # 회수·처분 ↔ 허가 제품 연결(workflow_dispatch·apply 기본 false·max_lookups 기본 0) → 아티팩트 mfds-signal-product-report(30일)
    ├─ grm-fda-coverage-gate.yml          # 발행 전 FDA 본문 결손 점검(월요일 정기 수집 완료 workflow_run → 결손 483 회수 → handoff·스캐폴드 재생성 → 남으면 automation-warning 이슈)

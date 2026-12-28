@@ -1,0 +1,175 @@
+{
+ "schema_version": "grm-mfds-masked-restore/v1",
+ "made_on": "2026-12-28",
+ "status": "승인 대기",
+ "not_restored": [
+  {
+   "document_id": "gmpinspect-1Oa0PkES4Nt",
+   "why": "지적 내용이 모두 가려짐",
+   "rows": 1
+  },
+  {
+   "document_id": "gmpinspect-1OpiJDMexUd",
+   "why": "지적 내용이 모두 가려짐",
+   "rows": 1
+  },
+  {
+   "document_id": "gmpinspect-1P0r6voXjJG",
+   "why": "지적 내용이 모두 가려짐",
+   "rows": 1
+  },
+  {
+   "document_id": "gmpinspect-1P0r6voXjQL",
+   "why": "지적 내용이 모두 가려짐",
+   "rows": 3
+  },
+  {
+   "document_id": "gmpinspect-1P0r6voXjK9",
+   "why": "중요 지적 1건은 내용이 모두 가려짐",
+   "rows": 1
+  },
+  {
+   "document_id": "gmpinspect-1P41wm3_bah",
+   "why": "무엇을 하라는 지적인지가 가려져 남은 글만으로 뜻이 없음",
+   "rows": 2
+  }
+ ],
+ "documents": [
+  {
+   "document_id": "gmpinspect-1P0r6voXjK9",
+   "raw_signal_id": "rawsig-f9ae5b6ab355ee6c10acfa42",
+   "published_date": "2024-06-21",
+   "hidden": [
+    "finding-0e744a2184d90e174aef2386",
+    "finding-5f5497cdd91fa275aae80479",
+    "finding-63e3b33991e64942f37eea1a",
+    "finding-972f627098d531b2ec13e965",
+    "finding-f1481b7421b70d3f3e618c58"
+   ],
+   "siblings": [],
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a2cf1fe392b0b596e261e455",
+     "from": "finding-972f627098d531b2ec13e965",
+     "category_code": "training_personnel",
+     "mfds_refs": [
+      "[별표 1] 제14호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제1의2호, 제7.3호, 제14호 - 작업원이 맡은 업무를 효과적으로 수행할 수 있도록 모든 작업원에 대해 교육 및 훈련을 실시할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제1의2호, 제7.3호, 제14호 — 작업원이 맡은 업무를 효과적으로 수행할 수 있도록 모든 작업원에 대해 교육 및 훈련을 실시할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-04f73668c56ab93a72692c05",
+     "from": "finding-972f627098d531b2ec13e965",
+     "category_code": "training_personnel",
+     "mfds_refs": [
+      "[별표 1] 제14호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제1의2호, 제7.3호, 제14호 - 교육 후에는 교육결과를 평가하고, 관련 절차를 상세히 마련하여 개선할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제1의2호, 제7.3호, 제14호 — 교육 후에는 교육결과를 평가하고, 관련 절차를 상세히 마련하여 개선할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-40b7230277f06d53a0e1941a",
+     "from": "finding-0e744a2184d90e174aef2386",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호, 제2.3호, 제9.2호, 제9.3호 - 의약품의 제조 및 시험에 사용되는 중요 기계, 설비에 대하여 정기적으로 적격성평가를 실시할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호, 제2.3호, 제9.2호, 제9.3호 — 의약품의 제조 및 시험에 사용되는 중요 기계, 설비에 대하여 정기적으로 적격성평가를 실시할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-7be0aecc054a0ae4725dbb68",
+     "from": "finding-0e744a2184d90e174aef2386",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1] 제9.2호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호, 제2.3호, 제9.2호, 제9.3호 - 작업소의 청소방법, 청소주기 및 확인방법에 대해 개선할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호, 제2.3호, 제9.2호, 제9.3호 — 작업소의 청소방법, 청소주기 및 확인방법에 대해 개선할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-149faa00097e955e471d933d",
+     "from": "finding-f1481b7421b70d3f3e618c58",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호"
+     ],
+     "text": "제조 기타 [별표 1] 제6.2호, 제6.4호, 제8.1호 - 수동 세척하는 경우 타당한 주기로 그 효율성을 확인할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.2호, 제6.4호, 제8.1호 — 수동 세척하는 경우 타당한 주기로 그 효율성을 확인할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-17d4043edcf09298541a4c15",
+     "from": "finding-f1481b7421b70d3f3e618c58",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호"
+     ],
+     "text": "제조 기타 [별표 1] 제6.2호, 제6.4호, 제8.1호 - 세척 밸리데이션 최악품목 선정 절차와 검체채취 위치 선정 절차를 재설정할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.2호, 제6.4호, 제8.1호 — 세척 밸리데이션 최악품목 선정 절차와 검체채취 위치 선정 절차를 재설정할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-1241a683764b75aca847cafc",
+     "from": "finding-f1481b7421b70d3f3e618c58",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호"
+     ],
+     "text": "제조 기타 [별표 1] 제6.2호, 제6.4호, 제8.1호 - 제조설비 세척 밸리데이션 잔류량 평가 방법을 재설정할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.2호, 제6.4호, 제8.1호 — 제조설비 세척 밸리데이션 잔류량 평가 방법을 재설정할 것."
+    },
+    {
+     "no": 8,
+     "finding_id": "finding-02d2e5a538a4873122909593",
+     "from": "finding-f1481b7421b70d3f3e618c58",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 제6.2호, 제6.4호, 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1] 제6.2호, 제6.4호, 제8.1호 - 공정 중의 시험결과를 적절히 검토하고 기록할 수 있는 절차를 보완할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.2호, 제6.4호, 제8.1호 — 공정 중의 시험결과를 적절히 검토하고 기록할 수 있는 절차를 보완할 것."
+    },
+    {
+     "no": 9,
+     "finding_id": "finding-9bdbad4a23d839300d630fbe",
+     "from": "finding-f1481b7421b70d3f3e618c58",
+     "category_code": "process_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.2호, 제6.4호, 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1] 제6.2호, 제6.4호, 제8.1호 - 공정별 대기시간에 대한 타당한 근거자료를 마련할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.2호, 제6.4호, 제8.1호 — 공정별 대기시간에 대한 타당한 근거자료를 마련할 것."
+    },
+    {
+     "no": 10,
+     "finding_id": "finding-1ab1a77f8f2aead91f39b755",
+     "from": "finding-63e3b33991e64942f37eea1a",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제6.3호"
+     ],
+     "text": "시험실 기타 [별표 1] 제6.3호, 제7.1호, 제7.2호 - 시험방법의 타당성을 검증하고 문서화할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제6.3호, 제7.1호, 제7.2호 — 시험방법의 타당성을 검증하고 문서화할 것."
+    },
+    {
+     "no": 11,
+     "finding_id": "finding-da9c66db2093f6e049a3a076",
+     "from": "finding-63e3b33991e64942f37eea1a",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1] 제7.2호"
+     ],
+     "text": "시험실 기타 [별표 1] 제6.3호, 제7.1호, 제7.2호 - 시판 후 안정성 시험에 대하여 장기보존시험 절차로 진행될 수 있도록 보완할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제6.3호, 제7.1호, 제7.2호 — 시판 후 안정성 시험에 대하여 장기보존시험 절차로 진행될 수 있도록 보완할 것."
+    }
+   ]
+  }
+ ]
+}

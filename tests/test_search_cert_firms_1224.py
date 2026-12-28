@@ -58,7 +58,7 @@ setTimeout(() => { const early = snap();
 """
 
 AIR = "에어리퀴드코리아(주)"
-ZERO = "일치하는 지적 문장이 없습니다"
+ZERO = "이 검색어로 찾은 글이 없습니다"
 HUGEL = {"slug": "hugel-4ae5806d", "n": "Hugel, Inc.", "d": 2, "f": 7, "a": ["FDA"], "l": "2024-09-23",
          "m": "hugel, inc. | hugel"}
 HUGEL_CA = {"slug": "hugel-canada-76ae29d1", "n": "Hugel Canada Inc.", "d": 2, "f": 7, "a": ["HC"], "l": "2023-08-22",

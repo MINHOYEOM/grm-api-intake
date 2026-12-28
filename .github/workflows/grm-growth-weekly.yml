@@ -82,8 +82,8 @@ jobs:
           GRM_NEWSLETTER_LIST_ID_EN: ${{ vars.GRM_NEWSLETTER_LIST_ID_EN }}
           GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME }}
           GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}
-          GRM_NEWSLETTER_TEST_EMAILS: ${{ vars.GRM_NEWSLETTER_TEST_EMAILS }}
-          GRM_GROWTH_REPORT_TO: ${{ vars.GRM_GROWTH_REPORT_TO }}
+          GRM_NEWSLETTER_TEST_EMAILS: ${{ secrets.GRM_NEWSLETTER_TEST_EMAILS || vars.GRM_NEWSLETTER_TEST_EMAILS }}
+          GRM_GROWTH_REPORT_TO: ${{ secrets.GRM_GROWTH_REPORT_TO || vars.GRM_GROWTH_REPORT_TO }}
           GRM_SITE_BASE_URL: ${{ vars.GRM_SITE_BASE_URL }}
           # 입력은 env 로 전달(쉘 ${{ }} 직접 보간 금지 — 스크립트 인젝션 회피).
           MODE_INPUT: ${{ inputs.mode }}

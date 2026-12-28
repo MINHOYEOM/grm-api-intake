@@ -216,10 +216,10 @@
               esc(c.date) +
               "</span> · " +
               esc(c.card_type) +
-              " · Signal T" +
-              esc(c.signal_tier) +
-              " · Evidence " +
-              esc(c.evidence_level) +
+              " · " +
+              _t("우선순위 T{n}", { n: esc(c.signal_tier) }) +
+              " · " +
+              _t("근거 수준 {level}", { level: esc(c.evidence_level) }) +
               "</div></div>" +
               '<i class="ti ti-arrow-right go"></i></a>'
             );

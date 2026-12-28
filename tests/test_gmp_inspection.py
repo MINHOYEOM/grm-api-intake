@@ -1778,8 +1778,10 @@ class TestContinuedTable(unittest.TestCase):
         same = raw_update.decide(g.SOURCE_MFDS, old, {"attachment_text": text, "gmp_deficiencies": [
             row("세척 밸리데이션을 할 것"), row("기록할 것")]})
         self.assertEqual(same["kind"], "same")
+        self.assertNotIn("observations_held", same)   # 글이 같다고 본 것이지 표를 붙잡아 둔 것이 아니다
         more = raw_update.decide(g.SOURCE_MFDS, old, {"attachment_text": text, "gmp_deficiencies": today})
-        self.assertEqual(more["merged"]["gmp_deficiencies"][0]["summary"], "세척 밸 리데이션을 할 것")
+        self.assertEqual(more["kind"], "same")   # 새 줄이 늘면 저장된 표를 그대로 두고 알린다(#2829)
+        self.assertEqual(more["observations_held"]["observations"], [2, 3])
 
     def _spans(self, pages, bar=None):
         """pages = (y 시작, 줄마다 [(열, 걸친 줄 수, 글)], 옮긴 x). bar = (쪽, 줄, 열) 칸을 막대로 덮는다."""

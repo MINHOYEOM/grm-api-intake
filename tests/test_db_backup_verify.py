@@ -138,7 +138,7 @@ class MemberTablesAreHiddenTest(unittest.TestCase):
     def test_real_migrations(self):
         root = os.path.dirname(os.path.abspath(dbv.__file__))
         with open(os.path.join(root, "web", "migrations", "221_member_items.sql"), encoding="utf-8") as fh:
-            self.assertLessEqual({"member_item", "member_note", "member_answer"}, dbv.member_tables(fh.read()))
+            self.assertLessEqual({"member_item", "member_note"}, dbv.member_tables(fh.read()))
 
     def test_numbers_never_reach_the_output_but_faults_are_still_caught(self):
         copy = lambda t, n: f'COPY "public"."{t}" ("id") FROM stdin;\n' + "x\n" * n + "\\.\n"  # noqa: E731

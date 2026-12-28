@@ -278,7 +278,10 @@ begin
       stages = excluded.stages, asks = excluded.asks, steps = excluded.steps, steps_for = excluded.steps_for,
       steps_for_en = excluded.steps_for_en, refs = excluded.refs, match_by = excluded.match_by,
       match_rule = excluded.match_rule, source_name = excluded.source_name, fingerprint = excluded.fingerprint,
-      active = excluded.active;
+      active = excluded.active
+    -- 같은 내용이면 줄을 고쳐 쓰지 않는다(정본 JSON·mfds_reeval.py 가 바뀔 때마다 돌아도 쓰기 0)
+     where (m.kind_code, m.kind, m.kind_en, m.src, m.src_en, m.title, m.title_en, m.summary, m.summary_en, m.published, m.url, m.ref, m.due, m.due_label, m.due_label_en, m.stages, m.asks, m.steps, m.steps_for, m.steps_for_en, m.refs, m.match_by, m.match_rule, m.source_name, m.fingerprint, m.active)
+       is distinct from (excluded.kind_code, excluded.kind, excluded.kind_en, excluded.src, excluded.src_en, excluded.title, excluded.title_en, excluded.summary, excluded.summary_en, excluded.published, excluded.url, excluded.ref, excluded.due, excluded.due_label, excluded.due_label_en, excluded.stages, excluded.asks, excluded.steps, excluded.steps_for, excluded.steps_for_en, excluded.refs, excluded.match_by, excluded.match_rule, excluded.source_name, excluded.fingerprint, excluded.active);
 
     if n_new = n_old and public.mfds_member_signal_fingerprint(sig.id) is not distinct from sig.fingerprint then
       n_same := n_same + 1;

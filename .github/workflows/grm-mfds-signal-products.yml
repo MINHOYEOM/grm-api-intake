@@ -4,7 +4,14 @@ name: GRM MFDS Signal Products
 # link_mfds_signal_products.py. 기본은 미리보기(apply=false) — 아무것도 쓰지 않고 건수만 보고한다.
 # 앞서 있어야 하는 것: migration 222·223 적용, mfds_permit_sync.py 전체 받기.
 # 허가 자료에 없는 코드만 max_lookups 만큼 조회한다(기본 0 = 외부 호출 없음). 재실행은 남은 것부터 잇는다.
+# [227 · 12-29] 매일 수집(GRM API Intake)이 성공으로 끝나면 이어 돈다(수집이 늦는 날이 많아 고정 시각을 쓰지 않는다).
+#   - 저장소 변수 GRM_MFDS_SIGNAL_LINK_AUTO=true 일 때만. 꺼져 있으면 잡이 건너뛰어진다.
+#   - 외부 조회 없음(max_lookups 0), --apply --auto: 223·227 이 운영에 없으면 아무것도 하지 않고 정상으로 끝난다.
+#   - 회원 화면 확인 시각은 그 수집의 grm-intake-counts 에서 식약처 회수·행정처분이 오류 없이 읽혔을 때만 올린다.
 on:
+  workflow_run:
+    workflows: ["GRM API Intake (Daily)"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       apply:
@@ -22,6 +29,7 @@ on:
 
 permissions:
   contents: read
+  actions: read        # 앞선 수집의 grm-intake-counts 아티팩트 내려받기
 
 concurrency:
   group: mfds-signal-products
@@ -30,6 +38,15 @@ concurrency:
 jobs:
   link:
     name: Link MFDS signals to permitted products
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (vars.GRM_MFDS_SIGNAL_LINK_AUTO == 'true' &&
+       github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    # [12-26 운영 DB 멈춤] 큰 적용과 무거운 갱신은 한 번에 하나만 돈다(tests/test_db_heavy_queue.py).
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -47,6 +64,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: 앞선 수집의 소스별 기록 받기
+        if: ${{ github.event_name == 'workflow_run' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -uo pipefail
+          gh run download "$TRIGGER_RUN_ID" -R "$GITHUB_REPOSITORY" -n grm-intake-counts -D intake \
+            || echo "수집 기록 없음(run $TRIGGER_RUN_ID) — 확인 시각은 그대로 둔다"
+
       - name: Link (dry-run unless apply=true)
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
@@ -54,9 +81,10 @@ jobs:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           # 식약처는 해외 러너 IP 를 막는다 — 기존 수집기와 같은 프록시를 쓴다.
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
-          IN_APPLY: ${{ inputs.apply }}
-          IN_MAX_LOOKUPS: ${{ inputs.max_lookups }}
-          IN_DELAY: ${{ inputs.delay }}
+          IN_APPLY: ${{ github.event_name == 'workflow_run' && 'true' || inputs.apply }}
+          IN_MAX_LOOKUPS: ${{ github.event_name == 'workflow_run' && '0' || inputs.max_lookups }}
+          IN_DELAY: ${{ github.event_name == 'workflow_run' && '1.5' || inputs.delay }}
+          IN_AUTO: ${{ github.event_name == 'workflow_run' }}
         run: |
           set -uo pipefail
           if ! printf '%s' "${IN_MAX_LOOKUPS:-0}" | grep -qE '^[0-9]{1,4}$'; then
@@ -67,6 +95,8 @@ jobs:
           fi
           args=(--report mfds_signal_product_report.json --max-lookups "${IN_MAX_LOOKUPS:-0}" --delay "${IN_DELAY:-1.5}")
           if [ "${IN_APPLY:-false}" = "true" ]; then args+=(--apply); fi
+          if [ "${IN_AUTO:-false}" = "true" ]; then args+=(--auto); fi
+          if [ -f intake/intake_counts.json ]; then args+=(--intake-counts intake/intake_counts.json); fi
           python link_mfds_signal_products.py "${args[@]}"
           rc=$?
           {

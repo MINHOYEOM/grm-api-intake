@@ -35,6 +35,7 @@ import json
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import date as _date, datetime as _datetime, timedelta as _timedelta, timezone as _timezone
 from pathlib import Path
@@ -843,8 +844,30 @@ class BrevoSender(NewsletterSender):
 
     def send_campaign(self, campaign_id: str) -> None:
         self._assert_no_suspects(campaign_id)
-        r = self.s.post(self._url(f"/emailCampaigns/{campaign_id}/sendNow"), timeout=self.timeout)
+        try:
+            r = self.s.post(self._url(f"/emailCampaigns/{campaign_id}/sendNow"), timeout=self.timeout)
+        except Exception as exc:
+            # 12-28 영문 캠페인: Brevo 는 발송했는데 응답이 늦어 실패로 끝났다.
+            # 다시 보내지 않고 상태만 조회한다 — 발송이 확인되지 않으면 원래 오류를 그대로 낸다.
+            if not self._dispatched_after_error(campaign_id):
+                raise
+            print(f"sendNow 응답 없음({type(exc).__name__}) — 상태 조회로 발송 확인: 캠페인 {campaign_id}")
+            return
         self._check(r)
+
+    def _dispatched_after_error(self, campaign_id: str, *, tries: int = 3, wait: float = 10.0) -> bool:
+        for i in range(tries):
+            if i:
+                time.sleep(wait)
+            try:
+                r = self.s.get(self._url(f"/emailCampaigns/{campaign_id}"), timeout=self.timeout)
+                self._check(r)
+                status = str((r.json() or {}).get("status") or "").lower()
+            except Exception:
+                continue
+            if status in _DISPATCHED_STATUSES - {"suspended"}:      # 보류는 발송 확인이 아니다
+                return True
+        return False
 
     def schedule_campaign(self, campaign_id: str, scheduled_at: str) -> None:
         """미발송 캠페인에 발송 시각을 건다(`scheduledAt`, UTC). Brevo 서버가 그 시각에 보낸다 —

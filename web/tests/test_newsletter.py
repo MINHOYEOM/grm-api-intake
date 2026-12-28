@@ -12,6 +12,7 @@ import pathlib
 import re
 import sys
 import unittest
+from unittest import mock
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent          # …/web
 sys.path.insert(0, str(WEB_DIR))
@@ -550,6 +551,42 @@ class BrevoSenderTest(unittest.TestCase):
         self.assertTrue(any(u.endswith("/emailCampaigns/42/sendNow") for u in urls))
         test_call = [c for c in sess.calls if c[1].endswith("/emailCampaigns/42/sendTest")][0]
         self.assertEqual(json.loads(test_call[2]), {"emailTo": ["a@x.com", "b@x.com"]})
+
+    def _send_with_lost_reply(self, statuses):
+        """sendNow 응답이 끊기고, 이어지는 상태 조회가 statuses 를 차례로 돌려준다."""
+        s, sess = self._sender()
+        s._assert_no_suspects = lambda cid: None
+        posts, seq = [], iter(statuses)
+
+        def post(url, **kw):
+            posts.append(url)
+            raise TimeoutError("read timed out")
+
+        def get(url, **kw):
+            st = next(seq)
+            if isinstance(st, Exception):
+                raise st
+            return mock.Mock(status_code=200, json=lambda: {"status": st})
+
+        sess.post, sess.get = post, get
+        with mock.patch.object(newsletter.time, "sleep"):
+            try:
+                s.send_campaign("42")
+                err = None
+            except TimeoutError as e:
+                err = e
+        return err, posts
+
+    def test_lost_send_reply_confirmed_by_status(self):
+        for seq in (["sent"], ["draft", "queued"], [OSError("x"), "sent"]):
+            err, posts = self._send_with_lost_reply(seq)
+            self.assertIsNone(err)
+            self.assertEqual(len(posts), 1)                      # 다시 보내지 않는다
+
+    def test_lost_send_reply_unconfirmed_still_fails(self):
+        err, posts = self._send_with_lost_reply(["draft", "suspended", "draft"])
+        self.assertIsInstance(err, TimeoutError)
+        self.assertEqual(len(posts), 1)
 
 
 # ── 호 로딩 + issue 번호(render 파생 재사용) ──────────────────────────────────

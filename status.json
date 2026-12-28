@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T06:50:25Z",
+ "generated_at": "2026-12-28T07:18:31Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52245852950,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T07:12:51Z",
+    "updatedAt": "2026-12-28T07:17:59Z",
+    "headBranch": "claude/same-site-1228",
+    "displayTitle": "같은 공장의 식약처 실사·부적합·수입경보를 업체 이력에 잇기 (219·220 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52245852950"
+   },
+   {
+    "databaseId": 52244929354,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T07:06:18Z",
+    "updatedAt": "2026-12-28T07:15:39Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2794)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52244929354"
+   },
+   {
     "databaseId": 52241879627,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-28T06:44:29Z",
-    "updatedAt": "2026-12-28T06:46:09Z",
+    "updatedAt": "2026-12-28T06:51:05Z",
     "headBranch": "automation/findings-facets-auto-52241002896",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52241879627"
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-docs-auto-52236438701",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52238047221"
-   },
-   {
-    "databaseId": 52235757883,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T05:59:16Z",
-    "updatedAt": "2026-12-28T06:06:32Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2787)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52235757883"
-   },
-   {
-    "databaseId": 52235235630,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T05:54:59Z",
-    "updatedAt": "2026-12-28T06:00:16Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-28",
-    "displayTitle": "linkedin(anatomy): 2026-12-28 사건 해부 슬롯 a1 — 원료 시험 없이 공급업체 시험성적서 의존",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52235235630"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52246254173,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T07:15:41Z",
+    "updatedAt": "2026-12-28T07:18:00Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52246254173"
+   },
+   {
     "databaseId": 52242048628,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52219565771"
-   },
-   {
-    "databaseId": 52217104362,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T03:28:29Z",
-    "updatedAt": "2026-12-28T03:30:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52217104362"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -2516,8 +2516,12 @@ class WebFindingsRenderTest(unittest.TestCase):
         # [UI 2단 2026-11-12 지적 한 줄] 문서 카드 안(inDoc)에서는 날짜를 다시 적지 않는다
         # (문서 머리에 한 번) — 홀로 쓰이는 카드에서만 head 의 마지막 자식으로 붙는다.
         self.assertTrue(head_block.rstrip().endswith(
-            'if (!inDoc) head.appendChild(el("span", "fnd-b date", row.published_date || ""));'
+            'if (!inDoc) head.appendChild(el("span", "fnd-b date", _pubDateText(row)));'
         ), "date 배지가 head 의 마지막 자식으로 추가되지 않음(우측 고정 깨짐)")
+        # [2026-12-28] 글자만 바뀌었다 — FDA 483·경고서한은 '… 공개', 그 밖은 날짜 그대로. 값이 없으면 빈 글자.
+        fn = js_src[js_src.index("function _pubDateText(row)"):js_src.index("function _fillInspDates()")]
+        self.assertIn('var d = row.published_date || "";', fn)
+        self.assertIn('_t("{date} 공개", { date: d }) : d;', fn)
 
     def test_translation_note_generated_inside_orig_details(self):
         """[M14 §2] "AI 번역 — 원문 대조 권장" 은 원문 <details> 내부(summary 아래·원문
@@ -2566,8 +2570,8 @@ class WebFindingsRenderTest(unittest.TestCase):
     # ── [공개 범위 투명성] 검색 페이지 커버리지 노트 ─────────────────────────────
     def test_coverage_note_shell_present_hidden_and_positioned(self):
         """정적 셸은 hidden 빈 노트만 렌더(골든 결정론) — findings.js 가 런타임에 채운다.
-        기존 .imp(시사점) 토큰을 재사용하므로 신규 CSS 는 0 이어야 한다. 위치는 대시보드
-        섹션 아래·검색 결과 섹션 위(필터 영역 아래·결과 목록 상단)."""
+        기존 .imp(시사점) 토큰을 재사용하므로 신규 CSS 는 0 이어야 한다. 위치는 검색 결과
+        뒤·대시보드 뒤([2026-12-28 대표 승인 시안] 첫 화면에는 결과부터)."""
         self.assertIn(
             '<div class="imp" id="fnd-coverage-note" hidden><p id="fnd-coverage-text"></p></div>',
             self.html,
@@ -2575,8 +2579,8 @@ class WebFindingsRenderTest(unittest.TestCase):
         dash_idx = self.html.index('id="fnd-dash"')
         note_idx = self.html.index('id="fnd-coverage-note"')
         results_idx = self.html.index('aria-label="검색 결과"')
-        self.assertTrue(dash_idx < note_idx < results_idx,
-                         "커버리지 노트가 대시보드~검색결과 사이에 있지 않음")
+        self.assertTrue(results_idx < dash_idx < note_idx,
+                         "순서가 검색결과 → 대시보드 → 커버리지 노트가 아님")
 
 
     def test_coverage_note_independent_fetch_and_silent_fallback(self):
@@ -4329,7 +4333,7 @@ class WebTrendsRenderTest(unittest.TestCase):
 
     def test_year_trend_caveat_note_present(self):
         # [존 재편] 연도별 공개량은 '데이터 현황' 면으로 옮겼다(수집량이지 트렌드가 아니다).
-        self.assertIn("소스마다 거슬러 올라간 범위가 다르기 때문", self.coverage)
+        self.assertIn("자료마다 거슬러 올라간 범위가 다르기 때문", self.coverage)
         self.assertIn("하한치", self.coverage)
         # ★[롤링 표현 금지 2026-08-12] 처음엔 "캐나다 실사는 최근 5년치만"이라고 썼는데,
         # 실제 백필 시작점은 collect_hc_inspection_backfill.DEFAULT_FROM_DATE = 2021-01-01
@@ -4371,7 +4375,7 @@ class WebTrendsRenderTest(unittest.TestCase):
         # 표본 부족으로 제외한 연도를 적을 자리도 셸에 hidden 으로 있어야 한다.
         self.assertIn('<p class="tr-note" id="tr-heatmap-note" hidden></p>', self.coverage)
         # 배치 계약도 옮겼다: 소스 구성 → 연도별 공개량 → 구성비 → 수집량 상위 업체.
-        src_idx = self.coverage.index('aria-label="소스 구성"')
+        src_idx = self.coverage.index('aria-label="자료별 비중"')
         year_idx = self.coverage.index('aria-label="연도별 공개량"')
         heatmap_idx = self.coverage.index('id="tr-heatmap-block"')
         firms_idx = self.coverage.index('aria-label="문서가 많은 업체"')
@@ -5638,8 +5642,8 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
         by_source(cur/prev)로 두 기간 구성을 나란히 적는다(하드코딩 금지)."""
         fn = self._fn("renderMoverSourceLine")
         self.assertIn("s.prev_cnt", fn)
-        self.assertIn('_t("두 기간의 소스 구성: {list}.", {', fn)
-        self.assertIn("소스 구성이 달라지면 위 증감도 함께 움직입니다.", fn)
+        self.assertIn('_t("두 기간의 자료별 비중: {list}.", {', fn)
+        self.assertIn("자료별 비중이 달라지면 위 증감도 함께 움직입니다.", fn)
         self.assertIn("moveSourceEl.textContent =", fn)
         # 분모는 증감과 같은 단위(지적 건수)여야 독자가 두 수치를 견줄 수 있다.
         self.assertIn("shareOf(s.cnt, curFindings)", fn)
@@ -5759,7 +5763,7 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
         조건과 같아야 한다 — 표본 검사 조건은 OR 이므로 '두 기간 모두 적다'가 아니라
         '한쪽 기간이 적다'다. (식약처는 807/174 라 표본이 아니라 배율로 걸린다.)"""
         line = self._fn("renderMoverSourceLine")
-        self.assertIn("비교에서 뺀 소스: ", line)
+        self.assertIn("비교에서 뺀 자료: ", line)
         self.assertIn('s.reason === "thin"', line)
         self.assertIn("한쪽 기간이 ", line)
         self.assertIn("두 기간 자료량 차이가 큼", line)

@@ -150,6 +150,18 @@ class TermSearchTests(unittest.TestCase):
         self.assertNotIn("0건", r["end"]["head"])
 
 
+    def test_words_with_another_meaning_do_not_leak(self) -> None:
+        rows = [("paste", "MFDS", "2026-03-01", "치약(침강탄산칼슘) pH 부적합", "치약(침강탄산칼슘) pH 부적합", []),
+                ("plate", "FDA", "2026-02-01", "침강판을 두지 않았다.", "Settle plates were not used.", []),
+                ("di", "FDA", "2026-01-05", "데이터 완전성이 부족하다.", "Lack of data integrity.", []),
+                ("filt", "FDA", "2026-01-04", "필터의 무결성을 시험하지 않았다.", "No filter integrity test was done.", []),
+                ("day", "FDA", "2026-01-03", "2021년 3월 15일 실사했다.", "x", [])]
+        for q in ("낙하균", "완전성 시험", "integrity test"):
+            self.assertEqual(self.head(q, rows=rows), "지적 문장 1건", q)
+        self.assertEqual(self.head("침강", rows=rows), "지적 문장 2건")   # 친 말 그대로는 찾는다
+        self.assertNotIn("1건", self.head("지연", rows=rows))
+
+
 class SynonymFileTests(unittest.TestCase):
     def test_shape(self) -> None:
         self.assertEqual(WORDS["schema"], "grm-search-synonyms/v1")

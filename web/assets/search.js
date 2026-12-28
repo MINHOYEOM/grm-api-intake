@@ -556,7 +556,6 @@
   // 업체 이름 오타. 돌려주는 값: { names, sure } — sure 면 그 업체의 글까지 보이고, 아니면 이름만 후보로 보인다.
   // 한 글자만 달라도 다른 회사인 일이 많다(동구제약·동국제약, Patheon·Pantheon): 한글은 앞이름이 네 글자부터,
   // 영문은 이름표에 한글로도 적힌 업체와 한 글자 다를 때만 sure 다. 나머지는 후보로만 둔다.
-  var KO_END = /(?:제약공업|약품공업|바이오제약|제약|약품|화학|케미칼|신약|파마|팜)$/; /* i18n-ignore */
   function nearFirms(idx, lk, fn, q) {
     var raw = String(q || "").trim(), got = {}, names;
     if (!fn || !raw || IS_CHO.test(raw)) return null;
@@ -567,14 +566,13 @@
         var c = koKey(n);
         if (!/^[가-힣]+$/.test(c) || Math.abs(c.length - k.length) > 1 || got[c] || dist(kj, jamo(c), 1) !== 1) return; /* i18n-ignore */
         if (c.length !== k.length && k.length < 4) return;
-        var core = c.replace(KO_END, "");
-        got[c] = { n: show || n, sure: core.length >= 4 || (core.length >= 2 && core !== c && k.indexOf(core) === 0) };
+        got[c] = { n: show || n };
       };
       idx.forEach(function (f) { if (f.ko) look(f.n, bareFirm(f.n)); });
       (fn.ko || []).forEach(function (r) { r.k.forEach(function (n) { look(n); }); });
       (fn.alias || []).forEach(function (r) { r.k.forEach(function (n) { if (_HANGUL.test(n)) look(n); }); });
       names = Object.keys(got);
-      sure = names.length === 1 && got[names[0]].sure;
+      sure = names.length === 1;   // 하나뿐이면 무엇으로 찾았는지 밝히고 글까지. 적합판정만 있는 업체는 이미 앞에서 걸러진다.
       return names.length && names.length <= 3 ? { names: names.map(function (c) { return got[c].n; }), sure: sure } : null;
     }
     var w = enWords(raw);
@@ -1329,7 +1327,8 @@
     var add = function (m, k, v) { if (k.length >= 2 || HAN.test(k)) (m[k] = m[k] || []).push(v); };
     SW.groups.forEach(function (g) {   // 맨 앞의 '=' : 넓히지 않고 그대로 같은 말
       var same = g.charAt(0) === "=", f = (same ? g.slice(1) : g).split("|");
-      f.forEach(function (x) { add(ix.syn, compact(x), f); if (same) add(ix.same, compact(x), f); });
+      var use = f.filter(function (x) { return x.charAt(0) !== "~"; });   // '~' 말은 치면 알아듣되, 다른 말을 칠 때 찾는 말로 쓰지 않는다
+      f.forEach(function (x) { var k = compact(x.replace("~", "")); add(ix.syn, k, use); if (same) add(ix.same, k, use); });
     });
     SW.soft.forEach(function (g) { var f = g.split("|"); f.forEach(function (x) { add(ix.soft, compact(x), f); }); });
     (lk.terms || []).forEach(function (t) {
@@ -1709,10 +1708,11 @@
           return;
         }
         setBusy(false);
+        hitsEl.textContent = "";   // 기다리는 동안 그린 회색 막대를 지운다
         renderFirms(f, lk);
         noteBox("zero");
         noteEl.hidden = false;
-        noteEl.textContent = _t("이 검색어로 찾은 글이 없습니다. 띄어쓰기나 영문 표기를 바꿔 다시 찾아 보십시오.");
+        noteEl.textContent = _t("‘{q}’ 결과가 없습니다. 비슷한 이름의 업체에서 고르십시오.", { q: Q });
         logTerm(0);
       }).catch(function () { legacy(lk, ranked); });
       return;

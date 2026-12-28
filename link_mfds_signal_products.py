@@ -37,6 +37,8 @@ KINDS = ("recall-quality", "admin-action")
 INPUT_FIELDS = ("ITEM_SEQ", "PRDUCT", "ENTRPS", "ITEM_NAME", "ENTP_NAME", "ADM_DISPS_NAME", "EXPOSE_CONT")
 # 키를 만드는 규칙이 바뀌면 올린다 — 저장된 키를 모두 다시 계산한다.
 KEY_RULE_VERSION = "ingredient-match/v1"
+# 허가정보 API 가 원래 담지 않는 품목구분. 이 밖의 구분인데 0건이면 API 쪽 문제일 수 있어 '없음'으로 굳히지 않는다.
+OUTSIDE_PERMIT_API = frozenset({"한약(생약)제제등", "의약외품"})
 SIGNAL_BATCH = 100
 KEY_BATCH = 500
 IN_CHUNK = 100
@@ -138,7 +140,7 @@ def lookup_code(code: str, *, sleep: Callable[[float], None], delay: float) -> t
     if not key:
         return "error", "no_key"
     try:
-        items, _total = mfds_permit_sync.fetch_page(key, 1, extra={"item_seq": code}, timeout=60)
+        items = mfds_permit_sync.fetch_page(key, 1, extra={"item_seq": code}, timeout=60)[0]
     except RuntimeError as e:
         log("WARN", f"허가정보 조회 실패 item_seq={code}: {e}")
         return "error", "permit_api"
@@ -151,7 +153,8 @@ def lookup_code(code: str, *, sleep: Callable[[float], None], delay: float) -> t
     sleep(delay)
     got = mic.fetch_item_gubun(code)
     if got.get(mic.KEY_GUBUN_LOOKUP) == mic.LOOKUP_OK:
-        return "unlisted", got[mic.KEY_GUBUN]
+        gubun = got[mic.KEY_GUBUN]
+        return ("unlisted", gubun) if gubun in OUTSIDE_PERMIT_API else ("error", "drug_but_not_returned")
     return "error", f"gubun_{got.get(mic.KEY_GUBUN_LOOKUP)}"
 
 
@@ -217,7 +220,7 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
     for row in signals:
         raw = raws[row["raw_signal_id"]]
         seqs = gsp.split_item_seqs(str(raw.get("ITEM_SEQ") or ""))
-        if raw.get("mfds_gubun_lookup") == "ok" and raw.get("mfds_item_gubun") and seqs:
+        if raw.get("mfds_gubun_lookup") == "ok" and raw.get("mfds_item_gubun") in OUTSIDE_PERMIT_API and seqs:
             known_gubun[seqs[0]] = raw["mfds_item_gubun"]   # 수집기는 첫 코드만 조회했다
     unlisted = [{"item_seq": c, "gubun": known_gubun[c]} for c in missing if c in known_gubun]
     to_ask = [c for c in missing if c not in known_gubun]

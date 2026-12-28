@@ -291,6 +291,25 @@ class ToolTest(unittest.TestCase):
         self.assertEqual((rep["lookups_left"], tool.exit_code(rep)), (1, 1))
         self.assertEqual([u["item_seq"] for u in db.t["mfds_item_unlisted"]], ["200000008"])
 
+    def test_lookup_code_does_not_settle_a_drug_as_missing(self) -> None:
+        import grm_mfds_item_class as mic
+        sync = sys.modules["mfds_permit_sync"]
+        sync.to_row = lambda item: {"item_seq": item["ITEM_SEQ"]}
+        cases = [
+            ([{"ITEM_SEQ": "200000009"}], "", ("permit", {"item_seq": "200000009"})),
+            ([{"ITEM_SEQ": "200000001"}], "", ("error", "other_item_returned")),
+            ([], "의약외품", ("unlisted", "의약외품")),
+            ([], "한약(생약)제제등", ("unlisted", "한약(생약)제제등")),
+            ([], "의약품", ("error", "drug_but_not_returned")),
+        ]
+        for items, gubun, want in cases:
+            with self.subTest(want=want):
+                sync.fetch_page = lambda *a, **k: (items, len(items))
+                got = {mic.KEY_GUBUN: gubun, mic.KEY_GUBUN_LOOKUP: mic.LOOKUP_OK}
+                with mock.patch.object(mic, "_service_key", return_value="k"), \
+                        mock.patch.object(mic, "fetch_item_gubun", return_value=got):
+                    self.assertEqual(tool.lookup_code("200000009", sleep=lambda s: None, delay=1), want)
+
     def test_write_budget_is_reported(self) -> None:
         db = FakeDb()
         db.t["mfds_ingredient_code"] = [{"m_code": f"M{i:06d}", "name_raw": f"성분{i}"} for i in range(2500)]

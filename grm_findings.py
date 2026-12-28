@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import html
 import json
 import re
 import unicodedata
@@ -1300,6 +1301,22 @@ def strip_fda483_page_header(
     return " ".join(cleaned.split())
 
 
+_LABEL_ENTITY_RE = re.compile(r"&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
+
+
+def clean_label(value: Any) -> str:
+    """업체명·제목에 남은 HTML 기호(`&#039;`·`&quot;`·`&amp;` 등)를 푼다(한 겹만).
+
+    원문이 빈 따옴표 한 쌍(`&quot;&quot;`)으로 시작하는 이름이 있어 푼 뒤 빈 따옴표도 뗀다.
+    기호가 없는 글은 그대로 돌려준다. raw_json·row_json 은 원문이라 여기서 바꾸지 않는다.
+    """
+    text = _text(value)
+    if not _LABEL_ENTITY_RE.search(text):
+        return text
+    text = _LABEL_ENTITY_RE.sub(lambda m: html.unescape(m.group(0)), text)
+    return " ".join(text.replace('""', "").split())
+
+
 def raw_signal_from_row(
     row: dict[str, Any],
     raw: dict[str, Any],
@@ -1326,9 +1343,9 @@ def raw_signal_from_row(
         "document_id": document_id,
         "published_date": _text(row.get("date")) or None,   # 게시일 없음 = null(migration 147)
         "collected_at": _text(collected_at),
-        "title": _text(row.get("headline")),
-        "firm_name": _first_text(row.get("firm"), raw.get("firm"), raw.get("company"), raw.get("manufacturer")),
-        "site_name": _first_text(raw.get("manufacturer"), raw.get("company"), raw.get("firm"), row.get("firm")),
+        "title": clean_label(_text(row.get("headline"))),
+        "firm_name": clean_label(_first_text(row.get("firm"), raw.get("firm"), raw.get("company"), raw.get("manufacturer"))),
+        "site_name": clean_label(_first_text(raw.get("manufacturer"), raw.get("company"), raw.get("firm"), row.get("firm"))),
         "site_country": _first_text(row.get("site_country"), raw.get("site_country"), raw.get("country"), raw.get("Site Country")),
         "modality": _text(row.get("modality")),
         "source_url": _first_text(row.get("source_url"), row.get("api_query")),

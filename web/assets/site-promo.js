@@ -105,6 +105,8 @@
     ".grm-promo h2,.grm-promo .lede,.grm-promo .acts,.grm-promo .later{grid-column:1}.grm-promo .acts,.grm-promo .later{width:100%;max-width:380px}.grm-promo .later{align-self:start}" +
     ".grm-promo .binder{grid-column:2;grid-row:1/5;margin-top:26px}" +
     ".ct-body .grm-promo{grid-template-columns:minmax(0,1fr) 380px;column-gap:36px;padding:30px 30px 24px}}" +
+    // 조항 화면은 옆 목차가 있어 1180px 아래에서는 두 열이 못 들어간다(900px 에서 왼쪽 열 72px) — 한 줄로 쌓는다
+    "@media (min-width:900px) and (max-width:1179px){.ct-body .grm-promo{display:block}.ct-body .grm-promo .binder{margin-top:20px;max-width:560px}}" +
     "@media (max-width:559px){.grm-promo{padding:22px 18px 14px}" +
     ".grm-promo h2{font-size:22px}.grm-promo .binder{display:none}.grm-promo .acts{margin-top:16px}" +
     "}" +

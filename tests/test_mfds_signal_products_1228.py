@@ -182,6 +182,12 @@ class ExtractTest(unittest.TestCase):
                 self.assertEqual([m.item_seq for m in x.mentions], seqs.split(","))
                 self.assertEqual((x.uncoded_names, x.incomplete), (0, False))
 
+    def test_kind_word_before_the_quote_is_not_a_name(self) -> None:
+        x = action("의약품 ‘가나정10밀리그램’, ‘가나정20밀리그램’에 대하여 해당품목 허가취소를 명함")
+        self.assertEqual(self.names(x), ["가나정10밀리그램", "가나정20밀리그램"])
+        y = action("의약품(한약재) ‘가나녹용’에 대하여 해당품목 제조업무정지 1개월")
+        self.assertEqual(self.names(y), ["가나녹용"])
+
     def test_firm_wide_and_item_sanctions_together(self) -> None:
         x = action("가. 전 제조 업무정지 3개월 (2026. 8. 1. ~ 2026. 10. 31.)\n"
                    "나. 해당 *품목 제조업무 정지\n  * ①가나정, ②다라캡슐 (제조업무 정지 5개월)",

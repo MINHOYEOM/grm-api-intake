@@ -2,7 +2,7 @@
 """경보 이슈 -> 운영 센터 업무 (131). grm-ops-alarm.yml 이 부른다.
 
 자동 감시가 GitHub 이슈로 경보를 열어도 처리하는 사람이 없었다. 경보 라벨이 붙은 이슈 1건을 담당 팀의 업무(ops_task) 1건으로
-만들고, 이슈가 닫히면 완료, 다시 열리면 되살린다. 3일 넘게 지시함에서 안 움직이면 이슈에 댓글을 한 번 단다(업무를 새로 만들지 않는다 · 225).
+만들고, 이슈가 닫히면 완료, 다시 열리면 되살린다. 3일 넘게 지시함에서 안 움직이면 이슈에 댓글을 한 번 단다(업무를 새로 만들지 않는다 · 226).
 서비스가 멈춘 알림에는 'stop:<영역>' 을 붙여 보낸다 -> 운영 센터 첫 화면의 빨간 띠는 이것만 보여준다. 나머지는 할 일이다.
 
 모드(--mode):
@@ -83,7 +83,7 @@ STOP_MARK = re.compile(r"<!-- grm-stop:([a-z ]*)-->")   # site_probe.py 의 stop
 
 # ── 서비스마다 '마지막으로 확인한 때' ───────────────────────────────────────────
 # 영역 -> (워크플로 파일, 단계 이름, 수동 실행도 세는가). 그 단계가 성공한 실행만 '확인'이다. 점검이 돌다 죽었거나 판정하지 못했으면 세지 않는다.
-#   얼마나 지나면 '확인하지 못했습니다'인지는 DB 한곳에서 정한다(225 ops_alarm_summary).
+#   얼마나 지나면 '확인하지 못했습니다'인지는 DB 한곳에서 정한다(226 ops_alarm_summary).
 CHECKS: dict[str, tuple[str, str, bool]] = {
     "site": ("grm-site-probe.yml", "확인함: site", True),
     "search": ("grm-site-probe.yml", "확인함: search", True),
@@ -357,7 +357,7 @@ def run_checks(repo: str, rest: "Rest | None", log: list[str]) -> None:
         if rest is not None:
             rest.rpc("ops_alarm_checks", {"p_checks": checks})
     except Exception as exc:
-        log.append(f"::warning::마지막 확인 시각 반영 실패 {type(exc).__name__} (225 적용 전이면 정상)")
+        log.append(f"::warning::마지막 확인 시각 반영 실패 {type(exc).__name__} (226 적용 전이면 정상)")
 
 
 # ── 실행 ─────────────────────────────────────────────────────────────────────

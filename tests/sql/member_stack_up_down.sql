@@ -27,6 +27,8 @@ create table public.findings (
 
 -- 시험 밖 스키마에 처음 상태를 적어 둔다(public·private 의 표·보기·순번·함수·트리거·정책)
 create schema t;
+-- 회원 역할로 부르는 확인 함수(t.must) — 표/함수 비교(t.objects)에는 t 가 들어가지 않는다
+grant usage on schema t to authenticated;
 create view t.objects as
   select 'rel:' || n.nspname || '.' || c.relname || ':' || c.relkind::text as o
     from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'private')
@@ -43,6 +45,7 @@ begin
   if ok is not true then raise exception '실패: %', label; end if;
   raise notice 'ok: %', label;
 end $$;
+grant execute on function t.must(boolean, text) to authenticated;
 
 \set payload `cat tests/sql/_member_signals_payload.json`
 

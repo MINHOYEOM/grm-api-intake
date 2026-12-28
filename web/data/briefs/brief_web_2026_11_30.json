@@ -128,7 +128,7 @@
       "deficiency": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile did not include adequate validation of the aseptic process.",
       "detail": "Specifically, Your employee visual inspection qualification program does not include qualifying employees on detecting Type B (major) and Type C (minor) defects in liquid filled, i employees have only been qualified on Type B and Type C defects using SGM vials wit product. Type B defects include, but are not limited to, vial nd low fill vials. Type C defects include, but are not limited to, topper defects and vi lefects. Your i inspection ivities on process validation batc e of the njection drug product as part o in August, tion, your firm did not have an effective SOP for visual inspection qualification ofliquid filledOMY ais until 15 2023. The new SOP, number OP-L006, only focuses on Type A defects Ptr: chips, and fibers) in liquid fill vials and refers to the visual inspection qualification result s from AO via or Type B and Type C defects. Non-sterile API Manufacturer",
       "deficiency_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차가 무균 공정의 적절한 밸리데이션을 포함하지 않았다.",
-      "detail_ko": "구체적으로, 회사의 직원 육안검사 적격성 프로그램은 액체 충전 [가림]에서 Type B(중요) 및 Type C(기타) 결함을 검출하는 직원 적격성평가를 포함하지 않는다. 직원들은 제품이 없는 [가림] 바이알로만 Type B와 Type C 결함에 대해 적격성평가를 받았다. Type B 결함에는 바이알 [가림]과 충전량 부족 바이알이 포함되나 이에 한정되지 않는다. Type C 결함에는 마개 결함과 바이알 [가림] 결함이 포함되나 이에 한정되지 않는다. 8월 주사제 공정 밸리데이션 배치에서의 회사의 육안검사 활동 당시, 회사에는 2023년 [가림] 15일까지 액체 충전 [가림] 바이알의 육안검사 적격성평가를 위한 효과적인 SOP가 없었다. 새 SOP(번호 [가림]OP-L006)는 액체 충전 바이알의 Type A 결함([가림], 칩, 섬유)에만 초점을 맞추고 Type B와 Type C 결함은 [가림]의 육안검사 적격성평가 결과를 참조한다."
+      "detail_ko": "구체적으로, 회사의 직원 육안검사 적격성 프로그램은 액체 충전 [가림]에서 Type B(중요) 및 Type C(경미) 결함을 검출하는 직원 적격성평가를 포함하지 않는다. 직원들은 제품이 없는 [가림] 바이알로만 Type B와 Type C 결함에 대해 적격성평가를 받았다. Type B 결함에는 바이알 [가림]과 충전량 부족 바이알이 포함되나 이에 한정되지 않는다. Type C 결함에는 마개 결함과 바이알 [가림] 결함이 포함되나 이에 한정되지 않는다. 8월 주사제 공정 밸리데이션 배치에서의 회사의 육안검사 활동 당시, 회사에는 2023년 [가림] 15일까지 액체 충전 [가림] 바이알의 육안검사 적격성평가를 위한 효과적인 SOP가 없었다. 새 SOP(번호 [가림]OP-L006)는 액체 충전 바이알의 Type A 결함([가림], 칩, 섬유)에만 초점을 맞추고 Type B와 Type C 결함은 [가림]의 육안검사 적격성평가 결과를 참조한다."
      },
      {
       "number": "3",
@@ -159,7 +159,7 @@
       "observation": "설치와 충전 작업 중 장갑 낀 손과 팔을 방벽 개구부로 넣어 포장된 도구와 마개 봉지를 옮겼으나 소독하지 않았고, [가림] 안에서 환경 모니터링도 하지 않는다. 청소 절차 Op-B052-08은 마개 설치 전·충전 중의 소독만 요구하고 환경 모니터링 SOP-A071-12는 해당 구역의 침강 플레이트·접촉 플레이트·부유균 시료·비생균 입자 시료를 요구하지 않는다 (관찰 1)."
      },
      {
-      "observation": "작업자 육안검사 적격성 프로그램이 액체 충전 [가림]의 Type B(중요) 및 Type C(기타) 결함 검출을 포함하지 않는다. 공정 밸리데이션 배치의 육안검사는 이 절차를 갖추기 전에 이뤄졌고 새 SOP는 Type A 결함만 다룬다 (관찰 2)."
+      "observation": "작업자 육안검사 적격성 프로그램이 액체 충전 [가림]의 Type B(중요) 및 Type C(경미) 결함 검출을 포함하지 않는다. 공정 밸리데이션 배치의 육안검사는 이 절차를 갖추기 전에 이뤄졌고 새 SOP는 Type A 결함만 다룬다 (관찰 2)."
      },
      {
       "observation": "2023-08-11 주사제 배치의 육안검사 중 검사 속도가 변동했고, 그 속도로는 절차에 열거된 기준에 맞춰 각 바이알을 충분히 검사할 수 없었다. 절차 SOP-D084-14는 검사 속도 상한을 정하나 권장 속도는 없다 (관찰 3).",
@@ -4971,11 +4971,11 @@
     "type": "fda_483_observations",
     "observations": [
      {
-      "number": "2",
-      "deficiency": "Neither APQR contains any discussion of unplanned deviations, or gas out-of-specification OOS results, despite exception reports documenting such events throughout each review year.",
-      "detail": "Because deviation and OOS data are siloed within individual batch records with no aggregated log or tracking system maintained at the facility level, trending across the review period is structurally hindered. B. QAP-02.040,00, Annual Product Quality Reviews, Effective January 24, 2025 The procedure fails to define and establish evaluation to the quality standards of each medical gas to determine the need for changes in specifications or manufacturing or control procedures for: what constitutes a representative number of batch records, trending methodology, CAPA documentation, and in- process material quality data review. Additionally, Exception Reports are only considered for review when an investigation concludes nonconforming product may have been shipped, excluding in-process OOS results and unplanned deviations that did not affect finished product release.",
-      "deficiency_ko": "연간 제품 품질 검토(APQR) 두 건 모두 검토 연도 내내 예외 보고서가 해당 사건을 문서화했음에도 계획되지 않은 일탈이나 가스 기준일탈(OOS) 결과에 대한 논의를 포함하지 않는다.",
-      "detail_ko": "일탈과 기준일탈(OOS) 데이터가 개별 제조기록서 안에 분리돼 있고 시설 수준에서 유지되는 통합 기록이나 추적 시스템이 없어 검토 기간 동안의 경향 분석이 구조적으로 방해받는다. B. QAP-02.040,00 「연간 제품 품질 검토」(시행 2025-01-24)는 각 의료용 가스의 품질 기준에 대한 평가를 규정이나 제조·관리 절차의 변경 필요를 판단하도록 정의·수립하지 않는다. 구체적으로, 대표성 있는 제조기록서의 수, 경향 분석 방법, 시정 및 예방조치(CAPA) 문서화, 공정 중 물질 품질 데이터 검토에 대한 정의가 없다. 또한 예외 보고서는 조사 결과 부적합 제품이 출하됐을 수 있다고 결론지을 때만 검토 대상으로 간주되므로, 완제품 출하에 영향을 주지 않은 공정 중 기준일탈(OOS) 결과와 계획되지 않은 일탈은 제외된다."
+      "number": "1",
+      "deficiency": "Records are not maintained so that data therein can be reviewed at least annually to evaluate the quality standards of each medical gas to determine the need for changes in specifications or manufacturing or control procedures.",
+      "detail": "Specifically, Your firm's Annual Product Quality Review (APQR) procedure and execution are inadequate to identify trends and drive continuous improvement. For example: A. Deficiencies in 2023 and 2025 APQRs for [redacted] USP and [redacted] 1. Your firm failed to review a representative number of batches in the 2023 and 2025 APQRs. Each document review of only [redacted] batch production records, all drawn exclusively from the [redacted] of the respective review period with an estimated [redacted] batches produced annually. 2. Neither APQR contains any discussion of unplanned deviations, or gas out-of-specification OOS results, despite exception reports documenting such events throughout each review year. Because deviation and OOS data are siloed within individual batch records with no aggregated log or tracking system maintained at the facility level, trending across the review period is structurally hindered. B. QAP-02.040,00, Annual Product Quality Reviews, Effective January 24, 2025 The procedure fails to define and establish evaluation to the quality standards of each medical gas to determine the need for changes in specifications or manufacturing or control procedures for: what constitutes a representative number of batch records, trending methodology, CAPA documentation, and in- process material quality data review. Additionally, Exception Reports are only considered for review when an investigation concludes nonconforming product may have been shipped, excluding in-process OOS results and unplanned deviations that did not affect finished product release.",
+      "deficiency_ko": "규격이나 제조·관리 절차의 변경 필요를 판단하기 위해 각 의료용 가스의 품질 기준을 평가할 수 있도록, 기록의 자료를 적어도 해마다 검토할 수 있게 유지하지 않았다.",
+      "detail_ko": "구체적으로, 회사의 연간 제품 품질 검토(APQR) 절차와 실행은 추세를 파악하고 지속적 개선을 이끌기에 미흡하다. 예를 들어: A. [가림] USP와 [가림]의 2023년·2025년 APQR 결함 1. 회사는 2023년과 2025년 APQR에서 대표성 있는 수의 배치를 검토하지 않았다. 각 문서는 제조기록서 [가림]건만 검토했고, 모두 해당 검토 기간의 [가림]에서만 뽑았으며, 연간 생산 배치는 약 [가림]개로 추정된다. 2. 연간 제품 품질 검토(APQR) 두 건 모두 검토 연도 내내 예외 보고서가 해당 사건을 문서화했음에도 계획되지 않은 일탈이나 가스 기준일탈(OOS) 결과에 대한 논의를 포함하지 않는다. 일탈과 기준일탈(OOS) 데이터가 개별 제조기록서 안에 분리돼 있고 시설 수준에서 유지되는 통합 기록이나 추적 시스템이 없어 검토 기간 동안의 경향 분석이 구조적으로 방해받는다. B. QAP-02.040,00 「연간 제품 품질 검토」(시행 2025-01-24)는 각 의료용 가스의 품질 기준에 대한 평가를 규정이나 제조·관리 절차의 변경 필요를 판단하도록 정의·수립하지 않는다. 구체적으로, 대표성 있는 제조기록서의 수, 경향 분석 방법, 시정 및 예방조치(CAPA) 문서화, 공정 중 물질 품질 데이터 검토에 대한 정의가 없다. 또한 예외 보고서는 조사 결과 부적합 제품이 출하됐을 수 있다고 결론지을 때만 검토 대상으로 간주되므로, 완제품 출하에 영향을 주지 않은 공정 중 기준일탈(OOS) 결과와 계획되지 않은 일탈은 제외된다."
      }
     ],
     "inspectors": [
@@ -4987,7 +4987,7 @@
    "deep_analysis": {
     "key_violations": [
      {
-      "observation": "일탈과 기준일탈(OOS) 데이터가 개별 제조기록서 안에 분리돼 있고 시설 수준의 통합 기록이나 추적 시스템이 없어 검토 기간 동안의 경향 분석이 구조적으로 어렵다 (관찰 2)."
+      "observation": "일탈과 기준일탈(OOS) 데이터가 개별 제조기록서 안에 분리돼 있고 시설 수준의 통합 기록이나 추적 시스템이 없어 검토 기간 동안의 경향 분석이 구조적으로 어렵다 (관찰 1)."
      }
     ],
     "inspectional_significance": "",
@@ -5035,10 +5035,10 @@
     ],
     "items": [
      {
-      "no": "2",
+      "no": "1",
       "sev": "observation",
-      "orig": "Neither APQR contains any discussion of unplanned deviations, or gas out-of-specification OOS results, despite exception reports documenting such events throughout each review year.",
-      "text": "연간 제품 품질 검토(APQR) 두 건 모두 검토 연도 내내 예외 보고서가 해당 사건을 문서화했음에도 계획되지 않은 일탈이나 가스 기준일탈(OOS) 결과에 대한 논의를 포함하지 않는다."
+      "orig": "Records are not maintained so that data therein can be reviewed at least annually to evaluate the quality standards of each medical gas to determine the need for changes in specifications or manufacturing or control procedures.",
+      "text": "규격이나 제조·관리 절차의 변경 필요를 판단하기 위해 각 의료용 가스의 품질 기준을 평가할 수 있도록, 기록의 자료를 적어도 해마다 검토할 수 있게 유지하지 않았다."
      }
     ],
     "actions": []
@@ -7443,7 +7443,7 @@
    "type_tag": "483",
    "headline_target": "Par Sterile Products LLC",
    "title_issue": "이전 지적 미시정·육안검사 훈련 미흡",
-   "summary": "FDA가 의약품 제조소 Par Sterile Products LLC에 Form 483을 발행했다. 2014-11-22 Form 483 지적이 시정되지 않은 점과 육안검사 인력의 훈련 미흡을 지적했다.",
+   "summary": "FDA가 의약품 제조소 Par Sterile Products LLC에 Form 483(관찰사항 13건)을 발행했다. 2014-11-22 Form 483 지적이 시정되지 않은 점과 육안검사 인력의 훈련 미흡을 지적했다.",
    "facts": [
     {
      "label": "발행일",
@@ -7469,24 +7469,108 @@
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
-    "관찰 14: 2014-11-22 Form 483 지적이 시정되지 않음",
-    "관찰 14: 세척 후 깔때기가 깨끗하지 않을 때 회신에서 약속한 조사 착수를 절차서가 요구하지 않음",
-    "관찰 14: 전수 육안검사 인력과 합격 품질 수준 검사 인력의 훈련을 보증하지 못함"
+    "관찰 6: 2014-11-22 Form 483의 관찰 14 지적이 시정되지 않음",
+    "관찰 6: 세척 후 깔때기가 깨끗하지 않을 때 회신에서 약속한 조사 착수를 절차서가 요구하지 않음",
+    "관찰 7: 전수 육안검사 인력과 합격 품질 수준 검사 인력의 훈련을 보증하지 못함"
    ],
-   "implication": "일탈 보고서 #23747(2016-10-24)에 따르면 허가권자의 추가 전수 육안검사에서 유리 입자가 든 바이알 10개가 나왔다(관찰 14).",
+   "implication": "일탈 보고서 #23747(2016-10-24)에 따르면 허가권자의 추가 전수 육안검사에서 유리 입자가 든 바이알 10개가 나왔다(관찰 7).",
    "checks": [
-    "전수 육안검사 뒤 허가권자 검사에서 불량이 추가로 나오면 검사원을 재훈련하는가? (관찰 14)",
-    "이전 Form 483 회신에서 약속한 조치가 현행 절차서에 반영됐는지 대조했는가? (관찰 14)"
+    "전수 육안검사 뒤 허가권자 검사에서 불량이 추가로 나오면 검사원을 재훈련하는가? (관찰 7)",
+    "이전 Form 483 회신에서 약속한 조치가 현행 절차서에 반영됐는지 대조했는가? (관찰 6)"
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
     "observations": [
      {
-      "number": "14",
-      "deficiency": "of the Form PDA 483 dated November 22, 2014 has not been corrected in that the current version ofDocument Number PAR-ROC-SOP-00170 (Revision 64) does not require the initiation of an investigation (as committed to in the response) if the funnel used in (b) (4) manufacturing is not clean after the cleaning process has been performed in the (b) (4) A 7.",
-      "detail": "Employees engaged in the processing, packing of a drug product lack the training and experience required to perform their assigned functions. Specifically, there are no assurances that the final products 100% visual inspections and the Quality Assurance (QA) AQL personnel are adequately trained. For example: A. After the 100% final containers, visual inspections of product batches by manufacturing and AQL personnel, there have been several instances that additional defective vials were culled out during the product license holder SS 100% visual inspection. For example, i. See Observation #5 above. ii. Per Deviation Report #23747 dated October 24, 2016, 10 vials with glass particles were found during additional 100% visual inspections by the license holder. B. After the 100% final containers, visual inspections of product batches by manufacturing personnel, there have been several instances that additional defective vials were culled during the AQL inspections. For example, i. Per Deviation Report #28105 dated December 01, 2017, after the 100% vials inspection, 137 additional vials with glass particulates were observed and culled out during the AQL inspection. C. The actual drug product container defects that were culled out during the visual inspections of the drug product batches including lyophilized products are not used in the training of the 100% vial inspection, AQL and in the qualifications of vial inspection personnel. Defective drug product containers that are created by the production unit are used. 8. Results of inspection of packaging and labeled product vials are not adequately documented in the batch production records. Specifically, A. Documentation of production vials reconciliation in the batch record is inadequate. The “Reconciliation” portion of Aplisol finished/packaging batch #318159 dated April 25, 2018, Batch Record Form 927.7 (1/6/2009) indicated percent Contro! Limit of plus/minus o [redacted] % for labeled vials increase or decrease in final product labeled and packaged vials. As such, the above Aplisol batch #318159 containing [redacted] product vials after the vials visual inspection can have up to Aplisol product vials missing or increase b [redacted] product vials at the end of the labeling operation without an investigation. The batch had 10 missing vials that were not accounted for and the batch was released without any deviation or investigation into the missing vials. B. The vial defects noted during the 100% re-inspection of a product batch are not accumulative, are not evaluated and are not included in the final determination of the re-inspected batch for release. oo Par Sterile Products, LLC $70 Parkdale Road CITY, STATEANDZIPCODE =———(‘Céé~*#BE OF ESTABLISHMENT INSPECTED Rochester, MI 48307 Drug Manufacturer SS SSSA C. The currently used [redacted] Software that replaced the un-validated [redacted] Excel Spreadsheet Program used for visual inspection Upper Control Limits (UCL) on final product prior to release cited during the inspection of 2014 has not been adequately validated for its UCL cGMP application. Furthermore, the [redacted] Software calculations of upper control limits performed on 100% re-inspected final product batch prior to release is based on the initial/first 100% visual inspection results. The calculation does not include the additional defective vials that are culled out during the 100% and AQL re-inspection of the batch. 9. Inspection of the filling, packaging, labeling facilities immediately before use is inadequate to assure that all drug products have been removed from previous operations. Specifically, the documentation of packaging and labeling line clearances in the batch records are deficient in that, the specific areas of the vials inspection, labeling and packaging machines that are inspected by the Production Unit are not documented in the batch record. Furthermore, the inspected areas of the machines by the Production Unit are not documented and verified in the batch record by the Quality Unit. Only the signatures of th [redacted], production personnel that conducted the line clearance inspection are documented. 10. Access to the storage area for labels and labeling materials is not limited to authorized personnel. Specifically, during the inspection of the warehouse on August 06, 2018, storage shelves of the warehouse assigned to the storage of drug product labels and labeling materials were not adequately protected and secured to prevent unauthorized access to the drug product labels and labeling materials. 11. Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to the receipt, identification, storage, and withholding from use of components, drug product containers, closures, pending sampling, testing, or examination by the quality control unit before release for manufacturing or packaging. Specifically, on August 06, 2018, it was observed that there is a lack of adequate segregation of the incoming, outgoing of manufacturing products, components, and maintenance equipment in the Receipt of Goods Warehouse. 12. Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product. Specifically, There are no hold times validation for the [redacted]. assigned to the [redacted] and [redacted]. assigned to the [redacted] used in the manufacture of Aplisol, [redacted] and [redacted] Solution for [redacted] Furthermore, the hold time of [redacted] —°: validation of Phenol Solution used in the manufacture of Aplisol is inadequate. There are no documentation of conductivity and bioburden acceptance limits. 13. Procedures for the preparation of master production and control records are not described in a written procedure. Specifically, The “In-process container/closure check” form which is used to document in-process visual inspections of container/closures after capping is not controlled in that operators may print blank versions of this form at will and there is no process in place to reconcile these forms.",
-      "deficiency_ko": "2014-11-22자 Form 483의 [가림]번 관찰사항이 시정되지 않았다. 현행 문서 번호 PAR-ROC-SOP-00170(64판)은 [가림] 제조에 쓰는 깔대기가 [가림] A에서 세척이 수행된 후에도 깨끗하지 않을 경우 조사를 시작하도록(회신에서 약속한 대로) 요구하지 않는다.",
-      "detail_ko": "7. 의약품의 가공·포장에 종사하는 직원이 맡은 기능을 수행하는 데 필요한 교육과 경험이 부족하다. 구체적으로 최종 제품의 100% 육안검사와 품질보증(QA) 합격 품질 수준 담당 직원이 충분히 교육을 받았다는 보증이 없다. 예를 들어: A. 제조·합격 품질 수준 직원이 제품 배치의 100% 최종 용기 육안검사를 한 뒤에도 제품 허가권자의 100% 육안검사에서 불량 바이알이 추가로 선별된 사례가 여러 건 있었다. 예를 들어 i. 위 관찰 5를 보라. ii. 2016-10-24자 일탈 보고서 23747에 따르면 허가권자의 추가 100% 육안검사에서 유리 입자가 있는 바이알 10개가 발견됐다. B. 제조 직원이 제품 배치의 100% 최종 용기 육안검사를 한 뒤에도 합격 품질 수준 검사에서 불량 바이알이 추가로 선별된 사례가 여러 건 있었다. 예를 들어 i. 2017-12-01자 일탈 보고서 28105에 따르면 100% 바이알 검사 후 합격 품질 수준 검사에서 유리 입자 바이알 137개가 추가로 관찰돼 선별됐다. C. 동결건조 제품을 포함한 제품 배치의 육안검사에서 선별된 실제 의약품 용기 결함은 100% 바이알 검사, 합격 품질 수준 검사 교육과 바이알 검사 직원의 적격성평가에 쓰이지 않는다. 생산 부서가 만든 불량 의약품 용기가 쓰인다. 8. 포장·라벨링된 제품 바이알의 검사 결과가 제조기록서에 충분히 문서화되지 않았다. 구체적으로, A. 제조기록서의 생산 바이알 수량 대조(reconciliation) 문서화가 미흡하다. 2018-04-25자 Aplisol 완제·포장 배치 번호 318159, 제조기록서 양식 927.7(2009-01-06)의 \"수량 대조\" 부분은 최종 라벨링·포장 바이알의 증감에 대해 관리 한계 ±[가림]%를 나타냈다. 따라서 바이알 육안검사 후 [가림] 제품 바이알이 들어 있는 위 Aplisol 배치 318159는 조사 없이 라벨링 작업 종료 시점에 Aplisol 제품 바이알이 최대 [가림]개 누락되거나 [가림]개 늘어날 수 있다. 이 배치에서는 10개의 바이알이 설명되지 않은 채 누락됐고, 배치는 일탈이나 누락 바이알에 대한 조사 없이 출하 승인됐다. B. 제품 배치의 100% 재검사 중 확인된 바이알 결함은 누적되지 않고, 평가되지 않으며, 재검사 배치의 출하 판정에 포함되지 않는다. C. 2014년 실사에서 지적된, 출하 전 최종 제품의 육안검사 관리 상한(UCL)에 쓰던 밸리데이션되지 않은 [가림] 엑셀 프로그램을 대체한 현재 [가림] 소프트웨어는 UCL cGMP 적용에 대해 충분히 밸리데이션되지 않았다. 또한 출하 전 100% 재검사한 최종 제품 배치에 대해 [가림] 소프트웨어가 수행하는 관리 상한 계산은 최초 100% 육안검사 결과에 근거한다. 이 계산은 100% 및 합격 품질 수준 재검사 중 선별된 추가 불량 바이알을 포함하지 않는다. 9. 충전·포장·라벨링 시설을 사용 직전에 점검하는 것이 모든 의약품이 이전 작업에서 제거됐음을 보증하기에 충분하지 않다. 구체적으로, 제조기록서의 포장·라벨링 라인 정리(line clearance) 문서화가 미흡하다. 생산 부서가 점검하는 바이알 검사, 라벨링, 포장 기계의 구체적 구역이 제조기록서에 문서화돼 있지 않다. 또한 생산 부서가 점검한 기계 구역이 문서화되거나 품질부서가 제조기록서에서 확인하지도 않는다. 라인 정리 점검을 수행한 생산 직원의 서명만 기록돼 있다. 10. 라벨과 라벨링 자재 보관 구역에 대한 접근이 허가된 인원으로 제한돼 있지 않다. 구체적으로, 2018-08-06 창고 점검 중 의약품 라벨과 라벨링 자재 보관에 지정된 창고 보관 선반이 의약품 라벨과 라벨링 자재에 대한 무단 접근을 막도록 충분히 보호·고정돼 있지 않았다. 11. 품질관리 부서가 제조·포장 출하 전 시료 채취, 시험, 검사를 하는 동안 구성성분, 의약품 용기, 마개의 입고, 식별, 보관, 사용 보류와 관련한 작업에서 오염이나 혼동을 막기 위한 구분되거나 정의된 구역이 미흡하다. 구체적으로, 2018-08-06 입고 창고에서 입고·출고되는 제조 제품, 구성성분, 정비 설비가 충분히 분리되지 않은 것이 관찰됐다. 12. 의약품 및 공정 중 물질의 특성에 변동을 일으킬 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립돼 있지 않다. 구체적으로, [가림]에 지정된 [가림]와 [가림]에 지정된 [가림]에 대한 보관 시간 밸리데이션이 없다. 이는 Aplisol, [가림] 및 [가림] 용액 제조에 쓰인다. 또한 Aplisol 제조에 쓰이는 페놀 용액의 [가림] 보관 시간 밸리데이션이 미흡하다. 전도도와 생물부하 허용 한도의 문서화가 없다. 13. 마스터 생산·관리 기록 작성 절차가 서면 절차에 기술돼 있지 않다. 구체적으로, 캡핑 후 용기·마개의 공정 중 육안검사를 문서화하는 데 쓰는 \"공정 중 용기/마개 점검\" 양식은 작업자가 임의로 빈 양식을 출력할 수 있어 관리되지 않으며 이 양식을 대조하는 절차도 없다."
+      "number": "1",
+      "deficiency": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+      "detail": "Specifically, A. As observed during the setup for the aseptic filling of [redacted] Batch [redacted] on Line [redacted] no environmental monitoring of any kind was performed for the aseptic connections performed during setup. As per Document Number PAR-ROC-SOP00334 Revision 44 contact plates need to be exposed at the end of setup operations in Grade A and Grade B areas and setup completion is considered to be the point in which all product contact parts have been assembled and affixed to the filling line. The contact plates were reportedly exposed prior to the aseptic connection. B. As per Document Number PAR-ROC-SOP-00339 Revision 10 and Document Number PAR-ROC-SOP-0034 Revision 44 settle plates are not required to be exposed continuously during aseptic operations. The settle plates are only exposed for [redacted] per [redacted] during setup or filling for all filling lines at the firm. C. Environmental monitoring sample and personnel monitoring sample plates are routinely incubated in closed sterile [redacted]. The impact of this incubation practice on the growth of microorganisms has not been evaluated. D. As per Document Number PAR-ROC-SOP-00334 Revision 44 nonviable particulate monitoring is conducted at only [redacted] (near the [redacted]) for all commercial filling lines at the firm. E. As per Document Number PAR-ROC-SOP-00334 Revision 44 the nonviable particulate monitoring probe related to the lyophilizer located in Building, Room [redacted] is placed [redacted] the lyophilizer door; not in proximity to the working area where manual drug product lyophilizer loading activities are conducted. F. As per Document Number PAR-ROC-SOP-00334 Revision 44 the nonviable particulate monitoring probes related to the [redacted] located in Building [redacted] Room [redacted] are placed [redacted] doors; not in proximity to the working area where manual [redacted] activities are conducted. In addition to drug products, the PPD Drug Substance (API) used in Aplisol is [redacted] in this area ([redacted]).",
+      "deficiency_ko": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다.",
+      "detail_ko": "구체적으로, A. 라인 [가림]에서 [가림] 배치 [가림]의 무균 충전을 위한 셋업 중에 관찰한 바와 같이, 셋업 중 수행한 무균 연결에 대해 어떤 종류의 환경 모니터링도 실시하지 않았다. 문서 번호 PAR-ROC-SOP00334 개정 44에 따르면 접촉 평판은 Grade A 및 Grade B 구역에서 셋업 작업이 끝날 때 노출해야 하며, 셋업 완료란 모든 제품 접촉 부품을 조립하여 충전 라인에 부착한 시점을 말한다. 접촉 평판은 무균 연결 전에 노출한 것으로 전해졌다. B. 문서 번호 PAR-ROC-SOP-00339 개정 10 및 문서 번호 PAR-ROC-SOP-0034 개정 44에 따르면 낙하균 평판은 무균 작업 중에 계속 노출할 필요가 없다. 회사의 모든 충전 라인에서 낙하균 평판은 셋업 또는 충전 중에 [가림]당 [가림] 동안만 노출한다. C. 환경 모니터링 검체 평판과 인원 모니터링 검체 평판은 밀폐된 멸균 [가림]에 넣어 배양하는 것이 일상이다. 이러한 배양 방식이 미생물 증식에 미치는 영향은 평가하지 않았다. D. 문서 번호 PAR-ROC-SOP-00334 개정 44에 따르면 회사의 모든 상업용 충전 라인에서 비생균 입자 모니터링은 [가림]([가림] 근처)에서만 실시한다. E. 문서 번호 PAR-ROC-SOP-00334 개정 44에 따르면 건물, 실 [가림]에 있는 동결건조기 관련 비생균 입자 모니터링 프로브는 동결건조기 문 [가림]에 설치되어 있어, 완제의약품을 수작업으로 동결건조기에 적재하는 작업 구역에서 가깝지 않다. F. 문서 번호 PAR-ROC-SOP-00334 개정 44에 따르면 건물 [가림] 실 [가림]에 있는 [가림] 관련 비생균 입자 모니터링 프로브는 문 [가림]에 설치되어 있어, 수작업 [가림] 작업을 하는 작업 구역에서 가깝지 않다. 완제의약품 외에도 Aplisol에 사용하는 PPD 원료의약품(API)이 이 구역에서 [가림]된다([가림])."
+     },
+     {
+      "number": "2",
+      "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic process.",
+      "detail": "Specifically, There is a lack of assurance that all integral vials were incubated for Process Simulation Batch [redacted] which is the most recent simulation of the current [redacted] aseptic filling process. As documented on page 29 of the Sterile Fill batch record [redacted] integral vials were theoretically filled however only [redacted] vials were present during an actual manual count of the vials.",
+      "deficiency_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차에 무균 공정의 적절한 밸리데이션이 포함되어 있지 않았다.",
+      "detail_ko": "구체적으로, 현행 [가림] 무균 충전 공정의 가장 최근 모의시험인 공정 모의시험 배치 [가림]에서 온전한 바이알이 모두 배양되었다는 보증이 없다. 무균 충전 배치 기록서 29쪽에는 이론상 온전한 바이알 [가림]개가 충전된 것으로 기록되어 있으나, 바이알을 실제로 직접 세어 보니 [가림]개만 있었다."
+     },
+     {
+      "number": "3",
+      "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established or followed.",
+      "detail": "Specifically, A. During the setup for the aseptic filling of [redacted] Batch [redacted] open product contact tubing was exposed to the Grade B area of the Line filling room. B. During the aseptic filling of Coly-Mycin M Batch [redacted] on Line [redacted] the following was observed: i. The trays and frames used hold the partially stoppered vials that are manually placed into the [redacted] were being stored in the Grade B area of the filling room. The frames are placed into the lyophilizer during lyophilization of this product. These trays and frames are not monitored on a batch specific basis. ii. A container reportedly containing Sterile Water for Injection (SWFI) was observed to be stored in the Grade B area of the filling room. An operator was observed to remove a portion of the water using a syringe in the Grade B area and then apply water from the syringe to the [redacted] which is located in the Grade A area of the filling line. As per the written procedure governing this practice (Document Number PAR-ROC-SOP-00190 Revision 59) the bottle containing the SWFI should have been discarded if it was brought out of the Grade A area after opening. C. Aseptic filling interventions are not documented during routine filling operations for any drug products filled by the firm. D. No time limit has been established for the amount of time aseptic filling operators may be present in a filling room before a change of gowning is required.",
+      "deficiency_ko": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립되어 있지 않거나 준수되지 않는다.",
+      "detail_ko": "구체적으로, A. [가림] 배치 [가림]의 무균 충전을 위한 셋업 중에, 열려 있는 제품 접촉 튜빙이 라인 충전실의 Grade B 구역에 노출되었다. B. 라인 [가림]에서 Coly-Mycin M 배치 [가림]를 무균 충전하는 동안 다음이 관찰되었다. i. 수작업으로 [가림]에 넣는 반타전 바이알을 담는 트레이와 프레임이 충전실의 Grade B 구역에 보관되어 있었다. 이 프레임은 해당 제품을 동결건조하는 동안 동결건조기 안에 넣는다. 이 트레이와 프레임은 배치별로 모니터링하지 않는다. ii. 주사용 멸균수(SWFI)가 들어 있다는 용기가 충전실의 Grade B 구역에 보관된 것이 관찰되었다. 한 작업자가 Grade B 구역에서 주사기로 그 물의 일부를 뽑은 다음, 충전 라인의 Grade A 구역에 있는 [가림]에 주사기에 든 물을 가하는 것이 관찰되었다. 이 관행을 규정한 문서 절차(문서 번호 PAR-ROC-SOP-00190 개정 59)에 따르면 SWFI가 든 병은 개봉 후 Grade A 구역 밖으로 가지고 나갔다면 폐기했어야 한다. C. 회사에서 충전하는 모든 의약품에 대해 일상 충전 작업 중의 무균 충전 개입을 기록하지 않는다. D. 무균 충전 작업자가 무균복을 갈아입어야 하기 전까지 충전실에 머물 수 있는 시간 제한을 설정하지 않았다."
+     },
+     {
+      "number": "4",
+      "deficiency": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+      "detail": "Specifically, A. As per Document Number PAR-ROC-SOP-00190 Revision 59 Water for Injection that is used to wipe surfaces in Grade A areas and for the dilution of [redacted] that is used in Grade A areas of all filling lines at the firm is not required to be sterile.",
+      "deficiency_ko": "무균 조건을 만들기 위해 실과 설비를 세척·소독하는 무균 공정 구역의 체계가 미흡하다.",
+      "detail_ko": "구체적으로, A. 문서 번호 PAR-ROC-SOP-00190 개정 59에 따르면, 회사의 모든 충전 라인에서 Grade A 구역의 표면을 닦는 데 사용하고 Grade A 구역에서 사용하는 [가림]를 희석하는 데 사용하는 주사용수는 멸균된 것이 아니어도 된다."
+     },
+     {
+      "number": "5",
+      "deficiency": "Written records of investigations into unexplained discrepancies do not always include the conclusions and follow-up.",
+      "detail": "Specifically, A. Per Deviation Record #17043 dated February 16, 2015, and Investigation Report #17124 dated February 25, 2015, during the inspection of [redacted] batch [redacted] on line [redacted] a vial containing an atypical foreign particle was culled out and the particle in the vial was identified as a Rove Beetle. The product license holder was informed of the insect contaminated vial and a second 100% vial inspection of batch [redacted] was conducted by the license holder staff at this site (PAR). During the license holder second 100% inspection of the batch one additional vial was culled out for the same insect defect. Furthermore, the license holder notified the firm of two (2) additional vials that were culled out during the internal 100% manual inspection of batch [redacted] that had been 100% and AQL inspected and released by PAR to the license holder. The contaminants in the two vials were identified as Campodeiform beetle larva and the other vial as containing Psocoptera (Booklice). No corrective and prevent actions were instituted and no justifications were provided, For example: i. There is no documentation that the investigation conducted included investigation and/or that corrective and preventive actions were instituted into the failure of the PAR vials washing process to remove the insects from the vials during the cleaning process. The two [redacted] product batches were rejected by the license holder and the license holder investigation noted that the insects were present in the license owner’s pre-released vial batches used in the filling of [redacted] batch [redacted] and batch [redacted] when they were received at PAR. ii. Although the firm’s 100% vial inspection and AQL inspection failed to culled out all the insects containing vials in both [redacted] batch [redacted] and [redacted] the deviation report indicated that no CAPA was necessary. There was no documentation that retaining of the 100% and AQL visual inspection personnel were conducted for the failures of the personnel to identify all of the insects contaminated vials. B. Manufacturing non-conformances corrective and preventive actions to prevent reoccurrences are not closed in a timely manner, in that some CAPAs are closed after approximately 180 days. Furthermore, corrective and preventive action SOP: PAR-ROC-SOP-00242, Revision 10, titled: CAPA Management System is inadequate, the SOP fails to include requirements to assure that CAPAs are closed in a timely manner.",
+      "deficiency_ko": "설명되지 않은 불일치에 대한 서면 조사 기록에 결론과 후속 조치가 항상 포함되어 있지는 않다.",
+      "detail_ko": "구체적으로, A. 2015년 2월 16일 자 일탈 기록 #17043과 2015년 2월 25일 자 조사 보고서 #17124에 따르면, 라인 [가림]에서 [가림] 배치 [가림]를 검사하던 중 비정형 이물이 든 바이알 1개가 선별 제거되었고, 바이알 속 이물은 반날개(Rove Beetle)로 확인되었다. 곤충에 오염된 바이알에 대해 품목허가권자에게 알렸고, 품목허가권자 직원이 이 제조소(PAR)에서 배치 [가림]의 바이알에 대해 두 번째 100% 검사를 실시했다. 품목허가권자의 두 번째 100% 배치 검사에서 같은 곤충 결함으로 바이알 1개가 추가로 선별 제거되었다. 또한 품목허가권자는 PAR가 100% 검사와 AQL 검사를 거쳐 품목허가권자에게 출하한 배치 [가림]를 내부에서 100% 수작업 검사하던 중 선별 제거한 바이알 2개를 회사에 추가로 통보했다. 두 바이알의 오염물은 각각 Campodeiform 딱정벌레 유충과 Psocoptera(책벌레)로 확인되었다. 시정 및 예방조치를 시행하지 않았고 그 근거도 제시하지 않았다. 예를 들면 다음과 같다. i. PAR의 바이알 세척 공정이 세척 중에 바이알에서 곤충을 제거하지 못한 데 대해, 당시 조사에서 이를 다루었다거나 시정 및 예방조치를 시행했다는 문서가 없다. 품목허가권자는 [가림] 제품 배치 2개를 불합격 처리했으며, 품목허가권자의 조사에서는 [가림] 배치 [가림] 및 배치 [가림]의 충전에 사용한 품목허가권자의 사전 출하 바이알 배치가 PAR에 입고될 때 이미 곤충이 있었다고 기록했다. ii. 회사의 100% 바이알 검사와 AQL 검사가 [가림] 배치 [가림] 및 [가림] 모두에서 곤충이 든 바이알을 전부 선별해 내지 못했는데도, 일탈 보고서는 CAPA가 필요하지 않다고 명시했다. 곤충에 오염된 바이알을 모두 식별하지 못한 작업원의 실패에 대해 100% 육안검사 및 AQL 육안검사 인원을 재교육했다는 문서가 없었다. B. 제조 부적합의 재발을 방지하기 위한 시정 및 예방조치가 적시에 종결되지 않아, 일부 CAPA는 약 180일 후에야 종결된다. 또한 시정 및 예방조치 SOP인 PAR-ROC-SOP-00242 개정 10(제목: CAPA 관리 시스템)은 부적절하며, 이 SOP에는 CAPA가 적시에 종결되도록 보장하는 요건이 포함되어 있지 않다."
+     },
+     {
+      "number": "6",
+      "deficiency": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.",
+      "detail": "Specifically, A. Deviation SOP PAR-ROC-00241, Revision 28, titled: Deviation/Investigation Management, is inadequate. The definitions of products manufacturing nonconformances: “Incident Report” (IR), “Event” and “Deviation” are not adequately defined in the SOP to assure that nonconformances are evaluated, investigated and corrective and preventive actions are instituted if necessary. For example, the following nonconformances were documented as IRs and were not adequately evaluated, investigated, trended and no corrective and preventive actions instituted: i. There has been documentation of unlabeled vials found during the vial packaging process. For example, Incident Report (IR) #23157 dated September 07, 2016, was documented for a critical defect of one unlabeled vial discovered on the infeed turntable to [redacted] during packaging of Aplisol line. The firm recently received Complaint #28607 dated January 25, 2018, that an individual vial of Aplisol was received by the customer without a primary vial label, which was also reported as BPDR to the agency. The instituted CAPA into the vial with missing primary label complaint did not included evaluations of the maintenance of the electronic equipment and the training of the visual inspection personnel that per the investigation root cause, contributed to the complaint. ii. Although the firm has documentation of: chipped, cracked, chattered, fractured and severed vials that were found during the vials processing, filling, labeling and packaging operations however, these occurrences are documented as IRs/Events Only. iii. Although per Incident Report #27144 dated August 24, 2017 the firm has had 10 previous occurrences in the past 12 months of a critical defect of broken vial that was again found by Packaging on line during the Packaging of Aplisol, the occurrence was documented as IR/Event and not as deviation that would have required additional investigation and CAPA if necessary. B. PR 19702 was opened due to an initial sterility test failure for [redacted] Batch [redacted] filled on Line [redacted] on [redacted] (the contaminating organism was identified as Staphylococcus epidermidis). The investigation ultimately concluded that the sterility test failure was due to laboratory error and the initial test result was invalidated by the firm, the product was retested with passing results and released to the client who ultimately rejected the lot. Part of the justification for the invalidation of the initial sterility test was the detection of S. epidermidis from the sterility testing analysts’ hands and the [redacted] of the sterility testing [redacted]. These recoveries, along with the recovery from the initial sterility test were sent to an offsite laboratory for identification confirmation to the strain level. The strains were found to match. There is no documentation that the firm sent a recovery of S. epidermidis from a personnel monitoring sample recovered from a Line [redacted] operator on 09SEP2015 to the outside laboratory for identification confirmation to the strain level or an explanation as to why this could not be done. C. Observation 14 of the FDA Form 483 dated November 22, 2014 has not been corrected in that the current version of Document Number PAR-ROC-SOP-00170 (Revision 64) does not require the initiation of an investigation (as committed to in the response) if the funnel used in [redacted] manufacturing is not clean after the cleaning process has been performed in the [redacted].",
+      "deficiency_ko": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치를 철저히 검토하지 않았다.",
+      "detail_ko": "구체적으로, A. 일탈 SOP PAR-ROC-00241 개정 28(제목: 일탈·조사 관리)은 부적절하다. 제품 제조 부적합인 \"사건 보고서\"(IR), \"Event\", \"일탈\"의 정의가 SOP에 적절하게 규정되어 있지 않아, 부적합을 평가·조사하고 필요한 경우 시정 및 예방조치를 시행한다는 보증이 없다. 예를 들어 다음 부적합은 IR로 기록되었을 뿐 적절하게 평가·조사·경향분석되지 않았고 시정 및 예방조치도 시행되지 않았다. i. 바이알 포장 공정 중에 라벨이 없는 바이알이 발견된 기록이 있다. 예를 들어 2016년 9월 7일 자 사건 보고서(IR) #23157은 Aplisol 라인 포장 중 [가림]로 들어가는 투입 턴테이블에서 라벨 없는 바이알 1개가 발견된 치명 결함에 대해 작성되었다. 회사는 최근 2018년 1월 25일 자 불만 #28607을 접수했는데, 고객이 1차 바이알 라벨이 없는 Aplisol 바이알 1개를 받았다는 내용이었고 이는 FDA에 BPDR로도 보고되었다. 1차 라벨 누락 바이알 불만에 대해 시행한 CAPA에는, 조사에서 밝힌 근본 원인상 불만 발생에 기여한 전자 장비의 유지보수와 육안검사 인원의 교육훈련에 대한 평가가 포함되지 않았다. ii. 회사에는 바이알의 처리, 충전, 라벨링 및 포장 작업 중에 이가 빠지거나, 금이 가거나, 잔금이 생기거나, 파손되거나, 잘려 나간 바이알이 발견된 기록이 있으나, 이러한 발생 건은 IR/Event로만 기록된다. iii. 2017년 8월 24일 자 사건 보고서 #27144에 따르면 회사에서는 지난 12개월 동안 파손 바이알이라는 치명 결함이 이전에 10건 발생했고, Aplisol 포장 중 포장 라인에서 다시 발견되었는데도, 이 발생 건은 추가 조사와 필요 시 CAPA가 요구되는 일탈이 아니라 IR/Event로 기록되었다. B. PR 19702는 [가림]에 라인 [가림]에서 충전한 [가림] 배치 [가림]의 최초 무균시험 부적합으로 개설되었다(오염균은 Staphylococcus epidermidis로 확인되었다). 조사는 최종적으로 무균시험 부적합이 시험실 오류 때문이라고 결론지었고, 회사는 최초 시험 결과를 무효화했으며, 제품을 재시험하여 적합 결과를 얻은 뒤 고객사에 출하했으나 고객사는 결국 그 로트를 불합격 처리했다. 최초 무균시험을 무효화한 근거 중 하나는 무균시험 분석자의 손과 무균시험 [가림]의 [가림]에서 S. epidermidis가 검출된 것이었다. 이 분리균들은 최초 무균시험에서 분리한 균과 함께 균주 수준의 동정 확인을 위해 외부 시험소로 보내졌다. 균주는 일치하는 것으로 확인되었다. 회사가 2015년 9월 9일에 라인 [가림] 작업자의 인원 모니터링 검체에서 분리한 S. epidermidis를 균주 수준의 동정 확인을 위해 외부 시험소로 보냈다는 문서도, 그렇게 할 수 없었던 이유에 대한 설명도 없다. C. 2014년 11월 22일 자 FDA Form 483의 관찰 14는 시정되지 않았다. 현행 문서 번호 PAR-ROC-SOP-00170(개정 64)은 [가림]에서 세척 공정을 수행한 후에도 [가림] 제조에 사용하는 깔때기가 깨끗하지 않은 경우 (회신에서 약속한 대로) 조사를 개시하도록 요구하지 않는다."
+     },
+     {
+      "number": "7",
+      "deficiency": "Employees engaged in the processing, packing of a drug product lack the training and experience required to perform their assigned functions.",
+      "detail": "Specifically, there are no assurances that the final products 100% visual inspections and the Quality Assurance (QA) AQL personnel are adequately trained. For example: A. After the 100% final containers, visual inspections of product batches by manufacturing and AQL personnel, there have been several instances that additional defective vials were culled out during the product license holder [redacted] 100% visual inspection. For example, i. See Observation #5 above. ii. Per Deviation Report #23747 dated October 24, 2016, 10 vials with glass particles were found during additional 100% visual inspections by the license holder. B. After the 100% final containers, visual inspections of product batches by manufacturing personnel, there have been several instances that additional defective vials were culled during the AQL inspections. For example, i. Per Deviation Report #28105 dated December 01, 2017, after the 100% vials inspection, 137 additional vials with glass particulates were observed and culled out during the AQL inspection. C. The actual drug product container defects that were culled out during the visual inspections of the drug product batches including lyophilized products are not used in the training of the 100% vial inspection, AQL and in the qualifications of vial inspection personnel. Defective drug product containers that are created by the production unit are used.",
+      "deficiency_ko": "의약품의 가공·포장에 종사하는 직원이 맡은 업무를 수행하는 데 필요한 교육훈련과 경험을 갖추지 못했다.",
+      "detail_ko": "구체적으로, 최종 제품 100% 육안검사 인원과 품질보증(QA) AQL 인원이 적절하게 교육훈련을 받았다는 보증이 없다. 예를 들면 다음과 같다. A. 제조 인원과 AQL 인원이 제품 배치의 최종 용기 100% 육안검사를 한 후에, 품목허가권자 [가림]의 100% 육안검사에서 결함 바이알이 추가로 선별 제거된 사례가 여러 번 있었다. 예를 들면, i. 위의 관찰 #5를 참조한다. ii. 2016년 10월 24일 자 일탈 보고서 #23747에 따르면, 품목허가권자의 추가 100% 육안검사에서 유리 입자가 든 바이알 10개가 발견되었다. B. 제조 인원이 제품 배치의 최종 용기 100% 육안검사를 한 후에, AQL 검사에서 결함 바이알이 추가로 선별 제거된 사례가 여러 번 있었다. 예를 들면, i. 2017년 12월 1일 자 일탈 보고서 #28105에 따르면, 100% 바이알 검사 후 AQL 검사에서 유리 미립자가 든 바이알 137개가 추가로 관찰되어 선별 제거되었다. C. 동결건조 제품을 포함한 의약품 배치의 육안검사에서 선별 제거한 실제 의약품 용기 결함품은 100% 바이알 검사와 AQL의 교육훈련 및 바이알 검사 인원의 자격 인정에 사용하지 않는다. 생산 부서가 만든 결함 의약품 용기를 사용한다."
+     },
+     {
+      "number": "8",
+      "deficiency": "Results of inspection of packaging and labeled product vials are not adequately documented in the batch production records.",
+      "detail": "Specifically, A. Documentation of production vials reconciliation in the batch record is inadequate. The “Reconciliation” portion of Aplisol finished/packaging batch #318159 dated April 25, 2018, Batch Record Form 927.7 (1/6/2009) indicated percent Control Limit of plus/minus of [redacted]% for labeled vials increase or decrease in final product labeled and packaged vials. As such, the above Aplisol batch #318159 containing [redacted] product vials after the vials visual inspection can have up to [redacted] Aplisol product vials missing or increase by [redacted] product vials at the end of the labeling operation without an investigation. The batch had 10 missing vials that were not accounted for and the batch was released without any deviation or investigation into the missing vials. B. The vial defects noted during the 100% re-inspection of a product batch are not accumulative, are not evaluated and are not included in the final determination of the re-inspected batch for release. C. The currently used [redacted] Software that replaced the un-validated [redacted] Excel Spreadsheet Program used for visual inspection Upper Control Limits (UCL) on final product prior to release cited during the inspection of 2014 has not been adequately validated for its UCL cGMP application. Furthermore, the [redacted] Software calculations of upper control limits performed on 100% re-inspected final product batch prior to release is based on the initial/first 100% visual inspection results. The calculation does not include the additional defective vials that are culled out during the 100% and AQL re-inspection of the batch.",
+      "deficiency_ko": "포장·라벨링된 제품 바이알의 검사 결과가 배치 생산 기록서에 적절하게 기록되어 있지 않다.",
+      "detail_ko": "구체적으로, A. 배치 기록서의 생산 바이알 수불 대조 기록이 부적절하다. 2018년 4월 25일 자 Aplisol 완제·포장 배치 #318159의 \"수불 대조\" 부분(배치 기록서 양식 927.7 (1/6/2009))에는 라벨링·포장한 최종 제품의 라벨 부착 바이알 증감에 대한 관리 한계 백분율이 ±[가림]%로 표시되어 있었다. 따라서 바이알 육안검사 후 [가림]개의 제품 바이알이 있는 위 Aplisol 배치 #318159는, 라벨링 작업이 끝났을 때 Aplisol 제품 바이알이 최대 [가림]개 모자라거나 제품 바이알이 [가림]개 늘어나도 조사를 하지 않을 수 있다. 이 배치에는 행방이 확인되지 않은 바이알 10개가 있었는데, 누락 바이알에 대한 일탈 처리나 조사 없이 배치가 출하승인되었다. B. 제품 배치의 100% 재검사에서 확인한 바이알 결함은 누적하지 않고, 평가하지 않으며, 재검사 배치의 출하 여부를 최종 결정할 때 반영하지 않는다. C. 2014년 실사에서 지적된, 출하 전 최종 제품의 육안검사 관리상한(UCL)에 사용하던 밸리데이션되지 않은 [가림] Excel 스프레드시트 프로그램을 대체하여 현재 사용하는 [가림] 소프트웨어는 UCL의 cGMP 적용에 대해 적절하게 밸리데이션되지 않았다. 또한 출하 전에 100% 재검사한 최종 제품 배치에 대해 [가림] 소프트웨어가 수행하는 관리상한 계산은 최초(1차) 100% 육안검사 결과를 근거로 한다. 이 계산에는 배치의 100% 재검사 및 AQL 재검사에서 선별 제거한 추가 결함 바이알이 포함되지 않는다."
+     },
+     {
+      "number": "9",
+      "deficiency": "Inspection of the filling, packaging, labeling facilities immediately before use is inadequate to assure that all drug products have been removed from previous operations.",
+      "detail": "Specifically, the documentation of packaging and labeling line clearances in the batch records are deficient in that, the specific areas of the vials inspection, labeling and packaging machines that are inspected by the Production Unit are not documented in the batch record. Furthermore, the inspected areas of the machines by the Production Unit are not documented and verified in the batch record by the Quality Unit. Only the signatures of the [redacted] production personnel that conducted the line clearance inspection are documented.",
+      "deficiency_ko": "충전·포장·라벨링 시설을 사용 직전에 검사하는 방식이 이전 작업의 의약품이 모두 제거되었음을 보증하기에 미흡하다.",
+      "detail_ko": "구체적으로, 배치 기록서의 포장 및 라벨링 라인 클리어런스 기록은 생산 부서가 검사하는 바이알 검사기, 라벨링기 및 포장기의 구체적인 부위를 배치 기록서에 기록하지 않는다는 점에서 미흡하다. 또한 생산 부서가 검사한 기계 부위는 품질 부서가 배치 기록서에 기록하고 확인하지 않는다. 라인 클리어런스 검사를 수행한 [가림] 생산 인원의 서명만 기록되어 있다."
+     },
+     {
+      "number": "10",
+      "deficiency": "Access to the storage area for labels and labeling materials is not limited to authorized personnel.",
+      "detail": "Specifically, during the inspection of the warehouse on August 06, 2018, storage shelves of the warehouse assigned to the storage of drug product labels and labeling materials were not adequately protected and secured to prevent unauthorized access to the drug product labels and labeling materials.",
+      "deficiency_ko": "라벨 및 표시자재 보관 구역의 출입이 허가된 인원으로 제한되어 있지 않다.",
+      "detail_ko": "구체적으로, 2018년 8월 6일 창고를 실사하는 중에, 의약품 라벨과 표시자재 보관용으로 지정된 창고 선반이 의약품 라벨과 표시자재에 대한 무단 접근을 막도록 적절하게 보호·관리되어 있지 않았다."
+     },
+     {
+      "number": "11",
+      "deficiency": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to the receipt, identification, storage, and withholding from use of components, drug product containers, closures, pending sampling, testing, or examination by the quality control unit before release for manufacturing or packaging.",
+      "detail": "Specifically, on August 06, 2018, it was observed that there is a lack of adequate segregation of the incoming, outgoing of manufacturing products, components, and maintenance equipment in the Receipt of Goods Warehouse.",
+      "deficiency_ko": "제조 또는 포장에 출고하기 전 품질관리 부서의 검체채취·시험·검사를 기다리는 원료, 의약품 용기 및 마개의 입고·식별·보관·사용 보류 작업에서 오염이나 혼동을 방지하기 위한 분리되거나 구획된 구역이 미흡하다.",
+      "detail_ko": "구체적으로, 2018년 8월 6일 입고 창고에서 입고 및 출고되는 제조 제품, 원료, 유지보수 장비가 적절하게 분리되어 있지 않은 것이 관찰되었다."
+     },
+     {
+      "number": "12",
+      "deficiency": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+      "detail": "Specifically, There are no hold times validation for the [redacted] assigned to the [redacted] and [redacted] assigned to the [redacted] used in the manufacture of Aplisol, [redacted] and [redacted] Solution for [redacted]. Furthermore, the hold time of [redacted] validation of Phenol Solution used in the manufacture of Aplisol is inadequate. There are no documentation of conductivity and bioburden acceptance limits.",
+      "deficiency_ko": "공정 중 물질과 의약품의 특성에 변동을 일으킬 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되어 있지 않다.",
+      "detail_ko": "구체적으로, Aplisol, [가림] 및 [가림]용 [가림] 용액의 제조에 사용하는, [가림]에 지정된 [가림]와 [가림]에 지정된 [가림]에 대한 보관시간 밸리데이션이 없다. 또한 Aplisol 제조에 사용하는 페놀 용액의 [가림] 보관시간 밸리데이션은 부적절하다. 전도도 및 바이오버든 허용 한계에 대한 문서가 없다."
+     },
+     {
+      "number": "13",
+      "deficiency": "Procedures for the preparation of master production and control records are not described in a written procedure.",
+      "detail": "Specifically, The “In-process container/closure check” form which is used to document in-process visual inspections of container/closures after capping is not controlled in that operators may print blank versions of this form at will and there is no process in place to reconcile these forms.",
+      "deficiency_ko": "마스터 생산·관리 기록의 작성 절차가 문서 절차에 기술되어 있지 않다.",
+      "detail_ko": "구체적으로, 캡핑 후 용기·마개의 공정 중 육안검사를 기록하는 데 사용하는 \"공정 중 용기·마개 점검\" 양식은 관리되지 않는다. 작업자가 이 양식의 빈 사본을 마음대로 인쇄할 수 있고, 이 양식의 수불을 대조하는 절차가 없다."
      }
     ],
     "inspectors": [
@@ -7497,19 +7581,19 @@
    "deep_analysis": {
     "key_violations": [
      {
-      "observation": "제조·품질보증 직원이 완제 용기를 100% 육안검사한 뒤에도 제품 허가권자의 100% 검사나 합격 품질 수준 검사에서 불량 바이알이 추가로 선별됐다. 2017-12-01자 일탈 보고서 28105에서는 합격 품질 수준 검사에서 유리 입자 바이알 137개가 추가로 선별됐다 (관찰 14).",
+      "observation": "제조·품질보증 직원이 완제 용기를 100% 육안검사한 뒤에도 제품 허가권자의 100% 검사나 합격 품질 수준 검사에서 불량 바이알이 추가로 선별됐다. 2017-12-01자 일탈 보고서 28105에서는 합격 품질 수준 검사에서 유리 입자 바이알 137개가 추가로 선별됐다 (관찰 7).",
       "citation": "21 CFR 211.25"
      },
      {
-      "observation": "2018-04-25자 Aplisol 완제·포장 배치 318159의 라벨 바이알 수량 불일치(10개 누락)가 일탈이나 조사 없이 출하 승인됐다 (관찰 14).",
+      "observation": "2018-04-25자 Aplisol 완제·포장 배치 318159의 라벨 바이알 수량 불일치(10개 누락)가 일탈이나 조사 없이 출하 승인됐다 (관찰 8).",
       "citation": "21 CFR 211.188"
      },
      {
-      "observation": "2018-08-06 창고 점검에서 라벨·라벨링 자재 보관 선반이 무단 접근을 막도록 보호·고정돼 있지 않았고, 입고 창고에서 입고·출고 제품, 구성성분, 정비 설비의 분리가 충분하지 않았다 (관찰 14).",
+      "observation": "2018-08-06 창고 점검에서 라벨·라벨링 자재 보관 선반이 무단 접근을 막도록 보호·고정돼 있지 않았고, 입고 창고에서 입고·출고 제품, 구성성분, 정비 설비의 분리가 충분하지 않았다 (관찰 10, 11).",
       "citation": "21 CFR 211.122"
      }
     ],
-    "inspectional_significance": "관찰 14는 2014-11-22자 Form 483의 관찰사항이 시정되지 않았다고 적고 있다 (관찰 14). 2016-10-24자 일탈 보고서 23747은 허가권자의 추가 100% 육안검사에서 유리 입자 바이알 10개가 발견됐다고 적고 있다 (관찰 14).",
+    "inspectional_significance": "2014-11-22자 Form 483의 관찰 14가 시정되지 않았다고 적고 있다 (관찰 6). 2016-10-24자 일탈 보고서 23747은 허가권자의 추가 100% 육안검사에서 유리 입자 바이알 10개가 발견됐다고 적고 있다 (관찰 7).",
     "required_remediation": {
      "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
      "items": []
@@ -7531,16 +7615,16 @@
    "hook_line": "허가권자 추가 육안검사에서 유리 입자 바이알 10개 발견",
    "en": {
     "title_issue": "Prior 483 item uncorrected, inspector training",
-    "summary": "FDA issued a Form 483 to drug manufacturer Par Sterile Products LLC, citing an uncorrected item from the 2014-11-22 Form 483 and inadequate training of visual inspection personnel.",
-    "implication": "Per Deviation Report #23747 dated 2016-10-24, the license holder found 10 vials with glass particles during additional full visual inspections (Observation 14).",
+    "summary": "FDA issued a Form 483 with 13 observations to drug manufacturer Par Sterile Products LLC, citing an uncorrected item from the 2014-11-22 Form 483 and inadequate training of visual inspection personnel.",
+    "implication": "Per Deviation Report #23747 dated 2016-10-24, the license holder found 10 vials with glass particles during additional full visual inspections (Observation 7).",
     "key_facts": [
-     "Observation 14: an item from the 2014-11-22 Form 483 has not been corrected",
-     "Observation 14: the procedure does not require the investigation committed to in the response when the funnel is not clean after cleaning",
-     "Observation 14: no assurance that full visual inspection and AQL personnel are adequately trained"
+     "Observation 6: Observation 14 of the 2014-11-22 Form 483 has not been corrected",
+     "Observation 6: the procedure does not require the investigation committed to in the response when the funnel is not clean after cleaning",
+     "Observation 7: no assurance that full visual inspection and AQL personnel are adequately trained"
     ],
     "checks": [
-     "Do you retrain inspectors when a license holder finds additional defects after your full visual inspection? (Observation 14)",
-     "Have you checked that commitments in prior Form 483 responses are reflected in current procedures? (Observation 14)"
+     "Do you retrain inspectors when a license holder finds additional defects after your full visual inspection? (Observation 7)",
+     "Have you checked that commitments in prior Form 483 responses are reflected in current procedures? (Observation 6)"
     ],
     "hook_line": "License holder found 10 vials with glass particles in added visual inspection"
    },
@@ -7549,15 +7633,87 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 1
+      "n": 13
      }
     ],
     "items": [
      {
-      "no": "14",
+      "no": "1",
       "sev": "observation",
-      "orig": "of the Form PDA 483 dated November 22, 2014 has not been corrected in that the current version ofDocument Number PAR-ROC-SOP-00170 (Revision 64) does not require the initiation of an investigation (as committed to in the response) if the funnel used in (b) (4) manufacturing is not clean after the cleaning process has been performed in the (b) (4) A 7.",
-      "text": "2014-11-22자 Form 483의 [가림]번 관찰사항이 시정되지 않았다. 현행 문서 번호 PAR-ROC-SOP-00170(64판)은 [가림] 제조에 쓰는 깔대기가 [가림] A에서 세척이 수행된 후에도 깨끗하지 않을 경우 조사를 시작하도록(회신에서 약속한 대로) 요구하지 않는다."
+      "orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+      "text": "무균 공정 구역의 환경 조건 모니터링 체계가 미흡하다."
+     },
+     {
+      "no": "2",
+      "sev": "observation",
+      "orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic process.",
+      "text": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차에 무균 공정의 적절한 밸리데이션이 포함되어 있지 않았다."
+     },
+     {
+      "no": "3",
+      "sev": "observation",
+      "orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established or followed.",
+      "text": "무균을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립되어 있지 않거나 준수되지 않는다."
+     },
+     {
+      "no": "4",
+      "sev": "observation",
+      "orig": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+      "text": "무균 조건을 만들기 위해 실과 설비를 세척·소독하는 무균 공정 구역의 체계가 미흡하다."
+     },
+     {
+      "no": "5",
+      "sev": "observation",
+      "orig": "Written records of investigations into unexplained discrepancies do not always include the conclusions and follow-up.",
+      "text": "설명되지 않은 불일치에 대한 서면 조사 기록에 결론과 후속 조치가 항상 포함되어 있지는 않다."
+     },
+     {
+      "no": "6",
+      "sev": "observation",
+      "orig": "There is a failure to thoroughly review any unexplained discrepancy whether or not the batch has been already distributed.",
+      "text": "배치의 유통 여부와 관계없이, 설명되지 않은 불일치를 철저히 검토하지 않았다."
+     },
+     {
+      "no": "7",
+      "sev": "observation",
+      "orig": "Employees engaged in the processing, packing of a drug product lack the training and experience required to perform their assigned functions.",
+      "text": "의약품의 가공·포장에 종사하는 직원이 맡은 업무를 수행하는 데 필요한 교육훈련과 경험을 갖추지 못했다."
+     },
+     {
+      "no": "8",
+      "sev": "observation",
+      "orig": "Results of inspection of packaging and labeled product vials are not adequately documented in the batch production records.",
+      "text": "포장·라벨링된 제품 바이알의 검사 결과가 배치 생산 기록서에 적절하게 기록되어 있지 않다."
+     },
+     {
+      "no": "9",
+      "sev": "observation",
+      "orig": "Inspection of the filling, packaging, labeling facilities immediately before use is inadequate to assure that all drug products have been removed from previous operations.",
+      "text": "충전·포장·라벨링 시설을 사용 직전에 검사하는 방식이 이전 작업의 의약품이 모두 제거되었음을 보증하기에 미흡하다."
+     },
+     {
+      "no": "10",
+      "sev": "observation",
+      "orig": "Access to the storage area for labels and labeling materials is not limited to authorized personnel.",
+      "text": "라벨 및 표시자재 보관 구역의 출입이 허가된 인원으로 제한되어 있지 않다."
+     },
+     {
+      "no": "11",
+      "sev": "observation",
+      "orig": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to the receipt, identification, storage, and withholding from use of components, drug product containers, closures, pending sampling, testing, or examination by the quality control unit before release for manufacturing or packaging.",
+      "text": "제조 또는 포장에 출고하기 전 품질관리 부서의 검체채취·시험·검사를 기다리는 원료, 의약품 용기 및 마개의 입고·식별·보관·사용 보류 작업에서 오염이나 혼동을 방지하기 위한 분리되거나 구획된 구역이 미흡하다."
+     },
+     {
+      "no": "12",
+      "sev": "observation",
+      "orig": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+      "text": "공정 중 물질과 의약품의 특성에 변동을 일으킬 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되어 있지 않다."
+     },
+     {
+      "no": "13",
+      "sev": "observation",
+      "orig": "Procedures for the preparation of master production and control records are not described in a written procedure.",
+      "text": "마스터 생산·관리 기록의 작성 절차가 문서 절차에 기술되어 있지 않다."
      }
     ],
     "actions": []
@@ -8036,7 +8192,7 @@
       "observation": "일탈 NC-31662, NC-31302, NC-30039는 환경 모니터링·육안검사 이탈에 대해 경미 또는 주요로 개시됐으나, 회사 절차상 조사 전 제품 회수 대상이 될 수 있는 사안이라 최초 분류가 중대여야 한다 (관찰 6)."
      }
     ],
-    "inspectional_significance": "회사의 정비 기술자는 이러한 경보가 정기적으로 [가림] 점검 때까지 미뤄지며, 제품 영향이 없다는 개인적 믿음에 근거한다고 진술했다 (관찰 4). 실사관은 2026-07-09에 가운착용실 선반의 오물과 잔해를, 2026-07-16에 [가림] 경보 표시를 직접 관찰했다 (관찰 1, 4).",
+    "inspectional_significance": "회사의 정비 기술자는 정비 경보가 정기적으로 [가림] 점검 때까지 미뤄지며, 제품 영향이 없다는 개인적 믿음에 근거한다고 진술했다 (관찰 4). 실사관은 2026-07-09에 가운착용실 선반의 오물과 잔해를 관찰했고 (관찰 1), 2026-07-16에 [가림] 경보 표시를 관찰했다 (관찰 4).",
     "required_remediation": {
      "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
      "items": []
@@ -11112,7 +11268,7 @@
     "관찰 1: 품질관리부서 절차 미준수 — 2019년 실사 지적 시정조치를 시정 및 예방조치(CAPA) 절차서로 관리하지 않음",
     "관찰 2: 시험 원자료 보고란에 2차 검토자 확인 없음"
    ],
-   "implication": "회사는 2019년 실사의 483 관찰과 구두 관찰에 시정조치를 회신했으나 절차서 SOP-1005로 관리하지 않아 근본원인과 시정조치 효과를 판단할 수 없었다(관찰 1). 안정성 분석 소프트웨어 미밸리데이션에 대한 CAPA 006은 2019-05-13 시작됐으나 부적절했다(관찰 1). 분석자가 실행된 시퀀스와 결과를 지울 수 있었다(관찰 1). 시험에 쓴 고성능 액체크로마토그래피 컬럼의 공급업체 적격성평가를 하지 않았다(관찰 1). 기준일탈(OOS) 2단계 조사 중 재시험을 절차서 SOP-1006이 다루지 않았고, 시스템 적합성에 실패한 시험법이 네 차례 재시험됐다(관찰 1).",
+   "implication": "회사는 2019년 실사의 483 관찰과 구두 관찰에 시정조치를 회신했으나 절차서 SOP-1005로 관리하지 않아 근본원인과 시정조치 효과를 판단할 수 없었다(관찰 1). 이전 실사에서는 안정성 분석 소프트웨어 미밸리데이션과 분석자가 실행된 시퀀스·결과를 지울 수 있던 점이 지적됐고, 이에 대해 2019-05-13 시작한 CAPA 006은 부적절했다(관찰 1). 시험에 쓴 고성능 액체크로마토그래피 컬럼의 공급업체 적격성평가를 하지 않았다(관찰 1). 기준일탈(OOS) 2단계 조사 중 재시험을 절차서 SOP-1006이 다루지 않았고, 시스템 적합성에 실패한 시험법이 네 차례 재시험됐다(관찰 1).",
    "checks": [
     "이전 실사 지적에 대한 시정조치를 시정 및 예방조치 절차서로 등록·관리하는가? (관찰 1)",
     "기준일탈 조사 중 재시험 횟수와 조건을 절차서가 정하는가? (관찰 1)",
@@ -11124,51 +11280,9 @@
      {
       "number": "1",
       "deficiency": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed.",
-      "detail": "Specifically, 1.SOP-1005, Handling Deviations and CAPAs, v2.0 states in section 7.4.1, “CAPAs may be generated in response to a deviation, OOS, Regulatory Inspection, internal audit, client audit, or at the discretion of QM”. Your firm submitted corrective actions to the Agency as responses to the four observations listed on the FDA Form 483",
+      "detail": "Specifically, 1.SOP-1005, Handling Deviations and CAPAs, v2.0 states in section 7.4.1, “CAPAs may be generated in response to a deviation, OOS, Regulatory Inspection, internal audit, client audit, or at the discretion of QM”. Your firm submitted corrective actions to the Agency as responses to the four observations listed on the FDA Form 483 Inspectional Observations and two verbal observations issued during the previous inspection in February 2019. However, your firm failed to govern corrective actions under SOP-1005. Thus, adequate root causes and effectiveness of corrective actions could not be determined. CAPAs were either performed inadequately or not initiated for the following previous inspectional observations:\nObservation 1: A written record of the program along with appropriate validation data has not been maintained in situations where backup data is eliminated by computerization or other automated processes. a. The Software [redacted] \"used to execute stability analysis for HPLC assays for [redacted] and [redacted] and [redacted] was not validated. CAPA 006 was initiated on 13 May 2019, but it was inadequate. b. The Environmental/Stability Chamber Model [redacted] __, Equipment ID: 3046-1, Temperature [redacted] was not validated and mapped. No CAPA/Deviation was initiated.\nObservation 2: Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity. a. Your firm did not have a formal established procedure for investigating Out of Specification [OOS] results. No CAPA/Deviation was initiated.\nObservation 3: Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel. Specifically, b.Analysts were capable of deleting executed sequences and results from the [redacted] where the software path saves the executed analyses for HPLC. CAPA 006 was initiated on 13 May 2019, but it was inadequate.\nObservation 4: Procedures describing the handling of written and oral complaints related to drug products are not written or followed. a. Your firm did not have a formal complaint handling procedure reviewed and approved by the Quality Unit. No CAPA was initiated.\nVerbal Observation 1: Refrigerator _ ()(4) stored USP References used to execute HPLC assays. This Refrigerator was not qualified and mapped. No CAPA/Deviation was opened.\nVerbal Observation 2: Standard Operating Procedure, SOP-1005.00, “Handling Deviations & CAPA” needed clarity on how System Suitability failures occurring in the HPLC are to be resolved. No CAPA/Deviation was opened. 2.SOP-1008, Supplier Approval Program, v2.0 states in part that the purpose of the SOP is to “describe the general practices required for assessing, reviewing, and approving suppliers of GMP materials and/or services. a. Your firm failed to qualify the suppliers of the following HPLC Columns used in your analytical testing of GMP drug product: i. HPLC column [redacted] used in [redacted], Assay and Related Substances for [redacted] by HPLC, Protocol [redacted]. Your firm used this method to determine [redacted] HCI assay and related substances in [redacted] stability timepoint. ii, HPLC Column [redacted], Column # 008MA-04723M used in Method [redacted] -HPLC [redacted] Aggregate Quantification [redacted]. Your firm used this method to quantify the percentage of higher and lower molecular weight species in| [redacted] Drug Substance (DS) and Drug Product (DP). iii, HPLC Column [redacted], Column # 008MA-10557K used in Protocol, [redacted] BRD Stability Testing [redacted] Active Drug Product-| [redacted]. Your firm used this method to perform GMP lot release (time [redacted] testing of| [redacted] active drug product (DP) pre-filled syringes and place into stability chambers at specified conditions for testing at™,and| [redacted]. per proposal # 2423., Your firm used this method to [redacted] drug substance (OS) and drug product (DP) for expiration extension. b. Your firm also failed to qualify suppliers of [redacted] used for long or short term storage of your HPLC Columns referenced in Observation la. c. Your firm’s SOP-1008, Supplier Approval Program, v2.0 fails to define supplier audit frequency relative to supplier risk level. 3. Your SOP-1006, Out of Specification, v2.0. fails to govern retesting performed during out of specification (OOS) Phase 2 investigations. Method [redacted] _—-Assay and Related Substances for [redacted] by HPLC, Protocol [redacted] failed system suitability and was retested four times.",
       "deficiency_ko": "품질관리 부서에 적용되는 책임과 절차가 문서화돼 있지 않고 충분히 이행되지 않았다.",
-      "detail_ko": "구체적으로, 1. SOP-1005 「일탈 및 CAPA 처리」 2.0판의 7.4.1항은 \"CAPA는 일탈, 기준일탈(OOS), 규제 실사, 내부 감사, 고객 감사에 대응해 또는 품질관리자(QM)의 재량으로 생성될 수 있다\"고 정한다. 회사는 2019-02의 이전 실사에서 FDA Form 483에 적힌 관찰 4건과 구두 관찰 2건에 대한 답변으로 시정조치를 당국에 제출했다. 그러나 회사는 시정조치를 SOP-1005에 따라 관리하지 않았다. 따라서 적절한 근본 원인과 시정조치의 효과를 확인할 수 없었다. 다음 이전 실사 관찰사항에 대해 시정 및 예방조치(CAPA)가 미흡하게 이루어졌거나 시작되지 않았다."
-     },
-     {
-      "number": "1",
-      "deficiency": "A written record of the program along with appropriate validation data has not been maintained in situations where backup data is eliminated by computerization or other automated processes.",
-      "detail": "a. The Software [redacted] \"used to execute stability analysis for HPLC assays for [redacted] and [redacted] and [redacted] was not validated. CAPA 006 was initiated on 13 May 2019, but it was inadequate. b. The Environmental/Stability Chamber Model [redacted] __, Equipment ID: 3046-1, Temperature [redacted] was not validated and mapped. No CAPA/Deviation was initiated.",
-      "deficiency_ko": "컴퓨터화 또는 그 밖의 자동화 처리로 백업 데이터가 제거되는 경우 프로그램의 문서 기록과 적절한 밸리데이션 데이터가 유지되지 않았다.",
-      "detail_ko": "a. 고성능 액체크로마토그래피 함량시험의 안정성 분석 수행에 쓴 소프트웨어 [가림]은 밸리데이션되지 않았다. CAPA 006이 2019-05-13에 시작됐으나 미흡했다. b. 환경·안정성 챔버 [가림](설비 ID 3046-1, 온도 [가림])은 밸리데이션과 온도 분포 확인(mapping)이 되지 않았다. CAPA나 일탈이 시작되지 않았다."
-     },
-     {
-      "number": "2",
-      "deficiency": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
-      "detail": "a. Your firm did not have a formal established procedure for investigating Out of Specification [OOS] results. No CAPA/Deviation was initiated.",
-      "deficiency_ko": "시험실 관리에 의약품이 확인, 함량, 품질, 순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함돼 있지 않다.",
-      "detail_ko": "a. 회사에는 기준일탈(OOS) 결과를 조사하기 위한 공식적으로 수립된 절차가 없었다. CAPA나 일탈이 시작되지 않았다."
-     },
-     {
-      "number": "3",
-      "deficiency": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
-      "detail": "Specifically, b.Analysts were capable of deleting executed sequences and results from the [redacted] where the software path saves the executed analyses for HPLC. CAPA 006 was initiated on 13 May 2019, but it was inadequate.",
-      "deficiency_ko": "마스터 생산·관리 기록이나 그 밖의 기록의 변경이 승인된 인원에 의해서만 이루어지도록 컴퓨터 또는 관련 시스템에 적절한 관리가 이루어지지 않았다.",
-      "detail_ko": "구체적으로, b. 분석자는 고성능 액체크로마토그래피 분석 결과가 저장되는 [가림] 소프트웨어 경로에서 실행된 시퀀스와 결과를 삭제할 수 있었다. CAPA 006이 2019-05-13에 시작됐으나 미흡했다."
-     },
-     {
-      "number": "4",
-      "deficiency": "Procedures describing the handling of written and oral complaints related to drug products are not written or followed.",
-      "detail": "a. Your firm did not have a formal complaint handling procedure reviewed and approved by the Quality Unit. No CAPA was initiated. Verbal",
-      "deficiency_ko": "의약품 관련 서면·구두 민원 처리 절차가 작성되거나 이행되지 않았다.",
-      "detail_ko": "a. 회사에는 품질부서가 검토·승인한 공식 민원 처리 절차가 없었다. CAPA가 시작되지 않았다."
-     },
-     {
-      "number": "1",
-      "deficiency": "Refrigerator _ ()(4) stored USP References used to execute HPLC assays.",
-      "detail": "This Refrigerator was not qualified and mapped. No CAPA/Deviation was opened.",
-      "deficiency_ko": "고성능 액체크로마토그래피 함량시험에 쓰는 USP 표준품을 보관한 냉장고 [가림].",
-      "detail_ko": "이 냉장고는 적격성평가와 온도 분포 확인(mapping)이 되지 않았다. CAPA나 일탈이 시작되지 않았다."
-     },
-     {
-      "number": "2",
-      "deficiency": "Standard Operating Procedure, SOP-1005.00, “Handling Deviations & CAPA” needed clarity on how System Suitability failures occurring in the HPLC are to be resolved.",
-      "detail": "No CAPA/Deviation was opened. 2.SOP-1008, Supplier Approval Program, v2.0 states in part that the purpose of the SOP is to “describe the general practices required for assessing, reviewing, and approving suppliers of GMP materials and/or services. a. Your firm failed to qualify the suppliers of the following HPLC Columns used in your analytical testing of GMP drug product: i. HPLC column [redacted] used in [redacted], Assay and Related Substances for [redacted] by HPLC, Protocol [redacted]. Your firm used this method to determine [redacted] HCI assay and related substances in [redacted] stability timepoint. ii, HPLC Column [redacted], Column # 008MA-04723M used in Method [redacted] -HPLC [redacted] Aggregate Quantification [redacted]. Your firm used this method to quantify the percentage of higher and lower molecular weight species in| [redacted] Drug Substance (DS) and Drug Product (DP). iii, HPLC Column [redacted], Column # 008MA-10557K used in Protocol, [redacted] BRD Stability Testing [redacted] Active Drug Product-| [redacted]. Your firm used this method to perform GMP lot release (time [redacted] testing of| [redacted] active drug product (DP) pre-filled syringes and place into stability chambers at specified conditions for testing at™,and| [redacted]. per proposal # 2423., Your firm used this method to [redacted] drug substance (OS) and drug product (DP) for expiration extension. b. Your firm also failed to qualify suppliers of [redacted] used for long or short term storage of your HPLC Columns referenced in Observation la. c. Your firm’s SOP-1008, Supplier Approval Program, v2.0 fails to define supplier audit frequency relative to supplier risk level. 3. Your SOP-1006, Out of Specification, v2.0. fails to govern retesting performed during out of specification (OOS) Phase 2 investigations. Method [redacted] _—-Assay and Related Substances for [redacted] by HPLC, Protocol [redacted] failed system suitability and was retested four times.",
-      "deficiency_ko": "SOP-1005.00 「일탈 및 CAPA 처리」는 고성능 액체크로마토그래피에서 발생한 시스템 적합성 불합격을 어떻게 해결할지에 대한 명확성이 필요했다.",
-      "detail_ko": "CAPA나 일탈이 시작되지 않았다. 2. SOP-1008 「공급업체 승인 프로그램」 2.0판은 이 SOP의 목적이 \"GMP 물질 또는 서비스 공급업체를 평가·검토·승인하는 데 필요한 일반 관행을 설명\"하는 것이라고 일부 정한다. a. 회사는 GMP 의약품의 분석 시험에 쓰는 다음 고성능 액체크로마토그래피 컬럼의 공급업체를 적격성평가하지 않았다: i. [가림]에 사용한 고성능 액체크로마토그래피 컬럼 [가림]. 이는 [가림] 안정성 시점의 [가림] HCl 함량과 유연물질을 [가림] 프로토콜의 고성능 액체크로마토그래피로 측정하는 방법이다. ii. 방법 [가림] 고성능 액체크로마토그래피 [가림] 응집체 정량에 사용한 컬럼 [가림](컬럼 번호 008MA-04723M). 이 방법은 [가림] 원료의약품(DS)과 완제의약품(DP)의 고분자량·저분자량 종의 비율을 정량하는 데 쓰였다. iii. [가림] BRD 안정성 시험 [가림] 활성 완제의약품 프로토콜에 사용한 컬럼 [가림](컬럼 번호 008MA-10557K). 이 방법은 [가림] 활성 완제의약품(DP) 사전충전 주사기의 GMP 로트 출하(시점 [가림]) 시험을 수행하고 이를 지정 조건의 안정성 챔버에 넣어 시험하는 데 쓰였으며, 제안서 번호 2423에 따라 [가림] 원료의약품(DS)과 완제의약품(DP)의 유효기간 연장에도 쓰였다. b. 회사는 관찰 1a에 언급한 고성능 액체크로마토그래피 컬럼의 장기 또는 단기 보관에 쓰는 [가림]의 공급업체도 적격성평가하지 않았다. c. 회사의 SOP-1008 「공급업체 승인 프로그램」 2.0판은 공급업체 위험 수준에 따른 공급업체 감사 주기를 정하지 않았다. 3. 회사의 SOP-1006 「기준일탈」 2.0판은 기준일탈(OOS) 2단계 조사 중 수행하는 재시험을 관리하지 않는다. 방법 [가림] — [가림]의 함량 및 유연물질 고성능 액체크로마토그래피 프로토콜 [가림]은 시스템 적합성에 불합격해 4회 재시험됐다."
+      "detail_ko": "구체적으로, 1. SOP-1005 「일탈 및 CAPA 처리」 2.0판의 7.4.1항은 \"CAPA는 일탈, 기준일탈(OOS), 규제 실사, 내부 감사, 고객 감사에 대응해 또는 품질관리자(QM)의 재량으로 생성될 수 있다\"고 정한다. 회사는 2019-02의 이전 실사에서 FDA Form 483에 적힌 관찰 4건과 구두 관찰 2건에 대한 답변으로 시정조치를 당국에 제출했다. 그러나 회사는 시정조치를 SOP-1005에 따라 관리하지 않았다. 따라서 적절한 근본 원인과 시정조치의 효과를 확인할 수 없었다. 다음 이전 실사 관찰사항에 대해 시정 및 예방조치(CAPA)가 미흡하게 이루어졌거나 시작되지 않았다.\n이전 관찰 1: 컴퓨터화 또는 그 밖의 자동화 처리로 백업 데이터가 제거되는 경우 프로그램의 문서 기록과 적절한 밸리데이션 데이터가 유지되지 않았다. a. 고성능 액체크로마토그래피 함량시험의 안정성 분석 수행에 쓴 소프트웨어 [가림]은 밸리데이션되지 않았다. CAPA 006이 2019-05-13에 시작됐으나 미흡했다. b. 환경·안정성 챔버 [가림](설비 ID 3046-1, 온도 [가림])은 밸리데이션과 온도 분포 확인(mapping)이 되지 않았다. CAPA나 일탈이 시작되지 않았다.\n이전 관찰 2: 시험실 관리에 의약품이 확인, 함량, 품질, 순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함돼 있지 않다. a. 회사에는 기준일탈(OOS) 결과를 조사하기 위한 공식적으로 수립된 절차가 없었다. CAPA나 일탈이 시작되지 않았다.\n이전 관찰 3: 마스터 생산·관리 기록이나 그 밖의 기록의 변경이 승인된 인원에 의해서만 이루어지도록 컴퓨터 또는 관련 시스템에 적절한 관리가 이루어지지 않았다. 구체적으로, b. 분석자는 고성능 액체크로마토그래피 분석 결과가 저장되는 [가림] 소프트웨어 경로에서 실행된 시퀀스와 결과를 삭제할 수 있었다. CAPA 006이 2019-05-13에 시작됐으나 미흡했다.\n이전 관찰 4: 의약품 관련 서면·구두 민원 처리 절차가 작성되거나 이행되지 않았다. a. 회사에는 품질부서가 검토·승인한 공식 민원 처리 절차가 없었다. CAPA가 시작되지 않았다.\n이전 구두 관찰 1: 고성능 액체크로마토그래피 함량시험에 쓰는 USP 표준품을 보관한 냉장고 [가림]. 이 냉장고는 적격성평가와 온도 분포 확인(mapping)이 되지 않았다. CAPA나 일탈이 시작되지 않았다.\n이전 구두 관찰 2: SOP-1005.00 「일탈 및 CAPA 처리」는 고성능 액체크로마토그래피에서 발생한 시스템 적합성 불합격을 어떻게 해결할지에 대한 명확성이 필요했다. CAPA나 일탈이 시작되지 않았다. 2. SOP-1008 「공급업체 승인 프로그램」 2.0판은 이 SOP의 목적이 \"GMP 물질 또는 서비스 공급업체를 평가·검토·승인하는 데 필요한 일반 관행을 설명\"하는 것이라고 일부 정한다. a. 회사는 GMP 의약품의 분석 시험에 쓰는 다음 고성능 액체크로마토그래피 컬럼의 공급업체를 적격성평가하지 않았다: i. [가림]에 사용한 고성능 액체크로마토그래피 컬럼 [가림]. 이는 [가림] 안정성 시점의 [가림] HCl 함량과 유연물질을 [가림] 프로토콜의 고성능 액체크로마토그래피로 측정하는 방법이다. ii. 방법 [가림] 고성능 액체크로마토그래피 [가림] 응집체 정량에 사용한 컬럼 [가림](컬럼 번호 008MA-04723M). 이 방법은 [가림] 원료의약품(DS)과 완제의약품(DP)의 고분자량·저분자량 종의 비율을 정량하는 데 쓰였다. iii. [가림] BRD 안정성 시험 [가림] 활성 완제의약품 프로토콜에 사용한 컬럼 [가림](컬럼 번호 008MA-10557K). 이 방법은 [가림] 활성 완제의약품(DP) 사전충전 주사기의 GMP 로트 출하(시점 [가림]) 시험을 수행하고 이를 지정 조건의 안정성 챔버에 넣어 시험하는 데 쓰였으며, 제안서 번호 2423에 따라 [가림] 원료의약품(DS)과 완제의약품(DP)의 유효기간 연장에도 쓰였다. b. 회사는 관찰 1a에 언급한 고성능 액체크로마토그래피 컬럼의 장기 또는 단기 보관에 쓰는 [가림]의 공급업체도 적격성평가하지 않았다. c. 회사의 SOP-1008 「공급업체 승인 프로그램」 2.0판은 공급업체 위험 수준에 따른 공급업체 감사 주기를 정하지 않았다. 3. 회사의 SOP-1006 「기준일탈」 2.0판은 기준일탈(OOS) 2단계 조사 중 수행하는 재시험을 관리하지 않는다. 방법 [가림] — [가림]의 함량 및 유연물질 고성능 액체크로마토그래피 프로토콜 [가림]은 시스템 적합성에 불합격해 4회 재시험됐다."
      },
      {
       "number": "2",
@@ -11189,19 +11303,19 @@
       "citation": "21 CFR 211.22"
      },
      {
-      "observation": "분석자가 고성능 액체크로마토그래피 분석 결과가 저장되는 소프트웨어 경로에서 실행된 시퀀스와 결과를 삭제할 수 있었다. 이 시스템 관련 시정 및 예방조치(CAPA)는 미흡했다 (관찰 4).",
+      "observation": "이전 실사에서는 분석자가 고성능 액체크로마토그래피 분석 결과가 저장되는 소프트웨어 경로에서 실행된 시퀀스와 결과를 삭제할 수 있다고 지적됐다. 이에 대한 시정 및 예방조치(CAPA)는 미흡했다 (관찰 1).",
       "citation": "21 CFR 211.68"
      },
      {
-      "observation": "회사에는 기준일탈(OOS) 결과를 조사하는 공식 절차가 없었고 시정 및 예방조치(CAPA)나 일탈도 시작되지 않았다 (관찰 3).",
+      "observation": "이전 실사에서는 기준일탈(OOS) 결과를 조사하는 공식 절차가 없다고 지적됐다. 이에 대한 시정 및 예방조치(CAPA)나 일탈은 시작되지 않았다 (관찰 1).",
       "citation": "21 CFR 211.160"
      },
      {
-      "observation": "고성능 액체크로마토그래피 컬럼 공급업체와 컬럼 보관용 [가림] 공급업체가 적격성평가를 받지 않았다. 공급업체 승인 SOP-1008은 공급업체 위험 수준에 따른 감사 주기를 정하지 않았다 (관찰 7).",
+      "observation": "고성능 액체크로마토그래피 컬럼 공급업체와 컬럼 보관용 [가림] 공급업체가 적격성평가를 받지 않았다. 공급업체 승인 SOP-1008은 공급업체 위험 수준에 따른 감사 주기를 정하지 않았다 (관찰 1).",
       "citation": "21 CFR 211.84"
      }
     ],
-    "inspectional_significance": "이번 483은 2019-02 이전 실사의 Form 483 관찰 4건과 구두 관찰 2건에 대한 시정조치 이행을 다룬다 (관찰 1). 이전 실사 관찰사항 중 소프트웨어 밸리데이션, 기준일탈(OOS) 조사 절차, 데이터 삭제 관리, 민원 처리 절차에 대한 CAPA가 미흡하거나 시작되지 않았다고 적혀 있다 (관찰 2~5).",
+    "inspectional_significance": "이번 483은 2019-02 이전 실사의 Form 483 관찰 4건과 구두 관찰 2건에 대한 시정조치 이행을 다룬다 (관찰 1). 이전 실사 관찰사항 중 소프트웨어 밸리데이션, 기준일탈(OOS) 조사 절차, 데이터 삭제 관리, 민원 처리 절차에 대한 CAPA가 미흡하거나 시작되지 않았다고 적혀 있다 (관찰 1).",
     "required_remediation": {
      "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
      "items": []
@@ -11224,7 +11338,7 @@
    "en": {
     "title_issue": "2019 inspection CAPAs not governed",
     "summary": "FDA issued a Form 483 with 2 observations to Neva Analytics, LLC, a contract testing laboratory in Colorado, citing failure to govern corrective actions for its February 2019 inspection findings under its own procedure.",
-    "implication": "The firm submitted corrective actions for the 2019 Form 483 and verbal observations but did not govern them under SOP-1005, so root causes and effectiveness could not be determined (Observation 1). CAPA 006 for unvalidated stability analysis software was initiated on 2019-05-13 but was inadequate (Observation 1). Analysts were able to delete executed sequences and results (Observation 1). Suppliers of HPLC columns used in testing were not qualified (Observation 1). SOP-1006 did not govern retesting during OOS Phase 2 investigations, and a method that failed system suitability was retested four times (Observation 1).",
+    "implication": "The firm submitted corrective actions for the 2019 Form 483 and verbal observations but did not govern them under SOP-1005, so root causes and effectiveness could not be determined (Observation 1). The previous inspection had cited unvalidated stability analysis software and analysts' ability to delete executed sequences and results; CAPA 006, initiated on 2019-05-13 for these, was inadequate (Observation 1). Suppliers of HPLC columns used in testing were not qualified (Observation 1). SOP-1006 did not govern retesting during OOS Phase 2 investigations, and a method that failed system suitability was retested four times (Observation 1).",
     "key_facts": [
      "Observation 1: quality control unit procedures not followed; corrective actions for 2019 inspection findings not governed under the CAPA procedure",
      "Observation 2: no second-person verification in raw data reporting sections"
@@ -11241,7 +11355,7 @@
     "counts": [
      {
       "sev": "observation",
-      "n": 8
+      "n": 2
      }
     ],
     "items": [
@@ -11250,42 +11364,6 @@
       "sev": "observation",
       "orig": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed.",
       "text": "품질관리 부서에 적용되는 책임과 절차가 문서화돼 있지 않고 충분히 이행되지 않았다."
-     },
-     {
-      "no": "1",
-      "sev": "observation",
-      "orig": "A written record of the program along with appropriate validation data has not been maintained in situations where backup data is eliminated by computerization or other automated processes.",
-      "text": "컴퓨터화 또는 그 밖의 자동화 처리로 백업 데이터가 제거되는 경우 프로그램의 문서 기록과 적절한 밸리데이션 데이터가 유지되지 않았다."
-     },
-     {
-      "no": "2",
-      "sev": "observation",
-      "orig": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that drug products conform to appropriate standards of identity, strength, quality and purity.",
-      "text": "시험실 관리에 의약품이 확인, 함량, 품질, 순도의 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 시험 절차의 수립이 포함돼 있지 않다."
-     },
-     {
-      "no": "3",
-      "sev": "observation",
-      "orig": "Appropriate controls are not exercised over computers or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
-      "text": "마스터 생산·관리 기록이나 그 밖의 기록의 변경이 승인된 인원에 의해서만 이루어지도록 컴퓨터 또는 관련 시스템에 적절한 관리가 이루어지지 않았다."
-     },
-     {
-      "no": "4",
-      "sev": "observation",
-      "orig": "Procedures describing the handling of written and oral complaints related to drug products are not written or followed.",
-      "text": "의약품 관련 서면·구두 민원 처리 절차가 작성되거나 이행되지 않았다."
-     },
-     {
-      "no": "1",
-      "sev": "observation",
-      "orig": "Refrigerator _ ()(4) stored USP References used to execute HPLC assays.",
-      "text": "고성능 액체크로마토그래피 함량시험에 쓰는 USP 표준품을 보관한 냉장고 [가림]."
-     },
-     {
-      "no": "2",
-      "sev": "observation",
-      "orig": "Standard Operating Procedure, SOP-1005.00, “Handling Deviations & CAPA” needed clarity on how System Suitability failures occurring in the HPLC are to be resolved.",
-      "text": "SOP-1005.00 「일탈 및 CAPA 처리」는 고성능 액체크로마토그래피에서 발생한 시스템 적합성 불합격을 어떻게 해결할지에 대한 명확성이 필요했다."
      },
      {
       "no": "2",
@@ -13586,8 +13664,8 @@
    "signal_label": "Med",
    "type_tag": "Recall",
    "headline_target": "Clef des Champs Inc.",
-   "title_issue": "오염 회수",
-   "summary": "Clef des Champs Inc.의 여러 천연건강제품이 오염으로 회수됐다.",
+   "title_issue": "미생물 기준 초과 우려 회수",
+   "summary": "Clef des Champs Inc.의 여러 천연건강제품이 총 호기성 미생물수 또는 총 진균수가 기준을 벗어날 우려로 회수됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -13618,7 +13696,7 @@
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 오염",
+    "사유: 오염 — 총 진균수(TYMC)·총 호기성 미생물수(TAMC)가 기준을 벗어날 수 있음",
     "제품·범위: 여러 천연건강제품(Withania somnifera 500 mg 캡슐 포함)",
     "등급: Type II"
    ],
@@ -13642,18 +13720,18 @@
      "official": "pending"
     }
    },
-   "hook_line": "천연건강제품 여러 품목, 오염으로 Type II 회수",
+   "hook_line": "천연건강제품 여러 품목, 미생물 기준 초과 우려로 Type II 회수",
    "en": {
-    "title_issue": "Recall for contamination",
-    "summary": "Various natural health products from Clef des Champs Inc. were recalled for contamination.",
+    "title_issue": "Recall for possible microbial OOS",
+    "summary": "Various natural health products from Clef des Champs Inc. were recalled because microbial counts (TYMC and/or TAMC) may be out of specification.",
     "implication": "",
     "key_facts": [
-     "Reason: contamination",
+     "Reason: contamination — TYMC and/or TAMC may be out of specification",
      "Product and scope: various natural health products, including Withania somnifera 500 mg capsules",
      "Class: Type II"
     ],
     "checks": [],
-    "hook_line": "Various natural health products recalled for contamination, Type II"
+    "hook_line": "Various natural health products recalled as microbial counts may be out of specification, Type II"
    },
    "card_weight": "standard"
   },

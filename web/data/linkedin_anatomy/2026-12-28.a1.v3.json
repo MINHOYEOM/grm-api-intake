@@ -1,0 +1,325 @@
+{
+  "schema": "grm-anatomy-slots/v3",
+  "pub": "2026-12-28",
+  "rank": 1,
+  "card_id": "137530cbc9e1",
+  "firm_alias": "S.S.S. Company - International",
+  "name_firm": true,
+  "status": "weekly",
+  "selection": "ANATOMY_CARDS.md 규칙(신호 등급 → 날짜를 뺀 구체 수치 수 → 지적 건수): 137530cbc9e1 (3, 0, 6) > 점수 순위 2위 없음 > 점수 순위 3위 없음",
+  "cover": {
+    "chip": "FDA 경고서한 · 원자재 관리",
+    "headline": [
+      "에탄올 로트를 받은 근거는",
+      "불순물 분석 없는 성적서"
+    ],
+    "sub": "S.S.S. Company - International · 21 CFR 211.84(a)·211.192·211.22",
+    "quote": {
+      "en": "You accepted this lot of ethyl alcohol using a supplier COA that lacked any analysis for impurities.",
+      "ko": "회사는 불순물 분석이 전혀 없는 공급업체 시험성적서로 이 에틸알코올 로트를 인수했다."
+    },
+    "line": "FDA: 메탄올 오염 에틸알코올이 치명적 중독을 냈다",
+    "line_evidence": [
+      "메탄올에 오염된 에틸알코올의 사용은 전 세계에서 사람의 치명적인 중독 사고를 여러 차례 일으켰다"
+    ]
+  },
+  "s02": {
+    "heading": "FDA가 지적한 네 가지, 조항별로",
+    "rows": [
+      {
+        "cite": "21 CFR 211.84(a)",
+        "text": "에틸알코올의 메탄올 등 불순물 한도를 확인 안 함",
+        "evidence": [
+          "그러나 회사는 이 에틸알코올이 메탄올을 포함한 유기 불순물의 적절한 정량 한도에 부합하는지 확인하지 않았다",
+          "회사는 불순물 분석이 전혀 없는 공급업체 시험성적서로 이 에틸알코올 로트를 인수했다"
+        ],
+        "sim_query": "에틸알코올 메탄올 불순물 시험성적서",
+        "sim_short": "에탄올 불순물 시험",
+        "sim_situation": "메탄올|에탄올|에틸알코올|ethyl alcohol|methanol"
+      },
+      {
+        "cite": "21 CFR 211.84(a)",
+        "text": "글리세린을 DEG·EG 확인시험 없이 사용",
+        "evidence": [
+          "출고·제조 사용 전에 디에틸렌글리콜 [가림] 에틸렌글리콜(EG)에 대한 특정 확인시험을 하지 않았다",
+          "회사는 DEG/EG에 대한 적절한 시험 없이 이 결과를 공급업체 시험성적서에 의존했다"
+        ],
+        "sim_query": "글리세린 디에틸렌글리콜 시험성적서 의존",
+        "sim_short": "글리세린 DEG 시험",
+        "sim_situation": "글리세린|디에틸렌글리콜|DEG|glycerin"
+      },
+      {
+        "cite": "21 CFR 211.192",
+        "text": "용수의 Ralstonia 반복 검출, 원인 조사 안 함",
+        "evidence": [
+          "2024년 7월부터 2026년 5월까지 회사는 용수 시스템에서 그람음성 바이오필름 형성 균인 Ralstonia pickettii가 반복해서 검출된 것을 확인했다",
+          "회사는 미생물 데이터를 적절히 추이 분석하지 않았고, 반복되는 오염의 근본 원인을 조사하지 않았으며"
+        ],
+        "sim_query": "용수 시스템 미생물 반복 검출 근본 원인",
+        "sim_short": "용수 균 반복 검출",
+        "sim_situation": "Ralstonia|용수|water system|바이오필름"
+      },
+      {
+        "cite": "21 CFR 211.22",
+        "text": "품질부서가 제조 작업을 통제하지 못함",
+        "evidence": [
+          "품질부서는 일반의약품 제조 작업을 적절히 통제하지 못했고 적절한 절차가 갖춰지도록 보증하지 못했다"
+        ],
+        "sim_query": "품질부서 책임 공정 밸리데이션 안정성 프로그램",
+        "sim_short": "품질부서 책임",
+        "sim_situation": "품질부서|quality unit|안정성 프로그램"
+      }
+    ]
+  },
+  "s03": {
+    "heading": "회신을 FDA는 이렇게 평가했다",
+    "sub": "7월 회신에 대한 FDA 평가",
+    "pairs": [
+      {
+        "response": "외부 시험실 시험·자체 확인시험 약속",
+        "why": "결함의 범위와 안전성 위험, 유통된 제품의 영향을 다루지 않았다",
+        "evidence": [
+          "CGMP 결함의 범위와 영향, 의약품 품질과 안전성에 미치는 위험을 충분히 다루지 않았고",
+          "이미 유통한 제품이 받을 수 있는 영향도 충분히 다루지 않았다고 판단했다"
+        ]
+      },
+      {
+        "response": "조사 절차서 개정, 용수 관리 설명",
+        "why": "조사 실패의 전체 범위를 평가했음을 보이지 못했고, 시정조치도 없다",
+        "evidence": [
+          "기준일탈 조사 부실의 전체 범위와 영향을 평가했음을 보이지 못했고",
+          "되풀이되는 오염의 시정조치도 제시하지 않았다고 판단했다"
+        ]
+      },
+      {
+        "response": "밸리데이션·시험법 개별 시정 약속",
+        "why": "품질부서가 결함을 고칠 권한·자원·감독이 있음을 보이지 못했다",
+        "evidence": [
+          "품질부서에 CGMP 결함을 찾아 고칠 권한·자원·감독이 있음을 보이지 못했고",
+          "제안한 조치로 지속적인 준수가 보장된다는 근거도 충분히 내지 않았다고 판단했다"
+        ]
+      }
+    ]
+  },
+  "s04": {
+    "heading": "FDA가 요구한 네 가지",
+    "items": [
+      {
+        "ref": 0,
+        "title": "고위험 성분 시험",
+        "text": "보관시료로 DEG·EG를 시험하고 30일 안에 결과를 낸다."
+      },
+      {
+        "ref": 1,
+        "title": "공급업체 성적서",
+        "text": "성적서를 받으려면 밸리데이션으로 신뢰성을 입증한다."
+      },
+      {
+        "ref": 2,
+        "title": "무효 처리 소급 검토",
+        "text": "최근 3년 무효 처리한 시험 결과를 독립 검토한다."
+      },
+      {
+        "ref": 3,
+        "title": "품질부서·시험실",
+        "text": "품질부서·시험실·안정성 프로그램을 평가해 고친다."
+      }
+    ]
+  },
+  "s05": {
+    "heading": "이번 지적과 닮은 과거 사례",
+    "comment": "같은 조항은 다른 제조소 서한에도 인용됐다. 사례는 사이트 유사 사례 검색 결과다.",
+    "topic": "원자재/공급업체 관리",
+    "cfr_rows": [
+      [
+        "원료 시험·로트 승인",
+        "21 CFR 211.84(a)"
+      ],
+      [
+        "이상·불합격 조사",
+        "21 CFR 211.192"
+      ],
+      [
+        "품질부서 책임",
+        "21 CFR 211.22"
+      ]
+    ],
+    "map_header": "이번 서한이 인용한 조항",
+    "keywords": [
+      "supplier COA reliance",
+      "component testing",
+      "DEG EG"
+    ],
+    "term_ids": [
+      "certificate-of-analysis",
+      "supplier-qualification",
+      "high-risk-component-testing",
+      "quality-unit"
+    ]
+  },
+  "s06": {
+    "heading": "서한이 적지 않은 것",
+    "not_stated": [
+      {
+        "text": "서한은 문제의 글리세린·에틸알코올로 만든 제품명과 유통량을 적지 않았다.",
+        "basis": "위반 1 원문에 제품명은 (b)(4)로 가려져 있고 유통 수량은 없다"
+      },
+      {
+        "text": "서한은 안정성 불합격이 나온 시점의 수와 시험 항목을 밝히지 않았다.",
+        "basis": "위반 2 원문 ‘failed your specification for (b)(4) at (b)(4) separate time points’ 가 가려져 있다"
+      }
+    ],
+    "question": "우리 원료는 로트마다 무엇을 직접 시험하나요?"
+  },
+  "caption": {
+    "lead": "‘불순물 분석이 전혀 없는’ 시험성적서로 에틸알코올 로트를 받았습니다. FDA는 메탄올에 오염된 에틸알코올이 전 세계에서 치명적인 중독 사고를 여러 차례 일으켰다고 적었습니다. 미국 일반의약품 제조소 S.S.S. Company - International이 받은 경고서한입니다.",
+    "claims": "CGMP 지적은 세 가지입니다. 21 CFR 211.84(a)로는 에틸알코올의 메탄올 등 불순물 한도를 확인하지 않았고, 글리세린은 DEG·EG 확인시험 없이 공급업체 시험성적서에 의존했습니다. 211.192로는 안정성 시험 기준일탈의 근본 원인을 찾지 못했고, 2024년 7월부터 2026년 5월까지 용수 시스템에서 Ralstonia pickettii가 반복 검출됐는데도 근본 원인을 조사하지 않았습니다. 211.22로는 품질부서가 제조 작업을 적절히 통제하지 못했습니다.",
+    "contrast": "회사는 회신에서 외부 시험실에 DEG·EG·메탄올 시험을 맡기겠다고 했습니다. FDA는 세 위반의 회신이 모두 미흡하다고 봤습니다. 이미 유통한 제품이 받을 수 있는 영향도 충분히 다루지 않았다고 봤습니다. 기준일탈 조사 실패의 전체 범위를 평가했음을 보이지 못했고, 되풀이되는 오염의 시정조치도 제시하지 않았다고 봤습니다. 품질부서에 결함을 고칠 권한·자원·감독이 있음을 보이지 못했다고 봤습니다.",
+    "requests": "FDA는 보관시료의 DEG·EG 시험, 공급업체 시험성적서의 신뢰성 입증, 최근 3년 무효 처리한 시험 결과의 독립 검토, 품질부서·시험실·안정성 프로그램의 종합 평가를 요구했습니다. 회신 기한은 서한 수령 후 15영업일입니다.",
+    "similar": "우리 지적사항 DB에서 이번 지적과 닮은 과거 사례를 찾아봤습니다.",
+    "not_stated": "서한에 없는 것: 문제의 글리세린·에틸알코올로 만든 제품명과 유통량, 안정성 불합격 시점의 수(가림 처리)."
+  },
+  "en": {
+    "cover": {
+      "chip": "FDA warning letter · Component control",
+      "headline": [
+        "Ethyl alcohol accepted on a",
+        "COA with no impurity analysis"
+      ],
+      "sub": "S.S.S. Company - International · 21 CFR 211.84(a), 211.192, 211.22",
+      "quote": {
+        "text": "You accepted this lot of ethyl alcohol using a supplier COA that lacked any analysis for impurities."
+      },
+      "line": "FDA: methanol-tainted alcohol has caused lethal poisonings",
+      "line_evidence": [
+        "The use of ethyl alcohol contaminated with methanol has resulted in various lethal poisoning incidents in humans worldwide."
+      ]
+    },
+    "s02": {
+      "heading": "Four findings, by section",
+      "rows": [
+        {
+          "cite": "21 CFR 211.84(a)",
+          "text": "Ethyl alcohol never checked for methanol limits",
+          "evidence": [
+            "However, you did not determine if this ethyl alcohol met appropriate quantitative limits for organic impurities, including methanol.",
+            "You accepted this lot of ethyl alcohol using a supplier COA that lacked any analysis for impurities."
+          ],
+          "short": "Ethyl alcohol impurities"
+        },
+        {
+          "cite": "21 CFR 211.84(a)",
+          "text": "Glycerin used with no DEG/EG identity test",
+          "evidence": [
+            "without conducting specific identity testing for diethylene glycol (b)(4) ethylene glycol (EG) prior to release and use in manufacturing",
+            "Instead, you relied on the supplier’s COA for these results without appropriate testing for DEG/EG."
+          ],
+          "short": "Glycerin DEG/EG"
+        },
+        {
+          "cite": "21 CFR 211.192",
+          "text": "Recurring Ralstonia in water, no root cause search",
+          "evidence": [
+            "From July 2024 through May 2026, your firm identified numerous microbiological recoveries of Ralstonia pickettii, a Gram-negative, biofilm-forming organism, from your water system.",
+            "failed to adequately trend microbiological data, investigate the root cause of the recurring contamination"
+          ],
+          "short": "Water system Ralstonia"
+        },
+        {
+          "cite": "21 CFR 211.22",
+          "text": "Quality unit lacked control of operations",
+          "evidence": [
+            "Your quality unit (QU) lacked adequate control over your OTC drug product manufacturing operations and failed to ensure that you had adequate procedures."
+          ],
+          "short": "Quality unit duties"
+        }
+      ]
+    },
+    "s03": {
+      "heading": "How FDA judged the response",
+      "sub": "FDA's review of the July 13, 2026 reply",
+      "pairs": [
+        {
+          "response": "Third-party lab testing, in-house ID tests",
+          "why": "Scope, safety risk and products already distributed not addressed",
+          "evidence": [
+            "You failed to fully address the scope and impact of the identified CGMP deficiencies or the associated risks to drug product quality and safety, including the potential impact on products that have already been distributed."
+          ]
+        },
+        {
+          "response": "Updated OOS procedure, water controls",
+          "why": "No proof the full scope was assessed, and no fix for the recurring contamination",
+          "evidence": [
+            "You have not demonstrated that the full scope and impact of your OOS investigation failures have been assessed",
+            "you have not identified corrective actions to address the recurring contamination and prevent its recurrence"
+          ]
+        },
+        {
+          "response": "Fixes for validation and lab methods",
+          "why": "No proof the quality unit has the authority and resources to fix systemic gaps",
+          "evidence": [
+            "You have not demonstrated that your QU has the authority, resources, and oversight necessary to identify and remediate systemic CGMP deficiencies across your manufacturing and laboratory operations"
+          ]
+        }
+      ]
+    },
+    "s04": {
+      "heading": "What FDA asked for",
+      "items": [
+        {
+          "ref": 0,
+          "title": "High-risk components",
+          "text": "Test retained samples for DEG and EG and report within 30 days."
+        },
+        {
+          "ref": 1,
+          "title": "Supplier COAs",
+          "text": "Prove COA reliability through validation before relying on it."
+        },
+        {
+          "ref": 2,
+          "title": "Invalidated OOS review",
+          "text": "An independent review of invalidated results from the last 3 years."
+        },
+        {
+          "ref": 3,
+          "title": "Quality unit and lab",
+          "text": "Assess the quality unit, lab and stability program, then fix them."
+        }
+      ]
+    },
+    "s05": {
+      "heading": "Past cases like this one",
+      "comment": "The same sections appear in other manufacturers' letters. Cases come from the site's similar-case search.",
+      "topic_label": "Raw materials / supplier control",
+      "cfr_labels": [
+        "Component testing and release",
+        "Failure investigations",
+        "Quality unit duties"
+      ],
+      "map_header": "Sections this letter cites"
+    },
+    "s06": {
+      "heading": "What the letter does not say",
+      "not_stated": [
+        {
+          "text": "The letter does not name the products made with the glycerin and ethyl alcohol, or say how much shipped.",
+          "basis": "Violation 1 shows the product as (b)(4) and gives no distribution quantity"
+        },
+        {
+          "text": "It does not say how many stability time points failed, or which attribute.",
+          "basis": "Violation 2: ‘failed your specification for (b)(4) at (b)(4) separate time points’ is redacted"
+        }
+      ],
+      "question": "What do we test ourselves on every incoming lot?"
+    },
+    "caption": {
+      "lead": "The COA ‘lacked any analysis for impurities’, yet the lot was accepted. FDA noted that methanol-contaminated ethyl alcohol has caused lethal poisonings worldwide. The warning letter went to S.S.S. Company - International, a U.S. OTC drug manufacturer.",
+      "claims": "FDA cited three CGMP findings. Under 21 CFR 211.84(a), the firm did not check ethyl alcohol against impurity limits for methanol, and it used glycerin with no DEG/EG identity testing, relying on supplier COAs. Under 211.192, it found no supported root cause for stability OOS results and did not investigate recurring Ralstonia pickettii in its water system from July 2024 through May 2026. Under 211.22, the quality unit lacked adequate control over manufacturing operations.",
+      "contrast": "In its July 13, 2026 reply, the firm committed to third-party DEG/EG and methanol testing. FDA called the replies to all three findings inadequate. It said the firm did not address products already distributed. It said the firm had not shown the full scope of its OOS investigation failures or fixed the recurring contamination. It said the firm had not shown its quality unit has the authority and resources to fix systemic gaps.",
+      "requests": "FDA asked for DEG and EG testing of retained samples, proof that supplier COAs are reliable, an independent review of invalidated OOS results from the last 3 years, and a full assessment of the quality unit, lab and stability program. The reply is due within 15 business days of receipt.",
+      "similar": "We looked for similar past findings in the GRM findings database.",
+      "not_stated": "Not in the letter: the products made with the glycerin and ethyl alcohol, and how many stability time points failed (redacted)."
+    }
+  }
+}

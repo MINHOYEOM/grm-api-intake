@@ -227,7 +227,7 @@
       statsEl.appendChild(buildStat((Math.round((finds / docs) * 10) / 10).toFixed(1), _t("문서당 지적")));
     }
     var period = dateSpan(totals.first_seen || "?", totals.last_seen || "?");
-    statsEl.appendChild(buildStat(period, _t("기간")));
+    statsEl.appendChild(buildStat(period, _t("공개 기간")));
     statsEl.appendChild(buildStat(fmtNum(totals.public_findings), _t("국문 열람 가능")));
   }
 
@@ -238,6 +238,7 @@
   // 종전 링크 동작을 그대로 유지한다(조용한 하위호환 — 프로파일 본기능 무장애).
   var activeCat = null;
   var LAST_DOCS = [];
+  var LAST_HC = {};   // [229] 캐나다 실사 보고서의 시설 이름·도시 {raw_signal_id: {name, city, state}}
   // [P1.5-3] 실사 응답은 프로파일 렌더 **뒤에** 별도 RPC 로 도착한다(063).
   // 도착 전에는 문서만 그리고, 도착하면 같은 목록을 다시 그린다. null = 아직
   // 모름(또는 실패) — 0건과 구분해야 "확인된 기록 없음" 문장을 언제 쓸지 갈린다.
@@ -934,7 +935,8 @@
     t.appendChild(el("span", "fp-tl-kind", doc.source === "FDA 483" ? "483" : _t("문서{s}", { n: 1 })));
     t.appendChild(document.createTextNode(docName(doc.source)));
     b.appendChild(t);
-    var s = evSiteLine({}, ctx.manySites, ctx.oneSite);
+    // [229] 캐나다 보고서는 시설번호가 없지만 원문에 도시가 있다 — 같은 날 여러 도시를 실사한 줄이 똑같아 보이지 않게 적는다.
+    var s = evSiteLine({ site: LAST_HC[doc.raw_signal_id] || null }, ctx.manySites, ctx.oneSite);
     if (s) b.appendChild(s);
     b.appendChild(evDocBox(doc, ""));
     row.appendChild(d);
@@ -1191,11 +1193,6 @@
       // ★영문은 직접 적는다 — 사전의 "적합" 은 FDA 등급 NAI 의 번역(No action)이라 식약처 결과에 쓰면 틀린다.
       if (g.no_findings === true) b.appendChild(el("p", "fh-kr-r", _t("지적 없음")));
       else if (g.passed === true) b.appendChild(el("p", "fh-kr-r", _isEn ? "Compliant" : _t("적합")));
-      if (g.pdf) {
-        var gp = el("p", "fh-kr-r");
-        gp.appendChild(extLink(g.pdf, _t("PDF 원문")));
-        b.appendChild(gp);
-      }
       // 지적이 여럿인 실사는 첫 지적 한 가지만 두 줄로 보이고 건수를 붙인다 — 이어 붙이면 문장이 끊긴 채 넘친다.
       // 나머지 지적은 펼친 칸의 문서 상자(지적 펼치기)에 그대로 있다.
       var gall = mfdsText(g);
@@ -1203,6 +1200,13 @@
       var gdoc = ctx.docById[g.ref || ""];
       var gn = Number((gdoc && gdoc.public_obs_cnt) || 0)
         || String(gall).split(/\n+/).filter(function (x) { return x.trim(); }).length;
+      // 결과서에 적힌 건수와 저장된 지적 수가 다르면 건수는 비워 두되, 공개된 지적이 있다는 것까지 비우지는 않는다.
+      if (!gt && g.no_findings !== true && g.passed !== true && (gdoc || g.doc || {}).obs_cnt === null) b.appendChild(el("p", "fh-kr-r", _t("지적 있음")));
+      if (g.pdf) {
+        var gp = el("p", "fh-kr-r");
+        gp.appendChild(extLink(g.pdf, _t("PDF 원문")));
+        b.appendChild(gp);
+      }
       if (gt) b.appendChild(el("p", "fh-kr-r c2", gt));
       if (gt && gn > 1 && !(gdoc && gdoc.obs_cnt === null)) b.appendChild(el("p", "fh-kr-r", _t("지적 {n}건", { n: gn })));
     }
@@ -1434,7 +1438,8 @@
       var x = s.site || {};
       return { key: s.fei, n: s.n, last: s.last,
         name: [x.city, x.state, x.country].filter(Boolean).join(", ") || ("FEI " + s.fei),
-        sub: s.names.join(" / ") + (s.names.length ? " · " : "") + "FEI " + s.fei };
+        // 도시를 모르면 이름 자리에 이미 번호가 있다 — 번호를 두 번 적지 않는다.
+        sub: [s.names.join(" / "), x.city || x.state || x.country ? "FEI " + s.fei : ""].filter(Boolean).join(" · ") };
     });
     var unk = st.unknown ? { key: "?", name: _t("제조소 확인 안 됨"), sub: "", n: st.unknown } : null;
     var all = { key: "", name: siteSel ? _t("전체 제조소 보기") : _t("전체"), sub: "", n: h.items.length };
@@ -1684,6 +1689,7 @@
     renderYears(data.by_year || []);
     renderFilter();
     renderTimeline();
+    loadHcSites();
   }
 
   function rpcEndpoint(name) {
@@ -1949,6 +1955,23 @@
       return r.json();
     }).then(function (d) {
       if (d && Array.isArray(d.records) && d.records.length) { LAST_SITE = d; renderTimeline(); }
+    }).catch(function () { /* 종전 화면 */ });
+  }
+
+  // [229] firm_hc_sites — 캐나다 보고서가 있는 화면만 묻는다. 실패(미적용 404 포함)하면 종전 화면 그대로.
+  function loadHcSites() {
+    var refs = LAST_DOCS.filter(function (d) { return d && d.source === "Health Canada Inspection" && d.raw_signal_id; })
+      .map(function (d) { return d.raw_signal_id; });
+    if (!refs.length) return Promise.resolve();
+    return _fetchT(rpcEndpoint("firm_hc_sites"), {
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_refs: refs.slice(0, 200) }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error("firm_hc_sites " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (d && typeof d === "object" && !Array.isArray(d) && Object.keys(d).length) { LAST_HC = d; renderTimeline(); }
     }).catch(function () { /* 종전 화면 */ });
   }
 

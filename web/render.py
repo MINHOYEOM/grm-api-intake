@@ -3575,6 +3575,20 @@ def _glossary_source_for_lang(source: str, lang: str) -> "tuple[str, bool]":
     return text, bool(_HANGUL_RE.search(text))
 
 
+_ICH_SOURCE_RE = re.compile(r"(?<![A-Za-z])ICH(?![A-Za-z])")
+
+
+def _glossary_source_credit(source: str, lang: str) -> str:
+    """출처에 ICH 문서가 든 용어의 저작권 표시. 없으면 빈 문자열.
+
+    ICH 는 저작권을 표시하면 이용·번역을 허락하고, 번역했으면 그 사실을 밝히라고 한다
+    (https://ich.org/legal-mentions/). 출처 값은 문서 이름이라 건드리지 않고 따로 넘긴다.
+    """
+    if not _ICH_SOURCE_RE.search(source):
+        return ""
+    return "© ICH · 국문은 GRM 번역" if lang == DEFAULT_LANG else "© ICH"
+
+
 def build_glossary_view(
     terms: list[dict[str, Any]],
     reg_ref_catalogs: dict[str, list[dict[str, Any]]] | None = None,
@@ -3711,6 +3725,7 @@ def build_glossary_view(
             "easy_ko": t["easy_ko"],
             "definition_source": definition_source,
             "source_has_ko_original": source_has_ko_original,
+            "source_credit": _glossary_source_credit(t["definition_source"], lang),
             # v2: 출처 공식 링크(있으면 출처 표기를 새 탭 링크로 — 값 무변형·안전 URL 만).
             "source_url": _safe_url(t.get("source_url") or ""),
             "related": related,

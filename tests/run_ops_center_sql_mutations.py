@@ -286,7 +286,7 @@ MUTATIONS_ALARM = [
     ("closed issues stay in the band", M225, "     where al.issue_state = 'open'\n", ""),
     ("since moves with the lane", M225, "case when t.lane = 'inbox' then t.updated_at else al.created_at end", "t.updated_at"),
     ("stops repeated in todos", M225, " and not exists (select 1 from unnest(a.labels) l where l like 'stop:%')", ""),
-    ("done tasks in todos", M225, "select * from a where lane <> 'done' and", "select * from a where true and"),
+    ("done tasks in todos", M225, "from a where lane <> 'done' and", "from a where true and"),
     ("todos oldest first", M225, "order by d.rank, d.created_at", "order by d.created_at"),
     ("site stale after 48h", M225, "(1, 'site', interval '36 hours')", "(1, 'site', interval '48 hours')"),
     ("mail stale daily", M225, "(4, 'mail', interval '9 days')", "(4, 'mail', interval '36 hours')"),

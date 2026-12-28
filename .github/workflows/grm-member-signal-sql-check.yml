@@ -2,6 +2,7 @@ name: member signal list SQL check
 on:
   pull_request:
     paths:
+      - 'web/migrations/221_member_items.sql'
       - 'web/migrations/222_mfds_permit_store.sql'
       - 'web/migrations/224_member_signal_list.sql'
       - 'web/migrations/rollback/224_member_signal_list_down.sql'
@@ -15,7 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Run migrations 222 and 224 in an isolated PostgreSQL database
+      - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
         run: |
           sudo systemctl start postgresql
           sudo -u postgres createdb member_signal_test

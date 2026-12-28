@@ -1,6 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 222(허가 자료) 위에 224(회원 시그널 목록)를 얹고, 회원 둘로 결과·권한·되돌리기를 본다.
--- 221 회원 표는 아직 다른 PR 이라 이 시험에 쓰는 칸만 흉내 낸다. 업체·제품 이름은 재평가 공고 원문(공개) 또는 지어낸 것이다.
+-- 별도 빈 테스트 DB에서만 실행한다. 221(회원 표)·222(허가 자료) 위에 224(회원 시그널 목록)를 얹고, 회원 둘로 결과·권한·되돌리기를 본다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
@@ -12,13 +11,7 @@ create table auth.users (id uuid primary key);
 create or replace function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
 $$;
-create table public.member_item (
-  user_id uuid not null references auth.users(id) on delete cascade,
-  kind text not null check (kind in ('company', 'product', 'ingredient')),
-  item_key text not null,
-  label text not null default '',
-  primary key (user_id, kind, item_key));
-
+\ir ../../web/migrations/221_member_items.sql
 \ir ../../web/migrations/222_mfds_permit_store.sql
 \ir ../../web/migrations/224_member_signal_list.sql
 

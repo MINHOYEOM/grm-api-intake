@@ -584,6 +584,29 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertIn("사실대로 작성할 것", findings[0]["finding_text"])
 
+    def test_gmp_masked_summary_is_not_a_finding(self) -> None:
+        """요약이 '*****'·'- -' 뿐인 줄은 지적으로 내지 않고, 뒤 지적의 번호는 그대로 둔다."""
+        row = {"area": "품질관리", "severity": "기타",
+               "legal_basis": "의약품 등의 안전에 관한 규칙 [별표 1] 제7호"}
+        real = {**row, "summary": "시험기록서에 근거자료를 첨부할 것"}
+        part = {**row, "summary": "***** 의 세척 절차를 마련할 것"}
+
+        def build(rows: list[dict]) -> list[dict]:
+            fx = _load_input("gmp_inspection_periodic")
+            fx["raw"]["gmp_deficiencies"] = rows
+            return extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], fx["raw"]))
+
+        masked = [{**row, "summary": s} for s in ("*" * 30, "****** ****", "- - -")]
+        self.assertEqual(build(masked), [])
+        found = build([*masked, real, part])
+        self.assertEqual(len(found), 2)
+        self.assertIn("근거자료를 첨부할 것", found[0]["finding_text"])
+        self.assertIn("세척 절차를 마련할 것", found[1]["finding_text"])
+        plain = build([{**row, "summary": f"제조기록서 {n}권을 사실대로 작성할 것"} for n in (1, 2, 3)]
+                      + [real, part])
+        self.assertEqual([f["finding_id"] for f in found],
+                         [f["finding_id"] for f in plain[3:]])
+
     def test_gmp_table_labels_alone_are_not_content(self) -> None:
         """★표가 비면 **칸 이름만** 줄줄이 남는다 — 분야·중대도는 열거형 라벨이지 지적이 아니다.
 

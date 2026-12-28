@@ -1090,6 +1090,10 @@ def _from_mfds_gmp_table(
         # 같은 실질내용 기준을 적용한다 — 표에서 왔다는 사실이 내용을 보장하지 않는다.
         if _gmp_is_boilerplate(text):
             continue
+        # 식약처가 지적 문장을 '*****' 로 바꿔 배포한 줄. 근거 법령이 남아 있어 위 기준은
+        # 통과하지만 지적 내용이 없다. `ordinal` 은 표의 줄 순서라 걸러도 뒤 번호는 그대로다.
+        if not re.search(r"[0-9A-Za-z가-힣]", _gmp_summary_text(item)):
+            continue
         legal_basis = _compact(item.get("legal_basis") or item.get("basis") or item.get("law_ref"))
         refs = [legal_basis] if legal_basis else _extract_mfds_refs(text)
         out.append(gf.finding_from_raw_signal(

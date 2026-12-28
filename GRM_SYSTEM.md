@@ -803,7 +803,7 @@ grm-api-intake/
 │  ├─ migrations/129_ops_center_secretaries.sql # 운영 센터 비서실 방 + 비서 2명(티로·해밀턴)
 │  ├─ migrations/130_intake_exclusion_ledger.sql # 수집 제외 장부 표
 │  ├─ migrations/131_ops_alarm_tasks.sql # 경보 이슈 → 운영 센터 업무 배정(가산)
-│  ├─ migrations/222_ops_alarm_stops.sql # 멈춘 서비스와 할 일을 나눔 · 오래 남은 알림을 업무로 또 만들지 않음
+│  ├─ migrations/222_ops_alarm_stops.sql # 멈춘 서비스와 할 일을 나눔 · 오래 남은 알림을 업무로 또 만들지 않음 · 서비스마다 마지막 확인 시각(ops_alarm_check)
 │  ├─ migrations/132_fda_import_alert.sql # FDA 수입경보 스냅샷·등재 이력 표 3개
 │  ├─ migrations/133_fda_inspection_citations.sql # FDA 실사 지적 조항 표
 │  ├─ migrations/134_deficiency_examples.sql # PMDA·MHRA 지적 사례 표

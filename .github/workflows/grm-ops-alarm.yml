@@ -139,6 +139,10 @@ jobs:
     name: sync
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      actions: read      # 점검 작업이 마지막으로 끝난 때를 읽는다
+      contents: read
+      issues: write
     concurrency:
       group: grm-ops-alarm
       cancel-in-progress: false

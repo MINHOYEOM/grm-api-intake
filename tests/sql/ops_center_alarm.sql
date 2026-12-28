@@ -203,7 +203,7 @@ select pg_temp.assert_eq(
   'alarms,anomalies,decisions,decisions_more,flow,generated_at,publish_approval,summary,teams,tree,upcoming',
   'ops_home keys = old keys + alarms');
 select pg_temp.assert_eq(
-  (select string_agg(k, ',' order by k) from h, jsonb_object_keys(j->'alarms') k), 'items,neglect_days,neglected,open,stops,todo_count,todos',
+  (select string_agg(k, ',' order by k) from h, jsonb_object_keys(j->'alarms') k), 'checks,items,neglect_days,neglected,open,stops,todo_count,todos',
   'alarms shape');
 select pg_temp.assert_eq((select (j->'alarms'->>'neglect_days') from h), '3', 'neglect_days 3');
 -- 원래 본체 반환은 그대로(123 키 10개)
@@ -244,9 +244,38 @@ begin
   perform pg_temp.assert_eq((select string_agg(x->>'title', ',') from jsonb_array_elements(s->'todos') x), '할 일 옛것,할 일 새것', 'todos: no stops, no done, oldest first');
   perform pg_temp.assert_eq(s->>'todo_count', '2', 'todo_count');
   perform pg_temp.assert_eq(s->'todos'->0->>'days', '6', 'todo days');
+  -- 할 일 순서: 붙인 순서(rank)가 먼저, 없으면 맨 뒤, 같으면 오래된 것부터
+  perform public.ops_alarm_upsert(55, '할 일 새것', u || 55, 'open', array['reconciliation','rank:2'], 'infra', t0 + interval '5 days');
+  perform public.ops_alarm_upsert(57, '할 일 급한 것', u || 57, 'open', array['reconciliation','rank:1'], 'infra', t0 + interval '5 days');
+  perform pg_temp.assert_eq((select string_agg(x->>'title', ',') from jsonb_array_elements(private.ops_alarm_summary(t0 + interval '6 days')->'todos') x), '할 일 급한 것,할 일 새것,할 일 옛것', 'todos by impact');
+  -- 마지막 확인: 기록이 없으면 unknown, 정한 시간 안이면 ok, 멈춤이 먼저
+  perform pg_temp.assert_eq((select string_agg(x->>'area' || '=' || (x->>'state'), ',') from jsonb_array_elements(private.ops_alarm_summary(t0 + interval '6 days')->'checks') x),
+    'site=unknown,search=stopped,login=stopped,mail=unknown,intake=stopped', 'no record is unknown');
+  perform pg_temp.assert_eq(public.ops_alarm_checks(jsonb_build_array(
+    jsonb_build_object('area', 'site', 'checked_at', t0, 'url', u || 1), jsonb_build_object('area', 'mail', 'checked_at', t0, 'url', u || 1),
+    jsonb_build_object('area', 'login', 'checked_at', t0 + interval '1 day', 'url', u || 1)), t0)::text, '2', 'future check refused');
+  perform pg_temp.assert_eq((select string_agg(x->>'state', ',') from jsonb_array_elements(private.ops_alarm_summary(t0 + interval '35 hours')->'checks') x where x->>'area' in ('site', 'mail')), 'ok,ok', 'fresh');
+  perform pg_temp.assert_eq((select string_agg(x->>'state', ',') from jsonb_array_elements(private.ops_alarm_summary(t0 + interval '36 hours')->'checks') x where x->>'area' in ('site', 'mail')), 'unknown,ok', 'site goes stale at 36h, mail does not');
+  perform pg_temp.assert_eq((select x->>'state' from jsonb_array_elements(private.ops_alarm_summary(t0 + interval '9 days')->'checks') x where x->>'area' = 'mail'), 'unknown', 'mail goes stale at 9 days');
+  perform pg_temp.assert_eq(public.ops_alarm_checks(jsonb_build_array(jsonb_build_object('area', 'site', 'checked_at', t0 - interval '1 day', 'url', u || 1)), t0)::text, '0', 'never moves back');
   perform public.ops_alarm_upsert(51, '로그인', u || 51, 'closed', array['automation-failure'], 'dev', t0 + interval '7 days');
   perform pg_temp.assert_eq((select string_agg(x->>'area', ',') from jsonb_array_elements(private.ops_alarm_summary(now())->'stops') x), 'intake', 'closed issue leaves the band');
 end $$;
+
+do $$
+begin
+  begin
+    set local role authenticated;
+    perform public.ops_alarm_checks('[]'::jsonb);
+    raise exception 'member wrote a check';
+  exception when insufficient_privilege then null; end;
+  begin
+    set local role authenticated;
+    perform 1 from public.ops_alarm_check;
+    raise exception 'member read the check table';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
 
 -- 이미 생긴 중복 업무 정리: 옛 판이 만든 업무만 완료되고 원래 업무는 그대로다. 두 번 실행해도 같다.
 insert into public.ops_task (team_id, title, lane, reason, created_kind) select id, '방치 경보: 옛 판', 'inbox', 'fix', 'secretary' from public.ops_team where slug = 'situation-room';

@@ -301,6 +301,9 @@ class StopAreasTest(unittest.TestCase):
             report = self._report(**kw)
             self.assertEqual(report["stop_areas"], want, kw)
             self.assertEqual(report["overall"] == "fail", bool(kw), kw)
+            self.assertEqual(report["checked_areas"], ["site", "search", "login"], kw)   # 멈췄어도 확인은 했다
+        # 로그인 서버가 다르게 답하면 '확인함'에 넣지 않는다
+        self.assertEqual(self._report(post={LOGIN_TOKEN: FakeResponse(429, text="{}")})["checked_areas"], ["site", "search"])
 
 
 class GlossaryWelcomeProbeTest(unittest.TestCase):

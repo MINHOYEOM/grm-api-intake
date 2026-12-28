@@ -535,6 +535,12 @@ def stop_areas(checks: list[CheckResult]) -> list[str]:
     return [area for area, names in STOP_CHECKS.items() if any(n.startswith(names) for n in failed)]
 
 
+def checked_areas(checks: list[CheckResult]) -> list[str]:
+    """이번 실행에서 정말 확인한 영역. 로그인은 '확인하지 못함'(warn)이면 넣지 않는다."""
+    return [area for area, names in STOP_CHECKS.items()
+            if (mine := [c for c in checks if c.name.startswith(names)]) and not (area == "login" and any(c.status == "warn" for c in mine))]
+
+
 def _overall_status(checks: list[CheckResult]) -> str:
     if any(c.status == "fail" for c in checks):
         return "fail"
@@ -656,6 +662,7 @@ def run_probe(*, base_url: str, supabase_url: str, anon_key: str, today: dt.date
         "similar_probe_finding_id": similar_id,
         "overall": _overall_status(checks),
         "stop_areas": stop_areas(checks),
+        "checked_areas": checked_areas(checks),
         "checks": [c.to_dict() for c in checks],
     }
 

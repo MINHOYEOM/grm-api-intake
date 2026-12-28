@@ -102,18 +102,45 @@ class Signals(unittest.TestCase):
         self.assertEqual(sig["match"], {"seqs": sorted([a["item_seq"], b["item_seq"]])})
         self.assertEqual((sig["kind"], sig["kind_code"]), ("의약품동등성 재평가", "reevaluation"))
         self.assertEqual(sig["summary"], "")                       # 품목 상태를 summary 에 적지 않는다
-        self.assertNotIn("asks", sig)
+        self.assertEqual([a["id"] for a in sig["asks"]], ["track"])  # 코드 공고엔 target 질문 없음
 
     def test_stages_are_all_kept_with_plain_labels(self):
         it = BY_ID["2026-164"]["items"][0]
         sig = rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
-        self.assertEqual([s["due"] for s in sig["stages"]], ["2026-03-31", "2026-06-30", "2026-12-31"])  # 지난 단계도
+        self.assertEqual([s["due"] for s in sig["stages"]],
+                         ["2026-03-31", "2026-03-31", "2026-06-30", "2026-12-31"])  # 지난 단계도
         self.assertEqual([s["label"] for s in sig["stages"]],
-                         ["신청서·시험계획서", "결과보고서(생체외시험 대상)", "생물학적동등성시험 결과보고서"])
+                         ["신청서·생물학적동등성시험계획서", "결과보고서(시험을 이미 마친 업체)",
+                          "신청서·생체외시험 결과보고서", "생물학적동등성시험 결과보고서"])
         for s in sig["stages"]:
             self.assertNotIn("지난", s["label"])
             self.assertTrue(s["label_en"])
         self.assertNotIn("due", sig)
+
+    def test_track_is_never_picked_for_the_member(self):
+        # 공고는 품목별 시험 종류를 적지 않는다(본문·붙임 목록 모두). 한 기한을 고르지 않고 갈래마다 단계를 준다.
+        for nid in ("2026-164", "2026-527"):
+            n = BY_ID[nid]
+            it = n["items"][0]
+            sig = rv.signals_for(DOC, [_permit(it["item_seq"], it["item_name"], it["entp_name"])])[0]
+            self.assertEqual({s["track"] for s in sig["stages"]}, {"bioequivalence", "in_vitro", "done"})
+            ask = [a for a in sig["asks"] if a["id"] == "track"][0]
+            self.assertEqual(ask["need"], "품목별 시험 종류를 공고에서 확인할 수 없음")
+            self.assertEqual({o["track"] for o in ask["options"]}, {"bioequivalence", "in_vitro", "done"})
+            for o in ask["options"]:
+                self.assertNotIn("hit", o)                           # 대상 여부를 바꾸지 않는다
+            self.assertNotIn("due", sig)
+            # 갈래마다 기한이 다르다 = 하나를 고르면 틀린 남은 날이 나온다
+            by_track = {}
+            for s_ in sig["stages"]:
+                by_track.setdefault(s_["track"], []).append(s_["due"])
+            self.assertNotEqual(max(by_track["in_vitro"]), max(by_track["bioequivalence"]))
+        self.assertEqual([s["due"] for s in BY_ID["2026-164"]["stages"] if s["track"] == "done"], ["2026-03-31"])
+        self.assertIn("품목기준코드·품목명뿐", BY_ID["2026-164"]["track_source"])
+
+    def test_single_stage_notices_have_no_track(self):
+        for nid in ("2026-491", "2026-494", "2026-526"):
+            self.assertNotIn("track", BY_ID[nid]["stages"][0])
 
     def test_named_notice_goes_to_check_seqs_with_target_ask(self):
         it = BY_ID["2026-526"]["items"][0]

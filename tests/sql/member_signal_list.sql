@@ -54,6 +54,11 @@ begin
     raise exception '526호 asks target 없음'; end if;
   if (select jsonb_array_length(x->'stages') from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397') <> 4 then
     raise exception '527호 stages 는 4단계 모두'; end if;
+  -- 품목별 시험 종류는 공고에 없다: 기한 하나(due)를 주지 않고, 갈래(track)마다 단계와 'track' 질문을 준다.
+  if (select (x ? 'due') or x->'asks'->0->>'id' <> 'track'
+             or (select count(distinct st->>'track') from jsonb_array_elements(x->'stages') st) <> 3
+        from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16397') then
+    raise exception '527호 track 질문·갈래'; end if;
   if (select x->>'due' from jsonb_array_elements(r->'items') x where x->>'id' = 'mfds-notice:ntc0004:16395') <> '2027-02-01' then
     raise exception '526호 due'; end if;
   if (select count(*) from jsonb_array_elements(r->'items') x where x ? 'summary' and x->>'summary' <> ''

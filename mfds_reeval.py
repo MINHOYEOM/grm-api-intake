@@ -6,7 +6,8 @@
   match.check_seqs(확인 필요) + asks 'target'. 업체명이 빈 원문 줄은 이름만으로 잇지 않는다.
 - 취하·유효기간만료 품목도 그대로 넣는다(화면이 허가 자료 상태로 기한에서 뺀다).
 - stages 는 지난 단계까지 모두, label 은 단계 이름만. 지난 기한·다음 기한은 화면이 오늘 날짜로 정한다.
-  단계가 하나인 공고는 due·due_label 로 준다.
+  단계가 하나인 공고는 due·due_label 로 준다. 164·527 은 단계마다 track(bioequivalence·in_vitro·done)이 있고
+  품목별 갈래는 공고에 없어 asks 'track' 으로 회원이 고른다(답 전에는 화면이 기한 하나를 고르지 않는다).
 - `python mfds_reeval.py seed` → migration 224 의 시드 블록(원문 자료와 시드가 갈리지 않게 시험이 대조한다).
 """
 from __future__ import annotations
@@ -24,6 +25,14 @@ TARGET_ASK = {"id": "target", "label": "재평가 대상 여부", "label_en": "R
               "need": "제품명과 업체명 일치, 확인 필요", "need_en": "Product and company names match: please confirm",
               "options": [{"v": "yes", "ko": "대상", "en": "Target", "hit": True},
                           {"v": "no", "ko": "대상 아님", "en": "Not a target", "hit": False}]}
+# 품목별 시험 종류는 공고(본문·붙임 목록)에 없다. 화면은 답이 오기 전에는 한 기한을 고르지 않고 모든 단계를 보인다.
+# 답(track)을 받으면 stages 중 track 이 같은 단계만 그 품목의 기한이다.
+TRACK_ASK = {"id": "track", "label": "시험 종류", "label_en": "Study type",
+             "need": "품목별 시험 종류를 공고에서 확인할 수 없음",
+             "need_en": "The notice does not say which study applies to each product",
+             "options": [{"v": "bioequivalence", "ko": "생물학적동등성시험", "en": "Bioequivalence study", "track": "bioequivalence"},
+                         {"v": "in_vitro", "ko": "생체외시험", "en": "In vitro study", "track": "in_vitro"},
+                         {"v": "done", "ko": "시험을 이미 마침", "en": "Study already complete", "track": "done"}]}
 
 
 def load(path: Path = DATA) -> dict[str, Any]:
@@ -54,9 +63,15 @@ def _base(n: dict[str, Any]) -> dict[str, Any]:
         s = n["stages"][0]
         out.update(due=s["due"], due_label=s["label"], due_label_en=s["label_en"])
     else:
-        out["stages"] = [{"due": s["due"], "label": s["label"], "label_en": s["label_en"]} for s in n["stages"]]
+        out["stages"] = [dict({"due": s["due"], "label": s["label"], "label_en": s["label_en"]},
+                              **({"track": s["track"]} if s.get("track") else {})) for s in n["stages"]]
+    asks = []
     if n["match"] == "name_and_firm":
-        out["asks"] = [TARGET_ASK]
+        asks.append(TARGET_ASK)
+    if any(s.get("track") for s in n["stages"]):
+        asks.append(TRACK_ASK)
+    if asks:
+        out["asks"] = asks
     return out
 
 

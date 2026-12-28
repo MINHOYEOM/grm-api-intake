@@ -26,24 +26,35 @@
    "stages": [
     {
      "key": "application",
-     "label": "신청서·시험계획서",
+     "track": "bioequivalence",
+     "label": "신청서·생물학적동등성시험계획서",
+     "label_en": "Application and bioequivalence study protocol",
      "due": "2026-03-31",
-     "due_raw": "‘26.3.31.까지",
-     "label_en": "Application and study protocol"
+     "due_raw": "‘26.3.31.까지"
+    },
+    {
+     "key": "done_report",
+     "track": "done",
+     "label": "결과보고서(시험을 이미 마친 업체)",
+     "label_en": "Study report where testing is already complete",
+     "due": "2026-03-31",
+     "due_raw": "‘26.3.31.까지"
     },
     {
      "key": "in_vitro",
-     "label": "결과보고서(생체외시험 대상)",
+     "track": "in_vitro",
+     "label": "신청서·생체외시험 결과보고서",
+     "label_en": "Application and in vitro study report",
      "due": "2026-06-30",
-     "due_raw": "‘26.6.30.까지",
-     "label_en": "In vitro study report"
+     "due_raw": "‘26.6.30.까지"
     },
     {
      "key": "bioequivalence",
+     "track": "bioequivalence",
      "label": "생물학적동등성시험 결과보고서",
+     "label_en": "Bioequivalence study report",
      "due": "2026-12-31",
-     "due_raw": "’26.12.31.까지",
-     "label_en": "Bioequivalence study report"
+     "due_raw": "’26.12.31.까지"
     }
    ],
    "items": [
@@ -1439,7 +1450,8 @@
      "item_name": "페리돌주(할로페리돌)",
      "entp_name": "환인제약(주)"
     }
-   ]
+   ],
+   "track_source": "공고 제출기한 문단: '재평가 신청서 및 생물학적동등성시험계획서는 …까지, 재평가 신청서 및 이화학적동등성시험 등 생체외 시험 결과보고서는 …까지, 생물학적동등성시험 결과보고서는 …까지' · '이미 완료한 업체의 경우 결과보고서를 …까지'. 붙임 목록 칸은 연번·(제조/수입)·업소명·품목기준코드·품목명뿐이라 품목별 갈래가 없다."
   },
   {
    "id": "2026-491",
@@ -1923,31 +1935,35 @@
    "stages": [
     {
      "key": "application",
-     "label": "신청서·시험계획서",
+     "track": "bioequivalence",
+     "label": "신청서·생물학적동등성시험계획서",
+     "label_en": "Application and bioequivalence study protocol",
      "due": "2027-03-31",
-     "due_raw": "‘27.3.31.까지",
-     "label_en": "Application and study protocol"
+     "due_raw": "‘27.3.31.까지"
     },
     {
      "key": "done_report",
-     "label": "결과보고서(시험을 마친 업체)",
+     "track": "done",
+     "label": "결과보고서(시험을 이미 마친 업체)",
+     "label_en": "Study report where testing is already complete",
      "due": "2027-03-31",
-     "due_raw": "‘27.3.31.까지",
-     "label_en": "Study report where testing is complete"
+     "due_raw": "‘27.3.31.까지"
     },
     {
      "key": "in_vitro",
-     "label": "결과보고서(생체외시험 대상)",
+     "track": "in_vitro",
+     "label": "신청서·생체외시험 결과보고서",
+     "label_en": "Application and in vitro study report",
      "due": "2027-06-30",
-     "due_raw": "‘27.6.30.까지",
-     "label_en": "In vitro study report"
+     "due_raw": "‘27.6.30.까지"
     },
     {
      "key": "bioequivalence",
+     "track": "bioequivalence",
      "label": "생물학적동등성시험 결과보고서",
+     "label_en": "Bioequivalence study report",
      "due": "2027-12-31",
-     "due_raw": "’27.12.31.까지",
-     "label_en": "Bioequivalence study report"
+     "due_raw": "’27.12.31.까지"
     }
    ],
    "items": [
@@ -3036,7 +3052,8 @@
      "entp_name": "아주약품(주)",
      "mfg_type": "제조"
     }
-   ]
+   ],
+   "track_source": "공고 제출기한 문단: '재평가 신청서 및 생물학적동등성시험계획서는 …까지, 재평가 신청서 및 이화학적동등성시험 등 생체외 시험 결과보고서는 …까지, 생물학적동등성시험 결과보고서는 …까지' · '이미 완료한 업체의 경우 결과보고서를 …까지'. 붙임 목록 칸은 연번·(제조/수입)·업소명·품목기준코드·품목명뿐이라 품목별 갈래가 없다."
   }
  ]
 }

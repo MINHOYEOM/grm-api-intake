@@ -1532,12 +1532,12 @@
      {
       "v": "data",
       "ko": "자료 제출",
-      "en": "Data submitted"
+      "en": "Submit data"
      },
      {
       "v": "plan",
       "ko": "계획서 제출",
-      "en": "Plan submitted"
+      "en": "Submit a plan"
      }
     ]
    },
@@ -1752,12 +1752,12 @@
      {
       "v": "data",
       "ko": "자료 제출",
-      "en": "Data submitted"
+      "en": "Submit data"
      },
      {
       "v": "plan",
       "ko": "계획서 제출",
-      "en": "Plan submitted"
+      "en": "Submit a plan"
      }
     ]
    },
@@ -2021,12 +2021,12 @@
      {
       "v": "data",
       "ko": "자료 제출",
-      "en": "Data submitted"
+      "en": "Submit data"
      },
      {
       "v": "plan",
       "ko": "계획서 제출",
-      "en": "Plan submitted"
+      "en": "Submit a plan"
      }
     ]
    },

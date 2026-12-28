@@ -7281,6 +7281,20 @@ def firm_gmp_cert_index(snapshot: "dict[str, Any] | None", canon) -> dict[str, l
     return out
 
 
+def firm_gmp_current(index: dict[str, list[dict[str, Any]]], measured_on: str) -> dict[str, list[dict[str, Any]]]:
+    """업체 페이지에 싣는 판정서 — 조회 화면(205 firm_mfds_timeline)과 같이 지금 목록에 있고 기한이 남은 것만.
+
+    갱신된 판정서는 옛 행이 원장에 남아, 새 판정서가 있는 업체에 '현재 목록에 없음' 줄이 함께 보였다(2026-12-28 15곳).
+    205 의 안전판도 같은 뜻으로 둔다: 목록에서 본 행이 전체의 절반이 안 되면 덜 받은 날이라 보고 거르지 않는다.
+    기한은 빌드 날짜가 아니라 확인한 날로 견준다(같은 입력 = 같은 화면).
+    """
+    rows = [r for v in index.values() for r in v]
+    if 2 * sum(r["listed_now"] for r in rows) < len(rows):
+        return index
+    kept = {k: [r for r in v if r["listed_now"] and r["valid_until"] >= measured_on] for k, v in index.items()}
+    return {k: v for k, v in kept.items() if v}
+
+
 # ── [수입경보 1단계 2026-11-10] 업체 페이지 상단 "FDA 수입경보 대상" ─────────────────────
 # 원천 표 import_alert_listing(132)은 RLS 로 닫혀 있다(service_role 전용) → 공개 필드만 뽑은
 # 스냅샷(web/data/import_alerts.json, import_alerts_refresh.py)을 커밋하고 정적으로 렌더한다.
@@ -12119,8 +12133,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _ia_snapshot, import_alerts_by_key, FIRM_KEY_ALIASES))
             written.append("assets/firm-alerts.json")
         _gmp_snapshot = load_mfds_gmp_certs(MFDS_GMP_CERT_FILE) if render_doc_pages else None
-        gmp_certs_by_key = firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key)
         gmp_certs_on = (_gmp_snapshot or {}).get("measured_on", "")
+        gmp_certs_by_key = firm_gmp_current(firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key), gmp_certs_on)
         if render_doc_pages:
             for _lg, _fps in ((DEFAULT_LANG, firm_pages), ("en", en_firm_pages)):
                 for fp in sorted(_fps, key=lambda f: f["slug"]):

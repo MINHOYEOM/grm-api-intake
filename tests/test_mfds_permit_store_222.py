@@ -424,7 +424,8 @@ class Migration(unittest.TestCase):
         n = _norm(UP)
         self.assertIn("change_key text not null unique", n)
         self.assertEqual(n.count("on conflict (change_key) do nothing"), 2)
-        self.assertIn("concat_ws(':', r->>'item_seq', to_char(d, 'yyyy-mm-dd'), 'changed', left(r->>'content_sha', 12))", n)
+        self.assertIn("concat_ws(':', r->>'item_seq', 'changed', coalesce(new_row->>'change_date', '-'), left(old_row->>'content_sha', 12), left(r->>'content_sha', 12))", n)
+        self.assertNotIn("to_char(d", n)                       # 본 날은 번호에 넣지 않는다(다시 채워도 같은 번호)
         self.assertIn("'change_key', ch.change_key", n)
 
     def test_firm_search_by_number_groups_whole_firm_and_samples(self):

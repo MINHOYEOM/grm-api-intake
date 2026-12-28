@@ -123,7 +123,8 @@ create table if not exists public.mfds_permit_item_change (
   fields    text[] not null,
   before    jsonb,
   after     jsonb,
-  -- 내용으로 정해지는 번호(품목코드:본 날:종류:새 지문 앞 12자). 이력을 다시 채워도 같은 변경은 같은 번호.
+  -- 내용으로 정해지는 번호. new = 품목코드:new:지문12, changed = 품목코드:changed:원천 변경일:옛 지문12:새 지문12.
+  -- 본 날을 넣지 않는다 — 이력을 다시 채워도(다른 날 받아도) 같은 변경은 같은 번호.
   change_key text not null unique
 );
 create index if not exists mfds_permit_item_change_seen_idx on public.mfds_permit_item_change (seen_on);
@@ -227,7 +228,7 @@ begin
         if p_record_new then
           insert into public.mfds_permit_item_change (item_seq, seen_on, kind, fields, before, after, change_key)
           values (r->>'item_seq', d, 'new', '{}', null, null,
-                  concat_ws(':', r->>'item_seq', to_char(d, 'YYYY-MM-DD'), 'new', left(r->>'content_sha', 12)))
+                  concat_ws(':', r->>'item_seq', 'new', left(r->>'content_sha', 12)))
           on conflict (change_key) do nothing;
         end if;
       else
@@ -243,7 +244,8 @@ begin
         if cardinality(changed) > 0 then
           insert into public.mfds_permit_item_change (item_seq, seen_on, kind, fields, before, after, change_key)
           values (r->>'item_seq', d, 'changed', changed, b, a,
-                  concat_ws(':', r->>'item_seq', to_char(d, 'YYYY-MM-DD'), 'changed', left(r->>'content_sha', 12)))
+                  concat_ws(':', r->>'item_seq', 'changed', coalesce(new_row->>'change_date', '-'),
+                            left(old_row->>'content_sha', 12), left(r->>'content_sha', 12)))
           on conflict (change_key) do nothing;
         end if;
       end if;

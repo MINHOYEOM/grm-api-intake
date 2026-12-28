@@ -107,8 +107,49 @@ class PlanTest(unittest.TestCase):
         p = plan(old, [line(1), line(2), line(3)], live)
         self.assertEqual((p["why"], [f["finding_text"] for f in p["insert"]]), ([], [fe._gmp_table_text(line(3))]))
 
-    def test_old_row_missing_from_the_new_table_stops_the_document(self):
-        self.assertIn("새 표에 없는 옛 줄 1개", plan([line(1), line(2)], [line(2), line(3)])["why"][0])
+    def test_old_row_that_is_no_longer_read_stays(self):
+        gone, masked = line(1, "작업소 출입 통제 기준이 없음"), line(2, "****", area="시험실")
+        old, new = [gone, masked, line(3)], [line(3), line(4, "세척 밸리데이션 결과를 보완할 것", area="시설장비", sev="중요")]
+        row = stored(old)
+        p = plan(old, new)
+        live = live_of(row)
+        self.assertEqual((p["why"], p["hide"], p["kept"], len(p["insert"])), ([], [], 3, 1))
+        self.assertEqual(p["absent"], ids(live[:2]))
+        self.assertEqual(p["raw"]["gmp_deficiencies"][2:], [{**gone, "ordinal": 1}, {**masked, "ordinal": 2}])
+        self.assertEqual(set(self.after(row, p)), set(ids(live) + ids(p["insert"])))
+        again = tool.plan_document({**row, "raw_json": json.dumps(p["raw"])}, payload(new),
+                                   live + [{**f, "scope_status": "ok"} for f in p["insert"]], today=DAY)
+        self.assertEqual((again["todo"], again["raw"], again["absent"]), (False, p["raw"], p["absent"]))
+
+    def test_old_row_read_differently_is_not_doubled(self):
+        p = plan([line(1, "원자재 시험성적서를 확인한 기록을 남길 것")], [line(1, "원자재 시험 성적서 확인한 기록을 남길 것임")])
+        self.assertIn("닮은 새 줄 1개", p["why"][0])
+
+    def test_blank_area_or_severity_filled_later_keeps_the_number(self):
+        old = [line(1), line(2, area="", sev=""), line(3, area="")]
+        new = [line(1), line(2, area="제조", sev="중요"), line(3, area="시험실")]
+        p = plan(old, new)
+        live = live_of(stored(old))
+        self.assertEqual((p["why"], p["insert"], p["absent"]), ([], [], []))
+        self.assertEqual([(g["finding_id"], g["finding_text"]) for g in p["grown"]],
+                         [(live[i]["finding_id"], fe._gmp_table_text(new[i])) for i in (1, 2)])
+        # 앞에 새 줄이 끼는 일과 겹쳐도 순번은 그대로다. 줄 없이 글만 아는 옛 지적도 마찬가지다
+        self.assertEqual([r["ordinal"] for r in plan(old, [line(9)] + new)["raw"]["gmp_deficiencies"]], [4, 1, 2, 3])
+        text = fe._gmp_table_text(old[1])
+        self.assertEqual(fe.carry_gmp_ordinals([(7, text, {})], [line(9), new[1]])[0][1]["ordinal"], 7)
+
+    def test_same_sentence_is_split_by_basis_then_order(self):
+        said = "기록서 작성 절차를 마련할 것"
+        old = [line(1, said, area=""), line(2, said, area="")]
+        new = [line(2, said, area="시험실"), line(1, said), line(2, said, area="원자재")]
+        p = plan(old, new)
+        self.assertEqual([r["ordinal"] for r in p["raw"]["gmp_deficiencies"]], [2, 1, 3])
+        self.assertEqual((len(p["insert"]), p["same_sentence"]), (1, 3))
+
+    def test_masked_rows_never_trade_places(self):
+        old, new = [line(1, "****"), line(2, "****")], [line(2, "****"), line(3, "****")]
+        p = plan(old, new)
+        self.assertEqual((p["grown"], p["insert"], p["absent"]), ([], [], ids(live_of(stored(old))[:1])))
 
     def test_same_text_twice_is_one_finding(self):
         p = plan([line(1)], [line(1), line(2), line(2)])
@@ -250,9 +291,9 @@ class RepeatedReadTest(unittest.TestCase):
         old = payload([{**line(1), "ordinal": 2}, {**line(5), "ordinal": 1}])
         d = raw_update.decide("MFDS", old, payload([line(1), line(5), line(6)]))
         self.assertEqual((d["kind"], d["observations_held"]), ("same", {"observations": [2, 3], "reason": "same_body"}))
-        # 기관이 결과서를 고쳤으면(글이 다르면) 종전대로 갱신한다
+        # 기관이 결과서를 고쳤으면(글이 다르면) 글만 새로 저장하고 표와 순번은 둔다
         d = raw_update.decide("MFDS", old, payload([line(1), line(5), line(6)], text="고친 결과서 본문"))
-        self.assertEqual((d["kind"], len(d["merged"]["gmp_deficiencies"])), ("update", 3))
+        self.assertEqual((d["kind"], d["merged"]["gmp_deficiencies"]), ("update", old["gmp_deficiencies"]))
 
 
 class FileParserTest(unittest.TestCase):

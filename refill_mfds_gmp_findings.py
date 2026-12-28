@@ -4,13 +4,15 @@
 표를 더 잘 읽게 된 수집기로 결과서를 다시 읽으면 (1) 뒤쪽 쪽의 줄이 붙거나 (2) 빠졌던 첫 쪽 줄이 앞에 끼거나
 (3) 뭉친 글 1건뿐이던 문서에서 표가 처음 나온다. 자리대로 번호를 매기면 공개된 지적의 번호가 바뀌므로 이 도구는
 
-  · 이미 있는 지적은 **글이 같은 줄을 찾아 번호·국문·상태를 그대로 둔다**(숨기거나 반려한 줄도 되살리지 않는다).
+  · 이미 있는 지적은 **지적 문장이 같은 줄을 찾아 번호·국문·상태를 그대로 둔다**(숨기거나 반려한 줄도 되살리지 않는다).
+    분야·중대도는 보지 않는다. 같은 문장이 둘 이상이면 근거 조항, 그다음 차례로 가르고 `same_sentence` 에 센다.
+  · 다시 읽었을 때 나오지 않는 옛 지적은 지우지도 숨기지도 않는다. 원문의 줄도 두고 `absent` 에 번호만 적는다.
   · 새 줄에만 옛 순번 다음 번호를 주고, 순번을 원문의 줄(`ordinal`)에 적어 다시 돌려도 같은 번호가 나오게 한다.
-  · 쪽 경계에서 갈렸던 지적은 새로 넣지 않는다. 옛 글을 온전한 글로 바꿀 목록만 내고, 번역 세션이
+  · 쪽 경계에서 갈렸거나 빈 분야·중대도가 채워진 지적은 새로 넣지 않는다. 옛 글을 새 글로 바꿀 목록만 내고, 번역 세션이
     `findings_translate.py --export-restore` 로 원문과 국문을 함께 바꾼다(번호 유지).
   · 뭉친 글 1건은 새 줄이 모두 공개된 것을 다시 읽어 확인한 뒤에 숨긴다(지우지 않는다).
 
-하나라도 어긋나면 그 문서는 쓰지 않고 사유를 적는다: 옛 줄이 새 표에 없음 · 뭉친 글에만 있는 내용이 남음 · 사람이 숨긴 뭉친 글 ·
+하나라도 어긋나면 그 문서는 쓰지 않고 사유를 적는다: 나오지 않는 옛 지적과 닮은 새 줄 · 뭉친 글에만 있는 내용이 남음 · 사람이 숨긴 뭉친 글 ·
 `docs/specs` 의 나누기·되살리기 표가 맡은 문서 · 관심 업체 알림 창 안의 문서(새 지적이 메일로 나간다).
 업체명·지적 글은 화면에 내지 않는다(문서 번호와 수만).
 
@@ -43,6 +45,7 @@ REASON = "mfds_gmp_refill_1228"
 ROLLBACK_REASON = "mfds_gmp_refill_1228_rollback"
 MAX_LEFTOVER = 6           # 뭉친 글에서 새 줄·서식 글을 뺀 뒤 남아도 되는 글자 수(제품 유형 낱말 등)
 _ORDINAL_SEARCH = 200
+SIMILAR = 0.6              # 나오지 않는 옛 지적과 새 줄이 이만큼 닮으면 같은 지적을 다르게 읽은 것일 수 있다
 # 뭉친 글에 섞인 결과서 서식 글(공백·기호를 뺀 모양). 각주는 지적 칸 한가운데 끼기도 해서 칸보다 먼저 뺀다.
 _FOOTNOTE = re.compile("|".join((
     r"1?(?:GMP)?감시분야(?:6?개)?품질(?:경영)?시설장비제조시험실원자재포장표시(?:2?(?:지적사항은)?(?:PICS)?정의에따라중대중요기타로(?:작성|구분됨))?",
@@ -96,6 +99,17 @@ def leftover(blob: str, rows: list[dict[str, Any]]) -> str:
     return "|".join(p for p in rest.split("|") if len(p) > 1 and p.removeprefix("호") not in _AREAS and not _CITATION.fullmatch(p))
 
 
+def _alike(old: str, new: str) -> bool:
+    a, b = _bare(old), _bare(new)
+    return a in b or b in a or SequenceMatcher(None, a, b, autojunk=False).ratio() >= SIMILAR
+
+
+def _repeated(rows: list[dict[str, Any]]) -> int:
+    """한 문서에 같은 지적 문장이 둘 이상인 줄 수(순서로 가른 줄)."""
+    said = [fe._gmp_summary_text(r) for r in rows if not masked_only(r)]
+    return sum(said.count(t) > 1 for t in said)
+
+
 def masked_only(row: dict[str, Any]) -> bool:
     """내용 칸이 '****' 처럼 가린 표시뿐인 줄. 넣어도 읽을 것이 없다."""
     return not re.search(r"[A-Za-z가-힣]", str(row.get("summary") or ""))
@@ -146,7 +160,9 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     if len({a[0] for a in anchors}) != len(anchors):
         why.append("옛 순번이 겹침")
     numbered, grown, lost = fe.carry_gmp_ordinals(anchors, rows)
-    raw = {**new_raw, "gmp_deficiencies": numbered} if rows else dict(new_raw)
+    # 새 표에 없는 옛 줄은 순번과 함께 뒤에 남긴다 — 공개된 지적의 근거 줄이 원문에서 사라지지 않는다.
+    stay = [{**anchors[i][2], "ordinal": anchors[i][0]} for i in lost if anchors[i][2]]
+    raw = {**new_raw, "gmp_deficiencies": numbered + stay} if rows else dict(new_raw)
 
     # 2) 지금 추출기로 뽑은 것과 저장된 지적을 글로 견준다
     signal = {**row, "raw_json": gf.canonical_json(raw)}
@@ -170,9 +186,11 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     dropped = sorted({t for t in texts if t and t not in made and t not in by_text} - covered)
 
     # 3) 잃는 것이 없는가
-    lost_live = [by_text[anchors[i][1]] for i in lost if anchors[i][1] in by_text]
-    if insert and lost_live:
-        why.append(f"새 표에 없는 옛 줄 {len(lost_live)}개: " + ", ".join(f["finding_id"] for f in lost_live[:3]))
+    absent = [by_text[anchors[i][1]] for i in lost if anchors[i][1] in by_text] if rows else []
+    alike = [f["finding_id"] for f in absent if re.search("[A-Za-z가-힣]", f["finding_text"]) and any(
+        _alike(f["finding_text"], n["finding_text"]) for n in insert)]
+    if alike:
+        why.append(f"나오지 않는 옛 지적과 닮은 새 줄 {len(alike)}개: " + ", ".join(alike[:3]))
     hide = []
     # 뭉친 글을 대신하는 것은 새로 넣는 줄과 이미 보이는 줄뿐이다(짧아서 빠진 줄·가린 줄은 대신하지 못한다).
     seen = {f["finding_text"] for f in insert} | {t for t, f in by_text.items() if split.is_public(f)}
@@ -201,7 +219,8 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     todo = bool(insert or grown_items or hide or bad_signal)
     return {"document_id": row.get("document_id"), "raw": raw, "insert": insert, "grown": grown_items, "hide": hide,
             "kept": len(live) - len(hide) - len(grown_items), "masked": len(covered - set(by_text)),
-            "too_short": len(dropped), "todo": todo, "why": why if todo else []}
+            "too_short": len(dropped), "absent": [f["finding_id"] for f in absent],
+            "same_sentence": _repeated(rows), "todo": todo, "why": why if todo else []}
 
 
 def _write(plan: dict[str, Any], row: dict[str, Any], store: Any, item: dict[str, Any]) -> None:
@@ -257,7 +276,7 @@ def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: st
             continue
         plan = plan_document(row, fresh.get("raw_json") or recollect._payload(row.get("raw_json")),
                              store.findings(row["raw_signal_id"]), today=today, spec_ids=spec_ids)
-        item.update({k: plan[k] for k in ("kept", "masked", "too_short")}, new=len(plan["insert"]),
+        item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence")}, new=len(plan["insert"]),
                     grown=len(plan["grown"]), hide=len(plan["hide"]))
         if not plan["todo"] or plan["why"]:
             item["outcome"] = "막음" if plan["why"] else "그대로"

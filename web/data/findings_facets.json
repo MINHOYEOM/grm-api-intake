@@ -3,8 +3,8 @@
   "measured_on": "2026-12-28",
   "min_findings": 20,
   "totals": {
-    "findings": 29359,
-    "documents": 7047
+    "findings": 29344,
+    "documents": 7042
   },
   "agency_labels": {
     "FDA": "미국 FDA",
@@ -145,8 +145,8 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 3393,
-          "documents": 2274,
+          "findings": 3392,
+          "documents": 2273,
           "by_agency": [
             {
               "v": "FDA",
@@ -158,7 +158,7 @@
             },
             {
               "v": "MFDS",
-              "c": 122
+              "c": 121
             }
           ],
           "top_firms": [
@@ -261,8 +261,8 @@
           "key": "qc_lab_controls",
           "slug": "qc-lab-controls",
           "label_ko": "시험실/품질관리",
-          "findings": 2970,
-          "documents": 2067,
+          "findings": 2964,
+          "documents": 2062,
           "by_agency": [
             {
               "v": "FDA",
@@ -274,7 +274,7 @@
             },
             {
               "v": "MFDS",
-              "c": 146
+              "c": 140
             },
             {
               "v": "EMA",
@@ -505,8 +505,8 @@
           "key": "other_quality_system",
           "slug": "other-quality-system",
           "label_ko": "기타 품질시스템",
-          "findings": 1937,
-          "documents": 1244,
+          "findings": 1935,
+          "documents": 1243,
           "by_agency": [
             {
               "v": "FDA",
@@ -514,7 +514,7 @@
             },
             {
               "v": "MFDS",
-              "c": 342
+              "c": 340
             },
             {
               "v": "HC",
@@ -869,8 +869,8 @@
           "key": "documentation_records",
           "slug": "documentation-records",
           "label_ko": "문서화/기록관리",
-          "findings": 1608,
-          "documents": 1350,
+          "findings": 1607,
+          "documents": 1349,
           "by_agency": [
             {
               "v": "HC",
@@ -882,7 +882,7 @@
             },
             {
               "v": "MFDS",
-              "c": 122
+              "c": 121
             },
             {
               "v": "EMA",
@@ -1693,8 +1693,8 @@
           "key": "regulatory_reporting",
           "slug": "regulatory-reporting",
           "label_ko": "규제보고/변경관리",
-          "findings": 745,
-          "documents": 724,
+          "findings": 744,
+          "documents": 723,
           "by_agency": [
             {
               "v": "HC",
@@ -1706,7 +1706,7 @@
             },
             {
               "v": "MFDS",
-              "c": 116
+              "c": 115
             }
           ],
           "top_firms": [
@@ -1809,8 +1809,8 @@
           "key": "training_personnel",
           "slug": "training-personnel",
           "label_ko": "교육/작업자",
-          "findings": 744,
-          "documents": 704,
+          "findings": 743,
+          "documents": 703,
           "by_agency": [
             {
               "v": "FDA",
@@ -1822,7 +1822,7 @@
             },
             {
               "v": "MFDS",
-              "c": 15
+              "c": 14
             }
           ],
           "top_firms": [
@@ -1925,8 +1925,8 @@
           "key": "cleaning_validation",
           "slug": "cleaning-validation",
           "label_ko": "세척밸리데이션",
-          "findings": 467,
-          "documents": 418,
+          "findings": 465,
+          "documents": 417,
           "by_agency": [
             {
               "v": "HC",
@@ -1934,7 +1934,7 @@
             },
             {
               "v": "MFDS",
-              "c": 143
+              "c": 141
             },
             {
               "v": "FDA",
@@ -2285,12 +2285,12 @@
           "key": "data_integrity",
           "slug": "data-integrity",
           "label_ko": "데이터 완전성",
-          "findings": 200,
-          "documents": 184,
+          "findings": 199,
+          "documents": 183,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 80
+              "c": 79
             },
             {
               "v": "FDA",
@@ -2656,12 +2656,12 @@
           "key": "KR",
           "slug": "kr",
           "label_ko": "대한민국",
-          "findings": 2393,
-          "documents": 1511,
+          "findings": 2383,
+          "documents": 1507,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2189
+              "c": 2179
             },
             {
               "v": "FDA",
@@ -3132,7 +3132,7 @@
           "key": "DE",
           "slug": "de",
           "label_ko": "독일",
-          "findings": 161,
+          "findings": 160,
           "documents": 46,
           "by_agency": [
             {
@@ -3141,7 +3141,7 @@
             },
             {
               "v": "MFDS",
-              "c": 18
+              "c": 17
             },
             {
               "v": "EMA",
@@ -3480,7 +3480,7 @@
           "key": "IT",
           "slug": "it",
           "label_ko": "이탈리아",
-          "findings": 76,
+          "findings": 73,
           "documents": 24,
           "by_agency": [
             {
@@ -3489,7 +3489,7 @@
             },
             {
               "v": "MFDS",
-              "c": 9
+              "c": 6
             },
             {
               "v": "EMA",
@@ -3518,8 +3518,8 @@
               "c": 8
             },
             {
-              "firm_name": "Bracco Imaging S.p.A.",
-              "firm_key": "bracco imaging spa",
+              "firm_name": "GlaxoSmithKline Vaccines Srl",
+              "firm_key": "glaxosmithkline vaccines",
               "c": 5
             }
           ],
@@ -3820,8 +3820,8 @@
           "key": "TW",
           "slug": "tw",
           "label_ko": "대만",
-          "findings": 58,
-          "documents": 14,
+          "findings": 57,
+          "documents": 13,
           "by_agency": [
             {
               "v": "FDA",
@@ -3829,7 +3829,7 @@
             },
             {
               "v": "MFDS",
-              "c": 6
+              "c": 5
             },
             {
               "v": "EMA",
@@ -5535,12 +5535,12 @@
           "key": "MFDS",
           "slug": "mfds",
           "label_ko": "식품의약품안전처",
-          "findings": 2429,
-          "documents": 1576,
+          "findings": 2414,
+          "documents": 1571,
           "by_agency": [
             {
               "v": "MFDS",
-              "c": 2429
+              "c": 2414
             }
           ],
           "top_firms": [
@@ -8309,8 +8309,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 342,
-        "documents": 255,
+        "findings": 340,
+        "documents": 254,
         "top_firms": [
           {
             "firm_name": "OPHTECS Manufacturing Ltd.",
@@ -9574,112 +9574,6 @@
         ]
       },
       {
-        "key": "qc_lab_controls|MFDS",
-        "category_key": "qc_lab_controls",
-        "category_slug": "qc-lab-controls",
-        "category_label_ko": "시험실/품질관리",
-        "agency_key": "MFDS",
-        "agency_label_ko": "식품의약품안전처",
-        "slug": "mfds",
-        "findings": 146,
-        "documents": 109,
-        "top_firms": [
-          {
-            "firm_name": "대원제약(주)",
-            "firm_key": "대원제약(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "제이더블유생명과학(주)",
-            "firm_key": "제이더블유생명과학(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "한국코러스(주)",
-            "firm_key": "한국코러스(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "한솔신약(주)",
-            "firm_key": "한솔신약(주)",
-            "c": 4
-          },
-          {
-            "firm_name": "Kaigen Pharma Co., Ltd. Okusawa Factory",
-            "firm_key": "kaigen pharma okusawa factory",
-            "c": 3
-          }
-        ],
-        "samples": [
-          {
-            "finding_id": "finding-56919ef33dbd4fa8aa507a99",
-            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급함. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고: 제조 / 기타 / [별표 1] 제4.1 / 제조공정관리 중 공정검사의 방법 기준서가 없었음 / 보완완료 / 의약품안전관리과.",
-            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 제조 기타 [별표 1] 제4.1 제조공정관리 중 공정검사의 방법 기준서가 없었음 보완완료 의약품안전관리과",
-            "agency": "MFDS",
-            "firm_name": "대화제약(주)",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8kqEmMgUy",
-            "document_id": "gmpinspect-1Q8kqEmMgUy"
-          },
-          {
-            "finding_id": "finding-7c9acab28bf485436c871cfb",
-            "text_ko": "[별표 1] 제4.2호: 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것.",
-            "text_orig": "[별표 1] 제4.2호 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것",
-            "agency": "MFDS",
-            "firm_name": "주식회사삼현제약",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhpKt",
-            "document_id": "gmpinspect-1Q8m5grhpKt"
-          },
-          {
-            "finding_id": "finding-a415be63585181031eceaf8e",
-            "text_ko": "시험실 기타 [별표 1의2] 제11.1호: 공정서 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것.",
-            "text_orig": "시험실 기타 [별표 1의2] 제11.1호 공정서의 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것",
-            "agency": "MFDS",
-            "firm_name": "화일약품(주)",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8mE6bJeCz",
-            "document_id": "gmpinspect-1Q8mE6bJeCz"
-          },
-          {
-            "finding_id": "finding-ba00ac0bec6148d49822cadd",
-            "text_ko": "기타 [별표 1] 제7.1호: 의약품과 접촉하는 질소를 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
-            "text_orig": "기타 [별표 1] 제7.1호 의약품과 접촉하는 질소는 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
-            "agency": "MFDS",
-            "firm_name": "(주)비보존제약",
-            "published_date": "2026-12-01",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhkv0",
-            "document_id": "gmpinspect-1Q8m5grhkv0"
-          },
-          {
-            "finding_id": "finding-96aed7700a41921e1bf528c7",
-            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성했다. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고 ‘기타’ 건은 시정·보완하도록 했다. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개된다. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급한다. 분야: 품질경영 / 구분: 기타 / 근거 법령: [별표1] 제3.1 / 지적(보완)사항 요약: 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 / 비고: 보완완료 / 의약품안전관리과.",
-            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 품질경영 기타 [별표1] 제3.1 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 보완완료 의약품안전관리과",
-            "agency": "MFDS",
-            "firm_name": "삼성서울병원",
-            "published_date": "2026-11-26",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8MhRPjDvN",
-            "document_id": "gmpinspect-1Q8MhRPjDvN"
-          },
-          {
-            "finding_id": "finding-4c1badc8e694c708c67baf46",
-            "text_ko": "정제수(원료) 및 완제품의 시험검사를 하지 않고 시험성적서를 임의로 작성하여 제조·판매했다.",
-            "text_orig": "• 정제수(원료) 및 완제품의 시험검사를 하지 않고, 시험성적서를 임의 작성하여 제조 및 판매",
-            "agency": "MFDS",
-            "firm_name": "(주)성원제약",
-            "published_date": "2026-11-23",
-            "category_label_ko": "시험실/품질관리",
-            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008555",
-            "document_id": "admin-2026008555"
-          }
-        ]
-      },
-      {
         "key": "cleaning_validation|MFDS",
         "category_key": "cleaning_validation",
         "category_slug": "cleaning-validation",
@@ -9687,8 +9581,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 143,
-        "documents": 106,
+        "findings": 141,
+        "documents": 105,
         "top_firms": [
           {
             "firm_name": "(주)엔탭허브",
@@ -9711,8 +9605,8 @@
             "c": 4
           },
           {
-            "firm_name": "대원제약(주)",
-            "firm_key": "대원제약(주)",
+            "firm_name": "동화약품(주)",
+            "firm_key": "동화약품(주)",
             "c": 4
           }
         ],
@@ -9782,6 +9676,112 @@
             "category_label_ko": "세척밸리데이션",
             "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q6VfHVap_U",
             "document_id": "gmpinspect-1Q6VfHVap_U"
+          }
+        ]
+      },
+      {
+        "key": "qc_lab_controls|MFDS",
+        "category_key": "qc_lab_controls",
+        "category_slug": "qc-lab-controls",
+        "category_label_ko": "시험실/품질관리",
+        "agency_key": "MFDS",
+        "agency_label_ko": "식품의약품안전처",
+        "slug": "mfds",
+        "findings": 140,
+        "documents": 104,
+        "top_firms": [
+          {
+            "firm_name": "제이더블유생명과학(주)",
+            "firm_key": "제이더블유생명과학(주)",
+            "c": 4
+          },
+          {
+            "firm_name": "한국코러스(주)",
+            "firm_key": "한국코러스(주)",
+            "c": 4
+          },
+          {
+            "firm_name": "한솔신약(주)",
+            "firm_key": "한솔신약(주)",
+            "c": 4
+          },
+          {
+            "firm_name": "Kaigen Pharma Co., Ltd. Okusawa Factory",
+            "firm_key": "kaigen pharma okusawa factory",
+            "c": 3
+          },
+          {
+            "firm_name": "대원제약(주)",
+            "firm_key": "대원제약(주)",
+            "c": 3
+          }
+        ],
+        "samples": [
+          {
+            "finding_id": "finding-56919ef33dbd4fa8aa507a99",
+            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고, ‘기타’ 건은 시정·보완토록 함. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급함. 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고: 제조 / 기타 / [별표 1] 제4.1 / 제조공정관리 중 공정검사의 방법 기준서가 없었음 / 보완완료 / 의약품안전관리과.",
+            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 제조 기타 [별표 1] 제4.1 제조공정관리 중 공정검사의 방법 기준서가 없었음 보완완료 의약품안전관리과",
+            "agency": "MFDS",
+            "firm_name": "대화제약(주)",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8kqEmMgUy",
+            "document_id": "gmpinspect-1Q8kqEmMgUy"
+          },
+          {
+            "finding_id": "finding-7c9acab28bf485436c871cfb",
+            "text_ko": "[별표 1] 제4.2호: 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것.",
+            "text_orig": "[별표 1] 제4.2호 품질관리기준서(시험지시 및 시험정보)의 추가 설명자료를 제출할 것",
+            "agency": "MFDS",
+            "firm_name": "주식회사삼현제약",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhpKt",
+            "document_id": "gmpinspect-1Q8m5grhpKt"
+          },
+          {
+            "finding_id": "finding-a415be63585181031eceaf8e",
+            "text_ko": "시험실 기타 [별표 1의2] 제11.1호: 공정서 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것.",
+            "text_orig": "시험실 기타 [별표 1의2] 제11.1호 공정서의 개정 시 시험방법 검토에 대한 추가 설명 자료를 제출할 것",
+            "agency": "MFDS",
+            "firm_name": "화일약품(주)",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8mE6bJeCz",
+            "document_id": "gmpinspect-1Q8mE6bJeCz"
+          },
+          {
+            "finding_id": "finding-ba00ac0bec6148d49822cadd",
+            "text_ko": "기타 [별표 1] 제7.1호: 의약품과 접촉하는 질소를 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
+            "text_orig": "기타 [별표 1] 제7.1호 의약품과 접촉하는 질소는 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것.",
+            "agency": "MFDS",
+            "firm_name": "(주)비보존제약",
+            "published_date": "2026-12-01",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8m5grhkv0",
+            "document_id": "gmpinspect-1Q8m5grhkv0"
+          },
+          {
+            "finding_id": "finding-96aed7700a41921e1bf528c7",
+            "text_ko": "평가 결과: 지적(보완)사항(Deficiencies) 있음. 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시. 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성했다. 3) 지적사항 중 ‘중대･중요’ 건은 행정처분을 부과하고 ‘기타’ 건은 시정·보완하도록 했다. 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개된다. ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서를 발급한다. 분야: 품질경영 / 구분: 기타 / 근거 법령: [별표1] 제3.1 / 지적(보완)사항 요약: 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 / 비고: 보완완료 / 의약품안전관리과.",
+            "text_orig": "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 품질경영 기타 [별표1] 제3.1 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것 보완완료 의약품안전관리과",
+            "agency": "MFDS",
+            "firm_name": "삼성서울병원",
+            "published_date": "2026-11-26",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q8MhRPjDvN",
+            "document_id": "gmpinspect-1Q8MhRPjDvN"
+          },
+          {
+            "finding_id": "finding-4c1badc8e694c708c67baf46",
+            "text_ko": "정제수(원료) 및 완제품의 시험검사를 하지 않고 시험성적서를 임의로 작성하여 제조·판매했다.",
+            "text_orig": "• 정제수(원료) 및 완제품의 시험검사를 하지 않고, 시험성적서를 임의 작성하여 제조 및 판매",
+            "agency": "MFDS",
+            "firm_name": "(주)성원제약",
+            "published_date": "2026-11-23",
+            "category_label_ko": "시험실/품질관리",
+            "evidence_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008555",
+            "document_id": "admin-2026008555"
           }
         ]
       },
@@ -9899,8 +9899,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 122,
-        "documents": 112,
+        "findings": 121,
+        "documents": 111,
         "top_firms": [
           {
             "firm_name": "(주)듀켐바이오",
@@ -10005,8 +10005,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 122,
-        "documents": 86,
+        "findings": 121,
+        "documents": 85,
         "top_firms": [
           {
             "firm_name": "(주)퍼슨",
@@ -10111,8 +10111,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 116,
-        "documents": 114,
+        "findings": 115,
+        "documents": 113,
         "top_firms": [
           {
             "firm_name": "(주)엔엠제약",
@@ -10217,8 +10217,8 @@
         "agency_key": "MFDS",
         "agency_label_ko": "식품의약품안전처",
         "slug": "mfds",
-        "findings": 80,
-        "documents": 71,
+        "findings": 79,
+        "documents": 70,
         "top_firms": [
           {
             "firm_name": "(주)킵스바이오파마",
@@ -11919,7 +11919,7 @@
       },
       {
         "key": "training-personnel/MFDS",
-        "findings": 15,
+        "findings": 14,
         "reason": "표본 미달(<20)"
       },
       {

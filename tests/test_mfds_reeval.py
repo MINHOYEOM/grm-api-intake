@@ -283,9 +283,26 @@ class Signals(unittest.TestCase):
     def test_target_answer_comes_first(self):
         sig = self._sig526()
         self.assertEqual(rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2026-12-28"),
-                         {"state": "confirm_target", "due": None, "stages": []})
+                         {"state": "confirm_target", "due": "2027-02-01", "stages": []})
+        # 지났어도 '지남'으로 단정하지 않고 지난 날짜만 함께
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2027-03-01"),
+                         {"state": "confirm_target", "due": "2027-02-01", "stages": []})
         self.assertEqual(rv.item_deadline_state(sig, "201000001", {"target": "no", "track": "data"}, "2026-12-28"),
                          {"state": "not_target", "due": None, "stages": []})
+
+    def test_common_first_due_only_when_all_tracks_agree(self):
+        for nid, want in (("2026-491", "2027-01-13"), ("2026-494", "2027-01-13"), ("2026-526", "2027-02-01"),
+                          ("2026-164", None), ("2026-527", None)):
+            n = BY_ID[nid]
+            it = n["items"][0]
+            sig = rv.signals_for(DOC, [_permit(it.get("item_seq") or "201000001", it["item_name"], it["entp_name"])])[0]
+            with self.subTest(nid):
+                self.assertEqual(rv.common_first_due(sig), want)
+        sig = self._sig526()
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes"}, "2026-12-28")
+        self.assertEqual((st["state"], st["due"]), ("choose_track", "2027-02-01"))
+        seq, sig = self._sig164()
+        self.assertEqual(rv.item_deadline_state(sig, seq, {}, "2026-01-01")["due"], None)
 
     def test_unknown_track_is_not_overdue(self):
         seq, sig = self._sig164()

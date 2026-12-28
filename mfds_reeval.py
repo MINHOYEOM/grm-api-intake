@@ -101,12 +101,34 @@ def signals_for(doc: dict[str, Any], firm_rows: Iterable[dict[str, Any]]) -> lis
     return out
 
 
+def common_first_due(signal: dict[str, Any]) -> str | None:
+    """모든 갈래의 첫 기한(날짜 있는 단계 중 가장 이른 날)이 같으면 그 날짜, 다르거나 없으면 None.
+
+    491·494·526 은 자료 제출·계획서 제출 모두 첫 기한이 같아, 대상 여부·갈래를 고르기 전에도 그 날짜를 준다.
+    164·527 은 갈래마다 다르므로 None(하나로 고르면 생체외 품목에 생동 기한이 '남음'으로 나간다).
+    """
+    stages = signal.get("stages") or []
+    if not stages:
+        return signal.get("due")
+    firsts = {}
+    for x in stages:
+        if x.get("due"):
+            k = x.get("track") or ""
+            firsts[k] = min(firsts.get(k, x["due"]), x["due"])
+    tracks = {x.get("track") or "" for x in stages}
+    if tracks - set(firsts) or len(set(firsts.values())) != 1:
+        return None
+    return next(iter(firsts.values()))
+
+
 def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str, str], today: str) -> dict[str, Any]:
     """한 품목의 기한 상태(화면·메일이 같은 규칙을 쓰게 하는 기준 구현).
 
     answers = 그 회원·시그널·품목의 member_answer {question: answer}. 차례대로 본다.
-    1. asks 에 target 이 있으면(이름으로 맞춘 공고) 답부터: 없으면 confirm_target, 'no' 면 not_target(둘 다 기한 없음).
-    2. 단계에 track 이 있는데 'track' 답이 없거나 맞는 단계가 없는 값이면 → choose_track. 기한 하나를 고르지 않는다.
+    1. asks 에 target 이 있으면(이름으로 맞춘 공고) 답부터: 'no' 면 not_target(기한 없음).
+       답이 없으면 confirm_target. due 는 모든 갈래의 첫 기한이 같을 때만 그 날짜(common_first_due), 지났어도 그대로.
+    2. 단계에 track 이 있는데 'track' 답이 없거나 맞는 단계가 없는 값이면 → choose_track. due 는 1 과 같은 규칙,
+       갈래마다 첫 기한이 다르면(164·527) 기한 하나를 고르지 않는다.
        가장 이른 날짜를 대표로 쓰면 생체외 품목이 이미 지난 기한인데도 생동 기한으로 '남음'이 나간다.
        모르는 값을 '지남'으로 두면 갈래 이름이 바뀔 때 거짓 '지남'이 나간다.
     3. 제출함은 단계마다(question 'submitted_<단계 key>' = 'yes'). 낸 단계는 빼고 본다. 모두 냈으면 → submitted.
@@ -129,13 +151,14 @@ def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str
         if t == "no":
             return dict(none, state="not_target")
         if t != "yes":
-            return dict(none, state="confirm_target")
+            # 고르기 전에도 기한이 비면 안 된다: 갈래 첫 기한이 같으면 그 날짜(지났어도 '지남'으로 단정하지 않는다)
+            return dict(none, state="confirm_target", due=common_first_due(signal))
     if signal.get("stages"):
         stages = signal["stages"]
         if any(x.get("track") for x in stages):
             mine = [x for x in stages if x.get("track") and x["track"] == answers.get("track")]
             if not mine:
-                return {"state": "choose_track", "due": None, "stages": stages}
+                return {"state": "choose_track", "due": common_first_due(signal), "stages": stages}
             stages = mine
     else:
         stages = [{"key": "due", "due": signal["due"], "label": signal.get("due_label")}]

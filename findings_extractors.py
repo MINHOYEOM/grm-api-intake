@@ -415,7 +415,7 @@ _FDA483_FORM_HEADER_LEAK_RE = re.compile(
     r"|NAME\s+AND\s+TITLE\s+OF\s+INDI"
     r"|DISTRICT\s+(?:OFFICE\s+)?ADDRESS"
     r"|STREET\s+A[DO0]{2}RESS"
-    r"|DATE\(S\)\s*OF\s*INS[A-Za-z~!|.]{0,8}"
+    r"|DATE\([S$]\)\s*OF\s*INS[A-Za-z~!|.]{0,8}"
     r"|\bFE[I1l/]?\s*NUMBER\b)")
 
 
@@ -445,11 +445,64 @@ def _fda483_est_words(text: str) -> list[str]:
             for w in re.findall(r"[a-z]+", (text or "").lower())]
 
 
+# [12-28] 라벨은 이미 걷혔는데 **값**(주소·실사일·시설 유형)만 표제 앞에 남은 꼴. 라벨이 없어 위 그물이 못 본다
+# (실측 공개분: 196262 `Jecheon, … 27159, Korea (…) | Sterile Drug Manufacturer Procedures designed…` ·
+# 93052 `Producer of Ster ile and Non- Steri l e Dr uq Products Procedures designed…` · 79291).
+# 시설 유형 값은 낱말이 정해져 있으므로, 글자만 모아(띄어쓰기 깨짐 흡수) **전부** 이 낱말로 풀릴 때만 값으로 본다.
+_FDA483_EST_VOCAB = (
+    r"(?:nonsterile|sterile|non|and|or|drugs?|dru[gq]|products?|pharmaceuticals?|human|animal|veterinary|finished|dosage"
+    r"|forms?|active|ingredients?|api|medical|devices?|biologics?|biological|homeopathic|rx|otc|substances?"
+    r"|intermediates?|contract|bulk|licensed|antigen|components?|for|ivds?|own|label)")
+_FDA483_EST_VALUE_RE = re.compile(
+    r"(?:" + _FDA483_EST_VOCAB + r"*(?:manufacturer(?:forivds?)?|outsourcingfacility)"
+    r"|producerof" + _FDA483_EST_VOCAB + r"+|repackerrelabeler|repacker|relabeler)")
+_FDA483_EST_PRODUCER_RE = re.compile(r"producerof")
+_FDA483_VALUE_EVIDENCE_RE = re.compile(
+    r"\b\d{5}(?:-\d{4})?\b|\d{1,2}/\d{1,2}/\d{2,4}|\b\d{10}\b|\|"
+    r"|^\W*\d{1,5}(?:-\d+)?\s+(?:\S+\s+){1,6}(?:Dr|St|Ave|Rd|Blvd|Ln|Lane|Drive|Street|Avenue|Road|Way|Pkwy)\b"
+    r"|\bA[DO0]{2}RESS\b|\bEST[A-Z0-9]{6,}\b")
+_FDA483_VALUE_HEAD_MAX = 260
+
+
+def fda483_is_est_value(text: str) -> bool:
+    """글 전체가 양식의 `시설 유형` 값인가(`API Manufacturer`·`Pr o d uce r o f St e r i l e … Dr u g Pr o d ucts`)."""
+    t = (text or "").strip()
+    return len(t) <= 90 and t[:1].isupper() and bool(
+        _FDA483_EST_VALUE_RE.fullmatch(re.sub(r"[^a-z]", "", t.lower())))
+
+
+def _fda483_strip_value_head(d: str) -> str:
+    """표제 앞에 남은 머리말 **값**을 걷어낸 표제. 확신이 없으면 원본(결과는 언제나 원문의 꼬리).
+
+    문장 머리 앞이 `[주소·날짜 …] <시설 유형>` 일 때만 걷는다. 시설 유형만 있을 때는 `Producer of …` 이거나
+    낱말이 넷 이상일 때만 걷는다 — `Contract Manufacturer Quality agreements are not …` 같은 진짜 문장을
+    자르지 않으려고다(짧은 값은 줄이 살아 있는 수집기가 줄 단위로 걷는다)."""
+    for m in _FDA483_SENTENCE_HEAD_RE.finditer(d, 0, _FDA483_VALUE_HEAD_MAX):
+        pre = d[:m.start()].strip()
+        if not pre:
+            return d
+        if re.search(r"[.?!]\s+[A-Z][a-z]+ [a-z]", pre):
+            return d                                       # 앞에 이미 다른 문장이 있다
+        words = [w for w in re.finditer(r"\S+", pre)]
+        for w in words:                                    # 가장 긴 시설 유형 꼬리
+            tail = pre[w.start():]
+            if not fda483_is_est_value(tail):
+                continue
+            head = pre[:w.start()]
+            if head.strip():
+                ok = bool(_FDA483_VALUE_EVIDENCE_RE.search(head))
+            else:
+                ok = bool(_FDA483_EST_PRODUCER_RE.match(re.sub(r"[^a-z]", "", tail.lower()))) or len(tail.split()) >= 4
+            out = d[m.start():].strip()
+            return out if ok and len(out) >= 30 else d
+    return d
+
+
 def strip_leaked_header_prefix(deficiency: str, est_hint: str = "") -> str:
     """혼입 표제에서 머리말 앞부분을 걷어낸 표제(순수 함수). 혼입이 아니거나 확신이 없으면 원본."""
     d = deficiency or ""
     if not _fda483_is_form_header_leak(d):
-        return d
+        return _fda483_strip_value_head(d)
     end = d.find(". ")
     labels = [m for m in _FDA483_FORM_HEADER_LEAK_RE.finditer(d) if end == -1 or m.start() < end]
     if not labels:
@@ -718,6 +771,8 @@ def _fda_483_observation_rows(
             if recovered == deficiency or _fda483_is_form_header_leak(recovered):
                 continue
             deficiency = recovered
+        else:
+            deficiency = strip_leaked_header_prefix(deficiency, header_hints["establishment_type"])
         if _fda483_is_fragment_title(deficiency) and _FDA483_DATES_FOOTER_DETAIL_RE.search(detail):
             continue
         ordinal = _positive_int(observation.get("number"), default=index)

@@ -93,6 +93,8 @@ jobs:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           MFDS_RSS_BOARD_MODE: ${{ vars.MFDS_RSS_BOARD_MODE || 'all' }}
           MFDS_RSS_BOARD_IDS: ${{ vars.MFDS_RSS_BOARD_IDS || '' }}
+          # 식약처 공고·공지·보도자료 보드(collect_mfds.MFDS_NOTICE_BOARDS) — 기본 꺼짐. 수집기와 대조기가 같은 값을 본다.
+          ENABLE_MFDS_NOTICE_BOARDS: ${{ vars.ENABLE_MFDS_NOTICE_BOARDS || 'false' }}
           # 식약처 RSS 는 보드마다 최근 29건 — 밀려난 글을 게시판 목록으로 대조한다(source_reconcile.mfds_board_list_docs).
           ENABLE_MFDS_BOARD_LIST_RECONCILE: ${{ vars.ENABLE_MFDS_BOARD_LIST_RECONCILE || 'true' }}
           # MHRA 경보 atom 밖 글을 GOV.UK 검색 API 로 대조한다(source_reconcile.fetch_mhra_alert).

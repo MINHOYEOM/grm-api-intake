@@ -60,8 +60,19 @@ class Migration227(unittest.TestCase):
     def test_reach_not_scope(self) -> None:
         # 화면 계약의 scope 는 공고 대상 글이다 — 회수·처분 줄의 범위 코드는 reach 로만 준다
         b = body(UP)
-        self.assertIn("'reach', case when o.scopes is not null then to_jsonb(o.scopes) end", b)
+        self.assertIn("'reach', nullif(coalesce(to_jsonb(o.scopes), '[]'::jsonb)", b)
         self.assertNotIn("'scope', case", b)
+
+    def test_unlisted_item_is_own_firm_only(self) -> None:
+        # 허가 자료에 없는 자기 회사 제품: 업체 키가 회원 회사 키와 같고 비지 않을 때만, 허가 표에 있는 품목은 own_link 몫
+        b = body(UP)
+        self.assertIn("public.mfds_entp_key(sp.firm_name) <> ''", b)
+        self.assertIn("public.mfds_entp_key(sp.firm_name) in (select distinct p.entp_key from prods p)", b)
+        self.assertIn("not exists (select 1 from public.mfds_permit_item i where i.item_seq = sp.item_seq)", b)
+        self.assertIn("'[\"unlisted_item\"]'::jsonb", b)
+        self.assertIn("'unlisted_items', o.unlisted_names", b)
+        # 한 원문은 한 줄: 세 갈래를 union 으로 묶는다
+        self.assertIn("union select raw_signal_id from own_unlisted) x", b)
 
     def test_added_at_is_ingested_at(self) -> None:
         self.assertIn("'added_at', o.ingested_at", body(UP))

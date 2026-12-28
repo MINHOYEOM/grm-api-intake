@@ -4,6 +4,9 @@
 -- 더하는 것
 --   - 등록 회사 제품에 223 이 이은 회수·처분(match.seqs = 그 제품, match.check_seqs = 같은 업체 제품 후보가 여럿).
 --   - 그 회사가 받은 처분 가운데 회사·적합판정·제형 전체에 미치는 것(reach 코드 배열·forms 를 원문 범위 그대로, 판정하지 않는다). 화면 계약의 scope(공고 대상 글)와 겹치지 않게 이 줄들엔 scope 를 내보내지 않는다.
+--   - 등록 회사 자신의 제품인데 허가 자료(222)에 없는 품목(한약제제·의약외품 등, 또는 223 이 품목을 찾지 못한 제품)의
+--     회수·처분: 그 제품 줄의 업체 키가 회원 회사 키와 같을 때만. reach 에 'unlisted_item', unlisted_items 에 원문 제품명 그대로.
+--     같은 원문이 허가 목록 제품에도 이어졌으면 한 줄로 나온다(match 와 reach 가 함께). 업체 키가 비거나 다른 줄은 잇지 않는다.
 --   - sources[].kinds: 그 자료로 확인한 갈래. 재평가 공고 term, 회수·처분 own. 허가 자료는 갈래가 아니다([]).
 --     회수·처분의 ok_at 은 sync_state job='signal_link'. 없으면 null(화면은 '확인하지 못함').
 --   - summary: 이미 공개된 국문 지적(findings.finding_text_ko, 공개 조건 그대로)을 그대로 잇는다. 공개된 글이 없는 원문은 싣지 않는다.
@@ -70,13 +73,27 @@ as $$
      where sc.source_kind = 'admin-action'
        and sc.scopes && array['firm', 'gmp_cert', 'dosage_form']::text[]
        and public.mfds_entp_key(sc.firm_name) in (select distinct p.entp_key from prods p)
+  ), own_unlisted as (
+    -- 등록 회사 자신의 제품인데 허가 자료에 없는 품목. 품목코드가 허가 표에 없거나(223 basis code) 품목을 못 찾은 줄(none).
+    -- 허가 표에 있는 품목(다른 회사 것 포함)은 여기서 잇지 않는다 — 그건 own_link 몫이다.
+    select sp.raw_signal_id,
+           jsonb_agg(distinct sp.mention order by sp.mention) filter (where sp.mention <> '') as names
+      from public.mfds_signal_product sp
+     where sp.firm_name <> ''
+       and public.mfds_entp_key(sp.firm_name) <> ''
+       and public.mfds_entp_key(sp.firm_name) in (select distinct p.entp_key from prods p)
+       and (sp.item_seq is null
+            or not exists (select 1 from public.mfds_permit_item i where i.item_seq = sp.item_seq))
+     group by sp.raw_signal_id
   ), own as (
     select r.raw_signal_id, r.source_kind, r.title, r.published_date, r.official_url, r.ingested_at,
-           l.seqs, l.check_seqs, o.scopes, o.forms
-      from (select raw_signal_id from own_link union select raw_signal_id from own_scope) x
+           l.seqs, l.check_seqs, o.scopes, o.forms, (u.raw_signal_id is not null) as unlisted, u.names as unlisted_names
+      from (select raw_signal_id from own_link union select raw_signal_id from own_scope
+            union select raw_signal_id from own_unlisted) x
       join public.raw_signals r on r.raw_signal_id = x.raw_signal_id
       left join own_link l on l.raw_signal_id = x.raw_signal_id
       left join own_scope o on o.raw_signal_id = x.raw_signal_id
+      left join own_unlisted u on u.raw_signal_id = x.raw_signal_id
      where r.source = 'MFDS' and r.source_kind in ('recall-quality', 'admin-action')
        and r.published_date ~ '^\d{4}-\d{2}-\d{2}$'
        -- 지적사항 공개 조건(findings_public_read 와 같은 식)을 만족하는 글이 하나도 없는 원문은 뺀다.
@@ -146,8 +163,11 @@ as $$
                'added_at', o.ingested_at,
                'match', jsonb_strip_nulls(jsonb_build_object('seqs', o.seqs, 'check_seqs', o.check_seqs)))
              || jsonb_strip_nulls(jsonb_build_object(
-               'reach', case when o.scopes is not null then to_jsonb(o.scopes) end,
-               'forms', case when cardinality(o.forms) > 0 then to_jsonb(o.forms) end))
+               'reach', nullif(coalesce(to_jsonb(o.scopes), '[]'::jsonb)
+                               || case when o.unlisted then '["unlisted_item"]'::jsonb else '[]'::jsonb end, '[]'::jsonb),
+               'forms', case when cardinality(o.forms) > 0 then to_jsonb(o.forms) end,
+               -- 허가 목록에 없는 제품: 원문에 적힌 제품명 그대로
+               'unlisted_items', o.unlisted_names))
         from own o
       ) all_items), '[]'::jsonb));
 $$;

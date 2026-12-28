@@ -913,6 +913,7 @@ grm-api-intake/
 │  ├─ fixtures/member_deadline_cases.json · test_mfds_reeval.py # 재평가 기한표(deadlines(signal, today), 회원 답 없음) 공용 시험 자료 — 화면 JS·메일이 같은 답(갈래별 단계·날짜 사실 passed·알림 기준 next_due)을 내는지 견준다
 │  ├─ test_member_alert_service.py · sql/member_alert.sql # 알림 메일: 언제·한 번만·한도·멈춘 발송·공개 기록 + 표 권한(격리 PostgreSQL)
 │  ├─ test_wl_sub_bullets_1226.py   # 경고서한 문서 'FDA 요구사항' 목록의 원문 글머리표 'o' → 안쪽 목록 줄(render.request_rows, 끝이 불분명한 줄은 그대로)
+│  ├─ test_firm_names_ko_screen_1229.py # 국문 업체 화면 제목의 국문 이름(firm_names_ko.json 의 screens + firm_ko_en.json) — 식약처 근거가 있는 것만, 영문 화면에는 없음
 │  ├─ test_firm_site_view_1225.py   # 업체 화면 '제조소별 기록' node 시험(제조소=FEI, 이름이 같아도 FEI 가 다르면 다른 줄, FEI 없는 기록은 '제조소 확인 안 됨'으로 남겨 합=전체, 최근 5곳+더 보기, 고르면 두 줄, 1곳이면 종전 화면)
 │  ├─ js/ops_home_render.js · fixtures/ops_home_sample.json · test_ops_center_home_ui.py # 운영 센터 홈 렌더러 Node 시험(직원 태그=DB 필드만·4상태 글자·결재 버튼 상태(처리 중·처리됨·오류)·금지 디자인·금지 문구) + admin 배선 계약(중복 id·숫자 옮겨 오기·테마 토큰·ops_decide 잠금)
 │  ├─ test_ops_center_task.py       # 126 텍스트 계약(검사 순서·42501·권한·10초 중복) + 127 시드 오프라인 검사(행·선 순서·멱등·124 불변) + 업무 지시 시트·이번 주 일 Node 시험·admin 배선(잠금·새로고침)

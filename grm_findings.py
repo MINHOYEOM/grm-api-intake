@@ -1059,7 +1059,7 @@ _LAST_STEP_RULES: tuple[tuple[str, "re.Pattern[str]"], ...] = tuple(
             "the controls were inadequate for creating", "the master production documents", "the master formula",
             "documents were not available", "the retention time for records", "no records were available",
             "the distribution records",
-            "[\"“]?the upkeep of (?:[a-z-]+ ){0,2}?(?:records?|documents?|documentation)")),
+            "[\"“]?the upkeep of (?:[a-z-]+ ){0,2}?(?:records?|documents?|documentation|evidence)")),
         ("quality_unit_oversight", (
             "the implementation of a self-inspection", "the written self-inspection",
             "the assessment to release finished", "senior management",
@@ -1158,8 +1158,10 @@ def last_step_category(text: str, document_type: str) -> str:
 # 기록·문서의 유지관리를 말하는 'maintenance' 는 설비 신호가 아니다. 낱말만 보고 설비/시설로 가던 글(캐나다 고정 문장
 # "The maintenance of records was inadequate.")이 있어, 매칭 전에 이 구절의 낱말만 중립 토큰으로 바꾼다(저장 글은 그대로).
 _RECORD_MAINTENANCE_WORD_RE = re.compile(
-    r"\bmaintenance(?=\s+of\s+(?:the\s+|all\s+|its\s+|these\s+)?(?:[a-z-]+\s+){0,2}?"
-    r"(?:records?|documents?|documentation|logs?|logbooks?)\b)")
+    r"\bmaintenance(?=\s+of\s+(?:the\s+|all\s+|its\s+|these\s+|an?\s+)?(?:[a-z-]+\s+){0,2}?"
+    r"(?:records?|documents?|documentation|logs?|logbooks?|evidence|data\s+governance|(?:quality|technical)\s+agreements?)\b)")
+# 캐나다 고정 문장 "the establishment and/or the maintenance of a data governance plan was inadequate" 는 데이터 완전성이다.
+_DATA_GOVERNANCE_RE = re.compile(r"\bdata\s+governance\b")
 _STAFF_SHORTAGE_RE = re.compile(
     r"\bnumber\s+of(?:\s+[a-z-]+){0,3}\s*(?:personnel|staff|employees|operators)\b[^.]{0,100}?"
     r"\b(?:inadequate|insufficient|not\s+(?:adequate|sufficient))\b"
@@ -1171,7 +1173,7 @@ _STAFF_SHORTAGE_RE = re.compile(
 # 문장이 전부 "The maintenance of (personnel) records was …" 꼴이면 기록 이야기다. 'personnel' 낱말만 보고 교육/작업자로 가던
 # 글("maintenance of personnel records")이 있어 키워드 검사보다 먼저 본다. 다른 문장이 하나라도 섞이면 쓰지 않는다.
 _RECORD_MAINTENANCE_HEAD_RE = re.compile(
-    r"""^[\s"'“‘]*the\s+(?:maintenance|upkeep)\s+of\s+(?:[a-z-]+\s+){0,2}?(?:records?|documents?|documentation|logs?|logbooks?)\b""")
+    r"""^[\s"'“‘]*the\s+(?:maintenance|upkeep)\s+of\s+(?:[a-z-]+\s+){0,2}?(?:records?|documents?|documentation|logs?|logbooks?|evidence)\b""")
 
 
 def classify_finding_category(text: str, document_type: str = "") -> str:
@@ -1214,6 +1216,8 @@ def classify_finding_category(text: str, document_type: str = "") -> str:
         return "training_personnel"
     if found:
         return found
+    if _DATA_GOVERNANCE_RE.search(haystack):   # 앞 규칙이 모두 비껴간 글만 — 다른 분류로 가던 글은 건드리지 않는다
+        return "data_integrity"
     return _last_step_category(haystack, document_type)
 
 

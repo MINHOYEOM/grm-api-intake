@@ -48,6 +48,16 @@ class RecordMaintenanceTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(cat(text), "equipment_facility")
 
+    def test_other_non_equipment_objects_of_maintenance(self) -> None:
+        # 캐나다 고정 문장: 증거·데이터 거버넌스 계획·품질계약서의 'maintenance' 도 설비 신호가 아니다
+        self.assertEqual(
+            cat("The maintenance of evidence was inadequate for manufacturing, packaging, labelling, required testing, storage, and/or distribution, including the respective conditions."),
+            "documentation_records")
+        self.assertEqual(cat("The establishment and/or the maintenance of a data governance plan was inadequate."), "data_integrity")
+        self.assertEqual(
+            cat("The availability, content and/or maintenance of the quality agreements between the suppliers and the company was inadequate."),
+            "material_supplier_control")
+
     def test_maintenance_alone_without_records_is_still_a_signal(self) -> None:
         self.assertEqual(cat("Maintenance logs were not reviewed and the pump was not serviced.", "483"), "equipment_facility")  # 'pump 정비' 문맥은 로그가 아니라 정비
         self.assertEqual(cat("Periodic maintenance was not performed.", "483"), "equipment_facility")

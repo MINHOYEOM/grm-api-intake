@@ -163,6 +163,8 @@ _DEFICIENCY_MIN_COLUMNS = 3
 _CARRIED_EDGE_TOLERANCE_PT = 3.0
 # 표로 잡히지 않은 제목 줄을 다시 찾을 때, 글자 위로 이만큼 올려 칸의 윗선까지 담는다.
 _HEADER_SEARCH_MARGIN_PT = 30.0
+# 막대가 이만큼은 겹쳐야 그 줄에 닿은 것으로 본다(괘선 두께·반올림 오차 제외).
+_REDACTION_BAR_TOUCH_PT = 2.0
 _DEFICIENCY_SEVERITIES = frozenset(("중대", "중요", "기타"))
 # 적힌 총 건수와 원문에 보이는 지적 줄(공백을 모두 뺀 본문 기준) — `deficiency_row_gap`.
 _STATED_TOTAL_RE = re.compile(
@@ -261,6 +263,8 @@ class _AttachmentParse:
     # [상세보기 결정론 승격 2026-07-02] periodic PDF 지적 표 구조 추출 결과 + 관측 상태.
     deficiencies: list[dict[str, str]] = field(default_factory=list)
     covered_words: int = 0   # 검은 막대에 덮인 단어 수(PDF). 0보다 크면 요약을 보류한다
+    withheld_rows: int = 0       # 가려져 싣지 않은 지적 줄 수(막대가 닿은 줄 + `0000` 줄)
+    unlocated_tables: int = 0    # 막대가 닿았는데 어느 줄인지 못 가려 통째로 뺀 지적 표 수
     deficiency_table_status: str = ""  # extracted|empty|unreadable|gate-degraded|parse-fail|skipped-type
 
 
@@ -480,16 +484,21 @@ def deficiency_row_gap(payload: dict[str, Any]) -> str:
     원문의 지적 줄은 '중요 [별표 1] …' 처럼 중대도 바로 뒤에 근거가 오는 자리로 센다. 적힌
     총 건수는 한 줄에 여러 지적이 든 결과서가 많아 같아야 하는 값이 아니다 — 총 건수가
     있는데 한 줄도 못 읽었거나, 읽은 줄이 총 건수보다 많을 때만 어긋난 것으로 본다.
-    가려진 글이 있는 결과서는 빠진 줄이 정상이라 세지 않는다.
+    가려져 싣지 않은 줄(`gmp_deficiency_withheld_rows`)은 읽은 것으로 친다. 그 수를 남기기
+    전에 저장된 가려진 결과서는 견줄 수 없어 건너뛴다.
     """
-    if payload.get("attachment_covered_words") or not payload.get("gmp_deficiency_table_status"):
+    withheld = int(payload.get("gmp_deficiency_withheld_rows") or 0)
+    if not payload.get("gmp_deficiency_table_status") or (
+            payload.get("attachment_covered_words") and not withheld):
         return ""
     text = str(payload.get("attachment_text") or "")
     rows = len(payload.get("gmp_deficiencies") or [])
     seen = len(_VISIBLE_ROW_RE.findall(re.sub(r"\s+", "", text)))
     stated = stated_deficiency_total(text)
-    if rows < seen or (stated and not rows) or (stated is not None and rows > stated):
-        return f"원문 지적 줄 {seen} · 적힌 총 건수 {'없음' if stated is None else stated} · 읽은 줄 {rows}"
+    accounted = rows + withheld
+    if accounted < seen or (stated and not accounted) or (stated is not None and rows > stated):
+        return (f"원문 지적 줄 {seen} · 적힌 총 건수 {'없음' if stated is None else stated}"
+                f" · 읽은 줄 {rows} · 가려져 싣지 않은 줄 {withheld}")
     return ""
 
 
@@ -642,27 +651,54 @@ def _pdf_covered_word_rects(page: Any, bars: list[Any]) -> list[Any]:
     return covered
 
 
+def _is_row_piece(table_row: Any) -> bool:
+    """막대 테두리가 칸을 쪼개 생긴 조각 줄인가 — 칸 절반 이상이 None."""
+    cells = list(getattr(table_row, "cells", None) or ())
+    return bool(cells) and sum(not c for c in cells) * 2 >= len(cells)
+
+
+def _bar_touches(bar: Any, box: Any) -> bool:
+    """막대가 칸(표)에 실제로 걸쳤는가. 괘선에 살짝 닿은 정도는 세지 않는다."""
+    overlap = bar & box
+    return (not overlap.is_empty and overlap.width >= _REDACTION_BAR_TOUCH_PT
+            and overlap.height >= _REDACTION_BAR_TOUCH_PT)
+
+
 def _pdf_redacted_row_indices(
-    table: Any, row_count: int, covered: list[Any],
+    table: Any, row_count: int, covered: list[Any], bars: list[Any] | None = None,
 ) -> frozenset[int]:
-    """가려진 단어가 걸린 표 행 인덱스 집합. 행을 특정 못 하면 **표 전체**를 반환.
+    """가려진 표 행 인덱스 집합. 행을 특정 못 하면 **표 전체**를 반환."""
+    return _pdf_redacted_rows(table, row_count, covered, bars or [])[0]
+
+
+def _pdf_redacted_rows(
+    table: Any, row_count: int, covered: list[Any], bars: list[Any],
+) -> tuple[frozenset[int], bool]:
+    """(가려진 표 행 인덱스 집합, 어느 행인지 가렸는가). 못 가리면 (표 전체, False).
+
+    막대 아래 글자가 이미 지워진 결과서도 있다. 덮인 단어가 없어도 막대가 닿은 줄은 앞뒤가
+    끊긴 문장이라 싣지 않는다.
 
     ★fail-closed 다. 가림막이 있는 페이지에서 좌표를 행에 대응시키지 못하면 그건
     "안 가려졌다"가 아니라 "모른다"이고, 모르는 채로 내보내면 가드가 없는 것과 같다.
     가림막이 **없는** 페이지는 `covered` 가 비어 있어 여기 오기 전에 빠진다.
     """
-    if not covered:
-        return frozenset()
+    if not covered and not bars:
+        return frozenset(), True
     everything = frozenset(range(row_count))
     try:
         import fitz  # type: ignore[import-not-found]
         table_rows = list(table.rows)
         table_rect = fitz.Rect(table.bbox)
     except Exception:      # noqa: BLE001 — 기하 정보 없음 = 판정 불능
-        return everything
+        return everything, False
+    bars = [bar for bar in bars if _bar_touches(bar, table_rect)]
+    if not covered and not bars:
+        return frozenset(), True
     if len(table_rows) != row_count:           # extract() 와 행 수가 어긋나면 대응 불가
-        return everything
+        return everything, False
     hit: set[int] = set()
+    placed: set[int] = set()
     attributed: set[int] = set()
     for row_index, table_row in enumerate(table_rows):
         for cell in getattr(table_row, "cells", None) or ():
@@ -673,23 +709,28 @@ def _pdf_redacted_row_indices(
                 if _rect_mostly_inside(cell_rect, word_rect):
                     hit.add(row_index)
                     attributed.add(word_index)
+            for bar_index, bar in enumerate(bars):
+                if _bar_touches(bar, cell_rect):
+                    hit.add(row_index)
+                    placed.add(bar_index)
     # 완결성 검사 — 표 안에 있는데 **어느 칸에도** 안 붙은 가려진 단어가 남으면(병합 셀·
     # 좌표 누락) 어느 행이 오염됐는지 말할 수 없다 → 표 전체를 버린다.
     for word_index, word_rect in enumerate(covered):
         if word_index not in attributed and _rect_mostly_inside(table_rect, word_rect):
-            return everything
+            return everything, False
+    if len(placed) < len(bars):
+        return everything, False
     # 막대 테두리가 칸을 쪼개면 한 지적이 여러 줄로 읽힌다(둘째 줄부터 칸 절반 이상이 None).
     # 조각 하나라도 가려졌으면 그 지적의 조각을 모두 버린다.
     group: list[int] = []
     for row_index, table_row in enumerate([*table_rows, None]):
-        cells = list(getattr(table_row, "cells", None) or ())
-        if table_row is not None and cells and sum(not c for c in cells) * 2 >= len(cells):
+        if table_row is not None and _is_row_piece(table_row):
             group.append(row_index)
             continue
         if hit.intersection(group):
             hit.update(group)
         group = [row_index]
-    return frozenset(hit)
+    return frozenset(hit), True
 
 
 def _match_deficiency_header(rows: list[list[str | None]]) -> tuple[int | None, dict[str, int | None]]:
@@ -923,11 +964,14 @@ def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
     return out
 
 
-def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, str]]:
+def _extract_deficiency_table(
+    data: bytes, doc_id: str = "", withheld: dict[str, int] | None = None,
+) -> list[dict[str, str]]:
     """PDF 바이트에서 지적사항 표를 결정론 추출(PyMuPDF find_tables). 없으면 [].
 
     페이지 걸친 다중 표를 누적. 개별 표/페이지 파싱 예외는 건너뛰되(부분 성공 우선),
     문서 열기 실패는 상위로 전파(호출부가 parse-fail 로 강등). OCR·LLM 없음.
+    `withheld` 를 주면 가려져 싣지 않은 줄 수(rows)와 줄을 못 가린 표 수(tables)를 담는다.
 
     ★[가림막 가드 2026-08-27] 검은 막대에 덮인 단어가 든 행은 산출에서 제외한다. 막대는
     글자를 지운 게 아니라 위에 덧그린 벡터라 `get_text()` 가 아래를 읽어 버리기 때문이다
@@ -942,6 +986,7 @@ def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, s
         return []
     out: list[dict[str, str]] = []
     guarded_rows = 0
+    unlocated_tables = 0
     unread_pages: list[int] = []
     carried: _CarriedTable | None = None
     with fitz.open(stream=data, filetype="pdf") as doc:
@@ -954,15 +999,19 @@ def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, s
                 continue
             if not tables:
                 continue
-            covered = _pdf_covered_word_rects(page, _pdf_redaction_bars(page))
+            bars = _pdf_redaction_bars(page)
+            covered = _pdf_covered_word_rects(page, bars)
             for table in tables:
                 try:
                     extracted = table.extract()
                 except Exception:
                     carried = None
                     continue
-                redacted = _pdf_redacted_row_indices(table, len(extracted), covered)
-                guarded_rows += len(redacted)
+                redacted, located = _pdf_redacted_rows(table, len(extracted), covered, bars)
+                # 조각은 앞줄에 딸린 것이라 세지 않는다.
+                whole = [i for i in redacted
+                         if not (located and _is_row_piece(table.rows[i]))]
+                lead = 0
                 header_idx, colmap = _match_deficiency_header(extracted)
                 edges = _table_column_edges(table)
                 if header_idx is not None:
@@ -981,15 +1030,19 @@ def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, s
                         if redacted.intersection(range(lead)) or any(
                                 map(_is_zero_masked, tail.values())):
                             out.pop()
+                            guarded_rows += 1
                             carried.last_kept = False
                             break
                         for name, text in tail.items():
                             out[-1][name] = f"{out[-1][name]} {text}".strip()
                     extracted = extracted[lead:]
                     redacted = frozenset(i - lead for i in redacted if i >= lead)
+                    whole = [i - lead for i in whole if i >= lead]
                     # 제목 줄을 앞에 붙이므로 가려진 줄 번호도 한 칸씩 민다.
                     extracted = [carried.header, *extracted]
                     redacted = frozenset(i + 1 for i in redacted)
+                    whole = [i + 1 for i in whole]
+                    header_idx = 0
                     carried.page = page_no
                 else:
                     if any(_clean_deficiency_cell(cell) in _DEFICIENCY_SEVERITIES
@@ -1000,14 +1053,20 @@ def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, s
                     continue
                 rows = _normalize_deficiency_table(extracted, redacted_rows=redacted)
                 out.extend(rows)
+                unlocated_tables += not located
+                guarded_rows += sum(i > header_idx for i in whole) + sum(
+                    any(_is_zero_masked(cell) for cell in row)
+                    for i, row in enumerate(extracted) if i > header_idx and i not in redacted)
                 if len(extracted) > 1:
                     carried.last_kept = len(rows) > len(_normalize_deficiency_table(
                         extracted[:-1], redacted_rows=redacted))
     # 가드가 조용히 먹으면 "표가 없는 문서"와 구분이 안 된다 — 원천이 감춘 것과 우리가
-    # 못 읽은 것은 다른 값이다. status/raw_payload 는 바이트 불변으로 두고(발행 계약 유지)
-    # 로그로만 남긴다. status 어휘 신설은 별건이다(GRM_SYSTEM.md §6.2).
+    # 못 읽은 것은 다른 값이다. 수를 로그와 raw_payload(`gmp_deficiency_withheld_rows`)에 남긴다.
+    if withheld is not None:
+        withheld.update(rows=guarded_rows, tables=unlocated_tables)
     if guarded_rows:
         log("WARN", f"MFDS GMP 지적 표 가림막 가드 — 가려진 표 행 {guarded_rows}개 제외"
+                    f"{f' · 줄을 못 가린 표 {unlocated_tables}개' if unlocated_tables else ''}"
                     f"{f': {doc_id}' if doc_id else ''}")
     if unread_pages:
         log("WARN", f"MFDS GMP 지적 표 — 읽지 못한 표가 있는 쪽 {sorted(set(unread_pages))}"
@@ -1163,8 +1222,9 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
         text, status = "", "unknown-format"
 
     deficiency = _assess_deficiency(text)
+    withheld: dict[str, int] = {}
     deficiencies, table_status = _parse_deficiency_table(
-        data, file_format, text, deficiency, doc_id)
+        data, file_format, text, deficiency, doc_id, withheld)
     # 표 행이 추출됐는데 본문 판정만 unknown 인 모순을 막는다(소급 백필과 같은 함수).
     deficiency = assess_deficiency_with_rows(text, len(deficiencies))
     if covered_words:
@@ -1174,9 +1234,12 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
         file_format=file_format,
         text=text,
         deficiency=deficiency,
-        # 가려진 단어가 하나라도 있으면 요약은 싣지 않는다 — 남은 글만 이으면 온전한 지적처럼 읽힌다.
-        deficiency_excerpt="" if covered_words else _extract_deficiency_excerpt(text),
+        # 가려진 데가 하나라도 있으면 요약은 싣지 않는다 — 남은 글만 이으면 온전한 지적처럼 읽힌다.
+        deficiency_excerpt=("" if covered_words or withheld.get("rows")
+                            else _extract_deficiency_excerpt(text)),
         covered_words=covered_words,
+        withheld_rows=withheld.get("rows", 0),
+        unlocated_tables=withheld.get("tables", 0),
         bytes_downloaded=len(data),
         pages=pages,
         deficiencies=deficiencies,
@@ -1186,6 +1249,7 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
 
 def _parse_deficiency_table(
     data: bytes, file_format: str, text: str, deficiency: str, doc_id: str,
+    withheld: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, str]], str]:
     """지적 표 추출 오케스트레이션(플래그·유형분기·품질게이트). 반환 (rows, status).
 
@@ -1217,7 +1281,7 @@ def _parse_deficiency_table(
         # PDF 경로에만 doc_id 를 넘긴다 — 가림막 가드가 발동하면 어느 문서인지 로그로
         # 남아야 한다(hwpx 경로는 좌표 가드가 없어 넘길 것이 없다).
         rows = (_extract_hwpx_deficiency_table(data) if file_format == "hwpx"
-                else _extract_deficiency_table(data, doc_id))
+                else _extract_deficiency_table(data, doc_id, withheld))
     except Exception as e:  # noqa: BLE001 — 파싱 붕괴는 degrade(요약카드 유지)
         log("WARN", f"MFDS GMP 지적 표 추출 실패({type(e).__name__}) — 요약카드 유지: {doc_id}")
         return [], "parse-fail"
@@ -1302,7 +1366,7 @@ def _body(raw: dict[str, str], attachment: _AttachmentParse,
     parts = []
     if attachment.deficiency_table_status == "unreadable":
         parts.append("⚠️ 결함표 판독 불명 — 원문 대조 필요")
-    elif attachment.covered_words and not attachment.deficiencies:
+    elif (attachment.covered_words or attachment.withheld_rows) and not attachment.deficiencies:
         parts.append("⚠️ 원문에 가려진 글이 있어 지적 요약 보류 — 원문 확인 필요")
     elif manual_review:
         parts.append("⚠️ 첨부 자동판독 불가 — 지적사항 유무 수동 확인 필요 "
@@ -1359,6 +1423,10 @@ def attachment_payload_fields(attachment: _AttachmentParse,
         out["attachment_parse_error"] = attachment.error
     if attachment.covered_words:
         out["attachment_covered_words"] = attachment.covered_words
+    if attachment.withheld_rows:
+        out["gmp_deficiency_withheld_rows"] = attachment.withheld_rows
+    if attachment.unlocated_tables:
+        out["gmp_deficiency_unlocated_tables"] = attachment.unlocated_tables
     if attachment.text:
         out["attachment_text"] = attachment.text
     if attachment.deficiency_excerpt:
@@ -1374,7 +1442,7 @@ def attachment_payload_fields(attachment: _AttachmentParse,
 
 def attachment_manual_review(attachment: _AttachmentParse) -> bool:
     """`_to_item` 의 manual_review 판정과 같은 식(재수집 CLI 공용)."""
-    if attachment.covered_words and not attachment.deficiencies:
+    if (attachment.covered_words or attachment.withheld_rows) and not attachment.deficiencies:
         return True      # 가려진 글이 있어 요약을 보류한 문서 — 사람이 원문을 본다
     return attachment.deficiency_table_status == "unreadable" or (
         attachment.deficiency == "unknown" and attachment.status not in ("pdf-ok", "hwpx-ok")

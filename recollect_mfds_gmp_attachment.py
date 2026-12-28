@@ -127,6 +127,7 @@ _ATTACHMENT_KEYS = (
     "attachment_deficiency_assessment", "manual_review_required", "attachment_parse_error",
     "attachment_text", "attachment_deficiency_excerpt", "gmp_deficiencies",
     "gmp_deficiency_table_status", "attachment_covered_words",
+    "gmp_deficiency_withheld_rows", "gmp_deficiency_unlocated_tables",
 )
 
 

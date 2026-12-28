@@ -1383,6 +1383,84 @@ class TestContinuedTable(unittest.TestCase):
             [(self.X, 60, [tail("셋째 쪽"), self._row(3)], ())]])
         self.assertEqual(out, ["지적 1번 내용", "지적 3번 내용"])
 
+    def _with_bar(self, data, page, rect):
+        import fitz
+        doc = fitz.open(stream=data, filetype="pdf")
+        doc[page].draw_rect(fitz.Rect(*rect), color=(0, 0, 0), fill=(0, 0, 0))
+        out = doc.tobytes()
+        doc.close()
+        return out
+
+    def _withheld(self, data):
+        count = {}
+        rows = g._extract_deficiency_table(data, "doc", count)
+        return [r["summary"] for r in rows], count
+
+    def test_bar_with_nothing_under_it_still_drops_the_row(self):
+        """막대 아래 글자가 이미 지워진 결과서 — 남은 앞말만 지적으로 싣지 않고 수를 남긴다."""
+        data = self._pdf([self._first(self._row(1)),
+                          [(self.X, 60, [self._row(2), self._row(3), self._row(4)], ())]])
+        out, count = self._withheld(self._with_bar(data, 1, (330, 90, 430, 108)))
+        self.assertEqual(out, ["지적 1번 내용", "지적 2번 내용", "지적 4번 내용"])
+        self.assertEqual(count, {"rows": 1, "tables": 0})
+
+    def test_bar_off_the_rows_changes_nothing(self):
+        data = self._pdf([self._first(self._row(1), self._row(2))])
+        for name, rect in {"표 바깥": (330, 300, 430, 318),
+                           "괘선에 살짝 닿음": (330, 577, 430, 595)}.items():
+            with self.subTest(name):
+                out, count = self._withheld(self._with_bar(data, 0, rect))
+                self.assertEqual(out, ["지적 1번 내용", "지적 2번 내용"])
+                self.assertEqual(count, {"rows": 0, "tables": 0})
+
+    def test_withheld_rows_are_counted_once(self):
+        tail = ["", "", "", "이어진 뒷말", ""]
+        masked = ["제조", "기타", "[별표 1] 9.1", "0000 0000", "보완완료"]
+        first = self._first(self._row(1), self._row(2))
+        cases = {
+            "가려진 두 줄": (1, 2, [[(self.X, 500, [self.KO, self._row(1), self._row(2),
+                                             self._row(3)], (1, 3))]]),
+            "뒷말이 가려진 지적": (2, 1, [first, [(self.X, 60, [tail, self._row(3)], (0,))]]),
+            "앞이 가려진 지적": (2, 1, [self._first(self._row(1), self._row(2), covered=(2,)),
+                                 [(self.X, 60, [tail, self._row(3)], ())]]),
+            "0000 줄": (2, 1, [[(self.X, 500, [self.KO, self._row(1), masked, self._row(2)], ())]]),
+        }
+        for name, (kept, dropped, pages) in cases.items():
+            with self.subTest(name):
+                out, count = self._withheld(self._pdf(pages))
+                self.assertEqual((len(out), count["rows"]), (kept, dropped))
+
+    def test_bar_that_fits_no_row_drops_the_table_and_is_marked(self):
+        import fitz
+        table = _StubTable([_StubRow([(0, 0, 40, 20)]), _StubRow([(0, 20, 40, 40)])], (0, 0, 100, 40))
+        bar = fitz.Rect(60, 5, 95, 15)
+        self.assertEqual(g._pdf_redacted_rows(table, 2, [], [bar]), (frozenset({0, 1}), False))
+        self.assertEqual(g._pdf_redacted_rows(table, 2, [], []), (frozenset(), True))
+        data = self._pdf([self._first(self._row(1), self._row(2))])
+        with mock.patch.object(g, "_pdf_redacted_rows", return_value=(frozenset({0, 1, 2}), False)):
+            self.assertEqual(self._withheld(data), ([], {"rows": 2, "tables": 1}))
+
+    def test_withheld_count_reaches_the_payload_and_holds_the_summary(self):
+        """줄을 모두 뺀 결과서가 끊긴 요약문으로 대신 실리지 않는다."""
+        title = "의약품 제조소 정기 실태조사 결과"
+        text = f"{title} 평가 결과: 지적(보완)사항 있음 품질경영 기타 [별표 1] 제1호 앞말"
+        with mock.patch.object(g, "_get_bytes", return_value=b"%PDF-1.7"), \
+                mock.patch.object(g.time, "sleep"), \
+                mock.patch.object(g, "_deficiency_table_enabled", return_value=True), \
+                mock.patch.object(g, "_pdf_uncovered", return_value=(b"x", 0)), \
+                mock.patch.object(g, "_extract_pdf_text", return_value=(text, "pdf-ok")), \
+                mock.patch.object(g, "_extract_deficiency_table",
+                                  side_effect=lambda d, i, w: w.update(rows=2, tables=1) or []):
+            parsed = g._parse_attachment("doc")
+        self.assertEqual(parsed.deficiency_excerpt, "")
+        self.assertTrue(g.attachment_manual_review(parsed))
+        fields = g.attachment_payload_fields(parsed, True)
+        self.assertEqual(fields["gmp_deficiency_withheld_rows"], 2)
+        self.assertEqual(fields["gmp_deficiency_unlocated_tables"], 1)
+        from recollect_mfds_gmp_attachment import _ATTACHMENT_KEYS
+        self.assertLessEqual({"gmp_deficiency_withheld_rows", "gmp_deficiency_unlocated_tables"},
+                             set(_ATTACHMENT_KEYS))
+
     def test_unread_table_leaves_a_warning(self):
         moved = tuple(x + (0 if i in (0, 5) else 12) for i, x in enumerate(self.X))
         with mock.patch.object(g, "log") as log:
@@ -1432,8 +1510,16 @@ class DeficiencyRowGapTest(unittest.TestCase):
     def test_several_findings_in_one_row_is_quiet(self):
         self.assertEqual(self._gap(1, "지적사항 분류 : 기타 5건 제조 기타 [별표 1] - 가 - 나"), "")
 
-    def test_covered_or_untried_documents_are_not_compared(self):
+    def test_covered_documents_without_a_count_are_not_compared(self):
         self.assertEqual(self._gap(1, attachment_covered_words=4), "")
+
+    def test_withheld_rows_count_as_accounted(self):
+        self.assertEqual(self._gap(1, gmp_deficiency_withheld_rows=2), "")
+        self.assertEqual(self._gap(0, gmp_deficiency_withheld_rows=3, attachment_covered_words=9), "")
+        self.assertIn("가려져 싣지 않은 줄 1", self._gap(1, gmp_deficiency_withheld_rows=1))
+        self.assertTrue(self._gap(1, gmp_deficiency_withheld_rows=1, attachment_covered_words=9))
+
+    def test_untried_documents_are_not_compared(self):
         self.assertEqual(self._gap(0, gmp_deficiency_table_status=""), "")
 
     def test_gap_reaches_the_collection_health(self):

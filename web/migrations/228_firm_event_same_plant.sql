@@ -7,7 +7,8 @@
 --   * 응답에 'names'(화면 문서의 업체 이름들)와 사건별 'other_name' 이 는다. 기존 키는 그대로다.
 --   * FDA 실사 자료의 legal_name 은 실사 당시가 아니라 **지금 등록된 이름**이다 → 화면은 'FDA 등록 이름'으로 적는다.
 --   * firm_alias 는 건드리지 않는다(검색·묶음이 함께 바뀐다).
--- 표·예약·데이터 변경 없음. 211 이 먼저 적용돼 있어야 한다.
+--   * 220 의 빈 FEI 판정 함수도 같은 정의로 남긴다(아래 [220 고침]).
+-- 표·예약·데이터 변경 없음. 211·220 이 먼저 적용돼 있어야 한다.
 -- 되돌리기: web/migrations/rollback/228_firm_event_same_plant_down.sql
 -- 상태: 미적용 — 대표 승인 뒤 적용 담당이 실행한다.
 
@@ -230,6 +231,74 @@ $$;
 
 revoke all on function public.firm_event_timeline(text) from public, anon, authenticated;
 grant execute on function public.firm_event_timeline(text) to anon, authenticated;
+
+-- [220 고침 2026-12-29] 빈 FEI 판정이 편지마다 본문 비교를 처음부터 되풀이해 매일 연결 작업이 8초 제한에 걸렸다.
+--   hit·by_inspection 을 한 번만 계산하게 했다(as materialized 두 곳, 그 밖은 220 그대로).
+--   운영 함수는 12-29 에 먼저 고쳤고 여기 본문은 그것과 같다 → 228 을 적용해도 바뀌지 않는다. 되돌리기에서도 되돌리지 않는다.
+create or replace function public.grm_wl_fei_record_plan(p_since timestamptz, p_id_prefix text default '')
+returns table (raw_signal_id text, firm_name text, empty_rows integer, fei text, reason text)
+language sql
+stable
+set search_path = public
+as $$
+  with t as materialized (
+    select f.raw_signal_id, min(f.firm_name) as firm_name, min(f.firm_key) as firm_key, max(coalesce(f.country_key, '')) as country_key,
+           max(f.published_date) as d, (count(*) - count(f.fei))::integer as empty_rows, min(f.fei) as fei_min, max(f.fei) as fei_max,
+           max(f.ingested_at) filter (where f.fei is null) as last_in
+      from public.findings f
+     where f.source = 'FDA Warning Letter' and f.raw_signal_id not like 'rawsig-201afd62969f%'
+       and starts_with(f.raw_signal_id, p_id_prefix)
+     group by f.raw_signal_id
+    having count(*) > count(f.fei)
+  ),
+  w as materialized (
+    select t.*, s.fei as s_fei, s.ended_on from t left join public.wl_inspection_statement s on s.raw_signal_id = t.raw_signal_id
+     where t.d ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+       and (t.last_in >= p_since
+            or exists (select 1 from public.raw_signal_versions v where v.raw_signal_id = t.raw_signal_id and v.valid_to >= p_since))
+  ),
+  by_statement as (
+    select w.raw_signal_id, w.s_fei as fei from w
+     where w.s_fei is not null
+       and exists (select 1 from public.fda_inspections i where i.fei_number = w.s_fei and i.inspection_end_date = any(w.ended_on))
+  ),
+  near as (
+    -- 같은 업체 키·나라의 앞선 3년 실사만 본문과 견준다.
+    select distinct w.raw_signal_id, i.fei_number, i.inspection_end_date as ed, w.ended_on
+      from w join public.fda_inspections i on i.firm_key = w.firm_key and i.country_key = w.country_key
+         and i.inspection_end_date <= w.d::date and w.d::date - i.inspection_end_date <= 1095
+     where w.firm_key <> '' and w.country_key <> ''
+  ),
+  b as materialized (
+    select r.raw_signal_id, public.grm_wl_body_line(r.raw_json) as body
+      from public.raw_signals r where r.raw_signal_id in (select n.raw_signal_id from near n)
+  ),
+  hit as materialized (
+    select n.raw_signal_id, array_agg(distinct n.fei_number) as feis, min(b.body) as body
+      from near n join b on b.raw_signal_id = n.raw_signal_id
+     where n.ed = any(coalesce(n.ended_on, '{}'::date[])) or public.grm_wl_states_inspection(b.body, n.ed)
+     group by n.raw_signal_id
+  ),
+  by_inspection as materialized (
+    select h.raw_signal_id, h.feis,
+           (select array_agg(distinct x[1]) from regexp_matches(h.body, 'FEI[^0-9]{0,25}([0-9]{7,10})', 'g') x) as written
+      from hit h
+  )
+  select w.raw_signal_id, w.firm_name, w.empty_rows, q.fei,
+         case when q.why like 'ok%' and w.fei_min is not null and (w.fei_min <> q.fei or w.fei_max <> q.fei) then 'filled_diff' else q.why end
+    from w
+    left join by_statement s on s.raw_signal_id = w.raw_signal_id
+    left join by_inspection i on i.raw_signal_id = w.raw_signal_id
+    cross join lateral (
+      select case when s.fei is not null then s.fei when cardinality(i.feis) = 1 then i.feis[1] end as fei,
+             case when s.fei is not null then 'ok_statement'
+                  when cardinality(i.feis) > 1 then 'multiple'
+                  when i.written is not null and not (i.feis[1] = any(i.written)) then 'not_written'
+                  else 'ok_inspection' end as why
+    ) q
+   where s.fei is not null or i.feis is not null;
+$$;
+revoke all on function public.grm_wl_fei_record_plan(timestamptz, text) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
 

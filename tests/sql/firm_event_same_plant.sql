@@ -70,8 +70,11 @@ select public.t_insp(61, 'Innocore Demo', 'innocore demo', '3010034070', '2024-0
 create table public.t_before as
   select k, public.firm_event_timeline(k) as j from (select firm_key as k from public.findings union select firm_key from public.fda_inspections) x;
 
+-- 228 에는 220 의 판정 함수도 들어 있다. 그 함수의 표는 여기 없으므로 만들 때 본문을 확인하지 않는다(시험은 wl_fei_inspection_statement.sql).
+set check_function_bodies = off;
 \ir ../../web/migrations/228_firm_event_same_plant.sql
 \ir ../../web/migrations/228_firm_event_same_plant.sql
+reset check_function_bodies;
 
 -- 실사 목록: 번호 + 다른 이름이면 *.
 create function public.t_list(p_key text) returns text language sql as $$

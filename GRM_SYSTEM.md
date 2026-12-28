@@ -715,6 +715,7 @@ grm-api-intake/
 ├─ glossary_figs.py              # [용어 그림 2026-09-29] 일일 그림 배치 도구 — 후보 순서(queue, 카드 노출 순)·글자 실측(check, 헤드리스 Chrome+Pretendard: viewBox·겹침·상자)·검수 시트(sheet). 그릴지는 세션이 판정
 ├─ glossary_cases_refresh.py       # [트랙 C] 용어사전 사례연결 건수 주간 재측정(findings_search RPC · q/excluded 무변형 · 0건은 종전 값 유지 · 20% 실패 시 중단)
 ├─ findings_facets_refresh.py      # [검색 유입] 분류·국가·기관 모음 페이지 정본 재측정(findings_search RPC · anon=공개 RLS · 표본 미달 제외·모르는 기관 코드는 실패)
+├─ findings_refresh_bundle.py      # [묶음 갱신 2026-12-28] 문서·집계·월간을 PR 하나로 낼 때의 판정(문지기 하나라도 걸리면 사람 검토)과 PR 본문. 네트워크·DB 없음 (grm-findings-refresh-bundle.yml)
 ├─ fda_citation_firms_refresh.py   # [지적 조항 × 업체 2026-11-10] 업체·조항 페이지 블록 정본 web/data/fda_citation_firms.json 재생성(fda_inspection_citations 133 · service_role 읽기 · 제조소(FEI+업체명) 단위 집계, 21 CFR 인용만 · 지적 본문·주소·inspection_id 없음 · 0행/형식/제조소 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ clause_outcome_refresh.py       # [조항별 결과 통계] 표 clause_outcome_stat(180, pg_cron 주 1회 계산) → 조항 페이지 블록 정본 web/data/clause_outcome.json 재생성(service_role·게이트·변경 없으면 exit 10, grm-clause-outcome-refresh.yml)
 ├─ clause_watch_notify_service.py # [조항 알림 시범] 시범 조항(web/data/clause_watch_pilot.json)별 직접 인용 새 지적 → CLAUSE_WATCH 구독자에게 Brevo 트랜잭션 알림(기본 dry-run, grm-clause-watch-notify.yml, 기록 표 193)
@@ -999,6 +1000,7 @@ grm-api-intake/
    ├─ grm-glossary-cases.yml             # [트랙 C] 용어사전 사례연결 건수 주간 재측정(금 03:15 KST) — q·excluded 무변형·건수만·PR→CI green→자동 머지
    ├─ grm-findings-facets.yml            # [검색 유입] 분류·국가·기관 모음 페이지 정본 주간 재측정(수 03:20 KST) — 표본 미달 제외 고지·페이지 20% 축소 시 사람 검토·PR→CI green→자동 머지
    ├─ grm-findings-docs.yml              # [검색 유입] 문서 단위 페이지 정본 주간 재측정(일 03:25 KST) — 발행일/원문링크 필수·문서 10% 축소 시 사람 검토·PR→CI green→자동 머지
+   ├─ grm-findings-refresh-bundle.yml    # [묶음 갱신 2026-12-28] 수동 전용 — 문서→집계→월간 자료를 차례로 받아 골든 한 번·PR 하나·CI 한 번. 하나라도 실패하면 PR 없음, 문지기에 걸리면 사람 검토(grm-db-heavy 줄)
    ├─ grm-news-refresh.yml               # [최근 규제 소식] news_refresh.py·brief_glance_refresh.py 일일 실행(23:47 UTC) — 데이터 파일 PR + CI 게이트 후 머지(골든 불변)
    ├─ grm-findings-reclassify.yml        # taxonomy 재분류(workflow_dispatch 전용, dry_run 기본 true, 버전 무관 재사용)
    ├─ grm-findings-taxonomy-drift.yml    # 분류 표류 감시(주 1회 크론, 읽기 전용 — 적용은 사람이 위 워크플로로)

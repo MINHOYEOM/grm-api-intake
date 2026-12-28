@@ -3946,6 +3946,68 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
     return out
 
 
+FIRM_KO_EN_FILE = WEB_DIR / "data" / "firm_ko_en.json"
+FIRM_COMMON_WORD_DOCS = 8   # 다른 업체의 문서 이만큼에 나오는 낱말은 이름의 앞말만으로 업체라 읽지 않는다
+
+
+def _load_firm_pairs(p: Path = FIRM_KO_EN_FILE) -> "list[dict[str, Any]]":
+    """국문·영문 이름이 확인된 국내 업체(경과 연결 정본). 파일이 없으면 빈 값.
+
+    `s` = 주소까지 맞은 쌍만 True — 그 이름을 그대로 쳤을 때 함께 맨 위에 놓는다. 나머지는 나란히만 보인다."""
+    if not p.exists():
+        return []
+    out = []
+    for r in json.loads(p.read_text(encoding="utf-8")).get("firms") or []:
+        out.append({"ko": r.get("ko") or "", "en": r.get("en") or "",
+                    "k": [*(r.get("ko_keys") or []), *(r.get("en_keys") or [])],
+                    "s": r.get("evidence") == "address"})
+    return out
+
+
+def build_firm_names(documents: list[dict[str, Any]], firm_records: list[dict[str, Any]],
+                     firm_ko: "list[dict[str, Any]] | None" = None,
+                     pairs: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+    """[2026-12-28] 통합 검색의 업체 이름표(assets/firm-names.json) — 공개 지적이 있는 업체 전부.
+
+    lookup.json 에는 업체 페이지가 있는 업체(문서 2건 이상)의 대표 이름만 있어 나머지 업체는 이름으로 찾을 수
+    없었다. firms = [표시 이름, [업체 키…], 지적 수], common = 다른 업체의 글에도 흔한 이름 앞말('대한'·'oral')."""
+    names: dict[str, dict[str, int]] = {}
+    keys: dict[str, set[str]] = {}
+    count: dict[str, int] = {}
+    word_docs: dict[str, dict[str, int]] = {}
+    token_re = re.compile(r"[a-z]{2,}|[가-힣]{2,}")
+    for d in (*documents, *firm_records):
+        raw = d.get("firm_key") or ""
+        key = _canonical_firm_key(raw)
+        name = (d.get("firm_name") or "").strip()
+        if not key or not name:
+            continue
+        names.setdefault(key, {})
+        names[key][name] = names[key].get(name, 0) + 1
+        keys.setdefault(key, set()).add(raw)
+        count[key] = count.get(key, 0) + firm_doc_findings(d)
+        text = " ".join([d.get("gist") or "", *(
+            f"{f.get('text_ko') or ''} {f.get('text_orig') or ''}" for f in d.get("findings") or [])])
+        for w in set(token_re.findall(text.lower())):
+            by = word_docs.setdefault(w, {})
+            by[key] = by.get(key, 0) + 1
+    firms = []
+    heads: dict[str, set[str]] = {}
+    for key in sorted(names):
+        name = max(names[key], key=lambda n: (names[key][n], len(n), n))
+        firms.append([name, sorted(keys[key]), count[key]])
+        core = _FIRM_SORT_PREFIX.sub("", name).strip().lower()
+        for w in token_re.findall(core):
+            for x in ({w, w[:2], w[:3], w[:4]} if "가" <= w[0] <= "힣" else {w}):
+                heads.setdefault(x, set()).add(key)
+    common = sorted(w for w, own in heads.items()
+                    if sum(n for k, n in (word_docs.get(w) or {}).items() if k not in own)
+                    >= FIRM_COMMON_WORD_DOCS)
+    return {"schema": "grm-firm-names/v1", "firms": firms, "common": common,
+            "ko": [{"k": list(r["ko"]), "q": list(r["q"])} for r in firm_ko or [] if r.get("ko") and r.get("q")],
+            "pairs": list(pairs or [])}
+
+
 # ── [용어사전 낱개] 검색 유입용 per-term 페이지의 SEO 파생(결정론 — 값 무변형 절단·조립) ──
 # 색인 페이지 1건으로는 226 어가 URL 하나에 묶여 "OOS 뜻" 같은 실제 검색어에 걸릴 대상이
 # 없다. 용어당 페이지를 내고 각각에 description·JSON-LD 를 준다. 문구는 **생성하지 않고**
@@ -12459,6 +12521,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [전역 검색 2026-11-12] 검색 결과 화면(/search/)과 그 '가장 가까운 답' 색인. 화면은
     # 셸만 정적이고 결과는 search.js 가 채운다(검색어가 URL 쿼리라 빌드시 고정 불가).
     # 개인화·검색 결과 면이라 색인하지 않는다(noindex·sitemap 제외).
+    _write(dist_assets / "firm-names.json", json.dumps(build_firm_names(
+        (docs_data or {}).get("documents") or [], (docs_data or {}).get("firm_records") or [],
+        firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs()),
+        ensure_ascii=False, separators=(",", ":")) + "\n")
+    written.append("assets/firm-names.json")
     for _lg, _mkpage, _emit, _tr in trees:
         _lk = build_lookup_index(
             lookup_glossary_views.get(_lg), glossary_terms,

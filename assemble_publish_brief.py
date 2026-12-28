@@ -578,14 +578,9 @@ def merge_no_finding_inspections(cards: list[dict[str, Any]]) -> list[dict[str, 
         f"건수: {n}건 (평가 결과 지적(보완)사항 없음)",
         "출처: 식약처 GMP 실사 결과 공개",
     ]
-    rep["implication"] = (
-        "지적이 없었다는 것은 그 제조소가 해당 시점 실사를 통과했다는 사실까지를 말한다. "
-        "해외 위탁·수탁 후보를 볼 때 실사 이력이 공개된 제조소인지 자체가 선별 기준이 "
-        "되므로, 목록에 자사 공급망 제조소가 있는지 확인하는 용도로 쓴다.")
-    rep["checks"] = [
-        "목록에 자사 위탁·수탁 제조소가 있는지 확인",
-        "해당 시 실사 시점과 자사 실사·감사 주기의 정합성 점검",
-    ]
+    # [12-28] 시사점은 원문에 있는 정보만 쓴다 — 목록 카드에는 더 쓸 원문이 없어 비운다(국·영 함께).
+    rep["implication"] = ""
+    rep["checks"] = ["목록에 자사 위탁·수탁 제조소가 있는지 확인"]
     rep["merged_count"] = n
     rep["merged_noun"] = "건"
     rep["merged_items"] = sites
@@ -601,13 +596,8 @@ def merge_no_finding_inspections(cards: list[dict[str, Any]]) -> list[dict[str, 
                         f"raised. The sites and inspection dates are listed on this card."),
             "key_facts": [f"Count: {n} inspections with no deficiencies raised",
                           "Source: MFDS published GMP inspection results"],
-            # [11-16] 국문 implication 을 코드가 채우므로 영문도 짝으로 채운다. 대표 카드의
-            #   en.implication 이 비어 있으면(#1460 비움 허용) 영문 갈래가 반쪽이 되어
-            #   영문 슬롯 게이트가 호 전체 발행을 막았다(11-16 호).
-            "implication": ("No findings means the site passed that inspection at that time, "
-                            "nothing more. Whether a site has a published inspection record is "
-                            "itself a screening criterion for overseas contract partners, so use "
-                            "this list to check for sites in your own supply chain."),
+            # [11-16] 국문과 영문의 빈 칸이 어긋나면 영문 슬롯 게이트가 호 전체 발행을 막는다 — 늘 짝으로.
+            "implication": "",
             "checks": ["Check the list for your own contract manufacturing sites"],
         }
     drop = {str(cards[i].get("id")) for i in idxs[1:]}

@@ -1,14 +1,14 @@
-/* 홍보 카드 — 오른쪽 아래에 뜨는 비모달 카드(배경을 막지 않는다). 내용·기간·언어별 문안은 전부
+/* 안내 카드 — 본문 맨 끝에 자리를 차지하고 놓인다(떠 있지 않아 아무것도 가리지 않는다. 2026-12-28 대표 승인). 내용·기간·언어별 문안은 전부
    같은 폴더의 site-promo.json 한 곳. 언어 칸(ko·en)이 id·until 을 따로 가지면 그 언어만 다른 캠페인이다.
    언어 칸에 sheet(제목·문장 목록)가 있으면 조항 탭 대신 그 종이 한 장을 보인다. 다음 캠페인은 그 파일(id·until·문안)만 바꾼다 — 이 코드는
    한글·영문 문장을 하나도 갖지 않으므로(언어는 <html lang> 으로 JSON 의 ko/en 칸을 고른다) 페이지
    HTML 에는 스크립트 태그 한 줄만 있다.
-   ★닫기 의미: × · Esc = 이번 페이지 보기만. 오늘 하루 보지 않기 = 24시간(localStorage).
+   ★닫기 의미: × = 이번 페이지 보기만. 오늘 하루 보지 않기 = 24시간(localStorage).
      다시 보지 않기 = 영구(localStorage). 기억 키는 캠페인 id 별이라 새 캠페인은 다시 뜬다.
    ★storage 는 사생활 모드에서 접근 자체가 던진다 — try/catch, 기억을 못 할 뿐 화면은 정상.
    ★이미 구독한 브라우저(grm-sub-ok)·운영자 브라우저(grm-op)에는 띄우지 않는다.
    ★until(KST) 은 빌드 시각이 아니라 방문 시각으로 판정한다(빌드 결정론).
-   ★모바일(<560px)은 컴팩트 — 본문 가림·침입형 전면 광고 감점을 피하려고 바인더를 뺀다. */
+   ★모바일(<560px)은 컴팩트 — 바인더를 뺀다. */
 (function () {
   "use strict";
   var DAY = 24 * 3600 * 1000;
@@ -54,12 +54,10 @@
   }
 
   var CSS =
-    ".grm-promo{--pe:cubic-bezier(.2,.75,.25,1);position:fixed;right:28px;bottom:28px;width:432px;max-width:calc(100vw - 24px);z-index:70;" +
-    "background:var(--canvas,#FAF9F5);border:1px solid var(--line-2,#DCD3C7);border-radius:20px;padding:26px 24px 16px;color:var(--body,#3D3D3A);font-family:var(--sans);" +
-    "box-shadow:0 30px 60px -28px rgba(20,20,19,.45),0 2px 6px rgba(20,20,19,.06);transform-origin:100% 100%;animation:grmPromoRise .55s var(--pe);word-break:keep-all}" +
+    ".grm-promo{--pe:cubic-bezier(.2,.75,.25,1);position:relative;margin:56px 0 8px;" +
+    "background:var(--canvas,#FAF9F5);border:1px solid var(--line-2,#DCD3C7);border-radius:20px;padding:26px 24px 16px;color:var(--body,#3D3D3A);font-family:var(--sans);word-break:keep-all}" +
     ".grm-promo *{box-sizing:border-box}" +
     ".grm-promo[hidden]{display:none}" +
-    "@keyframes grmPromoRise{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}" +
     ".grm-promo .x{position:absolute;top:14px;right:14px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted,#65635D);font-size:20px;line-height:1;cursor:pointer;z-index:3}" +
     ".grm-promo .x:hover{background:var(--soft,#F5F0E8);color:var(--ink,#141413)}" +
     ".grm-promo .x:focus-visible,.grm-promo a:focus-visible,.grm-promo button:focus-visible{outline:2px solid var(--coral,#AD5434);outline-offset:2px}" +
@@ -102,9 +100,15 @@
     ".grm-promo.one .ref strong{white-space:normal;font-size:18px}" +
     ".grm-promo .qk{display:flex;gap:10px;margin:13px 0 0;padding:0;font-size:14.5px;line-height:1.55;color:var(--ink,#141413)}" +
     ".grm-promo .qk i{flex:none;width:15px;height:15px;margin-top:4px;border:1.5px solid var(--muted,#65635D);border-radius:3px}" +
-    "@media (max-width:559px){.grm-promo{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:22px 18px 14px}" +
+    // 넓은 화면은 왼쪽에 말과 단추, 오른쪽에 종이. 글 폭이 좁은 조항·문서 본문에서는 종이를 조금 줄인다
+    "@media (min-width:900px){.grm-promo{display:grid;grid-template-columns:minmax(0,1fr) 432px;grid-template-rows:auto auto auto 1fr;column-gap:56px;padding:34px 40px 28px}" +
+    ".grm-promo h2,.grm-promo .lede,.grm-promo .acts,.grm-promo .later{grid-column:1}.grm-promo .acts,.grm-promo .later{width:100%;max-width:380px}.grm-promo .later{align-self:start}" +
+    ".grm-promo .binder{grid-column:2;grid-row:1/5;margin-top:26px}" +
+    ".ct-body .grm-promo{grid-template-columns:minmax(0,1fr) 380px;column-gap:36px;padding:30px 30px 24px}}" +
+    // 조항 화면은 옆 목차가 있어 1180px 아래에서는 두 열이 못 들어간다(900px 에서 왼쪽 열 72px) — 한 줄로 쌓는다
+    "@media (min-width:900px) and (max-width:1179px){.ct-body .grm-promo{display:block}.ct-body .grm-promo .binder{margin-top:20px;max-width:560px}}" +
+    "@media (max-width:559px){.grm-promo{padding:22px 18px 14px}" +
     ".grm-promo h2{font-size:22px}.grm-promo .binder{display:none}.grm-promo .acts{margin-top:16px}" +
-    // 모바일에서는 우측 하단 마스코트·맨위로 버튼보다 위에 둔다
     "}" +
     "@media (prefers-reduced-motion:reduce){.grm-promo,.grm-promo *,.grm-promo *::before,.grm-promo *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.grm-promo .mk{background-size:100% 100%}}";
 
@@ -125,7 +129,7 @@
     if (until && Date.now() < until) return;
 
     var T = c[lang], pre = lang === "en" ? "/en" : "";
-    var timer = 0, shown = false, waiting = false, pop = null;
+    var pop = null, seen = false;
 
     // 익명 카운터 — base.html 의 RUM 파이프(window.GRM_RUM_UI)가 있을 때만. 새 외부 스크립트·DB 어휘 없음
     // (기존 'view' 종류에 고정 id 로 싣는다: promo-shown·promo-clause·promo-case·promo-sub·promo-today·promo-never).
@@ -134,7 +138,6 @@
     function build() {
       var style = el("style"); style.textContent = CSS; document.head.appendChild(style);
       pop = el("aside", T.sheet ? "grm-promo one" : "grm-promo");
-      pop.setAttribute("role", "dialog");
       pop.setAttribute("aria-label", T.label || T.headline.replace(/\n/g, " "));
       var x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", T.close || "Close");
       pop.appendChild(x);
@@ -203,7 +206,6 @@
           ev.preventDefault();
           var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           box.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-          close();
         }
       });
       acts.appendChild(go); acts.appendChild(sub); pop.appendChild(acts);
@@ -215,48 +217,38 @@
       bn.addEventListener("click", function () { sset(kNever, "1"); rum("promo-never"); close(); });
       later.appendChild(bt); later.appendChild(bn); pop.appendChild(later);
       x.addEventListener("click", close);
-      document.body.appendChild(pop);
+      host().appendChild(pop);
+    }
+
+    // 놓일 자리 — 조항·지적 문서는 본문 단 안, 그 밖은 <main> 끝(다른 칸과 같은 .wrap 폭)
+    function host() {
+      var col = document.querySelector("main .ct-body, main .fd-body");
+      if (col) return col;
+      var main = document.querySelector("main");
+      if (/(^|\s)wrap(\s|$)/.test(main.className || "")) return main;
+      return main.appendChild(el("div", "wrap"));
     }
 
     function close() {
       if (pop && pop.parentNode) pop.parentNode.removeChild(pop);
       pop = null;
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      clearTimeout(timer);
+      unwatch();
     }
-    // sheet 카드는 구독 칸과 같은 자료를 말한다 — 칸이 화면에 보이는 동안에는 띄우지 않고, 떠 있던 카드도 비켜 둔다.
-    // 조항 카드는 화면 폭을 다 쓰는 휴대폰(<560px)에서만 비킨다 — 영문 첫 화면에서 이메일 칸을 덮었다.
-    function boxSeen() {
-      if (!T.sheet && window.innerWidth >= 560) return false;
-      var boxes = document.querySelectorAll(".grm-inl,.subscribe");
-      for (var i = 0; i < boxes.length; i++) {
-        var r = boxes[i].getBoundingClientRect();
-        if (r.height > 0 && r.top < window.innerHeight && r.bottom > 0) return true;
-      }
-      return false;
+    function unwatch() {
+      window.removeEventListener("scroll", look);
+      window.removeEventListener("resize", look);
     }
-    function onKey(ev) { if (pop && (ev.key === "Escape" || ev.key === "Esc") && !ev.defaultPrevented) close(); }
-    function show() {
-      if (shown) return;
-      if (boxSeen()) { waiting = true; return; }
-      shown = true;
-      clearTimeout(timer);
-      // 카드가 뜨기 전 몇 초 사이에 구독을 마쳤을 수 있다
-      if (!document.body || known()) { close(); return; }
-      build();
-      document.addEventListener("keydown", onKey);
-      rum("promo-shown");
+    // 본문 끝에 있으므로 '보였다'는 실제로 화면에 들어왔을 때 한 번만 센다
+    function look() {
+      if (!pop || seen) return;
+      var r = pop.getBoundingClientRect();
+      if (r.height > 0 && r.top < window.innerHeight && r.bottom > 0) { seen = true; unwatch(); rum("promo-shown"); }
     }
-    function onScroll() {
-      if (pop) { pop.style.visibility = boxSeen() ? "hidden" : ""; return; }
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (waiting || y >= (c.show_after_scroll_px || 400)) show();
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    timer = setTimeout(show, c.show_after_ms || 4000);
+    if (!document.querySelector("main")) return;
+    build();
+    window.addEventListener("scroll", look, { passive: true });
+    window.addEventListener("resize", look);
+    look();
   }
 
   if (typeof fetch !== "function") return;

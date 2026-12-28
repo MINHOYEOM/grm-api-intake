@@ -204,6 +204,19 @@ def _notice_board_title_exclusion(title: str) -> str:
     return ""
 
 
+# 공고·공지·보도자료 보드에서만: 제목 거름을 통과했고 관련성이 Pending 인 글이 이 말을 제목에 가지면 Possible 로 올린다.
+# RSS 본문이 짧거나(45~93자) 비어 생동 인정품목 공고·항암 주문제조 보도가 Pending 으로 빠졌다(90일 실측 4건).
+# '가이드라인'·'의약품'은 넣지 않는다 — 의료기기 가이드라인·ICH 교육 소식까지 올라온다.
+_NOTICE_RESCUE_RE = re.compile(r"(생물학적동등성|항암|항생제|백신|첨단\s?바이오|바이오의약품|대조약\s?(?:선정|변경))")
+
+
+def _notice_title_rescue(type_or_class: str, title: str, relevance: str) -> str:
+    """공고·공지·보도자료 보드의 Pending 을 제목 말로만 Possible 로 올린다. 다른 보드·다른 관련성은 그대로."""
+    if relevance == "Pending" and type_or_class in _MFDS_NOTICE_TYPES and _NOTICE_RESCUE_RE.search(title or ""):
+        return "Possible"
+    return relevance
+
+
 _SEQ_RE = re.compile(r"[?&]seq=(\d+)")
 _DATAGO_FIELD_NAMES = {
     "ogLmPpSeq", "lsNm", "lsClsNm", "asndOfiNm", "pntcNo", "pntcDt",
@@ -322,7 +335,7 @@ def _build_item(*, brd_id: str, type_or_class: str, feed_url: str,
     title = (title or "").strip()
     link = (link or "").strip()
     body = (body or "").strip()
-    relevance = _mfds_relevance(title, body)
+    relevance = _notice_title_rescue(type_or_class, title, _mfds_relevance(title, body))
     # P0 개선: 안전성 서한은 정의상 즉시성 안전 신호다. 관련성 게이트(Pending)로
     # 떨어뜨리지 않고 최소 Possible로 올려, 아래 _mfds_tier의 Tier 3 floor까지 보낸다.
     if relevance == "Pending" and type_or_class == TYPE_SAFETY_LETTER:
@@ -566,7 +579,7 @@ def _collect_rss_feed(type_or_class: str, brd_id: str,
                        reason_code=notice_reason,
                        rule_version=_notice_rule_version(), basis=_xl.BASIS_METADATA)
             continue
-        relevance = _mfds_relevance(title, desc)
+        relevance = _notice_title_rescue(type_or_class, title, _mfds_relevance(title, desc))
         # P0 개선: 안전성 서한 보드는 Pending이어도 드롭하지 않는다(_build_item에서 floor 처리).
         if relevance == "Pending" and type_or_class != TYPE_SAFETY_LETTER:
             skipped_out_of_scope += 1

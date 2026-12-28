@@ -9,7 +9,6 @@
 """
 from __future__ import annotations
 
-import hashlib
 import re
 import sys
 import time
@@ -31,7 +30,9 @@ CHECKS = (
     "test_web_shims.WebTestShimExistenceTest",                     # 돌지 않는 웹 시험 파일
     "test_workflow_flag_resolution.EnvExampleCoverageTest",        # 설명 없는 설정 이름
 )
-_ASSET_REF = re.compile(r"assets/([\w./-]+)\?v=([0-9a-f]{8})\b")
+_ASSET_REF = re.compile(r"assets/([\w./-]+)\?v=([^\"'&\s<>]*)")
+PLACEHOLDER = "@HASH@"             # web/tests/golden_assets.py 와 같은 글자
+GENERATED = {"i18n-en.js"}         # 저장소에 원본이 없고 빌드가 만들어 내는 자산
 _SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv"}
 
 
@@ -46,32 +47,25 @@ def syntax_errors(root: Path = ROOT) -> list[str]:
     return bad
 
 
-def generated_assets() -> dict[str, bytes]:
-    """저장소에 원본이 없고 빌드가 만들어 내는 자산(render.py 와 같은 함수로 만든다)."""
-    sys.path.insert(0, str(ROOT / "web"))
-    from grm_i18n import Translator, build_js_catalog
-    catalog = Translator("en").catalog
-    return {"i18n-en.js": build_js_catalog(catalog, catalog).encode("utf-8")}
+def bad_golden_assets(golden: Path = GOLDEN_DIR, assets: Path = ASSET_DIR) -> list[str]:
+    """기준 화면(골든)의 자산 주소가 자리표인가, 부르는 파일이 있는가.
 
-
-def stale_golden_hashes(golden: Path = GOLDEN_DIR, assets: Path = ASSET_DIR, generated: dict[str, bytes] | None = None) -> list[str]:
-    """기준 화면(골든)에 적힌 자산 해시가 지금 파일과 같은가. 본문이 같은지는 전체 시험이 본다."""
-    generated = generated_assets() if generated is None else generated
+    해시 값은 골든에 적지 않는다. 값이 실제 파일과 맞는지는 전체 시험이 지은 화면에서 본다(golden_assets.mask).
+    옛 방식으로 얼린 골든이 섞여 들어오는 것을 여기서 먼저 잡는다.
+    """
     used: dict[tuple[str, str], list[str]] = {}
     for p in sorted(golden.glob("*.expected.*")):
         for ref in set(_ASSET_REF.findall(p.read_text(encoding="utf-8"))):
             used.setdefault(ref, []).append(p.name)
     if not used:
-        return ["기준 화면에서 자산 해시를 하나도 찾지 못했다"]
+        return ["기준 화면에서 자산 주소를 하나도 찾지 못했다"]
     bad = []
     for (name, written), pages in sorted(used.items()):
-        path = assets / name
-        if name not in generated and not path.is_file():
+        if written != PLACEHOLDER:
+            bad.append(f"{name}: 해시 {written or '(빈 값)'} 이 적혀 있다 — {', '.join(pages)} "
+                       "(main 을 합친 뒤 python web/tests/test_render.py --freeze)")
+        if name not in GENERATED and not (assets / name).is_file():
             bad.append(f"{name}: 기준 화면 {len(pages)}장이 부르는데 파일이 없다")
-            continue
-        now = hashlib.sha1(generated[name] if name in generated else path.read_bytes()).hexdigest()[:8]
-        if now != written:
-            bad.append(f"{name}: 지금 {now}, 기준 화면 {written} — {', '.join(pages)} (python web/tests/test_render.py --freeze)")
     return bad
 
 
@@ -84,7 +78,7 @@ def run_checks(names=CHECKS) -> bool:
 
 def look() -> int:
     failed = []
-    for title, check in (("문법", syntax_errors), ("기준 화면의 자산 해시", stale_golden_hashes)):
+    for title, check in (("문법", syntax_errors), ("기준 화면의 자산 주소", bad_golden_assets)):
         started = time.perf_counter()
         problems = check()
         print(f"{title}: {'실패' if problems else '통과'} ({time.perf_counter() - started:.1f}초)", flush=True)

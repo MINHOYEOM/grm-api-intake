@@ -1,0 +1,4218 @@
+{
+ "schema_version": "grm-mfds-row-split/v1",
+ "made_on": "2026-12-28",
+ "status": "승인 대기",
+ "documents": [
+  {
+   "document_id": "gmpinspect-1PSB7mIrCm3",
+   "raw_signal_id": "rawsig-635b55667afe1665d5634e68",
+   "finding_id": "finding-0411659b4a760d3ea60f9f81",
+   "published_date": "2025-05-26",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "5ea429cb12bda27ffbb0aa883c6a7401",
+   "finding_text_ko_md5": "568eaa4328d2f1fd8a58770c8aeb7d18",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-eb16e56bf8e9a66219d597a2",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1의2] 5호"
+     ],
+     "text": "공정설비 기타 [별표 1의2] 5호 - 원료 투입 시, 기타 이물이 혼입되지 않도록 관리 방안을 마련할 것. - 스쿠프로 인한 오염이 발생하지 않도록 적절한 관리방안을 마련할 것.",
+     "text_ko": "[공정설비 · 기타] [별표 1의2] 5호 — 원료 투입 시, 기타 이물이 혼입되지 않도록 관리 방안을 마련할 것. 스쿠프로 인한 오염이 발생하지 않도록 적절한 관리방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-24bd0bd2c8e2d75204511dab",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의2] 제12.3호"
+     ],
+     "text": "시험방법밸리데이션 기타 [별표 1의2] 제12.3호 - 출발물질에 대한 시험방법 밸리데이션 자료(계획서 및 보고서)를 마련할 것.",
+     "text_ko": "[시험방법밸리데이션 · 기타] [별표 1의2] 제12.3호 — 출발물질에 대한 시험방법 밸리데이션 자료(계획서 및 보고서)를 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-669a745f2313200316329556",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호[별표 1의2] 제12.4호"
+     ],
+     "text": "세척밸리데이션 기타 [별표 1] 제6.4호[별표 1의2] 제12.4호 - 설비를 수동으로 세척하는 경우 타당한 주기로 검증하도록 관리방안을 마련할 것. - 장비의 모양, 구조, 면적 등을 고려한 적절한 검체 채취 방법을 설정할 것.",
+     "text_ko": "[세척밸리데이션 · 기타] [별표 1] 제6.4호[별표 1의2] 제12.4호 — 설비를 수동으로 세척하는 경우 타당한 주기로 검증하도록 관리방안을 마련할 것. 장비의 모양, 구조, 면적 등을 고려한 적절한 검체 채취 방법을 설정할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 기타(Other) 6건 분야 구분 근거 법령 지적(보완)사항 요약 제조공정 관리 8.1호 2 공정 밸리데이 션 제12.2호 기타 [별표 1의2] 기타 [별표 [별표 1의2] 재가공 기타 1의2] 제14.1호 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1P761xgBAUc",
+   "raw_signal_id": "rawsig-d5127f0aa4729e8ff761bdb5",
+   "finding_id": "finding-0668123b7ab8a6661a6a1654",
+   "published_date": "2024-09-06",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "c86cbdcb38e6dfe886846072d497e31f",
+   "finding_text_ko_md5": "38940d0360df83ccee28eb4dee39c7bd",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-ed64c760927b24e53e7a300d",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의2] 제2.1호, 제2.2호, 제6.1호"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제2.1호, 제2.2호, 제6.1호 - 데이터 완전성에 대한 품질위험관리를 실시하고 관리 방안을 제출할 것 - 공급업체 평가 시 세부적으로 평가할 수 있는 방안을 마련할 것 - 문서의 관리(발행, 회수, 폐기)에 대하여 기록할 수 있는 절차를 마련하고, 문서 저장매체 관리방안을 마련할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 제2.1호, 제2.2호, 제6.1호 — 데이터 완전성에 대한 품질위험관리를 실시하고 관리 방안을 제출할 것. 공급업체 평가 시 세부적으로 평가할 수 있는 방안을 마련할 것. 문서의 관리(발행, 회수, 폐기)에 대하여 기록할 수 있는 절차를 마련하고, 문서 저장매체 관리방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-dd48393e79cbd1e0209b7692",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1의2] 제4호"
+     ],
+     "text": "시설장비 기타 [별표 1의2] 제4호 - 동일 반응실 내에서 다른 품목 제조 시 교차 오염 방지 절차를 마련할 것 - 칭량 및 검체 채취과정에서 시험검체와 원료의약품간 교차 오염을 방지할 수 있도록 관리 방안을 마련할 것 - 보관소의 알람시스템이 담당자에게 설정된 조건이 전달되는지 검증하고 그 결과를 제출할 것 - 제조설비의 세척방법을 현행화하여 그 결과를 제출할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 제4호 — 동일 반응실 내에서 다른 품목 제조 시 교차 오염 방지 절차를 마련할 것. 칭량 및 검체 채취과정에서 시험검체와 원료의약품간 교차 오염을 방지할 수 있도록 관리 방안을 마련할 것. 보관소의 알람시스템이 담당자에게 설정된 조건이 전달되는지 검증하고 그 결과를 제출할 것. 제조설비의 세척방법을 현행화하여 그 결과를 제출할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-be2689f98f1a68b13a5ea014",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1의2] 제12.4호"
+     ],
+     "text": "제조 기타 [별표 1의2] 제12.4호 - 설비를 수동으로 세척하는 경우 주기적으로 세척밸리데이션의 효율성을 확인할 수 있는 절차를 마련할 것",
+     "text_ko": "[제조 · 기타] [별표 1의2] 제12.4호 — 설비를 수동으로 세척하는 경우 주기적으로 세척밸리데이션의 효율성을 확인할 수 있는 절차를 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-16edc0844cda3fe5c19d7e19",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 제11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제11.1호 - 시험에서 사용하는 모든 기록을 보존 및 기록할 수 있도록 품질관리 및 기록서를 보완하여 결과를 제출할 것 - 확인시험(IR)의 표준 스펙트럼을 측정하는 관리 절차를 보완할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제11.1호 — 시험에서 사용하는 모든 기록을 보존 및 기록할 수 있도록 품질관리 및 기록서를 보완하여 결과를 제출할 것. 확인시험(IR)의 표준 스펙트럼을 측정하는 관리 절차를 보완할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 6건 평가 2 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Q7txc0kHQ0",
+   "raw_signal_id": "rawsig-fb52fe940925a9f8b2ee2818",
+   "finding_id": "finding-16052c8a94dcaaf0328505ac",
+   "published_date": "2026-11-20",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "c66608c7e8a98cc567872f36a1a84b98",
+   "finding_text_ko_md5": "f13b98654da5741f8f6e392ac792180e",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-c31df97c673b2dbd41b23bcc",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제4.4호 아목"
+     ],
+     "text": "품질경영 기타 [별표 1] 제4.4호 아목 제조시설 세척·평가 관련 일부 세척방법서 미흡",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제4.4호 아목 — 제조시설 세척·평가 관련 일부 세척방법서 미흡."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-7b66e32163cd376930a56739",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1] 제2.3호 가목"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.3호 가목 의약품 제조소 내 오염 방지를 위한 청정등급 유지 및 관리 체계 미흡",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.3호 가목 — 의약품 제조소 내 오염 방지를 위한 청정등급 유지 및 관리 체계 미흡."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-1e3507b07fc922f3327a3dfb",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제4.1호 마목"
+     ],
+     "text": "제조 기타 [별표 1] 제4.1호 마목 제조공정 일관성 확보를 위해 상세 제조방법 등을 반영하여 제조지시서를 개선·운영",
+     "text_ko": "[제조 · 기타] [별표 1] 제4.1호 마목 — 제조공정 일관성 확보를 위해 상세 제조방법 등을 반영하여 제조지시서를 개선·운영."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-37f2eb25742bbbf41e51c93a",
+     "category_code": "aseptic_sterility_assurance",
+     "mfds_refs": [
+      "[별표 1] 제6.2호 다목"
+     ],
+     "text": "제조 기타 [별표 1] 제6.2호 다목 최악 조건 및 발생 가능한 무균 조작·간섭 활동을 포함하도록 무균 공정 밸리데이션 기준 보완",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.2호 다목 — 최악 조건 및 발생 가능한 무균 조작·간섭 활동을 포함하도록 무균 공정 밸리데이션 기준 보완."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-3a2d7a21811d664dd372693a",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호"
+     ],
+     "text": "제조 기타 [별표 1] 제6.4호 기계·설비의 세척 적절성 검증 및 문서화 미흡",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.4호 — 기계·설비의 세척 적절성 검증 및 문서화 미흡."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, 건은 시정·보완토록 함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 보완완료 보완완료 보완완료 이행계획서 타당성 인정 이행계획서 타당성 인정 2 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, 지적사항은 이행계획 확인 후 인정되는 경우 GMP 적합판정서 발급함 의약품안전관리과 로성이당"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1P761xgBD0s",
+   "raw_signal_id": "rawsig-b82773b4587b6b6b5aa46969",
+   "finding_id": "finding-1da441faf8a847d806a56719",
+   "published_date": "2024-09-06",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "dd6836c5af041cd852fd095c9ac9a4e3",
+   "finding_text_ko_md5": "ba4c0c12bf7a24babca0fe24c1215301",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-8c75f82c94911ea98de3f60e",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1의2] 제2.2호, 제12.3호"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제2.2호, 제12.3호 - 공급업체 중요도 구분을 다시 실시할 것 - 누락된 원료의약품과 주요 출발물질의 시험방법 밸리데이션을 실시할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 제2.2호, 제12.3호 — 공급업체 중요도 구분을 다시 실시할 것. 누락된 원료의약품과 주요 출발물질의 시험방법 밸리데이션을 실시할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-609b6e6cb05641bee95aa7ed",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1의2] 제11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제11.1호 - 1차 포장자재 검체 채취 시 오염이 없도록 할 것 - 검액 및 조제액의 사용기한 설정근거를 마련할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제11.1호 — 1차 포장자재 검체 채취 시 오염이 없도록 할 것. 검액 및 조제액의 사용기한 설정근거를 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 3건 분야 구분 근거 법령 지적(보완)사항 요약 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Ps9I_uTvjA",
+   "raw_signal_id": "rawsig-78951608fb07347bdeda4106",
+   "finding_id": "finding-22a8233c587a88421cd1827c",
+   "published_date": "2026-04-14",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "d528ffba14b5503add0954f37a0897ed",
+   "finding_text_ko_md5": "beffa6c5c822e404557b8404be636f09",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-40e1b8d716aa9d6a01874c5f",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제4호"
+     ],
+     "text": "품질 기타 [별표 1] 제4호 제품 규격서를 적절하게 관리할 것",
+     "text_ko": "[품질 · 기타] [별표 1] 제4호 — 제품 규격서를 적절하게 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-2a078b2db185a831c2949715",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호 제조장비 적격성평가를 적절하게 수행할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호 — 제조장비 적격성평가를 적절하게 수행할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약 비고 보완완료 보완완료 1) GMP 감시 분야(6개): 품질, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 제형 비고 비무균-일반제제-외용액제 완제"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1P8B4CKolDv",
+   "raw_signal_id": "rawsig-f454e405b42a587a9349bae4",
+   "finding_id": "finding-25c123454b7e2e27793f4222",
+   "published_date": "2024-09-23",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "d85c9e50189566104174f035bcad9963",
+   "finding_text_ko_md5": "cfb60bf3c218f148d0314597e1752e04",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-8ff481d041625bd801696149",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제3.3호, 제5.2호, 제6.3호, 제6.4호, 제6.6호, 제12호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제3.3호, 제5.2호, 제6.3호, 제6.4호, 제6.6호, 제12호 - 공급업체 평가시 문서(결제 절차 등) 관리를 적절히 관리할 것 - 불만 발생시 적절한 원인조사가 이루어질 수 있도록 관리할 것 - 변경의 종료절차를 적절히 관리할 것 - 직원에 대한 교육이 적절히 이루어질 수 있도록 관리할 것 - 별규 시험항목의 시험방법밸리데이션을 실시할 것 - 백업데이터의 완전성, 정확성 및 데이터 복구 능력을 정기적으로 점검하는 절차를 마련할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제3.3호, 제5.2호, 제6.3호, 제6.4호, 제6.6호, 제12호 — 공급업체 평가시 문서(결제 절차 등) 관리를 적절히 관리할 것. 불만 발생시 적절한 원인조사가 이루어질 수 있도록 관리할 것. 변경의 종료절차를 적절히 관리할 것. 직원에 대한 교육이 적절히 이루어질 수 있도록 관리할 것. 별규 시험항목의 시험방법밸리데이션을 실시할 것. 백업데이터의 완전성, 정확성 및 데이터 복구 능력을 정기적으로 점검하는 절차를 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-bd55945a83667d1e7597f6bc",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호 - 작업실 간 차압이 적절히 관리될 수 있도록 조치할 것 - 공기조화장치의 가동일지를 작성할 것 - 계측기의 교정 허용범위를 타당하게 관리할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호 — 작업실 간 차압이 적절히 관리될 수 있도록 조치할 것. 공기조화장치의 가동일지를 작성할 것. 계측기의 교정 허용범위를 타당하게 관리할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-62ef281a90127376b29d8e2f",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.1호 - 분석장비 사용기록을 적절히 관리할 것 - 분석장비와 연결된 컴퓨터 날짜 변경에 대한 관리방안을 마련할 것 - 시험장비 및 시험결과의 점검기록(audit trail) 확인절차를 마련할 것 - 저울과 연결된 출력장치의 날짜 변경 가능에 대한 관리방안을 마련할 것 - 시험의뢰서에 제조번호 등을 정확히 기입할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.1호 — 분석장비 사용기록을 적절히 관리할 것. 분석장비와 연결된 컴퓨터 날짜 변경에 대한 관리방안을 마련할 것. 시험장비 및 시험결과의 점검기록(audit trail) 확인절차를 마련할 것. 저울과 연결된 출력장치의 날짜 변경 가능에 대한 관리방안을 마련할 것. 시험의뢰서에 제조번호 등을 정확히 기입할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-877cfb2ef89df9ed7f90ee07",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 제8.1호, 제8.2호, 제9호"
+     ],
+     "text": "제조 기타 [별표 1] 제8.1호, 제8.2호, 제9호 - 칭량저울의 일일점검을 포함하여 점검일지 등을 적절히 관리할 것 - 중요 제조공정의 완료시점 기준을 적절하게 관리할 것 - 기구 및 설비의 청소상태기록 점검표를 적절히 관리할 것 - 의약품이 노출되는 작업실의 바닥 등 훼손된 부위에 의해 의약품 등이 오염되지 않도록 관리할 것 - 제조장비의 청소 및 세척방법을 적절히 관리할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제8.1호, 제8.2호, 제9호 — 칭량저울의 일일점검을 포함하여 점검일지 등을 적절히 관리할 것. 중요 제조공정의 완료시점 기준을 적절하게 관리할 것. 기구 및 설비의 청소상태기록 점검표를 적절히 관리할 것. 의약품이 노출되는 작업실의 바닥 등 훼손된 부위에 의해 의약품 등이 오염되지 않도록 관리할 것. 제조장비의 청소 및 세척방법을 적절히 관리할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-83f91e25aa7744a62f416c86",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제10.2호"
+     ],
+     "text": "원자재 기타 [별표 1] 제10.2호 - 보관소 보관 업무에 종사하지 않는 사람의 보관소 출입을 제한하여 관리할 것 - 보관소 내에 원자재 및 완제품 이외의 다른 물품을 보관하지 않도록 관리할 것 - 저온 보관소 온도를 적절히 관리할 것 - 원자재 및 완제품 수불부를 적절히 관리할 것 - 자재 폐기대장을 적절히 관리할 것 - 반품 접수 및 반품처리현황서를 적절히 관리할 것",
+     "text_ko": "[원자재 · 기타] [별표 1] 제10.2호 — 보관소 보관 업무에 종사하지 않는 사람의 보관소 출입을 제한하여 관리할 것. 보관소 내에 원자재 및 완제품 이외의 다른 물품을 보관하지 않도록 관리할 것. 저온 보관소 온도를 적절히 관리할 것. 원자재 및 완제품 수불부를 적절히 관리할 것. 자재 폐기대장을 적절히 관리할 것. 반품 접수 및 반품처리현황서를 적절히 관리할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 8건 분야 구분 근거 법령 지적(보완)사항 요약 2 기타 의 3 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PRDQanj8F2",
+   "raw_signal_id": "rawsig-cd2ae6f4e4e6b41565ff54c8",
+   "finding_id": "finding-28d775c717a7d32aeb7305e6",
+   "published_date": "2025-05-14",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "91de8dcf512c1750d47f88a6c1b31979",
+   "finding_text_ko_md5": "7b9c03009fb9e2c11517d23d12e17539",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-cee08d710b5d8c7a77a5f183",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 1] 제3.1호. 제3.3호"
+     ],
+     "text": "조직 기타 [별표 1] 제3.1호. 제3.3호 - 품질이사의 역할 및 책임을 명확히 할 것 - 경고 및 대응수준 초과시 관리될 수 있도록 조치할 것 - 필요한 자격과 실무경험을 갖춘 충분한 인원을 확보하여 안정성 시험 진행 관련하여 동일한 일탈이 발생하지 않도록 관리할 것",
+     "text_ko": "[조직 · 기타] [별표 1] 제3.1호. 제3.3호 — 품질이사의 역할 및 책임을 명확히 할 것. 경고 및 대응수준 초과시 관리될 수 있도록 조치할 것. 필요한 자격과 실무경험을 갖춘 충분한 인원을 확보하여 안정성 시험 진행 관련하여 동일한 일탈이 발생하지 않도록 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-5bbc9d3edbab6642ce54c9d4",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호"
+     ],
+     "text": "밸리데이션 기타 [별표 1] 제6.4호 - 세척밸리데이션 시 검체 채취 위치, 방법을 명확히 할 것",
+     "text_ko": "[밸리데이션 · 기타] [별표 1] 제6.4호 — 세척밸리데이션 시 검체 채취 위치, 방법을 명확히 할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-74e5e112f1344ad0cef6bb0c",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제5.2호, 제9.2호"
+     ],
+     "text": "제조위생 기타 [별표 1] 제5.2호, 제9.2호 - 작업실의 개인 전화기 관리, 촬영장비 관리 방안을 마련할 것",
+     "text_ko": "[제조위생 · 기타] [별표 1] 제5.2호, 제9.2호 — 작업실의 개인 전화기 관리, 촬영장비 관리 방안을 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 3건 분야 구분 근거 법령 지적(보완)사항 요약 2 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PlZbBDOxyw",
+   "raw_signal_id": "rawsig-4d816b5cba4884d5364d562b",
+   "finding_id": "finding-2b35b23a1a4aba67aef41c58",
+   "published_date": "2026-01-22",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "1ceaca5dd8446cb0b9ed98ea14a226df",
+   "finding_text_ko_md5": "4da792c6eedec56eb73466af698e8f28",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-e46e98b989715822a95e917e",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1의 2] 제4호 나목"
+     ],
+     "text": "시설장비 기타 [별표 1의 2] 제4호 나목 차압 관리 미흡",
+     "text_ko": "[시설장비 · 기타] [별표 1의 2] 제4호 나목 — 차압 관리 미흡."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-9bd2ce0f1e097309498c1f35",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의 2] 제5호 아목"
+     ],
+     "text": "시설장비 기타 [별표 1의 2] 제5호 아목 장비 시간 관리 미흡",
+     "text_ko": "[시설장비 · 기타] [별표 1의 2] 제5호 아목 — 장비 시간 관리 미흡."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-1b72aa8033d303ee1160aa4e",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의 2] 제6.1호 나목, 제6.2호 가목, 제8.1호 가목,"
+     ],
+     "text": "제조 기타 [별표 1의 2] 제6.1호 나목, 제6.2호 가목, 제8.1호 가목, 제조기록서 작성 미흡",
+     "text_ko": "[제조 · 기타] [별표 1의 2] 제6.1호 나목, 제6.2호 가목, 제8.1호 가목, — 제조기록서 작성 미흡."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-332407417cbd1567abf84ead",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의 2] 제6.2호 가목"
+     ],
+     "text": "제조 기타 [별표 1의 2] 제6.2호 가목 제품표준서 내 제조공정흐름도 및 제조방법 작성 미흡",
+     "text_ko": "[제조 · 기타] [별표 1의 2] 제6.2호 가목 — 제품표준서 내 제조공정흐름도 및 제조방법 작성 미흡."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-e735c82c3e7b1e9c4e8781da",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의 2] 제7호 가목"
+     ],
+     "text": "원자재 기타 [별표 1의 2] 제7호 가목 일부 자재 관리 기준 부재",
+     "text_ko": "[원자재 · 기타] [별표 1의 2] 제7호 가목 — 일부 자재 관리 기준 부재."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-b12ee4806bd9f168a124b432",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의 2] 제11.1호 자목"
+     ],
+     "text": "시험실 기타 [별표 1의 2] 제11.1호 자목 부피측정용 유리기구 및 배지 관리 미흡",
+     "text_ko": "[시험실 · 기타] [별표 1의 2] 제11.1호 자목 — 부피측정용 유리기구 및 배지 관리 미흡."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 이행계획서 타당성 인정 보완완료 보완완료 이행계획서 타당성 인정 보완완료 보완완료 1) GMP 감시 분야(6개): 품질경영, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 2 의약품안전관리과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoI0V7xEbl",
+   "raw_signal_id": "rawsig-5771d7c8a382af858d759815",
+   "finding_id": "finding-2c8512cf11aa98ab09250ad3",
+   "published_date": "2026-02-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "237abe18388240c2825d9bdd2d545623",
+   "finding_text_ko_md5": "f8b0662c30a7f92a40532afe9adfdcb5",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-2d2387a9fcafbca87664541e",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1의2] 4."
+     ],
+     "text": "시설장비 기타 [별표 1의2] 4. 미생물한도시험실전실(CNC) 갱의로 인한 오염을 방지하기 위한 대책(청정도 상향 또는 작업복 갱의 절차 개선, 위험평가 등)을 마련하고, 결과를 제출할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 4. — 미생물한도시험실전실(CNC) 갱의로 인한 오염을 방지하기 위한 대책(청정도 상향 또는 작업복 갱의 절차 개선, 위험평가 등)을 마련하고, 결과를 제출할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-032098993fd97694692ff175",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1의2] 5."
+     ],
+     "text": "시설장비 기타 [별표 1의2] 5. 시험에 사용되는 기계·설비에 대하여 교정 및 적격성평가를 실시하고, 각 점검 항목에 대한 적절한 주기를 설정할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 5. — 시험에 사용되는 기계·설비에 대하여 교정 및 적격성평가를 실시하고, 각 점검 항목에 대한 적절한 주기를 설정할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-11df3f37d4ae9ce5b2d7a019",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 6.1"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 6.1 무효화된 구본문서에 대한 회수·폐기 등의 관리방안을 마련할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 6.1 — 무효화된 구본문서에 대한 회수·폐기 등의 관리방안을 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-0f51663f47991844d7d2c6f6",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 6.1"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 6.1 문서의 개정 관련하여 개정 이력을 관리하고, 문서 개정 후 발효 시까지의 절차를 구체적으로 포함할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 6.1 — 문서의 개정 관련하여 개정 이력을 관리하고, 문서 개정 후 발효 시까지의 절차를 구체적으로 포함할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-756bad16d349d9d36bd669e6",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의2] 11.1"
+     ],
+     "text": "시험실 기타 [별표 1의2] 11.1 품질관리부서 분석 데이터 무결성을 위한 위험평가 보고서의 조치사항을 실시하고 그 결과를 제출할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 11.1 — 품질관리부서 분석 데이터 무결성을 위한 위험평가 보고서의 조치사항을 실시하고 그 결과를 제출할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야1) 구분2) 근거 법령 지적보완사항 요약 3) 비고 의 2] 대 작 보완완료 의 기계· 설비에 적 보완완료 의 대 보완완료 감시 분야개 따라 중대중요기타로 지적사항 중 행정처분 부과 기타건은 시정보완토록 함 행정처분 부과가 확정되면 행정처분정보를 통해 공개됨 보완 완료 확인 후 타당성이 인정되는 경우 적합판정서 발급함 후 보완완료 보완완료 료 제 품 안 전 과 지지적사사항항요요약시시시장장타표험실전정제성품품질경영안조원자재포라중중중중건은은은행나이획"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1OyuoHKrL8i",
+   "raw_signal_id": "rawsig-954d57be9e839d2fd57bbf9b",
+   "finding_id": "finding-33cc25ee536522fc160bcb27",
+   "published_date": "2024-05-03",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "1525bd9c9586858995b57d13e87c1fad",
+   "finding_text_ko_md5": "34bb7be02439ba989425fb0cd3426775",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a9142e396a23192dcd2b7e67",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 제5호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제5호 - 제조소에서 작성되는 모든 양식을 포함하여 문서관리 규정을 개정할 것 - 제품∙품질에 영향을 미치는 평가 요소(미생물 시험)를 포함하여 적격성평가 주기를 재설정할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제5호 — 제조소에서 작성되는 모든 양식을 포함하여 문서관리 규정을 개정할 것. 제품∙품질에 영향을 미치는 평가 요소(미생물 시험)를 포함하여 적격성평가 주기를 재설정할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-0f6acbe6b7f38ae4d3e6e683",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제9.2호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제9.2호 - 소독력 평가 시 재질별로 평가한 결과를 제출할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제9.2호 — 소독력 평가 시 재질별로 평가한 결과를 제출할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-67c9c5cdde7e730440f5fe73",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.1호 - 조제시약(FDG K22표준액)의 사용기한을 평가한 자료를 제출할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.1호 — 조제시약(FDG K22표준액)의 사용기한을 평가한 자료를 제출할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 4건 분야 구분 근거 법령 지적(보완)사항 요약 평가 기타 2 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PlUwpGnmZ6",
+   "raw_signal_id": "rawsig-f677d5e2709b4196aed65a1b",
+   "finding_id": "finding-3a3278cd83438da43b753154",
+   "published_date": "2026-01-21",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "69596398ff1835222b5f7f400ce10ab8",
+   "finding_text_ko_md5": "1c03f13ce1932f151c6d645da4a6f26a",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-2f32ce2031b9ccc0774a0e6a",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의 2] 제 8.1호"
+     ],
+     "text": "제조 기타 [별표 1의 2] 제 8.1호 제조지시 및 기록서 양식 개정",
+     "text_ko": "[제조 · 기타] [별표 1의 2] 제 8.1호 — 제조지시 및 기록서 양식 개정."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-4e9833f9496291fea7890666",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의 2] 제 11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의 2] 제 11.1호 품질기록서에 시험에서 얻은 모든 기록을 포함하여 관리",
+     "text_ko": "[시험실 · 기타] [별표 1의 2] 제 11.1호 — 품질기록서에 시험에서 얻은 모든 기록을 포함하여 관리."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-e5a436e519420aff188ce6bc",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의 2] 제 11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의 2] 제 11.1호 완제품 검체 채취량 관련 기준서에 반영",
+     "text_ko": "[시험실 · 기타] [별표 1의 2] 제 11.1호 — 완제품 검체 채취량 관련 기준서에 반영."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야 구분 근거 법령 지적(보완)사항 요약 비고 보완완료 한약정책과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1P_rAodwYSY",
+   "raw_signal_id": "rawsig-57d60c1ddeb331eb37efd2cb",
+   "finding_id": "finding-43251caa869ec06faa317218",
+   "published_date": "2026-07-31",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "11b5b33f0195c5595b94b474d7d0dea7",
+   "finding_text_ko_md5": "839f120fc8b8b1c834a31efda6e8f5e5",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-ee51074f4474d8a4ed29e7e4",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1의2] 제 6.1호"
+     ],
+     "text": "제조 기타 의약품 등의 안전에 관한 규칙 [별표 1의2] 제 6.1호 제조기록서를 작업과 동시에 작성하지 않았음",
+     "text_ko": "[제조 · 기타] 의약품 등의 안전에 관한 규칙 [별표 1의2] 제 6.1호 — 제조기록서를 작업과 동시에 작성하지 않았음."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-a7394ed6195f5dbbed2fe027",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 11.1호"
+     ],
+     "text": "시험실 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 11.1호 품질관리기록서에 시험 근거자료를 첨부하고 있지 않았음",
+     "text_ko": "[시험실 · 기타] 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 11.1호 — 품질관리기록서에 시험 근거자료를 첨부하고 있지 않았음."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-987322b0f0486b5880cf7a7b",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 6.2호"
+     ],
+     "text": "시험실 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 6.2호 시약의 보관조건 관련 규정이 확인되지 않음",
+     "text_ko": "[시험실 · 기타] 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 제 6.2호 — 시약의 보관조건 관련 규정이 확인되지 않음."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야 1) 구분 2) 근거 법령 지적(보완)사항 요약 비고 보완완료 보완완료 보완완료 한 약 정 책 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PxzwRCkCdX",
+   "raw_signal_id": "rawsig-1d10d30cb498f82cb9eb72f0",
+   "finding_id": "finding-481a44e290edfe90c09ac75a",
+   "published_date": "2026-06-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "588b845bf5a8a8cc35f0e760a55af8d5",
+   "finding_text_ko_md5": "517b826c2055ea51fc76316601f8ce86",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-f3987bd9c862158f81fe2a67",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표1] 제7.1호"
+     ],
+     "text": "시험실 중요 [별표1] 제7.1호 ① 배지성능시험 관련 기준서 미준수② 배지 품질관리시 공정서 일부 시험항목 미실시 및 배지의 적합성 판정",
+     "text_ko": "[시험실 · 중요] [별표1] 제7.1호 — 배지성능시험 관련 기준서 미준수. 배지 품질관리시 공정서 일부 시험항목 미실시 및 배지의 적합성 판정."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-e2bbbcca9be13b678a2e95c6",
+     "category_code": "environmental_monitoring",
+     "mfds_refs": [
+      "[별표1] 제2.3호"
+     ],
+     "text": "시설장비 기타 [별표1] 제2.3호 환경모니터링 관리기준 미흡",
+     "text_ko": "[시설장비 · 기타] [별표1] 제2.3호 — 환경모니터링 관리기준 미흡."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-a338857175c0b974397aeb14",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표1] 제6.4호"
+     ],
+     "text": "제조 기타 [별표1] 제6.4호 이송튜빙의 세척밸리데이션 미흡",
+     "text_ko": "[제조 · 기타] [별표1] 제6.4호 — 이송튜빙의 세척밸리데이션 미흡."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-820fba6c2cdc74aaff45aad3",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표1] 제7.1호 배지성능시험 관련 문서별 시험조건 상이",
+     "text_ko": "[시험실 · 기타] [별표1] 제7.1호 — 배지성능시험 관련 문서별 시험조건 상이."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 공 정서 실시 보완완료 보완완료 보완완료 보완완료 2 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 ‘중대･중요’ 지적사항은 보완 완료 후, 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 발급함 의약품안전관리과 적험합판개됨"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PW-FqEJFH-",
+   "raw_signal_id": "rawsig-a5025f570e7f1ba0cd3280b7",
+   "finding_id": "finding-50eb8b31dc847bc6d7e4b2c7",
+   "published_date": "2025-07-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "c7e1a69e0198830f6dd7bc0aedd13792",
+   "finding_text_ko_md5": "e0ff100456108cb30826fbe328d15c01",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-328040e1145ff81fe0f62a8f",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의2]"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 백업 등으로 저장하는 방법에 대한 복구력 검증(접근성, 가독성, 완전성) 관리방안을 마련할 것.(전자문서 시스템, BMS시스템 등)",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] — 백업 등으로 저장하는 방법에 대한 복구력 검증(접근성, 가독성, 완전성) 관리방안을 마련할 것.(전자문서 시스템, BMS시스템 등)."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-aa29bddce8c779f726d25a12",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제4호"
+     ],
+     "text": "기준서 기타 [별표 1] 제4호 검체 채취 및 참조검체 채취방법에 대한 대표성 검증 근거 또는 타당한 관리방안을 마련할 것.",
+     "text_ko": "[기준서 · 기타] [별표 1] 제4호 — 검체 채취 및 참조검체 채취방법에 대한 대표성 검증 근거 또는 타당한 관리방안을 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 기타(Other) 3건 분야 구분 법령 지적(보완)사항 요약 2 일탈관리 제3.3호 기타 [별표 1] 근거 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Pv2tztOgv1",
+   "raw_signal_id": "rawsig-b398b90cf1a2ce2eebad155d",
+   "finding_id": "finding-55aca87b513232b44f5e57cb",
+   "published_date": "2026-05-20",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "d3d946b9f64c1d7acc916493021f5585",
+   "finding_text_ko_md5": "005450afcc13100d065e458f1aef0ea1",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-e935792367664859ea63e8fa",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표1] 제3.1호"
+     ],
+     "text": "품질경영 기타 [별표1] 제3.1호 데이터완전성관리 인력 및 일부 기록 관리 미흡",
+     "text_ko": "[품질경영 · 기타] [별표1] 제3.1호 — 데이터완전성관리 인력 및 일부 기록 관리 미흡."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-d371ffdb68d6ec1af20fbfca",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호 청정등급에 따른 제조·품질 장비 재적격성평가 주기 미흡",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호 — 청정등급에 따른 제조·품질 장비 재적격성평가 주기 미흡."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-94763f176f6c463d47b757f3",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표1] 제9.2호"
+     ],
+     "text": "시설장비 기타 [별표1] 제9.2호 소독제(기성품)에 대한 공급업체 적격성평가 미흡",
+     "text_ko": "[시설장비 · 기타] [별표1] 제9.2호 — 소독제(기성품)에 대한 공급업체 적격성평가 미흡."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 1) GMP 감시 분야(6개): 품질경영, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 보완완료 보완완료 보완완료 2 의약품안전관리과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Ps9UEWceKZ",
+   "raw_signal_id": "rawsig-9104432997df4e4b8cd9bf6f",
+   "finding_id": "finding-5a70f6e2aeb277a8979f5503",
+   "published_date": "2026-04-14",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "9d1d2ab8bfec0b5446e61eda093959c4",
+   "finding_text_ko_md5": "fcdcd3ea613b714ac9115f2b66e657fd",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a43f12f06fb783ca0ffd626b",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제1의2호"
+     ],
+     "text": "허가관리 -* [별표 1] 제1의2호 원자재 시험 방법을 해외제조소와 일치시킬 것",
+     "text_ko": "[허가관리 · -*] [별표 1] 제1의2호 — 원자재 시험 방법을 해외제조소와 일치시킬 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-b74acee05bded4a10a402d65",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.1호 주성분의 용기별 확인시험 생략 시 타당한 근거자료를 갖출 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.1호 — 주성분의 용기별 확인시험 생략 시 타당한 근거자료를 갖출 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약 비고 1) GMP 감시 분야(6개): 품질, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 수입업체의 지적(보완)사항을 포함하고 있어 구분 생략 제형 비고 비무균-일반제제-내용고형제 완제"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Pm7FTSDF51",
+   "raw_signal_id": "rawsig-75599bbbf95643b658e34941",
+   "finding_id": "finding-5e840fc8d150f3c2add7cc24",
+   "published_date": "2026-01-29",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "b67516f6f04446d189977c31cdec2552",
+   "finding_text_ko_md5": "42270b1a90e23dd405e13598892cf861",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-7bc259842d2fbccb9e4a0e8c",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의 2] 제 2.1호"
+     ],
+     "text": "품질경영 기타 [별표 1의 2] 제 2.1호 데이터 완전성(DI) 정책문서 작성",
+     "text_ko": "[품질경영 · 기타] [별표 1의 2] 제 2.1호 — 데이터 완전성(DI) 정책문서 작성."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-823aadd884ac2a3e683ac4a3",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의 2] 제 11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의 2] 제 11.1호 배지성능시험을 조제하는 배지마다 시험",
+     "text_ko": "[시험실 · 기타] [별표 1의 2] 제 11.1호 — 배지성능시험을 조제하는 배지마다 시험."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-39c72bc1be59d290a43eb147",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1의 2] 제 4호"
+     ],
+     "text": "원자재 기타 [별표 1의 2] 제 4호 보관검체실 온습도 24시간 측정 방안 마련",
+     "text_ko": "[원자재 · 기타] [별표 1의 2] 제 4호 — 보관검체실 온습도 24시간 측정 방안 마련."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야 구분 근거 법령 지적(보완)사항 요약 비고 보완완료 한 약 정 책 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PAbJvVXIKt",
+   "raw_signal_id": "rawsig-059ed6a421e111ec98eb999e",
+   "finding_id": "finding-5eccf22bb07d3848db734b81",
+   "published_date": "2024-10-20",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "f35db73037dcd723ca9b275e157debbf",
+   "finding_text_ko_md5": "9f86dc58a2eba1d7a8ffc065097d3cf1",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-634cdf1ff34507eb71809336",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호 - 중요공정에 사용하는 저울의 점검을 적절하게 수행하였는지 확인할 수 있도록 관리방안을 마련할 것.",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호 — 중요공정에 사용하는 저울의 점검을 적절하게 수행하였는지 확인할 수 있도록 관리방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-a4d97cf038be69aa977ea235",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제7.1호 - 점검기록(Audit trail)이 불가능한 기기에 대하여 데이터안정성에 관련 영향평가를 실시 및 관리방안을 마련할 것. - 시험결과 계산 시 사용하는 엑셀 시트 양식에 대한 검증을 실시할 것. - 제조 과정 및 공정 중 시험에서 얻은 시험자료는 보존될 수 있도록 관리방안을 마련할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제7.1호 — 점검기록(Audit trail)이 불가능한 기기에 대하여 데이터안정성에 관련 영향평가를 실시 및 관리방안을 마련할 것. 시험결과 계산 시 사용하는 엑셀 시트 양식에 대한 검증을 실시할 것. 제조 과정 및 공정 중 시험에서 얻은 시험자료는 보존될 수 있도록 관리방안을 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-f12b36a709b29705acba04ee",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1] 제8.1호 - 조제탱크의 적량(부피) 투입으로 사용하는 표선에 대해 타당한 근거자료를 제출할 것.",
+     "text_ko": "[제조 · 기타] [별표 1] 제8.1호 — 조제탱크의 적량(부피) 투입으로 사용하는 표선에 대해 타당한 근거자료를 제출할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-2f2468f541c81e87abad82f8",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제9.2호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제9.2호 - 장비의 청소 방법을 명확히 절차화하거나 필요시 세척 밸리데이션을 실시할 것. - 소독제 관리 절차(유효기간 등)를 관련 기준서에 반영할 것.",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제9.2호 — 장비의 청소 방법을 명확히 절차화하거나 필요시 세척 밸리데이션을 실시할 것. 소독제 관리 절차(유효기간 등)를 관련 기준서에 반영할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-a90f5f522b7b67fa86df34a1",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1] 제9.3호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제9.3호 - 세척이 완료된 설비 및 부품에 대하여 세척 여부, 일자 확인 및 다음 사용 시까지 오염되지 않도록 적절한 관리방안을 마련하할 것. - 제조장비 세척 시, 부속품의 분해방법을 관련 기준서에 절차를 반영할 것.",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제9.3호 — 세척이 완료된 설비 및 부품에 대하여 세척 여부, 일자 확인 및 다음 사용 시까지 오염되지 않도록 적절한 관리방안을 마련하할 것. 제조장비 세척 시, 부속품의 분해방법을 관련 기준서에 절차를 반영할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-fa8d5787ededadf1a37d6a58",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제10.2호"
+     ],
+     "text": "원자재 기타 [별표 1] 제10.2호 - 원자재는 품질에 나쁜 영향을 미치지 않는 조건(보관조건 등)에 보관할 수 있도록 관리방안을 마련할 것.",
+     "text_ko": "[원자재 · 기타] [별표 1] 제10.2호 — 원자재는 품질에 나쁜 영향을 미치지 않는 조건(보관조건 등)에 보관할 수 있도록 관리방안을 마련할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-928586c6c2e9d30a19840261",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 제14호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제14호 - 제품품질에 영향을 미칠 수 있는 작업원을 모두 포함하여 데이터 완전성 교육을 실시할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제14호 — 제품품질에 영향을 미칠 수 있는 작업원을 모두 포함하여 데이터 완전성 교육을 실시할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 7건 분야 구분 근거 법령 지적(보완)사항 요약 2 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Pla9U8Q_9O",
+   "raw_signal_id": "rawsig-88a885bcd2f11a96d36f0098",
+   "finding_id": "finding-602b189e011377084a16a1bb",
+   "published_date": "2026-01-22",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "1c23883be689eefc2114ce911039e16f",
+   "finding_text_ko_md5": "47d633d9077fc5bdda6c5ba9e3d88d4c",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-2f1b0b578f261328c78a7834",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1] 제7.2호 라목"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.2호 라목 안정성시험 축소 실시에 대한 근거 미흡",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.2호 라목 — 안정성시험 축소 실시에 대한 근거 미흡."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-3b5eeea2121c60251adac0e0",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제8.1호 가목"
+     ],
+     "text": "제조 기타 [별표 1] 제8.1호 가목 일부 품목 제조공정별 수율 및 생산 개수 수율 관리 범위 미흡",
+     "text_ko": "[제조 · 기타] [별표 1] 제8.1호 가목 — 일부 품목 제조공정별 수율 및 생산 개수 수율 관리 범위 미흡."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 분야1) 구분2) 법령 지적(보완)사항 요약3) 비고 근거 보완완료 보완완료 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 의약품안전관리과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PmcvGNnOI4",
+   "raw_signal_id": "rawsig-4f55c7e82abddcb2129e9892",
+   "finding_id": "finding-632cce073a3d1568179775f9",
+   "published_date": "2026-02-04",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "fddaaf956a60a828cec901a8345c8c19",
+   "finding_text_ko_md5": "e59b9dc0b2b291aa4f9042e3166eff43",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-93fb3ae647efc6f867a37df6",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 제1의2호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제1의2호 데이터 완전성 관련 추가 자료를 제출할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제1의2호 — 데이터 완전성 관련 추가 자료를 제출할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-d5aacbbb406dab252a217eed",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제3.3호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제3.3호 위탁서비스 제공업체 관련 추가 자료를 제출할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제3.3호 — 위탁서비스 제공업체 관련 추가 자료를 제출할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-9fa66a72477066397eca8ab0",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설관리 기타 [별표 1] 제2.1호 제조지원설비, 제조설비 등 시설관리 관련 추가 자료를 제출할 것.",
+     "text_ko": "[시설관리 · 기타] [별표 1] 제2.1호 — 제조지원설비, 제조설비 등 시설관리 관련 추가 자료를 제출할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-ee3304940d0c6b2126c7a9d7",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제6.2호"
+     ],
+     "text": "제조 기타 [별표 1] 제6.2호 기기별 제조방법 관련 추가 자료를 제출할 것.",
+     "text_ko": "[제조 · 기타] [별표 1] 제6.2호 — 기기별 제조방법 관련 추가 자료를 제출할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-f8a38ad3a8e5ae2b131034ad",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1] 제8.1호 시험 검체 관련 추가 자료를 제출할 것.",
+     "text_ko": "[제조 · 기타] [별표 1] 제8.1호 — 시험 검체 관련 추가 자료를 제출할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-d36b7526f9faf8aea0488c6e",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.1호 출하 절차 관련 추가 자료를 제출할 것.",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.1호 — 출하 절차 관련 추가 자료를 제출할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-a632eb2b2638e6c0ca1fda3a",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제10.2호"
+     ],
+     "text": "원자재 기타 [별표 1] 제10.2호 원자재의 보관조건 및 유효기간 관련 추가 자료를 제출할 것.",
+     "text_ko": "[원자재 · 기타] [별표 1] 제10.2호 — 원자재의 보관조건 및 유효기간 관련 추가 자료를 제출할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과 지적(보완)사항 분야1) 구분2) 근거 법령 지적(보완)사항 요약 비고3) 이행계획서 타당성 인정 보완 완료 이행계획서 타당성 인정 이행계획서 타당성 인정 이행계획서 타당성 인정 이행계획서 타당성 인정 이행계획서 타당성 인정 2 1) GMP 감시 분야(6개): 시설장비, 제조, 시험실, 원자재, 포장표시 2) 지적사항은 PIC/S 정의에 따라 중대, 중요, 기타로 구분됨 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획의 타당성이 인정되는 경우 GMP 적합판정서를 발급함 3) 지적사항에 대한 현황 등 참고사항 의 료 품 안 전 과 후속치"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Pr1SWtn7fL",
+   "raw_signal_id": "rawsig-6724f6f3dc261607eddf547f",
+   "finding_id": "finding-659fcd4a5064f2ba1569334a",
+   "published_date": "2026-03-31",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "8d0f851612e3122f495d2b495f01961f",
+   "finding_text_ko_md5": "e69b43cd5bff49bc130fd8c0ce952a69",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-f5e66606a75eb70f84805042",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표3의2] 2. 나목"
+     ],
+     "text": "시설장비 기타 [별표3의2] 2. 나목 제조공정(분배) 중 오염 방지를 위한 적절한 작업환경 유지 방안 미흡",
+     "text_ko": "[시설장비 · 기타] [별표3의2] 2. 나목 — 제조공정(분배) 중 오염 방지를 위한 적절한 작업환경 유지 방안 미흡."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-94f91e5d3cfc5a55ab7f1073",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표3의2] 2. 자목"
+     ],
+     "text": "시설장비 기타 [별표3의2] 2. 자목 제조실(청정도C) 천정 누수 발생",
+     "text_ko": "[시설장비 · 기타] [별표3의2] 2. 자목 — 제조실(청정도C) 천정 누수 발생."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-f35d341536a527bc86651a1a",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1] 6.1 나목"
+     ],
+     "text": "시설장비 기타 [별표 1] 6.1 나목 클린벤치 적격성평가시 회복력 시험 관련 사항 일부 미흡",
+     "text_ko": "[시설장비 · 기타] [별표 1] 6.1 나목 — 클린벤치 적격성평가시 회복력 시험 관련 사항 일부 미흡."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-452d7a48afd12bb6994aa52e",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 6.4"
+     ],
+     "text": "제조 기타 [별표 1] 6.4 약액 노출 장비 및 다회용 자재에 대한 세척 밸리데이션 미실시",
+     "text_ko": "[제조 · 기타] [별표 1] 6.4 — 약액 노출 장비 및 다회용 자재에 대한 세척 밸리데이션 미실시."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-b05d58cc7c560ed2f991ff85",
+     "category_code": "aseptic_sterility_assurance",
+     "mfds_refs": [
+      "[별표1] 8.1 아목"
+     ],
+     "text": "제조 기타 [별표1] 8.1 아목 제조에 사용되는 멸균 자재 조작 및 운반시 청정등급에 따른 관리 미흡",
+     "text_ko": "[제조 · 기타] [별표1] 8.1 아목 — 제조에 사용되는 멸균 자재 조작 및 운반시 청정등급에 따른 관리 미흡."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 작 보완완료 보완완료 보완완료 보완완료 2 1) GMP 감시 분야(6개): 품질경영, 시험실, 원자재, 2) PIC/S 정의에 따라 중대, 중요, 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, 지적사항은 이행계획 확인 후 인정되는 경우 GMP 적합판정서 발급함 보완완료 의약품안전관리과 고표성성포로이당"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PpwUctwhLY",
+   "raw_signal_id": "rawsig-43099004b3a53ddef0a7ec20",
+   "finding_id": "finding-6fbf649757d5924275bcfc4e",
+   "published_date": "2026-03-17",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "8cee52b61f8d92176751c143e7d13a22",
+   "finding_text_ko_md5": "f87cb820a1aa977e36c49dca00e8a32f",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-6d56add62137e1995728d158",
+     "category_code": "environmental_monitoring",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표1] 2.1 아목"
+     ],
+     "text": "시설장비 기타 의약품 등의 안전에 관한 규칙 [별표1] 2.1 아목 검체채취구역 클린부스의 청정도 회복 관리 등 일부 미흡",
+     "text_ko": "[시설장비 · 기타] 의약품 등의 안전에 관한 규칙 [별표1] 2.1 아목 — 검체채취구역 클린부스의 청정도 회복 관리 등 일부 미흡."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-a60fd2569ae35697df90ddde",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1] 2.3 가목"
+     ],
+     "text": "시설장비 기타 의약품 등의 안전에 관한 규칙 [별표 1] 2.3 가목 청정구역 일부 작업복의 세탁주기 및 교체주기 미흡",
+     "text_ko": "[시설장비 · 기타] 의약품 등의 안전에 관한 규칙 [별표 1] 2.3 가목 — 청정구역 일부 작업복의 세탁주기 및 교체주기 미흡."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-38bb03112c30d559275f351a",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "의약품 제조 및 품질관리에 관한 규정 [별표1] 7. 사목"
+     ],
+     "text": "시설장비 기타 의약품 제조 및 품질관리에 관한 규정 [별표1] 7. 사목 청정구역으로의 오염물질 유입을 최소화하기 위한 갱의절차 미흡",
+     "text_ko": "[시설장비 · 기타] 의약품 제조 및 품질관리에 관한 규정 [별표1] 7. 사목 — 청정구역으로의 오염물질 유입을 최소화하기 위한 갱의절차 미흡."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-0f0fd1f0aad6198e08d53b52",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표1] 2.1 아목"
+     ],
+     "text": "시험실 기타 의약품 등의 안전에 관한 규칙 [별표1] 2.1 아목 품질관리용 배양기의 성능적격성평가시 일부 시험에 대한 평가 주기를 확인할 수 없었음.",
+     "text_ko": "[시험실 · 기타] 의약품 등의 안전에 관한 규칙 [별표1] 2.1 아목 — 품질관리용 배양기의 성능적격성평가시 일부 시험에 대한 평가 주기를 확인할 수 없었음."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-407fc40147d3292492f80578",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표1] 10.1 다목"
+     ],
+     "text": "원자재 기타 의약품 등의 안전에 관한 규칙 [별표1] 10.1 다목 동일 시험번호가 부여된 무균원료에 대해 용기별 검체채취를 하고 있으나, 관련 제조 및 시험기록서에서 용기 번호에 대한 관리 미흡.",
+     "text_ko": "[원자재 · 기타] 의약품 등의 안전에 관한 규칙 [별표1] 10.1 다목 — 동일 시험번호가 부여된 무균원료에 대해 용기별 검체채취를 하고 있으나, 관련 제조 및 시험기록서에서 용기 번호에 대한 관리 미흡."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-0e204a71b761d4efb336d581",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표1] 3.3 하목"
+     ],
+     "text": "원자재 기타 의약품 등의 안전에 관한 규칙 [별표1] 3.3 하목 원자재 제조업자 평가 절차 미흡 및 일부 시험 수탁자 평가 자료 미비",
+     "text_ko": "[원자재 · 기타] 의약품 등의 안전에 관한 규칙 [별표1] 3.3 하목 — 원자재 제조업자 평가 절차 미흡 및 일부 시험 수탁자 평가 자료 미비."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항(Deficiencies) 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 보완완료 보완완료 보완완료 2 1) GMP 감시 분야(6개): 품질경영, 제조, 시험실, 2) PIC/S 정의에 따라 중대, 중요, 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, 지적사항은 이행계획 확인 후 인정되는 경우 GMP 적합판정서 발급함 보완완료 보완완료 평가 보완완료 의약품안전관리과 고표로포성이당"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoI0V7xJ0T",
+   "raw_signal_id": "rawsig-c715929ce508fec97e387884",
+   "finding_id": "finding-74771bc993745d99a5c6671b",
+   "published_date": "2026-02-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "4c32c31cd6051671516760171bd146d3",
+   "finding_text_ko_md5": "d0672bcfcfc01120af4114f0087ac036",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-f76ec8c5b3cdd3631102b880",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 11.1"
+     ],
+     "text": "시험실 기타 [별표 1의2] 11.1 시험에서 얻은 모든 기록을 보존할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 11.1 — 시험에서 얻은 모든 기록을 보존할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-ac2e46c62e4a8330ac7c5e41",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 1의2] 11.1"
+     ],
+     "text": "시험실 기타 [별표 1의2] 11.1 경향일탈 처리 시 최초 시험결과를 무효화하는 타당한 근거 및 관련 절차를 마련할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 11.1 — 경향일탈 처리 시 최초 시험결과를 무효화하는 타당한 근거 및 관련 절차를 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-96982425abfd856126b6eb25",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의2] 4"
+     ],
+     "text": "시설관리 기타 [별표 1의2] 4 고압증기멸균기 적격성평가 시 적재 유형을 고려하여 적절히 검증할 것",
+     "text_ko": "[시설관리 · 기타] [별표 1의2] 4 — 고압증기멸균기 적격성평가 시 적재 유형을 고려하여 적절히 검증할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-b9df99899a217021e35dfce6",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의2] 12.6"
+     ],
+     "text": "시험실 기타 [별표 1의2] 12.6 시험 결과값 계산에 사용하는 엑셀 스프레드시트에 대한 밸리데이션을 실시할 필요가 있었음",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 12.6 — 시험 결과값 계산에 사용하는 엑셀 스프레드시트에 대한 밸리데이션을 실시할 필요가 있었음."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-e10e147793be14cbc7cea206",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 1의2] 9"
+     ],
+     "text": "포장표시 기타 [별표 1의2] 9 표시재료는 작업 전 품 질(보증)부서의 승인 여부를 확인 후 사용할 것",
+     "text_ko": "[포장표시 · 기타] [별표 1의2] 9 — 표시재료는 작업 전 품 질(보증)부서의 승인 여부를 확인 후 사용할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-83ec62eaa7893b2cca637336",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의2] 13"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 13 변경 진행 시 수행되어야 할 밸리데이션의 수준을 적절히 결정하여 실시할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 13 — 변경 진행 시 수행되어야 할 밸리데이션의 수준을 적절히 결정하여 실시할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-601c31be8423bf7cc4c7a0e0",
+     "category_code": "quality_unit_oversight",
+     "mfds_refs": [
+      "[별표 1의2] 2.4"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 2.4 자율점검 시 자체적으로 계획을 수립하여 실시할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 2.4 — 자율점검 시 자체적으로 계획을 수립하여 실시할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야1) 구분2) 법령 지적보완사항 요약 3) 비고 의 2] 기 보완완료 의 근거 보완완료 의 보완완료 사 보완완료 감시 분야개 품질경영시설장비제조시험실원자재포장표시 따라 중대중요기타로 작성 지적사항 중 중대중요건은 행정처분 부과 기타건은 시정보완토록 함 행정처분 부과가 확정되면 행정처분정보를 통해 공개됨 중대중요지적사항은 보완 완료 이행계획 후 타당성이 인정되는 경우 적합판정서 발급함 확인 후 보완완료 보완완료 료 제 품 안 전 과 지적항약타에은전품정라안나"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Pz0eO3IuUQ",
+   "raw_signal_id": "rawsig-5312981e1c3741304caf7708",
+   "finding_id": "finding-768c5e112756e5a9f3f8b5ca",
+   "published_date": "2026-07-08",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "8842f8f5db904338573c182e7c778f3a",
+   "finding_text_ko_md5": "cda68eb91ee79c978125062ef296fe6d",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-e45fc328dec6abb67ff87541",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "「의약품 등의 안전에 관한 규칙」 [별표 1의2] 5호"
+     ],
+     "text": "제조 기타 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 5호 2차 포장실의 온습도 관리를 하지 않았음",
+     "text_ko": "[제조 · 기타] 「의약품 등의 안전에 관한 규칙」 [별표 1의2] 5호 — 2차 포장실의 온습도 관리를 하지 않았음."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-534782ead611639d29f5216b",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "‘의약품의 제조 및 품질관리에 관한 규정’ [별표 15] 8.1호"
+     ],
+     "text": "제조 기타 ‘의약품의 제조 및 품질관리에 관한 규정’ [별표 15] 8.1호 제조 시 사용하는 용기, 칭량 도구에 관리번호를 부여하지 않았음",
+     "text_ko": "[제조 · 기타] ‘의약품의 제조 및 품질관리에 관한 규정’ [별표 15] 8.1호 — 제조 시 사용하는 용기, 칭량 도구에 관리번호를 부여하지 않았음."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-3361bacce3e1a0467fb85332",
+     "category_code": "environmental_monitoring",
+     "mfds_refs": [
+      "「의약품 등의 안전에 관한 규칙」[별표 1의2] 4호"
+     ],
+     "text": "제조 기타 「의약품 등의 안전에 관한 규칙」[별표 1의2] 4호 제조소 환경모니터링 시 측정한 데이터 자료를 확인할 수 없었음",
+     "text_ko": "[제조 · 기타] 「의약품 등의 안전에 관한 규칙」[별표 1의2] 4호 — 제조소 환경모니터링 시 측정한 데이터 자료를 확인할 수 없었음."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-0e3e78276e72af4f51e1397e",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "「의약품 등의 안전에 관한 규칙」[별표 1의2] 11.1호"
+     ],
+     "text": "시험실 기타 「의약품 등의 안전에 관한 규칙」[별표 1의2] 11.1호 시험기기, 계측기 등의 시간이 실제시간과 상이하였음",
+     "text_ko": "[시험실 · 기타] 「의약품 등의 안전에 관한 규칙」[별표 1의2] 11.1호 — 시험기기, 계측기 등의 시간이 실제시간과 상이하였음."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-c7e42458c07ef2a6742753f2",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "「의약품 등의 안전에 관한 규칙」[별표 1의2] 6.2호"
+     ],
+     "text": "시험실 기타 「의약품 등의 안전에 관한 규칙」[별표 1의2] 6.2호 허가사항의 기준 및 시험방법이 품질관리기준서에 반영되어 있지 않았음",
+     "text_ko": "[시험실 · 기타] 「의약품 등의 안전에 관한 규칙」[별표 1의2] 6.2호 — 허가사항의 기준 및 시험방법이 품질관리기준서에 반영되어 있지 않았음."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 제조방법 비고 비무균-일반제제-추출 원료 분야1) 구분2) 근거 법령 지적(보완)사항 요약 비고 보완완료 보완완료 보완완료 보완완료 보완완료 한 약 정 책 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PSA_cBv2Wx",
+   "raw_signal_id": "rawsig-7e6ba07a49733aeefb9f9e8c",
+   "finding_id": "finding-7a1dad217fd1b66ea9dd5ca6",
+   "published_date": "2025-05-26",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "3b82c306efa6e852ab47bba81ce85b1a",
+   "finding_text_ko_md5": "cdb79d59065cc6b7b734fd5a447f6153",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-f3460239cb285d6fbbfba758",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의2] 제2.5호, 제12.3호, 제12.4호, 제13호, 제15호"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제2.5호, 제12.3호, 제12.4호, 제13호, 제15호 - 출발물질에 대한 시험방법 밸리데이션을 실시할 것. - 변경시 제품의 품질 또는 공정의 재현성에 미치는 영향을 검토하고, 충분한 데이터를 확보할 것. - 불만 발생시 적절한 원인조사 및 재발방지 대책을 마련할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 제2.5호, 제12.3호, 제12.4호, 제13호, 제15호 — 출발물질에 대한 시험방법 밸리데이션을 실시할 것. 변경시 제품의 품질 또는 공정의 재현성에 미치는 영향을 검토하고, 충분한 데이터를 확보할 것. 불만 발생시 적절한 원인조사 및 재발방지 대책을 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 분야 구분 근거 법령 지적(보완)사항 요약 기타 2 시험실 기타 [별표 1의2] 제11.1호 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PSAqeFt_tH",
+   "raw_signal_id": "rawsig-126d9b62e745184fac08325f",
+   "finding_id": "finding-825df723fc5fb16f82b2f7bc",
+   "published_date": "2025-05-26",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "9915328b5a94f19b8b034abdf5705450",
+   "finding_text_ko_md5": "1795e19df12743bd63f02321e50659ec",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-9ffb76d07af6e348c29e3017",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제4.1호, 제6.2호, 제6.4호, 제6.5호, 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1] 제4.1호, 제6.2호, 제6.4호, 제6.5호, 제8.1호 품목허가증과 일치시킬 것 시 적절한 공정 기준을 설정하도록 방안을 마련할 것 검체 채취방법을 설정할 것. 대한 세척 밸리데이션을 실시할 것. 추가에 따른 밸리데이션 기간 설정에 대한 근거자료를 제출할 것. 품질(보증)부서 책임자의 승인 이후에 실시할 것.",
+     "text_ko": "[제조 · 기타] [별표 1] 제4.1호, 제6.2호, 제6.4호, 제6.5호, 제8.1호 — 품목허가증과 일치시킬 것. [비공개] 시 적절한 공정 기준을 설정하도록 방안을 마련할 것. 검체 채취방법을 설정할 것. [비공개]에 대한 세척 밸리데이션을 실시할 것. [비공개] 추가에 따른 밸리데이션 기간 설정에 대한 근거자료를 제출할 것. 품질(보증)부서 책임자의 승인 이후에 실시할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-b5f917482c07365cc64df84f",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.1호 - 시험기록 검토시 누락되지 않도록 할 것.",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.1호 — 시험기록 검토시 누락되지 않도록 할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-3215e256631130c00478ea96",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제9.3호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제9.3호 대해 원인을 조사하여 적절한 조치 및 재발방지 대책을 마련할 것.",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제9.3호 — [비공개]에 대해 원인을 조사하여 적절한 조치 및 재발방지 대책을 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 7건 분야 구분 근거 법령 지적(보완)사항 요약 2 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PW-FqEJ9Wr",
+   "raw_signal_id": "rawsig-296d1d17bfe06463671701fd",
+   "finding_id": "finding-8920af800fe2b4f742421d28",
+   "published_date": "2025-07-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "cabb2acd12552abd48522833cc607389",
+   "finding_text_ko_md5": "1ab609785a67c1a7ee78663d2f383c18",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-92b593b4469c236a00bdcd13",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 제1의2호, 제3.3호, 제6.4호,"
+     ],
+     "text": "품질경영 기타 [별표 1] 제1의2호, 제3.3호, 제6.4호, 품질위험관리(QRM) 기반의 데이터 완전성 관리 방안을 마련할 것. 백업데이터의 복구 검증을 실시할 것. - . 적절한 공급업체 평가가 이루어지도록 방안을 마련할 것. 캠페인 생산 시 세척 밸리데이션 검증방식을 변경할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제1의2호, 제3.3호, 제6.4호, — 품질위험관리(QRM) 기반의 데이터 완전성 관리 방안을 마련할 것. 백업데이터의 복구 검증을 실시할 것. . 적절한 공급업체 평가가 이루어지도록 방안을 마련할 것. 캠페인 생산 시 세척 밸리데이션 검증방식을 변경할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-d96eb8c713274a10b00851c0",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1] 제2.1호, 제8.1호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호, 제8.1호 보관소의 온습도 알람시스템에 대한 정기점검 절차를 마련할 것. 체과 등의 작업시 발생할 수 있는 오염 위험에 대한 관리 방안을 마련할 것. 반제품 보관기간 설정에 대한 근거자료를 마련할 것.",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호, 제8.1호 — 보관소의 온습도 알람시스템에 대한 정기점검 절차를 마련할 것. 체과 등의 작업시 발생할 수 있는 오염 위험에 대한 관리 방안을 마련할 것. 반제품 보관기간 설정에 대한 근거자료를 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 6건 분야 구분 근거 법령 지적(보완)사항 요약 2 기타 시험실 기타 [별표 1] 제7.1호 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PENb1hWwzJ",
+   "raw_signal_id": "rawsig-7a1a5c6b175f02d0d491192a",
+   "finding_id": "finding-977e059d148db385423d0fed",
+   "published_date": "2024-12-06",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "63a4080ce3d022ddd9ccd0f5b540bc41",
+   "finding_text_ko_md5": "2a7ca63c93b959f9821b9eb1e34f5dd7",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-142b3a15c698a13ba6edc650",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1의2] 제5호"
+     ],
+     "text": "시설장비 기타 [별표 1의2] 제5호 원심분리기, 혼합기의 성능과 관련하여 교정 등 관리 방안을 마련할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 제5호 — 원심분리기, 혼합기의 성능과 관련하여 교정 등 관리 방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-08a1d11b8dbf8db62a3a6d6e",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1의2] 제6.2호 나목"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제6.2호 나목 완제품 보관검체 관리 기준서에 완제품 보관검체 보관 조건을 반영할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제6.2호 나목 — 완제품 보관검체 관리 기준서에 완제품 보관검체 보관 조건을 반영할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-0d63767ed2cb7b7a2ee917dc",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1의2] 제6.2호 라목"
+     ],
+     "text": "원자재 기타 [별표 1의2] 제6.2호 라목 방충방서 관리 기준서를 현행화 할 것",
+     "text_ko": "[원자재 · 기타] [별표 1의2] 제6.2호 라목 — 방충방서 관리 기준서를 현행화 할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-225294edf2bae6842f63909b",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 1의2] 제9호"
+     ],
+     "text": "원자재 기타 [별표 1의2] 제9호 표시재료를 필요량에 따라 정확하게 관리할 것",
+     "text_ko": "[원자재 · 기타] [별표 1의2] 제9호 — 표시재료를 필요량에 따라 정확하게 관리할 것."
+    }
+   ],
+   "rest": [
+    "지적(보완)사항 분류 5건 분야 구분 근거 법령 지적(보완)사항 요약 기타 한약정책과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PW-FqEJCzX",
+   "raw_signal_id": "rawsig-526cd183bb0d3bbbe0f8fdc3",
+   "finding_id": "finding-986c959d3be28ee958af0193",
+   "published_date": "2025-07-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "b34fbeedb0c02a7194192533e08ae0d0",
+   "finding_text_ko_md5": "70d8657284191980372560ee31dbbf91",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-3ab7dfd79a13448d234b8b1c",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제1의2호, 제3.3호, 제14호"
+     ],
+     "text": "품질 기타 [별표 1] 제1의2호, 제3.3호, 제14호 - 평가 절차를 타당하게 관리할 것",
+     "text_ko": "[품질 · 기타] [별표 1] 제1의2호, 제3.3호, 제14호 — 평가 절차를 타당하게 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-5d77f737517aff663d5cf7dd",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제2.1호, 제 2.3호"
+     ],
+     "text": "시설 기타 [별표 1] 제2.1호, 제 2.3호 저울 및 클린부스를 적절히 관리될 수 있도록 할 것",
+     "text_ko": "[시설 · 기타] [별표 1] 제2.1호, 제 2.3호 — 저울 및 클린부스를 적절히 관리될 수 있도록 할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-f9f1bf390402c88fb7e21180",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 제8.2호"
+     ],
+     "text": "제조 기타 [별표 1] 제8.2호 포장 지시 및 기록서를 제출할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제8.2호 — 포장 지시 및 기록서를 제출할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 7건 분야 구분 근거 법령 지적(보완)사항 요약 평가 2 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PSAqeFtzYl",
+   "raw_signal_id": "rawsig-e5001ec1d3b6d2767555d139",
+   "finding_id": "finding-9cbfb70768d2e41764cf0094",
+   "published_date": "2025-05-26",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "d0a8e6c7563952d006fede1fce880dd0",
+   "finding_text_ko_md5": "f93e0dc1c5eaf1b68cb5d9b04fd8e2c2",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-7f68a13c86e1079246069a30",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의2] 제11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제11.1호 타당한 관리 방안을 마련하여 제출할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제11.1호 — 타당한 관리 방안을 마련하여 제출할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-efa9e04115f815fee6c782ff",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의2] 제10.1호"
+     ],
+     "text": "원자재 기타 [별표 1의2] 제10.1호 적절한 관리 방안을 마련하여 제출할 것",
+     "text_ko": "[원자재 · 기타] [별표 1의2] 제10.1호 — 적절한 관리 방안을 마련하여 제출할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 2건 분야 구분 근거 법령 지적(보완)사항 요약 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PDrTYgnSOz",
+   "raw_signal_id": "rawsig-9b427fd22e92d52fa96a133e",
+   "finding_id": "finding-9eb061051901d1a818f7acb1",
+   "published_date": "2024-11-29",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "712b4f37a1094db2fbccbbbf74e83bbf",
+   "finding_text_ko_md5": "5256760cb0ab5a792c5088cb83450fa1",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-2618480488ade67ffab24f71",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 1의2] 제2.2호, 제13호, 제15호"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제2.2호, 제13호, 제15호 - 제품의 품질 또는 공정의 재현성 확보를 위한 변경관리를 철저히 할 것 - 불만 발생시 적절한 원인조사가 이루질 수 있도록 관리할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 제2.2호, 제13호, 제15호 — 제품의 품질 또는 공정의 재현성 확보를 위한 변경관리를 철저히 할 것. 불만 발생시 적절한 원인조사가 이루질 수 있도록 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-e99f813e4e7d3c6ce36e4b01",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1의2] 제12.4호"
+     ],
+     "text": "시설장비 기타 [별표 1의2] 제12.4호 - 제품과 접촉하는 장비의 회수율 평가에 대하여 모든 채취방법을 적용할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 제12.4호 — 제품과 접촉하는 장비의 회수율 평가에 대하여 모든 채취방법을 적용할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-c550fc3e4a1e707954a36240",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 1의2] 제11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제11.1호 - 기초자료가 없는 일부 시험항목에 대하여 중간검토자(확인자)의 검토절차를 보완할 것 - 기준일탈의 재분석을 포함한 세부적인 절차를 마련할 것 - 원자재 입고시 선택항목을 실시하는 타당한 근거를 마련할 것 - 제조공정 등 주요변경사항에 따른 안정성 시험 배치수를 타당하게 재설정할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제11.1호 — 기초자료가 없는 일부 시험항목에 대하여 중간검토자(확인자)의 검토절차를 보완할 것. 기준일탈의 재분석을 포함한 세부적인 절차를 마련할 것. 원자재 입고시 선택항목을 실시하는 타당한 근거를 마련할 것. 제조공정 등 주요변경사항에 따른 안정성 시험 배치수를 타당하게 재설정할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 4건 분야 구분 근거 법령 지적(보완)사항 요약 기타 2 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PSAEWUIGG8",
+   "raw_signal_id": "rawsig-9118c4606f908895a30509a3",
+   "finding_id": "finding-9f6970ab5bba3014760ffc85",
+   "published_date": "2025-05-26",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "adaac02a9822c02ff54c24d955c91731",
+   "finding_text_ko_md5": "d2d3bee150c51784bf320fc3a6adfd60",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a10f38a3b5c84267485c28e2",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제1의2호, 제3.3호, 제5.1호, 제6.2호, 제6.4호, 제9.1호, 제9.2호, 제9.3호, 제12호, 제14호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제1의2호, 제3.3호, 제5.1호, 제6.2호, 제6.4호, 제9.1호, 제9.2호, 제9.3호, 제12호, 제14호 - 공급업체 평가가 적절히 이루어지고 있지 않음. - 문서의 정기검토가 적절히 이루어지고 있지 않음. - 재 밸리데이션 주기 설정에 대한 근거가 없으며, 일부 제품의 공정 밸리데이션 보고서를 작성하지 않음. - 재 밸리데이션 주기가 경과되었으나, 재 밸리데이션을 실시하지 않음. - 수동으로 세척하는 설비에 대한 효율성을 확인하지 않음. - 및 점검기록등의 기록이 적절히 작성되지 않음. - 변경관리기준서에 따라 변경관리를 실시하지 않음. - 교육훈련 규정에 따른 교육을 실시하지 않음.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제1의2호, 제3.3호, 제5.1호, 제6.2호, 제6.4호, 제9.1호, 제9.2호, 제9.3호, 제12호, 제14호 — 공급업체 평가가 적절히 이루어지고 있지 않음. 문서의 정기검토가 적절히 이루어지고 있지 않음. 재 밸리데이션 주기 설정에 대한 근거가 없으며, 일부 제품의 공정 밸리데이션 보고서를 작성하지 않음. 재 밸리데이션 주기가 경과되었으나, 재 밸리데이션을 실시하지 않음. 수동으로 세척하는 설비에 대한 효율성을 확인하지 않음. 및 점검기록등의 기록이 적절히 작성되지 않음. 변경관리기준서에 따라 변경관리를 실시하지 않음. 교육훈련 규정에 따른 교육을 실시하지 않음."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-d2e117a4c7eeab4d308c49e5",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1] 제2.1호, 제2.3호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호, 제2.3호 - 제조장비의 적격성평가를 적절히 실시하지 않음. - 작업실 온습도 점검, 차압 점검, 환경모니터링을 적절히 실시하지 않음.",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호, 제2.3호 — 제조장비의 적격성평가를 적절히 실시하지 않음. 작업실 온습도 점검, 차압 점검, 환경모니터링을 적절히 실시하지 않음."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-b1bb0b8022184a15285d4dff",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1] 제8.1호 - 제조장비에 대한 사용, 청소 기록이 적절히 작성되지 않음. - 원료 및 반제품을 담는 PE백에 대한 관리방안이 없음.",
+     "text_ko": "[제조 · 기타] [별표 1] 제8.1호 — 제조장비에 대한 사용, 청소 기록이 적절히 작성되지 않음. 원료 및 반제품을 담는 PE백에 대한 관리방안이 없음."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-676e96bfc4f48e2bd9ea1df3",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1] 제7.2호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.2호 - 안정성 시험 기준서가 미흡함",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.2호 — 안정성 시험 기준서가 미흡함."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-e027bdb4501ced8d4579642e",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 제2.1호, 제10.2호"
+     ],
+     "text": "원자재 기타 [별표 1] 제2.1호, 제10.2호 - 보관소의 시설, 청소, 도면, 출입절차, 방충방서 관리가 미흡함 - 보관소 온습도계의 교정일자가 초과됨 - 원료의 보관조건과 기준서의 보관조건이 상이함.",
+     "text_ko": "[원자재 · 기타] [별표 1] 제2.1호, 제10.2호 — 보관소의 시설, 청소, 도면, 출입절차, 방충방서 관리가 미흡함. 보관소 온습도계의 교정일자가 초과됨. 원료의 보관조건과 기준서의 보관조건이 상이함."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 중요 3건, 15건. 분야 구분 근거 법령 지적(보완)사항 요약 중요 제6.4호 중요 품질경영 2 시험실 [별표 1] 제7.2호 기타 [별표 1] 3 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoI0V7xKR4",
+   "raw_signal_id": "rawsig-fc3d655466a78875c7ff4031",
+   "finding_id": "finding-a205d719231b3c533f51ec0d",
+   "published_date": "2026-02-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "91ac4b5fc1993bd6b52ffb79e9bdcae0",
+   "finding_text_ko_md5": "7e23d83aef8095467e26c0a768f7f98c",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-3b82f083df44439f13561c83",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 2.1"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.1 시험에 사용되는 중요 기계·설비에 대하여 주기적으로 적격성평가를 실시할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.1 — 시험에 사용되는 중요 기계·설비에 대하여 주기적으로 적격성평가를 실시할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-4a9148cb855744942f524eca",
+     "category_code": "computer_system_validation",
+     "mfds_refs": [
+      "[별표 1] 2.2"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.2 컴퓨터시스템의 시계는 표준시계와 동기화되도록 그 절차와 방법을 기준서에 반영하고 관리할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.2 — 컴퓨터시스템의 시계는 표준시계와 동기화되도록 그 절차와 방법을 기준서에 반영하고 관리할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-578c01a767b3212646fd2cd6",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 3.1"
+     ],
+     "text": "품질경영 기타 [별표 1] 3.1 경영진 책임 하에 데이터 완전성을 관리하는 전담 조직을 구성할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 3.1 — 경영진 책임 하에 데이터 완전성을 관리하는 전담 조직을 구성할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-7dd5e0acbc92288a6aee1650",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 8.1"
+     ],
+     "text": "제조 기타 [별표 1] 8.1 제조기록서에 표시재료의 견본을 포함하여 작성할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 8.1 — 제조기록서에 표시재료의 견본을 포함하여 작성할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야1) 구분2) 근거 법령 지적보완사항 요약 3) 비고 기계설비에 보완완료 록 기 보완완료 보완완료 표시재료 의 작 보완완료 2 감시 분야개 따라 중대중요기타로 지적사항 중 중대중요건은 행정처분 부과 함 행정처분 부과가 확정되면 의약품안전나라 행정처분정보를 통해 공개됨 중대중요지적사항은 보완 완료 후 확인 후 타당성이 인정되는 경우 적합판정서 발급함 의 제 품 안 전 과 지적보완사항시시시장장타타험성실영품질경이조제포원자정정건은은행토획"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PSB7mIrDuh",
+   "raw_signal_id": "rawsig-486f3dc7d55ca64bf8151604",
+   "finding_id": "finding-a4c980e7bcfc3208fb24aea3",
+   "published_date": "2025-05-26",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "c2d3ded9f66936e82a673a8a9c8de9c0",
+   "finding_text_ko_md5": "0fe147310094eedbc3f1746156973e89",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-387de94a0392d9ce67dc1396",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의2] 제2.4호"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제2.4호 - 데이터 완전성 관리사항을 포함하여 자율점검을 진행할 수 있도록 세부절차를 보완할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 제2.4호 — 데이터 완전성 관리사항을 포함하여 자율점검을 진행할 수 있도록 세부절차를 보완할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-bc5ee6bebb28332612ea31b1",
+     "category_code": "training_personnel",
+     "mfds_refs": [
+      "[별표 1의2] 제3.1호"
+     ],
+     "text": "제조 기타 [별표 1의2] 제3.1호 - 제조소 내 제조 및 품질관리에 직간접적으로 영향을 미치는 모든 작업원에 대해 교육 및 훈련을 진행할 수 있도록 세부절차를 마련할 것",
+     "text_ko": "[제조 · 기타] [별표 1의2] 제3.1호 — 제조소 내 제조 및 품질관리에 직간접적으로 영향을 미치는 모든 작업원에 대해 교육 및 훈련을 진행할 수 있도록 세부절차를 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-408a01ec4bca3d746dd8c7dd",
+     "category_code": "quality_unit_oversight",
+     "mfds_refs": [
+      "[별표 1의2] 제2.5호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제2.5호 - 제품품질평가에 안정성시험 결과에 대한 검토, 시정 조치의 적절성에 대한 검토 등의 내용을 포함하여 작성할 수 있도록 개선할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제2.5호 — 제품품질평가에 안정성시험 결과에 대한 검토, 시정 조치의 적절성에 대한 검토 등의 내용을 포함하여 작성할 수 있도록 개선할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 3건 분야 구분 근거 법령 지적(보완)사항 요약 분야 구분 근거 법령 지적(보완)사항 요약 기타 의료제품안전과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PpWJi1Hhyj",
+   "raw_signal_id": "rawsig-629f1b0c4e8e5a987ea90938",
+   "finding_id": "finding-a59328ca49a6c9df9beaac50",
+   "published_date": "2026-03-12",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "001a2254ff9dffeb58f6b5dab4628f6f",
+   "finding_text_ko_md5": "3e8a374307e57d200a9477c2d8ed097c",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-2c02276695416ea7f9844fb8",
+     "category_code": "training_personnel",
+     "mfds_refs": [
+      "[별표 1] 제14호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제14호 정기교육 관련 추가 설명 자료를 제출할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제14호 — 정기교육 관련 추가 설명 자료를 제출할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-7f903998e43d2e7f0ea06a94",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "의약품 제조 및 품질관리에 관한 규정 [별표 18]"
+     ],
+     "text": "품질경영 기타 의약품 제조 및 품질관리에 관한 규정 [별표 18] 제조소 총람 관련 자료를 제출할 것.",
+     "text_ko": "[품질경영 · 기타] 의약품 제조 및 품질관리에 관한 규정 [별표 18] — 제조소 총람 관련 자료를 제출할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-4209f8a7e16e4126b0454135",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호 분석도구 관리에 대한 추가 설명 자료를 제출할 것.",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호 — 분석도구 관리에 대한 추가 설명 자료를 제출할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과 지적(보완)사항(Deficiencies) 1) GMP 감시 분야(6개): 시설장비, 제조, 시험실, 원자재, 포장표시 2) 지적사항은 PIC/S 정의에 따라 중대, 중요, 기타로 구분됨 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획의 타당성이 인정되는 경우 GMP 적합판정서를 발급함 3) 지적사항에 후속조치 현황 등 참고사항 분야 구분 근거 법령 지적(보완)사항 요약 비고 보완 완료 보완 완료 대한 보완 완료 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PW-FqEJAGG",
+   "raw_signal_id": "rawsig-402124391d38a6244347ab8c",
+   "finding_id": "finding-aeb9ae86222be60ececd615f",
+   "published_date": "2025-07-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "c80effb4a5c493c4159dc169236d5975",
+   "finding_text_ko_md5": "f95517e77fba46013c16d8ad25b5d713",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-deb149967a19d13903a273a9",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의2]"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제조소의 데이터 완전성 관리와 관련하여 타당한 관리방안을 마련할 것.(데이터 완전성 관리 인원 적절성 평가, 제조 및 시험장비 데이터 관리 등)",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] — 제조소의 데이터 완전성 관리와 관련하여 타당한 관리방안을 마련할 것.(데이터 완전성 관리 인원 적절성 평가, 제조 및 시험장비 데이터 관리 등)."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-1b87235d3ab02521ac8c01f3",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설관리 기타 [별표 1] 제2.1호 제조용수(정제수 등)의 저장탱크에 대해 적절한 관리방안을 마련할 것.",
+     "text_ko": "[시설관리 · 기타] [별표 1] 제2.1호 — 제조용수(정제수 등)의 저장탱크에 대해 적절한 관리방안을 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-3c827b208849f5f909116132",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제3.3호"
+     ],
+     "text": "공급업체평가 기타 [별표 1] 제3.3호 공급업체 평가방법 및 절차에 대해 적절한 관리방안을 마련할 것.",
+     "text_ko": "[공급업체평가 · 기타] [별표 1] 제3.3호 — 공급업체 평가방법 및 절차에 대해 적절한 관리방안을 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-099e943b50a330544265b0ad",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제4호"
+     ],
+     "text": "기준서 기타 [별표 1] 제4호 검체 채취에 대해 대표성 검증 근거 또는 타당한 관리방안을 마련할 것.",
+     "text_ko": "[기준서 · 기타] [별표 1] 제4호 — 검체 채취에 대해 대표성 검증 근거 또는 타당한 관리방안을 마련할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-6628333a1fea8f7abeab6429",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호"
+     ],
+     "text": "세척밸리데이션 기타 [별표 1] 제6.4호 장비의 모양, 구조, 면적 등을 고려한 적절한 검체 채취 방법을 설정할 것.",
+     "text_ko": "[세척밸리데이션 · 기타] [별표 1] 제6.4호 — 장비의 모양, 구조, 면적 등을 고려한 적절한 검체 채취 방법을 설정할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-04da1cedb3d6092bcce7872c",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험관리 기타 [별표 1] 제7.1호 정제수 시험규격에 따라 TOC의 시스템적합성 수행 방안을 마련할 것. 적격성평가에 사용되는 표준품 관리방안, 평가 기준을 타당하게 관리할 것. 조제하여 사용하는 표준원액의 사용기간에 대한 타당한 근거자료를 마련할 것.",
+     "text_ko": "[시험관리 · 기타] [별표 1] 제7.1호 — 정제수 시험규격에 따라 TOC의 시스템적합성 수행 방안을 마련할 것. 적격성평가에 사용되는 표준품 관리방안, 평가 기준을 타당하게 관리할 것. 조제하여 사용하는 표준원액의 사용기간에 대한 타당한 근거자료를 마련할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-9ad4c1e71d7af078b1db856b",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제8.1호"
+     ],
+     "text": "제조관리 기타 [별표 1] 제8.1호 조제액 이송 시 사용되는 여과필터의 관리방안(세척 및 교체 주기 등)을 마련할 것.",
+     "text_ko": "[제조관리 · 기타] [별표 1] 제8.1호 — 조제액 이송 시 사용되는 여과필터의 관리방안(세척 및 교체 주기 등)을 마련할 것."
+    },
+    {
+     "no": 8,
+     "finding_id": "finding-68cf60dedfc0483c44bc6dd5",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 1] 제10.2호"
+     ],
+     "text": "보관관리 기타 [별표 1] 제10.2호 컷라벨과 기타 인쇄된 표시자재의 보관 및 운반 시 혼동을 피하기 위한 관리방안을 마련할 것. 완제품 부적합 보관 구역에 대해 타당한 관리방안을 마련할 것.",
+     "text_ko": "[보관관리 · 기타] [별표 1] 제10.2호 — 컷라벨과 기타 인쇄된 표시자재의 보관 및 운반 시 혼동을 피하기 위한 관리방안을 마련할 것. 완제품 부적합 보관 구역에 대해 타당한 관리방안을 마련할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 기타(Other) 8건 분야 구분 법령 지적(보완)사항 요약 2 평가 근거 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PAbJvVXIKD",
+   "raw_signal_id": "rawsig-f6112272c440e5bf3ade9728",
+   "finding_id": "finding-af46bd565129237ead81b167",
+   "published_date": "2024-10-20",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "bb4695ca57f944f722c9a5e3902875d6",
+   "finding_text_ko_md5": "e64ec621f14068b69e909c6c5c7148e7",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-313ecd1f3044d1ed3ca86334",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의2] 제2.1호, 제2.2호, 제2.4호, 제2.5호, 제6.1호, 제12.2호, 제12.4호"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제2.1호, 제2.2호, 제2.4호, 제2.5호, 제6.1호, 제12.2호, 제12.4호 - 데이터 완전성에 대한 영향평가를 실시할 것. - 공급업체 평가 절차를 개선할 것 - 자율점검시 점검자가 소속부서를 점검하지 않도록 조치할 것 - 당해연도 제조가 없어도 규정에 따른 제품품질평가를 실시할 것 - 정기적으로 문서를 검토할 것 - 누락된 공정 밸리데이션을 실시할 것 - 이송배관, 20L 반응기의 세척 밸리데이션에 대한 영향평가를 실시할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 제2.1호, 제2.2호, 제2.4호, 제2.5호, 제6.1호, 제12.2호, 제12.4호 — 데이터 완전성에 대한 영향평가를 실시할 것. 공급업체 평가 절차를 개선할 것. 자율점검시 점검자가 소속부서를 점검하지 않도록 조치할 것. 당해연도 제조가 없어도 규정에 따른 제품품질평가를 실시할 것. 정기적으로 문서를 검토할 것. 누락된 공정 밸리데이션을 실시할 것. 이송배관, 20L 반응기의 세척 밸리데이션에 대한 영향평가를 실시할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-b79ead3f0c6fea6e92bf7714",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표 1의2] 제5호, 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1의2] 제5호, 제8.1호 - 세척한 제조설비는 오염되지 않도록 관리할 것 - 융점측정기의 실 사용범위를 포함하여 점검할 것 - 기계·작업소 청소일지에 사용한 약품을 포함할 것 - 인쇄 표시재료를 제조지시 및 기록서에 첨부할 것. - 공정별 작업내용을 포함하도록 제조지시 및 기록서를 개정할 것",
+     "text_ko": "[제조 · 기타] [별표 1의2] 제5호, 제8.1호 — 세척한 제조설비는 오염되지 않도록 관리할 것. 융점측정기의 실 사용범위를 포함하여 점검할 것. 기계·작업소 청소일지에 사용한 약품을 포함할 것. 인쇄 표시재료를 제조지시 및 기록서에 첨부할 것. 공정별 작업내용을 포함하도록 제조지시 및 기록서를 개정할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-dcf78ba24ee86d9126696aa8",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1의2] 제10.1호"
+     ],
+     "text": "원자재 기타 [별표 1의2] 제10.1호 - 냉소보관 원료약품, 완제품, 안정성검체 등의 관리방안을 마련할 것.",
+     "text_ko": "[원자재 · 기타] [별표 1의2] 제10.1호 — 냉소보관 원료약품, 완제품, 안정성검체 등의 관리방안을 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-812413e724fa0e081defd463",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1의2] 제11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제11.1호 - 배양기의 온도를 추적할 수 있도록 조치할 것 - 시험일지를 개정할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제11.1호 — 배양기의 온도를 추적할 수 있도록 조치할 것. 시험일지를 개정할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 11건 분야 구분 근거 법령 지적(보완)사항 요약 평가 2 기타 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoI0V7x7NK",
+   "raw_signal_id": "rawsig-028b48e1cf6ee29ae583b4bf",
+   "finding_id": "finding-b96017d274fe8801498fc47b",
+   "published_date": "2026-02-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "ec8d9d47f0b0b69b684e263770b50a28",
+   "finding_text_ko_md5": "d6d73d5627f3e0dcdb866f1b77348c0c",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-59e9ddc9d58ee46a986704a5",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 1] 2.3"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.3 부유입자 모니터링 결과에서 경고수준 초과 시 조사 실시 및 필요한 경우 시정조치를 고려하여 관리할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.3 — 부유입자 모니터링 결과에서 경고수준 초과 시 조사 실시 및 필요한 경우 시정조치를 고려하여 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-425481f9f54746bb7ec5e92a",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 7.1"
+     ],
+     "text": "시험실 기타 [별표 1] 7.1 원료의 전용기 확인시험을 생략하는 경우 타당한 근거를 마련할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 7.1 — 원료의 전용기 확인시험을 생략하는 경우 타당한 근거를 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-fa559edcd6423a34c4399dc1",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 7.1"
+     ],
+     "text": "시험실 기타 [별표 1] 7.1 위탁 시험의 결과 데이터에 대하여 점검 기록(Audit trail)을 검토하여 관리할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 7.1 — 위탁 시험의 결과 데이터에 대하여 점검 기록(Audit trail)을 검토하여 관리할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야1) 구분2) 근거 법령 지적보완사항 요약 3) 비고 에서 경 우 보완완료 확인시험 타당 보완완료 기록 보완완료 2 감시 분야개 따라 중대중요기타로 작성 지적사항 중 중대중요건은 행정처분 부과 기타건은 함 행정처분 부과가 확정되면 의약품안전나라 행정처분정보를 통해 공개됨 중대중요지적사항은 보완 완료 후 이행계획 후 인정되는 발급함 의 료 제 품 안 전 과 지적적보완사항비시시시설장장타표자경조실정정정원의이토품질영제재포성은합판"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1P761xgB8rs",
+   "raw_signal_id": "rawsig-085ed2c9a60e28e257ca2954",
+   "finding_id": "finding-bfb1259f0c893638383f489f",
+   "published_date": "2024-09-06",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "22990a2360f695f666360e9d86f77e0c",
+   "finding_text_ko_md5": "02da12eddc1c9fe8b9dae1477cda1d18",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-7e095d809be5d8ceedba3e9d",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 제2호"
+     ],
+     "text": "품질경영 기타 [별표 1의2] 제2호 - 전자파일로 배포되는 문서에 대하여 배포 및 회수 이력을 관리할 수 있도록 조치하고, 그 결과를 제출할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1의2] 제2호 — 전자파일로 배포되는 문서에 대하여 배포 및 회수 이력을 관리할 수 있도록 조치하고, 그 결과를 제출할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-8532eb50ad4ff44581f9543a",
+     "category_code": "computer_system_validation",
+     "mfds_refs": [
+      "[별표 1의2] 제5호"
+     ],
+     "text": "시설장비 기타 [별표 1의2] 제5호 - 백업 진행시 백업이 정상적으로 완료되었는지와 회복검증을 진행하고 그 결과를 제출 할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 제5호 — 백업 진행시 백업이 정상적으로 완료되었는지와 회복검증을 진행하고 그 결과를 제출 할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-3b47264a842a77884792a6c8",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의2] 제11.1호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제11.1호 - 주요 시험에 필요한 의 원본을 확인 할 수 있도록 시험일지를 개정하고 그 결과를 제출할 것 - 표준품, 시액에 대하여 설정한 사용기한을 검증하고, 그 결과를 제출할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제11.1호 — 주요 시험에 필요한 [비공개]의 원본을 확인 할 수 있도록 시험일지를 개정하고 그 결과를 제출할 것. 표준품, 시액에 대하여 설정한 사용기한을 검증하고, 그 결과를 제출할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 4건 2 제조 기타 제8.3호 기타 [별표 1의2] 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1OyuoHKrLF_",
+   "raw_signal_id": "rawsig-3fe39a7eef223f154a27ff92",
+   "finding_id": "finding-c15fee778bd3e1bc7fec0de9",
+   "published_date": "2024-05-03",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "15f915841dbd363e5cfa197addef21a1",
+   "finding_text_ko_md5": "5a5194332ae79c492793c948e3a5f8b8",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-3a966665dea01d950b2e0dfd",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1의2] 제8.1호 - 제조지시 및 기록서에 공정 변수를 명확히 지시하고 관리할 것",
+     "text_ko": "[제조 · 기타] [별표 1의2] 제8.1호 — 제조지시 및 기록서에 공정 변수를 명확히 지시하고 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-700ef1cacbd5906f901deb5a",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1의2] 제10.1호"
+     ],
+     "text": "원자재 기타 [별표 1의2] 제10.1호 - 적재 상태에서의 온도분포 평가를 실시할 것",
+     "text_ko": "[원자재 · 기타] [별표 1의2] 제10.1호 — 적재 상태에서의 온도분포 평가를 실시할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 3건 분야 구분 근거 법령 지적(보완)사항 요약 시험실 기타 제11.1호 기타 [별표 1의2] 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PKsqEVbYoh",
+   "raw_signal_id": "rawsig-71d8f6f61593a08238b7e295",
+   "finding_id": "finding-c7c5e640a041cb7f893e43ee",
+   "published_date": "2025-02-24",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "4a04ffade47863b8228a389aa4e6db66",
+   "finding_text_ko_md5": "a90d51a2f4760c1917ca050873715d0f",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-8106d82012dc494d50d55c6f",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험관리 중요 [별표 1] 제7.1호 - 원료의 용기별 확인시험을 적절히 진행할 것",
+     "text_ko": "[시험관리 · 중요] [별표 1] 제7.1호 — 원료의 용기별 확인시험을 적절히 진행할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-b480d6f0e586661ab1536b0e",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 1] 제1의2호, 제3.3호"
+     ],
+     "text": "품질경영 기타 [별표 1] 제1의2호, 제3.3호 - 일탈 원인분석(품질 위험관리 포함)이 적절히 이루어질 수 있도록 방안을 마련할 것 - 원자재 공급업체 평가 방법이 적절히 운영될 수 있도록 관리방안을 마련할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 제1의2호, 제3.3호 — 일탈 원인분석(품질 위험관리 포함)이 적절히 이루어질 수 있도록 방안을 마련할 것. 원자재 공급업체 평가 방법이 적절히 운영될 수 있도록 관리방안을 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-83bf8e63114fd097e774a531",
+     "category_code": "training_personnel",
+     "mfds_refs": [
+      "[별표 1] 제2.1호, 제7.1호, 제9.2호"
+     ],
+     "text": "시설및환경 기타 [별표 1] 제2.1호, 제7.1호, 제9.2호 - 적격성 평가 시 적절한 교육을 이수한 자가 실시할 것",
+     "text_ko": "[시설및환경 · 기타] [별표 1] 제2.1호, 제7.1호, 제9.2호 — 적격성 평가 시 적절한 교육을 이수한 자가 실시할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-41ca5a7b40c59b1486ea27a9",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제6.3호"
+     ],
+     "text": "밸리데이션 기타 [별표 1] 제6.3호 - 시험방법 밸리데이션의 범위에 보고 수준이 포함되도록 관리할 것",
+     "text_ko": "[밸리데이션 · 기타] [별표 1] 제6.3호 — 시험방법 밸리데이션의 범위에 보고 수준이 포함되도록 관리할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-b53da02dde097a680f05d657",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 제7.1호, 제7.3호"
+     ],
+     "text": "시험 기타 [별표 1] 제7.1호, 제7.3호 - 점검 기록이 생성되는 시험장비에 대하여 데이터 검토 등 관리방안을 마련할 것 - 날짜 및 시간 변경이 가능한 시험장비에 대하여 데이터 완전성 관리방안을 마련할 것 - 기록의 훼손 및 소실에 대비하여 데이터 관리가 필요한 시험장비의 관리방안을 마련할 것",
+     "text_ko": "[시험 · 기타] [별표 1] 제7.1호, 제7.3호 — 점검 기록이 생성되는 시험장비에 대하여 데이터 검토 등 관리방안을 마련할 것. 날짜 및 시간 변경이 가능한 시험장비에 대하여 데이터 완전성 관리방안을 마련할 것. 기록의 훼손 및 소실에 대비하여 데이터 관리가 필요한 시험장비의 관리방안을 마련할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 1건, 7건 분야 구분 근거 법령 지적(보완)사항 요약 중요 평가 2 기타 관 기타 [별표 1] 제10.2호 의 료 제 품 안 전 과 보관리"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PmcgdTZz4N",
+   "raw_signal_id": "rawsig-eef297e4aba8a2a896edab8d",
+   "finding_id": "finding-ce9d90f58dac7f7847e6e8a5",
+   "published_date": "2026-02-04",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "e2b0a0bbb5ed7d59cdfba3c070201ca3",
+   "finding_text_ko_md5": "5f854a5306bc85b359a69c975b2f57f0",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a423f8129c8e96b2dcc070fd",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1의 2] 제 4호"
+     ],
+     "text": "원자재 중요 [별표 1의 2] 제 4호 ① 보관소 온습도 24시간 측정 방안 마련할 것 ② 냉장고, 배양기 등 온도결과 보관관리 절차 마련할 것",
+     "text_ko": "[원자재 · 중요] [별표 1의 2] 제 4호 — 보관소 온습도 24시간 측정 방안 마련할 것. 냉장고, 배양기 등 온도결과 보관관리 절차 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-efd64edf4f034438d46cec00",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의 2] 제 11.1호"
+     ],
+     "text": "시험실 중요 [별표 1의 2] 제 11.1호 시험에서 얻은 모든 기록을 보관·관리할 수 있는 방안 마련할 것",
+     "text_ko": "[시험실 · 중요] [별표 1의 2] 제 11.1호 — 시험에서 얻은 모든 기록을 보관·관리할 수 있는 방안 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-7931c0c790ab6ca2346ad600",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의 2] 제 4호"
+     ],
+     "text": "시설장비 중요 [별표 1의 2] 제 4호 공기조화장치 일일점검기록서 미작성 사유 확인 및 재발방지대책 마련할 것",
+     "text_ko": "[시설장비 · 중요] [별표 1의 2] 제 4호 — 공기조화장치 일일점검기록서 미작성 사유 확인 및 재발방지대책 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-4f4598f79ed779c9a0e62705",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의 2] 제 5호"
+     ],
+     "text": "시설장비 중요 [별표 1의 2] 제 5호 배지 및 초자류 멸균에 사용하는 멸균기에 대한 적격성평가 주기를 재설정하여 제출할 것",
+     "text_ko": "[시설장비 · 중요] [별표 1의 2] 제 5호 — 배지 및 초자류 멸균에 사용하는 멸균기에 대한 적격성평가 주기를 재설정하여 제출할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-7c2e27fb0c449f1f89a746b2",
+     "category_code": "process_validation",
+     "mfds_refs": [
+      "[별표 1의 2] 제 12.2호"
+     ],
+     "text": "제조 중요 [별표 1의 2] 제 12.2호 신청사항에 따라 제조한 제품의 공정밸리데이션 자료를 제출할 것",
+     "text_ko": "[제조 · 중요] [별표 1의 2] 제 12.2호 — 신청사항에 따라 제조한 제품의 공정밸리데이션 자료를 제출할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-233b0c4703501c1a699b20e5",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의 2] 제 17.5호"
+     ],
+     "text": "제조 중요 [별표 1의 2] 제 17.5호 바이러스 제거 및 불활화 공정 밸리데이션 자료를 제출하거나 이에 대한 조치계획을 제출할 것",
+     "text_ko": "[제조 · 중요] [별표 1의 2] 제 17.5호 — 바이러스 제거 및 불활화 공정 밸리데이션 자료를 제출하거나 이에 대한 조치계획을 제출할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-bd324b034c62e5b62f1ac24b",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의 2] 제 6.2호"
+     ],
+     "text": "제조 중요 [별표 1의 2] 제 6.2호 신청사항에 따라 제조한 제품의 제조기록서 및 관련 기준서 등 자료를 제출할 것",
+     "text_ko": "[제조 · 중요] [별표 1의 2] 제 6.2호 — 신청사항에 따라 제조한 제품의 제조기록서 및 관련 기준서 등 자료를 제출할 것."
+    },
+    {
+     "no": 8,
+     "finding_id": "finding-fd25e2920f04b15a1071e0cb",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1의 2] 제 6.2호"
+     ],
+     "text": "제조 기타 [별표 1의 2] 제 6.2호 분쇄기에 설치 후 사용하는 메쉬망과 관련하여 기존 세척 및 평가 방법의 적절성을 검토하고 이에 대한 개선대책을 마련할 것",
+     "text_ko": "[제조 · 기타] [별표 1의 2] 제 6.2호 — 분쇄기에 설치 후 사용하는 메쉬망과 관련하여 기존 세척 및 평가 방법의 적절성을 검토하고 이에 대한 개선대책을 마련할 것."
+    },
+    {
+     "no": 9,
+     "finding_id": "finding-83b54608b731179c86c50df4",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의 2] 제 4호"
+     ],
+     "text": "시설장비 기타 [별표 1의 2] 제 4호 미생물시험실 공조기 가동 시 점검사항 및 기록사항을 확인할 수 있는 절차를 마련하여 제출할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의 2] 제 4호 — 미생물시험실 공조기 가동 시 점검사항 및 기록사항을 확인할 수 있는 절차를 마련하여 제출할 것."
+    },
+    {
+     "no": 10,
+     "finding_id": "finding-ae402a8f1c9ef429aeeda886",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1의 2] 제 12.4호"
+     ],
+     "text": "제조 기타 [별표 1의 2] 제 12.4호 ① 세척밸리데이션 자료 중장비별로 면적을 계산하는 계산식 등 근거자료를 포함하여 제출할 것 ② 동결건조기 세척밸리데이션 자료 중 검체채취를 린스법으로 시행한 타당한 사유를 제출할 것",
+     "text_ko": "[제조 · 기타] [별표 1의 2] 제 12.4호 — 세척밸리데이션 자료 중장비별로 면적을 계산하는 계산식 등 근거자료를 포함하여 제출할 것. 동결건조기 세척밸리데이션 자료 중 검체채취를 린스법으로 시행한 타당한 사유를 제출할 것."
+    },
+    {
+     "no": 11,
+     "finding_id": "finding-8f5968ba2fc80ac13fd0e349",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의 2] 제 6.2호"
+     ],
+     "text": "시험실 기타 [별표 1의 2] 제 6.2호 원료의약품 및 출발물질에 대한 시험방법을 상세화하여 제출할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의 2] 제 6.2호 — 원료의약품 및 출발물질에 대한 시험방법을 상세화하여 제출할 것."
+    }
+   ],
+   "rest": [
+    "결과지적보완사항 있음 분야 구분 근거 법령 지적보완사항 요약 비고 보완완료 보완완료 2 보완완료 보완완료 보완완료 보완완료 보완완료 평가 보완완료 보완완료 보완완료 3 보완완료 한 약 정 책 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoHw9kGWKy",
+   "raw_signal_id": "rawsig-d973a1edc469c653262b1525",
+   "finding_id": "finding-d200018c459dffa20fb111cb",
+   "published_date": "2026-02-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "36c0838efe82befbb4026c6afeb7b7b4",
+   "finding_text_ko_md5": "8c6abc803eb87a89568b5df142b73df5",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-71c6dfa2c375c56e2a15f46a",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의2] 11.1"
+     ],
+     "text": "시험실 기타 [별표 1의2] 11.1 타당한 근거에 기반하여 분석에 사용하는 조제 시액의 사용기한을 설정할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 11.1 — 타당한 근거에 기반하여 분석에 사용하는 조제 시액의 사용기한을 설정할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-9912864c25cf97a3977ef6fd",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의2] 5"
+     ],
+     "text": "시설장비 기타 [별표 1의2] 5 원료의약품 시험에 사용되는 장비를 품질관리에 지장이 없도록 유지·관리할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 5 — 원료의약품 시험에 사용되는 장비를 품질관리에 지장이 없도록 유지·관리할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-011dffa3df5704681ecc66f1",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의2] 4"
+     ],
+     "text": "시설장비 기타 [별표 1의2] 4 의약품과 직접 접촉하는 질소가스에 대한 품질관리 절차를 적절히 마련할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 4 — 의약품과 직접 접촉하는 질소가스에 대한 품질관리 절차를 적절히 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-c5c73ef7147dab76ec6dc9b3",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의2] 12.2"
+     ],
+     "text": "시설장비 기타 [별표 1의2] 12.2 세척을 포함한 시설, 설비 및 공정이 유효한 상태를 유지하고 있음을 확인하기 위하여 주기적 평가를 실시하도록 절차를 마련할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1의2] 12.2 — 세척을 포함한 시설, 설비 및 공정이 유효한 상태를 유지하고 있음을 확인하기 위하여 주기적 평가를 실시하도록 절차를 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야1) 구분2) 근거 법령 지적보완사항 요약 3) 비고 의 2] 설정 보완완료 의 되는 보완완료 의 보완완료 비 보완완료 감시 분야개 따라 중대중요기타로 작성 지적사항 중 중대중요건은 행정처분 부과 기타건은 시정보완토록 함 행정처분 부과가 확정되면 행정처분정보를 통해 공개됨 중대중요지적사항은 보완 완료 후 기타지적사항은 이행계획 확인 후 타당성이 경우 적합판정서 발급함 료 제 품 안 전 과 약시시시험실표에조제정장장원품품질포경영자재라안전나인"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1Q7txc0kUrl",
+   "raw_signal_id": "rawsig-fa59938f5ff6128443a5bb26",
+   "finding_id": "finding-d2341f817953d585c0879b61",
+   "published_date": "2026-11-20",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "c94313cddf1d1f16dbd948c0c116f5b8",
+   "finding_text_ko_md5": "f7027aba853eeff9437e7c412395041a",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-c306dfec8dbb2401f5fa0f14",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙[별표1의2] 11.2 라목"
+     ],
+     "text": "시험실 중요 의약품 등의 안전에 관한 규칙[별표1의2] 11.2 라목 시판 후 안정성시험 미실시",
+     "text_ko": "[시험실 · 중요] 의약품 등의 안전에 관한 규칙[별표1의2] 11.2 라목 — 시판 후 안정성시험 미실시."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-23461113c8bc7a1504158d8e",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙[별표1의2]11.3"
+     ],
+     "text": "시험실 기타 의약품 등의 안전에 관한 규칙[별표1의2]11.3 보관검체의 포장형태 상이",
+     "text_ko": "[시험실 · 기타] 의약품 등의 안전에 관한 규칙[별표1의2]11.3 — 보관검체의 포장형태 상이."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-b1b1ef16f1929f9215b65b68",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "의약품 등의 안전에 관한 규칙[별표1의2]2.2 다목"
+     ],
+     "text": "품질경영 기타 의약품 등의 안전에 관한 규칙[별표1의2]2.2 다목 시험장비의 데이터완전성 관리(접근권한, 시간변경) 미흡",
+     "text_ko": "[품질경영 · 기타] 의약품 등의 안전에 관한 규칙[별표1의2]2.2 다목 — 시험장비의 데이터완전성 관리(접근권한, 시간변경) 미흡."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고 보완완료 보완완료 보완완료 2 ‘중대･중요’ 지적사항은 보완 완료 후, 지적사항은 이행계획 확인 후 타당성이 인정되는 경우 GMP 적합판정서 발급함 의약품안전관리과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PKsqEVbahj",
+   "raw_signal_id": "rawsig-1757f4e931f7e7b51082068c",
+   "finding_id": "finding-d236424f33bb82962a680c24",
+   "published_date": "2025-02-24",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "553392573d8b4a812922e915f52f36c3",
+   "finding_text_ko_md5": "7a866ea88d2807b062277453dc3c404e",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-5441fe8ea22a1b607af2fd89",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1의2] 제6.2호, 제12.4호"
+     ],
+     "text": "품질 기타 [별표 1의2] 제6.2호, 제12.4호 - 세척 밸리데이션시 적절한 검체 채취 방안을 마련할 것",
+     "text_ko": "[품질 · 기타] [별표 1의2] 제6.2호, 제12.4호 — 세척 밸리데이션시 적절한 검체 채취 방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-e417171adccf20bd142b5194",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 제5호, 제8.1호"
+     ],
+     "text": "제조 기타 [별표 1의2] 제5호, 제8.1호 - 발효 및 정제 공정 제조지시 및 기록서를 상세 기재할 것.",
+     "text_ko": "[제조 · 기타] [별표 1의2] 제5호, 제8.1호 — 발효 및 정제 공정 제조지시 및 기록서를 상세 기재할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 4건 분야 구분 근거 법령 지적(보완)사항 요약 기타 2 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1P8B4CKolSj",
+   "raw_signal_id": "rawsig-5441b6f0be997a42ab0290e4",
+   "finding_id": "finding-d5f581fb1f31629eccce2440",
+   "published_date": "2024-09-23",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "1592e76c3e221dc7a219f36720bbe189",
+   "finding_text_ko_md5": "1c4712d475dcd7ca91b64a1ac5c4350f",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-054b898181ceee0d925a8be8",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 1의2, 제3호, 제3.3호, 제5.1호, 제5.2호, 제6.2호, 제6.4호, 제7.2호, 제7.3호, 제12호"
+     ],
+     "text": "품질경영 기타 [별표 1] 1의2, 제3호, 제3.3호, 제5.1호, 제5.2호, 제6.2호, 제6.4호, 제7.2호, 제7.3호, 제12호 - 데이터 완전성을 적절하게 운영할 수 있도록 관리방안을 마련할 것 - 각 책임자들의 위임불가한 권한에 대해 명확히 규정화 할 것. - 일탈 발생 건에 대해 적절하게 보완이 종료될 수 있도록 관리방안을 마련할 것 - 안정성 시험이 예정일에서 지연되지 않도록 관리 방안을 마련할 것. - 제품품질평가를 ‘의약품 제조 및 품질관리에 관한 규정 [별표17] 완제의약품 제조 1.5 제품품질평가’에 부합하게 관련 기준서를 개정할 것. - 변경 시, 진행 상황을 확인하며 관리할 수 있도록 방안을 마련할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 1의2, 제3호, 제3.3호, 제5.1호, 제5.2호, 제6.2호, 제6.4호, 제7.2호, 제7.3호, 제12호 — 데이터 완전성을 적절하게 운영할 수 있도록 관리방안을 마련할 것. 각 책임자들의 위임불가한 권한에 대해 명확히 규정화 할 것. 일탈 발생 건에 대해 적절하게 보완이 종료될 수 있도록 관리방안을 마련할 것. 안정성 시험이 예정일에서 지연되지 않도록 관리 방안을 마련할 것. 제품품질평가를 ‘의약품 제조 및 품질관리에 관한 규정 [별표17] 완제의약품 제조 1.5 제품품질평가’에 부합하게 관련 기준서를 개정할 것. 변경 시, 진행 상황을 확인하며 관리할 수 있도록 방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-8d4131a356b3c909c95c6f87",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.1호 - 제조에 사용하는 직접자재에 대하여 적절한 검증 절차를 마련할 것. - 시약의 개봉 후 유효기간이 공급자의 지정된 유효기간을 초과하여 관리하고 있던 사항에 대해 관리방안을 마련할 것. - 시액(이동상, 조제시액 등) 조제 이력을 확인할 수 있도록 관리방안을 마련할 것. - 미생물 시험에 사용하는 조제 배지에 대하여 이력 관리를 할 수 있도록 관리방안을 마련할 것. - 품질 시험의 기초 자료(Raw data)를 저장하는 방법에 대하여 적절한 관리 방안을 마련할 것. - 시험 생략규정에 대해 타당한 근거를 반영할 것. - 시험검체 채취에 대한 관리방안을 마련할 것.",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.1호 — 제조에 사용하는 직접자재에 대하여 적절한 검증 절차를 마련할 것. 시약의 개봉 후 유효기간이 공급자의 지정된 유효기간을 초과하여 관리하고 있던 사항에 대해 관리방안을 마련할 것. 시액(이동상, 조제시액 등) 조제 이력을 확인할 수 있도록 관리방안을 마련할 것. 미생물 시험에 사용하는 조제 배지에 대하여 이력 관리를 할 수 있도록 관리방안을 마련할 것. 품질 시험의 기초 자료(Raw data)를 저장하는 방법에 대하여 적절한 관리 방안을 마련할 것. 시험 생략규정에 대해 타당한 근거를 반영할 것. 시험검체 채취에 대한 관리방안을 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-08cb20cb89554c59ed70fa2f",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 제8.1호, 제9.2호"
+     ],
+     "text": "제조 기타 [별표 1] 제8.1호, 제9.2호 - 제조공정에 대하여 추적할 수 있는 기록지는 제조기록서에 부착하여 관리할 것. - 제조소에서 사용하는 소독액에 대하여 조제 기록, 소분 기록 등을 확인할 수 있도록 절차할 것.",
+     "text_ko": "[제조 · 기타] [별표 1] 제8.1호, 제9.2호 — 제조공정에 대하여 추적할 수 있는 기록지는 제조기록서에 부착하여 관리할 것. 제조소에서 사용하는 소독액에 대하여 조제 기록, 소분 기록 등을 확인할 수 있도록 절차할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항 있음 지적(보완)사항 분류 중요 4건, 12건 분야 구분 근거 법령 지적(보완)사항 요약 중요 제2.3호, 2 중요 제8.1호 품질경영 3 시설장비 [별표 1] 제2.3호 기타 [별표 1] 제7.1호 4 제조 기타 [별표 1] 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PENb1hWsfM",
+   "raw_signal_id": "rawsig-9b587abfdbe4bc68e6164b18",
+   "finding_id": "finding-e1073f5e92f33e411ddc1862",
+   "published_date": "2024-12-06",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "59ab63a68395921c15ed6b34838f121e",
+   "finding_text_ko_md5": "f60c4fdcfa4cc789c4720753015f2fe7",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-8c9c71e24e397e5f20c0ced4",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 제6호"
+     ],
+     "text": "품질 기타 [별표 1의2] 제6호 제조기록서 서식에 실제 공정사항 반영 필요",
+     "text_ko": "[품질 · 기타] [별표 1의2] 제6호 — 제조기록서 서식에 실제 공정사항 반영 필요."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-dc6c325415016e7518738515",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1의2] 제8호"
+     ],
+     "text": "제조 기타 [별표 1의2] 제8호 합리적인 수율 기준으로 적정 제조관리 운영 필요",
+     "text_ko": "[제조 · 기타] [별표 1의2] 제8호 — 합리적인 수율 기준으로 적정 제조관리 운영 필요."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-8933780a9ca945f67a069c41",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의2] 제9호"
+     ],
+     "text": "포장표시 기타 [별표 1의2] 제9호 제조기록서 서식 상의 원료 명칭을 실제 사용하는 용어로 반영 필요",
+     "text_ko": "[포장표시 · 기타] [별표 1의2] 제9호 — 제조기록서 서식 상의 원료 명칭을 실제 사용하는 용어로 반영 필요."
+    }
+   ],
+   "rest": [
+    "지적(보완)사항 분류 3건 분야 구분 근거 법령 지적(보완)사항 요약 기타 한약정책과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoSZNb0uKf",
+   "raw_signal_id": "rawsig-ec00129dbac41f1b92974718",
+   "finding_id": "finding-e3f9e45c99629a087a3223e3",
+   "published_date": "2026-02-27",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "a27cc49a0331fe7dc8fc510370008e87",
+   "finding_text_ko_md5": "37b58216e3727f19a41ece29fff50427",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-fc4137ad98f980ca152b5c5d",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의2] 제2호"
+     ],
+     "text": "품질 기타 [별표 1의2] 제2호 데이터 완전성 관리 및 확보 방안을 마련할 것",
+     "text_ko": "[품질 · 기타] [별표 1의2] 제2호 — 데이터 완전성 관리 및 확보 방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-7adc48ad630853b6183ebdb0",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1의2] 제2.3호"
+     ],
+     "text": "품질 기타 [별표 1의2] 제2.3호 제조설비 적격성평가 자료를 제출할 것",
+     "text_ko": "[품질 · 기타] [별표 1의2] 제2.3호 — 제조설비 적격성평가 자료를 제출할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-fdc09c343e2a851454edac30",
+     "category_code": "process_validation",
+     "mfds_refs": [
+      "[별표 1의2] 제12.2호"
+     ],
+     "text": "제조 기타 [별표 1의2] 제12.2호 공정밸리데이션을 적절히 수행할 것",
+     "text_ko": "[제조 · 기타] [별표 1의2] 제12.2호 — 공정밸리데이션을 적절히 수행할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-d7c347e95079fa6f6a8ec8c7",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1의2] 제12.3호"
+     ],
+     "text": "시험실 기타 [별표 1의2] 제12.3호 시험방법밸리데이션을 적절히 수행할 것",
+     "text_ko": "[시험실 · 기타] [별표 1의2] 제12.3호 — 시험방법밸리데이션을 적절히 수행할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 분야1) 구분2) 근거 법령 지적(보완)사항 요약 비고 1) GMP 감시 분야(6개): 품질, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 제조방법 비고 비무균-일반제제-합성 원료 의약품관리과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoSaf29b7M",
+   "raw_signal_id": "rawsig-6666a24bafa338675c39c543",
+   "finding_id": "finding-e6ded88aeece1a530dc04819",
+   "published_date": "2026-02-27",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "96278190880ef8929d1418f59e7e6869",
+   "finding_text_ko_md5": "3c696aa23f4810b6674624daa8b18894",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-e01f5c97f3548eeaae7ea7e0",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제2호"
+     ],
+     "text": "제조 기타 [별표 1] 제2호 제조구역 및 제조·시험 장비의 명칭을 기록·관리할것",
+     "text_ko": "[제조 · 기타] [별표 1] 제2호 — 제조구역 및 제조·시험 장비의 명칭을 기록·관리할것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-11377855654d33a3f9d02c67",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제7호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7호 시험검체 재사용에 대한 근거자료를 마련할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7호 — 시험검체 재사용에 대한 근거자료를 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-476fb4696c0fe81c8531e0a7",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제6호"
+     ],
+     "text": "제조 기타 [별표 1] 제6호 공정매개변수 설정 근거자료를 마련할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제6호 — 공정매개변수 설정 근거자료를 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-e8039305e58fd6765985e4dc",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 제2호"
+     ],
+     "text": "제조 기타 [별표 1] 제2호 제조 장비의 시계를 교정하는 절차를 마련할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 제2호 — 제조 장비의 시계를 교정하는 절차를 마련할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-6fae1c6b41ddf1aee823b047",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 1] 제7호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7호 포장자재의 시험규격서를 마련하고 결과를 문서화할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7호 — 포장자재의 시험규격서를 마련하고 결과를 문서화할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-833141074b5f99a415b2a996",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제7호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7호 표준품의 유효기간 설정에 대한 근거자료를 마련할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7호 — 표준품의 유효기간 설정에 대한 근거자료를 마련할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 있음 제형 비고 비무균-연고제 완제 분야1) 구분2) 근거 법령 지적(보완)사항 요약 비고 의 약 품 관 리 과 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PKsyyZ23XK",
+   "raw_signal_id": "rawsig-e23d4d8a3ed6774f40d3bd4d",
+   "finding_id": "finding-e6f2ea9e72a27d3b260f348d",
+   "published_date": "2025-02-24",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "0ab67479ebf79246d2f7d2641b062fd9",
+   "finding_text_ko_md5": "c8847af0599ebcaa5ca5233adc4ce6cc",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-ac90f3790e054e2afe29fd3e",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 1] 제7.2호"
+     ],
+     "text": "안정성시험 중요 [별표 1] 제7.2호 - 자사 기준서 \"안정성 시험 종합 계획 수립 및 운영\"를 준수하지 않은것에 대해 원인조사 후 적절한 조치를 취하고, 재발방지대책을 마련할 것.",
+     "text_ko": "[안정성시험 · 중요] [별표 1] 제7.2호 — 자사 기준서 \"안정성 시험 종합 계획 수립 및 운영\"를 준수하지 않은것에 대해 원인조사 후 적절한 조치를 취하고, 재발방지대책을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-676adfdfa2bc065c2a8b3689",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 1의2."
+     ],
+     "text": "품질경영 기타 [별표 1] 1의2. - 제조 장비에 대해서 감사 추적(Audit trail) 등 데이터 완전성 관리 방안을 마련할 것. - 무균원료 제조업체에 대해 적절한 평가 및 관리 방안을 마련하고 재평가를 진행할 것. - 공급업체평가 시 미회신 자료에 대한 평가(관리)절차를 마련할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 1의2. — 제조 장비에 대해서 감사 추적(Audit trail) 등 데이터 완전성 관리 방안을 마련할 것. 무균원료 제조업체에 대해 적절한 평가 및 관리 방안을 마련하고 재평가를 진행할 것. 공급업체평가 시 미회신 자료에 대한 평가(관리)절차를 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-5a69f1b6b399a156e2627cc8",
+     "category_code": "environmental_monitoring",
+     "mfds_refs": [
+      "[별표 1] 제2.3호"
+     ],
+     "text": "환경관리 기타 [별표 1] 제2.3호 - A등급 지역(충전부스 등)의 미립자 포집기의 위치를 타당하게 재설정할 것. - 무균 핵심구역(청정등급 A/B)의 기류패턴 검증 시, ‘작업 시’를 평가할 것.",
+     "text_ko": "[환경관리 · 기타] [별표 1] 제2.3호 — A등급 지역(충전부스 등)의 미립자 포집기의 위치를 타당하게 재설정할 것. 무균 핵심구역(청정등급 A/B)의 기류패턴 검증 시, ‘작업 시’를 평가할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-fff49d39cd2cfed916a51231",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제5호"
+     ],
+     "text": "문서관리 기타 [별표 1] 제5호 - 자사에서 사용하는 GMP 기록 양식(배지사용대장 등)의 발행, 배포 등의 이력을 확인할 수 있도록 관리 방안을 마련할 것.",
+     "text_ko": "[문서관리 · 기타] [별표 1] 제5호 — 자사에서 사용하는 GMP 기록 양식(배지사용대장 등)의 발행, 배포 등의 이력을 확인할 수 있도록 관리 방안을 마련할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-8294985118853a2e4c752c32",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제6.3호"
+     ],
+     "text": "시험방법밸리데이션 기타 [별표 1] 제6.3호 - 잔류용매 시험방법 밸리데이션을 재 실시할 것.",
+     "text_ko": "[시험방법밸리데이션 · 기타] [별표 1] 제6.3호 — 잔류용매 시험방법 밸리데이션을 재 실시할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-56b14bfcbdcfab531e93b8b4",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제6.4호"
+     ],
+     "text": "세척밸리데이션 기타 [별표 1] 제6.4호 - 검체 채취에 대한 정보를 확인할 수 있도록 관리 방안을 마련할 것.",
+     "text_ko": "[세척밸리데이션 · 기타] [별표 1] 제6.4호 — 검체 채취에 대한 정보를 확인할 수 있도록 관리 방안을 마련할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-89d3e4ee1c8f5e1d5547ac80",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험관리 기타 [별표 1] 제7.1호 - 표준품의 입고 및 사용 현황에 대하여 명확히 기록되어 관리 될 수 있도록 절차를 보완할 것. - 사용하는 배지(환경모니터링 등)에 대하여 입고, 사용, 폐기 등 관리할 수 있는 절차를 마련할 것. - 시험결과 검토 시 수동조작 장비의 측정결과에 대해 정확성을 확인할 수 있는 관리방법을 마련할 것. - 실험일지 양식의 셀에 대한 검증 및 기록(입력 등)에 대해 관리방안을 마련할 것. - 시험에서 얻은 모든 기록(시험분석, 사전분석 등)을 점검할 수 있도록 관리방안을 마련할 것. - 시험실 오류/기준 일탈/경향 일탈에 대해 타당하게 관리할 수 있도록 절차를 개선할 것.",
+     "text_ko": "[시험관리 · 기타] [별표 1] 제7.1호 — 표준품의 입고 및 사용 현황에 대하여 명확히 기록되어 관리 될 수 있도록 절차를 보완할 것. 사용하는 배지(환경모니터링 등)에 대하여 입고, 사용, 폐기 등 관리할 수 있는 절차를 마련할 것. 시험결과 검토 시 수동조작 장비의 측정결과에 대해 정확성을 확인할 수 있는 관리방법을 마련할 것. 실험일지 양식의 셀에 대한 검증 및 기록(입력 등)에 대해 관리방안을 마련할 것. 시험에서 얻은 모든 기록(시험분석, 사전분석 등)을 점검할 수 있도록 관리방안을 마련할 것. 시험실 오류/기준 일탈/경향 일탈에 대해 타당하게 관리할 수 있도록 절차를 개선할 것."
+    },
+    {
+     "no": 8,
+     "finding_id": "finding-13cd416e4f7f2c3ae714f8d5",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 제8.1호"
+     ],
+     "text": "제조관리 기타 [별표 1] 제8.1호 - 작업 전 공정책임자의 지시 절차를 개선하고, 관련 문서에 반영할 것. - 시험공정(시험타정, 시험충전 등)에 대해 세부절차를 마련하고, 관련 작업 내용을 제조지시 및 기록서에 절차를 개선할 것. - 자동선별기로 검사를 진행 후, 미검된 수량의 재선별한 기록에 대한 관리 절차를 개선할 것. - 연고제 조제실에서 칭량하는 원료에 대한 관리 방안을 마련할 것. - 제조지시 및 기록서 내 첨부하는 공정 검사 결과에 대해 관리되는 양식을 사용할 수 있도록 조치할 것.",
+     "text_ko": "[제조관리 · 기타] [별표 1] 제8.1호 — 작업 전 공정책임자의 지시 절차를 개선하고, 관련 문서에 반영할 것. 시험공정(시험타정, 시험충전 등)에 대해 세부절차를 마련하고, 관련 작업 내용을 제조지시 및 기록서에 절차를 개선할 것. 자동선별기로 검사를 진행 후, 미검된 수량의 재선별한 기록에 대한 관리 절차를 개선할 것. 연고제 조제실에서 칭량하는 원료에 대한 관리 방안을 마련할 것. 제조지시 및 기록서 내 첨부하는 공정 검사 결과에 대해 관리되는 양식을 사용할 수 있도록 조치할 것."
+    },
+    {
+     "no": 9,
+     "finding_id": "finding-9898da4d9abd190e6e265625",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 제9.3호"
+     ],
+     "text": "제조설비세척 기타 [별표 1] 제9.3호 - 캠페인 생산에 대해 검증된 최대 생산 배치 수를 고려하여 적절한 청소 방법을 운영할 수 있도록 관리 방안을 마련할 것.",
+     "text_ko": "[제조설비세척 · 기타] [별표 1] 제9.3호 — 캠페인 생산에 대해 검증된 최대 생산 배치 수를 고려하여 적절한 청소 방법을 운영할 수 있도록 관리 방안을 마련할 것."
+    },
+    {
+     "no": 10,
+     "finding_id": "finding-aeac0bbd37de8d2d4898f78f",
+     "category_code": "complaint_recall",
+     "mfds_refs": [
+      "[별표 1] 제11.1호"
+     ],
+     "text": "불만처리 기타 [별표 1] 제11.1호 - 불만처리에 대한 원인 규명 후 재발방지대첵 마련하고 소비자에게 적절한 조치를 취할 수 있도록 관리 절차를 보완할 것.",
+     "text_ko": "[불만처리 · 기타] [별표 1] 제11.1호 — 불만처리에 대한 원인 규명 후 재발방지대첵 마련하고 소비자에게 적절한 조치를 취할 수 있도록 관리 절차를 보완할 것."
+    },
+    {
+     "no": 11,
+     "finding_id": "finding-5224ad539b67dd43f72d2c29",
+     "category_code": "training_personnel",
+     "mfds_refs": [
+      "[별표 1] 제14호"
+     ],
+     "text": "교육및훈련 기타 [별표 1] 제14호 - 기준서 제·개정 시, 관련 내용이 적용되는 직원에 대한 교육실시 및 기록을 확인할 수 있도록 관리 방안을 마련할 것.",
+     "text_ko": "[교육및훈련 · 기타] [별표 1] 제14호 — 기준서 제·개정 시, 관련 내용이 적용되는 직원에 대한 교육실시 및 기록을 확인할 수 있도록 관리 방안을 마련할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 중요(Major) 1건, 기타(Other) 10건 분야 구분 근거 법령 지적(보완)사항 요약 2 평가 3 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PSA_cBv3h5",
+   "raw_signal_id": "rawsig-44ebbf8389640f028ad0f332",
+   "finding_id": "finding-efc62646cf11d077d0107f93",
+   "published_date": "2025-05-26",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "7e09a4f43b0e5310c0a9991bc9f7ebba",
+   "finding_text_ko_md5": "ce7f38299d63bdbde9d9be6006d205d5",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-b21b57d98d50745a173330a5",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 제1의2호, 제6호, 제14호"
+     ],
+     "text": "품질 기타 [별표 1] 제1의2호, 제6호, 제14호 데이터 완전성 위험평가를 포함하여 업무가 적절히 운영될 수 있도록 조치할 것 교육 후 평가 절차를 타당하게 관리할 것",
+     "text_ko": "[품질 · 기타] [별표 1] 제1의2호, 제6호, 제14호 — 데이터 완전성 위험평가를 포함하여 업무가 적절히 운영될 수 있도록 조치할 것. 교육 후 평가 절차를 타당하게 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-4f4f7ebf266675097be6af89",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제2.1호, 제 9.3호"
+     ],
+     "text": "시설장비 기타 [별표 1] 제2.1호, 제 9.3호 저울과 연결된 출력장치에 대하여 날짜 및 시간이 변경할 수 없도록 조치할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 제2.1호, 제 9.3호 — 저울과 연결된 출력장치에 대하여 날짜 및 시간이 변경할 수 없도록 조치할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-3a00e75553e0068b2cecdc83",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험실 기타 [별표 1] 제7.1호 보관용 검체의 입출고 사항의 정보를 확인할 수 있도록 관리방안을 마련할 것 사전 분석에 대한 절차 및 시험 기록을 점검할 수 있도록 관리방안을 마련할 것 중요 시액 조제기록을 확인할 수 있는 관리방안을 마련할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 제7.1호 — 보관용 검체의 입출고 사항의 정보를 확인할 수 있도록 관리방안을 마련할 것. 사전 분석에 대한 절차 및 시험 기록을 점검할 수 있도록 관리방안을 마련할 것. 중요 시액 조제기록을 확인할 수 있는 관리방안을 마련할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 7건 분야 구분 근거 법령 지적(보완)사항 요약 평가 기타 제조 기타 [별표 1] 제8.1호 원자재 기타 [별표 1] 제7.1호, 제10호 의료제품안전과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoI0V7x9Ix",
+   "raw_signal_id": "rawsig-07400ad50f40afd4f83afdca",
+   "finding_id": "finding-f1ac63f589a6c62f11ab29a2",
+   "published_date": "2026-02-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "934eb767770bc750240fdc3906140659",
+   "finding_text_ko_md5": "35114497556c736f0c5cf0ec01e12198",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-6385d3a885b0e6e15f1721ec",
+     "category_code": "computer_system_validation",
+     "mfds_refs": [
+      "[별표 1] 2.2"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.2 백업용 저장장치에 대하여 관리 절차를 마련할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.2 — 백업용 저장장치에 대하여 관리 절차를 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-a3810a54b02d69b66099c786",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 2.2"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.2 의약품 제조설비에 대한 데이터 완전성 평가를 실시하여 관리할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.2 — 의약품 제조설비에 대한 데이터 완전성 평가를 실시하여 관리할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-cb250cdca5a2d46c6c53af45",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 2.1"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.1 제조에 사용되는 주요 설비에 대하여 교정 및 적격성평가를 실시할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.1 — 제조에 사용되는 주요 설비에 대하여 교정 및 적격성평가를 실시할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-331f84690585b58028ec1908",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 2.1"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.1 제조용수 배관 세척 및 소독방법에 대한 사항을 기준서에 현행화하고, 소독제 유효기간을 관리할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.1 — 제조용수 배관 세척 및 소독방법에 대한 사항을 기준서에 현행화하고, 소독제 유효기간을 관리할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-f555dc1e2cd0d788bb678b5e",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 1] 2.1"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.1 의약품의 제조 및 시험에 사용되는 설비에 대하여 교정 대상 여부, 교정 허용기준 및 범위를 설정하여 관리 절차를 마련할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.1 — 의약품의 제조 및 시험에 사용되는 설비에 대하여 교정 대상 여부, 교정 허용기준 및 범위를 설정하여 관리 절차를 마련할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-168b207fa3303b7029becbfe",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 6.4"
+     ],
+     "text": "제조 기타 [별표 1] 6.4 제품과 접촉하는 모든 기구에 대하여 세척 밸리데이션을 실시할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 6.4 — 제품과 접촉하는 모든 기구에 대하여 세척 밸리데이션을 실시할 것."
+    },
+    {
+     "no": 7,
+     "finding_id": "finding-b7ae71cb7a14b5b0f3a1c9cc",
+     "category_code": "quality_unit_oversight",
+     "mfds_refs": [
+      "[별표 1] 7.3"
+     ],
+     "text": "시험실 기타 [별표 1] 7.3 제품품질평가에서 중요한 공정능력에 대한 평가를 수행한 후, 개선이 필요한 사항에 대하여 시정조치에 대한 기록을 포함하여 작성할 것",
+     "text_ko": "[시험실 · 기타] [별표 1] 7.3 — 제품품질평가에서 중요한 공정능력에 대한 평가를 수행한 후, 개선이 필요한 사항에 대하여 시정조치에 대한 기록을 포함하여 작성할 것."
+    },
+    {
+     "no": 8,
+     "finding_id": "finding-28be52a86edcb57701b7b4ac",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 8.1"
+     ],
+     "text": "제조 기타 [별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 8.1 — 제조와 관련된 모든 중요 작업을 추적할 수 있도록 데이터를 관리할 것."
+    },
+    {
+     "no": 9,
+     "finding_id": "finding-97efdec2db4a1daa19758309",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 8.1"
+     ],
+     "text": "제조 기타 [별표 1] 8.1 제조기록서에는 공정 중 검사 내용을 상세히 기록할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 8.1 — 제조기록서에는 공정 중 검사 내용을 상세히 기록할 것."
+    },
+    {
+     "no": 10,
+     "finding_id": "finding-22b2e362fc5653e72599c2ff",
+     "category_code": "complaint_recall",
+     "mfds_refs": [
+      "[별표 1] 11"
+     ],
+     "text": "품질경영 기타 [별표 1] 11 회수방법의 효과를 정기적으로 평가하는 절차를 마련할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 11 — 회수방법의 효과를 정기적으로 평가하는 절차를 마련할 것."
+    },
+    {
+     "no": 11,
+     "finding_id": "finding-cf19a3df3336e1e9dc435aa1",
+     "category_code": "quality_unit_oversight",
+     "mfds_refs": [
+      "[별표 1] 13"
+     ],
+     "text": "품질경영 기타 [별표 1] 13 자율점검 후 평가사항에 대한 조치 절차에 대하여 검토 후 적절히 관리할 것",
+     "text_ko": "[품질경영 · 기타] [별표 1] 13 — 자율점검 후 평가사항에 대한 조치 절차에 대하여 검토 후 적절히 관리할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야1) 구분2) 근거 법령 지적보완사항 요약 3) 비고 보완완료 보완완료 보완완료 보완완료 2 감시 분야개 품질경영시설장비제조시험실원자재포장표시 정의에 따라 중대중요기타로 작성 지적사항 중대중요건은 행정처분 부과 기타건은 시정보완토록 함 행정처분 부과가 확정되면 의약품안전나라 행정처분정보를 통해 공개됨 중대중요지적사항은 보완 완료 기타지적사항은 이행계획 확인 타당성이 인정되는 경우 적합판정서 발급함 보완완료 보완완료 보완완료 중 보완완료 보완완료 보완완료 후 후 보완완료 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PRDQanj9m_",
+   "raw_signal_id": "rawsig-83d51542b70a6e4914da6b38",
+   "finding_id": "finding-f22c7de9cd64f78f8365cfd9",
+   "published_date": "2025-05-14",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "bcc5c175e13ff3b426eb1152c59ea192",
+   "finding_text_ko_md5": "68ce3b7912de08536992867e198f8655",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-90b195e03083f48b155249ca",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1] 1의2."
+     ],
+     "text": "품질경영 기타 [별표 1] 1의2. - 데이터 완전성 관리조직 및 점검 범위, 절차에 대해 적절한 관리방안을 마련할 것.",
+     "text_ko": "[품질경영 · 기타] [별표 1] 1의2. — 데이터 완전성 관리조직 및 점검 범위, 절차에 대해 적절한 관리방안을 마련할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-4e0b389bc119ca22d062df79",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제2.1호"
+     ],
+     "text": "시설관리 기타 [별표 1] 제2.1호 - 의약품 시험에 사용되는 일부 중요 장비에 대하여 정기 관리 방안을 마련할 것.",
+     "text_ko": "[시설관리 · 기타] [별표 1] 제2.1호 — 의약품 시험에 사용되는 일부 중요 장비에 대하여 정기 관리 방안을 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-6954d8e857d21b1db6866753",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 제3호"
+     ],
+     "text": "조직관리 기타 [별표 1] 제3호 - ‘제조관리 책임자’의 권한 및 업무위임에 대해 명확하게 기준서에 반영할 것.",
+     "text_ko": "[조직관리 · 기타] [별표 1] 제3호 — ‘제조관리 책임자’의 권한 및 업무위임에 대해 명확하게 기준서에 반영할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-e481e2b1fa4c5819872ada71",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 1] 제3.3호"
+     ],
+     "text": "공급자관리 기타 [별표 1] 제3.3호 - 공급업체평가 시, 외부 평가자료가 아닌 자사의 평가방법으로 관리할 수 있는 방안을 마련하할 것.",
+     "text_ko": "[공급자관리 · 기타] [별표 1] 제3.3호 — 공급업체평가 시, 외부 평가자료가 아닌 자사의 평가방법으로 관리할 수 있는 방안을 마련하할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-3ff23a93dbc9ae67c7f369b6",
+     "category_code": "validation_qualification",
+     "mfds_refs": [
+      "[별표 1] 제7.1호"
+     ],
+     "text": "시험관리 기타 [별표 1] 제7.1호 - 시험에 사용하는 ‘엑셀프로그램’에 대해 밸리데이션 또는 검증자료를 마련할 것. - 시험에 사용하는 계산식에 대하여 적합함을 검증할 것. - 시험항목 중 칭량값을 확인해야되는 항목에 대해서는 적절한 검증방법을 마련할 것.",
+     "text_ko": "[시험관리 · 기타] [별표 1] 제7.1호 — 시험에 사용하는 ‘엑셀프로그램’에 대해 밸리데이션 또는 검증자료를 마련할 것. 시험에 사용하는 계산식에 대하여 적합함을 검증할 것. 시험항목 중 칭량값을 확인해야되는 항목에 대해서는 적절한 검증방법을 마련할 것."
+    },
+    {
+     "no": 6,
+     "finding_id": "finding-ffb174f65493c61214051707",
+     "category_code": "training_personnel",
+     "mfds_refs": [
+      "[별표 1] 제14호"
+     ],
+     "text": "교육관리 기타 [별표 1] 제14호 - 특수작업자(이물선별자)의 미비한 교육결과에 대해 평가 결과를 마련할 것.",
+     "text_ko": "[교육관리 · 기타] [별표 1] 제14호 — 특수작업자(이물선별자)의 미비한 교육결과에 대해 평가 결과를 마련할 것."
+    }
+   ],
+   "rest": [
+    "결과: 지적(보완)사항 있음 지적(보완)사항 분류 기타(Other) 6건 분야 구분 근거 법령 지적(보완)사항 요약 2 평가 의 료 제 품 안 전 과"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PoHw9kGhRu",
+   "raw_signal_id": "rawsig-85a007cbe32f85908dad227c",
+   "finding_id": "finding-f7150be7203fcefbcd9dcc5f",
+   "published_date": "2026-02-25",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "0bc1804cda6527b57568cf5b9d21d573",
+   "finding_text_ko_md5": "afc2895c81f2204dfbd75ec9accfdec3",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-1407475234547731b0ad6a6e",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 9.3"
+     ],
+     "text": "시설장비 기타 [별표 1] 9.3 제조설비에 대하여 청결을 유지할 수 있도록 세척 절차 및 세척 후 점검 방법을 검토하여 적절히 관리할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 9.3 — 제조설비에 대하여 청결을 유지할 수 있도록 세척 절차 및 세척 후 점검 방법을 검토하여 적절히 관리할 것."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-4d1e1fd73dd45fcf172ed471",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 1] 2.1"
+     ],
+     "text": "시설장비 기타 [별표 1] 2.1 제조 및 시험에 사용되는 저울의 점검항목의 선정 근거를 마련할 것",
+     "text_ko": "[시설장비 · 기타] [별표 1] 2.1 — 제조 및 시험에 사용되는 저울의 점검항목의 선정 근거를 마련할 것."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-c13ac758fa9eb2518cae2bac",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 6.4"
+     ],
+     "text": "제조 기타 [별표 1] 6.4 세척 방법에 대하여 주기적으로 점검하는 절차를 마련할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 6.4 — 세척 방법에 대하여 주기적으로 점검하는 절차를 마련할 것."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-2ce314ee3045c1bf92823129",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 1] 6.4"
+     ],
+     "text": "제조 기타 [별표 1] 6.4 제조에 사용되는 모든 장비에 대하여 세척 밸 리데이션을 실시할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 6.4 — 제조에 사용되는 모든 장비에 대하여 세척 밸 리데이션을 실시할 것."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-e64c2d7e95b3300dcec038dd",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1] 8.1"
+     ],
+     "text": "제조 기타 [별표 1] 8.1 제조와 관련된 모든 중요 작업을 추적할 수 있도록 기록하여 관리할 것",
+     "text_ko": "[제조 · 기타] [별표 1] 8.1 — 제조와 관련된 모든 중요 작업을 추적할 수 있도록 기록하여 관리할 것."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야1) 구분2) 근거 법령 지적보완사항 요약 3) 비고 적 보완완료 는 보완완료 를 보완완료 보완완료 2 감시 분야개 품질경영시설장비제조시험실원자재포장표시 정의에 따라 중대중요기타로 작성 지적사항 중 중대중요건은 행정처분 부과 기타건은 시정보완토록 함 행정처분 부과가 확정되면 의약품안전나라 통해 공개됨 중대중요지적사항은 보완 완료 후 기타지적사항은 이행계획 확인 후 타당성이 경우 발급함 보완완료 의 료 제 품 안 전 과 보분되정정정정행처인합판서"
+   ]
+  },
+  {
+   "document_id": "gmpinspect-1PnpdUY8Cq_",
+   "raw_signal_id": "rawsig-8ae6d1c8fba1f69a4bc37149",
+   "finding_id": "finding-f8a03ede1f45b8b05dda6305",
+   "published_date": "2026-02-19",
+   "unit": "실사 표 한 줄 = 한 행",
+   "finding_text_md5": "8016c5eb86361d5892ecdd36ba5880f0",
+   "finding_text_ko_md5": "fc996f3d8c3bb448ad7789d96bc890fa",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-7de5c035c66c8df18df1ad15",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 1의 2] 제 2.1호"
+     ],
+     "text": "품질경영 기타 [별표 1의 2] 제 2.1호 데이터 완전성(DI) 정책문서 제출",
+     "text_ko": "[품질경영 · 기타] [별표 1의 2] 제 2.1호 — 데이터 완전성(DI) 정책문서 제출."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-7763bba60b0a7c0c12b8fe56",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 1의 2] 제 8.1호"
+     ],
+     "text": "제조 기타 [별표 1의 2] 제 8.1호 제조지시 및 기록서 양식을 개정하여 제출",
+     "text_ko": "[제조 · 기타] [별표 1의 2] 제 8.1호 — 제조지시 및 기록서 양식을 개정하여 제출."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-2653ed98cea9ef96f468093d",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 1의 2] 제 4호"
+     ],
+     "text": "원자재 기타 [별표 1의 2] 제 4호 외포장실 온습도 24시간 측정 방안 마련",
+     "text_ko": "[원자재 · 기타] [별표 1의 2] 제 4호 — 외포장실 온습도 24시간 측정 방안 마련."
+    }
+   ],
+   "rest": [
+    "평가 결과지적보완사항 있음 분야 구분 근거 법령 지적보완사항 요약 비고 보완완료 한 약 정 책 과"
+   ]
+  },
+  {
+   "document_id": "admin-2026001734",
+   "raw_signal_id": "rawsig-e89be5fab792c3ef2582d84f",
+   "finding_id": "finding-1a151b39f2d0e3fc6b959a00",
+   "published_date": "2026-03-23",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "fc5ef62aaf75a81b216ed13c45af5a49",
+   "finding_text_ko_md5": "f9c77f4e11bf427db686cacefbd87d0f",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-7644f30eb125f8392a04d601",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고, 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 미준수한 사실이 있음(2차 위반) - 자사 기준서 “일탈 관리(문서번호: DP-QS010)” 4항, 5항에 따르면 일탈 발견자는 일탈 상황을 확인한 후 즉시 부서 팀장 및 QA팀에 통보하고 24시간 이내에 일탈 발생 통보서를 작성하여야 하나, 이오파미돌(제조번호 IOP325001) 제조 시 생산량 일탈이 발생하였지만 발견자는 일탈 처리를 진행하지 않은 사실이 있음",
+     "text_ko": "의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 준수하지 않았다(2차 위반). 자사 기준서 “일탈 관리(문서번호: DP-QS010)” 4항 및 5항에 따르면 일탈 발견자는 일탈 상황을 확인한 후 즉시 부서 팀장 및 QA팀에 통보하고 24시간 이내에 일탈 발생 통보서를 작성하여야 하나, 이오파미돌(제조번호 IOP325001) 제조 시 생산량 일탈이 발생하였음에도 발견자가 일탈 처리를 진행하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-91a4b5c65cbd9e90323f0779",
+     "category_code": "cleaning_validation",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고, 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 미준수한 사실이 있음(2차 위반) - 자사 기준서 “IOP-3 공정 반응기 표준운영지침서(문서번호: DP-PIA014)”, “IOP-2 공정 반응기 표준운영지침서(문서번호: DP-PIA012)”, “원심탈수기 표준운영지침서(문서번호 DP-PIA015)”에 따라 수시 세척 및 재 세척(작업 전 세척후 유지시간(Clean holding time)이 초과한 경우)을 진행하여야 함에도 불구하고, 이오파미돌(제조번호 IOP325003, IOP325004)에 대하여 수시 세척 및 재 세척이 절차대로 진행되지 않은 사실이 있음",
+     "text_ko": "의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 준수하지 않았다(2차 위반). 자사 기준서 “IOP-3 공정 반응기 표준운영지침서(문서번호: DP-PIA014)”, “IOP-2 공정 반응기 표준운영지침서(문서번호: DP-PIA012)”, “원심탈수기 표준운영지침서(문서번호 DP-PIA015)”에 따라 수시 세척 및 재세척(작업 전 세척 후 유지시간(Clean holding time)이 초과한 경우)을 진행하여야 함에도, 이오파미돌(제조번호 IOP325003, IOP325004)에 대하여 수시 세척 및 재세척이 절차대로 진행되지 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026008296",
+   "raw_signal_id": "rawsig-9b7955fc4638ee4b45d4727a",
+   "finding_id": "finding-1e7620dc0602760524edafd3",
+   "published_date": "2026-11-19",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "b4509afaaee46b5b09e80137bbcfd951",
+   "finding_text_ko_md5": "0a1f44febc5b26b6be08dc4c6e7361fa",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a1a3afe8d2a340f88eaf0127",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 제조 관리 의무 미준수 - 의약외품 ‘후레쉬소독용에탄올(제조번호 L025380703, 사용기한 2028.7.10.)’등 11개 제조단위를 제조·판매함에 있어, 주성분(에탄올(95))의 시험성적서를 신고한 기준 규격(KP)과 다른 원료 제조사의 시험성적서로 갈음하여 관리한 사실이 있음",
+     "text_ko": "○ 제조 관리 의무 미준수 - 의약외품 ‘후레쉬소독용에탄올(제조번호 L025380703, 사용기한 2028.7.10.)’ 등 11개 제조단위를 제조·판매하면서, 주성분(에탄올(95))의 시험성적서를 신고한 기준 규격(KP)과 다른 원료 제조사의 시험성적서로 갈음하여 관리한 사실이 있다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-98605d8a4aac6585dbc9a68c",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 주성분 제조원 변경 미신고 - 의약외품 ‘후레쉬소독용에탄올’의 주성분(에탄올95)) 제조원을 ‘진케미칼’로 신고하였으나, 이를 변경신고하지 않고 2025년~2026년 제조한‘후레쉬소독용에탄올(제조번호 L025380703, 사용기한 2028.7.10.)’등 11개 제조단위 제조 시 ‘Korea Alcohol Industrial Co., Ltd’ 및 ‘Marquis Energy LLC’에서 제조한 원료를 투입하여 제조·판매한 사실이 있음",
+     "text_ko": "○ 주성분 제조원 변경 미신고 - 의약외품 ‘후레쉬소독용에탄올’의 주성분(에탄올95)) 제조원을 ‘진케미칼’로 신고했으나 이를 변경신고하지 않았고, 2025년~2026년 제조한 ‘후레쉬소독용에탄올(제조번호 L025380703, 사용기한 2028.7.10.)’ 등 11개 제조단위를 제조할 때 ‘Korea Alcohol Industrial Co., Ltd’ 및 ‘Marquis Energy LLC’가 제조한 원료를 투입하여 제조·판매한 사실이 있다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026003441",
+   "raw_signal_id": "rawsig-1d29e6351bf3f4c4cb624e52",
+   "finding_id": "finding-327ae2c8ce08a04e861037d7",
+   "published_date": "2026-05-27",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "78d3bec6c9d275fdaff0a783b993b3b1",
+   "finding_text_ko_md5": "2ca0536243cf712d5cfa9b6e330ca0fa",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-2236cd3f3538173bfdaa6cab",
+     "category_code": "complaint_recall",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ"
+     ],
+     "text": "<회수절차 미준수> ○「약사법」제39조제1항 및「의약품안전규칙」제50조제3항에 따라 회수대상 의약품 등에 대하여 즉시 판매중지 등 필요한 조치를 하고, 문제가 있음을 안날로부터 5일 이내에 회수계획서를 관할 지방청으로 제출하여야 하나, - 동 업체는 2025. 12. 24.자로 약국에서 ‘올메텍플러스정20/12.5밀리그램’의 제품 혼입 관련 불만을 접수하여 상기 제품과 타 제품의 혼입 사실을 인지하였음에도 불구하고, 2026. 1. 8.자에 회수계획서를 대전식약청에 제출한 사실이 있음",
+     "text_ko": "회수절차 미준수 — 「약사법」 제39조제1항 및 「의약품안전규칙」 제50조제3항에 따라 회수대상 의약품 등에 대하여 즉시 판매중지 등 필요한 조치를 하고 문제가 있음을 안 날로부터 5일 이내에 회수계획서를 관할 지방청에 제출하여야 하나, 동 업체는 2025. 12. 24.자로 약국에서 ‘올메텍플러스정20/12.5밀리그램’의 제품 혼입 관련 불만을 접수하여 해당 제품과 타 제품의 혼입 사실을 인지하였음에도 2026. 1. 8.자에 회수계획서를 대전식약청에 제출하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-225c24ca9263c04daddf3547",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ"
+     ],
+     "text": "<기준서 미준수> ○「약사법」제38조제1항 및「의약품안전규칙」제48조제9호에 따라, 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여, ① 자사 기준서 ‘Line Clearance 절차(A동)(문서번호: OPE05-148)’을 준수하여 각 공정 작업이 완료되면 다음 제품 또는 배치 생산 전 제품 및 부적합품 등을 정돈하도록 규정하고 있으나, - 동 업체는 ’올메텍정20밀리그램(올메사르탄메독소밀)‘의 포장 작업 종료 후, 일부 표시라벨을 부착하지 않은 반제품이 정리되지 않아, 상기 제품이 충진된 병에 ’올메텍플러스정20/12.5밀리그램‘ 라벨이 부착되어 출하된 사실이 있음",
+     "text_ko": "기준서 미준수 — 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제9호에 따라 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여야 한다. 자사 기준서 ‘Line Clearance 절차(A동)(문서번호: OPE05-148)’은 각 공정 작업이 완료되면 다음 제품 또는 배치 생산 전에 제품 및 부적합품 등을 정돈하도록 규정하고 있으나, 동 업체는 ‘올메텍정20밀리그램(올메사르탄메독소밀)’의 포장 작업 종료 후 일부 표시라벨을 부착하지 않은 반제품이 정리되지 않아 해당 제품이 충진된 병에 ‘올메텍플러스정20/12.5밀리그램’ 라벨이 부착된 채 출하되었다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-5093081d2b1df6124ec85404",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ"
+     ],
+     "text": "<기준서 미준수> ○「약사법」제38조제1항 및「의약품안전규칙」제48조제9호에 따라, 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여, ② 또한, 자사 기준서 ’충전/포장 시 불량품 처리방법(문서번호: OPR05-004)‘을 준수하여 2차 포장 작업 중 불량품이 있는 경우, 확인자가 이중 점검 후 재투입하여야 하나, - 동 업체는 ’올메텍플러스정20/12.5밀리그램‘의 라벨링 작업 중 확인된 불량품을 확인자가 이중 점검하지 않고 공정을 진행하였으며 이에 대하여 포장기록서에 기록하지 않은 사실이 있음",
+     "text_ko": "기준서 미준수 — 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제9호에 따라 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여야 한다. 자사 기준서 ‘충전/포장 시 불량품 처리방법(문서번호: OPR05-004)’에 따라 2차 포장 작업 중 불량품이 있는 경우 확인자가 이중 점검한 후 재투입하여야 하나, 동 업체는 ‘올메텍플러스정20/12.5밀리그램’의 라벨링 작업 중 확인된 불량품을 확인자가 이중 점검하지 않고 공정을 진행하였으며 이를 포장기록서에 기록하지도 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026003055",
+   "raw_signal_id": "rawsig-411c66e713306c80d696265c",
+   "finding_id": "finding-3722dd7f74e93321f57068e2",
+   "published_date": "2026-05-08",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "658e93bf4bf22e8829fa1cc6fa1e7fed",
+   "finding_text_ko_md5": "2ff8760e54778b16a7511b1436b66d5c",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-28c0b1c12ac777bfb378eb8f",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 8] Ⅰ"
+     ],
+     "text": "○ 원료의약품 ‘자하거추출물[등록번호 제20070504-01-HP-12-10호]’의 아래 제조번호를 수입·판매함에 있어, 원료의약품의 용기나 포장에 ‘사용기한’을 기재하지 않았으며, ‘제품명’ 및 ‘저장방법’을 한글로 기재하지 않은 사실이 있음",
+     "text_ko": "원료의약품 ‘자하거추출물[등록번호 제20070504-01-HP-12-10호]’의 일부 제조번호를 수입·판매하면서 원료의약품의 용기나 포장에 ‘사용기한’을 기재하지 않았고, ‘제품명’ 및 ‘저장방법’을 한글로 기재하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-0a383df202c2c17777a980a8",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 8] Ⅰ"
+     ],
+     "text": "○ 의약품 ‘자닥신주[허가번호 제8호]’의 일부 제조번호에 대한 품질검사를 실시함에 있어, 허가받은 ‘시험기준 및 시험방법’ 중 일부(주사제용 유리용기시험)의 세부시험항목을 누락*하여 시험한 후 판매한 사실이 있음 * 본품에 대해서는 ‘비소’ 항목을 누락, 첨부용제에 대해서는 ‘알칼리용출시험 및 비소’ 항목을 누락함",
+     "text_ko": "의약품 ‘자닥신주[허가번호 제8호]’의 일부 제조번호에 대한 품질검사를 실시하면서 허가받은 ‘시험기준 및 시험방법’ 중 일부(주사제용 유리용기시험)의 세부시험항목을 누락한 채 시험한 후 판매하였다. 구체적으로 본품에 대해서는 ‘비소’ 항목을, 첨부용제에 대해서는 ‘알칼리용출시험 및 비소’ 항목을 누락하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026009236",
+   "raw_signal_id": "rawsig-7a61f0b4c5b76706c5dd23d9",
+   "finding_id": "finding-3c4dc3b73c43b60499a53187",
+   "published_date": "2026-12-04",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "cb47c7b02cdabd792a7321d65df37bbf",
+   "finding_text_ko_md5": "6da5614f9173e0d309b6d0d23bafcc8f",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-24c0c39776d64be952431f46",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 8] Ⅱ",
+      "[별표6의2] ○「약사법」제76조",
+      "[별표 8] Ⅰ"
+     ],
+     "text": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 수입 및 판매한 사실이 있음",
+     "text_ko": "수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 첨부 문서에 ‘사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법’을 기재하지 않고 수입 및 판매했다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-1c6df259ee020ff1c32683c0",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 8] Ⅱ",
+      "[별표6의2] ○「약사법」제76조",
+      "[별표 8] Ⅰ"
+     ],
+     "text": "○ 수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여, 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음.",
+     "text_ko": "수입 의약품 ‘더존오팔레센스에프15%(메론향)’의 반품 건에 대하여 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026001415",
+   "raw_signal_id": "rawsig-e7be411f1b1b82b377bfc4a2",
+   "finding_id": "finding-3e7e2ead0260f6769bd5042b",
+   "published_date": "2026-03-04",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "334d225f7dfeba6ffe027dcb8bc599a9",
+   "finding_text_ko_md5": "308a2e5611e93c67907d52171a08c15c",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-66a03633a676465b562a601a",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8] 행정처분의"
+     ],
+     "text": "<허가(신고)받지 않은 성분(트리클로산) 검출> ○「약사법」제62조 및 제66조에 따라, 의약외품 수입업자는 허가받거나 신고된 내용과 다른 의약외품을 판매할 목적으로 수입하여서는 아니 되나, - 동 업체는 ‘2080베이직치약 등 6개 제품[상세 붙임 참조]’의 수거검사 결과*, 트리클로산이 최대 0.16%까지 검출된 제품을 ‘23.2월부터 수입하여 판매하였음 * 식약처가 애경산업(주)이 ’23.2월부터 해외제조원(Domy社)에서 수입한 상기 6종 제품 중 수거 가능한 870개 제조번호 제품 및 국내 제조한 2080치약 128종을 수거하여 검사한 결과, 수입 제품의 754개 제조번호에서 트리클로산이 검출되었고, 국내 제조 제품은 모두 검출되지 않았음",
+     "text_ko": "허가(신고)받지 않은 성분(트리클로산) 검출 — 「약사법」 제62조 및 제66조에 따라 의약외품 수입업자는 허가받거나 신고된 내용과 다른 의약외품을 판매할 목적으로 수입하여서는 아니 되나, 동 업체는 ‘2080베이직치약 등 6개 제품[상세 붙임 참조]’의 수거검사 결과 트리클로산이 최대 0.16%까지 검출된 제품을 2023년 2월부터 수입하여 판매하였다. 식약처가 애경산업(주)이 2023년 2월부터 해외제조원(Domy社)에서 수입한 위 6종 제품 중 수거 가능한 870개 제조번호 제품 및 국내 제조한 2080치약 128종을 수거하여 검사한 결과, 수입 제품의 754개 제조번호에서 트리클로산이 검출되었고 국내 제조 제품에서는 모두 검출되지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-4f5bc4025943ed65e9de6d48",
+     "category_code": "complaint_recall",
+     "mfds_refs": [
+      "[별표8] 행정처분의"
+     ],
+     "text": "<회수절차 미준수> ○「약사법」제39조제1항 및「의약품 등의 안전에 관한 규칙」제50조제3항에 따라, 의약외품 수입업자는 의약외품의 안전성·유효성에 문제가 있음을 인지한 경우, 즉시 판매중지 등의 필요한 조치를 하고, 안전성·유효성에 문제가 있음을 안 날로부터 5일 이내에 회수계획서를 관할 지방청에 제출하여야 하나, - 동 업체는 2025. 12. 15.자에 ‘2080베이직치약 등 6개 제품[상세 붙임 참조]’에 “트리클로산”이 함유되어 있음을 인지하였음에도 불구하고, - 상기 6종 제품에 대하여 2025.1.5.자(22일 경과)에 대전지방식품의약품안전청에 최초로 회수계획서를 제출하였음 ※ 애경산업(주)은 상기 사실을 인지한 후 2025.12.15.자에 중국 제조원에 해당 제품 제조 중지 요청 및 2025.12.17.자에 출고되지 않도록 조치하였음",
+     "text_ko": "회수절차 미준수 — 「약사법」 제39조제1항 및 「의약품 등의 안전에 관한 규칙」 제50조제3항에 따라 의약외품 수입업자는 의약외품의 안전성·유효성에 문제가 있음을 인지한 경우 즉시 판매중지 등 필요한 조치를 하고 그 사실을 안 날부터 5일 이내에 회수계획서를 관할 지방청에 제출하여야 하나, 동 업체는 2025. 12. 15.자에 ‘2080베이직치약 등 6개 제품[상세 붙임 참조]’에 “트리클로산”이 함유되어 있음을 인지하였음에도 위 6종 제품에 대하여 2025.1.5.자(22일 경과)에 대전지방식품의약품안전청에 최초로 회수계획서를 제출하였다. 다만 애경산업(주)은 위 사실을 인지한 후 2025.12.15.자에 중국 제조원에 해당 제품의 제조 중지를 요청하고 2025.12.17.자에 출고되지 않도록 조치하였다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-1b628ce363eb6027ec6ea2cd",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표8] 행정처분의"
+     ],
+     "text": "<수입업자의 준수사항 위반(품질 부적합)> ○「약사법」제42조제5항 및 제9항 및「의약품안전규칙」제60조제2항1호에 따라, 의약외품 수입업자는 의약외품의 품질검사를 철저히 하고 합격된 제품만을 판매하여야 하나, - 동 업체는 해외제조원(Domy(Zhongshan) Chemical Co. Ltd, 중국)에서 제조하여 수입한 ‘2080베이직치약 등 6개 제품[상세 붙임 참조]’에 “트리클로산”이 함유된 사실을 인지하지 못하는 등 해외제조원에 대한 품질관리를 철저히 하지 못한 사실이 있음 ※ 애경산업(주)는 해외제조원(Domy(Zhongshan) Chemical Co. Ltd, 중국)과 품질협약서 체결(‘22.1.10.) 시, “트리클로산”을 혼입할 수 없는 성분으로 명시하였으나, - 해외 제조원에서 2023. 4. 4.자로 자사기준서 ’치약생산설비의 세척절차(문서번호: SOP-WS-036-07)‘ 개정 시 “2080 치약” 제품에 한정하여 “설비 세척 소독제로 트리클로산”을 추가하여 사용하였으나, - 애경산업(주)는 2019년부터 점검일 현재까지 총 3회 해외제조원 실사를 진행하였음에도 불구하고, 이를 인지하지 못하였음",
+     "text_ko": "수입업자의 준수사항 위반(품질 부적합) — 「약사법」 제42조제5항 및 제9항, 「의약품안전규칙」 제60조제2항제1호에 따라 의약외품 수입업자는 의약외품의 품질검사를 철저히 하고 합격된 제품만을 판매하여야 하나, 동 업체는 해외제조원(Domy(Zhongshan) Chemical Co. Ltd, 중국)에서 제조하여 수입한 ‘2080베이직치약 등 6개 제품[상세 붙임 참조]’에 “트리클로산”이 함유된 사실을 인지하지 못하는 등 해외제조원에 대한 품질관리를 철저히 하지 못하였다. 애경산업(주)은 해외제조원(Domy(Zhongshan) Chemical Co. Ltd, 중국)과 품질협약서를 체결(2022.1.10.)하면서 “트리클로산”을 혼입할 수 없는 성분으로 명시하였으나, 해외 제조원이 2023. 4. 4.자로 자사기준서 ‘치약생산설비의 세척절차(문서번호: SOP-WS-036-07)’를 개정하면서 “2080 치약” 제품에 한정하여 “설비 세척 소독제로 트리클로산”을 추가하여 사용하였고, 애경산업(주)은 2019년부터 점검일 현재까지 총 3회 해외제조원 실사를 진행하였음에도 이를 인지하지 못하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026005454",
+   "raw_signal_id": "rawsig-49ddd2272f139febbcd8472b",
+   "finding_id": "finding-4068ee2b5a2cdb95c427588e",
+   "published_date": "2026-07-07",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "9bfcf911455af8dba16e4dc6a5c6bd90",
+   "finding_text_ko_md5": "6cad492f3e3e2ddeb09ea27bf1429fbb",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-cf0f636e45f40759bb848afe",
+     "category_code": "material_supplier_control",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품 제조 또는 시험의 위탁자는 제조 또는 시험이 적절하게 이루어지도록 수탁자에 대한 관리·감독을 철저히 하여야 하나, 아래와 같이 수탁자가 제조관리를 적절하게 수행하지 않은 사실이 있음에도 불구하고, 수탁자에 대한 관리·감독을 철저히 하지 아니하였음 - 수탁자 비보존제약(주)는 의약품 ‘레푸로진시럽(레보드로프로피진)’(제조번호: 24011)을 수탁 제조함에 있어 자사기준서 ｢문서관리규정(문서번호 VG-012)｣ 및 ｢제조(포장)지시 및 기록서 작성 및 운영규정(문서번호 VM-004)｣에 따라 문서의 기록은 작업과 동시에 이루어지며, 공정을 수행한 작업자가 직접 작성하고 확인자가 그 결과를 확인하여 성명 또는 서명을 기록하도록 규정하였음에도 불구하고, 충전기, 액제 캡핑기, 자동중량 선별기의 설비가동 및 청소일지를 작업과 동시에 작성하지 않았고, 실제 공정을 수행한 작업자가 작성하지 않은 사실이 있음",
+     "text_ko": "의약품 제조 또는 시험의 위탁자는 제조 또는 시험이 적절하게 이루어지도록 수탁자에 대한 관리·감독을 철저히 해야 하나, 수탁자가 제조관리를 적절하게 수행하지 않은 사실이 있음에도 수탁자에 대한 관리·감독을 철저히 하지 않았다. 수탁자 비보존제약(주)는 의약품 ‘레푸로진시럽(레보드로프로피진)’(제조번호: 24011)을 수탁 제조하면서 자사기준서 ｢문서관리규정(문서번호 VG-012)｣ 및 ｢제조(포장)지시 및 기록서 작성 및 운영규정(문서번호 VM-004)｣에 따라 문서 기록을 작업과 동시에 수행하고 공정을 수행한 작업자가 직접 작성하며 확인자가 결과를 확인하여 성명 또는 서명을 기록하도록 규정했음에도 충전기, 액제 캡핑기, 자동중량 선별기의 설비가동 및 청소일지를 작업과 동시에 작성하지 않았고 실제 공정을 수행한 작업자가 작성하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-a1de841975ff1b8e106cbc49",
+     "category_code": "complaint_recall",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품 제조업자는 의약품이 회수대상의약품으로 의심이 되는 경우 즉시 판매중지 등의 필요한 조치를 하고, 안정성·유효성에 문제가 있음을 안 날로부터 5일 이내에 회수계획서를 지방청장에게 제출하여야 하며, 5일 이내에 회수계획서 제출이 곤란하다고 판단되는 경우에는 그 사유를 밝히고 제출기한 연장을 요청하여야 하나, - ‘레푸로진시럽(레보드로프로피진)’(제조번호 24011)이 안정성·유효성에 문제가 있음을 인지하였음에도 불구하고 회수계획서를 5일 이내에 제출하지 않았고, 제출기한 연장을 요청하지 않은 채 지연 제출한 사실이 있음",
+     "text_ko": "의약품 제조업자는 의약품이 회수대상의약품으로 의심되는 경우 즉시 판매중지 등 필요한 조치를 하고 안정성·유효성 문제가 있음을 안 날부터 5일 이내에 회수계획서를 지방청장에게 제출해야 하며, 5일 이내 제출이 곤란한 경우 사유를 밝히고 제출기한 연장을 요청해야 하나, ‘레푸로진시럽(레보드로프로피진)’(제조번호 24011)의 안정성·유효성 문제를 인지했음에도 회수계획서를 5일 이내 제출하지 않았고 제출기한 연장 요청 없이 지연 제출하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026003214",
+   "raw_signal_id": "rawsig-6ee981512f8d819ee6f9d156",
+   "finding_id": "finding-43dcbdd561671d5dc9aa44d1",
+   "published_date": "2026-05-12",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "d30c393641073617f2304c06d97259ce",
+   "finding_text_ko_md5": "699774ad6d08b0af5a9d7b8f6d10d972",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-eed3d9137b254fa5639b3294",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1] 의약품"
+     ],
+     "text": "<변경 미허가> ○「약사법」제31조제9항 및「의약품 등의 안전에 관한 규칙」제8조제1항에 따라, 의약품 제조업자는 허가받은 사항의 변경이 있는 경우, 변경 허가를 받아야 하나, - 동 업체는 2025. 7. 16.자에 ‘파리에트정10밀리그램(제조번호: 25007)’ 제조 시 상기 품목의 필름코팅제의 변경 허가를 받지 않고 변경된 필름코팅제를 제조에 사용*한 사실이 있음 * (허가받은 필름코팅제) 에틸셀룰로오스 / (제조에 사용한 필름코딩제) 구형백당이 혼입된 에틸셀룰로오스",
+     "text_ko": "변경 미허가 — 「약사법」 제31조제9항 및 「의약품 등의 안전에 관한 규칙」 제8조제1항에 따라 의약품 제조업자는 허가받은 사항의 변경이 있는 경우 변경 허가를 받아야 하나, 동 업체는 2025. 7. 16.자에 ‘파리에트정10밀리그램(제조번호: 25007)’을 제조하면서 해당 품목의 필름코팅제에 대한 변경 허가를 받지 않고 변경된 필름코팅제를 제조에 사용하였다. 허가받은 필름코팅제는 에틸셀룰로오스이나 제조에 사용한 필름코팅제는 구형백당이 혼입된 에틸셀룰로오스였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-f24f820a9b67ca680f5c0d7f",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1] 의약품"
+     ],
+     "text": "<기준서 미준수> ○ 「약사법」제38조제1항 및「의약품 등의 안전에 관한 규칙」제48조제9호 [별표1] 의약품 제조 및 품질관리기준을 준수하여 ① 자사 기준서 ‘일탈처리(문서번호: SOP-K1707-001)’에 따라 모든 직원은 일탈 발생 또는 발견 즉시(24시간 내) 확인자 및 팀장, QA팀에 일탈내용을 보고하고 일탈 발생 보고서를 작성하여야 하나, - 동 업체의 생산팀은 ‘파리에트정10밀리그램(제조번호: 25007)’ 제조 시 필름코딩제로 구형백당이 혼입된 에틸셀룰로오스가 사용된 일탈을 인지하였음에도 불구하고, 이를 QA팀에 보고하지 않고 일탈 발생보고서를 작성하지 않은 사실이 있음",
+     "text_ko": "기준서 미준수 — 「약사법」 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제48조제9호 [별표1] 의약품 제조 및 품질관리기준을 준수하여야 한다. 자사 기준서 ‘일탈처리(문서번호: SOP-K1707-001)’에 따라 모든 직원은 일탈 발생 또는 발견 즉시(24시간 내) 확인자 및 팀장, QA팀에 일탈내용을 보고하고 일탈 발생 보고서를 작성하여야 하나, 동 업체의 생산팀은 ‘파리에트정10밀리그램(제조번호: 25007)’ 제조 시 필름코팅제로 구형백당이 혼입된 에틸셀룰로오스가 사용된 일탈을 인지하였음에도 이를 QA팀에 보고하지 않았고 일탈 발생보고서도 작성하지 않았다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-b07ea73df62ffeecbb66dcbf",
+     "category_code": "contamination_control",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1] 의약품"
+     ],
+     "text": "<기준서 미준수> ○ 「약사법」제38조제1항 및「의약품 등의 안전에 관한 규칙」제48조제9호 [별표1] 의약품 제조 및 품질관리기준을 준수하여 ② 또한, 자사 기준서 ‘칭량관리(SOP-K1002-001)’에서 원료의 반입 및 잔량 원료의 관리 등에 관한 내용을 규정하고 있으나, 이를 따르지 않고, - 동 업체의 칭량 작업자는 ‘타미날서방캡슐0.4밀리그램’ 제조 시 원료인 ‘구형백당’을 칭량 후 잔량을 원래 용기에 보관하지 않고 직후 ‘에틸셀룰로오스’를 칭량하였으며, 작업 종료 후 ‘에틸셀룰로오스’의 용기에 ‘구형백당’의 잔량을 혼입하여 보관하였음",
+     "text_ko": "기준서 미준수 — 「약사법」 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제48조제9호 [별표1] 의약품 제조 및 품질관리기준을 준수하여야 한다. 자사 기준서 ‘칭량관리(SOP-K1002-001)’가 원료의 반입 및 잔량 원료의 관리 등에 관한 내용을 규정하고 있음에도 이를 따르지 않아, 동 업체의 칭량 작업자는 ‘타미날서방캡슐0.4밀리그램’ 제조 시 원료인 ‘구형백당’을 칭량한 후 잔량을 원래 용기에 보관하지 않은 채 곧바로 ‘에틸셀룰로오스’를 칭량하였고, 작업 종료 후 ‘에틸셀룰로오스’ 용기에 ‘구형백당’의 잔량을 혼입하여 보관하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026003815",
+   "raw_signal_id": "rawsig-f2c6a563c09a66ad1cf5e47b",
+   "finding_id": "finding-502229a58aa5981593b67d24",
+   "published_date": "2026-06-02",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "466d2a6c3e0669e47597d044998a5522",
+   "finding_text_ko_md5": "da85a736a0392cfdc0d9f810c5bf13c0",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-2f4566b6c76b09e148fe7d35",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8] \"행정처분의"
+     ],
+     "text": "<제조․관리 의무 미준수> 의약외품 제조업자는「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히하고 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 하며 이를 제조일로부터 3년이상 보존해야 하고 품질검사에 합격한 제품만을 출고하여야 하나, ○ 의약외품인 닥터포켓퍼퓸손소독제액(에탄올)(블랙체리향)(제조번호: KP-DPBC-A24, 사용기한: 2027.06.18.)을 제조·판매함에 있어 - 제조관리기록서(칭량 제조 지시 및 제조 공정도)를 제대로 작성하지 아니한 사실이 있음",
+     "text_ko": "제조·관리 의무 미준수 — 의약외품 제조업자는 「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고, 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 갖추어 제조일로부터 3년 이상 보존하여야 하며, 품질검사에 합격한 제품만을 출고하여야 한다. 그럼에도 동 업체는 의약외품인 닥터포켓퍼퓸손소독제액(에탄올)(블랙체리향)(제조번호: KP-DPBC-A24, 사용기한: 2027.06.18.)을 제조·판매하면서 제조관리기록서(칭량 제조 지시 및 제조 공정도)를 제대로 작성하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-93ee030461e642343d5f1621",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표8] \"행정처분의"
+     ],
+     "text": "<제조․관리 의무 미준수> 의약외품 제조업자는「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히하고 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 하며 이를 제조일로부터 3년이상 보존해야 하고 품질검사에 합격한 제품만을 출고하여야 하나, ○ 의약외품인 닥터포켓퍼퓸손소독제액(에탄올)(블랙체리향)(제조번호: KP-DPBC-A24, 사용기한: 2027.06.18.)을 제조·판매함에 있어 - 품목신고된 기준 및 시험방법에 따른 완제품 시험(성상, 확인시험, pH, 질량·용량시험, 함량시험) 일체와 제조에 투입된 주성분 원료[에탄올(95)]에 대해 원료 입고시험(성상, 확인, 비중, 순도시험) 일체를 실시하지 아니한 사실이 있음",
+     "text_ko": "제조·관리 의무 미준수 — 의약외품 제조업자는 「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고, 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 갖추어 제조일로부터 3년 이상 보존하여야 하며, 품질검사에 합격한 제품만을 출고하여야 한다. 그럼에도 동 업체는 의약외품인 닥터포켓퍼퓸손소독제액(에탄올)(블랙체리향)(제조번호: KP-DPBC-A24, 사용기한: 2027.06.18.)을 제조·판매하면서 품목신고된 기준 및 시험방법에 따른 완제품 시험(성상, 확인시험, pH, 질량·용량시험, 함량시험) 일체와 제조에 투입된 주성분 원료[에탄올(95)]에 대한 원료 입고시험(성상, 확인, 비중, 순도시험) 일체를 실시하지 않았다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-28b688a40778f3bb0c8886e6",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8] \"행정처분의"
+     ],
+     "text": "<변경사항 미신고> 의약외품 제조업자는「약사법」제31조제9항 및 「의약품 등의 안전에 관한 규칙」 제8조제1항부터 제4항까지에 따라 허가받은 사항 또는 신고한 사항 중 총리령으로 정하는 사항을 변경하려는 때에는 총리령으로 정하는 바에 따라 변경허가를 받거나 변경신고를 하여야 하나, ○ 의약외품인 닥터포켓퍼퓸손소독제액(에탄올)(블랙체리향)(제조번호: KP-DPBC-A24, 사용기한: 2027.06.18.)을 제조·판매함에 있어 - 위 제품 제조(2024.6.19.) 시 사용한 주성분 원료[에탄올(95)] 제조원을 품목신고한 ‘Al-Abbas Sugar Mills Limited’이 아닌 ‘sasma’로 변경하였음에도 이에 대한 변경신고를 하지 아니하고 ‘sasma’에서 제조된 주성분 원료[에탄올(95)]를 사용하여 위 제품을 제조한 사실이 있음",
+     "text_ko": "변경사항 미신고 — 의약외품 제조업자는 「약사법」 제31조제9항 및 「의약품 등의 안전에 관한 규칙」 제8조제1항부터 제4항까지에 따라 허가받은 사항 또는 신고한 사항 중 총리령으로 정하는 사항을 변경하려는 때에는 총리령으로 정하는 바에 따라 변경허가를 받거나 변경신고를 하여야 하나, 동 업체는 의약외품인 닥터포켓퍼퓸손소독제액(에탄올)(블랙체리향)(제조번호: KP-DPBC-A24, 사용기한: 2027.06.18.) 제조(2024.6.19.) 시 사용한 주성분 원료[에탄올(95)]의 제조원을 품목신고한 ‘Al-Abbas Sugar Mills Limited’이 아닌 ‘sasma’로 변경하였음에도 이에 대한 변경신고를 하지 않고 ‘sasma’에서 제조된 주성분 원료[에탄올(95)]를 사용하여 위 제품을 제조하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002578",
+   "raw_signal_id": "rawsig-d2e2abc76d99b295e6c1eb08",
+   "finding_id": "finding-53bfb7e7bad5813ab6905f66",
+   "published_date": "2026-04-10",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "afc68c29b5883f992ec0452251ca2661",
+   "finding_text_ko_md5": "586a54e0e22bd19a708588cf1ebd3463",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-e93e89e4c65b2c3bdae1fc08",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제31조제9항 및 「의약품 등의 안전에 관한 규칙」제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우, 변경허가를 받거나 변경신고를 하여야 하나, - 상기 업체는 2024. 5. 24.경부터 2025. 1. 8.경까지 의약품(한약재) ‘유진녹용전체’를 제조·판매함에 있어, 의약품(한약재) 제조업자 이OO에게 제조위탁하고, 이OO이 허가받은 제조소가 아닌 무허가 장소에서 제조한 녹용절편을 총 4회에 걸쳐 무표시로 납품받아, 자사 제조소에서 제조한 것처럼 표시하여 판매한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제31조제9항 및 「의약품 등의 안전에 관한 규칙」 제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우 변경허가를 받거나 변경신고를 하여야 하나, 상기 업체는 2024. 5. 24.경부터 2025. 1. 8.경까지 의약품(한약재) ‘유진녹용전체’를 제조·판매하면서 의약품(한약재) 제조업자 이OO에게 제조를 위탁하고, 이OO이 허가받은 제조소가 아닌 무허가 장소에서 제조한 녹용절편을 총 4회에 걸쳐 무표시로 납품받아 자사 제조소에서 제조한 것처럼 표시하여 판매하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-6c602f6f7f033fe05652b1b5",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제38조제1항 및 「의약품 등의 안전에 관한 규칙」제48조제9호에 따라 한약재의 제조 및 품질관리기준을 준수하여야 하나, - 상기 업체는 2024. 5. 24.경부터 2025. 1. 8.경까지 의약품(한약재) ‘유진녹용전체’(제조번호: RU20240524, NZ20240801, NZ20250102, RU20250108)에 대한 제조지시서 및 제조기록서를 작성함에 있어, 상기 내용과 같이 무허가 장소에서 제조한 제품에 대한 내용(원료의 실투입량, 완제품 총 생산량 등)을 포함시켜, 자사에서 제조한 것처럼 거짓으로 작성한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제48조제9호에 따라 한약재의 제조 및 품질관리기준을 준수하여야 하나, 상기 업체는 2024. 5. 24.경부터 2025. 1. 8.경까지 의약품(한약재) ‘유진녹용전체’(제조번호: RU20240524, NZ20240801, NZ20250102, RU20250108)에 대한 제조지시서 및 제조기록서를 작성하면서 무허가 장소에서 제조한 제품에 대한 내용(원료의 실투입량, 완제품 총 생산량 등)을 포함시켜 자사에서 제조한 것처럼 거짓으로 작성하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002794",
+   "raw_signal_id": "rawsig-967824717e49f88d41c75f8a",
+   "finding_id": "finding-67ed78de798724e2dc6e0dce",
+   "published_date": "2026-04-30",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "87ff5dfa42c83f59de31c843c74e49e8",
+   "finding_text_ko_md5": "a0f3c3d65c4fa090b56094e4a66cf40a",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-9e1614f6494e522422d2ed03",
+     "category_code": "data_integrity",
+     "mfds_refs": [
+      "[별표 8] Ⅰ",
+      "[별표 2] 과징금"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제38조제1항, 「의약품 등의 안전에 관한 규칙」제48조에 따라 의약품의 제조 및 품질관리기준을 준수하여야 하나, 상기 업체는 시험이 완료되지 않았음에도 미리 시험성적서를 적합으로 기록하는 등 시험성적서를 거짓 작성한 사실이 있음",
+     "text_ko": "제조업자는 「약사법」 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제48조에 따라 의약품의 제조 및 품질관리기준을 준수하여야 한다. 그러나 상기 업체는 시험이 완료되지 않았음에도 시험성적서를 미리 적합으로 기록하는 등 시험성적서를 거짓 작성한 사실이 있다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-dda25c617c8449e46e84efc5",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] Ⅰ",
+      "[별표 2] 과징금"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제38조제1항, 「의약품 등의 안전에 관한 규칙」제48조 및 동 규칙 [별표 1]에 따라 작성된 기준서 및 지시서의 내용을 준수하여야 하나, 상기 업체는 입고시험(베지성능시험) 기록서에 품질부서 관리자 및 책임자의 최종 검토, 승인 및 판정이 완료되지 않았음에도, 원자재 입고검수기록서에 적합으로 기록하고, 해당 원자재에 적합라벨을 부착하여 출고하는 등 자사기준서를 준수하지 않은 사실이 있음",
+     "text_ko": "제조업자는 「약사법」 제38조제1항, 「의약품 등의 안전에 관한 규칙」 제48조 및 동 규칙 [별표 1]에 따라 작성된 기준서 및 지시서의 내용을 준수하여야 하나, 상기 업체는 입고시험(베지성능시험) 기록서에 품질부서 관리자 및 책임자의 최종 검토·승인·판정이 완료되지 않았음에도 원자재 입고검수기록서에 적합으로 기록하고 해당 원자재에 적합라벨을 부착하여 출고하는 등 자사기준서를 준수하지 않은 사실이 있다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026009255",
+   "raw_signal_id": "rawsig-5b34833cdbb153421e9865c3",
+   "finding_id": "finding-6844262f54a3bf49c6be10d8",
+   "published_date": "2026-12-03",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "99c941b2ff1ce55dcc9b5f654c0fa25b",
+   "finding_text_ko_md5": "abcfe31f2046a0552fbffa570d6ee57e",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-5b48faa0f9561ba414fe0dfa",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 8] Ⅰ",
+      "[별표6의2] ○「약사법」제76조"
+     ],
+     "text": "○ 수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목에 대하여, 유효 성분의 명칭 및 분량을 제외한 나머지 성분에 대한 명칭을 기재하지 않고 수입 및 판매한 사실이 있음",
+     "text_ko": "수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목을 수입·판매하면서 유효 성분의 명칭 및 분량을 제외한 나머지 성분의 명칭을 기재하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-374fa850a144ddb9bc994203",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 8] Ⅰ",
+      "[별표6의2] ○「약사법」제76조"
+     ],
+     "text": "○ 수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목에 대하여, 용기 또는 포장이나 첨부문서 중 어느 곳에도 생산국 제조자의 주소를 명확하게 기재하지 않고 수입 및 판매한 사실이 있음",
+     "text_ko": "수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목을 수입·판매하면서 용기 또는 포장이나 첨부문서 중 어느 곳에도 생산국 제조자의 주소를 명확하게 기재하지 않았다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-bddbaf76fd7136f13f75301f",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 8] Ⅰ",
+      "[별표6의2] ○「약사법」제76조"
+     ],
+     "text": "○ 수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목에 대하여, 「의약품의 표시 등에 관한 규정」제6조제9항에 따라 용기나 포장에 자세한 품목신고사항을 확인할 수 있는 방법(업체 홈페이지 또는 식품의약품안전처 의약품 통합정보시스템(https://nedrug.mfds.go.kr) 참조 등)을 기재하여야 하나, 해당 사항을 기재하지 않는 등 「약사법」제59조의 기재상의 주의사항을 준수하지 않고 수입 및 판매한 사실이 있음",
+     "text_ko": "수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목에 대해 「의약품의 표시 등에 관한 규정」 제6조제9항에 따라 용기나 포장에 자세한 품목신고사항을 확인할 수 있는 방법(업체 홈페이지 또는 식품의약품안전처 의약품 통합정보시스템(https://nedrug.mfds.go.kr) 참조 등)을 기재해야 하나 기재하지 않는 등 「약사법」 제59조의 기재상의 주의사항을 준수하지 않고 수입·판매했다."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-ca2c34e468e1e89b5fa32be7",
+     "category_code": "deviation_capa",
+     "mfds_refs": [
+      "[별표 8] Ⅰ",
+      "[별표6의2] ○「약사법」제76조"
+     ],
+     "text": "○ 수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목에 대하여 시판 후 안정성시험 중 ‘순도시험 3) 유리형 방향족아민’의 시험결과가 각 품목의 사용기간(제조일로부터 36개월) 중 기준 내 적합하지 않은 결과(기준일탈)이 발생하였으나, 자사기준서인 ‘연간품질평가 관리(승인일자: 2026. 4. 10.)’의 2.2 책임*을 준수하지 않고 이에 대한 조사 및 필요한 조치를 마련하지 않은 사실이 있음",
+     "text_ko": "수입 의약품 ‘스캔룩스300주사액(이오파미돌)’ 및 ‘스캔룩스370주사액(이오파미돌)’ 등 2품목의 시판 후 안정성시험 중 ‘순도시험 3) 유리형 방향족아민’의 시험결과가 각 품목의 사용기간(제조일로부터 36개월) 중 기준 내 적합하지 않은 결과(기준일탈)가 발생했으나, 자사기준서인 ‘연간품질평가 관리(승인일자: 2026. 4. 10.)’의 2.2 책임을 준수하지 않고 이에 대한 조사 및 필요한 조치를 마련하지 않았다."
+    }
+   ],
+   "rest": [],
+   "siblings": [
+    "finding-c763afc78492942372cdbe84"
+   ]
+  },
+  {
+   "document_id": "admin-2026000615",
+   "raw_signal_id": "rawsig-84031db276ce2313d55b5a93",
+   "finding_id": "finding-7294d66f8d484662ef57d79d",
+   "published_date": "2026-01-20",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "a652f98eece351bdb94b6f8be64c85bb",
+   "finding_text_ko_md5": "e06fc2bb7124bd8e00154f2f507874e0",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a792f12dcea5b569e5801724",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표2] 행정처분의"
+     ],
+     "text": "○ ｢마약류 관리에 관한 법률｣ 제11조 및 같은 법 시행규칙 제21조제7항에 따라 마약류 취급관련 정보는 실제로 취급하거나 소지하는 제품정보와 일치하여야 하며, 마약류취급자 및 마약류취급승인자는 일치여부 확인 등 필요한 조치를 하여야 함에도 불구하고, - 본 마약류수출입업자는 점검일 현재 마약 표준품 레미펜타닐염산염(Remifentanil HCL)을 취급하면서, 취급내역보고를 통해 확인한 재고량과 실 재고량 간에 차이가 발생한 사실이 있음",
+     "text_ko": "「마약류 관리에 관한 법률」제11조 및 같은 법 시행규칙 제21조제7항에 따라 마약류 취급 관련 정보는 실제 취급·소지하는 제품정보와 일치해야 하며 마약류취급자 및 마약류취급승인자는 일치 여부 확인 등 필요한 조치를 해야 한다. 그러나 해당 마약류수출입업자는 점검일 현재 마약 표준품 레미펜타닐염산염(Remifentanil HCL)을 취급하면서 취급내역보고를 통해 확인한 재고량과 실 재고량 간에 차이가 발생했다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-a737fba7333f7421a8814640",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표2] 행정처분의"
+     ],
+     "text": "○ ｢마약류 관리에 관한 법률｣ 제18조제2항제2호에 따라 마약 또는 향정신성의약품을 수출입하려면 수출입 할 때마다 식품의약품처장의 승인을 받고 승인받은 사항에 변경사항이 있을때에는 변경승인을 받아야 하나 - 마약 표준품 레미펜타닐염산염(Remifentanil HCL)을 수입함에 있어 변경사항이 있음에도 변경 승인을 받지 않고 수입한 사실이 있음",
+     "text_ko": "「마약류 관리에 관한 법률」제18조제2항제2호에 따라 마약 또는 향정신성의약품을 수출입할 때마다 식품의약품처장의 승인을 받아야 하고 승인받은 사항에 변경이 있을 때에는 변경승인을 받아야 하나, 마약 표준품 레미펜타닐염산염(Remifentanil HCL)을 수입하면서 변경사항이 있었음에도 변경승인을 받지 않고 수입했다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002577",
+   "raw_signal_id": "rawsig-297f54ed48f1d310feb60dda",
+   "finding_id": "finding-8006e7a9dc42927044bd7866",
+   "published_date": "2026-04-01",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "65f322e556574ab3d40edc3188cc2688",
+   "finding_text_ko_md5": "aa8d0a9256ce1e151aeb692a590e6a1f",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-526782188089e5fdea74b2f7",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제31조제9항 및 「의약품 등의 안전에 관한 규칙」제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우, 변경허가를 받거나 변경신고를 하여야 하나, - 상기 업체는 2022. 3. 20.경부터 2025. 1. 20.경까지 의약품(한약재) ‘보제원녹용’을 제조·판매함에 있어, 허가받은 제조소가 아닌 무허가 장소(서울특별시 동대문구 약령서길 78(제기동))에서 제조한 녹용절편을 총 36회에 걸쳐 구입한 후, 자사 제조소에서 제조한 것처럼 ‘보제원녹용’ 규격으로 재포장하여 판매한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제31조제9항 및 「의약품 등의 안전에 관한 규칙」 제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우 변경허가를 받거나 변경신고를 하여야 하나, 상기 업체는 2022. 3. 20.경부터 2025. 1. 20.경까지 의약품(한약재) ‘보제원녹용’을 제조·판매하면서 허가받은 제조소가 아닌 무허가 장소(서울특별시 동대문구 약령서길 78(제기동))에서 제조한 녹용절편을 총 36회에 걸쳐 구입한 후 자사 제조소에서 제조한 것처럼 ‘보제원녹용’ 규격으로 재포장하여 판매하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-8ccae540411b41701219577b",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제38조제1항 및 「의약품 등의 안전에 관한 규칙」제48조제9호에 따라 제조 및 품질관리를 위한 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 함에도 불구하고, - 상기 업체는 2022. 3. 20.경부터 2025. 1. 20.경까지 의약품(한약재) ‘보제원녹용’을 상기 내용과 같이 제조함에 있어, 한약재의 제조관리와 품질관리를 위한 제조기록서를 작성하지 않았으며, 품질검사도 실시하지 않고 이를 판매한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제48조제9호에 따라 제조 및 품질관리를 위한 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 함에도, 상기 업체는 2022. 3. 20.경부터 2025. 1. 20.경까지 의약품(한약재) ‘보제원녹용’을 제조하면서 한약재의 제조관리와 품질관리를 위한 제조기록서를 작성하지 않았고 품질검사도 실시하지 않은 채 이를 판매하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002534",
+   "raw_signal_id": "rawsig-f9485de22ea0b0142d861e5e",
+   "finding_id": "finding-8793447de74c177c9634f005",
+   "published_date": "2026-01-20",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "abf7da238d9dc1572aa331cd37c5f093",
+   "finding_text_ko_md5": "1987244d9631224e2a00476c375c1375",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-e53a3be98655bfc80ab24588",
+     "category_code": "equipment_facility",
+     "mfds_refs": [
+      "[별표 8] Ⅰ"
+     ],
+     "text": "1) 수입 원료의약품 '소마토스타틴아세테이트(20171030-90-E-135-03(A))', '보노프라잔푸마르산염(수21-26-ND(1))', '히알루론산나트륨(20071228-96-E-38-09(17))'의 취급에 필요한 보관시설을 갖추지 아니한 사실이 있음",
+     "text_ko": "1) 수입 원료의약품 '소마토스타틴아세테이트(20171030-90-E-135-03(A))', '보노프라잔푸마르산염(수21-26-ND(1))', '히알루론산나트륨(20071228-96-E-38-09(17))'의 취급에 필요한 보관시설을 갖추지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-2ac2a356847dbabe95438a4b",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] Ⅰ"
+     ],
+     "text": "2) 수입 원료의약품 ‘세레콕시브(20180110-209-J-5(2))'에 대하여 사용기한을 허가받은 사항과 다르게 기재한 사실이 있음",
+     "text_ko": "2) 수입 원료의약품 '세레콕시브(20180110-209-J-5(2))'의 사용기한을 허가받은 사항과 다르게 기재했다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-bed9fa4c8ffd75a23152548d",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 8] Ⅰ"
+     ],
+     "text": "3) 수입 원료의약품 '산화가돌리늄(20200511-210-J-622)', '보노프라잔푸마르산염(수21-26-ND(1))', '세레콕시브(20190812-209-J-405(9))', '페라미비르삼수화물(수69-10-ND(A))', '히알루론산나트륨(20071228-96-E-38-09(17))', '소마토스타틴아세테이트(20171030-90-E-135-03(A))', '리더스메글루민(원료)(수입)(제5011호)'에 대하여 자사 기준서를 준수하지 않은 사실이 있음",
+     "text_ko": "3) 수입 원료의약품 '산화가돌리늄(20200511-210-J-622)', '보노프라잔푸마르산염(수21-26-ND(1))', '세레콕시브(20190812-209-J-405(9))', '페라미비르삼수화물(수69-10-ND(A))', '히알루론산나트륨(20071228-96-E-38-09(17))', '소마토스타틴아세테이트(20171030-90-E-135-03(A))', '리더스메글루민(원료)(수입)(제5011호)'에 대해 자사 기준서를 준수하지 않았다."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-27a1bd712f9b557c5d02f1bb",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 8] Ⅰ"
+     ],
+     "text": "4) 수입 원료의약품 ‘염화암모늄’ 등 13품목에 대해 품질검사를 실시하지 아니하고 출하(판매)한 사실이 있음",
+     "text_ko": "4) 수입 원료의약품 '염화암모늄' 등 13품목에 대해 품질검사를 실시하지 않고 출하(판매)했다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026008255",
+   "raw_signal_id": "rawsig-be03b63a5fa711e26af1e2c6",
+   "finding_id": "finding-9b6384ad2be3539517154896",
+   "published_date": "2026-11-12",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "27a88fe064995ca5767335dc5a060e4c",
+   "finding_text_ko_md5": "3d48adcebb92e52d9004e4739b82faf5",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-e82baaac27e34bb5fa71f9d7",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8]행정처분의"
+     ],
+     "text": "<업무정지기간 중 정지된 업무 수행> 1) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)에 대하여 2026. 3. 3.자로 제조업무정지 3개월(2026. 3. 17. ∼ 2026. 6. 16.) 행정처분을 받았으나 - 제조업무정지 기간 중 충전, 포장, 출하 등의 정지된 제조업무를 수행한 사실이 있음",
+     "text_ko": "<업무정지기간 중 정지된 업무 수행> 1) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)에 대하여 2026. 3. 3.자로 제조업무정지 3개월(2026. 3. 17. ∼ 2026. 6. 16.) 행정처분을 받았으나, 제조업무정지 기간 중 충전, 포장, 출하 등의 정지된 제조업무를 수행한 사실이 있다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-7703a8f78697e53f37e0ff35",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8]행정처분의"
+     ],
+     "text": "<업무정지기간 중 정지된 업무 수행> 2) 또한, 위 패키지제품(신고번호: 제466호)에 대하여 2025. 9. 3.자로 광고업무정지 2개월(2025. 9. 17. ~ 2025. 11. 16.) 행정처분을 받았으나 - 광고업무정지기간 중 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 제조 시(2025. 9. 18.) 직접용기(1차포장) 및 외부박스(2차포장) 상에 ‘99.9% antibacterial Agent’라는 광고문구를 사용하여 주식회사 아이디코퍼레이션에 판매(2025. 10. 24.)하는 등의 정지된 업무를 수행한 사실이 있음",
+     "text_ko": "<업무정지기간 중 정지된 업무 수행> 2) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)에 대하여 2025. 9. 3.자로 광고업무정지 2개월(2025. 9. 17. ~ 2025. 11. 16.) 행정처분을 받았으나, 광고업무정지기간 중 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 제조 시(2025. 9. 18.) 직접용기(1차포장) 및 외부박스(2차포장) 상에 ‘99.9% antibacterial Agent’라는 광고문구를 사용하여 주식회사 아이디코퍼레이션에 판매(2025. 10. 24.)하는 등의 정지된 업무를 수행한 사실이 있다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-2d2b21b8ddfff1f761e916b5",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8]행정처분의"
+     ],
+     "text": "<제조·관리 의무 미준수 2차 위반> 3) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 및 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매함에 있어 - 제조기록서 일부(충·포장공정 등)를 미작성하였고, 품목신고증 상의 기준 및 시험방법에 따른 ‘확인시험, 함량시험’ 을 실시하지 않은 사실이 있음",
+     "text_ko": "<제조·관리 의무 미준수 2차 위반> 3) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품) 및 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매함에 있어, 제조기록서 일부(충·포장공정 등)를 미작성하였고, 품목신고증 상의 기준 및 시험방법에 따른 ‘확인시험, 함량시험’을 실시하지 않은 사실이 있다."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-cdaf8dee3c125d69595c05a3",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8]행정처분의"
+     ],
+     "text": "<변경사항 미신고> 4) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)와 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매하면서, pH조정제(중화제) 원료인 ‘과산화수소수35%’의 분량(0.10g)을 변경(임의 증량)하였음에도 이에 대한 변경신고를 하지 아니하고 제조·판매한 사실이 있음",
+     "text_ko": "<변경사항 미신고> 4) 위 업체는 라셀턴토탈솔루션플러스(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)와 보이델라퍼펙트케어솔루션(벤잘코늄염화물)(신고번호: 제466호, 패키지제품)을 제조·판매하면서, pH조정제(중화제) 원료인 ‘과산화수소수35%’의 분량(0.10g)을 변경(임의 증량)하였음에도 이에 대한 변경신고를 하지 아니하고 제조·판매한 사실이 있다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002775",
+   "raw_signal_id": "rawsig-31095bdd3b3b20f64b7548f6",
+   "finding_id": "finding-9bcded54973c4650358fb2bf",
+   "published_date": "2026-04-30",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "b376777ce99e63b15fec467608a15be3",
+   "finding_text_ko_md5": "50ef5adf5afee89dfc7bcf10e2c58095",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-468436b8cad2844463ca0cf0",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의",
+      "[별표 2] ‘과징금"
+     ],
+     "text": "○ 의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고, 작성된 기준서 및 지시서를 준수하여야 함 - 자사기준서 “제품출하승인 규정”(문서번호: P1-A1-S19) 4.7.1항에 따라 품질(보증)부서책임자는 시험성적서 및 제조단위별 제조기록서를 검토하고 제품의 조건부 출하 및 최종 출하승인을 진행하여야 하나, ‘프로스타시크주(플로투폴라스타트(18F)액)’, ‘도파체크주사(에프도파(18F)액)’에 대하여 출하승인서 및 출하승인 점검표에 품질부서책임자의 서명이 되어있지 않는 등 품질부서책임자의 최종 검토가 이루어지지 않고 출하를 진행하는 등 기준서를 준수하지 않은 사실이 있음",
+     "text_ko": "의약품 제조업자는 의약품을 제조하면서 제조관리기준서·제품표준서 등에 따라 정확히 제조하고, 작성된 기준서 및 지시서를 준수하여야 한다. 자사기준서 '제품출하승인 규정'(문서번호: P1-A1-S19) 4.7.1항에 따라 품질(보증)부서책임자는 시험성적서 및 제조단위별 제조기록서를 검토하고 제품의 조건부 출하 및 최종 출하승인을 진행하여야 하나, '프로스타시크주(플로투폴라스타트(18F)액)'와 '도파체크주사(에프도파(18F)액)'에 대하여 출하승인서 및 출하승인 점검표에 품질부서책임자의 서명이 없는 등 최종 검토 없이 출하를 진행하여 기준서를 준수하지 않은 사실이 있다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-2fd3535ac6b44cd53e0af6fc",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의",
+      "[별표 2] ‘과징금"
+     ],
+     "text": "○ 의약품 등의 제조관리자 및 의약품 제조업자는 제조 지시서, 시험지시서, 제조기록서 또는 시험성적서를 작성하지 않거나 거짓으로 작성하여서는 아니되나 - ‘프로스타시크주(플로투폴라스타트(18F)액)’, ‘도파체크주사(에프도파(18F)액)’을 제조하면서 무균시험 및 환경모니터링(미생물시험)에서 배양 종료일에 육안 확인 및 사진 촬영하여 결과를 처리하고 있었으나, 시험자는 배양 당일 또는 그 다음날에 사진기의 날짜를 배양 완료일로 변경하여 촬영한 배지 사진으로 최종 결과 처리하는 등 시험성적서를 사실과 다르게 작성한 사실이 있음",
+     "text_ko": "제조관리자 및 제조업자는 제조지시서·시험지시서·제조기록서 또는 시험성적서를 작성하지 않거나 거짓으로 작성해서는 안 되나, '프로스타시크주(플로투폴라스타트(18F)액)'와 '도파체크주사(에프도파(18F)액)'를 제조하면서 무균시험 및 환경모니터링(미생물시험)의 배양 종료일에 육안 확인 및 사진 촬영으로 결과를 처리하던 중, 시험자가 배양 당일 또는 그 다음날에 사진기의 날짜를 배양 완료일로 변경하여 촬영한 배지 사진으로 최종 결과를 처리하는 등 시험성적서를 사실과 다르게 작성한 사실이 있다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002579",
+   "raw_signal_id": "rawsig-91d441fd11f091ed797903ef",
+   "finding_id": "finding-a384963d827ceaee9ab0d12e",
+   "published_date": "2026-04-01",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "44beb0551b1b2cd8f2663ca5756e8e51",
+   "finding_text_ko_md5": "19d8e90df3b8e87ef913e20d0d0200e6",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-3ca1a0f60130e1b53785ca93",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "① 의약품등의 제조업자는 「약사법」제31조제9항 및 「의약품 등의 안전에 관한 규칙」제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우, 변경허가를 받거나 변경신고를 하여야 하나, - 상기 업체는 2022. 3. 8.경부터 2025. 5. 13.경까지 의약품(한약재) ‘주연녹용’을 제조·판매함에 있어, 무허가 의약품 제조업자가 허가받은 제조소가 아닌 장소에서 제조한 녹용절편을 총 28회에 걸쳐 구입한 후, 자사 제조소에서 제조한 것처럼 거짓표시 및 재포장하여 판매한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제31조제9항 및 「의약품 등의 안전에 관한 규칙」 제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우 변경허가를 받거나 변경신고를 하여야 하나, 상기 업체는 2022. 3. 8.경부터 2025. 5. 13.경까지 의약품(한약재) ‘주연녹용’을 제조·판매하면서 무허가 의약품 제조업자가 허가받은 제조소가 아닌 장소에서 제조한 녹용절편을 총 28회에 걸쳐 구입한 후 자사 제조소에서 제조한 것처럼 거짓표시 및 재포장하여 판매하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-d53f7a5d029ebf6eaf19054d",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "② 의약품등의 제조업자는 「약사법」제38조제1항 및 「의약품 등의 안전에 관한 규칙」제48조제9호에 따라 제조 및 품질관리기준을 준수하여 제품의 제조단위별로 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 함에도 불구하고, - 상기 업체는 2022. 3. 8.경부터 2025. 5. 13.경까지 상기 내용과 같이 의약품(한약재) ‘주연녹용’을 제조함에 있어, 반복적으로 제조기록서를 작성하지 않았으며, 품질검사도 실시하지 않고 이를 판매한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제48조제9호에 따라 제조 및 품질관리기준을 준수하여 제품의 제조단위별로 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 함에도, 상기 업체는 2022. 3. 8.경부터 2025. 5. 13.경까지 의약품(한약재) ‘주연녹용’을 제조하면서 반복적으로 제조기록서를 작성하지 않았고 품질검사도 실시하지 않은 채 이를 판매하였다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-3b409cd97246068f85bd0eaa",
+     "category_code": "other_quality_system",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "③「약사법」제47조제1항에 따르면 의약품공급자는 의약품의 소매행위 및 약국개설자, 안전상비의약품 판매자, 한약업사, 법률 제8365호 약사법 전부개정 법률 부칙 제5조에 따른 약업사 또는 매약상, 다른 의약품 도매상, 그 밖에 이 법에 따라 의약품을 판매할 수 있는 자 외의 자에게의 의약품 판매행위를 할 수 없음에도 불구하고, - 상기 업체는 2022년 3월 8일경부터 2025년 5월 13일경까지 의약품(한약재) ‘주연녹용’을 의약품을 판매할 수 있는 자 외의 자에게 판매한 사실이 있음",
+     "text_ko": "「약사법」 제47조제1항에 따르면 의약품공급자는 의약품의 소매행위 및 약국개설자, 안전상비의약품 판매자, 한약업사, 법률 제8365호 약사법 전부개정법률 부칙 제5조에 따른 약업사 또는 매약상, 다른 의약품 도매상, 그 밖에 이 법에 따라 의약품을 판매할 수 있는 자 외의 자에 대한 의약품 판매행위를 할 수 없음에도, 상기 업체는 2022년 3월 8일경부터 2025년 5월 13일경까지 의약품(한약재) ‘주연녹용’을 의약품을 판매할 수 있는 자 외의 자에게 판매하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026001134",
+   "raw_signal_id": "rawsig-e12b612f299a03049d0eef54",
+   "finding_id": "finding-a6f68a109a92b3342e9492d8",
+   "published_date": "2026-02-19",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "94363dfe1ac766eff878fffaba290b66",
+   "finding_text_ko_md5": "96bb74623d623b7db3c856da1893215b",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-7be6819cd1946d862be40f50",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8] 행정처분의"
+     ],
+     "text": "○ 2022. 3. 8.부터 2024. 10. 3.까지 의약품(한약재) ‘충남녹용’을 제조함에 있어 허가받은 제조소가 아닌 장소(서울특별시 동대문구 약령서길 78)에서 제조한 녹용절편을 총 98회에 걸쳐 구매한 후, 자사 제조소에서 재포장하여 판매한 사실이 있음",
+     "text_ko": "2022. 3. 8.부터 2024. 10. 3.까지 의약품(한약재) ‘충남녹용’을 제조하면서 허가받은 제조소가 아닌 장소(서울특별시 동대문구 약령서길 78)에서 제조한 녹용절편을 총 98회에 걸쳐 구매한 후 자사 제조소에서 재포장하여 판매하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-8bfb84063c1496dec096920f",
+     "category_code": "complaint_recall",
+     "mfds_refs": [
+      "[별표8] 행정처분의"
+     ],
+     "text": "○ 회수의무자는 회수대상의약품등에 대한 문제가 있음을 안 날로부터 5일 이내에 회수계획서를 지방청장에게 제출하여야 함에도 불구하고, - 경인지방식품의약품안전청장이 2025. 9. 19.에 의약품(한약재) ‘충남녹용’에 대한 ‘판매중지, 회수·폐기 등 명령’을 하였으나, 점검일인 2026. 1. 14. 현재까지 회수계획서를 제출하지 않은 사실이 있음",
+     "text_ko": "회수의무자는 회수대상의약품등에 대한 문제가 있음을 안 날부터 5일 이내에 회수계획서를 지방청장에게 제출하여야 함에도, 경인지방식품의약품안전청장이 2025. 9. 19. 의약품(한약재) ‘충남녹용’에 대하여 ‘판매중지, 회수·폐기 등 명령’을 하였으나 점검일인 2026. 1. 14. 현재까지 회수계획서를 제출하지 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026007423",
+   "raw_signal_id": "rawsig-edffcb95d296bbae3cba28d3",
+   "finding_id": "finding-c18f18e8f2e2fa5f46829124",
+   "published_date": "2026-10-14",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "7fedcb314e362c57714810e7ab55f8a1",
+   "finding_text_ko_md5": "70ec92e14527a2ece33063229c6f2b43",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-1de1afd1c089a5d5cc07d94c",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8] 행정",
+      "[별표8] 행정처분"
+     ],
+     "text": "가. ‘신라의료용산소(허가번호 제2호, 2024. 3. 12.)’에 대하여 주성분(산소) 제조원이 ‘디아이지에어가스’에서 ‘주식회사 코리아에어텍’으로 변경되었음에도 불구하고, 변경 허가를 득하지 아니하고 ‘주식회사 코리아에어텍’에서 제조한 원료를 사용하여 제조·판매",
+     "text_ko": "가. ‘신라의료용산소’(허가번호 제2호, 2024. 3. 12.)의 주성분(산소) 제조원이 ‘디아이지에어가스’에서 ‘주식회사 코리아에어텍’으로 변경되었는데도 변경 허가를 받지 않고 ‘주식회사 코리아에어텍’에서 제조한 원료를 사용하여 제조·판매했다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-bdfef591c1e2820fc6405058",
+     "category_code": "quality_unit_oversight",
+     "mfds_refs": [
+      "[별표8] 행정",
+      "[별표8] 행정처분"
+     ],
+     "text": "나. 자사 기준서 ‘의료용가스 제품관리 규정상 의, 출하승인서를 작성하지 않고 제품을 출하한 사실이 있는 등 기준서 미준수",
+     "text_ko": "나. 자사 기준서인 ‘의료용가스 제품관리 규정’에 따른 출하승인서를 작성하지 않고 제품을 출하하는 등 기준서를 준수하지 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2025013782",
+   "raw_signal_id": "rawsig-7ac53684036766e2104fa557",
+   "finding_id": "finding-c3a61e80d9ffc9d8295e5526",
+   "published_date": "2025-12-24",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "f582a655ca2a261d14f8f3b298eac7f2",
+   "finding_text_ko_md5": "cd02687ac26ebc69a9badf767f82182f",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-17674a0176c50c16fcc84f6b",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표 8] “행정처분의",
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 품질 부적합(함량시험 부적합) - 제품명(제조번호/사용기한): 큐라프록스투구백오십(스트로베리향)(A44424/2027.7.31.), 큐라프록스1450(워터멜론향)(A38024/2027.6.30.), 큐라프록스1450(민트향)(A44624/2027.7.31.)",
+     "text_ko": "품질 부적합(함량시험 부적합) 사실이 확인되었다. 대상 제품명(제조번호/사용기한)은 큐라프록스투구백오십(스트로베리향)(A44424/2027.7.31.), 큐라프록스1450(워터멜론향)(A38024/2027.6.30.), 큐라프록스1450(민트향)(A44624/2027.7.31.)이다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-8f7ce9658dde7322e1e54d0b",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] “행정처분의",
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 「약사법」제76조(허가취소와 업무정지)제1항제3호에 따라 의약품등의 수입업자에게는 식품의약품안전처장이 그 허가·승인·등록의 취소 또는 영업소 폐쇄, 품목제조 금지나 품목수입 금지를 명할 수 있으며 약사법 또는 약사법에 따른 명령 또는 처분을 위반해서는 아니되나, - 동 업체는 의약외품 “1.큐라프록스1450(워터멜론향), 2.큐라프록스1450(민트향)<제1350호>”에 대하여 완제품 품질검사 부적합(함량시험(일플루오르인산나트륨))으로 2024. 1. 17.자로 해당품목 수입업무정지 6개월(2024. 2. 1. ~ 2024. 7. 31.)의 행정처분을 받았으나, 수입업무정지기간('24. 2. 1. ~ '24. 7. 31.)중 '24. 6. 4.에 해당 품목을 수입하여 통관(패키지 상품을 각 45개씩 수입)한 사실이 있음.",
+     "text_ko": "「약사법」제76조(허가취소와 업무정지) 제1항제3호에 따라 의약품등의 수입업자에 대해 식품의약품안전처장이 허가·승인·등록의 취소 또는 영업소 폐쇄, 품목제조 금지나 품목수입 금지를 명할 수 있으며 약사법 또는 약사법에 따른 명령·처분을 위반해서는 안 되나, 해당 업체는 의약외품 \"1.큐라프록스1450(워터멜론향), 2.큐라프록스1450(민트향)<제1350호>\"에 대하여 완제품 품질검사 부적합(함량시험(일플루오르인산나트륨))으로 2024. 1. 17.자 해당 품목 수입업무정지 6개월(2024. 2. 1. ~ 2024. 7. 31.)의 행정처분을 받았음에도, 수입업무정지기간('24. 2. 1. ~ '24. 7. 31.) 중인 '24. 6. 4.에 해당 품목을 수입하여 통관(패키지 상품을 각 45개씩 수입)한 사실이 있었다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026005814",
+   "raw_signal_id": "rawsig-7f36a8826f5c7c01dd6d538f",
+   "finding_id": "finding-cf639b206f1ebad46fcb3262",
+   "published_date": "2026-07-23",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "935951692e7ba55ca74979540e0aee35",
+   "finding_text_ko_md5": "6b642b22ed20d170dc5ee2374144cf30",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-3458eed6e59d8c515ab22286",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표1] 가목",
+      "[별표8] Ⅱ"
+     ],
+     "text": "<기준서 미준수> ○ 의약품 제조업자는「약사법」제38조제1항 및「의약품안전규칙」제48조제9호가목 [별표1] 의약품 제조 및 품질관리기준을 준수하여, - 자사 기준서 “변경관리 규정(문서번호: HS-G-04D01)”에 따라 방법 및 절차에 대한 변경은 근거 및 필요한 정보를 포함하여 변경요청서를 작성하고, 변경을 요청하여야 하나, ① 동 업체는 ‘한신감치원액(갈근탕), 한신평장환, 한신안티캄캡슐(은교산)’의 기준 및 시험방법에서 함량시험(감초 중 글리시리진산의 정량) 방법을「대한민국약전 외 한약(생약)규격 생약시험법」제1법에서 제2법으로 변경하였음에도 불구하고 이를 변경요청하지 않은 사실이 있음",
+     "text_ko": "「기준서 미준수」 ○ 의약품 제조업자는 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제9호가목 [별표1] 의약품 제조 및 품질관리기준을 준수하여, 자사 기준서 ‘변경관리 규정(문서번호: HS-G-04D01)’에 따라 방법 및 절차의 변경 시 근거 및 필요한 정보를 포함한 변경요청서를 작성하고 변경을 요청하여야 한다. 동 업체는 ‘한신감치원액(갈근탕), 한신평장환, 한신안티캄캡슐(은교산)’의 기준 및 시험방법에서 함량시험(감초 중 글리시리진산의 정량) 방법을 「대한민국약전 외 한약(생약)규격 생약시험법」 제1법에서 제2법으로 변경하였음에도 이를 변경요청하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-66359655cce3cf456eda36f7",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표1] 가목",
+      "[별표8] Ⅱ"
+     ],
+     "text": "<기준서 미준수> ○ 의약품 제조업자는「약사법」제38조제1항 및「의약품안전규칙」제48조제9호가목 [별표1] 의약품 제조 및 품질관리기준을 준수하여, - 자사 기준서 “변경관리 규정(문서번호: HS-G-04D01)”에 따라 방법 및 절차에 대한 변경은 근거 및 필요한 정보를 포함하여 변경요청서를 작성하고, 변경을 요청하여야 하나, ② 또한, ‘한신궁하탕연조엑스(단미엑스혼합제), 한신오적산연조엑스(단미엑스혼합제)’의 기준 및 시험방법 중 함량시험(감초연조엑스 중 글리시리진산) 방법을「대한민국약전 외 한약(생약)규격 생약시험법」제1법에서 제2법으로 변경하였음에도 불구하고 이를 변경 요청하지 않았음 ※ 상기 제품은 기준 및 시험방법을 “대한민국약전 외 한약(생약)규격 생약시험법 중 감초의 함량시험법에 따라 시험한다“로 허가받은 제품임",
+     "text_ko": "「기준서 미준수」 ○ 의약품 제조업자는 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제9호가목 [별표1] 의약품 제조 및 품질관리기준을 준수하여, 자사 기준서 ‘변경관리 규정(문서번호: HS-G-04D01)’에 따라 방법 및 절차의 변경 시 근거 및 필요한 정보를 포함한 변경요청서를 작성하고 변경을 요청하여야 한다. ‘한신궁하탕연조엑스(단미엑스혼합제), 한신오적산연조엑스(단미엑스혼합제)’의 기준 및 시험방법 중 함량시험(감초연조엑스 중 글리시리진산) 방법을 「대한민국약전 외 한약(생약)규격 생약시험법」 제1법에서 제2법으로 변경하였음에도 이를 변경요청하지 않았다. ※ 상기 제품은 기준 및 시험방법을 ‘대한민국약전 외 한약(생약)규격 생약시험법 중 감초의 함량시험법에 따라 시험한다’로 허가받은 제품이다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-1e5c3d5373451efdcb2f030b",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표1] 가목",
+      "[별표8] Ⅱ"
+     ],
+     "text": "<변경 미신고> ○「약사법」제31조제9항 및「의약품안전규칙」제8조제1항에 따라, 의약품 제조업자가 그 신고한 사항을 변경하려는 경우, 변경신고를 하여야 하나, - 동 업체는 ‘메시마엑스산(상황)‘의 허가받은 기준 및 시험방법 중 함량시험(상황균사체엑스)의 조작조건을 변경하였음에도 불구하고, 이를 변경신고하지 않은 사실이 있음",
+     "text_ko": "「변경 미신고」 ○ 「약사법」 제31조제9항 및 「의약품안전규칙」 제8조제1항에 따라 의약품 제조업자가 신고한 사항을 변경하려는 경우 변경신고를 하여야 하나, 동 업체는 ‘메시마엑스산(상황)’의 허가받은 기준 및 시험방법 중 함량시험(상황균사체엑스)의 조작조건을 변경하였음에도 이를 변경신고하지 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002361",
+   "raw_signal_id": "rawsig-839266e930c12abcc5003939",
+   "finding_id": "finding-da54dafac4be48d41c801b46",
+   "published_date": "2026-04-17",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "e8de05348cbe4bc481920a43907392d0",
+   "finding_text_ko_md5": "e868709ad2d752505eabfd81ac7c0969",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-c8f2fefb6720b7eb44335af9",
+     "category_code": "labeling_packaging",
+     "mfds_refs": [
+      "[별표 6의2] 의약품등",
+      "[별표 8] Ⅰ",
+      "[별표 2] 과징금"
+     ],
+     "text": "- 상기 업체는 수입 의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’(제조번호: 3697, 제조일자: 2024. 8. 8., 사용기한: 2024. 10. 17.)을 수입·판매함에 있어, 제품의 포장에 아래와 같이 제품명 및 사용기한을 허가받은 사항과 다르게 기재하여 판매한 사실이 있음",
+     "text_ko": "상기 업체는 수입 의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’(제조번호: 3697, 제조일자: 2024. 8. 8., 사용기한: 2024. 10. 17.)을 수입·판매하면서 제품의 포장에 제품명 및 사용기한을 허가받은 사항과 다르게 기재하여 판매하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-eb08f9b79a27fdec483d92ed",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 6의2] 의약품등",
+      "[별표 8] Ⅰ",
+      "[별표 2] 과징금"
+     ],
+     "text": "- 수입 의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’의 2022년 1월부터 점검일(2025. 10. 27.)까지 발생한 일부 반품 건에 대하여 ‘적절한 조건에서 보관되었다는 것이 확인된 것’, ‘직접용기가 파손되지 않은 것’, ‘시험·검사 결과 품질기준에 맞다는 것이 확인된 것’을 확인하지 않고 재입고 후 재판매하는 등 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않은 사실이 있음",
+     "text_ko": "수입 의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’에 대하여 2022년 1월부터 점검일(2025. 10. 27.)까지 발생한 일부 반품 건에 대해 ‘적절한 조건에서 보관되었다는 것이 확인된 것’, ‘직접용기가 파손되지 않은 것’, ‘시험·검사 결과 품질기준에 맞다는 것이 확인된 것’을 확인하지 않고 재입고한 후 재판매하는 등 의약품등의 입고부터 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하지 않았다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-ec667ddc6a4cbd01edf58147",
+     "category_code": "stability_storage",
+     "mfds_refs": [
+      "[별표 6의2] 의약품등",
+      "[별표 8] Ⅰ",
+      "[별표 2] 과징금"
+     ],
+     "text": "- 수입의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’의 일부 수입 건(제조번호 3640, 수입일자 2024. 10. 21. 등)에 대한 보관검체를 보관하지 않아 ‘의약품등 수입관리 기준’을 준수하지 않은 사실이 있음",
+     "text_ko": "수입 의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’의 일부 수입 건(제조번호 3640, 수입일자 2024. 10. 21. 등)에 대한 보관검체를 보관하지 않아 ‘의약품등 수입관리 기준’을 준수하지 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2025000445",
+   "raw_signal_id": "rawsig-8a067c1c54a0a132c5c0f399",
+   "finding_id": "finding-dac1870337ee942880de031b",
+   "published_date": "2024-12-30",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "2e8f56b68fe91c04aa0e66a057716c55",
+   "finding_text_ko_md5": "e3bae6d0f26dae57909152403296cfe6",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-51cdce9333bbaf2aa9f09665",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○「약사법」제76조(허가취소와 업무정지)제1항제3호에 따라 의약품등의 제조업자에게는 식품의약품안전처장이 그 허가·승인·등록의 취소 또는 영업소 폐쇄, 품목제조 금지나 품목수입 금지를 명할 수 있으며 약사법 또는 약사법에 따른 명령을 위반해선 아니되나, - 동 업체는 “1.멸균탑알콜스왑(에탄올), 2.멸균탑알콜스왑에이(에탄올)<제81호>”의 제조업무정지 기간(2023.10.4.~2024.1.3.) 중 제조번호(23093502, 23093202, 23093402, 23093611)에 대해 2023.10.6.부터 2023.10.11.까지 완제품 시험 및 출하 승인을 실시하여 업무정지기간 내 정지된 업무를 수행한 사실이 있음 * 이전 제조업무정지처분일: 2023. 9. 14. [처분기간: 2023. 10. 4. ~ 2024. 1. 3.]",
+     "text_ko": "「약사법」제76조(허가취소와 업무정지)제1항제3호에 따라 식품의약품안전처장은 의약품등 제조업자에게 그 허가·승인·등록의 취소 또는 영업소 폐쇄, 품목제조 금지나 품목수입 금지를 명할 수 있으며, 제조업자는 약사법 또는 약사법에 따른 명령을 위반해서는 아니 되나, 동 업체는 “1.멸균탑알콜스왑(에탄올), 2.멸균탑알콜스왑에이(에탄올)<제81호>”의 제조업무정지 기간(2023.10.4.~2024.1.3.) 중 제조번호(23093502, 23093202, 23093402, 23093611)에 대해 2023.10.6.부터 2023.10.11.까지 완제품 시험 및 출하 승인을 실시하여 업무정지기간 내 정지된 업무를 수행한 사실이 있다(이전 제조업무정지처분일: 2023. 9. 14. [처분기간: 2023. 10. 4. ~ 2024. 1. 3.])."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-278a76c6de8c33ab6b2a3d19",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○「약사법」제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」제43조제1항제5호 및 제48조에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고, 제조단위별로 제조관리기록서와 품질관리기록서를 갖추어야 하며, 이를 제조일로부터 3년 이상 보존해야 하고 의약품 등의 품질검사를 철저히 하고 합격한 제품만을 출고하여야 하나, - 동 업체는 '멸균탑알콜스왑에이(에탄올)(제조번호: 22103602, 사용기한:2025.10.5.)'의 제조관리기록서 및 품질관리기록서를 점검 당일까지 일체 작성하여 보존하지 아니한 사실이 있음(위반행위 적발일: 2024. 3. 8.)",
+     "text_ko": "「약사법」제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」제43조제1항제5호 및 제48조에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고, 제조단위별로 제조관리기록서와 품질관리기록서를 갖추어 제조일로부터 3년 이상 보존해야 하며, 의약품 등의 품질검사를 철저히 하여 합격한 제품만을 출고하여야 하나, 동 업체는 '멸균탑알콜스왑에이(에탄올)(제조번호: 22103602, 사용기한:2025.10.5.)'의 제조관리기록서 및 품질관리기록서를 점검 당일까지 일체 작성하여 보존하지 아니한 사실이 있다(위반행위 적발일: 2024. 3. 8.)."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-7923738885346b9e36a25cb2",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○「의약품 등의 제조업 및 수입자의 시설기준령」제3조제1항제4호 및 「의약품 등의 제조업 및 수입자의 시설기준령 시행규칙」제8조제2항에 따라 의약외품 제조소에는 제조 및 품질관리에 필요한 시설 및 기구를 갖추어야 하나, - 동 업체는 ‘멸균탑알콜스왑에이(에탄올)’ 1개 품목에 대하여 허가받은 기준 및 시험방법에 따른 확인시험에 필요한 시설 기구(IR 기기)를 2024년 2월 갖추었음에도 불구하고, 2023년 6월부터 확인시험에 필요한 시설 기구(IR 기기)를 갖추지 아니하고 확인시험한 것처럼 품질관리기록서에 시험 결과를 작성한 사실이 있음",
+     "text_ko": "「의약품 등의 제조업 및 수입자의 시설기준령」제3조제1항제4호 및 「의약품 등의 제조업 및 수입자의 시설기준령 시행규칙」제8조제2항에 따라 의약외품 제조소에는 제조 및 품질관리에 필요한 시설 및 기구를 갖추어야 하나, 동 업체는 ‘멸균탑알콜스왑에이(에탄올)’ 1개 품목에 대하여 허가받은 기준 및 시험방법에 따른 확인시험에 필요한 시설 기구(IR 기기)를 2024년 2월 갖추었음에도 불구하고, 2023년 6월부터 확인시험에 필요한 시설 기구(IR 기기)를 갖추지 아니하고 확인시험한 것처럼 품질관리기록서에 시험 결과를 작성한 사실이 있다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002834",
+   "raw_signal_id": "rawsig-450c6303fe8c81c4e14ad9a8",
+   "finding_id": "finding-e573ddae3dd9565cb45d5ec9",
+   "published_date": "2026-05-06",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "f29cf4f887da0483fbb8b8ddd4908625",
+   "finding_text_ko_md5": "a0ea64b36ed3e5ead281d47739985113",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-3f57412f5f3fd0fe5352c433",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1의2] 원료의약품",
+      "[별표 1] 의약품"
+     ],
+     "text": "<품질검사 미실시> ○「약사법」제38조제1항 및「의약품안전규칙」제48조제1호에 따라 의약품 제조업자는 의약품의 품질검사를 철저히 하고 합격한 제품만을 출고하여야 하나, ① 동 업체는 ‘정우궁하탕연조엑스(단미엑스혼합제) 등 9개 품목’에 사용되는 원료*의 시험항목 중 일부 시험항목(확인시험, 함량시험, 순도(중금속) 시험, 미생물한도시험)의 품질검사를 실시하지 않고 제조에 사용한 사실이 있음 * 천궁연조엑스, 반하연조엑스, 복령연조엑스, 진피연조엑스, 청피연조엑스, 지각연조엑스, 백출연조엑스, 감초연조엑스, 생각연조엑스, 마황연조엑스, 작약연조엑스, 반하연조엑스, 오미자연조엑스, 웨지연조엑스, 세신연조엑스, 감초연조엑스, 건강연조엑스 ※ 원료 시험항목: 성상, 확인, 함량, 검조감량, 순도시험(중금속, 잔류농약), 미생물한도시험",
+     "text_ko": "품질검사 미실시 — 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제1호에 따라 의약품 제조업자는 의약품의 품질검사를 철저히 하고 합격한 제품만을 출고하여야 하나, 동 업체는 ‘정우궁하탕연조엑스(단미엑스혼합제) 등 9개 품목’에 사용되는 원료의 시험항목 중 일부 시험항목(확인시험, 함량시험, 순도(중금속) 시험, 미생물한도시험)의 품질검사를 실시하지 않고 제조에 사용하였다. 해당 원료는 천궁연조엑스, 반하연조엑스, 복령연조엑스, 진피연조엑스, 청피연조엑스, 지각연조엑스, 백출연조엑스, 감초연조엑스, 생각연조엑스, 마황연조엑스, 작약연조엑스, 반하연조엑스, 오미자연조엑스, 웨지연조엑스, 세신연조엑스, 감초연조엑스, 건강연조엑스이며, 원료 시험항목은 성상, 확인, 함량, 검조감량, 순도시험(중금속, 잔류농약), 미생물한도시험이다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-bc6b2c7867aa89a7d1ef52be",
+     "category_code": "qc_lab_controls",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1의2] 원료의약품",
+      "[별표 1] 의약품"
+     ],
+     "text": "<품질검사 미실시> ○「약사법」제38조제1항 및「의약품안전규칙」제48조제1호에 따라 의약품 제조업자는 의약품의 품질검사를 철저히 하고 합격한 제품만을 출고하여야 하나, ② 또한, ‘이바내정’의 주원료 ‘의이인건조엑스’의 일부 시험항목(확인시험, 중금속시험)의 품질검사를 실시하지 않고 제조에 사용하였음 ※ 원료 시험항목: 성상, 확인시험, 중금속시험, 잔류농약시험",
+     "text_ko": "품질검사 미실시 — 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제1호에 따라 의약품 제조업자는 의약품의 품질검사를 철저히 하고 합격한 제품만을 출고하여야 하나, 동 업체는 ‘이바내정’의 주원료 ‘의이인건조엑스’의 일부 시험항목(확인시험, 중금속시험)의 품질검사를 실시하지 않고 제조에 사용하였다. 해당 원료 시험항목은 성상, 확인시험, 중금속시험, 잔류농약시험이다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-30959a64e9bc4d57fb6d2ba2",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1의2] 원료의약품",
+      "[별표 1] 의약품"
+     ],
+     "text": "<제조기록서 거짓작성> ○「약사법」제38조제1항 및「의약품안전규칙」제48조제9호나목에 따라, 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여 제조번호별 제조지시 및 기록서를 작성하여야 하나, ① 동 업체는 ‘보생원액(생맥산)’(제조번호(제조일자): 601(26.2.23.) 및 602(26.2.24.))의 제조기록서에서 일부 공정(세척, 추출 및 농축 공정)에 대한 작업일자 및 시간을 주원료인 ‘연조엑스(농축물)’ 칭량기록지의 칭량 작업일시 및 시간 이전으로 작성하는 등 실제 공정 순서와 다르게 제조기록서를 거짓으로 작성한 사실이 있음 ※ 보생원액(생맥산) 공정순서: 원료칭량(주원료)-세척-추출-농축-원료칭량(부원료)-조제-멸균-충전-포장",
+     "text_ko": "제조기록서 거짓작성 — 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제9호나목에 따라 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여 제조번호별 제조지시 및 기록서를 작성하여야 하나, 동 업체는 ‘보생원액(생맥산)’(제조번호(제조일자): 601(26.2.23.) 및 602(26.2.24.))의 제조기록서에서 일부 공정(세척, 추출 및 농축 공정)의 작업일자 및 시간을 주원료인 ‘연조엑스(농축물)’ 칭량기록지의 칭량 작업일시 및 시간 이전으로 작성하는 등 실제 공정 순서와 다르게 제조기록서를 거짓으로 작성하였다. 보생원액(생맥산)의 공정순서는 원료칭량(주원료)-세척-추출-농축-원료칭량(부원료)-조제-멸균-충전-포장이다."
+    },
+    {
+     "no": 4,
+     "finding_id": "finding-2ce3048447de1119f7fb631e",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1의2] 원료의약품",
+      "[별표 1] 의약품"
+     ],
+     "text": "<기준서 미준수> ○「약사법」제38조제1항 및「의약품안전규칙」제48조제9호가목에 따라, 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여 자사 기준서 ‘공정검사 규정(문서번호: JW-P-05)’에 따라 공정검사를 실시하고 제조기록서에 공정검사 결과를 작성하고 관련 데이터를 첨부하여야 하나, ① 동 업체는 ‘정우궁하탕연조엑스(단미엑스혼합제) 등 5개 품목’의 제조에 사용된 원료*의 제조기록서에 공정검사인 성상, 수분시험 결과를 작성하지 않고 관련 데이터 또한 첨부하지 않은 사실이 있음 * 천궁역조엑스, 진피연조엑스, 청피연조엑스, 마황연조엑스, 세신연조엑스",
+     "text_ko": "기준서 미준수 — 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제9호가목에 따라 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여 자사 기준서 ‘공정검사 규정(문서번호: JW-P-05)’에 따라 공정검사를 실시하고 제조기록서에 공정검사 결과를 작성하며 관련 데이터를 첨부하여야 하나, 동 업체는 ‘정우궁하탕연조엑스(단미엑스혼합제) 등 5개 품목’의 제조에 사용된 원료(천궁역조엑스, 진피연조엑스, 청피연조엑스, 마황연조엑스, 세신연조엑스)의 제조기록서에 공정검사인 성상 및 수분시험 결과를 작성하지 않았고 관련 데이터도 첨부하지 않았다."
+    },
+    {
+     "no": 5,
+     "finding_id": "finding-7a500196247141346bad8690",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8] Ⅰ",
+      "[별표8] Ⅱ",
+      "[별표 1의2] 원료의약품",
+      "[별표 1] 의약품"
+     ],
+     "text": "<기준서 미준수> ○「약사법」제38조제1항 및「의약품안전규칙」제48조제9호가목에 따라, 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여 자사 기준서 ‘공정검사 규정(문서번호: JW-P-05)’에 따라 공정검사를 실시하고 제조기록서에 공정검사 결과를 작성하고 관련 데이터를 첨부하여야 하나, ② 또한, 자사 기준서 ‘문서 관리규정(문서번호: JW-1-07)’에 따라, 기록서를 각 작업 또는 점검을 실시하는 동시에 작성하여야 하나, - 동 업체는 ‘정우궁하탕연조엑스(단미엑스혼합제) 등 7개 품목’에 사용한 원료*의 제조기록서에 공정(추출, 농축 공정) 작업 내용, 작업시간, 작업자 및 확인자의 서명을 작업과 동시에 작성하지 않은 사실이 있으며, * 천궁연조엑스, 백출연조엑스, 감초연조엑스, 생강연조엑스, 작약연조엑스, 오미자연조엑스, 감초연조엑스 - ‘생장환과",
+     "text_ko": "기준서 미준수 — 「약사법」 제38조제1항 및 「의약품안전규칙」 제48조제9호가목에 따라 의약품 제조업자는 의약품 제조 및 품질관리기준을 준수하여 자사 기준서 ‘공정검사 규정(문서번호: JW-P-05)’에 따라 공정검사를 실시하고 제조기록서에 공정검사 결과를 작성하며 관련 데이터를 첨부하여야 하나, 자사 기준서 ‘문서 관리규정(문서번호: JW-1-07)’에 따라 기록서는 각 작업 또는 점검을 실시하는 동시에 작성하여야 하나, 동 업체는 ‘정우궁하탕연조엑스(단미엑스혼합제) 등 7개 품목’에 사용한 원료(천궁연조엑스, 백출연조엑스, 감초연조엑스, 생강연조엑스, 작약연조엑스, 오미자연조엑스, 감초연조엑스)의 제조기록서에 공정(추출, 농축 공정) 작업 내용, 작업시간, 작업자 및 확인자의 서명을 작업과 동시에 작성하지 않았으며, ‘생장환과…"
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026002576",
+   "raw_signal_id": "rawsig-e87d10c080b91397dc872ecf",
+   "finding_id": "finding-e8fc09bc2045a550c6c24ab3",
+   "published_date": "2026-04-01",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "830a9a5cdff075a131a03a0d8516dcfd",
+   "finding_text_ko_md5": "0ec439fe1fc70f861aa63654e5c47cfa",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-a40bbdaaf0eb5ebfd82bb66d",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제31조제9항 및 「의약품 등의 안전에 관한 규칙」제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우, 변경허가를 받거나 변경신고를 하여야 하나, - 상기 업체는 2023. 5. 22.경부터 2025. 2. 5.경까지 의약품(한약재) ‘건향녹용’을 제조·판매함에 있어, 허가받은 제조소가 아닌 무허가 장소(서울특별시 동대문구 약령서길 78(제기동))에서 제조한 녹용절편을 총 14회에 걸쳐 구입한 후, 자사 제조소에서 제조한 것처럼 자사 규격으로 재포장하여 판매한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제31조제9항 및 「의약품 등의 안전에 관한 규칙」 제8조제1항에 따라 허가받거나 신고한 사항을 변경하려는 경우 변경허가를 받거나 변경신고를 하여야 하나, 상기 업체는 2023. 5. 22.경부터 2025. 2. 5.경까지 의약품(한약재) ‘건향녹용’을 제조·판매하면서 허가받은 제조소가 아닌 무허가 장소(서울특별시 동대문구 약령서길 78(제기동))에서 제조한 녹용절편을 총 14회에 걸쳐 구입한 후 자사 제조소에서 제조한 것처럼 자사 규격으로 재포장하여 판매하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-4026e2a87bb03fc85088d730",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의"
+     ],
+     "text": "○ 의약품등의 제조업자는 「약사법」제38조제1항 및 「의약품 등의 안전에 관한 규칙」제48조제9호에 따라 제조 및 품질관리를 위한 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 함에도 불구하고, - 상기 업체는 2023. 5. 22.경부터 2025. 2. 5.경까지 의약품(한약재) ‘건향녹용’을 상기 내용과 같이 제조함에 있어, 한약재의 제조관리와 품질관리를 위한 제조기록서를 작성하지 않았으며, 품질검사도 실시하지 않고 이를 판매한 사실이 있음",
+     "text_ko": "의약품등의 제조업자는 「약사법」 제38조제1항 및 「의약품 등의 안전에 관한 규칙」 제48조제9호에 따라 제조 및 품질관리를 위한 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 함에도, 상기 업체는 2023. 5. 22.경부터 2025. 2. 5.경까지 의약품(한약재) ‘건향녹용’을 제조하면서 한약재의 제조관리와 품질관리를 위한 제조기록서를 작성하지 않았고 품질검사도 실시하지 않은 채 이를 판매하였다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026000995",
+   "raw_signal_id": "rawsig-b5984c42600f9ecd95758b82",
+   "finding_id": "finding-f0ec96e7ee009ed40702fdb9",
+   "published_date": "2026-01-28",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "ff1790e887d4c47a4de9f544fccc2b51",
+   "finding_text_ko_md5": "ae86dd6ef453f60c40a4880347ab5ffb",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-4444b1d0e834a8d4a1c1f0b3",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8] \"행정처분의"
+     ],
+     "text": "○ 의약외품 제조업자는「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 하며, 이를 제조일로부터 3년이상 보존해야 하고 품질검사에 합격한 제품만을 출고하여야 하나, - 동 업체는 의약외품인 ‘에스알티오롤반창고(허가번호: 제2호)’를 제조·판매함에 있어, 제조단위별 제조관리기록서를 작성하지 아니하고, 제조에 투입된 원료(실리콘겔이 도포된 폴리우레탄필름)에 대한 품목허가증 상의 규격(별규: 성상, 중량, 형상, 인장강도, 점착력)에 따른 원료시험을 실시하지 아니한 사실이 있음",
+     "text_ko": "「약사법」제37조제1항·제38조제1항 및「의약품 등의 안전에 관한 규칙」제43조제1항제5호·제48조제1호에 따라 의약외품 제조업자는 원료·자재 입고부터 완제품 출고까지 필요한 시험검사를 철저히 하고 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 제조일로부터 3년 이상 보존해야 하며 품질검사에 합격한 제품만 출고해야 한다. 해당 업체는 의약외품 '에스알티오롤반창고'(허가번호: 제2호)를 제조·판매하면서 제조단위별 제조관리기록서를 작성하지 않았고, 제조에 투입된 원료(실리콘겔이 도포된 폴리우레탄필름)에 대해 품목허가증상 규격(별규: 성상, 중량, 형상, 인장강도, 점착력)에 따른 원료시험을 실시하지 않았다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-9387f7295e6a7758edd03c3a",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표8] \"행정처분의"
+     ],
+     "text": "○ 의약외품 제조업자는「약사법」 제37조제1항, 제38조제1항 및 「의약품 등의 안전에 관한 규칙」제43조제1항제5호, 제48조제1호에 따라 원료 및 자재의 입고부터 완제품의 출고에 이르기까지 필요한 시험검사 또는 검정을 철저히 하고 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 갖추어야 하며, 이를 제조일로부터 3년이상 보존해야 하고 품질검사에 합격한 제품만을 출고하여야 하나, - 동 업체는 의약외품인 ‘하미포스트오피반창고(허가번호: 제3호)’를 제조·판매함에 있어, 제조단위별 제조관리기록서를 작성하지 아니하고, 제조에 투입된 원료(실리콘겔이도포된 폴리우레탄필름, 부직포, 폴리에틸렌필름)에 대한 품목허가증 상의 규격(KQC 등)에 따른 원료시험을 실시하지 아니한 사실이 있음",
+     "text_ko": "「약사법」제37조제1항·제38조제1항 및「의약품 등의 안전에 관한 규칙」제43조제1항제5호·제48조제1호에 따라 의약외품 제조업자는 원료·자재 입고부터 완제품 출고까지 필요한 시험검사를 철저히 하고 제조단위별 제조관리기록서와 품질관리기록서를 작성하여 제조일로부터 3년 이상 보존해야 하며 품질검사에 합격한 제품만 출고해야 한다. 의약외품 '하미포스트오피반창고'(허가번호: 제3호)를 제조·판매하면서도 제조단위별 제조관리기록서를 작성하지 않았고, 제조에 투입된 원료(실리콘겔이도포된 폴리우레탄필름, 부직포, 폴리에틸렌필름)에 대해 품목허가증상 규격(KQC 등)에 따른 원료시험을 실시하지 않았다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-0a9ea79f7144f84547df7d9b",
+     "category_code": "regulatory_reporting",
+     "mfds_refs": [
+      "[별표8] \"행정처분의"
+     ],
+     "text": "○ 의약외품 제조업자는「약사법」제31조제9항 및「의약품 등의 안전에 관한 규칙」제8조제1항에 따라 의약외품에 대해 허가받은 사항 또는 신고한 사항 중 총리령으로 정하는 사항을 변경하려는 때에는 총리령으로 정하는 바에 따라 변경허가를 받거나 변경신고를 하여야 하나, - 동 업체는 의약외품인 ‘에스알티오롤반창고(허가번호: 제2호)’, ‘하미포스트오피반창고(허가번호: 제3호)’에 대해 품목허가증 상의 제조방법을 변경하여 제조·판매하였음에도 이에 대한 변경허가를 득하지 아니한 사실이 있음",
+     "text_ko": "「약사법」제31조제9항 및「의약품 등의 안전에 관한 규칙」제8조제1항에 따라 의약외품의 허가·신고 사항 중 총리령으로 정하는 사항을 변경할 때는 변경허가를 받거나 변경신고를 해야 하나, 해당 업체는 '에스알티오롤반창고'(허가번호: 제2호), '하미포스트오피반창고'(허가번호: 제3호)의 품목허가증상 제조방법을 변경하여 제조·판매하면서도 변경허가를 받지 않았다."
+    }
+   ],
+   "rest": []
+  },
+  {
+   "document_id": "admin-2026003134",
+   "raw_signal_id": "rawsig-a18c7fc93c585cff5020e6b3",
+   "finding_id": "finding-f2c266e01938f9038af91752",
+   "published_date": "2026-05-11",
+   "unit": "처분 글의 위반 하나 = 한 행",
+   "finding_text_md5": "55d742a82d25850c3ec60c4716a4987a",
+   "finding_text_ko_md5": "22547d389570709e451da80c80fca186",
+   "pieces": [
+    {
+     "no": 1,
+     "finding_id": "finding-778900b7ff1d79a991c3eec3",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의",
+      "[별표 2] ‘과징금"
+     ],
+     "text": "○ 의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고, 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 미준수한 사실이 있음 - 자사기준서 ｢GMP 문서관리규정(문서번호 대한 GMP-105-23)｣에 따라 모든 기록 문서는 작업과 동시에 작성되어야 하며, 지울 수 없는 잉크로 작성하고 수정이 필요한 경우에는 수정에 대한 타당성을 해당 팀장에게 보고하여 수정 여부 결정 후 수정 절차에 따라 수정하도록 규정하고 있음에도 불구하고, ‘멀티플렉스페리주’(제조번호 A34EKE1, 제조일자 2025.4.9.)에 대한 제조지시기록서를 작성함에 있어 ‘충전공정 시 과잉충전 및 손실량, 포장공정 시 불량 수량’을 작업과 동시에 작성하지 않고 추후 기록한 사실이 있음",
+     "text_ko": "의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 준수하지 않았다. 자사기준서 「GMP 문서관리규정(문서번호 대한 GMP-105-23)」에 따라 모든 기록 문서는 작업과 동시에 작성하고 지울 수 없는 잉크로 작성하며 수정이 필요한 경우 수정의 타당성을 해당 팀장에게 보고하여 수정 여부를 결정한 후 수정 절차에 따라 수정하도록 규정하고 있음에도, ‘멀티플렉스페리주’(제조번호 A34EKE1, 제조일자 2025.4.9.)의 제조지시기록서를 작성하면서 충전공정 시 과잉충전 및 손실량, 포장공정 시 불량 수량을 작업과 동시에 작성하지 않고 추후에 기록하였다."
+    },
+    {
+     "no": 2,
+     "finding_id": "finding-004455b41a02150117ac2df0",
+     "category_code": "documentation_records",
+     "mfds_refs": [
+      "[별표 8] 행정처분의",
+      "[별표 2] ‘과징금"
+     ],
+     "text": "○ 의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고, 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 미준수한 사실이 있음 - 자사기준서 ｢대한관류용멸균생리식염수 제품표준서(문서번호 SM-249, 2026.02.06.승인)｣ 14.제조지시서(첨부5. 제조기록서)에 따라 작업 전 준비사항으로 작업자는 작업을 실시하기 전에 이전 작업의 자재 및 검체가 남아 있지 아니한지를 확인하고, 작업을 실시하여야 함에도 불구하고, ‘대한관류용멸균생리식염수’(제조번호 08Z8P61, 사용기한 2026.08.07)의 포장공정을 진행함에 있어 자사 품목 ‘대한관류용멸균증류수’의 혼입을 발생시킨 사실이 있음",
+     "text_ko": "의약품 제조업자는 의약품을 제조하면서 제조관리기준서, 제품표준서 등에 따라 정확히 제조하여야 하고 작성된 기준서 및 지시서를 준수하여야 하나, 다음과 같이 기준서를 준수하지 않았다. 자사기준서 「대한관류용멸균생리식염수 제품표준서(문서번호 SM-249, 2026.02.06. 승인)」 14. 제조지시서(첨부5. 제조기록서)에 따라 작업자는 작업 전 준비사항으로 이전 작업의 자재 및 검체가 남아 있지 않은지 확인한 후 작업을 실시하여야 함에도, ‘대한관류용멸균생리식염수’(제조번호 08Z8P61, 사용기한 2026.08.07.)의 포장공정을 진행하면서 자사 품목 ‘대한관류용멸균증류수’의 혼입을 발생시켰다."
+    },
+    {
+     "no": 3,
+     "finding_id": "finding-4f979c79047f54de655ac6fb",
+     "category_code": "complaint_recall",
+     "mfds_refs": [
+      "[별표 8] 행정처분의",
+      "[별표 2] ‘과징금"
+     ],
+     "text": "○ ‘의약품의 품목허가를 받은 자’ 등 회수의무자는 의약품등이 ‘회수대상의약품등’으로 의심이 되는 경우 즉시 판매중지 등의 필요한 조치를 하여야 함에도 불구하고, 다음과 같이 필요한 조치를 취하지 않은 사실이 있음 - ‘대한관류용멸균증류수’로 추정되는 제품 3개가 ‘대한관류용멸균생리식염수’(제조번호 08Z8P61)의 표시기재로 라벨 포장된 채로 출하되었음을 불만처리보고서(문서번호 2023-256, 2023.10.05. 승인)를 통해 확인하여 ‘대한관류용멸균생리식염수’(제조번호 08Z8P61, 사용기한 2026.08.07.)가 ‘회수대상의약품등’으로 의심되었으나 즉시 판매중지 등의 필요한 조치를 진행하지 않았음",
+     "text_ko": "‘의약품의 품목허가를 받은 자’ 등 회수의무자는 의약품등이 ‘회수대상의약품등’으로 의심되는 경우 즉시 판매중지 등 필요한 조치를 하여야 함에도, ‘대한관류용멸균증류수’로 추정되는 제품 3개가 ‘대한관류용멸균생리식염수’(제조번호 08Z8P61)의 표시기재로 라벨 포장된 채 출하되었음을 불만처리보고서(문서번호 2023-256, 2023.10.05. 승인)를 통해 확인하여 해당 제품이 ‘회수대상의약품등’으로 의심되었음에도 즉시 판매중지 등 필요한 조치를 진행하지 않았다."
+    }
+   ],
+   "rest": []
+  }
+ ]
+}

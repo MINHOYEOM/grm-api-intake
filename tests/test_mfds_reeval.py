@@ -163,7 +163,7 @@ class Signals(unittest.TestCase):
         st = rv.item_deadline_state(sig, seq, {"track": "in_vitro"}, "2026-12-28")
         self.assertEqual((st["state"], st["due"]), ("overdue", None))
         self.assertEqual([s["due"] for s in st["stages"]], ["2026-06-30"])
-        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro", "submitted": "yes"}, "2026-12-28")
+        st = rv.item_deadline_state(sig, seq, {"track": "in_vitro", "submitted_in_vitro": "yes"}, "2026-12-28")
         self.assertEqual((st["state"], st["due"]), ("submitted", None))
 
     def test_answered_bioequivalence_uses_its_own_next_stage(self):
@@ -181,32 +181,64 @@ class Signals(unittest.TestCase):
 
     def test_plan_route_never_counts_down_or_goes_overdue_without_a_date(self):
         sig = self._sig526()
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {}, "2026-12-28")["state"], "choose_track")
-        st = rv.item_deadline_state(sig, "201000001", {"track": "plan"}, "2026-12-28")
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"target": "yes"}, "2026-12-28")["state"], "choose_track")
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan"}, "2026-12-28")
         self.assertEqual((st["state"], st["due"]), ("open", "2027-02-01"))      # 계획서 제출 기한
-        st = rv.item_deadline_state(sig, "201000001", {"track": "plan"}, "2027-03-01")
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan"}, "2027-03-01")
         self.assertEqual((st["state"], st["due"]), ("waiting_notice", None))    # 결과 기한은 통보 때 — '지남' 아님
         res = [x for x in st["stages"] if x["due"] is None][0]
         self.assertEqual(res["due_text"], "제출기한은 계획서 검토 결과 통보 때 정해짐")
 
     def test_member_added_date_fills_only_the_undated_stage(self):
         sig = self._sig526()
-        st = rv.item_deadline_state(sig, "201000001", {"track": "plan", "due": "2027-09-30"}, "2027-03-01")
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan", "due_result": "2027-09-30"}, "2027-03-01")
         self.assertEqual((st["state"], st["due"]), ("open", "2027-09-30"))
-        st = rv.item_deadline_state(sig, "201000001", {"track": "plan", "due": "2027-09-30"}, "2027-10-01")
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan", "due_result": "2027-09-30"}, "2027-10-01")
         self.assertEqual(st["state"], "overdue")
         # 공고에 적힌 날짜는 덮지 않는다
-        st = rv.item_deadline_state(sig, "201000001", {"track": "data", "due": "2027-09-30"}, "2027-03-01")
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "data", "due_result": "2027-09-30"}, "2027-03-01")
         self.assertEqual((st["state"], st["due"]), ("overdue", None))
         # 날짜 모양이 아니면 쓰지 않는다
-        st = rv.item_deadline_state(sig, "201000001", {"track": "plan", "due": "9월 말"}, "2027-03-01")
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "plan", "due_result": "9월 말"}, "2027-03-01")
         self.assertEqual(st["state"], "waiting_notice")
+
+    def test_submitted_is_per_stage(self):
+        # 527 생동: 계획서를 내도 결과보고서 기한은 남는다
+        it = BY_ID["2026-527"]["items"][0]
+        seq = it["item_seq"]
+        sig = rv.signals_for(DOC, [_permit(seq, it["item_name"], it["entp_name"])])[0]
+        self.assertEqual({x["key"] for x in sig["stages"]}, {"application", "done_report", "in_vitro", "bioequivalence"})
+        ans = {"track": "bioequivalence", "submitted_application": "yes"}
+        st = rv.item_deadline_state(sig, seq, ans, "2027-03-30")
+        self.assertEqual((st["state"], st["due"]), ("open", "2027-12-31"))
+        st = rv.item_deadline_state(sig, seq, dict(ans, submitted_bioequivalence="yes"), "2027-03-30")
+        self.assertEqual((st["state"], st["due"]), ("submitted", None))
+        # 계획서만 내지 않은 채 4월이 되면 지난 단계가 남아 있어도 다음 기한(결과보고서)이 보인다
+        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence"}, "2027-04-01")
+        self.assertEqual((st["state"], st["due"]), ("open", "2027-12-31"))
+        # 옛 이름(품목 하나로 끝내는 'submitted')은 쓰지 않는다
+        st = rv.item_deadline_state(sig, seq, {"track": "bioequivalence", "submitted": "yes"}, "2027-03-30")
+        self.assertEqual(st["state"], "open")
+        for x in sig["stages"]:
+            self.assertRegex("submitted_" + x["key"], r"^[a-z][a-z0-9_]{0,39}$")   # 221 question 규칙
+
+    def test_target_answer_comes_first(self):
+        sig = self._sig526()
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2026-12-28"),
+                         {"state": "confirm_target", "due": None, "stages": []})
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"target": "no", "track": "data"}, "2026-12-28"),
+                         {"state": "not_target", "due": None, "stages": []})
+
+    def test_unknown_track_is_not_overdue(self):
+        seq, sig = self._sig164()
+        st = rv.item_deadline_state(sig, seq, {"track": "renamed_track"}, "2026-12-28")
+        self.assertEqual((st["state"], st["due"]), ("choose_track", None))
 
     def test_data_route_has_one_dated_stage(self):
         sig = self._sig526()
-        st = rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2026-12-28")
+        st = rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "data"}, "2026-12-28")
         self.assertEqual((st["state"], st["due"]), ("open", "2027-02-01"))
-        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"track": "data"}, "2027-02-02")["state"], "overdue")
+        self.assertEqual(rv.item_deadline_state(sig, "201000001", {"target": "yes", "track": "data"}, "2027-02-02")["state"], "overdue")
 
     def test_same_question_shape_for_all_five(self):
         keys = set()

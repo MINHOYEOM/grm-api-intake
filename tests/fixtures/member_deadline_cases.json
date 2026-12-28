@@ -1,6 +1,8 @@
 {
  "about": "item_deadline_state(signal, item_seq, answers, today) 의 기대값. 화면 JS·메일 코드가 같은 답을 내는지 견준다. tests/test_mfds_reeval.py 가 이 파일의 시그널·기대값을 지금 자료·함수와 대조한다(모양이 바뀌면 다시 만든다).",
  "states": [
+  "confirm_target",
+  "not_target",
   "choose_track",
   "open",
   "waiting_notice",
@@ -26,24 +28,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -111,24 +117,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -196,24 +206,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -283,24 +297,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -345,7 +363,7 @@
    "item_seq": "201601358",
    "answers": {
     "track": "in_vitro",
-    "submitted": "yes"
+    "submitted_in_vitro": "yes"
    },
    "today": "2026-12-28",
    "expect": {
@@ -371,24 +389,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -458,24 +480,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -545,24 +571,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -632,24 +662,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -719,24 +753,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2026-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2026-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2026-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2026-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -781,7 +819,7 @@
    "item_seq": "201601358",
    "answers": {
     "track": "in_vitro",
-    "due": "2027-01-31"
+    "due_result": "2027-01-31"
    },
    "today": "2026-12-28",
    "expect": {
@@ -807,24 +845,28 @@
     "ref": false,
     "stages": [
      {
+      "key": "application",
       "due": "2027-03-31",
       "label": "신청서·생물학적동등성시험계획서",
       "label_en": "Application and bioequivalence study protocol",
       "track": "bioequivalence"
      },
      {
+      "key": "done_report",
       "due": "2027-03-31",
       "label": "결과보고서(시험을 이미 마친 업체)",
       "label_en": "Study report where testing is already complete",
       "track": "done"
      },
      {
+      "key": "in_vitro",
       "due": "2027-06-30",
       "label": "신청서·생체외시험 결과보고서",
       "label_en": "Application and in vitro study report",
       "track": "in_vitro"
      },
      {
+      "key": "bioequivalence",
       "due": "2027-12-31",
       "label": "생물학적동등성시험 결과보고서",
       "label_en": "Bioequivalence study report",
@@ -894,114 +936,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-02-01",
       "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
       "label_en": "Application with clinical data or in vitro study report",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-02-01",
       "label": "신청서·임상시험계획서",
       "label_en": "Application with clinical trial plan",
       "track": "plan"
      },
      {
-      "due": null,
-      "label": "임상시험 결과",
-      "label_en": "Clinical trial results",
-      "track": "plan",
-      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
-      "due_text_en": "Deadline set when the plan review result is notified"
-     }
-    ],
-    "asks": [
-     {
-      "id": "target",
-      "label": "재평가 대상 여부",
-      "label_en": "Re-evaluation target",
-      "need": "제품명과 업체명 일치, 확인 필요",
-      "need_en": "Product and company names match: please confirm",
-      "options": [
-       {
-        "v": "yes",
-        "ko": "대상",
-        "en": "Target",
-        "hit": true
-       },
-       {
-        "v": "no",
-        "ko": "대상 아님",
-        "en": "Not a target",
-        "hit": false
-       }
-      ]
-     },
-     {
-      "id": "track",
-      "label": "제출 자료",
-      "label_en": "Submission",
-      "need": "제출 자료 확인 필요",
-      "need_en": "Confirm the submission",
-      "options": [
-       {
-        "v": "data",
-        "ko": "자료 제출",
-        "en": "Data submitted",
-        "track": "data"
-       },
-       {
-        "v": "plan",
-        "ko": "계획서 제출",
-        "en": "Plan submitted",
-        "track": "plan"
-       }
-      ]
-     }
-    ],
-    "match": {
-     "check_seqs": [
-      "201000001"
-     ]
-    }
-   },
-   "item_seq": "201000001",
-   "answers": {},
-   "today": "2026-12-28",
-   "expect": {
-    "state": "choose_track",
-    "due": null
-   }
-  },
-  {
-   "name": "526 자료 제출 — 다음 단계",
-   "signal": {
-    "id": "mfds-notice:ntc0004:16395",
-    "kind_code": "reevaluation",
-    "kind": "한약(생약)제제 동등성 재평가",
-    "kind_en": "Herbal medicine equivalence re-evaluation",
-    "src": "식약처 공고 제2026-526호",
-    "src_en": "MFDS Notice 2026-526",
-    "title": "의약품(한약(생약)제제) 동등성 재평가 실시 공고",
-    "title_en": "Equivalence re-evaluation of herbal medicines",
-    "summary": "",
-    "summary_en": null,
-    "published": "2026-10-29",
-    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16395",
-    "ref": false,
-    "stages": [
-     {
-      "due": "2027-02-01",
-      "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
-      "label_en": "Application with clinical data or in vitro study report",
-      "track": "data"
-     },
-     {
-      "due": "2027-02-01",
-      "label": "신청서·임상시험계획서",
-      "label_en": "Application with clinical trial plan",
-      "track": "plan"
-     },
-     {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과",
       "label_en": "Clinical trial results",
@@ -1062,6 +1011,108 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes"
+   },
+   "today": "2026-12-28",
+   "expect": {
+    "state": "choose_track",
+    "due": null
+   }
+  },
+  {
+   "name": "526 자료 제출 — 다음 단계",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16395",
+    "kind_code": "reevaluation",
+    "kind": "한약(생약)제제 동등성 재평가",
+    "kind_en": "Herbal medicine equivalence re-evaluation",
+    "src": "식약처 공고 제2026-526호",
+    "src_en": "MFDS Notice 2026-526",
+    "title": "의약품(한약(생약)제제) 동등성 재평가 실시 공고",
+    "title_en": "Equivalence re-evaluation of herbal medicines",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-29",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16395",
+    "ref": false,
+    "stages": [
+     {
+      "key": "data",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
+      "label_en": "Application with clinical data or in vitro study report",
+      "track": "data"
+     },
+     {
+      "key": "plan",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험계획서",
+      "label_en": "Application with clinical trial plan",
+      "track": "plan"
+     },
+     {
+      "key": "plan_result",
+      "due": null,
+      "label": "임상시험 결과",
+      "label_en": "Clinical trial results",
+      "track": "plan",
+      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+      "due_text_en": "Deadline set when the plan review result is notified"
+     }
+    ],
+    "asks": [
+     {
+      "id": "target",
+      "label": "재평가 대상 여부",
+      "label_en": "Re-evaluation target",
+      "need": "제품명과 업체명 일치, 확인 필요",
+      "need_en": "Product and company names match: please confirm",
+      "options": [
+       {
+        "v": "yes",
+        "ko": "대상",
+        "en": "Target",
+        "hit": true
+       },
+       {
+        "v": "no",
+        "ko": "대상 아님",
+        "en": "Not a target",
+        "hit": false
+       }
+      ]
+     },
+     {
+      "id": "track",
+      "label": "제출 자료",
+      "label_en": "Submission",
+      "need": "제출 자료 확인 필요",
+      "need_en": "Confirm the submission",
+      "options": [
+       {
+        "v": "data",
+        "ko": "자료 제출",
+        "en": "Data submitted",
+        "track": "data"
+       },
+       {
+        "v": "plan",
+        "ko": "계획서 제출",
+        "en": "Plan submitted",
+        "track": "plan"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "check_seqs": [
+      "201000001"
+     ]
+    }
+   },
+   "item_seq": "201000001",
+   "answers": {
+    "target": "yes",
     "track": "data"
    },
    "today": "2026-12-28",
@@ -1088,18 +1139,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-02-01",
       "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
       "label_en": "Application with clinical data or in vitro study report",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-02-01",
       "label": "신청서·임상시험계획서",
       "label_en": "Application with clinical trial plan",
       "track": "plan"
      },
      {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과",
       "label_en": "Clinical trial results",
@@ -1160,6 +1214,7 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes",
     "track": "data"
    },
    "today": "2027-02-02",
@@ -1186,18 +1241,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-02-01",
       "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
       "label_en": "Application with clinical data or in vitro study report",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-02-01",
       "label": "신청서·임상시험계획서",
       "label_en": "Application with clinical trial plan",
       "track": "plan"
      },
      {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과",
       "label_en": "Clinical trial results",
@@ -1258,6 +1316,7 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes",
     "track": "plan"
    },
    "today": "2026-12-28",
@@ -1284,18 +1343,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-02-01",
       "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
       "label_en": "Application with clinical data or in vitro study report",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-02-01",
       "label": "신청서·임상시험계획서",
       "label_en": "Application with clinical trial plan",
       "track": "plan"
      },
      {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과",
       "label_en": "Clinical trial results",
@@ -1356,6 +1418,7 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes",
     "track": "plan"
    },
    "today": "2027-03-01",
@@ -1382,18 +1445,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-02-01",
       "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
       "label_en": "Application with clinical data or in vitro study report",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-02-01",
       "label": "신청서·임상시험계획서",
       "label_en": "Application with clinical trial plan",
       "track": "plan"
      },
      {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과",
       "label_en": "Clinical trial results",
@@ -1454,8 +1520,9 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes",
     "track": "plan",
-    "due": "2027-09-30"
+    "due_result": "2027-09-30"
    },
    "today": "2027-03-01",
    "expect": {
@@ -1481,18 +1548,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-02-01",
       "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
       "label_en": "Application with clinical data or in vitro study report",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-02-01",
       "label": "신청서·임상시험계획서",
       "label_en": "Application with clinical trial plan",
       "track": "plan"
      },
      {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과",
       "label_en": "Clinical trial results",
@@ -1553,8 +1623,9 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes",
     "track": "plan",
-    "due": "2027-09-30"
+    "due_result": "2027-09-30"
    },
    "today": "2027-10-01",
    "expect": {
@@ -1580,18 +1651,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-02-01",
       "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
       "label_en": "Application with clinical data or in vitro study report",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-02-01",
       "label": "신청서·임상시험계획서",
       "label_en": "Application with clinical trial plan",
       "track": "plan"
      },
      {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과",
       "label_en": "Clinical trial results",
@@ -1652,8 +1726,9 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes",
     "track": "plan",
-    "due": "9월 말"
+    "due_result": "9월 말"
    },
    "today": "2027-03-01",
    "expect": {
@@ -1662,7 +1737,7 @@
    }
   },
   {
-   "name": "491 계획서 제출 — 제출함",
+   "name": "491 계획서 제출 — 계획서만 냄: 결과 기한은 통보 때",
    "signal": {
     "id": "mfds-notice:ntc0004:16382",
     "kind_code": "reevaluation",
@@ -1679,18 +1754,21 @@
     "ref": false,
     "stages": [
      {
+      "key": "data",
       "due": "2027-01-13",
       "label": "신청서·임상시험성적 자료",
       "label_en": "Application with clinical data",
       "track": "data"
      },
      {
+      "key": "plan",
       "due": "2027-01-13",
       "label": "신청서·임상시험계획서 또는 자료제출계획서",
       "label_en": "Application with clinical trial plan or data submission plan",
       "track": "plan"
      },
      {
+      "key": "plan_result",
       "due": null,
       "label": "임상시험 결과·허가신청 자료",
       "label_en": "Clinical trial results and application data",
@@ -1751,8 +1829,592 @@
    },
    "item_seq": "201000001",
    "answers": {
+    "target": "yes",
     "track": "plan",
-    "submitted": "yes"
+    "submitted_plan": "yes"
+   },
+   "today": "2026-12-28",
+   "expect": {
+    "state": "waiting_notice",
+    "due": null
+   }
+  },
+  {
+   "name": "526 대상 확인 전 — 기한 없음",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16395",
+    "kind_code": "reevaluation",
+    "kind": "한약(생약)제제 동등성 재평가",
+    "kind_en": "Herbal medicine equivalence re-evaluation",
+    "src": "식약처 공고 제2026-526호",
+    "src_en": "MFDS Notice 2026-526",
+    "title": "의약품(한약(생약)제제) 동등성 재평가 실시 공고",
+    "title_en": "Equivalence re-evaluation of herbal medicines",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-29",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16395",
+    "ref": false,
+    "stages": [
+     {
+      "key": "data",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
+      "label_en": "Application with clinical data or in vitro study report",
+      "track": "data"
+     },
+     {
+      "key": "plan",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험계획서",
+      "label_en": "Application with clinical trial plan",
+      "track": "plan"
+     },
+     {
+      "key": "plan_result",
+      "due": null,
+      "label": "임상시험 결과",
+      "label_en": "Clinical trial results",
+      "track": "plan",
+      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+      "due_text_en": "Deadline set when the plan review result is notified"
+     }
+    ],
+    "asks": [
+     {
+      "id": "target",
+      "label": "재평가 대상 여부",
+      "label_en": "Re-evaluation target",
+      "need": "제품명과 업체명 일치, 확인 필요",
+      "need_en": "Product and company names match: please confirm",
+      "options": [
+       {
+        "v": "yes",
+        "ko": "대상",
+        "en": "Target",
+        "hit": true
+       },
+       {
+        "v": "no",
+        "ko": "대상 아님",
+        "en": "Not a target",
+        "hit": false
+       }
+      ]
+     },
+     {
+      "id": "track",
+      "label": "제출 자료",
+      "label_en": "Submission",
+      "need": "제출 자료 확인 필요",
+      "need_en": "Confirm the submission",
+      "options": [
+       {
+        "v": "data",
+        "ko": "자료 제출",
+        "en": "Data submitted",
+        "track": "data"
+       },
+       {
+        "v": "plan",
+        "ko": "계획서 제출",
+        "en": "Plan submitted",
+        "track": "plan"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "check_seqs": [
+      "201000001"
+     ]
+    }
+   },
+   "item_seq": "201000001",
+   "answers": {
+    "track": "data"
+   },
+   "today": "2026-12-28",
+   "expect": {
+    "state": "confirm_target",
+    "due": null
+   }
+  },
+  {
+   "name": "526 대상 아님 — 기한 없음",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16395",
+    "kind_code": "reevaluation",
+    "kind": "한약(생약)제제 동등성 재평가",
+    "kind_en": "Herbal medicine equivalence re-evaluation",
+    "src": "식약처 공고 제2026-526호",
+    "src_en": "MFDS Notice 2026-526",
+    "title": "의약품(한약(생약)제제) 동등성 재평가 실시 공고",
+    "title_en": "Equivalence re-evaluation of herbal medicines",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-29",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16395",
+    "ref": false,
+    "stages": [
+     {
+      "key": "data",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
+      "label_en": "Application with clinical data or in vitro study report",
+      "track": "data"
+     },
+     {
+      "key": "plan",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험계획서",
+      "label_en": "Application with clinical trial plan",
+      "track": "plan"
+     },
+     {
+      "key": "plan_result",
+      "due": null,
+      "label": "임상시험 결과",
+      "label_en": "Clinical trial results",
+      "track": "plan",
+      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+      "due_text_en": "Deadline set when the plan review result is notified"
+     }
+    ],
+    "asks": [
+     {
+      "id": "target",
+      "label": "재평가 대상 여부",
+      "label_en": "Re-evaluation target",
+      "need": "제품명과 업체명 일치, 확인 필요",
+      "need_en": "Product and company names match: please confirm",
+      "options": [
+       {
+        "v": "yes",
+        "ko": "대상",
+        "en": "Target",
+        "hit": true
+       },
+       {
+        "v": "no",
+        "ko": "대상 아님",
+        "en": "Not a target",
+        "hit": false
+       }
+      ]
+     },
+     {
+      "id": "track",
+      "label": "제출 자료",
+      "label_en": "Submission",
+      "need": "제출 자료 확인 필요",
+      "need_en": "Confirm the submission",
+      "options": [
+       {
+        "v": "data",
+        "ko": "자료 제출",
+        "en": "Data submitted",
+        "track": "data"
+       },
+       {
+        "v": "plan",
+        "ko": "계획서 제출",
+        "en": "Plan submitted",
+        "track": "plan"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "check_seqs": [
+      "201000001"
+     ]
+    }
+   },
+   "item_seq": "201000001",
+   "answers": {
+    "target": "no",
+    "track": "data"
+   },
+   "today": "2026-12-28",
+   "expect": {
+    "state": "not_target",
+    "due": null
+   }
+  },
+  {
+   "name": "164 모르는 갈래 값 — 지남이 아니라 갈래 선택",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16255",
+    "kind_code": "reevaluation",
+    "kind": "의약품동등성 재평가",
+    "kind_en": "Equivalence re-evaluation",
+    "src": "식약처 공고 제2026-164호",
+    "src_en": "MFDS Notice 2026-164",
+    "title": "2026년도 의약품동등성 재평가 변경공고",
+    "title_en": "2026 drug equivalence re-evaluation (amended notice)",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-03-30",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16255",
+    "ref": false,
+    "stages": [
+     {
+      "key": "application",
+      "due": "2026-03-31",
+      "label": "신청서·생물학적동등성시험계획서",
+      "label_en": "Application and bioequivalence study protocol",
+      "track": "bioequivalence"
+     },
+     {
+      "key": "done_report",
+      "due": "2026-03-31",
+      "label": "결과보고서(시험을 이미 마친 업체)",
+      "label_en": "Study report where testing is already complete",
+      "track": "done"
+     },
+     {
+      "key": "in_vitro",
+      "due": "2026-06-30",
+      "label": "신청서·생체외시험 결과보고서",
+      "label_en": "Application and in vitro study report",
+      "track": "in_vitro"
+     },
+     {
+      "key": "bioequivalence",
+      "due": "2026-12-31",
+      "label": "생물학적동등성시험 결과보고서",
+      "label_en": "Bioequivalence study report",
+      "track": "bioequivalence"
+     }
+    ],
+    "asks": [
+     {
+      "id": "track",
+      "label": "시험 종류",
+      "label_en": "Study type",
+      "need": "시험 종류 확인 필요",
+      "need_en": "Confirm the study type",
+      "options": [
+       {
+        "v": "bioequivalence",
+        "ko": "생물학적동등성시험",
+        "en": "Bioequivalence study",
+        "track": "bioequivalence"
+       },
+       {
+        "v": "in_vitro",
+        "ko": "생체외시험",
+        "en": "In vitro study",
+        "track": "in_vitro"
+       },
+       {
+        "v": "done",
+        "ko": "시험을 이미 마침",
+        "en": "Testing already completed",
+        "track": "done"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "seqs": [
+      "201601358"
+     ]
+    }
+   },
+   "item_seq": "201601358",
+   "answers": {
+    "track": "renamed_track"
+   },
+   "today": "2026-12-28",
+   "expect": {
+    "state": "choose_track",
+    "due": null
+   }
+  },
+  {
+   "name": "527 생동 — 계획서 냄: 결과보고서 기한은 남음",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16397",
+    "kind_code": "reevaluation",
+    "kind": "의약품동등성 재평가",
+    "kind_en": "Equivalence re-evaluation",
+    "src": "식약처 공고 제2026-527호",
+    "src_en": "MFDS Notice 2026-527",
+    "title": "2027년도 의약품동등성 재평가 실시 공고",
+    "title_en": "2027 drug equivalence re-evaluation",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-30",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397",
+    "ref": false,
+    "stages": [
+     {
+      "key": "application",
+      "due": "2027-03-31",
+      "label": "신청서·생물학적동등성시험계획서",
+      "label_en": "Application and bioequivalence study protocol",
+      "track": "bioequivalence"
+     },
+     {
+      "key": "done_report",
+      "due": "2027-03-31",
+      "label": "결과보고서(시험을 이미 마친 업체)",
+      "label_en": "Study report where testing is already complete",
+      "track": "done"
+     },
+     {
+      "key": "in_vitro",
+      "due": "2027-06-30",
+      "label": "신청서·생체외시험 결과보고서",
+      "label_en": "Application and in vitro study report",
+      "track": "in_vitro"
+     },
+     {
+      "key": "bioequivalence",
+      "due": "2027-12-31",
+      "label": "생물학적동등성시험 결과보고서",
+      "label_en": "Bioequivalence study report",
+      "track": "bioequivalence"
+     }
+    ],
+    "asks": [
+     {
+      "id": "track",
+      "label": "시험 종류",
+      "label_en": "Study type",
+      "need": "시험 종류 확인 필요",
+      "need_en": "Confirm the study type",
+      "options": [
+       {
+        "v": "bioequivalence",
+        "ko": "생물학적동등성시험",
+        "en": "Bioequivalence study",
+        "track": "bioequivalence"
+       },
+       {
+        "v": "in_vitro",
+        "ko": "생체외시험",
+        "en": "In vitro study",
+        "track": "in_vitro"
+       },
+       {
+        "v": "done",
+        "ko": "시험을 이미 마침",
+        "en": "Testing already completed",
+        "track": "done"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "seqs": [
+      "198500227"
+     ]
+    }
+   },
+   "item_seq": "198500227",
+   "answers": {
+    "track": "bioequivalence",
+    "submitted_application": "yes"
+   },
+   "today": "2027-03-30",
+   "expect": {
+    "state": "open",
+    "due": "2027-12-31"
+   }
+  },
+  {
+   "name": "527 생동 — 둘 다 냄",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16397",
+    "kind_code": "reevaluation",
+    "kind": "의약품동등성 재평가",
+    "kind_en": "Equivalence re-evaluation",
+    "src": "식약처 공고 제2026-527호",
+    "src_en": "MFDS Notice 2026-527",
+    "title": "2027년도 의약품동등성 재평가 실시 공고",
+    "title_en": "2027 drug equivalence re-evaluation",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-30",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397",
+    "ref": false,
+    "stages": [
+     {
+      "key": "application",
+      "due": "2027-03-31",
+      "label": "신청서·생물학적동등성시험계획서",
+      "label_en": "Application and bioequivalence study protocol",
+      "track": "bioequivalence"
+     },
+     {
+      "key": "done_report",
+      "due": "2027-03-31",
+      "label": "결과보고서(시험을 이미 마친 업체)",
+      "label_en": "Study report where testing is already complete",
+      "track": "done"
+     },
+     {
+      "key": "in_vitro",
+      "due": "2027-06-30",
+      "label": "신청서·생체외시험 결과보고서",
+      "label_en": "Application and in vitro study report",
+      "track": "in_vitro"
+     },
+     {
+      "key": "bioequivalence",
+      "due": "2027-12-31",
+      "label": "생물학적동등성시험 결과보고서",
+      "label_en": "Bioequivalence study report",
+      "track": "bioequivalence"
+     }
+    ],
+    "asks": [
+     {
+      "id": "track",
+      "label": "시험 종류",
+      "label_en": "Study type",
+      "need": "시험 종류 확인 필요",
+      "need_en": "Confirm the study type",
+      "options": [
+       {
+        "v": "bioequivalence",
+        "ko": "생물학적동등성시험",
+        "en": "Bioequivalence study",
+        "track": "bioequivalence"
+       },
+       {
+        "v": "in_vitro",
+        "ko": "생체외시험",
+        "en": "In vitro study",
+        "track": "in_vitro"
+       },
+       {
+        "v": "done",
+        "ko": "시험을 이미 마침",
+        "en": "Testing already completed",
+        "track": "done"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "seqs": [
+      "198500227"
+     ]
+    }
+   },
+   "item_seq": "198500227",
+   "answers": {
+    "track": "bioequivalence",
+    "submitted_application": "yes",
+    "submitted_bioequivalence": "yes"
+   },
+   "today": "2027-03-30",
+   "expect": {
+    "state": "submitted",
+    "due": null
+   }
+  },
+  {
+   "name": "491 계획서 제출 — 제출함",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16382",
+    "kind_code": "reevaluation",
+    "kind": "의약품 재평가",
+    "kind_en": "Drug re-evaluation",
+    "src": "식약처 공고 제2026-491호",
+    "src_en": "MFDS Notice 2026-491",
+    "title": "의약품 재평가 실시 공고",
+    "title_en": "Drug re-evaluation notice",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-12",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16382",
+    "ref": false,
+    "stages": [
+     {
+      "key": "data",
+      "due": "2027-01-13",
+      "label": "신청서·임상시험성적 자료",
+      "label_en": "Application with clinical data",
+      "track": "data"
+     },
+     {
+      "key": "plan",
+      "due": "2027-01-13",
+      "label": "신청서·임상시험계획서 또는 자료제출계획서",
+      "label_en": "Application with clinical trial plan or data submission plan",
+      "track": "plan"
+     },
+     {
+      "key": "plan_result",
+      "due": null,
+      "label": "임상시험 결과·허가신청 자료",
+      "label_en": "Clinical trial results and application data",
+      "track": "plan",
+      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+      "due_text_en": "Deadline set when the plan review result is notified"
+     }
+    ],
+    "asks": [
+     {
+      "id": "target",
+      "label": "재평가 대상 여부",
+      "label_en": "Re-evaluation target",
+      "need": "제품명과 업체명 일치, 확인 필요",
+      "need_en": "Product and company names match: please confirm",
+      "options": [
+       {
+        "v": "yes",
+        "ko": "대상",
+        "en": "Target",
+        "hit": true
+       },
+       {
+        "v": "no",
+        "ko": "대상 아님",
+        "en": "Not a target",
+        "hit": false
+       }
+      ]
+     },
+     {
+      "id": "track",
+      "label": "제출 자료",
+      "label_en": "Submission",
+      "need": "제출 자료 확인 필요",
+      "need_en": "Confirm the submission",
+      "options": [
+       {
+        "v": "data",
+        "ko": "자료 제출",
+        "en": "Data submitted",
+        "track": "data"
+       },
+       {
+        "v": "plan",
+        "ko": "계획서 제출",
+        "en": "Plan submitted",
+        "track": "plan"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "check_seqs": [
+      "201000001"
+     ]
+    }
+   },
+   "item_seq": "201000001",
+   "answers": {
+    "target": "yes",
+    "track": "plan",
+    "submitted_plan": "yes",
+    "submitted_plan_result": "yes"
    },
    "today": "2027-03-01",
    "expect": {

@@ -66,7 +66,7 @@ def _base(n: dict[str, Any]) -> dict[str, Any]:
         s = n["stages"][0]
         out.update(due=s["due"], due_label=s["label"], due_label_en=s["label_en"])
     else:
-        out["stages"] = [dict({"due": s["due"], "label": s["label"], "label_en": s["label_en"]},
+        out["stages"] = [dict({"key": s["key"], "due": s["due"], "label": s["label"], "label_en": s["label_en"]},
                               **({"track": s["track"]} if s.get("track") else {}),
                               **({"due_text": s["due_text"], "due_text_en": s["due_text_en"]} if s.get("due_text") else {}))
                          for s in n["stages"]]
@@ -104,37 +104,48 @@ def signals_for(doc: dict[str, Any], firm_rows: Iterable[dict[str, Any]]) -> lis
 def item_deadline_state(signal: dict[str, Any], item_seq: str, answers: dict[str, str], today: str) -> dict[str, Any]:
     """한 품목의 기한 상태(화면·메일이 같은 규칙을 쓰게 하는 기준 구현).
 
-    answers = 그 회원·시그널·품목의 member_answer {question: answer}.
-    - 'submitted' == 'yes' → submitted(회원이 제출함으로 바꿈). 남은 날 없음.
-    - 단계에 track 이 있는데 'track' 답이 없으면 → choose_track. 기한 하나를 고르지 않는다(due None, 남은 날 없음).
-      가장 이른 날짜를 대표로 쓰면 생체외 품목이 이미 지난 기한인데도 생동 기한으로 '남음'이 나간다.
-    - 날짜 없는 단계(due None, 계획서 검토 결과 통보 때 정해짐)는 회원이 '기한 직접 추가'로 적은 날
-      (member_answer question 'due', YYYY-MM-DD)이 있으면 그 날을 쓴다. 공고에 적힌 날짜는 덮지 않는다.
-    - 답한 갈래(또는 단계 하나)의 남은 단계 중 가장 이른 날 → open.
-      남은 날짜가 없고 날짜 없는 단계가 남아 있으면 → waiting_notice(남은 날도 '지남'도 없음). 그 밖에는 → overdue.
+    answers = 그 회원·시그널·품목의 member_answer {question: answer}. 차례대로 본다.
+    1. asks 에 target 이 있으면(이름으로 맞춘 공고) 답부터: 없으면 confirm_target, 'no' 면 not_target(둘 다 기한 없음).
+    2. 단계에 track 이 있는데 'track' 답이 없거나 맞는 단계가 없는 값이면 → choose_track. 기한 하나를 고르지 않는다.
+       가장 이른 날짜를 대표로 쓰면 생체외 품목이 이미 지난 기한인데도 생동 기한으로 '남음'이 나간다.
+       모르는 값을 '지남'으로 두면 갈래 이름이 바뀔 때 거짓 '지남'이 나간다.
+    3. 제출함은 단계마다(question 'submitted_<단계 key>' = 'yes'). 낸 단계는 빼고 본다. 모두 냈으면 → submitted.
+       품목 하나로 끝내면 계획서를 낸 뒤 결과보고서 기한까지 사라진다.
+    4. 날짜 없는 단계(due None, 계획서 검토 결과 통보 때 정해짐)는 회원이 '기한 직접 추가'로 적은 날
+       (question 'due_result', YYYY-MM-DD)이 있으면 그 날을 쓴다. 공고에 적힌 날짜는 덮지 않는다.
+    5. 남은 단계 중 오늘 이후 가장 이른 날 → open. 남은 날짜가 없고 날짜 없는 단계가 남으면 → waiting_notice
+       (남은 날도 '지남'도 없음). 그 밖에는 → overdue.
     날짜는 ISO 문자열(YYYY-MM-DD)이라 글자 비교로 앞뒤를 정한다. 그날 당일은 아직 지나지 않은 것으로 본다.
     """
-    del item_seq  # 상태는 답으로만 정한다(대상 여부는 match 가 이미 정함)
-    if answers.get("submitted") == "yes":
-        return {"state": "submitted", "due": None, "stages": []}
+    del item_seq  # 상태는 답으로만 정한다(대상 여부는 match·target 답이 정함)
+    none = {"due": None, "stages": []}
+    if any(a.get("id") == "target" for a in signal.get("asks", [])):
+        t = answers.get("target")
+        if t == "no":
+            return dict(none, state="not_target")
+        if t != "yes":
+            return dict(none, state="confirm_target")
     if signal.get("stages"):
         stages = signal["stages"]
-        if any(s.get("track") for s in stages):
-            track = answers.get("track")
-            if not track:
+        if any(x.get("track") for x in stages):
+            mine = [x for x in stages if x.get("track") and x["track"] == answers.get("track")]
+            if not mine:
                 return {"state": "choose_track", "due": None, "stages": stages}
-            stages = [s for s in stages if s.get("track") == track]
+            stages = mine
     else:
-        stages = [{"due": signal["due"], "label": signal.get("due_label")}]
-    own = answers.get("due") or ""
+        stages = [{"key": "due", "due": signal["due"], "label": signal.get("due_label")}]
+    left = [x for x in stages if answers.get("submitted_" + x["key"]) != "yes"]
+    if not left:
+        return {"state": "submitted", "due": None, "stages": stages}
+    own = answers.get("due_result") or ""
     if _ISO_RE.fullmatch(own):
-        stages = [dict(x, due=own) if x.get("due") is None else x for x in stages]
-    ahead = sorted(x["due"] for x in stages if x.get("due") and x["due"] >= today)
+        left = [dict(x, due=own) if x.get("due") is None else x for x in left]
+    ahead = sorted(x["due"] for x in left if x.get("due") and x["due"] >= today)
     if ahead:
-        return {"state": "open", "due": ahead[0], "stages": stages}
-    if any(x.get("due") is None for x in stages):
-        return {"state": "waiting_notice", "due": None, "stages": stages}
-    return {"state": "overdue", "due": None, "stages": stages}
+        return {"state": "open", "due": ahead[0], "stages": left}
+    if any(x.get("due") is None for x in left):
+        return {"state": "waiting_notice", "due": None, "stages": left}
+    return {"state": "overdue", "due": None, "stages": left}
 
 
 def watch_codes(doc: dict[str, Any]) -> dict[str, str]:

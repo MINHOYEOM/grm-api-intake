@@ -2410,15 +2410,16 @@ def carry_gmp_ordinals(
 
     [2026-12-28] 지적 번호는 순번과 글로 만든다. 빠졌던 첫 쪽 줄이 앞에 끼면 자리가 밀려 이미 공개된 지적의 번호가
     모두 바뀌므로, 같은 지적은 옛 순번을 그대로 쓰고 새 줄은 옛 순번이 끝난 다음부터 받는다. anchors = (순번, 글, 줄).
-    같은 지적인지는 **지적 문장**으로 정한다. 분야·중대도는 병합 칸이라 비었다가 나중에 채워지므로 보지 않는다. 띄어쓰기도
-    보지 않는다(줄바꿈에 갈린 낱말을 나중에 붙인다). 같은 문장이
+    같은 지적인지는 **지적 문장**으로 정한다. 분야·중대도는 병합 칸이라 비었다가 나중에 채워지므로 보지 않는다. 띄어쓰기와
+    기호도 보지 않는다(갈린 낱말을 나중에 붙이고, 깨진 기호를 나중에 고친다). 같은 문장이
     여럿이면 근거 조항까지 같은 것끼리 먼저, 그다음은 차례대로 하나씩 짝짓는다. 쪽 경계에서 갈렸던 지적은 네 칸이 모두 옛 칸으로
     시작하고 짝이 서로 하나뿐일 때만 같은 지적으로 본다. 순번이 모두 자리와 같으면 `ordinal` 을 적지 않는다.
     """
     fields = ("area", "severity", "legal_basis", "summary")
 
     def tight(value: Any) -> str:
-        return re.sub(r"\s+", "", str(value or ""))
+        text = re.sub(r"\s+", "", str(value or ""))
+        return re.sub(r"[\W_]+", "", text) or text       # 기호뿐인 칸('****')은 그대로 견준다
 
     texts, sentences = [_gmp_table_text(r) for r in rows], [tight(_gmp_summary_text(r)) for r in rows]
     basis = [tight(r.get("legal_basis")) for r in rows]
@@ -2441,6 +2442,13 @@ def carry_gmp_ordinals(
             j = next((j for j in range(len(rows)) if j not in given and same(i, j, with_basis)), None) if i not in pair else None
             if j is not None:
                 given[j], pair[i] = anchors[i][0], j
+    # 칸이 한 칸씩 밀려 저장된 옛 줄(문장이 조항 칸에, 내용 칸에 '보완 완료'): 이어 붙인 글로 견준다. 짝이 서로 하나뿐일 때만.
+    whole = {i: re.sub(r"보완완료$", "", tight(anchors[i][1])) for i in range(len(anchors)) if i not in pair}
+    ends = {i: [j for j in range(len(rows)) if j not in given and len(w) >= _GMP_MIN_SUBSTANTIVE_CHARS
+                and tight(texts[j]).endswith(w)] for i, w in whole.items()}
+    for i, js in ends.items():
+        if len(js) == 1 and sum(js[0] in other for other in ends.values()) == 1:
+            given[js[0]], pair[i] = anchors[i][0], js[0]
     left = [i for i in range(len(anchors)) if i not in pair]
     longer = {i: [j for j, row in enumerate(rows) if j not in given and tight(anchors[i][2].get("summary"))
                   and all(tight(row.get(k)).startswith(tight(anchors[i][2].get(k))) for k in fields)]

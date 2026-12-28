@@ -151,6 +151,8 @@ class PlanTest(unittest.TestCase):
         self.assertEqual((p["why"], p["insert"], p["absent"]), ([], [], []))
         self.assertEqual([(g["finding_id"], g["finding_text"]) for g in p["grown"]],
                          [(live[i]["finding_id"], fe._gmp_table_text(new[i])) for i in (1, 2)])
+        other = {**new[1], "area": "포장표시"}                       # 줄 없이 글만 아는 지적은 분야가 달라도 문장으로 찾는다
+        self.assertEqual(fe.carry_gmp_ordinals([(7, fe._gmp_table_text(new[1]), {})], [line(9), other])[0][1]["ordinal"], 7)
         # 앞에 새 줄이 끼는 일과 겹쳐도 순번은 그대로다. 줄 없이 글만 아는 옛 지적도 마찬가지다
         self.assertEqual([r["ordinal"] for r in plan(old, [line(9)] + new)["raw"]["gmp_deficiencies"]], [4, 1, 2, 3])
         self.assertEqual([r["ordinal"] for r in plan(old, [line(9)] + new, fill=True)["raw"]["gmp_deficiencies"]], [4, 1, 2, 3])
@@ -174,6 +176,56 @@ class PlanTest(unittest.TestCase):
         self.assertEqual([g["finding_text"] for g in q["grown"]], [fe._gmp_table_text(old[0])])
         self.assertEqual([r["ordinal"] for r in p["raw"]["gmp_deficiencies"]], [3, 1, 2])
         self.assertEqual(fe.carry_gmp_ordinals([(7, first["finding_text"], {})], new)[0][1]["ordinal"], 7)
+
+    def test_broken_symbols_keep_the_number(self):
+        old, new = [line(1, "제조 기록 1차 점검을 할 것")], [line(9), line(1, "제조 기록(1차) 점검을 할 것")]
+        p = plan(old, new)
+        self.assertEqual((p["why"], len(p["insert"]), p["absent"], p["kept"]), ([], 1, [], 1))
+        self.assertEqual(p["raw"]["gmp_deficiencies"][1], {**old[0], "ordinal": 1})
+
+    def test_document_with_findings_but_no_rows_is_seeded(self):
+        old = [line(1, "제조 기록 1차 점검을 할 것", area=""), line(2)]
+        live, new = live_of(stored(old)), [line(1, "제조 기록(1차) 점검을 할 것"), line(2)]
+        empty = stored([])
+        self.assertEqual(len(set(self.after(empty, {"raw": payload(new)})) - set(ids(live))), 1)     # 그냥 다시 뽑으면 새 번호가 생긴다
+        p = plan([], new, live)
+        self.assertEqual((p["why"], p["insert"], p["seed"], p["todo"]), ([], [], True, True))
+        self.assertEqual(self.after(empty, p), ids(live))
+        store = FakeStore(empty, live)
+        rep = RunTest().go(store, new)
+        self.assertEqual((rep["written"], rep["new_rows"], store.shown()), (1, 0, set(ids(live))))
+        self.assertEqual(json.loads(store.row["raw_json"])["gmp_deficiencies"], p["raw"]["gmp_deficiencies"])
+        # 공개된 글을 줄로 되살리지 못하면 쓰지 않는다
+        with mock.patch.object(tool, "_cells", return_value={}):
+            self.assertIn("저장된 글을 줄로 되살리지 못함", plan([], new, live)["why"])
+
+    def test_row_stored_one_cell_off_is_the_same_finding(self):
+        good = line(1, "세척 기록을 남기지 않음")
+        shifted = {"area": good["severity"], "severity": good["legal_basis"], "legal_basis": good["summary"], "summary": "보완 완료"}
+        p = plan([shifted, line(2)], [good, line(2), line(3)])
+        self.assertEqual((p["why"], len(p["insert"]), p["absent"], p["kept"]), ([], 1, [], 2))
+        self.assertEqual({k: v for k, v in p["raw"]["gmp_deficiencies"][0].items() if k != "ordinal"}, shifted)
+
+    def test_last_check_stops_a_finding_that_is_already_shown(self):
+        old = [line(1, "세척 기록을 남기지 않음"), line(2)]
+        live = live_of(stored(old))
+        with mock.patch.object(tool, "_alike", return_value=False):          # 앞의 확인이 놓쳐도
+            for said in ("세척 기록을 남기지 않음", "세척기록을 남기지 않음."):
+                # 짝이 둘이라 물려주지 못하는 줄: 같은 글을 다른 조항으로 읽었다
+                other = {**line(1, said), "legal_basis": "다른 조항 제9.9호"}
+                got = tool.repeats([{"finding_id": "n", "finding_text": fe._gmp_table_text(other)}],
+                                   {fe._gmp_table_text(other): other}, live)
+                self.assertEqual(got, [("n", live[0]["finding_id"])])
+            long = {**line(1), "summary": live[0]["finding_text"] + " 그리고 더"}
+            self.assertTrue(tool.repeats([{"finding_id": "n", "finding_text": fe._gmp_table_text(long)}], {}, live))
+            with mock.patch.object(tool, "repeats", return_value=[("a", "b")]):
+                self.assertTrue(any("겹치는 새 줄" in w for w in plan(old, old + [line(3)])["why"]))
+        self.assertEqual(plan(old, old + [line(3)])["why"], [])
+
+    def test_old_row_that_was_never_a_finding_is_not_revived(self):
+        old = [line(1), line(2)]
+        p = plan(old, [line(2), line(3)], live_of(stored(old))[1:])
+        self.assertEqual((p["why"], [f["finding_text"] for f in p["insert"]]), ([], [fe._gmp_table_text(line(3))]))
 
     def test_hidden_row_keeps_its_old_words(self):
         old, new = [line(1, "원자재 입고 검 토 기록을 남길 것"), line(2)], [line(9), line(1, "원자재 입고 검토 기록을 남길 것", sev="중요"), line(2), line(3)]
@@ -291,18 +343,27 @@ class FakeStore:
     def exclude(self, items):
         for it in items:
             self.table[it["finding_id"]]["scope_status"] = "not_finding"
+            self.why = {**getattr(self, "why", {}), it["finding_id"]: it["reason"]}
+
+    def unexclude(self, wanted):
+        self.log.append("unexclude")
+        for i in wanted:
+            self.table[i]["scope_status"] = "ok"
+
+    def excluded_by(self, rid, reason):
+        return {i for i, why in getattr(self, "why", {}).items() if why == reason}
 
     def shown(self):
         return {i for i, f in self.table.items() if tool.split.is_public(f)}
 
 
 class RunTest(unittest.TestCase):
-    def go(self, store, new, mode="apply"):
+    def go(self, store, new, mode="apply", **kw):
         attachment = SimpleNamespace(text="결과서 본문", covered_words=0, deficiency="present", status="ok")
         with mock.patch.object(recollect.g, "attachment_payload_fields", return_value={
                 k: v for k, v in payload(new, BLOB).items() if k != "download_url"}), \
                 mock.patch.object(recollect.g, "attachment_manual_review", return_value=False):
-            return tool.run(["TEST"], store, lambda _doc: attachment, mode=mode, today=DAY)
+            return tool.run(["TEST"], store, lambda _doc: attachment, mode=mode, today=DAY, **kw)
 
     def test_preview_writes_nothing(self):
         row = stored([line(5)], BLOB)
@@ -320,6 +381,44 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.go(store, [line(1), line(5)])["items"][0]["outcome"], "그대로")
         tool.rollback(rep, store)
         self.assertEqual(store.shown(), set(before))
+
+    def test_rollback_reads_only_the_bundle(self):
+        row = stored([], BLOB)
+        store = FakeStore(row, live_of(row))
+        blob = store.shown()
+        new = [line(1), line(2)]
+        p = plan([], new, excerpt=BLOB)
+        bundle = {"TEST": {"insert": ids(p["insert"]), "hide": p["hide"]}}
+        self.assertEqual(self.go(store, new, expect=bundle)["written"], 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "b.json"
+            path.write_text(json.dumps(bundle), encoding="utf-8")
+            args = ["--mode", "rollback", "--supabase-url", "https://x.supabase.co", "--service-role-key", "k", "--expect-path", str(path)]
+            with mock.patch.object(tool, "Store", return_value=store):
+                self.assertEqual(tool.main(args), 2)                                   # 문서를 대야 한다
+                self.assertEqual(tool.main([*args, "--ids", "OTHERDOC001"]), 2)        # 묶음에 없는 문서
+                self.assertNotEqual(store.shown(), blob)
+                self.assertEqual(tool.main([*args, "--ids", "TEST"]), 0)
+        self.assertEqual(store.shown(), blob)
+        # 되돌린 뒤 다시 넣으면 같은 번호가 다시 보인다. 미리보기는 쓰지 않는다
+        self.assertEqual((self.go(store, new, "preview", expect=bundle)["items"][0]["outcome"], store.shown()), ("다시 보일 예정", blob))
+        self.assertEqual(self.go(store, new, expect=bundle)["items"][0]["outcome"], "다시 보임")
+        self.assertEqual(store.shown(), set(bundle["TEST"]["insert"]))
+        self.assertEqual(self.go(store, new, expect=bundle)["items"][0]["outcome"], "그대로")
+        # 사람이 숨긴 줄은 다시 보이지 않는다
+        store.exclude([{"finding_id": i, "reason": "사람"} for i in bundle["TEST"]["insert"]])
+        self.go(store, new, expect=bundle)
+        self.assertEqual(store.shown(), set())
+
+    def test_only_the_approved_bundle_is_written(self):
+        row = stored([line(5)], BLOB)
+        store = FakeStore(row, live_of(row))
+        new, seen = [line(1), line(5)], store.shown()
+        want = {"TEST": {"insert": ids(plan([line(5)], new)["insert"]), "hide": []}}
+        for bad in ({}, {"TEST": {"insert": [], "hide": []}}, {"TEST": {**want["TEST"], "hide": ["x"]}}):
+            rep = self.go(store, new, expect=bad)
+            self.assertEqual((rep["written"], rep["items"][0]["why"], store.shown()), (0, ["승인받은 묶음과 다름"], seen))
+        self.assertEqual(self.go(store, new, expect=want)["written"], 1)
 
     def test_blob_swap_and_rollback(self):
         row = stored([], BLOB)

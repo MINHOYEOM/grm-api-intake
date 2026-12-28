@@ -14,14 +14,16 @@
     `findings_translate.py --export-restore` 로 원문과 국문을 함께 바꾼다(번호 유지).
   · 뭉친 글 1건은 새 줄이 모두 공개된 것을 다시 읽어 확인한 뒤에 숨긴다(지우지 않는다).
 
-하나라도 어긋나면 그 문서는 쓰지 않고 사유를 적는다: 나오지 않는 옛 지적과 닮은 새 줄 · 뭉친 글에만 있는 내용이 남음 · 사람이 숨긴 뭉친 글 ·
+하나라도 어긋나면 그 문서는 쓰지 않고 사유를 적는다: 승인받은 묶음과 다름 · 이미 보이는 지적과 겹치는 새 줄 · 나오지 않는 옛 지적과 닮은 새 줄 · 뭉친 글에만 있는 내용이 남음 · 사람이 숨긴 뭉친 글 ·
 `docs/specs` 의 나누기·되살리기 표가 맡은 문서 · 관심 업체 알림 창 안의 문서(새 지적이 메일로 나간다).
 업체명·지적 글은 화면에 내지 않는다(문서 번호와 수만).
 
     python refill_mfds_gmp_findings.py --ids 1PoI0V7xIU6                      # 미리보기
     python refill_mfds_gmp_findings.py --ids … --files-dir 받아_둔_결과서      # 식약처에 요청하지 않고 저장해 둔 파일로
-    python refill_mfds_gmp_findings.py --ids … --mode apply --report-path r.json --restore-plan-path p.json   # 승인 뒤에만
-    python refill_mfds_gmp_findings.py --mode rollback --report-path r.json   # r.json 이 적은 줄만 되돌린다
+    python refill_mfds_gmp_findings.py --ids … --mode apply --expect-path 묶음.json --report-path r.json --restore-plan-path p.json   # 승인 뒤에만
+    python refill_mfds_gmp_findings.py --ids … --mode rollback --expect-path 묶음.json   # 묶음에 적힌 그 문서의 줄만 되돌린다
+
+운영에서는 `.github/workflows/grm-mfds-refill.yml` 로만 돌린다. 승인받은 묶음 = docs/specs/mfds_gmp_refill_1228.json(번호만).
 """
 from __future__ import annotations
 
@@ -101,22 +103,48 @@ def leftover(blob: str, rows: list[dict[str, Any]]) -> str:
     return "|".join(p for p in rest.split("|") if len(p) > 1 and p.removeprefix("호") not in _AREAS and not _CITATION.fullmatch(p))
 
 
+def _plain(value: Any) -> str:
+    """빈칸·기호를 뺀 글."""
+    return re.sub(r"[\W_]+", "", str(value or ""))
+
+
 def _cells(text: str, row: dict[str, Any]) -> dict[str, Any]:
-    """원문 줄이 없는 저장된 글을 새 줄의 칸 길이(빈칸 뺀 글자 수)대로 자른다. 빈칸 말고도 다르면 빈 것."""
+    """원문 줄이 없는 저장된 글을 새 줄의 칸대로 잘라 줄로 만든다(글은 한 자도 바꾸지 않는다). 새 줄에서 나중에 채워진
+    분야·중대도는 비운다. 빈칸·기호 말고도 다르거나, 이어 붙여 저장된 글이 그대로 나오지 않으면 빈 것."""
     keys = ("area", "severity", "legal_basis", "summary")
-    if "".join(text.split()) != "".join("".join(str(row.get(k) or "").split()) for k in keys):
-        return {}
-    out, rest = {}, text
-    for k in keys:
-        size = len("".join(str(row.get(k) or "").split()))
-        cut = re.match(r"(?:\s*\S){%d}" % size, rest)
-        out[k], rest = cut.group().strip(), rest[cut.end():]
+    for blank in ((), ("area",), ("severity",), ("area", "severity")):
+        want = {k: "" if k in blank else _plain(row.get(k)) for k in keys}
+        if not want["summary"] or _plain(text) != "".join(want.values()):
+            continue
+        out, rest = {}, text
+        for k in keys[:-1]:
+            # 칸의 글자를 다 센 뒤, 새 줄의 그 칸이 끝나는 기호까지 앞 칸에 붙인다
+            tail = re.search(r"[^\w\s]*$", str(row.get(k) or "").strip()).group() if want[k] else ""
+            cut = re.match(r"(?:[\W_]*[^\W_]){%d}" % len(want[k]), rest).end() if want[k] else 0
+            more = re.match(r"[^\w\s]{0,%d}(?=\s)" % len(tail), rest[cut:]) if tail else None
+            cut += more.end() if more else 0
+            out[k], rest = rest[:cut].strip(), rest[cut:]
+        out["summary"] = rest.strip()
+        if fe._gmp_table_text(out) == text:
+            return out
+    return {}
+
+
+def repeats(insert: list[dict[str, Any]], rows: dict[str, dict[str, Any]], shown: list[dict[str, Any]]) -> list[tuple[str, str]]:
+    """새로 넣을 글이 같은 문서에 이미 보이는 글과 같거나 한쪽이 다른 쪽을 품는 짝(빈칸·기호를 빼고). 두 번 싣는 것을 막는 마지막 확인."""
+    out = []
+    for f in insert:
+        whole, said = _plain(f["finding_text"]), _plain(fe._gmp_summary_text(rows.get(f["finding_text"]) or {}))
+        for g in shown:
+            old = _plain(g.get("finding_text"))
+            if old and (whole in old or old in whole or (said and said in old)):
+                out.append((f["finding_id"], g["finding_id"]))
     return out
 
 
 def keep_wording(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
-    """새 줄에서 빈칸만 다른 칸을 저장된 표기로 되돌린다."""
-    same = {k for k in new if isinstance(new[k], str) and isinstance(old.get(k), str) and "".join(new[k].split()) == "".join(old[k].split())}
+    """새 줄에서 빈칸·기호만 다른 칸을 저장된 표기로 되돌린다."""
+    same = {k for k in new if isinstance(new[k], str) and isinstance(old.get(k), str) and _plain(new[k]) == _plain(old[k])}
     return {k: old[k] if k in same else v for k, v in new.items()}
 
 
@@ -182,9 +210,15 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
     if len({a[0] for a in anchors}) != len(anchors):
         why.append("옛 순번이 겹침")
     numbered, grown, lost = fe.carry_gmp_ordinals(anchors, rows)
+    # 저장된 줄이 비고 글만 있는 문서는 공개된 글 그대로 줄을 만들어 먼저 채운다. 못 만들면 멈춘다(다시 뽑을 때 새 번호가 생긴다).
+    for i, j in grown:
+        if not anchors[i][2]:
+            anchors[i] = (*anchors[i][:2], _cells(anchors[i][1], numbered[j]))
+            if not anchors[i][2]:
+                why.append("저장된 글을 줄로 되살리지 못함")
     # 빈칸만 다른 칸은 저장된 표기를 쓴다 — 갈린 낱말을 붙였다고 이미 공개된 글을 바꾸지 않는다.
     for i, j in grown:
-        numbered[j] = keep_wording(anchors[i][2] or _cells(anchors[i][1], numbered[j]), numbered[j])
+        numbered[j] = keep_wording(anchors[i][2], numbered[j])
         rows[j], texts[j] = numbered[j], fe._gmp_table_text(numbered[j])
     grown = [(i, j) for i, j in grown if anchors[i][1] != texts[j]]
     # 글이 달라져도 옛 줄을 둔다(`fill` 이면 공개된 지적만 새 글로 바꿀 목록에 올린다). 숨기거나 반려한 지적은 언제나 옛 줄이다 — 새 글을 적으면 다시 뽑을 때 새 지적으로 되살아난다.
@@ -196,7 +230,8 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
         numbered[j] = {**anchors[i][2], "ordinal": anchors[i][0]}
         rows[j], texts[j] = anchors[i][2], anchors[i][1]
     # 새 표에 없는 옛 줄은 순번과 함께 뒤에 남긴다 — 공개된 지적의 근거 줄이 원문에서 사라지지 않는다.
-    stay = [{**anchors[i][2], "ordinal": anchors[i][0]} for i in lost if anchors[i][2]]
+    # 지적으로 실린 적 없는 옛 줄은 남기지 않는다(남기면 다시 뽑을 때 새 지적이 된다. 옛 원문은 보관본에 있다).
+    stay = [{**anchors[i][2], "ordinal": anchors[i][0]} for i in lost if anchors[i][2] and anchors[i][1] in by_text]
     raw = {**new_raw, "gmp_deficiencies": numbered + stay} if rows or stay else dict(new_raw)
 
     # 2) 지금 추출기로 뽑은 것과 저장된 지적을 글로 견준다
@@ -238,6 +273,9 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
                 why.append(f"뭉친 글에만 있는 내용 {len(rest.replace('|', ''))}자")
         elif state[0] not in ("ok", "superseded"):
             why.append(f"사람이 숨긴 뭉친 글: {f['finding_id']}({state[0]})")
+    twice = repeats(insert, dict(zip(texts, rows)), [f for f in live if split.is_public(f) and f["finding_id"] not in hide])
+    if twice:
+        why.append(f"이미 보이는 지적과 겹치는 새 줄 {len(twice)}개: " + ", ".join(f"{a}={b}" for a, b in twice[:3]))
     if str(row.get("document_id")) in spec_ids:
         why.append("나누기·되살리기 표가 맡은 문서")
     if insert:
@@ -250,12 +288,14 @@ def plan_document(row: dict[str, Any], new_raw: dict[str, Any], live: list[dict[
         if text in made and made[text]["finding_id"] != f["finding_id"] and stored_ordinal(row, f) is not None:
             why.append(f"번호가 바뀜: {f['finding_id']}")
     why += bad_signal
-    todo = bool(insert or grown_items or hide or bad_signal)
+    # 넣을 것이 없어도, 줄 없이 글만 저장된 문서는 공개된 글 그대로 줄을 적어 둔다(다시 뽑을 때 다른 번호로 또 들어가지 않게).
+    seed = bool(rows and any(f.get("evidence_level") != "B" for f in live) and not old_raw.get("gmp_deficiencies"))
+    todo = bool(insert or grown_items or hide or bad_signal or seed)
     return {"document_id": row.get("document_id"), "raw": raw, "insert": insert, "grown": grown_items, "hide": hide,
             "text_kept": [by_text[anchors[i][1]]["finding_id"] for i, _ in held],
             "kept": len(live) - len(hide) - len(grown_items), "masked": len(covered - set(by_text)),
             "too_short": len(dropped), "absent": [f["finding_id"] for f in absent],
-            "same_sentence": _repeated(rows), "todo": todo, "why": why if todo else []}
+            "same_sentence": _repeated(rows), "seed": seed, "todo": todo, "why": why if todo else []}
 
 
 def _write(plan: dict[str, Any], row: dict[str, Any], store: Any, item: dict[str, Any]) -> None:
@@ -287,13 +327,34 @@ def _write(plan: dict[str, Any], row: dict[str, Any], store: Any, item: dict[str
         raise RuntimeError(f"다시 읽은 옛 줄이 다름: {(moved or plan['hide'])[:3]}")
 
 
+def _show_again(want: dict[str, Any], live: list[dict[str, Any]], store: Any, rid: str, item: dict[str, Any], write: bool) -> bool:
+    """이 도구가 되돌리며 숨긴 줄이면 다시 보이고 뭉친 글을 숨긴다. 사람이 숨긴 줄이 하나라도 섞이면 하지 않는다."""
+    ids, now = want.get("insert") or [], {f["finding_id"]: f for f in live}
+    if not ids or any(i not in now or now[i].get("scope_status") != "not_finding" for i in ids) or (
+            set(ids) - store.excluded_by(rid, ROLLBACK_REASON)):
+        return False
+    if write:
+        item["inserted"] = ids
+        store.unexclude(ids)
+        after = {f["finding_id"]: f for f in store.findings(rid)}
+        if not all(split.is_public(after.get(i)) for i in ids):
+            raise RuntimeError("다시 보인 줄이 공개되지 않음")
+        blobs = [i for i in want.get("hide") or [] if split.is_public(after.get(i))]
+        if blobs:
+            _hide(store, rid, blobs, ids, REASON)
+        item["hidden"] = blobs
+    return True
+
+
 def _hide(store: Any, rid: str, ids: list[str], by: list[str], reason: str) -> None:
     store.supersede([{"finding_id": i, "raw_signal_id": rid, "superseded_by": by, "reason": reason} for i in ids])
 
 
 def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: str, today: date,
-        fill: bool = False) -> dict[str, Any]:
-    """mode: preview | apply. store = rows·findings·replace_raw·insert·supersede. 문서 하나씩 끝낸다."""
+        fill: bool = False, expect: "dict[str, Any] | None" = None) -> dict[str, Any]:
+    """mode: preview | apply. store = rows·findings·replace_raw·insert·supersede. 문서 하나씩 끝낸다.
+
+    expect = {문서: {"insert": [번호], "hide": [번호]}}(승인받은 묶음). 주면 한 건이라도 다른 문서는 쓰지 않는다."""
     report: dict[str, Any] = {"mode": mode, "documents": len(doc_ids), "new_rows": 0, "hidden_rows": 0, "grown_rows": 0,
                               "written": 0, "blocked": 0, "failed": 0, "items": [], "restore_items": []}
     stored, spec_ids = store.rows(doc_ids), spec_documents()
@@ -312,8 +373,24 @@ def run(doc_ids: list[str], store: Any, parse: Callable[[str], Any], *, mode: st
             continue
         plan = plan_document(row, fresh.get("raw_json") or recollect._payload(row.get("raw_json")),
                              store.findings(row["raw_signal_id"]), today=today, spec_ids=spec_ids, fill=fill)
-        item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence", "text_kept")}, new=len(plan["insert"]),
+        item.update({k: plan[k] for k in ("kept", "masked", "too_short", "absent", "same_sentence", "text_kept", "seed")}, new=len(plan["insert"]),
                     grown=len(plan["grown"]), hide=len(plan["hide"]))
+        live = store.findings(row["raw_signal_id"])
+        try:
+            again = expect is not None and _show_again(expect.get(doc) or {}, live, store, row["raw_signal_id"], item, mode == "apply")
+        except Exception as exc:  # noqa: BLE001 — 문서별 격리
+            item.update(outcome="실패", why=[f"{type(exc).__name__}: {exc}"])
+            report["failed"] += 1
+            continue
+        if again:
+            item["outcome"] = "다시 보임" if mode == "apply" else "다시 보일 예정"
+            report["written"] += mode == "apply"
+            continue
+        if expect is not None and plan["todo"]:
+            want = expect.get(doc) or {}
+            if doc not in expect or any(sorted(want.get(k) or []) != sorted(got) for k, got in (
+                    ("insert", [f["finding_id"] for f in plan["insert"]]), ("hide", plan["hide"]))):
+                plan["why"].append("승인받은 묶음과 다름")
         if not plan["todo"] or plan["why"]:
             item["outcome"] = "막음" if plan["why"] else "그대로"
             item.update({"why": plan["why"]} if plan["why"] else {})
@@ -400,16 +477,17 @@ def main(argv: "list[str] | None" = None) -> int:
     p.add_argument("--mode", choices=("preview", "apply", "rollback"), default="preview")
     p.add_argument("--ids", default="", help="문서번호(쉼표, 최대 50).")
     p.add_argument("--files-dir", help="받아 둔 결과서 폴더(<문서번호>.bin). 주면 식약처에 요청하지 않는다.")
-    p.add_argument("--report-path", help="결과 JSON. apply 는 필수(되돌리기에 쓴다), rollback 은 이 파일을 읽는다.")
+    p.add_argument("--report-path", help="결과 JSON. apply 는 필수.")
     p.add_argument("--restore-plan-path", help="글만 바꿀 지적 목록(findings_translate.py --export-restore 입력).")
+    p.add_argument("--expect-path", help="승인받은 묶음 JSON({문서: {insert, hide}}). apply·rollback 은 필수 — 다르면 그 문서는 쓰지 않는다.")
     p.add_argument("--fill-text", action="store_true", help="빈 분야·중대도가 채워졌거나 잘린 뒷부분이 이어진 공개 지적도 글 바꿀 목록에 올린다(기본은 저장된 글 유지).")
     p.add_argument("--supabase-url", help="미지정 시 $SUPABASE_URL")
     p.add_argument("--service-role-key", help="미지정 시 $SUPABASE_SERVICE_ROLE_KEY")
     args = p.parse_args(argv)
     ids = recollect.normalize_ids(args.ids)
-    if (args.mode == "rollback") == bool(ids) or len(ids) > recollect._MAX_IDS or (
-            args.mode != "preview" and not args.report_path):
-        print("refill_mfds_gmp_findings: --ids(최대 50)와 --report-path 를 확인하세요", file=sys.stderr)
+    if not ids or len(ids) > recollect._MAX_IDS or (args.mode == "apply" and not args.report_path) or (
+            args.mode != "preview" and not args.expect_path):
+        print("refill_mfds_gmp_findings: --ids(최대 50)·--expect-path(apply·rollback)·--report-path(apply)를 확인하세요", file=sys.stderr)
         return 2
     from grm_cli import normalize_supabase_url, resolve_supabase_service_credentials
     creds = resolve_supabase_service_credentials(args)
@@ -419,14 +497,23 @@ def main(argv: "list[str] | None" = None) -> int:
         return 2
     store = Store(base, creds[1])
     if args.mode == "rollback":
-        print(json.dumps(rollback(json.loads(Path(args.report_path).read_text(encoding="utf-8")), store), ensure_ascii=False))
+        bundle = json.loads(Path(args.expect_path).read_text(encoding="utf-8"))
+        if set(ids) - set(bundle):
+            print("refill_mfds_gmp_findings: 묶음에 없는 문서", file=sys.stderr)
+            return 2
+        out = rollback({"items": [{"inserted": bundle[d]["insert"], "hidden": bundle[d]["hide"]} for d in ids]}, store)
+        text = json.dumps(out, ensure_ascii=False)
+        print(text)
+        if args.report_path:
+            Path(args.report_path).write_text(text + "\n", encoding="utf-8")
         return 0
     os.environ.setdefault("ENABLE_GMP_DEFICIENCY_TABLE", "true")
     if args.mode == "apply" and Path(args.report_path).exists():
         print("refill_mfds_gmp_findings: 적용 기록을 덮어쓰지 않습니다 — 다른 --report-path 를 주세요", file=sys.stderr)
         return 2
     parse = file_parser(Path(args.files_dir)) if args.files_dir else recollect.g._parse_attachment
-    report = run(ids, store, parse, mode=args.mode, today=date.today())
+    report = run(ids, store, parse, mode=args.mode, today=date.today(), fill=args.fill_text,
+                 expect=json.loads(Path(args.expect_path).read_text(encoding="utf-8")) if args.expect_path else None)
     if args.restore_plan_path:
         Path(args.restore_plan_path).write_text(json.dumps({
             "schema_version": raw_update.RESTORE_PLAN_SCHEMA_VERSION,

@@ -147,6 +147,7 @@ from grm_findings import fda483_bare_signature_is_prose as _gf_bare_signature_is
 # 매 빌드가 브리프 JSON 을 다시 렌더하므로(재수집 없음) 과거 호도 이 판정으로 첫 화면에 오른다.
 from card_scaffold import whopir_outcome_parts as _whopir_outcome_parts  # noqa: E402
 import ncr_deficiencies  # noqa: E402  [부적합 문서 개수 2026-12-25] 기관이 적은 결함 개수 글
+from inspection_card import MFDS_SEV as _MFDS_SEV  # noqa: E402  [식약처 등급 2026-12-28]
 import card_weight as _cw  # noqa: E402  [카드 무게 2026-11-10] 지적 건수·무지적 판정 공유
 import firm_groups as _fg  # noqa: E402  [업체 그룹 묶음 2026-11-23] 등록 근거로만 묶는다
 
@@ -960,7 +961,8 @@ def _tidy_card(card: dict[str, Any], facts: list[dict[str, Any]],
 # ★블록이 없는 카드(이미 발행된 호 전부)는 None → card.html 이 종전 모양 그대로 그린다.
 INSPECTION_FRONT_ITEMS = 5
 _INSPECTION_SEV_LABEL = {"critical": N_("치명"), "major": N_("주요"), "other": N_("기타")}
-_INSPECTION_SEV_LABEL_MFDS = {"critical": N_("치명"), "major": N_("중요"), "other": N_("기타")}
+_INSPECTION_SEV_LABEL_MFDS = {"critical": N_("치명"),  # 한국어 화면은 원문 낱말 "중대"(_inspection_view)
+                              "major": N_("중요"), "other": N_("기타")}
 _INSPECTION_ACTION_LABEL = {
     "prohibition_of_supply": N_("공급 금지"),
     "recall": N_("출하 배치 회수"),
@@ -979,6 +981,10 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     dd = card.get("deterministic_detail") or {}
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
+    sev_text = {s: tr(label) for s, label in sev_label.items()}
+    if mfds and lang == DEFAULT_LANG:
+        # 영문 카탈로그의 "중대"는 FDA 실사 결과(Official action)라 그 키를 쓰면 영문이 틀린다.
+        sev_text["critical"] = "중대"
     chips: list[dict[str, Any]] = []
     conflict = _count_conflict(card)   # 다른 칸과 어긋난 건수는 화면에 쓰지 않는다
     for c in blk.get("counts") or []:
@@ -990,7 +996,7 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
         elif sev == "violation":
             chips.append({"text": tr("위반 {n}건", n=n), "cls": "obs"})
         elif sev in sev_label:
-            chips.append({"text": f"{tr(sev_label[sev])} {n}", "cls": sev})
+            chips.append({"text": f"{sev_text[sev]} {n}", "cls": sev})
     items: list[dict[str, Any]] = []
     for it in blk.get("items") or []:
         # 한국어 트리 = 국문 한 줄(없으면 원문). 영어 트리 = 원문(영문)만 — 원문이 한국어뿐인
@@ -1004,7 +1010,7 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
         sev = it.get("sev")
         items.append({
             "no": it.get("no", ""),
-            "sev": tr(sev_label[sev]) if sev in sev_label else "",
+            "sev": sev_text.get(sev, ""),
             "sev_cls": sev if sev in sev_label else "",
             "text": text, "more": more or "",
             "area": (it.get("area") or "") if lang == DEFAULT_LANG else "",
@@ -10057,6 +10063,7 @@ def _make_env(lang: str = DEFAULT_LANG,
     # 영어는 카탈로그 결손 시 즉시 실패. 슬롯 `{name}` 값은 escape 된다.
     tr = translator or Translator(lang)
     env.globals["_"] = tr.template_gettext()
+    env.globals["mfds_grades"] = frozenset(_MFDS_SEV)
     # [구독 권유 정리 2026-11-26] 구독 칸·하단 밴드·팝업이 말하는 기관 목록은 여기 한 곳에서만
     # 정한다. 곳마다 따로 적다가 "FDA·EU·영국·WHO·캐나다·식약처"·"FDA·EMA·PIC/S·식약처"·
     # "FDA·EU·식약처"가 한 화면에 섞였다. 템플릿은 {{ sub_agencies }}·{{ sub_agency_n }} 만 쓴다

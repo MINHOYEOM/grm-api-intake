@@ -1,16 +1,22 @@
 \set ON_ERROR_STOP on
 -- 별도 빈 테스트 DB에서만 실행한다. 221(회원 표)·222(허가 자료) 위에 224(회원 시그널 목록)를 얹고, 회원 둘로 결과·권한·되돌리기를 본다.
+-- 준비는 221 의 자체 시험(tests/sql/member_items.sql)과 같다: private 스키마, 운영과 같은 기본 권한.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
-  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
 end $$;
-
-create schema if not exists auth;
+grant usage on schema public to anon, authenticated, service_role;
+-- 운영과 같은 기본 권한(새 표·함수를 모두에게 연다) — 222·224 가 스스로 거두는지 본다
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+create schema private;
+grant usage on schema private to authenticated;
+create schema auth;
+grant usage on schema auth to anon, authenticated, service_role;
 create table auth.users (id uuid primary key);
-create or replace function auth.uid() returns uuid language sql stable as $$
-  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-$$;
+create function auth.uid() returns uuid language sql stable as $$
+  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 \ir ../../web/migrations/221_member_items.sql
 \ir ../../web/migrations/222_mfds_permit_store.sql
 \ir ../../web/migrations/224_member_signal_list.sql

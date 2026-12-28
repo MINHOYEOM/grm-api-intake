@@ -253,6 +253,7 @@ def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float
     """(보고 줄, 불합격 사유)."""
     lines, bad = [], []
     schema_text = (folder / "schema.sql").read_text(encoding="utf-8")
+    hide = dbv.member_tables(schema_text)   # 대조는 하되 행 수를 내보내지 않는 회원 표
     counts = json.loads((folder / "counts.json").read_text(encoding="utf-8"))
     approx = set(counts.pop(dbv.APPROX_KEY, []))
     with open(folder / "data.sql", encoding="utf-8", newline="\n") as fh:
@@ -262,7 +263,7 @@ def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float
 
     # 1. 파일 자체: 백업 때 센 운영 행 수와 덤프 안 행 수
     ok, _, problems = dbv.compare(counts, dict(dumped), min_ratio=0.99, require=["findings", "raw_signals"],
-                                  min_tables=min_tables, approx=approx)
+                                  min_tables=min_tables, approx=approx, hide=hide)
     bad += [f"덤프 파일: {p}" for p in problems]
     dumped.pop("__truncated__", None)
 
@@ -298,8 +299,10 @@ def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float
         if name in existing:
             restored[name] = db.json(f"select count(*) from public.{ident(name)}")
             if restored[name] != dumped.get(name, 0):
-                bad.append(f"{name}: 덤프 {dumped.get(name, 0)}행인데 되살린 표 {restored[name]}행")
-    lines.append(f"- 표 {len(restored)}/{len(tables)}개 · 행 {sum(restored.values()):,}개를 덤프와 하나씩 대조")
+                bad.append(f"{name}: 덤프와 되살린 표의 행 수가 다름(행 수 가림)" if name in hide else
+                           f"{name}: 덤프 {dumped.get(name, 0)}행인데 되살린 표 {restored[name]}행")
+    lines.append(f"- 표 {len(restored)}/{len(tables)}개 · 행 {sum(n for t, n in restored.items() if t not in hide):,}개를 덤프와 하나씩 대조(회원 표 "
+                 f"{len(hide & restored.keys())}개도 대조했고 그 행 수는 뺐습니다)")
 
     # private: 권한 함수와 방아쇠가 여기 있다. 백업 파일에 있는 만큼 되살아났는지 센다.
     functions = len(_PRIVATE_FUNCTION.findall(schema_text))
@@ -324,13 +327,14 @@ def restore(folder: Path, db: Database, live: dict | None, live_tolerance: float
     bad += cron_bad
 
     # 4. 표 사이 연결. 자료 적재 중에는 외래키 검사가 꺼지므로(session_replication_role) 여기서 센다.
-    unlinked = 0
+    unlinked = False
     for fk in db.json(FK_SQL):
         n = db.json(f"select count(*) from {fk['table']} t where {fk['filled']} and not exists (select 1 from {fk['ref']} r where {fk['on']})")
         if fk["auth"]:
-            unlinked += n
+            unlinked = unlinked or n > 0
         elif n:
-            bad.append(f"{fk['name']}: 가리키는 행이 없는 행 {n}개")
+            hidden_fk = fk["table"].split(".")[-1].strip('"') in hide
+            bad.append(f"{fk['name']}: 가리키는 행이 없는 행 {'있음(행 수 가림)' if hidden_fk else f'{n}개'}")
     lines.append("- 로그인 계정은 이 백업에 없습니다" + (" — 회원 표의 행은 있지만 계정과 이어지지 않습니다(Supabase 일일 백업에서만 되살아남)" if unlinked else ""))
 
     # 5. 권한: 로그인하지 않은 사람에게 회원 표가 보이지 않아야 한다

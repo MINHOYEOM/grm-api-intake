@@ -127,7 +127,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python db_backup_verify.py verify --dump work/data.sql --counts work/counts.json \
+          python db_backup_verify.py verify --schema work/schema.sql --dump work/data.sql --counts work/counts.json \
             --report work/verify_report.md --min-ratio 0.99 --require findings,raw_signals --min-tables 20
           cat work/verify_report.md >> "$GITHUB_STEP_SUMMARY"
 

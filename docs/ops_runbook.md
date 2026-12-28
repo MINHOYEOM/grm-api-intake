@@ -95,6 +95,7 @@ handoff 조회는 `Run Date 7일 + Status=New` 필터라 직접 영향은 작지
 - **수동 백업**: 마이그레이션 직전엔 Actions → `GRM DB Backup` → Run workflow, `label` 에 `pre-migration-NNN`.
 - **복원 절차**(Postgres 17 + pgvector 가 있는 곳): ① 아티팩트 zip 안의 `grm-db-<날짜>.tar.gz.gpg` 를 받는다 ② `gpg --import grm-db-backup.SECRET.asc` ③ `gpg --output grm-db.tar.gz --decrypt grm-db-<날짜>.tar.gz.gpg` ④ `tar xzf` → `schema.sql`·`data.sql`·`counts.json`·`verify_report.md` ⑤ 새 DB 에 `psql -f schema.sql`(auth·확장 참조 오류는 정책·트리거 수준이라 표 생성엔 영향 없음, `ON_ERROR_STOP` 끄고 진행) → `psql -f data.sql` ⑥ 표별 `count(*)` 를 `counts.json` 과 대조 ⑦ DB 예약은 `python db_backup_cron.py restore-sql --in cron.json` 이 내는 문장으로 넣는다(pg_cron 이 켜진 DB 에서). 모두 꺼진 상태로 들어가며, 맨 아래 주석의 문장으로 켠다. `cron.json` 은 2026-12-28 뒤의 백업부터 있다.
 - **되살리기 연습**: Actions → `GRM DB Restore Drill` → Run workflow. `fresh` 는 지금 떠서, `artifact` 는 저장된 최근 백업을 풀어 네트워크 없는 임시 DB 에 되살린다. 표별 행 수, 표 사이 연결, 회원 표 권한, 핵심 화면 조회를 대조하고 지운다. `artifact` 는 비밀값 `DB_BACKUP_GPG_PRIVATE_KEY`(암호가 있으면 `DB_BACKUP_GPG_PASSPHRASE`)가 있어야 한다. 넣을지는 대표 판단이고, 넣지 않으면 열쇠 확인은 운영자 PC 에서 한다.
+- **회원 표의 행 수**: 실행 기록은 누구나 보므로 싣지 않는다. 로그인 계정을 가리키거나 회원 번호·이메일 칸이 있는 표를 스키마에서 골라 저절로 가린다(`db_backup_verify.member_tables`). 대조는 다른 표와 똑같이 하고, 실제 숫자는 암호화된 묶음 안 `counts.json` 에 있다.
 - **분기 1회 복원 시험**: 위 절차를 로컬 Docker `pgvector/pgvector:pg17` 에 실제로 수행하고 결과를 이 표 아래 변경 이력에 한 줄 남긴다. 스케줄 실패는 이슈 `GRM DB 백업 실패` 로 뜬다(담당자 배정·20h 스로틀).
 
 ## 7. DB 저장공간 (2026-12-23 신설)

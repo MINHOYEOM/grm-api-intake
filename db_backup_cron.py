@@ -68,6 +68,7 @@ def fetch(ref: str, token: str, attempts: int = 3, pause: float = 5) -> list[dic
                 return jobs_from(json.load(r))
         except urllib.error.HTTPError as e:
             reason, again = f"HTTP {e.code}", e.code >= 500 or e.code == 429
+            e.close()
         except (OSError, ValueError) as e:
             reason, again = type(e).__name__, True
         if not (left and again):

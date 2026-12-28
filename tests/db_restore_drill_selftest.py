@@ -139,6 +139,7 @@ CASES = {
     "운영보다 행이 크게 모자람": (SCHEMA, data(findings=150), COUNTS, LIVE, "findings: 덤프 150"),
     "지적 표가 빔": (SCHEMA, data(findings=0), COUNTS, LIVE, "덤프 0행"),
     "같은 회원 행이 두 번(중복 열쇠)": (SCHEMA, data(members=((U1, CANARY), (U1, CANARY))), COUNTS, LIVE, "자료 적재 오류: 23505"),
+    "회원 표의 행이 덤프에서 빠짐": (SCHEMA, data(members=()), COUNTS, LIVE, "firm_watchlist: 라이브에는 행이 있는데 덤프 0행"),
     "회원 자료의 형식이 틀림": (SCHEMA, data(members=((CANARY, CANARY), (U2, "x"))), COUNTS, LIVE, "자료 적재 오류: 22P02"),
     "가리키는 원문이 없음": (SCHEMA, swap(data(), "f5\tr5\t", "f5\tr99999\t"), COUNTS, LIVE, "findings_raw_fkey: 가리키는 행이 없는 행 1개"),
     "표 만들기가 빠짐": (swap(SCHEMA, 'CREATE TABLE IF NOT EXISTS "public"."findings" (', 'CREATE TABLE IF NOT EXISTS "public"."findings" (oops'), data(), COUNTS, LIVE,
@@ -261,6 +262,7 @@ def main() -> int:
             start_database()
             code, out = cli("restore", "--dir", str(folder), "--container", NAME, "--live", str(folder / "live.json"), "--min-tables", "4")
             extra = "= 화면에 나오는 160 + 숨긴 40(non_pharma 20, rejected 20)" in out and "함수 2개 · 표 1개 · 행 3개" in out and "예약 2개를 꺼진 상태로" in out
+            extra = extra and "행 400개를" in out and "회원 표 2개도" in out
             check(name, (code == 0 and "연습: 합격" in out and extra) if want is None else (code == 1 and want in out), out)
         for i, (name, (cron, want)) in enumerate(CRON_CASES.items()):
             write(td / f"s{i}", SCHEMA, data(), COUNTS, cron)

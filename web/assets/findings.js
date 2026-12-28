@@ -104,6 +104,19 @@
   // 영어 화면이 /en/assets/... 로 가서 404 — 실제로 그렇게 죽어 있었다).
   var assetRoot = (cfg.getAttribute("data-asset-root") || "").trim();
 
+  // [내용부터 2026-12-28] 구독 칸은 #fnd-results 안에 하나 있다(셋째 문서 뒤). 목록을 갈 때 칸은 제자리에 두고
+  // 둘레만 바꾼다 — 칸을 떼었다 붙이면 이메일을 쓰던 사람의 커서가 사라진다. 칸이 없는 화면에서는 종전과 같다.
+  var subBox = resultsEl.querySelector ? resultsEl.querySelector(".grm-inl") : null;
+  function clearResults() {
+    if (!subBox) { resultsEl.textContent = ""; return; }
+    Array.prototype.slice.call(resultsEl.childNodes).forEach(function (n) { if (n !== subBox) resultsEl.removeChild(n); });
+  }
+  function fillResults(cards) {
+    cards.forEach(function (n, i) {
+      if (subBox && i < 3) resultsEl.insertBefore(n, subBox); else resultsEl.appendChild(n);
+    });
+  }
+
   function showState(which) {
     loadingEl.hidden = which !== "loading";
     errorEl.hidden = which !== "error";
@@ -632,6 +645,7 @@
     state.category_code = state.category_code === code ? "" : code;
     if (sel) sel.value = state.category_code;
     currentPage = 1; // [페이지네이션] 필터 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -642,6 +656,7 @@
     state.month = state.month === month ? "" : month;
     if (sel) sel.value = state.month;
     currentPage = 1; // [페이지네이션] 필터 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -651,6 +666,7 @@
     state.q = state.q === name ? "" : name;
     if (qInput) qInput.value = state.q;
     currentPage = 1; // [페이지네이션] 검색어 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -2191,10 +2207,10 @@
     showState("none");
     hidePager();
     if (hasDash) dashEl.hidden = true; // 문서 1건뿐이라 대시보드는 의미가 없다(파괴 아님 — 숨김만)
-    resultsEl.textContent = "";
+    clearResults();
     countEl.textContent = "";
     var doc = buildDocCard(deepLinkDocRows, "");
-    resultsEl.appendChild(doc.card);
+    fillResults([doc.card]);
     showDeepLinkFoundBanner();
     var targetId = deepLinkParam;
     // 마무리(펼침·측정·도달)는 rAF + setTimeout 이중 스케줄(finalized 가드로 1회만 실행)
@@ -2358,18 +2374,18 @@
     showState("none");
     hidePager();
     if (hasDash) dashEl.hidden = true;
-    resultsEl.textContent = "";
+    clearResults();
     countEl.textContent = "";
     countEl.appendChild(document.createTextNode(_t("유사 문구 {n}건", { n: items.length.toLocaleString("ko-KR") })));
-    var frag = document.createDocumentFragment();
+    var cards = [];
     items.forEach(function (item) {
       var row = mapSimilarItemToRow(item);
       var built = buildCard(row, "");
       appendSimilarDupBadge(built.card, item);
       appendSimilarDeepLink(built.card, item.finding_id);
-      frag.appendChild(built.card);
+      cards.push(built.card);
     });
-    resultsEl.appendChild(frag);
+    fillResults(cards);
   }
 
   // 토글 아이콘/on-상태만 갱신(DOM 재생성 없음) — buildFacetSkeleton() 옵션 갱신 관례와 동형.
@@ -2504,7 +2520,7 @@
 
     syncStateToUrl(); // [페이지네이션] ?page= 도 여기서 함께 반영(currentPage 확정 이후)
 
-    resultsEl.textContent = "";
+    clearResults();
     if (!LAST.documents.length) {
       showState("empty");
       hidePager();
@@ -2520,16 +2536,16 @@
       if (n.indexOf(" ") !== -1) HL_EXTRA.push(n.replace(/\s+/g, ""));
     });
     if (query && query.indexOf(" ") === -1 && /[가-힣]/.test(query)) HL_EXTRA.push(query);
-    var frag = document.createDocumentFragment();
+    var cards = [];
     var built = [];
     // doc.findings = 이 문서에서 **매치된 지적만**(문서 전체가 아니다). 페이지 경계에서
     // 문서가 쪼개지지 않는 것은 서버가 문서 단위로 페이지를 나눈 결과다.
     LAST.documents.forEach(function (doc) {
       var d = buildDocCard(doc.findings, query);
-      frag.appendChild(d.card);
+      cards.push(d.card);
       built = built.concat(d.built);
     });
-    resultsEl.appendChild(frag);
+    fillResults(cards);
     renderPager(currentPage, totalPages, false); // moreMayExist=false — 총 페이지가 exact 라 "+" 표기가 성립하지 않는다
     // [M10b P1] "자세히 보기" 버튼 표시 여부 — DOM 삽입 후(레이아웃 확정) 1회 rAF 로 판정.
     // 본문이 3줄을 넘겨 잘렸거나(scrollHeight>clientHeight) 부가 섹션이 있으면 노출,

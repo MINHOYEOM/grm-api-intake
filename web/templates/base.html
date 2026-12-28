@@ -982,8 +982,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 .sub-form input.grm-code{width:220px;max-width:100%;height:52px;border:1.5px solid var(--line-2);border-radius:var(--rad-s);background:var(--canvas);padding:0 18px;font-family:var(--sans);font-size:18px;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)}
 .grm-inl-form input.grm-code:focus,.sub-form input.grm-code:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-tint)}
 .grm-cta-form input.grm-code{min-width:150px;font-variant-numeric:tabular-nums}
-/* 확인 메일을 기다리는 동안(html.grm-sub-wait) — 오른쪽 아래 홍보 카드가 코드 넣는 하단 팝업을 덮지 않게 내리고, 팝업 안내 글자를 읽히는 크기로. */
-.grm-sub-wait .grm-promo{display:none!important}
+/* 확인 메일을 기다리는 동안(html.grm-sub-wait) — 팝업 안내 글자를 읽히는 크기로. */
 .grm-sub-wait .grm-cta-txt span{font-size:13px}
 .grm-ts{flex:1 0 100%}
 </style>
@@ -1410,8 +1409,9 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     }
     return false;
   }
-  // 국문 오른쪽 아래 카드(site-promo.js .one)도 같은 질문지를 말한다 — 떠 있는 동안은 이 창이 기다린다(쓰는 중이면 그대로 둔다).
-  function cardUp(){var p=document.querySelector('.grm-promo.one');return !!p&&p.getClientRects().length>0&&p.style.visibility!=='hidden';}
+  // 국문 안내 카드(site-promo.js .one, 본문 맨 끝)도 같은 질문지를 말한다 — 카드가 **화면에 보이는 동안만** 이 창이 기다린다(쓰는 중이면 그대로 둔다).
+  // 카드는 늘 페이지에 있으므로 '있다'로 판정하면 국문에서 이 창이 영영 안 뜬다.
+  function cardUp(){var p=document.querySelector('.grm-promo.one'),r=p&&p.getBoundingClientRect();return !!r&&r.height>0&&r.top<innerHeight&&r.bottom>0;}
   function tick(){
     if(el.hasAttribute('data-done'))return;                      // 방금 여기서 구독을 마쳤다 — 받기 링크를 닫기 전까지 둔다
     if(hidden()){el.classList.remove('on');return;}

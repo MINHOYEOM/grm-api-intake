@@ -1,6 +1,7 @@
 /* 회원 화면의 실제 자료 — GRM_MEMBER_SOURCE 의 계약은 member-company-data.js 머리에 있다.
    저장 표 221(회원)·222(허가)·224(시그널)의 함수만 부른다. 표를 주소로 직접 부르지 않는다.
    모두 rpc 의 본문(POST)으로 보낸다 — 회사·제품·원료 이름이 주소나 접속 기록에 남지 않게 { get: true } 를 쓰지 않는다.
+   알림 메일은 member_alert_status·member_alert_set 두 함수다. 켤 때만 newsletter-optin 의 읽기 전용 조회를 먼저 부른다.
    오류에는 함수 이름만 담는다. 서버가 돌려준 글에는 회원이 넣은 값이 섞일 수 있다. */
 (function (root) {
   "use strict";
@@ -62,7 +63,7 @@
     onSession: function (cb) {
       if (!sb) { cb(null); return; }
       // 로그인 알림 안에서 바로 rpc 를 부르면 라이브러리의 잠금에 걸려 멈춘다 — 한 박자 뒤에 알린다.
-      var tell = function (s) { setTimeout(function () { cb(s && s.user ? { id: s.user.id } : null); }, 0); };
+      var tell = function (s) { setTimeout(function () { cb(s && s.user ? { id: s.user.id, email: s.user.email || "" } : null); }, 0); };
       sb.auth.onAuthStateChange(function (evt, s) { pending = null; if (!s) { found = {}; mine = ""; } tell(s); });
     },
     searchCompanies: function (q) {
@@ -124,6 +125,17 @@
         (list || []).forEach(function (n) { out[n.signal] = { status: n.status, memo: n.memo, at: n.updated_at }; });
         return out;
       });
+    },
+    getAlerts: function () { return call("member_alert_status"); },
+    // 수신 거부한 주소는 켜도 메일이 가지 않는다. 켜기 전에 묻고, 답을 듣지 못하면 켜지 않는다.
+    saveAlerts: function (on, lang) {
+      var open = !on ? Promise.resolve() : !sb ? Promise.reject(new Error("member: off")) :
+        Promise.resolve(sb.functions.invoke("newsletter-optin", { body: { action: "status" } })).then(function (r) {
+          var st = r && !r.error && r.data && r.data.ok ? r.data.status : "";
+          if (st === "blocked_unsubscribed") { var e = new Error("member: blocked"); e.blocked = true; throw e; }
+          if (st !== "subscribed" && st !== "none") throw new Error("member: newsletter-optin");
+        });
+      return open.then(function () { return call("member_alert_set", { p_enabled: on, p_lang: lang }); });
     },
     saveNote: function (sid, n) { return call("member_note_set", { p_signal: sid, p_status: n.status, p_memo: n.memo || "" }).then(function () { return true; }); }
   };

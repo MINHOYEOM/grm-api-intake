@@ -175,7 +175,7 @@
   }
   var down = mode === "error", tries = 0;
   root.GRM_MEMBER_SOURCE = {
-    onSession: function (cb) { root.GRM_MEMBER_SAMPLE.signOut = function () { cb(null); }; cb(mode === "guest" ? null : { id: "sample" }); },
+    onSession: function (cb) { root.GRM_MEMBER_SAMPLE.signOut = function () { cb(null); }; cb(mode === "guest" ? null : { id: "sample", email: "qa@example.com" }); },
     searchCompanies: function (q) {
       var P = root.GRM_MEMBER_PURE, k = P.companyKey(q);
       return reply(DB.filter(function (c) {
@@ -208,6 +208,18 @@
       var s = store(); s.answers = s.answers || {};
       seqs.forEach(function (x) { var k = sid + "|" + x; (s.answers[k] = s.answers[k] || {})[q] = v; });
       put(s); return reply(true);
+    },
+    getAlerts: function () {
+      var day = function (n) { return new Date(Date.now() + 9 * 3600e3 - n * 864e5).toISOString().slice(0, 10); }, s = store();
+      var on = s.mail === undefined ? mode === "bounce" || mode === "unsub" : s.mail, bad = on && { bounce: "bounce", unsub: "unsubscribed" }[mode];
+      return reply({ enabled: on, lang: "ko", last_ok: bad ? day(12) : null, lost_since: bad ? day(6) : null, lost_count: bad ? 2 : 0, reason: bad || null,
+        lost: bad ? [{ day: day(4), items: [{ signal: "sample-notice", kind: "check", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions" }] },
+          { day: day(6), items: [{ signal: "sample-gone", kind: "new", title: null, title_en: null }] }] : [] }, mode === "nomail");
+    },
+    saveAlerts: function (on) {
+      if (on && mode === "blocked") return reply().then(function () { var e = new Error("sample"); e.blocked = true; throw e; });
+      if (mode === "nosave") return reply(null, true);
+      var s = store(); s.mail = on; put(s); return reply({ enabled: on, reason: null });
     },
     getNotes: function () { return reply(store().notes || {}); },
     saveNote: function (sid, n) { var s = store(); s.notes = s.notes || {}; s.notes[sid] = n; put(s); return reply(true); },

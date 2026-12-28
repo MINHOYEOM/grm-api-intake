@@ -3,7 +3,7 @@
    저장 표가 확정되면 GRM_MEMBER_SOURCE 를 채우는 파일(지금은 member-company-sample.js)만 바꾼다.
 
    GRM_MEMBER_SOURCE 가 갖출 것 — 모두 Promise 를 돌려주고, 실패는 reject 한다.
-     onSession(cb)                cb(null | {id}) — 로그인 상태가 바뀔 때마다
+     onSession(cb)                cb(null | {id, email}) — 로그인 상태가 바뀔 때마다
      searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[]}]
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
@@ -15,6 +15,9 @@
      saveAnswers(signalId, seqs, question, value)
      getReports() / saveReport(signalId, seq, reason)   reason 이 "" 면 취소
      getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·doing·done·not_applicable
+     getAlerts()                  {enabled, lang, last_ok, lost_since, lost_count, reason, lost:[{day, items:[{signal, kind, title, title_en}]}]}
+     saveAlerts(on, "ko"|"en")    {enabled, reason}   수신 거부한 주소면 reject 하고 오류에 blocked: true
+     reason 은 bounce(반송)·unsubscribed(수신 거부)·null, kind 는 late·due7·due30·due90·check·new.
    removeRegistration 은 답·알림·처리 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다.
@@ -259,12 +262,12 @@
     ]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; });
   }
 
-  var cache = {};
+  var cache = {}, bell = null;   // bell = 알림 메일 상태
   var api = {
     onSession: function (cb) {
       var s = root.GRM_MEMBER_SOURCE;
       if (!s) { cb(null); return; }
-      s.onSession(function (u) { cache = {}; cb(u); });
+      s.onSession(function (u) { cache = {}; bell = null; cb(u); });
     },
     searchCompanies: function (q) {
       if (companyKey(q).length < 2) return Promise.resolve([]);
@@ -272,7 +275,7 @@
     },
     registration: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.getRegistration(); }); },
     register: function (id) { cache = {}; return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }); },
-    unregister: function () { cache = {}; return guard(function () { return root.GRM_MEMBER_SOURCE.removeRegistration(); }); },
+    unregister: function () { cache = {}; bell = null; return guard(function () { return root.GRM_MEMBER_SOURCE.removeRegistration(); }); },
     // 제품과 시그널을 한 번에 — 화면마다 다른 숫자가 나오지 않게 모든 개수는 이 결과에서 센다.
     load: function (company) {
       if (cache.id === company.id) return cache.p;
@@ -314,7 +317,22 @@
     note: function (state, sid, note) {
       return guard(function () { return root.GRM_MEMBER_SOURCE.saveNote(sid, note); }).then(function () { state.notes[sid] = note; recount(state); });
     },
-    clear: function () { cache = {}; }
+    alerts: function () {
+      if (!bell) { var p = bell = guard(function () { return root.GRM_MEMBER_SOURCE.getAlerts(); }).then(function (r) {
+        if (!r || typeof r.enabled !== "boolean") throw new Error("member: alerts");
+        return r;
+      }); p.catch(function () { if (bell === p) bell = null; }); }
+      return bell;
+    },
+    // 서버가 돌려준 켬·끔이 고른 것과 같을 때만 저장된 것으로 친다.
+    setAlerts: function (on, lang) {
+      return guard(function () { return root.GRM_MEMBER_SOURCE.saveAlerts(on, lang); }).then(function (r) {
+        bell = null;
+        if (!r || r.enabled !== on) throw new Error("member: alerts");
+        return api.alerts().catch(function () { return { enabled: on, reason: r.reason || null, lost: [] }; });
+      }, function (e) { bell = null; throw e; });
+    },
+    clear: function () { cache = {}; bell = null; }
   };
   function recount(state) {
     var order = state.order;   // 답을 고르는 동안 줄이 자리를 바꾸지 않게 처음 순서를 지킨다

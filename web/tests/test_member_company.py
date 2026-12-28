@@ -227,7 +227,7 @@ globalThis.location = {hostname: HOST, search: ''};
 
 # 실제 자료 연결을 가짜 서버(221·222·224 함수와 같은 이름·모양)로 돌린다.
 LIVE = r"""
-const calls = [], seen = [], S = {items: [], ans: [], notes: []}; let fail = '', at = 0;
+const calls = [], seen = [], S = {items: [], ans: [], notes: [], mail: false}; let fail = '', at = 0;
 const row = i => ({item_seq: String(200000000 + i), item_name: '가상정' + i, entp_name: '가상제약', entp_no: '1', cancel_name: '정상', main_ingr_raw: '[M1]가상성분', ingr_raw: '[M2]가상첨가제'});
 const rows = Array.from({length: 1203}, (_, i) => row(i));
 const FN = {
@@ -246,12 +246,15 @@ const FN = {
   member_answer_list: () => S.ans,
   member_note_set: a => { S.notes = [{signal: a.p_signal, status: a.p_status, memo: a.p_memo, updated_at: 'x'}]; return null; },
   member_note_list: () => S.notes,
-  member_data_clear: () => { S.items = []; S.ans = []; S.notes = []; return 3; }
+  member_alert_status: () => ({enabled: S.mail, lang: 'ko', last_ok: null, lost_since: null, lost_count: 0, reason: null, lost: []}),
+  member_alert_set: a => { S.mail = a.p_enabled; S.lang = a.p_lang; return {enabled: stuck ? !S.mail : S.mail, reason: null}; },
+  member_data_clear: () => { S.mail = false; S.items = []; S.ans = []; S.notes = []; return 3; }
 };
-let auth;
+let auth, optin = {data: {ok: true, status: 'none'}}, asked = [], stuck = false;
 globalThis.document = {getElementById: () => ({getAttribute: k => k})};
 globalThis.supabase = {createClient: () => ({
   auth: {onAuthStateChange: f => { auth = f; }},
+  functions: {invoke: (fn, o) => { asked.push([fn, o.body]); return Promise.resolve(optin); }},
   rpc: (fn, args, opt) => { calls.push([fn, Object.keys(args), opt === undefined]); return Promise.resolve(fn === fail ? {error: {message: '가상제약 비밀'}} : {data: JSON.parse(JSON.stringify(FN[fn](args)))}); }
 })};
 %s
@@ -275,6 +278,15 @@ globalThis.supabase = {createClient: () => ({
   const k = calls.length; await GRM_MEMBER_SOURCE.saveAnswers('n:1', Array.from({length: 4500}, (_, i) => String(200000000 + i)), 'track', 'data'); out.chunks = calls.length - k;
   out.detail = (await D.product('200000007')).docs;
   fail = 'mfds_permit_items_for_firm'; D.clear(); out.error = await D.load(c).then(() => 'ok', e => e.message); fail = '';
+  const flip = on => D.setAlerts(on, 'en').then(r => r.enabled, e => e.blocked ? 'blocked' : 'failed'), saved = () => S.mail;
+  out.mail = [(await D.alerts()).enabled];
+  optin = {data: {ok: true, status: 'blocked_unsubscribed'}}; out.mail.push(await flip(true), saved());
+  optin = {error: {message: 'x'}}; out.mail.push(await flip(true), saved());
+  optin = {data: {ok: true, status: 'subscribed'}}; out.mail.push(await flip(true), saved(), S.lang);
+  const q = asked.length; out.mail.push(await flip(false), saved(), asked.length - q);
+  stuck = true; out.mail.push(await flip(false)); stuck = false;
+  out.asked = [...new Set(asked.map(x => JSON.stringify(x)))]; delete S.lang; delete S.mail;
+  const wipe = FN.member_data_clear; FN.member_data_clear = () => { const r = wipe(); delete S.mail; return r; };
   await D.unregister(); out.after = [S, await D.registration()];
   out.fns = [...new Set(calls.map(x => x[0]))].sort(); out.post = calls.every(x => x[2]);
   console.log(JSON.stringify(out));
@@ -301,7 +313,7 @@ class LiveSourceTest(unittest.TestCase):
 
     def test_only_the_agreed_functions_and_never_in_the_address(self):
         known = {"member_item_add", "member_item_remove", "member_item_list", "member_note_set", "member_note_list", "member_answer_set",
-                 "member_answer_remove", "member_answer_list", "member_data_clear", "member_signal_list",
+                 "member_answer_remove", "member_answer_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
                  "mfds_permit_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
@@ -309,13 +321,19 @@ class LiveSourceTest(unittest.TestCase):
         for word in (".from(", "fetch(", "/rest/", "console.", "location", "localStorage"):
             self.assertNotIn(word, code)
         sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
-        for fn in known - {"member_signal_list"}:   # 224 는 아직 main 에 없다
+        for fn in known - {"member_signal_list", "member_alert_status", "member_alert_set"}:   # 224 와 알림 함수는 아직 main 에 없다
             self.assertIn(f"function public.{fn}(", sql)
-        for arg in set(re.findall(r"\bp_[a-z_]+(?=:)", code)):
+        self.assertIn('call("member_alert_set", { p_enabled: on, p_lang: lang })', code)
+        for arg in set(re.findall(r"\bp_[a-z_]+(?=:)", code)) - {"p_enabled", "p_lang"}:
             self.assertRegex(sql, rf"\b{arg}\b")
 
     def test_session_is_told_after_the_auth_callback(self):
         self.assertEqual((self.o["sync"], self.o["who"]), (0, ["u1", None]))
+
+    def test_alert_mail_is_on_only_when_it_can_arrive(self):
+        # 수신 거부했거나 확인하지 못하면 켜지 않는다. 끌 때는 묻지 않는다. 서버 답이 고른 것과 다르면 저장된 것으로 치지 않는다.
+        self.assertEqual(self.o["mail"], [False, "blocked", False, "failed", False, True, True, "en", False, False, 0, "failed"])
+        self.assertEqual(self.o["asked"], ['["newsletter-optin",{"action":"status"}]'])
 
     def test_registration(self):
         self.assertIsNone(self.o["before"])

@@ -71,6 +71,7 @@
   var TAB_OF = { signals: "signals", signal: "signals", register: "signals", products: "products", product: "products", firms: "firms", saved: "saved", quiz: "quiz" };
   var user, company = null, reg = "wait", state = null, turn = 0;
   var filter = { q: "", ex: "", st: "active", sort: "signal", n: PAGE };
+  var mail = {}, jumped = false, bell = el("section", { id: "alerts", "class": "mc-bell" }), lost = el("section");
   var root = el("div", { "class": "mc", id: "mc" }), nav = el("nav", { "class": "mc-tabs", "aria-label": T("마이페이지", "My page") });
   var view = el("div", { "class": "mc-view" }), live = el("p", { "class": "mc-sr", role: "status" });
 
@@ -158,7 +159,7 @@
     }, 8000);
   }
   function failed(retry) {
-    put([h1(T("자료를 불러오지 못했습니다", "Could not load the data")), button("mc-btn", T("다시 시도", "Try again"), retry)]);
+    put([h1(T("자료를 불러오지 못했습니다", "Could not load the data")), button("mc-btn", T("다시 시도", "Try again"), retry), user ? bell : null]); jump();
     live.textContent = T("자료를 불러오지 못했습니다", "Could not load the data");
   }
   function guest() {
@@ -184,7 +185,7 @@
       state = s;
       if (h.v === "product") { product(h.id, mine, moved); return; }
       if (h.v === "products") products(); else if (h.v === "signal") signal(h.id); else home();
-      settle(moved, view);
+      settle(moved, view); jump();
     }).catch(function () { if (mine === turn) failed(function () { show(); }); });
   }
   function settle(moved, box) {
@@ -195,9 +196,69 @@
     if (h) h.focus({ preventScroll: true });
   }
 
+  // ── 알림 메일 ─────────────────────────────────────────────
+  // mail.d: 없음 = 아직 모름, null = 확인하지 못함. 켬·끔은 저장이 끝난 답으로만 바뀐다.
+  function loadMail() {
+    var who = user;
+    mail = {}; drawMail();
+    D.alerts().then(function (d) {
+      if (who !== user) return;
+      mail.d = d; drawMail();
+      var b = document.getElementById("mc-mail");
+      if (b && !b.dataset.set) b.checked = d.enabled;
+    }, function () { if (who === user) { mail.d = null; drawMail(); } });
+  }
+  function setMail(on) {
+    var who = user;
+    mail.busy = true; mail.err = ""; drawMail(); live.textContent = T("저장 중", "Saving");
+    return D.setAlerts(on, EN ? "en" : "ko").then(function (d) {
+      if (who !== user) return;
+      mail = { d: d }; live.textContent = on ? T("알림 메일을 켰습니다", "Email alerts are on") : T("알림 메일을 껐습니다", "Email alerts are off"); drawMail();
+    }, function (e) {
+      if (who === user) {
+        mail.busy = false;
+        mail.err = e && e.blocked ? T("수신 거부한 주소라 켤 수 없습니다", "This address has unsubscribed, so alerts cannot be turned on")
+          : on ? T("알림 메일을 켜지 못했습니다", "Could not turn on email alerts") : T("알림 메일을 끄지 못했습니다", "Could not turn off email alerts");
+        live.textContent = mail.err; drawMail();
+      }
+      throw e;
+    });
+  }
+  var LOST = { late: T("기한이 지난 제출", "Past-due submission"), due7: T("기한 7일 전", "7 days before deadline"), due30: T("기한 30일 전", "30 days before deadline"),
+    due90: T("기한 90일 전", "90 days before deadline"), check: T("확인 필요", "To confirm"), "new": T("새 시그널", "New signal") };
+  function drawMail() {
+    var d = mail.d, had = bell.contains(document.activeElement);
+    bell.textContent = ""; lost.textContent = "";
+    var act = function (k, text, fn) { return button("mc-btn", text, fn, k); }, b = null;
+    if (d === null) b = act("mail", T("다시 시도", "Try again"), loadMail);
+    else if (d) b = act("mail", mail.busy ? T("저장 중", "Saving") : d.enabled ? T("알림 메일 끄기", "Turn off email alerts") : T("알림 메일 켜기", "Turn on email alerts"),
+      function () { if (!mail.busy) setMail(!d.enabled).catch(function () { /* 화면에 이미 알렸다 */ }); });
+    add(bell, [el("h2", { tabindex: "-1" }, T("알림 메일", "Email alerts")),
+      d === undefined ? el("p", { "class": "mc-wait" }, T("불러오는 중", "Loading")) : d === null ? el("p", null, T("알림 메일 상태를 확인하지 못했습니다", "Could not check email alerts"))
+        : facts([[T("받는 주소", "Sent to"), user && user.email], [T("상태", "Status"), !d.enabled ? T("꺼짐", "Off") : d.reason === "bounce" ? T("반송", "Bounced") : d.reason === "unsubscribed" ? T("수신 거부한 주소", "Unsubscribed address") : T("켜짐", "On")],
+          [T("마지막 도착", "Last delivered"), d.last_ok], [T("보내는 날", "Sent on"), T("새 시그널이 나온 날, 기한 90일·30일·7일 전, 기한이 지난 날", "New signals; 90, 30 and 7 days before a deadline; when a deadline passes")]]),
+      b, mail.err ? el("p", { "class": "mc-err" }, mail.err) : null]);
+    if (had && b) b.focus({ preventScroll: true });
+    if (!d || !d.enabled || !d.reason || !d.lost_count) return;
+    var rows = (d.lost || []).reduce(function (a, x) { return a.concat((x.items || []).map(function (i) { return [x.day, i]; })); }, []), bounce = d.reason === "bounce";
+    add(lost, [el("h2", null, bounce ? T("알림 메일 반송", "Email alerts bounced") : T("알림 메일이 닿지 않음", "Email alerts not delivered")),
+      el("div", { "class": "mc-nn" }, el("b", null, bounce ? T(d.lost_since + "부터 알림 메일 " + N(d.lost_count) + "건 반송", cnt(d.lost_count, "alert") + " bounced since " + d.lost_since)
+        : T(d.lost_since + "부터 알림 메일 " + N(d.lost_count) + "건 닿지 않음, 수신 거부한 주소", cnt(d.lost_count, "alert") + " not delivered since " + d.lost_since + ": unsubscribed address")),
+        d.last_ok ? el("span", { "class": "mc-sub" }, T("마지막 도착 ", "Last delivered ") + d.last_ok) : null),
+      rows.length ? [el("h3", { "class": "mc-lost-h" }, T("메일로 받지 못한 알림", "Alerts you did not receive")), el("ul", { "class": "mc-lines" }, rows.slice(0, 10).map(function (r) {
+        var i = r[1], has = state && state.signals.some(function (s) { return s.id === i.signal; }), name = tx(i, "title") || T("지워진 시그널", "Removed signal");
+        return el("li", null, el("time", { datetime: r[0] }, r[0]), has ? el("div", null, link("mc-p", "signal", i.signal, name, "lost|" + r[0] + i.signal + i.kind)) : ko("div", "", name), el("span", { "class": "mc-sub" }, LOST[i.kind] || ""));
+      })), rows.length > 10 ? el("p", { "class": "mc-sub" }, T("외 " + N(rows.length - 10) + "건", N(rows.length - 10) + " more")) : null] : null]);
+  }
+  // 메일의 '알림 메일 끄기'는 #alerts 로 온다.
+  function jump() {
+    if (location.hash !== "#alerts" || jumped || !view.contains(bell)) return;
+    jumped = true; bell.scrollIntoView(); bell.querySelector("h2").focus({ preventScroll: true });
+  }
+
   // ── 회사 등록 ─────────────────────────────────────────────
   function register() {
-    var mine = turn, seq = 0, timer, list = el("div", { "class": "mc-opts" }), side = el("div", { "class": "mc-side" });
+    var mine = turn, want = null, seq = 0, timer, list = el("div", { "class": "mc-opts" }), side = el("div", { "class": "mc-side" });
     var input = el("input", { id: "mc-co", type: "search", autocomplete: "off", spellcheck: "false", maxlength: "80", on: { input: function () {
       clearTimeout(timer); timer = setTimeout(find, 250);
     } } });
@@ -236,12 +297,20 @@
         var sigs = groups(s).open.slice(0, 4);
         var err = el("p", { "class": "mc-err", role: "alert" });
         var ok = button("mc-btn mc-pri mc-wide", T(cname(c) + " 등록", "Register " + cname(c)), function () {
-          ok.disabled = true; err.textContent = "";
+          var on = box.checked, was = mail.d ? mail.d.enabled : null, who = user;
+          ok.disabled = box.disabled = true; err.textContent = "";
           D.register(c.id).then(function (r) {
-            if (mine !== turn) return;
-            company = r.company; reg = "ok"; filter = { q: "", ex: "", st: "active", sort: "signal", n: PAGE }; go("signals");
-          }).catch(function () { ok.disabled = false; err.textContent = T("등록하지 못했습니다", "Could not register"); });
+            if (who !== user) return;
+            company = r.company; reg = "ok"; filter = { q: "", ex: "", st: "active", sort: "signal", n: PAGE };
+            // 알림은 등록이 끝난 뒤, 지금과 다를 때만 바꾼다. 실패해도 등록은 그대로다.
+            return ((was === null ? on : on !== was) ? setMail(on) : Promise.resolve()).then(function () { return ""; }, function () { return mail.err; }).then(function (bad) {
+              if (mine === turn) go("signals");
+              if (bad && who === user) miss.textContent = live.textContent = bad;
+            });
+          }).catch(function () { ok.disabled = box.disabled = false; err.textContent = T("등록하지 못했습니다", "Could not register"); });
         });
+        var box = el("input", { id: "mc-mail", type: "checkbox", "data-set": want === null ? null : "1", on: { change: function () { want = box.checked; box.dataset.set = "1"; } } });
+        box.checked = want === null ? !!(mail.d && mail.d.enabled) : want;
         side.textContent = "";
         add(side, el("section", { "class": "mc-card" }, el("h2", null, cname(c)),
           facts([[T("정상 제품", "Active products"), N(a)], [T("만료·취하 제품", "Expired or withdrawn"), N(s.products.length - a)],
@@ -249,7 +318,7 @@
             [T("업체허가번호", "Company licence no."), c.entps.map(function (e) { return e.no; }).join(", ")]]),
           sigs.length ? [el("h3", null, T("바로 확인할 시그널", "Signals to check")), el("ul", { "class": "mc-mini" }, sigs.map(function (g) {
             return el("li", null, el("b", null, tx(g, "title")), el("span", null, cnt(g.hits.length, "product")));
-          }))] : null, ok, err));
+          }))] : null, el("label", { "class": "mc-chk" }, box, el("span", null, T("기한·새 시그널 알림 메일 받기", "Email me about deadlines and new signals"))), ok, err));
       }).catch(function () {
         if (n !== chosen || mine !== turn) return;
         side.textContent = "";
@@ -261,7 +330,7 @@
       off = button("mc-lnk", T("등록 해제", "Remove registration"), function () {
         if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = T(cname(company) + " 등록과 입력한 내용을 모두 지우기", "Delete " + cname(company) + " and everything entered"); return; }
         off.disabled = true;
-        D.unregister().then(function () { company = null; state = null; if (mine === turn) go("signals"); })
+        D.unregister().then(function () { company = null; state = null; loadMail(); if (mine === turn) go("signals"); })
           .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제하지 못했습니다. 다시 시도", "Could not remove. Try again"); });
       });
     }
@@ -394,9 +463,10 @@
       return el("div", { "class": x[2] && !i ? "mc-hot" : null }, el("dt", null, x[1]), el("dd", null, N(x[0])));
     }));
     var out = [head(state.products.length ? nums : null)];
-    if (!state.products.length) { put(out.concat(el("p", { "class": "mc-empty" }, T("식약처 허가 제품 없음", "No products licensed by MFDS")))); return; }
+    if (!state.products.length) { put(out.concat(el("p", { "class": "mc-empty" }, T("식약처 허가 제품 없음", "No products licensed by MFDS")), bell)); return; }
     var unsure = state.sources.length ? "" : T("시그널 확인하지 못함", "Signals not checked");
     if (a.late.length) out.push(el("h2", null, T("기한이 지난 제출", "Past-due submissions")), el("div", { "class": "mc-dus" }, a.late.map(due)));
+    drawMail(); out.push(lost);
     if (g.own.length) out.push(el("h2", null, T("회사와 등록 제품의 회수·처분", "Recalls and actions on your company and products")), el("div", { "class": "mc-dus" }, g.own.slice(0, open.own ? 99 : 3).map(action)),
       g.own.length > 3 && !open.own ? more("own", 0, T(N(g.own.length - 3) + "건 더 보기", N(g.own.length - 3) + " more")) : null);
     out.push(el("h2", null, T("다가오는 기한", "Upcoming deadlines")), upcoming(a) || none(unsure || T("확인한 공고에서 걸리는 기한 없음", "No deadlines in the notices checked")));
@@ -406,7 +476,7 @@
     if (g.cases.length) out.push(el("h2", null, T("다른 회사 사례", "Cases at other companies")), cases(g.cases, news));
     if (g.closed.length) out.push(el("h2", null, T("처리한 시그널", "Closed signals")), rows(g.closed));
     if (g.rest.length) out.push(el("h2", null, T("지난 시그널", "Earlier signals")), rows(g.rest));
-    out.push(coverage());
+    out.push(coverage(), bell);
     put(out);
   }
   function cases(list, news) {
@@ -832,7 +902,8 @@
     user = u; company = null; state = null; reg = "wait"; D.clear(); fresh(); shown = null;
     filter = { q: "", ex: "", st: "active", sort: "signal", n: PAGE };
     view.textContent = ""; live.textContent = "";
-    if (u) loadRegistration(); else show();
+    mail = {}; jumped = false; drawMail();
+    if (u) { loadMail(); loadRegistration(); } else show();
   });
   if (user === undefined) show();
 })();

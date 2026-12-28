@@ -229,6 +229,13 @@
 .mc-docs{border-top:1px solid var(--line-2)}
 .mc-docs li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px}
 .mc-ex .mc-sub{color:var(--coral-2);white-space:nowrap;margin:0}
+/* 알림 메일 */
+.mc-bell>.mc-btn{margin-top:20px}
+.mc-bell h2:focus{outline:0}
+.mc-lost-h{font-size:14.5px;font-weight:500;color:var(--muted);margin:26px 0 10px}
+.mc-chk{display:flex;gap:12px;align-items:flex-start;margin-top:28px;min-height:24px;color:var(--ink);cursor:pointer}
+.mc-chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--coral)}
+.mc-chk+.mc-wide{margin-top:18px}
 /* 제품 목록 */
 .mc-filter{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0}
 .mc-filter input{flex:1 1 20em}

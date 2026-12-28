@@ -55,14 +55,15 @@
     return { company: { id: id, name: last.label, name_en: "", former: [], reps: [],
       entps: mine.map(function (m) { return { no: m.key.split("|")[1], name: m.label }; }) }, registered_at: last.created_at };
   }
-  function registration() { return call("member_item_list").then(registered); }
+  var mine = "";   // 등록한 회사의 업체 키
+  function registration() { return call("member_item_list").then(function (list) { var r = registered(list); mine = r ? r.company.id : ""; return r; }); }
 
   root.GRM_MEMBER_SOURCE = {
     onSession: function (cb) {
       if (!sb) { cb(null); return; }
       // 로그인 알림 안에서 바로 rpc 를 부르면 라이브러리의 잠금에 걸려 멈춘다 — 한 박자 뒤에 알린다.
       var tell = function (s) { setTimeout(function () { cb(s && s.user ? { id: s.user.id } : null); }, 0); };
-      sb.auth.onAuthStateChange(function (evt, s) { pending = null; if (!s) found = {}; tell(s); });
+      sb.auth.onAuthStateChange(function (evt, s) { pending = null; if (!s) { found = {}; mine = ""; } tell(s); });
     },
     searchCompanies: function (q) {
       return call("mfds_permit_firm_search", { p_query: q, p_limit: 20 }).then(function (r) {
@@ -82,9 +83,9 @@
         var old = (list || []).filter(function (m) { return m.kind === "company" && keys.indexOf(m.key) < 0; }).map(function (m) { return m.key; });
         return call("member_item_add", { p_items: c.entps.map(function (e, i) { return { kind: "company", key: keys[i], label: c.name }; }) })
           .then(function () { return old.length ? call("member_item_remove", { p_kind: "company", p_keys: old }) : 0; });
-      }).then(function () { return { company: c, registered_at: new Date().toISOString() }; });
+      }).then(function () { mine = c.id; return { company: c, registered_at: new Date().toISOString() }; });
     },
-    removeRegistration: function () { return call("member_data_clear").then(function () { return null; }); },
+    removeRegistration: function () { return call("member_data_clear").then(function () { mine = ""; return null; }); },
     listProducts: function (c) {
       var page = function (o) { return call("mfds_permit_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: PAGE, p_offset: o }); };
       return page(0).then(function (first) {
@@ -99,7 +100,8 @@
       });
     },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
-    listSignals: function () { return call("member_signal_list").then(function (r) { return r || { sources: [], items: [] }; }); },
+    // 등록한 회사는 담은 허가번호로(메일과 같은 범위), 고르는 중인 후보는 업체 키로 미리 본다.
+    listSignals: function (c) { return call("member_signal_list", c.id === mine ? {} : { p_entp_key: c.id }).then(function (r) { return r || { sources: [], items: [] }; }); },
     getAnswers: function () {
       return answers().then(function (list) {
         var out = {};

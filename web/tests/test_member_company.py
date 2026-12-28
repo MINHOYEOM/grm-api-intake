@@ -220,7 +220,7 @@ globalThis.location = {hostname: HOST, search: ''};
 
 # 실제 자료 연결을 가짜 서버(221·222·224 함수와 같은 이름·모양)로 돌린다.
 LIVE = r"""
-const calls = [], T = [], S = {items: [], ans: [], notes: []}; let fail = '', at = 0;
+const calls = [], seen = [], S = {items: [], ans: [], notes: []}; let fail = '', at = 0;
 const row = i => ({item_seq: String(200000000 + i), item_name: '가상정' + i, entp_name: '가상제약', entp_no: '1', cancel_name: '정상', main_ingr_raw: '[M1]가상성분', ingr_raw: '[M2]가상첨가제'});
 const rows = Array.from({length: 1203}, (_, i) => row(i));
 const FN = {
@@ -230,7 +230,7 @@ const FN = {
     {entp_key: '번호없음', entp_name: '번호없음', total: 1, active: 1, numbers: [{entp_no: null, entp_name: '번호없음'}]}]}),
   mfds_permit_items_for_firm: a => ({total: rows.length, items: rows.slice(a.p_offset, a.p_offset + a.p_limit), synced: {at: '2026-12-28T09:40:00Z'}}),
   mfds_permit_item_detail: a => ({...row(0), item_seq: a.p_item_seq, doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE'}}),
-  member_signal_list: () => ({sources: [{name: 'p', ok_at: new Date().toISOString()}, {name: 'n', ok_at: null}], items: [{id: 'n:1', title: 't', match: {seqs: ['200000001']}}]}),
+  member_signal_list: a => (seen.push(a.p_entp_key || null), {sources: [{name: 'p', ok_at: new Date().toISOString()}, {name: 'n', ok_at: null}], items: [{id: 'n:1', title: 't', match: {seqs: ['200000001']}}]}),
   member_item_list: () => S.items,
   member_item_add: a => { a.p_items.forEach(x => { S.items = S.items.filter(y => y.key !== x.key).concat({...x, mark: null, created_at: new Date(1e12 + 1000 * at++).toISOString()}); }); return 1; },
   member_item_remove: a => { S.items = S.items.filter(y => !a.p_keys.includes(y.key)); return 1; },
@@ -256,10 +256,10 @@ globalThis.supabase = {createClient: () => ({
   await new Promise(r => setTimeout(r, 5)); auth('SIGNED_OUT', null); await new Promise(r => setTimeout(r, 5)); out.who = who;
   out.before = await D.registration();
   const f = await D.searchCompanies('가상'); out.found = f.map(c => [c.id, c.name_en, c.entps.length]);
-  await D.register('둘째'); await D.register('가상제약');
+  await D.load(f[0]); await D.register('둘째'); await D.load(f[0]); await D.register('가상제약');
   out.items = S.items.map(x => [x.kind, x.key, x.label]);
   const c = (await D.registration()).company; out.company = [c.id, c.name, c.entps.map(e => e.no)];
-  const s = await D.load(c); out.load = [s.products.length, s.total, s.stale, s.as_of, s.signals.map(x => x.hits.length)];
+  const s = await D.load(c); out.seen = seen.slice(); out.load = [s.products.length, s.total, s.stale, s.as_of, s.signals.map(x => x.hits.length)];
   await D.answer(s, 'n:1', ['200000001'], 'submitted_plan', 'yes'); await D.report(s, 'n:1', '200000001', 'wrong');
   await D.note(s, 'n:1', {status: 'doing', memo: 'm'});
   D.clear(); let t = await D.load(c); out.saved = JSON.parse(JSON.stringify([t.answers, t.reports, t.notes]));
@@ -316,6 +316,10 @@ class LiveSourceTest(unittest.TestCase):
         self.assertEqual(self.o["items"], [["company", "가상제약|1", "가상제약(주)"], ["company", "가상제약|2", "가상제약(주)"]])
         self.assertEqual(self.o["company"], ["가상제약", "가상제약(주)", ["1", "2"]])
         self.assertEqual(self.o["after"], [{"items": [], "ans": [], "notes": []}, None])
+
+    def test_candidate_is_previewed_and_the_registered_one_is_not_named(self):
+        # 등록 전, 다른 회사를 등록한 채 새 후보를 고를 때, 등록한 뒤
+        self.assertEqual(self.o["seen"], ["가상제약", "가상제약", None])
 
     def test_all_pages_and_saved_answers(self):
         self.assertEqual(self.o["load"], [1203, 1203, False, "2026-12-28T09:40:00Z", [1]])

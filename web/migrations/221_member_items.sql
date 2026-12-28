@@ -16,7 +16,7 @@
 --   보여 줄 제품 = 회사의 허가 제품 − hidden + added. 뺀 것을 되돌리려면 그 줄을 지운다.
 -- ★키: company = '업체 키|업체 허가번호'(entp_key|entp_no — 이름이 같은 회사가 섞이지 않게), product = 품목기준코드(item_seq),
 --   ingredient = 성분 묶음 키(group_key).
--- ★상한: 회사 5 · 제품 예외 500 · 원료 500 · 메모 2,000건, 메모 한 건 2,000자.
+-- ★상한(잠정 — 허가 자료 전체를 받아 회사별 허가번호 수를 센 뒤 정한다): 회사 5(허가번호가 여럿이어도 업체 키가 같으면 한 회사, 줄은 50까지) · 제품 예외 500 · 원료 500 · 메모 2,000건, 메모 한 건 2,000자.
 -- ★삭제: 하나씩, 한꺼번에(member_data_clear), 계정 삭제 때 함께(on delete cascade).
 --
 -- 적용 후 확인:
@@ -87,7 +87,8 @@ begin
   for u in select distinct n.user_id from new_rows n order by 1 loop
     perform pg_catalog.pg_advisory_xact_lock(221, pg_catalog.hashtext(u::text));
     if exists (select 1 from public.member_item m where m.user_id = u group by m.kind
-               having count(*) > case m.kind when 'company' then 5 else 500 end) then
+               having count(*) > case m.kind when 'company' then 50 else 500 end
+                   or (m.kind = 'company' and count(distinct split_part(m.item_key, '|', 1)) > 5)) then
       raise exception 'member_item: limit reached' using errcode = '54000';
     end if;
   end loop;

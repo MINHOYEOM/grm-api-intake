@@ -130,8 +130,12 @@ select public.t_denied(format('insert into public.member_item (user_id, kind, it
 select set_config('request.jwt.claim.sub', :'c', false);
 create function pg_temp.items(k text, n int, start int default 1) returns jsonb language sql as $$
   select jsonb_agg(jsonb_build_object('kind', k, 'label', 'SECRET', 'mark', case k when 'product' then 'hidden' end,
-    'key', case k when 'company' then 'SECRET|' || g when 'product' then (200000000 + g)::text else 'SECRET' || g end)) from generate_series(start, start + n - 1) g $$;
+    'key', case k when 'company' then 'SECRET' || g || '|1' when 'product' then (200000000 + g)::text else 'SECRET' || g end)) from generate_series(start, start + n - 1) g $$;
 select public.t_is(public.member_item_add(pg_temp.items('company', 5)), 5, 'company cap');
+-- 허가번호가 여럿이어도 업체 키가 같으면 한 회사다. 줄 수는 50까지
+select public.t_is(public.member_item_add((select jsonb_agg(jsonb_build_object('kind', 'company', 'key', 'SECRET1|' || g, 'label', 'SECRET')) from generate_series(2, 46) g)), 45, 'one company, many numbers');
+select public.t_denied('select public.member_item_add(''[{"kind":"company","key":"SECRET1|47","label":"SECRET"}]'')', '54000');
+select public.t_is(public.member_item_remove('company', (select array_agg('SECRET1|' || g) from generate_series(2, 46) g)), 45, 'back to five');
 select public.t_is(public.member_item_add(pg_temp.items('product', 500)), 500, 'product cap');
 select public.t_is(public.member_item_add(pg_temp.items('ingredient', 500)), 500, 'ingredient cap');
 select public.t_is(public.member_item_add(pg_temp.items('product', 500)), 0, 'same again at the cap');

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T12:21:58Z",
+ "generated_at": "2026-12-28T12:32:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52293834673,
+    "databaseId": 52294570784,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-28T12:25:44Z",
+    "updatedAt": "2026-12-28T12:26:09Z",
+    "headBranch": "feat/content-first-1228",
+    "displayTitle": "첫 화면에 내용부터: 문서·검색 화면 순서, 안내 카드는 본문 끝으로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52294570784"
+   },
+   {
+    "databaseId": 52294562833,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T12:25:41Z",
+    "updatedAt": "2026-12-28T12:29:57Z",
+    "headBranch": "claude/member-company-1228",
+    "displayTitle": "feat(member): 마이페이지 회사 등록·제품·시그널 화면 (스위치 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52294562833"
+   },
+   {
+    "databaseId": 52294537116,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T12:25:32Z",
+    "updatedAt": "2026-12-28T12:30:37Z",
+    "headBranch": "fix/reader-words-2-1228",
+    "displayTitle": "이용안내를 실제 카드에 맞추고 남은 내부 표현 고치기(국문·영문)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52294537116"
+   },
+   {
+    "databaseId": 52293834673,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
     "createdAt": "2026-12-28T12:21:15Z",
-    "updatedAt": "2026-12-28T12:21:22Z",
+    "updatedAt": "2026-12-28T12:25:48Z",
     "headBranch": "feat/content-first-1228",
     "displayTitle": "첫 화면에 내용부터: 문서·검색 화면 순서, 안내 카드는 본문 끝으로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293834673"
    },
    {
     "databaseId": 52293775377,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T12:20:53Z",
-    "updatedAt": "2026-12-28T12:21:19Z",
+    "updatedAt": "2026-12-28T12:29:23Z",
     "headBranch": "main",
     "displayTitle": "통합 검색: 업체 이름을 어떻게 치든 그 업체가 나오게 (#2818)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293775377"
-   },
-   {
-    "databaseId": 52291070343,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-28T12:04:25Z",
-    "updatedAt": "2026-12-28T12:21:11Z",
-    "headBranch": "main",
-    "displayTitle": "업체 화면 두 장 맞추기: 조회 화면도 정적 페이지와 같은 수입경보 (#2824)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52291070343"
-   },
-   {
-    "databaseId": 52291018348,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-28T12:04:05Z",
-    "updatedAt": "2026-12-28T12:04:26Z",
-    "headBranch": "main",
-    "displayTitle": "식약처 허가 자료 저장층(migration 222)·받기 도구·매일 받기 워크플로(기본 꺼짐) (#2804)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52291018348"
-   },
-   {
-    "databaseId": 52290728606,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T12:02:12Z",
-    "updatedAt": "2026-12-28T12:12:29Z",
-    "headBranch": "feat/content-first-1228",
-    "displayTitle": "첫 화면에 내용부터: 문서·검색 화면 순서, 안내 카드는 본문 끝으로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52290728606"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52295161639,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T12:29:24Z",
+    "updatedAt": "2026-12-28T12:29:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52295161639"
+   },
+   {
     "databaseId": 52293828570,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52283624247"
-   },
-   {
-    "databaseId": 52280075589,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T10:54:50Z",
-    "updatedAt": "2026-12-28T10:55:38Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52280075589"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 52293373896,
-    "status": "pending",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T12:18:28Z",
-    "updatedAt": "2026-12-28T12:18:29Z",
+    "updatedAt": "2026-12-28T12:24:19Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 483 상세 글에 섞인 쪽 머리글·서명란 108건 삭제, 표제 국문 67건 고침 (#2822)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293373896"

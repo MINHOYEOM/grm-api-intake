@@ -100,8 +100,8 @@ class SearchAnswers(unittest.TestCase):
         for q, fixed in (("Pfzier", "pfizer"), ("셀트리옹", "셀트리온"), ("데이타 무결성", "데이터 무결성")):
             with self.subTest(q):
                 o = self.go(q, [fixed])
-                self.assertIn(fixed, o["end"]["note"])
-                self.assertIn(q, o["end"]["note"])
+                self.assertIn(fixed, o["end"]["fix"])
+                self.assertIn(q, o["end"]["fix"])
                 self.assertTrue(o["end"]["best"])
 
     def test_no_match_stops_after_one_retry(self):

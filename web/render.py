@@ -9267,7 +9267,7 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         " 많이 인용된 조항",
         f"- [FDA 실사 결과]({base_url}/findings/inspections/): FDA GMP 실사 등급"
         "(NAI·VAI·OAI) 연도별·국가별 집계",
-        f"- [데이터 현황]({base_url}/findings/coverage/): 소스 구성 · 연도별 확보량 ·"
+        f"- [데이터 현황]({base_url}/findings/coverage/): 자료별 비중 · 연도별 확보량 ·"
         " 수집 범위와 한계",
         f"- [업체 조회]({base_url}/findings/firm/): 업체명으로 그 업체의 지적 이력 조회",
         f"- [483 회신 점검]({base_url}/findings/reply/): FDA가 회사 회신을 부족하다고 본"
@@ -9801,7 +9801,7 @@ INSPECTION_NOTE_SOURCE_LABELS = {"FDA Warning Letter": N_("FDA 경고서한")}
 CITATION_FIRMS_DESCRIPTION = N_("FDA 실사에서 21 CFR 조항 지적을 받은 제조소 {n}곳 전부 — 국가·실사 수·최근 실사일·지적된 조항을 필터로 찾기.")
 IMPORT_ALERTS_DESCRIPTION = N_("FDA 수입경보 66-40·66-41 에 오른 의약품 제조소 {n}곳(한국 {k}곳) — "
                                "국가·경보 번호·등재일·상태와 FDA 원문 링크.")
-COVERAGE_DESCRIPTION = N_("GRM 규제 지적사항 데이터의 수집 현황 — 기관별 소스 구성, 연도별 확보량, "
+COVERAGE_DESCRIPTION = N_("GRM 규제 지적사항 데이터의 수집 현황 — 기관별 자료 비중, 연도별 확보량, "
                           "연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다.")
 FIRM_DESCRIPTION = N_("특정 업체의 FDA 483·Warning Letter·캐나다 실사·식약처·EU/영국 GMP 비준수 지적사항 "
                       "누적 이력을 카테고리·연도별 추이·문서 이력으로 한 곳에서 확인하는 업체 프로파일.")
@@ -9824,7 +9824,7 @@ ABOUT_DESCRIPTION = N_("Global Regulatory Monitor 소개 — 국내외 의약품
 # 정확히 말하는 것이다.
 RSS_TITLE = N_("GRM 주간 브리프 · 글로벌 규제 인텔리전스")
 RSS_DESCRIPTION = N_("전 세계·국내 제약 GMP/품질 규제 소식을 매주 한국어로 정리해 드립니다. "
-                   "FDA·EMA·식약처·캐나다 보건부 등의 공개 자료가 원천입니다.")
+                   "FDA·EMA·식약처·캐나다 보건부 등의 공개 자료를 바탕으로 합니다.")
 GLOSSARY_DESCRIPTION = N_("제약 GMP·규제 용어사전 — GMP·CAPA·데이터 완전성·무균 공정·ICH 등 "
                           "핵심 용어를 쉬운 풀이와 공식 출처로 설명합니다.")
 QUIZ_DESCRIPTION = N_("GRM 주간 퀴즈 — 규제·품질 용어와 최근 공개 사례를 짧게 복습하는 "

@@ -47,6 +47,19 @@ def tables_from_schema(schema_sql: str) -> list[str]:
     return seen
 
 
+def first_columns(schema_sql: str) -> dict[str, str]:
+    """표마다 첫 칸 이름. 행 수를 물을 때 `select=*` 대신 쓴다 — 서비스 키가 일부 칸만 읽을 수 있는 표
+    (221 member_note·member_answer)는 `*` 가 거부되고, 줄 내용을 받아 올 까닭도 없다."""
+    out: dict[str, str] = {}
+    lines = schema_sql.splitlines()
+    for line, following in zip(lines, lines[1:]):
+        m = _CREATE_TABLE_RE.match(line.strip())
+        col = re.match(r'\s*(?:"(\w+)"|(\w+))\s', following) if m else None
+        if m and col:
+            out.setdefault(m.group(1), col.group(1) or col.group(2))
+    return out
+
+
 def copy_row_counts(data_sql_lines) -> dict[str, int]:
     """data.sql 을 한 줄씩 훑어 표별 COPY 데이터 행 수를 센다(파일 전체를 메모리에 올리지 않는다)."""
     counts: dict[str, int] = {}
@@ -145,10 +158,10 @@ APPROX_KEY = "__approx__"      # counts.json 예약 키 — 추정치로 받은 
 
 
 def _count_once(get: Callable[..., Any], url: str, headers: dict[str, str],
-                timeout: int) -> tuple[int | None, str]:
+                timeout: int, column: str = "*") -> tuple[int | None, str]:
     """1회 count 요청 → (행 수, 오류 문자열). 키는 어떤 문자열에도 싣지 않는다."""
     try:
-        resp = get(url, headers=headers, params={"select": "*"}, timeout=timeout)
+        resp = get(url, headers=headers, params={"select": column}, timeout=timeout)
     except Exception as e:  # noqa: BLE001 — 진단 문자열이 곧 결과다(타임아웃 포함)
         return None, f"exc:{type(e).__name__}"
     if resp.status_code not in (200, 206):
@@ -167,7 +180,8 @@ def _retryable(err: str) -> bool:
 def live_counts(base_url: str, service_key: str, tables: list[str], *,
                 retries: int = COUNT_RETRIES, timeout: int = 60,
                 get: Callable[..., Any] | None = None,
-                sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+                sleep: Callable[[float], None] = time.sleep,
+                columns: dict[str, str] | None = None) -> dict[str, Any]:
     """표별 라이브 행 수. 반환 dict 에 `__approx__`(추정치 표 목록)가 붙을 수 있다.
 
     정확 count 가 5xx/타임아웃이면 지수 백오프로 재시도하고, 그래도 안 되면 `count=planned`
@@ -184,16 +198,17 @@ def live_counts(base_url: str, service_key: str, tables: list[str], *,
     approx: list[str] = []
     for name in tables:
         url = base + name
+        column = (columns or {}).get(name, "*")
         n: int | None = None
         err = ""
         for attempt in range(max(1, retries)):
-            n, err = _count_once(get, url, exact, timeout)
+            n, err = _count_once(get, url, exact, timeout, column)
             if n is not None or not _retryable(err):
                 break
             if attempt < retries - 1:
                 sleep(2 ** attempt)
         if n is None and _retryable(err):
-            n, err2 = _count_once(get, url, planned, timeout)
+            n, err2 = _count_once(get, url, planned, timeout, column)
             if n is not None:
                 approx.append(name)
                 print(f"count 폴백: {name} 정확 count {err} → 추정치(count=planned) {n}", file=sys.stderr)
@@ -235,11 +250,12 @@ def main(argv: list[str] | None = None) -> int:
             print("SUPABASE_URL(https)·SUPABASE_SERVICE_ROLE_KEY 필요", file=sys.stderr)
             return 2
         with open(a.schema, encoding="utf-8") as fh:
-            tables = tables_from_schema(fh.read())
+            schema_sql = fh.read()
+        tables = tables_from_schema(schema_sql)
         if not tables:
             print("schema.sql 에서 CREATE TABLE 을 찾지 못했다", file=sys.stderr)
             return 1
-        counts = live_counts(url, key, tables)
+        counts = live_counts(url, key, tables, columns=first_columns(schema_sql))
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(counts, fh, ensure_ascii=False, indent=1, sort_keys=True)
         approx = counts.get(APPROX_KEY, [])

@@ -72,9 +72,6 @@ select public.member_alert_set(true);
 select set_config('request.jwt.claim.sub', :'a', false);
 select public.member_item_add('[{"kind":"company","key":"가상제약|11","label":"가상제약"}]');
 select public.member_alert_set(true, 'ko');
-select public.member_answer_set('mfds-notice:ntc0004:16397', array['198500227'], 'track', 'in_vitro');
-select public.member_answer_set('mfds-notice:ntc0004:16397', array['198500227'], 'mismatch', 'SECRET 까닭');
-select public.member_answer_set('mfds-notice:ntc0004:16397', array['198500227'], 'use_grade', 'SECRET 답');
 select public.member_note_set('mfds-notice:ntc0004:16397', 'doing', 'SECRET 메모');
 select public.t_denied('select public.member_alert_set(null)', '22023');
 select public.t_denied($$select public.member_alert_set(true, 'fr')$$, '22023');
@@ -104,9 +101,9 @@ update public.mfds_member_signal set created_at = now() + interval '1 hour' wher
 set role service_role;
 select public.t_is((select seen @> '["mfds-notice:ntc0004:16397"]' from public.member_alert_inputs()), false, 'later signal is new');
 
--- '확인함' 은 시그널과 날짜만 나오고, 되돌리면 사라진다. 다른 상태(doing)는 나오지 않는다. 답 표는 읽지 않는다.
+-- '확인함' 은 시그널과 날짜만 나오고, 되돌리면 사라진다. 다른 상태(doing)는 나오지 않는다. 메모는 읽지 않는다.
 reset role;
-select public.t_is((select prosrc ~ 'member_answer|memo' from pg_proc where oid = 'public.member_alert_inputs(uuid, integer)'::regprocedure), false, 'answers are never read');
+select public.t_is((select prosrc ~ 'memo' from pg_proc where oid = 'public.member_alert_inputs(uuid, integer)'::regprocedure), false, 'answers are never read');
 update public.member_note set status = 'done' where user_id = :'a';
 set role service_role;
 select public.t_is((select confirmed from public.member_alert_inputs()), jsonb_build_array(jsonb_build_object(
@@ -158,7 +155,6 @@ set role service_role;
 -- 회원 번호를 넣어 시그널을 직접 부르는 길은 서버 열쇠에도 없다
 select public.t_denied(format('select public.member_signal_list_for(%L)', :'a'), '42501');
 select public.t_denied('select memo from public.member_note', '42501');
-select public.t_denied('select answer from public.member_answer', '42501');
 
 -- 5. 본인 것만 보인다
 reset role;

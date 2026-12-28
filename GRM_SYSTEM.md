@@ -839,7 +839,7 @@ grm-api-intake/
 │  ├─ migrations/224_member_signal_list.sql # 회원 시그널 목록 member_signal_list(p_entp_key 기본 null — 값이 있으면 등록 전 미리 보기, 없으면 auth.uid() 로 등록 회사(221 상한 5곳)의 허가번호 줄을 모두 읽는다) + 시그널 표·대상 품목 표 + 넣기 함수 mfds_member_signal_load(service_role 만 — 정본에 없는 시그널·대상 줄 감소·지문 불일치면 멈춤, 다시 넣어도 같음). 자료는 싣지 않는다(정본 JSON → mfds_permit_sync.py --mode signals). 221·222 뒤에 적용, **미적용**. 시험 `tests/test_mfds_reeval.py`
 │  ├─ migrations/227_member_signal_own_recalls.sql # 224 의 member_signal_list_for 를 같은 서명으로 바꿔, 등록 회사 제품에 223 이 이은 회수·처분(match.seqs·check_seqs)과 그 회사가 받은 회사·적합판정·제형 범위 처분(reach 코드 배열·forms 원문 그대로 — 화면의 회사 단위 표시), 등록 회사 자신의 제품인데 허가 자료에 없는 품목(한약제제·의약외품 등)의 회수·처분(업체 키가 같을 때만, reach 'unlisted_item'·unlisted_items 원문 제품명, 코드가 다른 회사 허가 품목인 줄 포함 — 그 허가 회사 쪽은 check_seqs+other_firms 원문 업체명)을 더하고 sources[].kinds(재평가 term·회수·처분 own)를 준다. 회수·처분 확인 시각 = sync_state job='signal_link'(앞선 수집이 식약처 회수·행정처분을 오류 없이 읽은 시각 — 연결까지 끝났을 때만 적는다). 자동 연결이 묻는 표지 mfds_member_signal_own_ready(). 되돌리기는 224 본문. **미적용**. 시험 `tests/test_member_signal_own_recalls_227.py`·`tests/sql/member_signal_own_recalls.sql`
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)
-│  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 메모(`member_note`)·제품별 답(`member_answer`) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
+│  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 상태·메모(`member_note`, 회원이 누르는 것은 '확인함' 하나) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
 │  ├─ migrations/160_funnel_inline_keys.sql # 구독 깔때기 허용 키 가산 — 본문 속 줄형 구독 칸 `inline_top_*`·`inline_mid_*`·`inline_end_*`(view/submit)(060·071·076 CHECK·RPC, 084·087 은 제출 키만). 기존 키·인자·반환 형태 무변경
@@ -999,7 +999,7 @@ grm-api-intake/
    ├─ grm-similar-cache-sql-check.yml    # [유사 캐시] 197 갱신의 멈춤 조건(예산·느린 행·바쁨)과 198 계산이 옛 식과 같은 답을 내는지를 격리 PostgreSQL 에서 확인 — PR 경로 필터, 비밀값 없음. 갱신 대상 3,294건·한 바퀴 약 6.3일(회차당 13건, 2026-12-23 한 회차 기준. 197 주석의 2,034행·11일은 낡은 값)
    ├─ grm-ops-center-sql-check.yml       # [운영 센터] 122·123·124·127(시드)·125(결정 쓰기)·126(업무 지시)·128(자동 측정) 를 격리 PostgreSQL 에서 실행 + 뮤테이션 — PR 경로 필터, 비밀값 없음
    ├─ grm-intake-exclusion-sql-check.yml  # [제외 장부] 130 위에 214 를 격리 PostgreSQL 에서 실행(저장·보존·권한·되돌리기) — PR 경로 필터, 비밀값 없음
-   ├─ grm-member-signal-sql-check.yml   # [회원 시그널] 222 위에 224 를 격리 PostgreSQL 에서 실행(공고 자료는 mfds_reeval.py payload → 넣기 함수, 자기 회사만·seqs/check_seqs·anon 불가·넣은 수·다시 넣기·멈춤 네 가지·change_key·되돌리기) — PR 경로 필터, 비밀값 없음
+   ├─ grm-member-signal-sql-check.yml   # [회원 시그널] 222 위에 224 를 격리 PostgreSQL 에서 실행 + 운영 켜기 순서(221→222→223→224→227→225 올리고 거꾸로 내리기 두 번, tests/sql/member_stack_up_down.sql)(공고 자료는 mfds_reeval.py payload → 넣기 함수, 자기 회사만·seqs/check_seqs·anon 불가·넣은 수·다시 넣기·멈춤 네 가지·change_key·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-member-alert-mail.yml          # [회원 알림 메일] 매일 08:20 KST, 저장소 변수 GRM_MEMBER_ALERT 가 비면 안 돈다(dry=읽기만, send=발송)
    ├─ grm-member-alert-sql-check.yml     # [회원 알림 메일] 221·222·224 위에 알림 표를 격리 PostgreSQL 에 얹어 권한·보관·되돌리기를 본다 — PR 경로 필터, 비밀값 없음
    ├─ grm-mfds-signal-product-sql-check.yml # [회수·처분 연결] 222 위에 223 을 격리 PostgreSQL 에서 실행(저장·같은 성분·못 이은 까닭·권한·되돌리기) — PR 경로 필터, 비밀값 없음
@@ -1017,7 +1017,7 @@ grm-api-intake/
    ├─ grm-eu-ncr-backfill.yml            # [FIND-1] EU GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mhra-ncr-backfill.yml          # [FIND-1] MHRA GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mfds-gmp-cert-monthly.yml     # 식약처 GMP 적합판정서 월간 스냅샷(매달 2일 03:40 KST·dispatch mode probe|dry-run|apply)
-   ├─ grm-mfds-permit-sync.yml         # 식약처 허가 자료 받기(기본 꺼짐 vars.ENABLE_MFDS_PERMIT_SYNC — 매일 18:37 KST delta·매달 3일 19:37 KST full 대조, dispatch survey|delta|full|firm|signals·기본 저장 안 함, mfds-backfill 줄)
+   ├─ grm-mfds-permit-sync.yml         # 식약처 허가 자료 받기(기본 꺼짐 vars.ENABLE_MFDS_PERMIT_SYNC — 매일 18:37 KST delta·매달 3일 19:37 KST full 대조, dispatch survey|delta|full|firm|signals·기본 저장 안 함·page_delay, 공고 정본 JSON 이 main 에 들어오면 signals 넣기(vars.GRM_MEMBER_SIGNALS_AUTO), mfds-backfill 줄)
    ├─ grm-mfds-backfill.yml              # [FIND-1] MFDS data.go.kr 과거분 딥백필(workflow_dispatch·source 선택·dry_run 기본 true·max_pages 상향)
    ├─ grm-mfds-recall-sweep.yml          # [FIND-1] 식약처 회수 주간 전체 훑기(수 14:07 KST) — 원천 전체에서 정본에 없는 document_id 만 넘긴다(collect_mfds_backfill --only-missing). 쓰기는 변수 GRM_MFDS_RECALL_SWEEP_APPLY='true' 일 때만, intake_queue 무접촉(브리프 후보 아님)
    ├─ grm-mfds-admin-violation-refill.yml # 식약처 행정처분 위반내용 번호 지정 재채움(workflow_dispatch·apply 기본 false·KR egress·mfds-backfill 그룹)

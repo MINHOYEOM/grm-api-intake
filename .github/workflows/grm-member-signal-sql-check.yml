@@ -10,6 +10,12 @@ on:
       - 'web/migrations/rollback/227_member_signal_own_recalls_down.sql'
       - 'tests/sql/member_signal_own_recalls.sql'
       - 'web/migrations/rollback/224_member_signal_list_down.sql'
+      - 'web/migrations/225_member_alert.sql'
+      - 'web/migrations/rollback/221_member_items_down.sql'
+      - 'web/migrations/rollback/222_mfds_permit_store_down.sql'
+      - 'web/migrations/rollback/223_mfds_signal_product_down.sql'
+      - 'web/migrations/rollback/225_member_alert_down.sql'
+      - 'tests/sql/member_stack_up_down.sql'
       - 'tests/sql/member_signal_list.sql'
       - 'mfds_reeval.py'
       - 'web/data/mfds_reevaluation_notices.json'
@@ -33,3 +39,6 @@ jobs:
           # 227 직접 해당하는 회수·처분 — 빈 DB 하나 더
           sudo -u postgres createdb member_signal_own_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_signal_own_test -f tests/sql/member_signal_own_recalls.sql
+          # 운영 켜기 순서표 그대로 221→222→223→224→227→225 올리고 거꾸로 내리기, 두 번 — 빈 DB 하나 더
+          sudo -u postgres createdb member_stack_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_stack_test -f tests/sql/member_stack_up_down.sql

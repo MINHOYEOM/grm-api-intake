@@ -158,6 +158,16 @@ _DEFICIENCY_FIELDS = ("area", "severity", "legal_basis", "summary", "followup")
 _DEFICIENCY_TABLE_MAX_ROWS = 200  # 폭주 방어(정상 최대 수십 행)
 # 지적 표로 채택하려면 서로 다른 열이 최소 이만큼 매핑돼야 한다(붕괴 colmap 가드).
 _DEFICIENCY_MIN_COLUMNS = 3
+# [이어진 표 2026-12-28] 다음 쪽으로 넘어간 표에는 제목 줄이 다시 찍히지 않는 서식이 많다.
+# 열 경계가 이만큼 안에서 모두 겹칠 때만 앞 표의 제목 줄을 물려준다(같은 표는 1pt 안쪽).
+_CARRIED_EDGE_TOLERANCE_PT = 3.0
+# 표로 잡히지 않은 제목 줄을 다시 찾을 때, 글자 위로 이만큼 올려 칸의 윗선까지 담는다.
+_HEADER_SEARCH_MARGIN_PT = 30.0
+_DEFICIENCY_SEVERITIES = frozenset(("중대", "중요", "기타"))
+# 적힌 총 건수와 원문에 보이는 지적 줄(공백을 모두 뺀 본문 기준) — `deficiency_row_gap`.
+_STATED_TOTAL_RE = re.compile(
+    r"사항[분문]류:?((?:(?:중대|중요|기타|\*+)(?:\([A-Za-z]+\))?\d+건[,.]?)+)")
+_VISIBLE_ROW_RE = re.compile(r"(?:중대|중요|기타)\[별표")
 # 지적 표 추출을 시도하는 첨부 포맷. hwp-ole(구형 바이너리)은 여전히 제외한다.
 _DEFICIENCY_TABLE_FORMATS = ("pdf", "hwpx")
 
@@ -458,6 +468,31 @@ def assess_deficiency_with_rows(text: str, table_row_count: int = 0) -> str:
     return base
 
 
+def stated_deficiency_total(text: str) -> int | None:
+    """결과서가 적은 지적 총 건수("지적(보완)사항 분류 : 중요 1건, 기타 7건" → 8). 없으면 None."""
+    match = _STATED_TOTAL_RE.search(re.sub(r"\s+", "", text or ""))
+    return sum(map(int, re.findall(r"(\d+)건", match.group(1)))) if match else None
+
+
+def deficiency_row_gap(payload: dict[str, Any]) -> str:
+    """원문에 보이는 지적 줄보다 읽은 줄이 적으면 그 까닭 문장, 아니면 "". PDF 없이 되산출한다.
+
+    원문의 지적 줄은 '중요 [별표 1] …' 처럼 중대도 바로 뒤에 근거가 오는 자리로 센다. 적힌
+    총 건수는 한 줄에 여러 지적이 든 결과서가 많아 같아야 하는 값이 아니다 — 총 건수가
+    있는데 한 줄도 못 읽었거나, 읽은 줄이 총 건수보다 많을 때만 어긋난 것으로 본다.
+    가려진 글이 있는 결과서는 빠진 줄이 정상이라 세지 않는다.
+    """
+    if payload.get("attachment_covered_words") or not payload.get("gmp_deficiency_table_status"):
+        return ""
+    text = str(payload.get("attachment_text") or "")
+    rows = len(payload.get("gmp_deficiencies") or [])
+    seen = len(_VISIBLE_ROW_RE.findall(re.sub(r"\s+", "", text)))
+    stated = stated_deficiency_total(text)
+    if rows < seen or (stated and not rows) or (stated is not None and rows > stated):
+        return f"원문 지적 줄 {seen} · 적힌 총 건수 {'없음' if stated is None else stated} · 읽은 줄 {rows}"
+    return ""
+
+
 def derive_table_status(text: str, table_row_count: int, deficiency: str) -> str:
     """저장된 행의 `gmp_deficiency_table_status` 를 수집 시점 규칙으로 되산출(PDF 불필요).
 
@@ -643,6 +678,17 @@ def _pdf_redacted_row_indices(
     for word_index, word_rect in enumerate(covered):
         if word_index not in attributed and _rect_mostly_inside(table_rect, word_rect):
             return everything
+    # 막대 테두리가 칸을 쪼개면 한 지적이 여러 줄로 읽힌다(둘째 줄부터 칸 절반 이상이 None).
+    # 조각 하나라도 가려졌으면 그 지적의 조각을 모두 버린다.
+    group: list[int] = []
+    for row_index, table_row in enumerate([*table_rows, None]):
+        cells = list(getattr(table_row, "cells", None) or ())
+        if table_row is not None and cells and sum(not c for c in cells) * 2 >= len(cells):
+            group.append(row_index)
+            continue
+        if hit.intersection(group):
+            hit.update(group)
+        group = [row_index]
     return frozenset(hit)
 
 
@@ -725,6 +771,103 @@ def _normalize_deficiency_table(
     return out
 
 
+def _pdf_page_tables(page: Any) -> list[Any]:
+    """쪽의 표를 위에서 아래 순서로. 제목 줄이 글로는 있는데 표로 안 잡히면 그 아래만 다시 찾는다.
+
+    첫 쪽 여백의 로고가 짧은 세로선 수백 개라, 쪽 전체에서 찾으면 표의 세로선이 그쪽에
+    끌려가 지적 표가 통째로 사라진다. 다시 찾은 결과는 지적 표 제목 줄이 있을 때만 쓴다.
+    """
+    tables = list(page.find_tables().tables)
+    if any(_match_deficiency_header(t.extract())[0] is not None for t in tables):
+        return tables
+    lines: dict[int, list[Any]] = {}
+    for word in page.get_text("words") or ():
+        lines.setdefault(round((word[1] + word[3]) / 8), []).append(word)
+    for key in sorted(lines):
+        near = lines[key] + lines.get(key + 1, [])
+        text = "".join(str(w[4]) for w in sorted(near, key=lambda w: w[0]))
+        if not all(token in text for token in ("분야", "구분", "근거")):
+            continue
+        import fitz  # type: ignore[import-not-found]
+        top = min(w[1] for w in near) - _HEADER_SEARCH_MARGIN_PT
+        found = list(page.find_tables(
+            clip=fitz.Rect(page.rect.x0, top, page.rect.x1, page.rect.y1)).tables)
+        if any(_match_deficiency_header(t.extract())[0] is not None for t in found):
+            return [t for t in tables if t.bbox[3] <= top] + found
+    return tables
+
+
+@dataclass
+class _CarriedTable:
+    """다음 쪽 표가 물려받을 앞 표의 모양. `last_kept` = 마지막 줄이 산출에 남았는가."""
+    header: list[str | None]
+    colmap: dict[str, int | None]
+    edges: tuple[float, ...]
+    page: int
+    last_kept: bool = False
+
+
+def _table_column_edges(table: Any) -> tuple[float, ...]:
+    """표의 세로 경계 x 좌표(왼쪽→오른쪽). 칸이 가장 많은 줄에서 잰다. 못 재면 ()."""
+    best: list[Any] = []
+    try:
+        for row in table.rows:
+            cells = [c for c in row.cells if c]
+            if len(cells) > len(best):
+                best = cells
+        return tuple(float(c[0]) for c in best) + (float(best[-1][2]),) if best else ()
+    except Exception:      # noqa: BLE001 — 좌표를 모르면 물려주지 않는다
+        return ()
+
+
+def _fit_carried_columns(
+    rows: list[list[str | None]], edges: tuple[float, ...], target: tuple[float, ...],
+) -> list[list[str | None]] | None:
+    """이어진 표의 칸을 앞 표의 열에 맞춘다. 맞지 않으면 None.
+
+    쪽 테두리나 글머리표 때문에 세로선이 더 잡힌 표가 있다. 앞 표의 세로선이 **모두**
+    그 안에 있어야 하고, 앞 표 바깥에 놓이는 칸은 비어 있어야 한다.
+    """
+    if len(target) <= _DEFICIENCY_MIN_COLUMNS or any(len(r) != len(edges) - 1 for r in rows):
+        return None
+    at: list[int] = []
+    for x in target:
+        near = min(range(len(edges)), key=lambda i: abs(edges[i] - x), default=None)
+        if near is None or abs(edges[near] - x) > _CARRIED_EDGE_TOLERANCE_PT:
+            return None
+        at.append(near)
+    if any(_clean_deficiency_cell(c) for row in rows for c in (*row[:at[0]], *row[at[-1]:])):
+        return None
+    return [[" ".join(c for c in row[a:b] if c) or None for a, b in zip(at, at[1:])]
+            for row in rows]
+
+
+def _continues_table(
+    carried: _CarriedTable | None, page_no: int,
+    rows: list[list[str | None]] | None,
+) -> bool:
+    """제목 줄 없는 표가 바로 앞 쪽 지적 표의 이어진 부분인가. 순수 함수.
+
+    `rows` 는 앞 표의 열에 맞춘 줄이다(`_fit_carried_columns`, 안 맞으면 None). 쪽이 바로
+    이어지고(사이에 다른 표가 끼면 호출부가 `carried` 를 비운다), 중대도 칸에
+    중대·중요·기타가 있어야 한다(갈린 뒷부분만 넘어온 표는 예외). 하나라도 어긋나면 다른 표로 보고 물려주지 않는다.
+    """
+    if carried is None or page_no != carried.page + 1 or not rows:
+        return False
+    severity = carried.colmap.get("severity")
+    if severity is None or any(len(row) != len(carried.header) for row in rows):
+        return False
+    if any(_clean_deficiency_cell(row[severity]) in _DEFICIENCY_SEVERITIES for row in rows):
+        return True
+    return all(_is_split_row(row, carried.colmap) for row in rows)
+
+
+def _is_split_row(row: list[str | None], colmap: dict[str, int | None]) -> bool:
+    """쪽 경계에서 갈린 지적의 뒷부분인가 — 이어진 쪽의 첫 줄에 분야와 중대도가 모두 없다."""
+    return not any(_clean_deficiency_cell(row[index])
+                   for index in (colmap.get("area"), colmap.get("severity")) if index is not None)
+
+
 def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
     """HWPX 첨부에서 지적 표를 결정론 추출. 없으면 [].
 
@@ -799,13 +942,14 @@ def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, s
         return []
     out: list[dict[str, str]] = []
     guarded_rows = 0
+    unread_pages: list[int] = []
+    carried: _CarriedTable | None = None
     with fitz.open(stream=data, filetype="pdf") as doc:
         if doc.needs_pass or doc.is_encrypted:
             return []
-        for page in doc:
+        for page_no, page in enumerate(doc, start=1):
             try:
-                finder = page.find_tables()
-                tables = list(finder.tables)
+                tables = _pdf_page_tables(page)
             except Exception:
                 continue
             if not tables:
@@ -815,15 +959,58 @@ def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, s
                 try:
                     extracted = table.extract()
                 except Exception:
+                    carried = None
                     continue
                 redacted = _pdf_redacted_row_indices(table, len(extracted), covered)
                 guarded_rows += len(redacted)
-                out.extend(_normalize_deficiency_table(extracted, redacted_rows=redacted))
+                header_idx, colmap = _match_deficiency_header(extracted)
+                edges = _table_column_edges(table)
+                if header_idx is not None:
+                    carried = _CarriedTable(extracted[header_idx], colmap, edges, page_no)
+                elif _continues_table(carried, page_no, fitted := (
+                        _fit_carried_columns(extracted, edges, carried.edges)
+                        if carried else None)):
+                    extracted = fitted
+                    lead = next((i for i, row in enumerate(extracted)
+                                 if not _is_split_row(row, carried.colmap)), len(extracted))
+                    # 첫머리의 `lead` 줄은 앞 쪽 마지막 지적의 뒷부분이다. 앞뒤 어느 한쪽이라도
+                    # 가려졌으면 둘 다 버린다 — 남은 반쪽만 실으면 온전한 지적처럼 읽힌다.
+                    for index in range(lead if carried.last_kept else 0):
+                        tail = {name: _clean_deficiency_cell(extracted[index][column])
+                                for name, column in carried.colmap.items() if column is not None}
+                        if redacted.intersection(range(lead)) or any(
+                                map(_is_zero_masked, tail.values())):
+                            out.pop()
+                            carried.last_kept = False
+                            break
+                        for name, text in tail.items():
+                            out[-1][name] = f"{out[-1][name]} {text}".strip()
+                    extracted = extracted[lead:]
+                    redacted = frozenset(i - lead for i in redacted if i >= lead)
+                    # 제목 줄을 앞에 붙이므로 가려진 줄 번호도 한 칸씩 민다.
+                    extracted = [carried.header, *extracted]
+                    redacted = frozenset(i + 1 for i in redacted)
+                    carried.page = page_no
+                else:
+                    if any(_clean_deficiency_cell(cell) in _DEFICIENCY_SEVERITIES
+                           for index, row in enumerate(extracted) if index not in redacted
+                           for cell in row):
+                        unread_pages.append(page_no)
+                    carried = None
+                    continue
+                rows = _normalize_deficiency_table(extracted, redacted_rows=redacted)
+                out.extend(rows)
+                if len(extracted) > 1:
+                    carried.last_kept = len(rows) > len(_normalize_deficiency_table(
+                        extracted[:-1], redacted_rows=redacted))
     # 가드가 조용히 먹으면 "표가 없는 문서"와 구분이 안 된다 — 원천이 감춘 것과 우리가
     # 못 읽은 것은 다른 값이다. status/raw_payload 는 바이트 불변으로 두고(발행 계약 유지)
     # 로그로만 남긴다. status 어휘 신설은 별건이다(GRM_SYSTEM.md §6.2).
     if guarded_rows:
         log("WARN", f"MFDS GMP 지적 표 가림막 가드 — 가려진 표 행 {guarded_rows}개 제외"
+                    f"{f': {doc_id}' if doc_id else ''}")
+    if unread_pages:
+        log("WARN", f"MFDS GMP 지적 표 — 읽지 못한 표가 있는 쪽 {sorted(set(unread_pages))}"
                     f"{f': {doc_id}' if doc_id else ''}")
     return out
 
@@ -1256,6 +1443,8 @@ def _to_item(raw: dict[str, str], api_query_url: str) -> IntakeItem | None:
 def _tally_deficiency_table_health(health: dict[str, Any], item: IntakeItem) -> None:
     """수집 항목 1건의 지적 표 관측 상태를 health 누적기에 반영(결정론·부작용 없음)."""
     status = str(item.raw_payload.get("gmp_deficiency_table_status") or "")
+    if gap := deficiency_row_gap(item.raw_payload):
+        health["row_gaps"].append(f"{item.document_id}: {gap}")
     if status not in ("extracted", "empty", "unreadable", "gate-degraded", "parse-fail"):
         return  # 플래그 off / 비PDF / skipped-type 은 attempted 로 세지 않음
     health["attempted"] += 1
@@ -1288,7 +1477,7 @@ def collect_mfds_gmp_inspections(
     page_warnings: list[str] = []
     deficiency_table_health: dict[str, Any] = {
         "enabled": _deficiency_table_enabled(),
-        "attempted": 0, "extracted": 0, "failed": 0, "warnings": [],
+        "attempted": 0, "extracted": 0, "failed": 0, "warnings": [], "row_gaps": [],
     }
     _set_last_health(
         item_count=0,

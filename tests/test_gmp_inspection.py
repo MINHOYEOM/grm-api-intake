@@ -1215,6 +1215,240 @@ _FOOTNOTE_TABLE_TEXT = '평가 결과: 지적(보완)사항(Deficiencies)\n1) GM
 _HEADER_ONLY_TEXT = "지적(보완)사항 분류 : 분야 구분 근거 법령 지적(보완)사항 요약 한약정책과"
 
 
+@unittest.skipUnless(_has_fitz(), "PyMuPDF(fitz) 필요")
+class TestContinuedTable(unittest.TestCase):
+    """다음 쪽으로 이어진 지적 표 — 제목 줄이 다시 찍히지 않아도 읽는다.
+
+    실측 계기(2026-12-28): 2쪽에 제목 줄이 없는 문서에서 2쪽 지적이 통째로 빠졌는데
+    상태는 `extracted` 였다. 반대로 상관없는 표가 지적으로 섞이거나, 가려진 줄이
+    이어진 쪽에서 새어 나오면 안 된다.
+    """
+
+    X = (40, 90, 130, 230, 440, 555)
+    KO = ["분야", "구분", "근거 법령", "지적(보완)사항 요약", "비고"]
+
+    def _pdf(self, pages):
+        """pages = 쪽마다 표 목록. 표 = (x 경계, y 시작, 줄 목록, 가릴 줄 번호)."""
+        import fitz
+        doc = fitz.open()
+        for tables in pages:
+            page = doc.new_page()
+            for xs, top, rows, covered in tables:
+                for r, row in enumerate(rows):
+                    y = top + r * 26
+                    for c, text in enumerate(row):
+                        page.draw_rect(fitz.Rect(xs[c], y, xs[c + 1], y + 26), width=0.7)
+                        page.insert_text((xs[c] + 3, y + 16), text, fontname="korea", fontsize=8)
+                    if r in covered:
+                        page.draw_rect(fitz.Rect(xs[-3] + 1, y + 4, xs[-2] - 1, y + 22),
+                                       color=(0, 0, 0), fill=(0, 0, 0))
+        data = doc.tobytes()
+        doc.close()
+        return data
+
+    def _row(self, n, sev="기타"):
+        return ["제조", sev, f"[별표 1] {n}.1", f"지적 {n}번 내용", "보완완료"]
+
+    def _summaries(self, pages):
+        return [r["summary"] for r in g._extract_deficiency_table(self._pdf(pages), "doc")]
+
+    def _first(self, *rows, covered=()):
+        return [(self.X, 500, [self.KO, *rows], covered)]
+
+    def test_next_pages_without_header_are_read(self):
+        out = self._summaries([
+            self._first(self._row(1), self._row(2)),
+            [(self.X, 60, [self._row(3), self._row(4, "중요")], ())],
+            [(self.X, 60, [self._row(5)], ())],
+        ])
+        self.assertEqual(out, [f"지적 {n}번 내용" for n in range(1, 6)])
+
+    def test_repeated_header_is_not_counted_twice(self):
+        out = self._summaries([
+            self._first(self._row(1)), [(self.X, 60, [self.KO, self._row(2)], ())]])
+        self.assertEqual(out, ["지적 1번 내용", "지적 2번 내용"])
+
+    def test_unrelated_table_is_not_a_finding(self):
+        """앞 표와 하나라도 다르면 물려받지 않는다."""
+        first = self._first(self._row(1))
+        moved = tuple(x + (0 if i in (0, 5) else 12) for i, x in enumerate(self.X))
+        other = ["제품", "정제", "2026", "해당 없음", "비고 없음"]
+        cases = {
+            "열 위치가 다름": [first, [(moved, 60, [self._row(2)], ())]],
+            "열 수가 다름": [first, [(self.X[:5], 60, [self._row(2)[:4]], ())]],
+            "중대도 낱말이 없음": [first, [(self.X, 60, [other, other], ())]],
+            "그 쪽의 두 번째 표": [first, [((40, 300, 555), 60, [["참고", "안내"]], ()),
+                                    (self.X, 200, [self._row(2)], ())]],
+            "한 쪽 건너뜀": [first, [], [(self.X, 60, [self._row(2)], ())]],
+            "앞에 지적 표가 없음": [[(self.X, 500, [other], ())],
+                              [(self.X, 60, [self._row(2)], ())]],
+        }
+        for name, pages in cases.items():
+            with self.subTest(name):
+                want = [] if name.startswith("앞에") else ["지적 1번 내용"]
+                self.assertEqual(self._summaries(pages), want)
+
+    def test_covered_row_on_continued_page_is_dropped(self):
+        pages = [self._first(self._row(1)),
+                 [(self.X, 60, [self._row(2), self._row(3), self._row(4)], (1,))]]
+        self.assertEqual(self._summaries(pages),
+                         ["지적 1번 내용", "지적 2번 내용", "지적 4번 내용"])
+        with mock.patch.object(g, "_pdf_redaction_bars", return_value=[]):   # 시험 자체의 확인
+            self.assertIn("지적 3번 내용", self._summaries(pages))
+
+    def test_pieces_of_a_covered_row_leave_nothing(self):
+        """막대가 칸을 쪼개도 근거 법령만 남은 반쪽 지적이 나오지 않는다."""
+        rows = g._extract_deficiency_table(self._pdf([
+            self._first(self._row(1), self._row(2), self._row(3), covered=(2,))]), "doc")
+        self.assertEqual([r["legal_basis"] for r in rows], ["[별표 1] 1.1", "[별표 1] 3.1"])
+
+    def test_zero_mask_on_continued_page_is_dropped(self):
+        masked = ["제조", "기타", "[별표 1] 2.1", "0000 0000 0000", "보완완료"]
+        self.assertEqual(self._summaries([
+            self._first(self._row(1)), [(self.X, 60, [masked, self._row(3)], ())]]),
+            ["지적 1번 내용", "지적 3번 내용"])
+
+    def test_row_split_across_pages_is_one_finding(self):
+        tail = ["", "", "", "이어진 뒷말", ""]
+        for name, rest in {"뒤에 더 있음": [self._row(3)], "뒷말만 있음": []}.items():
+            with self.subTest(name):
+                out = self._summaries([
+                    self._first(self._row(1), self._row(2)),
+                    [(self.X, 60, [tail, *rest], ())]])
+                self.assertEqual(out[:2], ["지적 1번 내용", "지적 2번 내용 이어진 뒷말"])
+                self.assertEqual(len(out), 2 + len(rest))
+
+    def test_split_note_keeps_the_finding(self):
+        rows = g._extract_deficiency_table(self._pdf([
+            self._first(["제조", "기타", "[별표 1] 1.1", "지적 1번 내용", "이행계획서"]),
+            [(self.X, 60, [["", "", "", "", "타당성 인정"], self._row(2)], ())]]), "doc")
+        self.assertEqual([r["followup"] for r in rows], ["이행계획서 타당성 인정", "보완완료"])
+
+    def test_split_row_with_either_half_covered_is_dropped(self):
+        tail = ["", "", "", "이어진 뒷말", ""]
+        for name, first, second in (("앞쪽이 가려짐", (2,), ()), ("뒤쪽이 가려짐", (), (0,))):
+            with self.subTest(name):
+                out = self._summaries([
+                    self._first(self._row(1), self._row(2), covered=first),
+                    [(self.X, 60, [tail, self._row(3)], second)]])
+                self.assertEqual(out, ["지적 1번 내용", "지적 3번 내용"])
+
+    def test_extra_empty_columns_are_folded(self):
+        """쪽 테두리까지 표로 잡혀도 앞 표의 열에 맞춰 읽는다. 바깥 칸에 글이 있으면 안 읽는다."""
+        wide = (20, *self.X, 580)
+        first = self._first(self._row(1))
+        self.assertEqual(self._summaries([first, [(wide, 60, [["", *self._row(2), ""]], ())]]),
+                         ["지적 1번 내용", "지적 2번 내용"])
+        self.assertEqual(self._summaries([first, [(wide, 60, [["1", *self._row(2), ""]], ())]]),
+                         ["지적 1번 내용"])
+
+    def test_header_table_lost_on_the_page_is_searched_again(self):
+        """첫 쪽 여백의 로고 선 때문에 쪽 전체 찾기에서 지적 표가 사라지는 결과서."""
+        import fitz
+        data = self._pdf([self._first(self._row(1), self._row(2)),
+                          [(self.X, 60, [self._row(3)], ())]])
+        real = fitz.Page.find_tables
+
+        def lose_header_page(page, *args, **kwargs):
+            if page.number == 0 and "clip" not in kwargs:
+                return SimpleNamespace(tables=[])
+            return real(page, *args, **kwargs)
+
+        with mock.patch.object(fitz.Page, "find_tables", lose_header_page):
+            rows = g._extract_deficiency_table(data, "doc")
+        self.assertEqual([r["summary"] for r in rows], [f"지적 {n}번 내용" for n in (1, 2, 3)])
+
+    def test_covered_row_stays_out_of_the_second_search(self):
+        import fitz
+        data = self._pdf([self._first(self._row(1), self._row(2), covered=(2,))])
+        real = fitz.Page.find_tables
+        with mock.patch.object(fitz.Page, "find_tables", lambda page, *a, **k: (
+                real(page, *a, **k) if "clip" in k else SimpleNamespace(tables=[]))):
+            rows = g._extract_deficiency_table(data, "doc")
+        self.assertEqual([r["summary"] for r in rows], ["지적 1번 내용"])
+
+    def test_split_row_with_zero_masked_half_is_dropped(self):
+        out = self._summaries([
+            self._first(self._row(1), self._row(2)),
+            [(self.X, 60, [["", "", "", "0000 0000", ""], self._row(3)], ())]])
+        self.assertEqual(out, ["지적 1번 내용", "지적 3번 내용"])
+
+    def test_split_over_three_pages_with_covered_middle(self):
+        """가운데가 가려져 버린 지적의 셋째 쪽 뒷말이 앞의 다른 지적에 붙지 않는다."""
+        def tail(text):
+            return ["", "", "", text, ""]
+        out = self._summaries([
+            self._first(self._row(1), self._row(2)),
+            [(self.X, 60, [tail("둘째 쪽")], (0,))],
+            [(self.X, 60, [tail("셋째 쪽"), self._row(3)], ())]])
+        self.assertEqual(out, ["지적 1번 내용", "지적 3번 내용"])
+
+    def test_unread_table_leaves_a_warning(self):
+        moved = tuple(x + (0 if i in (0, 5) else 12) for i, x in enumerate(self.X))
+        with mock.patch.object(g, "log") as log:
+            self._summaries([self._first(self._row(1)), [(moved, 60, [self._row(2)], ())]])
+        self.assertTrue(any("읽지 못한 표" in str(c) and "[2]" in str(c)
+                            for c in log.call_args_list))
+
+
+class DeficiencyRowGapTest(unittest.TestCase):
+    """원문에 보이는 지적 줄·적힌 총 건수와 읽은 줄 수의 자동 대조."""
+
+    TEXT = ("평가 결과: 지적(보완)사항 있음\n- 지적(보완)사항 분류 : 중요 1건, 기타 2건\n"
+            "분야 구분 근거 법령 지적(보완)사항 요약\n제조 중요 [별표 1] 6.1 가\n"
+            "시험실\n기타\n[별표 1] 7.1 나\n제조 기타 [별표 1] 8.1 다")
+
+    def _gap(self, rows, text=None, **extra):
+        return g.deficiency_row_gap({
+            "attachment_text": self.TEXT if text is None else text,
+            "gmp_deficiency_table_status": "extracted",
+            "gmp_deficiencies": [{"summary": "x"}] * rows, **extra})
+
+    def test_stated_total(self):
+        cases = {
+            self.TEXT: 3,
+            "지적(보완)사항 분류 : 기타(Other) 6건": 6,
+            "지적(보완)사항 문류: 기타 4건 분야": 4,
+            "지적사항 분류 : ** 2건": 2,
+            "보완 기한 30건 이내": None,
+            "": None,
+        }
+        for text, want in cases.items():
+            with self.subTest(text=text[:30]):
+                self.assertEqual(g.stated_deficiency_total(text), want)
+
+    def test_complete_reading_is_quiet(self):
+        self.assertEqual(self._gap(3), "")
+
+    def test_missing_rows_are_reported(self):
+        self.assertIn("원문 지적 줄 3 · 적힌 총 건수 3 · 읽은 줄 2", self._gap(2))
+
+    def test_stated_total_without_any_row_is_reported(self):
+        self.assertTrue(self._gap(0, "지적사항 분류 : 기타 2건"))
+
+    def test_more_rows_than_stated_is_reported(self):
+        self.assertTrue(self._gap(4))
+
+    def test_several_findings_in_one_row_is_quiet(self):
+        self.assertEqual(self._gap(1, "지적사항 분류 : 기타 5건 제조 기타 [별표 1] - 가 - 나"), "")
+
+    def test_covered_or_untried_documents_are_not_compared(self):
+        self.assertEqual(self._gap(1, attachment_covered_words=4), "")
+        self.assertEqual(self._gap(0, gmp_deficiency_table_status=""), "")
+
+    def test_gap_reaches_the_collection_health(self):
+        import collect_intake as ci
+        health = {"enabled": True, "attempted": 0, "extracted": 0, "failed": 0,
+                  "warnings": [], "row_gaps": []}
+        item = SimpleNamespace(document_id="gmpinspect-x", firm="", raw_payload={
+            "attachment_text": self.TEXT, "gmp_deficiency_table_status": "extracted",
+            "gmp_deficiencies": [{"summary": "x"}]})
+        g._tally_deficiency_table_health(health, item)
+        self.assertEqual(len(health["row_gaps"]), 1)
+        self.assertTrue(health["row_gaps"][0].startswith("gmpinspect-x: "))
+        self.assertEqual(ci.CollectionStats().gmp_deficiency_row_gaps, [])
+
+
 class TableTextAssessmentTest(unittest.TestCase):
     def test_footnoted_deficiency_table_is_present(self):
         """각주(1)~3))가 낀 결론 줄 + 표 데이터 행 → present(한국코러스 11-20 형)."""

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T07:58:11Z",
+ "generated_at": "2026-12-28T08:33:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52252302831,
-    "status": "queued",
+    "databaseId": 52257462305,
+    "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-28T08:32:18Z",
+    "updatedAt": "2026-12-28T08:32:26Z",
+    "headBranch": "claude/brief-1228-hungary-fix",
+    "displayTitle": "정정: 2026-12-28호 헝가리(Lincoln) 카드 당국 조치·점검 번호 + 재발 방지",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52257462305"
+   },
+   {
+    "databaseId": 52256953787,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T08:29:01Z",
+    "updatedAt": "2026-12-28T08:29:10Z",
+    "headBranch": "claude/same-site-1228",
+    "displayTitle": "같은 공장의 식약처 실사·부적합·수입경보를 업체 이력에 잇기 (219·220 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52256953787"
+   },
+   {
+    "databaseId": 52253740592,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T08:08:02Z",
+    "updatedAt": "2026-12-28T08:14:33Z",
+    "headBranch": "claude/mfds-permit-store-1228",
+    "displayTitle": "허가 자료: 식약처 의약품 허가 저장층 221 초안 + 받기 도구(미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52253740592"
+   },
+   {
+    "databaseId": 52253626678,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T08:07:16Z",
+    "updatedAt": "2026-12-28T08:14:18Z",
+    "headBranch": "fix/reader-words-1228",
+    "displayTitle": "공개 화면의 내부 메모 같은 말 걷기(국문·영문)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52253626678"
+   },
+   {
+    "databaseId": 52252302831,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-28T07:58:13Z",
-    "updatedAt": "2026-12-28T07:58:13Z",
+    "updatedAt": "2026-12-28T08:04:56Z",
     "headBranch": "claude/member-items-draft",
     "displayTitle": "회원의 회사·제품·원료·메모 표 초안 (221, 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52252302831"
-   },
-   {
-    "databaseId": 52251262335,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T07:50:42Z",
-    "updatedAt": "2026-12-28T07:57:17Z",
-    "headBranch": "claude/notify-report-totals",
-    "displayTitle": "fix(ops): 알림 보고를 합계로 줄임",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52251262335"
-   },
-   {
-    "databaseId": 52250531350,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T07:45:34Z",
-    "updatedAt": "2026-12-28T07:56:59Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#2798)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52250531350"
-   },
-   {
-    "databaseId": 52247507774,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T07:24:29Z",
-    "updatedAt": "2026-12-28T07:30:05Z",
-    "headBranch": "automation/findings-refresh-bundle-52245094486",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52247507774"
-   },
-   {
-    "databaseId": 52247022100,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T07:21:03Z",
-    "updatedAt": "2026-12-28T07:27:11Z",
-    "headBranch": "claude/same-site-1228",
-    "displayTitle": "같은 공장의 식약처 실사·부적합·수입경보를 업체 이력에 잇기 (219·220 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52247022100"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -343,6 +343,17 @@
   ],
   "grm-watchlist-notify.yml": [
    {
+    "databaseId": 52257445697,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-28T08:32:11Z",
+    "updatedAt": "2026-12-28T08:32:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Watchlist Notify",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52257445697"
+   },
+   {
     "databaseId": 50752590710,
     "status": "completed",
     "conclusion": "success",
@@ -385,17 +396,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Watchlist Notify",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46397715273"
-   },
-   {
-    "databaseId": 45146929664,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-23T09:25:45Z",
-    "updatedAt": "2026-11-23T09:26:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Watchlist Notify",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45146929664"
    }
   ],
   "grm-newsletter-send.yml": [

@@ -18,7 +18,7 @@
    removeRegistration 은 답·알림·처리 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      ref 는 다른 회사 사례라는 뜻이고 판정을 내지 않는다.
-     stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. 갈래 질문(options 에 track)이 있으면 회원이 고르기 전에는 기한 하나를 정하지 않는다.
+     stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. 갈래 질문(options 에 track)이 있으면 회원이 고르기 전에는 갈래마다 첫 기한이 같을 때만 그 날짜를 보인다.
      품목별 답 track·submitted_<단계 key>("yes"|"preparing", 준비 중은 기한을 바꾸지 않는다)·due_result(YYYY-MM-DD)·exclusion("requested")은 기한에만 쓴다.
    저장: 답과 알림은 member_answer_set/remove(질문 이름은 소문자·숫자·밑줄, 알림은 'mismatch'), 처리 기록은 member_note_set.
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
@@ -173,7 +173,7 @@
   // 갈래(시험 종류·제출 자료)를 묻는 질문은 기한만 정하고 판정에는 쓰지 않는다.
   function trackAsk(sig) { return (sig.asks || []).filter(function (q) { return q.options.some(function (o) { return o.track; }); })[0]; }
   // 한 품목의 기한 상태 — 메일이 쓰는 mfds_reeval.item_deadline_state 와 같은 규칙이다. 두 쪽을 한 시험 자료로 견준다.
-  //   대상인지 답하기 전, 갈래를 고르기 전에는 기한 하나를 고르지 않는다. 제출함은 단계마다다 — 계획서를 내도 결과보고서 기한은 남는다.
+  //   대상인지 답하기 전, 갈래를 고르기 전에는 모든 갈래의 첫 기한이 같을 때만 그 날짜를 준다(491·494·526). 다르면(164·527) 고르지 않는다. 제출함은 단계마다다 — 계획서를 내도 결과보고서 기한은 남는다.
   //   날짜 없는 단계만 회원이 적은 날로 채운다. 당일은 남은 날이다.
   function filled(list, ans) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(ans.due_result || "")) return list;
@@ -182,13 +182,22 @@
       var c = {}; Object.keys(x).forEach(function (k) { c[k] = x[k]; }); c.due = ans.due_result; c.typed = true; return c;
     });
   }
+  function commonFirst(sig) {
+    if (!sig.stages || !sig.stages.length) return sig.due || null;
+    var first = {}, all = {};
+    sig.stages.forEach(function (x) { var k = x.track || ""; all[k] = 1; if (x.due && (!first[k] || x.due < first[k])) first[k] = x.due; });
+    var days = Object.keys(all).map(function (k) { return first[k] || ""; });
+    return days[0] && days.every(function (d) { return d === days[0]; }) ? days[0] : null;
+  }
   function deadline(sig, ans, today) {
     ans = ans || {};
-    if ((sig.asks || []).some(function (q) { return q.id === "target"; }) && ans.target !== "yes") return { state: ans.target === "no" ? "not_target" : "confirm_target", due: null, stages: [], all: [] };
+    if ((sig.asks || []).some(function (q) { return q.id === "target"; }) && ans.target !== "yes") {
+      return ans.target === "no" ? { state: "not_target", due: null, stages: [], all: [] } : { state: "confirm_target", due: commonFirst(sig), stages: [], all: [] };
+    }
     var list = sig.stages && sig.stages.length ? sig.stages : [{ key: "due", due: sig.due || null, label: sig.due_label, label_en: sig.due_label_en }];
     if (list.some(function (x) { return x.track; })) {
       var mine = list.filter(function (x) { return ans.track && x.track === ans.track; });
-      if (!mine.length) return { state: "choose_track", due: null, stages: list, all: [] };
+      if (!mine.length) return { state: "choose_track", due: commonFirst(sig), stages: list, all: [] };
       list = mine;
     }
     list = filled(list, ans);
@@ -212,12 +221,12 @@
       if (!h) return;
       if (h.field === "blank") { if (p.status === "active") blank.push(p.seq); return; }
       h.product = p; h.reported = reports[key] || "";
-      // 기한은 대상으로 정해진 정상 제품에만 둔다.
-      if (sig.stages && h.status === "yes" && !ended(p)) {
+      // 기한은 정상 제품에만 둔다. 대상인지 답하기 전(ask)에도 날짜를 정할 수 있으면 함께 둔다.
+      if (sig.stages && (h.status === "yes" || h.status === "ask") && !ended(p)) {
         var a = answers[key] || {}, q = trackAsk(sig);
         h.deadline = deadline(sig, a, kstToday()); h.typed = a.due_result || ""; h.excluded = a.exclusion === "requested";
         h.steps = h.deadline.all.map(function (x) { var v = a["submitted_" + x.key] || ""; return { stage: x, value: v, sent: v === "yes" }; });
-        if (q) h.track = { id: q.id, label: q.label, label_en: q.label_en, need: q.need, need_en: q.need_en, options: q.options, value: h.deadline.state === "choose_track" ? "" : a.track || "" };
+        if (q && h.status === "yes") h.track = { id: q.id, label: q.label, label_en: q.label_en, need: q.need, need_en: q.need_en, options: q.options, value: h.deadline.state === "choose_track" ? "" : a.track || "" };
       }
       (ended(p) ? old : hits).push(h);
     });
@@ -234,8 +243,10 @@
     if (sig.stages) {
       var on = live.filter(function (h) { return h.deadline; }), of = function (s) { return on.filter(function (h) { return h.deadline.state === s; }); };
       v.choose = of("choose_track").length; v.late = on.filter(function (h) { return (h.deadline.missed || []).length; }).length; v.waiting = of("waiting_notice").length;
-      v.due = of("open").map(function (h) { return h.deadline.due; }).sort()[0] || "";
-      v.due_items = of("open").filter(function (h) { return h.deadline.due === v.due; }).length;
+      // 고르기 전의 날짜가 이미 지났으면 '지남'으로 단정하지 않는다 — 대표 기한에서 뺀다.
+      var dated = on.filter(function (h) { return h.deadline.due && h.deadline.due >= kstToday(); });
+      v.due = dated.map(function (h) { return h.deadline.due; }).sort()[0] || "";
+      v.due_items = dated.filter(function (h) { return h.deadline.due === v.due; }).length;
     }
     return v;
   }

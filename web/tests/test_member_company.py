@@ -195,6 +195,13 @@ globalThis.location = {hostname: HOST, search: ''};
   out.check = [jj(ck), jj(ck, {target: 'yes'}), jj(ck, {target: 'no'}), jj({match: {excipients: ['정제수']}})];
   const sc = await D.load(GRM_MEMBER_SAMPLE.db[4].info), sg = id => sc.signals.find(x => x.id === id);
   out.notice = [sg('mfds-notice:ntc0004:16397').hits.map(h => h.seq).sort(), sg('mfds-notice:ntc0004:16255').hits.length, sg('mfds-notice:ntc0004:16255').ended.map(h => h.seq)];
+  // 저장이 실패하면 숫자도 판정도 그대로다
+  const all = () => JSON.stringify([s.answers, s.reports, s.notes, s.signals.map(g => [g.count, g.choose, g.late, g.due, g.due_items, g.hits.map(h => [h.status, h.deadline])])]);
+  const was = all(), src = GRM_MEMBER_SOURCE, real3 = [src.saveAnswers, src.saveReport, src.saveNote], no = async () => { throw new Error('x'); };
+  src.saveAnswers = src.saveReport = src.saveNote = no; out.unsaved = [];
+  for (const f of [() => D.answer(s, 'sample-notice', [nd().hits[0].seq], 'submitted_application', 'yes'), () => D.report(s, 'carbomer', seq('새봄디클로페낙겔'), 'wrong'), () => D.note(s, 'carbomer', {status: 'done'})])
+    out.unsaved.push(await f().then(() => 'ok', () => 'rejected'), all() === was);
+  [src.saveAnswers, src.saveReport, src.saveNote] = real3;
   out.fictional = s.signals.filter(x => /^mfds-notice/.test(x.id)).length;
   const real = GRM_MEMBER_SAMPLE.db.filter(c => c.info.id[0] === 'a').flatMap(c => c.rows).map(P.detail);
   out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, docs: Object.keys(P.detail({...GRM_MEMBER_SAMPLE.db.flatMap(c => c.rows).find(r => r.item_seq === p.seq), doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE', ud: 'javascript:alert(1)', nb: 'https://example.com/a'}}).docs), exp: p.exported, form: p.form, kind: p.permit_kind, chart: p.chart, contract: p.contract, permit: p.permit_date, st: p.status, chg: p.change_date}));
@@ -406,7 +413,7 @@ class DataTest(unittest.TestCase):
 
     def test_deadline_rule_is_the_mail_rule(self):
         # 같은 파일을 파이썬 시험(mfds_reeval.item_deadline_state)도 읽는다 — 화면과 메일이 다른 날을 말하지 않게.
-        self.assertGreaterEqual(len(self.o["cases"]), 33)
+        self.assertGreaterEqual(len(self.o["cases"]), 36)
         self.assertEqual({c[1]["state"] for c in self.o["cases"]}, {"confirm_target", "not_target", "choose_track", "open", "waiting_notice", "overdue", "submitted"})
         for name, got, want in self.o["cases"]:
             self.assertEqual(got, want, name)
@@ -415,12 +422,21 @@ class DataTest(unittest.TestCase):
     def test_no_single_date_until_the_member_chooses(self):
         t, d = self.o["term"], lambda n: (datetime.now(timezone(timedelta(hours=9))) + timedelta(days=n)).date().isoformat()
         self.assertEqual(t[0], [["yes/choose_track"] * 3, "", 3])
-        self.assertEqual(t[1], [["ask/-"], "", 0])                # 대상인지 답하기 전에는 기한이 없다
-        self.assertEqual(sorted(t[2][0]), ["yes/choose_track", "yes/open", "yes/open"])
-        self.assertEqual(t[2][1:], [d(20), 1])
-        self.assertEqual(t[3], [["yes/choose_track"], "", 1])
-        self.assertEqual((sorted(t[4][0])[-1], t[4][1]), ("yes/submitted", d(110)))
+        self.assertEqual(t[1], [["ask/confirm_target"], d(16), 0])   # 갈래마다 첫 기한이 같으면 답하기 전에도 보인다
+        self.assertEqual(sorted(t[2][0]), ["yes/choose_track", "yes/open", "yes/overdue"])
+        self.assertEqual(t[2][1:], [d(3), 1])
+        self.assertEqual(t[3], [["yes/choose_track"], d(16), 1])
+        self.assertEqual((sorted(t[4][0])[-1], t[4][1]), ("yes/submitted", d(3)))
         self.assertEqual(t[5], [["no/-"], "", 0])
+
+    def test_a_failed_save_changes_nothing(self):
+        self.assertEqual(self.o["unsaved"], ["rejected", True] * 3)
+
+    def test_the_screen_saves_through_one_place(self):
+        # 저장 결과를 보이지 않는 길이 생기지 않게 — 답은 save() 를 거치는 칸의 run 에서만 보낸다.
+        self.assertEqual(len(re.findall(r"D\.answer\(", UI)), len(re.findall(r"run: function \(\w\) \{ return D\.answer\(|put1 = function \(q, v\) \{ return D\.answer\(", UI)))
+        self.assertIn("저장하지 못함, 저장된 상태: ", UI)
+        self.assertIn("다시 저장", UI)
 
     def test_a_source_without_a_check_time_is_not_an_outage(self):
         self.assertEqual(self.o["fixed"], [False, "2999"])

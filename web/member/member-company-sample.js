@@ -2,7 +2,7 @@
    · 새봄제약·새봄바이오: 가상의 회사와 제품. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보 그대로.
    · 안국약품·삼천당제약: 같은 API 를 2026-12-28 에 읽은 기록의 실제 줄 4개와 식약처 제품 화면에서 읽은 3개. 전체 수도 그 기록의 값이라
      "342개 중 2개만 불러옴"이 실제로 나온다.
-   주소 끝 ?mc=guest·new·slow·error·late·stale 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집을 본다. */
+   주소 끝 ?mc=guest·new·slow·error·late·stale·nosave 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패를 본다. */
 (function (root) {
   "use strict";
   var loc = root.location || { hostname: "", search: "" };
@@ -136,10 +136,10 @@
   var SIGNALS = [
     { id: "sample-notice", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "주사제 동등성 재평가 자료 제출", title_en: "Injectables: equivalence re-evaluation submissions",
       summary: "", summary_en: "", published: day(-120), match: { seqs: inj }, asks: [STUDY],
-      stages: [{"due": day(-45), "key": "application", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"due": day(-45), "key": "done_report", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"due": day(20), "key": "in_vitro", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"due": day(110), "key": "bioequivalence", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}] },
+      stages: [{"due": day(-45), "key": "application", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"due": day(-45), "key": "done_report", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"due": day(-15), "key": "in_vitro", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"due": day(3), "key": "bioequivalence", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}] },
     { id: "sample-notice-2", kind: "표본 공고", kind_en: "Sample notice", src: "가상의 공고", src_en: "Not a real notice", title: "시럽제 재평가 자료 제출", title_en: "Syrups: re-evaluation submissions",
       summary: "", summary_en: "", published: day(-60), match: { check_seqs: [rows[14].item_seq] }, asks: [TARGET, SUBMISSION],
-      stages: [{"due": day(75), "key": "data", "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서", "label_en": "Application with clinical data or in vitro study report", "track": "data"}, {"due": day(75), "key": "plan", "label": "신청서·임상시험계획서", "label_en": "Application with clinical trial plan", "track": "plan"}, {"due": null, "key": "plan_result", "label": "임상시험 결과", "label_en": "Clinical trial results", "track": "plan", "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐", "due_text_en": "Deadline set when the plan review result is notified"}] },
+      stages: [{"due": day(16), "key": "data", "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서", "label_en": "Application with clinical data or in vitro study report", "track": "data"}, {"due": day(16), "key": "plan", "label": "신청서·임상시험계획서", "label_en": "Application with clinical trial plan", "track": "plan"}, {"due": null, "key": "plan_result", "label": "임상시험 결과", "label_en": "Clinical trial results", "track": "plan", "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐", "due_text_en": "Deadline set when the plan review result is notified"}] },
     // 실제 공고 두 건(제2026-164호·제2026-527호). 대상 품목코드는 공고 첨부 목록에서 표본에 있는 제품만 옮겼다.
     {"id": "mfds-notice:ntc0004:16255", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-164호", "src_en": "MFDS Notice 2026-164", "title": "2026년도 의약품동등성 재평가 변경공고", "title_en": "2026 drug equivalence re-evaluation (amended notice)", "summary": "", "summary_en": null, "published": "2026-03-30", "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16255", "ref": false, "stages": [{"key": "application", "due": "2026-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2026-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2026-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2026-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["200100903"]}},
     {"id": "mfds-notice:ntc0004:16397", "kind_code": "reevaluation", "kind": "의약품동등성 재평가", "kind_en": "Equivalence re-evaluation", "src": "식약처 공고 제2026-527호", "src_en": "MFDS Notice 2026-527", "title": "2027년도 의약품동등성 재평가 실시 공고", "title_en": "2027 drug equivalence re-evaluation", "summary": "", "summary_en": null, "published": "2026-10-30", "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16397", "ref": false, "stages": [{"key": "application", "due": "2027-03-31", "label": "신청서·생물학적동등성시험계획서", "label_en": "Application and bioequivalence study protocol", "track": "bioequivalence"}, {"key": "done_report", "due": "2027-03-31", "label": "결과보고서(시험을 이미 마친 업체)", "label_en": "Study report where testing is already complete", "track": "done"}, {"key": "in_vitro", "due": "2027-06-30", "label": "신청서·생체외시험 결과보고서", "label_en": "Application and in vitro study report", "track": "in_vitro"}, {"key": "bioequivalence", "due": "2027-12-31", "label": "생물학적동등성시험 결과보고서", "label_en": "Bioequivalence study report", "track": "bioequivalence"}], "asks": [STUDY], "match": {"seqs": ["199200930", "200711399"]}},
@@ -200,10 +200,11 @@
     },
     listSignals: function () {
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };
-      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS permits, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3) }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3) }], items: SIGNALS });
+      return reply({ sources: [{ name: "식약처 허가·회수·행정처분", name_en: "MFDS permits, recalls and actions", ok_at: at(mode === "stale" ? 50 : 3) }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(3) }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: SIGNALS });
     },
     getAnswers: function () { return reply(store().answers || {}); },
     saveAnswers: function (sid, seqs, q, v) {
+      if (mode === "nosave") return reply(null, true);
       var s = store(); s.answers = s.answers || {};
       seqs.forEach(function (x) { var k = sid + "|" + x; (s.answers[k] = s.answers[k] || {})[q] = v; });
       put(s); return reply(true);

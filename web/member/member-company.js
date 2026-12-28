@@ -10,7 +10,7 @@
   function T(ko, en) { return EN ? en : ko; }
   function N(n) { return Number(n).toLocaleString("en-US"); }
   function cnt(n, one) { return EN ? N(n) + " " + one + (n === 1 ? "" : "s") : N(n) + "개"; }
-  var PAGE = 20, SOON = 90, NEW_DAYS = 30;
+  var PAGE = 20, SOON = 90, NEAR = 30, NEW_DAYS = 30;
 
   function el(tag, attrs) {
     var n = document.createElement(tag), a = attrs || {};
@@ -80,6 +80,7 @@
   }
   function go(v, id) {
     history.pushState({ mc: { id: id } }, "", "#" + v);
+    fresh();
     show(true);
   }
   function link(cls, v, id, text, k) {
@@ -89,15 +90,25 @@
     } } }, text);
   }
   function button(cls, text, fn, k) { return el("button", { type: "button", "class": cls, "data-k": k, on: { click: fn } }, text); }
-  var keep = null;   // 저장하는 동안 잠근 칸은 초점을 잃는다 — 다시 그릴 때 돌려줄 자리
+  var keep = null;   // 다시 그릴 때 초점을 돌려줄 자리
+  var miss = el("p", { "class": "mc-err mc-lost" });   // 다른 화면으로 옮긴 뒤에 실패한 저장 — 다음 이동까지 보인다
+  var ANY = "a,button,select,input,textarea,summary";
   function put(nodes) {
-    // 답을 고른 뒤 다시 그려도 키보드 위치를 잃지 않게 한다.
-    var k = keep || (document.activeElement && view.contains(document.activeElement) ? document.activeElement.getAttribute("data-k") : null);
+    // 답을 고른 뒤 다시 그려도 키보드 위치와 보던 자리를 잃지 않게 한다.
+    var a = document.activeElement, on = a && a !== view && view.contains(a), k = keep || (on ? a.getAttribute("data-k") : null), y = on ? a.getBoundingClientRect().top : null;
+    var text = on && !k ? a.tagName + a.textContent : "", at = on ? [].indexOf.call(view.querySelectorAll(ANY), a) : -1, to = null;
     keep = null;
-    view.textContent = ""; add(view, nodes);
-    if (!k) return;
-    var list = view.querySelectorAll("[data-k]");
-    for (var i = 0; i < list.length; i++) if (list[i].getAttribute("data-k") === k) { list[i].focus({ preventScroll: true }); return; }
+    view.textContent = "";
+    add(view, nodes);
+    if (!k && at < 0) return;
+    [].forEach.call(view.querySelectorAll(ANY), function (n, i) {
+      if (k ? n.getAttribute("data-k") === k && !to : n.tagName + n.textContent === text && (!to || Math.abs(i - at) < Math.abs(to.i - at))) to = { n: n, i: i };
+    });
+    if (to) {
+      to.n.focus({ preventScroll: true });
+      if (y != null) window.scrollBy({ top: to.n.getBoundingClientRect().top - y, behavior: "instant" });
+      return;
+    }
     var h = view.querySelector("h1"); if (h) h.tabIndex = -1; if (h) h.focus({ preventScroll: true });
   }
   function h1(text, lang) { return el("h1", { tabindex: "-1", lang: lang }, text); }
@@ -123,7 +134,7 @@
     var list = [panel("firms", TABS[2][1], ["grm-my-firms", "grm-my-interests"]), panel("saved", TABS[3][1], ["grm-my-terms", "grm-my-scraps"]), panel("quiz", TABS[4][1], ["grm-growth"])];
     if (head) panels.saved.insertBefore(head, panels.saved.children[1]);
     if (first) { if (first.nextElementSibling && first.nextElementSibling.tagName === "P") first.nextElementSibling.remove(); first.remove(); }
-    add(root, [nav, live, view, list]);
+    add(root, [nav, live, miss, view, list]);
     main.insertBefore(root, main.firstChild);
   }
 
@@ -220,7 +231,7 @@
       D.load(c).then(function (s) {
         if (n !== chosen || mine !== turn) return;
         var a = s.products.filter(function (p) { return p.status === "active"; }).length;
-        var top = groups(s), sigs = top.first.concat(top.fresh, top.due).slice(0, 4);
+        var sigs = groups(s).open.slice(0, 4);
         var err = el("p", { "class": "mc-err", role: "alert" });
         var ok = button("mc-btn mc-pri mc-wide", T(cname(c) + " 등록", "Register " + cname(c)), function () {
           ok.disabled = true; err.textContent = "";
@@ -263,22 +274,77 @@
 
   // ── 시그널 첫 화면 ────────────────────────────────────────
   function closed(g) { return g.note.status === "done" || g.note.status === "not_applicable"; }
+  function past(d) { return daysTo(d) < 0; }
+  function newest(a, b) { return (a.published || "") < (b.published || "") ? 1 : -1; }
   function groups(s) {
-    var g = { first: [], fresh: [], due: [], past: [], closed: [] };
+    var g = { term: [], own: [], regs: [], cases: [], rest: [], closed: [] }, held = {};
+    Object.keys(pins).forEach(function (k) { held[pins[k].id] = true; });
     s.signals.forEach(function (x) {
       var open = x.count.yes + x.count.ask + x.count.ref + (x.own ? x.ended.length : 0);   // 회수·처분은 만료·취하 제품에도 남는다
       if (closed(x)) g.closed.push(x);
-      else if (open && (x.own || (x.stages && (x.count.ask || x.choose || x.late || x.waiting || x.due)) || (x.due && daysTo(x.due) < 0) || (x.due && x.count.ask))) g.first.push(x);
-      else if (open && x.due && !x.stages) g.due.push(x);
-      else if (open && x.published && daysTo(x.published) >= -NEW_DAYS) g.fresh.push(x);
-      else g.past.push(x);
+      else if (held[x.id]) (x.stages ? g.term : g.regs).push(x);   // 방금 답한 줄은 이 화면을 떠날 때까지 제자리에 둔다
+      else if (!open) g.rest.push(x);
+      else (x.stages ? g.term : x.own ? g.own : x.ref ? g.cases : g.regs).push(x);
     });
-    var byDue = function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; };
-    var late = function (x) { return x.due && daysTo(x.due) >= 0 ? 0 : x.stages ? 1 : x.own ? 2 : 3; };   // 다음에 올 기한이 맨 앞
-    g.first.sort(function (a, b) { return late(a) - late(b) || byDue(a, b); }); g.due.sort(byDue);
-    [g.fresh, g.past, g.closed].forEach(function (l) { l.sort(function (a, b) { return (a.published || "") < (b.published || "") ? 1 : -1; }); });
+    g.regs.sort(function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; });
+    [g.own, g.cases, g.rest, g.closed].forEach(function (l) { l.sort(newest); });
+    g.open = g.term.concat(g.own, g.regs, g.cases);
     return g;
   }
+  // 재평가 공고를 '제출 하나'씩 풀어 놓는다 — 놓친 것(late), 날짜를 정할 것(pick), 다음 기한(next), 통보 대기(wait), 낸 것(sent).
+  function agenda(list) {
+    var by = {}, all = [];
+    function box(m) { var e = by[m.id]; if (!e) { e = by[m.id] = { id: m.id, kind: m.kind, g: m.g, x: m.x, due: m.due, rows: [] }; all.push(e); } return e; }
+    function meta(kind, g, x, due) { return { id: [kind, g.id, x ? x.key : "", due || ""].join("|"), kind: kind, g: g, x: x, due: due }; }
+    list.forEach(function (g) {
+      g.hits.forEach(function (h) {
+        var d = h.deadline;
+        if (!d || h.reported) return;
+        if (d.state === "confirm_target" || d.state === "choose_track") { box(d.due && !past(d.due) ? meta("next", g, null, d.due) : meta("pick", g)).rows.push({ h: h }); return; }
+        var went = false;
+        h.steps.forEach(function (s) {
+          var x = s.stage;
+          if (s.sent) box(meta("sent", g, x, x.due)).rows.push({ h: h, s: s });
+          else if (x.due && past(x.due)) box(meta("late", g, x, x.due)).rows.push({ h: h, s: s });
+          else if (!went && (d.state === "open" ? x.due === d.due : !x.due)) { went = true; box(meta(x.due ? "next" : "wait", g, x, x.due)).rows.push({ h: h, s: s }); }
+        });
+      });
+    });
+    Object.keys(pins).forEach(function (k) {
+      var p = pins[k], g = p.at && list.filter(function (x) { return x.id === p.id; })[0], h = g && g.hits.filter(function (x) { return x.seq === p.seq; })[0];
+      if (!h) return;
+      p.at.g = g;
+      var e = box(p.at), row = e.rows.filter(function (x) { return x.h.seq === p.seq; })[0];
+      if (p.q) { if (!row) e.rows.push(row = { h: h, held: true }); (row.q = row.q || []).push(p.q); }
+    });
+    // 같은 제출을 이미 낸 제품은 그 묶음의 아래쪽에 함께 둔다.
+    all.slice().forEach(function (e) {
+      if (e.kind !== "late" && e.kind !== "next" && e.kind !== "wait") return;
+      var o = e.x && by[["sent", e.g.id, e.x.key, e.x.due || ""].join("|")];
+      if (!o || o.used) return;
+      o.used = true; e.rows = e.rows.concat(o.rows);
+    });
+    // 통보받은 날을 적으면 그 제품은 다음 기한으로 옮겨 간다 — 적은 칸도 떠날 때까지 남긴다.
+    Object.keys(pins).forEach(function (k) {
+      var p = pins[k], e = p.at && !p.q && by[p.at.id], h = e && e.g.hits.filter(function (x) { return x.seq === p.seq; })[0];
+      if (!h || !h.steps || e.rows.some(function (x) { return x.h.seq === p.seq; })) return;
+      var st = h.steps.filter(function (x) { return e.x && x.stage.key === e.x.key; })[0];
+      if (st) e.rows.push({ h: h, s: st, extra: true });
+    });
+    // 처음 순서를 지킨다. 이미 낸 제품만 뒤로 보내되, 방금 답한 줄은 자리를 옮기지 않는다.
+    all.forEach(function (e) {
+      var stay = {}; Object.keys(pins).forEach(function (k) { if (pins[k].at && pins[k].at.id === e.id) stay[pins[k].seq] = 1; });
+      var at = function (r) { return e.g.hits.indexOf(r.h) + (r.s && r.s.sent && !stay[r.h.seq] ? 1e6 : 0); };
+      e.rows.sort(function (a, b) { return at(a) - at(b); });
+    });
+    var of = function (kind) { return all.filter(function (e) { return e.kind === kind && !e.used && e.rows.length; }).sort(function (a, b) { return (a.due || "") < (b.due || "") ? -1 : (a.due || "") > (b.due || "") ? 1 : 0; }); };
+    var todo = function (l) { return l.reduce(function (n, e) { return n + left(e, true).length; }, 0); };
+    var r = { late: of("late"), pick: of("pick"), next: of("next"), wait: of("wait"), sent: of("sent") };
+    r.n = { late: todo(r.late), pick: todo(r.pick), wait: todo(r.wait), next: r.next.filter(function (e) { return left(e).length && daysTo(e.due) <= SOON; }).length };
+    return r;
+  }
+  // 아직 남은 제품. 위쪽 숫자에서는 제외 신청한 놓친 제출을 뺀다.
+  function left(e, strict) { return e.rows.filter(function (r) { return !r.held && !r.extra && !(r.s && r.s.sent) && !(strict && e.kind === "late" && r.h.excluded); }); }
   function tally(g) {
     var c = g.count, t = trackOf(g);
     return ["yes", "ask", "ref", "no"].filter(function (k) { return c[k]; }).map(function (k) { return VERDICT[k] + " " + N(c[k]); })
@@ -310,25 +376,135 @@
         state.stale ? null : el("span", null, T("", "Checked ") + stamp(state.checked) + T(" 확인", "")),
         el("span", null, T("본인만 볼 수 있음", "Visible only to you")), link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")))), nums), gaps()];
   }
+  function none(t, sub) { return el("div", { "class": "mc-nn" }, el("b", null, t), sub ? el("span", { "class": "mc-sub" }, sub) : null); }
+  function more(k, n, label) { return button("mc-lnk", label || T("제품 " + N(n) + "개 더 보기", cnt(n, "more product")), function () { open[k] = true; redraw(); }, "more|" + k); }
   function home() {
-    var g = groups(state), all = g.first.concat(g.fresh, g.due, g.past);
-    var ask = all.filter(function (x) { return x.count.ask || x.choose; }).length;
-    var soon = all.filter(function (x) { return x.count.yes + x.count.ask && !closed(x) && x.due && daysTo(x.due) >= 0 && daysTo(x.due) <= SOON; }).length;
-    var nums = el("dl", { "class": "mc-nums" }, [[ask, T("확인할 시그널", "To confirm"), ask > 0], [g.fresh.length, T("새 시그널", "New")], [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days")]].map(function (x) {
-      return el("div", { "class": x[2] ? "mc-hot" : null }, el("dt", null, x[1]), el("dd", null, N(x[0])));
+    var g = groups(state), a = agenda(g.term), n = a.n;
+    var asks = g.regs.filter(function (x) { return x.count.ask; }).length, news = g.cases.filter(function (x) { return x.published && daysTo(x.published) >= -NEW_DAYS; });
+    var soon = n.next + g.regs.filter(function (x) { return x.due && !past(x.due) && daysTo(x.due) <= SOON; }).length;
+    var needs = a.pick.map(function (e) { var q = trackOf(e.g); return q ? tx(q, "label") : ""; }), same = needs.length && needs.every(function (x) { return x && x === needs[0]; });
+    var tiles = [n.late && [n.late, T("기한 지난 제출", "Past due"), true], g.own.length && [g.own.length, T("회수·처분", "Recalls and actions"), true],
+      n.pick && [n.pick, same ? T(needs[0] + " 확인", needs[0] + " to confirm") : T("기한을 정할 제품", "Deadline to confirm"), true],
+      [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days")], n.wait && [n.wait, T("기한 통보 대기", "Awaiting a date")],
+      [asks, T("확인할 규제", "Rules to confirm")], [news.length, T("새 사례", "New cases")]].filter(Boolean);
+    var nums = el("dl", { "class": "mc-nums" }, tiles.map(function (x, i) {
+      return el("div", { "class": x[2] && !i ? "mc-hot" : null }, el("dt", null, x[1]), el("dd", null, N(x[0])));
     }));
     var out = [head(state.products.length ? nums : null)];
     if (!state.products.length) { put(out.concat(el("p", { "class": "mc-empty" }, T("식약처 허가 제품 없음", "No products permitted by MFDS")))); return; }
-    if (g.first.length) out.push(el("h2", null, T("먼저 확인할 시그널", "Check first")), g.first.map(lead));
-    if (g.fresh.length) out.push(el("h2", null, T("새 시그널", "New signals")), el("div", { "class": "mc-two" }, g.fresh.map(function (x) {
+    var unsure = state.sources.length ? "" : T("시그널 확인하지 못함", "Signals not checked");
+    if (a.late.length) out.push(el("h2", null, T("기한이 지난 제출", "Past-due submissions")), el("div", { "class": "mc-dus" }, a.late.map(due)));
+    if (g.own.length) out.push(el("h2", null, T("회사와 등록 제품의 회수·처분", "Recalls and actions on your company and products")), el("div", { "class": "mc-dus" }, g.own.slice(0, open.own ? 99 : 3).map(action)),
+      g.own.length > 3 && !open.own ? more("own", 0, T(N(g.own.length - 3) + "건 더 보기", N(g.own.length - 3) + " more")) : null);
+    out.push(el("h2", null, T("다가오는 기한", "Upcoming deadlines")), upcoming(a) || none(unsure || T("확인한 공고에서 걸리는 기한 없음", "No deadlines in the notices checked")));
+    if (a.sent.length) out.push(el("h2", null, T("제출을 마친 기한", "Submitted")), el("ul", { "class": "mc-lines" }, a.sent.map(function (e) { return dueLine(e, T("제출함", "Submitted")); })));
+    out.push(el("h2", null, T("제품에 걸리는 규제", "Rules affecting your products")),
+      g.regs.length ? [g.regs.slice(0, 3).map(lead), g.regs.length > 3 ? rows(g.regs.slice(3)) : null] : none(unsure || T("확인한 자료에서 걸리는 규제 없음", "No rules matched in the sources checked")));
+    if (g.cases.length) out.push(el("h2", null, T("다른 회사 사례", "Cases at other companies")), cases(g.cases, news));
+    if (g.closed.length) out.push(el("h2", null, T("처리한 시그널", "Closed signals")), rows(g.closed));
+    if (g.rest.length) out.push(el("h2", null, T("지난 시그널", "Earlier signals")), rows(g.rest));
+    out.push(coverage());
+    put(out);
+  }
+  function cases(list, news) {
+    var top = news.slice(0, 2), rest = list.filter(function (x) { return top.indexOf(x) < 0; }), few = open.cases ? rest : rest.slice(0, 5);
+    return [top.length ? el("div", { "class": "mc-two" }, top.map(function (x) {
       return el("article", { "class": "mc-card mc-new" }, el("p", { "class": "mc-src" }, el("time", { datetime: x.published }, x.published), tx(x, "src")),
         el("h3", null, link("", "signal", x.id, tx(x, "title"))), el("p", null, tx(x, "summary")), whom(x));
-    })));
-    if (g.due.length) out.push(el("h2", null, T("다가오는 기한", "Upcoming dates")), rows(g.due, true));
-    if (g.past.length) out.push(el("h2", null, T("지난 시그널", "Earlier signals")), rows(g.past));
-    if (g.closed.length) out.push(el("h2", null, T("처리한 시그널", "Closed signals")), rows(g.closed));
-    if (!all.length && !g.closed.length) out.push(el("p", { "class": "mc-empty" }, state.stale ? T("시그널 확인하지 못함", "Signals not checked") : T("걸린 시그널 없음", "No matching signals")));
-    put(out);
+    })) : null, few.length ? el("div", { "class": top.length ? "mc-under" : null }, rows(few)) : null,
+      rest.length > few.length ? more("cases", 0, T("사례 " + N(rest.length - few.length) + "건 더 보기", N(rest.length - few.length) + " more cases")) : null];
+  }
+  function coverage() {
+    var ok = state.sources.filter(function (s) { return !s.stale; }), off = state.sources.filter(function (s) { return s.stale; });
+    var row = function (t, r) { return el("li", null, el("b", null, t), r ? el("span", null, r) : null); };
+    return [el("h2", null, T("확인 범위", "Coverage")), el("div", { "class": "mc-two mc-cover" },
+      el("div", null, el("h3", null, T("확인한 자료", "Checked")), el("ul", null, ok.length ? ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }) : row(T("없음", "None")))),
+      el("div", null, el("h3", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, off.map(function (s) { return row(tx(s, "name"), s.ok_at ? T("마지막 확인 ", "Last checked ") + stamp(s.ok_at) : ""); }),
+        [T("확인한 공고 밖의 재평가 공고", "Re-evaluation notices beyond those checked"), T("업체에 직접 온 공문", "Letters sent directly to the company"), T("품목허가 갱신 기한", "Licence renewal dates"),
+          T("원료 제조소", "Drug substance manufacturers"), T("해외 허가 여부", "Licences outside Korea")].map(function (t) { return row(t); }))))];
+  }
+
+  // ── 기한 ──────────────────────────────────────────────────
+  function original(g) {
+    return /^https:\/\//.test(g.url || "") ? el("a", { "class": "mc-lnk", href: g.url, target: "_blank", rel: "noopener noreferrer", "aria-label": tx(g, "src") + ", " + T("공고 원문", "notice in Korean") }, T("공고 원문", "Notice (Korean)")) : null;
+  }
+  function dueTitle(e) { return e.x ? T(e.g.kind + " " + e.x.label + " 제출", tx(e.g, "kind") + ": " + tx(e.x, "label")) : tx(e.g, "title"); }
+  function upcoming(a) {
+    if (!a.pick.length && !a.next.length && !a.wait.length) return null;
+    var busy = {}; Object.keys(pins).forEach(function (k) { if (pins[k].at) busy[pins[k].at.id] = true; });
+    var full = [], line = [], far = [];
+    a.next.forEach(function (e) {
+      var d = daysTo(e.due);
+      if (busy[e.id] || (d <= NEAR && full.length < 3)) full.push(e); else if (d <= SOON) line.push(e); else far.push(e);
+    });
+    var li = function (e) { return dueLine(e, dday(e.due)); };
+    return [el("div", { "class": "mc-dus" }, a.pick.concat(full, a.wait).map(due)), line.length ? el("ul", { "class": "mc-lines" }, line.map(li)) : null,
+      far.length ? el("details", { "class": "mc-fold", open: open.far || (!a.pick.length && !full.length && !a.wait.length && !line.length), on: { toggle: function (e) { open.far = e.currentTarget.open; } } },
+        el("summary", null, el("span", null, T(SOON + "일 뒤 기한 " + N(far.length) + "건", cnt(far.length, "deadline") + " after " + SOON + " days"), " ", el("span", { "class": "mc-sub" }, T(far[0].due + "부터", "from " + far[0].due)))), el("ul", { "class": "mc-lines" }, far.map(li))) : null];
+  }
+  function dueLine(e, state2) {
+    return el("li", null, el("div", { "class": "mc-d" }, e.due || ""), el("div", null, link("mc-p", "signal", e.g.id, dueTitle(e), "line|" + e.id), el("span", { "class": "mc-sub" }, tx(e.g, "src"))),
+      el("span", { "class": "mc-sub" }, state2), el("span", null, T("제품 " + N(e.rows.length) + "개", cnt(e.rows.length, "product"))));
+  }
+  function due(e) {
+    var n = left(e).length || e.rows.length, q = e.kind === "pick" && trackOf(e.g), few = open[e.id] ? e.rows : e.rows.slice(0, 3);
+    var held = e.rows.filter(function (r) { return few.indexOf(r) < 0 && (r.held || r.q || (r.s && flash[key(e.g, r.h, r.s.stage.key)])); });
+    few = few.concat(held);
+    var count = T("제품 " + N(n) + "개", cnt(n, "product"));
+    var side = e.kind === "pick" ? [el("b", { "class": "mc-w" }, q ? T(q.label + " 확인", "Confirm: " + tx(q, "label")) : T("대상 확인", "Confirm")), el("span", null, count)]
+      : e.kind === "wait" ? [el("b", { "class": "mc-w" }, T("기한 통보 대기", "Awaiting a date")), el("span", null, count)]
+      : [el("b", null, el("time", { datetime: e.due }, e.due)), el("span", null, e.kind === "late" ? T("기한 지남", "Past due") : dday(e.due))];
+    return el("article", { "class": "mc-du" }, el("div", { "class": "mc-du-d" }, side),
+      el("div", { "class": "mc-du-b" }, el("h3", null, link("", "signal", e.g.id, dueTitle(e), "due|" + e.id)), el("span", { "class": "mc-sub" }, tx(e.g, "src")),
+        e.kind === "wait" ? el("span", { "class": "mc-sub" }, tx(e.x, "due_text")) : null, e.kind === "pick" ? trackTable(e.g) : null,
+        el("ul", { "class": "mc-prs" }, few.map(function (r) { return dueRow(e, r); })),
+        e.rows.length > few.length ? more(e.id, e.rows.length - few.length) : null,
+        e.kind === "next" && e.x ? later(e) : null),
+      original(e.g));
+  }
+  function trackTable(g) {
+    var q = trackOf(g);
+    return el("ul", { "class": "mc-trk" }, g.stages.map(function (x) {
+      var o = q && q.options.filter(function (y) { return y.track === x.track; })[0];
+      return el("li", null, el("span", null, o ? T(o.ko, o.en) : ""), el("span", null, tx(x, "label")), x.due ? el("span", null, el("time", { datetime: x.due }, x.due), past(x.due) ? el("small", null, T("기한 지남", "Past due")) : null) : el("small", null, tx(x, "due_text")));
+    }));
+  }
+  // 날짜가 아직 없는 다음 단계는 앞 단계 아래에 한 줄로 알린다.
+  function later(e) {
+    return e.g.stages.filter(function (x) { return !x.due && x.track === e.x.track; }).map(function (x) {
+      return el("p", { "class": "mc-later" }, el("b", null, tx(x, "label")), el("span", null, tx(x, "due_text")));
+    });
+  }
+  function dot(yes, text) { return el("span", { "class": "mc-dot" + (yes ? " mc-dot-y" : "") }, text); }
+  function dueRow(e, r) {
+    var g = e.g, h = r.h, s = r.s, at = { id: e.id, kind: e.kind, x: e.x, due: e.due }, pin = { id: g.id, seq: h.seq, at: at }, ctl = [], info = [];
+    var qs = (r.q || []).slice(), k;
+    var ask = function (id) { var a = (g.asks || []).filter(function (x) { return x.id === id; })[0]; return a && answerField(g, h, a, { id: g.id, seq: h.seq, at: at, q: id }); };
+    if (!s && !r.held) {
+      var next = h.status === "ask" ? h.asks.filter(function (a) { return !a.value; })[0] : h.track;
+      if (next && qs.indexOf(next.id) < 0) qs.push(next.id);
+      info.push(h.field === "product" ? dot(true, T("공고 대상 품목", "Listed in the notice")) : h.status === "ask" ? dot(false, tx(h, "need") || VERDICT.ask) : dot(true, VERDICT.yes));
+    }
+    if (s) {
+      var t = h.track, o = t && opt(t, t.value);
+      k = g.id + "|" + h.seq + "|track|" + e.id;
+      if (o && qs.indexOf(t.id) < 0) {
+        if (open[k]) qs.push(t.id);
+        else info.push(el("span", { "class": "mc-sub" }, T(o.ko, o.en), " ", button("mc-lnk mc-in", T("바꾸기", "Change"), function () { open[k] = true; keep = key(g, h, t.id); redraw(); }, k)));
+      }
+      if (s.sent) info.push(dot(true, T("제출함", "Submitted")));
+      else if (h.excluded) info.push(dot(false, T("제외 신청함, 결과 확인 필요", "Exemption requested, result to confirm")));
+      else if (e.kind === "late") info.push(s.value === "preparing" ? dot(false, T("준비 중", "Preparing")) : dot(false, T("제출 상태 입력 안 됨", "Submission status not entered")));
+      ctl.push(e.kind === "wait" && !s.sent ? dateField(g, h, s, pin) : statusField(g, h, s, pin, e.kind === "late"));
+    }
+    return el("li", null, el("div", null, link("mc-p", "product", h.seq, pname(h.product)), info), el("div", { "class": "mc-ans" }, qs.map(ask), ctl));
+  }
+  function action(g) {
+    var all = g.hits.concat(g.ended).filter(function (h) { return !h.reported; }), few = open["own|" + g.id] ? all : all.slice(0, 3);
+    return el("article", { "class": "mc-du" }, el("div", { "class": "mc-du-d" }, el("b", null, g.published ? el("time", { datetime: g.published }, g.published) : "–"), el("span", null, tx(g, "kind"))),
+      el("div", { "class": "mc-du-b" }, el("h3", null, link("", "signal", g.id, tx(g, "title"), "due|" + g.id)), tx(g, "summary") ? el("span", { "class": "mc-sub" }, tx(g, "summary")) : null, el("span", { "class": "mc-sub" }, tx(g, "src")),
+        el("ul", { "class": "mc-prs" }, few.map(function (h) { return el("li", null, el("div", null, link("mc-p", "product", h.seq, pname(h.product)), el("span", { "class": "mc-sub" }, T("제품 상태: ", "Status: ") + pstatus(h.product)))); })),
+        all.length > few.length ? more("own|" + g.id, all.length - few.length) : null), original(g));
   }
   function trackOf(g) { return (g.asks || []).filter(function (a) { return a.options.some(function (o) { return o.track; }); })[0]; }
   function when(g) {
@@ -351,40 +527,95 @@
     }));
   }
   function lead(g) {
-    var all = g.hits.length ? g.hits : g.ended, few = all.slice(0, 8);
+    var all = g.hits.length ? g.hits : g.ended, few = all.length > 8 ? all.slice(0, 6) : all;
+    all.forEach(function (h) { if (few.indexOf(h) < 0 && Object.keys(pins).some(function (k) { return pins[k].id === g.id && pins[k].seq === h.seq; })) few.push(h); });
     return el("article", { "class": "mc-lead" }, el("div", { "class": "mc-lead-h" }, el("div", null, el("p", { "class": "mc-src" }, g.due || !g.published ? null : el("time", { datetime: g.published }, g.published), src(g)), el("h3", null, tx(g, "title")), el("p", null, tx(g, "summary"))),
       when(g), link("mc-btn", "signal", g.id, T("근거와 제품 보기", "View basis and products"), "open|" + g.id)),
-      el("div", { "class": "mc-lead-b" }, g.choose || g.count.ask ? stages(g) : null, el("p", { "class": "mc-hd" }, el("b", null, T("제품 " + N(all.length) + "개", cnt(all.length, "product"))), el("span", { "class": "mc-sub" }, tally(g))),
+      el("div", { "class": "mc-lead-b" }, el("p", { "class": "mc-hd" }, el("b", null, T("제품 " + N(all.length) + "개", cnt(all.length, "product"))), el("span", { "class": "mc-sub" }, tally(g))),
         el("ul", { "class": "mc-grid" }, few.map(function (h) { return el("li", null, el("div", null, link("mc-p", "product", h.seq, pname(h.product)), basis(h)), answer(g, h)); })),
-        all.length > few.length ? link("mc-lnk", "signal", g.id, T(N(all.length - few.length) + "개 더 보기", N(all.length - few.length) + " more")) : null));
+        all.length > few.length ? link("mc-btn mc-all", "signal", g.id, T("제품 " + N(all.length) + "개 모두 보기", "View all " + N(all.length) + " products"), "all|" + g.id) : null));
   }
-  function rows(list, due) {
+  function rows(list) {
     return el("ul", { "class": "mc-rows" }, list.map(function (g) {
-      return el("li", null, el("div", { "class": "mc-d" }, due ? [g.due, el("small", null, dday(g.due))] : g.published || g.due),
-        el("div", null, link("mc-p", "signal", g.id, tx(g, "title")), el("span", { "class": "mc-sub" }, due ? tx(g, "due_label") : tx(g, "src")), g.note.status && g.note.status !== "open" ? el("span", { "class": "mc-sub" }, NOTE[g.note.status]) : null), whom(g));
+      return el("li", null, el("div", { "class": "mc-d" }, g.published || g.due),
+        el("div", null, link("mc-p", "signal", g.id, tx(g, "title")), el("span", { "class": "mc-sub" }, tx(g, "src")), g.note.status && g.note.status !== "open" ? el("span", { "class": "mc-sub" }, NOTE[g.note.status]) : null), whom(g));
     }));
   }
 
   // ── 답 고르기 — 한 번에 한 질문만 보인다 ───────────────────
   function opt(q, v) { return q.options.filter(function (o) { return o.v === v; })[0]; }
-  function chooser(q, label, value, k, save) {
-    var s = el("select", { "aria-label": label, "data-k": k }, el("option", { value: "" }, tx(q, "label") + T(" 선택", "?")), q.options.map(function (o) {
-      return el("option", { value: o.v, selected: o.v === value }, T(o.ko, o.en));
-    }));
-    s.addEventListener("change", function () {
-      commit(s, k, save(s.value), function () { s.value = value || ""; });
+  // 저장 — 마우스와 손가락은 고르는 대로, 키보드는 Enter 나 칸을 벗어날 때(지나가는 값이 저장되지 않게).
+  //   flash = 칸마다 지금 상태(pend·ing·ok·back·no). 숫자와 판정은 저장이 끝난 자료(state)로만 다시 그린다.
+  //   pins = 이 화면에서 방금 답한 줄. 떠날 때까지 제자리에 두어 되돌릴 수 있게 한다.
+  var flash = {}, pins = {}, open = {}, draft = null, shown = null;
+  function fresh() { flash = {}; pins = {}; open = {}; draft = null; miss.textContent = ""; }
+  function key(g, h, q) { return g.id + "|" + h.seq + "|" + q; }
+  function save(o, v, undo) {
+    var was = o.value, mine = flash, who = user;
+    if (v === was) { delete mine[o.k]; redraw(); return; }
+    mine[o.k] = { kind: "ing", v: v }; live.textContent = T("저장 중", "Saving");
+    if (o.pin && here().v === "signals") pins[o.k] = o.pin;
+    redraw();
+    o.run(v).then(function () {
+      if (who !== user) return;
+      mine[o.k] = { kind: undo ? "back" : "ok", old: was, at: new Date().toTimeString().slice(0, 5) };
+      live.textContent = undo ? T("되돌렸습니다", "Restored") : T("저장했습니다", "Saved"); redraw();
+    }, function () {
+      if (who !== user) return;
+      mine[o.k] = { kind: "no", v: v };
+      live.textContent = T("저장하지 못했습니다", "Not saved");
+      if (mine !== flash) miss.textContent = live.textContent = T("저장하지 못함: ", "Not saved: ") + o.label;
+      redraw();
     });
-    return s;
   }
-  function commit(s, k, done, back) {
-    s.disabled = true;
-    done.then(function () { keep = k; live.textContent = T("저장했습니다", "Saved"); redraw(); }, function () {
-      s.disabled = false; if (back) back();
-      live.textContent = T("저장하지 못했습니다", "Could not save");
-      if (!s.parentNode.querySelector(".mc-err")) s.parentNode.appendChild(el("span", { "class": "mc-err" }, live.textContent));
-    });
+  function said(o, v) { var x = o.q && opt(o.q, v); return x ? T(x.ko, x.en) : v || T("입력 안 됨", "not entered"); }
+  function slot(o) {
+    var f = flash[o.k] || {}, t = { pend: T("저장 전", "Not saved yet"), ing: T("저장 중", "Saving"), ok: T("저장됨 ", "Saved ") + f.at, back: T("되돌림 ", "Restored ") + f.at,
+      no: o.bulk ? T("저장하지 못함", "Not saved") : T("저장하지 못함, 저장된 상태: ", "Not saved. Last saved: ") + said(o, o.value) }[f.kind];
+    return el("span", { "class": "mc-svs" + (f.kind ? " mc-s-" + f.kind : "") }, t ? el("span", null, t) : null,
+      f.kind === "ok" && !o.bulk ? button("mc-lnk", T("되돌리기", "Undo"), function () { keep = o.k; save(o, f.old, true); }, o.k + "|undo") : null,
+      f.kind === "no" ? button("mc-lnk", T("다시 저장", "Save again"), function () { keep = o.k; save(o, f.v); }, o.k + "|again") : null);
   }
-  function redraw() { var h = here(); if (!state) return; if (h.v === "signal") signal(h.id); else if (h.v === "product") show(); else if (h.v === "signals") home(); }
+  function field(o) {
+    var f = flash[o.k] || {}, now = "v" in f ? f.v : o.value, keyed = false, note = slot(o), n;
+    var on = { pointerdown: function () { keyed = false; },
+      keydown: function (e) { keyed = true; if (e.key === "Enter" && flash[o.k] && flash[o.k].kind === "pend") { e.preventDefault(); save(o, n.value); } },
+      change: function () {
+        if (f.kind === "ing") { n.value = f.v; return; }
+        if (!n.validity.valid) return;
+        if (!keyed) { save(o, n.value); return; }
+        if (n.value === o.value) delete flash[o.k]; else flash[o.k] = { kind: "pend", v: n.value };
+        var s = slot(o); note.replaceWith(s); note = s;
+      },
+      blur: function () { setTimeout(function () { var p = flash[o.k]; if (p && p.kind === "pend") save(o, p.v); }, 0); } };
+    n = o.q ? el("select", { "aria-label": o.label, "data-k": o.k, "aria-busy": f.kind === "ing" ? "true" : null, on: on }, el("option", { value: "" }, o.empty || tx(o.q, "label") + T(" 선택", "?")), o.q.options.map(function (x) {
+      return el("option", { value: x.v, selected: x.v === now }, T(x.ko, x.en));
+    })) : el("input", { type: "date", min: "2020-01-01", max: "2099-12-31", value: now, "aria-label": o.label, "data-k": o.k, "aria-busy": f.kind === "ing" ? "true" : null, on: on });
+    return el("span", { "class": "mc-f" }, n, note);
+  }
+  function answerField(g, h, q, pin) {
+    var v = (state.answers[g.id + "|" + h.seq] || {})[q.id] || "";
+    return field({ k: key(g, h, q.id), q: q, label: pname(h.product) + ", " + tx(q, "label"), value: opt(q, v) ? v : "", pin: pin, run: function (x) { return D.answer(state, g.id, [h.seq], q.id, x); } });
+  }
+  var SENT = { label: "제출 상태", label_en: "Submission status", options: [{ v: "preparing", ko: "준비 중", en: "Preparing" }, { v: "yes", ko: "제출함", en: "Submitted" }, { v: "excluded", ko: "제외 신청", en: "Exemption requested" }] };
+  // 제출 상태 한 칸이 답 둘(submitted_<단계 key>·exclusion)을 맡는다. 제출함은 제외 신청 기록을 지우지 않는다.
+  function statusField(g, h, s, pin, late) {
+    var sub = "submitted_" + s.stage.key, put1 = function (q, v) { return D.answer(state, g.id, [h.seq], q, v); };
+    var o = { k: key(g, h, s.stage.key), q: SENT, empty: tx(SENT, "label"), label: pname(h.product) + ", " + tx(s.stage, "label") + ", " + tx(SENT, "label"), value: s.sent ? "yes" : h.excluded ? "excluded" : s.value, pin: pin,
+      run: function (v) {
+        var one = v === "excluded" ? (s.sent ? put1(sub, "") : Promise.resolve()) : v !== s.value ? put1(sub, v) : Promise.resolve();
+        return one.then(function () { return v === "excluded" ? (h.excluded ? null : put1("exclusion", "requested")) : v !== "yes" && h.excluded ? put1("exclusion", "") : null; });
+      } };
+    if (!late || s.sent || h.excluded || "v" in (flash[o.k] || {})) return field(o);
+    return el("span", { "class": "mc-f" }, el("button", { type: "button", "class": "mc-btn", "data-k": o.k, "aria-label": pname(h.product) + ", " + tx(s.stage, "label") + ", " + T("제출함으로 표시", "Mark as submitted"), on: { click: function () { save(o, "yes"); } } }, T("제출함으로 표시", "Mark as submitted")),
+      slot(o), el("button", { type: "button", "class": "mc-lnk", "aria-label": pname(h.product) + ", " + T("제외 신청함", "Exemption requested"), on: { click: function () { keep = o.k; save(o, "excluded"); } } }, T("제외 신청함", "Exemption requested")));
+  }
+  function dateField(g, h, s, pin) {
+    var k = key(g, h, s.stage.key + "|due"), name = T("통보받은 기한 추가", "Add the notified date");
+    if (!h.typed && !open[k] && !flash[k]) return button("mc-btn", name, function () { open[k] = true; keep = k; redraw(); }, k);
+    return el("label", { "class": "mc-own" }, T("통보받은 기한", "Notified date"), field({ k: k, date: true, label: pname(h.product) + ", " + name, value: h.typed, pin: pin, run: function (v) { return D.answer(state, g.id, [h.seq], "due_result", v); } }));
+  }
+  function redraw() { var h = here(); if (!state) return; if (h.v === "signal") signal(h.id); else if (h.v === "product") { if (shown && shown.seq === h.id) productView(shown.p); } else if (h.v === "signals") home(); }
   function answer(g, h) {
     if (h.reported) return el("div", { "class": "mc-ans" }, el("span", { "class": "mc-sub" }, T("맞지 않음으로 알림", "Reported as wrong")));
     var box = el("div", { "class": "mc-ans" }, verdict(h.status, h)), done = false;
@@ -392,36 +623,24 @@
     h.asks.forEach(function (q) {
       var o = opt(q, q.value);
       if (done || (h.status === "no" && !o)) return;   // 이미 해당 아님이면 더 묻지 않는다
-      box.appendChild(chooser(q, pname(h.product) + ", " + tx(q, "label"), q.value, g.id + "|" + h.seq + "|" + q.id, function (v) { return D.answer(state, g.id, [h.seq], q.id, v); }));
+      box.appendChild(answerField(g, h, q, { id: g.id, seq: h.seq }));
       if (!o || o.hit === false) done = true;
     });
     if (h.deadline) term(g, h, box);
     return box;
   }
-  var SENT = { label: "제출 상태", label_en: "Status", options: [{ v: "preparing", ko: "준비 중", en: "In preparation" }, { v: "yes", ko: "제출함", en: "Submitted" }] };
-  // 대상으로 정해진 품목의 기한 — 갈래를 고르면 그 갈래의 단계마다 날짜와 제출함이 나온다.
+  // 시그널·제품 화면에서 한 품목의 기한 — 갈래를 고르면 그 갈래의 단계마다 날짜와 제출 상태가 나온다.
   function term(g, h, box) {
-    var k = g.id + "|" + h.seq + "|", who = pname(h.product) + ", ";
-    var save = function (q, v) { return D.answer(state, g.id, [h.seq], q, v); };
-    if (h.track) box.appendChild(chooser(h.track, who + tx(h.track, "label"), h.track.value, k + "track", function (v) { return save("track", v); }));
+    if (h.track) box.appendChild(answerField(g, h, h.track));
     if (!h.steps.length) return;
     box.appendChild(el("ol", { "class": "mc-terms" }, h.steps.map(function (s) {
-      var x = s.stage, id = k + x.key, own = !s.sent && (!x.due || x.typed), i = null;
-      if (own) {
-        i = el("input", { type: "date", value: h.typed, "aria-label": who + tx(x, "label"), "data-k": id + "|due" });
-        i.addEventListener("change", function () { commit(i, id + "|due", save("due_result", i.value), function () { i.value = h.typed; }); });
-      }
+      var x = s.stage;
       return el("li", { "class": s.sent ? "mc-st-past" : (h.deadline.missed || []).indexOf(x.key) >= 0 ? "mc-st-now" : null },
-        el("b", null, x.due ? x.due + (s.sent ? "" : ", " + dday(x.due)) : ""), el("span", { "class": "mc-sub" }, tx(x, "label")),
-        own && !x.due ? el("span", { "class": "mc-sub" }, tx(x, "due_text")) : null,
-        i ? el("label", { "class": "mc-own" }, T("기한 직접 추가", "Add a date"), i) : null,
-        chooser(SENT, who + tx(x, "label") + ", " + tx(SENT, "label"), s.value, id, function (v) { return save("submitted_" + x.key, v); }));
+        x.due ? el("b", null, x.due + (s.sent ? "" : ", " + dday(x.due))) : null, el("span", { "class": "mc-sub" }, tx(x, "label")),
+        !x.due ? el("span", { "class": "mc-sub" }, tx(x, "due_text")) : null,
+        !s.sent && (!x.due || x.typed) ? dateField(g, h, s) : null, statusField(g, h, s));
     })));
-    if (h.deadline.state === "submitted") return;
-    if (h.excluded) box.appendChild(el("span", { "class": "mc-sub" }, T("제외 신청함", "Exclusion requested")));
-    box.appendChild(button("mc-lnk mc-excl", h.excluded ? T("제외 신청 되돌리기", "Undo exclusion request") : T("제외 신청함으로 표시", "Mark exclusion as requested"), function (e) {
-      commit(e.currentTarget, k + "excl", save("exclusion", h.excluded ? "" : "requested"));
-    }, k + "excl"));
+    if (h.excluded && h.deadline.state !== "submitted") box.appendChild(dot(false, T("제외 신청함, 결과 확인 필요", "Exemption requested, result to confirm")));
   }
 
   // ── 시그널 한 건 ──────────────────────────────────────────
@@ -442,7 +661,7 @@
     if (most.length > 2) {
       var q = next(most[0]), same = most.map(function (h) { return h.seq; });
       var lab = T("남은 " + N(same.length) + "개에 한 번에", "Apply to the remaining " + N(same.length));
-      bulk = el("div", { "class": "mc-bulk" }, el("span", null, lab), chooser(q, lab + ", " + tx(q, "label"), "", g.id + "|bulk", function (v) { return v ? D.answer(state, g.id, same, q.id, v) : Promise.resolve(); }));
+      bulk = el("div", { "class": "mc-bulk" }, el("span", null, lab), field({ k: g.id + "|bulk", q: q, bulk: true, label: lab + ", " + tx(q, "label"), value: "", run: function (v) { return D.answer(state, g.id, same, q.id, v); } }));
     }
     function line(h) {
       return el("li", null, el("div", null, link("mc-p", "product", h.seq, pname(h.product)), basis(h), h.product.status === "active" ? null : el("span", { "class": "mc-sub" }, pstatus(h.product) + (h.product.ended ? " " + h.product.ended : ""))),
@@ -465,26 +684,28 @@
         })))), noteForm(g))]);
   }
   function noteForm(g) {
+    var now = draft && draft.id === g.id ? draft : g.note;
     var f = el("form", { "class": "mc-rail" }), msg = el("p", { "class": "mc-err", role: "alert" });
     add(f, el("fieldset", null, el("legend", null, T("처리 상태", "Status")), Object.keys(NOTE).map(function (k) {
-      return el("label", null, el("input", { type: "radio", name: "mc-st", value: k, checked: (g.note.status || "open") === k, "data-k": "st|" + k }), NOTE[k]);
+      return el("label", null, el("input", { type: "radio", name: "mc-st", value: k, checked: (now.status || "open") === k, "data-k": "st|" + k }), NOTE[k]);
     })));
-    var memo = el("textarea", { id: "mc-memo", rows: "3", maxlength: "2000" }); memo.value = g.note.memo || "";
+    var memo = el("textarea", { id: "mc-memo", "data-k": "st|memo", rows: "3", maxlength: "2000" }); memo.value = now.memo || "";
+    f.addEventListener("input", function () { var c = f.querySelector("input:checked"); draft = { id: g.id, status: c ? c.value : "open", memo: memo.value }; });
     var b = el("button", { type: "submit", "class": "mc-btn mc-pri mc-wide", "data-k": "st|save" }, T("기록 저장", "Save"));
     add(f, [el("label", { "class": "mc-lab", "for": "mc-memo" }, T("메모", "Note")), memo, b, msg, g.note.at ? el("p", { "class": "mc-sub" }, g.note.at + T(" 저장", " saved")) : null, el("p", { "class": "mc-sub" }, T("본인만 볼 수 있음", "Visible only to you"))]);
     f.addEventListener("submit", function (e) {
       e.preventDefault(); b.disabled = true; msg.textContent = "";
       var r = f.querySelector("input:checked");
-      D.note(state, g.id, { status: r ? r.value : "open", memo: memo.value.trim(), at: today() }).then(function () { live.textContent = T("저장했습니다", "Saved"); if (here().v === "signal") { keep = "st|save"; signal(g.id); } },
+      D.note(state, g.id, { status: r ? r.value : "open", memo: memo.value.trim(), at: today() }).then(function () { draft = null; live.textContent = T("저장했습니다", "Saved"); if (here().v === "signal") { keep = "st|save"; signal(g.id); } },
         function () { b.disabled = false; msg.textContent = T("저장하지 못했습니다", "Could not save"); });
     });
     return f;
   }
 
   // ── 제품 목록 ─────────────────────────────────────────────
-  function key(s) { return String(s).normalize("NFKC").toLowerCase().replace(/[\s()·\-]/g, ""); }
+  function norm(s) { return String(s).normalize("NFKC").toLowerCase().replace(/[\s()·\-]/g, ""); }
   function hay(p) {
-    return p.hay || (p.hay = [p.name, p.name_en, p.seq].concat(p.actives_en, p.actives.map(function (i) { return i.name; }), p.excipients.map(function (i) { return i.name; })).map(key).join("\n"));
+    return p.hay || (p.hay = [p.name, p.name_en, p.seq].concat(p.actives_en, p.actives.map(function (i) { return i.name; }), p.excipients.map(function (i) { return i.name; })).map(norm).join("\n"));
   }
   function products() {
     var all = state.products, count = { active: 0, expired: 0, withdrawn: 0, unknown: 0 }, ex = {};
@@ -496,7 +717,7 @@
     var RANK = { ask: 0, yes: 1, ref: 2, no: 3 };
     function rank(p) { return sigs(p).reduce(function (m, x) { return Math.min(m, x.hit.reported || closed(x.sig) ? 4 : RANK[x.hit.status]); }, 9); }
     function draw(focusAt) {
-      var words = filter.q.split(/\s+/).map(key).filter(Boolean);
+      var words = filter.q.split(/\s+/).map(norm).filter(Boolean);
       var list = all.filter(function (p) {
         if (filter.st && p.status !== filter.st) return false;
         if (filter.ex === "-" ? p.excipients_known : filter.ex && !p.excipients.some(function (i) { return i.name === filter.ex; })) return false;
@@ -540,7 +761,11 @@
     D.product(seq).then(function (p) {
       if (mine !== turn) return;
       if (!p) { put([crumb("products", TABS[1][1]), h1(T("제품을 찾지 못했습니다", "Product not found"))]); return; }
-      var hits = state.bySeq[seq] || [];
+      shown = { seq: seq, p: p }; productView(p); settle(moved, view);
+    }).catch(function () { if (mine === turn) failed(function () { show(); }); });
+  }
+  function productView(p) {
+      var seq = p.seq, hits = state.bySeq[seq] || [];
       function mark(field, name) { return hits.filter(function (x) { return x.hit.field === field && (x.hit.names || []).indexOf(name) >= 0; }); }
       function sigline(x) {
         return el("div", { "class": "mc-on" }, el("div", null, link("mc-p", "signal", x.sig.id, tx(x.sig, "title")), el("span", { "class": "mc-sub" }, tx(x.sig, "src") + (x.sig.published ? ", " + x.sig.published : "")), basis(x.hit)),
@@ -568,8 +793,6 @@
             docs.length ? [el("h2", null, T("식약처 원문", "MFDS documents")), el("ul", { "class": "mc-docs" }, docs.map(function (d) {
               return el("li", null, el("span", null, d[1]), el("a", { "class": "mc-lnk", href: p.docs[d[0]], target: "_blank", rel: "noopener noreferrer", "aria-label": d[1] + " PDF" }, T("PDF 보기", "PDF")));
             }))] : null))]);
-      settle(moved, view);
-    }).catch(function () { if (mine === turn) failed(function () { show(); }); });
   }
 
   // ── 시작 ──────────────────────────────────────────────────
@@ -578,11 +801,11 @@
     D.registration().then(function (r) { if (who !== user) return; company = r && r.company; reg = "ok"; show(); }, function () { if (who !== user) return; reg = "error"; show(); });
   }
   adopt();
-  window.addEventListener("popstate", function () { show(true); });
+  window.addEventListener("popstate", function () { fresh(); show(true); });
   D.onSession(function (u) {
     if (u && user && u.id === user.id) return;
     // 로그아웃하거나 계정이 바뀌면 앞사람의 화면과 기억을 먼저 비운다.
-    user = u; company = null; state = null; reg = "wait"; D.clear();
+    user = u; company = null; state = null; reg = "wait"; D.clear(); fresh(); shown = null;
     filter = { q: "", ex: "", st: "active", sort: "signal", n: PAGE };
     view.textContent = ""; live.textContent = "";
     if (u) loadRegistration(); else show();

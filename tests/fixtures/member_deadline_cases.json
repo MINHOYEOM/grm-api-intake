@@ -1036,7 +1036,7 @@
    "today": "2026-12-28",
    "expect": {
     "state": "choose_track",
-    "due": null
+    "due": "2027-02-01"
    }
   },
   {
@@ -1879,7 +1879,7 @@
    }
   },
   {
-   "name": "526 대상 확인 전 — 기한 없음",
+   "name": "526 대상 확인 전 — 첫 기한을 함께(확인 필요)",
    "signal": {
     "id": "mfds-notice:ntc0004:16395",
     "kind_code": "reevaluation",
@@ -1976,7 +1976,7 @@
    "today": "2026-12-28",
    "expect": {
     "state": "confirm_target",
-    "due": null
+    "due": "2027-02-01"
    }
   },
   {
@@ -3105,6 +3105,305 @@
    "expect": {
     "state": "submitted",
     "due": null
+   }
+  },
+  {
+   "name": "491 대상 확인 전 — 갈래 첫 기한이 같아 날짜를 함께",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16382",
+    "kind_code": "reevaluation",
+    "kind": "의약품 재평가",
+    "kind_en": "Drug re-evaluation",
+    "src": "식약처 공고 제2026-491호",
+    "src_en": "MFDS Notice 2026-491",
+    "title": "의약품 재평가 실시 공고",
+    "title_en": "Drug re-evaluation notice",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-12",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16382",
+    "ref": false,
+    "stages": [
+     {
+      "key": "data",
+      "due": "2027-01-13",
+      "label": "신청서·임상시험성적 자료",
+      "label_en": "Application with clinical data",
+      "track": "data"
+     },
+     {
+      "key": "plan",
+      "due": "2027-01-13",
+      "label": "신청서·임상시험계획서 또는 자료제출계획서",
+      "label_en": "Application with clinical trial plan or data submission plan",
+      "track": "plan"
+     },
+     {
+      "key": "plan_result",
+      "due": null,
+      "label": "임상시험 결과·허가신청 자료",
+      "label_en": "Clinical trial results and application data",
+      "track": "plan",
+      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+      "due_text_en": "Deadline set when the plan review result is notified"
+     }
+    ],
+    "asks": [
+     {
+      "id": "target",
+      "label": "재평가 대상 여부",
+      "label_en": "Re-evaluation target",
+      "need": "제품명과 업체명 일치, 확인 필요",
+      "need_en": "Product and company names match: please confirm",
+      "options": [
+       {
+        "v": "yes",
+        "ko": "대상",
+        "en": "Target",
+        "hit": true
+       },
+       {
+        "v": "no",
+        "ko": "대상 아님",
+        "en": "Not a target",
+        "hit": false
+       }
+      ]
+     },
+     {
+      "id": "track",
+      "label": "제출 자료",
+      "label_en": "Submission",
+      "need": "제출 자료 확인 필요",
+      "need_en": "Confirm the submission",
+      "options": [
+       {
+        "v": "data",
+        "ko": "자료 제출",
+        "en": "Data submitted",
+        "track": "data"
+       },
+       {
+        "v": "plan",
+        "ko": "계획서 제출",
+        "en": "Plan submitted",
+        "track": "plan"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "check_seqs": [
+      "201000001"
+     ]
+    }
+   },
+   "item_seq": "201000001",
+   "answers": {},
+   "today": "2026-12-28",
+   "expect": {
+    "state": "confirm_target",
+    "due": "2027-01-13"
+   }
+  },
+  {
+   "name": "491 대상 확인 전, 기한 지남 — 지남으로 단정하지 않고 지난 날짜만",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16382",
+    "kind_code": "reevaluation",
+    "kind": "의약품 재평가",
+    "kind_en": "Drug re-evaluation",
+    "src": "식약처 공고 제2026-491호",
+    "src_en": "MFDS Notice 2026-491",
+    "title": "의약품 재평가 실시 공고",
+    "title_en": "Drug re-evaluation notice",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-12",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16382",
+    "ref": false,
+    "stages": [
+     {
+      "key": "data",
+      "due": "2027-01-13",
+      "label": "신청서·임상시험성적 자료",
+      "label_en": "Application with clinical data",
+      "track": "data"
+     },
+     {
+      "key": "plan",
+      "due": "2027-01-13",
+      "label": "신청서·임상시험계획서 또는 자료제출계획서",
+      "label_en": "Application with clinical trial plan or data submission plan",
+      "track": "plan"
+     },
+     {
+      "key": "plan_result",
+      "due": null,
+      "label": "임상시험 결과·허가신청 자료",
+      "label_en": "Clinical trial results and application data",
+      "track": "plan",
+      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+      "due_text_en": "Deadline set when the plan review result is notified"
+     }
+    ],
+    "asks": [
+     {
+      "id": "target",
+      "label": "재평가 대상 여부",
+      "label_en": "Re-evaluation target",
+      "need": "제품명과 업체명 일치, 확인 필요",
+      "need_en": "Product and company names match: please confirm",
+      "options": [
+       {
+        "v": "yes",
+        "ko": "대상",
+        "en": "Target",
+        "hit": true
+       },
+       {
+        "v": "no",
+        "ko": "대상 아님",
+        "en": "Not a target",
+        "hit": false
+       }
+      ]
+     },
+     {
+      "id": "track",
+      "label": "제출 자료",
+      "label_en": "Submission",
+      "need": "제출 자료 확인 필요",
+      "need_en": "Confirm the submission",
+      "options": [
+       {
+        "v": "data",
+        "ko": "자료 제출",
+        "en": "Data submitted",
+        "track": "data"
+       },
+       {
+        "v": "plan",
+        "ko": "계획서 제출",
+        "en": "Plan submitted",
+        "track": "plan"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "check_seqs": [
+      "201000001"
+     ]
+    }
+   },
+   "item_seq": "201000001",
+   "answers": {},
+   "today": "2027-02-01",
+   "expect": {
+    "state": "confirm_target",
+    "due": "2027-01-13"
+   }
+  },
+  {
+   "name": "526 대상 맞음, 갈래 미답 — 첫 기한이 같아 날짜를 함께",
+   "signal": {
+    "id": "mfds-notice:ntc0004:16395",
+    "kind_code": "reevaluation",
+    "kind": "한약(생약)제제 동등성 재평가",
+    "kind_en": "Herbal medicine equivalence re-evaluation",
+    "src": "식약처 공고 제2026-526호",
+    "src_en": "MFDS Notice 2026-526",
+    "title": "의약품(한약(생약)제제) 동등성 재평가 실시 공고",
+    "title_en": "Equivalence re-evaluation of herbal medicines",
+    "summary": "",
+    "summary_en": null,
+    "published": "2026-10-29",
+    "url": "https://www.mfds.go.kr/brd/m_76/view.do?seq=16395",
+    "ref": false,
+    "stages": [
+     {
+      "key": "data",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험성적 자료 또는 생체외시험 결과보고서",
+      "label_en": "Application with clinical data or in vitro study report",
+      "track": "data"
+     },
+     {
+      "key": "plan",
+      "due": "2027-02-01",
+      "label": "신청서·임상시험계획서",
+      "label_en": "Application with clinical trial plan",
+      "track": "plan"
+     },
+     {
+      "key": "plan_result",
+      "due": null,
+      "label": "임상시험 결과",
+      "label_en": "Clinical trial results",
+      "track": "plan",
+      "due_text": "제출기한은 계획서 검토 결과 통보 때 정해짐",
+      "due_text_en": "Deadline set when the plan review result is notified"
+     }
+    ],
+    "asks": [
+     {
+      "id": "target",
+      "label": "재평가 대상 여부",
+      "label_en": "Re-evaluation target",
+      "need": "제품명과 업체명 일치, 확인 필요",
+      "need_en": "Product and company names match: please confirm",
+      "options": [
+       {
+        "v": "yes",
+        "ko": "대상",
+        "en": "Target",
+        "hit": true
+       },
+       {
+        "v": "no",
+        "ko": "대상 아님",
+        "en": "Not a target",
+        "hit": false
+       }
+      ]
+     },
+     {
+      "id": "track",
+      "label": "제출 자료",
+      "label_en": "Submission",
+      "need": "제출 자료 확인 필요",
+      "need_en": "Confirm the submission",
+      "options": [
+       {
+        "v": "data",
+        "ko": "자료 제출",
+        "en": "Data submitted",
+        "track": "data"
+       },
+       {
+        "v": "plan",
+        "ko": "계획서 제출",
+        "en": "Plan submitted",
+        "track": "plan"
+       }
+      ]
+     }
+    ],
+    "match": {
+     "check_seqs": [
+      "201000001"
+     ]
+    }
+   },
+   "item_seq": "201000001",
+   "answers": {
+    "target": "yes"
+   },
+   "today": "2026-12-28",
+   "expect": {
+    "state": "choose_track",
+    "due": "2027-02-01"
    }
   },
   {

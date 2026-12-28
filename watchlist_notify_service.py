@@ -52,6 +52,7 @@ import argparse
 import json
 import os
 import sys
+import traceback
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -662,6 +663,12 @@ def run(*, supabase_url: str, service_role_key: str, brevo_api_key: str,
     return report
 
 
+def crash_note(exc: BaseException) -> str:
+    """예상 밖 예외를 종류와 코드 위치로만 적는다(예외 문구에는 처리하던 값이 실릴 수 있다)."""
+    where = [f"{Path(f.filename).name}:{f.lineno}" for f in traceback.extract_tb(exc.__traceback__)[-3:]]
+    return f"예상 밖 오류: {type(exc).__name__} ({' > '.join(where)})"
+
+
 # ── CLI ───────────────────────────────────────────────────────────────────────
 def _write_report(path: "str | None", report: dict[str, Any]) -> None:
     text = json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2)
@@ -695,11 +702,14 @@ def main(argv: "list[str] | None" = None) -> int:
     sender_email = _env("GRM_NEWSLETTER_SENDER_EMAIL")
     site_base_url = _env("GRM_SITE_BASE_URL", SITE_BASE_URL_DEFAULT)
 
-    report = run(
-        supabase_url=supabase_url, service_role_key=service_role_key,
-        brevo_api_key=brevo_api_key, sender_name=sender_name, sender_email=sender_email,
-        site_base_url=site_base_url, dry_run=args.dry_run,
-    )
+    try:
+        report = run(
+            supabase_url=supabase_url, service_role_key=service_role_key,
+            brevo_api_key=brevo_api_key, sender_name=sender_name, sender_email=sender_email,
+            site_base_url=site_base_url, dry_run=args.dry_run,
+        )
+    except Exception as exc:
+        report = {"warnings": [], "errors": [crash_note(exc)]}
     _write_report(args.output, report)
     for warning in report["warnings"]:
         print(f"::warning title=GRM Watchlist Notify::{warning}", file=sys.stderr)

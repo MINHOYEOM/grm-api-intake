@@ -16,6 +16,8 @@ tests/test_findings_translate_apply_service.py's convention). Covers:
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import unittest
@@ -604,6 +606,16 @@ class CliTest(unittest.TestCase):
             with mock.patch("watchlist_notify_service.requests.request", side_effect=disp):
                 rc = svc.main(["--dry-run"])
         self.assertEqual(rc, 0)
+
+    def test_unexpected_error_keeps_only_type_and_place(self) -> None:
+        env = {"SUPABASE_URL": _BASE_URL, "SUPABASE_SERVICE_ROLE_KEY": _SERVICE_KEY}
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, env), \
+                mock.patch.object(svc, "run", side_effect=KeyError("someone@corp.example")), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            self.assertEqual(svc.main(["--dry-run"]), 1)
+        self.assertIn("KeyError", out.getvalue())
+        self.assertNotIn("someone", out.getvalue())
 
 
 if __name__ == "__main__":

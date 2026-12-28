@@ -1,0 +1,55 @@
+{
+  "_note": "2026-12-28 검토 대기 기한 초과(이슈 #2778) 판정안. 10행 모두 scope_status=non_pharma(검색 화면 비노출)이고, 같은 서한의 이미 accepted 된 행에 글머리 80자가 그대로 들어 있는 중복이다. 적용: GRM Findings Review Decide apply=false → 대표 승인 후 apply=true.",
+  "decisions": [
+    {
+      "finding_id": "finding-b23ec4361eab2a3c7366b233",
+      "decision": "rejected",
+      "reason": "Trexo Robotics WL. 같은 서한의 accepted 행 finding-df5833cb32c2515cb67e15fe 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-b893306c257c74c6ae3cfba6",
+      "decision": "rejected",
+      "reason": "Trexo Robotics WL. 같은 서한의 accepted 행 finding-df5833cb32c2515cb67e15fe 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-860e43eaacc8c23e4adb9036",
+      "decision": "rejected",
+      "reason": "Edge Biologicals WL. 같은 서한의 accepted 행 finding-73c1e16cd776961ec1e62440 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-c4bc6939e8e2c6295238d0a9",
+      "decision": "rejected",
+      "reason": "Edge Biologicals WL. 같은 서한의 accepted 행 finding-73c1e16cd776961ec1e62440 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-a10be94ed85b80558d84f1cf",
+      "decision": "rejected",
+      "reason": "Edge Biologicals WL. 같은 서한의 accepted 행 finding-73c1e16cd776961ec1e62440 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-f9d2fc34970288f8a7f68b52",
+      "decision": "rejected",
+      "reason": "Edge Biologicals WL. 같은 서한의 accepted 행 finding-73c1e16cd776961ec1e62440 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-5278bc61c0c918b968c4436c",
+      "decision": "rejected",
+      "reason": "Edge Biologicals WL. 같은 서한의 accepted 행 finding-73c1e16cd776961ec1e62440 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-83bfa29dd2c8624adb3a3ee8",
+      "decision": "rejected",
+      "reason": "Edge Biologicals WL. 같은 서한의 accepted 행 finding-73c1e16cd776961ec1e62440 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-658cfbf72ff88ad99124cb9c",
+      "decision": "rejected",
+      "reason": "Corporacion Avicola Morovis WL. 같은 서한의 accepted 행 finding-aa5aeb662aa453bc48201189 에 이미 들어 있는 중복."
+    },
+    {
+      "finding_id": "finding-16304703bae61db46ceb2b0e",
+      "decision": "rejected",
+      "reason": "Corporacion Avicola Morovis WL. 같은 서한의 accepted 행 finding-aa5aeb662aa453bc48201189 에 이미 들어 있는 중복."
+    }
+  ]
+}

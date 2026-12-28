@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-28T22:56:58Z",
+ "generated_at": "2026-12-28T23:04:15Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 52403758828,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-28T22:57:39Z",
+    "updatedAt": "2026-12-28T22:57:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily) [dry-run]",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52403758828"
+   },
    {
     "databaseId": 52180400858,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51682492269"
-   },
-   {
-    "databaseId": 51459376973,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-23T23:02:59Z",
-    "updatedAt": "2026-12-23T23:18:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51459376973"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52403355066,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-28T22:54:59Z",
-    "updatedAt": "2026-12-28T22:55:31Z",
+    "updatedAt": "2026-12-28T23:01:50Z",
     "headBranch": "main",
     "displayTitle": "업체 화면: 국내 회사는 국문 이름을 먼저 보인다 (식약처에서 확인한 이름만) (#2872)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52403355066"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52404414541,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T23:01:52Z",
+    "updatedAt": "2026-12-28T23:03:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52404414541"
+   },
+   {
     "databaseId": 52403405844,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52383026886"
-   },
-   {
-    "databaseId": 52381634953,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T20:42:55Z",
-    "updatedAt": "2026-12-28T20:43:20Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52381634953"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 52403886420,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-28T22:58:31Z",
+    "updatedAt": "2026-12-28T22:58:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52403886420"
+   },
+   {
     "databaseId": 52344820948,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52119110381"
-   },
-   {
-    "databaseId": 52069472868,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-27T06:33:25Z",
-    "updatedAt": "2026-12-27T06:34:00Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52069472868"
    }
   ],
   "grm-cloud-request.yml": [

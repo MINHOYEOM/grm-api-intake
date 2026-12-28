@@ -3842,6 +3842,17 @@ def _load_firm_names_ko(p: Path = FIRM_NAMES_KO_FILE) -> "list[dict[str, Any]]":
     return list(d.get("names") or [])
 
 
+def firm_screen_names_ko() -> dict[str, str]:
+    """국문 업체 화면이 이름 앞에 놓을 국문 이름 — {영문 업체 키: 국문 이름}.
+
+    식약처 자료로 확인한 것만 온다(firm_ko_en.json 의 짝 + firm_names_ko.json 의 screens). 없는 업체는 영문 그대로 둔다."""
+    out = {k: r["ko"] for r in json.loads(FIRM_KO_EN_FILE.read_text(encoding="utf-8"))["firms"]
+           for k in r.get("en_keys") or []}
+    for r in json.loads(FIRM_NAMES_KO_FILE.read_text(encoding="utf-8")).get("screens") or []:
+        out.update({k: r["ko"] for k in r["keys"]})
+    return dict(sorted(out.items()))
+
+
 SEARCH_ALIASES_FILE = "search_aliases.json"
 
 
@@ -12175,6 +12186,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             written.append("assets/firm-alerts.json")
         _gmp_snapshot = load_mfds_gmp_certs(MFDS_GMP_CERT_FILE) if render_doc_pages else None
         gmp_certs_on = (_gmp_snapshot or {}).get("measured_on", "")
+        _names_ko = firm_screen_names_ko()
         gmp_certs_by_key = firm_gmp_current(firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key), gmp_certs_on)
         if render_doc_pages:
             for _lg, _fps in ((DEFAULT_LANG, firm_pages), ("en", en_firm_pages)):
@@ -12223,6 +12235,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                              (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                              (_tr("업체"), "findings/firm/"), (fp["name"], "")]),
                          firm=_fp, agency_labels=agency_labels_by_lang[_lg],
+                         firm_name_ko=(_names_ko.get(fp["key"], "")
+                                       if _lg == DEFAULT_LANG else ""),
                          google_noindex=google_noindex_firm_page(fp, _lg),
                          similar_firms=firm_similar_view(
                              [d for d in fp["documents"] if d.get("slug")],

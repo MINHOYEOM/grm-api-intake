@@ -4,7 +4,7 @@
 -- member_alert_mail: 회원·날짜마다 한 줄이라 하루 한 통을 표가 막는다. keys 는 '시그널|품목|기한 날짜|구간'.
 --   이메일 주소, 회사·제품 이름, 메일 본문, 열어 봤는지는 담지 않는다.
 -- member_alert_pref: 켬·끔과 언어. 회원이 직접 켠 줄만 보낸다. 줄이 없으면 끔이다.
--- 서버 작업은 회원의 답과 메모를 받지 않는다. member_alert_inputs 가 주는 회원의 표시는 '확인함'을 누른 시그널과 그 날짜뿐이다.
+-- 서버 작업은 회원의 메모를 받지 않는다. member_alert_inputs 가 주는 회원의 표시는 '확인함'을 누른 시그널과 그 날짜뿐이다.
 -- 보관: 1년이 지난 보낸 기록은 발송 작업이 지운다(member_alert_prune). 담긴 기한이 아직 남은 줄은 그 기한까지 둔다.
 -- 탈퇴(on delete cascade)와 한꺼번에 지우기(member_data_clear) 때 함께 지워진다.
 
@@ -157,18 +157,16 @@ end $$;
 -- 221 의 한꺼번에 지우기에 두 표를 더한다. 다시 등록하면 알림도 다시 켜야 온다.
 create or replace function public.member_data_clear() returns integer
 language plpgsql security invoker set search_path = '' as $$
-declare a integer; b integer; c integer;
+declare a integer; b integer;
 begin
   if auth.uid() is null then raise exception 'member_data: sign in' using errcode = '42501'; end if;
   delete from public.member_item m where m.user_id = auth.uid();
   get diagnostics a = row_count;
   delete from public.member_note m where m.user_id = auth.uid();
   get diagnostics b = row_count;
-  delete from public.member_answer m where m.user_id = auth.uid();
-  get diagnostics c = row_count;
   delete from public.member_alert_mail m where m.user_id = auth.uid();
   delete from public.member_alert_pref m where m.user_id = auth.uid();
-  return a + b + c;
+  return a + b;
 end $$;
 
 revoke all on function

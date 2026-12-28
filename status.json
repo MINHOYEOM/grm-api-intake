@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T06:08:01Z",
+ "generated_at": "2026-12-28T06:50:25Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52241879627,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T06:44:29Z",
+    "updatedAt": "2026-12-28T06:46:09Z",
+    "headBranch": "automation/findings-facets-auto-52241002896",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52241879627"
+   },
+   {
+    "databaseId": 52240971572,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-28T06:37:52Z",
+    "updatedAt": "2026-12-28T06:45:38Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2791)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52240971572"
+   },
+   {
+    "databaseId": 52238047221,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-28T06:16:30Z",
+    "updatedAt": "2026-12-28T06:22:07Z",
+    "headBranch": "automation/findings-docs-auto-52236438701",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52238047221"
+   },
+   {
     "databaseId": 52235757883,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/linkedin-anatomy-2026-12-28",
     "displayTitle": "linkedin(anatomy): 2026-12-28 사건 해부 슬롯 a1 — 원료 시험 없이 공급업체 시험성적서 의존",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52235235630"
-   },
-   {
-    "databaseId": 52232847682,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T05:36:15Z",
-    "updatedAt": "2026-12-28T05:44:22Z",
-    "headBranch": "claude/quiz-weekly-202653",
-    "displayTitle": "quiz(weekly): 202653 문항 4개 (브리프 2 + 개념 2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52232847682"
-   },
-   {
-    "databaseId": 52232601245,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T05:34:24Z",
-    "updatedAt": "2026-12-28T05:43:35Z",
-    "headBranch": "automation/findings-docs-auto-52230873158",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52232601245"
-   },
-   {
-    "databaseId": 52227668257,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T04:55:31Z",
-    "updatedAt": "2026-12-28T05:01:39Z",
-    "headBranch": "main",
-    "displayTitle": "fix: 편집팀 중간 저장 승인 대기 제거, 메일 발송 응답 끊김 때 상태 조회 (#2782)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52227668257"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52242048628,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-28T06:45:39Z",
+    "updatedAt": "2026-12-28T06:50:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52242048628"
+   },
+   {
     "databaseId": 52236727369,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52217104362"
-   },
-   {
-    "databaseId": 52213951895,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T03:03:18Z",
-    "updatedAt": "2026-12-28T03:03:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52213951895"
    }
   ],
   "grm-findings-translate-apply.yml": [

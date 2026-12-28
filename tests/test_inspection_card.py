@@ -172,6 +172,17 @@ class OtherSourcesTest(unittest.TestCase):
                 seen.add(t)
         self.assertEqual(seen, {"fda_483_observations", "wl_violations", "gmp_deficiencies"})
 
+    def test_mfds_grade_only_when_the_source_says_so(self) -> None:
+        def row(sev, summary):
+            return {"area": "제조", "severity": sev, "legal_basis": "제1호", "summary": summary}
+        rows = [row("", "가"), row("기타", "나"), row("-*", "다"), row("중대", "라"), row("**", "마"),
+                row("중요", "바"), row("[별표 1] 제2호", "사")]
+        blk = ic.build_inspection_block({"deterministic_detail": {"type": "gmp_deficiencies", "rows": rows}})
+        self.assertEqual([(i["text"], i["sev"]) for i in blk["items"]],
+                         [("라", "critical"), ("바", "major"), ("나", "other"),
+                          ("가", ""), ("다", ""), ("마", ""), ("사", "")])
+        self.assertEqual(blk["counts"], [{"sev": s, "n": 1} for s in ("critical", "major", "other")])
+
     def test_cards_without_detail_get_no_block(self) -> None:
         self.assertIsNone(ic.build_inspection_block({"id": "x"}))
         self.assertIsNone(ic.build_inspection_block({"deterministic_detail": {"type": "hc_recall_detail"}}))

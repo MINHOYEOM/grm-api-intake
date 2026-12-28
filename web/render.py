@@ -147,6 +147,7 @@ from grm_findings import fda483_bare_signature_is_prose as _gf_bare_signature_is
 # 매 빌드가 브리프 JSON 을 다시 렌더하므로(재수집 없음) 과거 호도 이 판정으로 첫 화면에 오른다.
 from card_scaffold import whopir_outcome_parts as _whopir_outcome_parts  # noqa: E402
 import ncr_deficiencies  # noqa: E402  [부적합 문서 개수 2026-12-25] 기관이 적은 결함 개수 글
+from inspection_card import MFDS_SEV as _MFDS_SEV  # noqa: E402  [식약처 등급 2026-12-28]
 import card_weight as _cw  # noqa: E402  [카드 무게 2026-11-10] 지적 건수·무지적 판정 공유
 import firm_groups as _fg  # noqa: E402  [업체 그룹 묶음 2026-11-23] 등록 근거로만 묶는다
 
@@ -960,7 +961,8 @@ def _tidy_card(card: dict[str, Any], facts: list[dict[str, Any]],
 # ★블록이 없는 카드(이미 발행된 호 전부)는 None → card.html 이 종전 모양 그대로 그린다.
 INSPECTION_FRONT_ITEMS = 5
 _INSPECTION_SEV_LABEL = {"critical": N_("치명"), "major": N_("주요"), "other": N_("기타")}
-_INSPECTION_SEV_LABEL_MFDS = {"critical": N_("치명"), "major": N_("중요"), "other": N_("기타")}
+_INSPECTION_SEV_LABEL_MFDS = {"critical": N_("치명"),  # 한국어 화면은 원문 낱말 "중대"(_inspection_view)
+                              "major": N_("중요"), "other": N_("기타")}
 _INSPECTION_ACTION_LABEL = {
     "prohibition_of_supply": N_("공급 금지"),
     "recall": N_("출하 배치 회수"),
@@ -979,6 +981,10 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     dd = card.get("deterministic_detail") or {}
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
+    sev_text = {s: tr(label) for s, label in sev_label.items()}
+    if mfds and lang == DEFAULT_LANG:
+        # 영문 카탈로그의 "중대"는 FDA 실사 결과(Official action)라 그 키를 쓰면 영문이 틀린다.
+        sev_text["critical"] = "중대"
     chips: list[dict[str, Any]] = []
     conflict = _count_conflict(card)   # 다른 칸과 어긋난 건수는 화면에 쓰지 않는다
     for c in blk.get("counts") or []:
@@ -990,7 +996,7 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
         elif sev == "violation":
             chips.append({"text": tr("위반 {n}건", n=n), "cls": "obs"})
         elif sev in sev_label:
-            chips.append({"text": f"{tr(sev_label[sev])} {n}", "cls": sev})
+            chips.append({"text": f"{sev_text[sev]} {n}", "cls": sev})
     items: list[dict[str, Any]] = []
     for it in blk.get("items") or []:
         # 한국어 트리 = 국문 한 줄(없으면 원문). 영어 트리 = 원문(영문)만 — 원문이 한국어뿐인
@@ -1004,7 +1010,7 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
         sev = it.get("sev")
         items.append({
             "no": it.get("no", ""),
-            "sev": tr(sev_label[sev]) if sev in sev_label else "",
+            "sev": sev_text.get(sev, ""),
             "sev_cls": sev if sev in sev_label else "",
             "text": text, "more": more or "",
             "area": (it.get("area") or "") if lang == DEFAULT_LANG else "",
@@ -3944,6 +3950,68 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
         out["firm_ko"] = [{"k": list(r["ko"]), "q": list(r["q"])}
                           for r in firm_ko if r.get("ko") and r.get("q")]
     return out
+
+
+FIRM_KO_EN_FILE = WEB_DIR / "data" / "firm_ko_en.json"
+FIRM_COMMON_WORD_DOCS = 8   # 다른 업체의 문서 이만큼에 나오는 낱말은 이름의 앞말만으로 업체라 읽지 않는다
+
+
+def _load_firm_pairs(p: Path = FIRM_KO_EN_FILE) -> "list[dict[str, Any]]":
+    """국문·영문 이름이 확인된 국내 업체(경과 연결 정본). 파일이 없으면 빈 값.
+
+    `s` = 주소까지 맞은 쌍만 True — 그 이름을 그대로 쳤을 때 함께 맨 위에 놓는다. 나머지는 나란히만 보인다."""
+    if not p.exists():
+        return []
+    out = []
+    for r in json.loads(p.read_text(encoding="utf-8")).get("firms") or []:
+        out.append({"ko": r.get("ko") or "", "en": r.get("en") or "",
+                    "k": [*(r.get("ko_keys") or []), *(r.get("en_keys") or [])],
+                    "s": r.get("evidence") == "address"})
+    return out
+
+
+def build_firm_names(documents: list[dict[str, Any]], firm_records: list[dict[str, Any]],
+                     firm_ko: "list[dict[str, Any]] | None" = None,
+                     pairs: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+    """[2026-12-28] 통합 검색의 업체 이름표(assets/firm-names.json) — 공개 지적이 있는 업체 전부.
+
+    lookup.json 에는 업체 페이지가 있는 업체(문서 2건 이상)의 대표 이름만 있어 나머지 업체는 이름으로 찾을 수
+    없었다. firms = [표시 이름, [업체 키…], 지적 수], common = 다른 업체의 글에도 흔한 이름 앞말('대한'·'oral')."""
+    names: dict[str, dict[str, int]] = {}
+    keys: dict[str, set[str]] = {}
+    count: dict[str, int] = {}
+    word_docs: dict[str, dict[str, int]] = {}
+    token_re = re.compile(r"[a-z]{2,}|[가-힣]{2,}")
+    for d in (*documents, *firm_records):
+        raw = d.get("firm_key") or ""
+        key = _canonical_firm_key(raw)
+        name = (d.get("firm_name") or "").strip()
+        if not key or not name:
+            continue
+        names.setdefault(key, {})
+        names[key][name] = names[key].get(name, 0) + 1
+        keys.setdefault(key, set()).add(raw)
+        count[key] = count.get(key, 0) + firm_doc_findings(d)
+        text = " ".join([d.get("gist") or "", *(
+            f"{f.get('text_ko') or ''} {f.get('text_orig') or ''}" for f in d.get("findings") or [])])
+        for w in set(token_re.findall(text.lower())):
+            by = word_docs.setdefault(w, {})
+            by[key] = by.get(key, 0) + 1
+    firms = []
+    heads: dict[str, set[str]] = {}
+    for key in sorted(names):
+        name = max(names[key], key=lambda n: (names[key][n], len(n), n))
+        firms.append([name, sorted(keys[key]), count[key]])
+        core = _FIRM_SORT_PREFIX.sub("", name).strip().lower()
+        for w in token_re.findall(core):
+            for x in ({w, w[:2], w[:3], w[:4]} if "가" <= w[0] <= "힣" else {w}):
+                heads.setdefault(x, set()).add(key)
+    common = sorted(w for w, own in heads.items()
+                    if sum(n for k, n in (word_docs.get(w) or {}).items() if k not in own)
+                    >= FIRM_COMMON_WORD_DOCS)
+    return {"schema": "grm-firm-names/v1", "firms": firms, "common": common,
+            "ko": [{"k": list(r["ko"]), "q": list(r["q"])} for r in firm_ko or [] if r.get("ko") and r.get("q")],
+            "pairs": list(pairs or [])}
 
 
 # ── [용어사전 낱개] 검색 유입용 per-term 페이지의 SEO 파생(결정론 — 값 무변형 절단·조립) ──
@@ -7213,6 +7281,20 @@ def firm_gmp_cert_index(snapshot: "dict[str, Any] | None", canon) -> dict[str, l
     return out
 
 
+def firm_gmp_current(index: dict[str, list[dict[str, Any]]], measured_on: str) -> dict[str, list[dict[str, Any]]]:
+    """업체 페이지에 싣는 판정서 — 조회 화면(205 firm_mfds_timeline)과 같이 지금 목록에 있고 기한이 남은 것만.
+
+    갱신된 판정서는 옛 행이 원장에 남아, 새 판정서가 있는 업체에 '현재 목록에 없음' 줄이 함께 보였다(2026-12-28 15곳).
+    205 의 안전판도 같은 뜻으로 둔다: 목록에서 본 행이 전체의 절반이 안 되면 덜 받은 날이라 보고 거르지 않는다.
+    기한은 빌드 날짜가 아니라 확인한 날로 견준다(같은 입력 = 같은 화면).
+    """
+    rows = [r for v in index.values() for r in v]
+    if 2 * sum(r["listed_now"] for r in rows) < len(rows):
+        return index
+    kept = {k: [r for r in v if r["listed_now"] and r["valid_until"] >= measured_on] for k, v in index.items()}
+    return {k: v for k, v in kept.items() if v}
+
+
 # ── [수입경보 1단계 2026-11-10] 업체 페이지 상단 "FDA 수입경보 대상" ─────────────────────
 # 원천 표 import_alert_listing(132)은 RLS 로 닫혀 있다(service_role 전용) → 공개 필드만 뽑은
 # 스냅샷(web/data/import_alerts.json, import_alerts_refresh.py)을 커밋하고 정적으로 렌더한다.
@@ -9199,7 +9281,7 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         " 많이 인용된 조항",
         f"- [FDA 실사 결과]({base_url}/findings/inspections/): FDA GMP 실사 등급"
         "(NAI·VAI·OAI) 연도별·국가별 집계",
-        f"- [데이터 현황]({base_url}/findings/coverage/): 소스 구성 · 연도별 확보량 ·"
+        f"- [데이터 현황]({base_url}/findings/coverage/): 자료별 비중 · 연도별 확보량 ·"
         " 수집 범위와 한계",
         f"- [업체 조회]({base_url}/findings/firm/): 업체명으로 그 업체의 지적 이력 조회",
         f"- [483 회신 점검]({base_url}/findings/reply/): FDA가 회사 회신을 부족하다고 본"
@@ -9647,6 +9729,22 @@ MEMBER_NUDGE_STATUS = os.environ.get("GRM_MEMBER_NUDGE_STATUS", "").strip() == "
 # (예: eu-gmp/annex1/9-30)를 실어 같은 sibforms 폼으로 보낸다. Brevo 에 연락처 속성 CLAUSE_WATCH(텍스트)와
 # 폼 필드를 만든 **뒤에** 켠다 — 기본 꺼짐이라 이 PR 만 머지해서는 라이브 폼이 바뀌지 않는다.
 CLAUSE_WATCH_FIELD = os.environ.get("GRM_CLAUSE_WATCH", "").strip() == "1"
+# [회원 마이페이지 2026-12-28] 회사 등록·제품·시그널 화면(web/member/). 비어 있으면(기본) 페이지도 파일도 나가지 않는다.
+# "sample" = 표본 자료로 미리 보기(표본은 공개 도메인에서 스스로 멈춘다), "1" = 실제 자료(member-company-source.js).
+MEMBER_COMPANY = os.environ.get("GRM_MEMBER_COMPANY", "").strip()
+MEMBER_DIR = WEB_DIR / "member"
+
+
+def member_company_files() -> list[str]:
+    """마이페이지에 실을 파일(싣는 순서). 빈 목록 = 꺼짐. 실제 자료 파일이 없는데 "1" 이면 켜지 않고 알린다 —
+    표본이 회원에게 나가는 것도, 스위치 하나 때문에 브리프 배포가 멈추는 것도 막는다."""
+    source = {"1": "member-company-source.js", "sample": "member-company-sample.js"}.get(MEMBER_COMPANY)
+    if not source or not reactions_enabled():
+        return []
+    if not (MEMBER_DIR / source).is_file():
+        print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {source} 가 없어 마이페이지를 켜지 않음")
+        return []
+    return ["member-company.css", "member-company-data.js", source, "member-company.js"]
 
 # 웹 카드 반응 계층(하트·스크랩·회원, S1) — env-param(공개값). SUPABASE_URL·SUPABASE_ANON_KEY
 # 둘 다 설정돼야 활성(reactions_enabled). 미설정(기본·테스트)이면 반응 블록 전체 미출력 →
@@ -9717,7 +9815,7 @@ INSPECTION_NOTE_SOURCE_LABELS = {"FDA Warning Letter": N_("FDA 경고서한")}
 CITATION_FIRMS_DESCRIPTION = N_("FDA 실사에서 21 CFR 조항 지적을 받은 제조소 {n}곳 전부 — 국가·실사 수·최근 실사일·지적된 조항을 필터로 찾기.")
 IMPORT_ALERTS_DESCRIPTION = N_("FDA 수입경보 66-40·66-41 에 오른 의약품 제조소 {n}곳(한국 {k}곳) — "
                                "국가·경보 번호·등재일·상태와 FDA 원문 링크.")
-COVERAGE_DESCRIPTION = N_("GRM 규제 지적사항 데이터의 수집 현황 — 기관별 소스 구성, 연도별 확보량, "
+COVERAGE_DESCRIPTION = N_("GRM 규제 지적사항 데이터의 수집 현황 — 기관별 자료 비중, 연도별 확보량, "
                           "연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다.")
 FIRM_DESCRIPTION = N_("특정 업체의 FDA 483·Warning Letter·캐나다 실사·식약처·EU/영국 GMP 비준수 지적사항 "
                       "누적 이력을 카테고리·연도별 추이·문서 이력으로 한 곳에서 확인하는 업체 프로파일.")
@@ -9740,7 +9838,7 @@ ABOUT_DESCRIPTION = N_("Global Regulatory Monitor 소개 — 국내외 의약품
 # 정확히 말하는 것이다.
 RSS_TITLE = N_("GRM 주간 브리프 · 글로벌 규제 인텔리전스")
 RSS_DESCRIPTION = N_("전 세계·국내 제약 GMP/품질 규제 소식을 매주 한국어로 정리해 드립니다. "
-                   "FDA·EMA·식약처·캐나다 보건부 등의 공개 자료가 원천입니다.")
+                   "FDA·EMA·식약처·캐나다 보건부 등의 공개 자료를 바탕으로 합니다.")
 GLOSSARY_DESCRIPTION = N_("제약 GMP·규제 용어사전 — GMP·CAPA·데이터 완전성·무균 공정·ICH 등 "
                           "핵심 용어를 쉬운 풀이와 공식 출처로 설명합니다.")
 QUIZ_DESCRIPTION = N_("GRM 주간 퀴즈 — 규제·품질 용어와 최근 공개 사례를 짧게 복습하는 "
@@ -10057,6 +10155,7 @@ def _make_env(lang: str = DEFAULT_LANG,
     # 영어는 카탈로그 결손 시 즉시 실패. 슬롯 `{name}` 값은 escape 된다.
     tr = translator or Translator(lang)
     env.globals["_"] = tr.template_gettext()
+    env.globals["mfds_grades"] = frozenset(_MFDS_SEV)
     # [구독 권유 정리 2026-11-26] 구독 칸·하단 밴드·팝업이 말하는 기관 목록은 여기 한 곳에서만
     # 정한다. 곳마다 따로 적다가 "FDA·EU·영국·WHO·캐나다·식약처"·"FDA·EMA·PIC/S·식약처"·
     # "FDA·EU·식약처"가 한 화면에 섞였다. 템플릿은 {{ sub_agencies }}·{{ sub_agency_n }} 만 쓴다
@@ -10207,6 +10306,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["reactions_enabled"] = reactions_enabled()
     env.globals["admin_enabled"] = env.globals["reactions_enabled"]
     env.globals["search_log_enabled"] = SEARCH_LOG_ENABLED
+    member_files = member_company_files()
+    env.globals["member_assets"] = [
+        (n, hashlib.sha1((MEMBER_DIR / n).read_bytes()).hexdigest()[:8]) for n in member_files]
+    env.globals["nav_me_label"] = "마이페이지" if member_files else ""
     env.globals["supabase_url"] = _supa_url
     env.globals["supabase_anon_key"] = SUPABASE_ANON_KEY
     env.globals["reactionsjs_ver"] = _asset_ver("reactions.js")
@@ -10310,6 +10413,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         if af.is_file():
             shutil.copyfile(af, dist_assets / af.name)
             written.append(f"assets/{af.name}")
+    for _mf in member_files:
+        shutil.copyfile(MEMBER_DIR / _mf, dist_assets / _mf)
+        written.append(f"assets/{_mf}")
     # [홍보 카드 2026-12-18] 탭 옆 '더 많은 부속서' 목록은 손으로 적지 않고, 빌드 시점에 실제로
     # 조항 페이지가 나오는 EU GMP 부속서에서 뽑아 dist 의 site-promo.json 에만 채운다(원본은 그대로).
     _promo = assets_dir / "site-promo.json"
@@ -10352,6 +10458,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     for _k, _v in env.globals.items():
         en_env.globals.setdefault(_k, _v)
     en_env.globals["_"] = en_tr.template_gettext()
+    en_env.globals["member_assets"] = env.globals["member_assets"]
+    en_env.globals["nav_me_label"] = "My page" if member_files else ""
     en_env.globals["og_locale"] = LANG_OG_LOCALE["en"]
     # [영문 구독 2026-10-18] 영어 페이지는 영문 리스트 폼만 본다(비면 구독 문 없음). 영문 메일의
     # 주인공은 그 주 새 지적 기록이라 실물 링크도 지적사항 면으로 보낸다.
@@ -12025,8 +12133,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _ia_snapshot, import_alerts_by_key, FIRM_KEY_ALIASES))
             written.append("assets/firm-alerts.json")
         _gmp_snapshot = load_mfds_gmp_certs(MFDS_GMP_CERT_FILE) if render_doc_pages else None
-        gmp_certs_by_key = firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key)
         gmp_certs_on = (_gmp_snapshot or {}).get("measured_on", "")
+        gmp_certs_by_key = firm_gmp_current(firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key), gmp_certs_on)
         if render_doc_pages:
             for _lg, _fps in ((DEFAULT_LANG, firm_pages), ("en", en_firm_pages)):
                 for fp in sorted(_fps, key=lambda f: f["slug"]):
@@ -12459,6 +12567,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [전역 검색 2026-11-12] 검색 결과 화면(/search/)과 그 '가장 가까운 답' 색인. 화면은
     # 셸만 정적이고 결과는 search.js 가 채운다(검색어가 URL 쿼리라 빌드시 고정 불가).
     # 개인화·검색 결과 면이라 색인하지 않는다(noindex·sitemap 제외).
+    _write(dist_assets / "firm-names.json", json.dumps(build_firm_names(
+        (docs_data or {}).get("documents") or [], (docs_data or {}).get("firm_records") or [],
+        firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs()),
+        ensure_ascii=False, separators=(",", ":")) + "\n")
+    written.append("assets/firm-names.json")
     for _lg, _mkpage, _emit, _tr in trees:
         _lk = build_lookup_index(
             lookup_glossary_views.get(_lg), glossary_terms,
@@ -12503,8 +12616,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
 
         interest_vocab = _interest_vocab(tr)
         # 개인화 페이지 — canonical 을 템플릿에 넘기지 않던 종전 계약 그대로(비색인).
-        emit("me.html", page("me/"),
-            page_title=tr("관심 목록 · GRM"),
+        me_template = "me_company.html" if member_files else "me.html"
+        emit(me_template, page("me/"),
+            page_title="마이페이지 · GRM" if member_files else tr("관심 목록 · GRM"),
             nav_active="me",
             show_pet=True,
             canonical="",
@@ -12514,8 +12628,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # 관심 업체·구름이는 reactions.js(_t 125개)·growth.js(25개)가 런타임에 사전으로
         # 그린다. 빠져 있던 건 라우트 하나뿐이었다. Admin 은 운영자 전용 한국어 콘솔이라
         # 짝을 내지 않는다(영어 트리 선언에도 없다).
-        en_emit("me.html", en_page("me/"),
-            page_title=en_tr("관심 목록 · GRM"),
+        en_emit(me_template, en_page("me/"),
+            page_title="My page · GRM" if member_files else en_tr("관심 목록 · GRM"),
             nav_active="me",
             show_pet=True,
             canonical="",

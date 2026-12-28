@@ -39,7 +39,7 @@ class SplitTest(unittest.TestCase):
     def test_numbering_restarts_for_each_site(self):
         self.check("first_after_heading",
                    f"Intro. Sample North 1. {ONE}2. {TWO}See the guidance (https://example.org/x ). Sample Seal Corporation 1. {THREE}",
-                   [ONE, f"{TWO}See the guidance (https://example.org/x ). Sample Seal Corporation", THREE])
+                   [ONE, f"{TWO}See the guidance (https://example.org/x ).", THREE])
         self.check("first_after_heading", f"See https://example.org/x . SAMPLEtab North 1. {ONE}2. {TWO}", [ONE, TWO])
         self.assertEqual(len(split(f"Intro. 1. {ONE}2. {TWO}As noted in FDA Observation 1. {THREE}")), 2)
 

@@ -1,6 +1,6 @@
 {
  "schema_version": "grm-findings-docs/v1",
- "measured_on": "2026-12-27",
+ "measured_on": "2026-12-28",
  "min_findings": 3,
  "totals": {
   "documents": 3905,

@@ -173,7 +173,9 @@ class Migration224(unittest.TestCase):
     def test_carbomer_never_judges_replacement_grades(self):
         row = MIG[MIG.index("'usp-carbomer-omission'"):]
         for g in ("974p", "980", "981", "971p", "5984"):
-            self.assertRegex(row, r'\{"v":"%s","ko":"[^"]+","en":"[^"]+"\}' % g)        # hit 없음
+            # hit 없음, 대신 제조원 확인으로 넘긴다
+            self.assertRegex(row, r'\{"v":"%s","ko":"[^"]+","en":"[^"]+","need":"제조원 확인 필요",'
+                                  r'"need_en":"Confirm with the manufacturer"\}' % g)
         self.assertIn("USP 수재 삭제 대상 등급 사용, 제조원 확인 필요", row)
         self.assertIn("카보머호머폴리머", row)
         self.assertIn("카르보머스", row)

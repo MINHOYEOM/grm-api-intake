@@ -550,7 +550,7 @@ grm-api-intake/
 ├─ automerge_gate.py               # [12-16] `automerge` 라벨 PR 자동 머지 판정(grm-automerge.yml). 필수 검사 test(+web/ 변경 시 build-deploy) 초록·충돌 없음일 때만 head 고정 squash 머지. 발행 PR·do-not-merge·포크는 거부+코멘트 1회. tests/test_automerge_gate.py
 ├─ findings_search_cache_health.py # [151] 검색 캐시 daily 갱신 감시(실패·신선 부족 → exit 1, grm-findings-search-cache-health.yml)
 ├─ indexnow_submit.py              # [검색 노출 2026-11-10] IndexNow 제출 — 배포 직후 새/변경 URL 을 네이버·빙에 통지(키 상수=공개값, render 가 /{키}.txt 방출). 수동 전수는 grm-indexnow-full.yml. tests/test_indexnow_submit.py
-├─ collect_mfds.py                 # 식약처 수집기
+├─ collect_mfds.py                 # 식약처 수집기 — 공고·공지·보도자료 3보드는 ENABLE_MFDS_NOTICE_BOARDS 로만 켠다(기본 꺼짐, 제목 거름 notice_* 는 제외 장부에 남김, 12-28)
 ├─ collect_mfds_admin_action.py    # 식약처 행정처분 수집기
 ├─ collect_mfds_gmp_cert.py        # 식약처 GMP 적합판정서·상태 수집기
 ├─ collect_mfds_gmp_inspection.py  # 식약처 GMP 실사 결과 수집기

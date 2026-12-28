@@ -1793,11 +1793,18 @@ def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
     return [] if _wl_numbers_all_quoted(text, anchors) else anchors
 
 
+# [2026-12-29] 'OOS No. 14. The scope …'·'FD&C Red No. 3. We recommend …'·'SOP …, Rev. 00. However …' 의 수는 앞말에 딸린 번호다.
+# 항목 번호로 읽어 그 자리에서 글이 끊겼다(저장 서한 1,446통 중 3통).
+_WL_REFERENCE_NUMBER_PREV_RE = re.compile(r"\b(?:Nos?|Rev)\. $")
+
+
 def _wl_numbered_candidates(text: str) -> list[tuple[int, int]]:
     anchors: list[tuple[int, int]] = []
     last_number = 0
     for match in _WL_NUMBERED_ITEM_RE.finditer(text):
         start = match.start()
+        if _WL_REFERENCE_NUMBER_PREV_RE.search(text[max(0, start - 6):start]):
+            continue
         number = int(match.group(1))
         if start == 0 or text[max(0, start - 2):start] in _WL_NUMBERED_BOUNDARY_OK:
             anchors.append((start, match.end()))
@@ -2043,6 +2050,11 @@ def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
     return anchors if len(anchors) >= 2 else []
 
 
+# [2026-12-29] 번호가 1 부터 다시 시작하는 서한은 그 앞에 다음 목록의 제목이나 공장 이름이 마침표 없이 온다('… download ). Ultra Seal
+# Corporation 1. Your firm …'). 앞 지적의 끝에 붙어 있었다(저장 서한 중 2통 3건). 문장이 끝난 뒤 첫 글자가 대문자인 낱말만 이어질 때만 뗀다.
+_WL_NEXT_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){2,8}$")
+
+
 def _split_wl_violation_blocks(text: str) -> list[str]:
     """(우선순위 degrade) 번호 리스트 -> 섹션 헤딩 -> [] (호출부가 통짜 1건으로 되돌린다).
 
@@ -2056,7 +2068,10 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
     blocks = []
     for index, (_label_start, content_start) in enumerate(anchors):
         end = anchors[index + 1][0] if index + 1 < len(anchors) else len(text)
-        blocks.append(text[content_start:end])
+        block = text[content_start:end]
+        if re.match(r"1\. ", text[end:]):
+            block = _WL_NEXT_LIST_TITLE_RE.sub("", block)
+        blocks.append(block)
     return blocks
 
 

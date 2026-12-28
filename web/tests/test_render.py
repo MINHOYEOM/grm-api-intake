@@ -4371,7 +4371,7 @@ class WebTrendsRenderTest(unittest.TestCase):
         # 표본 부족으로 제외한 연도를 적을 자리도 셸에 hidden 으로 있어야 한다.
         self.assertIn('<p class="tr-note" id="tr-heatmap-note" hidden></p>', self.coverage)
         # 배치 계약도 옮겼다: 소스 구성 → 연도별 공개량 → 구성비 → 수집량 상위 업체.
-        src_idx = self.coverage.index('aria-label="소스 구성"')
+        src_idx = self.coverage.index('aria-label="자료별 비중"')
         year_idx = self.coverage.index('aria-label="연도별 공개량"')
         heatmap_idx = self.coverage.index('id="tr-heatmap-block"')
         firms_idx = self.coverage.index('aria-label="문서가 많은 업체"')
@@ -5638,8 +5638,8 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
         by_source(cur/prev)로 두 기간 구성을 나란히 적는다(하드코딩 금지)."""
         fn = self._fn("renderMoverSourceLine")
         self.assertIn("s.prev_cnt", fn)
-        self.assertIn('_t("두 기간의 소스 구성: {list}.", {', fn)
-        self.assertIn("소스 구성이 달라지면 위 증감도 함께 움직입니다.", fn)
+        self.assertIn('_t("두 기간의 자료별 비중: {list}.", {', fn)
+        self.assertIn("자료별 비중이 달라지면 위 증감도 함께 움직입니다.", fn)
         self.assertIn("moveSourceEl.textContent =", fn)
         # 분모는 증감과 같은 단위(지적 건수)여야 독자가 두 수치를 견줄 수 있다.
         self.assertIn("shareOf(s.cnt, curFindings)", fn)
@@ -5759,7 +5759,7 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
         조건과 같아야 한다 — 표본 검사 조건은 OR 이므로 '두 기간 모두 적다'가 아니라
         '한쪽 기간이 적다'다. (식약처는 807/174 라 표본이 아니라 배율로 걸린다.)"""
         line = self._fn("renderMoverSourceLine")
-        self.assertIn("비교에서 뺀 소스: ", line)
+        self.assertIn("비교에서 뺀 자료: ", line)
         self.assertIn('s.reason === "thin"', line)
         self.assertIn("한쪽 기간이 ", line)
         self.assertIn("두 기간 자료량 차이가 큼", line)

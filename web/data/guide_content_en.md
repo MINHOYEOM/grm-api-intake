@@ -34,7 +34,7 @@ Done this way, you can grasp "what happened this week, and what we need to check
 One card is one regulatory document or action. Read it from top to bottom like this.
 
 1. **Title and summary**: what happened.
-2. **Badges**: evidence level, issuing authority, signal strength, and the product group concerned.
+2. **Header line**: issuing authority, document type and product group.
 3. **Key facts**: facts confirmed in the source document — issue date, document number, company, the action taken. Important English sentences appear with the original quotation and the Korean translation side by side.
 4. **Implications and checkpoints**: questions to consider against your own work. This part is GRM's interpretation, so it is set apart by colour and should be read separately from the facts in the source.
 5. **Source links**: from the foot of the card you can move to the public context and to the official original.
@@ -50,12 +50,12 @@ Two kinds of link can appear at the foot of a card.
 
 When the two links are the same page they are merged into a single `information source / official original` link.
 
-### Evidence and Signal badges
+### Evidence levels and priority
 
-- **Evidence A, B and C** indicate what kind of supporting material the card is connected to. A means a citable primary source has been secured, B means there is an official basis but no citable original text, and C means only a secondary source has been secured. It does not express the importance of the matter or its legal risk.
-- **Signal T1 to T3** is a priority marker for deciding what to review first. T3 is the highest review priority. It is not a risk class set by a regulator, nor a judgement about the severity of a violation.
+- **Evidence A, B and C** appear in the brief list and in findings search, and indicate what kind of supporting material the content is connected to. A means a citable primary source has been secured, B means there is an official basis but no citable original text, and C means there is no official source document, only other material. It does not express the importance of the matter or its legal risk.
+- **Priority T1 to T3** appears in brief search results and helps you decide what to review first. T3 is the highest review priority. It is not a risk class set by a regulator, nor a judgement about the severity of a violation.
 
-Do not conclude that a company or product carries legal risk merely because a badge is high; judge the real meaning from the document type and the wording of the original.
+Do not conclude that a company or product carries legal risk merely because a level is high; judge the real meaning from the document type and the wording of the original.
 
 ## Searching findings, in practice
 

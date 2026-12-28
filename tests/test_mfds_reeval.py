@@ -377,13 +377,14 @@ class Migration224(unittest.TestCase):
 
     def test_function_reads_own_companies_only_and_is_not_for_anon(self):
         n = _norm(MIG)
-        self.assertIn("create or replace function public.member_signal_list() returns jsonb", n)
-        self.assertIn("where m.user_id = auth.uid() and m.kind = 'company'", n)
+        self.assertIn("create or replace function public.member_signal_list(p_entp_key text default null) returns jsonb", n)
+        self.assertIn("where p_entp_key is null and m.user_id = auth.uid() and m.kind = 'company'", n)
         self.assertNotRegex(n, r"limit \d")       # 허가번호 줄을 자르면 한 회사의 둘째 번호 품목이 빠진다
-        self.assertIn("join firms f on i.entp_key = f.k and i.entp_no = f.no", n)
+        self.assertIn("exists (select 1 from firms f where i.entp_key = f.k and i.entp_no = f.no)", n)
         self.assertIn("security definer", n)
-        self.assertIn("revoke all on function public.member_signal_list() from public, anon, authenticated;", n)
-        self.assertIn("grant execute on function public.member_signal_list() to authenticated;", n)
+        self.assertIn("revoke all on function public.member_signal_list(text) from public, anon, authenticated;", n)
+        self.assertIn("grant execute on function public.member_signal_list(text) to authenticated;", n)
+        self.assertIn("p_entp_key is not null and auth.uid() is not null", n)   # 미리 보기도 로그인한 사람만
         self.assertNotRegex(n, r"grant [^;]*\banon\b")
 
     def test_named_match_needs_firm_key(self):
@@ -408,7 +409,7 @@ class Migration224(unittest.TestCase):
 
     def test_rollback(self):
         d = _norm(DOWN)
-        for x in ("drop function if exists public.member_signal_list()", "drop function if exists public.mfds_name_key(text)",
+        for x in ("drop function if exists public.member_signal_list(text)", "drop function if exists public.mfds_name_key(text)",
                   "drop table if exists public.mfds_member_signal_target", "drop table if exists public.mfds_member_signal"):
             self.assertIn(x, d)
 

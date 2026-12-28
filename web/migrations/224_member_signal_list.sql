@@ -76,7 +76,7 @@ as $$
   select regexp_replace(replace(replace(coalesce(p, ''), '［', '['), '］', ']'), '\s+', '', 'g');
 $$;
 
-create or replace function public.member_signal_list()
+create or replace function public.member_signal_list(p_entp_key text default null)
 returns jsonb
 language sql
 stable
@@ -87,13 +87,15 @@ as $$
   with firms as (
     select split_part(m.item_key, '|', 1) as k, split_part(m.item_key, '|', 2) as no
       from public.member_item m
-     where m.user_id = auth.uid() and m.kind = 'company'
+     where p_entp_key is null and m.user_id = auth.uid() and m.kind = 'company'
      -- 줄 수로 자르지 않는다: 한 회사가 허가번호 여럿이면 줄이 5개를 넘는다(회사 5곳 상한은 221 이 지킨다).
   ), prods as (
     select i.item_seq, i.entp_key, public.mfds_name_key(i.item_name) as nk,
            public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr
       from public.mfds_permit_item i
-      join firms f on i.entp_key = f.k and i.entp_no = f.no
+     where exists (select 1 from firms f where i.entp_key = f.k and i.entp_no = f.no)
+        -- 등록 전 미리 보기: 후보 업체 키 하나의 제품 전부(허가번호 모두). 로그인한 사람만. 저장·기록하지 않는다.
+        or (p_entp_key is not null and auth.uid() is not null and i.entp_key = p_entp_key)
   ), hits as (
     select t.signal_id, 'seqs'::text as how, p.item_seq
       from public.mfds_member_signal_target t join prods p on t.item_seq = p.item_seq
@@ -148,9 +150,9 @@ as $$
 $$;
 
 revoke all on function public.mfds_name_key(text) from public, anon, authenticated;
-revoke all on function public.member_signal_list() from public, anon, authenticated;
+revoke all on function public.member_signal_list(text) from public, anon, authenticated;
 grant execute on function public.mfds_name_key(text) to authenticated, service_role;
-grant execute on function public.member_signal_list() to authenticated;
+grant execute on function public.member_signal_list(text) to authenticated;
 
 -- 재평가 공고 5건(web/data/mfds_reevaluation_notices.json 에서 생성)
 -- >>> seed: python mfds_reeval.py seed (손으로 고치지 않는다)

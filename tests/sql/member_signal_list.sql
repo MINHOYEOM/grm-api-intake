@@ -83,15 +83,40 @@ set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
 do $$ begin
   if jsonb_array_length(public.member_signal_list()->'items') <> 0 then raise exception '회원 2 에게 남의 시그널'; end if;
 end $$;
+-- 등록 전 미리 보기: 등록 회사 대신 후보 업체 키의 제품 전부(허가번호 모두)
+do $$
+declare ids text; r jsonb := public.member_signal_list('구주제약');
+begin
+  select string_agg(x->>'id', ',' order by x->>'id') into ids from jsonb_array_elements(r->'items') x;
+  if ids <> 'mfds-notice:ntc0004:16395' then raise exception '미리 보기(구주제약) 목록이 다르다: %', ids; end if;
+  if (r->'items'->0->'match') <> '{"check_seqs": ["201000001", "201000002"]}'::jsonb then
+    raise exception '미리 보기는 허가번호를 가리지 않는다: %', r; end if;
+  select string_agg(x->>'id', ',' order by x->>'id') into ids
+    from jsonb_array_elements(public.member_signal_list('가상제약')->'items') x;
+  if ids <> 'mfds-notice:ntc0004:16397,usp-carbomer-omission' then raise exception '미리 보기(가상제약) 목록이 다르다: %', ids; end if;
+  if jsonb_array_length(public.member_signal_list('없는제약')->'items') <> 0 then raise exception '없는 업체에 시그널'; end if;
+  if (select count(*) from public.member_item where user_id = '00000000-0000-0000-0000-000000000002') <> 0 then
+    raise exception '미리 보기가 회원 항목을 썼다'; end if;
+end $$;
+-- 회원 1 이 미리 보기를 부르면 등록 회사가 아니라 그 업체만
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+do $$
+declare ids text;
+begin
+  select string_agg(x->>'id', ',' order by x->>'id') into ids
+    from jsonb_array_elements(public.member_signal_list('구주제약')->'items') x;
+  if ids <> 'mfds-notice:ntc0004:16395' then raise exception '회원 1 미리 보기에 등록 회사가 섞였다: %', ids; end if;
+end $$;
 reset request.jwt.claim.sub;
 do $$ begin
   if jsonb_array_length(public.member_signal_list()->'items') <> 0 then raise exception '로그인 없이 시그널'; end if;
+  if jsonb_array_length(public.member_signal_list('가상제약')->'items') <> 0 then raise exception '로그인 없이 미리 보기'; end if;
 end $$;
 
 -- 권한: anon 은 실행 못 한다. 표는 클라이언트 역할이 못 본다.
 do $$ begin
-  if has_function_privilege('anon', 'public.member_signal_list()', 'execute') then raise exception 'anon 실행 가능'; end if;
-  if not has_function_privilege('authenticated', 'public.member_signal_list()', 'execute') then raise exception 'authenticated 실행 불가'; end if;
+  if has_function_privilege('anon', 'public.member_signal_list(text)', 'execute') then raise exception 'anon 실행 가능'; end if;
+  if not has_function_privilege('authenticated', 'public.member_signal_list(text)', 'execute') then raise exception 'authenticated 실행 불가'; end if;
   if has_table_privilege('authenticated', 'public.mfds_member_signal', 'select') then raise exception '시그널 표가 열려 있다'; end if;
   if has_table_privilege('anon', 'public.mfds_permit_item', 'select') then raise exception '허가 표가 열려 있다'; end if;
 end $$;

@@ -1,5 +1,5 @@
 -- 224 되돌리기
-drop function if exists public.member_signal_list();
+drop function if exists public.member_signal_list(text);
 drop function if exists public.mfds_name_key(text);
 drop table if exists public.mfds_member_signal_target;
 drop table if exists public.mfds_member_signal;

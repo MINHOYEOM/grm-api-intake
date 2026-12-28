@@ -61,7 +61,8 @@ class PhraseAndTermTest(unittest.TestCase):
         for text, label in [("품질 관리가 문제라는 신호다.", "신호다"),
                             ("일반적으로 설비 손상과 연관될 수 있다.", "일반적으로"),
                             ("원문 확인이 필요하다.", "원문 확인"),
-                            ("우리 현장을 확인할 차례다.", "차례다")]:
+                            ("우리 현장을 확인할 차례다.", "차례다"),
+                            ("적합 여부를 확인하도록 답했다(검색 확인).", "검색 확인")]:
             self.assertTrue(any(label in l for l in self._lines(implication=text)), text)
 
     def test_raw_values(self):

@@ -695,7 +695,7 @@
       if (a.unit === "documents") {
         block.title = _t("{agency} — 문서 {docs}건 · 지적사항 {findings}건", { agency: a.agency, docs: a.docs, findings: a.findings });
       } else {
-        block.title = _t("{agency} — 지적사항 {findings}건(문서 기준 집계 미제공)", { agency: a.agency, findings: a.findings });
+        block.title = _t("{agency} — 지적사항 {findings}건", { agency: a.agency, findings: a.findings });
       }
       dashStatsEl.appendChild(block);
     });
@@ -1070,18 +1070,18 @@
   }
 
   var EVIDENCE_LABEL = { A: "Evidence A", B: "Evidence B", C: "Evidence C" };
-  var STATUS_LABEL = { needs_review: _t("검토 필요"), accepted: _t("자동 게이트 통과"), rejected: _t("반려") };
+  var STATUS_LABEL = { needs_review: _t("검토 필요"), accepted: _t("자동 점검 통과"), rejected: _t("반려") };
   // [M13a] 배지 의미 툴팁 — 증거등급/검토상태가 "무엇을 뜻하는지" title 로 즉답한다
   // (setAttribute("title", ...) 뿐이라 XSS 무관). accepted 는 사람이 검토를 마쳤다는
   // 뜻이 아니라 결정론 규칙 기반 자동 승인이므로, 그렇게 오해될 문구는 쓰지 않는다.
   var EVIDENCE_TITLE = {
     A: _t("Evidence A — 1차 공식문서에서 직접 추출(신뢰도 높음)"),
-    B: _t("Evidence B — 공식 인덱스+보조 자료 기반(원문 대조 권장)"),
-    C: _t("Evidence C — 보조 출처 단독(참고용)"),
+    B: _t("Evidence B — 공식 자료 기반(원문 대조 권장)"),
+    C: _t("Evidence C — 공식 원문 없음(참고용)"),
   };
   var STATUS_TITLE = {
     needs_review: _t("AI 추출 후 사람 검수 전 — 원문 대조 필수"),
-    accepted: _t("결정론 추출 규칙 통과(자동 승인)"),
+    accepted: _t("자동 점검을 통과한 항목"),
   };
 
   // [M10b P1] 본문(국문 우선, 없으면 원문). 접힘 상태에서도 항상 보이므로 card 에 직접
@@ -1163,7 +1163,7 @@
     extra.appendChild(details);
   }
 
-  // [M10b P0] 조항(refs) 상태 명시 — 있으면 기존 칩, 없으면 "조항 미추출" 회색 칩
+  // [M10b P0] 조항(refs) 상태 명시 — 있으면 기존 칩, 없으면 "조항 미확인" 회색 칩
   // (한글이므로 .fnd-ref 를 재사용하지 않고 별도 클래스 .fnd-ref-missing, mono 미적용).
   function appendRefs(extra, row) {
     var refs = ([]).concat(row.cfr_refs || [], row.mfds_refs || []);
@@ -1173,7 +1173,7 @@
         if (r) refsWrap.appendChild(el("span", "fnd-ref", r));
       });
     } else {
-      refsWrap.appendChild(el("span", "fnd-ref-missing", _t("조항 미추출")));
+      refsWrap.appendChild(el("span", "fnd-ref-missing", _t("조항 미확인")));
     }
     extra.appendChild(refsWrap);
   }

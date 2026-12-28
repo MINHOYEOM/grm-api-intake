@@ -204,8 +204,9 @@ SECTION_ICON = {"글로벌": "ti-world", "국내": "ti-map-pin", "Recall": "ti-a
 # (docs/GRM_card_spec_v16.md:287)이지 방문자 문구가 아니다 — 08-31 발행분 21장 중 20장이
 # 그 토큰을 그대로 노출했다. 이미 발행된 브리프 JSON 도 매 빌드 재렌더되므로 프로듀서/
 # 스펙 쪽 토큰은 그대로 두고(백필 불필요) **렌더 시점에만** 사람이 읽는 문구로 바꾼다.
-# Evidence B 라벨("공식 인덱스 + 보조 출처")은 이미 방문자 문구라 그대로 둔다.
-EVIDENCE_BASIS_LABELS = {"Intake raw": N_("수집기가 보존한 공식 원문")}
+# [2026-12-28] "수집기가 보존한"·"공식 인덱스 + 보조 출처" 도 독자가 모르는 말이라 걷었다. 원문을
+# 확보한 카드만 "공식 원문"이라 적고, 나머지는 빈 값 — 근거 줄을 그리지 않는다(출처 링크는 그대로).
+EVIDENCE_BASIS_LABELS = {"Intake raw": N_("공식 원문"), "공식 인덱스 + 보조 출처": ""}
 _SECTION_ICON_DEFAULT = "ti-folder"
 MARKS = "①②③④⑤"
 
@@ -1399,8 +1400,8 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
         # [D2 2026-09-11] tr() 에 넘기기 전에 내부 계약 토큰을 방문자 문구로 먼저
         #   바꾼다(EVIDENCE_BASIS_LABELS) — card_scaffold 의 "Intake raw" 토큰 자체는
         #   손대지 않는다.
-        "evidence_basis": (tr(EVIDENCE_BASIS_LABELS.get(card["evidence_basis"], card["evidence_basis"]))
-                           if card.get("evidence_basis") else card.get("evidence_basis", "")),
+        "evidence_basis": (tr(_basis) if (_basis := EVIDENCE_BASIS_LABELS.get(
+            card.get("evidence_basis") or "", card.get("evidence_basis") or "")) else ""),
         "implication": implication,
         "checks": checks,
         # [WL 심층분석 fan-out 2026-07-01] 7번째·선택 슬롯 그대로 통과(사실/URL 무변형 원칙과
@@ -6358,20 +6359,6 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
     }
 
 
-# [다국어 2026-09-04] 모음 축의 **제외 사유**는 생산자가 만든 문장이라 소스에 리터럴이
-# 없다(추출기가 못 본다). 어휘가 닫혀 있으므로 여기에 등록하고, 모르는 사유를 만나면
-# **실패**한다 — 조용히 한국어를 내보내는 것보다 빌드가 멈추는 편이 낫다
-# (`AGENCY_LABELS_KO` 에 없는 기관 코드를 생산자가 거부하는 것과 같은 규율).
-FACET_REASON_KEYS: tuple[str, ...] = (
-    N_("한국어 표기 없음(정본 맵 미수록)"), N_("국가 미상(원문에 표기 없음)"),
-    N_("조회 실패"), N_("표본 미달(<{n})"),
-    N_("분류 독점({a}/{b}={pct}%) — 부모 페이지의 복제본"),
-)
-_FACET_REASON_SHORTFALL = re.compile(r"^표본 미달\(<(\d+)\)$")
-_FACET_REASON_DOMINANT = re.compile(
-    r"^분류 독점\((\d[\d,]*)/(\d[\d,]*)=([\d.]+)%\) — 부모 페이지의 복제본$")
-
-
 def facet_tree_paths(facets_data: "dict[str, Any] | None") -> "set[str]":
     """이 정본이 만들어 낼 면 집합 — 렌더와 테스트가 **같은 함수**에서 파생한다."""
     if not facets_data:
@@ -6440,20 +6427,30 @@ def facets_axes(facets_data: "dict[str, Any] | None") -> "list[dict[str, str]]":
             if f"findings/{FACET_AXES[key]['path']}/" in paths]
 
 
-def facet_excluded_reason(reason: str, tr: Translator = _KO) -> str:
-    """제외 사유 한 줄 — 값이 박힌 사유는 값만 뽑아 번역문에 다시 끼운다."""
-    m = _FACET_REASON_SHORTFALL.match(reason)
-    if m:
-        return tr("표본 미달(<{n})", n=m.group(1))
-    m = _FACET_REASON_DOMINANT.match(reason)
-    if m:
-        return tr("분류 독점({a}/{b}={pct}%) — 부모 페이지의 복제본",
-                  a=m.group(1), b=m.group(2), pct=m.group(3))
-    if reason in FACET_REASON_KEYS:
-        return tr(reason)
-    raise MissingTranslation(
-        f"모르는 모음 제외 사유: {reason!r} — FACET_REASON_KEYS 에 등록하세요"
-        " (조용히 한국어를 내보내지 않습니다).")
+def facet_excluded_view(axis_key: str, excluded: "list[dict[str, Any]] | None",
+                        tr: Translator = _KO) -> "list[dict[str, Any]]":
+    """따로 페이지가 없는 항목 — 이름·건수·검색 화면 주소만 넘긴다.
+
+    뺀 사유("표본 미달(<20)" 등)는 정본(JSON)과 갱신 로그에만 둔다. 화면에 약어 코드와 함께
+    그대로 실리던 것을 걷었다(2026-12-28). 이름이 없는 코드는 화면에 코드로 내보내지 않고
+    '기타'로 합쳐 건수만 남긴다 — 조용히 빼지 않는다."""
+    named: list[dict[str, Any]] = []
+    unknown = rest = 0
+    for ex in excluded or []:
+        key, n = ex.get("key") or "", int(ex.get("findings") or 0)
+        name = import_alerts_page.COUNTRY_LABELS_KO.get(key, "") if axis_key == "country" else ""
+        if name:
+            named.append({"name": tr(name), "findings": n,
+                          "query": f"{FACET_AXES[axis_key]['query_key']}={key}"})
+        elif key:
+            rest += n
+        else:
+            unknown += n
+    if rest:
+        named.append({"name": tr("기타"), "findings": rest, "query": ""})
+    if unknown:
+        named.append({"name": tr("국가 미상"), "findings": unknown, "query": ""})
+    return named
 
 
 def build_facet_item_view(item: dict[str, Any],
@@ -6547,7 +6544,7 @@ BRIEF_LABEL_KEYS: tuple[str, ...] = (
     # "Intake raw" 는 EVIDENCE_BASIS_LABELS 가 여기 도달하기 전에 방문자 문구로 바꾸므로
     # 그 문구를 등록한다(D2 2026-09-11) — 등록은 위 dict 정의에서도 이뤄지지만 이 표가
     # evidence_basis 어휘 전체를 한눈에 보여주는 문서 역할이라 함께 적어 둔다.
-    N_("공식 인덱스 + 보조 출처"), N_("수집기가 보존한 공식 원문"),
+    N_("공식 원문"),
     # ★영어처럼 보이는 값도 사전을 거친다. `tr()` 에는 항등 폴백이 없어 결손이면
     #   영어 빌드가 MissingTranslation 으로 **멈춘다** — 한글이 없으니 아래 등록
     #   검사(한글만 훑는 판)로는 안 잡혀서, 라벨 어휘는 언어와 무관하게 등록한다.
@@ -11069,9 +11066,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             for _v in items:
                 _v["label"] = tr(_v["label_ko"])
             siblings = [{"slug": it["slug"], "label": it["label"]} for it in items]
-            excluded_view = [
-                {**ex, "reason": facet_excluded_reason(ex.get("reason", ""), tr)}
-                for ex in (axis.get("excluded") or [])]
+            excluded_view = facet_excluded_view(axis_key, axis.get("excluded"), tr)
 
             axis_page = mkpage(f"findings/{meta['path']}/")
             emit_page("findings_facet_index.html", axis_page,

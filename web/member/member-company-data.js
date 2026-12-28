@@ -74,8 +74,8 @@
     }).filter(function (m) { return m.name; });
   }
   function parseHistory(s) {
-    // 변경 이름 안에도 빗금이 있을 수 있어 날짜 뒤의 빗금에서만 나눈다.
-    return clean(s).split(/(?<=\d{4}-\d{2}-\d{2})\//).map(function (x) {
+    // 변경 이름 안에도 빗금이 있을 수 있어 날짜 뒤의 빗금에서만 나눈다(뒤돌아보기는 옛 사파리에서 파일 전체를 멈춘다).
+    return clean(s).replace(/(\d{4}-\d{2}-\d{2})\//g, "$1\n").split("\n").map(function (x) {
       var m = /^(.*),\s*(\d{4}-\d{2}-\d{2})$/.exec(x);
       return m ? { what: clean(m[1]), date: m[2] } : null;
     }).filter(Boolean);

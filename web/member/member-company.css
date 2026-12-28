@@ -86,7 +86,6 @@
 .mc-rows .mc-p{font-size:17px}
 .mc-d{color:var(--ink);font-variant-numeric:tabular-nums}
 .mc-d small{display:block;font-size:14px;color:var(--muted)}
-.mc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:64px;padding:20px 0;border-top:1px solid var(--line-2);font-size:15px}
 /* 등록 */
 .mc-reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;margin-top:48px;align-items:start}
 .mc-reg input[type=search]{min-height:54px;font-size:17px}

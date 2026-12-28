@@ -104,6 +104,16 @@ class SourceTextTest(unittest.TestCase):
         # 표본에서 모두 빈 칸이라 자리를 만들지 않는다.
         self.assertIsNone(re.search("reexam|재심사", UI + DATA + SAMPLE, re.I))
 
+    def test_old_safari_can_read_the_scripts(self):
+        # 정규식 뒤돌아보기는 사파리 16.4 전에서 문법 오류라 파일 전체가 멈춘다.
+        for p in M.glob("*.js"):
+            self.assertIsNone(re.search(r"\(\?<[=!]", p.read_text(encoding="utf-8")), p.name)
+
+    def test_products_without_excipients_are_told_next_to_the_numbers(self):
+        self.assertIn("첨가제 자료가 없는 제품", UI[UI.index("function gaps("):UI.index("function head(")])
+        self.assertIn("gaps()];", UI)
+        self.assertIn("gaps(g),", UI)
+
     def test_no_html_injection_or_logging(self):
         for word in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "console."):
             self.assertNotIn(word, UI, word)
@@ -158,6 +168,8 @@ globalThis.location = {hostname: HOST, search: ''};
   const cb = GRM_MEMBER_SAMPLE.signals.find(x => x.id === 'carbomer');
   const one = (names, ans) => { const h = P.judge(cb, P.product({item_seq: '1', item_name: 'x', cancel_name: '정상', ingr_raw: names}), ans); return h && [h.status, h.need || '']; };
   out.names = Object.fromEntries(['카보머934', '카보머941', '카보머1342', '카르보머934P', '카르복시비닐폴리머940', '카보머호모폴리머', '카보머호머폴리머', '카르보머스', '카보머 인터폴리머', '카보머971G', '카보머980', '카보머(940)', '카보머나트륨혼합물', '정제수'].map(n => [n, one(n)]));
+  out.hist = P.parseHistory('제조원/수입원 변경, 2020-01-02/성상변경, 2019-03-04');
+  out.blankOn = ['carbomer', 'glycerin', 'ibuprofen'].map(id => g(id).blank.length);
   out.soft = one('카보머', {grade: '974P', maker: 'benzene'});
   out.two = [one('카보머974P|카보머940'), one('카보머940|카보머974P'), one('카보머974P|카보머940', {grade: '974P', maker: 'benzene'})];
   out.sched = [P.schedule(cb0().stages, '2026-12-28'), P.schedule(cb0().stages, '2027-01-05')].map(x => [x.due, x.rows.map(r => r.state), x.rows[0].due]);
@@ -258,6 +270,12 @@ class DataTest(unittest.TestCase):
     def test_name_match_waits_for_the_member(self):
         self.assertEqual(self.o["check"], [["ask", "제품명과 업체명 일치, 확인 필요", "name"], ["yes", "", "name"], ["no", "", "name"],
                                            ["ask", "", "excipient"]])   # 물을 것이 없는 이름 일치도 해당이 되지 않는다
+
+    def test_history_splits_after_dates_only(self):
+        self.assertEqual(self.o["hist"], [{"what": "제조원/수입원 변경", "date": "2020-01-02"}, {"what": "성상변경", "date": "2019-03-04"}])
+
+    def test_blank_excipients_reach_excipient_signals_only(self):
+        self.assertEqual(self.o["blankOn"], [1, 1, 0])
 
     def test_staged_dates(self):
         self.assertEqual(self.o["sched"], [["2026-12-31", ["next", "past", "past"], "2026-12-31"], ["2026-12-31", ["past"] * 3, "2026-03-31"]])

@@ -289,14 +289,16 @@
   }
   function src(g) { return tx(g, "kind") + " · " + tx(g, "src"); }
   // 빠진 자료는 숫자와 같은 자리에서 밝힌다 — '없음'으로 읽히지 않게.
-  function gaps() {
-    var out = [];
+  function gaps(g) {
+    var out = [], blank = g ? g.blank.length : state.blank;
     if (state.products.length < state.total) out.push(T("전체 " + N(state.total) + "개 중 " + N(state.products.length) + "개만 불러옴", "Only " + N(state.products.length) + " of " + N(state.total) + " products loaded"));
     state.sources.forEach(function (s) {
       if (!s.stale) return;
       out.push(tx(s, "name") + T(" 새 자료 확인하지 못함", ": not checked") + (s.ok_at ? T(", 마지막 확인 ", ", last checked ") + stamp(s.ok_at) : ""));
     });
     if (!state.sources.length) out.push(T("시그널 확인하지 못함", "Signals not checked"));
+    if (blank) out.push([T("첨가제 자료가 없는 제품 " + N(blank) + "개, 첨가제 시그널 확인 필요 ", cnt(blank, "product") + " with no excipient data: excipient signals to confirm "),
+      button("mc-lnk", T("제품 보기", "View"), function () { filter = { q: "", ex: "-", st: "active", sort: "name", n: PAGE }; go("products"); })]);
     return out.length ? el("ul", { "class": "mc-gaps" }, out.map(function (t) { return el("li", null, t); })) : null;
   }
   function head(nums) {
@@ -324,8 +326,6 @@
     if (g.past.length) out.push(el("h2", null, T("지난 시그널", "Earlier signals")), rows(g.past));
     if (g.closed.length) out.push(el("h2", null, T("처리한 시그널", "Closed signals")), rows(g.closed));
     if (!all.length && !g.closed.length) out.push(el("p", { "class": "mc-empty" }, state.stale ? T("시그널 확인하지 못함", "Signals not checked") : T("걸린 시그널 없음", "No matching signals")));
-    if (state.blank) out.push(el("p", { "class": "mc-foot" }, el("span", null, T("첨가제 표기가 없는 제품 " + N(state.blank) + "개, 첨가제 시그널 확인 필요", cnt(state.blank, "product") + " with no excipients on the permit: excipient signals to confirm")),
-      button("mc-lnk", T("제품 보기", "View"), function () { filter = { q: "", ex: "-", st: "active", sort: "name", n: PAGE }; go("products"); })));
     put(out);
   }
   function when(g) {
@@ -410,7 +410,7 @@
           D.report(state, g.id, h.seq, h.reported ? "" : "wrong").then(function () { keep = g.id + "|" + h.seq + "|wrong"; signal(id); }, function () { b.disabled = false; b.textContent = T("저장하지 못했습니다", "Could not save"); });
         }, g.id + "|" + h.seq + "|wrong"));
     }
-    put([crumb("signals", TABS[0][1]), el("p", { "class": "mc-src mc-kind" }, src(g)), h1(tx(g, "title")), when(g), tx(g, "summary") ? el("p", { "class": "mc-sum" }, tx(g, "summary")) : null, gaps(),
+    put([crumb("signals", TABS[0][1]), el("p", { "class": "mc-src mc-kind" }, src(g)), h1(tx(g, "title")), when(g), tx(g, "summary") ? el("p", { "class": "mc-sum" }, tx(g, "summary")) : null, gaps(g),
       el("div", { "class": "mc-split" }, el("div", null,
         g.stages && g.stages.length > 1 ? el("section", null, el("h2", null, T("제출 기한", "Submission dates")), stages(g)) : null,
         el("section", null, el("div", { "class": "mc-hd" }, el("h2", null, T("제품 " + N(g.hits.length) + "개", cnt(g.hits.length, "product"))), el("span", { "class": "mc-sub" }, tally(g.count))), bulk,

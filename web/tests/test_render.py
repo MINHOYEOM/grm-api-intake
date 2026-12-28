@@ -2134,11 +2134,11 @@ class WebFindingsRenderTest(unittest.TestCase):
         self.assertIn(".fnd-hl", self.html)
 
     def test_refs_missing_chip_marker_present(self):
-        """cfr_refs/mfds_refs 가 둘 다 비어있으면 회색 '조항 미추출' 칩을 렌더한다
+        """cfr_refs/mfds_refs 가 둘 다 비어있으면 회색 '조항 미확인' 칩을 렌더한다
         (한글이므로 .fnd-ref 재사용 없이 별도 클래스, mono 미적용)."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         self.assertIn("fnd-ref-missing", js_src)
-        self.assertIn("조항 미추출", js_src)
+        self.assertIn("조항 미확인", js_src)
         # CSS: .fnd-ref-missing 은 .fnd-ref 와 달리 font-family mono 를 쓰지 않는다.
         import re as _re
         m = _re.search(r'\.fnd-ref-missing\{([^}]*)\}', self.html)
@@ -2464,10 +2464,10 @@ class WebFindingsRenderTest(unittest.TestCase):
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         for title in (
             "Evidence A — 1차 공식문서에서 직접 추출(신뢰도 높음)",
-            "Evidence B — 공식 인덱스+보조 자료 기반(원문 대조 권장)",
-            "Evidence C — 보조 출처 단독(참고용)",
+            "Evidence B — 공식 자료 기반(원문 대조 권장)",
+            "Evidence C — 공식 원문 없음(참고용)",
             "AI 추출 후 사람 검수 전 — 원문 대조 필수",
-            "결정론 추출 규칙 통과(자동 승인)",
+            "자동 점검을 통과한 항목",
         ):
             self.assertIn(title, js_src)
         self.assertNotIn("사람 검수 완료", js_src)
@@ -3115,7 +3115,9 @@ class WebFindingsRenderTest(unittest.TestCase):
         stats_fn = js_src[js_src.index("function renderDashStats(stats)"):]
         stats_fn = stats_fn[:stats_fn.index("\n  }\n") + 4]
         self.assertIn('if (a.unit === "documents") {', stats_fn)
-        self.assertIn("문서 기준 집계 미제공", stats_fn)
+        # 문서 축이 없을 때는 지적사항 수만 적는다(문서 수로 읽힐 말을 붙이지 않는다).
+        self.assertIn('_t("{agency} — 지적사항 {findings}건", {', stats_fn)
+        self.assertNotIn("집계 미제공", stats_fn)
 
     def test_dash_months_use_document_axis_with_unit_label(self):
         """[문서 축 054] 월 추이는 '유입량' 지표라 문서가 자연 단위다 — 지적사항으로 세면
@@ -4372,7 +4374,7 @@ class WebTrendsRenderTest(unittest.TestCase):
         src_idx = self.coverage.index('aria-label="소스 구성"')
         year_idx = self.coverage.index('aria-label="연도별 공개량"')
         heatmap_idx = self.coverage.index('id="tr-heatmap-block"')
-        firms_idx = self.coverage.index('aria-label="수집량 상위 업체"')
+        firms_idx = self.coverage.index('aria-label="문서가 많은 업체"')
         self.assertTrue(src_idx < year_idx < heatmap_idx < firms_idx,
                         "데이터 현황 면의 섹션 순서가 어긋났다")
 
@@ -8066,16 +8068,18 @@ class WebRenderHardeningTest(_HardeningBase):
         en = (out / "en" / "briefs" / "2026-06-01" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("Intake raw", ko)
         self.assertNotIn("Intake raw", en)
-        self.assertIn("근거: 수집기가 보존한 공식 원문", ko)
-        self.assertIn("Basis: official source record kept by the collector", en)
-        # 대조: Evidence B 라벨은 그대로 방문자 문구라 손대지 않는다.
+        self.assertIn("근거: 공식 원문", ko)
+        self.assertIn("Basis: official source text", en)
+        # [2026-12-28] Evidence B 의 '공식 인덱스 + 보조 출처' 도 독자가 모르는 말 — 근거 줄을 그리지 않는다.
         b2 = _minimal_brief("2026-06-02", card={
             "evidence_basis": "공식 인덱스 + 보조 출처",
             "key_facts": ["시험 결과 부적합 확인"],
         })
         out2 = self._render_site([b2])
         ko2 = (out2 / "briefs" / "2026-06-02" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("근거: 공식 인덱스 + 보조 출처", ko2)
+        self.assertIn("시험 결과 부적합 확인", ko2)
+        for word in ("공식 인덱스", "보조 출처", "근거:"):
+            self.assertNotIn(word, ko2)
 
     def test_merged_into_member_excluded(self):
         # 적대 입력: 병합 멤버(merged_into)를 cards[]에 직접 주입 → 렌더 부재.
@@ -10818,6 +10822,40 @@ class WebFindingsFacetPageTest(unittest.TestCase):
                 if ex["key"]:
                     self.assertIn(ex["key"], html,
                                   f'제외 항목 미고지: {meta["path"]}/{ex["key"]}')
+
+    def test_excluded_items_read_as_names_not_internal_notes(self):
+        """[2026-12-28] 화면에 "TH 18건(표본 미달(<20))" 이 그대로 실렸다 — 나라는 이름으로, 내부 사유는 뺀다."""
+        checked = 0
+        for tree, facets in (("", render.load_findings_facets()),
+                             ("en/", render.load_findings_facets(render.FINDINGS_FACETS_EN_FILE))):
+            tr = render._KO if not tree else grm_i18n.Translator(
+                "en", json.loads(grm_i18n.catalog_path("en").read_text(encoding="utf-8")))
+            axis = next(a for a in facets["axes"] if a["axis"] == "country")
+            html = (self.single / tree / "findings" / "country" / "index.html").read_text(encoding="utf-8")
+            tail = html[html.index(tr("여기에 없는 것")):]
+            tail = tail[:tail.index("</div>")]
+            text = re.sub(r"<[^>]+>", "", tail)
+            for word in ("표본", "미달", "정본", "too few", "canonical", "<20", "))"):
+                self.assertNotIn(word, text)
+            self.assertIsNone(re.search(r"\b[A-Z]{2} \d", text), text[:200])
+            for ex in axis["excluded"]:
+                name = render.import_alerts_page.COUNTRY_LABELS_KO.get(ex["key"], "국가 미상" if not ex["key"] else "")
+                self.assertTrue(name, f"나라 이름이 없는 코드: {ex['key']}")
+                self.assertIn(tr("{name} {n}건", name=tr(name), n=f"{ex['findings']:,}"), text)
+                if ex["key"]:
+                    self.assertIn(f"findings/index.html?country={ex['key']}\"", tail)
+                checked += 1
+        self.assertGreater(checked, 0)
+
+    def test_excluded_item_without_a_name_is_counted_not_shown_as_code(self):
+        view = render.facet_excluded_view("country", [
+            {"key": "TH", "findings": 18, "reason": "표본 미달(<20)"},
+            {"key": "ZZ", "findings": 3, "reason": "표본 미달(<20)"},
+            {"key": "", "findings": 5, "reason": "국가 미상(원문에 표기 없음)"}])
+        self.assertEqual(view, [
+            {"name": "태국", "findings": 18, "query": "country=TH"},
+            {"name": "기타", "findings": 3, "query": ""},
+            {"name": "국가 미상", "findings": 5, "query": ""}])
 
     def test_filter_deeplink_uses_findings_query_key(self):
         for axis, meta in self._axes():
@@ -18529,6 +18567,8 @@ class WebEnBriefTest(unittest.TestCase):
                         # EVIDENCE_BASIS_LABELS 로 방문자 문구가 되므로, 실제로 tr() 을 타는 값을 본다.
                         if key == "evidence_basis":
                             v = render.EVIDENCE_BASIS_LABELS.get(str(v), str(v))
+                            if not v:      # 근거 줄을 그리지 않는 값 — tr() 을 타지 않는다
+                                continue
                         seen.add(str(v))
                 for f in c.get("facts") or []:
                     if f.get("label"):
@@ -22213,7 +22253,7 @@ class WebVisitorCopyFixSweepTest(unittest.TestCase):
     # ── D5 ──────────────────────────────────────────────────────────────────
     def test_status_label_accepted_relabeled_and_card_badge_suppressed(self):
         self.assertNotIn("검토 완료", self.findings_js)
-        self.assertIn('accepted: _t("자동 게이트 통과")', self.findings_js)
+        self.assertIn('accepted: _t("자동 점검 통과")', self.findings_js)
         # 카드 배지 렌더 분기 — accepted 는 명시적으로 배지 생성에서 제외돼야 한다.
         self.assertIn('row.review_status !== "accepted"', self.findings_js)
         # facet 필터 라벨(ACTIVE_FILTER_DEFS·selectOptionLabel)은 STATUS_LABEL 을 그대로

@@ -182,7 +182,7 @@
 {% if reactions_enabled %}    <p class="fnd-watch">{{ _("관심 업체 알림 — 업체 화면에서 관심 업체로 등록하면 새 지적 기록을 주간 메일로 알려 드립니다.") }} <a href="{{ rel_root }}findings/firm/index.html">{{ _("업체 찾기") }}</a></p>
 <style>.fnd-watch{margin:26px 0 0;font-family:var(--sans);font-size:13.5px;color:var(--muted);word-break:keep-all}.fnd-watch a{color:var(--coral-2);font-weight:600;text-decoration:none}.fnd-watch a:hover{color:var(--coral)}</style>
 {% endif %}  </div>
-</main>
+{% include "partials/ogl_canada_credit.html" %}</main>
 <style>
 /* M14 — 한국어 어절 줄바꿈(§1 P0). 이 페이지 범위(main)에만 적용 — grm.css 는 불가침. */
 main{word-break:keep-all;overflow-wrap:anywhere}

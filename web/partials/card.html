@@ -129,7 +129,7 @@
   </div>
   {%- endif %}
   {%- if card.key_facts %}
-  <div class="block"><div class="lab"><i class="ti ti-list-details"></i>{{ _("핵심 사실") }} <span class="sub">· {{ _("근거: {basis}", basis=card.evidence_basis) }}</span></div>
+  <div class="block"><div class="lab"><i class="ti ti-list-details"></i>{{ _("핵심 사실") }}{% if card.evidence_basis %} <span class="sub">· {{ _("근거: {basis}", basis=card.evidence_basis) }}</span>{% endif %}</div>
     <ul class="facts2">
       {%- for k in card.key_facts %}
       <li>{{ k }}</li>

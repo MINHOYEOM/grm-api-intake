@@ -3904,6 +3904,7 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
     return out
 
 
+SEARCH_WORDS_FILE = WEB_DIR / "data" / "search_synonyms.json"   # 통합 검색의 같은 뜻 표기 묶음(손으로 고친다)
 FIRM_KO_EN_FILE = WEB_DIR / "data" / "firm_ko_en.json"
 FIRM_COMMON_WORD_DOCS = 8   # 다른 업체의 문서 이만큼에 나오는 낱말은 이름의 앞말만으로 업체라 읽지 않는다
 
@@ -12479,6 +12480,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         firm_ko=_load_firm_names_ko(), pairs=_load_firm_pairs()),
         ensure_ascii=False, separators=(",", ":")) + "\n")
     written.append("assets/firm-names.json")
+    _write(dist_assets / "search-words.json", json.dumps(
+        json.loads(SEARCH_WORDS_FILE.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + "\n")
+    written.append("assets/search-words.json")
     for _lg, _mkpage, _emit, _tr in trees:
         _lk = build_lookup_index(
             lookup_glossary_views.get(_lg), glossary_terms,

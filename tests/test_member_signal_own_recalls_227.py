@@ -41,6 +41,7 @@ class Migration227(unittest.TestCase):
         b = body(UP)
         self.assertIn("'kinds', '[\"term\"]'::jsonb", b)
         self.assertIn("'kinds', '[\"own\"]'::jsonb", b)
+        self.assertIn("'kinds', '[\"inspection\"]'::jsonb", b)   # 실사는 회수·처분과 다른 갈래
         self.assertIn("where st.job = 'signal_link'", b)
         # 원문 본문(raw_json·row_json)은 옮기지 않는다
         self.assertNotIn("raw_json", b)

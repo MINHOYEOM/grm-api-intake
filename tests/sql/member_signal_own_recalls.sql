@@ -23,7 +23,8 @@ create table public.raw_signals (
 -- 공개 지적사항 findings 도 227 이 읽는 칸만(운영 칸 이름·형 그대로)
 create table public.findings (
   finding_id text primary key, raw_signal_id text, finding_text text, finding_text_ko text, finding_language text,
-  scope_status text, review_status text);
+  scope_status text, review_status text, source text, document_type text, firm_name text, inspection_date text,
+  document_id text);
 \ir ../../web/migrations/221_member_items.sql
 \ir ../../web/migrations/222_mfds_permit_store.sql
 \ir ../../web/migrations/223_mfds_signal_product.sql
@@ -199,6 +200,8 @@ begin
     raise exception 'kinds: %', r->'sources'; end if;
   if (select s->'kinds' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 재평가 공고') <> '["term"]' then
     raise exception '재평가 kinds'; end if;
+  if (select s->'kinds' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 GMP 실사') <> '["inspection"]' then
+    raise exception '실사 kinds'; end if;
   if (select s->>'ok_at' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 회수·행정처분') is not null then
     raise exception '연결 기록 없이 ok_at 이 있다'; end if;
   -- 공개된 글이 없어 싣지 않은 원문 수: recall-11 하나(겹친 글로 묶인 recall-3 은 공개된 쪽이 있어 세지 않는다)
@@ -309,6 +312,88 @@ begin
   if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-action-4,mfds-raw:mfds-recall-1,mfds-raw:mfds-recall-4,mfds-raw:mfds-recall-5' then raise exception '미리 보기: %', ids; end if;
 end $$;
 
+-- 식약처 GMP 실사: 등록 회사 이름의 제조소만, 한 문서 한 줄, 지적 수는 모두 공개일 때만
+insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json) values
+  ('mfds-insp-1', 'MFDS', 'gmp-inspection', '2026-12-20', '번호하나제약 실사', '번호하나제약(주)', 'https://example.test/i1', '{}'),
+  -- 번호하나제약 제품을 만드는 수탁 제조소라도 다른 회사 이름이면 그 회사 실사
+  ('mfds-insp-2', 'MFDS', 'gmp-inspection', '2026-12-21', '수탁공장 실사', '수탁공장(주)', 'https://example.test/i2', '{}'),
+  ('mfds-insp-3', 'MFDS', 'gmp-inspection', '2026-12-22', '번호하나제약 실사 2', '번호하나제약(주)', 'http://example.test/i3', '{}'),
+  ('mfds-insp-4', 'MFDS', 'gmp-inspection', '2026-12-23', '번호하나제약 실사 3', '번호하나제약(주)', 'https://example.test/i4', '{}'),
+  ('mfds-insp-5', 'MFDS', 'gmp-inspection', '2026-12-24', 'Overseas inspection', 'Bunhohana Pharm Co., Ltd.', 'https://example.test/i5', '{}');
+insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status,
+                             source, document_type, firm_name, inspection_date) values
+  ('f-i1a', 'mfds-insp-1', '실사 원문 1', '교정 기록 미흡', 'KO', 'ok', 'accepted', 'MFDS', 'gmp-inspection', '번호하나제약(주)', '2026-12-01'),
+  ('f-i1b', 'mfds-insp-1', '실사 원문 2', '일탈 조사 미흡', 'KO', 'ok', 'accepted', 'MFDS', 'gmp-inspection', '번호하나제약(주)', '2026-12-01'),
+  ('f-i1c', 'mfds-insp-1', '실사 원문 3', '거절한 줄', 'KO', 'ok', 'rejected', 'MFDS', 'gmp-inspection', '번호하나제약(주)', '2026-12-01'),
+  ('f-i2', 'mfds-insp-2', '실사 원문', '수탁 제조소 지적', 'KO', 'ok', 'accepted', 'MFDS', 'gmp-inspection', '수탁공장(주)', '2026-12-02'),
+  -- 일부만 공개: 지적 수는 null
+  ('f-i3a', 'mfds-insp-3', '실사 원문 1', '청소 기록 미흡', 'KO', 'ok', 'accepted', 'MFDS', 'gmp-inspection', '번호하나제약(주)', '2026-12-03'),
+  ('f-i3b', 'mfds-insp-3', '실사 원문 2', '', 'EN', 'ok', 'pending', 'MFDS', 'gmp-inspection', '번호하나제약(주)', '2026-12-03'),
+  -- 공개 글이 아직 없음: held
+  ('f-i4', 'mfds-insp-4', '실사 원문', '', 'EN', 'ok', 'pending', 'MFDS', 'gmp-inspection', '번호하나제약(주)', '2026-12-04'),
+  ('f-i5', 'mfds-insp-5', 'Overseas finding', '해외 지적', 'KO', 'ok', 'accepted', 'MFDS', 'gmp-inspection', 'Bunhohana Pharm Co., Ltd.', '2026-12-05');
+-- 문서 id: findings.document_id 그대로(insp-3 은 비어 있어 null)
+update public.findings set document_id = 'gmpinspect-' || substr(raw_signal_id, 11) where raw_signal_id like 'mfds-insp-%';
+update public.findings set document_id = '' where raw_signal_id = 'mfds-insp-3';
+-- 지적 줄이 하나도 없는 실사(지적 없음인지 추출 전인지 모른다)는 나오지도, held 로 세지도 않는다
+insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json) values
+  ('mfds-insp-6', 'MFDS', 'gmp-inspection', '2026-12-25', '번호하나제약 실사 4', '번호하나제약(주)', 'https://example.test/i6', '{}');
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000004';
+do $$
+declare r jsonb := public.member_signal_list(); ids text; x jsonb;
+begin
+  select string_agg(i->>'id', ',' order by i->>'id') into ids
+    from jsonb_array_elements(r->'items') i where i->>'kind_code' = 'inspection';
+  -- insp-2(다른 회사 이름의 수탁 제조소)·insp-4(공개 글 없음)·insp-5(영문 제조소명)는 나오지 않는다
+  if ids is distinct from 'mfds-raw:mfds-insp-1,mfds-raw:mfds-insp-3' then raise exception '실사 줄: %', ids; end if;
+  select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-insp-1';
+  if x->>'kind' <> '실사' or x->>'inspected_on' <> '2026-12-01' or x->>'site' <> '번호하나제약(주)'
+     or (x->>'observations')::int <> 2 or x->>'url' <> 'https://example.test/i1' or x->'match' <> '{}'
+     or x->>'summary' <> '' or x->>'document_id' <> 'gmpinspect-1'
+     or x->>'published' <> '2026-12-20' or coalesce(x->>'added_at', '') = '' then
+    raise exception '실사 한 줄: %', x; end if;
+  -- 지적 글은 싣지 않는다(원문 차례가 DB 에 없다) — 공개 국문 지적도, 원문도, 거절 글도
+  if x::text like '%실사 원문%' or x::text like '%거절한 줄%' or x::text like '%교정 기록%' then raise exception '실사 지적 글을 옮겼다'; end if;
+  select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-insp-3';
+  if x ? 'observations' and x->>'observations' is not null then raise exception '일부만 공개인데 지적 수: %', x; end if;
+  if x->>'url' is not null then raise exception 'https 가 아닌 실사 주소'; end if;
+  if x->>'document_id' is not null then raise exception '빈 문서 id: %', x; end if;
+  -- held 1 = insp-4(지적 줄은 있으나 공개 글 없음). insp-6(지적 줄 없음)은 세지 않는다.
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-insp-6') then
+    raise exception '지적 줄 없는 실사가 나왔다'; end if;
+  if (select (s->>'held')::int from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 GMP 실사') <> 1
+     or (select s->>'ok_at' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 GMP 실사') is not null then
+    raise exception '실사 출처: %', r->'sources'; end if;
+end $$;
+-- 실사 확인 시각: 수집이 실사 원천을 오류 없이 읽은 기록(job gmp_inspection)이 있으면 그 시각. 회수·처분 시각과 섞지 않는다.
+insert into public.mfds_permit_sync_state (job, state) values
+  ('gmp_inspection', '{"last_ok": {"at": "2026-12-29T00:20:00+00:00", "intake_run": 1}}');
+do $$
+declare r jsonb := public.member_signal_list(); s jsonb;
+begin
+  select e into s from jsonb_array_elements(r->'sources') e where e->>'name' = '식약처 GMP 실사';
+  if s->>'ok_at' is distinct from '2026-12-29T00:20:00+00:00' then raise exception '실사 확인 시각: %', s; end if;
+  select e into s from jsonb_array_elements(r->'sources') e where e->>'name' = '식약처 회수·행정처분';
+  if s->>'ok_at' is not distinct from '2026-12-29T00:20:00+00:00' then raise exception '회수·처분 시각에 실사 기록이 섞였다: %', s; end if;
+end $$;
+delete from public.mfds_permit_sync_state where job = 'gmp_inspection';
+-- 다른 회원에게는 번호하나제약·수탁공장 실사가 나오지 않는다. 수탁공장 쪽에서는 자기 실사로 나온다.
+do $$
+declare u text;
+begin
+  foreach u in array array['00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002',
+                           '00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000005',
+                           '00000000-0000-0000-0000-000000000006'] loop
+    perform set_config('request.jwt.claim.sub', u, false);
+    if exists (select 1 from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'kind_code' = 'inspection') then
+      raise exception '다른 회사 실사가 % 에게 나왔다', u; end if;
+  end loop;
+  if (select string_agg(i->>'id', ',') from jsonb_array_elements(public.member_signal_list('수탁공장')->'items') i
+       where i->>'kind_code' = 'inspection') is distinct from 'mfds-raw:mfds-insp-2' then
+    raise exception '수탁 제조소 자기 실사'; end if;
+end $$;
+reset request.jwt.claim.sub;
+
 -- 회사 찾기: 허가 회사 + 허가 자료에 없는 회수·처분 업체
 do $$
 declare r jsonb; x jsonb;
@@ -359,15 +444,18 @@ declare r jsonb := public.member_signal_list();
 begin
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%') then raise exception '되돌린 뒤 회수가 남았다'; end if;
   if exists (select 1 from jsonb_array_elements(r->'sources') s where s ? 'kinds') then raise exception '되돌린 뒤 kinds 가 남았다'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'kind_code' = 'inspection') then raise exception '되돌린 뒤 실사가 남았다'; end if;
   if to_regprocedure('public.mfds_member_signal_own_ready()') is not null then raise exception '되돌린 뒤 표지가 남았다'; end if;
   if to_regprocedure('public.member_firm_search(text, integer)') is not null then raise exception '되돌린 뒤 찾기가 남았다'; end if;
 end $$;
 \ir ../../web/migrations/227_member_signal_own_recalls.sql
 
--- 운영 크기로 잰 응답 시간: 허가 42,664품목(회사 3,000곳), 회수·처분 1,326건(허가 없는 업체 110곳 몫 포함), 지적 2만 줄.
+-- 운영 크기로 잰 응답 시간: 허가 42,664품목(회사 3,000곳), 회수·처분 1,326건(허가 없는 업체 110곳 몫 포함), 지적 2만 줄,
+-- 실사 1,000건·지적 4,500줄(운영 12-29 261건·1,172줄의 약 4배). 회원 5곳 가운데 크기제약1~5 는 실사가 이어진다.
 -- 운영 findings 처럼 (raw_signal_id, md5(finding_text)) 색인. 잰 값은 notice 로 남기고, 함수 상한(5초)의 절반을 넘으면 실패.
 reset request.jwt.claim.sub;
 create unique index on public.findings (raw_signal_id, md5(finding_text));
+create index on public.findings (source, document_type, finding_id);
 insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, main_ingr_raw, content_sha)
 select (400000000 + g)::text, '크기정' || g,
        case when g % 3000 >= 2700 then '크기바이오' else '크기제약' end || (g % 3000) || '(주)',
@@ -388,8 +476,52 @@ select r.raw_signal_id, 1, (400000000 + (substr(r.raw_signal_id, 6)::int * 7) % 
 insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status)
 select 'size-f' || g, case when g <= 1326 then 'size-' || g else 'other-' || g end, '원문' || g, '크기 지적', 'KO', 'ok', 'accepted'
   from generate_series(1, 20000) g;
+insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json)
+select 'size-i' || g, 'MFDS', 'gmp-inspection', '2026-10-01', '크기 실사', '크기제약' || (g % 3000) || '(주)', 'https://example.test/i', '{}'
+  from generate_series(1, 1000) g;
+insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status,
+                             source, document_type, firm_name, inspection_date)
+select 'size-if' || g, 'size-i' || (g % 1000 + 1), '실사원문' || g, '크기 실사 지적', 'KO', 'ok', 'accepted',
+       'MFDS', 'gmp-inspection', '크기제약' || ((g % 1000 + 1) % 3000) || '(주)', '2026-09-01'
+  from generate_series(1, 4500) g;
+-- 첫 호출이 느린 까닭 재기(12-29 시험 첫 호출 454ms·3,255ms·564ms, 그 뒤 80ms 안팎). explain (analyze, buffers) 로 남긴다.
+-- 12-29 결과: analyze 만 한 첫 호출도 dirtied 0·written 0 이고 읽은 쪽 수가 두 번째와 같았다 — 새 줄 표시(힌트 비트) 몫이 아니다.
+-- 그래서 같은 접속의 두 번째 호출과, 새 접속(\connect)의 첫 호출을 견준다. 새 접속 첫 호출이 다시 느리면 접속마다 함수 계획을
+-- 처음 세우는 몫이다(운영은 PostgREST 접속을 돌려 써서 접속당 한 번). 기준 판정은 아래 크기 시험(두 번 불러 큰 쪽)으로 한다.
+create function pg_temp.probe(q text) returns text language plpgsql as $f$
+declare j json; t json;
+begin
+  execute 'explain (analyze, buffers, format json) ' || q into j;
+  t := j -> 0 -> 'Plan';
+  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
+end $f$;
 analyze public.mfds_permit_item; analyze public.raw_signals; analyze public.findings;
 analyze public.mfds_signal_scope; analyze public.mfds_signal_product;
+select 'first call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1;
+select 'second call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1b;
+-- 같은 허가 줄을 새로 넣는다(운영 첫 받기와 같은 '막 넣은' 상태)
+create temp table size_permit as select * from public.mfds_permit_item where item_seq like '4%';
+delete from public.mfds_permit_item where item_seq like '4%';
+insert into public.mfds_permit_item select * from size_permit;
+-- 운영 첫 받기 뒤와 같게 vacuum analyze(순서표 3·5번)
+vacuum analyze public.mfds_permit_item; vacuum analyze public.raw_signals; vacuum analyze public.findings;
+vacuum analyze public.mfds_signal_scope; vacuum analyze public.mfds_signal_product;
+select 'first call, after vacuum: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_2;
+-- 227 찾기(222 + 후보: 회수·처분·실사 원문이 든 표를 읽는다) — 222 와의 차이가 후보·실사 몫
+select 'after vacuum: 227 firm search ' || pg_temp.probe($q$select public.member_firm_search('크기', 20)$q$) as probe_3;
+\connect
+create function pg_temp.probe(q text) returns text language plpgsql as $f$
+declare j json; t json;
+begin
+  execute 'explain (analyze, buffers, format json) ' || q into j;
+  t := j -> 0 -> 'Plan';
+  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
+end $f$;
+select 'new connection, first call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4;
+select 'new connection, second call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4b;
+select 'new connection, first call: 227 firm search ' || pg_temp.probe($q$select public.member_firm_search('바이오', 20)$q$) as probe_5;
 insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.member_item (user_id, kind, item_key, label, mark)
 select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null
@@ -413,7 +545,9 @@ begin
   t0 := clock_timestamp();
   perform public.member_signal_list_for('00000000-0000-0000-0000-0000000000f1'::uuid, null);
   a := extract(epoch from clock_timestamp() - t0) * 1000;
-  raise notice 'size timing ms:% signal_list(5 firms)=%', line, round(a);
+  raise notice 'size timing ms:% signal_list(5 firms, inspections %)=%', line,
+    (select count(*) from jsonb_array_elements(public.member_signal_list_for('00000000-0000-0000-0000-0000000000f1'::uuid, null)->'items') i
+      where i->>'kind_code' = 'inspection'), round(a);
   if greatest(worst, a) > 2500 then raise exception '응답 시간이 함수 상한의 절반을 넘었다'; end if;
 end $$;
 select 'ok';

@@ -10,6 +10,7 @@
     {"k": ["근화제약", "Kunwha Pharmaceutical", "Kunwha"], "q": ["알보젠코리아"], "kind": "former", "since": "2015-06-01", "source": "https://www.alvogen.com/newsroom/dream-pharma-and-kunwha-pharmaceuticals-to-become-alvogen"},
     {"k": ["드림파마", "Dream Pharma"], "q": ["알보젠코리아"], "kind": "merged", "since": "2015-06-01", "source": "https://www.alvogen.com/newsroom/dream-pharma-and-kunwha-pharmaceuticals-to-become-alvogen"},
     {"k": ["파마리서치프로덕트"], "q": ["파마리서치"], "kind": "former", "since": "2021-03", "source": "https://www.dailypharm.com/user/news/53078"},
+    {"k": ["한올제약"], "q": ["한올바이오파마"], "kind": "former", "since": "2010", "source": "https://hanall.com/kr/m12.php", "also": "https://www.asiae.co.kr/article/2010030718123565674"},
     {"k": ["동구제약"], "q": ["동구바이오제약"], "kind": "former", "since": "2014", "source": "https://www.biospectator.com/news/view/23971"},
     {"k": ["Alvogen Korea", "Alvogen"], "q": ["알보젠코리아"], "kind": "english", "source": "https://www.alvogen.com/newsroom/dream-pharma-and-kunwha-pharmaceuticals-to-become-alvogen"},
     {"k": ["GC Biopharma", "GC Pharma", "Green Cross"], "q": ["녹십자"], "kind": "english", "source": "https://www.businesswire.com/news/home/20220329005483/en"},

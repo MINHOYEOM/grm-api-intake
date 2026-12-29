@@ -54,6 +54,13 @@ class FirmRowsTest(unittest.TestCase):
         self.assertEqual(got["asked"], [[d["raw_signal_id"] for d in HC]])
         self.assertEqual([x for x in self.own(got, "loc") if "Ontario" in x], [f"{c}, Ontario" for c in CITIES])
 
+    def test_firm_with_only_canadian_reports_shows_the_city_too(self):
+        # 실사·식약처 사건이 하나도 없는 업체는 옛 목록으로 그린다(863곳 가운데 687곳이 이 꼴이다).
+        for lang in ("ko", "en"):
+            got = self.draw(HC, events={"firm_key": "huons", "sites": 0, "events": []}, lang=lang, hc=HC_SITES)
+            self.assertEqual([x for x in self.own(got, "loc") if "Ontario" in x], [f"{c}, Ontario" for c in CITIES])
+        self.assertNotIn("Ontario", self.draw(HC, events={"firm_key": "huons", "sites": 0, "events": []})["text"])
+
     def test_without_the_function_the_old_screen_stays(self):
         got = self.draw(HC)
         self.assertEqual(sum(n["text"] == "캐나다 실사 보고서" and n["d"] == 4 for n in got["tree"] if n["cls"] == "#text"), 3)

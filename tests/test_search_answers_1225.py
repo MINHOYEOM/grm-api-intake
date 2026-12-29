@@ -113,46 +113,53 @@ class SearchAnswers(unittest.TestCase):
         self.assertIn("규격이탈", self.go("OOS", ["OOS"], old)["end"]["best"])
 
 
+WORD_JS = ROOT / "web" / "assets" / "word-match.js"
+LOAD = "const window={};new Function('window'," + json.dumps(WORD_JS.read_text(encoding="utf-8")) + ")(window);const W=window.GRM_WORDS;"
+
+
 @unittest.skipUnless(shutil.which("node"), "node 없음")
 class FindingsRename(unittest.TestCase):
     """지적 검색(findings.js)도 0건일 때 같은 이름을 알아본다."""
 
     def test_rename_only_when_one_clear_name(self):
-        src = (ROOT / "web/assets/findings.js").read_text(encoding="utf-8")
-        cut = [src.index(x) for x in ("  function _cmp(s)", "  function loadLookup", "  function _forms(name)", "  function fetchSearch(page)")]
         lk = dict(LOOKUP, firms=LOOKUP["firms"] + [{"n": "Dr. Reddy's Laboratories Ltd.", "f": 90}])
-        code = (src[cut[0]:cut[1]] + src[cut[2]:cut[3]] + "\nconst lk=" + json.dumps(lk) + ";const out={};"
-                "['21CFR211.100','부속서 1','Dr Reddys','셀트리옹','데이타 무결성','없는말없는말','EMA'].forEach(q=>{const r=renameQuery(lk,q);out[q]=r&&r.q;});"
-                "out.apr=expandQuery(lk,'APR');process.stdout.write(JSON.stringify(out));")
-        o = json.loads(subprocess.check_output(["node", "-e", code], encoding="utf-8", timeout=60))
-        self.assertIn("Product Quality Review", " ".join(o.pop("apr")).title())
-        self.assertEqual(o, {"21CFR211.100": "211.100", "부속서 1": "EU GMP Annex 1", "Dr Reddys": "Dr. Reddy's Laboratories",
-                             "셀트리옹": "셀트리온", "데이타 무결성": "데이터 무결성", "없는말없는말": None, "EMA": None})
+        names = {"schema": "grm-firm-names/v1", "common": [], "ko": [], "pairs": [],
+                 "alias": [{"k": ["한올제약"], "q": ["한올바이오파마"], "o": 1}],
+                 "firms": [["Dr. Reddy's Laboratories Ltd.", ["dr reddy's laboratories"], 90], ["(주)셀트리온", ["(주)셀트리온"], 2],
+                           ["한올바이오파마(주)", ["한올바이오파마(주)"], 10], ["한솔제약(주)", ["한솔제약(주)"], 6]]}
+        code = (LOAD + "const lk=W.open(" + json.dumps(lk) + "," + json.dumps(names) + ",null).lk;const out={};"
+                "['21CFR211.100','부속서 1','Dr Reddys','셀트리옹','데이타 무결성','없는말없는말','EMA','한올제약','APR'].forEach(q=>{"
+                "const p=W.phrases(lk,q);out[q]=[[p.q].concat(p.alts),W.repair(lk,q)];});process.stdout.write(JSON.stringify(out));")
+        o = json.loads(subprocess.check_output(["node", "-"], input=code, encoding="utf-8", timeout=60))
+        self.assertIn("Product Quality Review", " ".join(o["APR"][0]).title())
+        # 문장에 없는 꼴로 적힌 이름은 처음부터 문장에 있는 꼴로 찾는다
+        self.assertEqual(o["21CFR211.100"][0], ["211.100"])
+        self.assertIn("annex 1", o["부속서 1"][0])
+        self.assertIn("Dr. Reddy's Laboratories", o["Dr Reddys"][0])
+        self.assertEqual(o["한올제약"][0], ["한올제약", "한올바이오파마"])   # 옛 이름 — 글자가 비슷한 한솔제약이 아니다
+        # 오타는 0건일 때만
+        self.assertEqual({q: o[q][1] for q in ("셀트리옹", "데이타 무결성", "없는말없는말", "EMA")},
+                         {"셀트리옹": "셀트리온", "데이타 무결성": "데이터 무결성", "없는말없는말": "", "EMA": ""})
 
     def test_rename_typo_and_narrow_run_only_after_zero(self):
         """fetchSearch 를 실제로 돌린다 — 결과가 있으면 이름 바꾸기·오타·좁혀 찾기를 하나도 부르지 않는다."""
         src = (ROOT / "web/assets/findings.js").read_text(encoding="utf-8")
         body = src[src.index("  function fetchSearch(page)"):src.index("  function fetchRanked(page, q, alts)")]
         code = """
-const run = async (n, named, typo, narrow, then = 5) => { const used = [], asked = [];
-  const f = new Function('state','loadLookup','expandQuery','fetchRanked','fetchSearchPlain','renameQuery','fixTypos','narrowQuery',
+const run = async (n, fixed, then = 5) => { const used = [], asked = [];
+  const W = { phrases: (lk, q) => ({ q, alts: ['a' + q], show: ['s' + q] }), repair: () => { used.push('repair'); return fixed; } };
+  const f = new Function('state','loadLookup','fetchRanked','fetchSearchPlain','W',
     'var RANKED_OFF = false;' + BODY + ';return fetchSearch;')(
-    { q: 'Q', text_only: false }, () => Promise.resolve({}), () => [],
+    { q: 'Q', text_only: false }, () => Promise.resolve({}),
     (p, q, alts) => { asked.push([q, alts]); return Promise.resolve({ totals: { findings: asked.length === 1 ? n : then } }); },
-    () => { throw new Error('plain'); },
-    () => { used.push('named'); return named; }, () => { used.push('typo'); return typo; }, () => { used.push('narrow'); return narrow; });
-  const d = await f(1); return { used, asked, info: d._info && d._info.fixed || null, n: d.totals.findings }; };
-(async () => process.stdout.write(JSON.stringify([
-  await run(3, { q: 'N', alts: ['a'] }, 'T', 'W'), await run(0, { q: 'N', alts: ['a'] }, 'T', 'W'),
-  await run(0, null, 'T', 'W'), await run(0, null, '', 'W'), await run(0, null, '', ''), await run(0, null, 'T', '', 0)])))();
+    () => { throw new Error('plain'); }, W);
+  const d = await f(1); return { used, asked, info: d._info, n: d.totals.findings }; };
+(async () => process.stdout.write(JSON.stringify([await run(3, 'T'), await run(0, 'T'), await run(0, ''), await run(0, 'T', 0)])))();
 """.replace("BODY", json.dumps(body))
-        has, named, typo, narrow, none, still = json.loads(
-            subprocess.check_output(["node", "-e", code], encoding="utf-8", timeout=60))
-        self.assertEqual(has, {"used": [], "asked": [["Q", []]], "info": None, "n": 3})
-        self.assertEqual((named["asked"], named["info"]), ([["Q", []], ["N", ["a"]]], "N"))
-        self.assertEqual((typo["asked"][1:], typo["info"]), ([["T", []]], "T"))
-        self.assertEqual((narrow["asked"][1:], narrow["info"]), ([["W", []]], "W"))
-        self.assertEqual((len(none["asked"]), none["info"]), (1, None))
+        has, typo, none, still = json.loads(subprocess.check_output(["node", "-"], input=code, encoding="utf-8", timeout=60))
+        self.assertEqual(has, {"used": [], "asked": [["Q", ["aQ"]]], "info": {"alts": ["sQ"]}, "n": 3})
+        self.assertEqual((typo["asked"], typo["info"]), ([["Q", ["aQ"]], ["T", ["aT"]]], {"fixed": "T", "from": "Q", "alts": ["sT"]}))
+        self.assertEqual((len(none["asked"]), none["info"]), (1, {"alts": ["sQ"]}))
         self.assertEqual((len(still["asked"]), still["info"], still["n"]), (2, None, 0))   # 바꿔도 0건 → 안내 없음
 
 
@@ -182,31 +189,27 @@ TYPOS = {"Pfzier": "pfizer", "data intergrity": "data integrity", "proces valida
 
 @unittest.skipUnless(shutil.which("node"), "node 없음")
 class TypoGuard(unittest.TestCase):
-    def fix(self, name, head, tail, fn, queries):
-        src = (ROOT / "web/assets" / name).read_text(encoding="utf-8")
-        cut = src[src.index(head):src.index(tail)] + (";return %s;" % fn)
-        if name == "findings.js":
-            cut = src[src.index("  function _cmp(s)"):src.index("  function loadLookup")] + cut
-        code = ("const f=()=>new Function(" + json.dumps(cut) + ")();const lk=" + json.dumps(TYPO_LOOKUP) +
-                ";process.stdout.write(JSON.stringify(" + json.dumps(queries) + ".map(q=>f()(lk,q))));")
-        return json.loads(subprocess.check_output(["node", "-e", code], encoding="utf-8", timeout=60))
-
     def test_sentences_stay_and_typos_are_fixed(self):
-        for args in (("findings.js", "  function _forms(name)", "  function fetchSearch(page)", "fixTypos"),
-                     ("word-match.js", "  function dist(a, b, max)", "  function jamo(s)", "fixLatin")):
-            with self.subTest(args[0]):
-                got = self.fix(*args, SENTENCES + list(TYPOS))
-                self.assertEqual(got[:9], [""] * 9)
-                self.assertEqual(dict(zip(TYPOS, got[9:])), TYPOS)
+        code = (LOAD + "const lk=" + json.dumps(TYPO_LOOKUP) + ";process.stdout.write(JSON.stringify(" +
+                json.dumps(SENTENCES + list(TYPOS)) + ".map(q=>W.fixLatin(lk,q))));")
+        got = json.loads(subprocess.check_output(["node", "-"], input=code, encoding="utf-8", timeout=60))
+        self.assertEqual(got[:9], [""] * 9)
+        self.assertEqual(dict(zip(TYPOS, got[9:])), TYPOS)
 
     def test_two_screens_share_the_same_rule(self):
-        """두 파일의 '아는 낱말' 규칙은 이름만 다르고 글자가 같다."""
-        out = []
-        for name, fn, end in (("findings.js", "_knownWord", "  function fixTypos"), ("word-match.js", "knownWord", "  function fixLatin")):
+        """말 맞추기 규칙은 word-match.js 한 벌뿐이다 — 두 화면에 사본이 없고, 둘 다 먼저 싣는다."""
+        words = WORD_JS.read_text(encoding="utf-8")
+        rules = ("COMMON =", "var TOO_WIDE =", "CORP_EN =", "RR1 =", "function dist(", "function fixLatin(", "function fixHangul(",
+                 "function readFirms(", "function aliasOf(", "function buildPlan(", "function suggest(")
+        for name in ("search.js", "findings.js"):
             src = (ROOT / "web/assets" / name).read_text(encoding="utf-8")
-            i = src.index("  var COMMON = ")
-            out.append(src[i:src.index(end, i)].replace(fn, "KNOWN"))
-        self.assertEqual(*out)
+            page = (ROOT / "web/templates" / name.replace(".js", ".html")).read_text(encoding="utf-8")
+            self.assertIn("window.GRM_WORDS", src)
+            self.assertLess(page.index("assets/word-match.js"), page.index("assets/" + name))
+            for r in rules:
+                self.assertNotIn(r, src, (name, r))
+        for r in rules:
+            self.assertEqual(words.count(r), 1, r)
 
 
 class LookupColumns(unittest.TestCase):

@@ -199,9 +199,20 @@
     return href;
   }
 
+  // [12-30] 이름 칸이 잘못 저장돼 있던 문서(251줄)를 고치면서 업체 키가 바뀐 세 곳 — 옛 주소를 새 이름으로 잇는다.
+  // 나머지 옛 키는 그대로이거나 서버의 별칭이 잇는다(web/data_fixes/firm_name_fei_1228 전수).
+  var MOVED_KEYS = {
+    "1021343": "hospira",
+    "1950222": "meridian medical technologies a pfizer",
+    "&quot;&quot;imprimisrx pharmacy": "imprimisrx pharmacy"
+  };
   function getFirmKeyParam() {
     if (typeof URLSearchParams === "undefined") return "";
-    return (new URLSearchParams(location.search).get("key") || "").trim();
+    var u = new URLSearchParams(location.search), k = (u.get("key") || "").trim();
+    if (!Object.prototype.hasOwnProperty.call(MOVED_KEYS, k)) return k;
+    u.set("key", MOVED_KEYS[k]);
+    try { history.replaceState(null, "", location.pathname + "?" + u.toString() + (location.hash || "")); } catch (e) { /* 주소는 옛것이어도 화면은 새 이름 */ }
+    return MOVED_KEYS[k];
   }
 
   // ── 스탯 스트립 ──────────────────────────────────────────────────────────

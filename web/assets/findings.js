@@ -2668,285 +2668,45 @@
   }
   // ── [한국어 검색 품질 2026-12-03 · 대표 확인 "동의어인데 전혀 연관 검색이 진행되지는 않음"] ──
   // 검색어가 있으면 findings_search_ranked(175)를 부른다 — 같은 뜻의 표기(p_alts)를 함께 찾고,
-  // 띄어쓰기를 무시하고, 관련도순으로 준다. 같은 뜻의 표기는 통합 검색(/search/, search.js)과
-  // **같은 원천** assets/lookup*.json(빌드 파생 — 용어사전 표제어·영문·동의어)에서 고른다.
-  // · 용어 일치 규칙도 search.js 와 같다: 공백·기호를 지운 비교에서 표기 하나와 **완전히** 같을 때만.
-  //   (부분 일치로 펼치면 '시정'이 '시정 및 예방조치'를 끌고 오는 식으로 엉뚱한 결과가 섞인다.)
-  // · 오타("data intergrity"·"validaton")는 결과가 0건일 때만, 사전 낱말과 한두 글자 차이면
-  //   고친 말로 한 번 더 찾고 그 사실을 알린다(멀쩡한 낱말을 먼저 바꾸지 않는다).
+  // 띄어쓰기를 무시하고, 관련도순으로 준다. 검색어 읽기(같은 뜻의 표기·업체 이름과 별칭·오타·권할 말)는
+  // 통합 검색(/search/)과 **같은 코드·같은 자료**다: assets/word-match.js + lookup*.json·firm-names.json·search-words.json.
+  // · 고쳐 찾기는 결과가 0건일 때만, 고친 말로 한 번 더 찾고 그 사실을 알린다(멀쩡한 낱말을 먼저 바꾸지 않는다).
   // · 검색어가 없을 때·본문 전용(?text=1, 용어 카드의 사례 수와 같은 기준)일 때는 종전
   //   findings_search 그대로다(캐시·건수 계약 유지). 175 가 아직 없으면(404) 종전 함수로 돌아간다.
   var RANKED_OFF = false, LOOKUP_P = null, HL_EXTRA = [], SEARCH_INFO = null;
-  function _cmp(s) {   // search.js compact() 와 같은 규칙
-    return String(s || "").toLowerCase().normalize("NFC").replace(/[\s\-_·.,()\[\]{}'"\/:;§]+/g, "");
-  }
+  var W = window.GRM_WORDS;
   function loadLookup() {
     if (LOOKUP_P) return LOOKUP_P;
-    LOOKUP_P = (typeof fetch === "function" && (assetRoot || root))
-      ? fetch(assetRoot + "assets/" + (_isEn ? "lookup.en.json" : "lookup.json"))
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { return d && d.schema === "grm-lookup/v1" ? d : null; })
-          .catch(function () { return null; })
+    var get = function (name) {
+      return fetch(assetRoot + "assets/" + name).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    };
+    LOOKUP_P = (typeof fetch === "function" && W && (assetRoot || root))
+      ? Promise.all([get(_isEn ? "lookup.en.json" : "lookup.json"), get("firm-names.json"), get("search-words.json")])
+          .then(function (d) { return W.open(d[0], d[1], d[2]).lk; })
       : Promise.resolve(null);
     return LOOKUP_P;
   }
-  // 표기 하나 → 찾을 꼴들: 그대로 · 괄호 뺀 꼴 · 괄호 안 약어("Out-of-Specification (OOS) Result" → OOS).
-  function _forms(name) {
-    var out = [name], m = /^(.*?)\s*\(([^()]+)\)\s*(.*)$/.exec(name);
-    if (m) {
-      out.push((m[1] + " " + m[3]).trim());
-      if (m[1].trim()) out.push(m[1].trim());
-      m[2].split(/\s*,\s*/).forEach(function (x) { out.push(x); });
-    }
-    return out.filter(function (x) { return x && _cmp(x).length >= 2; });
-  }
-  function _termNames(t) {
-    return [t.n, t.s].concat(String(t.m || "").split(" | ")).filter(Boolean);
-  }
-  function _matchTerm(lk, q) {
-    var qc = _cmp(q), best = null;
-    if (qc.length < 2) return null;
-    (lk.terms || []).forEach(function (t) {
-      // t.x = 통합 검색과 같이 쓰는 다른 표기(알코아 · APR) — 용어를 알아보는 데만 쓰고 문장을 찾는 말로는 보내지 않는다.
-      var names = _termNames(t).concat(t.x ? t.x.split(" | ") : []), hit = false;
-      names.forEach(function (n) {
-        if (hit) return;
-        if (_forms(n).some(function (f) { return _cmp(f) === qc; })) hit = true;
-        // '무균공정 모의시험·배지충전' 의 '배지충전'처럼 가운뎃점으로 이어 쓴 표기 — 조각과 **완전히** 같을 때.
-        // [12-13] 3글자 이상으로 낮춤: '내독소'(엔도톡신·내독소)·'원자료'(원자료·기초자료)가 표제어 조각인데
-        // 4글자 기준에 걸려 같은 뜻 표기를 못 붙였다(내독소 9건 vs 엔도톡신 90건). 2글자는 그대로 막는다 —
-        // '시정·예방조치'·'차압·양압'·'방충·방서'처럼 가운뎃점이 '및'인 표기에서 '시정'→CAPA 로 잘못 펼쳐진다.
-        else if (n.split("·").some(function (x) { return _cmp(x).length >= 3 && _cmp(x) === qc; })) hit = true;
-      });
-      if (hit && (!best || (t.c || 0) > (best.c || 0))) best = t;
-    });
-    return best;
-  }
-  function expandQuery(lk, q) {
-    // 한글 업체명(lookup firm_ko — data/firm_names_ko.json): '화이자' → 'pfizer'. DB 의 해외 업체명은 영문뿐이다.
-    var qc0 = _cmp(q);
-    var fk = lk && (lk.firm_ko || []).filter(function (r) {
-      return (r.k || []).some(function (k) { return _cmp(k) === qc0; });
-    })[0];
-    if (fk) return (fk.q || []).slice(0, 4);
-    var t = lk ? _matchTerm(lk, q) : null;
-    if (!t) return [];
-    var seen = {}, alts = [];
-    _termNames(t).concat(t.q ? [t.q] : []).forEach(function (n) {
-      _forms(n).forEach(function (f) {
-        // '무균공정·무균조작' 처럼 가운뎃점으로 이어 쓴 표제어는 본문에 그대로 나오지 않는다 —
-        // 조각(3글자 이상)으로 찾는다. '함량·역가시험'의 '함량' 같은 두 글자 조각은 너무 넓어 뺀다.
-        var parts = f.indexOf("·") >= 0
-          ? f.split("·").filter(function (x) { return _cmp(x).length >= 3; })
-          : [f];
-        parts.forEach(function (p) {
-          var k = _cmp(p);
-          if (k && !seen[k]) { seen[k] = 1; alts.push(p.trim()); }
-        });
-      });
-    });
-    return alts.slice(0, 15);
-  }
-  // 오타 고치기 — 사전 낱말 = 용어 표기와 업체 이름의 영문 낱말(5자 이상). 한 낱말이라도 고쳐지면
-  // 고친 검색어를, 아니면 "" 를 준다. 편집 거리(인접 바꿈 포함) 5~7자는 1, 8자 이상은 2 까지.
-  var VOCAB = null;
-  function _vocab(lk) {
-    if (VOCAB) return VOCAB;
-    VOCAB = {};
-    var add = function (s) {
-      String(s || "").toLowerCase().split(/[^a-z]+/).forEach(function (w) {
-        if (w.length >= 5) VOCAB[w] = (VOCAB[w] || 0) + 1;
-      });
-    };
-    (lk.terms || []).forEach(function (t) { _termNames(t).forEach(add); });
-    (lk.firms || []).forEach(function (f) { add(f.n); });
-    return VOCAB;
-  }
-  function _dist(a, b, max) {
-    if (Math.abs(a.length - b.length) > max) return max + 1;
-    var d = [], i, j;
-    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
-    for (j = 1; j <= b.length; j++) d[0][j] = j;
-    for (i = 1; i <= a.length; i++) {
-      var rowMin = Infinity;
-      for (j = 1; j <= b.length; j++) {
-        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
-        var v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
-        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
-          v = Math.min(v, d[i - 2][j - 2] + 1);
-        }
-        d[i][j] = v;
-        if (v < rowMin) rowMin = v;
-      }
-      if (rowMin > max) return max + 1;
-    }
-    return d[a.length][b.length];
-  }
-  // [12-25] 멀쩡한 낱말은 고치지 않는다 — 문장 50개 점검에서 9문장이 released→release·paint→point·There→thera 로 바뀌었다.
-  // 아는 낱말 = 사전 낱말 · 그 낱말의 꼴바꿈(operators·documented·rewritten) · 흔한 영어 낱말.
-  var COMMON = " about above after again against almost already although always among another around because been before began being below between beyond both cannot could doing during either enough every found further given having however later least might missing never often other others ought paint place rather right seven several shall should since still their theirs them then there these thing things think third those three through together toward towards under until using water wants where whether which while whole whose within without would write wrong years ";
-  function _knownWord(voc, w) {
-    if (voc[w] || COMMON.indexOf(" " + w + " ") >= 0) return true;
-    var has = function (x) { return x.length >= 4 && !!(voc[x] || (voc[x + "s"] && !/s$/.test(x))); };
-    var stems = function (x) {
-      var out = [x], m = /^(.+?)(ies|ied)$/.exec(x);
-      if (m) out.push(m[1] + "y");
-      m = /^(.+?)(ing|ed|es|ers|er|ors|or|ly|s)$/.exec(x);
-      if (m) {
-        out.push(m[1], m[1] + "e");
-        if (/(.)\1$/.test(m[1])) out.push(m[1].slice(0, -1));   // stopped → stop
-      }
-      return out;
-    };
-    var bare = w.replace(/^(?:re|un|non|pre|dis|mis)(?=[a-z]{4})/, "");
-    return stems(w).concat(bare !== w ? stems(bare) : []).some(has);
-  }
-  function fixTypos(lk, q) {
-    if (!lk) return "";
-    var voc = _vocab(lk), changed = 0, unknown = 0;
-    var out = q.split(/(\s+)/).map(function (w) {
-      var lw = w.toLowerCase();
-      if (!/^[a-z]{5,}$/.test(lw) || _knownWord(voc, lw)) return w;
-      unknown++;
-      var max = lw.length >= 8 ? 2 : 1, best = "", bd = max + 1, bf = 0;
-      Object.keys(voc).forEach(function (cand) {
-        var dd = _dist(lw, cand, max);
-        if (dd < bd || (dd === bd && voc[cand] > bf)) { bd = dd; best = cand; bf = voc[cand]; }
-      });
-      if (best && bd <= max) { changed++; return best; }
-      return w;
-    }).join("");
-    // 다섯 낱말부터는 문장으로 본다 — 모르는 낱말이 딱 하나일 때만 그 낱말을 오타로 고친다.
-    if (q.trim().split(/\s+/).length >= 5 && unknown > 1) return "";
-    return changed ? out : "";
-  }
-  // [12-13] 여러 낱말 검색어가 0건이면 — 낱말을 줄여 **용어사전 표제어·동의어와 완전히 같은** 가장 긴 이어진
-  // 부분을 찾는다('컴퓨터 시스템 밸리데이션' → '컴퓨터 시스템', 'IQ OQ PQ' → 'IQ'). 사전에 없는 부분
-  // ('데이터'·'수기')으로는 좁히지 않는다 — 엉뚱하게 넓은 결과보다 0건 안내가 낫다. 사례가 1,000건 이상인
-  // 넓은 용어('기록' 4,300·'오염'·'밸리데이션')로도 좁히지 않는다('수기 기록' → '기록' 은 상위 10건이 무관했다).
-  var NARROW_MAX_CASES = 1000;
-  function narrowQuery(lk, q) {
-    if (!lk) return "";
-    var w = q.trim().split(/\s+/);
-    if (w.length < 2) return "";
-    for (var len = w.length - 1; len >= 1; len--) {
-      var best = null, bestC = -1;
-      for (var i = 0; i + len <= w.length; i++) {
-        var sub = w.slice(i, i + len).join(" ");
-        var t = _matchTerm(lk, sub);
-        if (t && (t.c || 0) < NARROW_MAX_CASES && (t.c || 0) > bestC) { best = sub; bestC = t.c || 0; }
-      }
-      if (best) return best;
-    }
-    return "";
-  }
-
-  function _bareFirm(n) {
-    return n.replace(/\(주\)|㈜|주식회사/g, " ").trim() /* i18n-ignore */
-      .replace(/(?:[\s,]+(?:incorporated|inc|limited|ltd|llc|corporation|corp|company|co|gmbh|ag|plc|pvt|private)\.?)+$/i, "").trim();
-  }
-  // [12-25] 0건일 때만 — 문장에 없는 꼴로 적힌 이름을 문장에 있는 꼴로 바꾼다({q, alts}). 통합 검색(search.js)과 같은 규칙.
-  // '21CFR211.100' → 211.100 · '부속서 1' → EU GMP Annex 1 · 'Dr Reddys' → Dr. Reddy's … · '셀트리옹' → 셀트리온
-  function renameQuery(lk, q) {
-    if (!lk) return null;
-    var qc = _cmp(q), m = /^(?:21\s*)?cfr\s*(?:part\s*)?(\d{1,4}\.\d+)/i.exec(q.trim());
-    if (m) return { q: m[1], alts: [] };
-    var doc = (lk.docs || []).filter(function (d) {
-      return String(d.m || "").split(" | ").some(function (n) { return _cmp(n) === qc; });
-    })[0];
-    if (doc) {
-      return { q: doc.n, alts: doc.m.split(" | ").filter(function (n) {
-        return n !== String(doc.t || "").toLowerCase() && _cmp(n) !== qc && _cmp(n) !== _cmp(doc.n);
-      }).slice(0, 15) };
-    }
-    if (qc.length >= 5) {
-      var firm = (lk.firms || []).filter(function (f) { return _cmp(f.n).indexOf(qc) === 0; })
-        .sort(function (a, b) { return (b.f || 0) - (a.f || 0); })[0];
-      if (firm && _cmp(_bareFirm(firm.n)) !== qc) return { q: _bareFirm(firm.n), alts: [] };
-    }
-    if (qc.length < 4 || !/^[가-힣]+$/.test(qc)) return null; /* i18n-ignore */
-    var qj = qc.normalize("NFD"), best = "", many = false;
-    var look = function (n) {
-      var c = _cmp(n);
-      if (!c || Math.abs(c.length - qc.length) > 1 || _dist(qj, c.normalize("NFD"), 1) !== 1) return;
-      if (best && _cmp(best) !== c) many = true;
-      best = best || n;
-    };
-    (lk.terms || []).forEach(function (t) { _termNames(t).forEach(look); });
-    (lk.firms || []).forEach(function (f) { look(_bareFirm(f.n)); });
-    (lk.firm_ko || []).forEach(function (r) { (r.k || []).forEach(look); });
-    return best && !many ? { q: best, alts: [] } : null;   // 비슷한 이름이 둘 이상이면 고르지 않는다
-  }
-
-  // [12-29] 끝까지 0건일 때 권할 말 — 사전 용어·업체 이름 가운데 검색어에 들어 있거나(가장 긴 것부터) 표기가 가까운 말.
-  // 넓은 말(1,000건 이상)은 권하지 않는다. 지금 켜 둔 거르개까지 넣어 실제로 세어 보고, 0건인 말은 뺀다.
-  function suggestCandidates(lk, q) {
-    var qc = _cmp(q), w = q.trim().split(/\s+/), seen = {}, out = [];
-    if (!lk || qc.length < 2) return out;
-    var add = function (word, c, rank, id) {
-      var k = id ? "t:" + id : _cmp(word), old = seen[k];   // 같은 용어의 다른 표기는 하나만
-      if (!_cmp(word) || _cmp(word) === qc || (c || 0) >= NARROW_MAX_CASES) return;
-      if (!old) { out.push(seen[k] = { q: word, c: c || 0, rank: rank }); return; }
-      if (rank < old.rank) { old.q = word; old.rank = rank; }
-    };
-    var firms = (lk.firms || []).map(function (f) { return { n: _bareFirm(f.n), c: f.f }; });
-    for (var i = 0; i < w.length; i++) {
-      for (var len = 1; len <= w.length - i; len++) {
-        var sub = w.slice(i, i + len).join(" "), t = _matchTerm(lk, sub), sc = _cmp(sub);
-        if (t) { add(sub, t.c, 100 - sc.length, t.id); continue; }
-        firms.forEach(function (f) { if (_cmp(f.n) === sc) add(f.n, f.c, 100 - sc.length); });
-      }
-    }
-    // 표기가 가까운 말은 검색어 전체와 낱말 하나하나로 본다(자모 하나 차이, 긴 말은 둘까지).
-    var typed = (w.length > 1 ? [qc].concat(w.map(_cmp)) : [qc]).filter(function (x) { return x.length >= 3; })
-      .map(function (x) { var j = x.normalize("NFD"); return { j: j, max: j.length >= 12 ? 2 : 1 }; });
-    var near = function (n, c, id) {
-      var nc = _cmp(n), nj = nc.normalize("NFD");
-      if (nc.length < 3) return;
-      if (qc.indexOf(nc) >= 0) { add(n, c, 200 - nc.length, id); return; }   // 붙여 쓴 '세척밸리데이션기준'
-      typed.forEach(function (x) {
-        var d = _dist(x.j, nj, x.max);
-        if (d <= x.max) add(n, c, 300 + d, id);
-      });
-    };
-    (lk.terms || []).forEach(function (t) {
-      _termNames(t).forEach(function (n) { if (n.length <= 40) n.split("·").forEach(function (x) { near(x.trim(), t.c, t.id); }); });
-    });
-    firms.forEach(function (f) { near(f.n, f.c); });
-    return out.sort(function (a, b) { return a.rank - b.rank || b.c - a.c; }).slice(0, 6);
-  }
-  // → Promise [{q, n}] 최대 3개. n = 그 말을 눌렀을 때 나오는 건수. 실패하면 빈 목록.
+  // [12-29] 끝까지 0건일 때 권할 말 → Promise [{q, n}] 최대 3개. n = 지금 켜 둔 거르개까지 넣어, 그 말을 눌렀을 때 나오는 건수.
   function suggestWords(lk, q) {
-    var list = suggestCandidates(lk, String(q || "")), got = [];
-    if (!list.length || RANKED_OFF || state.text_only) return Promise.resolve([]);
-    var next = function (from) {
-      var part = list.slice(from, from + 3);
-      if (!part.length || got.length >= 3) return Promise.resolve(got.slice(0, 3));
-      return Promise.all(part.map(function (x) {
-        return fetchRanked(1, x.q, expandQuery(lk, x.q)).then(function (d) { return d.totals.findings || 0; }, function () { return 0; });
-      })).then(function (n) {
-        part.forEach(function (x, k) {
-          if (n[k] > 0 && n[k] < NARROW_MAX_CASES) got.push({ q: x.q, n: n[k] });
-        });
-        return next(from + 3);
-      });
-    };
-    return next(0).catch(function () { return []; });
+    if (!lk || RANKED_OFF || state.text_only) return Promise.resolve([]);
+    return W.offers(lk, q, function (word) {
+      var p = W.phrases(lk, word);
+      return fetchRanked(1, p.q, p.alts).then(function (d) { return d.totals.findings; });
+    });
   }
 
   function fetchSearch(page) {
     var q = state.q.trim();
     if (!q || state.text_only || RANKED_OFF) return fetchSearchPlain(page);
     return loadLookup().then(function (lk) {
-      var alts = expandQuery(lk, q);
-      return fetchRanked(page, q, alts).then(function (d) {
-        var named = !d.totals.findings ? renameQuery(lk, q) : null;
-        var fixed = named ? named.q : (!d.totals.findings) ? (fixTypos(lk, q) || narrowQuery(lk, q)) : "";
-        if (!fixed) { d._info = alts.length ? { alts: alts } : null; return d; }
-        var alts2 = named && named.alts.length ? named.alts : expandQuery(lk, fixed);
-        return fetchRanked(page, fixed, alts2).then(function (d2) {
+      var p = lk ? W.phrases(lk, q) : { q: q, alts: [], show: [] };
+      return fetchRanked(page, p.q, p.alts).then(function (d) {
+        var fixed = !d.totals.findings && lk ? W.repair(lk, q) : "";
+        if (!fixed) { d._info = p.show.length ? { alts: p.show } : null; return d; }
+        var p2 = W.phrases(lk, fixed);
+        return fetchRanked(page, p2.q, p2.alts).then(function (d2) {
           if (!d2.totals.findings) { d._info = null; return d; }   // 바꿔도 0건이면 바꿨다고 알리지 않는다
-          d2._info = { fixed: fixed, from: q, alts: alts2 };
+          d2._info = { fixed: fixed, from: q, alts: p2.show };
           return d2;
         });
       });
@@ -3085,8 +2845,8 @@
     if (kind === "info") {
       // [12-03] 무엇을 함께 찾았는지 한 줄로 — 고친 오타 · 같은 뜻의 표기(검색어와 다른 것만, 최대 4개).
       var info = retryPage || {};
-      var qc = _cmp(state.q);
-      var shown = (info.alts || []).filter(function (a) { return _cmp(a) !== qc; }).slice(0, 4);
+      var qc = W.compact(state.q);
+      var shown = (info.alts || []).filter(function (a) { return W.compact(a) !== qc; }).slice(0, 4);
       var bits = [];
       if (info.fixed) bits.push(_t("‘{from}’ 결과가 없어 ‘{fixed}’(으)로 찾았습니다.", { from: info.from, fixed: info.fixed }));
       if (shown.length) bits.push(_t("같은 뜻으로 함께 찾은 표기: {terms}", { terms: shown.join(" · ") }));

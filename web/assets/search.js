@@ -757,6 +757,29 @@
   // textOnly: 본문만(기본) / 업체명·문서 정보까지(업체가 답이거나 본문 일치가 0건일 때).
   // second: 답과 문장이 모두 없을 때 한 번 더 찾을 말({q, alts, note})을 주는 함수. 한 화면에서 한 번만 쓴다.
   var NONE = { totals: { findings: 0 }, facets: {}, documents: [] };
+  // 고쳐 찾아도 0건이면 건수가 있는 가까운 말을 권한다 — 지적 문장 검색(findings.js)과 같은 말, 건수는 이 화면에서 나오는 수.
+  var LK = null;
+  function offerWords(seq) {
+    if (!LK || state.agency || state.source || state.period) return;
+    W.offers(LK, Q, function (word) {
+      var r = W.read(LK, word), plan = r.firms ? null : buildPlan(LK, word);
+      if (r.firms) return Promise.resolve(r.firms.list.reduce(function (n, f) { return n + f.f; }, 0));
+      return plan ? termRows(plan.groups, plan).then(function (rows) { return rows.length; }) : Promise.resolve(0);
+    }).then(function (words) {
+      if (seq !== runSeq || !words.length) return;
+      var box = el("div", "sr-offer");
+      box.appendChild(el("p", "", _t("비슷한 검색어")));
+      words.forEach(function (w) {
+        var a = el("a", "");
+        a.href = "?q=" + encodeURIComponent(w.q);
+        a.appendChild(el("span", "", w.q));
+        a.appendChild(document.createTextNode(" · " + _t("지적 {n}건", { n: fmt(w.n) })));
+        box.appendChild(a);
+      });
+      noteEl.appendChild(box);
+    });
+  }
+
   function runHits(sq, basisNote, textOnly, alts, none) {
     var seq = ++runSeq;
     hitsEl.textContent = "";
@@ -834,6 +857,7 @@
           acts.appendChild(a);
         });
         noteEl.appendChild(acts);
+        offerWords(seq);
         return;
       }
       say(basisNote);
@@ -1024,13 +1048,13 @@
   }
 
   // none: 함께 있는 글이 하나도 없을 때 넘겨받는 종전 검색.
-  function runTerms(plan, none) {
+  function runTerms(plan, none, lk) {
     var seq = ++runSeq, from = Q, groups = plan.groups.filter(function (g) { return !g.soft; });
     if (!groups.length && !plan.firms) groups = plan.groups;
     hitsEl.textContent = "";
     noteEl.hidden = false; noteBox(""); noteEl.textContent = _t("지적 문장 검색 중");
     setBusy(true);
-    allA.href = advA.href = explorerHref(Q, true);
+    allA.href = advA.href = explorerHref(Q, false);   // 본문 전용(text=1)이면 같은 뜻의 표기를 함께 찾지 않아 0건이 된다
     allA.hidden = true;   // 상세 화면은 세는 방식이 달라 건수가 갈린다 — 여기서 더 보기로 끝까지 본다
     function opts(g) {
       return { seq: seq, sort: true, window: g.length > 1 ? WIDE : WINDOW, typed: g.some(function (x) { return x.k; }) ? null : { a: [g.map(function (x) { return x.w; }).join(" ").toLowerCase()] }, groups: g,
@@ -1044,20 +1068,25 @@
     }).then(function (rows) {
       if (seq !== runSeq) return;
       if (rows.length) return { rows: rows, groups: groups };
-      return relax(groups, plan);
+      // 낱말을 빼기 전에 오타부터 본다 — 'data intergrity' 가 'data' 로 넓어지지 않게.
+      var to = groups.every(function (g) { return g.known; }) ? "" : W.fixTerm(lk, Q), p2 = to ? buildPlan(lk, to) : null;
+      if (!p2 || p2.firms || !p2.groups.length) return relax(groups, plan);
+      return termRows(p2.groups, p2, true).then(function (again) {
+        return again.length ? { rows: again, groups: p2.groups, to: to } : relax(groups, plan);
+      });
     }).then(function (r) {
       if (seq !== runSeq) return;
       if (barEl) barEl.style.visibility = "";
       if (!r || r.rows.wide) { allA.hidden = false; none(!r); return; }
       logTerm(r.rows.length);
-      var used = r.groups === groups ? "" : fixed(from, r.groups.map(function (g) { return g.w; }).join(" "));
+      var used = r.groups === groups ? "" : fixed(from, r.to || r.groups.map(function (g) { return g.w; }).join(" "));
       var o = opts(r.groups); o.note = used;
       return rowList(r.rows, o);
     }).catch(function () {
       if (seq !== runSeq) return;
       if (barEl) { barEl.style.visibility = ""; barEl.hidden = true; }
       setBusy(false); hitsEl.textContent = "";
-      failNote(function () { runTerms(plan, none); });
+      failNote(function () { runTerms(plan, none, lk); });
     });
   }
 
@@ -1069,7 +1098,7 @@
   function load(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   Promise.all([load(LOOKUP), load(ASSET_ROOT + "assets/firm-names.json"), load(ASSET_ROOT + "assets/search-words.json")])
     .then(function (both) {
-      var got = W.open(both[0], both[1], both[2]), lk = got.lk;
+      var got = W.open(both[0], both[1], both[2]), lk = LK = got.lk;
       FN = got.fn; firmIdx = got.idx; SW = got.sw;
       // 업체 이름으로 읽히면 그 업체들을 나란히 보이고 그 업체들의 글을 보인다. 용어·조항·기관 이름과 같으면 그쪽이 먼저다.
       var seen0 = W.read(lk, Q), ranked = seen0.ranked, other = seen0.other;
@@ -1216,6 +1245,6 @@
       }
       if (!plan) { old(); return; }
       if (plan.firms && !best) { renderFirms(plan.firms, null); }
-      runTerms(plan, old);
+      runTerms(plan, old, lk);
   }
 })();

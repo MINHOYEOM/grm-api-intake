@@ -656,6 +656,11 @@ window.GRM_WORDS = (function () {
       return !list.some(function (y) { return y !== x && !/^[a-z0-9]{1,4}$/i.test(y) && x.toLowerCase().indexOf(y.toLowerCase()) >= 0; });
     });
   }
+  // 영문 여러 낱말은 끝말의 꼴바꿈을 떼고 앞머리로 찾는다(contract manufacturing → contract manufactur) — 통합 검색의 formRx 와 같은 규칙.
+  function stem(x) {
+    if (_HANGUL.test(x) || !/[\s\-]/.test(x)) return x;
+    return x.replace(/([a-z]{4,}?)(?:ing|ies|y|es|s|ed)$/i, "$1");
+  }
   var MAX_ALTS = 15;   // 서버(findings_search_ranked)는 검색어까지 16개를 받는다
   // 지적 문장 검색이 서버에 보낼 말: { q, alts, show }. show = 화면에 '함께 찾은 표기' 로 적을 것.
   function phrases(lk, q) {
@@ -683,12 +688,13 @@ window.GRM_WORDS = (function () {
       else if (plan && plan.groups.length === 1 && !plan.firms && !plan.agency && !plan.source && plan.groups[0].known) g = plan.groups[0];
       var t = termOf(lk, g ? g.w : q);
       if (t) alts = [t.q || ""].concat(termForms([t.n, t.s || ""].concat(String(t.m || "").split(" | "))));
-      // 두 글자 한글은 서버가 낱말 속에서도 찾는다 — 표기 묶음에서만 온 것은 보내지 않는다.
-      if (g) alts = alts.concat(g.a.filter(function (x) { return !/^[가-힣]{1,2}$/.test(compact(x)); })); /* i18n-ignore */
+      // 서버는 한글을 낱말 속에서도 찾는다 — 다른 낱말 속에 흔한 짧은 말('리콜' → 글리콜)은 보내지 않는다.
+      var inner = "|" + ((SW || {}).inner || "") + "|";
+      if (g) alts = alts.concat(g.a.filter(function (x) { var k = compact(x); return !/^[가-힣]$/.test(k) && inner.indexOf("|" + k + "|") < 0; })); /* i18n-ignore */
     }
     alts = thin([g ? g.w : q].concat(alts)).slice(0, MAX_ALTS);
     if (alts.length === 1 && compact(alts[0]) === qc) alts = [];
-    return { q: q, alts: alts, show: alts };
+    return { q: q, alts: thin(alts.map(stem)), show: alts };
   }
   // 이름이나 표기 하나와 완전히 같은 용어 — 여럿이면 사례가 많은 쪽.
   function termOf(lk, q) {

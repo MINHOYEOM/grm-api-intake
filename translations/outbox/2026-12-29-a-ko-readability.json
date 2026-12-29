@@ -5497,7 +5497,7 @@
  {
   "finding_id": "finding-1c7aa87657305ecf5e10776d",
   "finding_text": "Reports of analysis from component sup liers are accepted in lieu of testing each component for conformity with all appro priate written specifications, without performing at least one specific identity test on each component and establishing the reliab ility of the supplier's analyses through appropriate validation of the supplier's test results at appropriate intervals.",
-  "finding_text_ko": "각 원료에 대해 최소 한 가지 특정 확인시험을 수행하지 않고 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 공급업체 분석의 신뢰성을 확립하지 않은 채, 각 원료가 모든 적절한 서면 규격에 적합한지 시험하는 대신 원료 공급업체의 시험성적서를 그대로 인정한다.",
+  "finding_text_ko": "각 원료에 대해 최소 한 가지의 특이적인 확인시험을 수행하지 않고 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 공급업체 분석의 신뢰성을 확립하지 않은 채, 각 원료가 모든 적절한 서면 규격에 적합한지 시험하는 대신 원료 공급업체의 시험성적서를 그대로 인정한다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "ed1d2c317bbf99b9494e0fd2d60f60b9"
  },
@@ -6085,7 +6085,7 @@
  {
   "finding_id": "finding-77f9729d83a973e567d247c8",
   "finding_text": "Specific identification tests are not conducted on components that have been accepted based on the supplier's repo1t of analysis.",
-  "finding_text_ko": "공급업체의 시험성적서에 근거해 승인된 원료에 대해 특정 확인시험이 수행되지 않는다.",
+  "finding_text_ko": "공급업체의 시험성적서에 근거해 승인된 원료에 대해 특이적인 확인시험이 수행되지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "14ec1d6173f9e7f956c12170d55c8fb0"
  },

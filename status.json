@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:53:28Z",
+ "generated_at": "2026-12-29T03:01:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52436426953,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-29T02:52:16Z",
-    "updatedAt": "2026-12-29T02:52:29Z",
+    "updatedAt": "2026-12-29T03:01:13Z",
     "headBranch": "main",
     "displayTitle": "업체 화면: 제목·길 안내도 국문 이름 먼저, 설명 문장 대신 사실만 (#2883)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52436426953"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52437629000,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T03:01:15Z",
+    "updatedAt": "2026-12-29T03:01:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52437629000"
+   },
+   {
     "databaseId": 52436441030,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52434197288"
-   },
-   {
-    "databaseId": 52430746945,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T02:08:49Z",
-    "updatedAt": "2026-12-29T02:09:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52430746945"
    }
   ],
   "grm-findings-translate-apply.yml": [

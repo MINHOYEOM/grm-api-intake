@@ -982,8 +982,9 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
     sev_text = {s: tr(label) for s, label in sev_label.items()}
-    if mfds and lang == DEFAULT_LANG:
-        # 영문 카탈로그의 "중대"는 FDA 실사 결과(Official action)라 그 키를 쓰면 영문이 틀린다.
+    if lang == DEFAULT_LANG:
+        # 식약처 원문도 EU·MHRA 카드 본문도 '중대'로 쓴다. 영문 카탈로그의 "중대"는
+        # FDA 실사 결과(Official action)라 그 키를 쓰면 영문이 틀린다.
         sev_text["critical"] = "중대"
     chips: list[dict[str, Any]] = []
     conflict = _count_conflict(card)   # 다른 칸과 어긋난 건수는 화면에 쓰지 않는다

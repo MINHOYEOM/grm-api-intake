@@ -2062,6 +2062,10 @@ def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
 # [2026-12-29] 번호가 1 부터 다시 시작하는 서한은 그 앞에 다음 목록의 제목이나 공장 이름이 마침표 없이 온다('… download ). Ultra Seal
 # Corporation 1. Your firm …'). 앞 지적의 끝에 붙어 있었다(저장 서한 중 2통 3건). 문장이 끝난 뒤 첫 글자가 대문자인 낱말만 이어질 때만 뗀다.
 _WL_NEXT_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){2,8}$")
+# 번호가 이어지는 중간에도 절 제목이 낀다("2. … should be included. Finished Drug Product CGMP Violations 3. Your firm …"). 회사·제품 이름과
+# 헷갈리지 않게 Violations·Deviations 로 끝나는 제목만 뗀다. "III. Conclusion" 은 맺음말을 자른 뒤 절 번호만 남는다.
+_WL_MID_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){1,8}(?:Violations|Deviations) $")
+_WL_TRAILING_SECTION_NUMBER_RE = re.compile(r"(?<=[.?!] )[IVX]{1,5}\.\s*$")
 
 
 def _split_wl_violation_blocks(text: str) -> list[str]:
@@ -2080,6 +2084,9 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
         block = text[content_start:end]
         if re.match(r"1\. ", text[end:]):
             block = _WL_NEXT_LIST_TITLE_RE.sub("", block)
+        if re.match(r"\d{1,2}\. ", text[end:]):
+            block = _WL_MID_LIST_TITLE_RE.sub("", block)
+        block = _WL_TRAILING_SECTION_NUMBER_RE.sub("", block)
         blocks.append(block)
     return blocks
 

@@ -184,8 +184,14 @@ def lookup_code(code: str, *, sleep: Callable[[float], None], delay: float) -> t
 
 def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit: int = 0,
         lookup: Callable[..., tuple[str, Any]] = lookup_code,
-        sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+        sleep: Callable[[float], None] = time.sleep,
+        lookups_only: bool = False, budget_s: float = 0,
+        clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+    """lookups_only: 연결·성분 키는 쓰지 않고 허가 자료에 없는 코드만 조회한다(DB 큰 일 자리를 잡지 않는 잡).
+    budget_s: 조회에 쓸 초(0 = 제한 없음). 넘으면 멈추고 나머지는 다음 실행으로 남긴다."""
     report: dict[str, Any] = {"mode": "apply" if apply else "dry-run", "rule_version": gsp.RULE_VERSION}
+    if lookups_only:
+        report["lookups_only"] = True
     signals = db.rows("raw_signals", "raw_signal_id,source_kind,raw_json", "raw_signal_id.asc",
                       source="eq.MFDS", source_kind=f"in.({','.join(KINDS)})")
     if limit:
@@ -266,13 +272,26 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         return len(chosen)
 
     written: dict[str, int] = {}
-    if apply:
+    if apply and not lookups_only:
         written["signals"] = write("signals", payloads,
                                    lambda p: db.rpc("mfds_signal_product_replace", {"p_rows": p}), SIGNAL_BATCH)
         written["unlisted"] = write("unlisted", unlisted, lambda p: db.upsert("mfds_item_unlisted", p), KEY_BATCH)
 
+    # 성분 키는 조회보다 먼저 쓴다 — 조회가 길어져 잡이 끊겨도 키는 들어가 있다.
+    code_table = db.rows("mfds_ingredient_code", "m_code,name_raw", "m_code.asc")
+    stored = {k["m_code"]: k for k in db.rows("mfds_ingredient_key", "m_code,name_key,base_key,rule_version", "m_code.asc")}
+    keys = key_rows(code_table, stored)
+    report["ingredient_keys"] = {"codes": len(code_table), "to_write": len(keys)}
+    if apply and not lookups_only:
+        written["ingredient_keys"] = write("ingredient_keys", keys, lambda p: db.upsert("mfds_ingredient_key", p), KEY_BATCH)
+
     asked: Counter = Counter()
+    started = clock()
+    stopped = False
     for i, code in enumerate(to_ask[:max_lookups]):
+        if budget_s and clock() - started >= budget_s:
+            stopped = True
+            break
         if i:
             sleep(delay)
         kind, value = lookup(code, sleep=sleep, delay=delay)
@@ -283,16 +302,18 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         elif apply and kind == "unlisted":
             write("unlisted", [{"item_seq": code, "gubun": value}], lambda p: db.upsert("mfds_item_unlisted", p), 1)
     report["lookups"] = dict(sorted(asked.items()))
-    report["lookups_left"] = max(0, len(to_ask) - max_lookups) + sum(n for k, n in asked.items() if k.startswith("error"))
-
-    code_table = db.rows("mfds_ingredient_code", "m_code,name_raw", "m_code.asc")
-    stored = {k["m_code"]: k for k in db.rows("mfds_ingredient_key", "m_code,name_key,base_key,rule_version", "m_code.asc")}
-    keys = key_rows(code_table, stored)
-    report["ingredient_keys"] = {"codes": len(code_table), "to_write": len(keys)}
+    done = sum(asked.values())
+    report["lookups_left"] = len(to_ask) - done + sum(n for k, n in asked.items() if k.startswith("error"))
+    if stopped:
+        report["lookups_stopped"] = "시간 상한"
     if apply:
-        written["ingredient_keys"] = write("ingredient_keys", keys, lambda p: db.upsert("mfds_ingredient_key", p), KEY_BATCH)
         report["written"] = written
         report["deferred"] = dict(deferred)
+    # 한 실행 쓰기 상한(2,000줄)이나 조회 상한으로 남긴 것은 실패가 아니다 — 다음 실행이 잇는다.
+    left = {k: v for k, v in dict(deferred).items() if v}
+    if report["lookups_left"]:
+        left["lookups"] = report["lookups_left"]
+    report["remaining"] = left
     return report
 
 
@@ -339,11 +360,20 @@ def record_inspection_ok(db: Any, intake: dict[str, Any]) -> None:
 
 
 def exit_code(report: dict[str, Any]) -> int:
+    """2 = 멈춤(허가 자료 없음 등). 1 = 이번 실행의 조회가 오류를 냈다(식약처 API·프록시를 볼 것).
+    남은 것(쓰기 상한으로 미룬 줄·아직 조회하지 않은 코드)은 0 — 보고의 remaining 에 '남은 것 있음'으로 적는다."""
     if report.get("error"):
         return 2
-    if report["mode"] == "apply" and (sum(report["deferred"].values()) or report["lookups_left"]):
+    if report["mode"] == "apply" and any(k.startswith("error") for k in (report.get("lookups") or {})):
         return 1
     return 0
+
+
+def link_complete(report: dict[str, Any]) -> bool:
+    """회원 화면 확인 시각을 올려도 되는가: 연결을 쓰는 실행이고, 시그널 연결을 하나도 미루지 않았다.
+    조회할 코드가 남은 것은 화면에 영향이 없다(227 은 품목구분을 읽지 않는다) — 막지 않는다."""
+    return (report["mode"] == "apply" and not report.get("error") and not report.get("lookups_only")
+            and not (report.get("deferred") or {}).get("signals"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -359,9 +389,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0, help="시그널을 앞에서 몇 건만(0=전부)")
     ap.add_argument("--report", default="mfds_signal_product_report.json")
     ap.add_argument("--intake-counts", default="", help="앞선 수집의 grm-intake-counts JSON — 원천을 오류 없이 읽었을 때만 확인 시각을 올린다")
+    ap.add_argument("--lookups-only", action="store_true",
+                    help="연결·성분 키는 쓰지 않고 조회만(DB 큰 일 자리를 잡지 않는 잡에서)")
+    ap.add_argument("--lookup-minutes", type=float, default=0, help="조회에 쓸 분(0 = 제한 없음). 넘으면 멈추고 남긴다")
     ap.add_argument("--auto", action="store_true", help="매일 수집 뒤 자동 실행: 223·227 이 운영에 없으면 아무것도 하지 않고 0 으로 끝낸다")
     args = ap.parse_args(argv)
-    if args.max_lookups < 0 or args.limit < 0 or args.delay < 1.0:
+    if args.max_lookups < 0 or args.limit < 0 or args.delay < 1.0 or args.lookup_minutes < 0:
         ap.error("--max-lookups·--limit 는 0 이상, --delay 는 1초 이상")
 
     url = fsa._normalize_base_url(os.environ.get("SUPABASE_URL", "").strip())
@@ -381,7 +414,10 @@ def main(argv: list[str] | None = None) -> int:
         if not all(got.values()):
             log("INFO", "운영에 " + "·".join(k for k, v in got.items() if not v) + " 없음 — 아무것도 하지 않는다")
             return 0
-    report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit)
+    report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit,
+                 lookups_only=args.lookups_only, budget_s=args.lookup_minutes * 60)
+    if report.get("remaining"):
+        log("INFO", "남은 것 있음 — 다음 실행이 잇는다: " + json.dumps(report["remaining"], ensure_ascii=False))
     intake: Any = None
     if args.intake_counts:
         try:
@@ -391,11 +427,11 @@ def main(argv: list[str] | None = None) -> int:
             intake = None
     ok, why = intake_ok(intake)
     report["checked_at"] = "올림" if ok else f"그대로({why})"
-    if ok and args.apply and not args.limit and exit_code(report) == 0:
+    if ok and args.apply and not args.limit and link_complete(report):
         record_ok(db, report, intake)
     ok_i, why_i = intake_ok(intake, INSPECTION_SOURCES)
     report["inspection_checked_at"] = "올림" if ok_i else f"그대로({why_i})"
-    if ok_i and args.apply:
+    if ok_i and args.apply and not args.lookups_only:
         record_inspection_ok(db, intake)
     with open(args.report, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)

@@ -87,6 +87,7 @@ PUBLIC_RPCS = {
     # 219 same-plant records from other agencies, called with the visitor key. Security definer, so its
     # documents repeat the findings_public_read policy; the link table itself stays closed.
     "public.firm_site_records(text[])",
+    "public.firm_hc_sites(text[])",
 }
 AUTHENTICATED_RPCS = {
     # Supabase admin hardening grants the private RLS helper to authenticated policies.

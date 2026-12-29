@@ -1,0 +1,29 @@
+[
+ {
+  "finding_id": "finding-b09e8eae33feea1e6f481166",
+  "kind": "restore",
+  "finding_text_old_md5": "134fc3aa7ed02a7e36fef7e9e81374f0",
+  "expected_ko_md5": "918ec3044c0d941445e2d8eb7e17d7a3",
+  "finding_text": "원자재 기타 [별표 1] 제10.2호 - 보관 업무에 종사하지 않는 사람의 보관소 출입을 제한할 것 - 제조번호 또는 관리번호 별로 시험 전후 표시하고 구분 및 보관할 수 있도록 관리할 것 - 원자재 시험생략에 대한 타당한 자료를 마련할 것 - 주사제에 사용하는 출발물질에 대한 용기별 확인시험 절차를 마련할 것",
+  "finding_text_ko": "원자재 분야 기타 지적사항([별표 1] 제10.2호): 보관 업무에 종사하지 않는 사람의 보관소 출입을 제한할 것. 제조번호 또는 관리번호별로 시험 전후를 표시하고 구분하여 보관할 수 있도록 관리할 것. 원자재 시험생략에 대한 타당한 자료를 마련할 것. 주사제에 사용하는 출발물질에 대한 용기별 확인시험 절차를 마련할 것.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7248818781136925a4598b77",
+  "kind": "restore",
+  "finding_text_old_md5": "e6febb49745616d076406df2360163e1",
+  "expected_ko_md5": "acbb2f186867c03dc67a098d877d69bc",
+  "finding_text": "시설장비 기타 [별표 1] 제10.2호 바목 완제품 보관소 온도분포테스트 시 최악조건을 고려하지 않음",
+  "finding_text_ko": "시설장비 분야 기타 지적사항([별표 1] 제10.2호 바목): 완제품 보관소 온도분포테스트 시 최악조건을 고려하지 않음.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-c37b56ad90058b1bbe5b1b26",
+  "kind": "restore",
+  "finding_text_old_md5": "1a483147bdb68393bca796aaf1fc87f1",
+  "expected_ko_md5": "8c73bafaba11a5eaf421865916308160",
+  "finding_text": "품질경영 기타 [별표1의2] 6.1 GMP문서 중 일일점검으로 사용하는 기록문서의 배포, 회수, 폐기 등의 관리방안을 마련할 것",
+  "finding_text_ko": "품질경영 분야 기타 지적사항([별표 1의2] 제6.1호): GMP문서 중 일일점검으로 사용하는 기록문서의 배포, 회수, 폐기 등의 관리방안을 마련할 것.",
+  "translation_method": "llm_assisted"
+ }
+]

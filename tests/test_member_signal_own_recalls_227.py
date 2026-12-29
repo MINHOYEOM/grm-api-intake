@@ -120,8 +120,14 @@ class AutoLink(unittest.TestCase):
     def test_auto_run_reads_intake_record_and_calls_nobody_outside(self) -> None:
         self.assertIn("-n grm-intake-counts -D intake", self.WF)
         self.assertIn("--intake-counts intake/intake_counts.json", self.WF)
-        self.assertIn("IN_MAX_LOOKUPS: ${{ github.event_name == 'workflow_run' && '0' || inputs.max_lookups }}", self.WF)
         self.assertIn("args+=(--auto)", self.WF)
+        # 연결 잡은 조회하지 않는다(조회는 grm-db-heavy 밖 lookup 잡, 사람이 띄웠을 때만)
+        link = self.WF.split("\n  lookup:\n", 1)[0]
+        self.assertIn("args=(--report mfds_signal_product_report.json --max-lookups 0)", link)
+        lookup = self.WF.split("\n  lookup:\n", 1)[1]
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.intake_run_id == ''", lookup)
+        self.assertIn("--lookups-only --lookup-minutes 40", lookup)
+        self.assertNotIn("group: grm-db-heavy", lookup)
 
     def test_intake_record_names_the_sources_we_check(self) -> None:
         import link_mfds_signal_products as tool

@@ -2,6 +2,13 @@
 
 Effective date: November 16, 2026
 
+Notice of change: from February 1, 2027, we will collect on-site search terms. Until then we do not collect them and the current Policy applies. The following will be added.
+
+- Information we collect and why: “On-site search terms: we count the terms you type into site search and the findings search by date, together with the language, the number of results and how many times a result was opened. The purpose is to learn what people cannot find and improve the search and the content. We do not store your account, email address, IP address, any user identifier or the time of the search with them. We do not store terms that contain something in the format of an email address, a phone number, or a Korean resident or business registration number, or terms longer than 100 characters. Words that cannot be recognized by format, such as names, may be stored, so please do not enter personal information in the search box.”
+- Browser storage: “We keep a marker in your browser (sessionStorage) that the search box was used and remove it on the next page. The marker does not contain the search term.”
+- Retention and deletion: “On-site search terms: 90 days. Encrypted backups may keep them for up to 90 more days.”
+- Processing by service providers and transfer abroad: “on-site search terms” will be added to the items transferred to Supabase.
+
 GRM (grm-solutions.com) handles only the minimum information needed to run the service. This is an English translation of the Korean Privacy Policy; if the two differ, the Korean version prevails.
 
 ## Information we collect and why

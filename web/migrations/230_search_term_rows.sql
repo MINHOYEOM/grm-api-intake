@@ -1,4 +1,4 @@
--- 229 search_term_rows — 통합 검색의 용어·낱말 검색을 한 번에 답하고, 한 번 답한 것은 저장해 둔다. + 뜻이 다른 용어 연결 55건 삭제.
+-- 230 search_term_rows — 통합 검색의 용어·낱말 검색을 한 번에 답하고, 한 번 답한 것은 저장해 둔다. + 뜻이 다른 용어 연결 55건 삭제.
 -- ★미적용 — 대표 승인 뒤 적용한다. 화면(web/assets/search.js)은 아직 이 함수를 부르지 않는다(적용 뒤 따로 잇는다).
 --
 -- ★왜(2026-12-28 실측):
@@ -11,7 +11,7 @@
 --   · 답을 search_term_cache 에 저장한다. findings·finding_clause 가 바뀌면 모두 지운다(그 밖에 6시간이 지나도 다시 만든다).
 --     저장은 새것부터 200건까지. 답은 서버가 인자로 계산한 것뿐이라 부르는 쪽이 내용을 넣을 수 없다.
 --   · security definer 라 공개 조건(findings_public_read 의 세 조건)을 함수 안에 적는다.
--- 되돌리기: rollback/229_search_term_rows_down.sql
+-- 되돌리기: rollback/230_search_term_rows_down.sql
 
 begin;
 
@@ -21,7 +21,7 @@ create table if not exists public.search_term_cache (
   refreshed_at timestamptz not null default now()
 );
 comment on table public.search_term_cache is
-  '229: 통합 검색이 한 번 계산한 답. search_term_rows 만 읽고 쓴다. findings·finding_clause 가 바뀌면 비운다.';
+  '230: 통합 검색이 한 번 계산한 답. search_term_rows 만 읽고 쓴다. findings·finding_clause 가 바뀌면 비운다.';
 alter table public.search_term_cache enable row level security;
 revoke all on table public.search_term_cache from public, anon, authenticated;
 

@@ -1,4 +1,4 @@
-"""229 통합 검색 함수(web/migrations/229_search_term_rows.sql) — 공개 조건과 되돌리기 자료를 지킨다."""
+"""230 통합 검색 함수(web/migrations/230_search_term_rows.sql) — 공개 조건과 되돌리기 자료를 지킨다."""
 from __future__ import annotations
 
 import re
@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 MIG = Path(__file__).resolve().parents[1] / "web" / "migrations"
-UP = (MIG / "229_search_term_rows.sql").read_text(encoding="utf-8")
-DOWN = (MIG / "rollback" / "229_search_term_rows_down.sql").read_text(encoding="utf-8")
+UP = (MIG / "230_search_term_rows.sql").read_text(encoding="utf-8")
+DOWN = (MIG / "rollback" / "230_search_term_rows_down.sql").read_text(encoding="utf-8")
 
 
 class SearchTermRowsTests(unittest.TestCase):

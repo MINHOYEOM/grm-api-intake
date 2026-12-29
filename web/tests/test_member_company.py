@@ -278,10 +278,10 @@ const calls = [], seen = [], S = {items: [], notes: [], mail: false}; let fail =
 const row = i => ({item_seq: String(200000000 + i), item_name: '가상정' + i, entp_name: '가상제약', entp_no: '1', cancel_name: '정상', main_ingr_raw: '[M1]가상성분', ingr_raw: '[M2]가상첨가제'});
 const rows = Array.from({length: 1203}, (_, i) => row(i));
 const FN = {
-  mfds_permit_firm_search: a => ({items: [
+  member_firm_search: a => ({items: [
     {entp_key: '가상제약', entp_name: '가상제약(주)', entp_eng_name: 'Gasang', total: 1203, active: 1203, sample_items: ['가상정0'], numbers: [{entp_no: '1', entp_name: '가상제약(주)'}, {entp_no: '2', entp_name: '가상제약'}]},
     {entp_key: '둘째', entp_name: '둘째', total: 1, active: 1, numbers: [{entp_no: '9', entp_name: '둘째'}]},
-    {entp_key: '번호없음', entp_name: '번호없음', total: 1, active: 1, numbers: [{entp_no: null, entp_name: '번호없음'}]}]}),
+    {entp_key: '번호없음', entp_name: '번호없음', total: 0, active: 0, permits: false, recalls: 1, actions: 0, sample_items: [], numbers: [{entp_no: null, entp_name: '번호없음'}]}]}),
   mfds_permit_items_for_firm: a => ({total: rows.length, items: rows.slice(a.p_offset, a.p_offset + a.p_limit), synced: {at: '2026-12-28T09:40:00Z'}}),
   mfds_permit_item_detail: a => ({...row(0), item_seq: a.p_item_seq, doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE'}}),
   member_signal_list: a => (seen.push(a.p_entp_key || null), {sources: [{name: 'p', ok_at: new Date().toISOString()}, {name: 'n', ok_at: null}], items: [{id: 'n:1', title: 't', url: 'https://example.com/n', match: {seqs: ['200000001']}}]}),
@@ -309,7 +309,7 @@ globalThis.supabase = {createClient: () => ({
   auth('INITIAL_SESSION', {user: {id: 'u1', email: 'x'}}); out.sync = who.length;
   await new Promise(r => setTimeout(r, 5)); auth('SIGNED_OUT', null); await new Promise(r => setTimeout(r, 5)); out.who = who;
   out.before = await D.registration();
-  const f = await D.searchCompanies('가상'); out.found = f.map(c => [c.id, c.name_en, c.entps.length]);
+  const f = await D.searchCompanies('가상'); out.found = f.map(c => [c.id, c.name_en, c.entps.length]); out.permits = f.map(c => [c.permits, c.recalls, c.actions]);
   out.dash = [];
   await D.register('번호없음'); out.dash = [S.items.map(x => x.key), f.find(c => c.id === '번호없음').entps.map(e => e.no)];
   await D.load(f[0]); await D.register('둘째'); await D.load(f[0]); await D.register('가상제약');
@@ -421,10 +421,10 @@ class StateTest(unittest.TestCase):
     def test_zero_is_said_only_for_what_was_checked(self):
         # 224 함수가 지금 주는 두 자료로는 회수·처분과 다른 회사 사례를 확인하지 않는다 — 0 이라고 적지 않는다.
         o = _state("none")
-        self.assertEqual(o["covered"], ["cases", "own", "regs", "term"])
-        self.assertEqual((o["cover224"], o["coverStale"]), ({"term": True}, {"regs": True}))
+        self.assertEqual(o["covered"], ["cases", "own", "regs"])      # 재평가 공고는 확인 시각이 없다
+        self.assertEqual((o["cover224"], o["coverStale"]), ({}, {"regs": True}))
         self.assertIn('T("확인하지 못함", "Not checked")', UI)
-        self.assertIn("return x[0] || x[2];", UI)
+        self.assertIn("return x[0] || x[2] && (!i || state.total);", UI)      # 허가 제품이 없는 회사에는 제품으로 세는 0 을 적지 않는다
 
     def test_a_recall_is_matched_down_to_the_dosage_form(self):
         o = _state("home")
@@ -454,7 +454,7 @@ class StateTest(unittest.TestCase):
     def test_an_action_on_the_whole_company_is_shown(self):
         o = _state("home")
         self.assertEqual(o["whole"], [["firm"], True, 0])           # 이어진 제품이 없어도 회수·처분에 남는다
-        self.assertIn("return x.firmwide; }).concat(", UI)      # 맨 앞
+        self.assertNotIn("return x.firmwide; }).concat(", UI)   # 차례는 공개일 하나로
         for word in ("회사 전체", "GMP 적합판정", "처분 범위"):
             self.assertIn(word, UI)
         self.assertEqual(o["newcode"], [True, []])                  # 모르는 코드는 제목과 원문만. 코드를 적지 않는다
@@ -474,7 +474,7 @@ class StateTest(unittest.TestCase):
         self.assertEqual(_state("home")["off"], [[["예시환"]], []])                    # 허가 제품이 하나도 없는 회사에서도 남는다
         body = UI[UI.index("function offs(g, titled)"):UI.index("function long(g)")]
         self.assertNotIn("name(", body)                                             # 제품 화면으로 가는 링크가 없다
-        self.assertIn("!state.products.length && !any", UI)
+        self.assertNotIn("put(out.concat(bell)); return;", UI)                      # 제품이 없다고 화면을 끝내지 않는다
 
     def test_the_sanctioned_company_is_named(self):
         got = _pure("""const p = P.product({item_seq: '1', item_name: '예시정', cancel_name: '정상'}), co = {name: '예시제약(주)', former: ['옛예시(주)'], entps: []};
@@ -488,7 +488,58 @@ class StateTest(unittest.TestCase):
     def test_the_scope_of_the_licence_data_is_always_stated(self):
         self.assertIn("한약제제·의약외품·원료의약품은 포함하지 않음", UI)
         self.assertIn('ic("search")), base()); }', UI)              # 회사 검색과 제품 목록. 결과가 0건이어도 그대로 있다
-        self.assertIn('T("식약처 허가 제품 없음", "No products licensed by MFDS")), base())', UI)
+        self.assertIn('if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()))', UI)
+        self.assertIn('NOLIC = T("완제의약품 허가 없음"', UI)
+
+    def test_held_records_are_told_apart_from_none(self):
+        # 이어졌으나 아직 싣지 않은 회수·처분이 있으면 0 이라고 하지 않는다. 칸이 없거나 0 이면 없는 것이다.
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 0, rows: []}), getNotes: async () => ({}), listSignals: async () => ({sources: [{name: 'a', ok_at: new Date().toISOString(), kinds: ['own'], held: H}, {name: 'b', ok_at: null}], items: []})};
+let H; (async () => { const o = []; for (H of [2, 0, undefined, null]) { GRM_MEMBER_DATA.clear(); const s = await GRM_MEMBER_DATA.load({id: 'x'}); o.push([s.held, !!s.covered.own]); } console.log(JSON.stringify(o)); })();""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(json.loads(r.stdout or "null"), [[2, True], [0, True], [0, True], [0, True]], r.stderr[-800:])
+        self.assertIn('zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]]', UI)
+        self.assertIn('state.held || state.held_visits ? T("표시할 시그널 없음"', UI)
+
+    def test_the_three_companies_shown_for_review(self):
+        # 허가 제품 없음, 회수·처분 0건, 실사만 있음, 공개 준비 중
+        for mode, at, want in (("nolic", 5, [0, 3, 0, 0]), ("zero", 1, [9, 0, 0, 0]), ("visit", 1, [9, 1, 1, 0]), ("held", 5, [0, 0, 0, 2])):
+            r = subprocess.run([shutil.which("node"), "-"], input="globalThis.location = {hostname: 'localhost', search: '?mc=%s'};" % mode + DATA + SAMPLE +
+                               "GRM_MEMBER_DATA.load(GRM_MEMBER_SAMPLE.db[%d].info).then(s => console.log(JSON.stringify([[s.products.length, s.signals.length, s.signals.filter(x => x.visit).length, s.held], s.signals.every(x => x.own), s.covered])));" % at,
+                               capture_output=True, text=True, encoding="utf-8", timeout=30)
+            self.assertEqual(json.loads(r.stdout or "null"), [want, True, {"own": True, "inspection": True}], mode + r.stderr[-600:])
+
+    def test_a_source_without_a_check_time_is_never_called_checked(self):
+        got = _pure("""const t = 'x', c = P.covered;
+          console.log(JSON.stringify([c([{kinds: ['own'], ok_at: null}]), c([{kinds: ['own'], ok_at: t}, {kinds: ['inspection'], ok_at: null}]), c([{kinds: ['own'], ok_at: t}, {kinds: ['own'], ok_at: null}])]));""")
+        self.assertEqual(got, [{}, {"own": True}, {}])
+        self.assertIn("return !s.stale && s.ok_at; })", UI)
+
+    def test_an_inspection_links_to_its_page_only_when_there_is_one(self):
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, row = d => ({id: d, kind_code: 'inspection', document_id: d, summary: '글', url: 'https://example.com/' + d, match: {}});
+const S = globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 0, rows: []}), getNotes: async () => ({}), listSignals: async () => ({sources: [{name: 'a', ok_at: new Date().toISOString(), kinds: ['own'], held: 2}, {name: 'b', ok_at: null, kinds: ['inspection'], held: 3}], items: ['a', 'b/1', 'c'].map(row)})};
+const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s.held, s.held_visits, s.signals.map(x => [x.visit.slug, x.summary])]; };
+(async () => { const o = [];
+  S.docPages = async () => ({schema: 'grm-doc-pages/v1', document_ids: ['a'], slug_by_document_id: {'b/1': 'b-1'}}); o.push(await go());
+  S.docPages = async () => { throw new Error('x'); }; o.push(await go()); console.log(JSON.stringify(o)); })();""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(json.loads(r.stdout or "null"), [[2, 3, [["a", ""], ["b-1", ""], ["", ""]]], [2, 3, [["", ""]] * 3]], r.stderr[-800:])
+
+    def test_a_company_without_products_is_not_told_about_products(self):
+        body = UI[UI.index("function coverage()"):UI.index("var saving = {}")]
+        self.assertIn("firm.concat(state.total ? mine : [])", body)
+        self.assertLess(body.index("!state.total ? null :"), body.index("품목허가 갱신 기한"))
+        self.assertIn('T("회사의 회수·처분"', UI)
+
+    def test_an_inspection_of_the_company_is_its_own_record(self):
+        got = _pure("""const v = x => { const s = P.signalView({kind_code: 'inspection', match: {}, ...x}, []); return [s.own, s.visit]; };
+          console.log(JSON.stringify([v({inspected_on: '2026-10-13', site: '예시제약(주) 오창공장', observations: 0}), v({inspected_on: '2026.10', observations: null}), v({ref: true}), v({kind_code: 'recall'})]));""")
+        self.assertEqual(got[0], [True, {"date": "2026-10-13", "site": "예시제약(주) 오창공장", "count": 0, "slug": ""}])
+        self.assertEqual(got[1], [True, {"date": "", "site": "", "count": None, "slug": ""}])     # 모르는 지적 수를 0 으로 적지 않는다
+        self.assertEqual((got[2], got[3]), ([False, None], [True, None]))             # 다른 회사 실사, 회수
+        self.assertIn('[visits.length, T("실사", "Inspections")],', UI)               # 실사 0 은 적지 않는다
+        self.assertIn("v.firmwide || v.unlisted || v.visit;", DATA)                   # 제품이 없어도 빠지지 않는다
 
     def test_only_the_known_title_shape_is_shortened(self):
         t = "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"
@@ -518,7 +569,7 @@ class StateTest(unittest.TestCase):
     def test_the_reason_is_read_with_the_title(self):
         self.assertEqual(UI.count('k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null'), 2)   # 제품 목록, 제품 한 건
         self.assertIn("-webkit-line-clamp:3", (M / "member-company.css").read_text(encoding="utf-8"))   # 긴 글은 화면에서만 줄인다
-        self.assertIn('kind === "own" && tx(g, "summary") ? tx(g, "summary") : tx(g, "src")', UI)   # 첫 화면
+        self.assertIn('kind === "own" && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src")', UI)   # 첫 화면
 
     def test_a_reviewed_deadline_stays_until_it_passes(self):
         self.assertIn("return x.checked && !x.plan.next_due;", UI)
@@ -568,16 +619,18 @@ class LiveSourceTest(unittest.TestCase):
 
     def test_only_the_agreed_functions_and_never_in_the_address(self):
         known = {"member_item_add", "member_item_remove", "member_item_list", "member_note_set", "member_note_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
-                 "mfds_permit_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
+                 "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LIVE_JS, flags=re.S)
         for word in (".from(", "fetch(", "/rest/", "console.", "location", "localStorage"):
             self.assertNotIn(word, code)
-        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
-        for fn in known - {"member_signal_list", "member_alert_status", "member_alert_set"}:   # 224 와 알림 함수는 아직 main 에 없다
+        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
+        for fn in known:
             self.assertIn(f"function public.{fn}(", sql)
         self.assertIn('call("member_alert_set", { p_enabled: on, p_lang: lang })', code)
+        for key in ("held", "permits", "recalls", "actions", "unlisted_items"):     # 227 이 주는 칸 이름
+            self.assertIn(f"'{key}'", sql)
         for arg in set(re.findall(r"\bp_[a-z_]+(?=:)", code)) - {"p_enabled", "p_lang"}:
             self.assertRegex(sql, rf"\b{arg}\b")
 
@@ -592,6 +645,7 @@ class LiveSourceTest(unittest.TestCase):
     def test_registration(self):
         self.assertIsNone(self.o["before"])
         self.assertEqual(self.o["found"], [["가상제약", "Gasang", 2], ["둘째", "", 1], ["번호없음", "", 1]])
+        self.assertEqual(self.o["permits"], [[True, 0, 0], [True, 0, 0], [False, 1, 0]])   # 칸이 없으면 허가가 있는 회사로 본다
         self.assertEqual(self.o["items"], [["company", "가상제약|1", "가상제약(주)"], ["company", "가상제약|2", "가상제약(주)"]])
         self.assertEqual(self.o["company"], ["가상제약", "가상제약(주)", ["1", "2"]])
         self.assertEqual(self.o["after"], [{"items": [], "notes": []}, None])
@@ -624,7 +678,7 @@ class DataTest(unittest.TestCase):
 
     def test_company_search(self):
         f = self.o["find"]
-        self.assertEqual(f["예시"], ["s1", "s2", "s3"])
+        self.assertEqual(f["예시"], ["s1", "s2", "s3", "s4"])
         for q in ("(주) 예시 제약", "주식회사 예시제약", "yesi pharm", "예시약품공업", "90002"):
             self.assertEqual(f[q], ["s1"], q)
         self.assertEqual(f["가상약품(주)"], ["a1"])

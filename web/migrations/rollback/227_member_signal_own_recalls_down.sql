@@ -85,3 +85,4 @@ $$;
 revoke all on function public.member_signal_list_for(uuid, text) from public, anon, authenticated, service_role;
 
 drop function if exists public.mfds_member_signal_own_ready();
+drop function if exists public.member_firm_search(text, integer);

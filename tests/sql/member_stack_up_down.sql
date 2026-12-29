@@ -23,7 +23,8 @@ create table public.raw_signals (
   official_url text, raw_json text, row_json text, ingested_at timestamptz not null default now());
 create table public.findings (
   finding_id text primary key, raw_signal_id text, finding_text text, finding_text_ko text, finding_language text,
-  scope_status text, review_status text);
+  scope_status text, review_status text, source text, document_type text, firm_name text, inspection_date text,
+  document_id text);
 
 -- 시험 밖 스키마에 처음 상태를 적어 둔다(public·private 의 표·보기·순번·함수·트리거·정책)
 create schema t;
@@ -72,6 +73,7 @@ insert into auth.users values ('00000000-0000-0000-0000-0000000000a1', now());
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
 select t.must(jsonb_typeof(public.member_signal_list()) = 'object', 'up 1: member list answers');
+select t.must(jsonb_typeof(public.member_firm_search('가상')) = 'object', 'up 1: firm search answers');
 select t.must((public.member_alert_set(true)) ->> 'enabled' = 'true', 'up 1: alert on');
 select t.must(public.member_data_clear() >= 0, 'up 1: clear');
 reset role;

@@ -243,6 +243,10 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     missing: dict[str, dict[str, Any]] = {}
     form_actions = {"scope_dosage_form": 0, "forms_named": 0, "forms_mapped": 0, "forms_unmapped": 0}
     signal_firms: set[str] = set()       # 회수·처분을 받은 업체 키(수만 내보낸다)
+    # 식약처 실사: 제조소명 업체 키가 허가 회사 키와 글자까지 같을 때만 잇는다고 볼 때의 수(이름은 내보내지 않는다)
+    insp = {"docs": 0, "hangul_docs": 0, "latin_docs": 0, "linked_docs": 0}
+    insp_linked: set[str] = set()
+    insp_unlinked: set[str] = set()
     # 허가 자료에 없는 업체를 가르는 근거(업체 키 → 업체 허가번호·품목코드·품목구분·글 낱말 판정). 밖으로 내보내지 않는다.
     evidence: dict[str, dict[str, set[str]]] = defaultdict(lambda: {"nos": set(), "codes": set(), "reasons": set(), "keys": set()})
     for s in signals:
@@ -259,6 +263,16 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
             fk = gsp.firm_key(raw.get("manufacturer") or s.get("firm_name") or "")
             if fk in firms:
                 hits[fk]["direct"].add(sid)
+            insp["docs"] += 1
+            if re.search("[가-힣]", raw.get("manufacturer") or s.get("firm_name") or ""):
+                insp["hangul_docs"] += 1
+                if fk in firms:
+                    insp["linked_docs"] += 1
+                    insp_linked.add(fk)
+                elif fk:
+                    insp_unlinked.add(fk)
+            else:
+                insp["latin_docs"] += 1      # 영문 제조소명: 확인된 짝이 없으면 잇지 않는다
             if raw.get("attachment_deficiency_assessment") != "present":
                 skipped["inspect_no_finding"] += 1
                 continue
@@ -373,6 +387,8 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
             n[v] = len(set().union(*(h.get(c, set()) for c in cats)))
         per_bucket[bucket_of(f.active, f.material / f.active)].append(n)
     out = {"buckets": {}, "firms_without_active_items": no_active, "signals_read": seen, "skipped": skipped}
+    out["inspections"] = {**insp, "linked_firms": len(insp_linked), "unlinked_sites": len(insp_unlinked),
+                          "unlinked_sites_in_signal_firms": len(insp_unlinked & signal_firms)}
     # 회수·처분 업체 가운데 허가 자료(완제·원료 의약품)에 없는 곳 = 회사 찾기·등록에 안 나오는 곳. 유효 품목이 없는 곳은 따로.
     out["signal_firms"] = {"distinct": len(signal_firms),
                            "not_in_permits": sum(1 for k in signal_firms if k not in firms),

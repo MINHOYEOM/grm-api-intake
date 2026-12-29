@@ -402,7 +402,7 @@
   "‘{from}’ 결과가 없어 ‘{fixed}’(으)로 찾았습니다.": "No results for ‘{from}’ — showing results for ‘{fixed}’.",
   "‘{q}’ (으)로 찾은 업체가 없습니다. 영문 상호의 일부만 넣어 보세요.": "No companies found for ‘{q}’. Try part of the English company name.",
   "‘{q}’ 검색 결과 {n}곳 — 이름을 누르면 그 업체의 이력으로 갑니다.": "Companies matching ‘{q}’: {n} — click a name to open its history.",
-  "‘{q}’ 결과가 없습니다. 비슷한 이름의 업체에서 고르십시오.": "No results for ‘{q}’. Choose from the companies with similar names.",
+  "‘{q}’ 결과가 없습니다.": "No results for ‘{q}’.",
   "‹ 이전": "‹ Previous",
   "▫️ 기타": "▫️ Other",
   "△ 는 발행을 막지 않습니다. 카드 내용이 적은 주에 생깁니다.": "△ does not block publishing. It appears in weeks when the card has less content.",

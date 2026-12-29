@@ -356,6 +356,27 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(last["at"], "2026-12-28T18:40:00Z")      # 연결 시각이 아니라 수집이 읽은 시각
         self.assertEqual((last["intake_run"], last["intake_date"], last["signals"]), (7, "2026-12-29", 5))
 
+    def test_inspection_time_is_its_own_source_read(self) -> None:
+        # 227 '식약처 GMP 실사' 확인 시각: 수집이 실사 원천을 오류 없이 읽었을 때만, 회수·처분과 따로 적는다
+        with_insp = self.intake(active=["mfds_admin", "mfds_recall", "mfds_gmp_inspection"],
+                                sources=[{"key": "mfds_recall", "error": False}, {"key": "mfds_admin", "error": False},
+                                         {"key": "mfds_gmp_inspection", "fetched": 0, "error": False}])
+        saved = self.main_saves(["--apply", "--auto"], self.OK, with_insp)
+        self.assertEqual([rows[0]["job"] for _t, rows in saved], ["signal_link", "gmp_inspection"])
+        last = saved[-1][1][0]["state"]["last_ok"]
+        self.assertEqual((last["at"], last["intake_run"], last["intake_date"]), ("2026-12-28T18:40:00Z", 7, "2026-12-29"))
+        # 연결이 덜 끝나도(조회 남음) 실사 시각은 수집이 읽은 사실만 본다
+        saved = self.main_saves(["--apply"], dict(self.OK, lookups_left=2), with_insp)
+        self.assertEqual([rows[0]["job"] for _t, rows in saved], ["gmp_inspection"])
+        # 실사 원천 오류·안 읽음·미리보기 실행이면 적지 않는다
+        broken = dict(with_insp, sources=[{"key": "mfds_recall", "error": False}, {"key": "mfds_admin", "error": False},
+                                          {"key": "mfds_gmp_inspection", "error": True}])
+        self.assertEqual([rows[0]["job"] for _t, rows in self.main_saves(["--apply", "--auto"], self.OK, broken)],
+                         ["signal_link"])
+        self.assertEqual([rows[0]["job"] for _t, rows in self.main_saves(["--apply", "--auto"], self.OK, self.intake())],
+                         ["signal_link"])
+        self.assertEqual(self.main_saves(["--auto"], dict(self.OK, mode="dry-run"), with_insp), [])
+
     def test_failed_or_partial_intake_keeps_the_time(self) -> None:
         cases = {
             "수집 기록 없음(수집 실패한 날 — 워크플로가 건너뛰거나 아티팩트가 없다)": None,

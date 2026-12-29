@@ -11,8 +11,9 @@
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·term·regs·cases], held}], items:[시그널]}
-                                  held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분 수. 0 과 가른다
+     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases], held}], items:[시그널]}
+                                  held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
+                                  ok_at 이 null 이면 확인 시각이 없는 자료다. 확인한 자료로도, 0 으로도 적지 않는다
                                   kinds = 그 자료로 확인하는 갈래. 없으면 재평가 공고만 term 으로 보고, 나머지 갈래는 확인하지 못한 것으로 보인다
      getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·done (예전 값 not_applicable 도 확인함으로 읽는다)
      getAlerts()                  {enabled, lang, last_ok, lost_since, lost_count, reason, lost:[{day, items:[{signal, kind, title, title_en}]}]}
@@ -23,7 +24,7 @@
      있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), closed(기관이 원문 공개를 끝낸 날)·closed_by(기관 이름), tag(첨가제 옆 짧은 이름), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]], after(할 일 뒤에 놓기)}],
        steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
      회사 단위 처분: kind_code(recall·action)와 reach 배열(firm 회사 전체·gmp_cert 적합판정·dosage_form 제형 전체), forms 배열(제형 이름). 하나라도 있으면 회사 단위이고, 모르는 코드는 화면에 적지 않는다. summary 는 문서 화면과 같은 글이라 길거나 여러 줄일 수 있다. 이어진 제품이 없어도 회수·처분 맨 앞에 보인다.
-     등록 회사 제조소의 GMP 실사: kind_code inspection. inspected_on(실사일)·site(제조소)·observations(지적 수, 모르면 null). 제품에 잇지 않는다.
+     등록 회사 제조소의 GMP 실사: kind_code inspection. inspected_on(실사일)·site(제조소)·observations(지적 수, 모르면 null)·document_id(문서 화면을 찾는 이름). 제품에 잇지 않고, 글은 원문 차례가 아니어서 싣지 않는다.
      reach 의 unlisted_item 는 등록 회사의 회수·처분인데 제품을 허가 목록에서 찾지 못했다는 뜻이고(표기가 달라 못 찾은 것도 있다) 회사 단위가 아니다. unlisted_items 배열(원문 제품명)을 그대로 보이고 제품 화면으로 잇지 않는다.
      제품과 잇지 못한 시그널은 버리지 않고 그 갈래를 확인하지 못한 것으로 적는다. 성분 이름으로 견줘 걸리지 않은 것만 해당 없음으로 뺀다.
      url 이 없는 시그널은 보이지 않고, 그 갈래는 확인하지 못한 것으로 적는다. closed 가 있으면 url 대신 끝난 날을 보인다.
@@ -280,7 +281,8 @@
     v.off = v.unlisted ? (Array.isArray(sig.unlisted_items) ? sig.unlisted_items : []).map(clean).filter(function (n, i, l) { return n && l.indexOf(n) === i; }) : [];
     v.whole = v.firmwide ? ["firm", "gmp_cert", "dosage_form"].filter(function (k) { return sig.reach.indexOf(k) >= 0; }) : [];
     // 등록 회사 제조소의 실사 — 칸 이름은 여기서만 읽는다. 지적 수를 모르면 0 으로 적지 않는다.
-    v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null };
+    v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null, slug: "" };
+    if (v.visit) v.summary = v.summary_en = "";
     v.own = !!v.visit || v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
     v.form = formName((sig.match || {}).form);
     v.plan = deadlines(sig, kstToday());
@@ -302,11 +304,11 @@
     }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); });
   }
 
-  // 확인한 갈래 — 0 이라고 적어도 되는 곳만 고른다. 한 갈래를 보는 자료가 하나라도 밀렸거나 갈래를 밝히지 않았으면 0 을 말하지 않는다.
+  // 확인한 갈래 — 0 이라고 적어도 되는 곳만 고른다. 한 갈래를 보는 자료가 하나라도 밀렸거나 확인 시각이 없거나 갈래를 밝히지 않았으면 0 을 말하지 않는다.
   function covered(sources) {
     var out = {}, of = function (x) { return x.kinds || (/재평가/.test(x.name || "") ? ["term"] : []); };
     sources.forEach(function (x) { of(x).forEach(function (k) { out[k] = true; }); });
-    sources.forEach(function (x) { if (x.stale) of(x).forEach(function (k) { delete out[k]; }); });
+    sources.forEach(function (x) { if (x.stale || x.ok_at === null) of(x).forEach(function (k) { delete out[k]; }); });
     return out;
   }
 
@@ -316,6 +318,23 @@
       Promise.resolve().then(p),
       new Promise(function (_, no) { t = setTimeout(function () { no(new Error("timeout")); }, TIMEOUT_MS); })
     ]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  // 문서 화면이 있는 문서의 명단(공개 파일). 받지 못하면 링크만 빠진다.
+  function docPages(items) {
+    if (!items.some(function (x) { return x.kind_code === "inspection" && x.document_id; })) return Promise.resolve({});
+    var S = root.GRM_MEMBER_SOURCE, en = root.document && root.document.documentElement && root.document.documentElement.lang === "en";
+    return Promise.race([
+      Promise.resolve().then(function () { return S.docPages ? S.docPages() : root.fetch("/assets/doc-pages.json").then(function (r) { return r.ok ? r.json() : null; }); }),
+      new Promise(function (ok) { setTimeout(ok, 3000, null); })
+    ]).then(function (d) {
+      var out = {};
+      if (!d || d.schema !== "grm-doc-pages/v1") return out;
+      (d.document_ids || []).forEach(function (id) { out[id] = id; });
+      Object.keys(d.slug_by_document_id || {}).forEach(function (id) { out[id] = d.slug_by_document_id[id]; });
+      if (en) (d.ko_only_document_ids || []).forEach(function (id) { delete out[id]; });
+      return out;
+    }).catch(function () { return {}; });
   }
 
   var cache = {}, bell = null;   // bell = 알림 메일 상태
@@ -338,13 +357,13 @@
       var S = root.GRM_MEMBER_SOURCE;
       var p = guard(function () {
         return Promise.all([S.listProducts(company), S.listSignals(company), S.getNotes()]);
-      }).then(function (r) {
+      }).then(function (r) { return docPages((r[1] || {}).items || []).then(function (d) { return r.concat(d); }); }).then(function (r) {
         var seen = {}, products = (r[0].rows || []).map(product).filter(function (x) {
           if (!x.seq || seen[x.seq]) return false;
           seen[x.seq] = 1; return true;
         });
         var state = { company: company, products: products, total: r[0].total, as_of: r[0].as_of, sources: r[1].sources || [],
-          raw: r[1].items || [], notes: r[2] || {}, loaded: new Date().toISOString() };
+          raw: r[1].items || [], notes: r[2] || {}, docs: r[3], loaded: new Date().toISOString() };
         // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
         var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
         timed.forEach(function (s) { s.stale = !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
@@ -354,7 +373,8 @@
         state.changes = changes(products, kstToday());
         state.covered = covered(state.sources);
         // 원문 주소가 없거나 제품·회사 어디에도 잇지 못한 시그널은 보이지 않는다. 말없이 버리지 않고 건수를 남기고, 그 갈래를 확인하지 못한 것으로 둔다.
-        state.held = state.sources.reduce(function (n, s) { return n + (s.held > 0 ? s.held : 0); }, 0);
+        var held = function (visit) { return state.sources.reduce(function (n, s) { return n + (s.held > 0 && ((s.kinds || []).indexOf("inspection") >= 0) === visit ? s.held : 0); }, 0); };
+        state.held = held(false); state.held_visits = held(true);
         state.lost = {};
         state.raw = state.raw.filter(function (x) {
           var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit;
@@ -395,7 +415,7 @@
     clear: function () { cache = {}; bell = null; }
   };
   function recount(state) {
-    state.signals = state.raw.map(function (s) { var v = signalView(s, state.products, state.notes[s.id]); v.brief = v.firmwide ? brief(s.title, state.company) : null; v.target = target(v, state.company); return v; });
+    state.signals = state.raw.map(function (s) { var v = signalView(s, state.products, state.notes[s.id]); v.brief = v.firmwide ? brief(s.title, state.company) : null; v.target = target(v, state.company); if (v.visit) v.visit.slug = (state.docs || {})[s.document_id] || ""; return v; });
     state.blank = state.products.filter(function (p) { return p.status === "active" && !p.excipients_known; }).length;
     state.bySeq = {};
     state.signals.forEach(function (s) {

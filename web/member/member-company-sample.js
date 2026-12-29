@@ -189,15 +189,16 @@
       { id: "action-check", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분", src_en: "MFDS action", url: "https://example.com/action-2", title: "[행정처분] 해당 품목 제조업무정지 1개월 — 예시수탁(주)", title_en: "Manufacture of the listed products suspended for one month",
         summary: "제조기록서 일부 항목 미기재", summary_en: "Batch record entries missing", published: "2026-12-20", match: { check_seqs: [rows[14].item_seq, rows[1].item_seq] } },
       { id: "inspection-own", kind_code: "inspection", kind: "실사", kind_en: "GMP inspection", src: "식약처 GMP 실사", src_en: "MFDS GMP inspection", url: "https://example.com/inspection-1", title: "예시제약(주) 오창공장 GMP 실사", title_en: "GMP inspection of the Ochang site",
-        inspected_on: "2026-10-13", site: "예시제약(주) 오창공장", observations: 3, summary: "일탈 조사 기록 일부 누락", summary_en: "Deviation investigation records incomplete", published: "2026-12-19", match: {} });
+        inspected_on: "2026-10-13", site: "예시제약(주) 오창공장", observations: 3, document_id: "예시-GMP-2", summary: "", published: "2026-12-19", match: {} });
   }
   // 227 이 주는 모양 그대로 — 자료 셋, 출처는 '식약처', 영문 제목과 사유는 없다.
   function real(firm, at) {
     var src = [{ name: "식약처 허가 자료", name_en: "MFDS product permits", kinds: [], ok_at: at }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", kinds: ["term"], ok_at: null },
-      { name: "식약처 회수·행정처분", name_en: "MFDS recalls and administrative actions", kinds: ["own"], ok_at: at, held: mode === "held" ? 2 : 0 }];
+      { name: "식약처 회수·행정처분", name_en: "MFDS recalls and administrative actions", kinds: ["own"], ok_at: at, held: mode === "held" ? 2 : 0 },
+      { name: "식약처 GMP 실사", name_en: "MFDS GMP inspections", kinds: ["inspection"], ok_at: at, held: 0 }];
     var row = function (o) { o.src = "식약처"; o.src_en = "MFDS"; o.title_en = o.summary_en = null; o.ref = false; o.match = {}; return o; };
     var items = mode === "held" || mode === "zero" ? [] : mode === "visit" ? [row({ id: "mfds-raw:visit", kind_code: "inspection", kind: "실사", kind_en: "GMP inspection", title: firm + " GMP 실사", url: "https://example.com/inspection-2", published: "2026-12-15",
-      inspected_on: "2026-09-14", site: firm, observations: 2, summary: "무균 조작 구역의 환경 모니터링 기준 초과에 대한 조사 기록이 없음\n세척 밸리데이션의 최악 조건 선정 근거가 문서에 없음" })]
+      inspected_on: "2026-09-14", site: firm, observations: 2, document_id: "예시/GMP-1", summary: "" })]
       : [row({ id: "mfds-raw:1", kind_code: "recall", kind: "회수", kind_en: "Recall", title: "[회수·판매중지] 예시감초엑스과립 — " + firm, url: "https://example.com/recall-3", published: "2026-12-21", reach: ["unlisted_item"], unlisted_items: ["예시감초엑스과립"], summary: "미생물 한도 시험 부적합" }),
         row({ id: "mfds-raw:2", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", title: "[행정처분] 전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.) — " + firm, url: "https://example.com/action-3", published: "2026-12-10", reach: ["firm"], summary: "제조기록서 일부 거짓 작성" }),
         row({ id: "mfds-raw:3", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", title: "[행정처분] 해당 품목 제조업무정지 15일 — " + firm, url: "https://example.com/action-4", published: "2026-08-03", reach: ["unlisted_item"], unlisted_items: ["예시갈근탕엑스과립"], summary: "원료 시험 일부 미실시" })];
@@ -256,6 +257,7 @@
       if (c.id === "s4" || mode === "zero" || mode === "visit") return reply(real(c.name, at(3)));
       return reply({ sources: [{ name: "식약처 행정처분·회수", name_en: "MFDS actions and recalls", ok_at: at(3), kinds: ["own", "cases"] }, { name: "식약처 허가 자료", name_en: "MFDS licence data", ok_at: at(3), kinds: [] }, { name: "FDA 경고서한·회수", name_en: "FDA warning letters and recalls", ok_at: at(mode === "stale" ? 50 : 3), kinds: ["cases"] }, { name: "USP 공지", name_en: "USP notices", ok_at: at(4), kinds: ["regs"] }, { name: "식약처 재평가 공고", name_en: "MFDS re-evaluation notices", ok_at: null }], items: (mode === "five" ? five() : mode === "off" ? off() : SIGNALS).filter(mineOf) });
     },
+    docPages: function () { return Promise.resolve({ schema: "grm-doc-pages/v1", document_ids: ["예시-GMP-2"], slug_by_document_id: { "예시/GMP-1": "sample-gmp-1" } }); },
     getAlerts: function () {
       var day = function (n) { return new Date(Date.now() + 9 * 3600e3 - n * 864e5).toISOString().slice(0, 10); }, s = store();
       var on = s.mail === undefined ? mode === "bounce" || mode === "unsub" : s.mail, bad = on && { bounce: "bounce", unsub: "unsubscribed" }[mode];

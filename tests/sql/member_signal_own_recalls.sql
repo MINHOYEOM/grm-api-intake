@@ -614,4 +614,38 @@ begin
       where i->>'kind_code' = 'inspection'), round(a);
   if greatest(worst, a) > 2500 then raise exception '응답 시간이 함수 상한의 절반을 넘었다'; end if;
 end $$;
+-- firm_keys 전후: 원료 규제 판정을 예전 꼴(exists 하나)과 지금 꼴(등록 회사마다 exists)로 같은 자료에서 각 3번, 큰 쪽.
+-- 회원 f1 의 회사 5곳 제품 × 원료 규제 2건(하나는 일부와 맞고, 하나는 아무와도 안 맞아 끝까지 본다).
+do $$
+declare t0 timestamptz; o numeric := 0; n numeric := 0; ko text; kn text;
+begin
+  create temp table fk_prods on commit drop as
+    select i.entp_key, public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr
+      from public.mfds_permit_item i
+      join public.member_item m on m.user_id = '00000000-0000-0000-0000-0000000000f1' and m.kind = 'company'
+                               and i.entp_key = split_part(m.item_key, '|', 1)
+                               and coalesce(i.entp_no, '-') = split_part(m.item_key, '|', 2);
+  for r in 1..3 loop
+    t0 := clock_timestamp();
+    select string_agg(s.id, ',' order by s.id) into ko
+      from public.mfds_member_signal s
+     where s.active and s.match_by = 'families'
+       and exists (select 1 from fk_prods p, jsonb_array_elements(s.match_rule -> 'families') f,
+                          jsonb_array_elements_text(f -> 'stems') st
+                    where char_length(public.mfds_ingr_norm(st)) >= 2 and strpos(p.ingr, public.mfds_ingr_norm(st)) > 0);
+    o := greatest(o, extract(epoch from clock_timestamp() - t0) * 1000);
+    t0 := clock_timestamp();
+    select string_agg(s.id || ':' || pk.k, ',' order by s.id, pk.k) into kn
+      from public.mfds_member_signal s
+     cross join (select distinct p.entp_key as k from fk_prods p) pk
+     where s.active and s.match_by = 'families'
+       and exists (select 1 from fk_prods p, jsonb_array_elements(s.match_rule -> 'families') f,
+                          jsonb_array_elements_text(f -> 'stems') st
+                    where p.entp_key = pk.k
+                      and char_length(public.mfds_ingr_norm(st)) >= 2 and strpos(p.ingr, public.mfds_ingr_norm(st)) > 0);
+    n := greatest(n, extract(epoch from clock_timestamp() - t0) * 1000);
+  end loop;
+  raise notice 'firm_keys families ms: products % before(one exists)=% after(exists per firm)=% / signals before % after %',
+    (select count(*) from fk_prods), round(o, 1), round(n, 1), ko, kn;
+end $$;
 select 'ok';

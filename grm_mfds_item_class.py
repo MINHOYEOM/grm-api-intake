@@ -37,7 +37,7 @@ from html.parser import HTMLParser
 
 import requests
 
-from grm_common import http_get_html, http_get_json, log, mask_service_key
+from grm_common import http_get_html, http_get_json, log, mask_service_key, proxies_for
 
 PERMIT_API = ("https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08"
               "/getDrugPrdtPrmsnDtlInq08")
@@ -98,7 +98,9 @@ def _store_credentials() -> tuple[str, str]:
 
 def _store_get(table: str, params: dict[str, str]) -> list[dict[str, Any]]:
     url, key = _store_credentials()
-    resp = requests.get(f"{url}/rest/v1/{table}", params=params, timeout=_STORE_TIMEOUT,
+    target = f"{url}/rest/v1/{table}"
+    # 식약처 주소만 프록시를 탄다(proxies_for) — 저장소 주소는 직접 간다.
+    resp = requests.get(target, params=params, timeout=_STORE_TIMEOUT, proxies=proxies_for(target),
                         headers={"apikey": key, "Authorization": f"Bearer {key}"})
     if resp.status_code != 200:
         raise RuntimeError(f"HTTP {resp.status_code}")

@@ -217,7 +217,8 @@ class StoredPermitFirstTest(unittest.TestCase):
             if isinstance(answer, Exception):
                 raise answer
             return answer if isinstance(answer, _Resp) else _Resp(answer)
-        creds = {"SUPABASE_URL": "https://db.test/", "SUPABASE_SERVICE_ROLE_KEY": "k"} if env \
+        creds = {"SUPABASE_URL": "https://db.test/", "SUPABASE_SERVICE_ROLE_KEY": "k",
+                 "MFDS_HTTP_PROXY": "http://proxy.test:1"} if env \
             else {"SUPABASE_URL": "", "SUPABASE_SERVICE_ROLE_KEY": ""}
         with (
             mock.patch.dict(os.environ, creds),
@@ -233,6 +234,7 @@ class StoredPermitFirstTest(unittest.TestCase):
         self.assertEqual(self._run(self.DONE, self.ROW), [self.ANSWER])
         self.api.assert_not_called()
         self.assertEqual(self.db.call_args.kwargs["params"]["item_seq"], f"eq.{self.SEQ}")
+        self.assertIsNone(self.db.call_args.kwargs["proxies"])   # 키를 프록시로 보내지 않는다
 
     def test_both_ways_give_the_same_answer(self) -> None:
         stored = self._run(self.DONE, self.ROW)

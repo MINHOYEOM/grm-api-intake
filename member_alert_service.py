@@ -89,6 +89,7 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
     """회원 한 사람의 자료(member_alert_inputs 의 줄) → 오늘 기준 알릴 일 전부(이미 알린 것 포함)."""
     active = set(m.get("active") or [])
     seen = set(m.get("seen") or [])
+    starts = m.get("starts") or {}   # 품목 → 그 회사의 시작한 날. 없으면 회원의 시작한 날(since)
     confirmed = {x["signal"]: x["day"] for x in m.get("confirmed") or []}
     out: list[Todo] = []
     for s in m.get("signals") or []:
@@ -102,7 +103,7 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
         if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
             for q in live:
-                out += item_todos(s, q, today, m["since"], confirmed.get(sid, ""))
+                out += item_todos(s, q, today, starts.get(q, m["since"]), confirmed.get(sid, ""))
     return out
 
 

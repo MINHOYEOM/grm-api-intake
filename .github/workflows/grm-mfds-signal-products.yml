@@ -7,6 +7,7 @@ name: GRM MFDS Signal Products
 # [227 · 12-29] 매일 수집(GRM API Intake)이 성공으로 끝나면 이어 돈다(수집이 늦는 날이 많아 고정 시각을 쓰지 않는다).
 #   - 저장소 변수 GRM_MFDS_SIGNAL_LINK_AUTO=true 일 때만. 꺼져 있으면 잡이 건너뛰어진다.
 #   - 외부 조회 없음(max_lookups 0), --apply --auto: 223·227 이 운영에 없으면 아무것도 하지 않고 정상으로 끝난다.
+#   - 예약 보완기가 띄운 수집은 workflow_run 을 만들지 않아, 보완기가 intake_run_id 를 넣어 띄운다. 그때도 자동 실행과 똑같이 돈다.
 #   - 회원 화면 확인 시각은 그 수집의 grm-intake-counts 에서 식약처 회수·행정처분이 오류 없이 읽혔을 때만 올린다.
 on:
   workflow_run:
@@ -26,6 +27,10 @@ on:
         description: '조회 사이 쉬는 초(1 이상)'
         type: string
         default: '1.5'
+      intake_run_id:
+        description: '예약 보완기용: 앞선 수집 run id. 넣으면 수집 뒤 자동 실행과 같게 돈다(위 값은 쓰지 않는다)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -39,7 +44,8 @@ jobs:
   link:
     name: Link MFDS signals to permitted products
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' &&
+       (inputs.intake_run_id == '' || vars.GRM_MFDS_SIGNAL_LINK_AUTO == 'true')) ||
       (vars.GRM_MFDS_SIGNAL_LINK_AUTO == 'true' &&
        github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     # [12-26 운영 DB 멈춤] 큰 적용과 무거운 갱신은 한 번에 하나만 돈다(tests/test_db_heavy_queue.py).
@@ -65,12 +71,13 @@ jobs:
           pip install -r requirements.txt
 
       - name: 앞선 수집의 소스별 기록 받기
-        if: ${{ github.event_name == 'workflow_run' }}
+        if: ${{ github.event_name == 'workflow_run' || inputs.intake_run_id != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          TRIGGER_RUN_ID: ${{ github.event.workflow_run.id }}
+          TRIGGER_RUN_ID: ${{ github.event.workflow_run.id || inputs.intake_run_id }}
         run: |
           set -uo pipefail
+          printf '%s' "$TRIGGER_RUN_ID" | grep -qE '^[0-9]+$' || { echo "::error::intake_run_id 는 숫자"; exit 1; }
           gh run download "$TRIGGER_RUN_ID" -R "$GITHUB_REPOSITORY" -n grm-intake-counts -D intake \
             || echo "수집 기록 없음(run $TRIGGER_RUN_ID) — 확인 시각은 그대로 둔다"
 
@@ -85,8 +92,12 @@ jobs:
           IN_MAX_LOOKUPS: ${{ github.event_name == 'workflow_run' && '0' || inputs.max_lookups }}
           IN_DELAY: ${{ github.event_name == 'workflow_run' && '1.5' || inputs.delay }}
           IN_AUTO: ${{ github.event_name == 'workflow_run' }}
+          IN_INTAKE_RUN_ID: ${{ inputs.intake_run_id }}
         run: |
           set -uo pipefail
+          if [ -n "${IN_INTAKE_RUN_ID:-}" ]; then
+            IN_APPLY=true; IN_AUTO=true; IN_MAX_LOOKUPS=0; IN_DELAY=1.5
+          fi
           if ! printf '%s' "${IN_MAX_LOOKUPS:-0}" | grep -qE '^[0-9]{1,4}$'; then
             echo "::error::max_lookups 는 숫자만 허용"; exit 2
           fi

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T03:53:03Z",
+ "generated_at": "2026-12-29T04:59:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52443246697,
+    "databaseId": 52452784686,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-29T04:58:27Z",
+    "updatedAt": "2026-12-29T04:58:34Z",
+    "headBranch": "claude/firm-rows-1229",
+    "displayTitle": "업체 화면: 캐나다 줄에 도시, 공개 기간, 번호 한 번만, 비어 있던 식약처 결과 (229, 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452784686"
+   },
+   {
+    "databaseId": 52452778256,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-29T04:58:24Z",
+    "updatedAt": "2026-12-29T04:58:39Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 483 상세 3건의 잘린 표·항목 채우기와 조항 대표 사례 1건 (합치면 운영 적용) (#2902)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452778256"
+   },
+   {
+    "databaseId": 52451336111,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-29T04:47:07Z",
+    "updatedAt": "2026-12-29T04:58:32Z",
+    "headBranch": "main",
+    "displayTitle": "식약처 행정처분: 표기를 식약처 표기(○○○)로 맞춤 (#2897)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52451336111"
+   },
+   {
+    "databaseId": 52450254245,
     "status": "completed",
     "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-29T03:44:07Z",
-    "updatedAt": "2026-12-29T03:52:12Z",
-    "headBranch": "main",
-    "displayTitle": "회원 알림 메일: 새 시그널 기준을 회사별 등록 시각으로(스위치 꺼짐) (#2886)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52443246697"
+    "event": "pull_request",
+    "createdAt": "2026-12-29T04:38:40Z",
+    "updatedAt": "2026-12-29T04:44:12Z",
+    "headBranch": "data/483-letter-pairs-1229",
+    "displayTitle": "data(findings): 483 상세 3건의 잘린 표·항목 채우기와 조항 대표 사례 1건 (합치면 운영 적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52450254245"
    },
    {
-    "databaseId": 52441342858,
+    "databaseId": 52447469478,
     "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-29T03:29:32Z",
-    "updatedAt": "2026-12-29T03:36:20Z",
-    "headBranch": "main",
-    "displayTitle": "업체 화면: 같은 공장의 FDA 실사를 모두 보인다 (228, 미적용) (#2848)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441342858"
-   },
-   {
-    "databaseId": 52441306211,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-29T03:29:15Z",
-    "updatedAt": "2026-12-29T03:29:34Z",
-    "headBranch": "main",
-    "displayTitle": "업체 이름·시설번호가 잘못 저장된 문서 42건의 적용문·되돌리기문과 격리 DB 시험 (#2845)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441306211"
-   },
-   {
-    "databaseId": 52441280233,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-29T03:29:02Z",
-    "updatedAt": "2026-12-29T03:29:16Z",
-    "headBranch": "main",
-    "displayTitle": "문서 화면: 지적을 원문 차례로 놓고 원문 번호만 붙인다 (대표 확인 뒤 합침) (#2876)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441280233"
-   },
-   {
-    "databaseId": 52441268765,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-29T03:28:56Z",
-    "updatedAt": "2026-12-29T03:29:10Z",
-    "headBranch": "main",
-    "displayTitle": "정정: 2026-12-28호 카드 8장(헝가리·TheraTears·적합인증 절차 등) + 재발 방지 (#2805)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441268765"
+    "conclusion": "failure",
+    "event": "pull_request",
+    "createdAt": "2026-12-29T04:16:57Z",
+    "updatedAt": "2026-12-29T04:17:30Z",
+    "headBranch": "claude/mhra-summary-only-1229",
+    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52447469478"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52452798711,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T04:58:34Z",
+    "updatedAt": "2026-12-29T04:58:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452798711"
+   },
+   {
     "databaseId": 52444278255,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,31 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441312341"
-   },
-   {
-    "databaseId": 52441298412,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T03:29:11Z",
-    "updatedAt": "2026-12-29T03:38:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441298412"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52451336143,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-29T04:47:07Z",
+    "updatedAt": "2026-12-29T04:59:03Z",
+    "headBranch": "main",
+    "displayTitle": "식약처 행정처분: 표기를 식약처 표기(○○○)로 맞춤 (#2897)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52451336143"
+   },
+   {
+    "databaseId": 52445447137,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-29T04:01:15Z",
+    "updatedAt": "2026-12-29T04:55:16Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 부정이 걸리는 곳이 틀린 국문 42글 고침 (표제 18, 상세 24) (#2896)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52445447137"
+   },
    {
     "databaseId": 52442641504,
     "status": "completed",
@@ -488,28 +510,6 @@
     "headBranch": "main",
     "displayTitle": "fix(findings): 483 머리글 값(주소·실사일·시설 유형)이 지적 표제 앞에 남던 꼴을 걷고, 저장된 15건 고침…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52273940907"
-   },
-   {
-    "databaseId": 52235246630,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T05:55:04Z",
-    "updatedAt": "2026-12-28T06:01:13Z",
-    "headBranch": "main",
-    "displayTitle": "data: Vietnamus.store 새 글 2건 국문·영문, 검토 대기 4건 판정안 (#2786)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52235246630"
-   },
-   {
-    "databaseId": 52066064371,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T06:00:36Z",
-    "updatedAt": "2026-12-27T06:03:25Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한 섞인 위반 나누기 국문 151·앞글 줄이기 90·말투 9·광고 서한 2 (#2761)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52066064371"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

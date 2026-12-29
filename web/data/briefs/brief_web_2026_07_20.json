@@ -2987,7 +2987,7 @@
     },
     {
      "label": "실사일",
-     "value": "11/26/2025"
+     "value": "2025-09-18"
     }
    ],
    "quotes": [],
@@ -2995,7 +2995,7 @@
    "key_facts": [
     "지적사항: 시판 의료기기 오작동 관련 정보 인지 후 30일 이내 MDR 미보고",
     "위해 가능성: 오작동 재발 시 사망 또는 중대한 상해 유발 가능성이 있다고 판단되는 사안",
-    "실사일: 11/26/2025 (483 발행일 2026 07 14)",
+    "실사 종료일: 2025-09-18 (공개일 2026-07-14)",
     "제조소: Baxalta US Inc. (FEI 1000519965), 혈장 유래 제제 제조"
    ],
    "implication": "시판 후 의료기기·제제의 이상 정보에 대한 MDR 보고 기한 준수 여부가 FDA의 핵심 점검 항목으로 확인된다. 국내 업체도 부작용·오작동 정보 인지 시점부터 보고 기한까지의 내부 프로세스와 트래킹 체계를 재점검할 필요가 있다.",
@@ -3067,7 +3067,7 @@
     "key_facts": [
      "Observation: no medical device report was filed within 30 days of becoming aware of information about a marketed device malfunction",
      "Risk: the matter was judged capable of causing death or serious injury if the malfunction recurred",
-     "Inspection date: 26 November 2025, Form 483 issued in July 2026",
+     "Inspection ended 18 September 2025, Form 483 published in July 2026",
      "Site: Baxalta US Inc. (FEI 1000519965), plasma derivative manufacture"
     ],
     "checks": [

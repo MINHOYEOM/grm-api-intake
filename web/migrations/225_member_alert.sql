@@ -83,7 +83,7 @@ language sql stable security definer set search_path = '' as $$
     -- 회사를 등록하고 알림을 켜기 전부터 있던 시그널은 화면에서 본 것이다. 오래된 것은 기록을 지운 뒤에도 새것이 되지 않게 함께 뺀다.
     -- 들어온 때는 목록의 added_at, 없으면 시그널 표의 created_at. 둘 다 모르면 새것으로 치지 않는다(과거 회수·처분이 한꺼번에 나가지 않게).
     -- 회수·처분은 공개된 지 90일이 넘었으면 늦게 들어왔어도 새것이 아니다(옛 자료를 채워 넣은 것).
-    -- 실사(inspection)는 켠 날(KST)부터 공개된 것만 새것이다. 공개일(식약처 게시판 등록일)을 모르면 새것으로 치지 않는다.
+    -- 실사(inspection)는 켠 날과 회사를 마지막으로 등록한 날 가운데 늦은 날(joined, KST)부터 공개된 것만 새것이다. 공개일(식약처 게시판 등록일)을 모르면 새것으로 치지 않는다.
     coalesce((select jsonb_agg(g.item -> 'id') from sig g
       left join public.mfds_member_signal d on d.id = g.item ->> 'id'
       cross join lateral (select coalesce((g.item ->> 'added_at')::timestamptz, d.created_at) as at) a

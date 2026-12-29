@@ -218,6 +218,31 @@ select public.t_is((select string_agg(v, ',' order by v) from public.member_aler
 reset role;
 set role authenticated;
 select public.t_is(public.member_alert_status() #>> '{lost,0,items,0,title}', '제목 fresh', 'title of a recall or action');
+
+-- 켠 지 오래된 회원이 회사를 더하거나 바꿀 때: 기준은 켠 때와 회사를 마지막으로 등록한 때 가운데 늦은 쪽이다.
+reset role;
+update public.member_alert_pref set enabled_at = now() - interval '30 days' where user_id = :'b';
+update public.member_item set created_at = now() - interval '30 days' where user_id = :'b' and kind = 'company';
+create function public.t_seen(p_user uuid) returns text language sql security definer as $$
+  select string_agg(v, ',' order by v) from public.member_alert_inputs() m, jsonb_array_elements_text(m.seen) v where m.user_id = p_user $$;
+select public.t_is(public.t_seen(:'b'), 'backfill,i-nodate,unknown', 'on for 30 days: what came since then is new');
+set role authenticated;
+select public.member_item_add('[{"kind":"company","key":"가상제약|11","label":"이름만 고침"}]');
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,i-nodate,unknown', 'renaming a company does not move the start');
+set role authenticated;
+select public.member_item_add('[{"kind":"company","key":"둘째제약|12","label":"둘째제약"}]');
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,before,i-before,i-nodate,i-old,unknown', 'adding a company: only what comes after that is new');
+set role authenticated;
+select public.member_item_remove('company', array['둘째제약|12']);
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,i-nodate,unknown', 'the added company is gone');
+set role authenticated;
+select public.member_item_remove('company', array['가상제약|11']);
+select public.member_item_add('[{"kind":"company","key":"셋째제약|13","label":"셋째제약"}]');
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,before,i-before,i-nodate,i-old,unknown', 'changing the company: only what comes after that is new');
 reset role;
 
 -- 연결 뒤 실행과 예비 실행이 같은 날 모두 돌 때: 둘째는 줄을 잡지 못한다(발송 코드의 claim 과 같은 두 문장). 확실히 못 보낸 줄만 다시 잡는다.

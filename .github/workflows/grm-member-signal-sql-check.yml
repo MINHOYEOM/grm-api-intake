@@ -26,7 +26,7 @@ permissions:
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
@@ -42,3 +42,6 @@ jobs:
           # 운영 켜기 순서표 그대로 221→222→223→224→227→225 올리고 거꾸로 내리기, 두 번 — 빈 DB 하나 더
           sudo -u postgres createdb member_stack_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_stack_test -f tests/sql/member_stack_up_down.sql
+          # [확인용 PR 전용 — 합치지 않는다] 회사 찾기 첫 호출 까닭(auto_explain 은 이 시험 DB 에서만)
+          sudo -u postgres createdb probe_first_call
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d probe_first_call -f tests/sql/_probe_first_call.sql

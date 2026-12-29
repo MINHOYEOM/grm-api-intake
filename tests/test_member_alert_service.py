@@ -106,6 +106,13 @@ class When(unittest.TestCase):
         self.assertEqual(kinds(m, "2027-04-10"), {"due90": 1})
         self.assertEqual(kinds(dict(m, since="2027-03-31"), "2027-04-10"), {"late": 1, "due90": 1})
 
+    def test_adding_a_company_keeps_the_past_deadline_of_the_other(self):
+        """2027-03-31 기한이 지난 뒤 다른 회사를 더해도 기존 회사 품목의 '지난 다음 날' 알림은 남고, 새 회사 품목은 나가지 않는다."""
+        m = dict(self.m, since="2027-04-01")
+        self.assertEqual(kinds(dict(m, starts={SEQ: "2027-01-01"}), "2027-04-01").get("late"), 1)
+        self.assertNotIn("late", kinds(dict(m, starts={SEQ: "2027-04-01"}), "2027-04-01"))
+        self.assertNotIn("late", kinds(m, "2027-04-01"))
+
     def test_moved_date_counts_again(self):
         told = {k for t in ma.member_todos(self.m, "2027-06-25") for k in t.keys}
         self.assertEqual(kinds(self.m, "2027-06-25", told), {})

@@ -394,6 +394,64 @@ begin
 end $$;
 reset request.jwt.claim.sub;
 
+-- firm_keys: 줄마다 그 줄이 걸린 등록 회사 키(정렬·중복 없음, 등록한 키 안에서만). 회사 둘을 등록한 회원 7.
+update public.mfds_permit_item set main_ingr_raw = '[M000009]가상성분' where item_seq in ('300000001', '300000009');
+insert into public.mfds_member_signal (id, kind_code, kind, src, title, published, match_by, match_rule, source_name) values
+  ('fk-fam-1', 'ingredient', '원료 규제', '식약처', '가상성분 규제', '2026-12-27', 'families',
+   '{"families": [{"name": "가상성분", "stems": ["가상성분"]}]}', 'test');
+insert into auth.users values ('00000000-0000-0000-0000-000000000007');
+insert into public.member_item (user_id, kind, item_key, label, mark) values
+  ('00000000-0000-0000-0000-000000000007', 'company', '가상제약|11', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000007', 'company', '남의제약|99', '남의제약', null);
+do $$
+declare u text; r jsonb; reg jsonb; x jsonb; fk jsonb;
+begin
+  -- 모든 회원·모든 줄: 배열, 비지 않음, 정렬·중복 없음, 등록한 키 안에서만
+  foreach u in array array['1', '2', '3', '4', '5', '6', '7'] loop
+    u := '00000000-0000-0000-0000-00000000000' || u;
+    perform set_config('request.jwt.claim.sub', u, false);
+    r := public.member_signal_list();
+    select coalesce(jsonb_agg(distinct split_part(m.item_key, '|', 1)), '[]') into reg
+      from public.member_item m where m.user_id = u::uuid and m.kind = 'company';
+    for x in select i from jsonb_array_elements(r->'items') i loop
+      fk := x->'firm_keys';
+      if jsonb_typeof(fk) is distinct from 'array' or jsonb_array_length(fk) = 0 then
+        raise exception 'firm_keys 빠짐 (%): %', u, x->>'id'; end if;
+      if fk <> (select jsonb_agg(distinct e order by e) from jsonb_array_elements_text(fk) e) then
+        raise exception 'firm_keys 정렬·중복 (%): %', u, fk; end if;
+      if not (reg @> fk) then raise exception '등록하지 않은 키 (%): % / %', u, fk, reg; end if;
+    end loop;
+  end loop;
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000007', false);
+  r := public.member_signal_list();
+  if (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-1') <> '["가상제약"]'
+     or (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-2') <> '["남의제약"]'
+     or (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-1') <> '["가상제약"]' then
+    raise exception '회수·처분 firm_keys: %', r->'items'; end if;
+  -- 원료 규제: 두 회사 제품 모두 성분이 맞으면 둘 다
+  if (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'fk-fam-1') <> '["가상제약", "남의제약"]' then
+    raise exception '원료 규제 firm_keys: %', r->'items'; end if;
+  -- 회사 하나만 등록한 회원은 그 회사만
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
+  if (select i->'firm_keys' from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' = 'fk-fam-1') <> '["가상제약"]' then
+    raise exception '원료 규제 firm_keys(회사 하나)'; end if;
+  -- 원문의 다른 회사(other_firms)는 넣지 않는다
+  if exists (select 1 from jsonb_array_elements(public.member_signal_list()->'items') i
+              where i ? 'other_firms' and i->'firm_keys' @> (i->'other_firms')) then
+    raise exception 'other_firms 가 firm_keys 에 섞였다'; end if;
+  -- 미리 보기는 [그 키]
+  if exists (select 1 from jsonb_array_elements(public.member_signal_list('남의제약')->'items') i where i->'firm_keys' <> '["남의제약"]') then
+    raise exception '미리 보기 firm_keys'; end if;
+  -- 실사(회원 4 = 번호하나제약)
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000004', false);
+  if (select i->'firm_keys' from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' = 'mfds-raw:mfds-insp-1') <> '["번호하나제약"]' then
+    raise exception '실사 firm_keys'; end if;
+end $$;
+reset request.jwt.claim.sub;
+delete from public.member_item where user_id = '00000000-0000-0000-0000-000000000007';
+delete from public.mfds_member_signal where id = 'fk-fam-1';
+update public.mfds_permit_item set main_ingr_raw = null where item_seq in ('300000001', '300000009');
+
 -- 회사 찾기: 허가 회사 + 허가 자료에 없는 회수·처분 업체
 do $$
 declare r jsonb; x jsonb;
@@ -444,6 +502,7 @@ declare r jsonb := public.member_signal_list();
 begin
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%') then raise exception '되돌린 뒤 회수가 남았다'; end if;
   if exists (select 1 from jsonb_array_elements(r->'sources') s where s ? 'kinds') then raise exception '되돌린 뒤 kinds 가 남았다'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i ? 'firm_keys') then raise exception '되돌린 뒤 firm_keys 가 남았다'; end if;
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'kind_code' = 'inspection') then raise exception '되돌린 뒤 실사가 남았다'; end if;
   if to_regprocedure('public.mfds_member_signal_own_ready()') is not null then raise exception '되돌린 뒤 표지가 남았다'; end if;
   if to_regprocedure('public.member_firm_search(text, integer)') is not null then raise exception '되돌린 뒤 찾기가 남았다'; end if;
@@ -522,6 +581,11 @@ end $f$;
 select 'new connection, first call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4;
 select 'new connection, second call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4b;
 select 'new connection, first call: 227 firm search ' || pg_temp.probe($q$select public.member_firm_search('바이오', 20)$q$) as probe_5;
+insert into public.mfds_member_signal (id, kind_code, kind, src, title, published, match_by, match_rule, source_name) values
+  ('size-fam-1', 'ingredient', '원료 규제', '식약처', '크기성분7 규제', '2026-12-27', 'families',
+   '{"families": [{"name": "크기성분7", "stems": ["크기성분7"]}]}', 'test'),
+  ('size-fam-2', 'ingredient', '원료 규제', '식약처', '없는 성분 규제', '2026-12-27', 'families',
+   '{"families": [{"name": "없는성분", "stems": ["없는성분", "또없는성분"]}]}', 'test');
 insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.member_item (user_id, kind, item_key, label, mark)
 select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null

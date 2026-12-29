@@ -27,6 +27,9 @@
 --     지적이 없었던 것인지 추출 전인지 DB 로 가를 수 없다(원문 지적 목록이 있는데 줄이 없는 것은 3건, 수집 쪽 몫).
 --     수탁 제조소가 다른 회사 이름이면 그 회사 실사다(등록 회사의 제품이 거기서 만들어져도 잇지 않는다). 영문 제조소명은 국문 업체 키와
 --     맞지 않아 잇지 않는다(확인된 짝이 생기면 따로). 공개 글이 아직 없는 실사는 sources '식약처 GMP 실사' 의 held 로 센다.
+--   - items[].firm_keys: 그 줄이 걸린 등록 회사 업체 키(mfds_entp_key 값) 배열, 정렬·중복 없음. 원문의 다른 회사(other_firms)는 넣지 않는다.
+--     미리 보기는 [그 키]. 알림(225)이 회사별 등록 시각으로 '새 시그널'을 가른다. 본인이 등록한 키뿐이라 새로 드러나는 것은 없다.
+--     원료 규제(families)는 등록 회사마다 exists 로 본다(회사 5곳 상한 — 최대 5번).
 -- 옮기지 않는 것: raw_signals 원문 본문, 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
 -- 회수·처분 ok_at 은 앞선 수집이 식약처 회수·행정처분 원천을 오류 없이 읽은 시각이다(연결 시각이 아니다).
 -- 되돌리기: rollback/227_member_signal_own_recalls_down.sql(224 함수 본문으로 돌리고 표지 함수를 지운다).
@@ -67,22 +70,25 @@ as $$
     union
     select p_entp_key where coalesce(p_entp_key, '') <> ''
   ), hits as (
-    select t.signal_id, 'seqs'::text as how, p.item_seq
+    select t.signal_id, 'seqs'::text as how, p.item_seq, p.entp_key as k
       from public.mfds_member_signal_target t join prods p on t.item_seq = p.item_seq
     union
-    select t.signal_id, 'check_seqs', p.item_seq
+    select t.signal_id, 'check_seqs', p.item_seq, p.entp_key
       from public.mfds_member_signal_target t
       join prods p on t.item_seq is null and t.entp_key is not null
                   and t.name_key = p.nk and t.entp_key = p.entp_key
   ), fam as (
-    select s.id
+    -- 등록 회사마다 exists(처음 맞는 제품에서 멈춘다). 회사 5곳 상한이라 최대 5번.
+    select s.id, pk.k
       from public.mfds_member_signal s
+     cross join (select distinct p.entp_key as k from prods p) pk
      where s.active and s.match_by = 'families'
        and exists (select 1
                      from prods p,
                           jsonb_array_elements(s.match_rule -> 'families') f,
                           jsonb_array_elements_text(f -> 'stems') st
-                    where char_length(public.mfds_ingr_norm(st)) >= 2
+                    where p.entp_key = pk.k
+                      and char_length(public.mfds_ingr_norm(st)) >= 2
                       and strpos(p.ingr, public.mfds_ingr_norm(st)) > 0)
   ), own_link as (
     -- 등록 회사 제품에 이어진 회수·처분(223). code·name = 그 제품, check = 같은 업체 제품 후보가 여럿(확인 필요).
@@ -91,13 +97,14 @@ as $$
            jsonb_agg(distinct sp.item_seq) filter (where sp.basis = 'check') as check_seqs,
            -- 원문의 업체가 이 회사가 아니면(코드가 다른 회사 것) 원문 업체명을 그대로 보인다
            jsonb_agg(distinct sp.firm_name) filter (where sp.firm_name <> ''
-                                                     and public.mfds_entp_key(sp.firm_name) is distinct from p.entp_key) as other_firms
+                                                     and public.mfds_entp_key(sp.firm_name) is distinct from p.entp_key) as other_firms,
+           jsonb_agg(distinct p.entp_key) as keys
       from public.mfds_signal_product sp
       join prods p on p.item_seq = sp.item_seq
      group by sp.raw_signal_id
   ), own_scope as (
     -- 그 회사가 받은 처분 가운데 제품 이름 없이 회사·적합판정·제형 전체에 미치는 것
-    select sc.raw_signal_id, sc.scopes, sc.forms
+    select sc.raw_signal_id, sc.scopes, sc.forms, public.mfds_entp_key(sc.firm_name) as k
       from public.mfds_signal_scope sc
      where sc.source_kind = 'admin-action'
        and sc.scopes && array['firm', 'gmp_cert', 'dosage_form']::text[]
@@ -106,7 +113,8 @@ as $$
     -- 등록 회사 자신의 제품인데 허가 자료에서 이 회사 품목으로 찾지 못한 것: 품목코드가 허가 표에 없거나(223 basis code),
     -- 품목을 못 찾았거나(none), 코드가 허가 표에서 다른 회사 것인 줄(check). 이 회사 허가 품목이면 own_link 몫이다.
     select sp.raw_signal_id,
-           jsonb_agg(distinct sp.mention order by sp.mention) filter (where sp.mention <> '') as names
+           jsonb_agg(distinct sp.mention order by sp.mention) filter (where sp.mention <> '') as names,
+           jsonb_agg(distinct public.mfds_entp_key(sp.firm_name)) as keys
       from public.mfds_signal_product sp
      where sp.firm_name <> ''
        and public.mfds_entp_key(sp.firm_name) <> ''
@@ -121,7 +129,8 @@ as $$
            max(f.inspection_date) filter (where f.inspection_date ~ '^\d{4}-\d{2}-\d{2}$') as inspected_on,
            count(*) as n_all,
            count(*) filter (where f.finding_text_ko <> '' or f.finding_language = 'KO') as n_pub,
-           min(nullif(f.document_id, '')) as document_id
+           min(nullif(f.document_id, '')) as document_id,
+           jsonb_agg(distinct public.mfds_entp_key(f.firm_name)) as keys
       from public.findings f
      where f.source = 'MFDS' and f.document_type = 'gmp-inspection'
        and f.scope_status = 'ok' and f.review_status <> 'rejected'
@@ -130,7 +139,7 @@ as $$
      group by f.raw_signal_id
   ), insp_all as (
     select r.raw_signal_id, r.title, r.published_date, r.official_url, r.ingested_at,
-           i.site, i.inspected_on, i.n_all, i.n_pub, i.document_id
+           i.site, i.inspected_on, i.n_all, i.n_pub, i.document_id, i.keys
       from own_insp i
       join public.raw_signals r on r.raw_signal_id = i.raw_signal_id
      where r.source = 'MFDS' and r.source_kind = 'gmp-inspection'
@@ -138,6 +147,10 @@ as $$
   ), own_all as (
     select r.raw_signal_id, r.source_kind, r.title, r.published_date, r.official_url, r.ingested_at,
            l.seqs, l.check_seqs, l.other_firms, o.scopes, o.forms, (u.raw_signal_id is not null) as unlisted, u.names as unlisted_names,
+           (select jsonb_agg(distinct z.k order by z.k)
+              from (select jsonb_array_elements_text(l.keys) union select o.k
+                    union select jsonb_array_elements_text(u.keys)) z(k)
+             where coalesce(z.k, '') <> '') as firm_keys,
            -- 지적사항 공개 조건(findings_public_read 와 같은 식)을 만족하는 글이 하나라도 있는가
            exists (select 1 from public.findings f
                     where f.raw_signal_id = r.raw_signal_id and f.scope_status = 'ok' and f.review_status <> 'rejected'
@@ -162,7 +175,12 @@ as $$
                 else jsonb_build_object(s.match_by,
                        (select jsonb_agg(h.item_seq order by h.item_seq) from hits h
                          where h.signal_id = s.id and h.how = s.match_by))
-           end as match
+           end as match,
+           case when s.match_by = 'families'
+                then (select jsonb_agg(distinct fm.k order by fm.k) from fam fm where fm.id = s.id)
+                else (select jsonb_agg(distinct h.k order by h.k) from hits h
+                       where h.signal_id = s.id and h.how = s.match_by)
+           end as firm_keys
       from public.mfds_member_signal s
      where s.active
        and ((s.match_by in ('seqs', 'check_seqs')
@@ -196,7 +214,7 @@ as $$
                  'id', p.id, 'kind_code', p.kind_code, 'kind', p.kind, 'kind_en', p.kind_en,
                  'src', p.src, 'src_en', p.src_en, 'title', p.title, 'title_en', p.title_en,
                  'summary', p.summary, 'summary_en', p.summary_en, 'published', p.published,
-                 'url', p.url, 'ref', p.ref, 'match', p.match)
+                 'url', p.url, 'ref', p.ref, 'match', p.match, 'firm_keys', coalesce(p.firm_keys, '[]'::jsonb))
                || jsonb_strip_nulls(jsonb_build_object(
                  'due', p.due, 'due_label', p.due_label, 'due_label_en', p.due_label_en,
                  'stages', nullif(p.stages, '[]'::jsonb), 'asks', nullif(p.asks, '[]'::jsonb),
@@ -224,7 +242,8 @@ as $$
                'url', case when o.official_url ~ '^https://' then o.official_url end, 'ref', false,
                -- 알림(225)이 '켠 뒤에 들어온 것'을 가르는 시각. 수집 적재 시각(ignore-duplicates 라 다시 수집해도 그대로).
                'added_at', o.ingested_at,
-               'match', jsonb_strip_nulls(jsonb_build_object('seqs', o.seqs, 'check_seqs', o.check_seqs)))
+               'match', jsonb_strip_nulls(jsonb_build_object('seqs', o.seqs, 'check_seqs', o.check_seqs)),
+               'firm_keys', coalesce(o.firm_keys, '[]'::jsonb))
              || jsonb_strip_nulls(jsonb_build_object(
                'reach', nullif(coalesce(to_jsonb(o.scopes), '[]'::jsonb)
                                || case when o.unlisted then '["unlisted_item"]'::jsonb else '[]'::jsonb end, '[]'::jsonb),
@@ -244,6 +263,7 @@ as $$
                'summary', '', 'summary_en', null, 'published', a.published_date,
                'url', case when a.official_url ~ '^https://' then a.official_url end, 'ref', false,
                'added_at', a.ingested_at, 'match', '{}'::jsonb,
+               'firm_keys', (select coalesce(jsonb_agg(x order by x), '[]'::jsonb) from jsonb_array_elements_text(a.keys) x),
                'inspected_on', a.inspected_on, 'site', a.site, 'document_id', a.document_id,
                -- 원문 전체 지적 수로 읽히므로, 한 줄이라도 공개 전이면 null
                'observations', case when a.n_pub = a.n_all then a.n_all end)

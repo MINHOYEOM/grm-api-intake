@@ -43,13 +43,31 @@ select pg_temp.upsert_ok(public.mfds_permit_upsert(jsonb_build_array(
   jsonb_build_object('item_seq', '300000002', 'item_name', '가상주', 'entp_name', '가상제약(주)', 'entp_key', '가상제약',
                      'entp_no', '11', 'cancel_name', '정상', 'content_sha', repeat('b', 64)),
   jsonb_build_object('item_seq', '300000009', 'item_name', '남의정', 'entp_name', '남의제약(주)', 'entp_key', '남의제약',
-                     'entp_no', '99', 'cancel_name', '정상', 'content_sha', repeat('c', 64))
+                     'entp_no', '99', 'cancel_name', '정상', 'content_sha', repeat('c', 64)),
+  -- 같은 업체 키에 허가번호 둘(이름만 같은 다른 회사일 수 있다)
+  jsonb_build_object('item_seq', '300000061', 'item_name', '번호둘정', 'entp_name', '번호둘제약(주)', 'entp_key', '번호둘제약',
+                     'entp_no', '21', 'cancel_name', '정상', 'content_sha', repeat('d', 64)),
+  jsonb_build_object('item_seq', '300000062', 'item_name', '번호둘주', 'entp_name', '번호둘제약(주)', 'entp_key', '번호둘제약',
+                     'entp_no', '22', 'cancel_name', '정상', 'content_sha', repeat('e', 64)),
+  -- 허가번호 하나뿐인 키
+  jsonb_build_object('item_seq', '300000071', 'item_name', '번호하나정', 'entp_name', '번호하나제약(주)', 'entp_key', '번호하나제약',
+                     'entp_no', '31', 'cancel_name', '정상', 'content_sha', repeat('f', 64)),
+  -- 유효 품목이 없는 회사(모두 취하)
+  jsonb_build_object('item_seq', '300000081', 'item_name', '취하정', 'entp_name', '취하제약(주)', 'entp_key', '취하제약',
+                     'entp_no', '41', 'cancel_name', '취하', 'content_sha', repeat('0', 64))
 ), false, '2026-12-28'));
 
-insert into auth.users values ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
+insert into auth.users values ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002'),
+  ('00000000-0000-0000-0000-000000000003'), ('00000000-0000-0000-0000-000000000004'),
+  ('00000000-0000-0000-0000-000000000005'), ('00000000-0000-0000-0000-000000000006');
 insert into public.member_item (user_id, kind, item_key, label, mark) values
   ('00000000-0000-0000-0000-000000000001', 'company', '가상제약|11', '가상제약', null),
-  ('00000000-0000-0000-0000-000000000002', 'company', '남의제약|99', '남의제약', null);
+  ('00000000-0000-0000-0000-000000000002', 'company', '남의제약|99', '남의제약', null),
+  ('00000000-0000-0000-0000-000000000003', 'company', '번호둘제약|-', '번호둘제약', null),
+  ('00000000-0000-0000-0000-000000000004', 'company', '번호하나제약|-', '번호하나제약', null),
+  ('00000000-0000-0000-0000-000000000005', 'company', '취하제약|41', '취하제약', null),
+  -- 허가 자료에 없는 회사(찾기 후보로 등록)
+  ('00000000-0000-0000-0000-000000000006', 'company', '다른제약|-', '다른제약', null);
 
 insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json) values
   ('mfds-recall-1', 'MFDS', 'recall-quality', '2026-12-20', '가상정 회수', '가상제약(주)', 'https://example.test/r1', '{"PRDUCT":"비밀 사유"}'),
@@ -67,7 +85,14 @@ insert into public.raw_signals (raw_signal_id, source, source_kind, published_da
   ('mfds-recall-6', 'MFDS', 'recall-quality', '2026-12-26', '다른환 회수', '다른제약(주)', 'https://example.test/r6', '{}'),
   ('mfds-recall-7', 'MFDS', 'recall-quality', '2026-12-26', '이름없는 회수', '', 'https://example.test/r7', '{}'),
   -- 가상제약이 받은 처분인데 원천 품목코드가 남의제약 허가 품목(223 이 check 로 둔다)
-  ('mfds-action-4', 'MFDS', 'admin-action', '2026-12-27', '가상제약 원료 업무정지', '가상제약(주)', 'https://example.test/a4', '{}');
+  ('mfds-action-4', 'MFDS', 'admin-action', '2026-12-27', '가상제약 원료 업무정지', '가상제약(주)', 'https://example.test/a4', '{}'),
+  ('mfds-recall-8', 'MFDS', 'recall-quality', '2026-12-26', '번호둘정 회수', '번호둘제약(주)', 'https://example.test/r8', '{}'),
+  ('mfds-recall-9', 'MFDS', 'recall-quality', '2026-12-26', '번호하나정 회수', '번호하나제약(주)', 'https://example.test/r9', '{}'),
+  ('mfds-action-5', 'MFDS', 'admin-action', '2026-12-26', '취하제약 업무정지', '취하제약(주)', 'https://example.test/a5', '{}'),
+  -- 허가 회사와 이름이 비슷한 다른 업체 키(찾기에서 두 줄)
+  ('mfds-recall-10', 'MFDS', 'recall-quality', '2026-12-25', '가상제약판매 회수', '가상제약판매(주)', 'https://example.test/r10', '{}'),
+  -- 가상제약에 이어졌으나 공개된 글이 아직 없음(held)
+  ('mfds-recall-11', 'MFDS', 'recall-quality', '2026-12-28', '가상정 회수 2', '가상제약(주)', 'https://example.test/r11', '{}');
 insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version) values
   ('mfds-recall-1', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('1', 64), 't'),
   ('mfds-recall-2', 'recall-quality', '남의제약(주)', '{items}', '{}', repeat('2', 64), 't'),
@@ -79,7 +104,12 @@ insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, sco
   ('mfds-recall-5', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('8', 64), 't'),
   ('mfds-recall-6', 'recall-quality', '다른제약(주)', '{items}', '{}', repeat('9', 64), 't'),
   ('mfds-recall-7', 'recall-quality', '', '{items}', '{}', repeat('0', 64), 't'),
-  ('mfds-action-4', 'admin-action', '가상제약(주)', '{narcotic}', '{}', repeat('1', 64), 't');
+  ('mfds-action-4', 'admin-action', '가상제약(주)', '{narcotic}', '{}', repeat('1', 64), 't'),
+  ('mfds-recall-8', 'recall-quality', '번호둘제약(주)', '{items}', '{}', repeat('2', 64), 't'),
+  ('mfds-recall-9', 'recall-quality', '번호하나제약(주)', '{items}', '{}', repeat('3', 64), 't'),
+  ('mfds-action-5', 'admin-action', '취하제약(주)', '{firm}', '{}', repeat('4', 64), 't'),
+  ('mfds-recall-10', 'recall-quality', '가상제약판매(주)', '{items}', '{}', repeat('5', 64), 't'),
+  ('mfds-recall-11', 'recall-quality', '가상제약(주)', '{items}', '{}', repeat('6', 64), 't');
 insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role, mention, firm_name) values
   ('mfds-recall-1', 1, '300000001', 'code', 'holder', '가상정', '가상제약(주)'),
   ('mfds-recall-2', 1, '300000009', 'code', 'holder', '남의정', '남의제약(주)'),
@@ -92,21 +122,31 @@ insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis,
   ('mfds-recall-6', 1, '300000051', 'code', 'holder', '다른환', '다른제약(주)'),
   ('mfds-recall-7', 1, null, 'none', 'holder', '가상환', ''),
   ('mfds-recall-7', 2, null, 'none', 'holder', '가상환', '(주)'),
-  ('mfds-action-4', 1, '300000009', 'check', 'holder', '남의원료', '가상제약(주)');
+  ('mfds-action-4', 1, '300000009', 'check', 'holder', '남의원료', '가상제약(주)'),
+  ('mfds-recall-8', 1, '300000061', 'code', 'holder', '번호둘정', '번호둘제약(주)'),
+  ('mfds-recall-9', 1, '300000071', 'code', 'holder', '번호하나정', '번호하나제약(주)'),
+  ('mfds-recall-10', 1, null, 'none', 'holder', '가상판매환', '가상제약판매(주)'),
+  ('mfds-recall-11', 1, '300000001', 'code', 'holder', '가상정', '가상제약(주)');
 insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status) values
   ('f-r1', 'mfds-recall-1', '원문 사유', '표시기재 오류로 회수', 'KO', 'ok', 'accepted'),
   ('f-r2', 'mfds-recall-2', '원문', '함량 부적합', 'KO', 'ok', 'accepted'),
   ('f-a1', 'mfds-action-1', '원문', '정제 제조업무정지 1개월', 'KO', 'ok', 'accepted'),
-  ('f-a2a', 'mfds-action-2', '원문', '첫째 사유', 'KO', 'ok', 'accepted'),
-  ('f-a2b', 'mfds-action-2', '원문', '둘째 사유', 'KO', 'ok', 'accepted'),
-  ('f-a2c', 'mfds-action-2', '원문', '거절한 글', 'KO', 'ok', 'rejected'),
+  ('f-a2a', 'mfds-action-2', '원문 1', '첫째 사유', 'KO', 'ok', 'accepted'),
+  ('f-a2b', 'mfds-action-2', '원문 2', '둘째 사유', 'KO', 'ok', 'accepted'),
+  ('f-a2c', 'mfds-action-2', '원문 3', '거절한 글', 'KO', 'ok', 'rejected'),
   ('f-a3', 'mfds-action-3', '원문', '제조업무 전체 정지 3개월', 'KO', 'ok', 'accepted'),
   ('f-r3', 'mfds-recall-3', '원문', '표시기재 오류로 회수', 'KO', 'superseded', 'accepted'),
   ('f-r4', 'mfds-recall-4', '원문', '이물 혼입', 'KO', 'ok', 'accepted'),
   ('f-r5', 'mfds-recall-5', '원문', '안정성 부적합', 'KO', 'ok', 'accepted'),
   ('f-r6', 'mfds-recall-6', '원문', '남의 회수', 'KO', 'ok', 'accepted'),
   ('f-r7', 'mfds-recall-7', '원문', '업체 없는 회수', 'KO', 'ok', 'accepted'),
-  ('f-a4', 'mfds-action-4', '원문', '원료 업무정지', 'KO', 'ok', 'accepted');
+  ('f-a4', 'mfds-action-4', '원문', '원료 업무정지', 'KO', 'ok', 'accepted'),
+  ('f-r8', 'mfds-recall-8', '원문', '번호둘 회수', 'KO', 'ok', 'accepted'),
+  ('f-r9', 'mfds-recall-9', '원문', '번호하나 회수', 'KO', 'ok', 'accepted'),
+  ('f-a5', 'mfds-action-5', '원문', '취하제약 업무정지', 'KO', 'ok', 'accepted'),
+  ('f-r10', 'mfds-recall-10', '원문', '판매 회수', 'KO', 'ok', 'accepted'),
+  -- recall-11: 번역 전(공개 조건 밖)
+  ('f-r11', 'mfds-recall-11', '원문', '', 'EN', 'ok', 'pending');
 
 -- 회원 1: 자기 회사 회수·처분만, 남의 회수는 없다
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
@@ -161,6 +201,9 @@ begin
     raise exception '재평가 kinds'; end if;
   if (select s->>'ok_at' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 회수·행정처분') is not null then
     raise exception '연결 기록 없이 ok_at 이 있다'; end if;
+  -- 공개된 글이 없어 싣지 않은 원문 수: recall-11 하나(겹친 글로 묶인 recall-3 은 공개된 쪽이 있어 세지 않는다)
+  if (select (s->>'held')::int from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 회수·행정처분') <> 1 then
+    raise exception 'held: %', r->'sources'; end if;
 end $$;
 
 -- 연결 기록이 생기면 그 시각을 보인다
@@ -178,6 +221,47 @@ begin
   select string_agg(i->>'id', ',' order by i->>'id') into ids
     from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' like 'mfds-raw:%';
   if ids is distinct from 'mfds-raw:mfds-action-4,mfds-raw:mfds-recall-2' then raise exception '회원 2: %', ids; end if;
+  if (select (s->>'held')::int from jsonb_array_elements(public.member_signal_list()->'sources') s
+       where s->>'name' = '식약처 회수·행정처분') <> 0 then raise exception '회원 2 held'; end if;
+end $$;
+
+-- 회원 3: '번호둘제약|-' — 그 키에 허가번호가 둘이라 제품을 잇지 않는다(이름만 같은 다른 회사 제품이 붙지 않게)
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000003';
+do $$ begin
+  if exists (select 1 from jsonb_array_elements(public.member_signal_list()->'items') i
+              where i->>'id' = 'mfds-raw:mfds-recall-8' and i->'match' ? 'seqs') then
+    raise exception '허가번호 둘인 키에 번호 없이 제품을 이었다'; end if;
+end $$;
+
+-- 회원 4: '번호하나제약|-' — 허가번호 하나뿐이면 그 제품을 잇는다
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000004';
+do $$
+declare x jsonb;
+begin
+  select i into x from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' = 'mfds-raw:mfds-recall-9';
+  if x is null or x->'match'->'seqs' <> '["300000071"]' then raise exception '번호 하나인 키: %', x; end if;
+end $$;
+
+-- 회원 5: 유효 품목이 없는 회사도 회사 전체 처분이 나온다
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000005';
+do $$
+declare x jsonb;
+begin
+  select i into x from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' = 'mfds-raw:mfds-action-5';
+  if x is null or x->'reach' <> '["firm"]' then raise exception '유효 품목 없는 회사: %', x; end if;
+end $$;
+
+-- 회원 6: 허가 자료에 없는 회사 — 허가 제품 0개여도 자기 회사 회수가 '허가 목록에서 찾지 못한 제품'으로 나온다
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000006';
+do $$
+declare r jsonb := public.member_signal_list(); ids text; x jsonb;
+begin
+  select string_agg(i->>'id', ',' order by i->>'id') into ids
+    from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%';
+  if ids is distinct from 'mfds-raw:mfds-recall-6' then raise exception '허가 없는 회사: %', ids; end if;
+  select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-6';
+  if x->'reach' <> '["unlisted_item"]' or x->'unlisted_items' <> '["다른환"]' or x->'match' <> '{}' then
+    raise exception '허가 없는 회사 회수: %', x; end if;
 end $$;
 
 -- 다른 회사 코드(check): 허가 회사 쪽은 확인 필요+원문 업체명, 처분 받은 회사 쪽은 허가 목록에서 찾지 못한 제품
@@ -208,9 +292,10 @@ begin
                 where i->>'id' in ('mfds-raw:mfds-recall-6', 'mfds-raw:mfds-recall-7')) then
       raise exception '남의·업체 없는 회수가 % 에 나왔다', k; end if;
   end loop;
-  -- 다른제약은 허가 제품이 없어 회사로 잡히지 않는다(허가 표에 없는 회사는 등록·미리 보기 대상이 아니다)
-  if exists (select 1 from jsonb_array_elements(public.member_signal_list('다른제약')->'items') i where i->>'id' like 'mfds-raw:%') then
-    raise exception '허가 제품 없는 회사에 회수가 나왔다'; end if;
+  -- 허가 제품이 없는 다른제약도 미리 보기에서 자기 회수만 나온다
+  if (select string_agg(i->>'id', ',') from jsonb_array_elements(public.member_signal_list('다른제약')->'items') i
+       where i->>'id' like 'mfds-raw:%') is distinct from 'mfds-raw:mfds-recall-6' then
+    raise exception '허가 제품 없는 회사 미리 보기'; end if;
   if exists (select 1 from jsonb_array_elements(public.member_signal_list('')->'items') i where i->>'id' like 'mfds-raw:%') then
     raise exception '빈 업체 키로 회수가 나왔다'; end if;
 end $$;
@@ -222,6 +307,37 @@ begin
   select string_agg(i->>'id', ',' order by i->>'id') into ids
     from jsonb_array_elements(public.member_signal_list('가상제약')->'items') i where i->>'id' like 'mfds-raw:%';
   if ids is distinct from 'mfds-raw:mfds-action-1,mfds-raw:mfds-action-2,mfds-raw:mfds-action-3,mfds-raw:mfds-action-4,mfds-raw:mfds-recall-1,mfds-raw:mfds-recall-4,mfds-raw:mfds-recall-5' then raise exception '미리 보기: %', ids; end if;
+end $$;
+
+-- 회사 찾기: 허가 회사 + 허가 자료에 없는 회수·처분 업체
+do $$
+declare r jsonb; x jsonb;
+begin
+  -- 같은 업체 키는 한 줄: 남의제약은 허가 회사 한 줄만(회수가 있어도 후보로 또 나오지 않는다)
+  r := public.member_firm_search('남의');
+  if jsonb_array_length(r->'items') <> 1 or (r->'items'->0->>'permits')::boolean is not true then
+    raise exception '허가 회사가 두 줄: %', r; end if;
+  -- 허가 없는 업체: permits false, 번호 없음 하나, 회수·처분 수
+  r := public.member_firm_search('다른');
+  x := r->'items'->0;
+  if jsonb_array_length(r->'items') <> 1 or (x->>'permits')::boolean or x->>'entp_key' <> '다른제약'
+     or (x->>'recalls')::int <> 1 or (x->>'actions')::int <> 0 or x->'numbers' <> '[{"total": 0, "active": 0, "entp_no": null, "entp_name": "다른제약(주)"}]'
+     or x->>'last_published' <> '2026-12-26' then
+    raise exception '후보 줄: %', x; end if;
+  -- 이름이 비슷한 다른 업체 키는 따로 한 줄(허가 회사 먼저)
+  r := public.member_firm_search('가상');
+  if (select string_agg((i->>'entp_key') || ':' || (i->>'permits'), ',' order by n)
+        from jsonb_array_elements(r->'items') with ordinality as t(i, n)) <> '가상제약:true,가상제약판매:false' then
+    raise exception '비슷한 이름: %', r; end if;
+  -- 공개된 글이 없는 원문만 있는 업체·업체명이 빈 줄은 후보가 아니다. 숫자(허가번호)는 222 만.
+  if jsonb_array_length(public.member_firm_search('99')->'items') <> 1 then raise exception '허가번호 찾기'; end if;
+  if jsonb_array_length(public.member_firm_search('없는회사')->'items') <> 0 then raise exception '없는 회사'; end if;
+  if jsonb_array_length(public.member_firm_search('가')->'items') <> 0 then raise exception '한 글자 찾기'; end if;
+  if (public.member_firm_search('남의')->>'more')::boolean then raise exception 'more'; end if;
+end $$;
+do $$ begin
+  if not has_function_privilege('authenticated', 'public.member_firm_search(text, integer)', 'execute') then raise exception '찾기 회원 불가'; end if;
+  if has_function_privilege('anon', 'public.member_firm_search(text, integer)', 'execute') then raise exception '찾기가 방문자에게 열렸다'; end if;
 end $$;
 
 -- 권한은 224 그대로: 안쪽 함수는 아무 역할에도 열지 않는다
@@ -244,6 +360,60 @@ begin
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%') then raise exception '되돌린 뒤 회수가 남았다'; end if;
   if exists (select 1 from jsonb_array_elements(r->'sources') s where s ? 'kinds') then raise exception '되돌린 뒤 kinds 가 남았다'; end if;
   if to_regprocedure('public.mfds_member_signal_own_ready()') is not null then raise exception '되돌린 뒤 표지가 남았다'; end if;
+  if to_regprocedure('public.member_firm_search(text, integer)') is not null then raise exception '되돌린 뒤 찾기가 남았다'; end if;
 end $$;
 \ir ../../web/migrations/227_member_signal_own_recalls.sql
+
+-- 운영 크기로 잰 응답 시간: 허가 42,664품목(회사 3,000곳), 회수·처분 1,326건(허가 없는 업체 110곳 몫 포함), 지적 2만 줄.
+-- 운영 findings 처럼 (raw_signal_id, md5(finding_text)) 색인. 잰 값은 notice 로 남기고, 함수 상한(5초)의 절반을 넘으면 실패.
+reset request.jwt.claim.sub;
+create unique index on public.findings (raw_signal_id, md5(finding_text));
+insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, main_ingr_raw, content_sha)
+select (400000000 + g)::text, '크기정' || g,
+       case when g % 3000 >= 2700 then '크기바이오' else '크기제약' end || (g % 3000) || '(주)',
+       case when g % 3000 >= 2700 then '크기바이오' else '크기제약' end || (g % 3000),
+       (5000 + g % 3000)::text, case when g % 5 = 0 then '취하' else '정상' end, '[M000001]크기성분' || (g % 400), repeat('a', 64)
+  from generate_series(1, 42664) g;
+insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json)
+select 'size-' || g, 'MFDS', case when g % 5 = 0 then 'admin-action' else 'recall-quality' end, '2026-11-01', '크기 회수',
+       case when g % 12 = 0 then '크기없음' || (g % 110) || '(주)' else '크기제약' || (g % 3000) || '(주)' end, 'https://example.test/s', '{}'
+  from generate_series(1, 1326) g;
+insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version)
+select r.raw_signal_id, r.source_kind, r.firm_name, case when r.source_kind = 'admin-action' then '{firm}' else '{items}' end::text[],
+       '{}', repeat('9', 64), 't'
+  from public.raw_signals r where r.raw_signal_id like 'size-%';
+insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role, mention, firm_name)
+select r.raw_signal_id, 1, (400000000 + (substr(r.raw_signal_id, 6)::int * 7) % 42664 + 1)::text, 'code', 'holder', '크기정', r.firm_name
+  from public.raw_signals r where r.raw_signal_id like 'size-%' and r.source_kind = 'recall-quality';
+insert into public.findings (finding_id, raw_signal_id, finding_text, finding_text_ko, finding_language, scope_status, review_status)
+select 'size-f' || g, case when g <= 1326 then 'size-' || g else 'other-' || g end, '원문' || g, '크기 지적', 'KO', 'ok', 'accepted'
+  from generate_series(1, 20000) g;
+analyze public.mfds_permit_item; analyze public.raw_signals; analyze public.findings;
+analyze public.mfds_signal_scope; analyze public.mfds_signal_product;
+insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
+insert into public.member_item (user_id, kind, item_key, label, mark)
+select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null
+  from generate_series(1, 5) g;
+-- 화면에서 치는 동안 부르는 함수: 두 글자·흔한 말·회사 이름 전체·없는 이름·후보(허가 없는 업체)를 222 단독과 227 찾기로 각각 잰다.
+-- 계획을 한 번 만든 뒤의 값도 보려고 두 번씩 부르고 큰 쪽을 남긴다.
+do $$
+declare q text; t0 timestamptz; a numeric; b numeric; worst numeric := 0; n int; line text := '';
+begin
+  foreach q in array array['크기', '제약', '바이오', '크기제약1234', '크기없음1', '찾을수없는이름'] loop
+    a := 0; b := 0;
+    for i in 1..2 loop
+      t0 := clock_timestamp(); perform public.mfds_permit_firm_search(q, 20);
+      a := greatest(a, extract(epoch from clock_timestamp() - t0) * 1000);
+      t0 := clock_timestamp(); n := jsonb_array_length(public.member_firm_search(q, 20)->'items');
+      b := greatest(b, extract(epoch from clock_timestamp() - t0) * 1000);
+    end loop;
+    line := line || format(' %s[%s줄] 222=%s 227=%s;', q, n, round(a), round(b));
+    worst := greatest(worst, a, b);
+  end loop;
+  t0 := clock_timestamp();
+  perform public.member_signal_list_for('00000000-0000-0000-0000-0000000000f1'::uuid, null);
+  a := extract(epoch from clock_timestamp() - t0) * 1000;
+  raise notice 'size timing ms:% signal_list(5 firms)=%', line, round(a);
+  if greatest(worst, a) > 2500 then raise exception '응답 시간이 함수 상한의 절반을 넘었다'; end if;
+end $$;
 select 'ok';

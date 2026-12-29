@@ -119,6 +119,8 @@ AUTHENTICATED_RPCS = {
     # 224 member signal list (reads the caller's own registered companies via auth.uid()) and the product-name key.
     "public.member_signal_list(text)",
     "public.mfds_name_key(text)",
+    # 227 member firm search: 222 firm search plus firms named in MFDS recalls/actions with no permit. Public source, read only.
+    "public.member_firm_search(text, integer)",
     # Member alert mail status: the caller's own rows only (auth.uid()), read only. Definer to join signal titles.
     "public.member_alert_status()",
 }

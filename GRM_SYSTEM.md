@@ -913,6 +913,7 @@ grm-api-intake/
 │  ├─ fixtures/mfds_attendees/      # 실사자 표 익명화 텍스트(정답 2건·복수 표 3건)
 │  ├─ js/mfds_inspector_ui.js       # 네트워크 없는 UI 계약 검증
 │  ├─ test_clause_term_fragments_1226.py # 조항 '핵심 용어': 이름의 괄호에서 떨어진 토막(iii·analytical·qualification …)이 다른 뜻에 붙지 않는다(clause_text_page.FRAGMENT_RULES)
+│  ├─ fixtures/ko_demand_lost_63_1229.json · test_ko_same_as_source_1229.py # 식약처 요구가 단정으로 바뀐 국문 63건(계속 보류) · 한국어 원문 그대로 둔 항목만 건너뛰기
 │  ├─ fixtures/mfds_dosage_group_values_1224.json · test_firm_dosage_group_1224.py # 식약처 적합판정 제형 칸 운영 값 251가지(값·행 수만) + firm.js 제형 묶음 규칙 node 시험(등급·제제류·제형·세부 제형 손실 0, 표시 줄에 없는 글자가 있으면 '제형 원문')
 │  ├─ fixtures/member_deadline_cases.json · test_mfds_reeval.py # 재평가 기한표(deadlines(signal, today), 회원 답 없음) 공용 시험 자료 — 화면 JS·메일이 같은 답(갈래별 단계·날짜 사실 passed·알림 기준 next_due)을 내는지 견준다
 │  ├─ test_member_alert_service.py · sql/member_alert.sql # 알림 메일: 언제·한 번만·한도·멈춘 발송·공개 기록 + 표 권한(격리 PostgreSQL)

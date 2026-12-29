@@ -544,6 +544,15 @@ def _held_remark(item: dict[str, Any]) -> dict[str, Any] | None:
     return {"finding_id": str(item.get("finding_id") or ""), "reason": ko_wording_guard.REMARK_ABOUT_DOCUMENT}
 
 
+def _is_ko_same_as_source(item: dict[str, Any]) -> bool:
+    """[2026-12-29] 한국어 원문을 글자까지 그대로 국문에 둔 항목인가 — 식약처 글은 원문이 이미 우리말이라 이렇게 될 수 있다.
+
+    이 항목은 쓰지 않고 건너뛰며(건너뛴 수와 번호는 결과의 skipped_ko_same_as_source·ko_same_as_source_ids) 나머지는 그대로 적용한다. 원문이 영문이면 옮기지 않은 것이므로
+    전처럼 오류로 묶음을 막는다."""
+    source = str(item.get("finding_text") or "")
+    return ko_wording_guard.is_korean_source(source) and str(item.get("finding_text_ko") or "") == source
+
+
 def _held_item(item: dict[str, Any]) -> dict[str, Any] | None:
     return _held_short_ko(item) or _held_broken_ending(item) or _held_demand_lost(item) or _held_remark(item)
 
@@ -656,7 +665,7 @@ def _validate_item(item: dict[str, Any], db_rows: dict[str, dict[str, Any]]) -> 
         )
     if finding_text_ko.strip() and not _HANGUL_RE.search(finding_text_ko):
         errors.append(f"{finding_id}: finding_text_ko contains no Hangul characters")
-    if finding_text_ko and finding_text_ko == finding_text:
+    if finding_text_ko and finding_text_ko == finding_text and not _is_ko_same_as_source(item):
         errors.append(
             f"{finding_id}: finding_text_ko is identical to finding_text (not translated)"
         )
@@ -866,7 +875,11 @@ def apply_translations(
     to_update: list[dict[str, Any]] = []
     held: list[dict[str, Any]] = []
     skipped = 0
+    same_as_source: list[str] = []
     for item in valid_items:
+        if _is_ko_same_as_source(item):
+            same_as_source.append(str(item["finding_id"]))
+            continue
         hold = _held_item(item)
         if hold is not None:
             held.append(hold)
@@ -897,6 +910,8 @@ def apply_translations(
             "updated": len(to_update),
             "skipped_already_translated": skipped,
             "held": held,
+            "skipped_ko_same_as_source": len(same_as_source),
+            "ko_same_as_source_ids": same_as_source,
             "errors": [],
             "sql_output_path": sql_output_path,
             "outbox_output_path": outbox_output_path,
@@ -912,6 +927,8 @@ def apply_translations(
         "updated": updated,
         "skipped_already_translated": skipped,
         "held": held,
+        "skipped_ko_same_as_source": len(same_as_source),
+        "ko_same_as_source_ids": same_as_source,
         "errors": [],
         "sql_output_path": sql_output_path,
         "outbox_output_path": outbox_output_path,
@@ -1069,7 +1086,11 @@ def apply_translations_supabase(
     to_update: list[dict[str, Any]] = []
     held: list[dict[str, Any]] = []
     skipped = 0
+    same_as_source: list[str] = []
     for item in valid_items:
+        if _is_ko_same_as_source(item):
+            same_as_source.append(str(item["finding_id"]))
+            continue
         hold = _held_item(item)
         if hold is not None:
             held.append(hold)
@@ -1099,6 +1120,8 @@ def apply_translations_supabase(
         "updated": len(to_update),
         "skipped_already_translated": skipped,
         "held": held,
+        "skipped_ko_same_as_source": len(same_as_source),
+        "ko_same_as_source_ids": same_as_source,
         "errors": [],
         "sql_output_path": sql_output_path,
         "outbox_output_path": outbox_output_path,

@@ -457,10 +457,31 @@ insert into public.findings (finding_id, raw_signal_id, finding_text, finding_te
 select 'size-if' || g, 'size-i' || (g % 1000 + 1), '실사원문' || g, '크기 실사 지적', 'KO', 'ok', 'accepted',
        'MFDS', 'gmp-inspection', '크기제약' || ((g % 1000 + 1) % 3000) || '(주)', '2026-09-01'
   from generate_series(1, 4500) g;
--- 운영 첫 받기 뒤와 같게 vacuum analyze(순서표 3·5번). analyze 만 하면 새로 넣은 줄을 처음 읽는 질의가 줄마다 표시를 고쳐 쓰느라
--- 첫 호출만 수 초가 걸린다(12-29 시험: 첫 호출 454ms·3,255ms, 그 뒤 50ms 안팎).
+-- 첫 호출이 느린 까닭 재기(12-29 시험 첫 호출 454ms·3,255ms, 그 뒤 50ms 안팎).
+-- ① analyze 만 한 상태에서 첫 호출 ② 허가 줄을 지우고 같은 줄을 새로 넣은 뒤 vacuum analyze 하고 첫 호출 — 둘 다 explain (analyze, buffers).
+-- dirtied·written 이 ① 에서만 크면, 새 줄을 처음 읽는 질의가 줄마다 표시(힌트 비트)를 고쳐 쓰는 몫이다. 기준 판정은 ② 뒤 값으로 한다.
+create function pg_temp.probe(q text) returns text language plpgsql as $f$
+declare j json; t json;
+begin
+  execute 'explain (analyze, buffers, format json) ' || q into j;
+  t := j -> 0 -> 'Plan';
+  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
+end $f$;
+analyze public.mfds_permit_item; analyze public.raw_signals; analyze public.findings;
+analyze public.mfds_signal_scope; analyze public.mfds_signal_product;
+select 'first call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1;
+select 'second call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1b;
+-- 같은 허가 줄을 새로 넣는다(운영 첫 받기와 같은 '막 넣은' 상태)
+create temp table size_permit as select * from public.mfds_permit_item where item_seq like '4%';
+delete from public.mfds_permit_item where item_seq like '4%';
+insert into public.mfds_permit_item select * from size_permit;
+-- 운영 첫 받기 뒤와 같게 vacuum analyze(순서표 3·5번)
 vacuum analyze public.mfds_permit_item; vacuum analyze public.raw_signals; vacuum analyze public.findings;
 vacuum analyze public.mfds_signal_scope; vacuum analyze public.mfds_signal_product;
+select 'first call, after vacuum: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_2;
+-- 227 찾기(222 + 후보: 회수·처분·실사 원문이 든 표를 읽는다) — 222 와의 차이가 후보·실사 몫
+select 'after vacuum: 227 firm search ' || pg_temp.probe($q$select public.member_firm_search('크기', 20)$q$) as probe_3;
 insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.member_item (user_id, kind, item_key, label, mark)
 select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null

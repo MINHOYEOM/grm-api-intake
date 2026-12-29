@@ -484,9 +484,10 @@ insert into public.findings (finding_id, raw_signal_id, finding_text, finding_te
 select 'size-if' || g, 'size-i' || (g % 1000 + 1), '실사원문' || g, '크기 실사 지적', 'KO', 'ok', 'accepted',
        'MFDS', 'gmp-inspection', '크기제약' || ((g % 1000 + 1) % 3000) || '(주)', '2026-09-01'
   from generate_series(1, 4500) g;
--- 첫 호출이 느린 까닭 재기(12-29 시험 첫 호출 454ms·3,255ms, 그 뒤 50ms 안팎).
--- ① analyze 만 한 상태에서 첫 호출 ② 허가 줄을 지우고 같은 줄을 새로 넣은 뒤 vacuum analyze 하고 첫 호출 — 둘 다 explain (analyze, buffers).
--- dirtied·written 이 ① 에서만 크면, 새 줄을 처음 읽는 질의가 줄마다 표시(힌트 비트)를 고쳐 쓰는 몫이다. 기준 판정은 ② 뒤 값으로 한다.
+-- 첫 호출이 느린 까닭 재기(12-29 시험 첫 호출 454ms·3,255ms·564ms, 그 뒤 80ms 안팎). explain (analyze, buffers) 로 남긴다.
+-- 12-29 결과: analyze 만 한 첫 호출도 dirtied 0·written 0 이고 읽은 쪽 수가 두 번째와 같았다 — 새 줄 표시(힌트 비트) 몫이 아니다.
+-- 그래서 같은 접속의 두 번째 호출과, 새 접속(\connect)의 첫 호출을 견준다. 새 접속 첫 호출이 다시 느리면 접속마다 함수 계획을
+-- 처음 세우는 몫이다(운영은 PostgREST 접속을 돌려 써서 접속당 한 번). 기준 판정은 아래 크기 시험(두 번 불러 큰 쪽)으로 한다.
 create function pg_temp.probe(q text) returns text language plpgsql as $f$
 declare j json; t json;
 begin
@@ -509,6 +510,18 @@ vacuum analyze public.mfds_signal_scope; vacuum analyze public.mfds_signal_produ
 select 'first call, after vacuum: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_2;
 -- 227 찾기(222 + 후보: 회수·처분·실사 원문이 든 표를 읽는다) — 222 와의 차이가 후보·실사 몫
 select 'after vacuum: 227 firm search ' || pg_temp.probe($q$select public.member_firm_search('크기', 20)$q$) as probe_3;
+\connect
+create function pg_temp.probe(q text) returns text language plpgsql as $f$
+declare j json; t json;
+begin
+  execute 'explain (analyze, buffers, format json) ' || q into j;
+  t := j -> 0 -> 'Plan';
+  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
+end $f$;
+select 'new connection, first call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4;
+select 'new connection, second call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4b;
+select 'new connection, first call: 227 firm search ' || pg_temp.probe($q$select public.member_firm_search('바이오', 20)$q$) as probe_5;
 insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.member_item (user_id, kind, item_key, label, mark)
 select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null

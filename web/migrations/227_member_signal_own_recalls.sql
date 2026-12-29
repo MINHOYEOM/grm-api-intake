@@ -19,8 +19,8 @@
 --     0건이 '확인했고 없음'(ok_at 있음·held 0)인지 '이어졌으나 아직 못 보임'(held > 0)인지 가른다.
 --   - member_firm_search: 222 회사 찾기 + 회수·처분을 받았으나 허가 자료에 없는 업체(permits false). 같은 업체 키는 한 줄.
 --   - 식약처 GMP 실사(kind_code 'inspection'): 공개 지적(findings)의 제조소명 업체 키가 등록 회사 키와 같을 때만. 한 실사 문서 한 줄,
---     inspected_on(실사일)·site(제조소 원문)·observations(그 문서 지적이 모두 공개일 때만 수, 아니면 null)·원문 주소·doc_id(문서 화면
---     findings/doc/<doc_id>/ 의 id). 지적 글은 싣지 않는다 — DB 에는 원문 차례가 없어(문서 화면은 원문 차례로 놓는다) 두 화면이 어긋나고,
+--     inspected_on(실사일)·site(제조소 원문)·observations(그 문서 지적이 모두 공개일 때만 수, 아니면 null)·원문 주소·document_id(findings.document_id 그대로 —
+--     화면이 공개된 문서 화면 명단에서 찾아 잇는다). 지적 글은 싣지 않는다 — DB 에는 원문 차례가 없어(문서 화면은 원문 차례로 놓는다) 두 화면이 어긋나고,
 --     지적이 10건 넘는 실사도 있다. summary 는 ''.
 --     ok_at 은 sync_state job='gmp_inspection'(앞선 수집이 식약처 GMP 실사 원천을 오류 없이 읽은 시각, link_mfds_signal_products.py 가 적는다).
 --     held 는 지적 줄은 있으나 공개 글이 아직 없는 실사. 지적 줄이 하나도 없는 실사(운영 12-29 국문 제조소 66건)는 세지 않는다 —
@@ -121,7 +121,7 @@ as $$
            max(f.inspection_date) filter (where f.inspection_date ~ '^\d{4}-\d{2}-\d{2}$') as inspected_on,
            count(*) as n_all,
            count(*) filter (where f.finding_text_ko <> '' or f.finding_language = 'KO') as n_pub,
-           min(f.document_id) filter (where f.document_id ~ '^[A-Za-z0-9._-]{1,120}$') as doc_id
+           min(nullif(f.document_id, '')) as document_id
       from public.findings f
      where f.source = 'MFDS' and f.document_type = 'gmp-inspection'
        and f.scope_status = 'ok' and f.review_status <> 'rejected'
@@ -130,7 +130,7 @@ as $$
      group by f.raw_signal_id
   ), insp_all as (
     select r.raw_signal_id, r.title, r.published_date, r.official_url, r.ingested_at,
-           i.site, i.inspected_on, i.n_all, i.n_pub, i.doc_id
+           i.site, i.inspected_on, i.n_all, i.n_pub, i.document_id
       from own_insp i
       join public.raw_signals r on r.raw_signal_id = i.raw_signal_id
      where r.source = 'MFDS' and r.source_kind = 'gmp-inspection'
@@ -183,8 +183,9 @@ as $$
                                     where st.job = 'signal_link'),
                          'held', (select count(*) from own_all a where not a.pub and not a.dup)),
       -- 앞선 수집이 식약처 GMP 실사 원천을 오류 없이 읽은 시각(link_mfds_signal_products.py 가 적는다). 기록이 없으면 null.
+      -- 갈래는 회수·처분(own)과 따로 — 화면이 확인 시각·held 를 갈래마다 따로 적는다
       jsonb_build_object('name', '식약처 GMP 실사', 'name_en', 'MFDS GMP inspections',
-                         'kinds', '["own"]'::jsonb,
+                         'kinds', '["inspection"]'::jsonb,
                          'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
                                     where st.job = 'gmp_inspection'),
                          'held', (select count(*) from insp_all a where a.n_pub = 0))),
@@ -243,7 +244,7 @@ as $$
                'summary', '', 'summary_en', null, 'published', a.published_date,
                'url', case when a.official_url ~ '^https://' then a.official_url end, 'ref', false,
                'added_at', a.ingested_at, 'match', '{}'::jsonb,
-               'inspected_on', a.inspected_on, 'site', a.site, 'doc_id', a.doc_id,
+               'inspected_on', a.inspected_on, 'site', a.site, 'document_id', a.document_id,
                -- 원문 전체 지적 수로 읽히므로, 한 줄이라도 공개 전이면 null
                'observations', case when a.n_pub = a.n_all then a.n_all end)
         from insp_all a

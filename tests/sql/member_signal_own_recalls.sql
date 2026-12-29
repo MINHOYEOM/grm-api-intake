@@ -200,6 +200,8 @@ begin
     raise exception 'kinds: %', r->'sources'; end if;
   if (select s->'kinds' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 재평가 공고') <> '["term"]' then
     raise exception '재평가 kinds'; end if;
+  if (select s->'kinds' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 GMP 실사') <> '["inspection"]' then
+    raise exception '실사 kinds'; end if;
   if (select s->>'ok_at' from jsonb_array_elements(r->'sources') s where s->>'name' = '식약처 회수·행정처분') is not null then
     raise exception '연결 기록 없이 ok_at 이 있다'; end if;
   -- 공개된 글이 없어 싣지 않은 원문 수: recall-11 하나(겹친 글로 묶인 recall-3 은 공개된 쪽이 있어 세지 않는다)
@@ -330,9 +332,9 @@ insert into public.findings (finding_id, raw_signal_id, finding_text, finding_te
   -- 공개 글이 아직 없음: held
   ('f-i4', 'mfds-insp-4', '실사 원문', '', 'EN', 'ok', 'pending', 'MFDS', 'gmp-inspection', '번호하나제약(주)', '2026-12-04'),
   ('f-i5', 'mfds-insp-5', 'Overseas finding', '해외 지적', 'KO', 'ok', 'accepted', 'MFDS', 'gmp-inspection', 'Bunhohana Pharm Co., Ltd.', '2026-12-05');
--- 문서 화면 id: insp-3 은 URL 로 쓸 수 없는 값이라 doc_id null
+-- 문서 id: findings.document_id 그대로(insp-3 은 비어 있어 null)
 update public.findings set document_id = 'gmpinspect-' || substr(raw_signal_id, 11) where raw_signal_id like 'mfds-insp-%';
-update public.findings set document_id = '안전하지 않은 id/3' where raw_signal_id = 'mfds-insp-3';
+update public.findings set document_id = '' where raw_signal_id = 'mfds-insp-3';
 -- 지적 줄이 하나도 없는 실사(지적 없음인지 추출 전인지 모른다)는 나오지도, held 로 세지도 않는다
 insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json) values
   ('mfds-insp-6', 'MFDS', 'gmp-inspection', '2026-12-25', '번호하나제약 실사 4', '번호하나제약(주)', 'https://example.test/i6', '{}');
@@ -347,7 +349,7 @@ begin
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-insp-1';
   if x->>'kind' <> '실사' or x->>'inspected_on' <> '2026-12-01' or x->>'site' <> '번호하나제약(주)'
      or (x->>'observations')::int <> 2 or x->>'url' <> 'https://example.test/i1' or x->'match' <> '{}'
-     or x->>'summary' <> '' or x->>'doc_id' <> 'gmpinspect-1'
+     or x->>'summary' <> '' or x->>'document_id' <> 'gmpinspect-1'
      or x->>'published' <> '2026-12-20' or coalesce(x->>'added_at', '') = '' then
     raise exception '실사 한 줄: %', x; end if;
   -- 지적 글은 싣지 않는다(원문 차례가 DB 에 없다) — 공개 국문 지적도, 원문도, 거절 글도
@@ -355,7 +357,7 @@ begin
   select i into x from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-insp-3';
   if x ? 'observations' and x->>'observations' is not null then raise exception '일부만 공개인데 지적 수: %', x; end if;
   if x->>'url' is not null then raise exception 'https 가 아닌 실사 주소'; end if;
-  if x->>'doc_id' is not null then raise exception 'URL 로 쓸 수 없는 문서 id: %', x; end if;
+  if x->>'document_id' is not null then raise exception '빈 문서 id: %', x; end if;
   -- held 1 = insp-4(지적 줄은 있으나 공개 글 없음). insp-6(지적 줄 없음)은 세지 않는다.
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-insp-6') then
     raise exception '지적 줄 없는 실사가 나왔다'; end if;

@@ -12257,10 +12257,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
         ★[B2 2026-08-27] 종전에는 `"{업체} 지적사항"` 이 제목에 그대로 들어있는지로 쟀다.
         그건 **그때의 배치**(업체 바로 뒤가 문서종류 자리)에 묶인 표현이라, 날짜를
         "지적사항" 앞으로 옮기자 지키던 뜻은 멀쩡한데 검사만 깨졌다. 그래서 뜻을 직접
-        잰다 — **업체명과 "지적사항" 사이에 날짜 말고는 아무것도 없다.** 이 형태는 옛
-        배치에서도 참이라(그때는 사이가 빈 문자열) 배치를 또 바꿔도 살아남고, 문서종류를
-        슬쩍 끼워 넣는 변경은 그대로 잡는다.
+        잰다 — 업체명과 "지적사항" 사이에 무엇이 있는지.
+
+        [2026-12-29] 문서 id 접두가 종류를 말해 주므로(gmpinspect-·admin-) 이제 그 종류를 적는다.
+        사이에는 **그 접두에 맞는 종류와 날짜만** 있어야 한다 — 다른 말이나 틀린 종류는 그대로 잡는다.
         """
+        kinds = {"gmpinspect": "식약처 GMP 실사", "admin": "식약처 행정처분", "recall": "식약처 회수"}
         checked = 0
         for doc in self.data["documents"]:
             if (doc.get("source") or "").upper() != (doc.get("agency") or "").upper():
@@ -12274,10 +12276,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
             firm = render.title_firm_name(doc["firm_name"])
             self.assertIn(firm, title, doc["slug"])
             between = title.split(firm, 1)[1].split(" 지적사항", 1)[0].strip()
+            kind = kinds[doc["document_id"].split("-", 1)[0]]
             self.assertRegex(
-                between, r"^(\(\d{4}-\d{2}-\d{2}\))?$",
-                f'업체명과 "지적사항" 사이에 문서종류가 끼어들었다: '
-                f'{doc["slug"]} — {between!r}')
+                between, rf"^{kind} \(\d{{4}}-\d{{2}}-\d{{2}}\)$",
+                f'제목의 문서종류가 문서 id 와 다르다: {doc["slug"]} — {between!r}')
+            h1 = re.search(r'<h1 class="fd-h1">(.*?)</h1>', html, re.S).group(1)
+            self.assertTrue(h1.endswith(f"&mdash; {kind} 지적사항"), h1)
         self.assertGreater(checked, 0, "기관 코드가 source 인 문서가 없다(배선 확인)")
 
     def test_real_document_types_are_kept(self):

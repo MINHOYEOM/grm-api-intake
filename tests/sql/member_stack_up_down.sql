@@ -72,6 +72,7 @@ insert into auth.users values ('00000000-0000-0000-0000-0000000000a1', now());
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
 select t.must(jsonb_typeof(public.member_signal_list()) = 'object', 'up 1: member list answers');
+select t.must(jsonb_typeof(public.member_firm_search('가상')) = 'object', 'up 1: firm search answers');
 select t.must((public.member_alert_set(true)) ->> 'enabled' = 'true', 'up 1: alert on');
 select t.must(public.member_data_clear() >= 0, 'up 1: clear');
 reset role;

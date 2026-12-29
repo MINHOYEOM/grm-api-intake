@@ -35,6 +35,7 @@ WARNING_LETTER = "FDA Warning Letter"
 MAX_ORDINAL = 200
 STRAY_GAP = 3
 WL_MAX_SKIP = 4                   # 경고서한 545건에서 번호가 이보다 크게 뛴 곳은 문장 끝 숫자 한 곳뿐이었다
+_ITEM_NO_RE = re.compile(r"(?<![\w.(])(\d{1,2})[.)]\s+(?=[\"“'‘(]?[A-Z])")
 _PRINTED_NO_RE = re.compile(r"(?:^|[^0-9.])(\d{1,2})[.)]\s?$")
 
 Order = dict[str, dict[str, list[Any]]]
@@ -70,6 +71,16 @@ def drop_stray_numbers(rows: dict[str, list[Any]]) -> dict[str, list[Any]]:
         else:
             before = n
     return out
+
+
+def number_after_lead(rows: dict[str, list[Any]], text_of: dict[str, str]) -> dict[str, list[Any]]:
+    """경고서한의 첫 항목은 머리 문장에 붙어 있기도 하다("… More specifically, 1. The compounded …"). 글 안의 항목
+    번호가 1 하나뿐이고 바로 다음 지적이 2 일 때만 1 로 적는다."""
+    items = list(rows.items())
+    for (fid, row), (_, after) in zip(items, items[1:]):
+        if row[0] and row[1] is None and after[1] == 2 and _ITEM_NO_RE.findall(text_of.get(fid, "")) == ["1"]:
+            row[1] = 1
+    return rows
 
 
 def missing(doc: dict[str, Any], orders: Order) -> bool:
@@ -113,13 +124,13 @@ def rows_from_raw(doc: dict[str, Any], signal: dict[str, Any]) -> dict[str, list
                 rows[fid] = [place, None]
                 continue
             rows[fid], last = [place, no], no
-    else:
-        import findings_extractors as fx                      # 화면 빌드는 추출기를 부르지 않는다
-        text_of = {f["finding_id"]: _text(f) for f in doc["findings"]}
-        ids = [f["finding_id"] for f in fx.findings_from_raw_signal(signal)]
-        for place, fid in enumerate((i for i in ids if i in rows), start=1):
-            no = solve(fid, signal["raw_signal_id"], text_of[fid]) if doc["source"] in NUMBERED_SOURCES else None
-            rows[fid] = [place, no]
+        return number_after_lead(drop_stray_numbers(rows), {f["finding_id"]: _text(f) for f in doc["findings"]})
+    import findings_extractors as fx                          # 화면 빌드는 추출기를 부르지 않는다
+    text_of = {f["finding_id"]: _text(f) for f in doc["findings"]}
+    ids = [f["finding_id"] for f in fx.findings_from_raw_signal(signal)]
+    for place, fid in enumerate((i for i in ids if i in rows), start=1):
+        no = solve(fid, signal["raw_signal_id"], text_of[fid]) if doc["source"] in NUMBERED_SOURCES else None
+        rows[fid] = [place, no]
     return drop_stray_numbers(rows)
 
 

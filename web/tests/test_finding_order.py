@@ -113,6 +113,19 @@ class FindingOrderTest(unittest.TestCase):
         self.assertEqual(gone["W"]["finding-a"], [None, None])
         self.assertFalse(fo.missing(doc, gone))
 
+    def test_number_one_inside_the_lead_sentence(self):
+        def first(text, after=2):
+            rows = {"a": [1, None], "b": [2, after], "c": [3, 3]}
+            return fo.number_after_lead(rows, {"a": text})["a"][1]
+        self.assertEqual(first("Your website is misleading. More specifically, 1. The product label is false."), 1)
+        self.assertEqual(first("These include the following: 1) Failure to test a specimen."), 1)
+        self.assertIsNone(first("Specifically, 1. The label is false.", after=3))           # 2 로 이어지지 않는다
+        self.assertIsNone(first("Specifically, 1. The label is false. 2. The site is false."))   # 번호가 둘
+        self.assertIsNone(first("The study started on July 18. Consequently, it failed."))
+        self.assertIsNone(first("You failed to submit an IND under section 505(i)(1) of the Act."))
+        one = fo.load()["4ab0607cc164"]
+        self.assertEqual([n for _, n in one.values()], [1, 2, 3, 4])
+
     def test_483_with_two_forms_follows_the_original_list(self):
         obs = [(1, "Written procedures are not followed for cleaning."), (2, "Laboratory records are not complete."),
                (1, "Equipment is not maintained at suitable intervals."), (2, "Employees are not trained in their duties.")]

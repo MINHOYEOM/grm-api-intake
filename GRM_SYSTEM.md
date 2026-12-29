@@ -808,6 +808,7 @@ grm-api-intake/
 │  ├─ tests/                        # 웹 시험·픽스처·렌더링 골든 파일
 │  ├─ partials/mfds_inspector.html · assets/mfds-doc-inspectors.js # MFDS 보기·동적 코호트 링크
 │  ├─ assets/doc-detail.js # 483 문서 페이지 "구체 내용" — findings.detail_text(_ko)를 지적 id 로 읽어 접어 붙이고, 원문 일부 대상엔 고지·원문 PDF 링크
+│  ├─ data_fixes/firm_name_fei_1228/ # 업체 이름·시설번호 고침 적용문·되돌리기문(승인 뒤 사람이 실행 · 격리 DB 시험 tests/sql/firm_name_fei_1228.sql)
 │  ├─ migrations/094_mfds_inspector_profiles.sql # MFDS 조회 RPC·FDA 응답 불변 가드
 │  ├─ migrations/095_extraction_gap_out_of_scope.sql # 추출 격차 감시에서 회수가 범위 밖으로 확정한 문서 제외
 │  ├─ migrations/096_extraction_gap_revoke_anon.sql # 추출 격차 RPC 실행 권한을 service_role 전용으로(anon·authenticated 회수)

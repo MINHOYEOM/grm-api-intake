@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T05:15:00Z",
+ "generated_at": "2026-12-29T05:28:04Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52455490985,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-29T05:19:16Z",
+    "updatedAt": "2026-12-29T05:27:21Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh EN search demand allowlist (#2894)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52455490985"
+   },
+   {
     "databaseId": 52452904199,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/firm-rows-1229",
     "displayTitle": "업체 화면: 캐나다 줄에 도시, 공개 기간, 번호 한 번만, 비어 있던 식약처 결과 (229, 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452784686"
-   },
-   {
-    "databaseId": 52452778256,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-29T04:58:24Z",
-    "updatedAt": "2026-12-29T05:05:33Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 483 상세 3건의 잘린 표·항목 채우기와 조항 대표 사례 1건 (합치면 운영 적용) (#2902)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452778256"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52456542875,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T05:27:23Z",
+    "updatedAt": "2026-12-29T05:27:49Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52456542875"
+   },
+   {
     "databaseId": 52453705869,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52442258810"
-   },
-   {
-    "databaseId": 52441348567,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T03:29:35Z",
-    "updatedAt": "2026-12-29T03:39:46Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441348567"
    }
   ],
   "grm-findings-translate-apply.yml": [

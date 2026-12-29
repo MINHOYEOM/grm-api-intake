@@ -1007,7 +1007,7 @@ grm-api-intake/
    ├─ grm-intake-exclusion-sql-check.yml  # [제외 장부] 130 위에 214 를 격리 PostgreSQL 에서 실행(저장·보존·권한·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-member-signal-sql-check.yml   # [회원 시그널] 222 위에 224 를 격리 PostgreSQL 에서 실행 + 운영 켜기 순서(221→222→223→224→227→225 올리고 거꾸로 내리기 두 번, tests/sql/member_stack_up_down.sql)(공고 자료는 mfds_reeval.py payload → 넣기 함수, 자기 회사만·seqs/check_seqs·anon 불가·넣은 수·다시 넣기·멈춤 네 가지·change_key·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-member-alert-mail.yml          # [회원 알림 메일] 회수·처분 연결이 끝난 뒤(07~21시 KST) + 예비 10:37 KST, 하루 한 통. 저장소 변수 GRM_MEMBER_ALERT 가 비면 안 돈다(dry=읽기만, send=발송)
-   ├─ grm-member-alert-sql-check.yml     # [회원 알림 메일] 221·222·224 위에 알림 표를 격리 PostgreSQL 에 얹어 권한·보관·되돌리기를 본다 — PR 경로 필터, 비밀값 없음
+   ├─ grm-member-alert-sql-check.yml     # [회원 알림 메일] 221·222·224 위에 알림 표를 격리 PostgreSQL 에 얹어 권한·보관·되돌리기를 보고, 실제 목록 함수(227)와 함께 회사별 기준을 본다(tests/sql/member_alert_with_list.sql) — PR 경로 필터, 비밀값 없음
    ├─ grm-mfds-signal-product-sql-check.yml # [회수·처분 연결] 222 위에 223 을 격리 PostgreSQL 에서 실행(저장·같은 성분·못 이은 까닭·권한·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-country-names-sql-check.yml  # [나라 이름표] 057 위에 215 를 격리 PostgreSQL 에서 실행(함수 번호·권한·표 재작성·잠금·되돌리기) — PR 경로 필터, 비밀값 없음
    ├─ grm-rum-excess-sql-check.yml     # [방문 통계] 188 상태 위에 216 을 격리 PostgreSQL 에서 실행(겹침·합계 일치·권한·되돌리기) — PR 경로 필터, 비밀값·운영 DB 없음

@@ -424,7 +424,7 @@ class StateTest(unittest.TestCase):
         self.assertEqual(o["covered"], ["cases", "own", "regs"])      # 재평가 공고는 확인 시각이 없다
         self.assertEqual((o["cover224"], o["coverStale"]), ({}, {"regs": True}))
         self.assertIn('T("확인하지 못함", "Not checked")', UI)
-        self.assertIn("return x[0] || x[2] && (i < 2 || state.total);", UI)      # 허가 제품이 없는 회사에는 제품으로 세는 0 을 적지 않는다
+        self.assertIn("return x[0] || x[2] && (!i || state.total);", UI)      # 허가 제품이 없는 회사에는 제품으로 세는 0 을 적지 않는다
 
     def test_a_recall_is_matched_down_to_the_dosage_form(self):
         o = _state("home")
@@ -498,7 +498,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 0, rows: []})
 let H; (async () => { const o = []; for (H of [2, 0, undefined, null]) { GRM_MEMBER_DATA.clear(); const s = await GRM_MEMBER_DATA.load({id: 'x'}); o.push([s.held, !!s.covered.own]); } console.log(JSON.stringify(o)); })();""",
                            capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(json.loads(r.stdout or "null"), [[2, True], [0, True], [0, True], [0, True]], r.stderr[-800:])
-        self.assertIn('zero = [[own, ok.own, state.held], [VISIT, ok.inspection, state.held_visits]]', UI)
+        self.assertIn('zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]]', UI)
         self.assertIn('state.held || state.held_visits ? T("표시할 시그널 없음"', UI)
 
     def test_the_three_companies_shown_for_review(self):
@@ -538,6 +538,7 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertEqual(got[0], [True, {"date": "2026-10-13", "site": "예시제약(주) 오창공장", "count": 0, "slug": ""}])
         self.assertEqual(got[1], [True, {"date": "", "site": "", "count": None, "slug": ""}])     # 모르는 지적 수를 0 으로 적지 않는다
         self.assertEqual((got[2], got[3]), ([False, None], [True, None]))             # 다른 회사 실사, 회수
+        self.assertIn('[visits.length, T("실사", "Inspections")],', UI)               # 실사 0 은 적지 않는다
         self.assertIn("v.firmwide || v.unlisted || v.visit;", DATA)                   # 제품이 없어도 빠지지 않는다
 
     def test_only_the_known_title_shape_is_shortened(self):

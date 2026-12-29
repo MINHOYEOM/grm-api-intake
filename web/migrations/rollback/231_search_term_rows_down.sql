@@ -1,4 +1,4 @@
--- 230 되돌리기: 함수·저장 표·트리거를 지우고, 지운 용어 연결 55건(2026-12-28 저장본)을 다시 넣는다.
+-- 231 되돌리기: 함수·저장 표·트리거를 지우고, 지운 용어 연결 55건(2026-12-28 저장본)을 다시 넣는다.
 begin;
 drop trigger if exists search_term_cache_clear on public.findings;
 drop trigger if exists search_term_cache_clear on public.finding_clause;

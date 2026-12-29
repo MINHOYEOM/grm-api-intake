@@ -243,6 +243,41 @@ select public.member_item_remove('company', array['가상제약|11']);
 select public.member_item_add('[{"kind":"company","key":"셋째제약|13","label":"셋째제약"}]');
 reset role;
 select public.t_is(public.t_seen(:'b'), 'backfill,before,i-before,i-nodate,i-old,unknown', 'changing the company: only what comes after that is new');
+
+-- 줄에 회사(firm_keys)가 있으면 회사마다 따로 본다: 회사를 더해도 기존 회사의 보내지 않은 시그널은 남고, 새 회사의 지난 시그널은 나가지 않는다.
+select public.mfds_permit_upsert(jsonb_build_array(
+  jsonb_build_object('item_seq', '199900001', 'item_name', '가상주3', 'entp_name', '둘째제약(주)', 'entp_key', '둘째제약',
+                     'entp_no', '12', 'cancel_name', '정상', 'content_sha', repeat('c', 64))), false, '2026-12-28');
+create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null) returns jsonb language sql stable as $$
+  select jsonb_build_object('items', jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', x.id, 'kind_code', x.kind,
+    'match', case when x.seq is null then '{}'::jsonb else jsonb_build_object('seqs', jsonb_build_array(x.seq)) end,
+    'firm_keys', to_jsonb(x.firms), 'published', ((now() at time zone 'Asia/Seoul')::date - x.pub)::text, 'added_at', now() + x.added))))
+    from (values
+      ('a-unsent', 'recall', '198500227', array['가상제약'], 1, interval '-1 day'), ('a-insp', 'inspection', null, array['가상제약'], 1, interval '-1 day'),
+      ('a-past', 'recall', null, array['가상제약'], 40, interval '-40 days'),
+      ('b-past', 'recall', '199900001', array['둘째제약'], 1, interval '-1 day'), ('b-insp', 'inspection', null, array['둘째제약'], 1, interval '1 minute'),
+      ('b-after', 'recall', null, array['둘째제약'], 0, interval '1 minute'),
+      ('both', 'action', null, array['가상제약', '둘째제약'], 1, interval '-1 day'),
+      ('nokey', 'action', null, null, 1, interval '-1 day'), ('stranger', 'action', null, array['없는제약'], 1, interval '-1 day')
+    ) x(id, kind, seq, firms, pub, added) $$;
+set role authenticated;
+select public.member_item_remove('company', array['셋째제약|13']);
+select public.member_item_add('[{"kind":"company","key":"가상제약|11","label":"가상제약"}]');
+reset role;
+update public.member_item set created_at = now() - interval '30 days' where user_id = :'b' and kind = 'company';
+set role authenticated;
+select public.member_item_add('[{"kind":"company","key":"둘째제약|12","label":"둘째제약"}]');
+reset role;
+select public.t_is(public.t_seen(:'b'), 'a-past,b-insp,b-past,nokey,stranger', 'the other company keeps its unsent signals, the added one starts now');
+select public.t_is((select m.starts from public.member_alert_inputs() m where m.user_id = :'b'),
+  jsonb_build_object('198500227', (now() at time zone 'Asia/Seoul' - interval '30 days')::date, '199900001', (now() at time zone 'Asia/Seoul')::date), 'start of each product');
+select public.t_is((select row_to_json(m)::text ~ '제약|firm_keys' from public.member_alert_inputs() m where m.user_id = :'b'), false, 'no company in the input of the mail');
+-- 켠 때보다 앞서지는 않는다
+update public.member_alert_pref set enabled_at = now() - interval '1 hour' where user_id = :'b';
+select public.t_is(public.t_seen(:'b'), 'a-insp,a-past,a-unsent,b-insp,b-past,both,nokey,stranger', 'never before the mail was turned on');
+set role authenticated;
+select public.member_item_remove('company', array['둘째제약|12']);
+reset role;
 reset role;
 
 -- 연결 뒤 실행과 예비 실행이 같은 날 모두 돌 때: 둘째는 줄을 잡지 못한다(발송 코드의 claim 과 같은 두 문장). 확실히 못 보낸 줄만 다시 잡는다.

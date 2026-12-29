@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T03:40:51Z",
+ "generated_at": "2026-12-29T03:53:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52443246697,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-29T03:44:07Z",
+    "updatedAt": "2026-12-29T03:52:12Z",
+    "headBranch": "main",
+    "displayTitle": "회원 알림 메일: 새 시그널 기준을 회사별 등록 시각으로(스위치 꺼짐) (#2886)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52443246697"
+   },
+   {
     "databaseId": 52441342858,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "정정: 2026-12-28호 카드 8장(헝가리·TheraTears·적합인증 절차 등) + 재발 방지 (#2805)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441268765"
-   },
-   {
-    "databaseId": 52441230781,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-29T03:28:38Z",
-    "updatedAt": "2026-12-29T03:28:57Z",
-    "headBranch": "main",
-    "displayTitle": "정정: 식약처 실사 카드 등급 18줄과 483 카드 3장의 잘못 읽힌 글자를 원문대로 고침 (#2834)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441230781"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52444278255,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T03:52:14Z",
+    "updatedAt": "2026-12-29T03:52:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52444278255"
+   },
+   {
     "databaseId": 52442258810,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441298412"
-   },
-   {
-    "databaseId": 52441273547,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T03:28:59Z",
-    "updatedAt": "2026-12-29T03:31:55Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441273547"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 52442641504,
-    "status": "pending",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-29T03:39:25Z",
-    "updatedAt": "2026-12-29T03:39:26Z",
+    "updatedAt": "2026-12-29T03:42:58Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 식약처 실사 63건 국문을 원문의 요구('~할 것')대로 고침 (초안, 승인 뒤 적용) (#2864)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52442641504"

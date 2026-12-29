@@ -1,5 +1,5 @@
 /* 회원 화면의 실제 자료 — GRM_MEMBER_SOURCE 의 계약은 member-company-data.js 머리에 있다.
-   저장 표 221(회원)·222(허가)·224(시그널)의 함수만 부른다. 표를 주소로 직접 부르지 않는다.
+   저장 표 221(회원)·222(허가)·224·227(시그널, 회사 찾기)의 함수만 부른다. 표를 주소로 직접 부르지 않는다.
    모두 rpc 의 본문(POST)으로 보낸다 — 회사·제품·원료 이름이 주소나 접속 기록에 남지 않게 { get: true } 를 쓰지 않는다.
    알림 메일은 member_alert_status·member_alert_set 두 함수다. 켤 때만 newsletter-optin 의 읽기 전용 조회를 먼저 부른다.
    오류에는 함수 이름만 담는다. 서버가 돌려준 글에는 회원이 넣은 값이 섞일 수 있다. */
@@ -28,6 +28,7 @@
   }
   function firm(x) {
     return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: [], total: x.total, active: x.active,
+      permits: x.permits !== false, recalls: x.recalls || 0, actions: x.actions || 0,
       entps: numbers(x.numbers),
       reps: (x.sample_items || []).map(function (n) { return { name: n }; }) };
   }
@@ -51,7 +52,7 @@
       sb.auth.onAuthStateChange(function (evt, s) { if (!s) { found = {}; mine = ""; } tell(s); });
     },
     searchCompanies: function (q) {
-      return call("mfds_permit_firm_search", { p_query: q, p_limit: 20 }).then(function (r) {
+      return call("member_firm_search", { p_query: q, p_limit: 20 }).then(function (r) {
         return ((r && r.items) || []).map(firm).filter(function (c) {
           if (!c.entps.length) return false;
           found[c.id] = c; return true;

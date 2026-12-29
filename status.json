@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T03:33:06Z",
+ "generated_at": "2026-12-29T03:39:54Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52441342858,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-29T03:29:32Z",
-    "updatedAt": "2026-12-29T03:30:17Z",
+    "updatedAt": "2026-12-29T03:36:20Z",
     "headBranch": "main",
     "displayTitle": "업체 화면: 같은 공장의 FDA 실사를 모두 보인다 (228, 미적용) (#2848)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441342858"
@@ -400,34 +400,45 @@
   ],
   "grm-newsletter-send.yml": [
    {
-    "databaseId": 52441348567,
-    "status": "queued",
+    "databaseId": 52442258810,
+    "status": "in_progress",
     "conclusion": "",
     "event": "workflow_run",
+    "createdAt": "2026-12-29T03:36:22Z",
+    "updatedAt": "2026-12-29T03:39:44Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52442258810"
+   },
+   {
+    "databaseId": 52441348567,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
     "createdAt": "2026-12-29T03:29:35Z",
-    "updatedAt": "2026-12-29T03:29:35Z",
+    "updatedAt": "2026-12-29T03:39:46Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441348567"
    },
    {
     "databaseId": 52441312341,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-29T03:29:18Z",
-    "updatedAt": "2026-12-29T03:29:18Z",
+    "updatedAt": "2026-12-29T03:39:34Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441312341"
    },
    {
     "databaseId": 52441298412,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-29T03:29:11Z",
-    "updatedAt": "2026-12-29T03:29:11Z",
+    "updatedAt": "2026-12-29T03:38:08Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441298412"
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441273547"
-   },
-   {
-    "databaseId": 52441267810,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T03:28:56Z",
-    "updatedAt": "2026-12-29T03:30:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52441267810"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52442641504,
+    "status": "pending",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-29T03:39:25Z",
+    "updatedAt": "2026-12-29T03:39:26Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 식약처 실사 63건 국문을 원문의 요구('~할 것')대로 고침 (초안, 승인 뒤 적용) (#2864)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52442641504"
+   },
    {
     "databaseId": 52293373896,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "경고서한 섞인 위반 나누기 국문 151·앞글 줄이기 90·말투 9·광고 서한 2 (#2761)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52066064371"
-   },
-   {
-    "databaseId": 52060870038,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-27T05:08:56Z",
-    "updatedAt": "2026-12-27T05:10:35Z",
-    "headBranch": "main",
-    "displayTitle": "경고서한: 잘린 앞부분 21건·빠진 위반 새 글 78건 국문 (행을 넣은 뒤 합치기) (#2757)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52060870038"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

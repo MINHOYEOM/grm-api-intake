@@ -23,7 +23,8 @@ create table public.raw_signals (
   official_url text, raw_json text, row_json text, ingested_at timestamptz not null default now());
 create table public.findings (
   finding_id text primary key, raw_signal_id text, finding_text text, finding_text_ko text, finding_language text,
-  scope_status text, review_status text, source text, document_type text, firm_name text, inspection_date text);
+  scope_status text, review_status text, source text, document_type text, firm_name text, inspection_date text,
+  document_id text);
 
 -- 시험 밖 스키마에 처음 상태를 적어 둔다(public·private 의 표·보기·순번·함수·트리거·정책)
 create schema t;

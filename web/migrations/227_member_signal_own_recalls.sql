@@ -19,7 +19,12 @@
 --     0건이 '확인했고 없음'(ok_at 있음·held 0)인지 '이어졌으나 아직 못 보임'(held > 0)인지 가른다.
 --   - member_firm_search: 222 회사 찾기 + 회수·처분을 받았으나 허가 자료에 없는 업체(permits false). 같은 업체 키는 한 줄.
 --   - 식약처 GMP 실사(kind_code 'inspection'): 공개 지적(findings)의 제조소명 업체 키가 등록 회사 키와 같을 때만. 한 실사 문서 한 줄,
---     inspected_on(실사일)·site(제조소 원문)·observations(그 문서 지적이 모두 공개일 때만 수, 아니면 null)·원문 주소·공개된 국문 지적.
+--     inspected_on(실사일)·site(제조소 원문)·observations(그 문서 지적이 모두 공개일 때만 수, 아니면 null)·원문 주소·doc_id(문서 화면
+--     findings/doc/<doc_id>/ 의 id). 지적 글은 싣지 않는다 — DB 에는 원문 차례가 없어(문서 화면은 원문 차례로 놓는다) 두 화면이 어긋나고,
+--     지적이 10건 넘는 실사도 있다. summary 는 ''.
+--     ok_at 은 sync_state job='gmp_inspection'(앞선 수집이 식약처 GMP 실사 원천을 오류 없이 읽은 시각, link_mfds_signal_products.py 가 적는다).
+--     held 는 지적 줄은 있으나 공개 글이 아직 없는 실사. 지적 줄이 하나도 없는 실사(운영 12-29 국문 제조소 66건)는 세지 않는다 —
+--     지적이 없었던 것인지 추출 전인지 DB 로 가를 수 없다(원문 지적 목록이 있는데 줄이 없는 것은 3건, 수집 쪽 몫).
 --     수탁 제조소가 다른 회사 이름이면 그 회사 실사다(등록 회사의 제품이 거기서 만들어져도 잇지 않는다). 영문 제조소명은 국문 업체 키와
 --     맞지 않아 잇지 않는다(확인된 짝이 생기면 따로). 공개 글이 아직 없는 실사는 sources '식약처 GMP 실사' 의 held 로 센다.
 -- 옮기지 않는 것: raw_signals 원문 본문, 다른 회사 사례·같은 성분 회수(뒤 PR — 회사 크기별 수를 센 뒤).
@@ -116,7 +121,7 @@ as $$
            max(f.inspection_date) filter (where f.inspection_date ~ '^\d{4}-\d{2}-\d{2}$') as inspected_on,
            count(*) as n_all,
            count(*) filter (where f.finding_text_ko <> '' or f.finding_language = 'KO') as n_pub,
-           string_agg(nullif(f.finding_text_ko, ''), E'\n' order by f.finding_id) as text_ko
+           min(f.document_id) filter (where f.document_id ~ '^[A-Za-z0-9._-]{1,120}$') as doc_id
       from public.findings f
      where f.source = 'MFDS' and f.document_type = 'gmp-inspection'
        and f.scope_status = 'ok' and f.review_status <> 'rejected'
@@ -125,7 +130,7 @@ as $$
      group by f.raw_signal_id
   ), insp_all as (
     select r.raw_signal_id, r.title, r.published_date, r.official_url, r.ingested_at,
-           i.site, i.inspected_on, i.n_all, i.n_pub, i.text_ko
+           i.site, i.inspected_on, i.n_all, i.n_pub, i.doc_id
       from own_insp i
       join public.raw_signals r on r.raw_signal_id = i.raw_signal_id
      where r.source = 'MFDS' and r.source_kind = 'gmp-inspection'
@@ -177,9 +182,11 @@ as $$
                          'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
                                     where st.job = 'signal_link'),
                          'held', (select count(*) from own_all a where not a.pub and not a.dup)),
-      -- 실사 확인 시각을 적는 기록이 없어 null(화면은 '확인하지 못함'). 지어내지 않는다.
+      -- 앞선 수집이 식약처 GMP 실사 원천을 오류 없이 읽은 시각(link_mfds_signal_products.py 가 적는다). 기록이 없으면 null.
       jsonb_build_object('name', '식약처 GMP 실사', 'name_en', 'MFDS GMP inspections',
-                         'kinds', '["own"]'::jsonb, 'ok_at', null,
+                         'kinds', '["own"]'::jsonb,
+                         'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
+                                    where st.job = 'gmp_inspection'),
                          'held', (select count(*) from insp_all a where a.n_pub = 0))),
     'items', coalesce((
       select jsonb_agg(obj order by pub desc, oid) from (
@@ -227,16 +234,16 @@ as $$
                'other_firms', o.other_firms))
         from own o
       union all
-      -- 식약처 GMP 실사: 한 문서 한 줄. 글은 공개된 국문 지적 그대로.
+      -- 식약처 GMP 실사: 한 문서 한 줄. 지적 글은 싣지 않고 수와 문서 화면 id 만.
       select a.published_date::date, 'mfds-raw:' || a.raw_signal_id,
              jsonb_build_object(
                'id', 'mfds-raw:' || a.raw_signal_id,
                'kind_code', 'inspection', 'kind', '실사', 'kind_en', 'GMP inspection',
                'src', '식약처', 'src_en', 'MFDS', 'title', a.title, 'title_en', null,
-               'summary', coalesce(a.text_ko, ''), 'summary_en', null, 'published', a.published_date,
+               'summary', '', 'summary_en', null, 'published', a.published_date,
                'url', case when a.official_url ~ '^https://' then a.official_url end, 'ref', false,
                'added_at', a.ingested_at, 'match', '{}'::jsonb,
-               'inspected_on', a.inspected_on, 'site', a.site,
+               'inspected_on', a.inspected_on, 'site', a.site, 'doc_id', a.doc_id,
                -- 원문 전체 지적 수로 읽히므로, 한 줄이라도 공개 전이면 null
                'observations', case when a.n_pub = a.n_all then a.n_all end)
         from insp_all a

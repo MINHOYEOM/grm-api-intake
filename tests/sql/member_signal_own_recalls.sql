@@ -552,11 +552,13 @@ declare j json; t json;
 begin
   execute 'explain (analyze, buffers, format json) ' || q into j;
   t := j -> 0 -> 'Plan';
-  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+  return format('%s ms (plan %s ms, jit %s ms, hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                round((j -> 0 ->> 'Planning Time')::numeric), coalesce(round((j -> 0 -> 'JIT' -> 'Timing' ->> 'Total')::numeric)::text, '-'),
                 t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
 end $f$;
 analyze public.mfds_permit_item; analyze public.raw_signals; analyze public.findings;
 analyze public.mfds_signal_scope; analyze public.mfds_signal_product;
+show jit; show jit_above_cost;
 select 'first call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1;
 select 'second call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1b;
 -- 같은 허가 줄을 새로 넣는다(운영 첫 받기와 같은 '막 넣은' 상태)
@@ -575,7 +577,8 @@ declare j json; t json;
 begin
   execute 'explain (analyze, buffers, format json) ' || q into j;
   t := j -> 0 -> 'Plan';
-  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+  return format('%s ms (plan %s ms, jit %s ms, hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                round((j -> 0 ->> 'Planning Time')::numeric), coalesce(round((j -> 0 -> 'JIT' -> 'Timing' ->> 'Total')::numeric)::text, '-'),
                 t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
 end $f$;
 select 'new connection, first call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4;

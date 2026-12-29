@@ -258,14 +258,16 @@ class EvaluateHealthFailureBranchTest(unittest.TestCase):
 
     def test_mfds_admin_warns_only_above_source_total_count_threshold(self) -> None:
         day = date(2026, 11, 22)
-        for total_count, should_warn in ((1501, True), (1500, False)):
+        cap = mfds_admin.MAX_PAGES * mfds_admin.PAGE_SIZE
+        edge = int(cap * mfds_admin.CAP_WARNING_RATIO)
+        for total_count, should_warn, room in ((edge + 1, True, f"{cap - edge - 1:,}건 남음"), (edge, False, "")):
             with self.subTest(total_count=total_count):
                 response = {
                     "header": {"resultCode": "00"},
                     "body": {
                         "totalCount": total_count,
                         "numOfRows": total_count,
-                        "items": {"item": {"LAST_SETTLE_DATE": "2026-11-21"}},
+                        "items": {"item": [{"LAST_SETTLE_DATE": "2026-11-21"}] * total_count},
                     },
                 }
                 with (
@@ -282,7 +284,8 @@ class EvaluateHealthFailureBranchTest(unittest.TestCase):
                 self.assertEqual(health.exit_code, 0)
                 if should_warn:
                     self.assertIn("[GRM 문제]", warning)
-                    self.assertIn("1,501", warning)
+                    self.assertIn(f"{total_count:,}", warning)
+                    self.assertIn(room, warning)
                     log.assert_any_call("WARN", warning)
                     self.assertIn("mfds-admin-total-count", _codes(health.warnings))
                 else:
@@ -944,40 +947,51 @@ class PublicFeedSourceErrorReportingTest(unittest.TestCase):
         self.assertEqual([c for c in _codes(h.warnings) if c.startswith("source-error:")], [])
 
 
-class AdminPageOrderTest(unittest.TestCase):
-    """정렬 방향 판정(#9) — 추가 요청 없이 이미 받은 쪽의 처분일로 한 번 확인한다."""
+class AdminReadsToTheEndTest(unittest.TestCase):
+    """행정처분 응답은 처분일 순서가 아니다 — 전체 건수만큼 끝까지 읽고, 덜 읽히면 알린다(2026-12-29)."""
 
-    def test_newest_first(self):
-        self.assertEqual(mfds_admin.judge_page_order(
-            [("2026-11-21", "2026-11-01"), ("2026-10-30", "2024-01-05")]), "newest-first")
+    def _collect(self, total: int, *, stop_after: int = 10**6):
+        day, asked = date(2026, 12, 28), []
 
-    def test_oldest_first(self):
-        self.assertEqual(mfds_admin.judge_page_order(
-            [("2019-01-02", "2019-03-01"), ("2026-10-30", "2026-11-21")]), "oldest-first")
+        def get(url, params, **kw):
+            page = params["pageNo"]
+            asked.append(page)
+            size = params["numOfRows"]
+            rows = [{"LAST_SETTLE_DATE": "20260731"} for _ in range(max(0, min(size, total - size * (page - 1))))]
+            if rows and page * size >= total:       # 새 처분은 마지막 쪽 한가운데 있다
+                rows[len(rows) // 2] = {"LAST_SETTLE_DATE": "20261228", "ADM_DISPS_SEQ": "2026000001", "ENTP_NAME": "가나제약",
+                                        "ADM_DISPS_NAME": "제조업무정지 1개월", "EXPOSE_CONT": "의약품 제조기록서 거짓 작성"}
+            return {"header": {"resultCode": "00"},
+                    "body": {"totalCount": total, "numOfRows": size, "pageNo": page,
+                             "items": {"item": rows if page <= stop_after else []}}}
 
-    def test_unknown_when_no_dates_or_equal(self):
-        self.assertEqual(mfds_admin.judge_page_order([]), "unknown")
-        self.assertEqual(mfds_admin.judge_page_order([("", "")]), "unknown")
-        self.assertEqual(mfds_admin.judge_page_order([("2026-11-21", "2026-11-21")]), "unknown")
+        with (patch.object(mfds_admin, "http_get_json", side_effect=get), patch.object(mfds_admin, "log") as log,
+              patch.object(mfds_admin, "_violation_fallback_enabled", return_value=False),
+              patch.object(mfds_admin, "LAST_HEALTH", {})):
+            items, error = mfds_admin.collect_mfds_admin_actions(day, day, "dummy")
+            health = dict(mfds_admin.LAST_HEALTH)
+        return items, error, health, asked, [c.args[1] for c in log.call_args_list if c.args[0] == "WARN"]
 
-    def test_collector_logs_order_and_warns_only_when_oldest_first(self):
-        day = date(2026, 11, 22)
-        for items, expect_warn, verdict in (
-            ([{"LAST_SETTLE_DATE": "20261121"}, {"LAST_SETTLE_DATE": "20261101"}], False, "newest-first"),
-            ([{"LAST_SETTLE_DATE": "20261101"}, {"LAST_SETTLE_DATE": "20261121"}], True, "oldest-first"),
-        ):
-            with self.subTest(verdict=verdict):
-                response = {"header": {"resultCode": "00"},
-                            "body": {"totalCount": 2, "numOfRows": 2, "items": {"item": items}}}
-                with (
-                    patch.object(mfds_admin, "http_get_json", return_value=response),
-                    patch.object(mfds_admin, "log") as log,
-                    patch.object(mfds_admin, "LAST_HEALTH", {}),
-                ):
-                    mfds_admin.collect_mfds_admin_actions(day, day, "dummy")
-                    self.assertEqual(mfds_admin.LAST_HEALTH["order_check"], verdict)
-                warns = [c for c in log.call_args_list if c.args[0] == "WARN"]
-                self.assertEqual(bool(warns), expect_warn)
+    def test_reads_past_the_old_limit_whatever_the_order(self):
+        items, error, health, asked, warns = self._collect(2350)     # 옛 한계 2,000건 너머
+        self.assertEqual([i.document_id for i in items], ["admin-2026000001"])
+        self.assertIsNone(error)
+        self.assertEqual(asked, list(range(1, 25)))
+        self.assertEqual((health["truncated"], health["page_warnings"], warns), (False, [], []))
+
+    def test_an_early_empty_page_is_not_silent(self):
+        _, error, health, asked, warns = self._collect(526, stop_after=3)
+        self.assertIsNone(error)
+        self.assertEqual(asked, [1, 2, 3, 4])
+        self.assertEqual(warns, ["식약처 행정처분을 전체보다 적게 읽음 — 전체 526건, 읽음 300건"])
+        self.assertEqual(health["page_warnings"], warns)
+
+    def test_over_the_limit_is_an_error_and_says_by_how_much(self):
+        with patch.object(mfds_admin, "MAX_PAGES", 2):
+            _, error, health, _, _ = self._collect(250)
+        self.assertIn("truncated", error)
+        self.assertTrue(health["truncated"])
+        self.assertIn("50건 넘음", health["total_count_warning"])
 
 
 if __name__ == "__main__":

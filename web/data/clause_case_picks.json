@@ -5177,11 +5177,12 @@
      "fp_ko": "811cffee6d84"
     },
     {
-     "finding_id": "finding-c18d274c79886f448db6b855",
-     "quote": "Scale Automatic Weighing Machine (used for packaging the Glycerin Suppositories) have no records of qualification.",
-     "why": "포장 설비의 적격성평가 ↔ 포장에 쓰는 좌제 몰딩 프레스와 자동 저울의 적격성평가 기록이 없음.",
-     "fp": "2379d613ba1f",
-     "fp_ko": "3709529da4c3"
+     "finding_id": "finding-7acd66ec23893eb7d955e6b0",
+     "quote": "Labeling equipment is not qualified in preparation for commercialization ofdrug product.",
+     "why": "2차 포장 설비의 적격성평가 ↔ 라벨링 설비의 적격성평가를 하지 않음.",
+     "quote_ko": "의약품 상업화 준비를 위한 표시 장비의 적격성평가(qualification)가 수행되지 않았다.",
+     "fp": "2a2c7a0fd831",
+     "fp_ko": "e53f95ef091b"
     },
     {
      "finding_id": "finding-040d476452fb6adf4a65db4b",

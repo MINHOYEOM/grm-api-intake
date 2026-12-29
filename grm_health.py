@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
+import mfds_person_names
 from grm_common import FDA_BOT_BLOCK, INTAKE_SOURCE_SPECS, KR_EGRESS_PROXY_UNREACHABLE, log
 from source_silence import evaluate_silence, watched_sources
 
@@ -646,6 +647,14 @@ def _evaluate_health(
             "MFDS GMP Inspection",
             "GMP 실태조사 페이지네이션 경고",
             warning[:240],
+        )
+
+    if ids := mfds_person_names.noted():
+        health.add_warning(
+            "mfds-text-needs-reading",
+            "MFDS",
+            f"식약처 문서 {len(ids)}건은 사람이 읽어 봐야 함(개인 정보 확인, 자동으로 바꾸지 않음)",
+            ", ".join(ids)[:900],
         )
 
     for gap in stats.gmp_deficiency_row_gaps:

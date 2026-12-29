@@ -35,6 +35,7 @@ import findings_extractors
 import findings_hand_worded
 import findings_store
 import grm_findings as gf
+import mfds_person_names
 from grm_cli import BULK_BATCH_MAX, BulkWriteError, BulkWriteRun
 from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_common import SOURCE_EU_GMP_NCR, SOURCE_FDA_WL, SOURCE_MHRA_GMP_NCR, log
@@ -252,19 +253,26 @@ def _append_findings_row_by_row(
     return inserted, duplicate, bool(errors), errors
 
 
+def _is_admin_action(finding: dict[str, Any]) -> bool:
+    return (finding.get("source"), finding.get("document_type")) == ("MFDS", "admin-action")
+
+
 def _without_stored_twins(
     base_url: str, service_key: str, findings: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], set[str]]:
     """(저장된 경고서한 지적과 끝부호·따옴표만 다른 글을 뺀 목록, 저장된 번호들). 조회 실패는 RuntimeError.
 
     [2026-12-26] finding_id 도 유니크 인덱스도 글에서 나온다. 추출기가 끝에 '…' 를 붙이던 때 저장한 글을 지금 다시
-    뽑으면 번호가 달라, 같은 지적이 두 건이 된다. 수집·보강·재추출이 모두 이 함수로 넣으므로 여기서 막는다."""
-    raw_ids = sorted({str(f.get("raw_signal_id") or "") for f in findings if f.get("source") == SOURCE_FDA_WL} - {""})
+    뽑으면 번호가 달라, 같은 지적이 두 건이 된다. 수집·보강·재추출이 모두 이 함수로 넣으므로 여기서 막는다.
+    [2026-12-29] 식약처 행정처분도 같다 — 이름을 가리면 번호가 달라진다. 저장된 글도 같은 규칙으로 가려 견준다."""
+    raw_ids = sorted({str(f.get("raw_signal_id") or "") for f in findings
+                      if f.get("source") == SOURCE_FDA_WL or _is_admin_action(f)} - {""})
     if not raw_ids:
         return findings, set()
     from findings_supabase_backfill import _fetch_all_pages
     from raw_body_followup import _same_key
 
+    admin_ids = {str(f.get("raw_signal_id") or "") for f in findings if _is_admin_action(f)}
     stored: dict[tuple[str, str], set[str]] = {}
     for start in range(0, len(raw_ids), _EXISTING_IDS_CHUNK):
         for row in _fetch_all_pages(
@@ -272,7 +280,9 @@ def _without_stored_twins(
             page_size=500, order="finding_id.asc",
             extra_params={"raw_signal_id": f"in.({','.join(raw_ids[start:start + _EXISTING_IDS_CHUNK])})"},
         ):
-            key = (str(row.get("raw_signal_id") or ""), _same_key(row.get("finding_text")))
+            key = (str(row.get("raw_signal_id") or ""), _same_key(mfds_person_names.mask_admin_text(str(row.get("finding_text") or ""))
+                                                                  if str(row.get("raw_signal_id") or "") in admin_ids
+                                                                  else row.get("finding_text")))
             stored.setdefault(key, set()).add(str(row.get("finding_id") or ""))
     kept = []
     for f in findings:
@@ -315,6 +325,8 @@ def _append_findings_batch(
         log("WARN", notices[0])
     if not findings:
         return 0, duplicate, False, notices
+    if ids := mfds_person_names.note(findings):     # 이름은 적지 않는다 — 문서 번호만
+        log("WARN", f"식약처 글에 사람이 읽어 볼 말이 있음(자동으로 바꾸지 않음): {', '.join(ids)}")
     errors: list[str] = []
 
     def send(batch, _offset):

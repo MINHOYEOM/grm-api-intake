@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:18:17Z",
+ "generated_at": "2026-12-29T02:31:14Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52431426268,
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": "",
     "event": "push",
     "createdAt": "2026-12-29T02:14:01Z",
-    "updatedAt": "2026-12-29T02:14:01Z",
+    "updatedAt": "2026-12-29T02:26:34Z",
     "headBranch": "main",
     "displayTitle": "통합 검색: 비슷한 이름의 업체 안내도 검색창 바로 아래로 (#2888)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52431426268"
    },
    {
     "databaseId": 52431121318,
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
     "createdAt": "2026-12-29T02:11:40Z",
-    "updatedAt": "2026-12-29T02:11:40Z",
+    "updatedAt": "2026-12-29T02:28:12Z",
     "headBranch": "automation/library-auto-52429452085",
     "displayTitle": "chore: refresh live regulatory library",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52431121318"

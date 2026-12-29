@@ -237,6 +237,48 @@ class Run(unittest.TestCase):
         self.assertEqual(len(ml.sent), 1)
         self.assertEqual(st.rows[(UID, "2027-06-25")]["status"], "sent")
 
+    def test_backup_run_after_the_link_run_sends_nothing_more(self):
+        """연결 뒤 실행과 예비 실행이 같은 날 모두 돈다. 그 사이 새 시그널이 들어와도 그날은 한 통, 새것은 이튿날."""
+        st, ml = FakeStore([self.m]), FakeMailer()
+        at = lambda h, m, d=25: datetime(2027, 6, d, h, m, tzinfo=ma.KST)  # noqa: E731
+        ma.run(st, ml, send=True, now=at(7, 50))
+        late = {"id": "mfds-raw:2", "kind_code": "recall", "match": {}, "published": "2027-06-25"}
+        told = st.rows[(UID, "2027-06-25")]["keys"]
+        st.m = [dict(self.m, signals=self.m["signals"] + [late], told=told)]
+        ma.run(st, ml, send=True, now=at(10, 37))
+        self.assertEqual((len(ml.sent), list(st.rows)), (1, [(UID, "2027-06-25")]))
+        ma.run(st, ml, send=True, now=at(7, 50, 26))
+        self.assertEqual((len(ml.sent), st.rows[(UID, "2027-06-26")]["keys"]), (2, ["mfds-raw:2|new"]))
+
+    def test_deadline_goes_the_same_day_without_the_link_run(self):
+        st, ml = FakeStore([self.m]), FakeMailer()
+        self.m["signals"][0]["stages"] = [{"key": "a", "due": "2027-07-02", "track": None}]
+        ma.run(st, ml, send=True, now=datetime(2027, 6, 25, 10, 37, tzinfo=ma.KST))
+        self.assertEqual(st.rows[(UID, "2027-06-25")]["counts"], {"due7": 1})
+
+    def test_cap_counts_the_whole_day(self):
+        other = dict(member(case("527 ")["signal"], since="2027-04-10"), user_id=UID[:-1] + "9")
+        st, ml = FakeStore([self.m, other]), FakeMailer()
+        self.go(st, ml, cap=1)
+        self.assertTrue(self.go(st, ml, cap=1)["stopped_at_limit"])
+        self.assertEqual(len(ml.sent), 1)
+
+    def test_link_run_outside_mail_hours_touches_nothing(self):
+        at = lambda h, m: datetime(2027, 6, 25, h, m, tzinfo=ma.KST)  # noqa: E731
+        self.assertEqual([ma.mail_hours(at(*t)) for t in ((4, 43), (6, 59), (7, 0), (20, 59), (21, 0), (0, 10))],
+                         [False, False, True, True, False, False])
+        with mock.patch.object(ma, "mail_hours", return_value=False), mock.patch.object(ma, "Store") as store, \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(ma.main(["--after-link", "--send"]), 0)
+        store.assert_not_called()
+
+    def test_workflow_follows_the_link_and_keeps_a_later_backup(self):
+        wf = ROOT / ".github/workflows"
+        text = (wf / "grm-member-alert-mail.yml").read_text(encoding="utf-8")
+        link = (wf / "grm-mfds-signal-products.yml").read_text(encoding="utf-8").splitlines()[0].removeprefix("name: ")
+        self.assertIn(f'workflow_run:\n    workflows: ["{link}"]', text)
+        self.assertEqual([x.strip() for x in text.splitlines() if "- cron:" in x], ["- cron: '37 1 * * *'"])
+
     def test_firm_wide_action_without_products_goes_once(self):
         """이어진 제품이 없는 처분(match 가 비고 reach 만 있음): 새 시그널로 한 번 나가고 이튿날에는 나가지 않는다."""
         s = {"id": "mfds-raw:1", "kind_code": "action", "match": {}, "reach": ["firm"], "published": "2027-06-24"}
@@ -248,6 +290,16 @@ class Run(unittest.TestCase):
         st.m = [dict(m, told=row["keys"])]
         ma.run(st, ml, send=True, now=NOW + timedelta(days=1))
         self.assertEqual((len(ml.sent), len(st.rows)), (1, 1))
+
+    def test_inspection_goes_once_and_past_ones_stay_quiet(self):
+        past = [{"id": f"mfds-raw:p{i}", "kind_code": "inspection", "match": {}} for i in range(5)]
+        new = {"id": "mfds-raw:i1", "kind_code": "inspection", "match": {}}
+        m = dict(self.m, signals=[*past, new], active=[], seen=[p["id"] for p in past])
+        self.assertEqual(kinds(m, "2027-06-29"), {"new": 1})
+        self.assertEqual(kinds(m, "2027-06-29", ["mfds-raw:i1|new"]), {})
+        self.assertEqual(kinds(dict(m, seen=[s["id"] for s in m["signals"]]), "2027-06-29"), {})
+        self.assertEqual(kinds(dict(m, confirmed=[{"signal": "mfds-raw:i1", "day": "2027-06-28"}]), "2027-06-29"), {})
+        self.assertEqual(kinds(dict(m, signals=[{"id": "x", "kind_code": "inspection"}], seen=[]), "2027-06-29"), {"new": 1})
 
     def test_unknown_result_is_not_resent_the_same_day(self):
         st, ml = FakeStore([self.m]), FakeMailer([("unknown", "")])

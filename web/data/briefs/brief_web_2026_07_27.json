@@ -9614,7 +9614,7 @@
     "type": "gmp_deficiencies",
     "count": 5,
     "severity_summary": {
-     "기타": 3
+     "기타": 5
     },
     "rows": [
      {
@@ -9626,14 +9626,14 @@
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제3.3호 하목",
       "summary": "품질(보증)부서 책임자(주성분 제조업체 평가 등) 관련 추가자료를 제출할 것",
       "followup": "보완완료"
      },
      {
       "area": "",
-      "severity": "",
+      "severity": "기타",
       "legal_basis": "[별표 1] 제14호 나목",
       "summary": "제조관리자 GMP 교육 자료를 제출할 것",
       "followup": "보완완료"

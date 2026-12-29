@@ -45,7 +45,26 @@ DEFAULT_VIEW = ("direct", "same_form", "same_form_unknown", "case_ingr_form_acti
 PREV_VIEW = ("direct", "same_form", "case_form_action", "case_item_action")
 VIEWS = {"view_default": DEFAULT_VIEW, "view_prev": PREV_VIEW}
 BUCKETS = ("≤10", "11–50", "51–200", "201–499", "≥500", "원료")
-PERMIT_FIELDS = ("item_seq", "item_name", "entp_name", "cancel_name", "make_material_flag", "main_ingr_raw")
+PERMIT_FIELDS = ("item_seq", "item_name", "entp_name", "entp_no", "cancel_name", "make_material_flag", "main_ingr_raw")
+
+# 허가 자료에 없는 회수·처분 업체의 까닭. 앞의 것이 먼저다(한 업체에 하나). 글 판정은 원문 처분명·공개 내용·법 조항·
+# 회수 제품명·사유의 낱말만 본다 — 업체 이름은 보지 않는다. 숫자만 내보낸다.
+OUTSIDE_REASONS = ("name_differs", "herbal", "quasi_drug", "api", "medical_gas", "closed", "narcotic", "unknown")
+_OUTSIDE_WORDS = (
+    ("closed", re.compile(r"폐업|양도|업\s*(?:허가|등록|신고)(?:를|을)?\s*취소")),
+    ("medical_gas", re.compile(r"고압\s*가스|의료용\s*(?:가스|산소|질소|아산화질소|이산화탄소)|액화\s*산소")),
+    ("api", re.compile(r"원료\s*의약품|원료약|DMF|\d{8}-\d{2,3}-[A-Z]-")),
+    ("herbal", re.compile(r"한약|생약")),
+    ("quasi_drug", re.compile(r"의약외품|치약|가글|구중청량|마스크|생리대|소독|살균|탈모|염모|붕대|거즈|반창고")),
+)
+_GUBUN_REASON = {"한약(생약)제제등": "herbal", "의약외품": "quasi_drug", "마약류": "narcotic"}
+_LEGAL_WORDS = re.compile(r"농업회사법인|영농조합법인|협동조합|합자회사|합명회사|\(합\)|\(유\)|\(재\)|\(사\)")
+
+
+def loose_firm_key(name: str) -> str:
+    """firm_key 에서 법인꼴 낱말·기호까지 뗀 것. 표기 차이로 못 만난 곳을 세는 데만 쓴다(잇기에는 쓰지 않는다)."""
+    k = _LEGAL_WORDS.sub("", gsp.firm_key(name))
+    return re.sub(r"[^0-9a-z가-힣]", "", k)
 SIGNAL_SELECT = "raw_signal_id,source_kind,firm_name,published_date,raw_json,row_json"
 
 # 회원 화면 member-company-data.js 의 DOSE(제품명 끝말 → 대한민국약전 제제총칙 이름)와 같은 순서·규칙.
@@ -186,6 +205,8 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     item: dict[str, tuple[str, str, frozenset[str]]] = {}    # 품목코드 → (회사 키, 제형, 주성분 묶음)
     by_ingr: dict[frozenset[str], list[tuple[str, str]]] = defaultdict(list)
     index_rows: list[gsp.Permit] = []
+    permit_nos: set[str] = set()
+    permit_loose: set[str] = set()
     flags: dict[str, dict[str, int]] = {"all": defaultdict(int), "active": defaultdict(int)}
     for p in permits:
         flag = (p.get("make_material_flag") or "").strip() or "(빈 값)"
@@ -209,6 +230,9 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
         if ingr and (p.get("cancel_name") or "") == "정상":
             by_ingr[ingr].append((fk, d))
         index_rows.append(gsp.Permit(p["item_seq"], p.get("item_name") or "", p.get("entp_name") or ""))
+        if p.get("entp_no"):
+            permit_nos.add(str(p["entp_no"]).strip())
+        permit_loose.add(loose_firm_key(p.get("entp_name") or ""))
     index = gsp.PermitIndex(index_rows)
 
     hits: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
@@ -219,6 +243,12 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
     missing: dict[str, dict[str, Any]] = {}
     form_actions = {"scope_dosage_form": 0, "forms_named": 0, "forms_mapped": 0, "forms_unmapped": 0}
     signal_firms: set[str] = set()       # 회수·처분을 받은 업체 키(수만 내보낸다)
+    # 식약처 실사: 제조소명 업체 키가 허가 회사 키와 글자까지 같을 때만 잇는다고 볼 때의 수(이름은 내보내지 않는다)
+    insp = {"docs": 0, "hangul_docs": 0, "latin_docs": 0, "linked_docs": 0}
+    insp_linked: set[str] = set()
+    insp_unlinked: set[str] = set()
+    # 허가 자료에 없는 업체를 가르는 근거(업체 키 → 업체 허가번호·품목코드·품목구분·글 낱말 판정). 밖으로 내보내지 않는다.
+    evidence: dict[str, dict[str, set[str]]] = defaultdict(lambda: {"nos": set(), "codes": set(), "reasons": set(), "keys": set()})
     for s in signals:
         kind = s.get("source_kind")
         if kind not in KINDS:
@@ -233,6 +263,16 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
             fk = gsp.firm_key(raw.get("manufacturer") or s.get("firm_name") or "")
             if fk in firms:
                 hits[fk]["direct"].add(sid)
+            insp["docs"] += 1
+            if re.search("[가-힣]", raw.get("manufacturer") or s.get("firm_name") or ""):
+                insp["hangul_docs"] += 1
+                if fk in firms:
+                    insp["linked_docs"] += 1
+                    insp_linked.add(fk)
+                elif fk:
+                    insp_unlinked.add(fk)
+            else:
+                insp["latin_docs"] += 1      # 영문 제조소명: 확인된 짝이 없으면 잇지 않는다
             if raw.get("attachment_deficiency_assessment") != "present":
                 skipped["inspect_no_finding"] += 1
                 continue
@@ -249,6 +289,17 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
             skipped["no_firm"] += 1
         else:
             signal_firms.add(own_fk)
+            ev = evidence[own_fk]
+            ev["keys"].add(loose_firm_key(raw.get("ENTRPS") or raw.get("ENTP_NAME") or s.get("firm_name") or ""))
+            if raw.get("ENTP_NO"):
+                ev["nos"].add(str(raw["ENTP_NO"]).strip())
+            ev["codes"].update(gsp.split_item_seqs(str(raw.get("ITEM_SEQ") or "")))
+            if raw.get("mfds_gubun_lookup") == "ok" and _GUBUN_REASON.get(str(raw.get("mfds_item_gubun") or "")):
+                ev["reasons"].add("gubun:" + _GUBUN_REASON[str(raw["mfds_item_gubun"])])
+            text = " ".join(str(raw.get(k) or "") for k in ("ADM_DISPS_NAME", "EXPOSE_CONT", "BEF_APPLY_LAW", "PRDUCT", "RTRVL_RESN"))
+            for reason, rx in _OUTSIDE_WORDS:
+                if rx.search(text):
+                    ev["reasons"].add(reason)
         linked = [lk.item_seq for lk in found.links if lk.item_seq]
         first_seq = (gsp.split_item_seqs(str(raw.get("ITEM_SEQ") or "")) or [""])[0]
         for lk in found.links:
@@ -336,10 +387,14 @@ def count(permits: Iterable[dict[str, Any]], signals: Iterable[dict[str, Any]]) 
             n[v] = len(set().union(*(h.get(c, set()) for c in cats)))
         per_bucket[bucket_of(f.active, f.material / f.active)].append(n)
     out = {"buckets": {}, "firms_without_active_items": no_active, "signals_read": seen, "skipped": skipped}
+    out["inspections"] = {**insp, "linked_firms": len(insp_linked), "unlinked_sites": len(insp_unlinked),
+                          "unlinked_sites_in_signal_firms": len(insp_unlinked & signal_firms)}
     # 회수·처분 업체 가운데 허가 자료(완제·원료 의약품)에 없는 곳 = 회사 찾기·등록에 안 나오는 곳. 유효 품목이 없는 곳은 따로.
     out["signal_firms"] = {"distinct": len(signal_firms),
                            "not_in_permits": sum(1 for k in signal_firms if k not in firms),
-                           "no_active_items": sum(1 for k in signal_firms if k in firms and not firms[k].active)}
+                           "no_active_items": sum(1 for k in signal_firms if k in firms and not firms[k].active),
+                           "outside": outside_reasons({k: evidence[k] for k in signal_firms if k not in firms},
+                                                      firms, item, permit_nos, permit_loose)}
     for b, rows in per_bucket.items():
         out["buckets"][b] = {"firms": len(rows),
                              **{c: _stats([r[c] for r in rows]) for c in CATS + tuple(VIEWS)}}
@@ -403,6 +458,30 @@ def reeval_name_links(permits: Iterable[dict[str, Any]], doc: dict[str, Any]) ->
         c["unlinked_rows"] = rows
         out[n["id"]] = c
     return out
+
+
+def outside_reasons(ev: dict[str, dict[str, set[str]]], firms: dict[str, Any], item: dict[str, Any],
+                    permit_nos: set[str], permit_loose: set[str]) -> dict[str, Any]:
+    """허가 자료에 없는 업체마다 까닭 하나(OUTSIDE_REASONS 순서). 숫자만 돌려준다.
+    name_differs = 업체 허가번호가 허가 자료에 있다 / 법인꼴·기호를 뗀 이름이 같다 / 원문 품목코드가 허가 자료에 있다(다른 업체 이름으로)."""
+    primary = {r: 0 for r in OUTSIDE_REASONS}
+    any_of = {r: 0 for r in OUTSIDE_REASONS if r not in ("unknown",)}
+    how = {"entp_no": 0, "loose_name": 0, "code_in_permits": 0}
+    for e in ev.values():
+        by = {"entp_no": bool(e["nos"] & permit_nos), "loose_name": bool((e["keys"] - {""}) & permit_loose),
+              "code_in_permits": any(c in item for c in e["codes"])}
+        for k, v in by.items():
+            how[k] += v
+        found = set()
+        if any(by.values()):
+            found.add("name_differs")
+        found |= {r.split(":", 1)[1] for r in e["reasons"] if r.startswith("gubun:")}
+        found |= {r for r in e["reasons"] if not r.startswith("gubun:")}
+        for r in found:
+            if r in any_of:
+                any_of[r] += 1
+        primary[next((r for r in OUTSIDE_REASONS if r in found), "unknown")] += 1
+    return {"firms": len(ev), "primary": primary, "any": any_of, "name_differs_by": how}
 
 
 def _rank(cat: str) -> int:

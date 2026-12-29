@@ -162,6 +162,7 @@ from grm_i18n import (  # noqa: E402
     hide_reply_address, noop as N_,
 )
 from wl_anatomy import split_wl_finding  # noqa: E402
+import finding_order  # noqa: E402  [원문 번호 2026-12-29] 지적 차례와 번호
 import wl_reply_eval  # noqa: E402  [회신 평가 2026-12-27] 경고서한의 회신 평가 글을 문서 끝에 모은다
 from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
 from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexNow]
@@ -982,8 +983,9 @@ def _inspection_view(card: dict[str, Any], tr: Translator, lang: str) -> "dict[s
     mfds = dd.get("type") == "gmp_deficiencies"
     sev_label = _INSPECTION_SEV_LABEL_MFDS if mfds else _INSPECTION_SEV_LABEL
     sev_text = {s: tr(label) for s, label in sev_label.items()}
-    if mfds and lang == DEFAULT_LANG:
-        # 영문 카탈로그의 "중대"는 FDA 실사 결과(Official action)라 그 키를 쓰면 영문이 틀린다.
+    if lang == DEFAULT_LANG:
+        # 식약처 원문도 EU·MHRA 카드 본문도 '중대'로 쓴다. 영문 카탈로그의 "중대"는
+        # FDA 실사 결과(Official action)라 그 키를 쓰면 영문이 틀린다.
         sev_text["critical"] = "중대"
     chips: list[dict[str, Any]] = []
     conflict = _count_conflict(card)   # 다른 칸과 어긋난 건수는 화면에 쓰지 않는다
@@ -3840,6 +3842,17 @@ def _load_firm_names_ko(p: Path = FIRM_NAMES_KO_FILE) -> "list[dict[str, Any]]":
     if d.get("schema") != "grm-firm-names-ko/v1":
         raise ValueError(f"{p}: schema {d.get('schema')!r}")
     return list(d.get("names") or [])
+
+
+def firm_screen_names_ko() -> dict[str, str]:
+    """국문 업체 화면이 이름 앞에 놓을 국문 이름 — {영문 업체 키: 국문 이름}.
+
+    식약처 자료로 확인한 것만 온다(firm_ko_en.json 의 짝 + firm_names_ko.json 의 screens). 없는 업체는 영문 그대로 둔다."""
+    out = {k: r["ko"] for r in json.loads(FIRM_KO_EN_FILE.read_text(encoding="utf-8"))["firms"]
+           for k in r.get("en_keys") or []}
+    for r in json.loads(FIRM_NAMES_KO_FILE.read_text(encoding="utf-8")).get("screens") or []:
+        out.update({k: r["ko"] for k in r["keys"]})
+    return dict(sorted(out.items()))
 
 
 SEARCH_ALIASES_FILE = "search_aliases.json"
@@ -7037,7 +7050,7 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
             "firm_name": target.get("firm_name") or "",
             "agency": target.get("agency") or "",
             "date": doc_display_date(target),
-            "excerpt": _excerpt(body), "no": numbers.get(src_fid),   # 회신 평가에는 번호가 없다
+            "excerpt": _excerpt(body), "no": numbers.get(src_fid),   # 원문 번호를 아는 지적만
         })
         if len(out) >= limit:
             break
@@ -7459,6 +7472,16 @@ def request_rows(requests: "list[str]") -> "list[dict[str, Any]]":
     return out
 
 
+_O_MARK = re.compile(r"(?<=\s)o (?=\S)")
+
+
+def break_o_items(html: Markup) -> Markup:
+    """줄바꿈 없이 이어 붙은 경고서한의 둘째 단계 글머리표 'o' 앞에서 줄을 바꾼다. 글자는 그대로다.
+
+    마지막 항목이 어디서 끝나는지는 원문에 없으므로 목록 칸으로 묶지 않고 줄만 나눈다(request_rows 가 못 나눈 글)."""
+    return Markup(_O_MARK.sub("<br>o ", str(html)))
+
+
 def doc_finding_anatomy(doc: dict[str, Any], f: dict[str, Any], lang: str,
                         link) -> "dict[str, Any] | None":
     """경고서한 지적 1건을 '지적 내용·회사 회신·FDA 판단·FDA 요구'로 나눈 표시용 뷰.
@@ -7607,7 +7630,8 @@ def load_findings_docs(path: Path = FINDINGS_DOCS_FILE) -> "dict[str, Any] | Non
     # DB 업체명에 엔티티가 글자로 남은 행이 있다("Dr. Reddy&#039;s"). 템플릿이 다시 이스케이프하므로 여기서 되돌린다.
     for row in (*(obj.get("documents") or []), *(obj.get("firm_records") or [])):
         if row.get("firm_name"):
-            row["firm_name"] = _unescape_entities(row["firm_name"])
+            # 원천이 주소와 함께 적은 이름 끝에 남은 쉼표("Region Care, Inc.,")는 화면에서만 뗀다.
+            row["firm_name"] = _unescape_entities(row["firm_name"]).rstrip(" ,")
     return obj
 
 
@@ -7711,6 +7735,15 @@ def doc_source_label(doc: dict[str, Any]) -> str:
     return src
 
 
+def doc_heading_label(doc: dict[str, Any], tr: Translator = _KO) -> str:
+    """문서 화면 제목·머리글의 문서종류. 식약처 문서는 `source` 가 기관 코드뿐이라 문서 id 접두로 가른 종류를 쓴다
+    (업체 화면의 묶음 이름과 같은 말: 식약처 GMP 실사·식약처 행정처분). 종류를 모르면 빈 문자열."""
+    if (doc.get("agency") or "").strip().upper() == "MFDS" and not doc_source_label(doc):
+        if (doc.get("document_id") or "").startswith(("gmpinspect-", "admin-", "recall-")):
+            return tr(dict(FIRM_DOC_KINDS)[firm_doc_kind(doc)])
+    return doc_source_label(doc)
+
+
 def serp_width(text: str) -> int:
     """검색 결과 표시폭 근사 — 한글·CJK 는 라틴의 약 두 배 자리를 차지한다.
 
@@ -7767,7 +7800,7 @@ TITLE_SOURCE_SHORT = {
 def title_source_label(doc: dict[str, Any], tr: Translator = _KO) -> str:
     """`<title>` 에 쓰는 문서종류 — 표에 있으면 짧은 말로, 없으면 화면과 같은 값."""
     short = TITLE_SOURCE_SHORT.get(doc_source_label(doc))
-    return tr(short) if short else doc_source_label(doc)
+    return tr(short) if short else doc_heading_label(doc, tr)
 
 
 def build_doc_page_titles(documents: list[dict[str, Any]],
@@ -10556,6 +10589,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 선다). 스키마가 어긋나면 로더가 실패한다 — 빈 페이지 수십 장을 내보내지 않는다.
     facets_en = restrict_facets_to_tree(load_findings_facets(FINDINGS_FACETS_EN_FILE), facets)
     docs_data = load_findings_docs()
+    finding_order.attach(docs_data)
     ncr_labels = attach_ncr_notes(docs_data)
     # [회신 평가 2026-12-27 · 대표 승인] FDA 가 회신을 평가한 글을 문서 끝에 모은다. 어긋난 글은 평소처럼 지적으로 보인다.
     for _p in wl_reply_eval.attach(docs_data):
@@ -12037,12 +12071,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 # [WL 해부 2026-10-31] 지적마다 한 번에 처리한다 — 용어 링크는 페이지에서
                 # 첫 곳 하나라, 나눈 지적과 안 나눈 지적을 따로 돌리면 링크 위치가 바뀐다.
                 _link = (lambda t: link_terms_in_text(t, _sel, _pp.rel_root, _used, lang=_lg))
+                if doc.get("source") == "FDA Warning Letter":
+                    _link = (lambda t: break_o_items(link_terms_in_text(t, _sel, _pp.rel_root, _used, lang=_lg)))
                 _views = []
                 for f in _doc.get("findings") or []:
                     _a = doc_finding_anatomy(doc, f, _lg, _link)
                     _views.append(_a if _a is not None else {"body": _link(finding_body(f, _lg))})
                 _anat = _views if any("lead" in v for v in _views) else None
-                _reply_eval = wl_reply_eval.view(doc, _lg, lambda t: _link(hide_reply_address(t)))
+                _reply_eval = wl_reply_eval.view(doc, _lg, lambda t: _link(hide_reply_address(t)), _tr)
                 # [UI 2단 2026-11-12] 관련 용어 칸 — 본문에 실제로 링크된 용어만(선정 순서).
                 _doc_terms = [{"id": tid, "label": surface} for surface, tid in _sel
                               if tid in _used]
@@ -12091,7 +12127,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # [신뢰 신호 2026-12-11] 'GRM 수록 기준일' — 스냅샷 재측정일(문서별 수집일은 데이터에 없다).
                     measured_on=docs_data.get("measured_on", ""),
                     google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare or _doc_a2,
-                    source_label=doc_source_label(doc),
+                    source_label=doc_heading_label(doc, _tr),
                     # [실사관 표기 · 정적 문서 페이지 2026-08-31] 최대 3명 + "외 N명"
                     # 조립된 표시 문자열(빈 값이면 템플릿이 행 자체를 렌더하지 않는다).
                     inspector_line=doc_inspector_line(doc, _tr),
@@ -12115,6 +12151,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # 지적이 하나도 없으면 None → 템플릿은 종전 문단만 낸다(바이트 불변).
                     finding_anatomies=_anat,
                     reply_eval=_reply_eval,
+                    finding_nos=finding_order.numbers(doc),
                     # [B1] 이 업체의 정적 페이지가 있으면 그리로(색인 가능·팔로우),
                     # 없으면 종전대로 조회 화면으로(nofollow) — 템플릿이 가른다.
                     # [다국어] 그 언어 트리에 있는 것만 잇는다(_firm_slug_for).
@@ -12127,7 +12164,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # [영문 483 정적 상세 2026-12-14 · 대표 결정] 영문은 상세를 HTML 에 직접 싣는다
                     # (검색엔진이 본다). 정적으로 실린 지적은 런타임이 다시 붙이지 않는다(.fd-detail 검사).
                     # 국문은 종전대로 런타임(detail_text_ko). 구글 개방 판정은 이 값을 보지 않는다(K1 4주 뒤 별도 결정).
-                    static_details=(doc_static_details(doc, finding_details_en, partial_detail_ids)
+                    static_details=(doc_static_details(_doc, finding_details_en, partial_detail_ids)
                                     if _lg != DEFAULT_LANG and doc.get("source") == "FDA 483"
                                     else None),
                     detail_partial_ids=sorted(
@@ -12170,6 +12207,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             written.append("assets/firm-alerts.json")
         _gmp_snapshot = load_mfds_gmp_certs(MFDS_GMP_CERT_FILE) if render_doc_pages else None
         gmp_certs_on = (_gmp_snapshot or {}).get("measured_on", "")
+        _names_ko = firm_screen_names_ko()
         gmp_certs_by_key = firm_gmp_current(firm_gmp_cert_index(_gmp_snapshot, _canonical_firm_key), gmp_certs_on)
         if render_doc_pages:
             for _lg, _fps in ((DEFAULT_LANG, firm_pages), ("en", en_firm_pages)):
@@ -12201,9 +12239,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         "categories": [_tr(c) for c in fp["categories"]]}
                     _fp["groups"] = firm_doc_groups(_fp["documents"])
                     firm_page = _mkpage(f"findings/firm/{fp['slug']}/")
+                    _name_ko = _names_ko.get(fp["key"], "") if _lg == DEFAULT_LANG else ""
+                    _full_name = f"{_name_ko} {fp['name']}".strip()  # 제목·길 안내: 국문 이름 먼저
                     _emit("findings_firm_page.html", firm_page,
                          next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
-                         page_title=_tr("{name} 지적사항 이력 · GRM", name=fp["name"]),
+                         page_title=_tr("{name} 지적사항 이력 · GRM", name=_full_name),
                          nav_active="findings",
                          description=_tr(
                              "{name}의 공개 문서 {d}건에서 확인된 지적 {n}건을 우리말로"
@@ -12216,8 +12256,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                          # [B2] 화면 빵부스러기와 동일(findings_firm_page.html).
                          json_ld=firm_page.breadcrumb_json_ld([
                              (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
-                             (_tr("업체"), "findings/firm/"), (fp["name"], "")]),
+                             (_tr("업체"), "findings/firm/"), (_full_name, "")]),
                          firm=_fp, agency_labels=agency_labels_by_lang[_lg],
+                         firm_name_ko=_name_ko,
                          google_noindex=google_noindex_firm_page(fp, _lg),
                          similar_firms=firm_similar_view(
                              [d for d in fp["documents"] if d.get("slug")],

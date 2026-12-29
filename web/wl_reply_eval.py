@@ -20,8 +20,11 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
+
+import finding_order
 
 DATA_FILE = Path(__file__).resolve().parent / "data" / "wl_reply_eval.json"
 SCHEMA_VERSION = "grm-wl-reply-eval/v1"
@@ -34,10 +37,10 @@ MARKS = re.compile(r"(?:[CD]\. (?:Corrective Actions|시정조치(?:\(Corrective
 
 LABELS = {
     "ko": {"title": "FDA의 회신 평가", "also": "FDA가 함께 적은 내용", "common": "공통 안내", "count": "{n}건",
-           "finding": "지적 {n}",
+           "finding": "지적",
            "info": "정보·증빙이 부족한 회신", "skip": "다루지 않은 내용", "weak": "미흡한 시정조치"},
     "en": {"title": "FDA’s assessment of the response", "also": "Also stated by FDA", "common": "Standard notice", "count": "{n}",
-           "finding": "Finding {n}",
+           "finding": "Finding",
            "info": "Insufficient information or documentation", "skip": "Not addressed", "weak": "Deficient corrective actions"},
 }
 #: 접은 칸의 이름에 적는 주제 — 접힌 글에 그 말이 있을 때만.
@@ -117,9 +120,9 @@ def problems(docs_data: dict[str, Any]) -> list[str]:
 
 
 def shown_findings(doc: dict[str, Any]) -> list[dict[str, Any]]:
-    """화면의 지적 목록 — 회신 평가를 뺀 것(번호는 이 순서). 평가가 뒤에 붙은 지적은 지적 부분만 남긴 사본."""
+    """화면의 지적 목록 — 원문 차례(finding_order), 회신 평가를 뺀 것. 평가가 뒤에 붙은 지적은 지적 부분만 남긴 사본."""
     ev = doc.get("reply_eval")
-    findings = doc.get("findings") or []
+    findings = finding_order.in_order(doc, doc.get("findings") or [])
     if not ev:
         return findings
     host = {i["finding_id"]: i for i in ev["items"] if i.get("finding")}
@@ -136,7 +139,21 @@ def shown_findings(doc: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def finding_numbers(doc: dict[str, Any]) -> dict[str, int]:
-    return {f.get("finding_id"): i for i, f in enumerate(shown_findings(doc), 1)}
+    """다른 자리에서 지적을 가리킬 때 쓰는 원문 번호. 모르거나 한 문서에 둘 이상인 번호는 뺀다."""
+    nos = finding_order.numbers(doc)
+    seen = Counter(nos.values())
+    return {f["finding_id"]: nos[f["finding_id"]] for f in shown_findings(doc) if seen[nos.get(f.get("finding_id"))] == 1}
+
+
+def finding_ref(doc: dict[str, Any], finding_id: str, nos: dict[str, int], lang: str,
+                tr: Callable[[str], str] = str) -> str:
+    """'지적 3'. 번호를 모르면 분류로 가리킨다('지적 · 컴퓨터화시스템')."""
+    word = LABELS[lang]["finding"]
+    no = nos.get(finding_id)
+    if no:
+        return f"{word} {no}"
+    cat = next((f.get("category_label_ko") or "" for f in doc["findings"] if f["finding_id"] == finding_id), "")
+    return f"{word} · {tr(cat)}" if cat else word
 
 
 def anchor(item: dict[str, Any]) -> str:
@@ -149,7 +166,8 @@ def _sentence(text: str) -> str:
     return re.sub(r"[\s:….,]+$", "", text) + "."
 
 
-def view(doc: dict[str, Any], lang: str, show: Callable[[str], Any]) -> "dict[str, Any] | None":
+def view(doc: dict[str, Any], lang: str, show: Callable[[str], Any],
+         tr: Callable[[str], str] = str) -> "dict[str, Any] | None":
     """문서 끝 두 칸의 뷰. `show` 는 글 조각을 화면 글로 바꾸는 함수(회신 주소 숨김·용어 링크) — 화면 순서대로 부른다."""
     ev = doc.get("reply_eval")
     if not ev:
@@ -157,6 +175,7 @@ def view(doc: dict[str, Any], lang: str, show: Callable[[str], Any]) -> "dict[st
     lab, field = LABELS[lang], LANG_FIELD[lang]
     by_id = {f["finding_id"]: f for f in doc["findings"]}
     nos = finding_numbers(doc)
+    on_page = {f["finding_id"] for f in shown_findings(doc)}
     intro: list[str] = []
     also: list[str] = []
     common: list[str] = []
@@ -176,7 +195,7 @@ def view(doc: dict[str, Any], lang: str, show: Callable[[str], Any]) -> "dict[st
                 reply += t
         if not reply:
             continue
-        pairs = [{"id": p, "label": lab["finding"].format(n=nos[p])} for p in item.get("pairs") or [] if p in nos]
+        pairs = [{"id": p, "label": finding_ref(doc, p, nos, lang, tr)} for p in item.get("pairs") or [] if p in on_page]
         for p in pairs:
             links.setdefault(p["id"], anchor(item))
         rows.setdefault(item.get("group") or "", []).append(

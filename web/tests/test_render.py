@@ -11413,9 +11413,12 @@ class WebFirmPageTest(unittest.TestCase):
         #   머리글의 단정과 자기 화면이 어긋나 있었다.
         #   지키려던 뜻은 "날짜의 정체를 말한다"이지 "그 문장이 있다"가 아니었으므로,
         #   행 라벨이 실제로 붙어 있는지로 잰다 — 화면이 스스로 말하는 편이 더 정확하다.
-        self.assertIn("행마다 날짜의 종류", html)
-        for label in ("공개", "실사"):
-            self.assertIn(label, html, f"타임라인 행이 날짜 종류('{label}')를 적지 않는다")
+        #   [2026-12-29] 머리글의 안내 문장은 뺐다. 문서 줄마다 날짜 바로 옆의 종류를 정본과 대조한다.
+        for key in list(self.expected)[:200]:
+            page = (self.root / render._firm_slug(key) / "index.html").read_text(encoding="utf-8")
+            got = re.findall(r'<span class="ff-doc-when"><span class="ff-doc-dt">([^<]+)</span> ([^<]+)</span>', page)
+            want = [(d["published_date"], "실사" if d["agency"] == "HC" else "공개") for d in self.expected[key]]
+            self.assertEqual(sorted(got), sorted(want), f"{key}: 문서 줄의 날짜 종류")
         self.assertIn("그 시점의 기록입니다", html)  # 후속 시정 고지(11-15 한 줄로)
         self.assertIn(self.data.get("measured_on", ""), html)
 
@@ -11455,7 +11458,7 @@ class WebFirmPageTest(unittest.TestCase):
             html = (self.root / slug / "index.html").read_text(encoding="utf-8")
             rows = html.count('class="ff-doc-row"')
             want = len(self.expected[slug_by_key[slug]])
-            head = re.search(r"규제기관이 공개한 문서 <b>([\d,]+)건</b>", html)
+            head = re.search(r'<p class="ff-lede">공개 문서 <b>([\d,]+)건</b>', html)
             got_head = int(head.group(1).replace(",", "")) if head else -1
             if rows != want or got_head != want:
                 bad.append((slug, want, rows, got_head))
@@ -11868,8 +11871,10 @@ class WebFindingsDocPageTest(unittest.TestCase):
         # [회신 평가 2026-12-27] 명단(wl_reply_eval.json)의 문서는 FDA 의 회신 평가가 문서 끝 칸에 있다. 표본에
         # 들어오는지에 기대지 않고 명단 문서 전부를 국·영 화면에서 같은 엄격함(전체 일치)으로 본다.
         import test_wl_reply_eval as reply_page
+        import finding_order
         import wl_reply_eval
         docs = [dict(d) for d in self.data["documents"]]
+        finding_order.attach({"documents": docs})
         wl_reply_eval.attach({"documents": docs})
         listed = {d["slug"]: d for d in docs if "reply_eval" in d}
         self.assertGreater(len(listed), 0)
@@ -11879,9 +11884,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
             reply_page.check_page(self, en.read_bytes().decode("utf-8"), doc, "en")
 
         checked = split_checked = 0
+        by_slug = {d["slug"]: d for d in docs}
         for doc in self._sample_docs(8):
             if doc["slug"] in listed:
                 continue                                     # 위에서 전체 일치로 확인했다
+            doc = by_slug[doc["slug"]]                       # [원문 번호 2026-12-29] 화면은 원문 차례다
+            doc["findings"] = finding_order.in_order(doc, doc["findings"])
             page = self._page(doc["slug"])
             articles = re.findall(r'<article class="fd-item" id="([^"]+)">(.*?)</article>', page, re.S)
             self.assertEqual([a[0] for a in articles], [f["finding_id"] for f in doc["findings"]],
@@ -12257,10 +12265,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
         ★[B2 2026-08-27] 종전에는 `"{업체} 지적사항"` 이 제목에 그대로 들어있는지로 쟀다.
         그건 **그때의 배치**(업체 바로 뒤가 문서종류 자리)에 묶인 표현이라, 날짜를
         "지적사항" 앞으로 옮기자 지키던 뜻은 멀쩡한데 검사만 깨졌다. 그래서 뜻을 직접
-        잰다 — **업체명과 "지적사항" 사이에 날짜 말고는 아무것도 없다.** 이 형태는 옛
-        배치에서도 참이라(그때는 사이가 빈 문자열) 배치를 또 바꿔도 살아남고, 문서종류를
-        슬쩍 끼워 넣는 변경은 그대로 잡는다.
+        잰다 — 업체명과 "지적사항" 사이에 무엇이 있는지.
+
+        [2026-12-29] 문서 id 접두가 종류를 말해 주므로(gmpinspect-·admin-) 이제 그 종류를 적는다.
+        사이에는 **그 접두에 맞는 종류와 날짜만** 있어야 한다 — 다른 말이나 틀린 종류는 그대로 잡는다.
         """
+        kinds = {"gmpinspect": "식약처 GMP 실사", "admin": "식약처 행정처분", "recall": "식약처 회수"}
         checked = 0
         for doc in self.data["documents"]:
             if (doc.get("source") or "").upper() != (doc.get("agency") or "").upper():
@@ -12274,10 +12284,12 @@ class WebFindingsDocPageTest(unittest.TestCase):
             firm = render.title_firm_name(doc["firm_name"])
             self.assertIn(firm, title, doc["slug"])
             between = title.split(firm, 1)[1].split(" 지적사항", 1)[0].strip()
+            kind = kinds[doc["document_id"].split("-", 1)[0]]
             self.assertRegex(
-                between, r"^(\(\d{4}-\d{2}-\d{2}\))?$",
-                f'업체명과 "지적사항" 사이에 문서종류가 끼어들었다: '
-                f'{doc["slug"]} — {between!r}')
+                between, rf"^{kind} \(\d{{4}}-\d{{2}}-\d{{2}}\)$",
+                f'제목의 문서종류가 문서 id 와 다르다: {doc["slug"]} — {between!r}')
+            h1 = re.search(r'<h1 class="fd-h1">(.*?)</h1>', html, re.S).group(1)
+            self.assertTrue(h1.endswith(f"&mdash; {kind} 지적사항"), h1)
         self.assertGreater(checked, 0, "기관 코드가 source 인 문서가 없다(배선 확인)")
 
     def test_real_document_types_are_kept(self):
@@ -13536,9 +13548,12 @@ class WebSiteQa1224Test(unittest.TestCase):
         self.assertIn(".mt-tb thead{display:none}", read("templates/partials/monthly_topics_style.html"))
         self.assertIn("e.key==='Escape'&&_nm.classList.contains('open')", read("templates/base.html"))
         for name, c in (("findings_clause", "fx"), ("findings_clause_eu", "fx"), ("findings_clause_index", "fx"),
-                        ("findings_facet", "fx"), ("findings_doc_list", "dl"),
-                        ("findings_firm_page", "ff")):
+                        ("findings_facet", "fx"), ("findings_doc_list", "dl")):
             self.assertIn(f".{c}-crumb + .kick{{margin-top:18px}}", read(f"templates/{name}.html"), name)
+        # 업체 화면은 국문에 영문 줄이 없어 제목이 바로 온다 — 길 안내·수입경보 상자 아래 간격을 둘 다 지킨다.
+        firm_page = read("templates/findings_firm_page.html")
+        self.assertIn(".ff-crumb + .kick,.ff-crumb + .ff-h1{margin-top:18px}", firm_page)
+        self.assertIn(".ff-ia + .kick,.ff-ia + .ff-h1{margin-top:34px}", firm_page)
         # [내용부터 2026-12-28 · 대표 승인] 지적 문서 화면은 제목 위 영문 줄을 뺐다 — 다시 생기면 위 규칙도 함께 필요하다.
         self.assertNotIn('class="kick"', read("templates/findings_doc.html"))
         base = read("templates/base.html")
@@ -19306,16 +19321,25 @@ class WebEnFirmPageTest(unittest.TestCase):
             self.assertIn(core, en_name, f"{slug}: 두 트리가 다른 업체를 가리킨다")
 
     def test_counts_are_recomputed_from_the_english_document_set(self):
-        """머리 숫자와 실제로 실린 문서 수가 같아야 한다(한 페이지 안의 두 숫자)."""
+        """머리의 문서·지적 수가 실제로 실린 문서 줄, 그 문서들의 지적 수 합과 같아야 한다."""
+        in_doc = {d["slug"]: len(d["findings"]) for d in render.load_findings_docs()["documents"]}
         checked = 0
         for slug in sorted(self.en_slugs):
             en = (self.en_dir / slug / "index.html").read_text(encoding="utf-8")
-            rows = en.count('class="ff-doc-row"')
-            m = re.search(r"<b>([\d,]+) documents?</b>", en)
-            if not m:
-                continue
-            self.assertEqual(int(m.group(1).replace(",", "")), rows,
+            rows = en.split('class="ff-doc-row"')[1:]
+            m = re.search(r'<p class="ff-lede">Documents <b>([\d,]+)</b> · Findings <b>([\d,]+)</b></p>', en)
+            self.assertIsNotNone(m, f"{slug}: 머리 숫자가 없다")
+            self.assertEqual(int(m.group(1).replace(",", "")), len(rows),
                              f"{slug}: 머리 숫자와 문서 목록이 어긋난다")
+            # 문서 페이지가 있는 줄은 정본의 지적 수, 없는 줄은 그 줄에 적힌 지적 수로 더한다.
+            total = 0
+            for row in rows:
+                link = re.search(r'<a class="ff-doc" href="[^"]*/([^"/]+)/"', row)
+                n = re.search(r'class="ff-doc-n">([\d,]+) finding', row)
+                total += (in_doc[link.group(1)] if link
+                          else int(n.group(1).replace(",", "")) if n else 0)
+            self.assertEqual(int(m.group(2).replace(",", "")), total,
+                             f"{slug}: 머리 지적 수와 실린 문서의 지적 수가 어긋난다")
             # ★그리고 실린 문서가 **영어판에 실재**해야 한다. 머리와 목록이 함께
             #   한국어 집합이면 둘끼리는 맞으므로 위 검사만으로는 안 잡힌다 —
             #   그때 목록의 링크는 영어판에 없는 문서를 가리킨다.

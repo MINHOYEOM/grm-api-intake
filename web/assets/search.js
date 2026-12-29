@@ -140,7 +140,7 @@
     noteEl.classList.toggle("is-err", kind === "err");
   }
 
-  // 고쳐 찾았다는 말은 검색창 바로 아래(업체·용어 칸 위), 나머지 안내는 결과 자리에 둔다.
+  // 고쳐 찾았다는 말·비슷한 이름만 있다는 말은 검색창 바로 아래(업체·용어 칸 위), 나머지 안내는 결과 자리에 둔다.
   function fixed(from, to) { return { fix: _t("‘{from}’ 결과가 없어 ‘{fixed}’(으)로 찾았습니다.", { from: from, fixed: to }) }; }
   function say(note) {
     var fix = note && note.fix;
@@ -1722,10 +1722,9 @@
         }
         setBusy(false);
         hitsEl.textContent = "";   // 기다리는 동안 그린 회색 막대를 지운다
-        renderFirms(f, lk);
-        noteBox("zero");
-        noteEl.hidden = false;
-        noteEl.textContent = _t("‘{q}’ 결과가 없습니다. 비슷한 이름의 업체에서 고르십시오.", { q: Q });
+        say({ fix: _t("‘{q}’ 결과가 없습니다.", { q: Q }) });
+        renderFirms(f, lk);   // 바로 아래 '비슷한 이름의 업체' 칸 — 이름을 누르면 그 업체로 간다
+        $("sr-hits-sec").hidden = true;   // 보일 문장이 없으니 빈 제목도 두지 않는다
         logTerm(0);
       }).catch(function () { legacy(lk, ranked); });
       return;

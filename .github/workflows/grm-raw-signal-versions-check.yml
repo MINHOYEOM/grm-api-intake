@@ -123,8 +123,8 @@ jobs:
         run: |
           sudo -u postgres createdb firm_event_same_plant_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_event_same_plant_test -f tests/sql/firm_event_same_plant.sql
-      # [231 2026-12-29] 업체 화면 — 캐나다 보고서의 시설 이름·도시(공개 문서만·원본 표는 닫힌 채)·되돌리기.
-      - name: Check Health Canada site names (231) in an isolated PostgreSQL database
+      # [229 2026-12-29] 업체 화면 — 캐나다 보고서의 시설 이름·도시(공개 문서만·원본 표는 닫힌 채)·되돌리기.
+      - name: Check Health Canada site names (229) in an isolated PostgreSQL database
         run: |
           sudo -u postgres createdb firm_hc_sites_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_hc_sites_test -f tests/sql/firm_hc_sites.sql

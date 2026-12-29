@@ -26,18 +26,29 @@ class Migration227(unittest.TestCase):
         for sql in (UP, DOWN):
             self.assertIn("revoke all on function public.member_signal_list_for(uuid, text) "
                           "from public, anon, authenticated, service_role;", sql)
-        # 여는 것은 표지 함수 하나, 서버 열쇠에만
+        # 여는 것은 회사 찾기(회원·서버)와 표지 함수(서버 열쇠만) 둘
         self.assertEqual(re.findall(r"grant\s+execute[^;]*;", UP),
-                         ["grant execute on function public.mfds_member_signal_own_ready() to service_role;"])
+                         ["grant execute on function public.member_firm_search(text, integer) to authenticated, service_role;",
+                          "grant execute on function public.mfds_member_signal_own_ready() to service_role;"])
+        self.assertIn("revoke all on function public.member_firm_search(text, integer) from public, anon, authenticated;", UP)
         self.assertNotRegex(DOWN, r"grant\s+execute")
         self.assertIn("drop function if exists public.mfds_member_signal_own_ready();", DOWN)
+        self.assertIn("drop function if exists public.member_firm_search(text, integer);", DOWN)
         self.assertIn("security definer", body(UP))
         self.assertIn("set search_path = public", body(UP))
+
+    def test_every_item_kind_carries_firm_keys(self) -> None:
+        # 알림(225)이 회사별 등록 시각으로 가른다 — 재평가·원료 규제·회수·처분·실사 네 갈래 모두
+        b = body(UP)
+        self.assertEqual(b.count("'firm_keys',"), 3)                      # picked·own·insp
+        self.assertIn("where p.entp_key = pk.k", b)                      # 원료 규제는 회사마다 exists
+        self.assertNotIn("other_firms, o.firm_keys", b)
 
     def test_kinds_and_only_own_link_sources(self) -> None:
         b = body(UP)
         self.assertIn("'kinds', '[\"term\"]'::jsonb", b)
         self.assertIn("'kinds', '[\"own\"]'::jsonb", b)
+        self.assertIn("'kinds', '[\"inspection\"]'::jsonb", b)   # 실사는 회수·처분과 다른 갈래
         self.assertIn("where st.job = 'signal_link'", b)
         # 원문 본문(raw_json·row_json)은 옮기지 않는다
         self.assertNotIn("raw_json", b)
@@ -67,7 +78,13 @@ class Migration227(unittest.TestCase):
         # 허가 자료에 없는 자기 회사 제품: 업체 키가 회원 회사 키와 같고 비지 않을 때만, 허가 표에 있는 품목은 own_link 몫
         b = body(UP)
         self.assertIn("public.mfds_entp_key(sp.firm_name) <> ''", b)
-        self.assertIn("public.mfds_entp_key(sp.firm_name) in (select distinct p.entp_key from prods p)", b)
+        # 회사 단위 열쇠는 허가 제품이 아니라 등록한 회사 키(허가 제품 0개 회사도)
+        self.assertIn("public.mfds_entp_key(sp.firm_name) in (select k from fkeys)", b)
+        self.assertIn("public.mfds_entp_key(sc.firm_name) in (select k from fkeys)", b)
+        self.assertNotIn("select distinct p.entp_key from prods p", b)
+        # '키|-' 는 그 키의 허가번호가 하나뿐일 때만 제품을 잇는다
+        self.assertRegex(b, r"f\.no = '-' and \(select count\(distinct coalesce\(j\.entp_no, '-'\)\) "
+                            r"from public\.mfds_permit_item j\s+where j\.entp_key = f\.k\) = 1")
         # 이 회사 허가 품목이 아니면(코드가 없거나 허가 표에 없거나 다른 회사 것) 허가 목록에서 찾지 못한 제품
         self.assertRegex(b, r"not exists \(select 1 from public\.mfds_permit_item i\s+where i\.item_seq = sp\.item_seq "
                             r"and i\.entp_key = public\.mfds_entp_key\(sp\.firm_name\)\)")

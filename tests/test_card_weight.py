@@ -218,7 +218,11 @@ class FindingTotalTest(unittest.TestCase):
         self.assertEqual(render._finding_tag(bad, render._KO, None), "")
         short = self._card483(n=1, rows=("가(관찰 1)",), summary="Form 483(관찰사항 4건)을 발행했다.")
         self.assertEqual(cw.finding_total_problems(short), ["맨 위 1건인데 요약은 4건"])
-        neva = next(c for c in self._brief("2026_11_30")["cards"] if c["id"] == "fda483-196254")
+        fixed = next(c for c in self._brief("2026_11_30")["cards"] if c["id"] == "fda483-196254")
+        self.assertEqual(cw.finding_total_problems(fixed), [])       # 원문대로 고친 발행본은 어긋남이 없다
+        # 고치기 전처럼 요약과 목록의 건수가 어긋난 카드
+        neva = {**fixed, "summary": fixed["summary"].replace("관찰사항 2건", "관찰사항 8건")}
+        self.assertNotEqual(neva["summary"], fixed["summary"])
         en = render.Translator("en")
         for v in (render._card_view(neva), render._card_view(neva, en, "en")):   # 두 언어 모두 숨긴다
             self.assertTrue(v["count_conflict"])

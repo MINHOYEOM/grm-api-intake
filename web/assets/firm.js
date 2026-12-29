@@ -238,7 +238,7 @@
   // 종전 링크 동작을 그대로 유지한다(조용한 하위호환 — 프로파일 본기능 무장애).
   var activeCat = null;
   var LAST_DOCS = [];
-  var LAST_HC = {};   // [231] 캐나다 실사 보고서의 시설 이름·도시 {raw_signal_id: {name, city, state}}
+  var LAST_HC = {};   // [229] 캐나다 실사 보고서의 시설 이름·도시 {raw_signal_id: {name, city, state}}
   // [P1.5-3] 실사 응답은 프로파일 렌더 **뒤에** 별도 RPC 로 도착한다(063).
   // 도착 전에는 문서만 그리고, 도착하면 같은 목록을 다시 그린다. null = 아직
   // 모름(또는 실패) — 0건과 구분해야 "확인된 기록 없음" 문장을 언제 쓸지 갈린다.
@@ -935,7 +935,7 @@
     t.appendChild(el("span", "fp-tl-kind", doc.source === "FDA 483" ? "483" : _t("문서{s}", { n: 1 })));
     t.appendChild(document.createTextNode(docName(doc.source)));
     b.appendChild(t);
-    // [231] 캐나다 보고서는 시설번호가 없지만 원문에 도시가 있다 — 같은 날 여러 도시를 실사한 줄이 똑같아 보이지 않게 적는다.
+    // [229] 캐나다 보고서는 시설번호가 없지만 원문에 도시가 있다 — 같은 날 여러 도시를 실사한 줄이 똑같아 보이지 않게 적는다.
     var s = evSiteLine({ site: LAST_HC[doc.raw_signal_id] || null }, ctx.manySites, ctx.oneSite);
     if (s) b.appendChild(s);
     b.appendChild(evDocBox(doc, ""));
@@ -1847,7 +1847,10 @@
       last = t.last_inspection_end_date || "";
     }
     // [203] 국내 기록 건수(묶기 전 문서 수) · 유효한 적합판정 곳 수 — 0 인 항목은 적지 않는다.
+    // 다른 등록 이름의 실사는 맨 앞에 둔다(이 업체 실사 수 바로 뒤).
     var kr = [];
+    if (other) kr.push(otherOai
+      ? _t("다른 등록 이름의 실사 {n}건(OAI {k}건)", { n: other, k: otherOai }) : _t("다른 등록 이름의 실사 {n}건", { n: other }));
     if (historyMode()) {
       var nR = 0, nA = 0, nG = 0;
       mfdsEvents().forEach(function (e) {
@@ -1864,14 +1867,12 @@
       var nC = mfdsCerts().length;
       if (nC) kr.push(_t("적합판정 {n}곳", { n: nC }));
     }
-    if (!total && !other && !kr.length) { inspSubEl.textContent = ""; return; }
+    if (!total && !kr.length) { inspSubEl.textContent = ""; return; }
     var sub_ = "";
     if (total) {
       sub_ = _t("실사 {n}건", { n: total });
       if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     }
-    if (other) sub_ += (sub_ ? " · " : "") + (otherOai
-      ? _t("다른 등록 이름의 실사 {n}건(OAI {k}건)", { n: other, k: otherOai }) : _t("다른 등록 이름의 실사 {n}건", { n: other }));
     if (kr.length) sub_ += (sub_ ? " · " : "") + kr.join(" · ");
     inspSubEl.textContent = sub_;
     if (first && last) {
@@ -1958,7 +1959,7 @@
     }).catch(function () { /* 종전 화면 */ });
   }
 
-  // [231] firm_hc_sites — 캐나다 보고서가 있는 화면만 묻는다. 실패(미적용 404 포함)하면 종전 화면 그대로.
+  // [229] firm_hc_sites — 캐나다 보고서가 있는 화면만 묻는다. 실패(미적용 404 포함)하면 종전 화면 그대로.
   function loadHcSites() {
     var refs = LAST_DOCS.filter(function (d) { return d && d.source === "Health Canada Inspection" && d.raw_signal_id; })
       .map(function (d) { return d.raw_signal_id; });

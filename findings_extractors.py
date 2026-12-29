@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 import grm_findings as gf
+import mfds_person_names
 import ncr_deficiencies
 from wl_body_text import main_body
 from wl_manual_spans import WL_LEADS, WL_SPANS, WL_SPANS_ONLY
@@ -1203,6 +1204,7 @@ def _from_mfds_admin_action(
     # 의 IntakeItem.type_or_class="admin-action" 이 row_json 에 "type_or_class" 로 실리지만,
     # raw 필드 자체(ADM_DISPS_SEQ + EXPOSE_CONT/admin_body_full)가 이 소스의 더 안정적인
     # 지문이다 -- collect_mfds_admin_action.py _document_id/_body 와 동일 필드).
+    raw = mfds_person_names.mask_admin_raw(raw)      # 글을 내기 직전 — 원자료는 그대로
     adm_seq = _compact(raw.get("ADM_DISPS_SEQ"))
     expose_cont = _compact(raw.get("EXPOSE_CONT"))
     admin_body_full_raw = str(raw.get("admin_body_full") or "")
@@ -2060,6 +2062,10 @@ def _wl_item_and_section_anchors(text: str) -> list[tuple[int, int]]:
 # [2026-12-29] 번호가 1 부터 다시 시작하는 서한은 그 앞에 다음 목록의 제목이나 공장 이름이 마침표 없이 온다('… download ). Ultra Seal
 # Corporation 1. Your firm …'). 앞 지적의 끝에 붙어 있었다(저장 서한 중 2통 3건). 문장이 끝난 뒤 첫 글자가 대문자인 낱말만 이어질 때만 뗀다.
 _WL_NEXT_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){2,8}$")
+# 번호가 이어지는 중간에도 절 제목이 낀다("2. … should be included. Finished Drug Product CGMP Violations 3. Your firm …"). 회사·제품 이름과
+# 헷갈리지 않게 Violations·Deviations 로 끝나는 제목만 뗀다. "III. Conclusion" 은 맺음말을 자른 뒤 절 번호만 남는다.
+_WL_MID_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){1,8}(?:Violations|Deviations) $")
+_WL_TRAILING_SECTION_NUMBER_RE = re.compile(r"(?<=[.?!] )[IVX]{1,5}\.\s*$")
 
 
 def _split_wl_violation_blocks(text: str) -> list[str]:
@@ -2078,6 +2084,9 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
         block = text[content_start:end]
         if re.match(r"1\. ", text[end:]):
             block = _WL_NEXT_LIST_TITLE_RE.sub("", block)
+        if re.match(r"\d{1,2}\. ", text[end:]):
+            block = _WL_MID_LIST_TITLE_RE.sub("", block)
+        block = _WL_TRAILING_SECTION_NUMBER_RE.sub("", block)
         blocks.append(block)
     return blocks
 

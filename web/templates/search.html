@@ -54,6 +54,7 @@
 .sr-meta{font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all}
 .sr-meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .sr-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin:18px 0 4px}
+.sr-sec[hidden]{display:none}
 .sr-sec h2{font-size:16px;margin:0;color:var(--ink)}
 .sr-sec a{font-size:14px;color:var(--body);text-decoration:underline;text-underline-offset:3px}
 .sr-hits{list-style:none;margin:0;padding:0}
@@ -145,7 +146,7 @@
       </div>
     </div>
     <div class="sr-scrim" id="sr-scrim" hidden></div>
-    <div class="sr-sec"><h2 id="sr-hits-h">{{ _("지적 문장") }}</h2><a id="sr-all" href="{{ rel_root }}findings/index.html">{{ _("전체 보기") }}</a></div>
+    <div class="sr-sec" id="sr-hits-sec"><h2 id="sr-hits-h">{{ _("지적 문장") }}</h2><a id="sr-all" href="{{ rel_root }}findings/index.html">{{ _("전체 보기") }}</a></div>
     <ul class="sr-hits" id="sr-hits"></ul>
     <p class="sr-note" id="sr-note">{{ _("업체명, 조항 번호, 용어로 검색합니다. 예: 청정실, 211.192, 감사추적") }}</p>
     <div class="sr-more" id="sr-more" hidden>

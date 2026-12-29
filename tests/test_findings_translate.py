@@ -227,11 +227,20 @@ class ApplyValidationTest(unittest.TestCase):
         self._assert_blocked(plan, "translation_method must be one of")
 
     def test_finding_text_ko_identical_to_finding_text_blocks(self) -> None:
+        # 영문 원문을 그대로 둔 항목은 묶음 전체를 막는다.
+        plan = self._plan()
+        for item in plan["items"]:
+            if item["finding_text"] == "Batch record review was skipped.":
+                item["finding_text_ko"] = item["finding_text"]
+        self._assert_blocked(plan, "identical to finding_text")
+        # [2026-12-29] 한국어 원문을 그대로 둔 항목은 그 항목만 건너뛴다(수는 결과에 남는다). 상세 = test_ko_same_as_source_1229.
         plan = self._plan()
         for item in plan["items"]:
             if item["finding_text"] == "세척 밸리데이션 잔류 기준 미달.":
                 item["finding_text_ko"] = item["finding_text"]
-        self._assert_blocked(plan, "identical to finding_text")
+        result = translate.apply_translations(plan, self.db_path, write_file=False)
+        self.assertTrue(result["ready"], result["errors"])
+        self.assertEqual((result["updated"], result["skipped_ko_same_as_source"]), (2, 1))
 
     def test_one_bad_item_blocks_the_entire_plan(self) -> None:
         """All-or-nothing: a single bad item must block every other, otherwise-valid item."""

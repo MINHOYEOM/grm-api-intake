@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T05:28:04Z",
+ "generated_at": "2026-12-29T05:37:06Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52456656448,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-29T05:28:17Z",
+    "updatedAt": "2026-12-29T05:36:12Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2906)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52456656448"
+   },
+   {
     "databaseId": 52455490985,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/member-firm-search-fast-1229",
     "displayTitle": "231: 회사 찾기 첫 호출 — 공개된 식약처 원문 표(트리거) + 실사 지적 업체 키 색인",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452887583"
-   },
-   {
-    "databaseId": 52452784686,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T04:58:27Z",
-    "updatedAt": "2026-12-29T05:03:52Z",
-    "headBranch": "claude/firm-rows-1229",
-    "displayTitle": "업체 화면: 캐나다 줄에 도시, 공개 기간, 번호 한 번만, 비어 있던 식약처 결과 (229, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452784686"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52457698490,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T05:36:14Z",
+    "updatedAt": "2026-12-29T05:36:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52457698490"
+   },
+   {
     "databaseId": 52456542875,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52444278255"
-   },
-   {
-    "databaseId": 52442258810,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T03:36:22Z",
-    "updatedAt": "2026-12-29T03:39:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52442258810"
    }
   ],
   "grm-findings-translate-apply.yml": [

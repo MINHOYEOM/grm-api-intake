@@ -53,6 +53,7 @@ from collections.abc import Callable
 from typing import Any
 from urllib.parse import urlencode, urljoin
 
+import fda483_page_seam as _seam
 import grm_findings as gf
 import intake_exclusion as _xl
 from site_country_evidence import form_483_country
@@ -3550,6 +3551,50 @@ def _extract_483_observations_from_text(
     return _recover_483_observations(body, m, hints, seen=seen)
 
 
+def _page_seams(text: str, header_hints: dict[str, str] | None = None) -> _seam.Seams:
+    """관찰 목록이 시작된 뒤의 쪽 넘김 양식 덩어리를 걷은 글."""
+    body = normalize_pdf_ligatures(text)
+    starts = [m.start() for m in (_OBS_RE.search(body),) if m]
+    starts += [m.end() for m in (_WE_OBSERVED_RE.search(body), _OBS_MARKER_RECOVERY_RE.search(body)) if m]
+    hints = {k: str((header_hints or {}).get(k) or "") for k in ("establishment_type", "fei_number", "firm_name")}
+    return _seam.clean_page_seams(body, start=min(starts) if starts else len(body), **hints)
+
+
+def extract_483_observations_joined(
+    text: str, header_hints: dict[str, str] | None = None,
+    seen: list[str] | None = None,
+) -> list[dict[str, str]]:
+    """쪽 넘김 양식 글자를 걷고 앞뒤 글을 이은 관찰. 인자·반환은 `_extract_483_observations_from_text` 와 같다.
+
+    [2026-12-29] 일일 수집기가 새로 들어오는 문서에만 쓴다. 이미 공개된 글을 다시 뽑는 도구들은 종전 함수를
+    그대로 쓴다. 결과가 종전과 달라진 문서에는 `fda_483_page_seam` 표지를 실어, 상세 새로고침은
+    `extract_483_observations_for` 로 같은 함수를 고르고 브리프 조립기는 저장된 글을 다시 뽑지 않는다. 종전 결과를 먼저 내고
+    관찰마다 나아진 것만 바꾸므로(`fda483_page_seam.merge_rows`) 종전에 관찰이 없던 문서는 여기서도 없다.
+    """
+    old_seen: list[str] = []
+    old = _extract_483_observations_from_text(text, header_hints, seen=old_seen)
+    rows, rows_seen = old, old_seen
+    if old:
+        seams = _page_seams(text, header_hints)
+        if seams.dropped:
+            new_seen: list[str] = []
+            new = _extract_483_observations_from_text(seams.text, header_hints, seen=new_seen)
+            rows = _seam.merge_rows(old, new, seams, lost_483_text, _is_lost_prose)
+            if [r["number"] for r in rows] != [r["number"] for r in old]:
+                rows_seen = new_seen
+    if seen is not None:
+        seen[:] = rows_seen
+    return rows
+
+
+def extract_483_observations_for(
+    page_seam: bool, text: str, header_hints: dict[str, str] | None = None, seen: list[str] | None = None,
+) -> list[dict[str, str]]:
+    """저장된 문서를 다시 뽑을 때 — 그 문서를 처음 뽑은 함수로 뽑는다(표지 없는 문서는 종전 함수)."""
+    fn = extract_483_observations_joined if page_seam else _extract_483_observations_from_text
+    return fn(text, header_hints, seen=seen)
+
+
 def _with_glyph_first_anchor(body: str, anchors: list[re.Match[str]]) -> list[re.Match[str]]:
     """첫 숫자 표제가 `OBSERVATION 2` 이고 그 앞에 글리프 표제(`OBSERVATION |`)가 있으면 앞에 붙인다.
 
@@ -4308,7 +4353,8 @@ def _to_item(nrow: dict[str, str], excerpt: str,
              observations: list[dict[str, str]] | None = None,
              body_full: str = "", text_status: str = "",
              inspectors: list[str] | None = None,
-             observation_count: int | None | str = "same") -> IntakeItem | None:
+             observation_count: int | None | str = "same",
+             page_seam: bool = False) -> IntakeItem | None:
     """정규화 행(+excerpt) → IntakeItem. 수의/기기/식품 도메인은 None(드롭).
 
     `body_full`(비공백)이면 raw 에 `fda483_body_full` 로 실어 deep_analysis fan-out 입력으로 쓴다
@@ -4410,6 +4456,8 @@ def _to_item(nrow: dict[str, str], excerpt: str,
         # 기본값 "same" = 호출부가 건수를 따로 세지 않음(백필 등 — 스캐폴드가 rows 로 센다).
         if observation_count != "same" and observation_count != len(observations):
             raw_payload["fda_483_observation_count"] = observation_count
+        if page_seam:
+            raw_payload["fda_483_page_seam"] = True   # 쪽 이음새를 이어 뽑은 관찰(extract_483_observations_joined)
     if inspectors:
         raw_payload["fda483_inspectors"] = inspectors   # 서명블록 실사관 이름(결정론·정밀도 최우선)
     if body_full:
@@ -4585,6 +4633,7 @@ def collect_fda_483(
         excerpt = ""
         observations: list[dict[str, str]] = []
         observation_count: int | None | str = "same"
+        page_seam = False
         body_full = ""
         inspectors: list[str] = []
         # [결손 사유 전파 2026-07-20] 본문을 못 얻었을 때 **왜** 못 얻었는지. 종전엔 이 사유가
@@ -4666,9 +4715,11 @@ def collect_fda_483(
                     observations_health["attempted"] += 1
                     obs_seen: list[str] = []
                     observations = (
-                        _extract_483_observations_from_text(text, header_hints, seen=obs_seen)
+                        extract_483_observations_joined(text, header_hints, seen=obs_seen)
                         if text else []
                     )
+                    page_seam = bool(observations) and observations != _extract_483_observations_from_text(
+                        text, header_hints)
                     if observations:
                         observations_health["extracted"] += 1
                         observation_count = fda483_observation_count(observations, obs_seen)
@@ -4703,7 +4754,7 @@ def collect_fda_483(
                         log("WARN", warn + " — 분석층 없이 발행(결정론 상세·요약카드는 유지)")
 
         item = _to_item(nrow, excerpt, observations, body_full, text_status,
-                        inspectors=inspectors, observation_count=observation_count)
+                        inspectors=inspectors, observation_count=observation_count, page_seam=page_seam)
         if item is None and fetched:
             # 버린 문서의 추출 실패는 수집 품질이 아니다 — 시도(attempted)는 실제 비용이라 남기고
             # 실패·경고만 되돌린다. 경보 판정(grm_health)은 failed>0 만 본다.

@@ -560,6 +560,7 @@ grm-api-intake/
 ├─ mfds_recall_existing_ids.py     # 식약처 회수 기존 행 안정 키 조회(DB 읽기 전용)
 ├─ collect_mfds_safety_letter.py   # 공공데이터포털 식약처 안전성 서한 수집기
 ├─ collect_ich.py, collect_who.py, collect_hc.py, collect_fda_483.py, collect_search.py
+├─ fda483_page_seam.py            # [483 쪽 이음새 2026-12-29] 쪽이 바뀌는 자리의 양식 글자를 걷고 앞뒤 본문을 잇는 순수 함수. 새로 들어오는 문서만 쓴다(raw `fda_483_page_seam` 표지)
 ├─ mfds_rule_clause_collect.py   # [식약처 조항 2026-12-16] 「의약품 등의 안전에 관한 규칙」 [별표 1]·[별표 1의2](GMP) 원문을 국가법령정보센터 별표 PDF 에서 받아(메모리에서 파싱 — 회사PC MIP 가 디스크 PDF 를 암호화) 호 단위 `web/data/mfds_rule_gmp.json`(무절단). 조항 페이지 `/findings/clause/mfds-…/` 의 제목·원문 정본. 수동 CLI, 규칙 개정 시 새 flSeq 로 재실행
 ├─ clause_text_collect.py         # [기준 원문 2026-11-15] 21 CFR 210·211(eCFR XML)·EU GMP Part I 1~9장+Annex 1·ICH Q7/Q9(R1)/Q10(PDF)·식약처 「의약품 제조 및 품질관리에 관한 규정」 조문+별표 1~18(국가법령정보센터 화면·첨부 PDF, 키 없이) 원문 → 조항 단위 `web/data/clauses/{cfr21,eu_gmp,ich,mfds_gmp}.json`(무절단·DB 아님) + `translation_queue.json`(국문 번역 대기). 수동 CLI·이용 조건은 `web/data/clauses/SOURCES.md`. EU Annex 11·15·16 용어 조항은 용어마다 한 문단(`EU_ENTRY_HEADS`, 시험 tests/test_clause_glossary_entries_1226.py). ★`library_collect_*` 이름 금지(자료실 플러그인 자동 발견에 걸린다)
 ├─ clause_guidance_collect.py     # [가이던스 조항 2026-12-19] FDA 가이던스(데이터 완전성 Q&A·공정 밸리데이션·OOS·품질시스템·무균공정·품질협약서)·MHRA GXP 데이터 완전성 PDF 줄 행 → 조항 단위 `web/data/clauses/{fda_guidance,mhra_guidance}.json`(무절단). PDF 는 CI 러너에서만 받는다(`dump` 러너·`build` 로컬 순수 함수). 원천·이용 조건은 `web/data/clauses/SOURCES.md`

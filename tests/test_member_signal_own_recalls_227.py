@@ -37,6 +37,13 @@ class Migration227(unittest.TestCase):
         self.assertIn("security definer", body(UP))
         self.assertIn("set search_path = public", body(UP))
 
+    def test_every_item_kind_carries_firm_keys(self) -> None:
+        # 알림(225)이 회사별 등록 시각으로 가른다 — 재평가·원료 규제·회수·처분·실사 네 갈래 모두
+        b = body(UP)
+        self.assertEqual(b.count("'firm_keys',"), 3)                      # picked·own·insp
+        self.assertIn("where p.entp_key = pk.k", b)                      # 원료 규제는 회사마다 exists
+        self.assertNotIn("other_firms, o.firm_keys", b)
+
     def test_kinds_and_only_own_link_sources(self) -> None:
         b = body(UP)
         self.assertIn("'kinds', '[\"term\"]'::jsonb", b)

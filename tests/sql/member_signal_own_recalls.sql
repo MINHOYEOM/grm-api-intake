@@ -394,6 +394,64 @@ begin
 end $$;
 reset request.jwt.claim.sub;
 
+-- firm_keys: 줄마다 그 줄이 걸린 등록 회사 키(정렬·중복 없음, 등록한 키 안에서만). 회사 둘을 등록한 회원 7.
+update public.mfds_permit_item set main_ingr_raw = '[M000009]가상성분' where item_seq in ('300000001', '300000009');
+insert into public.mfds_member_signal (id, kind_code, kind, src, title, published, match_by, match_rule, source_name) values
+  ('fk-fam-1', 'ingredient', '원료 규제', '식약처', '가상성분 규제', '2026-12-27', 'families',
+   '{"families": [{"name": "가상성분", "stems": ["가상성분"]}]}', 'test');
+insert into auth.users values ('00000000-0000-0000-0000-000000000007');
+insert into public.member_item (user_id, kind, item_key, label, mark) values
+  ('00000000-0000-0000-0000-000000000007', 'company', '가상제약|11', '가상제약', null),
+  ('00000000-0000-0000-0000-000000000007', 'company', '남의제약|99', '남의제약', null);
+do $$
+declare u text; r jsonb; reg jsonb; x jsonb; fk jsonb;
+begin
+  -- 모든 회원·모든 줄: 배열, 비지 않음, 정렬·중복 없음, 등록한 키 안에서만
+  foreach u in array array['1', '2', '3', '4', '5', '6', '7'] loop
+    u := '00000000-0000-0000-0000-00000000000' || u;
+    perform set_config('request.jwt.claim.sub', u, false);
+    r := public.member_signal_list();
+    select coalesce(jsonb_agg(distinct split_part(m.item_key, '|', 1)), '[]') into reg
+      from public.member_item m where m.user_id = u::uuid and m.kind = 'company';
+    for x in select i from jsonb_array_elements(r->'items') i loop
+      fk := x->'firm_keys';
+      if jsonb_typeof(fk) is distinct from 'array' or jsonb_array_length(fk) = 0 then
+        raise exception 'firm_keys 빠짐 (%): %', u, x->>'id'; end if;
+      if fk <> (select jsonb_agg(distinct e order by e) from jsonb_array_elements_text(fk) e) then
+        raise exception 'firm_keys 정렬·중복 (%): %', u, fk; end if;
+      if not (reg @> fk) then raise exception '등록하지 않은 키 (%): % / %', u, fk, reg; end if;
+    end loop;
+  end loop;
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000007', false);
+  r := public.member_signal_list();
+  if (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-1') <> '["가상제약"]'
+     or (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-recall-2') <> '["남의제약"]'
+     or (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'mfds-raw:mfds-action-1') <> '["가상제약"]' then
+    raise exception '회수·처분 firm_keys: %', r->'items'; end if;
+  -- 원료 규제: 두 회사 제품 모두 성분이 맞으면 둘 다
+  if (select i->'firm_keys' from jsonb_array_elements(r->'items') i where i->>'id' = 'fk-fam-1') <> '["가상제약", "남의제약"]' then
+    raise exception '원료 규제 firm_keys: %', r->'items'; end if;
+  -- 회사 하나만 등록한 회원은 그 회사만
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
+  if (select i->'firm_keys' from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' = 'fk-fam-1') <> '["가상제약"]' then
+    raise exception '원료 규제 firm_keys(회사 하나)'; end if;
+  -- 원문의 다른 회사(other_firms)는 넣지 않는다
+  if exists (select 1 from jsonb_array_elements(public.member_signal_list()->'items') i
+              where i ? 'other_firms' and i->'firm_keys' @> (i->'other_firms')) then
+    raise exception 'other_firms 가 firm_keys 에 섞였다'; end if;
+  -- 미리 보기는 [그 키]
+  if exists (select 1 from jsonb_array_elements(public.member_signal_list('남의제약')->'items') i where i->'firm_keys' <> '["남의제약"]') then
+    raise exception '미리 보기 firm_keys'; end if;
+  -- 실사(회원 4 = 번호하나제약)
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000004', false);
+  if (select i->'firm_keys' from jsonb_array_elements(public.member_signal_list()->'items') i where i->>'id' = 'mfds-raw:mfds-insp-1') <> '["번호하나제약"]' then
+    raise exception '실사 firm_keys'; end if;
+end $$;
+reset request.jwt.claim.sub;
+delete from public.member_item where user_id = '00000000-0000-0000-0000-000000000007';
+delete from public.mfds_member_signal where id = 'fk-fam-1';
+update public.mfds_permit_item set main_ingr_raw = null where item_seq in ('300000001', '300000009');
+
 -- 회사 찾기: 허가 회사 + 허가 자료에 없는 회수·처분 업체
 do $$
 declare r jsonb; x jsonb;
@@ -444,6 +502,7 @@ declare r jsonb := public.member_signal_list();
 begin
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'id' like 'mfds-raw:%') then raise exception '되돌린 뒤 회수가 남았다'; end if;
   if exists (select 1 from jsonb_array_elements(r->'sources') s where s ? 'kinds') then raise exception '되돌린 뒤 kinds 가 남았다'; end if;
+  if exists (select 1 from jsonb_array_elements(r->'items') i where i ? 'firm_keys') then raise exception '되돌린 뒤 firm_keys 가 남았다'; end if;
   if exists (select 1 from jsonb_array_elements(r->'items') i where i->>'kind_code' = 'inspection') then raise exception '되돌린 뒤 실사가 남았다'; end if;
   if to_regprocedure('public.mfds_member_signal_own_ready()') is not null then raise exception '되돌린 뒤 표지가 남았다'; end if;
   if to_regprocedure('public.member_firm_search(text, integer)') is not null then raise exception '되돌린 뒤 찾기가 남았다'; end if;
@@ -493,11 +552,13 @@ declare j json; t json;
 begin
   execute 'explain (analyze, buffers, format json) ' || q into j;
   t := j -> 0 -> 'Plan';
-  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+  return format('%s ms (plan %s ms, jit %s ms, hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                round((j -> 0 ->> 'Planning Time')::numeric), coalesce(round((j -> 0 -> 'JIT' -> 'Timing' ->> 'Total')::numeric)::text, '-'),
                 t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
 end $f$;
 analyze public.mfds_permit_item; analyze public.raw_signals; analyze public.findings;
 analyze public.mfds_signal_scope; analyze public.mfds_signal_product;
+show jit; show jit_above_cost;
 select 'first call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1;
 select 'second call, analyze only: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_1b;
 -- 같은 허가 줄을 새로 넣는다(운영 첫 받기와 같은 '막 넣은' 상태)
@@ -516,12 +577,18 @@ declare j json; t json;
 begin
   execute 'explain (analyze, buffers, format json) ' || q into j;
   t := j -> 0 -> 'Plan';
-  return format('%s ms (hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+  return format('%s ms (plan %s ms, jit %s ms, hit %s read %s dirtied %s written %s)', round((j -> 0 ->> 'Execution Time')::numeric),
+                round((j -> 0 ->> 'Planning Time')::numeric), coalesce(round((j -> 0 -> 'JIT' -> 'Timing' ->> 'Total')::numeric)::text, '-'),
                 t ->> 'Shared Hit Blocks', t ->> 'Shared Read Blocks', t ->> 'Shared Dirtied Blocks', t ->> 'Shared Written Blocks');
 end $f$;
 select 'new connection, first call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4;
 select 'new connection, second call: 222 ' || pg_temp.probe($q$select public.mfds_permit_firm_search('크기', 20)$q$) as probe_4b;
 select 'new connection, first call: 227 firm search ' || pg_temp.probe($q$select public.member_firm_search('바이오', 20)$q$) as probe_5;
+insert into public.mfds_member_signal (id, kind_code, kind, src, title, published, match_by, match_rule, source_name) values
+  ('size-fam-1', 'ingredient', '원료 규제', '식약처', '크기성분7 규제', '2026-12-27', 'families',
+   '{"families": [{"name": "크기성분7", "stems": ["크기성분7"]}]}', 'test'),
+  ('size-fam-2', 'ingredient', '원료 규제', '식약처', '없는 성분 규제', '2026-12-27', 'families',
+   '{"families": [{"name": "없는성분", "stems": ["없는성분", "또없는성분"]}]}', 'test');
 insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.member_item (user_id, kind, item_key, label, mark)
 select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null
@@ -549,5 +616,39 @@ begin
     (select count(*) from jsonb_array_elements(public.member_signal_list_for('00000000-0000-0000-0000-0000000000f1'::uuid, null)->'items') i
       where i->>'kind_code' = 'inspection'), round(a);
   if greatest(worst, a) > 2500 then raise exception '응답 시간이 함수 상한의 절반을 넘었다'; end if;
+end $$;
+-- firm_keys 전후: 원료 규제 판정을 예전 꼴(exists 하나)과 지금 꼴(등록 회사마다 exists)로 같은 자료에서 각 3번, 큰 쪽.
+-- 회원 f1 의 회사 5곳 제품 × 원료 규제 2건(하나는 일부와 맞고, 하나는 아무와도 안 맞아 끝까지 본다).
+do $$
+declare t0 timestamptz; o numeric := 0; n numeric := 0; ko text; kn text;
+begin
+  create temp table fk_prods on commit drop as
+    select i.entp_key, public.mfds_ingr_norm(coalesce(i.main_ingr_raw, '') || '|' || coalesce(i.ingr_raw, '')) as ingr
+      from public.mfds_permit_item i
+      join public.member_item m on m.user_id = '00000000-0000-0000-0000-0000000000f1' and m.kind = 'company'
+                               and i.entp_key = split_part(m.item_key, '|', 1)
+                               and coalesce(i.entp_no, '-') = split_part(m.item_key, '|', 2);
+  for r in 1..3 loop
+    t0 := clock_timestamp();
+    select string_agg(s.id, ',' order by s.id) into ko
+      from public.mfds_member_signal s
+     where s.active and s.match_by = 'families'
+       and exists (select 1 from fk_prods p, jsonb_array_elements(s.match_rule -> 'families') f,
+                          jsonb_array_elements_text(f -> 'stems') st
+                    where char_length(public.mfds_ingr_norm(st)) >= 2 and strpos(p.ingr, public.mfds_ingr_norm(st)) > 0);
+    o := greatest(o, extract(epoch from clock_timestamp() - t0) * 1000);
+    t0 := clock_timestamp();
+    select string_agg(s.id || ':' || pk.k, ',' order by s.id, pk.k) into kn
+      from public.mfds_member_signal s
+     cross join (select distinct p.entp_key as k from fk_prods p) pk
+     where s.active and s.match_by = 'families'
+       and exists (select 1 from fk_prods p, jsonb_array_elements(s.match_rule -> 'families') f,
+                          jsonb_array_elements_text(f -> 'stems') st
+                    where p.entp_key = pk.k
+                      and char_length(public.mfds_ingr_norm(st)) >= 2 and strpos(p.ingr, public.mfds_ingr_norm(st)) > 0);
+    n := greatest(n, extract(epoch from clock_timestamp() - t0) * 1000);
+  end loop;
+  raise notice 'firm_keys families ms: products % before(one exists)=% after(exists per firm)=% / signals before % after %',
+    (select count(*) from fk_prods), round(o, 1), round(n, 1), ko, kn;
 end $$;
 select 'ok';

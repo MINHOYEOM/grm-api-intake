@@ -21,6 +21,11 @@ MFDS 데이터에는 이미 `ITEM_SEQ`(품목기준코드)가 있다(회수 100%
   그렇다고 0건 = 의약외품은 아니다 — API 누락·신규 등록 지연도 0건을 낸다. 둘을 구분할
   수 없으면 판정하지 않는다(`MFDS_ITEM_CLASS_UNRESOLVED`). 근거 없이 판정하지 않는다는
   원칙은 여기서도 같다.
+
+★저장해 둔 허가 자료(`mfds_permit_item`, 222)를 먼저 본다(2026-12-29).
+  그날 수집에서 허가정보 API 가 시간 초과로 답하지 않아 4품목이 근거 없이 들어왔다.
+  전체 받기가 한 번이라도 성공한 뒤에만 저장분을 쓰고, 줄이 없거나 표를 읽지 못하면
+  지금까지처럼 API 로 묻는다. **저장분에 없다는 것은 '허가정보에 없음'이 아니다.**
 """
 from __future__ import annotations
 
@@ -30,7 +35,9 @@ from typing import Any
 
 from html.parser import HTMLParser
 
-from grm_common import http_get_html, http_get_json, log, mask_service_key
+import requests
+
+from grm_common import http_get_html, http_get_json, log, mask_service_key, proxies_for
 
 PERMIT_API = ("https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08"
               "/getDrugPrdtPrmsnDtlInq08")
@@ -78,6 +85,73 @@ def lookups_used() -> int:
     return _lookups_used
 
 
+# 저장분을 믿을 수 있는가 — None 아직 안 봄 · True 쓴다 · False 이 프로세스에서는 API 로만.
+#   한 번 못 읽으면 다시 시도하지 않는다(품목마다 기다리지 않게).
+_store_ready: bool | None = None
+_STORE_TIMEOUT = 10
+
+
+def _store_credentials() -> tuple[str, str]:
+    return ((os.environ.get("SUPABASE_URL") or "").strip().rstrip("/"),
+            (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip())
+
+
+def _store_get(table: str, params: dict[str, str]) -> list[dict[str, Any]]:
+    url, key = _store_credentials()
+    target = f"{url}/rest/v1/{table}"
+    # 식약처 주소만 프록시를 탄다(proxies_for) — 저장소 주소는 직접 간다.
+    resp = requests.get(target, params=params, timeout=_STORE_TIMEOUT, proxies=proxies_for(target),
+                        headers={"apikey": key, "Authorization": f"Bearer {key}"})
+    if resp.status_code != 200:
+        raise RuntimeError(f"HTTP {resp.status_code}")
+    rows = resp.json()
+    if not isinstance(rows, list):
+        raise RuntimeError("응답이 목록이 아니다")
+    return rows
+
+
+def _evidence(atc: Any, main_ingr: Any, ingr: Any) -> dict[str, Any]:
+    """품목 한 줄 → 근거 칸. 저장분과 API 가 같은 규칙을 쓴다."""
+    out: dict[str, Any] = {KEY_LOOKUP: LOOKUP_OK}
+    atc = str(atc or "").strip().upper()
+    if atc:
+        out[KEY_ATC] = atc
+    text = str(main_ingr or ingr or "").strip()
+    if text:
+        out[KEY_INGREDIENT] = text
+    return out
+
+
+def _stored_item_class(seq: str) -> dict[str, Any] | None:
+    """저장된 허가 자료에서 찾은 근거. 쓸 수 없으면 None(부르는 쪽이 API 로 묻는다)."""
+    global _store_ready
+    if _store_ready is False:
+        return None
+    if not all(_store_credentials()):
+        return None
+    try:
+        if _store_ready is None:
+            rows = _store_get("mfds_permit_sync_state", {"job": "eq.full", "select": "state"})
+            last_ok = ((rows[0].get("state") or {}).get("last_ok") or {}) if rows else {}
+            _store_ready = bool(last_ok.get("finished_at"))
+            log("INFO", f"MFDS 허가 자료: 저장분 먼저 봄(전체 받기 {last_ok['finished_at']})"
+                if _store_ready else "MFDS 허가 자료: 전체 받기가 끝난 적이 없어 API 로 묻는다")
+            if not _store_ready:
+                return None
+        rows = _store_get("mfds_permit_item", {
+            "item_seq": f"eq.{seq}", "select": "atc_code,main_ingr_raw,ingr_raw", "limit": "1"})
+        if not rows:
+            return None
+        row = rows[0]
+        return _evidence(row["atc_code"], row["main_ingr_raw"], row["ingr_raw"])
+    except Exception as e:                                    # noqa: BLE001
+        _store_ready = False
+        # 예외 글에는 주소가 섞일 수 있어 종류만 남긴다(상태 코드는 우리가 만든 글).
+        why = str(e) if type(e) is RuntimeError else type(e).__name__
+        log("WARN", f"저장된 MFDS 허가 자료를 읽지 못함({why}) — 이 실행은 API 로 묻는다")
+        return None
+
+
 def _first_item_seq(value: str) -> str:
     """`ITEM_SEQ` 는 쉼표 다중값일 수 있다(행정처분 다품목). 첫 코드만 쓴다.
 
@@ -97,6 +171,9 @@ def fetch_item_class(item_seq_raw: str, *, service_key: str | None = None,
     seq = _first_item_seq(item_seq_raw)
     if not seq:
         return {KEY_LOOKUP: LOOKUP_NO_SEQ}
+    stored = _stored_item_class(seq)
+    if stored is not None:
+        return stored
     key = service_key if service_key is not None else _service_key()
     if not key:
         return {KEY_LOOKUP: LOOKUP_NO_KEY}
@@ -130,14 +207,7 @@ def fetch_item_class(item_seq_raw: str, *, service_key: str | None = None,
         return {KEY_LOOKUP: LOOKUP_NOT_FOUND}
 
     row = items[0] or {}
-    out: dict[str, Any] = {KEY_LOOKUP: LOOKUP_OK}
-    atc = (row.get("ATC_CODE") or "").strip().upper()
-    if atc:
-        out[KEY_ATC] = atc
-    ingr = (row.get("MAIN_ITEM_INGR") or row.get("INGR_NAME") or "").strip()
-    if ingr:
-        out[KEY_INGREDIENT] = ingr
-    return out
+    return _evidence(row.get("ATC_CODE"), row.get("MAIN_ITEM_INGR"), row.get("INGR_NAME"))
 
 
 class _GubunParser(HTMLParser):

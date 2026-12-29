@@ -1,12 +1,9 @@
-"""식약처 글에 든 개인 이름 — 행정처분은 자동으로 가리고, 실사·회수는 사람이 읽을 문서로만 알린다(순수 함수).
+"""식약처 글의 개인 이름 표기 — 행정처분은 식약처 표기('○○○')로 맞추고, 확실하지 않은 글은 사람이 읽는다(순수 함수).
 
-행정처분 위반내용에는 '종사자 ○○○', '대표자 ○○○'처럼 식약처가 스스로 이름을 가린 글과 이름이 그대로 남은 글이 섞여 있다.
-남은 이름을 같은 표기로 바꾼다. 지적(findings_extractors)과 브리프·심층 분석 입력(card_scaffold)이 이 함수를 함께 쓴다.
-원자료(raw_signals)는 바꾸지 않는다 — 공개되지 않고, 고치면 원문 대조가 깨진다.
-
-2026-12-29 실측: 행정처분 237문서에서 이름 6개를 모두 잡고 잘못 잡은 낱말은 없었다. 실사에서는 '책임자 권한을' 같은 꼴
-3낱말을 잘못 잡아 실사·회수에는 자동으로 쓰지 않는다. 규칙은 이름 앞의 말(대표자·종사자 …)에 기대므로 앞말이 없는 이름은
-놓칠 수 있다. 확실하지 않은 꼴은 바꾸지 않고 `needs_review` 로 넘긴다. 알림에는 문서 번호만 싣는다 — 이름을 로그에 쓰지 않는다.
+지적(findings_extractors)과 브리프·심층 분석 입력(card_scaffold)이 이 함수를 함께 쓴다. 원자료(raw_signals)는 바꾸지 않는다 —
+고치면 원문 대조가 깨진다. 실사·회수 글에는 '책임자 권한을' 같은 보통 말이 걸려 자동으로 쓰지 않는다.
+규칙은 이름 앞의 말(대표자·종사자 …)에 기대므로 앞말이 없는 이름은 놓칠 수 있다.
+로그와 수집 경고는 누구나 볼 수 있다 — 읽어 볼 문서는 **건수만** 낸다(번호·까닭·글을 쓰지 않는다).
 """
 from __future__ import annotations
 
@@ -67,12 +64,12 @@ def needs_review(text: str) -> bool:
 
 
 def review_document_ids(findings: Iterable[dict[str, Any]]) -> list[str]:
-    """넣으려는 식약처 지적 가운데 사람이 읽어야 할 문서 번호(중복 없이, 이름은 싣지 않는다)."""
+    """넣으려는 식약처 지적 가운데 사람이 읽어야 할 문서 번호(중복 없이). 공개되는 곳에는 건수만 쓴다."""
     return sorted({str(f.get("document_id") or "") for f in findings
                    if f.get("source") == "MFDS" and needs_review(str(f.get("finding_text") or ""))} - {""})
 
 
-# 이번 실행에서 읽어야 할 문서로 알린 번호 — 수집 상태 점검(grm_health)이 읽어 경고 한 줄로 낸다.
+# 이번 실행에서 읽어야 할 문서 — 수집 상태 점검(grm_health)이 건수를 읽어 경고 한 줄로 낸다.
 _NOTED: set[str] = set()
 
 
@@ -82,8 +79,8 @@ def note(findings: Iterable[dict[str, Any]]) -> list[str]:
     return ids
 
 
-def noted() -> list[str]:
-    return sorted(_NOTED)
+def noted_count() -> int:
+    return len(_NOTED)
 
 
 def reset_noted() -> None:

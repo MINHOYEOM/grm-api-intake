@@ -649,13 +649,8 @@ def _evaluate_health(
             warning[:240],
         )
 
-    if ids := mfds_person_names.noted():
-        health.add_warning(
-            "mfds-text-needs-reading",
-            "MFDS",
-            f"식약처 문서 {len(ids)}건은 사람이 읽어 봐야 함(개인 정보 확인, 자동으로 바꾸지 않음)",
-            ", ".join(ids)[:900],
-        )
+    if count := mfds_person_names.noted_count():     # 공개 이슈로 나간다 — 건수만
+        health.add_warning("mfds-text-needs-reading", "MFDS", f"식약처 문서 {count}건은 사람이 읽어 봐야 함")
 
     for gap in stats.gmp_deficiency_row_gaps:
         health.add_warning(

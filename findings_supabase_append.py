@@ -264,7 +264,7 @@ def _without_stored_twins(
 
     [2026-12-26] finding_id 도 유니크 인덱스도 글에서 나온다. 추출기가 끝에 '…' 를 붙이던 때 저장한 글을 지금 다시
     뽑으면 번호가 달라, 같은 지적이 두 건이 된다. 수집·보강·재추출이 모두 이 함수로 넣으므로 여기서 막는다.
-    [2026-12-29] 식약처 행정처분도 같다 — 이름을 가리면 번호가 달라진다. 저장된 글도 같은 규칙으로 가려 견준다."""
+    [2026-12-29] 식약처 행정처분도 같다 — 표기가 달라지면 번호도 달라진다. 양쪽을 같은 표기로 맞춰 견준다."""
     raw_ids = sorted({str(f.get("raw_signal_id") or "") for f in findings
                       if f.get("source") == SOURCE_FDA_WL or _is_admin_action(f)} - {""})
     if not raw_ids:
@@ -325,8 +325,8 @@ def _append_findings_batch(
         log("WARN", notices[0])
     if not findings:
         return 0, duplicate, False, notices
-    if ids := mfds_person_names.note(findings):     # 이름은 적지 않는다 — 문서 번호만
-        log("WARN", f"식약처 글에 사람이 읽어 볼 말이 있음(자동으로 바꾸지 않음): {', '.join(ids)}")
+    if ids := mfds_person_names.note(findings):     # 공개 로그 — 건수만
+        log("WARN", f"식약처 문서 {len(ids)}건은 사람이 읽어 봐야 함")
     errors: list[str] = []
 
     def send(batch, _offset):

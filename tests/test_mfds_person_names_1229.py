@@ -1,4 +1,4 @@
-"""식약처 행정처분 글의 개인 이름은 '○○○' 로 나가고, 실사·회수는 읽을 문서 번호로만 알린다(2026-12-29).
+"""식약처 행정처분 글의 개인 이름은 '○○○' 로 나가고, 실사·회수는 읽을 문서의 건수만 알린다(2026-12-29).
 
 이 파일의 이름은 모두 지어낸 것이다. 뮤테이션: findings_extractors·card_scaffold 의 mask_admin_raw 호출, _without_stored_twins 의
 행정처분 갈래, _is_plain_word 를 각각 지우면 아래 시험이 깨진다.
@@ -129,7 +129,7 @@ class AppendTest(unittest.TestCase):
             return fsa._append_findings_batch("https://example.supabase.co", "k", found), post
 
     def test_same_text_apart_from_the_name_is_not_added_again(self) -> None:
-        for stored in (BODY, MASKED):       # 가리기 전에 들어간 글, 묶음으로 이미 가린 글
+        for stored in (BODY, MASKED):       # 표기가 달라도 같은 글
             with self.subTest(stored=stored == BODY):
                 result, post = self._append(stored, BODY)
                 post.assert_not_called()
@@ -140,21 +140,22 @@ class AppendTest(unittest.TestCase):
         self.assertEqual(post.call_count, 1)
         self.assertEqual(result[0], 1)
 
-    def test_list_carries_document_numbers_only(self) -> None:
+    def test_public_notice_carries_a_count_only(self) -> None:
         text = f"{NAME} 약사가 조제함"
         with mock.patch.object(fsa, "log") as log:
             self._append("다른 글", text)
         said = " ".join(str(c) for c in log.call_args_list)
-        self.assertIn("admin-1", said)
-        self.assertNotIn(NAME, said)
+        self.assertIn("식약처 문서 1건은 사람이 읽어 봐야 함", said)
         health = grm_health._evaluate_health(**_health_args())
         lines = [w for w in health.warnings if w.code == "mfds-text-needs-reading"]
-        self.assertEqual([w.detail for w in lines], ["admin-1"])
-        self.assertNotIn(NAME, json.dumps(health.to_dict(), ensure_ascii=False))
+        self.assertEqual([(w.message, w.detail) for w in lines], [("식약처 문서 1건은 사람이 읽어 봐야 함", "")])
+        for public in (said, json.dumps(health.to_dict(), ensure_ascii=False)):
+            for word in (NAME, "admin-1", "개인", "이름"):
+                self.assertNotIn(word, public)
 
     def test_nothing_to_read_makes_no_warning(self) -> None:
         self._append("다른 글", BODY)
-        self.assertEqual(m.noted(), [])
+        self.assertEqual(m.noted_count(), 0)
         self.assertNotIn("mfds-text-needs-reading", [w.code for w in grm_health._evaluate_health(**_health_args()).warnings])
 
 

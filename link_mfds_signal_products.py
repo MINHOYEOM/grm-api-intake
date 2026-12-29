@@ -298,9 +298,11 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
 
 # 227 화면의 '식약처 회수·행정처분' 확인 시각을 올리려면 앞선 수집이 이 원천들을 오류 없이 읽었어야 한다.
 INTAKE_SOURCES = ("mfds_recall", "mfds_admin")
+# 227 화면의 '식약처 GMP 실사' 확인 시각. 연결과 무관하게 수집이 그 원천을 오류 없이 읽었으면 올린다.
+INSPECTION_SOURCES = ("mfds_gmp_inspection",)
 
 
-def intake_ok(rec: Any) -> tuple[bool, str]:
+def intake_ok(rec: Any, sources: tuple[str, ...] = INTAKE_SOURCES) -> tuple[bool, str]:
     """수집 실행의 소스별 건수 기록(grm-intake-counts/v1) → (확인 시각을 올려도 되는가, 까닭).
     새 회수가 0건인 날도 원천을 오류 없이 읽었으면 올린다. 기록이 없거나 원천 하나라도 실패·빠짐이면 올리지 않는다."""
     if not isinstance(rec, dict) or rec.get("schema") != "grm-intake-counts/v1":
@@ -311,7 +313,7 @@ def intake_ok(rec: Any) -> tuple[bool, str]:
         return False, "수집 시각 없음"
     active = set(rec.get("active") or [])
     rows = {r.get("key"): r for r in rec.get("sources") or [] if isinstance(r, dict)}
-    for key in INTAKE_SOURCES:
+    for key in sources:
         if key not in active or key not in rows:
             return False, f"{key} 를 읽지 않음"
         if rows[key].get("error"):
@@ -327,6 +329,13 @@ def record_ok(db: Any, report: dict[str, Any], intake: dict[str, Any]) -> None:
         "linked_at": now,
         "signals": sum(v for k, v in (report.get("counts") or {}).get("signals", {}).items() if ":" not in k),
         "rule_version": report.get("rule_version")}}}])
+
+
+def record_inspection_ok(db: Any, intake: dict[str, Any]) -> None:
+    """실사 확인 시각 = 수집이 실사 원천을 읽고 끝난 때(연결·번역 시각이 아니다)."""
+    now = datetime.now(timezone.utc).isoformat()
+    db.upsert("mfds_permit_sync_state", [{"job": "gmp_inspection", "updated_at": now, "state": {"last_ok": {
+        "at": intake["created_at"], "intake_run": intake.get("run_id"), "intake_date": intake.get("run_date_kst")}}}])
 
 
 def exit_code(report: dict[str, Any]) -> int:
@@ -384,6 +393,10 @@ def main(argv: list[str] | None = None) -> int:
     report["checked_at"] = "올림" if ok else f"그대로({why})"
     if ok and args.apply and not args.limit and exit_code(report) == 0:
         record_ok(db, report, intake)
+    ok_i, why_i = intake_ok(intake, INSPECTION_SOURCES)
+    report["inspection_checked_at"] = "올림" if ok_i else f"그대로({why_i})"
+    if ok_i and args.apply:
+        record_inspection_ok(db, intake)
     with open(args.report, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)
     log("ERROR" if report.get("error") else "INFO", json.dumps(report, ensure_ascii=False))

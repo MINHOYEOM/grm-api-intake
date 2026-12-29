@@ -145,6 +145,20 @@ class Count(unittest.TestCase):
         self.assertEqual(sv.loose_firm_key("가나·제약"), sv.loose_firm_key("가나제약"))
         self.assertNotEqual(sv.loose_firm_key("가나제약"), sv.loose_firm_key("가나약품"))
 
+    def test_inspections_link_only_exact_hangul_firm_keys_numbers_only(self):
+        sigs = [
+            _sig("i1", "gmp-inspection", {"manufacturer": "가상제약(주)", "attachment_deficiency_assessment": "present"}),
+            _sig("i2", "gmp-inspection", {"manufacturer": "가상제약 주식회사", "attachment_deficiency_assessment": "present"}),
+            _sig("i3", "gmp-inspection", {"manufacturer": "모르는공장(주)", "attachment_deficiency_assessment": "present"}),
+            _sig("i4", "gmp-inspection", {"manufacturer": "Overseas Pharma Ltd.", "attachment_deficiency_assessment": "present"}),
+        ]
+        res = sv.count(PERMITS, sigs)
+        self.assertEqual(res["inspections"], {"docs": 4, "hangul_docs": 3, "latin_docs": 1, "linked_docs": 2,
+                                              "linked_firms": 1, "unlinked_sites": 1, "unlinked_sites_in_signal_firms": 0})
+        text = json.dumps(res["inspections"], ensure_ascii=False)
+        for bad in ("가상", "모르는", "Overseas"):
+            self.assertNotIn(bad, text)
+
     def test_stats(self):
         self.assertEqual(sv._stats([0, 0, 1, 5, 9, 2, 0, 0, 3, 4]),
                          {"median": 1.5, "p90": 5, "max": 9, "zero_ratio": 0.4})

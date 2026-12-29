@@ -7454,6 +7454,16 @@ def request_rows(requests: "list[str]") -> "list[dict[str, Any]]":
     return out
 
 
+_O_MARK = re.compile(r"(?<=\s)o (?=\S)")
+
+
+def break_o_items(html: Markup) -> Markup:
+    """줄바꿈 없이 이어 붙은 경고서한의 둘째 단계 글머리표 'o' 앞에서 줄을 바꾼다. 글자는 그대로다.
+
+    마지막 항목이 어디서 끝나는지는 원문에 없으므로 목록 칸으로 묶지 않고 줄만 나눈다(request_rows 가 못 나눈 글)."""
+    return Markup(_O_MARK.sub("<br>o ", str(html)))
+
+
 def doc_finding_anatomy(doc: dict[str, Any], f: dict[str, Any], lang: str,
                         link) -> "dict[str, Any] | None":
     """경고서한 지적 1건을 '지적 내용·회사 회신·FDA 판단·FDA 요구'로 나눈 표시용 뷰.
@@ -7602,7 +7612,8 @@ def load_findings_docs(path: Path = FINDINGS_DOCS_FILE) -> "dict[str, Any] | Non
     # DB 업체명에 엔티티가 글자로 남은 행이 있다("Dr. Reddy&#039;s"). 템플릿이 다시 이스케이프하므로 여기서 되돌린다.
     for row in (*(obj.get("documents") or []), *(obj.get("firm_records") or [])):
         if row.get("firm_name"):
-            row["firm_name"] = _unescape_entities(row["firm_name"])
+            # 원천이 주소와 함께 적은 이름 끝에 남은 쉼표("Region Care, Inc.,")는 화면에서만 뗀다.
+            row["firm_name"] = _unescape_entities(row["firm_name"]).rstrip(" ,")
     return obj
 
 
@@ -7706,6 +7717,15 @@ def doc_source_label(doc: dict[str, Any]) -> str:
     return src
 
 
+def doc_heading_label(doc: dict[str, Any], tr: Translator = _KO) -> str:
+    """문서 화면 제목·머리글의 문서종류. 식약처 문서는 `source` 가 기관 코드뿐이라 문서 id 접두로 가른 종류를 쓴다
+    (업체 화면의 묶음 이름과 같은 말: 식약처 GMP 실사·식약처 행정처분). 종류를 모르면 빈 문자열."""
+    if (doc.get("agency") or "").strip().upper() == "MFDS" and not doc_source_label(doc):
+        if (doc.get("document_id") or "").startswith(("gmpinspect-", "admin-", "recall-")):
+            return tr(dict(FIRM_DOC_KINDS)[firm_doc_kind(doc)])
+    return doc_source_label(doc)
+
+
 def serp_width(text: str) -> int:
     """검색 결과 표시폭 근사 — 한글·CJK 는 라틴의 약 두 배 자리를 차지한다.
 
@@ -7762,7 +7782,7 @@ TITLE_SOURCE_SHORT = {
 def title_source_label(doc: dict[str, Any], tr: Translator = _KO) -> str:
     """`<title>` 에 쓰는 문서종류 — 표에 있으면 짧은 말로, 없으면 화면과 같은 값."""
     short = TITLE_SOURCE_SHORT.get(doc_source_label(doc))
-    return tr(short) if short else doc_source_label(doc)
+    return tr(short) if short else doc_heading_label(doc, tr)
 
 
 def build_doc_page_titles(documents: list[dict[str, Any]],
@@ -12032,6 +12052,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 # [WL 해부 2026-10-31] 지적마다 한 번에 처리한다 — 용어 링크는 페이지에서
                 # 첫 곳 하나라, 나눈 지적과 안 나눈 지적을 따로 돌리면 링크 위치가 바뀐다.
                 _link = (lambda t: link_terms_in_text(t, _sel, _pp.rel_root, _used, lang=_lg))
+                if doc.get("source") == "FDA Warning Letter":
+                    _link = (lambda t: break_o_items(link_terms_in_text(t, _sel, _pp.rel_root, _used, lang=_lg)))
                 _views = []
                 for f in _doc.get("findings") or []:
                     _a = doc_finding_anatomy(doc, f, _lg, _link)
@@ -12086,7 +12108,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # [신뢰 신호 2026-12-11] 'GRM 수록 기준일' — 스냅샷 재측정일(문서별 수집일은 데이터에 없다).
                     measured_on=docs_data.get("measured_on", ""),
                     google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare or _doc_a2,
-                    source_label=doc_source_label(doc),
+                    source_label=doc_heading_label(doc, _tr),
                     # [실사관 표기 · 정적 문서 페이지 2026-08-31] 최대 3명 + "외 N명"
                     # 조립된 표시 문자열(빈 값이면 템플릿이 행 자체를 렌더하지 않는다).
                     inspector_line=doc_inspector_line(doc, _tr),

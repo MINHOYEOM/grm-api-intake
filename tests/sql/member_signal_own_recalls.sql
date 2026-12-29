@@ -457,8 +457,10 @@ insert into public.findings (finding_id, raw_signal_id, finding_text, finding_te
 select 'size-if' || g, 'size-i' || (g % 1000 + 1), '실사원문' || g, '크기 실사 지적', 'KO', 'ok', 'accepted',
        'MFDS', 'gmp-inspection', '크기제약' || ((g % 1000 + 1) % 3000) || '(주)', '2026-09-01'
   from generate_series(1, 4500) g;
-analyze public.mfds_permit_item; analyze public.raw_signals; analyze public.findings;
-analyze public.mfds_signal_scope; analyze public.mfds_signal_product;
+-- 운영 첫 받기 뒤와 같게 vacuum analyze(순서표 3·5번). analyze 만 하면 새로 넣은 줄을 처음 읽는 질의가 줄마다 표시를 고쳐 쓰느라
+-- 첫 호출만 수 초가 걸린다(12-29 시험: 첫 호출 454ms·3,255ms, 그 뒤 50ms 안팎).
+vacuum analyze public.mfds_permit_item; vacuum analyze public.raw_signals; vacuum analyze public.findings;
+vacuum analyze public.mfds_signal_scope; vacuum analyze public.mfds_signal_product;
 insert into auth.users values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.member_item (user_id, kind, item_key, label, mark)
 select '00000000-0000-0000-0000-0000000000f1', 'company', '크기제약' || g || '|' || (5000 + g), '크기제약' || g, null

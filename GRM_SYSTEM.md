@@ -575,6 +575,8 @@ grm-api-intake/
 ├─ mfds_attachment.py             # [2026-12-24] 식약처 고시·안내서·예고 첨부(PDF·HWPX·HWP·묶음)와 법령정보센터 본문 → 전문. 매일 수집은 중복 제거 뒤 새 문서만 채운다. 저장 단계 절단 없음(mfds_attachment_text, 넘치면 _parts). 못 읽으면 mfds_attachment_status 에 까닭 — 수집 health 와 content_completeness 가 센다
 ├─ eudragmdp_client.py             # EudraGMDP GMP 비준수 requests 클라이언트(세션·페이징·상세·PDF)
 ├─ collect_mhra_gmp_ncr.py         # MHRA GMP NCR 수집기 — EU NCR 영국판(News+Findings·아카이브 없음)
+├─ source_text_policy.py            # [2026-12-29] MHRA 성명서 원문 비공개 정책 — 공개 글은 우리 요약(web/data/mhra_ncr_summaries.json)·원문 판별 해시(mhra_withheld_fingerprints.json). 추출기·갱신 스크립트·조립 단계가 호출
+├─ apply_source_text_policy.py      # 커밋된 화면 자료(문서·모음·브리프)에서 MHRA 원문을 요약으로 바꾸는 1회성·점검 스크립트(기본 점검, --write 로 적용)
 ├─ mhra_gmdp_client.py             # MHRA GMDP 비준수 requests 클라이언트(세션 독립·필터→상세)
 ├─ collect_mhra_ncr_backfill.py    # MHRA GMP NCR 과거분 딥백필(넓은 창 1회 수집→raw+findings 직행)
 ├─ collect_fda_backfill.py         # [FIND-1 F2] FDA 483·WL 외부 백필(Supabase 직행)

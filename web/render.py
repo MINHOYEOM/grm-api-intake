@@ -164,6 +164,7 @@ from grm_i18n import (  # noqa: E402
 from wl_anatomy import split_wl_finding  # noqa: E402
 import finding_order  # noqa: E402  [원문 번호 2026-12-29] 지적 차례와 번호
 import wl_reply_eval  # noqa: E402  [회신 평가 2026-12-27] 경고서한의 회신 평가 글을 문서 끝에 모은다
+import source_text_policy  # noqa: E402  [2026-12-29] MHRA 성명서 원문 비공개 정책
 from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
 from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexNow]
 import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
@@ -1382,6 +1383,8 @@ def _card_view(card: dict[str, Any], tr: Translator = _KO,
         # Open Government Licence – Canada 로 공개된 자료(회수 목록·실사 DB) 카드인가 — brief.html 이 출처 문장을 단다.
         "ogl_canada": any(h in (sources["official"]["url"] or "")
                           for h in ("recalls-rappels.canada.ca", "drug-inspections.canada.ca")),
+        # MHRA 비준수 성명서 요약 카드인가 — brief.html 이 이용 조건 문장을 단다(source_text_policy).
+        "mhra_ncr": source_text_policy.is_withheld_card(card),
         "is_evA": card.get("evidence_level") == "A",
         "card_type": tr(card["card_type"]) if card.get("card_type") else "",
         "agency": card.get("agency", ""),

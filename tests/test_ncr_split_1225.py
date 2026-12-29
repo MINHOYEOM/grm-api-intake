@@ -59,7 +59,8 @@ class RuleTest(unittest.TestCase):
     def test_extractor_one_finding_per_item(self):
         for source in (grm_common.SOURCE_EU_GMP_NCR, grm_common.SOURCE_MHRA_GMP_NCR):
             got = fe.findings_from_raw_signal(signal(source=source))
-            self.assertEqual(len(got), 3, source)
+            # MHRA 는 원문 문장을 공개 글로 싣지 않는다 — 나누지 않고 문서당 한 건(2026-12-29)
+            self.assertEqual(len(got), 1 if source == grm_common.SOURCE_MHRA_GMP_NCR else 3, source)
             self.assertTrue(all(ACTION not in f["finding_text"] for f in got))
             self.assertEqual([e for f in got for e in gf.validate_finding(f)], [])
 
@@ -96,7 +97,7 @@ class SpecTest(unittest.TestCase):
 
     def test_scope(self):
         split = [e for e in self.SPEC.values() if e["action"] == "split"]
-        self.assertEqual((len(split), sum(len(e["pieces"]) for e in split)), (37, 229))
+        self.assertEqual((len(split), sum(len(e["pieces"]) for e in split)), (34, 220))   # MHRA 3건(9줄)은 원문 문장이라 뺐다(2026-12-29)
         kept = {e["document_id"] for e in self.SPEC.values() if e["action"] == "keep"}
         self.assertLessEqual({"57137", "177178"}, kept)      # 나열이 안 맞는 문서 · 이름만 바꾼 재게시
 

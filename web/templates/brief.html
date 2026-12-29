@@ -219,7 +219,7 @@
   @media(max-width:480px){.grm-fbtoast{left:12px;right:12px;bottom:12px;padding:12px 14px}}
   </style>
 {% endif %}
-{% if sections | map(attribute='cards') | sum(start=[]) | selectattr('ogl_canada') | list %}{% include "partials/ogl_canada_credit.html" %}{% endif %}</main>
+{% if sections | map(attribute='cards') | sum(start=[]) | selectattr('ogl_canada') | list %}{% include "partials/ogl_canada_credit.html" %}{% endif %}{% if sections | map(attribute='cards') | sum(start=[]) | selectattr('mhra_ncr') | list %}{% include "partials/mhra_summary_credit.html" %}{% endif %}</main>
 <style>
 /* [전문지 브리핑 v2 §1] TOC 대목차 — 섹션 링크 묶음을 <details> 로 접어 초기 전부 접힘
    2단 목차로 전환(카드 30장+ 스크롤 벽 해소). 이 페이지 스코프 전용 — grm.css 무접촉.

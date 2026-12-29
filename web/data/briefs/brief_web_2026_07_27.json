@@ -2477,16 +2477,7 @@
      "value": "Human Medicinal Products"
     }
    ],
-   "quotes": [
-    {
-     "original": "An unannounced inspection of the facility was conducted from 15 to 23 June 2026.",
-     "translation": "2026년 6월 15일부터 23일까지 해당 시설에 대한 불시 실사가 실시되었습니다."
-    },
-    {
-     "original": "This inspection was triggered following three Class II recalls of medicinal products supplied to the UK market.",
-     "translation": "이 실사는 영국 시장에 공급된 의약품의 Class II 회수 3건에 따라 착수되었습니다."
-    }
-   ],
+   "quotes": [],
    "evidence_basis": "Intake raw",
    "key_facts": [
     "실사 경위: 2026년 6월 15일부터 23일까지 불시(unannounced) 실사 실시",
@@ -2503,13 +2494,7 @@
     "authority_country": "Medicines and Healthcare products Regulatory Agency (United Kingdom)",
     "product_scope": "Human Medicinal Products",
     "operations": "[ 1.2 ] Non-sterile products; [ 1.2.1 ] Non-Sterile Products (processing operations for the following dosage forms); [ 1.2.1.1 ] Capsules, hard shell; [ 1.2.1.13 ] Tablets; [ 1.5 ] Packaging; [ 1.5.1 ] Primary packaging; [ 1.5.1.1 ] Capsules, hard shell; [ 1.5.1.13 ] Tablets; [ 1.5.2 ] Secondary packing; [ 1.6 ] Quality control testing; [ 1.6.2 ] Microbiological: non-sterility; [ 1.6.3 ] Chemical/Physical",
-    "nature": "An unannounced inspection of the facility was conducted from 15 to 23 June 2026. This inspection was triggered following three Class II recalls of medicinal products supplied to the UK market. Five critical deficiencies were identified, including: - Senior Management had failed to ensure that there was a comprehensively designed and correctly implemented Pharmaceutical Quality System - Lack of adequate and effective procedures and controls to prevent mix-ups and substitution of materials - Failure to ensure that risks of contamination and cross-contamination were assessed and minimised - Deficiencies in the management and investigation of serious quality defects - Generation and retention of unreliable GMP records, compromising data integrity and assurance of product quality",
-    "action": "Withdrawal of current valid GMP certificates: The site does not hold a manufacturing authorisation because it is located in a 3rd country. The MHRA has not issued a GMP certificate for this site. EU Competent Authorities should consider a withdrawal of the current EU GMP certificate.\nProhibition of supply: No further batches to be supplied to the UK market until an inspection confirms adequate corrective and preventative actions have been taken.",
-    "additional": "The inspection scope encompassed manufacturing, packaging, warehousing and QC operations within the non sterile solid dosage facility. Activities relating to semi solid dosage forms were excluded from the scope of this inspection.",
-    "nature_ko": "2026년 6월 15일부터 23일까지 해당 시설에 대한 불시 실사가 수행됐다. 이 실사는 영국 시장에 공급된 의약품의 Class II 회수 3건에 따라 촉발됐다. 다음을 포함해 중대(critical) 결함 5건이 확인됐다. - 최고경영진이 포괄적으로 설계되고 올바르게 이행된 의약품품질시스템(PQS)의 존재를 보장하지 못했다. - 자재의 혼동 및 바뀜(substitution)을 방지하기 위한 적절하고 실효적인 절차와 관리의 부재. - 오염 및 교차오염 위험이 평가되고 최소화되도록 보장하지 못한 실패. - 중대한 품질결함의 관리 및 조사에서의 결함. - 신뢰할 수 없는 GMP 기록의 생성 및 보관으로 데이터 완전성과 제품 품질 보증을 훼손.",
-    "action_ko": "현행 유효 GMP 증명서 철회: 해당 제조소는 제3국에 소재하므로 제조업 허가를 보유하지 않는다. MHRA는 이 제조소에 GMP 증명서를 발행하지 않았다. EU 관할당국은 현행 EU GMP 증명서의 철회를 검토해야 한다.\n공급 금지: 적절한 시정 및 예방조치가 이뤄졌음을 실사로 확인할 때까지 영국 시장에 추가 배치를 공급할 수 없다.",
-    "operations_ko": "[ 1.2 ] 비무균 제품; [ 1.2.1 ] 비무균 제품(다음 제형의 공정 작업); [ 1.2.1.1 ] 경질 캡슐; [ 1.2.1.13 ] 정제; [ 1.5 ] 포장; [ 1.5.1 ] 일차 포장; [ 1.5.1.1 ] 경질 캡슐; [ 1.5.1.13 ] 정제; [ 1.5.2 ] 이차 포장; [ 1.6 ] 품질관리 시험; [ 1.6.2 ] 미생물학적 시험: 비무균; [ 1.6.3 ] 화학적/물리적 시험",
-    "additional_ko": "실사 범위는 비무균 고형제 시설 내 제조·포장·창고보관 및 QC 작업을 포괄했다. 반고형제와 관련된 활동은 이번 실사 범위에서 제외됐다."
+    "operations_ko": "[ 1.2 ] 비무균 제품; [ 1.2.1 ] 비무균 제품(다음 제형의 공정 작업); [ 1.2.1.1 ] 경질 캡슐; [ 1.2.1.13 ] 정제; [ 1.5 ] 포장; [ 1.5.1 ] 일차 포장; [ 1.5.1.1 ] 경질 캡슐; [ 1.5.1.13 ] 정제; [ 1.5.2 ] 이차 포장; [ 1.6 ] 품질관리 시험; [ 1.6.2 ] 미생물학적 시험: 비무균; [ 1.6.3 ] 화학적/물리적 시험"
    },
    "merged_count": 1,
    "merged_items": [],

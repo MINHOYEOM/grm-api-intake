@@ -15,6 +15,7 @@ from typing import Any
 import grm_findings as gf
 import mfds_person_names
 import ncr_deficiencies
+import source_text_policy
 from wl_body_text import main_body
 from wl_manual_spans import WL_LEADS, WL_SPANS, WL_SPANS_ONLY
 # [WL 절단 수리 · A-2] 문장 경계 절단은 새로 발명하지 않고 card_scaffold 의 기존 검증된
@@ -881,6 +882,8 @@ def _from_eu_gmp_ncr(
     PDF(pdf_archived_url), 부재 시 EudraGMDP 검색 페이지 폴백. `grm_classify_483_scope` 우회는
     자동(트리거가 source='FDA 483'/'FDA Warning Letter' 만 분기 → EU NCR 은 scope_status 기본 'ok').
     """
+    if source_text_policy.is_withheld_source(raw_signal.get("source")):
+        return []                       # MHRA 행은 `_from_mhra_gmp_ncr` 만 — 공개 글을 요약으로 만든다(2026-12-29)
     nature = _compact(raw.get("ncr_nature"))
     if not nature:
         return []
@@ -938,19 +941,27 @@ def _from_mhra_gmp_ncr(
     evidence_url = _evidence_url(
         raw_signal, raw, "mhra_detail_url", "mhra_search_url",
         fallback=MHRA_GMP_NCR_SEARCH_URL)
-    split = _ncr_item_findings(raw_signal, raw, row, evidence_url)
-    if split:
-        return split
-    return [gf.finding_from_raw_signal(
+    # [2026-12-29 · MHRA 이용 조건] 공개 글에는 MHRA 위반내용 원문을 싣지 않는다(source_text_policy.py). 그래서
+    # 결함별로 나누지 않고(나눈 조각이 원문 문장이다) 문서당 한 건만 만든다. 분류와 finding_id 는 원문으로
+    # 정해 종전 행과 같게 둔다(id 는 본문 해시 — 바뀌면 같은 문서가 두 행이 된다). 공개 글만 요약으로 바꾼다.
+    f = gf.finding_from_raw_signal(
         raw_signal,
         finding_text=finding_text,
+        category_code=gf.classify_finding_category(finding_text),   # 종전 EU 추출기 경로와 같은 분류
         ordinal=1,
         evidence_level="A",
         evidence_url=evidence_url,
         finding_language=_language(row, "EN"),
         confidence=0.9,
         review_status="accepted",
-    )]
+    )
+    facts = {"issue_date": str(raw.get("issue_date") or row.get("published_date") or ""),
+             "country": str(raw.get("country") or ""), "action": action}
+    did = str(raw.get("report_no") or row.get("document_id") or raw_signal.get("document_id") or "")
+    f["finding_text"] = source_text_policy.public_text(did, "en", **facts)
+    f["finding_text_ko"] = source_text_policy.public_text(did, "ko", **facts)
+    f["translation_method"] = "manual"
+    return [f]
 
 
 def _from_hc_inspection(

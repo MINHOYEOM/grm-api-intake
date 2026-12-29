@@ -193,5 +193,86 @@ class LookupContractTest(unittest.TestCase):
         self.assertEqual(raw[mic.KEY_GUBUN_LOOKUP], mic.LOOKUP_OK)
 
 
+class _Resp:
+    def __init__(self, body, status=200):
+        self.body, self.status_code = body, status
+
+    def json(self):
+        return self.body
+
+
+class StoredPermitFirstTest(unittest.TestCase):
+    """저장된 허가 자료를 먼저 보고, 믿을 수 없거나 없으면 API 로 묻는다."""
+
+    SEQ = "200504683"
+    DONE = [{"state": {"last_ok": {"ok": True, "finished_at": "2026-12-29T03:40:00+00:00"}}}]
+    ROW = [{"atc_code": "l01fd01 ", "main_ingr_raw": "[M000001]가", "ingr_raw": "[M000002]나"}]
+    API = {"body": {"items": [{"ATC_CODE": "L01FD01", "MAIN_ITEM_INGR": "[M000001]가",
+                               "INGR_NAME": "[M000002]나"}]}}
+    ANSWER = {mic.KEY_LOOKUP: "ok", mic.KEY_ATC: "L01FD01", mic.KEY_INGREDIENT: "[M000001]가"}
+
+    def _run(self, state, row, *, seqs=(SEQ,), env=True):
+        def get(url, **kw):
+            answer = state if url.endswith("mfds_permit_sync_state") else row
+            if isinstance(answer, Exception):
+                raise answer
+            return answer if isinstance(answer, _Resp) else _Resp(answer)
+        creds = {"SUPABASE_URL": "https://db.test/", "SUPABASE_SERVICE_ROLE_KEY": "k"} if env \
+            else {"SUPABASE_URL": "", "SUPABASE_SERVICE_ROLE_KEY": ""}
+        with (
+            mock.patch.dict(os.environ, creds),
+            mock.patch.object(mic, "_store_ready", None),
+            mock.patch.object(mic, "_lookups_used", 0),
+            mock.patch.object(mic, "log") as self.log,
+            mock.patch.object(mic.requests, "get", side_effect=get) as self.db,
+            mock.patch.object(mic, "http_get_json", return_value=self.API) as self.api,
+        ):
+            return [mic.fetch_item_class(s, service_key="k") for s in seqs]
+
+    def test_stored_row_answers_without_api(self) -> None:
+        self.assertEqual(self._run(self.DONE, self.ROW), [self.ANSWER])
+        self.api.assert_not_called()
+        self.assertEqual(self.db.call_args.kwargs["params"]["item_seq"], f"eq.{self.SEQ}")
+
+    def test_both_ways_give_the_same_answer(self) -> None:
+        stored = self._run(self.DONE, self.ROW)
+        self.assertEqual(self._run(self.DONE, []), stored)
+        self.api.assert_called_once()
+
+    def test_additive_is_used_only_when_main_ingredient_is_empty(self) -> None:
+        row = [{"atc_code": None, "main_ingr_raw": None, "ingr_raw": "[M000002]나"}]
+        self.assertEqual(self._run(self.DONE, row),
+                         [{mic.KEY_LOOKUP: "ok", mic.KEY_INGREDIENT: "[M000002]나"}])
+
+    def test_missing_row_asks_api_and_is_not_called_not_found(self) -> None:
+        self.assertEqual(self._run(self.DONE, []), [self.ANSWER])
+        self.api.assert_called_once()
+
+    def test_unfinished_full_sync_is_not_trusted(self) -> None:
+        running = [{"state": {"next_page": 31, "started_on": "2026-12-29"}}]
+        failed = [{"state": {"last_run": {"ok": False, "finished_at": "2026-12-29T03:40:00+00:00"}}}]
+        for state in ([], running, failed):
+            with self.subTest(state=state):
+                self._run(state, self.ROW, seqs=(self.SEQ, "200402427"))
+                self.assertEqual(self.api.call_count, 2)
+                self.assertEqual(self.db.call_count, 1)      # 받기 상태만 한 번 본다
+
+    def test_unreadable_store_falls_back_and_is_not_retried(self) -> None:
+        for state, row in ((OSError("https://db.test/secret"), self.ROW),
+                           (_Resp({}, 503), self.ROW), (self.DONE, _Resp({}, 500)),
+                           (self.DONE, [{"other": 1}])):
+            with self.subTest(state=state, row=row):
+                got = self._run(state, row, seqs=(self.SEQ, self.SEQ))
+                self.assertEqual(got, [self.ANSWER] * 2)
+                self.assertEqual(self.api.call_count, 2)
+                warns = [c.args[1] for c in self.log.call_args_list if c.args[0] == "WARN"]
+                self.assertEqual(len(warns), 1)
+                self.assertNotIn("db.test", warns[0])
+
+    def test_no_credentials_uses_api_only(self) -> None:
+        self.assertEqual(self._run(self.DONE, self.ROW, env=False), [self.ANSWER])
+        self.db.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3984,6 +3984,22 @@ def _load_firm_pairs(p: Path = FIRM_KO_EN_FILE) -> "list[dict[str, Any]]":
     return out
 
 
+def firm_record_pairs(docs: "Callable[[str], int]", p: Path = FIRM_KO_EN_FILE) -> dict[str, dict[str, str]]:
+    """조회 화면의 '식약처 기록 / FDA 기록' 링크 — {업체 키: {key: 갈 화면의 키, to: mfds|fda}}.
+
+    정본에서 **번지까지 확인한**(evidence=address) 짝만, 두 쪽 키가 다 있을 때만. 키가 여럿이면 공개 문서가 많은 쪽으로."""
+    if not p.exists():
+        return {}
+    out: dict[str, dict[str, str]] = {}
+    for r in json.loads(p.read_text(encoding="utf-8")).get("firms") or []:
+        ko, en = r.get("ko_keys") or [], r.get("en_keys") or []
+        if r.get("evidence") != "address" or not ko or not en:
+            continue
+        out.update({k: {"key": max(en, key=docs), "to": "fda"} for k in ko})
+        out.update({k: {"key": max(ko, key=docs), "to": "mfds"} for k in en})
+    return out
+
+
 FIRM_ALIASES_FILE = WEB_DIR / "data" / "firm_aliases.json"
 
 
@@ -12186,7 +12202,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         if _ia_index:
             # [두 화면 맞추기 2026-12-28] 조회 화면(firm.js)도 위 매칭 결과를 읽는다 — 등재일·등재 유무가 갈리지 않게.
             _write_json(dist_assets / "firm-alerts.json", import_alerts_page.firm_alerts_asset(
-                _ia_snapshot, import_alerts_by_key, FIRM_KEY_ALIASES))
+                _ia_snapshot, import_alerts_by_key, FIRM_KEY_ALIASES,
+                firm_record_pairs(lambda k: len(_firms["by_firm_all"].get(_canonical_firm_key(k), [])))))
             written.append("assets/firm-alerts.json")
         _gmp_snapshot = load_mfds_gmp_certs(MFDS_GMP_CERT_FILE) if render_doc_pages else None
         gmp_certs_on = (_gmp_snapshot or {}).get("measured_on", "")

@@ -74,7 +74,7 @@ insert into public.wl_inspection_statement values
   ('st', '3000000001', '{2025-01-10}', 'FDA inspected your facility, Site A, FEI 3000000001, from January 6 to 10, 2025', 'x'),
   ('st_day', '3000000003', '{2025-01-10}', 'FDA inspected your facility, Site B, FEI 3000000003, from January 6 to 10, 2025', 'x');
 
-do $$ declare bad text; r jsonb; begin
+do $$ declare bad text; begin
   assert (select count(*) from public.wl_inspection_statement where raw_signal_id like 'rawsig-%') = 162, 'seed';
   assert not exists (select 1 from public.wl_inspection_statement where raw_signal_id like 'rawsig-201afd62969f%'), 'excluded letter';
   -- 같은 FEI·같은 날만 이어진다. FEI 가 같고 날짜가 다른 b 는 그대로 끊겨 있다.
@@ -86,6 +86,32 @@ do $$ declare bad text; r jsonb; begin
     from want w full join public.grm_wl_fei_record_plan('-infinity') p on p.raw_signal_id = w.ref where (p.fei, p.reason) is distinct from (w.fei, w.reason);
   assert bad is null, 'plan: ' || bad;
 
+end $$;
+
+-- [228] 본문 비교는 편지 수와 무관하게 (편지, 실사) 짝마다 한 번만 부른다. 220 원래 정의는 편지마다 되풀이했다(12-29 매일 연결 중단).
+--   중첩 반복만 쓰게 해 운영에서 난 실행 순서를 여기서도 만든다. 짝은 8개: in·part·st_day·noday·other·diff 하나씩, two 둘.
+create sequence public.t_calls;
+alter function public.grm_wl_states_inspection(text, date) rename to t_states_real;
+create function public.grm_wl_states_inspection(p_text text, p_day date) returns boolean language plpgsql immutable as $$   -- 원래 함수처럼 immutable 이어야 실행 순서가 같다
+  begin perform nextval('public.t_calls'); return public.t_states_real(p_text, p_day); end $$;
+set enable_hashjoin = off; set enable_mergejoin = off; set enable_material = off;
+create function public.t_count_calls() returns bigint language plpgsql as $$
+  declare a bigint := nextval('public.t_calls'); begin
+    perform count(*) from public.grm_wl_fei_record_plan('-infinity');
+    return nextval('public.t_calls') - a - 1; end $$;
+create table public.t_plan_before as select * from public.grm_wl_fei_record_plan('-infinity');
+do $$ begin assert public.t_count_calls() > 8, 'the old definition repeats: ' || public.t_count_calls(); end $$;
+\ir ../../web/migrations/228_firm_event_same_plant.sql
+do $$ begin
+  assert public.t_count_calls() = 8, 'one call per pair: ' || public.t_count_calls();
+  assert not exists ((select * from public.t_plan_before except all select * from public.grm_wl_fei_record_plan('-infinity'))
+    union all (select * from public.grm_wl_fei_record_plan('-infinity') except all select * from public.t_plan_before)), 'same answer';
+end $$;
+reset enable_hashjoin; reset enable_mergejoin; reset enable_material;
+drop function public.grm_wl_states_inspection(text, date);
+alter function public.t_states_real(text, date) rename to grm_wl_states_inspection;
+
+do $$ declare r jsonb; begin
   -- 나눠 돌리기: 앞 글자로 나눈 판정을 모으면 한 번에 돌린 판정과 같고, 묶음 밖의 편지는 보지 않는다.
   assert not exists (
     (select * from public.grm_wl_fei_record_plan('-infinity')

@@ -25,6 +25,7 @@ on:
       - 'web/migrations/*firm_event_*'
       - 'web/migrations/rollback/*firm_event_*'
       - 'tests/sql/firm_event_wl_link.sql'
+      - 'tests/sql/firm_event_same_plant.sql'
       - 'web/migrations/*findings_ncr_documents*'
       - 'web/migrations/rollback/*findings_ncr_documents*'
       - 'tests/sql/findings_ncr_documents.sql'
@@ -114,3 +115,8 @@ jobs:
         run: |
           sudo -u postgres createdb wl_fei_inspection_statement_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d wl_fei_inspection_statement_test -f tests/sql/wl_fei_inspection_statement.sql
+      # [228 2026-12-28] 업체 화면 — 시설번호가 같으면 이름이 달라도 실사를 싣기·잘못 적힌 번호 막기·되돌리기.
+      - name: Check same-plant inspections under another name (228) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb firm_event_same_plant_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_event_same_plant_test -f tests/sql/firm_event_same_plant.sql

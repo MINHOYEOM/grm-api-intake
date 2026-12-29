@@ -146,6 +146,8 @@ class ScreenTests(unittest.TestCase):
         page = (ROOT / "web/templates/search.html").read_text(encoding="utf-8")
         at = [page.index(x) for x in ('class="sr-form"', 'id="sr-fix"', 'id="sr-best"', 'id="sr-hits"', 'id="sr-note"')]
         self.assertEqual(at, sorted(at))
+        self.assertIn('id="sr-hits-sec"', page)   # 비슷한 이름만 있을 때 숨기는 빈 제목 줄
+        self.assertIn('.sr-sec[hidden]{display:none}', page)
         en = self.go("동마제약", "en", words=words)["end"]
         self.assertEqual((en["fix"], en["note"]), ("No results for ‘동마제약’ — showing results for ‘동아제약’.", ""))
         self.assertEqual(self.go("동아")["end"]["fix"], "")
@@ -158,7 +160,10 @@ class ScreenTests(unittest.TestCase):
         self.assertTrue(r["best"].startswith("비슷한 이름의 업체"), r["best"])
         self.assertIn("삼아제약", r["best"])
         self.assertIn("삼의제약", r["best"])
-        self.assertIn("비슷한 이름의 업체에서 고르십시오", r["note"])
+        self.assertEqual((r["fix"], r["note"]), ("‘삼오제약’ 결과가 없습니다.", ""))
+        self.assertEqual(len(r["bestLinks"]), 2)   # 이름을 바로 누를 수 있다
+        en = self.go("삼오제약", "en", words=words, names=names)["end"]
+        self.assertEqual((en["fix"], en["note"]), ("No results for ‘삼오제약’.", ""))
         self.assertEqual((r["hits"], r["kids"]), (0, 0))
 
     def test_certificate_only_firm_is_not_taken_for_a_typo(self) -> None:
@@ -171,7 +176,7 @@ class ScreenTests(unittest.TestCase):
         for bad in ({"certStatus": 500}, {"cert": {"message": "x"}}):
             r = self.go("동마제약", words=words, **bad)["end"]
             self.assertEqual((r["hits"], r["kids"]), (0, 0), bad)
-            self.assertIn("고르십시오", r["note"])
+            self.assertEqual((r["fix"], r["note"]), ("‘동마제약’ 결과가 없습니다.", ""))
 
     def test_former_name_opens_the_current_firm(self) -> None:
         r = self.go("엘지생명")["end"]

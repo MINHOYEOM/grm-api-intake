@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T11:43:11Z",
+ "generated_at": "2026-12-29T15:04:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52547840391,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-29T15:03:20Z",
+    "updatedAt": "2026-12-29T15:03:31Z",
+    "headBranch": "main",
+    "displayTitle": "정정: 483 카드 6장의 실사일을 원문의 실사 종료일로 고침 (#2905)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52547840391"
+   },
+   {
+    "databaseId": 52547511083,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-29T15:01:35Z",
+    "updatedAt": "2026-12-29T15:01:44Z",
+    "headBranch": "claude/member-firm-search-fast-1229",
+    "displayTitle": "231: 회사 찾기 첫 호출 — 공개된 식약처 원문 표(트리거) + 실사 지적 업체 키 색인",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52547511083"
+   },
+   {
+    "databaseId": 52546840250,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-29T14:58:00Z",
+    "updatedAt": "2026-12-29T15:03:23Z",
+    "headBranch": "main",
+    "displayTitle": "업체 화면: 캐나다 줄에 도시, 공개 기간, 번호 한 번만, 비어 있던 식약처 결과 (229, 미적용) (#2875)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52546840250"
+   },
+   {
     "databaseId": 52456656448,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh EN search demand allowlist (#2894)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52455490985"
-   },
-   {
-    "databaseId": 52452904199,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T04:59:26Z",
-    "updatedAt": "2026-12-29T05:05:10Z",
-    "headBranch": "automation/news-auto-52452716580",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452904199"
-   },
-   {
-    "databaseId": 52452889647,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T04:59:19Z",
-    "updatedAt": "2026-12-29T05:06:20Z",
-    "headBranch": "fix/brief-483-dates-1229",
-    "displayTitle": "정정: 483 카드 6장의 실사일을 원문 실사 종료일로 고침",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452889647"
-   },
-   {
-    "databaseId": 52452887583,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T04:59:18Z",
-    "updatedAt": "2026-12-29T05:04:36Z",
-    "headBranch": "claude/member-firm-search-fast-1229",
-    "displayTitle": "231: 회사 찾기 첫 호출 — 공개된 식약처 원문 표(트리거) + 실사 지적 업체 키 색인",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452887583"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52547857066,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T15:03:25Z",
+    "updatedAt": "2026-12-29T15:03:50Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52547857066"
+   },
+   {
     "databaseId": 52457698490,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52452798711"
-   },
-   {
-    "databaseId": 52444278255,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T03:52:14Z",
-    "updatedAt": "2026-12-29T03:52:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52444278255"
    }
   ],
   "grm-findings-translate-apply.yml": [

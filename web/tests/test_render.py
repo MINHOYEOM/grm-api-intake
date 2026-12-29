@@ -11413,9 +11413,12 @@ class WebFirmPageTest(unittest.TestCase):
         #   머리글의 단정과 자기 화면이 어긋나 있었다.
         #   지키려던 뜻은 "날짜의 정체를 말한다"이지 "그 문장이 있다"가 아니었으므로,
         #   행 라벨이 실제로 붙어 있는지로 잰다 — 화면이 스스로 말하는 편이 더 정확하다.
-        self.assertIn("행마다 날짜의 종류", html)
-        for label in ("공개", "실사"):
-            self.assertIn(label, html, f"타임라인 행이 날짜 종류('{label}')를 적지 않는다")
+        #   [2026-12-29] 머리글의 안내 문장은 뺐다. 문서 줄마다 날짜 바로 옆의 종류를 정본과 대조한다.
+        for key in list(self.expected)[:200]:
+            page = (self.root / render._firm_slug(key) / "index.html").read_text(encoding="utf-8")
+            got = re.findall(r'<span class="ff-doc-when"><span class="ff-doc-dt">([^<]+)</span> ([^<]+)</span>', page)
+            want = [(d["published_date"], "실사" if d["agency"] == "HC" else "공개") for d in self.expected[key]]
+            self.assertEqual(sorted(got), sorted(want), f"{key}: 문서 줄의 날짜 종류")
         self.assertIn("그 시점의 기록입니다", html)  # 후속 시정 고지(11-15 한 줄로)
         self.assertIn(self.data.get("measured_on", ""), html)
 
@@ -11455,7 +11458,7 @@ class WebFirmPageTest(unittest.TestCase):
             html = (self.root / slug / "index.html").read_text(encoding="utf-8")
             rows = html.count('class="ff-doc-row"')
             want = len(self.expected[slug_by_key[slug]])
-            head = re.search(r"규제기관이 공개한 문서 <b>([\d,]+)건</b>", html)
+            head = re.search(r'<p class="ff-lede">공개 문서 <b>([\d,]+)건</b>', html)
             got_head = int(head.group(1).replace(",", "")) if head else -1
             if rows != want or got_head != want:
                 bad.append((slug, want, rows, got_head))
@@ -13540,9 +13543,12 @@ class WebSiteQa1224Test(unittest.TestCase):
         self.assertIn(".mt-tb thead{display:none}", read("templates/partials/monthly_topics_style.html"))
         self.assertIn("e.key==='Escape'&&_nm.classList.contains('open')", read("templates/base.html"))
         for name, c in (("findings_clause", "fx"), ("findings_clause_eu", "fx"), ("findings_clause_index", "fx"),
-                        ("findings_facet", "fx"), ("findings_doc_list", "dl"),
-                        ("findings_firm_page", "ff")):
+                        ("findings_facet", "fx"), ("findings_doc_list", "dl")):
             self.assertIn(f".{c}-crumb + .kick{{margin-top:18px}}", read(f"templates/{name}.html"), name)
+        # 업체 화면은 국문에 영문 줄이 없어 제목이 바로 온다 — 길 안내·수입경보 상자 아래 간격을 둘 다 지킨다.
+        firm_page = read("templates/findings_firm_page.html")
+        self.assertIn(".ff-crumb + .kick,.ff-crumb + .ff-h1{margin-top:18px}", firm_page)
+        self.assertIn(".ff-ia + .kick,.ff-ia + .ff-h1{margin-top:34px}", firm_page)
         # [내용부터 2026-12-28 · 대표 승인] 지적 문서 화면은 제목 위 영문 줄을 뺐다 — 다시 생기면 위 규칙도 함께 필요하다.
         self.assertNotIn('class="kick"', read("templates/findings_doc.html"))
         base = read("templates/base.html")
@@ -19310,16 +19316,25 @@ class WebEnFirmPageTest(unittest.TestCase):
             self.assertIn(core, en_name, f"{slug}: 두 트리가 다른 업체를 가리킨다")
 
     def test_counts_are_recomputed_from_the_english_document_set(self):
-        """머리 숫자와 실제로 실린 문서 수가 같아야 한다(한 페이지 안의 두 숫자)."""
+        """머리의 문서·지적 수가 실제로 실린 문서 줄, 그 문서들의 지적 수 합과 같아야 한다."""
+        in_doc = {d["slug"]: len(d["findings"]) for d in render.load_findings_docs()["documents"]}
         checked = 0
         for slug in sorted(self.en_slugs):
             en = (self.en_dir / slug / "index.html").read_text(encoding="utf-8")
-            rows = en.count('class="ff-doc-row"')
-            m = re.search(r"<b>([\d,]+) documents?</b>", en)
-            if not m:
-                continue
-            self.assertEqual(int(m.group(1).replace(",", "")), rows,
+            rows = en.split('class="ff-doc-row"')[1:]
+            m = re.search(r'<p class="ff-lede">Documents <b>([\d,]+)</b> · Findings <b>([\d,]+)</b></p>', en)
+            self.assertIsNotNone(m, f"{slug}: 머리 숫자가 없다")
+            self.assertEqual(int(m.group(1).replace(",", "")), len(rows),
                              f"{slug}: 머리 숫자와 문서 목록이 어긋난다")
+            # 문서 페이지가 있는 줄은 정본의 지적 수, 없는 줄은 그 줄에 적힌 지적 수로 더한다.
+            total = 0
+            for row in rows:
+                link = re.search(r'<a class="ff-doc" href="[^"]*/([^"/]+)/"', row)
+                n = re.search(r'class="ff-doc-n">([\d,]+) finding', row)
+                total += (in_doc[link.group(1)] if link
+                          else int(n.group(1).replace(",", "")) if n else 0)
+            self.assertEqual(int(m.group(2).replace(",", "")), total,
+                             f"{slug}: 머리 지적 수와 실린 문서의 지적 수가 어긋난다")
             # ★그리고 실린 문서가 **영어판에 실재**해야 한다. 머리와 목록이 함께
             #   한국어 집합이면 둘끼리는 맞으므로 위 검사만으로는 안 잡힌다 —
             #   그때 목록의 링크는 영어판에 없는 문서를 가리킨다.

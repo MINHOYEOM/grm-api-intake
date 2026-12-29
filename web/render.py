@@ -12218,9 +12218,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         "categories": [_tr(c) for c in fp["categories"]]}
                     _fp["groups"] = firm_doc_groups(_fp["documents"])
                     firm_page = _mkpage(f"findings/firm/{fp['slug']}/")
+                    _name_ko = _names_ko.get(fp["key"], "") if _lg == DEFAULT_LANG else ""
+                    _full_name = f"{_name_ko} {fp['name']}".strip()  # 제목·길 안내: 국문 이름 먼저
                     _emit("findings_firm_page.html", firm_page,
                          next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
-                         page_title=_tr("{name} 지적사항 이력 · GRM", name=fp["name"]),
+                         page_title=_tr("{name} 지적사항 이력 · GRM", name=_full_name),
                          nav_active="findings",
                          description=_tr(
                              "{name}의 공개 문서 {d}건에서 확인된 지적 {n}건을 우리말로"
@@ -12233,10 +12235,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                          # [B2] 화면 빵부스러기와 동일(findings_firm_page.html).
                          json_ld=firm_page.breadcrumb_json_ld([
                              (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
-                             (_tr("업체"), "findings/firm/"), (fp["name"], "")]),
+                             (_tr("업체"), "findings/firm/"), (_full_name, "")]),
                          firm=_fp, agency_labels=agency_labels_by_lang[_lg],
-                         firm_name_ko=(_names_ko.get(fp["key"], "")
-                                       if _lg == DEFAULT_LANG else ""),
+                         firm_name_ko=_name_ko,
                          google_noindex=google_noindex_firm_page(fp, _lg),
                          similar_firms=firm_similar_view(
                              [d for d in fp["documents"] if d.get("slug")],

@@ -51,6 +51,18 @@ class ScreenNames(unittest.TestCase):
                          '<h1 class="ff-h1">나투젠 <span class="ff-h1-en">Natuzen Co., Ltd.</span></h1>')
         self.assertEqual(t.render(firm=firm, firm_name_ko=""), '<h1 class="ff-h1">Natuzen Co., Ltd.</h1>')
 
+    def test_titles_stay_unique_and_visible(self):
+        """국문 이름을 앞에 두어도 제목은 서로 다르고, 두 이름이 검색 결과 폭(60) 안에 다 보인다."""
+        docs = render.load_findings_docs()
+        pages = render.build_firm_pages(docs["documents"], docs["firm_records"], set())["firm_pages"]
+        names = render.firm_screen_names_ko()
+        full = [f"{names.get(p['key'], '')} {p['name']}".strip() for p in pages]
+        self.assertEqual(len(full), len(set(full)))
+        shown = [n for n, p in zip(full, pages) if p["key"] in names]
+        self.assertGreaterEqual(len(shown), 5)
+        for n in shown:
+            self.assertLessEqual(render.serp_width(n), 60, n)
+
 
 if __name__ == "__main__":
     unittest.main()

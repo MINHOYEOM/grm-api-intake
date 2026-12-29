@@ -221,7 +221,7 @@ def main(argv: "list[str] | None" = None, *, http: Any = None) -> int:
     try:
         done = fill(todo, orders, _fetch_signals(todo, normalize_supabase_url(creds[0]) or "", creds[1], http))
     except Exception as exc:  # noqa: BLE001 — 어떤 실패든 파일을 건드리지 않고 끝낸다
-        print(f"읽기 실패(지난 파일 그대로): {type(exc).__name__}: {str(exc)[:160]}", file=sys.stderr)
+        print(f"읽기 실패(지난 파일 그대로): {type(exc).__name__}", file=sys.stderr)     # 원문이 섞일 수 있어 내용은 찍지 않는다
         return 3
     write(a.out, orders, data["measured_on"])
     unknown = sum(v[0] is None for d in done for v in orders[d].values())

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:43:43Z",
+ "generated_at": "2026-12-29T02:52:24Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52434870416,
+    "databaseId": 52436426953,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-29T02:52:16Z",
+    "updatedAt": "2026-12-29T02:52:29Z",
+    "headBranch": "main",
+    "displayTitle": "업체 화면: 제목·길 안내도 국문 이름 먼저, 설명 문장 대신 사실만 (#2883)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52436426953"
+   },
+   {
+    "databaseId": 52436387036,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-29T02:51:59Z",
+    "updatedAt": "2026-12-29T02:52:21Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh live regulatory library (#2891)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52436387036"
+   },
+   {
+    "databaseId": 52434870416,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
     "createdAt": "2026-12-29T02:40:18Z",
-    "updatedAt": "2026-12-29T02:40:35Z",
+    "updatedAt": "2026-12-29T02:49:38Z",
     "headBranch": "main",
     "displayTitle": "227: 회원 목록 줄마다 firm_keys(그 줄이 걸린 등록 회사 업체 키) (#2890)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52434870416"
    },
    {
     "databaseId": 52434804743,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-29T02:39:49Z",
-    "updatedAt": "2026-12-29T02:39:58Z",
+    "updatedAt": "2026-12-29T02:45:42Z",
     "headBranch": "claude/search-five-words-1229",
     "displayTitle": "통합 검색: 위수탁·감사증적·정온·한올제약을 알아듣고, 낙하균에 용어 답을 붙인다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52434804743"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "회원 알림 메일: 회수·처분 연결 뒤에 돌고, 식약처 실사 공개도 알림(스위치 꺼짐) (#2882)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52434187748"
-   },
-   {
-    "databaseId": 52431426268,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-29T02:14:01Z",
-    "updatedAt": "2026-12-29T02:35:03Z",
-    "headBranch": "main",
-    "displayTitle": "통합 검색: 비슷한 이름의 업체 안내도 검색창 바로 아래로 (#2888)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52431426268"
-   },
-   {
-    "databaseId": 52431121318,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T02:11:40Z",
-    "updatedAt": "2026-12-29T02:33:36Z",
-    "headBranch": "automation/library-auto-52429452085",
-    "displayTitle": "chore: refresh live regulatory library",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52431121318"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,28 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52436441030,
+    "status": "queued",
+    "conclusion": "",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T02:52:23Z",
+    "updatedAt": "2026-12-29T02:52:23Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52436441030"
+   },
+   {
+    "databaseId": 52436081189,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T02:49:39Z",
+    "updatedAt": "2026-12-29T02:51:00Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52436081189"
+   },
+   {
     "databaseId": 52434888150,
     "status": "completed",
     "conclusion": "success",
@@ -431,28 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52430746945"
-   },
-   {
-    "databaseId": 52429213656,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T01:57:28Z",
-    "updatedAt": "2026-12-29T02:01:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52429213656"
-   },
-   {
-    "databaseId": 52416289438,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T00:22:31Z",
-    "updatedAt": "2026-12-29T00:22:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52416289438"
    }
   ],
   "grm-findings-translate-apply.yml": [

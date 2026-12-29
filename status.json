@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:31:14Z",
+ "generated_at": "2026-12-29T02:35:41Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52431426268,
+    "databaseId": 52434187748,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-29T02:35:01Z",
+    "updatedAt": "2026-12-29T02:35:15Z",
+    "headBranch": "main",
+    "displayTitle": "회원 알림 메일: 회수·처분 연결 뒤에 돌고, 식약처 실사 공개도 알림(스위치 꺼짐) (#2882)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52434187748"
+   },
+   {
+    "databaseId": 52431426268,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-29T02:14:01Z",
-    "updatedAt": "2026-12-29T02:26:34Z",
+    "updatedAt": "2026-12-29T02:35:03Z",
     "headBranch": "main",
     "displayTitle": "통합 검색: 비슷한 이름의 업체 안내도 검색창 바로 아래로 (#2888)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52431426268"
    },
    {
     "databaseId": 52431121318,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-29T02:11:40Z",
-    "updatedAt": "2026-12-29T02:28:12Z",
+    "updatedAt": "2026-12-29T02:33:36Z",
     "headBranch": "automation/library-auto-52429452085",
     "displayTitle": "chore: refresh live regulatory library",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52431121318"
@@ -271,17 +282,6 @@
     "headBranch": "claude/member-signal-firm-keys-1229",
     "displayTitle": "227: 회원 목록 줄마다 firm_keys(그 줄이 걸린 등록 회사 업체 키)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52430490577"
-   },
-   {
-    "databaseId": 52430476815,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T02:06:44Z",
-    "updatedAt": "2026-12-29T02:12:55Z",
-    "headBranch": "claude/member-alert-after-link-1229",
-    "displayTitle": "회원 알림 메일: 회수·처분 연결 뒤에 돌고, 식약처 실사 공개도 알림(스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52430476815"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52434197288,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T02:35:05Z",
+    "updatedAt": "2026-12-29T02:35:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52434197288"
+   },
+   {
     "databaseId": 52430746945,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52412614882"
-   },
-   {
-    "databaseId": 52404414541,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T23:01:52Z",
-    "updatedAt": "2026-12-28T23:03:38Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52404414541"
    }
   ],
   "grm-findings-translate-apply.yml": [

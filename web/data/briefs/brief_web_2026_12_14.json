@@ -22,7 +22,7 @@
   "tldr": [
    "Eugia 반코마이신 주사제, 유리 입자 혼입으로 Class I 회수",
    "FDA, Playtex 제조소에 설비 세척·미생물 초과 조사 미흡으로 경고서한",
-   "식약처 사후 GMP 실사, 삼남제약에 데이터 백업·완전성 등 지적 7건"
+   "식약처 사후 GMP 실사, 삼남제약에 데이터 백업·완전성 등 지적 13건"
   ],
   "coverage": {
    "intake_total": 108,
@@ -39,7 +39,7 @@
    "tldr": [
     "Eugia vancomycin injection recalled as Class I for glass particulate matter",
     "FDA warns Playtex over equipment cleaning and microbial excursion investigations",
-    "MFDS post-approval GMP inspection finds 7 deficiencies incl. data backup and integrity"
+    "MFDS post-approval GMP inspection finds 13 deficiencies incl. data backup and integrity"
    ]
   },
   "resources": [
@@ -286,9 +286,10 @@
     "위반 1: 건물 수리 상태 유지와 설비 세척·유지관리 절차 미흡(21 CFR 211.58, 21 CFR 211.67(b))",
     "위반 2: 여러 채취 지점에서 반복된 미생물 초과를 충분히 조사하지 않음(21 CFR 211.192)",
     "회신과 FDA 판단: 회사는 벽 청소와 공기 필터 교체를 회신했으나 FDA는 출하 제품 위험평가와 환경 샘플링이 없다며 받아들이지 않았다",
-    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구, CGMP 컨설턴트 고용 권고"
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구",
+    "FDA 권고: CGMP 컨설턴트 고용"
    ],
-   "implication": "실사관은 여러 생산 구역에서 손상된 바닥, 곰팡이로 보이는 오염된 환기 그릴, 노출된 천장 플레넘, 통제되지 않은 제품 누출을 관찰했다(위반 1). 같은 설비 세척 결함이 이전 FDA 실사에서도 지적됐다(위반 1). 회사는 탱크 내부 자국이 정상 마모라는 탱크 제조사 의견을 회신했으나 FDA는 잔류물 조사와 세척 적정성 근거가 없다며 받아들이지 않았다(위반 1). 회사 조사는 분배 시스템 데드레그 안의 바이오필름을 추정 근본원인으로 기록했으나 시스템 설계는 평가하지 않았다(위반 2). 회사는 데드레그가 없다고 회신했으나 FDA는 이를 뒷받침할 근거를 내지 않았다고 판단했다(위반 2).",
+   "implication": "실사관은 여러 생산 구역에서 손상된 바닥, 곰팡이로 보이는 오염된 환기 그릴, 노출된 천장 플레넘, 통제되지 않은 제품 누출을 관찰했다(위반 1). 비슷한 설비 세척 결함이 이전 FDA 실사에서도 지적됐다(위반 1). 회사는 탱크 내부 자국이 정상 마모라는 탱크 제조사 의견을 회신했으나 FDA는 잔류물 조사와 세척 적정성 근거가 없다며 받아들이지 않았다(위반 1). 회사 조사는 분배 시스템 데드레그 안의 바이오필름을 추정 근본원인으로 기록했으나 시스템 설계는 평가하지 않았다(위반 2). 회사는 데드레그가 없다고 회신했으나 FDA는 이를 뒷받침할 근거를 내지 않았다고 판단했다(위반 2).",
    "checks": [
     "세척 후 잔류물이 육안으로 보이는 설비를 세척 완료로 기록하지 못하게 막는 절차가 있는가? (위반 1)",
     "여러 제품에 쓰는 공용 설비의 세척 밸리데이션이 잔류물 제거를 입증하는가? (위반 1)",
@@ -318,7 +319,7 @@
       "citation": "21 CFR 211.58",
       "original": "1. Your firm failed to maintain buildings used in the manufacture, processing, packing, or holding of drug products in a good state of repair (21 CFR 211.58) and failed to establish and follow adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)). Your firm failed to maintain your facility in a good state of repair. During the inspection, our investigators observed deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums, and uncontrolled drug product leakage across multiple production areas. These structural and environmental deficiencies may create multiple contamination pathways, presenting significant risk to your (b)(4) OTC drug products.",
       "description": "1. 회사는 의약품 제조·가공·포장·보관에 쓰는 건물을 양호한 보수 상태로 유지하지 않았고(21 CFR 211.58), 설비 세척·유지보수에 관한 적절한 문서 절차를 수립·이행하지 않았다(21 CFR 211.67(b)). 회사는 시설을 양호한 보수 상태로 유지하지 않았다. 실사 중 실사관은 낡은 바닥, 곰팡이로 보이는 것이 있는 오염된 환기구 그릴, 노출된 천장 플리넘, 여러 생산 구역에 걸친 통제되지 않은 의약품 누출을 관찰했다. 이러한 구조·환경 결함은 여러 오염 경로를 만들 수 있으며, 회사의 [가림] OTC 의약품에 중대한 위험이 된다.",
-      "risk": "곰팡이로 보이는 것이 있는 환기구 그릴과 약품 누출이 [가림] OTC 의약품의 오염 경로가 된다고 FDA가 적었다 (위반 1)."
+      "risk": "시설·환경 결함이 여러 오염 경로를 만들 수 있고 [가림] OTC 의약품에 중대한 위험이 된다고 FDA가 적었다 (위반 1)."
      },
      {
       "citation": "21 CFR 211.67(b)",
@@ -376,7 +377,8 @@
      "Violation 1: buildings not maintained in a good state of repair and inadequate equipment cleaning and maintenance procedures (21 CFR 211.58, 21 CFR 211.67(b))",
      "Violation 2: recurring microbial excursions at multiple sampling sites not adequately investigated (21 CFR 211.192)",
      "Response and FDA's assessment: the firm cleaned walls and replaced air filters, but FDA found the response inadequate without a risk assessment of released drug product or environmental sampling",
-     "Agency action: written response requested within 15 business days, CGMP consultant recommended"
+     "Agency action: written response requested within 15 business days",
+     "FDA recommendation: engage a CGMP consultant"
     ],
     "checks": [
      "Does a procedure prevent equipment with visible residue after cleaning from being documented as clean? (Violation 1)",
@@ -679,8 +681,8 @@
    "summary": "WHO가 요르단 IPRC(International Pharmaceutical Research Center)를 현장 실사 대신 서면 평가로 검토해 WHO 지침 준수 수준을 수용 가능으로 판정했다.",
    "facts": [
     {
-     "label": "실사일",
-     "value": "2026-04-27"
+     "label": "서면 평가",
+     "value": "2026-07-29, 2026-08-17~18"
     },
     {
      "label": "문서번호",
@@ -700,7 +702,7 @@
    "key_facts": [
     "결론: WHO 지침 준수 수준 수용 가능, 이 WHOPIR는 3년간 유효(기간 중 실사 결과가 긍정적일 때)"
    ],
-   "implication": "WHO는 이전 WHO 실사와 제출받은 임상시험관리기준·비임상시험관리기준·생물학적동등성 근거를 검토해 서면 평가로 현장 실사를 갈음할 수 있다고 판단했다. 근거로 쓴 실사에는 FDA의 2026-04-07·13·15 실사가 들어 있다.",
+   "implication": "WHO는 이전 WHO 실사와 제출받은 임상시험관리기준·비임상시험관리기준·생물학적동등성 근거를 검토해 서면 평가로 현장 실사를 갈음할 수 있다고 판단했다. 근거 자료에는 FDA가 2026-04-07·13·15에 한 원격 평가(Remote Regulatory Assessment)가 들어 있다.",
    "checks": [],
    "deterministic_detail": {
     "type": "whopir_report",
@@ -739,7 +741,7 @@
    "en": {
     "title_issue": "Desk assessment accepted in lieu of onsite",
     "summary": "WHO reviewed International Pharmaceutical Research Center (IPRC) in Jordan through a desk assessment instead of an onsite inspection and found it operating at an acceptable level of compliance with WHO guidelines.",
-    "implication": "WHO considered a desk assessment acceptable in lieu of an onsite inspection based on previous WHO inspections and the GCP, GLP and BE evidence received and reviewed. The inspections relied on include FDA inspections on 07, 13 and 15 April 2026.",
+    "implication": "WHO considered a desk assessment acceptable in lieu of an onsite inspection based on previous WHO inspections and the GCP, GLP and BE evidence received and reviewed. The evidence relied on includes an FDA Remote Regulatory Assessment on 07, 13 and 15 April 2026.",
     "key_facts": [
      "Conclusion: acceptable level of compliance with WHO guidelines; the WHOPIR remains valid for 3 years provided any inspection in that period is positive"
     ],
@@ -762,8 +764,8 @@
    "signal_label": "High",
    "type_tag": "GMP실사",
    "headline_target": "삼남제약(주)",
-   "title_issue": "데이터 백업·완전성 등 지적 7건",
-   "summary": "식약처가 삼남제약(주) 완제(단일) 제조소를 사후 GMP 실사해 지적(보완)사항 7건을 냈다. 7건 모두 기타 등급이다.",
+   "title_issue": "데이터 백업·완전성 등 지적 13건",
+   "summary": "식약처가 삼남제약(주) 완제(단일) 제조소를 사후 GMP 실사해 지적(보완)사항 13건을 냈다. 13건 모두 기타 등급이다.",
    "facts": [
     {
      "label": "발행일",
@@ -793,7 +795,7 @@
     "지적 1: 백업용 저장장치 관리 절차 마련",
     "지적 3: 모든 자동화장치의 데이터 완전성 관리",
     "지적 6: 원료약품 분량 변경에 따른 공정 밸리데이션에서 포장 형태 영향 평가",
-    "후속: 7건 모두 이행계획서 타당성 인정"
+    "후속: 13건 모두 이행계획서 타당성 인정"
    ],
    "implication": "실사는 백업된 데이터의 복구 능력을 정기적으로 확인하고 점검하라고 지적했다(지적 2). 데이터를 변경하거나 삭제할 때 사유를 문서화하라고 지적했다(지적 4). 데이터 완전성 지침을 운영할 전담 조직을 구성하라고 지적했다(지적 5). 제조설비의 세척 밸리데이션을 적절히 실시하라고 지적했다(지적 7).",
    "checks": [
@@ -803,9 +805,9 @@
    ],
    "deterministic_detail": {
     "type": "gmp_deficiencies",
-    "count": 7,
+    "count": 13,
     "severity_summary": {
-     "기타": 7
+     "기타": 13
     },
     "rows": [
      {
@@ -856,6 +858,48 @@
       "legal_basis": "[별표 1] 6.4",
       "summary": "제조설비의 세척 밸리데이션을 적절히 실시할 것",
       "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "제조",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 6.6",
+      "summary": "컴퓨터시스템이 유효한 상태를 유지하고 있는지 확인하기 위하여 주기적으로 평가할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "시험실",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 7.1",
+      "summary": "원료의 용기별 확인시험을 생략하는 경우 타당한 근거를 마련할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "품질경영",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 7.3",
+      "summary": "제품품질평가에서 평가 항목이 누락되지 않도록 관리할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "제조",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 8.1",
+      "summary": "세척실에 보관 중인 용기 등에 대해 교차오염을 예방할 수 있는 대책을 마련할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "품질경영",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 14",
+      "summary": "모든 작업원에 대한 데이터 완전성에 대한 교육 및 평가를 실시할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "품질경영",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 14",
+      "summary": "작업원의 업무 변경 및 재개 시에 대한 교육 절차를 마련할 것",
+      "followup": "이행계획서 타당성 인정"
      }
     ]
    },
@@ -871,30 +915,30 @@
      "official": "pending"
     }
    },
-   "hook_line": "데이터 백업·완전성 등 지적 7건, 이행계획서 타당성 인정",
+   "hook_line": "데이터 백업·완전성 등 지적 13건, 이행계획서 타당성 인정",
    "en": {
-    "title_issue": "7 findings incl. data backup and integrity",
-    "summary": "MFDS conducted a post-approval GMP inspection of a finished-product manufacturing site and issued 7 deficiencies, all rated other.",
+    "title_issue": "13 findings incl. data backup and integrity",
+    "summary": "MFDS conducted a post-approval GMP inspection of a finished-product manufacturing site and issued 13 deficiencies, all rated other.",
     "implication": "The inspection required periodic verification of the ability to restore backed-up data (Finding 2). It required documenting the reason whenever data is changed or deleted (Finding 4). It required a dedicated organization to operate data integrity guidelines (Finding 5). It required appropriate cleaning validation of manufacturing equipment (Finding 7).",
     "key_facts": [
      "Finding 1: establish a management procedure for backup storage devices",
      "Finding 3: manage data integrity for all automated equipment",
      "Finding 6: include the effect of packaging type in process validation for a change in raw material quantities",
-     "Follow-up: remediation plans accepted as adequate for all 7 findings"
+     "Follow-up: remediation plans accepted as adequate for all 13 findings"
     ],
     "checks": [
      "Do you have periodic test records of actually restoring backed-up data? (Finding 2)",
      "Are automated systems configured to record a reason when data is changed or deleted? (Finding 4)",
      "Did process validation for products with changed raw material quantities assess the effect of each packaging type? (Finding 6)"
     ],
-    "hook_line": "Seven findings including data backup and data integrity, remediation plans accepted"
+    "hook_line": "Thirteen findings including data backup and data integrity, remediation plans accepted"
    },
    "inspection": {
     "v": 1,
     "counts": [
      {
       "sev": "other",
-      "n": 7
+      "n": 13
      }
     ],
     "items": [
@@ -952,6 +996,54 @@
       "text": "제조설비의 세척 밸리데이션을 적절히 실시할 것",
       "area": "제조",
       "clause": "[별표 1] 6.4",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "8",
+      "sev": "other",
+      "text": "컴퓨터시스템이 유효한 상태를 유지하고 있는지 확인하기 위하여 주기적으로 평가할 것",
+      "area": "제조",
+      "clause": "[별표 1] 6.6",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "9",
+      "sev": "other",
+      "text": "원료의 용기별 확인시험을 생략하는 경우 타당한 근거를 마련할 것",
+      "area": "시험실",
+      "clause": "[별표 1] 7.1",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "10",
+      "sev": "other",
+      "text": "제품품질평가에서 평가 항목이 누락되지 않도록 관리할 것",
+      "area": "품질경영",
+      "clause": "[별표 1] 7.3",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "11",
+      "sev": "other",
+      "text": "세척실에 보관 중인 용기 등에 대해 교차오염을 예방할 수 있는 대책을 마련할 것",
+      "area": "제조",
+      "clause": "[별표 1] 8.1",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "12",
+      "sev": "other",
+      "text": "모든 작업원에 대한 데이터 완전성에 대한 교육 및 평가를 실시할 것",
+      "area": "품질경영",
+      "clause": "[별표 1] 14",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "13",
+      "sev": "other",
+      "text": "작업원의 업무 변경 및 재개 시에 대한 교육 절차를 마련할 것",
+      "area": "품질경영",
+      "clause": "[별표 1] 14",
       "note": "이행계획서 타당성 인정"
      }
     ],
@@ -2292,8 +2384,8 @@
    "signal_label": "Med",
    "type_tag": "Recall",
    "headline_target": "Vita Health Products Inc.",
-   "title_issue": "불순물 규격 부적합 회수",
-   "summary": "아세틸살리실산·메토카르바몰 복합 캐플릿 제품이 불순물 규격 부적합으로 회수됐다(Type III).",
+   "title_issue": "불순물 규격 초과 우려 회수",
+   "summary": "아세틸살리실산·메토카르바몰 복합 캐플릿 제품이 불순물(유리 살리실산)이 규격을 벗어났을 우려로 회수됐다(Type III).",
    "facts": [
     {
      "label": "발행일",
@@ -2328,7 +2420,7 @@
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 제품 품질 — 불순물 규격 부적합",
+    "사유: 제품 품질 — 대상 로트의 불순물(유리 살리실산)이 규격을 벗어날 수 있음",
     "제품·범위: Extra Strength Muscle & Back Pain Relief with ASA(아세틸살리실산 500 mg·메토카르바몰 400 mg, 캐플릿)",
     "등급: Type III",
     "조치: 소비자에게 해당 제품 여부 확인 안내"
@@ -2353,19 +2445,19 @@
      "official": "pending"
     }
    },
-   "hook_line": "아세틸살리실산 복합 캐플릿, 불순물 규격 부적합 Type III",
+   "hook_line": "아세틸살리실산 복합 캐플릿, 불순물 규격 초과 우려 Type III",
    "en": {
-    "title_issue": "Recall for impurity out of specification",
-    "summary": "An acetylsalicylic acid and methocarbamol caplet product was recalled for an impurity out of specification (Type III).",
+    "title_issue": "Recall for possible impurity OOS",
+    "summary": "An acetylsalicylic acid and methocarbamol caplet product was recalled because an impurity, free salicylic acid, may be out of specification (Type III).",
     "implication": "",
     "key_facts": [
-     "Reason: product quality — impurity out of specification",
+     "Reason: product quality — an impurity (free salicylic acid) may be out of specification",
      "Product and scope: Extra Strength Muscle & Back Pain Relief with ASA (acetylsalicylic acid 500 mg, methocarbamol 400 mg, caplet)",
      "Class: Type III",
      "Agency action: consumers advised to verify whether their product is affected"
     ],
     "checks": [],
-    "hook_line": "Acetylsalicylic acid caplets recalled for impurity out of specification, Type III"
+    "hook_line": "Acetylsalicylic acid caplets recalled as an impurity may be out of specification, Type III"
    },
    "card_weight": "standard"
   },

@@ -1,7 +1,7 @@
 -- MHRA 비준수 성명서 원문 걷기 (2026-12-29 준비 · ★적용 안 함 · 대표 승인 뒤에만)
 -- 순서(어기면 안 된다):
---   0) web/migrations/229_findings_withheld_original.sql 적용
---   1) 이 파일의 [1] 보관 — 원문 8행을 비공개 표에 복사하고 8행인지 확인
+--   (migration 없음 — 보관은 이미 있는 비공개 표 axis_fix_backup(RLS·anon/authenticated 권한 없음)을 쓴다)
+--   1) 이 파일의 [1] 보관 — 원문 8행(영문·국문 2칸씩 16줄)을 axis_fix_backup 에 복사하고 16줄인지 확인
 --   2) translations/outbox/2026-12-29-m-mhra-summary.json 을 일일 번역 반영(apply)으로 적용 — 8행의 영문·국문을 요약으로 교체
 --      (finding_text 의 md5 가 준비 때와 같을 때만 쓴다 = 이미 바뀐 행·다른 글은 건드리지 않는다)
 --   3) 이 파일의 [3] 캐시 정리 — 옛 원문이 든 검색·유사 사례 캐시를 비운다
@@ -13,16 +13,20 @@ begin;
 set local statement_timeout='30s';
 set local lock_timeout='5s';
 
-insert into public.findings_withheld_original
-  (finding_id, source, finding_text, finding_text_ko, translation_method, reason)
-select finding_id, source, finding_text, finding_text_ko, translation_method,
-       'MHRA 이용 조건(cms.mhra.gov.uk/terms-and-conditions §3.1.3) — 공개 자리에서 원문 걷기 2026-12-29'
-  from public.findings
- where source = 'MHRA GMP NCR'
-on conflict (finding_id) do nothing;
+insert into public.axis_fix_backup (table_name, row_key, column_name, old_value, new_value, reason)
+select 'findings', f.finding_id, c.col,
+       case c.col when 'finding_text' then f.finding_text else f.finding_text_ko end,
+       null,
+       'mhra_summary_1229: MHRA 이용 조건(cms.mhra.gov.uk/terms-and-conditions §3.1.3) — 공개 자리에서 원문 걷기'
+  from public.findings f
+ cross join (values ('finding_text'), ('finding_text_ko')) as c(col)
+ where f.source = 'MHRA GMP NCR'
+   and not exists (select 1 from public.axis_fix_backup b
+                    where b.table_name = 'findings' and b.row_key = f.finding_id
+                      and b.column_name = c.col and b.reason like 'mhra_summary_1229:%');
 
--- 확인: 8 이어야 한다(다르면 commit 하지 말고 rollback).
-select count(*) as archived from public.findings_withheld_original where source = 'MHRA GMP NCR';
+-- 확인: 16 이어야 한다(다르면 commit 하지 말고 rollback).
+select count(*) as archived from public.axis_fix_backup where reason like 'mhra_summary_1229:%';
 commit;
 
 -- [3] 캐시 정리 (outbox 반영 뒤) -------------------------------------------------------------------

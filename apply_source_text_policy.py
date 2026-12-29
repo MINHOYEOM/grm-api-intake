@@ -84,6 +84,8 @@ def fix_brief(obj: dict[str, Any]) -> int:
 
 
 def main(argv: "list[str] | None" = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)

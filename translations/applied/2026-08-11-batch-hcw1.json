@@ -18,18 +18,6 @@
     "translation_method": "llm_assisted"
   },
   {
-    "finding_id": "finding-1100d854eba60636304134be",
-    "finding_text": "An inspection of the site was conducted from 05 to 08 May 2026. Two critical deficiencies and three major deficiencies from GMP were raised. The critical deficiencies concerned the failure to implement a comprehensively designed and correctly implemented PQS incorporating GMP and QRM, evidenced by the failure to ensure that robust and reliable batch control procedures were in place, as well as the failure of the Qualified Persons to ensure that each individual batch had been manufactured and checked in compliance the requirements of GMP.\n\nAction taken/proposed by the NCA: Action taken/proposed: suspension in full Withdrawal of current valid GMP certificates: UK MIA(IMP) 322 INSP IMP 322/14798-0031[I]",
-    "finding_text_ko": "2026년 5월 5~8일(05 to 08 May 2026) 해당 제조소에 대한 실사가 수행되었다. GMP 관련 critical 결함 2건과 major 결함 3건이 지적되었다. critical 결함은 GMP와 QRM을 반영하여 포괄적으로 설계되고 올바르게 실행되는 PQS(의약품품질시스템)를 구현하지 못한 것에 관한 것으로, 견고하고 신뢰할 수 있는 배치 관리 절차가 마련되어 있음을 보장하지 못한 점과 Qualified Person이 각 배치가 GMP 요건에 따라 제조·확인되었음을 보장하지 못한 점에서 확인되었다.\n\nNCA의 조치/제안 사항: 조치/제안: 전면 정지(suspension in full). 현행 유효 GMP 인증서 철회: UK MIA(IMP) 322 INSP IMP 322/14798-0031[I]",
-    "translation_method": "llm_assisted"
-  },
-  {
-    "finding_id": "finding-4c43d318d20e6adba9adb592",
-    "finding_text": "An inspection of the site was conducted from 05 to 08 May 2026. Two critical deficiencies and three major deficiencies from GMP were raised. The critical deficiencies concerned the failure to implement a comprehensively designed and correctly implemented PQS incorporating GMP and QRM, evidenced by the failure to ensure that robust and reliable batch control procedures were in place, as well as the failure of the Qualified Persons to ensure that each individual batch had been manufactured and checked in compliance the requirements of the MA and GMP. This Statement of Non Compliance does not include the manufacture of critical products. Such products should be agreed in writing with individual National Competent Authorities.\n\nAction taken/proposed by the NCA: Action taken/proposed: suspension In part Withdrawal of current valid GMP certificates: UK MIA 322 INSP GMP 322/14798-0030[H] Prohibition of supply: Only batches of critical products can be supplied to UK markets while this statement of non-compliance remains in force.",
-    "finding_text_ko": "2026년 5월 5~8일(05 to 08 May 2026) 해당 제조소에 대한 실사가 수행되었다. GMP 관련 critical 결함 2건과 major 결함 3건이 지적되었다. critical 결함은 GMP와 QRM을 반영하여 포괄적으로 설계되고 올바르게 실행되는 PQS(의약품품질시스템)를 구현하지 못한 것에 관한 것으로, 견고하고 신뢰할 수 있는 배치 관리 절차가 마련되어 있음을 보장하지 못한 점과 Qualified Person이 각 배치가 MA(품목허가) 및 GMP 요건에 따라 제조·확인되었음을 보장하지 못한 점에서 확인되었다. 본 부적합 확인서(Statement of Non Compliance)는 critical products의 제조는 포함하지 않는다. 해당 제품은 각국 규제당국(National Competent Authorities)과 서면으로 합의하여야 한다.\n\nNCA의 조치/제안 사항: 조치/제안: 부분 정지(suspension In part). 현행 유효 GMP 인증서 철회: UK MIA 322 INSP GMP 322/14798-0030[H] 공급 금지: 본 부적합 확인서가 유효한 동안 영국 시장에는 critical products의 배치만 공급할 수 있다.",
-    "translation_method": "llm_assisted"
-  },
-  {
     "finding_id": "finding-3cfee7d3409d60db9e40db31",
     "finding_text": "No deficiencies were recorded.",
     "finding_text_ko": "지적사항이 기록되지 않았다.",

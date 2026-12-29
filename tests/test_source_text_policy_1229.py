@@ -86,6 +86,19 @@ class SnapshotTest(unittest.TestCase):
         # 브리프 카드는 아래 구조 검사로 본다(조치 한 줄 요약 key_facts 의 인증서 번호는 사실이라 문장 대조에서 뺀다).
         # 지난 호 델타(deltas/*)는 편집 입력 자료라 이번 PR 범위 밖 — 남은 목록은 PR 본문에 적었다.
 
+    def test_stored_copies_in_repo_are_clean(self):
+        # 적용 끝난 번역 묶음·수집기 골든·지난 호 델타(번역 칸)에도 원문이 없다. 델타의 key_facts 는 사실 한 줄이라 제외.
+        for p in sorted((ROOT / "translations" / "applied").glob("*.json")):
+            self.assertFalse(pol.leaks(p.read_text(encoding="utf-8")), p.name)
+        for p in sorted((ROOT / "tests" / "golden").glob("mhra_gmp_ncr.*")):
+            self.assertFalse(pol.leaks(p.read_text(encoding="utf-8")), p.name)
+        for p in sorted((DATA / "deltas").glob("*.json")):
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            for k, v in (obj.get("cards") or obj).items():
+                if k in pol._summaries() and isinstance(v, dict):
+                    self.assertEqual(v.get("quotes_translation", []), [], (p.name, k))
+                    self.assertFalse({"nature_ko", "action_ko", "additional_ko"} & set(v.get("ncr_ko") or {}), (p.name, k))
+
     def test_apply_script_has_nothing_left_to_do(self):
         self.assertEqual(apply_policy.main([]), 0)
 
@@ -152,14 +165,12 @@ class RestoreTest(unittest.TestCase):
             self.assertRegex(i["finding_text_old_md5"], r"^[0-9a-f]{32}$")
             self.assertFalse(pol.leaks(i["finding_text"]) or pol.leaks(i["finding_text_ko"]))
 
-    def test_private_archive_is_closed_to_clients(self):
-        sql = (ROOT / "web" / "migrations" / "229_findings_withheld_original.sql").read_text(encoding="utf-8")
-        self.assertIn("enable row level security", sql)
-        self.assertIn("revoke all on table public.findings_withheld_original from public, anon, authenticated", sql)
-        self.assertNotIn("create policy", sql)
-        self.assertTrue((ROOT / "web" / "migrations" / "rollback" / "229_findings_withheld_original_down.sql").exists())
-        for name in ("apply.sql", "rollback.sql"):
-            self.assertTrue((ROOT / "web" / "data_fixes" / "mhra_summary_1229" / name).exists())
+    def test_archive_uses_existing_closed_table_and_no_new_migration(self):
+        fix = ROOT / "web" / "data_fixes" / "mhra_summary_1229"
+        apply_sql = (fix / "apply.sql").read_text(encoding="utf-8")
+        self.assertIn("insert into public.axis_fix_backup", apply_sql)
+        self.assertIn("mhra_summary_1229:", (fix / "rollback.sql").read_text(encoding="utf-8"))
+        self.assertEqual(list((ROOT / "web" / "migrations").glob("*withheld_original*")), [])
 
 
 if __name__ == "__main__":

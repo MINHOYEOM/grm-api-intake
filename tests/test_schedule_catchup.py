@@ -7,6 +7,7 @@ import io
 import os
 import re
 import sys
+import tempfile
 import unittest
 from unittest import mock
 from datetime import datetime, timedelta, timezone
@@ -129,7 +130,7 @@ class TargetsMatchWorkflows(unittest.TestCase):
 
     def test_only_approved_targets_can_apply(self):
         self.assertEqual(sc.APPLY_INPUTS.keys(),
-                         {BODY.workflow, "grm-db-backup.yml", OCR.workflow, EN_DEMAND})
+                         {BODY.workflow, "grm-db-backup.yml", OCR.workflow, EN_DEMAND, INTAKE.workflow})
         self.assertTrue(sc.APPLY_INPUTS.keys().isdisjoint(sc.CHECK_INPUTS))
         self.assertLessEqual(sc.APPLY_INPUTS.keys() | sc.CHECK_INPUTS.keys(), {t.workflow for t in sc.TARGETS})
 
@@ -356,7 +357,7 @@ class RunAll(unittest.TestCase):
 
     def test_missing_slots_use_only_the_workflow_policy(self):
         cases = {
-            "grm-intake.yml": ("2026-11-23T18:17Z", {"dry_run": "true"}, "점검"),
+            "grm-intake.yml": ("2026-11-23T18:17Z", {}, "apply"),
             "grm-delta-bridge.yml": ("2026-11-22T22:07Z", {"compare_only": "true", "publish_date": "2026-11-23"}, "점검"),
             "grm-mfds-gmp-cert-monthly.yml": ("2026-11-01T18:40Z", {"mode": "dry-run"}, "점검"),
             "grm-rum-analytics.yml": ("2026-11-23T04:30Z", {"probe": "true"}, "점검"),
@@ -367,7 +368,7 @@ class RunAll(unittest.TestCase):
             "grm-db-backup.yml": ("2026-11-22T20:37Z", {}, "apply"),
         }
         targets = {t.workflow: t for t in sc.TARGETS}
-        self.assertEqual(cases.keys() - {"grm-db-backup.yml"}, targets.keys() - sc.APPLY_INPUTS.keys())
+        self.assertEqual(cases.keys() - {"grm-db-backup.yml", "grm-intake.yml"}, targets.keys() - sc.APPLY_INPUTS.keys())
         for name, (stamp, inputs, mode) in cases.items():
             with self.subTest(name):
                 target = targets[name]
@@ -651,7 +652,7 @@ class IntakeCap(unittest.TestCase):
     def test_11_23_intake_gap_dispatches(self):
         now = datetime(2026, 11, 23, 22, 30, tzinfo=UTC)      # 슬롯 + 4h13m, 실행 없음(실사고)
         d = sc.decide(INTAKE, now, [run("schedule", datetime(2026, 11, 22, 23, 37, tzinfo=UTC))])
-        self.assertEqual((d.action, d.slot, d.inputs), ("dispatch", self.slot, {"dry_run": "true"}))
+        self.assertEqual((d.action, d.slot, d.inputs), ("dispatch", self.slot, {}))
 
     def test_within_four_hours_waits_for_late_schedule(self):
         d = sc.decide(INTAKE, self.slot + timedelta(hours=3, minutes=50), [])
@@ -708,11 +709,10 @@ class PartialAndDryRuns(unittest.TestCase):
         self.assertEqual(d.action, "alarm-missed")
         self.assertIsNone(sc.find_missed(INTAKE, late, [run("workflow_dispatch", self.slot + timedelta(hours=1))]))
 
-    def test_own_dry_check_still_covers_its_slot(self):
-        own = run("workflow_dispatch", self.slot + timedelta(hours=4, minutes=15), status="in_progress",
-                  conclusion=None, actor=sc.BOT_LOGIN, title=self.DRY)
-        d = sc.decide(INTAKE, self.now + timedelta(minutes=30), [own])
-        self.assertEqual(d.action, "check-recorded")
+    def test_bot_dry_run_is_not_the_days_collection(self):
+        """12-29 전에는 보완기의 점검 실행이 슬롯을 덮었다. 이제 수집은 본 수집만 슬롯을 덮고 상한에 든다."""
+        dry = run("workflow_dispatch", self.slot + timedelta(hours=4), actor=sc.BOT_LOGIN, title=self.DRY)
+        self.assertEqual(sc.decide(INTAKE, self.now, [dry]).action, "dispatch")
 
     def test_intake_run_name_carries_both_marks(self):
         m = re.search(r"^run-name:\s*(.+)$", _read("grm-intake.yml"), re.M)
@@ -767,6 +767,197 @@ class FdaGate(unittest.TestCase):
         self.assertEqual(gh.dispatched, [])
         self.assertIn("deferred", [d.action for d in ds])
 
+
+
+INTAKE_NAME = "GRM API Intake (Daily)"
+
+
+def intake(rid: int, event: str, created: datetime, **kw) -> dict:
+    return {**run(event, created, title=kw.pop("title", INTAKE_NAME), **kw), "id": rid, "head_branch": "main"}
+
+
+class RealIntakeCatchup(unittest.TestCase):
+    """[2026-12-29] 보완기는 본 수집을 띄우고, 그 수집은 12시간 상한과 FDA 수동 실행 셈에 든다."""
+    slot = datetime(2026, 12, 28, 18, 17, tzinfo=UTC)      # 화요일(KST) 회차
+
+    def test_bot_intake_counts_toward_the_cap(self):
+        before = intake(1, "workflow_dispatch", self.slot - timedelta(hours=2), actor=sc.BOT_LOGIN)
+        self.assertEqual(sc.decide(INTAKE, self.slot + timedelta(hours=5), [before]).action, "capped")
+
+    def test_bot_intake_covers_the_slot_and_failure_is_an_alarm(self):
+        now = self.slot + timedelta(hours=6)
+        ok = intake(1, "workflow_dispatch", self.slot + timedelta(hours=5), actor=sc.BOT_LOGIN)
+        self.assertEqual(sc.decide(INTAKE, now, [ok]).action, "ok")
+        self.assertIsNone(sc.find_missed(INTAKE, self.slot + timedelta(hours=19), [ok]))
+        bad = {**ok, "conclusion": "failure"}
+        self.assertEqual(sc.decide(INTAKE, now, [bad]).action, "alarm-failed")
+
+    def test_manual_run_warning_counts_bot_intake(self):
+        with open(os.path.join(ROOT, ".github", "scripts", "fda_manual_run_warning.py"), encoding="utf-8") as fh:
+            text = fh.read()
+        block = text.split("WORKFLOWS = (", 1)[1].split(")", 1)[0]
+        listed = {n + ".yml" for n in re.findall(r'"([^"]+)"', block)}
+        self.assertIn(INTAKE.workflow, listed)
+        self.assertNotIn("actor", text)                    # 누가 띄웠는지 가리지 않고 센다
+        # 진행 중 판정이 보는 범위와 이 목록이 같다
+        self.assertEqual(listed, set(sc.FDA_NEIGHBORS) | {t.workflow for t in sc.TARGETS if t.fda_host})
+
+
+class AlreadyCollected(unittest.TestCase):
+    """늦게 온 예약은 그 회차의 본 수집이 성공했을 때만 끝낸다."""
+    slot = datetime(2026, 12, 28, 18, 17, tzinfo=UTC)
+    now = datetime(2026, 12, 29, 1, 0, tzinfo=UTC)         # 화 10:00 KST
+
+    def hit(self, *runs, now=None):
+        return sc.already_collected(now or self.now, list(runs), 99)
+
+    def real(self, **kw):
+        return intake(7, kw.pop("event", "workflow_dispatch"), kw.pop("at", self.slot + timedelta(hours=5)), **kw)
+
+    def test_successful_real_run_is_enough_whoever_started_it(self):
+        self.assertEqual(self.hit(self.real(actor=sc.BOT_LOGIN))["id"], 7)
+        self.assertEqual(self.hit(self.real(actor="owner"))["id"], 7)
+
+    def test_dry_partial_and_requested_runs_are_not_enough(self):
+        for mark in ("[dry-run]", "[partial] who ema", "[by:some-bot]"):
+            with self.subTest(mark):
+                self.assertIsNone(self.hit(self.real(title=f"{INTAKE_NAME} {mark}")))
+
+    def test_failed_cancelled_or_running_is_not_enough(self):
+        for status, end in (("completed", "failure"), ("completed", "cancelled"), ("in_progress", None), ("queued", None)):
+            with self.subTest(status=status, end=end):
+                self.assertIsNone(self.hit(self.real(status=status, conclusion=end)))
+
+    def test_run_before_the_slot_itself_or_on_a_branch_is_not_enough(self):
+        self.assertIsNone(self.hit(self.real(at=self.slot - timedelta(minutes=1))))
+        self.assertIsNone(self.hit({**self.real(event="schedule"), "id": 99}))
+        self.assertIsNone(self.hit({**self.real(), "head_branch": "claude/x"}))
+
+    def test_monday_kst_always_collects(self):
+        slot = datetime(2026, 12, 27, 15, 7, tzinfo=UTC)
+        done = self.real(at=slot + timedelta(minutes=5))
+        for now in (slot + timedelta(hours=1), datetime(2026, 12, 27, 23, 0, tzinfo=UTC)):
+            self.assertIsNone(self.hit(done, now=now))
+
+    def test_schedule_arriving_after_midnight_kst_collects(self):
+        self.assertIsNone(self.hit(self.real(), now=datetime(2026, 12, 29, 15, 30, tzinfo=UTC)))
+
+    def _gate(self, gh):
+        with tempfile.TemporaryDirectory() as d:
+            out, summary = os.path.join(d, "o"), os.path.join(d, "s")
+            with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out}), contextlib.redirect_stdout(io.StringIO()):
+                rc = sc.main(["--intake-gate", "99", "--summary", summary], gh=gh, now=self.now)
+            read = lambda p: open(p, encoding="utf-8").read() if os.path.exists(p) else ""   # noqa: E731
+            return rc, read(out), read(summary)
+
+    def test_gate_writes_skip_and_summary(self):
+        rc, out, summary = self._gate(FakeGH([self.real()]))
+        self.assertEqual((rc, out), (0, "skip=true\n"))
+        self.assertIn("이미 수집됨", summary)
+
+    def test_gate_collects_when_it_cannot_tell(self):
+        gh = FakeGH()
+        gh.runs_since = mock.Mock(side_effect=OSError("down"))
+        self.assertEqual(self._gate(gh), (0, "skip=false\n", ""))
+
+    def test_workflow_skips_the_whole_collect_job(self):
+        """건너뛴 실행에서 0건 경보·소스별 기록·이슈 닫기가 돌지 않으려면 그 단계가 전부 collect 잡 안에 있어야 한다."""
+        jobs = _read("grm-intake.yml").split("\njobs:\n", 1)[1]
+        self.assertEqual(re.findall(r"(?m)^  ([A-Za-z_-]+):$", jobs), ["gate", "collect"])
+        gate, collect = jobs.split("\n  collect:\n", 1)
+        self.assertIn("github.event_name == 'schedule' && github.run_attempt == 1", gate)
+        self.assertIn("schedule_catchup.py --intake-gate", gate)
+        self.assertIn("    needs: gate\n    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}\n", collect)
+        # 원천 대조가 건너뛴 예약을 알아보는 잡 이름
+        name = re.search(r"(?m)^    name: (.+)$", collect).group(1)
+        rec = _read("grm-source-reconcile.yml")
+        self.assertIn(f'.name == "{name}" and .conclusion == "skipped"', rec)
+        self.assertEqual(rec.count("needs.source_run.outputs.skipped != 'true'"), 2)
+
+
+class FollowUps(unittest.TestCase):
+    """github.token 이 띄운 수집은 workflow_run 을 만들지 않는다 — 뒤따르는 작업을 보완기가 한 번씩 띄운다."""
+    began = datetime(2026, 12, 28, 23, 0, tzinfo=UTC)
+    now = datetime(2026, 12, 29, 0, 10, tzinfo=UTC)
+
+    class GH(FakeGH):
+        def __init__(self, by_wf):
+            super().__init__()
+            self.by = {k: list(v) for k, v in by_wf.items()}
+
+        def runs_since(self, wf, since):
+            return [r for r in self.by.get(wf, []) if sc._ts(r["created_at"]) >= since]
+
+        def dispatch(self, wf, ref, inputs):
+            self.dispatched.append((wf, inputs))
+            self.by.setdefault(wf, []).append(run("workflow_dispatch", FollowUps.now, status="queued", actor=sc.BOT_LOGIN))
+
+    def tick(self, gh):
+        sc.run_all(gh, self.now, ref="main", dry_run=False, targets=[INTAKE], sleeper=lambda s: None, log=lambda m: None)
+        return dict(gh.dispatched)
+
+    def src(self, **kw):
+        return intake(555, "workflow_dispatch", kw.pop("at", self.began), actor=kw.pop("actor", sc.BOT_LOGIN), **kw)
+
+    def test_each_follow_up_starts_once(self):
+        gh = self.GH({INTAKE.workflow: [self.src()]})
+        got = self.tick(gh)
+        self.assertEqual(got, {"grm-queue-handoff-mirror.yml": {"intake_run_id": "555"},
+                               "grm-scaffold-mirror.yml": {"intake_run_id": "555"}, "grm-ops-status.yml": {},
+                               "grm-mfds-signal-products.yml": {"intake_run_id": "555"}, "grm-source-reconcile.yml": {}})
+        self.tick(gh)
+        self.assertEqual(len(gh.dispatched), 5)
+
+    def test_monday_run_also_starts_the_fda_coverage_gate(self):
+        at = datetime(2026, 12, 27, 22, 30, tzinfo=UTC)
+        plan = sc.follow_ups(self.GH({}), at + timedelta(hours=1), [self.src(at=at)])
+        self.assertIn("grm-fda-coverage-gate.yml", [d.workflow for _, d in plan])
+
+    def test_only_for_a_successful_real_run_started_by_the_bot(self):
+        for kw in ({"actor": "owner"}, {"conclusion": "failure"}, {"status": "in_progress", "conclusion": None},
+                   {"title": INTAKE_NAME + " [dry-run]"}, {"title": INTAKE_NAME + " [partial] who"},
+                   {"at": self.now - timedelta(hours=13)}):
+            with self.subTest(kw):
+                self.assertEqual(sc.follow_ups(self.GH({}), self.now, [self.src(**kw)]), [])
+
+    def test_wakeup_from_a_skipped_late_schedule_does_not_count(self):
+        woke = run("workflow_run", self.now, actor="owner")
+        gh = self.GH({INTAKE.workflow: [self.src()], "grm-queue-handoff-mirror.yml": [woke]})
+        self.assertIn("grm-queue-handoff-mirror.yml", self.tick(gh))
+
+    def test_fda_follow_up_waits_for_a_running_neighbor(self):
+        busy = run("schedule", self.now - timedelta(minutes=9), status="in_progress")
+        gh = self.GH({INTAKE.workflow: [self.src()], "grm-fda-import-alert.yml": [busy]})
+        got = self.tick(gh)
+        self.assertNotIn("grm-source-reconcile.yml", got)
+        self.assertIn("grm-scaffold-mirror.yml", got)
+
+    def test_intake_waits_for_a_running_neighbor(self):
+        busy = run("schedule", self.now - timedelta(minutes=9), status="in_progress")
+        for wf in sc.FDA_NEIGHBORS:
+            with self.subTest(wf):
+                self.assertEqual(self.tick(self.GH({wf: [busy]})), {})
+        self.assertEqual(self.tick(self.GH({})), {INTAKE.workflow: {}})
+
+    def test_list_matches_workflows_that_follow_intake(self):
+        """수집 완료(workflow_run)로 도는 작업이 새로 생기면 여기서 드러난다."""
+        follows = set()
+        for n in os.listdir(WF_DIR):
+            text = _read(n) if n.endswith(".yml") else ""
+            m = re.search(r"(?ms)^  workflow_run:\n(.*?)^    types:", text)
+            if m and re.search(r"[\"']" + re.escape(INTAKE_NAME) + r"[\"']", m.group(1)):
+                follows.add(n)
+        listed = {f.workflow for f in sc.FOLLOW_UPS}
+        self.assertEqual(follows - {"grm-schedule-catchup.yml"}, listed | set(sc.FOLLOW_UP_EXEMPT))
+        for f in sc.FOLLOW_UPS:
+            text = _read(f.workflow)
+            self.assertIn("workflow_dispatch:", text)
+            self.assertEqual(f.needs_run_id, bool(re.search(r"(?m)^      intake_run_id:\s*$", text)), f.workflow)
+
+    def test_no_new_secret_or_permission(self):
+        text = _read("grm-schedule-catchup.yml")
+        self.assertNotIn("secrets.", text)
+        self.assertRegex(text, r"(?m)^  actions: write\b")
 
 
 class AlarmIssueReuseTest(unittest.TestCase):

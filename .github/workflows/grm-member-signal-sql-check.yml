@@ -55,7 +55,12 @@ jobs:
             sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -v label="$1" -v q="$2" -v max_read="$3" \
               -f tests/sql/member_signal_pub_cache_cold.sql
           }
-          cold "227 firm search" "select public.member_firm_search_227('제약', 20)" 0
-          cold "231 firm search" "select public.member_firm_search('제약', 20)" 0
-          cold "222 permit search" "select public.mfds_permit_firm_search('제약', 20)" 0
+          # 상한 1,500쪽(디스크+캐시, 12-29 운영 기준). _222 는 고치기 전 본문(견주기만)
+          cold "222 permit search (before)" "select public.mfds_permit_firm_search_222('제약', 20)" 0
+          cold "231 permit search" "select public.mfds_permit_firm_search('제약', 20)" 1500
+          cold "231 member firm search" "select public.member_firm_search('제약', 20)" 1500
+          cold "222 firm items (before)" "select public.mfds_permit_items_for_firm_222('큰제약', null, 200, 0)" 0
+          cold "231 firm items" "select public.mfds_permit_items_for_firm('큰제약', null, 200, 0)" 1500
+          cold "item detail" "select public.mfds_permit_item_detail('450000001')" 1500
           cold "list 5 firms" "select public.member_signal_list_for('00000000-0000-0000-0000-0000000000c1')" 0
+          cold "list preview big firm" "select public.member_signal_list_for(null, '큰제약')" 0

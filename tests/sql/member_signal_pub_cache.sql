@@ -34,8 +34,17 @@ create index ops_findings_measure_idx on public.findings (source, document_type,
 \ir ../../web/migrations/227_member_signal_own_recalls.sql
 
 -- ── 작은 자료: 허가 업체 하나, 허가 밖 업체 셋 ─────────────────────────────────────────
-insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, content_sha) values
-  ('310000001', '공개정', '공개허가제약(주)', '공개허가제약', '21', '정상', repeat('a', 64));
+insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, entp_eng_name, cancel_name, content_sha) values
+  ('310000001', '공개정', '공개허가제약(주)', '공개허가제약', '21', 'Gonggae Pharm', '정상', repeat('a', 64)),
+  ('310000002', '공개주', '공개허가제약(주)', '공개허가제약', '21', 'Gonggae Pharm', '정상', repeat('a', 64)),
+  ('310000003', '공개캡슐', '공개허가제약(주)', '공개허가제약', '21', 'Gonggae Pharm', '취하', repeat('a', 64)),
+  ('310000004', '공개시럽', '공개허가제약 둘째공장', '공개허가제약', '22', null, '정상', repeat('a', 64)),
+  ('310000005', '바이오정', '공개바이오(주)', '공개바이오', null, 'Gonggae Bio Co', '정상', repeat('a', 64)),
+  ('310000006', '바이오주', '공개바이오(주)', '공개바이오', null, 'Gonggae Bio Co', '유효기간만료', repeat('a', 64)),
+  ('310000007', '셋째정', '셋째제약(주)', '셋째제약', '31', null, '정상', repeat('a', 64)),
+  ('310000008', '셋째주', '셋째제약(주)', '셋째제약', '31', null, '정상', repeat('a', 64)),
+  ('310000009', '셋째산', '셋째제약(주)', '셋째제약', '31', null, '정상', repeat('a', 64)),
+  ('310000010', '셋째액', '셋째제약(주)', '셋째제약', '31', null, '정상', repeat('a', 64));
 insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json) values
   ('pc-1', 'MFDS', 'recall-quality', '2026-11-01', '회수 1', '공개밖제약(주)', 'https://example.test/1', '{}'),
   ('pc-2', 'MFDS', 'admin-action', '2026-11-02', '처분 1', '공개밖제약(주)', 'https://example.test/2', '{}'),
@@ -61,10 +70,20 @@ insert into public.findings (finding_id, raw_signal_id, finding_text, finding_te
   ('pf-6', 'pc-6', '숨김 대상', '숨김 대상', 'KO', 'ok', 'rejected', 'MFDS', 'recall', '공개밖셋제약(주)'),
   ('pf-fda', 'pc-fda', 'not MFDS', '번역', 'EN', 'ok', 'auto', 'FDA', 'warning-letter', '공개밖제약(주)');
 
--- 227 의 결과를 적어 둔다(231 이 같은 결과를 내야 한다)
+-- 회수 1건의 제품(허가 목록 밖) — 허가 제품이 없는 회사를 등록한 회원에게 나와야 한다
+insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role, mention, firm_name) values
+  ('pc-1', 1, null, 'none', 'holder', '공개밖정', '공개밖제약(주)');
+-- 227·222 의 결과를 적어 둔다(231 이 같은 결과를 내야 한다)
 create temp table firm_search_227 as
 select q, public.member_firm_search(q, 20) as r
-  from unnest(array['제약', '공개밖', '바이오', '공개허가', '없는이름', '12']) q;
+  from unnest(array['제약', '공개밖', '바이오', '공개허가', '없는이름', '12', '21', 'gonggae', 'gonggaebio', '셋째', '공개']) q;
+create temp table permit_search_222 as
+select q, l, public.mfds_permit_firm_search(q, l) as r
+  from unnest(array['제약', '바이오', '공개', 'gonggae', '21', '31', '없는이름', '셋째', '공']) q, unnest(array[1, 2, 20]) l;
+create temp table items_222 as
+select k, n, public.mfds_permit_items_for_firm(k, n, 2, o) as r, o
+  from (values ('공개허가제약', null), ('공개허가제약', '22'), ('공개바이오', ''), ('', '31'), (null, null), ('없는회사', null)) v(k, n),
+       unnest(array[0, 1]) o;
 
 \ir ../../web/migrations/231_member_signal_pub_cache.sql
 
@@ -90,6 +109,45 @@ begin
     end if;
   end loop;
 end $$;
+do $$
+declare d record;
+begin
+  for d in select o.q, o.l, o.r as old_r, public.mfds_permit_firm_search(o.q, o.l) as new_r from permit_search_222 o loop
+    if d.old_r is distinct from d.new_r then
+      raise exception '231 허가 회사 찾기가 222 와 다르다(%, %): % / %', d.q, d.l, d.old_r, d.new_r;
+    end if;
+  end loop;
+  for d in select o.k, o.n, o.o, o.r as old_r, public.mfds_permit_items_for_firm(o.k, o.n, 2, o.o) as new_r from items_222 o loop
+    if d.old_r is distinct from d.new_r then
+      raise exception '231 회사 제품 목록이 222 와 다르다(%, %, %): % / %', d.k, d.n, d.o, d.old_r, d.new_r;
+    end if;
+  end loop;
+end $$;
+-- 허가 제품이 없는 회사를 등록하면 빈 제품 목록이 아니라 그 회사의 회수·처분이 나온다
+insert into auth.users values ('00000000-0000-0000-0000-0000000000b1');
+insert into public.member_item (user_id, kind, item_key, label, mark) values
+  ('00000000-0000-0000-0000-0000000000b1', 'company', '공개밖제약|-', '공개밖제약', null);
+select pg_temp.expect('허가 밖 회사의 회수·처분', (
+  select string_agg((i ->> 'id') || ':' || (i ->> 'kind_code'), ' ' order by i ->> 'id')
+    from jsonb_array_elements(public.member_signal_list_for('00000000-0000-0000-0000-0000000000b1') -> 'items') i),
+  'mfds-raw:pc-1:recall mfds-raw:pc-2:action');
+-- 허가 회사 요약은 upsert 가 바뀐 회사만 다시 센다: 새 품목·취하·다른 회사로 옮김
+select (public.mfds_permit_upsert(jsonb_build_array(
+  jsonb_build_object('item_seq', '310000011', 'item_name', '셋째새정', 'entp_name', '셋째제약(주)', 'entp_key', '셋째제약',
+                     'entp_no', '31', 'cancel_name', '정상', 'content_sha', repeat('b', 64)),
+  jsonb_build_object('item_seq', '310000007', 'item_name', '셋째정', 'entp_name', '셋째제약(주)', 'entp_key', '셋째제약',
+                     'entp_no', '31', 'cancel_name', '취하', 'content_sha', repeat('c', 64)),
+  jsonb_build_object('item_seq', '310000005', 'item_name', '바이오정', 'entp_name', '새바이오(주)', 'entp_key', '새바이오',
+                     'entp_no', '41', 'entp_eng_name', 'New Bio', 'cancel_name', '정상', 'content_sha', repeat('d', 64))),
+  false, '2026-12-29'))->>'n_failed' as upsert_failed;
+select pg_temp.expect('요약 갱신', (select string_agg(entp_key || ':' || active || '/' || total, ' ' order by entp_key)
+  from public.mfds_permit_firm), '공개바이오:0/1 공개허가제약:3/4 새바이오:1/1 셋째제약:4/5');
+select pg_temp.expect('요약 = 다시 센 값', (select count(*)::text from (
+  select entp_key, active, total from public.mfds_permit_firm
+  except select entp_key, count(*) filter (where cancel_name = '정상')::int, count(*)::int from public.mfds_permit_item group by 1) d), '0');
+select pg_temp.expect('영문으로 찾기', (select string_agg(i ->> 'entp_key', ' ')
+  from jsonb_array_elements(public.mfds_permit_firm_search('newbio', 20) -> 'items') i), '새바이오');
+select pg_temp.expect('허가 회사 요약 권한', has_table_privilege('authenticated', 'public.mfds_permit_firm', 'select')::text, 'false');
 select pg_temp.expect('허가 밖 업체 하나', (select string_agg(i ->> 'entp_key' || ':' || (i ->> 'recalls') || '/' || (i ->> 'actions'), ' ')
   from jsonb_array_elements(public.member_firm_search('공개밖', 20) -> 'items') i where not (i ->> 'permits')::boolean), '공개밖제약:1/1');
 
@@ -153,9 +211,13 @@ select pg_temp.expect('authenticated 다시 세기', has_function_privilege('aut
 create temp table pub_before as select * from public.mfds_signal_pub;
 \ir ../../web/migrations/rollback/231_member_signal_pub_cache_down.sql
 select pg_temp.expect('되돌린 뒤 표', (to_regclass('public.mfds_signal_pub') is null)::text, 'true');
+select pg_temp.expect('되돌린 뒤 요약 표', (to_regclass('public.mfds_permit_firm') is null)::text, 'true');
+select pg_temp.expect('되돌린 뒤 222 찾기', (jsonb_array_length(public.mfds_permit_firm_search('셋째', 20) -> 'items'))::text, '1');
 select pg_temp.expect('되돌린 뒤 트리거', (select count(*)::text from pg_trigger where tgname like 'mfds_signal_pub_%'), '0');
--- 되돌린 227 본문은 다른 이름으로 남겨 첫 호출 시간을 견준다(시험 DB 에서만)
+-- 되돌린 222 본문은 다른 이름으로 남겨 첫 호출 읽기 쪽 수를 견준다(시험 DB 에서만)
 alter function public.member_firm_search(text, integer) rename to member_firm_search_227;
+alter function public.mfds_permit_firm_search(text, integer) rename to mfds_permit_firm_search_222;
+alter function public.mfds_permit_items_for_firm(text, text, integer, integer) rename to mfds_permit_items_for_firm_222;
 \ir ../../web/migrations/231_member_signal_pub_cache.sql
 select pg_temp.expect('다시 올린 뒤 같은 줄', (select count(*)::text from (
   (select * from public.mfds_signal_pub except select * from pub_before)
@@ -168,7 +230,16 @@ delete from public.findings; delete from public.mfds_signal_scope; delete from p
 insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, main_ingr_raw, content_sha)
 select (400000000 + g)::text, '크기정' || g, '허가제약' || (g % 3000) || '(주)', '허가제약' || (g % 3000),
        (5000 + g % 3000)::text, case when g % 5 = 0 then '취하' else '정상' end, '[M000001]크기성분' || (g % 400), repeat('a', 64)
-  from generate_series(1, 42664) g;
+  from generate_series(1, 42024) g;
+-- 큰 회사 하나(운영 최대 639품목): 회사 제품 목록·회원 목록 미리 보기를 잰다. 품목 줄은 운영처럼 넓다.
+insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, main_ingr_raw, ingr_raw, material_raw, content_sha)
+select (450000000 + g)::text, '큰정' || g, '큰제약(주)', '큰제약', '9001', case when g % 4 = 0 then '취하' else '정상' end,
+       '[M000002]큰성분' || (g % 50), (select string_agg('[M' || lpad((g * 7 + i)::text, 6, '0') || ']첨가' || i, '|') from generate_series(1, 12) i),
+       (select string_agg(md5(g::text || i), '') from generate_series(1, 25) i), repeat('a', 64)
+  from generate_series(1, 640) g;
+update public.mfds_permit_item set material_raw = (select string_agg(md5(item_seq || i), '') from generate_series(1, 25) i)
+ where material_raw is null;
+select public.mfds_permit_firm_refresh(array(select distinct entp_key from public.mfds_permit_item)) as firms;
 insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json, row_json)
 select 'sz-' || g,
        case when g % 8 = 0 then 'MFDS' else 'FDA' end,
@@ -210,9 +281,13 @@ vacuum analyze public.findings;
 vacuum analyze public.mfds_signal_scope;
 vacuum analyze public.mfds_signal_pub;
 vacuum analyze public.mfds_permit_item;
+vacuum analyze public.mfds_permit_firm;
 select (select count(*) from public.raw_signals) as raw_rows, pg_size_pretty(pg_relation_size('public.raw_signals')) as raw_heap,
        (select count(*) from public.findings) as finding_rows, pg_size_pretty(pg_relation_size('public.findings')) as finding_heap,
        (select count(*) from public.mfds_signal_scope) as scope_rows,
        (select count(*) from public.mfds_signal_scope where strpos(public.mfds_entp_key(firm_name), '제약') > 0) as scope_jeyak,
        (select count(*) from public.mfds_signal_pub) as pub_rows,
-       pg_size_pretty(pg_total_relation_size('public.mfds_signal_pub')) as pub_size;
+       pg_size_pretty(pg_total_relation_size('public.mfds_signal_pub')) as pub_size,
+       pg_size_pretty(pg_relation_size('public.mfds_permit_item')) as permit_heap,
+       (select count(*) from public.mfds_permit_firm) as permit_firms,
+       pg_size_pretty(pg_total_relation_size('public.mfds_permit_firm')) as permit_firm_size;

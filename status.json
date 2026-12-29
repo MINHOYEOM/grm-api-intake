@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T23:59:18Z",
+ "generated_at": "2026-12-29T00:23:21Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52414499986,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-29T00:09:53Z",
+    "updatedAt": "2026-12-29T00:22:29Z",
+    "headBranch": "main",
+    "displayTitle": "227: 허가 자료에 없는 회사도 찾기·등록·회수 처분이 보이게 (#2879)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52414499986"
+   },
+   {
+    "databaseId": 52414310565,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-29T00:08:31Z",
+    "updatedAt": "2026-12-29T00:14:28Z",
+    "headBranch": "feat/firm-page-head-1229",
+    "displayTitle": "업체 화면: 제목·길 안내도 국문 이름 먼저, 설명 문장 대신 사실만",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52414310565"
+   },
+   {
+    "databaseId": 52414303848,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-29T00:08:28Z",
+    "updatedAt": "2026-12-29T00:14:55Z",
+    "headBranch": "claude/member-alert-after-link-1229",
+    "displayTitle": "회원 알림 메일: 회수·처분 연결 뒤에 돌고, 식약처 실사 공개도 알림(스위치 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52414303848"
+   },
+   {
+    "databaseId": 52413464596,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-29T00:02:44Z",
+    "updatedAt": "2026-12-29T00:09:18Z",
+    "headBranch": "claude/member-company-firms-1229",
+    "displayTitle": "회원 마이페이지: 허가 없는 업체 찾기와 아직 표시하지 않은 회수·처분 수 (스위치 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52413464596"
+   },
+   {
     "databaseId": 52411097243,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "claude/member-firm-outside-permits-1229",
     "displayTitle": "227: 허가 자료에 없는 회사도 찾기·등록·회수 처분이 보이게",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52411097243"
-   },
-   {
-    "databaseId": 52411085840,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T23:46:06Z",
-    "updatedAt": "2026-12-28T23:52:28Z",
-    "headBranch": "claude/firm-same-plant-1228",
-    "displayTitle": "업체 화면: 같은 공장의 FDA 실사를 모두 보인다 (228, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52411085840"
-   },
-   {
-    "databaseId": 52411056545,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T23:45:54Z",
-    "updatedAt": "2026-12-28T23:56:47Z",
-    "headBranch": "main",
-    "displayTitle": "문서 화면: 식약처 문서에 종류를 적고, 경고서한의 'o' 목록을 줄로 나눈다 (#2874)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52411056545"
-   },
-   {
-    "databaseId": 52409951569,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T23:38:06Z",
-    "updatedAt": "2026-12-28T23:43:16Z",
-    "headBranch": "claude/member-firm-outside-permits-1229",
-    "displayTitle": "227: 허가 자료에 없는 회사도 찾기·등록·회수 처분이 보이게",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52409951569"
-   },
-   {
-    "databaseId": 52407723534,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-28T23:23:14Z",
-    "updatedAt": "2026-12-28T23:27:25Z",
-    "headBranch": "feat/doc-kind-heading-1229",
-    "displayTitle": "문서 화면: 식약처 문서 종류를 적고, 경고서한의 'o' 목록을 줄로 나눈다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52407723534"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52416289438,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T00:22:31Z",
+    "updatedAt": "2026-12-29T00:22:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52416289438"
+   },
+   {
     "databaseId": 52412614882,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52392931427"
-   },
-   {
-    "databaseId": 52384680077,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T21:01:04Z",
-    "updatedAt": "2026-12-28T21:01:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52384680077"
    }
   ],
   "grm-findings-translate-apply.yml": [

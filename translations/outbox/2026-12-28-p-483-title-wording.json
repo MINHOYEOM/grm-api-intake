@@ -905,7 +905,7 @@
   "finding_text_old_md5": "0f6d5d3649288dcdbe683b7d6a681848",
   "expected_ko_md5": "0f710319e3df74bebd472f546ef14f3b",
   "finding_text": "Drug product production and control records, are not reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1031,7 +1031,7 @@
   "finding_text_old_md5": "0f6d5d3649288dcdbe683b7d6a681848",
   "expected_ko_md5": "0f710319e3df74bebd472f546ef14f3b",
   "finding_text": "Drug product production and control records, are not reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1148,7 +1148,7 @@
   "finding_text_old_md5": "e23c61809fdb6d996d39ae0a287723c9",
   "expected_ko_md5": "77b4749ad33653ecf760edc1c9c34d0e",
   "finding_text": "Investigations of all unexplained discrepancy did not extend to other batches of the same drug product and other drug products that may have been associated witb the specific failure Of discrepancy.",
-  "finding_text_ko": "설명되지 않은 불일치에 대한 조사를 동일 의약품의 다른 배치 및 해당 실패 또는 불일치와 연관되었을 수 있는 다른 의약품으로 확대하지 않았다.",
+  "finding_text_ko": "설명되지 않은 모든 불일치에 대한 조사를 동일 의약품의 다른 배치 및 해당 실패 또는 불일치와 연관되었을 수 있는 다른 의약품으로 확대하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1283,7 +1283,7 @@
   "finding_text_old_md5": "b567d1ff7526afd4b0f2bd2751c8226f",
   "expected_ko_md5": "3ef8c23b40075be604f74838c59f1665",
   "finding_text": "The labels of your outsourcing facility's drug products do not include information required by section 503B(a) (10)(A)&(B).",
-  "finding_text_ko": "귀 아웃소싱 시설의 의약품 라벨에 section 503B(a)(10)(A) 및 (B)에서 요구하는 정보가 포함되어 있지 않다.",
+  "finding_text_ko": "귀 아웃소싱 시설의 의약품 라벨에 섹션 503B(a)(10)(A) 및 (B)에서 요구하는 정보가 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1760,7 +1760,7 @@
   "finding_text_old_md5": "d7fc8bdfa36ed5fa110977328086d5c6",
   "expected_ko_md5": "7e8aef95150804ee2972d43d1e844239",
   "finding_text": "Drug product production and control records, are not reviewed by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토가 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토가 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1886,7 +1886,7 @@
   "finding_text_old_md5": "6b4ca3f9b4213198e7ff456aaf8a516b",
   "expected_ko_md5": "050244dc4fe0b62671f706bcd59b86fb",
   "finding_text": "On 1/31/02, Sir aewas run on a few regions as a “spot check.” It was determined at this time that the arolina Region had {1 donations without the correct assertion and that five components from two subsequent donations had been released and were recalled.",
-  "finding_text_ko": "2002년 1월 31일, 몇몇 지역에서 “스팟 점검”으로 (판독 불가)이(가) 실행되었다. 이 시점에 (판독 불가) 지역에서 올바른 확인 없이 (판독 불가)건의 공여가 있었고, 이후 공여 2건의 혈액 성분 5개가 출하되어 회수된 것으로 확인되었다.",
+  "finding_text_ko": "2002년 1월 31일, 몇몇 지역에서 “스팟 점검”으로 (판독 불가)이(가) 실행되었다. 이 시점에 캐롤라이나 지역에서 올바른 확인 없이 (판독 불가)건의 공여가 있었고, 이후 공여 2건의 혈액 성분 5개가 출하되어 회수된 것으로 확인되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2102,7 +2102,7 @@
   "finding_text_old_md5": "d63d15b210e317a5231c38797c563ff8",
   "expected_ko_md5": "e4ec94b77ec807f41c2610456231e2ff",
   "finding_text": "Drug product production and control records, are not reviewed by the quality control unit to detennine compliance with all established, approved written procedures· before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토가 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토가 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2129,7 +2129,7 @@
   "finding_text_old_md5": "b8367c28e8c2eb74fa659e2f9e1577be",
   "expected_ko_md5": "7df1f28fee8068273572fa81d1dd0ee7",
   "finding_text": "Vent filters on the de sterile influenza bulk concentrate tank, and onthe Ge dispensing siphon unit are not integrity tested.",
-  "finding_text_ko": "무균 인플루엔자 벌크 농축 탱크의 벤트 필터와 Ge 조제 사이펀 장치의 벤트 필터에 대해 완전성 시험이 실시되지 않는다.",
+  "finding_text_ko": "무균 인플루엔자 벌크 농축 탱크의 벤트 필터와 (판독 불가) 조제 사이펀 장치의 벤트 필터에 대해 완전성 시험이 실시되지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2273,7 +2273,7 @@
   "finding_text_old_md5": "45354af2734ddddf104334b7979fc3cd",
   "expected_ko_md5": "7662d33b0206cfbcf6fb51fa91229bbe",
   "finding_text": "The labels of your outsourcing facility's drug products do not include information required by section 503B(a) (10)(B).",
-  "finding_text_ko": "귀 아웃소싱 시설의 의약품 라벨에 section 503B(a)(10)(B)에서 요구하는 정보가 포함되어 있지 않다.",
+  "finding_text_ko": "귀 아웃소싱 시설의 의약품 라벨에 섹션 503B(a)(10)(B)에서 요구하는 정보가 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -2543,7 +2543,7 @@
   "finding_text_old_md5": "0f6d5d3649288dcdbe683b7d6a681848",
   "expected_ko_md5": "0c2e8dedd4ed10150731b67c24b3649d",
   "finding_text": "Drug product production and control records, are not reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3020,7 +3020,7 @@
   "finding_text_old_md5": "3d6595e3fe32a4cf7d2d85cad7a444ec",
   "expected_ko_md5": "9bd57044b53a41cc12f7c67c2f12bd03",
   "finding_text": "The \"Clearance Procedure for Filling Interventions in Buildi cument #030-SOP-D-80, effective date 22 Mar 2011, \"outlines the steps to be followed for line clearances performed after interventions in sterile filling\", which are also performed during aseptic media fill processing.",
-  "finding_text_ko": "2011년 3월 22일 발효된 문서 #030-SOP-D-80 “Building의 충전 개입 후 라인 클리어런스 절차”는 무균 충전 개입 후 수행되는 라인 클리어런스 절차를 설명하며, 이는 무균 배지충전 공정 중에도 수행된다.",
+  "finding_text_ko": "2011년 3월 22일 발효된 문서 #030-SOP-D-80 “건물 (판독 불가)의 충전 개입에 대한 클리어런스 절차”는 무균 충전 개입 후 수행되는 라인 클리어런스 절차를 설명하며, 이는 무균 배지충전 공정 중에도 수행된다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3218,7 +3218,7 @@
   "finding_text_old_md5": "62369b42e790a1dd1abe0fa22000ebf5",
   "expected_ko_md5": "b1c0a0ec214949bec7a29bfe86db80c3",
   "finding_text": "The corrective action plan for SP 625 included a root cause and it was determined that the plasma recall group cannot process recalls in a timely manner because there is no electronic system in place to accurately locate units ithin a shipment, The corrective action plan indicates one of the corrective actions would be to implement a new software system by the third quarter in 2002 to track recalls on Recovered Plasma units and to manage the Recovered Plasma inventory at the plasma warehouse.",
-  "finding_text_ko": "SP 625의 시정조치 계획에는 근본 원인이 포함되어 있으며, 출하 내 단위를 정확히 찾을 전자 시스템이 없어 혈장 회수 그룹이 회수를 적시에 처리할 수 없다고 판단되었다. 시정조치 계획은 회수 혈장(Recovered Plasma) 단위의 리콜을 추적하고 혈장 창고의 회수 혈장 재고를 관리하기 위해 2002년 3분기까지 새 소프트웨어 시스템을 시행하는 것을 포함한다.",
+  "finding_text_ko": "SP 625의 시정조치 계획에는 근본 원인이 포함되어 있으며, 출하 내 단위를 정확히 찾을 전자 시스템이 없어 혈장 리콜 그룹이 리콜을 적시에 처리할 수 없다고 판단되었다. 시정조치 계획은 회수 혈장(Recovered Plasma) 단위의 리콜을 추적하고 혈장 창고의 회수 혈장 재고를 관리하기 위해 2002년 3분기까지 새 소프트웨어 시스템을 시행하는 것을 포함한다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3623,7 +3623,7 @@
   "finding_text_old_md5": "15d4490399c953b958c45db2608718a6",
   "expected_ko_md5": "48294e53d6896f2504c5cf2b96606240",
   "finding_text": "The labels of your outsourcing facility's drug products do not include information required by section 503B(a)(10)(A) of the Federal Food, Drug, and Cosmetic Act (FD&C Act).",
-  "finding_text_ko": "귀 아웃소싱 시설의 의약품 라벨에 연방 식품·의약품·화장품법(FD&C Act) section 503B(a)(10)(A)에서 요구하는 정보가 포함되어 있지 않다.",
+  "finding_text_ko": "귀 아웃소싱 시설의 의약품 라벨에 연방 식품·의약품·화장품법(FD&C Act) 섹션 503B(a)(10)(A)에서 요구하는 정보가 포함되어 있지 않다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -3866,7 +3866,7 @@
   "finding_text_old_md5": "2e9cfe30983781a418b7613c68712885",
   "expected_ko_md5": "71b2d0435ac9a855a3479d07668988c9",
   "finding_text": "Specifically, during an intetview with your firm's Quality Assurance Supervisor, who is onsite daily, is responsible for, but not limited to: review and release of your firm's batch records; routine monitoring reviews; and oversees your firm's environmental monitoring program, stated they do not make quality decisions due to lack of experience or authority.",
-  "finding_text_ko": "구체적으로, 매일 현장에 있으며 귀사 배치기록의 검토 및 출하, 정기 모니터링 검토, 환경 모니터링 프로그램 감독 등을 담당하는 귀사 품질보증 감독자는 면담에서 경험 또는 권한 부족으로 품질 결정을 내리지 않는다고 진술했다.",
+  "finding_text_ko": "구체적으로, 매일 현장에 있으며 귀사 배치기록의 검토 및 승인, 정기 모니터링 검토, 환경 모니터링 프로그램 감독 등을 담당하는 귀사 품질보증 감독자는 면담에서 경험 또는 권한 부족으로 품질 결정을 내리지 않는다고 진술했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4739,7 +4739,7 @@
   "finding_text_old_md5": "0f6d5d3649288dcdbe683b7d6a681848",
   "expected_ko_md5": "95b42bad97068515b07411ded939907f",
   "finding_text": "Drug product production and control records, are not reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4784,7 +4784,7 @@
   "finding_text_old_md5": "9fe4143867ed65efbd8c36406fd026d7",
   "expected_ko_md5": "0b5cc3c6180d494dcdb3ad8a450fc4ed",
   "finding_text": "According to SOP #030-SOP-J-36 (effective 12/30/08), entitled \"Training of Quality Control Analysts\" al sts and technicians in the Quality Control Laboratory must successfulfy complete er evaluation of knowledge.",
-  "finding_text_ko": "SOP #030-SOP-J-36(2008년 12월 30일 발효) “Training of Quality Control Analysts”에 따르면 품질관리 시험실의 분석가와 기술자는 지식 평가를 성공적으로 완료해야 한다.",
+  "finding_text_ko": "SOP #030-SOP-J-36(2008년 12월 30일 발효) “Training of Quality Control Analysts”에 따르면 품질관리 시험실의 모든 분석가와 기술자는 지식 평가를 성공적으로 완료해야 한다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -5189,7 +5189,7 @@
   "finding_text_old_md5": "0f6d5d3649288dcdbe683b7d6a681848",
   "expected_ko_md5": "95b42bad97068515b07411ded939907f",
   "finding_text": "Drug product production and control records, are not reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 검토와 승인이 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6710,7 +6710,7 @@
   "finding_text_old_md5": "b3a0eb01c193899a1190c55a986cd329",
   "expected_ko_md5": "9494332de55d1c5900f65a758f81d3dc",
   "finding_text": "Drug product production and control records, are not approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
-  "finding_text_ko": "배치를 출하 또는 유통하기 전에 확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 승인이 이루어지지 않았다.",
+  "finding_text_ko": "확립·승인된 모든 서면 절차를 준수했는지 판정하기 위한 품질관리부서의 의약품 생산 및 관리 기록 승인이 배치 출하 또는 유통 전에 이루어지지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8177,7 +8177,7 @@
   "finding_text_old_md5": "1102fb98a7449b063e7174d69ff0e469",
   "expected_ko_md5": "12a0c9bf6f80857abeb92b30394e1e2a",
   "finding_text": "(Quality System) Your firm fa.iled to extend investigations to other batches that may have been associated with a specific failure or dev iation, Specifically, On July 2020, your firm received a notification_frorn onP of your customers, requesting your firm to evaluate the 1 possibility your Qrocess may producl(' •H•J In your firm 's investigation, it was identified thatl'> imRurity is present 111 l'll'l A Pl in amounts higher than the specification l'll'l est~\\i)tish I y your firm of ppm.",
-  "finding_text_ko": "(Quality System) 귀사는 특정 실패 또는 일탈과 관련되었을 수 있는 다른 배치까지 조사를 확대하지 못했다. 구체적으로 2020년 7월 귀사는 고객 중 한 곳으로부터 귀사 공정이 (판독 불가)을(를) 생성할 가능성을 평가해 달라는 통지를 받았다. 귀사 조사에서 (판독 불가) 불순물이 (판독 불가) 원료의약품에 귀사가 설정한 ppm 규격보다 높은 양으로 존재하는 것으로 확인되었다.",
+  "finding_text_ko": "(품질 시스템) 귀사는 특정 실패 또는 일탈과 관련되었을 수 있는 다른 배치까지 조사를 확대하지 못했다. 구체적으로 2020년 7월 귀사는 고객 중 한 곳으로부터 귀사 공정이 (판독 불가)을(를) 생성할 가능성을 평가해 달라는 통지를 받았다. 귀사 조사에서 (판독 불가) 불순물이 (판독 불가) 원료의약품에 귀사가 설정한 ppm 규격보다 높은 양으로 존재하는 것으로 확인되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -8339,7 +8339,7 @@
   "finding_text_old_md5": "f105cf72fc01cb171206aff904313ca5",
   "expected_ko_md5": "4ac14b87e00d1cfabc02d352866f6325",
   "finding_text": "Batch records for Bisacodyl 5 mg E/C Pink Tablets, lots J022H and J060H, specify use of enna for the enteric coating process, whereas an in-house producedgg@gmie sealant was instead used.",
-  "finding_text_ko": "Bisacodyl 5 mg E/C Pink Tablets, 로트 J022H 및 J060H의 제조기록에는 장용 코팅 공정에 (판독 불가)을(를) 사용하도록 명시되어 있으나, 실제로는 자체 제조한 밀봉제(sealant)가 사용되었다.",
+  "finding_text_ko": "Bisacodyl 5 mg E/C Pink Tablets, 로트 J022H 및 J060H의 제조기록에는 장용 코팅 공정에 (판독 불가)을(를) 사용하도록 명시되어 있으나, 실제로는 자체 제조한 (판독 불가) 밀봉제(sealant)가 사용되었다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -9221,7 +9221,7 @@
   "finding_text_old_md5": "48f3598bd6972ee7803be7e1fc8058ed",
   "expected_ko_md5": "8dca292ada8af9d716846be31f87c08c",
   "finding_text": "The following defects are not reflected in the visual inspection kits used to train the visual inspectors; ial/liquid, ™vials: Sealing (non-integral), broken/cracks, changes in liquid color, absence of stopper/ seal, less volume, more volume, color particle, coding, empty vial, molding defects, scratches, spot on spot onme seal.",
-  "finding_text_ko": "다음 결함은 육안 검사원 교육에 사용되는 육안 검사 키트에 반영되지 않는다. (판독 불가)/액제, (판독 불가) 바이알: 밀봉(비일체), 파손/균열, 액체 색상 변화, 마개/밀봉 없음, 용량 적음, 용량 많음, 색상 입자, 코딩, 빈 바이알, 성형 결함, 긁힘, 얼룩, (판독 불가) 밀봉.",
+  "finding_text_ko": "다음 결함은 육안 검사원 교육에 사용되는 육안 검사 키트에 반영되지 않는다. 바이알/액제, (판독 불가) 바이알: 밀봉(불완전), 파손/균열, 액체 색상 변화, 마개/밀봉 없음, 용량 적음, 용량 많음, 색상 입자, 코딩, 빈 바이알, 성형 결함, 긁힘, 얼룩, 밀봉부의 얼룩.",
   "translation_method": "llm_assisted"
  },
  {
@@ -9275,7 +9275,7 @@
   "finding_text_old_md5": "d095f8817dea57bbbb62d3b81ec3bf79",
   "expected_ko_md5": "bfc833a1fd72cf858492e000d6914f82",
   "finding_text": "11 (bTC\"'f ield Alert Report was not submitted within three working days of receipt of information concerning a failure ot one or more distributed batches of a drug to meet the specifications established for it in the application.",
-  "finding_text_ko": "(판독 불가) 유통된 의약품 배치 하나 이상이 신청서에 설정된 규격을 충족하지 못했다는 정보를 받은 후 3영업일 이내에 Field Alert Report를 제출하지 않았다.",
+  "finding_text_ko": "유통된 의약품 배치 하나 이상이 신청서에 설정된 규격을 충족하지 못했다는 정보를 받은 후 3영업일 이내에 (판독 불가) Field Alert Report를 제출하지 않았다.",
   "translation_method": "llm_assisted"
  },
  {

@@ -30,7 +30,12 @@
     슬롯을 덮지 않고, 실패하면 보완 실패(alarm-failed)가 아니라 요청한 이름으로 alarm-request-failed 를 남긴다.
   예약 실행 자체의 실패는 각 워크플로의 기존 경보 몫이라 여기서 중복으로 울리지 않는다.
 fda.gov 보호(11-24): www.fda.gov 를 두드리는 대상(fda_host)은 한 틱에 1개만 dispatch 하고, FDA 계열 실행이 큐·진행
-  중이면 0개 — 나머지는 deferred(다음 틱). 수집은 dispatch_cap(12시간 1건, 사람 수동 포함)으로 하루 상한을 둔다.
+  중이면 0개 — 나머지는 deferred(다음 틱). 진행 중 판정은 대상 밖 FDA 작업(FDA_NEIGHBORS)도 본다(12-29).
+  수집은 dispatch_cap(12시간 1건, 사람 수동·보완기 본 수집 포함)으로 하루 상한을 둔다.
+수집은 본 수집으로 보완한다([2026-12-29]). 11-25~12-28 은 점검(dry-run)만 띄웠는데, 저장이 없고 보유 문서 목록을 읽지
+  않아 483 을 78~80건씩 다시 받았다(본 수집은 2건). 늦게 온 예약은 그날 본 수집이 이미 성공했으면 원천을 읽지 않고
+  끝난다(already_collected — grm-intake.yml 의 gate 잡). 보완기가 github.token 으로 띄운 수집은 workflow_run 을 깨우지
+  못하므로, 뒤따르는 작업(FOLLOW_UPS)을 다음 틱에 보완기가 한 번씩 띄운다.
   부분 실행(sources 지정)·dry_run 은 상한에도 '슬롯 이후 실행 있음'에도 치지 않는다(run-name 표지로 가른다).
 
 판정은 표준 라이브러리만 쓴다(러너에 의존성 설치 불필요). tests/test_schedule_catchup.py 가
@@ -67,6 +72,7 @@ PUBLISH_DATE_KST = "{slot_date_kst}"
 
 # 키가 실제 작업을 기동할 수 있는 허용 목록이다. DB 백업에는 apply 입력이 없다.
 APPLY_INPUTS: dict[str, dict[str, str]] = {
+    "grm-intake.yml": {},                   # 입력 없음 = 예약과 같은 전체 수집(12-29)
     "grm-fda483-body-full-backfill.yml": {"apply": "true", "since": SINCE_45D, "ocr_page_budget": "1500"},
     "grm-db-backup.yml": {},
     "grm-en-search-demand-refresh.yml": {},
@@ -75,7 +81,6 @@ APPLY_INPUTS: dict[str, dict[str, str]] = {
     },
 }
 CHECK_INPUTS: dict[str, dict[str, str]] = {
-    "grm-intake.yml": {"dry_run": "true"},
     "grm-delta-bridge.yml": {"compare_only": "true", "publish_date": PUBLISH_DATE_KST},
     "grm-mfds-gmp-cert-monthly.yml": {"mode": "dry-run"},
     "grm-rum-analytics.yml": {"probe": "true"},
@@ -107,6 +112,42 @@ class Target:
 # 몰린 직후였다(데이터품질팀 조사 11-24) — 보완기가 지각 슬롯을 모아 동시에 두드리지 않게 한다.
 FDA_FETCH_MODULES = ("collect_fda_483", "collect_intake")
 ACTIVE_STATUSES = ("queued", "in_progress", "waiting", "pending", "requested")
+# 보완 대상은 아니지만 FDA 를 읽는 작업. 이 가운데 하나라도 돌고 있으면 FDA 계열을 새로 띄우지 않는다.
+# .github/scripts/fda_manual_run_warning.py 의 WORKFLOWS 에서 TARGETS 를 뺀 것과 같다(시험이 고정).
+FDA_NEIGHBORS = (
+    "grm-fda-citations.yml", "grm-fda-import-alert.yml", "grm-fda-inspections-backfill.yml",
+    "grm-fda483-detail-refresh.yml", "grm-fda483-inspector-backfill.yml", "grm-fda483-ocr-backfill.yml",
+    "grm-findings-backfill-fetch.yml", "grm-source-reconcile.yml", "grm-source-verification.yml",
+)
+FDA_NEIGHBOR_LOOKBACK = timedelta(hours=12)
+
+INTAKE_WORKFLOW = "grm-intake.yml"
+INTAKE_DAILY_CRON = "17 18 * * *"
+KST = timezone(timedelta(hours=9))
+
+
+@dataclass(frozen=True)
+class FollowUp:
+    workflow: str
+    needs_run_id: bool = False    # dispatch 입력 intake_run_id 로 그 수집을 가리킨다
+    fda_host: bool = False
+    monday_only: bool = False     # 월요일(KST) 수집만 보는 작업
+
+
+# 수집이 끝나면 workflow_run 으로 도는 작업. github.token 으로 띄운 수집은 이 이벤트를 만들지 않아 보완기가 대신 띄운다
+# (workflow_dispatch 는 그 제한의 예외다). 새 비밀값·권한은 쓰지 않는다.
+FOLLOW_UPS: tuple[FollowUp, ...] = (
+    FollowUp("grm-queue-handoff-mirror.yml", needs_run_id=True),
+    FollowUp("grm-scaffold-mirror.yml", needs_run_id=True),
+    FollowUp("grm-ops-status.yml"),
+    FollowUp("grm-mfds-signal-products.yml", needs_run_id=True),
+    FollowUp("grm-fda-coverage-gate.yml", needs_run_id=True, monday_only=True),
+    FollowUp("grm-source-reconcile.yml", fda_host=True),
+)
+FOLLOW_UP_EXEMPT = {
+    "grm-ops-alarm.yml": "매시간 예약이 최근 수집 실행을 다시 읽는다.",
+}
+FOLLOW_UP_WINDOW = timedelta(hours=12)
 
 
 # 예약 전수 분류. 근거는 각 워크플로의 주석·실행 스크립트 머리말을 요약한다.
@@ -413,10 +454,11 @@ def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str
     if slot is None:
         return Decision(target.workflow, "not-due", reason="허용 지각 안이거나 보완 기한(max_late)이 지난 슬롯뿐"
                         + (" · 새 예약표 시행 전 슬롯은 제외" if since else ""))
-    # 보완기 자신의 점검(dry-run) 실행은 그대로 덮는다 — 빼면 틱마다 다시 띄운다(check-recorded 판정 몫).
+    # 점검 대상(CHECK_INPUTS)은 보완기 자신의 점검 실행이 슬롯을 덮는다 — 빼면 틱마다 다시 띄운다(check-recorded 판정 몫).
     covering = [r for r in runs
                 if r.get("event") in COVERING_EVENTS and r.get("created_at") and _ts(r["created_at"]) >= slot
-                and not (_is_partial_or_dry(r) and _actor(r) != BOT_LOGIN) and not _requester(r)]
+                and not (_is_partial_or_dry(r) and not (_actor(r) == BOT_LOGIN and target.workflow in CHECK_INPUTS))
+                and not _requester(r)]
     if covering:
         latest = max(covering, key=lambda r: _ts(r["created_at"]))
         actor = ((latest.get("triggering_actor") or latest.get("actor") or {}).get("login") or "")
@@ -447,6 +489,67 @@ def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str
     if inputs is None:
         return Decision(target.workflow, "late", slot, reason + " — 지각 기록만(누락 기한 전)")
     return Decision(target.workflow, "dispatch", slot, reason, inputs=resolve_inputs(inputs, slot))
+
+
+def already_collected(now: datetime, runs: list[dict[str, Any]], self_id: int) -> dict[str, Any] | None:
+    """늦게 온 예약 수집이 건너뛰어도 되는 근거 — 오늘(KST) 이 회차 뒤에 시작해 성공한 본 수집. 없으면 None.
+
+    시험(dry-run)·부분 실행, 다른 봇이 요청한 지목 수집, 실패·진행 중은 근거가 아니다. 월요일(KST)은 발행 준비로 여러 번
+    도는 날이라 건너뛰지 않는다. 날짜까지 같아야 한다 — 자정을 넘겨 온 예약을 건너뛰면 그 성공 기록이 다음 날 수집으로
+    읽힌다(company/ops/cloud_request.py intake_skip_reason)."""
+    today = now.astimezone(KST).date()
+    if today.weekday() == 0:
+        return None
+    slot = latest_slot((INTAKE_DAILY_CRON,), now, 24 * 60)
+    for r in sorted(runs, key=lambda x: str(x.get("created_at") or ""), reverse=True):
+        if (r.get("event") not in COVERING_EVENTS or not r.get("created_at") or r.get("id") == self_id
+                or r.get("head_branch", "main") != "main"):
+            continue
+        if _is_partial_or_dry(r) or _requester(r) or (r.get("status"), r.get("conclusion")) != ("completed", "success"):
+            continue
+        at = _ts(r["created_at"])
+        if slot is not None and at >= slot and at.astimezone(KST).date() == today:
+            return r
+    return None
+
+
+def follow_ups(gh: Any, now: datetime, intake_runs: list[dict[str, Any]]) -> list[tuple[Target, Decision]]:
+    """보완기가 띄운 본 수집이 성공했으면 뒤따르는 작업을 한 번씩 띄울 계획. 이미 띄운 것은 넣지 않는다."""
+    done = [r for r in intake_runs if r.get("event") == "workflow_dispatch" and _actor(r) == BOT_LOGIN and r.get("id")
+            and r.get("created_at") and not _is_partial_or_dry(r) and not _requester(r)
+            and (r.get("status"), r.get("conclusion")) == ("completed", "success")
+            and now - _ts(r["created_at"]) <= FOLLOW_UP_WINDOW]
+    if not done:
+        return []
+    src = max(done, key=lambda r: _ts(r["created_at"]))
+    began = _ts(src["created_at"])
+    out: list[tuple[Target, Decision]] = []
+    for f in FOLLOW_UPS:
+        if f.monday_only and began.astimezone(KST).weekday() != 0:
+            continue
+        t = Target(f.workflow, (), 1, 2, fda_host=f.fda_host)
+        try:
+            # 늦게 와서 건너뛴 예약도 workflow_run 을 만든다. 그것은 이 수집을 보지 않았으므로 보완기가 띄운 것만 센다.
+            if any(r.get("event") == "workflow_dispatch" and _actor(r) == BOT_LOGIN for r in gh.runs_since(f.workflow, began)):
+                continue
+        except Exception as exc:  # noqa: BLE001
+            out.append((t, Decision(f.workflow, "error", reason=f"조회 실패 {type(exc).__name__}: {exc}")))
+            continue
+        out.append((t, Decision(f.workflow, "dispatch", began, f"보완 수집 {src['id']} 뒤따르는 작업",
+                                inputs={"intake_run_id": str(src["id"])} if f.needs_run_id else {})))
+    return out
+
+
+def active_neighbors(gh: Any, now: datetime) -> list[str]:
+    """지금 큐·진행 중인 대상 밖 FDA 작업. 조회가 안 되면 도는 것으로 본다(겹치지 않는 쪽)."""
+    out = []
+    for wf in FDA_NEIGHBORS:
+        try:
+            if any(r.get("status") in ACTIVE_STATUSES for r in gh.runs_since(wf, now - FDA_NEIGHBOR_LOOKBACK)):
+                out.append(wf)
+        except Exception as exc:  # noqa: BLE001
+            out.append(f"{wf} 조회 실패 {type(exc).__name__}")
+    return out
 
 
 # ── GitHub API(표준 라이브러리) ──────────────────────────────────────────────
@@ -538,11 +641,14 @@ def run_all(gh: Any, now: datetime, *, ref: str, dry_run: bool,
     planned: list[tuple[Target, Decision]] = []
     missed: list[tuple[Target, Decision]] = []      # 새 슬롯의 보완과 별개로 알린다(누락·다른 봇 요청의 실패)
     fda_busy: list[str] = []          # 지금 큐·진행 중인 FDA 계열 실행
+    intake_runs: list[dict[str, Any]] = []
     for t in targets:
         longest = max(limit for _, limit in t.miss_rules()) + MISS_LOOKBACK_MIN
         since = now - max(timedelta(minutes=max(t.grace_min + t.max_late_min + 60, t.cap_window_min, longest)), MISS_CHAIN)
         try:
             runs = gh.runs_since(t.workflow, since)
+            if t.workflow == INTAKE_WORKFLOW:
+                intake_runs = runs
             state = gh.workflow_state(t.workflow)
             d = decide(t, now, runs, state)
             m = find_missed(t, now, runs, state)
@@ -567,6 +673,9 @@ def run_all(gh: Any, now: datetime, *, ref: str, dry_run: bool,
         except Exception as exc:  # noqa: BLE001 — 한 대상 실패가 나머지를 막지 않게
             d = Decision(t.workflow, "error", reason=f"조회 실패 {type(exc).__name__}: {exc}")
         planned.append((t, d))
+    planned += follow_ups(gh, now, intake_runs)
+    if not fda_busy and any(t.fda_host and d.action == "dispatch" for t, d in planned):
+        fda_busy = active_neighbors(gh, now)
     return _act(gh, planned + missed, fda_busy, now, ref=ref, dry_run=dry_run, sleeper=sleeper, log=log)
 
 
@@ -604,7 +713,7 @@ def _act(gh: Any, planned: list[tuple[Target, Decision]], fda_busy: list[str], n
         if is_fault(d) and d.slot is not None:
             mode = "경보"
             if d.action in {"alarm-failed", "alarm-dispatch-failed"}:
-                mode = "apply" if t.workflow in APPLY_INPUTS else "점검"
+                mode = "후속" if not t.crons else "apply" if t.workflow in APPLY_INPUTS else "점검"
             again = f":{d.repeat}" if d.repeat else ""
             marker = f"<!-- catchup:{t.workflow}:{d.slot:%Y-%m-%dT%H:%MZ}:{mode}:{d.action}{again} -->"
             when = "요청 시각" if d.action == "alarm-request-failed" else "슬롯"
@@ -633,6 +742,25 @@ def _act(gh: Any, planned: list[tuple[Target, Decision]], fda_busy: list[str], n
     return out
 
 
+def intake_gate(gh: Any, now: datetime, self_id: int, output: str, summary: str) -> int:
+    """grm-intake.yml gate 잡. 확인하지 못하면 건너뛰지 않는다(수집을 놓치는 것보다 한 번 더 도는 편이 낫다)."""
+    try:
+        hit = already_collected(now, gh.runs_since(INTAKE_WORKFLOW, now - timedelta(hours=26)), self_id)
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::이미 수집됐는지 확인하지 못해 그대로 수집한다: {type(exc).__name__}")
+        hit = None
+    if hit:
+        line = f"이미 수집됨 — 오늘 본 수집 {hit.get('id')} 이 성공해 이 예약은 원천을 읽지 않고 끝낸다. {hit.get('html_url') or ''}".rstrip()
+        print(f"::notice title=이미 수집됨::{line}")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(f"### 이미 수집됨\n\n{line}\n")
+    if output:
+        with open(output, "a", encoding="utf-8") as fh:
+            fh.write(f"skip={'true' if hit else 'false'}\n")
+    return 0
+
+
 def main(argv: list[str] | None = None, *, gh: Any = None, now: datetime | None = None,
          targets: Iterable[Target] = TARGETS, sleeper: Callable[[float], None] = time.sleep) -> int:
     for stream in (sys.stdout, sys.stderr):
@@ -644,11 +772,15 @@ def main(argv: list[str] | None = None, *, gh: Any = None, now: datetime | None 
     ap.add_argument("--dry-run", action="store_true", help="판정만 출력(dispatch·경보 없음)")
     ap.add_argument("--ref", default=os.environ.get("CATCHUP_REF", "main"))
     ap.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY", ""))
+    ap.add_argument("--intake-gate", type=int, metavar="RUN_ID", help="예약 수집이 이미 수집된 날인지 확인해 skip 을 낸다")
     args = ap.parse_args(argv)
     repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
     if gh is None and (not repo or not token):
         print("::error::GITHUB_REPOSITORY·GH_TOKEN 필요")
         return 2
+    if args.intake_gate is not None:
+        return intake_gate(gh or GitHub(repo, token), now or datetime.now(timezone.utc), args.intake_gate,
+                           os.environ.get("GITHUB_OUTPUT", ""), args.summary)
     decisions = run_all(gh or GitHub(repo, token), now or datetime.now(timezone.utc), ref=args.ref,
                         dry_run=args.dry_run, targets=targets, sleeper=sleeper)
     if args.summary:

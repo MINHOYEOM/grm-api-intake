@@ -156,7 +156,9 @@ class WorkflowWiringTest(unittest.TestCase):
 
     def test_job_timeout_covers_burst(self):
         import re
-        m = re.search(r"timeout-minutes:\s*(\d+)", self.wf)
+        # 앞에 다른 잡(gate)이 있으므로 collect 잡 안에서 찾는다.
+        collect = re.search(r"(?ms)^  collect:\n(.*?)(?=^  \S|\Z)", self.wf).group(1)
+        m = re.search(r"(?m)^    timeout-minutes:\s*(\d+)", collect)
         self.assertGreaterEqual(int(m.group(1)), 26 + 20)   # 실측 최장 26분 + 추가 예산 20분
 
 

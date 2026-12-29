@@ -972,14 +972,15 @@ def _from_hc_inspection(
          오염된다(WL 정형문이 분류를 뒤집던 것과 같은 계열 -- _legacy_cap_for_classify 참조).
     조항 자체는 raw_json 에 그대로 남으므로 잃지 않는다. 캐나다 조항(C.02.xxx)을 taxonomy 로
     옮기는 조항맵은 도입하지 않기로 판정됐다(최빈 C.02.015 한 조항에 품질부서/불만조사/시험실이
-    함께 들어 있어 조항맵이 category_code 를 대체할 수 없다).
+    함께 들어 있어 조항맵이 category_code 를 대체할 수 없다). 예외는 하나다: 글이 "기록 유지관리가
+    미흡하다"뿐이라 무엇의 기록인지 알 수 없을 때 분류기가 조항을 참고한다(그래서 regulation 을 넘긴다).
 
     review_status 는 넘기지 않는다 = 기본값 accepted. 공식 API 에서 조항 태그까지 붙어 오는
     구조화된 관찰이라 483 과 성격이 같고, needs_review 로 만들면 영구 적체한다 --
     findings_review_promote_service._TARGET_SOURCES 는 FDA WL/483/MFDS 뿐이라 이 소스는
     자동승격 대상이 아니다.
     """
-    observations = _dicts(raw.get("hc_inspection_observations"))
+    observations = _hc_observations(raw)
     if not observations:
         return []
 
@@ -989,10 +990,7 @@ def _from_hc_inspection(
     evidence_url = _evidence_url(
         raw_signal, raw, "report_card_url", "url", fallback=HC_INSPECTION_SEARCH_URL)
     out: list[dict[str, Any]] = []
-    for index, observation in enumerate(observations, start=1):
-        summary = _hc_observation_summary(observation)
-        if not summary:
-            continue
+    for ordinal, summary, regulation in observations:
         # ★"No deficiencies were recorded." 는 지적이 아니라 '지적 없음' 표기다(12-15 실측 151건이
         #   공개 지적으로 올라가 있었다). 문장 전체가 그 표기일 때만 건너뛴다. 실사 기록(raw_json·
         #   observation_count)은 그대로 남는다 — 지우는 게 아니라 지적으로 만들지 않을 뿐이다.
@@ -1001,13 +999,39 @@ def _from_hc_inspection(
         out.append(gf.finding_from_raw_signal(
             raw_signal,
             finding_text=summary,
-            ordinal=_positive_int(observation.get("no"), default=index),
+            ordinal=ordinal,
             evidence_level="A",
             evidence_url=evidence_url,
             finding_language=_language(row, "EN"),
             confidence=0.9,
+            regulation=regulation,
         ))
     return out
+
+
+def _hc_observations(raw: dict[str, Any]) -> list[tuple[int, str, str]]:
+    """관찰별 (번호, 요약, 조항). 요약이 빈 관찰은 뺀다."""
+    out: list[tuple[int, str, str]] = []
+    for index, observation in enumerate(_dicts(raw.get("hc_inspection_observations")), start=1):
+        summary = _hc_observation_summary(observation)
+        if summary:
+            out.append((_positive_int(observation.get("no"), default=index), summary,
+                        _compact(observation.get("regulation"))))
+    return out
+
+
+def hc_regulations_by_finding_id(raw_signal: dict[str, Any]) -> dict[str, str]:
+    """캐나다 실사 raw_signals 한 행 → {finding_id: 원문 조항}. 저장된 지적을 다시 분류할 때 쓴다."""
+    raw = raw_signal.get("raw_json")
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            return {}
+    if not isinstance(raw, dict):
+        return {}
+    return {gf.finding_id_for(raw_signal.get("raw_signal_id"), ordinal, summary): regulation
+            for ordinal, summary, regulation in _hc_observations(raw) if regulation}
 
 
 def _hc_observation_summary(observation: dict[str, Any]) -> str:

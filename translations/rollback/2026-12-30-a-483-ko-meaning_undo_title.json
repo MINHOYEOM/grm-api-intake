@@ -1,0 +1,14 @@
+[
+ {
+  "finding_id": "finding-3af424df47ac6fa67ff5d9ed",
+  "expected_ko_md5": "41c7e7b59705331cb278d589753b4e0c",
+  "finding_text": "Personnel performed aseptic manipulations with exposed hair or skin.",
+  "finding_text_ko": "인원들은 노출된 머리카락이나 피부에 대해 무균(aseptic) 조작을 수행했다."
+ },
+ {
+  "finding_id": "finding-11e585caee7688d2da695f2b",
+  "expected_ko_md5": "10ecef407421af1641edf3ea52b2f2d2",
+  "finding_text": "The final containers/closures used for drug product intended to be sterile were not sterilized an <Redacted B4> i - · Specifically, your firm conducted a <Redacted B4> study on 9/30/22 for the <Redacted B4>.",
+  "finding_text_ko": "무균이어야 하는 의약품에 사용된 최종 용기/마개는 멸균되지 않았고 <Redacted B4> 처리되었다. 구체적으로, 귀사는 9/30/22에 <Redacted B4>에 대해 <Redacted B4> 연구를 수행했다."
+ }
+]

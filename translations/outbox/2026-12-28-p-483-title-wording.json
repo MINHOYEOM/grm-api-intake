@@ -779,7 +779,7 @@
   "finding_text_old_md5": "dd41ecc05d93920d3d098ad61c6f2adc",
   "expected_ko_md5": "d8cbfb708441f71f2e4572da27aab664",
   "finding_text": "Failure to maintain and review all raw data.",
-  "finding_text_ko": "모든 원시 데이터를 유지하고 검토하지 못했다.",
+  "finding_text_ko": "모든 원시 데이터를 유지·검토하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1238,7 +1238,7 @@
   "finding_text_old_md5": "cf899ac3040843d69d43e3c5bb2e7a69",
   "expected_ko_md5": "f051bb87539fa715198cf3aee2b1ac0d",
   "finding_text": "BHQ has failed to implement a software change to the NBCS to assist the regional users with manufactunng timing requirements, so that unsuilable products are not manufactured and ultimately released due to timing requirements during manufacturing.",
-  "finding_text_ko": "BHQ는 제조 중 시간 요건으로 인해 부적합한 제품이 제조되고 최종 출하되지 않도록 지역 사용자의 제조 시간 요건 준수를 지원하기 위한 NBCS 소프트웨어 변경을 시행하지 못했다.",
+  "finding_text_ko": "BHQ는 제조 중 시간 요건으로 인해 부적합한 제품이 제조·최종 출하되지 않도록 지역 사용자의 제조 시간 요건 준수를 지원하기 위한 NBCS 소프트웨어 변경을 시행하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -1301,7 +1301,7 @@
   "finding_text_old_md5": "d47bd56426b335537b2f7d38562853ce",
   "expected_ko_md5": "4b7cb4e042a87a0987cd1978245331d2",
   "finding_text": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed.",
-  "finding_text_ko": "품질관리부서에 적용되는 책임과 절차가 문서화되어 있지 않고 완전히 준수되지도 않는다.",
+  "finding_text_ko": "품질관리부서에 적용되는 책임과 절차의 문서화와 완전한 준수가 이루어지지 않는다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -4307,7 +4307,7 @@
   "finding_text_old_md5": "70d1c26fd83212685b96a95269266df3",
   "expected_ko_md5": "0feadaf7ef2fe2fceef33ed6e81b8691",
   "finding_text": "The firm's Quality Unit failed to evaluate and perform a risk assessment and implement applicable corrective actions for approximately 17 supplier recall notifications received January-September 2012.",
-  "finding_text_ko": "회사의 품질부서는 2012년 1월~9월에 접수된 약 17건의 공급업체 회수 통지에 대해 평가와 위험평가를 수행하고 해당 시정조치를 시행하지 못했다.",
+  "finding_text_ko": "회사의 품질부서는 2012년 1월~9월에 접수된 약 17건의 공급업체 회수 통지에 대해 평가와 위험평가 수행 및 해당 시정조치 시행을 하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -6359,7 +6359,7 @@
   "finding_text_old_md5": "31d8d60fb7dd362a8619e3c7e28e8a33",
   "expected_ko_md5": "bdff684a15ae29a7a3613c30196b80d9",
   "finding_text": "The accuracy, sensitivity, specificity and reproducibility oftest methods have not been established and documented.",
-  "finding_text_ko": "시험방법의 정확성(accuracy), 민감도(sensitivity), 특이도(specificity) 및 재현성(reproducibility)이 확립되고 문서화되지 않았다.",
+  "finding_text_ko": "시험방법의 정확성(accuracy), 민감도(sensitivity), 특이도(specificity) 및 재현성(reproducibility)이 확립·문서화되지 않았다.",
   "translation_method": "llm_assisted"
  },
  {
@@ -7646,7 +7646,7 @@
   "finding_text_old_md5": "7ea57a21638a576607abab84190a2599",
   "expected_ko_md5": "70c2b5dc42ae34f1ed0d1c31f0604202",
   "finding_text": "Failure to design and monitor the water system to ensure it is suitable for its intended use.",
-  "finding_text_ko": "용수 시스템을 설계하고 모니터링하여 의도된 용도에 적합한지 확인하지 못했다.",
+  "finding_text_ko": "용수 시스템이 의도된 용도에 적합하도록 보장하기 위한 설계와 모니터링을 하지 못했다.",
   "translation_method": "llm_assisted"
  },
  {

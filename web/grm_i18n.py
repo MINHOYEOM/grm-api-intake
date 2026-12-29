@@ -49,9 +49,7 @@ EXCLUDED_TEMPLATES = frozenset({"admin.html"})
 # admin-ops.js 는 운영 센터 렌더러 — admin.html 에만 실리는 운영자 전용 한국어 화면이다.
 # site-promo.js(홍보 카드)도 같다 — 문안은 전부 site-promo.json 의 ko/en 칸이고 코드에는 `_t()` 키가 없다
 # (WebSitePromoTest 가 코드에 한글 문안이 없음을 고정).
-# word-match.js: 검색어를 읽기만 하고 화면 문구가 없다(한글은 모두 견줄 자료) — 문구가 생기지 않는지는
-#   tests/test_search_words_shared_1230.py 가 본다.
-EXCLUDED_ASSETS = frozenset({"admin.js", "admin-ops.js", "site-popup.js", "site-promo.js", "word-match.js"})
+EXCLUDED_ASSETS = frozenset({"admin.js", "admin-ops.js", "site-popup.js", "site-promo.js"})
 
 IGNORE_MARK = "i18n-ignore"
 TEMPLATE_FUNCS = ("_",)

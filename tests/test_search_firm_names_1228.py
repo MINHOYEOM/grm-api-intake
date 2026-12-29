@@ -20,7 +20,6 @@ sys.path[:0] = [str(ROOT), str(ROOT / "web")]
 from tests.test_search_cert_firms_1224 import H  # noqa: E402
 
 SEARCH_JS = ROOT / "web" / "assets" / "search.js"
-WORD_JS = ROOT / "web" / "assets" / "word-match.js"   # 두 검색이 함께 쓰는 말 맞추기
 FIRMS = [["동아제약(주)", ["동아제약(주)"], 2], ["동아에스티(주)", ["동아에스티(주)"], 6],
          ["일동제약(주)", ["일동제약(주)"], 23], ["(주)엘지화학", ["(주)엘지화학"], 15],
          ["(주)대웅제약", ["(주)대웅제약"], 15], ["대웅바이오(주)", ["대웅바이오(주)"], 8],
@@ -47,8 +46,9 @@ LOOKUP = {"schema": "grm-lookup/v1", "lang": "ko", "clauses": [], "firms": [
 class ReadFirmsTests(unittest.TestCase):
     def read(self, *queries: str) -> list[list[str]]:
         """[그대로 친 이름이 있나, 그 이름…, '|', 나란히 보일 이름…]"""
-        s = WORD_JS.read_text(encoding="utf-8").replace("    compact: compact,", "    compact: compact, firmIndex: firmIndex, readFirms: readFirms,", 1)
-        code = ("const window={};new Function('window'," + json.dumps(s) + ")(window);const R=window.GRM_WORDS;"
+        s = SEARCH_JS.read_text(encoding="utf-8")
+        cut = s[s.index("  var CHO = "):s.index("  // ── 0건일 때")]
+        code = ("const f=()=>new Function(" + json.dumps("var _HANGUL=/[가-힣]/;" + cut + ";return {firmIndex,readFirms};") + ")();const R=f();"
                 "const fn=" + json.dumps(NAMES) + ",lk=" + json.dumps(LOOKUP) + ",ix=R.firmIndex(fn);"
                 "process.stdout.write(JSON.stringify(" + json.dumps(list(queries)) + ".map(q=>{const r=R.readFirms(ix,lk,fn,q);"
                 "return r?r.list.filter(x=>x.rank===0).map(x=>x.n).concat('|',r.list.filter(x=>x.rank).map(x=>x.n)):null})))")

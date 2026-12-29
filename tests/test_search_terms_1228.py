@@ -205,7 +205,7 @@ class WordEdgeTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
     def test_name_does_not_match_across_two_words(self) -> None:
         """'more than minimally' 속 'hanmi' 처럼 낱말 둘에 걸친 것은 맞은 것이 아니다."""
-        src = (ROOT / "web" / "assets" / "word-match.js").read_text(encoding="utf-8")
+        src = SEARCH_JS.read_text(encoding="utf-8")
         i = src.index("  function insideWord(")
         fn = src[i:src.index("\n  }", i) + 4]
         js = ("function compact(s){return String(s).toLowerCase().replace(/[^a-z0-9가-힣]/g,'');}" + fn +

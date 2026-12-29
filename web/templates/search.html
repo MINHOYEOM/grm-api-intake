@@ -37,10 +37,6 @@
 .sr-note.is-err{border-left:4px solid var(--coral)}
 .sr-acts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
 .sr-acts a{color:var(--coral-2);text-decoration:underline;text-underline-offset:3px}
-.sr-offer{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.sr-offer p{margin:0 0 2px;font-size:13px}
-.sr-offer a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 0;min-height:40px;box-sizing:border-box}
-.sr-offer a span{color:var(--coral-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   .sr-form button.is-busy::before{animation:none;border-right-color:#fff}
   .sr-prog i{animation:none;width:100%;opacity:.55}
@@ -161,5 +157,4 @@
   <div id="grm-search-cfg" data-url="{{ supabase_url }}" data-key="{{ supabase_anon_key }}" data-root="{{ rel_root }}" data-asset-root="{{ asset_root }}" data-lookup="{{ asset_root }}assets/{{ lookup_file }}" hidden></div>
 {% include "partials/ogl_canada_credit.html" %}</main>
 {% endblock %}
-{% block scripts %}<script src="{{ asset_root }}assets/word-match.js?v={{ wordmatchjs_ver }}" defer></script>
-<script src="{{ asset_root }}assets/search.js?v={{ searchjs_ver }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ asset_root }}assets/search.js?v={{ searchjs_ver }}" defer></script>{% endblock %}

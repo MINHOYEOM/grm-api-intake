@@ -10359,7 +10359,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["docdetailjs_ver"] = _asset_ver("doc-detail.js")
     env.globals["glossaryjs_ver"] = _asset_ver("glossary.js")
     env.globals["searchjs_ver"] = _asset_ver("search.js")
-    env.globals["wordmatchjs_ver"] = _asset_ver("word-match.js")
     env.globals["quizjs_ver"] = _asset_ver("quiz.js")
     env.globals["growthjs_ver"] = _asset_ver("growth.js")
     env.globals["petcss_ver"] = _asset_ver("pet.css")

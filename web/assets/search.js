@@ -187,12 +187,475 @@
   }
   function fmt(n) { return Number(n || 0).toLocaleString(_isEn ? "en-US" : "ko-KR"); }
 
-  // 검색어 읽기·같은 뜻의 표기·오타 고침은 word-match.js 한 벌을 지적 문장 검색(findings.js)과 함께 쓴다.
-  var W = window.GRM_WORDS;
-  var compact = W.compact, bareFirm = W.bareFirm, koKey = W.koKey, enWords = W.enWords, spell = W.spell, KO_TAIL = W.KO_TAIL,
-    IS_CHO = W.IS_CHO, HAN = W.HAN, TOO_WIDE = W.TOO_WIDE, firmKo = W.firmKo, readNames = W.readNames, nearFirms = W.nearFirms,
-    rankEntities = W.rankEntities, narrow = W.narrow, altsOf = W.altsOf, clauseGroups = W.clauseGroups, buildPlan = W.buildPlan;
-  var FN = null, firmIdx = [], SW = null;   // 업체 이름표 · 표기 묶음(부팅 때 W.open 이 건다)
+  // ── 정규화·초성 ────────────────────────────────────────────────────────────
+  var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"; /* i18n-ignore */
+  var compactMemo = new Map();   // 사전·업체 이름 수천 개를 순위와 낱말 표가 거듭 다듬는다 — 한 번만 한다
+  function compact(s) {
+    s = String(s || "");
+    var v = compactMemo.get(s);
+    if (v === undefined) compactMemo.set(s, v = s.toLowerCase().normalize("NFC").replace(/[\s\-_·.,()\[\]{}'"\/:;§]+/g, ""));
+    return v;
+  }
+  function choseong(s) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xac00 && c <= 0xd7a3) out += CHO.charAt(Math.floor((c - 0xac00) / 588));
+      else if (/[ㄱ-ㅎ]/.test(s.charAt(i))) out += s.charAt(i);
+    }
+    return out;
+  }
+  var IS_CHO = /^[ㄱ-ㅎ\s]+$/;
+
+  // ── [12-25 검색어 104개 점검] 이름 견주기 ──────────────────────────────────
+  // 이름 하나가 여러 꼴로 불린다: 괄호 안 약어('… Action (CAPA)' → CAPA) · 가운뎃점 조각('모의시험·배지충전')
+  // · 회사 꼴을 뺀 이름('(주)종근당' → 종근당, 'Pfizer, Inc.' → pfizer). 이 꼴과 완전히 같으면 표제어 다음으로 친다.
+  var CORP = /(?:\(주\)|㈜|주식회사|\(유\)|유한회사)/g; /* i18n-ignore */
+  var CORP_EN = /(?:[\s,]+(?:incorporated|inc|limited|ltd|llc|llp|corporation|corp|company|co|gmbh|ag|plc|pvt|private|s\.?a|s\.?p\.?a|b\.?v)\.?)+$/i;
+  function bareFirm(s) { return String(s || "").replace(CORP, " ").trim().replace(CORP_EN, "").trim(); }
+  var formsMemo = new Map();
+  function nameForms(n) {
+    var v = formsMemo.get(n);
+    if (!v) formsMemo.set(n, v = nameParts(n));
+    return v;
+  }
+  function nameParts(n) {
+    var out = [], m = n.indexOf("(") < 0 ? null : /^(.*?)\s*\(([^()]+)\)\s*(.*)$/.exec(n);
+    if (m) { out.push(m[1] + " " + m[3], m[1]); out = out.concat(m[2].split(/\s*,\s*/)); }
+    n.split("·").forEach(function (x) { if (compact(x).length >= 3) out.push(x); });
+    return out;
+  }
+  var formCache = {};
+  function hasForm(n, qc) {
+    var f = formCache[n];
+    if (!f) f = formCache[n] = nameForms(n).map(compact).filter(function (x) { return x.length >= 2; });
+    return f.indexOf(qc) >= 0;
+  }
+  // 짧은 영문(EMA·APR·OOS)이 다른 낱말 속(Freeman·Capricor)에 걸리지 않게 낱말 첫머리에서만 맞춘다.
+  function insideWord(n, q) {
+    if (!/^[a-z0-9+\-]{1,4}$/i.test(q)) {
+      // 띄어쓰기를 뺀 이름에서 낱말 둘에 걸쳐 맞는 것('more than minimally' 속 Hanmi)도 뺀다.
+      var l = q.toLowerCase().replace(/[^a-z0-9]/g, "");
+      return /^[a-z0-9][a-z0-9 .+\-]*$/i.test(q) && compact(n).indexOf(compact(q)) > 0 && String(n).toLowerCase().indexOf(q.toLowerCase()) < 0
+        && !new RegExp("(^|[^a-z0-9])" + l.split("").join("[^a-z0-9]*"), "i").test(n);
+    }
+    return !new RegExp("(^|[^a-z0-9])" + q.replace(/[^a-z0-9]/gi, "\\$&"), "i").test(n);
+  }
+
+  function scoreNames(names, q, qc, isCho) {
+    var best = 0;
+    for (var i = 0; i < names.length; i++) {
+      var n = names[i];
+      if (!n) continue;
+      var sc = 0;
+      if (isCho) {
+        var nc = choseong(n);
+        if (!nc) continue;
+        if (nc === qc) sc = 90; else if (nc.indexOf(qc) === 0) sc = 70;
+        else if (qc.length >= 2 && nc.indexOf(qc) > 0) sc = 50;
+      } else {
+        var cn = compact(n);
+        if (!cn) continue;
+        if (cn === qc) sc = 100;
+        else if ((cn.indexOf(qc) >= 0 || n.indexOf("(") >= 0) && hasForm(n, qc)) sc = 95;
+        else if (insideWord(n, q)) continue;
+        else if (cn.indexOf(qc) === 0) sc = 80 - Math.min(10, cn.length - qc.length) / 2;
+        else if (qc.length >= 2 && cn.indexOf(qc) > 0) sc = 60 - Math.min(10, cn.length - qc.length) / 2;
+        else if (cn.length >= 2 && qc.indexOf(cn) >= 0 && cn.length >= qc.length * 0.6) sc = 55;
+      }
+      if (i === 0) sc += 2; // 표제어 우선(동의어보다)
+      if (sc > best) best = sc;
+    }
+    return best;
+  }
+
+  // 조항 원문 문서 — 'Annex 1'·'부속서 1'·'ICH Q7'·'21 CFR Part 211', 그리고 문서 이름 뒤 번호('Annex 1 8.35')와
+  // CFR 번호('211.204')는 그 조항으로. 부분 일치는 하지 않는다('Annex 1' 이 'Annex 11' 을 끌고 오지 않게).
+  function docEntities(lk, q) {
+    var out = [], docs = lk.docs || [];
+    if (!docs.length) return out;
+    function norm(s) {
+      return String(s || "").toLowerCase().normalize("NFC").replace(/§/g, " ")
+        .replace(/([a-z가-힣])(\d)/g, "$1 $2").replace(/(\d)([a-z가-힣])/g, "$1 $2").replace(/[\s\-_,:\[\]]+/g, " ").trim(); /* i18n-ignore */
+    }
+    function add(d, slug, no, score) {
+      out.push({ kind: "doc", score: score, exact: true,
+        item: { n: d.n + (slug ? (/^clauses\/cfr21\//.test(d.p) ? " § " : " ") + no : ""), t: slug ? "" : d.t, p: d.p + (slug ? slug + "/" : ""), m: slug ? "" : d.m, title: d.t } });
+    }
+    function has(d, slug) { return (" " + d.c + " ").indexOf(" " + slug + " ") >= 0; }
+    var nq = norm(q), cfr = /^(?:21 cfr |cfr )?(?:part )?(\d{1,4})\.(\d+)(?:\s*\([a-z0-9]+\))*$/.exec(nq);
+    docs.forEach(function (d) {
+      if (cfr && d.p === "clauses/cfr21/" + cfr[1] + "/" && has(d, cfr[1] + "-" + cfr[2])) {
+        add(d, cfr[1] + "-" + cfr[2], cfr[1] + "." + cfr[2], 56);   // 지적이 모인 조항 화면이 있으면(59점~) 그쪽이 먼저
+        return;
+      }
+      var best = "";
+      String(d.m || "").split(" | ").forEach(function (a) {
+        var na = norm(a);
+        if (na === nq) best = "=";
+        else if (best !== "=" && nq.indexOf(na + " ") === 0) {
+          var m = /^(?:§ ?|제 ?|section |clause )?(\d+(?:\.\d+)*)(?: ?(?:호|조|항))?$/.exec(nq.slice(na.length + 1)); /* i18n-ignore */
+          if (m && has(d, m[1].replace(/\./g, "-"))) best = m[1];
+        }
+      });
+      if (best === "=") add(d, "", "", 98);
+      else if (best) add(d, best.replace(/\./g, "-"), best, 99);
+    });
+    return out;
+  }
+
+  // 한글로 부르는 해외 업체('화이자' → pfizer, data/firm_names_ko.json).
+  // near: 끝 글자를 덜 쳐도('닥터레디') 가리키는 업체가 하나면 그 업체로 읽는다.
+  function firmKo(lk, q, near) {
+    var qc = compact(q), all = lk && lk.firm_ko || [];
+    var pick = function (ok) { return all.filter(function (r) { return (r.k || []).some(function (k) { return ok(compact(k)); }); }); };
+    var got = pick(function (k) { return k === qc; });
+    if (!got.length && near && qc.length >= 3) {
+      got = pick(function (k) { return k.indexOf(qc) === 0; });
+      if (got.length > 1) return { k: [], q: [].concat.apply([], got.map(function (r) { return r.q; })) };   // '삼성바이오' → 두 회사 모두
+    }
+    return got[0] || null;
+  }
+
+  // ── [2026-12-28] 업체 이름으로 읽기 ────────────────────────────────────────
+  // 이름표(assets/firm-names.json)는 공개 지적이 있는 업체 전부다. 여기서 하는 일은 '같은 이름의 다른 표기'를
+  // 맞추는 것뿐이다: 회사 꼴((주)·Inc.) · 띄어쓰기 · 영문 글자와 한글 읽기(LG↔엘지) · 한글 이름의 로마자(Dong-A↔동아).
+  // 이름이 비슷하기만 한 업체는 합치지 않는다 — 이름마다 따로 보이고 건수도 따로 센다.
+  var LETTER = { a: "에이", b: "비", c: "씨", d: "디", e: "이", f: "에프", g: "지", h: "에이치", i: "아이", j: "제이", k: "케이", l: "엘", m: "엠", n: "엔", o: "오", p: "피", q: "큐", r: "알", s: "에스", t: "티", u: "유", v: "브이", w: "더블유", x: "엑스", y: "와이", z: "제트" }; /* i18n-ignore */
+  // 영문으로 친 국내 업체 이름의 뒷말('LG Chem' → 엘지화학). 앞이 글자 이름(LG·SK·HK)일 때만 쓴다.
+  var KO_TAIL = { world: ["월드"], chem: ["화학", "케미칼"], chemical: ["화학", "케미칼"], chemicals: ["화학", "케미칼"], pharma: ["제약", "팜", "파마"], pharmaceutical: ["제약"], pharmaceuticals: ["제약"], bio: ["바이오"], biotek: ["바이오텍"], bioscience: ["바이오사이언스"], biopharm: ["바이오팜"], biopharmaceuticals: ["바이오팜"], "life science": ["생명과학"], "life sciences": ["생명과학"], healthcare: ["헬스케어"] }; /* i18n-ignore */
+  function spell(s) { return s.toLowerCase().replace(/[a-z]/g, function (c) { return LETTER[c]; }); }
+  // 한글 이름의 열쇠: 회사 꼴·띄어쓰기를 빼고 영문 글자는 읽는 대로('동아ST' → 동아에스티). 네 글자까지만 글자 이름으로 본다.
+  function koKey(s) {
+    return compact(String(s || "").replace(/\s*(?:\(주\)|㈜|주식회사|\(유\)|\(유한\)|\(재\)|유한회사|^주\))\s*/g, " ") /* i18n-ignore */
+      .replace(/[a-z]+/gi, function (w) { return w.length <= 4 ? spell(w) : w; })).replace(/&/g, "앤"); /* i18n-ignore */
+  }
+  function enWords(s) {
+    return String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&#0?39;|['’`.]/g, "").replace(/&amp;/g, "&")
+      .replace(/[^a-z0-9&가-힣]+/g, " ").replace(/^ ?the /, "").trim() /* i18n-ignore */
+      .replace(/(?: (?:incorporated|inc|limited|ltd|llc|llp|lp|corporation|corp|company|co|gmbh|ag|plc|pvt|private|sa|spa|bv|sas|srl))+$/, "").trim();
+  }
+  // 로마자 표기는 회사마다 달라(Daewoong·Chongkundang·Boryung) 두 쪽을 같은 꼴로 줄여 견준다.
+  var RR1 = ["g","gg","n","d","dd","r","m","b","bb","s","ss","","j","jj","ch","k","t","p","h"];
+  var RR2 = ["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+  var RR3 = ["","g","gg","gs","n","nj","nh","d","l","lg","lm","lb","ls","lt","lp","lh","m","b","bs","s","ss","ng","j","ch","k","t","p","h"];
+  function rrFold(s) {
+    return s.replace(/[^a-z]/g, "").replace(/sh(?=[aeiou])/g, "s").replace(/wh/g, "hw").replace(/ahn/g, "an").replace(/ch/g, "j").replace(/k/g, "g").replace(/t/g, "d").replace(/p/g, "b").replace(/r/g, "l")
+      .replace(/yeo|you/g, "yu").replace(/eo|oo|wo+/g, "u").replace(/eu/g, "u").replace(/([a-z])\1+/g, "$1").replace(/([bdgjs])\1/g, "$1");
+  }
+  function rr(ko, asis) {
+    var out = "";
+    for (var i = 0; i < ko.length; i++) {
+      var c = ko.charCodeAt(i) - 0xac00;
+      if (c < 0 || c > 11171) return "";
+      out += RR1[Math.floor(c / 588)] + RR2[Math.floor(c % 588 / 28)] + RR3[c % 28];
+    }
+    return asis ? out : rrFold(out);
+  }
+  function firmIndex(fn) {
+    return (fn && fn.firms || []).map(function (r) {
+      var ko = _HANGUL.test(r[0]);
+      return { n: r[0], keys: r[1], f: r[2], ko: ko ? koKey(r[0]) : "", en: ko ? "" : enWords(r[0]) };
+    });
+  }
+  // 용어에 쓰인 낱말('바이오'·'quality')은 앞말이 같다는 것만으로 업체로 읽지 않는다.
+  function plainWord(lk, fn, q) {
+    var ko = _HANGUL.test(q), w = ko ? compact(q) : enWords(q);
+    var common = fn && fn.common || [];
+    if (!ko && /\s/.test(w)) return w.split(" ").every(function (x) { return common.indexOf(x) >= 0; });
+    if (common.indexOf(w) >= 0) return true;
+    return (lk && lk.terms || []).some(function (t) {
+      return (" | " + t.n + " | " + (t.m || "") + " | " + (t.x || "") + " ").toLowerCase().split(/[\s|()·\/,\-]+/).indexOf(w) >= 0;
+    });
+  }
+  /* 돌려주는 값: { list: [{n, keys, f, rank}], one } — rank 0 이름이 같다 · 1 앞말이 같다 · 2 이름 속 낱말.
+     one 은 그 이름을 그대로 친 업체(국문·영문 이름이 확인된 한 업체는 함께). 업체로 읽히지 않으면 null. */
+  function readFirms(idx, lk, fn, q) {
+    var ko = _HANGUL.test(q), hits = [], raw = String(q || "").trim();
+    if (compact(raw).length < 2 || IS_CHO.test(raw)) return null;
+    function add(f, rank) {
+      var o = hits.filter(function (h) { return h.f === f; })[0];
+      if (o) o.rank = Math.min(o.rank, rank); else hits.push({ f: f, rank: rank });
+    }
+    function byKo(k, inner) {
+      if (k.length < 2) return;
+      idx.forEach(function (f) {
+        if (!f.ko) return;
+        if (f.ko === k) add(f, 0);
+        else if (f.ko.indexOf(k) === 0) add(f, 1);
+        else if (inner && k.length >= 3 && f.ko.indexOf(k) > 0) add(f, 2);
+      });
+    }
+    function byEn(w, inner) {
+      if (w.length < 2) return;
+      var one = w.replace(/ /g, "");
+      idx.forEach(function (f) {
+        if (!f.en) return;
+        if (f.en === w || (one.length >= 5 && f.en.replace(/ /g, "") === one)) add(f, 0);
+        else if ((f.en + " ").indexOf(w + " ") === 0 || (w.length >= 6 && / /.test(w) && f.en.indexOf(w) === 0)
+          || (one.length >= 7 && one === w && f.en.replace(/ /g, "").indexOf(one) === 0)) add(f, 1);   // 'SunPharma'
+        else if (inner && w.length >= 4 && (" " + f.en + " ").indexOf(" " + w + " ") > 0) add(f, 2);
+      });
+    }
+    function byPair() {   // 국문·영문 이름이 확인된 업체는 어느 쪽 이름으로 쳐도 두 이름을 함께 보인다.
+      (fn && fn.pairs || []).forEach(function (p) {
+        var own = hits.some(function (h) { return h.rank === 0 && h.f.keys.some(function (k) { return p.k.indexOf(k) >= 0; }); });
+        var a = ko ? koKey(p.ko) : enWords(p.en), b = ko ? koKey(raw) : enWords(raw);
+        var same = own || a === b, head = !same && (ko ? a.indexOf(b) === 0 : (a + " ").indexOf(b + " ") === 0);
+        if (!same && !head) return;
+        idx.forEach(function (f) {
+          if (f.keys.some(function (k) { return p.k.indexOf(k) >= 0; })) add(f, same && (p.s || (ko ? f.ko : f.en) === b) ? 0 : 1);
+        });
+      });
+    }
+    var fk = firmKo({ firm_ko: fn && fn.ko || lk && lk.firm_ko }, raw, true);
+    if (ko) {
+      byKo(koKey(raw), true);
+      if (!hits.length) {   // 'GC녹십자' → 녹십자: 앞에 붙인 글자 이름을 떼고 한 번 더
+        var bare = raw.replace(/^[a-z]{2,4}\s*/i, "");
+        if (bare !== raw && bare.length >= 2) byKo(koKey(bare), false);
+      }
+      if (fk) fk.q.forEach(function (x) { byEn(enWords(x), true); });
+    } else {
+      var w = enWords(raw), m = /^([a-z]{2,4})(?: ?([a-z ]*))$/.exec(w);
+      byEn(w, true);
+      // 글자 이름 + 뒷말: 'LG Chem' → 엘지화학, 'HK inno.N' 처럼 뒷말을 모르면 건드리지 않는다.
+      if (m && /^[a-z]{2,4}\b/.test(w)) {
+        if (!m[2] && w.length <= 3 && /^[A-Z&]+$/.test(raw)) byKo(koKey(raw), false);
+        (KO_TAIL[m[2]] || []).forEach(function (t) { byKo(spell(m[1]) + t, false); });
+      }
+      if (!hits.length || !hits.some(function (h) { return h.f.ko; })) {
+        // 한글 이름의 로마자: 'Hanmi' · 'Dong-A ST' · 'Daewoong Pharmaceutical'
+        var tail = "", head = w, tm = / (pharmaceuticals?|pharma|pharm|bio|st)$/.exec(w);
+        if (tm) { head = w.slice(0, tm.index); tail = tm[1]; }
+        var h = rrFold(head), short = h.length === 4 && head.length >= 4;
+        if (h.length >= 5 || short) idx.forEach(function (f) {
+          if (!f.ko || !/^[가-힣]+$/.test(f.ko)) return; /* i18n-ignore */
+          for (var i = 2; i <= Math.min(5, f.ko.length); i++) {
+            if (rr(f.ko.slice(0, i), short) !== (short ? head.replace(/ /g, "") : h)) continue;
+            var rest = f.ko.slice(i);
+            if (short && !/^(?:제약|약품)$/.test(rest)) return; /* i18n-ignore */
+            if (!tail) add(f, rest ? 1 : 0);
+            else if (tail === "st" ? rest === "에스티" : tail === "bio" ? /^바이오/.test(rest) : /^(?:제약|약품|팜|파마|신약)/.test(rest)) add(f, 0); /* i18n-ignore */
+            return;
+          }
+        });
+      }
+    }
+    byPair();
+    if (!hits.length) return null;
+    var exact = hits.some(function (h) { return h.rank === 0; });
+    // 'sterile products' 처럼 보통 말로만 된 두 낱말은 그 말로 시작하는 이름이 있을 때만, 마흔 곳이 넘으면 업체로 읽지 않는다.
+    if (!fk && hits.length > 40) return null;
+    if (!ko && /\s/.test(enWords(raw)) && !hits.some(function (h) { return h.rank < 2; }) && plainWord(lk, fn, raw)) return null;
+    if (!exact && !fk) {
+      if (!/\s/.test(raw) && plainWord(lk, fn, raw)) return null;
+    }
+    // '바이오' 처럼 여러 이름 가운데에 두루 쓰이는 말은 업체 이름이 아니다.
+    if (ko && !exact && !fk && idx.filter(function (f) { return f.ko.indexOf(koKey(raw)) > 0; }).length >= 10) return null;
+    // 한글 두세 글자는 다른 이름 속에도 흔하다 — 앞말이 맞는 업체가 있으면 이름 가운데만 맞는 업체는 뺀다.
+    if (ko && !fk && hits.some(function (h) { return h.rank < 2; })) hits = hits.filter(function (h) { return h.rank < 2; });
+    hits.sort(function (a, b) { return a.rank - b.rank || (ko ? (a.f.ko ? 0 : 1) - (b.f.ko ? 0 : 1) : 0) || b.f.f - a.f.f || (a.f.n < b.f.n ? -1 : 1); });
+    return { list: hits.map(function (x) { return { n: x.f.n, keys: x.f.keys, f: x.f.f, rank: x.rank }; }), one: exact };
+  }
+  // 옛 이름·영문 이름·줄임말(data/firm_aliases.json — 하나씩 공개 자료로 확인한 것만). '한국화이자' 는 '화이자' 로 읽는다.
+  function aliasOf(fn, q) {
+    var ko = _HANGUL.test(q), k = ko ? koKey(q) : enWords(q).replace(/ /g, "");
+    var a = (fn && fn.alias || []).filter(function (r) {
+      return r.k.some(function (n) { return _HANGUL.test(n) === ko && (ko ? koKey(n) : enWords(n).replace(/ /g, "")) === k; });
+    })[0];
+    if (a) return a;
+    var m = /^한국\s*(.{2,})$/.exec(String(q || "").trim()); /* i18n-ignore */
+    return m && firmKo({ firm_ko: fn && fn.ko }, m[1]) ? { q: [m[1]], all: 1 } : null;
+  }
+  function readNames(idx, lk, fn, q) {
+    var a = aliasOf(fn, q), own = readFirms(idx, lk, fn, q);
+    if (!a) return own;
+    var out = { list: [], one: false, q: a.q }, seen = {};
+    a.q.forEach(function (n) {
+      var r = readFirms(idx, lk, fn, n);
+      if (!r) return;
+      r.list.forEach(function (f) {
+        if (seen[f.n] || (r.one && f.rank && !a.all && a.q.length < 2)) return;   // 그 이름 그대로인 업체가 있으면 그 업체만
+        seen[f.n] = 1;
+        if (a.o) f.was = q;
+        out.list.push(f);
+      });
+      out.one = out.one || r.one;
+    });
+    if (own && !a.x) own.list.forEach(function (f) { if (!seen[f.n]) { f.rank = Math.max(1, f.rank); out.list.push(f); } });
+    return out;
+  }
+
+  // ── 0건일 때 한 번 더 ─────────────────────────────────────────────────────
+  // 답도 문장도 없을 때만: ① 영문 오타(지적 검색 findings.js fixTypos 와 같은 규칙) ② 한글 오타(자모 하나 차이)
+  // ③ 여러 낱말이면 사전에 있는 가장 긴 부분. 무엇으로 바꿨는지는 화면에 적는다.
+  function dist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+    return d[a.length][b.length];
+  }
+  // [12-25] 멀쩡한 낱말은 고치지 않는다 — 문장 50개 점검에서 9문장이 released→release·paint→point·There→thera 로 바뀌었다.
+  // 아는 낱말 = 사전 낱말 · 그 낱말의 꼴바꿈(operators·documented·rewritten) · 흔한 영어 낱말.
+  var COMMON = " about above after again against almost already although always among another around because been before began being below between beyond both cannot could doing during either enough every found further given having however later least might missing never often other others ought paint place rather right seven several shall should since still their theirs them then there these thing things think third those three through together toward towards under until using water wants where whether which while whole whose within without would write wrong years ";
+  function knownWord(voc, w) {
+    if (voc[w] || COMMON.indexOf(" " + w + " ") >= 0) return true;
+    var has = function (x) { return x.length >= 4 && !!(voc[x] || (voc[x + "s"] && !/s$/.test(x))); };
+    var stems = function (x) {
+      var out = [x], m = /^(.+?)(ies|ied)$/.exec(x);
+      if (m) out.push(m[1] + "y");
+      m = /^(.+?)(ing|ed|es|ers|er|ors|or|ly|s)$/.exec(x);
+      if (m) {
+        out.push(m[1], m[1] + "e");
+        if (/(.)\1$/.test(m[1])) out.push(m[1].slice(0, -1));   // stopped → stop
+      }
+      return out;
+    };
+    var bare = w.replace(/^(?:re|un|non|pre|dis|mis)(?=[a-z]{4})/, "");
+    return stems(w).concat(bare !== w ? stems(bare) : []).some(has);
+  }
+  function fixLatin(lk, q) {
+    var voc = {}, changed = 0, unknown = 0;
+    var add = function (s) {
+      String(s || "").toLowerCase().split(/[^a-z]+/).forEach(function (w) { if (w.length >= 5) voc[w] = (voc[w] || 0) + 1; });
+    };
+    (lk.terms || []).forEach(function (t) { add(t.n); add(t.m); });
+    (lk.firms || []).forEach(function (f) { add(f.n); });
+    (lk.names || []).forEach(add);   // 업체 이름표의 이름 — 업체 이름을 용어로 고치지 않는다
+    var out = q.split(/(\s+)/).map(function (w) {
+      var lw = w.toLowerCase();
+      if (!/^[a-z]{5,}$/.test(lw) || knownWord(voc, lw)) return w;
+      unknown++;
+      var max = lw.length >= 8 ? 2 : 1, best = "", bd = max + 1, bf = 0;
+      Object.keys(voc).forEach(function (c) {
+        var dd = dist(lw, c, max);
+        if (dd < bd || (dd === bd && voc[c] > bf)) { bd = dd; best = c; bf = voc[c]; }
+      });
+      if (best && bd <= max) { changed++; return best; }
+      return w;
+    }).join("");
+    // 다섯 낱말부터는 문장으로 본다 — 모르는 낱말이 딱 하나일 때만 그 낱말을 오타로 고친다.
+    if (q.trim().split(/\s+/).length >= 5 && unknown > 1) return "";
+    return changed ? out : "";
+  }
+  function jamo(s) { return s.normalize("NFD"); }
+  function fixHangul(lk, q) {
+    var qc = compact(q), best = "", many = false;
+    if (qc.length < 4 || !/^[가-힣]+$/.test(qc)) return ""; /* i18n-ignore */
+    var qj = jamo(qc);
+    function look(n) {
+      var c = compact(n);
+      if (!c || Math.abs(c.length - qc.length) > 1 || dist(qj, jamo(c), 1) !== 1) return;
+      if (best && compact(best) !== c) many = true;
+      best = best || n;
+    }
+    (lk.terms || []).forEach(function (t) { [t.n].concat(String(t.m || "").split(" | ")).forEach(look); });
+    (lk.firms || []).forEach(function (f) { look(bareFirm(f.n)); });
+    (lk.firm_ko || []).forEach(function (r) { (r.k || []).forEach(look); });
+    return many ? "" : best;   // 비슷한 이름이 둘 이상이면 고르지 않는다(다른 업체로 잘못 보내지 않게).
+  }
+  // 업체 이름 오타. 돌려주는 값: { names, sure } — sure 면 그 업체의 글까지 보이고, 아니면 이름만 후보로 보인다.
+  // 한 글자만 달라도 다른 회사인 일이 많다(동구제약·동국제약, Patheon·Pantheon): 한글은 앞이름이 네 글자부터,
+  // 영문은 이름표에 한글로도 적힌 업체와 한 글자 다를 때만 sure 다. 나머지는 후보로만 둔다.
+  // one: 한글 후보가 하나뿐. 적합판정 목록까지 보고 친 이름의 업체가 정말 없을 때만 글까지 보인다(부르는 쪽).
+  var KO_END = /(?:제약공업|약품공업|바이오제약|제약|약품|화학|케미칼|신약|파마|팜)$/; /* i18n-ignore */
+  function nearFirms(idx, lk, fn, q) {
+    var raw = String(q || "").trim(), got = {}, names;
+    if (!fn || !raw || IS_CHO.test(raw)) return null;
+    if (_HANGUL.test(raw)) {
+      var k = koKey(raw), kj = jamo(k), sure = false;
+      if (k.length < 2 || !/^[가-힣]+$/.test(k)) return null; /* i18n-ignore */
+      var look = function (n, show) {
+        var c = koKey(n);
+        if (!/^[가-힣]+$/.test(c) || Math.abs(c.length - k.length) > 1 || got[c] || dist(kj, jamo(c), 1) !== 1) return; /* i18n-ignore */
+        if (c.length !== k.length && k.length < 4) return;
+        var core = c.replace(KO_END, "");
+        got[c] = { n: show || n, sure: core.length >= 4 || (core.length >= 2 && core !== c && k.indexOf(core) === 0) };
+      };
+      idx.forEach(function (f) { if (f.ko) look(f.n, bareFirm(f.n)); });
+      (fn.ko || []).forEach(function (r) { r.k.forEach(function (n) { look(n); }); });
+      (fn.alias || []).forEach(function (r) { r.k.forEach(function (n) { if (_HANGUL.test(n)) look(n); }); });
+      names = Object.keys(got);
+      sure = names.length === 1 && got[names[0]].sure;
+      return names.length && names.length <= 3 ? { names: names.map(function (c) { return got[c].n; }), sure: sure, one: names.length === 1 } : null;
+    }
+    var w = enWords(raw);
+    if (!/^[a-z]{5,}$/.test(w)) return null;
+    var max = w.length >= 8 ? 2 : 1, bd = max + 1, known = {}, brand = {}, term = false;
+    (fn.ko || []).forEach(function (r) { r.q.forEach(function (x) { brand[enWords(x).split(" ")[0]] = 1; }); });
+    (lk && lk.terms || []).forEach(function (t) {
+      (t.n + " " + (t.m || "")).toLowerCase().split(/[^a-z]+/).forEach(function (x) { if (x.length >= 5) known[x] = 1; });
+    });
+    if (knownWord(known, w)) return null;
+    idx.forEach(function (f) {
+      var h = f.en.split(" ")[0];
+      if (h.length < 5 || got[h] || (fn.common || []).indexOf(h) >= 0) return;
+      var d = dist(w, h, max);
+      if (d <= max) { got[h] = d; bd = Math.min(bd, d); }
+    });
+    if (Object.keys(known).some(function (x) { return dist(w, x, max) <= Math.min(max, bd); })) return null;   // 용어의 오타일 수 있다
+    names = Object.keys(got).filter(function (h) { return got[h] === bd; });
+    // 널리 알려진 이름(이름표에 한글로도 적힌 업체)과 가장 가까우면 그쪽
+    var top = names.filter(function (h) { return brand[h]; });
+    if (top.length === 1) names = top;
+    return names.length && names.length <= 3 ? { names: names, sure: top.length === 1 && bd === 1 } : null;
+  }
+  // 이 말만 남겨서는 찾지 않는다: 'Kolmar Korea' 가 'Korea' 로 좁아져 엉뚱한 글 수백 건이 나왔다.
+  var TOO_WIDE = /^(?:korea|japan|china|india|usa?|uk|germany|inc|ltd|co|corp|corporation|company|pharma?|pharmaceuticals?|한국|일본|중국|인도|미국|제약|주식회사)\.?,?$/i; /* i18n-ignore */
+  function narrow(lk, q) {
+    var w = q.split(/\s+/);
+    for (var len = w.length - 1; len >= 1; len--) {
+      var got = null;
+      for (var i = 0; i + len <= w.length; i++) {
+        var sub = w.slice(i, i + len).join(" ");
+        if (compact(sub).length < 2 || TOO_WIDE.test(sub)) continue;
+        rankEntities({ terms: lk.terms }, sub).forEach(function (e) {
+          if (e.exact && (e.item.c || 0) < 1000 && (!got || (e.item.c || 0) > (got.e.item.c || 0))) got = { q: sub, e: e };
+        });
+      }
+      if (got) return got;
+    }
+    return null;
+  }
+
+  var FN = null, firmIdx = [];   // 업체 이름표(assets/firm-names.json). 없으면 종전처럼 lookup 의 업체만 본다.
+
+  function rankEntities(lk, q) {
+    var isCho = IS_CHO.test(q);
+    var qc = isCho ? q.replace(/\s+/g, "") : compact(q);
+    if (!qc) return [];
+    var out = [];
+    function push(kind, item, names, weight) {
+      var s = scoreNames(names, q, qc, isCho);
+      if (s >= (isCho ? 50 : 55)) out.push({ kind: kind, item: item, score: s + weight, exact: s >= 95, named: s >= 100 });
+    }
+    if (!isCho) (lk.agencies || []).forEach(function (a) {
+      if (String(a.m || "").split(" | ").some(function (n) { return compact(n) === qc; })) {
+        out.push({ kind: "agency", item: a, score: 110, exact: true });
+      }
+    });
+    (lk.terms || []).forEach(function (t) {
+      push("term", t, [t.n].concat(String(t.m || "").split(" | "), t.x ? t.x.split(" | ") : []), Math.min(3, (t.c || 0) / 200));
+    });
+    (lk.firms || []).forEach(function (f) {
+      push("firm", f, [f.n].concat(String(f.m || "").split(" | "), bareFirm(f.n)), Math.min(3, (f.f || 0) / 30));
+    });
+    var digits = /\d/.test(q);
+    (lk.clauses || []).forEach(function (c) {
+      push("clause", c, [c.n].concat(String(c.m || "").split(" | ")), digits ? 4 : 0);
+    });
+    if (!isCho) out = out.concat(docEntities(lk, q));
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
 
   function entityHref(e) {
     if (e.kind === "agency" || e.kind === "doc") return ROOT + e.item.p;
@@ -757,29 +1220,6 @@
   // textOnly: 본문만(기본) / 업체명·문서 정보까지(업체가 답이거나 본문 일치가 0건일 때).
   // second: 답과 문장이 모두 없을 때 한 번 더 찾을 말({q, alts, note})을 주는 함수. 한 화면에서 한 번만 쓴다.
   var NONE = { totals: { findings: 0 }, facets: {}, documents: [] };
-  // 고쳐 찾아도 0건이면 건수가 있는 가까운 말을 권한다 — 지적 문장 검색(findings.js)과 같은 말, 건수는 이 화면에서 나오는 수.
-  var LK = null;
-  function offerWords(seq) {
-    if (!LK || state.agency || state.source || state.period) return;
-    W.offers(LK, Q, function (word) {
-      var r = W.read(LK, word), plan = r.firms ? null : buildPlan(LK, word);
-      if (r.firms) return Promise.resolve(r.firms.list.reduce(function (n, f) { return n + f.f; }, 0));
-      return plan ? termRows(plan.groups, plan).then(function (rows) { return rows.length; }) : Promise.resolve(0);
-    }).then(function (words) {
-      if (seq !== runSeq || !words.length) return;
-      var box = el("div", "sr-offer");
-      box.appendChild(el("p", "", _t("비슷한 검색어")));
-      words.forEach(function (w) {
-        var a = el("a", "");
-        a.href = "?q=" + encodeURIComponent(w.q);
-        a.appendChild(el("span", "", w.q));
-        a.appendChild(document.createTextNode(" · " + _t("지적 {n}건", { n: fmt(w.n) })));
-        box.appendChild(a);
-      });
-      noteEl.appendChild(box);
-    });
-  }
-
   function runHits(sq, basisNote, textOnly, alts, none) {
     var seq = ++runSeq;
     hitsEl.textContent = "";
@@ -857,7 +1297,6 @@
           acts.appendChild(a);
         });
         noteEl.appendChild(acts);
-        offerWords(seq);
         return;
       }
       say(basisNote);
@@ -883,6 +1322,128 @@
       hitsEl.textContent = "";
       failNote(rerun);
     });
+  }
+
+  // ── [2026-12-28] 용어·낱말 검색 ─────────────────────────────────────────────
+  // 검색어를 낱말로 나누고, 낱말마다 같은 뜻의 국문·영문 표기를 함께 찾는다(국문 글·원문 둘 다). 띄어 쓴 낱말이
+  // 여럿이면 같은 글에 모두 있는 것만. 표기 묶음 = 용어사전 이름 + web/data/search_synonyms.json.
+  var SW = null, wordIndex = null;
+  var HAN = /^[가-힣]+$/; /* i18n-ignore */
+  var HANP = /\([^)]*[가-힣]/; /* i18n-ignore */
+  var JOSA = /(?:에서|으로|[의을를은는이가에와과로])$/; /* i18n-ignore */
+  var SRC_WORDS = [["FDA 483", /^(?:form )?(?:fda )?483s?$/i], ["FDA Warning Letter", /^(?:경고서한|워닝레터|warning letters?)$/i], /* i18n-ignore */
+    ["MFDS|admin-action", /^행정처분$/], ["MFDS|gmp-inspection", /^(?:식약처 ?)?실사$/]]; /* i18n-ignore */
+  function buildWordIndex(lk) {
+    if (wordIndex) return wordIndex;
+    var ix = wordIndex = { syn: {}, soft: {}, same: {}, term: {} };
+    var add = function (m, k, v) { if (k.length >= 2 || HAN.test(k)) (m[k] = m[k] || []).push(v); };
+    SW.groups.forEach(function (g) {   // 맨 앞의 '=' : 넓히지 않고 그대로 같은 말
+      var same = g.charAt(0) === "=", f = (same ? g.slice(1) : g).split("|");
+      var use = f.filter(function (x) { return x.charAt(0) !== "~"; });   // '~' 말은 치면 알아듣되, 다른 말을 칠 때 찾는 말로 쓰지 않는다
+      f.forEach(function (x) { var k = compact(x.replace("~", "")); add(ix.syn, k, use); if (same) add(ix.same, k, use); });
+    });
+    SW.soft.forEach(function (g) { var f = g.split("|"); f.forEach(function (x) { add(ix.soft, compact(x), f); }); });
+    (lk.terms || []).forEach(function (t) {
+      var names = [t.n].concat(String(t.m || "").split(" | ")), seen = {};
+      names.concat(t.x ? t.x.split(" | ") : []).forEach(function (n) {
+        var inner = (/\(([^()]+)\)/.exec(n) || ["", ""])[1];
+        [n].concat(nameForms(n)).forEach(function (x) {
+          if (x === inner && !/^[A-Za-z0-9&\-]+$/.test(x)) return;   // '재시험(OOS 조사)' 의 괄호는 이름이 아니라 설명이다
+          var k = compact(x);
+          if (!seen[k]) { seen[k] = 1; add(ix.term, k, names); }
+        });
+      });
+    });
+    return ix;
+  }
+  function termForms(names) {
+    var out = [];
+    names.forEach(function (n) {
+      nameForms(n).filter(function (y) { return !HANP.test(n) || n.indexOf("(" + y) < 0; })
+        .concat(/[()]/.test(n) ? [] : [n]).forEach(function (y) { if (compact(y).length >= 2) out.push(y); });
+    });
+    return out;
+  }
+  // only = 검색어가 이 말 하나뿐. 그때는 넓은 묶음('주사용수' → 정제수·용수)을 쓰지 않고 그대로 같은 말만 쓴다.
+  function wordGroup(ix, w, only) {
+    var k = compact(w), alts = [w], syn = ix.syn[k], term = ix.term[k], soft = ix.soft[k], same = ix.same[k];
+    if (!syn && !term && soft) return { w: w, a: [].concat.apply(alts, soft), soft: true, known: true };
+    var use = only && (same || term) ? (same || []) : (syn || []);
+    use.forEach(function (f) { alts = alts.concat(f); });
+    var terms = (term || []).slice(0, 2);
+    if (same) same.forEach(function (f) { f.forEach(function (x) { terms = terms.concat((ix.term[compact(x)] || []).slice(0, 1)); }); });
+    if (only && term && !same) terms.slice().forEach(function (names) {   // 용어 이름으로 치든 같은 말로 치든 같은 묶음
+      termForms(names).forEach(function (x) { (ix.same[compact(x)] || []).forEach(function (f) { alts = alts.concat(f); }); });
+    });
+    terms.forEach(function (names) { alts = alts.concat(termForms(names)); });
+    var seen = {};
+    String((SW.drop || {})[k] || "").split("|").forEach(function (x) { if (x) seen[x] = 1; });   // 용어 이름에 함께 든 딴 물질·딴 시험
+    alts = alts.map(function (x) { return String(x).toLowerCase().replace(/\s+/g, " ").trim(); }).filter(function (x) { return x && !seen[x] && (seen[x] = 1); });
+    return { w: w, a: alts.slice(0, 60), known: !!(syn || term) };
+  }
+  // 조항: '21 CFR 211.192' · '211.113(b)' · '별표 1 제3.2호'
+  function clauseGroups(q) {
+    var out = [];
+    q = q.replace(/(?:21\s*cfr\s*|\bcfr\s*|\b)(?:part\s*)?(?:§+\s*)?(\d{2,4}\.\d{1,3})((?:\s*\([a-z0-9]{1,3}\))*)/gi, function (m, no, par) {
+      if (+no.split(".")[0] < 11) return m;
+      par = par.replace(/\s+/g, "").toLowerCase();
+      // 항까지 친 것이 없으면 조 번호로 다시 찾는다(211.192 처럼 항이 없는 조도 있다) — relax 의 up.
+      out.push({ w: no + par, a: [no + par], k: ["cfr_refs", "21 CFR " + no + par], known: true, up: par ? { w: no, a: [no], k: ["cfr_refs", "21 CFR " + no], known: true } : null });
+      return " ";
+    });
+    q = q.replace(/별표\s*(\d+)\s*(?:제\s*)?(\d+(?:\.\d+)*)\s*(?:호|목)?/g, function (m, b, no) { /* i18n-ignore */
+      out.push({ w: m.trim(), a: ["별표 " + b + " 제" + no + "호"], k: ["mfds_refs", "[별표 " + b + "] 제" + no + "호", "[별표 " + b + "] " + no], known: true }); /* i18n-ignore */
+      return " ";
+    });
+    q = q.replace(/별표\s*(\d+(?:의\s*\d+)?)(?=\s|$)/g, function (m, b) { /* i18n-ignore */
+      b = b.replace(/\s+/g, "");
+      out.push({ w: "별표 " + b, a: ["별표 " + b], rx: "별표 ?" + b.replace("의", " ?의 ?") + "([^의0-9]|$)", rxe: "", known: true }); /* i18n-ignore */
+      return " ";
+    });
+    return { groups: out, rest: q };
+  }
+  function buildPlan(lk, q) {
+    if (!lk || !SW) return null;
+    var ix = lk.ix || (lk.ix = buildWordIndex(lk)), plan = { groups: [], firms: null, agency: "", source: "" };
+    var c = clauseGroups(q);
+    plan.groups = c.groups;
+    var w = c.rest.split(/[\s,/·+]+/).filter(function (x) { return /[a-z0-9가-힣]/i.test(x); }); /* i18n-ignore */
+    var many = w.length + c.groups.length > 1, srcAt = null;
+    for (var i = 0; i < w.length;) {
+      var took = 0;
+      for (var n = Math.min(5, w.length - i); n >= 1 && !took; n--) {
+        var ph = w.slice(i, i + n).join(" "), k = compact(ph), all = n === w.length && !c.groups.length, fm;
+        var ag = many && !plan.agency && (lk.agencies || []).filter(function (a) {
+          return String(a.m || "").split(" | ").some(function (x) { return compact(x) === k; }); })[0];
+        var src = many && !plan.source && SRC_WORDS.filter(function (s) { return s[1].test(ph); })[0];
+        if (src) { plan.source = src[0]; srcAt = { i: plan.groups.length, w: ph }; took = n; }
+        else if (ag) { plan.agency = ag.v; took = n; }
+        else if (ix.syn[k] || ix.term[k] || ix.soft[k]) { plan.groups.push(wordGroup(ix, ph, all)); took = n; }
+        else if (many && !all && FN && !plan.firms && k.length >= 2 && (fm = readNames(firmIdx, lk, FN, ph)) && fm.list.length) { plan.firms = fm; took = n; }
+      }
+      if (!took) {
+        var one = w[i], cut = one.replace(JOSA, ""), ck = compact(cut), done = false;
+        if (cut !== one && cut.length >= 2 && (ix.syn[ck] || ix.term[ck])) { plan.groups.push(wordGroup(ix, cut, !many)); done = true; }
+        if (!done && HAN.test(one) && one.length >= 4) {   // '청정실차압' → 청정실 + 차압
+          for (var j = one.length - 2; j >= 2 && !done; j--) {
+            var a = one.slice(0, j), b = one.slice(j);
+            if ((ix.syn[a] || ix.term[a]) && (ix.syn[b] || ix.term[b] || ix.soft[b])) {
+              plan.groups.push(wordGroup(ix, a), wordGroup(ix, b)); done = true;
+            }
+          }
+        }
+        if (!done) plan.groups.push(wordGroup(ix, one));
+        took = 1;
+      }
+      i += took;
+    }
+    // '휴온스 실사' 는 문서 종류지만 '원료업체 실사 미실시' 의 실사는 찾는 낱말이다 — 버리지 않는다.
+    if (srcAt && plan.groups.length && srcAt.w === "실사") { /* i18n-ignore */
+      plan.source = "";
+      plan.groups.splice(srcAt.i, 0, wordGroup(ix, srcAt.w));
+    }
+    plan.groups = plan.groups.slice(0, 6);
+    return plan.groups.length || plan.firms ? plan : null;
   }
 
   // 표기 → 정규식. 서버(PostgreSQL)와 화면(칠하기)이 같은 기준: 영문은 낱말 단위(여러 낱말이면 끝말의 -ing·-s 를 떼고
@@ -1048,13 +1609,13 @@
   }
 
   // none: 함께 있는 글이 하나도 없을 때 넘겨받는 종전 검색.
-  function runTerms(plan, none, lk) {
+  function runTerms(plan, none) {
     var seq = ++runSeq, from = Q, groups = plan.groups.filter(function (g) { return !g.soft; });
     if (!groups.length && !plan.firms) groups = plan.groups;
     hitsEl.textContent = "";
     noteEl.hidden = false; noteBox(""); noteEl.textContent = _t("지적 문장 검색 중");
     setBusy(true);
-    allA.href = advA.href = explorerHref(Q, false);   // 본문 전용(text=1)이면 같은 뜻의 표기를 함께 찾지 않아 0건이 된다
+    allA.href = advA.href = explorerHref(Q, true);
     allA.hidden = true;   // 상세 화면은 세는 방식이 달라 건수가 갈린다 — 여기서 더 보기로 끝까지 본다
     function opts(g) {
       return { seq: seq, sort: true, window: g.length > 1 ? WIDE : WINDOW, typed: g.some(function (x) { return x.k; }) ? null : { a: [g.map(function (x) { return x.w; }).join(" ").toLowerCase()] }, groups: g,
@@ -1068,25 +1629,20 @@
     }).then(function (rows) {
       if (seq !== runSeq) return;
       if (rows.length) return { rows: rows, groups: groups };
-      // 낱말을 빼기 전에 오타부터 본다 — 'data intergrity' 가 'data' 로 넓어지지 않게.
-      var to = groups.every(function (g) { return g.known; }) ? "" : W.fixTerm(lk, Q), p2 = to ? buildPlan(lk, to) : null;
-      if (!p2 || p2.firms || !p2.groups.length) return relax(groups, plan);
-      return termRows(p2.groups, p2, true).then(function (again) {
-        return again.length ? { rows: again, groups: p2.groups, to: to } : relax(groups, plan);
-      });
+      return relax(groups, plan);
     }).then(function (r) {
       if (seq !== runSeq) return;
       if (barEl) barEl.style.visibility = "";
       if (!r || r.rows.wide) { allA.hidden = false; none(!r); return; }
       logTerm(r.rows.length);
-      var used = r.groups === groups ? "" : fixed(from, r.to || r.groups.map(function (g) { return g.w; }).join(" "));
+      var used = r.groups === groups ? "" : fixed(from, r.groups.map(function (g) { return g.w; }).join(" "));
       var o = opts(r.groups); o.note = used;
       return rowList(r.rows, o);
     }).catch(function () {
       if (seq !== runSeq) return;
       if (barEl) { barEl.style.visibility = ""; barEl.hidden = true; }
       setBusy(false); hitsEl.textContent = "";
-      failNote(function () { runTerms(plan, none, lk); });
+      failNote(function () { runTerms(plan, none); });
     });
   }
 
@@ -1095,14 +1651,42 @@
 
   var certFirms = null;   // 업체로 읽힐 수 있을 때만 부른다
   var second = null;
+  function termNames(t) { return [t.n].concat(String(t.m || "").split(" | ")); }
+  // 같은 뜻의 표기 — 용어는 동의어와 사례 검색어, 업체는 회사 꼴을 뺀 이름, 조항은 번호만.
+  function altsOf(e, lk, q) {
+    var fk = firmKo(lk, q), out = fk ? fk.q.slice() : [];
+    if (e && e.kind === "term") {
+      out = (e.item.q ? [e.item.q] : []).concat(out, termNames(e.item));
+    } else if (e && e.kind === "firm") out.push(bareFirm(e.item.n));
+    else if (e && e.kind === "doc") {   // '부속서 1' → annex 1 (문서 제목은 넣지 않는다 — 다른 뜻으로 넓어진다)
+      out = [e.item.n].concat(String(e.item.m || "").split(" | ")).filter(function (x) { return x && x !== String(e.item.title || "").toLowerCase(); });
+    }
+    var self = compact(q);
+    var seen = {};
+    return out.filter(function (x) {
+      var k = compact(x);
+      if (k.length < 2 || seen[k] || k === self) return false;
+      return (seen[k] = 1);
+    }).slice(0, 15);
+  }
   function load(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   Promise.all([load(LOOKUP), load(ASSET_ROOT + "assets/firm-names.json"), load(ASSET_ROOT + "assets/search-words.json")])
     .then(function (both) {
-      var got = W.open(both[0], both[1], both[2]), lk = LK = got.lk;
-      FN = got.fn; firmIdx = got.idx; SW = got.sw;
+      var lk = both[0];
+      if (!lk || lk.schema !== "grm-lookup/v1") lk = null;
+      FN = both[1] && both[1].schema === "grm-firm-names/v1" ? both[1] : null;
+      firmIdx = firmIndex(FN);
+      SW = both[2] && both[2].schema === "grm-search-synonyms/v1" ? both[2] : null;
+      if (lk) lk.names = firmIdx.map(function (f) { return f.n; });
+      var ranked = lk ? rankEntities(lk, Q) : [];
+      var card = SW && SW.card && SW.card[compact(Q)];   // '품질 리스크 관리' → 용어사전의 '품질위험관리'
+      if (card && !(ranked[0] && ranked[0].exact)) {
+        card = rankEntities({ terms: lk && lk.terms }, card).filter(function (e) { return e.exact; });
+        if (card.length) ranked = card.slice(0, 1).concat(ranked.filter(function (e) { return e.item !== card[0].item; }));
+      }
       // 업체 이름으로 읽히면 그 업체들을 나란히 보이고 그 업체들의 글을 보인다. 용어·조항·기관 이름과 같으면 그쪽이 먼저다.
-      var seen0 = W.read(lk, Q), ranked = seen0.ranked, other = seen0.other;
-      var firms = URL_ && KEY ? seen0.firms : null;
+      var other = ranked.filter(function (e) { return e.kind !== "firm"; });
+      var firms = FN && URL_ && KEY && !other.some(function (e) { return e.exact; }) ? readNames(firmIdx, lk, FN, Q) : null;
       // 다른 회사 이름으로 읽히지 않게: 옛 이름·줄임말은 지금 이름으로 적합판정도 찾는다.
       certFirms = plainWords(lk) && !firms ? Promise.resolve([]) : fetchCertFirms(firms && firms.q && firms.q[0]);
       if (firms && firms.list.length) { showFirms(firms, lk, other); return; }
@@ -1214,7 +1798,10 @@
         if (!lk || IS_CHO.test(Q)) return null;
         var from = Q, to = "", e = best;
         if (!best && !certHits.length) {
-          to = W.fixTerm(lk, Q);
+          // 업체 이름의 오타는 nearFirms 가 본다 — 여기서는 용어의 오타만 고친다('Daewon' 이 다른 회사 글로 바뀌었다).
+          var terms = FN ? { terms: lk.terms, names: lk.names } : lk;
+          to = fixLatin(terms, Q) || fixHangul(terms, Q);
+          if (FN && to && !/\s/.test(Q) && !(lk.terms || []).some(function (t) { return (t.n + " | " + (t.m || "")).toLowerCase().indexOf(to.toLowerCase()) >= 0; })) to = "";
           if (to) {
             var again = rankEntities(lk, to);
             e = again[0] || null;
@@ -1245,6 +1832,6 @@
       }
       if (!plan) { old(); return; }
       if (plan.firms && !best) { renderFirms(plan.firms, null); }
-      runTerms(plan, old, lk);
+      runTerms(plan, old);
   }
 })();

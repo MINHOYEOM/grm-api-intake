@@ -53,8 +53,6 @@ const window = { GRM_I18N: sc.i18n || undefined, addEventListener() {} };
 const ctx = { window, document, fetch: gate, URLSearchParams, setTimeout, clearTimeout, console, AbortController,
   location: { search: '?q=' + encodeURIComponent(sc.q), pathname: '/search/' }, history: { replaceState() {} } };
 vm.createContext(ctx);
-// 화면과 같은 차례로 싣는다: 두 검색이 함께 쓰는 word-match.js → search.js
-vm.runInContext(fs.readFileSync(require('path').join(require('path').dirname(src), 'word-match.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(src, 'utf8'), ctx);
 function links(n) { let r = n.tagName === 'A' ? [{ text: n.textContent, href: n.href }] : [];
   n.children.forEach(c => { r = r.concat(links(c)); }); return r; }

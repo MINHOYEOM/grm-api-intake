@@ -1,4 +1,4 @@
--- 231 회원 회사 찾기 첫 호출을 빠르게: '공개된 글이 있는 식약처 원문'을 작은 표에 미리 둔다.
+-- 230 회원 회사 찾기 첫 호출을 빠르게: '공개된 글이 있는 식약처 원문'을 작은 표에 미리 둔다.
 -- 운영 12-29: 227 적용 뒤 member_firm_search('제약') 첫 호출 7.2초(함수 제한 5초), 두 번째부터 200~240ms.
 -- 후보 업체 원문(606건)마다 raw_signals(공개일)·findings(공개된 글 있음)를 한 줄씩 디스크에서 읽은 탓이다.
 --
@@ -12,7 +12,7 @@
 --   mfds_permit_items_for_firm  or 로 묶은 조건이 색인을 못 타 품목 표 전체를 읽던 것을 갈래로 나눈다(결과 같음).
 --   findings 색인      식약처 실사 지적을 제조소 업체 키로 찾는 색인(227 member_signal_list_for 의 실사 갈래).
 --                     지금은 식약처 실사 지적 전부를 읽은 뒤 업체로 거른다.
--- 되돌리기: rollback/231_member_signal_pub_cache_down.sql (member_firm_search 는 227 본문으로).
+-- 되돌리기: rollback/230_member_signal_pub_cache_down.sql (member_firm_search 는 227 본문으로).
 
 create table if not exists public.mfds_signal_pub (
   raw_signal_id   text primary key,
@@ -293,7 +293,7 @@ begin
       end if;
     end;
   end loop;
-  -- 회사 찾기 요약(231): 이 묶음에서 새로 들어오거나 바뀐 품목의 회사만 다시 센다
+  -- 회사 찾기 요약(230): 이 묶음에서 새로 들어오거나 바뀐 품목의 회사만 다시 센다
   perform public.mfds_permit_firm_refresh(firm_keys);
   return jsonb_build_object('new', n_new, 'changed', n_chg, 'same', n_same,
                             'n_failed', n_fail, 'failed', to_jsonb(failed), 'failed_why', why);
@@ -311,7 +311,7 @@ security definer
 set search_path = public
 set statement_timeout = '5s'
 as $$
-  -- 231: 품목 표(운영 42,664줄·64MB)를 훑지 않고 회사 요약(mfds_permit_firm)만 읽는다. 결과 모양·순서는 222 와 같다.
+  -- 230: 품목 표(운영 42,664줄·64MB)를 훑지 않고 회사 요약(mfds_permit_firm)만 읽는다. 결과 모양·순서는 222 와 같다.
   with q as (
     select public.mfds_entp_key(p_query) as k,
            lower(regexp_replace(coalesce(p_query, ''), '\s+', '', 'g')) as e,
@@ -345,7 +345,7 @@ security definer
 set search_path = public
 set statement_timeout = '5s'
 as $$
-  -- 231: 업체 키가 있으면 (entp_key, entp_no) 색인, 없으면 허가번호 색인. 한 식에 or 로 묶으면 표 전체를 읽는다(운영 5초).
+  -- 230: 업체 키가 있으면 (entp_key, entp_no) 색인, 없으면 허가번호 색인. 한 식에 or 로 묶으면 표 전체를 읽는다(운영 5초).
   with f as (
     select i.* from public.mfds_permit_item i
      where nullif(p_entp_key, '') is not null and i.entp_key = p_entp_key

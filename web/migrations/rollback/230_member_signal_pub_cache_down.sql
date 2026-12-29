@@ -1,4 +1,4 @@
--- 231 되돌리기: member_firm_search 를 227 본문으로, mfds_permit_upsert·mfds_permit_firm_search·mfds_permit_items_for_firm 을
+-- 230 되돌리기: member_firm_search 를 227 본문으로, mfds_permit_upsert·mfds_permit_firm_search·mfds_permit_items_for_firm 을
 -- 222 본문으로(각 파일에서 잘라 만든 것), 트리거·표·색인을 지운다.
 
 create or replace function public.member_firm_search(p_query text, p_limit integer default 20)

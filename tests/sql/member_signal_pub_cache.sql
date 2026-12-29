@@ -1,7 +1,7 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB 에서만 실행한다. 221~224·227 위에 231 을 얹어
+-- 별도 빈 테스트 DB 에서만 실행한다. 221~224·227 위에 230 을 얹어
 --   ① mfds_signal_pub 가 findings 의 넣기·고치기·숨김·되살림·번역·지우기·원문 옮김마다 맞게 바뀌는지,
---   ② 231 의 member_firm_search 가 227 과 같은 결과를 내는지,
+--   ② 230 의 member_firm_search 가 227 과 같은 결과를 내는지,
 --   ③ 운영 크기의 자료를 만들어 둔다(첫 호출 시간은 DB 를 다시 켜고 디스크 캐시를 비운 뒤 member_signal_pub_cache_cold.sql 이 잰다).
 -- 업체·제품·원문 번호는 지어낸 것이다.
 do $$ begin
@@ -73,7 +73,7 @@ insert into public.findings (finding_id, raw_signal_id, finding_text, finding_te
 -- 회수 1건의 제품(허가 목록 밖) — 허가 제품이 없는 회사를 등록한 회원에게 나와야 한다
 insert into public.mfds_signal_product (raw_signal_id, ordinal, item_seq, basis, role, mention, firm_name) values
   ('pc-1', 1, null, 'none', 'holder', '공개밖정', '공개밖제약(주)');
--- 227·222 의 결과를 적어 둔다(231 이 같은 결과를 내야 한다)
+-- 227·222 의 결과를 적어 둔다(230 이 같은 결과를 내야 한다)
 create temp table firm_search_227 as
 select q, public.member_firm_search(q, 20) as r
   from unnest(array['제약', '공개밖', '바이오', '공개허가', '없는이름', '12', '21', 'gonggae', 'gonggaebio', '셋째', '공개']) q;
@@ -85,7 +85,7 @@ select k, n, public.mfds_permit_items_for_firm(k, n, 2, o) as r, o
   from (values ('공개허가제약', null), ('공개허가제약', '22'), ('공개바이오', ''), ('', '31'), (null, null), ('없는회사', null)) v(k, n),
        unnest(array[0, 1]) o;
 
-\ir ../../web/migrations/231_member_signal_pub_cache.sql
+\ir ../../web/migrations/230_member_signal_pub_cache.sql
 
 create function pg_temp.pub() returns text language sql as $$
   select coalesce(string_agg(raw_signal_id || ':' || source_kind || ':' || published_date, ' ' order by raw_signal_id), '')
@@ -105,7 +105,7 @@ declare d record;
 begin
   for d in select o.q, o.r as old_r, public.member_firm_search(o.q, 20) as new_r from firm_search_227 o loop
     if d.old_r is distinct from d.new_r then
-      raise exception '231 회사 찾기가 227 과 다르다(%): % / %', d.q, d.old_r, d.new_r;
+      raise exception '230 회사 찾기가 227 과 다르다(%): % / %', d.q, d.old_r, d.new_r;
     end if;
   end loop;
 end $$;
@@ -114,12 +114,12 @@ declare d record;
 begin
   for d in select o.q, o.l, o.r as old_r, public.mfds_permit_firm_search(o.q, o.l) as new_r from permit_search_222 o loop
     if d.old_r is distinct from d.new_r then
-      raise exception '231 허가 회사 찾기가 222 와 다르다(%, %): % / %', d.q, d.l, d.old_r, d.new_r;
+      raise exception '230 허가 회사 찾기가 222 와 다르다(%, %): % / %', d.q, d.l, d.old_r, d.new_r;
     end if;
   end loop;
   for d in select o.k, o.n, o.o, o.r as old_r, public.mfds_permit_items_for_firm(o.k, o.n, 2, o.o) as new_r from items_222 o loop
     if d.old_r is distinct from d.new_r then
-      raise exception '231 회사 제품 목록이 222 와 다르다(%, %, %): % / %', d.k, d.n, d.o, d.old_r, d.new_r;
+      raise exception '230 회사 제품 목록이 222 와 다르다(%, %, %): % / %', d.k, d.n, d.o, d.old_r, d.new_r;
     end if;
   end loop;
 end $$;
@@ -209,7 +209,7 @@ select pg_temp.expect('authenticated 다시 세기', has_function_privilege('aut
 
 -- 되돌리기 → 다시 올리기
 create temp table pub_before as select * from public.mfds_signal_pub;
-\ir ../../web/migrations/rollback/231_member_signal_pub_cache_down.sql
+\ir ../../web/migrations/rollback/230_member_signal_pub_cache_down.sql
 select pg_temp.expect('되돌린 뒤 표', (to_regclass('public.mfds_signal_pub') is null)::text, 'true');
 select pg_temp.expect('되돌린 뒤 요약 표', (to_regclass('public.mfds_permit_firm') is null)::text, 'true');
 select pg_temp.expect('되돌린 뒤 222 찾기', (jsonb_array_length(public.mfds_permit_firm_search('셋째', 20) -> 'items'))::text, '1');
@@ -218,7 +218,12 @@ select pg_temp.expect('되돌린 뒤 트리거', (select count(*)::text from pg_
 alter function public.member_firm_search(text, integer) rename to member_firm_search_227;
 alter function public.mfds_permit_firm_search(text, integer) rename to mfds_permit_firm_search_222;
 alter function public.mfds_permit_items_for_firm(text, text, integer, integer) rename to mfds_permit_items_for_firm_222;
-\ir ../../web/migrations/231_member_signal_pub_cache.sql
+-- 227 본문이 고치기 전 222 찾기를 부르게(이름으로 부르므로 그대로 두면 230 찾기를 부른다)
+do $$ begin
+  execute replace(pg_get_functiondef('public.member_firm_search_227(text, integer)'::regprocedure),
+                  'public.mfds_permit_firm_search(', 'public.mfds_permit_firm_search_222(');
+end $$;
+\ir ../../web/migrations/230_member_signal_pub_cache.sql
 select pg_temp.expect('다시 올린 뒤 같은 줄', (select count(*)::text from (
   (select * from public.mfds_signal_pub except select * from pub_before)
   union all (select * from pub_before except select * from public.mfds_signal_pub)) d), '0');

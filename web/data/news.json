@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-28",
+ "measured_on": "2026-12-29",
  "window_days": 60,
  "totals": {
-  "items": 489
+  "items": 485
  },
  "by_source": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "v": "MFDS",
-   "c": 84
+   "c": 82
   },
   {
    "v": "Federal Register",
@@ -28,19 +28,19 @@
   },
   {
    "v": "Health Canada",
-   "c": 22
+   "c": 26
   },
   {
    "v": "ISPE",
-   "c": 20
+   "c": 19
   },
   {
    "v": "WHO",
-   "c": 20
+   "c": 17
   },
   {
    "v": "MHRA Inspectorate",
-   "c": 18
+   "c": 16
   },
   {
    "v": "PIC/S",
@@ -61,6 +61,20 @@
    "published_date": "2026-12-28",
    "title": "Recommendations To Reduce the Risk of Transfusion-Transmitted Malaria; Guidance for Industry; Availability",
    "official_url": "https://www.federalregister.gov/documents/2026/12/28/2026-26324/recommendations-to-reduce-the-risk-of-transfusion-transmitted-malaria-guidance-for-industry"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-28",
+   "title": "mRNA 백신 독성평가 연구동향 정보집",
+   "official_url": "https://www.mfds.go.kr/brd/m_218/view.do?seq=33737"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "legislative-notice",
+   "published_date": "2026-12-28",
+   "title": "「식품·의약품 규제과학 연구개발사업 운영규정」 행정예고(식품의약품안전처 공고 제2026-613호)",
+   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44350"
   },
   {
    "source": "Health Canada",
@@ -1633,6 +1647,27 @@
   {
    "source": "MFDS",
    "source_kind": "guidance-industry",
+   "published_date": "2026-11-27",
+   "title": "항체-약물 복합체의 임상시험 시 비임상시험 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16008"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-26",
+   "title": "비근치적 환경에서 항암제 초기 임상시험의 대상자 선정시 고려사항",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16002"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-26",
+   "title": "초기 알츠하이머병 치료제의 임상시험 시 고려사항",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16006"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
    "published_date": "2026-11-26",
    "title": "호흡기세포융합바이러스 감염증 예방목적 단클론항체의약품 개발 시 비임상 및 임상 고려사항",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16005"
@@ -1699,6 +1734,13 @@
    "published_date": "2026-11-25",
    "title": "VIAVI Solutions; Filing of Color Additive Petition",
    "official_url": "https://www.federalregister.gov/documents/2026/11/25/2026-24009/viavi-solutions-filing-of-color-additive-petition"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-25",
+   "title": "[HC] Health Canada warns of very rare but serious risk of vision loss with semaglutide drugs",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-very-rare-serious-risk-vision-loss-semaglutide-drugs"
   },
   {
    "source": "Health Canada",
@@ -1888,6 +1930,13 @@
    "published_date": "2026-11-23",
    "title": "Tobacco Products Scientific Advisory Committee; Notice of Meeting; Establishment of a Public Docket; Request for Comments",
    "official_url": "https://www.federalregister.gov/documents/2026/11/23/2026-23750/tobacco-products-scientific-advisory-committee-notice-of-meeting-establishment-of-a-public-docket"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-23",
+   "title": "[HC] Unauthorized drugs, including prescription drugs and injectable peptides, seized from Canada Biogenix as they may pose serious health risks",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/unauthorized-drugs-including-prescription-drugs-and-injectable-peptides-seized-canada"
   },
   {
    "source": "Federal Register",
@@ -2280,6 +2329,13 @@
    "published_date": "2026-11-12",
    "title": "Hematology and Pathology Devices; Reclassification of Immunohistochemistry Test Systems for Use With a Corresponding Approved Oncology Therapeutic Product",
    "official_url": "https://www.federalregister.gov/documents/2026/11/12/2026-23005/hematology-and-pathology-devices-reclassification-of-immunohistochemistry-test-systems-for-use-with"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-12",
+   "title": "[HC] Health Canada warns about unauthorized peptides, including contaminated injectable peptides sold by Sage & Summit Wellness Co. in Ottawa, ON",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-unauthorized-peptides-including-contaminated-injectable"
   },
   {
    "source": "MHRA Inspectorate",
@@ -2805,6 +2861,13 @@
    "published_date": "2026-11-06",
    "title": "Food Additive Petitions; Change of Address",
    "official_url": "https://www.federalregister.gov/documents/2026/11/06/2026-22663/food-additive-petitions-change-of-address"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-06",
+   "title": "[HC] Health Canada warns about contaminated unauthorized injectable peptides and non-peptide drugs",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-contaminated-unauthorized-injectable-peptides-and-non"
   },
   {
    "source": "ISPE",
@@ -3379,97 +3442,6 @@
    "published_date": "2026-10-30",
    "title": "「한약(생약)제제 등의 품목허가·신고에 관한 규정」 일부개정고시(식품의약품안전처 고시 제2026-73호)",
    "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15202"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-29",
-   "title": "From Concept to Production: Lessons from Productionizing AI in Pharmaceutical Manufacturing",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/concept-production-lessons-productionizing-ai-pharmaceutical"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-29",
-   "title": "동등생물의약품 평가 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15974"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-29",
-   "title": "박테리오파지 치료제의 임상시험 시 품질 및 비임상 평가 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15978"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-29",
-   "title": "백신 가교자료 사례집",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15975"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-29",
-   "title": "한약(생약)제제 벤조피렌 안전성 평가 및 자료작성 방법",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15977"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-29",
-   "title": "의약품등 품목별 사전 GMP 평가 운영지침",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15310"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "legislative-notice",
-   "published_date": "2026-10-29",
-   "title": "「희귀의약품 지정에 관한 규정」 일부개정고시(안)(공고 제2026-522호, 2026.10.29.)",
-   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44307"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "regulation-final",
-   "published_date": "2026-10-29",
-   "title": "'의약외품 품목허가·신고·심사 규정' 일부개정고시",
-   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15200"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 2 Medicines Recall",
-   "published_date": "2026-10-29",
-   "title": "Class 2 Medicines Recall: Accord-UK Ltd, Lercanidipine Hydrochloride 10mg Film-Coated Tablets, EL(26)A/45",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-accord-uk-ltd-lercanidipine-hydrochloride-10mg-film-coated-tablets-el-26-a-slash-45"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 2 Medicines Recall",
-   "published_date": "2026-10-29",
-   "title": "Class 2 Medicines Recall: Advanz Pharma Limited, Mynzepli 40 mg/mL solution for injection in pre-filled syringe, EL(26)A/44",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-advanz-pharma-limited-mynzepli-40-mg-slash-ml-solution-for-injection-in-pre-filled-syringe-el-26-a-slash-44"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-29",
-   "title": "11th Invitation to Manufacturers of Reproductive Health Products to Submit an Expression of Interest (EOI) for Product Evaluation to the WHO Prequalification Unit",
-   "official_url": "https://extranet.who.int/prequal/news/11th-invitation-manufacturers-reproductive-health-products-submit-expression-interest-eoi"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-29",
-   "title": "44th invitation for expressions of interest for API Prequalification announced",
-   "official_url": "https://extranet.who.int/prequal/news/44th-invitation-expressions-interest-api-prequalification-announced"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-29",
-   "title": "WHO publishes first acknowledged lists of contraceptive products",
-   "official_url": "https://extranet.who.int/prequal/news/who-publishes-first-acknowledged-lists-contraceptive-products"
   }
  ]
 }

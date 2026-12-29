@@ -365,8 +365,8 @@ class ToolTest(unittest.TestCase):
         self.assertEqual([rows[0]["job"] for _t, rows in saved], ["signal_link", "gmp_inspection"])
         last = saved[-1][1][0]["state"]["last_ok"]
         self.assertEqual((last["at"], last["intake_run"], last["intake_date"]), ("2026-12-28T18:40:00Z", 7, "2026-12-29"))
-        # 연결이 덜 끝나도(조회 남음) 실사 시각은 수집이 읽은 사실만 본다
-        saved = self.main_saves(["--apply"], dict(self.OK, lookups_left=2), with_insp)
+        # 연결이 덜 끝나도(시그널 연결을 다음 실행으로 미룸) 실사 시각은 수집이 읽은 사실만 본다
+        saved = self.main_saves(["--apply"], dict(self.OK, deferred={"signals": 3}), with_insp)
         self.assertEqual([rows[0]["job"] for _t, rows in saved], ["gmp_inspection"])
         # 실사 원천 오류·안 읽음·미리보기 실행이면 적지 않는다
         broken = dict(with_insp, sources=[{"key": "mfds_recall", "error": False}, {"key": "mfds_admin", "error": False},
@@ -394,8 +394,17 @@ class ToolTest(unittest.TestCase):
 
     def test_only_whole_clean_apply_records(self) -> None:
         for argv, rep in ((["--auto"], dict(self.OK, mode="dry-run")), (["--apply", "--limit", "5"], self.OK),
-                          (["--apply"], dict(self.OK, lookups_left=2)), (["--apply"], dict(self.OK, error="x"))):
+                          (["--apply"], dict(self.OK, deferred={"signals": 3})), (["--apply"], dict(self.OK, error="x")),
+                          (["--apply", "--lookups-only"], dict(self.OK, lookups_only=True))):
             self.assertEqual(self.main_saves(argv, rep, self.intake()), [], argv)
+
+    def test_codes_left_to_look_up_do_not_hold_the_time(self) -> None:
+        # 운영 12-29: 조회할 코드 399개가 남아 매일 실행이 확인 시각을 한 번도 못 올릴 뻔했다. 227 은 품목구분을 읽지 않는다.
+        for rep in (dict(self.OK, lookups_left=399, remaining={"lookups": 399}),
+                    dict(self.OK, deferred={"ingredient_keys": 500}, remaining={"ingredient_keys": 500})):
+            saved = self.main_saves(["--apply", "--auto"], rep, self.intake())
+            self.assertEqual([rows[0]["job"] for _t, rows in saved], ["signal_link"])
+            self.assertEqual(self.last_code, 0)
 
     def test_auto_does_nothing_without_223_or_227(self) -> None:
         for present in ({"signal_product": False, "own_recalls": False}, {"signal_product": True, "own_recalls": False}):
@@ -418,7 +427,7 @@ class ToolTest(unittest.TestCase):
     def test_apply_then_rerun_only_does_what_is_left(self) -> None:
         db = FakeDb()
         rep = self.run_tool(db, apply=True)
-        self.assertEqual(tool.exit_code(rep), 1)                       # 조회할 코드가 남았다
+        self.assertEqual((tool.exit_code(rep), rep["remaining"]), (0, {"lookups": 1}))   # 조회할 코드가 남았다 = 실패 아님
         self.assertEqual([(p["item_seq"], p["basis"]) for p in db.t["mfds_signal_product"]],
                          [("200000001", "code"), ("200000008", "code"), ("200000001", "code"), ("200000009", "code"),
                           ("200000001", "name")])
@@ -509,7 +518,37 @@ class ToolTest(unittest.TestCase):
         db.t["mfds_ingredient_code"] = [{"m_code": f"M{i:06d}", "name_raw": f"성분{i}"} for i in range(2500)]
         rep = self.run_tool(db, apply=True, max_lookups=5)
         self.assertGreater(rep["deferred"]["ingredient_keys"], 0)
-        self.assertEqual(tool.exit_code(rep), 1)
+        # 2,000줄 상한으로 나뉜 것은 '남은 것 있음'(0)이고 다음 실행이 잇는다
+        self.assertEqual((tool.exit_code(rep), rep["remaining"]["ingredient_keys"]), (0, rep["deferred"]["ingredient_keys"]))
+        rep = self.run_tool(db, apply=True)
+        self.assertNotIn("ingredient_keys", rep["remaining"])
+
+    def test_ingredient_keys_are_written_before_lookups(self) -> None:
+        db = FakeDb()
+        order: list[str] = []
+        up = db.upsert
+        db.upsert = lambda table, rows: (order.append(table), up(table, rows))[1]
+
+        def lookup(code: str, **_k: object) -> tuple:
+            order.append("lookup")
+            return "unlisted", "의약외품"
+        tool.run(db, apply=True, max_lookups=5, lookup=lookup, sleep=lambda s: None)
+        self.assertLess(order.index("mfds_ingredient_key"), order.index("lookup"))
+
+    def test_lookups_only_writes_no_links_or_keys_and_stops_on_time(self) -> None:
+        db = FakeDb()
+        tool.run(db, apply=True)                                           # 연결은 앞 잡이 끝냈다
+        links, keys = list(db.t["mfds_signal_product"]), list(db.t["mfds_ingredient_key"])
+        db.t["mfds_signal_product"].clear(); db.t["mfds_ingredient_key"].clear()
+        rep = self.run_tool(db, apply=True, max_lookups=5, lookups_only=True)
+        self.assertEqual((db.t["mfds_signal_product"], db.t["mfds_ingredient_key"]), ([], []))
+        self.assertEqual(sum(rep["lookups"].values()), 1)
+        self.assertTrue(links and keys)
+        ticks = iter([0, 1000])                                            # 시작 시각, 첫 조회 앞에서 이미 상한을 넘김
+        rep = tool.run(FakeDb(), apply=True, max_lookups=5, lookup=self.lookup, sleep=lambda s: None,
+                       lookups_only=True, budget_s=60, clock=lambda: next(ticks))
+        self.assertEqual((rep.get("lookups_stopped"), rep["lookups"], rep["remaining"], tool.exit_code(rep)),
+                         ("시간 상한", {}, {"lookups": 1}, 0))
 
 
 class MigrationTest(unittest.TestCase):

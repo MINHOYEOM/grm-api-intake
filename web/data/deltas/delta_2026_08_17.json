@@ -16,7 +16,10 @@
     "배치관리(batch control) 절차 신뢰성 검증 기록",
     "PQS 내 QRM 연계 운영 상태"
    ],
-   "quotes_translation": []
+   "quotes_translation": [
+    "해당 제조소에 대한 실사가 2026년 5월 5일부터 8일까지 수행되었습니다.",
+    "GMP 관련 중대(critical) 결함 2건과 주요(major) 결함 3건이 지적되었습니다."
+   ]
   },
   "Insp GMP/GDP/IMP 322/14798-0032[I]": {
    "title_issue": "임상시험용의약품 GMP 정지",
@@ -33,7 +36,10 @@
     "임상시험용의약품 공급 중단 시 대체 공급 계획",
     "위탁 제조소 GMP 상태 정기 모니터링"
    ],
-   "quotes_translation": []
+   "quotes_translation": [
+    "해당 제조소에 대한 실사가 2026년 5월 5일부터 8일까지 수행되었습니다.",
+    "GMP 관련 중대(critical) 결함 2건과 주요(major) 결함 3건이 지적되었습니다."
+   ]
   },
   "fda483-193549": {
    "title_issue": "불만처리·무균공정 관찰 5건",

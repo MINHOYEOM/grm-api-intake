@@ -1,6 +1,9 @@
 name: GRM Member Alert Mail
 
-# 회원 시그널 알림 메일(member_alert_service.py). 하루 한 번, 회원마다 많아야 한 통.
+# 회원 시그널 알림 메일(member_alert_service.py). 회원마다 하루에 많아야 한 통.
+# 도는 때: ① 회수·처분 연결(수집 성공 뒤 이어 돎)이 성공으로 끝난 뒤. 07~21시(KST) 밖이면 보내지 않고 ②에 맡긴다.
+#          ② 예비 10:37 KST. 수집이나 연결이 늦거나 실패한 날에도 기한 알림은 그날 나간다.
+# 둘 다 돌아도 두 번째는 보내지 않는다: member_alert_mail 이 회원·날짜마다 한 줄이고, 줄을 잡은 실행만 보낸다.
 # 저장소 변수 GRM_MEMBER_ALERT 이 비어 있으면(기본) 아무것도 읽지 않는다. 'dry' = 읽기만, 'send' = 실제 발송.
 # 이 기록은 누구나 볼 수 있다. 리포트에는 됐는지와 오류 종류만 있고 이메일·회원 번호·회사·건수는 없다. 파일로도 남기지 않는다.
 # 비용: GitHub Actions 무료분 + Brevo 무료 티어. 새 비밀값 없음.
@@ -16,9 +19,12 @@ on:
         options:
           - 'true'
           - 'false'
+  workflow_run:
+    workflows: ["GRM MFDS Signal Products"]
+    types: [completed]
   schedule:
-    # 매일 23:20 UTC = 08:20 KST. 허가 자료 받기(18:37 KST)와 수집(03:17 KST) 뒤.
-    - cron: '20 23 * * *'
+    # 예비 실행. 매일 01:37 UTC = 10:37 KST(수집은 늦은 날 09:57 KST 에 끝났다).
+    - cron: '37 1 * * *'
 
 permissions:
   contents: read
@@ -29,7 +35,11 @@ concurrency:
 
 jobs:
   notify:
-    if: ${{ vars.GRM_MEMBER_ALERT == 'dry' || vars.GRM_MEMBER_ALERT == 'send' }}
+    if: >-
+      (vars.GRM_MEMBER_ALERT == 'dry' || vars.GRM_MEMBER_ALERT == 'send') &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_run' &&
+        github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -59,11 +69,12 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          if [ "$SWITCH" = "send" ] && { [ "$EVENT_NAME" = "schedule" ] || [ "$INPUT_DRY_RUN" = "false" ]; }; then
-            python member_alert_service.py --send
-          else
-            python member_alert_service.py
+          args=()
+          if [ "$EVENT_NAME" = "workflow_run" ]; then args+=(--after-link); fi
+          if [ "$SWITCH" = "send" ] && { [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$INPUT_DRY_RUN" = "false" ]; }; then
+            args+=(--send)
           fi
+          python member_alert_service.py "${args[@]}"
 
   failure-issue:
     needs: notify

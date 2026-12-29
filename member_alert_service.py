@@ -20,7 +20,7 @@
 않는다(끊긴 요청을 다시 보내면 두 통이 된다). '보내는 중'에 멈춘 줄은 다음 날 실행이 Brevo 기록으로 가른다.
   기록이 있으면 보낸 것으로, 없으면 못 보낸 것으로 적고 그날 다시 보낸다. 기록을 못 읽으면 그대로 두고 날마다 다시 묻는다(두 번 보내지 않는 쪽).
 보관: 1년 지난 기록은 지운다(기한이 남은 줄은 둔다). 지운 뒤 같은 일이 다시 나가지 않게 STALE_DAYS 넘게 지난 기한은 알리지 않는다.
-한도: Brevo 무료 하루 300통을 뉴스레터·구독 확인 메일과 함께 쓴다. 한 번에 MAX_SENDS 통까지, 급한 순서로 보낸다.
+한도: Brevo 무료 하루 300통을 뉴스레터·구독 확인 메일과 함께 쓴다. 하루에 MAX_SENDS 통까지(두 번 돌아도 합쳐서), 급한 순서로 보낸다.
   넘친 회원은 기록을 남기지 않아 다음 날 다시 계산돼 나간다. Brevo 가 한도로 거절하면 그 자리에서 멈춘다.
 
 공개 실행 기록에는 이메일·회원 번호·회사·건수를 적지 않는다. 리포트는 됐는지와 오류 종류뿐이다. 건수는 표에만 있다.
@@ -95,8 +95,9 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
         sid, match = s["id"], s.get("match") or {}
         live = [q for q in [*(match.get("seqs") or []), *(match.get("check_seqs") or [])] if q in active]
         # 회수·처분은 만료·취하 제품에도 남고, 회사·적합판정·제형 전체에 내린 처분은 이어진 제품이 없다(match 가 빔).
+        # 실사(inspection)는 제조소에 대한 것이라 늘 이어진 제품이 없다. 지난 실사는 표 쪽(225 의 seen)이 거른다.
         # 목록 함수가 이미 이 회원의 회사 것만 주므로 모두 알린다. 원료 규제(families)는 품목을 화면에서 가리므로 새 시그널로만 알린다.
-        shown = live or s.get("kind_code") in ("recall", "action") or match.get("families")
+        shown = live or s.get("kind_code") in ("recall", "action", "inspection") or match.get("families")
         if shown and sid not in seen and sid not in confirmed:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
         if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
@@ -278,6 +279,11 @@ def settle(store: Store, mailer: Mailer, today: str, note: Callable[[str], None]
             note(str(exc))
 
 
+def mail_hours(now: "datetime | None" = None) -> bool:
+    """메일을 보내도 되는 시각인가(07~21시 KST). 월요일은 수집이 새벽에 여러 번 끝난다."""
+    return 7 <= (now or datetime.now(timezone.utc)).astimezone(KST).hour < 21
+
+
 def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str = SITE_BASE_URL_DEFAULT,
         now: "datetime | None" = None, cap: int = MAX_SENDS) -> dict[str, Any]:
     today = (now or datetime.now(timezone.utc)).astimezone(KST).date().isoformat()
@@ -302,11 +308,11 @@ def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str
             report["finished"] = True
             return report
         emails = store.emails({q[1] for q in queue}) if queue else {}
+        used = sum(r["day"] == today for r in store.open_mails(today)) if queue else 0   # 상한은 하루치다. 오늘 앞선 실행이 보낸 것부터 센다
     except Failed as exc:
         note(str(exc))
         return report
 
-    used = 0
     for _u, uid, m, left in queue:
         email = emails.get(uid)
         if not email:
@@ -353,8 +359,12 @@ def main(argv: "list[str] | None" = None) -> int:
             pass
     ap = argparse.ArgumentParser(description="회원 시그널 알림 메일(기본: 읽기만)")
     ap.add_argument("--send", action="store_true", help="실제로 보낸다")
+    ap.add_argument("--after-link", action="store_true", help="회수·처분 연결 뒤 실행: 07~21시(KST) 밖이면 예비 실행에 맡긴다")
     ap.add_argument("--output")
     args = ap.parse_args(argv)
+    if args.after_link and not mail_hours():
+        print("member_alert_service: 보내는 시각이 아님(예비 실행에 맡김)")
+        return 0
     env = lambda k, d="": os.environ.get(k, d).strip()  # noqa: E731
     url, key = env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY")
     brevo, sender = env("NEWSLETTER_API_KEY"), env("GRM_NEWSLETTER_SENDER_EMAIL")

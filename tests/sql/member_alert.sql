@@ -197,11 +197,15 @@ delete from auth.users where id = :'c';
 select public.t_is((select count(*) from public.member_alert_mail where user_id = :'c')
   + (select count(*) from public.member_alert_pref where user_id = :'c'), 0::bigint, 'account deletion');
 
--- 8. 회수·처분 줄(시그널 표에 없음): 들어온 때와 공개일로 새것을 가린다. 목록 함수를 같은 모양의 가짜로 바꿔 본다(뒤에 이 함수를 쓰는 시험 없음).
+-- 8. 회수·처분·실사 줄(시그널 표에 없음): 들어온 때와 공개일로 새것을 가린다. 목록 함수를 같은 모양의 가짜로 바꿔 본다(뒤에 이 함수를 쓰는 시험 없음).
 create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null) returns jsonb language sql stable as $$
-  select jsonb_build_object('items', jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', x.id, 'kind_code', 'action', 'title', '제목 ' || x.id,
-    'match', '{}'::jsonb, 'published', (current_date - x.pub)::text, 'added_at', now() + x.added))))
-    from (values ('fresh', 1, interval '1 minute'), ('before', 1, interval '-1 day'), ('backfill', 200, interval '1 minute'), ('unknown', 1, null)) x(id, pub, added) $$;
+  select jsonb_build_object('items', jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', x.id, 'kind_code', x.kind, 'title', '제목 ' || x.id,
+    'match', '{}'::jsonb, 'published', ((now() at time zone 'Asia/Seoul')::date - x.pub)::text, 'added_at', now() + x.added))))
+    from (values ('fresh', 'action', 1, interval '1 minute'), ('before', 'action', 1, interval '-1 day'),
+      ('backfill', 'action', 200, interval '1 minute'), ('unknown', 'action', 1, null),
+      -- 실사: 켠 날 공개된 것만 새것. 켜기 하루 전에 공개된 것·들어온 때가 앞선 것·공개일을 모르는 것은 아니다.
+      ('i-fresh', 'inspection', 0, interval '1 minute'), ('i-old', 'inspection', 1, interval '1 minute'),
+      ('i-before', 'inspection', 0, interval '-1 day'), ('i-nodate', 'inspection', null, interval '1 minute')) x(id, kind, pub, added) $$;
 set role authenticated;
 select set_config('request.jwt.claim.sub', :'b', false);
 select public.member_alert_set(true);
@@ -210,10 +214,48 @@ insert into public.member_alert_mail (user_id, day, status, reason, keys, counts
   values (:'b', '2027-01-02', 'bounced', 'bounce', array['fresh|new'], '{}', '[{"signal":"fresh","kind":"new"}]');
 set role service_role;
 select public.t_is((select string_agg(v, ',' order by v) from public.member_alert_inputs() m, jsonb_array_elements_text(m.seen) v where m.user_id = :'b'),
-  'backfill,before,unknown', 'only a fresh action is new');
+  'backfill,before,i-before,i-nodate,i-old,unknown', 'only a fresh action and an inspection published since opting in are new');
 reset role;
 set role authenticated;
 select public.t_is(public.member_alert_status() #>> '{lost,0,items,0,title}', '제목 fresh', 'title of a recall or action');
+
+-- 켠 지 오래된 회원이 회사를 더하거나 바꿀 때: 기준은 켠 때와 회사를 마지막으로 등록한 때 가운데 늦은 쪽이다.
+reset role;
+update public.member_alert_pref set enabled_at = now() - interval '30 days' where user_id = :'b';
+update public.member_item set created_at = now() - interval '30 days' where user_id = :'b' and kind = 'company';
+create function public.t_seen(p_user uuid) returns text language sql security definer as $$
+  select string_agg(v, ',' order by v) from public.member_alert_inputs() m, jsonb_array_elements_text(m.seen) v where m.user_id = p_user $$;
+select public.t_is(public.t_seen(:'b'), 'backfill,i-nodate,unknown', 'on for 30 days: what came since then is new');
+set role authenticated;
+select public.member_item_add('[{"kind":"company","key":"가상제약|11","label":"이름만 고침"}]');
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,i-nodate,unknown', 'renaming a company does not move the start');
+set role authenticated;
+select public.member_item_add('[{"kind":"company","key":"둘째제약|12","label":"둘째제약"}]');
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,before,i-before,i-nodate,i-old,unknown', 'adding a company: only what comes after that is new');
+set role authenticated;
+select public.member_item_remove('company', array['둘째제약|12']);
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,i-nodate,unknown', 'the added company is gone');
+set role authenticated;
+select public.member_item_remove('company', array['가상제약|11']);
+select public.member_item_add('[{"kind":"company","key":"셋째제약|13","label":"셋째제약"}]');
+reset role;
+select public.t_is(public.t_seen(:'b'), 'backfill,before,i-before,i-nodate,i-old,unknown', 'changing the company: only what comes after that is new');
+reset role;
+
+-- 연결 뒤 실행과 예비 실행이 같은 날 모두 돌 때: 둘째는 줄을 잡지 못한다(발송 코드의 claim 과 같은 두 문장). 확실히 못 보낸 줄만 다시 잡는다.
+create temp table claim_log (n integer);
+grant all on claim_log to service_role;
+set role service_role;
+with w as (insert into public.member_alert_mail (user_id, day, status, keys, counts, items)
+  values (:'b', '2027-01-05', 'sending', array['x|new'], '{}', '[]') on conflict do nothing returning 1) insert into claim_log select count(*) from w;
+with w as (insert into public.member_alert_mail (user_id, day, status, keys, counts, items)
+  values (:'b', '2027-01-05', 'sending', array['y|new'], '{}', '[]') on conflict do nothing returning 1) insert into claim_log select count(*) from w;
+with w as (update public.member_alert_mail set status = 'sending' where user_id = :'b' and day = '2027-01-05' and status = 'failed' returning 1) insert into claim_log select count(*) from w;
+select public.t_is((select array_agg(n order by ctid) from claim_log), array[1, 0, 0], 'second run of the day cannot claim');
+select public.t_is((select keys from public.member_alert_mail where user_id = :'b' and day = '2027-01-05'), array['x|new'], 'first claim is kept');
 reset role;
 
 -- 9. 되돌리기 뒤에도 221 의 지우기가 돈다

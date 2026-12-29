@@ -4784,7 +4784,7 @@
   "finding_text_old_md5": "9fe4143867ed65efbd8c36406fd026d7",
   "expected_ko_md5": "0b5cc3c6180d494dcdb3ad8a450fc4ed",
   "finding_text": "According to SOP #030-SOP-J-36 (effective 12/30/08), entitled \"Training of Quality Control Analysts\" al sts and technicians in the Quality Control Laboratory must successfulfy complete er evaluation of knowledge.",
-  "finding_text_ko": "SOP #030-SOP-J-36(2008년 12월 30일 발효) “Training of Quality Control Analysts”에 따르면 품질관리 시험실의 모든 분석가와 기술자는 지식 평가를 성공적으로 완료해야 한다.",
+  "finding_text_ko": "SOP #030-SOP-J-36(2008년 12월 30일 발효) “Training of Quality Control Analysts”에 따르면 품질관리 시험실의 분석가와 기술자는 지식 평가를 성공적으로 완료해야 한다.",
   "translation_method": "llm_assisted"
  },
  {

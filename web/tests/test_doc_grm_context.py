@@ -112,6 +112,7 @@ class ViewTest(unittest.TestCase):
         self.b = _d("B", "beta", [_f("b1", ko="비슷한 본문", orig="Similar body")])
         self.b2 = _d("B2", "beta", [_f("b2")])
         self.c = _d("C", "gamma", [_f("c1", orig="한글 원문")])      # 영어판에서 빠진다
+        self.a["finding_order"] = {"a2": [4, 4]}                   # 원문 번호를 아는 지적은 하나
         self.a2 = _d("A2", "alpha", [_f("a3")])
         self.by_id = {d["document_id"]: d for d in (self.a, self.b, self.b2, self.c, self.a2)}
         self.entries = [["a2", "B", "b1", 0.7], ["a1", "B2", "b2", 0.6], ["a1", "C", "c1", 0.5],
@@ -119,7 +120,7 @@ class ViewTest(unittest.TestCase):
 
     def test_doc_view_filters(self):
         rows = render.doc_similar_view(self.a, self.entries, self.by_id, "ko", None)
-        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 2), ("C", 1)])
+        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 4), ("C", None)])
         self.assertEqual(rows[0]["excerpt"], "비슷한 본문")
         en = render.doc_similar_view(self.a, self.entries, self.by_id, "en", None)
         self.assertEqual([r["slug"] for r in en], ["B"])
@@ -379,9 +380,13 @@ class RenderedPagesTest(unittest.TestCase):
             self.skipTest("findings_detail_en.json 미존재")
         partial = render.load_partial_detail_ids()
         seen = 0
+        orders = render.finding_order.load()
         for d in self.data["documents"]:
             if d.get("source") != "FDA 483" or not render.doc_is_english(d):
                 continue
+            # [원문 번호 2026-12-29] 화면은 원문 차례다 — 상세도 같은 순서로 짝지어야 한다.
+            d = {**d, "finding_order": orders.get(d["document_id"])}
+            d["findings"] = render.finding_order.in_order(d, d["findings"])
             en = self.out / "en" / "findings" / "doc" / d["slug"] / "index.html"
             ko = self.out / "findings" / "doc" / d["slug"] / "index.html"
             if not en.is_file():

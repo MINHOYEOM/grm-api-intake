@@ -162,6 +162,7 @@ from grm_i18n import (  # noqa: E402
     hide_reply_address, noop as N_,
 )
 from wl_anatomy import split_wl_finding  # noqa: E402
+import finding_order  # noqa: E402  [원문 번호 2026-12-29] 지적 차례와 번호
 import wl_reply_eval  # noqa: E402  [회신 평가 2026-12-27] 경고서한의 회신 평가 글을 문서 끝에 모은다
 from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
 from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexNow]
@@ -7033,7 +7034,7 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
             "firm_name": target.get("firm_name") or "",
             "agency": target.get("agency") or "",
             "date": doc_display_date(target),
-            "excerpt": _excerpt(body), "no": numbers.get(src_fid),   # 회신 평가에는 번호가 없다
+            "excerpt": _excerpt(body), "no": numbers.get(src_fid),   # 원문 번호를 아는 지적만
         })
         if len(out) >= limit:
             break
@@ -10572,6 +10573,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 선다). 스키마가 어긋나면 로더가 실패한다 — 빈 페이지 수십 장을 내보내지 않는다.
     facets_en = restrict_facets_to_tree(load_findings_facets(FINDINGS_FACETS_EN_FILE), facets)
     docs_data = load_findings_docs()
+    finding_order.attach(docs_data)
     ncr_labels = attach_ncr_notes(docs_data)
     # [회신 평가 2026-12-27 · 대표 승인] FDA 가 회신을 평가한 글을 문서 끝에 모은다. 어긋난 글은 평소처럼 지적으로 보인다.
     for _p in wl_reply_eval.attach(docs_data):
@@ -12060,7 +12062,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     _a = doc_finding_anatomy(doc, f, _lg, _link)
                     _views.append(_a if _a is not None else {"body": _link(finding_body(f, _lg))})
                 _anat = _views if any("lead" in v for v in _views) else None
-                _reply_eval = wl_reply_eval.view(doc, _lg, lambda t: _link(hide_reply_address(t)))
+                _reply_eval = wl_reply_eval.view(doc, _lg, lambda t: _link(hide_reply_address(t)), _tr)
                 # [UI 2단 2026-11-12] 관련 용어 칸 — 본문에 실제로 링크된 용어만(선정 순서).
                 _doc_terms = [{"id": tid, "label": surface} for surface, tid in _sel
                               if tid in _used]
@@ -12133,6 +12135,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # 지적이 하나도 없으면 None → 템플릿은 종전 문단만 낸다(바이트 불변).
                     finding_anatomies=_anat,
                     reply_eval=_reply_eval,
+                    finding_nos=finding_order.numbers(doc),
                     # [B1] 이 업체의 정적 페이지가 있으면 그리로(색인 가능·팔로우),
                     # 없으면 종전대로 조회 화면으로(nofollow) — 템플릿이 가른다.
                     # [다국어] 그 언어 트리에 있는 것만 잇는다(_firm_slug_for).
@@ -12145,7 +12148,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # [영문 483 정적 상세 2026-12-14 · 대표 결정] 영문은 상세를 HTML 에 직접 싣는다
                     # (검색엔진이 본다). 정적으로 실린 지적은 런타임이 다시 붙이지 않는다(.fd-detail 검사).
                     # 국문은 종전대로 런타임(detail_text_ko). 구글 개방 판정은 이 값을 보지 않는다(K1 4주 뒤 별도 결정).
-                    static_details=(doc_static_details(doc, finding_details_en, partial_detail_ids)
+                    static_details=(doc_static_details(_doc, finding_details_en, partial_detail_ids)
                                     if _lg != DEFAULT_LANG and doc.get("source") == "FDA 483"
                                     else None),
                     detail_partial_ids=sorted(

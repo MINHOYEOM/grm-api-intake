@@ -222,7 +222,9 @@
         {%- for f in doc.findings %}
         <article class="fd-item" id="{{ f.finding_id }}">
           <div class="fd-item-h">
-            <span class="fd-no">{{ loop.index }}</span>
+            {%- if f.finding_id in finding_nos %}
+            <span class="fd-no">{{ finding_nos[f.finding_id] }}</span>
+            {%- endif %}
             {%- if f.category_label_ko %}<span class="fd-cat">{{ f.category_label_ko }}</span>{% endif %}
           </div>
           {#- 용어 링크가 끼워진 본문(Markup). 텍스트는 무변형이고 <a> 만 삽입된다 —

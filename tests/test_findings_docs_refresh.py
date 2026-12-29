@@ -484,7 +484,7 @@ class CollectDocumentsTest(unittest.TestCase):
         fdr.post_search = lambda *a, **k: {"pages": 1, "documents": live}
         args = ["--supabase-url", "https://x.supabase.co", "--supabase-anon-key", "k",
                 "--out", str(out), "--skip-similar", "--skip-clauses", "--skip-gmp-cert",
-                "--skip-detail-en", "--skip-ncr"]
+                "--skip-detail-en", "--skip-order", "--skip-ncr"]
         with mock.patch.object(fdr, "enrich_mfds_attendees", return_value=0), \
                 mock.patch("sys.stdout", io.StringIO()):
             for run in (1, 2):
@@ -827,6 +827,7 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
         self.enterContext(mock.patch.object(fdr, "fetch_gmp_new_firms", return_value=[]))
         self.enterContext(mock.patch.object(fdr, "fetch_details_en", return_value={"f1": "Detail."}))
         self.enterContext(mock.patch.object(fdr, "fetch_ncr_documents", return_value=[]))
+        self.enterContext(mock.patch.object(fdr, "fetch_raw_ids", return_value={"x": "r"}))
 
     def _run(self, stream, extra=()):
         real = sys.stdout
@@ -839,6 +840,7 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
                              "--gmp-cert-out", str(self.out.with_name("gmp_certs.json")),
                              "--detail-en-out", str(self.out.with_name("detail_en.json")),
                              "--ncr-out", str(self.out.with_name("ncr.json")),
+                             "--order-out", str(self.out.with_name("order.json")),
                              *extra])
         finally:
             sys.stdout = real

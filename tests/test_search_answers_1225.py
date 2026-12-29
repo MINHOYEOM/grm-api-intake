@@ -193,7 +193,7 @@ class TypoGuard(unittest.TestCase):
 
     def test_sentences_stay_and_typos_are_fixed(self):
         for args in (("findings.js", "  function _forms(name)", "  function fetchSearch(page)", "fixTypos"),
-                     ("search.js", "  function dist(a, b, max)", "  function jamo(s)", "fixLatin")):
+                     ("word-match.js", "  function dist(a, b, max)", "  function jamo(s)", "fixLatin")):
             with self.subTest(args[0]):
                 got = self.fix(*args, SENTENCES + list(TYPOS))
                 self.assertEqual(got[:9], [""] * 9)
@@ -202,7 +202,7 @@ class TypoGuard(unittest.TestCase):
     def test_two_screens_share_the_same_rule(self):
         """두 파일의 '아는 낱말' 규칙은 이름만 다르고 글자가 같다."""
         out = []
-        for name, fn, end in (("findings.js", "_knownWord", "  function fixTypos"), ("search.js", "knownWord", "  function fixLatin")):
+        for name, fn, end in (("findings.js", "_knownWord", "  function fixTypos"), ("word-match.js", "knownWord", "  function fixLatin")):
             src = (ROOT / "web/assets" / name).read_text(encoding="utf-8")
             i = src.index("  var COMMON = ")
             out.append(src[i:src.index(end, i)].replace(fn, "KNOWN"))

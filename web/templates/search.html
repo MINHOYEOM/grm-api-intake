@@ -157,4 +157,5 @@
   <div id="grm-search-cfg" data-url="{{ supabase_url }}" data-key="{{ supabase_anon_key }}" data-root="{{ rel_root }}" data-asset-root="{{ asset_root }}" data-lookup="{{ asset_root }}assets/{{ lookup_file }}" hidden></div>
 {% include "partials/ogl_canada_credit.html" %}</main>
 {% endblock %}
-{% block scripts %}<script src="{{ asset_root }}assets/search.js?v={{ searchjs_ver }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ asset_root }}assets/word-match.js?v={{ wordmatchjs_ver }}" defer></script>
+<script src="{{ asset_root }}assets/search.js?v={{ searchjs_ver }}" defer></script>{% endblock %}

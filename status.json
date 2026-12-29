@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:52:24Z",
+ "generated_at": "2026-12-29T02:53:28Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -401,11 +401,11 @@
   "grm-newsletter-send.yml": [
    {
     "databaseId": 52436441030,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-29T02:52:23Z",
-    "updatedAt": "2026-12-29T02:52:23Z",
+    "updatedAt": "2026-12-29T02:53:12Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52436441030"

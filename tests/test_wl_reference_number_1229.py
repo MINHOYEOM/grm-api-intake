@@ -48,6 +48,26 @@ class NextListTitleTest(unittest.TestCase):
         self.assertTrue(any("Example Holding Corporation" in t for t in self.split("Example Holding Corporation ", ITEM3)))
 
 
+class MidListTitleTest(unittest.TestCase):
+    ITEM2 = "2. Your firm failed to control its computer systems (21 CFR 211.68(b)). A summary should be included. "
+
+    def test_title_between_consecutive_numbers_is_dropped(self):
+        for title in ("Finished Drug Product CGMP Violations ", "API Deviations ", "Medical Device Quality System Violations "):
+            with self.subTest(title):
+                out = texts(ITEM1 + self.ITEM2 + title + ITEM3)
+                self.assertEqual([ITEM1[3:].strip(), self.ITEM2[3:].strip(), ITEM3[3:].strip()], out[-3:])
+
+    def test_a_sentence_ending_with_the_same_word_is_kept(self):
+        for tail in ("Your firm did not correct the CGMP Violations. ", "You repeated the API Deviations ", "See Part III. "):
+            with self.subTest(tail):
+                self.assertTrue(any(t.endswith(tail.strip()) for t in texts(ITEM1 + self.ITEM2 + tail + ITEM3)))
+
+    def test_section_number_left_after_the_closing_is_cut(self):
+        out = texts(ITEM1 + self.ITEM2 + "III. ")
+        self.assertEqual(self.ITEM2[3:].strip(), out[-1])
+        self.assertTrue(texts(ITEM1 + self.ITEM2 + "The study was in Phase III. ")[-1].endswith("Phase III."))
+
+
 class ReextractCauseTest(unittest.TestCase):
     def test_changed_letters_are_selected_by_cause(self):
         raw = "2. Your firm failed to investigate (21 CFR 211.192). Results were in OOS No. 14. The scope was not adequate. "

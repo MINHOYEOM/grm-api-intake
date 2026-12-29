@@ -50,6 +50,7 @@ from typing import Any
 from grm_findings import evidence_url_quality_error
 from inspection_card import MFDS_SEV
 from law_links import public_law_links
+import mfds_person_names
 # 업체명 칸이 사람 이름(개인 농장·개인 사업자)이면 '개인 사업자' — 표기·판정 단일 출처(11-21 대표 결정·#1876 과 같은 표).
 from grm_findings import redact_person_firm
 
@@ -1996,6 +1997,9 @@ def build_card_scaffold(row: dict[str, Any], raw: dict[str, Any] | None,
     assemble_brief_skeleton() 참조.
     """
     kind = resolve_kind(row)
+    if kind == "admin-action":
+        # 인용·작성기 입력·심층 분석 전문이 모두 이 raw 에서 나온다 — 개인 이름을 여기 한 곳에서 가린다.
+        raw = mfds_person_names.mask_admin_raw(raw)
     evidence = determine_evidence(kind, row, raw)
     language = _language(row, kind)
     section = resolve_section(kind, row)

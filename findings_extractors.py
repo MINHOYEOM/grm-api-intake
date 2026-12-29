@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 import grm_findings as gf
+import mfds_person_names
 import ncr_deficiencies
 from wl_body_text import main_body
 from wl_manual_spans import WL_LEADS, WL_SPANS, WL_SPANS_ONLY
@@ -1203,6 +1204,7 @@ def _from_mfds_admin_action(
     # 의 IntakeItem.type_or_class="admin-action" 이 row_json 에 "type_or_class" 로 실리지만,
     # raw 필드 자체(ADM_DISPS_SEQ + EXPOSE_CONT/admin_body_full)가 이 소스의 더 안정적인
     # 지문이다 -- collect_mfds_admin_action.py _document_id/_body 와 동일 필드).
+    raw = mfds_person_names.mask_admin_raw(raw)      # 글을 내기 직전 — 원자료는 그대로
     adm_seq = _compact(raw.get("ADM_DISPS_SEQ"))
     expose_cont = _compact(raw.get("EXPOSE_CONT"))
     admin_body_full_raw = str(raw.get("admin_body_full") or "")

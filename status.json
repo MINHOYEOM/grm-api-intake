@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-29T01:19:21Z",
+ "generated_at": "2026-12-29T02:01:32Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 52429139264,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-29T01:56:55Z",
+    "updatedAt": "2026-12-29T01:57:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52429139264"
+   },
    {
     "databaseId": 52420565966,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51860940945"
-   },
-   {
-    "databaseId": 51807743717,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-25T15:33:03Z",
-    "updatedAt": "2026-12-25T15:42:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51807743717"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52421876919,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T01:03:01Z",
-    "updatedAt": "2026-12-29T01:09:56Z",
-    "headBranch": "claude/member-signal-inspections-1229",
-    "displayTitle": "227: 등록 회사 이름의 제조소가 받은 식약처 GMP 실사를 회원 목록에",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52421876919"
+    "databaseId": 52429174119,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-29T01:57:10Z",
+    "updatedAt": "2026-12-29T02:00:37Z",
+    "headBranch": "main",
+    "displayTitle": "회원 마이페이지: 허가 없는 업체 찾기와 아직 표시하지 않은 회수·처분 수 (스위치 꺼짐) (#2881)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52429174119"
    },
    {
-    "databaseId": 52421817053,
+    "databaseId": 52429045289,
     "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T01:02:37Z",
-    "updatedAt": "2026-12-29T01:09:08Z",
-    "headBranch": "claude/member-company-firms-1229",
-    "displayTitle": "회원 마이페이지: 허가 없는 업체 찾기와 아직 표시하지 않은 회수·처분 수 (스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52421817053"
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-29T01:56:06Z",
+    "updatedAt": "2026-12-29T01:57:26Z",
+    "headBranch": "main",
+    "displayTitle": "227: 등록 회사 이름의 제조소가 받은 식약처 GMP 실사를 회원 목록에 (#2884)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52429045289"
    },
    {
-    "databaseId": 52420204082,
+    "databaseId": 52427961907,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-29T00:50:50Z",
-    "updatedAt": "2026-12-29T00:56:28Z",
-    "headBranch": "claude/member-company-firms-1229",
-    "displayTitle": "회원 마이페이지: 허가 없는 업체 찾기와 아직 표시하지 않은 회수·처분 수 (스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52420204082"
+    "createdAt": "2026-12-29T01:47:57Z",
+    "updatedAt": "2026-12-29T01:54:46Z",
+    "headBranch": "fix/finding-source-order-1229",
+    "displayTitle": "문서 화면: 지적을 원문 차례로 놓고 원문 번호만 붙인다 (대표 확인 뒤 합침)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52427961907"
    },
    {
-    "databaseId": 52420192522,
+    "databaseId": 52427953526,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-29T00:50:45Z",
-    "updatedAt": "2026-12-29T00:56:15Z",
-    "headBranch": "claude/member-alert-after-link-1229",
-    "displayTitle": "회원 알림 메일: 회수·처분 연결 뒤에 돌고, 식약처 실사 공개도 알림(스위치 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52420192522"
+    "createdAt": "2026-12-29T01:47:53Z",
+    "updatedAt": "2026-12-29T01:53:55Z",
+    "headBranch": "claude/search-pick-top-1229",
+    "displayTitle": "통합 검색: 비슷한 이름의 업체 안내도 검색창 바로 아래로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52427953526"
    },
    {
-    "databaseId": 52417057970,
+    "databaseId": 52425590787,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-29T00:28:05Z",
-    "updatedAt": "2026-12-29T00:33:54Z",
-    "headBranch": "claude/member-signal-inspections-1229",
-    "displayTitle": "227: 등록 회사 이름의 제조소가 받은 식약처 GMP 실사를 회원 목록에",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52417057970"
+    "createdAt": "2026-12-29T01:30:11Z",
+    "updatedAt": "2026-12-29T01:35:22Z",
+    "headBranch": "claude/member-alert-per-firm-1229",
+    "displayTitle": "회원 알림 메일: 새 시그널 기준을 회사별 등록 시각으로(스위치 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52425590787"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52429213656,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-29T01:57:28Z",
+    "updatedAt": "2026-12-29T02:01:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52429213656"
+   },
+   {
     "databaseId": 52416289438,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52403405844"
-   },
-   {
-    "databaseId": 52392931427,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-28T21:50:01Z",
-    "updatedAt": "2026-12-28T21:54:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52392931427"
    }
   ],
   "grm-findings-translate-apply.yml": [

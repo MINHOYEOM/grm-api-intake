@@ -231,6 +231,40 @@ class StaticDetailViewTest(unittest.TestCase):
         js = (ROOT / "web" / "assets" / "doc-detail.js").read_text(encoding="utf-8")
         self.assertIn('if (!art || art.querySelector(".fd-detail")) return;', js)
 
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_only_first_finding_opens_and_long_text_folds(self):
+        """[2026-12-28 대표 결정] 첫 지적의 상세만 펼친다. 첫 지적에 상세가 없으면 다른 것을 대신 펼치지 않는다.
+        10줄을 넘는 상세만 접어 두고 '더 보기'로 편다."""
+        js = (ROOT / "web" / "assets" / "doc-detail.js").read_text(encoding="utf-8")
+        body = js.split("// <first-open>", 1)[1].split("// </first-open>", 1)[0]
+        self.assertIn("        art.appendChild(box);\n        openFirst(art);", js.replace("\r\n", "\n"))
+        prog = """
+var _t=function(s){return s};var getComputedStyle=function(){return {lineHeight:"26px"}};
+function P(h){var c={};return {offsetHeight:h,c:c,classList:{add:function(x){c[x]=1},remove:function(x){delete c[x]}},focus:function(){this.f=1}}}
+function box(h){var p=P(h),b={open:false,p:p,more:null,querySelector:function(q){return q==="p"?p:b.more},insertBefore:function(m){b.more=m},removeChild:function(){b.more=null}};p.parentNode=b;return b}
+function item(b){return {b:b,querySelector:function(){return this.b}}}
+function run(items,late){var document={querySelector:function(){return items[0]},createElement:function(){return {addEventListener:function(t,f){this.go=f}}}};
+""" + body + """
+openFirst(firstItem);if(late){items.forEach(function(it,i){it.b=late[i]});items.slice().reverse().forEach(openFirst)}
+openFirst(firstItem);var r=items.map(function(it){return it.b?[it.b.open,!!it.b.more,!!it.b.p.c["fd-clip"]]:null});
+var b=items[0].b;if(b&&b.more){b.more.go();r.push([b.open,!!b.more,!!b.p.c["fd-clip"],!!b.p.f])}return r}
+console.log(JSON.stringify([
+ run([item(box(100)),item(box(900))]),
+ run([item(box(900)),item(box(900))]),
+ run([item(null),item(box(100))]),
+ run([item(null),item(null)],[box(900),box(100)]),
+ run([item(null),item(null)],[null,box(900)])]));
+"""
+        out = subprocess.run(["node", "-e", prog], capture_output=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr.decode("utf-8", "replace"))
+        shut = [False, False, False]
+        self.assertEqual(json.loads(out.stdout), [
+            [[True, False, False], shut],
+            [[True, True, True], shut, [True, False, False, True]],
+            [None, shut],
+            [[True, True, True], shut, [True, False, False, True]],
+            [None, shut]])
+
     def test_detail_loader_degrades_and_round_trips(self):
         import findings_docs_refresh as fdr
         temp_dir = tempfile.TemporaryDirectory(prefix="grm_den_")

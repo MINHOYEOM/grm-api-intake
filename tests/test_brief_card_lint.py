@@ -199,6 +199,25 @@ class PublishedIssuesTest(unittest.TestCase):
         self.assertEqual([str(f) for f in rep.findings if f.code.startswith("STYLE")], [])
 
 
+class RefMismatchTest(unittest.TestCase):
+    """점검 질문 번호 ↔ 화면 지적 목록(28호 189945: 헹굼액 질문이 벽 손상 C2 를 가리켰다)."""
+
+    def setUp(self) -> None:
+        cards = json.loads((BRIEFS / "brief_web_2026_12_28.json").read_text(encoding="utf-8"))["cards"]
+        self.card = copy.deepcopy(next(c for c in cards if c["id"] == "189945"))
+
+    def test_published_card_matches(self) -> None:
+        self.assertEqual(bcl.ref_mismatches(self.card), [])
+
+    def test_wrong_and_missing_numbers_are_reported(self) -> None:
+        self.card["checks"] = [c.replace("(C21)", "(C2)").replace("(C24)", "(C99)") for c in self.card["checks"]]
+        got = bcl.ref_mismatches(self.card)
+        self.assertEqual(len(got), 2, got)
+        self.assertIn("(C21) 인지 확인", got[0])
+        self.assertIn("(C99) 은 지적 목록에 없는 번호", got[1])
+        self.assertIn("REF-MISMATCH", _codes(self.card))
+
+
 class AssemblerWiringTest(unittest.TestCase):
     def test_warns_but_does_not_block(self):
         import assemble_publish_brief as apb

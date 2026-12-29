@@ -24,7 +24,7 @@ HARNESS = H.replace(
     " return resp(200, { totals: { findings: hit ? 3 : 0, documents: hit ? 1 : 0 }, documents: hit ? [{ document_id: 'd1', source: 'FDA 483', firm_name: 'X', published_date: '2026-01-01', findings: [{ finding_text: 'text' }] }] : [], docs_per_page: 24 }); }",
 ).replace("const calls = [];", "const calls = [], sent = [];").replace("end: snap(), calls", "end: snap(), sent, calls")
 # 정해진 시간 대신 결과가 0.3초 동안 그대로일 때 끝낸다(느린 PC·CI 에서 흔들리지 않게).
-HARNESS = HARNESS[:HARNESS.index("setTimeout(() => { const early")] + r"""
+HARNESS = HARNESS[:HARNESS.index("let seen = false;")] + r"""
 let prev = '', same = 0, tick = setInterval(() => { const end = snap(), now = JSON.stringify([end, sent.length]);
   same = now === prev && !/검색 중/.test(end.note) ? same + 1 : 0; prev = now;
   if (same >= 6) { clearInterval(tick); process.stdout.write(JSON.stringify({ end, sent, calls })); } }, 50);
@@ -100,8 +100,8 @@ class SearchAnswers(unittest.TestCase):
         for q, fixed in (("Pfzier", "pfizer"), ("셀트리옹", "셀트리온"), ("데이타 무결성", "데이터 무결성")):
             with self.subTest(q):
                 o = self.go(q, [fixed])
-                self.assertIn(fixed, o["end"]["note"])
-                self.assertIn(q, o["end"]["note"])
+                self.assertIn(fixed, o["end"]["fix"])
+                self.assertIn(q, o["end"]["fix"])
                 self.assertTrue(o["end"]["best"])
 
     def test_no_match_stops_after_one_retry(self):

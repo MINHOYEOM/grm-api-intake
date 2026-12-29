@@ -70,6 +70,9 @@ import requests
 import ncr_deficiencies
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
 
+sys.path.append(str(Path(__file__).resolve().parent / "web"))
+import finding_order  # noqa: E402
+
 SCHEMA_VERSION = "grm-findings-docs/v1"
 RPC_NAME = "findings_search"
 DEFAULT_OUT = Path(__file__).resolve().parent / "web" / "data" / "findings_docs.json"
@@ -941,6 +944,39 @@ def fetch_details_en(base_url: str, anon_key: str, finding_ids: list[str], *,
     return out
 
 
+# ── [원문 번호 2026-12-29] 지적의 원문 차례·번호(web/finding_order.py 머리 주석) ──
+DEFAULT_ORDER_OUT = finding_order.ORDER_FILE
+RAW_ID_PAGE = 1000
+
+
+def fetch_raw_ids(base_url: str, anon_key: str, *, get=None, pacing: float = PAGE_PACING_SEC) -> dict[str, str]:
+    """공개 지적 id → raw_signal_id. id 순서로 이어 읽는다(기본 키만 탄다). 실패는 예외로 올린다."""
+    out: dict[str, str] = {}
+    last = ""
+    while True:
+        if get is None:
+            params = {"select": "finding_id,raw_signal_id", "order": "finding_id.asc", "limit": str(RAW_ID_PAGE)}
+            if last:
+                params["finding_id"] = "gt." + last
+            response = requests.get(f"{base_url}/rest/v1/findings", params=params, timeout=60,
+                                    headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}"})
+            response.raise_for_status()
+            rows = response.json()
+        else:
+            rows = get(last)
+        if not isinstance(rows, list):
+            raise RuntimeError("invalid findings raw id response")
+        if not rows:
+            return out
+        for row in rows:
+            out[row["finding_id"]] = row["raw_signal_id"]
+        if rows[-1]["finding_id"] <= last:
+            raise RuntimeError("findings raw id paging did not advance")
+        last = rows[-1]["finding_id"]
+        if pacing:
+            time.sleep(pacing)
+
+
 def write_details_en(path: Path, details: dict[str, str], measured_on: str) -> int:
     head = {"schema_version": DETAIL_EN_SCHEMA_VERSION, "measured_on": measured_on}
     # 지적 한 줄 = diff 한 줄(주간 재생성의 실제 변경분만 보이게).
@@ -1111,6 +1147,8 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--skip-gmp-cert", action="store_true")
     ap.add_argument("--detail-en-out", type=Path, default=DEFAULT_DETAIL_EN_OUT)
     ap.add_argument("--skip-detail-en", action="store_true")
+    ap.add_argument("--order-out", type=Path, default=DEFAULT_ORDER_OUT)
+    ap.add_argument("--skip-order", action="store_true")
     ap.add_argument("--ncr-out", type=Path, default=DEFAULT_NCR_OUT)
     ap.add_argument("--skip-ncr", action="store_true")
     args = ap.parse_args(argv)
@@ -1210,6 +1248,19 @@ def main(argv: "list[str] | None" = None) -> int:
             log(f"영문 483 상세: 지적 {n_det:,}건 ({args.detail_en_out})")
         except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
             log(f"영문 483 상세 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
+
+    if not args.dry_run and not args.skip_order:
+        try:
+            known = finding_order.load(args.order_out)
+            todo = any(finding_order.missing(d, known) for d in docs)      # 새 지적이 없으면 읽지 않는다
+            raw_ids = fetch_raw_ids(base_url, args.supabase_anon_key) if todo else {}
+            if todo and not raw_ids:
+                raise RuntimeError("지적 0건")
+            orders = finding_order.build(docs, raw_ids, known)
+            n_ord = finding_order.write(args.order_out, orders, payload["measured_on"])
+            log(f"원문 차례: 지적 {n_ord:,}건 · 문서 {len(orders):,}건 ({args.order_out})")
+        except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
+            log(f"원문 차례 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
 
     if not args.dry_run and not args.skip_ncr:
         try:

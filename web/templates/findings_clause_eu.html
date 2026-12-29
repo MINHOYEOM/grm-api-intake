@@ -82,9 +82,9 @@
     {%- if clause.top %}
     <section class="fx-sec">
       <h2 class="fx-sec-h">{{ _("자주 인용된 조항") }}</h2>
-      <p class="fx-sec-s">{{ _("MHRA 2018·2019 원자료에서 조항별로 센 인용 행 수입니다. 조항 번호를 누르면 원문과 국문 참고 번역이 열립니다.") }}</p>
+      <p class="fx-sec-s">{{ _("MHRA 2018·2019 원자료에서 조항별로 센 인용 건수입니다. 조항 번호를 누르면 원문과 국문 참고 번역이 열립니다.") }}</p>
       <table class="fx-tbl">
-        <thead><tr><th>{{ _("조항") }}</th><th class="l">{{ _("국문 참고 번역 첫 문장") }}</th><th class="n">{{ _("MHRA 집계 행") }}</th></tr></thead>
+        <thead><tr><th>{{ _("조항") }}</th><th class="l">{{ _("국문 참고 번역 첫 문장") }}</th><th class="n">{{ _("MHRA 인용 건수") }}</th></tr></thead>
         <tbody>
         {%- for r in clause.top %}
           <tr>

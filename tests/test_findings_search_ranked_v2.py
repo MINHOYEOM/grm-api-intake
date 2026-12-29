@@ -124,6 +124,58 @@ class NarrowAndFragmentJs(unittest.TestCase):
         self.assertIn("Endotoxin", out["내독소"]["alts"])
         self.assertEqual(out["시정"]["alts"], [])              # 2글자 조각('시정·예방조치')으로는 펼치지 않는다
 
+    def suggest(self, q, counts, **state):
+        """suggestWords 를 돌린다. counts = 말 → 건수, 없는 말은 0건, 'fail' 이면 불러오기 실패."""
+        src = JS.read_text(encoding="utf-8")
+        a, b = src.index("var RANKED_OFF"), src.index("  function fetchSearch(page) {")
+        lk = {"terms": [{"id": "cv", "n": "세척 밸리데이션", "m": "cleaning validation", "c": 500},
+                        {"id": "endo", "n": "엔도톡신·내독소", "m": "endotoxin", "c": 90},
+                        {"id": "mf", "n": "배지충전", "m": "media fill", "c": 280},
+                        {"id": "oot", "n": "경향이탈", "m": "", "c": 96},
+                        {"id": "rec", "n": "기록", "m": "", "c": 4300}],
+              "firms": [{"n": "(주)셀트리온", "f": 18}]}
+        prog = (
+            "const counts=" + json.dumps(counts, ensure_ascii=False) + ",sent=[];"
+            "const fr=(p,q)=>{sent.push(q);return counts[q]==='fail'?Promise.reject(new Error('x')):Promise.resolve({totals:{findings:counts[q]||0}})};"
+            "const f=new Function('fetchRanked','state','assetRoot','root','_isEn'," + json.dumps(src[a:b] + ";return suggestWords;") + ")"
+            "(fr," + json.dumps(state) + ",'','',false);"
+            "f(" + json.dumps(lk, ensure_ascii=False) + "," + json.dumps(q, ensure_ascii=False) + ")"
+            ".then(r=>process.stdout.write(JSON.stringify({r:r.map(x=>[x.q,x.n]),sent})));"
+        )
+        r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, encoding="utf-8", check=True)
+        return json.loads(r.stdout)
+
+    def test_suggest_words(self):
+        n = {"세척 밸리데이션": 581, "엔도톡신": 90, "배지충전": 284, "경향이탈": 96, "셀트리온": 18, "기록": 4300}
+        for q, want in (("세척밸리데이션기준", [["세척 밸리데이션", 581]]), ("엔도톡씬", [["엔도톡신", 90]]),
+                        ("엔도톡씬 우주선", [["엔도톡신", 90]]), ("셀트리온 우주선", [["셀트리온", 18]]), ("기록 우주선", []), ("우주선", [])):
+            self.assertEqual(self.suggest(q, n)["r"], want, q)
+        out = self.suggest("배지충전 경향이탈 셀트리온 엔도톡신", n)["r"]
+        self.assertEqual(len(out), 3)                                            # 최대 3개
+        self.assertEqual(self.suggest("배지충전 경향이탈", {"경향이탈": 96})["r"], [["경향이탈", 96]])  # 0건은 뺀다
+        self.assertEqual(self.suggest("배지충전 우주선", {"배지충전": "fail"})["r"], [])   # 실패하면 빈 목록
+        self.assertEqual(self.suggest("배지충전 우주선", n, text_only=True), {"r": [], "sent": []})
+
+    def test_zero_screen_offers_words(self):
+        """0건 화면을 그린 뒤 권할 말을 더하고, 누르면 그 말로 찾는다. 늦게 온 답은 버린다."""
+        src = JS.read_text(encoding="utf-8")
+        a, b = src.index("  var offerEl = null;"), src.index("  function goToPage(n) {")
+        prog = """
+const el=t=>({t,kids:[],on:{},appendChild(c){c.parentNode=this;this.kids.push(c)},removeChild(c){this.kids=this.kids.filter(x=>x!==c)},addEventListener(k,f){this.on[k]=f}});
+const run=async(words,late)=>{const emptyEl=el('div'),state={q:' 엔도톡씬 '},qInput={value:''},went=[];
+const document={createElement:el,createTextNode:t=>({text:t})};
+const f=new Function('emptyEl','state','qInput','document','loadLookup','suggestWords','_t','goToPage','navToken','similarMode','debounceTimer','currentPage',CODE+';return offerWords;')
+(emptyEl,state,qInput,document,()=>Promise.resolve({}),(lk,q)=>q==='엔도톡씬'?Promise.resolve(words):Promise.reject(),(s,v)=>v?s.replace('{n}',v.n):s,n=>went.push(n),1,false,0,3);
+f(late?0:1);await new Promise(r=>setTimeout(r,5));
+const box=emptyEl.kids[0];if(!box)return null;const btn=box.kids[1];btn.on.click();
+return [box.kids.length,btn.kids[0].textContent,btn.kids[1].text,state.q,qInput.value,went]};
+(async()=>process.stdout.write(JSON.stringify([await run([{q:'엔도톡신',n:90},{q:'배지충전',n:284}]),await run([]),await run([{q:'엔도톡신',n:90}],true)])))();
+""".replace("CODE", json.dumps(src[a:b]))
+        r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, encoding="utf-8", check=True)
+        self.assertEqual(json.loads(r.stdout), [[3, "엔도톡신", " · 지적 90건", "엔도톡신", "엔도톡신", [1]], None, None])
+        self.assertIn("if (!data.totals.findings) offerWords(myToken);", src)
+        self.assertIn('if (!data.totals.findings && deepLinkStatus !== "found") offerWords(initToken);', src)   # 주소로 바로 들어온 첫 화면
+
     def test_fetch_search_uses_narrow_only_after_zero(self):
         src = JS.read_text(encoding="utf-8")
         self.assertIn("(!d.totals.findings) ? (fixTypos(lk, q) || narrowQuery(lk, q)) : \"\"", src)

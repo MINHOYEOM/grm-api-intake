@@ -561,6 +561,7 @@ def followup(base_url: str, service_key: str,
              changed_by: str = "",
              insert_ids: Iterable[str] = (),
              hold_rule_made: bool = False,
+             hold_inserts: Iterable[str] = (),
              ) -> tuple[dict[str, Any], dict[str, Any]]:
     """(옛 행, 새 행) 쌍들 → 지적사항 맞추기 + 분류 일치 점검. 반환: (요약, restore 계획).
 
@@ -570,6 +571,7 @@ def followup(base_url: str, service_key: str,
     hold_rule_made=True(예약 실행)는 이미 공개 글이 있는 서한에서, 옛 본문에서도 똑같이 뽑히는 글을 넣지 않고 rule_made_held 로
     알리기만 한다. [2026-12-26] 추출 규칙을 고칠 때마다 최근 본문이 바뀐 서한에 새 글이 저절로 들어가 번역·공개까지 갔다.
     그런 글은 전체 미리보기(wl_reextract)로 읽고 승인받은 명단으로 넣는다.
+    hold_inserts = 새 글을 넣지 않고 stored_doc_held 로 알리기만 할 문서(raw_signal_id). 매일 수집이 저장된 식약처 실사에 쓴다.
     supersede=True 는 옛 글의 숨김 **후보를 재기만** 한다(supersede_review). 실제로 숨기는 것은 사람이 준
     supersede_ids 뿐이고, 그중 하나라도 후보가 아니거나 빠진 문장·칸이 있으면 하나도 숨기지 않는다(supersede_refused).
     """
@@ -592,10 +594,11 @@ def followup(base_url: str, service_key: str,
         "supersede_due": 0, "superseded": 0, "supersede_skipped": [], "supersede_unavailable": False,
         "supersede_waiting": Counter(), "supersede_uncovered": [], "hand_category_review": 0,
         "supersede_review": [], "supersede_check_failed": False, "supersede_refused": [],
-        "rule_made_held": [], "hand_worded_held": [],
+        "rule_made_held": [], "hand_worded_held": [], "stored_doc_held": [],
     }
     hand = hand_categories()
     only = {str(i) for i in insert_ids}
+    no_insert = {str(i) for i in hold_inserts}
     sup_items: list[dict[str, Any]] = []
     review: list[dict[str, Any]] = summary["supersede_review"]
     plan_items: list[dict[str, Any]] = []
@@ -662,6 +665,11 @@ def followup(base_url: str, service_key: str,
             summary["rule_made_held"].extend({"document_id": rec["document_id"], "finding_id": str(f.get("finding_id") or ""),
                                               "head": _norm_ws(f.get("finding_text") or "")[:_PREVIEW_HEAD_CHARS]} for f in held)
             log("WARN", f"추출 규칙이 바뀌어 생긴 새 글 {len(held)}건은 넣지 않음(승인 필요): {rec['document_id'] or rid}")
+        if rid in no_insert and p["insert"]:
+            summary["stored_doc_held"].append({"document_id": rec["document_id"], "insert": len(p["insert"])})
+            log("WARN", f"이미 저장된 문서에 새 지적 {len(p['insert'])}건은 넣지 않음(미리보기·승인 필요): {rec['document_id'] or rid}")
+            p["insert"] = []
+            p["counts"]["insert"] = 0
         summary["findings"].update({k: v for k, v in p["counts"].items() if v})
         plan_items.extend(p["restore"])
         rec.update({"tier": [before.get("signal_tier"), stored.get("signal_tier")],

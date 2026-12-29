@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """새로 들어온 지적을 지식그래프에 자동 연결한다(일 1회, 멱등).
 
-1) RPC `grm_link_new_findings(p_days)`(108): 최근 지적의 fei·조항 엣지를 DB 안에서 채운다.
+1) RPC 네 개(LINK_STEPS, `*_since`): 최근 지적의 fei·조항 엣지를 DB 안에서 채운다. 108 `grm_link_new_findings` 가
+   한 번에 부르던 것을 하나씩 부른다 — API 제한 8초가 네 단계의 합이 아니라 단계마다 걸리고, 하나가 멈춰도 나머지는 돈다.
    — 백필과 같은 SQL 한 벌(`*_since`)이라 규칙이 어긋나지 않는다.
 2) 용어 엣지: 한국어 본문이 있는 최근 지적을 읽어 `kg_edges.build_term_edges`(카드/문서 용어 링크와 같은
    엔진, 백필과 같은 코드)로 계산하고, 이미 저장된 것을 뺀 **빠진 연결만** `finding_term` 에 넣는다.
@@ -55,15 +56,51 @@ def _call(fn):
         raise RuntimeError(f"요청 실패: {type(exc).__name__}") from None
 
 
+# [12-29] 108 의 grm_link_new_findings(p_days) 는 이 네 함수를 한 호출로 묶어, 그 합이 8초 제한에 걸리면 전부 되돌려졌다.
+#   같은 함수를 같은 순서로 따로 부른다(모두 service_role 전용, 다시 돌려도 결과가 같다). 앞의 값은 결과 칸 이름.
+LINK_STEPS = (
+    ("fei_filled", "grm_backfill_findings_fei_since"),
+    ("wl_fei_filled", "grm_backfill_wl_fei_since"),
+    ("clause_edges", "grm_backfill_finding_clause_since"),
+    ("clause_mfds_rule", "grm_backfill_finding_clause_mfds_rule_since"),
+)
+STEP_SLOW_S = 5.0  # 한 단계가 이보다 오래 걸리면 8초 제한에 닿기 전에 실행 화면에 경고로 알린다
+
+
 def link_db(base: str, key: str, days: int, timeout: float = 120.0) -> dict[str, Any] | None:
-    """fei·조항 단계. 108 미적용이면 None."""
-    resp = _call(lambda: requests.post(f"{base}/rest/v1/rpc/grm_link_new_findings", headers=_headers(key),
-                                       json={"p_days": days}, timeout=timeout))
-    if resp.status_code == 404:
+    """fei·조항 단계를 하나씩 부른다. 하나도 없으면(108 미적용) None.
+
+    한 단계가 실패해도 나머지를 끝까지 부른 뒤, 실패한 단계와 끝난 단계의 결과를 함께 적어 예외로 알린다.
+    없는 함수(404)는 None 으로 남긴다. `seconds` 는 단계마다 걸린 시간.
+    """
+    since = (datetime.now(timezone.utc) - timedelta(days=max(days, 1))).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out: dict[str, Any] = {"since": since}
+    seconds: dict[str, float] = {}
+    errors: list[str] = []
+    missing = 0
+    for field, fn in LINK_STEPS:
+        started = time.monotonic()
+        try:
+            resp = _call(lambda: requests.post(f"{base}/rest/v1/rpc/{fn}", headers=_headers(key),
+                                               json={"p_since": since}, timeout=timeout))
+            if resp.status_code == 404:
+                missing += 1
+                out[field] = None
+                continue
+            if resp.status_code != 200:
+                raise RuntimeError(f"HTTP {resp.status_code}")
+            out[field] = int(resp.json())
+        except RuntimeError as exc:
+            errors.append(f"{fn} {exc}")
+        seconds[field] = round(time.monotonic() - started, 1)
+        if seconds[field] > STEP_SLOW_S:
+            print(f"::warning::{fn} 이 {seconds[field]:g}초 걸렸습니다(제한 8초).")
+    if missing == len(LINK_STEPS):
         return None
-    if resp.status_code != 200:
-        raise RuntimeError(f"grm_link_new_findings HTTP {resp.status_code}")
-    return resp.json()
+    out["seconds"] = seconds
+    if errors:
+        raise RuntimeError(f"{' · '.join(errors)} (끝난 단계: {json.dumps(out, ensure_ascii=False)})")
+    return out
 
 
 def link_text_clauses(base: str, key: str, days: int, timeout: float = 120.0) -> int | None:

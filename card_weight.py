@@ -104,7 +104,9 @@ def finding_refs(value: Any) -> "set[int]":
     for m in _REF_RE.finditer(value if isinstance(value, str) else ""):
         for part in re.split(r"[,·]", m.group(1)):
             nums = [int(x) for x in re.findall(r"\d+", part)]
-            if nums:
+            if nums and re.search(r"\d\s?-\s?\d", part):   # 붙임표는 하위 번호('1-3' = 관찰 1의 3번)
+                out.add(nums[0])
+            elif nums:
                 out.update(range(nums[0], nums[-1] + 1) if nums[-1] >= nums[0] else nums)
     return out
 

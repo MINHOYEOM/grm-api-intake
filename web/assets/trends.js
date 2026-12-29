@@ -1285,7 +1285,7 @@
   function buildFirmDetailSourceRow(bySource) {
     var wrap = document.createElement("div");
     wrap.className = "tr-fd-src";
-    wrap.appendChild(el("h4", "tr-fd-h", _t("소스 구성")));
+    wrap.appendChild(el("h4", "tr-fd-h", _t("자료별 비중")));
     var sorted = bySource.slice().sort(function (a, b) { return (b.cnt || 0) - (a.cnt || 0); });
     if (!sorted.length) {
       wrap.appendChild(el("p", "tr-empty", _t("표시할 데이터가 없습니다.")));
@@ -2132,14 +2132,14 @@
       .sort(function (a, b) { return b.cur - a.cur; });
     var text = "";
     if (parts.length) {
-      text = _t("두 기간의 소스 구성: {list}.", {
+      text = _t("두 기간의 자료별 비중: {list}.", {
         list: parts.map(function (s) { return s.source + " " + s.prevPct + " → " + s.curPct; }).join(" · "),
       });
     }
     // ★뺀 소스는 이름·건수·이유를 그대로 적는다 — 조용히 빼면 위 표가 전량 비교처럼 보인다.
     var out = (droppedSources || []);
     if (out.length) {
-      text += (text ? " " : "") + _t("비교에서 뺀 소스: {list}. 두 기간에 걸쳐 견줄 수 있는 소스만 남겨 위 증감을 계산했습니다.", {
+      text += (text ? " " : "") + _t("비교에서 뺀 자료: {list}. 두 기간에 걸쳐 견줄 수 있는 자료만 남겨 위 증감을 계산했습니다.", {
         list: out.map(function (s) {
           return _t("{source}(직전 {prev}건 → 최근 {cur}건, {reason})", {
             source: s.source, prev: fmtNum(s.prevCnt), cur: fmtNum(s.curCnt),
@@ -2149,7 +2149,7 @@
         }).join(" · "),
       });
     } else if (text) {
-      text += _t(" 소스 구성이 달라지면 위 증감도 함께 움직입니다.");
+      text += _t(" 자료별 비중이 달라지면 위 증감도 함께 움직입니다.");
     }
     moveSourceEl.textContent = text;
   }
@@ -2221,7 +2221,7 @@
       // ★"비중이 줄었다 ≠ 건수가 줄었다" — 이 한 줄이 없으면 표가 오독된다.
       var note = _t("여기서 재는 것은 전체에서 차지하는 비중입니다. 건수가 늘어도 다른 영역이 더 늘면 비중은 줄어듭니다 — 각 줄의 건수를 함께 보세요. 비교 기준: 최근 12개월 지적 {cur}건 vs 직전 12개월 {prev}건{extra}.", {
         cur: fmtNum(mix.curFindings), prev: fmtNum(mix.prevFindings),
-        extra: mix.applied ? _t("(견줄 수 있는 소스만)") : "",
+        extra: mix.applied ? _t("(견줄 수 있는 자료만)") : "",
       });
       if (dropped > 0) {
         note += _t(" 두 기간 합이 {min}건 미만인 {n}개 영역은 비율이 흔들려 뺐습니다.",

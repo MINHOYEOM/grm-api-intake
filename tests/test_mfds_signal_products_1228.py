@@ -1,0 +1,541 @@
+"""식약처 회수·처분 ↔ 허가 제품 연결: 성분 견주기, 처분문에서 제품·범위 꺼내기, 채우기 도구, 223 표.
+
+성분·제품 이름과 처분문은 운영에 저장된 실제 꼴에서 가져왔다(사람 이름은 넣지 않는다).
+"""
+from __future__ import annotations
+
+import re
+import sys
+import types
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import grm_ingredient_match as gim
+import grm_mfds_signal_products as gsp
+import link_mfds_signal_products as tool
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def kind(a: str, b: str, role: str = gim.ROLE_MAIN) -> str:
+    return gim.match(gim.make(a, role=role), gim.make(b, role=role))
+
+
+class IngredientMatchTest(unittest.TestCase):
+    def test_different_drugs_never_match(self) -> None:
+        for a, b in [
+            ("에스오메프라졸마그네슘삼수화물", "오메프라졸"), ("에스오메프라졸마그네슘삼수화물", "오메프라졸마그네슘"),
+            ("레보세티리진염산염", "세티리진염산염"), ("에스암로디핀베실산염", "암로디핀베실산염"),
+            ("에틸렌글리콜", "디에틸렌글리콜"), ("에틸렌글리콜", "폴리에틸렌글리콜"), ("디에틸렌글리콜", "폴리에틸렌글리콜"),
+            ("레보플록사신수화물", "오플록사신"), ("염화나트륨", "염화칼륨"), ("탄산수소나트륨", "탄산칼슘"),
+            ("폴리스티렌설폰산칼슘", "폴리스티렌설폰산나트륨"), ("황산마그네슘", "산화마그네슘"),
+            ("애엽95%에탄올연조엑스(20→1)", "애엽이소프로판올연조엑스(20→1)"), ("프레드니솔론", "메틸프레드니솔론"),
+            ("비스쿰알붐(아종:말리)수용성추출물(1→5)", "비스쿰알붐(아종:아비에티스)수용성추출물(1→5)"),
+        ]:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(kind(a, b), gim.MATCH_NONE)
+                self.assertEqual(kind(b, a), gim.MATCH_NONE)
+
+    def test_salt_and_hydrate_are_linked_but_marked(self) -> None:
+        for a, b in [
+            ("클로피도그렐황산염", "클로피도그렐황산수소염"), ("도세탁셀", "도세탁셀삼수화물"),
+            ("아토르바스타틴칼슘", "아토르바스타틴칼슘수화물"), ("암로디핀베실산염", "암로디핀말레산염"),
+            ("피마사르탄칼륨", "피마사르탄칼륨삼수화물"), ("카페인무수물", "카페인수화물"),
+            ("황산마그네슘", "황산마그네슘칠수화물"), ("시아노코발라민100배산", "시아노코발라민"),
+        ]:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(kind(a, b), gim.MATCH_FORM)
+
+    def test_old_spelling_and_spacing_are_the_same_name(self) -> None:
+        for a, b in [
+            ("타크로리무스 수화물", "타크로리무스수화물"), ("염산노르트립틸린", "노르트립틸린염산염"),
+            ("황산수소클로피도그렐", "클로피도그렐황산수소염"), ("말레인산클로르페니라민", "클로르페니라민말레산염"),
+            ("디엘 염산메칠에페드린", "DL-메틸에페드린염산염"), ("초산토코페롤", "토코페롤아세테이트"),
+            ("스트렙토키나제ㆍ스트렙토도르나제", "스트렙토키나제·스트렙토도르나제"),
+        ]:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(kind(a, b), gim.MATCH_SAME)
+
+    def test_heptahydrate_is_not_respelled(self) -> None:
+        self.assertEqual(gim.name_key("황산아연칠수화물"), "황산아연칠수화물")
+
+    def test_acid_then_alcohol_is_an_ester_not_a_salt(self) -> None:
+        # 뒤집으면 '글리콜'만 남아 다른 산의 글리콜 에스테르와 묶였다
+        for name in ("살리실산글리콜", "스테아르산글리콜", "살리실산에틸렌글리콜"):
+            self.assertEqual(gim.base_key(name), name)
+        self.assertEqual(kind("살리실산글리콜", "스테아르산글리콜"), gim.MATCH_NONE)
+        self.assertEqual(gim.base_key("말레산클로르페니라민"), "클로르페니라민")   # 염은 그대로 뒤집는다
+
+    def test_excipient_salts_stay_apart(self) -> None:
+        self.assertEqual(kind("스테아르산마그네슘", "스테아르산칼슘", gim.ROLE_EXCIPIENT), gim.MATCH_NONE)
+        self.assertEqual(kind("유당", "유당수화물", gim.ROLE_EXCIPIENT), gim.MATCH_FORM)
+
+    def test_parse_coded_list(self) -> None:
+        got = gim.parse("[M223367]유당수화물|[M254581]유당\r\n수화물|[M223367]유당수화물|[M1]" + "가|나")
+        self.assertEqual([(i.code, i.name) for i in got],
+                         [("M223367", "유당수화물"), ("M254581", "유당수화물"), ("M1", "가|나")])
+        self.assertEqual(gim.match(got[0], got[1]), gim.MATCH_SAME)
+        self.assertEqual(gim.group_codes(got), {"유당수화물": ["M223367", "M254581"]})
+        self.assertEqual(gim.parse(None), [])
+
+    def test_product_level(self) -> None:
+        combo = gim.parse("[M1]암로디핀베실산염|[M2]발사르탄")
+        single = gim.parse("[M3]암로디핀말레산염")
+        part = gim.match_products(combo, single)
+        self.assertEqual(part.status, gim.PRODUCT_PART)
+        self.assertTrue(part.differs_in_form)
+        self.assertEqual(gim.match_products(combo, list(reversed(combo))).status, gim.PRODUCT_ALL)
+        self.assertEqual(gim.match_products(combo, []).status, gim.PRODUCT_UNKNOWN)
+        self.assertEqual(gim.match_products(single, gim.parse("[M9]에스암로디핀베실산염")).status, gim.PRODUCT_NONE)
+
+
+def action(disp: str, cont: str = "", firm: str = "(주)가나제약", **extra: str) -> gsp.SignalProducts:
+    return gsp.extract("admin-action", {"ENTP_NAME": firm, "ADM_DISPS_NAME": disp, "EXPOSE_CONT": cont, **extra})
+
+
+class ExtractTest(unittest.TestCase):
+    def names(self, x: gsp.SignalProducts) -> list[str]:
+        return [m.text for m in x.mentions]
+
+    def test_circled_list_with_missing_bracket(self) -> None:
+        x = action("○ 해당 품목 판매업무정지 6개월(2차 처분)(2026. 4. 16. ~ 2026. 10. 15.)\n"
+                   "  * (대상품목) ①스파렌정(애엽95%에탄올연조엑스(20→1))(허가번호: 제5119호, 허가일자: 2015.3.30.)\n"
+                   "   ②펠리시움정(펠라고니움시도이데스11%에탄올추출물(1→8~10)(허가번호: 제5230호, 허가일자: 2018.1.8.)")
+        self.assertEqual(self.names(x), ["스파렌정(애엽95%에탄올연조엑스(20→1))",
+                                         "펠리시움정(펠라고니움시도이데스11%에탄올추출물(1→8~10)"])
+        self.assertEqual([m.permit_date for m in x.mentions], ["2015-03-30", "2018-01-08"])
+        self.assertEqual(x.scopes, ["items"])
+
+    def test_numbered_list_without_colon(self) -> None:
+        x = action("○ 해당품목 판매업무정지 3개월(2026. 12. 10. ~ 2027. 3. 9.)\n\n 1. 더모프레드크림(프레드니카르베이트)\n"
+                   " 2. 비보존라베프라졸정10mg(라베프라졸나트륨)\n10. 비보존이트라코나졸정")
+        self.assertEqual(self.names(x), ["더모프레드크림(프레드니카르베이트)", "비보존라베프라졸정10mg(라베프라졸나트륨)",
+                                         "비보존이트라코나졸정"])
+
+    def test_names_before_the_sanction(self) -> None:
+        x = action("○ 설박탐나트륨·세포페라존나트륨(제20170803-150-I-536-09호)에 대하여 해당품목 제조업무정지 4개월 15일, "
+                   "세포테탄(제20221117-210-J-1405호) 및 세파제돈나트륨(제20200310-210-J-579호)에 대하여 해당품목 제조업무정지 3개월 15일")
+        self.assertEqual(self.names(x), ["설박탐나트륨·세포페라존나트륨", "세포테탄", "세파제돈나트륨"])
+
+    def test_commas_inside_brackets_and_inline_numbers(self) -> None:
+        self.assertEqual(gsp.split_names("발사포스정5/80밀리그램(암로디핀베실산염,발사르탄), 콤비플렉스주"),
+                         ["발사포스정5/80밀리그램(암로디핀베실산염,발사르탄)", "콤비플렉스주"])
+        self.assertEqual(gsp.split_names("1. 2080키즈가글딸기맛, 2. 2080키즈가글바나나맛"),
+                         ["2080키즈가글딸기맛", "2080키즈가글바나나맛"])
+
+    def test_shortened_list_is_flagged(self) -> None:
+        x = action("○ 해당품목 판매업무정지 10일(2026. 5. 14. ~ 2026. 5. 23.): 숙신환(안중조기환) 등 77품목(별도 공지)")
+        self.assertEqual(self.names(x), ["숙신환(안중조기환)"])
+        self.assertTrue(x.incomplete)
+
+    def test_dosage_form_scope_and_consignors(self) -> None:
+        x = action("해당제형(점비액제) 제조업무정지 15일(2026. 7. 21. ~ 2026. 8. 4.)",
+                   "수탁하여 제조하는 의약품 ‘모메원점비액(모메타손푸로에이트)’(제조번호: 25008, 25009)[위탁자: 나다제약(주)], "
+                   "‘모베타스프레이(모메타손푸로에이트)’(제조번호: 25023)[위탁자: ㈜라마제약]의 함량시험")
+        self.assertEqual((x.scopes, x.forms), (["dosage_form"], ["점비액제"]))
+        self.assertEqual([(m.text, m.firm, m.role) for m in x.mentions],
+                         [("모메원점비액(모메타손푸로에이트)", "나다제약(주)", "consignor"),
+                          ("모베타스프레이(모메타손푸로에이트)", "㈜라마제약", "consignor")])
+        y = action("○ 해당 제형 제조업무정지 15일을 갈음한 과징금 19,350,000원",
+                   "- 동 업체는 ‘안티카타플라스마’를 ㈜바사제약으로부터 위탁받아 제조하면서")
+        self.assertEqual([(m.text, m.firm) for m in y.mentions], [("안티카타플라스마", "㈜바사제약")])
+
+    def test_scopes_without_products(self) -> None:
+        for disp, cont, scope in [
+            ("○ 전(全) 제조업무정지 1개월(2026. 11. 11. ~ 2026. 12. 10.)", "", "firm"),
+            ("의약품 제조업 허가취소(2026. 4. 20.자)", "", "firm"), ("  - 제조소 폐쇄(2025. 12. 9.)", "", "firm"),
+            ("○ ‘의약품 제조 및 품질관리기준 적합판정’ 취소를 명함(2026. 12. 8.자)", "‘세포테탄’을 제조하면서", "gmp_cert"),
+            ("경고, 1차", "2025년도 의약품 임상시험 실시상황 보고서 미제출", "clinical"),
+            ("(마약류제조업자) 경고", "'졸피드정(졸피뎀타르타르산염)(10mg) 등' 26건", "narcotic"),
+        ]:
+            with self.subTest(disp=disp):
+                x = action(disp, cont)
+                self.assertEqual((x.scopes, x.mentions), ([scope], []))
+
+    def test_every_item_code_is_kept(self) -> None:
+        x = action("해당품목 제조업무정지", ITEM_SEQ="200000001,200000002, 200000001", ITEM_NAME="가정,나정")
+        self.assertEqual([(m.item_seq, m.text) for m in x.mentions], [("200000001", "가정"), ("200000002", "나정")])
+        # 이름 수와 코드 수가 다르면 짝을 짓지 않는다. 코드는 모두 남긴다.
+        y = action("해당품목 제조업무정지", ITEM_SEQ="200000001,200000002", ITEM_NAME="가정(수출명: A, B),나정,다정")
+        self.assertEqual([(m.item_seq, m.text) for m in y.mentions], [("200000001", ""), ("200000002", "")])
+
+    def test_recall(self) -> None:
+        x = gsp.extract("recall-quality", {"ITEM_SEQ": "200000009", "PRDUCT": "가나정", "ENTRPS": "가나제약(주)",
+                                           "RTRVL_RESN": "타사 오메프라졸 혼입"})
+        self.assertEqual([(m.item_seq, m.text) for m in x.mentions], [("200000009", "가나정")])
+
+    def test_names_beyond_the_codes_are_read_and_flagged(self) -> None:
+        # 코드는 하나인데 처분명은 원료 셋을 적었다: 코드에 없는 둘을 이름 언급으로 더하고 incomplete 를 켠다.
+        x = action("○ 해당 품목 수입업무정지 3개월(2026. 1. 1. ~ 2026. 3. 31.)\n"
+                   " * 해당 품목: '가상산나트륨(20200101-1-A-1)', '나상염(수1-1-ND(1))'\n"
+                   "○ 해당 품목 수입업무정지 1개월(2026. 1. 1. ~ 2026. 1. 31.)\n"
+                   " * 해당 품목: '가나원료(원료)(수입)(제1호)'",
+                   ITEM_SEQ="200000001", ITEM_NAME="가나원료(원료)(수입)")
+        self.assertEqual([(m.item_seq, m.text) for m in x.mentions],
+                         [("200000001", "가나원료(원료)(수입)"), ("", "가상산나트륨(20200101-1-A-1)"),
+                          ("", "나상염(수1-1-ND(1))")])
+        self.assertEqual((x.uncoded_names, x.incomplete), (2, True))
+
+    def test_names_no_more_than_codes_add_nothing(self) -> None:
+        # 처분명 이름 수가 코드 수를 넘지 않으면 표기가 달라도 같은 제품으로 본다(새 줄·incomplete 없음).
+        for disp, seqs, names in [
+            ("해당 품목 판매업무정지 1개월\n ※ 해당 품목 : 가나의료용가스", "200000001", "가나의료용산소"),
+            ("해당품목 허가취소: ‘가나정10밀리그램’, ‘가나정20밀리그램’", "200000001,200000002",
+             "가나정20밀리그램(가나성분),가나정10밀리그램(가나성분)"),
+        ]:
+            with self.subTest(disp=disp):
+                x = action(disp, ITEM_SEQ=seqs, ITEM_NAME=names)
+                self.assertEqual([m.item_seq for m in x.mentions], seqs.split(","))
+                self.assertEqual((x.uncoded_names, x.incomplete), (0, False))
+
+    def test_kind_word_before_the_quote_is_not_a_name(self) -> None:
+        x = action("의약품 ‘가나정10밀리그램’, ‘가나정20밀리그램’에 대하여 해당품목 허가취소를 명함")
+        self.assertEqual(self.names(x), ["가나정10밀리그램", "가나정20밀리그램"])
+        y = action("의약품(한약재) ‘가나녹용’에 대하여 해당품목 제조업무정지 1개월")
+        self.assertEqual(self.names(y), ["가나녹용"])
+
+    def test_firm_wide_and_item_sanctions_together(self) -> None:
+        x = action("가. 전 제조 업무정지 3개월 (2026. 8. 1. ~ 2026. 10. 31.)\n"
+                   "나. 해당 *품목 제조업무 정지\n  * ①가나정, ②다라캡슐 (제조업무 정지 5개월)",
+                   ITEM_SEQ="200000001,200000002", ITEM_NAME="가나정,다라캡슐")
+        self.assertEqual(x.scopes, ["firm", "items"])
+
+
+class LinkTest(unittest.TestCase):
+    INDEX = gsp.PermitIndex([
+        gsp.Permit("200000001", "올메텍정20밀리그램(올메사르탄메독소밀)", "(주)가나제약", "2010-01-01"),
+        gsp.Permit("200000002", "올메텍플러스정20/12.5밀리그램", "(주)가나제약", "2010-01-02"),
+        gsp.Permit("200000003", "인사돌정", "(주)가나제약", "1977-10-06"),
+        gsp.Permit("200000004", "인사돌정", "(주)가나제약", "2001-01-01"),
+        gsp.Permit("200000005", "인사돌정", "다라제약(주)", "1977-10-06"),
+    ])
+
+    def basis(self, text: str, date: str = "", firm: str = "주식회사 가나제약") -> list[tuple[str, str]]:
+        x = gsp.SignalProducts(["items"], [], [gsp.Mention(text, firm, permit_date=date)])
+        return [(k.item_seq, k.basis) for k in gsp.link(x, self.INDEX).links]
+
+    def test_whole_name_only(self) -> None:
+        self.assertEqual(self.basis("올메텍정20밀리그람(올메사탄메독소밀)"), [("200000001", "name")])
+        self.assertEqual(self.basis("올메텍플러스정20/12.5mg"), [("200000002", "name")])
+        self.assertEqual(self.basis("올메텍정"), [("", "none")])
+        self.assertEqual(gsp.product_key("가나패취"), gsp.product_key("가나패치"))
+        self.assertEqual(self.basis("올메텍정20밀리그램", firm="다라제약(주)"), [("", "none")])
+
+    def test_code_of_another_firm_is_checked_not_settled(self) -> None:
+        # 원천 코드가 허가 자료에서 다른 업체 것이면 holder 로 확정하지 않는다(상호 변경·양도일 수 있어 버리지도 않는다).
+        def coded(code: str, firm: str) -> list[tuple[str, str]]:
+            x = gsp.SignalProducts(["items"], [], [gsp.Mention("", firm, item_seq=code)])
+            return [(k.item_seq, k.basis) for k in gsp.link(x, self.INDEX).links]
+        self.assertEqual(coded("200000005", "(주)가나제약"), [("200000005", "check")])
+        self.assertEqual(coded("200000001", "가나제약 주식회사"), [("200000001", "code")])
+        self.assertEqual(coded("300000001", "(주)가나제약"), [("300000001", "code")])   # 허가 자료에 없는 코드
+
+    def test_permit_date_breaks_ties_but_never_vetoes(self) -> None:
+        self.assertEqual(self.basis("인사돌정", "1977-10-06"), [("200000003", "name")])
+        self.assertEqual(self.basis("인사돌정"), [("200000003", "check"), ("200000004", "check")])
+        self.assertEqual(self.basis("올메텍플러스정20/12.5밀리그램", "1999-09-09"), [("200000002", "name")])
+
+
+class FakeDb:
+    """표를 그대로 들고 있는 가짜. 쓰기는 표에 반영해 다시 돌렸을 때를 볼 수 있다."""
+
+    def __init__(self) -> None:
+        self.writes = 0
+        self.t: dict[str, list[dict]] = {
+            "raw_signals": [
+                self.sig("s1", "recall-quality", ITEM_SEQ="200000001", PRDUCT="가정", ENTRPS="가나제약(주)"),
+                self.sig("s2", "recall-quality", ITEM_SEQ="200000008", PRDUCT="한약환", ENTRPS="가나제약(주)",
+                         mfds_item_gubun="한약(생약)제제등", mfds_gubun_lookup="ok"),
+                self.sig("s3", "admin-action", ITEM_SEQ="200000001,200000009", ENTP_NAME="가나제약(주)",
+                         ADM_DISPS_NAME="해당품목 제조업무정지"),
+                self.sig("s4", "admin-action", ENTP_NAME="가나제약(주)",
+                         ADM_DISPS_NAME="해당 품목 정지 1개월\n * (대상품목) 가정(허가번호: 제1호)"),
+            ],
+            "mfds_permit_item": [{"item_seq": "200000001", "item_name": "가정", "entp_name": "가나제약(주)",
+                                  "entp_key": "가나제약", "item_permit_date": None}],
+            "mfds_ingredient_code": [{"m_code": "M000001", "name_raw": "도세탁셀삼수화물"}],
+            "mfds_item_unlisted": [], "mfds_signal_scope": [], "mfds_signal_product": [], "mfds_ingredient_key": [],
+        }
+
+    @staticmethod
+    def sig(rid: str, source_kind: str, **raw: str) -> dict:
+        return {"raw_signal_id": rid, "source_kind": source_kind, "raw_json": raw}
+
+    def rows(self, table: str, select: str, order: str, **filters: str) -> list[dict]:
+        out = self.t[table]
+        for col in ("item_seq", "entp_key", "basis"):
+            if col in filters:
+                allowed = set(filters[col][4:-1].replace('"', "").split(","))
+                out = [r for r in out if r[col] in allowed]
+        return list(out)
+
+    def rpc(self, name: str, body: dict) -> None:
+        assert name == "mfds_signal_product_replace"
+        self.writes += 1
+        ids = {p["raw_signal_id"] for p in body["p_rows"]}
+        for table in ("mfds_signal_scope", "mfds_signal_product"):
+            self.t[table] = [r for r in self.t[table] if r["raw_signal_id"] not in ids]
+        for p in body["p_rows"]:
+            self.t["mfds_signal_scope"].append(p)
+            self.t["mfds_signal_product"] += [{"raw_signal_id": p["raw_signal_id"], **x} for x in p["products"]]
+
+    def upsert(self, table: str, rows: list[dict]) -> None:
+        self.writes += 1
+        self.t[table] += rows
+
+    def save_permits(self, rows: list[dict]) -> None:
+        self.writes += 1
+        self.t["mfds_permit_item"] += rows
+
+
+class ToolTest(unittest.TestCase):
+    def setUp(self) -> None:
+        stub = types.ModuleType("mfds_permit_sync")
+        stub.entp_key = lambda name: re.sub(r"\(주\)|㈜|주식회사|\s+", "", name or "")
+        self.enterContext(mock.patch.dict(sys.modules, {"mfds_permit_sync": stub}))
+        self.enterContext(mock.patch("grm_cli.time.sleep"))
+        self.asked: list[str] = []
+
+    def lookup(self, code: str, **_kw: object) -> tuple[str, object]:
+        self.asked.append(code)
+        return "unlisted", "의약외품"
+
+    def run_tool(self, db: FakeDb, **kw: object) -> dict:
+        return tool.run(db, lookup=self.lookup, sleep=lambda _s: None, **kw)
+
+    @staticmethod
+    def intake(**over: object) -> dict:
+        rec = {"schema": "grm-intake-counts/v1", "run_id": 7, "created_at": "2026-12-28T18:40:00Z",
+               "run_date_kst": "2026-12-29", "dry_run": False, "active": ["mfds_admin", "mfds_recall", "wl"],
+               "sources": [{"key": "mfds_recall", "fetched": 0, "error": False},
+                           {"key": "mfds_admin", "fetched": 3, "error": False},
+                           {"key": "wl", "fetched": 0, "error": True}]}
+        rec.update(over)
+        return rec
+
+    def main_saves(self, argv: list[str], rep: dict, intake: object = None, present: dict | None = None) -> list:
+        # 227 회원 화면의 '식약처 회수·행정처분' 확인 시각 — 쓰는 줄만 모은다
+        saved: list[tuple[str, list[dict]]] = []
+        ran: list[int] = []
+
+        class Db:
+            def __init__(self, *_a: object) -> None: ...
+            def upsert(self, table: str, rows: list[dict]) -> None: saved.append((table, rows))
+            def present(self) -> dict: return present or {"signal_product": True, "own_recalls": True}
+
+        def run(*_a: object, **_k: object) -> dict:
+            ran.append(1)
+            return dict(rep)
+
+        files = {"r.json": mock.mock_open()()}
+        if intake is not None:
+            files["c.json"] = mock.mock_open(read_data=__import__("json").dumps(intake))()
+
+        def fake_open(path: str, *_a: object, **_k: object):
+            if path not in files:
+                raise OSError(path)
+            return files[path]
+
+        env = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        with mock.patch.dict("os.environ", env), mock.patch.object(tool, "Db", Db), \
+                mock.patch.object(tool, "run", run), mock.patch("builtins.open", fake_open):
+            code = tool.main(argv + ["--report", "r.json"] + (["--intake-counts", "c.json"] if intake is not None else []))
+        self.last_ran = bool(ran)
+        self.last_code = code
+        return saved
+
+    OK = {"mode": "apply", "deferred": {}, "lookups_left": 0, "rule_version": "t",
+          "counts": {"signals": {"recall-quality": 3, "recall-quality:no_product": 1, "admin-action": 2}}}
+
+    def test_normal_day_with_no_new_recall_moves_the_time_to_the_intake_read(self) -> None:
+        saved = self.main_saves(["--apply", "--auto"], self.OK, self.intake())
+        table, rows = saved[-1]
+        self.assertEqual((table, rows[0]["job"]), ("mfds_permit_sync_state", "signal_link"))
+        last = rows[0]["state"]["last_ok"]
+        self.assertEqual(last["at"], "2026-12-28T18:40:00Z")      # 연결 시각이 아니라 수집이 읽은 시각
+        self.assertEqual((last["intake_run"], last["intake_date"], last["signals"]), (7, "2026-12-29", 5))
+
+    def test_inspection_time_is_its_own_source_read(self) -> None:
+        # 227 '식약처 GMP 실사' 확인 시각: 수집이 실사 원천을 오류 없이 읽었을 때만, 회수·처분과 따로 적는다
+        with_insp = self.intake(active=["mfds_admin", "mfds_recall", "mfds_gmp_inspection"],
+                                sources=[{"key": "mfds_recall", "error": False}, {"key": "mfds_admin", "error": False},
+                                         {"key": "mfds_gmp_inspection", "fetched": 0, "error": False}])
+        saved = self.main_saves(["--apply", "--auto"], self.OK, with_insp)
+        self.assertEqual([rows[0]["job"] for _t, rows in saved], ["signal_link", "gmp_inspection"])
+        last = saved[-1][1][0]["state"]["last_ok"]
+        self.assertEqual((last["at"], last["intake_run"], last["intake_date"]), ("2026-12-28T18:40:00Z", 7, "2026-12-29"))
+        # 연결이 덜 끝나도(조회 남음) 실사 시각은 수집이 읽은 사실만 본다
+        saved = self.main_saves(["--apply"], dict(self.OK, lookups_left=2), with_insp)
+        self.assertEqual([rows[0]["job"] for _t, rows in saved], ["gmp_inspection"])
+        # 실사 원천 오류·안 읽음·미리보기 실행이면 적지 않는다
+        broken = dict(with_insp, sources=[{"key": "mfds_recall", "error": False}, {"key": "mfds_admin", "error": False},
+                                          {"key": "mfds_gmp_inspection", "error": True}])
+        self.assertEqual([rows[0]["job"] for _t, rows in self.main_saves(["--apply", "--auto"], self.OK, broken)],
+                         ["signal_link"])
+        self.assertEqual([rows[0]["job"] for _t, rows in self.main_saves(["--apply", "--auto"], self.OK, self.intake())],
+                         ["signal_link"])
+        self.assertEqual(self.main_saves(["--auto"], dict(self.OK, mode="dry-run"), with_insp), [])
+
+    def test_failed_or_partial_intake_keeps_the_time(self) -> None:
+        cases = {
+            "수집 기록 없음(수집 실패한 날 — 워크플로가 건너뛰거나 아티팩트가 없다)": None,
+            "회수 원천 하나만 실패": self.intake(sources=[{"key": "mfds_recall", "error": True},
+                                                       {"key": "mfds_admin", "error": False}]),
+            "처분 원천을 읽지 않은 부분 실행": self.intake(active=["mfds_recall"]),
+            "미리보기 수집": self.intake(dry_run=True),
+            "손상된 기록": {"schema": "다른 것"},
+        }
+        for why, rec in cases.items():
+            self.assertEqual(self.main_saves(["--apply", "--auto"], self.OK, rec if rec is not None else None), [], why)
+            self.assertEqual(self.last_code, 0, why)
+        missing_file = self.main_saves(["--apply", "--auto", "--intake-counts", "없는.json"], self.OK)
+        self.assertEqual(missing_file, [])
+
+    def test_only_whole_clean_apply_records(self) -> None:
+        for argv, rep in ((["--auto"], dict(self.OK, mode="dry-run")), (["--apply", "--limit", "5"], self.OK),
+                          (["--apply"], dict(self.OK, lookups_left=2)), (["--apply"], dict(self.OK, error="x"))):
+            self.assertEqual(self.main_saves(argv, rep, self.intake()), [], argv)
+
+    def test_auto_does_nothing_without_223_or_227(self) -> None:
+        for present in ({"signal_product": False, "own_recalls": False}, {"signal_product": True, "own_recalls": False}):
+            self.assertEqual(self.main_saves(["--apply", "--auto"], self.OK, self.intake(), present), [])
+            self.assertEqual((self.last_ran, self.last_code), (False, 0))
+
+    def test_intake_ok_reasons(self) -> None:
+        self.assertEqual(tool.intake_ok(self.intake()), (True, "ok"))
+        self.assertEqual(tool.intake_ok(None)[0], False)
+        self.assertEqual(tool.intake_ok(self.intake(created_at=None))[0], False)
+
+    def test_preview_writes_nothing_and_calls_nothing(self) -> None:
+        db = FakeDb()
+        rep = self.run_tool(db, apply=False)
+        self.assertEqual((db.writes, self.asked), (0, []))
+        self.assertEqual(rep["codes"], {"distinct": 3, "in_permit_data": 1, "unlisted_before": 0,
+                                        "unlisted_from_collected": 1, "to_lookup": 1})
+        self.assertEqual(tool.exit_code(rep), 0)
+
+    def test_apply_then_rerun_only_does_what_is_left(self) -> None:
+        db = FakeDb()
+        rep = self.run_tool(db, apply=True)
+        self.assertEqual(tool.exit_code(rep), 1)                       # 조회할 코드가 남았다
+        self.assertEqual([(p["item_seq"], p["basis"]) for p in db.t["mfds_signal_product"]],
+                         [("200000001", "code"), ("200000008", "code"), ("200000001", "code"), ("200000009", "code"),
+                          ("200000001", "name")])
+        rep = self.run_tool(db, apply=True, max_lookups=5)
+        self.assertEqual((self.asked, rep["signals_to_write"], tool.exit_code(rep)), (["200000009"], 0, 0))
+        writes = db.writes
+        rep = self.run_tool(db, apply=True, max_lookups=5)
+        self.assertEqual((self.asked, db.writes), (["200000009"], writes))
+        self.assertEqual(db.t["mfds_ingredient_key"][0]["base_key"], "도세탁셀")
+
+    def test_coded_item_of_another_firm_reads_its_permit_firm(self) -> None:
+        db = FakeDb()
+        db.t["raw_signals"].append(self.sig_other())
+        db.t["mfds_permit_item"].append({"item_seq": "200000007", "item_name": "마바원료", "entp_name": "사아제약(주)",
+                                         "entp_key": "사아제약", "item_permit_date": None})
+        self.run_tool(db, apply=True)
+        got = [(p["raw_signal_id"], p["item_seq"], p["basis"]) for p in db.t["mfds_signal_product"]
+               if p["raw_signal_id"] in ("s5", "s3")]
+        self.assertEqual(got, [("s3", "200000001", "code"), ("s3", "200000009", "code"), ("s5", "200000007", "check")])
+
+    @staticmethod
+    def sig_other() -> dict:
+        return FakeDb.sig("s5", "admin-action", ITEM_SEQ="200000007", ITEM_NAME="마바원료", ENTP_NAME="가나제약(주)",
+                          ADM_DISPS_NAME="(마약류원료사용자) 업무정지 7일")
+
+    def test_changed_source_text_is_linked_again(self) -> None:
+        db = FakeDb()
+        self.run_tool(db, apply=True)
+        db.t["raw_signals"][0]["raw_json"]["PRDUCT"] = "가정20밀리그램"
+        self.assertEqual(self.run_tool(db, apply=False)["signals_to_write"], 1)
+
+    def test_empty_permit_table_stops(self) -> None:
+        db = FakeDb()
+        db.t["mfds_permit_item"] = []
+        rep = self.run_tool(db, apply=True)
+        self.assertEqual((tool.exit_code(rep), db.writes), (2, 0))
+
+    def test_lookup_error_is_left_for_next_run(self) -> None:
+        db = FakeDb()
+        rep = tool.run(db, apply=True, max_lookups=5, lookup=lambda c, **k: ("error", "permit_api"), sleep=lambda s: None)
+        self.assertEqual((rep["lookups_left"], tool.exit_code(rep)), (1, 1))
+        self.assertEqual([u["item_seq"] for u in db.t["mfds_item_unlisted"]], ["200000008"])
+
+    def test_save_permits_matches_the_222_tool_and_reports_failed_rows(self) -> None:
+        seen: dict = {}
+
+        class Store:
+            failed = 0
+
+            def __init__(self, url: str, key: str) -> None:
+                pass
+
+            def save(self, rows: list, *, record_new: bool, today: str) -> dict:   # mfds_permit_sync.Store.save 와 같은 꼴
+                seen.update(rows=rows, record_new=record_new, today=today)
+                return {"n_failed": self.failed}
+
+        sys.modules["mfds_permit_sync"].Store = Store
+        db = tool.Db.__new__(tool.Db)
+        db.url, db._key = "https://x", "k"
+        db.save_permits([{"item_seq": "200000001"}])
+        self.assertFalse(seen["record_new"])
+        self.assertRegex(seen["today"], r"^\d{4}-\d{2}-\d{2}$")
+        Store.failed = 1
+        with self.assertRaises(RuntimeError):
+            db.save_permits([{"item_seq": "200000001"}])
+
+    def test_lookup_code_does_not_settle_a_drug_as_missing(self) -> None:
+        import grm_mfds_item_class as mic
+        sync = sys.modules["mfds_permit_sync"]
+        sync.to_row = lambda item: {"item_seq": item["ITEM_SEQ"]}
+        cases = [
+            ([{"ITEM_SEQ": "200000009"}], "", ("permit", {"item_seq": "200000009"})),
+            ([{"ITEM_SEQ": "200000001"}], "", ("error", "other_item_returned")),
+            ([], "의약외품", ("unlisted", "의약외품")),
+            ([], "한약(생약)제제등", ("unlisted", "한약(생약)제제등")),
+            ([], "의약품", ("error", "drug_but_not_returned")),
+        ]
+        for items, gubun, want in cases:
+            with self.subTest(want=want):
+                sync.fetch_page = lambda *a, **k: (items, len(items))
+                got = {mic.KEY_GUBUN: gubun, mic.KEY_GUBUN_LOOKUP: mic.LOOKUP_OK}
+                with mock.patch.object(mic, "_service_key", return_value="k"), \
+                        mock.patch.object(mic, "fetch_item_gubun", return_value=got):
+                    self.assertEqual(tool.lookup_code("200000009", sleep=lambda s: None, delay=1), want)
+
+    def test_write_budget_is_reported(self) -> None:
+        db = FakeDb()
+        db.t["mfds_ingredient_code"] = [{"m_code": f"M{i:06d}", "name_raw": f"성분{i}"} for i in range(2500)]
+        rep = self.run_tool(db, apply=True, max_lookups=5)
+        self.assertGreater(rep["deferred"]["ingredient_keys"], 0)
+        self.assertEqual(tool.exit_code(rep), 1)
+
+
+class MigrationTest(unittest.TestCase):
+    SQL = (ROOT / "web/migrations/223_mfds_signal_product.sql").read_text(encoding="utf-8")
+    DOWN = (ROOT / "web/migrations/rollback/223_mfds_signal_product_down.sql").read_text(encoding="utf-8")
+
+    def test_closed_to_clients_and_reversible(self) -> None:
+        tables = re.findall(r"create table if not exists public\.(\w+)", self.SQL)
+        functions = re.findall(r"create or replace function public\.(\w+)", self.SQL)
+        self.assertEqual((len(tables), len(functions)), (4, 3))
+        for t in tables:
+            self.assertIn(f"alter table public.{t} enable row level security", self.SQL)
+            self.assertIn(f"drop table if exists public.{t};", self.DOWN)
+        for f in functions:
+            self.assertRegex(self.SQL, rf"revoke all on function public\.{f}\([^)]*\) from public, anon, authenticated")
+            self.assertIn(f"drop function if exists public.{f}(", self.DOWN)
+        self.assertNotRegex(self.SQL, r"grant [^;]*to[^;]*(anon|authenticated)")
+
+    def test_no_partial_name_matching(self) -> None:
+        body = self.SQL.split("create table", 1)[1]
+        self.assertNotRegex(body, r"(?i)\bi?like\b|similarity\(|position\(")
+
+    def test_scope_words_agree_with_code(self) -> None:
+        allowed = set(re.findall(r"'(\w+)'", re.search(r"scopes <@ array\[(.*?)\]", self.SQL, re.S).group(1)))
+        self.assertEqual(allowed, {v for k, v in vars(gsp).items() if k.startswith("SCOPE_")})
+
+
+if __name__ == "__main__":
+    unittest.main()

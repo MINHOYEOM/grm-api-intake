@@ -877,7 +877,7 @@
    "type_tag": "GMP News",
    "headline_target": "Should TGA publish GMP Certificates?",
    "title_issue": "TGA GMP인증서 공개 논의",
-   "summary": "ECA가 호주 TGA의 GMP 인증서·실사 결과 공개 확대 논의를 다룬 뉴스를 게재했다(TGA의 GMP 실사결과 투명성 컨설테이션과 관련된 보도로 확인됨(검색 확인)).",
+   "summary": "ECA가 호주 TGA의 GMP 인증서·실사 결과 공개 확대 논의를 다룬 뉴스를 게재했다. TGA의 GMP 실사결과 투명성 컨설테이션과 관련된 보도다.",
    "facts": [
     {
      "label": "발행일",
@@ -901,7 +901,7 @@
    "key_facts": [
     "주제: TGA GMP 인증서·실사결과 공개 여부 논의",
     "발행: ECA, 2026-07-01",
-    "관련: TGA 공식 GMP 실사결과 투명성 컨설테이션 진행 중(검색 확인)"
+    "관련: TGA 공식 GMP 실사결과 투명성 컨설테이션 진행 중"
    ],
    "implication": "TGA의 GMP 인증서·실사결과 공개 확대는 다른 규제기관의 투명성 정책에도 영향을 줄 수 있는 흐름이다. 국내 업체도 실사 결과가 공개될 가능성을 염두에 두고 이력 관리에 유의할 필요가 있다.",
    "checks": [

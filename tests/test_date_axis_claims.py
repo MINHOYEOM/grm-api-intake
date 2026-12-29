@@ -59,7 +59,9 @@ class DateAxisClaimTest(unittest.TestCase):
         for rel in MULTI_SOURCE_SURFACES:
             src = self._read(rel)
             if rel.endswith("findings_firm_page.html"):
-                # 이 면은 행마다 날짜 종류를 적으므로 머리글이 그 사실을 가리킨다.
-                self.assertIn("행마다 날짜의 종류", src, rel)
+                # 이 면은 문서 줄마다 날짜 바로 옆에 종류를 적는다(캐나다는 실사, 나머지는 공개).
+                self.assertRegex(
+                    src, r"""ff-doc-dt">\{\{ d\.published_date \}\}</span> """
+                         r"""\{\{ _\('실사'\) if d\.agency == 'HC' else _\('공개'\) \}\}</span>""", rel)
                 continue
             self.assertIn("캐나다", src, f"{rel} 이 예외를 밝히지 않는다")

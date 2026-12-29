@@ -121,5 +121,31 @@ class AssemblerWiringTest(unittest.TestCase):
         self.assertTrue(text.endswith("\n"))
 
 
+class ReaderWordsOnPublicPagesTest(unittest.TestCase):
+    """[2026-12-28] 공개 화면·발행본에 작업 표시와 화면에 없는 표시 이름이 남지 않는다."""
+
+    def test_published_cards_have_no_search_marker(self):
+        found = []
+        for path in sorted((ROOT / "web" / "data" / "briefs").glob("brief_web_*.json")):
+            if path.stem == "brief_web_2026_12_28":     # 28일호 정정 묶음이 따로 고친다
+                continue
+            text = path.read_text(encoding="utf-8")
+            found += [f"{path.name}: {w}" for w in ("검색 확인)", "confirmed by search") if w in text]
+        self.assertEqual(found, [])
+
+    def test_guide_describes_what_the_card_shows(self):
+        """카드 머리글은 기관·문서 종류·제품군이다 — 등급 표시는 브리프 목록·검색에만 있다."""
+        ko = (ROOT / "web" / "data" / "guide_content.md").read_text(encoding="utf-8")
+        en = (ROOT / "web" / "data" / "guide_content_en.md").read_text(encoding="utf-8")
+        self.assertIn("**머리글**: 발행 기관·문서 종류·제품군", ko)
+        self.assertIn("**Header line**: issuing authority, document type and product group", en)
+        for word in ("**배지**", "Signal T", "**Badges**"):
+            self.assertNotIn(word, ko + en)
+        js = (ROOT / "web" / "assets" / "archive.js").read_text(encoding="utf-8")
+        self.assertIn('_t("우선순위 T{n}"', js)
+        self.assertIn('_t("근거 수준 {level}"', js)
+        self.assertNotIn("Signal T", js)
+
+
 if __name__ == "__main__":
     unittest.main()

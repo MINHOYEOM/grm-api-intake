@@ -112,6 +112,7 @@ class ViewTest(unittest.TestCase):
         self.b = _d("B", "beta", [_f("b1", ko="비슷한 본문", orig="Similar body")])
         self.b2 = _d("B2", "beta", [_f("b2")])
         self.c = _d("C", "gamma", [_f("c1", orig="한글 원문")])      # 영어판에서 빠진다
+        self.a["finding_order"] = {"a2": [4, 4]}                   # 원문 번호를 아는 지적은 하나
         self.a2 = _d("A2", "alpha", [_f("a3")])
         self.by_id = {d["document_id"]: d for d in (self.a, self.b, self.b2, self.c, self.a2)}
         self.entries = [["a2", "B", "b1", 0.7], ["a1", "B2", "b2", 0.6], ["a1", "C", "c1", 0.5],
@@ -119,7 +120,7 @@ class ViewTest(unittest.TestCase):
 
     def test_doc_view_filters(self):
         rows = render.doc_similar_view(self.a, self.entries, self.by_id, "ko", None)
-        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 2), ("C", 1)])
+        self.assertEqual([(r["slug"], r["no"]) for r in rows], [("B", 4), ("C", None)])
         self.assertEqual(rows[0]["excerpt"], "비슷한 본문")
         en = render.doc_similar_view(self.a, self.entries, self.by_id, "en", None)
         self.assertEqual([r["slug"] for r in en], ["B"])
@@ -379,19 +380,30 @@ class RenderedPagesTest(unittest.TestCase):
             self.skipTest("findings_detail_en.json 미존재")
         partial = render.load_partial_detail_ids()
         seen = 0
+        orders = render.finding_order.load()
         for d in self.data["documents"]:
             if d.get("source") != "FDA 483" or not render.doc_is_english(d):
                 continue
+            # [원문 번호 2026-12-29] 화면은 원문 차례다 — 상세도 같은 순서로 짝지어야 한다.
+            d = {**d, "finding_order": orders.get(d["document_id"])}
+            d["findings"] = render.finding_order.in_order(d, d["findings"])
             en = self.out / "en" / "findings" / "doc" / d["slug"] / "index.html"
             ko = self.out / "findings" / "doc" / d["slug"] / "index.html"
             if not en.is_file():
                 continue
             html = en.read_text(encoding="utf-8")
             want = [v for v in (render.doc_static_details(d, details, partial) or []) if v]
-            got = re.findall(r'<details class="fd-detail"><summary>[^<]*</summary><p>(.*?)</p>', html, re.S)
+            got = re.findall(r'<details class="fd-detail"(?: open)?><summary>[^<]*</summary><p>(.*?)</p>', html, re.S)
             self.assertEqual([_h.unescape(g) for g in got], [v["text"] for v in want], d["slug"])
+            # [2026-12-28] 펼쳐진 것은 첫 지적의 상세뿐 — 첫 지적에 상세가 없으면 하나도 펼치지 않는다.
+            every = render.doc_static_details(d, details, partial) or []
+            first = bool(every and every[0])
+            self.assertEqual(html.count('<details class="fd-detail" open>'), int(first), d["slug"])
+            if first:
+                card = html.split('<article class="fd-item"', 2)[1].split("</article>", 1)[0]
+                self.assertIn('<details class="fd-detail" open>', card, d["slug"])
             if ko.is_file():
-                self.assertNotIn('<details class="fd-detail">', ko.read_text(encoding="utf-8"))
+                self.assertNotIn('<details class="fd-detail"', ko.read_text(encoding="utf-8"))
             seen += bool(want)
         self.assertGreater(seen, 1000)
 

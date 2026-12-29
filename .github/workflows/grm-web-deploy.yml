@@ -104,6 +104,9 @@ jobs:
           # 회원 구독 안내(로그인 후 1회)가 뜨기 전 '이미 구독 중?'을 서버에 묻는다 — newsletter-optin 함수(status 동작)
           # 배포 뒤에 '1' 로 켠다(기본 꺼짐 — 꺼진 채 머지하면 라이브 변화 0).
           GRM_MEMBER_NUDGE_STATUS: ${{ vars.GRM_MEMBER_NUDGE_STATUS }}
+          # 회원 마이페이지(회사 등록·제품·시그널) — 자료 표와 member-company-source.js 가 들어온 뒤 '1' 로 켠다(기본 꺼짐).
+          #   '1' 만 넘긴다 — 변수에 sample 을 잘못 넣어도 표본 파일이 배포본에 실리지 않는다.
+          GRM_MEMBER_COMPANY: ${{ vars.GRM_MEMBER_COMPANY == '1' && '1' || '' }}
           # 소유권 인증 토큰 — 배선해 두면 회전 시 repo var 만 바꾸면 됨(코드 수정 0). 미설정
           # var=빈 문자열 전달이지만 render._env_or_default 가 빈 값을 기본 토큰으로 흡수하므로
           # 미설정 시 메타가 사라지지 않는다(무회귀). 설정 시 그 값이 라이브 <head> 에 노출.
@@ -256,3 +259,42 @@ jobs:
           else
             echo "::warning::이전 sitemap 없음 — IndexNow 제출 건너뜀(전수는 grm-indexnow-full.yml)"
           fi
+
+  # 회원 마이페이지를 켠 전체 빌드 — 회원 화면 가지(이름에 member-company)의 PR 에서만 돌고, 짓고 검사만 한다.
+  #   배포도 산출물 올리기도 없다: 표본 화면이 미리보기 주소로 나가지 않게. 비밀값도 쓰지 않는다.
+  member-company-build:
+    if: github.event_name == 'pull_request' && contains(github.head_ref, 'member-company')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build with the member page on (sample data)
+        env:
+          GRM_MEMBER_COMPANY: sample
+          SUPABASE_URL: https://example.supabase.co
+          SUPABASE_ANON_KEY: build-check
+        run: python web/render.py --data web/data/briefs --out web/dist
+
+      - name: Only the member page loads member files
+        run: |
+          python web/deploy_brief_gate.py --data web/data/briefs --dist web/dist
+          python - <<'PY'
+          import pathlib
+          dist = pathlib.Path("web/dist")
+          assets = sorted(p.name for p in dist.rglob("member-company*"))
+          pages = list(dist.rglob("*.html"))
+          users = sorted(p.relative_to(dist).as_posix() for p in pages if "member-company" in p.read_text(encoding="utf-8"))
+          listed = [p.name for p in dist.glob("sitemap*.xml") if "/me/" in p.read_text(encoding="utf-8")]
+          print("pages", len(pages), "assets", assets, "users", users, "sitemaps with /me/", listed)
+          assert assets == ["member-company-data.js", "member-company-sample.js", "member-company.css", "member-company.js"]
+          assert users == ["en/me/index.html", "me/index.html"]
+          assert not listed
+          PY

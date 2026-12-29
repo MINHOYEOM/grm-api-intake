@@ -1007,14 +1007,35 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 1,
+    "count": 4,
     "observations": [
      {
+      "number": "1",
+      "deficiency": "Inadequate information and impact assessment were included in deviation QE-048460:",
+      "detail": "a. In the deviation report, the event was briefly described as [redacted] found [redacted] not in contact with [redacted]. However, no details were provided with the types of [redacted] and the dilution of [redacted] where the [redacted] were observed. b. [redacted] batches of [redacted] were affected by this deviation, but no details were provided regarding how many batches were associated with the commercial batches and how many were associated with the [redacted] manufacture. c. The report did not provide explanation why this finding was not identified in the [redacted], but only identified in the [redacted]. However, the SOP for [redacted] testing states that “The [redacted] should be in full contact with the [redacted] d. The presence of colonies found between [redacted] and [redacted] areas is inadequate to support the [redacted] have no inhibitory effect on microbial growth on the [redacted] nor supporting lack of impact on the [redacted] results for these [redacted] batches of [redacted] e. The approximate % plate coverage from reported [redacted] were only provided for [redacted] batches out of [redacted] batches in the deviation report.",
+      "deficiency_ko": "일탈 QE-048460에 포함된 정보와 영향 평가가 부적절했다.",
+      "detail_ko": "a. 일탈 보고서에는 이 사건이 (비공개)가 (비공개)와 접촉하지 않은 (비공개) 상태로 발견되었다고 간략히 기술되어 있다. 그러나 (비공개)가 관찰된 (비공개)의 종류와 (비공개)의 희석에 대한 상세 정보는 제시되지 않았다. b. (비공개)의 (비공개) 배치가 이 일탈의 영향을 받았으나, 상업용 배치와 관련된 배치가 몇 개이고 (비공개) 제조와 관련된 배치가 몇 개인지에 대한 상세 정보는 제시되지 않았다. c. 보고서에는 이 발견 사항이 왜 (비공개)에서는 확인되지 않고 (비공개)에서만 확인되었는지에 대한 설명이 없다. 그러나 (비공개) 시험의 SOP에는 “(비공개)는 (비공개)와 완전히 접촉해야 한다”고 명시되어 있다. d. (비공개)와 (비공개) 구역 사이에서 발견된 집락의 존재는, (비공개)가 (비공개)에서 미생물 증식을 억제하는 효과가 없다는 점을 뒷받침하기에 부적절하며, (비공개)의 이들 (비공개) 배치의 (비공개) 결과에 영향이 없다는 점을 뒷받침하기에도 부적절하다. e. 보고된 (비공개)의 대략적인 플레이트 피복률(%)은 일탈 보고서의 (비공개)개 배치 중 (비공개)개 배치에 대해서만 제시되었다."
+     },
+     {
+      "number": "2",
+      "deficiency": "Inadequate data for the qualification of the positive control used for the [redacted] assay to monitor the [redacted] level of the fluid in the [redacted] :",
+      "detail": "a. Lack of stability data to support the shelf-life of the [redacted] positive control ([redacted] from the date of preparation) stored [redacted]. b. No data to support that the [redacted] of the [redacted] positive control has no interference effect on the assay.",
+      "deficiency_ko": "(비공개) 내 액체의 (비공개) 수준을 모니터링하는 (비공개) 분석에 사용하는 양성 대조의 적격성평가 데이터가 부적절하다.",
+      "detail_ko": "a. (비공개)에 보관하는 (비공개) 양성 대조의 유효기간(조제일로부터 (비공개))을 뒷받침하는 안정성 데이터가 없다. b. (비공개) 양성 대조의 (비공개)가 분석에 간섭 영향을 주지 않는다는 점을 뒷받침하는 데이터가 없다."
+     },
+     {
       "number": "3",
-      "deficiency": "Inadequate investigation was performed on thehe action level excursions on %(b) (4) of theme) I srom the during Jan 25 —Mar 8, 2023 recorded in the qualification report of the from : a.No deviation was initiated for these consecutive action level excursions on %(b) (4) of the (6) (4)) as per SOP-0067565.",
-      "detail": "b.The rejected (Bb) (4) were not manually inspected to verify that the(b) (4) were in poor quality prior to concluding that the root cause was due to the malfunction of the light and camera. 4.Your firm’s batch record is not designed to capture critical information in support of 4 which are used in the production of flu vaccine monovalent : Specifically, Master Batch Record, MABR-0009649, entitled (by (4) v10.0, was used to document step. monovalent bulk (Bb) (4). strain serotype H1N1, strain A/Norway/3 1694/2022 V1, is not designed to capture all verification steps performed during",
+      "deficiency": "Inadequate investigation was performed on the action level excursions on % (b) (4) of the [illegible] from the [illegible] during Jan 25 —Mar 8, 2023 recorded in the qualification report of the [illegible] from [illegible]: a.No deviation was initiated for these consecutive action level excursions on % (b) (4) of the (b) (4) as per SOP-0067565.",
+      "detail": "b.The rejected (b) (4) were not manually inspected to verify that the (b) (4) were in poor quality prior to concluding that the root cause was due to the malfunction of the light and camera.",
       "deficiency_ko": "(비공개)의 적격성평가 보고서에 기록된, 2023년 1월 25일 - 3월 8일 동안 (비공개)로부터의 (비공개)의 %(비공개)에 대한 조치 수준 이탈에 대해 부적절한 조사가 수행되었다: a. SOP-0067565 에 따라 (비공개)의 %(비공개)에 대한 이러한 연속적인 조치 수준 이탈에 대해 일탈이 개시되지 않았다.",
-      "detail_ko": "b. 불합격 처리된 (비공개)가 품질이 불량했음을 확인하기 위해 수동으로 검사되지 않은 채, 근본원인이 조명과 카메라의 오작동이라고 결론지어졌다. 4. 귀사의 배치기록은 독감 백신 단가 (비공개) 제조에 사용되는 (비공개)를 뒷받침하는 중요 정보를 포착하도록 설계되지 않았다: 구체적으로, (비공개) v10.0 라는 제목의 마스터 배치 기록 MABR-0009649 는 단계를 문서화하는 데 사용되었다. 단가 벌크 (비공개), 균주 혈청형 H1N1, 균주 A/Norway/3 1694/2022 V1 에 대해, 이 기록은 (비공개) 중 수행되는 모든 검증 단계를 포착하도록 설계되어 있지 않다."
+      "detail_ko": "b. 불합격 처리된 (비공개)가 품질이 불량했음을 확인하기 위해 수동으로 검사되지 않은 채, 근본원인이 조명과 카메라의 오작동이라고 결론지어졌다."
+     },
+     {
+      "number": "4",
+      "deficiency": "Your firm’s batch record is not designed to capture critical information in support of [redacted] which are used in the production of flu vaccine monovalent [redacted]:",
+      "detail": "Specifically, Master Batch Record, MABR-0009649, entitled [redacted] v10.0, was used to document [illegible] step [illegible] monovalent bulk [redacted], strain serotype H1N1, strain A/Norway/3 1694/2022 V1, is not designed to capture all verification steps performed during [redacted] of [redacted]. [redacted] such steps pertain to visual verifying that [redacted] is dosed into [redacted]. In a full batch [redacted] this verification step is performed [redacted]. However, in batch record MBR-0009649, it only allows for this step to be documented twice.",
+      "deficiency_ko": "회사의 배치 기록서는 인플루엔자 백신 단가 (비공개) 생산에 사용하는 (비공개)를 뒷받침하는 핵심 정보를 담도록 설계되어 있지 않다.",
+      "detail_ko": "구체적으로, 혈청형 H1N1, 균주 A/Norway/3 1694/2022 V1의 단가 벌크 (비공개) (판독 불가) 단계를 문서화하는 데 사용한 마스터 배치 기록서 MABR-0009649, 제목 (비공개), v10.0은 (비공개)의 (비공개) 중 수행하는 모든 확인 단계를 담도록 설계되어 있지 않다. (비공개) 이러한 단계는 (비공개)가 (비공개)에 투입되는지 육안으로 확인하는 것과 관련된다. 전체 배치 (비공개)에서 이 확인 단계는 (비공개) 수행된다. 그러나 배치 기록서 MBR-0009649에는 이 단계를 두 번만 문서화할 수 있게 되어 있다."
      }
     ],
     "inspectors": [
@@ -1261,7 +1282,7 @@
    "type_tag": "483",
    "headline_target": "CellTrans Islet Isolation facility",
    "title_issue": "규격 부적합 로트 출하 등 11건",
-   "summary": "FDA는 CellTrans Islet Isolation facility 세포·유전자치료제 제조소(FEI 3019202665)에 대한 06/11/2021 실사에서 관찰 11건을 지적했다. 불완전한 배치기록이나 출하 규격 부적합 상태의 최종 제품 로트 출하, 온도 이탈의 일탈 미보고, 무균공정·갱의 결함, 세척 주기 검증 미실시, 이산화탄소 가스 품질 미모니터링 등이 포함됐다.",
+   "summary": "FDA는 CellTrans Islet Isolation facility 세포·유전자치료제 제조소(FEI 3019202665)에 대한 06/11/2021 실사에서 관찰 12건을 지적했다. 불완전한 배치기록이나 출하 규격 부적합 상태의 최종 제품 로트 출하, 온도 이탈의 일탈 미보고, 무균공정·갱의 결함, 세척 주기 검증 미실시, 이산화탄소 가스 품질 미모니터링 등이 포함됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -1300,7 +1321,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 11,
+    "count": 12,
     "observations": [
      {
       "number": "1",
@@ -1366,10 +1387,17 @@
      },
      {
       "number": "10",
-      "deficiency": "Your firm has not assessed for impurities regarding single(b)(4) parts cs.(b)(4) and sterilize hat are used in manufacturing ofthe product.",
-      "detail": "* Your firm has not assessed for impurities for your drug product containers: (Specification (Specification Observation | 1 Your firm failed to establish (PY ®ompie program and did not retain samples for drug products for",
+      "deficiency": "Your firm has not assessed for impurities regarding single (b) (4) parts [illegible] (b) (4) and sterilize [illegible] that are used in manufacturing of the product.",
+      "detail": "* Your firm has not assessed for impurities for your drug product containers: [illegible]",
       "deficiency_ko": "귀사는 제품 제조에 사용되는 단일 (비공개) 부품, (비공개) 및 멸균 (비공개)에 대한 불순물을 평가하지 않았다.",
-      "detail_ko": "* 귀사는 의약품 용기에 대한 불순물을 평가하지 않았다: (규격) (규격) 관찰 | 1 귀사는 (비공개) 프로그램을 수립하지 못했고 의약품의 보관 시료를 보관하지 않았다."
+      "detail_ko": "* 귀사는 의약품 용기에 대한 불순물을 평가하지 않았다: (판독 불가)"
+     },
+     {
+      "number": "11",
+      "deficiency": "Your firm failed to establish [illegible] program and did not retain samples for drug products for [illegible]",
+      "detail": "",
+      "deficiency_ko": "회사는 (판독 불가) 프로그램을 수립하지 않았고 의약품 검체를 보관하지 않았다(뒷부분 판독 불가).",
+      "detail_ko": ""
      },
      {
       "number": "12",
@@ -1426,8 +1454,8 @@
     }
    },
    "en": {
-    "title_issue": "Out-of-spec lot release and 10 more",
-    "summary": "FDA cited 11 observations at CellTrans Islet Isolation facility, a cell and gene therapy manufacturer (FEI 3019202665), in an inspection on 06/11/2021. They include release of final product lots with incomplete batch records or failing release specifications, unreported temperature excursion deviations, aseptic process and gowning defects, no periodic verification of cleaning, and no monitoring of carbon dioxide gas quality.",
+    "title_issue": "Out-of-spec lot release and 11 more",
+    "summary": "FDA cited 12 observations at CellTrans Islet Isolation facility, a cell and gene therapy manufacturer (FEI 3019202665), in an inspection on 06/11/2021. They include release of final product lots with incomplete batch records or failing release specifications, unreported temperature excursion deviations, aseptic process and gowning defects, no periodic verification of cleaning, and no monitoring of carbon dioxide gas quality.",
     "implication": "Releasing final product with failing specifications or incomplete batch records shows that the quality unit's release decision function did not work. The lack of revalidation since the initial cleaning validation in 2018 and the gap in process gas quality control were also cited, so the maintained state after initial validation is worth checking.",
     "key_facts": [
      "Inspection date: 06/11/2021",
@@ -1625,7 +1653,7 @@
    "type_tag": "483",
    "headline_target": "Catalent Maryland, Inc",
    "title_issue": "PPQ 펌프 교정 부재·환경모니터링 누락",
-   "summary": "FDA가 유전자치료제 제조소 Catalent Maryland, Inc 실사(실사일 04/28/2025) 후 483을 발부했다. 판독된 관찰사항은 3건(3·4·6번)으로, 중요 공정 변수 판독에 쓰는 연동 펌프의 유지관리·교정 프로그램 부재, 양손 방식으로 쓰는 충전 시스템 부품의 생균 표면 채취 누락, PPQ 배치 실물 기록 대장 미제시다.",
+   "summary": "FDA가 유전자치료제 제조소 Catalent Maryland, Inc 실사(실사일 04/28/2025) 후 483을 발부했다. 관찰사항은 6건으로, 입고 원료의약품 확인시험 미실시, 무균 출하시험 검체의 시험 기한 미지정, 중요 공정 변수 판독에 쓰는 연동 펌프의 유지관리·교정 프로그램 부재, 양손 방식으로 쓰는 충전 시스템 부품의 생균 표면 채취 누락, 바이알 검사 작업자 적격성평가 절차 미흡, PPQ 배치 실물 기록 대장 미제시다.",
    "facts": [
     {
      "label": "발행일",
@@ -1651,7 +1679,7 @@
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
-    "관찰 수: 3건 판독(3번 설비 적격성, 4번 환경 모니터링, 6번 기록 보존)",
+    "관찰 수: 6건(원료의약품 확인시험, 무균시험 검체 기한, 설비 적격성, 환경 모니터링, 검사 작업자 적격성, 기록 보존)",
     "지적: 제조 설비 적격성평가 미흡, 환경 모니터링 미흡, 기록 보존 절차 미준수",
     "구체 내용: PPQ 배치용 연동 펌프에 정기 유지관리·교정·재인증 프로그램 없음",
     "실사일: 04/28/2025"
@@ -1676,10 +1704,10 @@
    },
    "en": {
     "title_issue": "No pump calibration in PPQ, EM gaps",
-    "summary": "FDA issued a Form 483 to Catalent Maryland, Inc, a gene therapy manufacturer, after an inspection ending 04/28/2025. Three observations (3, 4 and 6) were legible: no maintenance or calibration program for the peristaltic pumps used to read a critical process parameter, no viable surface sampling of filling system parts handled in an ambidextrous manner, and no log of the physical PPQ batch records.",
+    "summary": "FDA issued a Form 483 to Catalent Maryland, Inc, a gene therapy manufacturer, after an inspection ending 04/28/2025. The 6 observations cite no identity testing of incoming drug substance, no time limit for testing sterility samples, no maintenance or calibration program for the peristaltic pumps used to read a critical process parameter, no viable surface sampling of filling system parts handled in an ambidextrous manner, inadequate qualification procedures for vial inspection personnel, and no log of the physical PPQ batch records.",
     "implication": "Reading a critical process parameter only from a peristaltic pump display, with no calibration program for that pump, was cited as an equipment qualification gap. The case shows that calibration of process measurement equipment and logs of physical batch records are checked even at the PPQ stage.",
     "key_facts": [
-     "Observations legible: 3 (equipment qualification), 4 (environmental monitoring) and 6 (records retention)",
+     "Observations: 6 (drug substance identity testing, sterility sample time limit, equipment qualification, environmental monitoring, inspector qualification, records retention)",
      "Citation: Equipment not qualified; deficient environmental monitoring; records procedures not followed",
      "Detail: No routine maintenance, calibration or recertification program for peristaltic pumps used in PPQ batches",
      "Inspection date: 04/28/2025"
@@ -1692,8 +1720,22 @@
    },
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 3,
+    "count": 6,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "Identity testing is not conducted on the incoming drug substance used in the manufacture of the [redacted] drug product.",
+      "detail": "",
+      "deficiency_ko": "(비공개) 완제의약품 제조에 쓰는 입고 원료의약품의 확인시험을 하지 않는다.",
+      "detail_ko": ""
+     },
+     {
+      "number": "2",
+      "deficiency": "Written procedures for sterility release testing of [redacted] drug product are deficient in that they do not specify a time frame for samples to be tested.",
+      "detail": "Specifically, Document No. 03.0010 Revision No. 10 Effective date 04 Jan 2024 titled Shipment of QC samples does not specify a required time limit from sample collection to performing the tests.",
+      "deficiency_ko": "(비공개) 완제의약품의 무균 출하시험 절차서가 검체를 언제까지 시험해야 하는지 정하지 않았다.",
+      "detail_ko": "구체적으로, 문서 03.0010 개정 10(2024-01-04 시행) 'QC 검체 발송'은 검체 채취부터 시험 수행까지의 제한 시간을 정하지 않는다."
+     },
      {
       "number": "3",
       "deficiency": "Manufacturing equipment is not qualified for its intended use.",
@@ -1707,6 +1749,13 @@
       "detail": "Specifically, the 4. = on the filling system | are used in an ambidextrous manner during the filling of theow SSS« rg product. However, viable surface sampling of ox isnotperformed.| = gays(asi(atsé‘(isé‘is;ésésS*‘s*S monitored accordingto the Document No. 03.1005 Revision No. 09 Effective date 25 Jul 2024 titled Environmental Monitoring Program-B WI.",
       "deficiency_ko": "일상 환경 모니터링 프로그램이 미흡하다.",
       "detail_ko": "구체적으로, 충전 시스템의 (판독 불가)이(가) (판독 불가) 제품 충전 중 양손(ambidextrous) 방식으로 사용된다. 그러나 (판독 불가)에 대한 생균(viable) 표면 채취가 수행되지 않는다. (판독 불가)은(는) 환경 모니터링 프로그램 문서(문서번호 03.1005, 개정 09, 2024년 7월 25일 시행, \"Environmental Monitoring Program-B WI\")에 따라 모니터링된다."
+     },
+     {
+      "number": "5",
+      "deficiency": "Procedures for the qualification of personnel for [illegible] inspection of the drug product vials are inadequate.",
+      "detail": "Specifically, a. The particulate and [illegible] are not defined in the defects [illegible]; b. Not all defects [illegible] are representative of the vial format for operator training and qualifications. Specifically, the fill volumes used during routine, [illegible] inspection is significantly less than the actual product fill volume. c. The same defects [illegible] is used for the training as well as the qualification for the [illegible]. Both the 2-mL and the 10-mL defects [illegible] contain a high percentage of defects ([illegible] respectively). Too many defects can hinder effective training and qualification of the operators. d. The defects [illegible] are visibly marked and do not provide sufficient blinding of the operators during qualification.",
+      "deficiency_ko": "의약품 바이알의 (판독 불가) 검사를 하는 작업자의 적격성평가 절차가 부적절하다.",
+      "detail_ko": "구체적으로,\na. 결함품(판독 불가)에 미립자와 (판독 불가)가 정의되어 있지 않다.\nb. 작업자 교육과 적격성평가에 쓰는 결함품(판독 불가)이 모두 바이알 형태를 대표하는 것은 아니다. 구체적으로, 일상 (판독 불가) 검사 때 사용하는 충전량이 실제 제품 충전량보다 상당히 적다.\nc. 동일한 결함품(판독 불가)을 (판독 불가)의 교육과 적격성평가에 모두 사용한다. 2 mL와 10 mL 결함품(판독 불가)은 모두 결함품 비율이 높다(각각 (판독 불가)). 결함품이 지나치게 많으면 작업자의 교육과 적격성평가가 효과적으로 이루어지기 어려울 수 있다.\nd. 결함품(판독 불가)에 눈에 보이는 표시가 있어, 적격성평가 때 작업자에게 충분한 눈가림이 되지 않는다."
      },
      {
       "number": "6",
@@ -1872,7 +1921,7 @@
    "type_tag": "483",
    "headline_target": "Baxalta Belgium Manufacturing S.A.",
    "title_issue": "불량 재발 검토·BPDR 지연 보고",
-   "summary": "FDA가 허가 생물의약품 제조소 Baxalta Belgium Manufacturing S.A. 실사(실사일 05/31/2019) 후 483을 발부했다. 판독된 관찰사항은 3건(2·3·5번)으로, Gammagard Liquid·HyQvia 원자재 변경 후 재발한 육안검사 불량에 대한 검토 미흡, 바이알 파손 불만의 BPDR 지연 제출, 바이러스 전파·진균 감염 이상사례에 대한 품질 조사 미실시다.",
+   "summary": "FDA가 허가 생물의약품 제조소 Baxalta Belgium Manufacturing S.A. 실사(실사일 05/31/2019) 후 483을 발부했다. 관찰사항은 5건으로, 전산 시스템 입출력 확인 미흡, Gammagard Liquid·HyQvia 원자재 변경 후 재발한 육안검사 불량에 대한 검토 미흡, 바이알 파손 불만의 BPDR 지연 제출, 중대하고 예상하지 못한 이상사례의 보고 기한(15일) 초과, 바이러스 전파·진균 감염 이상사례에 대한 품질 조사 미실시다.",
    "facts": [
     {
      "label": "발행일",
@@ -1898,7 +1947,7 @@
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
-    "관찰 수: 3건 판독(2번 규격 부적합 검토, 3번 BPDR 지연, 5번 이상사례 품질 조사)",
+    "관찰 수: 5건(전산 입출력 확인, 규격 부적합 검토, BPDR 지연, 이상사례 보고 지연, 이상사례 품질 조사)",
     "지적: 중요 원자재 변경관리 평가 불충분, BPDR 미제출, 품질 조사 미실시",
     "구체 내용: 2017년 4~5월 바이알 파손 불만이 2018년 2월 13일에야 BPDR 로 제출",
     "실사일: 05/31/2019"
@@ -1922,10 +1971,10 @@
    },
    "en": {
     "title_issue": "Recurring rejects and late BPDRs",
-    "summary": "FDA issued a Form 483 to Baxalta Belgium Manufacturing S.A., a licensed biological manufacturer, after an inspection ending 05/31/2019. Three observations (2, 3 and 5) were legible: an inadequate review of visual inspection rejects that recurred after a raw material change for Gammagard Liquid and HyQvia, late BPDR submission for broken vial complaints, and no quality investigation of reported viral transmission and fungal infection events.",
+    "summary": "FDA issued a Form 483 to Baxalta Belgium Manufacturing S.A., a licensed biological manufacturer, after an inspection ending 05/31/2019. The 5 observations cite insufficient verification of computer system input and output, an inadequate review of visual inspection rejects that recurred after a raw material change for Gammagard Liquid and HyQvia, late BPDR submission for broken vial complaints, serious unexpected adverse events reported past the 15-day limit, and no quality investigation of reported viral transmission and fungal infection events.",
     "implication": "The central point is that rejects recurred after a change of source for a critical material, yet change control did not assess it adequately. For plasma-derived products, where adverse events can be linked to infection transmission, inspectors also checked whether complaints and adverse events led to timely quality investigations and BPDRs.",
     "key_facts": [
-     "Observations legible: 2 (failure review), 3 (late BPDRs) and 5 (adverse event quality investigations)",
+     "Observations: 5 (computer input/output checks, failure review, late BPDRs, late adverse event reports, adverse event quality investigations)",
      "Citation: Insufficient change control assessment of a critical material; BPDRs not submitted; no quality investigation",
      "Detail: Broken vial complaints from April and May 2017 were not submitted as BPDRs until 02/13/2018",
      "Inspection date: 05/31/2019"
@@ -1937,8 +1986,15 @@
    },
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 3,
+    "count": 5,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "Input to and output from the computer or related system of formulas or other records or data shall be checked for accuracy.",
+      "detail": "The degree of input/output verification was not sufficiently based on the complexity and reliability of the computer or related system. Specifically, a) Process Change PR1314817, implemented on 10Aug2018, was initiated to secure the [illegible] step [illegible] limiting settings [illegible]. This change, PR1314817, was implemented to avoid sudden [illegible] by limiting the increase of the [illegible] and decreasing the [illegible] according to the [illegible] of the system. As a result of an unexpected modification, this process change was unintentionally applied to the [illegible] sequence of the [illegible] of the [illegible], which led to a deviation to the routine [illegible] sequence, as the [illegible] modulating [illegible] remained [illegible] during the [illegible] sequence. This caused inappropriate [illegible] from [illegible] to the [illegible] Tank. Since December 2018, a [illegible] trend for endotoxins (LAL) for the [illegible] sample and for the Final Container samples were observed. The [illegible] trend for endotoxins was detected on [illegible] used for the manufacture of Gammagard Liquid, HyQvia, and Cuvitru, and involved [illegible] lots. The root cause was determined on February 22, 2019 and a BPDR was submitted to FDA on April 4, 2019. b) On June 10, 2018, a discrepancy was observed by an analyst between the limit recorded in the [illegible] system and the SOP LE12QC2102/SOP-048719 for the microbial testing of the [illegible] used for grade [illegible] interventions and [illegible] setup of the [illegible] line by the aseptic [illegible] operator. The introduction of the [illegible] and [illegible] testing positions, which corresponds to the [illegible] and the [illegible] (respectively), took place in 2009. A retrospective review found that two results were not identified as being Out of Limit during the [illegible] of Gammagard Liquid lot [illegible] sublot [illegible] and Gammagard Liquid lot [illegible]. Both test results were at [illegible]. The Gammagard Liquid lot [illegible] (expiration date June 24, 2020) and sublot [illegible] (expiration date June 24, 2020) were distributed in the US market. A Biological Product Deviation Report was submitted to the FDA on July 20, 2018 (tracking number: 2018-058). The limit in the [illegible] was corrected on June 29, 2018 (Deviation PR1308695).",
+      "deficiency_ko": "공식(formula) 또는 기타 기록이나 데이터에 대한 컴퓨터 또는 관련 시스템으로의 입력과 그로부터의 출력은 정확성을 확인해야 한다.",
+      "detail_ko": "입력/출력 확인의 정도가 컴퓨터 또는 관련 시스템의 복잡성과 신뢰성에 충분히 근거하지 않았다. 구체적으로, a) 2018년 8월 10일에 시행된 공정 변경 PR1314817은 (판독 불가) 제한 설정으로 (판독 불가) 단계를 안전하게 하기 위해 개시되었다. 이 변경 PR1314817은 시스템의 (판독 불가)에 따라 (판독 불가)의 증가를 제한하고 (판독 불가)을 감소시켜 갑작스러운 (판독 불가)을 방지하기 위해 시행되었다. 예상치 못한 수정의 결과로, 이 공정 변경이 (판독 불가)의 (판독 불가) 시퀀스에 의도치 않게 적용되었다. 이로 인해 (판독 불가) 시퀀스 중에 조절하는 (판독 불가)가 (판독 불가) 상태로 유지되어 일상적인 (판독 불가) 시퀀스에서 벗어나는 일탈이 발생했다. 이는 (판독 불가)에서 탱크로의 부적절한 (판독 불가)을 일으켰다. 2018년 12월 이후, (판독 불가) 검체와 최종 용기 검체에서 엔도톡신(LAL)의 (판독 불가) 경향이 관찰되었다. 엔도톡신의 (판독 불가) 경향은 Gammagard Liquid, HyQvia 및 Cuvitru의 제조에 사용되는 (판독 불가)에서 검출되었으며, (판독 불가) 로트가 관련되었다. 근본 원인은 2019년 2월 22일에 확인되었고, BPDR은 2019년 4월 4일에 FDA에 제출되었다. b) 2018년 6월 10일, 한 시험자가 무균 (판독 불가) 작업자의 (판독 불가) 등급 개입과 (판독 불가) 라인 셋업에 사용하는 (판독 불가)의 미생물 시험에 대해, 시스템에 기록된 한계와 SOP LE12QC2102/SOP-048719 사이의 불일치를 관찰했다. (각각 (판독 불가)와 (판독 불가)에 해당하는) (판독 불가) 및 (판독 불가) 시험 위치의 도입은 2009년에 이루어졌다. 소급 검토 결과, Gammagard Liquid 로트 (판독 불가) 서브로트 (판독 불가) 및 Gammagard Liquid 로트 (판독 불가)의 (판독 불가) 중 두 건의 결과가 한계 초과(Out of Limit)로 식별되지 않았음이 확인되었다. 두 시험 결과 모두 (판독 불가)였다. Gammagard Liquid 로트(유효기한 2020년 6월 24일)와 서브로트(유효기한 2020년 6월 24일)는 미국(US) 시장에 유통되었다. 생물의약품 일탈 보고서(Biological Product Deviation Report)는 2018년 7월 20일에 FDA에 제출되었다(추적 번호: 2018-058). (판독 불가)의 한계는 2018년 6월 29일에 시정되었다(일탈 PR1308695)."
+     },
      {
       "number": "2",
       "deficiency": "There is a failure to thoroughly review a batch or any of its components to meet any of its specifications Whether or not the batch has been already distributed.",
@@ -1952,6 +2008,13 @@
       "detail": "May 2017 and Were not submitted as BPDRs until February 13, 2018. Specifically. a) PRI194575. dated O3 April2017. reported 3 leaking damaged vials of Gammagard Liquid (10%. 10g. US). b) PR1198237. dated 20April2017. reported customer received one Gammagard Liquid (10%. 10g. US) broken vial. ¢) PR1205477. dated 24May2017, reported one Gammagard Liquid (10%. 30g. US) leaking/broken vial. EMPL AVFRISRHRNATIIRFo— Ss",
       "deficiency_ko": "Gammagard Liquid 바이알 파손에 관한 미국 비의료적 불만 4건이 2017년 4~5월에 발견되었으나,",
       "detail_ko": "2018년 2월 13일까지 BPDR(생물학적 제품 일탈 보고)로 제출되지 않았다. 구체적으로, a) 2017년 4월 3일자 PR1194575는 Gammagard Liquid(10%, 10g, 미국) 바이알 3개의 누출·손상을 보고했다. b) 2017년 4월 20일자 PR1198237은 고객이 Gammagard Liquid(10%, 10g, 미국) 파손 바이알 1개를 받았다고 보고했다. c) 2017년 5월 24일자 PR1205477은 Gammagard Liquid(10%, 30g, 미국) 바이알 1개의 누출·파손을 보고했다."
+     },
+     {
+      "number": "4",
+      "deficiency": "The following Serious Unexpected Adverse Events were submitted in excess of 50 Calendar Days, which is > 15 Calendar Day post marketing reporting requirement.",
+      "detail": "Specifically, a) Gammagard S/D - 4 Serious Unexpected Adverse Events - Avg. Reporting Time - 224 Days b) Cuvitru - 8 Serious Unexpected Adverse Events - Avg. Reporting Time - 169 Days c) HyQvia - 8 Serious Unexpected Adverse Events - Avg. Reporting Time - 115 Days d) Gammagard Liquid - 11 Serious Unexpected Adverse Events - Avg. Reporting Time - 301 Days",
+      "deficiency_ko": "시판 후 보고 기한은 15일인데, 중대하고 예상하지 못한 이상사례를 50일 넘겨 제출했다.",
+      "detail_ko": "구체적으로, a) Gammagard S/D 4건, 평균 보고 기간 224일 b) Cuvitru 8건, 평균 169일 c) HyQvia 8건, 평균 115일 d) Gammagard Liquid 11건, 평균 301일"
      },
      {
       "number": "5",
@@ -2657,8 +2720,15 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 7,
+    "count": 8,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "The CIP cleaning validation of Vessel [redacted] documented under Document [redacted] entitled “CIP for [redacted] vessel [redacted]” on [redacted] did not include a justification for not [redacted] an area of the vessel (vessel [redacted]) that is known to not be [redacted] by the [redacted].",
+      "detail": "This vessel is used to contain non-US plasma (not used for [redacted] as well as [redacted]. The [redacted] is used to [redacted] to and [redacted] the [redacted], centrifuges and for the swelling of the [redacted] used in the [redacted] manufacturing process.",
+      "deficiency_ko": "(비공개)에 “(비공개) 용기 (비공개)의 CIP”라는 제목의 문서 (비공개)로 기록된 용기 (비공개)의 CIP 세척 밸리데이션에는, (비공개)에 의해 (비공개)되지 않는 것으로 알려진 용기의 한 부위(용기 (비공개))를 (비공개)하지 않는 것에 대한 타당성 근거가 포함되어 있지 않았다.",
+      "detail_ko": "이 용기는 미국 외(non-US) 혈장을 담는 데 사용된다((비공개)에는 사용하지 않음 (판독 불가) (비공개)). (비공개)는 (비공개)와 원심분리기에 (비공개)하고 (비공개)하는 데, 그리고 (비공개) 제조 공정에 사용하는 (비공개)를 팽윤시키는 데 사용된다."
+     },
      {
       "number": "2",
       "deficiency": "The following deviations (Events) related to (b) (4) were not initiated in a timely manner or are otherwise inadequate: A.",
@@ -2826,7 +2896,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 4,
+    "count": 5,
     "observations": [
      {
       "number": "1",
@@ -2848,6 +2918,13 @@
       "detail": "Specifically: a. Numerous deviations were not addressed in a timely manner ( deviations :o be opened, - REVERSE OF THIS PAGE FORM F 483 (9/011) PREviuus hulTIONO%uLe r E",
       "deficiency_ko": "품질보증(QA)의 비효율적인 일탈 관리로 인해 조사가 지연되었고, 그에 대한 위험평가가 부적절하여 최종 결정과 조치에 악영향을 미쳤다.",
       "detail_ko": "구체적으로: a. 다수의 일탈이 제때 처리되지 않았다. (원문 상세가 여기서 끊김. 이후에는 FORM F 483 서식 푸터 잡음만 남아 있음)"
+     },
+     {
+      "number": "4",
+      "deficiency": "Retesting procedures (per SOP -000061 - Investigating Invalid and Out of Specification (OOS), version 3.0) for lot release testing do not provide clear procedures to determine retesting criteria for DS and DP.",
+      "detail": "Specifically, retesting plans do not specify the number of retests allowed and analytical samples may be retested without adequate justification or identification of root cause. For example, a. As observed in DEV-00258, [redacted] DP lots were retested multiple times for the presence of RCR due to repeated system suitability failures. No root cause was identified for these system suitability failures. All [redacted] DP product lots were released for clinical use, even though for [redacted] DP lot, a sample was [redacted] for RCR in one of the retests. b. As observed in DEV-00243, [redacted] DP lot was retested after the RCR test result was OOS with no system suitability failures. The DP sample was retested without identification of a root cause. The retest result was also OOS. Thus, the lot was rejected and no product from the lot was administered.",
+      "deficiency_ko": "로트 출하시험의 재시험 절차(SOP -000061 '무효 및 기준일탈(OOS) 조사', 3.0판)가 원료의약품과 완제의약품의 재시험 기준을 명확히 정하지 않았다.",
+      "detail_ko": "구체적으로, 재시험 계획에 허용 재시험 횟수가 없고, 충분한 근거나 근본 원인 확인 없이 분석 검체를 재시험할 수 있다. 예를 들면, a. DEV-00258에서 완제의약품 로트 (비공개)개를 시스템 적합성 실패가 되풀이된다는 이유로 RCR 존재 여부에 대해 여러 번 재시험했다. 시스템 적합성 실패의 근본 원인은 확인되지 않았다. (비공개) 완제의약품 로트의 검체가 재시험 한 번에서 RCR (비공개)였는데도 모든 로트를 임상용으로 출하했다. b. DEV-00243에서 완제의약품 로트 (비공개)개는 시스템 적합성 실패 없이 RCR 시험 결과가 기준일탈이었고, 근본 원인을 확인하지 않은 채 재시험했다. 재시험 결과도 기준일탈이어서 로트를 부적합 처리했고 이 로트의 제품은 투여되지 않았다."
      },
      {
       "number": "5",
@@ -3530,8 +3607,15 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 5,
+    "count": 6,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "The equipment and supplies used to work on or exposed to potentially pathogenic agents is not kept separate from the equipment and supplies used in product manufacturing as necessary to prevent cross contamination.",
+      "detail": "Specifically, A. You have not dedicated equipment or facilities for [redacted] manufacturing. B. On 20 JUN 2017 we observed consumables, taken from production, in the quarantine cage located in the [redacted] with \"Released\" status stickers.",
+      "deficiency_ko": "잠재적 병원성 물질을 다루거나 그에 노출된 설비·소모품을, 교차오염을 막는 데 필요한 만큼 제품 제조용 설비·소모품과 분리하지 않았다.",
+      "detail_ko": "구체적으로, A. (비공개) 제조에 전용 설비나 시설을 두지 않았다. B. 2017-06-20 (비공개)에 있는 격리 보관 구역에서, 생산에서 가져온 소모품에 '출하승인' 상태 스티커가 붙어 있는 것이 관찰됐다."
+     },
      {
       "number": "2",
       "deficiency": "Procedures designed to prevent microbiological contamination of pi products purporting to be sterile are not established, written, or followed.",
@@ -4142,8 +4226,15 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 5,
+    "count": 6,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "Maintenance of facilities and equipment used in the manufacture of biologics are deficient.",
+      "detail": "a. The facility and equipment used in the manufacture of Shingrix (Building [redacted]) are deficiently maintained to ensure the quality of the bulk drug substance. On November 4, 2024, November 5, and November 11, 2024, the following conditions were observed: i. [illegible] [redacted] liquid was observed to be leaking from [redacted] in Room [redacted] which is a [redacted] used for product [redacted]. ii. [redacted] residues were observed on the [redacted] which is used in downstream manufacturing of Shingrix and contained in Room [redacted]. This [redacted] shows accumulation of [redacted] residues suggestive of material egress from the [redacted]. This [redacted] is a [redacted] drug substance, [redacted] iii. [redacted] residues were observed on the [redacted] used in downstream manufacturing of Shingrix (Room [redacted]). The [redacted] displayed [redacted] discoloration. [redacted] - [redacted] displayed a [redacted] hue. [redacted] there was an accumulation of a [redacted] liquid. iv. [redacted] residues were observed on the [redacted] in Room [redacted] which is used for clean-in-place (CIP) and steam-in-place (SIP) of the [redacted]. v. [redacted] residue was observed between [redacted] [illegible]. Further, [redacted] streaking was observed below the [redacted] residue. vi. [redacted] residues were observed on [redacted] used to [redacted] in Room [redacted]. vii. [redacted] residue was observed on the [redacted] that is used to transfer media from [redacted] respectively, in Room [redacted]. viii. [redacted] remnants were observed on a [redacted] attached to [redacted] in Room [redacted]. ix. [redacted] residues were observed on the [redacted] used to [redacted] in Room [redacted] utilized for downstream purification. Since October 2022, 11 deviations associated with equipment leaking or dripping vessels or equipment in the same manufacturing area have been reported. Since the last preventive maintenance of the area, [illegible] drug substance lots have been manufactured. A product impact analysis of the [redacted] drug substance lots and a retrospective analysis of previous lots manufactured have not been performed. b. The facility and equipment used in the manufacture of Measles bulk drug substance (Building [redacted]) are not maintained in a good state of repair. Specifically, i. On November 07, 2024, deterioration of [redacted] was observed in the classified areas used to manufacture Measles bulk drug substance. Specifically, in Grade [illegible] areas (including Room [redacted]), the [redacted] were visible due to the deteriorated [redacted]. ii. On November 08, 2024, damage to a [redacted] used to [redacted] was observed behind the peeling [redacted] used for patching in classified Room [redacted]. iii. The speed of the [redacted] is not monitored during routine production or verified on a routine basis.",
+      "deficiency_ko": "생물학적제제(biologics) 제조에 사용하는 시설 및 설비의 유지관리가 미흡하다.",
+      "detail_ko": "a. Shingrix 제조에 사용되는 시설 및 설비((비공개)동)는 벌크 원료의약품의 품질을 보장하기 위한 유지관리가 미흡하다. 2024년 11월 4일, 11월 5일 및 2024년 11월 11일에 다음 상태가 관찰되었다: i. (비공개)실에서 제품 (비공개)에 사용하는 (비공개)인 (비공개)에서 (비공개) 액체가 누출되는 것이 관찰되었다. ii. Shingrix의 후속 제조에 사용되며 (비공개)실에 있는 (비공개)에서 (비공개) 잔류물이 관찰되었다. 이 (비공개)에는 (비공개)로부터의 물질 유출을 시사하는 (비공개) 잔류물이 축적되어 있다. 이 (비공개)은 (비공개) 원료의약품 (비공개)이다. iii. Shingrix의 후속 제조에 사용되는 (비공개)((비공개)실)에서 (비공개) 잔류물이 관찰되었다. (비공개)은 (비공개) 변색을 보였다. (비공개) - (비공개)은 (비공개) 색조를 띠었다. (비공개) (비공개) 액체가 축적되어 있었다. iv. (비공개)의 정치세척(CIP) 및 정치멸균(SIP)에 사용되는 (비공개)실의 (비공개)에서 (비공개) 잔류물이 관찰되었다. v. (비공개) 사이에서 (비공개) 잔류물이 관찰되었다. 또한 (비공개) 잔류물 아래에서 (비공개) 줄무늬 자국이 관찰되었다. vi. (비공개)실에서 (비공개)에 사용하는 (비공개) (비공개)에서 (비공개) 잔류물이 관찰되었다. vii. (비공개)실에서 각각 (비공개)로부터 배지를 이송하는 데 사용되는 (비공개)에서 (비공개) 잔류물이 관찰되었다. viii. (비공개)실의 (비공개)에 부착된 (비공개)에서 (비공개) 잔여물이 관찰되었다. ix. 후속 정제에 사용되는 (비공개)실에서 (비공개)에 사용하는 (비공개)에서 (비공개) 잔류물이 관찰되었다. 2022년 10월 이후 동일한 제조 구역에서 누출되는 설비 또는 용기나 설비의 적하와 관련된 일탈 11건이 보고되었다. 해당 구역의 마지막 예방정비 이후 (판독 불가) 원료의약품 로트가 제조되었다. (비공개) 원료의약품 로트에 대한 제품 영향 분석과 이전에 제조된 로트에 대한 소급 분석은 수행되지 않았다. b. 홍역(Measles) 벌크 원료의약품 제조에 사용되는 시설 및 설비((비공개)동)는 양호한 보수 상태로 유지되지 않는다. 구체적으로, i. 2024년 11월 07일, 홍역 벌크 원료의약품 제조에 사용되는 등급 구역에서 (비공개)의 열화가 관찰되었다. 구체적으로, Grade (비공개) 구역((비공개)실 포함)에서 열화된 (비공개)로 인해 (비공개)이 보였다. ii. 2024년 11월 08일, 등급 구역인 (비공개)실에서 보수에 사용한 벗겨진 (비공개) 뒤로 (비공개)에 사용하는 (비공개)의 손상이 관찰되었다. iii. (비공개)의 속도는 일상 생산 중에 모니터링되지 않으며 정기적으로 확인되지도 않는다."
+     },
      {
       "number": "2",
       "deficiency": "Critical utilitiesr (b) (4) utilized as productL(b) (4) in the manufacture of Shingrix are not adequately qualified or routinely monitored to ensure reproducible quality.",
@@ -5458,7 +5549,7 @@
    "type_tag": "483",
    "headline_target": "Serum Institute of India Pvt. Ltd.",
    "title_issue": "GDP·데이터 완전성 미흡 등 지적",
-   "summary": "FDA는 Serum Institute of India Pvt. Ltd. 생물의약품 제조소(FEI 3020223359)에 대한 04/19/2022 실사 483에서 GDP·데이터 완전성 관행 미흡을 첫 관찰로 지적했다. 추출된 관찰 5건에는 일탈·조사 보고 미흡, HEPA 필터 교체 일정 부재, 무균공정 구역 환경 모니터링 체계 미흡이 포함됐다.",
+   "summary": "FDA는 Serum Institute of India Pvt. Ltd. 생물의약품 제조소(FEI 3020223359)에 대한 04/19/2022 실사 483에서 GDP·데이터 완전성 관행 미흡을 첫 관찰로 지적했다. 관찰 11건에는 일탈·조사 보고 미흡, HEPA 필터 교체 일정 부재, 무균공정 구역 환경 모니터링 체계 미흡이 포함됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -5497,7 +5588,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 5,
+    "count": 11,
     "observations": [
      {
       "number": "1",
@@ -5514,6 +5605,27 @@
       "detail_ko": "후속 (비공개) 반응에 사용되는 DNA의 허용 가능한 품질과 양을 보장하기 위한 대조군이 초기 (비공개) 단계에 포함되어 있지 않다. b. SOP # 1003-0393-002의 표 1에 제시된 시험 결과 해석 지침은 (불충분하다)."
      },
      {
+      "number": "3",
+      "deficiency": "There is no data to demonstrate that the potency of the [redacted] reference standard Lot [redacted] used for potency determination of [redacted] and DP has no significant change between the initial qualification performed in September 2021 and the re-qualification of the [redacted] reference standard performed in January 2022.",
+      "detail": "",
+      "deficiency_ko": "(비공개) 및 DP의 역가 결정에 사용한 (비공개) 표준품 로트 (비공개)의 역가가 2021년 9월에 실시한 최초 적격성평가와 2022년 1월에 실시한 (비공개) 표준품 재적격성평가 사이에 유의한 변화가 없음을 입증하는 데이터가 없다.",
+      "detail_ko": ""
+     },
+     {
+      "number": "4",
+      "deficiency": "[illegible] batches [illegible] were manufactured with a process that is different from the [redacted] process submitted under the [redacted].",
+      "detail": "Due to the leakage observed during the [illegible] (Deviation M25/08/21/02), the [illegible] was harvested by [illegible] instead of the established process of [illegible]. However, there was no Process Performance Qualification data at Serum Institute to support using the [illegible] to harvest the [illegible] for the [redacted] process. The [illegible] harvest batch was used to produce [illegible] batches, and subsequently these [redacted] batches were used to formulate [illegible] DP lots and [redacted] out of [redacted] DP lots were released. In addition, [redacted] of the [redacted] batches was used to validate the [redacted] process with [illegible].",
+      "deficiency_ko": "(판독 불가) 배치를 (비공개)에 제출한 공정과 다른 공정으로 제조했다.",
+      "detail_ko": "(판독 불가) 중 관찰된 누출(일탈 M25/08/21/02) 때문에 정해진 공정 대신 (판독 불가) 방법으로 하베스트했다. 그러나 이 방법의 사용을 뒷받침하는 공정 성능 적격성평가 자료가 Serum Institute에 없었다. 이 하베스트 배치로 만든 배치들이 완제의약품 로트 제조에 쓰였고, 완제의약품 로트 (비공개)개 중 (비공개)개가 출하됐다. 또한 이 배치 중 (비공개)개는 (비공개) 공정 밸리데이션에 쓰였다."
+     },
+     {
+      "number": "5",
+      "deficiency": "There is inadequate data in the [illegible] use validation study to support a comparable [illegible] performance in the binding capacity of the [illegible] and removal of process impurities over the [illegible]",
+      "detail": "",
+      "deficiency_ko": "(판독 불가) 사용 밸리데이션 연구에 (판독 불가)의 결합 용량과 공정 불순물 제거 성능이 동등하게 유지됨을 뒷받침하는 자료가 부족하다(뒷부분 판독 불가).",
+      "detail_ko": ""
+     },
+     {
       "number": "6",
       "deficiency": "Reporting of deviations and investigations were deficient as follows; a Inconsistent categorization of recurring deviations: i.",
       "detail": "M11/01/22/04 was categorized as major deviation while M30/01/22/01 was categorized as a critical deviation with the same incident of media contamination due to|- clogging. ii, M23/08/21/01 and M15/01/22/01 were both categorized as major with the same incident of unusual peak observed in) ya L b. SOP for the reporting of deviations does not have instruction on the upgrading of the severity of deviation if a similar incident reoccurs. c. A|-_ {throughput study was performed to investigate the root cause ofthe clogged) - _| in deviations M11/01/22/04 and M23/08/21/01. The outcome of the study suggested that the current|- _|configuration is appropriate only for the etn and therefore) .., are recommended (| .. the current number of|- —_|used) forthe! 0 si usedinthe|.. |stepofthe_.. | bioreactor. The same iii study is also applicable to th process because the sam is used forthe)_|usedinthe|...|step; however, the firm did not re-evaluate ifan additional. _|maybeneededinthe| = ~—=S——S—S—Sst mitigate the potential contamination caused by the clogging off | d. Deviation M23/08/21/01 was initiated because an unusual peak was observed duringa | The sii ofthe was substantially different from th",
@@ -5527,11 +5639,32 @@
       "deficiency_ko": "정비에 대한 서면 절차에 고장 이전에 HEPA 필터를 교체하는 일정이 포함되어 있지 않다."
      },
      {
+      "number": "8",
+      "deficiency": "Equipment cleaning following preventive maintenance was not performed on the [redacted] used in [redacted] manufacturing.",
+      "detail": "As a result, [redacted] batch failed endotoxin testing.",
+      "deficiency_ko": "(비공개) 제조에 사용한 (비공개)에 대해 예방정비 후 설비 세척을 실시하지 않았다.",
+      "detail_ko": "그 결과 (비공개) 배치가 엔도톡신 시험에서 부적합 판정을 받았다."
+     },
+     {
+      "number": "9",
+      "deficiency": "Corrective actions are not completed in timely manner.",
+      "detail": "For example: a) [illegible] cycles were aborted three times due to low concentration of [illegible]. Preventive maintenance to be completed [illegible] cleaning of [illegible]. b) On 1/17/2022, leakage was observed in [illegible] equipment during [illegible] of [illegible]. This same [illegible] was used for [illegible]. SOP (#1012-0054) to be revised to include instruction to perform leak test [illegible] and preventive maintenance (PM) to be revised to include cleaning of [illegible] PM. This action and other PM actions (cleaning of [illegible] vendor evaluation) are still pending at the time of this inspection.",
+      "deficiency_ko": "시정조치(corrective action)가 적시에 완료되지 않는다.",
+      "detail_ko": "예를 들면: a) 낮은 (판독 불가) 농도로 인해 (판독 불가) 사이클이 세 번 중단되었다. 예방정비는 (판독 불가) 세척 후 (판독 불가) 완료할 예정이다. b) 1/17/2022에 (판독 불가)의 (판독 불가) 중 (판독 불가) 설비에서 누출이 관찰되었다. 이와 동일한 (판독 불가)이 (판독 불가)에 사용되었다. - 누출 시험을 수행하라는 지시를 포함하도록 SOP(#1012-0054)를 개정하고, (판독 불가)의 세척을 포함하도록 예방정비(PM)를 개정할 예정이다. 이 조치와 다른 PM 조치((판독 불가)의 세척, (판독 불가) 공급업체 평가)는 이번 실사 시점에도 여전히 미결 상태이다."
+     },
+     {
       "number": "10",
       "deficiency": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
       "detail": "Specifically, a) You do not perform) identification each time action level is reached for each[igs b) Your|. (did not consider manufacturing operations when determining sample locations. c) You do not perform complete investigations when an action level is reached to include root cause and corrective action. d) You do not have a system in place that allows for monitoring recurring wa to identify repeated significant organism,",
       "deficiency_ko": "무균 공정 구역의 환경 조건 모니터링 시스템이 미흡하다.",
       "detail_ko": "구체적으로, a) 귀사는 (비공개) 각각에 대해 조치 기준(action level)에 도달할 때마다 (비공개) 동정을 수행하지 않는다. b) 귀사의 (비공개)은(는) 시료 채취 위치를 결정할 때 제조 작업을 고려하지 않았다. c) 귀사는 조치 기준에 도달했을 때 근본 원인과 시정 조치를 포함하는 완전한 조사를 수행하지 않는다. d) 귀사에는 반복되는 (비공개)을(를) 모니터링하여 반복적으로 나타나는 유의한 균주를 식별할 수 있는 시스템이 없다."
+     },
+     {
+      "number": "11",
+      "deficiency": "The initial [illegible] fill validation did not follow the protocol for the total number of interventions including the following:",
+      "detail": "* Transfer of sterile filling [illegible] into [illegible] * Transfer of [illegible] into [illegible] * Connection of [illegible] container to [illegible] * Removal of [illegible] from [illegible]",
+      "deficiency_ko": "최초 (판독 불가) 충전 밸리데이션이 총 개입 횟수에 대해 프로토콜을 따르지 않았다.",
+      "detail_ko": "다음 개입이 포함된다. 멸균 충전 (판독 불가)를 (판독 불가)로 옮김, (판독 불가)를 (판독 불가)로 옮김, (판독 불가) 용기를 (판독 불가)에 연결, (판독 불가)에서 (판독 불가)를 제거."
      }
     ]
    },
@@ -5549,7 +5682,7 @@
    },
    "en": {
     "title_issue": "Weak GDP and data integrity practices",
-    "summary": "In the 483 from the 04/19/2022 inspection of the Serum Institute of India Pvt. Ltd. biological manufacturing site (FEI 3020223359), FDA cited inadequate GDP and data integrity practices as the first observation. The 5 extracted observations include inadequate deviation and investigation reporting, no HEPA filter replacement schedule, and an inadequate environmental monitoring system in aseptic processing areas.",
+    "summary": "In the 483 from the 04/19/2022 inspection of the Serum Institute of India Pvt. Ltd. biological manufacturing site (FEI 3020223359), FDA cited inadequate GDP and data integrity practices as the first observation. The 11 observations include inadequate deviation and investigation reporting, no HEPA filter replacement schedule, and an inadequate environmental monitoring system in aseptic processing areas.",
     "implication": "Inconsistent classification of repeated deviations signals that deviation classification criteria drive trend detection and decisions on preventing recurrence. Read together with the missing pre-failure HEPA filter replacement schedule, it points to a need to check for a preventive, not reactive, maintenance system.",
     "key_facts": [
      "Inspection date: 04/19/2022",
@@ -5989,7 +6122,7 @@
    "type_tag": "483",
    "headline_target": "Henogen SRL",
    "title_issue": "바이러스 벡터 제조 관리 데이터 부족",
-   "summary": "FDA가 Henogen SRL 바이러스 벡터 제조소(FEI 3005932318)를 11/22/2024 실사한 483이다. 발췌상 바이러스 벡터 제조에 관한 관리 데이터가 충분하지 않다는 지적으로 하류공정 배치기록(master record 000150367 v6.0) 등 관리기록이 거론됐으며, 관찰 상세는 공식원본 PDF 확인이 필요하다.",
+   "summary": "FDA가 Henogen SRL 바이러스 벡터 제조소(FEI 3005932318)를 11/22/2024 실사하고 관찰 1건을 지적한 483이다. 하류공정 배치기록(master record 000150367 v6.0)에 생산 수율 대조가 없고, 계산한 수율이 지나치게 높거나 낮을 때 조사하는 기준이 없다고 지적했다.",
    "facts": [
     {
      "label": "발행일",
@@ -6017,10 +6150,10 @@
    "key_facts": [
     "실사일: 11/22/2024",
     "시설 유형: Viral Vector Manufacturer",
-    "지적(발췌): 바이러스 벡터 제조 관련 관리 데이터 부족",
+    "관찰 1: 하류공정 배치기록에 생산 수율 대조가 없고, 수율이 지나치게 높거나 낮을 때의 조사 기준이 없음",
     "관련 기록: 하류공정 master record 000150367 v6.0"
    ],
-   "implication": "하류공정 배치기록이 지적 대상으로 거론된 것은 단계가 많은 바이러스 벡터 공정에서 각 단계의 관리 데이터가 배치기록에 담기는지를 FDA가 본다는 신호다. 지적의 구체 항목은 공식원본 PDF로 확인해 둘 필요가 있다.",
+   "implication": "하류공정 배치기록이 지적 대상으로 거론된 것은 단계가 많은 바이러스 벡터 공정에서 각 단계의 관리 데이터가 배치기록에 담기는지를 FDA가 본다는 신호다. 수율 이상을 조사로 잇는 기준 없이 바이러스 벡터 5개 배치를 제조한 점도 함께 적혔다.",
    "checks": [
     "하류공정 배치기록의 관리 데이터 기록 범위",
     "마스터 배치기록 개정본의 공정 반영 상태"
@@ -6030,11 +6163,11 @@
     "count": 1,
     "observations": [
      {
-      "number": "2",
-      "deficiency": "Toassist firms inspected in complying with the Acts and regulations enforced by the Food and Drug Administration.",
-      "detail": "Section 704(b) of the Federal Food, Drug, and Cosmetic Act (21 USC 374(b)) provides: \"Upon completion of any such inspection of a factory, warehouse, consulting laboratory, or other establishment, and prior to leaving the premises, the officer or employee making the inspection shall give to the owner, operator, or agent in charge a report in writing setting forth any conditions or practices observed by him which, in his judgment, indicate that any food, drug, device, or cosmetic in such establishment (1) consists in whole or in part of any filthy, putrid, or decomposed substance, or (2) has been prepared, packed, or held under insanitary conditions whereby it may have become contaminated with filth, or whereby it may have been rendered injurious to health. A copy of such report shall be sent promptly to the Secretary.\"",
-      "deficiency_ko": "실사를 받은 업체가 연방식품의약품화장품법(the Acts)과 식품의약국(FDA)이 시행하는 규정을 준수하도록 지원하기 위함.",
-      "detail_ko": "연방식품의약품화장품법 제704(b)조(21 USC 374(b))는 다음과 같이 규정한다. '공장, 창고, 자문 실험실 또는 기타 시설에 대한 실사가 끝나면 구내를 떠나기 전에, 실사를 수행한 공무원 또는 직원은 소유자, 운영자 또는 책임 대리인에게, 그 시설 내의 어떤 식품, 의약품, 기기 또는 화장품이 (1) 전부 또는 일부가 불결하거나 부패하거나 분해된 물질로 이루어져 있거나, (2) 오물에 오염되었을 수 있거나 건강에 해롭게 되었을 수 있는 비위생적 조건에서 조제, 포장 또는 보관되었음을 자신의 판단에 따라 나타내는 조건이나 관행을 기재한 서면 보고서를 교부하여야 한다. 그러한 보고서의 사본은 즉시 장관에게 송부되어야 한다.'"
+      "number": "1",
+      "deficiency": "There is a lack of adequate control data with regard to manufacturing of viral vector [redacted].",
+      "detail": "Specifically, the batch records (master record [redacted] 000150367 v6.0) or other control records for downstream processing which includes [illegible] do not include a reconciliation of production yield to account for viral [illegible]. Additionally, [redacted] operations are documented with a batch record (master record [redacted] 000184189 v5.0) which includes calculation of [redacted] yield by volume. However, there is no criteria for which an investigation would occur for excessively high or low yield calculated with the [redacted]. Since [redacted], five batches of the viral vector have been manufactured and [redacted] without exception criteria.",
+      "deficiency_ko": "바이러스 벡터 (비공개) 제조에 관한 적절한 관리 자료가 부족하다.",
+      "detail_ko": "구체적으로, 하류공정의 배치기록서(마스터 기록 000150367 v6.0)나 다른 관리 기록에 생산 수율 대조가 들어 있지 않다. 또한 (비공개) 작업의 배치기록서(마스터 기록 000184189 v5.0)는 부피 기준 (비공개) 수율을 계산하지만, 계산한 수율이 지나치게 높거나 낮을 때 조사를 시작하는 기준이 없다. (비공개) 이후 바이러스 벡터 5개 배치를 이런 예외 기준 없이 제조했다."
      }
     ],
     "inspectors": [
@@ -6079,12 +6212,12 @@
    },
    "en": {
     "title_issue": "Insufficient viral vector control data",
-    "summary": "This is a 483 from the 11/22/2024 inspection by FDA of the Henogen SRL viral vector manufacturing site (FEI 3005932318). The excerpt indicates insufficient control data for viral vector manufacture and mentions control records such as the downstream process batch record (master record 000150367 v6.0); details of the observations need to be confirmed in the official source PDF.",
-    "implication": "Naming the downstream process batch record as a subject of citation signals that FDA checks whether control data for each step of a multi-step viral vector process is captured in the batch record. The specific items cited should be confirmed in the official source PDF.",
+    "summary": "This is a 483 from the 11/22/2024 inspection by FDA of the Henogen SRL viral vector manufacturing site (FEI 3005932318). Its 1 observation cites a downstream process batch record (master record 000150367 v6.0) with no reconciliation of production yield, and no criteria for investigating excessively high or low calculated yield.",
+    "implication": "Naming the downstream process batch record as a subject of citation signals that FDA checks whether control data for each step of a multi-step viral vector process is captured in the batch record. The observation also notes that five viral vector batches were manufactured without such criteria.",
     "key_facts": [
      "Inspection date: 11/22/2024",
      "Facility type: Viral Vector Manufacturer",
-     "Citation (excerpt): Insufficient viral vector control data",
+     "Observation 1: no reconciliation of production yield in downstream batch records and no criteria for investigating excessively high or low yield",
      "Related record: Downstream process master record 000150367 v6.0"
     ],
     "checks": [
@@ -7605,8 +7738,15 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 1,
+    "count": 2,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "Control and maintenance of [redacted] are deficient.",
+      "detail": "Specifically, from 20[illegible], a total of 68 [illegible] events occurred to the [redacted] systems and/or their [redacted] systems on the manufacturing line. More than 30 events occurred over the last twelve months on the same manufacturing line.",
+      "deficiency_ko": "(비공개)의 관리와 유지보수가 미흡하다.",
+      "detail_ko": "구체적으로, (판독 불가) 기간에 제조라인의 (비공개) 시스템 또는 그 (비공개) 시스템에서 모두 68건의 (판독 불가) 사건이 발생했다. 같은 제조라인에서 최근 12개월 동안 30건 넘게 발생했다."
+     },
      {
       "number": "2",
       "deficiency": "Investigations (nonconformance reports) are not initiated in a timely manner after detection of a deviation according to (4) ‘SOP-32984, Nonconformance and CAPA Pharm Segment.",
@@ -8159,8 +8299,15 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 9,
+    "count": 10,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "The firm's investigation into [redacted] process interruptions for VIGIV bulk lots [redacted] was inadequate.",
+      "detail": "For example: A. The material leading to fouling of the [redacted] was not identified. The manufacturing process for VIGIV bulk lot [redacted] was reinitiated after the process automation stopped the process due to [redacted] across the [redacted]. This resulted in the stripping of the fouling material from the [redacted] and precluded identification of the fouling material. The subsequent VIGIV bulk lot [redacted] also demonstrated evidence of filter fouling. The manufacturing process was continued and no attempt was made to examine the [redacted] to identify material retained on the [redacted]. B. The corrective actions identified in CAPA 219683 as a result of investigations described in deviation 208223 and deviation [illegible]1915 failed to prevent [redacted] fouling in VIGIV bulk lot [redacted]. Specifically, exclusion of specific [redacted] lots of plasma did not preclude [redacted] fouling.",
+      "deficiency_ko": "VIGIV 벌크 로트 (비공개)의 (비공개) 공정 중단에 대한 회사의 조사가 미흡했다.",
+      "detail_ko": "예를 들어, A. (비공개)의 막힘을 일으킨 물질을 확인하지 않았다. (비공개) 양단의 (비공개) 때문에 공정 자동화 시스템이 공정을 멈춘 뒤, VIGIV 벌크 로트 (비공개)의 제조 공정을 다시 시작했다. 그 결과 막힘을 일으킨 물질이 (비공개)에서 떨어져 나가 그 물질을 확인할 수 없게 되었다. 이어서 제조한 VIGIV 벌크 로트 (비공개)에서도 필터 막힘의 흔적이 나타났다. 제조 공정은 그대로 진행되었고, (비공개)에 남은 물질을 확인하기 위해 (비공개)을 조사하려는 시도는 없었다. B. 일탈 208223과 일탈 (판독 불가)1915에 기술된 조사 결과에 따라 CAPA 219683에서 정한 시정조치는 VIGIV 벌크 로트 (비공개)의 (비공개) 막힘을 막지 못했다. 구체적으로, 특정 (비공개) 혈장 로트를 제외했는데도 (비공개) 막힘을 막지 못했다."
+     },
      {
       "number": "2",
       "deficiency": "There are no individual reject rates established for each defect category that is classified as(D)(4) The reject rate established is cumulative for all (b)(4) defects.",
@@ -12731,7 +12878,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 9,
+    "count": 10,
     "observations": [
      {
       "number": "1",
@@ -12750,9 +12897,16 @@
      {
       "number": "3",
       "deficiency": "Strict control is not exercised over labeling materials issued for use in the Yimmugo drug product labeling operations.",
-      "detail": "For example, the labeling materials used to label Yimmugo 10%, 100 mL, iot (b) (4) on December 7, 2023, were (1b) (4) on November 27, 2023, in room (b) (4) which can be accessed by over ®@ individuals including external contractors. 4, Procedures designed to monitor microbiological contamination are not established. For example, bioburden samples are not collected from (b) (4) such as the Yimmugo pH treated _(b) (4) — and (b) (4) after (b) (4).",
+      "detail": "For example, the labeling materials used to label Yimmugo 10%, 100 mL, lot (b) (4) on December 7, 2023, were (b) (4) on November 27, 2023, in room (b) (4) which can be accessed by over (b) (4) individuals including external contractors.",
       "deficiency_ko": "Yimmugo 의약품 표시 작업에 사용하도록 불출된 표시 자재에 대해 엄격한 관리가 이루어지지 않는다.",
-      "detail_ko": "예를 들어, 2023년 12월 7일 Yimmugo 10%, 100 mL, 로트 (비공개)를 표시하는 데 사용된 표시 자재는 2023년 11월 27일 (비공개)실에서 (비공개)되었으며, 이 방은 외부 계약업체를 포함해 (비공개)명이 넘는 사람이 출입할 수 있다. 4. 미생물 오염을 모니터링하도록 설계된 절차가 수립되어 있지 않다. 예를 들어, Yimmugo pH 처리 (비공개) 및 (비공개) 이후 (비공개) 등 (비공개)에서 생균수(bioburden) 시료가 채취되지 않는다."
+      "detail_ko": "예를 들어, 2023년 12월 7일 Yimmugo 10%, 100 mL, 로트 (비공개)를 표시하는 데 사용된 표시 자재는 2023년 11월 27일 (비공개)실에서 (비공개)되었으며, 이 방은 외부 계약업체를 포함해 (비공개)명이 넘는 사람이 출입할 수 있다."
+     },
+     {
+      "number": "4",
+      "deficiency": "Procedures designed to monitor microbiological contamination are not established.",
+      "detail": "For example, bioburden samples are not collected from [redacted] such as the Yimmugo pH treated [redacted] and [redacted] after [redacted].",
+      "deficiency_ko": "미생물 오염을 모니터링하도록 설계한 절차가 수립되어 있지 않다.",
+      "detail_ko": "예를 들어, Yimmugo pH 처리 (비공개) — 및 (비공개) 이후의 (비공개)과(와) 같은 (비공개)에서 바이오버든 검체를 채취하지 않는다."
      },
      {
       "number": "5",
@@ -12881,8 +13035,15 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 3,
+    "count": 4,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "Failure to establish a batch release protocol to include testing on the critical [illegible] products including [redacted] and [redacted].",
+      "detail": "Specifically, There is no yield and/or identity and bioburden tested to ensure the quality of the released batches.",
+      "deficiency_ko": "(비공개) 제품을 포함한 핵심 (판독 불가) 시험을 담은 배치 출하 프로토콜을 수립하지 않았다.",
+      "detail_ko": "구체적으로, 출하한 배치의 품질을 보증하는 수율·확인시험·바이오버든 시험이 없다."
+     },
      {
       "number": "2",
       "deficiency": "Procedures for deviations and corrective and preventive actions are not adequately established or implemented.",
@@ -13149,7 +13310,7 @@
    "type_tag": "483",
    "headline_target": "Fin Vector Oy",
    "title_issue": "계획된 일탈로 승인 공정 이탈 허용",
-   "summary": "FDA는 Fin Vector Oy 원료·완제 제조소(FEI 3010227150)에 대한 09/27/2022 실사에서 제조 수행·감독 자격 인력 부족을 첫 관찰로 지적했다. 추출된 관찰 4건에는 설비 정비 미흡, 계획된 일탈로 승인 공정 이탈을 허용하는 절차, 세척 설비 관리 미흡, 표시·포장 PQ 미완료가 포함됐다.",
+   "summary": "FDA는 Fin Vector Oy 원료·완제 제조소(FEI 3010227150)에 대한 09/27/2022 실사에서 제조 수행·감독 자격 인력 부족을 첫 관찰로 지적했다. 관찰 6건에는 설비 정비 미흡, 계획된 일탈로 승인 공정 이탈을 허용하는 절차, 세척 설비 관리 미흡, 표시·포장 PQ 미완료가 포함됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -13188,7 +13349,7 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 5,
+    "count": 6,
     "observations": [
      {
       "number": "1",
@@ -13212,10 +13373,17 @@
       "detail_ko": "예를 들어, 설비의 성능에 영향을 주지 않는 정기 유지관리 완료 또는 미해결 고장을 기다리는 동안 설비를 계속 사용하는 경우이다. 일탈 21457(발생일 2020년 10월 5일) 및 22315(발생일 2022년 6월 2일)는 Adstiladrin 제조 공정에 필요한 (비공개) 설비의 계속 사용과 관련하여 개시되었다. (비공개) 시설은 제안된 상업적 운영의 일부가 아니다."
      },
      {
+      "number": "4",
+      "deficiency": "Procedures designed to prevent [redacted] do not include adequate [illegible] effectiveness of the [redacted].",
+      "detail": "Specifically, [redacted] Decontamination System [illegible] frequency to confirm the [redacted] currently has no requirements for [redacted].",
+      "deficiency_ko": "(비공개)을 막기 위한 절차에 (비공개)의 효과에 관한 내용이 충분하지 않다(일부 판독 불가).",
+      "detail_ko": "구체적으로, (비공개) 제염 시스템은 (비공개)을 확인하는 주기에 대해 현재 (비공개) 요건이 없다."
+     },
+     {
       "number": "5",
-      "deficiency": "requency to confirm the (b) (41= currently has no requirements for (b) (4) Equipment used to clean drug product not adequately maintained.",
-      "detail": "Specifically, (b) (4) was visible inside the (b) ( used to clean the 04 (4)for the drug product Adstiladrin. Any potential impact to the product is unknown.",
-      "deficiency_ko": "(비공개)를 확인하는 주기에 대해 현재 (비공개)에 대한 요건이 없다. 의약품을 세척하는 데 사용되는 설비가 적절히 유지관리되지 않았다.",
+      "deficiency": "Equipment used to clean drug product not adequately maintained.",
+      "detail": "Specifically, (b) (4) was visible inside the (b) (4) used to clean the (b) (4) for the drug product Adstiladrin. Any potential impact to the product is unknown.",
+      "deficiency_ko": "의약품을 세척하는 데 사용되는 설비가 적절히 유지관리되지 않았다.",
       "detail_ko": "구체적으로, 의약품 Adstiladrin의 (비공개)를 세척하는 데 사용되는 (비공개) 내부에서 (비공개)가 눈에 보였다. 제품에 대한 잠재적 영향은 알려져 있지 않다."
      },
      {
@@ -13276,7 +13444,7 @@
    },
    "en": {
     "title_issue": "Planned deviations allow departure from process",
-    "summary": "At the Fin Vector Oy drug substance and drug product site (FEI 3010227150), inspected 09/27/2022, FDA cited as the first observation too few qualified personnel to perform and supervise manufacturing. Four extracted observations include inadequate equipment maintenance, a procedure allowing departures from the approved process as planned deviations, inadequate control of cleaning equipment, and incomplete labeling and packaging PQ.",
+    "summary": "At the Fin Vector Oy drug substance and drug product site (FEI 3010227150), inspected 09/27/2022, FDA cited as the first observation too few qualified personnel to perform and supervise manufacturing. The 6 observations include inadequate equipment maintenance, a procedure allowing departures from the approved process as planned deviations, inadequate control of cleaning equipment, and incomplete labeling and packaging PQ.",
     "implication": "Citing a procedure that lets departures from the approved process be documented as planned deviations raises concern that matters needing change control may be handled as deviations. With insufficient qualified staff and weak equipment maintenance also cited, check how staffing and equipment conditions relate to deviation occurrence.",
     "key_facts": [
      "Inspection date: 09/27/2022",
@@ -13473,14 +13641,56 @@
    ],
    "deterministic_detail": {
     "type": "fda_483_observations",
-    "count": 1,
+    "count": 7,
     "observations": [
+     {
+      "number": "1",
+      "deficiency": "Failure to follow standard operating procedures related to facility and GMP operations.",
+      "detail": "Specifically, a. On August 22, 2023, during the inspection tour in the warehouse located at 5780 E Shelby Drive, Memphis TN, we observed that the rejected raw material in Room [redacted] had no [redacted] reject label, as stipulated in CRL SOP-0560 “Raw material disposition procedure” that requires all reject material to be labeled with [redacted] reject label. b. On August 23, 2023, during the Day 6 [redacted] of the DP [redacted], the Line [redacted] operator was observed not following aseptic procedures outlined in SOP-0511 “Aseptic Behavior (Revision: 03)”, specifically steps 7.4.9, 7.4.10, 7.4.17.3 and 7.4.17.4. The following respective deviations were observed: i. Operator did not have a defined “clean side” and “dirty side” while working inside the biological safety cabinet (BSC). Discarded waste (such as [redacted] and [redacted] wrappers) were [illegible] of the BSC. ii. The [redacted] assembly was [illegible] of the [redacted] containing cell suspension and not at an angle, thus, disrupting First Air. iii. The same [redacted] assembly came into contact with the inside of the [redacted]. c. On August 24, 2023, during observation of drug product endotoxin testing in [redacted] Lab, we observed that SOP-0203 “Cleaning of the biological safety cabinet (BSC) — Non-GMP areas” Step 8.2.5 “Return the sash to its working height” was not properly followed after the interior walls of BSC were wiped. Sample handling was initiated with the sash above the working height. d. Procedure to grant employee access to restricted areas is not followed, specifically, [redacted] was not used as stipulated in SOP-0208 “Facility Access — Memphis (Revision: 02)”.",
+      "deficiency_ko": "시설과 GMP 운영에 관한 표준작업절차서를 따르지 않았다.",
+      "detail_ko": "구체적으로, a. 2023-08-22 멤피스 5780 E Shelby Drive 창고를 둘러볼 때, (비공개)실의 부적합 원료에 CRL SOP-0560 '원료 처분 절차'가 요구하는 (비공개) 부적합 라벨이 없었다. b. 2023-08-23 완제의약품 (비공개) 6일차 작업에서 작업자가 SOP-0511 '무균 행동(개정 03)'의 7.4.9, 7.4.10, 7.4.17.3, 7.4.17.4 단계를 따르지 않았다. i. 작업자가 생물안전작업대 안에서 '깨끗한 쪽'과 '더러운 쪽'을 정하지 않고 작업했다. ii. (비공개) 조립품을 세포 현탁액이 든 (비공개)에 대해 비스듬히 두지 않아 첫 공기(First Air)를 방해했다. iii. 같은 조립품이 (비공개) 안쪽에 닿았다. c. 2023-08-24 (비공개) 시험실의 완제의약품 엔도톡신 시험에서, 생물안전작업대 안쪽 벽을 닦은 뒤 '새시를 작업 높이로 되돌린다'는 SOP-0203 8.2.5 단계를 제대로 지키지 않고 새시가 작업 높이보다 높은 상태에서 검체를 다루기 시작했다. d. 직원의 제한 구역 출입 승인 절차를 따르지 않았다. SOP-0208 '시설 출입 — 멤피스(개정 02)'가 정한 (비공개)을 쓰지 않았다."
+     },
+     {
+      "number": "2",
+      "deficiency": "Appropriate containment of potential contaminates is deficient, specifically [illegible] of [illegible] the [redacted] Grade [redacted] manufacturing suite and the Grade [redacted] corridor for each of the [redacted] Grade [redacted] manufacturing suites (US).",
+      "detail": "",
+      "deficiency_ko": "잠재적 오염물질의 봉쇄가 미흡하다. Grade (비공개) 제조실과 각 제조실의 Grade (비공개) 복도에 관한 지적이다(일부 판독 불가).",
+      "detail_ko": ""
+     },
+     {
+      "number": "3",
+      "deficiency": "Control of aseptic conditions within the Grade [redacted] BSC are deficient.",
+      "detail": "Specifically, a. The cleaning and sanitization of various [redacted] used in Grade [redacted] BSC have not been validated. b. The sterile [redacted] do not [redacted] and are exposed inside the Grade [redacted] BSC during drug substance and drug product aseptic processing steps with [redacted] operations.",
+      "deficiency_ko": "Grade (비공개) 생물안전작업대 안의 무균 조건 관리가 미흡하다.",
+      "detail_ko": "구체적으로, a. Grade (비공개) BSC에서 사용하는 여러 (판독 불가)의 세척 및 소독이 밸리데이션되지 않았다. b. 멸균 (비공개)는 (판독 불가)하지 않으며, (비공개) 작업이 있는 원료의약품 및 완제의약품 무균 공정 단계 중에 Grade (비공개) BSC 내부에서 노출된다."
+     },
+     {
+      "number": "4",
+      "deficiency": "The Batch Production Record (BPR) and labels are not sterilized (e.g., by autoclave) prior to being transferred into the Grade [redacted] cleanroom suite.",
+      "detail": "",
+      "deficiency_ko": "배치 생산 기록서와 라벨을 Grade (비공개) 청정실로 들여오기 전에 멸균(예: 고압증기멸균)하지 않는다.",
+      "detail_ko": ""
+     },
      {
       "number": "5",
       "deficiency": "Inadequate SOP.",
-      "detail": "Specifically, CRL SOP-0667 “Cold Storage Alarm ResponseBydoes not describe the temperature and the| (b) (4)time limit when stored material is required to be moved to a new storage location upon freezer failures. Observation 6. Facility is not in a state ofgood repair, leading to pest control issues. Specifically, timely facility repairs at the warehouse located at 5780 E Shelby Drive, Memphis TN have not been performed. umn(D)I@)in 1found rusted at the was left inadequately repaired since January 2023, alongwith) (b) (4) in the(6)(4) and a in Room(®)@). This caused an increase in insect and pest (rodent) infestations as described in pest control reports by pest control management vendor for the period covering April-June 2023. On August 24, 2023, during warehouse inspection, it was observed that the(VA tacked a and had an allowing insects to enter the warehouse. Rust and damage were noted onlc) a additionally a wasp nest was observed on theen (°)1 C.) Observation 7. Visual inspection process qualification is deficient. Specifically, the defect challenge set used in training and qualification of the inspectors is not representative of final filled drug product vials, including clari",
-      "deficiency_ko": "SOP 가 부적절하다.",
-      "detail_ko": "구체적으로, CRL SOP-0667 '냉장 보관 알람 대응'은 냉동고 고장 시 보관 중인 물질을 새로운 보관 위치로 옮겨야 하는 온도와 시간 한계를 기술하지 않는다. 관찰 6. 시설이 양호한 수리 상태가 아니어서 해충 방제 문제가 발생하고 있다. 구체적으로, 테네시주 멤피스 5780 E Shelby Drive 에 위치한 창고의 시설 수리가 적시에 수행되지 않았다. 녹슨 채로 발견된 …이(가) 2023년 1월 이후 불충분하게 수리된 채 방치되었고, …과(와) 룸의 …도 함께 방치되었다. 이로 인해 해충 방제 업체의 2023년 4~6월 해충 방제 보고서에 기술된 바와 같이 곤충 및 해충(설치류) 출몰이 증가했다. 2023년 8월 24일 창고 점검 중, …이(가) 부족하고 곤충이 창고로 들어올 수 있는 …이(가) 있는 것이 관찰되었다. 녹과 손상이 확인되었고, 추가로 말벌 집이 관찰되었다. 관찰 7. 육안검사 공정 적격성평가가 미흡하다. 구체적으로, 검사원의 교육 및 적격성평가에 사용된 결함 챌린지 세트는 최종 충전 완제품 바이알을 대표하지 않으며, 투명도를 포함하여"
+      "detail": "Specifically, CRL SOP-0667 “Cold Storage Alarm Response” does not describe the temperature and the [redacted] time limit when stored material is required to be moved to a new storage location upon freezer failures.",
+      "deficiency_ko": "SOP가 부적절하다.",
+      "detail_ko": "구체적으로, CRL SOP-0667 '냉장 보관 경보 대응'은 냉동고 고장 때 보관 물질을 새 보관 장소로 옮겨야 하는 온도와 (비공개) 시간 한도를 정하지 않는다."
+     },
+     {
+      "number": "6",
+      "deficiency": "Facility is not in a state of good repair, leading to pest control issues.",
+      "detail": "Specifically, timely facility repairs at the warehouse located at 5780 E Shelby Drive, Memphis TN have not been performed. [illegible] found rusted at the [illegible] was left inadequately repaired since January 2023, along with [redacted] in the [redacted] and a [illegible] in Room [redacted]. This caused an increase in insect and pest (rodent) infestations as described in pest control reports by pest control management vendor for the period covering April-June 2023. On August 24, 2023, during warehouse inspection, it was observed that the [illegible] and had an [illegible] allowing insects to enter the warehouse. Rust and damage were noted on [illegible], additionally a wasp nest was observed on the [illegible].",
+      "deficiency_ko": "시설이 적절한 보수 상태로 유지되지 않아 방충·방서 관리 문제가 발생했다.",
+      "detail_ko": "구체적으로, 멤피스 5780 E Shelby Drive 창고의 시설 보수를 제때 하지 않았다. 녹슨 채 발견된 (판독 불가)가 2023년 1월부터 제대로 수리되지 않은 채 남아 있었고, (비공개)의 (비공개)와 (비공개)실의 (판독 불가)도 마찬가지였다. 방충·방서 위탁업체의 2023년 4~6월 보고서에 적힌 대로 곤충과 설치류 침입이 늘었다. 2023-08-24 창고 실사에서 곤충이 창고로 들어올 수 있는 (판독 불가)가 관찰됐다. 녹과 손상이 확인됐고 말벌집도 관찰됐다."
+     },
+     {
+      "number": "7",
+      "deficiency": "Visual inspection process qualification is deficient.",
+      "detail": "Specifically, the defect challenge set used in training and qualification of the inspectors is not representative of final filled drug product vials, including clarity of solution, vial type, and size.",
+      "deficiency_ko": "육안검사 공정의 적격성 평가가 미흡하다.",
+      "detail_ko": "구체적으로, 검사자 교육과 적격성평가에 쓰는 결함 시험 세트가 용액의 투명도, 바이알 종류, 크기를 포함해 최종 충전한 완제의약품 바이알을 대표하지 않는다."
      }
     ]
    },

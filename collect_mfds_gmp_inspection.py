@@ -7,6 +7,7 @@ HTML board, then best-effort extracts public attachment text.
 
 from __future__ import annotations
 
+import functools
 import io
 import re
 import time
@@ -16,6 +17,7 @@ import zipfile
 from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
+from pathlib import Path
 from typing import Any
 
 from grm_common import cap_health, env_flag, http_get_bytes, log
@@ -155,9 +157,37 @@ _DEFICIENCY_COLUMN_TOKENS = {
     "followup": ("비고", "후속", "조치"),
 }
 _DEFICIENCY_FIELDS = ("area", "severity", "legal_basis", "summary", "followup")
+# 여러 줄에 걸쳐 합쳐진 칸의 값을 아랫줄에도 적는 열. 채운 칸은 `merged_cells` 에 출처를 남긴다.
+_MERGED_FIELDS = ("area", "severity")
 _DEFICIENCY_TABLE_MAX_ROWS = 200  # 폭주 방어(정상 최대 수십 행)
 # 지적 표로 채택하려면 서로 다른 열이 최소 이만큼 매핑돼야 한다(붕괴 colmap 가드).
 _DEFICIENCY_MIN_COLUMNS = 3
+# [이어진 표 2026-12-28] 다음 쪽으로 넘어간 표에는 제목 줄이 다시 찍히지 않는 서식이 많다.
+# 열 경계가 이만큼 안에서 모두 겹칠 때만 앞 표의 제목 줄을 물려준다(같은 표는 1pt 안쪽).
+_CARRIED_EDGE_TOLERANCE_PT = 3.0
+# 표로 잡히지 않은 제목 줄을 다시 찾을 때, 글자 위로 이만큼 올려 칸의 윗선까지 담는다.
+_HEADER_SEARCH_MARGIN_PT = 30.0
+# 막대가 이만큼은 겹쳐야 그 줄에 닿은 것으로 본다(괘선 두께·반올림 오차 제외).
+_REDACTION_BAR_TOUCH_PT = 2.0
+# 요약 칸의 항목("- …할 것") 판정: 항목 표시, 같은 글줄로 볼 세로 차이, 첫머리로 볼 가로 차이.
+_ITEM_DASHES = "-–·∙•"
+_SYMBOL_TAIL_RE = re.compile(rf"(?<=\S)(?:\s+[{_ITEM_DASHES}]){{2,}}\s*$")  # 글 없이 되풀이된 항목 표시
+_ITEM_LINE_GAP_PT = 5.0
+_ITEM_START_TOLERANCE_PT = 4.0
+# 좁은 칸에서 낱말 중간에 바뀐 줄을 붙일 때 쓴다(`_is_split_word`·`_join_split_words`).
+_WORDS_PATH = Path(__file__).resolve().parent / "mfds_gmp_words.txt"
+_PARTICLES = frozenset("을 를 의 에 에서 에게 과 와 은 는 으로 로".split())
+_VERB_ENDINGS = frozenset("하여 하고 하는 하지 하도록 할 한 되도록 되지 되는 되어 된 될".split())
+_SPACED_BEFORE_VERB = ("을", "를", "도록", "게", "은", "는", "로", "여", "며", "한", "된", "할", "될", "의", "및")
+_ONE_LETTER_WORDS = frozenset(
+    "본 동 당 타 각 매 총 전 현 구 신 그 이 저 및 등 중 후 시 내 외 간 별 때 수 것 바 더 안 못 잘 또 즉 약 단 꼭 차 회 건 년 월 일".split())
+_SAME_LINE_PT = 3.0          # 같은 글줄로 볼 세로 차이
+_LINE_END_SPACE_PT = 3.0     # 줄 끝 빈칸은 칸 선에 걸릴 수 있다
+_DEFICIENCY_SEVERITIES = frozenset(("중대", "중요", "기타"))
+# 적힌 총 건수와 원문에 보이는 지적 줄(공백을 모두 뺀 본문 기준) — `deficiency_row_gap`.
+_STATED_TOTAL_RE = re.compile(
+    r"사항[분문]류:?((?:(?:중대|중요|기타|\*+)(?:\([A-Za-z]+\))?\d+건[,.]?)+)")
+_VISIBLE_ROW_RE = re.compile(r"(?:중대|중요|기타)\[별표")
 # 지적 표 추출을 시도하는 첨부 포맷. hwp-ole(구형 바이너리)은 여전히 제외한다.
 _DEFICIENCY_TABLE_FORMATS = ("pdf", "hwpx")
 
@@ -251,6 +281,8 @@ class _AttachmentParse:
     # [상세보기 결정론 승격 2026-07-02] periodic PDF 지적 표 구조 추출 결과 + 관측 상태.
     deficiencies: list[dict[str, str]] = field(default_factory=list)
     covered_words: int = 0   # 검은 막대에 덮인 단어 수(PDF). 0보다 크면 요약을 보류한다
+    withheld_rows: int = 0       # 가려져 싣지 않은 지적 줄 수(막대가 닿은 줄 + `0000` 줄)
+    unlocated_tables: int = 0    # 막대가 닿았는데 어느 줄인지 못 가려 통째로 뺀 지적 표 수
     deficiency_table_status: str = ""  # extracted|empty|unreadable|gate-degraded|parse-fail|skipped-type
 
 
@@ -458,6 +490,36 @@ def assess_deficiency_with_rows(text: str, table_row_count: int = 0) -> str:
     return base
 
 
+def stated_deficiency_total(text: str) -> int | None:
+    """결과서가 적은 지적 총 건수("지적(보완)사항 분류 : 중요 1건, 기타 7건" → 8). 없으면 None."""
+    match = _STATED_TOTAL_RE.search(re.sub(r"\s+", "", text or ""))
+    return sum(map(int, re.findall(r"(\d+)건", match.group(1)))) if match else None
+
+
+def deficiency_row_gap(payload: dict[str, Any]) -> str:
+    """원문에 보이는 지적 줄보다 읽은 줄이 적으면 그 까닭 문장, 아니면 "". PDF 없이 되산출한다.
+
+    원문의 지적 줄은 '중요 [별표 1] …' 처럼 중대도 바로 뒤에 근거가 오는 자리로 센다. 적힌
+    총 건수는 한 줄에 여러 지적이 든 결과서가 많아 같아야 하는 값이 아니다 — 총 건수가
+    있는데 한 줄도 못 읽었거나, 읽은 줄이 총 건수보다 많을 때만 어긋난 것으로 본다.
+    가려져 싣지 않은 줄(`gmp_deficiency_withheld_rows`)은 읽은 것으로 친다. 그 수를 남기기
+    전에 저장된 가려진 결과서는 견줄 수 없어 건너뛴다.
+    """
+    withheld = int(payload.get("gmp_deficiency_withheld_rows") or 0)
+    if not payload.get("gmp_deficiency_table_status") or (
+            payload.get("attachment_covered_words") and not withheld):
+        return ""
+    text = str(payload.get("attachment_text") or "")
+    rows = len(payload.get("gmp_deficiencies") or [])
+    seen = len(_VISIBLE_ROW_RE.findall(re.sub(r"\s+", "", text)))
+    stated = stated_deficiency_total(text)
+    accounted = rows + withheld
+    if accounted < seen or (stated and not accounted) or (stated is not None and rows > stated):
+        return (f"원문 지적 줄 {seen} · 적힌 총 건수 {'없음' if stated is None else stated}"
+                f" · 읽은 줄 {rows} · 가려져 싣지 않은 줄 {withheld}")
+    return ""
+
+
 def derive_table_status(text: str, table_row_count: int, deficiency: str) -> str:
     """저장된 행의 `gmp_deficiency_table_status` 를 수집 시점 규칙으로 되산출(PDF 불필요).
 
@@ -607,27 +669,72 @@ def _pdf_covered_word_rects(page: Any, bars: list[Any]) -> list[Any]:
     return covered
 
 
+def _is_row_piece(table_row: Any, key_edges: tuple[float, ...] = ()) -> bool:
+    """막대 테두리가 칸을 쪼개 생긴 조각 줄인가 — 칸 절반 이상이 None.
+
+    쪽 여백 때문에 빈 열이 더 잡힌 표는 멀쩡한 줄도 절반이 None 이다. `key_edges`(분야·구분·
+    근거 열의 왼쪽 x)에 제 칸이 하나라도 있으면 조각이 아니다. 모르면 조각으로 본다.
+    """
+    cells = list(getattr(table_row, "cells", None) or ())
+    if not cells or sum(not c for c in cells) * 2 < len(cells):
+        return False
+    return not any(abs(float(cell[0]) - x) <= _CARRIED_EDGE_TOLERANCE_PT
+                   for cell in cells if cell for x in key_edges)
+
+
+def _key_column_edges(
+    colmap: dict[str, int | None], edges: tuple[float, ...], column_count: int,
+) -> tuple[float, ...]:
+    """분야·구분·근거 열의 왼쪽 x 좌표. 열과 경계의 수가 안 맞으면 ()."""
+    if len(edges) != column_count + 1:
+        return ()
+    return tuple(edges[colmap[name]] for name in ("area", "severity", "legal_basis")
+                 if colmap.get(name) is not None)
+
+
+def _bar_touches(bar: Any, box: Any) -> bool:
+    """막대가 칸(표)에 실제로 걸쳤는가. 괘선에 살짝 닿은 정도는 세지 않는다."""
+    overlap = bar & box
+    return (not overlap.is_empty and overlap.width >= _REDACTION_BAR_TOUCH_PT
+            and overlap.height >= _REDACTION_BAR_TOUCH_PT)
+
+
 def _pdf_redacted_row_indices(
-    table: Any, row_count: int, covered: list[Any],
+    table: Any, row_count: int, covered: list[Any], bars: list[Any] | None = None,
 ) -> frozenset[int]:
-    """가려진 단어가 걸린 표 행 인덱스 집합. 행을 특정 못 하면 **표 전체**를 반환.
+    """가려진 표 행 인덱스 집합. 행을 특정 못 하면 **표 전체**를 반환."""
+    return _pdf_redacted_rows(table, row_count, covered, bars or [])[0]
+
+
+def _pdf_redacted_rows(
+    table: Any, row_count: int, covered: list[Any], bars: list[Any],
+    key_edges: tuple[float, ...] = (),
+) -> tuple[frozenset[int], bool]:
+    """(가려진 표 행 인덱스 집합, 어느 행인지 가렸는가). 못 가리면 (표 전체, False).
+
+    막대 아래 글자가 이미 지워진 결과서도 있다. 덮인 단어가 없어도 막대가 닿은 줄은 앞뒤가
+    끊긴 문장이라 싣지 않는다.
 
     ★fail-closed 다. 가림막이 있는 페이지에서 좌표를 행에 대응시키지 못하면 그건
     "안 가려졌다"가 아니라 "모른다"이고, 모르는 채로 내보내면 가드가 없는 것과 같다.
     가림막이 **없는** 페이지는 `covered` 가 비어 있어 여기 오기 전에 빠진다.
     """
-    if not covered:
-        return frozenset()
+    if not covered and not bars:
+        return frozenset(), True
     everything = frozenset(range(row_count))
     try:
         import fitz  # type: ignore[import-not-found]
         table_rows = list(table.rows)
         table_rect = fitz.Rect(table.bbox)
     except Exception:      # noqa: BLE001 — 기하 정보 없음 = 판정 불능
-        return everything
+        return everything, False
+    bars = [bar for bar in bars if _bar_touches(bar, table_rect)]
+    if not covered and not bars:
+        return frozenset(), True
     if len(table_rows) != row_count:           # extract() 와 행 수가 어긋나면 대응 불가
-        return everything
+        return everything, False
     hit: set[int] = set()
+    placed: set[int] = set()
     attributed: set[int] = set()
     for row_index, table_row in enumerate(table_rows):
         for cell in getattr(table_row, "cells", None) or ():
@@ -638,12 +745,28 @@ def _pdf_redacted_row_indices(
                 if _rect_mostly_inside(cell_rect, word_rect):
                     hit.add(row_index)
                     attributed.add(word_index)
+            for bar_index, bar in enumerate(bars):
+                if _bar_touches(bar, cell_rect):
+                    hit.add(row_index)
+                    placed.add(bar_index)
     # 완결성 검사 — 표 안에 있는데 **어느 칸에도** 안 붙은 가려진 단어가 남으면(병합 셀·
     # 좌표 누락) 어느 행이 오염됐는지 말할 수 없다 → 표 전체를 버린다.
     for word_index, word_rect in enumerate(covered):
         if word_index not in attributed and _rect_mostly_inside(table_rect, word_rect):
-            return everything
-    return frozenset(hit)
+            return everything, False
+    if len(placed) < len(bars):
+        return everything, False
+    # 막대 테두리가 칸을 쪼개면 한 지적이 여러 줄로 읽힌다(둘째 줄부터 칸 절반 이상이 None).
+    # 조각 하나라도 가려졌으면 그 지적의 조각을 모두 버린다.
+    group: list[int] = []
+    for row_index, table_row in enumerate([*table_rows, None]):
+        if table_row is not None and _is_row_piece(table_row, key_edges):
+            group.append(row_index)
+            continue
+        if hit.intersection(group):
+            hit.update(group)
+        group = [row_index]
+    return frozenset(hit), True
 
 
 def _match_deficiency_header(rows: list[list[str | None]]) -> tuple[int | None, dict[str, int | None]]:
@@ -682,7 +805,9 @@ def _normalize_deficiency_table(
     rows: list[list[str | None]],
     *,
     redacted_rows: frozenset[int] = frozenset(),
-) -> list[dict[str, str]]:
+    hidden_items: dict[int, int] | None = None,
+    merged_cells: dict[int, dict[str, str]] | None = None,
+) -> list[dict[str, Any]]:
     """`Table.extract()` 표(행=셀 리스트)를 지적사항 dict 목록으로 정규화(순수·결정론).
 
     헤더행·주석행(구조 컬럼 전무)·빈행·반복 헤더 제외. 각 행은 근거법령 또는 지적내용이
@@ -693,6 +818,9 @@ def _normalize_deficiency_table(
     전체를 훑으며 건너뛴다 — 슬라이스하면 인덱스가 헤더 위치만큼 밀린다.
     HWPX 경로는 좌표가 없어 항상 비어 있지만, 텍스트층 `0000…` 가림은 아래에서 두 경로가
     함께 걸러 낸다. 두 가드 모두 **행을 통째로 버린다**(근거는 상단 상수 블록 주석).
+
+    `hidden_items` = 일부 항목만 통째로 가려진 행의 가려진 항목 수. 그 행에만 같은 이름의
+    키로 남긴다. `merged_cells` = 합쳐진 칸에서 값을 옮겨 온 열과 출처(`_fill_merged_cells`).
     """
     if not rows:
         return []
@@ -719,10 +847,401 @@ def _normalize_deficiency_table(
         # 읽힌다. 정상 칸이 통째로 0 넷 이상인 경우는 없으므로 오탐 여지가 없다.
         if any(_is_zero_masked(rec[field_name]) for field_name in _DEFICIENCY_FIELDS):
             continue
+        if hidden_items and row_index in hidden_items:
+            rec["hidden_items"] = hidden_items[row_index]
+        if merged_cells and row_index in merged_cells:
+            rec["merged_cells"] = merged_cells[row_index]
         out.append(rec)
         if len(out) >= _DEFICIENCY_TABLE_MAX_ROWS:
             break
     return out
+
+
+def _hidden_item_count(
+    page: Any, row_rect: Any, cell_rect: Any, bars: list[Any], covered: list[Any],
+) -> tuple[int, bool]:
+    """(통째로 가려진 항목 수, 마지막이 가려졌는가). 남은 항목이 온전하지 않으면 (0, False).
+
+    요약 칸에 "- …할 것" 항목이 여럿이고 그중 몇 개만 통째로 가려진 줄은 남은 항목이
+    온전한 지적이다. 다음을 모두 지킬 때만 그렇게 본다: 막대가 항목 첫머리에서 시작하고,
+    막대와 같은 줄에 보이는 글이 없고, 막대 다음 글이 새 항목으로 시작하고, 막대 아래
+    글자가 지워졌다. 막대는 모두 요약 칸 안에 있어야 한다.
+    """
+    slack = _REDACTION_BAR_TOUCH_PT
+    if any(not (word & row_rect).is_empty for word in covered):
+        return 0, False
+    bars = [bar for bar in bars if _bar_touches(bar, row_rect)]
+    if not bars or any(
+            bar.x0 < cell_rect.x0 - slack or bar.x1 > cell_rect.x1 + slack
+            or bar.y0 < cell_rect.y0 - slack or bar.y1 > cell_rect.y1 + slack for bar in bars):
+        return 0, False
+    marks = [((bar.y0 + bar.y1) / 2, bar.x0, "") for bar in bars]
+    for x0, y0, x1, y1, text, *_rest in page.get_text("words"):
+        if (cell_rect.x0 <= (x0 + x1) / 2 <= cell_rect.x1
+                and cell_rect.y0 <= (y0 + y1) / 2 <= cell_rect.y1):
+            marks.append(((y0 + y1) / 2, x0, text))
+    lines: list[list[tuple[float, float, str]]] = []
+    for mark in sorted(marks):
+        if lines and mark[0] - lines[-1][-1][0] <= _ITEM_LINE_GAP_PT:
+            lines[-1].append(mark)
+        else:
+            lines.append([mark])
+    firsts = [min(line, key=lambda mark: mark[1]) for line in lines]
+    dashes = [x for _y, x, text in firsts if text[:1] in _ITEM_DASHES and text]
+    if not dashes:
+        return 0, False
+    starts = [x <= min(dashes) + _ITEM_START_TOLERANCE_PT for _y, x, _text in firsts]
+    hidden = [any(not text for _y, _x, text in line) for line in lines]
+    shown = [bool("".join(text for _y, _x, text in line).strip(_ITEM_DASHES)) for line in lines]
+    if any(h and s for h, s in zip(hidden, shown)) or not any(shown) or not starts[0]:
+        return 0, False
+    if any(hidden[i] != hidden[i - 1] and not starts[i] for i in range(1, len(lines))):
+        return 0, False
+    return sum(h and s for h, s in zip(hidden, starts)), hidden[-1]
+
+
+def _pdf_page_tables(page: Any) -> list[Any]:
+    """쪽의 표를 위에서 아래 순서로. 제목 줄이 글로는 있는데 표로 안 잡히면 그 아래만 다시 찾는다.
+
+    첫 쪽 여백의 로고가 짧은 세로선 수백 개라, 쪽 전체에서 찾으면 표의 세로선이 그쪽에
+    끌려가 지적 표가 통째로 사라진다. 다시 찾은 결과는 지적 표 제목 줄이 있을 때만 쓴다.
+    """
+    tables = list(page.find_tables().tables)
+    if any(_match_deficiency_header(t.extract())[0] is not None for t in tables):
+        return tables
+    lines: dict[int, list[Any]] = {}
+    for word in page.get_text("words") or ():
+        lines.setdefault(round((word[1] + word[3]) / 8), []).append(word)
+    for key in sorted(lines):
+        near = lines[key] + lines.get(key + 1, [])
+        text = "".join(str(w[4]) for w in sorted(near, key=lambda w: w[0]))
+        if not all(token in text for token in ("분야", "구분", "근거")):
+            continue
+        import fitz  # type: ignore[import-not-found]
+        top = min(w[1] for w in near) - _HEADER_SEARCH_MARGIN_PT
+        found = list(page.find_tables(
+            clip=fitz.Rect(page.rect.x0, top, page.rect.x1, page.rect.y1)).tables)
+        if any(_match_deficiency_header(t.extract())[0] is not None for t in found):
+            return [t for t in tables if t.bbox[3] <= top] + found
+    return tables
+
+
+@dataclass
+class _CarriedTable:
+    """다음 쪽 표가 물려받을 앞 표의 모양. `last_kept` = 마지막 줄이 산출에 남았는가."""
+    header: list[str | None]
+    colmap: dict[str, int | None]
+    edges: tuple[float, ...]
+    page: int
+    last_kept: bool = False
+    last_ends_hidden: bool = False   # 마지막 줄이 가려진 항목으로 끝났는가
+    last_open: bool = False          # 마지막 글줄이 낱말 중간에서 끝났을 수 있는가
+    last_area: str = ""              # 마지막 줄의 분야 — 다음 쪽 첫 줄의 빈 분야 칸이 물려받는다
+
+
+def _table_column_edges(table: Any) -> tuple[float, ...]:
+    """표의 세로 경계 x 좌표(왼쪽→오른쪽). 칸이 가장 많은 줄에서 잰다. 못 재면 ()."""
+    best: list[Any] = []
+    try:
+        for row in table.rows:
+            cells = [c for c in row.cells if c]
+            if len(cells) > len(best):
+                best = cells
+        return tuple(float(c[0]) for c in best) + (float(best[-1][2]),) if best else ()
+    except Exception:      # noqa: BLE001 — 좌표를 모르면 물려주지 않는다
+        return ()
+
+
+@functools.lru_cache(maxsize=1)
+def _known_words() -> frozenset[str]:
+    """실사 문서 둘 이상에서 **줄 중간에** 온전히 나온 낱말. 파일이 없으면 빈 집합(아무것도 붙이지 않는다)."""
+    try:
+        return frozenset(_WORDS_PATH.read_text(encoding="utf-8").split())
+    except OSError:
+        return frozenset()
+
+
+def _is_split_word(left: str, right: str) -> bool:
+    """꽉 찬 줄이 빈칸 글자 없이 끝났을 때, 두 글줄 사이가 낱말 중간인가. 애매하면 False.
+
+    한글 문서는 띄어쓰기 자리에서 줄이 바뀌면 줄 끝에 빈칸 글자를 남기지만, 그 빈칸이 칸
+    밖으로 밀리면 남지 않는다. 그래서 빈칸이 없다는 것만으로는 붙이지 않고 낱말을 본다.
+    """
+    words = _known_words()
+    before, after = re.search(r"[가-힣]+$", left), re.match(r"[가-힣]+", right)
+    if not (words and before and after):
+        return False
+    head, tail = before.group(), after.group()
+    if tail in _PARTICLES:
+        return True
+    if tail in _VERB_ENDINGS or tail == "이":
+        # "관리를|할", "않도록|할", "평가가|되지", "관련한|이 장비" 는 띄어 쓰는 자리다.
+        return not (head.endswith(_SPACED_BEFORE_VERB) or head[:-1] in words and head[-1] in "이가"
+                    or tail == "이" and head not in words)
+    known = (head in words) + (tail in words)
+    if head + tail in words:
+        return known < 2
+    return known == 0 and min(len(head), len(tail)) == 1 and not {head, tail} & _ONE_LETTER_WORDS
+
+
+def _merged_value(text: str | None) -> str:
+    """합쳐진 칸에서 옮겨 적어도 되는 값. 기호('-*'·'**')나 가려진 값은 옮기지 않는다."""
+    value = _clean_deficiency_cell(text)
+    return value if re.search(r"[가-힣]", value) and not _is_zero_masked(value) else ""
+
+
+def _fill_merged_cells(
+    table: Any, rows: list[list[str | None]], colmap: dict[str, int | None],
+    edges: tuple[float, ...], first: int, marks: list[Any], above_area: str = "", start: int = 0,
+) -> dict[int, dict[str, str]]:
+    """합쳐진 분야·중대도 칸의 값을 그 칸이 걸친 아랫줄에 적는다(`rows` 를 고친다).
+
+    {줄: {열: 출처}} 를 돌려준다. 출처 `merged` = 같은 쪽에서 칸이 실제로 이 줄까지 걸쳐 있다.
+    `prev_page` = 쪽의 첫 줄이고 분야만 비었다 — 앞 쪽 마지막 줄의 분야(`above_area`)를 잇는다.
+    제 칸이 따로 있는데 빈 줄은 원문이 빈칸이므로 그대로 둔다. 중대도는 쪽을 넘겨 잇지 않는다.
+    `marks` = 막대와 가려진 단어의 자리. 거기에 닿은 칸의 값은 옮기지 않는다. `start` 앞의 줄은
+    앞 쪽 지적의 뒷부분이라 채우지 않는다.
+    """
+    filled: dict[int, dict[str, str]] = {}
+    if len(rows) != len(table.rows):
+        return filled
+    import fitz  # type: ignore[import-not-found]
+    before = [list(row) for row in rows]
+    def blank(index: int, column: int | None) -> bool:
+        return column is None or not _clean_deficiency_cell(before[index][column])
+    for name in _MERGED_FIELDS:
+        column = colmap.get(name)
+        if column is None or column + 1 >= len(edges):
+            continue
+        middle = (edges[column] + edges[column + 1]) / 2
+        for index in range(max(first, start), len(rows)):
+            if not blank(index, column):
+                continue
+            y = (table.rows[index].bbox[1] + table.rows[index].bbox[3]) / 2
+            source, cell = next(
+                ((i, c) for i in range(index, first - 1, -1) for c in table.rows[i].cells
+                 if c and c[0] <= middle <= c[2] and c[1] <= y <= c[3]), (None, None))
+            if source is None or any(_bar_touches(mark, fitz.Rect(cell)) for mark in marks):
+                continue
+            value, origin = _merged_value(before[source][column]), "merged"
+            if (not value and name == "area" and source == first and blank(first, column)
+                    and (index > first or not blank(first, colmap.get("severity")))):
+                value, origin = above_area, "prev_page"
+            if value:
+                rows[index][column] = value
+                filled.setdefault(index, {})[name] = origin
+    return filled
+
+
+def _join_split_words(
+    page: Any, table: Any, rows: list[list[str | None]], column: int | None,
+    edges: tuple[float, ...],
+) -> bool:
+    """요약 칸에서 낱말 중간에 바뀐 줄을 붙인다(`rows` 를 고친다). 마지막 글줄이 낱말 중간일 수 있으면 True.
+
+    글자는 바꾸지 않고 줄바꿈만 없앤다. 줄을 원문 좌표와 못 맞추면 그대로 둔다(빈칸이 된다).
+    """
+    if column is None or len(rows) != len(table.rows):
+        return False
+    import fitz  # type: ignore[import-not-found]
+    chars = [
+        ((c["bbox"][1] + c["bbox"][3]) / 2, c["bbox"][0], c["bbox"][2], c["c"])
+        for block in page.get_text("rawdict", flags=fitz.TEXT_PRESERVE_WHITESPACE)["blocks"]
+        for line in block.get("lines", ()) for span in line["spans"] for c in span["chars"]]
+    last_open = False
+    for row, place in zip(rows, table.rows):
+        last_open = False
+        cell = place.cells[column] if len(row) == len(place.cells) and column < len(place.cells) else None
+        if cell is None and column + 1 < len(edges):
+            cell = (edges[column], place.bbox[1], edges[column + 1], place.bbox[3])
+        text = row[column] if column < len(row) else None
+        if not (cell and text):
+            continue
+        lines: list[list[tuple[float, float, float, str]]] = []
+        for char in sorted(c for c in chars if cell[1] <= c[0] < cell[3]
+                           and cell[0] <= c[1] < cell[2] + _LINE_END_SPACE_PT):
+            if lines and char[0] - lines[-1][-1][0] <= _SAME_LINE_PT:
+                lines[-1].append(char)
+            else:
+                lines.append([char])
+        ends: list[tuple[str, bool, float, float]] = []   # 글, 빈칸으로 끝남, 오른쪽 끝, 글자 너비
+        for line in lines:
+            line.sort(key=lambda c: c[1])
+            seen = [c for c in line if c[3].strip()]
+            if seen:
+                ends.append(("".join(c[3] for c in seen), not line[-1][3].strip(),
+                             seen[-1][2], max(c[2] - c[1] for c in seen)))
+        right = max((end[2] for end in ends), default=0.0)
+        parts = text.split("\n")
+        joined, at = parts[0], 0
+        for index, part in enumerate(parts):
+            compact = re.sub(r"\s+", "", part)
+            found = next((i for i in range(at, len(ends)) if ends[i][0] == compact), None)
+            full = False
+            if found is not None:
+                at = found + 1
+                _text, spaced, x1, width = ends[found]
+                full = not spaced and right - x1 <= width and cell[2] - x1 <= width * 1.5
+            if index + 1 < len(parts):
+                after = parts[index + 1]
+                joined += ("" if full and _is_split_word(part, after) else "\n") + after
+            else:
+                last_open = full
+        row[column] = joined
+    return last_open
+
+
+def _drop_bare_symbols(row: dict[str, Any]) -> dict[str, Any]:
+    """기호뿐인 중대도는 빈칸으로 두고, 지적 끝에 기호만 되풀이된 꼬리('- - -')를 뗀다.
+
+    문장 안과 항목 머리의 '-', 끝에 하나만 붙은 '-' 는 그대로 둔다. 가린 표시(`*`)는 꼬리가 아니다.
+    """
+    severity, summary = str(row.get("severity") or ""), str(row.get("summary") or "")
+    fixed = {"severity": severity if re.search(r"[0-9A-Za-z가-힣]", severity) else "",
+             "summary": _SYMBOL_TAIL_RE.sub("", summary) if re.search(r"[가-힣]", summary) else summary}
+    return {**row, **{k: v for k, v in fixed.items() if k in row}}
+
+
+def keep_stored_wording(stored: Any, today: Any) -> Any:
+    """저장된 지적 줄과 **빈칸만** 다른 오늘 줄은 저장된 글을 그대로 둔다. 순수 함수.
+
+    지적 번호가 문장으로 정해지므로, 우리 쪽 빈칸 처리가 바뀌었다고 이미 공개된 글과 번호가
+    바뀌면 안 된다. 글자가 다르거나 새로 읽은 줄은 오늘 글을 쓴다. 합쳐진 칸에서 옮겨 온 값
+    (`merged_cells`)만 다른 줄도 저장된 글을 둔다 — 그 값도 지적 문장에 들어간다. 칸이 밀려 저장된
+    줄도 알아보도록 칸을 나누지 않고 이어 붙인 글로 견준다. 기호 정리(`_drop_bare_symbols`) 전에
+    저장된 줄도 같은 줄로 본다. 저장된 줄을 바로잡는 일은 따로 한다.
+    """
+    if not isinstance(stored, list) or not isinstance(today, list):
+        return today
+    def compact(row: dict[str, Any], skip: Any = ()) -> str:
+        row = _drop_bare_symbols(row)
+        return re.sub(r"\s+", "", "".join(
+            str(row.get(k) or "") for k in _DEFICIENCY_FIELDS if k not in skip))
+    known: dict[str, list[dict[str, Any]]] = {}
+    for row in stored:
+        if isinstance(row, dict):
+            known.setdefault(compact(row), []).append(row)
+    out = []
+    for row in today:
+        old = known.get(compact(row)) if isinstance(row, dict) else None
+        if old is None and isinstance(row, dict) and row.get("merged_cells"):
+            old = known.get(compact(row, row["merged_cells"]))
+            if old:
+                row = {k: v for k, v in row.items() if k != "merged_cells"}
+        out.append({**row, **{k: old[0][k] for k in _DEFICIENCY_FIELDS if k in old[0]}} if old else row)
+        if old and len(old) > 1:
+            old.pop(0)
+    return out
+
+
+def _fit_carried_columns(
+    rows: list[list[str | None]], edges: tuple[float, ...], target: tuple[float, ...],
+) -> list[list[str | None]] | None:
+    """이어진 표의 칸을 앞 표의 열에 맞춘다. 맞지 않으면 None.
+
+    쪽 테두리나 글머리표 때문에 세로선이 더 잡힌 표가 있다. 앞 표의 세로선이 **모두**
+    그 안에 있어야 하고, 앞 표 바깥에 놓이는 칸은 비어 있어야 한다.
+    """
+    if len(target) <= _DEFICIENCY_MIN_COLUMNS or any(len(r) != len(edges) - 1 for r in rows):
+        return None
+    at: list[int] = []
+    for x in target:
+        near = min(range(len(edges)), key=lambda i: abs(edges[i] - x), default=None)
+        if near is None or abs(edges[near] - x) > _CARRIED_EDGE_TOLERANCE_PT:
+            return None
+        at.append(near)
+    if any(_clean_deficiency_cell(c) for row in rows for c in (*row[:at[0]], *row[at[-1]:])):
+        return None
+    return [[" ".join(c for c in row[a:b] if c) or None for a, b in zip(at, at[1:])]
+            for row in rows]
+
+
+def _continues_table(
+    carried: _CarriedTable | None, page_no: int,
+    rows: list[list[str | None]] | None,
+) -> bool:
+    """제목 줄 없는 표가 바로 앞 쪽 지적 표의 이어진 부분인가. 순수 함수.
+
+    `rows` 는 앞 표의 열에 맞춘 줄이다(`_fit_carried_columns`, 안 맞으면 None). 쪽이 바로
+    이어지고(사이에 다른 표가 끼면 호출부가 `carried` 를 비운다), 중대도 칸에
+    중대·중요·기타가 있어야 한다. 예외는 둘이다: 갈린 뒷부분만 넘어온 표, 그리고 합쳐진 중대도 칸이
+    쪽을 넘어와 그 칸이 통째로 빈 표(모든 줄의 근거에 '별표'가 있을 때만). 하나라도 어긋나면 다른
+    표로 보고 물려주지 않는다.
+    """
+    if carried is None or page_no != carried.page + 1 or not rows:
+        return False
+    severity = carried.colmap.get("severity")
+    if severity is None or any(len(row) != len(carried.header) for row in rows):
+        return False
+    if any(_clean_deficiency_cell(row[severity]) in _DEFICIENCY_SEVERITIES for row in rows):
+        return True
+    basis = carried.colmap.get("legal_basis")
+    if basis is not None and all(not _clean_deficiency_cell(row[severity])
+                                 and "별표" in _clean_deficiency_cell(row[basis]) for row in rows):
+        return True
+    return all(_is_split_row(row, carried.colmap) for row in rows)
+
+
+def _tail_row_count(rows: list[list[str | None]], colmap: dict[str, int | None]) -> int:
+    """이어진 쪽 첫머리에서 앞 지적의 뒷부분인 줄 수.
+
+    둘째 줄부터는 근거와 지적이 모두 적혀 있으면 새 지적이다 — 합쳐진 분야·중대도 칸이 쪽을
+    넘어오면 그 두 칸은 새 지적에서도 비어 있다.
+    """
+    needed = [colmap[name] for name in ("legal_basis", "summary") if colmap.get(name) is not None]
+    return next((i for i, row in enumerate(rows) if not _is_split_row(row, colmap)
+                 or (i and all(_clean_deficiency_cell(row[c]) for c in needed))), len(rows))
+
+
+def _repeated_header_tail_count(
+    rows: list[list[str | None]], first: int, colmap: dict[str, int | None],
+) -> int:
+    """제목 줄이 되풀이된 쪽에서 앞 지적의 뒷부분인 줄 수 — 지적 칸 말고는 모두 빈 첫머리 줄.
+
+    제목 줄이 있으면 새 표일 수도 있어, 근거 칸까지 비어 있을 때만 뒷부분으로 본다. 막대가 쪼갠
+    줄은 지적 칸도 비어 읽히므로 글이 있는지는 따지지 않는다.
+    """
+    summary = colmap.get("summary")
+    if summary is None:
+        return 0
+    def tail(row: list[str | None]) -> bool:
+        return not any(
+            _clean_deficiency_cell(cell) for i, cell in enumerate(row) if i != summary)
+    return next((i for i, row in enumerate(rows[first:]) if not tail(row)), len(rows) - first)
+
+
+def _is_split_row(row: list[str | None], colmap: dict[str, int | None]) -> bool:
+    """쪽 경계에서 갈린 지적의 뒷부분인가 — 이어진 쪽의 첫 줄에 분야와 중대도가 모두 없다."""
+    return not any(_clean_deficiency_cell(row[index])
+                   for index in (colmap.get("area"), colmap.get("severity")) if index is not None)
+
+
+def _hwpx_grid(tbl: Any) -> tuple[list[list[str]], dict[tuple[int, int], int]]:
+    """HWPX 표 → (열 자리를 맞춘 줄들, {(줄, 열): 그 자리까지 걸친 칸이 시작한 줄}).
+
+    위아래로 합쳐진 칸은 첫 줄에만 적혀 있어, 칸을 차례로 읽으면 아랫줄 값이 왼쪽으로 밀린다.
+    칸마다 적힌 자리(`cellAddr`·`cellSpan`)로 놓는다. 자리가 없는 표는 적힌 차례대로 읽는다.
+    """
+    def kind(e: Any) -> str:
+        return e.tag.rsplit("}", 1)[-1]
+    lines = [[tc for tc in tr if kind(tc) == "tc"] for tr in tbl if kind(tr) == "tr"]
+    def text(tc: Any) -> str:
+        return " ".join(e.text for e in tc.iter() if kind(e) == "t" and e.text).strip()
+    placed: dict[tuple[int, int], str] = {}
+    spans: dict[tuple[int, int], int] = {}
+    try:
+        for tc in (tc for line in lines for tc in line):
+            at = next(e for e in tc if kind(e) == "cellAddr")
+            size = next(e for e in tc if kind(e) == "cellSpan")
+            row, col = int(at.get("rowAddr")), int(at.get("colAddr"))
+            placed[row, col] = text(tc)
+            for below in range(row + 1, row + int(size.get("rowSpan"))):
+                spans[below, col] = row
+    except (StopIteration, TypeError, ValueError):
+        return [[text(tc) for tc in line] for line in lines], {}
+    width = max((col for _row, col in placed), default=-1) + 1
+    height = max([len(lines), *(row + 1 for row, _col in (*placed, *spans))])
+    return [[placed.get((r, c), "") for c in range(width)] for r in range(height)], spans
 
 
 def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
@@ -745,7 +1264,7 @@ def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
     도형이 없다는 뜻은 아니다 — hwpx 셀 위에 도형을 덧그린 문서가 나오면 이 경로에도
     같은 계열의 가드가 필요해진다(현재 16문서 전건에서는 미관측).
     """
-    tables: list[list[list[str]]] = []
+    tables: list[tuple[list[list[str]], dict[tuple[int, int], int]]] = []
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
             names = sorted(
@@ -761,30 +1280,60 @@ def _extract_hwpx_deficiency_table(data: bytes) -> list[dict[str, str]]:
                 for tbl in root.iter():
                     if tbl.tag.rsplit("}", 1)[-1] != "tbl":
                         continue
-                    rows: list[list[str]] = []
-                    for tr in tbl:
-                        if tr.tag.rsplit("}", 1)[-1] != "tr":
-                            continue
-                        rows.append([
-                            " ".join(e.text for e in tc.iter()
-                                     if e.tag.rsplit("}", 1)[-1] == "t" and e.text).strip()
-                            for tc in tr if tc.tag.rsplit("}", 1)[-1] == "tc"
-                        ])
+                    rows, spans = _hwpx_grid(tbl)
                     if rows:
-                        tables.append(rows)
+                        tables.append((rows, spans))
     except (zipfile.BadZipFile, Exception):        # noqa: B014 — 첨부 붕괴는 degrade
         return []
     out: list[dict[str, str]] = []
-    for rows in tables:
-        out.extend(_normalize_deficiency_table(rows))
-    return out
+    for rows, spans in tables:
+        header_idx, colmap = _match_deficiency_header(rows)
+        filled: dict[int, dict[str, str]] = {}
+        for name in _MERGED_FIELDS if header_idx is not None else ():
+            column = colmap.get(name)
+            for (row, col), source in spans.items():
+                value = _merged_value(rows[source][col]) if col == column and source > header_idx else ""
+                if value:
+                    rows[row][col] = value
+                    filled.setdefault(row, {})[name] = "merged"
+        out.extend(_normalize_deficiency_table(rows, merged_cells=filled))
+    return [_drop_bare_symbols(row) for row in out]
 
 
-def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, str]]:
+def _partly_hidden_rows(
+    page: Any, table: Any, rows: list[int], bars: list[Any], covered: list[Any],
+    key_edges: tuple[float, ...], columns: tuple[dict[str, int | None], tuple[float, ...]],
+) -> dict[int, tuple[int, bool]]:
+    """가려진 줄 가운데 남은 항목이 온전한 줄 → (가려진 항목 수, 마지막이 가려졌는가)."""
+    import fitz  # type: ignore[import-not-found]
+    colmap, edges = columns
+    summary = colmap.get("summary")
+    if summary is None or summary >= len(edges):
+        return {}
+    found: dict[int, tuple[int, bool]] = {}
+    for index in rows:
+        # 막대 테두리가 줄을 조각낸 곳은 칸 글이 온전히 읽혔다고 볼 수 없다.
+        if index + 1 < len(table.rows) and _is_row_piece(table.rows[index + 1], key_edges):
+            continue
+        cell = next((c for c in table.rows[index].cells if c and abs(
+            float(c[0]) - edges[summary]) <= _CARRIED_EDGE_TOLERANCE_PT), None)
+        if cell is None:
+            continue
+        count, ends_hidden = _hidden_item_count(
+            page, fitz.Rect(table.rows[index].bbox), fitz.Rect(cell), bars, covered)
+        if count:
+            found[index] = (count, ends_hidden)
+    return found
+
+
+def _extract_deficiency_table(
+    data: bytes, doc_id: str = "", withheld: dict[str, int] | None = None,
+) -> list[dict[str, str]]:
     """PDF 바이트에서 지적사항 표를 결정론 추출(PyMuPDF find_tables). 없으면 [].
 
     페이지 걸친 다중 표를 누적. 개별 표/페이지 파싱 예외는 건너뛰되(부분 성공 우선),
     문서 열기 실패는 상위로 전파(호출부가 parse-fail 로 강등). OCR·LLM 없음.
+    `withheld` 를 주면 가려져 싣지 않은 줄 수(rows)와 줄을 못 가린 표 수(tables)를 담는다.
 
     ★[가림막 가드 2026-08-27] 검은 막대에 덮인 단어가 든 행은 산출에서 제외한다. 막대는
     글자를 지운 게 아니라 위에 덧그린 벡터라 `get_text()` 가 아래를 읽어 버리기 때문이다
@@ -799,33 +1348,147 @@ def _extract_deficiency_table(data: bytes, doc_id: str = "") -> list[dict[str, s
         return []
     out: list[dict[str, str]] = []
     guarded_rows = 0
+    unlocated_tables = 0
+    unread_pages: list[int] = []
+    carried: _CarriedTable | None = None
     with fitz.open(stream=data, filetype="pdf") as doc:
         if doc.needs_pass or doc.is_encrypted:
             return []
-        for page in doc:
+        for page_no, page in enumerate(doc, start=1):
             try:
-                finder = page.find_tables()
-                tables = list(finder.tables)
+                tables = _pdf_page_tables(page)
             except Exception:
                 continue
             if not tables:
                 continue
-            covered = _pdf_covered_word_rects(page, _pdf_redaction_bars(page))
+            bars = _pdf_redaction_bars(page)
+            covered = _pdf_covered_word_rects(page, bars)
             for table in tables:
                 try:
                     extracted = table.extract()
                 except Exception:
+                    carried = None
                     continue
-                redacted = _pdf_redacted_row_indices(table, len(extracted), covered)
-                guarded_rows += len(redacted)
-                out.extend(_normalize_deficiency_table(extracted, redacted_rows=redacted))
+                header_idx, colmap = _match_deficiency_header(extracted)
+                edges = _table_column_edges(table)
+                if header_idx is not None:
+                    key_edges = _key_column_edges(colmap, edges, len(extracted[header_idx]))
+                else:
+                    key_edges = _key_column_edges(
+                        carried.colmap, carried.edges, len(carried.header)) if carried else ()
+                redacted, located = _pdf_redacted_rows(
+                    table, len(extracted), covered, bars, key_edges)
+                # 조각은 앞줄에 딸린 것이라 세지 않는다.
+                whole = [i for i in redacted
+                         if not (located and _is_row_piece(table.rows[i], key_edges))]
+                partial = _partly_hidden_rows(
+                    page, table, whole if located else [], bars, covered, key_edges,
+                    (colmap, edges) if header_idx is not None else
+                    (carried.colmap, carried.edges) if carried else ({}, ()))
+                lead = 0
+                first = 0                # `extracted` 에서 앞 지적의 뒷부분이 시작하는 줄
+                before = carried
+                marks = [*bars, *covered]
+                above = carried.last_area if carried and carried.page + 1 == page_no else ""
+                if header_idx is not None:
+                    first = header_idx + 1
+                    if not (carried and len(edges) == len(carried.edges) and all(
+                            abs(a - b) <= _CARRIED_EDGE_TOLERANCE_PT
+                            for a, b in zip(edges, carried.edges))):
+                        above = ""
+                    elif carried.page + 1 == page_no and carried.colmap == colmap:
+                        lead = _repeated_header_tail_count(extracted, first, colmap)
+                    carried = _CarriedTable(extracted[header_idx], colmap, edges, page_no)
+                    filled = _fill_merged_cells(
+                        table, extracted, colmap, edges, first, marks, above, first + lead)
+                    last_open = _join_split_words(page, table, extracted, colmap.get("summary"), edges)
+                elif _continues_table(carried, page_no, fitted := (
+                        _fit_carried_columns(extracted, edges, carried.edges)
+                        if carried else None)):
+                    extracted = fitted
+                    last_open = _join_split_words(
+                        page, table, extracted, carried.colmap.get("summary"), carried.edges)
+                    lead = _tail_row_count(extracted, carried.colmap)
+                    filled = _fill_merged_cells(
+                        table, extracted, carried.colmap, carried.edges, 0, marks, above, lead)
+                else:
+                    if any(_clean_deficiency_cell(cell) in _DEFICIENCY_SEVERITIES
+                           for index, row in enumerate(extracted) if index not in redacted
+                           for cell in row):
+                        unread_pages.append(page_no)
+                    carried = None
+                    continue
+                if lead:
+                    # 첫머리의 `lead` 줄은 앞 쪽 마지막 지적의 뒷부분이다. 앞뒤 어느 한쪽이라도
+                    # 가려졌으면 둘 다 버린다 — 남은 반쪽만 실으면 온전한 지적처럼 읽힌다.
+                    for index in range(lead if before.last_kept else 0):
+                        tail = {name: _clean_deficiency_cell(extracted[first + index][column])
+                                for name, column in before.colmap.items() if column is not None}
+                        cut = (index == 0 and before.last_ends_hidden
+                               and tail.get("summary", "")[:1] not in tuple(_ITEM_DASHES))
+                        if cut or redacted.intersection(range(first, first + lead)) or any(
+                                map(_is_zero_masked, tail.values())):
+                            out.pop()
+                            guarded_rows += 1
+                            before.last_kept = False
+                            break
+                        for name, text in tail.items():
+                            split = (index == 0 and name == "summary" and before.last_open
+                                     and _is_split_word(out[-1][name], text))
+                            out[-1][name] = f"{out[-1][name]}{'' if split else ' '}{text}".strip()
+                    extracted = extracted[:first] + extracted[first + lead:]
+                    def shift(i: int) -> int:
+                        return i - lead if i >= first + lead else i
+                    gone = range(first, first + lead)
+                    redacted = frozenset(shift(i) for i in redacted if i not in gone)
+                    whole = [shift(i) for i in whole if i not in gone]
+                    partial = {shift(i): v for i, v in partial.items() if i not in gone}
+                    filled = {shift(i): v for i, v in filled.items() if i not in gone}
+                    if header_idx is not None and len(extracted) == first:
+                        # 뒷부분만 있던 쪽이다. 마지막 지적은 여전히 앞 쪽의 그 지적이다.
+                        carried.last_kept, carried.last_ends_hidden, carried.last_area = (
+                            before.last_kept, False, before.last_area)
+                if header_idx is None:
+                    # 제목 줄을 앞에 붙이므로 가려진 줄 번호도 한 칸씩 민다.
+                    extracted = [carried.header, *extracted]
+                    redacted = frozenset(i + 1 for i in redacted)
+                    whole = [i + 1 for i in whole]
+                    partial = {i + 1: v for i, v in partial.items()}
+                    filled = {i + 1: v for i, v in filled.items()}
+                    header_idx = 0
+                    carried.page = page_no
+                carried.last_open = last_open
+                redacted -= partial.keys()
+                whole = [i for i in whole if i not in partial]
+                rows = _normalize_deficiency_table(
+                    extracted, redacted_rows=redacted,
+                    hidden_items={i: count for i, (count, _end) in partial.items()},
+                    merged_cells=filled)
+                out.extend(rows)
+                unlocated_tables += not located
+                guarded_rows += sum(i > header_idx for i in whole) + sum(
+                    any(_is_zero_masked(cell) for cell in row)
+                    for i, row in enumerate(extracted) if i > header_idx and i not in redacted)
+                if len(extracted) > header_idx + 1:
+                    area = carried.colmap.get("area")
+                    last = len(extracted) - 1
+                    carried.last_area = ("" if area is None or last in redacted
+                                         else _merged_value(extracted[last][area]))
+                    carried.last_kept = len(rows) > len(_normalize_deficiency_table(
+                        extracted[:-1], redacted_rows=redacted))
+                    carried.last_ends_hidden = partial.get(len(extracted) - 1, (0, False))[1]
     # 가드가 조용히 먹으면 "표가 없는 문서"와 구분이 안 된다 — 원천이 감춘 것과 우리가
-    # 못 읽은 것은 다른 값이다. status/raw_payload 는 바이트 불변으로 두고(발행 계약 유지)
-    # 로그로만 남긴다. status 어휘 신설은 별건이다(GRM_SYSTEM.md §6.2).
+    # 못 읽은 것은 다른 값이다. 수를 로그와 raw_payload(`gmp_deficiency_withheld_rows`)에 남긴다.
+    if withheld is not None:
+        withheld.update(rows=guarded_rows, tables=unlocated_tables)
     if guarded_rows:
         log("WARN", f"MFDS GMP 지적 표 가림막 가드 — 가려진 표 행 {guarded_rows}개 제외"
+                    f"{f' · 줄을 못 가린 표 {unlocated_tables}개' if unlocated_tables else ''}"
                     f"{f': {doc_id}' if doc_id else ''}")
-    return out
+    if unread_pages:
+        log("WARN", f"MFDS GMP 지적 표 — 읽지 못한 표가 있는 쪽 {sorted(set(unread_pages))}"
+                    f"{f': {doc_id}' if doc_id else ''}")
+    return [_drop_bare_symbols(row) for row in out]
 
 
 def _pdf_page_count(data: bytes) -> int:
@@ -976,8 +1639,9 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
         text, status = "", "unknown-format"
 
     deficiency = _assess_deficiency(text)
+    withheld: dict[str, int] = {}
     deficiencies, table_status = _parse_deficiency_table(
-        data, file_format, text, deficiency, doc_id)
+        data, file_format, text, deficiency, doc_id, withheld)
     # 표 행이 추출됐는데 본문 판정만 unknown 인 모순을 막는다(소급 백필과 같은 함수).
     deficiency = assess_deficiency_with_rows(text, len(deficiencies))
     if covered_words:
@@ -987,9 +1651,13 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
         file_format=file_format,
         text=text,
         deficiency=deficiency,
-        # 가려진 단어가 하나라도 있으면 요약은 싣지 않는다 — 남은 글만 이으면 온전한 지적처럼 읽힌다.
-        deficiency_excerpt="" if covered_words else _extract_deficiency_excerpt(text),
+        # 가려진 데가 하나라도 있으면 요약은 싣지 않는다 — 남은 글만 이으면 온전한 지적처럼 읽힌다.
+        deficiency_excerpt=("" if covered_words or withheld.get("rows")
+                            or any(row.get("hidden_items") for row in deficiencies)
+                            else _extract_deficiency_excerpt(text)),
         covered_words=covered_words,
+        withheld_rows=withheld.get("rows", 0),
+        unlocated_tables=withheld.get("tables", 0),
         bytes_downloaded=len(data),
         pages=pages,
         deficiencies=deficiencies,
@@ -999,6 +1667,7 @@ def _parse_attachment(doc_id: str) -> _AttachmentParse:
 
 def _parse_deficiency_table(
     data: bytes, file_format: str, text: str, deficiency: str, doc_id: str,
+    withheld: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, str]], str]:
     """지적 표 추출 오케스트레이션(플래그·유형분기·품질게이트). 반환 (rows, status).
 
@@ -1030,7 +1699,7 @@ def _parse_deficiency_table(
         # PDF 경로에만 doc_id 를 넘긴다 — 가림막 가드가 발동하면 어느 문서인지 로그로
         # 남아야 한다(hwpx 경로는 좌표 가드가 없어 넘길 것이 없다).
         rows = (_extract_hwpx_deficiency_table(data) if file_format == "hwpx"
-                else _extract_deficiency_table(data, doc_id))
+                else _extract_deficiency_table(data, doc_id, withheld))
     except Exception as e:  # noqa: BLE001 — 파싱 붕괴는 degrade(요약카드 유지)
         log("WARN", f"MFDS GMP 지적 표 추출 실패({type(e).__name__}) — 요약카드 유지: {doc_id}")
         return [], "parse-fail"
@@ -1115,7 +1784,7 @@ def _body(raw: dict[str, str], attachment: _AttachmentParse,
     parts = []
     if attachment.deficiency_table_status == "unreadable":
         parts.append("⚠️ 결함표 판독 불명 — 원문 대조 필요")
-    elif attachment.covered_words and not attachment.deficiencies:
+    elif (attachment.covered_words or attachment.withheld_rows) and not attachment.deficiencies:
         parts.append("⚠️ 원문에 가려진 글이 있어 지적 요약 보류 — 원문 확인 필요")
     elif manual_review:
         parts.append("⚠️ 첨부 자동판독 불가 — 지적사항 유무 수동 확인 필요 "
@@ -1172,6 +1841,10 @@ def attachment_payload_fields(attachment: _AttachmentParse,
         out["attachment_parse_error"] = attachment.error
     if attachment.covered_words:
         out["attachment_covered_words"] = attachment.covered_words
+    if attachment.withheld_rows:
+        out["gmp_deficiency_withheld_rows"] = attachment.withheld_rows
+    if attachment.unlocated_tables:
+        out["gmp_deficiency_unlocated_tables"] = attachment.unlocated_tables
     if attachment.text:
         out["attachment_text"] = attachment.text
     if attachment.deficiency_excerpt:
@@ -1187,7 +1860,7 @@ def attachment_payload_fields(attachment: _AttachmentParse,
 
 def attachment_manual_review(attachment: _AttachmentParse) -> bool:
     """`_to_item` 의 manual_review 판정과 같은 식(재수집 CLI 공용)."""
-    if attachment.covered_words and not attachment.deficiencies:
+    if (attachment.covered_words or attachment.withheld_rows) and not attachment.deficiencies:
         return True      # 가려진 글이 있어 요약을 보류한 문서 — 사람이 원문을 본다
     return attachment.deficiency_table_status == "unreadable" or (
         attachment.deficiency == "unknown" and attachment.status not in ("pdf-ok", "hwpx-ok")
@@ -1256,6 +1929,8 @@ def _to_item(raw: dict[str, str], api_query_url: str) -> IntakeItem | None:
 def _tally_deficiency_table_health(health: dict[str, Any], item: IntakeItem) -> None:
     """수집 항목 1건의 지적 표 관측 상태를 health 누적기에 반영(결정론·부작용 없음)."""
     status = str(item.raw_payload.get("gmp_deficiency_table_status") or "")
+    if gap := deficiency_row_gap(item.raw_payload):
+        health["row_gaps"].append(f"{item.document_id}: {gap}")
     if status not in ("extracted", "empty", "unreadable", "gate-degraded", "parse-fail"):
         return  # 플래그 off / 비PDF / skipped-type 은 attempted 로 세지 않음
     health["attempted"] += 1
@@ -1288,7 +1963,7 @@ def collect_mfds_gmp_inspections(
     page_warnings: list[str] = []
     deficiency_table_health: dict[str, Any] = {
         "enabled": _deficiency_table_enabled(),
-        "attempted": 0, "extracted": 0, "failed": 0, "warnings": [],
+        "attempted": 0, "extracted": 0, "failed": 0, "warnings": [], "row_gaps": [],
     }
     _set_last_health(
         item_count=0,

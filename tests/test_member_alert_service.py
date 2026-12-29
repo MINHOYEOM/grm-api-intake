@@ -1,0 +1,412 @@
+"""회원 알림 메일: 무엇을 언제 알리나, 두 번 보내지 않나, 기록에 무엇이 남지 않나."""
+import copy
+import io
+import json
+import sys
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import member_alert_copy as mc  # noqa: E402
+import member_alert_service as ma  # noqa: E402
+
+CASES = json.loads((ROOT / "tests/fixtures/member_deadline_cases.json").read_text(encoding="utf-8"))["cases"]
+SEQ, UID, MAIL = "201601358", "00000000-0000-4000-8000-000000000001", "someone@example.test"
+
+
+def case(name):
+    return copy.deepcopy(next(c for c in CASES if c["name"].startswith(name)))
+
+
+def member(signal, **kw):
+    seqs = [SEQ]
+    s = dict(copy.deepcopy(signal), match={"seqs": seqs})
+    m = {"user_id": UID, "lang": "ko", "signals": [s], "active": seqs, "seen": [s["id"]],
+         "since": "2026-01-01", "told": [], "lost": []}
+    return dict(m, **kw)
+
+
+def kinds(m, today, told=()):
+    return ma.tally(ma.pending(ma.member_todos(m, today), set(told)))
+
+
+class NoAnswers(unittest.TestCase):
+    """회원에게 묻지 않는다: 공고에 적힌 날짜마다 알린다(공용 시험 자료의 실제 공고로 본다)."""
+
+    def test_every_date_of_every_notice(self):
+        signals = {json.dumps(c["signal"], sort_keys=True): c["signal"] for c in CASES}.values()
+        self.assertGreaterEqual(len({s["id"] for s in signals}), 4)
+        for s in signals:
+            days = sorted({x["due"] for x in s["stages"] if x["due"]})
+            self.assertTrue(days)
+            for d in days:
+                for back, kind in ((90, "due90"), (30, "due30"), (7, "due7"), (0, "due7"), (-1, "late")):
+                    with self.subTest(s["src"], due=d, back=back):
+                        day = (datetime.fromisoformat(d) - timedelta(days=back)).date().isoformat()
+                        got = {t.unit[1]: t.kind for t in ma.item_todos(s, SEQ, day)}
+                        self.assertEqual(got[d], kind)
+                        self.assertEqual(set(got), {x for x in days if ma.bucket(x, day)})
+
+    def test_next_due_of_the_shared_cases_is_always_told(self):
+        """화면과 메일이 같은 기준(deadlines)을 쓴다: 공용 자료의 next_due 가 90일 안이면 그 날짜가 알릴 일에 있다."""
+        near = 0
+        for c in CASES:
+            d = c["expect"]["next_due"]
+            got = {t.unit[1]: t.kind for t in ma.item_todos(c["signal"], SEQ, c["today"])}
+            if d and ma.bucket(d, c["today"]):
+                near += 1
+                self.assertIn(got.get(d), ("due7", "due30", "due90"), c["name"])
+            for t in c["expect"]["tracks"]:
+                for x in t["stages"]:
+                    if x["passed"] and ma.bucket(x["due"], c["today"]):
+                        self.assertEqual(got[x["due"]], "late", c["name"])
+        self.assertGreater(near, 5)
+
+    def test_same_day_deadlines_go_in_one_mail(self):
+        s = case("527 ")["signal"]        # 두 갈래의 2027-03-31 은 한 건
+        self.assertEqual(kinds(member(s), "2027-03-25"), {"due7": 1})
+        two = dict(copy.deepcopy(s), id="other", match={"seqs": [SEQ]})
+        m = member(s)
+        m["signals"].append(two)
+        self.assertEqual(kinds(dict(m, seen=[s["id"], "other"]), "2027-03-25"), {"due7": 2})
+
+
+class When(unittest.TestCase):
+    def setUp(self):
+        self.m = member(case("527 ")["signal"])   # 기한 2027-03-31, 06-30, 12-31
+
+    def walk(self, start, days, skip=()):
+        told, out = set(), []
+        d = datetime.fromisoformat(start)
+        for i in range(days):
+            day = (d + timedelta(days=i)).date().isoformat()
+            left = ma.pending(ma.member_todos(self.m, day), told)
+            if left and day not in skip:
+                out.append((day, ma.tally(left)))
+                told |= {k for t in left for k in t.keys}
+        return out
+
+    def test_once_each_at_90_30_7_and_the_day_after(self):
+        self.assertEqual(self.walk("2026-12-28", 400), [
+            ("2026-12-31", {"due90": 1}), ("2027-03-01", {"due30": 1}), ("2027-03-24", {"due7": 1}),
+            ("2027-04-01", {"late": 1, "due90": 1}), ("2027-05-31", {"due30": 1}), ("2027-06-23", {"due7": 1}),
+            ("2027-07-01", {"late": 1}), ("2027-10-02", {"due90": 1}), ("2027-12-01", {"due30": 1}),
+            ("2027-12-24", {"due7": 1}), ("2028-01-01", {"late": 1})])
+
+    def test_a_missed_run_is_caught_the_next_day(self):
+        got = self.walk("2027-05-01", 70, skip=("2027-05-01", "2027-05-31", "2027-07-01"))
+        self.assertEqual([d for d, _ in got], ["2027-05-02", "2027-06-01", "2027-06-23", "2027-07-02"])
+
+    def test_deadlines_before_joining_stay_on_the_page(self):
+        m = dict(self.m, since="2027-04-10")
+        self.assertEqual(kinds(m, "2027-04-10"), {"due90": 1})
+        self.assertEqual(kinds(dict(m, since="2027-03-31"), "2027-04-10"), {"late": 1, "due90": 1})
+
+    def test_moved_date_counts_again(self):
+        told = {k for t in ma.member_todos(self.m, "2027-06-25") for k in t.keys}
+        self.assertEqual(kinds(self.m, "2027-06-25", told), {})
+        for x in self.m["signals"][0]["stages"]:
+            if x["due"] == "2027-06-30":
+                x["due"] = "2027-07-20"
+        self.assertEqual(kinds(self.m, "2027-06-25", told), {"due30": 1})
+
+    def test_inactive_products_are_silent(self):
+        self.assertTrue(kinds(self.m, "2027-06-25"))
+        self.assertEqual(kinds(dict(self.m, active=[]), "2027-06-25"), {})
+
+    def test_confirmed_signal_still_gets_the_7_day_mail(self):
+        sid = self.m["signals"][0]["id"]
+        ack = lambda day: [{"signal": sid, "day": day}]  # noqa: E731
+        plain, stages = self.m, self.m["signals"][0]["stages"]
+        self.m["signals"][0]["stages"] = [x for x in stages if x["due"] == "2027-06-30"]
+        # 90일 전 확인 → 30일 전 없음 → 7일 전 한 통 → 다음 날도, 기한이 지난 뒤에도 없음
+        self.m = dict(plain, confirmed=ack("2027-04-01"))
+        self.assertEqual(self.walk("2027-04-01", 120), [("2027-06-23", {"due7": 1})])
+        # 7일 전 실행이 빠졌으면 다음 날 보낸다
+        self.assertEqual(self.walk("2027-04-01", 120, skip=("2027-06-23",)), [("2027-06-24", {"due7": 1})])
+        # 5일 전, 딱 7일 전, 지난 뒤 확인 → 없음. 8일 전 확인 → 한 통
+        for day, want in (("2027-06-25", []), ("2027-06-23", []), ("2027-07-01", []), ("2027-06-22", [("2027-06-23", {"due7": 1})])):
+            self.m = dict(plain, confirmed=ack(day))
+            self.assertEqual(self.walk(day, 60), want, day)
+        # 되돌리면 원래 규칙
+        self.m = dict(plain, confirmed=[])
+        self.assertEqual([k for _, k in self.walk("2027-04-01", 120)], [{"due90": 1}, {"due30": 1}, {"due7": 1}, {"late": 1}])
+        # 새 시그널은 보내지 않고, 다른 시그널에는 번지지 않는다
+        self.assertEqual(kinds(dict(plain, seen=[], confirmed=ack("2026-12-28")), "2026-12-28"), {})
+        self.assertEqual(kinds(dict(plain, confirmed=[{"signal": "other", "day": "2027-04-01"}]), "2027-05-31"), {"due30": 1})
+
+    def test_confirming_early_covers_each_date_of_the_notice(self):
+        self.m["confirmed"] = [{"signal": self.m["signals"][0]["id"], "day": "2027-03-27"}]   # 첫 기한은 이미 7일 안
+        self.assertEqual(self.walk("2027-03-27", 400), [("2027-06-23", {"due7": 1}), ("2027-12-24", {"due7": 1})])
+
+    def test_new_signal_once(self):
+        m = dict(self.m, seen=[])
+        self.assertEqual(kinds(m, "2026-12-28"), {"new": 1})
+        self.assertEqual(kinds(m, "2026-12-28", {m["signals"][0]["id"] + "|new"}), {})
+        self.assertEqual(kinds(dict(m, active=[]), "2026-12-28"), {})
+        firm_wide = {"id": "a1", "kind_code": "action", "match": {}, "reach": ["firm"]}      # 회사 전체 처분: 이어진 제품 없음
+        self.assertEqual(kinds(dict(m, signals=[firm_wide], active=[]), "2026-12-28"), {"new": 1})
+        recall = {"id": "r1", "kind_code": "recall", "match": {"seqs": [SEQ]}}
+        self.assertEqual(kinds(dict(m, signals=[recall], active=[]), "2026-12-28"), {"new": 1})
+
+    def test_single_stage_notice_has_deadlines_too(self):
+        s = {"id": "one", "kind_code": "reevaluation", "stages": [{"key": "a", "due": "2027-01-20", "label": "x"}], "match": {}}
+        self.assertEqual(kinds(member(s), "2026-12-28"), {"due30": 1})
+
+    def test_other_dates_are_not_submission_deadlines(self):
+        s = {"id": "usp", "kind_code": "ingredient", "due": "2027-01-20", "match": {}}
+        self.assertEqual(kinds(member(s), "2026-12-28"), {})
+
+    def test_pruned_records_do_not_come_back(self):
+        """1년 뒤 기록이 지워져도(told 가 비어도) 옛 기한을 다시 알리지 않는다."""
+        self.assertLess(ma.STALE_DAYS, 365)
+        self.assertEqual(kinds(self.m, "2027-07-02"), {"late": 2})
+        self.assertEqual(kinds(self.m, "2029-07-02"), {})
+
+
+class Copy(unittest.TestCase):
+    def test_only_counts_and_our_own_link(self):
+        for lang, path in (("ko", "/me/"), ("en", "/en/me/")):
+            mail = mc.build({k: 1 for k in mc.KINDS}, lang=lang, site_base_url="https://grm-solutions.com/")
+            self.assertIn("https://grm-solutions.com" + path, mail["html"])
+            self.assertIn(f'https://grm-solutions.com{path}#alerts"', mail["html"])
+            self.assertEqual(mail["html"].count("href="), 2)
+            for k in mc.KINDS:
+                self.assertIn(mc.COPY[lang][k][0], mail["text"])
+        self.assertEqual(set(mc.COPY["ko"]), set(mc.COPY["en"]))
+        self.assertNotRegex(mc.build({k: 2 for k in mc.KINDS}, lang="en", site_base_url="https://x.test")["html"], "[가-힣]")
+
+    def test_past_deadline_is_only_a_fact(self):
+        for lang, bad in (("ko", "미제출|제출"), ("en", "(?i)submi|overdue|missed")):
+            mail = mc.build({k: 2 for k in mc.KINDS}, lang=lang, site_base_url="https://x.test")
+            self.assertNotRegex(mail["subject"] + mail["html"] + mail["text"], bad)
+
+    def test_most_urgent_first(self):
+        self.assertIn("지난 기한", mc.build({"new": 3, "late": 1}, lang="ko", site_base_url="https://x.test")["subject"])
+
+
+class FakeStore:
+    def __init__(self, members, mails=None):
+        self.m, self.rows, self.log = members, mails or {}, []
+
+    def members(self): return self.m
+    def prune(self): pass
+    def emails(self, ids): return {i: MAIL for i in ids}
+    def open_mails(self, since):
+        return [dict(r, user_id=k[0], day=k[1]) for k, r in self.rows.items() if r["status"] in ("sending", "sent")]
+
+    def claim(self, row):
+        k = (row["user_id"], row["day"])
+        if k in self.rows and self.rows[k]["status"] != "failed":
+            return False
+        self.rows[k] = dict(row)
+        return True
+
+    def mark(self, u, d, **ch): self.rows[(u, d)].update(ch)
+
+
+class FakeMailer:
+    def __init__(self, results=(), refused="", events=()):
+        self.results, self.why, self.ev, self.sent = list(results), refused, list(events), []
+
+    def refused(self, email): return self.why
+    def events(self, *a): return self.ev
+
+    def send(self, to, mail):
+        self.sent.append((to, mail))
+        return self.results.pop(0) if self.results else ("sent", "<id>")
+
+
+NOW = datetime(2027, 6, 24, 23, 30, tzinfo=timezone.utc)     # KST 2027-06-25
+
+
+class Run(unittest.TestCase):
+    def setUp(self):
+        self.m = member(case("527 ")["signal"], since="2027-04-10")
+
+    def go(self, store, mailer, **kw):
+        return ma.run(store, mailer, send=True, now=NOW, **kw)
+
+    def test_same_day_twice_sends_once(self):
+        st, ml = FakeStore([self.m]), FakeMailer()
+        self.go(st, ml); self.go(st, ml)
+        self.assertEqual(len(ml.sent), 1)
+        self.assertEqual(st.rows[(UID, "2027-06-25")]["status"], "sent")
+
+    def test_backup_run_after_the_link_run_sends_nothing_more(self):
+        """연결 뒤 실행과 예비 실행이 같은 날 모두 돈다. 그 사이 새 시그널이 들어와도 그날은 한 통, 새것은 이튿날."""
+        st, ml = FakeStore([self.m]), FakeMailer()
+        at = lambda h, m, d=25: datetime(2027, 6, d, h, m, tzinfo=ma.KST)  # noqa: E731
+        ma.run(st, ml, send=True, now=at(7, 50))
+        late = {"id": "mfds-raw:2", "kind_code": "recall", "match": {}, "published": "2027-06-25"}
+        told = st.rows[(UID, "2027-06-25")]["keys"]
+        st.m = [dict(self.m, signals=self.m["signals"] + [late], told=told)]
+        ma.run(st, ml, send=True, now=at(10, 37))
+        self.assertEqual((len(ml.sent), list(st.rows)), (1, [(UID, "2027-06-25")]))
+        ma.run(st, ml, send=True, now=at(7, 50, 26))
+        self.assertEqual((len(ml.sent), st.rows[(UID, "2027-06-26")]["keys"]), (2, ["mfds-raw:2|new"]))
+
+    def test_deadline_goes_the_same_day_without_the_link_run(self):
+        st, ml = FakeStore([self.m]), FakeMailer()
+        self.m["signals"][0]["stages"] = [{"key": "a", "due": "2027-07-02", "track": None}]
+        ma.run(st, ml, send=True, now=datetime(2027, 6, 25, 10, 37, tzinfo=ma.KST))
+        self.assertEqual(st.rows[(UID, "2027-06-25")]["counts"], {"due7": 1})
+
+    def test_cap_counts_the_whole_day(self):
+        other = dict(member(case("527 ")["signal"], since="2027-04-10"), user_id=UID[:-1] + "9")
+        st, ml = FakeStore([self.m, other]), FakeMailer()
+        self.go(st, ml, cap=1)
+        self.assertTrue(self.go(st, ml, cap=1)["stopped_at_limit"])
+        self.assertEqual(len(ml.sent), 1)
+
+    def test_link_run_outside_mail_hours_touches_nothing(self):
+        at = lambda h, m: datetime(2027, 6, 25, h, m, tzinfo=ma.KST)  # noqa: E731
+        self.assertEqual([ma.mail_hours(at(*t)) for t in ((4, 43), (6, 59), (7, 0), (20, 59), (21, 0), (0, 10))],
+                         [False, False, True, True, False, False])
+        with mock.patch.object(ma, "mail_hours", return_value=False), mock.patch.object(ma, "Store") as store, \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(ma.main(["--after-link", "--send"]), 0)
+        store.assert_not_called()
+
+    def test_workflow_follows_the_link_and_keeps_a_later_backup(self):
+        wf = ROOT / ".github/workflows"
+        text = (wf / "grm-member-alert-mail.yml").read_text(encoding="utf-8")
+        link = (wf / "grm-mfds-signal-products.yml").read_text(encoding="utf-8").splitlines()[0].removeprefix("name: ")
+        self.assertIn(f'workflow_run:\n    workflows: ["{link}"]', text)
+        self.assertEqual([x.strip() for x in text.splitlines() if "- cron:" in x], ["- cron: '37 1 * * *'"])
+
+    def test_firm_wide_action_without_products_goes_once(self):
+        """이어진 제품이 없는 처분(match 가 비고 reach 만 있음): 새 시그널로 한 번 나가고 이튿날에는 나가지 않는다."""
+        s = {"id": "mfds-raw:1", "kind_code": "action", "match": {}, "reach": ["firm"], "published": "2027-06-24"}
+        m = dict(self.m, signals=[s], active=[], seen=[])
+        st, ml = FakeStore([m]), FakeMailer()
+        self.go(st, ml)
+        row = st.rows[(UID, "2027-06-25")]
+        self.assertEqual((len(ml.sent), row["keys"], row["counts"]), (1, ["mfds-raw:1|new"], {"new": 1}))
+        st.m = [dict(m, told=row["keys"])]
+        ma.run(st, ml, send=True, now=NOW + timedelta(days=1))
+        self.assertEqual((len(ml.sent), len(st.rows)), (1, 1))
+
+    def test_inspection_goes_once_and_past_ones_stay_quiet(self):
+        past = [{"id": f"mfds-raw:p{i}", "kind_code": "inspection", "match": {}} for i in range(5)]
+        new = {"id": "mfds-raw:i1", "kind_code": "inspection", "match": {}}
+        m = dict(self.m, signals=[*past, new], active=[], seen=[p["id"] for p in past])
+        self.assertEqual(kinds(m, "2027-06-29"), {"new": 1})
+        self.assertEqual(kinds(m, "2027-06-29", ["mfds-raw:i1|new"]), {})
+        self.assertEqual(kinds(dict(m, seen=[s["id"] for s in m["signals"]]), "2027-06-29"), {})
+        self.assertEqual(kinds(dict(m, confirmed=[{"signal": "mfds-raw:i1", "day": "2027-06-28"}]), "2027-06-29"), {})
+        self.assertEqual(kinds(dict(m, signals=[{"id": "x", "kind_code": "inspection"}], seen=[]), "2027-06-29"), {"new": 1})
+
+    def test_unknown_result_is_not_resent_the_same_day(self):
+        st, ml = FakeStore([self.m]), FakeMailer([("unknown", "")])
+        self.assertIn("send_unknown", self.go(st, ml)["errors"])
+        self.go(st, ml)
+        self.assertEqual(len(ml.sent), 1)
+
+    def test_definite_failure_is_retried(self):
+        st, ml = FakeStore([self.m]), FakeMailer([("failed", "")])
+        self.go(st, ml); self.go(st, ml)
+        self.assertEqual(len(ml.sent), 2)
+
+    def test_limit_stops_and_urgent_goes_first(self):
+        self.m["signals"][0]["stages"] = [{"key": "a", "due": "2027-07-20", "track": None}]
+        other = dict(member(case("527 ")["signal"], since="2027-04-10"), user_id=UID[:-1] + "9")
+        st, ml = FakeStore([self.m, other]), FakeMailer()
+        r = self.go(st, ml, cap=1)
+        self.assertTrue(r["stopped_at_limit"])
+        self.assertIn("7일 안 기한", ml.sent[0][1]["subject"])
+        self.assertEqual(list(st.rows), [(other["user_id"], "2027-06-25")])   # 넘친 회원은 기록이 없어 다음 날 다시 나간다
+        st, ml = FakeStore([self.m, other]), FakeMailer([("limit", "")])
+        self.assertTrue(self.go(st, ml)["stopped_at_limit"])
+        self.assertEqual(len(ml.sent), 1)
+        self.assertEqual({r["status"] for r in st.rows.values()}, {"failed"})
+
+    def test_blocked_address_is_recorded_not_sent(self):
+        st, ml = FakeStore([self.m]), FakeMailer(refused="unsubscribed")
+        self.go(st, ml)
+        row = st.rows[(UID, "2027-06-25")]
+        self.assertEqual((ml.sent, row["status"], row["reason"]), ([], "blocked", "unsubscribed"))
+        self.assertEqual(row["items"], [{"signal": self.m["signals"][0]["id"], "kind": "due7"}])
+        st2 = FakeStore([dict(self.m, lost=row["keys"])])
+        self.go(st2, ml)
+        self.assertEqual(st2.rows, {})
+        ok = FakeMailer()                                  # 주소가 고쳐지면 받지 못한 일이 나간다
+        self.go(FakeStore([dict(self.m, lost=row["keys"])]), ok)
+        self.assertEqual(len(ok.sent), 1)
+
+    def test_dry_run_writes_nothing(self):
+        st = FakeStore([self.m])
+        ma.run(st, None, send=False, now=NOW)
+        self.assertEqual(st.rows, {})
+
+    def test_stuck_in_sending_is_settled_the_next_day(self):
+        """표를 잡은 뒤 끊긴 줄: Brevo 에 없으면 다음 날 다시 보내고, 있으면 다시 보내지 않고, 못 물어보면 그대로 둔다."""
+        def next_day(events):
+            keys = sorted({k for t in ma.member_todos(self.m, "2027-06-24") for k in t.keys})
+            st = FakeStore([dict(self.m)], {(UID, "2027-06-24"): {"status": "sending", "message_id": None, "keys": keys}})
+            st.members = lambda: [dict(self.m, told=[k for r in st.rows.values() if r["status"] in ("sending", "sent", "delivered")
+                                                     for k in r["keys"]])]
+            ml = FakeMailer()
+            ml.events = events
+            return self.go(st, ml), st.rows[(UID, "2027-06-24")]["status"], len(ml.sent)
+
+        def down(*a): raise ma.Failed("events:timeout")
+        self.assertEqual(next_day(lambda *a: [])[1:], ("failed", 1))
+        self.assertEqual(next_day(lambda *a: [{"event": "requests", "messageId": "<z>"}])[1:], ("sent", 0))
+        r, status, sent = next_day(down)
+        self.assertEqual((status, sent, r["errors"]), ("sending", 0, ["events:timeout"]))
+
+    def test_settle(self):
+        row = {"status": "sent", "message_id": "<a>"}
+        ev = lambda *n, i="<a>": [{"event": x, "messageId": i} for x in n]  # noqa: E731
+        self.assertEqual(ma.outcome(row, ev("requests", "delivered", "opened")), "delivered")
+        self.assertEqual(ma.outcome(row, ev("requests", "hardBounces")), "bounced")
+        self.assertEqual(ma.outcome(row, ev("hardBounces", i="<b>")), "")
+        self.assertEqual(ma.outcome(row, []), "")
+        lost = {"status": "sending", "message_id": None}
+        self.assertEqual(ma.outcome(lost, []), "failed")
+        self.assertEqual(ma.outcome(lost, ev("requests")), "sent")
+        st = FakeStore([], {(UID, "2027-06-24"): dict(row)})
+        self.go(st, FakeMailer(events=ev("hardBounces")))
+        self.assertEqual(st.rows[(UID, "2027-06-24")]["status"], "bounced")
+
+    def test_public_output_has_no_member_data_or_counts(self):
+        def boom(*a, **k): raise RuntimeError(f"{MAIL} {UID}")
+        for patch in ({}, {"members": boom}):
+            st = FakeStore([self.m])
+            for k, v in patch.items():
+                setattr(st, k, v)
+            out = io.StringIO()
+            env = {"SUPABASE_URL": "https://x.test", "SUPABASE_SERVICE_ROLE_KEY": "k", "NEWSLETTER_API_KEY": "b",
+                   "GRM_NEWSLETTER_SENDER_EMAIL": "s@example.test"}
+            with mock.patch.dict("os.environ", env), mock.patch.object(ma, "Store", lambda *a: st), \
+                    mock.patch.object(ma, "Mailer", lambda *a: FakeMailer()), redirect_stdout(out), redirect_stderr(out):
+                ma.main(["--send"])
+            for bad in (MAIL, UID, UID[:8], SEQ, self.m["signals"][0]["id"], "count", "건"):
+                self.assertNotIn(bad, out.getvalue())
+            r = json.loads(out.getvalue()[:out.getvalue().rindex("}") + 1])
+            self.assertFalse([v for v in r.values() if isinstance(v, int) and not isinstance(v, bool)])
+
+
+class Request(unittest.TestCase):
+    def test_send_asks_brevo_once(self):
+        ml = ma.Mailer("k", "GRM", "s@example.test")
+        mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test")
+        for status, body, want in ((201, {"messageId": "<a>"}, ("sent", "<a>")), (500, {}, ("unknown", "")),
+                                   (400, {"code": "not_enough_credits"}, ("limit", "")), (429, {}, ("limit", "")),
+                                   (400, {"code": "invalid_parameter"}, ("failed", ""))):
+            r = mock.Mock(status_code=status, json=lambda b=body: b)
+            with mock.patch.object(ma.requests, "post", return_value=r) as post:
+                self.assertEqual(ml.send(MAIL, mail), want)
+                self.assertEqual(post.call_count, 1)
+        with mock.patch.object(ma.requests, "post", side_effect=ma.requests.exceptions.Timeout) as post:
+            self.assertEqual(ml.send(MAIL, mail), ("unknown", ""))
+            self.assertEqual(post.call_count, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

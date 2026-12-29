@@ -321,9 +321,28 @@ html:not(.grm-icons-ready) .navtoggle .ti-menu-2::before{content:"\2630";font-fa
 .oc-msg.is-hidden{display:none}
 .oc-summary{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:14px 0 20px;line-height:1.35;text-wrap:balance;color:var(--oc-ink)}
 .oc-summary:empty{display:none}
-.oc-alarm{margin:14px 0 0;border:1px solid var(--oc-bad);background:var(--oc-bad-soft);color:var(--oc-ink);border-radius:10px;padding:12px 16px;font-size:14px}
-.oc-alarm b{color:var(--oc-bad)}
-.oc-alarm-list{margin:6px 0 0;padding-left:18px}
+.oc-alarm{margin:14px 0 0;border:1px solid var(--oc-bad);background:var(--oc-bad-soft);color:var(--oc-ink);border-radius:10px;padding:18px 22px 8px}
+.oc-alarm h2{font-size:16px;color:var(--oc-bad)}
+.oc-todo{margin:16px 0 0;padding:14px 22px}
+.oc-todo summary{font-weight:600}
+.oc-todo summary::after{content:"펼치기";float:right;font-weight:400;font-size:13px;color:var(--oc-faint)}
+.oc-todo[open]>summary::after,.oc-rest[open]>summary::after{content:"접기"}
+.oc-rest{border-top:1px solid var(--oc-line);padding-top:13px}
+.oc-rest summary{font-weight:400;font-size:13.5px;color:var(--oc-muted)}
+.oc-chk{margin:16px 0 0;padding:16px 22px 18px}
+.oc-card.oc-chk>h2{padding:0;font-weight:600;color:var(--oc-ink);letter-spacing:0;font-size:14.5px}
+.oc-chk ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 18px;margin-top:14px}
+.oc-chk b,.oc-chk span,.oc-chk small{display:block}
+.oc-chk b{font-size:13.5px;font-weight:600}
+.oc-chk span,.oc-chk small{font-size:12.5px;color:var(--oc-muted);margin-top:3px}
+.oc-chk .is-unknown span{color:var(--oc-ink);font-weight:600}
+.oc-al{margin-top:6px!important}
+.oc-al-r{display:grid;grid-template-columns:minmax(0,1fr) 170px 120px 48px;gap:18px;padding:13px 0;align-items:baseline}
+.oc-al-r+.oc-al-r{border-top:1px solid var(--oc-line)}
+.oc-alarm .oc-al-t{font-size:15.5px;font-weight:600}
+.oc-al-w,.oc-al-d{font-size:13px;color:var(--oc-muted)}
+.oc-al-r a{font-size:13px;text-align:right}
+@media (max-width:720px){.oc-chk ul{grid-template-columns:repeat(2,minmax(0,1fr))}.oc-al-r{grid-template-columns:auto auto 1fr;gap:4px 14px}.oc-al-t{grid-column:1/-1}}
 .oc-summary em{font-style:normal;color:var(--oc-warn)}
 .oc-summary b{font-weight:600;color:var(--oc-accent)}
 .oc-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}

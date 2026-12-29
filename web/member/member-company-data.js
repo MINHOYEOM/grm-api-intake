@@ -1,0 +1,430 @@
+/* 회원 화면의 자료 접점 — 회사·제품·시그널을 부르는 곳은 이 파일 하나다.
+   화면(member-company.js)은 GRM_MEMBER_DATA 의 함수만 부르고, 어디서 오는 자료인지 모른다.
+   저장 표가 확정되면 GRM_MEMBER_SOURCE 를 채우는 파일(지금은 member-company-sample.js)만 바꾼다.
+
+   GRM_MEMBER_SOURCE 가 갖출 것 — 모두 Promise 를 돌려주고, 실패는 reject 한다.
+     onSession(cb)                cb(null | {id, email}) — 로그인 상태가 바뀔 때마다
+     searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions}]
+                                  permits 가 false 면 허가 자료에 없고 회수·처분만 받은 업체. 그때 recalls·actions 는 그 건수
+     getRegistration()            null | {company, registered_at}
+     saveRegistration(companyId)  {company, registered_at}
+     removeRegistration()
+     listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
+     getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
+     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases], held}], items:[시그널]}
+                                  held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
+                                  ok_at 이 null 이면 확인 시각이 없는 자료다. 확인한 자료로도, 0 으로도 적지 않는다
+                                  kinds = 그 자료로 확인하는 갈래. 없으면 재평가 공고만 term 으로 보고, 나머지 갈래는 확인하지 못한 것으로 보인다
+     getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·done (예전 값 not_applicable 도 확인함으로 읽는다)
+     getAlerts()                  {enabled, lang, last_ok, lost_since, lost_count, reason, lost:[{day, items:[{signal, kind, title, title_en}]}]}
+     saveAlerts(on, "ko"|"en")    {enabled, reason}   수신 거부한 주소면 reject 하고 오류에 blocked: true
+     reason 은 bounce(반송)·unsubscribed(수신 거부)·null, kind 는 late·due7·due30·due90·new.
+   removeRegistration 은 알림 메일과 확인함 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
+   시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
+     있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), closed(기관이 원문 공개를 끝낸 날)·closed_by(기관 이름), tag(첨가제 옆 짧은 이름), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]], after(할 일 뒤에 놓기)}],
+       steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
+     회사 단위 처분: kind_code(recall·action)와 reach 배열(firm 회사 전체·gmp_cert 적합판정·dosage_form 제형 전체), forms 배열(제형 이름). 하나라도 있으면 회사 단위이고, 모르는 코드는 화면에 적지 않는다. summary 는 문서 화면과 같은 글이라 길거나 여러 줄일 수 있다. 이어진 제품이 없어도 회수·처분 맨 앞에 보인다.
+     등록 회사 제조소의 GMP 실사: kind_code inspection. inspected_on(실사일)·site(제조소)·observations(지적 수, 모르면 null)·document_id(문서 화면을 찾는 이름). 제품에 잇지 않고, 글은 원문 차례가 아니어서 싣지 않는다.
+     reach 의 unlisted_item 는 등록 회사의 회수·처분인데 제품을 허가 목록에서 찾지 못했다는 뜻이고(표기가 달라 못 찾은 것도 있다) 회사 단위가 아니다. unlisted_items 배열(원문 제품명)을 그대로 보이고 제품 화면으로 잇지 않는다.
+     제품과 잇지 못한 시그널은 버리지 않고 그 갈래를 확인하지 못한 것으로 적는다. 성분 이름으로 견줘 걸리지 않은 것만 해당 없음으로 뺀다.
+     url 이 없는 시그널은 보이지 않고, 그 갈래는 확인하지 못한 것으로 적는다. closed 가 있으면 url 대신 끝난 날을 보인다.
+     ref 는 다른 회사 사례라는 뜻이다. unlinked 는 공고 대상 가운데 제품과 잇지 못한 줄 수(0 이면 칸이 없다).
+     stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. asks 는 회원에게 묻지 않는다 — 갈래 이름과 공지에 적힌 등급을 읽는 데만 쓴다.
+   저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔, 시그널의 '확인함'(member_note_set 의 status done, 되돌리면 open)뿐이다.
+   회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
+   허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
+     목록: item_seq item_name item_eng_name entp_name entp_no cancel_name cancel_date item_permit_date change_date
+           etc_otc make_material_flag permit_kind main_ingr_raw main_ingr_eng ingr_raw
+     상세: 위 칸 + material_raw chart storage_method valid_term pack_unit cnsgn_manuf change_history_raw
+     doc_links.ii(첨부문서)는 열리는 것을 확인한 제품에만 넣는다. 식약처 칸에 주소가 있어도 404 인 제품이 있다.
+   회원이 남긴 것은 계정마다 따로 저장한다. 주소창·통계·오류 기록에 이름을 남기지 않는다. */
+(function (root) {
+  "use strict";
+  var TIMEOUT_MS = 30000;
+  var STALE_MS = 36 * 3600 * 1000;   // 허가 자료는 하루 한 번 받는다 — 예약이 늦는 날을 멈춤으로 보지 않게 여유를 둔다
+
+  function clean(s) { return String(s == null ? "" : s).replace(/[\s\u3000]+/g, " ").trim(); }
+
+  // 회사 이름 비교 — 법인꼴·띄어쓰기·기호·대소문자를 뗀다.
+  function companyKey(s) {
+    return clean(s).normalize("NFKC").toLowerCase()
+      .replace(/\(주\)|\(유\)|주식회사|유한책임회사|유한회사/g, "")
+      .replace(/\b(co|company|ltd|limited|inc|incorporated|corp|corporation|llc)\b\.?/g, "")
+      .replace(/[^0-9a-z가-힣]/g, "");
+  }
+  // 성분 이름 비교 — 글자 포함이 아니라 완전 일치로만 쓴다(이름이 더 긴 다른 성분이 섞이지 않게).
+  function ingrKey(s) { return clean(s).normalize("NFKC").toLowerCase().replace(/[\s·\-]/g, ""); }
+
+  function ymd(s) {
+    var m = /^(\d{4})-?(\d{2})-?(\d{2})/.exec(clean(s));
+    return m ? m[1] + "-" + m[2] + "-" + m[3] : "";
+  }
+  // "[M007131]정제수|[M040043]글리세린" → [{code, name}]. 같은 이름은 코드가 달라도 한 번만 보인다.
+  function parseIngr(s) {
+    var seen = {}, out = [];
+    clean(s).split("|").forEach(function (part) {
+      var m = /^\s*(?:\[([^\]]*)\])?\s*(.+)$/.exec(part);
+      if (!m) return;
+      var name = clean(m[2]), k = ingrKey(name);
+      if (!k) return;
+      if (seen[k]) { if (m[1] && seen[k].codes.indexOf(m[1]) < 0) seen[k].codes.push(m[1]); return; }
+      seen[k] = { name: name, codes: m[1] ? [m[1]] : [] };
+      out.push(seen[k]);
+    });
+    return out;
+  }
+  // "총량 : …|성분명 : …|분량 : …|단위 : …|규격 : …;총량 : …" → 주성분 줄
+  function parseMaterial(s) {
+    return clean(s).split(";").map(function (row) {
+      var o = {};
+      row.split("|").forEach(function (kv) {
+        var i = kv.indexOf(":");
+        if (i > 0) o[clean(kv.slice(0, i))] = clean(kv.slice(i + 1));
+      });
+      return { name: o["성분명"] || "", amount: clean((o["분량"] || "") + (o["단위"] || "")),
+        per: (o["총량"] || "").replace(/\s*중$/, ""), spec: o["규격"] || "" };
+    }).filter(function (m) { return m.name; });
+  }
+  function parseHistory(s) {
+    // 변경 이름 안에도 빗금이 있을 수 있어 날짜 뒤의 빗금에서만 나눈다(뒤돌아보기는 옛 사파리에서 파일 전체를 멈춘다).
+    return clean(s).replace(/(\d{4}-\d{2}-\d{2})\//g, "$1\n").split("\n").map(function (x) {
+      var m = /^(.*),\s*(\d{4}-\d{2}-\d{2})$/.exec(x);
+      return m ? { what: clean(m[1]), date: m[2] } : null;
+    }).filter(Boolean);
+  }
+  function status(name) {
+    var n = clean(name);
+    if (n === "정상") return "active";
+    if (n === "유효기간만료") return "expired";
+    if (/취하|취소|폐업/.test(n)) return "withdrawn";
+    return "unknown";   // 모르는 말은 정상으로 보지 않고 원문 그대로 보인다
+  }
+
+  // 제형 — 허가 자료에 따로 온 칸이 없어 제품명 끝의 제형 말로만 안다. 모르면 null 이고, 짐작하지 않는다.
+  // 이름은 대한민국약전 제제총칙을 따른다. 위에서부터 먼저 맞는 것을 쓴다. 이름이 빈 줄은 뜻이 갈려 모르는 제형으로 두는 말이다
+  // (수액 = 주사제·렌즈용 식염수액, 스프레이 = 구강·외용·코, 소프트겔 = 연질캡슐). '질정'은 도네페질정 같은 먹는 정제와 갈려 정제로 둔다.
+  // 세기 도구 mfds_signal_volume.py 가 같은 표를 쓴다 — 바꾸면 함께 바꾼다.
+  var DOSE = [
+    ["흡입[가-힣]*", "흡입제", "Inhalation"],
+    ["점안[가-힣]*겔", "", ""],
+    ["점안[가-힣]*", "점안제", "Eye drops"],
+    ["안연고", "안연고제", "Eye ointment"],
+    ["점이[가-힣]*", "점이제", "Ear drops"],
+    ["(?:나잘|비강)[가-힣]*(?:연고|크림|겔)", "", ""],
+    ["점비[가-힣]*|(?:나잘|비강)[가-힣]*(?:스프레이|분무)액?|(?:나잘|비강)액", "점비제", "Nasal preparation"],
+    ["투석[가-힣]*", "투석제", "Dialysis solution"],
+    ["관류[가-힣]*", "관류제", "Irrigation"],
+    ["관장액?", "관장제", "Enema"],
+    ["외용[가-힣]*에어로[솔졸]", "에어로솔제", "Topical aerosol"],
+    ["스프레이액?|에어로[솔졸]|수액|유액|소프트겔", "", ""],
+    ["현탁액", "현탁제", "Suspension"],
+    ["시럽", "시럽제", "Syrup"],
+    ["엘릭서", "엘릭서제", "Elixir"],
+    ["주사액|주사|주|프리필드[가-힣]*", "주사제", "Injection"],
+    ["캡슐|캅셀|캅슐", "캡슐제", "Capsule"],
+    ["연고", "연고제", "Ointment"],
+    ["크림", "크림제", "Cream"],
+    ["로션", "로션제", "Lotion"],
+    ["리니멘트", "리니멘트제", "Liniment"],
+    ["겔", "겔제", "Gel"],
+    ["과립", "과립제", "Granules"],
+    ["엑스산|외용산|산제", "산제", "Powder"],
+    ["유동엑스", "유동엑스제", "Fluid extract"],
+    ["연조엑스|건조엑스", "엑스제", "Extract"],
+    ["팅크|틴크", "틴크제", "Tincture"],
+    ["환", "환제", "Pill"],
+    ["트로키", "트로키제", "Lozenge"],
+    ["껌", "껌제", "Gum"],
+    ["구강[가-힣]*필름", "구강용해필름", "Orodispersible film"],
+    ["좌제|좌약", "좌제", "Suppository"],
+    ["패취|패치|첩부제|플라스타|플라스터|카타플라스마", "첩부제", "Patch"],
+    ["정", "정제", "Tablet"],
+    ["액", "액제", "Solution"]
+  ].map(function (d) { return { re: new RegExp("(?:" + d[0] + ")(?=[\\d\\s]|$)"), ko: d[1], en: d[2] }; });
+  function dose(name) {
+    var n = clean(name).normalize("NFKC").replace(/\([^()]*\)/g, " ").trim(), d = DOSE.filter(function (x) { return x.re.test(n); })[0];
+    return d && d.ko ? { ko: d.ko, en: d.en } : null;
+  }
+  // 회수·처분에 적힌 제형 이름을 위 표의 이름으로 — 제품명만으로는 가르지 못하는 갈래는 넓은 쪽으로 모은다.
+  // 표에 없는 이름이면 빈 글이고, 그때는 제형으로 제품을 빼지 않는다.
+  var FORM = { "외용액제": "액제", "내용액제": "액제", "경구용액제": "액제", "구강용액제": "액제", "가글제": "액제", "경질캡슐제": "캡슐제", "연질캡슐제": "캡슐제", "건조시럽제": "시럽제", "시럽용제": "시럽제",
+    "카타플라스마제": "첩부제", "경피흡수제": "첩부제", "패취제": "첩부제", "패치제": "첩부제", "경고제": "첩부제", "점안액": "점안제", "점안현탁제": "점안제", "점비액제": "점비제", "점비분말제": "점비제",
+    "흡입분말제": "흡입제", "흡입액제": "흡입제", "흡입에어로솔제": "흡입제", "복막투석제": "투석제", "혈액투석제": "투석제", "외용산제": "산제", "외용에어로솔제": "에어로솔제", "질용좌제": "좌제",
+    "동결건조주사제": "주사제", "분말주사제": "주사제", "수액제": "주사제", "연조엑스제": "엑스제", "건조엑스제": "엑스제", "팅크제": "틴크제" };
+  function formName(text) {
+    var t = clean(text).normalize("NFKC").replace(/\s/g, "");
+    return FORM.hasOwnProperty(t) ? FORM[t] : DOSE.some(function (d) { return d.ko && d.ko === t; }) ? t : "";
+  }
+  function product(r) {
+    var ex = parseIngr(r.ingr_raw);
+    return {
+      seq: clean(r.item_seq), name: clean(r.item_name), name_en: clean(r.item_eng_name),
+      entp_no: clean(r.entp_no), entp: clean(r.entp_name),
+      actives: parseIngr(r.main_ingr_raw),
+      actives_en: clean(r.main_ingr_eng).split("/").map(clean).filter(Boolean),
+      excipients: ex, excipients_known: ex.length > 0,
+      status: status(r.cancel_name), status_raw: clean(r.cancel_name), ended: ymd(r.cancel_date),
+      otc: clean(r.etc_otc), form: clean(r.make_material_flag), permit_kind: clean(r.permit_kind),
+      // 수출용은 따로 온 칸이 없고 제품명 안의 표기로만 안다.
+      dose: dose(r.item_name),
+      exported: /수출용/.test(clean(r.item_name)),
+      permit_date: ymd(r.item_permit_date), change_date: ymd(r.change_date)
+    };
+  }
+  function detail(r) {
+    var p = product(r);
+    p.materials = parseMaterial(r.material_raw);
+    p.chart = clean(r.chart); p.storage = clean(r.storage_method); p.valid_term = clean(r.valid_term);
+    p.pack = clean(r.pack_unit); p.contract = clean(r.cnsgn_manuf);
+    p.history = parseHistory(r.change_history_raw);
+    // 원문은 식약처 PDF 로만 잇는다. 다른 주소가 섞여 오면 버린다.
+    p.docs = {};
+    ["ee", "ud", "nb", "ii"].forEach(function (k) {
+      var u = clean((r.doc_links || {})[k]);
+      if (/^https:\/\/nedrug\.mfds\.go\.kr\//.test(u)) p.docs[k] = u;
+    });
+    p.url = /^\d+$/.test(p.seq) ? "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=" + p.seq : "";
+    return p;
+  }
+
+  // ── 이어진 까닭 — 회원에게 묻지 않는다. 허가 자료와 공고에 적힌 사실만 남기고 해당 여부를 판정하지 않는다.
+  //   field: product(품목기준코드) · name(제품명과 업체명) · active · excipient · blank(첨가제 칸이 비어 모름). 걸리는 데가 없으면 null.
+  // 시그널의 match: seqs(품목기준코드), check_seqs(제품명·업체명으로 맞춘 품목), actives·excipients(이름 완전 일치), codes(성분 코드),
+  //   families [{stems, ask}] — 이름 앞부분이 같고 뒤가 등급 표기뿐인 것. ask 질문의 선택지 중 hit 인 것이 공지에 적힌 등급이다.
+  function graded(name, fam) {
+    var k = ingrKey(name).replace(/[()\[\]]/g, ""), best = "";
+    fam.stems.forEach(function (s) { s = ingrKey(s); if (k.indexOf(s) === 0 && s.length > best.length) best = s; });
+    if (!best) return null;
+    var rest = k.slice(best.length);
+    return /^(타입|type)?[0-9a-z]*$/.test(rest) ? { grade: rest } : null;
+  }
+  function judge(sig, p) {
+    var m = sig.match || {}, hits = [], field = "", listed = false, bare = false, swap = "";
+    if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "product", text: p.name, names: [], own: !sig.stages && !sig.ref };
+    if ((m.check_seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "name", text: p.name, names: [] };
+    // 정제 회수를 시럽에 잇지 않는다. 제형을 모르는 제품은 빼지 않고, 화면이 '주성분이 같은 제품'으로만 적는다.
+    var form = formName(m.form);
+    if (form && p.dose && p.dose.ko !== form) return null;
+    [["active", p.actives, m.actives], ["excipient", p.excipients, m.excipients]].forEach(function (x) {
+      var names = (x[2] || []).map(ingrKey), fams = x[0] === "excipient" ? m.families || [] : [];
+      if (!x[2] && !fams.length) return;
+      x[1].forEach(function (i) {
+        var on = names.indexOf(ingrKey(i.name)) >= 0 || i.codes.some(function (c) { return (m.codes || []).indexOf(c) >= 0; });
+        fams.forEach(function (f) {
+          var g = graded(i.name, f), q = (sig.asks || []).filter(function (a) { return a.id === f.ask; })[0];
+          if (!g) return;
+          on = true;
+          if (!g.grade) bare = true;
+          else (q ? q.options : []).forEach(function (o) { if (o.hit && o.v.toLowerCase() === g.grade) { listed = true; swap = swap || o.swap || ""; } });
+        });
+        if (on) { hits.push(i.name); field = field || x[0]; }
+      });
+    });
+    // 첨가제 칸이 빈 제품은 안 쓰는 것이 아니라 모르는 것이다.
+    if (!hits.length) return (m.excipients || m.families) && !p.excipients_known ? { seq: p.seq, field: "blank", text: "", names: [] } : null;
+    return { seq: p.seq, field: field, text: hits.join(", "), names: hits, grade: listed ? "listed" : bare ? "blank" : "", swap: swap };
+  }
+  function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  // 시그널 하나의 기한표 — 메일이 쓰는 mfds_reeval.deadlines 와 같은 규칙이다. 두 쪽을 한 시험 자료로 견준다.
+  //   갈래마다 날짜가 달라도 하나로 고르지 않고 모두 준다. passed 는 날짜 사실(due < today)만 뜻한다 — 냈는지는 모른다.
+  function deadlines(sig, today) {
+    var list = sig.stages && sig.stages.length ? sig.stages : sig.due ? [{ key: "due", due: sig.due, label: sig.due_label, label_en: sig.due_label_en }] : [];
+    var names = {}, by = {}, tracks = [], or = function (v) { return v == null ? null : v; };
+    (sig.asks || []).forEach(function (a) { if (a.id === "track") (a.options || []).forEach(function (o) { names[o.v] = o; }); });
+    list.forEach(function (x) {
+      var t = or(x.track), k = "t|" + t, o = names[t] || {};
+      if (!by[k]) tracks.push(by[k] = { track: t, label: or(o.ko), label_en: or(o.en), stages: [] });
+      var row = { key: x.key, label: or(x.label), label_en: or(x.label_en), due: x.due || null, passed: x.due ? x.due < today : null };
+      if (x.due_text) { row.due_text = x.due_text; row.due_text_en = or(x.due_text_en); }
+      by[k].stages.push(row);
+    });
+    var next = list.map(function (x) { return x.due; }).filter(function (d) { return d && d >= today; }).sort()[0] || null;
+    return { next_due: next, next: list.filter(function (x) { return next && x.due === next; }).map(function (x) { return { track: or(x.track), key: x.key }; }), tracks: tracks };
+  }
+
+  // 회사 단위 처분의 제목 "[행정처분] 처분 이름(시작 ~ 끝) — 업체명" 을 처분 이름과 기간으로 가른다.
+  // 화면에서만 줄인다. 꼴이 조금이라도 다르거나 업체명이 등록 회사와 다르면 null — 제목을 그대로 보인다.
+  function brief(title, company) {
+    var d = "(\\d{4})\\. ?(\\d{1,2})\\. ?(\\d{1,2})\\.", m = new RegExp("^\\[행정처분\\] (?:[○￮] ?)?([가-힣一-龥0-9 ()]{2,40}?) ?\\(" + d + " ?~ ?" + d + "\\) — ([^—]+)$").exec(clean(title));
+    if (!m || !company || companyKey(m[8]) !== companyKey(company.name)) return null;
+    var on = function (i) { return m[i] + "-" + ("0" + m[i + 1]).slice(-2) + "-" + ("0" + m[i + 2]).slice(-2); };
+    return { name: m[1], from: on(2), to: on(5) };
+  }
+
+  // 회수·처분을 받은 업체 — 식약처 제목은 모두 " — 업체명" 으로 끝난다. 확인 필요이거나 등록 회사와 다른 업체일 때 화면에 따로 적는다.
+  function target(v, company) {
+    var m = !v.own || !/^(recall|action)$/.test(v.kind_code || "") ? null : / — ([^—]+)$/.exec(clean(v.title)), k = m && companyKey(m[1]);
+    if (!m) return "";
+    var mine = [company.name].concat(company.former || [], (company.entps || []).map(function (e) { return e.name; })).map(companyKey).indexOf(k) >= 0;
+    return !mine || v.hits.concat(v.ended).some(function (h) { return h.field === "name"; }) ? m[1] : "";
+  }
+
+  function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
+  // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
+  function signalView(sig, products, note) {
+    var hits = [], old = [], blank = [], v = {}, order = { listed: 0, blank: 1 };
+    products.forEach(function (p) {
+      var h = judge(sig, p);
+      if (!h) return;
+      if (h.field === "blank") { if (p.status === "active") blank.push(p.seq); return; }
+      h.product = p; (ended(p) ? old : hits).push(h);
+    });
+    var at = function (h) { return h.grade in order ? order[h.grade] : 2; };
+    [hits, old].forEach(function (l) { l.sort(function (a, b) { return at(a) - at(b) || a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); }); });
+    Object.keys(sig).forEach(function (k) { v[k] = sig[k]; });
+    v.note = note || {}; v.blank = blank; v.hits = hits; v.ended = old;
+    v.checked = v.note.status === "done" || v.note.status === "not_applicable";
+    // 제품이 아니라 회사에 내려진 처분 — 범위는 원문대로 옮기고, 어느 제품이 해당하는지 짐작하지 않는다.
+    var codes = !sig.ref && Array.isArray(sig.reach) ? sig.reach : [];
+    v.firmwide = codes.some(function (k) { return k !== "unlisted_item"; });
+    v.unlisted = codes.indexOf("unlisted_item") >= 0;   // 허가 목록에서 찾지 못한 제품 — 이름은 원문 그대로
+    v.off = v.unlisted ? (Array.isArray(sig.unlisted_items) ? sig.unlisted_items : []).map(clean).filter(function (n, i, l) { return n && l.indexOf(n) === i; }) : [];
+    v.whole = v.firmwide ? ["firm", "gmp_cert", "dosage_form"].filter(function (k) { return sig.reach.indexOf(k) >= 0; }) : [];
+    // 등록 회사 제조소의 실사 — 칸 이름은 여기서만 읽는다. 지적 수를 모르면 0 으로 적지 않는다.
+    v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null, slug: "" };
+    if (v.visit) v.summary = v.summary_en = "";
+    v.own = !!v.visit || v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
+    v.form = formName((sig.match || {}).form);
+    v.plan = deadlines(sig, kstToday());
+    // 표와 줄의 이름 — asks 는 묻지 않고 이름만 읽는다. track 은 갈래 이름, 나머지는 공지에 적힌 등급을 부르는 말이다.
+    v.words = {};
+    (sig.asks || []).forEach(function (a) {
+      if (a.id === "track") { v.words.track = a.label; v.words.track_en = a.label_en; return; }
+      ["listed", "mark", "column", "swap"].forEach(function (k) { [k, k + "_en"].forEach(function (n) { if (a[n]) v.words[n] = a[n]; }); });
+    });
+    return v;
+  }
+
+  // 최근 30일의 허가 자료 변경 — 허가일·취소일·변경일에서 센다. 한 제품은 한 줄(새 허가, 만료·취하, 변경 순).
+  function changes(products, today) {
+    var from = new Date(Date.parse(today) - 30 * 86400000).toISOString().slice(0, 10), on = function (d) { return d && d >= from && d <= today; };
+    return products.map(function (p) {
+      var k = ended(p) ? (on(p.ended) ? "ended" : "") : on(p.permit_date) ? "new" : on(p.change_date) ? "changed" : "";
+      return k ? { kind: k, date: k === "ended" ? p.ended : k === "new" ? p.permit_date : p.change_date, product: p } : null;
+    }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); });
+  }
+
+  // 확인한 갈래 — 0 이라고 적어도 되는 곳만 고른다. 한 갈래를 보는 자료가 하나라도 밀렸거나 확인 시각이 없거나 갈래를 밝히지 않았으면 0 을 말하지 않는다.
+  function covered(sources) {
+    var out = {}, of = function (x) { return x.kinds || (/재평가/.test(x.name || "") ? ["term"] : []); };
+    sources.forEach(function (x) { of(x).forEach(function (k) { out[k] = true; }); });
+    sources.forEach(function (x) { if (x.stale || x.ok_at === null) of(x).forEach(function (k) { delete out[k]; }); });
+    return out;
+  }
+
+  function guard(p) {
+    var t;
+    return Promise.race([
+      Promise.resolve().then(p),
+      new Promise(function (_, no) { t = setTimeout(function () { no(new Error("timeout")); }, TIMEOUT_MS); })
+    ]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  // 문서 화면이 있는 문서의 명단(공개 파일). 받지 못하면 링크만 빠진다.
+  function docPages(items) {
+    if (!items.some(function (x) { return x.kind_code === "inspection" && x.document_id; })) return Promise.resolve({});
+    var S = root.GRM_MEMBER_SOURCE, en = root.document && root.document.documentElement && root.document.documentElement.lang === "en";
+    return Promise.race([
+      Promise.resolve().then(function () { return S.docPages ? S.docPages() : root.fetch("/assets/doc-pages.json").then(function (r) { return r.ok ? r.json() : null; }); }),
+      new Promise(function (ok) { setTimeout(ok, 3000, null); })
+    ]).then(function (d) {
+      var out = {};
+      if (!d || d.schema !== "grm-doc-pages/v1") return out;
+      (d.document_ids || []).forEach(function (id) { out[id] = id; });
+      Object.keys(d.slug_by_document_id || {}).forEach(function (id) { out[id] = d.slug_by_document_id[id]; });
+      if (en) (d.ko_only_document_ids || []).forEach(function (id) { delete out[id]; });
+      return out;
+    }).catch(function () { return {}; });
+  }
+
+  var cache = {}, bell = null;   // bell = 알림 메일 상태
+  var api = {
+    onSession: function (cb) {
+      var s = root.GRM_MEMBER_SOURCE;
+      if (!s) { cb(null); return; }
+      s.onSession(function (u) { cache = {}; bell = null; cb(u); });
+    },
+    searchCompanies: function (q) {
+      if (companyKey(q).length < 2) return Promise.resolve([]);
+      return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); });
+    },
+    registration: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.getRegistration(); }); },
+    register: function (id) { cache = {}; return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }); },
+    unregister: function () { cache = {}; bell = null; return guard(function () { return root.GRM_MEMBER_SOURCE.removeRegistration(); }); },
+    // 제품과 시그널을 한 번에 — 화면마다 다른 숫자가 나오지 않게 모든 개수는 이 결과에서 센다.
+    load: function (company) {
+      if (cache.id === company.id) return cache.p;
+      var S = root.GRM_MEMBER_SOURCE;
+      var p = guard(function () {
+        return Promise.all([S.listProducts(company), S.listSignals(company), S.getNotes()]);
+      }).then(function (r) { return docPages((r[1] || {}).items || []).then(function (d) { return r.concat(d); }); }).then(function (r) {
+        var seen = {}, products = (r[0].rows || []).map(product).filter(function (x) {
+          if (!x.seq || seen[x.seq]) return false;
+          seen[x.seq] = 1; return true;
+        });
+        var state = { company: company, products: products, total: r[0].total, as_of: r[0].as_of, sources: r[1].sources || [],
+          raw: r[1].items || [], notes: r[2] || {}, docs: r[3], loaded: new Date().toISOString() };
+        // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
+        var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
+        timed.forEach(function (s) { s.stale = !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
+        state.stale = !timed.length || timed.some(function (s) { return s.stale; });
+        // 화면의 확인 시각은 가장 최근 것이 아니라 가장 오래된 것이다. 밀린 자료는 따로 밝히므로 여기서 뺀다.
+        state.checked = timed.filter(function (s) { return !s.stale; }).map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
+        state.changes = changes(products, kstToday());
+        state.covered = covered(state.sources);
+        // 원문 주소가 없거나 제품·회사 어디에도 잇지 못한 시그널은 보이지 않는다. 말없이 버리지 않고 건수를 남기고, 그 갈래를 확인하지 못한 것으로 둔다.
+        var held = function (visit) { return state.sources.reduce(function (n, s) { return n + (s.held > 0 && ((s.kinds || []).indexOf("inspection") >= 0) === visit ? s.held : 0); }, 0); };
+        state.held = held(false); state.held_visits = held(true);
+        state.lost = {};
+        state.raw = state.raw.filter(function (x) {
+          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit;
+          if (on && /^https:\/\//.test(x.url || "")) return true;
+          if (!on && (m.actives || m.excipients || m.families)) return false;   // 성분 이름으로 견줘 걸리지 않음 = 해당 없음
+          var k = v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs";
+          state.lost[k] = (state.lost[k] || 0) + 1; delete state.covered[k];
+          return false;
+        });
+        recount(state);
+        return state;
+      });
+      cache = { id: company.id, p: p };
+      p.catch(function () { if (cache.p === p) cache = {}; });
+      return p;
+    },
+    product: function (seq) { return guard(function () { return root.GRM_MEMBER_SOURCE.getProduct(seq); }).then(function (r) { return r ? detail(r) : null; }); },
+    // 확인함 — 회원이 누를 수 있는 것은 이것 하나다. 저장이 끝난 뒤에만 자료를 바꾼다.
+    check: function (state, sid, on) {
+      var note = { status: on ? "done" : "open", memo: (state.notes[sid] || {}).memo || "", at: kstToday() };
+      return guard(function () { return root.GRM_MEMBER_SOURCE.saveNote(sid, note); }).then(function () { state.notes[sid] = note; recount(state); });
+    },
+    alerts: function () {
+      if (!bell) { var p = bell = guard(function () { return root.GRM_MEMBER_SOURCE.getAlerts(); }).then(function (r) {
+        if (!r || typeof r.enabled !== "boolean") throw new Error("member: alerts");
+        return r;
+      }); p.catch(function () { if (bell === p) bell = null; }); }
+      return bell;
+    },
+    // 서버가 돌려준 켬·끔이 고른 것과 같을 때만 저장된 것으로 친다.
+    setAlerts: function (on, lang) {
+      return guard(function () { return root.GRM_MEMBER_SOURCE.saveAlerts(on, lang); }).then(function (r) {
+        bell = null;
+        if (!r || r.enabled !== on) throw new Error("member: alerts");
+        return api.alerts().catch(function () { return { enabled: on, reason: r.reason || null, lost: [] }; });
+      }, function (e) { bell = null; throw e; });
+    },
+    clear: function () { cache = {}; bell = null; }
+  };
+  function recount(state) {
+    state.signals = state.raw.map(function (s) { var v = signalView(s, state.products, state.notes[s.id]); v.brief = v.firmwide ? brief(s.title, state.company) : null; v.target = target(v, state.company); if (v.visit) v.visit.slug = (state.docs || {})[s.document_id] || ""; return v; });
+    state.blank = state.products.filter(function (p) { return p.status === "active" && !p.excipients_known; }).length;
+    state.bySeq = {};
+    state.signals.forEach(function (s) {
+      s.hits.concat(s.ended).forEach(function (h) { (state.bySeq[h.seq] = state.bySeq[h.seq] || []).push({ sig: s, hit: h }); });
+    });
+  }
+
+  api.ended = ended;
+  root.GRM_MEMBER_DATA = api;
+  root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
+    signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+})(typeof window === "undefined" ? globalThis : window);

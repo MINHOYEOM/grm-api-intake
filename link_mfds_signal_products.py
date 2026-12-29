@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""식약처 회수·행정처분을 허가 제품에 잇는다 → 223(mfds_signal_scope·mfds_signal_product·mfds_ingredient_key).
+
+앞서 있어야 하는 것: 222 허가 자료(mfds_permit_sync.py 의 전체 받기). 이 도구는 거기에 **없는 품목코드만** 따로 조회한다.
+
+하는 일
+  1. raw_signals 의 회수·처분에서 품목코드 전부·본문의 제품·처분 범위를 꺼낸다(grm_mfds_signal_products).
+  2. 코드가 없는 제품은 같은 업체의 허가 제품 이름과 전체가 같을 때만 잇는다.
+  3. 허가 자료에 없는 코드는 --max-lookups 만큼 허가정보 API → 의약품안전나라 품목구분 순으로 확인한다.
+  4. 성분코드마다 견줄 키를 계산한다(grm_ingredient_match).
+
+기본은 미리보기다. --apply 일 때만 쓴다. 허가정보·의약품안전나라 호출은 --max-lookups 를 줄 때만 한다(기본 0).
+이어하기: 원문과 규칙이 그대로이고 다 이어진 시그널, 이미 확인한 코드, 그대로인 키는 건너뛴다.
+          중간에 멈추면 같은 명령을 다시 돌리면 된다.
+끝 상태: 0 = 다 했음, 1 = 쓰기 한도·조회 상한·조회 실패로 남은 것이 있음(다시 돌릴 것), 2 = 설정·선행 자료가 없음.
+환경변수: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, (조회할 때) DATA_GO_KR_SERVICE_KEY, MFDS_HTTP_PROXY. 값은 로그에 남기지 않는다.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from typing import Any, Callable, Iterable
+
+import findings_supabase_append as fsa
+import findings_supabase_backfill as fsb
+import grm_ingredient_match as gim
+import grm_mfds_signal_products as gsp
+from grm_cli import BulkWriteRun
+from grm_common import log
+
+KST = timezone(timedelta(hours=9))
+KINDS = ("recall-quality", "admin-action")
+INPUT_FIELDS = ("ITEM_SEQ", "PRDUCT", "ENTRPS", "ITEM_NAME", "ENTP_NAME", "ADM_DISPS_NAME", "EXPOSE_CONT")
+# 키를 만드는 규칙이 바뀌면 올린다 — 저장된 키를 모두 다시 계산한다.
+KEY_RULE_VERSION = "ingredient-match/v1"
+# 허가정보 API 가 원래 담지 않는 품목구분. 이 밖의 구분인데 0건이면 API 쪽 문제일 수 있어 '없음'으로 굳히지 않는다.
+OUTSIDE_PERMIT_API = frozenset({"한약(생약)제제등", "의약외품"})
+SIGNAL_BATCH = 100
+KEY_BATCH = 500
+IN_CHUNK = 100
+FIRM_CHUNK = 20      # 한글 이름은 주소에서 글자당 9자로 늘어난다 — 주소가 너무 길어지지 않게
+
+
+class Db:
+    """PostgREST 읽기·쓰기. 시험에서는 같은 모양의 가짜로 바꾼다."""
+
+    def __init__(self, url: str, key: str) -> None:
+        self.url, self._key = url, key
+
+    def rows(self, table: str, select: str, order: str, **filters: str) -> list[dict[str, Any]]:
+        return fsb._fetch_all_pages(self.url, self._key, table, select=select, page_size=500,
+                                    order=order, extra_params=filters or None)
+
+    def _post(self, path: str, body: Any, prefer: str) -> None:
+        import requests
+        resp = requests.post(f"{self.url}/rest/v1/{path}", json=body, timeout=120, headers={
+            "apikey": self._key, "Authorization": f"Bearer {self._key}",
+            "Content-Type": "application/json", "Prefer": prefer})
+        if resp.status_code >= 300:
+            raise RuntimeError(f"{path} HTTP {resp.status_code}: {resp.text[:200]}")
+
+    def rpc(self, name: str, body: dict[str, Any]) -> None:
+        self._post(f"rpc/{name}", body, "return=minimal")
+
+    def present(self) -> dict[str, bool]:
+        """운영에 223 표(signal_product)와 227 표지 함수(own_recalls)가 있는지. 없으면 404(PostgREST 가 모르는 이름) — 그 밖의 오류는 그대로 올린다."""
+        import requests
+        head = {"apikey": self._key, "Authorization": f"Bearer {self._key}", "Content-Type": "application/json"}
+        got = {}
+        for name, call in (("signal_product", lambda: requests.get(f"{self.url}/rest/v1/mfds_signal_scope",
+                                                        params={"select": "raw_signal_id", "limit": "0"},
+                                                        headers=head, timeout=30)),
+                           ("own_recalls", lambda: requests.post(f"{self.url}/rest/v1/rpc/mfds_member_signal_own_ready",
+                                                         json={}, headers=head, timeout=30))):
+            resp = call()
+            if resp.status_code == 404:
+                got[name] = False
+            elif resp.status_code < 300:
+                got[name] = True
+            else:
+                raise RuntimeError(f"{name} 확인 HTTP {resp.status_code}")
+        return got
+
+    def upsert(self, table: str, rows: list[dict[str, Any]]) -> None:
+        self._post(table, rows, "resolution=merge-duplicates,return=minimal")
+
+    def save_permits(self, rows: list[dict[str, Any]]) -> None:
+        import mfds_permit_sync
+        got = mfds_permit_sync.Store(self.url, self._key).save(
+            rows, record_new=False, today=datetime.now(KST).date().isoformat())
+        if got.get("n_failed"):    # 222 는 걸린 줄을 건너뛰고 세어 준다 — 저장된 것으로 넘기지 않는다
+            raise RuntimeError(f"허가 품목 {got['n_failed']}건을 저장하지 못했다")
+
+
+def _in(values: Iterable[str]) -> str:
+    """PostgREST in 조건. 업체 이름에 쉼표·괄호가 있어도 값 하나로 남게 따옴표로 싼다."""
+    quoted = ('"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"' for v in values)
+    return "in.(" + ",".join(quoted) + ")"
+
+
+def _chunks(values: Iterable[str], size: int = IN_CHUNK) -> Iterable[list[str]]:
+    ordered = sorted(set(values))
+    for i in range(0, len(ordered), size):
+        yield ordered[i:i + size]
+
+
+def _raw(row: dict[str, Any]) -> dict[str, Any]:
+    value = row.get("raw_json")
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return {}
+    return value if isinstance(value, dict) else {}
+
+
+def input_sha(raw: dict[str, Any]) -> str:
+    body = {k: str(raw.get(k) or "") for k in INPUT_FIELDS}
+    return hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def permit_firm_key(name: str) -> str:
+    """222 의 entp_key 와 같은 규칙. 표에서 업체를 찾을 때만 쓴다."""
+    import mfds_permit_sync
+    return mfds_permit_sync.entp_key(name)
+
+
+def to_payload(row: dict[str, Any], raw: dict[str, Any], linked: gsp.SignalProducts) -> dict[str, Any]:
+    return {
+        "raw_signal_id": row["raw_signal_id"], "source_kind": row["source_kind"],
+        "firm_name": str(raw.get("ENTRPS") or raw.get("ENTP_NAME") or "").strip(),
+        "scopes": linked.scopes, "forms": linked.forms, "incomplete": linked.incomplete,
+        "input_sha": input_sha(raw), "rule_version": gsp.RULE_VERSION,
+        "products": [{"item_seq": x.item_seq or None, "basis": x.basis, "role": x.mention.role,
+                      "mention": x.mention.text, "firm_name": x.mention.firm} for x in linked.links],
+    }
+
+
+def key_rows(codes: list[dict[str, Any]], stored: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """성분코드 → 견줄 키. 저장된 것과 같으면 뺀다."""
+    out = []
+    for c in codes:
+        ing = gim.make(c.get("name_raw") or "", c["m_code"])
+        if not ing.key or not ing.base:
+            continue
+        row = {"m_code": c["m_code"], "name_key": ing.key, "base_key": ing.base, "rule_version": KEY_RULE_VERSION}
+        old = stored.get(c["m_code"]) or {}
+        if any(old.get(k) != v for k, v in row.items()):
+            out.append(row)
+    return out
+
+
+def lookup_code(code: str, *, sleep: Callable[[float], None], delay: float) -> tuple[str, Any]:
+    """허가 자료에 없는 코드 하나 → ('permit', 행) | ('unlisted', 품목구분) | ('error', 까닭)."""
+    import grm_mfds_item_class as mic
+    import mfds_permit_sync
+    key = mic._service_key()
+    if not key:
+        return "error", "no_key"
+    try:
+        items = mfds_permit_sync.fetch_page(key, 1, extra={"item_seq": code}, timeout=60)[0]
+    except RuntimeError as e:
+        log("WARN", f"허가정보 조회 실패 item_seq={code}: {e}")
+        return "error", "permit_api"
+    for item in items:
+        row = mfds_permit_sync.to_row(item)
+        if row and row["item_seq"] == code:
+            return "permit", row
+    if items:                      # 조건이 무시되면 엉뚱한 제품이 온다 — 없다고 단정하지 않는다
+        return "error", "other_item_returned"
+    sleep(delay)
+    got = mic.fetch_item_gubun(code)
+    if got.get(mic.KEY_GUBUN_LOOKUP) == mic.LOOKUP_OK:
+        gubun = got[mic.KEY_GUBUN]
+        return ("unlisted", gubun) if gubun in OUTSIDE_PERMIT_API else ("error", "drug_but_not_returned")
+    return "error", f"gubun_{got.get(mic.KEY_GUBUN_LOOKUP)}"
+
+
+def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit: int = 0,
+        lookup: Callable[..., tuple[str, Any]] = lookup_code,
+        sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+    report: dict[str, Any] = {"mode": "apply" if apply else "dry-run", "rule_version": gsp.RULE_VERSION}
+    signals = db.rows("raw_signals", "raw_signal_id,source_kind,raw_json", "raw_signal_id.asc",
+                      source="eq.MFDS", source_kind=f"in.({','.join(KINDS)})")
+    if limit:
+        signals = signals[:limit]
+    raws = {r["raw_signal_id"]: _raw(r) for r in signals}
+    found = {r["raw_signal_id"]: gsp.extract(r["source_kind"], raws[r["raw_signal_id"]]) for r in signals}
+
+    # ── 허가 자료에서 필요한 만큼만 읽는다: 이름으로 찾을 업체의 제품 + 코드가 있는지 ──
+    firms = {permit_firm_key(m.firm) for f in found.values() for m in f.mentions if not m.item_seq and m.firm}
+    codes = {m.item_seq for f in found.values() for m in f.mentions if m.item_seq}
+    permits: list[gsp.Permit] = []
+    for part in _chunks((k for k in firms if k), FIRM_CHUNK):
+        permits += [gsp.Permit(p["item_seq"], p["item_name"], p["entp_name"], p.get("item_permit_date") or "")
+                    for p in db.rows("mfds_permit_item", "item_seq,item_name,entp_name,item_permit_date",
+                                     "item_seq.asc", entp_key=_in(part))]
+    present: set[str] = set()
+    for part in _chunks(codes):     # 코드의 허가 업체도 읽는다 — 다른 업체 코드는 check 로 둔다
+        rows = db.rows("mfds_permit_item", "item_seq,item_name,entp_name,item_permit_date", "item_seq.asc",
+                       item_seq=_in(part))
+        present |= {p["item_seq"] for p in rows}
+        permits += [gsp.Permit(p["item_seq"], p["item_name"], p["entp_name"], p.get("item_permit_date") or "")
+                    for p in rows]
+    if codes and not present:
+        report["error"] = "허가 자료(222)가 비어 있다 — mfds_permit_sync.py 전체 받기가 먼저다"
+        return report
+
+    unlisted_known = {u["item_seq"] for u in db.rows("mfds_item_unlisted", "item_seq", "item_seq.asc")}
+    scope_known = {s["raw_signal_id"]: s for s in db.rows(
+        "mfds_signal_scope", "raw_signal_id,input_sha,rule_version", "raw_signal_id.asc")}
+    unsettled = {p["raw_signal_id"] for p in db.rows(
+        "mfds_signal_product", "raw_signal_id", "raw_signal_id.asc,ordinal.asc", basis="in.(none,check)")}
+
+    index = gsp.PermitIndex(permits)
+    payloads: list[dict[str, Any]] = []
+    counts: dict[str, Counter] = {k: Counter() for k in ("signals", "scopes", "links", "holder_basis", "consignor_basis")}
+    for row in signals:
+        rid, raw = row["raw_signal_id"], raws[row["raw_signal_id"]]
+        linked = gsp.link(found[rid], index)
+        counts["signals"][row["source_kind"]] += 1
+        if not linked.mentions:
+            counts["signals"][f"{row['source_kind']}:no_product"] += 1
+        if linked.incomplete:
+            counts["signals"]["incomplete_list"] += 1
+        for s in linked.scopes:
+            counts["scopes"][s] += 1
+        for x in linked.links:
+            counts["links"][x.basis] += 1
+            counts[f"{x.mention.role}_basis"][x.basis] += 1
+        old = scope_known.get(rid) or {}
+        settled = (old.get("input_sha") == input_sha(raw) and old.get("rule_version") == gsp.RULE_VERSION
+                   and rid not in unsettled)
+        if not settled:
+            payloads.append(to_payload(row, raw, linked))
+    report["counts"] = {k: dict(sorted(v.items())) for k, v in counts.items()}
+    report["signals_to_write"] = len(payloads)
+
+    # ── 허가 자료에 없는 코드: 수집 때 확인한 품목구분을 먼저 쓰고, 나머지만 조회한다 ──
+    missing = sorted(codes - present - unlisted_known)
+    known_gubun = {}
+    for row in signals:
+        raw = raws[row["raw_signal_id"]]
+        seqs = gsp.split_item_seqs(str(raw.get("ITEM_SEQ") or ""))
+        if raw.get("mfds_gubun_lookup") == "ok" and raw.get("mfds_item_gubun") in OUTSIDE_PERMIT_API and seqs:
+            known_gubun[seqs[0]] = raw["mfds_item_gubun"]   # 수집기는 첫 코드만 조회했다
+    unlisted = [{"item_seq": c, "gubun": known_gubun[c]} for c in missing if c in known_gubun]
+    to_ask = [c for c in missing if c not in known_gubun]
+    report["codes"] = {"distinct": len(codes), "in_permit_data": len(present), "unlisted_before": len(codes & unlisted_known),
+                       "unlisted_from_collected": len(unlisted), "to_lookup": len(to_ask)}
+
+    bulk = BulkWriteRun()
+    deferred: Counter = Counter()
+
+    def write(name: str, rows: list[Any], send: Callable[[list[Any]], None], batch: int) -> int:
+        chosen = rows[:bulk.remaining]
+        bulk.write(chosen, lambda part, _offset: send(part), batch_size=batch)
+        if len(rows) > len(chosen):
+            deferred[name] += len(rows) - len(chosen)
+        return len(chosen)
+
+    written: dict[str, int] = {}
+    if apply:
+        written["signals"] = write("signals", payloads,
+                                   lambda p: db.rpc("mfds_signal_product_replace", {"p_rows": p}), SIGNAL_BATCH)
+        written["unlisted"] = write("unlisted", unlisted, lambda p: db.upsert("mfds_item_unlisted", p), KEY_BATCH)
+
+    asked: Counter = Counter()
+    for i, code in enumerate(to_ask[:max_lookups]):
+        if i:
+            sleep(delay)
+        kind, value = lookup(code, sleep=sleep, delay=delay)
+        asked[kind if kind != "error" else f"error:{value}"] += 1
+        # 한 건마다 저장한다 — 중간에 끊겨도 다음 실행이 그 다음 코드부터 잇는다.
+        if apply and kind == "permit":
+            write("permits", [value], db.save_permits, 1)
+        elif apply and kind == "unlisted":
+            write("unlisted", [{"item_seq": code, "gubun": value}], lambda p: db.upsert("mfds_item_unlisted", p), 1)
+    report["lookups"] = dict(sorted(asked.items()))
+    report["lookups_left"] = max(0, len(to_ask) - max_lookups) + sum(n for k, n in asked.items() if k.startswith("error"))
+
+    code_table = db.rows("mfds_ingredient_code", "m_code,name_raw", "m_code.asc")
+    stored = {k["m_code"]: k for k in db.rows("mfds_ingredient_key", "m_code,name_key,base_key,rule_version", "m_code.asc")}
+    keys = key_rows(code_table, stored)
+    report["ingredient_keys"] = {"codes": len(code_table), "to_write": len(keys)}
+    if apply:
+        written["ingredient_keys"] = write("ingredient_keys", keys, lambda p: db.upsert("mfds_ingredient_key", p), KEY_BATCH)
+        report["written"] = written
+        report["deferred"] = dict(deferred)
+    return report
+
+
+# 227 화면의 '식약처 회수·행정처분' 확인 시각을 올리려면 앞선 수집이 이 원천들을 오류 없이 읽었어야 한다.
+INTAKE_SOURCES = ("mfds_recall", "mfds_admin")
+# 227 화면의 '식약처 GMP 실사' 확인 시각. 연결과 무관하게 수집이 그 원천을 오류 없이 읽었으면 올린다.
+INSPECTION_SOURCES = ("mfds_gmp_inspection",)
+
+
+def intake_ok(rec: Any, sources: tuple[str, ...] = INTAKE_SOURCES) -> tuple[bool, str]:
+    """수집 실행의 소스별 건수 기록(grm-intake-counts/v1) → (확인 시각을 올려도 되는가, 까닭).
+    새 회수가 0건인 날도 원천을 오류 없이 읽었으면 올린다. 기록이 없거나 원천 하나라도 실패·빠짐이면 올리지 않는다."""
+    if not isinstance(rec, dict) or rec.get("schema") != "grm-intake-counts/v1":
+        return False, "수집 기록 없음"
+    if rec.get("dry_run"):
+        return False, "수집이 미리보기"
+    if not rec.get("created_at"):
+        return False, "수집 시각 없음"
+    active = set(rec.get("active") or [])
+    rows = {r.get("key"): r for r in rec.get("sources") or [] if isinstance(r, dict)}
+    for key in sources:
+        if key not in active or key not in rows:
+            return False, f"{key} 를 읽지 않음"
+        if rows[key].get("error"):
+            return False, f"{key} 오류"
+    return True, "ok"
+
+
+def record_ok(db: Any, report: dict[str, Any], intake: dict[str, Any]) -> None:
+    """시각은 연결이 끝난 때가 아니라 수집이 원천을 읽고 끝난 때다(수집이 멈춘 날 '오늘 확인'으로 보이지 않게)."""
+    now = datetime.now(timezone.utc).isoformat()
+    db.upsert("mfds_permit_sync_state", [{"job": "signal_link", "updated_at": now, "state": {"last_ok": {
+        "at": intake["created_at"], "intake_run": intake.get("run_id"), "intake_date": intake.get("run_date_kst"),
+        "linked_at": now,
+        "signals": sum(v for k, v in (report.get("counts") or {}).get("signals", {}).items() if ":" not in k),
+        "rule_version": report.get("rule_version")}}}])
+
+
+def record_inspection_ok(db: Any, intake: dict[str, Any]) -> None:
+    """실사 확인 시각 = 수집이 실사 원천을 읽고 끝난 때(연결·번역 시각이 아니다)."""
+    now = datetime.now(timezone.utc).isoformat()
+    db.upsert("mfds_permit_sync_state", [{"job": "gmp_inspection", "updated_at": now, "state": {"last_ok": {
+        "at": intake["created_at"], "intake_run": intake.get("run_id"), "intake_date": intake.get("run_date_kst")}}}])
+
+
+def exit_code(report: dict[str, Any]) -> int:
+    if report.get("error"):
+        return 2
+    if report["mode"] == "apply" and (sum(report["deferred"].values()) or report["lookups_left"]):
+        return 1
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):   # Windows cp949 콘솔에서 한글·기호 출력 보호
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    ap.add_argument("--apply", action="store_true", help="실제로 쓴다(기본은 미리보기)")
+    ap.add_argument("--max-lookups", type=int, default=0, help="허가 자료에 없는 코드를 몇 개까지 조회할지(기본 0)")
+    ap.add_argument("--delay", type=float, default=1.5, help="조회 사이 쉬는 초")
+    ap.add_argument("--limit", type=int, default=0, help="시그널을 앞에서 몇 건만(0=전부)")
+    ap.add_argument("--report", default="mfds_signal_product_report.json")
+    ap.add_argument("--intake-counts", default="", help="앞선 수집의 grm-intake-counts JSON — 원천을 오류 없이 읽었을 때만 확인 시각을 올린다")
+    ap.add_argument("--auto", action="store_true", help="매일 수집 뒤 자동 실행: 223·227 이 운영에 없으면 아무것도 하지 않고 0 으로 끝낸다")
+    args = ap.parse_args(argv)
+    if args.max_lookups < 0 or args.limit < 0 or args.delay < 1.0:
+        ap.error("--max-lookups·--limit 는 0 이상, --delay 는 1초 이상")
+
+    url = fsa._normalize_base_url(os.environ.get("SUPABASE_URL", "").strip())
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not url or not key:
+        log("ERROR", "SUPABASE_URL(https)·SUPABASE_SERVICE_ROLE_KEY 가 필요하다")
+        return 2
+    try:
+        import mfds_permit_sync  # noqa: F401
+    except ImportError:
+        log("ERROR", "mfds_permit_sync.py 가 없다 — 허가 자료 저장(222)이 먼저 들어와야 한다")
+        return 2
+
+    db = Db(url, key)
+    if args.auto:
+        got = db.present()
+        if not all(got.values()):
+            log("INFO", "운영에 " + "·".join(k for k, v in got.items() if not v) + " 없음 — 아무것도 하지 않는다")
+            return 0
+    report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit)
+    intake: Any = None
+    if args.intake_counts:
+        try:
+            with open(args.intake_counts, encoding="utf-8") as fh:
+                intake = json.load(fh)
+        except (OSError, ValueError):
+            intake = None
+    ok, why = intake_ok(intake)
+    report["checked_at"] = "올림" if ok else f"그대로({why})"
+    if ok and args.apply and not args.limit and exit_code(report) == 0:
+        record_ok(db, report, intake)
+    ok_i, why_i = intake_ok(intake, INSPECTION_SOURCES)
+    report["inspection_checked_at"] = "올림" if ok_i else f"그대로({why_i})"
+    if ok_i and args.apply:
+        record_inspection_ok(db, intake)
+    with open(args.report, "w", encoding="utf-8") as fh:
+        json.dump(report, fh, ensure_ascii=False, indent=1)
+    log("ERROR" if report.get("error") else "INFO", json.dumps(report, ensure_ascii=False))
+    return exit_code(report)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

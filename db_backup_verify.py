@@ -14,7 +14,7 @@ Supabase 덤프는 `auth.*`·확장(vector 등)을 참조해 바닐라 Postgres 
       env SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY 필요. schema.sql 의 `CREATE TABLE public.x`
       목록을 표 목록으로 쓴다(뷰는 COPY 블록이 없으므로 OpenAPI 정의가 아니라 스키마 덤프가 정본).
       서비스키는 헤더로만 나가고 어떤 출력에도 찍히지 않는다.
-  verify --dump data.sql --counts counts.json --report report.md
+  verify --schema schema.sql --dump data.sql --counts counts.json --report report.md
          [--min-ratio 0.99] [--require findings,raw_signals] [--min-tables 20]
       exit 0 = 통과 · 1 = 위반(리포트에 이유) · 2 = 사용 오류.
 
@@ -49,7 +49,7 @@ def tables_from_schema(schema_sql: str) -> list[str]:
 
 def first_columns(schema_sql: str) -> dict[str, str]:
     """표마다 첫 칸 이름. 행 수를 물을 때 `select=*` 대신 쓴다 — 서비스 키가 일부 칸만 읽을 수 있는 표
-    (221 member_note·member_answer)는 `*` 가 거부되고, 줄 내용을 받아 올 까닭도 없다."""
+    (221 member_note)는 `*` 가 거부되고, 줄 내용을 받아 올 까닭도 없다."""
     out: dict[str, str] = {}
     lines = schema_sql.splitlines()
     for line, following in zip(lines, lines[1:]):
@@ -57,6 +57,31 @@ def first_columns(schema_sql: str) -> dict[str, str]:
         col = re.match(r'\s*(?:"(\w+)"|(\w+))\s', following) if m else None
         if m and col:
             out.setdefault(m.group(1), col.group(1) or col.group(2))
+    return out
+
+
+# ★실행 기록은 누구나 본다. 회원 표는 행 수만으로도 회원 수나 알림 횟수가 드러나므로 대조는 하되 숫자는 내보내지 않는다.
+# 이름을 하나씩 적지 않고 스키마에서 고른다 — 새 회원 표가 생겨도 저절로 가려진다.
+MEMBER_ALWAYS = frozenset({"account_deletion_log"})   # 사람을 가리키는 칸은 없지만 행 수가 곧 탈퇴 수
+HIDDEN = "가림"
+_MEMBER_COLUMN = re.compile(r'^\s*"?(?:user_id|\w*email\w*)"?\s', re.IGNORECASE)
+_AUTH_FK = re.compile(r'REFERENCES\s+"?auth"?\."?users"?', re.IGNORECASE)
+_ALTER_TABLE = re.compile(r'^ALTER TABLE(?: ONLY)?\s+(?:"?public"?\.)?"?(\w+)"?', re.IGNORECASE)
+
+
+def member_tables(schema_sql: str) -> set[str]:
+    """회원 표: 로그인 계정을 가리키거나, 회원 번호·이메일 칸이 있는 표."""
+    out = set(MEMBER_ALWAYS)
+    table, inside = None, False
+    for line in schema_sql.splitlines():
+        if m := _CREATE_TABLE_RE.match(line.strip()):
+            table, inside = m.group(1), True
+        elif m := _ALTER_TABLE.match(line):
+            table, inside = m.group(1), False
+        if table and (_AUTH_FK.search(line) or (inside and _MEMBER_COLUMN.match(line))):
+            out.add(table)
+        if line.rstrip().endswith(";"):
+            table, inside = None, False
     return out
 
 
@@ -90,11 +115,13 @@ APPROX_MIN_RATIO = 0.5
 def compare(live: dict[str, int], dumped: dict[str, int], *, min_ratio: float,
             require: list[str], min_tables: int,
             approx: "set[str] | frozenset[str]" = frozenset(),
+            hide: "set[str] | frozenset[str]" = frozenset(),
             ) -> tuple[bool, list[dict[str, Any]], list[str]]:
     """(통과 여부, 표별 행, 위반 사유 목록).
 
     `approx` = 라이브 행 수가 정확 count 가 아니라 플래너 추정치인 표(#997). 그 표는
     0행·대폭 절단(`APPROX_MIN_RATIO`)만 판정하고 정밀 비율은 건너뛴다.
+    `hide` = 판정은 똑같이 하되 숫자를 돌려주지 않는 표(회원 표).
     """
     problems: list[str] = []
     rows: list[dict[str, Any]] = []
@@ -106,7 +133,7 @@ def compare(live: dict[str, int], dumped: dict[str, int], *, min_ratio: float,
     for name in sorted(live):
         live_n = int(live[name])
         if name not in dumped:
-            rows.append({"table": name, "live": live_n, "dumped": None, "ok": False})
+            rows.append({"table": name, "live": HIDDEN if name in hide else live_n, "dumped": None, "ok": False})
             problems.append(f"{name}: 덤프에 COPY 블록 없음")
             continue
         dump_n = int(dumped[name])
@@ -115,19 +142,22 @@ def compare(live: dict[str, int], dumped: dict[str, int], *, min_ratio: float,
         ratio = APPROX_MIN_RATIO if is_approx else min_ratio
         if live_n > 0 and dump_n == 0:
             ok = False
-            problems.append(f"{name}: 라이브 {'~' if is_approx else ''}{live_n}행인데 덤프 0행")
+            problems.append(f"{name}: 라이브에는 행이 있는데 덤프 0행" if name in hide
+                            else f"{name}: 라이브 {'~' if is_approx else ''}{live_n}행인데 덤프 0행")
         elif live_n > 0 and dump_n < live_n * ratio:
             ok = False
-            problems.append(f"{name}: 덤프 {dump_n} < 라이브 {'~' if is_approx else ''}{live_n} × {ratio}"
+            problems.append(f"{name}: 덤프가 라이브보다 적음(행 수 가림)" if name in hide else
+                            f"{name}: 덤프 {dump_n} < 라이브 {'~' if is_approx else ''}{live_n} × {ratio}"
                             + (" (추정치 기준 완화 비율)" if is_approx else ""))
-        rows.append({"table": name, "live": live_n, "dumped": dump_n, "ok": ok,
+        rows.append({"table": name, "live": HIDDEN if name in hide else live_n,
+                     "dumped": HIDDEN if name in hide else dump_n, "ok": ok,
                      "approx": is_approx})
     for name in require:
         if name not in dumped or int(dumped.get(name, 0)) <= 0:
             problems.append(f"{name}: 필수 표인데 덤프 행 0")
     extra = sorted(set(dumped) - set(live))
     for name in extra:
-        rows.append({"table": name, "live": None, "dumped": int(dumped[name]), "ok": True})
+        rows.append({"table": name, "live": None, "dumped": HIDDEN if name in hide else int(dumped[name]), "ok": True})
     return (not problems), rows, problems
 
 
@@ -142,6 +172,8 @@ def render_report(rows: list[dict[str, Any]], problems: list[str], *, ok: bool) 
     if any(r.get("approx") for r in rows):
         out += ["", "`~` = 정확 count 가 타임아웃이라 플래너 추정치(`count=planned`)로 받은 표 — "
                     f"절단 판정만 완화 비율({APPROX_MIN_RATIO})로 본다(#997)."]
+    if any(HIDDEN in (r["live"], r["dumped"]) for r in rows):
+        out += ["", f"`{HIDDEN}` = 회원 표. 대조는 똑같이 하고 행 수만 싣지 않는다."]
     if problems:
         out += ["", "위반:"] + [f"- {p}" for p in problems]
     return "\n".join(out) + "\n"
@@ -211,7 +243,7 @@ def live_counts(base_url: str, service_key: str, tables: list[str], *,
             n, err2 = _count_once(get, url, planned, timeout, column)
             if n is not None:
                 approx.append(name)
-                print(f"count 폴백: {name} 정확 count {err} → 추정치(count=planned) {n}", file=sys.stderr)
+                print(f"count 폴백: {name} 정확 count {err} → 추정치(count=planned)", file=sys.stderr)
             else:
                 err = f"{err};planned:{err2}"
         if n is None:
@@ -235,6 +267,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--schema", required=True)
     c.add_argument("--out", required=True)
     v = sub.add_parser("verify")
+    v.add_argument("--schema", required=True)
     v.add_argument("--dump", required=True)
     v.add_argument("--counts", required=True)
     v.add_argument("--report", required=True)
@@ -260,11 +293,14 @@ def main(argv: list[str] | None = None) -> int:
             json.dump(counts, fh, ensure_ascii=False, indent=1, sort_keys=True)
         approx = counts.get(APPROX_KEY, [])
         n_tables = len([k for k in counts if k != APPROX_KEY])
-        n_rows = sum(v for k, v in counts.items() if k != APPROX_KEY)
-        print(f"live tables={n_tables} rows={n_rows}"
+        hide = member_tables(schema_sql)
+        n_rows = sum(v for k, v in counts.items() if k != APPROX_KEY and k not in hide)
+        print(f"live tables={n_tables} rows={n_rows}(회원 표 제외)"
               + (f" approx={','.join(approx)}" if approx else ""))
         return 0
 
+    with open(a.schema, encoding="utf-8") as fh:
+        hide = member_tables(fh.read())
     with open(a.counts, encoding="utf-8") as fh:
         live = json.load(fh)
     approx = set(live.pop(APPROX_KEY, None) or [])
@@ -272,7 +308,7 @@ def main(argv: list[str] | None = None) -> int:
         dumped = copy_row_counts(fh)
     require = [s for s in a.require.split(",") if s]
     ok, rows, problems = compare(live, dumped, min_ratio=a.min_ratio, require=require,
-                                 min_tables=a.min_tables, approx=approx)
+                                 min_tables=a.min_tables, approx=approx, hide=hide)
     report = render_report(rows, problems, ok=ok)
     with open(a.report, "w", encoding="utf-8") as fh:
         fh.write(report)

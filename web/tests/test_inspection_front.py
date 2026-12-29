@@ -17,6 +17,7 @@ REPO_ROOT = WEB_DIR.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(REPO_ROOT))
 import render  # noqa: E402
+import card_scaffold  # noqa: E402
 import inspection_card as ic  # noqa: E402
 from grm_i18n import Translator  # noqa: E402
 
@@ -54,11 +55,11 @@ class InspectionFrontViewTest(unittest.TestCase):
         card = next(c for c in _assembled("2026_10_12") if c["id"] == "188001")
         v = render._card_view(card)
         ins = v["inspection"]
-        self.assertEqual([c["text"] for c in ins["chips"]], ["치명 1", "주요 7", "기타 14"])
+        self.assertEqual([c["text"] for c in ins["chips"]], ["중대 1", "주요 7", "기타 14"])
         self.assertEqual(ins["statements"], "판정서 4건")
         self.assertEqual(len(ins["items_head"]), 5)
         self.assertEqual(len(ins["items_rest"]), 3)
-        self.assertEqual(ins["actions"], ["GMP 인증서 철회", "임상시험 중지"])
+        self.assertEqual(ins["actions"], ["GMP 인증서 철회"])
         self.assertEqual(v["agency_label"], "Netherlands 규제당국")
         # 목록이 대신하는 서술층은 앞면에서 빠진다(데이터는 그대로).
         self.assertEqual((v["summary"], v["quotes"], v["key_facts"], v["implication"]), ("", [], [], ""))
@@ -92,6 +93,35 @@ class InspectionFrontViewTest(unittest.TestCase):
         self.assertEqual(en["inspection"]["items_head"], [])         # 원문이 한국어뿐 — 싣지 않는다
         self.assertTrue(en["inspection"]["chips"])                    # 개수는 남는다
         self.assertTrue(en["summary"])                                # 목록이 없으면 종전 층 유지
+
+    def test_mfds_grade_labels(self) -> None:
+        """원문 '중대'는 중대로, 등급이 아닌 값은 등급 없이 — 앞면 목록과 접힌 상세 둘 다."""
+        def row(sev, summary):
+            return {"area": "제조", "severity": sev, "legal_basis": "제1호", "summary": summary, "followup": ""}
+        base = next(c for c in _assembled("2026_10_19")
+                    if (c.get("deterministic_detail") or {}).get("type") == "gmp_deficiencies")
+        def view(rows, lang="ko"):
+            card = {**base, "deterministic_detail": card_scaffold._detail_gmp_deficiencies(
+                {}, {"gmp_deficiencies": rows})}
+            card["inspection"] = ic.build_inspection_block(card)
+            return render._card_view(card) if lang == "ko" else render._card_view(card, EN, "en")
+        rows = [row("-*", "가"), row("", "나"), row("[별표 1] 제9호", "다"), row("중대", "라"), row("기타", "마")]
+        self.assertEqual(card_scaffold._detail_gmp_deficiencies({}, {"gmp_deficiencies": rows})["severity_summary"],
+                         {"중대": 1, "기타": 1})
+        v = view(rows)
+        self.assertEqual([c["text"] for c in v["inspection"]["chips"]], ["중대 1", "기타 1"])
+        self.assertEqual([i["sev"] for i in v["inspection"]["items_head"]], ["중대", "기타", "", "", ""])
+        html = _render_card(v, "ko")
+        self.assertEqual(html.count("dt-badge"), 4)                    # 앞면 2 + 상세 2
+        self.assertNotIn("-*", html)
+        self.assertNotIn("제9호", html)
+        self.assertEqual(html.count('<div class="dt-sev">'), 1)
+        self.assertEqual([c["text"] for c in view(rows, "en")["inspection"]["chips"]], ["Critical 1", "Other 1"])
+        # 등급이 하나도 없는 문서 — 칩 줄 자체가 없다. 이미 저장된 잘못된 집계도 그리지 않는다.
+        none = view(rows[:3])
+        self.assertEqual(none["inspection"]["chips"], [])
+        none["deterministic_detail"]["severity_summary"] = {"-*": 1}
+        self.assertNotIn("dt-sev", _render_card(none, "ko"))
 
     def test_483_front(self) -> None:
         card = next(c for c in _assembled("2026_10_26")

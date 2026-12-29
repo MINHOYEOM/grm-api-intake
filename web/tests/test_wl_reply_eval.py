@@ -187,8 +187,9 @@ class ManifestTest(unittest.TestCase):
 
     def test_numbers_and_labels(self):
         for doc in self.live:
-            ev, nos = doc["reply_eval"], w.finding_numbers(doc)
-            self.assertEqual(sorted(nos.values()), list(range(1, ev["n_findings"] + 1)))
+            ev, cards = doc["reply_eval"], [f["finding_id"] for f in w.shown_findings(doc)]
+            self.assertEqual(len(cards), ev["n_findings"])
+            numbered = {**doc, "finding_order": {fid: [n, n + 1] for n, fid in enumerate(cards, 1)}}
             self.assertEqual(doc["stated_label"]["ko"], f"지적 {ev['n_findings']}건 · 회신 평가 {ev['n_reply']}건")
             for lg in LANGS:
                 v = w.view(doc, lg, str)
@@ -197,12 +198,18 @@ class ManifestTest(unittest.TestCase):
                 self.assertEqual(sum(g["n"] for g in v["groups"]), ev["n_reply"])
                 ids = [r["id"] for r in rows]
                 # 밖에 퍼진 #finding_id 는 지적 카드나 평가 줄 한 곳에 그대로 있다.
-                anchors = ids + list(nos)
+                anchors = ids + cards
                 self.assertEqual(len(anchors), len(set(anchors)))
                 self.assertLessEqual({f["finding_id"] for f in doc["findings"]}, set(anchors))
-                for r in rows:
-                    for p in r["pairs"]:
-                        self.assertTrue(p["label"].endswith(f" {nos[p['id']]}"))
+                # 원문 번호를 알면 그 번호로, 모르면 분류로 가리킨다. 우리가 센 순서는 적지 않는다.
+                cat = {f["finding_id"]: f["category_label_ko"] for f in doc["findings"]}
+                word = w.LABELS[lg]["finding"]
+                bare = {k: v for k, v in doc.items() if k != "finding_order"}
+                for d, want in ((numbered, lambda fid: f"{word} {cards.index(fid) + 2}"),
+                                (bare, lambda fid: f"{word} · {cat[fid]}")):
+                    for g in w.view(d, lg, str)["groups"]:
+                        for r in g["items"]:
+                            self.assertEqual([p["label"] for p in r["pairs"]], [want(p["id"]) for p in r["pairs"]])
                 self.assertLessEqual(set(v["links"].values()), set(ids))
         self.assertEqual(w.count_label(1, 1)["en"], "1 finding · 1 response assessment")
         self.assertEqual(w.count_label(23, 17)["en"], "23 findings · 17 response assessments")
@@ -234,7 +241,7 @@ class ManifestTest(unittest.TestCase):
             got = w.attach({"documents": [doc]}, spec)
             self.assertEqual(len(got), 1)
             self.assertIn(target, got[0])
-            self.assertIn(target, w.finding_numbers(doc))
+            self.assertIn(target, [f["finding_id"] for f in w.shown_findings(doc)])
             self.assertEqual(doc["reply_eval"]["n_findings"], n + 1)
         gone = copy.deepcopy(base)
         gone["findings"] = [f for f in gone["findings"] if f["finding_id"] != target]
@@ -249,9 +256,10 @@ class ManifestTest(unittest.TestCase):
         doc = next(d for d in self.live if d["reply_eval"]["n_findings"] > 5)
         other = next(d for d in self.docs["documents"] if d["source"] == doc["source"] and d["firm_key"] != doc["firm_key"]
                      and render.doc_is_english(d))
-        nos = w.finding_numbers(doc)
-        last = max(nos, key=nos.get)
+        last = w.shown_findings(doc)[-1]["finding_id"]
         moved = next(iter(doc["reply_eval"]["moved"]))
+        doc = {**doc, "finding_order": {last: [1, 7], moved: [2, 8]}}
+        nos = {last: 7}
         for fid, want in ((last, nos[last]), (moved, None)):
             rows = render.doc_similar_view(doc, [[fid, other["document_id"], other["findings"][0]["finding_id"], 0.9]],
                                            {other["document_id"]: other})

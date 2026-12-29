@@ -39,7 +39,7 @@ class ScheduleFailureIssueTests(unittest.TestCase):
 
     def test_callers_pass_the_real_job_result_and_only_on_scheduled_work(self):
         callers = [(n, t) for n, t in scheduled() if COMMON in t]
-        self.assertEqual(len(callers), 20)
+        self.assertEqual(len(callers), 21)
         for name, text in callers:
             with self.subTest(name):
                 self.assertEqual(text.count(COMMON), 1)

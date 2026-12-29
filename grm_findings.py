@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import html
 import json
 import re
 import unicodedata
@@ -331,6 +332,11 @@ FINDING_SCHEMA_VERSION = "grm-finding/v1"
 #   3) 식약처 회수 공표(document_type=recall-quality)의 품질 부적합 사유는 complaint_recall 로 둔다. 같은 사유가
 #      원문에 '회수'가 적혀 있다는 이유만으로 이미 그리 분류돼 있었다. 문서 종류를 알 때만 적용한다.
 #   4) 카테고리 코드·라벨·개수(20) 불변. v1~v10-tagged 레코드는 그대로 유효하다.
+#   5) [2026-12-29 덧붙임 · 버전·마이그레이션 불변] 낱말만 보고 잘못 가르던 두 문형.
+#      · 'maintenance' → 설비/시설: 기록·문서의 유지관리("The maintenance of records was inadequate.")는 설비 신호가 아니다.
+#        매칭 전에 그 구절의 낱말만 중립 토큰으로 바꾸고, 문장이 전부 그런 꼴이면 문서화/기록관리로 둔다.
+#      · 인력 수 부족 → 밸리데이션/적격성평가: "The number of qualified personnel is inadequate" 가 qualif… 때문에 갔다.
+#        그 분류로 갔을 때만 교육/작업자로 바로잡는다(다른 분류로 가던 글은 건드리지 않음).
 TAXONOMY_VERSION = "grm-finding-taxonomy/v11"
 TAXONOMY_VERSIONS: tuple[str, ...] = (
     "grm-finding-taxonomy/v1",
@@ -1052,7 +1058,8 @@ _LAST_STEP_RULES: tuple[tuple[str, "re.Pattern[str]"], ...] = tuple(
             "the traceability, legibility", "the recorded information",
             "the controls were inadequate for creating", "the master production documents", "the master formula",
             "documents were not available", "the retention time for records", "no records were available",
-            "the distribution records")),
+            "the distribution records",
+            "[\"“]?the upkeep of (?:[a-z-]+ ){0,2}?(?:records?|documents?|documentation|evidence)")),
         ("quality_unit_oversight", (
             "the implementation of a self-inspection", "the written self-inspection",
             "the assessment to release finished", "senior management",
@@ -1146,6 +1153,29 @@ def last_step_category(text: str, document_type: str) -> str:
     return _last_step_category(_text(text).lower(), document_type)
 
 
+# v11 덧붙임(2026-12-29): '인력 수가 부족하다'는 지적. 문장에 "qualified personnel / qualifications" 가 있어 밸리데이션/
+# 적격성평가(qualif…)로 갔다. **그 분류로 갔을 때만** 인력/교육으로 바로잡는다 — 다른 카테고리로 가던 글은 건드리지 않는다.
+# 기록·문서의 유지관리를 말하는 'maintenance' 는 설비 신호가 아니다. 낱말만 보고 설비/시설로 가던 글(캐나다 고정 문장
+# "The maintenance of records was inadequate.")이 있어, 매칭 전에 이 구절의 낱말만 중립 토큰으로 바꾼다(저장 글은 그대로).
+_RECORD_MAINTENANCE_WORD_RE = re.compile(
+    r"\bmaintenance(?=\s+of\s+(?:the\s+|all\s+|its\s+|these\s+|an?\s+)?(?:[a-z-]+\s+){0,2}?"
+    r"(?:records?|documents?|documentation|logs?|logbooks?|evidence|data\s+governance|(?:quality|technical)\s+agreements?)\b)")
+# 캐나다 고정 문장 "the establishment and/or the maintenance of a data governance plan was inadequate" 는 데이터 완전성이다.
+_DATA_GOVERNANCE_RE = re.compile(r"\bdata\s+governance\b")
+_STAFF_SHORTAGE_RE = re.compile(
+    r"\bnumber\s+of(?:\s+[a-z-]+){0,3}\s*(?:personnel|staff|employees|operators)\b[^.]{0,100}?"
+    r"\b(?:inadequate|insufficient|not\s+(?:adequate|sufficient))\b"
+    r"|\bnot\s+an?\s+(?:adequate|sufficient)\s+number\s+of\s*(?:[a-z-]+\s+){0,3}?(?:personnel|staff|employees|operators)\b"
+    r"|\b(?:inadequate|insufficient)\s+number\s+of\s*(?:[a-z-]+\s+){0,3}?(?:personnel|staff|employees|operators)\b"
+    r"|(?:인력|인원|직원|작업자)(?:\s*수)?(?:가|이|는)?\s*(?:충분하지|부족)")
+
+
+# 문장이 전부 "The maintenance of (personnel) records was …" 꼴이면 기록 이야기다. 'personnel' 낱말만 보고 교육/작업자로 가던
+# 글("maintenance of personnel records")이 있어 키워드 검사보다 먼저 본다. 다른 문장이 하나라도 섞이면 쓰지 않는다.
+_RECORD_MAINTENANCE_HEAD_RE = re.compile(
+    r"""^[\s"'“‘]*the\s+(?:maintenance|upkeep)\s+of\s+(?:[a-z-]+\s+){0,2}?(?:records?|documents?|documentation|logs?|logbooks?|evidence)\b""")
+
+
 def classify_finding_category(text: str, document_type: str = "") -> str:
     """Deterministic v6 keyword+pattern classifier.
 
@@ -1178,6 +1208,20 @@ def classify_finding_category(text: str, document_type: str = "") -> str:
     haystack = _repair_split_words(haystack)
     haystack = _repair_adhesion(haystack)
     haystack = _NEGATED_STERILE_RE.sub(_NEGATED_STERILE_PLACEHOLDER, haystack)
+    haystack = _RECORD_MAINTENANCE_WORD_RE.sub("upkeep", haystack)
+    if _only_record_maintenance_sentences(haystack):
+        return "documentation_records"
+    found = _first_keyword_category(haystack)
+    if found == "validation_qualification" and _STAFF_SHORTAGE_RE.search(haystack):
+        return "training_personnel"
+    if found:
+        return found
+    if _DATA_GOVERNANCE_RE.search(haystack):   # 앞 규칙이 모두 비껴간 글만 — 다른 분류로 가던 글은 건드리지 않는다
+        return "data_integrity"
+    return _last_step_category(haystack, document_type)
+
+
+def _first_keyword_category(haystack: str) -> str:
     for category in FINDING_TAXONOMY:
         if category.code == "other_quality_system":
             continue
@@ -1185,7 +1229,13 @@ def classify_finding_category(text: str, document_type: str = "") -> str:
             return category.code
         if any(_pattern_matches(haystack, pattern) for pattern in category.patterns):
             return category.code
-    return _last_step_category(haystack, document_type)
+    return ""
+
+
+def _only_record_maintenance_sentences(haystack: str) -> bool:
+    """문장이 전부 "The maintenance of (…) records was …" 꼴인가. 다른 이야기가 한 문장이라도 섞이면 거짓이다."""
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", haystack.strip()) if s.strip(" \"'“”‘’.")]
+    return bool(sentences) and all(_RECORD_MAINTENANCE_HEAD_RE.match(s) for s in sentences)
 
 
 # FIND-1 M10a: FDA 483 페이지 넘김 헤더(양식 라벨·값 인터리브) 스크럽. 483 PDF 는 페이지가
@@ -1300,6 +1350,22 @@ def strip_fda483_page_header(
     return " ".join(cleaned.split())
 
 
+_LABEL_ENTITY_RE = re.compile(r"&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
+
+
+def clean_label(value: Any) -> str:
+    """업체명·제목에 남은 HTML 기호(`&#039;`·`&quot;`·`&amp;` 등)를 푼다(한 겹만).
+
+    원문이 빈 따옴표 한 쌍(`&quot;&quot;`)으로 시작하는 이름이 있어 푼 뒤 빈 따옴표도 뗀다.
+    기호가 없는 글은 그대로 돌려준다. raw_json·row_json 은 원문이라 여기서 바꾸지 않는다.
+    """
+    text = _text(value)
+    if not _LABEL_ENTITY_RE.search(text):
+        return text
+    text = _LABEL_ENTITY_RE.sub(lambda m: html.unescape(m.group(0)), text)
+    return " ".join(text.replace('""', "").split())
+
+
 def raw_signal_from_row(
     row: dict[str, Any],
     raw: dict[str, Any],
@@ -1326,9 +1392,9 @@ def raw_signal_from_row(
         "document_id": document_id,
         "published_date": _text(row.get("date")) or None,   # 게시일 없음 = null(migration 147)
         "collected_at": _text(collected_at),
-        "title": _text(row.get("headline")),
-        "firm_name": _first_text(row.get("firm"), raw.get("firm"), raw.get("company"), raw.get("manufacturer")),
-        "site_name": _first_text(raw.get("manufacturer"), raw.get("company"), raw.get("firm"), row.get("firm")),
+        "title": clean_label(_text(row.get("headline"))),
+        "firm_name": clean_label(_first_text(row.get("firm"), raw.get("firm"), raw.get("company"), raw.get("manufacturer"))),
+        "site_name": clean_label(_first_text(raw.get("manufacturer"), raw.get("company"), raw.get("firm"), row.get("firm"))),
         "site_country": _first_text(row.get("site_country"), raw.get("site_country"), raw.get("country"), raw.get("Site Country")),
         "modality": _text(row.get("modality")),
         "source_url": _first_text(row.get("source_url"), row.get("api_query")),

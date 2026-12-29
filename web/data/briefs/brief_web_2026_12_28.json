@@ -129,13 +129,13 @@
     "중대(critical): 시설 유지·청결 미흡 — 문 손상과 페인트 벗겨짐, 벽 패널 손상, 제대로 닫히지 않는 패스박스 문",
     "중대(critical): 세척 밸리데이션 미흡 — 헹굼액 부피를 뺀 잔류 한도 계산, 건강기반 노출한도 접근 미반영",
     "중요(major): 5건 — 세부는 실사 보고서에 기재",
-    "당국 조치: 출하 배치 회수는 각국 당국이 결정, 생명 유지용 외 공급 중단 제안"
+    "당국 조치: 출하 배치 회수는 각국 당국이 결정, 필수 치료용 외 공급 중단 제안"
    ],
-   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C2). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 당국 정보에 따르면 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
+   "implication": "당국은 중대 지적이 제품 품질에 영향을 줄 수 있었고 교차오염 위험도 확인됐다고 적었다. 회사는 세척 밸리데이션 문제가 해결될 때까지 100% 세척 확인을 두지 않았다(C26). 제품군에 항균 원료의약품(API)이 있어 당국은 미생물 내성 위험을 함께 적었다. 당국 정보에 따르면 회사는 아직 EU 시장에 제품을 판매하지 않았다. EU 공급 예정 제품에는 Paracetamol 500 mg 정제, Gabapentin 100 mg 캡슐, Mupirocin 2.0% w/w 연고 등이 있다.",
    "checks": [
     "청정구역 문의 도장면에 대해 독성 위험평가를 했는가? (C1)",
-    "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 넣는가? (C2)",
-    "세척 밸리데이션의 최악 조건 성분을 건강기반 노출한도 기준으로 다시 골랐는가? (C2)"
+    "헹굼 시료 잔류 한도 계산에 헹굼액 부피를 넣는가? (C21)",
+    "세척 밸리데이션의 최악 조건 성분을 건강기반 노출한도 기준으로 다시 골랐는가? (C24)"
    ],
    "deterministic_detail": {
     "type": "eu_gmp_ncr_statement",
@@ -296,7 +296,7 @@
    "en": {
     "title_issue": "Critical findings: hygiene, cleaning validation",
     "summary": "The Hungarian authority issued a GMP non-compliance statement for the Lincoln Pharmaceuticals Limited site in India, citing critical observations on facility maintenance and cleanliness and on cleaning validation.",
-    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C2). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. According to the information, the company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
+    "implication": "The authority stated the critical observations could have affected product quality and that a risk of cross-contamination was identified. The company had not established 100% cleaning control until the lack of cleaning validation was solved (C26). The authority noted antimicrobial APIs in the portfolio and the risk of microbial resistance. According to the information, the company has not marketed any products in the EU yet. Products intended for the EU include Paracetamol 500 mg tablets, Gabapentin 100 mg capsules and Mupirocin 2.0% w/w ointment.",
     "key_facts": [
      "Critical: maintenance and cleanliness — damaged doors with peeling paint, damaged wall panels, pass box doors that did not close properly",
      "Critical: cleaning validation weaknesses — rinsing liquid volume left out of residue limit calculations, HBEL approach not applied",
@@ -305,8 +305,8 @@
     ],
     "checks": [
      "Have you prepared a toxicological risk assessment for painted door surfaces in clean areas? (C1)",
-     "Do rinse sample residue limit calculations include the rinsing liquid volume? (C2)",
-     "Have you re-selected the worst-case molecule for cleaning validation using the HBEL approach? (C2)"
+     "Do rinse sample residue limit calculations include the rinsing liquid volume? (C21)",
+     "Have you re-selected the worst-case molecule for cleaning validation using the HBEL approach? (C24)"
     ],
     "hook_line": "Rinse sample residue limits ignored the volume of rinsing liquid"
    },
@@ -471,11 +471,7 @@
       "no": "C26"
      }
     ],
-    "actions": [
-     "prohibition_of_supply",
-     "recall",
-     "clinical_trial_suspension"
-    ],
+    "actions": [],
     "authority": {
      "country": "Hungary"
     }
@@ -543,7 +539,7 @@
       "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed.",
       "detail": "Specifically, 1) The firm's Environmental and Personnel Monitoring.Program is deficient. Examples include: a) The action limit ofu Colony Forming Units (CFU) for fingertip total (Left plus Right Fingertip) for Operator;\\~ utlined in SOP !'lo: S 600201 \"Monitoring of Personnel During Aseptic Filling Operations\" ~ersion No: 02, Effective Date: 11NOV25 lacks adequate scientific justification. Per Section 7.5.2 ofSOP S 600201, Operator£l)s considered a support personnel who does not directly work within the ISO 5 enclosure performing, critical aseptic manipulations. However, on 11/03/2026, during the observation ofsterile filling operations ofEthanol 70% Injection (v/v), Lot # MFG-PC004(B)-045-26, within the ISO 5, [redacted] Laminar Air Flow~{fil Hood, located in the ISO 7 Cleanroom, we observed Operator ' [redacted] remove [redacted] containing filled syringes from the ISO 5 [ [redacted] 1 hood, clean and introduce newJb) (4) into the ISO 5J(bJE hood, and remove used materials which required the direct gloved hand entry of Operator!~(7ifrom the ISO 7 room into the critical ISO 5 [redacted] ] hood. Additionally, the firm initiated in~estigation DEV-2025-063 on 01DEC2025 following the recovery of 1 CFU (Action Level: [{b) (4) I from a surface sample taken from thd b) (4): side of the ISO 5 [ [redacted] hood after sterile filling of Batch No. MFG­ PC004(B)-052-25 (Organism Recovered: Micrococcus luteus). During the same batch personnel monitoring, 1 CFU was recovered from Operatorr (&~(b~and fingertip; because the recovery did not exceed the firm's established action limit, the firm did not conduct identification of the organism and did not include an assessment of the microbial recovery on Operator;rtCJfingertips in the investigation to rule out the operator as the source ofthe ISO S[b) (4)1 hood contamination. b) Procedure SOP No: S 600200 \"Environmental Monitoring of PECs and Supporting Areas\", Version No: 06, Effective Date: 27OCT26 does not include directions for conducting risk assessments when objectionable microorganisms such as fungus/mold are recovered during environmental monitoring. For example, fungus was recovered from environmental monitoring surface samples of the following locations and no risk assessment or investigations were conducted: Sample Date Room (Classification) Sample Location Organisms Recovered Batch# 09SEP26 L 7 EM) Mixing Room lb) <4> (ISO 8) [redacted] 1 CFU of Aspergillus fumiRatus NIA 01SEP26 L H' } ] EM) Mixing Room fbl (4~ (ISO 8) II 1CFU of Acrodontium salmoneum N/A 19NOV25 Gowning Room tbH4l (ISO 7) 1 CFU of Fusarium incarnatum MFG­ PC004(B)­ 050-25 2) The firm's Aseptic Process Simulation (APS) does not closely simulate aseptic manufacturing operations by incorporating, as appropriate, worst-case activities and conditions that challenge the aseptic process. During the APS conducted in October 2025 (Batch No: [ [redacted] -,, operators performed the [ [redacted] Jand [ [redacted] Jintervention [ [redacted] _. times; however, a review of the Batch Record for Ethanol 70% Injection (v/v) Batch MFG­ PC004(B)-009-26 (Filled: Kb) (4).l BUD: 18AUG2026) and Batch MFG-PC004(B)-012-26 (Filled: [ [redacted], BUD:26AUG2026), revealed that the operators performed the [ [redacted] I [ [redacted] J intervention [ [redacted] I) times, respectively, which exceeds the number of times the intervention was simulated in the APS. No deviation was initiated for either batch. Additionally, the firm does not have written procedures in place to trend the number of interventions performed during routine aseptic production and to initiate a deviation when the number of interventions performed during production exceeds those simulated in the APS. 3) During observation of steril~(§)]1[ ] and sterile filling of Ethanol 70% Injection (v/v), Lot# MFG­ PC004(B)-045-26 on 11/03/2026, we observed the following deficiencies: a) During personnel fingertip sampling after sterile~(4) of Ethanol 70% Injection (v/v) Lot #MFG-PC004(B)-045-26, we observed two (2) out oft [redacted] operators did not [redacted] J apply their fingertips to the! [redacted] j) plate in a rolling motion; a quick fingertip tapping motion was used instead. As per SOP #S 600201, \"Monitoring of Personnel During Aseptic Filling Operations,\" Section 7.2.5, \"The operator shal( [redacted] J roll each fingertip onto the (bl<4> surface, ensuring full contact of the fingertip area.\" b) Aseptic technique was not followed when operators transferred components from the ISO 7 Cleanroom into the ISO ~(15) -(4)1 hood. Specifically, an operator was observed using rapid, tossing motions on approximately three (3) occasions when transferring packs containingf b) ( 4) Jsyringe caps from the ISO 7 filling room into the ISO 5, [redacted] J hood during sterile filling operation setup.",
       "deficiency_ko": "무균이라고 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차가 확립되어 있지 않고, 문서화되어 있지 않으며, 준수되지 않았다.",
-      "detail_ko": "구체적으로, 1) 회사의 환경 및 인원 모니터링 프로그램에 결함이 있다. 예는 다음과 같다.\na) SOP No: S 600201 \"무균 충전 작업 중 인원 모니터링\"(버전 번호: 02, 시행일: 2025-11-11)에 기술된 작업자 [가림]의 손가락 끝 합계(왼손과 오른손 손가락 끝의 합) 조치한계(CFU)는 적절한 과학적 근거가 부족하다. SOP S 600201의 7.5.2항에 따르면 작업자 [가림]은 ISO 5 구역 안에서 중요 무균 조작을 직접 수행하지 않는 지원 인력으로 간주된다. 그러나 2026-11-03에 ISO 7 청정실에 위치한 ISO 5 [가림] 층류 [가림] 후드 안에서 이루어진 Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 충전 작업을 관찰하던 중, 실사관은 작업자 [가림]이 충전된 주사기가 담긴 [가림]을 ISO 5 [가림] 후드에서 꺼내고, 새 [가림]을 세척하여 ISO 5 [가림] 후드에 넣고, 사용한 자재를 제거하는 것을 관찰했다. 이 과정에서 작업자 [가림]의 장갑 낀 손이 ISO 7 실에서 중요 구역인 ISO 5 [가림] 후드 안으로 직접 들어가야 했다. 또한 회사는 배치 번호 MFG-PC004(B)-052-25의 무균 충전 후 ISO 5 [가림] 후드의 [가림] 쪽에서 채취한 표면 시료에서 1 CFU(조치한계: [가림])가 검출됨에 따라 2025-12-01 조사 DEV-2025-063을 개시했다(검출 미생물: Micrococcus luteus). 같은 배치의 인원 모니터링에서 작업자 [가림]의 손가락 끝에서 1 CFU가 검출되었다. 이 검출이 회사가 정한 조치한계를 초과하지 않았다는 이유로 회사는 해당 미생물의 동정을 실시하지 않았고, 작업자가 ISO 5 [가림] 후드의 오염원일 가능성을 배제하기 위한 작업자 [가림]의 손가락 끝 미생물 검출 평가도 조사에 포함하지 않았다.\nb) 절차서 SOP No: S 600200 \"PEC 및 지원 구역의 환경 모니터링\"(버전 번호: 06, 시행일: 2026-10-27)에는 환경 모니터링 중 진균/곰팡이와 같은 유해 미생물이 검출될 때 위험성 평가를 수행하는 지침이 포함되어 있지 않다. 예를 들어, 다음 위치의 환경 모니터링 표면 시료에서 진균이 검출되었으나 위험성 평가나 조사가 수행되지 않았다.\n(시료 채취일 / 실(등급) / 시료 채취 위치 / 검출 미생물 / 배치 번호)\n- 2026-09-09([가림] 환경 모니터링) / 혼합실 [가림](ISO 8) / [가림] / Aspergillus 속 1 CFU / 해당 없음\n- 2026-09-01([가림] 환경 모니터링) / 혼합실 [가림](ISO 8) / (판독 불가) / Acrodontium salmoneum 1 CFU / 해당 없음\n- 2025-11-19 / 갱의실 [가림](ISO 7) / (판독 불가) / Fusarium incarnatum 1 CFU / MFG-PC004(B)-050-25\n2) 회사의 무균공정 모의시험은 무균 공정에 부담을 주는 최악조건의 활동과 조건을 적절히 넣지 않아 무균 제조 작업을 면밀하게 모사하지 못한다. 2025년 10월에 실시한 모의시험(배치 번호: [가림])에서 작업자들은 [가림] 및 [가림] 개입을 [가림]회 수행했다. 그러나 Ethanol 70% Injection (v/v) 배치 MFG-PC004(B)-009-26(충전: [가림], 사용기한: 2026-08-18)과 배치 MFG-PC004(B)-012-26(충전: [가림], 사용기한: 2026-08-26)의 제조기록서를 검토한 결과, 작업자들은 [가림] [가림] 개입을 각각 [가림]회 수행했으며, 이는 모의시험에서 해당 개입을 모사한 횟수를 초과한다. 두 배치 모두 일탈이 개시되지 않았다. 또한 회사에는 일상적인 무균 생산 중 수행한 개입 횟수의 경향을 분석하고, 생산 중 수행한 개입 횟수가 모의시험에서 모사한 횟수를 초과할 때 일탈을 개시하도록 하는 문서화된 절차가 없다.\n3) 2026-11-03에 Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 [가림] 및 무균 충전을 관찰하던 중, 실사관은 다음 결함을 관찰했다.\na) Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 [가림] 후 인원의 손가락 끝 시료를 채취하는 동안, 작업자 [가림]명 중 2명이 손가락 끝을 [가림] 평판에 굴리는 동작으로 [가림] 접촉시키지 않고 빠르게 두드리는 동작을 사용하는 것을 관찰했다. SOP #S 600201 \"무균 충전 작업 중 인원 모니터링\"의 7.2.5항에 따르면 \"작업자는 각 손가락 끝을 [가림] 표면에 [가림] 굴려 손가락 끝 부위가 완전히 닿도록 해야 한다.\"\nb) 작업자들이 ISO 7 청정실에서 ISO 5 [가림] 후드로 자재를 옮길 때 무균 조작법을 따르지 않았다. 구체적으로, 무균 충전 작업 준비 중 한 작업자가 [가림] 주사기 캡이 든 팩을 ISO 7 충전실에서 ISO 5 [가림] 후드로 옮기면서 약 3차례 빠르게 던져 넣는 동작을 하는 것이 관찰되었다."
+      "detail_ko": "구체적으로, 1) 회사의 환경 및 인원 모니터링 프로그램에 결함이 있다. 예는 다음과 같다.\na) SOP No: S 600201 \"무균 충전 작업 중 인원 모니터링\"(버전 번호: 02, 시행일: 2025-11-11)에 기술된 작업자 [가림]의 손가락 끝 합계(왼손과 오른손 손가락 끝의 합) 조치한계(CFU)는 적절한 과학적 근거가 부족하다. SOP S 600201의 7.5.2항에 따르면 작업자 [가림]은 ISO 5 구역 안에서 중요 무균 조작을 직접 수행하지 않는 지원 인력으로 간주된다. 그러나 2026-11-03에 ISO 7 청정실에 위치한 ISO 5 [가림] 층류 [가림] 후드 안에서 이루어진 Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 충전 작업을 관찰하던 중, 실사관은 작업자 [가림]이 충전된 주사기가 담긴 [가림]을 ISO 5 [가림] 후드에서 꺼내고, 새 [가림]을 세척하여 ISO 5 [가림] 후드에 넣고, 사용한 자재를 제거하는 것을 관찰했다. 이 과정에서 작업자 [가림]의 장갑 낀 손이 ISO 7 실에서 중요 구역인 ISO 5 [가림] 후드 안으로 직접 들어가야 했다. 또한 회사는 배치 번호 MFG-PC004(B)-052-25의 무균 충전 후 ISO 5 [가림] 후드의 [가림] 쪽에서 채취한 표면 시료에서 1 CFU(조치한계: [가림])가 검출됨에 따라 2025-12-01 조사 DEV-2025-063을 개시했다(검출 미생물: Micrococcus luteus). 같은 배치의 인원 모니터링에서 작업자 [가림]의 손가락 끝에서 1 CFU가 검출되었다. 이 검출이 회사가 정한 조치한계를 초과하지 않았다는 이유로 회사는 해당 미생물의 동정을 실시하지 않았고, 작업자가 ISO 5 [가림] 후드의 오염원일 가능성을 배제하기 위한 작업자 [가림]의 손가락 끝 미생물 검출 평가도 조사에 포함하지 않았다.\nb) 절차서 SOP No: S 600200 \"PEC 및 지원 구역의 환경 모니터링\"(버전 번호: 06, 시행일: 2026-10-27)에는 환경 모니터링 중 진균/곰팡이와 같은 유해 미생물이 검출될 때 위험성 평가를 수행하는 지침이 포함되어 있지 않다. 예를 들어, 다음 위치의 환경 모니터링 표면 시료에서 진균이 검출되었으나 위험성 평가나 조사가 수행되지 않았다.\n(시료 채취일 / 실(등급) / 시료 채취 위치 / 검출 미생물 / 배치 번호)\n- 2026-09-09([가림] 환경 모니터링) / 혼합실 [가림](ISO 8) / [가림] / Aspergillus 속(종 이름 판독 불가) 1 CFU / 해당 없음\n- 2026-09-01([가림] 환경 모니터링) / 혼합실 [가림](ISO 8) / (판독 불가) / Acrodontium salmoneum 1 CFU / 해당 없음\n- 2025-11-19 / 갱의실 [가림](ISO 7) / (판독 불가) / Fusarium incarnatum 1 CFU / MFG-PC004(B)-050-25\n2) 회사의 무균공정 모의시험은 무균 공정에 부담을 주는 최악조건의 활동과 조건을 적절히 넣지 않아 무균 제조 작업을 면밀하게 모사하지 못한다. 2025년 10월에 실시한 모의시험(배치 번호: [가림])에서 작업자들은 [가림] 및 [가림] 개입을 [가림]회 수행했다. 그러나 Ethanol 70% Injection (v/v) 배치 MFG-PC004(B)-009-26(충전: [가림], 사용기한: 2026-08-18)과 배치 MFG-PC004(B)-012-26(충전: [가림], 사용기한: 2026-08-26)의 제조기록서를 검토한 결과, 작업자들은 [가림] [가림] 개입을 각각 [가림]회 수행했으며, 이는 모의시험에서 해당 개입을 모사한 횟수를 초과한다. 두 배치 모두 일탈이 개시되지 않았다. 또한 회사에는 일상적인 무균 생산 중 수행한 개입 횟수의 경향을 분석하고, 생산 중 수행한 개입 횟수가 모의시험에서 모사한 횟수를 초과할 때 일탈을 개시하도록 하는 문서화된 절차가 없다.\n3) 2026-11-03에 Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 [가림] 및 무균 충전을 관찰하던 중, 실사관은 다음 결함을 관찰했다.\na) Ethanol 70% Injection (v/v) 로트 번호 MFG-PC004(B)-045-26의 무균 [가림] 후 인원의 손가락 끝 시료를 채취하는 동안, 작업자 [가림]명 중 2명이 손가락 끝을 [가림] 평판에 굴리는 동작으로 [가림] 접촉시키지 않고 빠르게 두드리는 동작을 사용하는 것을 관찰했다. SOP #S 600201 \"무균 충전 작업 중 인원 모니터링\"의 7.2.5항에 따르면 \"작업자는 각 손가락 끝을 [가림] 표면에 [가림] 굴려 손가락 끝 부위가 완전히 닿도록 해야 한다.\"\nb) 작업자들이 ISO 7 청정실에서 ISO 5 [가림] 후드로 자재를 옮길 때 무균 조작법을 따르지 않았다. 구체적으로, 무균 충전 작업 준비 중 한 작업자가 [가림] 주사기 캡이 든 팩을 ISO 7 충전실에서 ISO 5 [가림] 후드로 옮기면서 약 3차례 빠르게 던져 넣는 동작을 하는 것이 관찰되었다."
      },
      {
       "number": "2",
@@ -798,7 +794,8 @@
     "위반 1: 에탄올·글리세린 등 원료를 직접 시험하지 않고 공급업체 시험성적서(COA)에 의존 (21 CFR 211.84(a))",
     "위반 2: 안정성 기준일탈 조사 미흡, 용수 시스템의 Ralstonia pickettii 반복 검출 미조사 (21 CFR 211.192)",
     "위반 3: 품질부서 책임 미이행 — 공정 밸리데이션·시험실 관리·안정성 프로그램 (21 CFR 211.22)",
-    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신, CGMP 컨설턴트 고용 권고"
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구",
+    "FDA 권고: CGMP 컨설턴트 고용"
    ],
    "implication": "회사는 2026-07-13 회신에서 디에틸렌글리콜·에틸렌글리콜과 메탄올 시험을 외부 시험기관에 맡기겠다고 약속했다(위반 1). FDA는 이미 유통된 제품을 포함한 영향 범위와 위험을 다루지 않았다며 회신을 받아들이지 않았다(위반 1). FDA는 서한일로부터 30일 안에 고위험 원료 보관 검체의 디에틸렌글리콜·에틸렌글리콜 시험 결과를 내겠다는 약속을 요구했다(위반 1). 한 로트는 12개월 안정성 시점에서 기준일탈이 나왔고, 회사는 병에서 시료가 증발했다고 보고 새 시료 두 개로 재시험했다(위반 2). FDA는 최초 결과를 무효화할 과학적 근거가 부족했다고 판단했다(위반 2). 2024년 7월부터 2026년 5월까지 Ralstonia pickettii가 반복 검출됐고 미생물 조치 한도도 여러 번 넘었다(위반 2). 회사는 기준일탈 조사 절차 개정을 회신했으나 FDA는 반복 오염의 위험과 재발 방지 조치가 빠졌다고 판단했다(위반 2). FDA는 품질부서가 권한·자원·감독을 갖췄음을 회신이 보여 주지 못했다고 판단했다(위반 3).",
    "checks": [
@@ -914,7 +911,8 @@
      "Violation 1: components including ethanol and glycerin not tested; reliance on supplier certificates of analysis (21 CFR 211.84(a))",
      "Violation 2: inadequate stability OOS investigations; recurring Ralstonia pickettii in the water system not investigated (21 CFR 211.192)",
      "Violation 3: quality unit responsibilities not fulfilled — process validation, laboratory controls, stability program (21 CFR 211.22)",
-     "Agency action: written response within 15 business days of receipt; CGMP consultant recommended"
+     "Agency action: written response within 15 business days of receipt",
+     "FDA recommendation: engage a CGMP consultant"
     ],
     "checks": [
      "Do you test every ethanol component lot for methanol yourself? (Violation 1)",
@@ -1074,9 +1072,9 @@
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
-    "적용 대상: 사전적격성평가팀에 원료의약품 마스터파일·완제의약품 자료를 내는 신청자(검색 확인)"
+    "적용 대상: 사전적격성평가팀에 원료의약품 마스터파일·완제의약품 자료를 내는 신청자"
    ],
-   "implication": "단기 치료 제품은 노출 기간에 맞춰 조정한 허용 섭취 한도를 제안할 수 있다(검색 확인). 니트로사민이 검출되면 사전적격성평가팀에 즉시 알린다(검색 확인).",
+   "implication": "단기 치료 제품은 노출 기간에 맞춰 조정한 허용 섭취 한도를 제안할 수 있다. 니트로사민이 검출되면 사전적격성평가팀에 즉시 알린다.",
    "checks": [
     "사전적격성평가 품목의 니트로사민 검출 시 사전적격성평가팀에 즉시 알리는 절차가 있는가?",
     "단기 치료 제품의 니트로사민 허용 섭취 한도를 노출 기간에 맞춰 조정할 근거 자료가 있는가?"
@@ -1096,9 +1094,9 @@
    "en": {
     "title_issue": "Updated nitrosamines contamination policy",
     "summary": "The WHO Prequalification Team - Medicines published an updated nitrosamines contamination policy for active pharmaceutical ingredients (APIs) and finished pharmaceutical products (FPPs).",
-    "implication": "For short-term treatment products, applicants may propose acceptable intake limits adjusted to the duration of exposure (confirmed by search). Detected nitrosamines are to be reported to the Prequalification Team immediately (confirmed by search).",
+    "implication": "For short-term treatment products, applicants may propose acceptable intake limits adjusted to the duration of exposure. Detected nitrosamines are to be reported to the Prequalification Team immediately.",
     "key_facts": [
-     "Applies to: applicants submitting APIMF or FPP dossiers to the Prequalification Team (confirmed by search)"
+     "Applies to: applicants submitting APIMF or FPP dossiers to the Prequalification Team"
     ],
     "checks": [
      "Do you have a procedure to notify the Prequalification Team immediately when nitrosamines are detected in prequalified products?",
@@ -1391,7 +1389,7 @@
    "type_tag": "Guidance",
    "headline_target": "바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차",
    "title_issue": "바이오 위탁개발생산 적합인증 절차",
-   "summary": "식약처가 바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차를 공개했다. 「바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법」 시행에 따른 것이다.",
+   "summary": "식약처가 바이오의약품 위탁개발생산 및 품질관리기준 적합인증 평가 절차(공무원 지침서)를 제정했다. 2026-12-31 시행되는 「바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법」에 따라 적합인증 적용범위와 평가 업무 절차를 정했다.",
    "facts": [
     {
      "label": "발행일",
@@ -1413,7 +1411,8 @@
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
-    "적용 대상: 바이오의약품 위탁개발생산업체"
+    "적용 대상: 적합인증 평가를 맡는 식약처 공무원(공무원 지침서)",
+    "시행일: 2026-12-31(특별법)"
    ],
    "implication": "절차에는 변경적합인증 평가신청서, 적합인증서, 적합인증 갱신신청서, 영문증명서 서식이 붙임으로 실렸다. 바이오의약품 위탁개발생산 업체 평가 절차 지침 적용 사례가 참고로 실렸다.",
    "checks": [],
@@ -1431,10 +1430,11 @@
    },
    "en": {
     "title_issue": "Bio CDMO certification evaluation procedure",
-    "summary": "MFDS published an evaluation procedure for certification of biopharmaceutical contract development and manufacturing against manufacturing and quality control standards. It follows the enforcement of the special act on regulatory support for biopharmaceutical contract development and manufacturing companies.",
+    "summary": "MFDS established an internal guideline for its officials on evaluating certification of biopharmaceutical contract development and manufacturing against manufacturing and quality control standards. It sets the certification scope and evaluation steps under the special act on regulatory support for these companies, which takes effect on 2026-12-31.",
     "implication": "The procedure attaches forms for a change certification evaluation application, the certificate, a certification renewal application and an English certificate. Application examples of the evaluation procedure for these companies are included for reference.",
     "key_facts": [
-     "Applies to: biopharmaceutical contract development and manufacturing organizations"
+     "Applies to: MFDS officials who evaluate certification (internal guideline)",
+     "Effective date: 2026-12-31 (special act)"
     ],
     "checks": []
    },
@@ -1518,7 +1518,7 @@
    "facts": [
     {
      "label": "발행일",
-     "value": "2026-12-21"
+     "value": "2026-12-18"
     },
     {
      "label": "문서번호",
@@ -1597,7 +1597,7 @@
    "key_facts": [
     "적용 대상: 첨단재생바이오법 인체세포등 관리업 분야"
    ],
-   "implication": "이 질의응답집은 법적 효력이 없는 민원인 안내서다(검색 확인). 인체세포등 운송 책임은 관리업자에게 있다고 답했다(검색 확인). 위탁자가 수탁자 시설의 적합 여부를 확인하도록 답했다(검색 확인). 수출국 제조원의 수행 여부를 확인·문서화하도록 답했다(검색 확인).",
+   "implication": "이 질의응답집은 법적 효력이 없는 민원인 안내서다. 인체세포등 운송 책임은 관리업자에게 있다고 답했다. 위탁자가 수탁자 시설의 적합 여부를 확인하도록 답했다. 수출국 제조원의 수행 여부를 확인·문서화하도록 답했다.",
    "checks": [
     "인체세포등 운송 책임을 관리업자가 지도록 절차서에 정해 두었는가?",
     "위탁 시 수탁자 시설의 적합 여부를 확인한 기록이 있는가?"
@@ -1617,7 +1617,7 @@
    "en": {
     "title_issue": "Q&A on human cell processing business",
     "summary": "MFDS published a frequently asked questions document on the human cell processing business under the Advanced Regenerative Bio Act.",
-    "implication": "The Q&A is a guidance for petitioners with no legal force (confirmed by search). It states that the processing business holder is responsible for transport of human cells (confirmed by search). It states that the contract giver should confirm the suitability of the contract acceptor's facility (confirmed by search). It states that performance by the manufacturer in the exporting country should be confirmed and documented (confirmed by search).",
+    "implication": "The Q&A is a guidance for petitioners with no legal force. It states that the processing business holder is responsible for transport of human cells. It states that the contract giver should confirm the suitability of the contract acceptor's facility. It states that performance by the manufacturer in the exporting country should be confirmed and documented.",
     "key_facts": [
      "Applies to: human cell processing business under the Advanced Regenerative Bio Act"
     ],
@@ -1643,7 +1643,7 @@
    "type_tag": "규정",
    "headline_target": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시(제2026-92호,2026.12.22.)",
    "title_issue": "시험·검사기관 평가 규정 일부개정",
-   "summary": "식약처가 「식품·의약품분야 시험·검사기관 평가에 관한 규정」 일부개정을 고시했다(제2026-92호).",
+   "summary": "식약처가 「식품·의약품분야 시험·검사기관 평가에 관한 규정」 일부개정을 고시했다(제2026-92호). 시험·검사기관 품질관리 수준의 국제 조화를 위해 ISO/IEC 17025 인정 기관의 평가 면제 규정을 새로 넣었다.",
    "facts": [
     {
      "label": "발행일",
@@ -1664,7 +1664,9 @@
    ],
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
-   "key_facts": [],
+   "key_facts": [
+    "바뀌는 것: ISO/IEC 17025 인정 기관이 최근 2년 이내 현장평가 적합 결과를 내면 품질관리 기준 평가 면제"
+   ],
    "implication": "",
    "checks": [],
    "merged_count": 1,
@@ -1680,9 +1682,11 @@
    },
    "en": {
     "title_issue": "Testing laboratory evaluation rule amended",
-    "summary": "MFDS issued a partial amendment to its regulation on the evaluation of food and drug testing and inspection laboratories (Notice No. 2026-92).",
+    "summary": "MFDS issued a partial amendment to its regulation on the evaluation of food and drug testing and inspection laboratories (Notice No. 2026-92). To align laboratory quality management with international practice, it adds an evaluation exemption for ISO/IEC 17025-accredited laboratories.",
     "implication": "",
-    "key_facts": [],
+    "key_facts": [
+     "What changes: ISO/IEC 17025-accredited laboratories may be exempted from the quality management evaluation by submitting a satisfactory on-site assessment result from the last two years"
+    ],
     "checks": []
    },
    "card_weight": "row"
@@ -2209,8 +2213,8 @@
    "signal_label": "High",
    "type_tag": "Recall",
    "headline_target": "Advantage Solutions Inc.",
-   "title_issue": "점안액 감염 위험 회수",
-   "summary": "Health Canada가 TheraTears Lubricant Eye Drops(15·30 mL)의 감염 위험 회수를 알렸다(Type I). 회수 사유 분류는 오염(Contamination)이다.",
+   "title_issue": "무균성 우려로 점안액 전 로트 회수",
+   "summary": "Advantage Solutions가 TheraTears Lubricant Eye Drops(15·30 mL) 전 로트를 회수한다(Type I). 제조소에서 확인된 문제로 무균성에 우려가 있다는 이유다.",
    "facts": [
     {
      "label": "발행일",
@@ -2235,18 +2239,18 @@
    ],
    "quotes": [
     {
-     "original": "Contamination",
-     "translation": "오염"
+     "original": "due to potential sterility concerns stemming from issues identified at their manufacturing facility",
+     "translation": "제조소에서 확인된 문제에 따른 잠재적 무균성 우려 때문에"
     }
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 감염 위험, 당국 사유 분류는 오염(Contamination)",
-    "제품·범위: TheraTears Lubricant Eye Drops 15 mL·30 mL, DIN 02248854",
+    "사유: 제조소에서 확인된 문제에 따른 무균성 우려",
+    "제품·범위: TheraTears Lubricant Eye Drops 15 mL·30 mL 전 로트, DIN 02248854",
     "등급: Type I",
     "조치: 사용 중지, 약국에 반납해 폐기"
    ],
-   "implication": "Health Canada는 감염 위험을 회수 이유로 들었다. 사용 뒤 눈 통증·분비물·발열·얼굴 통증이나 압박감 같은 감염 징후가 있으면 의료 전문가와 상담하라고 안내했다.",
+   "implication": "Health Canada는 오염된 점안액을 쓰면 눈 감염이 생길 수 있고 드물게 영구 시력 상실로 이어질 수 있다고 안내했다. 사용 뒤 눈 통증·분비물·발열·얼굴 통증이나 압박감 같은 감염 징후가 있으면 의료 전문가와 상담하라고 했다.",
    "checks": [],
    "deterministic_detail": {
     "type": "hc_recall_detail",
@@ -2264,19 +2268,19 @@
      "official": "pending"
     }
    },
-   "hook_line": "윤활 점안액 15·30 mL, 감염 위험으로 Type I 회수",
+   "hook_line": "제조소에서 확인된 문제로 윤활 점안액 전 로트를 Type I 회수",
    "en": {
-    "title_issue": "Eye drops recalled due to risk of infection",
-    "summary": "Health Canada announced the recall of TheraTears Lubricant Eye Drops (15 and 30 mL) due to risk of infection (Type I). The recall issue category is contamination.",
-    "implication": "Health Canada cited a risk of infection. It advised consulting a healthcare professional if signs of infection such as eye pain, discharge, fever, or facial pain or pressure occur after use.",
+    "title_issue": "All lots recalled over sterility concerns",
+    "summary": "Advantage Solutions is recalling all lots of TheraTears Lubricant Eye Drops (15 and 30 mL) due to potential sterility concerns stemming from issues identified at the manufacturing facility (Type I).",
+    "implication": "Health Canada said using contaminated eye drops could lead to eye infections and, in rare cases, permanent vision loss. It advised consulting a healthcare professional if signs of infection such as eye pain, discharge, fever, or facial pain or pressure occur after use.",
     "key_facts": [
-     "Reason: risk of infection; issue category contamination",
-     "Product and scope: TheraTears Lubricant Eye Drops 15 and 30 mL, DIN 02248854",
+     "Reason: potential sterility concerns stemming from issues identified at the manufacturing facility",
+     "Product and scope: all lots of TheraTears Lubricant Eye Drops 15 and 30 mL, DIN 02248854",
      "Class: Type I",
      "Action: do not use; return to a pharmacy for disposal"
     ],
     "checks": [],
-    "hook_line": "Lubricant eye drops, 15 and 30 mL, recalled due to risk of infection (Type I)"
+    "hook_line": "All lots of lubricant eye drops recalled over issues at the manufacturing facility (Type I)"
    },
    "card_weight": "deep"
   },
@@ -2605,8 +2609,8 @@
    "signal_label": "Med",
    "type_tag": "Recall",
    "headline_target": "Rhinoclear Nasal Care Solutions Inc.",
-   "title_issue": "세균 오염 회수",
-   "summary": "Rhinorinse 1개 로트가 세균 오염으로 회수됐다(Type II).",
+   "title_issue": "Burkholderia cepacia 오염 회수",
+   "summary": "Rhinorinse(1.5 L) 1개 로트가 Burkholderia cepacia 오염으로 회수됐다(Type II). 약 1,895개가 유통됐다.",
    "facts": [
     {
      "label": "발행일",
@@ -2637,8 +2641,8 @@
    ],
    "evidence_basis": "Intake raw",
    "key_facts": [
-    "사유: 오염 — 세균 오염",
-    "제품·범위: Rhinorinse 1개 로트(천연 건강제품)",
+    "사유: Burkholderia cepacia 오염",
+    "제품·범위: Rhinorinse 1.5 L 1개 로트(천연 건강제품), 약 1,895개 유통",
     "등급: Type II",
     "조치: 해당 제품 사용 중지, 약국에 반납해 폐기"
    ],
@@ -2660,19 +2664,19 @@
      "official": "pending"
     }
    },
-   "hook_line": "천연 건강제품, 세균 오염으로 Type II 회수",
+   "hook_line": "비강 세척액 1개 로트, Burkholderia cepacia 오염으로 Type II 회수",
    "en": {
-    "title_issue": "Recall for bacterial contamination",
-    "summary": "One lot of Rhinorinse was recalled due to bacterial contamination (Type II).",
+    "title_issue": "Burkholderia cepacia contamination recall",
+    "summary": "One lot of Rhinorinse (1.5 L bag) was recalled due to contamination with Burkholderia cepacia (Type II). Approximately 1,895 bags were distributed.",
     "implication": "",
     "key_facts": [
-     "Reason: contamination — bacterial contamination",
-     "Product and scope: one lot of Rhinorinse (natural health product)",
+     "Reason: contamination with Burkholderia cepacia",
+     "Product and scope: one lot of Rhinorinse 1.5 L bag (natural health product), approximately 1,895 bags distributed",
      "Class: Type II",
      "Action: do not use the affected product, return it to a local pharmacy for disposal"
     ],
     "checks": [],
-    "hook_line": "Natural health product recalled for bacterial contamination, Type II"
+    "hook_line": "One lot of nasal rinse recalled for Burkholderia cepacia contamination, Type II"
    },
    "card_weight": "standard"
   },

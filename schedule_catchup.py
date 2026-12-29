@@ -79,6 +79,8 @@ CHECK_INPUTS: dict[str, dict[str, str]] = {
     "grm-delta-bridge.yml": {"compare_only": "true", "publish_date": PUBLISH_DATE_KST},
     "grm-mfds-gmp-cert-monthly.yml": {"mode": "dry-run"},
     "grm-rum-analytics.yml": {"probe": "true"},
+    # 발행 감시는 그대로 띄우면 브릿지·조립까지 기동한다. 감시만 대신하고, 복구를 겸한 본실행의 누락은 계속 알린다.
+    "grm-publish-watchdog.yml": {"monitor_only": "true"},
 }
 
 
@@ -179,6 +181,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-ops-decision-mail.yml": ("D", "새 운영 결정의 결재 요청을 대표 메일함으로 발송한다."),
     "grm-watchlist-notify.yml": ("D", "관심 업체에 새 지적이 있는 사용자에게 다이제스트를 발송한다."),
     "grm-clause-watch-notify.yml": ("D", "조항 알림을 신청한 구독자에게 그 조항을 인용한 새 지적 알림을 발송한다(기본 dry-run)."),
+    "grm-member-alert-mail.yml": ("D", "회사를 등록한 회원에게 시그널·기한 알림을 하루 한 통 발송한다(기본 꺼짐)."),
 }
 
 

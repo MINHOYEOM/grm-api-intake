@@ -239,12 +239,13 @@
   {%- if card.deterministic_detail.type == 'gmp_deficiencies' %}
   {%- set dd = card.deterministic_detail %}
   <details class="block detail"><summary class="lab"><i class="ti ti-table"></i>{{ _("지적사항 상세") }} <span class="sub">· {{ _("{n}건", n=dd.count) }}</span></summary>
-    {%- if dd.severity_summary %}
-    <div class="dt-sev">{% for sev, n in dd.severity_summary.items() %}<span class="dt-chip">{{ sev }} {{ n }}</span>{% endfor %}</div>
-    {%- endif %}
+    {%- for sev, n in (dd.severity_summary or {}).items() if sev in mfds_grades %}
+    {%- if loop.first %}
+    <div class="dt-sev">{% endif %}<span class="dt-chip">{{ sev }} {{ n }}</span>{% if loop.last %}</div>{% endif %}
+    {%- endfor %}
     {%- for r in dd.rows %}
     <div class="dt-row">
-      <div class="dt-h">{% if r.area %}<span class="dt-area">{{ r.area }}</span>{% endif %}{% if r.severity %}<span class="dt-badge">{{ r.severity }}</span>{% endif %}{% if r.legal_basis %}<span class="dt-law">{{ r.legal_basis }}</span>{% endif %}</div>
+      <div class="dt-h">{% if r.area %}<span class="dt-area">{{ r.area }}</span>{% endif %}{% if r.severity in mfds_grades %}<span class="dt-badge">{{ r.severity }}</span>{% endif %}{% if r.legal_basis %}<span class="dt-law">{{ r.legal_basis }}</span>{% endif %}</div>
       {%- if r.summary %}<p class="dt-sum">{{ r.summary }}</p>{% endif %}
       {%- if r.followup %}<p class="dt-fu"><i class="ti ti-arrow-narrow-right"></i>{{ r.followup }}</p>{% endif %}
     </div>

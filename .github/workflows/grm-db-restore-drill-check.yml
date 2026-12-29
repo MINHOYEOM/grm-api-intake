@@ -6,6 +6,7 @@ on:
     paths:
       - 'db_restore_drill.py'
       - 'db_backup_verify.py'
+      - 'db_backup_cron.py'
       - 'tests/db_restore_drill_selftest.py'
       - '.github/workflows/grm-db-restore-drill.yml'
       - '.github/workflows/grm-db-restore-drill-check.yml'

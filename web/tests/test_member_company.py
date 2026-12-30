@@ -556,10 +556,18 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
     def test_a_company_without_products_is_not_told_about_products(self):
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)
-        self.assertLess(body.index("!state.total ? null :"), body.index("품목허가 갱신 기한"))
         self.assertIn('T("회사의 회수·처분"', UI)
-        # 회사에 잇지 않는 처분은 제품이 없는 회사에도 '확인하지 못한 항목'으로 늘 적는다
-        self.assertLess(body.index('row(T("마약류·임상시험 처분"'), body.index("!state.total ? null :"))
+        # 회사에 잇지 않는 처분은 제품이 없는 회사에도 '확인하지 못한 항목'으로 적는다
+        self.assertIn('row(T("마약류·임상시험 처분"', body)
+
+    def test_not_checked_lists_only_real_gaps(self):
+        # 12-30: 늘 붙던 고정 줄을 뺐다. 실제로 밀렸거나 실패한 원천·갈래만 적고, 비면 칸째 감춘다.
+        body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
+        for t in ("업체에 직접 온 공문", "첨가제 규격", "해외 허가 여부", "원료 제조소", "품목허가 갱신 기한", "그 밖의 재평가 공고", "Letters sent directly", "Licences outside Korea"):
+            self.assertNotIn(t, UI, t)
+        self.assertIn('miss.length ? el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, miss)) : null', body)
+        self.assertIn("off.map(", body)   # 밀린 원천은 마지막 확인 시각과 함께
+        self.assertNotIn('row(T("0"', body)
 
     def test_a_very_long_title_is_clamped_but_kept_whole(self):
         self.assertIn('s.length > 120 ? el("span", { "class": "mc-t3"', UI)

@@ -555,15 +555,15 @@
     var ok = state.sources.filter(function (s) { return !s.stale && s.ok_at; }), off = state.sources.filter(function (s) { return s.stale; }), has = function (k) { return state.signals.some(function (g) { return g.visit ? k === "inspection" : sortOf(g) === k; }); };
     var firm = [["own", ownT()], ["inspection", T("식약처 GMP 실사", "MFDS GMP inspections")]], mine = [["regs", T("원료 규제", "Ingredient rules")], ["cases", KIND.cases]];
     var stale = off.reduce(function (l, s) { return l.concat(s.kinds || []); }, []);
+    // 확인하지 못한 항목 = 실제로 밀렸거나 실패한 것만(12-30). 늘 붙던 고정 줄은 뺐다. 비면 칸째 감춘다 — '없음'·0 으로 적지 않는다.
+    var miss = off.map(function (s) { return row(tx(s, "name"), s.ok_at ? T("마지막 확인 ", "Last checked ") + stamp(s.ok_at) : ""); }).concat(
+      firm.concat(state.total ? mine : []).filter(function (x) {
+        return state.lost[x[0]] || !state.covered[x[0]] && stale.indexOf(x[0]) < 0 && (x[0] === "inspection" || !has(x[0]));
+      }).map(function (x) { return row(x[1]); }),
+      [row(T("마약류·임상시험 처분", "Narcotics and clinical trial actions"))]);   // 원문 범위가 이 둘뿐인 처분은 회사에 잇지 않는다(227)
     return sec(T("확인 범위", "Coverage"), el("div", { "class": "mc-sc" },
       el("div", null, el("h4", null, T("확인한 자료", "Checked")), el("ul", null, ok.length ? ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }) : row(T("없음", "None")))),
-      el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, off.map(function (s) { return row(tx(s, "name"), s.ok_at ? T("마지막 확인 ", "Last checked ") + stamp(s.ok_at) : ""); }),
-        firm.concat(state.total ? mine : []).filter(function (x) {
-          return state.lost[x[0]] || !state.covered[x[0]] && stale.indexOf(x[0]) < 0 && (x[0] === "inspection" || !has(x[0]));
-        }).map(function (x) { return row(x[1]); }), row(T("마약류·임상시험 처분", "Narcotics and clinical trial actions")),   // 원문 범위가 이 둘뿐인 처분은 회사에 잇지 않는다(227)
-        row(T("업체에 직접 온 공문", "Letters sent directly to the company")), !state.total ? null :
-        [has("term") ? T("그 밖의 재평가 공고", "Other re-evaluation notices") : T("재평가 공고", "Re-evaluation notices"), T("품목허가 갱신 기한", "Licence renewal dates"),
-          T("원료 제조소", "Drug substance manufacturers"), T("첨가제 규격", "Excipient standards"), T("해외 허가 여부", "Licences outside Korea")].map(function (t) { return row(t); })))));
+      miss.length ? el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, miss)) : null));
   }
 
   var open = {};

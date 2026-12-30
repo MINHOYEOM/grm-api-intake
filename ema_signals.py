@@ -231,7 +231,8 @@ def main(argv: list[str] | None = None) -> int:
     site, stop, issues, facts, read = Site(), [], [], [], []
     try:
         state = rpc(url, key, "ema_signal_state", {}) if a.apply else {}
-        facts, read = list(state.get("rows") or []), list(state.get("read") or [])
+        facts = [x for x in state.get("rows") or [] if not x["id"].startswith("mhra:")]     # 영국 줄(243)은 mhra_signals.py 의 것이다
+        read = list(state.get("read") or [])
         found = meetings(site.get(LIST).text)
         if (dt.date.today() - found[0][0]).days > QUIET:
             stop.append(f"새 회의가 {QUIET}일 넘게 없다(마지막 {found[0][0]})")

@@ -468,6 +468,20 @@ class StateTest(unittest.TestCase):
         self.assertIn('(same ? g.form : "제품")', UI)
         self.assertEqual(o["form2"], [True, True, True, False, True])   # 카타플라스마도 첩부제, 모르는 제형 이름이면 빼지 않는다
 
+    def test_automatic_notice_says_why_it_is_here(self):
+        """저절로 이은 공고(237): 회수·처분이 아니라 원료 규제로 가고, 이어진 이름은 제목 아래에, 공고의 비고는 그 제품 옆에 적는다."""
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const P = GRM_MEMBER_PURE, p = { seq: "1", name: "가상정", status: "active", actives: [], excipients: [] };
+const go = x => { const h = P.judge(Object.assign({ id: "auto:x", match: { seqs: ["1"] } }, x), p); return h && [h.field, h.names, !!h.own, h.note]; };
+process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }, via_role: "excipient" }), go({ auto: true, via: { 1: ["대조약 취소"] }, via_role: "note" }), go({ auto: true }), go({})]));""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [["excipient", ["적색3호"], False, ""], ["product", [], False, "대조약 취소"], ["product", [], False, ""], ["product", [], True, ""]])
+        self.assertEqual(UI.count("because(g)"), 3)                       # 정의, 목록의 제목 바로 아래, 상세
+        self.assertIn('"open|" + g.id)), because(g),', UI)
+        self.assertIn("body, drafts(g)", UI)                              # 고시 줄 아래에 접힌 행정예고
+        self.assertEqual(UI.count('h.note ? ko("small", "mc-cut", h.note)'), 2)
+
     def test_dosage_forms_follow_the_pharmacopoeia(self):
         # 이름은 가상이고 끝말만 실제 제품명에서 본 것이다. None 은 뜻이 갈려 모르는 제형으로 두는 말.
         want = {"예시플라스타": "첩부제", "예시카타플라스마": "첩부제", "예시패취10": "첩부제", "예시로션": "로션제", "예시엑스산": "산제", "예시산제": "산제", "예시환": "환제", "예시트로키": "트로키제",

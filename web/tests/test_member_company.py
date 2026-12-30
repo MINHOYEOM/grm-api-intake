@@ -665,12 +665,14 @@ const el = (tag, a, ...c) => ({ tag, lang: a && a.lang || null, text: c.map(x =>
 const see = (EN, g) => { %s
   const a = name3(g), b = koTitle(g); return [a.text || a, a.lang || null, b && b.tag, b && b.text, b && b.kids[0].lang]; };
 const n = { kind_en: "Small-pack supply", title: "소량포장 공고" }, f = { kind_en: "Administrative action", title: "[행정처분] 전 제조업무정지 1개월 — 예시제약", brief: { name: "전 제조업무정지" } };
-process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ...n, title_en: "Official" }), see(true, f), see(false, f), see(true, { title: "소량포장 공고" }), see(true, { ...n, title: "가".repeat(130) })[1]]));""" % fns
+process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ...n, title_en: "Official" }), see(true, f), see(false, f), see(true, { title: "소량포장 공고" }), see(true, { ...n, title: "가".repeat(130) })[1],
+  see(true, { kind_en: "Reference", title: "유럽 EMA 안전성 신호 권고: 세파졸린", title_en: "EMA safety signal recommendation: Cefazolin" })]));""" % fns
         r = subprocess.run([shutil.which("node"), "-"], input=code, capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), [
             ["Small-pack supply", None, "small", "소량포장 공고", "ko"], ["소량포장 공고", None, None, None, None], ["Official", None, None, None, None],
-            ["Administrative action", None, "small", "전 제조업무정지", "ko"], ["전 제조업무정지", None, None, None, None], ["소량포장 공고", "ko", None, None, None], None])
+            ["Administrative action", None, "small", "전 제조업무정지", "ko"], ["전 제조업무정지", None, None, None, None], ["소량포장 공고", "ko", None, None, None], None,
+            ["EMA safety signal recommendation: Cefazolin", None, None, None, None]])       # 242: 제 영문 제목이 있다
         for used in ('"open|" + g.id)), koTitle(g),', 'tx(g, "title_short"))), koTitle(g),', '"mc-sl" }, name3(g), koTitle(g),', 'g.id, name3(g)), koTitle(g),', "koTitle(has)"):
             self.assertIn(used, UI)
         self.assertEqual(UI.count("!under(g) ?"), 2)      # 제목에 쓴 종류 이름을 출처 줄과 머리 줄에 되풀이하지 않는다

@@ -76,6 +76,9 @@ select t.ok(t.sig('20001@2026-01') #> '{via,700000003}' = '["Cefazolin Sodium Hy
 select t.ok(not (t.sig('20001@2026-01') ?| array['due', 'stages', 'steps', 'asks', 'added_at']) and not (t.sig('20001@2026-01') -> 'match' ? 'seqs'), '기한 칸도 들어온 날도 없다');
 select t.ok((select count(*) from regexp_matches((select string_agg(i::text, '') from jsonb_array_elements(t.items('신호제약')) i where i ->> 'kind_code' = 'limit'), '해당|우리|바꿔야|반영|조치|필요', 'g')) = 0, '쓰지 않는 말');
 
+select t.ok(bool_and(i ->> 'title_en' ~ '^EMA safety signal recommendation: [^가-힣]+$'), '영문 제목은 모든 줄에 있다(없으면 영문 화면이 종류 이름을 제목으로 쓴다)')
+  from jsonb_array_elements(t.items('신호제약')) i where i ->> 'id' like 'ema-signal:%';
+
 -- 확인 시각은 끝까지 읽은 날에만 올라가고, 읽은 PDF 목록은 남는다
 select t.ok(t.sigsrc() -> 'late' = 'false' and public.ema_signal_state() -> 'read' = '["https://www.ema.europa.eu/a.pdf"]' and jsonb_array_length(public.ema_signal_state() -> 'rows') = 9, '확인');
 update public.mfds_permit_sync_state set state = jsonb_set(state, '{last_ok,at}', to_jsonb(now() - interval '10 days')) where job = 'ema_signal';

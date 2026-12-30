@@ -403,6 +403,17 @@ class Request(unittest.TestCase):
 
 
 
+class OtherFirmCasesNotMailed(unittest.TestCase):
+    """236 다른 회사 회수(kind_code case, match.case_seqs)는 화면에만 — 새 시그널로도 기한으로도 알리지 않는다."""
+
+    def test_case_is_never_a_todo(self):
+        s = {"id": "mfds-case:tab:A1", "kind_code": "case", "ref": True, "match": {"case_seqs": [SEQ]}}
+        m = {"user_id": UID, "lang": "ko", "signals": [s], "active": [SEQ], "seen": [], "since": "2026-01-01", "told": [], "lost": []}
+        self.assertEqual(ma.member_todos(m, "2027-01-05"), [])
+
+
+
+
 def _sig(i, kind="recall", **kw):
     return dict({"id": f"mfds-raw:n{i}", "kind_code": kind, "match": {"seqs": [SEQ]}, "title": f"가상정 {i} 회수",
                  "title_en": f"Recall of Examplet {i}", "kind": "회수", "kind_en": "Recall", "src": "식약처", "src_en": "MFDS",

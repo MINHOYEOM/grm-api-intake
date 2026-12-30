@@ -20,6 +20,14 @@ class SearchTermRowsTests(unittest.TestCase):
         for line in re.findall(r"format\('[^\n]*", UP):
             self.assertNotRegex(line, r"%s'?, ?(?:ko_|en_|ks)")
         self.assertRegex(UP, r"revoke all on table public\.search_term_cache from public, anon, authenticated")
+        self.assertRegex(UP, r"revoke all on table public\.search_data_change from public, anon, authenticated")
+
+    def test_version_is_read_before_the_answer_is_computed(self) -> None:
+        """겹치는 접속의 시험은 tests/sql/search_term_rows_two_sessions.sh. 여기서는 순서만 지킨다."""
+        body = UP[UP.index("function public.search_term_rows("):]
+        self.assertLess(body.index("into ver"), body.index("execute format("))
+        self.assertLess(body.index("execute format("), body.index("search_term_cache_put(ck, ver, out_)"))
+        self.assertNotIn("delete from public.search_term_cache;", UP)
 
     def test_rollback_puts_back_every_deleted_link(self) -> None:
         rows = re.findall(r"\('(finding-[0-9a-f]+)', '([a-z-]+)', '([^']+)', ", DOWN)

@@ -79,6 +79,22 @@ ok "조항 연결이 바뀐 뒤" "$(q "select public.search_term_rows('[{\"k\":[
 q "delete from public.finding_clause"
 ok "조항 연결을 지운 뒤" "$(q "select public.search_term_rows('[{\"k\":[\"X 1\"]}]')->>'n'")" 0
 
+echo "== 자료 판 줄을 치워도 옛 답이 되살아나지 않는다"
+q "insert into public.search_data_change(xid, at) values ('1', now() - interval '2 days')"
+q "insert into public.search_term_cache(key, version, payload) select key || 'old', version, payload from public.search_term_cache limit 1"
+q "${S/장갑/어졌다}" > /dev/null
+ok "하루 지난 줄은 치운다" "$(q "select count(*) from public.search_data_change where at < now() - interval '1 day'")" 0
+ok "치운 거래도 줄을 남긴다" "$(q "select count(*) > 0 from public.search_data_change")" t
+q "begin; $(add z1); $(add z2); commit"
+ok "한 거래는 한 줄" "$(q "select max(n) from (select count(*) n from public.search_data_change group by xid, at) x")" 1
+ok "비운 뒤의 답" "$(q "begin; truncate public.findings; $(add a1); commit; $S")" 1
+q "$(add a2); $(add a3); $(add a4); $(add a5); $(add b1)"
+
+echo "== 자료를 고치던 거래 안에서 찾아도 낡은 답을 저장하지 않는다"
+q "begin; $(add c1); $S; $(add c2); commit" > /dev/null
+ok "그 거래 뒤의 답" "$(q "$S")" 8
+q "delete from public.findings where finding_id in ('c1', 'c2')"
+
 echo "== 읽기 전용 거래·방문자 권한"
 ok "읽기 전용 거래에서도 답한다" "$(q "begin read only; ${S/장갑/찢어}; commit")" 6
 ok "방문자가 부를 수 있다" "$(q "set role anon; $S")" 6

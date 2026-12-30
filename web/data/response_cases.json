@@ -352,18 +352,18 @@
    },
    "judgment": {
     "en": "Your response is inadequate. Your investigations lack sufficient rigor and scope in determining root causes and the extent of impact to other batches and products. You do not identify or implement corrective action and preventive action (CAPA), nor do you conduct a risk assessment for products on the U.S. market and within expiry. Additionally, no documentation is provided for the missing stability testing timepoints.",
-    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 근본 원인과 다른 배치 및 제품에 대한 영향 범위를 규명하는 데 충분한 엄밀성과 범위가 부족하다. 시정 및 예방조치(CAPA)를 확인하거나 이행하지 않았고, 미국 시장에 유통 중이며 사용기한 내인 제품에 대한 위험성 평가도 실시하지 않았다. 또한 누락된 안정성 시험 시점에 대한 문서는 제출되지 않았다."
+    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 근본 원인과 다른 배치 및 제품에 대한 영향 범위를 규명하는 데 충분한 엄밀성과 범위가 부족하다. 시정 및 예방조치(CAPA)를 확인하거나 이행하지 않았고, 미국 시장에 유통 중이며 유효기간 내인 제품에 대한 위험성 평가도 실시하지 않았다. 또한 누락된 안정성 시험 시점에 대한 문서는 제출되지 않았다."
    },
    "requests": [
     {
      "en": "A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for U.S. products currently in the U.S. market and within expiry as of the date of this letter and a report summarizing the findings of the analysis",
-     "ko": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효 처리된 모든 OOS(공정 중, 출하/안정성 시험 포함) 결과의 소급적이고 독립적인 검토와, 각 OOS에 대해 다음을 포함하는 분석 결과 요약 보고서",
-     "ko_view": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효로 한 모든 기준일탈(OOS) 결과(공정 중, 출하·안정성시험 포함)의 소급적이고 독립적인 검토와, 각 기준일탈에 대해 다음을 포함하는 분석 결과 요약 보고서"
+     "ko": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 유효기간 내인 미국 제품에 대해 무효 처리된 모든 OOS(공정 중, 출하/안정성 시험 포함) 결과의 소급적이고 독립적인 검토와, 각 OOS에 대해 다음을 포함하는 분석 결과 요약 보고서",
+     "ko_view": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 유효기간 내인 미국 제품에 대해 무효로 한 모든 기준일탈(OOS) 결과(공정 중, 출하·안정성시험 포함)의 소급적이고 독립적인 검토와, 각 기준일탈에 대해 다음을 포함하는 분석 결과 요약 보고서"
     },
     {
      "en": "For all OOS results found by the retrospective review to have an inconclusive or no root cause identified in the laboratory, include a thorough review of production (e.g., batch manufacturing records, adequacy of the manufacturing steps, suitability of equipment/facilities, variability of raw materials, process capability, deviation history, complaint history, batch failure history).",
-     "ko": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 OOS 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 불합격 이력)를 포함하라.",
-     "ko_view": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 기준일탈(OOS) 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록서, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 부적합 이력)를 포함하라."
+     "ko": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 OOS 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록, 제조 단계의 적절성, 설비/시설의 적합성, 원자재의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 불합격 이력)를 포함하라.",
+     "ko_view": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 기준일탈(OOS) 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록서, 제조 단계의 적절성, 설비/시설의 적합성, 원자재의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 부적합 이력)를 포함하라."
     }
    ],
    "also": {

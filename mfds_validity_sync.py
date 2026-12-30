@@ -539,6 +539,11 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--mode", choices=("probe", "survey", "full"), default="survey")
     p.add_argument("--apply", action="store_true", help="full 일 때만: Supabase 에 저장")

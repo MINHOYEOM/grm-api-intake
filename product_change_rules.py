@@ -275,6 +275,7 @@ class Table:
     first: int
     last: int
     gaps: bool
+    tabbed: bool = False
 
 
 def tables(text: str) -> list[Table]:
@@ -289,22 +290,27 @@ def tables(text: str) -> list[Table]:
             continue
         heading = next((lines[j].strip() for j in range(i - 1, max(-1, i - 3), -1) if "\t" not in lines[j]), "")
         if len(cells) >= 3:                                  # 탭 표. 칸 안에서 줄이 바뀌면 다음 줄로 넘어온다
-            grid, nums, j = [cells], [], i + 1
+            grid, nums, j, more = [cells], [], i + 1, []
             while j < n:
                 c = [x.replace("_x000D_", "").strip() for x in lines[j].split("\t")]
                 if c[0].replace(" ", "") == "연번" or lines[j].startswith("[첨부]"):
                     break
                 if re.fullmatch(r"\d{1,6}", c[0]) and (len(c) >= 2 and int(c[0]) == (nums[-1] + 1 if nums else 1)
                                                        or len(c) >= 3 and len(grid[-1]) >= len(grid[0]) - 1):
+                    if more and nums:                    # 다 찬 줄의 마지막 칸(비고) 안에서 바뀐 줄
+                        grid[-1][-1] = " ".join([grid[-1][-1], *more])
+                    more = []
                     nums.append(int(c[0]))
                     grid.append(c)
                 elif len(grid[-1]) < len(grid[0]) or len(grid) == 1:
                     grid[-1][-1] = grid[-1][-1] + c[0]
                     grid[-1] += c[1:]
+                elif len(c) == 1:
+                    more.append(c[0])
                 j += 1
             if nums:
                 out.append(Table(heading, grid[0][1:], [g[1:] for g in grid[1:]], nums[0], nums[-1],
-                                 nums != list(range(nums[0], nums[0] + len(nums)))))
+                                 nums != list(range(nums[0], nums[0] + len(nums))), True))
             i = max(j, i + 1)
             continue
         j, head = i + 1, []                                  # 줄 표: 첫 번호가 나올 때까지가 머리
@@ -397,6 +403,33 @@ def _latest(tabs: list[Table]) -> list[Table]:
     return [t for t in tabs if not split(t.heading)[1] or split(t.heading)[1] == best[split(t.heading)[0]]]
 
 
+def unread(text: str, tabs: list[Table], used: list[Table], n: int, said: set[int]) -> str:
+    """원문에 있는 줄을 다 읽었나. 읽은 n줄로 설명되지 않는 것이 하나라도 있으면 그 까닭을, 없으면 빈 글을 준다."""
+    lines = [x.split("\t") for x in text.split("\n") if x.strip()]
+    heads = sum(c[0].replace(" ", "") in ("연번", "순번", "번호", "No.", "NO") for c in lines)
+    if heads != len(tabs):
+        return f"번호 표 {heads}개 가운데 {len(tabs)}개만 읽었다"
+    rows = sum(len(c) > 1 and bool(re.fullmatch(r"\d{1,6}", c[0].strip())) for c in lines)
+    got = sum(len(t.rows) for t in tabs if t.tabbed)
+    if rows != got:
+        return f"번호가 붙은 줄 {rows}개 가운데 {got}개만 읽었다"
+    if any(t.gaps or t.first != 1 for t in used):
+        return "표의 연번이 이어지지 않는다"
+    sizes = {len(t.rows) for t in tabs}
+    extra = sorted(said - {n} - sizes)               # 원문이 적은 수는 모두 읽은 전체나 어느 한 표의 줄 수여야 한다
+    if extra:
+        return f"원문이 적은 {extra}개 품목을 읽은 표에서 찾지 못했다"
+    if said and n not in said and not {len(t.rows) for t in used} <= said:
+        return f"뽑은 품목 {n}개가 원문이 적은 수와 다르다"
+    if not said and not all(t.tabbed for t in used):
+        return "품목 수가 원문에 없고 엑셀 표도 아니어서 다 읽었는지 알 수 없다"
+    return ""
+
+
+def _codes(tabs: list[Table]) -> set[str]:
+    return {c for t in tabs for r in t.rows for c in r if CODE.fullmatch(c)}
+
+
 def _listed(doc: Doc, permits: Permits) -> Result:
     """품목코드 목록 또는 제품명+업체명 표가 있는 공고."""
     reeval = "재평가" in doc.title
@@ -406,9 +439,10 @@ def _listed(doc: Doc, permits: Permits) -> Result:
         label = ("의약품동등성 재평가", "Equivalence re-evaluation")
     res = Result("hold", "list", kind_code="reevaluation" if reeval else "notice", label=label)
     tabs = [t for t in tables(doc.text)]
-    code_tabs, name_tabs = [], []
+    code_tabs, name_tabs, out_tabs = [], [], []
     for t in tabs:
-        if "제외" in t.heading and "포함" not in t.heading:
+        if (reeval or "소량포장" in doc.title) and re.search("제외|취소|삭제", t.heading) and "포함" not in t.heading:
+            out_tabs.append(t)
             continue
         if _col(t.head, "품목기준코드", "품목코드") >= 0:
             code_tabs.append(t)
@@ -417,42 +451,52 @@ def _listed(doc: Doc, permits: Permits) -> Result:
     said = declared(_join(doc.page + "\n" + doc.text))
     if code_tabs:
         res.rule = "code"
-        code_tabs = _latest(code_tabs)
+        every, code_tabs = code_tabs, _latest(code_tabs)
         seqs: dict[str, tuple[str, int]] = {}
         for t in code_tabs:
             for i, r in enumerate(t.rows):       # 빈 칸이 끼어 밀린 줄이 있어 자리로 읽지 않는다. 코드 칸이 하나인 줄만
                 cs = [x for x in r if CODE.fullmatch(x)]
                 if len(cs) == 1:
                     seqs.setdefault(cs[0], (t.heading, t.first + i))
-        res.checks = {"listed": len(seqs), "declared": sorted(said), "ok": len(seqs) in said}
+        res.checks = {"listed": len(seqs), "declared": sorted(said), "ok": True}
+        why = unread(doc.text, tabs, code_tabs, len(seqs), said)
+        now, gone = set(seqs), _codes(out_tabs)
+        if not why and (set(re.findall(r"(?<!\d)\d{9}(?!\d)", doc.text)) & set(permits.items)) - _codes(tabs):
+            why = "표 밖에 적힌 품목코드가 있다"
+        if not why and (now & gone or gone and _codes(every) - now != gone & _codes(every) or len(every) > len(code_tabs) and not gone and _codes(every) - now):
+            why = "앞 목록에서 빠진 품목과 제외 목록이 맞지 않는다"
         hit = [s for s in seqs if s in permits.items]
         res.unlinked = [s for s in seqs if s not in permits.items]
         res.targets = [Target(s, no=n + 1) for n, s in enumerate(hit)]
-        if not res.checks["ok"]:
-            res.why = f"뽑은 품목 {len(seqs)}개가 원문이 적은 수와 다르다"
+        if why:
+            res.checks["ok"], res.why = False, why
             return res
     elif name_tabs:
         res.rule = "name"
         name_tabs = _latest(name_tabs)
         n_rows = sum(len(t.rows) for t in name_tabs)
-        need = reeval or bool(said)
-        res.checks = {"listed": n_rows, "declared": sorted(said),
-                      "ok": all(t.first == 1 and not t.gaps for t in name_tabs)
-                      and (not need or n_rows in said or all(len(t.rows) in said for t in name_tabs))}
+        why = unread(doc.text, tabs, name_tabs, n_rows, said) or ("원문에서 품목 수를 찾지 못했다" if reeval and not said else "")
+        res.checks = {"listed": n_rows, "declared": sorted(said), "ok": not why}
         for t in name_tabs:
-            a, b = _col(t.head, "제품명", "품목명"), _col(t.head, "업체명", "업소명", "회사명")
+            a, b, c = _col(t.head, "제품명", "품목명"), _col(t.head, "업체명", "업소명", "회사명"), _col(t.head, "비고")
             for r in t.rows:
                 name, entp = (r[a] if a < len(r) else ""), (r[b] if b < len(r) else "")
                 found = permits.by_name.get((mfds_reeval.name_key(name), mfds_reeval.entp_key(entp) or ""), []) if entp else []
+                found = [s for s in found if permits.items[s].active] or found        # 같은 이름의 옛 허가(취하)가 함께 있을 때
+                note = re.sub(r"\s+", " ", re.sub(r"(?<=\S)\(", " (", r[c])).strip() if 0 <= c < len(r) else ""   # '대조약 취소 (생산중단)'
+                note = note or (t.heading if re.search("취소|삭제|제외", t.heading) else "")
                 if len(found) == 1:
-                    res.targets.append(Target(found[0], no=len(res.targets) + 1, grp=t.heading if len(name_tabs) > 1 else ""))
+                    res.targets.append(Target(found[0], (note,) if note else (), "note" if note else "", no=len(res.targets) + 1, grp=t.heading if len(name_tabs) > 1 else ""))
                 else:
                     res.unlinked.append(f"{name} / {entp or '업체명 없음'}")
         if not res.checks["ok"]:
-            res.why = f"표의 줄 {n_rows}개가 원문이 적은 수나 연번과 맞지 않는다"
+            res.why = why
             return res
     else:
         res.why = "품목 목록을 찾지 못했다"
+        return res
+    if reeval and "변경" in doc.title:
+        res.why = "앞 공고의 대상을 바꾸는 글이다. 앞 시그널에서 빠질 품목을 함께 고쳐야 한다"
         return res
     if reeval:
         res.stages = deadlines(doc.text)

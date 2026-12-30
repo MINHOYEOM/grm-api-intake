@@ -49,6 +49,17 @@ FINAL = doc(LAW, "(1) 행정예고(’26. 6. 19 .∼’26. 7. 9.) (2) 규제심�
             id="data0008-1", kind="notice-final", date="2026-07-21", url="https://www.mfds.go.kr/brd/m_207/view.do?seq=1")
 
 
+class Unmatched(unittest.TestCase):
+    def test_rows_without_a_product_are_told_once_and_do_not_mute_the_notice(self):
+        d = doc("2026년 2월 대조약 선정 및 변경 공고", "(2026.2.26. 기준)\n연번\t업체명\t제품명\t비고\n1\t가상제약\t가상클로바잠정10밀리그램\t대조약 취소\n2\t다른제약\t없는정", id="ntc0004-1")
+        res = r.judge(d, PERMITS)
+        sig = a.to_signal(d, res)
+        self.assertEqual((sig["signal"]["match_rule"]["role"], sig["targets"][0]["v"]), ("note", ["대조약 취소"]))
+        text = a.markdown([], {}, [(d, res)])
+        self.assertIn("없는정 / 다른제약", text)
+        self.assertNotIn("`ntc0004-1`", text)
+
+
 class Drafts(unittest.TestCase):
     def go(self, docs, **k):
         return Run.go(self, FakeDb(**k), readers={"board": lambda s, t, skip: ([d for d in docs if not skip(d)], []), "stored": lambda s: []})

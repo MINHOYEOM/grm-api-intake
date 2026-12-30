@@ -377,7 +377,9 @@ def to_signal(doc: Doc, res: Result, draft: dict[str, Any] | None = None) -> dic
 
 
 def role(res: Result) -> str:
-    return {"main": "active", "excipient": "excipient"}.get(res.targets[0].role, "") if res.targets else ""
+    """via 가 무엇인가: 주성분, 첨가제, 공고 표의 비고(대조약 취소 등)."""
+    names = {"main": "active", "excipient": "excipient", "note": "note"}
+    return next((names[t.role] for t in res.targets if t.role in names), "")
 
 
 def screen_ready(path: Path = SCREEN) -> bool:
@@ -478,7 +480,7 @@ def _cell(text: str) -> str:
     return re.sub(r"\s+", " ", text).replace("|", "/").replace("@", "@\u200b").strip()
 
 
-def markdown(held: list[tuple[Doc, Result]], late: dict[str, str]) -> str:
+def markdown(held: list[tuple[Doc, Result]], late: dict[str, str], unmatched: list[tuple[Doc, Result]] = []) -> str:
     """문서 번호를 백틱으로 적는다. 다음 실행이 이미 알린 글을 알아보는 열쇠다."""
     lines = []
     if held:
@@ -488,6 +490,10 @@ def markdown(held: list[tuple[Doc, Result]], late: dict[str, str]) -> str:
             t = f"[{t}]({d.url})" if d.url.startswith("https://") else t
             lines.append(f"| `{d.id}` | {d.date} | {t} | {_cell(r.why)} |")
         lines += ["", "규칙을 고치거나, 볼 필요가 없으면 `product_change_reviews.json` 에 적습니다."]
+    if unmatched:                    # 백틱을 쓰지 않는다: 이미 알린 글로 읽혀 다음 실행이 건너뛰면 안 된다
+        lines += ([""] if lines else []) + ["회원 화면에 넣은 공고 가운데, 이름과 업체가 똑같은 허가 품목을 찾지 못해 뺀 줄입니다.", ""]
+        for d, r in unmatched:
+            lines.append(f"- [{_cell(d.title)}]({d.url}) {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else ""))
     if late:
         lines += ([""] if lines else []) + ["확인이 밀린 원천: " + ", ".join(f"{k}({_cell(v)})" for k, v in sorted(late.items()))]
     return "\n".join(lines) + ("\n" if lines else "")
@@ -584,8 +590,9 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         db.set_state({"sources": src, "last_ok": last})
     new = [(d, r) for d, r in held if f"`{d.id}`" not in told]
     out["new_held"] = [d.id for d, _r in new]
-    out["markdown"] = markdown(new, late) if new else ""
-    out["summary"] = markdown(held, late)
+    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code") and r.unlinked]
+    out["markdown"] = markdown(new, late, unmatched) if new or unmatched else ""
+    out["summary"] = markdown(held, late, unmatched)
     return out
 
 

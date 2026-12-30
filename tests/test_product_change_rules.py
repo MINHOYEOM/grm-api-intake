@@ -117,6 +117,37 @@ class Rules(unittest.TestCase):
         got = r.judge(doc("의약품 재평가 실시 공고", "대상 품목\n1 가상제약 200000001 가상클로바잠정10밀리그램"), PERMITS)
         self.assertEqual(got.verdict, "hold")
 
+    HEAD = "[첨부] 목록.xlsx\n(2026.2.26. 기준)\n연번\t성분명\t업체명\t제품명\t비고\n"
+
+    def test_reference_product_rows_must_all_be_read(self):
+        body = self.HEAD + "1\t클로바잠\t가상제약(주)\t가상클로바잠정10밀리그램\t대조약 취소\n(생산중단)\n2\t발사르탄\t가상제약㈜\t가상발사르탄정\n3\t없음\t다른제약\t없는정"
+        t = "2026년 2월 대조약 선정 및 변경 공고"
+        got = r.judge(doc(t, body), PERMITS)
+        self.assertEqual((got.verdict, [(x.seq, x.via, x.role) for x in got.targets], got.unlinked), ("auto", [
+            ("200000001", ("대조약 취소 (생산중단)",), "note"), ("200000003", (), "")], ["없는정 / 다른제약"]))
+        for why, bad in {"줄이 빠짐": body.replace("2\t발", "\t발"), "첫 줄이 빠짐": body.replace("1\t클", "\t클"),
+                         "모르는 표가 더 있음": body + "\n대조약 삭제 목록\n순번\t성분명\n1\t가"}.items():
+            self.assertEqual(r.judge(doc(t, bad), PERMITS).verdict, "hold", why)
+
+    def test_every_number_the_notice_states_must_be_found(self):
+        """'전체 3개 품목, 3%: 2개 품목, 5%: 1개 품목' 에서 한 묶음만 읽고도 수가 맞는다고 하지 않는다."""
+        part = ["3% 이상(2개)\n연번\t품목기준코드\t품목명\n1\t200000001\t가\n2\t200000003\t나\n", "5% 이상(1개)\n연번\t품목기준코드\t품목명\n1\t200000004\t다"]
+        go = lambda text: r.judge(doc("2026년도 의약품 소량포장단위 공급기준 차등적용 품목 공고", "대상: 3개 품목\n3%: 2개 품목\n5%: 1개 품목\n" + text), PERMITS)  # noqa: E731
+        self.assertEqual((go("".join(part)).verdict, len(go("".join(part)).targets)), ("auto", 3))
+        for one in part:
+            self.assertEqual(go(one).verdict, "hold")
+        self.assertEqual(go(part[0] + part[1].replace("연번", "구분")).verdict, "hold")
+
+    def test_changed_reevaluation_notice_waits(self):
+        """대상을 바꾸는 공고는 앞 시그널과 함께 고쳐야 한다. 제외 목록이 앞뒤 목록의 차이와 맞는지도 본다."""
+        table = "\n%s('%s)\n연번\t품목기준코드\t품목명\n%s"
+        rows = lambda *n: "\n".join(f"{i + 1}\t20000000{x}\t가" for i, x in enumerate(n))  # noqa: E731
+        old, new = table % ("재평가 대상", "25.11.20", rows(1, 3, 4)), table % ("재평가 대상", "26.3.30", rows(1, 3))
+        go = lambda out: r.judge(doc("의약품동등성 재평가 실시 변경 공고", "대상 2개 품목" + old + new + table % ("재평가 제외품목", "26.3.30", rows(*out))), PERMITS)  # noqa: E731
+        self.assertIn("앞 공고의 대상을", go((4,)).why)
+        self.assertIn("제외 목록이 맞지", go((5,)).why)
+        self.assertEqual({go((4,)).verdict, go((5,)).verdict}, {"hold"})
+
     def test_two_effective_dates_give_no_date(self):
         one = fr("x", kind="Rule", effective="2027-01-15", dates="This rule is effective January 15, 2027.")
         two = fr("x", kind="Rule", effective="2027-01-15", dates="Effective January 15, 2027 for food, and January 18, 2028 for ingested drugs.")

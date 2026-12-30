@@ -584,6 +584,7 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
                       firm_records: "dict[str, Any] | None" = None,
                       previously_paged: "set[str] | None" = None,
                       retained: "list[str] | None" = None,
+                      other_findings: "list[dict[str, Any]] | None" = None,
                       ) -> tuple[list[dict[str, Any]], Counter]:
     # 첫 장이 죽으면 pages 를 모르니 런 자체가 불가능하다 — 그래서 여기도 재시도를 거치고,
     # 그래도 안 되면 예외를 그대로 올려 **아무것도 쓰지 않는다**(빈 정본은 페이지 수천
@@ -651,6 +652,10 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
         check_firm_record_parity(int(reported) if reported is not None else None,
                                  seen, records, out, light)
         firm_records["rows"] = light
+    if other_findings is not None:
+        paged = {d["document_id"] for d in out}
+        other_findings.extend(other_finding_rows(
+            [doc for did, doc in snap["raw"].items() if did not in paged]))
     return out, reject
 
 
@@ -874,9 +879,35 @@ def fetch_clause_edges(base_url: str, anon_key: str, finding_ids: list[str], *,
     return sorted(out)
 
 
+def other_finding_rows(raw_docs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """[조항 건수 2026-12-30] 자기 페이지가 없는 공개 문서의 지적 — 조항 건수를 세는 데 쓰는 칸만.
+
+    두께 게이트(3건 미만)에 걸린 문서의 지적도 검색 목록에는 나온다. 조항 카드·조항 페이지가 같은 수를
+    말하도록 함께 센다. 국문 본문이 없는 지적은 화면 어디에도 없으므로 세지 않는다(document_view 와 같은 기준).
+    원문은 국문과 다를 때만 싣는다 — 정해진 문단 판정·영문 판정·표현 묶음에 쓴다(자르지 않는다)."""
+    rows: list[dict[str, Any]] = []
+    for doc in raw_docs:
+        for f in doc.get("findings") or []:
+            text = public_ko_text(f).strip()
+            if not text or not f.get("finding_id"):
+                continue
+            orig = (f.get("finding_text") or "").strip()
+            row = {"finding_id": f["finding_id"], "document_id": (doc.get("document_id") or "").strip(),
+                   "source": doc.get("source") or "", "published_date": (doc.get("published_date") or "").strip()}
+            if orig and orig != text:
+                row["text_orig"] = orig
+            refs = [str(r).strip() for r in (f.get("cfr_refs") or []) if str(r).strip()]
+            if refs:
+                row["cfr_refs"] = refs
+            rows.append(row)
+    return rows
+
+
 def write_clauses(path: Path, docs: list[dict[str, Any]],
-                  edges: "list[tuple[str, str, str]]", measured_on: str) -> int:
-    """{document_id: [[finding_id, citation_key, raw_ref], ...]} — 문서 집합 안의 지적만, 결정론 정렬."""
+                  edges: "list[tuple[str, str, str]]", measured_on: str,
+                  others: "list[dict[str, Any]] | None" = None) -> int:
+    """{document_id: [[finding_id, citation_key, raw_ref], ...]} — 문서 집합 안의 지적만, 결정론 정렬.
+    others(other_finding_rows)는 조항이 하나라도 있는 지적만 `other_findings` 에 한 줄씩 싣는다."""
     where = {f["finding_id"]: d["document_id"] for d in docs for f in d["findings"] if f.get("finding_id")}
     by_doc: dict[str, list[list[str]]] = {}
     for fid, key, raw in edges:
@@ -889,7 +920,17 @@ def write_clauses(path: Path, docs: list[dict[str, Any]],
     for i, (k, v) in enumerate(items):
         lines.append(json.dumps(k) + ": " + json.dumps(sorted(v), ensure_ascii=False, separators=(",", ":"))
                      + ("," if i < len(items) - 1 else ""))
-    lines.append("}}")
+    lines.append('}, "other_findings": [')
+    of: dict[str, list[list[str]]] = {}
+    for fid, key, raw in edges:
+        of.setdefault(fid, []).append([key, raw])
+    kept = [{**{k: v for k, v in r.items() if k != "cfr_refs"},
+             "clauses": sorted(of.get(r["finding_id"], []) + [[c, c] for c in r.get("cfr_refs") or []])}
+            for r in sorted(others or [], key=lambda r: (r["document_id"], r["finding_id"]))
+            if r["finding_id"] not in where and (of.get(r["finding_id"]) or r.get("cfr_refs"))]
+    for i, r in enumerate(kept):
+        lines.append(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + ("," if i < len(kept) - 1 else ""))
+    lines.append("]}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return len(by_doc)
@@ -1166,12 +1207,13 @@ def main(argv: "list[str] | None" = None) -> int:
     base_url = _normalize_supabase_url(args.supabase_url)
     firm_rec: dict[str, Any] = {}
     retained: list[str] = []
+    others: list[dict[str, Any]] = []
     docs, reject = collect_documents(base_url, args.supabase_anon_key,
                                      min_findings=args.min_findings,
                                      page_size=args.page_size, log=log,
                                      firm_records=firm_rec,
                                      previously_paged=previously_paged_ids(args.out, log),
-                                     retained=retained)
+                                     retained=retained, other_findings=others)
     firm_records = firm_rec.get("rows") or []
     mfds_enriched = enrich_mfds_attendees(base_url, args.supabase_anon_key, docs)
 
@@ -1223,8 +1265,9 @@ def main(argv: "list[str] | None" = None) -> int:
         try:
             cl_edges = fetch_clause_edges(
                 base_url, args.supabase_anon_key,
-                [f["finding_id"] for d in docs for f in d["findings"] if f.get("finding_id")])
-            n_cl = write_clauses(args.clauses_out, docs, cl_edges, payload["measured_on"])
+                [f["finding_id"] for d in docs for f in d["findings"] if f.get("finding_id")]
+                + [r["finding_id"] for r in others])
+            n_cl = write_clauses(args.clauses_out, docs, cl_edges, payload["measured_on"], others)
             log(f"인용 조항: 엣지 {len(cl_edges):,}개 → 문서 {n_cl:,}건 ({args.clauses_out})")
         except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
             log(f"인용 조항 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")

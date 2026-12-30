@@ -2,7 +2,7 @@
 """새 규제 글을 날마다 읽어 해당 제품에 잇고, 조건을 모두 지킨 것만 회원 시그널 표에 넣는다(사람 손·LLM 없음).
 
 흐름: 원천 읽기 → product_change_rules.judge → auto 는 표(237 mfds_member_signal_auto_load) → 회원 화면·알림 메일이 같은 표를 읽는다.
-                                               hold 는 이슈 하나(--markdown). 회원에게 나가지 않는다.
+                                               hold 는 이슈 하나. 새 글은 댓글(--markdown), 본문(--issue)은 지금 남은 글만. 회원에게 나가지 않는다.
 
 원천(각각 따로 성공·실패를 적는다)
   board    식약처 공고·고시·행정예고 게시판의 새 글 목록과, 규칙이 읽을 글의 본문·붙임
@@ -12,6 +12,9 @@
 
 확인 밀림: 앞의 셋 가운데 하나라도 못 읽으면 화면의 확인 시각(product_change.last_ok)을 올리지 않는다. 0건으로 보이지 않는다.
   다음 실행은 그 원천이 마지막으로 성공한 날의 3일 전부터 다시 읽는다. 읽은 글은 못 읽은 원천과 상관없이 넣는다.
+
+이슈에 이미 적은 게시판 글은 붙임을 날마다 다시 받지 않는다. --backfill 과, 규칙 파일이 바뀐 뒤 첫 --apply 실행은 다시 읽는다.
+  날마다 도는 실행은 최근 글(--days)만 보므로, 그보다 오래된 글까지 새 규칙으로 보려면 --backfill 로 돌린다.
 
 막는 것
   --apply 가 없으면 아무것도 쓰지 않는다.
@@ -47,6 +50,7 @@ JOB = "product_change"
 NEEDED = ("board", "fr", "stored")
 LOOKBACK, OVERLAP, MAX_BACK = 14, 3, 60
 MAX_AUTO = 10
+ISSUE_MAX = 60000               # GitHub 이슈 본문은 65,536자까지
 GIVE_UP_DAYS = 7                # 붙임을 이만큼 못 받으면 밀림을 풀고 이슈로 보낸다
 CHUNK_TARGETS = 4000
 SCREEN = ROOT / "web" / "member" / "member-company-data.js"
@@ -574,19 +578,68 @@ def _linked(d: Doc) -> str:
     return f"[{_cell(d.title)}]({d.url})" if d.url.startswith("https://") else _cell(d.title)
 
 
+def _row(d: Doc, r: Result) -> str:
+    return f"| `{d.id}` | {d.date} | {_linked(d)} | {_cell(r.why)} |"
+
+
+def _unmatched_line(d: Doc, r: Result) -> str:
+    return f"- {_linked(d)} {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else "")
+
+
+HELD_HEAD = ["| 문서 | 날짜 | 제목 | 까닭 |", "|---|---|---|---|"]
+HELD_FOOT = "규칙을 고치거나, 볼 필요가 없으면 `product_change_reviews.json` 에 적습니다."
+UNMATCHED_HEAD = "회원 화면에 넣은 공고 가운데, 허가 품목과 맞는지 확인하지 못해 뺀 줄입니다."
+
+
+def told_rows(told: str) -> dict[str, str]:
+    """이슈 본문·댓글에 적힌 표의 줄 {문서 번호: 줄}. 본문에서 이미 지운 글은 뺀다.
+    같은 글이 여럿이면 맨 앞, 곧 본문의 것을 쓴다. 댓글에는 처음 알릴 때의 까닭이 남아 있다."""
+    rows = {m.group(1): m.group(0) for m in reversed(list(re.finditer(r"^\| `([^`]+)` \|.*\|(?=\r?$)", told, re.M)))}
+    done = told_done(told)
+    return {k: v for k, v in reversed(rows.items()) if k not in done}
+
+
+def told_done(told: str) -> set[str]:
+    return {x for block in re.findall(r"<!-- 처리한 글: (.*?) -->", told) for x in re.findall(r"`([^`]+)`", block)}
+
+
+def issue_body(told: str, held: list[tuple[Doc, Result]], finished: Callable[[str, str], bool],
+               unmatched: list[tuple[Doc, Result]], reread: Iterable[Doc]) -> str:
+    """이슈 본문을 지금 남은 글만으로 새로 쓴다. 이번에 읽지 않은 앞 글은 그대로 옮기고, 끝난 글(finished)만 뺀다.
+    뺀 글의 번호는 보이지 않는 줄에 남긴다. 다음 실행이 다시 새 글로 알리지 않게 하고, 댓글에 남은 줄을 되살리지 않게 한다."""
+    now = {d.id: _row(d, r) for d, r in held}
+    before = told_rows(told)
+    gone = {k: v for k, v in before.items() if k not in now and finished(k, v)}
+    rows = {**{k: v for k, v in before.items() if k not in gone}, **now}
+    done = (told_done(told) | {x for v in gone.values() for x in re.findall(r"`([^`]+)`", v)}) - set(rows)
+    # 뺀 줄: 주소로 알아본다. 이번에 다시 읽은 공고는 새 결과로 바꾼다
+    lines_by_url = {m.group(1): m.group(0) for m in reversed(list(re.finditer(r"^- \[.*?\]\((https://[^)\s]+)\) \d{4}-\d\d-\d\d: .*?(?=\r?$)", told, re.M)))}
+    again = {d.url for d in reread}
+    lines_by_url = {**{u: v for u, v in lines_by_url.items() if u not in again}, **{d.url: _unmatched_line(d, r) for d, r in unmatched}}
+    if not rows and not done and not lines_by_url:
+        return ""
+    lines = [f"회원에게 내보내지 않은 글 가운데 지금 남은 {len(rows)}건입니다. 원문과 까닭을 확인해 주세요. 이 본문은 실행할 때마다 새로 쓰고, 새로 찾은 글은 댓글로 알립니다."]
+    if rows:
+        lines += ["", *HELD_HEAD, *rows.values(), "", HELD_FOOT]
+    if lines_by_url:
+        lines += ["", UNMATCHED_HEAD, "", *(lines_by_url[u] for u in sorted(lines_by_url))]
+    if done:
+        lines += ["", "<!-- 처리한 글: " + " ".join(f"`{x}`" for x in sorted(done)) + " -->"]
+    text = "\n".join(lines) + "\n"
+    return text if len(text) <= ISSUE_MAX else ""          # 넘치면 본문을 그대로 둔다. 새 글은 댓글로 나간다
+
+
 def markdown(held: list[tuple[Doc, Result]], late: dict[str, str], unmatched: list[tuple[Doc, Result]] = [],
              copies: Iterable[tuple[Doc, dict[str, str], str]] = ()) -> str:
     """문서 번호를 백틱으로 적는다. 다음 실행이 이미 알린 글을 알아보는 열쇠다."""
     lines = []
     if held:
-        lines += [f"회원에게 내보내지 않은 글 {len(held)}건입니다. 원문과 까닭을 확인해 주세요.", "", "| 문서 | 날짜 | 제목 | 까닭 |", "|---|---|---|---|"]
-        for d, r in held:
-            lines.append(f"| `{d.id}` | {d.date} | {_linked(d)} | {_cell(r.why)} |")
-        lines += ["", "규칙을 고치거나, 볼 필요가 없으면 `product_change_reviews.json` 에 적습니다."]
+        lines += [f"회원에게 내보내지 않은 글 {len(held)}건입니다. 원문과 까닭을 확인해 주세요.", "", *HELD_HEAD]
+        lines += [_row(d, r) for d, r in held]
+        lines += ["", HELD_FOOT]
     if unmatched:                    # 백틱을 쓰지 않는다: 이미 알린 글로 읽혀 다음 실행이 건너뛰면 안 된다
-        lines += ([""] if lines else []) + ["회원 화면에 넣은 공고 가운데, 허가 품목과 맞는지 확인하지 못해 뺀 줄입니다.", ""]
-        for d, r in unmatched:
-            lines.append(f"- {_linked(d)} {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else ""))
+        lines += ([""] if lines else []) + [UNMATCHED_HEAD, ""]
+        lines += [_unmatched_line(d, r) for d, r in unmatched]
     copies = list(copies)
     if copies:
         lines += ([""] if lines else []) + ["이미 이은 고시의 사본이라 따로 넣지 않은 글입니다.", ""]
@@ -606,6 +659,11 @@ def since_for(state: dict[str, Any], source: str, today: dt.date, days: int) -> 
     return max(base, today - dt.timedelta(days=max(MAX_BACK, days)))
 
 
+def rules_print() -> str:
+    """규칙 파일의 지문. RULE_VERSION 은 넣은 시그널을 모두 다시 읽을 때만 올리므로, 규칙이 바뀐 것은 이것으로 안다."""
+    return hashlib.sha256(Path(rules.__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
+
+
 def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, told: str = "", intake: Any = None,
         service_key: str = "", today: dt.date | None = None, readers: dict[str, Callable] | None = None) -> dict[str, Any]:
     today = today or today_kst()
@@ -620,6 +678,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     known = pcc.known_notices()
     loaded = db.loaded()
     done = lambda d: d.id in known or not backfill and d.id in loaded     # noqa: E731
+    reread = backfill or apply and state.get("rules") != rules_print()      # 이슈에 적은 글도 다시 읽는다. 지문은 --apply 만 적는다
     docs: list[Doc] = []
 
     def attempt(name: str, read: Callable[[dt.date], tuple[list[Doc], str]]) -> None:
@@ -635,7 +694,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
             src[name] = {"ok_at": now, "until": today.isoformat()}
 
     def board(since: dt.date) -> tuple[list[Doc], str]:
-        got, missing = rd["board"](since, today, lambda d: done(d) or f"`{d.id}`" in told)
+        got, missing = rd["board"](since, today, lambda d: done(d) or not reread and f"`{d.id}`" in told)
         return got, "; ".join(missing)
 
     attempt("board", board)
@@ -644,12 +703,15 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
 
     permits = db.permits()
     auto, held = [], []
+    skipped: set[str] = set()
     for d in {d.id: d for d in docs}.values():
         r = rules.judge(d, permits)
         if r.verdict == "auto":
             auto.append((d, r))
         elif r.verdict == "hold" and d.id not in reviewed:
             held.append((d, r))
+        elif r.verdict == "skip":
+            skipped.add(d.id)
     paired = pair_drafts([d for d, _r in auto], [(rules.consultation(d), draft_ref(d)) for d in docs if d.kind == rules.DRAFT_KIND] + db.drafts())
     folded = {ref["id"][5:] for ref in paired.values()}
     auto, held = [x for x in auto if x[0].id not in folded], [x for x in held if x[0].id not in folded]
@@ -668,9 +730,11 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         held = [x for x in held if x[0].id not in {d.id for d, _of, _w in copies}]
     except Exception as e:  # noqa: BLE001 — 견주지 못하면 접지 않고 이슈에 둔다
         late["copies"] = why(e)
-    for name, unread in (("consign", db.consign_unread), ("ema-nitrosamine", db.ema_unread)):
+    listed = []                 # 남은 것을 늘 통째로 주는 목록 가운데 이번에 읽은 것. 여기 없으면 끝난 줄이다
+    for name, unread, mark in (("consign", db.consign_unread, "| 위탁 제조소 처분: "), ("ema-nitrosamine", db.ema_unread, "| `ema-nitrosamine:")):
         try:
             held += [x for x in unread() if x[0].id not in reviewed]
+            listed.append(mark)
         except Exception as e:  # noqa: BLE001
             late[name] = why(e)
     if auto and not screen_ready():
@@ -700,11 +764,17 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
             last["board"] = now
         if not any(k in late for k in NEEDED):
             last["at"] = now
-        db.set_state({"sources": src, "last_ok": last})
+        db.set_state({"sources": src, "last_ok": last, "rules": state.get("rules", "") if "board" in late else rules_print()})
     new = [(d, r) for d, r in held if f"`{d.id}`" not in told]
     out["new_held"] = [d.id for d, _r in new]
     unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title") and r.unlinked]
-    out["markdown"] = markdown(new, late, unmatched) if new or unmatched else ""
+    fresh = [(d, r) for d, r in unmatched if _unmatched_line(d, r) not in told]
+    out["markdown"] = markdown(new, late, fresh) if new or fresh else ""
+    finished = reviewed | known | loaded | skipped
+    if "loaded" in out:         # 넣은 뒤에만 끝난 글이다
+        finished |= {d.id for d, _r in auto} | folded | {d.id for d, _of, _w in copies}
+    out["issue"] = issue_body(told, held, lambda i, line: i in finished or any(m in line for m in listed), unmatched, [d for d, _r in auto])
+    out["issue_rows"] = len(told_rows(out["issue"]))
     out["summary"] = markdown(held, late, unmatched, copies)
     return out
 
@@ -722,6 +792,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--intake-counts", help="오늘 수집의 grm-intake-counts 파일")
     ap.add_argument("--report", default="product_change_report.json")
     ap.add_argument("--markdown", default="")
+    ap.add_argument("--issue", default="", help="이슈 본문을 새로 쓸 글(지금 남은 것만)")
     ap.add_argument("--summary", default="")
     a = ap.parse_args(argv)
     if not 1 <= a.days <= 400:
@@ -740,7 +811,7 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as e:  # noqa: BLE001 — 주소·키가 든 글을 찍지 않는다
         print(f"멈춤: {why(e)}", file=sys.stderr)
         return 2
-    for name, path in (("markdown", a.markdown), ("summary", a.summary)):
+    for name, path in (("markdown", a.markdown), ("issue", a.issue), ("summary", a.summary)):
         text = out.pop(name)
         if path:
             Path(path).write_text(text, encoding="utf-8")

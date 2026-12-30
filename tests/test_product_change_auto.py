@@ -260,6 +260,98 @@ class Run(unittest.TestCase):
             self.assertFalse(a.screen_ready())
 
 
+class Issue(unittest.TestCase):
+    """이슈에 적은 글을 다시 읽는 때와, 본문을 지금 남은 글만으로 새로 쓰는 일."""
+    NOW = doc(GUIDE.title, id="data0008-9", kind="guidance-industry", url="https://www.mfds.go.kr/brd/m_207/view.do?seq=9")     # 규칙이 좋아져 이제 이어지는 글
+    OTHER = doc("「생물학적제제 기준 및 시험방법」 일부개정고시(제2027-3호)", id="data0008-3", kind="notice-final")
+
+    def go(self, told, board, state=None, loaded=(), **k):
+        db = FakeDb(state, loaded=loaded)
+        rd = {"board": lambda s, t, skip: ([d for d in board if not skip(d)], []), "fr": lambda s, t: [], "stored": lambda s: [], "renewal": not_applied,
+              **k.pop("readers", {})}
+        with mock.patch.object(a, "screen_ready", lambda *x: True):
+            return db, a.run(db, today=TODAY, readers=rd, **{"apply": True, "intake": INTAKE, "told": told, **k})
+
+    def setUp(self):
+        self.same = {"rules": a.rules_print()}
+        self.told = a.markdown([(self.NOW, r.Result("hold", why="규칙이 없다")), (self.OTHER, r.Result("hold", why="까닭"))], {})
+
+    def test_backfill_links_a_document_already_in_the_issue(self):
+        db, out = self.go(self.told, [self.NOW, self.OTHER], self.same, backfill=True)
+        self.assertEqual([s["signal"]["id"] for s, _b in db.sent], ["auto:data0008-9"])
+        self.assertEqual((out["new_held"], out["markdown"]), ([], ""))                     # 남은 글을 다시 알리지 않는다
+        self.assertEqual(list(a.told_rows(out["issue"])), ["data0008-3"])                   # 이은 글은 본문에서 빠진다
+
+    def test_daily_run_rereads_once_after_the_rules_change(self):
+        for state, sent in ((self.same, 0), ({"rules": "old"}, 1), ({}, 1)):
+            db, _out = self.go(self.told, [self.NOW], state)
+            self.assertEqual((len(db.sent), db.saved["rules"]), (sent, a.rules_print()), state)
+        db, out = self.go(self.told, [self.NOW], {"rules": "old"}, apply=False)             # 지문을 적지 않는 실행은 날마다 다시 읽지 않는다
+        self.assertEqual((db.saved, out["read"]), (None, 0))
+
+    def test_rules_print_waits_until_the_board_is_read(self):
+        db, _out = self.go(self.told, [], {"rules": "old"}, readers={"board": lambda s, t, skip: ([], ["data0008-9 붙임을 받지 못했다"])})
+        self.assertEqual(db.saved["rules"], "old")
+
+    def test_finished_row_stays_gone_and_is_not_announced_again(self):
+        _db, first = self.go(self.told, [self.NOW, self.OTHER], self.same, backfill=True)
+        told = first["issue"] + "\n" + self.told                                           # 댓글에는 옛 줄이 그대로 있다
+        self.assertIn("`data0008-9`", told)
+        _db, again = self.go(told, [self.OTHER], self.same, loaded=["data0008-9"])
+        self.assertEqual((again["issue"], again["markdown"]), (first["issue"], ""))
+        # 나중에 다시 이어지지 않게 되면 본문에는 돌아오고 새 글로는 알리지 않는다
+        back = doc(self.OTHER.title, id="data0008-9", kind="notice-final")
+        _db, held = self.go(told, [back], self.same, backfill=True)
+        self.assertEqual((held["new_held"], set(a.told_rows(held["issue"]))), ([], {"data0008-3", "data0008-9"}))
+
+    def test_rows_not_read_this_time_are_kept(self):
+        new = doc("「생물학적제제 기준 및 시험방법」 일부개정고시(제2027-4호)", id="data0008-4", kind="notice-final")
+        _db, out = self.go(self.told, [new], self.same)
+        self.assertEqual((out["new_held"], list(a.told_rows(out["issue"]))), (["data0008-4"], ["data0008-9", "data0008-3", "data0008-4"]))
+        self.assertNotIn("`data0008-3`", out["markdown"])
+        _db, out = self.go(self.told, [self.NOW], self.same, backfill=True, apply=False)    # 넣지 않은 실행은 끝난 글로 치지 않는다
+        self.assertIn("data0008-9", a.told_rows(out["issue"]))
+
+    def test_pharmacopoeia_rows_follow_the_notice_number(self):
+        kp = "「대한민국약전」 일부개정고시"
+        own = doc(kp + "(제2027-12호, 2027.3.2.)", id="data0008-20", kind="notice-final", url="https://www.mfds.go.kr/brd/m_207/view.do?seq=20")
+        copy = doc(own.title, id="data0005-20", kind="notice-final", url="https://www.mfds.go.kr/brd/m_211/view.do?seq=20")
+        old = [doc("「대한민국약전외한약(생약)규격집」 일부개정고시(식품의약품안전처고시 제2026-68호, 2026.9.30.)", id="data0008-15197", kind="notice-final", url="https://a.b/1"),
+               doc("「대한민국약전」 전부개정고시안 행정예고", id="data0009-44199", kind="legislative-notice", url="https://a.b/2")]
+        why = r.Result("hold", why="옛 까닭")
+        # 읽지 않은 줄: 고시번호로 검토를 마친 고시와 행정예고만 빠진다
+        _db, out = self.go(a.markdown([(d, why) for d in (own, *old)], {}), [], self.same)
+        self.assertEqual(list(a.told_rows(out["issue"])), ["data0008-20"])
+        # backfill: 자기 줄은 새 까닭으로 바뀌고, 다른 게시판 사본은 어느 쪽을 먼저 읽어도 줄이 늘지 않는다
+        for told in (a.markdown([(own, why)], {}), a.markdown([(own, r.judge(own, PERMITS))], {})):
+            for docs in ([own, copy], [copy, own]):
+                _db, out = self.go(told, docs, self.same, backfill=True)
+                rows = a.told_rows(out["issue"])
+                self.assertEqual((len(rows), out["markdown"].count("| `data000")), (1, 0))
+                self.assertIn("kp_monograph_change", "".join(rows.values()))
+
+    def test_unmatched_lines_are_kept_and_told_once(self):
+        d = doc("2026년 2월 대조약 선정 및 변경 공고", id="ntc0004-1", date="2026-02-26", url="https://www.mfds.go.kr/brd/m_76/view.do?seq=1")
+        line = a.markdown([], {}, [(d, r.Result("auto", unlinked=["없는정"]))])
+        _db, out = self.go(line, [], self.same)
+        self.assertIn("없는정", out["issue"])
+        self.assertEqual(out["markdown"], "")
+        body = a.issue_body(line, [], lambda i, x: False, [], [d])                           # 다시 읽어 모두 이어지면 지운다
+        self.assertEqual(body, "")
+
+    def test_full_list_rows_leave_when_the_list_no_longer_has_them(self):
+        told = a.markdown([(doc("처분", id="x1", url="https://a.b/1"), r.Result("hold", why="위탁 제조소 처분: 기간을 읽지 못했다"))], {})
+        _db, out = self.go(told, [], self.same)
+        self.assertEqual(a.told_rows(out["issue"]), {})
+        with mock.patch.object(FakeDb, "consign_unread", side_effect=a.ReadFail("x")):       # 목록을 못 읽은 날은 그대로
+            _db, out = self.go(told, [], self.same)
+        self.assertEqual(list(a.told_rows(out["issue"])), ["x1"])
+
+    def test_too_long_body_is_left_alone(self):
+        many = [(doc("가" * 300, id=f"n{i}", url="https://a.b/1"), r.Result("hold", why="까닭")) for i in range(300)]
+        self.assertEqual(a.issue_body("", many, lambda i, x: False, [], []), "")
+
+
 class Shape(unittest.TestCase):
     def test_words_come_from_the_source(self):
         s = a.to_signal(GUIDE, r.judge(GUIDE, PERMITS))
@@ -494,6 +586,10 @@ class Workflow(unittest.TestCase):
     def test_only_its_own_comments_count_as_told(self):
         self.assertIn('select(.author.login == "github-actions")', WF)
         self.assertIn('select(.author.login == "app/github-actions")', WF)
+
+    def test_new_goes_to_a_comment_and_the_body_is_rewritten(self):
+        self.assertIn("--issue issue.md", WF)
+        self.assertLess(WF.index('gh issue comment "$NUM" --body-file new.md'), WF.index('gh issue edit "$NUM" --body-file issue.md'))
 
     def test_inputs_do_not_enter_the_script_directly(self):
         for block in WF.split("run: |")[1:]:

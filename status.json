@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T00:20:00Z",
+ "generated_at": "2026-12-30T01:15:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52651262004,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T01:04:01Z",
+    "updatedAt": "2026-12-30T01:14:55Z",
+    "headBranch": "claude/search-fn-227",
+    "displayTitle": "231: 통합 검색 함수(한 번에 답하고 저장) + 뜻이 다른 용어 연결 55건 삭제 (미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52651262004"
+   },
+   {
+    "databaseId": 52651059592,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T01:02:37Z",
+    "updatedAt": "2026-12-30T01:09:59Z",
+    "headBranch": "main",
+    "displayTitle": "업체 화면: 캐나다 보고서만 있는 업체에도 도시를 적는다 (#2910)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52651059592"
+   },
+   {
+    "databaseId": 52651035897,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T01:02:27Z",
+    "updatedAt": "2026-12-30T01:07:54Z",
+    "headBranch": "fix/findings-search-words-1230",
+    "displayTitle": "지적 문장 검색이 통합 검색과 같은 말 맞추기를 쓰게 하고, 옛 업체 주소 3개를 잇는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52651035897"
+   },
+   {
+    "databaseId": 52650963543,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T01:01:56Z",
+    "updatedAt": "2026-12-30T01:07:31Z",
+    "headBranch": "claude/mhra-summary-only-1229",
+    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52650963543"
+   },
+   {
     "databaseId": 52643418205,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2917)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52643418205"
-   },
-   {
-    "databaseId": 52640511001,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T23:52:04Z",
-    "updatedAt": "2026-12-29T23:57:05Z",
-    "headBranch": "automation/findings-facets-auto-52639440525",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52640511001"
-   },
-   {
-    "databaseId": 52561141787,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T16:13:46Z",
-    "updatedAt": "2026-12-29T16:19:34Z",
-    "headBranch": "fix/findings-search-words-1230",
-    "displayTitle": "지적 문장 검색이 통합 검색과 같은 말 맞추기를 쓰게 하고, 옛 업체 주소 3개를 잇는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52561141787"
-   },
-   {
-    "databaseId": 52557852149,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T15:56:26Z",
-    "updatedAt": "2026-12-29T16:02:00Z",
-    "headBranch": "claude/mhra-summary-only-1229",
-    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52557852149"
-   },
-   {
-    "databaseId": 52557731029,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T15:55:47Z",
-    "updatedAt": "2026-12-29T16:02:30Z",
-    "headBranch": "fix/findings-search-words-1230",
-    "displayTitle": "지적 문장 검색이 통합 검색과 같은 말 맞추기를 쓰게 하고, 옛 업체 주소 3개를 잇는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52557731029"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52652139416,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T01:10:01Z",
+    "updatedAt": "2026-12-30T01:15:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52652139416"
+   },
+   {
     "databaseId": 52644672810,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52547857066"
-   },
-   {
-    "databaseId": 52457698490,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T05:36:14Z",
-    "updatedAt": "2026-12-29T05:36:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52457698490"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52650976913,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T01:02:02Z",
+    "updatedAt": "2026-12-30T01:03:08Z",
+    "headBranch": "main",
+    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-30 (#2916)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52650976913"
+   },
    {
     "databaseId": 52550785600,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 식약처 실사 63건 국문을 원문의 요구('~할 것')대로 고침 (초안, 승인 뒤 적용) (#2864)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52442641504"
-   },
-   {
-    "databaseId": 52293373896,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-28T12:18:28Z",
-    "updatedAt": "2026-12-28T12:24:19Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 483 상세 글에 섞인 쪽 머리글·서명란 108건 삭제, 표제 국문 67건 고침 (#2822)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52293373896"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

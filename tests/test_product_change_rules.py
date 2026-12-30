@@ -57,6 +57,23 @@ class Rules(unittest.TestCase):
             with self.subTest(d.title):
                 self.assertEqual(r.judge(d, PERMITS).verdict, "hold")
 
+    def test_pharmacopoeia_goes_to_the_issue_never_out(self):
+        kp, herb = "대한민국약전", "대한민국약전외한약(생약)규격집"
+        for t, kind, want, verdict in (
+                (f"「{kp}」 전부개정고시 (제2026-44호, 2026.6.29.)", "notice-final", f"{kp} 제2026-44호", "hold"),
+                ("「대한민국약전외 한약(생약)규격집」 일부개정고시(식품의약품안전처고시 제2026-68호, 2026.9.30.)", "regulation-final", f"{herb} 제2026-68호", "hold"),
+                (f"「{kp}」 고시 전문(제2027-3호)", "notice-final", f"{kp} 제2027-3호", "hold"),
+                (f"「{kp}」 일부개정고시", "notice-final", "", "hold"),
+                (f"「{herb}」 일부개정고시(안) 행정예고 (식품의약품안전처 공고 제2026-395호, 2026. 8. 11.)", "legislative-notice", "", "skip")):
+            with self.subTest(t):
+                d = doc(t, "클로바잠 200000001", kind=kind)            # 본문에 이름이 있어도 잇지 않는다
+                res = r.judge(d, PERMITS)
+                self.assertEqual((r.kp_notice(d)[1], res.verdict, res.rule, res.targets), (want, verdict, "pharmacopoeia", []))
+                self.assertEqual("kp_monograph_change" in res.why, verdict == "hold")
+        # 고시에 딸린 알림은 약전 규칙이 아니라 앞의 규칙대로 확인할 글로 남는다
+        d = doc(f"「{kp}」 전부개정고시에 따른 허가사항 변경조치 알림", kind="notice-final")
+        self.assertEqual((r.kp_notice(d), r.judge(d, PERMITS).verdict, r.judge(d, PERMITS).rule), (("", ""), "hold", "topic"))
+
     def test_not_withdrawn_is_not_an_action(self):
         for t in ("Were Not Withdrawn From Sale", "Have Not Been Withdrawn From Sale"):
             self.assertEqual(r.judge(fr(f"Determination That G (Metformin Hydrochloride) Oral Tablets {t} for Reasons of Safety", kind="Notice"), PERMITS).verdict, "skip")

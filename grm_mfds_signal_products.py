@@ -25,7 +25,7 @@ import unicodedata
 from dataclasses import dataclass, field, replace
 from typing import Any, Iterable
 
-RULE_VERSION = "mfds-signal-products/v2"
+RULE_VERSION = "mfds-signal-products/v3"
 
 SCOPE_ITEMS = "items"          # 이름이 나온 품목
 SCOPE_FORM = "dosage_form"     # 그 제형 전체
@@ -48,13 +48,15 @@ _CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 _QUOTES = "‘’'“”\"`´"
 _OPEN, _CLOSE = "([{<", ")]}>"
 
-_LIST_HEAD = re.compile(r"(?:\(\s*(?:대상|해당)\s*품목\s*\)|(?<!\()해당\s*품목\s*[:：]|\*\s*해당\s*품목\s*[:：])")
-_SANCTION_COLON = re.compile(r"(?:해당\s*품목|품목).{0,60}?(?:정지|금지|취소)[^:：\n]{0,40}\([^\n()]*\)[^:：\n]{0,40}[:：]|"
+_LIST_HEAD = re.compile(r"(?:\(\s*(?:대상|해당)\s*품목\s*\)|(?<!\()해당\s*품목\s*[:：]|\*\s*해당\s*품목\s*[:：]|"
+                        r"\(\s*(?:대상|해당)\s*원료의약품\s*\)|(?<!\()(?:해당|대상)\s*원료의약품\s*[:：])")
+# '해당 원료의약품 제조업무정지 …: 이름(제…호)' 도 이름이 적힌 품목 처분이다(v3)
+_SANCTION_COLON = re.compile(r"(?:해당\s*품목|품목|(?:해당|대상)\s*원료의약품).{0,60}?(?:정지|금지|취소)[^:：\n]{0,40}\([^\n()]*\)[^:：\n]{0,40}[:：]|"
                              r"과징금[^:：\n]{0,60}(?:부과|처분)[^:：\n]{0,10}[:：]")
 # 콜론 없이 바로 번호 목록이 이어지는 꼴: '해당품목 판매업무정지 3개월(기간)\n\n 1. …'
-_SANCTION_NUMBERED = re.compile(r"해당\s*품목[^\n:：]*(?:정지|금지|취소)[^\n:：]*\n(?=\s*(?:1\.|①))")
+_SANCTION_NUMBERED = re.compile(r"해당\s*(?:품목|원료의약품)[^\n:：]*(?:정지|금지|취소)[^\n:：]*\n(?=\s*(?:1\.|①))")
 # 이름이 앞에 오는 꼴: 'A(제…호) 및 B(제…호)에 대하여 해당품목 …'
-_NAMES_FIRST = re.compile(r"([^\n○:：]+?)에\s*대하여\s*해당\s*품목")
+_NAMES_FIRST = re.compile(r"([^\n○:：]+?)에\s*대하여\s*해당\s*(?:품목|원료의약품)")
 _BLOCK_END = re.compile(r"\n\s*(?:[○ㅇ￮※<]|-\s|\*\s*(?!\())|[○￮※]|$")
 _FINE = re.compile(r"과징금\s*산정\)\s*([^=\n]+?)\s*=")
 _META = re.compile(r"[(\[<]\s*(?:허가번호|허가일자|등록번호|원료의약품\s*등록|제\s*\d{5,})")
@@ -226,7 +228,7 @@ def scopes_of(disposition: str, body: str = "") -> list[str]:
         out.append(SCOPE_FIRM)
     if re.search(r"해당\s*제형|대상\s*제형", d):
         out.append(SCOPE_FORM)
-    if re.search(r"(?:해당|대상)\s*\*?\s*품목", d):
+    if re.search(r"(?:해당|대상)\s*\*?\s*(?:품목|원료의약품)", d):
         out.append(SCOPE_ITEMS)
     return out or [SCOPE_OTHER]
 

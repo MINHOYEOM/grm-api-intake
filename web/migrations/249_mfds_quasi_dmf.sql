@@ -1,17 +1,23 @@
--- 248 의약외품 허가 품목과 원료의약품 등록(DMF) 저장층 (2026-12-31, 초안·미적용, 대표 승인 뒤)
+-- 249 의약외품 허가 품목과 원료의약품 등록(DMF) 저장층 + 원료의약품 등록번호 정리 함수 (2026-12-31, 초안·미적용, 대표 승인 뒤)
 --
 -- 원천: 공공데이터포털 15095679 '의약외품 제품 허가 정보'(QdrgPrdtPrmsnInfoService03) · 15057075 '원료의약품등록(DMF) 현황'(MdcDmfInfoService02).
 --   받기 도구는 키가 통한 뒤 칸 이름을 survey 로 정하고 만든다. 이 migration 은 칸 이름과 상관없는 저장·읽기만 둔다.
--- 앞선 것: 222(허가 자료·mfds_entp_key·mfds_permit_sync_state). 다른 함수를 다시 쓰거나 고치지 않는다(새 표와 새 함수만).
---   그래서 245·246·247 과 순서가 없다. 회원 목록 함수(member_signal_list_for)와 회사 찾기(member_firm_search)는 건드리지 않는다.
+-- 앞선 것: 222(허가 자료·mfds_entp_key·mfds_permit_sync_state)와 248(원료의약품 처분 판정).
+--   ①~④ 는 새 표와 새 함수만이다. 회사 찾기(member_firm_search)는 건드리지 않는다.
+--   ⑤ 만 회원 목록 함수(member_signal_list_for)의 한 자리를 바꾼다 — 248 뒤에 올리고, 재적용 순서표(checks/member_signal_order.sql)에 있다.
 -- ① 표 mfds_quasi_item — 의약외품. 의약품 표(mfds_permit_item)에 섞지 않는다.
 --   재평가·약전·성분 가족·다른 회사 사례(236~243)는 모두 의약품 표만 읽으므로 의약외품이 그쪽 시그널에 잡히지 않는다.
 --   칸 이름은 의약품 표와 같게 둔다(화면 코드가 그대로 읽는다). 의약품 전제 칸(주성분 코드·제형·약전)은 두지 않는다.
 -- ② 표 mfds_dmf — 원료의약품 등록. 제품에는 잇지 않는다(허가 자료에 원료 제조소가 없다). 신청인의 업체 키로 회사에만 잇는다.
 -- ③ 읽기: mfds_quasi_items_for_firm(의약품 목록과 같은 모양 + kind 'quasi')·mfds_quasi_item_detail·mfds_dmf_for_firm(신청인이 같은 회사인 것만).
 -- ④ 넣기·판 닫기는 245 와 같은 짜임(service_role 만, 지문이 같으면 본 날만 옮김, 앞 판 90% 아래면 닫지 않음). 판 상태는 mfds_permit_sync_state 의 'quasi'·'dmf'.
+-- ⑤ 원료의약품 등록번호 정리 mfds_api_reg_nos(글) — 처분문과 DMF 가 같은 규칙으로 번호를 읽는다(SQL 하나, 받기 도구가 따라 쓰지 않는다).
+--   본체 'YYYYMMDD-숫자-영문 한두 글자-숫자'와 가지번호('-08' 꼴 두 자리)만 뽑는다. 앞뒤의 '제'·'호'·괄호·'(A)' 는 번호가 아니다. 원문은 자르지 않는다.
+--   12-31 운영 처분 246건: 이 꼴 24개(가지번호 13). 영문 두 글자(…-01-HP-12-10)는 248 의 판정 '[0-9]{8}-[0-9]{2,3}-[A-Z]-[0-9]' 가 놓쳤다.
+--   248 의 원료 처분 판정을 이 함수로 바꾼다. 같은 246건을 견주면 제목 기준 판정이 달라지는 것은 0건(원료 판정 5건 그대로, HP 번호는 본문에만 있다).
+--   DMF 의 번호 칸 꼴은 survey 뒤에 본다. 그때 dmf 표의 번호도 이 함수로 견준다(가지번호까지 같을 때만 잇는다).
 -- 사업자번호 칸은 표에 없다. 받기 도구도 읽지 않는다.
--- 되돌리기: rollback/248_mfds_quasi_dmf_down.sql
+-- 되돌리기: rollback/249_mfds_quasi_dmf_down.sql
 
 begin;
 
@@ -277,5 +283,40 @@ revoke all on function public.mfds_dmf_for_firm(text, integer) from public, anon
 grant execute on function public.mfds_quasi_items_for_firm(text, text, integer, integer) to authenticated, service_role;
 grant execute on function public.mfds_quasi_item_detail(text) to authenticated, service_role;
 grant execute on function public.mfds_dmf_for_firm(text, integer) to authenticated, service_role;
+
+-- ⑤ 원료의약품 등록번호 ─────────────────────────────────
+create or replace function public.mfds_api_reg_nos(p_text text)
+returns text[]
+language sql
+immutable
+parallel safe
+as $$
+  select coalesce(array_agg(distinct m[1] order by m[1]), '{}')
+    from regexp_matches(coalesce(p_text, ''), '(?<![0-9])([0-9]{8}-[0-9]{1,3}-[A-Z]{1,2}-[0-9]{1,5}(?:-[0-9]{2})?)(?![0-9])', 'g') m;
+$$;
+revoke all on function public.mfds_api_reg_nos(text) from public, anon, authenticated;
+grant execute on function public.mfds_api_reg_nos(text) to service_role;
+
+-- 248 의 원료 처분 판정을 이 함수로. 목록 함수가 없는 빈 DB 에서는 건너뛴다(순서표가 '빠짐'으로 알린다)
+do $patch$
+declare
+  old text := $t$and r.title ~ '원료의약품|[0-9]{8}-[0-9]{2,3}-[A-Z]-[0-9]') as api,$t$;
+  new text := $t$and (r.title ~ '원료의약품' or cardinality(public.mfds_api_reg_nos(r.title)) > 0)) as api,$t$;
+  d text;
+begin
+  if to_regprocedure('public.member_signal_list_for(uuid, text)') is null then
+    raise notice '249: 회원 목록 함수가 없어 원료 처분 판정은 고치지 않는다';
+    return;
+  end if;
+  d := pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure);
+  if position('mfds_api_reg_nos(r.title)' in d) > 0 then
+    return;   -- 한 번 더 실행
+  end if;
+  if (length(d) - length(replace(d, old, ''))) <> length(old) then
+    raise exception '249: 248 의 원료 처분 판정 자리를 하나로 찾지 못했다(248 을 먼저 올린다)';
+  end if;
+  execute replace(d, old, new);
+end;
+$patch$;
 
 commit;

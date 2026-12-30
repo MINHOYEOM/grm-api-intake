@@ -237,6 +237,74 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(self.basis("올메텍플러스정20/12.5밀리그램", "1999-09-09"), [("200000002", "name")])
 
 
+class ActiveIngredientActionTest(unittest.TestCase):
+    """v3: '해당 원료의약품 …: 이름(제…호)' 도 이름이 적힌 품목 처분이다."""
+
+    def read(self, text: str):
+        got = gsp.extract("admin-action", {"ENTP_NAME": "가나제약(주)", "ADM_DISPS_NAME": text, "EXPOSE_CONT": "시험 일부 미실시"})
+        return got.scopes, [m.text for m in got.mentions]
+
+    def test_named_ingredient(self) -> None:
+        one = "해당 원료의약품 제조업무정지 1개월(2026. 12. 31. ~ 2027. 1. 30.): 예시나트륨(제20200825-210-J-1호)"
+        self.assertEqual(self.read(one), (["items"], ["예시나트륨"]))
+        self.assertEqual(self.read("○ 해당 품목 제조업무정지 1개월(2026.11.16.~2026.12.15.)\n * (해당품목) 예시나트륨[원료의약품등록 제20230704-210-J-2호]"),
+                         (["items"], ["예시나트륨"]))
+        self.assertEqual(self.read("○ 대상 원료의약품: 예시나트륨(제20200825-210-J-1호), 다른염산염(제20200825-210-J-2호)")[1], ["예시나트륨", "다른염산염"])
+
+    def test_attachment_only_makes_no_name(self) -> None:
+        self.assertEqual(self.read("○ 해당 품목 제조업무정지 1개월(2026. 12. 31. ~ 2027. 1. 30.) \n    * (대상품목) 붙임 참조"), (["items"], []))
+        self.assertEqual(self.read("○ 해당 원료의약품 제조업무정지 1개월(2026. 12. 31. ~ 2027. 1. 30.) \n    * (대상품목) 붙임 참조"), (["items"], []))
+        self.assertEqual(self.read("경고"), (["other"], []))
+
+
+class OwnMissingTest(unittest.TestCase):
+    """248 점검: 허가 회사가 받은 회수·처분 가운데 그 회사 화면에 없는 것."""
+
+    @staticmethod
+    def pages(*pages: object):
+        calls: list[tuple[str, int]] = []
+        left = list(pages)
+
+        def call(after: str, limit: int):
+            calls.append((after, limit))
+            got = left.pop(0)
+            if isinstance(got, Exception):
+                raise got
+            return got
+        return call, calls
+
+    @staticmethod
+    def page(nxt: str, *missing: dict) -> dict:
+        return {"firms": 5, "documents": 9, "missing": list(missing), "next": nxt}
+
+    END = {"firms": 0, "documents": 0, "missing": [], "next": None}
+
+    def test_reads_to_the_end_and_keeps_numbers_only(self) -> None:
+        call, calls = self.pages(self.page("나", {"why": "not_shown", "days": 0, "doc": "admin-2"}, {"why": "unpublished", "days": 1, "doc": "admin-9"}),
+                                 self.page("다", {"why": "unpublished", "days": 3, "doc": "admin-1"}, {"why": "duplicate", "days": 0, "doc": "admin-3"}), self.END)
+        self.assertEqual(tool.own_missing(call), {"firms": 10, "documents": 18, "missing": ["admin-1", "admin-2", "admin-3"], "waiting": 1})
+        self.assertEqual([a for a, _n in calls], ["", "나", "다"])
+
+    def test_a_slow_call_is_retried_one_firm_at_a_time_then_said(self) -> None:
+        call, calls = self.pages(RuntimeError("가나제약(주)"), self.page("나"), self.END)
+        self.assertNotIn("error", tool.own_missing(call))
+        self.assertEqual(calls, [("", tool.OWN_BATCH), ("", 1), ("나", tool.OWN_BATCH)])
+        got = tool.own_missing(self.pages(self.page("나"), RuntimeError("가나제약(주)"), RuntimeError("가나제약(주)"))[0])
+        self.assertEqual(got["error"], "5곳까지 보고 멈춤(RuntimeError)")        # 0건이라고 하지 않고, 업체 이름도 적지 않는다
+        self.assertIn("error", tool.own_missing(self.pages(self.page(""))[0]))     # 제자리에서 돌지 않는다
+
+    def test_before_248(self) -> None:
+        self.assertEqual(tool.own_missing(lambda _a, _n: None), "248 없음")
+
+    def test_workflow_opens_one_issue_without_turning_the_run_red(self) -> None:
+        text = open(".github/workflows/grm-mfds-signal-products.yml", encoding="utf-8").read()
+        job = text[text.index("  own-missing-issue:"):text.index("\n  lookup:")]
+        self.assertIn("needs.link.outputs.own_state != ''", job)
+        self.assertIn("issues: write", job)
+        self.assertNotIn("issues: write", text.replace(job, ""))
+        self.assertIn('state = "missing" if docs else "stopped" if own.get("error") else "ok"', text)
+
+
 class FakeDb:
     """표를 그대로 들고 있는 가짜. 쓰기는 표에 반영해 다시 돌렸을 때를 볼 수 있다."""
 
@@ -329,6 +397,7 @@ class ToolTest(unittest.TestCase):
             def upsert(self, table: str, rows: list[dict]) -> None: saved.append((table, rows))
             def present(self) -> dict: return present or {"signal_product": True, "own_recalls": True}
             def save_stops(self, rows: list[dict], seen: int) -> None: ...
+            def own_missing(self, after: str, limit: int) -> None: ...
 
         def run(*_a: object, **_k: object) -> dict:
             ran.append(1)

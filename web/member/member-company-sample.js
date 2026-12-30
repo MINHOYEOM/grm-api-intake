@@ -184,7 +184,11 @@
   // 공고 다섯 건이 한 회사에 걸린 모양 — 실제 공고 다섯 건과 같은 단계 꼴(갈래 셋, 갈래 둘과 날짜 없는 단계)이고 제품과 날짜는 가상이다.
   // 허가 목록에서 찾지 못한 제품의 회수, 다른 업체가 받은 처분에 이어진 확인 필요 제품
   function off() {
-    return SIGNALS.concat({ id: "recall-off", kind_code: "recall", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", url: "https://example.com/recall-2", title: "예시감초엑스과립 등 2품목 회수", title_en: "Recall of two herbal granule products",
+    return SIGNALS.concat({ id: "action-api", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분", src_en: "MFDS action", url: "https://example.com/action-5", title: "[행정처분] 해당 원료의약품 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.): 예시나트륨(제20200101-210-J-1호) — 예시제약(주)", title_en: null,
+      summary: "제조기록서 일부 항목 미기재", summary_en: null, published: "2026-12-18", reach: ["unlisted_item", "api"], unlisted_items: ["예시나트륨"], match: {} },
+      { id: "action-unplaced", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분", src_en: "MFDS action", url: "https://example.com/action-6", title: "[행정처분] 해당 품목 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)\n * (대상품목) 붙임 참조 — 예시제약(주)", title_en: null,
+      summary: "변경허가 없이 제조", summary_en: null, published: "2026-12-17", reach: ["unplaced"], match: {} },
+      { id: "recall-off", kind_code: "recall", kind: "회수", kind_en: "Recall", src: "식약처 회수", src_en: "MFDS recall", url: "https://example.com/recall-2", title: "예시감초엑스과립 등 2품목 회수", title_en: "Recall of two herbal granule products",
       summary: "미생물 한도 시험 부적합", summary_en: "Out-of-specification microbial limits", published: "2026-12-21", reach: ["unlisted_item"], unlisted_items: ["예시감초엑스과립", "예시갈근탕엑스과립"], match: {} },
       { id: "action-check", kind_code: "action", kind: "행정처분", kind_en: "Administrative action", src: "식약처 행정처분", src_en: "MFDS action", url: "https://example.com/action-2", title: "[행정처분] 해당 품목 제조업무정지 1개월 — 예시수탁(주)", title_en: "Manufacture of the listed products suspended for one month",
         summary: "제조기록서 일부 항목 미기재", summary_en: "Batch record entries missing", published: "2026-12-20", match: { check_seqs: [rows[14].item_seq, rows[1].item_seq] } },

@@ -10,6 +10,9 @@
   4. 성분코드마다 견줄 키를 계산한다(grm_ingredient_match).
   5. 행정처분에서 제조가 멈추는 범위와 기간을 읽어 표 mfds_signal_stop 을 바꾼다(mfds_consign_stop, 238). 238 이 운영에 없으면 건너뛴다.
 
+  6. 허가 회사마다 회원 목록을 불러, 그 회사가 받은 회수·처분 가운데 목록에 없는 것을 센다(248 member_signal_own_missing).
+     문서 번호만 남긴다. 1건이라도 있으면 실행 기록에 오류로 적고 워크플로가 이슈를 연다. 연결은 끝난 것이라 끝 상태는 바꾸지 않는다.
+
 기본은 미리보기다. --apply 일 때만 쓴다. 허가정보·의약품안전나라 호출은 --max-lookups 를 줄 때만 한다(기본 0).
 이어하기: 원문과 규칙이 그대로이고 다 이어진 시그널, 이미 확인한 코드, 그대로인 키는 건너뛴다.
           중간에 멈추면 같은 명령을 다시 돌리면 된다.
@@ -113,6 +116,10 @@ class Db:
         seen_by = self._call("mfds_consign_report", {}) or {}
         unread = seen_by.pop("unread", None) or []
         return {**got, **seen_by, "unread": [u["id"] for u in unread]}
+
+    def own_missing(self, after: str, limit: int) -> dict[str, Any] | None:
+        """248 허가 회사 몇 곳의 회원 목록에 없는 회수·처분. 운영에 없으면 None."""
+        return self._call("member_signal_own_missing", {"p_after": after, "p_limit": limit})
 
     def upsert(self, table: str, rows: list[dict[str, Any]]) -> None:
         self._post(table, rows, "resolution=merge-duplicates,return=minimal")
@@ -434,6 +441,45 @@ def record_inspection_ok(db: Any, intake: dict[str, Any]) -> None:
         "at": intake["created_at"], "intake_run": intake.get("run_id"), "intake_date": intake.get("run_date_kst")}}}])
 
 
+OWN_BATCH = 5            # 한 번에 볼 회사 수. 한 회사에 0.3초 안팎이고 DB 의 한 번 제한은 8초다
+OWN_WAIT_DAYS = 3        # 공개 전(번역·검수 중)인 글은 이 날수까지 기다린다
+
+
+def own_missing(call: Callable[[str, int], dict[str, Any] | None]) -> dict[str, Any] | str:
+    """허가 회사 전부를 몇 곳씩 이어서 본다 → {firms, documents, missing[문서 번호], waiting, error?}. 248 이 없으면 '248 없음'.
+
+    회사 이름은 어디에도 남기지 않는다(공개 실행 기록). 끝까지 보지 못하면 0건이라고 하지 않고 error 를 남긴다.
+    """
+    out: dict[str, Any] = {"firms": 0, "documents": 0, "missing": [], "waiting": 0}
+    after, size = "", OWN_BATCH
+    while True:
+        try:
+            got = call(after, size)
+        except Exception as exc:                 # noqa: BLE001 — 점검이 연결을 멈추지 않는다. 글에는 종류만 적는다
+            if size > 1:
+                size = 1
+                continue
+            out["error"] = f"{out['firms']}곳까지 보고 멈춤({type(exc).__name__})"
+            break
+        if got is None:
+            return "248 없음"
+        if not got.get("firms"):
+            break
+        out["firms"] += got["firms"]
+        out["documents"] += got["documents"]
+        for m in got["missing"]:
+            if m["why"] == "unpublished" and (m.get("days") or 0) < OWN_WAIT_DAYS:
+                out["waiting"] += 1
+            elif m["doc"] not in out["missing"]:
+                out["missing"].append(m["doc"])
+        if not got.get("next") or got["next"] == after:
+            out["error"] = f"{out['firms']}곳까지 보고 멈춤(다음 자리가 없다)"
+            break
+        after, size = got["next"], OWN_BATCH
+    out["missing"].sort()
+    return out
+
+
 def exit_code(report: dict[str, Any]) -> int:
     """2 = 멈춤(허가 자료 없음 등). 1 = 이번 실행의 조회가 오류를 냈다(식약처 API·프록시를 볼 것).
     남은 것(쓰기 상한으로 미룬 줄·아직 조회하지 않은 코드)은 0 — 보고의 remaining 에 '남은 것 있음'으로 적는다."""
@@ -491,6 +537,12 @@ def main(argv: list[str] | None = None) -> int:
             return 0
     report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit,
                  lookups_only=args.lookups_only, budget_s=args.lookup_minutes * 60, save_stops=db.save_stops)
+    if args.apply and not args.limit and not args.lookups_only and not report.get("error"):
+        seen = report["own_missing"] = own_missing(db.own_missing)
+        if isinstance(seen, dict) and seen["missing"]:
+            log("ERROR", "회원 회사 화면에 나오지 않는 회수·처분: " + ", ".join(seen["missing"]))
+        if isinstance(seen, dict) and seen.get("error"):
+            log("ERROR", "회원 회사 화면 점검을 끝내지 못했다: " + seen["error"])
     if report.get("remaining"):
         log("INFO", "남은 것 있음 — 다음 실행이 잇는다: " + json.dumps(report["remaining"], ensure_ascii=False))
     intake: Any = None

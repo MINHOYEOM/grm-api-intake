@@ -12,6 +12,9 @@ name: GRM MFDS Signal Products
 #   - 외부 조회 없음(max_lookups 0), --apply --auto: 223·227 이 운영에 없으면 아무것도 하지 않고 정상으로 끝난다.
 #   - 예약 보완기가 띄운 수집은 workflow_run 을 만들지 않아, 보완기가 intake_run_id 를 넣어 띄운다. 그때도 자동 실행과 똑같이 돈다.
 #   - 회원 화면 확인 시각은 그 수집의 grm-intake-counts 에서 식약처 회수·행정처분이 오류 없이 읽혔을 때만 올린다.
+# [248 · 12-31] 연결 뒤, 허가 회사가 받은 회수·처분 가운데 그 회사의 회원 화면에 나오지 않는 것을 센다. 요약에 적고, 1건이라도 있거나
+#   끝까지 보지 못했으면 이슈를 연다(문서 번호만, 업체 이름 없음). 0건이 되면 닫는다. 연결은 끝난 것이라 실행을 빨갛게 하지 않는다 —
+#   빨갛게 하면 이 실행의 성공을 보고 도는 알림 메일(grm-member-alert-mail.yml)이 멀쩡한 소식까지 함께 못 보낸다.
 on:
   workflow_run:
     workflows: ["GRM API Intake (Daily)"]
@@ -58,6 +61,9 @@ jobs:
       queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      own_state: ${{ steps.link.outputs.own_state }}
+      own_docs: ${{ steps.link.outputs.own_docs }}
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -85,6 +91,7 @@ jobs:
             || echo "수집 기록 없음(run $TRIGGER_RUN_ID) — 확인 시각은 그대로 둔다"
 
       - name: Link (dry-run unless apply=true)
+        id: link
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -111,6 +118,21 @@ jobs:
             echo "### 식약처 회수·처분 ↔ 허가 제품"
             echo "- apply: \`${IN_APPLY:-false}\` · exit: \`${rc}\`"
             python -c "import json,sys; r=json.load(open('mfds_signal_product_report.json',encoding='utf-8')).get('remaining') or {}; print('- 남은 것 있음(다음 실행이 잇는다): ' + ', '.join(f'{k} {v}' for k,v in r.items()) if r else '- 남은 것 없음')" 2>/dev/null || true
+            python - <<'PY' || true
+          import json, os
+          own = json.load(open("mfds_signal_product_report.json", encoding="utf-8")).get("own_missing")
+          state, docs = "", ""
+          if own == "248 없음":
+              print("- 회원 회사 화면 점검: 248 없음")
+          elif own:
+              docs = ", ".join(own["missing"])
+              state = "missing" if docs else "stopped" if own.get("error") else "ok"
+              print(f"- 회원 회사 화면에 나오지 않는 회수·처분: **{len(own['missing'])}건** (회사 {own['firms']}곳, 문서 {own['documents']}건, 공개 기다림 {own['waiting']}건)" + (f" — {docs}" if docs else ""))
+              if own.get("error"):
+                  print("- 회원 회사 화면 점검을 끝내지 못했다: " + own["error"])
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"own_state={state}\nown_docs={docs[:3000]}\n")
+          PY
             echo '```json'
             head -c 6000 mfds_signal_product_report.json 2>/dev/null || echo '(리포트 없음)'
             echo
@@ -126,6 +148,41 @@ jobs:
           path: mfds_signal_product_report.json
           if-no-files-found: ignore
           retention-days: 30
+
+  own-missing-issue:
+    name: Tell when a firm's own recall or action is missing from its page
+    needs: link
+    if: ${{ !cancelled() && needs.link.outputs.own_state != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, update or close the issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          STATE: ${{ needs.link.outputs.own_state }}
+          DOCS: ${{ needs.link.outputs.own_docs }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = '[식약처 회수·처분] 회원 회사 화면에 나오지 않는 문서';
+            const label = 'automation-warning';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: label, per_page: 100 });
+            const old = open.find((i) => i.title === title && !i.pull_request);
+            const say = (body) => github.rest.issues.createComment({ owner, repo, issue_number: old.number, body });
+            if (process.env.STATE === 'ok') {
+              if (old) {
+                await say(`모두 나옵니다. 자동으로 닫습니다: ${run}`);
+                await github.rest.issues.update({ owner, repo, issue_number: old.number, state: 'closed' });
+              }
+              return;
+            }
+            const line = process.env.STATE === 'missing' ? `문서 번호: ${process.env.DOCS}` : '점검을 끝까지 하지 못했습니다. 0건이라는 뜻이 아닙니다.';
+            const body = `허가 회사가 받은 회수·행정처분인데 그 회사의 회원 화면에 나오지 않습니다.\n\n${line}\n\n실행: ${run}\n\n보는 곳: member_signal_own_missing(migration 248). 모두 나오면 자동으로 닫힙니다.`;
+            if (!old) await github.rest.issues.create({ owner, repo, title, body, labels: [label], assignees: [owner] });
+            else if (!(old.body || '').includes(line)) await github.rest.issues.update({ owner, repo, issue_number: old.number, body });
 
   lookup:
     name: Look up product codes missing from the permit data

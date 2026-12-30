@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T12:11:45Z",
+ "generated_at": "2026-12-30T12:34:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52746875716,
+    "databaseId": 52750877376,
     "status": "in_progress",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-30T12:33:48Z",
+    "updatedAt": "2026-12-30T12:34:11Z",
+    "headBranch": "main",
+    "displayTitle": "회원 시그널: 약전 13개정에서 시험이 달라진 원료 각조를 KP 규격 제품에 잇는다 (241) (#2966)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52750877376"
+   },
+   {
+    "databaseId": 52749484001,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-30T12:25:13Z",
+    "updatedAt": "2026-12-30T12:34:03Z",
+    "headBranch": "main",
+    "displayTitle": "회사 등록 소개 화면: 새로 되는 시그널 예시 (시안) (#2965)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52749484001"
+   },
+   {
+    "databaseId": 52746875716,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T12:08:56Z",
-    "updatedAt": "2026-12-30T12:09:04Z",
+    "updatedAt": "2026-12-30T12:16:35Z",
     "headBranch": "claude/member-signal-kp13-1230",
     "displayTitle": "회원 시그널: 약전 13개정에서 시험이 달라진 원료 각조 (241)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52746875716"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "회원 시그널: 처분문에 이름이 적힌 위탁 제품을 제형보다 먼저 잇기 (240) (#2963)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52745044959"
-   },
-   {
-    "databaseId": 52744913071,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T11:56:34Z",
-    "updatedAt": "2026-12-30T12:01:23Z",
-    "headBranch": "claude/member-company-intro-more-1230",
-    "displayTitle": "회사 등록 소개 화면: 새로 되는 시그널 예시 (시안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52744913071"
-   },
-   {
-    "databaseId": 52741600708,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T11:35:15Z",
-    "updatedAt": "2026-12-30T11:41:56Z",
-    "headBranch": "claude/member-signal-consign-names-1230",
-    "displayTitle": "회원 시그널: 처분문에 이름이 적힌 위탁 제품을 제형보다 먼저 잇기 (240)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52741600708"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52750925594,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T12:34:05Z",
+    "updatedAt": "2026-12-30T12:34:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52750925594"
+   },
+   {
     "databaseId": 52747007817,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52739080304"
-   },
-   {
-    "databaseId": 52735094742,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T10:54:31Z",
-    "updatedAt": "2026-12-30T10:54:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52735094742"
    }
   ],
   "grm-findings-translate-apply.yml": [

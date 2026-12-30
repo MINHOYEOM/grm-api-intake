@@ -1061,6 +1061,7 @@ def picks_drift(docs: "list[dict[str, Any]]", picks: "dict[str, list[dict[str, A
 
     행: {"clause", "finding_id", "lang", "reason"("missing"|"changed"), "shown", "kept", "quote"}. `shown` 은 화면이 여전히 그
     사례를 싣는가(구절이 새 본문에 있거나 본문이 짧아 통째로 보임) — False 면 그 사례는 조용히 빠진 것이다.
+    국문 구절은 `pick_quote_ko` 가 고른 것(지금 구절, 없으면 `quote_ko_next`)으로 본다.
     `kept` 는 근거 구절이 새 본문에 글자 그대로 남아 있는가 — 짧은 글은 구절이 사라져도 화면에 통째로 보이므로 따로 본다.
     화면은 이 목록과 상관없이 안전하다(구절을 못 찾는 긴 글은 싣지 않는다 · 빠진 지적은 링크를 만들지 않는다)."""
     picks = load_picks() if picks is None else picks
@@ -1080,24 +1081,32 @@ def picks_drift(docs: "list[dict[str, Any]]", picks: "dict[str, list[dict[str, A
                 ko = (f.get("text_ko") or "").strip()
                 orig = (f.get("text_orig") or "").strip()
                 text = (ko or orig) if lang == "ko" else (orig or ko)
-                q = (p.get("quote_ko") if _HANGUL.search(text) else p.get("quote")) or ""
+                q = (pick_quote_ko(p, text) if _HANGUL.search(text) else p.get("quote")) or ""
                 shown = bool(q and quote_excerpt(text, q) is not None) or len(text) <= TOPIC_BODY_MAX
                 out.append({"clause": cid, "finding_id": p.get("finding_id") or "", "lang": lang, "reason": "changed",
                             "shown": shown, "kept": kept, "quote": q or p.get("quote") or ""})
     return out
 
 
+def pick_quote_ko(p: dict[str, Any], text: str) -> str:
+    """[2026-12-30] 이 본문에 쓸 국문 구절. 곧 바뀔 본문의 구절을 `quote_ko_next` 에 미리 적어 두면, 본문이 바뀌기 전에는
+    `quote_ko`, 바뀐 뒤에는 `quote_ko_next` 가 쓰여 그사이 사례가 화면에서 빠지지 않는다. 둘 다 없으면 `quote_ko`."""
+    q, nxt = (p.get("quote_ko") or "").strip(), (p.get("quote_ko_next") or "").strip()
+    return nxt if nxt and nxt in text and q not in text else q
+
+
 def _quotes_kept(p: dict[str, Any], f: dict[str, Any]) -> bool:
     """근거 구절이 지금 본문에 글자 그대로 있는가(영문이나 국문에 quote, 있으면 국문에 quote_ko)."""
     ko = (f.get("text_ko") or "").strip()
     orig = (f.get("text_orig") or "").strip()
-    q, q_ko = (p.get("quote") or "").strip(), (p.get("quote_ko") or "").strip()
+    q, q_ko = (p.get("quote") or "").strip(), pick_quote_ko(p, ko or orig)
     return bool(q) and (q in orig or q in ko) and (not q_ko or q_ko in (ko or orig))
 
 
 def restamp_picks(docs: "list[dict[str, Any]]", path: "Path | None" = None) -> int:
     """[2026-12-30] 본문이 바뀌었어도 근거 구절이 글자 그대로 남은 사례의 지문(fp·fp_ko)을 새로 적는다. 고친 사례 수를 돌려준다.
 
+    새 본문에 `quote_ko_next` 만 있으면 그것을 `quote_ko` 로 옮기고 칸을 지운다.
     구절이 하나라도 사라졌거나 화면에서 빠지는 사례는 건드리지 않는다 — picks_drift 에 남아 사람이 구절을 고친다."""
     path = path or PICKS_FILE
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -1112,6 +1121,10 @@ def restamp_picks(docs: "list[dict[str, Any]]", path: "Path | None" = None) -> i
         for p in v.get("picks") or []:
             if (cid, p["finding_id"]) in ok:
                 f = by[p["finding_id"]]
+                q_ko = pick_quote_ko(p, f.get("text_ko") or f.get("text_orig") or "")
+                if q_ko and q_ko != (p.get("quote_ko") or "").strip():
+                    p["quote_ko"] = q_ko
+                    del p["quote_ko_next"]
                 p.update(fp=pick_fingerprint(f, "en"), fp_ko=pick_fingerprint(f, "ko"))
     path.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return len(ok)
@@ -1165,7 +1178,7 @@ def _picked_cases(picks: list[dict[str, Any]], findings: dict[str, tuple[dict, d
         if not text:
             continue
         ko = bool(_HANGUL.search(text))
-        q = p.get("quote_ko") if ko else p.get("quote")
+        q = pick_quote_ko(p, text) if ko else p.get("quote")
         ex = quote_excerpt(text, q or "") if q else None
         if ex is None and len(text) > TOPIC_BODY_MAX:
             continue                      # 긴 보고서에서 맞는 문장을 못 찾으면 싣지 않는다(엉뚱한 곳 발췌 금지)

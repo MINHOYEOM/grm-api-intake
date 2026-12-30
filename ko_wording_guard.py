@@ -37,6 +37,22 @@ def is_korean_source(source: str) -> bool:
     return bool(HANGUL_RE.search(source or ""))
 
 
+def public_ko_text(finding: "dict[str, object]") -> str:
+    """공개 조회(anon)가 돌려준 지적 한 줄의 국문 글. 국문 칸이 비었고 원문이 국문이면 원문을 그대로 쓴다.
+
+    공개 조건(034 `findings_public_read`)은 `finding_text_ko <> '' or finding_language = 'KO'` 다. 식약처 글은 국문 칸이
+    비어도 공개되고 검색 화면은 원문을 보여 준다. 정적 자료만 국문 칸을 보고 건너뛰어 475건이 빠졌다(2026-12-30).
+    `findings_search` 응답에는 finding_language 가 없다. 응답에 있으면 그 값을 따르고, 없으면 공개 조건을 지나온 줄이라
+    KO 이며 `is_korean_source` 로 한 번 더 본다. 영문 원문은 국문 자리에 나가지 않는다.
+    """
+    ko = str(finding.get("finding_text_ko") or "")
+    if ko.strip():
+        return ko
+    source = str(finding.get("finding_text") or "").strip()
+    language = str(finding.get("finding_language") or "KO")
+    return source if language == "KO" and is_korean_source(source) else ""
+
+
 def demand_lost(source: str, ko: str) -> bool:
     """한국어 원문의 요구('~할 것')가 국문 어디에도 요구로 남아 있지 않은가."""
     return bool(DEMAND_RE.search(source or "")) and not DEMAND_KEPT_RE.search(ko or "")

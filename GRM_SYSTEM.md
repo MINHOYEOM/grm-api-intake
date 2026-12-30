@@ -698,7 +698,7 @@ grm-api-intake/
 ├─ findings_store.py, findings_views.py
 ├─ findings_supabase.py, findings_supabase_append.py   # Postgres DDL/로드 · 직행 append
 ├─ findings_translate.py, findings_translate_apply_service.py  # 번역 export/apply · CI 반영
-├─ ko_wording_guard.py   # 식약처 국문 검사(요구 사라짐·문서에 대한 말) — 일일 번역 보류와 적용 직전이 함께 씀
+├─ ko_wording_guard.py   # 식약처 국문 검사(요구 사라짐·문서에 대한 말) — 일일 번역 보류와 적용 직전이 함께 씀 + 국문 칸이 빈 국문 원문을 화면 자료에 쓰는 public_ko_text
 ├─ mfds_person_names.py  # 식약처 글의 개인 이름 — 행정처분은 ○○○ 로 가림(지적·브리프·심층 분석 입력), 실사·회수는 읽을 문서 건수만 알림
 ├─ findings_outbox_archive.py  # 반영 끝난 outbox 배치 → translations/applied/ (머지 커밋의 반영 체크로 판정)
 ├─ findings_translate_pick.py  # 일일 번역 대상 고르기(글자 예산·두 줄 교대·건너뛰기 없음·적체 신호)

@@ -17,6 +17,10 @@ on:
       - 'web/migrations/rollback/225_member_alert_down.sql'
       - 'tests/sql/member_stack_up_down.sql'
       - 'tests/sql/member_signal_list.sql'
+      - 'web/migrations/230_member_signal_pub_cache.sql'
+      - 'web/migrations/rollback/230_member_signal_pub_cache_down.sql'
+      - 'tests/sql/member_signal_pub_cache.sql'
+      - 'tests/sql/member_signal_pub_cache_cold.sql'
       - 'mfds_reeval.py'
       - 'web/data/mfds_reevaluation_notices.json'
       - 'web/data/mfds_member_signal_ingredients.json'
@@ -26,7 +30,7 @@ permissions:
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
@@ -42,3 +46,22 @@ jobs:
           # 운영 켜기 순서표 그대로 221→222→223→224→227→225 올리고 거꾸로 내리기, 두 번 — 빈 DB 하나 더
           sudo -u postgres createdb member_stack_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_stack_test -f tests/sql/member_stack_up_down.sql
+          # 230 공개된 원문 표 + 회사 찾기 — 빈 DB 하나 더. 첫 호출은 DB 를 다시 켜고 디스크 캐시를 비운 뒤 잰다
+          sudo -u postgres createdb member_pub_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -f tests/sql/member_signal_pub_cache.sql
+          cold() {
+            sudo systemctl restart postgresql
+            sync; echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null
+            sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -v label="$1" -v q="$2" -v max_read="$3" \
+              -f tests/sql/member_signal_pub_cache_cold.sql
+          }
+          # 상한 1,500쪽(디스크+캐시, 12-29 운영 기준). _222 는 고치기 전 본문(견주기만)
+          cold "222 permit search (before)" "select public.mfds_permit_firm_search_222('제약', 20)" 0
+          cold "230 permit search" "select public.mfds_permit_firm_search('제약', 20)" 1500
+          cold "227 member firm search (before)" "select public.member_firm_search_227('제약', 20)" 0
+          cold "230 member firm search" "select public.member_firm_search('제약', 20)" 1500
+          cold "222 firm items (before)" "select public.mfds_permit_items_for_firm_222('큰제약', null, 200, 0)" 0
+          cold "230 firm items" "select public.mfds_permit_items_for_firm('큰제약', null, 200, 0)" 1500
+          cold "item detail" "select public.mfds_permit_item_detail('450000001')" 1500
+          cold "list 5 firms" "select public.member_signal_list_for('00000000-0000-0000-0000-0000000000c1')" 0
+          cold "list preview big firm" "select public.member_signal_list_for(null, '큰제약')" 0

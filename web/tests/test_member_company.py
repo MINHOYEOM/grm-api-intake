@@ -558,6 +558,19 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertIn("firm.concat(state.total ? mine : [])", body)
         self.assertLess(body.index("!state.total ? null :"), body.index("품목허가 갱신 기한"))
         self.assertIn('T("회사의 회수·처분"', UI)
+        # 회사에 잇지 않는 처분은 제품이 없는 회사에도 '확인하지 못한 항목'으로 늘 적는다
+        self.assertLess(body.index('row(T("마약류·임상시험 처분"'), body.index("!state.total ? null :"))
+
+    def test_a_very_long_title_is_clamped_but_kept_whole(self):
+        self.assertIn('s.length > 120 ? el("span", { "class": "mc-t3"', UI)
+        for used in ('g.id, name3(g), "open|"', 'h1(name3(g, tx(g, "title_short")))', '"mc-sl" }, name3(g)', '"mc-p", "signal", g.id, name3(g)'):
+            self.assertIn(used, UI)
+        css = (M / "member-company.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.mc \.mc-t3\{[^}]*-webkit-line-clamp:3")
+        self.assertIn("[{ text: g.title, text_en: g.title_en", UI)   # 전문은 근거에 그대로
+
+    def test_a_failed_product_does_not_blame_the_signals(self):
+        self.assertIn('failed(function () { show(); }, T("제품을 불러오지 못했습니다"', UI)
 
     def test_an_inspection_of_the_company_is_its_own_record(self):
         got = _pure("""const v = x => { const s = P.signalView({kind_code: 'inspection', match: {}, ...x}, []); return [s.own, s.visit]; };

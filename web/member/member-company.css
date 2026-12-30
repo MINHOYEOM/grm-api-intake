@@ -137,6 +137,7 @@ section:empty{display:none}
 .mc-tb :is(th,td):last-child{padding-right:0}
 .mc-tb td b{color:var(--ink);font-weight:600}
 .mc-tb td .mc-cut{font-weight:600}
+.mc-law td:first-child{width:27%;min-width:9em}
 .mc-day{white-space:nowrap}
 .mc-pr{min-width:12em}
 .mc-pr .mc-ps li:first-child{padding-top:0}
@@ -197,6 +198,7 @@ section:empty{display:none}
 .mc-tb thead{position:absolute;clip-path:inset(50%)}
 .mc-tb tr{padding:18px 0;border-bottom:1px solid var(--line)}
 .mc-tb td{border:0;padding:0 0 4px}
+.mc-law td:first-child{width:100%;min-width:0}
 .mc-tb td[data-l]{display:grid;grid-template-columns:minmax(min-content,104px) minmax(0,1fr);gap:12px;margin-top:4px}
 .mc-tb td[data-l]::before{content:attr(data-l);color:var(--muted);font-size:14px}
 .mc-tb td:empty{display:none}

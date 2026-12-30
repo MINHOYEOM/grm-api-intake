@@ -39,6 +39,9 @@
        성분이 같다는 것까지만 말한다. 국내 의무나 이 제품의 불순물로 읽히는 말을 붙이지 않는다. refs 첫 줄이 EMA 출처 표기다(재사용 조건).
      유럽 EMA 안전성 신호 권고(242, kind_code limit, id ema-signal:…): 한 줄 = 권고 한 건. 모양은 239 와 같다. 국내 허가사항에 들어 있는지는 자료에 없어 적지 않는다.
      영국 MHRA 안전성 안내(243, kind_code limit, id mhra:…): 한 줄 = 사람이 확인한 글 한 건. 같은 권고가 EMA 줄에 있으면 줄 대신 그 줄의 refs 에 더해진다. refs 의 이용 조건 문구(OGL)를 빼지 않는다.
+     GMP 고시(244, kind_code gmp_notice, id gmp:…): 제품이 아니라 제조소에 잇는다. sites[{site, scope}] 는 등록 회사 자신의 유효한 적합판정서 — 제조소와 판정서에 적힌 제형 그대로.
+       in_force(기관이 낸 글에 적힌 시행일)는 목록의 날짜와 차례에만 쓴다. 기한이 아니라 due·stages 에 넣지 않고 남은 날수도 세지 않는다. in_force_text 가 무엇의 날짜이고 어디에 적혔는지다.
+       어느 공정을 쓰는지는 자료에 없다. 해당한다거나 무엇을 하라는 말을 붙이지 않는다.
      약전 각조(241, id kp:…): 237 과 같은 auto 줄이다. 허가 자료의 원료 규격이 KP 이고 성분명이 각조 이름과 같은 정상 제품만. 시행일은 표 안에만 있고 기한이 아니다.
        tables 의 칸에 seqs(품목기준코드)가 있으면 그 칸에 제품 이름을 적는다. clauses {title, lines[]} 는 부칙 원문이다.
      원천 줄의 late 가 있으면(한 달이나 한 주에 한 번 받는 자료) 시각이 아니라 그 값으로 밀림을 가르고, 화면의 확인 시각 셈에 넣지 않는다.
@@ -283,7 +286,7 @@
 
   // 규제 줄의 차례 — 다가오는 날짜가 이른 순, 나머지는 화면에 보이는 날짜(지난 시행일, 없으면 공개일)가 최근인 것부터
   function byRule(a, b) {
-    var t = kstToday(), on = function (x) { return x.due && x.due >= t ? x.due : ""; }, at = function (x) { return x.due || x.published || ""; }, x = on(a), y = on(b);
+    var t = kstToday(), on = function (x) { return x.due && x.due >= t ? x.due : ""; }, at = function (x) { return x.due || x.in_force || x.published || ""; }, x = on(a), y = on(b);
     if (x || y) return !y ? -1 : !x ? 1 : x < y ? -1 : x > y ? 1 : 0;
     return at(a) < at(b) ? 1 : at(a) > at(b) ? -1 : 0;
   }
@@ -357,6 +360,7 @@
     if (v.visit) v.summary = v.summary_en = "";
     v.own = !!v.visit || v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
     v.cert = sig.kind_code === "cert"; v.dated = v.cert || sig.kind_code === "reexam";   // 238 공고가 아니라 자료에 적힌 날짜
+    v.sites = sig.kind_code === "gmp_notice" && Array.isArray(sig.sites) && sig.sites.length ? sig.sites : null;   // 244 제조소에 잇는 고시
     v.form = formName((sig.match || {}).form);
     v.plan = deadlines(sig, kstToday());
     // 표와 줄의 이름 — asks 는 묻지 않고 이름만 읽는다. track 은 갈래 이름, 나머지는 공지에 적힌 등급을 부르는 말이다.
@@ -457,7 +461,7 @@
         state.held = held(false); state.held_visits = held(true);
         state.lost = {};
         state.raw = state.raw.filter(function (x) {
-          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit || v.cert;
+          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit || v.cert || v.sites;
           if (on && /^https:\/\//.test(x.url || "")) return true;
           if (!on && (m.actives || m.excipients || m.families)) return false;   // 성분 이름으로 견줘 걸리지 않음 = 해당 없음
           var k = v.kind_code === "limit" ? "limit" : v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs";

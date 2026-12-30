@@ -256,6 +256,28 @@ class EvaluateHealthFailureBranchTest(unittest.TestCase):
                 self.assertEqual(bool(error), expected)
                 self.assertEqual("[GRM 문제]" in cap["cap_warning"], expected)
 
+    def test_mfds_admin_warns_when_every_row_in_window_has_no_item_code(self) -> None:
+        day = date(2026, 11, 22)
+        blank, coded = {"LAST_SETTLE_DATE": "20261122", "ITEM_SEQ": ""}, {
+            "LAST_SETTLE_DATE": "20261122", "ITEM_SEQ": "200000001"}
+        outside = {"LAST_SETTLE_DATE": "20260801", "ITEM_SEQ": "200000002"}
+        least = mfds_admin.ITEM_CODE_MIN_ROWS
+        for rows, should_warn in (([blank] * least + [outside], True), ([blank] * least + [coded], False),
+                                  ([blank] * (least - 1), False), ([], False)):
+            with self.subTest(rows=len(rows), should_warn=should_warn):
+                response = {"header": {"resultCode": "00"},
+                            "body": {"totalCount": len(rows), "numOfRows": 100, "items": {"item": rows}}}
+                with (
+                    patch.object(mfds_admin, "http_get_json", return_value=response),
+                    patch.object(mfds_admin, "LAST_HEALTH", {}),
+                ):
+                    mfds_admin.collect_mfds_admin_actions(day, day, "dummy")
+                    warning = mfds_admin.LAST_HEALTH["item_code_warning"]
+                health = ci._evaluate_health(**_health_kwargs(
+                    stats=ci.CollectionStats(mfds_admin_item_code_warning=warning)))
+                self.assertEqual(health.exit_code, 0)
+                self.assertEqual("mfds-admin-item-code-missing" in _codes(health.warnings), should_warn)
+
     def test_mfds_admin_warns_only_above_source_total_count_threshold(self) -> None:
         day = date(2026, 11, 22)
         cap = mfds_admin.MAX_PAGES * mfds_admin.PAGE_SIZE

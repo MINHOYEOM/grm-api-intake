@@ -129,6 +129,39 @@ _TEXT_196546 = (
     "Cleaning records were incomplete.\n")
 
 
+class AdminItemCodeTest(unittest.TestCase):
+    """식약처가 품목코드를 비워 보내도 저장된 처분의 코드가 지워지지 않는다."""
+
+    STORED = {"ADM_DISPS_SEQ": "1", "ITEM_SEQ": "200000001,200000002", "ITEM_NAME": "가, 나", "EXPOSE_CONT": "위반",
+              "admin_body_full": "위반\n처분명: 경고\n품목기준코드: 200000001,200000002"}
+    TODAY = {"ADM_DISPS_SEQ": "1", "ITEM_SEQ": "", "ITEM_NAME": None, "EXPOSE_CONT": "위반",
+             "admin_body_full": "위반\n처분명: 경고"}
+
+    def test_blank_code_day_changes_nothing(self):
+        for blank in ("", None, " "):
+            self.assertEqual(ru.decide("MFDS", self.STORED, {**self.TODAY, "ITEM_SEQ": blank})["kind"], "same")
+
+    def test_real_correction_on_a_blank_code_day_keeps_the_code_line(self):
+        today = {**self.TODAY, "EXPOSE_CONT": "위반 정정함", "admin_body_full": "위반 정정함\n처분명: 경고"}
+        got = ru.decide("MFDS", self.STORED, today)
+        self.assertEqual(got["kind"], "update")
+        self.assertEqual(got["merged"]["admin_body_full"],
+                         "위반 정정함\n처분명: 경고\n품목기준코드: 200000001,200000002")
+        self.assertEqual((got["merged"]["ITEM_SEQ"], got["merged"]["ITEM_NAME"]), ("200000001,200000002", "가, 나"))
+
+    def test_new_code_from_the_source_wins(self):
+        today = {**self.TODAY, "ITEM_SEQ": "200000009", "admin_body_full": "위반\n처분명: 경고\n품목기준코드: 200000009"}
+        self.assertEqual(ru.decide("MFDS", self.STORED, today)["merged"]["admin_body_full"], today["admin_body_full"])
+
+    def test_already_lost_line_is_not_written_back_by_the_daily_run(self):
+        stored = {**self.STORED, "admin_body_full": self.TODAY["admin_body_full"]}
+        self.assertEqual(ru.decide("MFDS", stored, self.TODAY)["kind"], "same")
+
+    def test_label_is_the_one_the_collector_writes(self):
+        import collect_mfds_admin_action as adm
+        self.assertEqual(adm._body({"ITEM_SEQ": "200000001"}), f"{ru.ADMIN_CODE_LABEL}200000001")
+
+
 class Reparsed483Test(unittest.TestCase):
     """[2026-12-25] 추출기가 바뀌어 관찰만 달라진 저장된 483 은 매일 수집이 고치지 않는다."""
 

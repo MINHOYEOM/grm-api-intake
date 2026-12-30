@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T09:08:57Z",
+ "generated_at": "2026-12-30T09:18:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52716164497,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 52719532265,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T09:17:18Z",
+    "updatedAt": "2026-12-30T09:17:28Z",
+    "headBranch": "feat/product-change-candidates-1230",
+    "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719532265"
+   },
+   {
+    "databaseId": 52719454819,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-30T08:56:03Z",
-    "updatedAt": "2026-12-30T09:08:18Z",
+    "createdAt": "2026-12-30T09:16:49Z",
+    "updatedAt": "2026-12-30T09:17:12Z",
     "headBranch": "main",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#2953)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52716164497"
+    "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어를 원문에 맞춰 고친다 (#2954)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719454819"
    },
    {
-    "databaseId": 52715833437,
+    "databaseId": 52718608581,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T08:53:50Z",
-    "updatedAt": "2026-12-30T09:01:22Z",
-    "headBranch": "data/wl-origin-r2-1230",
-    "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어 고침 (초안, 합치면 운영 적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715833437"
+    "createdAt": "2026-12-30T09:11:37Z",
+    "updatedAt": "2026-12-30T09:18:14Z",
+    "headBranch": "claude/member-alert-mail-content-1230",
+    "displayTitle": "회원 알림 메일 — 소식 줄·해당 제품(236) + 하단 한 번에 끄기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52718608581"
    },
    {
-    "databaseId": 52715519410,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T08:51:46Z",
-    "updatedAt": "2026-12-30T08:56:24Z",
-    "headBranch": "claude/findings-groups-ui-1230",
-    "displayTitle": "지적 검색: 두 낱말로 찾기와 업체로 좁혀 찾기 (232 적용 뒤)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715519410"
-   },
-   {
-    "databaseId": 52715193501,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T08:49:38Z",
-    "updatedAt": "2026-12-30T08:54:30Z",
-    "headBranch": "claude/member-other-firm-cases-1230",
-    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715193501"
-   },
-   {
-    "databaseId": 52715024293,
+    "databaseId": 52718414385,
     "status": "completed",
     "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-30T09:10:25Z",
+    "updatedAt": "2026-12-30T09:17:04Z",
+    "headBranch": "main",
+    "displayTitle": "지적 검색: 두 낱말로 찾기와 업체로 좁혀 찾기 (232 적용 뒤) (#2929)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52718414385"
+   },
+   {
+    "databaseId": 52718385796,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T08:48:31Z",
-    "updatedAt": "2026-12-30T08:49:55Z",
-    "headBranch": "claude/member-other-firm-cases-1230",
-    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715024293"
+    "createdAt": "2026-12-30T09:10:15Z",
+    "updatedAt": "2026-12-30T09:14:34Z",
+    "headBranch": "feat/product-change-candidates-1230",
+    "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52718385796"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52719496354,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T09:17:05Z",
+    "updatedAt": "2026-12-30T09:17:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719496354"
+   },
+   {
     "databaseId": 52718078825,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52694122425"
-   },
-   {
-    "databaseId": 52692186923,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T06:08:29Z",
-    "updatedAt": "2026-12-30T06:08:53Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52692186923"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52719454788,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-30T09:16:49Z",
+    "updatedAt": "2026-12-30T09:16:58Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어를 원문에 맞춰 고친다 (#2954)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719454788"
+   },
    {
     "databaseId": 52674030726,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안) (#2900)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657212464"
-   },
-   {
-    "databaseId": 52653862346,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T01:21:51Z",
-    "updatedAt": "2026-12-30T01:22:46Z",
-    "headBranch": "main",
-    "displayTitle": "483 지적 번호를 저장 원문대로 바로잡고 뜻이 틀린 국문 표제 2건을 고친다 (#2913)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653862346"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

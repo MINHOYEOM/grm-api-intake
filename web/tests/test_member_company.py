@@ -468,6 +468,29 @@ class StateTest(unittest.TestCase):
         self.assertIn('(same ? g.form : "제품")', UI)
         self.assertEqual(o["form2"], [True, True, True, False, True])   # 카타플라스마도 첩부제, 모르는 제형 이름이면 빼지 않는다
 
+    def test_past_rules_do_not_sit_above_new_notices(self):
+        got = _pure("""const day = n => new Date(Date.now() + 9 * 3600000 + n * 86400000).toISOString().slice(0, 10);
+          const l = [["지난 시행일", -150, -900], ["새 공고", null, -1], ["먼 시행일", 200, -300], ["가까운 시행일", 20, -400], ["옛 공고", null, -400]]
+            .map(x => ({ id: x[0], due: x[1] === null ? null : day(x[1]), published: day(x[2]) }));
+          console.log(JSON.stringify(l.sort(P.byRule).map(x => x.id)));""")
+        self.assertEqual(got, ["가까운 시행일", "먼 시행일", "새 공고", "지난 시행일", "옛 공고"])
+        # 30일 안 기한이 있으면 기한 칸이 회수·처분보다 앞에 온다
+        self.assertLess(UI.index('if (near) part("term"'), UI.index('part("own", own, acts)'))
+        self.assertLess(UI.index('part("visit", VISIT'), UI.index('if (!near) part("term"'))
+
+    def test_an_action_title_leaves_out_the_calculation_and_the_product_list(self):
+        got = _pure("""const h = (title, kind_code = "action") => P.headline({ title, kind_code });
+          console.log(JSON.stringify([
+            h("[행정처분] ○ 해당 품목 판매업무정지 3개월을 갈음한 과징금 1,000원\\n  - (과징금 산정) 예시액 = 1일당 10 x 90일\\n○ 해당 품목 판매업무정지 3개월(2026. 5. 6. ~ 2026. 8. 5.)\\n  * (대상품목) 예시정, 예시캡슐\\n     예시액"),
+            h("[행정처분] ○ 해당 제형* 제조업무정지 15일\\n * 해당 제형: 첩부제 — 예시제약(주)"), h("[행정처분] 경고 — 예시제약(주)"), h("[회수] 예시정(1→\\n5) — 예시제약(주)", "recall")]));""")
+        self.assertEqual(got, ["[행정처분] 해당 품목 판매업무정지 3개월을 갈음한 과징금 1,000원, 해당 품목 판매업무정지 3개월(2026. 5. 6. ~ 2026. 8. 5.)",
+                               "[행정처분] 해당 제형* 제조업무정지 15일\n* 해당 제형: 첩부제 — 예시제약(주)", "[행정처분] 경고 — 예시제약(주)", "[회수] 예시정(1→\n5) — 예시제약(주)"])
+
+    def test_the_detail_shows_every_case_and_the_suspension_period(self):
+        self.assertIn('g.kind_code === "case" && (g.cases || []).length ? sec(caseCount(g), caseList(g.cases))', UI)
+        self.assertEqual(UI.count("(g.lines || []).map("), 2)          # 목록과 상세 모두 정지 기간을 적는다
+        self.assertIn("list.length <= MANY ? rows1(list)", UI)         # 수백 개 제품은 50개 뒤를 접는다
+
     def test_automatic_notice_says_why_it_is_here(self):
         """저절로 이은 공고(237): 회수·처분이 아니라 원료 규제로 가고, 이어진 이름은 제목 아래에, 공고의 비고는 그 제품 옆에 적는다."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
@@ -660,7 +683,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
     def test_no_english_title_shows_the_kind_then_the_korean_title(self):
         """영문 화면에서 영문 제목이 없으면 영문 종류 이름이 제목, 국문 원제목이 아래 줄. 목록·상세·제품 목록·제품 상세가 같다."""
         fns = "\n".join(re.search(rf"^  function {n}\(.*$", UI, re.M)[0] for n in ("tx", "ko", "kor", "name3", "clip", "ttl", "raw", "under", "koTitle"))
-        code = """
+        code = DATA + "\nconst D = GRM_MEMBER_PURE;\n" + """
 const el = (tag, a, ...c) => ({ tag, lang: a && a.lang || null, text: c.map(x => x.text || x).join("") , kids: c });
 const see = (EN, g) => { %s
   const a = name3(g), b = koTitle(g); return [a.text || a, a.lang || null, b && b.tag, b && b.text, b && b.kids[0].lang]; };
@@ -1247,7 +1270,7 @@ class OtherFirmCases236Test(unittest.TestCase):
     def test_case_card_shows_counts_products_and_sources(self):
         body = UI[UI.index("function caseCount(g)"):UI.index("// 실사 문서 화면")]
         self.assertIn('T("회수 " + N(n) + "건, 업체 " + N(f) + "곳"', body)
-        self.assertIn('T("원문 " + N(l.length) + "건"', body)
+        self.assertIn('T("회수 " + N(l.length) + "건 보기"', body)
         self.assertIn('rel: "noopener noreferrer"', body)
         self.assertIn('/^https:\\/\\//.test(d.url || "")', body)
         self.assertIn('T("주성분·제형이 같은 제품 " + N(n) + "개"', UI)

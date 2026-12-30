@@ -122,20 +122,20 @@ class FindingsRename(unittest.TestCase):
     """지적 검색(findings.js)도 0건일 때 같은 이름을 알아본다."""
 
     def test_rename_only_when_one_clear_name(self):
-        lk = dict(LOOKUP, firms=LOOKUP["firms"] + [{"n": "Dr. Reddy's Laboratories Ltd.", "f": 90}])
+        lk = dict(LOOKUP, firms=LOOKUP["firms"] + [{"n": "Land O'Lakes Laboratories Ltd.", "f": 90}])
         names = {"schema": "grm-firm-names/v1", "common": [], "ko": [], "pairs": [],
                  "alias": [{"k": ["한올제약"], "q": ["한올바이오파마"], "o": 1}],
-                 "firms": [["Dr. Reddy's Laboratories Ltd.", ["dr reddy's laboratories"], 90], ["(주)셀트리온", ["(주)셀트리온"], 2],
+                 "firms": [["Land O'Lakes Laboratories Ltd.", ["land o'lakes laboratories"], 90], ["(주)셀트리온", ["(주)셀트리온"], 2],
                            ["한올바이오파마(주)", ["한올바이오파마(주)"], 10], ["한솔제약(주)", ["한솔제약(주)"], 6]]}
         code = (LOAD + "const lk=W.open(" + json.dumps(lk) + "," + json.dumps(names) + ",null).lk;const out={};"
-                "['21CFR211.100','부속서 1','Dr Reddys','셀트리옹','데이타 무결성','없는말없는말','EMA','한올제약','APR'].forEach(q=>{"
+                "['21CFR211.100','부속서 1','Land OLakes','셀트리옹','데이타 무결성','없는말없는말','EMA','한올제약','APR'].forEach(q=>{"
                 "const p=W.phrases(lk,q);out[q]=[[p.q].concat(p.alts),W.repair(lk,q)];});process.stdout.write(JSON.stringify(out));")
         o = json.loads(subprocess.check_output(["node", "-"], input=code, encoding="utf-8", timeout=60))
         self.assertIn("Product Quality Review", " ".join(o["APR"][0]).title())
         # 문장에 없는 꼴로 적힌 이름은 처음부터 문장에 있는 꼴로 찾는다
         self.assertEqual(o["21CFR211.100"][0], ["211.100"])
         self.assertIn("annex 1", o["부속서 1"][0])
-        self.assertIn("Dr. Reddy's Laboratories", o["Dr Reddys"][0])
+        self.assertIn("Land O'Lakes Laboratories", o["Land OLakes"][0])
         self.assertEqual(o["한올제약"][0], ["한올제약", "한올바이오파마"])   # 옛 이름 — 글자가 비슷한 한솔제약이 아니다
         # 오타는 0건일 때만
         self.assertEqual({q: o[q][1] for q in ("셀트리옹", "데이타 무결성", "없는말없는말", "EMA")},

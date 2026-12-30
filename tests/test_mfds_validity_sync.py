@@ -194,10 +194,19 @@ class KeyAndAuth(unittest.TestCase):
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "ab%2Bcd%3D%3D"          # Encoding 꼴은 풀어서 쓴다
         self.assertEqual(v.service_key(), ("ab+cd==", "DATA_GO_KR_SERVICE_KEY_2"))
 
+    def test_key_shape_names_only(self):
+        self.assertEqual(v.key_shape("a" * 64), {"shape": "hex64", "maybe_cut": False})
+        self.assertEqual(v.key_shape("a" * 63), {"shape": "hex", "maybe_cut": True})
+        self.assertEqual(v.key_shape("Ab+/" * 10 + "Abc="), {"shape": "base64_padded", "maybe_cut": False})
+        self.assertEqual(v.key_shape("Ab+/" * 10 + "Ab="), {"shape": "base64_padded", "maybe_cut": True})
+        self.assertEqual(v.key_shape("Ab%2B%3D")["shape"], "encoded")
+        self.assertEqual(v.key_shape("키-값"), {"shape": "none"})
+
     def test_key_check_says_same_or_different_only(self):
         os.environ["DATA_GO_KR_SERVICE_KEY"] = "Abc123+/=="
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = " Xyz789+/==\n"
         c = v.key_check("DATA_GO_KR_SERVICE_KEY_2")
+        self.assertEqual((c.pop("shape"), c.pop("old_shape")), ({"shape": "base64_padded", "maybe_cut": True}, {"shape": "base64_padded", "maybe_cut": True}))
         self.assertEqual(c, {"had_outer_whitespace": True, "has_inner_whitespace": False, "same_length_as_old": True,
                              "same_char_kinds_as_old": True, "same_value_as_old": False})
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "abc"
@@ -241,12 +250,15 @@ class KeyAndAuth(unittest.TestCase):
                        "</cmmMsgHeader></OpenAPI_ServiceResponse>"),
         }
         by_url = {u: answers[n] for n, (_d, u) in v.PROBES.items()}
+        by_url[v.CONTROL[1]] = answers["validity"]
         code, out = v.run(args(mode="probe"), http_get=lambda url, **kw: by_url[url], today=TODAY)
         self.assertEqual(code, 2)
         pv, pd, pq = (out["probes"][n] for n in ("validity", "dmf", "quasi"))
         self.assertEqual((pv["ok"], pv["total"], pv["keys"]["RENEW_X"]["filled"], pv["date_samples"][0]), (True, 40000, 1, {"VALID_X": "20270930", "RENEW_X": "20270331"}))
         self.assertEqual((pd["ok"], pd["format"], pd["total"], sorted(pd["keys"])), (True, "xml", 9, ["APPLICANT", "DMF_NO", "REG_DT"]))
         self.assertEqual((pq["ok"], pq["error"], pq["auth"]), (False, "등록되지 않은 키", True))
+        self.assertEqual((out["controls"]["permit_with_this_key"]["ok"], out["controls"]["permit_with_this_key"]["dataset"]), (True, "15095677"))
+        self.assertNotIn("date_samples", out["controls"]["permit_with_this_key"])
         text = json.dumps(out, ensure_ascii=False)
         for secret in ("NEWKEY", "가상제약", "1234567890", "200000001"):
             self.assertNotIn(secret, text)

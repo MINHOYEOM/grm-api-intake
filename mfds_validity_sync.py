@@ -47,6 +47,8 @@ PROBES = {
     "dmf": ("15057075", "https://apis.data.go.kr/1471000/MdcDmfInfoService02/getMdcDmfList02"),
     "quasi": ("15095679", "https://apis.data.go.kr/1471000/QdrgPrdtPrmsnInfoService03/getQdrgPrdtPrmsnInfoInq03"),
 }
+# 대조: 기존에 쓰던 허가정보(15095677). 새 키가 여기서도 '등록되지 않은 키'면 키 자체, 다른 답이면 서비스 신청 쪽이다
+CONTROL = ("15095677", "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08")
 PROBE_ROWS = 20
 DATE_SAMPLES = 8
 KEY_ENVS = ("DATA_GO_KR_SERVICE_KEY_2", "DATA_GO_KR_SERVICE_KEY")
@@ -97,6 +99,20 @@ def _char_kinds(s: str) -> list[str]:
     return sorted(out)
 
 
+def key_shape(k: str) -> dict[str, Any]:
+    """포털 일반 인증키의 알려진 꼴 가운데 어느 것인지. 꼴 이름과 '잘렸을 수 있음'만 — 글자 수·글자는 남기지 않는다."""
+    k = k.strip()
+    if not k:
+        return {"shape": "empty"}
+    if "%" in k:
+        return {"shape": "encoded", "maybe_cut": bool(re.search(r"%[0-9A-Fa-f]?$", k))}
+    if re.fullmatch(r"[0-9a-fA-F]+", k):
+        return {"shape": "hex64" if len(k) == 64 else "hex", "maybe_cut": len(k) != 64}
+    if re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", k):
+        return {"shape": "base64" + ("_padded" if k.endswith("=") else ""), "maybe_cut": len(k) % 4 != 0}
+    return {"shape": "none"}
+
+
 def key_check(key_name: str) -> dict[str, Any]:
     """붙여넣기 점검 — 같음/다름·있음/없음만. 값·글자 수·일부 글자는 남기지 않는다."""
     from urllib.parse import unquote
@@ -106,7 +122,8 @@ def key_check(key_name: str) -> dict[str, Any]:
     k = unquote(k) if "%" in k else k
     old = old_raw.strip()
     old = unquote(old) if "%" in old else old
-    res: dict[str, Any] = {"had_outer_whitespace": raw != raw.strip(),
+    res: dict[str, Any] = {"shape": key_shape(raw), "old_shape": key_shape(old_raw) if old_raw else None,
+                           "had_outer_whitespace": raw != raw.strip(),
                            "has_inner_whitespace": any(ch.isspace() for ch in k)}
     if key_name != "DATA_GO_KR_SERVICE_KEY" and old:
         res.update({"same_length_as_old": len(k) == len(old),
@@ -289,7 +306,7 @@ def _xml_to_dict(text: str) -> dict[str, Any]:
 
 def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) -> dict[str, Any]:
     """한 쪽(PROBE_ROWS 줄)만. 결과에는 칸 이름·숫자·날짜 꼴 칸의 날짜 값만."""
-    res: dict[str, Any] = {"dataset": PROBES[name][0], "ok": False}
+    res: dict[str, Any] = {"dataset": PROBES.get(name, CONTROL)[0], "ok": False}
     try:
         resp = http_get(url, params={"serviceKey": key, "type": "json", "numOfRows": PROBE_ROWS, "pageNo": 1}, timeout=60)
     except Exception as e:  # noqa: BLE001
@@ -461,8 +478,18 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
             out["error"] = "probe 는 저장하지 않는다"
             return 2, out
         from grm_common import kr_egress_get
-        out["probes"] = {n: probe_one(n, u, key, http_get=http_get or kr_egress_get) for n, (_d, u) in PROBES.items()}
+        g = http_get or kr_egress_get
+        out["probes"] = {n: probe_one(n, u, key, http_get=g) for n, (_d, u) in PROBES.items()}
         out["ok"] = all(p["ok"] for p in out["probes"].values())
+        # 대조(ok 에는 넣지 않는다): 같은 키로 기존 허가정보, 그리고 기존 키로 기존 허가정보(길이 성한지)
+        ctrl = {"permit_with_this_key": probe_one("control", CONTROL[1], key, http_get=g)}
+        old = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
+        if old and key_name != "DATA_GO_KR_SERVICE_KEY":
+            from urllib.parse import unquote
+            ctrl["permit_with_old_key"] = probe_one("control", CONTROL[1], unquote(old) if "%" in old else old, http_get=g)
+        for c in ctrl.values():
+            c.pop("date_samples", None); c.pop("keys", None); c.pop("dropped_keys", None)
+        out["controls"] = ctrl
         return (0 if out["ok"] else 2), out
     if args.mode == "survey" and args.apply:
         out["error"] = "survey 는 저장하지 않는다"

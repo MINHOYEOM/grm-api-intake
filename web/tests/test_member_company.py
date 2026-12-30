@@ -53,6 +53,11 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(files, [])
         self.assertIn("::warning::", out)
 
+    def test_mail_off_ships_only_with_the_server(self):
+        self.assertEqual(self.files("1")[0][-1], "member-alert-off.js")
+        self.assertNotIn("member-alert-off.js", self.files("local")[0])
+        self.assertNotIn("member-alert-off.js", self.files("sample")[0])
+
     def test_deploy_passes_only_the_live_value(self):
         # 변수에 sample 을 잘못 넣어도 배포본에는 표본이 없다. sample 은 짓고 검사만 하는 작업에만 있다.
         y = (WEB_DIR.parent / ".github" / "workflows" / "grm-web-deploy.yml").read_text(encoding="utf-8")
@@ -953,6 +958,65 @@ class DataTest(unittest.TestCase):
         self.assertEqual(self.o["stale"], [True, [True, False]])
         self.assertTrue(self.o["nosource"])
         self.assertEqual((self.o["fail"], self.o["retry"]), ("rejected", "ok"))
+
+
+
+OFF_JS = (M / "member-alert-off.js").read_text(encoding="utf-8")
+OFF_RUN = r"""
+const calls = [], nodes = [];
+function node(tag) { const n = { tag, children: [], attrs: {}, className: "", textContent: "", disabled: false, ev: {},
+  setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); }, removeChild(c) { this.children = this.children.filter(x => x !== c); },
+  insertBefore(c) { this.children.unshift(c); }, addEventListener(k, f) { this.ev[k] = f; }, focus() {} }; nodes.push(n); return n; }
+const main = node("main"), cfg = { getAttribute: k => ({ "data-url": "https://db.test/", "data-key": "anon" })[k] };
+globalThis.document = { documentElement: { lang: LANG }, readyState: "complete", body: main, createElement: node,
+  getElementById: id => id === "grm-reactions-cfg" ? cfg : null, querySelector: () => main };
+globalThis.location = { hash: HASH, pathname: "/me/", search: "" };
+let replaced = null;
+globalThis.history = { state: null, replaceState(s, t, u) { replaced = u; } };
+globalThis.fetch = (u, o) => { calls.push([u, o]); return Promise.resolve({ ok: OK, json: () => Promise.resolve({ ok: true }) }); };
+%s
+(async () => {
+  const box = main.children[0], btn = box && box.children.find(c => c.tag === "button");
+  const before = calls.length;
+  if (btn) { btn.ev.click(); await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0)); }
+  const say = box && box.children.find(c => c.tag === "p");
+  console.log(JSON.stringify({ replaced, before, calls: calls.map(c => [c[0], JSON.parse(c[1].body), c[1].method]), say: say && say.textContent,
+    btnLeft: !!(box && box.children.find(c => c.tag === "button")), shown: !!box }));
+})();
+"""
+
+
+class MailOffTest(unittest.TestCase):
+    TOKEN = "00000000-0000-4000-8000-000000000001.bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"
+
+    def run_off(self, hash_, lang="ko", ok=True):
+        code = f"const LANG={json.dumps(lang)}, HASH={json.dumps(hash_)}, OK={json.dumps(ok)};" + OFF_RUN % OFF_JS
+        r = subprocess.run([shutil.which("node"), "-"], input=code, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_button_turns_off_and_token_leaves_the_address(self):
+        out = self.run_off("#off=" + self.TOKEN)
+        self.assertEqual(out["replaced"], "/me/#alerts")
+        self.assertEqual(out["before"], 0)          # 열기만 해서는 끄지 않는다(미리 열기·검사기)
+        self.assertEqual(out["calls"], [["https://db.test/functions/v1/member-alert-off", {"t": self.TOKEN}, "POST"]])
+        self.assertTrue(out["say"].startswith("알림 메일을 껐습니다"))
+        self.assertFalse(out["btnLeft"])
+
+    def test_failure_keeps_the_button(self):
+        out = self.run_off("#off=" + self.TOKEN, lang="en", ok=False)
+        self.assertTrue(out["say"].startswith("Could not turn them off"))
+        self.assertTrue(out["btnLeft"])
+
+    def test_other_addresses_do_nothing(self):
+        for h in ("", "#alerts", "#off=", "#off=abc.def", "#signals"):
+            out = self.run_off(h)
+            self.assertEqual((out["shown"], out["replaced"], out["calls"]), (False, None, []), h)
+
+    def test_no_explainer_and_one_call(self):
+        self.assertEqual(OFF_JS.count("fetch("), 1)
+        self.assertNotIn("localStorage", OFF_JS)
+        self.assertNotIn("console.", OFF_JS)
 
 
 if __name__ == "__main__":

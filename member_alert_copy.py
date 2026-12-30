@@ -14,7 +14,8 @@ KINDS = ("due7", "late", "due30", "due90", "new")
 MAX_ITEMS = 5
 SUBJECT_TITLE = 60            # 제목 줄에 넣는 첫 소식 제목의 글자 수(화면에서만 줄인다)
 
-OFF = "#alerts"               # 마이페이지의 켬·끔 자리
+OFF = "#alerts"               # 마이페이지의 켬·끔 자리(로그인해서 끈다)
+OFF_TOKEN = "#off="           # 메일 하단의 한 번에 끄기 — 열쇠는 주소의 # 뒤에만 둔다(서버·방문 기록에 가지 않는다)
 
 COPY = {
     "ko": {
@@ -74,7 +75,7 @@ def _short(s: str, n: int) -> str:
 
 
 def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list[dict] | None" = None,
-          today: str = "") -> dict[str, str]:
+          today: str = "", off_token: str = "") -> dict[str, str]:
     """갈래별 건수와 소식 줄 → {subject, html, text}. 순수 함수.
 
     items: 급한 순서로 놓인 소식 {kind, title, title_en, label, label_en, org, org_en, date, due}.
@@ -97,6 +98,7 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
     else:
         subject = c["subject"].format(label=c[top][0], n=n_top, title=title) if title else f"{c[top][0]} {n_top}건"
     url = site_base_url.rstrip("/") + c["path"]
+    off = url + (OFF_TOKEN + off_token if off_token else OFF)
     total = sum(counts[k] for k in shown)
     few = items[:MAX_ITEMS]
     rest = max(total - len(few), 0)
@@ -134,7 +136,7 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
         + f'<a href="{e(url)}" style="display:inline-block;background:#A14B30;color:#FFFFFF;text-decoration:none;'
         f'font-size:16px;font-weight:600;padding:13px 24px;border-radius:8px">{e(c["cta"])}</a>'
         '<div style="margin-top:48px;font-size:13px;line-height:1.7;color:#6C6A64">'
-        f'{e(c["foot"])}<br /><a href="{e(url + OFF)}" style="color:#6C6A64;text-decoration:underline">{e(c["off"])}</a>'
+        f'{e(c["foot"])}<br /><a href="{e(off)}" style="color:#6C6A64;text-decoration:underline">{e(c["off"])}</a>'
         '</div></div></body></html>')
     lines = []
     for x in few:
@@ -142,5 +144,5 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
         if due(x):
             lines.append("  " + due(x))
     text = "\n".join([head, "", *lines, *([""] + [more] if more else []), "", f'{c["cta"]}: {url}', "",
-                      c["foot"], f'{c["off"]}: {url}{OFF}'])
+                      c["foot"], f'{c["off"]}: {off}'])
     return {"subject": subject, "html": html, "text": text}

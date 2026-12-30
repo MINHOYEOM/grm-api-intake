@@ -210,8 +210,8 @@ class FakeMailer:
     def refused(self, email): return self.why
     def events(self, *a): return self.ev
 
-    def send(self, to, mail):
-        self.sent.append((to, mail))
+    def send(self, to, mail, off_url=""):
+        self.sent.append((to, mail) if not off_url else (to, dict(mail, off_url=off_url)))
         return self.results.pop(0) if self.results else ("sent", "<id>")
 
 
@@ -492,6 +492,54 @@ class MailItems(unittest.TestCase):
         self.assertIn("confirmed jsonb, told jsonb, lost jsonb, starts jsonb)", sql)
         down = (ROOT / "web/migrations/rollback/236_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
         self.assertIn("from public.member_note", down)
+
+
+OFF_VECTOR = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # supabase/functions/member-alert-off/logic_test.ts 와 같다
+
+
+class OffInOneStep(unittest.TestCase):
+    """메일 하단에서 한 번에 끄기 — 열쇠는 주소의 # 뒤(마이페이지)와 메일 앱의 한 번 누르기 주소에만."""
+
+    def test_token_matches_the_edge_function(self):
+        uid = "00000000-0000-4000-8000-000000000001"
+        self.assertEqual(ma.off_token(uid, "s3cret"), uid + "." + OFF_VECTOR)
+        self.assertEqual(ma.off_token(uid, ""), "")
+
+    def test_footer_link_keeps_the_token_after_the_hash(self):
+        mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", off_token="u.sig")
+        self.assertIn('href="https://x.test/me/#off=u.sig"', mail["html"])
+        self.assertNotIn("?t=", mail["html"] + mail["text"])
+        self.assertIn("https://x.test/me/#alerts", mc.build({"new": 1}, lang="ko", site_base_url="https://x.test")["html"])
+        self.assertIn('href="https://x.test/en/me/#off=u.sig"', mc.build({"new": 1}, lang="en", site_base_url="https://x.test", off_token="u.sig")["html"])
+
+    def test_run_sends_one_click_header_only_with_the_secret(self):
+        m = member(_sig(0), seen=[])
+        st, ml = FakeStore([copy.deepcopy(m)]), FakeMailer()
+        ma.run(st, ml, send=True, now=NOW, off_secret="s3cret", off_base="https://db.test")
+        mail = ml.sent[0][1]
+        self.assertEqual(mail["off_url"], f"https://db.test/functions/v1/member-alert-off?t={UID}.{ma.off_token(UID, 's3cret').split('.', 1)[1]}")
+        self.assertIn("#off=" + UID + ".", mail["html"])
+        st, ml = FakeStore([copy.deepcopy(m)]), FakeMailer()
+        ma.run(st, ml, send=True, now=NOW)
+        self.assertNotIn("off_url", ml.sent[0][1])
+        self.assertNotIn("#off=", ml.sent[0][1]["html"])
+
+    def test_brevo_headers(self):
+        ml = ma.Mailer("k", "GRM", "s@example.test")
+        r = mock.Mock(status_code=201, json=lambda: {"messageId": "<a>"})
+        with mock.patch.object(ma.requests, "post", return_value=r) as post:
+            ml.send(MAIL, mc.build({"new": 1}, lang="ko", site_base_url="https://x.test"), "https://db.test/functions/v1/member-alert-off?t=u.s")
+            h = post.call_args.kwargs["json"]["headers"]
+            self.assertEqual(h["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click")
+            self.assertTrue(h["List-Unsubscribe"].startswith("<https://db.test/functions/v1/member-alert-off?t=u.s>, <mailto:"))
+            ml.send(MAIL, mc.build({"new": 1}, lang="ko", site_base_url="https://x.test"))
+            self.assertNotIn("List-Unsubscribe-Post", post.call_args.kwargs["json"]["headers"])
+
+    def test_public_report_has_no_token(self):
+        m = member(_sig(0), seen=[])
+        rep = ma.run(FakeStore([m]), FakeMailer(), send=True, now=NOW, off_secret="s3cret", off_base="https://db.test")
+        self.assertNotIn(OFF_VECTOR[:10], json.dumps(rep))
+        self.assertNotIn(UID, json.dumps(rep))
 
 if __name__ == "__main__":
     unittest.main()

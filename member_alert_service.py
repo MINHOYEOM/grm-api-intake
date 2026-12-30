@@ -29,6 +29,9 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
+import hmac
 import json
 import os
 import sys
@@ -142,6 +145,14 @@ def urgency(counts: dict[str, int]) -> int:
     return min(member_alert_copy.KINDS.index(k) for k in counts)
 
 
+def off_token(uid: str, secret: str) -> str:
+    """메일 하단의 한 번에 끄기 열쇠 — supabase/functions/member-alert-off/logic.ts 와 같은 규칙. 비밀값이 없으면 ''."""
+    if not secret:
+        return ""
+    sig = hmac.new(secret.encode(), ("member-alert-off:" + uid).encode(), hashlib.sha256).digest()
+    return uid + "." + base64.urlsafe_b64encode(sig).decode().rstrip("=")
+
+
 # ── 바깥(회원 자료·발송 기록·Brevo) ───────────────────────────────────────────
 class Failed(Exception):
     """오류 종류만 담는다. 서버가 돌려준 글은 담지 않는다."""
@@ -239,12 +250,16 @@ class Mailer:
             raise Failed(f"events:{err}")
         return (data or {}).get("events") or []
 
-    def send(self, to: str, mail: dict[str, str]) -> tuple[str, str]:
-        """(결과, 메시지 번호). 결과: sent · limit(한도) · failed(확실히 안 나감) · unknown(나갔는지 모름). 한 번만 요청한다."""
+    def send(self, to: str, mail: dict[str, str], off_url: str = "") -> tuple[str, str]:
+        """(결과, 메시지 번호). 결과: sent · limit(한도) · failed(확실히 안 나감) · unknown(나갔는지 모름). 한 번만 요청한다.
+        off_url = 메일 앱의 한 번 누르기(RFC 8058)로 끄는 주소. 없으면 종전대로 mailto 만."""
+        unsub = f"<mailto:{self.sender['email']}?subject=unsubscribe-member-alert>"
+        headers = {"List-Unsubscribe": f"<{off_url}>, {unsub}" if off_url else unsub}
+        if off_url:
+            headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
         body = {"sender": self.sender, "to": [{"email": to}], "replyTo": {"email": self.sender["email"]},
                 "subject": mail["subject"], "htmlContent": mail["html"], "textContent": mail["text"],
-                "headers": {"List-Unsubscribe": f"<mailto:{self.sender['email']}?subject=unsubscribe-member-alert>"},
-                "tags": ["member-alert"]}
+                "headers": headers, "tags": ["member-alert"]}
         try:
             r = requests.post(f"{_BREVO}/smtp/email", headers=self.headers, json=body, timeout=20)
         except requests.exceptions.RequestException:
@@ -301,7 +316,8 @@ def mail_hours(now: "datetime | None" = None) -> bool:
 
 
 def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str = SITE_BASE_URL_DEFAULT,
-        now: "datetime | None" = None, cap: int = MAX_SENDS) -> dict[str, Any]:
+        now: "datetime | None" = None, cap: int = MAX_SENDS, off_secret: str = "", off_base: str = "") -> dict[str, Any]:
+    """off_secret·off_base(Supabase 주소): 메일 하단 한 번에 끄기. 둘 다 있을 때만 열쇠를 싣는다."""
     today = (now or datetime.now(timezone.utc)).astimezone(KST).date().isoformat()
     report: dict[str, Any] = {"mode": "send" if send else "dry_run", "day": today, "finished": False,
                               "stopped_at_limit": False, "errors": []}
@@ -349,9 +365,11 @@ def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str
             if not store.claim(dict(row, status="sending")):
                 continue
             used += 1
+            token = off_token(uid, off_secret) if off_base else ""
             mail = member_alert_copy.build(row["counts"], lang=m.get("lang") or "ko", site_base_url=site_base_url,
-                                           items=mail_items(left, m.get("signals") or []), today=today)
-            result, message_id = mailer.send(email, mail)
+                                           items=mail_items(left, m.get("signals") or []), today=today, off_token=token)
+            off_url = f"{off_base.rstrip('/')}/functions/v1/member-alert-off?t={token}" if token else ""
+            result, message_id = mailer.send(email, mail, off_url) if off_url else mailer.send(email, mail)
             if result == "sent":
                 store.mark(uid, today, status="sent", message_id=message_id or None)
             elif result in ("limit", "failed"):
@@ -391,7 +409,8 @@ def main(argv: "list[str] | None" = None) -> int:
     mailer = Mailer(brevo, env("GRM_NEWSLETTER_SENDER_NAME", "Global Regulatory Monitor"), sender) if args.send else None
     try:
         report = run(Store(url, key), mailer, send=args.send,
-                     site_base_url=env("GRM_SITE_BASE_URL") or SITE_BASE_URL_DEFAULT)
+                     site_base_url=env("GRM_SITE_BASE_URL") or SITE_BASE_URL_DEFAULT,
+                     off_secret=env("MEMBER_ALERT_OFF_SECRET"), off_base=url)
     except Exception as exc:
         report = {"finished": False, "errors": [crash_note(exc)]}
     text = json.dumps(report, ensure_ascii=False, indent=2)

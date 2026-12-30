@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import foreign_firm_link as fl  # noqa: E402
+import foreign_maker_sync as fm  # noqa: E402
 import foreign_permit_sync as fp  # noqa: E402
 
 NDC = {"product_ndc": "1-1", "generic_name": "X", "labeler_name": "Acme, Inc.", "brand_name": "Alpha", "finished": True,
@@ -92,6 +93,15 @@ class Rows(unittest.TestCase):
         self.assertEqual([r["product_key"] for r in rows], ["ANDA012345-001"])
         self.assertEqual((rows[0]["permit_date"], rows[0]["permit_kind"], dict(skipped)), ("2001-02-03", "ANDA", {"Discontinued": 1}))
 
+    def test_idle_products_keep_their_own_status(self):
+        app = {"application_number": "ANDA012345", "sponsor_name": "ACME", "products": [
+            {"product_number": "001", "brand_name": "A", "marketing_status": "Discontinued"},
+            {"product_number": "002", "brand_name": "A", "marketing_status": "None (Tentative Approval)"},
+            {"product_number": "003", "brand_name": "A", "marketing_status": "Prescription"}]}
+        rows = fp.drugsfda_rows(app, {}, collections.Counter(), idle=True)
+        self.assertEqual([(r["product_key"][-3:], r["status_raw"], r["is_active"]) for r in rows],
+                         [("001", "Discontinued", False), ("002", "None (Tentative Approval)", False)])
+
     def test_ema(self):
         r = {"category": "Human", "name_of_medicine": "G", "ema_product_number": "EMEA/H/C/1", "medicine_status": "Withdrawn",
              "active_substance": "a; b", "marketing_authorisation_developer_applicant_holder": "Acme B.V.",
@@ -143,11 +153,57 @@ class Links(unittest.TestCase):
         self.assertEqual(got[("암젠코리아", "amgen inc")][2], "parent_group")
 
 
+def _spl(sites: str, text: str = "") -> bytes:
+    def prod(code, appl):
+        return (f'<subject><manufacturedProduct><manufacturedProduct><code code="{code}"/><name>P{code}</name></manufacturedProduct>'
+                f'<subjectOf><approval><id extension="{appl}"/></approval></subjectOf></manufacturedProduct></subject>')
+    return (f'<document xmlns="urn:hl7-org:v3"><setId root="AB"/><effectiveTime value="20260102"/><author><assignedEntity>'
+            f'<representedOrganization><name>Seller Inc</name>{sites}</representedOrganization></assignedEntity></author>'
+            f'{prod("1-1", "NDA1")}{prod("1-2", "NDA2")}<text>{text}</text></document>').encode()
+
+
+def _site(name: str, duns: str, op: str, code: str) -> str:
+    return (f'<assignedEntity><assignedOrganization><assignedEntity><assignedOrganization><id extension="{duns}"/><name>{name}</name>'
+            f'</assignedOrganization><performance><actDefinition><code displayName="{op}"/><product><manufacturedProduct>'
+            f'<manufacturedMaterialKind><code code="{code}"/></manufacturedMaterialKind></manufacturedProduct></product>'
+            f'</actDefinition></performance></assignedEntity></assignedOrganization></assignedEntity>')
+
+
+class Makers(unittest.TestCase):
+    NAMES = {"acme pharm inc"}
+
+    def _go(self, raw, duns=frozenset()):
+        return [(r["product_code"], r["maker_id"], r["roles"], r["basis"])
+                for r in fm.rows_of(fm.parse_label(raw), "rx", set(duns), self.NAMES)]
+
+    def test_site_field_is_read_per_product(self):
+        raw = _spl(_site("Acme Pharm, Inc.", "9", "API MANUFACTURE", "1-1") + _site("ACME PHARM INC", "9", "analysis", "1-1")
+                   + _site("Acme Pharma Inc", "8", "manufacture", "1-2"))
+        self.assertEqual(self._go(raw), [("1-1", "9", ["analysis", "api_manufacture"], "label_field")])
+        self.assertEqual(len(self._go(raw, {"8"})), 2)      # 사람이 확인한 번호
+
+    def test_text_only_when_the_label_has_no_site_field(self):
+        text = "Manufactured by: Acme Pharm, Inc. 82, Some-ro, Republic of Korea"
+        self.assertEqual(self._go(_spl("", text)), [(c, "name:acme pharm inc", ["manufacture"], "label_text") for c in ("1-1", "1-2")])
+        self.assertEqual(self._go(_spl(_site("Other Co", "7", "manufacture", "1-1"), text)), [])
+        for t in ("Licensed from Acme Pharm, Inc. Seoul, Korea", "Manufactured by: Acme Pharm, Inc. New Jersey, USA",
+                  "Manufactured by: Acme Pharm Incheon Seoul, Korea", "Manufactured by: Other Co for Acme Pharm, Inc. Korea"):
+            self.assertEqual(self._go(_spl("", t)), [], t)
+
+    def test_only_automatic_names_become_sites(self):
+        names = fm.exact_names([("에이", "Acme Pharm, Inc."), ("비코리아", "Beta Inc"), ("씨", "Gamma")])
+        self.assertEqual(names, {"acme pharm inc": "에이"})
+        rows = [{"maker_id": "9", "maker_name": "ACME PHARM INC"}, {"maker_id": "8", "maker_name": "Other"},
+                {"maker_id": "7", "maker_name": "Acme Pharm Inc"}]
+        self.assertEqual([x["maker_id"] for x in fm.sites_of(rows, names, {"7"})], ["9"])
+
+
 class Workflow(unittest.TestCase):
     def test_schedule_is_off_by_default(self):
-        wf = (ROOT / ".github" / "workflows" / "grm-foreign-permit-sync.yml").read_text(encoding="utf-8")
-        self.assertIn("github.event_name == 'schedule' && vars.ENABLE_FOREIGN_PERMIT_SYNC == 'true'", wf)
-        self.assertNotRegex(wf, r"(?m)^\s+branches:")
+        for name, var in (("permit", "PERMIT"), ("maker", "MAKER")):
+            wf = (ROOT / ".github" / "workflows" / f"grm-foreign-{name}-sync.yml").read_text(encoding="utf-8")
+            self.assertIn(f"github.event_name == 'schedule' && vars.ENABLE_FOREIGN_{var}_SYNC == 'true'", wf)
+            self.assertNotRegex(wf, r"(?m)^\s+branches:")
 
 
 if __name__ == "__main__":

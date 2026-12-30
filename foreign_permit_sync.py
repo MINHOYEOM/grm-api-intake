@@ -9,7 +9,8 @@ fda.gov 화면에는 묻지 않는다. api.fda.gov/download.json 이 알려 주�
 
 고르는 기준:
   us_ndc       사람용 처방약·OTC, 완제품(finished), 판매 종료일과 목록 만료일이 지나지 않은 것
-  us_drugsfda  marketing_status 가 Prescription·Over-the-counter 인 것(판매 중단·잠정 승인은 싣지 않는다)
+  us_drugsfda  marketing_status 가 Prescription·Over-the-counter 인 것.
+               그런 허가가 하나도 없는 회사만 판매 중단·잠정승인을 is_active=false 와 원문 상태로 싣는다
   eu_ema       사람용 전부. status 로 유효 여부를 가른다
 재포장 라벨: openFDA 가 원 포장 회사 제품에만 is_original_packager 를 준다. 그 칸으로만 가르고 이름으로 짐작하지 않는다.
   True = 원 포장, False = openfda 묶음이 있는데 표시가 없음, None = openfda 묶음이 비어 판단할 근거가 없음.
@@ -45,6 +46,7 @@ RX_OTC = {"HUMAN PRESCRIPTION DRUG": "rx", "HUMAN OTC DRUG": "otc", "VACCINE": "
           "CELLULAR THERAPY": "rx"}
 HOMEOPATHIC = "UNAPPROVED HOMEOPATHIC"      # 원천의 구분으로만 가른다. 허가 규제 대상이 아니라 싣지 않는다
 FDA_LIVE = {"Prescription": "rx", "Over-the-counter": "otc"}
+FDA_IDLE = {"Discontinued": None, "None (Tentative Approval)": None}   # 판매 중인 허가가 없는 회사만. 두 상태를 섞지 않는다
 BATCH = 1000
 MIN_KEEP = 0.9
 KST = timezone(timedelta(hours=9))
@@ -189,14 +191,15 @@ def ndc_merge(kept: list[dict], ids: dict[str, str]) -> list[dict[str, Any]]:
     return out
 
 
-def drugsfda_rows(app: dict, ids: dict[str, str], skipped: collections.Counter) -> list[dict[str, Any]]:
+def drugsfda_rows(app: dict, ids: dict[str, str], skipped: collections.Counter, idle: bool = False) -> list[dict[str, Any]]:
+    keep = FDA_IDLE if idle else FDA_LIVE
     orig = [_date(s.get("submission_status_date")) for s in app.get("submissions") or []
             if s.get("submission_type") == "ORIG" and s.get("submission_status") == "AP"]
     first = min([d for d in orig if d], default=None)
     out = []
     for p in app.get("products") or []:
         st = _t(p.get("marketing_status"))
-        if st not in FDA_LIVE:
+        if st not in keep:
             skipped[st or "no_status"] += 1
             continue
         if not app.get("application_number") or not p.get("product_number") or not _t(app.get("sponsor_name")):
@@ -208,8 +211,8 @@ def drugsfda_rows(app: dict, ids: dict[str, str], skipped: collections.Counter) 
             "product_name": _t(p.get("brand_name")) or app["application_number"], "generic_name": None,
             "holder_name": _t(app["sponsor_name"]), "dosage_form": _t(p.get("dosage_form")),
             "route": sorted(x.strip() for x in str(p.get("route") or "").split(",") if x.strip()),
-            "rx_otc": FDA_LIVE[st], "permit_kind": re.match(r"[A-Z]*", app["application_number"]).group(0) or None,
-            "status_raw": st, "is_active": True, "is_original_packager": None, "permit_date": first,
+            "rx_otc": keep[st], "permit_kind": re.match(r"[A-Z]*", app["application_number"]).group(0) or None,
+            "status_raw": st, "is_active": not idle, "is_original_packager": None, "permit_date": first,
             "source_ref": app["application_number"], **_ingr(p.get("active_ingredients"), ids)}))
     return out
 
@@ -282,6 +285,10 @@ def build(today: str) -> tuple[dict[str, list[dict]], dict[str, Any]]:
     rows["us_ndc"] = ndc_merge(kept, ids)
     for a in apps:
         rows["us_drugsfda"] += drugsfda_rows(a, ids, skip["us_drugsfda"])
+    live = {r["holder_key"] for r in rows["us_drugsfda"]}
+    for a in apps:
+        if holder_key(a.get("sponsor_name") or "") not in live:
+            rows["us_drugsfda"] += drugsfda_rows(a, ids, collections.Counter(), idle=True)
     for r in ema:
         row = ema_row(r)
         if row:
@@ -332,6 +339,7 @@ def stats(rows: list[dict]) -> dict[str, Any]:
             "firms_by_key": len({r["holder_key"] for r in rows if r["holder_key"]}),
             "firm_spellings": len({r["holder_name"] for r in rows if r["holder_name"]}),
             "permit_numbers": len({r["permit_no"] for r in rows if r["permit_no"]}),
+            "status": dict(collections.Counter(str(r["status_raw"]) for r in rows)),
             "rx_otc": dict(collections.Counter(str(r["rx_otc"]) for r in rows)),
             "original_packager": dict(collections.Counter(str(r["is_original_packager"]) for r in rows)),
             "original_packager_rx": dict(collections.Counter(str(r["is_original_packager"]) for r in rows if r["rx_otc"] == "rx")),
@@ -384,7 +392,7 @@ def duplicate_stats(ndc: list[dict], today: str) -> dict[str, Any]:
 
 
 def firm_checks(rows: dict[str, list[dict]], apps: list[dict]) -> dict[str, Any]:
-    live = {r["holder_key"] for r in rows["us_drugsfda"]}
+    live = {r["holder_key"] for r in rows["us_drugsfda"] if r["is_active"]}
     ndc = {r["holder_key"] for r in rows["us_ndc"]}
     every = {holder_key(a["sponsor_name"]): a["sponsor_name"] for a in apps if a.get("sponsor_name") and a.get("products")}
     dead = {k: n for k, n in every.items() if k not in live}
@@ -403,7 +411,7 @@ def firm_checks(rows: dict[str, list[dict]], apps: list[dict]) -> dict[str, Any]
 def recall_stats(rows: dict[str, list[dict]], recalls: list[dict]) -> dict[str, int]:
     """회수가 싣는 제품에 번호로 정확히 이어지는 수. 이름은 보지 않는다."""
     ndcs = {r["product_key"].split("#")[0] for r in rows["us_ndc"]}
-    permits = {r["permit_no"] for s in ("us_ndc", "us_drugsfda") for r in rows[s] if r["permit_no"]}
+    permits = {r["permit_no"] for s in ("us_ndc", "us_drugsfda") for r in rows[s] if r["permit_no"] and r["is_active"]}
     uniis = {i for s in ("us_ndc", "us_drugsfda") for r in rows[s] for i in r["ingr_ids"] if i}
     firms_us = {r["holder_key"] for s in ("us_ndc", "us_drugsfda") for r in rows[s]}
     out = collections.Counter(total=len(recalls))

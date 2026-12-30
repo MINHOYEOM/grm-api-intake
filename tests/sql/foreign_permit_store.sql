@@ -68,6 +68,46 @@ begin
   assert (select status from public.foreign_firm_link where country = 'EU') = 'confirmed', 'kept';
   assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'own') = 1
      and jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'affiliates') = 1, 'confirmed shown apart';
+  -- 판매 중인 허가가 없는 회사: 중단과 잠정승인을 따로 세고 따로 준다
+  perform public.foreign_permit_upsert('[
+    {"source":"us_drugsfda","product_key":"ANDA000007-001","country":"US","permit_no":"ANDA000007","product_name":"Old","holder_name":"IDLE INC","holder_key":"idle inc","is_active":false,"status_raw":"Discontinued","source_ref":"ANDA000007","content_sha":"i1"},
+    {"source":"us_drugsfda","product_key":"ANDA000007-002","country":"US","permit_no":"ANDA000007","product_name":"Old","holder_name":"IDLE INC","holder_key":"idle inc","is_active":false,"status_raw":"None (Tentative Approval)","source_ref":"ANDA000007","content_sha":"i2"},
+    {"source":"us_drugsfda","product_key":"ANDA000008-001","country":"US","permit_no":"ANDA000008","product_name":"Soon","holder_name":"IDLE INC","holder_key":"idle inc","is_active":false,"status_raw":"None (Tentative Approval)","source_ref":"ANDA000008","content_sha":"i3"},
+    {"source":"eu_ema","product_key":"E2","country":"EU","product_name":"Refused","holder_name":"NO BV","holder_key":"no bv","is_active":false,"status_raw":"Refused","content_sha":"i4"}]', '2027-01-14');
+  perform public.foreign_permit_finish('us_drugsfda', '2027-01-14', '2027-01-12', 4);
+  perform public.foreign_permit_finish('eu_ema', '2027-01-14', '2027-01-12', 2);
+  assert (select (n_permits, n_other, n_unmarked, n_discontinued, n_tentative) = (0, 0, 0, 1, 1)
+            from public.foreign_permit_firm where holder_key = 'idle inc'), 'idle counts';
+  assert (select (n_permits, n_other, n_unmarked, n_discontinued, n_tentative) = (1, 1, 0, 0, 0)
+            from public.foreign_permit_firm where holder_key = 'acme inc'), 'live counts';
+  assert not exists (select 1 from public.foreign_permit_firm where holder_key = 'no bv'), 'EU 거절은 중단이 아니다';
+  assert (public.foreign_permit_items('US', 'idle inc')->>'total')::int = 0, 'idle not active';
+  r := public.foreign_permit_items('US', 'idle inc', 200, 0, 'discontinued');
+  assert (r->>'total')::int = 1 and r->'items'->0->>'permit_no' = 'ANDA000007', r::text;
+  r := public.foreign_permit_items('US', 'idle inc', 200, 0, 'tentative');
+  assert (r->>'total')::int = 1 and r->'items'->0->>'permit_no' = 'ANDA000008', r::text;
+  -- 제조소: 자신의 허가는 빼고, 처방약과 OTC 를 나누고, 이름이 안 맞는 제조소는 회원에게 잇지 않는다
+  r := '[{"label_id":"L1","product_code":"1-1","maker_id":"111","maker_name":"ACME","roles":["manufacture"],"basis":"label_field","product_name":"Alpha","permit_no":"BLA000001","rx_otc":"rx","label_firm":"Seller","label_firm_key":"seller","label_date":"20260101"},
+         {"label_id":"L2","product_code":"2-1","maker_id":"111","maker_name":"ACME","roles":["analysis"],"basis":"label_field","product_name":"Delta","permit_no":"NDA000002","rx_otc":"rx","label_firm":"Other","label_firm_key":"other","label_date":"20260101"},
+         {"label_id":"L3","product_code":"2-2","maker_id":"111","maker_name":"ACME","roles":["pack"],"basis":"label_field","product_name":"Delta 2","permit_no":"NDA000002","rx_otc":"rx","label_firm":"Other","label_firm_key":"other","label_date":null},
+         {"label_id":"L4","product_code":"3-1","maker_id":"111","maker_name":"ACME","roles":["manufacture"],"basis":"label_field","product_name":"Cream","permit_no":"M017","rx_otc":"otc","label_firm":"Shop","label_firm_key":"shop","label_date":"20250101"},
+         {"label_id":"L5","product_code":"3-2","maker_id":"111","maker_name":"ACME","roles":["manufacture"],"basis":"label_field","product_name":"Mine","permit_no":"M017","rx_otc":"otc","label_firm":"Acme, Inc.","label_firm_key":"acme inc","label_date":"20250101"},
+         {"label_id":"L6","product_code":"4-1","maker_id":"222","maker_name":"Unlisted","roles":["manufacture"],"basis":"label_field","product_name":"X","permit_no":"NDA000003","rx_otc":"rx","label_firm":"Other","label_firm_key":"other","label_date":"20250101"}]';
+  insert into public.foreign_maker_site values ('222', 'Unlisted', null, 'confirmed', 'label_address', 'https://example.test/l6', '2027-01-14');
+  assert public.foreign_maker_put(r, '[{"maker_id":"111","maker_name":"ACME","entp_key":"에이씨엠이","status":"auto","basis":"exact_name"},
+           {"maker_id":"222","maker_name":"Unlisted","entp_key":"다","status":"auto","basis":"exact_name"}]', '2027-01-14') = '{"rows": 6, "removed": 0}', 'maker put';
+  assert (select entp_key is null from public.foreign_maker_site where maker_id = '222'), '사람이 정한 제조소는 덮지 않는다';
+  assert public.foreign_maker_sites() = '["111", "222"]', 'sites';
+  r := public.foreign_made_items('에이씨엠이', 'rx');
+  assert (r->>'total')::int = 1 and r->'items'->0->>'permit_no' = 'NDA000002' and r->'items'->0->'roles' = '["analysis", "pack"]'
+     and jsonb_array_length(r->'items'->0->'labels') = 2 and r->>'as_of' = '2027-01-14', r::text;
+  r := public.foreign_made_items('에이씨엠이', 'otc');
+  assert (r->>'total')::int = 1 and r->'items'->0->>'name' = 'Cream' and r->'items'->0->>'permit_no' is null, r::text;
+  assert public.foreign_firms_for_entp('에이씨엠이')->'made' = '{"rx": 1, "otc": 1}', 'made apart';
+  assert public.foreign_made_items('다', 'rx')->>'total' = '0', 'unlisted hidden';
+  ok := false;
+  begin perform public.foreign_maker_put('[]', '[]', '2027-01-14'); exception when raise_exception then ok := true; end;
+  assert ok, '크게 줄면 멈춰야 한다';
 end $$;
 reset role;
 do $$
@@ -76,12 +116,15 @@ begin
   foreach f in array array['foreign_permit_base(text,text)','foreign_permit_shas(text,text,integer)','foreign_permit_upsert(jsonb,date)',
                            'foreign_permit_gone(text,text[],date)','foreign_firm_link_sources()','foreign_firm_link_put(jsonb,date)',
                            'foreign_permit_finish(text,date,date,integer)','foreign_firm_search(text,integer)',
-                           'foreign_permit_items(text,text,integer,integer)','foreign_firms_for_entp(text)'] loop
+                           'foreign_permit_items(text,text,integer,integer,text)','foreign_permit_status(text,boolean,text)',
+                           'foreign_maker_sites()','foreign_maker_put(jsonb,jsonb,date)','foreign_made_items(text,text,integer,integer)','foreign_firms_for_entp(text)'] loop
     assert not has_function_privilege('authenticated', 'public.' || f, 'execute'), f;
     assert not has_function_privilege('anon', 'public.' || f, 'execute'), f;
   end loop;
   assert not has_table_privilege('authenticated', 'public.foreign_permit_item', 'select'), 'table';
   assert not has_table_privilege('anon', 'public.foreign_firm_link', 'select'), 'table anon';
+  assert not has_table_privilege('authenticated', 'public.foreign_permit_maker', 'select')
+     and not has_table_privilege('authenticated', 'public.foreign_maker_site', 'select'), 'maker tables';
 end $$;
 \ir ../../web/migrations/rollback/246_foreign_permit_store_down.sql
 do $$ begin assert to_regclass('public.foreign_permit_item') is null, 'rollback'; end $$;

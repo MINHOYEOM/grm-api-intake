@@ -15,6 +15,11 @@ if "--no-ema" in sys.argv:                     # 239: 목록에는 있고 메일
     assert not [t for t in todos if t.signal.startswith("ema-nitrosamine:")], todos
     print("EMA 줄은 알림 메일에 없다")
     sys.exit(0)
+if "--no-kp" in sys.argv:                      # 241: 지난 고시라 목록에는 있고 메일에는 나가지 않는다
+    assert [s for s in m["signals"] if s["id"] == "kp:2026-44"], "입력에 약전 줄이 없다"
+    assert not [t for t in todos if t.signal.startswith("kp:")], todos
+    print("약전 각조 줄은 알림 메일에 없다")
+    sys.exit(0)
 got = sorted({(t.kind, t.signal.split(":")[0]) for t in todos if t.signal.startswith(("mfds-consign", "mfds-cert", "mfds-reexam"))})
 assert got == [("due30", "mfds-cert"), ("due90", "mfds-reexam"), ("new", "mfds-consign")], got
 certs = [t for t in todos if t.signal.startswith("mfds-cert")]

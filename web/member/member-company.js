@@ -666,7 +666,15 @@
 
   // ── 시그널 한 건 ──────────────────────────────────────────
   function crumb(v, label) { return el("nav", { "class": "mc-back", "aria-label": T("상위 화면", "Back") }, link("mc-bk", v, null, [ic("chevron-left"), label])); }
-  function cell(c) { return c && [el("span", { "class": c.cut ? "mc-cut" : null }, tx(c, "text")), tx(c, "sub") ? el("small", null, tx(c, "sub")) : null]; }
+  // 표의 해당 제품 칸(241) — 품목기준코드로 허가 자료의 제품을 찾아 적는다. 많으면 접는다.
+  function seqCell(k, seqs) {
+    var l = state.products.filter(function (p) { return seqs.indexOf(p.seq) >= 0; }).sort(byName), ul = function (x) { return el("ul", { "class": "mc-ps" }, x.map(function (p) { return el("li", null, name(p)); })); };
+    return l.length <= 5 ? ul(l) : [ul(l.slice(0, 4)), fold(k, T("제품 " + N(l.length - 4) + "개 더 보기", "Show " + cnt(l.length - 4, "more product")), "", function () { return ul(l.slice(4)); })];
+  }
+  function cell(c, k) {
+    if (c && c.seqs) return el("div", { "class": "mc-pr" }, seqCell(k, c.seqs));
+    return c && [el("span", { "class": c.cut ? "mc-cut" : /^\d{4}-\d\d-\d\d$/.test(c.text) ? "mc-day" : null }, tx(c, "text")), tx(c, "sub") ? tx(c, "sub").split("\n").map(function (t) { return el("small", null, t); }) : null];
+  }
   function signal(id) {
     var g = state.signals.filter(function (x) { return x.id === id; })[0];
     if (!g) { put([crumb("signals", TABS[0][1]), h1(T("시그널을 찾지 못했습니다", "Signal not found"))]); return; }
@@ -681,7 +689,9 @@
       return table(h1st(list) ? [P, L, ST] : [P, C, ST], list.map(function (h) { return [[name(h.product), kind === "own" && h.field === "name" ? el("small", null, why(g, h)) : null, many(g, h), h.note ? ko("small", "mc-cut", h.note) : null], h1st(list) ? ko("span", null, wording(g, h)) : el("span", { "class": "mc-num" }, h.seq), status(h)]; }));
     }
     function h1st(list) { return list[0].field === "active" || list[0].field === "excipient"; }
-    function tableOf(t) { var x = table(t.head.map(function (h) { return tx(h, "text"); }), t.rows.map(function (r) { return r.map(function (c, i) { return i ? cell(c) : c && [el("b", null, tx(c, "text")), tx(c, "sub") ? el("small", null, tx(c, "sub")) : null]; }); })); return tx(t, "title") ? sec(tx(t, "title"), x) : el("div", { "class": "mc-tb2" }, x); }
+    function tableOf(t) { var x = table(t.head.map(function (h) { return tx(h, "text"); }), t.rows.map(function (r, n) { return r.map(function (c, i) { return i ? cell(c, "s|" + g.id + "|" + n) : c && [el("b", null, tx(c, "text")), tx(c, "sub") ? el("small", null, tx(c, "sub")) : null]; }); })); return tx(t, "title") ? sec(tx(t, "title"), x) : el("div", { "class": "mc-tb2" }, x); }
+    // 표가 제품을 이미 적으면(241) 제품 표를 따로 두지 않는다
+    var listed = (g.tables || []).some(function (t) { return t.rows.some(function (r) { return r.some(function (c) { return c && c.seqs; }); }); });
     var no = /^식약처 공고 (제.+호)$/.exec(g.src || ""), refs = g.refs || (kind === "term" ? [] : [{ text: g.title, text_en: g.title_en, org: g.src, org_en: g.src_en, date: g.published, url: g.url }]);
     function refList(l) {
       return l.length ? el("ul", { "class": "mc-refs" }, l.map(function (r) {
@@ -698,10 +708,12 @@
         g.dated ? sec(dueName(g), dues(g)) : g.stages ? sec(dueName(g), table([tx(g.words, "track") || T("구분", "Type"), T("제출 자료", "Submission"), T("기한", "Deadline")], every(g).sort(byDate).map(function (r) { return [el("b", null, tx(r.t, "label")), tx(r.x, "label"), dueText(r.x)]; }))) : null,
         g.whole.length ? sec(T("처분 범위", "Scope of the action"), el("ul", { "class": "mc-zero" }, el("li", null, reach(g), term2(g)))) : null,
         kind === "limit" ? (g.tables || []).map(tableOf) : null,
-        g.hits.length ? sec(about(g, g.hits), rows(g.hits)) : null,
+        g.hits.length && !listed ? sec(about(g, g.hits), rows(g.hits)) : null,
         g.ended.length ? sec(T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product")), rows(g.ended)) : null,
         g.unlisted ? sec(g.off.length ? T(OFF + " " + N(g.off.length) + "개", cnt(g.off.length, "product") + " not found in the permit list") : T("제품", "Product"), offs(g, true)) : null,
         kind === "limit" ? null : (g.tables || []).filter(function (t) { return !t.after; }).map(tableOf),
+        // 고시의 부칙 — 원문 그대로 펼쳐 본다
+        g.clauses ? el("div", { "class": "mc-tb2" }, fold("a|" + g.id, tx(g.clauses, "title"), "", function () { return el("ul", { "class": "mc-ps" }, g.clauses.lines.map(function (t) { return ko("li", null, t); })); })) : null,
         (g.steps || []).length ? sec(tx(g, "steps_for") || T("할 일", "Actions"), el("ol", { "class": "mc-steps" }, g.steps.map(function (s) { return el("li", null, tx(s, "text"), tx(s, "sub") ? el("small", null, tx(s, "sub")) : null); }))) : null,
         (g.tables || []).filter(function (t) { return t.after; }).map(tableOf)),
         el("aside", null, kind === "term" && !g.dated ? sec(T("공고", "Notice"), facts([no ? [T("기관", "Agency"), T("식품의약품안전처", "Ministry of Food and Drug Safety (MFDS)")] : null, [T("번호", "Number"), no ? T(no[1], no[1].replace(/[제호]/g, "")) : tx(g, "src")], [T("공고일", "Published"), g.published],

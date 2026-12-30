@@ -149,6 +149,7 @@ section:empty{display:none}
 .mc-cand b{font-size:18px;font-weight:600;color:var(--ink)}
 .mc-cand small{font-size:14.5px}
 .mc-end{margin-top:64px;padding-top:18px;border-top:1px solid var(--line-2)}
+.mc-move{margin:40px 0 48px}.mc-move p{margin:12px 0 0;font-size:17px}.mc-mvb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
 .mc-ends{margin-top:64px;border-top:1px solid var(--line-2)}.mc-ends .mc-fold{border-bottom:1px solid var(--line)}.mc-ends summary{padding:16px 0;color:var(--ink)}
 /* 알림 메일 */
 .mc-bell .mc-ok{margin-top:20px;max-width:100%;white-space:normal}

@@ -352,6 +352,10 @@
     registration: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.getRegistration(); }); },
     register: function (id) { cache = {}; return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }); },
     unregister: function () { cache = {}; bell = null; return guard(function () { return root.GRM_MEMBER_SOURCE.removeRegistration(); }); },
+    // 이 브라우저에 둔 회사(local 방식) — 서버 저장(=1)에서만 있다. 회원이 누를 때만 옮기거나 지운다(member-company-move.js).
+    pending: function () { var S = root.GRM_MEMBER_SOURCE; return S && S.pendingLocal ? S.pendingLocal() : null; },
+    moveLocal: function () { cache = {}; return guard(function () { return root.GRM_MEMBER_SOURCE.moveLocal(); }); },
+    dropLocal: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.dropLocal(); }); },
     // 제품과 시그널을 한 번에 — 화면마다 다른 숫자가 나오지 않게 모든 개수는 이 결과에서 센다.
     load: function (company) {
       if (cache.id === company.id) return cache.p;

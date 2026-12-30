@@ -317,6 +317,11 @@ def run(targets: dict[str, dict[str, list[int]]], key: str, *, fetch=permit.fetc
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", required=True)
     ap.add_argument("--delay", type=float, default=2)

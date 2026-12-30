@@ -943,6 +943,7 @@
      "quote": "You failed to adequately evaluate your environmental isolates for inclusion in your disinfectant efficacy studies.",
      "why": "조항은 실제 사용 방식에 맞는 적합성·효과 입증을 요구하는데, 지적은 환경 분리균이 효력시험에 적절히 반영되지 않았다고 말한다.",
      "quote_ko": "귀사는 소독제 효력시험에 포함할 환경 분리균(environmental isolate)을 적절히 평가하지 못하였다.",
+     "quote_ko_next": "귀사는 소독제 효력시험에 포함할 환경 분리균을 적절히 평가하지 못하였다.",
      "fp": "e72c51e28cbb",
      "fp_ko": "24cdcc0f5a10"
     }
@@ -1697,6 +1698,7 @@
      "quote": "garments indicated to be clean were observed to be stained, worn out, and stored improperly.",
      "why": "조항은 작업복이 용도에 맞고 손상되면 교체하라고 함 ↔ 깨끗하다고 표시된 가운이 얼룩지고 닳았으며 횟수 관리 없이 재사용됨.",
      "quote_ko": "깨끗하다고 표시된 가운에 얼룩이 있고 닳았으며 부적절하게 보관된 것이 관찰되었다.",
+     "quote_ko_next": "깨끗하다고 표시된 갱의복에 얼룩이 있고 닳았으며 부적절하게 보관된 것이 관찰되었다.",
      "fp": "8ab7a155a059",
      "fp_ko": "2d04daf6d873"
     },
@@ -1895,6 +1897,7 @@
      "quote": "You lacked written procedures and a training program on proper aseptic behavior and gowning for cleanroom operators.",
      "why": "조항은 청정실 출입자에게 무균 행동·갱의 교육과 평가를 요구함 ↔ 작업자의 무균 행동·갱의에 대한 절차와 교육 프로그램이 없었음.",
      "quote_ko": "청정실 작업자의 올바른 무균 행동과 가운 착용에 대한 서면 절차와 교육 프로그램이 없었다.",
+     "quote_ko_next": "청정실 작업자의 올바른 무균 행동과 갱의에 대한 서면 절차와 교육 프로그램이 없었다.",
      "fp": "8ab7a155a059",
      "fp_ko": "2d04daf6d873"
     },
@@ -2485,6 +2488,7 @@
      "quote": "You lacked evidence of reliable container closure integrity for your multi-use ophthalmic products that purport to be sterile.",
      "why": "최종 용기를 밸리데이션된 방법으로 밀봉 ↔ 다회용 점안제의 용기마개 완전성을 입증하지 못했다.",
      "quote_ko": "귀사는 무균이라고 표방하는 다회 사용 안과용 제품에 대해 신뢰할 수 있는 용기-마개 완전성의 증거가 없었다.",
+     "quote_ko_next": "귀사는 무균을 표방하는 다회 사용 안과용 제품에 대해 신뢰할 수 있는 용기-마개 완전성의 증거가 없었다.",
      "fp": "8ab7a155a059",
      "fp_ko": "2d04daf6d873"
     }
@@ -3554,6 +3558,7 @@
      "quote": "You did not perform active viable air sampling during aseptic processing.",
      "why": "A 등급 연속 부유균 모니터링 요구 ↔ 무균공정 중 능동 부유균 채취를 하지 않았다는 지적",
      "quote_ko": "무균공정 중 부유 미생물(active viable air) 샘플링을 수행하지 않았다.",
+     "quote_ko_next": "무균공정 중 능동식 생균 공기 채취(active viable air sampling)를 수행하지 않았다.",
      "fp": "bde4d4393f4e",
      "fp_ko": "6f1744cd25db"
     },
@@ -4996,6 +5001,7 @@
      "quote": "lacked microbiological testing and the active ingredient specification in the protocol did not accurately reflect your current process.",
      "why": "프로토콜에 공정 설명·시험 항목을 포함 ↔ 밸리데이션 프로토콜에 미생물 시험이 없고 주성분 규격이 현행 공정과 다름.",
      "quote_ko": "귀사의 (b)(4) 의약품에 대한 공정 밸리데이션 프로토콜에는 미생물 시험이 없었고, 프로토콜의 주성분 규격은 귀사의 현재 공정을 정확히 반영하지 않았다.",
+     "quote_ko_next": "귀사의 (b)(4) 의약품에 대한 공정 밸리데이션 프로토콜에는 미생물 시험이 없었고, 프로토콜의 유효성분 규격은 귀사의 현재 공정을 정확히 반영하지 않았다.",
      "fp": "bcb4a5454b32",
      "fp_ko": "15b6e6cf0431"
     },
@@ -5065,6 +5071,7 @@
      "quote": "you did not have an ongoing program for monitoring process control to ensure stable manufacturing operations and consistent drug quality.",
      "why": "지속적 공정 검증으로 밸리데이션 상태를 뒷받침 ↔ 공정관리를 지속적으로 모니터링하는 프로그램이 없음.",
      "quote_ko": "더욱이 귀사에는 안정적인 제조 작업과 일관된 의약품 품질을 보장하기 위한 공정 관리 모니터링의 지속 프로그램이 없었다.",
+     "quote_ko_next": "더욱이 귀사에는 안정적인 제조 작업과 일관된 의약품 품질을 보장하기 위한 공정 관리를 지속적으로 모니터링하는 프로그램이 없었다.",
      "fp": "397f0f6d4f50",
      "fp_ko": "9da6e1df55a9"
     }
@@ -5703,6 +5710,7 @@
      "quote": "the logbook for the FTIR equipment contained multiple cross-outs for data runs without any explanation",
      "why": "조항은 고친 이유를 필요할 때 적으라고 하는데, 장비 로그북에 설명 없이 줄 그어 지운 곳이 여러 군데 있었다.",
      "quote_ko": "FTIR 장비의 로그북에는 설명 없이 여러 차례 줄을 그어 지운 데이터 분석(run) 기록이 있어 해당 기록이 불완전했다.",
+     "quote_ko_next": "FTIR 기기의 로그북에는 설명 없이 여러 차례 줄을 그어 지운 데이터 분석(run) 기록이 있어 해당 기록이 불완전했다.",
      "fp": "647cd2e42274",
      "fp_ko": "743a40ae38a6"
     }

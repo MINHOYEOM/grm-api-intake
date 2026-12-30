@@ -976,7 +976,8 @@
             : el("p", null, T("허가 자료에 첨가제 표기 없음, 첨가제 시그널 확인하지 못함", "No excipients listed on the licence, so excipient signals were not checked"))),
         p.history.length ? sec(T("변경 이력", "Change history"), [hist(p.history.slice(0, 5)), p.history.length > 5 ? fold("hist", T("이전 " + N(p.history.length - 5) + "건", N(p.history.length - 5) + " earlier"), "", hist(p.history.slice(5))) : null]) : null),
         el("aside", null, sec(T("허가사항", "Licence details"), facts([[T("업체", "Company"), p.entp], [T("저장방법", "Storage"), p.storage], [T("유효기간", "Shelf life"), p.valid_term], [T("포장단위", "Pack size"), p.pack], [T("위탁제조업체", "Contract manufacturer"), p.contract],
-          [T("성상", "Appearance"), p.chart], [T("허가일", "Licensed"), p.permit_date], [T("품목기준코드", "MFDS item code"), p.seq]])),
+          [T("성상", "Appearance"), p.chart], [T("허가일", "Licensed"), p.permit_date],
+          [T("품목허가 유효기간", "Licence valid until"), p.licence_until], [T("갱신 신청 기한", "Renewal application deadline"), p.renew_due], [T("품목기준코드", "MFDS item code"), p.seq]])),
           docs.length ? sec(T("식약처 원문", "MFDS documents (Korean)"), el("ul", { "class": "mc-ig" }, docs.map(function (d) {
             return el("li", null, d[0], el("a", { "class": "mc-lnk", href: d[1], target: "_blank", rel: "noopener noreferrer", "aria-label": d[0] + ", " + d[2] }, d[2]));
           }))) : null))]);

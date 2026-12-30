@@ -130,7 +130,7 @@
     company("a2", "가상메디(주)", "Gasang Medi", [{ no: "90041", name: "가상메디(주)" }], SHAPES.slice(2), 312),
     company("s4", "예시한방(주)", "", [{ no: "-", name: "예시한방(주)" }], [])
   ];
-  DB[5].info.permits = false; DB[5].info.recalls = 1; DB[5].info.actions = 2;   // 허가 자료에 없고 회수·처분만 받은 업체
+  DB[5].info.permits = false; DB[5].info.recalls = 1; DB[5].info.actions = 2; DB[5].info.certs = 3; DB[5].info.cert_kinds = ["원료의약품"];   // 허가 자료에 없고 회수·처분만 받은 업체
   function find(id) { return DB.filter(function (c) { return c.info.id === id; })[0]; }
 
   var GRADES = ["934", "934P", "940", "941", "1342"].map(function (g) { return { v: g, ko: g, en: g, hit: true, swap: { "934P": "974P, 5984", "940": "980" }[g] }; })
@@ -243,6 +243,14 @@
     listProducts: function (c) {
       var d = find(c.id), list = mode === "late" ? d.rows.slice(0, 200) : d.rows;
       return reply({ total: d.total, as_of: new Date(Date.now() - 3 * 3600e3).toISOString(), rows: list }, down && tries++ < 1);
+    },
+    // 247 member_firm_sites 의 모양 — 허가 제품이 0개인 회사의 제조소와 적합판정서
+    getSites: function (c) {
+      var day = function (n) { return new Date(Date.now() + 9 * 3600e3 + n * 864e5).toISOString().slice(0, 10); };
+      var cert = function (scope, n) { return { product_kind: "원료의약품", scope: scope, valid_until: day(n) }; };
+      var on = c.permits === false;
+      return reply({ entp_key: c.id, certs: { name: "식약처 GMP 적합판정서", name_en: "MFDS GMP certificates", url: "https://www.data.go.kr/data/15097207/openapi.do", as_of: day(-7), ok_at: new Date(Date.now() - 7 * 864e5).toISOString(), late: false, listed: on ? 4 : 0, valid: on ? 3 : 0, last_ended: on ? day(-120) : null },
+        sites: on ? [{ name: c.name, addr: "예시도 예시시 예시로 1", certs: [cert("비무균-일반제제-합성", 80), cert("무균-일반제제-합성", 410)] }, { name: c.name, addr: "예시도 예시시 예시로 22", certs: [cert(null, 900)] }] : [], maker: null });
     },
     getProduct: function (seq) {
       var r = DB.reduce(function (f, c) { return f || c.rows.filter(function (r) { return r.item_seq === seq; })[0]; }, null);

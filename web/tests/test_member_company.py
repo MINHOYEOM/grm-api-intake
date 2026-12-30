@@ -665,6 +665,26 @@ const go = async v => { LATE = v; D.clear(); const s = await D.load({id: 'x'}); 
         for t in ("맡긴 제품 ", "제조소 여럿", "Several manufacturing sites", "원문 자료"):
             self.assertIn(t, UI)
 
+    def test_245_renewal_deadline_and_licence_validity(self):
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, P = GRM_MEMBER_PURE, now = new Date().toISOString();
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 1, rows: [{item_seq: '300000001', item_name: '가상정', cancel_name: '정상'}]}), getNotes: async () => ({}), docPages: async () => null,
+  listSignals: async () => ({sources: [{name: 'v', ok_at: now, kinds: ['term']}], items: [
+    {url: 'https://www.data.go.kr/data/15111775/openapi.do', title: '품목허가 갱신 신청 기한', src: '식약처', id: 'mfds-renew:2027-03-31', kind_code: 'renewal', published: null, match: {seqs: ['300000001']},
+     stages: [{key: 'renewal', due: '2027-03-31', label: '갱신 신청 기한'}]}]})};
+const row = {item_seq: '300000001', item_name: '가상정', cancel_name: '정상'};
+const a = P.detail({...row, validity: {valid_until: '2027-09-30', renew_due: '2027-03-31', renew_due_raw: '20270331'}});
+const b = P.detail({...row, validity: {valid_until: null, valid_until_raw: '허가일로부터 5년', renew_due: null, renew_due_raw: null}});
+const c = P.detail(row);
+(async () => { const s = await D.load({id: 'x'}), g = s.signals[0];
+  console.log(JSON.stringify([g.id, !!g.dated, g.hits.map(h => h.seq), g.plan.next_due || null, [a.licence_until, a.renew_due], [b.licence_until, b.renew_due], [c.licence_until, c.renew_due]])); })().catch(e => { console.error(e); process.exit(1); });""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        # 자료에 적힌 날짜 그대로, 날짜로 읽히지 않으면 원문 글자. 자료가 없으면 칸이 비어 화면에 나오지 않는다
+        self.assertEqual(json.loads(r.stdout or "null"),
+                         ["mfds-renew:2027-03-31", True, ["300000001"], "2027-03-31", ["2027-09-30", "2027-03-31"], ["허가일로부터 5년", ""], ["", ""]], r.stderr[-800:])
+        for t in ("품목허가 유효기간", "Licence valid until", "갱신 신청 기한", "Renewal application deadline"):
+            self.assertIn(t, UI)
+
     def test_239_ema_table_is_reference_only(self):
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
 const D = GRM_MEMBER_DATA, now = new Date().toISOString(), p = (s, c) => ({item_seq: s, item_name: '가상정' + s, cancel_name: c || '정상'});

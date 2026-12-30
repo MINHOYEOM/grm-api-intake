@@ -4,12 +4,20 @@
 
    GRM_MEMBER_SOURCE 가 갖출 것 — 모두 Promise 를 돌려주고, 실패는 reject 한다.
      onSession(cb)                cb(null | {id, email}) — 로그인 상태가 바뀔 때마다
-     searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions}]
-                                  permits 가 false 면 허가 자료에 없고 회수·처분만 받은 업체. 그때 recalls·actions 는 그 건수
+     searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions, certs, cert_kinds[], consigned}]
+                                  permits 가 false 면 허가 자료에 없는 업체. 회수·처분을 받았거나(recalls·actions 는 그 건수), 유효한 GMP 적합판정서가 있거나(certs 는 그 수),
+                                  사람이 확인한 제조소 명단에 있다(consigned 는 위탁제조업체로 적힌 정상 제품 수, 명단에 없으면 null) (247)
+                                  former 는 사람이 확인한 옛 이름. 옛 이름으로 찾아도 지금 이름의 줄 하나가 나온다
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
+     getSites(company)            {certs, sites[], maker} (247 member_firm_sites). 허가 제품이 0개인 회사 화면이 먼저 보일 제조소와 적합판정서
+       certs {name, name_en, url, as_of(목록을 받은 날), ok_at, late, listed(이 업체 이름의 판정서 수, 끝난 것 포함), valid, last_ended(끝난 것 가운데 가장 늦은 날)}
+         listed 가 0 이면 이 자료에 없는 것이다. 판정서가 없다고 적지 않는다. late 면 목록이 밀렸다.
+       sites [{name, addr, certs[{product_kind(원료의약품·완제의약품), scope(판정서의 제형군 그대로, 비면 null), valid_until}]}]   유효한 것만
+       maker null | {entp_name, entp_eng_name, former_names[], basis, evidence_url, checked_on, total, firms, items[{item_seq, item_name, entp_name, several}]}
+         위탁제조업체로 적힌 정상 제품. several 이면 제조소가 여럿이라 어느 곳에서 만들었는지 모른다. items 는 200줄까지, 전체 수는 total
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
      listQuasi(company)           있으면: {total, rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (248). 없거나 실패하면 묶음 없이 지금 화면
      listDmf(company)             있으면: {total, rows:[{dmf_no, ingr_name, maker_name, maker_country, reg_date, reg_date_raw}]} 신청인이 이 회사인 원료 등록(248)
@@ -37,6 +45,7 @@
      위탁 제조소가 받은 처분(238, consign true): match.seqs 는 그 제조소에 맡긴 제품, several 은 그 가운데 제조소가 여럿인 제품. 어느 제조소에서 만들었는지는 자료에 없다.
        허가 자료는 지금 것뿐이라 처분 때의 위탁 관계와 다를 수 있다. 화면에 생산이 멈춘다고 적지 않는다.
      기한 묶음의 만료 예정(238): kind_code cert(자기 GMP 적합판정서 — 제품에 잇지 않고 site 에 업체·제조소)와 reexam(재심사 종료). 공고가 아니라 published 가 없다.
+     품목허가 갱신(245, id mfds-renew:<날짜>): kind_code renewal, 의약품 품목 유효기간 정보의 갱신 신청 기한. published 가 없다.
      유럽 EMA 니트로사민 허용량 표(239, kind_code limit): 한 줄 = EMA 가 표에 올린 날. match.limit_seqs(성분이 같은 정상 제품), via {품목기준코드: [허가 자료의 주성분 영문명]}, tables 에 EMA 값 그대로.
        성분이 같다는 것까지만 말한다. 국내 의무나 이 제품의 불순물로 읽히는 말을 붙이지 않는다. refs 첫 줄이 EMA 출처 표기다(재사용 조건).
      유럽 EMA 안전성 신호 권고(242, kind_code limit, id ema-signal:…): 한 줄 = 권고 한 건. 모양은 239 와 같다. 국내 허가사항에 들어 있는지는 자료에 없어 적지 않는다.
@@ -54,6 +63,7 @@
      목록: item_seq item_name item_eng_name entp_name entp_no cancel_name cancel_date item_permit_date change_date
            etc_otc make_material_flag permit_kind main_ingr_raw main_ingr_eng ingr_raw
      상세: 위 칸 + material_raw chart storage_method valid_term pack_unit cnsgn_manuf change_history_raw
+           validity {valid_until valid_until_raw renew_due renew_due_raw seen_on}(245, 끝까지 받은 마지막 판에 없으면 null)
      doc_links.ii(첨부문서)는 열리는 것을 확인한 제품에만 넣는다. 식약처 칸에 주소가 있어도 404 인 제품이 있다.
    회원이 남긴 것은 계정마다 따로 저장한다. 주소창·통계·오류 기록에 이름을 남기지 않는다.
    local 이 true 인 GRM_MEMBER_SOURCE(member-company-local.js)는 회사 등록·확인함을 브라우저에만 두고 getAlerts·saveAlerts 를 갖추지 않는다. */
@@ -195,6 +205,10 @@
     p.materials = parseMaterial(r.material_raw);
     p.chart = clean(r.chart); p.storage = clean(r.storage_method); p.valid_term = clean(r.valid_term);
     p.pack = clean(r.pack_unit); p.contract = clean(r.cnsgn_manuf);
+    // 245 품목허가 유효기간·갱신 신청 기한 — 자료에 적힌 값 그대로. 날짜로 읽히지 않으면 원문 글자
+    var vd = r.validity || {};
+    p.licence_until = ymd(vd.valid_until) || clean(vd.valid_until_raw);
+    p.renew_due = ymd(vd.renew_due) || clean(vd.renew_due_raw);
     p.history = parseHistory(r.change_history_raw);
     // 원문은 식약처 PDF 로만 잇는다. 다른 주소가 섞여 오면 버린다.
     p.docs = {};
@@ -361,7 +375,7 @@
     v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null, slug: "" };
     if (v.visit) v.summary = v.summary_en = "";
     v.own = !!v.visit || v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
-    v.cert = sig.kind_code === "cert"; v.dated = v.cert || sig.kind_code === "reexam";   // 238 공고가 아니라 자료에 적힌 날짜
+    v.cert = sig.kind_code === "cert"; v.dated = v.cert || /^(reexam|renewal)$/.test(sig.kind_code || "");   // 238·245 공고가 아니라 자료에 적힌 날짜
     v.sites = sig.kind_code === "gmp_notice" && Array.isArray(sig.sites) && sig.sites.length ? sig.sites : null;   // 244 제조소에 잇는 고시
     v.form = formName((sig.match || {}).form);
     v.plan = deadlines(sig, kstToday());
@@ -488,6 +502,7 @@
       p.catch(function () { if (cache.p === p) cache = {}; });
       return p;
     },
+    sites: function (company) { return guard(function () { return root.GRM_MEMBER_SOURCE.getSites(company); }); },
     product: function (seq) { return guard(function () { return root.GRM_MEMBER_SOURCE.getProduct(seq); }).then(function (r) { return r ? detail(r) : null; }); },
     alerts: function () {
       if (!bell) { var p = bell = guard(function () { return root.GRM_MEMBER_SOURCE.getAlerts(); }).then(function (r) {

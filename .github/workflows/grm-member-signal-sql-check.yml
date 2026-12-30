@@ -52,6 +52,12 @@ on:
       - 'web/migrations/244_member_signal_gmp_notice.sql'
       - 'web/migrations/rollback/244_member_signal_gmp_notice_down.sql'
       - 'tests/sql/member_signal_gmp_notice.sql'
+      - 'web/migrations/245_mfds_permit_validity.sql'
+      - 'web/migrations/rollback/245_mfds_permit_validity_down.sql'
+      - 'tests/sql/mfds_permit_validity.sql'
+      - 'web/migrations/247_member_firm_makers.sql'
+      - 'web/migrations/rollback/247_member_firm_makers_down.sql'
+      - 'tests/sql/member_firm_makers.sql'
       - 'web/migrations/248_mfds_quasi_dmf.sql'
       - 'web/migrations/rollback/248_mfds_quasi_dmf_down.sql'
       - 'tests/sql/mfds_quasi_dmf.sql'
@@ -129,15 +135,26 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_gmp_test -f tests/sql/member_signal_gmp_notice.sql
           sudo -u postgres psql -X -At -d member_gmp_test -c 'select j from t.mail' > /tmp/mail_gmp.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_gmp.json --no-gmp-notice
+          # 245 를 아직 올리지 않은 자리(244 까지): 245·247 줄만 '적용 대기', 나머지는 모두 '맞음' — 운영에 245 가 늦게 올라가도 확인문이 틀리지 않는다
+          sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_gmp_test -f web/migrations/checks/member_signal_order.sql > /tmp/order_pre245.txt; cat /tmp/order_pre245.txt
+          test "$(grep -c ' 맞음$' /tmp/order_pre245.txt)" = 11 && test "$(grep -cE '^(245|247) .* 적용 대기$' /tmp/order_pre245.txt)" = 2 && test "$(wc -l < /tmp/order_pre245.txt)" = 13
+          # 245 품목허가 유효기간·갱신 신청 기한 — 244 까지 시험한 자리에 얹는다
+          sudo -u postgres createdb member_validity_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_validity_test -f tests/sql/mfds_permit_validity.sql
+          # 247 허가 제품이 없는 제조사 — 245·230 위에 얹는다. 재적용 순서 확인도 이 DB 에서 한다
+          sudo -u postgres createdb member_makers_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_makers_test -f tests/sql/member_firm_makers.sql
+          sudo -u postgres psql -X -At -d member_makers_test -c 'select j from t.mail' > /tmp/mail_makers.json
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_makers.json --no-gmp-notice
           # 재적용 순서 확인문: 모두 올린 자리는 모두 '맞음', 239 만 다시 올리면 '겹침', 236 만 다시 올리면 '빠짐'
-          order() { sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_gmp_test -f web/migrations/checks/member_signal_order.sql; }
-          again() { sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d member_gmp_test -f "$1"; }
+          order() { sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_makers_test -f web/migrations/checks/member_signal_order.sql; }
+          again() { sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d member_makers_test -f "$1"; }
           order > /tmp/order.txt; cat /tmp/order.txt
-          test "$(grep -c ' 맞음$' /tmp/order.txt)" = 11 && test "$(wc -l < /tmp/order.txt)" = 11
+          test "$(grep -c ' 맞음$' /tmp/order.txt)" = 13 && test "$(wc -l < /tmp/order.txt)" = 13
           again web/migrations/239_member_signal_ema_nitrosamine.sql
           order > /tmp/order.txt; grep -qx '239 member_signal_list_for 겹침' /tmp/order.txt
           again web/migrations/236_member_signal_other_firm_cases.sql
-          order > /tmp/order.txt; cat /tmp/order.txt; test "$(grep -c ' 빠짐$' /tmp/order.txt)" = 9
+          order > /tmp/order.txt; cat /tmp/order.txt; test "$(grep -c ' 빠짐$' /tmp/order.txt)" = 10
           # 230 공개된 원문 표 + 회사 찾기 — 빈 DB 하나 더. 첫 호출은 DB 를 다시 켜고 디스크 캐시를 비운 뒤 잰다
           sudo -u postgres createdb member_pub_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -f tests/sql/member_signal_pub_cache.sql

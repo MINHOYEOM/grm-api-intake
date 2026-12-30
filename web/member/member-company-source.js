@@ -27,8 +27,9 @@
     return (list || []).map(function (n) { return { no: n.entp_no || "-", name: n.entp_name }; }).filter(function (n) { return seen[n.no] ? false : (seen[n.no] = true); });
   }
   function firm(x) {
-    return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: [], total: x.total, active: x.active,
+    return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: x.former_names || [], total: x.total, active: x.active,
       permits: x.permits !== false, recalls: x.recalls || 0, actions: x.actions || 0,
+      certs: x.certs || 0, cert_kinds: x.cert_kinds || [], consigned: typeof x.consigned === "number" ? x.consigned : null,
       entps: numbers(x.numbers),
       reps: (x.sample_items || []).map(function (n) { return { name: n }; }) };
   }
@@ -85,6 +86,7 @@
         return Promise.resolve(next(1)).then(function () { return { total: first.total, as_of: (first.synced || {}).at || "", rows: rows }; });
       });
     },
+    getSites: function (c) { return call("member_firm_sites", { p_entp_key: c.id }); },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
     // 248 의약외품·DMF — 고르는 회사의 업체 키로. 248 을 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
     listQuasi: function (c) { return call("mfds_quasi_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: 500, p_offset: 0 }).then(function (r) { return { total: (r || {}).total || 0, rows: (r || {}).items || [] }; }); },

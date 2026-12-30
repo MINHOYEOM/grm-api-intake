@@ -942,9 +942,9 @@
      "finding_id": "finding-ef371973ea3a89eb6099c0cf",
      "quote": "You failed to adequately evaluate your environmental isolates for inclusion in your disinfectant efficacy studies.",
      "why": "조항은 실제 사용 방식에 맞는 적합성·효과 입증을 요구하는데, 지적은 환경 분리균이 효력시험에 적절히 반영되지 않았다고 말한다.",
-     "quote_ko": "귀사는 소독제 효력시험에 포함할 환경 분리균(environmental isolate)을 적절히 평가하지 못하였다.",
+     "quote_ko": "귀사는 소독제 효력시험에 포함할 환경 분리균을 적절히 평가하지 못하였다.",
      "fp": "e72c51e28cbb",
-     "fp_ko": "24cdcc0f5a10"
+     "fp_ko": "fdcc4b617448"
     }
    ]
   },
@@ -1410,7 +1410,7 @@
      "why": "조항은 조치 한도 이탈마다 원인과 제품 영향을 조사하라고 함 ↔ 정제수의 여러 미생물 이탈을 조사하지 않음.",
      "quote_ko": "귀사는 수성 의약품 제조에 사용하는 정제수 시스템의 여러 미생물 기준 이탈에 대한 조사를 개시하지 않았다.",
      "fp": "12698572d762",
-     "fp_ko": "edb16a23fe9c"
+     "fp_ko": "326750553972"
     },
     {
      "finding_id": "finding-53ac4abd0fd71e5b0dccd5cf",
@@ -1696,9 +1696,9 @@
      "finding_id": "finding-b2356797570e573a529dc155",
      "quote": "garments indicated to be clean were observed to be stained, worn out, and stored improperly.",
      "why": "조항은 작업복이 용도에 맞고 손상되면 교체하라고 함 ↔ 깨끗하다고 표시된 가운이 얼룩지고 닳았으며 횟수 관리 없이 재사용됨.",
-     "quote_ko": "깨끗하다고 표시된 가운에 얼룩이 있고 닳았으며 부적절하게 보관된 것이 관찰되었다.",
+     "quote_ko": "깨끗하다고 표시된 갱의복에 얼룩이 있고 닳았으며 부적절하게 보관된 것이 관찰되었다.",
      "fp": "8ab7a155a059",
-     "fp_ko": "2d04daf6d873"
+     "fp_ko": "154bd5ecabd6"
     },
     {
      "finding_id": "finding-ae1f15a3122582cf7b4750a8",
@@ -1894,9 +1894,9 @@
      "finding_id": "finding-b2356797570e573a529dc155",
      "quote": "You lacked written procedures and a training program on proper aseptic behavior and gowning for cleanroom operators.",
      "why": "조항은 청정실 출입자에게 무균 행동·갱의 교육과 평가를 요구함 ↔ 작업자의 무균 행동·갱의에 대한 절차와 교육 프로그램이 없었음.",
-     "quote_ko": "청정실 작업자의 올바른 무균 행동과 가운 착용에 대한 서면 절차와 교육 프로그램이 없었다.",
+     "quote_ko": "청정실 작업자의 올바른 무균 행동과 갱의에 대한 서면 절차와 교육 프로그램이 없었다.",
      "fp": "8ab7a155a059",
-     "fp_ko": "2d04daf6d873"
+     "fp_ko": "154bd5ecabd6"
     },
     {
      "finding_id": "finding-13ff7e3fcc3b3779297c396e",
@@ -2359,7 +2359,7 @@
      "why": "개입은 배치기록에 남김 ↔ 작업자가 무균 개입 대부분을 배치기록에 적지 않았다.",
      "quote_ko": "조사관들은 작업자가 대부분의 무균 개입을 문서화하지 않은 다수의 배치기록을 관찰하였다.",
      "fp": "e72c51e28cbb",
-     "fp_ko": "24cdcc0f5a10"
+     "fp_ko": "fdcc4b617448"
     },
     {
      "finding_id": "finding-7b589f6eb53890a5986ade86",
@@ -2425,7 +2425,7 @@
      "why": "용기·마개 세척 공정 밸리데이션(엔도톡신 관리) ↔ 바이알 캡 발열성물질 제거 공정을 적절히 밸리데이션하지 않고 계속 사용했다.",
      "quote_ko": "귀사는 펠릿 바이알 캡에 대한 (b)(4) 공정을 적절히 밸리데이션하지 않았고 의약품 제조에 이 공정을 계속 사용했다.",
      "fp": "91b6370fb0fb",
-     "fp_ko": "1db74c65f761"
+     "fp_ko": "a790d7877042"
     },
     {
      "finding_id": "finding-20be970e6ea065c7f78c39d0",
@@ -2484,9 +2484,9 @@
      "finding_id": "finding-b2356797570e573a529dc155",
      "quote": "You lacked evidence of reliable container closure integrity for your multi-use ophthalmic products that purport to be sterile.",
      "why": "최종 용기를 밸리데이션된 방법으로 밀봉 ↔ 다회용 점안제의 용기마개 완전성을 입증하지 못했다.",
-     "quote_ko": "귀사는 무균이라고 표방하는 다회 사용 안과용 제품에 대해 신뢰할 수 있는 용기-마개 완전성의 증거가 없었다.",
+     "quote_ko": "귀사는 무균을 표방하는 다회 사용 안과용 제품에 대해 신뢰할 수 있는 용기-마개 완전성의 증거가 없었다.",
      "fp": "8ab7a155a059",
-     "fp_ko": "2d04daf6d873"
+     "fp_ko": "154bd5ecabd6"
     }
    ]
   },
@@ -3553,9 +3553,9 @@
      "finding_id": "finding-9f62c41805df86621c361e2b",
      "quote": "You did not perform active viable air sampling during aseptic processing.",
      "why": "A 등급 연속 부유균 모니터링 요구 ↔ 무균공정 중 능동 부유균 채취를 하지 않았다는 지적",
-     "quote_ko": "무균공정 중 부유 미생물(active viable air) 샘플링을 수행하지 않았다.",
+     "quote_ko": "무균공정 중 능동식 생균 공기 채취(active viable air sampling)를 수행하지 않았다.",
      "fp": "bde4d4393f4e",
-     "fp_ko": "6f1744cd25db"
+     "fp_ko": "77152cc5772b"
     },
     {
      "finding_id": "finding-82d4f5e4bf7c4cd0a823e367",
@@ -3690,7 +3690,7 @@
      "why": "조항은 A등급에서 균이 하나라도 나오면 조사하라고 하는데, ISO 5 조치기준을 부적절하게 두어 1 CFU를 넘은 시료를 조사하지 않았다.",
      "quote_ko": "부적절한 조치 수준 때문에 귀사는 BFS 라인에서 1 CFU를 초과한 ISO 생균 EM 시료 6건 중 3건을 조사하지 않았다.",
      "fp": "5dbfa883166f",
-     "fp_ko": "acef645c0459"
+     "fp_ko": "0570e2cad997"
     },
     {
      "finding_id": "finding-b9a60f9a3690a1bb204eb016",
@@ -3878,7 +3878,7 @@
      "why": "조항은 초기 밸리데이션에서 최소 3회 연속 적합한 APS를 하라고 하는데, 제조 라인을 3회의 성공적 배지충전으로 적격성평가하지 않았다.",
      "quote_ko": "o 인공눈물과 인공눈연고(Artificial Eye Ointment) 제품 생산에 사용된 제조 라인은 세 차례의 성공적 배지충전으로 적격성 평가를 받지 않았다.",
      "fp": "8ab7a155a059",
-     "fp_ko": "2d04daf6d873"
+     "fp_ko": "154bd5ecabd6"
     }
    ]
   },
@@ -3977,7 +3977,7 @@
      "why": "조항은 온전한 단위를 모두 배양하라고 하는데, 정당한 근거 없이 온전한 단위를 배지충전에서 빼고 전부 배양하지 않았다.",
      "quote_ko": "o 귀사는 적절한 근거 없이 배지충전에서 완전한 단위(integral units, 즉 용기-마개 시스템이 온전한 단위)를 제외했으며, 모든 완전한 단위를 (b)(4) 의 전체 기간 동안 배양하지 않았다.",
      "fp": "8ab7a155a059",
-     "fp_ko": "2d04daf6d873"
+     "fp_ko": "154bd5ecabd6"
     },
     {
      "finding_id": "finding-716d65a48f3e6bd7b5c5db17",
@@ -4023,7 +4023,7 @@
      "why": "조항은 APS 단위 검사자가 적절히 교육·적격성평가되어야 한다고 하는데, 배지충전 단위의 육안 검사자가 교육과 적격성평가를 받지 않았다.",
      "quote_ko": "o 배지충전 단위의 육안 검사를 담당하는 인원은 적절한 교육과 적격성 평가를 받지 않았다.",
      "fp": "8ab7a155a059",
-     "fp_ko": "2d04daf6d873"
+     "fp_ko": "154bd5ecabd6"
     },
     {
      "finding_id": "finding-9fff924f83738f5646b08c1e",
@@ -4995,9 +4995,9 @@
      "finding_id": "finding-9c3a34f2cb28eedc1020149d",
      "quote": "lacked microbiological testing and the active ingredient specification in the protocol did not accurately reflect your current process.",
      "why": "프로토콜에 공정 설명·시험 항목을 포함 ↔ 밸리데이션 프로토콜에 미생물 시험이 없고 주성분 규격이 현행 공정과 다름.",
-     "quote_ko": "귀사의 (b)(4) 의약품에 대한 공정 밸리데이션 프로토콜에는 미생물 시험이 없었고, 프로토콜의 주성분 규격은 귀사의 현재 공정을 정확히 반영하지 않았다.",
+     "quote_ko": "귀사의 (b)(4) 의약품에 대한 공정 밸리데이션 프로토콜에는 미생물 시험이 없었고, 프로토콜의 유효성분 규격은 귀사의 현재 공정을 정확히 반영하지 않았다.",
      "fp": "bcb4a5454b32",
-     "fp_ko": "15b6e6cf0431"
+     "fp_ko": "13d085642557"
     },
     {
      "finding_id": "finding-3e624d56a3984894c77da7be",
@@ -5039,7 +5039,7 @@
      "why": "출하 전에 밸리데이션 완료 ↔ 공정 밸리데이션이 끝나기 전에 완제 배치를 출하함.",
      "quote_ko": "귀사의 QU는 SOP KHIL/RB/QA/081 \"Process Validation\"이 요구하는 공정 밸리데이션이 완료되기 전에 Equate Hydration Polyethylene Glycol 400 and Propylene Glycol Eye Drops (b)(4)의 의약품 배치를 출하 승인했다.",
      "fp": "bdda7678973c",
-     "fp_ko": "4ee3f9e37a05"
+     "fp_ko": "ce0fa271477b"
     },
     {
      "finding_id": "finding-f93bcf9b46d90bdb17f81ddf",
@@ -5058,15 +5058,15 @@
      "why": "생애주기 동안 지속적 공정 검증으로 밸리데이션 상태를 뒷받침 ↔ 공정관리를 지속적으로 모니터링하는 프로그램이 없음.",
      "quote_ko": "귀사는 여러 국소용 OTC 의약품에 대해 적절한 공정 성능 적격성평가(PPQ) 연구를 완료하지 않았으며, 안정적인 제조 작업과 일관된 의약품 품질을 보장하기 위해 공정 관리를 모니터링하는 엄격한 지속적 프로그램이 없다.",
      "fp": "48001f4f3127",
-     "fp_ko": "b77bd924f0b8"
+     "fp_ko": "61295f8b6794"
     },
     {
      "finding_id": "finding-cb1f5a0a3821614e21f3a589",
      "quote": "you did not have an ongoing program for monitoring process control to ensure stable manufacturing operations and consistent drug quality.",
      "why": "지속적 공정 검증으로 밸리데이션 상태를 뒷받침 ↔ 공정관리를 지속적으로 모니터링하는 프로그램이 없음.",
-     "quote_ko": "더욱이 귀사에는 안정적인 제조 작업과 일관된 의약품 품질을 보장하기 위한 공정 관리 모니터링의 지속 프로그램이 없었다.",
+     "quote_ko": "더욱이 귀사에는 안정적인 제조 작업과 일관된 의약품 품질을 보장하기 위한 공정 관리를 지속적으로 모니터링하는 프로그램이 없었다.",
      "fp": "397f0f6d4f50",
-     "fp_ko": "9da6e1df55a9"
+     "fp_ko": "88821bbba0cb"
     }
    ]
   },
@@ -5088,7 +5088,7 @@
      "why": "용량·배치 크기·용기 유형의 브래케팅은 타당성이 있어야 함 ↔ 충전기 적격성평가에 제한적 대표 방식을 쓰면서 과학적 근거가 없음.",
      "quote_ko": "적격성평가 문서는 이처럼 제한적인 (b)(4) 접근법에 대한 적절한 과학적 타당성을 제시하지 않는다.",
      "fp": "db3cf1d4648b",
-     "fp_ko": "ee132117f9fb"
+     "fp_ko": "7641a0447155"
     }
    ]
   },
@@ -5702,9 +5702,9 @@
      "finding_id": "finding-e9144af55532f94a797faa23",
      "quote": "the logbook for the FTIR equipment contained multiple cross-outs for data runs without any explanation",
      "why": "조항은 고친 이유를 필요할 때 적으라고 하는데, 장비 로그북에 설명 없이 줄 그어 지운 곳이 여러 군데 있었다.",
-     "quote_ko": "FTIR 장비의 로그북에는 설명 없이 여러 차례 줄을 그어 지운 데이터 분석(run) 기록이 있어 해당 기록이 불완전했다.",
+     "quote_ko": "FTIR 기기의 로그북에는 설명 없이 여러 차례 줄을 그어 지운 데이터 분석(run) 기록이 있어 해당 기록이 불완전했다.",
      "fp": "647cd2e42274",
-     "fp_ko": "743a40ae38a6"
+     "fp_ko": "d5570d512acf"
     }
    ]
   },
@@ -6675,7 +6675,7 @@
      "why": "회수는 언제든 신속히 개시할 수 있어야 함 ↔ 회수 권고를 받고 약 3주 뒤에야 회수를 개시",
      "quote_ko": "귀사는 최초 논의 후 약 3주가 지난 2023년 11월 15일에야 회수를 개시했다",
      "fp": "bdda7678973c",
-     "fp_ko": "4ee3f9e37a05"
+     "fp_ko": "ce0fa271477b"
     },
     {
      "finding_id": "finding-738502fbd899502336dc5a32",

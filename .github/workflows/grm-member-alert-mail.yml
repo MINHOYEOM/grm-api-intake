@@ -62,6 +62,8 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+          # 메일 하단 한 번에 끄기 열쇠(member-alert-off 와 같은 값). 없으면 종전대로 마이페이지의 끄기 자리로만 안내한다
+          MEMBER_ALERT_OFF_SECRET: ${{ secrets.MEMBER_ALERT_OFF_SECRET }}
           GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}
           GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME || 'Global Regulatory Monitor' }}
           GRM_SITE_BASE_URL: ${{ vars.GRM_SITE_BASE_URL || 'https://grm-solutions.com' }}

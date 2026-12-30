@@ -1778,7 +1778,7 @@ class WebFindingsRenderTest(unittest.TestCase):
             i = src.index("var " + const + " = ")
             parts.append(src[i:src.index(";", i) + 1])
         # [12-03] snippetFor 는 강조와 같은 일치 규칙(_hlFind: 함께 찾은 표기·약어 낱말 경계)을 쓴다.
-        parts.append("var HL_EXTRA = [];")
+        parts.append("var HL_EXTRA = [], HL_RX = [];")   # HL_RX: 나눠 찾은 낱말(232) — 여기서는 없는 검색
         parts.append(js_function_body(src, "function _hlFind("))
         parts.append(js_function_body(src, "function snippetFor("))
 
@@ -18965,7 +18965,7 @@ class WebFindingsTextOnlyTest(unittest.TestCase):
         # 본문 전용 모드는 종전 검색으로 가지만, 어느 RPC 호출이든 같은 상태값을 보내야 한다.
         fn = js_function_body(self.js, "function fetchSearch(page)")
         self.assertIn("state.text_only", fn)
-        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts)"):
+        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts, split)"):
             self.assertIn("p_text_only: !!state.text_only,", js_function_body(self.js, name), name)
 
     def test_release_link_drops_only_the_text_param(self):

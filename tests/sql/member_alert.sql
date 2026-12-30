@@ -81,6 +81,11 @@ reset role;
 select set_config('request.jwt.claim.sub', '', false);
 set role service_role;
 select public.t_is((select string_agg(user_id::text, ',') from public.member_alert_inputs()), :'a', 'only members who turned it on');
+-- 12-30: 등록만 하고 고르지 않은 회원(B)은 켠 기록이 아예 없고, 회사는 등록돼 있어도 받지 않는다
+reset role;
+select public.t_is((select count(*) from public.member_alert_pref where user_id = :'b') || '/' ||
+                   (select count(*) from public.member_item where user_id = :'b' and kind = 'company'), '0/1', 'registered without opting in has no record');
+set role service_role;
 do $$
 declare r record; t text;
 begin

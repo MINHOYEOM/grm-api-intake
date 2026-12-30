@@ -185,6 +185,7 @@ import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
 import news_page  # noqa: E402  [최근 규제 소식 2026-11-10]
 import inspection_notes_page  # noqa: E402  [실사 대비 노트 2026-11-15] 주제별 지적 문장 묶음
+import member_intro  # noqa: E402  [회원 기능 알리기 2026-12-30] 첫 화면 배너·기능 소개 화면의 문구
 import monthly_topics_page  # noqa: E402  [월간 주제 모음 2026-12-11] 영어 전용 월간 주제 모음
 import doc_gist  # noqa: E402  [구글 품질 2단계 2026-11-20] 국문 짧은 문서 첫머리 'GRM 요지'
 
@@ -9409,6 +9410,8 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         f"- [주간 퀴즈]({base_url}/quiz/): 그 주 규제 소식 기반 학습 퀴즈",
         f"- [소개]({base_url}/about/): 서비스를 만든 이유와 만드는 방식, 연락처",
     ]
+    if member_intro.ROUTE in _ep:
+        lines.append(f"- [회사 등록 기능]({base_url}/company/): 회사를 등록하면 식약처 허가 제품별 회수·처분·기한·원료 규제")
     lines += _llms_english_section(base_url, en_paths or set())
     return "\n".join(lines) + "\n"
 
@@ -9460,6 +9463,8 @@ LLMS_EN_ROWS: tuple[tuple[str, str, str], ...] = (
     ("guide/", "Guide", "How to use the service, and frequently asked questions"),
     ("quiz/", "Weekly quiz", "Learning quiz based on that week's regulatory news"),
     ("about/", "About", "Why the service exists, how it is made, and how to get in touch"),
+    ("company/", "Company registration",
+     "Add a company to list its Korean-licensed products with recalls, actions, inspections, deadlines and ingredient rules"),
     ("privacy/", "Privacy Policy", "What information we collect, why, and how long we keep it"),
     ("terms/", "Terms of Service", "Terms for using the service"),
 )
@@ -9850,7 +9855,9 @@ def member_company_files() -> list[str]:
     if missing:
         print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {', '.join(missing)} 가 없어 마이페이지를 켜지 않음")
         return []
-    return ["member-company.css", "member-company-data.js", *sources, "member-company.js"]
+    # 알림 메일 하단의 끄기(/me/#off=…)는 서버에 회사를 둔 회원에게만 메일이 가므로 "1" 에만 싣는다
+    off = ["member-alert-off.js"] if MEMBER_COMPANY == "1" and (MEMBER_DIR / "member-alert-off.js").is_file() else []
+    return ["member-company.css", "member-company-data.js", *sources, "member-company.js", *off]
 
 # 웹 카드 반응 계층(하트·스크랩·회원, S1) — env-param(공개값). SUPABASE_URL·SUPABASE_ANON_KEY
 # 둘 다 설정돼야 활성(reactions_enabled). 미설정(기본·테스트)이면 반응 블록 전체 미출력 →
@@ -10417,6 +10424,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["member_assets"] = [
         (n, hashlib.sha1((MEMBER_DIR / n).read_bytes()).hexdigest()[:8]) for n in member_files]
     env.globals["nav_me_label"] = "마이페이지" if member_files else ""
+    # [회원 기능 알리기 2026-12-30] 배너·소개 화면·푸터 링크가 모두 이 값을 본다 — 꺼진 빌드에는 셋 다 없다.
+    env.globals["member_intro"] = member_intro.view(lang) if member_files else None
+    env.globals["member_home_js"] = (member_intro.HOME_JS, hashlib.sha1(
+        (MEMBER_DIR / member_intro.HOME_JS).read_bytes()).hexdigest()[:8]) if member_files else None
     env.globals["supabase_url"] = _supa_url
     env.globals["supabase_anon_key"] = SUPABASE_ANON_KEY
     env.globals["reactionsjs_ver"] = _asset_ver("reactions.js")
@@ -10520,7 +10531,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         if af.is_file():
             shutil.copyfile(af, dist_assets / af.name)
             written.append(f"assets/{af.name}")
-    for _mf in member_files:
+    for _mf in [*member_files, member_intro.HOME_JS] if member_files else []:
         shutil.copyfile(MEMBER_DIR / _mf, dist_assets / _mf)
         written.append(f"assets/{_mf}")
     # [홍보 카드 2026-12-18] 탭 옆 '더 많은 부속서' 목록은 손으로 적지 않고, 빌드 시점에 실제로
@@ -10567,6 +10578,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_env.globals["_"] = en_tr.template_gettext()
     en_env.globals["member_assets"] = env.globals["member_assets"]
     en_env.globals["nav_me_label"] = "My page" if member_files else ""
+    en_env.globals["member_intro"] = member_intro.view("en") if member_files else None
     en_env.globals["og_locale"] = LANG_OG_LOCALE["en"]
     # [영문 구독 2026-10-18] 영어 페이지는 영문 리스트 폼만 본다(비면 구독 문 없음). 영문 메일의
     # 주인공은 그 주 새 지적 기록이라 실물 링크도 지적사항 면으로 보낸다.
@@ -10602,6 +10614,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_paths = en_tree_paths(catalogs, guide_en=guide_md_en, quiz_en=quiz_bank,
                              about_en=about_md_en,
                              reactions_enabled=env.globals["reactions_enabled"])
+    if member_files:
+        en_paths.add(member_intro.ROUTE)
     library_updates = load_library_updates(catalogs)
     # [다국어 2026-09-05] 영어 카탈로그·변경 이력 뷰는 **여기서 함께** 만든다. 자료실
     # 허브(트리 끝)뿐 아니라 아카이브·브리프 상세(트리 앞쪽)도 이 값을 쓰기 때문이다 —
@@ -11619,6 +11633,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         )
     if news_data:
         facet_paths.append((news_page.ROUTE, ""))
+
+    # [회원 기능 소개 2026-12-30] /company/ — 회원 기능이 켜진 빌드에서만, 두 언어 모두.
+    for _pg, _em, _lg in ((page, emit, DEFAULT_LANG), (en_page, en_emit, "en")) if member_files else ():
+        _mi = member_intro.view(_lg)
+        _em("company.html", _pg(member_intro.ROUTE),
+            page_title=_mi["page_title"],
+            nav_active="company",
+            description=_mi["description"],
+            json_ld=_pg(member_intro.ROUTE).breadcrumb_json_ld(
+                [((tr if _lg == DEFAULT_LANG else en_tr)("홈"), "/"), (_mi["nav"], "")]),
+        )
+    if member_files:
+        facet_paths.append((member_intro.ROUTE, ""))
 
     # [검색 유입] 문서 단위 페이지 — 실사 보고서 1건 = 1페이지(임계 3 + 소스 소거 면제).
     # 모음 페이지는 축마다 최근 6건만 싣기 때문에 나머지 본문은 여전히 정적으로 존재하지

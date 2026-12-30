@@ -291,7 +291,7 @@ jobs:
           SUPABASE_ANON_KEY: build-check
         run: python web/render.py --data web/data/briefs --out web/dist
 
-      - name: Only the member page loads member files
+      - name: Only the member page and the home banner load member files
         run: |
           python web/deploy_brief_gate.py --data web/data/briefs --dist web/dist
           python - <<'PY'
@@ -303,6 +303,12 @@ jobs:
           listed = [p.name for p in dist.glob("sitemap*.xml") if "/me/" in p.read_text(encoding="utf-8")]
           print("pages", len(pages), "assets", assets, "users", users, "sitemaps with /me/", listed)
           assert assets == ["member-company-data.js", "member-company-sample.js", "member-company.css", "member-company.js"]
-          assert users == ["en/me/index.html", "me/index.html"]
+          # 첫 화면은 배너가 로그인한 브라우저에서만 받을 파일의 이름을 적어 둔다(member-home.js)
+          assert users == ["en/index.html", "en/me/index.html", "index.html", "me/index.html"]
           assert not listed
+          home = sorted(p.relative_to(dist).as_posix() for p in pages if "member-home.js" in p.read_text(encoding="utf-8"))
+          assert home == ["en/index.html", "index.html"], home
+          for p in ("", "en/"):
+              assert (dist / p / "company" / "index.html").is_file()
+              assert f"grm-solutions.com/{p}company/</loc>" in (dist / "sitemap.xml").read_text(encoding="utf-8")
           PY

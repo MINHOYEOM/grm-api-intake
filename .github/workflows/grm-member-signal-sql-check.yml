@@ -24,6 +24,9 @@ on:
       - 'web/migrations/233_mfds_ko_original_text.sql'
       - 'web/migrations/rollback/233_mfds_ko_original_text_down.sql'
       - 'tests/sql/mfds_ko_original_text.sql'
+      - 'web/migrations/236_member_signal_other_firm_cases.sql'
+      - 'web/migrations/rollback/236_member_signal_other_firm_cases_down.sql'
+      - 'tests/sql/member_signal_cases.sql'
       - 'web/migrations/237_member_signal_auto.sql'
       - 'web/migrations/rollback/237_member_signal_auto_down.sql'
       - 'tests/sql/member_signal_auto.sql'
@@ -55,6 +58,9 @@ jobs:
           # 233 국문 칸이 빈 식약처 공개 글(업체 이력·회원 시그널) — 앞뒤·되돌리기, 빈 DB 하나 더
           sudo -u postgres createdb mfds_ko_original_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_ko_original_test -f tests/sql/mfds_ko_original_text.sql
+          # 236 다른 회사 사례 + 마약류·임상시험 회사 단위 — 앞뒤·되돌리기, 빈 DB 하나 더
+          sudo -u postgres createdb member_cases_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_cases_test -f tests/sql/member_signal_cases.sql
           # 237 규제 글을 제품에 저절로 잇는 시그널 — 빈 DB 하나 더
           sudo -u postgres createdb member_auto_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_auto_test -f tests/sql/member_signal_auto.sql

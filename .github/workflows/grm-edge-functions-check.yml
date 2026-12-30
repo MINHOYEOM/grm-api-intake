@@ -30,7 +30,8 @@ jobs:
             supabase/functions/admin-brevo/index.ts \
             supabase/functions/newsletter-optin/index.ts \
             supabase/functions/newsletter-subscribe/index.ts \
-            supabase/functions/account-delete/index.ts
+            supabase/functions/account-delete/index.ts \
+            supabase/functions/member-alert-off/index.ts
           do
             for attempt in 1 2 3; do
               if deno check "$file"; then
@@ -42,3 +43,8 @@ jobs:
               sleep $((attempt * 2))
             done
           done
+
+      # 알림 메일 끄기 열쇠 — 발송 작업(member_alert_service.off_token)과 같은 서명인지
+      - name: Test member-alert-off token logic
+        shell: bash
+        run: deno test --no-check supabase/functions/member-alert-off/logic_test.ts

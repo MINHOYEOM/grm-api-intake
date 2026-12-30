@@ -54,6 +54,11 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(files, [])
         self.assertIn("::warning::", out)
 
+    def test_mail_off_ships_only_with_the_server(self):
+        self.assertEqual(self.files("1")[0][-1], "member-alert-off.js")
+        self.assertNotIn("member-alert-off.js", self.files("local")[0])
+        self.assertNotIn("member-alert-off.js", self.files("sample")[0])
+
     def test_deploy_passes_only_the_live_value(self):
         # 변수에 sample 을 잘못 넣어도 배포본에는 표본이 없다. sample 은 짓고 검사만 하는 작업에만 있다.
         y = (WEB_DIR.parent / ".github" / "workflows" / "grm-web-deploy.yml").read_text(encoding="utf-8")
@@ -67,7 +72,7 @@ class SwitchTest(unittest.TestCase):
         files, _ = self.files("local")
         self.assertEqual(files, ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-local.js", "member-company.js"])
         self.assertNotIn("member-company-local.js", self.files("1")[0])   # 서버 저장에는 싣지 않는다
-        self.assertEqual(self.files("1")[0], ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-move.js", "member-company.js"])
+        self.assertEqual(self.files("1")[0], ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-move.js", "member-company.js", "member-alert-off.js"])
         self.assertNotIn("member-company-move.js", files)   # 옮기기는 서버 저장에만
         with tempfile.TemporaryDirectory() as d:   # 브라우저 저장 파일만 빠지면 서버 저장으로 켜지 않고 알린다
             for f in M.glob("member-company*"):
@@ -560,8 +565,8 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)
         self.assertIn('T("회사의 회수·처분"', UI)
-        # 회사에 잇지 않는 처분은 제품이 없는 회사에도 '확인하지 못한 항목'으로 적는다
-        self.assertIn('row(T("마약류·임상시험 처분"', body)
+        # 236: 마약류·임상시험 처분은 회사에 잇는다 — '확인하지 못한 항목'의 고정 줄은 없다
+        self.assertNotIn("마약류·임상시험 처분", UI)
 
     def test_not_checked_lists_only_real_gaps(self):
         # 12-30: 늘 붙던 고정 줄을 뺐다. 실제로 밀렸거나 실패한 원천·갈래만 적고, 비면 칸째 감춘다.
@@ -626,7 +631,7 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
     def test_the_reason_is_read_with_the_title(self):
         self.assertEqual(UI.count('k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null'), 2)   # 제품 목록, 제품 한 건
         self.assertIn("-webkit-line-clamp:3", (M / "member-company.css").read_text(encoding="utf-8"))   # 긴 글은 화면에서만 줄인다
-        self.assertIn('kind === "own" && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src")', UI)   # 첫 화면
+        self.assertIn('(kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src")', UI)   # 첫 화면 — 다른 회사 회수도 사유
 
     def test_no_reviewed_mark_on_screen(self):
         # 12-30 '확인함'을 화면에서 뺐다(국문·영문 모두). member_note 표와 함수는 두고 화면이 부르지 않는다.
@@ -642,15 +647,16 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         # 후보의 제품 수는 등록 뒤 첫 화면과 같은 정상 허가 수, 제품 한 건의 시그널 수는 목록과 같은 최근 것.
         self.assertIn("act = c.active == null ? c.total : c.active;", UI)
         self.assertNotIn("N(c.total)", UI)
-        self.assertIn("var hits = recent(p), old = sigs(p)", UI)
+        self.assertIn("var hits = recent(p), mats", UI)   # 236: 사례를 나누지 않아 접힌 이전 사례가 없다
 
     def test_mail_rule_for_reviewed_signals_is_gone(self):
         self.assertNotIn("확인함을 누른 시그널", UI)
         self.assertIn('T("새 시그널이 나온 날, 기한 90일·30일·7일 전", "New signals; 90, 30 and 7 days before a deadline")', UI)
         self.assertNotIn("기한이 지난 날", UI)   # 12-30 지난 기한은 메일로 보내지 않는다
 
-    def test_registration_has_no_mail_choice(self):
-        self.assertNotIn("checkbox", UI)
+    def test_registration_has_one_mail_choice(self):
+        # 12-30 티로: 알림 메일은 회원이 고른 때만 — 칸은 optIn 하나(등록·계정으로 옮기기가 함께 쓴다)
+        self.assertEqual(UI.count('type: "checkbox"'), 1)
         self.assertNotIn("mc-mail", UI)
 
     def test_load_failure(self):
@@ -956,6 +962,79 @@ class DataTest(unittest.TestCase):
         self.assertEqual((self.o["fail"], self.o["retry"]), ("rejected", "ok"))
 
 
+
+OFF_JS = (M / "member-alert-off.js").read_text(encoding="utf-8")
+OFF_RUN = r"""
+const calls = [], nodes = [];
+function node(tag) { const n = { tag, children: [], attrs: {}, className: "", textContent: "", disabled: false, ev: {},
+  setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); }, removeChild(c) { this.children = this.children.filter(x => x !== c); },
+  insertBefore(c) { this.children.unshift(c); }, addEventListener(k, f) { this.ev[k] = f; }, focus() {} }; nodes.push(n); return n; }
+const main = node("main"), cfg = { getAttribute: k => ({ "data-url": "https://db.test/", "data-key": "anon" })[k] };
+globalThis.document = { documentElement: { lang: LANG }, readyState: "complete", body: main, createElement: node,
+  getElementById: id => id === "grm-reactions-cfg" ? cfg : null, querySelector: () => main };
+globalThis.location = { hash: HASH, pathname: "/me/", search: "" };
+let replaced = null;
+globalThis.history = { state: null, replaceState(s, t, u) { replaced = u; } };
+globalThis.fetch = (u, o) => { calls.push([u, o]); return Promise.resolve({ ok: OK, json: () => Promise.resolve({ ok: true }) }); };
+%s
+(async () => {
+  const box = main.children[0], btn = box && box.children.find(c => c.tag === "button");
+  const before = calls.length;
+  if (btn) { btn.ev.click(); await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0)); }
+  const say = box && box.children.find(c => c.tag === "p");
+  console.log(JSON.stringify({ replaced, before, calls: calls.map(c => [c[0], JSON.parse(c[1].body), c[1].method]), say: say && say.textContent,
+    btnLeft: !!(box && box.children.find(c => c.tag === "button")), shown: !!box }));
+})();
+"""
+
+
+class MailOffTest(unittest.TestCase):
+    TOKEN = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # 서명뿐 — 회원 번호가 주소에 없다
+
+    def run_off(self, hash_, lang="ko", ok=True):
+        code = f"const LANG={json.dumps(lang)}, HASH={json.dumps(hash_)}, OK={json.dumps(ok)};" + OFF_RUN % OFF_JS
+        r = subprocess.run([shutil.which("node"), "-"], input=code, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_button_turns_off_and_token_leaves_the_address(self):
+        out = self.run_off("#off=" + self.TOKEN)
+        self.assertEqual(out["replaced"], "/me/#alerts")
+        self.assertEqual(out["before"], 0)          # 열기만 해서는 끄지 않는다(미리 열기·검사기)
+        self.assertEqual(out["calls"], [["https://db.test/functions/v1/member-alert-off", {"t": self.TOKEN}, "POST"]])
+        self.assertTrue(out["say"].startswith("알림 메일을 껐습니다"))
+        self.assertFalse(out["btnLeft"])
+
+    def test_failure_keeps_the_button(self):
+        out = self.run_off("#off=" + self.TOKEN, lang="en", ok=False)
+        self.assertTrue(out["say"].startswith("Could not turn them off"))
+        self.assertTrue(out["btnLeft"])
+
+    def test_other_addresses_do_nothing(self):
+        for h in ("", "#alerts", "#off=", "#off=abc.def", "#signals", "#off=00000000-0000-4000-8000-000000000001.bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"):
+            out = self.run_off(h)
+            self.assertEqual((out["shown"], out["replaced"], out["calls"]), (False, None, []), h)
+
+    def test_no_explainer_and_one_call(self):
+        self.assertEqual(OFF_JS.count("fetch("), 1)
+        self.assertNotIn("localStorage", OFF_JS)
+        self.assertNotIn("console.", OFF_JS)
+
+
+
+class IngredientMatchParityTest(unittest.TestCase):
+    """원료 규제의 해당 제품 — 화면 judge 의 답이 공용 시험 자료(tests/member_ingr_match_cases.json)와 같다.
+    알림 메일 쪽(235 member_ingr_hit)은 tests/sql/member_alert_items.sql 이 같은 자료로 본다."""
+
+    def test_screen_agrees_with_the_shared_cases(self):
+        data = json.loads((M.parents[1] / "tests" / "member_ingr_match_cases.json").read_text(encoding="utf-8"))
+        cases = [dict(c, match=data[c["match"]] if isinstance(c["match"], str) else c["match"]) for c in data["cases"]]
+        got = _pure("""const C = %s; console.log(JSON.stringify(C.map(c => {
+          const h = P.judge({match: c.match}, P.product({item_seq: '1', item_name: '가상정', cancel_name: '정상', main_ingr_raw: c.main, ingr_raw: c.ingr}));
+          return !!h && h.field !== 'blank'; })));""" % json.dumps(cases, ensure_ascii=False))
+        self.assertEqual(got, [c["hit"] for c in cases], [c["why"] for c, g in zip(cases, got) if g != c["hit"]])
+
+
 MOVE = r"""
 const calls = [], store = {}, items = {};
 globalThis.localStorage = {getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; }};
@@ -1046,6 +1125,75 @@ class MoveToAccountTest(unittest.TestCase):
         body = UI[UI.index("function moveBox(mine)"):UI.index("function search(id")]
         self.assertNotIn("setTimeout", body)    # 저절로 옮기지 않는다
         self.assertEqual(body.count("D.moveLocal"), 1)
+
+
+
+class OtherFirmCases236Test(unittest.TestCase):
+    """236 다른 회사 회수(한 줄 = 성분 조합 + 제형)와 마약류·임상시험 회사 단위."""
+
+    def test_case_links_only_the_products_the_server_chose(self):
+        got = _pure("""const a = P.product({item_seq: '1', item_name: '가정', cancel_name: '정상', main_ingr_raw: '가'}),
+          b = P.product({item_seq: '2', item_name: '가정2', cancel_name: '정상', main_ingr_raw: '가'}),
+          s = P.signalView({kind_code: 'case', ref: true, match: {case_seqs: ['1'], actives: ['가']}, case_count: 3, case_firms: 2}, [a, b]);
+          console.log(JSON.stringify([s.hits.map(h => h.seq), s.own, s.firmwide, s.ref, s.case_count, s.case_firms]));""")
+        self.assertEqual(got, [["1"], False, False, True, 3, 2])
+
+    def test_clinical_and_narcotic_actions_are_company_wide(self):
+        got = _pure("""const v = r => { const s = P.signalView({kind_code: 'action', match: {}, reach: r}, []); return [s.own, s.firmwide, s.whole]; };
+          console.log(JSON.stringify([v(['clinical']), v(['narcotic']), v(['firm', 'narcotic'])]));""")
+        self.assertEqual(got, [[True, True, ["clinical"]], [True, True, ["narcotic"]], [True, True, ["firm", "narcotic"]]])
+        self.assertIn('if (k === "clinical") return T("임상시험", "Clinical trials");', UI)
+        self.assertIn('if (k === "narcotic") return T("마약류", "Narcotics");', UI)
+
+    def test_cases_are_one_list_of_twelve_months(self):
+        # 서버가 12개월로 자른다 — 화면은 30·90일로 나누지 않고, 다섯 줄 뒤 '더 보기'(part)
+        body = UI[UI.index("function groups(s)"):UI.index("function groups(s)") + 600]
+        self.assertNotIn("older", body)
+        self.assertIn('part("cases", KIND.cases, g.cases);', UI)
+        self.assertNotIn("이전 사례 보기", UI)
+        self.assertIn("function recent(p) { return sigs(p); }", UI)
+        self.assertIn("few = open[k] ? list : list.slice(0, 5)", UI)
+
+    def test_case_card_shows_counts_products_and_sources(self):
+        body = UI[UI.index("function caseCount(g)"):UI.index("// 실사 문서 화면")]
+        self.assertIn('T("회수 " + N(n) + "건, 업체 " + N(f) + "곳"', body)
+        self.assertIn('T("원문 " + N(l.length) + "건"', body)
+        self.assertIn('rel: "noopener noreferrer"', body)
+        self.assertIn('/^https:\\/\\//.test(d.url || "")', body)
+        self.assertIn('T("주성분·제형이 같은 제품 " + N(n) + "개"', UI)
+        self.assertIn('else if (g.kind_code === "case") body =', UI)
+
+
+class RegisterMailOptInTest(unittest.TestCase):
+    """12-30 알림 메일은 회원이 고른 때만 — 등록 단추 위 칸, 처음엔 고르지 않음, 고르지 않아도 등록."""
+
+    def test_mail_goes_on_only_when_ticked(self):
+        on = UI[UI.index("function mailOn(want)"):UI.index("function register()")]
+        self.assertIn("if (!want || !want.box.checked || D.local() || (mail.d && mail.d.enabled)) return;", on)
+        self.assertIn("setMail(true)", on)
+        self.assertNotIn("setMail(false)", on)
+        pick = UI[UI.index("function pick(c, b)"):UI.index("var off = null")]
+        self.assertIn("if (first) mailOn(want);", pick)
+        self.assertIn("D.register(c.id)", pick)                         # 등록은 칸과 상관없이
+        self.assertEqual(UI.count("mailOn(want);"), 2)                   # 등록, 계정으로 옮기기
+        self.assertNotIn("mailOn();", UI)
+
+    def test_box_starts_unticked_above_the_add_buttons(self):
+        opt = UI[UI.index("function optIn(id)"):UI.index("function mailOn(want)")]
+        self.assertIn('el("input", { type: "checkbox", id: id })', opt)
+        self.assertNotIn("checked", opt)
+        self.assertIn('T("새 규제 소식과 기한을 메일로 받기"', opt)
+        self.assertIn('"for": id', opt)
+        self.assertIn("D.local() || (mail.d && mail.d.enabled)", opt)    # 브라우저 저장·이미 켬은 칸 없음
+        self.assertIn('want ? want.row : null, err, list,', UI)          # 후보 목록(등록 단추) 바로 위
+        self.assertIn('want = company ? null : optIn("mc-opt-reg")', UI)  # 회사를 바꿀 때는 없음
+        self.assertIn('want ? want.row : null, el("div", { "class": "mc-mvb" }, b1, b2)', UI)   # 계정으로 옮기기도 같음
+        self.assertNotIn("mc-consent", UI)
+        self.assertNotIn("등록하면 이 회사의 새 소식과 기한을 알림 메일로 받습니다", UI)
+
+    def test_later_button_for_members_who_did_not_tick(self):
+        self.assertIn('if (b && d && !d.enabled && !mail.busy) b.textContent = T("메일로 받기", "Get email alerts");', UI)
+        self.assertIn("if (!D.local()) out.push(bell);", UI)
 
 
 if __name__ == "__main__":

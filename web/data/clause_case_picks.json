@@ -1799,11 +1799,12 @@
   "eu_gmp/annex1/7-16": {
    "picks": [
     {
-     "finding_id": "finding-000461962255a8ee8851a58d",
-     "quote": "staff not regularly sanitizing their gloves as per procedure.",
-     "why": "조항은 작업 중 장갑을 정기적으로 소독하라고 함 ↔ 직원이 절차대로 장갑을 정기 소독하지 않음.",
-     "fp": "ef212cc01fc8",
-     "fp_ko": "86a238d1dd0d"
+     "finding_id": "finding-33f16d65e47b8b8c4adc383d",
+     "quote": "Your filling technician did not re-sanitize their sterile gloves between resting fingertips on the ISO 5 work surface during pauses in filling operations and rotating trays of finished drug product vials during filling operations.",
+     "why": "조항은 작업 중 장갑을 정기적으로 소독하라고 함 ↔ 충전작업 중 작업대에 손끝을 댄 뒤 멸균 장갑을 다시 소독하지 않고 바이알 트레이를 돌림.",
+     "quote_ko": "귀사의 충전 기술자는 충전작업을 잠시 멈추는 동안 ISO 5 작업대에 손끝을 올려놓은 후 충전작업 중 완제의약품 바이알 트레이를 회전하기 전에 멸균 장갑을 다시 소독하지 않았습니다.",
+     "fp": "53c0cfa496da",
+     "fp_ko": "9ca8f740a8e1"
     },
     {
      "finding_id": "finding-26eb24c9efee3e6700f37c80",

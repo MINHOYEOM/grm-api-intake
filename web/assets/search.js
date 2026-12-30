@@ -780,12 +780,16 @@
     });
   }
 
+  var keepHits = false;   // 너무 넓은 말의 건수를 묻는 동안 먼저 그린 글을 지우지 않는다
   function runHits(sq, basisNote, textOnly, alts, none) {
-    var seq = ++runSeq;
-    hitsEl.textContent = "";
-    noteEl.hidden = false;
-    noteBox("");
-    noteEl.textContent = _t("지적 문장 검색 중");
+    var seq = ++runSeq, kept = keepHits;
+    keepHits = false;
+    if (!kept) {
+      hitsEl.textContent = "";
+      noteEl.hidden = false;
+      noteBox("");
+      noteEl.textContent = _t("지적 문장 검색 중");
+    }
     setBusy(true);
     allA.href = explorerHref(sq, textOnly);
     advA.href = explorerHref(sq, textOnly);
@@ -821,6 +825,7 @@
     }).then(function (d) {
       if (!d || seq !== runSeq) return;
       setBusy(false);
+      if (barEl) barEl.style.visibility = "";
       hitsEl.textContent = "";
       hitsH.textContent = _t("지적 문장 {n}건", { n: fmt(d.totals.findings) });
       renderFilters(d, rerun);
@@ -880,6 +885,7 @@
     }).catch(function () {
       if (seq !== runSeq) return;
       setBusy(false);
+      if (barEl) barEl.style.visibility = "";
       hitsEl.textContent = "";
       failNote(rerun);
     });
@@ -895,8 +901,38 @@
     return "or(" + c.join(",") + ")";
   }
   var READY = 3, PAGE = 1000, MAXROWS = 5000, WINDOW = 40, WIDE = 60;   // 낱말이 여럿이면 더 넓게 읽어 한자리에 모인 글을 앞에 둔다
+  var FIELDS = ["finding_id", "source", "document_type", "agency", "published_date", "firm_name", "firm_key"], ONE_OFF = false;
+  // 낱말·조항만으로 찾을 때는 한 번에 묻는다(231 search_term_rows — 건수·전체 목록·첫 화면에 쓸 글 60건, 답은 서버가 저장해 둔다).
+  // 업체·기관·문서 종류를 함께 친 검색은 종전대로다: 그 업체 글만 읽는 쪽이 훨씬 가볍고, 목록이 5,000건에서 잘리지 않는다.
   function termRows(groups, plan, ahead) {
-    var LIGHT = "finding_id,source,document_type,agency,published_date,firm_name,firm_key";
+    if (ONE_OFF || !groups.length || plan.agency || plan.firms || plan.source || groups.some(function (g) { return g.k && g.k[0] !== "cfr_refs" && !g.e; })) return termRowsRest(groups, plan, ahead);
+    return _fetchT(URL_ + "/rest/v1/rpc/search_term_rows", { timeoutMs: 9000, method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_lang: _isEn ? "en" : "ko", p_groups: groups.map(function (g) { return { ko: groupRx(g), en: groupRx(g, true), k: g.e || (g.k ? g.k.slice(1) : []) }; }) }),
+    }).then(function (r) {
+      if (r.status === 404) { ONE_OFF = true; return null; }   // 231 이 아직 없다 — 이번 방문 내내 종전대로
+      if (!r.ok) throw new Error("rest " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d) return termRowsRest(groups, plan, ahead);
+      if (!Array.isArray(d.list) || !Array.isArray(d.first)) throw new Error("shape");
+      var rows = d.list.map(function (v) { var x = {}; FIELDS.forEach(function (k, i) { x[k] = v[i]; }); return x; });
+      var clause = groups.some(function (g) { return g.k; }), one = groups.length === 1;
+      fillText(rows, d.first, false);
+      // 첫 화면은 서버가 골라 준 글에서 고른다. 낱말 검색은 화면에 보이는 말에 그 낱말이 모두 있는 글만, 한 낱말이면 경고서한은 뒤로(종전과 같은 기준).
+      var top = clause ? d.first : d.first.filter(function (x) {
+        return !(one && x.document_type === "warning-letter") && groups.every(function (g) { return findMarks(_bodyText(x), [g]).length; });
+      }).slice(0, one ? WINDOW : WIDE);
+      fillText(rows, top, true);
+      if (d.n >= MAXROWS) {   // 너무 넓은 말 — 건수는 종전 검색(서버가 센다)이 준다. 그동안 받은 글을 먼저 보인다
+        rows.wide = true;
+        if (ahead && ahead !== true && top.length >= READY) { fillText(top, top, true); ahead(top); }
+      }
+      return rows;
+    });
+  }
+  function termRowsRest(groups, plan, ahead) {
+    var LIGHT = FIELDS.join(",");
     var tail = (_isEn ? "&original_is_english=is.true" : "") + (plan.agency ? "&agency=eq." + encodeURIComponent(plan.agency) : "")
       + (plan.firms ? "&firm_key=" + encodeURIComponent(inList([].concat.apply([], plan.firms.list.map(function (f) { return f.keys; })))) : "")
       + "&order=published_date.desc.nullslast,finding_id&limit=";
@@ -1029,10 +1065,10 @@
       return { seq: seq, sort: true, window: g.length > 1 ? WIDE : WINDOW, typed: g.some(function (x) { return x.k; }) ? null : { a: [g.map(function (x) { return x.w; }).join(" ").toLowerCase()] }, groups: g,
         soft: plan.groups.filter(function (x) { return x.soft; }), name: function (x) { return x.firm_name; } };
     }
-    var bare = !state.agency && !state.source && !state.period && !state.sort;
+    var bare = !state.agency && !state.source && !state.period && !state.sort, drawn = false;
     termRows(groups, plan, bare && function (t) {
       if (seq !== runSeq) return;
-      var o = opts(groups); o.preview = true;
+      var o = opts(groups); o.preview = drawn = true;
       rowList(t, o);
     }).then(function (rows) {
       if (seq !== runSeq) return;
@@ -1045,7 +1081,8 @@
       });
     }).then(function (r) {
       if (seq !== runSeq) return;
-      if (barEl) barEl.style.visibility = "";
+      keepHits = !!r && !!r.rows.wide && drawn;
+      if (barEl && !keepHits) barEl.style.visibility = "";
       if (!r || r.rows.wide) { allA.hidden = false; none(!r); return; }
       logTerm(r.rows.length);
       var used = r.groups === groups ? "" : fixed(from, r.to || r.groups.map(function (g) { return g.w; }).join(" "));

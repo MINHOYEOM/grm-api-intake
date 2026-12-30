@@ -532,18 +532,25 @@ window.GRM_WORDS = (function () {
     alts = alts.map(function (x) { return String(x).toLowerCase().replace(/\s+/g, " ").trim(); }).filter(function (x) { return x && !seen[x] && (seen[x] = 1); });
     return { w: w, a: alts.slice(0, 60), known: !!(syn || term) };
   }
-  // 조항: '21 CFR 211.192' · '211.113(b)' · '별표 1 제3.2호'
+  // 조항: '21 CFR 211.192' · '211.113(b)' · '별표 1 제3.2호' · 'C.02.015'(캐나다)
+  // e = 조항 연결표(finding_clause)에 적힌 이름. 문서 칸의 표기(k)와 다를 때만 둔다.
   function clauseGroups(q) {
     var out = [];
+    q = q.replace(/(?:\bcanada\s+)?\bC\.(\d{2}[A-Z]?\.\d{3})(?:\s*\([a-z0-9]{1,3}\))*(?!\d)/gi, function (m, no) {
+      no = "C." + no.toUpperCase();
+      out.push({ w: no, a: [no.toLowerCase()], k: ["cfr_refs", "Canada " + no], known: true });
+      return " ";
+    });
+    q = q.replace(/별표\s*(\d+(?:의\d+)?)(?:\s*제\s*|\s+)(\d+(?:의\d+)?(?:\.\d+)*)\s*(?:호|목)?/g, function (m, b, no) { /* i18n-ignore */
+      out.push({ w: m.trim(), a: ["별표 " + b + " 제" + no + "호"], k: ["mfds_refs", "[별표 " + b + "] 제" + no + "호", "[별표 " + b + "] " + no], e: ["의약품 등의 안전에 관한 규칙 별표", "[규칙 미상] 별표"].map(function (x) { return x + b + " 제" + no + "호"; }), /* i18n-ignore */
+        rx: "별표 ?" + b.replace("의", " ?의 ?") + "[^0-9의] ?(제 ?)?" + no.replace(/\./g, "[.]") + "호?([^0-9.의호]|[.]([^0-9]|$)|$)", rxe: "", known: true }); /* i18n-ignore */
+      return " ";
+    });
     q = q.replace(/(?:21\s*cfr\s*|\bcfr\s*|\b)(?:part\s*)?(?:§+\s*)?(\d{2,4}\.\d{1,3})((?:\s*\([a-z0-9]{1,3}\))*)/gi, function (m, no, par) {
       if (+no.split(".")[0] < 11) return m;
       par = par.replace(/\s+/g, "").toLowerCase();
       // 항까지 친 것이 없으면 조 번호로 다시 찾는다(211.192 처럼 항이 없는 조도 있다) — relax 의 up.
       out.push({ w: no + par, a: [no + par], k: ["cfr_refs", "21 CFR " + no + par], known: true, up: par ? { w: no, a: [no], k: ["cfr_refs", "21 CFR " + no], known: true } : null });
-      return " ";
-    });
-    q = q.replace(/별표\s*(\d+)\s*(?:제\s*)?(\d+(?:\.\d+)*)\s*(?:호|목)?/g, function (m, b, no) { /* i18n-ignore */
-      out.push({ w: m.trim(), a: ["별표 " + b + " 제" + no + "호"], k: ["mfds_refs", "[별표 " + b + "] 제" + no + "호", "[별표 " + b + "] " + no], known: true }); /* i18n-ignore */
       return " ";
     });
     q = q.replace(/별표\s*(\d+(?:의\s*\d+)?)(?=\s|$)/g, function (m, b) { /* i18n-ignore */

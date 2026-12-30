@@ -973,6 +973,8 @@
           body: "{}"
         }).then(function (r) {
           if (r.ok) {
+            // 마이페이지가 이 브라우저에만 둔 회사 선택·확인함(member-company-local.js)도 지운다
+            try { window.localStorage.removeItem("grm-mc-local:" + session.user.id); } catch (x) {}
             try { sb.auth.signOut({ scope: "local" }); } catch (x) {}
             delPop.querySelector(".grm-login-card").innerHTML =
               '<h3 class="grm-login-title">' + _t("계정이 삭제되었습니다") + '</h3>' +

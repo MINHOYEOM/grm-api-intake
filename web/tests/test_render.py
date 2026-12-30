@@ -19168,7 +19168,7 @@ class WebBriefDocLinkTest(unittest.TestCase):
     @staticmethod
     def _brief(pub="2026-07-27"):
         # 실 문서(findings_docs.json) evidence_url 을 그대로 쓴다 — fda483-192438(영문·
-        # 8건)·gmpinspect-1Pxznco5TX7(식약처 원문 한국어·5건, 영어 문서 페이지 없음).
+        # 8건)·gmpinspect-1Pxznco5TX7(식약처 원문 한국어·10건, 영어 문서 페이지 없음).
         def _card(cid, order, official_url, headline):
             return {
                 "id": cid, "render_order": order, "group": "국내",
@@ -19234,7 +19234,7 @@ class WebBriefDocLinkTest(unittest.TestCase):
                 "이 문서의 지적 8건 전체 보기", ko)
             self.assertIn(
                 '<a class="c-doclink" href="../../findings/doc/gmpinspect-1Pxznco5TX7/">'
-                "이 문서의 지적 5건 전체 보기", ko)
+                "이 문서의 지적 10건 전체 보기", ko)
             self.assertEqual(ko.count('<a class="c-doclink"'), 2)
             # 영어 — 원문이 영어인 문서만 링크(en_paths 게이트). 식약처 문서(원문 한국어)는
             # 영어 문서 페이지가 없으므로 영어 카드에서도 무링크.

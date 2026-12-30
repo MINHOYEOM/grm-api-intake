@@ -15,7 +15,7 @@
       "quotes": [
         { "finding_id": "finding-407ca4a0a1932fd52a009f44", "raw_signal_id": "rawsig-b371a2de986695d447f927ff", "document_id": "ac5861265ee7", "source": "FDA Warning Letter",
           "firm": "Spa De Soleil, Inc.", "date": "2026-07-14",
-          "quote_ko": "귀사는 (b)(4) , 원료물질, 완제의약품의 (b)(4) 미생물 시험(예: 총균수, 유해 미생물)에 (b)(4) 시스템을 사용했다. 그러나 이 시스템이 USP 공정서 시험법과 동등하거나 그보다 우수하며 의도된 용도에 적합함을 입증하지 못했다.",
+          "quote_ko": "귀사는 (b)(4) , 원자재, 완제의약품의 (b)(4) 미생물 시험(예: 총균수, 유해 미생물)에 (b)(4) 시스템을 사용했다. 그러나 이 시스템이 USP 공정서 시험법과 동등하거나 그보다 우수하며 의도된 용도에 적합함을 입증하지 못했다.",
           "quote_en": "Your firm used the (b)(4) system for (b)(4) microbiological testing of your (b)(4) , raw materials, and finished drug products (e.g., total counts, objectionable microorganisms). However, you failed to demonstrate that this system was equivalent to or better than USP compendial methods and suitable for its intended use." },
         { "finding_id": "finding-5d99e59c6188d83c75b6de16", "raw_signal_id": "rawsig-845e36e304d8d1d211092a14", "document_id": "fda483-196144", "source": "FDA 483",
           "firm": "LeeSar Inc", "date": "2026-11-05",
@@ -92,7 +92,7 @@
       "note_ko": "대체 신속 미생물 시험법을 적절히 밸리데이션하지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "Not adequately validating alternative rapid microbiological test methods was cited under this clause." },
     { "key": "21 CFR 211.192", "finding_id": "finding-b9a60f9a3690a1bb204eb016", "firm": "Jabil Inc.", "date": "2026-09-01",
-      "quote_ko": "귀사는 배치 또는 그 구성 성분이 어떤 규격이든 충족하지 못한 설명되지 않는 불일치나 실패에 대해, 해당 배치가 이미 유통되었는지 여부와 관계없이 철저히 조사하지 않았다",
+      "quote_ko": "귀사는 배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 조사하지 않았다",
       "quote_en": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed",
       "note_ko": "무균 충전 제품의 무균시험 부적합을 적절히 조사하지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "Not adequately investigating a failed sterility test result for an aseptically filled product was cited under this clause." }

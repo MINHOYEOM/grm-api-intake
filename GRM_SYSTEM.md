@@ -872,8 +872,9 @@ grm-api-intake/
 │  ├─ migrations/241_member_signal_kp_monograph.sql # (미적용) 회원 시그널 원료 규제 — 약전 고시(표 kp_monograph_change, 한 줄 = 고시 한 건)에서 시험이 달라진 원료 각조를 규격 KP·성분명이 같은 정상 제품에 잇는다(목록을 읽을 때 잰다). 기한·새 소식 메일 없음. 236~239 를 다시 적용하면 241 도 다시
 │  ├─ migrations/242_member_signal_ema_signal.sql # (미적용) 회원 시그널 참고 규제 — EMA 안전성 신호 권고(표 ema_signal, 한 줄 = 권고 한 건)를 성분이 같은 정상 제품에 잇는다. 공개 12개월 안, 화면에만(알림 메일·기한 없음). 되돌리기 rollback/242_…_down.sql
 │  ├─ migrations/243_member_signal_mhra.sql # (미적용) 회원 시그널 참고 규제 — 사람이 확인한 영국 MHRA 안전성 안내를 242 의 표(ema_signal, id mhra:…)에 넣고 성분·제품 범위가 맞는 정상 제품에 잇는다. EMA 와 같은 권고는 EMA 줄의 근거에 더한다. 화면에만. 되돌리기 rollback/243_…
+│  ├─ migrations/244_member_signal_gmp_notice.sql # (미적용) 회원 시그널 — GMP 고시를 등록 회사 자신의 유효한 적합판정서(제조소)에 잇는다. 고시마다 판정서의 어느 글에 맞는지를 사람이 확인해 표 gmp_notice 에 한 줄로 적는다(첫 줄: 제2023-94호 별표 1 무균 완제·원료). 제품에는 잇지 않고 기한·메일에 넣지 않는다. 되돌리기 rollback/244_…
 │  ├─ migrations/246_foreign_permit_store.sql # (미적용) 해외 허가 제품·회사·국내 회사 잇기 표(나라가 늘어도 source 만 더한다). 읽기 함수는 화면을 만들 때 회원에게 연다
-│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~243)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
+│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~244)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)

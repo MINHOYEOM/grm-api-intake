@@ -619,6 +619,7 @@ class CollectionStats:
     mfds_admin_error: bool = False
     mfds_admin_error_msg: str = ""
     mfds_admin_total_count_warning: str = ""
+    mfds_admin_item_code_warning: str = ""
     mfds_reconcile_health: dict[str, dict[str, Any]] = field(default_factory=dict)
     mfds_gmp_cert_fetched: int = 0
     mfds_gmp_cert_inserted: int = 0
@@ -5338,6 +5339,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 _record_cap(stats, "식약처 행정처분", mfds_admin.LAST_HEALTH, (enf_start, end))
                 stats.mfds_admin_total_count_warning = mfds_admin.LAST_HEALTH.get(
                     "total_count_warning", "")
+                stats.mfds_admin_item_code_warning = mfds_admin.LAST_HEALTH.get("item_code_warning", "")
                 stats.mfds_reconcile_health["mfds_admin"] = dict(
                     mfds_admin.LAST_HEALTH, window_start=enf_start.isoformat(),
                     window_end=end.isoformat(), failed=bool(mfds_admin_err),

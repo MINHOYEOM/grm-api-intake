@@ -670,6 +670,13 @@ def _evaluate_health(
             "MFDS Admin",
             stats.mfds_admin_total_count_warning,
         )
+    if stats.mfds_admin_item_code_warning:
+        health.add_warning(
+            "mfds-admin-item-code-missing",
+            "MFDS Admin",
+            stats.mfds_admin_item_code_warning,
+            "저장된 처분의 코드는 그대로 둔다. 새 처분은 회사·제품 이름으로 허가 제품을 찾는다.",
+        )
 
     # [2026-12-26] 본문을 못 읽은 새 EMA 소식 — 상한·차단으로 넘긴 글도 까닭별로 센다.
     news = stats.ema_news_body

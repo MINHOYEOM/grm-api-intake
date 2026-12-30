@@ -65,6 +65,16 @@ GRM_PROBLEM_PREFIX = "[GRM 문제]"
 # 관측치만 모듈 전역에 남겨, 백필이 읽어 리포트·종료코드로 표면화한다.
 LAST_HEALTH: dict[str, Any] = {}
 
+# 처분의 절반쯤은 원래 품목코드가 없다(업체 처분 등). 몇 건만 보고 판단하지 않도록 창 안 행이 이만큼일 때만 본다.
+ITEM_CODE_MIN_ROWS = 10
+
+
+def item_code_warning(window_count: int, coded_count: int) -> str:
+    """수집 창 안의 처분이 모두 품목코드 없이 왔으면 경보 글, 아니면 ""."""
+    if window_count < ITEM_CODE_MIN_ROWS or coded_count:
+        return ""
+    return f"식약처 행정처분 {window_count:,}건이 모두 품목코드 없이 옴 — 원천이 코드를 보내지 않는 것으로 보임"
+
 
 def _set_last_health(
     *,
@@ -78,6 +88,7 @@ def _set_last_health(
     window_count: int = 0,
     duplicate_count: int = 0,
     raw_count: int = 0,
+    coded_count: int = 0,
 ) -> None:
     global LAST_HEALTH
     total_count_warning = ""
@@ -87,6 +98,9 @@ def _set_last_health(
                 else f"한계 {cap_rows:,}건을 {total_count - cap_rows:,}건 넘음")
         total_count_warning = f"{GRM_PROBLEM_PREFIX} 식약처 행정처분 전체 {total_count:,}건 — {room}"
         log("WARN", total_count_warning)
+    code_warning = item_code_warning(window_count, coded_count)
+    if code_warning:
+        log("WARN", code_warning)
     LAST_HEALTH = {
         **(cap or cap_health("식약처 행정처분", None, 0)),
         "collected": collected,
@@ -100,6 +114,8 @@ def _set_last_health(
         "excluded_count": filtered,
         "duplicate_count": duplicate_count,
         "raw_count": raw_count,
+        "coded_count": coded_count,
+        "item_code_warning": code_warning,
     }
 
 ADMIN_TIER3_TERMS = [
@@ -476,7 +492,7 @@ def collect_mfds_admin_actions(
     tier3_count = 0
     tier2_count = 0
     filtered_count = 0
-    window_count = duplicate_count = raw_count = 0
+    window_count = duplicate_count = raw_count = coded_count = 0
     pages_seen = 0
     paginator = datago_paginate(
         ADMIN_API_ENDPOINT, service_key=service_key, extract=_extract_items,
@@ -491,6 +507,7 @@ def collect_mfds_admin_actions(
                 if not _within_window(date_iso, start, end):
                     continue
                 window_count += 1
+                coded_count += bool(_text(raw, "ITEM_SEQ"))
                 if _violation_fallback_enabled():
                     raw = fill_violation_from_notice(raw)   # 분류(_is_collectable)도 위반내용을 본다 — 판정 전에 채운다
                 item = _to_item(raw, masked_url)
@@ -514,13 +531,13 @@ def collect_mfds_admin_actions(
                              cap=paginator.health("식약처 행정처분"),
                              pages_seen=pages_seen, truncated=False,
                              filtered=filtered_count, page_warnings=[msg], window_count=window_count,
-                             duplicate_count=duplicate_count, raw_count=raw_count)
+                             duplicate_count=duplicate_count, raw_count=raw_count, coded_count=coded_count)
             return items, None
         _set_last_health(collected=0, total_count=paginator.total_count,
                          cap=paginator.health("식약처 행정처분"),
                          pages_seen=pages_seen, truncated=False,
                          filtered=filtered_count, page_warnings=[msg], window_count=window_count,
-                         duplicate_count=duplicate_count, raw_count=raw_count)
+                         duplicate_count=duplicate_count, raw_count=raw_count, coded_count=coded_count)
         return [], msg
 
     total_count = paginator.total_count
@@ -545,5 +562,5 @@ def collect_mfds_admin_actions(
                      cap=paginator.health("식약처 행정처분"),
                      pages_seen=pages_seen, truncated=bool(paginator.truncated),
                      filtered=filtered_count, page_warnings=page_warnings, window_count=window_count,
-                     duplicate_count=duplicate_count, raw_count=raw_count)
+                     duplicate_count=duplicate_count, raw_count=raw_count, coded_count=coded_count)
     return items, truncated_msg

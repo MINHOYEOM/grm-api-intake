@@ -651,7 +651,7 @@
       : source === "MFDS" ? _t("식약처") : source || "";
   }
 
-  function buildDocRow(doc) {
+  function buildDocRow(doc, place) {
     var row = document.createElement("div");
     row.className = "fp-doc-row";
 
@@ -661,6 +661,12 @@
     main.appendChild(el("span", "fp-tl-when", _t("공개")));      // [P1.5-3] 날짜 종류
     main.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
     if (doc.source) main.appendChild(el("span", "fp-b", docName(doc.source)));
+    if (place) {
+      var site = evSiteLine({ site: place }, false, false).firstChild;   // 이력 줄과 같은 '이름 도시, 주'
+      site.style.flex = "0 1 auto";
+      site.style.maxWidth = "calc(100% - 120px)";   // 휴대폰에서 건수와 펼침 표시가 같은 줄에 남게
+      main.appendChild(site);
+    }
 
     var canExpand = (doc.public_obs_cnt || 0) > 0;
     var obsCnt = doc.obs_cnt || 0;
@@ -713,7 +719,7 @@
     var out = [];
     (LAST_DOCS || []).forEach(function (d) {
       if (activeCat && !docHasCat(d, activeCat)) return;
-      out.push({ at: d.published_date || "", build: function () { return buildDocRow(d); } });
+      out.push({ at: d.published_date || "", build: function () { return buildDocRow(d, LAST_HC[d.raw_signal_id]); } });
     });
     if (!activeCat) {
       ((LAST_INSP && LAST_INSP.inspections) || []).forEach(function (r) {

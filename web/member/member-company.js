@@ -395,7 +395,7 @@
   function sortOf(x) { return x.ref ? "cases" : x.own ? "own" : x.stages ? "term" : "regs"; }
   // 만료·취하 제품에만 걸린 것은 rest 로 뺀다. 회수·처분은 그래도 앞에 둔다.
   function kindOf(x) { return !x.hits.length && !x.own && !x.cert ? "rest" : sortOf(x); }
-  var KIND = { own: T("회수·처분", "Recalls and actions"), term: T("제출 기한", "Submission deadline"), regs: T("원료 규제", "Ingredient rule"), cases: T("다른 회사 사례", "Cases at other companies") };
+  var KIND = { own: T("회수·처분", "Recalls and actions"), term: T("기한", "Deadline"), regs: T("원료 규제", "Ingredient rule"), cases: T("다른 회사 사례", "Cases at other companies") };
   function groups(s) {
     var g = { own: [], term: [], regs: [], cases: [], rest: [] };
     s.signals.forEach(function (x) {
@@ -467,7 +467,7 @@
       var few = open[k] ? list : list.slice(0, 5), left = list.length - few.length, t = T(N(left) + "건 더 보기", N(left) + " more");
       out.push(sec(title, [list.length ? cards(few) : null, left ? button("mc-more", t, function () { keep = "open|" + list[5].id; open[k] = true; redraw(); }, "more|" + k, title + ", " + t) : null, more]));
     }
-    var own = ownT(), term = T("제출 기한", "Submission deadlines"), regs = T("원료 규제", "Ingredient rules");
+    var own = ownT(), term = T("기한", "Deadlines"), regs = T("원료 규제", "Ingredient rules");
     part("own", own, acts);
     part("visit", VISIT, visits);
     part("term", term, g.term);
@@ -609,7 +609,7 @@
   }
   // 기한표 — 갈래마다 날짜가 달라도 모두 보인다. 지난 것은 날짜가 지났다는 사실만 적는다(냈는지는 모른다).
   function dueName(g) { return g.dated ? T("기한", "Dates") : tx(g.words, "track") ? T(g.words.track + "별 기한", "Deadlines by " + tx(g.words, "track").toLowerCase()) : term1; }
-  var term1 = T("제출 기한", "Submission deadlines");
+  var term1 = T("기한", "Deadlines");
   function dueText(x) {
     if (!x.due) return el("span", { "class": "mc-m" }, tx(x, "due_text").replace(/^제출기한은 /, "") || T("날짜 없음", "No date given"));
     var d = el("time", { datetime: x.due }, x.due);

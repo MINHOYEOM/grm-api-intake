@@ -107,8 +107,10 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
             ingr and (int(p.get("n") or 0) > 0 if isinstance(p, dict) else bool(match.get("families"))))
         if shown and sid not in seen:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
-        if s.get("kind_code") in ("reevaluation", "renewal"):   # 제출 기한은 재평가 공고와 품목 갱신에만 있다(카보머의 날짜는 USP 삭제 공식일)
-            for q in live:
+        # 기한은 재평가 공고·품목 갱신·재심사 종료(238)와 자기 적합판정서 만료 예정(238)에만 있다(카보머의 날짜는 USP 삭제 공식일).
+        # 적합판정서는 제조소의 것이라 이어진 제품이 없다 — 품목 자리를 비워 한 번만 센다.
+        if s.get("kind_code") in ("reevaluation", "renewal", "reexam", "cert"):
+            for q in live or ([""] if s["kind_code"] == "cert" else []):
                 out += item_todos(s, q, today, starts.get(q, m["since"]))
     return out
 

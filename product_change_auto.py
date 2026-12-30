@@ -419,6 +419,16 @@ class Db:
             raise ReadFail(f"{fn} HTTP {r.status_code} {msg[:160]}")
         return r.json() if r.text else None
 
+    def consign_unread(self) -> list[tuple[Doc, Result]]:
+        """범위나 기간을 읽지 못한 위탁 제조소 처분(238). 238 이 아직 없으면 빈 목록."""
+        r = self.http.post(self.base + "rpc/mfds_consign_report", headers=self.h, json={}, timeout=120)
+        if r.status_code == 404:
+            return []
+        if r.status_code >= 300:
+            raise ReadFail(f"mfds_consign_report HTTP {r.status_code}")
+        return [(Doc(id=u["id"], source="stored", kind="admin-action", date=u["date"], title=u["title"], url=u.get("url") or ""),
+                 Result("hold", why="위탁 제조소 처분: " + u["why"])) for u in (r.json() or {}).get("unread") or []]
+
     def state(self) -> dict[str, Any]:
         rows = self.get("mfds_permit_sync_state", job=f"eq.{JOB}", select="state")
         return (rows[0].get("state") or {}) if rows else {}
@@ -560,6 +570,10 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         for d, r in auto:
             r.why = f"하루에 {len(auto)}건이 걸렸다. 원천이나 규칙을 먼저 본다"
         held, auto = held + auto, []
+    try:
+        held += [x for x in db.consign_unread() if x[0].id not in reviewed]
+    except Exception as e:  # noqa: BLE001
+        late["consign"] = why(e)
     if auto and not screen_ready():
         out["error"] = "회원 화면이 auto 표시를 아직 읽지 않는다"
     signals = [to_signal(d, r, paired.get(d.id)) for d, r in auto]

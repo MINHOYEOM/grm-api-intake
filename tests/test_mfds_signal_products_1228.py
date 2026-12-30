@@ -328,6 +328,7 @@ class ToolTest(unittest.TestCase):
             def __init__(self, *_a: object) -> None: ...
             def upsert(self, table: str, rows: list[dict]) -> None: saved.append((table, rows))
             def present(self) -> dict: return present or {"signal_product": True, "own_recalls": True}
+            def save_stops(self, rows: list[dict], seen: int) -> None: ...
 
         def run(*_a: object, **_k: object) -> dict:
             ran.append(1)

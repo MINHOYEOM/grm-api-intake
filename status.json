@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T01:15:46Z",
+ "generated_at": "2026-12-30T01:24:30Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52653862396,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-30T01:21:51Z",
+    "updatedAt": "2026-12-30T01:22:16Z",
+    "headBranch": "main",
+    "displayTitle": "483 지적 번호를 저장 원문대로 바로잡고 뜻이 틀린 국문 표제 2건을 고친다 (#2913)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653862396"
+   },
+   {
+    "databaseId": 52653845268,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T01:21:44Z",
+    "updatedAt": "2026-12-30T01:21:52Z",
+    "headBranch": "claude/mhra-summary-only-1229",
+    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653845268"
+   },
+   {
+    "databaseId": 52653837766,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T01:21:40Z",
+    "updatedAt": "2026-12-30T01:21:50Z",
+    "headBranch": "fix/findings-refresh-1230",
+    "displayTitle": "화면 갱신 묶음을 멈춘 시험 3개를 고친다 (조항 사례 지문 · 지적 차례)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653837766"
+   },
+   {
+    "databaseId": 52653697569,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-30T01:20:43Z",
+    "updatedAt": "2026-12-30T01:22:07Z",
+    "headBranch": "main",
+    "displayTitle": "지적 문장 검색이 통합 검색과 같은 말 맞추기를 쓰게 하고, 옛 업체 주소 3개를 잇는다 (#2915)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653697569"
+   },
+   {
     "databaseId": 52651262004,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "claude/search-fn-227",
     "displayTitle": "231: 통합 검색 함수(한 번에 답하고 저장) + 뜻이 다른 용어 연결 55건 삭제 (미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52651262004"
-   },
-   {
-    "databaseId": 52651059592,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T01:02:37Z",
-    "updatedAt": "2026-12-30T01:09:59Z",
-    "headBranch": "main",
-    "displayTitle": "업체 화면: 캐나다 보고서만 있는 업체에도 도시를 적는다 (#2910)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52651059592"
-   },
-   {
-    "databaseId": 52651035897,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T01:02:27Z",
-    "updatedAt": "2026-12-30T01:07:54Z",
-    "headBranch": "fix/findings-search-words-1230",
-    "displayTitle": "지적 문장 검색이 통합 검색과 같은 말 맞추기를 쓰게 하고, 옛 업체 주소 3개를 잇는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52651035897"
-   },
-   {
-    "databaseId": 52650963543,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T01:01:56Z",
-    "updatedAt": "2026-12-30T01:07:31Z",
-    "headBranch": "claude/mhra-summary-only-1229",
-    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52650963543"
-   },
-   {
-    "databaseId": 52643418205,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T00:11:09Z",
-    "updatedAt": "2026-12-30T00:19:24Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2917)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52643418205"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52653903639,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T01:22:08Z",
+    "updatedAt": "2026-12-30T01:22:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653903639"
+   },
+   {
     "databaseId": 52652139416,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52549230200"
-   },
-   {
-    "databaseId": 52547857066,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T15:03:25Z",
-    "updatedAt": "2026-12-29T15:03:50Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52547857066"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52653862346,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T01:21:51Z",
+    "updatedAt": "2026-12-30T01:22:46Z",
+    "headBranch": "main",
+    "displayTitle": "483 지적 번호를 저장 원문대로 바로잡고 뜻이 틀린 국문 표제 2건을 고친다 (#2913)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653862346"
+   },
    {
     "databaseId": 52650976913,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 부정이 걸리는 곳이 틀린 국문 42글 고침 (표제 18, 상세 24) (#2896)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52445447137"
-   },
-   {
-    "databaseId": 52442641504,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-29T03:39:25Z",
-    "updatedAt": "2026-12-29T03:42:58Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 식약처 실사 63건 국문을 원문의 요구('~할 것')대로 고침 (초안, 승인 뒤 적용) (#2864)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52442641504"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

@@ -15,7 +15,7 @@
       "quotes": [
         { "finding_id": "finding-64daaa4cf74b1b3a83081bab", "raw_signal_id": "rawsig-23e0192a9f1281c1d56e56a5", "document_id": "ceaed256bdd9", "source": "FDA Warning Letter",
           "firm": "Naturich Cosmetique Labs", "date": "2025-10-07",
-          "quote_ko": "귀사는 용수 생산 공정이 의도한 용도에 적합한 품질의 용수를 일관되게 생산하는 시스템임을 보장하도록 적절히 밸리데이션하지 않았다.",
+          "quote_ko": "귀사는 시스템이 의도한 용도에 적합한 품질의 용수를 일관되게 생산하도록 보장하기 위해 용수 생산 공정을 적절히 밸리데이션하지 않았다.",
           "quote_en": "You failed to adequately validate your water production process to ensure the system was consistently producing water of appropriate quality for its intended use." },
         { "finding_id": "finding-c4c21b804d21ff26bcd19969", "raw_signal_id": "rawsig-885289dbb70441b589066faa", "document_id": "75b2e0175fac", "source": "FDA Warning Letter",
           "firm": "Nature’s Fusions LLC", "date": "2025-07-22",
@@ -82,7 +82,7 @@
   ],
   "clauses": [
     { "key": "21 CFR 211.100(a)", "finding_id": "finding-c9e79dfdc168955d96271cf0", "firm": "Medical Chemical Corporation", "date": "2025-07-22",
-      "quote_ko": "귀사는 제조하는 의약품이 표방하거나 표시된 확인, 함량, 품질 및 순도를 갖도록 보증하기 위한 생산 및 공정 관리의 적절한 서면 절차를 수립하지 않았다",
+      "quote_ko": "귀사는 제조하는 의약품이 표방하거나 표시한 동일성, 함량, 품질 및 순도를 갖추도록 보장하기 위한 생산 및 공정 관리에 관한 적절한 서면 절차를 수립하지 않았다",
       "quote_en": "Your firm failed to establish adequate written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess",
       "note_ko": "물 시스템 밸리데이션이 없고 원료인 물의 총유기탄소 시험을 하지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "Lacking water system validation and not conducting total organic carbon testing of component water was cited under this clause." },

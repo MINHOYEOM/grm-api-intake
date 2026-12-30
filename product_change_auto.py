@@ -14,6 +14,7 @@
   다음 실행은 그 원천이 마지막으로 성공한 날의 3일 전부터 다시 읽는다. 읽은 글은 못 읽은 원천과 상관없이 넣는다.
 
 이슈에 이미 적은 게시판 글은 붙임을 날마다 다시 받지 않는다. --backfill 과, 규칙 파일이 바뀐 뒤 첫 --apply 실행은 다시 읽는다.
+  사람이 확인을 끝낸 줄(product_change_closed.json)은 이슈에서 뺀다. 허가 자료나 원문이 달라지면 다시 올린다.
   날마다 도는 실행은 최근 글(--days)만 보므로, 그보다 오래된 글까지 새 규칙으로 보려면 --backfill 로 돌린다.
 
 막는 것
@@ -34,12 +35,14 @@ import re
 import sys
 import time
 from collections import defaultdict
+from dataclasses import replace
 from html import unescape
 from pathlib import Path
 from typing import Any, Callable, Iterable
 from urllib.parse import quote
 
 import product_change_candidates as pcc
+import product_change_closed as closed
 import product_change_rules as rules
 from product_change_rules import Doc, Result
 
@@ -136,6 +139,36 @@ def read_board_doc(doc: Doc, get: Callable[[str], bytes]) -> bool:
     doc.page, doc.text = page, ma.fulltext(raw)
     doc.complete = bool(page) and (not files or status == ma.STATUS_OK)
     return "fetch-fail" not in status
+
+
+def read_page(url: str, get: Callable[[str], bytes]) -> str:
+    """확인을 끝낸 글의 화면 지문(본문과 붙임 목록). 붙임은 받지 않는다."""
+    import mfds_attachment as ma
+    try:
+        page, files = ma.parse_board_page(get(url).decode("utf-8", "replace"), url)
+    except ma.Blocked:
+        raise ReadFail("식약처가 요청을 막음") from None
+    except ma.FetchError:
+        raise ReadFail("화면을 받지 못했다") from None
+    if not page:
+        raise ReadFail("화면에서 본문을 찾지 못했다")
+    return closed.page_print(page, files)
+
+
+def closed_pages(shut: list[closed.Closed], today: dt.date) -> tuple[dict[str, str], str]:
+    """({글: 지문}, 받지 못한 까닭). 받지 못한 글은 닫은 채로 두고 다음 실행이 다시 받는다."""
+    get, out, bad = board_get(), {}, []
+    for c in shut:
+        if (today - dt.date.fromisoformat(max(r.checked_on for r in c.rows))).days > closed.PAGE_DAYS:
+            continue
+        time.sleep(1)
+        try:
+            out[c.doc] = read_page(c.url, get)
+        except ReadFail as e:
+            bad.append(f"{c.doc} {e}")
+            if "막음" in str(e):
+                break
+    return out, "; ".join(bad)
 
 
 def board_search(page_dir: str, word: str, get: Callable[[str], bytes]) -> list[tuple[str, str, str]]:
@@ -537,8 +570,7 @@ def build_permits(rows: Iterable[dict[str, Any]], codes: dict[str, str]) -> rule
 
 
 # ── 이슈 ────────────────────────────────────────────────────────────────────────────────────────────────
-def _cell(text: str) -> str:
-    return re.sub(r"\s+", " ", text).replace("|", "/").replace("@", "@\u200b").strip()
+_cell = closed.cell
 
 
 def _linked(d: Doc) -> str:
@@ -584,7 +616,7 @@ def kp_finished(doc_id: str, row: str, read_no: set[str]) -> bool:
 
 
 def issue_body(told: str, held: list[tuple[Doc, Result]], finished: Callable[[str, str], bool],
-               unmatched: list[tuple[Doc, Result]], reread: Iterable[Doc]) -> str:
+               unmatched: list[tuple[Doc, Result]], reread: Iterable[Doc], shut: Iterable[closed.Closed] = ()) -> str:
     """이슈 본문을 지금 남은 글만으로 새로 쓴다. 이번에 읽지 않은 앞 글은 그대로 옮기고, 끝난 글(finished)만 뺀다.
     뺀 글의 번호는 보이지 않는 줄에 남긴다. 다음 실행이 다시 새 글로 알리지 않게 하고, 댓글에 남은 줄을 되살리지 않게 한다."""
     now = {d.id: _row(d, r) for d, r in held}
@@ -595,8 +627,12 @@ def issue_body(told: str, held: list[tuple[Doc, Result]], finished: Callable[[st
     # 뺀 줄: 주소로 알아본다. 이번에 다시 읽은 공고는 새 결과로 바꾼다
     lines_by_url = {m.group(1): m.group(0) for m in reversed(list(re.finditer(r"^- \[.*?\]\((https://[^)\s]+)\) \d{4}-\d\d-\d\d: .*?(?=\r?$)", told, re.M)))}
     again = {d.url for d in reread}
-    lines_by_url = {**{u: v for u, v in lines_by_url.items() if u not in again}, **{d.url: _unmatched_line(d, r) for d, r in unmatched}}
-    if not rows and not done and not lines_by_url:
+    by = {c.url: c for c in shut}
+    lines_by_url = {u: x for u, v in lines_by_url.items() if u not in again and (x := closed.strip(v, by[u]) if u in by else v)}
+    for d, r in unmatched:                      # 다시 읽지 않은 글의 줄은 다시 봐야 하는 닫은 줄이다. 남아 있던 줄 뒤에 붙인다
+        old = lines_by_url.get(d.url)
+        lines_by_url[d.url] = f"{old}, " + ", ".join(map(_cell, r.unlinked)) if old else _unmatched_line(d, r)
+    if not rows and not done and not lines_by_url and not told.strip():     # 이슈가 있으면 0건이라고 새로 써야 워크플로가 닫는다
         return ""
     lines = [f"회원에게 내보내지 않은 글 가운데 지금 남은 {len(rows)}건입니다. 원문과 까닭을 확인해 주세요. 이 본문은 실행할 때마다 새로 쓰고, 새로 찾은 글은 댓글로 알립니다."]
     if rows:
@@ -648,7 +684,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         today: dt.date | None = None, readers: dict[str, Callable] | None = None) -> dict[str, Any]:
     today = today or today_kst()
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    rd = {"board": read_boards, "fr": read_fr, "stored": lambda since: db_stored(db, since), **(readers or {})}
+    rd = {"board": read_boards, "fr": read_fr, "stored": lambda since: db_stored(db, since), "closed": closed_pages, **(readers or {})}
     state = db.state()
     src: dict[str, dict[str, Any]] = {k: dict(v) for k, v in (state.get("sources") or {}).items()}
     late: dict[str, str] = {}
@@ -685,6 +721,11 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     attempt("stored", lambda since: (rd["stored"](since), intake_read(intake, today)))
 
     permits = db.permits()
+    shut = closed.load()
+    pages, missing = rd["closed"](shut, today) if shut else ({}, "")
+    if missing:
+        late["closed"] = missing
+    again = closed.reopened(shut, permits, pages)
     auto, held = [], []
     skipped: set[str] = set()
     kp_drafts = 0
@@ -749,15 +790,22 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         db.set_state({"sources": src, "last_ok": last, "rules": state.get("rules", "") if "board" in late else rules_print()})
     new = [(d, r) for d, r in held if f"`{d.id}`" not in told]
     out["new_held"] = [d.id for d, _r in new]
-    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title", "monograph", "confirmed") and r.unlinked]
-    fresh = [(d, r) for d, r in unmatched if _unmatched_line(d, r) not in told]
+    by_doc = {c.doc: c for c in shut}
+    unmatched = [(d, x) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title", "monograph", "confirmed")
+                 and (x := replace(r, unlinked=closed.left(r.unlinked, by_doc.get(d.id), again.get(d.id, {})))).unlinked]
+    read_now = {d.id for d, _r in auto}
+    unmatched += [(Doc(c.doc, "MFDS", "", c.date, c.title, c.url), Result("auto", unlinked=[closed.mark(row, w) for row, w in again[c.doc].items()]))
+                  for c in shut if c.doc in again and c.doc not in read_now]
+    fresh = [(d, r) for d, r in unmatched if _unmatched_line(d, r) not in told and not all(_cell(u) in told for u in r.unlinked)]
     out["markdown"] = markdown(new, late, fresh) if new or fresh else ""
     finished = reviewed | known | loaded | skipped
     if "loaded" in out:         # 넣은 뒤에만 끝난 글이다
         finished |= {d.id for d, _r in auto} | folded | {d.id for d, _of, _w in copies}
-    out["issue"] = issue_body(told, held, lambda i, line: i in finished or any(m in line for m in listed) or kp_finished(i, line, read_no), unmatched, [d for d, _r in auto])
+    out["issue"] = issue_body(told, held, lambda i, line: i in finished or any(m in line for m in listed) or kp_finished(i, line, read_no), unmatched, [d for d, _r in auto], shut)
     out["issue_rows"] = len(told_rows(out["issue"]))
-    out["summary"] = markdown(held, late, unmatched, copies)
+    out["summary"] = markdown(held, late, unmatched, copies) + closed.summary(shut, again)
+    out["closed"] = {k: sum(r.kind == k for c in shut for r in c.rows) for k in closed.KINDS}
+    out["reopened"] = {k: len(v) for k, v in again.items()}
     return out
 
 

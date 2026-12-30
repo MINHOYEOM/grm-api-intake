@@ -25,6 +25,12 @@ INTAKE = {"schema": "grm-intake-counts/v1", "created_at": "2026-12-29T19:00:00Z"
           "ran": list(a.INTAKE_KEYS), "sources": [{"key": k, "fetched": 0} for k in a.INTAKE_KEYS]}
 
 
+def setUpModule():          # 닫은 줄(product_change_closed)은 제 시험에서 본다. 여기서 식약처 화면을 받지 않게 한다
+    p = mock.patch.object(a.closed, "load", return_value=[])
+    p.start()
+    unittest.addModuleCleanup(p.stop)
+
+
 class FakeDb:
     def __init__(self, state=None, loaded=(), drafts=(), notices=(), issued=()):
         self.old_drafts, self.old_notices, self.law = list(drafts), list(notices), dict(issued)
@@ -468,7 +474,8 @@ class Issue(unittest.TestCase):
         self.assertIn("없는정", out["issue"])
         self.assertEqual(out["markdown"], "")
         body = a.issue_body(line, [], lambda i, x: False, [], [d])                           # 다시 읽어 모두 이어지면 지운다
-        self.assertEqual(body, "")
+        self.assertNotIn("없는정", body)
+        self.assertIn("남은 0건", body)                                                       # 빈 글이면 워크플로가 본문을 새로 쓰지도 이슈를 닫지도 못한다
 
     def test_full_list_rows_leave_when_the_list_no_longer_has_them(self):
         told = a.markdown([(doc("처분", id="x1", url="https://a.b/1"), r.Result("hold", why="위탁 제조소 처분: 기간을 읽지 못했다"))], {})

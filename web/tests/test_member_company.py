@@ -6,6 +6,7 @@
 import contextlib
 import io
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -73,6 +74,25 @@ class SwitchTest(unittest.TestCase):
                 files, out = self.files("local")
         self.assertEqual(files, [])
         self.assertIn("member-company-local.js", out)
+
+    @unittest.skipUnless(shutil.which("bash"), "bash 없음")
+    def test_server_save_waits_for_the_privacy_policy_date(self):
+        # 배포 단계가 KST 날짜를 보고, 계정 저장 시행일 전에는 '1' 을 'local' 로 내린다(배포는 멈추지 않는다).
+        y = (WEB_DIR.parent / ".github" / "workflows" / "grm-web-deploy.yml").read_text(encoding="utf-8")
+        block = y[y.index("# member-date-gate:start"):y.index("# member-date-gate:end")]
+        self.assertIn('MEMBER_SERVER_FROM="2027-01-29"', block)
+        script = "\n".join(l.strip() for l in block.splitlines()) + '\nprintf "%s" "$GRM_MEMBER_COMPANY"\n'
+        for today, value, want, warned in (("2026-12-30", "1", "local", True), ("2027-01-28", "1", "local", True),
+                                           ("2027-01-29", "1", "1", False), ("2027-01-28", "local", "local", False),
+                                           ("2026-12-30", "", "", False), ("2027-02-01", "local", "local", False)):
+            # date 는 함수로 바꿔 그날로 고정한다(TZ=Asia/Seoul 을 받는지까지 본다)
+            fake = f'date() {{ [ "$TZ" = "Asia/Seoul" ] && [ "$1" = "+%F" ] && echo {today} || echo bad; }}\n'
+            r = subprocess.run([shutil.which("bash"), "-c", fake + script], capture_output=True, text=True, encoding="utf-8",
+                               env={**os.environ, "GRM_MEMBER_COMPANY": value}, timeout=30)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            lines = r.stdout.splitlines()
+            self.assertEqual(lines[-1] if lines and not lines[-1].startswith("::") else "", want, (today, value))
+            self.assertEqual(any(l.startswith("::warning::") for l in lines), warned, (today, value))
 
     def test_sample_companies_are_made_up(self):
         names = re.findall(r'(?:entp_name|cnsgn_manuf): "([^"]+)"', SAMPLE)

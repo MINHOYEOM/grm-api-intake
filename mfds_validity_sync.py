@@ -47,6 +47,8 @@ PROBES = {
     "dmf": ("15057075", "https://apis.data.go.kr/1471000/MdcDmfInfoService02/getMdcDmfList02"),
     "quasi": ("15095679", "https://apis.data.go.kr/1471000/QdrgPrdtPrmsnInfoService03/getQdrgPrdtPrmsnInfoInq03"),
 }
+# 대조: 기존에 쓰던 허가정보(15095677). 새 키가 여기서도 '등록되지 않은 키'면 키 자체, 다른 답이면 서비스 신청 쪽이다
+CONTROL = ("15095677", "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08")
 PROBE_ROWS = 20
 DATE_SAMPLES = 8
 KEY_ENVS = ("DATA_GO_KR_SERVICE_KEY_2", "DATA_GO_KR_SERVICE_KEY")
@@ -88,6 +90,48 @@ class AuthError(ApiError):
     """포털이 키나 권한을 거절했다. 까닭만 담는다."""
 
 
+def _char_kinds(s: str) -> list[str]:
+    kinds = {"upper": str.isupper, "lower": str.islower, "digit": str.isdigit}
+    out = {k for ch in s for k, f in kinds.items() if ch.isascii() and f(ch)}
+    out |= {"symbol:" + ch for ch in s if ch.isascii() and not ch.isalnum()}   # 기호 종류만(+ / = % 등)
+    if any(not ch.isascii() for ch in s):
+        out.add("non_ascii")
+    return sorted(out)
+
+
+def key_shape(k: str) -> dict[str, Any]:
+    """포털 일반 인증키의 알려진 꼴 가운데 어느 것인지. 꼴 이름과 '잘렸을 수 있음'만 — 글자 수·글자는 남기지 않는다."""
+    k = k.strip()
+    if not k:
+        return {"shape": "empty"}
+    if "%" in k:
+        return {"shape": "encoded", "maybe_cut": bool(re.search(r"%[0-9A-Fa-f]?$", k))}
+    if re.fullmatch(r"[0-9a-fA-F]+", k):
+        return {"shape": "hex64" if len(k) == 64 else "hex", "maybe_cut": len(k) != 64}
+    if re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", k):
+        return {"shape": "base64" + ("_padded" if k.endswith("=") else ""), "maybe_cut": len(k) % 4 != 0}
+    return {"shape": "none"}
+
+
+def key_check(key_name: str) -> dict[str, Any]:
+    """붙여넣기 점검 — 같음/다름·있음/없음만. 값·글자 수·일부 글자는 남기지 않는다."""
+    from urllib.parse import unquote
+    raw = os.environ.get(key_name, "")
+    old_raw = os.environ.get("DATA_GO_KR_SERVICE_KEY", "")
+    k = raw.strip()
+    k = unquote(k) if "%" in k else k
+    old = old_raw.strip()
+    old = unquote(old) if "%" in old else old
+    res: dict[str, Any] = {"shape": key_shape(raw), "old_shape": key_shape(old_raw) if old_raw else None,
+                           "had_outer_whitespace": raw != raw.strip(),
+                           "has_inner_whitespace": any(ch.isspace() for ch in k)}
+    if key_name != "DATA_GO_KR_SERVICE_KEY" and old:
+        res.update({"same_length_as_old": len(k) == len(old),
+                    "same_char_kinds_as_old": _char_kinds(k) == _char_kinds(old),
+                    "same_value_as_old": k == old})
+    return res
+
+
 def service_key() -> tuple[str, str]:
     """(키, 쓴 비밀값 이름). 이름만 결과에 남긴다.
 
@@ -95,7 +139,9 @@ def service_key() -> tuple[str, str]:
     Encoding 꼴(%2B·%3D 등)이 들어 있으면 풀어서 쓴다 — 두 번 인코딩되면 포털은 '등록되지 않은 키'라고 답한다.
     """
     from urllib.parse import unquote
-    for name in KEY_ENVS:
+    # GRM_KEY_ENVS 로 읽을 비밀값 이름(쉼표)을 고를 수 있다 — 키 확인 때 기존 키만 써 보려고
+    names = tuple(n.strip() for n in os.environ.get("GRM_KEY_ENVS", "").split(",") if n.strip() in KEY_ENVS) or KEY_ENVS
+    for name in names:
         k = os.environ.get(name, "").strip()
         if k:
             return (unquote(k) if "%" in k else k), name
@@ -262,7 +308,7 @@ def _xml_to_dict(text: str) -> dict[str, Any]:
 
 def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) -> dict[str, Any]:
     """한 쪽(PROBE_ROWS 줄)만. 결과에는 칸 이름·숫자·날짜 꼴 칸의 날짜 값만."""
-    res: dict[str, Any] = {"dataset": PROBES[name][0], "ok": False}
+    res: dict[str, Any] = {"dataset": PROBES.get(name, CONTROL)[0], "ok": False}
     try:
         resp = http_get(url, params={"serviceKey": key, "type": "json", "numOfRows": PROBE_ROWS, "pageNo": 1}, timeout=60)
     except Exception as e:  # noqa: BLE001
@@ -270,12 +316,12 @@ def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) ->
         return res
     text = resp.text or ""
     res["http"] = resp.status_code
-    why = auth_reason(text[:2000])
+    why = auth_reason(text)
+    res["codes"] = sorted(set(_CODE_WORD.findall(text)) - _NOT_CODES)   # 오류 코드 낱말만(값 아님)
     if why or resp.status_code in (401, 403):
         res["error"] = why or f"HTTP {resp.status_code}"
         res["auth"] = True
         return res
-    res["codes"] = sorted(set(_CODE_WORD.findall(text[:1500])) - _NOT_CODES)[:8]
     try:
         data = _xml_to_dict(text) if text.lstrip().startswith("<") else resp.json()
         res["format"] = "xml" if text.lstrip().startswith("<") else "json"
@@ -424,7 +470,8 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
         http_get: Callable[..., Any] | None = None) -> tuple[int, dict[str, Any]]:
     key, key_name = service_key()
     out: dict[str, Any] = {"mode": args.mode, "apply": bool(args.apply), "ok": False, "source": PAGE, "key_secret": key_name,
-                           "key_form": "encoded" if "%" in os.environ.get(key_name, "") else "plain"}
+                           "key_form": "encoded" if "%" in os.environ.get(key_name, "") else "plain",
+                           "key_check": key_check(key_name) if key_name else {}}
     if not key:
         out["error"] = "DATA_GO_KR_SERVICE_KEY_2·DATA_GO_KR_SERVICE_KEY 없음"
         return 2, out
@@ -433,8 +480,20 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
             out["error"] = "probe 는 저장하지 않는다"
             return 2, out
         from grm_common import kr_egress_get
-        out["probes"] = {n: probe_one(n, u, key, http_get=http_get or kr_egress_get) for n, (_d, u) in PROBES.items()}
+        g = http_get or kr_egress_get
+        out["probes"] = {n: probe_one(n, u, key, http_get=g) for n, (_d, u) in PROBES.items()}
         out["ok"] = all(p["ok"] for p in out["probes"].values())
+        # 대조(ok 에는 넣지 않는다): 같은 키로 기존 허가정보, 그리고 기존 키로 기존 허가정보(길이 성한지)
+        ctrl = {"permit_with_this_key": probe_one("control", CONTROL[1], key, http_get=g)}
+        from urllib.parse import unquote
+        for other in KEY_ENVS:
+            ov = os.environ.get(other, "").strip()
+            if ov and other != key_name:
+                ctrl["permit_with_" + other] = probe_one("control", CONTROL[1], unquote(ov) if "%" in ov else ov, http_get=g)
+                out["other_key_shape"] = {other: key_shape(ov)}
+        for c in ctrl.values():
+            c.pop("date_samples", None); c.pop("keys", None); c.pop("dropped_keys", None)
+        out["controls"] = ctrl
         return (0 if out["ok"] else 2), out
     if args.mode == "survey" and args.apply:
         out["error"] = "survey 는 저장하지 않는다"
@@ -511,6 +570,11 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--mode", choices=("probe", "survey", "full"), default="survey")
     p.add_argument("--apply", action="store_true", help="full 일 때만: Supabase 에 저장")

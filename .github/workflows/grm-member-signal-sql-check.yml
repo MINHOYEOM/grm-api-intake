@@ -129,6 +129,9 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_gmp_test -f tests/sql/member_signal_gmp_notice.sql
           sudo -u postgres psql -X -At -d member_gmp_test -c 'select j from t.mail' > /tmp/mail_gmp.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_gmp.json --no-gmp-notice
+          # 245 를 아직 올리지 않은 자리(244 까지): 245·247 줄만 '적용 대기', 나머지는 모두 '맞음' — 운영에 245 가 늦게 올라가도 확인문이 틀리지 않는다
+          sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_gmp_test -f web/migrations/checks/member_signal_order.sql > /tmp/order_pre245.txt; cat /tmp/order_pre245.txt
+          test "$(grep -c ' 맞음$' /tmp/order_pre245.txt)" = 11 && test "$(grep -cE '^(245|247) .* 적용 대기$' /tmp/order_pre245.txt)" = 2 && test "$(wc -l < /tmp/order_pre245.txt)" = 13
           # 245 품목허가 유효기간·갱신 신청 기한 — 244 까지 시험한 자리에 얹는다
           sudo -u postgres createdb member_validity_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_validity_test -f tests/sql/mfds_permit_validity.sql

@@ -15,6 +15,10 @@
 --
 -- 확인: 끝나고 아래를 실행한다(읽기만 한다). 모든 줄이 '맞음'이어야 한다.
 --   '빠짐' = 뒤의 것이 지워졌거나 아직 적용하지 않았다. '겹침' = 두 번 들어갔다. 둘 다 236 부터 다시 한다.
+--   '적용 대기' = 저장소에는 있고 운영에는 아직 올리지 않은 migration. 그 migration 이 만드는 함수가 없을 때만 나온다.
+--     ★245 는 main 에 먼저 들어가고 운영 적용은 칸 이름을 확인한 뒤다(12-31). 그 사이 245 줄은 '적용 대기'가 정상이다. 247 도 화면이 나갈 때까지 그렇다.
+--     245 는 member_signal_list_for 의 자리 둘만 바꾸고, 246(해외 허가)·247(제조사 등록)이 만들거나 바꾸는 함수와 겹치지 않는다.
+--     그래서 운영에 246·247 이 245 보다 먼저 올라가도 된다. 245 는 나중에 혼자 올려도 되고, 올린 뒤 245 줄이 '맞음'이 된다.
 
 with want(migration, func, mark) as (values
   (236, 'member_signal_list_for', $m$'kind_code', 'case'$m$),
@@ -30,11 +34,15 @@ with want(migration, func, mark) as (values
   (244, 'member_signal_list_for', 'public.member_signal_gmp_notice('),
   (245, 'member_signal_list_for', 'public.member_signal_renewals('),
   (247, 'member_signal_gmp_notice', '247: 허가 제품이 없는 제조사도')
+), pending(migration, needs) as (values
+    (245, 'public.member_signal_renewals(text[])'),
+    (247, 'public.member_firm_sites(text)')
 ), have as (
   select p.proname::text as func, pg_get_functiondef(p.oid) as body from pg_proc p
    where p.pronamespace = 'public'::regnamespace and p.proname in (select func from want)
 )
 select w.migration, w.func,
-       case coalesce((length(h.body) - length(replace(h.body, w.mark, ''))) / length(w.mark), 0) when 1 then '맞음' when 0 then '빠짐' else '겹침' end as state
+       case when exists (select 1 from pending d where d.migration = w.migration and to_regprocedure(d.needs) is null) then '적용 대기'
+       else case coalesce((length(h.body) - length(replace(h.body, w.mark, ''))) / length(w.mark), 0) when 1 then '맞음' when 0 then '빠짐' else '겹침' end end as state
   from want w left join have h on h.func = w.func
  order by w.migration, w.func;

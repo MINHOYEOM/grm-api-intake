@@ -333,12 +333,19 @@ def intake_ok(rec: Any, sources: tuple[str, ...] = INTAKE_SOURCES) -> tuple[bool
     if not rec.get("created_at"):
         return False, "수집 시각 없음"
     active = set(rec.get("active") or [])
+    ran = rec.get("ran")   # 실제로 돈 원천(12-30 에 더한 칸). active 는 --sources 토큰뿐이라 ENABLE_* 로 켠 식약처 원천이 없다
     rows = {r.get("key"): r for r in rec.get("sources") or [] if isinstance(r, dict)}
     for key in sources:
-        if key not in active or key not in rows:
+        if key not in rows:
             return False, f"{key} 를 읽지 않음"
         if rows[key].get("error"):
             return False, f"{key} 오류"
+        if key in active or (isinstance(ran, list) and key in ran):
+            continue
+        # 'ran' 칸이 없는 옛 기록: 오류 없이 1건 이상 받았으면 읽은 것이다. 0건은 읽었다고 하지 않는다(안 돈 것과 가를 수 없다).
+        if not isinstance(ran, list) and int(rows[key].get("fetched") or 0) >= 1:
+            continue
+        return False, f"{key} 를 읽지 않음"
     return True, "ok"
 
 

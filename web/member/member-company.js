@@ -198,6 +198,7 @@
   // ── 알림 메일 ─────────────────────────────────────────────
   // mail.d: 없음 = 아직 모름, null = 확인하지 못함. 켬·끔은 저장이 끝난 답으로만 바뀐다.
   function loadMail() {
+    if (D.local()) return;   // 브라우저에만 두는 방식: 서버에 회사가 없어 메일을 보낼 수 없다. 칸을 두지 않는다
     var who = user;
     mail = {}; drawMail();
     D.alerts().then(function (d) {
@@ -303,13 +304,13 @@
     var off = null;
     if (company) {
       off = button("mc-lnk", T("등록 해제", "Remove registration"), function () {
-        if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = T(cname(company) + " 등록과 확인함 기록, 알림 메일 설정 지우기", "Delete " + cname(company) + ", reviewed marks and email alert settings"); return; }
+        if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = D.local() ? T(cname(company) + " 등록과 확인함 기록 지우기", "Delete " + cname(company) + " and reviewed marks") : T(cname(company) + " 등록과 확인함 기록, 알림 메일 설정 지우기", "Delete " + cname(company) + ", reviewed marks and email alert settings"); return; }
         off.disabled = true;
         D.unregister().then(function () { company = null; state = null; loadMail(); if (mine === turn) go("signals"); })
           .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제하지 못했습니다. 다시 시도", "Could not remove. Try again"); });
       });
     }
-    put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv()))),
+    put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only")) : null))),
       search("mc-co", T("회사 이름", "Company name in Korean"), input),
       err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
   }
@@ -429,7 +430,7 @@
     if (g.seen.length) out.push(fold("seen", [T("확인함 ", "Reviewed "), el("b", null, N(g.seen.length)), T("건", "")], "", cards(g.seen), "mc-seen"));
     out.push(el("p", { "class": "mc-say", "aria-hidden": "true" }, said), coverage());
     if (!any && state.products.length) out.push(plain());
-    out.push(bell);
+    if (!D.local()) out.push(bell);
     put(out);
   }
   // 허가 자료 변경 — 최근 30일의 새 허가, 만료·취하, 변경. 날짜는 허가 자료에 적힌 것이다.

@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
@@ -26,6 +27,7 @@ UI = (M / "member-company.js").read_text(encoding="utf-8")
 DATA = (M / "member-company-data.js").read_text(encoding="utf-8")
 SAMPLE = (M / "member-company-sample.js").read_text(encoding="utf-8")
 LIVE_JS = (M / "member-company-source.js").read_text(encoding="utf-8")
+LOCAL_JS = (M / "member-company-local.js").read_text(encoding="utf-8")
 CASES = json.loads((WEB_DIR.parent / "tests/fixtures/member_deadline_cases.json").read_text(encoding="utf-8"))["cases"]
 ON = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_ANON_KEY": "k"}
 
@@ -53,10 +55,24 @@ class SwitchTest(unittest.TestCase):
     def test_deploy_passes_only_the_live_value(self):
         # 변수에 sample 을 잘못 넣어도 배포본에는 표본이 없다. sample 은 짓고 검사만 하는 작업에만 있다.
         y = (WEB_DIR.parent / ".github" / "workflows" / "grm-web-deploy.yml").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"GRM_MEMBER_COMPANY: (.+)", y), ["${{ vars.GRM_MEMBER_COMPANY == '1' && '1' || '' }}", "sample"])
+        self.assertEqual(re.findall(r"GRM_MEMBER_COMPANY: (.+)", y),
+                         ["${{ vars.GRM_MEMBER_COMPANY == '1' && '1' || vars.GRM_MEMBER_COMPANY == 'local' && 'local' || '' }}", "sample"])
         job = y[y.index("  member-company-build:"):]
         for word in ("wrangler", "secrets.", "upload-artifact", "deploy-pages"):
             self.assertNotIn(word, job, word)
+
+    def test_local_switch_keeps_the_choice_in_the_browser(self):
+        files, _ = self.files("local")
+        self.assertEqual(files, ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-local.js", "member-company.js"])
+        self.assertNotIn("member-company-local.js", self.files("1")[0])   # 서버 저장에는 싣지 않는다
+        with tempfile.TemporaryDirectory() as d:   # 브라우저 저장 파일만 빠지면 서버 저장으로 켜지 않고 알린다
+            for f in M.glob("member-company*"):
+                if f.name != "member-company-local.js":
+                    shutil.copy(f, d)
+            with mock.patch.object(render, "MEMBER_DIR", pathlib.Path(d)):
+                files, out = self.files("local")
+        self.assertEqual(files, [])
+        self.assertIn("member-company-local.js", out)
 
     def test_sample_companies_are_made_up(self):
         names = re.findall(r'(?:entp_name|cnsgn_manuf): "([^"]+)"', SAMPLE)
@@ -664,6 +680,112 @@ class LiveSourceTest(unittest.TestCase):
 
     def test_errors_carry_no_member_values(self):
         self.assertEqual(self.o["error"], "member: mfds_permit_items_for_firm")
+
+
+LOCAL = r"""
+const calls = [], seen = [], store = {};
+globalThis.localStorage = {getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; }};
+const FN = {
+  member_firm_search: a => ({items: [
+    {entp_key: '가상제약', entp_name: '가상제약(주)', total: 2, active: 2, sample_items: ['가상정'], numbers: [{entp_no: '1', entp_name: '가상제약(주)'}, {entp_no: '2', entp_name: '가상제약'}]},
+    {entp_key: '허가없음', entp_name: '허가없음', total: 0, active: 0, permits: false, recalls: 1, actions: 1, sample_items: [], numbers: [{entp_no: null, entp_name: '허가없음'}]}]}),
+  mfds_permit_items_for_firm: a => ({total: 1, items: [{item_seq: '200000001', item_name: '가상정', entp_name: '가상제약', entp_no: '1', cancel_name: '정상'}], synced: {at: '2026-12-29T09:40:00Z'}}),
+  mfds_permit_item_detail: a => ({item_seq: a.p_item_seq, item_name: '가상정'}),
+  member_signal_list: a => (seen.push(a.p_entp_key === undefined ? null : a.p_entp_key), {sources: [{name: 'p', ok_at: new Date().toISOString()}], items: [{id: 'n:1', title: 't', url: 'https://example.com/n', match: {seqs: ['200000001']}}]})
+};
+let auth;
+globalThis.document = {getElementById: () => ({getAttribute: k => k})};
+globalThis.supabase = {createClient: () => ({
+  auth: {onAuthStateChange: f => { auth = f; }},
+  functions: {invoke: (fn) => { calls.push(['fn:' + fn]); return Promise.resolve({data: {ok: true, status: 'none'}}); }},
+  rpc: (fn, args) => { calls.push([fn, args]); return FN[fn] ? Promise.resolve({data: JSON.parse(JSON.stringify(FN[fn](args)))}) : Promise.resolve({error: {message: 'no'}}); }
+})};
+%s
+%s
+%s
+(async () => {
+  const D = GRM_MEMBER_DATA, out = {}, tick = () => new Promise(r => setTimeout(r, 5));
+  const as = async id => { auth(id ? 'SIGNED_IN' : 'SIGNED_OUT', id ? {user: {id, email: 'x'}} : null); await tick(); };
+  D.onSession(() => {});
+  out.local = D.local();
+  await as('u1');
+  out.before = await D.registration();
+  const f = await D.searchCompanies('가상');
+  await D.register('가상제약');
+  const r = await D.registration(); out.reg = [r.company.id, r.company.entps.map(e => e.no)];
+  const s = await D.load(r.company); out.signals = s.signals.length;
+  await D.check(s, 'n:1', true);
+  D.clear(); out.checked = (await D.load(r.company)).signals[0].checked;
+  await D.register('허가없음');                         // 회사를 바꿔도 확인함은 남는다
+  out.kept = JSON.parse(store['grm-mc-local:u1']).notes['n:1'].status;
+  out.noPermits = (await D.load((await D.registration()).company)).signals.length;
+  out.alerts = await D.alerts().then(() => 'ok', () => 'off');
+  out.setAlerts = await D.setAlerts(true, 'ko').then(() => 'ok', () => 'off');
+  await as(null); out.out = await D.registration();     // 로그아웃: 앞사람 것을 읽지 않는다
+  await as('u2'); out.other = await D.registration();   // 같은 PC 의 다른 계정
+  await D.searchCompanies('가상'); await D.register('가상제약');
+  await as('u1'); out.back = (await D.registration()).company.id;
+  out.keys = Object.keys(store).sort();
+  await D.unregister(); out.after = [await D.registration(), Object.keys(store).sort()];
+  out.fns = [...new Set(calls.map(x => x[0]))].sort(); out.seen = seen;
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node 없음")
+class LocalSourceTest(unittest.TestCase):
+    """GRM_MEMBER_COMPANY=local — 처리방침에 '등록한 회사·확인함'이 적히기 전에 열 수 있게, 회원이 고른 것은 서버에 가지 않는다."""
+
+    @classmethod
+    def setUpClass(cls):
+        r = subprocess.run([shutil.which("node"), "-"], input=LOCAL % (DATA, LIVE_JS, LOCAL_JS), capture_output=True, text=True, encoding="utf-8", timeout=60)
+        if r.returncode:
+            raise AssertionError(r.stderr[-1500:])
+        cls.o = json.loads(r.stdout)
+
+    def test_member_store_functions_are_never_called(self):
+        self.assertTrue(self.o["local"])
+        self.assertEqual(self.o["fns"], ["member_firm_search", "member_signal_list", "mfds_permit_items_for_firm"])
+        code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LOCAL_JS, flags=re.S)
+        for word in ("member_item", "member_note", "member_alert", "member_data_clear", ".rpc(", "fetch(", "functions.invoke", "console."):
+            self.assertNotIn(word, code, word)
+
+    def test_signals_are_read_by_company_key_only(self):
+        # 등록한 회사도 미리 보기와 같은 길(member_signal_list(p_entp_key)) — 회원 표를 읽지 않는다.
+        self.assertTrue(self.o["seen"])
+        self.assertNotIn(None, self.o["seen"])
+        self.assertEqual(set(self.o["seen"]), {"가상제약", "허가없음"})
+
+    def test_choice_and_reviewed_marks_stay_in_this_browser(self):
+        self.assertIsNone(self.o["before"])
+        self.assertEqual(self.o["reg"], ["가상제약", ["1", "2"]])
+        self.assertEqual((self.o["signals"], self.o["checked"], self.o["kept"]), (1, True, "done"))
+
+    def test_a_company_without_licensed_products_shows_its_recalls(self):
+        self.assertEqual(self.o["noPermits"], 1)
+
+    def test_no_alert_mail(self):
+        self.assertEqual((self.o["alerts"], self.o["setAlerts"]), ("off", "off"))
+        self.assertIn("if (!D.local()) out.push(bell);", UI)
+        self.assertIn("if (D.local()) return;", UI)
+
+    def test_each_account_has_its_own_slot(self):
+        self.assertIsNone(self.o["out"])
+        self.assertIsNone(self.o["other"])
+        self.assertEqual(self.o["back"], "허가없음")   # u1 이 마지막에 고른 회사, u2 의 선택과 섞이지 않는다
+        self.assertEqual(self.o["keys"], ["grm-mc-local:u1", "grm-mc-local:u2"])
+        self.assertEqual(self.o["after"], [None, ["grm-mc-local:u2"]])
+
+    def test_account_deletion_clears_the_slot(self):
+        js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
+        ok = js[js.index('fetch(SUPA_URL + "/functions/v1/account-delete"'):]
+        ok = ok[ok.index("if (r.ok) {"):ok.index("signOut")]
+        self.assertIn('window.localStorage.removeItem("grm-mc-local:" + session.user.id)', ok)
+        self.assertIn('PREFIX = "grm-mc-local:"', LOCAL_JS)
+
+    def test_one_short_line_says_where_it_is_kept(self):
+        self.assertEqual(UI.count('T("이 브라우저에만 저장", "Saved in this browser only")'), 1)
 
 
 @unittest.skipUnless(shutil.which("node"), "node 없음")

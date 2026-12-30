@@ -104,9 +104,9 @@ jobs:
           # 회원 구독 안내(로그인 후 1회)가 뜨기 전 '이미 구독 중?'을 서버에 묻는다 — newsletter-optin 함수(status 동작)
           # 배포 뒤에 '1' 로 켠다(기본 꺼짐 — 꺼진 채 머지하면 라이브 변화 0).
           GRM_MEMBER_NUDGE_STATUS: ${{ vars.GRM_MEMBER_NUDGE_STATUS }}
-          # 회원 마이페이지(회사 등록·제품·시그널) — 자료 표와 member-company-source.js 가 들어온 뒤 '1' 로 켠다(기본 꺼짐).
-          #   '1' 만 넘긴다 — 변수에 sample 을 잘못 넣어도 표본 파일이 배포본에 실리지 않는다.
-          GRM_MEMBER_COMPANY: ${{ vars.GRM_MEMBER_COMPANY == '1' && '1' || '' }}
+          # 회원 마이페이지(회사 등록·제품·시그널) — 기본 꺼짐. 'local' = 회사 선택을 브라우저에만 둔다(서버 회원 저장 함수를 부르지 않음),
+          #   '1' = 서버에 저장. 이 둘만 넘긴다 — 변수에 sample 을 잘못 넣어도 표본 파일이 배포본에 실리지 않는다.
+          GRM_MEMBER_COMPANY: ${{ vars.GRM_MEMBER_COMPANY == '1' && '1' || vars.GRM_MEMBER_COMPANY == 'local' && 'local' || '' }}
           # 소유권 인증 토큰 — 배선해 두면 회전 시 repo var 만 바꾸면 됨(코드 수정 0). 미설정
           # var=빈 문자열 전달이지만 render._env_or_default 가 빈 값을 기본 토큰으로 흡수하므로
           # 미설정 시 메타가 사라지지 않는다(무회귀). 설정 시 그 값이 라이브 <head> 에 노출.

@@ -100,7 +100,7 @@ _EN: dict[str, Any] = {
                 ("Deadline", "2027-06-14", "Re-examination period ends", "예시겔", "MFDS"),
                 ("Cases at other companies", "2026-11-27", "4 recalls, 3 companies",
                  "Same active ingredients and form, past 12 months, latest reason: failed dissolution", "MFDS"),
-                ("Ingredient rule", "2026-12-15", "Contraindicated drug combinations, amended rule", "Active ingredient: Example B", "MFDS"),
+                ("Ingredient rule", "2026-12-15", "Ingredient-specific cautions", "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시", "MFDS"),
                 ("For reference", "2026-12-01", "Listed in the EMA nitrosamine intake table: Example B", "1 product with the same active ingredient", "EMA"),
                 ("Recalls and actions", "2026-12-18", "예시현탁액 recall", "Failed assay, lot SB24011", "MFDS")],
     "end": "Create an account, then add the company on My page",

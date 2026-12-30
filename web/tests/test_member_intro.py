@@ -125,6 +125,14 @@ class CopyTest(unittest.TestCase):
         self.assertIn('T("맡긴 제품 " + N(n) + "개", cnt(n, "product") + " made there under contract")', UI)
         self.assertIn('T("성분이 같은 제품 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient")', UI)
 
+    def test_notice_without_an_english_title_reads_like_my_page(self):
+        # 영문 제목이 없는 공고: 자동 연결이 붙이는 영문 종류 이름이 제목, 국문 원제목이 아래 줄
+        row = next(r for r in member_intro._EN["signals"] if "일부개정고시" in r[3])
+        self.assertIn(f'"{row[2]}"', (WEB_DIR.parent / "product_change_rules.py").read_text(encoding="utf-8"))
+        self.assertEqual(row[3], next(r[2] for r in member_intro._KO["signals"] if r[1] == row[1]))
+        self.assertIn('「<span lang="ko">의약품 병용금기 성분 등의 지정에 관한 규정</span>」 <span lang="ko">일부개정고시</span>',
+                      [r[3] for r in member_intro.view("en")["signals"]])
+
     def test_product_table_agrees_with_the_lists_below(self):
         for d in (member_intro._KO, member_intro._EN):
             low = lambda x: x.lower()   # noqa: E731

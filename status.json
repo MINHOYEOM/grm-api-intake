@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:59:55Z",
+ "generated_at": "2026-12-30T16:34:09Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52790764708,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T16:22:35Z",
+    "updatedAt": "2026-12-30T16:27:53Z",
+    "headBranch": "claude/mfds-permit-validity-1231",
+    "displayTitle": "품목허가 유효기간·갱신 신청 기한 받기 (245, 기본 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52790764708"
+   },
+   {
+    "databaseId": 52789584067,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T16:16:13Z",
+    "updatedAt": "2026-12-30T16:21:39Z",
+    "headBranch": "claude/foreign-permit-1231",
+    "displayTitle": "해외 허가 제품(미국·EU 중앙허가) 저장층과 받기 도구, 국내 회사 잇기 (246)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52789584067"
+   },
+   {
+    "databaseId": 52787381128,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T16:04:19Z",
+    "updatedAt": "2026-12-30T16:12:12Z",
+    "headBranch": "claude/foreign-permit-1231",
+    "displayTitle": "해외 허가 제품(미국·EU 중앙허가) 저장층과 받기 도구, 국내 회사 잇기 (246)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52787381128"
+   },
+   {
+    "databaseId": 52786951386,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T16:01:57Z",
+    "updatedAt": "2026-12-30T16:04:34Z",
+    "headBranch": "claude/foreign-permit-1231",
+    "displayTitle": "해외 허가 제품(미국·EU 중앙허가) 저장층과 받기 도구, 국내 회사 잇기 (246)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52786951386"
+   },
+   {
     "databaseId": 52784480804,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "회원 시그널: GMP 고시를 적합판정서(제조소)에 잇는다 (244, 미적용) (#2979)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52784480804"
-   },
-   {
-    "databaseId": 52784044965,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T15:45:45Z",
-    "updatedAt": "2026-12-30T15:51:52Z",
-    "headBranch": "claude/mfds-permit-validity-1231",
-    "displayTitle": "품목허가 유효기간·갱신 신청 기한 받기 (245, 기본 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52784044965"
-   },
-   {
-    "databaseId": 52780504237,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T15:26:10Z",
-    "updatedAt": "2026-12-30T15:30:39Z",
-    "headBranch": "claude/gmp-notice-cert-1231",
-    "displayTitle": "회원 시그널: GMP 고시를 적합판정서(제조소)에 잇기 (244)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52780504237"
-   },
-   {
-    "databaseId": 52777672703,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T15:10:45Z",
-    "updatedAt": "2026-12-30T15:22:59Z",
-    "headBranch": "main",
-    "displayTitle": "회원 시그널: EMA 동등성 지침 초안을 초안이라고 밝혀 잇고, 이슈 2962 해외 글 10건을 정리한다 (#2977)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777672703"
-   },
-   {
-    "databaseId": 52777025129,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-30T15:07:10Z",
-    "updatedAt": "2026-12-30T15:11:01Z",
-    "headBranch": "main",
-    "displayTitle": "마이페이지 첫 화면: 종류 거르기, 90일 안의 기한과 처분, 같은 고시 묶기 (#2974)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777025129"
    }
   ],
   "grm-scaffold-mirror.yml": [

@@ -5881,14 +5881,6 @@
      "fp_ko": "c58444296f2f"
     },
     {
-     "finding_id": "finding-e2803691791ddec73f03d1c3",
-     "quote": "the vendor approval process did not adequately consider the risk of contamination to existing products when introducing new raw materials",
-     "why": "조항은 원료 위험에 비례한 공급업체 승인을 요구하는데, 새 원료를 도입할 때 승인 절차가 기존 제품의 오염 위험을 충분히 고려하지 않았다.",
-     "quote_ko": "공급업체 승인 프로세스에서 새로운 원자재 도입 시 기존 제품에 대한 오염 위험을 적절하게 고려하지 않았습니다",
-     "fp": "314562795d36",
-     "fp_ko": "467862a5c5d4"
-    },
-    {
      "finding_id": "finding-f0ad73904de147844c5c26fd",
      "quote": "An audit report was not available or was inadequate under the raw material vendor certification program.",
      "why": "조항은 공급업체·원료 승인의 근거를 보관하라고 하는데, 원료 공급업체 인증 프로그램의 감사 보고서가 없거나 미흡했다.",

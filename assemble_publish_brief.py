@@ -39,6 +39,7 @@ import inject_slots
 import card_weight
 import firm_groups
 import inspection_card
+import source_text_policy
 from grm_taxonomy import is_out_of_scope_483
 
 # [2026-12-22] 카드 틀 점검기는 **경고만** — 불러오기에 실패해도 조립은 계속하고 경고 한 줄을 남긴다.
@@ -978,6 +979,12 @@ def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
                or (scaffold.get("brief") or {}).get("run_date_kst") or "")
     if not _pub or _pub >= _MASKED_MARK_GATE_FROM:
         report.errors.extend(lint_masked_marks_in_body(out.get("cards") or []))
+
+    # [2026-12-29 · MHRA 이용 조건] MHRA 비준수 카드의 원문 인용·위반내용·조치·제한사항(영문·번역)은 공개 브리프에
+    # 싣지 않는다 — 요약·핵심 사실·공식 링크만 남는다(source_text_policy.py). 위 검사가 끝난 뒤에 걷는다.
+    _n_withheld = sum(source_text_policy.strip_withheld_card(c) for c in out.get("cards") or [])
+    if _n_withheld:
+        report.warnings.append(f"MHRA 비준수 카드 원문 칸 {_n_withheld}곳을 걷음(이용 조건 — source_text_policy)")
 
     # [2026-12-22] 카드 유형별 고정 틀·문장 점검 — **경고만**(발행을 막지 않는다).
     # 사실 칸 표지·앞면 한 줄·점검 질문형·출처 번호·해석 맺음·상투어·삼단 나열·같은 문서 중복(brief_card_lint).

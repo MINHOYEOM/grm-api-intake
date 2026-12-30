@@ -4,10 +4,10 @@
   "category": "Other",
   "checks": [],
   "deterministic_detail": {
-    "action": "Withdrawal of current valid GMP certificates: N/a – none issued for EU GMP.\nMarketing authorisation action: The UK MAA has been withdrawn by the applicant.\nRecall of batches: No batches have been supplied to the UK or EU\nProhibition of supply: No batches to be supplied to EU markets whilst this statement of non-compliance remains in force.",
-    "additional": "The scope of this statement of non-compliance is limited to Sterile medicinal Oncology products manufactured on the 5th Floor of the No.50 Kenyan Road facility.",
+    "action": "Prohibition of supply: [fixture] example batches may not be supplied while the sample statement stands.\nRecall of batches: [fixture] none.",
+    "additional": "[Fixture text.] The sample statement covers one example product line only.",
     "authority_country": "Medicines and Healthcare products Regulatory Agency (United Kingdom)",
-    "nature": "The inspection identified a critical finding regarding sterility assurance of product. The controls in place were such that there was a significant risk that product may not be sterile and that this would not be detected due to lack of robust and repeatable aseptic and sterilisation processes. A second critical finding was identified related to contamination and degradation controls.",
+    "nature": "[Fixture text, invented for tests.] The sample report records one serious gap in sterile processing controls and a second gap in contamination controls at the example site.",
     "operations": "[ 1.1 ] Sterile Products; [ 1.1.1 ] Aseptically prepared (processing operations for the following dosage forms); [ 1.1.1.2 ] Lyophilisates; [ 1.1.1.4 ] Small volume liquids; [ 1.4 ] Other products or manufacturing activity; [ 1.4.2 ] Sterilisation of active substances/excipients/finished products:; [ 1.4.2.1 ] Filtration",
     "product_scope": "Human Medicinal Products",
     "type": "mhra_gmp_ncr_statement"
@@ -47,7 +47,7 @@
   "modality": "Biological",
   "quotes": [
     {
-      "original": "The inspection identified a critical finding regarding sterility assurance of product.",
+      "original": "[Fixture text, invented for tests.] The sample report records one serious gap in sterile processing controls and a second gap in contamination controls at the example site.",
       "translation": ""
     }
   ],

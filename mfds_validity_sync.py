@@ -45,7 +45,7 @@ API = "https://apis.data.go.kr/1471000/DrugPrdlstVldPrdInfoService01/getDrugPrdl
 PROBES = {
     "validity": ("15111775", API),
     "dmf": ("15057075", "https://apis.data.go.kr/1471000/MdcDmfInfoService02/getMdcDmfList02"),
-    "quasi": ("15095679", "https://apis.data.go.kr/1471000/QdrgPrdtPrmsnInfoService03/getQdrgPrdtPrmsnInq03"),
+    "quasi": ("15095679", "https://apis.data.go.kr/1471000/QdrgPrdtPrmsnInfoService03/getQdrgPrdtPrmsnInfoInq03"),
 }
 PROBE_ROWS = 20
 DATE_SAMPLES = 8

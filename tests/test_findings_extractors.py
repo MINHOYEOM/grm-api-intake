@@ -9,6 +9,7 @@ import unittest
 
 import findings_extractors as extractors
 import grm_findings as gf
+import source_text_policy
 
 
 GOLDEN = os.path.join(os.path.dirname(__file__), "golden")
@@ -276,9 +277,19 @@ class FindingsExtractorsTest(unittest.TestCase):
         self.assertEqual(f["firm_name"], "Genovior Biotech Corporation")
         self.assertEqual(f["site_country"], "TAIWAN")
         self.assertEqual(f["published_date"], "2023-08-30")
-        # finding_text = 위반내용(Nature) + 당국조치(Action) 병기
-        self.assertIn("critical finding regarding sterility assurance", f["finding_text"])
-        self.assertIn("Action taken/proposed by the NCA", f["finding_text"])
+        # [2026-12-29 · MHRA 이용 조건] 공개 글 = 우리가 쓴 요약(영문·국문). 위반내용·조치 원문은 싣지 않는다.
+        self.assertNotIn("critical finding regarding sterility assurance", f["finding_text"])
+        self.assertNotIn("Action taken/proposed by the NCA", f["finding_text"])
+        self.assertIn("sterility assurance", f["finding_text"])
+        self.assertTrue(f["finding_text_ko"].strip())
+        self.assertEqual(f["translation_method"], "manual")
+        self.assertFalse(source_text_policy.leaks(f["finding_text"]))
+        # finding_id 는 원문 해시 그대로 — 이미 저장된 행과 같아야 한 문서가 두 행이 되지 않는다.
+        nature = " ".join(str(_load_input("mhra_gmp_ncr")["raw"]["ncr_nature"]).split())
+        action = " ".join(str(_load_input("mhra_gmp_ncr")["raw"]["ncr_action"]).split())
+        old = gf.finding_from_raw_signal(
+            raw_signal, finding_text=f"{nature}\n\nAction taken/proposed by the NCA: {action}", ordinal=1)
+        self.assertEqual(f["finding_id"], old["finding_id"])
         # evidence_url = 세션 독립 상세 페이지(품질필터 통과)
         self.assertTrue(f["evidence_url"].endswith("/mhra/gmp/insp-gmp-5174718953344-0001-ncr"))
         self.assertEqual(gf.evidence_url_quality_error(f["evidence_url"]), "")

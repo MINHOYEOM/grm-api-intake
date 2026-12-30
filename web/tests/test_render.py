@@ -2025,8 +2025,10 @@ class WebFindingsRenderTest(unittest.TestCase):
                            '<script src="http', "<canvas"):
             self.assertNotIn(forbidden, findings_html_src, forbidden)
             self.assertNotIn(forbidden, js_src, forbidden)
-        # findings.html 은 여전히 findings.js 하나만 <script> 로 참조한다(신규 태그 無).
-        self.assertEqual(findings_html_src.count("<script"), 1)
+        # findings.html 의 <script> 는 두 검색 공용 word-match.js 와 findings.js, 이 순서로 둘뿐이다.
+        self.assertEqual(re.findall(r'<script src="\{\{ asset_root \}\}assets/([a-z-]+\.js)', findings_html_src),
+                         ["word-match.js", "findings.js"])
+        self.assertEqual(findings_html_src.count("<script"), 2)
 
     def test_ai_disclosure_mentions_translation(self):
         # AI 고지 문단에 국문 해석=AI 번역·법적 판단은 원문 기준이라는 문장이 추가됐는지.
@@ -2815,11 +2817,11 @@ class WebFindingsRenderTest(unittest.TestCase):
         self.assertIn("font-family:var(--serif)", self.html[self.html.index(".fnd-doc-firm{"):self.html.index(".fnd-doc-firm{") + 100])
 
     def test_findings_html_script_style_unchanged_scope(self):
-        """findings.html 은 여전히 findings.js 하나만 <script> 로 참조하고, 문서 카드
+        """findings.html 은 word-match.js·findings.js 둘만 <script> 로 참조하고, 문서 카드
         CSS 는 이 페이지 자체 <style> 블록에만 존재한다(grm.css 파일 자체는 건드리지
         않는다 — 별도 grm.css byte-verbatim 테스트가 이를 전역으로 보증)."""
         findings_html_src = (WEB_DIR / "templates" / "findings.html").read_text(encoding="utf-8")
-        self.assertEqual(findings_html_src.count("<script"), 1)
+        self.assertEqual(findings_html_src.count("<script"), 2)
         self.assertIn(".fnd-doc{", findings_html_src)
         self.assertIn(".fnd-doc-toggle{", findings_html_src)
 

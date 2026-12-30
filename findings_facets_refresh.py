@@ -69,6 +69,8 @@ from typing import Any
 
 import requests
 
+import source_text_policy
+
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
 import grm_findings
 
@@ -129,7 +131,8 @@ def post_search(base_url: str, anon_key: str, payload: dict[str, Any],
         timeout=timeout,
     )
     resp.raise_for_status()
-    return resp.json()
+    # [2026-12-29 · MHRA 이용 조건] DB 가 아직 옛 원문을 내려줘도 커밋되는 자료에는 요약만 실린다.
+    return source_text_policy.sanitize_search_response(resp.json())
 
 
 def _sample_view(doc: dict[str, Any], finding: dict[str, Any]) -> dict[str, Any]:

@@ -255,6 +255,8 @@ def _ncr_block(detail: dict[str, Any]) -> dict[str, Any] | None:
             items.append(it)
     else:
         items = [{"sev": f["sev"], "orig": f.get("span", ""), "text": f["ko"]} for f in llm]
+    if detail.get("type") == "mhra_gmp_ncr_statement":
+        items = []                       # [2026-12-29] MHRA 는 원문 문장(목록)을 싣지 않는다 — 등급 개수·조치만
     if items and not _counts_match(items, counts):
         items = []                       # 개수가 원문과 다르면 목록을 싣지 않는다(fail-safe)
     # 등급 순서(치명→중대→기타)로 정렬 — 원문 등장 순서는 등급 안에서 보존(안정 정렬).

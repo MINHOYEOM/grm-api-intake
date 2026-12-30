@@ -25,4 +25,11 @@ select 'TOTAL' as t, pg_size_pretty(sum(pg_total_relation_size(c.oid))) as size,
 select source, count(*), pg_size_pretty(sum(pg_column_size(i.*))) from public.foreign_permit_item i group by 1 order by 1;
 \timing on
 select jsonb_array_length(public.foreign_firm_search('pharma', 20));
-select (public.foreign_permit_items('US', (select holder_key from public.foreign_permit_firm where country = 'US' order by n_active desc limit 1))->>'total');
+select (public.foreign_permit_items('US', (select holder_key from public.foreign_permit_firm where country = 'US' order by n_permits + n_other desc limit 1))->>'total');
+\timing off
+select country, count(*) as firms, sum(n_permits) as firm_permits, sum(n_other) as other_products, sum(n_unmarked) as unmarked,
+       count(*) filter (where n_permits + n_other > 0 and n_unmarked > 0) as firms_with_both from public.foreign_permit_firm group by 1;
+select country, count(distinct public.foreign_permit_base(country, permit_no)) as permits,
+       count(distinct product_key) filter (where public.foreign_permit_base(country, permit_no) is null) as no_permit
+  from public.foreign_permit_item where is_active group by 1;
+\copy (select json_agg(f) from public.foreign_permit_firm f) to '/tmp/foreign_firms.json'

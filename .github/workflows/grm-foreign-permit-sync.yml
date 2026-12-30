@@ -63,6 +63,7 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_size -f tests/sql/foreign_permit_store.sql
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_size -f tests/sql/foreign_permit_size.sql | tee out/size.txt
           cp out_report.json out/report.json
+          cp /tmp/foreign_firms.json out/firm_permits.json
           rm out/rows.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

@@ -12,3 +12,4 @@ drop table if exists public.foreign_permit_state;
 drop table if exists public.foreign_firm_link;
 drop table if exists public.foreign_permit_firm;
 drop table if exists public.foreign_permit_item;
+drop function if exists public.foreign_permit_base(text, text);

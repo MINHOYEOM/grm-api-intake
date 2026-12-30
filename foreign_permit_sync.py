@@ -93,11 +93,12 @@ def ingr_norm(name: str) -> str:
 
 FIELDS = ("source", "product_key", "country", "permit_no", "product_name", "generic_name", "holder_name", "holder_key",
           "dosage_form", "route", "ingr_names", "ingr_strengths", "ingr_ids", "atc_code", "rx_otc", "permit_kind",
-          "status_raw", "is_active", "is_original_packager", "permit_date", "source_ref")
+          "status_raw", "is_active", "is_original_packager", "permit_date", "source_ref", "packages", "label_ids")
 
 
 def finish_row(row: dict[str, Any]) -> dict[str, Any]:
     out = {k: row.get(k) for k in FIELDS}
+    out["packages"], out["label_ids"] = out["packages"] or [], out["label_ids"] or []
     out["holder_key"] = holder_key(out["holder_name"] or "")
     out["content_sha"] = hashlib.sha256(
         json.dumps(out, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:20]
@@ -156,7 +157,36 @@ def ndc_row(r: dict, ids: dict[str, str]) -> dict[str, Any]:
         "route": sorted(r.get("route") or []), "rx_otc": RX_OTC[r["product_type"]],
         "permit_kind": _t(r.get("marketing_category")), "status_raw": "listed", "is_active": True,
         "is_original_packager": original_packager(fda), "permit_date": _date(r.get("marketing_start_date")),
+        "packages": sorted({x for x in (_t(p.get("description")) for p in r.get("packaging") or []) if x}),
         "source_ref": (fda.get("spl_set_id") or [None])[0], **_ingr(r.get("active_ingredients"), ids)})
+
+
+def ndc_merge(kept: list[dict], ids: dict[str, str]) -> list[dict[str, Any]]:
+    """같은 product_ndc 가 여러 라벨에 실린 줄을 합친다(실측: 거의 모두 포장만 다르다).
+
+    허가번호·회사·성분과 함량이 같으면 한 줄로 합쳐 포장과 라벨 번호를 모두 남기고, 판매 시작일은 가장 이른 날을 적는다.
+    그 셋 가운데 하나라도 다르면 다른 제품이므로 따로 둔다. 이때는 열쇠 뒤에 '#' 와 셋에서 나온 표시를 붙인다.
+    """
+    by: dict[str, dict[tuple, list[dict]]] = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in kept:
+        ing = tuple(sorted((ingr_norm(i.get("name") or ""), str(i.get("strength") or "")) for i in r.get("active_ingredients") or []))
+        by[r["product_ndc"]][(r.get("application_number") or "", holder_key(r["labeler_name"]), ing)].append(r)
+    out = []
+    for ndc, groups in by.items():
+        for g, rs in groups.items():
+            rs = sorted(rs, key=lambda x: (_date(x.get("listing_expiration_date")) or "9999", str(x.get("product_id") or "")))
+            parts = [ndc_row(r, ids) for r in rs]
+            row = {**parts[-1]}
+            flags = {p["is_original_packager"] for p in parts}
+            row["is_original_packager"] = True if True in flags else False if False in flags else None
+            row["permit_date"] = min((p["permit_date"] for p in parts if p["permit_date"]), default=None)
+            row["packages"] = sorted({x for p in parts for x in p["packages"]})
+            row["source_ref"] = row["source_ref"] or next((p["source_ref"] for p in parts if p["source_ref"]), None)
+            row["label_ids"] = sorted({p["source_ref"] for p in parts if p["source_ref"]} - {row["source_ref"]})
+            if len(groups) > 1:
+                row["product_key"] = f"{ndc}#{hashlib.sha256(repr(g).encode()).hexdigest()[:6]}"
+            out.append(finish_row(row))
+    return out
 
 
 def drugsfda_rows(app: dict, ids: dict[str, str], skipped: collections.Counter) -> list[dict[str, Any]]:
@@ -242,13 +272,14 @@ def build(today: str) -> tuple[dict[str, list[dict]], dict[str, Any]]:
     ids = unii_names(ndc)
     skip = {s: collections.Counter() for s in SOURCES}
     rows: dict[str, list[dict]] = {s: [] for s in SOURCES}
-    # 같은 제품번호가 여러 라벨에 실리면 등록 만료일이 가장 늦은 줄(같으면 product_id 가 뒤인 줄)을 남긴다.
-    for r in sorted(ndc, key=lambda x: (_date(x.get("listing_expiration_date")) or "", str(x.get("product_id") or ""))):
+    kept = []
+    for r in ndc:
         why = ndc_skip(r, today)
         if why:
             skip["us_ndc"][f"{why}:{r.get('product_type')}" if why == "not_human_rx_otc" else why] += 1
         else:
-            rows["us_ndc"].append(ndc_row(r, ids))
+            kept.append(r)
+    rows["us_ndc"] = ndc_merge(kept, ids)
     for a in apps:
         rows["us_drugsfda"] += drugsfda_rows(a, ids, skip["us_drugsfda"])
     for r in ema:
@@ -262,6 +293,7 @@ def build(today: str) -> tuple[dict[str, list[dict]], dict[str, Any]]:
                             "skipped": {s: dict(c) for s, c in skip.items()}}
     info["duplicates"] = duplicate_stats(ndc, today)
     info["firm_checks"] = firm_checks(rows, apps)
+    info["split_by_permit_firm_or_ingredient"] = sum("#" in r["product_key"] for r in rows["us_ndc"])
     for s in SOURCES:
         by = {}
         dup = 0
@@ -350,7 +382,7 @@ def firm_checks(rows: dict[str, list[dict]], apps: list[dict]) -> dict[str, Any]
 
 def recall_stats(rows: dict[str, list[dict]], recalls: list[dict]) -> dict[str, int]:
     """회수가 싣는 제품에 번호로 정확히 이어지는 수. 이름은 보지 않는다."""
-    ndcs = {r["product_key"] for r in rows["us_ndc"]}
+    ndcs = {r["product_key"].split("#")[0] for r in rows["us_ndc"]}
     permits = {r["permit_no"] for s in ("us_ndc", "us_drugsfda") for r in rows[s] if r["permit_no"]}
     uniis = {i for s in ("us_ndc", "us_drugsfda") for r in rows[s] for i in r["ingr_ids"] if i}
     firms_us = {r["holder_key"] for s in ("us_ndc", "us_drugsfda") for r in rows[s]}

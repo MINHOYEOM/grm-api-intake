@@ -3,7 +3,7 @@
 --
 -- 무엇: 회원의 회사가 해외에 가진 허가 제품을 보여 주기 위한 저장층. mfds_permit_item(222)은 건드리지 않는다.
 --   foreign_permit_item   원천(source)·제품 번호(product_key) 1개 = 1줄. 나라가 늘어도 이 표에 source 만 더한다.
---   foreign_permit_firm   회사 표기 묶음 1개 = 1줄(회사 찾기용). foreign_permit_finish 가 다시 만든다.
+--   foreign_permit_firm   나라·회사 표기 묶음 1개 = 1줄(회사 찾기용). 제품은 허가번호로 센다. 미국 두 원천의 줄 수를 더하지 않는다. foreign_permit_finish 가 다시 만든다.
 --   foreign_firm_link     국내 회사(entp_key) ↔ 해외 허가 회사. 이름이 완전히 같은 것만 auto,
 --                         나머지는 근거와 함께 candidate 로 두고 사람이 confirmed·rejected 로 바꾼다.
 --   foreign_permit_state  원천마다 마지막으로 성공한 날과 줄 수.
@@ -14,6 +14,14 @@
 --   migration 에서 authenticated 에게 연다.
 -- 되돌리기: rollback/246_foreign_permit_store_down.sql
 -- ============================================================================
+
+-- 세고 묶는 단위. NDA·ANDA·BLA 와 EU 번호는 허가번호, 나머지(OTC monograph 의 M012 등)는 허가번호가 아니다.
+create or replace function public.foreign_permit_base(p_country text, p_permit_no text)
+returns text
+language sql
+immutable
+set search_path = public
+as $$ select case when p_country <> 'US' or p_permit_no ~ '^(NDA|ANDA|BLA)[0-9]+$' then p_permit_no end $$;
 
 create table if not exists public.foreign_permit_item (
   source               text not null,
@@ -37,6 +45,8 @@ create table if not exists public.foreign_permit_item (
   is_original_packager boolean,                        -- null = 원천에 판단할 근거가 없음
   permit_date          date,
   source_ref           text,                           -- 원문 주소를 만드는 번호 또는 주소
+  packages             text[] not null default '{}',   -- 포장 설명(포장 번호 포함). 같은 제품번호의 여러 라벨을 합친 것
+  label_ids            text[] not null default '{}',   -- 합친 라벨 가운데 source_ref 가 아닌 것
   content_sha          text not null,
   first_seen           date not null,
   changed_on           date not null,
@@ -49,13 +59,13 @@ create index if not exists foreign_permit_item_permit_idx on public.foreign_perm
 create index if not exists foreign_permit_item_ids_gin on public.foreign_permit_item using gin (ingr_ids);
 
 create table if not exists public.foreign_permit_firm (
-  source      text not null,
-  holder_key  text not null,
   country     text not null,
+  holder_key  text not null,
   holder_name text not null,
-  n_active    integer not null,
-  n_original  integer not null,
-  primary key (source, holder_key)
+  n_permits   integer not null,   -- 허가번호 수
+  n_other     integer not null,   -- 허가번호가 없는 제품(OTC monograph 등) 수
+  n_unmarked  integer not null,   -- 모든 라벨에 원 포장 표시가 없는 줄 수(위 둘에 넣지 않는다)
+  primary key (country, holder_key)
 );
 
 create table if not exists public.foreign_firm_link (
@@ -113,11 +123,12 @@ begin
   insert into public.foreign_permit_item as t (
     source, product_key, country, permit_no, product_name, generic_name, holder_name, holder_key, dosage_form, route,
     ingr_names, ingr_strengths, ingr_ids, atc_code, rx_otc, permit_kind, status_raw, is_active, is_original_packager,
-    permit_date, source_ref, content_sha, first_seen, changed_on, gone_on)
+    permit_date, source_ref, packages, label_ids, content_sha, first_seen, changed_on, gone_on)
   select x.source, x.product_key, x.country, x.permit_no, x.product_name, x.generic_name, x.holder_name,
          coalesce(x.holder_key, ''), x.dosage_form, coalesce(x.route, '{}'), coalesce(x.ingr_names, '{}'),
          coalesce(x.ingr_strengths, '{}'), coalesce(x.ingr_ids, '{}'), x.atc_code, x.rx_otc, x.permit_kind,
-         x.status_raw, x.is_active, x.is_original_packager, x.permit_date, x.source_ref, x.content_sha,
+         x.status_raw, x.is_active, x.is_original_packager, x.permit_date, x.source_ref,
+         coalesce(x.packages, '{}'), coalesce(x.label_ids, '{}'), x.content_sha,
          p_today, p_today, null
     from jsonb_populate_recordset(null::public.foreign_permit_item, p_rows) x
   on conflict (source, product_key) do update set
@@ -127,7 +138,8 @@ begin
     ingr_strengths = excluded.ingr_strengths, ingr_ids = excluded.ingr_ids, atc_code = excluded.atc_code,
     rx_otc = excluded.rx_otc, permit_kind = excluded.permit_kind, status_raw = excluded.status_raw,
     is_active = excluded.is_active, is_original_packager = excluded.is_original_packager,
-    permit_date = excluded.permit_date, source_ref = excluded.source_ref, content_sha = excluded.content_sha,
+    permit_date = excluded.permit_date, source_ref = excluded.source_ref, packages = excluded.packages,
+    label_ids = excluded.label_ids, content_sha = excluded.content_sha,
     changed_on = excluded.changed_on, gone_on = null;
   get diagnostics n = row_count;
   return n;
@@ -149,19 +161,26 @@ returns jsonb
 language plpgsql
 set search_path = public
 as $$
-declare n integer; f integer;
+declare n integer; f integer; c text;
 begin
   select count(*) into n from public.foreign_permit_item where source = p_source and gone_on is null;
   if n <> p_expected then
     raise exception 'foreign_permit_finish %: 표 % 줄, 원천 % 줄', p_source, n, p_expected;
   end if;
-  delete from public.foreign_permit_firm where source = p_source;
-  insert into public.foreign_permit_firm (source, holder_key, country, holder_name, n_active, n_original)
-  select source, holder_key, min(country), mode() within group (order by holder_name),
-         count(*) filter (where is_active), count(*) filter (where is_active and is_original_packager is not false)
-    from public.foreign_permit_item
-   where source = p_source and gone_on is null and holder_key <> ''
-   group by source, holder_key;
+  c := (select min(country) from public.foreign_permit_item where source = p_source);
+  delete from public.foreign_permit_firm where country = c;
+  insert into public.foreign_permit_firm (country, holder_key, holder_name, n_permits, n_other, n_unmarked)
+  select country, holder_key, (array_agg(holder_name order by n desc, holder_name))[1],
+         count(*) filter (where has_permit and not unmarked), count(*) filter (where not has_permit and not unmarked),
+         count(*) filter (where unmarked)
+    from (select country, holder_key, public.foreign_permit_base(country, permit_no) is not null as has_permit,
+                 coalesce(public.foreign_permit_base(country, permit_no), source || ':' || product_key) as base,
+                 bool_and(is_original_packager is false) as unmarked,
+                 mode() within group (order by holder_name) as holder_name, count(*) as n
+            from public.foreign_permit_item
+           where country = c and gone_on is null and is_active and holder_key <> ''
+           group by 1, 2, 3, 4) b
+   group by country, holder_key;
   get diagnostics f = row_count;
   insert into public.foreign_permit_state as s (source, last_ok, source_updated, n_items)
   values (p_source, p_today, p_source_updated, n)
@@ -179,8 +198,8 @@ as $$
   select jsonb_build_object(
     'domestic', (select coalesce(jsonb_agg(distinct jsonb_build_array(entp_key, entp_eng_name)), '[]'::jsonb)
                    from public.mfds_permit_item where cancel_name = '정상' and coalesce(entp_eng_name, '') <> ''),
-    'firms', (select coalesce(jsonb_agg(distinct jsonb_build_array(country, holder_key, holder_name, n_active)), '[]'::jsonb)
-                from public.foreign_permit_firm where n_active > 0));
+    'firms', (select coalesce(jsonb_agg(distinct jsonb_build_array(country, holder_key, holder_name, n_permits + n_other + n_unmarked)), '[]'::jsonb)
+                from public.foreign_permit_firm));
 $$;
 
 create or replace function public.foreign_firm_link_put(p_rows jsonb, p_today date)
@@ -218,19 +237,15 @@ stable
 security definer
 set search_path = public
 as $$
-  -- 회사 찾기: 나라마다 한 줄. 원천이 둘(NDC·Drugs@FDA)인 미국은 같은 표기 묶음을 합친다.
   with q as (select regexp_replace(lower(trim(coalesce(p_query, ''))), '([\\%_])', '\\\1', 'g') as s),
   hit as (
-    select f.country, f.holder_key, (array_agg(f.holder_name order by f.n_active desc, f.source))[1] as holder_name,
-           max(f.n_active) as n_active
-      from public.foreign_permit_firm f, q
-     where char_length(q.s) >= 2 and f.n_active > 0
+    select f.* from public.foreign_permit_firm f, q
+     where char_length(q.s) >= 2
        and (f.holder_key like '%' || q.s || '%' or lower(f.holder_name) like '%' || q.s || '%')
-     group by f.country, f.holder_key
-     order by max(f.n_active) desc, f.holder_key
+     order by f.n_permits + f.n_other desc, f.n_unmarked desc, f.holder_key, f.country
      limit least(greatest(coalesce(p_limit, 20), 1), 50))
   select coalesce(jsonb_agg(jsonb_build_object('country', country, 'holder_key', holder_key, 'name', holder_name,
-                                               'n_active', n_active) order by n_active desc, holder_key), '[]'::jsonb)
+           'n_permits', n_permits, 'n_other', n_other, 'n_unmarked', n_unmarked) order by n_permits + n_other desc, n_unmarked desc, holder_key, country), '[]'::jsonb)
     from hit;
 $$;
 
@@ -242,27 +257,43 @@ stable
 security definer
 set search_path = public
 as $$
+  -- 한 줄 = 허가번호 하나. 그 회사가 낸 판매 목록(NDC)·함량은 products 로 아래에 묶는다. 허가번호가 없으면 제품 하나가 한 줄.
   with a as (
-    select i.*, count(*) over () as total from public.foreign_permit_item i
-     where i.country = p_country and i.holder_key = p_holder_key and p_holder_key <> '' and i.is_active and i.gone_on is null
-     order by i.product_name, i.source, i.product_key
-     limit least(greatest(coalesce(p_limit, 200), 1), 500) offset greatest(coalesce(p_offset, 0), 0))
+    select i.*, coalesce(public.foreign_permit_base(i.country, i.permit_no), i.source || ':' || i.product_key) as base,
+           public.foreign_permit_base(i.country, i.permit_no) is not null as has_permit
+      from public.foreign_permit_item i
+     where i.country = p_country and i.holder_key = p_holder_key and p_holder_key <> '' and i.is_active and i.gone_on is null),
+  g as (
+    select base, bool_or(has_permit) as has_permit,
+           (array_agg(product_name order by (source = 'us_ndc'), product_key))[1] as name,
+           (array_agg(generic_name order by product_key) filter (where generic_name is not null))[1] as generic,
+           (array_agg(permit_kind order by (source = 'us_ndc'), product_key))[1] as kind,
+           (array_agg(atc_code order by product_key) filter (where atc_code is not null))[1] as atc,
+           bool_and(is_original_packager is false) as unmarked,
+           min(permit_date) filter (where source <> 'us_ndc') as approved_on,
+           min(permit_date) filter (where source = 'us_ndc') as marketed_on,
+           jsonb_agg(jsonb_build_object(
+             'source', source, 'product_key', product_key, 'name', product_name, 'form', dosage_form, 'route', route,
+             'ingredients', ingr_names, 'strengths', ingr_strengths, 'ingredient_ids', ingr_ids, 'rx_otc', rx_otc,
+             'status', status_raw, 'original_packager', is_original_packager, 'packages', packages,
+             'url', case source
+               when 'us_ndc' then 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' || source_ref
+               when 'us_drugsfda' then 'https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo='
+                                       || regexp_replace(source_ref, '\D', '', 'g')
+               else source_ref end) order by (source = 'us_ndc'), product_key) as products
+      from a group by base),
+  p as (select g.*, row_number() over (order by name, base) as rn from g
+         order by name, base limit least(greatest(coalesce(p_limit, 200), 1), 500) offset greatest(coalesce(p_offset, 0), 0))
   select jsonb_build_object(
-    'total', coalesce(max(total), 0),
-    'as_of', (select min(last_ok) from public.foreign_permit_state s
-               where s.source in (select f.source from public.foreign_permit_firm f
-                                   where f.country = p_country and f.holder_key = p_holder_key)),
-    'items', coalesce(jsonb_agg(jsonb_build_object(
-      'source', source, 'product_key', product_key, 'permit_no', permit_no, 'name', product_name, 'generic', generic_name,
-      'holder', holder_name, 'form', dosage_form, 'route', route, 'ingredients', ingr_names, 'strengths', ingr_strengths,
-      'ingredient_ids', ingr_ids, 'atc', atc_code, 'rx_otc', rx_otc, 'kind', permit_kind, 'status', status_raw,
-      'original_packager', is_original_packager, 'date', permit_date,
-      'url', case source
-        when 'us_ndc' then 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' || source_ref
-        when 'us_drugsfda' then 'https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo='
-                                || regexp_replace(source_ref, '\D', '', 'g')
-        else source_ref end) order by product_name, source, product_key), '[]'::jsonb))
-  from a;
+    'total', (select count(*) from g),
+    'as_of', (select min(last_ok) from public.foreign_permit_state s where s.source in (select source from a)),
+    'items', coalesce(jsonb_agg(jsonb_build_object('permit_no', case when has_permit then base end, 'name', name,
+      'permit_holder', (select min(d.holder_name) from public.foreign_permit_item d
+                         where has_permit and d.permit_no = base and d.source <> 'us_ndc' and d.gone_on is null),
+      'unmarked', unmarked,
+      'generic', generic, 'kind', kind, 'atc', atc, 'approved_on', approved_on, 'marketed_on', marketed_on,
+      'products', products) order by rn), '[]'::jsonb))
+  from p;
 $$;
 
 create or replace function public.foreign_firms_for_entp(p_entp_key text)
@@ -274,14 +305,14 @@ set search_path = public
 as $$
   -- 저절로 이은 것(auto)과 사람이 확인한 것(confirmed)만. candidate 는 회원에게 보이지 않는다.
   select coalesce(jsonb_agg(jsonb_build_object('country', l.country, 'holder_key', l.holder_key, 'name', f.holder_name,
-                    'relation', l.relation, 'n_active', f.n_active) order by l.country, f.n_active desc, l.holder_key), '[]'::jsonb)
+                    'relation', l.relation, 'n_permits', f.n_permits, 'n_other', f.n_other, 'n_unmarked', f.n_unmarked)
+                    order by l.country, f.n_permits + f.n_other desc, f.n_unmarked desc, l.holder_key), '[]'::jsonb)
     from public.foreign_firm_link l
-    join lateral (select (array_agg(holder_name order by n_active desc, source))[1] as holder_name, max(n_active) as n_active
-                    from public.foreign_permit_firm f where f.country = l.country and f.holder_key = l.holder_key
-                  having count(*) > 0) f on true
+    join public.foreign_permit_firm f on f.country = l.country and f.holder_key = l.holder_key
    where l.entp_key = p_entp_key and l.status in ('auto', 'confirmed');
 $$;
 
+revoke all on function public.foreign_permit_base(text, text) from public, anon, authenticated;
 revoke all on function public.foreign_permit_shas(text, text, integer) from public, anon, authenticated;
 revoke all on function public.foreign_permit_upsert(jsonb, date) from public, anon, authenticated;
 revoke all on function public.foreign_permit_gone(text, text[], date) from public, anon, authenticated;
@@ -291,6 +322,7 @@ revoke all on function public.foreign_firm_link_put(jsonb, date) from public, an
 revoke all on function public.foreign_firm_search(text, integer) from public, anon, authenticated;
 revoke all on function public.foreign_permit_items(text, text, integer, integer) from public, anon, authenticated;
 revoke all on function public.foreign_firms_for_entp(text) from public, anon, authenticated;
+grant execute on function public.foreign_permit_base(text, text) to service_role;
 grant execute on function public.foreign_permit_shas(text, text, integer) to service_role;
 grant execute on function public.foreign_permit_upsert(jsonb, date) to service_role;
 grant execute on function public.foreign_permit_gone(text, text[], date) to service_role;

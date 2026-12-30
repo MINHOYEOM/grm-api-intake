@@ -14,9 +14,9 @@ set role service_role;
 do $$
 declare r jsonb; n integer; ok boolean;
 begin
-  r := '[{"source":"us_ndc","product_key":"1-1","country":"US","permit_no":"BLA1","product_name":"Alpha","holder_name":"Acme, Inc.","holder_key":"acme inc","ingr_names":["A","B"],"ingr_strengths":["1 mg","2 mg"],"ingr_ids":["U1",""],"rx_otc":"rx","status_raw":"listed","is_active":true,"is_original_packager":true,"source_ref":"set-1","content_sha":"s1"},
-         {"source":"us_ndc","product_key":"1-2","country":"US","product_name":"Beta","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"is_original_packager":false,"content_sha":"s2"},
-         {"source":"us_drugsfda","product_key":"BLA1-001","country":"US","permit_no":"BLA1","product_name":"Alpha","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"source_ref":"BLA000001","content_sha":"s3"},
+  r := '[{"source":"us_ndc","product_key":"1-1","country":"US","permit_no":"BLA000001","product_name":"Alpha","holder_name":"Acme, Inc.","holder_key":"acme inc","ingr_names":["A","B"],"ingr_strengths":["1 mg","2 mg"],"ingr_ids":["U1",""],"rx_otc":"rx","status_raw":"listed","is_active":true,"is_original_packager":true,"source_ref":"set-1","content_sha":"s1"},
+         {"source":"us_ndc","product_key":"1-2","country":"US","permit_no":"M012","product_name":"Beta","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"is_original_packager":false,"content_sha":"s2"},
+         {"source":"us_drugsfda","product_key":"BLA000001-001","country":"US","permit_no":"BLA000001","product_name":"Alpha","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"source_ref":"BLA000001","content_sha":"s3"},
          {"source":"eu_ema","product_key":"E1","country":"EU","product_name":"Gamma","holder_name":"Acme_EU B.V.","holder_key":"acme_eu bv","is_active":true,"source_ref":"https://example.test/e1","content_sha":"s4"}]';
   n := public.foreign_permit_upsert(r, '2026-12-31'); assert n = 4, 'upsert';
   assert public.foreign_permit_shas('us_ndc', '', 100) = '{"1-1":"s1","1-2":"s2"}', 'shas';
@@ -33,11 +33,17 @@ begin
   assert jsonb_array_length(public.foreign_firm_search('%%', 20)) = 0, 'wildcard %';
   assert jsonb_array_length(public.foreign_firm_search('a', 20)) = 0, 'short';
   r := public.foreign_permit_items('US', 'acme inc', 200, 0);
-  assert (r->>'total')::int = 3 and r->'items'->0->>'name' = 'Alpha', r::text;
+  -- 허가번호 하나 = 한 줄(Drugs@FDA 와 NDC 가 그 아래), monograph 번호는 허가번호가 아니다
+  assert (r->>'total')::int = 2 and r->'items'->0->>'permit_no' = 'BLA000001'
+     and jsonb_array_length(r->'items'->0->'products') = 2 and r->'items'->1->>'permit_no' is null, r::text;
+  assert r->'items'->0->>'permit_holder' = 'ACME INC' and r->'items'->1->>'unmarked' = 'true', 'holder';
+  assert (public.foreign_permit_items('US', 'acme inc', 1, 1)->>'total')::int = 2
+     and public.foreign_permit_items('US', 'acme inc', 1, 1)->'items'->0->>'name' = 'Beta', 'page';
+  assert (select (n_permits, n_other, n_unmarked) = (1, 0, 1) from public.foreign_permit_firm where country = 'US'), 'firm count';
   assert r::text like '%drugInfo.cfm?setid=set-1%' and r::text like '%ApplNo=000001%', 'url';
   -- 사라졌다가 다시 나타남
   assert public.foreign_permit_gone('us_ndc', array['1-2'], '2027-01-07') = 1, 'gone';
-  assert (public.foreign_permit_items('US', 'acme inc')->>'total')::int = 2, 'gone hidden';
+  assert (public.foreign_permit_items('US', 'acme inc')->>'total')::int = 1, 'gone hidden';
   perform public.foreign_permit_upsert('[{"source":"us_ndc","product_key":"1-2","country":"US","product_name":"Beta","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"content_sha":"s2"}]', '2027-01-14');
   assert (select gone_on is null and first_seen = '2026-12-31' and changed_on = '2027-01-14' from public.foreign_permit_item where product_key = '1-2'), 'back';
   -- 잇기: 후보는 회원에게 보이지 않는다
@@ -65,7 +71,7 @@ reset role;
 do $$
 declare f text;
 begin
-  foreach f in array array['foreign_permit_shas(text,text,integer)','foreign_permit_upsert(jsonb,date)',
+  foreach f in array array['foreign_permit_base(text,text)','foreign_permit_shas(text,text,integer)','foreign_permit_upsert(jsonb,date)',
                            'foreign_permit_gone(text,text[],date)','foreign_firm_link_sources()','foreign_firm_link_put(jsonb,date)',
                            'foreign_permit_finish(text,date,date,integer)','foreign_firm_search(text,integer)',
                            'foreign_permit_items(text,text,integer,integer)','foreign_firms_for_entp(text)'] loop

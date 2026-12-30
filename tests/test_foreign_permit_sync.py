@@ -41,6 +41,25 @@ class Rows(unittest.TestCase):
             self.assertEqual(fp.ndc_skip({**NDC, **patch}, t), why)
         self.assertIsNone(fp.ndc_skip({**NDC, "marketing_end_date": "20270101"}, t))
 
+    def test_homeopathic_is_left_out_by_the_source_category(self):
+        self.assertEqual(fp.ndc_skip({**NDC, "marketing_category": "UNAPPROVED HOMEOPATHIC"}, "2026-12-31"), "homeopathic")
+
+    def test_same_ndc_is_merged_when_only_packages_differ(self):
+        a = {**NDC, "product_id": "a", "listing_expiration_date": "20271231", "packaging": [{"description": "10 VIAL (1-1-1)"}]}
+        b = {**a, "product_id": "b", "marketing_start_date": "20190101", "packaging": [{"description": "1 VIAL (1-1-2)"}],
+             "openfda": {"spl_set_id": ["t"]}}
+        for order in ([a, b], [b, a]):
+            (row,) = fp.ndc_merge(order, {})
+            self.assertEqual((row["product_key"], row["packages"], row["permit_date"], row["is_original_packager"],
+                              row["source_ref"], row["label_ids"]),
+                             ("1-1", ["1 VIAL (1-1-2)", "10 VIAL (1-1-1)"], "2019-01-01", True, "t", ["s"]))
+
+    def test_same_ndc_stays_apart_when_permit_firm_or_ingredient_differs(self):
+        for patch in ({"application_number": "NDA2"}, {"labeler_name": "Other"}, {"active_ingredients": [{"name": "Y"}]}):
+            keys = [r["product_key"] for r in fp.ndc_merge([NDC, {**NDC, **patch}], {})]
+            self.assertEqual(len(set(keys)), 2)
+            self.assertTrue(all(k.startswith("1-1#") for k in keys))
+
     def test_repackager_is_read_from_the_source_flag_only(self):
         self.assertIs(fp.ndc_row(NDC, {})["is_original_packager"], True)
         self.assertIs(fp.ndc_row({**NDC, "openfda": {"unii": ["U1"]}}, {})["is_original_packager"], False)

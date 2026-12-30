@@ -52,6 +52,13 @@ class FindingOrderTest(unittest.TestCase):
         nos = fo.numbers(doc)
         return [(f["text_ko"], nos.get(f["finding_id"])) for f in wl_reply_eval.shown_findings(doc)]
 
+    def _committed_page(self, document_id: str) -> list:
+        """커밋된 자료로 그 문서 화면에 나오는 차례대로의 번호."""
+        docs = json.loads(fo.DOCS_FILE.read_text(encoding="utf-8"))["documents"]
+        doc = next(d for d in docs if d["document_id"] == document_id)
+        fo.attach({"documents": [doc]})
+        return [n for _, n in self._page(doc)]
+
     def test_original_numbers_and_gaps(self):
         doc = _doc("FDA 483", [10, 3, 1, 5])
         before = [f["finding_id"] for f in doc["findings"]]
@@ -123,8 +130,7 @@ class FindingOrderTest(unittest.TestCase):
         self.assertIsNone(first("Specifically, 1. The label is false. 2. The site is false."))   # 번호가 둘
         self.assertIsNone(first("The study started on July 18. Consequently, it failed."))
         self.assertIsNone(first("You failed to submit an IND under section 505(i)(1) of the Act."))
-        one = fo.load()["4ab0607cc164"]
-        self.assertEqual([n for _, n in one.values()], [1, 2, 3, 4])
+        self.assertEqual(self._committed_page("4ab0607cc164"), [1, 2, 3, 4])
 
     def test_483_with_two_forms_follows_the_original_list(self):
         obs = [(1, "Written procedures are not followed for cleaning."), (2, "Laboratory records are not complete."),
@@ -182,6 +188,19 @@ class FindingOrderTest(unittest.TestCase):
             fo.write(path, {"D": {"finding-a": [1, None], "finding-b": [2, 2]}}, "2026-12-29")
             self.assertEqual(fo.load(path), {"D": {"finding-a": [1, None], "finding-b": [2, 2]}})
 
+    def test_refresh_keeps_the_lines_as_they_were(self):
+        doc = _doc("FDA 483", [4, 3, 2, 1])          # 문서 자료의 차례는 지적 id 순이다
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "o.json"
+            raws = {f["finding_id"]: RAW for f in doc["findings"]}
+            fo.write(path, fo.build([doc], raws), "2026-12-29")
+            first = path.read_bytes()
+            self.assertEqual([p for p, _ in fo.load(path)["D"].values()], [1, 2, 3, 4])
+            again = fo.build([doc], raws, fo.load(path))
+            self.assertNotEqual(list(again["D"]), list(fo.load(path)["D"]), "차례가 이미 같다 — 검사가 헛돈다")
+            fo.write(path, again, "2026-12-29")
+            self.assertEqual(path.read_bytes(), first)
+
     def test_raw_ids_are_read_page_by_page(self):
         pages = {"": [{"finding_id": "a", "raw_signal_id": "r1"}, {"finding_id": "b", "raw_signal_id": "r1"}],
                  "b": [{"finding_id": "c", "raw_signal_id": "r2"}], "c": []}
@@ -193,7 +212,7 @@ class FindingOrderTest(unittest.TestCase):
         orders = fo.load()
         docs = json.loads(fo.DOCS_FILE.read_text(encoding="utf-8"))["documents"]
         self.assertLess(sum(fo.missing(d, orders) for d in docs), 40)
-        self.assertEqual([n for _, n in orders["fda483-82552"].values()], [1, 2, 3, 5, 9, 10])
+        self.assertEqual(self._committed_page("fda483-82552"), [1, 2, 3, 5, 9, 10])
         self.assertEqual(orders["fda483-82552"]["finding-94dc755c5b0989159e0afb93"], [1, 1])
         self.assertTrue(all(n is None for d in docs if d["source"] == "MFDS"
                             for _, n in orders.get(d["document_id"], {}).values()))

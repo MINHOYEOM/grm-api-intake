@@ -172,7 +172,7 @@ class SameAsSourcesTest(unittest.TestCase):
             want |= {job_env(text)[v] for v in re.findall(r'"\$(\w+)"', src_add)}
             self.assertIn("web/tests/golden", src_add)
         self.assertEqual(got, want)
-        self.assertEqual(len(got), 12)
+        self.assertEqual(len(got), 13)
         self.assertIn("web/tests/golden", add)
 
 

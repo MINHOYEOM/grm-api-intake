@@ -118,6 +118,30 @@ class PicksDriftTest(unittest.TestCase):
         self.assertIsNone(rows[0]["excerpt"])
         self.assertTrue(all(d["shown"] for d in ct.picks_drift(self._docs("Short new body."), picks)))
 
+    def test_restamp_only_where_the_quote_is_still_there(self):
+        import tempfile
+        q, qk = "No investigation was performed.", "조사를 하지 않았다"
+        old = {"text_orig": "Old. " + q, "text_ko": "앞 글. " + qk + "."}
+        def after(orig, ko, **extra):
+            pick = {"finding_id": "f1", "quote": q, "quote_ko": qk, "why": "w", **extra}
+            pick.update(fp=ct.pick_fingerprint(old, "en"), fp_ko=ct.pick_fingerprint(old, "ko"))
+            docs = [{"findings": [{"finding_id": "f1", "text_orig": orig, "text_ko": ko}]}] if orig else []
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "p.json"
+                path.write_text(json.dumps({"schema": "x", "clauses": {"c": {"picks": [pick]}}}), encoding="utf-8")
+                before = path.read_bytes()
+                n = ct.restamp_picks(docs, path)
+                self.assertEqual(path.read_bytes() == before, n == 0)
+                return n, [d["kept"] for d in ct.picks_drift(docs, ct.load_picks(path))]
+        self.assertEqual(after("New. " + q, "새 글. " + qk + "."), (1, []))
+        self.assertEqual(after(old["text_orig"], old["text_ko"]), (0, []))
+        # 짧은 글이라 화면에는 통째로 보여도, 구절이 사라졌으면 지문을 고치지 않고 목록에 남긴다
+        self.assertEqual(after("New. " + q, "새 글. 조사할 것."), (0, [False, False]))
+        self.assertEqual(after("New text.", "새 글. " + qk + "."), (0, [False, False]))
+        self.assertEqual(after("", ""), (0, [False]))                 # 숨겨진 지적
+        # 국문 구절이 따로 없는데 국문이 길다 — 화면에서 빠지므로 남긴다
+        self.assertEqual(after("New. " + q, "긴 글. " * 300, quote_ko=""), (0, [True, True]))
+
     def test_drift_is_bounded(self):
         docs = json.loads((DATA / "findings_docs.json").read_text(encoding="utf-8"))["documents"]
         lost = [d for d in ct.picks_drift(docs) if not d["shown"]]

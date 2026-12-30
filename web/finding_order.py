@@ -160,7 +160,9 @@ def load(path: Path = ORDER_FILE) -> Order:
 
 def write(path: Path, orders: Order, measured_on: str) -> int:
     head = json.dumps({"schema_version": SCHEMA_VERSION, "measured_on": measured_on})[:-1]
-    lines = [json.dumps(k) + ": " + json.dumps(v, separators=(",", ":")) for k, v in sorted(orders.items())]
+    # 줄 차례도 원문 차례로 고정한다 — `build` 는 문서 자료의 차례(지적 id)로 읽어, 그대로 쓰면 값이 같아도 파일이 통째로 바뀐다.
+    lines = [json.dumps(k) + ": " + json.dumps(dict(sorted(v.items(), key=lambda kv: (kv[1][0] is None, kv[1][0] or 0))),
+                                               separators=(",", ":")) for k, v in sorted(orders.items())]
     path.write_text(head + ', "documents": {\n' + ",\n".join(lines) + "\n}}\n", encoding="utf-8", newline="\n")
     return sum(map(len, orders.values()))
 

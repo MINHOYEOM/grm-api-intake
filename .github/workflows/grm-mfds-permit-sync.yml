@@ -23,16 +23,24 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'delta = 변경분 / full = 전체(이어하기) / survey = 저장 없이 세기 / firm = 한 회사 / signals = 회원 시그널 정본 넣기 / volume = 회사 크기별 시그널 수 세기(저장·첨부 없음) / otc = 표준제조기준 후보의 허가 문서 읽고 판정(저장 없음, 손으로만)'
+        description: 'delta = 변경분 / full = 전체(이어하기) / survey = 저장 없이 세기 / firm = 한 회사 / signals = 회원 시그널 정본 넣기 / volume = 회사 크기별 시그널 수 세기(저장·첨부 없음) / otc = 표준제조기준 후보의 허가 문서 읽고 판정(저장 없음, 손으로만) / efficacy = 한 회사의 효능·효과에서 말 찾기(저장 없음, 손으로만)'
         type: choice
-        options: ['survey', 'delta', 'full', 'firm', 'signals', 'volume', 'otc']
+        options: ['survey', 'delta', 'full', 'firm', 'signals', 'volume', 'otc', 'efficacy']
         default: 'survey'
       apply:
         description: 'true = Supabase 에 저장(survey 는 언제나 저장하지 않는다)'
         type: boolean
         default: false
       entp_name:
-        description: 'firm 일 때 업체명(정확한 표기)'
+        description: 'firm·efficacy 일 때 업체명(정확한 표기)'
+        type: string
+        default: ''
+      ingredient:
+        description: 'efficacy 일 때 주성분 이름(쉼표로 여럿)'
+        type: string
+        default: ''
+      find:
+        description: 'efficacy 일 때 효능·효과에서 찾을 말(쉼표로 여럿)'
         type: string
         default: ''
       no_record_new:
@@ -86,6 +94,8 @@ jobs:
           GRM_MODE: ${{ inputs.mode || (github.event_name == 'push' && 'signals') || (github.event.schedule == '37 10 3 * *' && 'full' || 'delta') }}
           GRM_APPLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.apply == true }}
           GRM_ENTP: ${{ inputs.entp_name }}
+          GRM_INGREDIENT: ${{ inputs.ingredient }}
+          GRM_FIND: ${{ inputs.find }}
           GRM_NO_RECORD_NEW: ${{ inputs.no_record_new == true }}
           GRM_RESTART: ${{ inputs.restart == true }}
           GRM_PAGE_DELAY: ${{ inputs.page_delay || '2' }}
@@ -108,6 +118,11 @@ jobs:
             otc)
               # 표준제조기준 후보의 허가 문서를 읽고 판정만 남긴다(저장·DB 쓰기 없음).
               python otc_standard_check.py --out permit_report.json --delay 3 | tee permit_stdout.json
+              exit 0
+              ;;
+            efficacy)
+              # 규정이 쓰임새로 제품을 가리킬 때 허가 효능·효과를 읽는다(저장·DB 쓰기 없음).
+              python permit_efficacy_read.py --entp-name "$GRM_ENTP" --ingredient "$GRM_INGREDIENT" --find "$GRM_FIND" --out permit_report.json | tee permit_stdout.json
               exit 0
               ;;
             volume)

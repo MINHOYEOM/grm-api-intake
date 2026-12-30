@@ -376,6 +376,11 @@ def save(store: Store, rows: dict[str, list[dict]], info: dict[str, Any], today:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=("survey", "sync"), default="survey")
     ap.add_argument("--apply", action="store_true")

@@ -624,8 +624,9 @@ grm-api-intake/
 ├─ foreign_maker_sync.py          # 미국 라벨(DailyMed 처방약·OTC 묶음 전체)에 제조소로 적힌 국내 회사 → 246 foreign_permit_maker. 제조소 칸은 제품(NDC)마다 읽고, 회사는 확인한 번호나 완전히 같은 법인명으로만 잇는다. 전부가 아니다
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
 ├─ mfds_signal_volume.py         # 회원 시그널이 회사 크기 칸(≤10·11–50·51–200·201–499·≥500·원료)마다 몇 건 나올지 세기(직접·같은 주성분 제형별·다른 회사 사례 근거별 — 처분은 주성분·제형까지 맞춘 갈래 따로, 원료 구분 값·허가 자료에 없는 코드·제형 처분 진단 숫자 포함). mfds_permit_sync.py --mode volume 이 GitHub 에서 부른다 — 저장·첨부 없음, raw_signals 는 GET 으로만, 숫자만 찍는다. 시험 tests/test_mfds_signal_volume.py
+├─ mfds_validity_sync.py          # [245] 식약처 의약품 품목 유효기간 정보(공공데이터포털 15111775) 전체 받기 → mfds_permit_validity. survey = 저장 없이 건수·칸 채움률·연도 분포·허가 자료 대조(칸 이름과 숫자만). 응답 칸 이름은 포털 명세에 없어 survey 로 정한 뒤 FIELDS 에 적는다 — 정하기 전에는 full --apply 가 멈춘다. 날짜는 자료에 적힌 그대로(허가일로 셈하지 않음), 사업자번호 칸은 읽지 않는다. 끝까지 받고 줄 수가 맞을 때만 판을 닫는다. 시험 tests/test_mfds_validity_sync.py
 ├─ mfds_consign_stop.py            # [위탁 제조소 처분] 행정처분 글에서 제조가 멈추는 제형·기간을 읽는 순수 함수. link_mfds_signal_products.py 가 날마다 불러 표 mfds_signal_stop 을 바꾼다. 못 읽은 것은 회원에게 내지 않고 확인할 글 이슈로 간다(238)
-├─ product_change_auto.py          # [새 규제 → 허가 제품] 날마다 식약처 공고·고시·행정예고 게시판, 연방관보(FDA), 이미 받은 글을 읽어 제품에 잇는다. 원문·이름·날짜 조건을 모두 지킨 것만 회원 시그널 표(237)에 넣고 나머지는 이슈 하나로(새 글은 댓글, 본문은 실행할 때마다 지금 남은 글만으로 새로 쓴다. 이슈에 적은 글은 옛 글 채우기와 규칙 파일이 바뀐 뒤 첫 실행 때만 다시 읽는다). 행정예고는 그 고시가 나오면(고시문의 예고 기간이 같을 때만) 고시의 근거로 접힌다. EMA 제품별 동등성 지침은 초안도 싣되 초안이라고 적고, 의견 마감일은 기한으로 세지 않는다. 성분과 제형이 같은 확정본이 의견 마감 뒤에 나오면 초안은 그 근거로 접힌다. 같은 고시의 전문 글과 법령정보센터 사본은 규정 이름·고시번호·날짜가 모두 같을 때만 접는다. 못 읽은 원천이 있으면 확인 시각을 올리지 않고 밀린 날부터 다시 읽는다. 품목 갱신신청기한(공공데이터포털 15111775)도 같은 길. 스위치 둘 다 기본 꺼짐
+├─ product_change_auto.py          # [새 규제 → 허가 제품] 날마다 식약처 공고·고시·행정예고 게시판, 연방관보(FDA), 이미 받은 글을 읽어 제품에 잇는다. 원문·이름·날짜 조건을 모두 지킨 것만 회원 시그널 표(237)에 넣고 나머지는 이슈 하나로(새 글은 댓글, 본문은 실행할 때마다 지금 남은 글만으로 새로 쓴다. 이슈에 적은 글은 옛 글 채우기와 규칙 파일이 바뀐 뒤 첫 실행 때만 다시 읽는다). 행정예고는 그 고시가 나오면(고시문의 예고 기간이 같을 때만) 고시의 근거로 접힌다. EMA 제품별 동등성 지침은 초안도 싣되 초안이라고 적고, 의견 마감일은 기한으로 세지 않는다. 성분과 제형이 같은 확정본이 의견 마감 뒤에 나오면 초안은 그 근거로 접힌다. 같은 고시의 전문 글과 법령정보센터 사본은 규정 이름·고시번호·날짜가 모두 같을 때만 접는다. 못 읽은 원천이 있으면 확인 시각을 올리지 않고 밀린 날부터 다시 읽는다. 스위치 둘 다 기본 꺼짐
 ├─ ema_nitrosamines.py            # [회원 시그널] EMA 니트로사민 허용량 표(Appendix 1 엑셀)를 끝까지 읽어 239 에 넣는다. 한 칸이라도 뜻을 모르면 넣지 않는다. 기본 읽기만, --apply 때만 쓴다
 ├─ ema_signals.py                 # [회원 시그널] EMA PRAC 신호 권고 PDF 의 1절(제품 정보 변경)을 읽어 242 에 넣고, 재검토 새 결론은 이슈로만 알린다. 회사 제품만 가리킨 권고는 싣지 않는다. 성분 별칭·국문은 RULES 한 줄. 기본 읽기만, --apply 때만 쓴다
 ├─ mhra_signals.py                # [회원 시그널] 영국 MHRA Drug Safety Update 목록을 매주 한 번 읽어 새 글·고친 글은 이슈로만 알리고, 사람이 확인해 RULES 에 적은 글만 243 으로 넣는다. 제품 범위가 성분보다 좁으면 only(정규식). 기본 읽기만, --apply
@@ -634,7 +635,8 @@ grm-api-intake/
 ├─ product_change_candidates.py    # 원료·첨가제·재평가 이야기가 있는 글인지 제목(연방관보는 초록까지)으로 가른다. 규칙이 잇지 못한 이런 글은 이슈로 간다
 ├─ product_change_reviews.json      # 원문을 읽고 확인을 끝낸 글과 근거. 여기 있는 문서는 이슈에 다시 올리지 않는다. link(고시번호·원문 문장·품목)가 있는 글은 product_change_auto.py 가 원문과 허가 자료에 다시 맞춰 보고 그 품목에만 잇는다. link 에 rows 가 있으면 규칙이 이은 품목에 그 줄들만 더한다
 ├─ otc_standard_check.py            # 의약품 표준제조기준이 바뀔 때 손으로만 돌리는 측정 도구(grm-mfds-permit-sync.yml mode=otc). 후보 품목의 허가 문서를 읽어 효능·효과, 1일 양(외용제는 농도), 새 주의사항이 있는지를 가른다. DB 는 쓰지 않는다
-├─ permit_efficacy_read.py         # 손으로만 돌리는 읽기 도구(grm-mfds-permit-sync.yml mode=efficacy). 한 회사의 품목 가운데 주성분이 맞는 것의 허가 효능·효과에서 찾는 말이 든 줄을 꺼낸다. DB 는 쓰지 않는다
+   ├─ grm-mfds-validity-sync.yml       # 식약처 품목 유효기간 받기(기본 꺼짐 vars.ENABLE_MFDS_VALIDITY_SYNC — 매일 19:07 KST full 저장, dispatch survey|probe|full·기본 survey·저장은 apply, grm-db-heavy 줄)
+├─ permit_efficacy_read.py         # 손으로만 돌리는 읽기 도구(grm-mfds-permit-sync.yml mode=efficacy). 한 회사의 품목 가운데 주성분이 맞는 것의 허가 효능·효과에서 찾는 말이 든 줄을 꺼내거나, 품목코드로 불러 그 품목의 효능·효과와 용법·용량을 통째로 읽는다. DB 는 쓰지 않는다
 ├─ otc_standard_targets.json        # 위 도구가 읽을 품목 {업체명: {품목기준코드: [장]}}. 지금 것은 제2026-57호용 57곳 250품목
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
 ├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙(코드가 있어도 처분명에만 나온 제품은 이름으로 더하고 incomplete, 허가 자료에서 다른 업체 코드는 check)
@@ -874,8 +876,9 @@ grm-api-intake/
 │  ├─ migrations/242_member_signal_ema_signal.sql # (미적용) 회원 시그널 참고 규제 — EMA 안전성 신호 권고(표 ema_signal, 한 줄 = 권고 한 건)를 성분이 같은 정상 제품에 잇는다. 공개 12개월 안, 화면에만(알림 메일·기한 없음). 되돌리기 rollback/242_…_down.sql
 │  ├─ migrations/243_member_signal_mhra.sql # (미적용) 회원 시그널 참고 규제 — 사람이 확인한 영국 MHRA 안전성 안내를 242 의 표(ema_signal, id mhra:…)에 넣고 성분·제품 범위가 맞는 정상 제품에 잇는다. EMA 와 같은 권고는 EMA 줄의 근거에 더한다. 화면에만. 되돌리기 rollback/243_…
 │  ├─ migrations/244_member_signal_gmp_notice.sql # (미적용) 회원 시그널 — GMP 고시를 등록 회사 자신의 유효한 적합판정서(제조소)에 잇는다. 고시마다 판정서의 어느 글에 맞는지를 사람이 확인해 표 gmp_notice 에 한 줄로 적는다(첫 줄: 제2023-94호 별표 1 무균 완제·원료). 제품에는 잇지 않고 기한·메일에 넣지 않는다. 되돌리기 rollback/244_…
+│  ├─ migrations/245_mfds_permit_validity.sql # (미적용) 품목허가 유효기간 표 mfds_permit_validity(만료일·갱신 신청 기한, 원문 글자와 날짜) + 넣기·판 닫기 함수(service_role). 회원 시그널 '기한'에 정상 제품의 갱신 신청 기한(mfds-renew:<날짜>, 지난 1년~앞으로 400일), 품목 상세에 validity, 확인 시각(2일 넘으면 late). 목록 함수는 두 자리만 바꾸고 한 번 더 실행해도 같다. 되돌리기 rollback/245_…
 │  ├─ migrations/246_foreign_permit_store.sql # (미적용) 해외 허가 제품·회사·국내 회사 잇기 표와 미국 라벨의 제조소 표(나라가 늘어도 source 만 더한다). 읽기 함수는 화면을 만들 때 회원에게 연다
-│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~244)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
+│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~245)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)
@@ -1038,7 +1041,7 @@ grm-api-intake/
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST
-   ├─ grm-product-change-candidates.yml  # [새 규제 → 허가 제품] 매일 10:37 KST product_change_auto.py. ENABLE_PRODUCT_CHANGE_CANDIDATES=true 면 읽고 확인할 글만 이슈 하나에, ENABLE_PRODUCT_CHANGE_SIGNALS=true 면 회원 시그널 표에도 넣는다(둘 다 기본 꺼짐)
+   ├─ grm-product-change-candidates.yml  # [새 규제 → 허가 제품] 매일 10:37 KST product_change_auto.py. ENABLE_PRODUCT_CHANGE_CANDIDATES=true 면 읽고 확인할 글만 이슈 하나에, ENABLE_PRODUCT_CHANGE_SIGNALS=true 면 회원 시그널 표에도 넣는다(둘 다 기본 꺼짐). 모든 원천을 읽고 남은 글이 없으면 이슈를 닫는다
    ├─ grm-ema-nitrosamines.yml           # [회원 시그널] 매주 수 11:23 KST ema_nitrosamines.py --apply(ENABLE_EMA_NITROSAMINE=true 일 때만, 기본 꺼짐). 손으로 돌리면 기본 읽기만
    ├─ grm-ema-signals.yml                # [회원 시그널] 매주 수 11:53 KST ema_signals.py --apply(ENABLE_EMA_SIGNALS=true 일 때만, 기본 꺼짐). 확인할 권고와 재검토 새 결론은 이슈 하나에 적는다. 손으로 돌리면 기본 읽기만
    ├─ grm-mhra-signals.yml               # [회원 시그널] 매주 수 12:23 KST mhra_signals.py --apply(ENABLE_MHRA_SIGNALS=true 일 때만, 기본 꺼짐). 새 글과 고친 글은 이슈 하나에 적는다. 손으로 돌리면 기본 읽기만

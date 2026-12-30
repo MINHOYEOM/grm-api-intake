@@ -9,7 +9,6 @@
   board    식약처 공고·고시·행정예고 게시판의 새 글 목록과, 규칙이 읽을 글의 본문·붙임
   fr       연방관보 API 의 FDA 글(제목·초록·시행일·21 CFR 번호)
   stored   raw_signals 에 이미 받은 글(식약처 지침·EMA·WHO·ECA·ISPE). 그날 수집이 그 원천을 오류 없이 읽었어야 성공이다
-  renewal  의약품 품목 유효기간 정보(공공데이터포털 15111775)의 갱신신청기한. 활용신청 전이면 '신청 전'으로 적고 넘어간다
 
 확인 밀림: 앞의 셋 가운데 하나라도 못 읽으면 화면의 확인 시각(product_change.last_ok)을 올리지 않는다. 0건으로 보이지 않는다.
   다음 실행은 그 원천이 마지막으로 성공한 날의 3일 전부터 다시 읽는다. 읽은 글은 못 읽은 원천과 상관없이 넣는다.
@@ -42,7 +41,6 @@ from urllib.parse import quote
 
 import product_change_candidates as pcc
 import product_change_rules as rules
-from grm_common import kr_egress_get
 from product_change_rules import Doc, Result
 
 ROOT = Path(__file__).resolve().parent
@@ -60,9 +58,6 @@ BOARD_PAGES = 40
 INTAKE_KEYS = ("mfds", "ema", "who", "eca", "ispe")
 FR_API = "https://www.federalregister.gov/api/v1/documents.json"
 FR_FIELDS = ("document_number", "title", "type", "abstract", "publication_date", "effective_on", "dates", "cfr_references", "html_url")
-RENEWAL_API = "https://apis.data.go.kr/1471000/DrugPrdlstVldPrdInfoService01/getDrugPrdlstVldPrdInfoService01"
-RENEWAL_PAGE = "https://www.data.go.kr/data/15111775/openapi.do"
-RENEWAL_AHEAD = 400
 
 
 class ReadFail(Exception):
@@ -300,71 +295,13 @@ def intake_read(rec: Any, today: dt.date) -> str:
     return "" if rec.get("run_date_kst") == today.isoformat() else f"오늘 수집이 아직 없다(마지막 {rec.get('run_date_kst')})"
 
 
-# ── 갱신 기한 ───────────────────────────────────────────────────────────────────────────────────────────
-class NotApplied(Exception):
-    """활용신청이 안 된 인증키."""
-
-
+# ── 날짜 ─────────────────────────────────────────────────────────────────────────────────────────────
 def _ymd(v: Any) -> str:
     m = re.fullmatch(r"(\d{4})[-./]?(\d{2})[-./]?(\d{2})(?:[ T].*)?", str(v or "").strip())
     try:
         return dt.date(*map(int, m.groups())).isoformat() if m else ""
     except ValueError:
         return ""
-
-
-def read_renewals(key: str, *, http: Any = None, sleep: Callable[[float], None] = time.sleep) -> dict[str, str]:
-    """{품목기준코드: 갱신신청기한}. 업체 사업자등록번호 칸은 읽지 않는다. 덜 받으면 ReadFail."""
-    if not key:
-        raise NotApplied
-    get = http.get if http is not None else kr_egress_get       # 공공데이터포털은 해외 실행기를 막아 국내 경유로 부른다
-    out: dict[str, str] = {}
-    got = total = 0
-    page = 1
-    while True:
-        r = pcc.again(lambda: get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60))
-        if "SERVICE_KEY_IS_NOT_REGISTERED" in r.text[:600] or "SERVICE ACCESS DENIED" in r.text[:600].upper():
-            raise NotApplied
-        if r.status_code != 200:
-            raise ReadFail(f"HTTP {r.status_code}")
-        try:
-            data = r.json()
-        except ValueError:
-            raise ReadFail("JSON 이 아니다") from None
-        body = data.get("body") or (data.get("response") or {}).get("body") or {}
-        items = body.get("items") or []
-        items = items.get("item") if isinstance(items, dict) and "item" in items else items
-        rows = [x.get("item", x) for x in (items if isinstance(items, list) else [items] if items else [])]
-        total = int(body.get("totalCount") or 0)
-        for x in rows:
-            if "ITEM_SEQ" not in x or "VALID_TERM_DATE_CUTLINE" not in x:
-                raise ReadFail("칸 이름이 명세와 다르다")
-            day = _ymd(x["VALID_TERM_DATE_CUTLINE"])
-            if day:
-                out[str(x["ITEM_SEQ"]).strip()] = day
-        got += len(rows)
-        if not rows or got >= total:
-            break
-        page += 1
-        sleep(0.3)
-    if not total or got < total or not out:
-        raise ReadFail(f"{total}건 가운데 {got}건만 받았다")
-    return out
-
-
-def renewal_signals(due: dict[str, str], permits: rules.Permits, today: dt.date) -> list[dict[str, Any]]:
-    """기한 날짜마다 시그널 하나. 오늘부터 RENEWAL_AHEAD 일 안, 허가 자료에 정상으로 있는 품목만."""
-    by: dict[str, list[str]] = defaultdict(list)
-    last = (today + dt.timedelta(days=RENEWAL_AHEAD)).isoformat()
-    for seq, day in due.items():
-        if today.isoformat() <= day <= last and seq in permits.items and permits.items[seq].active:
-            by[day].append(seq)
-    return [envelope({"id": f"auto:renewal:{day}", "kind_code": "renewal", "kind": "품목허가 갱신", "kind_en": "Licence renewal",
-                      "src": "식약처", "src_en": "MFDS", "title": f"의약품 품목 유효기간 정보, 갱신신청기한 {day}",
-                      "title_en": f"Licence renewal application due {day}", "published": today.isoformat(), "url": RENEWAL_PAGE,
-                      "stages": [{"key": "renewal", "due": day, "label": "갱신신청기한", "label_en": "Renewal application due"}],
-                      "match_rule": {"rule": "renewal", "version": RULE_VERSION}, "source_name": "의약품 품목 유효기간 정보"},
-                     [(s, ()) for s in sorted(seqs)]) for day, seqs in sorted(by.items())]
 
 
 # ── 시그널 모양 ─────────────────────────────────────────────────────────────────────────────────────────
@@ -708,10 +645,10 @@ def rules_print() -> str:
 
 
 def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, told: str = "", intake: Any = None,
-        service_key: str = "", today: dt.date | None = None, readers: dict[str, Callable] | None = None) -> dict[str, Any]:
+        today: dt.date | None = None, readers: dict[str, Callable] | None = None) -> dict[str, Any]:
     today = today or today_kst()
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    rd = {"board": read_boards, "fr": read_fr, "stored": lambda since: db_stored(db, since), "renewal": read_renewals, **(readers or {})}
+    rd = {"board": read_boards, "fr": read_fr, "stored": lambda since: db_stored(db, since), **(readers or {})}
     state = db.state()
     src: dict[str, dict[str, Any]] = {k: dict(v) for k, v in (state.get("sources") or {}).items()}
     late: dict[str, str] = {}
@@ -799,23 +736,10 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         out["error"] = "회원 화면이 auto 표시를 아직 읽지 않는다"
     signals = [to_signal(d, r, paired.get(d.id)) for d, r in auto]
 
-    due: list[dict[str, Any]] = []
-    try:
-        due = renewal_signals(rd["renewal"](service_key), permits, today)
-        src["renewal"] = {"ok_at": now, "until": today.isoformat(), "days": len(due)}
-    except NotApplied:
-        src["renewal"] = {"late": "활용신청 전"}
-    except Exception as e:  # noqa: BLE001
-        src["renewal"] = {**src.get("renewal", {}), "late": why(e)}
-
     out.update(read=len(docs), auto=[{"id": d.id, "rule": r.rule, "items": len(r.targets), "unlinked": len(r.unlinked)} for d, r in auto],
-               drafts_folded=len(folded) + kp_drafts, copies=[{"id": d.id, "of": of["id"][5:], "why": reason} for d, of, reason in copies], held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
-                                                        "late": src["renewal"].get("late", "")})
+               drafts_folded=len(folded) + kp_drafts, copies=[{"id": d.id, "of": of["id"][5:], "why": reason} for d, of, reason in copies], held=[d.id for d, _r in held])
     if apply and not out["error"]:
         out["loaded"] = db.load(signals, backfill)
-        if due:
-            out["renewal"]["loaded"] = db.load(due, False)
-            out["renewal"]["off"] = db.rpc("mfds_member_signal_auto_off", {"p_prefix": "auto:renewal:", "p_keep": [s["signal"]["id"] for s in due]})
         # 확인 시각: 못 읽은 원천이 있으면 앞 시각 그대로 둔다. 화면은 오래된 시각을 '확인하지 못함'으로 적는다.
         last = dict(state.get("last_ok") or {})
         if "board" not in late:
@@ -868,8 +792,7 @@ def main(argv: list[str] | None = None) -> int:
         intake = json.loads(Path(a.intake_counts).read_text(encoding="utf-8"))
     try:
         out = run(Db(url, key), apply=a.apply, backfill=a.backfill, days=a.days, intake=intake,
-                  told=Path(a.told).read_text(encoding="utf-8") if a.told else "",
-                  service_key=os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip())
+                  told=Path(a.told).read_text(encoding="utf-8") if a.told else "")
     except Exception as e:  # noqa: BLE001 — 주소·키가 든 글을 찍지 않는다
         print(f"멈춤: {why(e)}", file=sys.stderr)
         return 2

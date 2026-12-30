@@ -114,6 +114,26 @@ class Run(unittest.TestCase):
                                 store=FakeStore({"200000001": True, "200000002": False, "200000003": True}))
         self.assertEqual(out["survey"]["permits"], {"permit_items": 3, "in_permits": 2, "in_permits_active": 1, "active_without_validity": 1})
 
+    def test_survey_measures_deadlines_for_active_items(self):
+        permits = {"200000001": (True, "가상"), "200000002": (True, "가상"), "200000003": (True, "다른"), "200000004": (True, "다른"),
+                   "200000005": (False, "가상"), "200000006": (True, "셋")}
+        items = [item("200000001", valid="20270930", renew="20270301"),          # 60일 안
+                 item("200000002", valid="20280101", renew="20270801"),          # 180일 밖·1년 안
+                 item("200000003", valid="20270101", renew="20261201"),          # 지난 기한, 만료일은 앞
+                 item("200000003", valid="20320101", renew="20311201"),          # 같은 품목의 다음 줄
+                 item("200000004", valid="", renew=""),                          # 비었음
+                 item("200000005", renew="20270301")]                            # 취하 — 세지 않는다
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            code, out = self.go([page(items[i:i + 2], 6) for i in (0, 2, 4)], store=FakeStore(permits))
+        m = out["survey"]["measure"]
+        self.assertEqual((m["active_items_matched"], m["active_firms_matched"], m["active_items_without_row"], m["items_more_than_one_row"]), (4, 2, 1, 1))
+        self.assertEqual((m["valid_until_empty"], m["renew_due_empty"]), (1, 1))
+        self.assertEqual((m["renew_within_90d"], m["renew_within_180d"], m["renew_within_365d"]),
+                         ({"items": 1, "firms": 1}, {"items": 1, "firms": 1}, {"items": 2, "firms": 1}))
+        # 같은 품목의 늦은 줄이 있으면 그 줄의 기한으로 본다 — 지난 기한으로 세지 않는다
+        self.assertEqual(m["renew_past"]["items"], 0)
+        self.assertEqual(m["days_from_renew_to_valid"]["n"], 3)
+
     def test_apply_refuses_until_fields_are_named(self):
         code, out = self.go([], store=FakeStore(), mode="full", apply=True)
         self.assertEqual(code, 2)

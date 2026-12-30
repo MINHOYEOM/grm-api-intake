@@ -237,6 +237,10 @@ def fetch_all(key: str, on_page: Callable[[list[dict[str, Any]]], None], *, get_
     return {"total": total, "received": received, "pages": page, "total_drift": drift}
 
 
+_CODE_WORD = re.compile(r"\b[A-Z][A-Z_]{5,}[A-Z]\b")     # 포털 오류 코드 낱말(예: INVALID_REQUEST_PARAMETER_ERROR). 값이 아니라 코드만
+_NOT_CODES = {"NORMAL", "SERVICE"}
+
+
 def _xml_to_dict(text: str) -> dict[str, Any]:
     """data.go.kr XML 응답 → JSON 과 같은 꼴({header, body{totalCount, items[]}})."""
     import xml.etree.ElementTree as ET
@@ -266,6 +270,7 @@ def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) ->
         res["error"] = why or f"HTTP {resp.status_code}"
         res["auth"] = True
         return res
+    res["codes"] = sorted(set(_CODE_WORD.findall(text[:1500])) - _NOT_CODES)[:8]
     try:
         data = _xml_to_dict(text) if text.lstrip().startswith("<") else resp.json()
         res["format"] = "xml" if text.lstrip().startswith("<") else "json"
@@ -295,6 +300,7 @@ class Survey:
         self.years: dict[str, Counter[str]] = defaultdict(Counter)
         self.dropped: Counter[str] = Counter()
         self.seqs: set[str] = set()
+        self.mapped: list[tuple[str, str | None, str | None, bool, bool]] = []   # (코드, 만료일, 신청 기한, 만료 글자 있음, 기한 글자 있음)
 
     def add(self, items: list[dict[str, Any]]) -> None:
         for it in items:
@@ -309,12 +315,55 @@ class Survey:
                     self.filled[k] += 1
                 if s in ("date8", "date_iso"):
                     self.years[k][read_date(v)[:4]] += 1
+            if not missing_fields():
+                r = to_row(it)
+                if r:
+                    self.mapped.append((r["item_seq"], r["valid_until"], r["renew_due"], bool(r["valid_until_raw"]), bool(r["renew_due_raw"])))
             seq_key = FIELDS["item_seq"] or "ITEM_SEQ"
             seq = _text(it.get(seq_key))
             if seq and re.fullmatch(r"\d{6,12}", seq):
                 self.seqs.add(seq)
 
-    def report(self, permits: dict[str, bool] | None) -> dict[str, Any]:
+    def measure(self, permits: dict[str, tuple[bool, str]], today: date) -> dict[str, Any]:
+        """정상 품목만. 회사 = 허가 자료의 업체 키. 숫자만."""
+        rows = defaultdict(list)
+        for m in self.mapped:
+            rows[m[0]].append(m)
+        act = {s: rs for s, rs in rows.items() if permits.get(s, (False, ""))[0]}
+        firm = {s: permits[s][1] for s in act}
+        t0 = today.isoformat()
+
+        def latest(rs, i):
+            ds = [r[i] for r in rs if r[i]]
+            return max(ds) if ds else None
+        renew = {s: latest(rs, 2) for s, rs in act.items()}
+        valid = {s: latest(rs, 1) for s, rs in act.items()}
+        out: dict[str, Any] = {
+            "rows": len(self.mapped), "distinct_items": len(rows), "items_more_than_one_row": sum(1 for rs in rows.values() if len(rs) > 1),
+            "active_items_matched": len(act), "active_firms_matched": len(set(firm.values())),
+            "active_items_without_row": sum(1 for s, (a, _k) in permits.items() if a and s not in rows),
+            "valid_until_empty": sum(1 for rs in act.values() if not any(r[3] for r in rs)),
+            "valid_until_not_a_date": sum(1 for rs in act.values() if any(r[3] for r in rs) and not latest(rs, 1)),
+            "renew_due_empty": sum(1 for rs in act.values() if not any(r[4] for r in rs)),
+            "renew_due_not_a_date": sum(1 for rs in act.values() if any(r[4] for r in rs) and not latest(rs, 2)),
+        }
+        for days in (90, 180, 365, 400):
+            end = (today + timedelta(days=days)).isoformat()
+            hit = [s for s, d in renew.items() if d and t0 <= d <= end]
+            out[f"renew_within_{days}d"] = {"items": len(hit), "firms": len({firm[s] for s in hit})}
+        past = [s for s, d in renew.items() if d and d < t0]
+        past1y = [s for s in past if renew[s] >= (today - timedelta(days=365)).isoformat()]
+        out["renew_past"] = {"items": len(past), "firms": len({firm[s] for s in past}), "within_1y_items": len(past1y),
+                             # 이미 갱신된 것인지 자료로 가를 수 있는가: 지난 기한인데 만료일은 앞으로인 품목, 지난 기한과 앞 기한 줄이 함께 있는 품목
+                             "valid_until_still_ahead": sum(1 for s in past if valid[s] and valid[s] >= t0),
+                             "also_has_future_row": sum(1 for s in past if any(r[2] and r[2] >= t0 for r in act[s])),
+                             "valid_until_also_past": sum(1 for s in past if valid[s] and valid[s] < t0)}
+        gaps = sorted((date.fromisoformat(valid[s]) - date.fromisoformat(renew[s])).days for s in act if valid[s] and renew[s])
+        out["days_from_renew_to_valid"] = ({"n": len(gaps), "min": gaps[0], "median": gaps[len(gaps) // 2], "max": gaps[-1],
+                                            "negative": sum(1 for g in gaps if g < 0)} if gaps else {"n": 0})
+        return out
+
+    def report(self, permits: dict[str, Any] | None, today: date | None = None) -> dict[str, Any]:
         keys = {k: {"filled": self.filled[k], "fill_rate": round(self.filled[k] / self.rows, 4) if self.rows else 0,
                     "shape": dict(self.shapes[k]), **({"years": dict(sorted(self.years[k].items()))} if self.years[k] else {})}
                 for k in sorted(self.shapes)}
@@ -322,9 +371,12 @@ class Survey:
                                "fields": dict(FIELDS), "fields_missing": missing_fields(),
                                "distinct_item_seq": len(self.seqs), "item_seq_key": FIELDS["item_seq"] or "ITEM_SEQ"}
         if permits is not None:
+            act = {s for s, v in permits.items() if (v[0] if isinstance(v, tuple) else v)}
             out["permits"] = {"permit_items": len(permits), "in_permits": sum(1 for s in self.seqs if s in permits),
-                              "in_permits_active": sum(1 for s in self.seqs if permits.get(s)),
-                              "active_without_validity": sum(1 for s, a in permits.items() if a and s not in self.seqs)}
+                              "in_permits_active": sum(1 for s in self.seqs if s in act),
+                              "active_without_validity": sum(1 for s in act if s not in self.seqs)}
+            if self.mapped and today and all(isinstance(v, tuple) for v in permits.values()):
+                out["measure"] = self.measure(permits, today)
         return out
 
 
@@ -343,20 +395,20 @@ class Store:
             raise RuntimeError(f"{fn} HTTP {resp.status_code}: {resp.text[:200]}")
         return resp.json() if resp.text else None
 
-    def permits(self) -> dict[str, bool]:
-        """{품목코드: 정상 여부} — 읽기만."""
-        out: dict[str, bool] = {}
+    def permits(self) -> dict[str, tuple[bool, str]]:
+        """{품목코드: (정상 여부, 업체 키)} — 읽기만."""
+        out: dict[str, tuple[bool, str]] = {}
         step = 1000
         start = 0
         while True:
             h = dict(self._h, Range=f"{start}-{start + step - 1}")
             resp = self._s.get(f"{self._base}/rest/v1/mfds_permit_item", headers=h,
-                               params={"select": "item_seq,cancel_name", "order": "item_seq"}, timeout=60)
+                               params={"select": "item_seq,cancel_name,entp_key", "order": "item_seq"}, timeout=60)
             if resp.status_code >= 300:
                 raise RuntimeError(f"허가 자료 읽기 HTTP {resp.status_code}")
             rows = resp.json()
             for r in rows:
-                out[str(r.get("item_seq"))] = (r.get("cancel_name") or "").strip() == "정상"
+                out[str(r.get("item_seq"))] = ((r.get("cancel_name") or "").strip() == "정상", str(r.get("entp_key") or ""))
             if len(rows) < step:
                 return out
             start += step
@@ -402,7 +454,10 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
                 if r is None:
                     no_seq += 1
                 else:
-                    rows[r["item_seq"]] = r
+                    # 한 품목에 줄이 여럿이면(갱신 뒤 새 줄) 신청 기한·만료일이 늦은 줄을 쓴다
+                    old = rows.get(r["item_seq"])
+                    if old is None or (r["renew_due"] or "", r["valid_until"] or "") > (old["renew_due"] or "", old["valid_until"] or ""):
+                        rows[r["item_seq"]] = r
 
     try:
         got = fetch_all(key, on_page, get_json=get_json, sleep=sleep, delay=args.delay, max_pages=args.max_pages)
@@ -416,7 +471,7 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
             permits = store.permits()
         except Exception as e:  # noqa: BLE001
             out["permits_error"] = str(e)[:120]
-    out["survey"] = survey.report(permits)
+    out["survey"] = survey.report(permits, today)
     if args.mode == "full" and not missing_fields():
         vals = list(rows.values())
         out["rows"] = {"distinct": len(vals), "no_item_seq": no_seq,

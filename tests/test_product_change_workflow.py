@@ -11,16 +11,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
-
-import yaml
 
 import product_change_auto as a
 
 ROOT = Path(__file__).resolve().parents[1]
-WF = yaml.safe_load((ROOT / ".github/workflows/grm-product-change-candidates.yml").read_text(encoding="utf-8"))
-STEP = next(s for s in WF["jobs"]["link"]["steps"] if s.get("name") == "Link and report")
+WF = (ROOT / ".github/workflows/grm-product-change-candidates.yml").read_text(encoding="utf-8")
+# CI 에는 PyYAML 이 없다: 'Link and report' 의 run: | 덩어리를 들여쓰기로 잘라 낸다
+SCRIPT = textwrap.dedent(WF.split("- name: Link and report\n")[1].split("        run: |\n")[1].split("\n  failure-issue:")[0])
 _GIT_BASH = Path(r"C:\Program Files\Git\bin\bash.exe")          # 윈도의 bash 는 WSL 일 수 있다
 BASH = str(_GIT_BASH) if _GIT_BASH.is_file() else shutil.which("bash")
 
@@ -49,7 +49,7 @@ class LinkAndReport(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             box = Path(d)
             (box / "bin").mkdir()
-            for name, text in (("bin/gh", GH), ("bin/python", PY), ("run.sh", STEP["run"]), ("given_new.md", new), ("given_issue.md", issue),
+            for name, text in (("bin/gh", GH), ("bin/python", PY), ("run.sh", SCRIPT), ("given_new.md", new), ("given_issue.md", issue),
                                ("given_all.md", "요약\n"), ("given_report.json", json.dumps({"late": late or {}}, ensure_ascii=False))):
                 (box / name).write_text(text, encoding="utf-8", newline="\n")
             for name in ("gh", "python"):

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T23:40:41Z",
+ "generated_at": "2026-12-30T23:41:47Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -286,6 +286,17 @@
   ],
   "grm-scaffold-mirror.yml": [
    {
+    "databaseId": 52864031219,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-30T23:41:29Z",
+    "updatedAt": "2026-12-30T23:41:43Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52864031219"
+   },
+   {
     "databaseId": 52863886192,
     "status": "completed",
     "conclusion": "success",
@@ -328,17 +339,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52423564290"
-   },
-   {
-    "databaseId": 52181963149,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-27T22:34:31Z",
-    "updatedAt": "2026-12-27T22:34:44Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52181963149"
    }
   ],
   "grm-watchlist-notify.yml": [

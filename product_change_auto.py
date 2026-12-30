@@ -3,6 +3,7 @@
 
 흐름: 원천 읽기 → product_change_rules.judge → auto 는 표(237 mfds_member_signal_auto_load) → 회원 화면·알림 메일이 같은 표를 읽는다.
                                                hold 는 이슈 하나. 새 글은 댓글(--markdown), 본문(--issue)은 지금 남은 글만. 회원에게 나가지 않는다.
+      약전·약전외한약 고시는 늘 hold 다. 사람이 붙임을 읽고 표 kp_monograph_change(241)에 넣는다.
 
 원천(각각 따로 성공·실패를 적는다)
   board    식약처 공고·고시·행정예고 게시판의 새 글 목록과, 규칙이 읽을 글의 본문·붙임
@@ -603,6 +604,19 @@ def told_done(told: str) -> set[str]:
     return {x for block in re.findall(r"<!-- 처리한 글: (.*?) -->", told) for x in re.findall(r"`([^`]+)`", block)}
 
 
+def told_doc(doc_id: str, row: str) -> Doc:
+    """이슈의 줄에서 되살린 문서(제목·게시판). 약전 고시번호를 읽을 때만 쓴다."""
+    title = re.search(r"\| \[(.*)\]\(https://", row)
+    return Doc(doc_id, "MFDS", next((kind for b, kind, _p in BOARDS if doc_id.startswith(b + "-")), "notice-final"), "", title.group(1) if title else "", "")
+
+
+def kp_finished(doc_id: str, row: str, read_no: set[str]) -> bool:
+    """이슈에 적힌 약전 줄이 끝났나: 고시번호로 읽었다고 적은 고시이거나 행정예고. 제목만으로 알 수 있어 오래된 글도 다시 받지 않는다."""
+    d = told_doc(doc_id, row)
+    name, no = rules.kp_notice(d)
+    return bool(name) and (d.kind == rules.DRAFT_KIND or no in read_no)
+
+
 def issue_body(told: str, held: list[tuple[Doc, Result]], finished: Callable[[str, str], bool],
                unmatched: list[tuple[Doc, Result]], reread: Iterable[Doc]) -> str:
     """이슈 본문을 지금 남은 글만으로 새로 쓴다. 이번에 읽지 않은 앞 글은 그대로 옮기고, 끝난 글(finished)만 뺀다.
@@ -674,7 +688,9 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     late: dict[str, str] = {}
     out: dict[str, Any] = {"apply": apply, "rule_version": RULE_VERSION, "late": late, "error": ""}
 
-    reviewed = pcc.reviewed_docs(pcc.load_reviews())
+    reviews = pcc.load_reviews()
+    reviewed, read_no = pcc.reviewed_docs(reviews), pcc.reviewed_notices(reviews)
+    seen_no = set(read_no)
     known = pcc.known_notices()
     loaded = db.loaded()
     done = lambda d: d.id in known or not backfill and d.id in loaded     # noqa: E731
@@ -704,14 +720,25 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     permits = db.permits()
     auto, held = [], []
     skipped: set[str] = set()
+    kp_drafts = 0
+    before = told_rows(told)
+    told_no = {n for i, x in before.items() if (n := rules.kp_notice(told_doc(i, x))[1])}
     for d in {d.id: d for d in docs}.values():
         r = rules.judge(d, permits)
         if r.verdict == "auto":
             auto.append((d, r))
         elif r.verdict == "hold" and d.id not in reviewed:
+            no = rules.kp_notice(d)[1]
+            if no and no in seen_no:                             # 이미 읽은 약전 고시, 또는 이번에 본 같은 고시의 다른 게시판 글
+                skipped.add(d.id)
+                continue
+            if no and (no in told_no or f"`{no}`" in told) and d.id not in before:   # 다른 게시판 글로 이미 알렸다. 이슈에 자기 줄이 있으면 그 줄을 새로 쓴다
+                continue
+            seen_no |= {no} - {""}
             held.append((d, r))
         elif r.verdict == "skip":
             skipped.add(d.id)
+        kp_drafts += r.verdict == "skip" and r.rule == "pharmacopoeia"
     paired = pair_drafts([d for d, _r in auto], [(rules.consultation(d), draft_ref(d)) for d in docs if d.kind == rules.DRAFT_KIND] + db.drafts())
     folded = {ref["id"][5:] for ref in paired.values()}
     auto, held = [x for x in auto if x[0].id not in folded], [x for x in held if x[0].id not in folded]
@@ -751,7 +778,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         src["renewal"] = {**src.get("renewal", {}), "late": why(e)}
 
     out.update(read=len(docs), auto=[{"id": d.id, "rule": r.rule, "items": len(r.targets), "unlinked": len(r.unlinked)} for d, r in auto],
-               drafts_folded=len(folded), copies=[{"id": d.id, "of": of["id"][5:], "why": reason} for d, of, reason in copies], held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
+               drafts_folded=len(folded) + kp_drafts, copies=[{"id": d.id, "of": of["id"][5:], "why": reason} for d, of, reason in copies], held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
                                                         "late": src["renewal"].get("late", "")})
     if apply and not out["error"]:
         out["loaded"] = db.load(signals, backfill)
@@ -773,7 +800,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     finished = reviewed | known | loaded | skipped
     if "loaded" in out:         # 넣은 뒤에만 끝난 글이다
         finished |= {d.id for d, _r in auto} | folded | {d.id for d, _of, _w in copies}
-    out["issue"] = issue_body(told, held, lambda i, line: i in finished or any(m in line for m in listed), unmatched, [d for d, _r in auto])
+    out["issue"] = issue_body(told, held, lambda i, line: i in finished or any(m in line for m in listed) or kp_finished(i, line, read_no), unmatched, [d for d, _r in auto])
     out["issue_rows"] = len(told_rows(out["issue"]))
     out["summary"] = markdown(held, late, unmatched, copies)
     return out

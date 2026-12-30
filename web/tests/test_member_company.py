@@ -607,6 +607,31 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         for t in ("참고 규제", "For reference", "성분이 같은 제품 ", "EMA 표의 공개일"):
             self.assertIn(t, UI)
 
+    def test_241_pharmacopoeia_row_is_a_rule_without_a_deadline(self):
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, now = new Date().toISOString(), p = (s, c) => ({item_seq: s, item_name: '가상주' + s, cancel_name: c || '정상'});
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('300000001'), p('300000002')]}), getNotes: async () => ({}), docPages: async () => null,
+  listSignals: async () => ({sources: [{name: 'a', ok_at: now, kinds: ['own', 'regs', 'term']}], items: [
+    {url: 'https://example.com/x', title: 't', src: '식약처', id: 'kp:2026-44', kind_code: 'ingredient', ref: false, auto: true, via_role: 'active', published: '2026-06-29', match: {seqs: ['300000001']}, via: {'300000001': ['염화나트륨']}}]})};
+(async () => { const s = await D.load({id: 'x'}), g = s.signals[0]; console.log(JSON.stringify([g.hits.map(h => [h.seq, h.field, h.text]), !!g.own, !!g.stages, g.plan.next_due || null, s.lost])); })().catch(e => { console.error(e); process.exit(1); });""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        # 회수·처분도 기한도 아니다. 시행일은 표 안의 글이라 남은 날수를 세지 않는다
+        self.assertEqual(json.loads(r.stdout or "null"), [[["300000001", "active", "염화나트륨"]], False, False, None, {}], r.stderr[-800:])
+        up = (WEB_DIR / "migrations/241_member_signal_kp_monograph.sql").read_text(encoding="utf-8")
+        body = up.split("begin;", 1)[1]
+        for t in ("우리 제품", "변경허가"):
+            self.assertNotIn(t, body)
+        # 각조마다 국문·영문·시행일이 다 있다. 이름만 바로잡은 각조와 제제 각조는 없다
+        rows = json.loads(re.search(r"\$j\$(\s*\[.*?\])\$j\$", up, re.S).group(1))
+        self.assertEqual([x["name"] for x in rows], ["염화나트륨", "콜린알포세레이트", "티옥트산", "글루타티온(환원형)", "아트로핀황산염수화물", "피나베륨브롬화물", "오매", "초과"])
+        self.assertEqual({x["name"] for x in rows if x["from"] == "2026-06-29"}, {"오매", "초과"})
+        for x in rows:
+            self.assertEqual(set(x), {"name", "name_en", "from", "item", "item_en", "text", "text_en"})
+            self.assertTrue(all(x.values()) and not re.search("[가-힣]", x["name_en"] + x["item_en"] + x["text_en"]), x["name"])
+        # 표가 제품을 적으면 제품 표를 따로 두지 않는다. 부칙은 원문 그대로 접어 둔다
+        for t in ("g.hits.length && !listed", "seqCell(k, c.seqs)", "g.clauses.lines"):
+            self.assertIn(t, UI)
+
     def test_a_company_without_products_is_not_told_about_products(self):
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)

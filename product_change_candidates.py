@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parent
 REVIEWS = ROOT / "product_change_reviews.json"
-STATUSES = ("live", "ready", "hold", "dismissed")
+STATUSES = ("live", "table", "ready", "hold", "dismissed")
 PAGE = 500
 WAITS = (3, 10)          # 읽기 요청을 다시 하기 전에 쉬는 초
 
@@ -121,7 +121,7 @@ def load_reviews(path: Path = REVIEWS) -> dict[str, Any]:
         ids.add(it["id"])
         if it["status"] not in STATUSES:
             raise ValueError(f"{it['id']}: 모르는 상태 {it['status']}")
-        if it["status"] in ("live", "ready") and not any(r.get("read") for r in it["refs"]):
+        if it["status"] in ("live", "table", "ready") and not any(r.get("read") for r in it["refs"]):
             raise ValueError(f"{it['id']}: 원문을 읽은 근거 없이 {it['status']} 로 둘 수 없다")
         if it.get("due") and not it.get("due_source"):
             raise ValueError(f"{it['id']}: 기한에는 근거 문서가 있어야 한다")
@@ -130,6 +130,11 @@ def load_reviews(path: Path = REVIEWS) -> dict[str, Any]:
 
 def reviewed_docs(doc: dict[str, Any]) -> set[str]:
     return {d for it in doc["items"] for d in it.get("docs", [])}
+
+
+def reviewed_notices(doc: dict[str, Any]) -> set[str]:
+    """고시번호로 적은 것('대한민국약전 제2026-44호'). 같은 고시의 다른 게시판 글도 다시 올리지 않는다."""
+    return {n for it in doc["items"] for n in it.get("notices", [])}
 
 
 def known_notices() -> set[str]:

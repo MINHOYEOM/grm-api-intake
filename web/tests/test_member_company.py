@@ -186,7 +186,10 @@ class SourceTextTest(unittest.TestCase):
             self.assertNotIn(word, UI, word)
 
     def test_address_carries_only_the_screen_kind(self):
-        self.assertEqual(re.findall(r"history\.\w+State\([^\n]*", UI), ['history.pushState({ mc: { id: id } }, "", "#" + v);'])
+        self.assertEqual(re.findall(r"history\.\w+State\([^\n]*", UI), [
+            'history.pushState({ mc: { id: id, f: v === "signal" ? here().f : "" } }, "", "#" + v);',
+            'history.pushState({ mc: {} }, "", "#" + v); fresh(); keep = "f|" + k; home(); live.textContent = name + " " + T(N(n) + "건", N(n));'])
+        self.assertIn('v = "signals" + (k ? "/" + k : "")', UI)      # 종류 이름만 붙는다
 
     def test_what_stays_in_the_browser_is_a_time_only(self):
         # 방문 통계·오류 기록으로 나갈 길이 없고, 브라우저에 두는 것은 마지막으로 불러온 때뿐이다.
@@ -459,7 +462,7 @@ class StateTest(unittest.TestCase):
         self.assertEqual(o["covered"], ["cases", "own", "regs"])      # 재평가 공고는 확인 시각이 없다
         self.assertEqual((o["cover224"], o["coverStale"]), ({}, {"regs": True}))
         self.assertIn('T("확인하지 못함", "Not checked")', UI)
-        self.assertIn("return x[0] || x[2] && (!i || state.total);", UI)      # 허가 제품이 없는 회사에는 제품으로 세는 0 을 적지 않는다
+        self.assertIn("concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : [])", UI)      # 허가 제품이 없는 회사에는 제품으로 세는 0 을 적지 않는다
 
     def test_a_recall_is_matched_down_to_the_dosage_form(self):
         o = _state("home")
@@ -474,9 +477,36 @@ class StateTest(unittest.TestCase):
             .map(x => ({ id: x[0], due: x[1] === null ? null : day(x[1]), published: day(x[2]) }));
           console.log(JSON.stringify(l.sort(P.byRule).map(x => x.id)));""")
         self.assertEqual(got, ["가까운 시행일", "먼 시행일", "새 공고", "지난 시행일", "옛 공고"])
-        # 30일 안 기한이 있으면 기한 칸이 회수·처분보다 앞에 온다
-        self.assertLess(UI.index('if (near) part("term"'), UI.index('part("own", own, acts)'))
-        self.assertLess(UI.index('part("visit", VISIT'), UI.index('if (!near) part("term"'))
+        # 급한 기한과 처분이 맨 앞, 새로 나온 것이 그다음, 나머지가 뒤
+        order = [UI.index('[["soon", T(SOON'), UI.index('["fresh", T("최근 "'), UI.index('["else", soon.length')]
+        self.assertEqual(order, sorted(order))
+        self.assertIn("fresh.sort(function (a, b) { return own(a) - own(b) || newest(a.g, b.g); });", UI)   # 회사 자신의 회수·처분이 새것 가운데 맨 위
+
+    def test_repeated_notices_make_one_row_and_keep_every_date(self):
+        got = _pure("""const g = (id, title, published, x) => Object.assign({ id, title, published, auto: true, kind: "성분별 주의정보" }, x);
+          const cert = (id, due) => ({ id, title: "완제의약품 GMP 적합판정서 만료 예정", kind_code: "cert", published: "2026-01-01", plan: { next_due: due } });
+          const l = [g("a1", "「가상 성분 지정에 관한 규정」 일부개정고시", "2025-12-23"), g("b", "「다른 가상 규정」 일부개정고시", "2026-02-01"), g("a2", "「가상 성분 지정에 관한 규정」 일부개정고시", "2026-12-15"),
+            g("c1", "2026년 4월 가상 선정 공고", "2026-04-28", { kind: "대조약" }), g("c2", "2026년 8월 가상 선정 공고", "2026-08-28", { kind: "대조약" }),
+            g("d", "「가상 성분 지정에 관한 규정」 일부개정고시", "2026-12-15", { auto: false }), cert("e1", "2027-03-28"), cert("e2", "2027-03-28"), cert("e3", "2028-03-28")];
+          console.log(JSON.stringify(P.bundle(l).map(b => [b.list.map(x => x.id), b.name, b.many])));""")
+        self.assertEqual(got, [[["a2", "a1"], "「가상 성분 지정에 관한 규정」", True], [["b"], "", False], [["c2", "c1"], "", True], [["d"], "", False],
+                               [["e1", "e2"], "", True], [["e3"], "", False]])
+        # 숫자는 보이는 줄 수, 묶음 상세는 하나하나의 날짜·원문·제품을 모두 보인다
+        self.assertIn('item(x[0], x[1], s[x[0]].length)', UI)
+        body = UI[UI.index("function bundleView(b)"):UI.index("function bundleView(b)") + 1700]
+        for part in ("b.list.map(function (g)", "original(g)", "prods(g, all, 12)", "because(g)", "g.published"):
+            self.assertIn(part, body)
+
+    def test_the_period_of_an_action_is_read_from_its_text(self):
+        got = _pure("""const a = (title, lines, x) => P.period(Object.assign({ own: true, kind_code: "action", title, lines: (lines || []).map(t => ({ text: t })) }, x));
+          console.log(JSON.stringify([a("[행정처분] 가상 업무정지 1개월(2026.11.9.~2026.12.8.) — 예시제약"), a("x", ["제조업무정지(2026-11-18 ~ 2026-12-02)", "제조업무정지(2026. 12. 3. ~ 2027. 1. 2.)"]), a("[행정처분] 경고 — 예시제약"), a("업무정지(2026.11.9.~2026.12.8.)", [], { own: false })]));""")
+        self.assertEqual(got, [{"from": "2026-11-09", "to": "2026-12-08"}, {"from": "2026-12-03", "to": "2027-01-02"}, None, None])
+
+    def test_the_chosen_type_survives_back_and_reload(self):
+        self.assertIn('if (at) return { v: "signals", f: at[1] };', UI)          # 주소에서 읽는다
+        self.assertIn('a.setAttribute("aria-current", "true")', UI)              # 고른 것을 낭독기에 알린다
+        self.assertIn('el("a", { "class": "mc-fi", href: "#" + v', UI)           # 링크라 키보드로 닿는다
+        self.assertIn('all.length <= FEW', UI)                                  # 몇 건뿐이면 거르기도 묶음 제목도 없다
 
     def test_an_action_title_leaves_out_the_calculation_and_the_product_list(self):
         got = _pure("""const h = (title, kind_code = "action") => P.headline({ title, kind_code });
@@ -500,7 +530,7 @@ process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }
                            capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), [["excipient", ["적색3호"], False, ""], ["product", [], False, "대조약 취소"], ["product", [], False, ""], ["product", [], True, ""]])
-        self.assertEqual(UI.count("because(g)"), 3)                       # 정의, 목록의 제목 바로 아래, 상세
+        self.assertEqual(UI.count("because(g)"), 4)                       # 정의, 목록의 제목 바로 아래, 묶음 상세, 상세
         self.assertIn('"open|" + g.id)), koTitle(g), because(g),', UI)
         self.assertIn("body, drafts(g)", UI)                              # 고시 줄 아래에 접힌 행정예고
         self.assertEqual(UI.count('h.note ? ko("small", "mc-cut", h.note)'), 2)
@@ -713,7 +743,7 @@ process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ..
         self.assertEqual(got[0], [True, {"date": "2026-10-13", "site": "예시제약(주) 오창공장", "count": 0, "slug": ""}])
         self.assertEqual(got[1], [True, {"date": "", "site": "", "count": None, "slug": ""}])     # 모르는 지적 수를 0 으로 적지 않는다
         self.assertEqual((got[2], got[3]), ([False, None], [True, None]))             # 다른 회사 실사, 회수
-        self.assertIn('[visits.length, T("실사", "Inspections")],', UI)               # 실사 0 은 적지 않는다
+        self.assertIn('return s[x[0]].length || x[0] === "own" && state.covered.own && !state.held;', UI)   # 실사 0 은 적지 않는다
         self.assertIn("v.firmwide || v.unlisted || v.visit || v.cert;", DATA)                   # 제품이 없어도 빠지지 않는다
 
     def test_only_the_known_title_shape_is_shortened(self):
@@ -1259,13 +1289,13 @@ class OtherFirmCases236Test(unittest.TestCase):
         self.assertIn('if (k === "narcotic") return T("마약류", "Narcotics");', UI)
 
     def test_cases_are_one_list_of_twelve_months(self):
-        # 서버가 12개월로 자른다 — 화면은 30·90일로 나누지 않고, 다섯 줄 뒤 '더 보기'(part)
+        # 서버가 12개월로 자른다 — 화면은 30·90일로 나누지 않고, 정한 줄 수 뒤 '더 보기'(part)
         body = UI[UI.index("function groups(s)"):UI.index("function groups(s)") + 600]
         self.assertNotIn("older", body)
-        self.assertIn('part("cases", KIND.cases, g.cases);', UI)
+        self.assertIn('["cases", KIND.cases]', UI)
         self.assertNotIn("이전 사례 보기", UI)
         self.assertIn("function recent(p) { return sigs(p); }", UI)
-        self.assertIn("few = open[k] ? list : list.slice(0, 5)", UI)
+        self.assertIn("few = open[k] ? list : list.slice(0, n)", UI)
 
     def test_case_card_shows_counts_products_and_sources(self):
         body = UI[UI.index("function caseCount(g)"):UI.index("// 실사 문서 화면")]

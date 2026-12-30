@@ -295,6 +295,40 @@
       return !drop && l.trim();
     }).map(function (l) { return l.trim(); }).join("\n").replace(/○\s*/g, "").replace(/\n(?=[^*\-])/g, ", ");
   }
+  // 같은 고시·공고가 거듭 나온 것을 한 줄로 묶는 열쇠. 저절로 이은 공고(237)는 고시 이름(없으면 연월·번호를 뺀 제목), 판정서는 제목과 만료일이 같을 때만.
+  function series(g) {
+    if (g.kind_code === "cert") return "cert|" + g.title + "|" + (g.plan && g.plan.next_due || "");
+    if (!g.auto) return "";
+    var t = clean(g.title), q = /^「([^」]+)」/.exec(t);
+    t = q ? q[0] : t.replace(/\([^()]*(?:제\s*)?\d{4}-\d+호[^()]*\)/g, "").replace(/^\d{4}년(도)?\s*(\d{1,2}월)?\s*/, "");
+    return "auto|" + clean(g.kind) + "|" + clean(t);
+  }
+  // 시그널 줄 → 묶음 [{id, g(가장 최근 줄), list(최근 것부터), name(고시 이름)}]. 묶음이 하나뿐이면 id 는 그 시그널 번호다. 차례는 처음 나온 자리.
+  function bundle(list) {
+    var by = {}, out = [];
+    list.forEach(function (g) {
+      var k = series(g), b = k && by[k];
+      if (!b) { b = { list: [] }; out.push(b); if (k) { by[k] = b; b.key = k; } }
+      b.list.push(g);
+    });
+    out.forEach(function (b) {
+      b.list.sort(function (a, c) { return (a.published || "") < (c.published || "") ? 1 : (a.published || "") > (c.published || "") ? -1 : 0; });
+      b.g = b.list[0];
+      b.many = b.list.length > 1;
+      b.id = b.many ? "set|" + b.key : b.g.id;
+      b.name = b.many && b.g.auto ? (/^「[^」]+」/.exec(clean(b.g.title)) || [""])[0] : "";
+    });
+    return out;
+  }
+  // 회사와 위탁 제조소 처분의 기간 — 처분문에 적힌 시작과 끝. 여럿이면 가장 늦게 끝나는 것. 없으면 null
+  function period(g) {
+    if (g.brief) return { from: g.brief.from, to: g.brief.to };
+    if (!g.own || g.kind_code !== "action") return null;
+    var text = (g.lines || []).map(function (x) { return x.text; }).concat(g.title || "").join("\n"), out = null, m, d = "(\\d{4})[.-] ?(\\d{1,2})[.-] ?(\\d{1,2})\\.?";
+    var re = new RegExp(d + " ?~ ?" + d, "g"), on = function (i) { return m[i] + "-" + ("0" + m[i + 1]).slice(-2) + "-" + ("0" + m[i + 2]).slice(-2); };
+    while ((m = re.exec(text))) if (!out || on(4) > out.to) out = { from: on(1), to: on(4) };
+    return out;
+  }
   function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
   // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
   function signalView(sig, products, note) {
@@ -453,7 +487,7 @@
     },
     clear: function () { cache = {}; bell = null; },
     // 회사 선택을 이 브라우저에만 두는 방식인가(member-company-local.js). 그때 화면은 알림 메일 칸을 두지 않는다.
-    byRule: byRule, headline: headline,
+    byRule: byRule, headline: headline, bundle: bundle, period: period,
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
   };
   function recount(state) {
@@ -468,5 +502,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, series: series, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

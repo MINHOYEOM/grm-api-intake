@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:42:46Z",
+ "generated_at": "2026-12-30T02:46:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52664174315,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T02:36:23Z",
-    "updatedAt": "2026-12-30T02:38:07Z",
+    "updatedAt": "2026-12-30T02:44:28Z",
     "headBranch": "main",
     "displayTitle": "회사 등록 화면 공개 전 점검: 긴 처분 제목·빠진 처분 범위·제품 오류 문구 (#2924)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52664174315"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52665263753,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T02:44:30Z",
+    "updatedAt": "2026-12-30T02:46:10Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665263753"
+   },
+   {
     "databaseId": 52664187504,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52655193115"
-   },
-   {
-    "databaseId": 52653903639,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T01:22:08Z",
-    "updatedAt": "2026-12-30T01:22:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653903639"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 52663936262,
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": "",
     "event": "push",
     "createdAt": "2026-12-30T02:34:40Z",
-    "updatedAt": "2026-12-30T02:40:50Z",
+    "updatedAt": "2026-12-30T02:43:06Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 483 표제 국문 1,033건 용어·말투 맞추기 (초안) (#2849)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52663936262"

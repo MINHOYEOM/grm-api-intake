@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T13:14:09Z",
+ "generated_at": "2026-12-30T14:07:10Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52756645682,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 52764749549,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T13:09:17Z",
-    "updatedAt": "2026-12-30T13:09:40Z",
+    "createdAt": "2026-12-30T13:57:38Z",
+    "updatedAt": "2026-12-30T14:03:00Z",
     "headBranch": "claude/member-signal-prac-1230",
     "displayTitle": "회원 시그널 참고 규제: EMA 안전성 신호 권고 (242)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52756645682"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52764749549"
    },
    {
-    "databaseId": 52755458070,
+    "databaseId": 52764189498,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-30T13:02:11Z",
-    "updatedAt": "2026-12-30T13:12:48Z",
+    "createdAt": "2026-12-30T13:54:13Z",
+    "updatedAt": "2026-12-30T14:06:33Z",
     "headBranch": "main",
-    "displayTitle": "영문 마이페이지: 영문 제목이 없는 소식은 종류 이름과 국문 원제목으로 (#2969)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52755458070"
+    "displayTitle": "회원 화면: 실제 자료로 써 보고 찾은 흠 고치기 (#2971)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52764189498"
    },
    {
-    "databaseId": 52755381945,
+    "databaseId": 52762241263,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T13:01:42Z",
-    "updatedAt": "2026-12-30T13:06:59Z",
-    "headBranch": "claude/member-signal-prac-1230",
-    "displayTitle": "회원 시그널 참고 규제: EMA 안전성 신호 권고 (242)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52755381945"
+    "createdAt": "2026-12-30T13:42:37Z",
+    "updatedAt": "2026-12-30T13:47:48Z",
+    "headBranch": "claude/member-home-1230",
+    "displayTitle": "마이페이지 첫 화면: 종류 거르기, 90일 안의 기한과 처분, 같은 고시 묶기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52762241263"
    },
    {
-    "databaseId": 52755355024,
+    "databaseId": 52760446425,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T13:01:32Z",
-    "updatedAt": "2026-12-30T13:07:49Z",
+    "createdAt": "2026-12-30T13:31:53Z",
+    "updatedAt": "2026-12-30T13:37:55Z",
     "headBranch": "claude/member-real-data-1230",
     "displayTitle": "회원 화면: 실제 자료로 써 보고 찾은 흠 고치기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52755355024"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52760446425"
    },
    {
-    "databaseId": 52752600065,
+    "databaseId": 52756645682,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T12:44:25Z",
-    "updatedAt": "2026-12-30T12:51:03Z",
+    "createdAt": "2026-12-30T13:09:17Z",
+    "updatedAt": "2026-12-30T13:15:02Z",
     "headBranch": "claude/member-signal-prac-1230",
     "displayTitle": "회원 시그널 참고 규제: EMA 안전성 신호 권고 (242)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52752600065"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52756645682"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52766273837,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T14:06:35Z",
+    "updatedAt": "2026-12-30T14:06:59Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52766273837"
+   },
+   {
     "databaseId": 52757247138,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52747007817"
-   },
-   {
-    "databaseId": 52742654694,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T11:42:03Z",
-    "updatedAt": "2026-12-30T11:42:28Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52742654694"
    }
   ],
   "grm-findings-translate-apply.yml": [

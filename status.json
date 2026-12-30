@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:10:58Z",
+ "generated_at": "2026-12-30T10:21:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52729646839,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-30T10:20:17Z",
+    "updatedAt": "2026-12-30T10:20:41Z",
+    "headBranch": "main",
+    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위 (#2952)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729646839"
+   },
+   {
+    "databaseId": 52728674964,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T10:14:17Z",
+    "updatedAt": "2026-12-30T10:20:01Z",
+    "headBranch": "claude/member-signal-consign-cert-reexam-1230",
+    "displayTitle": "회원 시그널 — 위탁 제조소가 받은 처분, 자기 적합판정서 만료 예정, 재심사 종료 (238)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52728674964"
+   },
+   {
+    "databaseId": 52728491740,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-30T10:13:08Z",
+    "updatedAt": "2026-12-30T10:20:33Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#2957)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52728491740"
+   },
+   {
     "databaseId": 52726963079,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/member-other-firm-cases-1230",
     "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52726371735"
-   },
-   {
-    "databaseId": 52725944907,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T09:57:30Z",
-    "updatedAt": "2026-12-30T10:10:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Web Deploy",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52725944907"
-   },
-   {
-    "databaseId": 52725047680,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T09:51:47Z",
-    "updatedAt": "2026-12-30T09:58:34Z",
-    "headBranch": "automation/findings-refresh-bundle-52722963477",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52725047680"
-   },
-   {
-    "databaseId": 52723522574,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T09:42:14Z",
-    "updatedAt": "2026-12-30T09:46:38Z",
-    "headBranch": "claude/member-company-intro-1230",
-    "displayTitle": "첫 화면 회원 기능 배너와 기능 소개 화면 /company/ (국·영)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52723522574"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52729696600,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T10:20:34Z",
+    "updatedAt": "2026-12-30T10:20:59Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729696600"
+   },
+   {
     "databaseId": 52727993185,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52718078825"
-   },
-   {
-    "databaseId": 52716176293,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T08:56:08Z",
-    "updatedAt": "2026-12-30T08:56:32Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52716176293"
    }
   ],
   "grm-findings-translate-apply.yml": [

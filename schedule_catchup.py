@@ -205,6 +205,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-gsc-quality-weekly.yml": ("C", "Google 색인 표본과 주간 품질 보고서를 요약과 아티팩트로 남긴다."),
     "grm-linkedin-anatomy-watch.yml": ("C", "코드가 고른 해부 순위만큼 링크드인 해부 슬롯이 main 에 있는지 대조해 어긋나면 이슈로 알린다(놓친 날은 다음 회차가 같은 판정을 다시 한다)."),
     "grm-product-change-candidates.yml": ("C", "새 규제 글을 허가 제품에 이어 회원 시그널 표에 넣고, 조건에 못 미친 글은 이슈로 알린다. 원천마다 마지막으로 성공한 날부터 다시 읽으므로 놓친 날은 다음 날 잡는다."),
+    "grm-ema-nitrosamines.yml": ("C", "EMA 니트로사민 허용량 표를 매주 통째로 다시 받는다. 한 주 빠지면 9일 뒤 회원 화면이 확인하지 못함으로 적고, 다음 주 실행이 메운다. 실패하면 이슈가 열린다."),
     "grm-import-alerts-freshness.yml": ("C", "화면용 수입경보 자료가 원장보다 3일 넘게 뒤처졌는지 읽기 전용으로 비교해 이슈로 알린다(놓친 날은 다음 날 같은 비교를 다시 한다)."),
     "grm-library-linkcheck.yml": ("C", "library_linkcheck.py 가 기존 자료실 URL의 상태를 점검해 상태 스냅샷을 쓴다."),
     "grm-newsletter-rehearsal.yml": ("C", "일요일 저녁 발송 경로를 발송 0 으로 미리 밟아 실패를 이슈로 알린다. 빠지면 월요일 발송이 첫 시험일 뿐이다."),

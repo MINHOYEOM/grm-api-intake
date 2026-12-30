@@ -10,6 +10,11 @@ import member_alert_service as svc  # noqa: E402
 m = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 today = datetime.now(svc.KST).date().isoformat()
 todos = svc.member_todos(m, today)
+if "--no-ema" in sys.argv:                     # 239: 목록에는 있고 메일에는 나가지 않는다
+    assert any(s["id"].startswith("ema-nitrosamine:") for s in m["signals"]), "입력에 EMA 줄이 없다"
+    assert not [t for t in todos if t.signal.startswith("ema-nitrosamine:")], todos
+    print("EMA 줄은 알림 메일에 없다")
+    sys.exit(0)
 got = sorted({(t.kind, t.signal.split(":")[0]) for t in todos if t.signal.startswith(("mfds-consign", "mfds-cert", "mfds-reexam"))})
 assert got == [("due30", "mfds-cert"), ("due90", "mfds-reexam"), ("new", "mfds-consign")], got
 certs = [t for t in todos if t.signal.startswith("mfds-cert")]

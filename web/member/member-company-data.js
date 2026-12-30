@@ -280,6 +280,22 @@
     return !mine || v.hits.concat(v.ended).some(function (h) { return h.field === "name"; }) ? m[1] : "";
   }
 
+  // 규제 줄의 차례 — 다가오는 날짜가 이른 순, 나머지는 화면에 보이는 날짜(지난 시행일, 없으면 공개일)가 최근인 것부터
+  function byRule(a, b) {
+    var t = kstToday(), on = function (x) { return x.due && x.due >= t ? x.due : ""; }, at = function (x) { return x.due || x.published || ""; }, x = on(a), y = on(b);
+    if (x || y) return !y ? -1 : !x ? 1 : x < y ? -1 : x > y ? 1 : 0;
+    return at(a) < at(b) ? 1 : at(a) > at(b) ? -1 : 0;
+  }
+  // 처분 제목에 든 과징금 계산식과 대상 품목 목록은 뺀다 — 품목은 제품 줄에, 원문 전체는 상세의 근거에 있다.
+  function headline(g) {
+    var t = String(g.title || ""), drop = false;
+    if (g.kind_code !== "action" || t.indexOf("\n") < 0) return t;
+    return t.split("\n").filter(function (l) {
+      if (/^\s*[-*]\s*\((과징금 산정|대상\s*품목)\)/.test(l)) drop = true;
+      else if (/^\s*[○\-*\[]/.test(l)) drop = false;
+      return !drop && l.trim();
+    }).map(function (l) { return l.trim(); }).join("\n").replace(/○\s*/g, "").replace(/\n(?=[^*\-])/g, ", ");
+  }
   function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
   // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
   function signalView(sig, products, note) {
@@ -438,6 +454,7 @@
     },
     clear: function () { cache = {}; bell = null; },
     // 회사 선택을 이 브라우저에만 두는 방식인가(member-company-local.js). 그때 화면은 알림 메일 칸을 두지 않는다.
+    byRule: byRule, headline: headline,
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
   };
   function recount(state) {
@@ -452,5 +469,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

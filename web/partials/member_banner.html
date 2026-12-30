@@ -4,7 +4,7 @@
     로그인 흔적이 있는 브라우저는 바로 아래 한 줄이 첫 그림 전에 카드를 가리고 자리만 잡는다. 판정은 member-home.js 가
     마이페이지와 같은 코드(GRM_MEMBER_DATA)로 읽어서 한다. grm-mc-home 은 지난번에 카드를 보였는지만 적은 자리 크기 기억이다. -#}
 {% set b = member_intro.banner %}
-<div class="mb" id="grm-mb" data-files="{% for name, ver in member_assets if name.endswith('.js') and name != 'member-company.js' %}{% if not loop.first %} {% endif %}/assets/{{ name }}?v={{ ver }}{% endfor %}">
+<div class="mb" id="grm-mb" data-files="{% for name, ver in member_assets if name.endswith(('-data.js', '-source.js', '-local.js', '-sample.js')) %}{% if not loop.first %} {% endif %}/assets/{{ name }}?v={{ ver }}{% endfor %}">
   <div class="mb-tall">
     <div class="mb-a mb-guest">
       <p class="mb-nw">{{ b.new }}</p>

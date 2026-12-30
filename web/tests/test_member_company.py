@@ -54,6 +54,11 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(files, [])
         self.assertIn("::warning::", out)
 
+    def test_mail_off_ships_only_with_the_server(self):
+        self.assertEqual(self.files("1")[0][-1], "member-alert-off.js")
+        self.assertNotIn("member-alert-off.js", self.files("local")[0])
+        self.assertNotIn("member-alert-off.js", self.files("sample")[0])
+
     def test_deploy_passes_only_the_live_value(self):
         # 변수에 sample 을 잘못 넣어도 배포본에는 표본이 없다. sample 은 짓고 검사만 하는 작업에만 있다.
         y = (WEB_DIR.parent / ".github" / "workflows" / "grm-web-deploy.yml").read_text(encoding="utf-8")
@@ -67,7 +72,7 @@ class SwitchTest(unittest.TestCase):
         files, _ = self.files("local")
         self.assertEqual(files, ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-local.js", "member-company.js"])
         self.assertNotIn("member-company-local.js", self.files("1")[0])   # 서버 저장에는 싣지 않는다
-        self.assertEqual(self.files("1")[0], ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-move.js", "member-company.js"])
+        self.assertEqual(self.files("1")[0], ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-move.js", "member-company.js", "member-alert-off.js"])
         self.assertNotIn("member-company-move.js", files)   # 옮기기는 서버 저장에만
         with tempfile.TemporaryDirectory() as d:   # 브라우저 저장 파일만 빠지면 서버 저장으로 켜지 않고 알린다
             for f in M.glob("member-company*"):
@@ -955,6 +960,79 @@ class DataTest(unittest.TestCase):
         self.assertEqual(self.o["stale"], [True, [True, False]])
         self.assertTrue(self.o["nosource"])
         self.assertEqual((self.o["fail"], self.o["retry"]), ("rejected", "ok"))
+
+
+
+OFF_JS = (M / "member-alert-off.js").read_text(encoding="utf-8")
+OFF_RUN = r"""
+const calls = [], nodes = [];
+function node(tag) { const n = { tag, children: [], attrs: {}, className: "", textContent: "", disabled: false, ev: {},
+  setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); }, removeChild(c) { this.children = this.children.filter(x => x !== c); },
+  insertBefore(c) { this.children.unshift(c); }, addEventListener(k, f) { this.ev[k] = f; }, focus() {} }; nodes.push(n); return n; }
+const main = node("main"), cfg = { getAttribute: k => ({ "data-url": "https://db.test/", "data-key": "anon" })[k] };
+globalThis.document = { documentElement: { lang: LANG }, readyState: "complete", body: main, createElement: node,
+  getElementById: id => id === "grm-reactions-cfg" ? cfg : null, querySelector: () => main };
+globalThis.location = { hash: HASH, pathname: "/me/", search: "" };
+let replaced = null;
+globalThis.history = { state: null, replaceState(s, t, u) { replaced = u; } };
+globalThis.fetch = (u, o) => { calls.push([u, o]); return Promise.resolve({ ok: OK, json: () => Promise.resolve({ ok: true }) }); };
+%s
+(async () => {
+  const box = main.children[0], btn = box && box.children.find(c => c.tag === "button");
+  const before = calls.length;
+  if (btn) { btn.ev.click(); await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0)); }
+  const say = box && box.children.find(c => c.tag === "p");
+  console.log(JSON.stringify({ replaced, before, calls: calls.map(c => [c[0], JSON.parse(c[1].body), c[1].method]), say: say && say.textContent,
+    btnLeft: !!(box && box.children.find(c => c.tag === "button")), shown: !!box }));
+})();
+"""
+
+
+class MailOffTest(unittest.TestCase):
+    TOKEN = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # 서명뿐 — 회원 번호가 주소에 없다
+
+    def run_off(self, hash_, lang="ko", ok=True):
+        code = f"const LANG={json.dumps(lang)}, HASH={json.dumps(hash_)}, OK={json.dumps(ok)};" + OFF_RUN % OFF_JS
+        r = subprocess.run([shutil.which("node"), "-"], input=code, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_button_turns_off_and_token_leaves_the_address(self):
+        out = self.run_off("#off=" + self.TOKEN)
+        self.assertEqual(out["replaced"], "/me/#alerts")
+        self.assertEqual(out["before"], 0)          # 열기만 해서는 끄지 않는다(미리 열기·검사기)
+        self.assertEqual(out["calls"], [["https://db.test/functions/v1/member-alert-off", {"t": self.TOKEN}, "POST"]])
+        self.assertTrue(out["say"].startswith("알림 메일을 껐습니다"))
+        self.assertFalse(out["btnLeft"])
+
+    def test_failure_keeps_the_button(self):
+        out = self.run_off("#off=" + self.TOKEN, lang="en", ok=False)
+        self.assertTrue(out["say"].startswith("Could not turn them off"))
+        self.assertTrue(out["btnLeft"])
+
+    def test_other_addresses_do_nothing(self):
+        for h in ("", "#alerts", "#off=", "#off=abc.def", "#signals", "#off=00000000-0000-4000-8000-000000000001.bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"):
+            out = self.run_off(h)
+            self.assertEqual((out["shown"], out["replaced"], out["calls"]), (False, None, []), h)
+
+    def test_no_explainer_and_one_call(self):
+        self.assertEqual(OFF_JS.count("fetch("), 1)
+        self.assertNotIn("localStorage", OFF_JS)
+        self.assertNotIn("console.", OFF_JS)
+
+
+
+class IngredientMatchParityTest(unittest.TestCase):
+    """원료 규제의 해당 제품 — 화면 judge 의 답이 공용 시험 자료(tests/member_ingr_match_cases.json)와 같다.
+    알림 메일 쪽(235 member_ingr_hit)은 tests/sql/member_alert_items.sql 이 같은 자료로 본다."""
+
+    def test_screen_agrees_with_the_shared_cases(self):
+        data = json.loads((M.parents[1] / "tests" / "member_ingr_match_cases.json").read_text(encoding="utf-8"))
+        cases = [dict(c, match=data[c["match"]] if isinstance(c["match"], str) else c["match"]) for c in data["cases"]]
+        got = _pure("""const C = %s; console.log(JSON.stringify(C.map(c => {
+          const h = P.judge({match: c.match}, P.product({item_seq: '1', item_name: '가상정', cancel_name: '정상', main_ingr_raw: c.main, ingr_raw: c.ingr}));
+          return !!h && h.field !== 'blank'; })));""" % json.dumps(cases, ensure_ascii=False))
+        self.assertEqual(got, [c["hit"] for c in cases], [c["why"] for c, g in zip(cases, got) if g != c["hit"]])
 
 
 MOVE = r"""

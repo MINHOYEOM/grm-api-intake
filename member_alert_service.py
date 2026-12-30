@@ -1,33 +1,37 @@
 #!/usr/bin/env python3
-"""회원 시그널 알림 메일 — 하루 한 통, 건수와 마이페이지 주소만(LLM 0, 기본 꺼짐).
+"""회원 시그널 알림 메일 — 하루 한 통, 등록 회사에 이어진 소식 줄과 마이페이지 주소(LLM 0, 기본 꺼짐).
 
-언제: 새 시그널이 나온 날, 기한 90·30·7일 전, 기한이 지난 다음 날(한 번).
+언제: 새 시그널이 나온 날, 기한 90·30·7일 전(기한마다 각 한 번). 지난 기한은 보내지 않는다(12-30 — 등록 때 이미 지난 것도).
 회원에게 묻지 않는다. 제품이 공고 대상이면 해당할 수 있는 기한 날짜를 모두 센다(mfds_reeval.deadlines 의 tracks.
 가장 이른 next_due 하나만 보면 갈래가 다른 뒤 기한의 90일 전 알림이 앞 기한이 지날 때까지 밀린다).
-지난 기한은 날짜가 지났다는 사실만 알린다. 냈는지는 모르므로 미제출이라고 적지 않는다.
 
-알릴 일의 열쇠 = 시그널|품목|기한 날짜|구간(90·30·7·over). 표 member_alert_mail 에 남고 같은 열쇠는 다시 보내지 않는다.
+알릴 일의 열쇠 = 시그널|품목|기한 날짜|구간(90·30·7). 옛 기록의 over 열쇠는 더 만들지 않는다. 표 member_alert_mail 에 남고 같은 열쇠는 다시 보내지 않는다.
   - 구간은 '오늘 들어 있는 가장 급한 칸'이다. 30일 전 실행이 빠졌으면 29일 전에 30 칸으로 나간다. 지나간 90 칸은 따로 보내지 않는다.
   - 날짜가 열쇠에 있어 공고 날짜가 바뀌면 새 열쇠가 되어 다시 센다.
   - 반송·막힘으로 닿지 못한 줄의 열쇠는 '알린 것'으로 치지 않는다. 주소가 고쳐지면 그때도 남은 일만 다시 나간다.
-'확인함'을 누른 시그널: 7일 전 알림만 한 번 보낸다(일찍 읽고 누른 회원이 기한을 놓치지 않게). 누른 날이 이미 7일 안이면 그것도
-  보내지 않는다. 누른 날은 기한마다 따로 견주고, 되돌리면 원래 규칙이다.
-보내지 않는 것: 정상이 아닌 품목, 회사를 등록하고 알림을 켜기 전에 이미 지난 기한.
+메일의 소식 줄: 시그널마다 가장 급한 갈래 하나로, 종류·제목(원문)·기관·공개일·기한·해당 제품(이름 하나와 수)을 적는다
+  (member_alert_copy.MAX_ITEMS 건까지). 제목 등은 235 이 member_alert_inputs 의 signals 줄에 더한 칸이다. 칸이 없는 옛 함수면 줄 없이 건수만 나간다.
+  해당 제품은 코드·이름이 정확히 맞은 등록 회사 제품(match.seqs)만이다. 'check' 로 남은 것·회사 단위 처분·실사·원료 규제에는 없다.
+'확인함'은 12-30 화면에서 뺐다. 처리 상태로 알림을 줄이지 않는다(225 의 confirmed 는 235 부터 늘 빈 배열이고 읽지 않는다).
+보내지 않는 것: 정상이 아닌 품목, 지난 기한.
 
 받는 사람: 마이페이지에서 알림 메일을 직접 켠 회원만(표의 기본은 끔). 켜지 않은 회원의 자료는 읽지도 않는다.
 
 하루 한 통: (회원, 날짜) 줄을 먼저 잡고(status sending) 보낸다. 줄을 못 잡으면 보내지 않는다. 발송 요청은 한 번만 하고 되풀이하지
 않는다(끊긴 요청을 다시 보내면 두 통이 된다). '보내는 중'에 멈춘 줄은 다음 날 실행이 Brevo 기록으로 가른다.
   기록이 있으면 보낸 것으로, 없으면 못 보낸 것으로 적고 그날 다시 보낸다. 기록을 못 읽으면 그대로 두고 날마다 다시 묻는다(두 번 보내지 않는 쪽).
-보관: 1년 지난 기록은 지운다(기한이 남은 줄은 둔다). 지운 뒤 같은 일이 다시 나가지 않게 STALE_DAYS 넘게 지난 기한은 알리지 않는다.
+보관: 1년 지난 기록은 지운다(기한이 남은 줄은 둔다). 지난 기한은 알리지 않으므로 지운 뒤에도 다시 나가지 않는다.
 한도: Brevo 무료 하루 300통을 뉴스레터·구독 확인 메일과 함께 쓴다. 하루에 MAX_SENDS 통까지(두 번 돌아도 합쳐서), 급한 순서로 보낸다.
   넘친 회원은 기록을 남기지 않아 다음 날 다시 계산돼 나간다. Brevo 가 한도로 거절하면 그 자리에서 멈춘다.
 
-공개 실행 기록에는 이메일·회원 번호·회사·건수를 적지 않는다. 리포트는 됐는지와 오류 종류뿐이다. 건수는 표에만 있다.
+공개 실행 기록에는 이메일·회원 번호·회사·제품·제목·건수를 적지 않는다. 리포트는 됐는지와 오류 종류뿐이다. 건수는 표에만 있다.
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
+import hmac
 import json
 import os
 import sys
@@ -61,27 +65,26 @@ class Todo:
     keys: tuple[str, ...]      # 이 일로 '알림'이 되는 열쇠
     unit: tuple[str, ...]      # 건수를 세는 단위(화면 위쪽 숫자와 같은 단위)
     signal: str
+    due: str = ""              # 기한 알림이면 그 기한 날짜
 
 
 def bucket(due: str, today: str) -> str:
+    """기한마다 90·30·7일 전 각 한 번. 지난 기한은 보내지 않는다(12-30 — '확인함'이 없어져 되풀이를 막을 수 없다).
+    늦게 등록·발송해 앞 갈래를 건너뛰면 지금 든 갈래 하나만 간다."""
     left = (date.fromisoformat(due) - date.fromisoformat(today)).days
     if left < 0:
-        return "over" if left >= -STALE_DAYS else ""
+        return ""
     return next((str(b) for b in BUCKETS if left <= b), "")
 
 
-def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "",
-               confirmed: str = "") -> list[Todo]:
-    """confirmed = 이 시그널에 '확인함'을 누른 날(KST), 안 눌렀으면 ''."""
+def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "") -> list[Todo]:
     sid = signal["id"]
     stages = [x for t in deadlines(signal, today)["tracks"] for x in t["stages"]]
     out = []
     for d in sorted({x["due"] for x in stages if x["due"]}):
         b = bucket(d, today)
-        if confirmed and (b != "7" or (date.fromisoformat(d) - date.fromisoformat(confirmed)).days <= 7):
-            continue
-        if b and not (b == "over" and d < since):
-            out.append(Todo("late" if b == "over" else "due" + b, (f"{sid}|{seq}|{d}|{b}",), (sid, d), sid))
+        if b:
+            out.append(Todo("due" + b, (f"{sid}|{seq}|{d}|{b}",), (sid, d), sid, d))
     return out
 
 
@@ -90,20 +93,23 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
     active = set(m.get("active") or [])
     seen = set(m.get("seen") or [])
     starts = m.get("starts") or {}   # 품목 → 그 회사의 시작한 날. 없으면 회원의 시작한 날(since)
-    confirmed = {x["signal"]: x["day"] for x in m.get("confirmed") or []}
     out: list[Todo] = []
     for s in m.get("signals") or []:
         sid, match = s["id"], s.get("match") or {}
         live = [q for q in [*(match.get("seqs") or []), *(match.get("check_seqs") or [])] if q in active]
         # 회수·처분은 만료·취하 제품에도 남고, 회사·적합판정·제형 전체에 내린 처분은 이어진 제품이 없다(match 가 빔).
         # 실사(inspection)는 제조소에 대한 것이라 늘 이어진 제품이 없다. 지난 실사는 표 쪽(225 의 seen)이 거른다.
-        # 목록 함수가 이미 이 회원의 회사 것만 주므로 모두 알린다. 원료 규제(families)는 품목을 화면에서 가리므로 새 시그널로만 알린다.
-        shown = live or s.get("kind_code") in ("recall", "action", "inspection") or match.get("families")
-        if shown and sid not in seen and sid not in confirmed:
+        # 목록 함수가 이미 이 회원의 회사 것만 주므로 모두 알린다. 원료 규제(families·actives·excipients)는 새 시그널로만 알리고,
+        # 해당 제품이 없으면(235 products.n = 0) 보내지 않는다 — 화면도 그 회원에게 보이지 않는다. 칸이 없으면(제형까지 맞추는 것) 예전대로.
+        ingr = bool(match.get("families")) or isinstance(match.get("actives"), list) or isinstance(match.get("excipients"), list)
+        p = s.get("products")
+        shown = live or s.get("kind_code") in ("recall", "action", "inspection") or (
+            ingr and (int(p.get("n") or 0) > 0 if isinstance(p, dict) else bool(match.get("families"))))
+        if shown and sid not in seen:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
         if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
             for q in live:
-                out += item_todos(s, q, today, starts.get(q, m["since"]), confirmed.get(sid, ""))
+                out += item_todos(s, q, today, starts.get(q, m["since"]))
     return out
 
 
@@ -123,8 +129,37 @@ def by_signal(todos: list[Todo]) -> list[dict[str, Any]]:
     return [{"signal": s, "kind": k} for s, k in best.items()]
 
 
+def mail_items(todos: list[Todo], signals: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """메일의 소식 줄 — by_signal 과 같은 규칙(시그널마다 가장 급한 갈래 하나). 기한은 그 갈래의 가장 이른 날짜."""
+    meta = {s.get("id"): s for s in signals}
+    best: dict[str, Todo] = {}
+    for t in sorted(todos, key=lambda t: (member_alert_copy.KINDS.index(t.kind), t.due or "9")):
+        best.setdefault(t.signal, t)
+    out = []
+    for sid, t in best.items():
+        s = meta.get(sid) or {}
+        if not (s.get("title") or s.get("title_en")):
+            continue
+        out.append({"kind": t.kind, "title": s.get("title") or "", "title_en": s.get("title_en") or "",
+                    "label": s.get("kind") or "", "label_en": s.get("kind_en") or "",
+                    "org": s.get("src") or "", "org_en": s.get("src_en") or "",
+                    "date": str(s.get("published") or "")[:10], "due": t.due or str(s.get("due") or "")[:10],
+                    "product": (s.get("products") or {}).get("name") or "", "product_en": (s.get("products") or {}).get("name_en") or "",
+                    "products": int((s.get("products") or {}).get("n") or 0), "uses": bool(s.get("uses"))})
+    return out
+
+
 def urgency(counts: dict[str, int]) -> int:
     return min(member_alert_copy.KINDS.index(k) for k in counts)
+
+
+def off_token(uid: str, secret: str) -> str:
+    """메일 하단의 한 번에 끄기 열쇠 — supabase/functions/member-alert-off/logic.ts 와 같은 규칙. 비밀값이 없으면 ''.
+    열쇠는 서명뿐이다(회원 번호·이메일이 주소에 드러나지 않는다). 함수가 알림 설정 줄마다 서명을 다시 만들어 맞춰 본다."""
+    if not secret:
+        return ""
+    sig = hmac.new(secret.encode(), ("member-alert-off:" + uid).encode(), hashlib.sha256).digest()
+    return base64.urlsafe_b64encode(sig).decode().rstrip("=")
 
 
 # ── 바깥(회원 자료·발송 기록·Brevo) ───────────────────────────────────────────
@@ -224,12 +259,16 @@ class Mailer:
             raise Failed(f"events:{err}")
         return (data or {}).get("events") or []
 
-    def send(self, to: str, mail: dict[str, str]) -> tuple[str, str]:
-        """(결과, 메시지 번호). 결과: sent · limit(한도) · failed(확실히 안 나감) · unknown(나갔는지 모름). 한 번만 요청한다."""
+    def send(self, to: str, mail: dict[str, str], off_url: str = "") -> tuple[str, str]:
+        """(결과, 메시지 번호). 결과: sent · limit(한도) · failed(확실히 안 나감) · unknown(나갔는지 모름). 한 번만 요청한다.
+        off_url = 메일 앱의 한 번 누르기(RFC 8058)로 끄는 주소. 없으면 종전대로 mailto 만."""
+        unsub = f"<mailto:{self.sender['email']}?subject=unsubscribe-member-alert>"
+        headers = {"List-Unsubscribe": f"<{off_url}>, {unsub}" if off_url else unsub}
+        if off_url:
+            headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
         body = {"sender": self.sender, "to": [{"email": to}], "replyTo": {"email": self.sender["email"]},
                 "subject": mail["subject"], "htmlContent": mail["html"], "textContent": mail["text"],
-                "headers": {"List-Unsubscribe": f"<mailto:{self.sender['email']}?subject=unsubscribe-member-alert>"},
-                "tags": ["member-alert"]}
+                "headers": headers, "tags": ["member-alert"]}
         try:
             r = requests.post(f"{_BREVO}/smtp/email", headers=self.headers, json=body, timeout=20)
         except requests.exceptions.RequestException:
@@ -286,7 +325,8 @@ def mail_hours(now: "datetime | None" = None) -> bool:
 
 
 def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str = SITE_BASE_URL_DEFAULT,
-        now: "datetime | None" = None, cap: int = MAX_SENDS) -> dict[str, Any]:
+        now: "datetime | None" = None, cap: int = MAX_SENDS, off_secret: str = "", off_base: str = "") -> dict[str, Any]:
+    """off_secret·off_base(Supabase 주소): 메일 하단 한 번에 끄기. 둘 다 있을 때만 열쇠를 싣는다."""
     today = (now or datetime.now(timezone.utc)).astimezone(KST).date().isoformat()
     report: dict[str, Any] = {"mode": "send" if send else "dry_run", "day": today, "finished": False,
                               "stopped_at_limit": False, "errors": []}
@@ -334,8 +374,11 @@ def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str
             if not store.claim(dict(row, status="sending")):
                 continue
             used += 1
-            mail = member_alert_copy.build(row["counts"], lang=m.get("lang") or "ko", site_base_url=site_base_url)
-            result, message_id = mailer.send(email, mail)
+            token = off_token(uid, off_secret) if off_base else ""
+            mail = member_alert_copy.build(row["counts"], lang=m.get("lang") or "ko", site_base_url=site_base_url,
+                                           items=mail_items(left, m.get("signals") or []), today=today, off_token=token)
+            off_url = f"{off_base.rstrip('/')}/functions/v1/member-alert-off?t={token}" if token else ""
+            result, message_id = mailer.send(email, mail, off_url) if off_url else mailer.send(email, mail)
             if result == "sent":
                 store.mark(uid, today, status="sent", message_id=message_id or None)
             elif result in ("limit", "failed"):
@@ -375,7 +418,8 @@ def main(argv: "list[str] | None" = None) -> int:
     mailer = Mailer(brevo, env("GRM_NEWSLETTER_SENDER_NAME", "Global Regulatory Monitor"), sender) if args.send else None
     try:
         report = run(Store(url, key), mailer, send=args.send,
-                     site_base_url=env("GRM_SITE_BASE_URL") or SITE_BASE_URL_DEFAULT)
+                     site_base_url=env("GRM_SITE_BASE_URL") or SITE_BASE_URL_DEFAULT,
+                     off_secret=env("MEMBER_ALERT_OFF_SECRET"), off_base=url)
     except Exception as exc:
         report = {"finished": False, "errors": [crash_note(exc)]}
     text = json.dumps(report, ensure_ascii=False, indent=2)

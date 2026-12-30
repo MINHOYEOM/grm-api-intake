@@ -21,7 +21,8 @@ import render  # noqa: E402
 HOME_JS = (WEB_DIR / "member" / member_intro.HOME_JS).read_text(encoding="utf-8")
 UI = (WEB_DIR / "member" / "member-company.js").read_text(encoding="utf-8")
 DATA = (WEB_DIR / "member" / "member-company-data.js").read_text(encoding="utf-8")
-FILES = ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-local.js", "member-company.js"]
+FILES = ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-local.js",
+         "member-company.js", "member-company-move.js", "member-alert-off.js"]
 
 
 def draw(template, lang, on, **ctx):
@@ -69,7 +70,7 @@ class SwitchTest(unittest.TestCase):
         on = draw("landing.html", "ko", True, rel_root="", nav_active="home")
         self.assertEqual(re.findall(r'<script src="/assets/(member[^"?]+)', on), ["member-home.js"])
         listed = re.search(r'data-files="([^"]*)"', on)[1].split()
-        self.assertEqual([re.sub(r"^/assets/|\?.*$", "", f) for f in listed], FILES[1:-1])   # css 와 마이페이지 화면은 받지 않는다
+        self.assertEqual([re.sub(r"^/assets/|\?.*$", "", f) for f in listed], FILES[1:4])   # 등록 여부를 읽는 자료 파일만. 마이페이지 화면·옮기기·메일 끄기는 받지 않는다
 
 
 class CopyTest(unittest.TestCase):

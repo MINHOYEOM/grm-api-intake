@@ -9855,7 +9855,9 @@ def member_company_files() -> list[str]:
     if missing:
         print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {', '.join(missing)} 가 없어 마이페이지를 켜지 않음")
         return []
-    return ["member-company.css", "member-company-data.js", *sources, "member-company.js"]
+    # 알림 메일 하단의 끄기(/me/#off=…)는 서버에 회사를 둔 회원에게만 메일이 가므로 "1" 에만 싣는다
+    off = ["member-alert-off.js"] if MEMBER_COMPANY == "1" and (MEMBER_DIR / "member-alert-off.js").is_file() else []
+    return ["member-company.css", "member-company-data.js", *sources, "member-company.js", *off]
 
 # 웹 카드 반응 계층(하트·스크랩·회원, S1) — env-param(공개값). SUPABASE_URL·SUPABASE_ANON_KEY
 # 둘 다 설정돼야 활성(reactions_enabled). 미설정(기본·테스트)이면 반응 블록 전체 미출력 →

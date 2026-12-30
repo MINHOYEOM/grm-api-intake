@@ -8,13 +8,15 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parent
 REVIEWS = ROOT / "product_change_reviews.json"
 STATUSES = ("live", "ready", "hold", "dismissed")
 PAGE = 500
+WAITS = (3, 10)          # 읽기 요청을 다시 하기 전에 쉬는 초
 
 # 글 종류. 회수·처분·실사·경고서한은 다른 회원 시그널이 맡는다.
 KINDS: dict[str, tuple[str, ...]] = {
@@ -136,6 +138,21 @@ def known_notices() -> set[str]:
     return {f"ntc0004-{n['seq']}" for n in mfds_reeval.load()["notices"]}
 
 
+def again(get: Callable[[], Any]) -> Any:
+    """읽기 요청 한 번. 시간 초과·연결 끊김·5xx 만 두 번까지 다시 한다. 4xx 는 바로 돌려준다. 쓰기에는 쓰지 않는다."""
+    import requests
+    for wait in (*WAITS, None):
+        try:
+            resp = get()
+        except (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError):
+            if wait is None:
+                raise
+        else:
+            if wait is None or resp.status_code < 500:
+                return resp
+        time.sleep(wait)
+
+
 def fetch_signals(base: str, key: str, since: str, *, http: Any = None) -> list[dict[str, Any]]:
     """raw_signals 를 GET 으로만 읽는다. 원천마다 따로, 정해진 종류만."""
     if http is None:
@@ -147,11 +164,11 @@ def fetch_signals(base: str, key: str, since: str, *, http: Any = None) -> list[
         cols = "document_id,source,source_kind,published_date,title,official_url,source_url"
         offset = 0
         while True:
-            resp = http.get(f"{base.rstrip('/')}/rest/v1/raw_signals", headers=headers, timeout=30, params={
+            resp = again(lambda: http.get(f"{base.rstrip('/')}/rest/v1/raw_signals", headers=headers, timeout=30, params={
                 "select": cols, "source": f"eq.{source}",
                 "source_kind": "in.(" + ",".join(f'"{k}"' for k in kinds) + ")",
                 "published_date": f"gte.{since}", "order": "document_id.asc",
-                "limit": str(PAGE), "offset": str(offset)})
+                "limit": str(PAGE), "offset": str(offset)}))
             resp.raise_for_status()
             page = resp.json()
             if not isinstance(page, list):

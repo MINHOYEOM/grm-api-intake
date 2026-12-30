@@ -164,12 +164,32 @@ def find_basis(doc: Doc, get: Callable[[str], bytes]) -> bool:
     return True
 
 
+def board_get() -> Callable[[str], bytes]:
+    """식약처 화면·붙임 받기. 연결 끊김은 mfds_attachment.fetch 가 이미 다시 하므로 여기서는 5xx 만 다시 한다.
+    한 주소가 끝내 5xx 면 서버가 내려간 것으로 보고, 그 뒤 주소는 기다리지 않는다."""
+    import mfds_attachment as ma
+    down = False
+
+    def get(url: str) -> bytes:
+        nonlocal down
+        for wait in (*(() if down else pcc.WAITS), None):
+            try:
+                return ma.fetch(url)
+            except ma.FetchError as e:
+                if not str(e).startswith("http-5"):
+                    raise
+                if wait is None:
+                    down = True
+                    raise
+            time.sleep(wait)
+        raise AssertionError
+    return get
+
+
 def read_boards(since: dt.date, today: dt.date, skip: Callable[[Doc], bool], *, lister: Callable[[str], list] = board_list,
                 get: Callable[[str], bytes] | None = None) -> tuple[list[Doc], list[str]]:
     """(글들, 다 읽지 못한 까닭들). 목록을 못 읽으면 ReadFail."""
-    if get is None:
-        import mfds_attachment as ma
-        get = ma.fetch
+    get = get or board_get()
     docs, late = [], []
     for board, kind, page_dir in BOARDS:
         rows = lister(board)
@@ -198,10 +218,10 @@ def read_fr(since: dt.date, today: dt.date, *, http: Any = None) -> list[Doc]:
         import requests as http  # type: ignore[no-redef]
     out, page = [], 1
     while True:
-        r = http.get(FR_API, timeout=60, params={
+        r = pcc.again(lambda: http.get(FR_API, timeout=60, params={
             "conditions[agencies][]": "food-and-drug-administration", "conditions[publication_date][gte]": since.isoformat(),
             "conditions[publication_date][lte]": today.isoformat(), "per_page": "100", "page": str(page),
-            "order": "oldest", "fields[]": list(FR_FIELDS)})
+            "order": "oldest", "fields[]": list(FR_FIELDS)}))
         r.raise_for_status()
         body = r.json()
         if "count" not in body:
@@ -266,7 +286,7 @@ def read_renewals(key: str, *, http: Any = None, sleep: Callable[[float], None] 
     got = total = 0
     page = 1
     while True:
-        r = get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60)
+        r = pcc.again(lambda: get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60))
         if "SERVICE_KEY_IS_NOT_REGISTERED" in r.text[:600] or "SERVICE ACCESS DENIED" in r.text[:600].upper():
             raise NotApplied
         if r.status_code != 200:
@@ -397,7 +417,7 @@ class Db:
         self.h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
 
     def get(self, table: str, **params: str) -> list[dict[str, Any]]:
-        r = self.http.get(self.base + table, headers=self.h, params=params, timeout=60)
+        r = pcc.again(lambda: self.http.get(self.base + table, headers=self.h, params=params, timeout=60))
         if r.status_code >= 300:
             raise ReadFail(f"{table} HTTP {r.status_code}")
         return r.json()
@@ -412,6 +432,7 @@ class Db:
                 return out
             last = page[-1][key]
 
+    # 쓰기(rpc·set_state)는 다시 하지 않는다. 답만 끊기고 이미 들어갔을 수 있다. 다음 실행이 이어서 한다.
     def rpc(self, fn: str, body: dict[str, Any]) -> Any:
         r = self.http.post(self.base + "rpc/" + fn, headers=self.h, json=body, timeout=120)
         if r.status_code >= 300:

@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import requests
+
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 import mfds_reeval  # noqa: E402
 import product_change_auto as a  # noqa: E402
@@ -241,12 +243,107 @@ class Sources(unittest.TestCase):
 
     def test_fr_partial_answer_fails(self):
         http = mock.Mock()
+        http.get.return_value.status_code = 200
         http.get.return_value.json.return_value = {"count": 2, "total_pages": 1, "results": [
             {"document_number": "1", "title": "t", "type": "Rule", "publication_date": "2026-12-01", "html_url": "u", "cfr_references": [{"title": "21", "part": "74"}]}]}
         with self.assertRaises(a.ReadFail):
             a.read_fr(TODAY, TODAY, http=http)
         http.get.return_value.json.return_value["count"] = 1
         self.assertEqual(a.read_fr(TODAY, TODAY, http=http)[0].cfr, ((21, 74),))
+
+
+class Again(unittest.TestCase):
+    """읽기는 시간 초과·연결 끊김·5xx 만 두 번 더, 쓰기는 한 번만."""
+
+    def setUp(self):
+        p = mock.patch.object(a.pcc.time, "sleep")
+        self.sleep = p.start()
+        self.addCleanup(p.stop)
+
+    @staticmethod
+    def resp(status=200, body=()):
+        r_ = requests.Response()
+        r_.status_code, r_._content = status, json.dumps(list(body)).encode()
+        return r_
+
+    def stored(self, *answers):
+        """raw_signals 조회의 답을 차례로 준다. 다 쓰면 빈 목록."""
+        left, http = list(answers), mock.Mock(spec=["get", "post"])
+
+        def get(*_a, **_k):
+            x = left.pop(0) if left else self.resp()
+            if isinstance(x, Exception):
+                raise x
+            return x
+        http.get.side_effect = get
+        db = FakeDb()
+        db.base, db.h, db.http = "https://x/rest/v1/", {"apikey": "k"}, http
+        empty = {"board": lambda since, today, skip: ([], []), "fr": lambda since, today: [], "renewal": not_applied}
+        return a.run(db, apply=True, today=TODAY, intake=INTAKE, readers=empty), http, db
+
+    def waits(self):
+        return [c.args[0] for c in self.sleep.call_args_list]
+
+    def test_second_answer_leaves_nothing_late(self):
+        for first in (requests.ReadTimeout(), requests.ConnectionError(), requests.exceptions.ChunkedEncodingError(), self.resp(503)):
+            with self.subTest(first=type(first).__name__):
+                self.sleep.reset_mock()
+                out, http, db = self.stored(first)
+                self.assertEqual((out["late"], self.waits(), http.get.call_count), ({}, [3], len(a.pcc.KINDS) + 1))
+                self.assertIn("at", db.saved["last_ok"])
+
+    def test_three_failures_are_late(self):
+        for bad, reason in ((requests.ReadTimeout, "ReadTimeout"), (lambda: self.resp(502), "HTTPError")):
+            with self.subTest(reason):
+                self.sleep.reset_mock()
+                out, http, db = self.stored(bad(), bad(), bad())
+                self.assertEqual((out["late"], self.waits(), http.get.call_count), ({"stored": reason}, [3, 10], 3))
+                self.assertNotIn("at", db.saved["last_ok"])
+
+    def test_404_is_asked_once(self):
+        out, http, _db = self.stored(self.resp(404))
+        self.assertEqual((out["late"], self.waits(), http.get.call_count), ({"stored": "HTTPError"}, [], 1))
+
+    def test_tables_and_federal_register_ask_again(self):
+        row = self.resp(200, [{"id": "auto:x"}])
+        db = a.Db("https://x", "k", http=mock.Mock())
+        db.http.get.side_effect = [requests.ReadTimeout(), self.resp(500), row]
+        self.assertEqual(db.all("t", "id", "id"), [{"id": "auto:x"}])
+        db.http.get.side_effect = [self.resp(401)]
+        with self.assertRaisesRegex(a.ReadFail, "HTTP 401"):
+            db.get("t")
+        ok = mock.Mock(status_code=200, json=mock.Mock(return_value={"count": 0, "total_pages": 1, "results": []}))
+        http = mock.Mock()
+        http.get.side_effect = [requests.ConnectTimeout(), ok]
+        self.assertEqual(a.read_fr(TODAY, TODAY, http=http), [])
+
+    def test_board_asks_again_only_for_5xx(self):
+        import mfds_attachment as ma
+        for errors, calls in ((["http-503"], 2), (["http-404"], 1), (["ReadTimeout"], 1), (["http-503"] * 3, 3)):
+            with self.subTest(errors), mock.patch.object(ma, "fetch", side_effect=[*map(ma.FetchError, errors), b"ok", ma.FetchError("http-503")]) as f:
+                get = a.board_get()
+                if calls > len(errors):
+                    self.assertEqual(get("u"), b"ok")
+                else:
+                    with self.assertRaises(ma.FetchError):
+                        get("u")
+                self.assertEqual(f.call_count, calls)
+                if len(errors) == 3:             # 서버가 내려갔으면 다음 주소부터는 한 번씩만
+                    self.assertEqual(get("v"), b"ok")
+                    with self.assertRaises(ma.FetchError):
+                        get("w")
+                    self.assertEqual(f.call_count, 5)
+
+    def test_writes_are_sent_once(self):
+        db = a.Db("https://x", "k", http=mock.Mock())
+        for bad in ({"side_effect": requests.ReadTimeout()}, {"side_effect": None, "return_value": mock.Mock(status_code=503, headers={})}):
+            for write in (lambda: db.load([{"targets": []}], False), lambda: db.rpc("mfds_member_signal_auto_off", {}), lambda: db.set_state({})):
+                db.http.post.reset_mock()
+                db.http.post.configure_mock(**bad)
+                with self.assertRaises((requests.ReadTimeout, a.ReadFail)):
+                    write()
+                self.assertEqual(db.http.post.call_count, 1)
+        self.assertEqual(self.waits(), [])
 
 
 class Renewal(unittest.TestCase):

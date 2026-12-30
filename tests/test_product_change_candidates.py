@@ -96,7 +96,7 @@ class Fetch(unittest.TestCase):
     def test_fetch_reads_every_page_and_never_writes(self):
         http = mock.Mock(spec=["get"])
         pages = [[{"document_id": str(i)} for i in range(pc.PAGE)], [{"document_id": "last"}]]
-        http.get.side_effect = [mock.Mock(json=mock.Mock(return_value=p)) for p in pages + [[]] * len(pc.KINDS)]
+        http.get.side_effect = [mock.Mock(status_code=200, json=mock.Mock(return_value=p)) for p in pages + [[]] * len(pc.KINDS)]
         rows = pc.fetch_signals("https://db.example/", "k", "2026-12-01", http=http)
         self.assertEqual((len(rows), http.get.call_count), (pc.PAGE + 1, len(pc.KINDS) + 1))
 

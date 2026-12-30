@@ -85,6 +85,7 @@ class Parse(unittest.TestCase):
 
 class Run(unittest.TestCase):
     def setUp(self):
+        os.environ.pop("DATA_GO_KR_SERVICE_KEY_2", None)
         os.environ["DATA_GO_KR_SERVICE_KEY"] = "SECRETKEY123"
         self.addCleanup(os.environ.pop, "DATA_GO_KR_SERVICE_KEY", None)
 
@@ -154,6 +155,65 @@ class Run(unittest.TestCase):
     def test_no_key_is_a_failure(self):
         os.environ.pop("DATA_GO_KR_SERVICE_KEY")
         self.assertEqual(v.run(args(), get_json=getter([]), today=TODAY)[0], 2)
+
+
+class KeyAndAuth(unittest.TestCase):
+    def setUp(self):
+        for n in v.KEY_ENVS:
+            self.addCleanup(os.environ.pop, n, None)
+            os.environ.pop(n, None)
+
+    def test_second_key_first_then_old_key(self):
+        self.assertEqual(v.service_key(), ("", ""))
+        os.environ["DATA_GO_KR_SERVICE_KEY"] = "OLDKEY"
+        self.assertEqual(v.service_key(), ("OLDKEY", "DATA_GO_KR_SERVICE_KEY"))
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
+        self.assertEqual(v.service_key(), ("NEWKEY", "DATA_GO_KR_SERVICE_KEY_2"))
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = " "
+        self.assertEqual(v.service_key()[1], "DATA_GO_KR_SERVICE_KEY")
+
+    def test_refused_key_is_a_failure_not_zero(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
+        for answer in ({"response": {"header": {"resultCode": "30", "resultMsg": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}}},
+                       {"header": {"resultCode": "20", "resultMsg": "SERVICE ACCESS DENIED ERROR."}}):
+            code, out = v.run(args(), get_json=lambda url, **kw: answer, sleep=lambda s: None, today=TODAY)
+            self.assertEqual(code, 2)
+            self.assertTrue(out["error"].startswith("AuthError"), out)
+
+        def http_error(url, **kw):
+            raise RuntimeError(f"HTTP 401 for {url}?serviceKey=NEWKEY (SERVICE_KEY_IS_NOT_REGISTERED_ERROR)")
+        code, out = v.run(args(), get_json=http_error, sleep=lambda s: None, today=TODAY)
+        self.assertEqual((code, out["error"]), (2, "AuthError: 등록되지 않은 키"))
+        self.assertEqual(out["key_secret"], "DATA_GO_KR_SERVICE_KEY_2")
+
+    def test_probe_reports_names_numbers_and_dates_only(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
+
+        class R:
+            def __init__(self, text, status=200):
+                self.text, self.status_code = text, status
+
+            def json(self):
+                return json.loads(self.text)
+
+        answers = {
+            "validity": R(json.dumps(page([item("200000001"), item("200000002", renew="")], 40000))),
+            "dmf": R("<response><header><resultCode>00</resultCode></header><body><items><item><DMF_NO>1</DMF_NO><REG_DT>20200101</REG_DT>"
+                     "<APPLICANT>가상제약(주)</APPLICANT></item></items><totalCount>9</totalCount></body></response>"),
+            "quasi": R("<OpenAPI_ServiceResponse><cmmMsgHeader><returnAuthMsg>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</returnAuthMsg>"
+                       "</cmmMsgHeader></OpenAPI_ServiceResponse>"),
+        }
+        by_url = {u: answers[n] for n, (_d, u) in v.PROBES.items()}
+        code, out = v.run(args(mode="probe"), http_get=lambda url, **kw: by_url[url], today=TODAY)
+        self.assertEqual(code, 2)
+        pv, pd, pq = (out["probes"][n] for n in ("validity", "dmf", "quasi"))
+        self.assertEqual((pv["ok"], pv["total"], pv["keys"]["RENEW_X"]["filled"], pv["date_samples"][0]), (True, 40000, 1, {"VALID_X": "20270930", "RENEW_X": "20270331"}))
+        self.assertEqual((pd["ok"], pd["format"], pd["total"], sorted(pd["keys"])), (True, "xml", 9, ["APPLICANT", "DMF_NO", "REG_DT"]))
+        self.assertEqual((pq["ok"], pq["error"], pq["auth"]), (False, "등록되지 않은 키", True))
+        text = json.dumps(out, ensure_ascii=False)
+        for secret in ("NEWKEY", "가상제약", "1234567890", "200000001"):
+            self.assertNotIn(secret, text)
+        self.assertEqual(v.run(args(mode="probe", apply=True), http_get=lambda url, **kw: by_url[url], today=TODAY)[0], 2)
 
 
 class Contract(unittest.TestCase):

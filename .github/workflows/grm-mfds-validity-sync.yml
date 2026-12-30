@@ -9,12 +9,16 @@ name: GRM MFDS 품목 유효기간 받기
 on:
   schedule:
     - cron: '7 10 * * *'
+  # [임시] 새 워크플로는 main 에 들어가기 전에는 dispatch 할 수 없다. 이 가지에 push 하면 읽기만(GRM_BRANCH_MODE) 한 번 돈다. 합치기 전에 뺀다.
+  push:
+    branches: [claude/mfds-permit-validity-1231]
+    paths: ['.github/workflows/grm-mfds-validity-sync.yml', 'mfds_validity_sync.py']
   workflow_dispatch:
     inputs:
       mode:
-        description: 'survey = 저장 없이 세기 / full = 전체 받기'
+        description: 'probe = 세 자료 한 쪽씩 키 확인 / survey = 저장 없이 세기 / full = 전체 받기'
         type: choice
-        options: ['survey', 'full']
+        options: ['survey', 'probe', 'full']
         default: 'survey'
       apply:
         description: 'true = Supabase 에 저장(full 일 때만)'
@@ -27,7 +31,7 @@ permissions:
 jobs:
   sync:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' || github.event_name == 'push' ||
       (github.event_name == 'schedule' && vars.ENABLE_MFDS_VALIDITY_SYNC == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -46,18 +50,22 @@ jobs:
 
       - name: Run
         env:
+          # 이 세 자료(15111775·15057075·15095679)만 두 번째 키를 먼저 읽는다. 비어 있으면 기존 키
+          DATA_GO_KR_SERVICE_KEY_2: ${{ secrets.DATA_GO_KR_SERVICE_KEY_2 }}
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # schedule 이벤트엔 inputs 가 빈 문자열 → 예약 실행은 full 저장
-          GRM_MODE: ${{ inputs.mode || 'full' }}
+          GRM_BRANCH_MODE: probe
+          GRM_MODE: ${{ inputs.mode || (github.event_name == 'push' && 'branch') || 'full' }}
           GRM_APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
         run: |
           set -o pipefail
+          if [ "$GRM_MODE" = "branch" ]; then GRM_MODE="$GRM_BRANCH_MODE"; GRM_APPLY=false; fi
           ARGS=(--mode "$GRM_MODE" --out validity_report.json)
           case "$GRM_MODE" in
-            survey) ;;
+            survey|probe) ;;
             full) if [ "$GRM_APPLY" = "true" ]; then ARGS+=(--apply); fi ;;
             *) echo "unknown mode $GRM_MODE"; exit 2 ;;
           esac

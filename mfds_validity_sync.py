@@ -9,6 +9,11 @@
   survey  저장 없이 전체를 받아 센다: 건수·쪽·서로 다른 품목코드 수, 응답 칸마다 채운 줄 수와 꼴(8자리 날짜·하이픈 날짜·숫자·글자),
           날짜 꼴 칸의 연도 분포, 허가 자료(읽기만)에 있는 품목 수. 칸 이름과 숫자만 찍는다 — 값(회사·제품·번호)은 찍지 않는다.
   full    전체를 받아 --apply 일 때만 저장한다. 끝까지 받고 줄 수가 맞을 때만 판을 닫는다(mfds_permit_validity_finish).
+  probe   세 자료(15111775 유효기간·15057075 DMF·15095679 의약외품)를 한 쪽씩만 불러 키가 통하는지, 전체 건수, 칸 이름과 채움률을 본다.
+          날짜 꼴 칸은 앞 몇 줄의 날짜 값만 남긴다(어느 칸이 만료일이고 어느 칸이 신청 기한인지 가르는 근거). 다른 값은 남기지 않는다.
+
+열쇠: DATA_GO_KR_SERVICE_KEY_2 를 먼저 읽고, 비어 있으면 DATA_GO_KR_SERVICE_KEY. 이 세 자료만 그렇다(다른 수집은 그대로).
+  포털이 권한 없음·등록되지 않은 키·호출 한도라고 답하면 0건으로 적지 않고 실패(exit 2)로 끝내며 까닭만 남긴다.
 
 칸 이름(FIELDS): 응답 칸 이름이 명세에 없어 survey 결과로 정한다. 정하지 않은 칸이 있으면 full --apply 는 아무것도 쓰지 않고 멈춘다.
   날짜는 자료에 적힌 값 그대로 읽는다(8자리·하이픈). 허가일로 셈하지 않는다. 날짜로 읽히지 않는 글자는 원문 칸에만 둔다.
@@ -37,6 +42,26 @@ from typing import Any, Callable
 from grm_common import http_get_json, log, mask_service_key
 
 API = "https://apis.data.go.kr/1471000/DrugPrdlstVldPrdInfoService01/getDrugPrdlstVldPrdInfoService01"
+PROBES = {
+    "validity": ("15111775", API),
+    "dmf": ("15057075", "https://apis.data.go.kr/1471000/MdcDmfInfoService02/getMdcDmfList02"),
+    "quasi": ("15095679", "https://apis.data.go.kr/1471000/QdrgPrdtPrmsnInfoService03/getQdrgPrdtPrmsnInq03"),
+}
+PROBE_ROWS = 20
+DATE_SAMPLES = 8
+KEY_ENVS = ("DATA_GO_KR_SERVICE_KEY_2", "DATA_GO_KR_SERVICE_KEY")
+# 포털이 키·권한을 거절할 때의 말 → 까닭. 이것이 오면 0건이 아니라 실패다.
+AUTH_ERRORS = (
+    ("SERVICE_KEY_IS_NOT_REGISTERED", "등록되지 않은 키"),
+    ("UNREGISTERED_IP", "등록되지 않은 IP"),
+    ("SERVICE_ACCESS_DENIED", "권한 없음"),
+    ("SERVICE ACCESS DENIED", "권한 없음"),
+    ("LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS", "호출 한도 넘음"),
+    ("DEADLINE_HAS_EXPIRED", "활용 기간 끝남"),
+    ("UNAUTHORIZED", "권한 없음"),
+    ("FORBIDDEN", "권한 없음"),
+)
+AUTH_CODES = {"20": "권한 없음", "22": "호출 한도 넘음", "30": "등록되지 않은 키", "31": "활용 기간 끝남", "32": "등록되지 않은 IP"}
 PAGE = "https://www.data.go.kr/data/15111775/openapi.do"
 PAGE_SIZE = 500
 RPC_BATCH = 500
@@ -57,6 +82,33 @@ _DATE_ISO = re.compile(r"(\d{4})[-./](\d{2})[-./](\d{2})(?:[ T].*)?")
 
 class ApiError(RuntimeError):
     """응답이 정상 꼴이 아니다. 판을 닫지 않는다."""
+
+
+class AuthError(ApiError):
+    """포털이 키나 권한을 거절했다. 까닭만 담는다."""
+
+
+def service_key() -> tuple[str, str]:
+    """(키, 쓴 비밀값 이름). 이름만 결과에 남긴다."""
+    for name in KEY_ENVS:
+        k = os.environ.get(name, "").strip()
+        if k:
+            return k, name
+    return "", ""
+
+
+def hide(s: str, key: str) -> str:
+    """오류 글에서 키를 가린다(주소 칸·본문 어디에 있든)."""
+    s = mask_service_key(str(s))
+    return s.replace(key, "***") if key else s
+
+
+def auth_reason(text: str) -> str:
+    up = (text or "").upper().replace("-", "_")
+    for mark, why in AUTH_ERRORS:
+        if mark.upper().replace(" ", "_") in up.replace(" ", "_"):
+            return why
+    return ""
 
 
 class Incomplete(RuntimeError):
@@ -125,7 +177,10 @@ def parse_response(data: Any) -> tuple[list[dict[str, Any]], int]:
     if code and code not in OK_RESULT_CODES:
         if code == "03" and "NODATA" in msg.upper():
             return [], 0
-        raise ApiError(f"resultCode={code} {mask_service_key(msg)[:80]}")
+        why = AUTH_CODES.get(code.lstrip("0") if code.lstrip("0") else code) or auth_reason(msg)
+        if why:
+            raise AuthError(f"{why} (resultCode={code})")
+        raise ApiError(f"resultCode={code}")
     body = root.get("body")
     if not isinstance(body, dict):
         raise ApiError("body 없음")
@@ -155,7 +210,10 @@ def fetch_all(key: str, on_page: Callable[[list[dict[str, Any]]], None], *, get_
         try:
             data = get_json(API, params=params, timeout=90, retries=2)
         except Exception as e:  # noqa: BLE001
-            raise ApiError(mask_service_key(str(e))[:200]) from None
+            why = auth_reason(str(e))
+            if why:
+                raise AuthError(why) from None
+            raise ApiError(hide(str(e), key)[:200]) from None
         items, t = parse_response(data)
         if total is None:
             total = t
@@ -177,6 +235,54 @@ def fetch_all(key: str, on_page: Callable[[list[dict[str, Any]]], None], *, get_
     if received < total and not max_pages:
         raise Incomplete(f"{total}건 가운데 {received}건만 받았다")
     return {"total": total, "received": received, "pages": page, "total_drift": drift}
+
+
+def _xml_to_dict(text: str) -> dict[str, Any]:
+    """data.go.kr XML 응답 → JSON 과 같은 꼴({header, body{totalCount, items[]}})."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(text)
+    hdr = root.find("header")
+    body = root.find("body")
+    out: dict[str, Any] = {"header": {c.tag: (c.text or "") for c in hdr} if hdr is not None else {}}
+    if body is not None:
+        items = body.find("items")
+        rows = [{c.tag: (c.text or "") for c in it} for it in (items.findall("item") if items is not None else [])]
+        out["body"] = {"totalCount": (body.findtext("totalCount") or "").strip(), "items": rows}
+    return out
+
+
+def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) -> dict[str, Any]:
+    """한 쪽(PROBE_ROWS 줄)만. 결과에는 칸 이름·숫자·날짜 꼴 칸의 날짜 값만."""
+    res: dict[str, Any] = {"dataset": PROBES[name][0], "ok": False}
+    try:
+        resp = http_get(url, params={"serviceKey": key, "type": "json", "numOfRows": PROBE_ROWS, "pageNo": 1}, timeout=60)
+    except Exception as e:  # noqa: BLE001
+        res["error"] = auth_reason(str(e)) or hide(type(e).__name__ + ": " + str(e), key)[:160]
+        return res
+    text = resp.text or ""
+    res["http"] = resp.status_code
+    why = auth_reason(text[:2000])
+    if why or resp.status_code in (401, 403):
+        res["error"] = why or f"HTTP {resp.status_code}"
+        res["auth"] = True
+        return res
+    try:
+        data = _xml_to_dict(text) if text.lstrip().startswith("<") else resp.json()
+        res["format"] = "xml" if text.lstrip().startswith("<") else "json"
+        rows, total = parse_response(data)
+    except AuthError as e:
+        res["error"], res["auth"] = str(e), True
+        return res
+    except Exception as e:  # noqa: BLE001
+        res["error"] = hide(type(e).__name__ + ": " + str(e), key)[:160]
+        return res
+    s = Survey()
+    s.add(rows)
+    rep = s.report(None)
+    res.update(ok=True, total=total, rows=len(rows), keys=rep["keys"], dropped_keys=rep["dropped_keys"])
+    dkeys = [k for k, v in rep["keys"].items() if set(v["shape"]) & {"date8", "date_iso"}]
+    res["date_samples"] = [{k: r.get(k) for k in dkeys} for r in rows[:DATE_SAMPLES]]
+    return res
 
 
 class Survey:
@@ -257,12 +363,21 @@ class Store:
 
 
 def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_json, store: Store | None = None,
-        sleep: Callable[[float], None] = time.sleep, today: date | None = None) -> tuple[int, dict[str, Any]]:
-    key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
-    out: dict[str, Any] = {"mode": args.mode, "apply": bool(args.apply), "ok": False, "source": PAGE}
+        sleep: Callable[[float], None] = time.sleep, today: date | None = None,
+        http_get: Callable[..., Any] | None = None) -> tuple[int, dict[str, Any]]:
+    key, key_name = service_key()
+    out: dict[str, Any] = {"mode": args.mode, "apply": bool(args.apply), "ok": False, "source": PAGE, "key_secret": key_name}
     if not key:
-        out["error"] = "DATA_GO_KR_SERVICE_KEY 없음"
+        out["error"] = "DATA_GO_KR_SERVICE_KEY_2·DATA_GO_KR_SERVICE_KEY 없음"
         return 2, out
+    if args.mode == "probe":
+        if args.apply:
+            out["error"] = "probe 는 저장하지 않는다"
+            return 2, out
+        from grm_common import kr_egress_get
+        out["probes"] = {n: probe_one(n, u, key, http_get=http_get or kr_egress_get) for n, (_d, u) in PROBES.items()}
+        out["ok"] = all(p["ok"] for p in out["probes"].values())
+        return (0 if out["ok"] else 2), out
     if args.mode == "survey" and args.apply:
         out["error"] = "survey 는 저장하지 않는다"
         return 2, out
@@ -292,7 +407,7 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
     try:
         got = fetch_all(key, on_page, get_json=get_json, sleep=sleep, delay=args.delay, max_pages=args.max_pages)
     except (ApiError, Incomplete) as e:
-        out["error"] = f"{type(e).__name__}: {mask_service_key(str(e))[:200]}"
+        out["error"] = f"{type(e).__name__}: {hide(str(e), key)[:200]}"
         return 2, out
     out.update(got)
     permits = None
@@ -336,7 +451,7 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--mode", choices=("survey", "full"), default="survey")
+    p.add_argument("--mode", choices=("probe", "survey", "full"), default="survey")
     p.add_argument("--apply", action="store_true", help="full 일 때만: Supabase 에 저장")
     p.add_argument("--delay", type=float, default=0.5, help="쪽 사이 쉬는 초")
     p.add_argument("--max-pages", type=int, default=0, help="시험용: 이만큼만 받는다(저장 불가)")

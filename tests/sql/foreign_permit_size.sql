@@ -32,4 +32,4 @@ select country, count(*) as firms, sum(n_permits) as firm_permits, sum(n_other) 
 select country, count(distinct public.foreign_permit_base(country, permit_no)) as permits,
        count(distinct product_key) filter (where public.foreign_permit_base(country, permit_no) is null) as no_permit
   from public.foreign_permit_item where is_active group by 1;
-\copy (select json_agg(f) from public.foreign_permit_firm f) to '/tmp/foreign_firms.json'
+\copy (select jsonb_agg(f) from public.foreign_permit_firm f) to '/tmp/foreign_firms.json'

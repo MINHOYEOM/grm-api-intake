@@ -12,7 +12,10 @@
 기본은 미리보기다. --apply 일 때만 쓴다. 허가정보·의약품안전나라 호출은 --max-lookups 를 줄 때만 한다(기본 0).
 이어하기: 원문과 규칙이 그대로이고 다 이어진 시그널, 이미 확인한 코드, 그대로인 키는 건너뛴다.
           중간에 멈추면 같은 명령을 다시 돌리면 된다.
-끝 상태: 0 = 다 했음, 1 = 쓰기 한도·조회 상한·조회 실패로 남은 것이 있음(다시 돌릴 것), 2 = 설정·선행 자료가 없음.
+끝 상태: 0 = 다 했음(남은 것은 보고의 remaining), 1 = 이번 조회가 오류를 냄(다시 돌릴 것), 2 = 설정·선행 자료가 없음.
+확인했으나 찾지 못함: 허가정보 API 에 없고 의약품안전나라가 의약품이라 하거나(원료의약품 — 허가정보 API 가 담지 않는다)
+          의약품안전나라에서도 찾지 못하는 코드(허가가 정리된 제품)는 두 번 물어 같은 답이면 날짜와 함께 남기고
+          30일 뒤에 다시 묻는다. 이것은 오류가 아니다.
 환경변수: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, (조회할 때) DATA_GO_KR_SERVICE_KEY, MFDS_HTTP_PROXY. 값은 로그에 남기지 않는다.
 """
 from __future__ import annotations
@@ -41,6 +44,8 @@ INPUT_FIELDS = ("ITEM_SEQ", "PRDUCT", "ENTRPS", "ITEM_NAME", "ENTP_NAME", "ADM_D
 KEY_RULE_VERSION = "ingredient-match/v1"
 # 허가정보 API 가 원래 담지 않는 품목구분. 이 밖의 구분인데 0건이면 API 쪽 문제일 수 있어 '없음'으로 굳히지 않는다.
 OUTSIDE_PERMIT_API = frozenset({"한약(생약)제제등", "의약외품"})
+# 두 번 물어 같은 답이면 '확인했으나 찾지 못함'으로 남기고 이만큼 지나 다시 묻는다
+RECHECK_DAYS = 30
 SIGNAL_BATCH = 100
 KEY_BATCH = 500
 IN_CHUNK = 100
@@ -110,6 +115,17 @@ def _chunks(values: Iterable[str], size: int = IN_CHUNK) -> Iterable[list[str]]:
         yield ordered[i:i + size]
 
 
+def _utc(value: Any) -> str:
+    """저장된 checked_at → 견줄 수 있는 UTC ISO 문자열. 못 읽으면 '' (= 오래된 것으로 보아 다시 묻는다)."""
+    try:
+        got = datetime.fromisoformat(str(value).replace(" ", "T").replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if got.tzinfo is None:
+        got = got.replace(tzinfo=timezone.utc)
+    return got.astimezone(timezone.utc).isoformat()
+
+
 def _raw(row: dict[str, Any]) -> dict[str, Any]:
     value = row.get("raw_json")
     if isinstance(value, str):
@@ -157,7 +173,9 @@ def key_rows(codes: list[dict[str, Any]], stored: dict[str, dict[str, Any]]) -> 
 
 
 def lookup_code(code: str, *, sleep: Callable[[float], None], delay: float) -> tuple[str, Any]:
-    """허가 자료에 없는 코드 하나 → ('permit', 행) | ('unlisted', 품목구분) | ('error', 까닭)."""
+    """허가 자료에 없는 코드 하나 → ('permit', 행) | ('unlisted', 품목구분) | ('missing', (까닭, 품목구분|None)) | ('error', 까닭).
+    missing: 허가정보 API 가 0건인데 품목구분이 의약품·마약류 등(drug_but_not_returned — 12-30 실측 5건 모두 원료의약품)
+             이거나, 의약품안전나라에서도 찾지 못함(gubun_not_found — 12-30 실측 3건 모두 2023년 회수 뒤 정리된 완제품)."""
     import grm_mfds_item_class as mic
     import mfds_permit_sync
     key = mic._service_key()
@@ -178,7 +196,9 @@ def lookup_code(code: str, *, sleep: Callable[[float], None], delay: float) -> t
     got = mic.fetch_item_gubun(code)
     if got.get(mic.KEY_GUBUN_LOOKUP) == mic.LOOKUP_OK:
         gubun = got[mic.KEY_GUBUN]
-        return ("unlisted", gubun) if gubun in OUTSIDE_PERMIT_API else ("error", "drug_but_not_returned")
+        return ("unlisted", gubun) if gubun in OUTSIDE_PERMIT_API else ("missing", ("drug_but_not_returned", gubun))
+    if got.get(mic.KEY_GUBUN_LOOKUP) == mic.LOOKUP_NOT_FOUND:
+        return "missing", ("gubun_not_found", None)
     return "error", f"gubun_{got.get(mic.KEY_GUBUN_LOOKUP)}"
 
 
@@ -186,7 +206,8 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         lookup: Callable[..., tuple[str, Any]] = lookup_code,
         sleep: Callable[[float], None] = time.sleep,
         lookups_only: bool = False, budget_s: float = 0,
-        clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+        clock: Callable[[], float] = time.monotonic,
+        now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> dict[str, Any]:
     """lookups_only: 연결·성분 키는 쓰지 않고 허가 자료에 없는 코드만 조회한다(DB 큰 일 자리를 잡지 않는 잡).
     budget_s: 조회에 쓸 초(0 = 제한 없음). 넘으면 멈추고 나머지는 다음 실행으로 남긴다."""
     report: dict[str, Any] = {"mode": "apply" if apply else "dry-run", "rule_version": gsp.RULE_VERSION}
@@ -218,7 +239,12 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         report["error"] = "허가 자료(222)가 비어 있다 — mfds_permit_sync.py 전체 받기가 먼저다"
         return report
 
-    unlisted_known = {u["item_seq"] for u in db.rows("mfds_item_unlisted", "item_seq", "item_seq.asc")}
+    unlisted_rows = db.rows("mfds_item_unlisted", "item_seq,gubun,checked_at", "item_seq.asc")
+    unlisted_known = {u["item_seq"] for u in unlisted_rows}
+    # 확인했으나 찾지 못한 것(품목구분이 허가정보 API 밖의 두 구분이 아님) — RECHECK_DAYS 가 지난 것만 다시 묻는다
+    not_found_rows = {u["item_seq"]: u for u in unlisted_rows if u.get("gubun") not in OUTSIDE_PERMIT_API}
+    stamp = now()
+    due_before = (stamp - timedelta(days=RECHECK_DAYS)).isoformat()
     scope_known = {s["raw_signal_id"]: s for s in db.rows(
         "mfds_signal_scope", "raw_signal_id,input_sha,rule_version", "raw_signal_id.asc")}
     unsettled = {p["raw_signal_id"] for p in db.rows(
@@ -257,8 +283,11 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         if raw.get("mfds_gubun_lookup") == "ok" and raw.get("mfds_item_gubun") in OUTSIDE_PERMIT_API and seqs:
             known_gubun[seqs[0]] = raw["mfds_item_gubun"]   # 수집기는 첫 코드만 조회했다
     unlisted = [{"item_seq": c, "gubun": known_gubun[c]} for c in missing if c in known_gubun]
-    to_ask = [c for c in missing if c not in known_gubun]
+    recheck = sorted(c for c in (codes - present) & set(not_found_rows)
+                     if _utc(not_found_rows[c].get("checked_at")) < due_before)
+    to_ask = [c for c in missing if c not in known_gubun] + recheck      # 처음 묻는 코드가 먼저
     report["codes"] = {"distinct": len(codes), "in_permit_data": len(present), "unlisted_before": len(codes & unlisted_known),
+                       "not_found_before": len((codes - present) & set(not_found_rows)), "recheck_due": len(recheck),
                        "unlisted_from_collected": len(unlisted), "to_lookup": len(to_ask)}
 
     bulk = BulkWriteRun()
@@ -295,12 +324,20 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         if i:
             sleep(delay)
         kind, value = lookup(code, sleep=sleep, delay=delay)
-        asked[kind if kind != "error" else f"error:{value}"] += 1
+        if kind == "missing":
+            sleep(delay)
+            again = lookup(code, sleep=sleep, delay=delay)        # 다시 물어 같은 답일 때만 남긴다
+            kind, value = ("not_found", value) if again == (kind, value) else again
+            if kind == "missing":                                  # 두 번 답이 달랐다 — 굳히지 않는다
+                kind, value = "error", "answer_changed"
+        asked[f"{kind}:{value[0]}" if kind == "not_found" else kind if kind != "error" else f"error:{value}"] += 1
         # 한 건마다 저장한다 — 중간에 끊겨도 다음 실행이 그 다음 코드부터 잇는다.
         if apply and kind == "permit":
             write("permits", [value], db.save_permits, 1)
-        elif apply and kind == "unlisted":
-            write("unlisted", [{"item_seq": code, "gubun": value}], lambda p: db.upsert("mfds_item_unlisted", p), 1)
+        elif apply and kind in ("unlisted", "not_found"):
+            gubun = value if kind == "unlisted" else value[1]
+            write("unlisted", [{"item_seq": code, "gubun": gubun, "checked_at": now().isoformat()}],
+                  lambda p: db.upsert("mfds_item_unlisted", p), 1)
     report["lookups"] = dict(sorted(asked.items()))
     done = sum(asked.values())
     report["lookups_left"] = len(to_ask) - done + sum(n for k, n in asked.items() if k.startswith("error"))

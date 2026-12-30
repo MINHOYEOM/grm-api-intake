@@ -1,4 +1,4 @@
--- 236 회원 알림 메일에 소식 줄을 싣는다 (미적용, 대표 승인 뒤). 번호는 파일 이름에만 적는다(바뀔 수 있음).
+-- 235 회원 알림 메일에 소식 줄을 싣는다 (미적용, 대표 승인 뒤). 번호는 파일 이름에만 적는다(바뀔 수 있음).
 --
 -- 앞선 것: 225 member_alert_inputs. 반환 열은 그대로이고 signals 의 각 줄에 칸을 더하기만 한다(가산).
 --   더한 칸: title·title_en·kind·kind_en·src·src_en·published·due — 회원 화면 목록(member_signal_list_for)과 같은 값.
@@ -111,7 +111,7 @@ language sql stable security definer set search_path = '' as $$
   )
   select w.uid, w.lang, (w.joined at time zone 'Asia/Seoul')::date,
     coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', g.item -> 'id', 'kind_code', g.item -> 'kind_code', 'match', g.item -> 'match',
-          -- 236: 메일의 소식 줄(제목은 원문 그대로, 기관·종류·공개일). 회원 화면 목록과 같은 값이다.
+          -- 235: 메일의 소식 줄(제목은 원문 그대로, 기관·종류·공개일). 회원 화면 목록과 같은 값이다.
           'title', g.item -> 'title', 'title_en', g.item -> 'title_en', 'kind', g.item -> 'kind', 'kind_en', g.item -> 'kind_en',
           'src', g.item -> 'src', 'src_en', g.item -> 'src_en', 'published', g.item -> 'published', 'due', g.item -> 'due',
           'products', case
@@ -142,7 +142,7 @@ language sql stable security definer set search_path = '' as $$
             and left(g.item ->> 'published', 10) < ((now() at time zone 'Asia/Seoul')::date - 90)::text)
         or (g.item ->> 'kind_code' = 'inspection'
             and coalesce(left(g.item ->> 'published', 10), '') < ((g.start_at at time zone 'Asia/Seoul')::date)::text))), '[]'::jsonb),
-    -- 236: '확인함'을 화면에서 뺐다(12-30). 칸은 남기고 늘 빈 배열이다 — 발송 작업이 member_note 를 읽지 않는다.
+    -- 235: '확인함'을 화면에서 뺐다(12-30). 칸은 남기고 늘 빈 배열이다 — 발송 작업이 member_note 를 읽지 않는다.
     '[]'::jsonb,
     coalesce((select jsonb_agg(distinct k) from public.member_alert_mail a, unnest(a.keys) k
       where a.user_id = w.uid and a.status in ('sending', 'sent', 'delivered')), '[]'::jsonb),

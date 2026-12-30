@@ -10,9 +10,9 @@
   - 날짜가 열쇠에 있어 공고 날짜가 바뀌면 새 열쇠가 되어 다시 센다.
   - 반송·막힘으로 닿지 못한 줄의 열쇠는 '알린 것'으로 치지 않는다. 주소가 고쳐지면 그때도 남은 일만 다시 나간다.
 메일의 소식 줄: 시그널마다 가장 급한 갈래 하나로, 종류·제목(원문)·기관·공개일·기한·해당 제품(이름 하나와 수)을 적는다
-  (member_alert_copy.MAX_ITEMS 건까지). 제목 등은 236 이 member_alert_inputs 의 signals 줄에 더한 칸이다. 칸이 없는 옛 함수면 줄 없이 건수만 나간다.
+  (member_alert_copy.MAX_ITEMS 건까지). 제목 등은 235 이 member_alert_inputs 의 signals 줄에 더한 칸이다. 칸이 없는 옛 함수면 줄 없이 건수만 나간다.
   해당 제품은 코드·이름이 정확히 맞은 등록 회사 제품(match.seqs)만이다. 'check' 로 남은 것·회사 단위 처분·실사·원료 규제에는 없다.
-'확인함'은 12-30 화면에서 뺐다. 처리 상태로 알림을 줄이지 않는다(225 의 confirmed 는 236 부터 늘 빈 배열이고 읽지 않는다).
+'확인함'은 12-30 화면에서 뺐다. 처리 상태로 알림을 줄이지 않는다(225 의 confirmed 는 235 부터 늘 빈 배열이고 읽지 않는다).
 보내지 않는 것: 정상이 아닌 품목, 지난 기한.
 
 받는 사람: 마이페이지에서 알림 메일을 직접 켠 회원만(표의 기본은 끔). 켜지 않은 회원의 자료는 읽지도 않는다.
@@ -100,7 +100,7 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
         # 회수·처분은 만료·취하 제품에도 남고, 회사·적합판정·제형 전체에 내린 처분은 이어진 제품이 없다(match 가 빔).
         # 실사(inspection)는 제조소에 대한 것이라 늘 이어진 제품이 없다. 지난 실사는 표 쪽(225 의 seen)이 거른다.
         # 목록 함수가 이미 이 회원의 회사 것만 주므로 모두 알린다. 원료 규제(families·actives·excipients)는 새 시그널로만 알리고,
-        # 해당 제품이 없으면(236 products.n = 0) 보내지 않는다 — 화면도 그 회원에게 보이지 않는다. 칸이 없으면(제형까지 맞추는 것) 예전대로.
+        # 해당 제품이 없으면(235 products.n = 0) 보내지 않는다 — 화면도 그 회원에게 보이지 않는다. 칸이 없으면(제형까지 맞추는 것) 예전대로.
         ingr = bool(match.get("families")) or isinstance(match.get("actives"), list) or isinstance(match.get("excipients"), list)
         p = s.get("products")
         shown = live or s.get("kind_code") in ("recall", "action", "inspection") or (

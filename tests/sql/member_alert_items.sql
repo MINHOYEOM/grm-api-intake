@@ -1,16 +1,16 @@
 \set ON_ERROR_STOP on
--- 236: 알림 메일 입력(member_alert_inputs)의 signals 줄에 제목·종류·기관·공개일·기한 칸을 더한다. 별도 빈 테스트 DB 에서만 실행한다.
--- 225 + 실제 목록 함수(227)로 쌓은 member_alert_with_list.sql 을 그대로 돌린 뒤 236 을 얹고, 되돌리기까지 본다.
+-- 235: 알림 메일 입력(member_alert_inputs)의 signals 줄에 제목·종류·기관·공개일·기한 칸을 더한다. 별도 빈 테스트 DB 에서만 실행한다.
+-- 225 + 실제 목록 함수(227)로 쌓은 member_alert_with_list.sql 을 그대로 돌린 뒤 235 을 얹고, 되돌리기까지 본다.
 -- 부르는 쪽이 -v up=<225 파일> 을 준다. 회원·회사·시그널은 지어낸 것이다.
 \ir member_alert_with_list.sql
 
-select t.fresh() as before236 \gset
+select t.fresh() as before235 \gset
 select row_to_json(m)::jsonb - 'signals' as rest225 from public.member_alert_inputs() m \gset
 -- 225 에서는 '확인함'(done) 을 누른 시그널이 confirmed 로 나온다
 insert into public.member_note (user_id, signal_id, status) values (:'u', 'mfds-raw:a-recall', 'done');
 select t.eq((select jsonb_array_length(m.confirmed) from public.member_alert_inputs() m), 1, '225 reads the reviewed mark');
 
-\ir ../../web/migrations/236_member_alert_mail_items.sql
+\ir ../../web/migrations/235_member_alert_mail_items.sql
 
 -- 값이 없는 칸은 jsonb_strip_nulls 로 빠진다. 목록과 견줄 때 빠진 칸은 null 로 본다.
 create function t.v(j jsonb, k text) returns jsonb language sql immutable as $$ select coalesce(j -> k, 'null'::jsonb) $$;
@@ -40,7 +40,7 @@ update public.mfds_permit_item set ingr_raw = '[M000009]정제수' where item_se
 select t.eq((select s -> 'products' from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s where s -> 'match' ? 'families'),
   jsonb_build_object('n', 0), 'no product uses the ingredient');
 update public.mfds_permit_item set ingr_raw = '[M000001]카보머940' where item_seq = '198500227';
-select t.eq(t.fresh(), :'before236', 'what counts as new is unchanged');
+select t.eq(t.fresh(), :'before235', 'what counts as new is unchanged');
 select t.eq((select (row_to_json(m)::jsonb - 'signals' - 'confirmed') from public.member_alert_inputs() m), (:'rest225'::jsonb - 'confirmed'), 'other columns unchanged');
 select t.eq((select m.confirmed from public.member_alert_inputs() m), '[]'::jsonb, 'the reviewed mark is no longer read');
 select t.eq((select count(*) from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s where s ? 'stages'),
@@ -49,7 +49,7 @@ select t.eq(has_function_privilege('authenticated', 'public.member_alert_inputs(
 select t.eq(has_function_privilege('anon', 'public.member_alert_inputs(uuid, integer)', 'execute'), false, 'anon cannot call it');
 select t.eq(has_function_privilege('service_role', 'public.member_alert_inputs(uuid, integer)', 'execute'), true, 'the mail job can');
 
-\ir ../../web/migrations/rollback/236_member_alert_mail_items_down.sql
+\ir ../../web/migrations/rollback/235_member_alert_mail_items_down.sql
 select t.eq((select count(*) from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s where s ? 'title' or s ? 'src'), 0::bigint, 'rollback drops the added fields');
 select t.eq((select jsonb_array_length(m.confirmed) from public.member_alert_inputs() m), 1, 'rollback reads the mark again');
 select t.eq(has_function_privilege('authenticated', 'public.member_alert_inputs(uuid, integer)', 'execute'), false, 'rollback keeps members out');

@@ -853,7 +853,7 @@ grm-api-intake/
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)
-│  ├─ migrations/236_member_alert_mail_items.sql # (미적용) member_alert_inputs 의 signals 줄에 제목·종류·기관·공개일·기한 칸을 더함(가산). confirmed 는 늘 빈 배열('확인함' 뺌). 되돌리기 rollback/236_*_down.sql · 원료 규제(families·actives·excipients)의 해당 제품은 화면 judge 와 같은 규칙의 member_ingr_* 함수로 채우고(등급을 묻는 것은 uses), 해당 제품이 없으면 n 0 → 메일 없음. 두 쪽 공용 시험 자료 tests/member_ingr_match_cases.json
+│  ├─ migrations/235_member_alert_mail_items.sql # (미적용) member_alert_inputs 의 signals 줄에 제목·종류·기관·공개일·기한 칸을 더함(가산). confirmed 는 늘 빈 배열('확인함' 뺌). 되돌리기 rollback/235_*_down.sql · 원료 규제(families·actives·excipients)의 해당 제품은 화면 judge 와 같은 규칙의 member_ingr_* 함수로 채우고(등급을 묻는 것은 uses), 해당 제품이 없으면 n 0 → 메일 없음. 두 쪽 공용 시험 자료 tests/member_ingr_match_cases.json
 │  ├─ migrations/221_member_items.sql # 회원의 회사·원료와 제품 예외(`member_item`, 제품은 허가 자료에서 바로 나오고 더한 것·뺀 것만 담는다)와 처리 상태·메모(`member_note`, 회원이 누르는 것은 '확인함' 하나) — 본인만, 상한, 한꺼번에 지우기. 화면은 `member_*` 함수로만 부른다(미적용)
 │  ├─ migrations/216_rum_excess_merge.sql # 방문 통계에서 같은 봇을 두 번 빼지 않기 — 하루 초과분 = 급증 경로(139)와 급증 나라(188) 중 큰 쪽(`rum_anomaly_excess`). 일 합계·직접 유입·데스크톱에서 같은 양을 뺀다. 요약에 `excess_merge: max`(관리 화면·성장 일보의 자체 보정을 멈추는 표지)
 │  ├─ migrations/155_rum_nav_ui_events.sql # 페이지 간 이동(이전 종류→다음 종류)·탭/칩/토글/필터 클릭·펼침 하루 익명 카운터(`rum_nav_daily`·`rum_ui_daily`, anon bump 2개, 경로·쿼리·값 없음) + 봇 날 제외 `_clean` 보기 2개 + 판독 `rum_ui_report`(483 펼침 날짜별 포함). 수집은 base.html `[155]` 스크립트(env 게이트)
@@ -929,7 +929,7 @@ grm-api-intake/
 │  ├─ fixtures/ko_demand_lost_63_1229.json · test_ko_same_as_source_1229.py # 식약처 요구가 단정으로 바뀐 국문 63건(계속 보류) · 한국어 원문 그대로 둔 항목만 건너뛰기
 │  ├─ fixtures/mfds_dosage_group_values_1224.json · test_firm_dosage_group_1224.py # 식약처 적합판정 제형 칸 운영 값 251가지(값·행 수만) + firm.js 제형 묶음 규칙 node 시험(등급·제제류·제형·세부 제형 손실 0, 표시 줄에 없는 글자가 있으면 '제형 원문')
 │  ├─ fixtures/member_deadline_cases.json · test_mfds_reeval.py # 재평가 기한표(deadlines(signal, today), 회원 답 없음) 공용 시험 자료 — 화면 JS·메일이 같은 답(갈래별 단계·날짜 사실 passed·알림 기준 next_due)을 내는지 견준다
-│  ├─ test_member_alert_service.py · sql/member_alert.sql · sql/member_alert_items.sql(236) # 알림 메일: 언제·한 번만·한도·멈춘 발송·공개 기록 + 표 권한(격리 PostgreSQL)
+│  ├─ test_member_alert_service.py · sql/member_alert.sql · sql/member_alert_items.sql(235) # 알림 메일: 언제·한 번만·한도·멈춘 발송·공개 기록 + 표 권한(격리 PostgreSQL)
 │  ├─ test_wl_sub_bullets_1226.py   # 경고서한 문서 'FDA 요구사항' 목록의 원문 글머리표 'o' → 안쪽 목록 줄(render.request_rows, 끝이 불분명한 줄은 그대로)
 │  ├─ test_doc_kind_heading_1229.py # 문서 화면 — 식약처 문서종류(제목·머리글), 업체 이름 끝 쉼표, 경고서한 'o' 목록 줄 나누기(글자는 그대로)
 │  ├─ test_firm_names_ko_screen_1229.py # 국문 업체 화면 제목의 국문 이름(firm_names_ko.json 의 screens + firm_ko_en.json) — 식약처 근거가 있는 것만, 영문 화면에는 없음

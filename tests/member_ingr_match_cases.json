@@ -1,5 +1,5 @@
 {
-  "_": "원료 규제의 해당 제품 판정 — 회원 화면(member-company-data.js judge)과 알림 메일(236 member_ingr_hit)이 같은 답을 내는지 두 시험이 함께 읽는다. 값은 지어낸 것이다.",
+  "_": "원료 규제의 해당 제품 판정 — 회원 화면(member-company-data.js judge)과 알림 메일(235 member_ingr_hit)이 같은 답을 내는지 두 시험이 함께 읽는다. 값은 지어낸 것이다.",
   "carbomer": {"families": [{"ask": "grade", "stems": ["카보머", "카르보머", "카르보머스", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머호머폴리머", "카보머인터폴리머", "카보머공중합체", "Carbomer"]}]},
   "cases": [
     {"why": "등급 숫자", "match": "carbomer", "main": "[M100]가상성분", "ingr": "[M001]카보머940|[M002]정제수", "hit": true},

@@ -1,4 +1,4 @@
--- 236 되돌리기: member_alert_inputs 를 225 의 본문으로.
+-- 235 되돌리기: member_alert_inputs 를 225 의 본문으로.
 begin;
 
 create or replace function public.member_alert_inputs(p_after uuid default null, p_limit integer default 20)

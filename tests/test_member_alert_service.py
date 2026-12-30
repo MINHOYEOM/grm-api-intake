@@ -470,7 +470,7 @@ class MailItems(unittest.TestCase):
         st, ml = FakeStore([member(_sig(0), signals=past, seen=[x["id"] for x in past])]), FakeMailer()
         ma.run(st, ml, send=True, now=NOW)
         self.assertEqual(ml.sent, [])
-        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
         self.assertIn("a.at <= g.start_at", sql)
 
     def test_same_news_goes_once(self):
@@ -485,13 +485,13 @@ class MailItems(unittest.TestCase):
         self.assertEqual(len(ml.sent), 1)
         self.assertNotIn("title", json.dumps(row))                    # 보낸 기록에 제목을 저장하지 않는다
 
-    def test_236_only_adds_fields(self):
-        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+    def test_235_only_adds_fields(self):
+        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
         for k in ("'title'", "'title_en'", "'kind'", "'kind_en'", "'src'", "'src_en'", "'published'", "'due'"):
             self.assertIn(k, sql)
         self.assertNotIn("from public.member_note", sql)
         self.assertIn("confirmed jsonb, told jsonb, lost jsonb, starts jsonb)", sql)
-        down = (ROOT / "web/migrations/rollback/236_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
+        down = (ROOT / "web/migrations/rollback/235_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
         self.assertIn("from public.member_note", down)
 
 
@@ -532,8 +532,8 @@ class ProductLine(unittest.TestCase):
         self.assertIn("가상정 10밀리그램", ml.sent[0][1]["html"])
         self.assertNotIn("가상정", str(st.rows) + json.dumps(rep, ensure_ascii=False))
 
-    def test_236_takes_exact_links_only(self):
-        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+    def test_235_takes_exact_links_only(self):
+        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
         body = sql[sql.index("'products'"):]
         self.assertIn("'{match,seqs}'", body[:900])
         self.assertNotIn("check_seqs", body[:900])
@@ -573,11 +573,11 @@ class IngredientRuleProducts(unittest.TestCase):
             ma.run(st, ml, send=True, now=NOW)
             self.assertEqual(ml.sent, [], m)
 
-    def test_236_fills_ingredient_rules(self):
-        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+    def test_235_fills_ingredient_rules(self):
+        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
         self.assertIn("public.member_ingr_hit(g.item -> 'match', i.main_ingr_raw, i.ingr_raw)", sql)
         self.assertIn("'uses'", sql)
-        down = (ROOT / "web/migrations/rollback/236_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
+        down = (ROOT / "web/migrations/rollback/235_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
         self.assertIn("drop function if exists public.member_ingr_hit(jsonb, text, text);", down)
 
 OFF_VECTOR = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # supabase/functions/member-alert-off/logic_test.ts 와 같다

@@ -1023,7 +1023,7 @@ class MailOffTest(unittest.TestCase):
 
 class IngredientMatchParityTest(unittest.TestCase):
     """원료 규제의 해당 제품 — 화면 judge 의 답이 공용 시험 자료(tests/member_ingr_match_cases.json)와 같다.
-    알림 메일 쪽(236 member_ingr_hit)은 tests/sql/member_alert_items.sql 이 같은 자료로 본다."""
+    알림 메일 쪽(235 member_ingr_hit)은 tests/sql/member_alert_items.sql 이 같은 자료로 본다."""
 
     def test_screen_agrees_with_the_shared_cases(self):
         data = json.loads((M.parents[1] / "tests" / "member_ingr_match_cases.json").read_text(encoding="utf-8"))

@@ -10,8 +10,8 @@ on:
       - 'web/migrations/227_member_signal_own_recalls.sql'
       - 'web/migrations/*_member_alert.sql'
       - 'web/migrations/rollback/*_member_alert_down.sql'
-      - 'web/migrations/236_member_alert_mail_items.sql'
-      - 'web/migrations/rollback/236_member_alert_mail_items_down.sql'
+      - 'web/migrations/235_member_alert_mail_items.sql'
+      - 'web/migrations/rollback/235_member_alert_mail_items_down.sql'
       - 'tests/sql/member_alert_items.sql'
       - 'tests/sql/member_alert.sql'
       - 'tests/sql/member_alert_with_list.sql'
@@ -38,6 +38,6 @@ jobs:
           # 실제 목록 함수(227)와 함께 — 빈 DB 하나 더
           sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_alert_list_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v up="$up" -d member_alert_list_test -f tests/sql/member_alert_with_list.sql
-          # 236(메일의 소식 줄)을 얹고 되돌리기까지 — 빈 DB 하나 더
+          # 235(메일의 소식 줄)을 얹고 되돌리기까지 — 빈 DB 하나 더
           sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 member_alert_items_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v up="$up" -d member_alert_items_test -f tests/sql/member_alert_items.sql

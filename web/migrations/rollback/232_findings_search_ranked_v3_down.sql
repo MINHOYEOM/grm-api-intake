@@ -1,7 +1,7 @@
 -- 232 되돌리기: 인자가 하나 많은 새 함수를 지우고 186 의 함수를 그대로 다시 만든다.
 begin;
 drop function if exists public.findings_search_ranked(
-  text, text, text, text, text, text, text, text, integer, integer, text, text, boolean, text[], text[]);
+  text, text, text, text, text, text, text, text, integer, integer, text, text, boolean, text[], text[], text[]);
 create or replace function public.findings_search_ranked(
   p_q text default ''::text,
   p_source text default ''::text,

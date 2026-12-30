@@ -1,4 +1,4 @@
--- 232 findings_search_ranked v3 — 낱말을 나눠 모두 든 글도 찾는다. 186 의 규칙에 한 단계를 더하고, 인자 p_groups 하나를 덧붙인다.
+-- 232 findings_search_ranked v3 — 낱말을 나눠 모두 든 글도 찾는다. 186 의 규칙에 한 단계를 더하고, 인자 p_groups·p_firm_keys 를 덧붙인다.
 -- ★미적용 — 대표 승인 뒤 적용한다.
 --
 -- ★왜(2026-12-30 실측): 지적 검색(/findings/)은 구절을 통째로만 찾는다. '장갑 손상' 0건 · '청정실차압' 1건인데,
@@ -7,10 +7,12 @@
 --   · p_groups = 낱말마다 정규식 하나(통합 검색 화면의 groupRx 와 같은 것, 소문자). 2~6개.
 --     모두 맞은 글을 찾고, 낱말이 한 문장에 함께 있으면 2점, 떨어져 있으면 1점 — 뜻이 맞는 글이 위로 온다.
 --     붙여 쓴 '청정실차압' 은 DB 가 나눌 수 없다 — 말의 표를 가진 화면이 나눠서 보낸다.
+--   · p_firm_keys = 업체로 좁히기. '휴온스 세척' 처럼 업체 이름과 낱말을 함께 치면 화면이 이름을 업체 키로 읽어 보낸다.
+--     업체 이름은 글에 없어 낱말로는 0건이다. 이때는 낱말이 하나여도 p_groups 로 찾는다. 검색어를 비우면 그 업체의 글 전부.
 --   · p_groups 도 p_alts 도 없으면 띄어 쓴 검색어를 DB 가 나눠 본다. 종전 규칙으로 한 건이라도 있으면 쓰지 않는다
 --     → p_groups 없는 지금 화면은 0건이던 검색어만 결과가 달라진다.
 -- ★인자가 늘어 서명이 바뀐다: 옛 함수를 지우고 만든다(둘이 함께 있으면 PostgREST 가 고르지 못한다).
---   p_groups 는 기본값이 있어 지금 화면의 부르는 방식 그대로 된다.
+--   두 인자는 기본값이 있어 지금 화면의 부르는 방식 그대로 된다.
 -- ★순서: 이 함수가 운영에 들어간 뒤에 화면이 p_groups 를 보내야 한다. 먼저 보내면 404 → 종전 검색으로 떨어진다.
 -- ★되돌리기: rollback/232_findings_search_ranked_v3_down.sql (화면이 p_groups 를 보내고 있으면 화면부터 되돌린다)
 
@@ -33,7 +35,8 @@ create function public.findings_search_ranked(
   p_orig_lang text default ''::text,
   p_text_only boolean default false,
   p_alts text[] default '{}'::text[],
-  p_groups text[] default '{}'::text[]
+  p_groups text[] default '{}'::text[],
+  p_firm_keys text[] default '{}'::text[]
 )
 returns jsonb
 language sql
@@ -114,7 +117,7 @@ nd as (
     coalesce((select jsonb_agg(n order by n) from needles), '[]'::jsonb)               as list,
     -- [232] 낱말마다 정규식 하나 — 모두 든 글을 찾는다. 화면이 묶음(p_groups)을 주면 그것을, 안 주면 띄어 쓴 검색어를 나눈다.
     --   나눌 때 영문은 낱말 첫머리부터, 4자까지는 끝도 맞춘다('oos' 가 'loose' 에 걸리지 않게).
-    (select case when count(*) between 2 and 6 then array_agg(left(g, 4000)) end
+    (select case when count(*) between (case when cardinality(p_firm_keys) > 0 then 1 else 2 end) and 6 then array_agg(left(g, 4000)) end
        from unnest(p_groups) g where btrim(g) <> '')                                     as groups,
     --   같은 뜻의 표기(p_alts)가 함께 온 말은 사전에 있는 말이라 나누지 않는다(괜한 비교로 느려지지 않게).
     (select case when coalesce(cardinality(p_alts), 0) = 0 and coalesce(cardinality(p_groups), 0) = 0 and count(*) between 2 and 6 and min(char_length(w)) >= 2 then array_agg(
@@ -174,6 +177,7 @@ scored as (
                  else lower(coalesce(f.finding_text, '') || ' ' || coalesce(f.finding_text_ko, '')) end) as lb
     offset 0
   ) b
+  where coalesce(cardinality(p_firm_keys), 0) = 0 or f.firm_key = any (p_firm_keys)
 ),
 matched as (
   -- 지적이 아닌 행(캐나다 '기록된 지적사항 없음' · 경고서한 머리말)은 일치해도 점수 0 → 맨 아래.
@@ -461,9 +465,9 @@ select jsonb_build_object(
 $function$;
 
 revoke execute on function public.findings_search_ranked(
-  text, text, text, text, text, text, text, text, integer, integer, text, text, boolean, text[], text[]) from public;
+  text, text, text, text, text, text, text, text, integer, integer, text, text, boolean, text[], text[], text[]) from public;
 grant execute on function public.findings_search_ranked(
-  text, text, text, text, text, text, text, text, integer, integer, text, text, boolean, text[], text[])
+  text, text, text, text, text, text, text, text, integer, integer, text, text, boolean, text[], text[], text[])
   to anon, authenticated, service_role;
 
 commit;

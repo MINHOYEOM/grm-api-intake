@@ -32,11 +32,11 @@ class SplitSearch232(unittest.TestCase):
         self.assertIn(f"drop function if exists public.findings_search_ranked(\n  {OLD_SIG});", self.new)
         self.assertLess(self.new.index("begin;"), self.new.index("drop function"))
         self.assertLess(self.new.index("$function$;"), self.new.index("commit;"))
-        self.assertIn(f"grant execute on function public.findings_search_ranked(\n  {OLD_SIG}, text[])", self.new)
+        self.assertIn(f"grant execute on function public.findings_search_ranked(\n  {OLD_SIG}, text[], text[])", self.new)
 
     def test_new_argument_is_last_and_optional(self):
         args = self.new[self.new.index("create function"):self.new.index("returns jsonb")]
-        self.assertTrue(args.rstrip().endswith("p_groups text[] default '{}'::text[]\n)"))
+        self.assertTrue(args.rstrip().endswith("p_groups text[] default '{}'::text[],\n  p_firm_keys text[] default '{}'::text[]\n)"))
 
     def test_only_one_step_added(self):
         # 새로 붙은 줄을 빼면 186 과 같아야 한다 — 업체 4점·본문 3점·분류 1점, 거르개, 반환 모양은 그대로.
@@ -67,9 +67,15 @@ class SplitSearch232(unittest.TestCase):
         self.assertIn("where m.raw_score <> -2 or not exists (select 1 from matched x where x.raw_score <> -2)", b)
         self.assertIn("coalesce(cardinality(p_alts), 0) = 0 and coalesce(cardinality(p_groups), 0) = 0 and count(*) between 2 and 6", b)
 
+    def test_firm_keys_narrow_and_allow_one_word(self):
+        # '휴온스 세척' — 업체 이름은 글에 없다. 화면이 키로 읽어 보내면 그 업체의 글에서만 낱말을 찾는다.
+        b = re.sub(r"\s+", " ", _body(self.new))
+        self.assertIn("where coalesce(cardinality(p_firm_keys), 0) = 0 or f.firm_key = any (p_firm_keys) ), matched as", b)
+        self.assertIn("between (case when cardinality(p_firm_keys) > 0 then 1 else 2 end) and 6", b)
+
     def test_rollback_restores_186(self):
         self.assertEqual(_body(self.down), _body(self.old))
-        self.assertIn(f"drop function if exists public.findings_search_ranked(\n  {OLD_SIG}, text[]);", self.down)
+        self.assertIn(f"drop function if exists public.findings_search_ranked(\n  {OLD_SIG}, text[], text[]);", self.down)
         self.assertIn(f"grant execute on function public.findings_search_ranked(\n  {OLD_SIG})", self.down)
 
 

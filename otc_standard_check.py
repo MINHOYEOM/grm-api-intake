@@ -100,7 +100,7 @@ def efficacy(text: str, ch: int) -> dict[str, Any]:
     must, frame = FRAME[ch]
     if not re.search(must, sp(s)):
         return {"ok": False, "form": False, "out": [], "short": []}
-    words = [re.sub(r"[.\s:“”\"'~]", "", x) for x in re.split(r"[,，、·ㆍ・/\n:()]| 및 | 또는 |또는 ", s)]
+    words = [re.sub(r"[.\s:“”\"'~|]", "", x) for x in re.split(r"[,，、·ㆍ・/\n:()]| 및 | 또는 |또는 ", s)]
     got, out = set(), []
     for w in words:
         w = re.sub(frame, "", re.sub(r"[·ㆍ・]", "", w))
@@ -135,7 +135,7 @@ def dose(text: str) -> dict[str, Any]:
     rng = rf"{_N}(?:\s*[~-]\s*{_N})?"
     once: dict[str, tuple[float, float]] = {}
     m1 = re.search(rf"1\s*회\s*(?:에|량|용량)?\s*[:|]?\s*{rng}\s*{UNIT}(?:\s*\(\s*{_N}\s*{UNIT}\s*\))?", seg) or \
-        re.search(rf"{rng}\s*{UNIT}\s*씩", seg) or re.search(rf"\|\s*{rng}\s*{UNIT}(?:\s*\(\s*{_N}\s*{UNIT}\s*\))?", seg)
+        re.search(rf"{rng}\s*{UNIT}\s*씩", seg) or re.search(rf"(?:\||이상)\s*{rng}\s*{UNIT}(?:\s*\(\s*{_N}\s*{UNIT}\s*\))?", seg)
     if m1:
         once[_SAME.get(m1[3], m1[3])] = (float(m1[1]), float(m1[2] or m1[1]))
         if m1.lastindex and m1.lastindex >= 5 and m1[4]:
@@ -253,6 +253,15 @@ def cautions(nb: str, ch: int, amount_names: set[str]) -> dict[str, bool]:
     return out
 
 
+def near(nb: str, words: str) -> list[str]:
+    """그 말이 나오는 자리의 앞뒤 몇 글자(최대 3곳). 다르게 적은 문장을 '없음'으로 읽지 않았는지 보려는 것이다."""
+    s = re.sub(r"\s+", " ", nb)
+    return [s[max(0, m.start() - 25):m.end() + 35] for m in re.finditer(words, s)][:3]
+
+
+NEAR = {"DRESS": r"호산구|DRESS|드레스", "신장질환": r"신장\s?(?:질환|애|장애)|신부전|신기능", "임부": r"임부|임신", "넓은 부위": r"넓은|광범위|과량이? 흡수|장기간"}
+
+
 def judge(item: dict[str, Any], chapters: list[int]) -> dict[str, Any]:
     ee, ud, nb = (plain(item.get(k)) for k in ("EE_DOC_DATA", "UD_DOC_DATA", "NB_DOC_DATA"))
     raw, name = str(item.get("MATERIAL_NAME") or ""), str(item.get("ITEM_NAME") or "")
@@ -261,7 +270,8 @@ def judge(item: dict[str, Any], chapters: list[int]) -> dict[str, Any]:
     names = {sp(n) for n in re.findall(r"성분명\s*:\s*(.*?)\|", raw)}
     return {"name": name, "firm": item.get("ENTP_NAME"), "status": item.get("CANCEL_NAME"), "changed": str(item.get("CHANGE_DATE") or ""),
             "read": [bool(ee), bool(ud), bool(nb)], "dose": d,
-            "by": {str(c): {"efficacy": efficacy(ee, c), "amount": amounts(c, raw, d, liquid), "caution": cautions(nb, c, names)} for c in chapters}}
+            "by": {str(c): {"efficacy": efficacy(ee, c), "amount": amounts(c, raw, d, liquid), "caution": (q := cautions(nb, c, names)),
+                             "near": {k: near(nb, NEAR[k]) for k in q}} for c in chapters}}
 
 
 def run(targets: dict[str, dict[str, list[int]]], key: str, *, fetch=permit.fetch_all, get_json=None, sleep=time.sleep, delay: float = 2) -> dict[str, Any]:

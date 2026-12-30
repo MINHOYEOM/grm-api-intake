@@ -926,8 +926,35 @@
     return "or(" + c.join(",") + ")";
   }
   var READY = 3, PAGE = 1000, MAXROWS = 5000, WINDOW = 40, WIDE = 60;   // 낱말이 여럿이면 더 넓게 읽어 한자리에 모인 글을 앞에 둔다
+  var FIELDS = ["finding_id", "source", "document_type", "agency", "published_date", "firm_name", "firm_key"], ONE_OFF = false;
+  // 낱말·조항만으로 찾을 때는 한 번에 묻는다(231 search_term_rows — 건수·전체 목록·첫 화면에 쓸 글 60건, 답은 서버가 저장해 둔다).
+  // 업체·기관·문서 종류를 함께 친 검색은 종전대로다: 그 업체 글만 읽는 쪽이 훨씬 가볍고, 목록이 5,000건에서 잘리지 않는다.
+  // 식약처 별표는 조항 연결표의 표기가 달라 종전대로 문서에 적힌 번호로 찾는다.
   function termRows(groups, plan, ahead) {
-    var LIGHT = "finding_id,source,document_type,agency,published_date,firm_name,firm_key";
+    if (ONE_OFF || !groups.length || plan.agency || plan.firms || plan.source || groups.some(function (g) { return g.k && g.k[0] !== "cfr_refs"; })) return termRowsRest(groups, plan, ahead);
+    return _fetchT(URL_ + "/rest/v1/rpc/search_term_rows", { timeoutMs: 9000, method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_lang: _isEn ? "en" : "ko", p_groups: groups.map(function (g) { return { ko: groupRx(g), en: groupRx(g, true), k: g.k ? g.k.slice(1) : [] }; }) }),
+    }).then(function (r) {
+      if (r.status === 404) { ONE_OFF = true; return null; }   // 231 이 아직 없다 — 이번 방문 내내 종전대로
+      if (!r.ok) throw new Error("rest " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d) return termRowsRest(groups, plan, ahead);
+      if (!Array.isArray(d.list) || !Array.isArray(d.first)) throw new Error("shape");
+      var rows = d.list.map(function (v) { var x = {}; FIELDS.forEach(function (k, i) { x[k] = v[i]; }); return x; });
+      var clause = groups.some(function (g) { return g.k; }), one = groups.length === 1;
+      fillText(rows, d.first, false);
+      // 첫 화면은 서버가 골라 준 글에서 고른다. 낱말 검색은 화면에 보이는 말에 그 낱말이 모두 있는 글만, 한 낱말이면 경고서한은 뒤로(종전과 같은 기준).
+      fillText(rows, clause ? d.first : d.first.filter(function (x) {
+        return !(one && x.document_type === "warning-letter") && groups.every(function (g) { return findMarks(_bodyText(x), [g]).length; });
+      }).slice(0, one ? WINDOW : WIDE), true);
+      if (d.n >= MAXROWS) rows.wide = true;   // 너무 넓은 말 — 종전 검색(서버가 센다)으로
+      return rows;
+    });
+  }
+  function termRowsRest(groups, plan, ahead) {
+    var LIGHT = FIELDS.join(",");
     var tail = (_isEn ? "&original_is_english=is.true" : "") + (plan.agency ? "&agency=eq." + encodeURIComponent(plan.agency) : "")
       + (plan.firms ? "&firm_key=" + encodeURIComponent(inList([].concat.apply([], plan.firms.list.map(function (f) { return f.keys; })))) : "")
       + "&order=published_date.desc.nullslast,finding_id&limit=";

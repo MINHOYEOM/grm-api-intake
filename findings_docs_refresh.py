@@ -68,6 +68,7 @@ from typing import Any
 import requests
 
 import source_text_policy
+from ko_wording_guard import public_ko_text
 
 import ncr_deficiencies
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
@@ -218,7 +219,7 @@ def document_view(doc: dict[str, Any], *, min_findings: int,
 
     findings = []
     for f in doc.get("findings") or []:
-        text = (f.get("finding_text_ko") or "").strip()
+        text = public_ko_text(f).strip()
         if not text:
             continue
         # 화면에 쓰는 것만 싣는다 — 이 파일은 국문 본문 167만 자를 담아 이미 9MB 급이라
@@ -321,7 +322,7 @@ def firm_record_view(doc: dict[str, Any]) -> "dict[str, Any] | None":
     gist = ""
     cats: list[str] = []
     for f in findings:
-        text = (f.get("finding_text_ko") or "").strip()
+        text = public_ko_text(f).strip()
         if text and not gist:
             gist = text
         label = f.get("category_label_ko") or ""

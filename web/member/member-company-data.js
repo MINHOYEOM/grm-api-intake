@@ -15,7 +15,7 @@
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
                                   ok_at 이 null 이면 확인 시각이 없는 자료다. 확인한 자료로도, 0 으로도 적지 않는다
                                   kinds = 그 자료로 확인하는 갈래. 없으면 재평가 공고만 term 으로 보고, 나머지 갈래는 확인하지 못한 것으로 보인다
-     getNotes() / saveNote(signalId, {status, memo, at})   status 는 open·done (예전 값 not_applicable 도 확인함으로 읽는다)
+     getNotes() / saveNote(signalId, {status, memo, at})   화면은 부르지 않는다(12-30 '확인함' 뺌). 원천은 두고 표·함수도 그대로
      getAlerts()                  {enabled, lang, last_ok, lost_since, lost_count, reason, lost:[{day, items:[{signal, kind, title, title_en}]}]}
      saveAlerts(on, "ko"|"en")    {enabled, reason}   수신 거부한 주소면 reject 하고 오류에 blocked: true
      reason 은 bounce(반송)·unsubscribed(수신 거부)·null, kind 는 late·due7·due30·due90·new.
@@ -30,7 +30,7 @@
      url 이 없는 시그널은 보이지 않고, 그 갈래는 확인하지 못한 것으로 적는다. closed 가 있으면 url 대신 끝난 날을 보인다.
      ref 는 다른 회사 사례라는 뜻이다. unlinked 는 공고 대상 가운데 제품과 잇지 못한 줄 수(0 이면 칸이 없다).
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. asks 는 회원에게 묻지 않는다 — 갈래 이름과 공지에 적힌 등급을 읽는 데만 쓴다.
-   저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔, 시그널의 '확인함'(member_note_set 의 status done, 되돌리면 open)뿐이다.
+   저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔뿐이다(12-30 시그널의 '확인함'은 화면에서 뺐다).
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
    허가 줄의 칸 이름은 저장 표 mfds_permit_item 과 같다.
      목록: item_seq item_name item_eng_name entp_name entp_no cancel_name cancel_date item_permit_date change_date
@@ -357,7 +357,8 @@
       if (cache.id === company.id) return cache.p;
       var S = root.GRM_MEMBER_SOURCE;
       var p = guard(function () {
-        return Promise.all([S.listProducts(company), S.listSignals(company), S.getNotes()]);
+        // 시그널마다의 처리 표시(member_note)는 화면에서 뺐다(12-30). 표와 함수는 두고 부르지 않는다.
+        return Promise.all([S.listProducts(company), S.listSignals(company), null]);
       }).then(function (r) { return docPages((r[1] || {}).items || []).then(function (d) { return r.concat(d); }); }).then(function (r) {
         var seen = {}, products = (r[0].rows || []).map(product).filter(function (x) {
           if (!x.seq || seen[x.seq]) return false;
@@ -393,11 +394,6 @@
       return p;
     },
     product: function (seq) { return guard(function () { return root.GRM_MEMBER_SOURCE.getProduct(seq); }).then(function (r) { return r ? detail(r) : null; }); },
-    // 확인함 — 회원이 누를 수 있는 것은 이것 하나다. 저장이 끝난 뒤에만 자료를 바꾼다.
-    check: function (state, sid, on) {
-      var note = { status: on ? "done" : "open", memo: (state.notes[sid] || {}).memo || "", at: kstToday() };
-      return guard(function () { return root.GRM_MEMBER_SOURCE.saveNote(sid, note); }).then(function () { state.notes[sid] = note; recount(state); });
-    },
     alerts: function () {
       if (!bell) { var p = bell = guard(function () { return root.GRM_MEMBER_SOURCE.getAlerts(); }).then(function (r) {
         if (!r || typeof r.enabled !== "boolean") throw new Error("member: alerts");

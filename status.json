@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:22:39Z",
+ "generated_at": "2026-12-30T10:36:36Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52729884026,
+    "databaseId": 52731557560,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T10:32:13Z",
+    "updatedAt": "2026-12-30T10:32:21Z",
+    "headBranch": "claude/member-company-intro-cases-1230",
+    "displayTitle": "회사 등록 소개 화면: 다른 회사 사례와 마약류 처분 예시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52731557560"
+   },
+   {
+    "databaseId": 52730613940,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T10:26:21Z",
+    "updatedAt": "2026-12-30T10:34:03Z",
+    "headBranch": "feat/product-change-candidates-1230",
+    "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52730613940"
+   },
+   {
+    "databaseId": 52729884026,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T10:21:44Z",
-    "updatedAt": "2026-12-30T10:22:09Z",
+    "updatedAt": "2026-12-30T10:34:54Z",
     "headBranch": "main",
     "displayTitle": "첫 화면 회원 기능 배너와 기능 소개 화면 /company/ (국·영) (#2956)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729884026"
@@ -260,28 +282,6 @@
     "headBranch": "claude/member-signal-consign-cert-reexam-1230",
     "displayTitle": "회원 시그널 — 위탁 제조소가 받은 처분, 자기 적합판정서 만료 예정, 재심사 종료 (238)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52728674964"
-   },
-   {
-    "databaseId": 52728491740,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-30T10:13:08Z",
-    "updatedAt": "2026-12-30T10:20:33Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#2957)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52728491740"
-   },
-   {
-    "databaseId": 52726963079,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T10:03:49Z",
-    "updatedAt": "2026-12-30T10:10:26Z",
-    "headBranch": "claude/member-company-intro-1230",
-    "displayTitle": "첫 화면 회원 기능 배너와 기능 소개 화면 /company/ (국·영)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52726963079"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52731992984,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T10:34:56Z",
+    "updatedAt": "2026-12-30T10:36:15Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52731992984"
+   },
+   {
     "databaseId": 52729929182,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52721597144"
-   },
-   {
-    "databaseId": 52719496354,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T09:17:05Z",
-    "updatedAt": "2026-12-30T09:17:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719496354"
    }
   ],
   "grm-findings-translate-apply.yml": [

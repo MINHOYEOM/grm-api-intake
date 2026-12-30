@@ -164,12 +164,32 @@ def find_basis(doc: Doc, get: Callable[[str], bytes]) -> bool:
     return True
 
 
+def board_get() -> Callable[[str], bytes]:
+    """식약처 화면·붙임 받기. 연결 끊김은 mfds_attachment.fetch 가 이미 다시 하므로 여기서는 5xx 만 다시 한다.
+    한 주소가 끝내 5xx 면 서버가 내려간 것으로 보고, 그 뒤 주소는 기다리지 않는다."""
+    import mfds_attachment as ma
+    down = False
+
+    def get(url: str) -> bytes:
+        nonlocal down
+        for wait in (*(() if down else pcc.WAITS), None):
+            try:
+                return ma.fetch(url)
+            except ma.FetchError as e:
+                if not str(e).startswith("http-5"):
+                    raise
+                if wait is None:
+                    down = True
+                    raise
+            time.sleep(wait)
+        raise AssertionError
+    return get
+
+
 def read_boards(since: dt.date, today: dt.date, skip: Callable[[Doc], bool], *, lister: Callable[[str], list] = board_list,
                 get: Callable[[str], bytes] | None = None) -> tuple[list[Doc], list[str]]:
     """(글들, 다 읽지 못한 까닭들). 목록을 못 읽으면 ReadFail."""
-    if get is None:
-        import mfds_attachment as ma
-        get = ma.fetch
+    get = get or board_get()
     docs, late = [], []
     for board, kind, page_dir in BOARDS:
         rows = lister(board)
@@ -198,10 +218,10 @@ def read_fr(since: dt.date, today: dt.date, *, http: Any = None) -> list[Doc]:
         import requests as http  # type: ignore[no-redef]
     out, page = [], 1
     while True:
-        r = http.get(FR_API, timeout=60, params={
+        r = pcc.again(lambda: http.get(FR_API, timeout=60, params={
             "conditions[agencies][]": "food-and-drug-administration", "conditions[publication_date][gte]": since.isoformat(),
             "conditions[publication_date][lte]": today.isoformat(), "per_page": "100", "page": str(page),
-            "order": "oldest", "fields[]": list(FR_FIELDS)})
+            "order": "oldest", "fields[]": list(FR_FIELDS)}))
         r.raise_for_status()
         body = r.json()
         if "count" not in body:
@@ -266,7 +286,7 @@ def read_renewals(key: str, *, http: Any = None, sleep: Callable[[float], None] 
     got = total = 0
     page = 1
     while True:
-        r = get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60)
+        r = pcc.again(lambda: get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60))
         if "SERVICE_KEY_IS_NOT_REGISTERED" in r.text[:600] or "SERVICE ACCESS DENIED" in r.text[:600].upper():
             raise NotApplied
         if r.status_code != 200:
@@ -397,7 +417,7 @@ class Db:
         self.h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
 
     def get(self, table: str, **params: str) -> list[dict[str, Any]]:
-        r = self.http.get(self.base + table, headers=self.h, params=params, timeout=60)
+        r = pcc.again(lambda: self.http.get(self.base + table, headers=self.h, params=params, timeout=60))
         if r.status_code >= 300:
             raise ReadFail(f"{table} HTTP {r.status_code}")
         return r.json()
@@ -412,6 +432,7 @@ class Db:
                 return out
             last = page[-1][key]
 
+    # 쓰기(rpc·set_state)는 다시 하지 않는다. 답만 끊기고 이미 들어갔을 수 있다. 다음 실행이 이어서 한다.
     def rpc(self, fn: str, body: dict[str, Any]) -> Any:
         r = self.http.post(self.base + "rpc/" + fn, headers=self.h, json=body, timeout=120)
         if r.status_code >= 300:
@@ -466,7 +487,7 @@ class Db:
         """앞서 넣은 행정예고. 고시는 예고보다 몇 주 뒤에 나와 같은 날 읽히지 않는다."""
         rows = self.all("mfds_member_signal", "id", "id,src,src_en,title,published,url,match_rule", origin="eq.auto", **{"match_rule->draft": "not.is.null"})
         return [(r["match_rule"]["draft"], {"org": r["src"], "org_en": r["src_en"], "text": r["title"], "date": r["published"],
-                                            "url": r["url"], "id": r["id"], "draft": True}) for r in rows]
+                                            "url": rules.public_url(r["url"]), "id": r["id"], "draft": True}) for r in rows]
 
     def load(self, signals: list[dict[str, Any]], backfill: bool) -> dict[str, int]:
         tot = {"new": 0, "changed": 0, "same": 0}
@@ -502,20 +523,22 @@ def _cell(text: str) -> str:
     return re.sub(r"\s+", " ", text).replace("|", "/").replace("@", "@\u200b").strip()
 
 
+def _linked(d: Doc) -> str:
+    return f"[{_cell(d.title)}]({d.url})" if d.url.startswith("https://") else _cell(d.title)
+
+
 def markdown(held: list[tuple[Doc, Result]], late: dict[str, str], unmatched: list[tuple[Doc, Result]] = []) -> str:
     """문서 번호를 백틱으로 적는다. 다음 실행이 이미 알린 글을 알아보는 열쇠다."""
     lines = []
     if held:
         lines += [f"회원에게 내보내지 않은 글 {len(held)}건입니다. 원문과 까닭을 확인해 주세요.", "", "| 문서 | 날짜 | 제목 | 까닭 |", "|---|---|---|---|"]
         for d, r in held:
-            t = _cell(d.title)
-            t = f"[{t}]({d.url})" if d.url.startswith("https://") else t
-            lines.append(f"| `{d.id}` | {d.date} | {t} | {_cell(r.why)} |")
+            lines.append(f"| `{d.id}` | {d.date} | {_linked(d)} | {_cell(r.why)} |")
         lines += ["", "규칙을 고치거나, 볼 필요가 없으면 `product_change_reviews.json` 에 적습니다."]
     if unmatched:                    # 백틱을 쓰지 않는다: 이미 알린 글로 읽혀 다음 실행이 건너뛰면 안 된다
         lines += ([""] if lines else []) + ["회원 화면에 넣은 공고 가운데, 이름과 업체가 똑같은 허가 품목을 찾지 못해 뺀 줄입니다.", ""]
         for d, r in unmatched:
-            lines.append(f"- [{_cell(d.title)}]({d.url}) {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else ""))
+            lines.append(f"- {_linked(d)} {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else ""))
     if late:
         lines += ([""] if lines else []) + ["확인이 밀린 원천: " + ", ".join(f"{k}({_cell(v)})" for k, v in sorted(late.items()))]
     return "\n".join(lines) + ("\n" if lines else "")

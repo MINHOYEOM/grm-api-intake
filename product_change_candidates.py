@@ -1,36 +1,19 @@
-#!/usr/bin/env python3
-"""품목을 바꿔야 할 수 있는 규제 글을 매일 수집 자료에서 골라 '확인 필요' 목록으로 낸다.
+"""원료·첨가제·재평가 이야기가 있는 글인지 제목(연방관보는 초록까지)으로 가른다. product_change_rules 가 쓴다.
 
-두 갈래를 고른다.
-  ingredient    원료·첨가제의 금지·삭제·한도·시험 변경, 약전·규격집·기준 개정
-  reevaluation  의약품 재평가·동등성 재평가의 실시·변경·결과 공고(제출 기한이 붙는 것)
-
-자료: raw_signals(이미 받은 글, 읽기만) + `--notice-rss` 면 식약처 공고 게시판(ntc0004) 목록 1회.
-공고 게시판은 ENABLE_MFDS_NOTICE_BOARDS 가 꺼져 있으면 raw_signals 에 없으므로 목록만 따로 읽는다(저장하지 않는다).
-
-★여기서 고른 것은 회원 화면으로 가지 않는다. 회원 시그널은 사람이 원문을 읽고 적은 두 파일
-  (web/data/mfds_member_signal_ingredients.json · mfds_reevaluation_notices.json)만 읽는다.
-  이 도구는 두 파일도, DB 도 쓰지 않는다.
-★사람이 본 글은 product_change_reviews.json 에 결정과 함께 적는다. 거기 있는 문서는 다시 내지 않는다.
-★날짜는 글에 적힌 그대로 옮긴 참고 값이다. 기한으로 쓰려면 원문을 확인한다.
-
-종료: 0 = 정상(새 후보 유무는 보고서의 n_new) · 2 = 읽기 실패(목록을 빈 것으로 읽지 않는다).
+여기 걸렸지만 규칙이 제품까지 잇지 못한 글(약전 개정, 불순물 한도 등)은 회원에게 나가지 않고 이슈에 모인다.
+product_change_reviews.json 은 원문을 읽고 확인을 끝낸 글이다. 이슈에 다시 올리지 않고, 규칙이 바뀔 때 시험 자료로 쓴다.
+raw_signals 는 읽기만 한다.
 """
 from __future__ import annotations
 
-import argparse
-import datetime as dt
 import json
-import os
 import re
-import sys
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 REVIEWS = ROOT / "product_change_reviews.json"
 STATUSES = ("live", "ready", "hold", "dismissed")
-LOOKBACK_DAYS = 14
 PAGE = 500
 
 # 글 종류. 회수·처분·실사·경고서한은 다른 회원 시그널이 맡는다.
@@ -44,7 +27,7 @@ KINDS: dict[str, tuple[str, ...]] = {
     "ISPE": ("GMP News",),
 }
 FINAL_KINDS = ("notice-final", "regulation-final")
-# 초록까지 보는 원천. 나머지는 본문에 메뉴·행사 안내가 섞이거나 문서가 길어 제목만 본다.
+# 초록까지 보는 원천(2026-15920 은 제목이 회사 이름뿐이고 초록에만 원료가 있다). 나머지는 본문에 메뉴·행사 안내가 섞이거나 문서가 길어 제목만 본다.
 ABSTRACT_SOURCES = ("Federal Register",)
 
 _I = re.I
@@ -96,13 +79,8 @@ _DATE = re.compile(
     r"|\b\d{4}-\d{2}-\d{2}\b|20\d{2}\s?[.년]\s?\d{1,2}\s?[.월]\s?\d{1,2}\s?[.일]?", _I)
 
 
-def lead(source: str, raw: dict[str, Any]) -> str:
-    """제목과 함께 볼 글. 연방관보는 초록에만 원료 이름이 있는 규칙이 있다(2026-15920, 제목은 회사 이름뿐)."""
-    return str(raw.get("abstract") or "") if source in ABSTRACT_SOURCES else ""
-
-
 def judge(source: str, kind: str, title: str, text: str = "") -> dict[str, Any] | None:
-    """후보면 {branch, topics, matched, dates}, 아니면 None. 확정이 아니라 사람이 읽을 까닭만 적는다."""
+    """걸리면 {branch, topics, matched, dates}, 아니면 None."""
     if kind not in KINDS.get(source, ()) or not (title or "").strip():
         return None
     if source == "MFDS" and REEVAL.search(title) and REEVAL_ACT.search(title):
@@ -158,26 +136,6 @@ def known_notices() -> set[str]:
     return {f"ntc0004-{n['seq']}" for n in mfds_reeval.load()["notices"]}
 
 
-def pick(rows: Iterable[dict[str, Any]], skip: set[str]) -> list[dict[str, Any]]:
-    out: dict[str, dict[str, Any]] = {}
-    for r in rows:
-        doc = str(r.get("document_id") or "")
-        if not doc or doc in skip or doc in out:
-            continue
-        raw = r.get("raw_json")
-        if isinstance(raw, str):
-            try:
-                raw = json.loads(raw)
-            except ValueError:
-                raw = {}
-        src, kind, title = r.get("source") or "", r.get("source_kind") or "", r.get("title") or ""
-        hit = judge(src, kind, title, lead(src, raw if isinstance(raw, dict) else {}))
-        if hit:
-            out[doc] = {"document_id": doc, "source": src, "kind": kind, "published": r.get("published_date") or "",
-                        "title": title, "url": r.get("official_url") or r.get("source_url") or "", **hit}
-    return sorted(out.values(), key=lambda x: (x["branch"] != "reevaluation", x["published"], x["document_id"]))
-
-
 def fetch_signals(base: str, key: str, since: str, *, http: Any = None) -> list[dict[str, Any]]:
     """raw_signals 를 GET 으로만 읽는다. 원천마다 따로, 정해진 종류만."""
     if http is None:
@@ -185,10 +143,8 @@ def fetch_signals(base: str, key: str, since: str, *, http: Any = None) -> list[
     headers = {"apikey": key, "Authorization": f"Bearer {key}"}
     rows: list[dict[str, Any]] = []
     for source, kinds in KINDS.items():
-        # 긴 첨부 전문을 받지 않는다. 초록은 초록이 있는 원천에서만.
+        # 긴 첨부 전문을 받지 않는다.
         cols = "document_id,source,source_kind,published_date,title,official_url,source_url"
-        if source in ABSTRACT_SOURCES:
-            cols += ",raw_json"
         offset = 0
         while True:
             resp = http.get(f"{base.rstrip('/')}/rest/v1/raw_signals", headers=headers, timeout=30, params={
@@ -205,69 +161,3 @@ def fetch_signals(base: str, key: str, since: str, *, http: Any = None) -> list[
                 break
             offset += PAGE
     return rows
-
-
-def fetch_notices(start: dt.date, end: dt.date) -> list[dict[str, Any]]:
-    """식약처 공고 게시판 목록 한 번. 저장하지 않는다."""
-    import collect_mfds as cm
-    items = cm._collect_rss_feed(cm.TYPE_PUBLIC_NOTICE, "ntc0004", start, end)
-    return [{"document_id": i.document_id, "source": "MFDS", "source_kind": cm.TYPE_PUBLIC_NOTICE,
-             "published_date": i.date_iso, "title": i.headline, "official_url": i.official_url} for i in items]
-
-
-def _cell(text: str) -> str:
-    return re.sub(r"\s+", " ", text).replace("|", "/").replace("@", "@\u200b").strip()
-
-
-def markdown(items: list[dict[str, Any]], since: str) -> str:
-    """이슈·요약에 쓰는 글. 글마다 문서 번호를 적어, 다음 실행이 이미 알린 글을 알아본다."""
-    lines = [f"{since} 뒤에 올라온 글 가운데 원문 확인이 필요한 것 {len(items)}건입니다. 회원 화면에는 나가지 않았습니다.", "",
-             "| 문서 | 날짜 | 갈래 | 제목 |", "|---|---|---|---|"]
-    for i in items:
-        title = _cell(i["title"])
-        link = f"[{title}]({i['url']})" if str(i["url"]).startswith("https://") else title
-        lines.append(f"| `{i['document_id']}` | {i['published']} | {', '.join(i['topics'])} | {link} |")
-    lines += ["", "원문을 읽은 뒤 `product_change_reviews.json` 에 결정을 적으면 다시 나오지 않습니다."]
-    return "\n".join(lines) + "\n"
-
-
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--days", type=int, default=LOOKBACK_DAYS)
-    ap.add_argument("--notice-rss", action="store_true", help="식약처 공고 게시판 목록도 한 번 읽는다")
-    ap.add_argument("--told", help="이미 알린 글(이슈 본문·댓글)을 담은 파일. 여기 문서 번호가 있으면 새 것으로 세지 않는다")
-    ap.add_argument("--out", default="product_change_candidates.json")
-    ap.add_argument("--markdown", default="")
-    a = ap.parse_args(argv)
-    if not 1 <= a.days <= 400:
-        ap.error("--days 는 1~400")
-    base, key = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
-    if not base or not key:
-        print("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 가 없다", file=sys.stderr)
-        return 2
-    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
-    since = today - dt.timedelta(days=a.days)
-    skip = reviewed_docs(load_reviews()) | known_notices()
-    try:
-        rows = fetch_signals(base, key, since.isoformat())
-        if a.notice_rss:
-            rows += fetch_notices(since, today)
-    except Exception as e:  # noqa: BLE001 — 읽기 실패를 '후보 없음'으로 보이지 않게 한다. 주소·키는 찍지 않는다.
-        print(f"읽기 실패: {type(e).__name__}", file=sys.stderr)
-        return 2
-    found = pick(rows, skip)
-    told = Path(a.told).read_text(encoding="utf-8") if a.told else ""
-    new = [i for i in found if f"`{i['document_id']}`" not in told]
-    Path(a.out).write_text(json.dumps({"since": since.isoformat(), "n_read": len(rows), "n_found": len(found),
-                                       "n_new": len(new), "items": new}, ensure_ascii=False, indent=1) + "\n",
-                           encoding="utf-8")
-    if a.markdown:
-        Path(a.markdown).write_text(markdown(new, since.isoformat()), encoding="utf-8")
-    print(f"읽은 글 {len(rows)} · 확인 필요 {len(found)} · 새로 알릴 것 {len(new)}")
-    return 0
-
-
-if __name__ == "__main__":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
-    raise SystemExit(main())

@@ -1,0 +1,555 @@
+#!/usr/bin/env python3
+"""새 규제 글을 날마다 읽어 해당 제품에 잇고, 조건을 모두 지킨 것만 회원 시그널 표에 넣는다(사람 손·LLM 없음).
+
+흐름: 원천 읽기 → product_change_rules.judge → auto 는 표(237 mfds_member_signal_auto_load) → 회원 화면·알림 메일이 같은 표를 읽는다.
+                                               hold 는 이슈 하나(--markdown). 회원에게 나가지 않는다.
+
+원천(각각 따로 성공·실패를 적는다)
+  board    식약처 공고·고시·행정예고 게시판의 새 글 목록과, 규칙이 읽을 글의 본문·붙임
+  fr       연방관보 API 의 FDA 글(제목·초록·시행일·21 CFR 번호)
+  stored   raw_signals 에 이미 받은 글(식약처 지침·EMA·WHO·ECA·ISPE). 그날 수집이 그 원천을 오류 없이 읽었어야 성공이다
+  renewal  의약품 품목 유효기간 정보(공공데이터포털 15111775)의 갱신신청기한. 활용신청 전이면 '신청 전'으로 적고 넘어간다
+
+확인 밀림: 앞의 셋 가운데 하나라도 못 읽으면 화면의 확인 시각(product_change.last_ok)을 올리지 않는다. 0건으로 보이지 않는다.
+  다음 실행은 그 원천이 마지막으로 성공한 날의 3일 전부터 다시 읽는다. 읽은 글은 못 읽은 원천과 상관없이 넣는다.
+
+막는 것
+  --apply 가 없으면 아무것도 쓰지 않는다.
+  화면(web/member/member-company-data.js)이 auto 표시를 읽기 전에는 넣지 않는다(회수·처분 묶음에 잘못 보인다).
+  한 번에 MAX_AUTO 건이 넘으면 원천 모양이 바뀐 것으로 보고 모두 이슈로 돌린다(--backfill 은 빼고).
+
+출력에는 문서 번호와 수만 적는다. 종료: 0 정상 · 1 못 읽은 원천이 있다 · 2 설정·허가 자료·적재 실패.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from collections import defaultdict
+from html import unescape
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+import product_change_candidates as pcc
+import product_change_rules as rules
+from product_change_rules import Doc, Result
+
+ROOT = Path(__file__).resolve().parent
+RULE_VERSION = "product-change/v1"
+JOB = "product_change"
+NEEDED = ("board", "fr", "stored")
+LOOKBACK, OVERLAP, MAX_BACK = 14, 3, 60
+MAX_AUTO = 10
+GIVE_UP_DAYS = 7                # 붙임을 이만큼 못 받으면 밀림을 풀고 이슈로 보낸다
+CHUNK_TARGETS = 4000
+SCREEN = ROOT / "web" / "member" / "member-company-data.js"
+BOARDS = (("ntc0004", "public-notice", "m_76"), ("data0008", "notice-final", "m_207"), ("data0009", "legislative-notice", "m_209"))
+BOARD_PAGES = 40
+INTAKE_KEYS = ("mfds", "ema", "who", "eca", "ispe")
+FR_API = "https://www.federalregister.gov/api/v1/documents.json"
+FR_FIELDS = ("document_number", "title", "type", "abstract", "publication_date", "effective_on", "dates", "cfr_references", "html_url")
+RENEWAL_API = "https://apis.data.go.kr/1471000/DrugPrdlstVldPrdInfoService01/getDrugPrdlstVldPrdInfoService01"
+RENEWAL_PAGE = "https://www.data.go.kr/data/15111775/openapi.do"
+RENEWAL_AHEAD = 400
+
+
+class ReadFail(Exception):
+    """까닭(짧은 말)만 담는다. 주소·키·서버 글은 담지 않는다."""
+
+
+def today_kst() -> dt.date:
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
+
+
+def why(e: Exception) -> str:
+    return str(e) if isinstance(e, ReadFail) else type(e).__name__
+
+
+# ── 원천 ────────────────────────────────────────────────────────────────────────────────────────────────
+def board_list(board: str) -> list[tuple[str, str, str]]:
+    """게시판 새 글 목록 [(제목, 주소, 날짜)]. 수집기의 분류 필터를 거치지 않은 원래 목록이다."""
+    import collect_mfds as cm
+    root = cm.http_get_xml(f"{cm.MFDS_RSS_BASE}?brdId={board}")
+    nodes = cm._rss2_items_from_root(root)
+    read = cm._rss2_fields if nodes else cm._atom_fields
+    return [read(n)[:3] for n in nodes or cm._atom_entries_from_root(root)]
+
+
+def board_pages(page_dir: str, since: dt.date, get: Callable[[str], bytes]) -> list[tuple[str, str, str]]:
+    """목록 화면을 since 까지 넘겨 읽는다. 새 글 목록(약 두 달치)이 닿지 않을 때(오래 밀림·옛 글 채우기)만 쓴다."""
+    out: dict[str, tuple[str, str, str]] = {}
+    for n in range(1, BOARD_PAGES + 1):
+        page = get(f"https://www.mfds.go.kr/brd/{page_dir}/list.do?page={n}").decode("utf-8", "replace")
+        new = []
+        for seq, title, rest in re.findall(r'view\.do\?seq=(\d+)[^"]*"[^>]*>(.*?)</a>(.*?)(?=view\.do\?seq=|</body)', page, re.S):
+            day = re.search(r"20\d\d-\d\d-\d\d", rest)
+            title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title))).strip()
+            if day and title and seq not in out:
+                out[seq] = (title, f"https://www.mfds.go.kr/brd/{page_dir}/view.do?seq={seq}", day.group(0))
+                new.append(day.group(0))
+        if not new:
+            raise ReadFail(f"{page_dir} 목록 {n}쪽이 비었다")
+        if new[-1] < since.isoformat():      # 맨 위에 고정된 옛 글이 있어도 멈추지 않게 마지막 줄로 본다
+            return list(out.values())
+    raise ReadFail(f"{page_dir} 목록 {BOARD_PAGES}쪽 안에 {since} 까지 닿지 않는다")
+
+
+def needs_text(title: str) -> bool:
+    """본문·붙임까지 읽어야 판정되는 글(품목 목록·성분 고시)."""
+    return bool(rules.REFERENCE_DRUG.search(title) or rules.DUR_RULE.search(title) or rules.DUR_INFO.search(title)
+                or rules.NOTICE_LIST.search(title) and "공고" in title)
+
+
+def read_board_doc(doc: Doc, get: Callable[[str], bytes]) -> bool:
+    """본문·붙임을 채운다. 받지 못한 것이 있으면 False(다음 실행이 다시 받는다)."""
+    import mfds_attachment as ma
+    try:
+        html = get(doc.url).decode("utf-8", "replace")
+        page, files = ma.parse_board_page(html, doc.url)
+        raw = {**(ma.read_files(files, get) if files else {}), ma.PAGE_KEY: page}
+    except ma.Blocked:
+        raise ReadFail("식약처가 요청을 막음") from None
+    except ma.FetchError:
+        doc.complete = False
+        return False
+    if raw.pop("_blocked", False):
+        raise ReadFail("식약처가 요청을 막음")
+    status = str(raw.get(ma.STATUS_KEY) or "")
+    doc.page, doc.text = page, ma.fulltext(raw)
+    doc.complete = bool(page) and (not files or status == ma.STATUS_OK)
+    return "fetch-fail" not in status
+
+
+def read_boards(since: dt.date, today: dt.date, skip: Callable[[Doc], bool], *, lister: Callable[[str], list] = board_list,
+                get: Callable[[str], bytes] | None = None) -> tuple[list[Doc], list[str]]:
+    """(글들, 다 읽지 못한 까닭들). 목록을 못 읽으면 ReadFail."""
+    if get is None:
+        import mfds_attachment as ma
+        get = ma.fetch
+    docs, late = [], []
+    for board, kind, page_dir in BOARDS:
+        rows = lister(board)
+        days = [d for _t, _u, d in rows if d]
+        if not days:
+            raise ReadFail(f"{board} 목록이 비었다")
+        if min(days) > since.isoformat():
+            rows = board_pages(page_dir, since, get)
+        for title, url, day in rows:
+            seq = re.search(r"[?&]seq=(\d+)", url or "")
+            if not seq or not since.isoformat() <= (day or "") <= today.isoformat():
+                continue
+            doc = Doc(f"{board}-{seq.group(1)}", "MFDS", kind, day, title, re.sub(r"^http:", "https:", url))
+            if skip(doc):
+                continue
+            if needs_text(title) and not read_board_doc(doc, get):
+                if (today - dt.date.fromisoformat(day)).days <= GIVE_UP_DAYS:
+                    late.append(f"{doc.id} 붙임을 받지 못했다")
+                    continue
+            docs.append(doc)
+    return docs, late
+
+
+def read_fr(since: dt.date, today: dt.date, *, http: Any = None) -> list[Doc]:
+    if http is None:
+        import requests as http  # type: ignore[no-redef]
+    out, page = [], 1
+    while True:
+        r = http.get(FR_API, timeout=60, params={
+            "conditions[agencies][]": "food-and-drug-administration", "conditions[publication_date][gte]": since.isoformat(),
+            "conditions[publication_date][lte]": today.isoformat(), "per_page": "100", "page": str(page),
+            "order": "oldest", "fields[]": list(FR_FIELDS)})
+        r.raise_for_status()
+        body = r.json()
+        if "count" not in body:
+            raise ReadFail("연방관보 답의 모양이 다르다")
+        rows = body.get("results") or []
+        out += [fr_doc(x) for x in rows]
+        if page >= int(body.get("total_pages") or 1):
+            break
+        page += 1
+    if len(out) < int(body["count"]):
+        raise ReadFail(f"연방관보 {body['count']}건 가운데 {len(out)}건만 받았다")
+    return out
+
+
+def fr_doc(x: dict[str, Any]) -> Doc:
+    cfr = tuple((int(c["title"]), int(c["part"])) for c in x.get("cfr_references") or []
+                if str(c.get("title")).isdigit() and str(c.get("part")).isdigit())
+    return Doc(x["document_number"], "Federal Register", x["type"], x["publication_date"], x["title"], x["html_url"],
+               abstract=x.get("abstract") or "", cfr=cfr, effective=x.get("effective_on") or "", dates=x.get("dates") or "")
+
+
+def stored_docs(rows: Iterable[dict[str, Any]]) -> list[Doc]:
+    """raw_signals 줄. 게시판 셋과 연방관보는 원천에서 바로 읽으므로 뺀다."""
+    out = {}
+    for r in rows:
+        if r["source"] == "Federal Register" or str(r.get("document_id") or "").startswith(tuple(b[0] + "-" for b in BOARDS)):
+            continue
+        if r.get("document_id"):
+            out[r["document_id"]] = Doc(r["document_id"], r["source"], r.get("source_kind") or "", r.get("published_date") or "",
+                                        r.get("title") or "", r.get("official_url") or r.get("source_url") or "")
+    return list(out.values())
+
+
+def intake_read(rec: Any, today: dt.date) -> str:
+    """오늘 수집이 stored 의 원천들을 오류 없이 읽었으면 '', 아니면 까닭."""
+    from link_mfds_signal_products import intake_ok
+    ok, reason = intake_ok(rec, INTAKE_KEYS)
+    if not ok:
+        return reason
+    return "" if rec.get("run_date_kst") == today.isoformat() else f"오늘 수집이 아직 없다(마지막 {rec.get('run_date_kst')})"
+
+
+# ── 갱신 기한 ───────────────────────────────────────────────────────────────────────────────────────────
+class NotApplied(Exception):
+    """활용신청이 안 된 인증키."""
+
+
+def _ymd(v: Any) -> str:
+    m = re.fullmatch(r"(\d{4})[-./]?(\d{2})[-./]?(\d{2})(?:[ T].*)?", str(v or "").strip())
+    try:
+        return dt.date(*map(int, m.groups())).isoformat() if m else ""
+    except ValueError:
+        return ""
+
+
+def read_renewals(key: str, *, http: Any = None, sleep: Callable[[float], None] = time.sleep) -> dict[str, str]:
+    """{품목기준코드: 갱신신청기한}. 업체 사업자등록번호 칸은 읽지 않는다. 덜 받으면 ReadFail."""
+    if not key:
+        raise NotApplied
+    if http is None:
+        import requests as http  # type: ignore[no-redef]
+    out: dict[str, str] = {}
+    got = total = 0
+    page = 1
+    while True:
+        r = http.get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60)
+        if r.status_code in (401, 403) or "SERVICE_KEY_IS_NOT_REGISTERED" in r.text[:600] or "SERVICE ACCESS DENIED" in r.text[:600].upper():
+            raise NotApplied
+        if r.status_code != 200:
+            raise ReadFail(f"HTTP {r.status_code}")
+        try:
+            data = r.json()
+        except ValueError:
+            raise ReadFail("JSON 이 아니다") from None
+        body = data.get("body") or (data.get("response") or {}).get("body") or {}
+        items = body.get("items") or []
+        items = items.get("item") if isinstance(items, dict) and "item" in items else items
+        rows = [x.get("item", x) for x in (items if isinstance(items, list) else [items] if items else [])]
+        total = int(body.get("totalCount") or 0)
+        for x in rows:
+            if "ITEM_SEQ" not in x or "VALID_TERM_DATE_CUTLINE" not in x:
+                raise ReadFail("칸 이름이 명세와 다르다")
+            day = _ymd(x["VALID_TERM_DATE_CUTLINE"])
+            if day:
+                out[str(x["ITEM_SEQ"]).strip()] = day
+        got += len(rows)
+        if not rows or got >= total:
+            break
+        page += 1
+        sleep(0.3)
+    if not total or got < total or not out:
+        raise ReadFail(f"{total}건 가운데 {got}건만 받았다")
+    return out
+
+
+def renewal_signals(due: dict[str, str], permits: rules.Permits, today: dt.date) -> list[dict[str, Any]]:
+    """기한 날짜마다 시그널 하나. 오늘부터 RENEWAL_AHEAD 일 안, 허가 자료에 정상으로 있는 품목만."""
+    by: dict[str, list[str]] = defaultdict(list)
+    last = (today + dt.timedelta(days=RENEWAL_AHEAD)).isoformat()
+    for seq, day in due.items():
+        if today.isoformat() <= day <= last and seq in permits.items and permits.items[seq].active:
+            by[day].append(seq)
+    return [envelope({"id": f"auto:renewal:{day}", "kind_code": "renewal", "kind": "품목허가 갱신", "kind_en": "Licence renewal",
+                      "src": "식약처", "src_en": "MFDS", "title": f"의약품 품목 유효기간 정보, 갱신신청기한 {day}",
+                      "title_en": f"Licence renewal application due {day}", "published": today.isoformat(), "url": RENEWAL_PAGE,
+                      "stages": [{"key": "renewal", "due": day, "label": "갱신신청기한", "label_en": "Renewal application due"}],
+                      "match_rule": {"rule": "renewal", "version": RULE_VERSION}, "source_name": "의약품 품목 유효기간 정보"},
+                     [(s, ()) for s in sorted(seqs)]) for day, seqs in sorted(by.items())]
+
+
+# ── 시그널 모양 ─────────────────────────────────────────────────────────────────────────────────────────
+def fingerprint(seqs: Iterable[str]) -> str:
+    """mfds_member_signal_fingerprint(SQL)·mfds_reeval.item_fingerprint 와 같은 규칙."""
+    return hashlib.sha256("\n".join(sorted(seqs)).encode("utf-8")).hexdigest()[:16]
+
+
+def envelope(signal: dict[str, Any], targets: list[tuple[str, Iterable[str]]]) -> dict[str, Any]:
+    return {"signal": {**signal, "fingerprint": fingerprint(s for s, _v in targets)},
+            "targets": [{"s": s, **({"v": list(v)} if v else {})} for s, v in targets]}
+
+
+_ORG = {"MFDS": ("식약처", "MFDS"), "EMA": ("EMA", "EMA"), "Federal Register": ("FDA", "FDA")}
+
+
+def to_signal(doc: Doc, res: Result) -> dict[str, Any]:
+    """제목·날짜·주소·요약은 원문 그대로. 새 문장을 만들지 않는다."""
+    english = doc.source != "MFDS"
+    title = re.sub(r"\s+", " ", doc.title).strip()
+    sig: dict[str, Any] = {
+        "id": f"auto:{doc.id}", "kind_code": res.kind_code, "kind": res.label[0], "kind_en": res.label[1],
+        "src": _ORG[doc.source][0], "src_en": _ORG[doc.source][1], "title": title, "title_en": title if english else None,
+        "summary": res.summary, "summary_en": res.summary if english and res.summary else None,
+        "published": doc.date, "url": doc.url, "source_name": "규제 공고 자동 연결",
+        "match_rule": {"rule": res.rule, "version": RULE_VERSION, **({"role": role(res)} if role(res) else {})}}
+    if res.kind_code == "reevaluation":
+        sig["stages"] = res.stages                      # 제출 기한만 stages 로(화면의 '제출 기한' 묶음·기한 알림)
+    elif res.stages and res.stages[0].get("due"):
+        st = res.stages[0]
+        sig.update(due=st["due"], due_label=st["label"], due_label_en=st.get("label_en"))
+    return envelope(sig, [(t.seq, t.via) for t in res.targets])
+
+
+def role(res: Result) -> str:
+    return {"main": "active", "excipient": "excipient"}.get(res.targets[0].role, "") if res.targets else ""
+
+
+def screen_ready(path: Path = SCREEN) -> bool:
+    """화면이 저절로 이은 시그널을 회수·처분과 가르는가(judge 의 own 조건에 sig.auto)."""
+    return "!sig.auto" in path.read_text(encoding="utf-8")
+
+
+# ── 저장소 ──────────────────────────────────────────────────────────────────────────────────────────────
+class Db:
+    def __init__(self, url: str, key: str, http: Any = None) -> None:
+        if http is None:
+            import requests
+            http = requests.Session()
+        self.http, self.base = http, url.rstrip("/") + "/rest/v1/"
+        self.h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+
+    def get(self, table: str, **params: str) -> list[dict[str, Any]]:
+        r = self.http.get(self.base + table, headers=self.h, params=params, timeout=60)
+        if r.status_code >= 300:
+            raise ReadFail(f"{table} HTTP {r.status_code}")
+        return r.json()
+
+    def all(self, table: str, key: str, select: str, **params: str) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        last = ""
+        while True:
+            page = self.get(table, select=select, order=f"{key}.asc", limit="1000", **params, **({key: f"gt.{last}"} if last else {}))
+            out += page
+            if len(page) < 1000:
+                return out
+            last = page[-1][key]
+
+    def rpc(self, fn: str, body: dict[str, Any]) -> Any:
+        r = self.http.post(self.base + "rpc/" + fn, headers=self.h, json=body, timeout=120)
+        if r.status_code >= 300:
+            msg = re.sub(r"\s+", " ", str((r.json() or {}).get("message") or "")) if "json" in r.headers.get("content-type", "") else ""
+            raise ReadFail(f"{fn} HTTP {r.status_code} {msg[:160]}")
+        return r.json() if r.text else None
+
+    def state(self) -> dict[str, Any]:
+        rows = self.get("mfds_permit_sync_state", job=f"eq.{JOB}", select="state")
+        return (rows[0].get("state") or {}) if rows else {}
+
+    def set_state(self, state: dict[str, Any]) -> None:
+        r = self.http.post(self.base + "mfds_permit_sync_state", headers=dict(self.h, Prefer="resolution=merge-duplicates"), timeout=30,
+                           json=[{"job": JOB, "state": state, "updated_at": dt.datetime.now(dt.timezone.utc).isoformat()}])
+        if r.status_code >= 300:
+            raise ReadFail(f"상태 쓰기 HTTP {r.status_code}")
+
+    def permits(self) -> rules.Permits:
+        rows = self.all("mfds_permit_item", "item_seq", "item_seq,item_name,entp_key,cancel_name,main_codes,ingr_codes,main_ingr_eng")
+        codes = {r["m_code"]: r["name_raw"] for r in self.all("mfds_ingredient_code", "m_code", "m_code,name_raw")}
+        return build_permits(rows, codes)
+
+    def loaded(self) -> set[str]:
+        """지금 규칙으로 이미 넣은 글(끈 것 포함). 다시 받지 않는다."""
+        rows = self.all("mfds_member_signal", "id", "id,match_rule", origin="eq.auto")
+        return {r["id"][5:] for r in rows if (r.get("match_rule") or {}).get("version") == RULE_VERSION}
+
+    def load(self, signals: list[dict[str, Any]], backfill: bool) -> dict[str, int]:
+        tot = {"new": 0, "changed": 0, "same": 0}
+        batch: list[dict[str, Any]] = []
+        n = 0
+        for i, s in enumerate(signals):
+            batch.append(s)
+            n += len(s["targets"])
+            if n >= CHUNK_TARGETS or i == len(signals) - 1:
+                got = self.rpc("mfds_member_signal_auto_load", {"p_signals": batch, "p_backfill": backfill}) or {}
+                tot = {k: v + int(got.get(k) or 0) for k, v in tot.items()}
+                batch, n = [], 0
+        return tot
+
+
+def build_permits(rows: Iterable[dict[str, Any]], codes: dict[str, str]) -> rules.Permits:
+    """영문 이름은 주성분이 하나인 품목에서만 얻는다(여럿이면 어느 이름이 어느 코드인지 모른다)."""
+    items, english = [], defaultdict(int)
+    for r in rows:
+        main = tuple(r.get("main_codes") or ())
+        items.append(rules.Item(r["item_seq"], r["item_name"], r.get("entp_key") or "", (r.get("cancel_name") or "").strip() == "정상",
+                                main, tuple(c for c in r.get("ingr_codes") or () if c not in main)))
+        name = rules.en_key(r.get("main_ingr_eng") or "")
+        if len(main) == 1 and name and "/" not in name:
+            english[(main[0], name)] += 1
+    if not items or not codes:
+        raise ReadFail("허가 자료가 비었다")
+    return rules.Permits(items, codes, [(c, n, name) for (c, name), n in english.items()])
+
+
+# ── 이슈 ────────────────────────────────────────────────────────────────────────────────────────────────
+def _cell(text: str) -> str:
+    return re.sub(r"\s+", " ", text).replace("|", "/").replace("@", "@\u200b").strip()
+
+
+def markdown(held: list[tuple[Doc, Result]], late: dict[str, str]) -> str:
+    """문서 번호를 백틱으로 적는다. 다음 실행이 이미 알린 글을 알아보는 열쇠다."""
+    lines = []
+    if held:
+        lines += [f"회원에게 내보내지 않은 글 {len(held)}건입니다. 원문과 까닭을 확인해 주세요.", "", "| 문서 | 날짜 | 제목 | 까닭 |", "|---|---|---|---|"]
+        for d, r in held:
+            t = _cell(d.title)
+            t = f"[{t}]({d.url})" if d.url.startswith("https://") else t
+            lines.append(f"| `{d.id}` | {d.date} | {t} | {_cell(r.why)} |")
+        lines += ["", "규칙을 고치거나, 볼 필요가 없으면 `product_change_reviews.json` 에 적습니다."]
+    if late:
+        lines += ([""] if lines else []) + ["확인이 밀린 원천: " + ", ".join(f"{k}({_cell(v)})" for k, v in sorted(late.items()))]
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
+# ── 실행 ────────────────────────────────────────────────────────────────────────────────────────────────
+def since_for(state: dict[str, Any], source: str, today: dt.date, days: int) -> dt.date:
+    """마지막으로 성공한 날의 OVERLAP 일 전부터. 밀린 날이 길어도 MAX_BACK 까지는 거슬러 읽는다."""
+    base = today - dt.timedelta(days=days)
+    until = ((state.get("sources") or {}).get(source) or {}).get("until")
+    if until:
+        base = min(base, dt.date.fromisoformat(until) - dt.timedelta(days=OVERLAP))
+    return max(base, today - dt.timedelta(days=max(MAX_BACK, days)))
+
+
+def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, told: str = "", intake: Any = None,
+        service_key: str = "", today: dt.date | None = None, readers: dict[str, Callable] | None = None) -> dict[str, Any]:
+    today = today or today_kst()
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    rd = {"board": read_boards, "fr": read_fr, "stored": lambda since: db_stored(db, since), "renewal": read_renewals, **(readers or {})}
+    state = db.state()
+    src: dict[str, dict[str, Any]] = {k: dict(v) for k, v in (state.get("sources") or {}).items()}
+    late: dict[str, str] = {}
+    out: dict[str, Any] = {"apply": apply, "rule_version": RULE_VERSION, "late": late, "error": ""}
+
+    reviewed = pcc.reviewed_docs(pcc.load_reviews())
+    known = pcc.known_notices()
+    loaded = db.loaded()
+    done = lambda d: d.id in known or not backfill and d.id in loaded     # noqa: E731
+    docs: list[Doc] = []
+
+    def attempt(name: str, read: Callable[[dt.date], tuple[list[Doc], str]]) -> None:
+        try:
+            got, reason = read(since_for(state, name, today, days))
+        except Exception as e:  # noqa: BLE001 — 한 원천의 실패가 다른 원천을 막지 않는다. 까닭은 종류만.
+            got, reason = [], why(e)
+        docs.extend(d for d in got if not done(d))
+        if reason:
+            late[name] = reason
+            src[name] = {**src.get(name, {}), "late": reason}
+        else:
+            src[name] = {"ok_at": now, "until": today.isoformat()}
+
+    def board(since: dt.date) -> tuple[list[Doc], str]:
+        got, missing = rd["board"](since, today, lambda d: done(d) or f"`{d.id}`" in told)
+        return got, "; ".join(missing)
+
+    attempt("board", board)
+    attempt("fr", lambda since: (rd["fr"](since, today), ""))
+    attempt("stored", lambda since: (rd["stored"](since), intake_read(intake, today)))
+
+    permits = db.permits()
+    auto, held = [], []
+    for d in {d.id: d for d in docs}.values():
+        r = rules.judge(d, permits)
+        if r.verdict == "auto":
+            auto.append((d, r))
+        elif r.verdict == "hold" and d.id not in reviewed:
+            held.append((d, r))
+    if len(auto) > MAX_AUTO and not backfill:
+        for d, r in auto:
+            r.why = f"하루에 {len(auto)}건이 걸렸다. 원천이나 규칙을 먼저 본다"
+        held, auto = held + auto, []
+    if auto and not screen_ready():
+        out["error"] = "회원 화면이 auto 표시를 아직 읽지 않는다"
+    signals = [to_signal(d, r) for d, r in auto]
+
+    due: list[dict[str, Any]] = []
+    try:
+        due = renewal_signals(rd["renewal"](service_key), permits, today)
+        src["renewal"] = {"ok_at": now, "until": today.isoformat(), "days": len(due)}
+    except NotApplied:
+        src["renewal"] = {"late": "활용신청 전"}
+    except Exception as e:  # noqa: BLE001
+        src["renewal"] = {**src.get("renewal", {}), "late": why(e)}
+
+    out.update(read=len(docs), auto=[{"id": d.id, "rule": r.rule, "items": len(r.targets), "unlinked": len(r.unlinked)} for d, r in auto],
+               held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
+                                                        "late": src["renewal"].get("late", "")})
+    if apply and not out["error"]:
+        out["loaded"] = db.load(signals, backfill)
+        if due:
+            out["renewal"]["loaded"] = db.load(due, False)
+            out["renewal"]["off"] = db.rpc("mfds_member_signal_auto_off", {"p_prefix": "auto:renewal:", "p_keep": [s["signal"]["id"] for s in due]})
+        # 확인 시각: 못 읽은 원천이 있으면 앞 시각 그대로 둔다. 화면은 오래된 시각을 '확인하지 못함'으로 적는다.
+        last = dict(state.get("last_ok") or {})
+        if "board" not in late:
+            last["board"] = now
+        if not any(k in late for k in NEEDED):
+            last["at"] = now
+        db.set_state({"sources": src, "last_ok": last})
+    new = [(d, r) for d, r in held if f"`{d.id}`" not in told]
+    out["new_held"] = [d.id for d, _r in new]
+    out["markdown"] = markdown(new, late) if new else ""
+    out["summary"] = markdown(held, late)
+    return out
+
+
+def db_stored(db: Db, since: dt.date) -> list[Doc]:
+    return stored_docs(pcc.fetch_signals(db.base.split("/rest/v1/")[0], db.h["apikey"], since.isoformat(), http=db.http))
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--apply", action="store_true", help="표에 넣고 확인 시각을 적는다(기본은 읽기만)")
+    ap.add_argument("--backfill", action="store_true", help="옛 글을 채운다: 메일로 '새 시그널'이 나가지 않는다")
+    ap.add_argument("--days", type=int, default=LOOKBACK)
+    ap.add_argument("--told", help="이미 알린 글이 담긴 파일(이슈 본문·댓글)")
+    ap.add_argument("--intake-counts", help="오늘 수집의 grm-intake-counts 파일")
+    ap.add_argument("--report", default="product_change_report.json")
+    ap.add_argument("--markdown", default="")
+    ap.add_argument("--summary", default="")
+    a = ap.parse_args(argv)
+    if not 1 <= a.days <= 400:
+        ap.error("--days 는 1~400")
+    url, key = os.environ.get("SUPABASE_URL", "").strip(), os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not url or not key:
+        print("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 가 없다", file=sys.stderr)
+        return 2
+    intake = None
+    if a.intake_counts and Path(a.intake_counts).is_file():
+        intake = json.loads(Path(a.intake_counts).read_text(encoding="utf-8"))
+    try:
+        out = run(Db(url, key), apply=a.apply, backfill=a.backfill, days=a.days, intake=intake,
+                  told=Path(a.told).read_text(encoding="utf-8") if a.told else "",
+                  service_key=os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip())
+    except Exception as e:  # noqa: BLE001 — 주소·키가 든 글을 찍지 않는다
+        print(f"멈춤: {why(e)}", file=sys.stderr)
+        return 2
+    for name, path in (("markdown", a.markdown), ("summary", a.summary)):
+        text = out.pop(name)
+        if path:
+            Path(path).write_text(text, encoding="utf-8")
+    text = json.dumps(out, ensure_ascii=False, indent=1)
+    Path(a.report).write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 2 if out["error"] else 1 if out["late"] else 0
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    raise SystemExit(main())

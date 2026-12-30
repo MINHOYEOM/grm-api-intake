@@ -1,12 +1,8 @@
-"""품목 변경 규제 후보 — 제목은 2026년에 실제로 올라온 글이다."""
-import io
+"""원료·첨가제 이야기가 있는 글 가르기와 확인 기록 — 제목은 2026년에 실제로 올라온 글이다."""
 import json
-import os
-import re
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -15,16 +11,10 @@ import mfds_reeval  # noqa: E402
 import product_change_candidates as pc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-WF = (ROOT / ".github/workflows/grm-product-change-candidates.yml").read_text(encoding="utf-8")
 FR = "Federal Register"
 RED3 = ("The Food and Drug Administration received objections on the order granting a color additive petition requesting "
         "that we repeal specified regulations to no longer provide for the safe use of FD&C Red No. 3 in food "
         "(including dietary supplements) and ingested drugs.")
-
-
-def row(doc, source, kind, title, **raw):
-    return {"document_id": doc, "source": source, "source_kind": kind, "title": title, "published_date": "2026-12-01",
-            "official_url": "https://example.org/" + doc, "raw_json": json.dumps(raw)}
 
 
 class Judge(unittest.TestCase):
@@ -86,7 +76,7 @@ class Reviews(unittest.TestCase):
         self.assertGreaterEqual(n, 1)
 
     def test_nothing_unreviewed_reaches_members(self):
-        """회원 쪽 자료에는 live 만 있다."""
+        """사람이 적는 회원 자료(정본)에는 live 만 있다. 저절로 이은 것은 product_change_auto 가 따로 넣는다."""
         live = {i["id"] for i in self.doc["items"] if i["status"] == "live"}
         self.assertEqual({s["id"] for s in mfds_reeval.load_ingredients()["signals"]}, live)
         source = (ROOT / "mfds_reeval.py").read_text(encoding="utf-8")
@@ -102,66 +92,13 @@ class Reviews(unittest.TestCase):
                     pc.load_reviews(p)
 
 
-class Run(unittest.TestCase):
-    ROWS = [row("n1", "MFDS", "public-notice", "의약품 재평가 실시 공고"),
-            row("n2", FR, "Rule", "Micro-Tracers, Inc.; Response", abstract=RED3),
-            row("n3", "MFDS", "public-notice", "임시마약류 지정 공고")]
-
-    def go(self, told="", rows=None, **patch):
-        with tempfile.TemporaryDirectory() as d:
-            t = Path(d)
-            (t / "told").write_text(told, encoding="utf-8")
-            fetch = patch.get("fetch") or mock.Mock(return_value=rows or self.ROWS)
-            err = io.StringIO()
-            with mock.patch.dict(os.environ, {"SUPABASE_URL": "https://db.example", "SUPABASE_SERVICE_ROLE_KEY": "k-secret"}), \
-                    mock.patch.object(pc, "fetch_signals", fetch), redirect_stdout(io.StringIO()), redirect_stderr(err):
-                rc = pc.main(["--told", str(t / "told"), "--out", str(t / "o.json"), "--markdown", str(t / "m.md")])
-            return (rc, json.loads((t / "o.json").read_text(encoding="utf-8")) if rc == 0 else None,
-                    (t / "m.md").read_text(encoding="utf-8") if rc == 0 else err.getvalue())
-
-    def test_reports_only_new(self):
-        rc, out, md = self.go()
-        self.assertEqual((rc, out["n_read"], [i["document_id"] for i in out["items"]]), (0, 3, ["n1", "n2"]))
-        _rc, again, _md = self.go(told=md)
-        self.assertEqual((again["n_found"], again["n_new"]), (2, 0))
-
-    def test_reviewed_and_known_notices_are_skipped(self):
-        known = sorted(pc.known_notices())[0]
-        _rc, out, _md = self.go(rows=[row(known, "MFDS", "public-notice", "의약품 재평가 실시 공고"),
-                                      row("2026-15920", FR, "Rule", "x", abstract=RED3)])
-        self.assertEqual(out["n_found"], 0)
-
-    def test_read_failure_is_not_an_empty_list(self):
-        rc, _out, err = self.go(fetch=mock.Mock(side_effect=RuntimeError("https://db.example k-secret")))
-        self.assertEqual(rc, 2)
-        self.assertNotIn("k-secret", err)
-
+class Fetch(unittest.TestCase):
     def test_fetch_reads_every_page_and_never_writes(self):
         http = mock.Mock(spec=["get"])
         pages = [[{"document_id": str(i)} for i in range(pc.PAGE)], [{"document_id": "last"}]]
         http.get.side_effect = [mock.Mock(json=mock.Mock(return_value=p)) for p in pages + [[]] * len(pc.KINDS)]
         rows = pc.fetch_signals("https://db.example/", "k", "2026-12-01", http=http)
         self.assertEqual((len(rows), http.get.call_count), (pc.PAGE + 1, len(pc.KINDS) + 1))
-
-    def test_title_cannot_break_the_table_or_call_people(self):
-        md = pc.markdown([{"document_id": "a", "published": "", "topics": ["색소"], "title": "a | b\n@someone",
-                           "url": "javascript:x"}], "2026-12-01")
-        self.assertIn("a / b @\u200bsomeone", md)
-        self.assertNotIn("javascript", md)
-
-
-class Workflow(unittest.TestCase):
-    def test_off_by_default_and_read_only(self):
-        self.assertIn("vars.ENABLE_PRODUCT_CHANGE_CANDIDATES == 'true'", WF)
-        self.assertNotRegex(WF, r"git (?:push|commit)|--apply|mfds_permit_sync")
-        self.assertIn("contents: read", WF)
-
-    def test_only_its_own_comments_count_as_told(self):
-        self.assertIn('select(.author.login == "github-actions")', WF)
-        self.assertIn('select(.author.login == "app/github-actions")', WF)
-
-    def test_inputs_do_not_enter_the_script_directly(self):
-        self.assertFalse(re.search(r"\$\{\{ *inputs", WF.split("run: |", 1)[1].split("failure-issue:")[0]))
 
 
 if __name__ == "__main__":

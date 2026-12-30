@@ -413,7 +413,7 @@
      "finding_id": "finding-2c763eec66ef16af44428370",
      "quote": "Material and component transfer into Grade A/B areas was not demonstrated to follow a unidirectional and continuous process",
      "why": "조항은 A/B 구역 반입을 일방향 공정으로 하라고 하는데, 지적은 자재·구성품 반입이 일방향·연속 공정임을 입증하지 못했다고 말한다.",
-     "quote_ko": "Grade A/B 구역으로의 물질 및 부품 반입이 일방향이고 연속적인 공정을 따른다는 것이 입증되지 않았는데",
+     "quote_ko": "반입이 일방향이고 연속적인 공정을 따른다는 것이 입증되지 않았는데",
      "fp": "5b3f6bbb7734",
      "fp_ko": "ec549de83270"
     },
@@ -1361,7 +1361,7 @@
      "finding_id": "finding-3b5b0e45e52b8f6dcb10e489",
      "quote": "sanitization made every week without requirements in case of major incident",
      "why": "조항은 일정에 따른 살균과 기준 이탈 시의 시정 살균을 요구함 ↔ 매주 살균만 하고 중대 사고 때의 요건이 없었음.",
-     "quote_ko": "중대 사고 시 요건 없이 매주 실시되는 살균(sanitization)",
+     "quote_ko": "요건 없이 매주 실시되는 살균",
      "fp": "399f508b7b39",
      "fp_ko": "7af043a3a588"
     },
@@ -1560,6 +1560,7 @@
      "quote": "According to the design drawing shown, a 3rd filter should be installed in the AHUs. This was not the case for the AHU that was opened.",
      "why": "조항은 유틸리티 설치 기록과 현행 도면 유지를 요구함 ↔ 공조기의 실제 필터 구성이 설계 도면과 달랐음.",
      "quote_ko": "제시된 설계 도면에 따르면 AHU에 3번째 필터가 설치되어야 한다. 열어본 AHU에는 그렇지 않았다.",
+     "quote_ko_next": "제시된 설계 도면에 따르면 AHU에 3번째 필터가 설치되어야 한다. 열어 본 AHU에는 설치되어 있지 않았다.",
      "fp": "9227e892fea1",
      "fp_ko": "bfae3ed34cc2"
     }
@@ -1649,7 +1650,7 @@
      "finding_id": "finding-2d0d8d12f06471274bc5cae3",
      "quote": "The Company has not enough qualified personnel to be able to manage the Pharmaceutical Quality System",
      "why": "조항은 무균제품 제조에 적격 인력을 충분히 두라고 함 ↔ 무균보증 결함이 있는 업체에 품질시스템을 관리할 적격 인력이 충분하지 않았음.",
-     "quote_ko": "회사는 동물용 의약품의 적절한 수준의 품질과 안전을 보증하기 위해 의약품 품질시스템을 관리할 수 있는 충분한 적격 인력을 보유하고 있지 않다.",
+     "quote_ko": "의약품 품질시스템을 관리할 수 있는 충분한 적격 인력을 보유하고 있지 않다.",
      "fp": "37afceb54d4d",
      "fp_ko": "a736e84c09d3"
     }
@@ -2921,7 +2922,7 @@
      "finding_id": "finding-6ac2a15d11f910c0c611fac4",
      "quote": "Failure for the temperature monitoring process during sterilization run for several equipment",
      "why": "조항은 열멸균 회차마다 정확한 장비로 기록하고 이탈을 감지하라고 하는데, 여러 설비에서 멸균 중 온도 모니터링이 실패했다.",
-     "quote_ko": "[Major 4] 여러 설비의 멸균 가동 중 온도 모니터링 공정의 미비",
+     "quote_ko": "여러 설비의 멸균 가동 중 온도 모니터링 공정의 미비",
      "fp": "59b4a95f4ee4",
      "fp_ko": "205020b91063"
     },
@@ -3676,6 +3677,7 @@
      "quote": "The exceedances were not demonstrably taken into account during release",
      "why": "모니터링 정보를 배치 인증에 쓰라는 요구 ↔ 충전 지점 가까이의 오염 검출을 출하 때 반영하지 않았다는 지적",
      "quote_ko": "기준 초과는 출하승인 시 고려되었음이 입증되지 않았고",
+     "quote_ko_next": "기준 초과는 출하 시 고려되었음이 입증되지 않았고",
      "fp": "bf7e510d0cb0",
      "fp_ko": "cfba13dcdbbd"
     }
@@ -3860,6 +3862,7 @@
      "quote": "inadequate frequency of media fill (less than 2x/year) on some of the production lines",
      "why": "조항은 APS를 보통 연 2회 반복하라고 하는데, 일부 생산 라인의 배지충전 빈도가 연 2회에 못 미쳤다.",
      "quote_ko": "일부 생산 라인에서의 부적절한 배지충전(media fill) 빈도(연 2회 미만)",
+     "quote_ko_next": "일부 생산 라인에서의 부적절한 배지충전 빈도(연 2회 미만)",
      "fp": "4cc761941006",
      "fp_ko": "16d0e5625845"
     },
@@ -4924,6 +4927,7 @@
      "quote": "the three validation batches were released on 01/03/2026 destined for Bangladesh, too. Veterinary medicinal products manufactured in the unauthorised facility",
      "why": "출하하는 밸리데이션 배치는 GMP와 허가 조건을 준수 ↔ 허가받지 않은 시설에서 만든 밸리데이션 3개 배치를 출하함.",
      "quote_ko": "파일럿 배치는 03/11/2025에 방글라데시행으로 출고 승인되었고, 밸리데이션 배치 3개도 01/03/2026에 방글라데시행으로 출고 승인되었다.",
+     "quote_ko_next": "파일럿 배치는 03/11/2025에 방글라데시행으로 출하되었고, 밸리데이션 배치 3개도 01/03/2026에 방글라데시행으로 출하되었다.",
      "fp": "c584d8009790",
      "fp_ko": "ccf95e681225"
     }
@@ -5637,6 +5641,7 @@
      "quote": "Lack of consistency and reliability of the entry in the “Batch Processing Records” for the calculation of the quantities of starting materials",
      "why": "조항 d)는 실제 칭량한 원료의 양을 기록하라고 하는데, 배치 제조기록의 원료 사용량 계산 기재가 일관되지 않고 신뢰할 수 없었다.",
      "quote_ko": "동물용 의약품 Strepto 37.5(돼지용 용액제용 분말)의 한 배치 제조에 사용된 출발물질(활성물질 포함)의 수량 산출에 관한 \"제조기록(Batch Processing Records)\" 기재의 일관성과 신뢰성이 결여되어 있다.",
+     "quote_ko_next": "동물용 의약품 Strepto 37.5(돼지용 용액제용 분말)의 한 배치 제조에 사용된 출발물질(활성물질 포함)의 수량 산출에 관한 \"제조기록\" 기재의 일관성과 신뢰성이 결여되어 있다.",
      "fp": "3cc91d335cbe",
      "fp_ko": "eaf15da836b3"
     }
@@ -5667,6 +5672,7 @@
      "quote": "Cleaning activities and material traceability were inadequately documented. Logbooks were incomplete or inconsistent.",
      "why": "조항은 설비·구역의 사용과 세척을 순서대로 일지에 남기라고 하는데, 로그북이 불완전하거나 일관성이 없었다.",
      "quote_ko": "세척 활동과 물질 추적성이 부적절하게 문서화되었다. 로그북이 불완전하거나 일관성이 없었다.",
+     "quote_ko_next": "세척 활동과 자재 추적성이 부적절하게 문서화되었다. 로그북이 불완전하거나 일관성이 없었다.",
      "fp": "1745749e000c",
      "fp_ko": "5f5946beea31"
     },
@@ -5837,6 +5843,7 @@
      "quote": "The risk assessments and contamination control strategy for Workshop 2 and the dispensing area were insufficiently robust",
      "why": "조항은 시설·설비 사용 등을 고려해 교차오염 위험을 평가하라고 하는데, 공용 시설의 위험평가와 오염관리전략이 충분히 견고하지 않았다.",
      "quote_ko": "Workshop 2 및 칭량·분배구역(dispensing area)에 대한 위험평가와 오염관리전략(contamination control strategy)은 충분히 견고하지 않았고",
+     "quote_ko_next": "Workshop 2 및 칭량·분배구역에 대한 위험평가와 오염관리전략은 견고성, 구체성, 타당한 근거 및 실효적 이행이 충분하지 않았다.",
      "fp": "519711f50267",
      "fp_ko": "621f453d6009"
     }
@@ -5864,7 +5871,7 @@
      "finding_id": "finding-4337d1a4e27bbe47e4c7c850",
      "quote": "data integrity issues, failures in cross-contamination containment measures",
      "why": "조항은 교차오염 위험을 관리하는 기술적·조직적 조치를 요구하는데, 교차오염 차단(containment) 조치가 실패했다.",
-     "quote_ko": "데이터 완전성(data integrity) 문제, 교차오염 차단 조치의 미비",
+     "quote_ko": "교차오염 차단 조치의 미비",
      "fp": "fda4f129ee98",
      "fp_ko": "85b4eae5b1f3"
     }
@@ -5904,6 +5911,7 @@
      "quote": "last audit of Posaconazole API manufacturer performed in April 2020 was not against EU GMP and findings included 2 criticals and 7 majors.",
      "why": "조항은 GMP 준수를 분명히 평가하는 감사와 지적의 시정을 요구하는데, API 제조원 감사가 EU GMP 기준이 아니었고 중대 지적에 후속 조치가 없었다.",
      "quote_ko": "2020년 4월에 수행된 Posaconazole API 제조업체에 대한 마지막 감사는 EU GMP 기준으로 수행되지 않았고 지적사항에는 critical 2건과 major 7건이 포함되었다.",
+     "quote_ko_next": "2020년 4월에 수행된 Posaconazole API 제조업체에 대한 마지막 감사는 EU GMP 기준으로 수행되지 않았고 지적사항에는 중대 2건과 주요(major) 7건이 포함되었다.",
      "fp": "399f508b7b39",
      "fp_ko": "7af043a3a588"
     },
@@ -5923,6 +5931,7 @@
      "quote": "identification test performed only on composite sample for excipients",
      "why": "조항은 원료 배치마다 확인시험을 하라고 하는데, 첨가제 확인시험을 혼합 검체로만 했다.",
      "quote_ko": "부형제에 대해 복합 시료(composite sample)로만 확인시험이 수행됨",
+     "quote_ko_next": "부형제에 대해 복합 검체로만 확인시험이 수행됨",
      "fp": "399f508b7b39",
      "fp_ko": "7af043a3a588"
     },
@@ -6002,6 +6011,7 @@
      "quote": "batch documentation lacked evidence of required sampling and incomplete line clearance verification",
      "why": "조항은 작업 시작 전 확인 조치를 요구하는데, 배치 문서상 라인 클리어런스 확인이 불완전했다.",
      "quote_ko": "배치 문서에는 요구되는 검체채취에 대한 증빙이 없고 라인 클리어런스(line clearance) 검증이 불완전하여",
+     "quote_ko_next": "배치 문서에는 요구되는 검체 채취에 대한 증빙이 없고 라인 클리어런스 검증이 불완전하여",
      "fp": "25b81d862b8f",
      "fp_ko": "d029f313fbae"
     }

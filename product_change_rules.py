@@ -24,10 +24,12 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Iterable
+from urllib.parse import unquote
 
 import grm_ingredient_match as gim
 import mfds_reeval
 import product_change_candidates as pcc
+from law_links import public_law_links
 from product_change_candidates import _COSMETIC_ACT, DRUG, OTHER_FIELD
 
 OFFICIAL = re.compile(r"^https://(?:www\.)?(?:mfds\.go\.kr|nifds\.go\.kr|law\.go\.kr|federalregister\.gov|fda\.gov"
@@ -56,6 +58,12 @@ NAMED = re.compile(r"오[·ㆍ‧]?\s?남용\s?우려\s?의약품|오남용 방�
 FR_GENERAL = re.compile(r"guidance for industry|over-the-counter monograph|\bOTC monograph\b|compliance polic", re.I)
 
 
+def public_url(url: str) -> str:
+    """공개해도 되는 주소. 국가법령정보센터 API 주소에는 우리 이용자 값이 붙어 있어 공개 화면으로 바꾼다. 못 바꾸면 빈 값."""
+    url = public_law_links(url or "")
+    return "" if re.search(r"/DRF/|[?&;]OC=", unquote(url), re.I) else url
+
+
 @dataclass
 class Doc:
     id: str                     # ntc0004-16397 · data0008-15216 · 2026-15920
@@ -72,6 +80,9 @@ class Doc:
     complete: bool = True       # 붙임을 다 읽었나
     dates: str = ""             # 연방관보 DATES 칸
     basis: dict[str, str] = field(default_factory=dict)   # 예고가 고치는 현행 규정 {title, date, url}. 염 포함 문장을 원문에서 확인한 것만
+
+    def __post_init__(self) -> None:     # 이슈·회원 화면으로 나가는 주소는 모두 여기를 지난다
+        self.url = public_url(self.url)
 
 
 @dataclass

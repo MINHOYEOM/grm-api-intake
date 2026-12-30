@@ -475,7 +475,7 @@ class Db:
         """앞서 넣은 행정예고. 고시는 예고보다 몇 주 뒤에 나와 같은 날 읽히지 않는다."""
         rows = self.all("mfds_member_signal", "id", "id,src,src_en,title,published,url,match_rule", origin="eq.auto", **{"match_rule->draft": "not.is.null"})
         return [(r["match_rule"]["draft"], {"org": r["src"], "org_en": r["src_en"], "text": r["title"], "date": r["published"],
-                                            "url": r["url"], "id": r["id"], "draft": True}) for r in rows]
+                                            "url": rules.public_url(r["url"]), "id": r["id"], "draft": True}) for r in rows]
 
     def load(self, signals: list[dict[str, Any]], backfill: bool) -> dict[str, int]:
         tot = {"new": 0, "changed": 0, "same": 0}
@@ -511,20 +511,22 @@ def _cell(text: str) -> str:
     return re.sub(r"\s+", " ", text).replace("|", "/").replace("@", "@\u200b").strip()
 
 
+def _linked(d: Doc) -> str:
+    return f"[{_cell(d.title)}]({d.url})" if d.url.startswith("https://") else _cell(d.title)
+
+
 def markdown(held: list[tuple[Doc, Result]], late: dict[str, str], unmatched: list[tuple[Doc, Result]] = []) -> str:
     """문서 번호를 백틱으로 적는다. 다음 실행이 이미 알린 글을 알아보는 열쇠다."""
     lines = []
     if held:
         lines += [f"회원에게 내보내지 않은 글 {len(held)}건입니다. 원문과 까닭을 확인해 주세요.", "", "| 문서 | 날짜 | 제목 | 까닭 |", "|---|---|---|---|"]
         for d, r in held:
-            t = _cell(d.title)
-            t = f"[{t}]({d.url})" if d.url.startswith("https://") else t
-            lines.append(f"| `{d.id}` | {d.date} | {t} | {_cell(r.why)} |")
+            lines.append(f"| `{d.id}` | {d.date} | {_linked(d)} | {_cell(r.why)} |")
         lines += ["", "규칙을 고치거나, 볼 필요가 없으면 `product_change_reviews.json` 에 적습니다."]
     if unmatched:                    # 백틱을 쓰지 않는다: 이미 알린 글로 읽혀 다음 실행이 건너뛰면 안 된다
         lines += ([""] if lines else []) + ["회원 화면에 넣은 공고 가운데, 이름과 업체가 똑같은 허가 품목을 찾지 못해 뺀 줄입니다.", ""]
         for d, r in unmatched:
-            lines.append(f"- [{_cell(d.title)}]({d.url}) {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else ""))
+            lines.append(f"- {_linked(d)} {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else ""))
     if late:
         lines += ([""] if lines else []) + ["확인이 밀린 원천: " + ", ".join(f"{k}({_cell(v)})" for k, v in sorted(late.items()))]
     return "\n".join(lines) + ("\n" if lines else "")

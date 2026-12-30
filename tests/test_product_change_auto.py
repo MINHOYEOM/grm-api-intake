@@ -253,6 +253,41 @@ class Sources(unittest.TestCase):
         self.assertEqual(a.read_fr(TODAY, TODAY, http=http)[0].cfr, ((21, 74),))
 
 
+class PublicLinks(unittest.TestCase):
+    """국가법령정보센터 API 주소의 이용자 값(OC)이 이슈에도 시그널에도 나가지 않는다."""
+    API = "https://www.law.go.kr/DRF/lawService.do?OC=test-user&target="
+
+    def test_known_pages_open_and_the_rest_is_blank(self):
+        base = "https://www.law.go.kr/LSW/"
+        for url, want in ((self.API + "admrul&ID=2100000290170&type=HTML&mobileYn=", base + "admRulLsInfoP.do?admRulSeq=2100000290170"),
+                          (self.API + "law&MST=293005&type=HTML&mobileYn=&efYd=20261221", base + "lsInfoP.do?lsiSeq=293005&efYd=20261221"),
+                          (self.API + "prec&ID=7", ""), ("https://www.lawmaking.go.kr/rest/ogLmPp.xml?type=XML&OC=test-user", ""),
+                          ("https://x.kr/go?u=https%3A%2F%2Fwww.law.go.kr%2Fa%3FOC%3Dtest-user", ""),
+                          ("https://www.mfds.go.kr/brd/m_76/view.do?seq=1", "https://www.mfds.go.kr/brd/m_76/view.do?seq=1"), (None, "")):
+            with self.subTest(url):
+                self.assertEqual(r.public_url(url), want)
+
+    def test_nothing_that_leaves_carries_the_id(self):
+        law = {"source": "MFDS", "source_kind": "notice-final", "published_date": "2026-12-29", "source_url": ""}
+        rows = [{**law, "document_id": "admrul-1", "title": LAW, "official_url": self.API + "admrul&ID=2100000290170&type=HTML"},
+                {**law, "document_id": "admrul-2", "title": PHARM.title, "official_url": "", "source_url": self.API + "admrul&ID=2100000290171"},
+                {**law, "document_id": "prec-3", "title": PHARM.title, "official_url": self.API + "prec&ID=7"}]
+        docs = a.stored_docs(rows)
+        docs[0].text, docs[0].page = FINAL.text, FINAL.page
+        held = [(d, r.Result("hold", why="까닭")) for d in docs]
+        auto = r.judge(docs[0], PERMITS)
+        self.assertEqual(auto.verdict, "auto", auto.why)
+        docs[0].basis = {"title": "근거", "date": "2026-01-01", "url": docs[1].url}
+        db = a.Db("https://x", "k", http=mock.Mock())
+        old = {"id": "auto:1", "src": "식약처", "src_en": "MFDS", "title": "예고", "published": "2026-01-01", "url": rows[0]["official_url"], "match_rule": {"draft": {}}}
+        db.http.get.return_value = mock.Mock(status_code=200, json=mock.Mock(return_value=[old]))
+        sent = [a.markdown(held, {}, [(d, r.Result("auto", unlinked=["없는정"])) for d in docs]), a.to_signal(docs[0], auto), a.to_signal(docs[0], auto, a.draft_ref(docs[0])), db.drafts()]
+        text = json.dumps(sent, ensure_ascii=False)
+        self.assertNotRegex(text, r"(?i)OC=|/DRF/|test-user")
+        self.assertIn("admRulLsInfoP.do?admRulSeq=2100000290170", text)
+        self.assertNotIn("]()", text)
+
+
 class Again(unittest.TestCase):
     """읽기는 시간 초과·연결 끊김·5xx 만 두 번 더, 쓰기는 한 번만."""
 

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T23:55:53Z",
+ "generated_at": "2026-12-30T00:20:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52643418205,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T00:11:09Z",
+    "updatedAt": "2026-12-30T00:19:24Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2917)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52643418205"
+   },
+   {
     "databaseId": 52640511001,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-29T23:52:04Z",
-    "updatedAt": "2026-12-29T23:52:20Z",
+    "updatedAt": "2026-12-29T23:57:05Z",
     "headBranch": "automation/findings-facets-auto-52639440525",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52640511001"
@@ -271,27 +282,16 @@
     "headBranch": "fix/findings-search-words-1230",
     "displayTitle": "지적 문장 검색이 통합 검색과 같은 말 맞추기를 쓰게 하고, 옛 업체 주소 3개를 잇는다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52557731029"
-   },
-   {
-    "databaseId": 52553982006,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-29T15:35:43Z",
-    "updatedAt": "2026-12-29T15:44:46Z",
-    "headBranch": "automation/findings-refresh-bundle-52551230164",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52553982006"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 52641058459,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-29T23:55:42Z",
-    "updatedAt": "2026-12-29T23:55:51Z",
+    "updatedAt": "2026-12-29T23:56:00Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52641058459"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52644672810,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T00:19:25Z",
+    "updatedAt": "2026-12-30T00:19:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52644672810"
+   },
+   {
     "databaseId": 52554358781,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52457698490"
-   },
-   {
-    "databaseId": 52456542875,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T05:27:23Z",
-    "updatedAt": "2026-12-29T05:27:49Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52456542875"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1034,7 +1034,7 @@ grm-api-intake/
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST
-   ├─ grm-product-change-candidates.yml  # [새 규제 → 허가 제품] 매일 10:37 KST product_change_auto.py. ENABLE_PRODUCT_CHANGE_CANDIDATES=true 면 읽고 확인할 글만 이슈 하나에, ENABLE_PRODUCT_CHANGE_SIGNALS=true 면 회원 시그널 표에도 넣는다(둘 다 기본 꺼짐)
+   ├─ grm-product-change-candidates.yml  # [새 규제 → 허가 제품] 매일 10:37 KST product_change_auto.py. ENABLE_PRODUCT_CHANGE_CANDIDATES=true 면 읽고 확인할 글만 이슈 하나에, ENABLE_PRODUCT_CHANGE_SIGNALS=true 면 회원 시그널 표에도 넣는다(둘 다 기본 꺼짐). 모든 원천을 읽고 남은 글이 없으면 이슈를 닫는다
    ├─ grm-ema-nitrosamines.yml           # [회원 시그널] 매주 수 11:23 KST ema_nitrosamines.py --apply(ENABLE_EMA_NITROSAMINE=true 일 때만, 기본 꺼짐). 손으로 돌리면 기본 읽기만
    ├─ grm-ema-signals.yml                # [회원 시그널] 매주 수 11:53 KST ema_signals.py --apply(ENABLE_EMA_SIGNALS=true 일 때만, 기본 꺼짐). 확인할 권고와 재검토 새 결론은 이슈 하나에 적는다. 손으로 돌리면 기본 읽기만
    ├─ grm-mhra-signals.yml               # [회원 시그널] 매주 수 12:23 KST mhra_signals.py --apply(ENABLE_MHRA_SIGNALS=true 일 때만, 기본 꺼짐). 새 글과 고친 글은 이슈 하나에 적는다. 손으로 돌리면 기본 읽기만

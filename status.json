@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:08:07Z",
+ "generated_at": "2026-12-30T15:11:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52777025129,
+    "databaseId": 52777672703,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-30T15:10:45Z",
+    "updatedAt": "2026-12-30T15:11:09Z",
+    "headBranch": "main",
+    "displayTitle": "회원 시그널: EMA 동등성 지침 초안을 초안이라고 밝혀 잇고, 이슈 2962 해외 글 10건을 정리한다 (#2977)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777672703"
+   },
+   {
+    "databaseId": 52777025129,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-30T15:07:10Z",
-    "updatedAt": "2026-12-30T15:07:33Z",
+    "updatedAt": "2026-12-30T15:11:01Z",
     "headBranch": "main",
     "displayTitle": "마이페이지 첫 화면: 종류 거르기, 90일 안의 기한과 처분, 같은 고시 묶기 (#2974)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777025129"
@@ -271,17 +282,6 @@
     "headBranch": "claude/member-signal-mhra-1230",
     "displayTitle": "회원 시그널 참고 규제: 영국 MHRA 안전성 안내 (243)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52770011965"
-   },
-   {
-    "databaseId": 52769264805,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T14:23:34Z",
-    "updatedAt": "2026-12-30T14:29:03Z",
-    "headBranch": "claude/member-home-1230",
-    "displayTitle": "마이페이지 첫 화면: 종류 거르기, 90일 안의 기한과 처분, 같은 고시 묶기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52769264805"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52777731169,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T15:11:03Z",
+    "updatedAt": "2026-12-30T15:11:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777731169"
+   },
+   {
     "databaseId": 52777079304,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52757247138"
-   },
-   {
-    "databaseId": 52752977443,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T12:46:44Z",
-    "updatedAt": "2026-12-30T12:48:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52752977443"
    }
   ],
   "grm-findings-translate-apply.yml": [

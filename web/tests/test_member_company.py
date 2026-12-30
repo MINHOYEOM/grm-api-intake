@@ -478,7 +478,7 @@ process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), [["excipient", ["적색3호"], False, ""], ["product", [], False, "대조약 취소"], ["product", [], False, ""], ["product", [], True, ""]])
         self.assertEqual(UI.count("because(g)"), 3)                       # 정의, 목록의 제목 바로 아래, 상세
-        self.assertIn('"open|" + g.id)), because(g),', UI)
+        self.assertIn('"open|" + g.id)), koTitle(g), because(g),', UI)
         self.assertIn("body, drafts(g)", UI)                              # 고시 줄 아래에 접힌 행정예고
         self.assertEqual(UI.count('h.note ? ko("small", "mc-cut", h.note)'), 2)
 
@@ -655,6 +655,25 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         css = (M / "member-company.css").read_text(encoding="utf-8")
         self.assertRegex(css, r"\.mc \.mc-t3\{[^}]*-webkit-line-clamp:3")
         self.assertIn("[{ text: g.title, text_en: g.title_en", UI)   # 전문은 근거에 그대로
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_no_english_title_shows_the_kind_then_the_korean_title(self):
+        """영문 화면에서 영문 제목이 없으면 영문 종류 이름이 제목, 국문 원제목이 아래 줄. 목록·상세·제품 목록·제품 상세가 같다."""
+        fns = "\n".join(re.search(rf"^  function {n}\(.*$", UI, re.M)[0] for n in ("tx", "ko", "kor", "name3", "clip", "ttl", "raw", "under", "koTitle"))
+        code = """
+const el = (tag, a, ...c) => ({ tag, lang: a && a.lang || null, text: c.map(x => x.text || x).join("") , kids: c });
+const see = (EN, g) => { %s
+  const a = name3(g), b = koTitle(g); return [a.text || a, a.lang || null, b && b.tag, b && b.text, b && b.kids[0].lang]; };
+const n = { kind_en: "Small-pack supply", title: "소량포장 공고" }, f = { kind_en: "Administrative action", title: "[행정처분] 전 제조업무정지 1개월 — 예시제약", brief: { name: "전 제조업무정지" } };
+process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ...n, title_en: "Official" }), see(true, f), see(false, f), see(true, { title: "소량포장 공고" }), see(true, { ...n, title: "가".repeat(130) })[1]]));""" % fns
+        r = subprocess.run([shutil.which("node"), "-"], input=code, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [
+            ["Small-pack supply", None, "small", "소량포장 공고", "ko"], ["소량포장 공고", None, None, None, None], ["Official", None, None, None, None],
+            ["Administrative action", None, "small", "전 제조업무정지", "ko"], ["전 제조업무정지", None, None, None, None], ["소량포장 공고", "ko", None, None, None], None])
+        for used in ('"open|" + g.id)), koTitle(g),', 'tx(g, "title_short"))), koTitle(g),', '"mc-sl" }, name3(g), koTitle(g),', 'g.id, name3(g)), koTitle(g),', "koTitle(has)"):
+            self.assertIn(used, UI)
+        self.assertEqual(UI.count("!under(g) ?"), 2)      # 제목에 쓴 종류 이름을 출처 줄과 머리 줄에 되풀이하지 않는다
 
     def test_the_sign_in_button_uses_the_site_word(self):
         en = json.loads((WEB_DIR / "data" / "i18n" / "en.json").read_text(encoding="utf-8"))

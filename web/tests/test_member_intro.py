@@ -130,6 +130,10 @@ class CopyTest(unittest.TestCase):
         row = next(r for r in member_intro._EN["signals"] if "일부개정고시" in r[3])
         self.assertIn(f'"{row[2]}"', (WEB_DIR.parent / "product_change_rules.py").read_text(encoding="utf-8"))
         self.assertEqual(row[3], next(r[2] for r in member_intro._KO["signals"] if r[1] == row[1]))
+        # 회수도 영문 제목이 없다(236) — 3번 칸과 4번 칸이 같은 모양
+        recall = next(r[2] for r in member_intro._KO["signals"] if r[2].endswith("회수"))
+        self.assertIn(("Recall", recall), [r[2:4] for r in member_intro._EN["signals"]])
+        self.assertIn(("Recall", recall), [(r[1], r[3]) for r in member_intro._EN["hits"][1]])
         self.assertIn('「<span lang="ko">의약품 병용금기 성분 등의 지정에 관한 규정</span>」 <span lang="ko">일부개정고시</span>',
                       [r[3] for r in member_intro.view("en")["signals"]])
 
@@ -137,7 +141,7 @@ class CopyTest(unittest.TestCase):
         for d in (member_intro._KO, member_intro._EN):
             low = lambda x: x.lower()   # noqa: E731
             self.assertLessEqual(len(d["signals"]), 8)
-            self.assertEqual([low(k) for k, _, _ in d["hits"][1]], low(d["products"][0][3]).split(", "))
+            self.assertEqual([low(k) for k, *_ in d["hits"][1]], low(d["products"][0][3]).split(", "))
             self.assertTrue(d["hits"][0].replace("시그널 ", "").startswith(str(len(d["hits"][1]))))
 
     def test_examples_say_so_and_korean_names_are_marked(self):

@@ -1,6 +1,6 @@
 -- 242 회원 시그널 — 유럽 EMA 안전성 신호 권고(PRAC) (2026-12-30, 미적용, 대표 승인 뒤)
 --
--- 앞선 것: 239(이름 규칙 ema_ingr_parts·ema_ingr_same 과 목록 함수의 두 자리). 236~239 를 다시 적용하면 242 도 다시 적용한다.
+-- 앞선 것: 239(이름 규칙 ema_ingr_parts·ema_ingr_same 과 목록 함수의 두 자리). 다시 적용하는 순서와 확인은 checks/member_signal_order.sql.
 --   ★화면(member-company.js)이 먼저 나가야 한다. 앞의 화면은 날짜를 'EMA 표의 공개일'로 적는다.
 -- 자료: PRAC 권고 PDF 의 1절(제품 정보를 바꾸도록 한 권고). 매주 ema_signals.py 가 새 PDF 만 읽어 넣는다. 읽은 PDF 와 확인 시각은 job 'ema_signal' 에 적는다.
 --   끝까지 읽지 못한 날은 확인 시각을 올리지 않는다. 9일이 지나면 late(화면 '확인하지 못함').

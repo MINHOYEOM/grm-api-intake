@@ -31,9 +31,9 @@ insert into t.snap select 'sig1', public.member_signal_list_for(null, '무관신
 \ir ../../web/migrations/242_member_signal_ema_signal.sql
 
 create function t.sig(p_id text, p_firm text default '신호제약') returns jsonb language sql as $$ select t.item('ema-signal:' || p_id, p_firm) $$;
-create function t.src() returns jsonb language sql as $$
+create function t.sigsrc() returns jsonb language sql as $$
   select i from jsonb_array_elements(public.member_signal_list_for(null, '신호제약') -> 'sources') i where i ->> 'name' = '유럽 EMA 안전성 신호 권고' $$;
-select t.ok(t.src() -> 'ok_at' = 'null' and t.src() -> 'late' = 'true' and t.items('신호제약') = (select list -> 'items' from t.snap where label = 'sig0'), '넣기 전에는 줄이 없다');
+select t.ok(t.sigsrc() -> 'ok_at' = 'null' and t.sigsrc() -> 'late' = 'true' and t.items('신호제약') = (select list -> 'items' from t.snap where label = 'sig0'), '넣기 전에는 줄이 없다');
 
 create function t.rec(p_id text, p_substance text, p_names text[], p_ago integer, p_more jsonb default '{}') returns jsonb language sql as $$
   select jsonb_build_object('id', p_id, 'adopted', t.day(-p_ago - 30), 'published', t.day(-p_ago), 'names', p_names, 'auto', true, 'held', '', 'changes', '4.8 이상반응, 환자용 설명서',
@@ -77,10 +77,10 @@ select t.ok(not (t.sig('20001@2026-01') ?| array['due', 'stages', 'steps', 'asks
 select t.ok((select count(*) from regexp_matches((select string_agg(i::text, '') from jsonb_array_elements(t.items('신호제약')) i where i ->> 'kind_code' = 'limit'), '해당|우리|바꿔야|반영|조치|필요', 'g')) = 0, '쓰지 않는 말');
 
 -- 확인 시각은 끝까지 읽은 날에만 올라가고, 읽은 PDF 목록은 남는다
-select t.ok(t.src() -> 'late' = 'false' and public.ema_signal_state() -> 'read' = '["https://www.ema.europa.eu/a.pdf"]' and jsonb_array_length(public.ema_signal_state() -> 'rows') = 9, '확인');
+select t.ok(t.sigsrc() -> 'late' = 'false' and public.ema_signal_state() -> 'read' = '["https://www.ema.europa.eu/a.pdf"]' and jsonb_array_length(public.ema_signal_state() -> 'rows') = 9, '확인');
 update public.mfds_permit_sync_state set state = jsonb_set(state, '{last_ok,at}', to_jsonb(now() - interval '10 days')) where job = 'ema_signal';
-select t.ok(t.puts(false) is not null and t.src() -> 'late' = 'true' and t.src() -> 'ok_at' <> 'null' and t.sig('20001@2026-01') is not null, '멈춘 날은 확인이 밀리고 줄은 남는다');
-select t.ok(t.puts() is not null and t.src() -> 'late' = 'false', '다시 읽으면 풀린다');
+select t.ok(t.puts(false) is not null and t.sigsrc() -> 'late' = 'true' and t.sigsrc() -> 'ok_at' <> 'null' and t.sig('20001@2026-01') is not null, '멈춘 날은 확인이 밀리고 줄은 남는다');
+select t.ok(t.puts() is not null and t.sigsrc() -> 'late' = 'false', '다시 읽으면 풀린다');
 -- 사람이 확인해 줄을 고치면 실린다
 update s5 set j = j || '{"auto":false,"names":["neardrug","neardrug oddsalt"],"ko":"비슷약"}' where j ->> 'id' = '20006@2026-01';
 select t.ok(t.puts() is not null and t.sig('20006@2026-01') #> '{match,limit_seqs}' = '["700000012","700000013"]', '확인한 뒤');
@@ -104,4 +104,26 @@ select t.ok((select s.list = public.member_signal_list_for(null, '신호제약')
 select t.ok(to_regclass('public.ema_signal') is null and to_regprocedure('public.ema_signal_state()') is null and to_regprocedure('public.member_signal_ema_signal(text[])') is null, '남는 것이 없다');
 \ir ../../web/migrations/242_member_signal_ema_signal.sql
 select t.ok(t.puts() is not null and t.sig('20001@2026-01') is not null, '다시 올려도 같다');
+
+-- 재적용 순서(web/migrations/checks/member_signal_order.sql): 236 부터 끝까지 다시 실행하면 화면이 그대로다. 240·241 까지 있는 운영과 같은 차례로 본다
+\ir ../../web/migrations/rollback/242_member_signal_ema_signal_down.sql
+\ir ../../web/migrations/240_member_signal_consign_names.sql
+\ir ../../web/migrations/241_member_signal_kp_monograph.sql
+insert into t.snap select 'chain0', public.member_signal_list_for(null, '신호제약'), null;
+\ir ../../web/migrations/242_member_signal_ema_signal.sql
+select t.ok(t.puts() is not null, '넣기');
+insert into t.snap select 'chain:' || f, public.member_signal_list_for(null, f), public.mfds_item_form('가상CR정') from unnest(array['신호제약', '가상제약', '이엠제약']) f;
+\ir ../../web/migrations/236_member_signal_other_firm_cases.sql
+select t.ok(t.sig('20001@2026-01') is null, '236 만 다시 올리면 뒤의 것이 지워진다');
+\ir ../../web/migrations/237_member_signal_auto.sql
+\ir ../../web/migrations/238_member_signal_consign_cert_reexam.sql
+\ir ../../web/migrations/239_member_signal_ema_nitrosamine.sql
+\ir ../../web/migrations/240_member_signal_consign_names.sql
+\ir ../../web/migrations/241_member_signal_kp_monograph.sql
+\ir ../../web/migrations/242_member_signal_ema_signal.sql
+select t.ok(s.list -> 'items' = t.items(f) and s.form is not distinct from public.mfds_item_form('가상CR정') and jsonb_array_length(s.list -> 'items') > 0, '끝까지 올리면 그대로 ' || f)
+  from unnest(array['신호제약', '가상제약', '이엠제약']) f join t.snap s on s.label = 'chain:' || f;
+\ir ../../web/migrations/rollback/242_member_signal_ema_signal_down.sql
+select t.ok((select s.list = public.member_signal_list_for(null, '신호제약') from t.snap s where label = 'chain0'), '241 이 있어도 242 만 되돌린다');
+\ir ../../web/migrations/242_member_signal_ema_signal.sql
 \echo '242 확인 끝'

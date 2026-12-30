@@ -29,6 +29,9 @@
      제품과 잇지 못한 시그널은 버리지 않고 그 갈래를 확인하지 못한 것으로 적는다. 성분 이름으로 견줘 걸리지 않은 것만 해당 없음으로 뺀다.
      url 이 없는 시그널은 보이지 않고, 그 갈래는 확인하지 못한 것으로 적는다. closed 가 있으면 url 대신 끝난 날을 보인다.
      ref 는 다른 회사 사례라는 뜻이다. unlinked 는 공고 대상 가운데 제품과 잇지 못한 줄 수(0 이면 칸이 없다).
+     다른 회사 회수(235, kind_code case): 한 줄 = 주성분 조합 + 제형. match.case_seqs(성분·제형이 같은 등록 회사 제품)에만 잇는다 — 성분 이름으로 다시 견주지 않는다.
+     case_count(회수 수)·case_firms(업체 수)·cases[{title, published, url}](원문, 최근 것부터). title·summary·url 은 가장 최근 회수의 것.
+     회사 단위 reach 에 clinical(임상시험)·narcotic(마약류)도 온다(235). 제품에 잇지 않는다.
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. asks 는 회원에게 묻지 않는다 — 갈래 이름과 공지에 적힌 등급을 읽는 데만 쓴다.
    저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔뿐이다(12-30 시그널의 '확인함'은 화면에서 뺐다).
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
@@ -201,6 +204,8 @@
   }
   function judge(sig, p) {
     var m = sig.match || {}, hits = [], field = "", listed = false, bare = false, swap = "";
+    // 다른 회사 회수(235) — 서버가 성분 조합·제형으로 고른 제품만
+    if (sig.kind_code === "case") return (m.case_seqs || []).indexOf(p.seq) >= 0 ? { seq: p.seq, field: "product", text: p.name, names: [] } : null;
     if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "product", text: p.name, names: [], own: !sig.stages && !sig.ref };
     if ((m.check_seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "name", text: p.name, names: [] };
     // 정제 회수를 시럽에 잇지 않는다. 제형을 모르는 제품은 빼지 않고, 화면이 '주성분이 같은 제품'으로만 적는다.
@@ -280,7 +285,7 @@
     v.firmwide = codes.some(function (k) { return k !== "unlisted_item"; });
     v.unlisted = codes.indexOf("unlisted_item") >= 0;   // 허가 목록에서 찾지 못한 제품 — 이름은 원문 그대로
     v.off = v.unlisted ? (Array.isArray(sig.unlisted_items) ? sig.unlisted_items : []).map(clean).filter(function (n, i, l) { return n && l.indexOf(n) === i; }) : [];
-    v.whole = v.firmwide ? ["firm", "gmp_cert", "dosage_form"].filter(function (k) { return sig.reach.indexOf(k) >= 0; }) : [];
+    v.whole = v.firmwide ? ["firm", "gmp_cert", "dosage_form", "clinical", "narcotic"].filter(function (k) { return sig.reach.indexOf(k) >= 0; }) : [];
     // 등록 회사 제조소의 실사 — 칸 이름은 여기서만 읽는다. 지적 수를 모르면 0 으로 적지 않는다.
     v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null, slug: "" };
     if (v.visit) v.summary = v.summary_en = "";

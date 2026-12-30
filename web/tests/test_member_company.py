@@ -560,8 +560,8 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)
         self.assertIn('T("회사의 회수·처분"', UI)
-        # 회사에 잇지 않는 처분은 제품이 없는 회사에도 '확인하지 못한 항목'으로 적는다
-        self.assertIn('row(T("마약류·임상시험 처분"', body)
+        # 235: 마약류·임상시험 처분은 회사에 잇는다 — '확인하지 못한 항목'의 고정 줄은 없다
+        self.assertNotIn("마약류·임상시험 처분", UI)
 
     def test_not_checked_lists_only_real_gaps(self):
         # 12-30: 늘 붙던 고정 줄을 뺐다. 실제로 밀렸거나 실패한 원천·갈래만 적고, 비면 칸째 감춘다.
@@ -626,7 +626,7 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
     def test_the_reason_is_read_with_the_title(self):
         self.assertEqual(UI.count('k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null'), 2)   # 제품 목록, 제품 한 건
         self.assertIn("-webkit-line-clamp:3", (M / "member-company.css").read_text(encoding="utf-8"))   # 긴 글은 화면에서만 줄인다
-        self.assertIn('kind === "own" && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src")', UI)   # 첫 화면
+        self.assertIn('(kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src")', UI)   # 첫 화면 — 다른 회사 회수도 사유
 
     def test_no_reviewed_mark_on_screen(self):
         # 12-30 '확인함'을 화면에서 뺐다(국문·영문 모두). member_note 표와 함수는 두고 화면이 부르지 않는다.
@@ -642,7 +642,7 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         # 후보의 제품 수는 등록 뒤 첫 화면과 같은 정상 허가 수, 제품 한 건의 시그널 수는 목록과 같은 최근 것.
         self.assertIn("act = c.active == null ? c.total : c.active;", UI)
         self.assertNotIn("N(c.total)", UI)
-        self.assertIn("var hits = recent(p), old = sigs(p)", UI)
+        self.assertIn("var hits = recent(p), mats", UI)   # 235: 사례를 나누지 않아 접힌 이전 사례가 없다
 
     def test_mail_rule_for_reviewed_signals_is_gone(self):
         self.assertNotIn("확인함을 누른 시그널", UI)
@@ -1046,6 +1046,43 @@ class MoveToAccountTest(unittest.TestCase):
         body = UI[UI.index("function moveBox(mine)"):UI.index("function search(id")]
         self.assertNotIn("setTimeout", body)    # 저절로 옮기지 않는다
         self.assertEqual(body.count("D.moveLocal"), 1)
+
+
+
+class OtherFirmCases235Test(unittest.TestCase):
+    """235 다른 회사 회수(한 줄 = 성분 조합 + 제형)와 마약류·임상시험 회사 단위."""
+
+    def test_case_links_only_the_products_the_server_chose(self):
+        got = _pure("""const a = P.product({item_seq: '1', item_name: '가정', cancel_name: '정상', main_ingr_raw: '가'}),
+          b = P.product({item_seq: '2', item_name: '가정2', cancel_name: '정상', main_ingr_raw: '가'}),
+          s = P.signalView({kind_code: 'case', ref: true, match: {case_seqs: ['1'], actives: ['가']}, case_count: 3, case_firms: 2}, [a, b]);
+          console.log(JSON.stringify([s.hits.map(h => h.seq), s.own, s.firmwide, s.ref, s.case_count, s.case_firms]));""")
+        self.assertEqual(got, [["1"], False, False, True, 3, 2])
+
+    def test_clinical_and_narcotic_actions_are_company_wide(self):
+        got = _pure("""const v = r => { const s = P.signalView({kind_code: 'action', match: {}, reach: r}, []); return [s.own, s.firmwide, s.whole]; };
+          console.log(JSON.stringify([v(['clinical']), v(['narcotic']), v(['firm', 'narcotic'])]));""")
+        self.assertEqual(got, [[True, True, ["clinical"]], [True, True, ["narcotic"]], [True, True, ["firm", "narcotic"]]])
+        self.assertIn('if (k === "clinical") return T("임상시험", "Clinical trials");', UI)
+        self.assertIn('if (k === "narcotic") return T("마약류", "Narcotics");', UI)
+
+    def test_cases_are_one_list_of_twelve_months(self):
+        # 서버가 12개월로 자른다 — 화면은 30·90일로 나누지 않고, 다섯 줄 뒤 '더 보기'(part)
+        body = UI[UI.index("function groups(s)"):UI.index("function groups(s)") + 600]
+        self.assertNotIn("older", body)
+        self.assertIn('part("cases", KIND.cases, g.cases);', UI)
+        self.assertNotIn("이전 사례 보기", UI)
+        self.assertIn("function recent(p) { return sigs(p); }", UI)
+        self.assertIn("few = open[k] ? list : list.slice(0, 5)", UI)
+
+    def test_case_card_shows_counts_products_and_sources(self):
+        body = UI[UI.index("function caseCount(g)"):UI.index("// 실사 문서 화면")]
+        self.assertIn('T("회수 " + N(n) + "건, 업체 " + N(f) + "곳"', body)
+        self.assertIn('T("원문 " + N(l.length) + "건"', body)
+        self.assertIn('rel: "noopener noreferrer"', body)
+        self.assertIn('/^https:\\/\\//.test(d.url || "")', body)
+        self.assertIn('T("주성분·제형이 같은 제품 " + N(n) + "개"', UI)
+        self.assertIn('else if (g.kind_code === "case") body =', UI)
 
 
 if __name__ == "__main__":

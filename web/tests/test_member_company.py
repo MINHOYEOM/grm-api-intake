@@ -649,8 +649,9 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertIn('T("새 시그널이 나온 날, 기한 90일·30일·7일 전", "New signals; 90, 30 and 7 days before a deadline")', UI)
         self.assertNotIn("기한이 지난 날", UI)   # 12-30 지난 기한은 메일로 보내지 않는다
 
-    def test_registration_has_no_mail_choice(self):
-        self.assertNotIn("checkbox", UI)
+    def test_registration_has_one_mail_choice(self):
+        # 12-30 티로: 알림 메일은 회원이 고른 때만 — 칸은 optIn 하나(등록·계정으로 옮기기가 함께 쓴다)
+        self.assertEqual(UI.count('type: "checkbox"'), 1)
         self.assertNotIn("mc-mail", UI)
 
     def test_load_failure(self):
@@ -1046,6 +1047,39 @@ class MoveToAccountTest(unittest.TestCase):
         body = UI[UI.index("function moveBox(mine)"):UI.index("function search(id")]
         self.assertNotIn("setTimeout", body)    # 저절로 옮기지 않는다
         self.assertEqual(body.count("D.moveLocal"), 1)
+
+
+
+class RegisterMailOptInTest(unittest.TestCase):
+    """12-30 알림 메일은 회원이 고른 때만 — 등록 단추 위 칸, 처음엔 고르지 않음, 고르지 않아도 등록."""
+
+    def test_mail_goes_on_only_when_ticked(self):
+        on = UI[UI.index("function mailOn(want)"):UI.index("function register()")]
+        self.assertIn("if (!want || !want.box.checked || D.local() || (mail.d && mail.d.enabled)) return;", on)
+        self.assertIn("setMail(true)", on)
+        self.assertNotIn("setMail(false)", on)
+        pick = UI[UI.index("function pick(c, b)"):UI.index("var off = null")]
+        self.assertIn("if (first) mailOn(want);", pick)
+        self.assertIn("D.register(c.id)", pick)                         # 등록은 칸과 상관없이
+        self.assertEqual(UI.count("mailOn(want);"), 2)                   # 등록, 계정으로 옮기기
+        self.assertNotIn("mailOn();", UI)
+
+    def test_box_starts_unticked_above_the_add_buttons(self):
+        opt = UI[UI.index("function optIn(id)"):UI.index("function mailOn(want)")]
+        self.assertIn('el("input", { type: "checkbox", id: id })', opt)
+        self.assertNotIn("checked", opt)
+        self.assertIn('T("새 규제 소식과 기한을 메일로 받기"', opt)
+        self.assertIn('"for": id', opt)
+        self.assertIn("D.local() || (mail.d && mail.d.enabled)", opt)    # 브라우저 저장·이미 켬은 칸 없음
+        self.assertIn('want ? want.row : null, err, list,', UI)          # 후보 목록(등록 단추) 바로 위
+        self.assertIn('want = company ? null : optIn("mc-opt-reg")', UI)  # 회사를 바꿀 때는 없음
+        self.assertIn('want ? want.row : null, el("div", { "class": "mc-mvb" }, b1, b2)', UI)   # 계정으로 옮기기도 같음
+        self.assertNotIn("mc-consent", UI)
+        self.assertNotIn("등록하면 이 회사의 새 소식과 기한을 알림 메일로 받습니다", UI)
+
+    def test_later_button_for_members_who_did_not_tick(self):
+        self.assertIn('if (b && d && !d.enabled && !mail.busy) b.textContent = T("메일로 받기", "Get email alerts");', UI)
+        self.assertIn("if (!D.local()) out.push(bell);", UI)
 
 
 if __name__ == "__main__":

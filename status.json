@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:24:00Z",
+ "generated_at": "2026-12-30T15:59:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52784480804,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T15:48:11Z",
+    "updatedAt": "2026-12-30T15:58:59Z",
+    "headBranch": "main",
+    "displayTitle": "회원 시그널: GMP 고시를 적합판정서(제조소)에 잇는다 (244, 미적용) (#2979)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52784480804"
+   },
+   {
+    "databaseId": 52784044965,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T15:45:45Z",
+    "updatedAt": "2026-12-30T15:51:52Z",
+    "headBranch": "claude/mfds-permit-validity-1231",
+    "displayTitle": "품목허가 유효기간·갱신 신청 기한 받기 (245, 기본 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52784044965"
+   },
+   {
+    "databaseId": 52780504237,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T15:26:10Z",
+    "updatedAt": "2026-12-30T15:30:39Z",
+    "headBranch": "claude/gmp-notice-cert-1231",
+    "displayTitle": "회원 시그널: GMP 고시를 적합판정서(제조소)에 잇기 (244)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52780504237"
+   },
+   {
     "databaseId": 52777672703,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "마이페이지 첫 화면: 종류 거르기, 90일 안의 기한과 처분, 같은 고시 묶기 (#2974)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777025129"
-   },
-   {
-    "databaseId": 52775772698,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-30T15:00:26Z",
-    "updatedAt": "2026-12-30T15:07:25Z",
-    "headBranch": "main",
-    "displayTitle": "회원 시그널 참고 규제: 영국 MHRA 안전성 안내 (243) (#2976)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52775772698"
-   },
-   {
-    "databaseId": 52773507838,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T14:47:30Z",
-    "updatedAt": "2026-12-30T14:52:53Z",
-    "headBranch": "claude/ema-psbg-draft-1230",
-    "displayTitle": "회원 시그널: EMA 동등성 지침 초안 잇기, 이슈 2962 해외 글 10건 정리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52773507838"
-   },
-   {
-    "databaseId": 52770011965,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T14:27:50Z",
-    "updatedAt": "2026-12-30T14:41:18Z",
-    "headBranch": "claude/member-signal-mhra-1230",
-    "displayTitle": "회원 시그널 참고 규제: 영국 MHRA 안전성 안내 (243)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52770011965"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52786399379,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T15:59:01Z",
+    "updatedAt": "2026-12-30T15:59:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52786399379"
+   },
+   {
     "databaseId": 52779928514,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52770587220"
-   },
-   {
-    "databaseId": 52766273837,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T14:06:35Z",
-    "updatedAt": "2026-12-30T14:06:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52766273837"
    }
   ],
   "grm-findings-translate-apply.yml": [

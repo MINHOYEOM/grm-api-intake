@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import collections
+import itertools
 import sys
 import unittest
 from pathlib import Path
@@ -153,11 +154,11 @@ class Links(unittest.TestCase):
         self.assertEqual(got[("암젠코리아", "amgen inc")][2], "parent_group")
 
 
-def _spl(sites: str, text: str = "") -> bytes:
+def _spl(sites: str, text: str = "", version: str = "1", set_id: str = "AB") -> bytes:
     def prod(code, appl):
         return (f'<subject><manufacturedProduct><manufacturedProduct><code code="{code}"/><name>P{code}</name></manufacturedProduct>'
                 f'<subjectOf><approval><id extension="{appl}"/></approval></subjectOf></manufacturedProduct></subject>')
-    return (f'<document xmlns="urn:hl7-org:v3"><setId root="AB"/><effectiveTime value="20260102"/><author><assignedEntity>'
+    return (f'<document xmlns="urn:hl7-org:v3"><setId root="{set_id}"/><versionNumber value="{version}"/><effectiveTime value="20260102"/><author><assignedEntity>'
             f'<representedOrganization><name>Seller Inc</name>{sites}</representedOrganization></assignedEntity></author>'
             f'{prod("1-1", "NDA1")}{prod("1-2", "NDA2")}<text>{text}</text></document>').encode()
 
@@ -205,6 +206,43 @@ class Makers(unittest.TestCase):
         for t in ("Licensed from Acme Pharm, Inc. Seoul, Korea", "Manufactured by: Acme Pharm, Inc. New Jersey, USA",
                   "Manufactured by: Acme Pharm Incheon Seoul, Korea", "Manufactured by: Other Co for Acme Pharm, Inc. Korea"):
             self.assertEqual(self._go(_spl("", t)), [], t)
+
+    def _latest(self, *raws, stats=None):
+        stats = collections.Counter() if stats is None else stats
+        rows = fm.latest([("rx", fm.parse_label(r)) for r in raws], set(), self.NAMES, stats)
+        rows, sites = fm.settle(rows, {n: "에이" for n in self.NAMES}, set())
+        return [(r["label_id"], r["product_code"], r["maker_id"]) for r in rows], [s["maker_id"] for s in sites]
+
+    def test_only_the_highest_version_of_a_label_is_used(self):
+        """새 판에서 제조소가 빠지면 옛 판의 줄도, 옛 판에서 얻은 회사 번호도 남지 않는다."""
+        text = "Manufactured by: Acme Pharm, Inc. 82, Some-ro, Republic of Korea"
+        old = _spl(_site("Acme Pharm, Inc.", "9", "manufacture", "1-1"), text, "9")
+        moved = _spl(_site("Other Co", "7", "manufacture", "1-1"), text, "10")      # 칸은 바뀌고 본문에만 남음
+        gone = _spl("", "", "11")
+        kept = _spl(_site("Acme Pharm, Inc.", "9", "manufacture", "1-2"), "", "12")
+        other = _spl("", text, "1", "CD")                                           # 본문에만 적힌 다른 라벨
+        for order in itertools.permutations([old, moved]):
+            self.assertEqual(self._latest(*order), ([], []))
+        for order in itertools.permutations([old, moved, gone]):
+            self.assertEqual(self._latest(*order), ([], []))
+        for order in itertools.permutations([old, moved, kept, other]):
+            stats = collections.Counter()
+            rows, sites = self._latest(*order, stats=stats)
+            self.assertEqual(rows, [("ab", "1-2", "9"), ("cd", "1-1", "name:acme pharm inc"), ("cd", "1-2", "name:acme pharm inc")])
+            self.assertEqual(sites, ["9", "name:acme pharm inc"])
+            self.assertEqual((stats["old_versions"], stats["same_version_copies"]), (2, 0))
+
+    def test_copies_are_counted_the_same_in_any_order(self):
+        a, b = _spl(_site("Acme Pharm, Inc.", "9", "manufacture", "1-1"), "", "1"), _spl("", "", "2")
+        for order in set(itertools.permutations([a, a, b, b])):
+            stats = collections.Counter()
+            self.assertEqual(self._latest(*order, stats=stats), ([], []))
+            self.assertEqual((stats["old_versions"], stats["same_version_copies"]), (2, 1))
+
+    def test_label_without_a_version_is_unreadable(self):
+        for raw in (_spl("", "", ""), _spl("", "", "x"), _spl("", "", "1", "")):
+            with self.assertRaises(fm.ET.ParseError):
+                fm.parse_label(raw)
 
     def test_only_automatic_names_become_sites(self):
         names = fm.exact_names([("에이", "Acme Pharm, Inc."), ("비코리아", "Beta Inc"), ("씨", "Gamma")])

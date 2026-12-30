@@ -9,7 +9,9 @@
 --   foreign_permit_state  원천마다 마지막으로 성공한 날과 줄 수.
 -- 넣는 도구: foreign_permit_sync.py(회사 잇기는 foreign_firm_link.py). 바뀐 줄만 쓰고, 원천에서 사라진 제품은 지우지 않고 gone_on 을 적는다.
 -- 저장하지 않는 것: 라벨 본문, 적응증 글, 담당자 연락처.
--- 권한: 표는 RLS 를 켜고 정책을 두지 않는다. 읽기 함수 3개만 authenticated, 쓰기 함수는 service_role 만.
+-- 권한: 표는 RLS 를 켜고 정책을 두지 않는다. 함수도 모두 service_role 만 부른다.
+--   회원 화면용 읽기 함수 3개(foreign_firm_search·foreign_permit_items·foreign_firms_for_entp)는 화면을 만드는
+--   migration 에서 authenticated 에게 연다.
 -- 되돌리기: rollback/246_foreign_permit_store_down.sql
 -- ============================================================================
 
@@ -208,7 +210,7 @@ begin
 end;
 $$;
 
--- ── 읽기(authenticated) ─────────────────────────────────────────────────────
+-- ── 읽기(회원 화면용, 아직 닫힘) ─────────────────────────────────────────────────────
 create or replace function public.foreign_firm_search(p_query text, p_limit integer default 20)
 returns jsonb
 language sql
@@ -295,6 +297,6 @@ grant execute on function public.foreign_permit_gone(text, text[], date) to serv
 grant execute on function public.foreign_permit_finish(text, date, date, integer) to service_role;
 grant execute on function public.foreign_firm_link_sources() to service_role;
 grant execute on function public.foreign_firm_link_put(jsonb, date) to service_role;
-grant execute on function public.foreign_firm_search(text, integer) to authenticated, service_role;
-grant execute on function public.foreign_permit_items(text, text, integer, integer) to authenticated, service_role;
-grant execute on function public.foreign_firms_for_entp(text) to authenticated, service_role;
+grant execute on function public.foreign_firm_search(text, integer) to service_role;
+grant execute on function public.foreign_permit_items(text, text, integer, integer) to service_role;
+grant execute on function public.foreign_firms_for_entp(text) to service_role;

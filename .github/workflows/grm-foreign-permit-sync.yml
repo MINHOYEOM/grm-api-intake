@@ -15,8 +15,6 @@ on:
       - 'web/migrations/rollback/246_foreign_permit_store_down.sql'
       - 'tests/sql/foreign_permit_*.sql'
       - '.github/workflows/grm-foreign-permit-sync.yml'
-  push:
-    branches: ['claude/foreign-permit-1231']
   workflow_dispatch:
     inputs:
       mode:
@@ -34,7 +32,7 @@ permissions:
 
 jobs:
   sql:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -45,7 +43,7 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foreign_test -f tests/sql/foreign_permit_store.sql
 
   survey:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'survey')
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'survey'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

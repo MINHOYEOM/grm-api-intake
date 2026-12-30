@@ -66,12 +66,10 @@ do $$
 declare f text;
 begin
   foreach f in array array['foreign_permit_shas(text,text,integer)','foreign_permit_upsert(jsonb,date)',
-                           'foreign_permit_gone(text,text[],date)','foreign_firm_link_sources()','foreign_firm_link_put(jsonb,date)','foreign_permit_finish(text,date,date,integer)'] loop
+                           'foreign_permit_gone(text,text[],date)','foreign_firm_link_sources()','foreign_firm_link_put(jsonb,date)',
+                           'foreign_permit_finish(text,date,date,integer)','foreign_firm_search(text,integer)',
+                           'foreign_permit_items(text,text,integer,integer)','foreign_firms_for_entp(text)'] loop
     assert not has_function_privilege('authenticated', 'public.' || f, 'execute'), f;
-    assert not has_function_privilege('anon', 'public.' || f, 'execute'), f;
-  end loop;
-  foreach f in array array['foreign_firm_search(text,integer)','foreign_permit_items(text,text,integer,integer)','foreign_firms_for_entp(text)'] loop
-    assert has_function_privilege('authenticated', 'public.' || f, 'execute'), f;
     assert not has_function_privilege('anon', 'public.' || f, 'execute'), f;
   end loop;
   assert not has_table_privilege('authenticated', 'public.foreign_permit_item', 'select'), 'table';

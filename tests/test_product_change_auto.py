@@ -73,6 +73,32 @@ class Drafts(unittest.TestCase):
         db.http.get.return_value = mock.Mock(status_code=200, json=mock.Mock(return_value=[row]))
         self.assertEqual(db.loaded(), {"data0008-1", "data0009-1"})
 
+    def test_draft_reaches_salts_only_through_the_rule_in_force(self):
+        """예고문에는 염 문구가 없다. 예고가 고치는 현행 고시에서 문장을 확인했을 때만 염까지 잇고, 그 원문을 근거로 남긴다."""
+        said = "별도의 표시가 없는 한 해당 유효성분의 염, 수화물 또는 이성체 등을 포함한다."
+        cite = "「의약품 병용금기 성분 등의 지정에 관한 규정」(식품의약품안전처고시 제2025-86호, 2025. 12. 23.)을 일부 개정함에 있어 "
+        row = '<a href="./view.do?seq=15125&page=1">%s</a><td>2025-12-23</td></body>' % LAW
+        rows = ROWS.replace("Clobazam", "Metformin")
+
+        def run(body, day="2025-12-23", text=cite, status=True):
+            d = r.Doc(**{**vars(DRAFT), "text": text + DRAFT.text.replace(ROWS, rows), "basis": {}})
+
+            def read(b, _get):
+                b.text = b.page = body
+                return status
+            with mock.patch.object(a, "read_board_doc", read):
+                ok = a.find_basis(d, lambda url: row.replace("2025-12-23", day).encode())
+            return ok, d, r.judge(d, PERMITS)
+        ok, d, res = run("식품의약품안전처 고시 제2025- 86호(2025. 12. 23, 개정) " + said)
+        self.assertTrue(ok and res.verdict == "auto" and res.targets)
+        self.assertEqual([(x["date"], x["url"][-5:], x.get("basis")) for x in a.to_signal(d, res)["signal"]["refs"]][1], ("2025-12-23", "15125", True))
+        for name, k in {"문장이 없다": dict(body="고시 제2025-86호"), "다른 고시": dict(body="고시 제2025-85호 " + said),
+                        "날짜가 다르다": dict(body="고시 제2025-86호 " + said, day="2025-12-24"), "어느 고시인지 없다": dict(body="고시 제2025-86호 " + said, text=""),
+                        "뜻풀이를 고친다": dict(body="고시 제2025-86호 " + said, text=cite + "제3조제10호를 다음과 같이 한다. ")}.items():
+            ok, d, res = run(**k)
+            self.assertEqual((ok, d.basis, res.verdict), (True, {}, "hold"), name)
+        self.assertFalse(run("", status=False)[0])          # 받지 못했으면 다음 실행이 다시 읽는다
+
     def test_period_without_the_second_year(self):
         d = doc("「마약류의 오남용 방지를 위한 조치기준」 일부개정고시(제2026-35호, 2026.4.29.)", "1) 행정예고(2026. 4. 7. ～ 4. 27.) 결과, 반대 의견 없음", kind="notice-final")
         self.assertEqual(r.consultation(d), {"law": "마약류의오남용방지를위한조치기준", "from": "2026-04-07", "until": "2026-04-27"})

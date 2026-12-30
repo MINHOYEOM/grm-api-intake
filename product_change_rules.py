@@ -15,7 +15,7 @@ auto 의 조건
 검산 — 뽑은 수를 원문이 적은 수와 맞춘다. 다르면 auto 가 아니라 hold 다.
   품목코드 목록  "232 품목" 같은 본문의 수
   제품명 표      연번이 1부터 빠짐없이 이어지는지 + 본문의 수
-  성분 고시      "연번 1681부터 1975까지" 같은 신설 범위, 안내 공고는 연번·이름·제형 칸
+  성분 고시      "연번 172, 203를 … 하고, 연번 1681부터 1975까지" 처럼 바뀌거나 신설된 줄, 안내 공고는 연번·이름·제형 칸
 """
 from __future__ import annotations
 
@@ -71,6 +71,7 @@ class Doc:
     effective: str = ""         # 연방관보가 준 시행일 칸
     complete: bool = True       # 붙임을 다 읽었나
     dates: str = ""             # 연방관보 DATES 칸
+    basis: dict[str, str] = field(default_factory=dict)   # 예고가 고치는 현행 규정 {title, date, url}. 염 포함 문장을 원문에서 확인한 것만
 
 
 @dataclass
@@ -210,11 +211,11 @@ _PROLONGED = re.compile(r"서방|지속|이알|씨알|에스알|엑스알|엑스
 
 def forms_of(item_name: str) -> set[str]:
     """제품명에서 읽을 수 있는 제형. 읽히지 않으면 빈 묶음 — 그때는 제형이 걸린 글에 잇지 않는다."""
-    n = re.sub(r"\s", "", re.split(r"[(\[（［]", item_name)[0]).replace("캅셀", "캡슐")
+    n = re.sub(r"\s", "", re.split(r"[(\[（［]", re.sub(r"\([A-Za-z]{1,5}\)(?=\S)", "", item_name))[0]).replace("캅셀", "캡슐")
     out = set()
     if "필름" not in n.replace("필름코팅", "") and re.search(r"정(?:[\d.]|/|$|[가-힣]?밀리|마이크로|플러스)", n) and not re.search(r"(?:점안|주사)", n):
         out.add("장용정" if "장용" in n else "서방정" if _PROLONGED.search(n) else "구강붕해정" if re.search("붕해|오디|OD", n)
-                else "설하정" if "설하" in n else "박칼정" if re.search("박칼|구강정", n) else "질정" if re.search("질정|삽입", n) else "정제" if not _SPECIAL_TAB.search(n) else "특수정")
+                else "설하정" if "설하" in n else "박칼정" if re.search("박칼|구강정", n) else "질정" if re.search("질정|삽입", n) else "저작정" if re.search("츄|저작", n) else "정제" if not _SPECIAL_TAB.search(n) else "특수정")
     if "캡슐" in n and "흡입" not in n:
         out.add("서방캡슐" if _PROLONGED.search(n) else "캡슐제")
     if re.search(r"점안", n):
@@ -245,8 +246,9 @@ _FORM_WORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"경구용 ?액제|시럽제|내용액제|oral solution", ("경구용 액제",)),
     (r"경피흡수제|패취제|패치제", ("경피흡수제",)),
     (r"점비(?:제|액제)", ("점비제",)),
-    (r"크림제", ("크림제",)), (r"박칼정|구강용정제", ("박칼정",)), (r"구강용?필름제?", ("구강필름",)), (r"연고제", ("연고제",)),
-    (r"(?:경질|연질)?캡슐제?|capsules?", ("캡슐제", "서방캡슐")),
+    (r"크림제", ("크림제",)), (r"박칼정|구강용정제", ("박칼정",)), (r"구강(?:용해|붕해|용)?필름제?", ("구강필름",)), (r"연고제", ("연고제",)),
+    (r"저작정제?|chewable tablets?", ("저작정",)), (r"(?<![가-힣])산제", ("경구산제",)),
+    (r"(?:경질|연질|장용성?)?\s?캡슐제?|capsules?", ("캡슐제", "서방캡슐")),
     (r"정제|tablets?", ("정제", "장용정")),
 )
 
@@ -261,7 +263,7 @@ def wanted_forms(text: str) -> tuple[set[str], str]:
     return out, re.sub(r"[\s,·/()0-9.%-]|전제형|단일제|mg|and|for|in|of", "", rest, flags=re.I)
 
 
-ORAL = {"정제", "서방정", "장용정", "구강붕해정", "특수정", "캡슐제", "서방캡슐", "경구용 액제", "경구산제"}
+ORAL = {"정제", "서방정", "장용정", "구강붕해정", "저작정", "특수정", "캡슐제", "서방캡슐", "경구용 액제", "경구산제"}
 
 
 # ── 표 읽기 ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -507,52 +509,60 @@ def _cells(row: list[str]) -> list[str]:
     return out
 
 
-def _rows_from(lines: list[str], first: int, last: int) -> list[list[str]]:
-    rows, cur, num = [], None, first
+def _rows_from(lines: list[str], nums: list[int]) -> list[list[str]]:
+    """적힌 연번 차례대로 나오는 줄들. 연번은 이어지지 않을 수 있다('연번 172, 203를')."""
+    rows: list[list[str]] = []
     for s in lines:
-        if s == str(num) and num <= last:
-            if cur is not None:
-                rows.append(cur)
-            cur, num = [], num + 1
-        elif cur is not None:
+        if len(rows) < len(nums) and s == str(nums[len(rows)]):
+            rows.append([])
+        elif rows:
             if re.match(r"별표|부 ?칙|\[", s):
                 break
-            cur.append(s)
-    if cur is not None:
-        rows.append(cur)
+            rows[-1].append(s)
     return rows
 
 
+def _row_numbers(sentence: str) -> list[int]:
+    """'연번 172, 203를 다음과 같이 하고, 연번 211부터 213까지를 … 신설한다' → 표에 다시 적힌 연번 모두. '삭제하고' 는 줄이 없으니 뺀다."""
+    out: list[int] = []
+    for clause in re.split(r"하고|하며", sentence):
+        if "삭제" in clause:
+            continue
+        for a, b in re.findall(r"(\d+)(?:부터 ?(\d+)까지)?", clause.split("연번", 1)[-1]):
+            out += range(int(a), int(b or a) + 1)
+    return out
+
+
 def _dur_rule(doc: Doc) -> tuple[list[Entry], str]:
-    """「의약품 병용금기 성분 등의 지정에 관한 규정」 개정문의 신설 줄. (줄들, 못 읽은 까닭)"""
+    """「의약품 병용금기 성분 등의 지정에 관한 규정」 개정문이 새로 적은 줄(신설과 변경). (줄들, 못 읽은 까닭)"""
     m = list(re.finditer(r"일부를 다음과 같이 개정한다", doc.text))
     if not m:
         return [], "개정문을 찾지 못했다"
     body = doc.text[m[-1].end():]
+    body = body[:body.find("[첨부]")] if "[첨부]" in body else body
     out: list[Entry] = []
     want = got = 0
-    for sec in re.finditer(r"별표 ?(\d)[^\n]*?연번 ?(\d+)부터 ?(\d+)까지[^\n]*신설한다\.?|별표 ?(\d)[^\n]*?연번 ?(\d+)[을를][^\n]*신설한다\.?",
-                           re.sub(r"\n(?=[^\d별부][^\n]*신설한다)", " ", body)):
-        flat = re.sub(r"\n(?=[^\d별부][^\n]*신설한다)", " ", body)
-        no = sec.group(1) or sec.group(4)
-        a = int(sec.group(2) or sec.group(5))
-        b = int(sec.group(3) or a)
-        rows = _rows_from([x.strip() for x in flat[sec.end():].split("\n") if x.strip()], a, b)
-        want += b - a + 1
+    for sec in re.finditer(r"별표 ?(\d)에((?:(?!별표).){0,400}?(?:신설|삭제|같이) ?한다)\.?", body, re.S):
+        no, nums = sec.group(1), _row_numbers(sec.group(2))
+        rows = _rows_from([x.strip() for x in body[sec.end():].split("\n") if x.strip()], nums)
+        want += len(nums)
         got += len(rows)
         for r in map(_cells, rows):
             if no == "1":
                 if len(r) < 2:
-                    return [], f"별표 1 줄 모양이 다르다({a}~{b})"
+                    return [], f"별표 1 줄 모양이 다르다({nums[0]}~{nums[-1]})"
                 out += [_named(r[0]), _named(r[1])]
             else:
-                form = next((c for c in reversed(r[1:]) if wanted_forms(c)[0]), "") if no == "2" else ""
-                if no == "2" and not form:
-                    return [], f"별표 2 제형 칸을 읽지 못했다({a}~{b})"
+                # 별표 2 는 나이 칸을 뺀 나머지가 모두 제형이다. 모르는 제형이 하나라도 있으면 그 줄은 잇지 않는다(_match)
+                form = ", ".join(c for c in r[1:] if not re.search("이하|미만|이상|초과", c)) if no == "2" else ""
+                if not r or no == "2" and not form:
+                    return [], f"별표 {no} 칸을 읽지 못했다({nums[0]}~{nums[-1]})"
                 out.append(Entry(_named(r[0]).names, no == "2", form))
+    if len(re.findall(r"별표 ?\d에", body)) != len(re.findall(r"별표 ?\d에(?:(?!별표).){0,400}?(?:신설|삭제|같이) ?한다", body, re.S)):
+        return [], "개정문의 문장을 다 읽지 못했다"
     if not want:
-        return [], "신설된 줄이 없다"
-    return (out, "") if want == got else ([], f"신설 {want}줄 가운데 {got}줄만 읽었다")
+        return [], "새로 적힌 줄이 없다"
+    return (out, "") if want == got else ([], f"새로 적힌 {want}줄 가운데 {got}줄만 읽었다")
 
 
 _SECTIONS = "용량주의 투여기간주의 효능군중복주의 노인주의 수유부주의 분할주의".split()
@@ -620,11 +630,15 @@ def _dur_info(doc: Doc) -> tuple[list[Entry], str]:
 
 # 「의약품 병용금기 성분 등의 지정에 관한 규정」 제2조: 별도 표시가 없으면 전신작용을 나타내는 제제에 적용한다.
 # 제품명에서 먹는 약·주사로 읽히는 것만 잇는다(점안·외용·질정·흡입은 원문에 그 제형이 적혀 있을 때만).
-SYSTEMIC = {"정제", "서방정", "장용정", "구강붕해정", "설하정", "박칼정", "특수정", "캡슐제", "서방캡슐", "주사제", "경구용 액제", "경구산제", "구강필름"}
+SYSTEMIC = {"정제", "서방정", "장용정", "구강붕해정", "설하정", "박칼정", "저작정", "특수정", "캡슐제", "서방캡슐", "주사제", "경구용 액제", "경구산제", "구강필름"}
 
 
 # 고시가 스스로 '별도의 표시가 없는 한 해당 유효성분의 염, 수화물 또는 이성체 등을 포함한다'고 적은 글만.
 SALTS_TOO = re.compile(r"유효성분의\s*염\s*,\s*수화물[^.]{0,20}포함한다")
+
+
+def says_salts(text: str) -> bool:
+    return bool(SALTS_TOO.search(re.sub(r"\s+", " ", text)))
 
 
 def _match(entries: Iterable[Entry], permits: Permits, salts: bool = False) -> tuple[list[Target], list[str], int]:
@@ -833,6 +847,26 @@ def consultation(doc: Doc) -> dict[str, str]:
     return {"law": law, "from": start, "until": until}
 
 
+def amended_rule(doc: Doc) -> dict[str, str]:
+    """예고문 첫머리의 '「규정」(식품의약품안전처고시 제2025-86호, 2025. 12. 23.)을 일부 개정' → 고치는 현행 규정. 하나로 읽히지 않으면 빈 것."""
+    text = re.sub(r"\s+", " ", doc.text)
+    got = {(name.strip(), f"{int(y)}-{int(n)}", _iso(*day)) for name, y, n, *day in re.findall(
+        rf"「([^」]+)」\s*\(\s*식품의약품안전처\s*고시\s*제\s*(\d{{4}})\s*-\s*(\d+)\s*호\s*,\s*{_DAY}\)\s*을?\s*(?:일부|전부)\s*개정", text)
+        if re.sub(r"\s", "", name) == _law(doc.title)}
+    # 예고가 뜻풀이(제3조)를 고치면 현행 문장을 그대로 믿지 않는다
+    if doc.kind != DRAFT_KIND or len(got) != 1 or re.search(r"제3조", text):
+        return {}
+    name, no, day = got.pop()
+    return {"name": name, "no": no, "date": day}
+
+
+def is_basis(rule: dict[str, str], doc: Doc) -> bool:
+    """doc 이 그 고시이고, 염·수화물을 포함한다는 문장이 본문에 있나."""
+    y, n = rule["no"].split("-")
+    return doc.complete and doc.date == rule["date"] and _law(doc.title) == re.sub(r"\s", "", rule["name"]) and says_salts(doc.text) \
+        and bool(re.search(rf"제\s*{y}\s*[-–]\s*{n}\s*호", doc.text))
+
+
 def judge(doc: Doc, permits: Permits) -> Result:
     title = re.sub(r"\s+", " ", doc.title).strip()
     if doc.source == "Federal Register":
@@ -845,7 +879,7 @@ def judge(doc: Doc, permits: Permits) -> Result:
         entries, why = (_dur_rule if DUR_RULE.search(title) else _dur_info)(doc)
         res = Result("hold", "ingredient", why, label=("성분별 주의정보", "Ingredient-specific cautions"))
         if entries:
-            salts = bool(SALTS_TOO.search(re.sub(r"\s+", " ", doc.text)))
+            salts = says_salts(doc.text) or doc.kind == DRAFT_KIND and bool(doc.basis)
             res.targets, res.unlinked, n = _match(entries, permits, salts)
             res.checks = {"rows": len(entries), "linked_names": n, "salts": salts}
             res.verdict, res.why = ("auto", "") if res.targets else ("hold", "허가 자료와 이름이 같은 성분이 없다")

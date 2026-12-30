@@ -79,6 +79,23 @@ class Rules(unittest.TestCase):
         self.assertTrue(r.SALTS_TOO.search("별도의 표시가 없는 한 해당 유효성분의 염, 수화물 또는 이성체 등을 포함한다."))
         self.assertFalse(r.SALTS_TOO.search("용매화물(수화물 포함)을 설명하는데 마그네슘염류 포함 제제"))
 
+    def test_changed_rows_are_read_with_the_new_ones(self):
+        """'연번 172, 203를 다음과 같이 하고, 연번 211, 212를 신설한다' 의 네 줄을 모두 읽는다. 한 줄이라도 모자라면 잇지 않는다."""
+        said = ("규정 일부를 다음과 같이 개정한다.\n별표 1에 연번 1385, 1386를 삭제하고, 연번 1681부터 1682까지를 각각 다음과 같이\n신설한다.\n1681\nA\nB\n1682\nC\nD\n"
+                "별표 2에 연번 172, 203를 다음과 같이 하고, 연번 211, 212를 각각 다음과 같이 신설한다.\n172\nClobazam\n1개월 이하(마취)\n정제\n36개월 미만\n주사제(2%)\n"
+                "203\nE\n3세 미만\n정제,\n캡슐제\n211\nF\n18세 미만\n정제\n212\nG\n18세 미만\n정제\n[첨부] 별표 3에 관한 의견서")
+        rows, why = r._dur_rule(doc("규정", said))
+        self.assertEqual((why, [(e.names[0], e.form) for e in rows]), ("", [("A", ""), ("B", ""), ("C", ""), ("D", ""), (
+            "Clobazam", "정제, 주사제(2%)"), ("E", "정제, 캡슐제"), ("F", "정제"), ("G", "정제")]))
+        for cut in ("212\nG", "211\nF", "203\nE"):
+            self.assertEqual(r._dur_rule(doc("규정", said.replace(cut, "x")))[0], [], cut)
+
+    def test_forms_in_names(self):
+        for name, form in {"가상츄정50밀리그램(실데나필)": "저작정", "가상(JK)정5밀리그램(타다라필)": "정제", "가상구강용해필름20mg(타다라필)": "구강필름"}.items():
+            self.assertEqual(r.forms_of(name), {form})
+            self.assertTrue(r.forms_of(name) <= r.SYSTEMIC, name)
+        self.assertEqual(r.wanted_forms("정제, 구강용해필름, 산제, 저작정, 구강붕해필름, 장용성캡슐제")[1], "")
+
     def test_other_fields_with_the_same_words(self):
         for t in ("의료기기 재평가(제2025-93호) 결과 공고", "건강기능식품 기능성 원료 재평가 공고", "임시마약류 지정 공고"):
             with self.subTest(t):

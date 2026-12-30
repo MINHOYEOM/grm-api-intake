@@ -34,6 +34,7 @@ from collections import defaultdict
 from html import unescape
 from pathlib import Path
 from typing import Any, Callable, Iterable
+from urllib.parse import quote
 
 import product_change_candidates as pcc
 import product_change_rules as rules
@@ -81,18 +82,27 @@ def board_list(board: str) -> list[tuple[str, str, str]]:
     return [read(n)[:3] for n in nodes or cm._atom_entries_from_root(root)]
 
 
+def list_rows(page_dir: str, page: bytes) -> list[tuple[str, str, str]]:
+    """목록 화면 한 쪽 [(제목, 주소, 날짜)]."""
+    out = []
+    for seq, title, rest in re.findall(r'view\.do\?seq=(\d+)[^"]*"[^>]*>(.*?)</a>(.*?)(?=view\.do\?seq=|</body)', page.decode("utf-8", "replace"), re.S):
+        day = re.search(r"20\d\d-\d\d-\d\d", rest)
+        title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title))).strip()
+        if day and title:
+            out.append((title, f"https://www.mfds.go.kr/brd/{page_dir}/view.do?seq={seq}", day.group(0)))
+    return out
+
+
 def board_pages(page_dir: str, since: dt.date, get: Callable[[str], bytes]) -> list[tuple[str, str, str]]:
     """목록 화면을 since 까지 넘겨 읽는다. 새 글 목록(약 두 달치)이 닿지 않을 때(오래 밀림·옛 글 채우기)만 쓴다."""
     out: dict[str, tuple[str, str, str]] = {}
     for n in range(1, BOARD_PAGES + 1):
-        page = get(f"https://www.mfds.go.kr/brd/{page_dir}/list.do?page={n}").decode("utf-8", "replace")
+        page = get(f"https://www.mfds.go.kr/brd/{page_dir}/list.do?page={n}")
         new = []
-        for seq, title, rest in re.findall(r'view\.do\?seq=(\d+)[^"]*"[^>]*>(.*?)</a>(.*?)(?=view\.do\?seq=|</body)', page, re.S):
-            day = re.search(r"20\d\d-\d\d-\d\d", rest)
-            title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title))).strip()
-            if day and title and seq not in out:
-                out[seq] = (title, f"https://www.mfds.go.kr/brd/{page_dir}/view.do?seq={seq}", day.group(0))
-                new.append(day.group(0))
+        for row in list_rows(page_dir, page):
+            if row[1] not in out:
+                out[row[1]] = row
+                new.append(row[2])
         if not new:
             raise ReadFail(f"{page_dir} 목록 {n}쪽이 비었다")
         if new[-1] < since.isoformat():      # 맨 위에 고정된 옛 글이 있어도 멈추지 않게 마지막 줄로 본다
@@ -126,6 +136,34 @@ def read_board_doc(doc: Doc, get: Callable[[str], bytes]) -> bool:
     return "fetch-fail" not in status
 
 
+def board_search(page_dir: str, word: str, get: Callable[[str], bytes]) -> list[tuple[str, str, str]]:
+    return list_rows(page_dir, get(f"https://www.mfds.go.kr/brd/{page_dir}/list.do?srchWord={quote(word)}&srchTp=0&page=1"))
+
+
+def find_basis(doc: Doc, get: Callable[[str], bytes]) -> bool:
+    """예고가 고치는 현행 규정을 고시 게시판에서 찾아 염 포함 문장을 확인하고 doc.basis 에 남긴다. 받지 못하면 False(다음 실행이 다시)."""
+    rule = rules.amended_rule(doc)
+    if not rule:
+        return True
+    import mfds_attachment as ma
+    try:
+        rows = [x for x in board_search("m_207", rule["name"], get) if x[2] == rule["date"]]
+    except ma.Blocked:
+        raise ReadFail("식약처가 요청을 막음") from None
+    except ma.FetchError:
+        return False
+    hits = []
+    for title, url, day in rows:
+        base = Doc("data0008-" + url.rsplit("=", 1)[1], "MFDS", "notice-final", day, title, url)
+        if not read_board_doc(base, get):
+            return False
+        if rules.is_basis(rule, base):
+            hits.append(base)
+    if len(hits) == 1:
+        doc.basis = {"title": hits[0].title, "date": hits[0].date, "url": hits[0].url}
+    return True
+
+
 def read_boards(since: dt.date, today: dt.date, skip: Callable[[Doc], bool], *, lister: Callable[[str], list] = board_list,
                 get: Callable[[str], bytes] | None = None) -> tuple[list[Doc], list[str]]:
     """(글들, 다 읽지 못한 까닭들). 목록을 못 읽으면 ReadFail."""
@@ -147,7 +185,7 @@ def read_boards(since: dt.date, today: dt.date, skip: Callable[[Doc], bool], *, 
             doc = Doc(f"{board}-{seq.group(1)}", "MFDS", kind, day, title, re.sub(r"^http:", "https:", url))
             if skip(doc):
                 continue
-            if needs_text(title) and not read_board_doc(doc, get):
+            if needs_text(title) and not (read_board_doc(doc, get) and (not rules.DUR_RULE.search(title) or find_basis(doc, get))):
                 if (today - dt.date.fromisoformat(day)).days <= GIVE_UP_DAYS:
                     late.append(f"{doc.id} 붙임을 받지 못했다")
                     continue
@@ -325,6 +363,9 @@ def to_signal(doc: Doc, res: Result, draft: dict[str, Any] | None = None) -> dic
     if doc.kind == rules.DRAFT_KIND:
         sig["kind"], sig["kind_en"] = f"행정예고, {res.label[0]}", f"Draft notice, {res.label[1][:1].lower()}{res.label[1][1:]}"
         sig["match_rule"]["draft"] = rules.consultation(doc)
+        if doc.basis and res.checks.get("salts"):
+            b = doc.basis               # 염·수화물까지 이은 근거: 예고가 고치는 현행 규정
+            sig["refs"] = [ref_of(doc), {"org": "식약처", "org_en": "MFDS", "text": b["title"], "date": b["date"], "url": b["url"], "basis": True}]
     if draft:
         sig["refs"] = [ref_of(doc), draft]
     if res.kind_code == "reevaluation":

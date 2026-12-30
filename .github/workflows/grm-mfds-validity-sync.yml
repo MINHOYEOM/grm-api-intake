@@ -64,6 +64,7 @@ jobs:
           if [ "$GRM_MODE" = "branch" ]; then
             # [임시] 가지 실행: 세 자료 키 확인 → 통하면 15111775 전체를 저장 없이 센다
             GRM_APPLY=false
+            export GRM_KEY_ENVS=DATA_GO_KR_SERVICE_KEY   # [임시] 12-31 기존 키로 세 자료가 통하는지 본다
             python mfds_validity_sync.py --mode probe --out probe_report.json > probe_stdout.txt || { cp probe_report.json validity_report.json; exit 2; }
             GRM_MODE=survey
           fi

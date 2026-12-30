@@ -139,7 +139,9 @@ def service_key() -> tuple[str, str]:
     Encoding 꼴(%2B·%3D 등)이 들어 있으면 풀어서 쓴다 — 두 번 인코딩되면 포털은 '등록되지 않은 키'라고 답한다.
     """
     from urllib.parse import unquote
-    for name in KEY_ENVS:
+    # GRM_KEY_ENVS 로 읽을 비밀값 이름(쉼표)을 고를 수 있다 — 키 확인 때 기존 키만 써 보려고
+    names = tuple(n.strip() for n in os.environ.get("GRM_KEY_ENVS", "").split(",") if n.strip() in KEY_ENVS) or KEY_ENVS
+    for name in names:
         k = os.environ.get(name, "").strip()
         if k:
             return (unquote(k) if "%" in k else k), name
@@ -483,10 +485,12 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
         out["ok"] = all(p["ok"] for p in out["probes"].values())
         # 대조(ok 에는 넣지 않는다): 같은 키로 기존 허가정보, 그리고 기존 키로 기존 허가정보(길이 성한지)
         ctrl = {"permit_with_this_key": probe_one("control", CONTROL[1], key, http_get=g)}
-        old = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
-        if old and key_name != "DATA_GO_KR_SERVICE_KEY":
-            from urllib.parse import unquote
-            ctrl["permit_with_old_key"] = probe_one("control", CONTROL[1], unquote(old) if "%" in old else old, http_get=g)
+        from urllib.parse import unquote
+        for other in KEY_ENVS:
+            ov = os.environ.get(other, "").strip()
+            if ov and other != key_name:
+                ctrl["permit_with_" + other] = probe_one("control", CONTROL[1], unquote(ov) if "%" in ov else ov, http_get=g)
+                out["other_key_shape"] = {other: key_shape(ov)}
         for c in ctrl.values():
             c.pop("date_samples", None); c.pop("keys", None); c.pop("dropped_keys", None)
         out["controls"] = ctrl

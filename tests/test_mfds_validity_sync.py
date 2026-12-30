@@ -191,6 +191,11 @@ class KeyAndAuth(unittest.TestCase):
         self.assertEqual(v.service_key(), ("NEWKEY", "DATA_GO_KR_SERVICE_KEY_2"))
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = " "
         self.assertEqual(v.service_key()[1], "DATA_GO_KR_SERVICE_KEY")
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
+        with mock.patch.dict(os.environ, {"GRM_KEY_ENVS": "DATA_GO_KR_SERVICE_KEY"}):
+            self.assertEqual(v.service_key(), ("OLDKEY", "DATA_GO_KR_SERVICE_KEY"))
+        with mock.patch.dict(os.environ, {"GRM_KEY_ENVS": "SOMETHING_ELSE"}):
+            self.assertEqual(v.service_key()[1], "DATA_GO_KR_SERVICE_KEY_2")
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "ab%2Bcd%3D%3D"          # Encoding 꼴은 풀어서 쓴다
         self.assertEqual(v.service_key(), ("ab+cd==", "DATA_GO_KR_SERVICE_KEY_2"))
 

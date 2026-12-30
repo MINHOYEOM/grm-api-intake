@@ -1037,5 +1037,27 @@ class MoveToAccountTest(unittest.TestCase):
         self.assertEqual(body.count("D.moveLocal"), 1)
 
 
+
+class RegisterTurnsOnMailTest(unittest.TestCase):
+    """12-30 등록과 알림 메일 동의를 한 화면에서 — 서버에 처음 등록하면 켠다. 고르는 칸은 없다."""
+
+    def test_first_server_registration_turns_mail_on(self):
+        pick = UI[UI.index("function pick(c, b)"):UI.index("var off = null;")]
+        self.assertIn("first = !company", pick)
+        self.assertIn("if (first) mailOn();", pick)
+        self.assertEqual(UI.count("mailOn();"), 2)          # 등록, 계정으로 옮기기
+        on = UI[UI.index("function mailOn()"):UI.index("function register()")]
+        self.assertIn("D.local() || (mail.d && mail.d.enabled)", on)   # 브라우저 저장·이미 켬은 건드리지 않는다
+        self.assertIn("setMail(true)", on)
+        self.assertNotIn("setMail(false)", on)
+
+    def test_consent_line_shows_only_where_mail_goes_on(self):
+        self.assertIn('T("등록하면 이 회사의 새 소식과 기한을 알림 메일로 받습니다"', UI)
+        line = UI[UI.index('T("이 브라우저에만 저장", "Saved in this browser only"))'):UI.index("mc-consent")]
+        self.assertIn(": company ? null :", line)
+
+    def test_still_no_checkbox(self):
+        self.assertNotIn("checkbox", UI)
+
 if __name__ == "__main__":
     unittest.main()

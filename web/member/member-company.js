@@ -255,7 +255,13 @@
   }
 
   // ── 회사 등록 ─────────────────────────────────────────────
-  // 이름을 치고 '등록' 한 번이면 끝난다. 고르거나 적게 하는 칸은 두지 않는다. 알림 메일은 첫 화면 아래에서만 켜고 끈다.
+  // 이름을 치고 '등록' 한 번이면 끝난다. 고르거나 적게 하는 칸은 두지 않는다.
+  // 서버에 처음 등록하면 알림 메일도 함께 켠다(등록 화면의 한 줄이 그 동의다). 끄기는 첫 화면 아래와 메일 하단에서.
+  // 회사를 바꿀 때·브라우저 저장일 때는 메일을 건드리지 않는다. 켜지 못해도 등록은 남는다(알림 메일 칸에 알린다).
+  function mailOn() {
+    if (D.local() || (mail.d && mail.d.enabled)) return;
+    setMail(true).catch(function () { /* 알림 메일 칸에 이미 알렸다 */ });
+  }
   function register() {
     var mine = turn, seq = 0, timer, busy = false, list = el("ul", { "class": "mc-cand" }), err = el("p", { "class": "mc-err", role: "alert" });
     var input = el("input", { id: "mc-co", type: "search", autocomplete: "off", spellcheck: "false", maxlength: "80", on: { input: function () {
@@ -288,11 +294,12 @@
     }
     function pick(c, b) {
       if (busy) return;
-      var who = user;
+      var who = user, first = !company;
       busy = true; b.setAttribute("aria-busy", "true"); b.textContent = T("저장 중", "Saving"); err.textContent = "";
       D.register(c.id).then(function (r) {
         if (who !== user) return;
         company = r.company; reg = "ok"; filter = blankFilter();
+        if (first) mailOn();
         if (mine === turn) go("signals");
       }).catch(function () {
         busy = false; b.removeAttribute("aria-busy"); b.textContent = T("등록", "Add");
@@ -308,7 +315,8 @@
           .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제하지 못했습니다. 다시 시도", "Could not remove. Try again"); });
       });
     }
-    put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only")) : null))),
+    put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only"))
+        : company ? null : el("span", { "class": "mc-consent" }, T("등록하면 이 회사의 새 소식과 기한을 알림 메일로 받습니다", "Adding a company turns on email alerts for its updates and deadlines"))))),
       company ? null : moveBox(mine),
       search("mc-co", T("회사 이름", "Company name in Korean"), input),
       err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
@@ -327,7 +335,7 @@
       });
     }
     b1 = button("mc-ok", T("계정에 저장", "Save to my account"), function () {
-      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); if (mine === turn) go("signals"); },
+      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); mailOn(); if (mine === turn) go("signals"); },
         T("옮기지 못했습니다. 아래에서 회사를 찾아 등록해 주세요", "Could not move it. Find the company below and add it"));
     });
     b2 = button("mc-lnk", T("저장하지 않고 지우기", "Delete without saving"), function () {

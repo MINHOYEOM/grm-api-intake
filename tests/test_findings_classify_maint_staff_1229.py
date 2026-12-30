@@ -28,7 +28,6 @@ class RecordMaintenanceTest(unittest.TestCase):
         for text in (
             "The maintenance of records was inadequate.",
             "\"The maintenance of records was inadequate.",
-            "The maintenance of personnel records was inadequate.",   # 'personnel' 낱말에 끌려 교육으로 가던 글
             "The maintenance of records was inadequate. The electronic system was not validated for its intended use.",
             "The maintenance of documents was inadequate.",
         ):

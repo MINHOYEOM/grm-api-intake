@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:36:36Z",
+ "generated_at": "2026-12-30T10:55:09Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52733985857,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T10:47:27Z",
+    "updatedAt": "2026-12-30T10:53:54Z",
+    "headBranch": "claude/member-signal-ema-nitrosamine-1230",
+    "displayTitle": "회원 시그널 참고 규제: EMA 니트로사민 허용량 표에 오른 성분 (239)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52733985857"
+   },
+   {
+    "databaseId": 52733718456,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T10:45:45Z",
+    "updatedAt": "2026-12-30T10:51:20Z",
+    "headBranch": "claude/member-signal-consign-cert-reexam-1230",
+    "displayTitle": "회원 시그널 — 위탁 제조소가 받은 처분, 자기 적합판정서 만료 예정, 재심사 종료 (238)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52733718456"
+   },
+   {
+    "databaseId": 52733286386,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T10:43:05Z",
+    "updatedAt": "2026-12-30T10:54:29Z",
+    "headBranch": "main",
+    "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐) (#2947)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52733286386"
+   },
+   {
     "databaseId": 52731557560,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T10:32:13Z",
-    "updatedAt": "2026-12-30T10:32:21Z",
+    "updatedAt": "2026-12-30T10:36:49Z",
     "headBranch": "claude/member-company-intro-cases-1230",
     "displayTitle": "회사 등록 소개 화면: 다른 회사 사례와 마약류 처분 예시",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52731557560"
@@ -249,39 +282,6 @@
     "headBranch": "feat/product-change-candidates-1230",
     "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52730613940"
-   },
-   {
-    "databaseId": 52729884026,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T10:21:44Z",
-    "updatedAt": "2026-12-30T10:34:54Z",
-    "headBranch": "main",
-    "displayTitle": "첫 화면 회원 기능 배너와 기능 소개 화면 /company/ (국·영) (#2956)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729884026"
-   },
-   {
-    "databaseId": 52729646839,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-30T10:20:17Z",
-    "updatedAt": "2026-12-30T10:22:00Z",
-    "headBranch": "main",
-    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위 (#2952)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729646839"
-   },
-   {
-    "databaseId": 52728674964,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T10:14:17Z",
-    "updatedAt": "2026-12-30T10:20:01Z",
-    "headBranch": "claude/member-signal-consign-cert-reexam-1230",
-    "displayTitle": "회원 시그널 — 위탁 제조소가 받은 처분, 자기 적합판정서 만료 예정, 재심사 종료 (238)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52728674964"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52735094742,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T10:54:31Z",
+    "updatedAt": "2026-12-30T10:54:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52735094742"
+   },
+   {
     "databaseId": 52731992984,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52727993185"
-   },
-   {
-    "databaseId": 52721597144,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T09:30:16Z",
-    "updatedAt": "2026-12-30T09:30:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52721597144"
    }
   ],
   "grm-findings-translate-apply.yml": [

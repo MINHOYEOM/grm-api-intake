@@ -81,12 +81,12 @@ class CopyTest(unittest.TestCase):
 
     def test_only_what_works_now(self):
         for w in words(member_intro._KO) + words(member_intro._EN):
-            for bad in ("우리 " + "회사", "우리 " + "제품", "확인함", "메일", "알림", "위탁", "판정서", "재심사", "새 규제", "mail", "alert", "contract", "certificate", "re-examination"):
+            for bad in ("우리 " + "회사", "우리 " + "제품", "확인함", "메일", "알림", "mail", "alert"):
                 self.assertNotIn(bad, w.lower())
 
     def test_labels_are_the_ones_on_my_page(self):
         ko, en = member_intro._KO, member_intro._EN
-        pairs = list(zip(ko["heads"], en["heads"])) + list(zip([r[0] for r in ko["signals"] + ko["cases"]], [r[0] for r in en["signals"] + en["cases"]]))
+        pairs = list(zip(ko["heads"], en["heads"])) + list(zip([r[0] for r in ko["signals"]], [r[0] for r in en["signals"]]))
         pairs += list(zip([r[0] for r in ko["licence"][1]], [r[0] for r in en["licence"][1]]))
         pairs += [(ko["active"][0], en["active"][0]), (ko["licence"][0], en["licence"][0]),
                   (ko["find"]["title"], en["find"]["title"]), (ko["find"]["label"], en["find"]["label"]), (ko["find"]["button"], en["find"]["button"])]
@@ -95,13 +95,14 @@ class CopyTest(unittest.TestCase):
             self.assertIn(f'T("{a}", "{b}")', UI)
         kinds = {r[0] for r in ko["signals"]}
         self.assertEqual({r[0] for r in ko["banner"]["rows"]} - kinds, set())
+        self.assertEqual({r[0] for r in ko["hits"][1]} - kinds, set())
         for row in ko["products"]:
             self.assertEqual(set(row[3].split(", ")) - kinds, set())
 
     def test_other_company_cases_read_like_my_page(self):
         # 수는 마이페이지 caseCount 와 같은 꼴, 범위(12개월, 주성분·제형)는 236 이 자르는 그대로
         self.assertIn('T("회수 " + N(n) + "건, 업체 " + N(f) + "곳"', UI)
-        ko, en = member_intro._KO["cases"], member_intro._EN["cases"]
+        ko, en = ([r for r in d["signals"] if r[0] == k] for d, k in ((member_intro._KO, "다른 회사 사례"), (member_intro._EN, "Cases at other companies")))
         self.assertRegex(ko[0][2], r"^회수 \d+건, 업체 \d+곳$")
         self.assertRegex(en[0][2], r"^\d+ recalls, \d+ companies$")
         for text, need in ((ko[0][3], ("주성분·제형이 같은", "최근 12개월", "사유")), (en[0][3], ("Same active ingredients and form", "past 12 months", "reason"))):
@@ -111,6 +112,25 @@ class CopyTest(unittest.TestCase):
             page = draw("company.html", lang, True, rel_root="../", nav_active="company")
             self.assertIn(f'<span class="k">{rows[0][0]}</span>', page)
             self.assertIn(rows[0][2], page)
+
+    def test_new_kinds_use_the_words_the_server_sends(self):
+        # 위탁 제조소 처분·적합판정서·재심사(238), EMA 표(239)의 제목은 마이그레이션이 만드는 글과 같다
+        sql = "".join(next((WEB_DIR / "migrations").glob(f"{n}_*.sql")).read_text(encoding="utf-8") for n in (238, 239))
+        ko, en = (" | ".join(r[2] for r in d["signals"]) for d in (member_intro._KO, member_intro._EN))
+        for text, words_ in ((ko, ("위탁 제조소 ", " GMP 적합판정서 만료 예정", "재심사 종료", "유럽 EMA 니트로사민 허용량 표에 오른 성분: ")),
+                             (en, ("Contract manufacturer ", "GMP certificate expiry", ", finished products", "Re-examination period ends", "Listed in the EMA nitrosamine intake table: "))):
+            for w in words_:
+                self.assertIn(w, sql)
+                self.assertIn(w, text)
+        self.assertIn('T("맡긴 제품 " + N(n) + "개", cnt(n, "product") + " made there under contract")', UI)
+        self.assertIn('T("성분이 같은 제품 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient")', UI)
+
+    def test_product_table_agrees_with_the_lists_below(self):
+        for d in (member_intro._KO, member_intro._EN):
+            low = lambda x: x.lower()   # noqa: E731
+            self.assertLessEqual(len(d["signals"]), 8)
+            self.assertEqual([low(k) for k, _, _ in d["hits"][1]], low(d["products"][0][3]).split(", "))
+            self.assertTrue(d["hits"][0].replace("시그널 ", "").startswith(str(len(d["hits"][1]))))
 
     def test_examples_say_so_and_korean_names_are_marked(self):
         for lang, mark in (("ko", "예시 화면"), ("en", "Example")):

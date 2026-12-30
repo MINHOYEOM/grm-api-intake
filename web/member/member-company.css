@@ -67,7 +67,7 @@ a.mc-fi[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:600}
 .mc-ln{border-top:1px solid var(--line-2);container-type:inline-size}
 .mc-ln li{display:grid;grid-template-columns:6.5em 8.5em minmax(0,1fr) auto;gap:4px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .mc-ln time{font-weight:600;color:var(--ink);white-space:nowrap}
-.mc-lk,.mc-lr{font-size:14.5px;color:var(--muted)}.mc-lr{text-align:right;white-space:nowrap}
+.mc-lk,.mc-lr{font-size:14.5px;color:var(--muted)}.mc-lr{text-align:right;white-space:nowrap}.mc-lo{color:var(--ink);font-weight:600}
 .mc-lt .mc-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:17px;font-weight:600;line-height:1.5;padding:0;overflow-wrap:anywhere}
 .mc-lt .mc-t .mc-t3{display:inline}
 .mc .mc-l1{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere}

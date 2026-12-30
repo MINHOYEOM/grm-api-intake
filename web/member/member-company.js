@@ -503,6 +503,13 @@
     var days = b.list.map(function (g) { return g.published; }).join(", ");
     return (b.list.every(function (g) { return /개정/.test(g.title); }) ? T("개정 " + N(n) + "회: ", cnt(n, "amendment") + ": ") : T("공고 " + N(n) + "회: ", cnt(n, "notice") + ": ")) + days;
   }
+  // 종류 칸 — 다른 회사 것은 '다른 회사 회수'처럼 적어 회사 자신의 회수·처분과 갈린다
+  function rowKind(b) {
+    var g = b.g, k = String(g.kind || "").trim();
+    if (b.sort === "cases" && k === "회수") return T("다른 회사 회수", "Recall at another company");
+    if (b.sort === "cases" && k === "행정처분") return T("다른 회사 처분", "Action at another company");
+    return under(g) ? KIND[sortOf(g)] : b.sort === "regs" && !g.auto ? tx(g, "src") : tx(g, "kind") || sortName(b.sort);
+  }
   // 목록 한 줄 — 날짜, 종류, 제목(원문 그대로 두 줄까지), 까닭 한 줄, 남은 날이나 제품 수
   function line(b) {
     var g = b.g, w = near(b), all = together(b), day = w ? w.at : when(g)[0], sub = [], n = all.length, p, why1 = null;
@@ -516,7 +523,7 @@
     if (w && n) sub.push([ko("span", "", all[0].product.name), n > 1 ? T(" 외 " + N(n - 1) + "개", " and " + N(n - 1) + " more") : null]);
     if (!b.many && g.off.length) sub.push(ko("span", "", g.off.join(", ")));
     if (!w && g.due) sub.push(when(g)[1]);
-    return el("li", { "class": w && w.hot ? "mc-u" : null }, el("time", { datetime: day }, day), el("span", { "class": "mc-lk" }, under(g) ? KIND[sortOf(g)] : b.sort === "regs" && !g.auto ? tx(g, "src") : tx(g, "kind") || sortName(b.sort)),
+    return el("li", { "class": w && w.hot ? "mc-u" : null }, el("time", { datetime: day }, day), el("span", { "class": "mc-lk" + (b.sort === "own" ? " mc-lo" : "") }, rowKind(b)),
       el("div", { "class": "mc-lt" }, link("mc-t", "signal", b.id, setTitle(b), "open|" + b.id), setKo(b), sub.map(function (x) { return el("small", null, x); }), why1 ? el("small", { "class": "mc-l1" }, why1) : null),
       el("span", { "class": "mc-lr" }, w ? w.text : n ? T("제품 " + N(n) + "개", cnt(n, "product")) : ""));
   }

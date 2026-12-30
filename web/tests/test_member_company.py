@@ -497,6 +497,12 @@ class StateTest(unittest.TestCase):
         for part in ("b.list.map(function (g)", "original(g)", "prods(g, all, 12)", "because(g)", "g.published"):
             self.assertIn(part, body)
 
+    def test_a_recall_elsewhere_is_not_labelled_like_an_own_recall(self):
+        body = UI[UI.index("function rowKind(b)"):UI.index("function line(b)")]
+        self.assertIn('b.sort === "cases" && k === "회수") return T("다른 회사 회수", "Recall at another company")', body)
+        self.assertIn('b.sort === "cases" && k === "행정처분") return T("다른 회사 처분", "Action at another company")', body)
+        self.assertIn('(b.sort === "own" ? " mc-lo" : "")', UI)
+
     def test_the_period_of_an_action_is_read_from_its_text(self):
         got = _pure("""const a = (title, lines, x) => P.period(Object.assign({ own: true, kind_code: "action", title, lines: (lines || []).map(t => ({ text: t })) }, x));
           console.log(JSON.stringify([a("[행정처분] 가상 업무정지 1개월(2026.11.9.~2026.12.8.) — 예시제약"), a("x", ["제조업무정지(2026-11-18 ~ 2026-12-02)", "제조업무정지(2026. 12. 3. ~ 2027. 1. 2.)"]), a("[행정처분] 경고 — 예시제약"), a("업무정지(2026.11.9.~2026.12.8.)", [], { own: false })]));""")

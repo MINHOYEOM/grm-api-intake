@@ -236,6 +236,33 @@ class Essential(unittest.TestCase):
         self.assertEqual((list(got), "리포좀 제제 1품목" in why), (["300000000"], True))
         self.assertEqual(r._essential_link("리포좀화 암포테리신B 주사제", pm)[0], {})          # 앞에 붙은 말은 읽지 않고 이슈로 보낸다
 
+    def test_a_combination_needs_every_ingredient(self):
+        """'가-나 주사제' = 복합제. 이름마다 글자 그대로 같은 성분이 있고, 그 성분이 모두 들고 다른 성분은 없는 품목만."""
+        a, b = "폴리트로핀알파(재조합인간난포자극호르몬)", "루트로핀알파(인황체형성호르몬)(유전자재조합)"
+        pm = shelf(("퍼고베리스주", [b, a], ""), ("고날에프주", [a], ""), ("루베리스주75아이유", [b], ""), ("가상복합주", [a, b, "다카르바진"], ""))
+        self.assertEqual(list(r._essential_link(f"{a}-{b} 주사제", pm)[0]), ["300000000"])
+        self.assertEqual(r._essential_link(f"{a}-없는성분 주사제", pm), ({}, "허가 자료에 같은 이름이 없다"))
+        self.assertEqual(r._essential_link("디-페니실라민 주사제", pm)[0], {})                 # 이름 안의 '-'
+
+    def test_confirmed_rows_are_added_to_what_the_rule_finds(self):
+        """이름이 달라 규칙이 못 잇는 줄만 확인한 품목으로 더한다. 규칙이 이은 품목은 그대로 남는다."""
+        text = self.HEAD + "1\n다카르바진 주사제\n악성흑색종\n신규\n2\n가나 캡슐제\n빈혈\n신규\n"
+        d = doc("국가필수의약품 지정 공고", text)
+        d.page = "식품의약품안전처 공고 제2025-484호"
+        d.url = "https://www.mfds.go.kr/brd/m_76/view.do?seq=16149"
+        pm = shelf(("디티아이주(다카르바진)", ["다카르바진"], ""), ("가나다캡슐", ["가나장용펠렛"], ""))
+        link = {"doc": d.id, "notice": "2025-484", "kind": "국가필수의약품", "kind_en": "x", "rows": ["가나 캡슐제"],
+                "quotes": [{"at": "연번 2", "text": "가나 캡슐제 빈혈 신규"}],
+                "targets": [{"seq": "300000001", "name": "가나다캡슐", "ingredient": "가나장용펠렛", "notes": ["가나장용펠렛"]}]}
+        self.assertEqual([t.seq for t in r.judge(d, pm).targets], ["300000000"])
+        got = r.reviewed(d, pm, link)
+        self.assertEqual(([(t.seq, t.role, t.no) for t in got.targets], got.unlinked, got.rule), ([("300000000", "main", 1), ("300000001", "note", 2)], [], "essential"))
+        self.assertEqual(got.summary, r.judge(d, pm).summary)
+        for bad in ({"notice": "2025-485"}, {"quotes": [{"at": "연번 2", "text": "없는 문장"}]}, {"targets": [{**link["targets"][0], "ingredient": "다른성분"}]}):
+            got = r.reviewed(d, pm, {**link, **bad})
+            self.assertEqual(([t.seq for t in got.targets], len(got.unlinked) > 0), (["300000000"], True), bad)
+        self.assertEqual([t.seq for t in r.reviewed(d, pm, {k: v for k, v in link.items() if k != "rows"}).targets], ["300000001"])   # rows 가 없으면 확인한 품목이 전부다
+
     def test_a_salt_is_not_widened(self):
         """'실데나필시트르산염'은 그 염만이다. 염기 이름으로 허가된 품목과 다른 염은 잇지 않는다."""
         self.assertEqual({self.PM.codes[c] for c in self.PM.lookup_plain("실데나필시트르산염")}, {"실데나필시트르산염"})

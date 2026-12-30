@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-29",
+ "measured_on": "2026-12-30",
  "window_days": 60,
  "totals": {
-  "items": 485
+  "items": 483
  },
  "by_source": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "v": "MFDS",
-   "c": 82
+   "c": 85
   },
   {
    "v": "Federal Register",
-   "c": 66
+   "c": 64
   },
   {
    "v": "ECA Academy",
@@ -24,15 +24,15 @@
   },
   {
    "v": "EMA",
-   "c": 50
+   "c": 49
   },
   {
    "v": "Health Canada",
-   "c": 26
+   "c": 25
   },
   {
    "v": "ISPE",
-   "c": 19
+   "c": 18
   },
   {
    "v": "WHO",
@@ -48,6 +48,125 @@
   }
  ],
  "items": [
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "마이크로니들 의약품 위험성 평가 사례집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16083"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "마이크로니들 의약품 품질 시험방법 정보자료집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16082"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "ICH Q3E 기반 의약품 추출물 및 침출물 평가 사례집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16072"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "건강기능식품 제조업 영업허가 매뉴얼",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16069"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 개발 지원 자료집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16081"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 구연산제이철수화물캡슐제",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16070"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 덱사메타손 서방이식제(유리체강내주사)",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16074"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 메살라진 서방정",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16071"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 부데소니드, 포르모테롤푸마르산염수화물 흡입에어로솔제",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16076"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 브린졸라미드 현탁점안제",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16079"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 팔리페리돈팔미테이트 서방주사제",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16075"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 펜토산폴리설페이트나트륨 캡슐",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16073"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 프레드니솔론아세테이트 현탁점안제",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16080"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 플루티카손프로피오네이트 흡입분말제",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16078"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-29",
+   "title": "복합제네릭 동등성 가이드라인 - 플루티카손프로피오네이트, 살메테롤지나포산염 흡입분말제",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16077"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-29",
+   "title": "식품·의약품 등 안전사고 주요상황 대응매뉴얼",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15329"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-29",
+   "title": "「의약품 등의 허가 등에 관한 수수료 규정」일부개정 고시 알림(제2026-102호, 2026.12.29.)",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15229"
+  },
   {
    "source": "Federal Register",
    "source_kind": "Notice",
@@ -3309,139 +3428,6 @@
    "published_date": "2026-10-31",
    "title": "Invitation to a Webinar on managing reportable changes",
    "official_url": "https://extranet.who.int/prequal/news/invitation-webinar-managing-reportable-changes"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "news",
-   "published_date": "2026-10-30",
-   "title": "Meeting highlights from the Pharmacovigilance Risk Assessment Committee (PRAC) 26 - 29 October 2026",
-   "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-pharmacovigilance-risk-assessment-committee-prac-26-29-october-2026"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-30",
-   "title": "Drugs for Human Use; Drug Efficacy Study Implementation: Estrogen-Androgen Fixed-Combination Drug Products; Third Extension of Effective Date of Final Resolution of Drug Efficacy Study Implementation 7661",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/30/2026-22175/drugs-for-human-use-drug-efficacy-study-implementation-estrogen-androgen-fixed-combination-drug"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-30",
-   "title": "Essential Drug Delivery Performance Characteristics for Devices Intended To Deliver Drugs and Biological Products; Revised Draft Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/30/2026-22203/essential-drug-delivery-performance-characteristics-for-devices-intended-to-deliver-drugs-and"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-30",
-   "title": "[HC] Equate Ultra Strength Antacid Chewable Tablet: may contain foreign matter (metal fragments)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/equate-ultra-strength-antacid-chewable-tablet-may-contain-foreign-matter-metal"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-30",
-   "title": "Beyond the Dashboard: Bringing Visual Intelligence to Pharma Operations",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/beyond-dashboard-bringing-visual-intelligence-pharma-operations"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "A형 간염 백신 품질 및 안전성·유효성 평가 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15983"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "바이오 무균의약품 제조 규정 적용 사례집",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15985"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "보툴리눔 독소제제 자가 기준 및 시험방법 작성 해설서",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15986"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "오가노이드 기반 세포치료제의 임상시험 시 품질 및 비임상 평가 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15989"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "의약품의 점자표시 등에 대한 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15979"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "일본뇌염 백신 품질평가 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15981"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "폐렴구균 단백접합 백신 품질 및 안전성·유효성 평가 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15984"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "한약(생약)제제 GMP 질의응답집(민원인 안내서)",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15982"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "환자경험자료에 기반한 의약품 허가심사 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15980"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-30",
-   "title": "희귀질환 대상 유전자치료제 개발 시 품질, 비임상 및 임상 평가 고려사항",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15988"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-30",
-   "title": "디지털융합의약품 심사 업무절차서",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15312"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-30",
-   "title": "의약품등 회수·폐기 처리 운영 지침",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15313"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "regulation-final",
-   "published_date": "2026-10-30",
-   "title": "「의약품의 품목허가·신고·심사 규정」 일부개정 고시 알림",
-   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15203"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "regulation-final",
-   "published_date": "2026-10-30",
-   "title": "「한약(생약)제제 등의 품목허가·신고에 관한 규정」 일부개정고시(식품의약품안전처 고시 제2026-73호)",
-   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15202"
   }
  ]
 }

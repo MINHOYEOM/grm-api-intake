@@ -60,6 +60,15 @@ class Rows(unittest.TestCase):
             self.assertEqual(len(set(keys)), 2)
             self.assertTrue(all(k.startswith("1-1#") for k in keys))
 
+    def test_firm_counts_one_line_per_permit(self):
+        def row(src, key, permit, flag, country="US"):
+            return {"source": src, "product_key": key, "country": country, "holder_key": "acme", "permit_no": permit,
+                    "is_active": True, "is_original_packager": flag}
+        rows = {"us_ndc": [row("us_ndc", "1", "NDA1", True), row("us_ndc", "2", "NDA1", False), row("us_ndc", "3", "M012", True),
+                           row("us_ndc", "4", "ANDA9", False)],
+                "us_drugsfda": [row("us_drugsfda", "NDA1-001", "NDA1", None)], "eu_ema": [row("eu_ema", "E", "EMEA/1", None, "EU")]}
+        self.assertEqual(fp.firm_bases(rows), [["EU", "acme", ["EMEA/1"], 0, 0], ["US", "acme", ["NDA1"], 1, 1]])
+
     def test_repackager_is_read_from_the_source_flag_only(self):
         self.assertIs(fp.ndc_row(NDC, {})["is_original_packager"], True)
         self.assertIs(fp.ndc_row({**NDC, "openfda": {"unii": ["U1"]}}, {})["is_original_packager"], False)

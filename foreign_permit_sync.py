@@ -341,6 +341,26 @@ def stats(rows: list[dict]) -> dict[str, Any]:
             "json_bytes": sum(len(json.dumps(r, ensure_ascii=False).encode()) for r in rows)}
 
 
+def permit_base(country: str, permit_no: str | None) -> str | None:
+    """246 foreign_permit_base 와 같은 규칙. OTC monograph 의 M012 같은 번호는 허가번호가 아니다."""
+    return permit_no if country != "US" or re.match(r"(NDA|ANDA|BLA)[0-9]+$", permit_no or "") else None
+
+
+def firm_bases(rows: dict[str, list[dict]]) -> list[list]:
+    """회사별 허가번호 목록 [나라, holder_key, [허가번호], 허가번호 없는 제품 수, 원 포장 표시가 전혀 없는 줄 수]."""
+    by: dict[tuple, dict[tuple, list]] = collections.defaultdict(lambda: collections.defaultdict(list))
+    for s in SOURCES:
+        for r in rows[s]:
+            if r["is_active"] and r["holder_key"]:
+                b = permit_base(r["country"], r["permit_no"])
+                by[(r["country"], r["holder_key"])][(b, None if b else r["product_key"])].append(r["is_original_packager"])
+    out = []
+    for (c, h), g in sorted(by.items()):
+        own = [k for k, f in g.items() if not all(x is False for x in f)]
+        out.append([c, h, sorted(b for b, _k in own if b), sum(not b for b, _k in own), len(g) - len(own)])
+    return out
+
+
 def duplicate_stats(ndc: list[dict], today: str) -> dict[str, Any]:
     """같은 product_ndc 가 여러 줄일 때 어느 칸이 다른지. 하나를 고르거나 합치는 규칙의 근거."""
     by: dict[str, list[dict]] = collections.defaultdict(list)
@@ -484,6 +504,7 @@ def main(argv: list[str] | None = None) -> int:
                             f.write(json.dumps(r, ensure_ascii=False) + "\n")
                 (d / "firms.json").write_text(json.dumps([x for s in SOURCES for x in firms(rows[s])], ensure_ascii=False),
                                               encoding="utf-8")
+                (d / "firm_bases.json").write_text(json.dumps(firm_bases(rows)), encoding="utf-8")
                 (d / "ema_substances.json").write_text(json.dumps(
                     [{k: r[k] for k in ("product_key", "product_name", "generic_name", "ingr_names", "is_active")}
                      for r in rows["eu_ema"]], ensure_ascii=False), encoding="utf-8")

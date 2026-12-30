@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T03:29:50Z",
+ "generated_at": "2026-12-30T03:37:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52670139778,
+    "databaseId": 52672128700,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T03:35:07Z",
+    "updatedAt": "2026-12-30T03:37:24Z",
+    "headBranch": "claude/member-company-local-1230",
+    "displayTitle": "마이페이지: GRM_MEMBER_COMPANY=local — 회사 선택을 브라우저에만(회원 저장 함수 0회)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52672128700"
+   },
+   {
+    "databaseId": 52670139778,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T03:20:38Z",
-    "updatedAt": "2026-12-30T03:22:01Z",
+    "updatedAt": "2026-12-30T03:32:50Z",
     "headBranch": "main",
     "displayTitle": "통합 검색: 낱말·조항 검색을 search_term_rows 한 번으로 묻는다 (231 을 쓰는 화면) (#2930)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52670139778"
@@ -271,17 +282,6 @@
     "headBranch": "claude/findings-groups-ui-1230",
     "displayTitle": "지적 검색: 두 낱말로 찾기와 업체로 좁혀 찾기 (232 적용 뒤)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52668973413"
-   },
-   {
-    "databaseId": 52668940154,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-30T03:11:51Z",
-    "updatedAt": "2026-12-30T03:20:41Z",
-    "headBranch": "main",
-    "displayTitle": "조항 사례 15건의 국문 구절을 새 국문에 맞춘다 (자료 갱신 묶음보다 먼저) (#2928)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52668940154"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52671820400,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T03:32:52Z",
+    "updatedAt": "2026-12-30T03:35:47Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52671820400"
+   },
+   {
     "databaseId": 52670151713,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665841705"
-   },
-   {
-    "databaseId": 52665263753,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T02:44:30Z",
-    "updatedAt": "2026-12-30T02:46:10Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665263753"
    }
   ],
   "grm-findings-translate-apply.yml": [

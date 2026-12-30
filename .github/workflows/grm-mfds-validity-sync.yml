@@ -9,10 +9,6 @@ name: GRM MFDS 품목 유효기간 받기
 on:
   schedule:
     - cron: '7 10 * * *'
-  # [임시] 새 워크플로는 main 에 들어가기 전에는 dispatch 할 수 없다. 이 가지에 push 하면 읽기만 한 번 돈다(probe → 통하면 survey). 합치기 전에 뺀다. (04:20 재시도)
-  push:
-    branches: [claude/mfds-permit-validity-1231]
-    paths: ['.github/workflows/grm-mfds-validity-sync.yml', 'mfds_validity_sync.py']
   workflow_dispatch:
     inputs:
       mode:
@@ -31,7 +27,7 @@ permissions:
 jobs:
   sync:
     if: >-
-      github.event_name == 'workflow_dispatch' || github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'schedule' && vars.ENABLE_MFDS_VALIDITY_SYNC == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -57,17 +53,10 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # schedule 이벤트엔 inputs 가 빈 문자열 → 예약 실행은 full 저장
-          GRM_MODE: ${{ inputs.mode || (github.event_name == 'push' && 'branch') || 'full' }}
+          GRM_MODE: ${{ inputs.mode || 'full' }}
           GRM_APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
         run: |
           set -o pipefail
-          if [ "$GRM_MODE" = "branch" ]; then
-            # [임시] 가지 실행: 세 자료 키 확인 → 통하면 15111775 전체를 저장 없이 센다
-            GRM_APPLY=false
-            export GRM_KEY_ENVS=DATA_GO_KR_SERVICE_KEY   # [임시] 12-31 기존 키로 세 자료가 통하는지 본다
-            python mfds_validity_sync.py --mode probe --out probe_report.json > probe_stdout.txt || { cp probe_report.json validity_report.json; exit 2; }
-            GRM_MODE=survey
-          fi
           ARGS=(--mode "$GRM_MODE" --out validity_report.json)
           case "$GRM_MODE" in
             survey|probe) ;;
@@ -94,9 +83,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mfds-validity-report
-          path: |
-            validity_report.json
-            probe_report.json
+          path: validity_report.json
           retention-days: 14
           if-no-files-found: warn
 

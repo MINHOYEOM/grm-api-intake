@@ -317,11 +317,11 @@ def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) ->
     text = resp.text or ""
     res["http"] = resp.status_code
     why = auth_reason(text[:2000])
+    res["codes"] = sorted(set(_CODE_WORD.findall(text[:1500])) - _NOT_CODES)[:8]
     if why or resp.status_code in (401, 403):
         res["error"] = why or f"HTTP {resp.status_code}"
         res["auth"] = True
         return res
-    res["codes"] = sorted(set(_CODE_WORD.findall(text[:1500])) - _NOT_CODES)[:8]
     try:
         data = _xml_to_dict(text) if text.lstrip().startswith("<") else resp.json()
         res["format"] = "xml" if text.lstrip().startswith("<") else "json"

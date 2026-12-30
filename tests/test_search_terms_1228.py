@@ -81,6 +81,7 @@ class TermSearchTests(unittest.TestCase):
 
     def go(self, q: str, **extra) -> dict:
         h = H.replace("  return resp(404, {});\n}", REST, 1)
+        h = h.replace("fetch(u, o) {", "fetch(u, o) {\n  if (/rpc.findings_search/.test(u)) calls.push('그때 보인 글 ' + snap().hits);", 1)
         h = h.replace("hits: $('sr-hits')", "texts: $('sr-hits').children.filter(c => c.className === 'sr-hit').map(c => c.textContent), hits: $('sr-hits')", 1)
         lang = extra.pop("lang", "ko")
         i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
@@ -246,6 +247,13 @@ class OneCallTests(TermSearchTests):
 
     def test_too_wide_goes_to_the_server_count(self) -> None:
         self.assertTrue(any(c.startswith("findings_search") for c in self.go("안정성시험", rpc="wide")["calls"]))
+
+    def test_too_wide_shows_the_first_page_while_counting(self) -> None:
+        """건수를 묻는 동안 이미 받은 글을 보이고, 그 글을 지웠다 다시 그리지 않는다."""
+        rows = [(f"w{i}", "FDA", f"2026-10-0{i}", "안정성시험을 하지 않았다.", "No stability testing.", [], []) for i in range(1, 6)]
+        at = lambda r: [c for c in r["calls"] if c.startswith("그때 보인 글 ")][:1]   # 건수를 처음 물을 때
+        self.assertEqual(at(self.go("안정성시험", rows=rows, rpc="wide")), ["그때 보인 글 5"])
+        self.assertEqual(at(self.go("안정성시험", rows=rows[:2], rpc="wide")), ["그때 보인 글 0"])   # 한 화면이 안 되면 기다린다
 
 
 class SynonymFileTests(unittest.TestCase):

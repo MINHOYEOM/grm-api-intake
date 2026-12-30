@@ -780,12 +780,16 @@
     });
   }
 
+  var keepHits = false;   // 너무 넓은 말의 건수를 묻는 동안 먼저 그린 글을 지우지 않는다
   function runHits(sq, basisNote, textOnly, alts, none) {
-    var seq = ++runSeq;
-    hitsEl.textContent = "";
-    noteEl.hidden = false;
-    noteBox("");
-    noteEl.textContent = _t("지적 문장 검색 중");
+    var seq = ++runSeq, kept = keepHits;
+    keepHits = false;
+    if (!kept) {
+      hitsEl.textContent = "";
+      noteEl.hidden = false;
+      noteBox("");
+      noteEl.textContent = _t("지적 문장 검색 중");
+    }
     setBusy(true);
     allA.href = explorerHref(sq, textOnly);
     advA.href = explorerHref(sq, textOnly);
@@ -821,6 +825,7 @@
     }).then(function (d) {
       if (!d || seq !== runSeq) return;
       setBusy(false);
+      if (barEl) barEl.style.visibility = "";
       hitsEl.textContent = "";
       hitsH.textContent = _t("지적 문장 {n}건", { n: fmt(d.totals.findings) });
       renderFilters(d, rerun);
@@ -880,6 +885,7 @@
     }).catch(function () {
       if (seq !== runSeq) return;
       setBusy(false);
+      if (barEl) barEl.style.visibility = "";
       hitsEl.textContent = "";
       failNote(rerun);
     });
@@ -946,10 +952,14 @@
       var clause = groups.some(function (g) { return g.k; }), one = groups.length === 1;
       fillText(rows, d.first, false);
       // 첫 화면은 서버가 골라 준 글에서 고른다. 낱말 검색은 화면에 보이는 말에 그 낱말이 모두 있는 글만, 한 낱말이면 경고서한은 뒤로(종전과 같은 기준).
-      fillText(rows, clause ? d.first : d.first.filter(function (x) {
+      var top = clause ? d.first : d.first.filter(function (x) {
         return !(one && x.document_type === "warning-letter") && groups.every(function (g) { return findMarks(_bodyText(x), [g]).length; });
-      }).slice(0, one ? WINDOW : WIDE), true);
-      if (d.n >= MAXROWS) rows.wide = true;   // 너무 넓은 말 — 종전 검색(서버가 센다)으로
+      }).slice(0, one ? WINDOW : WIDE);
+      fillText(rows, top, true);
+      if (d.n >= MAXROWS) {   // 너무 넓은 말 — 건수는 종전 검색(서버가 센다)이 준다. 그동안 받은 글을 먼저 보인다
+        rows.wide = true;
+        if (ahead && ahead !== true && top.length >= READY) { fillText(top, top, true); ahead(top); }
+      }
       return rows;
     });
   }
@@ -1087,10 +1097,10 @@
       return { seq: seq, sort: true, window: g.length > 1 ? WIDE : WINDOW, typed: g.some(function (x) { return x.k; }) ? null : { a: [g.map(function (x) { return x.w; }).join(" ").toLowerCase()] }, groups: g,
         soft: plan.groups.filter(function (x) { return x.soft; }), name: function (x) { return x.firm_name; } };
     }
-    var bare = !state.agency && !state.source && !state.period && !state.sort;
+    var bare = !state.agency && !state.source && !state.period && !state.sort, drawn = false;
     termRows(groups, plan, bare && function (t) {
       if (seq !== runSeq) return;
-      var o = opts(groups); o.preview = true;
+      var o = opts(groups); o.preview = drawn = true;
       rowList(t, o);
     }).then(function (rows) {
       if (seq !== runSeq) return;
@@ -1103,7 +1113,8 @@
       });
     }).then(function (r) {
       if (seq !== runSeq) return;
-      if (barEl) barEl.style.visibility = "";
+      keepHits = !!r && !!r.rows.wide && drawn;
+      if (barEl && !keepHits) barEl.style.visibility = "";
       if (!r || r.rows.wide) { allA.hidden = false; none(!r); return; }
       logTerm(r.rows.length);
       var used = r.groups === groups ? "" : fixed(from, r.to || r.groups.map(function (g) { return g.w; }).join(" "));

@@ -5,6 +5,7 @@
 12-30 바꿈: 옛 원칙 '회사·제품·공고 이름은 메일에 넣지 않는다'는 처리방침 예고문에 이 내용이 실리는 것을 전제로 거뒀다.
 그대로인 것: 링크는 마이페이지 하나와 알림 끄기 하나뿐이고 주소에 회사·제품·소식·회원 번호를 넣지 않는다.
 발송 기록 표와 공개 실행 기록에는 제목·제품을 남기지 않는다. 영문 값이 없으면 원문(국문) 그대로 두고 지어서 옮기지 않는다.
+영문 제목이 없는 소식은 영문 종류 이름을 제목으로, 국문 원제목을 그 아래 줄에 적는다(마이페이지 화면과 같은 규칙).
 """
 from __future__ import annotations
 
@@ -70,6 +71,12 @@ def _pick(item: dict, key: str, lang: str) -> str:
     return str(v or item.get(key) or "").strip()
 
 
+def _titles(item: dict, lang: str) -> tuple[str, str]:
+    """(제목, 아래 줄의 국문 원제목). 영문 메일에서 영문 제목이 없고 영문 종류 이름이 있을 때만 아래 줄이 있다."""
+    title, label = _pick(item, "title", lang), str(item.get("label_en") or "").strip()
+    return (label, title) if lang == "en" and label and not str(item.get("title_en") or "").strip() else (title, "")
+
+
 def _left(due: str, today: str, c: dict) -> str:
     n = (date.fromisoformat(due) - date.fromisoformat(today)).days
     return c["left"][0] if n == 0 else c["left"][1].format(n=n) if n > 0 else c["left"][2].format(n=-n)
@@ -97,7 +104,7 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
     top = shown[0]
     n_top = counts[top]
     first = next((x for x in items if x["kind"] == top), items[0] if items else None)
-    title = _short(_pick(first, "title", lang), SUBJECT_TITLE) if first else ""
+    title = _short(_titles(first, lang)[0], SUBJECT_TITLE) if first else ""
     if lang == "en":
         label = c[top][0] if n_top == 1 else _EN_PLURAL[c[top][0]]
         subject = c["subject"].format(n=n_top, label=label, title=title) if title else f"{n_top} {label}"
@@ -113,7 +120,7 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
     e = escape
 
     def meta(x: dict) -> list[str]:
-        return [v for v in (_pick(x, "label", lang), _pick(x, "org", lang), x.get("date") or "") if v]
+        return [v for v in ("" if _titles(x, lang)[1] else _pick(x, "label", lang), _pick(x, "org", lang), x.get("date") or "") if v]
 
     def due(x: dict) -> str:
         d = x.get("due") or ""
@@ -132,7 +139,8 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
         '<tr><td style="padding:20px 0;border-bottom:1px solid #E6DFD8">'
         f'<div style="font-size:13px;line-height:1.5;color:#6C6A64"><span style="color:#A14B30;font-weight:600">{e(c[x["kind"]][1])}</span>'
         + "".join(f" · {e(v)}" for v in meta(x)) + '</div>'
-        f'<div style="font-size:16px;line-height:1.5;color:#141413;font-weight:600;margin-top:6px">{e(_pick(x, "title", lang))}</div>'
+        f'<div style="font-size:16px;line-height:1.5;color:#141413;font-weight:600;margin-top:6px">{e(_titles(x, lang)[0])}</div>'
+        + (f'<div lang="ko" style="font-size:14px;line-height:1.5;color:#3D3D3A;margin-top:4px">{e(_titles(x, lang)[1])}</div>' if _titles(x, lang)[1] else "")
         + (f'<div style="font-size:14px;line-height:1.5;color:#3D3D3A;margin-top:6px">{e(product(x))}</div>' if product(x) else "")
         + (f'<div style="font-size:14px;line-height:1.5;color:#3D3D3A;margin-top:6px">{e(due(x))}</div>' if due(x) else "")
         + '</td></tr>' for x in few)
@@ -154,7 +162,7 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
         '</div></div></body></html>')
     lines = []
     for x in few:
-        lines += ["- " + " · ".join([c[x["kind"]][1], *meta(x)]), "  " + _pick(x, "title", lang)]
+        lines += ["- " + " · ".join([c[x["kind"]][1], *meta(x)]), *("  " + t for t in _titles(x, lang) if t)]
         if product(x):
             lines.append("  " + product(x))
         if due(x):

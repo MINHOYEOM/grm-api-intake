@@ -848,6 +848,33 @@ class IngredientRuleProducts(unittest.TestCase):
 OFF_VECTOR = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # supabase/functions/member-alert-off/logic_test.ts 와 같다
 
 
+class EnglishTitle(unittest.TestCase):
+    """영문 제목이 없는 소식은 영문 종류 이름이 제목, 국문 원제목이 아래 줄(마이페이지 영문 화면과 같은 규칙)."""
+
+    def mail(self, lang="en", **kw):
+        s = dict(_sig(0), **{"title": "2026년도 소량포장단위 공급 대상 품목 공고", "title_en": None, "kind": "소량포장단위", "kind_en": "Small-pack supply", **kw})
+        m = member(s, seen=[], signals=[s])
+        return mc.build({"new": 1}, lang=lang, site_base_url="https://x.test", items=ma.mail_items(ma.member_todos(m, "2027-06-29"), m["signals"]))
+
+    def test_kind_is_the_title_and_the_korean_title_follows(self):
+        en = self.mail()
+        self.assertEqual(en["subject"], "1 new regulatory update: Small-pack supply")
+        self.assertRegex(en["html"], r'font-weight:600;margin-top:6px">Small-pack supply</div><div lang="ko"[^>]*>2026년도 소량포장단위 공급 대상 품목 공고</div>')
+        self.assertIn("- New · MFDS · 2027-06-20\n  Small-pack supply\n  2026년도 소량포장단위 공급 대상 품목 공고\n", en["text"])
+        self.assertEqual(en["html"].count("Small-pack supply"), 2)      # <title> 과 제목 — 꼬리표에 되풀이하지 않는다
+
+    def test_official_english_title_stays(self):
+        en = self.mail(title_en="Official title")
+        self.assertIn("Official title", en["html"])
+        self.assertIn("Small-pack supply · MFDS", en["text"])
+        self.assertNotRegex(en["html"], "[가-힣]")
+
+    def test_korean_mail_and_missing_kind_are_unchanged(self):
+        self.assertIn("소량포장단위 · 식약처", self.mail("ko")["text"])
+        self.assertNotIn('lang="ko" style', self.mail("ko")["html"])
+        self.assertIn("  2026년도 소량포장단위 공급 대상 품목 공고\n", self.mail(kind_en=None)["text"])
+
+
 class OffInOneStep(unittest.TestCase):
     """메일 하단에서 한 번에 끄기 — 열쇠는 주소의 # 뒤(마이페이지)와 메일 앱의 한 번 누르기 주소에만."""
 

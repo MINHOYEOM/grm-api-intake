@@ -450,6 +450,18 @@ class Db:
         return [(Doc(id=u["id"], source="stored", kind="admin-action", date=u["date"], title=u["title"], url=u.get("url") or ""),
                  Result("hold", why="위탁 제조소 처분: " + u["why"])) for u in (r.json() or {}).get("unread") or []]
 
+    def ema_unread(self) -> list[tuple[Doc, Result]]:
+        """EMA 니트로사민 표에서 규칙이 모르는 이름이나 말(239). 239 가 아직 없거나 표를 넣은 적이 없으면 빈 목록."""
+        r = self.http.post(self.base + "rpc/ema_nitrosamine_report", headers=self.h, json={}, timeout=120)
+        if r.status_code == 404:
+            return []
+        if r.status_code >= 300:
+            raise ReadFail(f"ema_nitrosamine_report HTTP {r.status_code}")
+        body = r.json() or {}
+        doc = body.get("doc") or {}
+        return [(Doc(id="ema-nitrosamine:" + u["id"], source="stored", kind="ema-nitrosamine", date=doc.get("date") or "", title="EMA 니트로사민 허용량 표", url=doc.get("url") or ""),
+                 Result("hold", why=u["why"])) for u in body.get("unread") or []]
+
     def state(self) -> dict[str, Any]:
         rows = self.get("mfds_permit_sync_state", job=f"eq.{JOB}", select="state")
         return (rows[0].get("state") or {}) if rows else {}
@@ -593,10 +605,11 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         for d, r in auto:
             r.why = f"하루에 {len(auto)}건이 걸렸다. 원천이나 규칙을 먼저 본다"
         held, auto = held + auto, []
-    try:
-        held += [x for x in db.consign_unread() if x[0].id not in reviewed]
-    except Exception as e:  # noqa: BLE001
-        late["consign"] = why(e)
+    for name, unread in (("consign", db.consign_unread), ("ema-nitrosamine", db.ema_unread)):
+        try:
+            held += [x for x in unread() if x[0].id not in reviewed]
+        except Exception as e:  # noqa: BLE001
+            late[name] = why(e)
     if auto and not screen_ready():
         out["error"] = "회원 화면이 auto 표시를 아직 읽지 않는다"
     signals = [to_signal(d, r, paired.get(d.id)) for d, r in auto]

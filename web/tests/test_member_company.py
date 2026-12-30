@@ -480,7 +480,20 @@ class StateTest(unittest.TestCase):
         # 급한 기한과 처분이 맨 앞, 새로 나온 것이 그다음, 나머지가 뒤
         order = [UI.index('[["soon", T(SOON'), UI.index('["fresh", T("최근 "'), UI.index('["else", soon.length')]
         self.assertEqual(order, sorted(order))
-        self.assertIn("fresh.sort(function (a, b) { return own(a) - own(b) || newest(a.g, b.g); });", UI)   # 회사 자신의 회수·처분이 새것 가운데 맨 위
+        self.assertIn("fresh.sort(function (a, b) { return rank(a) - rank(b) || newest(a.g, b.g); });", UI)   # 회사 자신의 회수·처분이 새것 가운데 맨 위
+
+    def test_reference_rules_never_push_domestic_notices_down(self):
+        body = UI[UI.index("  function split(all)"):UI.index("  // 다가오는 날짜 — 기한")]
+        got = subprocess.run([shutil.which("node"), "-"], input="""const SOON = 90, NEW = 30, N = String, T = a => a, daysTo = d => Math.round((Date.parse(d) - Date.parse("2026-12-30")) / 864e5);
+          const near = b => b.due ? { at: b.due, soon: daysTo(b.due) <= SOON } : null, when = g => [g.published], newest = (a, b) => a.published < b.published ? 1 : a.published > b.published ? -1 : 0;
+          """ + body + """
+          const b = (id, sort, published, due) => ({ id, sort, due, g: { published } });
+          const l = [b("참고1", "limit", "2026-12-29"), b("참고2", "limit", "2026-12-20"), b("국내", "regs", "2026-12-15"), b("자기 회수", "own", "2026-12-10"), b("사례", "cases", "2026-12-20"),
+            b("옛 참고", "limit", "2026-10-01"), b("옛 국내", "regs", "2026-02-01"), b("먼 기한", "term", "2026-01-01", "2027-09-01"), b("기한", "term", "2026-01-01", "2027-01-20")];
+          process.stdout.write(JSON.stringify(split(l).map(x => x[2].map(y => y.id))));""", capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(got.returncode, 0, got.stderr)
+        self.assertEqual(json.loads(got.stdout), [["기한"], ["자기 회수", "사례", "국내", "참고1", "참고2"], ["먼 기한", "옛 국내", "옛 참고"]])
+        self.assertIn('b.sort !== "limit"; }).length + REFS)', UI)      # 새로 나온 것에서 참고 규제는 세 줄까지, 나머지는 '더 보기'
 
     def test_repeated_notices_make_one_row_and_keep_every_date(self):
         got = _pure("""const g = (id, title, published, x) => Object.assign({ id, title, published, auto: true, kind: "성분별 주의정보" }, x);
@@ -663,7 +676,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         # 성분이 같은 제품만, 회수·처분도 기한도 아니다. 표가 밀려도 원료 규제를 '확인하지 못함'으로 만들지 않는다
         self.assertEqual(json.loads(r.stdout or "null"),
                          [[["300000001", "active", "Donepezil Hydrochloride"]], False, False, None, True, False, ["ema"], True], r.stderr[-800:])
-        for t in ("참고 규제", "For reference", "성분이 같은 제품 ", "EMA 표의 공개일"):
+        for t in ("참고 규제", "For reference", "성분이 같은 제품 ", "EMA 표의 공개일", "EMA 권고 공개일"):
             self.assertIn(t, UI)
 
     def test_241_pharmacopoeia_row_is_a_rule_without_a_deadline(self):
@@ -724,12 +737,14 @@ const el = (tag, a, ...c) => ({ tag, lang: a && a.lang || null, text: c.map(x =>
 const see = (EN, g) => { %s
   const a = name3(g), b = koTitle(g); return [a.text || a, a.lang || null, b && b.tag, b && b.text, b && b.kids[0].lang]; };
 const n = { kind_en: "Small-pack supply", title: "소량포장 공고" }, f = { kind_en: "Administrative action", title: "[행정처분] 전 제조업무정지 1개월 — 예시제약", brief: { name: "전 제조업무정지" } };
-process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ...n, title_en: "Official" }), see(true, f), see(false, f), see(true, { title: "소량포장 공고" }), see(true, { ...n, title: "가".repeat(130) })[1]]));""" % fns
+process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ...n, title_en: "Official" }), see(true, f), see(false, f), see(true, { title: "소량포장 공고" }), see(true, { ...n, title: "가".repeat(130) })[1],
+  see(true, { kind_en: "Reference", title: "유럽 EMA 안전성 신호 권고: 세파졸린", title_en: "EMA safety signal recommendation: Cefazolin" })]));""" % fns
         r = subprocess.run([shutil.which("node"), "-"], input=code, capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), [
             ["Small-pack supply", None, "small", "소량포장 공고", "ko"], ["소량포장 공고", None, None, None, None], ["Official", None, None, None, None],
-            ["Administrative action", None, "small", "전 제조업무정지", "ko"], ["전 제조업무정지", None, None, None, None], ["소량포장 공고", "ko", None, None, None], None])
+            ["Administrative action", None, "small", "전 제조업무정지", "ko"], ["전 제조업무정지", None, None, None, None], ["소량포장 공고", "ko", None, None, None], None,
+            ["EMA safety signal recommendation: Cefazolin", None, None, None, None]])       # 242: 제 영문 제목이 있다
         for used in ('"open|" + g.id)), koTitle(g),', 'tx(g, "title_short"))), koTitle(g),', '"mc-sl" }, name3(g), koTitle(g),', 'g.id, name3(g)), koTitle(g),', "koTitle(has)"):
             self.assertIn(used, UI)
         self.assertEqual(UI.count("!under(g) ?"), 2)      # 제목에 쓴 종류 이름을 출처 줄과 머리 줄에 되풀이하지 않는다

@@ -10,7 +10,7 @@
   function T(ko, en) { return EN ? en : ko; }
   function N(n) { return Number(n).toLocaleString("en-US"); }
   function cnt(n, one) { return EN ? N(n) + " " + one + (n === 1 ? "" : "s") : N(n) + "개"; }
-  var SOON = 90, NEW = 30, MANY = 50, FEW = 5, HOT = 7;
+  var SOON = 90, NEW = 30, MANY = 50, FEW = 5, REFS = 3, HOT = 7;
 
   function el(tag, attrs) {
     var n = document.createElement(tag), a = attrs || {};
@@ -470,15 +470,16 @@
     return out;
   }
   // 전체 화면의 세 칸 — 90일 안의 기한과 처분, 최근 30일에 나온 것(회사 자신의 회수·처분·실사가 맨 위), 나머지. 한 줄은 한 칸에만 든다.
+  // 참고 규제(해외 기관 권고)는 두 칸 모두에서 국내 공고와 사례 뒤에 둔다. 여러 건이 한꺼번에 나와도 앞자리를 차지하지 않는다.
   function split(all) {
-    var soon = [], fresh = [], rest = [], own = function (b) { return b.sort === "own" || b.sort === "visit" ? 0 : 1; };
+    var soon = [], fresh = [], rest = [], rank = function (b) { return b.sort === "own" || b.sort === "visit" ? 0 : b.sort === "limit" ? 2 : 1; };
     all.forEach(function (b) {
       var w = near(b), n = b.g.published ? -daysTo(b.g.published) : 999;
       if (w && w.soon) soon.push(b); else if (n >= 0 && n <= NEW) fresh.push(b); else rest.push(b);
     });
     soon.sort(function (a, b) { return near(a).at < near(b).at ? -1 : near(a).at > near(b).at ? 1 : 0; });
-    fresh.sort(function (a, b) { return own(a) - own(b) || newest(a.g, b.g); });
-    rest.sort(function (a, b) { var x = near(a), y = near(b); return x && y ? (x.at < y.at ? -1 : x.at > y.at ? 1 : 0) : x ? -1 : y ? 1 : when(a.g)[0] < when(b.g)[0] ? 1 : -1; });
+    fresh.sort(function (a, b) { return rank(a) - rank(b) || newest(a.g, b.g); });
+    rest.sort(function (a, b) { var x = near(a), y = near(b); return x && y ? (x.at < y.at ? -1 : x.at > y.at ? 1 : 0) : x ? -1 : y ? 1 : (a.sort === "limit") - (b.sort === "limit") || (when(a.g)[0] < when(b.g)[0] ? 1 : when(a.g)[0] > when(b.g)[0] ? -1 : 0); });
     return [["soon", T(SOON + "일 안의 기한과 처분", "Deadlines and actions within " + SOON + " days"), soon], ["fresh", T("최근 " + NEW + "일에 나온 것", "Published in the last " + NEW + " days"), fresh],
       ["else", soon.length || fresh.length ? T("그 밖의 시그널", "Other signals") : T("시그널", "Signals"), rest]];
   }
@@ -565,7 +566,7 @@
     } else if (any) {
       out.push(sorts(s, f, all.length));
       if (f) part("f", T(sortName(f) + " " + N(s[f].length) + "건", sortName(f) + ": " + N(s[f].length)), s[f], lines, 40);
-      else split(all).forEach(function (x) { part(x[0], x[1], x[2], lines, x[0] === "else" ? 10 : 12); });
+      else split(all).forEach(function (x) { part(x[0], x[1], x[2], lines, x[0] === "else" ? 10 : Math.min(12, x[2].filter(function (b) { return b.sort !== "limit"; }).length + REFS)); });
     }
     if (!f) {
       var term = sortName("term"), regs = sortName("regs");
@@ -610,7 +611,7 @@
   // 시그널 한 줄 — 날짜, 무엇인지, 어느 제품인지, 기한.
   function when(g) {
     if (g.stages) return g.plan.next_due ? [g.plan.next_due, left(g.plan.next_due)] : [lastDue(g), T("지남", "past")];
-    if (g.kind_code === "limit") return [g.published, T("EMA 표의 공개일", "Publication date in the table")];
+    if (g.kind_code === "limit") return [g.published, /^ema-signal:/.test(g.id) ? T("EMA 권고 공개일", "EMA recommendation published") : T("EMA 표의 공개일", "Publication date in the table")];
     if (g.due) return [g.due, tx(g, "due_label") + (daysTo(g.due) < 0 ? T(" 지남", " past") : ", " + left(g.due))];
     var n = -daysTo(g.published);
     return [g.published, n === 0 ? T("오늘 공개", "Posted today") : T(N(n) + "일 전 공개", "Posted " + cntDay(n) + " ago")];

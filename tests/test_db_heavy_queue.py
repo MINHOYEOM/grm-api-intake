@@ -27,6 +27,7 @@ HEAVY = {
     "grm-mfds-signal-products.yml": "link",
     "grm-product-change-candidates.yml": "link",
     "grm-ema-nitrosamines.yml": "load",
+    "grm-ema-signals.yml": "load",
 }
 
 

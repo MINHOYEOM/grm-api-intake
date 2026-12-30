@@ -19,6 +19,8 @@ import re
 import unicodedata
 from typing import Any
 
+from grm_mfds_signal_products import quoted_names
+
 SOLID_TAB = ("tab", "sr-tab", "ec-tab", "odt", "chew", "eff", "disp-tab")
 SOLID_CAP = ("cap", "softcap", "sr-cap", "ec-cap")
 # 이름: (같은 제형, 가까운 제형, 영문)
@@ -159,4 +161,6 @@ def rows(raw_signal_id: str, raw: dict[str, Any], scopes: "list[str] | None" = N
     got = read(text)
     if not got and WIDE & set(scopes or []) and re.search(r"제조(?!번호)|폐쇄", text) and "과징금" not in text:
         got = [{**_row("처분", "Administrative action", "", "", None), "unread": "제조가 멈추는 범위를 읽지 못했다"}]
-    return [{"raw_signal_id": raw_signal_id, "ordinal": i, "firm_name": firm, **r} for i, r in enumerate(got, 1)]
+    # 사유에 적힌 제품 이름은 제형보다 먼저 본다(240). 240 앞의 함수는 이 칸을 읽지 않고 지나간다
+    names = quoted_names(str(raw.get("EXPOSE_CONT") or "")) if got else []
+    return [{"raw_signal_id": raw_signal_id, "ordinal": i, "firm_name": firm, **r, "names": names} for i, r in enumerate(got, 1)]

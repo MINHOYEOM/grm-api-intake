@@ -1280,8 +1280,38 @@ def copy_of(doc: Doc, notices: Iterable[dict[str, str]], issued: dict[str, Any] 
     return next(iter(hit.values())), why
 
 
+# ── 약전 고시 ───────────────────────────────────────────────────────────────────────────────
+# 저절로 잇지 않는다: 시험이 바뀐 각조와 글만 다듬은 각조를 표의 낱말로 가를 수 없고, 고시마다 모양과 시행일이 다르다.
+_KP = re.compile(r"「?(대한민국약전(?:외한약\(생약\)규격집)?)」?(?:(?:일부|전부)?개정(?!고시에|에)|고시전문)")
+KP_TODO = {
+    "대한민국약전": "붙임의 '주요 개정사항' 표(hwpx)를 읽고, 시험이 달라진 원료 각조를 kp_monograph_change 에 한 줄로 넣는다(migration 241 참고)",
+    "대한민국약전외한약(생약)규격집": "붙임(hwpx)을 읽고, 시험이 달라진 원료 각조가 있으면 kp_monograph_change 에 한 줄로 넣는다. "
+                       "241 은 규격 KP 만 이으므로 생규를 읽게 먼저 고친다",
+}
+
+
+def kp_notice(doc: Doc) -> tuple[str, str]:
+    """약전·약전외한약 고시면 (규격집 이름, '이름 제2026-44호'). 번호가 제목에 없으면 뒤가 빈 글, 다른 글이면 둘 다 빈 글.
+    같은 고시가 게시판 두 곳에 다른 문서번호로 실려, 문서번호가 아니라 고시번호로 하나로 본다."""
+    title = re.sub(r"\s+", "", doc.title)
+    m = _KP.match(title) if doc.source == "MFDS" and doc.kind in (*pcc.FINAL_KINDS, DRAFT_KIND) else None
+    if not m:
+        return "", ""
+    no = re.findall(r"제(\d{4})-(\d+)호", title)
+    return m.group(1), f"{m.group(1)} 제{no[0][0]}-{int(no[0][1])}호" if len(no) == 1 and doc.kind != DRAFT_KIND else ""
+
+
+def _pharmacopoeia(doc: Doc) -> Result:
+    if doc.kind == DRAFT_KIND or "행정예고" in doc.title:
+        return Result("skip", "pharmacopoeia", "행정예고다. 고시가 나오면 고시로 알린다")
+    name, no = kp_notice(doc)
+    return Result("hold", "pharmacopoeia", (f"`{no}`. " if no else "") + KP_TODO[name])
+
+
 def judge(doc: Doc, permits: Permits) -> Result:
     title = re.sub(r"\s+", " ", doc.title).strip()
+    if kp_notice(doc)[0]:
+        return _pharmacopoeia(doc)
     if doc.source == "Federal Register":
         res = _fr(doc, permits)
     elif doc.source == "MFDS" and ESSENTIAL.search(title):

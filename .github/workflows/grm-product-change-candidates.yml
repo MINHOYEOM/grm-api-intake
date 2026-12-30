@@ -88,7 +88,7 @@ jobs:
             gh issue view "$NUM" --json body,comments \
               --jq '.body, (.comments[] | select(.author.login == "github-actions") | .body)' > told.txt || exit 2
           fi
-          args=(--days "$IN_DAYS" --told told.txt --intake-counts intake/intake_counts.json --markdown new.md --summary all.md)
+          args=(--days "$IN_DAYS" --told told.txt --intake-counts intake/intake_counts.json --markdown new.md --issue issue.md --summary all.md)
           if [ "$APPLY" = "true" ]; then args+=(--apply); fi
           if [ "$BACKFILL" = "true" ]; then args+=(--backfill); fi
           python product_change_auto.py "${args[@]}"
@@ -101,11 +101,17 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           # 못 읽은 원천이 있어도(rc 1) 읽은 글의 확인거리는 적는다
-          if [ "$REPORT" = "true" ] && [ -s new.md ]; then
-            if [ -n "$NUM" ]; then
-              gh issue comment "$NUM" --body-file new.md || rc=2
+          # 새 글은 댓글로 알리고, 본문은 지금 남은 글만으로 새로 쓴다. 댓글이 실패하면 본문도 두어 다음 실행이 다시 알린다
+          if [ "$REPORT" = "true" ]; then
+            if [ -z "$NUM" ]; then
+              if [ -s new.md ]; then
+                [ -s issue.md ] || cp new.md issue.md
+                gh issue create --title "$TITLE" --body-file issue.md || rc=2
+              fi
+            elif [ ! -s new.md ] || gh issue comment "$NUM" --body-file new.md; then
+              if [ -s issue.md ]; then gh issue edit "$NUM" --body-file issue.md || rc=2; fi
             else
-              gh issue create --title "$TITLE" --body-file new.md || rc=2
+              rc=2
             fi
           fi
           exit $rc

@@ -604,6 +604,48 @@ window.GRM_WORDS = (function () {
     return plan.groups.length || plan.firms ? plan : null;
   }
 
+  // 표기 → 정규식. 서버(PostgreSQL)와 화면(칠하기)이 같은 기준: 영문은 낱말 단위(여러 낱말이면 끝말의 -ing·-s 를 떼고
+  // 앞머리), 짧은 한글(3자까지)은 낱말 첫머리, 긴 한글은 어디에 붙어 있어도, 한글 띄어쓰기는 무시.
+  function formRx(x) {   // [무리, 정규식] — 무리: e 영문 낱말 첫머리 · h 짧은 한글 첫머리 · k 그 밖의 한글
+    x = x.replace(/\*$/, "");
+    if (/[가-힣]/.test(x)) { /* i18n-ignore */
+      var c = compact(x), solid = !/\s/.test(x) && HAN.test(x) && c.length > 3;
+      var pre = (SW && SW.not_after || {})[c];   // '폴리에틸렌글리콜' 은 에틸렌글리콜이 아니다
+      return [c.length <= 3 ? "h" : "k", (pre ? "(^|[^" + pre + "])" : "") + (solid ? c.split("").map(rxCh).join(" ?") : x.split(/\s+/).map(function (w) { return w.split("").map(rxCh).join(""); }).join(" ?")), c, solid];
+    }
+    var p = x.split(/[\s\-]+/).filter(Boolean), last = p[p.length - 1], tail = "";
+    if (p.length > 1 && last.length > 4) {
+      var st = last.replace(/(?:ing|ies|y|es|s|ed)$/, "");
+      if (st.length >= 4) p[p.length - 1] = st; else tail = "s?($|[^a-z0-9])";
+    } else tail = /\)$/.test(x) ? "" : /s$/.test(x) ? "($|[^a-z0-9])" : "s?($|[^a-z0-9])";
+    return ["e", p.map(function (w) { return w.split("").map(rxCh).join(""); }).join("[ -]+") + tail];
+  }
+  function rxCh(c) { return /[a-z0-9가-힣]/.test(c) ? c : /[\^\]\\"]/.test(c) ? "." : "[" + c + "]"; } /* i18n-ignore */
+  // 같은 무리끼리 앞 조건을 한 번만 적는다 — 줄마다 따로 적으면 서버가 눈에 띄게 느리다.
+  function groupRx(g, enOnly) {
+    var key = enOnly ? "rxe" : "rx";
+    if (g[key] != null) return g[key];
+    var box = { e: [], h: [], k: [] }, seen = {}, n = 0;
+    var f = g.a.filter(function (x) { return !enOnly || !_HANGUL.test(x); }).map(formRx);
+    f.filter(function (x) {   // 띄어 쓴 꼴이 있으면 붙여 쓴 꼴은 그 안에 든다
+      return !(x[3] && f.some(function (y) { return y !== x && !y[3] && y[2] === x[2]; }));
+    }).forEach(function (x) { if (!seen[x[1]] && n < 30) { seen[x[1]] = 1; n++; box[x[0]].push(x[1]); } });
+    var out = [];
+    if (box.e.length) out.push("(^|[^a-z0-9])(" + box.e.join("|") + ")");
+    if (box.h.length) out.push("(^|[^가-힣])(" + box.h.join("|") + ")"); /* i18n-ignore */
+    return (g[key] = out.concat(box.k).join("|"));
+  }
+  // 지적 문장 검색이 서버에 나눠 보낼 말: { rx, firms, agency }. rx = 낱말마다 정규식 하나(서버는 소문자로 견준다).
+  // 낱말이 하나뿐이거나 문서 종류·조항 번호가 섞인 검색어는 종전대로 찾는다 → null.
+  function splitWords(lk, q) {
+    var p = lk && !IS_CHO.test(q) ? buildPlan(lk, q) : null;
+    if (!p || p.source) return null;
+    var hard = p.groups.filter(function (g) { return !g.soft; });
+    if (hard.some(function (g) { return g.k; }) || (!p.firms && hard.length < 2)) return null;
+    return { rx: hard.map(function (g) { return groupRx(g).toLowerCase(); }), agency: p.agency,
+      firms: p.firms ? [].concat.apply([], p.firms.list.map(function (x) { return x.keys; })) : [] };
+  }
+
   function termNames(t) { return [t.n].concat(String(t.m || "").split(" | ")); }
   // 같은 뜻의 표기 — 용어는 동의어와 사례 검색어, 업체는 회사 꼴을 뺀 이름, 조항은 번호만.
   function altsOf(e, lk, q) {
@@ -778,7 +820,7 @@ window.GRM_WORDS = (function () {
     return next(0).catch(function () { return []; });
   }
 
-  return { open: open, read: read, phrases: phrases, repair: repair, offers: offers, fixTerm: fixTerm,
+  return { open: open, read: read, phrases: phrases, splitWords: splitWords, groupRx: groupRx, repair: repair, offers: offers, fixTerm: fixTerm,
     compact: compact, bareFirm: bareFirm, spell: spell, koKey: koKey, enWords: enWords, KO_TAIL: KO_TAIL, IS_CHO: IS_CHO, HAN: HAN, TOO_WIDE: TOO_WIDE,
     firmKo: firmKo, readNames: readNames, nearFirms: nearFirms, rankEntities: rankEntities, narrow: narrow, altsOf: altsOf,
     clauseGroups: clauseGroups, buildPlan: buildPlan, fixLatin: fixLatin, knownWord: knownWord };

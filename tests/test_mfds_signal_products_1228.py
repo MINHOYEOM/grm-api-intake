@@ -282,6 +282,9 @@ class FakeDb:
 
     def upsert(self, table: str, rows: list[dict]) -> None:
         self.writes += 1
+        if table == "mfds_item_unlisted":            # 운영처럼 item_seq 로 합친다(merge-duplicates)
+            keys = {r["item_seq"] for r in rows}
+            self.t[table] = [r for r in self.t[table] if r["item_seq"] not in keys]
         self.t[table] += rows
 
     def save_permits(self, rows: list[dict]) -> None:
@@ -442,7 +445,7 @@ class ToolTest(unittest.TestCase):
         db = FakeDb()
         rep = self.run_tool(db, apply=False)
         self.assertEqual((db.writes, self.asked), (0, []))
-        self.assertEqual(rep["codes"], {"distinct": 3, "in_permit_data": 1, "unlisted_before": 0,
+        self.assertEqual(rep["codes"], {"distinct": 3, "in_permit_data": 1, "unlisted_before": 0, "not_found_before": 0, "recheck_due": 0,
                                         "unlisted_from_collected": 1, "to_lookup": 1})
         self.assertEqual(tool.exit_code(rep), 0)
 
@@ -493,6 +496,60 @@ class ToolTest(unittest.TestCase):
         self.assertEqual((rep["lookups_left"], tool.exit_code(rep)), (1, 1))
         self.assertEqual([u["item_seq"] for u in db.t["mfds_item_unlisted"]], ["200000008"])
 
+    def test_gubun_not_found_is_missing_and_other_gubun_failures_stay_errors(self) -> None:
+        import grm_mfds_item_class as mic
+        sync = sys.modules["mfds_permit_sync"]
+        sync.fetch_page = lambda *a, **k: ([], 0)
+        for state, want in ((mic.LOOKUP_NOT_FOUND, ("missing", ("gubun_not_found", None))),
+                            (mic.LOOKUP_ERROR, ("error", f"gubun_{mic.LOOKUP_ERROR}")),
+                            (mic.LOOKUP_PARSE_FAILED, ("error", f"gubun_{mic.LOOKUP_PARSE_FAILED}"))):
+            with self.subTest(state=state), mock.patch.object(mic, "_service_key", return_value="k"), \
+                    mock.patch.object(mic, "fetch_item_gubun", return_value={mic.KEY_GUBUN_LOOKUP: state}):
+                self.assertEqual(tool.lookup_code("200000009", sleep=lambda s: None, delay=1), want)
+
+    def test_same_not_found_twice_is_kept_with_a_date_and_asked_again_after_a_month(self) -> None:
+        from datetime import datetime, timedelta, timezone
+        t0 = datetime(2026, 12, 30, 6, 0, tzinfo=timezone.utc)
+        for answer, gubun in ((("drug_but_not_returned", "의약품")), ("gubun_not_found", None)):
+            with self.subTest(answer=answer):
+                db, asked = FakeDb(), []
+
+                def lookup(code: str, **_kw: object) -> tuple[str, object]:
+                    asked.append(code)
+                    return "missing", (answer, gubun)
+
+                run = lambda at: tool.run(db, apply=True, max_lookups=5, lookup=lookup, sleep=lambda s: None, now=lambda: at)
+                rep = run(t0)
+                self.assertEqual(asked, ["200000009", "200000009"])                 # 다시 물어 같은 답
+                self.assertEqual((rep["lookups"], rep["lookups_left"], tool.exit_code(rep)),
+                                 ({f"not_found:{answer}": 1}, 0, 0))                 # 오류가 아니다 — 실행은 성공
+                row = [u for u in db.t["mfds_item_unlisted"] if u["item_seq"] == "200000009"]
+                self.assertEqual(row, [{"item_seq": "200000009", "gubun": gubun, "checked_at": t0.isoformat()}])
+                asked.clear()
+                rep = run(t0 + timedelta(days=29))
+                self.assertEqual((asked, rep["codes"]["not_found_before"], rep["codes"]["recheck_due"]), ([], 1, 0))
+                rep = run(t0 + timedelta(days=31))
+                self.assertEqual((asked, rep["codes"]["recheck_due"], tool.exit_code(rep)), (["200000009"] * 2, 1, 0))
+                self.assertEqual(db.t["mfds_item_unlisted"][-1]["checked_at"], (t0 + timedelta(days=31)).isoformat())
+
+    def test_new_codes_are_asked_before_monthly_rechecks(self) -> None:
+        from datetime import datetime, timezone
+        db = FakeDb()
+        db.t["raw_signals"].append(FakeDb.sig("s6", "recall-quality", ITEM_SEQ="100000001", PRDUCT="나정", ENTRPS="가나제약(주)"))
+        db.t["mfds_item_unlisted"].append({"item_seq": "100000001", "gubun": "의약품", "checked_at": "2026-10-01 00:00:00+00"})
+        rep = tool.run(db, apply=False, max_lookups=1, lookup=self.lookup, sleep=lambda s: None,
+                       now=lambda: datetime(2026, 12, 30, tzinfo=timezone.utc))
+        self.assertEqual((self.asked, rep["codes"]["recheck_due"]), (["200000009"], 1))
+
+    def test_answer_that_changes_on_the_second_ask_is_not_settled(self) -> None:
+        db, answers = FakeDb(), iter([("missing", ("gubun_not_found", None)), ("missing", ("drug_but_not_returned", "의약품"))])
+        rep = tool.run(db, apply=True, max_lookups=5, lookup=lambda c, **k: next(answers), sleep=lambda s: None)
+        self.assertEqual((rep["lookups"], rep["lookups_left"], tool.exit_code(rep)), ({"error:answer_changed": 1}, 1, 1))
+        self.assertNotIn("200000009", [u["item_seq"] for u in db.t["mfds_item_unlisted"]])
+        db, answers = FakeDb(), iter([("missing", ("gubun_not_found", None)), ("unlisted", "의약외품")])
+        rep = tool.run(db, apply=True, max_lookups=5, lookup=lambda c, **k: next(answers), sleep=lambda s: None)
+        self.assertEqual((rep["lookups"], tool.exit_code(rep)), ({"unlisted": 1}, 0))   # 두 번째 답이 확정 구분이면 그것을 쓴다
+
     def test_save_permits_matches_the_222_tool_and_reports_failed_rows(self) -> None:
         seen: dict = {}
 
@@ -525,7 +582,8 @@ class ToolTest(unittest.TestCase):
             ([{"ITEM_SEQ": "200000001"}], "", ("error", "other_item_returned")),
             ([], "의약외품", ("unlisted", "의약외품")),
             ([], "한약(생약)제제등", ("unlisted", "한약(생약)제제등")),
-            ([], "의약품", ("error", "drug_but_not_returned")),
+            ([], "의약품", ("missing", ("drug_but_not_returned", "의약품"))),
+            ([], "마약류", ("missing", ("drug_but_not_returned", "마약류"))),
         ]
         for items, gubun, want in cases:
             with self.subTest(want=want):

@@ -43,6 +43,18 @@ def _finding(fid, text_ko="지적 본문", **kw):
     return base
 
 
+class KoreanOriginalWithoutKoTest(unittest.TestCase):
+    """[2026-12-30] 국문 칸이 비었고 원문이 국문이면 원문이 사례 글이다. 영문 원문은 번역 전까지 뺀다."""
+
+    def test_korean_original_is_used_and_english_is_not(self):
+        ko = "시험실 기타 [별표 1] 7.1 시험번호 부여 미흡"
+        resp = {"documents": [_doc(_finding("en", text_ko="", finding_text="Failure to test.")),
+                              _doc(_finding("ko", text_ko="", finding_text=ko))]}
+        out = ffr.collect_samples(resp, 5)
+        self.assertEqual([(s["finding_id"], s["text_ko"]) for s in out], [("ko", ko)])
+        self.assertNotIn("text_orig", out[0])
+
+
 class CountryLabelDerivationTest(unittest.TestCase):
     def test_labels_come_from_canonical_map(self):
         labels = ffr.country_labels_ko()

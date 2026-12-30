@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.401` |
+| 문서 버전 | `v1.402` |
 | 최종 수정일 | 2026-12-31 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -679,7 +679,7 @@ grm-api-intake/
 ├─ completeness_daily.py           # 수집 완전성 N6 일보 — 문서 대조·매일 장부·칸 대조·구독 확인 이탈(⑤)을 모아 소스별 정상/메우는 중/사람 필요 한 줄(칸 대조: 근거가 적힌 확정 빈칸은 '확정된 빈칸(총수)' 줄에만, 어제 없던 결손은 그 번호만 사람 필요, 근거 없이 줄지 않는 결손은 계속 사람 필요), [GRM 문제] 일보 이슈 하나를 돌려쓴다(grm-completeness-daily.yml, 23:07 KST)
 ├─ partial_detail_map.py          # 483 구체 내용 "원문 일부" 대상 표 — content_completeness.partial_detail_notice 판정을 관찰 번호→지적 id 로 옮겨 web/data/partial_detail_findings.json 에 적는다(관리자 SQL 로 뽑은 행 입력)
 ├─ backfill_raw_signals_modality.py  # raw_signals.modality 빈칸을 수집기와 같은 compute_modality 로 소급(빈칸만·근거 없으면 그대로·dry 기본)
-├─ link_mfds_signal_products.py    # 회수·처분 ↔ 허가 제품 연결 채우기(223) — 기본 미리보기, 허가 자료(222)에 없는 코드만 --max-lookups 만큼 조회, 다시 돌리면 남은 것부터. 매일 수집이 성공하면 grm-mfds-signal-products.yml 이 이어 돈다(변수 GRM_MFDS_SIGNAL_LINK_AUTO, 줄 grm-db-heavy, 223·227 없으면 아무것도 안 함). 허가정보 API 에 없는 원료의약품·의약품안전나라에서도 못 찾는 코드는 두 번 물어 같은 답이면 mfds_item_unlisted 에 날짜와 남기고(확인했으나 찾지 못함, 오류 아님) 30일 뒤 다시 묻는다. 수집의 grm-intake-counts 에서 회수·처분 원천이 오류 없을 때만 확인 시각(signal_link)을 올린다
+├─ link_mfds_signal_products.py    # 회수·처분 ↔ 허가 제품 연결 채우기(223) — 기본 미리보기, 허가 자료(222)에 없는 코드만 --max-lookups 만큼 조회, 다시 돌리면 남은 것부터. 매일 수집이 성공하면 grm-mfds-signal-products.yml 이 이어 돈다(변수 GRM_MFDS_SIGNAL_LINK_AUTO, 줄 grm-db-heavy, 223·227 없으면 아무것도 안 함). 허가정보 API 에 없는 원료의약품·의약품안전나라에서도 못 찾는 코드는 두 번 물어 같은 답이면 mfds_item_unlisted 에 날짜와 남기고(확인했으나 찾지 못함, 오류 아님) 30일 뒤 다시 묻는다. 수집의 grm-intake-counts 에서 회수·처분 원천이 오류 없을 때만 확인 시각(signal_link)을 올린다. 끝에 허가 회사의 회원 화면에 나오지 않는 회수·처분을 센다(248)
 ├─ hc_inspection_migration_check.py # HC 실사 DB(DHPID) 중단·복구 감시(공식 안내 페이지의 중단 공지·GMP 링크·응답)
 ├─ findings_review_queue.py        # needs_review 큐 나이 측정 + 사람 판정 적용(grm-findings-review-queue·-decide)
 ├─ findings_exclude.py            # 지적 아님(not_finding, migration 183) 명단 파일 미리보기·적용(grm-wl-findings-fix mode=exclude, apply 기본 false)
@@ -881,7 +881,8 @@ grm-api-intake/
 │  ├─ migrations/245_mfds_permit_validity.sql # (미적용) 품목허가 유효기간 표 mfds_permit_validity(만료일·갱신 신청 기한, 원문 글자와 날짜) + 넣기·판 닫기 함수(service_role). 회원 시그널 '기한'에 정상 제품의 갱신 신청 기한(mfds-renew:<날짜>, 지난 1년~앞으로 400일), 품목 상세에 validity, 확인 시각(2일 넘으면 late). 목록 함수는 두 자리만 바꾸고 한 번 더 실행해도 같다. 되돌리기 rollback/245_…
 │  ├─ migrations/246_foreign_permit_store.sql # (미적용) 해외 허가 제품·회사·국내 회사 잇기 표와 미국 라벨의 제조소 표(나라가 늘어도 source 만 더한다). 읽기 함수는 화면을 만들 때 회원에게 연다
 │  ├─ migrations/247_member_firm_makers.sql # (미적용) 허가 제품이 없는 제조사를 회원 회사로 — 회사 찾기(member_firm_search)에 유효한 GMP 적합판정서의 업체와 사람이 확인한 제조소 명단(표 member_firm_extra, 삼성바이오로직스·비티젠. 옛 이름으로도 찾는다)을 더하고, 제조소·판정서·맡은 제품을 주는 member_firm_sites 를 두고, GMP 고시(244)의 허가 제품 조건을 뺀다. 244·230 을 다시 적용하면 이어서 실행한다. 시험 tests/sql/member_firm_makers.sql. 되돌리기 rollback/247_…
-│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~247)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
+│  ├─ migrations/248_member_signal_own_unplaced.sql # (미적용) 등록 회사가 받은 회수·처분이 제품·범위 어느 갈래에도 걸리지 않으면 회사 단위로 반드시 싣는다(reach unplaced, 회사 전체 처분 아님). 원료의약품 처분에는 reach api. 점검 함수 member_signal_own_missing(허가 회사의 회원 목록에 없는 회수·처분의 문서 번호, 서비스 키만). 245·247 앞뒤 어느 때 올려도 같다. 시험 tests/sql/member_signal_own_unplaced.sql. 되돌리기 rollback/248_…
+│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~248)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)
@@ -1096,7 +1097,7 @@ grm-api-intake/
    ├─ grm-mfds-refill.yml             # 식약처 실사에서 빠졌던 지적 다시 채우기(workflow_dispatch 전용 · preview 기본 · 쓰기는 main 만) → 아티팩트 mfds-refill-report-*
    ├─ grm-mfds-row-split.yml          # 식약처 뭉친 글 나누기(workflow_dispatch 전용 · preview 기본 · 쓰기는 main 만) → 아티팩트 mfds-row-split-report-*
    ├─ grm-raw-signals-modality-backfill.yml # raw_signals.modality 소급(workflow_dispatch·apply 기본 false=dry-run) → 아티팩트 modality-backfill-report(30일)
-   ├─ grm-mfds-signal-products.yml # 회수·처분 ↔ 허가 제품 연결(workflow_dispatch·apply 기본 false·max_lookups 기본 0) → 아티팩트 mfds-signal-product-report(30일)
+   ├─ grm-mfds-signal-products.yml # 회수·처분 ↔ 허가 제품 연결(workflow_dispatch·apply 기본 false·max_lookups 기본 0) → 아티팩트 mfds-signal-product-report(30일). 회원 화면에 나오지 않는 회수·처분이 1건이라도 있으면 automation-warning 이슈(문서 번호만), 0건이 되면 닫는다(248)
    ├─ grm-fda-coverage-gate.yml          # 발행 전 FDA 본문 결손 점검(월요일 정기 수집 완료 workflow_run → 결손 483 회수 → handoff·스캐폴드 재생성 → 남으면 automation-warning 이슈)
    ├─ grm-library-staging.yml            # [트랙 C] 자료실 주간 자동 갱신(월 03:23 KST) — 수집→게이트→PR→CI green→자동 머지 · decide 게이트가 주간 결손도 복구(2026-08-11)
    ├─ grm-clause-revision-watch.yml      # [조항 원문 개정 감시] 수 05:17 KST — clause_revision_watch.py → automation-warning 이슈 'GRM 조항 원문 개정 감시'(감지만) + 대조 기록 `clause(check):` PR(PAT, 워치독 머지)

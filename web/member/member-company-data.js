@@ -40,6 +40,7 @@
      다른 회사 회수(236, kind_code case): 한 줄 = 주성분 조합 + 제형. match.case_seqs(성분·제형이 같은 등록 회사 제품)에만 잇는다 — 성분 이름으로 다시 견주지 않는다.
      case_count(회수 수)·case_firms(업체 수)·cases[{title, published, url}](원문, 최근 것부터). title·summary·url 은 가장 최근 회수의 것.
      회사 단위 reach 에 clinical(임상시험)·narcotic(마약류)도 온다(236). 제품에 잇지 않는다.
+     reach 의 unplaced(248)는 이 회사가 받은 회수·처분인데 제품에 잇지 못했다는 뜻(예: 처분문이 "붙임 참조"), api 는 원료의약품 처분. 둘 다 회사 전체 처분이 아니다. 이름을 지어내지 않는다.
      위탁 제조소가 받은 처분(238, consign true): match.seqs 는 그 제조소에 맡긴 제품, several 은 그 가운데 제조소가 여럿인 제품. 어느 제조소에서 만들었는지는 자료에 없다.
        허가 자료는 지금 것뿐이라 처분 때의 위탁 관계와 다를 수 있다. 화면에 생산이 멈춘다고 적지 않는다.
      기한 묶음의 만료 예정(238): kind_code cert(자기 GMP 적합판정서 — 제품에 잇지 않고 site 에 업체·제조소)와 reexam(재심사 종료). 공고가 아니라 published 가 없다.
@@ -309,7 +310,8 @@
     var t = String(g.title || ""), drop = false;
     if (g.kind_code !== "action" || t.indexOf("\n") < 0) return t;
     return t.split("\n").filter(function (l) {
-      if (/^\s*[-*]\s*\((과징금 산정|대상\s*품목)\)/.test(l)) drop = true;
+      // 제품에 잇지 못했으면(248) 제품 줄이 없으니 '(대상품목) 붙임 참조' 를 그대로 둔다
+      if ((g.unplaced ? /^\s*[-*]\s*\(과징금 산정\)/ : /^\s*[-*]\s*\((과징금 산정|대상\s*품목)\)/).test(l)) drop = true;
       else if (/^\s*[○\-*\[]/.test(l)) drop = false;
       return !drop && l.trim();
     }).map(function (l) { return l.trim(); }).join("\n").replace(/○\s*/g, "").replace(/\n(?=[^*\-])/g, ", ");
@@ -365,14 +367,15 @@
     v.checked = v.note.status === "done" || v.note.status === "not_applicable";
     // 제품이 아니라 회사에 내려진 처분 — 범위는 원문대로 옮기고, 어느 제품이 해당하는지 짐작하지 않는다.
     var codes = !sig.ref && Array.isArray(sig.reach) ? sig.reach : [];
-    v.firmwide = codes.some(function (k) { return k !== "unlisted_item"; });
+    v.firmwide = codes.some(function (k) { return ["unlisted_item", "unplaced", "api"].indexOf(k) < 0; });
+    v.unplaced = codes.indexOf("unplaced") >= 0;        // 248 제품에 잇지 못한 이 회사의 회수·처분
     v.unlisted = codes.indexOf("unlisted_item") >= 0;   // 허가 목록에서 찾지 못한 제품 — 이름은 원문 그대로
     v.off = v.unlisted ? (Array.isArray(sig.unlisted_items) ? sig.unlisted_items : []).map(clean).filter(function (n, i, l) { return n && l.indexOf(n) === i; }) : [];
-    v.whole = v.firmwide ? ["firm", "gmp_cert", "dosage_form", "clinical", "narcotic"].filter(function (k) { return sig.reach.indexOf(k) >= 0; }) : [];
+    v.whole = ["firm", "gmp_cert", "dosage_form", "clinical", "narcotic", "api"].filter(function (k) { return codes.indexOf(k) >= 0; });
     // 등록 회사 제조소의 실사 — 칸 이름은 여기서만 읽는다. 지적 수를 모르면 0 으로 적지 않는다.
     v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null, slug: "" };
     if (v.visit) v.summary = v.summary_en = "";
-    v.own = !!v.visit || v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
+    v.own = !!v.visit || v.firmwide || v.unlisted || v.unplaced || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
     v.cert = sig.kind_code === "cert"; v.dated = v.cert || /^(reexam|renewal)$/.test(sig.kind_code || "");   // 238·245 공고가 아니라 자료에 적힌 날짜
     v.sites = sig.kind_code === "gmp_notice" && Array.isArray(sig.sites) && sig.sites.length ? sig.sites : null;   // 244 제조소에 잇는 고시
     v.form = formName((sig.match || {}).form);
@@ -475,7 +478,7 @@
         state.held = held(false); state.held_visits = held(true);
         state.lost = {};
         state.raw = state.raw.filter(function (x) {
-          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit || v.cert || v.sites;
+          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.unplaced || v.visit || v.cert || v.sites;
           if (on && /^https:\/\//.test(x.url || "")) return true;
           if (!on && (m.actives || m.excipients || m.families)) return false;   // 성분 이름으로 견줘 걸리지 않음 = 해당 없음
           var k = v.kind_code === "limit" ? "limit" : v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs";

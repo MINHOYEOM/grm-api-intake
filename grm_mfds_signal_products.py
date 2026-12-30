@@ -64,6 +64,7 @@ _CONSIGNOR_TAG = re.compile(
     r"[‘'“]([^‘’'“”\n]+)[’'”]\s*(?:\(\s*제조번호[^)]*\))?\s*\[\s*위탁자\s*[:：]\s*([^\]\n]+)\]")
 _CONSIGNOR_FROM = re.compile(
     r"[‘'“]([^‘’'“”\n]+)[’'”]\s*(?:\([^)]*\))?\s*(?:을|를)?\s*([^\s,]{2,30}?)(?:으로부터|로부터)\s*(?:제조를?\s*)?위탁\s*받아")
+_QUOTED = re.compile(r"[‘'“]([^‘’'“”\n]{2,80})[’'”‘]")     # 닫는 따옴표를 잘못 쓴 원문이 있다
 _FORM_NAME = (
     re.compile(r"해당\s*제형\s*\(([^()\n]+)\)"),
     re.compile(r"(?:\(\s*대상\s*제형\s*\)|해당\s*제형\s*[:：])\s*([^\n]+)"),
@@ -272,6 +273,20 @@ def consignors_of(body: str) -> list[Mention]:
             if _looks_like_product(name) and mention not in out:
                 out.append(mention)
     return out
+
+
+def quoted_names(body: str) -> list[dict[str, str]]:
+    """처분 사유에 따옴표로 적힌 이름들. 위탁사가 함께 적혔으면 firm 도 낸다(240).
+
+    기준서 제목처럼 제품이 아닌 것도 섞인다. 허가 제품 이름과 전체가 같은지는 받는 쪽(mfds_signal_stop_replace)이 본다.
+    """
+    firms = {m.text: m.firm for m in consignors_of(body)}
+    out: dict[str, dict[str, str]] = {}
+    for m in _QUOTED.finditer(body or ""):
+        name, _ = _clean_name(m.group(1))
+        if _looks_like_product(name) and "문서번호" not in name:
+            out[name] = {"name": name, **({"firm": firms[name]} if name in firms else {})}
+    return list(out.values())
 
 
 def _text(raw: dict[str, Any], key: str) -> str:

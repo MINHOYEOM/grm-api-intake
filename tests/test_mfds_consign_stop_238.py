@@ -65,6 +65,24 @@ class Read(unittest.TestCase):
         self.assertEqual({c for same, near, _ in mcs.FORMS.values() for c in same + near} - known, set())
 
 
+class Names(unittest.TestCase):
+    """240 처분 사유에 따옴표로 적힌 제품 이름."""
+    BODY = ("○ 수탁자는 기준서를 지켜야 하나\n ① 자사 기준서 ‘품질관리 업무규정(문서번호: AA-01)’에 따라 기록하지 않고\n"
+            "  - 동 업체는 ‘가나정’의 시험 때 기록하지 않았고 ‘다라캡슐10/5밀리그램’(제조번호: 1)[위탁자: 가상제약(주)]을 수탁 제조하면서\n"
+            "  - ‘마바탕산(단미엑스혼합제)‘의 기록서를 작성하지 않은 사실이 있음")
+
+    def test_names_with_and_without_the_consignor(self):
+        got = mcs.rows("r1", {"ENTP_NAME": "예시제조(주)", "ADM_DISPS_NAME": "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)", "EXPOSE_CONT": self.BODY}, ["firm"])
+        names = got[0]["names"]
+        self.assertIn({"name": "가나정"}, names)
+        self.assertIn({"name": "다라캡슐10/5밀리그램", "firm": "가상제약(주)"}, names)
+        self.assertIn({"name": "마바탕산(단미엑스혼합제)"}, names)
+        self.assertFalse([n for n in names if "업무규정" in n["name"]])
+
+    def test_nothing_quoted(self):
+        self.assertEqual(mcs.rows("r1", {"ENTP_NAME": "예시제조(주)", "ADM_DISPS_NAME": "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"}, ["firm"])[0]["names"], [])
+
+
 class Daily(unittest.TestCase):
     def go(self, save=None, **kw):
         db = base.FakeDb()
@@ -130,6 +148,23 @@ class Migration(unittest.TestCase):
         code = re.sub(r"--[^\n]*", "", UP)
         for w in ("생산이 멈", "생산 중단", "생산할 수 없"):
             self.assertNotIn(w, code)
+
+
+class Migration240(unittest.TestCase):
+    UP = (MIG / "240_member_signal_consign_names.sql").read_text(encoding="utf-8")
+    DOWN = (MIG / "rollback" / "240_member_signal_consign_names_down.sql").read_text(encoding="utf-8")
+
+    def test_rollback_puts_the_238_functions_back_word_for_word(self):
+        for name in ("mfds_signal_stop_replace", "member_consign_links"):
+            start = UP.index(f"create or replace function public.{name}(")
+            self.assertIn(UP[start:UP.index("$$;", start) + 3], self.DOWN, name)
+
+    def test_what_is_new_is_closed_and_undone(self):
+        new = set(re.findall(r"create or replace function public\.(\w+)", self.UP)) - set(re.findall(r"create or replace function public\.(\w+)", UP))
+        self.assertEqual(new, set(re.findall(r"drop function if exists public\.(\w+)", self.DOWN)))
+        shut = re.search(r"revoke all on function ([^;]*?)\s+from public, anon, authenticated, service_role;", self.UP).group(1)
+        self.assertEqual(new, set(re.findall(r"public\.(\w+)\(", shut)))
+        self.assertEqual(set(re.findall(r"add column if not exists (\w+)", self.UP)), set(re.findall(r"drop column if exists (\w+)", self.DOWN)))
 
 
 if __name__ == "__main__":

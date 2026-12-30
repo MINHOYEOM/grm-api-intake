@@ -26,6 +26,7 @@ HEAVY = {
     "grm-cfr-refs-fix.yml": "fix",
     "grm-mfds-signal-products.yml": "link",
     "grm-product-change-candidates.yml": "link",
+    "grm-ema-nitrosamines.yml": "load",
 }
 
 

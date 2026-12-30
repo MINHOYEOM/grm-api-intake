@@ -392,17 +392,17 @@
   function newest(a, b) { return (a.published || "") < (b.published || "") ? 1 : -1; }
   function every(g) { return g.plan.tracks.reduce(function (l, t) { return l.concat(t.stages.map(function (x) { return { t: t, x: x }; })); }, []); }
   function lastDue(g) { return every(g).map(function (r) { return r.x.due || ""; }).sort().pop() || ""; }
-  function sortOf(x) { return x.ref ? "cases" : x.own ? "own" : x.stages ? "term" : "regs"; }
+  function sortOf(x) { return x.kind_code === "limit" ? "limit" : x.ref ? "cases" : x.own ? "own" : x.stages ? "term" : "regs"; }
   // 만료·취하 제품에만 걸린 것은 rest 로 뺀다. 회수·처분은 그래도 앞에 둔다.
   function kindOf(x) { return !x.hits.length && !x.own && !x.cert ? "rest" : sortOf(x); }
-  var KIND = { own: T("회수·처분", "Recalls and actions"), term: T("기한", "Deadline"), regs: T("원료 규제", "Ingredient rule"), cases: T("다른 회사 사례", "Cases at other companies") };
+  var KIND = { own: T("회수·처분", "Recalls and actions"), term: T("기한", "Deadline"), regs: T("원료 규제", "Ingredient rule"), cases: T("다른 회사 사례", "Cases at other companies"), limit: T("참고 규제", "For reference") };
   function groups(s) {
-    var g = { own: [], term: [], regs: [], cases: [], rest: [] };
+    var g = { own: [], term: [], regs: [], cases: [], limit: [], rest: [] };
     s.signals.forEach(function (x) {
       var k = kindOf(x);
       g[k].push(x);
     });
-    [g.own, g.cases, g.rest].forEach(function (l) { l.sort(newest); });
+    [g.own, g.cases, g.limit, g.rest].forEach(function (l) { l.sort(newest); });
     g.regs.sort(function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; });
     // 다가오는 기한이 이른 순, 날짜가 모두 지난 공고는 그 뒤에 최근 것부터
     g.term.sort(function (a, b) {
@@ -418,7 +418,7 @@
       if (s.stale) line(tx(s, "name") + T(((s.name || "").slice(-1).charCodeAt(0) - 0xAC00) % 28 ? "을 확인하지 못함" : "를 확인하지 못함", " not checked"), s.ok_at ? T("마지막 확인 ", "Last checked ") + stamp(s.ok_at) : "");
     });
     if (!state.sources.length) line(T("시그널 확인하지 못함", "Signals not checked"));
-    if (!g) ["own", "term", "regs", "cases"].forEach(function (k) {
+    if (!g) ["own", "term", "regs", "cases", "limit"].forEach(function (k) {
       if (state.lost[k]) line(T(KIND[k] + " 시그널 " + N(state.lost[k]) + "건 확인하지 못함", KIND[k] + ": " + cnt(state.lost[k], "signal") + " not checked"));
     });
     if (only !== "sources") {
@@ -457,7 +457,7 @@
     var tiles = [[acts.length, KIND.own, none], [visits.length, T("실사", "Inspections")],   // 지적이 없거나 아직 읽지 못한 실사는 자료에 없으므로 0 을 적지 않는다
       [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days"), ok.term], [g.regs.length, T("원료 규제", "Ingredient rules"), ok.regs],
       [g.cases.length, KIND.cases, ok.cases], [state.changes.length, T("허가 변경", "Licence changes"), true]];
-    var any = state.signals.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x, i) { return x[0] || x[2] && (!i || state.total); }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
+    var any = state.signals.length > g.limit.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x, i) { return x[0] || x[2] && (!i || state.total); }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
     out.push(head(any && state.sources.length ? nums : null));
     out.push(staleBox());
     drawMail(); out.push(lost);
@@ -476,6 +476,7 @@
     var zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]].concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : []);
     if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 시그널 없음", "No signals to show") : !zero.every(function (x) { return x[1]; }) ? T("확인한 자료에서 해당하는 시그널 없음", "No matching signals in the sources checked") : T("해당하는 시그널 없음", "No matching signals"),
       el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 공개 준비 중", N(x[2]) + " awaiting publication")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
+    part("limit", KIND.limit, g.limit);
     if (state.changes.length) out.push(changes());
     if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));
     out.push(coverage());
@@ -501,6 +502,7 @@
   // 시그널 한 줄 — 날짜, 무엇인지, 어느 제품인지, 기한.
   function when(g) {
     if (g.stages) return g.plan.next_due ? [g.plan.next_due, left(g.plan.next_due)] : [lastDue(g), T("지남", "past")];
+    if (g.kind_code === "limit") return [g.published, T("EMA 표의 공개일", "Publication date in the table")];
     if (g.due) return [g.due, tx(g, "due_label") + (daysTo(g.due) < 0 ? T(" 지남", " past") : ", " + left(g.due))];
     var n = -daysTo(g.published);
     return [g.published, n === 0 ? T("오늘 공개", "Posted today") : T(N(n) + "일 전 공개", "Posted " + cntDay(n) + " ago")];
@@ -592,6 +594,7 @@
   function about(g, all) {
     var m = g.match || {}, f = all[0].field, n = all.length, base = ((m.families || [])[0] || { stems: [] }).stems[0] || (m.excipients || [])[0] || "", texts = {};
     if (g.kind_code === "case") return T("주성분·제형이 같은 제품 " + N(n) + "개", cnt(n, "product") + " with the same active ingredients and form");
+    if (g.kind_code === "limit") return T("성분이 같은 제품 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient");
     if (g.consign) return T("맡긴 제품 " + N(n) + "개", cnt(n, "product") + " made there under contract");
     if (f === "product" || f === "name" || f === "active" && !m.actives) return T("제품 " + N(n) + "개", cnt(n, "product"));
     all.forEach(function (h) { texts[wording(g, h)] = 1; });
@@ -673,16 +676,17 @@
     }
     put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, (g.visit ? T("실사", "Inspection") : KIND[kind]) + (kind === "regs" ? " · " + tx(g, "src") : "")), h1(name3(g, tx(g, "title_short"))),
       el("p", { "class": "mc-meta" }, kind === "regs" && g.due ? el("span", null, tx(g, "due_label") + " ", el("time", { datetime: w[0] }, w[0]), daysTo(g.due) < 0 ? T(" 지남", ", past") : ", " + left(g.due)) : el("span", null, tx(g, "src")),
-        kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : null, g.target ? el("span", null, whom(g)) : null, doc(g), original(g)))),
+        kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : kind === "limit" ? el("span", null, w[1] + " ", el("time", { datetime: w[0] }, w[0])) : null, g.target ? el("span", null, whom(g)) : null, doc(g), original(g)))),
       g.visit ? el("p", { "class": "mc-x" }, visit(g)) : null, tx(g, "summary") ? ko("p", "mc-sum", tx(g, "summary")) : null, gaps(g),
       el("div", { "class": "mc-split" }, el("div", null,
         g.cert ? sec(T("제조소", "Site"), ko("p", "mc-x", g.site || "")) : null,
         g.dated ? sec(dueName(g), dues(g)) : g.stages ? sec(dueName(g), table([tx(g.words, "track") || T("구분", "Type"), T("제출 자료", "Submission"), T("기한", "Deadline")], every(g).sort(byDate).map(function (r) { return [el("b", null, tx(r.t, "label")), tx(r.x, "label"), dueText(r.x)]; }))) : null,
         g.whole.length ? sec(T("처분 범위", "Scope of the action"), el("ul", { "class": "mc-zero" }, el("li", null, reach(g), term2(g)))) : null,
+        kind === "limit" ? (g.tables || []).map(tableOf) : null,
         g.hits.length ? sec(about(g, g.hits), rows(g.hits)) : null,
         g.ended.length ? sec(T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product")), rows(g.ended)) : null,
         g.unlisted ? sec(g.off.length ? T(OFF + " " + N(g.off.length) + "개", cnt(g.off.length, "product") + " not found in the permit list") : T("제품", "Product"), offs(g, true)) : null,
-        (g.tables || []).filter(function (t) { return !t.after; }).map(tableOf),
+        kind === "limit" ? null : (g.tables || []).filter(function (t) { return !t.after; }).map(tableOf),
         (g.steps || []).length ? sec(tx(g, "steps_for") || T("할 일", "Actions"), el("ol", { "class": "mc-steps" }, g.steps.map(function (s) { return el("li", null, tx(s, "text"), tx(s, "sub") ? el("small", null, tx(s, "sub")) : null); }))) : null,
         (g.tables || []).filter(function (t) { return t.after; }).map(tableOf)),
         el("aside", null, kind === "term" && !g.dated ? sec(T("공고", "Notice"), facts([no ? [T("기관", "Agency"), T("식품의약품안전처", "Ministry of Food and Drug Safety (MFDS)")] : null, [T("번호", "Number"), no ? T(no[1], no[1].replace(/[제호]/g, "")) : tx(g, "src")], [T("공고일", "Published"), g.published],
@@ -698,8 +702,8 @@
     return p.hay || (p.hay = [p.name, p.name_en, p.seq, p.excipients_known ? "" : NOEX].concat(p.actives_en, p.actives.map(function (i) { return i.name; }), p.excipients.map(function (i) { return i.name; })).map(norm).join("\n"));
   }
   function byName(a, b) { return a.name.localeCompare(b.name, "ko", { numeric: true }); }
-  // 회사·제품에 난 것, 기한, 규제, 다른 회사 사례 순.
-  function rankOf(x) { return { own: 0, term: 1, regs: 2, cases: 3 }[sortOf(x.sig)]; }
+  // 회사·제품에 난 것, 기한, 규제, 다른 회사 사례, 참고 규제 순.
+  function rankOf(x) { return { own: 0, term: 1, regs: 2, cases: 3, limit: 4 }[sortOf(x.sig)]; }
   // 다른 회사 사례는 서버가 12개월로 자른다(236) — 화면에서 다시 나누지 않는다.
   function recent(p) { return sigs(p); }
   function sigs(p) { return (state.bySeq[p.seq] || []).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }

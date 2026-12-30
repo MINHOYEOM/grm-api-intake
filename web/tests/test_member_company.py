@@ -579,6 +579,20 @@ const go = async v => { LATE = v; D.clear(); const s = await D.load({id: 'x'}); 
         for t in ("맡긴 제품 ", "제조소 여럿", "Several manufacturing sites", "원문 자료"):
             self.assertIn(t, UI)
 
+    def test_239_ema_table_is_reference_only(self):
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, now = new Date().toISOString(), p = (s, c) => ({item_seq: s, item_name: '가상정' + s, cancel_name: c || '정상'});
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('300000001'), p('300000002')]}), getNotes: async () => ({}), docPages: async () => null,
+  listSignals: async () => ({sources: [{name: 'ema', ok_at: '2020-01-01T00:00:00Z', late: true, kinds: ['limit']}, {name: 'a', ok_at: now, kinds: ['own', 'regs', 'term']}], items: [
+    {url: 'https://example.com/x', title: 't', src: 's', id: 'ema-nitrosamine:2026-10-01', kind_code: 'limit', ref: false, published: '2026-10-01', match: {limit_seqs: ['300000001']}, via: {'300000001': ['Donepezil Hydrochloride']}}]})};
+(async () => { const s = await D.load({id: 'x'}), g = s.signals[0]; console.log(JSON.stringify([g.hits.map(h => [h.seq, h.field, h.text]), g.own, !!g.stages, g.plan.next_due || null, s.covered.regs, !!s.covered.limit, s.sources.filter(x => x.stale).map(x => x.name), s.checked === now])); })().catch(e => { console.error(e); process.exit(1); });""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        # 성분이 같은 제품만, 회수·처분도 기한도 아니다. 표가 밀려도 원료 규제를 '확인하지 못함'으로 만들지 않는다
+        self.assertEqual(json.loads(r.stdout or "null"),
+                         [[["300000001", "active", "Donepezil Hydrochloride"]], False, False, None, True, False, ["ema"], True], r.stderr[-800:])
+        for t in ("참고 규제", "For reference", "성분이 같은 제품 ", "EMA 표의 공개일"):
+            self.assertIn(t, UI)
+
     def test_a_company_without_products_is_not_told_about_products(self):
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)

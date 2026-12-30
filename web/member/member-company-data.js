@@ -11,7 +11,7 @@
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases], held}], items:[시그널]}
+     listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
                                   ok_at 이 null 이면 확인 시각이 없는 자료다. 확인한 자료로도, 0 으로도 적지 않는다
                                   kinds = 그 자료로 확인하는 갈래. 없으면 재평가 공고만 term 으로 보고, 나머지 갈래는 확인하지 못한 것으로 보인다
@@ -35,7 +35,9 @@
      위탁 제조소가 받은 처분(238, consign true): match.seqs 는 그 제조소에 맡긴 제품, several 은 그 가운데 제조소가 여럿인 제품. 어느 제조소에서 만들었는지는 자료에 없다.
        허가 자료는 지금 것뿐이라 처분 때의 위탁 관계와 다를 수 있다. 화면에 생산이 멈춘다고 적지 않는다.
      기한 묶음의 만료 예정(238): kind_code cert(자기 GMP 적합판정서 — 제품에 잇지 않고 site 에 업체·제조소)와 reexam(재심사 종료). 공고가 아니라 published 가 없다.
-     원천 줄의 late 가 있으면(한 달에 한 번 받는 자료) 시각이 아니라 그 값으로 밀림을 가르고, 화면의 확인 시각 셈에 넣지 않는다.
+     유럽 EMA 니트로사민 허용량 표(239, kind_code limit): 한 줄 = EMA 가 표에 올린 날. match.limit_seqs(성분이 같은 정상 제품), via {품목기준코드: [허가 자료의 주성분 영문명]}, tables 에 EMA 값 그대로.
+       성분이 같다는 것까지만 말한다. 국내 의무나 이 제품의 불순물로 읽히는 말을 붙이지 않는다. refs 첫 줄이 EMA 출처 표기다(재사용 조건).
+     원천 줄의 late 가 있으면(한 달이나 한 주에 한 번 받는 자료) 시각이 아니라 그 값으로 밀림을 가르고, 화면의 확인 시각 셈에 넣지 않는다.
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. asks 는 회원에게 묻지 않는다 — 갈래 이름과 공지에 적힌 등급을 읽는 데만 쓴다.
    저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔뿐이다(12-30 시그널의 '확인함'은 화면에서 뺐다).
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
@@ -210,6 +212,7 @@
     var m = sig.match || {}, hits = [], field = "", listed = false, bare = false, swap = "";
     // 다른 회사 회수(236) — 서버가 성분 조합·제형으로 고른 제품만
     if (sig.kind_code === "case") return (m.case_seqs || []).indexOf(p.seq) >= 0 ? { seq: p.seq, field: "product", text: p.name, names: [] } : null;
+    if (sig.kind_code === "limit") return (m.limit_seqs || []).indexOf(p.seq) >= 0 ? { seq: p.seq, field: "active", text: ((sig.via || {})[p.seq] || []).join(", "), names: [] } : null;
     if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "product", text: p.name, names: [], own: !sig.stages && !sig.ref };
     if ((m.check_seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "name", text: p.name, names: [] };
     // 정제 회수를 시럽에 잇지 않는다. 제형을 모르는 제품은 빼지 않고, 화면이 '주성분이 같은 제품'으로만 적는다.
@@ -398,7 +401,7 @@
           var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit || v.cert;
           if (on && /^https:\/\//.test(x.url || "")) return true;
           if (!on && (m.actives || m.excipients || m.families)) return false;   // 성분 이름으로 견줘 걸리지 않음 = 해당 없음
-          var k = v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs";
+          var k = v.kind_code === "limit" ? "limit" : v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs";
           state.lost[k] = (state.lost[k] || 0) + 1; delete state.covered[k];
           return false;
         });

@@ -71,7 +71,7 @@
           "source": "FDA Warning Letter",
           "firm": "Fagron Group B.V.",
           "date": "2022-06-28",
-          "quote_ko": "또한 실사 중 귀사는 품질부서가 자원 문제로 제품 출하를 지원하는 데 쓰는 위탁 시험실(contract laboratory)의 적격성을 평가하지 않았음을 인정했다.",
+          "quote_ko": "또한 실사 중 귀사는 품질부서가 자원 문제로 제품 출하를 지원하는 데 쓰는 위탁 시험실의 적격성을 평가하지 않았음을 인정했다.",
           "quote_en": "In addition, during the inspection you acknowledged that your QU did not qualify the contract laboratories you used to support product release due to resource issues."
         }
       ]
@@ -161,7 +161,7 @@
       "finding_id": "finding-c990b5a614ca37f967fe5d10",
       "firm": "Advanced Pharmaceutical Technology",
       "date": "2025-03-18",
-      "quote_ko": "귀사는 모든 구성 성분, 의약품 용기, 마개, 공정 중 물질, 포장재, 표시자재, 의약품을 승인하거나 불합격 처리할 책임과 권한을 가진 적절한 품질관리부서를 수립하지 않았다",
+      "quote_ko": "귀사는 모든 원료, 의약품 용기, 마개, 공정 중 물질, 포장재, 표시자재 및 의약품을 승인하거나 부적합 처리할 책임과 권한을 가진 적절한 품질관리부서를 설치하지 않았다",
       "quote_en": "Your firm failed to establish an adequate quality control unit with the responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging materials, labeling, and drug products",
       "note_ko": "품질부서가 위탁 시험소를 감독하지 않은 것이 이 조항으로 지적됐습니다.",
       "note_en": "The quality unit's failure to oversee its contract testing laboratory was cited under this section."

@@ -57,7 +57,7 @@
       "quotes": [
         { "finding_id": "finding-afa07e3990828d66d849b9c0", "raw_signal_id": "rawsig-9357d5b93b162ae928b17fc2", "document_id": "c0f3b8ff757d", "source": "FDA Warning Letter",
           "firm": "K.C. Pharmaceuticals, Inc.", "date": "2026-08-18",
-          "quote_ko": "귀사는 (b)(4) 및 기타 중요 검체를 시험하기 전에 실험실 장비에 대한 시스템 적합성(system suitability) 시험을 적절히 수행하지 않았다.",
+          "quote_ko": "귀사는 (b)(4) 및 기타 중요 검체를 시험하기 전에 실험실 기기에 대한 시스템 적합성(system suitability) 시험을 적절히 수행하지 않았다.",
           "quote_en": "Your firm did not adequately perform system suitability testing for laboratory equipment before testing your (b)(4) and other critical samples." },
         { "finding_id": "finding-2a44aab5878c991bbe8b9476", "raw_signal_id": "rawsig-2bda5cef3046377ade742c78", "document_id": "539e6f3e8d21", "source": "FDA Warning Letter",
           "firm": "Taizhou Kangping Medical Science and Technology Co., Ltd.", "date": "2025-11-11",

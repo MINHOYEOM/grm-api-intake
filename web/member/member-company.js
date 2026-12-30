@@ -164,7 +164,7 @@
   function guest() {
     put([h1(T("등록한 회사의 제품과 시그널", "Products and signals for your registered company")),
       el("div", { "class": "mc-acts" },
-        button("mc-btn mc-pri", T("로그인", "Log in"), function () { if (window.GRM_AUTH && window.GRM_AUTH.open) window.GRM_AUTH.open(); }),
+        button("mc-btn mc-pri", T("로그인", "Sign in"), function () { if (window.GRM_AUTH && window.GRM_AUTH.open) window.GRM_AUTH.open(); }),
         button("mc-btn", T("회원가입", "Sign up"), function () { if (window.GRM_AUTH && window.GRM_AUTH.open) window.GRM_AUTH.open({ mode: "signup" }); }))]);
   }
 

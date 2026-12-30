@@ -558,6 +558,12 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertRegex(css, r"\.mc \.mc-t3\{[^}]*-webkit-line-clamp:3")
         self.assertIn("[{ text: g.title, text_en: g.title_en", UI)   # 전문은 근거에 그대로
 
+    def test_the_sign_in_button_uses_the_site_word(self):
+        en = json.loads((WEB_DIR / "data" / "i18n" / "en.json").read_text(encoding="utf-8"))
+        flat = json.dumps(en, ensure_ascii=False)
+        self.assertIn('"로그인": "Sign in"', flat)
+        self.assertIn('T("로그인", "Sign in")', UI)      # 머리와 로그인 창이 쓰는 말과 같다
+
     def test_a_failed_product_does_not_blame_the_signals(self):
         self.assertIn('failed(function () { show(); }, T("제품을 불러오지 못했습니다"', UI)
 

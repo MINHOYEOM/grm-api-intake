@@ -95,7 +95,8 @@ jobs:
           IN_AUTO: ${{ github.event_name == 'workflow_run' }}
           IN_INTAKE_RUN_ID: ${{ inputs.intake_run_id }}
         run: |
-          set -uo pipefail
+          # +e: 기본 셸은 bash -e 라, 그대로 두면 python 이 실패로 끝날 때 아래 요약·이슈를 쓰지 못하고 멈춘다
+          set +e -uo pipefail
           if [ -n "${IN_INTAKE_RUN_ID:-}" ]; then
             IN_APPLY=true; IN_AUTO=true
           fi
@@ -164,7 +165,8 @@ jobs:
           IN_MAX_LOOKUPS: ${{ inputs.max_lookups }}
           IN_DELAY: ${{ inputs.delay }}
         run: |
-          set -uo pipefail
+          # +e: 기본 셸은 bash -e 라, 그대로 두면 python 이 실패로 끝날 때 아래 요약·이슈를 쓰지 못하고 멈춘다
+          set +e -uo pipefail
           if ! printf '%s' "${IN_MAX_LOOKUPS}" | grep -qE '^[0-9]{1,3}$' || [ "${IN_MAX_LOOKUPS}" -gt 200 ]; then
             echo "::error::max_lookups 는 0~200 숫자만 허용"; exit 2
           fi

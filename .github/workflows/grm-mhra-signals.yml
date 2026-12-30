@@ -47,7 +47,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
         run: |
-          set -uo pipefail
+          # +e: 기본 셸은 bash -e 라, 그대로 두면 python 이 실패로 끝날 때 아래 요약·이슈를 쓰지 못하고 멈춘다
+          set +e -uo pipefail
           TITLE="MHRA 안전성 안내: 확인 필요"
           # 공개 저장소라 누구나 글을 쓸 수 있다. 이 작업이 쓴 글만 '이미 알린 것'으로 본다. 닫은 이슈에 적은 것도 다시 알리지 않는다.
           gh issue list --state all --limit 50 --search "\"${TITLE}\" in:title author:app/github-actions" --json number,state,title \
@@ -70,7 +71,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           # 끝까지 못 읽은 날에도 읽은 만큼의 확인거리는 적는다
           if [ "$APPLY" = "true" ] && [ -s new.md ]; then
-            NUM=$(jq -r '[.[] | select(.state == "OPEN")][0].number // empty' issues.json)
+            NUM=$(jq -r '[.[] | select(.state == "OPEN")][0].number // empty' issues.json) || exit 2
             if [ -n "$NUM" ]; then
               gh issue comment "$NUM" --body-file new.md || rc=2
             else

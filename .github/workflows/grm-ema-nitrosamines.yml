@@ -42,7 +42,8 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
         run: |
-          set -uo pipefail
+          # +e: 기본 셸은 bash -e 라, 그대로 두면 python 이 실패로 끝날 때 아래 요약·이슈를 쓰지 못하고 멈춘다
+          set +e -uo pipefail
           args=()
           if [ "$APPLY" = "true" ]; then args+=(--apply); fi
           python ema_nitrosamines.py ${args[@]+"${args[@]}"} > out.json 2> err.txt

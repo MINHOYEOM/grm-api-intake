@@ -47,7 +47,8 @@ select t.ok(public.mfds_permit_validity_upsert(jsonb_build_array(t.vrow('8000000
   = '{"new": 0, "same": 8, "failed": [], "changed": 1, "n_failed": 0}', '다음 판 넣기');
 select t.ok((select renew_due from public.mfds_permit_validity where item_seq = '800000001') = t.day(90)::date
             and (select renew_due from public.mfds_permit_validity where item_seq = '800000002') = t.day(60)::date, '바뀐 줄은 새 값, 그대로인 줄은 그 값');
-select t.refuses($q$select public.mfds_permit_validity_finish(t.day(1)::date, 9, 8)$q$, '저장된 품목 9');
+-- 받은 수(10)가 이번 판에 저장된 품목(9)과 다르면 닫지 않는다. 앞 판의 90%(9) 이상이라 이 검사까지 온다
+select t.refuses($q$select public.mfds_permit_validity_finish(t.day(1)::date, 10, 10)$q$, '저장된 품목 9');
 select t.ok((public.mfds_permit_validity_finish(t.day(1)::date, 9, 9) ->> 'gone')::int = 1, '빠진 품목은 센다');
 select t.ok(t.item('mfds-renew:' || t.day(-30), '영국제약') is null and t.item('mfds-renew:' || t.day(90), '영국제약') -> 'match' -> 'seqs' = '["800000001"]'
             and (select count(*) from public.mfds_permit_validity) = 10, '이번 판에서 본 품목만 쓴다');

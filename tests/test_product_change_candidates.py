@@ -82,6 +82,13 @@ class Reviews(unittest.TestCase):
         source = (ROOT / "mfds_reeval.py").read_text(encoding="utf-8")
         self.assertNotIn("product_change", source)
 
+    def test_pharmacopoeia_notices_already_read(self):
+        got = {i["id"]: i for i in self.doc["items"] if i.get("notices")}
+        self.assertEqual({k: (v["status"], v["notices"]) for k, v in got.items()},
+                         {"kp-2026-44-monographs": ("table", ["대한민국약전 제2026-44호"]),
+                          "kp-herbal-2026-68": ("dismissed", ["대한민국약전외한약(생약)규격집 제2026-68호"])})
+        self.assertTrue(all(v["note"] for v in got.values()))
+
     def test_bad_reviews_are_refused(self):
         base = {"id": "x", "status": "ready", "due": None, "docs": [], "refs": [{"read": True}]}
         for change in ({"status": "maybe"}, {"refs": []}, {"refs": [{"read": False}]}, {"due": "2027-01-01"}):

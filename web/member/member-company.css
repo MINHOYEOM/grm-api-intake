@@ -53,6 +53,8 @@
 .mc .mc-cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line;max-width:760px;overflow-wrap:anywhere}
 .mc .mc-t3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-decoration:inherit;overflow-wrap:anywhere}
 .mc h3 a:has(>.mc-t3){display:block}
+/* 영문 제목이 없는 소식의 국문 원제목(영문 화면) */
+.mc-view .mc-ko{color:var(--ink);font-size:14.5px}.mc-sh .mc-ko{font-size:16px;padding-top:10px;max-width:760px}
 .mc .mc-b>.mc-src :is(.mc-lnk,.mc-gone){margin-left:0}
 .mc-nums{display:flex;flex-wrap:wrap;gap:16px 40px}
 .mc-nums div{display:flex;flex-direction:column-reverse}

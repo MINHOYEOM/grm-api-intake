@@ -245,8 +245,8 @@
         : T(d.lost_since + "부터 알림 메일 " + N(d.lost_count) + "건 닿지 않음, 수신 거부한 주소", cnt(d.lost_count, "alert") + " not delivered since " + d.lost_since + ": unsubscribed address")),
         d.last_ok ? el("span", null, T("마지막 도착 ", "Last delivered ") + d.last_ok) : null),
       rows.length ? [el("h4", { "class": "mc-lost-h" }, T("메일로 받지 못한 알림", "Alerts you did not receive")), el("ul", { "class": "mc-hist" }, rows.slice(0, 10).map(function (r) {
-        var i = r[1], has = state && state.signals.some(function (s) { return s.id === i.signal; }), name = tx(i, "title") || T("지워진 시그널", "Removed signal");
-        return el("li", null, el("time", { datetime: r[0] }, r[0]), el("div", null, has ? link("mc-p", "signal", i.signal, name, "lost|" + r[0] + i.signal + i.kind) : ko("span", "", name), el("small", null, LOST[i.kind] || "")));
+        var i = r[1], has = state && state.signals.filter(function (s) { return s.id === i.signal; })[0], name = EN && has ? ttl(has) : tx(i, "title") || T("지워진 시그널", "Removed signal");
+        return el("li", null, el("time", { datetime: r[0] }, r[0]), el("div", null, has ? link("mc-p", "signal", i.signal, name, "lost|" + r[0] + i.signal + i.kind) : ko("span", "", name), has ? koTitle(has) : null, el("small", null, LOST[i.kind] || "")));
       })), rows.length > 10 ? el("p", { "class": "mc-m" }, T("외 " + N(rows.length - 10) + "건", N(rows.length - 10) + " more")) : null] : null]);
   }
   // 메일의 '알림 메일 끄기'는 #alerts 로 온다.
@@ -385,9 +385,14 @@
   // 영문이 없어 국문 그대로 나가는 제목과 사유에는 영문 화면에서 국문임을 밝힌다
   function kor(s) { return EN && /[가-힣]/.test(s) ? ko("span", null, s) : s; }
   // 처분 내용이나 품목 수십 개가 통째로 든 제목은 세 줄까지만 보인다. 글자는 그대로 두고, 전문은 근거에 있다.
-  function name3(g, s) { s = s || ttl(g); return s.length > 120 ? el("span", { "class": "mc-t3", lang: EN && /[가-힣]/.test(s) ? "ko" : null }, s) : kor(s); }
+  function name3(g, s) { return clip(s || ttl(g)); }
+  function clip(s) { return s.length > 120 ? el("span", { "class": "mc-t3", lang: EN && /[가-힣]/.test(s) ? "ko" : null }, s) : kor(s); }
   // 회사 단위 처분은 처분 이름만 제목으로, 기간은 따로 적는다. 원문 제목은 근거에 그대로 있다.
-  function ttl(g) { return EN && g.title_en || (g.brief ? g.brief.name : tx(g, "title")); }
+  function ttl(g) { return EN && g.title_en || (under(g) ? g.kind_en : raw(g)); }
+  function raw(g) { return g.brief ? g.brief.name : g.title; }
+  // 영문 제목이 없으면 영문 종류 이름이 제목이고 국문 원제목은 그 아래 줄이다. 지어서 옮기지 않는다(알림 메일도 같다).
+  function under(g) { return EN && !g.title_en && !!g.kind_en; }
+  function koTitle(g) { return under(g) ? el("small", { "class": "mc-ko" }, clip(raw(g))) : null; }
   function term2(g) { return !g.brief ? null : el("span", { "class": "mc-num" }, el("time", { datetime: g.brief.from }, g.brief.from), " ~ ", el("time", { datetime: g.brief.to }, g.brief.to)); }
   function newest(a, b) { return (a.published || "") < (b.published || "") ? 1 : -1; }
   function every(g) { return g.plan.tracks.reduce(function (l, t) { return l.concat(t.stages.map(function (x) { return { t: t, x: x }; })); }, []); }
@@ -544,9 +549,9 @@
     else if (g.stages) body = el("div", { "class": "mc-two" }, g.cert ? place(g) : prods(g, all, 3), el("div", null, el("h4", null, dueName(g)), dues(g)));
     else body = el("div", { "class": "mc-one mc-grid" }, prods(g, all, 4));
     return el("article", { "class": "mc-k" + (hot ? " mc-hot" : "") }, el("div", { "class": "mc-d" }, w[0] ? el("b", null, el("time", { datetime: w[0] }, w[0])) : null, el("span", null, w[1])),
-      el("div", { "class": "mc-b" }, el("h3", null, link("mc-t", "signal", g.id, name3(g), "open|" + g.id)), because(g),
+      el("div", { "class": "mc-b" }, el("h3", null, link("mc-t", "signal", g.id, name3(g), "open|" + g.id)), koTitle(g), because(g),
         (kind === "own" || g.kind_code === "case") && long(g) ? [ko("p", "mc-m mc-cl", tx(g, "summary")), el("p", { "class": "mc-m mc-src" }, original(g))]
-          : el("p", { "class": "mc-m" }, (kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src") + (g.auto ? ", " + tx(g, "kind") : ""), " ", doc(g), original(g)), body, drafts(g)));
+          : el("p", { "class": "mc-m" }, (kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src") + (g.auto && !under(g) ? ", " + tx(g, "kind") : ""), " ", doc(g), original(g)), body, drafts(g)));
   }
   // 위탁 제조소가 받은 처분(238) — 맡긴 제품은 눌러서 본다
   function given(g, all) { return fold("p|" + g.id, about(g, all), "", function () { return el("ul", { "class": "mc-ps" }, all.map(function (h) { return el("li", null, name(h.product), many(g, h)); })); }); }
@@ -699,7 +704,7 @@
           /^https:\/\//.test(r.url || "") ? el("a", { "class": "mc-lnk", href: r.url, target: "_blank", rel: "noopener noreferrer", "aria-label": tx(r, "org") + ", " + tx(r, "text") + ", " + T("원문 보기", "View source") }, T("원문 보기", "View source")) : tx(r, "note") ? el("span", { "class": "mc-m" }, tx(r, "note")) : null);
       })) : null;
     }
-    put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, (g.visit ? T("실사", "Inspection") : KIND[kind]) + (kind === "regs" ? " · " + tx(g, g.auto ? "kind" : "src") : "")), h1(name3(g, tx(g, "title_short"))),
+    put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, (g.visit ? T("실사", "Inspection") : KIND[kind]) + (kind === "regs" && !under(g) ? " · " + tx(g, g.auto ? "kind" : "src") : "")), h1(name3(g, tx(g, "title_short"))), koTitle(g),
       el("p", { "class": "mc-meta" }, kind === "regs" && g.due ? el("span", null, tx(g, "due_label") + " ", el("time", { datetime: w[0] }, w[0]), daysTo(g.due) < 0 ? T(" 지남", ", past") : ", " + left(g.due)) : el("span", null, tx(g, "src")),
         kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : kind === "limit" ? el("span", null, w[1] + " ", el("time", { datetime: w[0] }, w[0])) : null, g.target ? el("span", null, whom(g)) : null, doc(g), original(g)))),
       g.visit ? el("p", { "class": "mc-x" }, visit(g)) : null, because(g), tx(g, "summary") ? ko("p", "mc-sum", tx(g, "summary")) : null, gaps(g),
@@ -739,7 +744,7 @@
       var sub = p.status === "active" ? (EN ? "" : doseOf(p) || word(p.otc)) : pstatus(p) + (p.ended ? " " + p.ended : "");
       return [[name(p), sub ? ko("small", "", sub) : null], ko("span", "", EN && p.actives_en.length ? p.actives_en.join(", ") : p.actives.map(function (i) { return i.name; }).join(", ") || T("주성분 표기 없음", "Not stated"))].concat(withSig ? [recent(p).map(function (x) {
         var g = x.sig, k = sortOf(g);
-        return el("span", { "class": "mc-sl" }, name3(g), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" || k === "own" && x.hit.field === "name" ? why(g, x.hit) : k === "own" && tx(g, "summary") ? "" : tx(g, "src")].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null);
+        return el("span", { "class": "mc-sl" }, name3(g), koTitle(g), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" || k === "own" && x.hit.field === "name" ? why(g, x.hit) : k === "own" && tx(g, "summary") ? "" : tx(g, "src")].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null);
       })] : []);
     }), withSig ? "mc-pt mc-pz" : "mc-pt");
   }
@@ -786,7 +791,7 @@
     var hits = recent(p), mats = p.materials.length ? p.materials : p.actives, ST = T("규격", "Standard"), AM = T("분량", "Amount");
     function sigline(x) {
       var g = x.sig, k = sortOf(g), w = when(g), t = el("time", { datetime: w[0] }, w[0]);
-      return el("li", null, el("span", { "class": "mc-m" }, KIND[k]), el("div", null, link("mc-p", "signal", g.id, name3(g)),
+      return el("li", null, el("span", { "class": "mc-m" }, KIND[k]), el("div", null, link("mc-p", "signal", g.id, name3(g)), koTitle(g),
         el("small", null, [x.hit.field === "product" ? x.hit.note || "" : x.hit.field === "name" ? why(g, x.hit) : T("허가 표기 ", "") + why(g, x.hit), k === "regs" || k === "own" && tx(g, "summary") ? "" : tx(g, "src")].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null),
         k === "regs" && g.due ? el("span", { "class": "mc-past" }, T(g.due_label + " ", ""), t, daysTo(g.due) < 0 ? T(" 지남", " past") : "") : k === "term" ? el("span", { "class": "mc-when" }, t, " ", el("small", null, w[1])) : el("span", null, t));
     }

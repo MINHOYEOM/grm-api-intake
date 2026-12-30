@@ -657,242 +657,32 @@ class OffInOneStep(unittest.TestCase):
         self.assertNotIn(UID, json.dumps(rep))
 
 
-class OtherFirmCasesNotMailed(unittest.TestCase):
-    """236 다른 회사 회수(kind_code case, match.case_seqs)는 화면에만 — 새 시그널로도 기한으로도 알리지 않는다."""
+class EnglishTitle(unittest.TestCase):
+    """영문 제목이 없는 소식은 영문 종류 이름이 제목, 국문 원제목이 아래 줄(마이페이지 영문 화면과 같은 규칙)."""
 
-    def test_case_is_never_a_todo(self):
-        s = {"id": "mfds-case:tab:A1", "kind_code": "case", "ref": True, "match": {"case_seqs": [SEQ]}}
-        m = {"user_id": UID, "lang": "ko", "signals": [s], "active": [SEQ], "seen": [], "since": "2026-01-01", "told": [], "lost": []}
-        self.assertEqual(ma.member_todos(m, "2027-01-05"), [])
+    def mail(self, lang="en", **kw):
+        s = dict(_sig(0), **{"title": "2026년도 소량포장단위 공급 대상 품목 공고", "title_en": None, "kind": "소량포장단위", "kind_en": "Small-pack supply", **kw})
+        m = member(s, seen=[], signals=[s])
+        return mc.build({"new": 1}, lang=lang, site_base_url="https://x.test", items=ma.mail_items(ma.member_todos(m, "2027-06-29"), m["signals"]))
 
+    def test_kind_is_the_title_and_the_korean_title_follows(self):
+        en = self.mail()
+        self.assertEqual(en["subject"], "1 new regulatory update: Small-pack supply")
+        self.assertRegex(en["html"], r'font-weight:600;margin-top:6px">Small-pack supply</div><div lang="ko"[^>]*>2026년도 소량포장단위 공급 대상 품목 공고</div>')
+        self.assertIn("- New · MFDS · 2027-06-20\n  Small-pack supply\n  2026년도 소량포장단위 공급 대상 품목 공고\n", en["text"])
+        self.assertEqual(en["html"].count("Small-pack supply"), 2)      # <title> 과 제목 — 꼬리표에 되풀이하지 않는다
 
-
-
-def _sig(i, kind="recall", **kw):
-    return dict({"id": f"mfds-raw:n{i}", "kind_code": kind, "match": {"seqs": [SEQ]}, "title": f"가상정 {i} 회수",
-                 "title_en": f"Recall of Examplet {i}", "kind": "회수", "kind_en": "Recall", "src": "식약처", "src_en": "MFDS",
-                 "published": f"2027-06-{20 + i:02d}"}, **kw)
-
-
-class MailItems(unittest.TestCase):
-    """12-30 메일에 소식 줄(종류·제목 원문·기관·날짜·기한)을 싣는다. 5건까지, 나머지는 건수."""
-
-    def test_rows_title_org_date_and_rest_as_count(self):
-        m = member(_sig(0), seen=[], signals=[_sig(i) for i in range(7)])
-        left = ma.pending(ma.member_todos(m, "2027-06-29"), set())
-        items = ma.mail_items(left, m["signals"])
-        self.assertEqual(len(items), 7)
-        mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=items, today="2027-06-29")
-        self.assertEqual(mail["subject"], "새 규제 소식 7건: 가상정 0 회수")
-        for i in range(5):
-            self.assertIn(f"가상정 {i} 회수", mail["html"])
-        self.assertNotIn("가상정 5 회수", mail["html"])
-        self.assertIn("외 2건은 마이페이지에서 볼 수 있습니다.", mail["html"])
-        self.assertIn("회수 · 식약처 · 2027-06-20", mail["text"])
-        self.assertEqual(mail["html"].count("href="), 2)        # 마이페이지·끄기 뿐, 주소에 소식을 넣지 않는다
-        en = mc.build(ma.tally(left), lang="en", site_base_url="https://x.test", items=items, today="2027-06-29")
-        self.assertEqual(en["subject"], "7 new regulatory updates: Recall of Examplet 0")
+    def test_official_english_title_stays(self):
+        en = self.mail(title_en="Official title")
+        self.assertIn("Official title", en["html"])
+        self.assertIn("Small-pack supply · MFDS", en["text"])
         self.assertNotRegex(en["html"], "[가-힣]")
-        self.assertIn("2 more on My page.", en["html"])
 
-    def test_deadline_row_carries_its_date(self):
-        m = member(case("527 ")["signal"], since="2027-04-10")
-        m["signals"][0].update(title="2027년도 재평가 공고", kind="의약품동등성 재평가", src="식약처 공고")
-        left = ma.pending(ma.member_todos(m, "2027-06-25"), set())
-        items = ma.mail_items(left, m["signals"])
-        self.assertEqual([x["kind"] for x in items], ["due7"])
-        mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=items, today="2027-06-25")
-        self.assertTrue(mail["subject"].startswith("기한 7일 전 1건: 2027년도 재평가 공고"))
-        self.assertRegex(mail["text"], r"기한 2027-0\d-\d\d, \d일 남음")
-        one = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
-                       items=[{"kind": "new", "title": "가", "title_en": "A", "label": "", "org": "", "date": "", "due": ""}])
-        self.assertEqual(one["subject"], "1 new regulatory update: A")
+    def test_korean_mail_and_missing_kind_are_unchanged(self):
+        self.assertIn("소량포장단위 · 식약처", self.mail("ko")["text"])
+        self.assertNotIn('lang="ko" style', self.mail("ko")["html"])
+        self.assertIn("  2026년도 소량포장단위 공급 대상 품목 공고\n", self.mail(kind_en=None)["text"])
 
-    def test_long_title_is_shortened_only_in_the_subject(self):
-        t = "가" * 90
-        mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test",
-                        items=[{"kind": "new", "title": t, "label": "", "org": "", "date": "", "due": ""}])
-        self.assertEqual(mail["subject"], "새 규제 소식 1건: " + "가" * 59 + "…")
-        self.assertIn(t, mail["html"])
-
-    def test_old_function_without_titles_still_sends_counts(self):
-        m = member(_sig(0), seen=[])
-        for k in ("title", "title_en"):
-            m["signals"][0].pop(k)
-        left = ma.pending(ma.member_todos(m, "2027-06-29"), set())
-        self.assertEqual(ma.mail_items(left, m["signals"]), [])
-        mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=[])
-        self.assertEqual(mail["subject"], "새 규제 소식 1건")
-
-    def test_no_new_news_no_mail(self):
-        st, ml = FakeStore([member(_sig(0))]), FakeMailer()          # seen 에 든 소식뿐
-        ma.run(st, ml, send=True, now=NOW)
-        self.assertEqual((ml.sent, st.rows), ([], {}))
-
-    def test_registering_does_not_flood_past_news(self):
-        # 225: 회사를 등록하고 알림을 켜기 전부터 있던 소식은 seen 으로 온다 — 과거 소식이 한꺼번에 가지 않는다.
-        past = [_sig(i) for i in range(30)]
-        st, ml = FakeStore([member(_sig(0), signals=past, seen=[x["id"] for x in past])]), FakeMailer()
-        ma.run(st, ml, send=True, now=NOW)
-        self.assertEqual(ml.sent, [])
-        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
-        self.assertIn("a.at <= g.start_at", sql)
-
-    def test_same_news_goes_once(self):
-        m = member(_sig(0), seen=[])
-        st, ml = FakeStore([m]), FakeMailer()
-        ma.run(st, ml, send=True, now=NOW)
-        self.assertEqual(len(ml.sent), 1)
-        self.assertIn("가상정 0 회수", ml.sent[0][1]["html"])
-        row = st.rows[(UID, "2027-06-25")]
-        st.m = [dict(m, told=row["keys"])]
-        ma.run(st, ml, send=True, now=NOW + timedelta(days=1))
-        self.assertEqual(len(ml.sent), 1)
-        self.assertNotIn("title", json.dumps(row))                    # 보낸 기록에 제목을 저장하지 않는다
-
-    def test_235_only_adds_fields(self):
-        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
-        for k in ("'title'", "'title_en'", "'kind'", "'kind_en'", "'src'", "'src_en'", "'published'", "'due'"):
-            self.assertIn(k, sql)
-        self.assertNotIn("from public.member_note", sql)
-        self.assertIn("confirmed jsonb, told jsonb, lost jsonb, starts jsonb)", sql)
-        down = (ROOT / "web/migrations/rollback/235_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
-        self.assertIn("from public.member_note", down)
-
-
-class ProductLine(unittest.TestCase):
-    """12-30 소식 줄 제목 아래 '해당 제품: 이름 외 N개' — 정확히 이은 제품이 있을 때만."""
-
-    def item(self, **kw):
-        return dict({"kind": "new", "title": "회수 공고", "label": "회수", "org": "식약처", "date": "2027-06-20", "due": ""}, **kw)
-
-    def test_one_name_and_the_rest_as_a_number(self):
-        ko = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(product="예시정 5밀리그램", products=3)])
-        self.assertIn("해당 제품: 예시정 5밀리그램 외 2개", ko["html"])
-        self.assertIn("  해당 제품: 예시정 5밀리그램 외 2개", ko["text"])
-        one = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(product="예시정", products=1)])
-        self.assertIn("해당 제품: 예시정<", one["html"])
-        en = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
-                      items=[self.item(title_en="Recall", product="예시정", product_en="Examplet", products=2)])
-        self.assertIn("Products: Examplet and 1 more", en["html"])
-        raw = mc.build({"new": 1}, lang="en", site_base_url="https://x.test", items=[self.item(title_en="Recall", product="예시정", products=1)])
-        self.assertIn("Product: 예시정", raw["html"])       # 영문 이름이 없으면 원문 그대로, 지어서 옮기지 않는다
-
-    def test_no_line_without_a_linked_product(self):
-        for kw in ({}, {"product": "", "products": 2}, {"product": "예시정", "products": 0}):
-            mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(**kw)])
-            self.assertNotIn("해당 제품", mail["html"] + mail["text"], kw)
-
-    def test_service_passes_the_product_of_the_signal(self):
-        m = member(_sig(0, products={"name": "가상정 10밀리그램", "n": 2}), seen=[], signals=[_sig(0, products={"name": "가상정 10밀리그램", "n": 2}), _sig(1)])
-        left = ma.pending(ma.member_todos(m, "2027-06-29"), set())
-        items = {x["title"]: x for x in ma.mail_items(left, m["signals"])}
-        self.assertEqual((items["가상정 0 회수"]["product"], items["가상정 0 회수"]["products"]), ("가상정 10밀리그램", 2))
-        self.assertEqual(items["가상정 1 회수"]["products"], 0)
-
-    def test_names_never_reach_the_mail_record(self):
-        sig = _sig(0, products={"name": "가상정 10밀리그램", "n": 1})
-        st, ml = FakeStore([member(sig, seen=[], signals=[sig])]), FakeMailer()
-        rep = ma.run(st, ml, send=True, now=NOW)
-        self.assertIn("가상정 10밀리그램", ml.sent[0][1]["html"])
-        self.assertNotIn("가상정", str(st.rows) + json.dumps(rep, ensure_ascii=False))
-
-    def test_235_takes_exact_links_only(self):
-        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
-        body = sql[sql.index("'products'"):]
-        self.assertIn("'{match,seqs}'", body[:900])
-        self.assertNotIn("check_seqs", body[:900])
-
-
-class IngredientRuleProducts(unittest.TestCase):
-    """원료 규제(families·actives·excipients)도 해당 제품 줄을 싣고, 해당 제품이 없는 회원에게는 보내지 않는다."""
-    RULE = {"families": [{"ask": "grade", "stems": ["카보머"]}]}
-
-    def sig(self, **kw):
-        return dict({"id": "usp-x", "kind_code": "usp", "match": self.RULE, "title": "카보머 규격 변경", "kind": "원료 규제",
-                     "src": "USP", "published": "2027-06-25", "asks": [{"id": "grade"}]}, **kw)
-
-    def mem(self, sig):
-        return {"user_id": UID, "lang": "ko", "signals": [sig], "active": [SEQ], "seen": [], "since": "2026-01-01", "told": [], "lost": []}
-
-    def test_uses_line_when_grade_decides(self):
-        s = self.sig(products={"name": "가상겔", "n": 3}, uses=True)
-        st, ml = FakeStore([self.mem(s)]), FakeMailer()
-        ma.run(st, ml, send=True, now=NOW)
-        self.assertEqual(len(ml.sent), 1)
-        self.assertIn("해당 원료를 쓰는 제품: 가상겔 외 2개", ml.sent[0][1]["html"])
-        self.assertNotIn("해당 제품:", ml.sent[0][1]["html"])
-        one = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
-                       items=[{"kind": "new", "title": "x", "title_en": "x", "product": "가상겔", "products": 1, "uses": True}])
-        self.assertIn("Uses this ingredient: 가상겔", one["html"])
-
-    def test_exact_ingredient_rule_says_product(self):
-        s = self.sig(match={"actives": ["가상성분"]}, products={"name": "가상정", "n": 1})
-        st, ml = FakeStore([self.mem(s)]), FakeMailer()
-        ma.run(st, ml, send=True, now=NOW)
-        self.assertIn("해당 제품: 가상정", ml.sent[0][1]["html"])
-
-    def test_no_product_no_mail(self):
-        for m in (self.RULE, {"actives": ["가상성분"]}, {"excipients": ["정제수"]}):
-            st, ml = FakeStore([self.mem(self.sig(match=m, products={"n": 0}))]), FakeMailer()
-            ma.run(st, ml, send=True, now=NOW)
-            self.assertEqual(ml.sent, [], m)
-
-    def test_235_fills_ingredient_rules(self):
-        sql = (ROOT / "web/migrations/235_member_alert_mail_items.sql").read_text(encoding="utf-8")
-        self.assertIn("public.member_ingr_hit(g.item -> 'match', i.main_ingr_raw, i.ingr_raw)", sql)
-        self.assertIn("'uses'", sql)
-        down = (ROOT / "web/migrations/rollback/235_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
-        self.assertIn("drop function if exists public.member_ingr_hit(jsonb, text, text);", down)
-
-OFF_VECTOR = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # supabase/functions/member-alert-off/logic_test.ts 와 같다
-
-
-class OffInOneStep(unittest.TestCase):
-    """메일 하단에서 한 번에 끄기 — 열쇠는 주소의 # 뒤(마이페이지)와 메일 앱의 한 번 누르기 주소에만."""
-
-    def test_token_matches_the_edge_function(self):
-        uid = "00000000-0000-4000-8000-000000000001"
-        self.assertEqual(ma.off_token(uid, "s3cret"), OFF_VECTOR)   # 회원 번호가 열쇠에 없다
-        self.assertEqual(ma.off_token(uid, ""), "")
-
-    def test_footer_link_keeps_the_token_after_the_hash(self):
-        mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", off_token="u.sig")
-        self.assertIn('href="https://x.test/me/#off=u.sig"', mail["html"])
-        self.assertNotIn("?t=", mail["html"] + mail["text"])
-        self.assertIn("https://x.test/me/#alerts", mc.build({"new": 1}, lang="ko", site_base_url="https://x.test")["html"])
-        self.assertIn('href="https://x.test/en/me/#off=u.sig"', mc.build({"new": 1}, lang="en", site_base_url="https://x.test", off_token="u.sig")["html"])
-
-    def test_run_sends_one_click_header_only_with_the_secret(self):
-        m = member(_sig(0), seen=[])
-        st, ml = FakeStore([copy.deepcopy(m)]), FakeMailer()
-        ma.run(st, ml, send=True, now=NOW, off_secret="s3cret", off_base="https://db.test")
-        mail = ml.sent[0][1]
-        tok = ma.off_token(UID, "s3cret")
-        self.assertEqual(mail["off_url"], f"https://db.test/functions/v1/member-alert-off?t={tok}")
-        self.assertIn("#off=" + tok + '"', mail["html"])
-        self.assertNotIn(UID, mail["html"] + mail["text"] + mail["off_url"])
-        st, ml = FakeStore([copy.deepcopy(m)]), FakeMailer()
-        ma.run(st, ml, send=True, now=NOW)
-        self.assertNotIn("off_url", ml.sent[0][1])
-        self.assertNotIn("#off=", ml.sent[0][1]["html"])
-
-    def test_brevo_headers(self):
-        ml = ma.Mailer("k", "GRM", "s@example.test")
-        r = mock.Mock(status_code=201, json=lambda: {"messageId": "<a>"})
-        with mock.patch.object(ma.requests, "post", return_value=r) as post:
-            ml.send(MAIL, mc.build({"new": 1}, lang="ko", site_base_url="https://x.test"), "https://db.test/functions/v1/member-alert-off?t=u.s")
-            h = post.call_args.kwargs["json"]["headers"]
-            self.assertEqual(h["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click")
-            self.assertTrue(h["List-Unsubscribe"].startswith("<https://db.test/functions/v1/member-alert-off?t=u.s>, <mailto:"))
-            ml.send(MAIL, mc.build({"new": 1}, lang="ko", site_base_url="https://x.test"))
-            self.assertNotIn("List-Unsubscribe-Post", post.call_args.kwargs["json"]["headers"])
-
-    def test_public_report_has_no_token(self):
-        m = member(_sig(0), seen=[])
-        rep = ma.run(FakeStore([m]), FakeMailer(), send=True, now=NOW, off_secret="s3cret", off_base="https://db.test")
-        self.assertNotIn(OFF_VECTOR[:10], json.dumps(rep))
-        self.assertNotIn(UID, json.dumps(rep))
 
 if __name__ == "__main__":
     unittest.main()

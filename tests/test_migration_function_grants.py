@@ -87,6 +87,9 @@ PUBLIC_RPCS = {
     # 219 same-plant records from other agencies, called with the visitor key. Security definer, so its
     # documents repeat the findings_public_read policy; the link table itself stays closed.
     "public.firm_site_records(text[])",
+    # 231 site search by word groups, called with the visitor key. Security definer, so it repeats the
+    # findings_public_read policy; the clause link table and the answer cache stay closed.
+    "public.search_term_rows(jsonb, text)",
     "public.firm_hc_sites(text[])",
 }
 AUTHENTICATED_RPCS = {

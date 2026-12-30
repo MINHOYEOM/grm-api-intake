@@ -7,6 +7,7 @@ on:
       - 'web/migrations/*search_term*'
       - 'web/migrations/rollback/*search_term*'
       - 'tests/sql/search_term_daily.sql'
+      - 'tests/sql/search_term_rows_two_sessions.sh'
       - '.github/workflows/grm-search-term-sql-check.yml'
 permissions:
   contents: read
@@ -21,3 +22,7 @@ jobs:
           sudo systemctl start postgresql
           sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 search_term_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d search_term_test -f tests/sql/search_term_daily.sql
+      - name: Run migration 231 while a second session is writing
+        run: |
+          sudo -u postgres createdb -T template0 -E UTF8 --locale=C.UTF-8 search_term_rows_test
+          bash tests/sql/search_term_rows_two_sessions.sh search_term_rows_test

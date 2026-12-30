@@ -46,6 +46,7 @@ $$;
 \ir ../../web/migrations/224_member_signal_list.sql
 \ir ../../web/migrations/227_member_signal_own_recalls.sql
 \ir ../../web/migrations/233_mfds_ko_original_text.sql
+\ir ../../web/migrations/236_member_signal_other_firm_cases.sql
 \set payload `cat tests/sql/_member_signals_payload.json`
 select (public.mfds_member_signal_load(:'payload'::jsonb))->>'targets_changed';
 

@@ -213,7 +213,12 @@
     // 다른 회사 회수(236) — 서버가 성분 조합·제형으로 고른 제품만
     if (sig.kind_code === "case") return (m.case_seqs || []).indexOf(p.seq) >= 0 ? { seq: p.seq, field: "product", text: p.name, names: [] } : null;
     if (sig.kind_code === "limit") return (m.limit_seqs || []).indexOf(p.seq) >= 0 ? { seq: p.seq, field: "active", text: ((sig.via || {})[p.seq] || []).join(", "), names: [] } : null;
-    if ((m.seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "product", text: p.name, names: [], own: !sig.stages && !sig.ref };
+    if ((m.seqs || []).indexOf(p.seq) >= 0) {
+      // 저절로 이은 공고(237) — via 는 원문과 허가 자료에 함께 적힌 성분 이름. 회수·처분이 아니다.
+      // via_role 이 note 면 공고 표의 비고(대조약 취소 등)다. 성분이 아니라 그 제품 옆에 원문 그대로 적는다.
+      var note = sig.via_role === "note" && (sig.via || {})[p.seq], via = !note && (sig.via || {})[p.seq];
+      return { seq: p.seq, field: via ? sig.via_role : "product", text: via ? via.join(", ") : p.name, names: via || [], own: !sig.stages && !sig.ref && !sig.auto, note: note ? note.join(", ") : "" };
+    }
     if ((m.check_seqs || []).indexOf(p.seq) >= 0) return { seq: p.seq, field: "name", text: p.name, names: [] };
     // 정제 회수를 시럽에 잇지 않는다. 제형을 모르는 제품은 빼지 않고, 화면이 '주성분이 같은 제품'으로만 적는다.
     var form = formName(m.form);

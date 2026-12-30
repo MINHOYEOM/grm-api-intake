@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:21:12Z",
+ "generated_at": "2026-12-30T10:22:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52729646839,
+    "databaseId": 52729884026,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-30T10:21:44Z",
+    "updatedAt": "2026-12-30T10:22:09Z",
+    "headBranch": "main",
+    "displayTitle": "첫 화면 회원 기능 배너와 기능 소개 화면 /company/ (국·영) (#2956)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729884026"
+   },
+   {
+    "databaseId": 52729646839,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-30T10:20:17Z",
-    "updatedAt": "2026-12-30T10:20:41Z",
+    "updatedAt": "2026-12-30T10:22:00Z",
     "headBranch": "main",
     "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위 (#2952)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729646839"
@@ -271,17 +282,6 @@
     "headBranch": "claude/member-company-intro-1230",
     "displayTitle": "첫 화면 회원 기능 배너와 기능 소개 화면 /company/ (국·영)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52726963079"
-   },
-   {
-    "databaseId": 52726371735,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T10:00:15Z",
-    "updatedAt": "2026-12-30T10:05:40Z",
-    "headBranch": "claude/member-other-firm-cases-1230",
-    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52726371735"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52729929182,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T10:22:02Z",
+    "updatedAt": "2026-12-30T10:22:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52729929182"
+   },
+   {
     "databaseId": 52729696600,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719496354"
-   },
-   {
-    "databaseId": 52718078825,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T09:08:20Z",
-    "updatedAt": "2026-12-30T09:08:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52718078825"
    }
   ],
   "grm-findings-translate-apply.yml": [

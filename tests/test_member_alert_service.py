@@ -629,5 +629,15 @@ class OffInOneStep(unittest.TestCase):
         self.assertNotIn(OFF_VECTOR[:10], json.dumps(rep))
         self.assertNotIn(UID, json.dumps(rep))
 
+
+class OtherFirmCasesNotMailed(unittest.TestCase):
+    """236 다른 회사 회수(kind_code case, match.case_seqs)는 화면에만 — 새 시그널로도 기한으로도 알리지 않는다."""
+
+    def test_case_is_never_a_todo(self):
+        s = {"id": "mfds-case:tab:A1", "kind_code": "case", "ref": True, "match": {"case_seqs": [SEQ]}}
+        m = {"user_id": UID, "lang": "ko", "signals": [s], "active": [SEQ], "seen": [], "since": "2026-01-01", "told": [], "lost": []}
+        self.assertEqual(ma.member_todos(m, "2027-01-05"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

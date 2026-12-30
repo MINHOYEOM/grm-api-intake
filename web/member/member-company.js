@@ -525,6 +525,7 @@
     if (!b.many && (b.sort === "own" || b.sort === "cases") && !g.visit && tx(g, "summary")) why1 = kor(tx(g, "summary"));
     if (w && n) sub.push([ko("span", "", all[0].product.name), n > 1 ? T(" 외 " + N(n - 1) + "개", " and " + N(n - 1) + " more") : null]);
     if (!b.many && g.off.length) sub.push(ko("span", "", g.off.join(", ")));
+    if (!b.many && g.unplaced) sub.push(UNPLACED);
     if (!w && g.due) sub.push(when(g)[1]);
     return el("li", { "class": w && w.hot ? "mc-u" : null }, el("time", { datetime: day }, day), el("span", { "class": "mc-lk" + (b.sort === "own" ? " mc-lo" : "") }, rowKind(b)),
       el("div", { "class": "mc-lt" }, link("mc-t", "signal", b.id, setTitle(b), "open|" + b.id), setKo(b), sub.map(function (x) { return el("small", null, x); }), why1 ? el("small", { "class": "mc-l1" }, why1) : null),
@@ -625,12 +626,15 @@
     return g.whole.map(function (k) {
       if (k === "clinical") return T("임상시험", "Clinical trials");
       if (k === "narcotic") return T("마약류", "Narcotics");
+      if (k === "api") return T("원료의약품", "Active pharmaceutical ingredient");
       return k === "firm" ? T("회사 전체", "Whole company") : k === "gmp_cert" ? T("GMP 적합판정", "GMP certificate") + (f && !dose ? ", " + f : "") : T((f || "제형") + " 전체", f ? "All " + f : "Whole dosage form");
     }).join(", ");
   }
   // 허가 목록에서 찾지 못한 제품 — 원문 제품명 그대로, 제품 화면으로 가는 링크는 없다. 이름을 모르면 그 사실만 적는다.
   var OFF = T("허가 목록에서 찾지 못한 제품", "Not found in the permit list");
+  var UNPLACED = T("대상 제품 확인하지 못함", "Products not identified");   // 248 처분문에 제품 이름이 없거나 잇지 못했다
   function offs(g, titled) {
+    if (g.unplaced) return el("ul", { "class": "mc-ps mc-off" }, el("li", null, UNPLACED));
     return !g.unlisted ? null : el("ul", { "class": "mc-ps mc-off" }, g.off.length ? g.off.map(function (n) { return el("li", null, ko("b", "", n), titled ? null : el("small", null, OFF)); }) : el("li", null, OFF));
   }
   // 회수·처분을 받은 업체 — 등록 회사와 다를 수 있다
@@ -848,6 +852,7 @@
         g.hits.length && !listed ? sec(about(g, g.hits), rows(g.hits)) : null,
         g.ended.length ? sec(T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product")), rows(g.ended)) : null,
         g.kind_code === "case" && (g.cases || []).length ? sec(caseCount(g), caseList(g.cases)) : null,
+        g.unplaced ? sec(T("제품", "Product"), offs(g, true)) : null,
         g.unlisted ? sec(g.off.length ? T(OFF + " " + N(g.off.length) + "개", cnt(g.off.length, "product") + " not found in the permit list") : T("제품", "Product"), offs(g, true)) : null,
         asked ? consult(asked.consult) : null,
         kind === "limit" ? null : (g.tables || []).filter(function (t) { return !t.after; }).map(tableOf),

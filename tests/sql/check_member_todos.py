@@ -35,6 +35,13 @@ if "--no-kp" in sys.argv:                      # 241: 지난 고시라 목록에
     assert not [t for t in todos if t.signal.startswith("kp:")], todos
     print("약전 각조 줄은 알림 메일에 없다")
     sys.exit(0)
+if "--own-unplaced" in sys.argv:               # 248: 제품에 잇지 못한 회사 자신의 처분·회수는 새 소식으로 나간다. 제목은 원문 그대로
+    new = {t.signal for t in todos if t.kind == "new"}
+    assert {"mfds-raw:u-api", "mfds-raw:u-attach", "mfds-raw:u-recall"} <= new, todos
+    line = next(x for x in svc.mail_items(todos, m["signals"]) if "예시나트륨" in x["title"])
+    assert "해당 원료의약품 제조업무정지" in line["title"] and not line.get("products"), line
+    print("제품에 잇지 못한 처분·회수가 메일에 나간다")
+    sys.exit(0)
 got = sorted({(t.kind, t.signal.split(":")[0]) for t in todos if t.signal.startswith(("mfds-consign", "mfds-cert", "mfds-reexam"))})
 assert got == [("due30", "mfds-cert"), ("due90", "mfds-reexam"), ("new", "mfds-consign")], got
 certs = [t for t in todos if t.signal.startswith("mfds-cert")]

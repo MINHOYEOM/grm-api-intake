@@ -597,6 +597,19 @@ process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }
         self.assertNotIn("name(", body)                                             # 제품 화면으로 가는 링크가 없다
         self.assertNotIn("put(out.concat(bell)); return;", UI)                      # 제품이 없다고 화면을 끝내지 않는다
 
+    def test_an_own_action_without_a_product_says_so(self):
+        # 248: 회사 전체 처분으로 읽히지 않고, 제품을 지어내지 않는다
+        got = _pure("""const v = r => { const s = P.signalView({kind_code: 'action', match: {}, reach: r}, []); return [s.own, s.firmwide, s.unplaced, s.whole]; };
+          console.log(JSON.stringify([v(['unplaced']), v(['unplaced', 'api']), v(['unlisted_item', 'api']), v(['dosage_form', 'api'])]));""")
+        self.assertEqual(got, [[True, False, True, []], [True, False, True, ["api"]], [True, False, False, ["api"]], [True, True, False, ["dosage_form", "api"]]])
+        title = _pure("""const T = '[행정처분] ○ 해당 품목 제조업무정지 1개월\\n * (대상품목) 붙임 참조 — 예시제약(주)', h = r => P.headline(P.signalView({kind_code: 'action', title: T, match: {}, reach: r}, []));
+          console.log(JSON.stringify([h(['unplaced']), h(['unlisted_item'])]));""")
+        self.assertEqual(title[0], "[행정처분] 해당 품목 제조업무정지 1개월\n* (대상품목) 붙임 참조 — 예시제약(주)")   # 원문 그대로
+        self.assertNotIn("붙임", title[1])
+        self.assertIn("v.unlisted || v.unplaced || v.visit", DATA)                  # 화면에서 빠지지 않는다
+        self.assertIn('T("대상 제품 확인하지 못함", "Products not identified")', UI)
+        self.assertIn('T("원료의약품", "Active pharmaceutical ingredient")', UI)
+
     def test_the_sanctioned_company_is_named(self):
         got = _pure("""const p = P.product({item_seq: '1', item_name: '예시정', cancel_name: '정상'}), co = {name: '예시제약(주)', former: ['옛예시(주)'], entps: []};
           const f = (match, firm, x) => P.target(P.signalView({kind_code: 'action', title: '[행정처분] 해당 품목 제조업무정지 1개월' + firm, match, ...x}, [p]), co), S = {seqs: ['1']}, C = {check_seqs: ['1']};
@@ -825,7 +838,7 @@ process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ..
         self.assertEqual(got[1], [True, {"date": "", "site": "", "count": None, "slug": ""}])     # 모르는 지적 수를 0 으로 적지 않는다
         self.assertEqual((got[2], got[3]), ([False, None], [True, None]))             # 다른 회사 실사, 회수
         self.assertIn('return s[x[0]].length || x[0] === "own" && state.covered.own && !state.held;', UI)   # 실사 0 은 적지 않는다
-        self.assertIn("v.firmwide || v.unlisted || v.visit || v.cert || v.sites;", DATA)                   # 제품이 없어도 빠지지 않는다
+        self.assertIn("v.firmwide || v.unlisted || v.unplaced || v.visit || v.cert || v.sites;", DATA)                   # 제품이 없어도 빠지지 않는다
 
     def test_only_the_known_title_shape_is_shortened(self):
         t = "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"

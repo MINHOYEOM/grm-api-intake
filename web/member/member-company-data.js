@@ -11,6 +11,8 @@
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
+     listQuasi(company)           있으면: {total, rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (248). 없거나 실패하면 묶음 없이 지금 화면
+     listDmf(company)             있으면: {total, rows:[{dmf_no, ingr_name, maker_name, maker_country, reg_date, reg_date_raw}]} 신청인이 이 회사인 원료 등록(248)
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
                                   ok_at 이 null 이면 확인 시각이 없는 자료다. 확인한 자료로도, 0 으로도 적지 않는다
@@ -438,6 +440,9 @@
     load: function (company) {
       if (cache.id === company.id) return cache.p;
       var S = root.GRM_MEMBER_SOURCE;
+      // 248: 의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 빈 목록 — 제품·시그널·개수는 의약품만으로 지금과 같다.
+      var extra = function (f) { return S[f] ? Promise.resolve().then(function () { return S[f](company); }).catch(function () { return null; }) : Promise.resolve(null); };
+      var more = Promise.all([extra("listQuasi"), extra("listDmf")]);
       var p = guard(function () {
         // 시그널마다의 처리 표시(member_note)는 화면에서 뺐다(12-30). 표와 함수는 두고 부르지 않는다.
         return Promise.all([S.listProducts(company), S.listSignals(company), null]);
@@ -469,7 +474,15 @@
           return false;
         });
         recount(state);
-        return state;
+        return more.then(function (m) {
+          var qs = {};
+          state.quasi = ((m[0] || {}).rows || []).map(function (r) { var x = product(r); x.kind = "quasi"; x.class_name = clean(r.class_name); return x; })
+            .filter(function (x) { if (!x.seq || qs[x.seq] || seen[x.seq]) return false; qs[x.seq] = 1; return true; });
+          state.dmf = ((m[1] || {}).rows || []).map(function (r) {
+            return { no: clean(r.dmf_no), ingr: clean(r.ingr_name), maker: clean(r.maker_name), country: clean(r.maker_country), reg: ymd(r.reg_date) || clean(r.reg_date_raw) };
+          }).filter(function (x) { return x.no; });
+          return state;
+        });
       });
       cache = { id: company.id, p: p };
       p.catch(function () { if (cache.p === p) cache = {}; });

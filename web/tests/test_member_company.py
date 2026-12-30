@@ -704,6 +704,43 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         for t in ("g.hits.length && !listed", "seqCell(k, c.seqs)", "g.clauses.lines"):
             self.assertIn(t, UI)
 
+    def test_248_quasi_and_dmf_are_added_only_when_present(self):
+        """의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 제품·개수·시그널이 지금과 같고, 있으면 따로 담긴다."""
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, now = new Date().toISOString();
+const base = {listProducts: async () => ({total: 2, rows: [{item_seq: '300000001', item_name: '가상정', cancel_name: '정상'}, {item_seq: '300000002', item_name: '가상액', cancel_name: '취하'}]}),
+  getNotes: async () => ({}), listSignals: async () => ({sources: [{name: 'a', ok_at: now, kinds: ['own']}], items: []})};
+const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.quasi || []).map(p => [p.seq, p.kind, p.status, p.class_name]), s.dmf];
+(async () => {
+  const out = [];
+  for (const extra of [{}, {listQuasi: async () => { throw new Error('no fn'); }, listDmf: async () => { throw new Error('no fn'); }},
+                       {listQuasi: async () => ({total: 3, rows: [{item_seq: '900000001', item_name: '가상치약', cancel_name: '정상', class_name: '치약제'},
+                                                               {item_seq: '300000001', item_name: '겹친코드', cancel_name: '정상'}, {item_seq: '900000002', item_name: '가상가글', cancel_name: '취하'}]}),
+                        listDmf: async () => ({total: 1, rows: [{dmf_no: 'DMF-1', ingr_name: '가상성분', maker_name: 'Plant', maker_country: '인도', reg_date: '2025-03-01'}, {dmf_no: ''}]})}]) {
+    globalThis.GRM_MEMBER_SOURCE = {...base, ...extra};
+    out.push(shape(await D.load({id: 'x' + out.length})));
+  }
+  console.log(JSON.stringify(out));
+})().catch(e => { console.error(e); process.exit(1); });""", capture_output=True, text=True, encoding="utf-8", timeout=30)
+        got = json.loads(r.stdout or "null")
+        self.assertIsNotNone(got, r.stderr[-800:])
+        same = [["300000001", "300000002"], 2, 0]
+        self.assertEqual(got[0], same + [[], []])                     # 원천에 함수가 없다
+        self.assertEqual(got[1], same + [[], []])                     # 248 을 올리기 전 — 실패해도 화면은 지금과 같다
+        self.assertEqual(got[2][:3], same)                            # 의약품 제품·개수는 의약외품으로 늘지 않는다
+        self.assertEqual(got[2][3], [["900000001", "quasi", "active", "치약제"], ["900000002", "quasi", "withdrawn", ""]])   # 의약품과 겹친 코드는 빼다
+        self.assertEqual(got[2][4], [{"no": "DMF-1", "ingr": "가상성분", "maker": "Plant", "country": "인도", "reg": "2025-03-01"}])
+        # 화면: 의약외품이 있을 때만 묶음 제목 둘. 의약외품 묶음은 펼친 채 50개씩. 제품 화면으로 잇지 않는다
+        for s in ('if (quasi.length) add(box, el("h2", { "class": "mc-grp" }, T("의약품 "', 'T("의약외품 " + N(qfound.length) + "개"',
+                  "Math.min(50, qlive.length - filter.qa)", 'ko("span", "mc-p", p.name)', "out.push(dmfSec());", 'if (!l.length) return null;'):
+            self.assertIn(s, UI)
+        src = (WEB_DIR / "member/member-company-source.js").read_text(encoding="utf-8")
+        for s in ('call("mfds_quasi_items_for_firm"', 'call("mfds_dmf_for_firm"'):
+            self.assertIn(s, src)
+        mig = (WEB_DIR / "migrations/248_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
+        self.assertNotRegex(mig, r"create or replace function public\.(member_signal_list_for|member_firm_search|mfds_permit_items_for_firm|mfds_permit_item_detail)\(")
+        self.assertNotIn("bizrno", mig.lower())
+
     def test_244_gmp_notice_belongs_to_the_site(self):
         """GMP 고시는 제품이 아니라 제조소에 잇는다. 지난 시행일은 날짜 칸과 차례에만 쓰고 기한으로 세지 않는다."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
@@ -892,13 +929,14 @@ class LiveSourceTest(unittest.TestCase):
     def test_only_the_agreed_functions_and_never_in_the_address(self):
         # member_note_set·member_note_list 는 원천에 남아 있지만 화면이 부르지 않는다(12-30 '확인함' 뺌)
         known = {"member_item_add", "member_item_remove", "member_item_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
-                 "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
+                 "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail",
+                 "mfds_quasi_items_for_firm", "mfds_dmf_for_firm"}   # 248 의약외품·DMF(올리기 전에는 실패하고 화면은 그대로)
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LIVE_JS, flags=re.S)
         for word in (".from(", "fetch(", "/rest/", "console.", "location", "localStorage"):
             self.assertNotIn(word, code)
-        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
+        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227", "248") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
         for fn in known:
             self.assertIn(f"function public.{fn}(", sql)
         self.assertIn('call("member_alert_set", { p_enabled: on, p_lang: lang })', code)
@@ -999,7 +1037,7 @@ class LocalSourceTest(unittest.TestCase):
 
     def test_member_store_functions_are_never_called(self):
         self.assertTrue(self.o["local"])
-        self.assertEqual(self.o["fns"], ["member_firm_search", "member_signal_list", "mfds_permit_items_for_firm"])
+        self.assertEqual(self.o["fns"], ["member_firm_search", "member_signal_list", "mfds_dmf_for_firm", "mfds_permit_items_for_firm", "mfds_quasi_items_for_firm"])
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LOCAL_JS, flags=re.S)
         for word in ("member_item", "member_note", "member_alert", "member_data_clear", ".rpc(", "fetch(", "functions.invoke", "console."):
             self.assertNotIn(word, code, word)

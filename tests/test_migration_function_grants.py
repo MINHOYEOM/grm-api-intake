@@ -125,6 +125,11 @@ AUTHENTICATED_RPCS = {
     "public.mfds_name_key(text)",
     # 227 member firm search: 222 firm search plus firms named in MFDS recalls/actions with no permit. Public source, read only.
     "public.member_firm_search(text, integer)",
+    # 248 MFDS quasi-drug licences and DMF registrations (public sources, members only): firm list, item detail,
+    # DMFs whose applicant is the same firm. Security definer, read only.
+    "public.mfds_quasi_items_for_firm(text, text, integer, integer)",
+    "public.mfds_quasi_item_detail(text)",
+    "public.mfds_dmf_for_firm(text, integer)",
     # Member alert mail status: the caller's own rows only (auth.uid()), read only. Definer to join signal titles.
     "public.member_alert_status()",
 }

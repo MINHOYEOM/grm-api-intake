@@ -52,6 +52,9 @@ on:
       - 'web/migrations/244_member_signal_gmp_notice.sql'
       - 'web/migrations/rollback/244_member_signal_gmp_notice_down.sql'
       - 'tests/sql/member_signal_gmp_notice.sql'
+      - 'web/migrations/248_mfds_quasi_dmf.sql'
+      - 'web/migrations/rollback/248_mfds_quasi_dmf_down.sql'
+      - 'tests/sql/mfds_quasi_dmf.sql'
       - 'web/migrations/checks/member_signal_order.sql'
       - 'tests/sql/check_member_todos.py'
       - 'member_alert_service.py'
@@ -118,6 +121,9 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_mhra_test -f tests/sql/member_signal_mhra.sql
           sudo -u postgres psql -X -At -d member_mhra_test -c 'select j from t.mail' > /tmp/mail_mhra.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_mhra.json --no-mhra
+          # 248 의약외품·DMF 저장층 — 222 위에 혼자 얹는다(다른 함수를 고치지 않는다)
+          sudo -u postgres createdb mfds_quasi_dmf_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_quasi_dmf_test -f tests/sql/mfds_quasi_dmf.sql
           # 244 적합판정서에 잇는 GMP 고시 — 243 까지 시험한 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
           sudo -u postgres createdb member_gmp_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_gmp_test -f tests/sql/member_signal_gmp_notice.sql

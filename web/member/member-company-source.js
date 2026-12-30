@@ -86,6 +86,9 @@
       });
     },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
+    // 248 의약외품·DMF — 고르는 회사의 업체 키로. 248 을 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
+    listQuasi: function (c) { return call("mfds_quasi_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: 500, p_offset: 0 }).then(function (r) { return { total: (r || {}).total || 0, rows: (r || {}).items || [] }; }); },
+    listDmf: function (c) { return call("mfds_dmf_for_firm", { p_entp_key: c.id, p_limit: 200 }).then(function (r) { return { total: (r || {}).total || 0, rows: (r || {}).items || [] }; }); },
     // 등록한 회사는 담은 허가번호로(메일과 같은 범위), 고르는 중인 후보는 업체 키로 미리 본다.
     listSignals: function (c) { return call("member_signal_list", c.id === mine ? {} : { p_entp_key: c.id }).then(function (r) { return r || { sources: [], items: [] }; }); },
     getNotes: function () {

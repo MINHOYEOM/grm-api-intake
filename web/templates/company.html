@@ -1,6 +1,6 @@
 {#- [회원 기능 소개 2026-12-30] /company/ — 로그인하지 않아도 보는 한 장. GRM_MEMBER_COMPANY 가 켜진 빌드에서만 낸다.
-    문구와 예시는 web/member_intro.py 한 곳에 있고, 칸 이름은 마이페이지와 같다. 알림 메일이나 다른 회사 사례는
-    켜진 뒤 그 파일의 signals 에 줄로 더한다. 스크립트는 없다. -#}
+    문구와 예시는 web/member_intro.py 한 곳에 있고, 칸 이름은 마이페이지와 같다. 알림 메일은 켜진 뒤
+    그 파일에 더한다. 스크립트는 없다. -#}
 {% extends "base.html" %}
 {% block content %}
 {% set t = member_intro %}
@@ -26,7 +26,7 @@
   </section>
   <section class="st">{{ step(4) }}
     <div class="fg"><div class="fh"><b>{{ t.company }}</b><span class="ex">{{ t.example }}</span></div>
-      <ul class="ev">{% for k, d, a, b, s in t.signals %}<li><span class="k">{{ k }}</span><time class="d" datetime="{{ d }}">{{ d }}</time><span class="t"><b>{{ a }}</b><small>{{ b }}</small></span><span class="s">{{ s }}</span></li>{% endfor %}</ul></div>
+      <ul class="ev">{% for k, d, a, b, s in t.signals + t.cases %}<li><span class="k">{{ k }}</span><time class="d" datetime="{{ d }}">{{ d }}</time><span class="t"><b>{{ a }}</b><small>{{ b }}</small></span><span class="s">{{ s }}</span></li>{% endfor %}</ul></div>
   </section>
   <div class="end"><p>{{ t.end }}</p><a class="go" href="{{ rel_root }}me/index.html">{{ t.cta }}</a></div>
 </div></main>

@@ -126,6 +126,14 @@ jobs:
           else
             echo "::warning::링크체크 산출 없음 — 원본(web/data/briefs, link_check=pending)으로 빌드"
           fi
+          # member-date-gate:start — 처리방침의 계정 저장 시행일(KST) 전에는 '1'(서버 저장)이어도 'local'(브라우저 저장)로 짓는다.
+          #   배포는 멈추지 않는다. 'local'·빈 값은 날짜와 무관하게 그대로. 시행일을 바꾸면 처리방침과 함께 바꾼다.
+          MEMBER_SERVER_FROM="2027-01-29"
+          if [ "${GRM_MEMBER_COMPANY:-}" = "1" ] && [[ "$(TZ=Asia/Seoul date +%F)" < "$MEMBER_SERVER_FROM" ]]; then
+            echo "::warning::GRM_MEMBER_COMPANY=1 이지만 계정 저장 시행일($MEMBER_SERVER_FROM) 전이라 local(브라우저 저장)로 짓습니다"
+            export GRM_MEMBER_COMPANY=local
+          fi
+          # member-date-gate:end
           python web/render.py --data "$DATA" --out web/dist
 
       # 차단 단계 — 원본의 브리프가 하나라도 빌드에 없으면 여기서 멈춘다(라이브는 직전 배포 그대로).

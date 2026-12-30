@@ -118,7 +118,7 @@ def board_pages(page_dir: str, since: dt.date, get: Callable[[str], bytes]) -> l
 def needs_text(title: str) -> bool:
     """본문·붙임까지 읽어야 판정되는 글(품목 목록·성분 고시)."""
     return bool(rules.REFERENCE_DRUG.search(title) or rules.DUR_RULE.search(title) or rules.DUR_INFO.search(title)
-                or rules.ESSENTIAL.search(title) or rules.MEASURE.search(title)
+                or rules.ESSENTIAL.search(title) or rules.MEASURE.search(title) or rules.BIO_STANDARD.search(title)
                 or rules.NOTICE_LIST.search(title) and "공고" in title)
 
 
@@ -794,7 +794,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         db.set_state({"sources": src, "last_ok": last, "rules": state.get("rules", "") if "board" in late else rules_print()})
     new = [(d, r) for d, r in held if f"`{d.id}`" not in told]
     out["new_held"] = [d.id for d, _r in new]
-    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title") and r.unlinked]
+    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title", "monograph") and r.unlinked]
     fresh = [(d, r) for d, r in unmatched if _unmatched_line(d, r) not in told]
     out["markdown"] = markdown(new, late, fresh) if new or fresh else ""
     finished = reviewed | known | loaded | skipped

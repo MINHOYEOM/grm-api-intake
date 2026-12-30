@@ -313,5 +313,50 @@ class Inhalers(unittest.TestCase):
         self.assertEqual(self.go("플루티카손프로피오네이트 흡입제").verdict, "hold")
 
 
+class Biologic(unittest.TestCase):
+    """생물학적제제 기준 및 시험방법. 개정문은 제2026-81호·제2026-28호의 모양이다."""
+    TITLE = "「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호, 2026.12.8.)"
+    ALT = "제3호 3.1 중 “한다. 이때 부적합한 것도 검체로 사용할 수 있다.”를 "
+    LINES = ["별표 1 Ⅰ 제14호 중 “가”를 “나”로 한다.",
+             "별표 5 Ⅴ 흡착 디프테리아, 파상풍 및 정제 백일해 혼합백신 제3호에 3.9.3을 다음과 같이 신설한다.", "3.9.3 세포배양법",
+             "별표 5 Ⅴ 클로스트리디움 보툴리눔 독소 A형 제3호 3.6.3 중 “효소면역학적 방법을 이용하여”를 “효소면역측정법(ELISA)에 따라”로 한다.",
+             f"별표 5 Ⅴ 전혈 {ALT}“한다.”로 한다.",
+             f"별표 5 Ⅴ 신선 동결 혈장, 동결 혈장 및 혈소판 풍부 혈장 {ALT}각각 “한다.”로 한다."]
+    HEADS = ["흡착 디프테리아, 파상풍 및 정제 백일해 혼합백신", "클로스트리디움 보툴리눔 독소 A형", "전혈", "신선 동결 혈장", "동결 혈장", "혈소판 풍부 혈장"]
+    ITEMS = {"1": "가상전혈(전혈)", "2": "가상동결혈장(동결혈장)", "3": "가상신선동결혈장(신선동결혈장)", "4": "가상신선동결혈장(수출용)(신선동결혈장)",
+             "5": "가상디티에이피주(흡착디프테리아, 파상풍 톡소이드 및 정제 백일해 혼합 백신)", "6": "가상톡신주(클로스트리디움보툴리눔독소A형)",
+             "7": "가상성인용주(성인용 흡착 디프테리아, 파상풍 및 정제 백일해 혼합백신)", "8": "가상전혈추출물주"}
+
+    def go(self, lines=None, heads=None, title=TITLE, kind="notice-final", **k):
+        text = "\n".join(["생물학적제제 기준 및 시험방법 일부를 다음과 같이 개정한다.", *(lines or self.LINES), "부 칙", "제1조(시행일)", "신ㆍ구조문대비표", *(heads or self.HEADS)])
+        items = [item(s, n, []) for s, n in self.ITEMS.items()] + [item("9", "취하전혈(전혈)", [], active=False)]
+        return r.judge(doc(title, text, kind=kind, date="2026-12-08", **k), r.Permits(items, {}))
+
+    def test_only_the_exact_monograph_name_is_linked(self):
+        res = self.go()
+        self.assertEqual((res.verdict, {t.seq: t.via for t in res.targets}),
+                         ("auto", {"1": ("전혈 제3호 3.1",), "2": ("동결 혈장 제3호 3.1",), "3": ("신선 동결 혈장 제3호 3.1",)}))
+        left = "\n".join(res.unlinked)
+        for want in ("허가 제품명(5)에 '톡소이드'가 더 있어", "보툴리눔 독소 A형: 문장이나 숫자가 아니라 말만", "혈소판 풍부 혈장: 이름이 같은 허가 품목이 없다", "별표 5 밖의 개정 1줄"):
+            self.assertIn(want, left)
+        self.assertEqual(res.summary, " / ".join(self.LINES[-2:]))                 # 이은 줄의 개정문 그대로
+
+    def test_new_monograph(self):
+        res = self.go(["별표 5 성분 채혈 혈장 다음에 전혈을 다음과 같이 신설한다.", "전혈"], ["전혈"])
+        self.assertEqual({t.seq: t.via for t in res.targets}, {"1": ("전혈 신설",)})
+
+    def test_wording_and_content(self):
+        for says, want in (("중 “가”를 “나”로 한다.", False), ("중 “한다.”를 “한다. 다만, 달리 할 수 있다.”로 한다.", True), ("중 “2년”을 “3년”으로 한다.", True),
+                           ("중 “3.10 항에”를 “3.10.1항에”로 한다.", False), ("3.4를 삭제한다.", True), ("중 “0.5 mL”를 “0.3 mL”로 한다.", True)):
+            self.assertEqual(r._content(says), want, says)
+
+    def test_unread_text_is_held(self):
+        for name, k in {"제목에 없는 각조": dict(heads=self.HEADS[:-1]), "지시를 못 읽는다": dict(lines=[*self.LINES, "별표 5 Ⅴ 전혈 전체를 고친다."]),
+                        "한 줄에 섞였다": dict(lines=[*self.LINES, "별표 6 Ⅵ 가를 나로 하고, 같은 별표 Ⅴ 전혈을 고친다."]), "붙임을 못 받았다": dict(complete=False)}.items():
+            res = self.go(**k)
+            self.assertEqual((res.verdict, bool(res.why), res.targets), ("hold", True, []), name)
+        self.assertEqual(self.go(title="「생물학적제제 기준 및 시험방법」 일부개정고시(안) 행정예고", kind="legislative-notice").verdict, "skip")
+
+
 if __name__ == "__main__":
     unittest.main()

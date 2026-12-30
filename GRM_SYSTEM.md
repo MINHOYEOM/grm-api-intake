@@ -629,6 +629,7 @@ grm-api-intake/
 ├─ product_change_candidates.py    # 원료·첨가제·재평가 이야기가 있는 글인지 제목(연방관보는 초록까지)으로 가른다. 규칙이 잇지 못한 이런 글은 이슈로 간다
 ├─ product_change_reviews.json      # 원문을 읽고 확인을 끝낸 글과 근거. 여기 있는 문서는 이슈에 다시 올리지 않는다. link(고시번호·원문 문장·품목)가 있는 글은 product_change_auto.py 가 원문과 허가 자료에 다시 맞춰 보고 그 품목에만 잇는다
 ├─ otc_standard_check.py            # 의약품 표준제조기준이 바뀔 때 손으로만 돌리는 측정 도구(grm-mfds-permit-sync.yml mode=otc). 후보 품목의 허가 문서를 읽어 효능·효과, 1일 양(외용제는 농도), 새 주의사항이 있는지를 가른다. DB 는 쓰지 않는다
+├─ permit_efficacy_read.py         # 손으로만 돌리는 읽기 도구(grm-mfds-permit-sync.yml mode=efficacy). 한 회사의 품목 가운데 주성분이 맞는 것의 허가 효능·효과에서 찾는 말이 든 줄을 꺼낸다. DB 는 쓰지 않는다
 ├─ otc_standard_targets.json        # 위 도구가 읽을 품목 {업체명: {품목기준코드: [장]}}. 지금 것은 제2026-57호용 57곳 250품목
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
 ├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙(코드가 있어도 처분명에만 나온 제품은 이름으로 더하고 incomplete, 허가 자료에서 다른 업체 코드는 check)

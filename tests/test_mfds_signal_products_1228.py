@@ -306,8 +306,10 @@ class ToolTest(unittest.TestCase):
 
     @staticmethod
     def intake(**over: object) -> dict:
+        # 실제 기록의 모양(12-30 수집 52639139852): active 는 --sources 토큰뿐이고 식약처 원천은 ran 에만 있다
         rec = {"schema": "grm-intake-counts/v1", "run_id": 7, "created_at": "2026-12-28T18:40:00Z",
-               "run_date_kst": "2026-12-29", "dry_run": False, "active": ["mfds_admin", "mfds_recall", "wl"],
+               "run_date_kst": "2026-12-29", "dry_run": False, "active": ["eca", "ema", "fr", "mhra", "pics", "recall", "wl"],
+               "ran": ["eca", "ema", "fr", "mfds_admin", "mfds_recall", "mhra", "pics", "recall", "wl"],
                "sources": [{"key": "mfds_recall", "fetched": 0, "error": False},
                            {"key": "mfds_admin", "fetched": 3, "error": False},
                            {"key": "wl", "fetched": 0, "error": True}]}
@@ -382,7 +384,7 @@ class ToolTest(unittest.TestCase):
             "수집 기록 없음(수집 실패한 날 — 워크플로가 건너뛰거나 아티팩트가 없다)": None,
             "회수 원천 하나만 실패": self.intake(sources=[{"key": "mfds_recall", "error": True},
                                                        {"key": "mfds_admin", "error": False}]),
-            "처분 원천을 읽지 않은 부분 실행": self.intake(active=["mfds_recall"]),
+            "처분 원천을 읽지 않은 부분 실행": self.intake(active=["mfds_recall"], ran=["mfds_recall"]),
             "미리보기 수집": self.intake(dry_run=True),
             "손상된 기록": {"schema": "다른 것"},
         }
@@ -413,8 +415,28 @@ class ToolTest(unittest.TestCase):
 
     def test_intake_ok_reasons(self) -> None:
         self.assertEqual(tool.intake_ok(self.intake()), (True, "ok"))
+        insp = self.intake(ran=self.intake()["ran"] + ["mfds_gmp_inspection"],
+                           sources=self.intake()["sources"] + [{"key": "mfds_gmp_inspection", "fetched": 0, "error": False}])
+        self.assertEqual(tool.intake_ok(insp, tool.INSPECTION_SOURCES), (True, "ok"))   # 0건이어도 돈 원천
+        self.assertEqual(tool.intake_ok(self.intake(), tool.INSPECTION_SOURCES), (False, "mfds_gmp_inspection 를 읽지 않음"))
         self.assertEqual(tool.intake_ok(None)[0], False)
         self.assertEqual(tool.intake_ok(self.intake(created_at=None))[0], False)
+        self.assertEqual(tool.intake_ok(self.intake(ran=["wl"])), (False, "mfds_recall 를 읽지 않음"))
+        bad = self.intake(); bad["sources"][1]["error"] = True
+        self.assertEqual(tool.intake_ok(bad), (False, "mfds_admin 오류"))
+
+    def test_old_records_without_ran_read_by_count(self) -> None:
+        # 'ran' 칸이 없는 옛 기록(12-30 이전): 오류 없이 1건 이상 받은 원천만 읽은 것으로 본다. 0건은 읽었다고 하지 않는다.
+        old = self.intake(sources=self.intake()["sources"] + [{"key": "mfds_gmp_inspection", "fetched": 0, "error": False}])
+        del old["ran"]
+        self.assertEqual(tool.intake_ok(old), (False, "mfds_recall 를 읽지 않음"))
+        old["sources"][0]["fetched"] = 19
+        self.assertEqual(tool.intake_ok(old), (True, "ok"))
+        self.assertEqual(tool.intake_ok(old, tool.INSPECTION_SOURCES), (False, "mfds_gmp_inspection 를 읽지 않음"))
+        old["sources"][3]["fetched"] = 10
+        self.assertEqual(tool.intake_ok(old, tool.INSPECTION_SOURCES), (True, "ok"))
+        old["sources"][3]["error"] = True
+        self.assertEqual(tool.intake_ok(old, tool.INSPECTION_SOURCES), (False, "mfds_gmp_inspection 오류"))
 
     def test_preview_writes_nothing_and_calls_nothing(self) -> None:
         db = FakeDb()

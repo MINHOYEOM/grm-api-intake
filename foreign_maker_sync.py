@@ -7,6 +7,9 @@
                한 라벨에 제품이 여럿이면 일부에만 적혀 있을 수 있으므로 라벨 전체로 넓히지 않는다.
                제품이 적히지 않은 칸은 라벨의 제품이 하나일 때만 그 제품의 것으로 본다.
   label_text   그 라벨에 제조소 칸이 하나도 없을 때만, 본문의 'Manufactured by: 회사 … Korea'.
+               칸이 다른 회사를 적고 있으면 본문에 남은 이름은 쓰지 않는다(칸만 고치고 본문은 옛 글인 라벨이 있다).
+라벨의 판: 묶음에는 같은 라벨(setId)의 옛 판과 현재 판이 함께 들어 있다. 판 번호가 가장 큰 것 하나만 쓴다.
+  새 판에서 빠진 제조소는 저장된 줄에서도 빠진다.
 국내 회사와 잇는 것: 번호를 사람이 확인한 것(foreign_maker_site 의 confirmed)과, 법인명이 허가 자료의 영문명과
   완전히 같은 것(auto, foreign_firm_link 와 같은 기준)뿐이다. 이름이 비슷한 것은 잇지 않는다.
   다만 이름이 완전히 같은 라벨에 적힌 회사 번호는, 표기가 조금 다른 다른 라벨에서도 같은 회사로 본다(번호가 같다).
@@ -17,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import io
 import json
 import os
@@ -53,7 +57,9 @@ def _org(o: ET.Element) -> tuple[str, str]:
 
 def parse_label(raw: bytes) -> dict[str, Any]:
     root = ET.fromstring(raw)
-    sid, eff = root.find(V + "setId"), root.find(V + "effectiveTime")
+    sid, eff, ver = root.find(V + "setId"), root.find(V + "effectiveTime"), root.find(V + "versionNumber")
+    if sid is None or not sid.get("root") or ver is None or not (ver.get("value") or "").isdigit():
+        raise ET.ParseError("라벨 번호나 판 번호가 없다")      # 어느 판인지 모르면 쓰지 않는다
     products: dict[str, dict[str, Any]] = {}
     for sub in root.iter(V + "subject"):
         outer = sub.find(V + "manufacturedProduct")
@@ -84,7 +90,7 @@ def parse_label(raw: bytes) -> dict[str, Any]:
                 if not listed and len(products) == 1:
                     codes = list(products)
                 sites.append((name, duns, ROLES.get(op, op.lower()), codes))
-    return {"set_id": sid.get("root").lower() if sid is not None else "", "date": eff.get("value") if eff is not None else "",
+    return {"set_id": sid.get("root").lower(), "version": int(ver.get("value")), "sha": hashlib.sha256(raw).hexdigest(), "date": eff.get("value") if eff is not None else "",
             "firm": _org(lab)[0] if lab is not None else "", "products": products, "sites": sites, "has_sites": n_sites > 0,
             "text": "" if n_sites else _s(" ".join(root.itertext()))}
 
@@ -118,6 +124,23 @@ def rows_of(label: dict[str, Any], kind: str, duns: set[str], names: set[str]) -
                 for code in label["products"]:
                     put(code, "name:" + hit, hit, "manufacture", "label_text", _s(m.group(0))[:240])
     return [{**r, "roles": sorted(r["roles"])} for _k, r in sorted(got.items())]
+
+
+def latest(found: Iterable[tuple[str, dict[str, Any]]], duns: set[str], names: set[str],
+           stats: collections.Counter) -> list[dict[str, Any]]:
+    """라벨마다 판 번호가 가장 큰 것의 줄만. 묶음의 순서나 나뉜 모양에 따라 달라지지 않는다."""
+    best: dict[str, tuple[tuple, list[dict[str, Any]]]] = {}
+    seen: dict[str, list[int]] = collections.defaultdict(list)
+    for kind, label in found:
+        sid = label["set_id"]
+        seen[sid].append(label["version"])
+        # 판 번호가 같으면 같은 문서다. 그래도 순서에 기대지 않도록 나머지로 하나를 정한다.
+        rank = (label["version"], label["date"], kind, label["sha"])
+        if sid not in best or rank > best[sid][0]:
+            best[sid] = (rank, rows_of(label, kind, duns, names))
+    stats["old_versions"] = sum(v < max(vs) for vs in seen.values() for v in vs)
+    stats["same_version_copies"] = sum(vs.count(max(vs)) - 1 for vs in seen.values())
+    return [r for sid in sorted(best) for r in best[sid][1]]
 
 
 def exact_names(domestic: Iterable[tuple[str, str]]) -> dict[str, str]:
@@ -193,14 +216,11 @@ def main(argv: list[str] | None = None) -> int:
         known = set(store.rpc("foreign_maker_sites", {}) or [])
         if not names:
             raise RuntimeError("국내 회사 목록이 비어 있다")
-        rows: dict[tuple, dict[str, Any]] = {}
         try:
-            for kind, label in labels(stats):
-                for r in rows_of(label, kind, known, set(names)):
-                    rows[(r["label_id"], r["product_code"], r["maker_id"])] = r
+            rows = latest(labels(stats), known, set(names), stats)
         except requests.RequestException as e:
             raise SourceIncomplete(type(e).__name__) from e
-        out, sites = settle([rows[k] for k in sorted(rows)], names, known)
+        out, sites = settle(rows, names, known)
         # 국내 회사 이름은 로그에 찍지 않는다(공개 저장소의 실행 기록).
         report: dict[str, Any] = {"ok": True, "today": today, "labels": dict(stats), "rows": len(out), "new_sites": len(sites),
                                   "by": dict(collections.Counter(f"{r['rx_otc']}:{r['basis']}" for r in out))}

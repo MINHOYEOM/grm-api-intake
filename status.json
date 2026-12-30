@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T12:34:46Z",
+ "generated_at": "2026-12-30T12:49:45Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52750877376,
+    "databaseId": 52752600065,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T12:44:25Z",
+    "updatedAt": "2026-12-30T12:46:01Z",
+    "headBranch": "claude/member-signal-prac-1230",
+    "displayTitle": "회원 시그널 참고 규제: EMA 안전성 신호 권고 (242)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52752600065"
+   },
+   {
+    "databaseId": 52751701351,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T12:38:55Z",
+    "updatedAt": "2026-12-30T12:45:43Z",
+    "headBranch": "claude/member-en-title-1230",
+    "displayTitle": "영문 마이페이지: 영문 제목이 없는 소식은 종류 이름과 국문 원제목으로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52751701351"
+   },
+   {
+    "databaseId": 52750877376,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T12:33:48Z",
-    "updatedAt": "2026-12-30T12:34:11Z",
+    "updatedAt": "2026-12-30T12:46:43Z",
     "headBranch": "main",
     "displayTitle": "회원 시그널: 약전 13개정에서 시험이 달라진 원료 각조를 KP 규격 제품에 잇는다 (241) (#2966)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52750877376"
@@ -260,28 +282,6 @@
     "headBranch": "claude/member-signal-kp13-1230",
     "displayTitle": "회원 시그널: 약전 13개정에서 시험이 달라진 원료 각조 (241)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52746875716"
-   },
-   {
-    "databaseId": 52745663240,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T12:01:20Z",
-    "updatedAt": "2026-12-30T12:08:13Z",
-    "headBranch": "claude/member-company-intro-more-1230",
-    "displayTitle": "회사 등록 소개 화면: 새로 되는 시그널 예시 (시안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52745663240"
-   },
-   {
-    "databaseId": 52745044959,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T11:57:27Z",
-    "updatedAt": "2026-12-30T12:09:45Z",
-    "headBranch": "main",
-    "displayTitle": "회원 시그널: 처분문에 이름이 적힌 위탁 제품을 제형보다 먼저 잇기 (240) (#2963)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52745044959"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52752977443,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T12:46:44Z",
+    "updatedAt": "2026-12-30T12:48:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52752977443"
+   },
+   {
     "databaseId": 52750925594,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52740903659"
-   },
-   {
-    "databaseId": 52739080304,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T11:19:15Z",
-    "updatedAt": "2026-12-30T11:19:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52739080304"
    }
   ],
   "grm-findings-translate-apply.yml": [

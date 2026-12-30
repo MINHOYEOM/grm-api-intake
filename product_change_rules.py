@@ -275,6 +275,11 @@ def forms_of(item_name: str) -> set[str]:
     return out
 
 
+def export_only(name: str) -> bool:
+    """수출만 하는 품목. '수출명:'과 '수출용:'은 나라 밖에서 쓰는 이름을 적은 것이라 국내에도 있는 품목이다."""
+    return bool(re.search(r"수출용(?![:：])", re.sub(r"\s", "", name))) and "내수" not in name
+
+
 def chart_forms(chart: str) -> set[str]:
     """성상 칸에 적힌 제형. 제품명에 제형이 없는 것(패치·흡입기)을 읽을 때만 쓴다."""
     out = set()
@@ -1061,11 +1066,14 @@ def _essential_link(name: str, permits: Permits) -> tuple[dict[str, tuple[str, .
     if not codes:
         return {}, "허가 자료에 같은 이름이 없다"
     hits = [permits.items[s] for s in sorted(set().union(*(permits.by_main.get(c, set()) for c in codes)))]
-    hits = [i for i in hits if set(i.main) <= codes and forms_of(i.name) & need]
+    hits = [i for i in hits if set(i.main) <= codes and forms_of(i.name) & need and not export_only(i.name)]    # 국내 공급에 관한 목록이다
     if not hits:
         return {}, "성분과 제형이 맞는 정상 품목이 없다"
-    good, unsure = [], 0
+    good, unsure, liposomal = [], 0, 0
     for i in hits:
+        if re.search(r"리포[좀솜]", i.name + i.chart) and not re.search(r"리포[좀솜]", name):
+            liposomal += 1                       # 목록은 리포좀 제제가 들어가면 그렇게 적는다('리포좀화 주사제 포함')
+            continue
         said = amounts(i.name)
         if dried:
             ok, known = "동결건조" in i.name + i.chart, not re.search(r"분말|가루", i.chart) and bool(i.chart)
@@ -1074,7 +1082,9 @@ def _essential_link(name: str, permits: Permits) -> tuple[dict[str, tuple[str, .
         if ok:
             good.append(i)
         unsure += not ok and not known
-    why = f"{unsure}품목은 {'동결건조인지' if dried else '함량을'} 허가 자료에서 읽지 못했다" if unsure else "" if good else "함량이 같은 품목이 없다"
+    why = f"{unsure}품목은 {'동결건조인지' if dried else '함량을'} 허가 자료에서 읽지 못했다" if unsure else "" if good or liposomal else "함량이 같은 품목이 없다"
+    if liposomal:
+        why = "; ".join(filter(None, [why, f"리포좀 제제 {liposomal}품목은 원문 이름에 그 말이 없다"]))
     return {i.seq: tuple(permits.codes[c] for c in i.main) for i in good}, why
 
 
@@ -1199,6 +1209,8 @@ def _measure(doc: Doc, permits: Permits) -> Result:
             for seq in set().union(*(permits.by_main.get(c, set()) for c in codes)):
                 it = permits.items[seq]
                 forms = forms_of(it.name) | chart_forms(it.chart)
+                if export_only(it.name):                                 # 국내 처방에 관한 기준이다
+                    continue
                 if forms & (rule.without | skip) or rule.only and not forms & rule.only and forms:
                     continue
                 if name == "디히드로코데인" and len(it.main) > 1:        # 감기약 등. 한외마약(법 제2조제2호바목 단서)인지 허가 자료로 알 수 없다

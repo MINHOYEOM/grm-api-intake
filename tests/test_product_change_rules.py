@@ -196,6 +196,21 @@ class Essential(unittest.TestCase):
         self.assertEqual(len(got.unlinked), 2)                                          # 함량 없는 실데나필, 동결건조인지 모르는 분말
         self.assertNotIn("다카르바진", got.summary)
 
+    def test_export_only_products_are_left_out(self):
+        """국내 공급·처방에 관한 두 갈래에서는 수출용을 뺀다. '수출명'만 적힌 품목은 국내 품목이다."""
+        for name, out in {"다우노신주(다우노루비신염산염)(수출용)": True, "하이퀸정(수출\r\n용)": True, "네오콜린주(수출용)(수출명:세레보린주)": True, "원비디(동남아수출용)": True,
+                          "디티아이주(다카르바진)(수출명:DTIC-VHB)": False, "유한세파클러건조시럽(수출용:유클러건조시럽)": False, "가상정(내수용, 수출용)": False}.items():
+            self.assertEqual(r.export_only(name), out, name)
+        pm = shelf(("다우노신주20밀리그램(다우노루비신염산염)", ["다우노루비신염산염"], ""), ("다우노신주(다우노루비신염산염)(수출용)", ["다우노루비신염산염"], ""))
+        self.assertEqual(list(r._essential_link("다우노루비신 주사제", pm)[0]), ["300000000"])
+
+    def test_liposomal_products_need_the_word(self):
+        pm = shelf(("훈기존주사50밀리그램", ["암포테리신B"], "동결건조분말"), ("암비솜주사(주사용리포좀화한암포테리신B)", ["암포테리신B"], ""))
+        self.assertEqual(len(r._essential_link("암포테리신B 주사제(리포좀화 주사제 포함)", pm)[0]), 2)
+        got, why = r._essential_link("암포테리신B 주사제", pm)
+        self.assertEqual((list(got), "리포좀 제제 1품목" in why), (["300000000"], True))
+        self.assertEqual(r._essential_link("리포좀화 암포테리신B 주사제", pm)[0], {})          # 앞에 붙은 말은 읽지 않고 이슈로 보낸다
+
     def test_a_salt_is_not_widened(self):
         """'실데나필시트르산염'은 그 염만이다. 염기 이름으로 허가된 품목과 다른 염은 잇지 않는다."""
         self.assertEqual({self.PM.codes[c] for c in self.PM.lookup_plain("실데나필시트르산염")}, {"실데나필시트르산염"})
@@ -219,7 +234,7 @@ class Measure(unittest.TestCase):
                ("가상코푸시럽", ["디히드로코데인타르타르산염", "클로르페니라민말레산염"], "적색의 시럽제"), ("가상코푸정", ["디히드로코데인타르타르산염", "클로르페니라민말레산염"], "정제"),
                ("타진서방정10/5밀리그램", ["옥시코돈염산염", "날록손염산염"], "서방정"),
                ("액틱구강정200마이크로그램", ["펜타닐시트르산염"], "흰색의 원통형 구강정"), ("듀로제식디트랜스패취", ["펜타닐"], "직사각형 패취"), ("가상펜타닐주사", ["펜타닐시트르산염"], "앰플"),
-               ("가상레미펜타닐패취", ["레미펜타닐염산염"], "패취"))
+               ("가상레미펜타닐패취", ["레미펜타닐염산염"], "패취"), ("황몰핀정(모르핀황산염수화물)(수출용)", ["모르핀황산염수화물"], "정제"))
     TITLE = "「마약류의 오남용 방지를 위한 조치기준」 일부개정고시(제2026-35호, 2026.4.29.)"
 
     def go(self, text=TEXT, kind="notice-final"):

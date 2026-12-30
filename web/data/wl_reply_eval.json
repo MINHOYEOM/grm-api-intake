@@ -19,7 +19,7 @@
     {"finding_id":"finding-73bced507788c3360a51f2ce","group":"skip","pairs":["finding-6a3aa501471f60539bb56e5a"],"ko":{"sha":"ac53e1577dd0922c","cuts":[[69,"reply"]]},"en":{"sha":"2358380099fb150c","cuts":[[136,"reply"]]}},
     {"finding_id":"finding-1a0af6622fe69a00873f12b3","group":"skip","ko":{"sha":"9bfa832ac1a34c0a","cuts":[[71,"reply"],[120,"lead:weak"]]},"en":{"sha":"7f8eb2626fb34f4b","cuts":[[161,"reply"],[274,"lead:weak"]]}},
     {"finding_id":"finding-100e36552154e4182902a882","group":"weak","pairs":["finding-ca4b971023ac7b97e3961a1a"],"ko":{"sha":"cbefe57f51c1b628","cuts":[[369,"reply"]]},"en":{"sha":"f161f062f744c7c1","cuts":[[640,"reply"]]}},
-    {"finding_id":"finding-3162f4e465cb37d30a27e247","group":"weak","pairs":["finding-ffabc6a39e48536a64e75ddc"],"ko":{"sha":"56534d27ff9707ef","cuts":[[320,"reply"],[608,"common"],[2013,"also"],[2589,"common"],[3197,"also"]]},"en":{"sha":"57af7da4042c6fe3","cuts":[[597,"reply"],[1272,"common"],[3751,"also"],[4966,"common"],[5998,"also"]]}}
+    {"finding_id":"finding-3162f4e465cb37d30a27e247","group":"weak","pairs":["finding-ffabc6a39e48536a64e75ddc"],"ko":{"sha":"16d2df6398eab2f5","cuts":[[320,"reply"],[608,"common"],[2011,"also"],[2588,"common"],[3196,"also"]]},"en":{"sha":"57af7da4042c6fe3","cuts":[[597,"reply"],[1272,"common"],[3751,"also"],[4966,"common"],[5998,"also"]]}}
   ],
   "14a744c62c94": [
     {"finding_id":"finding-fbc4ed1ea535fd596a4bcff7","finding":true,"ko":{"sha":"830f922dc3ef71ad","cuts":[[624,"body"],[632,"mark"],[667,"intro"],[729,"lead:info"]]},"en":{"sha":"4c9dbaec43c9adbd","cuts":[[1318,"body"],[1340,"mark"],[1404,"intro"],[1575,"lead:info"]]}},
@@ -111,7 +111,7 @@
     {"finding_id":"finding-e7b8254e981759e42e4ed7cf","group":"info","pairs":["finding-4fcf7aa1cbf4761abf4bcdbd"],"ko":{"sha":"2e2f14dd87307cbf","cuts":[[541,"reply"]]},"en":{"sha":"9a091f448aa9496f","cuts":[[1150,"reply"]]}},
     {"finding_id":"finding-7c3a7baf070581399269bf8d","group":"info","ko":{"sha":"6a650c3271120342","cuts":[[404,"reply"]]},"en":{"sha":"be71bc8676589a25","cuts":[[682,"reply"]]}},
     {"finding_id":"finding-dd4c78a8f2415f243c2fc1ff","group":"info","pairs":["finding-f5ddfcced2eb0d677ec9c449"],"ko":{"sha":"fcfd1a323f8bc72f","cuts":[[262,"reply"]]},"en":{"sha":"b9b4f104c0ecca6a","cuts":[[537,"reply"]]}},
-    {"finding_id":"finding-d16a28cba0aa38ec8132442f","group":"info","ko":{"sha":"1119fa0f9dd90697","cuts":[[235,"reply"],[611,"common"],[997,"also"],[1359,"common"]]},"en":{"sha":"3cc79ff85456e175","cuts":[[472,"reply"],[1220,"common"],[1784,"also"],[2532,"common"]]}}
+    {"finding_id":"finding-d16a28cba0aa38ec8132442f","group":"info","ko":{"sha":"9e01b5fc50fdd55c","cuts":[[234,"reply"],[611,"common"],[997,"also"],[1359,"common"]]},"en":{"sha":"3cc79ff85456e175","cuts":[[472,"reply"],[1220,"common"],[1784,"also"],[2532,"common"]]}}
   ],
   "375d12ca84c3": [
     {"finding_id":"finding-972e2821e6252bc8060714cc","finding":true,"ko":{"sha":"6384cb5cd1204610","cuts":[[381,"body"],[389,"mark"],[593,"intro"],[715,"lead:info"]]},"en":{"sha":"69dae0356743db2b","cuts":[[848,"body"],[870,"mark"],[1278,"intro"],[1579,"lead:info"]]}},
@@ -159,7 +159,7 @@
     {"finding_id":"finding-c15cbfed712e025708ac8603","group":"weak","ko":{"sha":"86e62cb7a3975344","cuts":[[570,"reply"]]},"en":{"sha":"60d3d7870fbc012e","cuts":[[953,"reply"]]}},
     {"finding_id":"finding-bbfbcc8082fb87dd24bdaa63","group":"weak","pairs":["finding-4d9d263c902acd1e4f4397a0"],"ko":{"sha":"f7fffa17f7a79ef9","cuts":[[662,"reply"]]},"en":{"sha":"70b9d382cafcb508","cuts":[[1388,"reply"]]}},
     {"finding_id":"finding-89e56bcb5acc6f74962912e3","group":"weak","ko":{"sha":"faa0118055af3827","cuts":[[510,"reply"]]},"en":{"sha":"fe9baae6f835e5c7","cuts":[[1026,"reply"]]}},
-    {"finding_id":"finding-b600c913115bd7414ecf1083","group":"weak","ko":{"sha":"f1554b9f8755420b","cuts":[[636,"reply"],[1374,"common"]]},"en":{"sha":"254796db8c18b504","cuts":[[1350,"reply"],[2846,"common"]]}}
+    {"finding_id":"finding-b600c913115bd7414ecf1083","group":"weak","ko":{"sha":"525e891bbd6c308c","cuts":[[638,"reply"],[1377,"common"]]},"en":{"sha":"254796db8c18b504","cuts":[[1350,"reply"],[2846,"common"]]}}
   ],
   "35353a2fe081": [
     {"finding_id":"finding-148ad820cfa6c9c20ca2d05b","finding":true,"ko":{"sha":"4b8da8bb5eef8e37","cuts":[[364,"body"],[372,"mark"],[410,"intro"],[466,"lead:info"]]},"en":{"sha":"96b12fbc95aef2c0","cuts":[[816,"body"],[838,"mark"],[902,"intro"],[1073,"lead:info"]]}},
@@ -169,7 +169,7 @@
     {"finding_id":"finding-22a74569e80701b6944f1b1c","group":"weak","pairs":["finding-e22366d71b1377c205ca9d5c"],"ko":{"sha":"6cd70e0d48152a6c","cuts":[[320,"reply"]]},"en":{"sha":"bae854d9c58d2e17","cuts":[[601,"reply"]]}},
     {"finding_id":"finding-f687124b2b53168665a8b186","group":"weak","ko":{"sha":"caaa35ada8a086c0","cuts":[[229,"reply"]]},"en":{"sha":"188cc0e18c8c5652","cuts":[[411,"reply"]]}},
     {"finding_id":"finding-284b31c216b6ac68e9054524","group":"weak","ko":{"sha":"d2b7774e4ab1f998","cuts":[[378,"reply"]]},"en":{"sha":"fa8e037a0932b424","cuts":[[574,"reply"]]}},
-    {"finding_id":"finding-6a07651d6fbd3a90af507c8b","group":"weak","pairs":["finding-c8df78cd38ff40c485086f8d"],"ko":{"sha":"e473e49b7c28fc31","cuts":[[528,"reply"],[902,"common"],[1015,"also"],[1328,"common"]]},"en":{"sha":"2dc34c24b05dbcd3","cuts":[[1074,"reply"],[1820,"common"],[2100,"also"],[2848,"common"]]}}
+    {"finding_id":"finding-6a07651d6fbd3a90af507c8b","group":"weak","pairs":["finding-c8df78cd38ff40c485086f8d"],"ko":{"sha":"f579ea332f342794","cuts":[[531,"reply"],[906,"common"],[1019,"also"],[1332,"common"]]},"en":{"sha":"2dc34c24b05dbcd3","cuts":[[1074,"reply"],[1820,"common"],[2100,"also"],[2848,"common"]]}}
   ],
   "6b902644f1fb": [
     {"finding_id":"finding-a8a3d83e56620cd3d13ee448","finding":true,"ko":{"sha":"74534f84d70665b8","cuts":[[768,"body"],[776,"mark"],[1045,"intro"],[1090,"lead:info"]]},"en":{"sha":"b5acdd3dd6b068b5","cuts":[[1402,"body"],[1424,"mark"],[1932,"intro"],[2049,"lead:info"]]}},
@@ -302,7 +302,7 @@
   "70250a4f66ff": [
     {"finding_id":"finding-bf5484cddb425d6883614b7e","finding":true,"ko":{"sha":"d7504ea9c41f04b6","cuts":[[337,"body"],[345,"mark"],[536,"intro"],[642,"lead:info"]]},"en":{"sha":"d561732021f37356","cuts":[[733,"body"],[755,"mark"],[1099,"intro"],[1408,"lead:info"]]}},
     {"finding_id":"finding-7ef29dd9691033f441bc1bb7","group":"info","pairs":["finding-e13d31037820042291964666"],"ko":{"sha":"58cdec4f26bb90a9","cuts":[[143,"reply"]]},"en":{"sha":"74b4ef2a230d9cbe","cuts":[[350,"reply"]]}},
-    {"finding_id":"finding-49e055f709f395d0ae9d71db","group":"info","pairs":["finding-499264c113195cae6dcaf4d1"],"ko":{"sha":"2830ce40041aa1a6","cuts":[[592,"reply"]]},"en":{"sha":"7a38b4be7887b862","cuts":[[1311,"reply"]]}},
+    {"finding_id":"finding-49e055f709f395d0ae9d71db","group":"info","pairs":["finding-499264c113195cae6dcaf4d1"],"ko":{"sha":"cc322d95e3b57d48","cuts":[[591,"reply"]]},"en":{"sha":"7a38b4be7887b862","cuts":[[1311,"reply"]]}},
     {"finding_id":"finding-44bf63600b72848d69f0c128","group":"info","pairs":["finding-1d0ba903089e9b740adf349f"],"ko":{"sha":"65663d3198819871","cuts":[[276,"reply"]]},"en":{"sha":"90a212ed6d09d17d","cuts":[[576,"reply"]]}},
     {"finding_id":"finding-f3a43cb96dd310363bc0851d","group":"info","pairs":["finding-bf5484cddb425d6883614b7e"],"ko":{"sha":"2d16a6e6b60864a7","cuts":[[293,"reply"],[558,"common"]]},"en":{"sha":"55e463daac8af3e0","cuts":[[631,"reply"],[1219,"common"]]}}
   ],
@@ -344,7 +344,7 @@
     {"finding_id":"finding-b3c4c3431f186162f6303352","finding":true,"ko":{"sha":"72d8e1606d5b7221","cuts":[[573,"body"],[581,"mark"],[620,"intro"],[661,"lead:info"]]},"en":{"sha":"3069e172e23d4dbc","cuts":[[1261,"body"],[1283,"mark"],[1346,"intro"],[1459,"lead:info"]]}},
     {"finding_id":"finding-979e09193c3623f1fe1232c6","group":"info","pairs":["finding-83764fe14403845c426c76a6"],"ko":{"sha":"ecf115eabd05f52b","cuts":[[187,"reply"]]},"en":{"sha":"082d574afb58e731","cuts":[[420,"reply"]]}},
     {"finding_id":"finding-e549ebd4ecff714f17e6a93b","group":"info","pairs":["finding-927b4728220878dbdefbb604"],"ko":{"sha":"9fea9b882b0d8900","cuts":[[156,"reply"]]},"en":{"sha":"985dea8dcf88ead4","cuts":[[320,"reply"]]}},
-    {"finding_id":"finding-9b7ed8455b21d932564a14cc","group":"info","pairs":["finding-79efdc7d4932d37ff4744fdc"],"ko":{"sha":"110f9074e488c10c","cuts":[[190,"reply"],[523,"common"],[668,"also"],[1001,"common"]]},"en":{"sha":"57119bc51f39d777","cuts":[[354,"reply"],[1102,"common"],[1447,"also"],[2195,"common"]]}}
+    {"finding_id":"finding-9b7ed8455b21d932564a14cc","group":"info","pairs":["finding-79efdc7d4932d37ff4744fdc"],"ko":{"sha":"2824bfd7c162ca94","cuts":[[190,"reply"],[524,"common"],[681,"also"],[1014,"common"]]},"en":{"sha":"57119bc51f39d777","cuts":[[354,"reply"],[1102,"common"],[1447,"also"],[2195,"common"]]}}
   ],
   "3592218c1d57": [
     {"finding_id":"finding-6f0a700a0a3e66194e6371f3","finding":true,"ko":{"sha":"0cf9a0ea6c1cedbf","cuts":[[266,"body"],[294,"mark"],[333,"intro"],[454,"lead:info"]]},"en":{"sha":"71b8cf908eda3138","cuts":[[404,"body"],[426,"mark"],[486,"intro"],[787,"lead:info"]]}},

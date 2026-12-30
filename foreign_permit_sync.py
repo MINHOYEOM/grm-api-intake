@@ -43,6 +43,7 @@ COUNTRY = {"us_ndc": "US", "us_drugsfda": "US", "eu_ema": "EU"}
 # 백신·혈장 제제·세포치료제는 NDC 에서 처방약과 다른 종류로 적히지만 사람용 허가 완제품이라 함께 싣는다.
 RX_OTC = {"HUMAN PRESCRIPTION DRUG": "rx", "HUMAN OTC DRUG": "otc", "VACCINE": "rx", "PLASMA DERIVATIVE": "rx",
           "CELLULAR THERAPY": "rx"}
+HOMEOPATHIC = "UNAPPROVED HOMEOPATHIC"      # 원천의 구분으로만 가른다. 허가 규제 대상이 아니라 싣지 않는다
 FDA_LIVE = {"Prescription": "rx", "Over-the-counter": "otc"}
 BATCH = 1000
 MIN_KEEP = 0.9
@@ -131,6 +132,8 @@ def ndc_skip(r: dict, today: str) -> str | None:
     """싣지 않는 까닭. None 이면 싣는다."""
     if r.get("product_type") not in RX_OTC:
         return "not_human_rx_otc"
+    if r.get("marketing_category") == HOMEOPATHIC:
+        return "homeopathic"
     if r.get("finished") is not True:
         return "unfinished"
     if (_date(r.get("marketing_end_date")) or "9999") < today:
@@ -257,6 +260,8 @@ def build(today: str) -> tuple[dict[str, list[dict]], dict[str, Any]]:
     info: dict[str, Any] = {"unii_names": len(ids), "source_updated": dict(zip(SOURCES, (ndc_on, apps_on, ema_on))),
                             "received": dict(zip(SOURCES, (len(ndc), len(apps), len(ema)))),
                             "skipped": {s: dict(c) for s, c in skip.items()}}
+    info["duplicates"] = duplicate_stats(ndc, today)
+    info["firm_checks"] = firm_checks(rows, apps)
     for s in SOURCES:
         by = {}
         dup = 0
@@ -304,11 +309,51 @@ def stats(rows: list[dict]) -> dict[str, Any]:
             "json_bytes": sum(len(json.dumps(r, ensure_ascii=False).encode()) for r in rows)}
 
 
+def duplicate_stats(ndc: list[dict], today: str) -> dict[str, Any]:
+    """같은 product_ndc 가 여러 줄일 때 어느 칸이 다른지. 하나를 고르거나 합치는 규칙의 근거."""
+    by: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in ndc:
+        if not ndc_skip(r, today):
+            by[r["product_ndc"]].append(r)
+    diff: collections.Counter = collections.Counter()
+    combos: collections.Counter = collections.Counter()
+    sample: dict[str, Any] = {}
+    dup = {k: v for k, v in by.items() if len(v) > 1}
+    for k, v in dup.items():
+        cols = {c for r in v for c in r}
+        d = tuple(sorted(c for c in cols if len({json.dumps(r.get(c), sort_keys=True) for r in v}) > 1))
+        diff.update(d)
+        c = "+".join(x for x in d if x not in ("product_id", "spl_id", "openfda", "listing_expiration_date"))
+        combos[c] += 1
+        if c not in sample and len(sample) < 12:
+            sample[c] = {"ndc": k, "values": {x: [str(r.get(x))[:160] for r in v] for x in d if x != "openfda"}}
+    return {"keys": len(dup), "rows": sum(map(len, dup.values())), "differing": dict(diff.most_common()),
+            "combos": dict(combos.most_common(15)), "sample": sample}
+
+
+def firm_checks(rows: dict[str, list[dict]], apps: list[dict]) -> dict[str, Any]:
+    live = {r["holder_key"] for r in rows["us_drugsfda"]}
+    ndc = {r["holder_key"] for r in rows["us_ndc"]}
+    every = {holder_key(a["sponsor_name"]): a["sponsor_name"] for a in apps if a.get("sponsor_name") and a.get("products")}
+    dead = {k: n for k, n in every.items() if k not in live}
+    flags: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for r in rows["us_ndc"]:
+        flags[r["holder_key"]][str(r["is_original_packager"])] += 1
+    owner = {r["permit_no"]: r["holder_key"] for r in rows["us_drugsfda"]}
+    same = [r for r in rows["us_ndc"] if owner.get(r["permit_no"]) == r["holder_key"]]
+    return {"sponsors": len(every), "all_discontinued": len(dead), "all_discontinued_and_no_ndc": len(set(dead) - ndc),
+            "dead_names": {k: n for k, n in dead.items() if k not in ndc},
+            "ndc_firms_mixed_flags": sum(c["True"] > 0 and c["False"] > 0 for c in flags.values()),
+            "ndc_firms_only_unflagged": sum(c["True"] == 0 and c["False"] > 0 for c in flags.values()),
+            "approval_holder_own_labels": dict(collections.Counter(str(r["is_original_packager"]) for r in same))}
+
+
 def recall_stats(rows: dict[str, list[dict]], recalls: list[dict]) -> dict[str, int]:
     """회수가 싣는 제품에 번호로 정확히 이어지는 수. 이름은 보지 않는다."""
     ndcs = {r["product_key"] for r in rows["us_ndc"]}
     permits = {r["permit_no"] for s in ("us_ndc", "us_drugsfda") for r in rows[s] if r["permit_no"]}
     uniis = {i for s in ("us_ndc", "us_drugsfda") for r in rows[s] for i in r["ingr_ids"] if i}
+    firms_us = {r["holder_key"] for s in ("us_ndc", "us_drugsfda") for r in rows[s]}
     out = collections.Counter(total=len(recalls))
     for r in recalls:
         o = r.get("openfda") or {}
@@ -318,6 +363,9 @@ def recall_stats(rows: dict[str, list[dict]], recalls: list[dict]) -> dict[str, 
         out["by_permit_no"] += p
         out["by_unii"] += u
         out["by_any"] += n or p or u
+        out["by_ndc_or_permit"] += n or p
+        out["unii_only"] += u and not (n or p)
+        out["no_number_firm_exact"] += not (n or p) and holder_key(r.get("recalling_firm") or "") in firms_us
         out["no_openfda"] += not o
         out["ongoing"] += r.get("status") == "Ongoing"
         out["ongoing_by_ndc_or_permit"] += r.get("status") == "Ongoing" and (n or p)

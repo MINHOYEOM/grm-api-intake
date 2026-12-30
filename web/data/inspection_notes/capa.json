@@ -163,7 +163,7 @@
       "finding_id": "finding-d5fab7c38c0ec01309873b98",
       "firm": "Pharmathen International S.A.",
       "date": "2026-06-16",
-      "quote_ko": "귀사는 배치 또는 그 구성 성분이 규격을 충족하지 못했거나 설명되지 않는 불일치가 있는 경우, 해당 배치의 출하 여부와 관계없이 이를 철저히 조사하지 않았다",
+      "quote_ko": "귀사는 배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 조사하지 않았다",
       "quote_en": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed",
       "note_ko": "Tentamus India 사례도 이 조항 아래 적혔습니다.",
       "note_en": "The Tentamus India finding was also cited under this section."
@@ -183,7 +183,7 @@
       "finding_id": "finding-e553df0ffa3b889bde4c76f5",
       "firm": "Baxter International Inc.",
       "date": "2026-10-20",
-      "quote_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 확인, 함량, 품질 및 순도에 관한 적절한 기준에 적합함을 보증하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 검체채취 계획 및 시험 절차를 포함하는 시험 관리(laboratory controls)를 수립하지 않았다",
+      "quote_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 적절한 동일성, 함량, 품질 및 순도 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차를 포함하는 시험실 관리를 수립하지 않았다",
       "quote_en": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity",
       "note_ko": "육안검사 프로그램에 대한 CAPA 미흡이 이 조항 아래 적혔습니다.",
       "note_en": "Insufficient CAPA for the visual inspection program was cited under this section."

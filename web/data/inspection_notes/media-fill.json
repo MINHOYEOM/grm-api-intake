@@ -39,7 +39,7 @@
         {
           "finding_id": "finding-0410c3dccb7ee14795b9b1e3", "raw_signal_id": "rawsig-cd075575fb61eae910852b8d", "document_id": "8b9b6af44436",
           "source": "FDA Warning Letter", "firm": "Baxter International Inc.", "date": "2026-10-20",
-          "quote_ko": "(b)(4) 의 개입은 배지충전(media fill) 중 약 (b)(4) 회 모의되었으나, 생산기록은 이 개입이 훨씬 더 많이 발생했음을 나타낸다.",
+          "quote_ko": "(b)(4) 의 개입은 배지충전 중 약 (b)(4) 회 모의되었으나, 생산기록은 이 개입이 훨씬 더 많이 발생했음을 나타낸다.",
           "quote_en": "The intervention of (b)(4) was simulated approximately (b)(4) times during a media fill, but production records indicate a significantly higher occurrence of this intervention."
         },
         {
@@ -81,7 +81,7 @@
         {
           "finding_id": "finding-1c1313fa4c60c85e5020b88e", "raw_signal_id": "rawsig-9ffd728b44361acedacbfa2e", "document_id": "671e7acfaf04",
           "source": "FDA Warning Letter", "firm": "Regenerative Processing Plant, LLC", "date": "2024-09-06",
-          "quote_ko": "귀사는 온전한 충전 단위 전체가 아니라 허용품질수준(AQL) 샘플링 계획에 따라 선별한 일부 충전 단위만 배양하고 검사했다.",
+          "quote_ko": "귀사는 온전한 충전 단위 전체가 아니라 허용품질수준(AQL) 표본 추출 계획에 따라 선별한 일부 충전 단위만 배양하고 검사했다.",
           "quote_en": "your firm incubated and examined a select number of filled units based on an acceptable quality level (AQL) sampling plan, rather than all integral, filled units."
         }
       ]
@@ -117,7 +117,7 @@
     {
       "key": "21 CFR 211.192",
       "finding_id": "finding-c89d574118c109b12c44571d", "firm": "Somerset Therapeutics Private Limited", "date": "2025-09-16",
-      "quote_ko": "귀사는 배치 또는 그 구성 성분이 규격을 충족하지 못한 모든 원인불명의 불일치나 부적합을, 해당 배치가 이미 유통되었는지 여부와 관계없이 철저히 조사하지 않았다",
+      "quote_ko": "귀사는 배치가 이미 유통되었는지와 관계없이, 설명되지 않은 불일치나, 배치 또는 그 원료가 규격을 충족하지 못한 것을 철저히 조사하지 않았다",
       "quote_en": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed",
       "note_ko": "배지충전 부적합의 조사 미흡이 이 조항으로 지적됐습니다.",
       "note_en": "An inadequate investigation of a media fill failure was cited under this section."

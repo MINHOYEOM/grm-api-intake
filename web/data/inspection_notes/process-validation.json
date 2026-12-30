@@ -61,7 +61,7 @@
           "source": "FDA Warning Letter",
           "firm": "BEO Pharma Inc. dba BEO Pharmaceuticals Inc.",
           "date": "2025-04-29",
-          "quote_ko": "실사 중 제공된 공정 밸리데이션 보고서에는 사용 설비의 완전한 목록, 적절한 중요 공정 변수의 설정, 적절한 샘플링 지시, 판정 기준 같은 충분한 세부 내용이 없었다.",
+          "quote_ko": "실사 중 제공된 공정 밸리데이션 보고서에는 사용 설비의 완전한 목록, 적절한 중요 공정 변수의 설정, 적절한 검체 채취 지시, 판정 기준 같은 충분한 세부 내용이 없었다.",
           "quote_en": "The process validation reports provided during the inspection lacked sufficient detail, such as a complete list of the equipment used, the establishment of appropriate critical process parameters, adequate sampling instructions, and acceptance criteria."
         },
         {

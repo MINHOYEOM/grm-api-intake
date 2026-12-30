@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """EMA PRAC 신호 권고(제품 정보 변경)를 읽어 회원 시그널 '참고 규제'(242)에 넣고, 재검토(referral) 새 결론은 이슈로만 알린다.
-매주 grm-ema-nitrosamines.yml 의 signals 작업이 부른다. ENABLE_EMA_SIGNALS 가 꺼져 있으면 돌지 않는다.
+매주 grm-ema-signals.yml 이 부른다. ENABLE_EMA_SIGNALS 가 꺼져 있으면 돌지 않는다.
 
 읽는 것: 권고 목록 화면 한 번, 아직 읽지 않은 회의의 권고 PDF, 재검토 목록 JSON 한 번. 요청 사이는 26초. 429 를 비롯한 오류가 오면 그날은 멈춘다.
 근거는 PDF 의 1절(제품 정보를 바꾸도록 한 권고)뿐이다. 2절(자료 추가 제출)·3절(그 밖의 권고)과 신호 목록 엑셀은 쓰지 않는다 —

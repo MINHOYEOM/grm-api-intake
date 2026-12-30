@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T01:24:30Z",
+ "generated_at": "2026-12-30T01:33:43Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,33 +230,33 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52653862396,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T01:21:51Z",
-    "updatedAt": "2026-12-30T01:22:16Z",
+    "updatedAt": "2026-12-30T01:31:19Z",
     "headBranch": "main",
     "displayTitle": "483 지적 번호를 저장 원문대로 바로잡고 뜻이 틀린 국문 표제 2건을 고친다 (#2913)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653862396"
    },
    {
     "databaseId": 52653845268,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T01:21:44Z",
-    "updatedAt": "2026-12-30T01:21:52Z",
+    "updatedAt": "2026-12-30T01:27:33Z",
     "headBranch": "claude/mhra-summary-only-1229",
     "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653845268"
    },
    {
     "databaseId": 52653837766,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T01:21:40Z",
-    "updatedAt": "2026-12-30T01:21:50Z",
+    "updatedAt": "2026-12-30T01:27:50Z",
     "headBranch": "fix/findings-refresh-1230",
     "displayTitle": "화면 갱신 묶음을 멈춘 시험 3개를 고친다 (조항 사례 지문 · 지적 차례)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653837766"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52655193115,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T01:31:21Z",
+    "updatedAt": "2026-12-30T01:33:16Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52655193115"
+   },
+   {
     "databaseId": 52653903639,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52554358781"
-   },
-   {
-    "databaseId": 52549230200,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T15:10:43Z",
-    "updatedAt": "2026-12-29T15:11:30Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52549230200"
    }
   ],
   "grm-findings-translate-apply.yml": [

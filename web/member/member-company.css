@@ -120,6 +120,9 @@ section:empty{display:none}
 .mc-tb :is(th,td):last-child{padding-right:0}
 .mc-tb td b{color:var(--ink);font-weight:600}
 .mc-tb td .mc-cut{font-weight:600}
+.mc-day{white-space:nowrap}
+.mc-pr{min-width:12em}
+.mc-pr .mc-ps li:first-child{padding-top:0}
 .mc-pt th:first-child{width:34%}.mc-pz th:nth-child(2){width:22%}
 .mc-sl{display:block}.mc-sl+.mc-sl{margin-top:10px}
 .mc-dl div{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -176,6 +179,7 @@ section:empty{display:none}
 .mc-tb td[data-l]{display:grid;grid-template-columns:minmax(min-content,104px) minmax(0,1fr);gap:12px;margin-top:4px}
 .mc-tb td[data-l]::before{content:attr(data-l);color:var(--muted);font-size:14px}
 .mc-tb td:empty{display:none}
+.mc-pr{min-width:0}
 }
 @container (max-width:14em){.mc-tb td[data-l]{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px}}
 @media(max-width:900px){.mc-split{grid-template-columns:minmax(0,1fr)}}

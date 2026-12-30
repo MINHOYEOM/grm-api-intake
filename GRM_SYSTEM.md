@@ -861,6 +861,7 @@ grm-api-intake/
 │  ├─ migrations/238_member_signal_consign_cert_reexam.sql # (미적용) 회원 시그널 셋 — 위탁 제조소가 받은 처분(표 mfds_signal_stop, 제조소·제형이 같은 맡긴 제품), 자기 GMP 적합판정서 만료 예정(끝까지 받은 마지막 목록), 재심사 종료. 목록 함수는 네 자리만 바꾼다(236·237 을 다시 적용하면 238 도 다시). 되돌리기 rollback/238_*_down.sql
 │  ├─ migrations/239_member_signal_ema_nitrosamine.sql # (미적용) 회원 시그널 참고 규제 — EMA 니트로사민 허용량 표(표 ema_nitrosamine_limit)에 최근 12개월에 오른 성분과 성분이 같은 정상 제품. 올린 날마다 한 줄, 화면에만(알림 메일 없음). 목록 함수는 두 자리만 바꾼다(236~238 을 다시 적용하면 239 도 다시). 되돌리기 rollback/239_…_down.sql
 │  ├─ migrations/240_member_signal_consign_names.sql # (미적용) 238 고침 — 처분 사유에 이름이 적힌 위탁 제품을 제형보다 먼저 잇는다(mfds_signal_stop.named·shapes), 첩부제를 plaster 로 읽는다. 적용 뒤 link_mfds_signal_products.py --apply 한 번
+│  ├─ migrations/241_member_signal_kp_monograph.sql # (미적용) 회원 시그널 원료 규제 — 약전 고시(표 kp_monograph_change, 한 줄 = 고시 한 건)에서 시험이 달라진 원료 각조를 규격 KP·성분명이 같은 정상 제품에 잇는다(목록을 읽을 때 잰다). 기한·새 소식 메일 없음. 236~239 를 다시 적용하면 241 도 다시
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)

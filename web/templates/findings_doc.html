@@ -514,6 +514,6 @@
     {%- endif %}
   </div>
   {% include "partials/share_assets.html" %}
-{% if doc.source == 'Health Canada Inspection' %}{% include "partials/ogl_canada_credit.html" %}{% endif %}{% if doc.source == 'MHRA GMP NCR' %}{% include "partials/mhra_summary_credit.html" %}{% endif %}</main>
+{% if doc.source == 'MHRA GMP NCR' %}{% include "partials/mhra_summary_credit.html" %}{% endif %}{% if doc.source == 'Health Canada Inspection' %}{% include "partials/ogl_canada_credit.html" %}{% endif %}</main>
 {% endblock %}
 {% block scripts %}{% if mfds_attendees %}<script src="{{ asset_root }}assets/mfds-doc-inspectors.js?v={{ mfdsdocjs_ver }}" defer></script>{% endif %}{% if detail_runtime %}<script src="{{ asset_root }}assets/doc-detail.js?v={{ docdetailjs_ver }}" defer></script>{% endif %}{% endblock %}

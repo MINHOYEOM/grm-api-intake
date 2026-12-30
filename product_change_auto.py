@@ -401,6 +401,21 @@ def pair_drafts(finals: Iterable[Doc], drafts: Iterable[tuple[dict[str, str], di
     return {k: v for k, v in out.items() if len(used[v["id"]]) == 1}
 
 
+def pair_guides(auto: Iterable[tuple[Doc, Result]], loaded: Iterable[tuple[dict[str, str], dict[str, Any]]]) -> dict[str, dict[str, Any]]:
+    """{EMA 확정 지침 번호: 그 초안의 refs 줄}. 성분과 제형이 같고, 확정본이 의견 마감 뒤에 나왔고, 확정본에 의견 받은 날짜가 적혔으면 그것도 같아야 한다."""
+    guides = [(d, g) for d, r in auto if (g := r.checks.get("guide"))]
+    drafts = [(g, draft_ref(d)) for d, g in guides if g["draft"]] + [(c, ref) for c, ref in loaded if c]
+    out, used = {}, defaultdict(set)
+    for d, g in guides:
+        if g["draft"]:
+            continue
+        hit = {ref["id"]: ref for c, ref in drafts if c["law"] == g["law"] and c["until"] < d.date and all(not g[k] or g[k] == c[k] for k in ("from", "until"))}
+        if len(hit) == 1:
+            i, out[d.id] = next(iter(hit.items()))
+            used[i].add(d.id)
+    return {k: v for k, v in out.items() if len(used[v["id"]]) == 1}
+
+
 def draft_ref(doc: Doc) -> dict[str, Any]:
     return {**ref_of(doc), "id": f"auto:{doc.id}", "draft": True}
 
@@ -421,6 +436,10 @@ def to_signal(doc: Doc, res: Result, draft: dict[str, Any] | None = None) -> dic
         if doc.basis and res.checks.get("salts"):
             b = doc.basis               # 염·수화물까지 이은 근거: 예고가 고치는 현행 규정
             sig["refs"] = [ref_of(doc), {"org": "식약처", "org_en": "MFDS", "text": b["title"], "date": b["date"], "url": b["url"], "basis": True}]
+    elif (guide := res.checks.get("guide") or {}).get("draft"):
+        # 의견 마감일은 회사의 기한이 아니다. due·stages 에 넣지 않고 근거 줄에 실어 화면이 표로 적는다
+        sig["match_rule"]["draft"] = {k: guide[k] for k in ("law", "from", "until")}
+        sig["refs"] = [{**ref_of(doc), "consult": {"from": guide["from"], "until": guide["until"]}}]
     elif notice := rules.notice_no(doc):
         sig["match_rule"]["notice"] = notice        # 며칠 뒤에 올라오는 같은 고시의 사본을 접을 때 견준다
     if draft or res.refs:
@@ -539,6 +558,15 @@ class Db:
             raw = json.loads(raw) if isinstance(raw, str) else raw
             if raw.get("발령번호") and _ymd(raw.get("발령일자")):
                 out[r["document_id"]] = {"no": raw["발령번호"], "date": _ymd(raw["발령일자"]), "body": raw.get("law_go_kr_body_fetch_ok") is True}
+        return out
+
+    def texts(self, ids: list[str]) -> dict[str, str]:
+        """수집해 둔 원문 글. 몇 건뿐인 EMA 동등성 지침에만 쓴다."""
+        out = {}
+        for r in self.get("raw_signals", document_id="in.(" + ",".join(ids) + ")", source="eq.EMA", select="document_id,raw_json") if ids else []:
+            raw = r.get("raw_json") or {}
+            raw = json.loads(raw) if isinstance(raw, str) else raw
+            out[r["document_id"]] = str(raw.get("article_excerpt") or "")
         return out
 
     def load(self, signals: list[dict[str, Any]], backfill: bool) -> dict[str, int]:
@@ -740,7 +768,8 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         elif r.verdict == "skip":
             skipped.add(d.id)
         kp_drafts += r.verdict == "skip" and r.rule == "pharmacopoeia"
-    paired = pair_drafts([d for d, _r in auto], [(rules.consultation(d), draft_ref(d)) for d in docs if d.kind == rules.DRAFT_KIND] + db.drafts())
+    paired = pair_drafts([d for d, _r in auto], [(rules.consultation(d), draft_ref(d)) for d in docs if d.kind == rules.DRAFT_KIND] + (old_drafts := db.drafts()))
+    paired |= pair_guides(auto, old_drafts)
     folded = {ref["id"][5:] for ref in paired.values()}
     auto, held = [x for x in auto if x[0].id not in folded], [x for x in held if x[0].id not in folded]
     if len(auto) > MAX_AUTO and not backfill:
@@ -808,7 +837,11 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
 
 
 def db_stored(db: Db, since: dt.date) -> list[Doc]:
-    return stored_docs(pcc.fetch_signals(db.base.split("/rest/v1/")[0], db.h["apikey"], since.isoformat(), http=db.http))
+    docs = stored_docs(pcc.fetch_signals(db.base.split("/rest/v1/")[0], db.h["apikey"], since.isoformat(), http=db.http))
+    guides = {d.id: d for d in docs if d.source == "EMA" and rules.EMA_PSBG.search(d.title)}
+    for i, text in db.texts(list(guides)).items():       # 초안인지 확정본인지는 원문 첫 장에만 있다
+        guides[i].text = text
+    return docs
 
 
 def main(argv: list[str] | None = None) -> int:

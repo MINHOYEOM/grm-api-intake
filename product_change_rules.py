@@ -315,6 +315,7 @@ _FORM_WORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"점비(?:제|액제)", ("점비제",)),
     (r"크림제", ("크림제",)), (r"박칼정|구강용정제", ("박칼정",)), (r"구강(?:용해|붕해|용)?필름제?", ("구강필름",)), (r"연고제", ("연고제",)),
     (r"저작정제?|chewable tablets?", ("저작정",)), (r"(?<![가-힣])산제", ("경구산제",)),
+    (r"granules? for oral suspension", ("경구산제",)),
     (r"(?:경질|연질|장용성?)?\s?캡슐제?|capsules?", ("캡슐제", "서방캡슐")),
     (r"정제|tablets?", ("정제", "장용정")),
 )
@@ -861,16 +862,61 @@ def fr_dates(doc: Doc) -> list[dict[str, Any]]:
     return []
 
 
+_EMA_DAY = r"(\d{1,2} [A-Z][a-z]+ \d{4})"
+_EMA_OPEN = re.compile(r"Start of public consultation\s+" + _EMA_DAY)
+_EMA_CLOSE = re.compile(r"End of consultation\s*\(deadline for comments\)\s+" + _EMA_DAY)
+_EMA_FINAL = re.compile(r"Date (?:for|of) coming into effect|Adopted by CHMP(?!\s+for\s+release)")
+_PSBG_WORDS = {"hard", "soft", "film", "coated", "gastro", "resistant", "mg", "ml", "and", "various", "strengths"}
+
+
+def ema_status(text: str) -> dict[str, Any]:
+    """EMA 지침 첫 장의 연혁표 → {draft, from, until}. 초안인지 확정본인지, 초안이면 의견 받는 날짜까지 읽히지 않으면 빈 것."""
+    days = []
+    for rx in (_EMA_OPEN, _EMA_CLOSE):
+        got = set(rx.findall(re.sub(r"\s+", " ", text)))
+        try:
+            days.append(dt.datetime.strptime(got.pop(), "%d %B %Y").date().isoformat() if len(got) == 1 else "")
+        except ValueError:
+            days.append("")
+    if _EMA_FINAL.search(text):
+        return {"draft": False, "from": days[0], "until": days[1]}
+    return {"draft": True, "from": days[0], "until": days[1]} if all(days) else {}
+
+
+def _psbg_title(title: str, permits: Permits) -> tuple[str, str]:
+    """EMA 제목 → (성분, 제형이 적힌 나머지). 허가 자료가 염까지 적은 성분은 제목의 첫 낱말들과 염을 뗀 이름이 같을 때만이다."""
+    head, tail = EMA_PSBG.split(title, maxsplit=1)
+    names = names_in(head, permits)
+    if names:
+        if len(names) != 1 or not head.lower().startswith(names[0]):
+            return "", ""
+        return names[0], head[len(names[0]):]
+    for k in (3, 2, 1):
+        m = re.match(r"\s*" + r"\s+".join([r"[^\s,/+]+"] * k), head)
+        if m and permits.lookup_salts(m.group(0)):
+            rest = head[m.end():]
+            rest = rest if wanted_forms(rest)[0] else rest + " " + tail      # '성분 지침 이름 제형' 순서로 적은 제목
+            left = rest
+            for rx, _forms in _FORM_WORDS:
+                left = re.sub(rx, " ", left, flags=re.I)
+            # 모르는 말이 남으면 다른 성분이 더 적힌 제목일 수 있다
+            if "/" in left or "+" in left or set(re.findall(r"[a-z]+", left.lower())) - _PSBG_WORDS:
+                return "", ""
+            return m.group(0).strip().lower(), rest
+    return "", ""
+
+
 def _title_guide(doc: Doc, permits: Permits) -> Result:
     """제목이 성분과 제형을 하나로 짚는 동등성 가이드라인(식약처·EMA)."""
     res = Result("hold", "title", label=("동등성 가이드라인", "Bioequivalence guidance"))
-    if EMA_PSBG.search(doc.title):
-        head = EMA_PSBG.split(doc.title)[0]
-        names = names_in(head, permits)
-        if len(names) != 1 or not head.lower().startswith(names[0]):
+    ema, look = bool(EMA_PSBG.search(doc.title)), permits.lookup_milled
+    if ema:
+        name, rest = _psbg_title(doc.title, permits)
+        if not name:
             res.why = "제목의 성분을 하나로 짚지 못했다"
             return res
-        rest = re.sub(r"\band\s+[A-Z]\w+\b", " ", head[len(names[0]):])      # 'and FlexTouch' 같은 기기 이름
+        names, look = [name], lambda n: permits.lookup_salts(n) | permits.lookup_milled(n)
+        rest = re.sub(r"\band\s+[A-Z]\w+\b", " ", rest)      # 'and FlexTouch' 같은 기기 이름
         rest = re.sub(r"\bin\s+pre-filled\s+\w+", " ", rest)
     else:
         tail = GENERIC_GUIDE.search(doc.title).group(1).strip()  # type: ignore[union-attr]
@@ -892,7 +938,10 @@ def _title_guide(doc: Doc, permits: Permits) -> Result:
     rest = re.sub(r"\([^)]*\)", " ", rest)
     device = inhaler(rest)
     need, unknown = wanted_forms(rest)
-    if not need or (unknown and not EMA_PSBG.search(doc.title)):
+    if ema:                            # 글이 서방·장용이라 적지 않았으면 그 제형에는 잇지 않는다
+        need -= {"서방캡슐"} if not re.search(r"prolonged-release capsule", rest, re.I) else set()
+        need -= {"정제"} if re.search(r"gastro-resistant tablet", rest, re.I) else {"장용정"}
+    if not need or (unknown and not ema):
         res.why = f"제형을 읽지 못했다: {rest.strip()[:40]}"
         return res
     if len(need) > 1 and "서방캡슐" in need:
@@ -901,7 +950,7 @@ def _title_guide(doc: Doc, permits: Permits) -> Result:
     if inhaled and not device:
         res.why = "가루 흡입기인지 분무 흡입기인지 제목에서 읽지 못했다"
         return res
-    targets, missed, _ = _match([Entry(tuple(names), True, need=frozenset(need))], permits, look=permits.lookup_milled,
+    targets, missed, _ = _match([Entry(tuple(names), True, need=frozenset(need))], permits, look=look,
                                 forms=lambda it: forms_of(it.name) | (chart_forms(it.chart) & {"흡입제"} if inhaled else set()))
     prolonged = "서방주사제" in rest
     for t in targets:
@@ -923,6 +972,15 @@ def _title_guide(doc: Doc, permits: Permits) -> Result:
     if not res.targets:
         res.why = "성분과 제형이 모두 맞는 허가 품목이 없다"
         return res
+    if ema:
+        status = ema_status(doc.text)
+        if not status:
+            res.why = "초안인지 확정본인지 원문에서 읽지 못했다"
+            return res
+        # law: 확정본이 제 초안을 찾는 열쇠. 제목은 초안과 확정본이 달라질 수 있어 성분과 제형으로 만든다
+        res.checks["guide"] = {"law": f"EMA {names[0]}: {', '.join(sorted(need))}", **status}
+        if status["draft"]:
+            res.label = ("초안, 동등성 가이드라인", "Draft, bioequivalence guidance")
     res.verdict = "auto"
     return res
 

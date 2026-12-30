@@ -626,7 +626,7 @@
   // 고시에 붙은 행정예고 — 따로 세지 않고 고시 줄 아래에 접는다
   function drafts(g) {
     var l = (g.refs || []).filter(function (r) { return r.draft && /^https:\/\//.test(r.url || ""); });
-    return !l.length ? null : fold("n|" + g.id, T("행정예고", "Draft notice"), l.map(function (r) { return r.date; }).join(", "), function () {
+    return !l.length ? null : fold("n|" + g.id, l[0].org === "EMA" ? T("초안", "Draft") : T("행정예고", "Draft notice"), l.map(function (r) { return r.date; }).join(", "), function () {
       return el("ul", { "class": "mc-ps" }, l.map(function (r) { return el("li", null, el("a", { "class": "mc-lnk", href: r.url, target: "_blank", rel: "noopener noreferrer" }, kor(r.text))); }));
     });
   }
@@ -709,6 +709,12 @@
     // 표가 제품을 이미 적으면(241) 제품 표를 따로 두지 않는다
     var listed = (g.tables || []).some(function (t) { return t.rows.some(function (r) { return r.some(function (c) { return c && c.seqs; }); }); });
     var no = /^식약처 공고 (제.+호)$/.exec(g.src || ""), refs = g.refs || (kind === "term" ? [] : [{ text: g.title, text_en: g.title_en, org: g.src, org_en: g.src_en, date: g.published, url: g.url }]);
+    // EMA 초안 지침 — 의견 받는 날짜는 회사의 기한이 아니라 기한 칸에 두지 않는다
+    var asked = refs.filter(function (r) { return r.consult && !r.draft; })[0];
+    function consult(c) {
+      return sec(T("의견 수렴", "Public consultation"), table([T("문서 상태", "Status"), T("시작일", "Opened"), T("의견 마감일", "Comments close")],
+        [[el("b", null, T("초안", "Draft")), el("time", { datetime: c.from }, c.from), el("time", { datetime: c.until }, c.until)]]));
+    }
     function refList(l) {
       return l.length ? el("ul", { "class": "mc-refs" }, l.map(function (r) {
         var src = OPEN.test(r.url || "") ? T("원문 자료 보기", "View source data") : T("원문 보기", "View source");
@@ -729,6 +735,7 @@
         g.ended.length ? sec(T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product")), rows(g.ended)) : null,
         g.kind_code === "case" && (g.cases || []).length ? sec(caseCount(g), caseList(g.cases)) : null,
         g.unlisted ? sec(g.off.length ? T(OFF + " " + N(g.off.length) + "개", cnt(g.off.length, "product") + " not found in the permit list") : T("제품", "Product"), offs(g, true)) : null,
+        asked ? consult(asked.consult) : null,
         kind === "limit" ? null : (g.tables || []).filter(function (t) { return !t.after; }).map(tableOf),
         // 고시의 부칙 — 원문 그대로 펼쳐 본다
         g.clauses ? el("div", { "class": "mc-tb2" }, fold("a|" + g.id, tx(g.clauses, "title"), "", function () { return el("ul", { "class": "mc-ps" }, g.clauses.lines.map(function (t) { return ko("li", null, t); })); })) : null,

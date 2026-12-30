@@ -22,7 +22,7 @@
    removeRegistration 은 알림 메일과 확인함 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), closed(기관이 원문 공개를 끝낸 날)·closed_by(기관 이름), tag(첨가제 옆 짧은 이름), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]], after(할 일 뒤에 놓기)}],
-       steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
+       steps[].sub, refs[].kr(국내 자료)·note·consult{from, until}(EMA 초안 지침의 의견 받는 날짜. 회사의 기한이 아니라 due·stages 에 넣지 않는다), match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
      회사 단위 처분: kind_code(recall·action)와 reach 배열(firm 회사 전체·gmp_cert 적합판정·dosage_form 제형 전체), forms 배열(제형 이름). 하나라도 있으면 회사 단위이고, 모르는 코드는 화면에 적지 않는다. summary 는 문서 화면과 같은 글이라 길거나 여러 줄일 수 있다. 이어진 제품이 없어도 회수·처분 맨 앞에 보인다.
      등록 회사 제조소의 GMP 실사: kind_code inspection. inspected_on(실사일)·site(제조소)·observations(지적 수, 모르면 null)·document_id(문서 화면을 찾는 이름). 제품에 잇지 않고, 글은 원문 차례가 아니어서 싣지 않는다.
      reach 의 unlisted_item 는 등록 회사의 회수·처분인데 제품을 허가 목록에서 찾지 못했다는 뜻이고(표기가 달라 못 찾은 것도 있다) 회사 단위가 아니다. unlisted_items 배열(원문 제품명)을 그대로 보이고 제품 화면으로 잇지 않는다.

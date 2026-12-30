@@ -655,6 +655,20 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         for t in ("g.hits.length && !listed", "seqCell(k, c.seqs)", "g.clauses.lines"):
             self.assertIn(t, UI)
 
+    def test_ema_draft_guidance_has_no_deadline(self):
+        """EMA 초안 지침의 의견 마감일은 회사의 기한이 아니다. 기한·남은 날수로 세지 않고 표에만 적는다."""
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, now = new Date().toISOString();
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 1, rows: [{item_seq: '300000001', item_name: '가상정', cancel_name: '정상'}]}), getNotes: async () => ({}), docPages: async () => null,
+  listSignals: async () => ({sources: [{name: 'a', ok_at: now, kinds: ['own', 'regs', 'term']}], items: [
+    {url: 'https://example.com/x', title: 't', src: 'EMA', kind: '초안, 동등성 가이드라인', id: 'auto:ema1', kind_code: 'ingredient', ref: false, auto: true, via_role: 'active', published: '2026-10-26', match: {seqs: ['300000001']}, via: {'300000001': ['가상성분']},
+     refs: [{org: 'EMA', text: 't', date: '2026-10-26', url: 'https://example.com/x', consult: {from: '2026-10-26', until: '2027-01-31'}}]}]})};
+(async () => { const g = (await D.load({id: 'x'})).signals[0]; console.log(JSON.stringify([g.kind, !!g.own, !!g.stages, g.due || null, g.plan.next_due || null, g.refs[0].consult.until])); })().catch(e => { console.error(e); process.exit(1); });""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(json.loads(r.stdout or "null"), ["초안, 동등성 가이드라인", False, False, None, None, "2027-01-31"], r.stderr[-800:])
+        for t in ("asked ? consult(asked.consult) : null,", 'T("의견 마감일", "Comments close")', 'l[0].org === "EMA" ? T("초안", "Draft")'):
+            self.assertIn(t, UI)
+
     def test_a_company_without_products_is_not_told_about_products(self):
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)

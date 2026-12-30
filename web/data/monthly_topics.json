@@ -868,7 +868,7 @@
      ]
     },
     "2026-01": {
-     "non_english": 0,
+     "non_english": 1,
      "rows": [
       {
        "id": "finding-2d92a8f4da220bf527877cb1",
@@ -1349,7 +1349,7 @@
      ]
     },
     "2026-02": {
-     "non_english": 13,
+     "non_english": 14,
      "rows": [
       {
        "id": "finding-2b1ee44b0f3e840dbcf438ad",
@@ -1700,7 +1700,7 @@
      ]
     },
     "2026-03": {
-     "non_english": 0,
+     "non_english": 3,
      "rows": [
       {
        "id": "finding-d533054c3d0f1c5a9b86c92b",
@@ -2521,7 +2521,7 @@
      ]
     },
     "2026-04": {
-     "non_english": 17,
+     "non_english": 22,
      "rows": [
       {
        "id": "finding-b8734a66a917258ea2539ea2",
@@ -3164,7 +3164,7 @@
      ]
     },
     "2026-05": {
-     "non_english": 3,
+     "non_english": 5,
      "rows": [
       {
        "id": "finding-6112e80699d66fa987d2454c",
@@ -4511,7 +4511,7 @@
        "doc": "fda483-193544",
        "ag": "FDA",
        "src": "FDA 483",
-       "firm": "Apotek Production &amp; Laboratorier AB",
+       "firm": "Apotek Production & Laboratorier AB",
        "ctry": "Sweden",
        "date": "2026-07-10",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile did not include adequate validation of the aseptic process.",
@@ -4525,7 +4525,7 @@
        "doc": "fda483-193544",
        "ag": "FDA",
        "src": "FDA 483",
-       "firm": "Apotek Production &amp; Laboratorier AB",
+       "firm": "Apotek Production & Laboratorier AB",
        "ctry": "Sweden",
        "date": "2026-07-10",
        "text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
@@ -4539,7 +4539,7 @@
        "doc": "fda483-193544",
        "ag": "FDA",
        "src": "FDA 483",
-       "firm": "Apotek Production &amp; Laboratorier AB",
+       "firm": "Apotek Production & Laboratorier AB",
        "ctry": "Sweden",
        "date": "2026-07-10",
        "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written and followed.",
@@ -4567,7 +4567,7 @@
        "doc": "fda483-193544",
        "ag": "FDA",
        "src": "FDA 483",
-       "firm": "Apotek Production &amp; Laboratorier AB",
+       "firm": "Apotek Production & Laboratorier AB",
        "ctry": "Sweden",
        "date": "2026-07-10",
        "text": "Each batch of drug product purporting to be sterile and pyrogen-free is not laboratory tested to determine conformance to such requirements.",
@@ -5128,7 +5128,7 @@
      ]
     },
     "2026-08": {
-     "non_english": 3,
+     "non_english": 8,
      "rows": [
       {
        "id": "finding-4c71d975dca1c07c047f34f8",
@@ -6227,7 +6227,7 @@
      ]
     },
     "2026-10": {
-     "non_english": 7,
+     "non_english": 10,
      "rows": [
       {
        "id": "finding-0616cef6a188cf7b8b864205",
@@ -7991,7 +7991,7 @@
      ]
     },
     "2026-11": {
-     "non_english": 1,
+     "non_english": 2,
      "rows": [
       {
        "id": "finding-4353df773b1e4175f04f74f0",
@@ -8057,7 +8057,7 @@
        "firm": "Huons Co., Ltd",
        "ctry": "South Korea",
        "date": "2026-11-12",
-       "text": "Jecheon, Chungcheonbuk, 27159, Korea (The Republic of) | Sterile Drug Manufacturer Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+       "text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
        "url": "https://www.fda.gov/media/196262/download",
        "cl": []
       },

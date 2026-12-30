@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T05:48:46Z",
+ "generated_at": "2026-12-30T06:01:06Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52688279735,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 52691080904,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-30T05:38:24Z",
-    "updatedAt": "2026-12-30T05:46:57Z",
+    "createdAt": "2026-12-30T06:00:22Z",
+    "updatedAt": "2026-12-30T06:00:34Z",
     "headBranch": "main",
-    "displayTitle": "회원 화면에서 '확인함' 빼기 — 버튼·접힌 묶음·해제·알림 문구(국문·영문) (#2945)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52688279735"
+    "displayTitle": "용어 연결: 국문 칸이 빈 식약처 글도 잇기 (234 미적용) (#2934)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52691080904"
    },
    {
-    "databaseId": 52687511528,
+    "databaseId": 52691037615,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-30T06:00:05Z",
+    "updatedAt": "2026-12-30T06:00:25Z",
+    "headBranch": "main",
+    "displayTitle": "처리방침 개정 예고에 회원 알림 메일을 더한다 (2027-01-29 시행) (#2944)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52691037615"
+   },
+   {
+    "databaseId": 52690990640,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T05:59:44Z",
+    "updatedAt": "2026-12-30T05:59:53Z",
+    "headBranch": "claude/member-other-firm-cases-1230",
+    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52690990640"
+   },
+   {
+    "databaseId": 52690962105,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T05:59:29Z",
+    "updatedAt": "2026-12-30T05:59:37Z",
+    "headBranch": "claude/member-register-alert-consent-1230",
+    "displayTitle": "회원 알림 메일은 회원이 고른 때만 — 등록 단추 위 '메일로 받기' 칸",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52690962105"
+   },
+   {
+    "databaseId": 52690260526,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T05:32:33Z",
-    "updatedAt": "2026-12-30T05:40:49Z",
-    "headBranch": "claude/clause-count-all-1230",
-    "displayTitle": "조항 건수: 카드·조항 페이지·검색 목록이 같은 수를 센다 (211.192 714 → 764)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52687511528"
-   },
-   {
-    "databaseId": 52686543543,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T05:25:04Z",
-    "updatedAt": "2026-12-30T05:30:21Z",
-    "headBranch": "claude/member-move-to-account-1230",
-    "displayTitle": "계정 저장 준비: 브라우저에 둔 회사를 회원이 누를 때만 계정으로 옮기기(꺼짐, \"1\" 에만)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52686543543"
-   },
-   {
-    "databaseId": 52686539317,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T05:25:03Z",
-    "updatedAt": "2026-12-30T05:31:27Z",
-    "headBranch": "docs/privacy-notice-alert-mail-1230",
-    "displayTitle": "처리방침 개정 예고에 회원 알림 메일을 더한다 (2027-01-29 시행)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52686539317"
-   },
-   {
-    "databaseId": 52686507424,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T05:24:49Z",
-    "updatedAt": "2026-12-30T05:30:56Z",
-    "headBranch": "claude/member-gaps-real-only-1230",
-    "displayTitle": "회원 화면 '확인하지 못한 항목'은 실제로 밀렸거나 실패한 것만 — 고정 줄 6개 빼기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52686507424"
+    "createdAt": "2026-12-30T05:53:49Z",
+    "updatedAt": "2026-12-30T05:58:14Z",
+    "headBranch": "claude/member-register-alert-consent-1230",
+    "displayTitle": "회원 알림 메일은 회원이 고른 때만 — 등록 단추 위 '메일로 받기' 칸",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52690260526"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52691093293,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T06:00:27Z",
+    "updatedAt": "2026-12-30T06:00:54Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52691093293"
+   },
+   {
     "databaseId": 52689379853,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52681486525"
-   },
-   {
-    "databaseId": 52679925190,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T04:34:12Z",
-    "updatedAt": "2026-12-30T04:35:17Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52679925190"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -9800,6 +9800,7 @@ MEMBER_NUDGE_STATUS = os.environ.get("GRM_MEMBER_NUDGE_STATUS", "").strip() == "
 CLAUSE_WATCH_FIELD = os.environ.get("GRM_CLAUSE_WATCH", "").strip() == "1"
 # [회원 마이페이지 2026-12-28] 회사 등록·제품·시그널 화면(web/member/). 비어 있으면(기본) 페이지도 파일도 나가지 않는다.
 # "sample" = 표본 자료로 미리 보기(표본은 공개 도메인에서 스스로 멈춘다), "1" = 실제 자료(member-company-source.js).
+# "local" = 실제 자료이되 회사 선택·확인함을 이 브라우저에만 둔다(member-company-local.js). 서버의 회원 저장 함수를 부르지 않고 알림 메일 칸이 없다.
 MEMBER_COMPANY = os.environ.get("GRM_MEMBER_COMPANY", "").strip()
 MEMBER_DIR = WEB_DIR / "member"
 
@@ -9807,13 +9808,15 @@ MEMBER_DIR = WEB_DIR / "member"
 def member_company_files() -> list[str]:
     """마이페이지에 실을 파일(싣는 순서). 빈 목록 = 꺼짐. 실제 자료 파일이 없는데 "1" 이면 켜지 않고 알린다 —
     표본이 회원에게 나가는 것도, 스위치 하나 때문에 브리프 배포가 멈추는 것도 막는다."""
-    source = {"1": "member-company-source.js", "sample": "member-company-sample.js"}.get(MEMBER_COMPANY)
-    if not source or not reactions_enabled():
+    sources = {"1": ["member-company-source.js"], "local": ["member-company-source.js", "member-company-local.js"],
+               "sample": ["member-company-sample.js"]}.get(MEMBER_COMPANY)
+    if not sources or not reactions_enabled():
         return []
-    if not (MEMBER_DIR / source).is_file():
-        print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {source} 가 없어 마이페이지를 켜지 않음")
+    missing = [s for s in sources if not (MEMBER_DIR / s).is_file()]
+    if missing:
+        print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {', '.join(missing)} 가 없어 마이페이지를 켜지 않음")
         return []
-    return ["member-company.css", "member-company-data.js", source, "member-company.js"]
+    return ["member-company.css", "member-company-data.js", *sources, "member-company.js"]
 
 # 웹 카드 반응 계층(하트·스크랩·회원, S1) — env-param(공개값). SUPABASE_URL·SUPABASE_ANON_KEY
 # 둘 다 설정돼야 활성(reactions_enabled). 미설정(기본·테스트)이면 반응 블록 전체 미출력 →

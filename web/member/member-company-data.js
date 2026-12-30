@@ -37,7 +37,8 @@
            etc_otc make_material_flag permit_kind main_ingr_raw main_ingr_eng ingr_raw
      상세: 위 칸 + material_raw chart storage_method valid_term pack_unit cnsgn_manuf change_history_raw
      doc_links.ii(첨부문서)는 열리는 것을 확인한 제품에만 넣는다. 식약처 칸에 주소가 있어도 404 인 제품이 있다.
-   회원이 남긴 것은 계정마다 따로 저장한다. 주소창·통계·오류 기록에 이름을 남기지 않는다. */
+   회원이 남긴 것은 계정마다 따로 저장한다. 주소창·통계·오류 기록에 이름을 남기지 않는다.
+   local 이 true 인 GRM_MEMBER_SOURCE(member-company-local.js)는 회사 등록·확인함을 브라우저에만 두고 getAlerts·saveAlerts 를 갖추지 않는다. */
 (function (root) {
   "use strict";
   var TIMEOUT_MS = 30000;
@@ -412,7 +413,9 @@
         return api.alerts().catch(function () { return { enabled: on, reason: r.reason || null, lost: [] }; });
       }, function (e) { bell = null; throw e; });
     },
-    clear: function () { cache = {}; bell = null; }
+    clear: function () { cache = {}; bell = null; },
+    // 회사 선택을 이 브라우저에만 두는 방식인가(member-company-local.js). 그때 화면은 알림 메일 칸을 두지 않는다.
+    local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
   };
   function recount(state) {
     state.signals = state.raw.map(function (s) { var v = signalView(s, state.products, state.notes[s.id]); v.brief = v.firmwide ? brief(s.title, state.company) : null; v.target = target(v, state.company); if (v.visit) v.visit.slug = (state.docs || {})[s.document_id] || ""; return v; });

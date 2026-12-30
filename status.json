@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T09:18:29Z",
+ "generated_at": "2026-12-30T09:30:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52719532265,
+    "databaseId": 52720694672,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-30T09:24:33Z",
+    "updatedAt": "2026-12-30T09:24:42Z",
+    "headBranch": "claude/member-company-intro-1230",
+    "displayTitle": "첫 화면 회원 기능 배너와 기능 소개 화면 /company/ (국·영)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52720694672"
+   },
+   {
+    "databaseId": 52719532265,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-30T09:17:18Z",
-    "updatedAt": "2026-12-30T09:17:28Z",
+    "updatedAt": "2026-12-30T09:24:10Z",
     "headBranch": "feat/product-change-candidates-1230",
     "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719532265"
    },
    {
     "databaseId": 52719454819,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T09:16:49Z",
-    "updatedAt": "2026-12-30T09:17:12Z",
+    "updatedAt": "2026-12-30T09:30:14Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어를 원문에 맞춰 고친다 (#2954)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719454819"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "지적 검색: 두 낱말로 찾기와 업체로 좁혀 찾기 (232 적용 뒤) (#2929)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52718414385"
-   },
-   {
-    "databaseId": 52718385796,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T09:10:15Z",
-    "updatedAt": "2026-12-30T09:14:34Z",
-    "headBranch": "feat/product-change-candidates-1230",
-    "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52718385796"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52721597144,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T09:30:16Z",
+    "updatedAt": "2026-12-30T09:30:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52721597144"
+   },
+   {
     "databaseId": 52719496354,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52713323169"
-   },
-   {
-    "databaseId": 52694122425,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T06:22:44Z",
-    "updatedAt": "2026-12-30T06:23:10Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52694122425"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 52719454788,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T09:16:49Z",
-    "updatedAt": "2026-12-30T09:16:58Z",
+    "updatedAt": "2026-12-30T09:19:31Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어를 원문에 맞춰 고친다 (#2954)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52719454788"

@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""해외 허가 제품 받기(foreign_permit_sync) 표적 시험. 오프라인."""
+from __future__ import annotations
+
+import collections
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import foreign_permit_sync as fp  # noqa: E402
+
+NDC = {"product_ndc": "1-1", "generic_name": "X", "labeler_name": "Acme, Inc.", "brand_name": "Alpha", "finished": True,
+       "active_ingredients": [{"name": "X SODIUM", "strength": "1 mg/1"}], "product_type": "HUMAN PRESCRIPTION DRUG",
+       "openfda": {"unii": ["U1"], "is_original_packager": [True], "spl_set_id": ["s"]}, "route": ["ORAL"],
+       "marketing_start_date": "20200101", "application_number": "NDA000001"}
+
+
+class HolderKey(unittest.TestCase):
+    def test_only_case_punctuation_and_legal_spelling_are_equal(self):
+        same = [("Hanmi Pharm. Co.,Ltd.", "HANMI PHARM CO., LTD"), ("Acme Corporation", "ACME CORP"),
+                ("Acme S.A.", "ACME SA"), ("Acme B.V.", "acme bv"), ("MYUNG IN PHARM.CO.,LTD.", "Myung In Pharm Co., Ltd.")]
+        for a, b in same:
+            self.assertEqual(fp.holder_key(a), fp.holder_key(b), (a, b))
+        differ = [("Celltrion, Inc.", "Celltrion USA, Inc."), ("Celltrion, Inc.", "Celltrion"),
+                  ("Hanmi Pharm. Co., Ltd.", "Hanmi Pharmaceutical Co., Ltd."), ("Acme Inc", "Acme Ltd")]
+        for a, b in differ:
+            self.assertNotEqual(fp.holder_key(a), fp.holder_key(b), (a, b))
+
+
+class Rows(unittest.TestCase):
+    def test_ndc_selection(self):
+        t = "2026-12-31"
+        self.assertIsNone(fp.ndc_skip(NDC, t))
+        for patch, why in (({"finished": False}, "unfinished"), ({"product_type": "VACCINE"}, "not_human_rx_otc"),
+                           ({"marketing_end_date": "20261230"}, "marketing_ended"),
+                           ({"listing_expiration_date": "20251231"}, "listing_expired"),
+                           ({"marketing_start_date": "20270101"}, "not_started"), ({"labeler_name": ""}, "no_key_or_firm")):
+            self.assertEqual(fp.ndc_skip({**NDC, **patch}, t), why)
+        self.assertIsNone(fp.ndc_skip({**NDC, "marketing_end_date": "20270101"}, t))
+
+    def test_repackager_is_read_from_the_source_flag_only(self):
+        self.assertIs(fp.ndc_row(NDC, {})["is_original_packager"], True)
+        self.assertIs(fp.ndc_row({**NDC, "openfda": {"unii": ["U1"]}}, {})["is_original_packager"], False)
+        self.assertIsNone(fp.ndc_row({**NDC, "labeler_name": "RemedyRepack Inc.", "openfda": {}}, {})["is_original_packager"])
+
+    def test_unii_only_when_unambiguous(self):
+        two = {**NDC, "active_ingredients": [{"name": "X SODIUM"}, {"name": "Y"}], "openfda": {"unii": ["U1", "U2"]}}
+        ids = fp.unii_names([NDC, two])
+        self.assertEqual(ids, {"x sodium": "U1"})
+        self.assertEqual(fp.ndc_row(two, ids)["ingr_ids"], ["U1", ""])
+        self.assertEqual(fp.unii_names([NDC, {**NDC, "openfda": {"unii": ["U9"]}}]), {})
+
+    def test_drugsfda_keeps_marketed_products(self):
+        app = {"application_number": "ANDA012345", "sponsor_name": "ACME", "submissions": [
+            {"submission_type": "SUPPL", "submission_status": "AP", "submission_status_date": "19990101"},
+            {"submission_type": "ORIG", "submission_status": "AP", "submission_status_date": "20010203"}],
+            "products": [{"product_number": "001", "brand_name": "A", "marketing_status": "Prescription", "route": "ORAL"},
+                         {"product_number": "002", "brand_name": "A", "marketing_status": "Discontinued"}]}
+        skipped = collections.Counter()
+        rows = fp.drugsfda_rows(app, {}, skipped)
+        self.assertEqual([r["product_key"] for r in rows], ["ANDA012345-001"])
+        self.assertEqual((rows[0]["permit_date"], rows[0]["permit_kind"], dict(skipped)), ("2001-02-03", "ANDA", {"Discontinued": 1}))
+
+    def test_ema(self):
+        r = {"category": "Human", "name_of_medicine": "G", "ema_product_number": "EMEA/H/C/1", "medicine_status": "Withdrawn",
+             "active_substance": "a; b", "marketing_authorisation_developer_applicant_holder": "Acme B.V.",
+             "marketing_authorisation_date": "05/02/2020"}
+        row = fp.ema_row(r)
+        self.assertEqual((row["ingr_names"], row["is_active"], row["permit_date"]), (["a", "b"], False, "2020-02-05"))
+        self.assertIsNone(fp.ema_row({**r, "category": "Veterinary"}))
+
+
+class Plan(unittest.TestCase):
+    def test_sends_changed_and_marks_gone(self):
+        new = [{"product_key": k, "content_sha": s} for k, s in (("a", "1"), ("b", "9"), ("c", "3"))]
+        send, gone = fp.plan(new, {"a": "1", "b": "2", "d": "4"})
+        self.assertEqual(([r["product_key"] for r in send], gone), (["b", "c"], ["d"]))
+
+    def test_shrunken_source_stops_before_any_write(self):
+        calls = []
+
+        class S:
+            def shas(self, s):
+                return {str(i): "x" for i in range(100)} if s == "eu_ema" else {}
+
+            def rpc(self, fn, body):
+                calls.append(fn)
+        rows = {s: [{"product_key": "1", "content_sha": "x"}] for s in fp.SOURCES}
+        with self.assertRaises(fp.SourceIncomplete):
+            fp.save(S(), rows, {"source_updated": {}}, "2026-12-31")
+        self.assertEqual(calls, [])
+
+
+class Workflow(unittest.TestCase):
+    def test_schedule_is_off_by_default(self):
+        wf = (ROOT / ".github" / "workflows" / "grm-foreign-permit-sync.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event_name == 'schedule' && vars.ENABLE_FOREIGN_PERMIT_SYNC == 'true'", wf)
+        self.assertNotRegex(wf, r"(?m)^\s+branches:")
+
+
+if __name__ == "__main__":
+    unittest.main()

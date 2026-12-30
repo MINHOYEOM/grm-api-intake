@@ -1,0 +1,69 @@
+-- 246 표적 시험: 넣기·다시 넣기·사라짐·회사 찾기·잇기·권한·되돌리기. 빈 DB 에서 돈다.
+\set ON_ERROR_STOP on
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
+end $$;
+\ir ../../web/migrations/246_foreign_permit_store.sql
+\ir ../../web/migrations/246_foreign_permit_store.sql
+set role service_role;
+do $$
+declare r jsonb; n integer; ok boolean;
+begin
+  r := '[{"source":"us_ndc","product_key":"1-1","country":"US","permit_no":"BLA1","product_name":"Alpha","holder_name":"Acme, Inc.","holder_key":"acme inc","ingr_names":["A","B"],"ingr_strengths":["1 mg","2 mg"],"ingr_ids":["U1",""],"rx_otc":"rx","status_raw":"listed","is_active":true,"is_original_packager":true,"source_ref":"set-1","content_sha":"s1"},
+         {"source":"us_ndc","product_key":"1-2","country":"US","product_name":"Beta","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"is_original_packager":false,"content_sha":"s2"},
+         {"source":"us_drugsfda","product_key":"BLA1-001","country":"US","permit_no":"BLA1","product_name":"Alpha","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"source_ref":"BLA000001","content_sha":"s3"},
+         {"source":"eu_ema","product_key":"E1","country":"EU","product_name":"Gamma","holder_name":"Acme_EU B.V.","holder_key":"acme_eu bv","is_active":true,"source_ref":"https://example.test/e1","content_sha":"s4"}]';
+  n := public.foreign_permit_upsert(r, '2026-12-31'); assert n = 4, 'upsert';
+  assert public.foreign_permit_shas('us_ndc', '', 100) = '{"1-1":"s1","1-2":"s2"}', 'shas';
+  assert public.foreign_permit_shas('us_ndc', '1-1', 100) = '{"1-2":"s2"}', 'shas after';
+  perform public.foreign_permit_finish('us_ndc', '2026-12-31', '2026-12-29', 2);
+  perform public.foreign_permit_finish('us_drugsfda', '2026-12-31', '2026-12-29', 1);
+  perform public.foreign_permit_finish('eu_ema', '2026-12-31', '2026-12-30', 1);
+  ok := false;
+  begin perform public.foreign_permit_finish('us_ndc', '2026-12-31', '2026-12-29', 3); exception when raise_exception then ok := true; end;
+  assert ok, '줄 수가 다르면 멈춰야 한다';
+  -- 미국 두 원천은 한 줄로, 와일드카드 글자는 글자 그대로
+  assert jsonb_array_length(public.foreign_firm_search('acme', 20)) = 2, 'search';
+  assert jsonb_array_length(public.foreign_firm_search('acme_', 20)) = 1, 'wildcard _';
+  assert jsonb_array_length(public.foreign_firm_search('%%', 20)) = 0, 'wildcard %';
+  assert jsonb_array_length(public.foreign_firm_search('a', 20)) = 0, 'short';
+  r := public.foreign_permit_items('US', 'acme inc', 200, 0);
+  assert (r->>'total')::int = 3 and r->'items'->0->>'name' = 'Alpha', r::text;
+  assert r::text like '%drugInfo.cfm?setid=set-1%' and r::text like '%ApplNo=000001%', 'url';
+  -- 사라졌다가 다시 나타남
+  assert public.foreign_permit_gone('us_ndc', array['1-2'], '2027-01-07') = 1, 'gone';
+  assert (public.foreign_permit_items('US', 'acme inc')->>'total')::int = 2, 'gone hidden';
+  perform public.foreign_permit_upsert('[{"source":"us_ndc","product_key":"1-2","country":"US","product_name":"Beta","holder_name":"ACME INC","holder_key":"acme inc","is_active":true,"content_sha":"s2"}]', '2027-01-14');
+  assert (select gone_on is null and first_seen = '2026-12-31' and changed_on = '2027-01-14' from public.foreign_permit_item where product_key = '1-2'), 'back';
+  -- 잇기: 후보는 회원에게 보이지 않는다
+  insert into public.foreign_firm_link values ('에이씨엠이', 'US', 'acme inc', 'same_company', 'auto', 'exact_name'),
+    ('에이씨엠이', 'EU', 'acme_eu bv', 'affiliate', 'candidate', 'name_part');
+  assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')) = 1, 'candidate hidden';
+  ok := false;
+  begin update public.foreign_firm_link set status = 'auto' where country = 'EU'; exception when check_violation then ok := true; end;
+  assert ok, '비슷한 이름은 저절로 이을 수 없다';
+  ok := false;
+  begin update public.foreign_firm_link set status = 'confirmed' where country = 'EU'; exception when check_violation then ok := true; end;
+  assert ok, '근거 주소 없이 확인할 수 없다';
+end $$;
+reset role;
+do $$
+declare f text;
+begin
+  foreach f in array array['foreign_permit_shas(text,text,integer)','foreign_permit_upsert(jsonb,date)',
+                           'foreign_permit_gone(text,text[],date)','foreign_permit_finish(text,date,date,integer)'] loop
+    assert not has_function_privilege('authenticated', 'public.' || f, 'execute'), f;
+    assert not has_function_privilege('anon', 'public.' || f, 'execute'), f;
+  end loop;
+  foreach f in array array['foreign_firm_search(text,integer)','foreign_permit_items(text,text,integer,integer)','foreign_firms_for_entp(text)'] loop
+    assert has_function_privilege('authenticated', 'public.' || f, 'execute'), f;
+    assert not has_function_privilege('anon', 'public.' || f, 'execute'), f;
+  end loop;
+  assert not has_table_privilege('authenticated', 'public.foreign_permit_item', 'select'), 'table';
+  assert not has_table_privilege('anon', 'public.foreign_firm_link', 'select'), 'table anon';
+end $$;
+\ir ../../web/migrations/rollback/246_foreign_permit_store_down.sql
+do $$ begin assert to_regclass('public.foreign_permit_item') is null, 'rollback'; end $$;
+\ir ../../web/migrations/246_foreign_permit_store.sql

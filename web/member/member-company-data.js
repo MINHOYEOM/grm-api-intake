@@ -540,9 +540,15 @@
     if (!on) return [["product", drug || 0]];
     return [["drug", drug || 0], ["quasi", quasi || 0]].filter(function (x) { return x[1] > 0; });
   }
+  // 제품 탭은 의약품 허가가 하나라도 있을 때만 — 이 한 곳에서 정한다. 의약외품만 가진 회사(248)와 허가 제품이 없는 제조사(247)는
+  // 첫 화면에 같은 목록이 나오므로 탭을 그리지 않고, 그 주소(#products)로 들어오면 첫 화면을 보인다. 자료를 받기 전(null)에는 정하지 않는다.
+  function productsTab(s) { return !s || s.total > 0; }
+  function viewFor(v, s) { return v === "products" && !productsTab(s) ? "signals" : v; }
+  api.productsTab = productsTab;
+  api.viewFor = viewFor;
   api.ended = ended;
   api.countParts = countParts;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, series: series, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status, countParts: countParts };
+    byRule: byRule, headline: headline, series: series, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status, countParts: countParts, productsTab: productsTab, viewFor: viewFor };
 })(typeof window === "undefined" ? globalThis : window);

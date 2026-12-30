@@ -188,6 +188,7 @@ class SourceTextTest(unittest.TestCase):
     def test_address_carries_only_the_screen_kind(self):
         self.assertEqual(re.findall(r"history\.\w+State\([^\n]*", UI), [
             'history.pushState({ mc: { id: id, f: v === "signal" ? here().f : "" } }, "", "#" + v);',
+            'history.replaceState(history.state, "", "#" + v); h = here(); }',      # 숨긴 제품 탭 주소 → 첫 화면(248). 화면 종류만
             'history.pushState({ mc: {} }, "", "#" + v); fresh(); keep = "f|" + k; home(); live.textContent = name + " " + T(N(n) + "건", N(n));'])
         self.assertIn('v = "signals" + (k ? "/" + k : "")', UI)      # 종류 이름만 붙는다
 
@@ -789,6 +790,22 @@ const q = synced => async () => ({total: 1, synced, rows: [{item_seq: '900000001
         self.assertIn('counts(act, qact, state.quasi_on, "허가 제품 ")', UI)
         self.assertIn("return { quasi: typeof x.quasi === \"number\" ? x.quasi : null, quasi_on: !!qon,", LIVE_JS)
         self.assertIn("firm(x, r.quasi_synced)", LIVE_JS)       # 지금 247 찾기 함수는 quasi_synced 를 주지 않는다 → 지금 문구
+
+    def test_248_products_tab_only_with_drug_licences(self):
+        """의약품 허가가 하나도 없으면(의약외품만·247 제조사) 제품 탭을 그리지 않고, #products 로 들어오면 첫 화면. 판단은 한 곳."""
+        got = _pure("""const D = GRM_MEMBER_DATA;
+console.log(JSON.stringify([[null, {total: 0}, {total: 0, quasi: [1]}, {total: 3}].map(D.productsTab),
+  ['products', 'product', 'signals', 'signal', 'firms'].map(v => D.viewFor(v, {total: 0})),
+  ['products', 'signals'].map(v => D.viewFor(v, {total: 3})), D.viewFor('products', null), P.productsTab === D.productsTab]));""")
+        self.assertEqual(got, [[True, False, False, True],                         # 받기 전에는 정하지 않는다
+                               ["signals", "product", "signals", "signal", "firms"],  # 숨긴 탭 주소만 첫 화면으로
+                               ["products", "signals"], "products", True])
+        self.assertIn('if (t[0] === "products" && !D.productsTab(s)) return;', UI)
+        self.assertIn('var v = D.viewFor(h.v, s);', UI)
+        self.assertIn('history.replaceState(history.state, "", "#" + v); h = here(); }', UI)
+        self.assertIn('on === "products" || !D.productsTab(state) ? el("span", null, t)', UI)   # 탭이 없으면 머리의 개수도 링크가 아니다
+        self.assertEqual(UI.count("productsTab("), 2)                  # 화면에서 다시 따로 판단하지 않는다(탭·머리)
+        self.assertEqual(UI.count("viewFor("), 1)
 
     def test_244_gmp_notice_belongs_to_the_site(self):
         """GMP 고시는 제품이 아니라 제조소에 잇는다. 지난 시행일은 날짜 칸과 차례에만 쓰고 기한으로 세지 않는다."""

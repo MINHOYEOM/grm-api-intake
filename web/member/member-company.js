@@ -140,7 +140,9 @@
 
   function drawTabs(on) {
     nav.textContent = "";
+    var s = state && company && state.company && state.company.id === company.id ? state : null;   // 이 회사의 자료를 받은 뒤에만 탭을 줄인다
     TABS.forEach(function (t) {
+      if (t[0] === "products" && !D.productsTab(s)) return;
       var a = link("mc-tab", t[0], null, t[1]);
       if (t[0] === on) a.setAttribute("aria-current", "page");
       nav.appendChild(a);
@@ -184,6 +186,10 @@
     D.load(company).then(function (s) {
       if (mine !== turn) return;
       state = s; mark(s.loaded);
+      // 숨긴 제품 탭의 주소로 바로 들어오면 첫 화면으로(주소도 바꾼다)
+      var v = D.viewFor(h.v, s);
+      if (v !== h.v) { history.replaceState(history.state, "", "#" + v); h = here(); }
+      drawTabs(TAB_OF[h.v]);
       if (h.v === "product") { product(h.id, mine, moved); return; }
       if (h.v === "products") products(); else if (h.v === "signal") signal(h.id); else home();
       settle(moved, view); jump();
@@ -454,7 +460,7 @@
     var act = state.products.filter(function (p) { return p.status === "active"; }).length, qact = (state.quasi || []).filter(function (p) { return p.status === "active"; }).length;
     var t = counts(act, qact, state.quasi_on, "허가 제품 "), has = state.total || state.quasi_on && qact;
     return [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)),
-      el("p", { "class": "mc-meta" }, !has ? null : on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
+      el("p", { "class": "mc-meta" }, !has ? null : on === "products" || !D.productsTab(state) ? el("span", null, t) : link("mc-lnk", "products", null, t),
         !state.checked ? null : el("span", { "class": "mc-num" }, T("", "Checked ") + stamp(state.checked) + T(" 확인", "")),
         link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")), priv()))), gaps()];
   }

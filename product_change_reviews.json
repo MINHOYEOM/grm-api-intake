@@ -10,6 +10,219 @@
  "reviewed_on": "2026-12-30",
  "items": [
   {
+   "id": "fda-primidone-suspension-withdrawn",
+   "status": "dismissed",
+   "topic": "프리미돈 현탁액 250mg/5mL",
+   "what": "안전성·유효성 때문에 판매가 철회됐다는 판정",
+   "due": null,
+   "products": 0,
+   "firms": 0,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 프리미돈은 정제 1품목(198000160)뿐이고 현탁액은 없다.",
+   "docs": [
+    "2025-24196"
+   ],
+   "note": "이 현탁액의 복제약 신청을 받지 않는다는 결정이다. 국내에는 정제만 있어 제형이 다르다. 연방관보 요약으로 확인했다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "프리미돈 현탁액 판정",
+     "date": "2026-01-02",
+     "url": "https://www.federalregister.gov/documents/2026/01/02/2025-24196/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "fda-oxandrolone-withdrawn",
+   "status": "dismissed",
+   "topic": "옥산드롤론 정제 2.5·10mg",
+   "what": "안전성·유효성 때문에 판매가 철회됐다는 판정의 정정",
+   "due": null,
+   "products": 0,
+   "firms": 0,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 옥산드롤론을 쓴 것이 없다.",
+   "docs": [
+    "2026-20503"
+   ],
+   "note": "2023-09-13 판정에 복제약도 포함된다고 바로잡은 글이다. 연방관보 요약으로 확인했다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "옥산드롤론 판정 정정",
+     "date": "2026-10-07",
+     "url": "https://www.federalregister.gov/documents/2026/10/07/2026-20503/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "fda-fluosol-withdrawn",
+   "status": "dismissed",
+   "topic": "플루오솔(혈관에 쓰는 과불화탄소 유제 20%)",
+   "what": "안전성·유효성 때문에 판매가 철회됐다는 판정",
+   "due": null,
+   "products": 0,
+   "firms": 0,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 영문 성분명에 perfluoro 가 든 것은 과플루오르부탄 1품목(201202834)뿐이다.",
+   "docs": [
+    "2026-25678"
+   ],
+   "note": "소나조이드의 과플루오르부탄은 이름이 비슷한 다른 성분이다. 잇지 않는다. 연방관보 요약으로 확인했다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "플루오솔 판정",
+     "date": "2026-12-17",
+     "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25678/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "fda-desi-7661-estrogen-androgen",
+   "status": "dismissed",
+   "topic": "에스트로겐·안드로겐 복합제",
+   "what": "효과가 입증되지 않았다는 결정(DESI 7661)",
+   "due": null,
+   "products": 0,
+   "firms": 0,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 에스트로겐과 안드로겐이 함께 든 것이 없다. 메틸테스토스테론을 쓴 것도 없다.",
+   "docs": [
+    "2026-10479"
+   ],
+   "note": "미국에서 승인받지 않은 에스트로겐·안드로겐 복합제의 유통을 막는 결정이고 2026-06-26 부터다. 에스트로겐만 든 제품이나 피임약은 대상이 아니다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "DESI 7661 최종 결정",
+     "date": "2026-05-27",
+     "url": "https://www.federalregister.gov/documents/2026/05/27/2026-10479/",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "fda-colour-solvents-petition-reopened",
+   "status": "dismissed",
+   "topic": "안나토·파프리카·강황 색소의 추출 용매",
+   "what": "색소 규정 청원의 의견 접수를 다시 연 글",
+   "due": null,
+   "products": null,
+   "firms": null,
+   "docs": [
+    "2026-10614"
+   ],
+   "note": "같은 청원(FDA-2023-C-5679)의 결과가 2026-11-10 에 나와 끝났다. 과일·채소 표시 잉크만 받아들였고 이 청원의 추출 용매 부분은 받아들이지 않았다. 그 용매는 같은 날 다른 청원으로 '쓰이지 않는다'는 까닭에 빠졌다(fda-colour-extraction-solvents). 허가 자료에는 색소의 추출 용매가 없어 제품을 짚을 수도 없다. 연방관보 요약으로 확인했다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "의견 접수 재개",
+     "date": "2026-05-28",
+     "url": "https://www.federalregister.gov/documents/2026/05/28/2026-10614/",
+     "read": false
+    },
+    {
+     "org": "FDA",
+     "text": "같은 청원의 결정",
+     "date": "2026-11-10",
+     "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22865/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "fda-sunscreen-bemotrizinol",
+   "status": "dismissed",
+   "topic": "베모트리지놀",
+   "what": "미국 자외선차단 OTC 모노그래프에 성분 추가",
+   "due": null,
+   "products": 0,
+   "firms": 0,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 베모트리지놀이라는 이름의 코드를 쓴 것이 없다.",
+   "docs": [
+    "2025-22649",
+    "2026-11578"
+   ],
+   "note": "쓸 수 있는 성분을 하나 더한 것이다. 이미 허가받은 제품을 바꿀 일이 아니다. 2025-12-12 제안이 2026-06-10 최종 명령으로 끝났다. 연방관보 요약으로 확인했다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "OTC 모노그래프 M020 최종 행정명령 알림",
+     "date": "2026-06-10",
+     "url": "https://www.federalregister.gov/documents/2026/06/10/2026-11578/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "ema-ipidacrine-review",
+   "status": "dismissed",
+   "topic": "이피다크린",
+   "what": "EMA 재검토 결론: 쓰는 병을 줄임",
+   "due": null,
+   "products": 0,
+   "firms": 0,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 이피다크린이 없다. 취하된 품목에도 없다.",
+   "docs": [
+    "4dda2bc310c4"
+   ],
+   "note": "결론은 CHMP 2026-09-17, 유럽위원회 2026-11-20 에 났다.",
+   "refs": [
+    {
+     "org": "EMA",
+     "text": "이피다크린 재검토 결론",
+     "date": "2026-09-18",
+     "url": "https://www.ema.europa.eu/en/news/ema-concludes-review-ipidacrine-containing-medicines",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "ich-q3e-draft",
+   "status": "hold",
+   "topic": "추출물·침출물",
+   "what": "ICH Q3E 지침 초안",
+   "due": null,
+   "products": null,
+   "firms": null,
+   "docs": [
+    "2025-21702"
+   ],
+   "note": "의견 수렴 단계의 초안이라 아직 바뀐 기준이 아니다. 제품이나 성분을 짚지 않는다. 확정본이 나오면 다시 본다. 연방관보 요약으로 확인했다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "ICH Q3E 초안 공개 알림",
+     "date": "2025-12-01",
+     "url": "https://www.federalregister.gov/documents/2025/12/01/2025-21702/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "usp-561-pah",
+   "status": "hold",
+   "topic": "생약 원료의 다환방향족탄화수소(PAH)",
+   "what": "USP 일반시험법 561 에 한도 추가",
+   "due": null,
+   "products": 4,
+   "firms": 4,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 원료 규격이 USP 인 생약 원료는 차전자피뿐이다(200002316·200202981·200401696·200902499).",
+   "docs": [
+    "c959a11b305a"
+   ],
+   "note": "소개 글만 읽었다. USP 사이트가 자동 접속을 막아(403) 원문을 읽지 못했다. 소개 글에는 공식일이 2026-12-01 로 적혀 있다. 차전자피에 이 한도가 미치는지 사람이 원문에서 확인하면 정할 수 있다.",
+   "refs": [
+    {
+     "org": "ECA Academy",
+     "text": "USP 561 의 PAH 한도 소개",
+     "date": "2026-09-10",
+     "url": "https://www.gmp-compliance.org/gmp-news/herbal-drugs-usp-introduces-acceptance-criteria-for-pahs",
+     "read": false
+    }
+   ]
+  },
+  {
    "id": "usp-carbomer-omission",
    "status": "live",
    "topic": "카보머 934·934P·940·941·1342",

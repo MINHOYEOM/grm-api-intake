@@ -754,7 +754,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     before = told_rows(told)
     told_no = {n for i, x in before.items() if (n := rules.kp_notice(told_doc(i, x))[1])}
     for d in {d.id: d for d in docs}.values():
-        r = rules.confirmed(d, permits, links[d.id]) if d.id in links else rules.judge(d, permits)
+        r = rules.reviewed(d, permits, links[d.id]) if d.id in links else rules.judge(d, permits)
         if r.verdict == "auto":
             auto.append((d, r))
         elif r.verdict == "hold" and d.id not in reviewed:

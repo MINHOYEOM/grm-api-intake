@@ -115,6 +115,27 @@ class SourceCountsTest(unittest.TestCase):
         self.assertEqual([x["key"] for x in r["sources"]], [s.prefix for s in INTAKE_SOURCE_SPECS])
         self.assertEqual(r["total"], 14)
         self.assertEqual(r["run_id"], 123)
+        self.assertNotIn("ran", r)   # 옛 health 에는 칸을 만들지 않는다
+        r = ic.from_health({"sources": _source_health_rows(stats), "active_sources": ["eca"], "ran_sources": ["mfds_recall", "eca"]})
+        self.assertEqual((r["active"], r["ran"]), (["eca"], ["eca", "mfds_recall"]))
+
+    def test_ran_sources_include_mfds_turned_on_by_flag(self):
+        # 12-30 결함: active_sources 는 --sources 토큰뿐이라 ENABLE_MFDS_* 로 켠 원천이 빠졌다. ran_sources 에는 들어간다.
+        sys.path.insert(0, str(ROOT))
+        import collect_intake as ci
+        from grm_health import source_enabled_map
+        on = {k: False for k in ("enable_search", "enable_mfds", "enable_mfds_law", "enable_mfds_gmp_cert", "enable_mfds_safety_letter",
+                                 "enable_ich", "enable_who", "enable_hc", "enable_fda483", "enable_ispe", "enable_eu_gmp_ncr", "enable_mhra_gmp_ncr")}
+        m = source_enabled_map(active={"eca", "ema", "fr", "mhra", "pics", "recall", "wl"}, enable_mfds_recall=True,
+                               enable_mfds_admin=True, enable_mfds_gmp_inspection=True, **on)
+        ran = ci.ran_source_keys(m)
+        for k in ("mfds_recall", "mfds_admin", "mfds_gmp_inspection", "eca", "wl"):
+            self.assertIn(k, ran)
+        self.assertNotIn("search", ran)
+        self.assertNotIn("mfds_law", ran)
+        src = (ROOT / "collect_intake.py").read_text(encoding="utf-8")
+        self.assertIn('"ran_sources": sorted(ran_sources)', src)
+        self.assertIn("ran_sources=ran_source_keys(source_enabled_map(", src)
 
     def test_ops_status_gathers_and_reuses_counts(self):
         st = _load("ops_status_x", "company/ops/ops_status.py")

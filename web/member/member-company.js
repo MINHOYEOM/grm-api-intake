@@ -64,7 +64,7 @@
     ["saved", T("저장", "Saved")], ["quiz", T("퀴즈", "Quiz")]];
   var TAB_OF = { signals: "signals", signal: "signals", register: "signals", products: "products", product: "products", firms: "firms", saved: "saved", quiz: "quiz" };
   var user, company = null, reg = "wait", state = null, turn = 0;
-  function blankFilter() { return { q: "", a: 12, b: 12, qa: 12 }; }
+  function blankFilter() { return { q: "", a: 12, b: 12, qa: 50 }; }
   var filter = blankFilter();
   var mail = {}, jumped = false, bell = el("section", { id: "alerts", "class": "mc-sec mc-bell" }), lost = el("section");
   var root = el("div", { "class": "mc", id: "mc" }), nav = el("nav", { "class": "mc-tabs", "aria-label": T("마이페이지", "My page") });
@@ -292,8 +292,8 @@
           b.disabled = !!now;
           add(list, el("li", null, el("div", null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
             c.former.length ? el("small", null, T("이전 이름 ", "Formerly "), ko("span", "", c.former.join(", "))) : null,
-            act ? el("small", { lang: EN ? "ko" : null }, sub) : el("small", null, c.permits === false ? NOLIC : T("허가 제품 없음", "No licensed products"))),
-            el("span", { "class": "mc-m" }, c.permits === false ? [c.recalls ? T("회수 " + N(c.recalls) + "건", cnt(c.recalls, "recall")) : "", c.actions ? T("처분 " + N(c.actions) + "건", cnt(c.actions, "action")) : ""].filter(Boolean).join(", ") : T("제품 " + N(act) + "개", cnt(act, "product"))), b));
+            act || c.quasi_on && c.quasi ? el("small", { lang: EN ? "ko" : null }, sub) : el("small", null, c.permits === false ? NOLIC : T("허가 제품 없음", "No licensed products"))),
+            el("span", { "class": "mc-m" }, c.permits === false && !(c.quasi_on && c.quasi) ? [c.recalls ? T("회수 " + N(c.recalls) + "건", cnt(c.recalls, "recall")) : "", c.actions ? T("처분 " + N(c.actions) + "건", cnt(c.actions, "action")) : ""].filter(Boolean).join(", ") : counts(act, c.quasi, c.quasi_on, "제품 ")), b));
         });
       }).catch(function () {
         if (n !== seq || mine !== turn) return;
@@ -370,7 +370,17 @@
   function search(id, label, input) { return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), base()); }
   // 받는 허가 자료의 범위. 검색 결과가 없을 때도 그대로 보인다.
   var NOLIC = T("완제의약품 허가 없음", "No finished drug product licences");
-  function base() { return el("p", { "class": "mc-base" }, T("제품은 완제의약품 허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음", "Products: finished drug product licences only. Herbal medicines, quasi-drugs and APIs not included")); }
+  function base() {
+    return el("p", { "class": "mc-base" }, state && state.quasi_on ? T("제품은 완제의약품·의약외품 허가 기준. 한약제제·원료의약품은 포함하지 않음", "Products: finished drug product and quasi-drug licences. Herbal medicines and APIs not included")
+      : T("제품은 완제의약품 허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음", "Products: finished drug product licences only. Herbal medicines, quasi-drugs and APIs not included"));
+  }
+  // 248 개수 — 의약외품 자료가 들어온 뒤에만 '의약품 N개 · 의약외품 M개'(0 은 빼고, 더한 수는 적지 않는다). 그 전에는 지금 문구
+  function counts(drug, quasi, on, before) {
+    return D.countParts(drug, quasi, on).map(function (x) {
+      return x[0] === "product" ? T(before + N(x[1]) + "개", before === "제품 " ? cnt(x[1], "product") : cnt(x[1], "product") + " licensed in Korea")
+        : x[0] === "drug" ? T("의약품 " + N(x[1]) + "개", cnt(x[1], "medicine")) : T("의약외품 " + N(x[1]) + "개", cnt(x[1], "quasi-drug"));
+    }).join(" · ");
+  }
   function facts(rows) {
     return el("dl", { "class": "mc-dl" }, rows.filter(function (r) { return r && r[1]; }).map(function (r) {
       return el("div", null, el("dt", null, r[0]), r[1].nodeType ? el("dd", null, r[1]) : ko("dd", "", r[1]));
@@ -441,9 +451,10 @@
   }
   function priv() { return el("span", { "class": "mc-priv" }, ic("lock"), T("본인만 볼 수 있음", "Visible only to you")); }
   function head(on) {
-    var act = state.products.filter(function (p) { return p.status === "active"; }).length, t = T("허가 제품 " + N(act) + "개", cnt(act, "product") + " licensed in Korea");
+    var act = state.products.filter(function (p) { return p.status === "active"; }).length, qact = (state.quasi || []).filter(function (p) { return p.status === "active"; }).length;
+    var t = counts(act, qact, state.quasi_on, "허가 제품 "), has = state.total || state.quasi_on && qact;
     return [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)),
-      el("p", { "class": "mc-meta" }, !state.total ? null : on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
+      el("p", { "class": "mc-meta" }, !has ? null : on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
         !state.checked ? null : el("span", { "class": "mc-num" }, T("", "Checked ") + stamp(state.checked) + T(" 확인", "")),
         link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")), priv()))), gaps()];
   }
@@ -555,7 +566,9 @@
     out.push(head());
     out.push(staleBox());
     drawMail(); out.push(lost);
-    if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()));   // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다
+    // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다. 의약외품만 가진 회사는 '허가 제품 없음' 상자 없이 의약외품 목록부터(248)
+    if (!state.total && (state.quasi || []).length) { out.push(quasiPart(state.quasi)); out.push(base()); out.push(dmfSec()); }   // 자료 범위는 늘 적는다
+    else if (!state.total) { out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base())); out.push(dmfSec()); }
     function part(k, title, list, draw, n) {
       if (!list.length) return;
       var few = open[k] ? list : list.slice(0, n), left = list.length - few.length, t = T(N(left) + "건 더 보기", N(left) + " more");
@@ -579,7 +592,6 @@
       if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));
       out.push(coverage());
       if (all.length <= FEW && state.products.length) out.push(plain());
-      out.push(dmfSec());
       if (!D.local()) out.push(bell);
     }
     put(out);
@@ -887,10 +899,21 @@
   function qtable(list) {
     return table([T("제품", "Product"), T("분류", "Category")], list.map(function (p) {
       var sub = p.status === "active" ? "" : pstatus(p) + (p.ended ? " " + p.ended : "");
-      return [[ko("span", "mc-p", p.name), sub ? ko("small", "", sub) : null], p.class_name ? ko("span", "", p.class_name) : null];
+      return [[ko("b", "mc-qn", p.name), sub ? ko("small", "", sub) : null], p.class_name ? ko("span", "", p.class_name) : null];
     }), "mc-pt");
   }
   // 248 신청인이 이 회사인 원료의약품 등록(DMF). 0건이면 그리지 않는다. 제품에는 잇지 않는다.
+  // 의약외품 묶음 — 50개까지 보이고 뒤는 '더 보기'. 취하·만료는 접는다. redraw 는 더 보기 뒤 다시 그리기
+  function quasiPart(list, redraw) {
+    var qlive = list.filter(function (p) { return !D.ended(p); }), qend = list.filter(function (p) { return D.ended(p); }), box = el("div");
+    add(box, el("h2", { "class": "mc-grp" }, T("의약외품 " + N(list.length) + "개", cnt(list.length, "quasi-drug"))));
+    if (qlive.length) {
+      var qn = Math.min(50, qlive.length - filter.qa);
+      add(box, el("div", { "class": "mc-sec" }, [qtable(qlive.slice(0, filter.qa)), qn > 0 ? button("mc-more", T(N(qn) + "개 더 보기", "Show " + N(qn) + " more"), function () { filter.qa += qn; (redraw || show)(); }) : null]));
+    }
+    if (qend.length) add(box, el("div", { "class": "mc-ends" }, fold("qend", T("취하·만료 " + N(qend.length) + "개", N(qend.length) + " withdrawn or expired"), "", function () { return qtable(qend); })));
+    return box;
+  }
   function dmfSec() {
     var l = state.dmf || [];
     if (!l.length) return null;
@@ -910,9 +933,10 @@
       var quasi = state.quasi || [], qfound = quasi.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName), all2 = found.length + qfound.length;
       hot.sort(function (a, b) { return rankOf(recent(a)[0]) - rankOf(recent(b)[0]) || byName(a, b); });
       box.textContent = "";
-      if (words.length || !all2) live.textContent = all2 ? T("제품 " + N(all2) + "개", cnt(all2, "product")) : T("찾은 제품 없음", "No products found");
+      // 찾은 수는 묶음마다 따로 — 의약품과 의약외품을 더한 수를 적지 않는다
+      if (words.length || !all2) live.textContent = !all2 ? T("찾은 제품 없음", "No products found") : quasi.length ? counts(found.length, qfound.length, true, "") : T("제품 " + N(all2) + "개", cnt(all2, "product"));
       if (!all2) { add(box, el("p", { "class": "mc-empty" }, live.textContent)); return; }
-      if (quasi.length) add(box, el("h2", { "class": "mc-grp" }, T("의약품 " + N(found.length) + "개", cnt(found.length, "medicine"))));
+      if (quasi.length && found.length) add(box, el("h2", { "class": "mc-grp" }, T("의약품 " + N(found.length) + "개", cnt(found.length, "medicine"))));   // 의약품이 0개면 제목도 없다
       function part(k, title, list, withSig, step) {
         if (!list.length) return;
         var n = Math.min(step, list.length - filter[k]), s = sec(title, [ptable(list.slice(0, filter[k]), withSig), n > 0 ? button("mc-more", T(N(n) + "개 더 보기", "Show " + N(n) + " more"), function () { var from = filter[k]; filter[k] += n; draw([k, from]); }) : null]);
@@ -927,16 +951,9 @@
         return l.length ? fold(e[0], T(e[1] + N(l.length) + "개", N(l.length) + " " + STATUS[e[0]].toLowerCase()), T("회수·처분만 표시", "Recalls and actions only"), function () { return ptable(l, l.some(function (p) { return recent(p).length; })); }) : null;
       });
       if (ends[0] || ends[1]) add(box, el("div", { "class": "mc-ends" }, ends));
-      if (quasi.length) {
-        var qlive = qfound.filter(function (p) { return !D.ended(p); }), qend = qfound.filter(function (p) { return D.ended(p); });
-        add(box, el("h2", { "class": "mc-grp" }, T("의약외품 " + N(qfound.length) + "개", cnt(qfound.length, "quasi-drug"))));
-        // 처음부터 펼친다. 길면 의약품과 같이 50개씩 더 보인다
-        if (qlive.length) {
-          var qn = Math.min(50, qlive.length - filter.qa), qs = el("div", { "class": "mc-sec" }, [qtable(qlive.slice(0, filter.qa)), qn > 0 ? button("mc-more", T(N(qn) + "개 더 보기", "Show " + N(qn) + " more"), function () { filter.qa += qn; draw(); }) : null]);
-          add(box, qs);
-        }
-        if (qend.length) add(box, el("div", { "class": "mc-ends" }, fold("qend", T("취하·만료 " + N(qend.length) + "개", N(qend.length) + " withdrawn or expired"), "", function () { return qtable(qend); })));
-      }
+      // 의약외품 묶음은 처음부터 펼쳐 50개까지, 그 아래에 등록한 원료(DMF)
+      if (qfound.length) add(box, quasiPart(qfound, draw));
+      if (!words.length) add(box, dmfSec());
     }
     put([head("products"), search("mc-q", T("제품 찾기", "Find a product"), q), box]);
     draw();

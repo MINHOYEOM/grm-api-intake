@@ -609,7 +609,8 @@ process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }
     def test_the_scope_of_the_licence_data_is_always_stated(self):
         self.assertIn("한약제제·의약외품·원료의약품은 포함하지 않음", UI)
         self.assertIn('ic("search")), base()); }', UI)              # 회사 검색과 제품 목록. 결과가 0건이어도 그대로 있다
-        self.assertIn('if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()))', UI)
+        self.assertIn('else if (!state.total) { out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()));', UI)
+        self.assertIn('out.push(quasiPart(state.quasi)); out.push(base());', UI)     # 의약외품만 가진 회사도 범위 줄은 남는다(상자만 없다)
         self.assertIn('NOLIC = T("완제의약품 허가 없음"', UI)
 
     def test_held_records_are_told_apart_from_none(self):
@@ -730,7 +731,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
 const D = GRM_MEMBER_DATA, now = new Date().toISOString();
 const base = {listProducts: async () => ({total: 2, rows: [{item_seq: '300000001', item_name: '가상정', cancel_name: '정상'}, {item_seq: '300000002', item_name: '가상액', cancel_name: '취하'}]}),
   getNotes: async () => ({}), listSignals: async () => ({sources: [{name: 'a', ok_at: now, kinds: ['own']}], items: []})};
-const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.quasi || []).map(p => [p.seq, p.kind, p.status, p.class_name]), s.dmf];
+const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.quasi || []).map(p => [p.seq, p.kind, p.status, p.class_name]), s.dmf, !!s.quasi_on];
 (async () => {
   const out = [];
   for (const extra of [{}, {listQuasi: async () => { throw new Error('no fn'); }, listDmf: async () => { throw new Error('no fn'); }},
@@ -745,14 +746,16 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         got = json.loads(r.stdout or "null")
         self.assertIsNotNone(got, r.stderr[-800:])
         same = [["300000001", "300000002"], 2, 0]
-        self.assertEqual(got[0], same + [[], []])                     # 원천에 함수가 없다
-        self.assertEqual(got[1], same + [[], []])                     # 248 을 올리기 전 — 실패해도 화면은 지금과 같다
+        self.assertEqual(got[0], same + [[], [], False])              # 원천에 함수가 없다
+        self.assertEqual(got[1], same + [[], [], False])              # 248 을 올리기 전 — 실패해도 화면은 지금과 같다
+        self.assertFalse(got[2][5])                                   # 줄은 왔어도 판을 끝까지 받은 때(synced)가 없으면 문구는 그대로
         self.assertEqual(got[2][:3], same)                            # 의약품 제품·개수는 의약외품으로 늘지 않는다
         self.assertEqual(got[2][3], [["900000001", "quasi", "active", "치약제"], ["900000002", "quasi", "withdrawn", ""]])   # 의약품과 겹친 코드는 빼다
         self.assertEqual(got[2][4], [{"no": "DMF-1", "ingr": "가상성분", "maker": "Plant", "country": "인도", "reg": "2025-03-01"}])
         # 화면: 의약외품이 있을 때만 묶음 제목 둘. 의약외품 묶음은 펼친 채 50개씩. 제품 화면으로 잇지 않는다
-        for s in ('if (quasi.length) add(box, el("h2", { "class": "mc-grp" }, T("의약품 "', 'T("의약외품 " + N(qfound.length) + "개"',
-                  "Math.min(50, qlive.length - filter.qa)", 'ko("span", "mc-p", p.name)', "out.push(dmfSec());", 'if (!l.length) return null;'):
+        for s in ('if (quasi.length && found.length) add(box, el("h2", { "class": "mc-grp" }, T("의약품 "', 'T("의약외품 " + N(list.length) + "개"',
+                  "Math.min(50, qlive.length - filter.qa)", 'ko("b", "mc-qn", p.name)', 'if (!l.length) return null;',
+                  'qa: 50 }', "if (!words.length) add(box, dmfSec());", "if (!state.total && (state.quasi || []).length) { out.push(quasiPart(state.quasi)); out.push(base()); out.push(dmfSec()); }   // 자료 범위는 늘 적는다"):
             self.assertIn(s, UI)
         src = (WEB_DIR / "member/member-company-source.js").read_text(encoding="utf-8")
         for s in ('call("mfds_quasi_items_for_firm"', 'call("mfds_dmf_for_firm"'):
@@ -760,6 +763,32 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         mig = (WEB_DIR / "migrations/248_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
         self.assertNotRegex(mig, r"create or replace function public\.(member_signal_list_for|member_firm_search|mfds_permit_items_for_firm|mfds_permit_item_detail)\(")
         self.assertNotIn("bizrno", mig.lower())
+
+    def test_248_copy_changes_only_after_quasi_data_arrives(self):
+        """의약외품 자료가 끝까지 들어오기 전에는 지금 문구 그대로, 들어온 뒤에는 '의약품 N개'(· 의약외품 M개)와 새 기준 줄."""
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, now = new Date().toISOString();
+const base = {listProducts: async () => ({total: 1, rows: [{item_seq: '300000001', item_name: '가상정', cancel_name: '정상'}]}),
+  getNotes: async () => ({}), listSignals: async () => ({sources: [], items: []})};
+const q = synced => async () => ({total: 1, synced, rows: [{item_seq: '900000001', item_name: '가상치약', cancel_name: '정상'}]});
+(async () => {
+  const on = [];
+  for (const s of [null, '2026-12-31T00:00:00Z']) { globalThis.GRM_MEMBER_SOURCE = {...base, listQuasi: q(s)}; on.push((await D.load({id: 'k' + on.length})).quasi_on); }
+  console.log(JSON.stringify({on, parts: [D.countParts(9, 0, false), D.countParts(9, 63, false), D.countParts(9, 0, true), D.countParts(0, 8, true), D.countParts(9, 63, true), D.countParts(0, 0, true)]}));
+})().catch(e => { console.error(e); process.exit(1); });""", capture_output=True, text=True, encoding="utf-8", timeout=30)
+        got = json.loads(r.stdout or "null")
+        self.assertIsNotNone(got, r.stderr[-800:])
+        self.assertEqual(got["on"], [False, True])
+        self.assertEqual(got["parts"], [[["product", 9]], [["product", 9]],                 # 들어오기 전: 지금처럼 하나(의약외품 수는 모르는 것으로)
+                                        [["drug", 9]], [["quasi", 8]], [["drug", 9], ["quasi", 63]], []])   # 뒤: 따로, 0 은 빼고, 더한 수 없음
+        # 기준 줄 두 문구 — 들어오기 전 문구는 지금과 한 글자도 다르지 않다
+        self.assertIn('T("제품은 완제의약품 허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음"', UI)
+        self.assertIn('state && state.quasi_on ? T("제품은 완제의약품·의약외품 허가 기준. 한약제제·원료의약품은 포함하지 않음"', UI)
+        # 회사 찾기·회사 머리: 들어오기 전에는 '제품 N개'·'허가 제품 N개' 그대로
+        self.assertIn('counts(act, c.quasi, c.quasi_on, "제품 ")', UI)
+        self.assertIn('counts(act, qact, state.quasi_on, "허가 제품 ")', UI)
+        self.assertIn("return { quasi: typeof x.quasi === \"number\" ? x.quasi : null, quasi_on: !!qon,", LIVE_JS)
+        self.assertIn("firm(x, r.quasi_synced)", LIVE_JS)       # 지금 247 찾기 함수는 quasi_synced 를 주지 않는다 → 지금 문구
 
     def test_244_gmp_notice_belongs_to_the_site(self):
         """GMP 고시는 제품이 아니라 제조소에 잇는다. 지난 시행일은 날짜 칸과 차례에만 쓰고 기한으로 세지 않는다."""

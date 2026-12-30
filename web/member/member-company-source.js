@@ -26,8 +26,9 @@
     var seen = {};
     return (list || []).map(function (n) { return { no: n.entp_no || "-", name: n.entp_name }; }).filter(function (n) { return seen[n.no] ? false : (seen[n.no] = true); });
   }
-  function firm(x) {
-    return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: x.former_names || [], total: x.total, active: x.active,
+  // quasi_on: 회사 찾기 함수가 의약외품 판을 끝까지 받았다고 알릴 때만(quasi_synced). 그 전에는 지금 문구
+  function firm(x, qon) {
+    return { quasi: typeof x.quasi === "number" ? x.quasi : null, quasi_on: !!qon, id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: x.former_names || [], total: x.total, active: x.active,
       permits: x.permits !== false, recalls: x.recalls || 0, actions: x.actions || 0,
       certs: x.certs || 0, cert_kinds: x.cert_kinds || [], consigned: typeof x.consigned === "number" ? x.consigned : null,
       entps: numbers(x.numbers),
@@ -54,7 +55,7 @@
     },
     searchCompanies: function (q) {
       return call("member_firm_search", { p_query: q, p_limit: 20 }).then(function (r) {
-        return ((r && r.items) || []).map(firm).filter(function (c) {
+        return ((r && r.items) || []).map(function (x) { return firm(x, r.quasi_synced); }).filter(function (c) {
           if (!c.entps.length) return false;
           found[c.id] = c; return true;
         });
@@ -89,7 +90,7 @@
     getSites: function (c) { return call("member_firm_sites", { p_entp_key: c.id }); },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
     // 248 의약외품·DMF — 고르는 회사의 업체 키로. 248 을 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
-    listQuasi: function (c) { return call("mfds_quasi_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: 500, p_offset: 0 }).then(function (r) { return { total: (r || {}).total || 0, rows: (r || {}).items || [] }; }); },
+    listQuasi: function (c) { return call("mfds_quasi_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: 500, p_offset: 0 }).then(function (r) { return { total: (r || {}).total || 0, synced: (r || {}).synced || null, rows: (r || {}).items || [] }; }); },
     listDmf: function (c) { return call("mfds_dmf_for_firm", { p_entp_key: c.id, p_limit: 200 }).then(function (r) { return { total: (r || {}).total || 0, rows: (r || {}).items || [] }; }); },
     // 등록한 회사는 담은 허가번호로(메일과 같은 범위), 고르는 중인 후보는 업체 키로 미리 본다.
     listSignals: function (c) { return call("member_signal_list", c.id === mine ? {} : { p_entp_key: c.id }).then(function (r) { return r || { sources: [], items: [] }; }); },

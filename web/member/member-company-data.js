@@ -7,6 +7,7 @@
      searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions, certs, cert_kinds[], consigned}]
                                   permits 가 false 면 허가 자료에 없는 업체. 회수·처분을 받았거나(recalls·actions 는 그 건수), 유효한 GMP 적합판정서가 있거나(certs 는 그 수),
                                   사람이 확인한 제조소 명단에 있다(consigned 는 위탁제조업체로 적힌 정상 제품 수, 명단에 없으면 null) (247)
+                                  quasi 는 정상 의약외품 수(모르면 null), quasi_on 은 의약외품 판이 끝까지 들어왔는가(그 전에는 지금 문구) (248 뒤 찾기)
                                   former 는 사람이 확인한 옛 이름. 옛 이름으로 찾아도 지금 이름의 줄 하나가 나온다
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
@@ -19,7 +20,7 @@
        maker null | {entp_name, entp_eng_name, former_names[], basis, evidence_url, checked_on, total, firms, items[{item_seq, item_name, entp_name, several}]}
          위탁제조업체로 적힌 정상 제품. several 이면 제조소가 여럿이라 어느 곳에서 만들었는지 모른다. items 는 200줄까지, 전체 수는 total
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listQuasi(company)           있으면: {total, rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (248). 없거나 실패하면 묶음 없이 지금 화면
+     listQuasi(company)           있으면: {total, synced(끝까지 받은 때, 없으면 null), rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (248). 없거나 실패하면 묶음 없이 지금 화면
      listDmf(company)             있으면: {total, rows:[{dmf_no, ingr_name, maker_name, maker_country, reg_date, reg_date_raw}]} 신청인이 이 회사인 원료 등록(248)
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
@@ -490,6 +491,7 @@
         recount(state);
         return more.then(function (m) {
           var qs = {};
+          state.quasi_on = !!(m[0] && m[0].synced);   // 자료가 실제로 들어온 뒤에만 문구를 바꾼다
           state.quasi = ((m[0] || {}).rows || []).map(function (r) { var x = product(r); x.kind = "quasi"; x.class_name = clean(r.class_name); return x; })
             .filter(function (x) { if (!x.seq || qs[x.seq] || seen[x.seq]) return false; qs[x.seq] = 1; return true; });
           state.dmf = ((m[1] || {}).rows || []).map(function (r) {
@@ -533,8 +535,14 @@
     });
   }
 
+  // 개수 표기: 의약외품 자료가 들어오기 전에는 지금처럼 하나(product). 들어온 뒤에는 의약품·의약외품을 따로, 0 은 빼고. 더한 수는 없다
+  function countParts(drug, quasi, on) {
+    if (!on) return [["product", drug || 0]];
+    return [["drug", drug || 0], ["quasi", quasi || 0]].filter(function (x) { return x[1] > 0; });
+  }
   api.ended = ended;
+  api.countParts = countParts;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, series: series, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, series: series, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status, countParts: countParts };
 })(typeof window === "undefined" ? globalThis : window);

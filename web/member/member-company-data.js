@@ -32,6 +32,10 @@
      다른 회사 회수(236, kind_code case): 한 줄 = 주성분 조합 + 제형. match.case_seqs(성분·제형이 같은 등록 회사 제품)에만 잇는다 — 성분 이름으로 다시 견주지 않는다.
      case_count(회수 수)·case_firms(업체 수)·cases[{title, published, url}](원문, 최근 것부터). title·summary·url 은 가장 최근 회수의 것.
      회사 단위 reach 에 clinical(임상시험)·narcotic(마약류)도 온다(236). 제품에 잇지 않는다.
+     위탁 제조소가 받은 처분(238, consign true): match.seqs 는 그 제조소에 맡긴 제품, several 은 그 가운데 제조소가 여럿인 제품. 어느 제조소에서 만들었는지는 자료에 없다.
+       허가 자료는 지금 것뿐이라 처분 때의 위탁 관계와 다를 수 있다. 화면에 생산이 멈춘다고 적지 않는다.
+     기한 묶음의 만료 예정(238): kind_code cert(자기 GMP 적합판정서 — 제품에 잇지 않고 site 에 업체·제조소)와 reexam(재심사 종료). 공고가 아니라 published 가 없다.
+     원천 줄의 late 가 있으면(한 달에 한 번 받는 자료) 시각이 아니라 그 값으로 밀림을 가르고, 화면의 확인 시각 셈에 넣지 않는다.
      stages 의 due 가 null 이면 공고에 날짜가 없는 단계다. asks 는 회원에게 묻지 않는다 — 갈래 이름과 공지에 적힌 등급을 읽는 데만 쓴다.
    저장: 회원이 남기는 것은 회사 등록, 알림 메일 켬·끔뿐이다(12-30 시그널의 '확인함'은 화면에서 뺐다).
    회사는 한 회사가 가진 업체번호를 모두 묶은 단위다(번호가 둘이면 entps 도 둘, 제품은 둘을 합친다).
@@ -295,6 +299,7 @@
     v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null, slug: "" };
     if (v.visit) v.summary = v.summary_en = "";
     v.own = !!v.visit || v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
+    v.cert = sig.kind_code === "cert"; v.dated = v.cert || sig.kind_code === "reexam";   // 238 공고가 아니라 자료에 적힌 날짜
     v.form = formName((sig.match || {}).form);
     v.plan = deadlines(sig, kstToday());
     // 표와 줄의 이름 — asks 는 묻지 않고 이름만 읽는다. track 은 갈래 이름, 나머지는 공지에 적힌 등급을 부르는 말이다.
@@ -384,10 +389,10 @@
           raw: r[1].items || [], notes: r[2] || {}, docs: r[3], loaded: new Date().toISOString() };
         // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
         var timed = state.sources.filter(function (s) { return s.ok_at !== null; });
-        timed.forEach(function (s) { s.stale = !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
+        timed.forEach(function (s) { s.stale = typeof s.late === "boolean" ? s.late : !(Date.now() - Date.parse(s.ok_at || "") < STALE_MS); });
         state.stale = !timed.length || timed.some(function (s) { return s.stale; });
         // 화면의 확인 시각은 가장 최근 것이 아니라 가장 오래된 것이다. 밀린 자료는 따로 밝히므로 여기서 뺀다.
-        state.checked = timed.filter(function (s) { return !s.stale; }).map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
+        state.checked = timed.filter(function (s) { return !s.stale && typeof s.late !== "boolean"; }).map(function (s) { return s.ok_at || ""; }).sort()[0] || "";
         state.changes = changes(products, kstToday());
         state.covered = covered(state.sources);
         // 원문 주소가 없거나 제품·회사 어디에도 잇지 못한 시그널은 보이지 않는다. 말없이 버리지 않고 건수를 남기고, 그 갈래를 확인하지 못한 것으로 둔다.
@@ -395,7 +400,7 @@
         state.held = held(false); state.held_visits = held(true);
         state.lost = {};
         state.raw = state.raw.filter(function (x) {
-          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit;
+          var v = signalView(x, products), m = x.match || {}, on = v.hits.length || v.ended.length || v.firmwide || v.unlisted || v.visit || v.cert;
           if (on && /^https:\/\//.test(x.url || "")) return true;
           if (!on && (m.actives || m.excipients || m.families)) return false;   // 성분 이름으로 견줘 걸리지 않음 = 해당 없음
           var k = v.ref ? "cases" : v.own ? "own" : v.stages ? "term" : "regs";

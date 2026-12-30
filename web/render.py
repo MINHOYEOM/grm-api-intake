@@ -9808,7 +9808,8 @@ MEMBER_DIR = WEB_DIR / "member"
 def member_company_files() -> list[str]:
     """마이페이지에 실을 파일(싣는 순서). 빈 목록 = 꺼짐. 실제 자료 파일이 없는데 "1" 이면 켜지 않고 알린다 —
     표본이 회원에게 나가는 것도, 스위치 하나 때문에 브리프 배포가 멈추는 것도 막는다."""
-    sources = {"1": ["member-company-source.js"], "local": ["member-company-source.js", "member-company-local.js"],
+    # "1" 에는 브라우저 칸(local 방식)의 회사를 회원이 누를 때만 계정으로 옮기는 member-company-move.js 를 함께 싣는다.
+    sources = {"1": ["member-company-source.js", "member-company-move.js"], "local": ["member-company-source.js", "member-company-local.js"],
                "sample": ["member-company-sample.js"]}.get(MEMBER_COMPANY)
     if not sources or not reactions_enabled():
         return []

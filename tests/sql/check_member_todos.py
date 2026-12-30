@@ -25,6 +25,11 @@ if "--no-mhra" in sys.argv:                    # 243: 239 와 같다
     assert not [t for t in todos if t.signal.startswith("mhra:")], todos
     print("MHRA 줄은 알림 메일에 없다")
     sys.exit(0)
+if "--no-gmp-notice" in sys.argv:              # 244: 목록에는 있고 메일에는 나가지 않는다
+    assert any(s["id"].startswith("gmp:") for s in m["signals"]), "입력에 GMP 고시 줄이 없다"
+    assert not [t for t in todos if t.signal.startswith("gmp:")], todos
+    print("GMP 고시 줄은 알림 메일에 없다")
+    sys.exit(0)
 if "--no-kp" in sys.argv:                      # 241: 지난 고시라 목록에는 있고 메일에는 나가지 않는다
     assert [s for s in m["signals"] if s["id"] == "kp:2026-44"], "입력에 약전 줄이 없다"
     assert not [t for t in todos if t.signal.startswith("kp:")], todos

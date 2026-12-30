@@ -704,6 +704,32 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         for t in ("g.hits.length && !listed", "seqCell(k, c.seqs)", "g.clauses.lines"):
             self.assertIn(t, UI)
 
+    def test_244_gmp_notice_belongs_to_the_site(self):
+        """GMP 고시는 제품이 아니라 제조소에 잇는다. 지난 시행일은 날짜 칸과 차례에만 쓰고 기한으로 세지 않는다."""
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, now = new Date().toISOString(), U = {url: 'https://example.com/x', title: 't', src: '식약처', ref: false, match: {}, kind_code: 'gmp_notice', published: '2023-12-28'};
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 1, rows: [{item_seq: '300000001', item_name: '가상주', cancel_name: '정상'}]}), getNotes: async () => ({}), docPages: async () => null,
+  listSignals: async () => ({sources: [{name: 'a', ok_at: now, kinds: ['own', 'regs', 'term']}], items: [
+    {...U, id: 'gmp:1-1:a', in_force: '2026-12-29', sites: [{site: '가상제약(주), 가상시 1', scope: '무균-일반제제-주사제(주사제)'}]}, {...U, id: 'gmp:1-1:b', sites: []}]})};
+(async () => { const s = await D.load({id: 'x'}), g = s.signals[0];
+  console.log(JSON.stringify([s.signals.map(x => x.id), g.sites.length, g.hits.length, !!g.own, !!g.stages, g.due || null, g.plan.next_due, s.lost, [{published: '2026-06-01'}, g].sort(D.byRule).map(x => x.id || '')])); })().catch(e => { console.error(e); process.exit(1); });""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(json.loads(r.stdout or "null"), [["gmp:1-1:a"], 1, 0, False, False, None, None, {"regs": 1}, ["gmp:1-1:a", ""]], r.stderr[-800:])
+        for t in ("!x.cert && !x.sites", "g.sites ? siteCount(g)", "적합판정서에 적힌 범위", "Scope on the certificate"):
+            self.assertIn(t, UI)
+        body = (WEB_DIR / "migrations/244_member_signal_gmp_notice.sql").read_text(encoding="utf-8").split("begin;", 1)[1]
+        rows = [json.loads(x) for x in re.findall(r"\$j\$(.*?)\$j\$", body, re.S)]
+        self.assertEqual([len(x) for x in rows], [3, 2, 2, 2])
+        fin, api = json.dumps(rows[0], ensure_ascii=False), json.dumps(rows[2], ensure_ascii=False)
+        # 완제와 원료는 자기 부칙만, 별표 조항은 부칙이 따로 정한 완제에만
+        self.assertIn("고시 후 2년이 경과한 날, 별표 1 제8.10호자목 및 제8.13호다목의 개정규정은 고시 후 3년이 경과한 날", fin)
+        self.assertNotIn("무균 원료의약품", fin)
+        self.assertIn("무균 원료의약품 : 고시 후 3년이 경과한 날", api)
+        for t in ("무균 완제의약품", "제8.10호", "제8.13호"):
+            self.assertNotIn(t, api)
+        for t in ("조치 필요", "해당 여부", "준비하세요", "확인하세요"):
+            self.assertNotIn(t, body)
+
     def test_ema_draft_guidance_has_no_deadline(self):
         """EMA 초안 지침의 의견 마감일은 회사의 기한이 아니다. 기한·남은 날수로 세지 않고 표에만 적는다."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
@@ -779,7 +805,7 @@ process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ..
         self.assertEqual(got[1], [True, {"date": "", "site": "", "count": None, "slug": ""}])     # 모르는 지적 수를 0 으로 적지 않는다
         self.assertEqual((got[2], got[3]), ([False, None], [True, None]))             # 다른 회사 실사, 회수
         self.assertIn('return s[x[0]].length || x[0] === "own" && state.covered.own && !state.held;', UI)   # 실사 0 은 적지 않는다
-        self.assertIn("v.firmwide || v.unlisted || v.visit || v.cert;", DATA)                   # 제품이 없어도 빠지지 않는다
+        self.assertIn("v.firmwide || v.unlisted || v.visit || v.cert || v.sites;", DATA)                   # 제품이 없어도 빠지지 않는다
 
     def test_only_the_known_title_shape_is_shortened(self):
         t = "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"

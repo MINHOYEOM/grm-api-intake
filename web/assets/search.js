@@ -191,7 +191,7 @@
   var W = window.GRM_WORDS;
   var compact = W.compact, bareFirm = W.bareFirm, koKey = W.koKey, enWords = W.enWords, spell = W.spell, KO_TAIL = W.KO_TAIL,
     IS_CHO = W.IS_CHO, HAN = W.HAN, TOO_WIDE = W.TOO_WIDE, firmKo = W.firmKo, readNames = W.readNames, nearFirms = W.nearFirms,
-    rankEntities = W.rankEntities, narrow = W.narrow, altsOf = W.altsOf, clauseGroups = W.clauseGroups, buildPlan = W.buildPlan;
+    rankEntities = W.rankEntities, narrow = W.narrow, altsOf = W.altsOf, clauseGroups = W.clauseGroups, buildPlan = W.buildPlan, groupRx = W.groupRx;
   var FN = null, firmIdx = [], SW = null;   // 업체 이름표 · 표기 묶음(부팅 때 W.open 이 건다)
 
   function entityHref(e) {
@@ -885,37 +885,6 @@
     });
   }
 
-  // 표기 → 정규식. 서버(PostgreSQL)와 화면(칠하기)이 같은 기준: 영문은 낱말 단위(여러 낱말이면 끝말의 -ing·-s 를 떼고
-  // 앞머리), 짧은 한글(3자까지)은 낱말 첫머리, 긴 한글은 어디에 붙어 있어도, 한글 띄어쓰기는 무시.
-  function formRx(x) {   // [무리, 정규식] — 무리: e 영문 낱말 첫머리 · h 짧은 한글 첫머리 · k 그 밖의 한글
-    x = x.replace(/\*$/, "");
-    if (/[가-힣]/.test(x)) { /* i18n-ignore */
-      var c = compact(x), solid = !/\s/.test(x) && HAN.test(x) && c.length > 3;
-      var pre = (SW && SW.not_after || {})[c];   // '폴리에틸렌글리콜' 은 에틸렌글리콜이 아니다
-      return [c.length <= 3 ? "h" : "k", (pre ? "(^|[^" + pre + "])" : "") + (solid ? c.split("").map(rxCh).join(" ?") : x.split(/\s+/).map(function (w) { return w.split("").map(rxCh).join(""); }).join(" ?")), c, solid];
-    }
-    var p = x.split(/[\s\-]+/).filter(Boolean), last = p[p.length - 1], tail = "";
-    if (p.length > 1 && last.length > 4) {
-      var st = last.replace(/(?:ing|ies|y|es|s|ed)$/, "");
-      if (st.length >= 4) p[p.length - 1] = st; else tail = "s?($|[^a-z0-9])";
-    } else tail = /\)$/.test(x) ? "" : /s$/.test(x) ? "($|[^a-z0-9])" : "s?($|[^a-z0-9])";
-    return ["e", p.map(function (w) { return w.split("").map(rxCh).join(""); }).join("[ -]+") + tail];
-  }
-  function rxCh(c) { return /[a-z0-9가-힣]/.test(c) ? c : /[\^\]\\"]/.test(c) ? "." : "[" + c + "]"; } /* i18n-ignore */
-  // 같은 무리끼리 앞 조건을 한 번만 적는다 — 줄마다 따로 적으면 서버가 눈에 띄게 느리다.
-  function groupRx(g, enOnly) {
-    var key = enOnly ? "rxe" : "rx";
-    if (g[key] != null) return g[key];
-    var box = { e: [], h: [], k: [] }, seen = {}, n = 0;
-    var f = g.a.filter(function (x) { return !enOnly || !_HANGUL.test(x); }).map(formRx);
-    f.filter(function (x) {   // 띄어 쓴 꼴이 있으면 붙여 쓴 꼴은 그 안에 든다
-      return !(x[3] && f.some(function (y) { return y !== x && !y[3] && y[2] === x[2]; }));
-    }).forEach(function (x) { if (!seen[x[1]] && n < 30) { seen[x[1]] = 1; n++; box[x[0]].push(x[1]); } });
-    var out = [];
-    if (box.e.length) out.push("(^|[^a-z0-9])(" + box.e.join("|") + ")");
-    if (box.h.length) out.push("(^|[^가-힣])(" + box.h.join("|") + ")"); /* i18n-ignore */
-    return (g[key] = out.concat(box.k).join("|"));
-  }
   // 원문 칸의 한글은 식약처 글에만 있다 — 나머지는 영문 표기만 찾는다(느려지지 않게).
   function groupCond(g, shown) {   // shown: 화면에 보이는 말의 글만(첫 화면용 — 훑는 칸이 하나라 빠르다)
     if (shown) return (_isEn ? "finding_text" : "finding_text_ko") + '.imatch."' + (_isEn && groupRx(g, true) || groupRx(g)) + '"';

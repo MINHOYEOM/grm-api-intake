@@ -1040,6 +1040,29 @@
   // trim+lowercase 된 상태로 전달받는다. indexOf 루프로 전 구간을 순회한다.
   // [12-03] 강조 대상 = 검색어 + 같은 뜻으로 함께 찾은 표기(HL_EXTRA). 영숫자 4자 이하 약어(OOS·CAPA)는
   // 낱말 경계에서만(bOOSt 의 oos 를 칠하지 않는다 — 서버 175 와 같은 규칙). 가장 앞·가장 긴 일치를 고른다.
+  function hlExec(re, hay, from) {
+    re.lastIndex = from;
+    var m = re.exec(hay);
+    if (!m || !m[0]) return null;
+    var s = m.index, e = s + m[0].length;
+    if (e - s > 1 && !/[a-z0-9가-힣(]/.test(hay.charAt(s))) s++; /* i18n-ignore */
+    if (e - s > 1 && !/[a-z0-9가-힣)]/.test(hay.charAt(e - 1))) e--; /* i18n-ignore */
+    while (e < hay.length && /[a-z]/.test(hay.charAt(e - 1)) && /[a-z]/.test(hay.charAt(e))) e++;
+    return [s, e - s];
+  }
+  // 나눠 찾은 낱말이 가장 많이 모인 자리(230자 안) — 발췌가 여기서 시작한다. 없으면 -1.
+  function gatherAt(hay) {
+    var marks = [], best = -1, most = 0;
+    HL_RX.forEach(function (re, g) {
+      for (var from = 0, m; marks.length < 400 && (m = hlExec(re, hay, from)); from = m[0] + m[1]) marks.push([m[0], g]);
+    });
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    marks.forEach(function (a, i) {
+      for (var seen = {}, n = 0, k = i; k < marks.length && marks[k][0] <= a[0] + 230; k++) if (!seen[marks[k][1]]) { seen[marks[k][1]] = 1; n++; }
+      if (n > most) { most = n; best = a[0]; }
+    });
+    return best;
+  }
   function _hlFind(hay, query, from) {
     var bestAt = -1, bestLen = 0;
     var terms = (HL_EXTRA && HL_EXTRA.length) ? [query].concat(HL_EXTRA) : [query];
@@ -1057,6 +1080,10 @@
         bestAt = k; bestLen = term.length;
       }
     }
+    (HL_RX || []).forEach(function (re) {   // 나눠 찾은 낱말 — 정규식이 앞뒤로 물고 온 글자는 뺀다
+      var m = hlExec(re, hay, from);
+      if (m && (bestAt === -1 || m[0] < bestAt || (m[0] === bestAt && m[1] > bestLen))) { bestAt = m[0]; bestLen = m[1]; }
+    });
     return [bestAt, bestLen];
   }
   function appendHighlighted(parent, text, query) {
@@ -1125,7 +1152,7 @@
 
   function snippetFor(text, query) {
     if (!query) return null;
-    var idx = _hlFind(text.toLowerCase(), query, 0)[0];   // query 는 호출부에서 trim+소문자(+함께 찾은 표기)
+    var low = text.toLowerCase(), idx = HL_RX.length > 1 && low.indexOf(query) < 0 ? gatherAt(low) : _hlFind(low, query, 0)[0];   // query 는 호출부에서 trim+소문자(+함께 찾은 표기)
     if (idx < SNIPPET_MIN_IDX) return null;        // -1(무일치) 포함 — 전문 그대로
     var start = idx - SNIPPET_LEAD;
     if (start < 0) start = 0;
@@ -2540,6 +2567,7 @@
     var query = state.q.trim().toLowerCase(); // [M10b P1] 하이라이트 검색어(trim+대소문자무시)
     // [12-03] 같은 뜻으로 함께 찾은 표기(서버 needles)도 강조한다 — 띄어 쓴 꼴·붙여 쓴 꼴 둘 다.
     HL_EXTRA = [];
+    HL_RX = (LAST._rx || []).map(function (x) { return new RegExp(x, "g"); });
     (Array.isArray(LAST.needles) ? LAST.needles : []).forEach(function (n) {
       n = String(n || "").toLowerCase();
       if (n.length >= 2 && n !== query) HL_EXTRA.push(n);
@@ -2673,7 +2701,7 @@
   // · 고쳐 찾기는 결과가 0건일 때만, 고친 말로 한 번 더 찾고 그 사실을 알린다(멀쩡한 낱말을 먼저 바꾸지 않는다).
   // · 검색어가 없을 때·본문 전용(?text=1, 용어 카드의 사례 수와 같은 기준)일 때는 종전
   //   findings_search 그대로다(캐시·건수 계약 유지). 175 가 아직 없으면(404) 종전 함수로 돌아간다.
-  var RANKED_OFF = false, LOOKUP_P = null, HL_EXTRA = [], SEARCH_INFO = null;
+  var RANKED_OFF = false, SPLIT_OFF = false, LOOKUP_P = null, HL_EXTRA = [], HL_RX = [], SEARCH_INFO = null;
   var W = window.GRM_WORDS;
   function loadLookup() {
     if (LOOKUP_P) return LOOKUP_P;
@@ -2690,8 +2718,7 @@
   function suggestWords(lk, q) {
     if (!lk || RANKED_OFF || state.text_only) return Promise.resolve([]);
     return W.offers(lk, q, function (word) {
-      var p = W.phrases(lk, word);
-      return fetchRanked(1, p.q, p.alts).then(function (d) { return d.totals.findings; });
+      return askRanked(1, lk, word).then(function (d) { return d.totals.findings; });
     });
   }
 
@@ -2699,14 +2726,12 @@
     var q = state.q.trim();
     if (!q || state.text_only || RANKED_OFF) return fetchSearchPlain(page);
     return loadLookup().then(function (lk) {
-      var p = lk ? W.phrases(lk, q) : { q: q, alts: [], show: [] };
-      return fetchRanked(page, p.q, p.alts).then(function (d) {
+      return askRanked(page, lk, q).then(function (d) {
         var fixed = !d.totals.findings && lk ? W.repair(lk, q) : "";
-        if (!fixed) { d._info = p.show.length ? { alts: p.show } : null; return d; }
-        var p2 = W.phrases(lk, fixed);
-        return fetchRanked(page, p2.q, p2.alts).then(function (d2) {
+        if (!fixed) { d._info = d._show.length ? { alts: d._show } : null; return d; }
+        return askRanked(page, lk, fixed).then(function (d2) {
           if (!d2.totals.findings) { d._info = null; return d; }   // 바꿔도 0건이면 바꿨다고 알리지 않는다
-          d2._info = { fixed: fixed, from: q, alts: p2.show };
+          d2._info = { fixed: fixed, from: q, alts: d2._show };
           return d2;
         });
       });
@@ -2717,20 +2742,33 @@
     });
   }
 
-  function fetchRanked(page, q, alts) {
+  // 검색어 하나를 묻는다. 낱말이 둘 이상이거나 업체 이름이 섞여 있으면 나눈 말(232 의 p_groups·p_firm_keys)도 보낸다.
+  // 232 가 아직 없으면(404) 그 인자를 빼고 다시 묻는다 — 이번 방문 내내.
+  function askRanked(page, lk, q) {
+    var p = lk ? W.phrases(lk, q) : { q: q, alts: [], show: [] }, sp = SPLIT_OFF ? null : W.splitWords(lk, q);
+    var ask = sp ? fetchRanked(page, sp.firms.length && !sp.rx.length ? "" : p.q, p.alts, sp).catch(function (err) {
+      if (!err || err.status !== 404) throw err;
+      SPLIT_OFF = true; sp = null;
+      return fetchRanked(page, p.q, p.alts);
+    }) : fetchRanked(page, p.q, p.alts);
+    return ask.then(function (d) { d._show = p.show; d._rx = sp ? sp.rx : []; return d; });
+  }
+
+  function fetchRanked(page, q, alts, split) {
+    var more = split ? { p_groups: split.rx, p_firm_keys: split.firms } : {};
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, searchAttemptMs()) : null;
     return _fetchT(url.replace(/\/$/, "") + "/rest/v1/rpc/findings_search_ranked", {
       signal: ctl ? ctl.signal : undefined,
       method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(Object.assign(more, {
         p_q: q, p_alts: alts,
         p_source: state.source, p_category: state.category_code, p_month: state.month,
-        p_evidence: state.evidence_level, p_review_status: state.review_status, p_agency: state.agency,
+        p_evidence: state.evidence_level, p_review_status: state.review_status, p_agency: state.agency || (split && split.agency) || "",
         p_sort: state.sort, p_page: page, p_docs_per_page: DOCS_PER_PAGE, p_country: state.country,
         p_orig_lang: state.orig_lang === "en" ? "en" : "", p_text_only: !!state.text_only,
-      }),
+      })),
     }).then(function (r) {
       if (timer) clearTimeout(timer);
       if (!r.ok) {

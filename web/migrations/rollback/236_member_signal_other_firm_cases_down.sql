@@ -1,58 +1,6 @@
--- 235 회원 시그널 — 다른 회사 사례 + 마약류·임상시험 처분을 회사 단위로 (2026-12-30, 미적용, 대표 승인 뒤)
---
--- 시작점: 233 의 member_signal_list_for(운영 본문 md5 fc68b432f3cacc35e0ebab443739385c 와 같은 233 본문). 받는 값·반환 모양·권한·시간 제한은 그대로.
--- 가산만 한다:
---   ① own_scope 에 'clinical'·'narcotic' — 그 회사가 받은 마약류·임상시험 처분이 '회수·처분'에 회사 단위로 나온다(제품에 잇지 않음).
---      운영 12-30: 26건(임상 14·마약류 12) 가운데 허가 자료의 회사와 업체명이 맞는 19건(18곳). 맞지 않는 7건은 모두 임상시험(병원·대학 등).
---   ② 다른 회사 사례(kind_code 'case', ref true): 다른 회사의 품질 회수(12개월) 가운데 주성분 코드 조합이 완전히 같고 제형이 같은
---      등록 회사 정상 제품이 있는 것. 한 줄 = 성분 조합 + 제형, 가장 최근 회수의 제목·사유(공개된 국문 그대로)·원문 + 회수 수·업체 수·원문 목록.
---      등록 회사 자신의 회수(위탁 포함)는 넣지 않는다. 행정처분은 넣지 않는다. 공개된 글이 없는 원문은 넣지 않는다(own 과 같은 조건).
---      화면에만 — 알림 메일(225·236)은 kind_code 'case' 와 match.case_seqs 를 읽지 않는다.
---      운영 12-30 측정(정상 제품 회사 550곳): 해당 202곳, 회사당 줄 수 중앙값 8 · 90% 14 · 최대 20.
---   ③ 새 함수 mfds_item_form(이름, 성상): 제품 이름 끝(과 성상의 서방·장용)으로 읽은 제형. 못 읽으면 null.
---      운영 표본 50개를 성상과 맞춰 보니 이름만으로 틀린 것 1(장용정을 정으로 — 성상으로 고침), 못 읽은 것 2(환제·혈장 — 환은 더함).
---   ④ 회수·행정처분 자료의 kinds 에 'cases' — 이 갈래의 확인 시각은 회수 수집 확인 시각(signal_link)이다.
--- 되돌리기: rollback/235_member_signal_other_firm_cases_down.sql
+-- 236 되돌리기: member_signal_list_for 를 233 본문 그대로, mfds_item_form 을 지운다.
 
 begin;
-
-create or replace function public.mfds_item_form(p_name text, p_chart text default null)
-returns text
-language sql
-immutable
-parallel safe
-set search_path = ''
-as $$
-  -- 235 제품 이름 끝(과 성상)에서 읽은 제형. 못 읽으면 null — 다른 회사 사례에 넣지 않는다.
-  -- 갈려야 하는 쌍: 서방정·정, 장용정·정, 연질캡슐·캡슐, 주사·점안, 점안·점이·점비, 시럽·건조시럽.
-  -- 이름 뒤의 함량·포장 표기와 괄호(성분명·수출명)는 읽지 않는다: 제형 낱말 뒤에 숫자·괄호·공백·끝이 오는 것만 본다.
-  select case
-    when n ~ '점안' then 'eye'
-    when n ~ '점이' then 'ear'
-    when n ~ '점비|비강분무|비강' then 'nasal'
-    when n ~ '흡입' then 'inhal'
-    when n ~ '주사|프리필드|바이알|주(?=[0-9(\s]|$)' then 'inj'
-    when n ~ '질정|질좌|질연질|질크림' then 'vag'
-    when n ~ '좌제|좌약|좌(?=[0-9(\s]|$)' then 'supp'
-    when n ~ '구강붕해' then 'odt'
-    when n ~ '츄어블|저작' then 'chew'
-    when n ~ '발포' then 'eff'
-    when n ~ '서방|지속' or (c ~ '서방' and n ~ '정|캡슐|캅셀') then case when n ~ '캡슐|캅셀' then 'sr-cap' else 'sr-tab' end
-    when n ~ '장용' or (c ~ '장용' and n ~ '정|캡슐|캅셀') then case when n ~ '캡슐|캅셀' then 'ec-cap' else 'ec-tab' end
-    when n ~ '연질캡슐|연질캅셀' then 'softcap'
-    when n ~ '캡슐|캅셀' then 'cap'
-    when n ~ '정(?=[0-9(\sA-Za-z]|$)' then 'tab'
-    when n ~ '환(?=[0-9(\s]|$)' then 'pill'
-    when n ~ '건조시럽' then 'drysyr'
-    when n ~ '크림|연고|겔|로션|외용|도포|스프레이|에어로솔|에어로졸' then 'top'
-    when n ~ '패치|플라스타|카타플라스마|첩부|테이프' then 'patch'
-    when n ~ '시럽|현탁|내용액|엘릭서|액(?=[0-9(\s]|$)' then 'liq'
-    when n ~ '산(?=[0-9(\s]|$)|과립|분말|세립' then 'pow'
-  end
-  from (select regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g') as n, coalesce(p_chart, '') as c) x
-$$;
-revoke all on function public.mfds_item_form(text, text) from public, anon, authenticated;
-grant execute on function public.mfds_item_form(text, text) to service_role;
 
 create or replace function public.member_signal_list_for(p_user uuid, p_entp_key text default null)
 returns jsonb
@@ -124,11 +72,10 @@ as $$
      group by sp.raw_signal_id
   ), own_scope as (
     -- 그 회사가 받은 처분 가운데 제품 이름 없이 회사·적합판정·제형 전체에 미치는 것
-    -- 235: 마약류(narcotic)·임상시험(clinical) 처분도 회사 단위로 잇는다. 제품에는 잇지 않는다(seqs 없음).
     select sc.raw_signal_id, sc.scopes, sc.forms, public.mfds_entp_key(sc.firm_name) as k
       from public.mfds_signal_scope sc
      where sc.source_kind = 'admin-action'
-       and sc.scopes && array['firm', 'gmp_cert', 'dosage_form', 'clinical', 'narcotic']::text[]
+       and sc.scopes && array['firm', 'gmp_cert', 'dosage_form']::text[]
        and public.mfds_entp_key(sc.firm_name) in (select k from fkeys)
   ), own_unlisted as (
     -- 등록 회사 자신의 제품인데 허가 자료에서 이 회사 품목으로 찾지 못한 것: 품목코드가 허가 표에 없거나(223 basis code),
@@ -190,42 +137,6 @@ as $$
   ), own as (
     -- 공개된 글이 하나도 없는 원문은 뺀다(held 로 수만 센다). 겹친 글로 묶인 쪽은 공개된 쪽이 남는다.
     select * from own_all where pub
-  ), mine as (
-    -- 235 다른 회사 사례: 등록 회사의 정상 제품 가운데 주성분 코드 조합과 제형(mfds_item_form)을 읽은 것
-    select p.item_seq, p.entp_key, i.main_codes as codes, public.mfds_item_form(i.item_name, i.chart) as form
-      from prods p join public.mfds_permit_item i on i.item_seq = p.item_seq
-     where btrim(i.cancel_name) = '정상' and cardinality(i.main_codes) > 0
-  ), case_src as (
-    -- 다른 회사의 품질 회수, 공개일 12개월 안. 제품은 코드·이름이 정확히 이어진 것만(basis check 는 넣지 않는다).
-    -- 등록 회사 자신의 회수(위탁 제조로 '내 회사 회수'에 나오는 것 포함 — own_all)는 넣지 않는다. 공개된 글이 있는 원문만.
-    select distinct r.raw_signal_id, r.title, r.published_date, r.official_url, q.entp_key as k, q.main_codes as codes,
-           public.mfds_item_form(q.item_name, q.chart) as form
-      from public.mfds_signal_scope sc
-      join public.raw_signals r on r.raw_signal_id = sc.raw_signal_id
-      join public.mfds_signal_product sp on sp.raw_signal_id = sc.raw_signal_id and sp.basis in ('code', 'name')
-      join public.mfds_permit_item q on q.item_seq = sp.item_seq
-     where sc.source_kind = 'recall-quality'
-       and r.source = 'MFDS' and r.source_kind = 'recall-quality'
-       and r.published_date ~ '^\d{4}-\d{2}-\d{2}$'
-       and r.published_date >= (((now() at time zone 'Asia/Seoul')::date) - 365)::text
-       and cardinality(q.main_codes) > 0
-       and q.entp_key not in (select k from fkeys)
-       and exists (select 1 from mine)
-       and not exists (select 1 from own_all a where a.raw_signal_id = r.raw_signal_id)
-       and exists (select 1 from public.findings f
-                    where f.raw_signal_id = r.raw_signal_id and f.scope_status = 'ok' and f.review_status <> 'rejected'
-                      and (f.finding_text_ko <> '' or f.finding_language = 'KO'))
-  ), case_hit as (
-    -- 주성분 코드 조합이 완전히 같고(성분 하나만 같거나 이름만 비슷한 것은 아니다) 제형이 같은 등록 회사 제품. 제형을 못 읽으면 넣지 않는다.
-    select c.*, m.item_seq as mine_seq, m.entp_key as mine_k,
-           c.form || ':' || array_to_string(array(select x from unnest(c.codes) x order by x), '+') as gk
-      from case_src c join mine m on m.form = c.form and m.codes @> c.codes and m.codes <@ c.codes
-  ), case_grp as (
-    -- 한 줄 = 성분 조합 + 제형. 가장 최근 회수의 제목·사유·원문, 회수 수·업체 수, 같은 등록 회사 제품
-    select h.gk, count(distinct h.raw_signal_id) as n, count(distinct h.k) as firms, max(h.published_date) as latest,
-           (array_agg(h.raw_signal_id order by h.published_date desc, h.raw_signal_id desc))[1] as top_id,
-           jsonb_agg(distinct h.mine_seq) as seqs, jsonb_agg(distinct h.mine_k) as keys
-      from case_hit h group by h.gk
   ), picked as (
     select s.*,
            case when s.match_by = 'families' then s.match_rule
@@ -253,8 +164,7 @@ as $$
                          'kinds', '["term"]'::jsonb, 'ok_at', null),
       -- 앞선 수집이 회수·행정처분 원천을 오류 없이 읽은 시각. 그 뒤 연결까지 끝났을 때만 link_mfds_signal_products.py 가 적는다.
       jsonb_build_object('name', '식약처 회수·행정처분', 'name_en', 'MFDS recalls and administrative actions',
-                         -- 235: 다른 회사 사례(cases)도 같은 회수 수집으로 확인한다
-                         'kinds', '["own", "cases"]'::jsonb,
+                         'kinds', '["own"]'::jsonb,
                          'ok_at', (select st.state -> 'last_ok' ->> 'at' from public.mfds_permit_sync_state st
                                     where st.job = 'signal_link'),
                          'held', (select count(*) from own_all a where not a.pub and not a.dup)),
@@ -330,31 +240,9 @@ as $$
                'observations', case when a.n_pub = a.n_all then a.n_all end)
         from insp_all a
        where a.n_pub > 0
-      union all
-      -- 235 다른 회사 사례: 성분 조합·제형마다 한 줄. 화면에만 보인다 — kind_code 'case' 와 match.case_seqs 는 알림 메일(225)이 읽지 않는다.
-      -- 사유 = 가장 최근 회수의 공개된 국문 글 그대로(새로 요약하거나 묶어 이름 붙이지 않는다). cases = 그 회수들의 원문(최근 것부터).
-      select g.latest::date, 'mfds-case:' || g.gk,
-             jsonb_build_object(
-               'id', 'mfds-case:' || g.gk, 'kind_code', 'case', 'kind', '다른 회사 회수', 'kind_en', 'Recall at another company',
-               'src', '식약처', 'src_en', 'MFDS', 'title', t.title, 'title_en', null,
-               'summary', coalesce((select string_agg(case when f.finding_text_ko <> '' then f.finding_text_ko
-                                                           when f.finding_language = 'KO' then nullif(f.finding_text, '') end,
-                                                      E'\n' order by f.finding_id)
-                                      from public.findings f
-                                     where f.raw_signal_id = g.top_id and f.scope_status = 'ok'
-                                       and f.review_status <> 'rejected'), ''),
-               'summary_en', null, 'published', g.latest,
-               'url', case when t.official_url ~ '^https://' then t.official_url end, 'ref', true,
-               'match', jsonb_build_object('case_seqs', g.seqs),
-               'firm_keys', (select coalesce(jsonb_agg(x order by x), '[]'::jsonb) from jsonb_array_elements_text(g.keys) x),
-               'case_count', g.n, 'case_firms', g.firms,
-               'cases', (select jsonb_agg(jsonb_build_object('title', d.title, 'published', d.published_date,
-                                                             'url', case when d.official_url ~ '^https://' then d.official_url end)
-                                          order by d.published_date desc, d.raw_signal_id desc)
-                           from (select distinct h.raw_signal_id, h.title, h.published_date, h.official_url
-                                   from case_hit h where h.gk = g.gk) d))
-        from case_grp g join public.raw_signals t on t.raw_signal_id = g.top_id
       ) all_items), '[]'::jsonb));
 $$;
+
+drop function if exists public.mfds_item_form(text, text, text, text);
 
 commit;

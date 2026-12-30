@@ -532,7 +532,7 @@
         (kind === "own" || g.kind_code === "case") && long(g) ? [ko("p", "mc-m mc-cl", tx(g, "summary")), el("p", { "class": "mc-m mc-src" }, original(g))]
           : el("p", { "class": "mc-m" }, (kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src"), " ", doc(g), original(g)), body));
   }
-  // 다른 회사 회수(235) — 수는 서버가 센 그대로, 원문은 최근 것부터 모두
+  // 다른 회사 회수(236) — 수는 서버가 센 그대로, 원문은 최근 것부터 모두
   function caseCount(g) {
     var n = g.case_count || 0, f = g.case_firms || 0;
     return T("회수 " + N(n) + "건, 업체 " + N(f) + "곳", cnt(n, "recall") + ", " + N(f) + (f === 1 ? " company" : " companies"));
@@ -680,7 +680,7 @@
   function byName(a, b) { return a.name.localeCompare(b.name, "ko", { numeric: true }); }
   // 회사·제품에 난 것, 기한, 규제, 다른 회사 사례 순.
   function rankOf(x) { return { own: 0, term: 1, regs: 2, cases: 3 }[sortOf(x.sig)]; }
-  // 다른 회사 사례는 서버가 12개월로 자른다(235) — 화면에서 다시 나누지 않는다.
+  // 다른 회사 사례는 서버가 12개월로 자른다(236) — 화면에서 다시 나누지 않는다.
   function recent(p) { return sigs(p); }
   function sigs(p) { return (state.bySeq[p.seq] || []).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
   function ptable(list, withSig) {

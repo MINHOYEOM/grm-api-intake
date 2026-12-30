@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB 에서만 실행한다. 235(다른 회사 사례 + 마약류·임상시험 회사 단위)를 233 위에 얹고 앞뒤를 견준다. 값은 모두 지어낸 것이다.
+-- 별도 빈 테스트 DB 에서만 실행한다. 236(다른 회사 사례 + 마약류·임상시험 회사 단위)를 233 위에 얹고 앞뒤를 견준다. 값은 모두 지어낸 것이다.
 -- 확인: 제형 읽기 쌍 · 성분 조합+제형이 같은 다른 회사 회수만 한 줄로 · 자기 회수·12개월 밖·공개 전·다른 제형·성분 하나만 같음은 빠짐 · 임상·마약류 처분은 회사 단위 · 나머지 그대로 · 되돌리기.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
@@ -48,21 +48,6 @@ $$;
 
 \ir ../../web/migrations/233_mfds_ko_original_text.sql
 
--- 제형 읽기 — 갈려야 하는 쌍과 이름 뒤 함량·포장·괄호
-do $$ begin
-  assert public.mfds_item_form('가상정10밀리그램(가상성분)') = 'tab', 'tab';
-  assert public.mfds_item_form('가상서방정10밀리그램') = 'sr-tab', 'sr-tab';
-  assert public.mfds_item_form('가상정', '흰색 장용 필름코팅정') = 'ec-tab', 'ec by chart';
-  assert public.mfds_item_form('가상정', '흰색 원형 정제') = 'tab', 'plain chart';
-  assert public.mfds_item_form('가상주1그램(수출용)') = 'inj', 'inj';
-  assert public.mfds_item_form('가상점안액0.5%') = 'eye', 'eye';
-  assert public.mfds_item_form('가상점이액') = 'ear', 'ear';
-  assert public.mfds_item_form('가상연질캡슐') = 'softcap' and public.mfds_item_form('가상캡슐') = 'cap', 'caps';
-  assert public.mfds_item_form('가상시럽') = 'liq' and public.mfds_item_form('가상건조시럽') = 'drysyr', 'syrups';
-  assert public.mfds_item_form('가상구강붕해정') = 'odt' and public.mfds_item_form('가상츄어블정') = 'chew', 'odt chew';
-  assert public.mfds_item_form('가상정밀') is null, 'word inside a name';
-  assert public.mfds_item_form('가상혈장') is null and public.mfds_item_form(null) is null, 'unknown';
-end $$;
 
 -- 등록 회사 가상제약(정 {M1}·서방정 {M1}·주사 {M1,M2}·점안 {M2}) · 다른 회사 남의제약·셋째제약
 insert into public.mfds_permit_item (item_seq, item_name, entp_name, entp_key, entp_no, cancel_name, main_codes, chart, content_sha)
@@ -135,11 +120,76 @@ create function t.ids(p_label text) returns text language sql as $$
   select string_agg(i ->> 'id', ',' order by i ->> 'id') from t.items(p_label) i $$;
 
 select t.take('before');
-\ir ../../web/migrations/235_member_signal_other_firm_cases.sql
+\ir ../../web/migrations/236_member_signal_other_firm_cases.sql
+
+-- 제형 읽기 — 갈려야 하는 쌍과 이름 뒤 함량·포장·괄호
+do $$ begin
+  assert public.mfds_item_form('가상정10밀리그램(가상성분)') = 'tab', 'tab';
+  assert public.mfds_item_form('가상서방정10밀리그램') = 'sr-tab', 'sr-tab';
+  assert public.mfds_item_form('가상정', '흰색 장용 필름코팅정') = 'ec-tab', 'ec by chart';
+  assert public.mfds_item_form('가상정', '흰색 원형 정제') = 'tab', 'plain chart';
+  assert public.mfds_item_form('가상주1그램(수출용)') = 'inj', 'inj';
+  assert public.mfds_item_form('가상점안액0.5%') = 'eye', 'eye';
+  assert public.mfds_item_form('가상점이액') = 'ear', 'ear';
+  assert public.mfds_item_form('가상연질캡슐') = 'softcap' and public.mfds_item_form('가상캡슐') = 'cap', 'caps';
+  assert public.mfds_item_form('가상시럽') = 'syrup' and public.mfds_item_form('가상건조시럽') = 'drysyr', 'syrups';
+  assert public.mfds_item_form('가상구강붕해정') = 'odt' and public.mfds_item_form('가상츄어블정') = 'chew', 'odt chew';
+  assert public.mfds_item_form('가상정밀') is null, 'word inside a name';
+  assert public.mfds_item_form('가상혈장') is null and public.mfds_item_form(null) is null, 'unknown';
+end $$;
+
+-- 운영 12-30 전수 점검에서 틀렸던 이름 그대로(이름, 성상, ATC, 주성분 → 제형). 못 읽음은 null.
+create temp table form_case (nm text, chart text, atc text, main text, want text);
+insert into form_case values
+  -- 이름이 '질'로 끝나는 성분·상표 + 정 = 먹는 정제. 질에 쓰는 것은 성상·ATC 로 가르고 다시 제형으로 나눈다
+  ('아리페질정10밀리그램(도네페질염산염수화물)', '노란색의 원형 필름코팅정', 'N06DA02', '[M1]도네페질염산염수화물', 'tab'),
+  ('세프프로질정250밀리그램(세프프로질수화물)', '연주황색의 장방형 필름코팅정', 'J01DC10', '[M1]세프프로질수화물', 'tab'),
+  ('프로비질정200밀리그램(모다피닐)', '백색 또는 거의 백색의 장방형 정제', 'N06BA07', '[M1]모다피닐', 'tab'),
+  ('마스질정(클레마스틴푸마르산염)', '연한 노란색의 정제', 'R06AA04', '[M1]클레마스틴푸마르산염', 'tab'),
+  ('가상질정(클로트리마졸)', '백색 또는 엷은 황색의 장방형 질정', 'G01AF02', '[M1]클로트리마졸', 'vag-tab'),
+  ('가상질연질캡슐(니스타틴)', '연질캡슐형 질좌제', '', '[M1]니스타틴', 'vag-cap'),
+  ('가상질좌제200밀리그램(프로게스테론)', '포탄형 질좌제', 'G03DA04', '[M1]프로게스테론', 'vag-supp'),
+  ('가상질세정액(포비돈요오드)', '', '', '[M1]포비돈요오드', 'vag-sol'),
+  ('가상질크림(에스트리올)', '흰색의 크림제', 'G03CA04', '[M1]에스트리올', 'vag-cream'),
+  ('가상질정(미분화프로게스테론)', '흰색 내지 회백색의 장방형 정제', 'G03DA04', '[M1]미분화프로게스테론', null),
+  ('반질크림(우레아)', '전질균등한 흰색의 크림제', 'D02AE01', '[M1]우레아', 'cream'),
+  ('맨질크림(우레아)', '흰색의 크림제', 'D02AE01', '[M1]우레아', 'cream'),
+  -- 안연고는 피부 연고·점안과 다르다
+  ('가상안연고(오플록사신)', '', '', '[M1]오플록사신', 'eye-oint'),
+  ('가상점안겔(카보머)', '', '', '[M1]카보머', 'eye-gel'),
+  ('아이엔젤톡톡점안액(트레할로스수화물)(1회용)', '', '', '[M1]트레할로스수화물', 'eye'),
+  -- 크림·연고·겔·로션은 서로 다른 제형, 입 안에 쓰는 것은 따로
+  ('가상크림', '', '', '', 'cream'), ('가상연고', '', '', '', 'oint'), ('가상겔', '', '', '', 'gel'), ('가상로션', '', '', '', 'lotion'),
+  ('가상치과용연고(미노사이클린염산염)', '', '', '', 'oral-semi'),
+  ('가상경구용겔(콘드로이틴설페이트나트륨)', '', '', '', 'oral-semi'),
+  ('더브루겔액(시메티콘)', '', '', '', null),
+  ('가스트로겔현탁액(수출용)', '', '', '', 'susp'),
+  ('가상겔패치', '', '', '', 'patch'), ('가상겔카타플라스마', '', '', '', 'cata'), ('가상플라스타', '', '', '', 'plaster'),
+  ('가상스프레이(리도카인)', '', '', '', 'spray'), ('가상인후스프레이(포비돈요오드)', '', '', '', 'oral-spray'),
+  ('가상에어로솔', '', '', '', 'aerosol'),
+  -- 시럽·현탁·건조시럽·현탁용 분말, 산·과립·세립
+  ('가상현탁액', '', '', '', 'susp'), ('가상현탁용분말6mg/mL', '', '', '', 'susp-pow'), ('가상현탁정125밀리그람', '', '', '', 'disp-tab'),
+  ('가상과립', '', '', '', 'gran'), ('가상세립4밀리그램', '', '', '', 'fgran'), ('가상산', '', '', '', 'pow'),
+  -- 코·흡입: 괄호 속 성분(아젤라스틴의 '젤')·상표 속 '나잘'을 제형으로 읽지 않는다
+  ('나자플렉스나잘스프레이(모메타손푸로에이트(미분화), 아젤라스틴염산염)', '', 'R01AD59', '', 'nasal-spray'),
+  ('가상나잘연고(무피로신칼슘수화물)', '', '', '', 'nasal-semi'),
+  ('가상점비액', '', '', '', 'nasal-sol'),
+  ('유나잘탄정5/160밀리그램', '', 'C09DB01', '', 'tab'),
+  ('나잘렌시럽(케토티펜푸마르산염)', '', 'R06AX17', '', 'syrup'),
+  ('가상분무용현탁액(미분화부데소니드)', '', '', '', 'inhal-susp'),
+  ('가상흡입용캡슐150마이크로그램', '', '', '', 'inhal-cap'),
+  -- 그냥 '액'은 먹는 것·바르는 것이 섞여 못 읽음
+  ('가상액', '', '', '', null), ('가상외용액', '', '', '', 'ext-sol'), ('가상내용액', '', '', '', 'oral-sol');
+do $$ declare bad text; begin
+  select string_agg(nm || '→' || coalesce(public.mfds_item_form(nm, chart, atc, main), 'null'), ', ') into bad
+    from form_case where public.mfds_item_form(nm, chart, atc, main) is distinct from want;
+  assert bad is null, 'forms of real names: ' || coalesce(bad, '');
+end $$;
+
 select t.take('after');
-\ir ../../web/migrations/rollback/235_member_signal_other_firm_cases_down.sql
+\ir ../../web/migrations/rollback/236_member_signal_other_firm_cases_down.sql
 select t.take('down');
-\ir ../../web/migrations/235_member_signal_other_firm_cases.sql
+\ir ../../web/migrations/236_member_signal_other_firm_cases.sql
 select t.take('again');
 
 do $$
@@ -176,6 +226,6 @@ begin
   assert (select (member, meta) from t.snap where label = 'again') = (select (member, meta) from t.snap where label = 'after'), 'reapply';
 end $$;
 -- 되돌리기는 제형 함수를 지운다(위 'again' 에서 다시 만들었으므로 여기서 한 번 더 내려 본다)
-\ir ../../web/migrations/rollback/235_member_signal_other_firm_cases_down.sql
+\ir ../../web/migrations/rollback/236_member_signal_other_firm_cases_down.sql
 do $$ begin assert not exists (select 1 from pg_proc where proname = 'mfds_item_form'), 'form function left'; end $$;
 select 'member_signal_cases ok';

@@ -560,7 +560,7 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)
         self.assertIn('T("회사의 회수·처분"', UI)
-        # 235: 마약류·임상시험 처분은 회사에 잇는다 — '확인하지 못한 항목'의 고정 줄은 없다
+        # 236: 마약류·임상시험 처분은 회사에 잇는다 — '확인하지 못한 항목'의 고정 줄은 없다
         self.assertNotIn("마약류·임상시험 처분", UI)
 
     def test_not_checked_lists_only_real_gaps(self):
@@ -642,7 +642,7 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         # 후보의 제품 수는 등록 뒤 첫 화면과 같은 정상 허가 수, 제품 한 건의 시그널 수는 목록과 같은 최근 것.
         self.assertIn("act = c.active == null ? c.total : c.active;", UI)
         self.assertNotIn("N(c.total)", UI)
-        self.assertIn("var hits = recent(p), mats", UI)   # 235: 사례를 나누지 않아 접힌 이전 사례가 없다
+        self.assertIn("var hits = recent(p), mats", UI)   # 236: 사례를 나누지 않아 접힌 이전 사례가 없다
 
     def test_mail_rule_for_reviewed_signals_is_gone(self):
         self.assertNotIn("확인함을 누른 시그널", UI)
@@ -1049,8 +1049,8 @@ class MoveToAccountTest(unittest.TestCase):
 
 
 
-class OtherFirmCases235Test(unittest.TestCase):
-    """235 다른 회사 회수(한 줄 = 성분 조합 + 제형)와 마약류·임상시험 회사 단위."""
+class OtherFirmCases236Test(unittest.TestCase):
+    """236 다른 회사 회수(한 줄 = 성분 조합 + 제형)와 마약류·임상시험 회사 단위."""
 
     def test_case_links_only_the_products_the_server_chose(self):
         got = _pure("""const a = P.product({item_seq: '1', item_name: '가정', cancel_name: '정상', main_ingr_raw: '가'}),

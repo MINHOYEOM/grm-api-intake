@@ -417,7 +417,7 @@ class Request(unittest.TestCase):
 
 
 class OtherFirmCasesNotMailed(unittest.TestCase):
-    """235 다른 회사 회수(kind_code case, match.case_seqs)는 화면에만 — 새 시그널로도 기한으로도 알리지 않는다."""
+    """236 다른 회사 회수(kind_code case, match.case_seqs)는 화면에만 — 새 시그널로도 기한으로도 알리지 않는다."""
 
     def test_case_is_never_a_todo(self):
         s = {"id": "mfds-case:tab:A1", "kind_code": "case", "ref": True, "match": {"case_seqs": [SEQ]}}

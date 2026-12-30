@@ -2,6 +2,10 @@
 --
 -- 앞선 것: 225 member_alert_inputs. 반환 열은 그대로이고 signals 의 각 줄에 칸을 더하기만 한다(가산).
 --   더한 칸: title·title_en·kind·kind_en·src·src_en·published·due — 회원 화면 목록(member_signal_list_for)과 같은 값.
+--   products = {name, name_en, n}: 코드·이름이 정확히 맞은 등록 회사 제품(match.seqs)의 이름 하나(가나다 첫째)와 수.
+--     check_seqs('확인 필요')는 넣지 않는다. 회사 단위 처분·실사·원료 규제는 match.seqs 가 비어 칸이 없다.
+--   12-30: 옛 원칙 '회사·제품·공고 이름은 메일에 넣지 않는다'는 처리방침 예고문에 이 내용이 실리는 것을 전제로 거뒀다.
+--   그대로인 것: 메일 주소(링크)·발송 기록 표·공개 실행 기록에는 이름을 남기지 않는다.
 --   옛 발송 작업은 더한 칸을 읽지 않으므로 배포 순서와 상관없이 돈다.
 -- confirmed 는 늘 빈 배열이다('확인함'을 화면에서 뺐다). 표 member_note 와 그 함수는 그대로 둔다.
 -- 표 member_alert_mail 에는 여전히 제목·본문을 저장하지 않는다(열쇠·건수·시그널 id 만).
@@ -40,7 +44,11 @@ language sql stable security definer set search_path = '' as $$
     coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', g.item -> 'id', 'kind_code', g.item -> 'kind_code', 'match', g.item -> 'match',
           -- 236: 메일의 소식 줄(제목은 원문 그대로, 기관·종류·공개일). 회원 화면 목록과 같은 값이다.
           'title', g.item -> 'title', 'title_en', g.item -> 'title_en', 'kind', g.item -> 'kind', 'kind_en', g.item -> 'kind_en',
-          'src', g.item -> 'src', 'src_en', g.item -> 'src_en', 'published', g.item -> 'published', 'due', g.item -> 'due'))
+          'src', g.item -> 'src', 'src_en', g.item -> 'src_en', 'published', g.item -> 'published', 'due', g.item -> 'due',
+          'products', (select case when count(*) > 0 then jsonb_build_object('name', (array_agg(i.item_name order by i.item_name, i.item_seq))[1],
+                                'name_en', (array_agg(nullif(btrim(i.item_eng_name), '') order by i.item_name, i.item_seq))[1], 'n', count(distinct i.item_seq)) end
+                         from jsonb_array_elements_text(coalesce(g.item #> '{match,seqs}', '[]'::jsonb)) ms(seq)
+                         join public.mfds_permit_item i on i.item_seq = ms.seq)))
         || case when g.item ? 'stages' then jsonb_build_object('stages', g.item -> 'stages') else '{}'::jsonb end)
       from sig g where g.uid = w.uid), '[]'::jsonb),
     coalesce((select jsonb_agg(q.seq) from seqs q join public.mfds_permit_item i on i.item_seq = q.seq

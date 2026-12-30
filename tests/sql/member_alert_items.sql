@@ -21,6 +21,11 @@ select t.eq((select count(*) from public.member_alert_inputs() m, jsonb_array_el
   join jsonb_array_elements(public.member_signal_list_for(:'u') -> 'items') i on i ->> 'id' = s ->> 'id'
   where (select bool_or(t.v(s, k) is distinct from t.v(i, k)) from unnest(array['title', 'title_en', 'kind', 'kind_en', 'src', 'src_en', 'published', 'due']) k)),
   0::bigint, 'the added fields are the list values as they are');
+-- 해당 제품: 코드로 이은 회수에는 그 회사 제품 이름과 수, 회사 단위 처분·이름 없는 회수에는 없다
+select t.eq((select s -> 'products' from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s where s ->> 'id' = 'mfds-raw:a-recall'),
+  jsonb_build_object('name', '가상주', 'n', 1), 'the product line of a recall linked by code');
+select t.eq((select count(*) from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s
+  where s ->> 'id' in ('mfds-raw:a-firm', 'mfds-raw:a-unlisted', 'mfds-raw:a-insp') and s ? 'products'), 0::bigint, 'no product line without a linked product');
 select t.eq(t.fresh(), :'before236', 'what counts as new is unchanged');
 select t.eq((select (row_to_json(m)::jsonb - 'signals' - 'confirmed') from public.member_alert_inputs() m), (:'rest225'::jsonb - 'confirmed'), 'other columns unchanged');
 select t.eq((select m.confirmed from public.member_alert_inputs() m), '[]'::jsonb, 'the reviewed mark is no longer read');

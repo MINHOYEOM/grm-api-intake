@@ -1,8 +1,10 @@
 """회원 알림 메일의 문구와 모양. 바꿀 말은 모두 COPY 에 있다(국문·영문). 발송·계산은 member_alert_service.py.
 
-메일은 등록 회사 자신에게 이어진 규제 소식만 담는다. 소식마다 종류·제목(원문 그대로)·기관·날짜·기한을 적고,
-많으면 MAX_ITEMS 건까지 보이고 나머지는 건수로 적는다. 링크는 마이페이지 하나와 알림 끄기 하나뿐이다
-(주소에 회사·제품·소식을 넣지 않는다). 회원 번호·회사 이름은 메일에 넣지 않는다.
+메일은 등록 회사 자신에게 이어진 규제 소식만 담는다. 소식마다 종류·제목(원문 그대로)·기관·날짜·기한과
+해당 제품(코드·이름이 정확히 맞은 등록 회사 제품 하나와 나머지 수)을 적고, 많으면 MAX_ITEMS 건까지 보이고 나머지는 건수로 적는다.
+12-30 바꿈: 옛 원칙 '회사·제품·공고 이름은 메일에 넣지 않는다'는 처리방침 예고문에 이 내용이 실리는 것을 전제로 거뒀다.
+그대로인 것: 링크는 마이페이지 하나와 알림 끄기 하나뿐이고 주소에 회사·제품·소식·회원 번호를 넣지 않는다.
+발송 기록 표와 공개 실행 기록에는 제목·제품을 남기지 않는다. 영문 값이 없으면 원문(국문) 그대로 두고 지어서 옮기지 않는다.
 """
 from __future__ import annotations
 
@@ -10,7 +12,7 @@ from datetime import date
 from html import escape
 
 # 급한 순서. 메일의 소식 순서와 제목에 쓰는 갈래, 하루 한도가 찼을 때 먼저 보낼 순서가 모두 이것이다.
-KINDS = ("due7", "late", "due30", "due90", "new")
+KINDS = ("due7", "due30", "due90", "new")   # 지난 기한은 보내지 않는다(12-30)
 MAX_ITEMS = 5
 SUBJECT_TITLE = 60            # 제목 줄에 넣는 첫 소식 제목의 글자 수(화면에서만 줄인다)
 
@@ -25,9 +27,9 @@ COPY = {
         "off": "알림 메일 끄기",
         "more": "외 {n}건은 마이페이지에서 볼 수 있습니다.",
         "due": "기한 {date}",
+        "product": "해당 제품: {name}", "product_more": "해당 제품: {name} 외 {n}개",
         "left": ("오늘", "{n}일 남음", "{n}일 지남"),
         # 갈래: (제목 줄·머리에 쓰는 이름, 소식 줄의 꼬리표)
-        "late": ("지난 기한", "지난 기한"),
         "due7": ("기한 7일 전", "기한 7일 안"),
         "due30": ("기한 30일 전", "기한 30일 안"),
         "due90": ("기한 90일 전", "기한 90일 안"),
@@ -41,8 +43,8 @@ COPY = {
         "off": "Turn off alert emails",
         "more": "{n} more on My page.",
         "due": "Due {date}",
+        "product": "Product: {name}", "product_more": "Products: {name} and {n} more",
         "left": ("today", "{n} days left", "{n} days ago"),
-        "late": ("past deadline", "Past deadline"),
         "due7": ("deadline within 7 days", "Due within 7 days"),
         "due30": ("deadline within 30 days", "Due within 30 days"),
         "due90": ("deadline within 90 days", "Due within 90 days"),
@@ -51,7 +53,7 @@ COPY = {
     },
 }
 # 영문 제목 줄의 복수형
-_EN_PLURAL = {"past deadline": "past deadlines", "deadline within 7 days": "deadlines within 7 days",
+_EN_PLURAL = {"deadline within 7 days": "deadlines within 7 days",
               "deadline within 30 days": "deadlines within 30 days", "deadline within 90 days": "deadlines within 90 days",
               "new regulatory update": "new regulatory updates"}
 
@@ -78,8 +80,9 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
           today: str = "", off_token: str = "") -> dict[str, str]:
     """갈래별 건수와 소식 줄 → {subject, html, text}. 순수 함수.
 
-    items: 급한 순서로 놓인 소식 {kind, title, title_en, label, label_en, org, org_en, date, due}.
+    items: 급한 순서로 놓인 소식 {kind, title, title_en, label, label_en, org, org_en, date, due, product, product_en, products}.
     kind 는 KINDS 하나, label 은 소식의 종류(회수·행정처분·재평가 공고 …), org 는 기관, date 는 공개일, due 는 기한(없으면 '').
+    product 는 해당 제품 이름 하나, products 는 해당 제품 수(없으면 0 — 회사 단위 처분·실사·원료 규제는 줄을 넣지 않는다).
     """
     lang = lang if lang in COPY else "ko"
     c = COPY[lang]
@@ -115,11 +118,18 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
             return ""
         return c["due"].format(date=d) + (", " + _left(d, today, c) if today else "")
 
+    def product(x: dict) -> str:
+        name, n = _pick(x, "product", lang), int(x.get("products") or 0)
+        if not name or n < 1:
+            return ""
+        return c["product"].format(name=name) if n == 1 else c["product_more"].format(name=name, n=n - 1)
+
     blocks = "".join(
         '<tr><td style="padding:20px 0;border-bottom:1px solid #E6DFD8">'
         f'<div style="font-size:13px;line-height:1.5;color:#6C6A64"><span style="color:#A14B30;font-weight:600">{e(c[x["kind"]][1])}</span>'
         + "".join(f" · {e(v)}" for v in meta(x)) + '</div>'
         f'<div style="font-size:16px;line-height:1.5;color:#141413;font-weight:600;margin-top:6px">{e(_pick(x, "title", lang))}</div>'
+        + (f'<div style="font-size:14px;line-height:1.5;color:#3D3D3A;margin-top:6px">{e(product(x))}</div>' if product(x) else "")
         + (f'<div style="font-size:14px;line-height:1.5;color:#3D3D3A;margin-top:6px">{e(due(x))}</div>' if due(x) else "")
         + '</td></tr>' for x in few)
     more = c["more"].format(n=rest) if rest else ""
@@ -141,6 +151,8 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
     lines = []
     for x in few:
         lines += ["- " + " · ".join([c[x["kind"]][1], *meta(x)]), "  " + _pick(x, "title", lang)]
+        if product(x):
+            lines.append("  " + product(x))
         if due(x):
             lines.append("  " + due(x))
     text = "\n".join([head, "", *lines, *([""] + [more] if more else []), "", f'{c["cta"]}: {url}', "",

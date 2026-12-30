@@ -6,7 +6,7 @@
   "use strict";
   var doc = root.document, loc = root.location;
   if (!doc || !loc) return;
-  var m = /^#off=([0-9a-fA-F-]{36}\.[A-Za-z0-9_-]{20,80})$/.exec(loc.hash || "");
+  var m = /^#off=([A-Za-z0-9_-]{43})$/.exec(loc.hash || "");
   if (!m) return;
   var token = m[1];
   try { root.history.replaceState(root.history.state, "", loc.pathname + loc.search + "#alerts"); } catch (e) { /* 주소를 못 바꿔도 끄기는 된다 */ }

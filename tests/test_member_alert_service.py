@@ -44,11 +44,11 @@ class NoAnswers(unittest.TestCase):
             days = sorted({x["due"] for x in s["stages"] if x["due"]})
             self.assertTrue(days)
             for d in days:
-                for back, kind in ((90, "due90"), (30, "due30"), (7, "due7"), (0, "due7"), (-1, "late")):
+                for back, kind in ((90, "due90"), (30, "due30"), (7, "due7"), (0, "due7"), (-1, None)):
                     with self.subTest(s["src"], due=d, back=back):
                         day = (datetime.fromisoformat(d) - timedelta(days=back)).date().isoformat()
                         got = {t.unit[1]: t.kind for t in ma.item_todos(s, SEQ, day)}
-                        self.assertEqual(got[d], kind)
+                        self.assertEqual(got.get(d), kind)   # 12-30 지난 기한은 보내지 않는다
                         self.assertEqual(set(got), {x for x in days if ma.bucket(x, day)})
 
     def test_next_due_of_the_shared_cases_is_always_told(self):
@@ -91,25 +91,25 @@ class When(unittest.TestCase):
         return out
 
     def test_once_each_at_90_30_7_and_the_day_after(self):
+        # 12-30 기한마다 90·30·7일 전 각 한 번. 지난 뒤에는 보내지 않는다.
         self.assertEqual(self.walk("2026-12-28", 400), [
             ("2026-12-31", {"due90": 1}), ("2027-03-01", {"due30": 1}), ("2027-03-24", {"due7": 1}),
-            ("2027-04-01", {"late": 1, "due90": 1}), ("2027-05-31", {"due30": 1}), ("2027-06-23", {"due7": 1}),
-            ("2027-07-01", {"late": 1}), ("2027-10-02", {"due90": 1}), ("2027-12-01", {"due30": 1}),
-            ("2027-12-24", {"due7": 1}), ("2028-01-01", {"late": 1})])
+            ("2027-04-01", {"due90": 1}), ("2027-05-31", {"due30": 1}), ("2027-06-23", {"due7": 1}),
+            ("2027-10-02", {"due90": 1}), ("2027-12-01", {"due30": 1}), ("2027-12-24", {"due7": 1})])
 
     def test_a_missed_run_is_caught_the_next_day(self):
         got = self.walk("2027-05-01", 70, skip=("2027-05-01", "2027-05-31", "2027-07-01"))
-        self.assertEqual([d for d, _ in got], ["2027-05-02", "2027-06-01", "2027-06-23", "2027-07-02"])
+        self.assertEqual([d for d, _ in got], ["2027-05-02", "2027-06-01", "2027-06-23"])
 
     def test_deadlines_before_joining_stay_on_the_page(self):
         m = dict(self.m, since="2027-04-10")
         self.assertEqual(kinds(m, "2027-04-10"), {"due90": 1})
-        self.assertEqual(kinds(dict(m, since="2027-03-31"), "2027-04-10"), {"late": 1, "due90": 1})
+        self.assertEqual(kinds(dict(m, since="2027-03-31"), "2027-04-10"), {"due90": 1})   # 등록 때 이미 지난 기한도, 그 뒤 지난 기한도 없다
 
     def test_adding_a_company_keeps_the_past_deadline_of_the_other(self):
-        """2027-03-31 기한이 지난 뒤 다른 회사를 더해도 기존 회사 품목의 '지난 다음 날' 알림은 남고, 새 회사 품목은 나가지 않는다."""
+        """12-30 지난 기한은 누구에게도 보내지 않는다 — 회사를 더해도, 먼저 등록한 회사여도."""
         m = dict(self.m, since="2027-04-01")
-        self.assertEqual(kinds(dict(m, starts={SEQ: "2027-01-01"}), "2027-04-01").get("late"), 1)
+        self.assertNotIn("late", kinds(dict(m, starts={SEQ: "2027-01-01"}), "2027-04-01"))
         self.assertNotIn("late", kinds(dict(m, starts={SEQ: "2027-04-01"}), "2027-04-01"))
         self.assertNotIn("late", kinds(m, "2027-04-01"))
 
@@ -130,7 +130,7 @@ class When(unittest.TestCase):
         sid = self.m["signals"][0]["id"]
         plain, stages = self.m, self.m["signals"][0]["stages"]
         self.m["signals"][0]["stages"] = [x for x in stages if x["due"] == "2027-06-30"]
-        want = [{"due90": 1}, {"due30": 1}, {"due7": 1}, {"late": 1}]
+        want = [{"due90": 1}, {"due30": 1}, {"due7": 1}]
         for confirmed in ([], [{"signal": sid, "day": "2027-04-01"}]):
             self.m = dict(plain, confirmed=confirmed)
             self.assertEqual([k for _, k in self.walk("2027-04-01", 120)], want)
@@ -158,7 +158,7 @@ class When(unittest.TestCase):
     def test_pruned_records_do_not_come_back(self):
         """1년 뒤 기록이 지워져도(told 가 비어도) 옛 기한을 다시 알리지 않는다."""
         self.assertLess(ma.STALE_DAYS, 365)
-        self.assertEqual(kinds(self.m, "2027-07-02"), {"late": 2})
+        self.assertEqual(kinds(self.m, "2027-07-02"), {})   # 6-30 기한이 지난 다음 날 — 보내지 않는다
         self.assertEqual(kinds(self.m, "2029-07-02"), {})
 
 
@@ -180,7 +180,8 @@ class Copy(unittest.TestCase):
             self.assertNotRegex(mail["subject"] + mail["html"] + mail["text"], bad)
 
     def test_most_urgent_first(self):
-        self.assertIn("지난 기한", mc.build({"new": 3, "late": 1}, lang="ko", site_base_url="https://x.test")["subject"])
+        self.assertTrue(mc.build({"new": 3, "due30": 1}, lang="ko", site_base_url="https://x.test")["subject"].startswith("기한 30일 전 1건"))
+        self.assertNotIn("late", mc.KINDS)                   # 12-30 지난 기한 갈래 없음
 
 
 class FakeStore:
@@ -494,6 +495,49 @@ class MailItems(unittest.TestCase):
         self.assertIn("from public.member_note", down)
 
 
+class ProductLine(unittest.TestCase):
+    """12-30 소식 줄 제목 아래 '해당 제품: 이름 외 N개' — 정확히 이은 제품이 있을 때만."""
+
+    def item(self, **kw):
+        return dict({"kind": "new", "title": "회수 공고", "label": "회수", "org": "식약처", "date": "2027-06-20", "due": ""}, **kw)
+
+    def test_one_name_and_the_rest_as_a_number(self):
+        ko = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(product="예시정 5밀리그램", products=3)])
+        self.assertIn("해당 제품: 예시정 5밀리그램 외 2개", ko["html"])
+        self.assertIn("  해당 제품: 예시정 5밀리그램 외 2개", ko["text"])
+        one = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(product="예시정", products=1)])
+        self.assertIn("해당 제품: 예시정<", one["html"])
+        en = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
+                      items=[self.item(title_en="Recall", product="예시정", product_en="Examplet", products=2)])
+        self.assertIn("Products: Examplet and 1 more", en["html"])
+        raw = mc.build({"new": 1}, lang="en", site_base_url="https://x.test", items=[self.item(title_en="Recall", product="예시정", products=1)])
+        self.assertIn("Product: 예시정", raw["html"])       # 영문 이름이 없으면 원문 그대로, 지어서 옮기지 않는다
+
+    def test_no_line_without_a_linked_product(self):
+        for kw in ({}, {"product": "", "products": 2}, {"product": "예시정", "products": 0}):
+            mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test", items=[self.item(**kw)])
+            self.assertNotIn("해당 제품", mail["html"] + mail["text"], kw)
+
+    def test_service_passes_the_product_of_the_signal(self):
+        m = member(_sig(0, products={"name": "가상정 10밀리그램", "n": 2}), seen=[], signals=[_sig(0, products={"name": "가상정 10밀리그램", "n": 2}), _sig(1)])
+        left = ma.pending(ma.member_todos(m, "2027-06-29"), set())
+        items = {x["title"]: x for x in ma.mail_items(left, m["signals"])}
+        self.assertEqual((items["가상정 0 회수"]["product"], items["가상정 0 회수"]["products"]), ("가상정 10밀리그램", 2))
+        self.assertEqual(items["가상정 1 회수"]["products"], 0)
+
+    def test_names_never_reach_the_mail_record(self):
+        sig = _sig(0, products={"name": "가상정 10밀리그램", "n": 1})
+        st, ml = FakeStore([member(sig, seen=[], signals=[sig])]), FakeMailer()
+        rep = ma.run(st, ml, send=True, now=NOW)
+        self.assertIn("가상정 10밀리그램", ml.sent[0][1]["html"])
+        self.assertNotIn("가상정", str(st.rows) + json.dumps(rep, ensure_ascii=False))
+
+    def test_236_takes_exact_links_only(self):
+        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+        body = sql[sql.index("'products'"):]
+        self.assertIn("'{match,seqs}'", body[:900])
+        self.assertNotIn("check_seqs", body[:900])
+
 OFF_VECTOR = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # supabase/functions/member-alert-off/logic_test.ts 와 같다
 
 
@@ -502,7 +546,7 @@ class OffInOneStep(unittest.TestCase):
 
     def test_token_matches_the_edge_function(self):
         uid = "00000000-0000-4000-8000-000000000001"
-        self.assertEqual(ma.off_token(uid, "s3cret"), uid + "." + OFF_VECTOR)
+        self.assertEqual(ma.off_token(uid, "s3cret"), OFF_VECTOR)   # 회원 번호가 열쇠에 없다
         self.assertEqual(ma.off_token(uid, ""), "")
 
     def test_footer_link_keeps_the_token_after_the_hash(self):
@@ -517,8 +561,10 @@ class OffInOneStep(unittest.TestCase):
         st, ml = FakeStore([copy.deepcopy(m)]), FakeMailer()
         ma.run(st, ml, send=True, now=NOW, off_secret="s3cret", off_base="https://db.test")
         mail = ml.sent[0][1]
-        self.assertEqual(mail["off_url"], f"https://db.test/functions/v1/member-alert-off?t={UID}.{ma.off_token(UID, 's3cret').split('.', 1)[1]}")
-        self.assertIn("#off=" + UID + ".", mail["html"])
+        tok = ma.off_token(UID, "s3cret")
+        self.assertEqual(mail["off_url"], f"https://db.test/functions/v1/member-alert-off?t={tok}")
+        self.assertIn("#off=" + tok + '"', mail["html"])
+        self.assertNotIn(UID, mail["html"] + mail["text"] + mail["off_url"])
         st, ml = FakeStore([copy.deepcopy(m)]), FakeMailer()
         ma.run(st, ml, send=True, now=NOW)
         self.assertNotIn("off_url", ml.sent[0][1])

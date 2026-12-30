@@ -987,7 +987,7 @@ globalThis.fetch = (u, o) => { calls.push([u, o]); return Promise.resolve({ ok: 
 
 
 class MailOffTest(unittest.TestCase):
-    TOKEN = "00000000-0000-4000-8000-000000000001.bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"
+    TOKEN = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # 서명뿐 — 회원 번호가 주소에 없다
 
     def run_off(self, hash_, lang="ko", ok=True):
         code = f"const LANG={json.dumps(lang)}, HASH={json.dumps(hash_)}, OK={json.dumps(ok)};" + OFF_RUN % OFF_JS
@@ -1009,7 +1009,7 @@ class MailOffTest(unittest.TestCase):
         self.assertTrue(out["btnLeft"])
 
     def test_other_addresses_do_nothing(self):
-        for h in ("", "#alerts", "#off=", "#off=abc.def", "#signals"):
+        for h in ("", "#alerts", "#off=", "#off=abc.def", "#signals", "#off=00000000-0000-4000-8000-000000000001.bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"):
             out = self.run_off(h)
             self.assertEqual((out["shown"], out["replaced"], out["calls"]), (False, None, []), h)
 

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T03:47:09Z",
+ "generated_at": "2026-12-30T04:04:20Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52673725630,
-    "status": "queued",
-    "conclusion": "",
+    "databaseId": 52675752207,
+    "status": "completed",
+    "conclusion": "failure",
     "event": "pull_request",
-    "createdAt": "2026-12-30T03:47:03Z",
-    "updatedAt": "2026-12-30T03:47:03Z",
-    "headBranch": "automation/news-auto-52673399833",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52673725630"
+    "createdAt": "2026-12-30T04:02:46Z",
+    "updatedAt": "2026-12-30T04:03:34Z",
+    "headBranch": "data/wl-term-quotes-1230",
+    "displayTitle": "인용: 경고서한 용어 묶음에 맞춘 고침 (main 에 바로 합치지 않음 · 갱신 묶음 start_ref 용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52675752207"
    },
    {
-    "databaseId": 52672663633,
+    "databaseId": 52675727925,
     "status": "in_progress",
     "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T03:39:07Z",
-    "updatedAt": "2026-12-30T03:41:27Z",
-    "headBranch": "claude/mfds-ko-original-233",
-    "displayTitle": "233: 국문 칸이 빈 식약처 공개 글을 업체 이력·회원 시그널에서 원문으로 보인다 (미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52672663633"
-   },
-   {
-    "databaseId": 52672587786,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T03:38:33Z",
-    "updatedAt": "2026-12-30T03:46:10Z",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-30T04:02:35Z",
+    "updatedAt": "2026-12-30T04:02:44Z",
     "headBranch": "main",
-    "displayTitle": "232: 지적 검색이 두 낱말을 나눠 모두 든 글을 찾는 함수 (운영 미적용) (#2920)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52672587786"
+    "displayTitle": "GRM Web Deploy",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52675727925"
    },
    {
-    "databaseId": 52672128700,
+    "databaseId": 52675705221,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-30T04:02:25Z",
+    "updatedAt": "2026-12-30T04:02:37Z",
+    "headBranch": "main",
+    "displayTitle": "마이페이지: GRM_MEMBER_COMPANY=local — 회사 선택을 브라우저에만(회원 저장 함수 0회) (#2931)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52675705221"
+   },
+   {
+    "databaseId": 52674249132,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T03:35:07Z",
-    "updatedAt": "2026-12-30T03:41:56Z",
-    "headBranch": "claude/member-company-local-1230",
-    "displayTitle": "마이페이지: GRM_MEMBER_COMPANY=local — 회사 선택을 브라우저에만(회원 저장 함수 0회)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52672128700"
+    "createdAt": "2026-12-30T03:51:05Z",
+    "updatedAt": "2026-12-30T03:58:57Z",
+    "headBranch": "claude/search-wide-first-1230",
+    "displayTitle": "통합 검색: 아주 넓은 말도 첫 글을 먼저 보이기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52674249132"
    },
    {
-    "databaseId": 52670139778,
+    "databaseId": 52674244458,
     "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T03:20:38Z",
-    "updatedAt": "2026-12-30T03:32:50Z",
-    "headBranch": "main",
-    "displayTitle": "통합 검색: 낱말·조항 검색을 search_term_rows 한 번으로 묻는다 (231 을 쓰는 화면) (#2930)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52670139778"
+    "conclusion": "failure",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T03:51:03Z",
+    "updatedAt": "2026-12-30T03:52:07Z",
+    "headBranch": "data/wl-term-quotes-1230",
+    "displayTitle": "인용: 경고서한 용어 묶음에 맞춘 고침 (main 에 바로 합치지 않음 · 갱신 묶음 start_ref 용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52674244458"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52675736525,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T04:02:39Z",
+    "updatedAt": "2026-12-30T04:03:03Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52675736525"
+   },
+   {
     "databaseId": 52673615483,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52668197961"
-   },
-   {
-    "databaseId": 52666705860,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T02:55:25Z",
-    "updatedAt": "2026-12-30T02:56:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52666705860"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52674030726,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T03:49:25Z",
+    "updatedAt": "2026-12-30T04:00:40Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 국문 1,592글의 용어와 말투를 맞춘다 (초안, 합치면 운영 적용) (#2935)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52674030726"
+   },
    {
     "databaseId": 52663936262,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "483 지적 번호를 저장 원문대로 바로잡고 뜻이 틀린 국문 표제 2건을 고친다 (#2913)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653862346"
-   },
-   {
-    "databaseId": 52650976913,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T01:02:02Z",
-    "updatedAt": "2026-12-30T01:03:08Z",
-    "headBranch": "main",
-    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-30 (#2916)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52650976913"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

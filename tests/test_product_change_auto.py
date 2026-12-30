@@ -55,6 +55,47 @@ FINAL = doc(LAW, "(1) 행정예고(’26. 6. 19 .∼’26. 7. 9.) (2) 규제심�
             id="data0008-1", kind="notice-final", date="2026-07-21", url="https://www.mfds.go.kr/brd/m_207/view.do?seq=1")
 
 
+class Confirmed(unittest.TestCase):
+    """사람이 원문과 허가 문서를 보고 확인한 글(product_change_reviews.json 의 link)."""
+    LINK = {"doc": "data0008-7", "notice": "2026-90", "kind": "의약품 표준제조기준", "kind_en": "Standard", "quotes": [{"at": "제3장", "text": "8) 새 주의사항(클로바잠 함유제제)"}, {"at": "부칙 제2조", "text": "② 3개월 이내에 적합하도록 하여야 한다."}],
+            "targets": [{"seq": "200000001", "name": "가상클로바잠정 10밀리그램", "ingredient": "클로바잠", "notes": ["제3장 8) 클로바잠"]}]}
+    TITLE = "「의약품 표준제조기준」 일부개정고시 (제2026-90호, 2026. 12. 1.)"
+
+    def judge(self, text="8) 새 주의사항 (클로바잠 함유제제)\n② 3개월  이내에 적합하도록 하여야 한다.", seqs=("200000001",), title=TITLE, name=None, **k):
+        t = [{**self.LINK["targets"][0], "seq": s, **({"name": name} if name else {})} for s in seqs]
+        return r.confirmed(doc(title, text, id="data0008-7", kind="notice-final", **k), PERMITS, {**self.LINK, "targets": t})
+
+    def test_only_what_was_confirmed_and_is_still_true(self):
+        res = self.judge(seqs=("200000001", "200000002", "200000003", "299999999"))
+        self.assertEqual((res.verdict, [(t.seq, t.via, t.role) for t in res.targets]), ("auto", [("200000001", ("제3장 8) 클로바잠",), "note")]))
+        self.assertEqual(len(res.unlinked), 3)                               # 취하, 성분이 다름, 없는 품목
+        self.assertEqual(res.summary, "제3장 8) 새 주의사항(클로바잠 함유제제)\n부칙 제2조 ② 3개월 이내에 적합하도록 하여야 한다.")
+        for bad in (dict(text="8) 새 주의사항(클로바잠 함유제제)"), dict(title=self.TITLE.replace("2026-90", "2026-91")), dict(name="다른이름정"),
+                    dict(complete=False), dict(url="https://example.com/1")):
+            self.assertEqual(self.judge(**bad).verdict, "hold", bad)
+
+    def test_goes_out_even_after_the_issue_told_it(self):
+        d = doc(self.TITLE, "\n".join(q["text"] for q in self.LINK["quotes"]), id="data0008-7", kind="notice-final")
+        read = {"board": lambda s, t, skip: ([] if skip(d) else [d], []), "fr": lambda s, t: [], "stored": lambda s: [], "renewal": not_applied}
+        for links, sent, held in (({}, 0, ["data0008-7"]), ({"data0008-7": self.LINK}, 1, [])):
+            db = FakeDb()
+            with mock.patch.object(a, "screen_ready", return_value=True), mock.patch.object(a.pcc, "confirmed_links", return_value=links):
+                out = a.run(db, apply=True, today=TODAY, readers=read, intake=INTAKE)
+                self.assertEqual((len(db.sent), out["held"]), (sent, held))
+                db = FakeDb({"rules": a.rules_print()})
+                out = a.run(db, apply=True, today=TODAY, readers=read, intake=INTAKE, told="| `data0008-7` | a | b | c |")
+                self.assertEqual(len(db.sent), sent)
+        sig = db.sent[0][0]["signal"]
+        self.assertEqual((sig["match_rule"]["role"], sig.get("due"), sig["url"]), ("note", None, d.url))
+
+    def test_the_file_says_no_judgement(self):
+        link = a.pcc.confirmed_links(a.pcc.load_reviews())["data0008-15185"]
+        self.assertEqual(len(link["targets"]), 31)
+        for t in link["targets"]:
+            self.assertRegex(t["notes"][0], r"^제\d+장 .+: 성분, 효능·효과, (?:1일 양이|농도가) 이 장의 기준과 같은 품목$")
+            self.assertIn(t["ingredient"], t["notes"][0])
+
+
 class Unmatched(unittest.TestCase):
     def test_rows_without_a_product_are_told_once_and_do_not_mute_the_notice(self):
         d = doc("2026년 2월 대조약 선정 및 변경 공고", "(2026.2.26. 기준)\n연번\t업체명\t제품명\t비고\n1\t가상제약\t가상클로바잠정10밀리그램\t대조약 취소\n2\t다른제약\t없는정", id="ntc0004-1")

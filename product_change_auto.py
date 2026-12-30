@@ -118,7 +118,7 @@ def board_pages(page_dir: str, since: dt.date, get: Callable[[str], bytes]) -> l
 def needs_text(title: str) -> bool:
     """본문·붙임까지 읽어야 판정되는 글(품목 목록·성분 고시)."""
     return bool(rules.REFERENCE_DRUG.search(title) or rules.DUR_RULE.search(title) or rules.DUR_INFO.search(title)
-                or rules.ESSENTIAL.search(title) or rules.MEASURE.search(title) or rules.BIO_STANDARD.search(title)
+                or rules.ESSENTIAL.search(title) or rules.MEASURE.search(title) or rules.BIO_STANDARD.search(title) or rules.OTC_STANDARD.search(title)
                 or rules.NOTICE_LIST.search(title) and "공고" in title)
 
 
@@ -689,7 +689,8 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     out: dict[str, Any] = {"apply": apply, "rule_version": RULE_VERSION, "late": late, "error": ""}
 
     reviews = pcc.load_reviews()
-    reviewed, read_no = pcc.reviewed_docs(reviews), pcc.reviewed_notices(reviews)
+    links = pcc.confirmed_links(reviews)            # 품목까지 확인한 글. 이어지지 않으면 이슈로 알려야 하므로 '확인을 끝낸 글'에서 뺀다
+    reviewed, read_no = pcc.reviewed_docs(reviews) - set(links), pcc.reviewed_notices(reviews)
     seen_no = set(read_no)
     known = pcc.known_notices()
     loaded = db.loaded()
@@ -710,7 +711,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
             src[name] = {"ok_at": now, "until": today.isoformat()}
 
     def board(since: dt.date) -> tuple[list[Doc], str]:
-        got, missing = rd["board"](since, today, lambda d: done(d) or not reread and f"`{d.id}`" in told)
+        got, missing = rd["board"](since, today, lambda d: done(d) or not reread and d.id not in links and f"`{d.id}`" in told)
         return got, "; ".join(missing)
 
     attempt("board", board)
@@ -724,7 +725,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     before = told_rows(told)
     told_no = {n for i, x in before.items() if (n := rules.kp_notice(told_doc(i, x))[1])}
     for d in {d.id: d for d in docs}.values():
-        r = rules.judge(d, permits)
+        r = rules.confirmed(d, permits, links[d.id]) if d.id in links else rules.judge(d, permits)
         if r.verdict == "auto":
             auto.append((d, r))
         elif r.verdict == "hold" and d.id not in reviewed:
@@ -794,7 +795,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         db.set_state({"sources": src, "last_ok": last, "rules": state.get("rules", "") if "board" in late else rules_print()})
     new = [(d, r) for d, r in held if f"`{d.id}`" not in told]
     out["new_held"] = [d.id for d, _r in new]
-    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title", "monograph") and r.unlinked]
+    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title", "monograph", "confirmed") and r.unlinked]
     fresh = [(d, r) for d, r in unmatched if _unmatched_line(d, r) not in told]
     out["markdown"] = markdown(new, late, fresh) if new or fresh else ""
     finished = reviewed | known | loaded | skipped

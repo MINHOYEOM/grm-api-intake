@@ -125,11 +125,21 @@ def load_reviews(path: Path = REVIEWS) -> dict[str, Any]:
             raise ValueError(f"{it['id']}: 원문을 읽은 근거 없이 {it['status']} 로 둘 수 없다")
         if it.get("due") and not it.get("due_source"):
             raise ValueError(f"{it['id']}: 기한에는 근거 문서가 있어야 한다")
+        if link := it.get("link"):
+            seqs = [t["seq"] for t in link["targets"]]
+            if link["doc"] not in it["docs"] or it["status"] != "ready" or not link["quotes"] or not all(q["at"] and q["text"] for q in link["quotes"]) or not seqs or len(set(seqs)) != len(seqs) \
+                    or not all(re.fullmatch(r"\d{9}", t["seq"]) and t["name"] and t["ingredient"] and t["notes"] for t in link["targets"]):
+                raise ValueError(f"{it['id']}: 품목을 이으려면 읽은 글, 원문 문장, 겹치지 않는 품목기준코드와 까닭이 있어야 한다")
     return doc
 
 
 def reviewed_docs(doc: dict[str, Any]) -> set[str]:
     return {d for it in doc["items"] for d in it.get("docs", [])}
+
+
+def confirmed_links(doc: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """{글: 확인한 문장과 품목}. product_change_auto 가 이 품목만 잇는다."""
+    return {it["link"]["doc"]: it["link"] for it in doc["items"] if it.get("link")}
 
 
 def reviewed_notices(doc: dict[str, Any]) -> set[str]:

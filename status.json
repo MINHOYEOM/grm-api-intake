@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T01:51:21Z",
+ "generated_at": "2026-12-30T01:58:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52657603402,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T01:48:44Z",
-    "updatedAt": "2026-12-30T01:50:41Z",
+    "updatedAt": "2026-12-30T01:58:03Z",
     "headBranch": "main",
     "displayTitle": "화면 갱신 묶음을 멈춘 시험 3개를 고친다 (조항 사례 지문 · 지적 차례) (#2919)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657603402"
@@ -252,11 +252,11 @@
    },
    {
     "databaseId": 52657175099,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T01:45:36Z",
-    "updatedAt": "2026-12-30T01:46:49Z",
+    "updatedAt": "2026-12-30T01:51:41Z",
     "headBranch": "claude/search-fn-227",
     "displayTitle": "231: 통합 검색 함수(한 번에 답하고 저장) + 뜻이 다른 용어 연결 55건 삭제 (미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657175099"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52658849344,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T01:58:05Z",
+    "updatedAt": "2026-12-30T01:58:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52658849344"
+   },
+   {
     "databaseId": 52657642947,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52652139416"
-   },
-   {
-    "databaseId": 52644672810,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T00:19:25Z",
-    "updatedAt": "2026-12-30T00:19:48Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52644672810"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52658473028,
+    "status": "pending",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-30T01:55:15Z",
+    "updatedAt": "2026-12-30T01:55:15Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 읽다가 걸리는 국문 제목 1000건 고침 (초안, 대표 승인 뒤 적용) (#2854)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52658473028"
+   },
    {
     "databaseId": 52657212464,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "식약처 실사: 쪽이 갈려 끊긴 지적 3건의 뒷부분을 잇는다 (#2901)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52550785600"
-   },
-   {
-    "databaseId": 52451336143,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-29T04:47:07Z",
-    "updatedAt": "2026-12-29T04:59:03Z",
-    "headBranch": "main",
-    "displayTitle": "식약처 행정처분: 표기를 식약처 표기(○○○)로 맞춤 (#2897)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52451336143"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

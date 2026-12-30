@@ -35,6 +35,7 @@
      위탁 제조소가 받은 처분(238, consign true): match.seqs 는 그 제조소에 맡긴 제품, several 은 그 가운데 제조소가 여럿인 제품. 어느 제조소에서 만들었는지는 자료에 없다.
        허가 자료는 지금 것뿐이라 처분 때의 위탁 관계와 다를 수 있다. 화면에 생산이 멈춘다고 적지 않는다.
      기한 묶음의 만료 예정(238): kind_code cert(자기 GMP 적합판정서 — 제품에 잇지 않고 site 에 업체·제조소)와 reexam(재심사 종료). 공고가 아니라 published 가 없다.
+     품목허가 갱신(245, id mfds-renew:<날짜>): kind_code renewal, 의약품 품목 유효기간 정보의 갱신 신청 기한. published 가 없다.
      유럽 EMA 니트로사민 허용량 표(239, kind_code limit): 한 줄 = EMA 가 표에 올린 날. match.limit_seqs(성분이 같은 정상 제품), via {품목기준코드: [허가 자료의 주성분 영문명]}, tables 에 EMA 값 그대로.
        성분이 같다는 것까지만 말한다. 국내 의무나 이 제품의 불순물로 읽히는 말을 붙이지 않는다. refs 첫 줄이 EMA 출처 표기다(재사용 조건).
      유럽 EMA 안전성 신호 권고(242, kind_code limit, id ema-signal:…): 한 줄 = 권고 한 건. 모양은 239 와 같다. 국내 허가사항에 들어 있는지는 자료에 없어 적지 않는다.
@@ -49,6 +50,7 @@
      목록: item_seq item_name item_eng_name entp_name entp_no cancel_name cancel_date item_permit_date change_date
            etc_otc make_material_flag permit_kind main_ingr_raw main_ingr_eng ingr_raw
      상세: 위 칸 + material_raw chart storage_method valid_term pack_unit cnsgn_manuf change_history_raw
+           validity {valid_until valid_until_raw renew_due renew_due_raw seen_on}(245, 끝까지 받은 마지막 판에 없으면 null)
      doc_links.ii(첨부문서)는 열리는 것을 확인한 제품에만 넣는다. 식약처 칸에 주소가 있어도 404 인 제품이 있다.
    회원이 남긴 것은 계정마다 따로 저장한다. 주소창·통계·오류 기록에 이름을 남기지 않는다.
    local 이 true 인 GRM_MEMBER_SOURCE(member-company-local.js)는 회사 등록·확인함을 브라우저에만 두고 getAlerts·saveAlerts 를 갖추지 않는다. */
@@ -190,6 +192,10 @@
     p.materials = parseMaterial(r.material_raw);
     p.chart = clean(r.chart); p.storage = clean(r.storage_method); p.valid_term = clean(r.valid_term);
     p.pack = clean(r.pack_unit); p.contract = clean(r.cnsgn_manuf);
+    // 245 품목허가 유효기간·갱신 신청 기한 — 자료에 적힌 값 그대로. 날짜로 읽히지 않으면 원문 글자
+    var vd = r.validity || {};
+    p.licence_until = ymd(vd.valid_until) || clean(vd.valid_until_raw);
+    p.renew_due = ymd(vd.renew_due) || clean(vd.renew_due_raw);
     p.history = parseHistory(r.change_history_raw);
     // 원문은 식약처 PDF 로만 잇는다. 다른 주소가 섞여 오면 버린다.
     p.docs = {};
@@ -356,7 +362,7 @@
     v.visit = sig.ref || sig.kind_code !== "inspection" ? null : { date: /^\d{4}-\d{2}-\d{2}$/.test(sig.inspected_on || "") ? sig.inspected_on : "", site: clean(sig.site), count: typeof sig.observations === "number" ? sig.observations : null, slug: "" };
     if (v.visit) v.summary = v.summary_en = "";
     v.own = !!v.visit || v.firmwide || v.unlisted || !sig.ref && !sig.stages && /^(recall|action)$/.test(sig.kind_code || "") || hits.concat(old).some(function (h) { return h.own; });
-    v.cert = sig.kind_code === "cert"; v.dated = v.cert || sig.kind_code === "reexam";   // 238 공고가 아니라 자료에 적힌 날짜
+    v.cert = sig.kind_code === "cert"; v.dated = v.cert || /^(reexam|renewal)$/.test(sig.kind_code || "");   // 238·245 공고가 아니라 자료에 적힌 날짜
     v.form = formName((sig.match || {}).form);
     v.plan = deadlines(sig, kstToday());
     // 표와 줄의 이름 — asks 는 묻지 않고 이름만 읽는다. track 은 갈래 이름, 나머지는 공지에 적힌 등급을 부르는 말이다.

@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""mfds_validity_sync.py(245 품목 유효기간 받기) — 오프라인. 응답·업체·제품은 지어낸 것이다."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import mfds_validity_sync as v  # noqa: E402
+
+MAPPED = {"item_seq": "SEQ_X", "valid_until": "VALID_X", "renew_due": "RENEW_X"}
+TODAY = date(2026, 12, 31)
+
+
+def page(items, total):
+    return {"header": {"resultCode": "00", "resultMsg": "NORMAL SERVICE."}, "body": {"totalCount": total, "items": items}}
+
+
+def item(seq, valid="20270930", renew="20270331", **k):
+    return {"SEQ_X": seq, "VALID_X": valid, "RENEW_X": renew, "ENTP_NAME": "가상제약(주)", "BIZRNO": "1234567890", **k}
+
+
+class FakeStore:
+    def __init__(self, permits=None, fail=None):
+        self.calls = []
+        self._permits = permits or {}
+        self.fail = fail
+
+    def permits(self):
+        return dict(self._permits)
+
+    def rpc(self, fn, body):
+        self.calls.append((fn, body))
+        if fn == self.fail:
+            raise RuntimeError("HTTP 500")
+        if fn == "mfds_permit_validity_upsert":
+            return {"new": len(body["p_rows"]), "changed": 0, "same": 0, "n_failed": 0}
+        return {"full_on": body["p_today"], "distinct": body["p_distinct"]}
+
+
+def args(**k):
+    return argparse.Namespace(**{"mode": "survey", "apply": False, "delay": 0, "max_pages": 0, **k})
+
+
+def getter(pages):
+    it = iter(pages)
+    return lambda url, **kw: next(it)
+
+
+class Parse(unittest.TestCase):
+    def test_dates_are_read_as_written_only(self):
+        self.assertEqual([v.read_date(x) for x in ("20270331", "2027-03-31", "2027.03.31", "20270231", "허가일로부터 5년", "", None, "202703")],
+                         ["2027-03-31", "2027-03-31", "2027-03-31", None, None, None, None, None])
+        self.assertEqual([v.shape(x) for x in ("20270331", "2027-03-31", "200000001", "가나", " ", None)],
+                         ["date8", "date_iso", "digits", "text", "empty", "empty"])
+
+    def test_error_answers_are_not_empty_pages(self):
+        with self.assertRaises(v.ApiError):
+            v.parse_response({"response": {"header": {"resultCode": "30", "resultMsg": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}}})
+        with self.assertRaises(v.ApiError):
+            v.parse_response({"header": {"resultCode": "00"}})
+        self.assertEqual(v.parse_response({"header": {"resultCode": "03", "resultMsg": "NODATA_ERROR"}}), ([], 0))
+        rows, total = v.parse_response({"body": {"totalCount": 2, "items": [{"item": {"A": 1}}, {"A": 2}]}})
+        self.assertEqual((rows, total), ([{"A": 1}, {"A": 2}], 2))
+
+    def test_row_keeps_raw_text_and_never_bizrno(self):
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            r = v.to_row(item("200000001", valid="허가일로부터 5년"))
+            self.assertEqual({k: r[k] for k in ("item_seq", "valid_until", "valid_until_raw", "renew_due", "renew_due_raw")},
+                             {"item_seq": "200000001", "valid_until": None, "valid_until_raw": "허가일로부터 5년",
+                              "renew_due": "2027-03-31", "renew_due_raw": "20270331"})
+            self.assertNotIn("1234567890", json.dumps(r, ensure_ascii=False))
+            self.assertRegex(r["content_sha"], r"^[0-9a-f]{64}$")
+            self.assertIsNone(v.to_row(item("ABC")))
+
+
+class Run(unittest.TestCase):
+    def setUp(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY"] = "SECRETKEY123"
+        self.addCleanup(os.environ.pop, "DATA_GO_KR_SERVICE_KEY", None)
+
+    def go(self, pages, store=None, **k):
+        with mock.patch.object(v, "PAGE_SIZE", 2):
+            return v.run(args(**k), get_json=getter(pages), store=store, sleep=lambda s: None, today=TODAY)
+
+    def test_survey_counts_keys_without_values(self):
+        pages = [page([item("200000001"), item("200000002", renew="")], 3), page([item("200000009", valid="")], 3)]
+        code, out = self.go(pages, store=FakeStore({"200000001": True, "200000002": False, "200000003": True}))
+        self.assertEqual(code, 0)
+        s = out["survey"]
+        self.assertEqual((out["total"], out["received"], out["pages"], s["rows"]), (3, 3, 2, 3))
+        self.assertEqual(s["keys"]["RENEW_X"]["filled"], 2)
+        self.assertEqual(s["keys"]["VALID_X"]["years"], {"2027": 2})
+        self.assertEqual(s["dropped_keys"], ["BIZRNO"])
+        self.assertNotIn("BIZRNO", s["keys"])
+        self.assertEqual(s["fields_missing"], ["item_seq", "valid_until", "renew_due"])
+        text = json.dumps(out, ensure_ascii=False)
+        for secret in ("가상제약", "1234567890", "200000001", "SECRETKEY123"):
+            self.assertNotIn(secret, text)
+
+    def test_survey_with_known_seq_key_matches_permits(self):
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            code, out = self.go([page([item("200000001"), item("200000002")], 2)],
+                                store=FakeStore({"200000001": True, "200000002": False, "200000003": True}))
+        self.assertEqual(out["survey"]["permits"], {"permit_items": 3, "in_permits": 2, "in_permits_active": 1, "active_without_validity": 1})
+
+    def test_apply_refuses_until_fields_are_named(self):
+        code, out = self.go([], store=FakeStore(), mode="full", apply=True)
+        self.assertEqual(code, 2)
+        self.assertIn("칸 이름", out["error"])
+        self.assertEqual(self.go([], mode="survey", apply=True)[0], 2)
+
+    def test_full_apply_saves_then_closes(self):
+        store = FakeStore()
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            code, out = self.go([page([item("200000001"), item("200000002", renew="미정")], 3), page([item("200000003", renew="20260101")], 3)],
+                                store=store, mode="full", apply=True)
+        self.assertEqual(code, 0, out)
+        self.assertEqual([c[0] for c in store.calls], ["mfds_permit_validity_upsert", "mfds_permit_validity_finish"])
+        self.assertEqual(store.calls[1][1], {"p_today": "2026-12-31", "p_total": 3, "p_distinct": 3})
+        self.assertEqual(out["rows"]["renew_due_text_only"], 1)
+        self.assertEqual(out["rows"]["renew_due_past"], 1)
+        self.assertNotIn("1234567890", json.dumps(store.calls, ensure_ascii=False))
+
+    def test_short_or_broken_runs_do_not_close(self):
+        with mock.patch.dict(v.FIELDS, MAPPED):
+            store = FakeStore()
+            code, out = self.go([page([item("200000001"), item("200000002")], 5), page([], 5)], store=store, mode="full", apply=True)
+            self.assertEqual((code, store.calls), (2, []))
+            self.assertIn("Incomplete", out["error"])
+            store = FakeStore(fail="mfds_permit_validity_finish")
+            code, out = self.go([page([item("200000001")], 1)], store=store, mode="full", apply=True)
+            self.assertEqual(code, 2)
+            store = FakeStore()
+            code, out = self.go([page([item("200000001"), item("200000002")], 9)], store=store, mode="full", apply=True, max_pages=1)
+            self.assertEqual((code, store.calls), (2, []))
+
+    def test_key_never_leaks_in_errors(self):
+        def boom(url, **kw):
+            raise RuntimeError(f"timeout {url}?serviceKey={kw['params']['serviceKey']}")
+        code, out = v.run(args(), get_json=boom, sleep=lambda s: None, today=TODAY)
+        self.assertEqual(code, 2)
+        self.assertNotIn("SECRETKEY123", json.dumps(out))
+
+    def test_no_key_is_a_failure(self):
+        os.environ.pop("DATA_GO_KR_SERVICE_KEY")
+        self.assertEqual(v.run(args(), get_json=getter([]), today=TODAY)[0], 2)
+
+
+class Contract(unittest.TestCase):
+    SQL = (ROOT / "web/migrations/245_mfds_permit_validity.sql").read_text(encoding="utf-8")
+    DOWN = (ROOT / "web/migrations/rollback/245_mfds_permit_validity_down.sql").read_text(encoding="utf-8")
+    WF = (ROOT / ".github/workflows/grm-mfds-validity-sync.yml").read_text(encoding="utf-8")
+
+    def test_rpc_names_match(self):
+        for fn in ("mfds_permit_validity_upsert", "mfds_permit_validity_finish"):
+            self.assertIn(f"function public.{fn}(", self.SQL)
+            self.assertIn(f"grant execute on function public.mfds_permit_validity_upsert(jsonb, date), public.mfds_permit_validity_finish(date, integer, integer) to service_role", self.SQL)
+        for col in ("item_seq", "valid_until", "valid_until_raw", "renew_due", "renew_due_raw", "content_sha"):
+            self.assertIn(col + " ", self.SQL)
+
+    def test_no_guessing_from_permit_date(self):
+        code = re.sub(r"--[^\n]*", "", self.SQL)
+        self.assertNotIn("item_permit_date", code)
+        self.assertNotIn("interval '5 year", code)
+
+    def test_rollback_undoes_both_patches(self):
+        for s in ("-- 245 품목허가 갱신 신청 기한", "-- 245: 의약품 품목 유효기간 정보를 끝까지 받은 시각"):
+            self.assertIn(s, self.SQL)
+            self.assertIn(s, self.DOWN)
+        self.assertIn("drop table if exists public.mfds_permit_validity", self.DOWN)
+
+    def test_schedule_is_off_by_default_and_survey_by_hand(self):
+        self.assertIn("vars.ENABLE_MFDS_VALIDITY_SYNC == 'true'", self.WF)
+        self.assertIn("default: 'survey'", self.WF)
+        self.assertNotIn("echo \"$DATA_GO_KR", self.WF)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -25,10 +25,6 @@ INTAKE = {"schema": "grm-intake-counts/v1", "created_at": "2026-12-29T19:00:00Z"
           "ran": list(a.INTAKE_KEYS), "sources": [{"key": k, "fetched": 0} for k in a.INTAKE_KEYS]}
 
 
-def not_applied(_key):
-    raise a.NotApplied
-
-
 class FakeDb:
     def __init__(self, state=None, loaded=(), drafts=(), notices=(), issued=()):
         self.old_drafts, self.old_notices, self.law = list(drafts), list(notices), dict(issued)
@@ -89,7 +85,7 @@ class Confirmed(unittest.TestCase):
 
     def test_goes_out_even_after_the_issue_told_it(self):
         d = doc(self.TITLE, "\n".join(q["text"] for q in self.LINK["quotes"]), id="data0008-7", kind="notice-final")
-        read = {"board": lambda s, t, skip: ([] if skip(d) else [d], []), "fr": lambda s, t: [], "stored": lambda s: [], "renewal": not_applied}
+        read = {"board": lambda s, t, skip: ([] if skip(d) else [d], []), "fr": lambda s, t: [], "stored": lambda s: []}
         for links, sent, held in (({}, 0, ["data0008-7"]), ({"data0008-7": self.LINK}, 1, [])):
             db = FakeDb()
             with mock.patch.object(a, "screen_ready", return_value=True), mock.patch.object(a.pcc, "confirmed_links", return_value=links):
@@ -318,7 +314,7 @@ class Run(unittest.TestCase):
     def go(self, db=None, *, screen=True, **k):
         db = db or FakeDb()
         rd = {"board": lambda s, t, skip: ([d for d in (PHARM,) if not skip(d)], []), "fr": lambda s, t: [], "stored": lambda s: [GUIDE],
-              "renewal": not_applied, **k.pop("readers", {})}
+              **k.pop("readers", {})}
         with mock.patch.object(a, "screen_ready", lambda *x: screen):
             return db, a.run(db, today=TODAY, readers=rd, **{"apply": True, "intake": INTAKE, **k})
 
@@ -395,7 +391,7 @@ class Issue(unittest.TestCase):
 
     def go(self, told, board, state=None, loaded=(), **k):
         db = FakeDb(state, loaded=loaded)
-        rd = {"board": lambda s, t, skip: ([d for d in board if not skip(d)], []), "fr": lambda s, t: [], "stored": lambda s: [], "renewal": not_applied,
+        rd = {"board": lambda s, t, skip: ([d for d in board if not skip(d)], []), "fr": lambda s, t: [], "stored": lambda s: [],
               **k.pop("readers", {})}
         with mock.patch.object(a, "screen_ready", lambda *x: True):
             return db, a.run(db, today=TODAY, readers=rd, **{"apply": True, "intake": INTAKE, "told": told, **k})
@@ -605,7 +601,7 @@ class Again(unittest.TestCase):
         http.get.side_effect = get
         db = FakeDb()
         db.base, db.h, db.http = "https://x/rest/v1/", {"apikey": "k"}, http
-        empty = {"board": lambda since, today, skip: ([], []), "fr": lambda since, today: [], "renewal": not_applied}
+        empty = {"board": lambda since, today, skip: ([], []), "fr": lambda since, today: []}
         return a.run(db, apply=True, today=TODAY, intake=INTAKE, readers=empty), http, db
 
     def waits(self):
@@ -671,37 +667,6 @@ class Again(unittest.TestCase):
                     write()
                 self.assertEqual(db.http.post.call_count, 1)
         self.assertEqual(self.waits(), [])
-
-
-class Renewal(unittest.TestCase):
-    def http(self, body, status=200):
-        h = mock.Mock()
-        h.get.return_value = mock.Mock(status_code=status, text=json.dumps(body), json=mock.Mock(return_value=body))
-        return h
-
-    def test_reads_only_code_and_deadline(self):
-        body = {"body": {"totalCount": 1, "items": [{"ITEM_SEQ": "200000001", "VALID_TERM_DATE_CUTLINE": "20270331", "BIZRNO": "9"}]}}
-        self.assertEqual(a.read_renewals("k", http=self.http(body)), {"200000001": "2027-03-31"})
-        body["body"]["totalCount"] = 5
-        body2 = self.http(body)
-        body2.get.side_effect = [body2.get.return_value, mock.Mock(status_code=200, text="", json=mock.Mock(return_value={"body": {"totalCount": 5, "items": []}}))]
-        with self.assertRaises(a.ReadFail):
-            a.read_renewals("k", http=body2, sleep=lambda s: None)
-
-    def test_key_without_permission_is_not_a_failure(self):
-        for h in (self.http({"e": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}, 403), self.http({"e": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"})):
-            with self.assertRaises(a.NotApplied):
-                a.read_renewals("k", http=h)
-        with self.assertRaises(a.NotApplied):
-            a.read_renewals("")
-        with self.assertRaises(a.ReadFail):      # 까닭을 모르는 403 은 활용신청 전으로 넘기지 않는다
-            a.read_renewals("k", http=self.http({}, 403))
-
-    def test_groups_by_deadline(self):
-        got = a.renewal_signals({"200000001": "2027-03-31", "200000003": "2027-03-31", "200000002": "2027-03-31",
-                                 "200000004": "2026-01-01", "299999999": "2027-03-31"}, PERMITS, TODAY)
-        self.assertEqual([(s["signal"]["id"], [t["s"] for t in s["targets"]]) for s in got],
-                         [("auto:renewal:2027-03-31", ["200000001", "200000003"])])
 
 
 class Workflow(unittest.TestCase):

@@ -3,6 +3,7 @@
 
 흐름: 원천 읽기 → product_change_rules.judge → auto 는 표(237 mfds_member_signal_auto_load) → 회원 화면·알림 메일이 같은 표를 읽는다.
                                                hold 는 이슈 하나(--markdown). 회원에게 나가지 않는다.
+      약전·약전외한약 고시는 늘 hold 다. 사람이 붙임을 읽고 표 kp_monograph_change(241)에 넣는다.
 
 원천(각각 따로 성공·실패를 적는다)
   board    식약처 공고·고시·행정예고 게시판의 새 글 목록과, 규칙이 읽을 글의 본문·붙임
@@ -616,7 +617,8 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
     late: dict[str, str] = {}
     out: dict[str, Any] = {"apply": apply, "rule_version": RULE_VERSION, "late": late, "error": ""}
 
-    reviewed = pcc.reviewed_docs(pcc.load_reviews())
+    reviews = pcc.load_reviews()
+    reviewed, seen_no = pcc.reviewed_docs(reviews), pcc.reviewed_notices(reviews)
     known = pcc.known_notices()
     loaded = db.loaded()
     done = lambda d: d.id in known or not backfill and d.id in loaded     # noqa: E731
@@ -644,12 +646,18 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
 
     permits = db.permits()
     auto, held = [], []
+    kp_drafts = 0
     for d in {d.id: d for d in docs}.values():
         r = rules.judge(d, permits)
         if r.verdict == "auto":
             auto.append((d, r))
         elif r.verdict == "hold" and d.id not in reviewed:
+            no = rules.kp_notice(d)[1]
+            if no and (no in seen_no or f"`{no}`" in told):      # 이미 읽었거나 알린 약전 고시, 또는 다른 게시판의 같은 고시
+                continue
+            seen_no |= {no} - {""}
             held.append((d, r))
+        kp_drafts += r.verdict == "skip" and r.rule == "pharmacopoeia"
     paired = pair_drafts([d for d, _r in auto], [(rules.consultation(d), draft_ref(d)) for d in docs if d.kind == rules.DRAFT_KIND] + db.drafts())
     folded = {ref["id"][5:] for ref in paired.values()}
     auto, held = [x for x in auto if x[0].id not in folded], [x for x in held if x[0].id not in folded]
@@ -687,7 +695,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         src["renewal"] = {**src.get("renewal", {}), "late": why(e)}
 
     out.update(read=len(docs), auto=[{"id": d.id, "rule": r.rule, "items": len(r.targets), "unlinked": len(r.unlinked)} for d, r in auto],
-               drafts_folded=len(folded), copies=[{"id": d.id, "of": of["id"][5:], "why": reason} for d, of, reason in copies], held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
+               drafts_folded=len(folded) + kp_drafts, copies=[{"id": d.id, "of": of["id"][5:], "why": reason} for d, of, reason in copies], held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
                                                         "late": src["renewal"].get("late", "")})
     if apply and not out["error"]:
         out["loaded"] = db.load(signals, backfill)

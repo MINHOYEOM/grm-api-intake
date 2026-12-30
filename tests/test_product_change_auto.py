@@ -20,7 +20,7 @@ WF = (ROOT / ".github/workflows/grm-product-change-candidates.yml").read_text(en
 SQL = (ROOT / "web/migrations/237_member_signal_auto.sql").read_text(encoding="utf-8")
 TODAY = dt.date(2026, 12, 30)
 GUIDE = doc("복합제네릭 동등성 가이드라인 - 클로바잠 정제", id="data0011-1", kind="guidance-industry")
-PHARM = doc("「대한민국약전」 전부개정고시 (제2026-44호)", id="data0008-9", kind="notice-final")
+PHARM = doc("「대한민국약전」 일부개정고시 (제2027-12호)", id="data0008-9", kind="notice-final")
 INTAKE = {"schema": "grm-intake-counts/v1", "created_at": "2026-12-29T19:00:00Z", "run_date_kst": "2026-12-30",
           "ran": list(a.INTAKE_KEYS), "sources": [{"key": k, "fetched": 0} for k in a.INTAKE_KEYS]}
 
@@ -200,6 +200,20 @@ class Run(unittest.TestCase):
         self.assertEqual((out["new_held"], out["late"]), (["data0008-9"], {}))
         self.assertIn("`data0008-9`", out["markdown"])
         self.assertTrue(db.saved["last_ok"]["at"] and db.saved["last_ok"]["board"])
+
+    def test_pharmacopoeia_notice_is_one_line_in_the_issue(self):
+        """게시판 두 곳에 문서번호가 다르게 실린 같은 고시는 한 줄. 이미 읽은 두 고시와 행정예고는 올리지 않는다."""
+        copy = doc("「대한민국약전」 일부개정고시(제2027-12호, 2027.3.2.)", id="data0005-7", kind="notice-final")
+        other = doc("「대한민국약전」 일부개정고시(제2027-13호, 2027.3.9.)", id="data0005-8", kind="notice-final")
+        done = [doc("「대한민국약전」 전부개정고시 (제2026-44호, 2026.6.29.)", id="data0008-90", kind="notice-final"),
+                doc("「대한민국약전외한약(생약)규격집」 일부개정고시(식품의약품안전처고시 제2026-68호, 2026.9.30.)", id="data0005-91", kind="notice-final")]
+        draft = doc("「대한민국약전」 일부개정고시(안) 행정예고(식품의약품안전처 공고 제2027-90호)", id="data0009-9", kind="legislative-notice")
+        db, out = self.go(readers={"stored": lambda s: [copy, *done, draft]})
+        self.assertEqual((db.sent, out["new_held"], out["drafts_folded"]), ([], ["data0008-9"], 1))
+        self.assertIn("kp_monograph_change", out["markdown"])
+        # 다른 게시판 글이 며칠 뒤에 와도 다시 알리지 않고, 번호가 다른 고시는 알린다
+        _db, again = self.go(readers={"stored": lambda s: [copy, other]}, told=out["markdown"])
+        self.assertEqual(again["new_held"], ["data0005-8"])
 
     def test_told_once_and_loaded_once(self):
         _db, first = self.go()

@@ -107,7 +107,7 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
             ingr and (int(p.get("n") or 0) > 0 if isinstance(p, dict) else bool(match.get("families"))))
         if shown and sid not in seen:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
-        if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
+        if s.get("kind_code") in ("reevaluation", "renewal"):   # 제출 기한은 재평가 공고와 품목 갱신에만 있다(카보머의 날짜는 USP 삭제 공식일)
             for q in live:
                 out += item_todos(s, q, today, starts.get(q, m["since"]))
     return out

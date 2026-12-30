@@ -80,8 +80,15 @@ class Confirmed(unittest.TestCase):
 
     def test_linked_notices_are_read_in_full(self):
         for it in a.pcc.load_reviews()["items"]:
-            if it.get("link"):
+            if "notice" in it.get("link", {}):                              # 제목으로 확인하는 가이드라인은 제목만 읽는다
                 self.assertTrue(a.needs_text(it["refs"][0]["text"]), it["id"])
+
+    def test_a_guideline_is_checked_by_its_title(self):
+        """가이드라인에는 고시번호가 없다. 제목이 글자까지 같을 때만 잇는다."""
+        title = "동등성 가이드라인 - 클로바잠 정제"
+        link = {**{k: v for k, v in self.LINK.items() if k != "notice"}, "title": title, "quotes": [{"at": "제목", "text": title}]}
+        for said, want in ((title, "auto"), (title + "(개정)", "hold"), ("동등성 가이드라인 - 클로바잠 캡슐제", "hold")):
+            self.assertEqual(r.confirmed(doc(said, "", id="data0011-7", kind="guidance-industry", url="https://www.mfds.go.kr/brd/m_1060/view.do?seq=7"), PERMITS, link).verdict, want, said)
 
     def test_goes_out_even_after_the_issue_told_it(self):
         d = doc(self.TITLE, "\n".join(q["text"] for q in self.LINK["quotes"]), id="data0008-7", kind="notice-final")

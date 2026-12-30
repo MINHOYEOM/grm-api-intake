@@ -263,6 +263,17 @@ class Essential(unittest.TestCase):
             self.assertEqual(([t.seq for t in got.targets], len(got.unlinked) > 0), (["300000000"], True), bad)
         self.assertEqual([t.seq for t in r.reviewed(d, pm, {k: v for k, v in link.items() if k != "rows"}).targets], ["300000001"])   # rows 가 없으면 확인한 품목이 전부다
 
+    def test_confirmed_rows_leave_the_list_whatever_the_rule_writes(self):
+        """규칙마다 못 이은 줄을 적는 꼴이 다르다. 확인한 줄만 지우고, 이름이 그 줄로 시작하는 다른 줄은 남긴다."""
+        pm = shelf(("가상주", ["가"], ""))
+        d = doc("국가필수의약품 지정 공고", "확인한 문장")
+        d.page, d.url = "식품의약품안전처 공고 제2025-484호", "https://www.mfds.go.kr/brd/m_76/view.do?seq=1"
+        link = {"doc": d.id, "notice": "2025-484", "kind": "x", "kind_en": "x", "rows": ["가나"], "quotes": [{"at": "x", "text": "확인한 문장"}],
+                "targets": [{"seq": "300000000", "name": "가상주", "ingredient": "가", "notes": ["가"]}]}
+        for line, left in (("가나 (신규): 까닭", 0), ("가나: 까닭", 0), ("가나", 0), ("가나다: 까닭", 1), ("가나 / 다른제약", 1)):
+            with mock.patch.object(r, "judge", return_value=r.Result("auto", "name", unlinked=[line])):
+                self.assertEqual(len(r.reviewed(d, pm, link).unlinked), left, line)
+
     def test_a_salt_is_not_widened(self):
         """'실데나필시트르산염'은 그 염만이다. 염기 이름으로 허가된 품목과 다른 염은 잇지 않는다."""
         self.assertEqual({self.PM.codes[c] for c in self.PM.lookup_plain("실데나필시트르산염")}, {"실데나필시트르산염"})

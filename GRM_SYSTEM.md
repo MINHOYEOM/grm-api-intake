@@ -632,8 +632,8 @@ grm-api-intake/
 ├─ product_change_candidates.py    # 원료·첨가제·재평가 이야기가 있는 글인지 제목(연방관보는 초록까지)으로 가른다. 규칙이 잇지 못한 이런 글은 이슈로 간다
 ├─ product_change_reviews.json      # 원문을 읽고 확인을 끝낸 글과 근거. 여기 있는 문서는 이슈에 다시 올리지 않는다. link(고시번호·원문 문장·품목)가 있는 글은 product_change_auto.py 가 원문과 허가 자료에 다시 맞춰 보고 그 품목에만 잇는다. link 에 rows 가 있으면 규칙이 이은 품목에 그 줄들만 더한다
 ├─ otc_standard_check.py            # 의약품 표준제조기준이 바뀔 때 손으로만 돌리는 측정 도구(grm-mfds-permit-sync.yml mode=otc). 후보 품목의 허가 문서를 읽어 효능·효과, 1일 양(외용제는 농도), 새 주의사항이 있는지를 가른다. DB 는 쓰지 않는다
-   ├─ grm-mfds-validity-sync.yml       # 식약처 품목 유효기간 받기(기본 꺼짐 vars.ENABLE_MFDS_VALIDITY_SYNC — 매일 19:07 KST full 저장, dispatch survey|full·기본 survey·저장은 apply, grm-db-heavy 줄)
-├─ permit_efficacy_read.py         # 손으로만 돌리는 읽기 도구(grm-mfds-permit-sync.yml mode=efficacy). 한 회사의 품목 가운데 주성분이 맞는 것의 허가 효능·효과에서 찾는 말이 든 줄을 꺼낸다. DB 는 쓰지 않는다
+   ├─ grm-mfds-validity-sync.yml       # 식약처 품목 유효기간 받기(기본 꺼짐 vars.ENABLE_MFDS_VALIDITY_SYNC — 매일 19:07 KST full 저장, dispatch survey|probe|full·기본 survey·저장은 apply, grm-db-heavy 줄)
+├─ permit_efficacy_read.py         # 손으로만 돌리는 읽기 도구(grm-mfds-permit-sync.yml mode=efficacy). 한 회사의 품목 가운데 주성분이 맞는 것의 허가 효능·효과에서 찾는 말이 든 줄을 꺼내거나, 품목코드로 불러 그 품목의 효능·효과와 용법·용량을 통째로 읽는다. DB 는 쓰지 않는다
 ├─ otc_standard_targets.json        # 위 도구가 읽을 품목 {업체명: {품목기준코드: [장]}}. 지금 것은 제2026-57호용 57곳 250품목
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
 ├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙(코드가 있어도 처분명에만 나온 제품은 이름으로 더하고 incomplete, 허가 자료에서 다른 업체 코드는 check)
@@ -1037,7 +1037,7 @@ grm-api-intake/
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST
-   ├─ grm-product-change-candidates.yml  # [새 규제 → 허가 제품] 매일 10:37 KST product_change_auto.py. ENABLE_PRODUCT_CHANGE_CANDIDATES=true 면 읽고 확인할 글만 이슈 하나에, ENABLE_PRODUCT_CHANGE_SIGNALS=true 면 회원 시그널 표에도 넣는다(둘 다 기본 꺼짐)
+   ├─ grm-product-change-candidates.yml  # [새 규제 → 허가 제품] 매일 10:37 KST product_change_auto.py. ENABLE_PRODUCT_CHANGE_CANDIDATES=true 면 읽고 확인할 글만 이슈 하나에, ENABLE_PRODUCT_CHANGE_SIGNALS=true 면 회원 시그널 표에도 넣는다(둘 다 기본 꺼짐). 모든 원천을 읽고 남은 글이 없으면 이슈를 닫는다
    ├─ grm-ema-nitrosamines.yml           # [회원 시그널] 매주 수 11:23 KST ema_nitrosamines.py --apply(ENABLE_EMA_NITROSAMINE=true 일 때만, 기본 꺼짐). 손으로 돌리면 기본 읽기만
    ├─ grm-ema-signals.yml                # [회원 시그널] 매주 수 11:53 KST ema_signals.py --apply(ENABLE_EMA_SIGNALS=true 일 때만, 기본 꺼짐). 확인할 권고와 재검토 새 결론은 이슈 하나에 적는다. 손으로 돌리면 기본 읽기만
    ├─ grm-mhra-signals.yml               # [회원 시그널] 매주 수 12:23 KST mhra_signals.py --apply(ENABLE_MHRA_SIGNALS=true 일 때만, 기본 꺼짐). 새 글과 고친 글은 이슈 하나에 적는다. 손으로 돌리면 기본 읽기만

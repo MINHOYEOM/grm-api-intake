@@ -39,6 +39,10 @@ on:
         description: 'efficacy 일 때 주성분 이름(쉼표로 여럿)'
         type: string
         default: ''
+      seqs:
+        description: 'efficacy 일 때 품목코드(쉼표로 여럿, 30개까지). 적으면 업체명·주성분 대신 이 품목의 효능·효과와 용법·용량을 통째로 읽는다'
+        type: string
+        default: ''
       find:
         description: 'efficacy 일 때 효능·효과에서 찾을 말(쉼표로 여럿)'
         type: string
@@ -95,6 +99,7 @@ jobs:
           GRM_APPLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.apply == true }}
           GRM_ENTP: ${{ inputs.entp_name }}
           GRM_INGREDIENT: ${{ inputs.ingredient }}
+          GRM_SEQS: ${{ inputs.seqs }}
           GRM_FIND: ${{ inputs.find }}
           GRM_NO_RECORD_NEW: ${{ inputs.no_record_new == true }}
           GRM_RESTART: ${{ inputs.restart == true }}
@@ -122,7 +127,7 @@ jobs:
               ;;
             efficacy)
               # 규정이 쓰임새로 제품을 가리킬 때 허가 효능·효과를 읽는다(저장·DB 쓰기 없음).
-              python permit_efficacy_read.py --entp-name "$GRM_ENTP" --ingredient "$GRM_INGREDIENT" --find "$GRM_FIND" --out permit_report.json | tee permit_stdout.json
+              python permit_efficacy_read.py --entp-name "$GRM_ENTP" --ingredient "$GRM_INGREDIENT" --find "$GRM_FIND" --seqs "$GRM_SEQS" --out permit_report.json | tee permit_stdout.json
               exit 0
               ;;
             volume)

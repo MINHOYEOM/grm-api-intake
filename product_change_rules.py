@@ -1442,13 +1442,15 @@ def _biologic(doc: Doc, permits: Permits) -> Result:
 # ── 사람이 원문과 허가 문서를 보고 확인한 결과 ──────────────────────────────────────────────────────────────
 def confirmed(doc: Doc, permits: Permits, link: dict[str, Any]) -> Result:
     """product_change_reviews.json 의 link → 결과. 확인한 뒤에 달라진 것은 싣지 않는다.
-    고시번호와 옮길 문장이 원문에 글자 그대로 있고(하나라도 아니면 전체를 보류), 품목은 지금도 정상이며 제품명과 성분이 확인할 때와 같을 때만 잇는다."""
+    고시번호(번호가 없는 가이드라인은 제목)와 옮길 문장이 원문에 글자 그대로 있고(하나라도 아니면 전체를 보류), 품목은 지금도 정상이며 제품명과 성분이 확인할 때와 같을 때만 잇는다."""
     res = Result("hold", "confirmed", kind_code="notice", label=(link["kind"], link["kind_en"]))
-    flat = re.sub(r"[\s\ue000-\uf8ff]", "", doc.text)                                      # 한글 문서의 글꼴 전용 빈칸은 화면에 네모로 나온다
+    flat = re.sub(r"[\s\ue000-\uf8ff]", "", f"{doc.title}\n{doc.text}")                    # 한글 문서의 글꼴 전용 빈칸은 화면에 네모로 나온다
     missing = [q["text"] for q in link["quotes"] if re.sub(r"\s", "", q["text"]) not in flat]
     if not doc.complete:
         res.why = "본문이나 붙임을 다 읽지 못했다"
-    elif notice_no(doc).get("no") != link["notice"] and (doc.kind == "notice-final" or f"공고제{link['notice']}호" not in re.sub(r"\s", "", f"{doc.title}\n{doc.page}")):
+    elif "title" in link and re.sub(r"\s", "", doc.title) != re.sub(r"\s", "", link["title"]):
+        res.why = "제목이 확인한 것과 다르다"
+    elif "title" not in link and notice_no(doc).get("no") != link["notice"] and (doc.kind == "notice-final" or f"공고제{link['notice']}호" not in re.sub(r"\s", "", f"{doc.title}\n{doc.page}")):
         res.why = f"번호가 확인한 것(제{link['notice']}호)과 다르다"
     elif missing:
         res.why = f"확인한 문장이 원문에 없다: {missing[0][:60]}"
@@ -1482,7 +1484,7 @@ def reviewed(doc: Doc, permits: Permits, link: dict[str, Any]) -> Result:
     if add.verdict != "auto":
         res.unlinked.append(f"확인한 줄을 싣지 않았다: {add.why}")
         return res
-    res.unlinked = [u for u in res.unlinked if not any(u.startswith(f"{row} (") for row in link["rows"])] + add.unlinked
+    res.unlinked = [u for u in res.unlinked if not any(u == row or u.startswith((f"{row} (", f"{row}: ")) for row in link["rows"])] + add.unlinked
     have = {t.seq for t in res.targets}
     res.targets += [Target(t.seq, t.via, "note", len(res.targets) + n) for n, t in enumerate((t for t in add.targets if t.seq not in have), 1)]
     res.checks = {**res.checks, **add.checks}

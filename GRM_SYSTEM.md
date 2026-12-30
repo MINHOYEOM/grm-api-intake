@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.392` |
+| 문서 버전 | `v1.393` |
 | 최종 수정일 | 2026-12-30 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -621,8 +621,10 @@ grm-api-intake/
 ├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다(저장 실패 줄은 품목코드·까닭을 sync_state last_run.failed 에). `--mode signals` 는 회원 시그널 정본 JSON 을 224 mfds_member_signal_load 로 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
 ├─ mfds_signal_volume.py         # 회원 시그널이 회사 크기 칸(≤10·11–50·51–200·201–499·≥500·원료)마다 몇 건 나올지 세기(직접·같은 주성분 제형별·다른 회사 사례 근거별 — 처분은 주성분·제형까지 맞춘 갈래 따로, 원료 구분 값·허가 자료에 없는 코드·제형 처분 진단 숫자 포함). mfds_permit_sync.py --mode volume 이 GitHub 에서 부른다 — 저장·첨부 없음, raw_signals 는 GET 으로만, 숫자만 찍는다. 시험 tests/test_mfds_signal_volume.py
-├─ product_change_candidates.py    # [품목 변경 규제 후보] raw_signals(읽기만)와 식약처 공고 목록에서 원료·첨가제 규제, 재평가 공고를 골라 확인 필요 목록으로 낸다. 회원 화면으로는 가지 않는다(사람이 확인한 정본만 간다)
-├─ product_change_reviews.json      # 위 후보에 사람이 내린 결정(live·ready·hold·dismissed)과 근거 원문·기한·제품 수. 여기 있는 문서는 다시 알리지 않는다
+├─ product_change_auto.py          # [새 규제 → 허가 제품] 날마다 식약처 공고·고시·행정예고 게시판, 연방관보(FDA), 이미 받은 글을 읽어 제품에 잇는다. 원문·이름·날짜 조건을 모두 지킨 것만 회원 시그널 표(237)에 넣고 나머지는 이슈 하나로. 못 읽은 원천이 있으면 확인 시각을 올리지 않고 밀린 날부터 다시 읽는다. 품목 갱신신청기한(공공데이터포털 15111775)도 같은 길. 스위치 둘 다 기본 꺼짐
+├─ product_change_rules.py         # 위의 규칙(순수 함수): 품목기준코드·제품명+업체명·성분과 제형이 원문과 허가 자료에서 똑같을 때만 잇는다. 이름이 스치기만 한 글은 잇지 않는다
+├─ product_change_candidates.py    # 원료·첨가제·재평가 이야기가 있는 글인지 제목(연방관보는 초록까지)으로 가른다. 규칙이 잇지 못한 이런 글은 이슈로 간다
+├─ product_change_reviews.json      # 원문을 읽고 확인을 끝낸 글과 근거. 여기 있는 문서는 이슈에 다시 올리지 않는다
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
 ├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙(코드가 있어도 처분명에만 나온 제품은 이름으로 더하고 incomplete, 허가 자료에서 다른 업체 코드는 check)
 ├─ grm_common.py                   # 공통 HTTP·유틸 — KR egress 프록시(`kr_egress_get`: 홉 실패 시 직결 1회 폴백 + 회로차단기(홉 실패 후 600초 프록시 생략) · `probe_kr_egress_proxy`: TCP 도달 preflight)
@@ -852,6 +854,7 @@ grm-api-intake/
 │  ├─ migrations/224_member_signal_list.sql # 회원 시그널 목록 member_signal_list(p_entp_key 기본 null — 값이 있으면 등록 전 미리 보기, 없으면 auth.uid() 로 등록 회사(221 상한 5곳)의 허가번호 줄을 모두 읽는다) + 시그널 표·대상 품목 표 + 넣기 함수 mfds_member_signal_load(service_role 만 — 정본에 없는 시그널·대상 줄 감소·지문 불일치면 멈춤, 다시 넣어도 같음). 자료는 싣지 않는다(정본 JSON → mfds_permit_sync.py --mode signals). 221·222 뒤에 적용, **미적용**. 시험 `tests/test_mfds_reeval.py`
 │  ├─ migrations/227_member_signal_own_recalls.sql # 224 의 member_signal_list_for 를 같은 서명으로 바꿔, 등록 회사 제품에 223 이 이은 회수·처분(match.seqs·check_seqs)과 그 회사가 받은 회사·적합판정·제형 범위 처분(reach 코드 배열·forms 원문 그대로 — 화면의 회사 단위 표시), 등록 회사 자신의 제품인데 허가 자료에 없는 품목(한약제제·의약외품 등)의 회수·처분(업체 키가 같을 때만, reach 'unlisted_item'·unlisted_items 원문 제품명, 코드가 다른 회사 허가 품목인 줄 포함 — 그 허가 회사 쪽은 check_seqs+other_firms 원문 업체명)을 더하고 sources[].kinds(재평가 term·회수·처분 own)를 준다. 회수·처분 확인 시각 = sync_state job='signal_link'(앞선 수집이 식약처 회수·행정처분을 오류 없이 읽은 시각 — 연결까지 끝났을 때만 적는다). 회사 단위 처분·허가 목록 밖 제품은 등록한 회사 키로 이어 허가 제품 0개 회사도 나오고, '키|-' 등록은 그 키의 허가번호가 하나일 때만 제품을 잇는다. sources 회수·처분 held = 이어졌으나 공개 글이 없어 싣지 않은 원문 수. 식약처 GMP 실사(kind_code 'inspection') = 공개 지적의 제조소명 업체 키가 등록 회사 키와 같을 때만, 한 문서 한 줄(inspected_on·site·observations — 지적이 모두 공개일 때만 수·document_id = findings.document_id 그대로, 지적 글은 싣지 않음 — DB 에 원문 차례가 없다), 공개 전은 sources '식약처 GMP 실사'(kinds ["inspection"]) held, 확인 시각은 sync_state job='gmp_inspection'(link_mfds_signal_products.py 가 수집의 실사 원천 읽기 성공 시각으로 적는다). items[].firm_keys = 그 줄이 걸린 등록 회사 업체 키 배열(정렬·중복 없음, other_firms 제외, 원료 규제는 회사마다 exists — 알림이 회사별 등록 시각으로 가른다). 회사 찾기 member_firm_search = 222 결과(permits true)+허가 자료에 없는 회수·처분 업체(permits false, 같은 업체 키는 한 줄). 자동 연결이 묻는 표지 mfds_member_signal_own_ready(). 되돌리기는 224 본문. **미적용**. 시험 `tests/test_member_signal_own_recalls_227.py`·`tests/sql/member_signal_own_recalls.sql`
 │  ├─ migrations/233_mfds_ko_original_text.sql # (미적용) 국문 칸이 비고 원문이 국문인 식약처 공개 글을 firm_mfds_timeline(text_ko)·member_signal_list_for(summary)에서 원문으로 보인다. 시험 tests/sql/mfds_ko_original_text.sql
+│  ├─ migrations/237_member_signal_auto.sql # (미적용) 저절로 이은 규제 시그널 — mfds_member_signal.origin(canon·auto), 자동 전용 적재·끄기 함수(service_role), member_signal_list_for 에 auto·via·확인 시각. 정본 적재(224)와 서로 건드리지 않는다. 시험 tests/sql/member_signal_auto.sql
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)
@@ -1012,7 +1015,7 @@ grm-api-intake/
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST
-   ├─ grm-product-change-candidates.yml  # [품목 변경 규제 후보] 매일 09:07 KST, 새 후보만 이슈 하나에 모은다. 변수 ENABLE_PRODUCT_CHANGE_CANDIDATES=true 일 때만(기본 꺼짐)
+   ├─ grm-product-change-candidates.yml  # [새 규제 → 허가 제품] 매일 10:37 KST product_change_auto.py. ENABLE_PRODUCT_CHANGE_CANDIDATES=true 면 읽고 확인할 글만 이슈 하나에, ENABLE_PRODUCT_CHANGE_SIGNALS=true 면 회원 시그널 표에도 넣는다(둘 다 기본 꺼짐)
    ├─ grm-reply-prep.yml                 # [브리프 회신 칸] `본문 통과` push 에 이번 호 그 뒤 자료와 경고서한 본문을 만들어 같은 브랜치에 올림(DB 읽기만)
    ├─ grm-site-error-watch.yml           # [사이트 오류] site_error_watch.py 일일 점검, 기본 꺼짐
    ├─ grm-edge-functions-check.yml       # [Edge Function] PR 에서 supabase/functions/** 가 바뀌면 deno check(배포 workflow 와 같은 버전·명령·목록) — 비밀값·배포 없음

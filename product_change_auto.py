@@ -113,6 +113,7 @@ def board_pages(page_dir: str, since: dt.date, get: Callable[[str], bytes]) -> l
 def needs_text(title: str) -> bool:
     """본문·붙임까지 읽어야 판정되는 글(품목 목록·성분 고시)."""
     return bool(rules.REFERENCE_DRUG.search(title) or rules.DUR_RULE.search(title) or rules.DUR_INFO.search(title)
+                or rules.ESSENTIAL.search(title) or rules.MEASURE.search(title)
                 or rules.NOTICE_LIST.search(title) and "공고" in title)
 
 
@@ -164,6 +165,29 @@ def find_basis(doc: Doc, get: Callable[[str], bytes]) -> bool:
     return True
 
 
+def find_draft(doc: Doc, get: Callable[[str], bytes]) -> list[Doc] | None:
+    """고시문에 적힌 '행정예고(시작∼끝)'의 예고 글. 몇 주 전 글이라 오늘 목록에 없다. 받지 못하면 None(다음 실행이 다시)."""
+    c = rules.consultation(doc)
+    name = re.search(r"「([^」]+)」", doc.title)
+    if not c or not name:
+        return []
+    import mfds_attachment as ma
+    try:
+        rows = [x for x in board_search("m_209", name.group(1), get) if x[2] == c["from"]]
+    except ma.Blocked:
+        raise ReadFail("식약처가 요청을 막음") from None
+    except ma.FetchError:
+        return None
+    hits = []
+    for title, url, day in rows:
+        draft = Doc("data0009-" + url.rsplit("=", 1)[1], "MFDS", rules.DRAFT_KIND, day, title, url)
+        if not read_board_doc(draft, get):
+            return None
+        if rules.consultation(draft) == c:
+            hits.append(draft)
+    return hits
+
+
 def board_get() -> Callable[[str], bytes]:
     """식약처 화면·붙임 받기. 연결 끊김은 mfds_attachment.fetch 가 이미 다시 하므로 여기서는 5xx 만 다시 한다.
     한 주소가 끝내 5xx 면 서버가 내려간 것으로 보고, 그 뒤 주소는 기다리지 않는다."""
@@ -209,6 +233,12 @@ def read_boards(since: dt.date, today: dt.date, skip: Callable[[Doc], bool], *, 
                 if (today - dt.date.fromisoformat(day)).days <= GIVE_UP_DAYS:
                     late.append(f"{doc.id} 붙임을 받지 못했다")
                     continue
+            if kind == "notice-final" and rules.MEASURE.search(title):       # 이 예고는 싣지 않으므로 표(Db.drafts)에 없다
+                drafts = find_draft(doc, get)
+                if drafts is None and (today - dt.date.fromisoformat(day)).days <= GIVE_UP_DAYS:
+                    late.append(f"{doc.id} 의 예고를 받지 못했다")
+                    continue
+                docs += drafts or []
             docs.append(doc)
     return docs, late
 
@@ -386,8 +416,10 @@ def to_signal(doc: Doc, res: Result, draft: dict[str, Any] | None = None) -> dic
         if doc.basis and res.checks.get("salts"):
             b = doc.basis               # 염·수화물까지 이은 근거: 예고가 고치는 현행 규정
             sig["refs"] = [ref_of(doc), {"org": "식약처", "org_en": "MFDS", "text": b["title"], "date": b["date"], "url": b["url"], "basis": True}]
-    if draft:
-        sig["refs"] = [ref_of(doc), draft]
+    elif notice := rules.notice_no(doc):
+        sig["match_rule"]["notice"] = notice        # 며칠 뒤에 올라오는 같은 고시의 사본을 접을 때 견준다
+    if draft or res.refs:
+        sig["refs"] = [ref_of(doc), *([draft] if draft else []), *res.refs]
     if res.kind_code == "reevaluation":
         sig["stages"] = res.stages                      # 제출 기한만 stages 로(화면의 '제출 기한' 묶음·기한 알림)
     elif res.stages and res.stages[0].get("due"):
@@ -473,7 +505,7 @@ class Db:
             raise ReadFail(f"상태 쓰기 HTTP {r.status_code}")
 
     def permits(self) -> rules.Permits:
-        rows = self.all("mfds_permit_item", "item_seq", "item_seq,item_name,entp_key,cancel_name,main_codes,ingr_codes,main_ingr_eng")
+        rows = self.all("mfds_permit_item", "item_seq", "item_seq,item_name,entp_key,cancel_name,main_codes,ingr_codes,main_ingr_eng,chart")
         codes = {r["m_code"]: r["name_raw"] for r in self.all("mfds_ingredient_code", "m_code", "m_code,name_raw")}
         return build_permits(rows, codes)
 
@@ -488,6 +520,21 @@ class Db:
         rows = self.all("mfds_member_signal", "id", "id,src,src_en,title,published,url,match_rule", origin="eq.auto", **{"match_rule->draft": "not.is.null"})
         return [(r["match_rule"]["draft"], {"org": r["src"], "org_en": r["src_en"], "text": r["title"], "date": r["published"],
                                             "url": rules.public_url(r["url"]), "id": r["id"], "draft": True}) for r in rows]
+
+    def notices(self) -> list[dict[str, str]]:
+        """앞서 넣은 고시의 규정 이름·고시번호·날짜."""
+        rows = self.all("mfds_member_signal", "id", "id,match_rule", origin="eq.auto", **{"match_rule->notice": "not.is.null"})
+        return [{**r["match_rule"]["notice"], "id": r["id"]} for r in rows]
+
+    def issued(self, ids: list[str]) -> dict[str, dict[str, Any]]:
+        """법령정보센터 글의 발령번호·발령일, 본문을 받았는지. 수집 원본에는 우리 이용자 값이 든 주소도 있어 이 셋만 꺼낸다."""
+        out = {}
+        for r in self.get("raw_signals", document_id="in.(" + ",".join(ids) + ")", select="document_id,raw_json") if ids else []:
+            raw = r.get("raw_json") or {}
+            raw = json.loads(raw) if isinstance(raw, str) else raw
+            if raw.get("발령번호") and _ymd(raw.get("발령일자")):
+                out[r["document_id"]] = {"no": raw["발령번호"], "date": _ymd(raw["발령일자"]), "body": raw.get("law_go_kr_body_fetch_ok") is True}
+        return out
 
     def load(self, signals: list[dict[str, Any]], backfill: bool) -> dict[str, int]:
         tot = {"new": 0, "changed": 0, "same": 0}
@@ -509,7 +556,7 @@ def build_permits(rows: Iterable[dict[str, Any]], codes: dict[str, str]) -> rule
     for r in rows:
         main = tuple(r.get("main_codes") or ())
         items.append(rules.Item(r["item_seq"], r["item_name"], r.get("entp_key") or "", (r.get("cancel_name") or "").strip() == "정상",
-                                main, tuple(c for c in r.get("ingr_codes") or () if c not in main)))
+                                main, tuple(c for c in r.get("ingr_codes") or () if c not in main), r.get("chart") or ""))
         name = rules.en_key(r.get("main_ingr_eng") or "")
         if len(main) == 1 and name and "/" not in name:
             english[(main[0], name)] += 1
@@ -527,7 +574,8 @@ def _linked(d: Doc) -> str:
     return f"[{_cell(d.title)}]({d.url})" if d.url.startswith("https://") else _cell(d.title)
 
 
-def markdown(held: list[tuple[Doc, Result]], late: dict[str, str], unmatched: list[tuple[Doc, Result]] = []) -> str:
+def markdown(held: list[tuple[Doc, Result]], late: dict[str, str], unmatched: list[tuple[Doc, Result]] = [],
+             copies: Iterable[tuple[Doc, dict[str, str], str]] = ()) -> str:
     """문서 번호를 백틱으로 적는다. 다음 실행이 이미 알린 글을 알아보는 열쇠다."""
     lines = []
     if held:
@@ -536,9 +584,13 @@ def markdown(held: list[tuple[Doc, Result]], late: dict[str, str], unmatched: li
             lines.append(f"| `{d.id}` | {d.date} | {_linked(d)} | {_cell(r.why)} |")
         lines += ["", "규칙을 고치거나, 볼 필요가 없으면 `product_change_reviews.json` 에 적습니다."]
     if unmatched:                    # 백틱을 쓰지 않는다: 이미 알린 글로 읽혀 다음 실행이 건너뛰면 안 된다
-        lines += ([""] if lines else []) + ["회원 화면에 넣은 공고 가운데, 이름과 업체가 똑같은 허가 품목을 찾지 못해 뺀 줄입니다.", ""]
+        lines += ([""] if lines else []) + ["회원 화면에 넣은 공고 가운데, 허가 품목과 맞는지 확인하지 못해 뺀 줄입니다.", ""]
         for d, r in unmatched:
             lines.append(f"- {_linked(d)} {d.date}: " + ", ".join(map(_cell, r.unlinked[:30])) + (f" 외 {len(r.unlinked) - 30}줄" if len(r.unlinked) > 30 else ""))
+    copies = list(copies)
+    if copies:
+        lines += ([""] if lines else []) + ["이미 이은 고시의 사본이라 따로 넣지 않은 글입니다.", ""]
+        lines += [f"- {_linked(d)} {d.date}: {_cell(of['id'][5:])} 의 사본. {_cell(reason)}." for d, of, reason in copies]
     if late:
         lines += ([""] if lines else []) + ["확인이 밀린 원천: " + ", ".join(f"{k}({_cell(v)})" for k, v in sorted(late.items()))]
     return "\n".join(lines) + ("\n" if lines else "")
@@ -605,6 +657,17 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         for d, r in auto:
             r.why = f"하루에 {len(auto)}건이 걸렸다. 원천이나 규칙을 먼저 본다"
         held, auto = held + auto, []
+    copies: list[tuple[Doc, dict[str, str], str]] = []
+    try:
+        notices = [{**n, "id": f"auto:{d.id}"} for d, _r in auto if (n := rules.notice_no(d))] + db.notices()
+        issued = db.issued([d.id for d, _r in held if d.id.startswith("admrul-")]) if notices else {}
+        for d, _r in held:
+            of, reason = rules.copy_of(d, notices, issued.get(d.id))
+            if of:
+                copies.append((d, of, reason))
+        held = [x for x in held if x[0].id not in {d.id for d, _of, _w in copies}]
+    except Exception as e:  # noqa: BLE001 — 견주지 못하면 접지 않고 이슈에 둔다
+        late["copies"] = why(e)
     for name, unread in (("consign", db.consign_unread), ("ema-nitrosamine", db.ema_unread)):
         try:
             held += [x for x in unread() if x[0].id not in reviewed]
@@ -624,7 +687,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         src["renewal"] = {**src.get("renewal", {}), "late": why(e)}
 
     out.update(read=len(docs), auto=[{"id": d.id, "rule": r.rule, "items": len(r.targets), "unlinked": len(r.unlinked)} for d, r in auto],
-               drafts_folded=len(folded), held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
+               drafts_folded=len(folded), copies=[{"id": d.id, "of": of["id"][5:], "why": reason} for d, of, reason in copies], held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
                                                         "late": src["renewal"].get("late", "")})
     if apply and not out["error"]:
         out["loaded"] = db.load(signals, backfill)
@@ -640,9 +703,9 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         db.set_state({"sources": src, "last_ok": last})
     new = [(d, r) for d, r in held if f"`{d.id}`" not in told]
     out["new_held"] = [d.id for d, _r in new]
-    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code") and r.unlinked]
+    unmatched = [(d, r) for d, r in auto if r.rule in ("name", "code", "essential", "measure", "title") and r.unlinked]
     out["markdown"] = markdown(new, late, unmatched) if new or unmatched else ""
-    out["summary"] = markdown(held, late, unmatched)
+    out["summary"] = markdown(held, late, unmatched, copies)
     return out
 
 

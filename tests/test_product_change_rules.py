@@ -1,6 +1,7 @@
 """규제 글 → 허가 제품 규칙. 글은 2026년 실제 글의 모양을 줄인 것이고 업체·제품은 지어낸 것이다."""
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -153,6 +154,146 @@ class Rules(unittest.TestCase):
         two = fr("x", kind="Rule", effective="2027-01-15", dates="Effective January 15, 2027 for food, and January 18, 2028 for ingested drugs.")
         self.assertEqual([s["due"] for s in r.fr_dates(one)], ["2027-01-15"])
         self.assertFalse(r.fr_dates(two) and r.fr_dates(two)[0].get("due"))
+
+
+def shelf(*rows):
+    """(품목명, [성분 이름], 성상) → Permits. 허가 자료의 표기를 그대로 쓴다."""
+    names = sorted({n for _i, main, _c in rows for n in main})
+    code = {n: f"M{i:06d}" for i, n in enumerate(names)}
+    items = [r.Item(str(300000000 + i), n, "1", True, tuple(code[m] for m in main), (), chart) for i, (n, main, chart) in enumerate(rows)]
+    return r.Permits(items, {c: n for n, c in code.items()})
+
+
+def linked(res, pm):
+    return [pm.items[t.seq].name.split("(")[0] for t in res.targets]
+
+
+class Essential(unittest.TestCase):
+    """국가필수의약품 지정 공고(제2026-502호)의 PDF 글자 모양: 줄마다 칸이 바뀌고, 쪽마다 머리가 되풀이되고, 빈 비고는 전각 공백이다."""
+    HEAD = "국가필수의약품 지정 공고\n연번\n목록\n적응증\n비고\n"
+    PM = shelf(("파텐션정20밀리그램(실데나필시트르산염)", ["실데나필시트르산염"], "흰색의 원형 필름코팅정"),
+               ("비아그라정50밀리그램(실데나필시트르산염)", ["실데나필시트르산염"], "푸른색 필름코팅정"),
+               ("팔팔정100밀리그램(실데나필시트르산염)", ["실데나필시트르산염"], "푸른색 필름코팅정"),
+               ("가상실데나필정(실데나필시트르산염)", ["실데나필시트르산염"], "푸른색 필름코팅정"),
+               ("가상구강필름20밀리그램(실데나필)", ["실데나필"], "파란색 구강용해필름"),
+               ("디티아이주(다카르바진)", ["다카르바진"], "흰색 분말이 든 바이알"),
+               ("에이디마이신동결건조주50밀리그램(독소루비신염산염)", ["독소루비신염산염"], "주홍색의 쓸 때 녹여서 쓰는 주사제"),
+               ("가상독소루비신주", ["독소루비신염산염"], "적등색의 케익상의 동결건조분말이 충진된 무색 바이알"),
+               ("가상독소루비신주10밀리그램", ["독소루비신염산염"], "적등색의 결정성 분말"),
+               ("가상독소루비신액상주", ["독소루비신염산염"], "적색의 등명한 액이 든 바이알 주사제"),
+               ("뮤로128점안액5%(염화나트륨)", ["염화나트륨"], "무색의 액"), ("가상생리식염점안액0.9%", ["염화나트륨"], "무색의 액"))
+
+    def go(self, *rows, tail=""):
+        text = self.HEAD + "\n".join("\n".join((str(i + 1), *cells)) for i, cells in enumerate(rows)) + tail
+        return r.judge(doc("국가필수의약품 지정 공고", text), self.PM)
+
+    def test_only_new_and_changed_rows_with_all_three_matching(self):
+        got = self.go(("다카르바진 주사제", "악성흑색종", "\u3000"), ("실데나필시트르산염 정제(20mg)", "폐동맥고혈압", "신규"),
+                      ("독소루비신 주사제\n(동결건조)", "유방암", "변경\n- 1 -\n연번\n목록\n적응증\n비고"), ("5%염화나트륨 점안제", "각막부종", "변경"))
+        self.assertEqual((got.verdict, got.checks), ("auto", {"rows": 4, "changed": 3}))
+        self.assertEqual(linked(got, self.PM), ["파텐션정20밀리그램", "에이디마이신동결건조주50밀리그램", "가상독소루비신주", "뮤로128점안액5%"])
+        self.assertEqual(got.targets[1].via, ("독소루비신염산염",))                       # 화면에는 허가 자료의 이름
+        self.assertEqual(len(got.unlinked), 2)                                          # 함량 없는 실데나필, 동결건조인지 모르는 분말
+        self.assertNotIn("다카르바진", got.summary)
+
+    def test_export_only_products_are_left_out(self):
+        """국내 공급·처방에 관한 두 갈래에서는 수출용을 뺀다. '수출명'만 적힌 품목은 국내 품목이다."""
+        for name, out in {"다우노신주(다우노루비신염산염)(수출용)": True, "하이퀸정(수출\r\n용)": True, "네오콜린주(수출용)(수출명:세레보린주)": True, "원비디(동남아수출용)": True,
+                          "디티아이주(다카르바진)(수출명:DTIC-VHB)": False, "유한세파클러건조시럽(수출용:유클러건조시럽)": False, "가상정(내수용, 수출용)": False}.items():
+            self.assertEqual(r.export_only(name), out, name)
+        pm = shelf(("다우노신주20밀리그램(다우노루비신염산염)", ["다우노루비신염산염"], ""), ("다우노신주(다우노루비신염산염)(수출용)", ["다우노루비신염산염"], ""))
+        self.assertEqual(list(r._essential_link("다우노루비신 주사제", pm)[0]), ["300000000"])
+
+    def test_liposomal_products_need_the_word(self):
+        pm = shelf(("훈기존주사50밀리그램", ["암포테리신B"], "동결건조분말"), ("암비솜주사(주사용리포좀화한암포테리신B)", ["암포테리신B"], ""))
+        self.assertEqual(len(r._essential_link("암포테리신B 주사제(리포좀화 주사제 포함)", pm)[0]), 2)
+        got, why = r._essential_link("암포테리신B 주사제", pm)
+        self.assertEqual((list(got), "리포좀 제제 1품목" in why), (["300000000"], True))
+        self.assertEqual(r._essential_link("리포좀화 암포테리신B 주사제", pm)[0], {})          # 앞에 붙은 말은 읽지 않고 이슈로 보낸다
+
+    def test_a_salt_is_not_widened(self):
+        """'실데나필시트르산염'은 그 염만이다. 염기 이름으로 허가된 품목과 다른 염은 잇지 않는다."""
+        self.assertEqual({self.PM.codes[c] for c in self.PM.lookup_plain("실데나필시트르산염")}, {"실데나필시트르산염"})
+        self.assertEqual({self.PM.codes[c] for c in self.PM.lookup_plain("실데나필")}, {"실데나필", "실데나필시트르산염"})
+
+    def test_a_broken_table_or_unknown_condition_is_held(self):
+        ok = ("다카르바진 주사제", "악성흑색종", "신규")
+        self.assertEqual(self.go(ok).verdict, "auto")
+        self.assertEqual(self.go(ok, tail="\n9\n가상 정제\n적응증\n신규").verdict, "hold")             # 연번이 건너뛴다
+        self.assertIn("신규·변경", self.go((*ok[:2], "\u3000")).why)
+        self.assertIn("괄호 조건", self.go(("다카르바진 주사제(3가철 50mg/mL)", "빈혈", "신규")).unlinked[0])
+
+
+class Measure(unittest.TestCase):
+    """마약류 조치기준 일부개정고시(제2026-35호)의 개정문 모양."""
+    TEXT = ("마약류의 오남용 방지를 위한 조치기준 일부를 다음과 같이 개정한다.\n별표 Ⅰ 제2호를 다음과 같이 하고, 같은 표 하단에 2) 및 4)를 다음과 같이 개정한다.\n연번\n구분\n조치사유\n비고\n2\n진통제2)\n"
+            "※ 주사제 및 경피흡수제(패치제)는 제외함\n가. 3개월 초과하여 처방\n2) 진통제(4개 성분) : 모르핀, 디히드로코데인, 옥시코돈, 펜타닐(주사제 외 제형)\n"
+            "별표 Ⅱ 제3호를 다음과 같이 하고, 같은 표 하단에 1)를 다음과 같이 신설한다.\n연번\n구분\n(해당\n효능군)\n조치사유\n비고\n3\n펜타닐\n(진통제)\n※ 경피흡수제(패치제)에 한함\n가. 18세 미만\n부 칙\n이 고시는 고시한 날부터 시행한다.")
+    PM = shelf(("황몰핀정(모르핀황산염수화물)", ["모르핀황산염수화물"], "황색의 원형 정제"), ("가상모르핀주사", ["모르핀염산염수화물"], "앰플"),
+               ("디코데서방정", ["디히드로코데인타르타르산염"], "장방형 서방성 정제"),
+               ("가상코푸시럽", ["디히드로코데인타르타르산염", "클로르페니라민말레산염"], "적색의 시럽제"), ("가상코푸정", ["디히드로코데인타르타르산염", "클로르페니라민말레산염"], "정제"),
+               ("타진서방정10/5밀리그램", ["옥시코돈염산염", "날록손염산염"], "서방정"),
+               ("액틱구강정200마이크로그램", ["펜타닐시트르산염"], "흰색의 원통형 구강정"), ("듀로제식디트랜스패취", ["펜타닐"], "직사각형 패취"), ("가상펜타닐주사", ["펜타닐시트르산염"], "앰플"),
+               ("가상레미펜타닐패취", ["레미펜타닐염산염"], "패취"), ("황몰핀정(모르핀황산염수화물)(수출용)", ["모르핀황산염수화물"], "정제"))
+    TITLE = "「마약류의 오남용 방지를 위한 조치기준」 일부개정고시(제2026-35호, 2026.4.29.)"
+
+    def go(self, text=TEXT, kind="notice-final"):
+        return r.judge(doc(self.TITLE, text, kind=kind), self.PM)
+
+    def test_salts_and_forms(self):
+        got = self.go()
+        self.assertEqual((got.verdict, linked(got, self.PM)), ("auto", ["황몰핀정", "디코데서방정", "타진서방정10/5밀리그램", "액틱구강정200마이크로그램", "듀로제식디트랜스패취"]))
+        self.assertEqual(got.targets[2].via, ("옥시코돈염산염",))                         # 날록손은 까닭이 아니다
+        self.assertEqual(got.unlinked, ["디히드로코데인이 든 복합제 2품목: 이 기준이 미치는지 원문만으로 알 수 없다"])
+        self.assertEqual([("별표 1·별표 2" in x["text"], x["basis"]) for x in got.refs], [(False, True), (True, True)])
+
+    def test_a_name_not_in_the_decree_is_matched_only_as_written(self):
+        with mock.patch.object(r, "_annex_of", return_value=""):
+            got = self.go()
+        self.assertEqual((linked(got, self.PM), got.refs), (["듀로제식디트랜스패취"], []))
+
+    def test_what_cannot_be_read_is_held(self):
+        for name, text in {"성분 수가 다르다": self.TEXT.replace("4개 성분", "5개 성분"), "모르는 제형 조건": self.TEXT.replace("주사제 및 경피흡수제(패치제)는", "가상제는"),
+                           "각주가 없다": self.TEXT.replace("2) 진통제(", "3) 진통제("), "개정문이 없다": "본문"}.items():
+            self.assertEqual(self.go(text).verdict, "hold", name)
+        self.assertEqual(self.go(kind="legislative-notice").verdict, "hold")
+
+    def test_the_decree_list(self):
+        for name, annex in {"모르핀": "별표 1", "디히드로코데인": "별표 1", "펜타닐": "별표 2", "올리세리딘": "별표 2", "펜타조신": "별표 5", "날부핀": "별표 6", "아세트아미노펜": ""}.items():
+            self.assertEqual(r._annex_of(name), annex, name)
+
+
+class Inhalers(unittest.TestCase):
+    PM = shelf(("심비코트라피헬러160/4.5마이크로그램", ["부데소니드(미분화)", "포르모테롤푸마르산염수화물(미분화)"], "분무 후에는 흰색 가루만 남고 기화되며 현탁액이 들어있는 흡입용 정량분무 에어로솔제"),
+               ("심비코트터부헬러160/4.5마이크로그램", ["부데소니드(미분화)", "포르모테롤푸마르산염수화물"], "구형 과립이 충진된 플라스틱으로 만들어진 특별히 고안된 흡입기"),
+               ("듀오레스피스피로맥스160/4.5마이크로그램", ["부데소니드", "포르모테롤푸마르산염수화물"], "정량분무되는 용기에 든 흰색 또는 미백색의 건조 분말흡입기"),
+               ("브레즈트리에어로스피어흡입제", ["부데소니드(미분화)", "포르모테롤푸마르산염수화물(미분화)", "글리코피로니움브롬화물(미분화)"], "흡입용 정량분무 에어로솔제"),
+               ("플루테롤흡입용캡슐100/50", ["플루티카손프로피오네이트(미분화)", "살메테롤지나포산염(미분화)"], "흰색 가루가 충전된 흡입용 캡슐"),
+               ("콤포나콤팩트에어100/50", ["플루티카손프로피오네이드(미분화)", "살메테롤지나포산염(미분화)"], "흰색가루가 충전된 포낭이 장착된 흡입제"),
+               ("후릭소타이드디스커스100마이크로그램", ["플루티카손프로피오네이트(미분화)"], "흰색의 분말이 담겨져 있는 흡입제"),
+               ("후릭소타이드에보할러", ["플루티카손프로피오네이트(미분화)"], "현탁액이 금속통에 든 흡입 에어로솔제"),
+               ("후릭소나제코약", ["플루티카손프로피오네이트(미분화)"], "비강 분무액"),
+               ("오저덱스이식제700㎍", ["덱사메타손(미분화)"], "막대형 이식제"), ("가상덱사메타손정", ["덱사메타손"], "정제"),
+               ("인베가하피에라주사", ["팔리페리돈팔미테이트"], "프리필드시린지에 든 서방형 주사제"), ("가상팔리페리돈주", ["팔리페리돈팔미테이트"], "바이알"))
+
+    def go(self, name):
+        return r.judge(doc("복합제네릭 동등성 가이드라인 - " + name, kind="guidance-industry"), self.PM)
+
+    def test_powder_and_spray_are_different_products(self):
+        for name, want, unlinked in (
+                ("부데소니드, 포르모테롤푸마르산염수화물 흡입에어로솔제", ["심비코트라피헬러160/4.5마이크로그램"], ["심비코트터부헬러"]),
+                ("플루티카손프로피오네이트, 살메테롤지나포산염 흡입분말제", ["플루테롤흡입용캡슐100/50"], ["콤포나콤팩트에어"]),
+                ("플루티카손프로피오네이트 흡입분말제", ["후릭소타이드디스커스100마이크로그램"], []),
+                ("덱사메타손 서방이식제(유리체강내주사)", ["오저덱스이식제700㎍"], []),
+                ("팔리페리돈팔미테이트 서방주사제", ["인베가하피에라주사"], ["가상팔리페리돈주"])):
+            with self.subTest(name):
+                got = self.go(name)
+                self.assertEqual((got.verdict, linked(got, self.PM)), ("auto", want))
+                self.assertEqual([u.startswith(w) for u, w in zip(got.unlinked, unlinked)], [True] * len(got.unlinked))
+                self.assertEqual(len(got.unlinked), len(unlinked))
+
+    def test_unknown_device_is_held(self):
+        self.assertEqual(self.go("플루티카손프로피오네이트 흡입제").verdict, "hold")
 
 
 if __name__ == "__main__":

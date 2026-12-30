@@ -20,10 +20,13 @@ auto 의 조건
 from __future__ import annotations
 
 import datetime as dt
+import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Callable, Iterable
 from urllib.parse import unquote
 
 import grm_ingredient_match as gim
@@ -44,6 +47,8 @@ REFERENCE_DRUG = re.compile(r"대조약 선정")
 DUR_RULE = re.compile(r"병용금기 성분 등의 지정")
 DUR_INFO = re.compile(r"적정사용을 위한 주의|안전사용을 위한 정보")
 GENERIC_GUIDE = re.compile(r"동등성 가이드라인\s*[-–]\s*(.+)$")
+ESSENTIAL = re.compile(r"^국가필수의약품 지정 공고")
+MEASURE = re.compile(r"마약류의 오남용 방지를 위한 조치기준")
 EMA_PSBG = re.compile(r"product-specific bioequivalence guidance", re.I)
 
 # 특정 신청·허가 하나를 다루는 알림, 회의·의견 모음. 성분 이름이 있어도 다른 회사 제품에 미치지 않는다.
@@ -52,7 +57,7 @@ FR_ONE_PRODUCT = re.compile(
     r"|\bworkshop\b|\bpublic meeting\b|\bhearing\b|\bscheduling\b|\bdebarment\b|\bpatent\b|regulatory review period"
     r"|information collection|\bfee rates?\b|\bfiling of\b|\bemergency use\b|\blicens", re.I)
 # 성분·제품을 짚는 조치인데 규칙이 이름을 꺼내 잇지 못하는 글. 버리지 않고 확인할 글로 남긴다(12개월 제목을 모두 읽어 찾은 것).
-NAMED = re.compile(r"오[·ㆍ‧]?\s?남용\s?우려\s?의약품|오남용 방지를 위한 조치기준|국가필수의약품 지정"
+NAMED = re.compile(r"오[·ㆍ‧]?\s?남용\s?우려\s?의약품"
                    r"|(?<!not )(?<!not been )withdrawn from sale for reasons of safety|drug efficacy study implementation"
                    r"|\breview of [\w\s-]+-containing medicin", re.I)
 FR_GENERAL = re.compile(r"guidance for industry|over-the-counter monograph|\bOTC monograph\b|compliance polic", re.I)
@@ -106,6 +111,7 @@ class Result:
     summary: str = ""
     checks: dict[str, Any] = field(default_factory=dict)
     unlinked: list[str] = field(default_factory=list)
+    refs: list[dict[str, Any]] = field(default_factory=list)      # 이은 근거가 된 법령(원문을 읽은 것만)
 
 
 # ── 허가 자료 ────────────────────────────────────────────────────────────────────────────────────────────
@@ -117,6 +123,7 @@ class Item:
     active: bool
     main: tuple[str, ...] = ()
     other: tuple[str, ...] = ()
+    chart: str = ""            # 허가 자료의 성상 칸
 
 
 _FORM_NAMES = {"캡슐제", "정제", "주사제", "캡슐", "크림", "연고", "시럽", "과립", "산제", "액제"}
@@ -168,11 +175,25 @@ class Permits:
         name = re.sub(r"\s+", " ", name).strip()
         return set(self.ko.get(gim.name_key(name), ())) or set(self.en.get(en_key(name), ()))
 
+    def lookup_plain(self, name: str) -> set[str]:
+        """이름이 같은 성분, 그리고 허가 이름이 '그 이름 + 염·수화물'뿐인 성분. 이름이 이미 염이면 그 염만이다."""
+        self._make_bases()
+        return self.lookup(name) | self._bases.get(gim.name_key(name), set())
 
-    def lookup_salts(self, name: str) -> set[str]:
-        """이름이 같은 성분과 그 염·수화물. 염을 뗀 뿌리가 글자 그대로 같은 것만이다(앞글자만 같은 이름은 다른 성분).
-        영문 이름은 '뿌리 + 염 낱말'뿐인 허가 이름을 찾고, 그 한글 이름들의 뿌리가 하나일 때만 믿는다."""
-        name = re.sub(r"\s+", " ", name).strip()
+    def lookup_milled(self, name: str) -> set[str]:
+        """이름이 같은 성분. '(미분화)'는 가루를 곱게 간 상태라 있어도 없어도 같은 이름으로 본다. 염은 가른다."""
+        if not hasattr(self, "_milled"):
+            self._milled: dict[str, set[str]] = defaultdict(set)
+            for c, n in self.codes.items():
+                self._milled[_unmilled(n)].add(c)
+        return self.lookup(name) | self._milled.get(_unmilled(name), set())
+
+    def lookup_near(self, name: str) -> set[str]:
+        """이름이 꼭 한 글자 다른 성분. 잇는 데 쓰지 않는다(확인할 것으로만 알린다)."""
+        key = _unmilled(name)
+        return {c for c, n in self.codes.items() if len(k := _unmilled(n)) == len(key) and sum(a != b for a, b in zip(k, key)) == 1}
+
+    def _make_bases(self) -> None:
         if not hasattr(self, "_bases"):
             self._bases: dict[str, set[str]] = defaultdict(set)
             for c, n in self.codes.items():
@@ -180,6 +201,12 @@ class Permits:
             self._en_bases: dict[str, set[str]] = defaultdict(set)
             for e, cs in self.en.items():
                 self._en_bases[_en_base(e)] |= cs
+
+    def lookup_salts(self, name: str) -> set[str]:
+        """이름이 같은 성분과 그 염·수화물. 염을 뗀 뿌리가 글자 그대로 같은 것만이다(앞글자만 같은 이름은 다른 성분).
+        영문 이름은 '뿌리 + 염 낱말'뿐인 허가 이름을 찾고, 그 한글 이름들의 뿌리가 하나일 때만 믿는다."""
+        name = re.sub(r"\s+", " ", name).strip()
+        self._make_bases()
         exact = self.lookup(name)
         found = exact or self._en_bases.get(en_key(name), set())
         roots = {gim.base_key(self.codes[c]) for c in found if c in self.codes}
@@ -193,6 +220,10 @@ class Permits:
         if exact and (gim.name_key(name) != root if re.search("[가-힣]", name) else _en_base(name) != name):
             return exact
         return exact | self._bases[root]
+
+
+def _unmilled(name: str) -> str:
+    return gim.name_key(re.sub(r"\((?:초)?미분화\)|^\s*(?:초)?미분화", "", name))
 
 
 COLOURS = (("적색3호", "FD&C Red No. 3"), ("적색40호", "FD&C Red No. 40"), ("황색4호", "FD&C Yellow No. 5"),
@@ -244,6 +275,28 @@ def forms_of(item_name: str) -> set[str]:
     return out
 
 
+def export_only(name: str) -> bool:
+    """수출만 하는 품목. '수출명:'과 '수출용:'은 나라 밖에서 쓰는 이름을 적은 것이라 국내에도 있는 품목이다."""
+    return bool(re.search(r"수출용(?![:：])", re.sub(r"\s", "", name))) and "내수" not in name
+
+
+def chart_forms(chart: str) -> set[str]:
+    """성상 칸에 적힌 제형. 제품명에 제형이 없는 것(패치·흡입기)을 읽을 때만 쓴다."""
+    out = set()
+    for rx, form in ((r"흡입", "흡입제"), (r"패취|패치|경피흡수", "경피흡수제"), (r"주사|앰플|바이알|프리필드", "주사제"), (r"이식제", "이식제"),
+                     (r"시럽|내용액", "경구용 액제"), (r"캡슐|캅셀", "캡슐제"), (r"박칼|구강정", "박칼정"), (r"정제|(?:코팅|제피|당의|원형|형)정|서방정", "정제")):
+        if re.search(rx, chart) and not (form == "캡슐제" and "흡입" in chart):
+            out.add(form)
+    return out
+
+
+def inhaler(text: str) -> str:
+    """흡입기가 가루인지 분무인지. 분무제 성상에도 '분무 후에는 흰색 가루만 남고'가 있어 에어로솔을 먼저 본다. 모르면 빈 글."""
+    if re.search(r"에어로솔|aerosol|pressuri[sz]ed", text, re.I):
+        return "aerosol"
+    return "powder" if re.search(r"분말|가루|powder", text, re.I) else ""
+
+
 # 원문의 제형 말 → forms_of 의 이름. 여기 없는 말이면 그 줄은 잇지 않는다.
 _FORM_WORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"서방성?\s?캡슐제?|prolonged-release capsules?", ("서방캡슐",)),
@@ -251,7 +304,7 @@ _FORM_WORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"구강붕해정|orodispersible tablets?", ("구강붕해정",)),
     (r"설하정제?", ("설하정",)),
     (r"흡입(?:제|분말제|에어로솔제|액제)|inhalation", ("흡입제",)),
-    (r"이식제|implant", ("이식제",)),
+    (r"(?:서방)?이식제|implant", ("이식제",)),
     (r"(?:현탁)?점안(?:제|액)|eye drops?", ("점안제",)),
     (r"서방주사제|주사제|solution for injection|injection", ("주사제",)),
     (r"경구용 ?액제|시럽제|내용액제|oral solution", ("경구용 액제",)),
@@ -696,13 +749,14 @@ def says_salts(text: str) -> bool:
     return bool(SALTS_TOO.search(re.sub(r"\s+", " ", text)))
 
 
-def _match(entries: Iterable[Entry], permits: Permits, salts: bool = False) -> tuple[list[Target], list[str], int]:
+def _match(entries: Iterable[Entry], permits: Permits, salts: bool = False, look: Callable[[str], set[str]] | None = None,
+           forms: Callable[[Item], set[str]] = lambda it: forms_of(it.name)) -> tuple[list[Target], list[str], int]:
     """줄마다 이름 전체가 같은 성분을 찾아 정상 품목에 잇는다. (대상, 잇지 않은 이름, 이은 이름 수)"""
     via: dict[str, dict[str, None]] = defaultdict(dict)
     missed: dict[str, None] = {}
     linked: set[str] = set()
     for e in entries:
-        codes = [(permits.lookup_salts if salts else permits.lookup)(n) for n in e.names]
+        codes = [(look or (permits.lookup_salts if salts else permits.lookup))(n) for n in e.names]
         if not e.names or not all(codes):
             missed.update({n: None for n, c in zip(e.names, codes) if not c})
             continue
@@ -716,7 +770,7 @@ def _match(entries: Iterable[Entry], permits: Permits, salts: bool = False) -> t
             it = permits.items[s]
             if e.alone and not set(it.main) <= allowed:
                 continue
-            if not (forms_of(it.name) & (need or SYSTEMIC)):
+            if not (forms(it) & (need or SYSTEMIC)):
                 continue
             for c in it.main:
                 if c in allowed:
@@ -820,7 +874,7 @@ def _title_guide(doc: Doc, permits: Permits) -> Result:
         # 성분과 제형을 가르는 자리: 앞에서부터 가장 긴 성분 이름
         names, rest = [], tail
         while rest:
-            cut = next((k for k in range(len(rest), 1, -1) if permits.ko.get(gim.name_key(rest[:k]))
+            cut = next((k for k in range(len(rest), 1, -1) if rest[k - 1] not in ", " and permits.lookup_milled(rest[:k])
                         and not re.match(r"[가-힣]*(?:염|산염)", rest[k:])), 0)
             if not cut:
                 break
@@ -833,17 +887,36 @@ def _title_guide(doc: Doc, permits: Permits) -> Result:
             res.why, res.unlinked = "제목의 성분이 허가 자료에 그대로 없다", [tail]
             return res
     rest = re.sub(r"\([^)]*\)", " ", rest)
+    device = inhaler(rest)
     need, unknown = wanted_forms(rest)
     if not need or (unknown and not EMA_PSBG.search(doc.title)):
         res.why = f"제형을 읽지 못했다: {rest.strip()[:40]}"
         return res
     if len(need) > 1 and "서방캡슐" in need:
         need = {"캡슐제"}
-    targets, missed, _ = _match([Entry(tuple(names), True, need=frozenset(need))], permits)
+    inhaled = "흡입제" in need
+    if inhaled and not device:
+        res.why = "가루 흡입기인지 분무 흡입기인지 제목에서 읽지 못했다"
+        return res
+    targets, missed, _ = _match([Entry(tuple(names), True, need=frozenset(need))], permits, look=permits.lookup_milled,
+                                forms=lambda it: forms_of(it.name) | (chart_forms(it.chart) & {"흡입제"} if inhaled else set()))
     prolonged = "서방주사제" in rest
-    res.targets = [t for t in targets if forms_of(permits.items[t.seq].name) & need
-                   and (not prolonged or _PROLONGED.search(permits.items[t.seq].name))]
-    res.unlinked, res.checks = missed, {"names": names, "forms": sorted(need)}
+    for t in targets:
+        it = permits.items[t.seq]
+        if prolonged and not _PROLONGED.search(it.name) and "서방" not in it.chart:
+            missed.append(f"{it.name}: 허가 자료에서 서방주사제인지 알 수 없다")
+        elif inhaled and inhaler(it.name + " " + it.chart) != device:
+            if not inhaler(it.name + " " + it.chart):
+                missed.append(f"{it.name}: 허가 자료에서 흡입기 종류를 알 수 없다")
+        else:
+            res.targets.append(t)
+    if inhaled:                        # 허가 자료의 이름이 한 글자 다른 품목(…네이트 ↔ …네이드). 잇지 않고 알린다
+        near = [permits.lookup_milled(n) | permits.lookup_near(n) for n in names]
+        for it in permits.items.values():
+            if it.active and len(it.main) == len(near) and all(set(it.main) & c for c in near) and inhaler(it.name + " " + it.chart) == device \
+                    and it.seq not in {t.seq for t in targets}:
+                missed.append(f"{it.name}: 허가 자료의 성분 이름이 한 글자 다르다")
+    res.unlinked, res.checks = missed, {"names": names, "forms": sorted(need), **({"inhaler": device} if inhaled else {})}
     if not res.targets:
         res.why = "성분과 제형이 모두 맞는 허가 품목이 없다"
         return res
@@ -922,10 +995,299 @@ def is_basis(rule: dict[str, str], doc: Doc) -> bool:
         and bool(re.search(rf"제\s*{y}\s*[-–]\s*{n}\s*호", doc.text))
 
 
+# ── 국가필수의약품 지정 공고 ─────────────────────────────────────────────────────────────────────────────
+_LAST_FORM = re.compile(r"(?:[가-힣]*(?:주사제|시럽제|점안제|액제|연고제?|과립제|산제|좌제|크림|필름제?|패[취치]제|흡입제)|서방정제?|정제|캡슐제?|백신)$")
+_AMOUNT = re.compile(r"(\d+(?:\.\d+)?)\s*(%|퍼센트|프로(?![가-힣])|밀리그[램람]|mg|㎎|마이크로그[램람]|㎍|μg|mcg|그램|g(?![A-Za-z]))", re.I)
+_UNITS = {"%": "%", "퍼센트": "%", "프로": "%", "밀리그램": "mg", "밀리그람": "mg", "mg": "mg", "㎎": "mg", "그램": "g", "g": "g"}
+
+
+def amounts(text: str) -> set[tuple[float, str]]:
+    """'20밀리그램'·'5%' → {(20.0, 'mg')}·{(5.0, '%')}."""
+    return {(float(n), _UNITS.get(u.lower(), "ug")) for n, u in _AMOUNT.findall(text)}
+
+
+def essential_rows(text: str) -> tuple[list[tuple[list[str], str]], str]:
+    """목록 표의 줄 [(이름·적응증 칸들, 비고)]. 줄마다 연번으로 시작하고 비고 칸(빈칸이면 전각 공백)으로 끝난다.
+    한 줄이라도 그 모양이 아니면 다 읽지 못한 것이다."""
+    at = re.search(r"연번\s*\n\s*목록\s*\n\s*적응증\s*\n\s*비고", text)
+    if not at:
+        return [], "목록 표를 찾지 못했다"
+    rows: list[tuple[list[str], str]] = []
+    cur: list[str] | None = None
+    for raw in text[at.start():].split("\n"):
+        s = raw.strip()
+        if s in ("연번", "목록", "적응증", "비고") or re.fullmatch(r"- ?\d+ ?-", s) or not s and "\u3000" not in raw:
+            continue
+        if cur is None:
+            if s != str(len(rows) + 1):
+                return [], f"목록 {len(rows)}줄 다음을 읽지 못했다"
+            cur = []
+        elif not s or s in ("신규", "변경", "삭제"):
+            rows.append((cur, s))
+            cur = None
+        else:
+            cur.append(s)
+    if cur is not None:                 # 마지막 줄은 빈 비고 칸이 잘려 온다
+        rows.append((cur, ""))
+    if not rows or any(len(c) < 2 for c, _t in rows):
+        return [], "목록에 이름이나 적응증이 빈 줄이 있다"
+    return rows, ""
+
+
+def _essential_name(cells: list[str]) -> str:
+    """칸 안에서 줄이 바뀐 이름을 잇는다. 제형 말(과 그 뒤 괄호)에서 끝난다. 못 찾으면 첫 칸 그대로."""
+    for k in range(1, min(4, len(cells)) + 1):
+        name = "".join(cells[:k])
+        if k < len(cells) and cells[k].startswith("("):
+            continue
+        if name.count("(") == name.count(")") and _LAST_FORM.search(re.sub(r"\s*\([^()]*\)$", "", name)):
+            return name
+    return cells[0]
+
+
+def _essential_link(name: str, permits: Permits) -> tuple[dict[str, tuple[str, ...]], str]:
+    """'실데나필시트르산염 정제(20mg)' → ({품목: 허가 자료의 성분 이름}, 잇지 못한 까닭). 성분·제형·함량을 모두 견준다."""
+    m = re.fullmatch(r"(.+?)\s*(\([^()]*\))?", name)
+    body, note = m.group(1), (m.group(2) or "").strip("()")  # type: ignore[union-attr]
+    form = _LAST_FORM.search(body)
+    need, unknown = wanted_forms(form.group(0)) if form else (set(), "")
+    need -= {"장용정", "서방캡슐"}                # 목록은 '정제'와 '서방정제'를 따로 적는다
+    if not form or not need or unknown:
+        return {}, "제형을 읽지 못했다"
+    ingredient = body[:form.start()].strip()
+    head = re.match(r"\d+(?:\.\d+)?\s*%\s*", ingredient)
+    ingredient, amount = ingredient[head.end():] if head else ingredient, amounts(head.group(0)) if head else set()
+    dried = note == "동결건조"
+    if note and not dried and not note.endswith("포함"):
+        amount |= amounts(note)
+        if len(amount) != 1 or _AMOUNT.sub("", note).strip():
+            return {}, f"괄호 조건({note})을 읽지 못했다"
+    codes = permits.lookup_plain(ingredient)
+    if not codes:
+        return {}, "허가 자료에 같은 이름이 없다"
+    hits = [permits.items[s] for s in sorted(set().union(*(permits.by_main.get(c, set()) for c in codes)))]
+    hits = [i for i in hits if set(i.main) <= codes and forms_of(i.name) & need and not export_only(i.name)]    # 국내 공급에 관한 목록이다
+    if not hits:
+        return {}, "성분과 제형이 맞는 정상 품목이 없다"
+    good, unsure, liposomal = [], 0, 0
+    for i in hits:
+        if re.search(r"리포[좀솜]", i.name + i.chart) and not re.search(r"리포[좀솜]", name):
+            liposomal += 1                       # 목록은 리포좀 제제가 들어가면 그렇게 적는다('리포좀화 주사제 포함')
+            continue
+        said = amounts(i.name)
+        if dried:
+            ok, known = "동결건조" in i.name + i.chart, not re.search(r"분말|가루", i.chart) and bool(i.chart)
+        else:
+            ok, known = not amount or said == amount, bool(said)
+        if ok:
+            good.append(i)
+        unsure += not ok and not known
+    why = f"{unsure}품목은 {'동결건조인지' if dried else '함량을'} 허가 자료에서 읽지 못했다" if unsure else "" if good or liposomal else "함량이 같은 품목이 없다"
+    if liposomal:
+        why = "; ".join(filter(None, [why, f"리포좀 제제 {liposomal}품목은 원문 이름에 그 말이 없다"]))
+    return {i.seq: tuple(permits.codes[c] for c in i.main) for i in good}, why
+
+
+def _essential(doc: Doc, permits: Permits) -> Result:
+    """국가필수의약품 목록에서 비고가 '신규'·'변경'인 줄만. 나머지는 바뀐 것이 없다."""
+    res = Result("hold", "essential", kind_code="notice", label=("국가필수의약품", "National essential medicines"))
+    rows, res.why = essential_rows(doc.text) if doc.complete else ([], "본문이나 붙임을 다 읽지 못했다")
+    if res.why:
+        return res
+    changed = [(_essential_name(cells), tag) for cells, tag in rows if tag]
+    via: dict[str, dict[str, None]] = defaultdict(dict)
+    for name, tag in changed:
+        got, why = _essential_link(name, permits) if tag != "삭제" else ({}, "목록에서 빠진 줄이다")
+        for seq, names in got.items():
+            via[seq].update(dict.fromkeys(names))
+        if why:
+            res.unlinked.append(f"{name} ({tag}): {why}")
+    res.targets = [Target(s, tuple(v), "main", i + 1) for i, (s, v) in enumerate(sorted(via.items()))]
+    res.checks = {"rows": len(rows), "changed": len(changed)}
+    res.summary = " / ".join(f"{t}: " + ", ".join(n for n, x in changed if x == t) for t in dict.fromkeys(t for _n, t in changed))
+    if res.targets:
+        res.verdict = "auto"
+    else:
+        res.why = "신규·변경 줄에서 허가 품목과 맞는 것이 없다" if changed else "비고에 신규·변경이 적힌 줄이 없다"
+    return res
+
+
+# ── 마약류의 오남용 방지를 위한 조치기준 ─────────────────────────────────────────────────────────────────
+@lru_cache(maxsize=1)
+def controlled() -> dict[str, Any]:
+    """법령이 '다음의 것과 그 염류'라고 적은 마약류 이름(원문을 읽고 옮긴 것)."""
+    return json.loads((Path(__file__).resolve().parent / "mfds_controlled_names.json").read_text(encoding="utf-8"))
+
+
+def _annex_of(name: str) -> str:
+    key = gim.name_key(name)
+    return next((a for a, x in controlled()["annexes"].items() if any(gim.name_key(n) == key for n in x["names"])), "")
+
+
+@dataclass
+class Measure:
+    names: list[tuple[str, frozenset[str]]]     # (성분, 그 성분에서 빼는 제형)
+    without: frozenset[str] = frozenset()       # 빼는 제형
+    only: frozenset[str] = frozenset()          # 이 제형만
+
+
+def _limit(text: str) -> tuple[frozenset[str], bool]:
+    forms, unknown = wanted_forms(re.sub(r"\s및\s", " ", text))
+    return frozenset(forms), bool(forms) and not unknown
+
+
+def measures(doc: Doc) -> tuple[list[Measure], str]:
+    """개정문이 새로 적은 줄 [성분과 제형 조건]. 하나라도 못 읽으면 빈 목록과 까닭."""
+    at = [m.end() for m in re.finditer(r"일부를 다음과 같이 개정한다", doc.text)]
+    if not at:
+        return [], "개정문을 찾지 못했다"
+    body = re.split(r"\n\s*부\s*칙", doc.text[at[-1]:])[0]
+    parts = re.split(r"(?m)^\s*별표", body)
+    if parts[0].strip(" .\n"):
+        return [], "별표가 아닌 곳을 고치는 개정문이다"
+    out: list[Measure] = []
+    for part in parts[1:]:
+        lines = [x.strip() for x in part.split("\n") if x.strip()]
+        no = re.match(r"\s*\S+\s*제\s*(\d+)\s*호를 다음과 같이 하고", lines[0])
+        if not no or len(re.findall(r"제\s*\d+\s*호", lines[0])) != 1 or no.group(1) not in lines[1:]:
+            return [], "개정문의 문장을 다 읽지 못했다"
+        head = []
+        for s in lines[lines.index(no.group(1)) + 1:]:
+            if re.match(r"[가-힣]\. ", s):
+                break
+            head.append(s)
+        subject = re.match(r"([가-힣A-Za-z·ㆍ]+?)(\d+)?\)?$", head[0]) if head else None
+        if not subject:
+            return [], f"제{no.group(1)}호의 구분 칸을 읽지 못했다"
+        m = Measure([(subject.group(1), frozenset())])
+        if subject.group(2):                                  # '진통제2)' → 아래 각주의 성분 목록
+            note = next((x for x in (re.match(rf"{subject.group(2)}\)\s*{re.escape(subject.group(1))}\s*\((\d+)개 성분\)\s*[:：]\s*(.+)", s) for s in lines) if x), None)
+            names = re.split(r",\s*(?![^()]*\))", note.group(2)) if note else []
+            if not note or len(names) != int(note.group(1)):
+                return [], f"제{no.group(1)}호의 성분 수가 원문과 다르다"
+            m.names = []
+            for n in names:
+                x = re.fullmatch(r"([^()]+?)\s*(?:\((.+) 외 제형\))?", n.strip())
+                forms, ok = _limit(x.group(2)) if x and x.group(2) else (frozenset(), bool(x))
+                if not x or not ok:
+                    return [], f"성분의 괄호 조건을 읽지 못했다: {n.strip()}"
+                m.names.append((x.group(1), forms))
+        for s in head[1:]:
+            lim = re.fullmatch(r"※\s*(.+?)(?:(은|는)\s*제외함|에\s*한함)", s)
+            if lim:
+                forms, ok = _limit(lim.group(1))
+                if not ok:
+                    return [], f"제형 조건을 읽지 못했다: {s}"
+                if lim.group(2):
+                    m.without = forms
+                else:
+                    m.only = forms
+            elif not re.fullmatch(r"\([가-힣 ]+\)", s):         # '(진통제)' 같은 효능군 이름
+                return [], f"제{no.group(1)}호의 구분 칸을 읽지 못했다"
+        out.append(m)
+    return (out, "") if out else ([], "바뀐 줄이 없다")
+
+
+def _measure(doc: Doc, permits: Permits) -> Result:
+    res = Result("hold", "measure", kind_code="notice", label=("마약류 오남용 방지 조치기준", "Narcotics misuse-prevention criteria"), summary=_outline(doc))
+    if doc.kind == DRAFT_KIND:
+        res.why = "행정예고다. 고시가 나오면 고시에 붙인다"
+        return res
+    rules, res.why = measures(doc) if doc.complete else ([], "본문이나 붙임을 다 읽지 못했다")
+    if res.why:
+        return res
+    via: dict[str, dict[str, None]] = defaultdict(dict)
+    annexes: set[str] = set()
+    mixed: set[str] = set()
+    unread: set[str] = set()
+    for rule in rules:
+        for name, skip in rule.names:
+            annex = _annex_of(name)
+            codes = permits.lookup_plain(name) if annex else permits.lookup(name)
+            if not codes:
+                res.unlinked.append(f"{name}: 허가 자료에 같은 이름이 없다")
+            for seq in set().union(*(permits.by_main.get(c, set()) for c in codes)):
+                it = permits.items[seq]
+                forms = forms_of(it.name) | chart_forms(it.chart)
+                if export_only(it.name):                                 # 국내 처방에 관한 기준이다
+                    continue
+                if forms & (rule.without | skip) or rule.only and not forms & rule.only and forms:
+                    continue
+                if name == "디히드로코데인" and len(it.main) > 1:        # 감기약 등. 한외마약(법 제2조제2호바목 단서)인지 허가 자료로 알 수 없다
+                    mixed.add(seq)
+                elif not forms:
+                    unread.add(seq)
+                else:
+                    via[seq].update(dict.fromkeys(permits.codes[c] for c in it.main if c in codes))
+                    if not permits.lookup(name) & set(it.main):
+                        annexes.add(annex)
+    if mixed:
+        res.unlinked.append(f"디히드로코데인이 든 복합제 {len(mixed)}품목: 이 기준이 미치는지 원문만으로 알 수 없다")
+    if unread:
+        res.unlinked.append(f"제형을 읽지 못한 {len(unread)}품목")
+    res.targets = [Target(s, tuple(v), "main", i + 1) for i, (s, v) in enumerate(sorted(via.items()))]
+    res.checks = {"names": sum(len(r.names) for r in rules), "annexes": sorted(annexes)}
+    if annexes:                         # 염까지 이은 근거
+        src = controlled()
+        org = {"org": "국가법령정보센터", "org_en": "Korean Law Information Center", "basis": True}
+        says = {src["annexes"][a]["says"] for a in annexes}
+        res.refs = [{**org, **src["law"]}, {**org, **src["decree"], "text": f"{src['decree']['text']}, {'·'.join(sorted(annexes))}: {' / '.join(sorted(says))}"}]
+    res.verdict, res.why = ("auto", "") if res.targets else ("hold", "허가 자료와 맞는 품목이 없다")
+    return res
+
+
+# ── 고시번호와 사본 ─────────────────────────────────────────────────────────────────────────────────────
+def _law_name(title: str) -> str:
+    m = re.search(r"「([^」]+)」", title)
+    return re.sub(r"\s", "", m.group(1) if m else title)
+
+
+def notice_no(doc: Doc) -> dict[str, str]:
+    """고시 글이 스스로 적은 {규정, 고시번호, 발령일, 게시일}. 본문에 여러 고시가 나오므로 게시일에서 이레 안의 것이 하나일 때만."""
+    if doc.source != "MFDS" or doc.kind != "notice-final":
+        return {}
+    text = re.sub(r"\s+", " ", f"{doc.title}\n{doc.text}")
+    got = {(f"{int(y)}-{int(n)}", _iso(*day)) for y, n, *day in re.findall(rf"제\s*(\d{{4}})\s*-\s*(\d+)\s*호\s*[(,]\s*{_DAY}", text)}
+    near = {x for x in got if 0 <= (dt.date.fromisoformat(doc.date) - _date(x[1])).days <= 7}
+    if len(near) != 1:
+        return {}
+    no, day = near.pop()
+    return {"law": _law_name(doc.title), "no": no, "date": day, "posted": doc.date}
+
+
+def _date(iso: str) -> dt.date:
+    try:
+        return dt.date.fromisoformat(iso)
+    except ValueError:
+        return dt.date.min
+
+
+def copy_of(doc: Doc, notices: Iterable[dict[str, str]], issued: dict[str, Any] | None = None) -> tuple[dict[str, str], str]:
+    """이미 이은 고시의 사본인가 → (그 고시, 까닭). 규정 이름·고시번호·날짜가 모두 같고 그런 고시가 하나일 때만.
+    '고시 전문(제2026-87호)' 글은 제목의 번호와 게시일, 법령정보센터 글은 그 자료의 발령번호와 발령일(issued)로 견준다."""
+    title = re.sub(r"\s+", " ", doc.title).strip()
+    m = re.fullmatch(r"「[^」]+」 고시 전문\(제(\d{4})-(\d+)호\)", title)
+    if doc.source != "MFDS" or not (m or issued):
+        return {}, ""
+    no, key = (f"{m.group(1)}-{int(m.group(2))}", "posted") if m else (str(issued["no"]), "date")  # type: ignore[index]
+    day = doc.date if m else str(issued["date"])                                                    # type: ignore[index]
+    hit = {n["id"]: n for n in notices if (n["law"], n["no"], n[key]) == (_law_name(title), no, day)}
+    if len(hit) != 1:
+        return {}, ""
+    why = f"고시 제{no}호와 규정 이름, 고시번호, 날짜가 같다"
+    if issued and not issued.get("body"):
+        why += ". 이 글의 본문은 받지 못해 내용은 견주지 못했다"
+    return next(iter(hit.values())), why
+
+
 def judge(doc: Doc, permits: Permits) -> Result:
     title = re.sub(r"\s+", " ", doc.title).strip()
     if doc.source == "Federal Register":
         res = _fr(doc, permits)
+    elif doc.source == "MFDS" and ESSENTIAL.search(title):
+        res = _essential(doc, permits)
+    elif doc.source == "MFDS" and MEASURE.search(title):
+        res = _measure(doc, permits)
     elif doc.source == "MFDS" and REFERENCE_DRUG.search(title):
         res = _listed(doc, permits)
     elif doc.source == "MFDS" and NOTICE_LIST.search(title) and "공고" in title and not re.search(r"기능성|건강기능|화장품|의료기기|의약외품|위생용품", title):

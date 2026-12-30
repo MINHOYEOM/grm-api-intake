@@ -30,8 +30,8 @@ def not_applied(_key):
 
 
 class FakeDb:
-    def __init__(self, state=None, loaded=(), drafts=()):
-        self.old_drafts = list(drafts)
+    def __init__(self, state=None, loaded=(), drafts=(), notices=(), issued=()):
+        self.old_drafts, self.old_notices, self.law = list(drafts), list(notices), dict(issued)
         self.st, self.done, self.sent, self.off, self.saved = state or {}, set(loaded), [], [], None
 
     def state(self): return self.st
@@ -39,6 +39,8 @@ class FakeDb:
     def permits(self): return PERMITS
     def loaded(self): return self.done
     def drafts(self): return self.old_drafts
+    def notices(self): return self.old_notices
+    def issued(self, ids): return {k: v for k, v in self.law.items() if k in ids}
     def load(self, sig, backfill): self.sent += [(s, backfill) for s in sig]; return {"new": len(sig)}
     def rpc(self, fn, body): self.off.append(body); return 0
     def consign_unread(self): return []
@@ -62,6 +64,44 @@ class Unmatched(unittest.TestCase):
         text = a.markdown([], {}, [(d, res)])
         self.assertIn("없는정 / 다른제약", text)
         self.assertNotIn("`ntc0004-1`", text)
+
+
+class Copies(unittest.TestCase):
+    """같은 고시가 세 군데에 올라온다: 고시 게시판, 고시 전문 게시판(data0005), 법령정보센터(admrul, 본문을 못 받는다)."""
+    NOTICE = r.Doc(**{**vars(FINAL), "text": "식품의약품안전처 고시 제2025-86호(2025. 12. 23, 개정)\n식품의약품안전처 고시 제2026- 52호(2026. 7. 21, 개정)\n" + FINAL.text})
+    FULL = doc("「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-52호)", id="data0005-14981", kind="notice-final", date="2026-07-21", complete=True)
+    LAWGO = doc("의약품 병용금기 성분 등의 지정에 관한 규정", id="admrul-2100000289708", kind="notice-final", date="2026-07-21")
+    ISSUED = {"admrul-2100000289708": {"no": "2026-52", "date": "2026-07-21", "body": False}}
+
+    def go(self, final, stored, issued=ISSUED, **k):
+        return Run.go(self, FakeDb(issued=issued, **k), readers={"board": lambda s, t, skip: ([d for d in final if not skip(d)], []), "stored": lambda s: stored})
+
+    def test_copies_fold_the_same_day_and_later(self):
+        db, out = self.go([self.NOTICE], [self.FULL, self.LAWGO])
+        notice = db.sent[0][0]["signal"]["match_rule"]["notice"]
+        self.assertEqual(notice, {"law": "의약품병용금기성분등의지정에관한규정", "no": "2026-52", "date": "2026-07-21", "posted": "2026-07-21"})
+        later = self.go([], [self.FULL, self.LAWGO], notices=[{**notice, "id": "auto:data0008-1"}])[1]
+        for got in (out, later):
+            self.assertEqual(([c["id"] for c in got["copies"]], got["held"], got["late"]), (["data0005-14981", "admrul-2100000289708"], [], {}))
+            self.assertEqual({c["of"] for c in got["copies"]}, {"data0008-1"})
+            self.assertEqual(["본문은 받지 못해" in c["why"] for c in got["copies"]], [False, True])
+            self.assertIn("본문은 받지 못해", got["summary"])
+
+    def test_anything_different_stays_in_the_issue(self):
+        rep = lambda d, **k: r.Doc(**{**vars(d), **k})          # noqa: E731
+        law = lambda **k: {self.LAWGO.id: {**self.ISSUED[self.LAWGO.id], **k}}          # noqa: E731
+        for name, d, issued in (("번호", rep(self.FULL, title=self.FULL.title.replace("-52", "-53")), {}), ("날짜", rep(self.FULL, date="2026-07-22"), {}),
+                                ("이름", rep(self.FULL, title=self.FULL.title.replace("관한 규정", "관한 기준")), {}), ("전문이 아니다", rep(self.FULL, title=LAW + "(제2026-52호)"), {}),
+                                ("발령번호", self.LAWGO, law(no="2026-53")), ("발령일", self.LAWGO, law(date="2026-07-20")), ("발령번호를 모른다", self.LAWGO, {})):
+            with self.subTest(name):
+                out = self.go([self.NOTICE], [d], issued)[1]
+                self.assertEqual((out["copies"], d.id in out["held"]), ([], True))
+
+    def test_issued_takes_three_values_only(self):
+        db = a.Db("https://x", "k", http=mock.Mock())
+        raw = '{"발령번호": "2026-87", "발령일자": "20261215", "law_go_kr_body_fetch_ok": false, "행정규칙상세링크": "/DRF/x?OC=someone"}'
+        db.http.get.return_value = mock.Mock(status_code=200, json=mock.Mock(return_value=[{"document_id": "admrul-1", "raw_json": raw}]))
+        self.assertEqual(db.issued(["admrul-1"]), {"admrul-1": {"no": "2026-87", "date": "2026-12-15", "body": False}})
 
 
 class Drafts(unittest.TestCase):
@@ -113,6 +153,22 @@ class Drafts(unittest.TestCase):
             ok, d, res = run(**k)
             self.assertEqual((ok, d.basis, res.verdict), (True, {}, "hold"), name)
         self.assertFalse(run("", status=False)[0])          # 받지 못했으면 다음 실행이 다시 읽는다
+
+    def test_measure_draft_is_found_weeks_later(self):
+        """조치기준은 고시만 싣는다. 몇 주 전 예고는 게시판에서 찾아 고시의 근거 줄에 붙인다."""
+        t = "「마약류의 오남용 방지를 위한 조치기준」 일부개정고시"
+        final = doc(t + "(제2026-35호, 2026.4.29.)", "1) 행정예고(2026. 4. 7. ～ 4. 27.) 결과", id="data0008-15166", kind="notice-final", date="2026-04-30")
+        row = f'<a href="./view.do?seq=44235&page=1">{t}(안) 행정예고</a><td>2026-04-07</td></body>'
+
+        def read(b, _get):
+            b.text = b.page = "의견이 있는 기관은 2026년 4월 27일까지 제출"
+            return True
+        with mock.patch.object(a, "read_board_doc", read):
+            got = a.find_draft(final, lambda url: row.encode())
+            self.assertEqual(a.find_draft(final, lambda url: row.replace("04-07", "04-08").encode()), [])
+        self.assertEqual([d.id for d in got], ["data0009-44235"])
+        self.assertEqual(r.judge(got[0], PERMITS).verdict, "hold")
+        self.assertEqual(a.pair_drafts([final], [(r.consultation(got[0]), a.draft_ref(got[0]))])["data0008-15166"]["id"], "auto:data0009-44235")
 
     def test_period_without_the_second_year(self):
         d = doc("「마약류의 오남용 방지를 위한 조치기준」 일부개정고시(제2026-35호, 2026.4.29.)", "1) 행정예고(2026. 4. 7. ～ 4. 27.) 결과, 반대 의견 없음", kind="notice-final")

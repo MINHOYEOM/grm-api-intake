@@ -5,9 +5,11 @@
 제조소로 보는 것:
   label_field  제조소 칸(establishment). 회사 번호(DUNS)와 하는 일이 제품(NDC)마다 적혀 있어 제품마다 따로 읽는다.
                한 라벨에 제품이 여럿이면 일부에만 적혀 있을 수 있으므로 라벨 전체로 넓히지 않는다.
+               제품이 적히지 않은 칸은 라벨의 제품이 하나일 때만 그 제품의 것으로 본다.
   label_text   그 라벨에 제조소 칸이 하나도 없을 때만, 본문의 'Manufactured by: 회사 … Korea'.
 국내 회사와 잇는 것: 번호를 사람이 확인한 것(foreign_maker_site 의 confirmed)과, 법인명이 허가 자료의 영문명과
   완전히 같은 것(auto, foreign_firm_link 와 같은 기준)뿐이다. 이름이 비슷한 것은 잇지 않는다.
+  다만 이름이 완전히 같은 라벨에 적힌 회사 번호는, 표기가 조금 다른 다른 라벨에서도 같은 회사로 본다(번호가 같다).
 한계: 제조소 칸에는 주소와 나라가 없고, 칸을 채우지 않은 라벨도 많다. 그래서 전부가 아니다. 화면에 전부처럼 적지 않는다.
 묶음을 하나라도 다 읽지 못하면 아무것도 바꾸지 않고 exit 2.
 """
@@ -32,6 +34,7 @@ from foreign_permit_sync import KST, UA, SourceIncomplete, Store, holder_key
 PAGE = "https://dailymed.nlm.nih.gov/dailymed/spl-resources-all-drug-labels.cfm"
 BUNDLE = re.compile(r'https://dailymed-data\.nlm\.nih\.gov/[^"\']*human_(?:rx|otc)[^"\']*\.zip')
 V = "{urn:hl7-org:v3}"
+HEAD = 5
 ROLES = {"API MANUFACTURE": "api_manufacture", "MANUFACTURE": "manufacture", "ANALYSIS": "analysis", "PACK": "pack",
          "LABEL": "label", "REPACK": "repack", "RELABEL": "relabel", "STERILIZE": "sterilize"}
 MADE_BY = re.compile(r"\b(?:Manufactured|Made)\s+(?:by|at)\s*:?\s*(.{3,200}?\bKorea)\b", re.I)
@@ -74,7 +77,10 @@ def parse_label(raw: bytes) -> dict[str, Any]:
                 n_sites += 1
                 c = ad.find(V + "code")
                 op = _s(c.get("displayName") if c is not None else "").upper()
-                codes = [x.get("code") for x in ad.findall(f"{V}product//{V}code") if x.get("code") in products]
+                listed = [x.get("code") for x in ad.findall(f"{V}product//{V}code") if x.get("code")]
+                codes = [x for x in listed if x in products]
+                if not listed and len(products) == 1:
+                    codes = list(products)
                 sites.append((name, duns, ROLES.get(op, op.lower()), codes))
     return {"set_id": sid.get("root").lower() if sid is not None else "", "date": eff.get("value") if eff is not None else "",
             "firm": _org(lab)[0] if lab is not None else "", "products": products, "sites": sites, "has_sites": n_sites > 0,
@@ -82,7 +88,10 @@ def parse_label(raw: bytes) -> dict[str, Any]:
 
 
 def rows_of(label: dict[str, Any], kind: str, duns: set[str], names: set[str]) -> list[dict[str, Any]]:
-    """duns = 확인한 회사 번호, names = holder_key 꼴의 국내 회사 영문명(auto 기준을 지난 것만)."""
+    """duns = 확인한 회사 번호, names = holder_key 꼴의 국내 회사 영문명(auto 기준을 지난 것만).
+
+    첫머리만 같은 이름도 우선 모은다. 끝에 settle 이 회사 번호로 가려 나머지를 버린다."""
+    heads = {n[:HEAD] for n in names}
     got: dict[tuple, dict[str, Any]] = {}
 
     def put(code: str, maker_id: str, maker: str, role: str, basis: str, quote: str | None) -> None:
@@ -94,7 +103,7 @@ def rows_of(label: dict[str, Any], kind: str, duns: set[str], names: set[str]) -
         r["roles"].add(role)
 
     for name, did, role, codes in label["sites"]:
-        if did and (did in duns or holder_key(name) in names):
+        if did and (did in duns or holder_key(name)[:HEAD] in heads):
             for code in codes:
                 put(code, did, name, role, "label_field", None)
     if not label["has_sites"]:
@@ -123,6 +132,13 @@ def sites_of(rows: list[dict[str, Any]], names: dict[str, str], known: set[str])
             out[r["maker_id"]] = {"maker_id": r["maker_id"], "maker_name": r["maker_name"], "entp_key": names[k],
                                   "status": "auto", "basis": "exact_name"}
     return [out[k] for k in sorted(out)]
+
+
+def settle(rows: list[dict[str, Any]], names: dict[str, str], known: set[str]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """(남길 줄, 새 제조소). 확인한 번호와 이름이 완전히 같은 회사의 번호만 남긴다."""
+    sites = sites_of(rows, names, known)
+    ok = known | {s["maker_id"] for s in sites}
+    return [r for r in rows if r["maker_id"] in ok], sites
 
 
 def labels(stats: collections.Counter) -> Iterator[tuple[str, dict[str, Any]]]:
@@ -180,8 +196,7 @@ def main(argv: list[str] | None = None) -> int:
                     rows[(r["label_id"], r["product_code"], r["maker_id"])] = r
         except requests.RequestException as e:
             raise SourceIncomplete(type(e).__name__) from e
-        out = [rows[k] for k in sorted(rows)]
-        sites = sites_of(out, names, known)
+        out, sites = settle([rows[k] for k in sorted(rows)], names, known)
         # 국내 회사 이름은 로그에 찍지 않는다(공개 저장소의 실행 기록).
         report: dict[str, Any] = {"ok": True, "today": today, "labels": dict(stats), "rows": len(out), "new_sites": len(sites),
                                   "by": dict(collections.Counter(f"{r['rx_otc']}:{r['basis']}" for r in out))}

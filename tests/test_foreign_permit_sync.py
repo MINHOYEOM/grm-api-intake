@@ -173,14 +173,25 @@ class Makers(unittest.TestCase):
     NAMES = {"acme pharm inc"}
 
     def _go(self, raw, duns=frozenset()):
-        return [(r["product_code"], r["maker_id"], r["roles"], r["basis"])
-                for r in fm.rows_of(fm.parse_label(raw), "rx", set(duns), self.NAMES)]
+        got, _sites = fm.settle(fm.rows_of(fm.parse_label(raw), "rx", set(duns), self.NAMES), {n: "에이" for n in self.NAMES}, set(duns))
+        return [(r["product_code"], r["maker_id"], r["roles"], r["basis"]) for r in got]
 
     def test_site_field_is_read_per_product(self):
         raw = _spl(_site("Acme Pharm, Inc.", "9", "API MANUFACTURE", "1-1") + _site("ACME PHARM INC", "9", "analysis", "1-1")
                    + _site("Acme Pharma Inc", "8", "manufacture", "1-2"))
         self.assertEqual(self._go(raw), [("1-1", "9", ["analysis", "api_manufacture"], "label_field")])
         self.assertEqual(len(self._go(raw, {"8"})), 2)      # 사람이 확인한 번호
+
+    def test_same_number_joins_other_spellings_but_similar_names_alone_do_not(self):
+        raw = _spl(_site("Acme Pharm, Inc.", "9", "manufacture", "1-1") + _site("Acme Pharma. Inc.", "9", "manufacture", "1-2"))
+        self.assertEqual([x[0] for x in self._go(raw)], ["1-1", "1-2"])
+        self.assertEqual(self._go(_spl(_site("Acme Pharma. Inc.", "9", "manufacture", "1-2"))), [])
+
+    def test_site_without_a_product_is_used_only_when_the_label_has_one_product(self):
+        raw = _spl(_site("Acme Pharm, Inc.", "9", "manufacture", "")).replace(b'<code code=""/>', b"")
+        self.assertEqual(self._go(raw), [])
+        one = raw[:raw.rindex(b"<subject>")] + raw[raw.rindex(b"</subject>") + 10:]
+        self.assertEqual([x[0] for x in self._go(one)], ["1-1"])
 
     def test_text_only_when_the_label_has_no_site_field(self):
         text = "Manufactured by: Acme Pharm, Inc. 82, Some-ro, Republic of Korea"

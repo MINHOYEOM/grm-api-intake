@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T08:37:55Z",
+ "generated_at": "2026-12-30T09:01:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52713076740,
+    "databaseId": 52716164497,
     "status": "in_progress",
     "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T08:35:39Z",
-    "updatedAt": "2026-12-30T08:36:21Z",
-    "headBranch": "feat/product-change-candidates-1230",
-    "displayTitle": "새 규제 글을 허가 제품에 저절로 잇기 (회원 시그널, 기본 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52713076740"
-   },
-   {
-    "databaseId": 52712498852,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T08:31:56Z",
-    "updatedAt": "2026-12-30T08:37:40Z",
-    "headBranch": "claude/member-alert-mail-content-1230",
-    "displayTitle": "회원 알림 메일 — 소식 줄·해당 제품(236) + 하단 한 번에 끄기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52712498852"
-   },
-   {
-    "databaseId": 52711546913,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T08:25:45Z",
-    "updatedAt": "2026-12-30T08:32:23Z",
-    "headBranch": "claude/member-register-alert-consent-1230",
-    "displayTitle": "회원 알림 메일은 회원이 고른 때만 — 등록 단추 위 '메일로 받기' 칸",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52711546913"
-   },
-   {
-    "databaseId": 52711341881,
-    "status": "completed",
-    "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-30T08:24:24Z",
-    "updatedAt": "2026-12-30T08:37:13Z",
+    "createdAt": "2026-12-30T08:56:03Z",
+    "updatedAt": "2026-12-30T08:56:14Z",
     "headBranch": "main",
-    "displayTitle": "조항 건수: 카드·조항 페이지가 검색 목록과 같은 수를 센다 (#2942)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52711341881"
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#2953)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52716164497"
    },
    {
-    "databaseId": 52693129145,
+    "databaseId": 52715833437,
     "status": "completed",
     "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T06:15:25Z",
-    "updatedAt": "2026-12-30T06:22:42Z",
-    "headBranch": "main",
-    "displayTitle": "계정 저장 준비: 브라우저에 둔 회사를 회원이 누를 때만 계정으로 옮기기(꺼짐, \"1\" 에만) (#2949)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52693129145"
+    "event": "pull_request",
+    "createdAt": "2026-12-30T08:53:50Z",
+    "updatedAt": "2026-12-30T09:01:22Z",
+    "headBranch": "data/wl-origin-r2-1230",
+    "displayTitle": "data(findings): 경고서한 국문 106글의 뜻·용어 고침 (초안, 합치면 운영 적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715833437"
+   },
+   {
+    "databaseId": 52715519410,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T08:51:46Z",
+    "updatedAt": "2026-12-30T08:56:24Z",
+    "headBranch": "claude/findings-groups-ui-1230",
+    "displayTitle": "지적 검색: 두 낱말로 찾기와 업체로 좁혀 찾기 (232 적용 뒤)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715519410"
+   },
+   {
+    "databaseId": 52715193501,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T08:49:38Z",
+    "updatedAt": "2026-12-30T08:54:30Z",
+    "headBranch": "claude/member-other-firm-cases-1230",
+    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715193501"
+   },
+   {
+    "databaseId": 52715024293,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T08:48:31Z",
+    "updatedAt": "2026-12-30T08:49:55Z",
+    "headBranch": "claude/member-other-firm-cases-1230",
+    "displayTitle": "회원 시그널 235 — 다른 회사 사례(성분 조합+제형, 12개월) + 마약류·임상시험 회사 단위",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52715024293"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52716176293,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T08:56:08Z",
+    "updatedAt": "2026-12-30T08:56:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52716176293"
+   },
+   {
     "databaseId": 52713323169,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52691093293"
-   },
-   {
-    "databaseId": 52689379853,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T05:46:59Z",
-    "updatedAt": "2026-12-30T05:47:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52689379853"
    }
   ],
   "grm-findings-translate-apply.yml": [

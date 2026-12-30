@@ -33,8 +33,8 @@ ON = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_ANON_KEY": "k"}
 
 
 class SwitchTest(unittest.TestCase):
-    def files(self, value, **kw):
-        with mock.patch.multiple(render, MEMBER_COMPANY=value, **{**ON, **kw}), \
+    def files(self, value, today="2027-02-01", **kw):
+        with mock.patch.multiple(render, MEMBER_COMPANY=value, _kst_today=lambda: today, **{**ON, **kw}), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             return render.member_company_files(), out.getvalue()
 
@@ -73,6 +73,17 @@ class SwitchTest(unittest.TestCase):
                 files, out = self.files("local")
         self.assertEqual(files, [])
         self.assertIn("member-company-local.js", out)
+
+    def test_server_save_waits_for_the_privacy_policy_date(self):
+        # 처리방침의 계정 저장 시행일 전에는 "1" 이어도 브라우저 저장으로 짓는다. 그날(KST)부터 서버 저장.
+        self.assertEqual(render.MEMBER_SERVER_FROM, "2027-01-29")
+        for today, local in (("2026-12-30", True), ("2027-01-28", True), ("2027-01-29", False)):
+            files, out = self.files("1", today=today)
+            self.assertEqual("member-company-local.js" in files, local, today)
+            self.assertIn("member-company-source.js", files)
+            self.assertEqual("시행일" in out, local, today)
+        self.assertIn("member-company-local.js", self.files("local", today="2027-02-01")[0])
+        self.assertRegex(render._kst_today(), r"^\d{4}-\d{2}-\d{2}$")
 
     def test_sample_companies_are_made_up(self):
         names = re.findall(r'(?:entp_name|cnsgn_manuf): "([^"]+)"', SAMPLE)

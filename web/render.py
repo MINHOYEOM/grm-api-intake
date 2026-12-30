@@ -9803,18 +9803,30 @@ CLAUSE_WATCH_FIELD = os.environ.get("GRM_CLAUSE_WATCH", "").strip() == "1"
 # "local" = 실제 자료이되 회사 선택·확인함을 이 브라우저에만 둔다(member-company-local.js). 서버의 회원 저장 함수를 부르지 않고 알림 메일 칸이 없다.
 MEMBER_COMPANY = os.environ.get("GRM_MEMBER_COMPANY", "").strip()
 MEMBER_DIR = WEB_DIR / "member"
+# 처리방침이 계정 저장(등록한 회사·처리 상태·메모)을 시행하는 날(KST). 그 전에는 "1" 을 넣어도 "local" 로 짓는다 —
+# 서버에 회사를 저장하는 화면이 공지보다 먼저 나가지 않게. 시행일을 바꾸면 처리방침과 이 값을 함께 바꾼다.
+MEMBER_SERVER_FROM = "2027-01-29"
+
+
+def _kst_today() -> str:
+    from datetime import datetime, timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
 
 
 def member_company_files() -> list[str]:
     """마이페이지에 실을 파일(싣는 순서). 빈 목록 = 꺼짐. 실제 자료 파일이 없는데 "1" 이면 켜지 않고 알린다 —
     표본이 회원에게 나가는 것도, 스위치 하나 때문에 브리프 배포가 멈추는 것도 막는다."""
+    mode = MEMBER_COMPANY
+    if mode == "1" and _kst_today() < MEMBER_SERVER_FROM:
+        print(f"::warning::GRM_MEMBER_COMPANY=1 이지만 계정 저장 시행일({MEMBER_SERVER_FROM}) 전이라 local(브라우저 저장)로 짓습니다")
+        mode = "local"
     sources = {"1": ["member-company-source.js"], "local": ["member-company-source.js", "member-company-local.js"],
-               "sample": ["member-company-sample.js"]}.get(MEMBER_COMPANY)
+               "sample": ["member-company-sample.js"]}.get(mode)
     if not sources or not reactions_enabled():
         return []
     missing = [s for s in sources if not (MEMBER_DIR / s).is_file()]
     if missing:
-        print(f"::warning::GRM_MEMBER_COMPANY={MEMBER_COMPANY} 인데 {', '.join(missing)} 가 없어 마이페이지를 켜지 않음")
+        print(f"::warning::GRM_MEMBER_COMPANY={mode} 인데 {', '.join(missing)} 가 없어 마이페이지를 켜지 않음")
         return []
     return ["member-company.css", "member-company-data.js", *sources, "member-company.js"]
 

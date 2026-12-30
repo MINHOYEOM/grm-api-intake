@@ -68,6 +68,15 @@ begin
   assert (select status from public.foreign_firm_link where country = 'EU') = 'confirmed', 'kept';
   assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'own') = 1
      and jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'affiliates') = 1, 'confirmed shown apart';
+  -- 계열이 끝나는 날: 앞날이면 아직 보이고, 그날이 되면 빠진다. 확인된 줄에만 적는다
+  update public.foreign_firm_link set ended_on = (now() at time zone 'Asia/Seoul')::date + 1 where country = 'EU';
+  assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'affiliates') = 1, 'ends tomorrow';
+  update public.foreign_firm_link set ended_on = (now() at time zone 'Asia/Seoul')::date where country = 'EU';
+  assert public.foreign_firms_for_entp('에이씨엠이')->'affiliates' = '[]'::jsonb, 'ended today';
+  update public.foreign_firm_link set ended_on = null where country = 'EU';
+  ok := false;
+  begin update public.foreign_firm_link set ended_on = '2027-04-01' where country = 'US'; exception when check_violation then ok := true; end;
+  assert ok, '확인하지 않은 줄에는 끝난 날을 적을 수 없다';
   -- 판매 중인 허가가 없는 회사: 중단과 잠정승인을 따로 세고 따로 준다
   perform public.foreign_permit_upsert('[
     {"source":"us_drugsfda","product_key":"ANDA000007-001","country":"US","permit_no":"ANDA000007","product_name":"Old","holder_name":"IDLE INC","holder_key":"idle inc","is_active":false,"status_raw":"Discontinued","source_ref":"ANDA000007","content_sha":"i1"},

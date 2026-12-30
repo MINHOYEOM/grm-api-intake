@@ -91,8 +91,10 @@ create table if not exists public.foreign_firm_link (
   status       text not null check (status in ('auto', 'candidate', 'confirmed', 'rejected')),
   basis        text not null,
   evidence_url text,
-  checked_on   date,
+  checked_on   date,           -- 공식 자료를 확인한 날
+  ended_on     date,           -- 계열이 아니게 된 첫날(매각·분리). 앞날이면 그날부터 회원 화면에서 저절로 빠진다
   primary key (entp_key, country, holder_key),
+  check (ended_on is null or status = 'confirmed'),
   check (status <> 'auto' or (relation = 'same_company' and basis = 'exact_name')),
   check (status <> 'confirmed' or evidence_url is not null)
 );
@@ -416,7 +418,8 @@ set search_path = public
 as $$
   with mine as (
     select l.holder_key from public.foreign_firm_link l
-     where l.entp_key = p_entp_key and l.country = 'US' and l.status in ('auto', 'confirmed')),
+     where l.entp_key = p_entp_key and l.country = 'US' and l.status in ('auto', 'confirmed')
+       and (l.ended_on is null or l.ended_on > (now() at time zone 'Asia/Seoul')::date)),
   a as (
     select m.*, coalesce(public.foreign_permit_base('US', m.permit_no), 'label:' || m.label_id) as base
       from public.foreign_maker_site s join public.foreign_permit_maker m on m.maker_id = s.maker_id
@@ -462,6 +465,7 @@ as $$
       from public.foreign_firm_link l
       join public.foreign_permit_firm f on f.country = l.country and f.holder_key = l.holder_key
      where l.entp_key = p_entp_key and l.status in ('auto', 'confirmed')
+       and (l.ended_on is null or l.ended_on > (now() at time zone 'Asia/Seoul')::date)
   ), y as (
     select x.relation = 'same_company' own,
            jsonb_agg(jsonb_build_object('country', x.country, 'holder_key', x.holder_key, 'name', x.holder_name,

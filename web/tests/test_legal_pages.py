@@ -148,6 +148,8 @@ class PrivacyCompanyNoticeTest(unittest.TestCase):
             self.assertEqual(str(lead).count("<li>"), 4, stem)
             for said in mail:                                  # 알림 메일의 목적·보관·이전도 예고에 있다
                 self.assertIn(said, str(lead), stem)
+            for gone in ("처리 상태", "메모", "handling status", "notes"):   # 화면에서 받지 않는 것은 예고하지 않는다
+                self.assertNotIn(gone, str(lead), stem)
             for s in secs:
                 self.assertNotIn(word, str(s["body"]).lower(), stem)
 

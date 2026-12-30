@@ -1,6 +1,6 @@
 /* 회원 마이페이지 — 회사 등록·제품·시그널 화면.
    자료는 GRM_MEMBER_DATA(member-company-data.js)로만 부른다. 글은 전부 textContent 로 넣는다.
-   주소에는 화면 종류만 남기고(#product) 어느 제품·시그널인지는 history.state 에 둔다.
+   주소에는 화면 종류와 고른 시그널 종류만 남기고(#product, #signals/regs) 어느 제품·시그널인지는 history.state 에 둔다.
    기존 구역(저장·관심 업체·퀴즈)은 만들지 않고 탭 안으로 옮기기만 한다. */
 (function () {
   "use strict";
@@ -10,7 +10,7 @@
   function T(ko, en) { return EN ? en : ko; }
   function N(n) { return Number(n).toLocaleString("en-US"); }
   function cnt(n, one) { return EN ? N(n) + " " + one + (n === 1 ? "" : "s") : N(n) + "개"; }
-  var SOON = 90, NEAR = 30, MANY = 50, HOT = 7;
+  var SOON = 90, NEW = 30, MANY = 50, FEW = 5, REFS = 3, HOT = 7;
 
   function el(tag, attrs) {
     var n = document.createElement(tag), a = attrs || {};
@@ -72,12 +72,15 @@
 
   function here() {
     var v = location.hash.slice(1), s = (history.state && history.state.mc) || {};
-    if (!TAB_OF[v]) return { v: "signals" };
+    // 고른 종류는 주소에 둔다(#signals/regs) — 새로 고침과 뒤로 가기에 남는다. 상세에서는 돌아갈 종류만 기록에 둔다.
+    var at = /^signals\/([a-z]+)$/.exec(v);
+    if (at) return { v: "signals", f: at[1] };
+    if (!TAB_OF[v]) return { v: "signals", f: "" };
     if ((v === "product" || v === "signal") && !s.id) return { v: v + "s" };
-    return { v: v, id: s.id };
+    return { v: v, id: s.id, f: s.f || "" };
   }
   function go(v, id) {
-    history.pushState({ mc: { id: id } }, "", "#" + v);
+    history.pushState({ mc: { id: id, f: v === "signal" ? here().f : "" } }, "", "#" + v);
     fresh();
     show(true);
   }
@@ -437,12 +440,12 @@
     return out.length ? el("ul", { "class": "mc-warn" }, out) : null;
   }
   function priv() { return el("span", { "class": "mc-priv" }, ic("lock"), T("본인만 볼 수 있음", "Visible only to you")); }
-  function head(nums, on) {
+  function head(on) {
     var act = state.products.filter(function (p) { return p.status === "active"; }).length, t = T("허가 제품 " + N(act) + "개", cnt(act, "product") + " licensed in Korea");
     return [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)),
       el("p", { "class": "mc-meta" }, !state.total ? null : on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
         !state.checked ? null : el("span", { "class": "mc-num" }, T("", "Checked ") + stamp(state.checked) + T(" 확인", "")),
-        link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")), priv())), nums), gaps()];
+        link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")), priv()))), gaps()];
   }
   function fold(k, title, sub, body, cls) {
     var d = el("details", { "class": "mc-fold" + (cls ? " " + cls : ""), open: !!open[k], on: { toggle: function () { open[k] = d.open; fill(); } } },
@@ -454,43 +457,141 @@
   function cards(list) { return el("div", { "class": "mc-list" }, list.map(card)); }
   // 제품이 없는 회사에는 제품 이야기를 하지 않는다
   function ownT() { return state.total ? T("회사와 등록 제품의 회수·처분", "Recalls and actions on this company") : T("회사의 회수·처분", "Recalls and actions on this company"); }
-  var VISIT = T("회사의 GMP 실사", "GMP inspections of this company");
+  // 종류 이름과 차례. 숫자는 보이는 줄(묶음) 수다.
+  var SORTS = [["own", KIND.own], ["visit", T("실사", "Inspections")], ["term", T("기한", "Deadlines")], ["regs", T("원료·품목 규제", "Ingredient and product rules")], ["cases", KIND.cases], ["limit", KIND.limit]];
+  function sortName(k) { return SORTS.filter(function (x) { return x[0] === k; })[0][1]; }
+  function sets(g) {
+    var out = {};
+    SORTS.forEach(function (x) {
+      var k = x[0];
+      out[k] = D.bundle(k === "own" ? g.own.filter(function (y) { return !y.visit; }) : k === "visit" ? g.own.filter(function (y) { return y.visit; }) : g[k]);
+      out[k].forEach(function (b) { b.sort = k; });
+    });
+    return out;
+  }
+  // 전체 화면의 세 칸 — 90일 안의 기한과 처분, 최근 30일에 나온 것(회사 자신의 회수·처분·실사가 맨 위), 나머지. 한 줄은 한 칸에만 든다.
+  // 참고 규제(해외 기관 권고)는 두 칸 모두에서 국내 공고와 사례 뒤에 둔다. 여러 건이 한꺼번에 나와도 앞자리를 차지하지 않는다.
+  function split(all) {
+    var soon = [], fresh = [], rest = [], rank = function (b) { return b.sort === "own" || b.sort === "visit" ? 0 : b.sort === "limit" ? 2 : 1; };
+    all.forEach(function (b) {
+      var w = near(b), n = b.g.published ? -daysTo(b.g.published) : 999;
+      if (w && w.soon) soon.push(b); else if (n >= 0 && n <= NEW) fresh.push(b); else rest.push(b);
+    });
+    soon.sort(function (a, b) { return near(a).at < near(b).at ? -1 : near(a).at > near(b).at ? 1 : 0; });
+    fresh.sort(function (a, b) { return rank(a) - rank(b) || newest(a.g, b.g); });
+    rest.sort(function (a, b) { var x = near(a), y = near(b); return x && y ? (x.at < y.at ? -1 : x.at > y.at ? 1 : 0) : x ? -1 : y ? 1 : (a.sort === "limit") - (b.sort === "limit") || (when(a.g)[0] < when(b.g)[0] ? 1 : when(a.g)[0] > when(b.g)[0] ? -1 : 0); });
+    return [["soon", T(SOON + "일 안의 기한과 처분", "Deadlines and actions within " + SOON + " days"), soon], ["fresh", T("최근 " + NEW + "일에 나온 것", "Published in the last " + NEW + " days"), fresh],
+      ["else", soon.length || fresh.length ? T("그 밖의 시그널", "Other signals") : T("시그널", "Signals"), rest]];
+  }
+  // 다가오는 날짜 — 기한, 시행일, 처분 기간의 시작이나 끝. 지난 것은 null
+  function near(b) {
+    var g = b.g, p = g.own ? D.period(g) : null, at, t;
+    if (p) { if (daysTo(p.to) < 0) return null; at = daysTo(p.from) > 0 ? p.from : p.to; t = at === p.from ? T(N(daysTo(at)) + "일 뒤 시작", "Starts in " + cntDay(daysTo(at))) : daysTo(at) === 0 ? T("오늘 끝남", "Ends today") : T(N(daysTo(at)) + "일 뒤 끝남", "Ends in " + cntDay(daysTo(at))); }
+    else { at = g.stages ? g.plan.next_due : g.due && daysTo(g.due) >= 0 ? g.due : ""; if (!at) return null; t = left(at); }
+    return { at: at, text: t, soon: daysTo(at) <= SOON, hot: !p && daysTo(at) <= HOT, period: p };
+  }
+  // 묶음의 제품 — 겹치면 하나로. 정상 제품이 없으면 만료·취하 제품
+  function together(b) {
+    var seen = {}, out = [];
+    b.list.forEach(function (g) { (g.hits.length ? g.hits : g.ended).forEach(function (h) { if (!seen[h.seq]) { seen[h.seq] = 1; out.push(h); } }); });
+    return out;
+  }
+  function setTitle(b) { return !b.name ? name3(b.g) : EN && under(b.g) ? kor(b.g.kind_en) : kor(b.name); }
+  function setKo(b) { return b.name && under(b.g) ? el("small", { "class": "mc-ko" }, ko("span", "", b.name)) : koTitle(b.g); }
+  function times(b) {
+    var n = b.list.length;
+    if (b.g.cert) return T("제조소 " + N(n) + "곳", cnt(n, "site"));
+    var days = b.list.map(function (g) { return g.published; }).join(", ");
+    return (b.list.every(function (g) { return /개정/.test(g.title); }) ? T("개정 " + N(n) + "회: ", cnt(n, "amendment") + ": ") : T("공고 " + N(n) + "회: ", cnt(n, "notice") + ": ")) + days;
+  }
+  // 종류 칸 — 다른 회사 것은 '다른 회사 회수'처럼 적어 회사 자신의 회수·처분과 갈린다
+  function rowKind(b) {
+    var g = b.g, k = String(g.kind || "").trim();
+    if (b.sort === "cases" && k === "회수") return T("다른 회사 회수", "Recall at another company");
+    if (b.sort === "cases" && k === "행정처분") return T("다른 회사 처분", "Action at another company");
+    return under(g) ? KIND[sortOf(g)] : b.sort === "regs" && !g.auto ? tx(g, "src") : tx(g, "kind") || sortName(b.sort);
+  }
+  // 목록 한 줄 — 날짜, 종류, 제목(원문 그대로 두 줄까지), 까닭 한 줄, 남은 날이나 제품 수
+  function line(b) {
+    var g = b.g, w = near(b), all = together(b), day = w ? w.at : when(g)[0], sub = [], n = all.length, p, why1 = null;
+    if (b.many) sub.push(times(b));
+    else if (g.cert) sub.push(ko("span", "", g.site || ""));
+    else if (g.kind_code === "case") sub.push(caseCount(g));
+    else if (g.visit) sub.push(visit(g));
+    if (g.own && (p = D.period(g))) sub.push(el("span", { "class": "mc-num" }, p.from + " ~ " + p.to));
+    if (g.whole.length) sub.push(reach(g));
+    if (!b.many && (b.sort === "own" || b.sort === "cases") && !g.visit && tx(g, "summary")) why1 = kor(tx(g, "summary"));
+    if (w && n) sub.push([ko("span", "", all[0].product.name), n > 1 ? T(" 외 " + N(n - 1) + "개", " and " + N(n - 1) + " more") : null]);
+    if (!b.many && g.off.length) sub.push(ko("span", "", g.off.join(", ")));
+    if (!w && g.due) sub.push(when(g)[1]);
+    return el("li", { "class": w && w.hot ? "mc-u" : null }, el("time", { datetime: day }, day), el("span", { "class": "mc-lk" + (b.sort === "own" ? " mc-lo" : "") }, rowKind(b)),
+      el("div", { "class": "mc-lt" }, link("mc-t", "signal", b.id, setTitle(b), "open|" + b.id), setKo(b), sub.map(function (x) { return el("small", null, x); }), why1 ? el("small", { "class": "mc-l1" }, why1) : null),
+      el("span", { "class": "mc-lr" }, w ? w.text : n ? T("제품 " + N(n) + "개", cnt(n, "product")) : ""));
+  }
+  function lines(list) { return el("ul", { "class": "mc-ln" }, list.map(line)); }
+  // 종류를 눌러 거른다 — 주소를 바꾸되 보던 자리와 초점은 그대로 둔다. 0 은 누를 것이 없어 글자로만 보인다.
+  function sorts(s, f, total) {
+    var item = function (k, name, n) {
+      var inner = [el("span", null, name), " ", el("b", null, N(n))], v = "signals" + (k ? "/" + k : "");
+      if (!n) return el("li", null, el("span", { "class": "mc-fi" }, inner));
+      var a = el("a", { "class": "mc-fi", href: "#" + v, "data-k": "f|" + k, on: { click: function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault(); if (here().f === k) return;
+        history.pushState({ mc: {} }, "", "#" + v); fresh(); keep = "f|" + k; home(); live.textContent = name + " " + T(N(n) + "건", N(n));
+      } } }, inner);
+      if (f === k) a.setAttribute("aria-current", "true");
+      return el("li", null, a);
+    };
+    return el("nav", { "class": "mc-f", "aria-label": T("시그널 종류", "Signal type") }, el("ul", null, item("", T("전체", "All"), total), SORTS.filter(function (x) {
+      // 확인하지 못한 갈래는 0 으로 적지 않는다. 회수·처분만 0 도 사실로 적는다
+      return s[x[0]].length || x[0] === "own" && state.covered.own && !state.held;
+    }).map(function (x) { return item(x[0], x[1], s[x[0]].length); })));
+  }
   function home() {
-    var g = groups(state), out = [], soon = g.term.concat(g.regs).filter(function (x) { return x.plan.next_due && daysTo(x.plan.next_due) <= SOON; }).length;
-    // 확인하지 못한 갈래는 0 으로 세지 않는다 — 숫자를 빼고 '확인하지 못한 항목'에 적는다.
-    var visits = g.own.filter(function (x) { return x.visit; }), acts = g.own.filter(function (x) { return !x.visit; }), ok = state.covered, none = !acts.length && ok.own && !state.held;   // none = 확인했고 회수·처분이 없다
-    var tiles = [[acts.length, KIND.own, none], [visits.length, T("실사", "Inspections")],   // 지적이 없거나 아직 읽지 못한 실사는 자료에 없으므로 0 을 적지 않는다
-      [soon, T(SOON + "일 안 기한", "Due in " + SOON + " days"), ok.term], [g.regs.length, T("원료·품목 규제", "Ingredient and product rules"), ok.regs],
-      [g.cases.length, KIND.cases, ok.cases], [state.changes.length, T("허가 변경", "Licence changes"), true]];
-    var any = state.signals.length > g.limit.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x, i) { return x[0] || x[2] && (!i || state.total); }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
-    out.push(head(any && state.sources.length ? nums : null));
+    var g = groups(state), out = [], s = sets(g), ok = state.covered, own = ownT(), all = SORTS.reduce(function (l, x) { return l.concat(s[x[0]]); }, []), f = here().f, any = all.length > 0;
+    if (!f || !s[f] || !s[f].length || all.length <= FEW) f = "";
+    out.push(head());
     out.push(staleBox());
     drawMail(); out.push(lost);
     if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()));   // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다
-    function part(k, title, list, more) {
-      if (!list.length && !more) return;
-      var few = open[k] ? list : list.slice(0, 5), left = list.length - few.length, t = T(N(left) + "건 더 보기", N(left) + " more");
-      out.push(sec(title, [list.length ? cards(few) : null, left ? button("mc-more", t, function () { keep = "open|" + list[5].id; open[k] = true; redraw(); }, "more|" + k, title + ", " + t) : null, more]));
+    function part(k, title, list, draw, n) {
+      if (!list.length) return;
+      var few = open[k] ? list : list.slice(0, n), left = list.length - few.length, t = T(N(left) + "건 더 보기", N(left) + " more");
+      out.push(sec(title, [draw(few), left ? button("mc-more", t, function () { keep = "open|" + list[n].id; open[k] = true; redraw(); }, "more|" + k, title + ", " + t) : null]));
     }
-    var own = ownT(), term = T("기한", "Deadlines"), regs = T("원료·품목 규제", "Ingredient and product rules");
-    // 30일 안에 닥치는 기한이 있으면 기한 칸이 맨 앞이다. 없으면 회수·처분부터.
-    var near = g.term[0] && g.term[0].plan.next_due && daysTo(g.term[0].plan.next_due) <= NEAR;
-    if (near) part("term", term, g.term);
-    part("own", own, acts);
-    part("visit", VISIT, visits);
-    if (!near) part("term", term, g.term);
-    part("regs", regs, g.regs);
-    part("cases", KIND.cases, g.cases);
-    var zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]].concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : []);
-    if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 시그널 없음", "No signals to show") : !zero.every(function (x) { return x[1]; }) ? T("확인한 자료에서 해당하는 시그널 없음", "No matching signals in the sources checked") : T("해당하는 시그널 없음", "No matching signals"),
-      el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 공개 준비 중", N(x[2]) + " awaiting publication")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
-    part("limit", KIND.limit, g.limit);
-    if (state.changes.length) out.push(changes());
-    if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));
-    out.push(coverage());
-    if (!any && state.products.length) out.push(plain());
-    if (!D.local()) out.push(bell);
+    // 몇 건뿐인 회사는 거르지도 나누지도 않고, 급한 순서로 모두 펼쳐 보인다
+    if (any && all.length <= FEW) {
+      var flat = split(all).reduce(function (l, x) { return l.concat(x[2]); }, []);
+      out.push(sec(T("시그널 " + N(flat.length) + "건", cnt(flat.length, "signal")), cards(flat.reduce(function (l, b) { return l.concat(b.list); }, []))));
+    } else if (any) {
+      out.push(sorts(s, f, all.length));
+      if (f) part("f", T(sortName(f) + " " + N(s[f].length) + "건", sortName(f) + ": " + N(s[f].length)), s[f], lines, 40);
+      else split(all).forEach(function (x) { part(x[0], x[1], x[2], lines, x[0] === "else" ? 10 : Math.min(12, x[2].filter(function (b) { return b.sort !== "limit"; }).length + REFS)); });
+    }
+    if (!f) {
+      var term = sortName("term"), regs = sortName("regs");
+      var zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]].concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : []);
+      if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 시그널 없음", "No signals to show") : !zero.every(function (x) { return x[1]; }) ? T("확인한 자료에서 해당하는 시그널 없음", "No matching signals in the sources checked") : T("해당하는 시그널 없음", "No matching signals"),
+        el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 공개 준비 중", N(x[2]) + " awaiting publication")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
+      if (state.changes.length) out.push(changes());
+      if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));
+      out.push(coverage());
+      if (all.length <= FEW && state.products.length) out.push(plain());
+      if (!D.local()) out.push(bell);
+    }
     put(out);
+  }
+  // 묶음 한 건 — 개정(또는 제조소)마다 날짜, 원문, 걸린 제품을 모두 보인다
+  function bundleView(b) {
+    var kind = sortOf(b.g);
+    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, KIND[kind] + (under(b.g) || !b.g.auto ? "" : " · " + tx(b.g, "kind"))), h1(setTitle(b)), setKo(b),
+      el("p", { "class": "mc-meta" }, el("span", { "class": "mc-num" }, times(b))))), gaps(b.g),
+      b.list.map(function (g) {
+        var all = g.hits.length ? g.hits : g.ended, day = g.cert ? "" : g.published;
+        return el("section", { "class": "mc-sec" }, el("h2", { "class": "mc-num" }, day ? el("time", { datetime: day }, day) : ko("span", null, g.site || "")),
+          el("div", { "class": "mc-one mc-bs" }, el("p", { "class": "mc-x" }, link("mc-p", "signal", g.id, ko("span", null, raw(g)))), because(g), el("p", { "class": "mc-m" }, tx(g, "src"), " ", original(g)),
+            g.stages ? el("div", { "class": "mc-one" }, dues(g)) : null, all.length ? el("div", { "class": "mc-one mc-grid" }, prods(g, all, 12)) : null, drafts(g)));
+      })]);
   }
   // 허가 자료 변경 — 최근 30일의 새 허가, 만료·취하, 변경. 날짜는 허가 자료에 적힌 것이다.
   function changes() {
@@ -677,6 +778,7 @@
   function redraw() { var h = here(); if (!state) return; if (h.v === "signal") signal(h.id); else if (h.v === "signals") home(); }
 
   // ── 시그널 한 건 ──────────────────────────────────────────
+  function upto() { var f = here().f; return crumb("signals" + (f ? "/" + f : ""), TABS[0][1]); }
   function crumb(v, label) { return el("nav", { "class": "mc-back", "aria-label": T("상위 화면", "Back") }, link("mc-bk", v, null, [ic("chevron-left"), label])); }
   // 표의 해당 제품 칸(241) — 품목기준코드로 허가 자료의 제품을 찾아 적는다. 많으면 접는다.
   function seqCell(k, seqs) {
@@ -688,8 +790,12 @@
     return c && [el("span", { "class": c.cut ? "mc-cut" : /^\d{4}-\d\d-\d\d$/.test(c.text) ? "mc-day" : null }, tx(c, "text")), tx(c, "sub") ? tx(c, "sub").split("\n").map(function (t) { return el("small", null, t); }) : null];
   }
   function signal(id) {
+    if (/^set\|/.test(id)) {
+      var gs = sets(groups(state)), hit = SORTS.reduce(function (l, x) { return l.concat(gs[x[0]]); }, []).filter(function (b) { return b.id === id; })[0];
+      if (hit) { bundleView(hit); return; }
+    }
     var g = state.signals.filter(function (x) { return x.id === id; })[0];
-    if (!g) { put([crumb("signals", TABS[0][1]), h1(T("시그널을 찾지 못했습니다", "Signal not found"))]); return; }
+    if (!g) { put([upto(), h1(T("시그널을 찾지 못했습니다", "Signal not found"))]); return; }
     var kind = sortOf(g), w = when(g), P = T("제품", "Product"), L = T("허가 표기", "Licence wording"), C = T("품목기준코드", "MFDS item code"), ST = T("허가 상태", "Licence status");
     var swap = g.hits.some(function (h) { return h.swap; }), GR = tx(g.words, "column") || T("공지 등급", "Notice grade"), SW = tx(g.words, "swap") || T("대체 등급", "Replacement");
     function status(h) { return pstatus(h.product) + (h.product.ended ? " " + h.product.ended : ""); }
@@ -716,7 +822,7 @@
           /^https:\/\//.test(r.url || "") ? el("a", { "class": "mc-lnk", href: r.url, target: "_blank", rel: "noopener noreferrer", "aria-label": tx(r, "org") + ", " + tx(r, "text") + ", " + src }, src) : tx(r, "note") ? el("span", { "class": "mc-m" }, tx(r, "note")) : null);
       })) : null;
     }
-    put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, (g.visit ? T("실사", "Inspection") : KIND[kind]) + (kind === "regs" && !under(g) ? " · " + tx(g, g.auto ? "kind" : "src") : "")), h1(name3(g, tx(g, "title_short"))), koTitle(g),
+    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, (g.visit ? T("실사", "Inspection") : KIND[kind]) + (kind === "regs" && !under(g) ? " · " + tx(g, g.auto ? "kind" : "src") : "")), h1(name3(g, tx(g, "title_short"))), koTitle(g),
       el("p", { "class": "mc-meta" }, kind === "regs" && g.due ? el("span", null, tx(g, "due_label") + " ", el("time", { datetime: w[0] }, w[0]), daysTo(g.due) < 0 ? T(" 지남", ", past") : ", " + left(g.due)) : el("span", null, tx(g, "src")),
         kind === "own" || kind === "cases" || kind === "regs" && !g.due ? el("time", { datetime: g.published }, g.published) : kind === "limit" ? el("span", null, w[1] + " ", el("time", { datetime: w[0] }, w[0])) : null, g.target ? el("span", null, whom(g)) : null, doc(g), original(g)))),
       g.visit ? el("p", { "class": "mc-x" }, visit(g)) : null, (g.lines || []).map(function (x) { return el("p", { "class": "mc-x mc-num" }, tx(x, "text")); }), because(g), tx(g, "summary") ? ko("p", "mc-sum", tx(g, "summary")) : null, gaps(g),
@@ -787,7 +893,7 @@
       });
       if (ends[0] || ends[1]) add(box, el("div", { "class": "mc-ends" }, ends));
     }
-    put([head(null, "products"), search("mc-q", T("제품 찾기", "Find a product"), q), box]);
+    put([head("products"), search("mc-q", T("제품 찾기", "Find a product"), q), box]);
     draw();
   }
 

@@ -89,11 +89,16 @@ class AuthError(ApiError):
 
 
 def service_key() -> tuple[str, str]:
-    """(키, 쓴 비밀값 이름). 이름만 결과에 남긴다."""
+    """(키, 쓴 비밀값 이름). 이름만 결과에 남긴다.
+
+    포털은 같은 키를 Encoding·Decoding 두 꼴로 준다. requests 가 한 번 더 인코딩하므로 Decoding 꼴이어야 한다.
+    Encoding 꼴(%2B·%3D 등)이 들어 있으면 풀어서 쓴다 — 두 번 인코딩되면 포털은 '등록되지 않은 키'라고 답한다.
+    """
+    from urllib.parse import unquote
     for name in KEY_ENVS:
         k = os.environ.get(name, "").strip()
         if k:
-            return k, name
+            return (unquote(k) if "%" in k else k), name
     return "", ""
 
 
@@ -418,7 +423,8 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
         sleep: Callable[[float], None] = time.sleep, today: date | None = None,
         http_get: Callable[..., Any] | None = None) -> tuple[int, dict[str, Any]]:
     key, key_name = service_key()
-    out: dict[str, Any] = {"mode": args.mode, "apply": bool(args.apply), "ok": False, "source": PAGE, "key_secret": key_name}
+    out: dict[str, Any] = {"mode": args.mode, "apply": bool(args.apply), "ok": False, "source": PAGE, "key_secret": key_name,
+                           "key_form": "encoded" if "%" in os.environ.get(key_name, "") else "plain"}
     if not key:
         out["error"] = "DATA_GO_KR_SERVICE_KEY_2·DATA_GO_KR_SERVICE_KEY 없음"
         return 2, out

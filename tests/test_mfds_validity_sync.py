@@ -191,6 +191,8 @@ class KeyAndAuth(unittest.TestCase):
         self.assertEqual(v.service_key(), ("NEWKEY", "DATA_GO_KR_SERVICE_KEY_2"))
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = " "
         self.assertEqual(v.service_key()[1], "DATA_GO_KR_SERVICE_KEY")
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "ab%2Bcd%3D%3D"          # Encoding 꼴은 풀어서 쓴다
+        self.assertEqual(v.service_key(), ("ab+cd==", "DATA_GO_KR_SERVICE_KEY_2"))
 
     def test_refused_key_is_a_failure_not_zero(self):
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"

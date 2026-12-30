@@ -79,6 +79,40 @@ class EdgeCountingTest(unittest.TestCase):
                                         refs=["21 CFR 211.34"])]) for i in range(1, 4)]}
         self.assertEqual(len(render.build_clause_views(docs2, CAT)), 1)
 
+    def _other(self, i, **kw):
+        return {"finding_id": f"o{i}", "document_id": f"x{i}", "source": "FDA 483", "published_date": "2026-01-01",
+                "text_orig": LEAD + ".", "clauses": [["21 CFR 211.42", "21 CFR 211.42(c)"]], **kw}
+
+    def test_other_findings_only_raise_the_counts(self):
+        """[2026-12-30] 자기 페이지가 없는 공개 문서의 지적도 센다 — 카드·페이지 건수가 검색 목록과 같아진다."""
+        base = render.build_clause_views(self.docs, CAT, clauses_by_doc=self.edges)[0]
+        others = [self._other(1), self._other(2), self._other(1),          # 같은 지적은 한 번만
+                  self._other(3, finding_id="f1"),                          # 이미 문서 페이지에 있는 지적
+                  self._other(4, clauses=[["21 CFR 211.100", ""]])]        # 이것만으로는 페이지가 서지 않는다
+        v = render.build_clause_views(self.docs, CAT, clauses_by_doc=self.edges, other_findings=others)
+        self.assertEqual([c["section"] for c in v], ["211.42"])
+        c = v[0]
+        self.assertEqual((c["findings"], c["documents"], c["paged_findings"]), (5, 5, 3))
+        self.assertEqual(sum(b["findings"] for b in c["by_source"]), 5)
+        self.assertEqual((c["samples"], c["years"]), (base["samples"], base["years"]))
+        self.assertEqual(c["patterns"][0]["n"], 5)
+        self.assertTrue(c["patterns"][0]["ko"])
+
+    def test_other_findings_do_not_open_google(self):
+        v = render.build_clause_views(self.docs, CAT, clauses_by_doc=self.edges,
+                                      other_findings=[self._other(i) for i in range(30)])[0]
+        self.assertGreater(v["findings"], render.CLAUSE_GOOGLE_MIN_FINDINGS)
+        self.assertTrue(render.clause_google_noindex(v))
+
+    def test_other_findings_english_tree_and_boilerplate(self):
+        others = [self._other(1), self._other(2, text_orig=""), self._other(3, text_orig="한글 원문"),
+                  self._other(4, clauses=[["21 CFR 211.34", ""]], text_orig=(
+                      "engaging a consultant qualified as set forth in 21 CFR 211.34 to assist your firm."))]
+        en = render.build_clause_views(self.docs, CAT, lang="en", clauses_by_doc=self.edges, other_findings=others)
+        self.assertEqual([(c["section"], c["findings"]) for c in en], [("211.42", 4)])
+        ko = render.build_clause_views(self.docs, CAT, clauses_by_doc=self.edges, other_findings=others)
+        self.assertEqual([(c["section"], c["findings"]) for c in ko], [("211.42", 6)])
+
 
 class HealthCanadaTest(unittest.TestCase):
     def test_hc_view(self):

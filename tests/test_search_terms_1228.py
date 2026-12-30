@@ -235,9 +235,21 @@ class OneCallTests(TermSearchTests):
         self.assertEqual(self.asked("장갑 손상"), (True, False))
         self.assertEqual(self.asked("안정성시험", rpc=None), (True, True))   # 아직 없으면 종전대로
 
-    def test_agency_and_annex_stay_as_before(self) -> None:
-        for q in ("식약처 안정성시험", "별표 1 7.1"):
-            self.assertEqual(self.asked(q), (False, True), q)
+    def test_agency_stays_as_before(self) -> None:
+        self.assertEqual(self.asked("식약처 안정성시험"), (False, True))
+
+    def test_canada_and_annex_use_the_link_table_too(self) -> None:
+        """글에 번호가 없어도 이어진 글이 나온다 — 조항 카드의 건수와 같은 연결표를 본다(12-30)."""
+        rule = "의약품 등의 안전에 관한 규칙 별표"
+        rows = [("ca", "HC", "2026-10-02", "품질부서의 권한이 부족했다.", "The quality control department lacked authority.", [], ["Canada C.02.015"]),
+                ("kr", "MFDS", "2026-10-01", "", "확인시험을 할 것", [], [rule + "1 제7.1호"]),
+                ("un", "MFDS", "2026-09-30", "", "용기별로 시험할 것", [], ["[규칙 미상] 별표1 제7.1호"]),
+                ("tx", "MFDS", "2026-09-29", "", "[별표 1] 7.1 시험을 할 것", [], []),
+                ("no", "MFDS", "2026-09-28", "", "[별표 1의2] 7.1 · [별표 17] 1 · [별표 1] 7.11 · [별표 1] 17.1", [], []),
+                ("b2", "MFDS", "2026-09-27", "", "청소할 것", [], [rule + "1의2 제11.1호"])]
+        for q, n in (("C.02.015", 1), ("canada c.02.015", 1), ("별표 1 7.1", 3), ("별표1 제7.1호", 3), ("별표 1의2 제11.1호", 1)):
+            self.assertEqual(self.asked(q, rows=rows), (True, False), q)
+            self.assertEqual(self.head(q, rows=rows), f"지적 문장 {n}건", q)
 
     def test_clause_uses_the_link_table(self) -> None:
         rows = ROWS + [("linked", "FDA", "2026-10-01", "원인을 찾지 않았다.", "The root cause was not found.", [], ["21 CFR 211.192"])]

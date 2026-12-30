@@ -99,8 +99,12 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
         live = [q for q in [*(match.get("seqs") or []), *(match.get("check_seqs") or [])] if q in active]
         # 회수·처분은 만료·취하 제품에도 남고, 회사·적합판정·제형 전체에 내린 처분은 이어진 제품이 없다(match 가 빔).
         # 실사(inspection)는 제조소에 대한 것이라 늘 이어진 제품이 없다. 지난 실사는 표 쪽(225 의 seen)이 거른다.
-        # 목록 함수가 이미 이 회원의 회사 것만 주므로 모두 알린다. 원료 규제(families)는 품목을 화면에서 가리므로 새 시그널로만 알린다.
-        shown = live or s.get("kind_code") in ("recall", "action", "inspection") or match.get("families")
+        # 목록 함수가 이미 이 회원의 회사 것만 주므로 모두 알린다. 원료 규제(families·actives·excipients)는 새 시그널로만 알리고,
+        # 해당 제품이 없으면(236 products.n = 0) 보내지 않는다 — 화면도 그 회원에게 보이지 않는다. 칸이 없으면(제형까지 맞추는 것) 예전대로.
+        ingr = bool(match.get("families")) or isinstance(match.get("actives"), list) or isinstance(match.get("excipients"), list)
+        p = s.get("products")
+        shown = live or s.get("kind_code") in ("recall", "action", "inspection") or (
+            ingr and (int(p.get("n") or 0) > 0 if isinstance(p, dict) else bool(match.get("families"))))
         if shown and sid not in seen:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
         if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
@@ -141,7 +145,7 @@ def mail_items(todos: list[Todo], signals: list[dict[str, Any]]) -> list[dict[st
                     "org": s.get("src") or "", "org_en": s.get("src_en") or "",
                     "date": str(s.get("published") or "")[:10], "due": t.due or str(s.get("due") or "")[:10],
                     "product": (s.get("products") or {}).get("name") or "", "product_en": (s.get("products") or {}).get("name_en") or "",
-                    "products": int((s.get("products") or {}).get("n") or 0)})
+                    "products": int((s.get("products") or {}).get("n") or 0), "uses": bool(s.get("uses"))})
     return out
 
 

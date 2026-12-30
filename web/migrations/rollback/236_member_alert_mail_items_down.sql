@@ -66,5 +66,11 @@ $$;
 revoke all on function public.member_alert_inputs(uuid, integer) from public, anon, authenticated, service_role;
 grant execute on function public.member_alert_inputs(uuid, integer) to service_role;
 
+drop function if exists public.member_ingr_hit(jsonb, text, text);
+drop function if exists public.member_ingr_rule(jsonb);
+drop function if exists public.member_ingr_graded(text, jsonb);
+drop function if exists public.member_ingr_parts(text);
+drop function if exists public.member_ingr_key(text);
+
 
 commit;

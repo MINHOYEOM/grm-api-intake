@@ -1,0 +1,25 @@
+{
+  "_": "원료 규제의 해당 제품 판정 — 회원 화면(member-company-data.js judge)과 알림 메일(236 member_ingr_hit)이 같은 답을 내는지 두 시험이 함께 읽는다. 값은 지어낸 것이다.",
+  "carbomer": {"families": [{"ask": "grade", "stems": ["카보머", "카르보머", "카르보머스", "카르복시비닐폴리머", "카복시비닐폴리머", "카보머호모폴리머", "카보머호머폴리머", "카보머인터폴리머", "카보머공중합체", "Carbomer"]}]},
+  "cases": [
+    {"why": "등급 숫자", "match": "carbomer", "main": "[M100]가상성분", "ingr": "[M001]카보머940|[M002]정제수", "hit": true},
+    {"why": "띄어 쓴 등급", "match": "carbomer", "main": "", "ingr": "[M002]정제수|카보머 980", "hit": true},
+    {"why": "가장 긴 줄기 + 타입", "match": "carbomer", "main": "", "ingr": "[M003]카보머호모폴리머타입A", "hit": true},
+    {"why": "괄호 등급", "match": "carbomer", "main": "", "ingr": "카보머(940)", "hit": true},
+    {"why": "영문 대소문자", "match": "carbomer", "main": "", "ingr": "Carbomer 971P", "hit": true},
+    {"why": "전각 글자", "match": "carbomer", "main": "", "ingr": "ＣＡＲＢＯＭＥＲ９４０", "hit": true},
+    {"why": "가운뎃점", "match": "carbomer", "main": "", "ingr": "카보머·940", "hit": true},
+    {"why": "등급 없는 이름", "match": "carbomer", "main": "", "ingr": "카보머", "hit": true},
+    {"why": "뒤에 다른 낱말", "match": "carbomer", "main": "", "ingr": "카보머나트륨", "hit": false},
+    {"why": "앞에 다른 낱말", "match": "carbomer", "main": "", "ingr": "폴리카보머940", "hit": false},
+    {"why": "주성분에만 있음", "match": "carbomer", "main": "[M001]카보머940", "ingr": "[M002]정제수", "hit": false},
+    {"why": "첨가제 칸이 빔", "match": "carbomer", "main": "[M100]가상성분", "ingr": "", "hit": false},
+    {"why": "주성분 이름 완전 일치", "match": {"actives": ["아세트아미노펜"]}, "main": "[M200]아세트 아미노펜", "ingr": "", "hit": true},
+    {"why": "주성분 이름이 더 긺", "match": {"actives": ["아세트아미노펜"]}, "main": "[M201]아세트아미노펜나트륨", "ingr": "", "hit": false},
+    {"why": "주성분 코드", "match": {"actives": ["가상"], "codes": ["M777"]}, "main": "[M777]다른이름", "ingr": "", "hit": true},
+    {"why": "첨가제 이름", "match": {"excipients": ["정제수"]}, "main": "", "ingr": "[M300]정 제 수|[M301]글리세린", "hit": true},
+    {"why": "첨가제 규칙에 주성분만", "match": {"excipients": ["정제수"]}, "main": "[M300]정제수", "ingr": "[M301]글리세린", "hit": false},
+    {"why": "계열 규칙 + 코드", "match": {"families": [{"stems": ["가상계열"]}], "codes": ["M555"]}, "main": "", "ingr": "[M555]무엇", "hit": true},
+    {"why": "빈 조각", "match": "carbomer", "main": "", "ingr": "||[M002]정제수| |", "hit": false}
+  ]
+}

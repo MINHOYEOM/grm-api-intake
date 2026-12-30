@@ -1019,5 +1019,19 @@ class MailOffTest(unittest.TestCase):
         self.assertNotIn("console.", OFF_JS)
 
 
+
+class IngredientMatchParityTest(unittest.TestCase):
+    """원료 규제의 해당 제품 — 화면 judge 의 답이 공용 시험 자료(tests/member_ingr_match_cases.json)와 같다.
+    알림 메일 쪽(236 member_ingr_hit)은 tests/sql/member_alert_items.sql 이 같은 자료로 본다."""
+
+    def test_screen_agrees_with_the_shared_cases(self):
+        data = json.loads((M.parents[1] / "tests" / "member_ingr_match_cases.json").read_text(encoding="utf-8"))
+        cases = [dict(c, match=data[c["match"]] if isinstance(c["match"], str) else c["match"]) for c in data["cases"]]
+        got = _pure("""const C = %s; console.log(JSON.stringify(C.map(c => {
+          const h = P.judge({match: c.match}, P.product({item_seq: '1', item_name: '가상정', cancel_name: '정상', main_ingr_raw: c.main, ingr_raw: c.ingr}));
+          return !!h && h.field !== 'blank'; })));""" % json.dumps(cases, ensure_ascii=False))
+        self.assertEqual(got, [c["hit"] for c in cases], [c["why"] for c, g in zip(cases, got) if g != c["hit"]])
+
+
 if __name__ == "__main__":
     unittest.main()

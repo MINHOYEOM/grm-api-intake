@@ -26,6 +26,20 @@ select t.eq((select s -> 'products' from public.member_alert_inputs() m, jsonb_a
   jsonb_build_object('name', '가상주', 'n', 1), 'the product line of a recall linked by code');
 select t.eq((select count(*) from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s
   where s ->> 'id' in ('mfds-raw:a-firm', 'mfds-raw:a-unlisted', 'mfds-raw:a-insp') and s ? 'products'), 0::bigint, 'no product line without a linked product');
+-- 원료 규제의 해당 제품: 화면 judge 와 같은 답(공용 시험 자료 — web/tests/test_member_company.py 가 화면 쪽을 같은 자료로 본다)
+\set cases `cat tests/member_ingr_match_cases.json`
+select t.eq((select string_agg(c ->> 'why', ', ') from jsonb_array_elements((:'cases')::jsonb -> 'cases') c
+  where public.member_ingr_hit(case when jsonb_typeof(c -> 'match') = 'string' then (:'cases')::jsonb -> (c ->> 'match') else c -> 'match' end,
+                               c ->> 'main', c ->> 'ingr') is distinct from (c -> 'hit')::boolean), null::text, 'ingredient rule agrees with the screen');
+-- 카보머 규칙은 등급을 묻는다 → 해당 원료를 쓰는 제품(uses), 이름 하나와 수
+select t.eq((select (s -> 'products') || jsonb_build_object('uses', s -> 'uses') from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s
+  where s -> 'match' ? 'families'), jsonb_build_object('name', '가상주', 'n', 1, 'uses', true), 'the product line of an ingredient rule');
+-- 그 원료를 쓰는 제품이 없으면 n 0 — 발송 작업이 보내지 않는다(tests/test_member_alert_service.py)
+reset role;
+update public.mfds_permit_item set ingr_raw = '[M000009]정제수' where item_seq = '198500227';
+select t.eq((select s -> 'products' from public.member_alert_inputs() m, jsonb_array_elements(m.signals) s where s -> 'match' ? 'families'),
+  jsonb_build_object('n', 0), 'no product uses the ingredient');
+update public.mfds_permit_item set ingr_raw = '[M000001]카보머940' where item_seq = '198500227';
 select t.eq(t.fresh(), :'before236', 'what counts as new is unchanged');
 select t.eq((select (row_to_json(m)::jsonb - 'signals' - 'confirmed') from public.member_alert_inputs() m), (:'rest225'::jsonb - 'confirmed'), 'other columns unchanged');
 select t.eq((select m.confirmed from public.member_alert_inputs() m), '[]'::jsonb, 'the reviewed mark is no longer read');

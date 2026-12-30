@@ -28,6 +28,8 @@ COPY = {
         "more": "외 {n}건은 마이페이지에서 볼 수 있습니다.",
         "due": "기한 {date}",
         "product": "해당 제품: {name}", "product_more": "해당 제품: {name} 외 {n}개",
+        # 등급·규격을 확인해야 해당 여부가 정해지는 원료 규제 — 단정하지 않는다
+        "uses": "해당 원료를 쓰는 제품: {name}", "uses_more": "해당 원료를 쓰는 제품: {name} 외 {n}개",
         "left": ("오늘", "{n}일 남음", "{n}일 지남"),
         # 갈래: (제목 줄·머리에 쓰는 이름, 소식 줄의 꼬리표)
         "due7": ("기한 7일 전", "기한 7일 안"),
@@ -44,6 +46,7 @@ COPY = {
         "more": "{n} more on My page.",
         "due": "Due {date}",
         "product": "Product: {name}", "product_more": "Products: {name} and {n} more",
+        "uses": "Uses this ingredient: {name}", "uses_more": "Products using this ingredient: {name} and {n} more",
         "left": ("today", "{n} days left", "{n} days ago"),
         "due7": ("deadline within 7 days", "Due within 7 days"),
         "due30": ("deadline within 30 days", "Due within 30 days"),
@@ -80,9 +83,9 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
           today: str = "", off_token: str = "") -> dict[str, str]:
     """갈래별 건수와 소식 줄 → {subject, html, text}. 순수 함수.
 
-    items: 급한 순서로 놓인 소식 {kind, title, title_en, label, label_en, org, org_en, date, due, product, product_en, products}.
+    items: 급한 순서로 놓인 소식 {kind, title, title_en, label, label_en, org, org_en, date, due, product, product_en, products, uses}.
     kind 는 KINDS 하나, label 은 소식의 종류(회수·행정처분·재평가 공고 …), org 는 기관, date 는 공개일, due 는 기한(없으면 '').
-    product 는 해당 제품 이름 하나, products 는 해당 제품 수(없으면 0 — 회사 단위 처분·실사·원료 규제는 줄을 넣지 않는다).
+    product 는 해당 제품 이름 하나, products 는 해당 제품 수(없으면 0 — 회사 단위 처분·실사는 줄을 넣지 않는다). uses 면 등급을 확인해야 하는 원료 규제라 "해당 원료를 쓰는 제품"으로 적는다.
     """
     lang = lang if lang in COPY else "ko"
     c = COPY[lang]
@@ -122,7 +125,8 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
         name, n = _pick(x, "product", lang), int(x.get("products") or 0)
         if not name or n < 1:
             return ""
-        return c["product"].format(name=name) if n == 1 else c["product_more"].format(name=name, n=n - 1)
+        one, more = ("uses", "uses_more") if x.get("uses") else ("product", "product_more")
+        return c[one].format(name=name) if n == 1 else c[more].format(name=name, n=n - 1)
 
     blocks = "".join(
         '<tr><td style="padding:20px 0;border-bottom:1px solid #E6DFD8">'

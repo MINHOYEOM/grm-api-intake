@@ -99,6 +99,18 @@ class Reviews(unittest.TestCase):
                     pc.load_reviews(p)
 
 
+    def test_a_link_names_the_notice_or_the_title(self):
+        link = {"doc": "d", "quotes": [{"at": "x", "text": "x"}], "targets": [{"seq": "300000000", "name": "x", "ingredient": "x", "notes": ["x"]}]}
+        for add, ok in (({"notice": "2026-1"}, True), ({"title": "x"}, True), ({}, False), ({"notice": "2026-1", "title": "x"}, False)):
+            with self.subTest(add), tempfile.TemporaryDirectory() as d:
+                p = Path(d) / "r.json"
+                p.write_text(json.dumps({"items": [{"id": "x", "status": "ready", "docs": ["d"], "refs": [{"read": True}], "link": {**link, **add}}]}), encoding="utf-8")
+                if ok:
+                    pc.load_reviews(p)
+                else:
+                    self.assertRaises(ValueError, pc.load_reviews, p)
+
+
 class Fetch(unittest.TestCase):
     def test_fetch_reads_every_page_and_never_writes(self):
         http = mock.Mock(spec=["get"])

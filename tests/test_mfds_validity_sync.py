@@ -194,6 +194,21 @@ class KeyAndAuth(unittest.TestCase):
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "ab%2Bcd%3D%3D"          # Encoding 꼴은 풀어서 쓴다
         self.assertEqual(v.service_key(), ("ab+cd==", "DATA_GO_KR_SERVICE_KEY_2"))
 
+    def test_key_check_says_same_or_different_only(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY"] = "Abc123+/=="
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = " Xyz789+/==\n"
+        c = v.key_check("DATA_GO_KR_SERVICE_KEY_2")
+        self.assertEqual(c, {"had_outer_whitespace": True, "has_inner_whitespace": False, "same_length_as_old": True,
+                             "same_char_kinds_as_old": True, "same_value_as_old": False})
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "abc"
+        c = v.key_check("DATA_GO_KR_SERVICE_KEY_2")
+        self.assertEqual((c["same_length_as_old"], c["same_char_kinds_as_old"]), (False, False))
+        os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "Abc123%2B%2F%3D%3D"
+        self.assertTrue(v.key_check("DATA_GO_KR_SERVICE_KEY_2")["same_value_as_old"])
+        text = json.dumps(v.key_check("DATA_GO_KR_SERVICE_KEY_2"))
+        for bit in ("Abc", "123", "18", "10"):
+            self.assertNotIn(bit, text)
+
     def test_refused_key_is_a_failure_not_zero(self):
         os.environ["DATA_GO_KR_SERVICE_KEY_2"] = "NEWKEY"
         for answer in ({"response": {"header": {"resultCode": "30", "resultMsg": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}}},

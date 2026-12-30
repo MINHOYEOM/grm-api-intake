@@ -88,6 +88,33 @@ class AuthError(ApiError):
     """포털이 키나 권한을 거절했다. 까닭만 담는다."""
 
 
+def _char_kinds(s: str) -> list[str]:
+    kinds = {"upper": str.isupper, "lower": str.islower, "digit": str.isdigit}
+    out = {k for ch in s for k, f in kinds.items() if ch.isascii() and f(ch)}
+    out |= {"symbol:" + ch for ch in s if ch.isascii() and not ch.isalnum()}   # 기호 종류만(+ / = % 등)
+    if any(not ch.isascii() for ch in s):
+        out.add("non_ascii")
+    return sorted(out)
+
+
+def key_check(key_name: str) -> dict[str, Any]:
+    """붙여넣기 점검 — 같음/다름·있음/없음만. 값·글자 수·일부 글자는 남기지 않는다."""
+    from urllib.parse import unquote
+    raw = os.environ.get(key_name, "")
+    old_raw = os.environ.get("DATA_GO_KR_SERVICE_KEY", "")
+    k = raw.strip()
+    k = unquote(k) if "%" in k else k
+    old = old_raw.strip()
+    old = unquote(old) if "%" in old else old
+    res: dict[str, Any] = {"had_outer_whitespace": raw != raw.strip(),
+                           "has_inner_whitespace": any(ch.isspace() for ch in k)}
+    if key_name != "DATA_GO_KR_SERVICE_KEY" and old:
+        res.update({"same_length_as_old": len(k) == len(old),
+                    "same_char_kinds_as_old": _char_kinds(k) == _char_kinds(old),
+                    "same_value_as_old": k == old})
+    return res
+
+
 def service_key() -> tuple[str, str]:
     """(키, 쓴 비밀값 이름). 이름만 결과에 남긴다.
 
@@ -424,7 +451,8 @@ def run(args: argparse.Namespace, *, get_json: Callable[..., Any] = http_get_jso
         http_get: Callable[..., Any] | None = None) -> tuple[int, dict[str, Any]]:
     key, key_name = service_key()
     out: dict[str, Any] = {"mode": args.mode, "apply": bool(args.apply), "ok": False, "source": PAGE, "key_secret": key_name,
-                           "key_form": "encoded" if "%" in os.environ.get(key_name, "") else "plain"}
+                           "key_form": "encoded" if "%" in os.environ.get(key_name, "") else "plain",
+                           "key_check": key_check(key_name) if key_name else {}}
     if not key:
         out["error"] = "DATA_GO_KR_SERVICE_KEY_2·DATA_GO_KR_SERVICE_KEY 없음"
         return 2, out

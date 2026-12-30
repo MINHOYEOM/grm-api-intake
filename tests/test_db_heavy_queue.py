@@ -29,6 +29,7 @@ HEAVY = {
     "grm-ema-nitrosamines.yml": "load",
     "grm-ema-signals.yml": "load",
     "grm-mhra-signals.yml": "load",
+    "grm-mfds-validity-sync.yml": "sync",
 }
 
 

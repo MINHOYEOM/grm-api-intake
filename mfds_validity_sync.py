@@ -316,8 +316,8 @@ def probe_one(name: str, url: str, key: str, *, http_get: Callable[..., Any]) ->
         return res
     text = resp.text or ""
     res["http"] = resp.status_code
-    why = auth_reason(text[:2000])
-    res["codes"] = sorted(set(_CODE_WORD.findall(text[:1500])) - _NOT_CODES)[:8]
+    why = auth_reason(text)
+    res["codes"] = sorted(set(_CODE_WORD.findall(text)) - _NOT_CODES)   # 오류 코드 낱말만(값 아님)
     if why or resp.status_code in (401, 403):
         res["error"] = why or f"HTTP {resp.status_code}"
         res["auth"] = True

@@ -1,6 +1,6 @@
--- 별도 빈 테스트 DB 에서만 실행한다. 245(품목허가 유효기간·갱신 신청 기한)를 243 까지 시험한 자리에 얹는다. 업체·제품과 날짜는 지어낸 것이다.
+-- 별도 빈 테스트 DB 에서만 실행한다. 245(품목허가 유효기간·갱신 신청 기한)를 244 까지 시험한 자리에 얹는다. 업체·제품과 날짜는 지어낸 것이다.
 \set ON_ERROR_STOP on
-\ir member_signal_mhra.sql
+\ir member_signal_gmp_notice.sql
 
 insert into t.snap select 'v0', public.member_signal_list_for(null, '영국제약'), null;
 insert into t.snap select 'v0d', public.mfds_permit_item_detail('800000001'), null;
@@ -59,7 +59,7 @@ select t.ok(not has_table_privilege('anon', 'public.mfds_permit_validity', 'sele
 insert into t.snap select 'v1', public.member_signal_list_for(null, '영국제약'), null;
 \ir ../../web/migrations/rollback/245_mfds_permit_validity_down.sql
 select t.ok(t.items('영국제약') = (select list -> 'items' from t.snap where label = 'v0') and public.mfds_permit_item_detail('800000001') = (select list from t.snap where label = 'v0d')
-            and to_regclass('public.mfds_permit_validity') is null, '되돌리면 243 그대로');
+            and to_regclass('public.mfds_permit_validity') is null, '되돌리면 244 그대로');
 \ir ../../web/migrations/245_mfds_permit_validity.sql
 \ir ../../web/migrations/245_mfds_permit_validity.sql
 select t.ok((select count(*) from jsonb_array_elements(public.member_signal_list_for(null, '영국제약') -> 'sources') i where i ->> 'name' = '식약처 품목 유효기간') = 1

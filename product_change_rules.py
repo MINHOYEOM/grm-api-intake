@@ -1148,10 +1148,12 @@ def _essential_link(name: str, permits: Permits) -> tuple[dict[str, tuple[str, .
         if len(amount) != 1 or _AMOUNT.sub("", note).strip():
             return {}, f"괄호 조건({note})을 읽지 못했다"
     codes = permits.lookup_plain(ingredient)
-    if not codes:
+    parts = [codes] if codes else [permits.lookup(p.strip()) for p in ingredient.split("-")]     # '폴리트로핀알파(…)-루트로핀알파(…)' = 복합제
+    if not all(parts):
         return {}, "허가 자료에 같은 이름이 없다"
+    codes = set().union(*parts)
     hits = [permits.items[s] for s in sorted(set().union(*(permits.by_main.get(c, set()) for c in codes)))]
-    hits = [i for i in hits if set(i.main) <= codes and forms_of(i.name) & need and not export_only(i.name)]    # 국내 공급에 관한 목록이다
+    hits = [i for i in hits if set(i.main) <= codes and all(p & set(i.main) for p in parts) and forms_of(i.name) & need and not export_only(i.name)]    # 국내 공급에 관한 목록이다
     if not hits:
         return {}, "성분과 제형이 맞는 정상 품목이 없다"
     good, unsure, liposomal = [], 0, 0
@@ -1466,6 +1468,24 @@ def confirmed(doc: Doc, permits: Permits, link: dict[str, Any]) -> Result:
     res.checks = {"confirmed": len(link["targets"])}
     res.summary = "\n".join(f"{q['at']} {q['text']}" for q in link["quotes"])       # at = 그 문장이 있는 자리(장·호)
     res.verdict, res.why = ("auto", "") if res.targets else ("hold", "확인한 품목이 모두 바뀌었다")
+    return res
+
+
+def reviewed(doc: Doc, permits: Permits, link: dict[str, Any]) -> Result:
+    """확인한 글의 결과. link 에 rows 가 있으면 규칙이 읽은 결과에, 규칙이 이름만으로 잇지 못한 그 줄들의 품목을 더한다."""
+    add = confirmed(doc, permits, link)
+    if not link.get("rows"):
+        return add
+    res = judge(doc, permits)
+    if res.verdict != "auto":
+        return res
+    if add.verdict != "auto":
+        res.unlinked.append(f"확인한 줄을 싣지 않았다: {add.why}")
+        return res
+    res.unlinked = [u for u in res.unlinked if not any(u.startswith(f"{row} (") for row in link["rows"])] + add.unlinked
+    have = {t.seq for t in res.targets}
+    res.targets += [Target(t.seq, t.via, "note", len(res.targets) + n) for n, t in enumerate((t for t in add.targets if t.seq not in have), 1)]
+    res.checks = {**res.checks, **add.checks}
     return res
 
 

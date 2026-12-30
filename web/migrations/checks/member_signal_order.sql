@@ -3,13 +3,13 @@
 -- 236 은 목록 함수 member_signal_list_for 를 통째로 쓰고, 뒤의 것은 그 본문의 몇 자리만 바꾼다. 앞의 것을 다시 적용하면 뒤의 것이 지워진다.
 --
 -- 다시 적용할 때: 고친 파일이 무엇이든 236 부터 끝까지 차례로 모두 실행한다. 표의 자료는 남는다.
---   236 → 237 → 238 → 239 → 240 → 241 → 242 → 243 → 245
---   · 하나만 다시 실행해도 되는 것은 240, 241, 242, 243, 245 뿐이다.
+--   236 → 237 → 238 → 239 → 240 → 241 → 242 → 243 → 244 → 245
+--   · 하나만 다시 실행해도 되는 것은 240, 241, 242, 243, 244, 245 뿐이다.
 --   · 237, 238 만 다시 실행하면 자리를 찾지 못했다고 멈춘다. 바뀌는 것은 없다.
 --   · ★239 만 다시 실행하면 오류 없이 EMA 니트로사민 줄이 두 번 나온다. 236 부터 다시 한다.
 --   · 236 과 245 사이에는 회원 화면에 줄이 덜 보인다. 이어서 실행하고, 알림 메일이 나가는 때를 피한다.
 --   · 224, 227, 233 도 같은 함수를 통째로 쓴다. 다시 적용했으면 236 부터 이어서 모두 실행한다.
--- 되돌릴 때: 뒤에서부터 거꾸로(245 → 243 → 242 → 241 → 240 → …). 가운데 것만 빼지 않는다.
+-- 되돌릴 때: 뒤에서부터 거꾸로(245 → 244 → 243 → 242 → 241 → 240 → …). 가운데 것만 빼지 않는다.
 -- 새 migration 이 이 함수들을 바꾸면 위의 순서와 아래 표에 한 줄씩 더한다(tests/test_member_signal_order.py 가 본다).
 --
 -- 확인: 끝나고 아래를 실행한다(읽기만 한다). 모든 줄이 '맞음'이어야 한다.
@@ -26,6 +26,7 @@ with want(migration, func, mark) as (values
   (241, 'member_signal_list_for', 'public.member_signal_kp('),
   (242, 'member_signal_list_for', 'public.member_signal_ema_signal('),
   (243, 'member_signal_list_for', 'public.member_signal_mhra('),
+  (244, 'member_signal_list_for', 'public.member_signal_gmp_notice('),
   (245, 'member_signal_list_for', 'public.member_signal_renewals(')
 ), have as (
   select p.proname::text as func, pg_get_functiondef(p.oid) as body from pg_proc p

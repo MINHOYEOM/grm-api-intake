@@ -126,7 +126,7 @@ def load_reviews(path: Path = REVIEWS) -> dict[str, Any]:
         if it.get("due") and not it.get("due_source"):
             raise ValueError(f"{it['id']}: 기한에는 근거 문서가 있어야 한다")
         if link := it.get("link"):
-            seqs = [t["seq"] for t in link["targets"]]
+            seqs = [t["seq"] for t in link["targets"]]          # link.rows = 규칙이 읽은 결과에 더할 줄의 이름. 없으면 확인한 품목이 전부다
             if link["doc"] not in it["docs"] or it["status"] != "ready" or not link["quotes"] or not all(q["at"] and q["text"] for q in link["quotes"]) or not seqs or len(set(seqs)) != len(seqs) \
                     or not all(re.fullmatch(r"\d{9}", t["seq"]) and t["name"] and t["ingredient"] and t["notes"] for t in link["targets"]):
                 raise ValueError(f"{it['id']}: 품목을 이으려면 읽은 글, 원문 문장, 겹치지 않는 품목기준코드와 까닭이 있어야 한다")

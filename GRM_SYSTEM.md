@@ -627,10 +627,10 @@ grm-api-intake/
 ├─ ema_nitrosamines.py            # [회원 시그널] EMA 니트로사민 허용량 표(Appendix 1 엑셀)를 끝까지 읽어 239 에 넣는다. 한 칸이라도 뜻을 모르면 넣지 않는다. 기본 읽기만, --apply 때만 쓴다
 ├─ ema_signals.py                 # [회원 시그널] EMA PRAC 신호 권고 PDF 의 1절(제품 정보 변경)을 읽어 242 에 넣고, 재검토 새 결론은 이슈로만 알린다. 회사 제품만 가리킨 권고는 싣지 않는다. 성분 별칭·국문은 RULES 한 줄. 기본 읽기만, --apply 때만 쓴다
 ├─ mhra_signals.py                # [회원 시그널] 영국 MHRA Drug Safety Update 목록을 매주 한 번 읽어 새 글·고친 글은 이슈로만 알리고, 사람이 확인해 RULES 에 적은 글만 243 으로 넣는다. 제품 범위가 성분보다 좁으면 only(정규식). 기본 읽기만, --apply
-├─ product_change_rules.py         # 위의 규칙(순수 함수): 품목기준코드·제품명+업체명·성분과 제형이 원문과 허가 자료에서 똑같을 때만 잇는다. 이름이 스치기만 한 글은 잇지 않는다. 국가필수의약품은 신규·변경 줄만(함량까지), 마약류 조치기준은 고시만, 흡입제 가이드라인은 성상으로 가루와 분무를 갈라 잇는다, 생물학적제제 기준은 내용이 바뀐 각조의 이름이 제품명 괄호 안 이름과 같은 것만
+├─ product_change_rules.py         # 위의 규칙(순수 함수): 품목기준코드·제품명+업체명·성분과 제형이 원문과 허가 자료에서 똑같을 때만 잇는다. 이름이 스치기만 한 글은 잇지 않는다. 국가필수의약품은 신규·변경 줄만(함량까지, 복합제는 모든 성분이 맞을 때), 마약류 조치기준은 고시만, 흡입제 가이드라인은 성상으로 가루와 분무를 갈라 잇는다, 생물학적제제 기준은 내용이 바뀐 각조의 이름이 제품명 괄호 안 이름과 같은 것만
 ├─ mfds_controlled_names.json       # 마약류 관리법 시행령 별표 1·2·5·6 이 '그 염류'까지 가리킨다고 적은 이름(원문 주소와 읽은 날 포함). 조치기준을 염까지 이을 때만 쓴다
 ├─ product_change_candidates.py    # 원료·첨가제·재평가 이야기가 있는 글인지 제목(연방관보는 초록까지)으로 가른다. 규칙이 잇지 못한 이런 글은 이슈로 간다
-├─ product_change_reviews.json      # 원문을 읽고 확인을 끝낸 글과 근거. 여기 있는 문서는 이슈에 다시 올리지 않는다. link(고시번호·원문 문장·품목)가 있는 글은 product_change_auto.py 가 원문과 허가 자료에 다시 맞춰 보고 그 품목에만 잇는다
+├─ product_change_reviews.json      # 원문을 읽고 확인을 끝낸 글과 근거. 여기 있는 문서는 이슈에 다시 올리지 않는다. link(고시번호·원문 문장·품목)가 있는 글은 product_change_auto.py 가 원문과 허가 자료에 다시 맞춰 보고 그 품목에만 잇는다. link 에 rows 가 있으면 규칙이 이은 품목에 그 줄들만 더한다
 ├─ otc_standard_check.py            # 의약품 표준제조기준이 바뀔 때 손으로만 돌리는 측정 도구(grm-mfds-permit-sync.yml mode=otc). 후보 품목의 허가 문서를 읽어 효능·효과, 1일 양(외용제는 농도), 새 주의사항이 있는지를 가른다. DB 는 쓰지 않는다
    ├─ grm-mfds-validity-sync.yml       # 식약처 품목 유효기간 받기(기본 꺼짐 vars.ENABLE_MFDS_VALIDITY_SYNC — 매일 19:07 KST full 저장, dispatch survey|full·기본 survey·저장은 apply, grm-db-heavy 줄)
 ├─ permit_efficacy_read.py         # 손으로만 돌리는 읽기 도구(grm-mfds-permit-sync.yml mode=efficacy). 한 회사의 품목 가운데 주성분이 맞는 것의 허가 효능·효과에서 찾는 말이 든 줄을 꺼낸다. DB 는 쓰지 않는다
@@ -872,8 +872,9 @@ grm-api-intake/
 │  ├─ migrations/241_member_signal_kp_monograph.sql # (미적용) 회원 시그널 원료 규제 — 약전 고시(표 kp_monograph_change, 한 줄 = 고시 한 건)에서 시험이 달라진 원료 각조를 규격 KP·성분명이 같은 정상 제품에 잇는다(목록을 읽을 때 잰다). 기한·새 소식 메일 없음. 236~239 를 다시 적용하면 241 도 다시
 │  ├─ migrations/242_member_signal_ema_signal.sql # (미적용) 회원 시그널 참고 규제 — EMA 안전성 신호 권고(표 ema_signal, 한 줄 = 권고 한 건)를 성분이 같은 정상 제품에 잇는다. 공개 12개월 안, 화면에만(알림 메일·기한 없음). 되돌리기 rollback/242_…_down.sql
 │  ├─ migrations/243_member_signal_mhra.sql # (미적용) 회원 시그널 참고 규제 — 사람이 확인한 영국 MHRA 안전성 안내를 242 의 표(ema_signal, id mhra:…)에 넣고 성분·제품 범위가 맞는 정상 제품에 잇는다. EMA 와 같은 권고는 EMA 줄의 근거에 더한다. 화면에만. 되돌리기 rollback/243_…
+│  ├─ migrations/244_member_signal_gmp_notice.sql # (미적용) 회원 시그널 — GMP 고시를 등록 회사 자신의 유효한 적합판정서(제조소)에 잇는다. 고시마다 판정서의 어느 글에 맞는지를 사람이 확인해 표 gmp_notice 에 한 줄로 적는다(첫 줄: 제2023-94호 별표 1 무균 완제·원료). 제품에는 잇지 않고 기한·메일에 넣지 않는다. 되돌리기 rollback/244_…
 │  ├─ migrations/245_mfds_permit_validity.sql # (미적용) 품목허가 유효기간 표 mfds_permit_validity(만료일·갱신 신청 기한, 원문 글자와 날짜) + 넣기·판 닫기 함수(service_role). 회원 시그널 '기한'에 정상 제품의 갱신 신청 기한(mfds-renew:<날짜>, 지난 1년~앞으로 400일), 품목 상세에 validity, 확인 시각(2일 넘으면 late). 목록 함수는 두 자리만 바꾸고 한 번 더 실행해도 같다. 되돌리기 rollback/245_…
-│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~243)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
+│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~245)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)

@@ -1,0 +1,300 @@
+"""새 규제 글을 날마다 읽어 제품에 잇는 작업. 오프라인(DB·원천은 가짜)."""
+import datetime as dt
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
+import mfds_reeval  # noqa: E402
+import product_change_auto as a  # noqa: E402
+import product_change_rules as r  # noqa: E402
+from test_product_change_rules import PERMITS, doc, fr  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+WF = (ROOT / ".github/workflows/grm-product-change-candidates.yml").read_text(encoding="utf-8")
+SQL = (ROOT / "web/migrations/237_member_signal_auto.sql").read_text(encoding="utf-8")
+TODAY = dt.date(2026, 12, 30)
+GUIDE = doc("복합제네릭 동등성 가이드라인 - 클로바잠 정제", id="data0011-1", kind="guidance-industry")
+PHARM = doc("「대한민국약전」 전부개정고시 (제2026-44호)", id="data0008-9", kind="notice-final")
+INTAKE = {"schema": "grm-intake-counts/v1", "created_at": "2026-12-29T19:00:00Z", "run_date_kst": "2026-12-30",
+          "ran": list(a.INTAKE_KEYS), "sources": [{"key": k, "fetched": 0} for k in a.INTAKE_KEYS]}
+
+
+def not_applied(_key):
+    raise a.NotApplied
+
+
+class FakeDb:
+    def __init__(self, state=None, loaded=(), drafts=()):
+        self.old_drafts = list(drafts)
+        self.st, self.done, self.sent, self.off, self.saved = state or {}, set(loaded), [], [], None
+
+    def state(self): return self.st
+    def set_state(self, s): self.saved = s
+    def permits(self): return PERMITS
+    def loaded(self): return self.done
+    def drafts(self): return self.old_drafts
+    def load(self, sig, backfill): self.sent += [(s, backfill) for s in sig]; return {"new": len(sig)}
+    def rpc(self, fn, body): self.off.append(body); return 0
+
+
+LAW = "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"
+ROWS = "\n의약품 병용금기 성분 등의 지정에 관한 규정 일부를 다음과 같이 개정한다.\n별표 3에 연번 5를 다음과 같이 신설한다.\n5\nClobazam\n2등급"
+DRAFT = doc(LAW + "(안) 행정예고(식품의약품안전처 공고 제2026-292호)", "의견이 있는 단체 또는 개인은 2026년 7월 9일까지 다음 사항을" + ROWS,
+            id="data0009-1", kind="legislative-notice", date="2026-06-19", url="https://www.mfds.go.kr/brd/m_209/view.do?seq=1")
+FINAL = doc(LAW, "(1) 행정예고(’26. 6. 19 .∼’26. 7. 9.) (2) 규제심사 비대상" + ROWS,
+            id="data0008-1", kind="notice-final", date="2026-07-21", url="https://www.mfds.go.kr/brd/m_207/view.do?seq=1")
+
+
+class Unmatched(unittest.TestCase):
+    def test_rows_without_a_product_are_told_once_and_do_not_mute_the_notice(self):
+        d = doc("2026년 2월 대조약 선정 및 변경 공고", "(2026.2.26. 기준)\n연번\t업체명\t제품명\t비고\n1\t가상제약\t가상클로바잠정10밀리그램\t대조약 취소\n2\t다른제약\t없는정", id="ntc0004-1")
+        res = r.judge(d, PERMITS)
+        sig = a.to_signal(d, res)
+        self.assertEqual((sig["signal"]["match_rule"]["role"], sig["targets"][0]["v"]), ("note", ["대조약 취소"]))
+        text = a.markdown([], {}, [(d, res)])
+        self.assertIn("없는정 / 다른제약", text)
+        self.assertNotIn("`ntc0004-1`", text)
+
+
+class Drafts(unittest.TestCase):
+    def go(self, docs, **k):
+        return Run.go(self, FakeDb(**k), readers={"board": lambda s, t, skip: ([d for d in docs if not skip(d)], []), "stored": lambda s: []})
+
+    def test_draft_alone_says_so(self):
+        db, _out = self.go([DRAFT])
+        s = db.sent[0][0]["signal"]
+        self.assertEqual((s["kind"], s["kind_en"]), ("행정예고, 성분별 주의정보", "Draft notice, ingredient-specific cautions"))
+        self.assertEqual(s["match_rule"]["draft"], {"law": "의약품병용금기성분등의지정에관한규정", "from": "2026-06-19", "until": "2026-07-09"})
+
+    def test_draft_folds_under_its_final(self):
+        same_day = self.go([DRAFT, FINAL])
+        before = self.go([FINAL], drafts=[(r.consultation(DRAFT), a.draft_ref(DRAFT))], loaded=["data0009-1"])
+        for db, out in (same_day, before):
+            self.assertEqual([s["signal"]["id"] for s, _b in db.sent], ["auto:data0008-1"])
+            self.assertEqual([(x["date"], x.get("id")) for x in db.sent[0][0]["signal"]["refs"]], [("2026-07-21", None), ("2026-06-19", "auto:data0009-1")])
+            self.assertEqual(out["drafts_folded"], 1)
+
+    def test_folded_draft_is_not_read_again(self):
+        db = a.Db("https://x", "k", http=mock.Mock())
+        row = {"id": "auto:data0008-1", "match_rule": {"version": a.RULE_VERSION}, "refs": [{"text": "고시"}, a.draft_ref(DRAFT)]}
+        db.http.get.return_value = mock.Mock(status_code=200, json=mock.Mock(return_value=[row]))
+        self.assertEqual(db.loaded(), {"data0008-1", "data0009-1"})
+
+    def test_draft_reaches_salts_only_through_the_rule_in_force(self):
+        """예고문에는 염 문구가 없다. 예고가 고치는 현행 고시에서 문장을 확인했을 때만 염까지 잇고, 그 원문을 근거로 남긴다."""
+        said = "별도의 표시가 없는 한 해당 유효성분의 염, 수화물 또는 이성체 등을 포함한다."
+        cite = "「의약품 병용금기 성분 등의 지정에 관한 규정」(식품의약품안전처고시 제2025-86호, 2025. 12. 23.)을 일부 개정함에 있어 "
+        row = '<a href="./view.do?seq=15125&page=1">%s</a><td>2025-12-23</td></body>' % LAW
+        rows = ROWS.replace("Clobazam", "Metformin")
+
+        def run(body, day="2025-12-23", text=cite, status=True):
+            d = r.Doc(**{**vars(DRAFT), "text": text + DRAFT.text.replace(ROWS, rows), "basis": {}})
+
+            def read(b, _get):
+                b.text = b.page = body
+                return status
+            with mock.patch.object(a, "read_board_doc", read):
+                ok = a.find_basis(d, lambda url: row.replace("2025-12-23", day).encode())
+            return ok, d, r.judge(d, PERMITS)
+        ok, d, res = run("식품의약품안전처 고시 제2025- 86호(2025. 12. 23, 개정) " + said)
+        self.assertTrue(ok and res.verdict == "auto" and res.targets)
+        self.assertEqual([(x["date"], x["url"][-5:], x.get("basis")) for x in a.to_signal(d, res)["signal"]["refs"]][1], ("2025-12-23", "15125", True))
+        for name, k in {"문장이 없다": dict(body="고시 제2025-86호"), "다른 고시": dict(body="고시 제2025-85호 " + said),
+                        "날짜가 다르다": dict(body="고시 제2025-86호 " + said, day="2025-12-24"), "어느 고시인지 없다": dict(body="고시 제2025-86호 " + said, text=""),
+                        "뜻풀이를 고친다": dict(body="고시 제2025-86호 " + said, text=cite + "제3조제10호를 다음과 같이 한다. ")}.items():
+            ok, d, res = run(**k)
+            self.assertEqual((ok, d.basis, res.verdict), (True, {}, "hold"), name)
+        self.assertFalse(run("", status=False)[0])          # 받지 못했으면 다음 실행이 다시 읽는다
+
+    def test_period_without_the_second_year(self):
+        d = doc("「마약류의 오남용 방지를 위한 조치기준」 일부개정고시(제2026-35호, 2026.4.29.)", "1) 행정예고(2026. 4. 7. ～ 4. 27.) 결과, 반대 의견 없음", kind="notice-final")
+        self.assertEqual(r.consultation(d), {"law": "마약류의오남용방지를위한조치기준", "from": "2026-04-07", "until": "2026-04-27"})
+
+    def test_uncertain_pair_stays_apart(self):
+        rep = lambda d, x, y: r.Doc(**{**vars(d), "text": d.text.replace(x, y)})          # noqa: E731
+        for name, docs in {"의견 마감일이 다르다": [DRAFT, rep(FINAL, "7. 9.", "7. 19.")], "예고한 날이 다르다": [DRAFT, rep(FINAL, "6. 19", "6. 18")],
+                           "고시에 예고 기간이 없다": [DRAFT, rep(FINAL, "행정예고", "예고")],
+                           "예고가 두 번 적혔다": [DRAFT, rep(FINAL, "규제심사", "행정예고(’26. 5. 1.∼’26. 5. 9.)")],
+                           "규정이 다르다": [r.Doc(**{**vars(DRAFT), "title": DRAFT.title.replace("에 관한 규정", "에 관한 기준")}), FINAL],
+                           "맞는 예고가 둘": [DRAFT, r.Doc(**{**vars(DRAFT), "id": "data0009-2"}), FINAL],
+                           "맞는 고시가 둘": [DRAFT, FINAL, r.Doc(**{**vars(FINAL), "id": "data0008-2"})]}.items():
+            db, out = self.go(docs)
+            self.assertEqual((len(db.sent), out["drafts_folded"]), (len(docs), 0), name)
+
+
+class Run(unittest.TestCase):
+    def go(self, db=None, *, screen=True, **k):
+        db = db or FakeDb()
+        rd = {"board": lambda s, t, skip: ([d for d in (PHARM,) if not skip(d)], []), "fr": lambda s, t: [], "stored": lambda s: [GUIDE],
+              "renewal": not_applied, **k.pop("readers", {})}
+        with mock.patch.object(a, "screen_ready", lambda *x: screen):
+            return db, a.run(db, today=TODAY, readers=rd, **{"apply": True, "intake": INTAKE, **k})
+
+    def test_exact_match_goes_out_and_the_rest_to_the_issue(self):
+        db, out = self.go()
+        self.assertEqual([s["signal"]["id"] for s, _b in db.sent], ["auto:data0011-1"])
+        self.assertEqual((out["new_held"], out["late"]), (["data0008-9"], {}))
+        self.assertIn("`data0008-9`", out["markdown"])
+        self.assertTrue(db.saved["last_ok"]["at"] and db.saved["last_ok"]["board"])
+
+    def test_told_once_and_loaded_once(self):
+        _db, first = self.go()
+        db, again = self.go(FakeDb(loaded=["data0011-1"]), told=first["markdown"])
+        self.assertEqual((db.sent, again["new_held"], again["markdown"]), ([], [], ""))
+
+    def test_unread_source_is_late_not_empty(self):
+        old = {"last_ok": {"at": "A", "board": "B"}, "sources": {"fr": {"until": "2026-12-01"}}}
+        seen = []
+
+        def down(since, today):
+            seen.append(since)
+            raise RuntimeError("https://api k-secret")
+        db, out = self.go(FakeDb(old), readers={"fr": down})
+        self.assertEqual(out["late"], {"fr": "RuntimeError"})
+        self.assertEqual(db.saved["last_ok"]["at"], "A")                     # 확인 시각은 그대로
+        self.assertNotEqual(db.saved["last_ok"]["board"], "B")               # 읽은 게시판은 올라간다
+        self.assertEqual(db.saved["sources"]["fr"]["until"], "2026-12-01")   # 밀린 날부터 다시
+        self.assertEqual(seen, [dt.date(2026, 11, 28)])
+        self.assertEqual(len(db.sent), 1)                                    # 다른 원천은 그대로 넣는다
+        self.assertNotIn("k-secret", json.dumps(out, ensure_ascii=False))
+        _db, out = self.go(intake={**INTAKE, "run_date_kst": "2026-12-29"})
+        self.assertIn("stored", out["late"])
+        _db, out = self.go(intake=None)
+        self.assertIn("stored", out["late"])
+
+    def test_flood_goes_to_the_issue(self):
+        many = [doc(GUIDE.title, id=f"data0011-{i}", kind="guidance-industry") for i in range(a.MAX_AUTO + 1)]
+        db, out = self.go(readers={"stored": lambda s: many})
+        self.assertEqual((db.sent, len(out["held"])), ([], a.MAX_AUTO + 2))
+        db, _out = self.go(readers={"stored": lambda s: many}, backfill=True)
+        self.assertEqual({b for _s, b in db.sent}, {True})
+
+    def test_writes_nothing_without_apply_or_screen(self):
+        db, _out = self.go(apply=False)
+        self.assertEqual((db.sent, db.saved), ([], None))
+        db, out = self.go(screen=False)
+        self.assertEqual((db.sent, db.saved, bool(out["error"])), ([], None, True))
+
+    def test_screen_gate_reads_the_member_page(self):
+        with mock.patch.object(Path, "read_text", return_value="own: !sig.stages && !sig.ref && !sig.auto"):
+            self.assertTrue(a.screen_ready())
+        with mock.patch.object(Path, "read_text", return_value="own: !sig.stages && !sig.ref"):
+            self.assertFalse(a.screen_ready())
+
+
+class Shape(unittest.TestCase):
+    def test_words_come_from_the_source(self):
+        s = a.to_signal(GUIDE, r.judge(GUIDE, PERMITS))
+        self.assertEqual((s["signal"]["title"], s["signal"]["published"], s["signal"]["url"]), (GUIDE.title, GUIDE.date, GUIDE.url))
+        self.assertIsNone(s["signal"]["title_en"])
+        self.assertNotIn("due", s["signal"])
+        self.assertEqual(s["targets"], [{"s": "200000001", "v": ["클로바잠"]}])
+        self.assertEqual(s["signal"]["fingerprint"], mfds_reeval.item_fingerprint({"items": [{"item_seq": "200000001"}]}))
+
+    def test_only_reevaluation_uses_the_deadline_group(self):
+        d = fr("t", "repeal use of FD&C Red No. 3 in ingested drugs.", effective="2027-01-15", dates="Effective January 15, 2027.", cfr=((21, 74),))
+        res = r.judge(d, PERMITS)
+        res.stages = [{"key": "effective", "due": "2027-01-15", "label": "시행일", "label_en": "Effective date"}]
+        s = a.to_signal(d, res)["signal"]
+        self.assertEqual((s["due"], s["due_label"], "stages" in s, s["match_rule"]["role"]), ("2027-01-15", "시행일", False, "excipient"))
+
+    def test_table_and_code_agree(self):
+        self.assertIn("'" + a.JOB + "'", SQL)
+        kinds = set(re.findall(r"'(\w+)'", re.search(r"check \(kind_code in \((.*?)\)\)", SQL).group(1)))
+        self.assertLessEqual({"reevaluation", "ingredient", "notice", "renewal"}, kinds)
+
+    def test_issue_table_cannot_be_broken(self):
+        d = doc("a | b\n@someone", url="javascript:x")
+        md = a.markdown([(d, r.Result("hold", why="까닭"))], {})
+        self.assertIn("a / b @\u200bsomeone", md)
+        self.assertNotIn("javascript", md)
+
+
+class Sources(unittest.TestCase):
+    def rows(self, first, n=3):
+        return [(f"글 {i}", f"http://www.mfds.go.kr/brd/m_76/view.do?seq={i}", (dt.date.fromisoformat(first) + dt.timedelta(days=i)).isoformat())
+                for i in range(n)]
+
+    def test_short_list_falls_back_to_pages(self):
+        page = "".join(f'<a href="view.do?seq={i}&x">글<b> {i}</b></a><td>{d}</td>' for i, d in
+                       ((1, "2020-01-01"), (30, "2026-12-29"), (29, "2026-12-01"), (28, "2026-11-01"))) + "</body>"   # 맨 위는 고정 글
+        get = mock.Mock(return_value=page.encode())
+        docs, late = a.read_boards(dt.date(2026, 11, 20), TODAY, lambda d: False, lister=lambda b: self.rows("2026-12-20"), get=get)
+        self.assertEqual((late, [d.id for d in docs][:2], get.call_count), ([], ["ntc0004-30", "ntc0004-29"], 3))
+        self.assertTrue(all(d.url.startswith("https://") for d in docs))
+
+    def test_empty_list_is_a_failure(self):
+        with self.assertRaises(a.ReadFail):
+            a.read_boards(TODAY, TODAY, lambda d: False, lister=lambda b: [], get=mock.Mock())
+
+    def test_missing_attachment_is_late_then_held(self):
+        rows = [("의약품 재평가 실시 공고", "https://www.mfds.go.kr/brd/m_76/view.do?seq=5", "2026-12-20"), ("옛 글", "https://x?seq=1", "2026-12-01")]
+        with mock.patch.object(a, "read_board_doc", return_value=False):
+            docs, late = a.read_boards(dt.date(2026, 12, 15), dt.date(2026, 12, 22), lambda d: False, lister=lambda b: rows, get=mock.Mock())
+            self.assertEqual((docs, len(late)), ([], 3))
+            docs, late = a.read_boards(dt.date(2026, 12, 15), TODAY, lambda d: False, lister=lambda b: rows, get=mock.Mock())
+            self.assertEqual((len(docs), late), (3, []))
+
+    def test_fr_partial_answer_fails(self):
+        http = mock.Mock()
+        http.get.return_value.json.return_value = {"count": 2, "total_pages": 1, "results": [
+            {"document_number": "1", "title": "t", "type": "Rule", "publication_date": "2026-12-01", "html_url": "u", "cfr_references": [{"title": "21", "part": "74"}]}]}
+        with self.assertRaises(a.ReadFail):
+            a.read_fr(TODAY, TODAY, http=http)
+        http.get.return_value.json.return_value["count"] = 1
+        self.assertEqual(a.read_fr(TODAY, TODAY, http=http)[0].cfr, ((21, 74),))
+
+
+class Renewal(unittest.TestCase):
+    def http(self, body, status=200):
+        h = mock.Mock()
+        h.get.return_value = mock.Mock(status_code=status, text=json.dumps(body), json=mock.Mock(return_value=body))
+        return h
+
+    def test_reads_only_code_and_deadline(self):
+        body = {"body": {"totalCount": 1, "items": [{"ITEM_SEQ": "200000001", "VALID_TERM_DATE_CUTLINE": "20270331", "BIZRNO": "9"}]}}
+        self.assertEqual(a.read_renewals("k", http=self.http(body)), {"200000001": "2027-03-31"})
+        body["body"]["totalCount"] = 5
+        body2 = self.http(body)
+        body2.get.side_effect = [body2.get.return_value, mock.Mock(status_code=200, text="", json=mock.Mock(return_value={"body": {"totalCount": 5, "items": []}}))]
+        with self.assertRaises(a.ReadFail):
+            a.read_renewals("k", http=body2, sleep=lambda s: None)
+
+    def test_key_without_permission_is_not_a_failure(self):
+        for h in (self.http({"e": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}, 403), self.http({"e": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"})):
+            with self.assertRaises(a.NotApplied):
+                a.read_renewals("k", http=h)
+        with self.assertRaises(a.NotApplied):
+            a.read_renewals("")
+        with self.assertRaises(a.ReadFail):      # 까닭을 모르는 403 은 활용신청 전으로 넘기지 않는다
+            a.read_renewals("k", http=self.http({}, 403))
+
+    def test_groups_by_deadline(self):
+        got = a.renewal_signals({"200000001": "2027-03-31", "200000003": "2027-03-31", "200000002": "2027-03-31",
+                                 "200000004": "2026-01-01", "299999999": "2027-03-31"}, PERMITS, TODAY)
+        self.assertEqual([(s["signal"]["id"], [t["s"] for t in s["targets"]]) for s in got],
+                         [("auto:renewal:2027-03-31", ["200000001", "200000003"])])
+
+
+class Workflow(unittest.TestCase):
+    def test_both_switches_are_off_by_default(self):
+        self.assertIn("vars.ENABLE_PRODUCT_CHANGE_CANDIDATES == 'true'", WF)
+        self.assertIn("(github.event_name == 'schedule' && vars.ENABLE_PRODUCT_CHANGE_SIGNALS == 'true') || inputs.apply == true", WF)
+        self.assertRegex(WF, r"(?s)apply:\s+description:[^\n]*\n\s+type: boolean\n\s+default: false")
+        self.assertNotRegex(WF, r"git (?:push|commit)")
+
+    def test_only_its_own_comments_count_as_told(self):
+        self.assertIn('select(.author.login == "github-actions")', WF)
+        self.assertIn('select(.author.login == "app/github-actions")', WF)
+
+    def test_inputs_do_not_enter_the_script_directly(self):
+        for block in WF.split("run: |")[1:]:
+            self.assertNotRegex(block.split("failure-issue:")[0].split("env:")[0], r"\$\{\{ *inputs")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -27,6 +27,9 @@ on:
       - 'web/migrations/236_member_signal_other_firm_cases.sql'
       - 'web/migrations/rollback/236_member_signal_other_firm_cases_down.sql'
       - 'tests/sql/member_signal_cases.sql'
+      - 'web/migrations/237_member_signal_auto.sql'
+      - 'web/migrations/rollback/237_member_signal_auto_down.sql'
+      - 'tests/sql/member_signal_auto.sql'
       - 'mfds_reeval.py'
       - 'web/data/mfds_reevaluation_notices.json'
       - 'web/data/mfds_member_signal_ingredients.json'
@@ -58,6 +61,9 @@ jobs:
           # 236 다른 회사 사례 + 마약류·임상시험 회사 단위 — 앞뒤·되돌리기, 빈 DB 하나 더
           sudo -u postgres createdb member_cases_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_cases_test -f tests/sql/member_signal_cases.sql
+          # 237 규제 글을 제품에 저절로 잇는 시그널 — 빈 DB 하나 더
+          sudo -u postgres createdb member_auto_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_auto_test -f tests/sql/member_signal_auto.sql
           # 230 공개된 원문 표 + 회사 찾기 — 빈 DB 하나 더. 첫 호출은 DB 를 다시 켜고 디스크 캐시를 비운 뒤 잰다
           sudo -u postgres createdb member_pub_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -f tests/sql/member_signal_pub_cache.sql

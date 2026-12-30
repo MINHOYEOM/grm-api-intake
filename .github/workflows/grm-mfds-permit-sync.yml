@@ -25,7 +25,7 @@ on:
       mode:
         description: 'delta = 변경분 / full = 전체(이어하기) / survey = 저장 없이 세기 / firm = 한 회사 / signals = 회원 시그널 정본 넣기 / volume = 회사 크기별 시그널 수 세기(저장·첨부 없음)'
         type: choice
-        options: ['survey', 'delta', 'full', 'firm', 'signals', 'volume']
+        options: ['survey', 'delta', 'full', 'firm', 'signals', 'volume', 'otc']
         default: 'survey'
       apply:
         description: 'true = Supabase 에 저장(survey 는 언제나 저장하지 않는다)'
@@ -104,6 +104,11 @@ jobs:
               if [ "$GRM_NO_RECORD_NEW" = "true" ]; then ARGS+=(--no-record-new); fi
               if [ "$GRM_RESTART" = "true" ]; then ARGS+=(--restart); fi
               ARGS+=(--delay "$GRM_PAGE_DELAY")
+              ;;
+            otc)
+              # 표준제조기준 후보의 허가 문서를 읽고 판정만 남긴다(저장·DB 쓰기 없음).
+              python otc_standard_check.py --out permit_report.json --delay 3 | tee permit_stdout.json
+              exit 0
               ;;
             volume)
               # 저장 없음·첨부 없음(--out 금지): 허가 자료 전체를 메모리로 받고 raw_signals 를 GET 으로만 읽어 크기 칸별 숫자만 찍는다.

@@ -163,9 +163,9 @@ class SourceTextTest(unittest.TestCase):
     def test_no_business_registration_number(self):
         self.assertNotIn("bizrno", (UI + DATA + SAMPLE).lower())
 
-    def test_reexamination_has_no_place(self):
-        # 표본에서 모두 빈 칸이라 자리를 만들지 않는다.
-        self.assertIsNone(re.search("reexam|재심사", UI + DATA + SAMPLE, re.I))
+    def test_reexamination_comes_only_as_a_signal(self):
+        # 허가 자료의 재심사 칸을 제품 화면에 옮기지 않는다. 종료일이 다가온 것만 서버가 시그널로 보낸다(238).
+        self.assertIsNone(re.search("reexam_(date|target)|재심사 (대상|기간)", UI + DATA + SAMPLE, re.I))
 
     def test_old_safari_can_read_the_scripts(self):
         # 정규식 뒤돌아보기는 사파리 16.4 전에서 문법 오류라 파일 전체가 멈춘다.
@@ -561,6 +561,24 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
                            capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(json.loads(r.stdout or "null"), [[2, 3, [["a", ""], ["b-1", ""], ["", ""]]], [2, 3, [["", ""]] * 3]], r.stderr[-800:])
 
+    def test_238_contract_site_certificate_and_reexamination(self):
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, U = {url: 'https://example.com/x', title: 't', src: 's'}, now = new Date().toISOString(), old = '2020-01-01T00:00:00Z';
+const S = globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 1, rows: [{item_seq: '300000001', item_name: '가상정', cancel_name: '정상'}]}), getNotes: async () => ({}), docPages: async () => null,
+  listSignals: async () => ({sources: [{name: 'a', ok_at: now, kinds: ['own']}, {name: 'c', ok_at: old, late: LATE, kinds: ['term']}], items: [
+    {...U, id: 'mfds-consign:1', kind_code: 'action', consign: true, several: ['300000001'], match: {seqs: ['300000001']}, published: '2026-12-01'},
+    {...U, id: 'mfds-cert:1', kind_code: 'cert', site: '가상시 하나로 1', match: {}, stages: [{key: 'a', due: '2027-01-01'}]},
+    {...U, id: 'mfds-reexam:1', kind_code: 'reexam', match: {seqs: ['300000001']}, stages: [{key: 'a', due: '2027-01-01'}]}]})};
+let LATE = false;
+const go = async v => { LATE = v; D.clear(); const s = await D.load({id: 'x'}); return [s.signals.map(x => [x.id, !!x.dated, x.hits.length]), s.sources.filter(x => x.stale).map(x => x.name), s.checked]; };
+(async () => { const a = await go(false), b = await go(true); console.log(JSON.stringify([a[0], a[1], b[1], a[2] === now])); })().catch(e => { console.error(e); process.exit(1); });""",
+                           capture_output=True, text=True, encoding="utf-8", timeout=30)
+        # 한 달에 한 번 받는 판정서 자료는 원천이 준 late 로만 밀림을 가르고, 화면의 확인 시각을 옛날로 돌리지 않는다
+        self.assertEqual(json.loads(r.stdout or "null"),
+                         [[["mfds-consign:1", False, 1], ["mfds-cert:1", True, 0], ["mfds-reexam:1", True, 1]], [], ["c"], True], r.stderr[-800:])
+        for t in ("맡긴 제품 ", "제조소 여럿", "Several manufacturing sites", "원문 자료"):
+            self.assertIn(t, UI)
+
     def test_a_company_without_products_is_not_told_about_products(self):
         body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)
@@ -601,7 +619,7 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertEqual(got[1], [True, {"date": "", "site": "", "count": None, "slug": ""}])     # 모르는 지적 수를 0 으로 적지 않는다
         self.assertEqual((got[2], got[3]), ([False, None], [True, None]))             # 다른 회사 실사, 회수
         self.assertIn('[visits.length, T("실사", "Inspections")],', UI)               # 실사 0 은 적지 않는다
-        self.assertIn("v.firmwide || v.unlisted || v.visit;", DATA)                   # 제품이 없어도 빠지지 않는다
+        self.assertIn("v.firmwide || v.unlisted || v.visit || v.cert;", DATA)                   # 제품이 없어도 빠지지 않는다
 
     def test_only_the_known_title_shape_is_shortened(self):
         t = "전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.)"

@@ -39,6 +39,7 @@ class FakeDb:
     def drafts(self): return self.old_drafts
     def load(self, sig, backfill): self.sent += [(s, backfill) for s in sig]; return {"new": len(sig)}
     def rpc(self, fn, body): self.off.append(body); return 0
+    def consign_unread(self): return []
 
 
 LAW = "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"

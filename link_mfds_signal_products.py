@@ -8,6 +8,7 @@
   2. 코드가 없는 제품은 같은 업체의 허가 제품 이름과 전체가 같을 때만 잇는다.
   3. 허가 자료에 없는 코드는 --max-lookups 만큼 허가정보 API → 의약품안전나라 품목구분 순으로 확인한다.
   4. 성분코드마다 견줄 키를 계산한다(grm_ingredient_match).
+  5. 행정처분에서 제조가 멈추는 범위와 기간을 읽어 표 mfds_signal_stop 을 바꾼다(mfds_consign_stop, 238). 238 이 운영에 없으면 건너뛴다.
 
 기본은 미리보기다. --apply 일 때만 쓴다. 허가정보·의약품안전나라 호출은 --max-lookups 를 줄 때만 한다(기본 0).
 이어하기: 원문과 규칙이 그대로이고 다 이어진 시그널, 이미 확인한 코드, 그대로인 키는 건너뛴다.
@@ -34,6 +35,7 @@ import findings_supabase_append as fsa
 import findings_supabase_backfill as fsb
 import grm_ingredient_match as gim
 import grm_mfds_signal_products as gsp
+import mfds_consign_stop
 from grm_cli import BulkWriteRun
 from grm_common import log
 
@@ -91,6 +93,26 @@ class Db:
             else:
                 raise RuntimeError(f"{name} 확인 HTTP {resp.status_code}")
         return got
+
+    def _call(self, name: str, body: dict[str, Any]) -> Any:
+        """값을 돌려받는 함수 호출. 운영에 없는 함수(404)면 None."""
+        import requests
+        resp = requests.post(f"{self.url}/rest/v1/rpc/{name}", json=body, timeout=120, headers={
+            "apikey": self._key, "Authorization": f"Bearer {self._key}", "Content-Type": "application/json"})
+        if resp.status_code == 404:
+            return None
+        if resp.status_code >= 300:
+            raise RuntimeError(f"{name} HTTP {resp.status_code}: {resp.text[:200]}")
+        return resp.json()
+
+    def save_stops(self, rows: list[dict[str, Any]], seen: int) -> dict[str, Any] | None:
+        """238 위탁 제조소 처분. 표를 바꾸고 이은 수·빼고 센 수를 돌려준다(제목·업체 이름은 싣지 않는다 — 공개 실행 기록)."""
+        got = self._call("mfds_signal_stop_replace", {"p_rows": rows, "p_seen": seen})
+        if got is None:
+            return None
+        seen_by = self._call("mfds_consign_report", {}) or {}
+        unread = seen_by.pop("unread", None) or []
+        return {**got, **seen_by, "unread": [u["id"] for u in unread]}
 
     def upsert(self, table: str, rows: list[dict[str, Any]]) -> None:
         self._post(table, rows, "resolution=merge-duplicates,return=minimal")
@@ -207,7 +229,8 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         sleep: Callable[[float], None] = time.sleep,
         lookups_only: bool = False, budget_s: float = 0,
         clock: Callable[[], float] = time.monotonic,
-        now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> dict[str, Any]:
+        now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+        save_stops: Callable[[list[dict[str, Any]], int], dict[str, Any] | None] | None = None) -> dict[str, Any]:
     """lookups_only: 연결·성분 키는 쓰지 않고 허가 자료에 없는 코드만 조회한다(DB 큰 일 자리를 잡지 않는 잡).
     budget_s: 조회에 쓸 초(0 = 제한 없음). 넘으면 멈추고 나머지는 다음 실행으로 남긴다."""
     report: dict[str, Any] = {"mode": "apply" if apply else "dry-run", "rule_version": gsp.RULE_VERSION}
@@ -305,6 +328,14 @@ def run(db: Any, *, apply: bool, max_lookups: int = 0, delay: float = 1.5, limit
         written["signals"] = write("signals", payloads,
                                    lambda p: db.rpc("mfds_signal_product_replace", {"p_rows": p}), SIGNAL_BATCH)
         written["unlisted"] = write("unlisted", unlisted, lambda p: db.upsert("mfds_item_unlisted", p), KEY_BATCH)
+
+    # 238 위탁 제조소 처분 — 늘 통째로 바꾼다. 일부만 읽은 실행(--limit)이나 조회만 하는 잡에서는 건드리지 않는다.
+    if not limit and not lookups_only:
+        acts = [r["raw_signal_id"] for r in signals if r["source_kind"] == "admin-action"]
+        stops = [x for rid in acts for x in mfds_consign_stop.rows(rid, raws[rid], found[rid].scopes)]
+        report["stops"] = {"dispositions": len({x["raw_signal_id"] for x in stops}), "unread_all": sum(bool(x["unread"]) for x in stops)}
+        if apply and save_stops and acts:
+            report["stops"]["saved"] = save_stops(stops, len(acts)) or "238 없음"
 
     # 성분 키는 조회보다 먼저 쓴다 — 조회가 길어져 잡이 끊겨도 키는 들어가 있다.
     code_table = db.rows("mfds_ingredient_code", "m_code,name_raw", "m_code.asc")
@@ -459,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
             log("INFO", "운영에 " + "·".join(k for k, v in got.items() if not v) + " 없음 — 아무것도 하지 않는다")
             return 0
     report = run(db, apply=args.apply, max_lookups=args.max_lookups, delay=args.delay, limit=args.limit,
-                 lookups_only=args.lookups_only, budget_s=args.lookup_minutes * 60)
+                 lookups_only=args.lookups_only, budget_s=args.lookup_minutes * 60, save_stops=db.save_stops)
     if report.get("remaining"):
         log("INFO", "남은 것 있음 — 다음 실행이 잇는다: " + json.dumps(report["remaining"], ensure_ascii=False))
     intake: Any = None

@@ -430,6 +430,22 @@ class MailItems(unittest.TestCase):
         self.assertNotRegex(en["html"], "[가-힣]")
         self.assertIn("2 more on My page.", en["html"])
 
+    def test_238_certificate_and_reexamination_dates_go_at_90_30_7(self):
+        for sig in ({"id": "mfds-cert:x", "kind_code": "cert", "match": {}}, {"id": "mfds-reexam:x", "kind_code": "reexam", "match": {"seqs": [SEQ]}}):
+            s = dict(_sig(0), published=None, stages=[{"key": "a", "due": "2027-06-30"}, {"key": "b", "due": None, "due_text": "종료 뒤 3개월 안"}], **sig)
+            m = member(s, signals=[s])                       # 235 는 만료·재심사를 늘 '본 것'으로 넣는다 — 새 소식이 아니다
+            with self.subTest(sig["id"]):
+                for day, want in (("2027-03-31", {}), ("2027-04-01", {"due90": 1}), ("2027-05-31", {"due30": 1}), ("2027-06-23", {"due7": 1}), ("2027-07-01", {})):
+                    self.assertEqual({k: v for k, v in kinds(m, day).items() if v}, want, day)
+                told = {k for t in ma.member_todos(m, "2027-05-31") for k in t.keys}
+                self.assertEqual({k: v for k, v in kinds(m, "2027-06-01", told).items() if v}, {})   # 같은 때 두 번 보내지 않는다
+
+    def test_238_contract_site_action_is_news_with_its_products(self):
+        s = _sig(0, "action", id="mfds-consign:r1", title="위탁 제조소 예시제조(주) 정제 제조업무정지", products={"n": 12, "names": ["가상정"]})
+        m = member(s, seen=[], signals=[s])
+        self.assertEqual({k: v for k, v in kinds(m, "2027-06-29").items() if v}, {"new": 1})
+        self.assertEqual(ma.mail_items(ma.member_todos(m, "2027-06-29"), m["signals"])[0]["products"], 12)
+
     def test_deadline_row_carries_its_date(self):
         m = member(case("527 ")["signal"], since="2027-04-10")
         m["signals"][0].update(title="2027년도 재평가 공고", kind="의약품동등성 재평가", src="식약처 공고")

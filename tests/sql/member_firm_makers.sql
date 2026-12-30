@@ -47,11 +47,15 @@ select t.ok((select count(*) = count(distinct i ->> 'entp_key') from jsonb_array
 select t.ok((select jsonb_agg(i order by n) from jsonb_array_elements(t.find(q) -> 'items') with ordinality x(i, n) where (i ->> 'permits')::boolean)
             is not distinct from (select jsonb_agg(i order by n) from t.snap s, jsonb_array_elements(s.list -> 'items') with ordinality x(i, n) where s.label = 'find:' || q and (i ->> 'permits')::boolean), '허가 업체 줄 그대로 ' || q) from q247;
 select t.ok(not exists (select 1 from t.snap s, jsonb_array_elements(s.list -> 'items') o where s.label = 'find:' || q
-                         and not exists (select 1 from jsonb_array_elements(t.find(q) -> 'items') i where i - 'certs' - 'cert_kinds' - 'consigned' = o)), '앞의 줄이 남는다 ' || q) from q247;
+                         and not exists (select 1 from jsonb_array_elements(t.find(q) -> 'items') i where i - 'certs' - 'cert_kinds' - 'consigned' - 'former_names' = o)), '앞의 줄이 남는다 ' || q) from q247;
 select t.ok(jsonb_array_length(t.find('새원료', 1) -> 'items') = 1 and (t.find('새원료', 1) ->> 'more')::boolean and not (t.find('새원료') ->> 'more')::boolean, '더 있음');
 -- 명단
 select t.ok(t.keys(q) = '삼성바이오로직스' and t.hit(q, '삼성바이오로직스') @> '{"permits":false,"certs":0,"cert_kinds":[],"consigned":2,"entp_eng_name":"Samsung Biologics Co., Ltd."}', '명단: 국문·영문 ' || q)
   from unnest(array['삼성바이오로직스', '삼성바이오로직스(주)', 'samsung bio', 'Samsung Biologics']) q;
+select t.ok(t.keys(q) = '비티젠' and t.hit(q, '비티젠') @> '{"entp_name":"비티젠(주)","permits":false,"certs":0,"consigned":0,"former_names":["에스티젠바이오","디엠바이오"]}', '명단: 옛 이름 ' || q)
+  from unnest(array['비티젠', '에스티젠바이오', '(주)에스티젠바이오', '에스티젠', '디엠바이오', 'btgen']) q;
+select t.ok(strpos(t.keys('바이오'), '비티젠') = 0 and t.hit('삼성바이오로직스', '삼성바이오로직스') -> 'former_names' = '[]' and t.hit('새원료', '새원료') -> 'former_names' = '[]', '옛 이름은 앞부분이 같을 때만');
+select t.ok(public.member_firm_sites('비티젠') -> 'maker' @> '{"total":0,"former_names":["에스티젠바이오","디엠바이오"]}' and public.member_firm_sites('에스티젠바이오') -> 'maker' = 'null', '옛 이름은 회사 줄이 아니다');
 select t.refuses($q$insert into public.member_firm_extra values ('가', '가나(주)', null, 'x', 'https://example.test', '2026-12-31')$q$, 'member_firm_extra');
 select t.refuses($q$insert into public.member_firm_extra values ('가나', '가나(주)', null, ' ', 'https://example.test', '2026-12-31')$q$, 'member_firm_extra');
 select t.refuses($q$insert into public.member_firm_extra values ('가나', '가나(주)', null, 'x', 'http://example.test', '2026-12-31')$q$, 'member_firm_extra');
@@ -94,7 +98,7 @@ select t.ok((select count(*) from pg_indexes where indexname in ('mfds_gmp_cert_
 
 -- 두 번 올리기, 244 만 다시 올렸을 때, 되돌리기
 \ir ../../web/migrations/247_member_firm_makers.sql
-select t.ok(t.gmps('허가없는원료') = 1 and (select count(*) from public.member_firm_extra) = 1, '두 번 올려도 같다');
+select t.ok(t.gmps('허가없는원료') = 1 and (select count(*) from public.member_firm_extra) = 2, '두 번 올려도 같다');
 \ir ../../web/migrations/244_member_signal_gmp_notice.sql
 select t.ok(t.gmps('허가없는원료') = 0, '244 를 다시 올리면 지워진다');
 \ir ../../web/migrations/247_member_firm_makers.sql

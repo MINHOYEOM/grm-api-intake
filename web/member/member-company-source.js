@@ -27,7 +27,7 @@
     return (list || []).map(function (n) { return { no: n.entp_no || "-", name: n.entp_name }; }).filter(function (n) { return seen[n.no] ? false : (seen[n.no] = true); });
   }
   function firm(x) {
-    return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: [], total: x.total, active: x.active,
+    return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: x.former_names || [], total: x.total, active: x.active,
       permits: x.permits !== false, recalls: x.recalls || 0, actions: x.actions || 0,
       certs: x.certs || 0, cert_kinds: x.cert_kinds || [], consigned: typeof x.consigned === "number" ? x.consigned : null,
       entps: numbers(x.numbers),

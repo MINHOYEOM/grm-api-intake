@@ -6,6 +6,7 @@
 --    · 사람이 확인한 제조소 명단(member_firm_extra). 허가 자료의 위탁제조업체 칸에 적힌 이름을 저절로 열지 않는다(옛 이름·머리말·해외 회사가 섞인다).
 --    업체 키(법인 표기와 빈칸만 뺀 이름)가 같을 때만 한 줄로 묶는다. 허가 자료에 있는 업체 키는 그 줄 하나로만 나온다.
 --    permits false 줄에 certs(판정서 수)·cert_kinds·consigned(위탁제조업체로 적힌 정상 제품 수, 명단의 회사만. 아니면 null)를 더한다.
+--    이름이 바뀐 명단의 회사는 옛 이름(former_names)의 앞부분으로도 찾는다. 옛 이름으로 적힌 판정서·처분은 잇지 않는다(12-31 운영에는 없다. 생기면 제 이름의 줄로 따로 나온다).
 -- ② 제조소와 적합판정서(member_firm_sites): 제조소마다 판정서의 종류·제형군·유효기간. 허가 제품이 0개인 회사 화면이 먼저 보일 것.
 --    명단의 회사에는 위탁제조업체로 적힌 정상 제품을 함께 준다. 허가 자료는 지금 것이고, 제조소가 여럿인 제품(several)은 어느 곳에서 만들었는지 모른다.
 --    판정서가 목록에 없는 것은 '없다'가 아니라 자료에 없는 것이다(listed 0).
@@ -21,18 +22,22 @@ create table if not exists public.member_firm_extra (
   basis          text not null check (btrim(basis) <> ''),                 -- 무엇을 보고 확인했는가
   evidence_url   text not null check (evidence_url like 'https://%'),
   checked_on     date not null,
+  former_names   text[] not null default '{}',                             -- 옛 이름. basis 에 바뀐 날과 근거를 적는다
   check (entp_key <> '' and entp_key = public.mfds_entp_key(entp_name))
 );
 alter table public.member_firm_extra enable row level security;
 revoke all on table public.member_firm_extra from public, anon, authenticated;
 grant all on table public.member_firm_extra to service_role;
 
-insert into public.member_firm_extra (entp_key, entp_name, entp_eng_name, basis, evidence_url, checked_on) values
+insert into public.member_firm_extra (entp_key, entp_name, entp_eng_name, basis, evidence_url, checked_on, former_names) values
   ('삼성바이오로직스', '삼성바이오로직스 주식회사', 'Samsung Biologics Co., Ltd.',
    '식약처 의약품 제품 허가정보의 위탁제조업체 칸에 정상 제품 26개, 허가 업체 10곳의 제조소로 적혀 있다. 허가 업체와 GMP 적합판정서 발급현황에는 없다.',
-   'https://www.data.go.kr/data/15095677/openapi.do', '2026-12-31')
+   'https://www.data.go.kr/data/15095677/openapi.do', '2026-12-31', '{}'),
+  ('비티젠', '비티젠(주)', 'BTGEN',
+   '2026-05-01 에스티젠바이오에서 비티젠으로 이름을 바꿨다(데일리팜 2026-04-30). 에스티젠바이오는 2022-03-01 디엠바이오에서 바꾼 이름이다(데일리팜 2022-02-28, https://www.dailypharm.com/user/news/42373). 식약처 의약품 제품 허가정보에는 아이젠피주(애플리버셉트, 202601428)의 위탁제조업체 칸에 삼성바이오로직스, 한국백신과 함께 적혀 있다. 허가 업체와 GMP 적합판정서 발급현황에는 세 이름 모두 없다.',
+   'https://www.dailypharm.com/user/news/338090', '2026-12-31', '{에스티젠바이오,디엠바이오}')
 on conflict (entp_key) do update set entp_name = excluded.entp_name, entp_eng_name = excluded.entp_eng_name, basis = excluded.basis,
-  evidence_url = excluded.evidence_url, checked_on = excluded.checked_on;
+  evidence_url = excluded.evidence_url, checked_on = excluded.checked_on, former_names = excluded.former_names;
 
 -- 찾기가 판정서 원문(raw)까지 읽지 않게, 필요한 칸만 색인에 둔다
 create index if not exists mfds_gmp_cert_live_idx on public.mfds_gmp_cert (last_seen_on, valid_until) include (firm_name, product_kind)
@@ -83,15 +88,16 @@ as $$
        and not exists (select 1 from public.mfds_permit_firm i where i.entp_key = z.k)
      group by z.k
   ), extra as (
-    select x.entp_key as k, x.entp_name, x.entp_eng_name,
+    select x.entp_key as k, x.entp_name, x.entp_eng_name, x.former_names,
            (select count(*)::integer from public.mfds_permit_item i
              where i.cnsgn_manuf is not null and public.mfds_consign_keys(i.cnsgn_manuf) @> array[x.entp_key] and btrim(i.cancel_name) = '정상') as consigned
       from q, public.member_firm_extra x
      where q.k !~ '^[0-9]+$' and char_length(q.k) >= 2
-       and (strpos(x.entp_key, q.k) > 0 or strpos(lower(regexp_replace(coalesce(x.entp_eng_name, ''), '\s+', '', 'g')), lower(q.k)) > 0)
+       and (strpos(x.entp_key, q.k) > 0 or exists (select 1 from unnest(x.former_names) f where starts_with(public.mfds_entp_key(f), q.k))
+            or strpos(lower(regexp_replace(coalesce(x.entp_eng_name, ''), '\s+', '', 'g')), lower(q.k)) > 0)
        and not exists (select 1 from public.mfds_permit_firm i where i.entp_key = x.entp_key)
   ), cand as (
-    select k, coalesce(x.entp_name, s.entp_name, c.entp_name) as entp_name, x.entp_eng_name, x.consigned,
+    select k, coalesce(x.entp_name, s.entp_name, c.entp_name) as entp_name, x.entp_eng_name, x.consigned, x.former_names,
            coalesce(s.recalls, 0) as recalls, coalesce(s.actions, 0) as actions, s.last_published,
            coalesce(c.certs, 0) as certs, coalesce(c.kinds, '[]'::jsonb) as kinds
       from sig s full join cert c using (k) full join extra x using (k)
@@ -112,7 +118,8 @@ as $$
                                                                                   'active', 0, 'total', 0)),
                                   'permits', false, 'recalls', c.recalls, 'actions', c.actions,
                                   'last_published', c.last_published,
-                                  'certs', c.certs, 'cert_kinds', c.kinds, 'consigned', c.consigned)
+                                  'certs', c.certs, 'cert_kinds', c.kinds, 'consigned', c.consigned,
+                                  'former_names', to_jsonb(coalesce(c.former_names, '{}')))
           from cand_top c
          where c.n <= (select lim from q)) x),
     'more', coalesce((select (r ->> 'more')::boolean from base), false)
@@ -162,7 +169,7 @@ as $$
     'sites', (select coalesce(jsonb_agg(jsonb_build_object('name', s.firm_name, 'addr', nullif(s.addr, ''), 'certs', s.certs)
                                         order by s.firm_name, s.addr), '[]'::jsonb) from site s),
     -- 확인한 명단의 회사만. 아니면 null
-    'maker', (select jsonb_build_object('entp_name', x.entp_name, 'entp_eng_name', x.entp_eng_name, 'basis', x.basis, 'evidence_url', x.evidence_url,
+    'maker', (select jsonb_build_object('entp_name', x.entp_name, 'entp_eng_name', x.entp_eng_name, 'former_names', to_jsonb(x.former_names), 'basis', x.basis, 'evidence_url', x.evidence_url,
                                         'checked_on', x.checked_on, 'total', (select count(*) from made), 'firms', (select count(distinct entp_name) from made),
                                         'items', (select coalesce(jsonb_agg(to_jsonb(m) order by m.entp_name, m.item_name, m.item_seq), '[]'::jsonb)
                                                     from (select * from made order by entp_name, item_name, item_seq limit 200) m))

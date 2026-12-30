@@ -7,6 +7,7 @@
      searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions, certs, cert_kinds[], consigned}]
                                   permits 가 false 면 허가 자료에 없는 업체. 회수·처분을 받았거나(recalls·actions 는 그 건수), 유효한 GMP 적합판정서가 있거나(certs 는 그 수),
                                   사람이 확인한 제조소 명단에 있다(consigned 는 위탁제조업체로 적힌 정상 제품 수, 명단에 없으면 null) (247)
+                                  former 는 사람이 확인한 옛 이름. 옛 이름으로 찾아도 지금 이름의 줄 하나가 나온다
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
      removeRegistration()
@@ -15,7 +16,7 @@
        certs {name, name_en, url, as_of(목록을 받은 날), ok_at, late, listed(이 업체 이름의 판정서 수, 끝난 것 포함), valid, last_ended(끝난 것 가운데 가장 늦은 날)}
          listed 가 0 이면 이 자료에 없는 것이다. 판정서가 없다고 적지 않는다. late 면 목록이 밀렸다.
        sites [{name, addr, certs[{product_kind(원료의약품·완제의약품), scope(판정서의 제형군 그대로, 비면 null), valid_until}]}]   유효한 것만
-       maker null | {entp_name, entp_eng_name, basis, evidence_url, checked_on, total, firms, items[{item_seq, item_name, entp_name, several}]}
+       maker null | {entp_name, entp_eng_name, former_names[], basis, evidence_url, checked_on, total, firms, items[{item_seq, item_name, entp_name, several}]}
          위탁제조업체로 적힌 정상 제품. several 이면 제조소가 여럿이라 어느 곳에서 만들었는지 모른다. items 는 200줄까지, 전체 수는 total
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}

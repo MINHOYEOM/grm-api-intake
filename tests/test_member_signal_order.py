@@ -5,7 +5,7 @@ from pathlib import Path
 
 MIG = Path(__file__).resolve().parent.parent / "web" / "migrations"
 DOC = (MIG / "checks" / "member_signal_order.sql").read_text(encoding="utf-8")
-FUNCS = "member_signal_list_for|mfds_item_form|member_consign_links"
+FUNCS = "member_signal_list_for|mfds_item_form|member_consign_links|member_signal_gmp_notice"
 
 
 class Order(unittest.TestCase):

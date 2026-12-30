@@ -4,12 +4,20 @@
 
    GRM_MEMBER_SOURCE 가 갖출 것 — 모두 Promise 를 돌려주고, 실패는 reject 한다.
      onSession(cb)                cb(null | {id, email}) — 로그인 상태가 바뀔 때마다
-     searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions}]
-                                  permits 가 false 면 허가 자료에 없고 회수·처분만 받은 업체. 그때 recalls·actions 는 그 건수
+     searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions, certs, cert_kinds[], consigned}]
+                                  permits 가 false 면 허가 자료에 없는 업체. 회수·처분을 받았거나(recalls·actions 는 그 건수), 유효한 GMP 적합판정서가 있거나(certs 는 그 수),
+                                  사람이 확인한 제조소 명단에 있다(consigned 는 위탁제조업체로 적힌 정상 제품 수, 명단에 없으면 null) (247)
+                                  former 는 사람이 확인한 옛 이름. 옛 이름으로 찾아도 지금 이름의 줄 하나가 나온다
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
      removeRegistration()
      listProducts(company)        {total, as_of, rows:[허가 줄]}   total 은 식약처가 밝힌 전체 수
+     getSites(company)            {certs, sites[], maker} (247 member_firm_sites). 허가 제품이 0개인 회사 화면이 먼저 보일 제조소와 적합판정서
+       certs {name, name_en, url, as_of(목록을 받은 날), ok_at, late, listed(이 업체 이름의 판정서 수, 끝난 것 포함), valid, last_ended(끝난 것 가운데 가장 늦은 날)}
+         listed 가 0 이면 이 자료에 없는 것이다. 판정서가 없다고 적지 않는다. late 면 목록이 밀렸다.
+       sites [{name, addr, certs[{product_kind(원료의약품·완제의약품), scope(판정서의 제형군 그대로, 비면 null), valid_until}]}]   유효한 것만
+       maker null | {entp_name, entp_eng_name, former_names[], basis, evidence_url, checked_on, total, firms, items[{item_seq, item_name, entp_name, several}]}
+         위탁제조업체로 적힌 정상 제품. several 이면 제조소가 여럿이라 어느 곳에서 만들었는지 모른다. items 는 200줄까지, 전체 수는 total
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
@@ -481,6 +489,7 @@
       p.catch(function () { if (cache.p === p) cache = {}; });
       return p;
     },
+    sites: function (company) { return guard(function () { return root.GRM_MEMBER_SOURCE.getSites(company); }); },
     product: function (seq) { return guard(function () { return root.GRM_MEMBER_SOURCE.getProduct(seq); }).then(function (r) { return r ? detail(r) : null; }); },
     alerts: function () {
       if (!bell) { var p = bell = guard(function () { return root.GRM_MEMBER_SOURCE.getAlerts(); }).then(function (r) {

@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.400` |
+| 문서 버전 | `v1.401` |
 | 최종 수정일 | 2026-12-31 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -874,7 +874,8 @@ grm-api-intake/
 │  ├─ migrations/243_member_signal_mhra.sql # (미적용) 회원 시그널 참고 규제 — 사람이 확인한 영국 MHRA 안전성 안내를 242 의 표(ema_signal, id mhra:…)에 넣고 성분·제품 범위가 맞는 정상 제품에 잇는다. EMA 와 같은 권고는 EMA 줄의 근거에 더한다. 화면에만. 되돌리기 rollback/243_…
 │  ├─ migrations/244_member_signal_gmp_notice.sql # (미적용) 회원 시그널 — GMP 고시를 등록 회사 자신의 유효한 적합판정서(제조소)에 잇는다. 고시마다 판정서의 어느 글에 맞는지를 사람이 확인해 표 gmp_notice 에 한 줄로 적는다(첫 줄: 제2023-94호 별표 1 무균 완제·원료). 제품에는 잇지 않고 기한·메일에 넣지 않는다. 되돌리기 rollback/244_…
 │  ├─ migrations/245_mfds_permit_validity.sql # (미적용) 품목허가 유효기간 표 mfds_permit_validity(만료일·갱신 신청 기한, 원문 글자와 날짜) + 넣기·판 닫기 함수(service_role). 회원 시그널 '기한'에 정상 제품의 갱신 신청 기한(mfds-renew:<날짜>, 지난 1년~앞으로 400일), 품목 상세에 validity, 확인 시각(2일 넘으면 late). 목록 함수는 두 자리만 바꾸고 한 번 더 실행해도 같다. 되돌리기 rollback/245_…
-│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~245)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
+│  ├─ migrations/247_member_firm_makers.sql # (미적용) 허가 제품이 없는 제조사를 회원 회사로 — 회사 찾기(member_firm_search)에 유효한 GMP 적합판정서의 업체와 사람이 확인한 제조소 명단(표 member_firm_extra, 첫 줄 삼성바이오로직스)을 더하고, 제조소·판정서·맡은 제품을 주는 member_firm_sites 를 두고, GMP 고시(244)의 허가 제품 조건을 뺀다. 244·230 을 다시 적용하면 이어서 실행한다. 시험 tests/sql/member_firm_makers.sql. 되돌리기 rollback/247_…
+│  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~247)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다
 │  ├─ migrations/*_member_alert.sql  # 알림 메일의 보낸 기록·켬끔(기본 끔) + 발송 작업용 member_alert_inputs(service_role 만, 답·메모 안 읽음, '확인함'은 시그널과 날짜만 — 7일 전 알림만 남긴다)·member_alert_prune(1년) + 회원용 member_alert_status·member_alert_set(미적용)

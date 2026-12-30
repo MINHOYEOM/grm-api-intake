@@ -29,6 +29,7 @@
   function firm(x) {
     return { id: x.entp_key, name: x.entp_name, name_en: x.entp_eng_name || "", former: [], total: x.total, active: x.active,
       permits: x.permits !== false, recalls: x.recalls || 0, actions: x.actions || 0,
+      certs: x.certs || 0, cert_kinds: x.cert_kinds || [], consigned: typeof x.consigned === "number" ? x.consigned : null,
       entps: numbers(x.numbers),
       reps: (x.sample_items || []).map(function (n) { return { name: n }; }) };
   }
@@ -85,6 +86,7 @@
         return Promise.resolve(next(1)).then(function () { return { total: first.total, as_of: (first.synced || {}).at || "", rows: rows }; });
       });
     },
+    getSites: function (c) { return call("member_firm_sites", { p_entp_key: c.id }); },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
     // 등록한 회사는 담은 허가번호로(메일과 같은 범위), 고르는 중인 후보는 업체 키로 미리 본다.
     listSignals: function (c) { return call("member_signal_list", c.id === mine ? {} : { p_entp_key: c.id }).then(function (r) { return r || { sources: [], items: [] }; }); },

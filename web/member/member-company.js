@@ -89,7 +89,6 @@
   }
   function button(cls, text, fn, k, name) { return el("button", { type: "button", "class": cls, "data-k": k, "aria-label": name, on: { click: fn } }, text); }
   var keep = null;   // 다시 그릴 때 초점을 돌려줄 자리
-  var miss = el("p", { "class": "mc-err mc-lost" });   // 다른 화면으로 옮긴 뒤에 실패한 저장 — 다음 이동까지 보인다
   var ANY = "a,button,select,input,summary";
   function put(nodes) {
     // 다시 그려도 키보드 위치와 보던 자리를 잃지 않게 한다.
@@ -132,7 +131,7 @@
     var list = [panel("firms", TABS[2][1], ["grm-my-firms", "grm-my-interests"]), panel("saved", TABS[3][1], ["grm-my-terms", "grm-my-scraps"]), panel("quiz", TABS[4][1], ["grm-growth"])];
     if (head) panels.saved.insertBefore(head, panels.saved.children[1]);
     if (first) { if (first.nextElementSibling && first.nextElementSibling.tagName === "P") first.nextElementSibling.remove(); first.remove(); }
-    add(root, [nav, live, miss, view, list]);
+    add(root, [nav, live, view, list]);
     main.insertBefore(root, main.firstChild);
   }
 
@@ -234,8 +233,7 @@
     add(bell, [el("h2", { tabindex: "-1" }, T("알림 메일", "Email alerts")),
       d === undefined ? el("p", { "class": "mc-m" }, T("불러오는 중", "Loading")) : d === null ? el("p", null, T("알림 메일 상태를 확인하지 못했습니다", "Could not check email alerts"))
         : facts([[T("받는 주소", "Sent to"), user && user.email], [T("상태", "Status"), !d.enabled ? T("꺼짐", "Off") : d.reason === "bounce" ? T("반송", "Bounced") : d.reason === "unsubscribed" ? T("수신 거부한 주소", "Unsubscribed address") : T("켜짐", "On")],
-          [T("마지막 도착", "Last delivered"), d.last_ok], [T("보내는 날", "Sent on"), T("새 시그널이 나온 날, 기한 90일·30일·7일 전, 기한이 지난 날", "New signals; 90, 30 and 7 days before a deadline; when a deadline passes")],
-          [T("확인함을 누른 시그널", "Signals marked reviewed"), T("기한 7일 전 한 번", "Once, 7 days before the deadline")]]),
+          [T("마지막 도착", "Last delivered"), d.last_ok], [T("보내는 날", "Sent on"), T("새 시그널이 나온 날, 기한 90일·30일·7일 전", "New signals; 90, 30 and 7 days before a deadline")]]),
       b, mail.err ? el("p", { "class": "mc-err" }, mail.err) : null]);
     if (had && b) b.focus({ preventScroll: true });
     if (!d || !d.enabled || !d.reason || !d.lost_count) return;
@@ -304,15 +302,53 @@
     var off = null;
     if (company) {
       off = button("mc-lnk", T("등록 해제", "Remove registration"), function () {
-        if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = D.local() ? T(cname(company) + " 등록과 확인함 기록 지우기", "Delete " + cname(company) + " and reviewed marks") : T(cname(company) + " 등록과 확인함 기록, 알림 메일 설정 지우기", "Delete " + cname(company) + ", reviewed marks and email alert settings"); return; }
+        if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = D.local() ? T(cname(company) + " 등록 지우기", "Delete " + cname(company)) : T(cname(company) + " 등록과 알림 메일 설정 지우기", "Delete " + cname(company) + " and email alert settings"); return; }
         off.disabled = true;
         D.unregister().then(function () { company = null; state = null; loadMail(); if (mine === turn) go("signals"); })
           .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제하지 못했습니다. 다시 시도", "Could not remove. Try again"); });
       });
     }
     put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only")) : null))),
+      company ? staleBox() : moveBox(mine),
       search("mc-co", T("회사 이름", "Company name in Korean"), input),
       err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
+  }
+  // 계정에 이미 회사가 있는데 이 브라우저 칸에 다른 회사가 남았다 — 옮기지 않고 지우기만 보인다.
+  function staleBox() {
+    var p = D.pending();
+    if (!p || (company && p.id === company.id)) return null;
+    var err = el("p", { "class": "mc-err", role: "alert" }), who = user, b;
+    b = button("mc-lnk", T("지우기", "Delete"), function () {
+      b.disabled = true; err.textContent = "";
+      D.dropLocal().then(function () { if (who === user) redraw(); }, function () {
+        if (who !== user) return;
+        b.disabled = false; err.textContent = T("지우지 못했습니다", "Could not delete");
+      });
+    }, "stale", T(cname(p) + " 지우기", "Delete " + cname(p)));
+    return el("section", { "class": "mc-sec mc-move" }, el("p", null, T("이 브라우저에 저장한 회사: ", "Company saved in this browser: "), ko("b", "", cname(p)), " ", b), err);
+  }
+  // 이 브라우저에만 저장했던 회사 — 회원이 누를 때만 계정으로 옮기거나 지운다. 누르지 않으면 그대로 둔다.
+  function moveBox(mine) {
+    var p = D.pending();
+    if (!p) return null;
+    var err = el("p", { "class": "mc-err", role: "alert" }), busy = false, who = user, b1, b2;
+    function run(fn, ok, fail) {
+      if (busy) return;
+      busy = true; b1.disabled = b2.disabled = true; err.textContent = "";
+      fn().then(function (r) { if (who !== user) return; ok(r); }, function () {
+        if (who !== user) return;
+        busy = false; b1.disabled = b2.disabled = false; err.textContent = fail;
+      });
+    }
+    b1 = button("mc-ok", T("계정에 저장", "Save to my account"), function () {
+      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); if (mine === turn) go("signals"); },
+        T("옮기지 못했습니다. 아래에서 회사를 찾아 등록해 주세요", "Could not move it. Find the company below and add it"));
+    });
+    b2 = button("mc-lnk", T("저장하지 않고 지우기", "Delete without saving"), function () {
+      run(D.dropLocal, function () { if (mine === turn) show(); }, T("지우지 못했습니다", "Could not delete"));
+    });
+    return el("section", { "class": "mc-sec mc-move" }, el("h2", null, T("이 브라우저에 저장한 회사", "Company saved in this browser")),
+      el("p", null, ko("b", "", cname(p))), el("div", { "class": "mc-mvb" }, b1, b2), err);
   }
   function search(id, label, input) { return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), base()); }
   // 받는 허가 자료의 범위. 검색 결과가 없을 때도 그대로 보인다.
@@ -346,15 +382,13 @@
   // 만료·취하 제품에만 걸린 것은 rest 로 뺀다. 회수·처분은 그래도 앞에 둔다.
   function kindOf(x) { return !x.hits.length && !x.own ? "rest" : sortOf(x); }
   var KIND = { own: T("회수·처분", "Recalls and actions"), term: T("제출 기한", "Submission deadline"), regs: T("원료 규제", "Ingredient rule"), cases: T("다른 회사 사례", "Cases at other companies") };
-  // 확인함을 눌러도 남은 기한은 제자리에 둔다. 기한이 모두 지나거나 없는 것만 접힌 확인함으로 옮긴다.
-  function away(x) { return x.checked && !x.plan.next_due; }
   function groups(s) {
-    var g = { own: [], term: [], regs: [], cases: [], older: [], rest: [], seen: [] };
+    var g = { own: [], term: [], regs: [], cases: [], older: [], rest: [] };
     s.signals.forEach(function (x) {
-      var k = away(x) ? "seen" : kindOf(x);
+      var k = kindOf(x);
       g[k === "cases" && daysTo(x.published) < -SOON ? "older" : k].push(x);
     });
-    [g.own, g.cases, g.older, g.rest, g.seen].forEach(function (l) { l.sort(newest); });
+    [g.own, g.cases, g.older, g.rest].forEach(function (l) { l.sort(newest); });
     g.regs.sort(function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; });
     // 다가오는 기한이 이른 순, 날짜가 모두 지난 공고는 그 뒤에 최근 것부터
     g.term.sort(function (a, b) {
@@ -411,6 +445,7 @@
       [g.cases.length, T("최근 " + SOON + "일 사례", "Cases, last " + SOON + " days"), ok.cases], [state.changes.length, T("허가 변경", "Licence changes"), true]];
     var any = state.signals.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x, i) { return x[0] || x[2] && (!i || state.total); }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
     out.push(head(any && state.sources.length ? nums : null));
+    out.push(staleBox());
     drawMail(); out.push(lost);
     if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()));   // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다
     function part(k, title, list, more) {
@@ -429,8 +464,7 @@
       el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 공개 준비 중", N(x[2]) + " awaiting publication")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
     if (state.changes.length) out.push(changes());
     if (g.rest.length) out.push(fold("rest", T("만료·취하 제품의 시그널", "Signals on expired or withdrawn products"), T(N(g.rest.length) + "건", N(g.rest.length)), cards(g.rest), "mc-seen"));
-    if (g.seen.length) out.push(fold("seen", [T("확인함 ", "Reviewed "), el("b", null, N(g.seen.length)), T("건", "")], "", cards(g.seen), "mc-seen"));
-    out.push(el("p", { "class": "mc-say", "aria-hidden": "true" }, said), coverage());
+    out.push(coverage());
     if (!any && state.products.length) out.push(plain());
     if (!D.local()) out.push(bell);
     put(out);
@@ -450,7 +484,7 @@
   // 제품 이름은 허가된 국문 그대로, 영문 화면에는 제형을, 모르면 허가 자료의 영문 이름을 아래에 붙인다.
   function name(p) { return [el("a", { "class": "mc-p", lang: EN ? "ko" : null, href: "#product", on: { click: function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); go("product", p.seq); } } }, p.name), EN && (p.dose || p.name_en || p.actives_en.length) ? el("small", null, doseOf(p) || p.name_en || p.actives_en.join(", ")) : null]; }
 
-  // 시그널 한 줄 — 날짜, 무엇인지, 어느 제품인지, 기한. 누를 것은 '확인함' 하나다.
+  // 시그널 한 줄 — 날짜, 무엇인지, 어느 제품인지, 기한.
   function when(g) {
     if (g.stages) return g.plan.next_due ? [g.plan.next_due, left(g.plan.next_due)] : [lastDue(g), T("지남", "past")];
     if (g.due) return [g.due, tx(g, "due_label") + (daysTo(g.due) < 0 ? T(" 지남", " past") : ", " + left(g.due))];
@@ -493,7 +527,7 @@
     return el("article", { "class": "mc-k" + (hot ? " mc-hot" : "") }, el("div", { "class": "mc-d" }, w[0] ? el("b", null, el("time", { datetime: w[0] }, w[0])) : null, el("span", null, w[1])),
       el("div", { "class": "mc-b" }, el("h3", null, link("mc-t", "signal", g.id, name3(g), "open|" + g.id)),
         kind === "own" && long(g) ? [ko("p", "mc-m mc-cl", tx(g, "summary")), el("p", { "class": "mc-m mc-src" }, original(g))]
-          : el("p", { "class": "mc-m" }, kind === "own" && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src"), " ", doc(g), original(g)), body), check(g));
+          : el("p", { "class": "mc-m" }, kind === "own" && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src"), " ", doc(g), original(g)), body));
   }
   // 실사 문서 화면 — 명단에 있는 문서만 잇는다
   function doc(g) { return g.visit && g.visit.slug ? [el("a", { "class": "mc-lnk", href: (EN ? "/en" : "") + "/findings/doc/" + encodeURIComponent(g.visit.slug) + "/", rel: "noreferrer", "aria-label": T("지적 내용, ", "Observations, ") + ttl(g) }, T("지적 내용", "Observations")), " "] : null; }
@@ -560,47 +594,19 @@
     var ok = state.sources.filter(function (s) { return !s.stale && s.ok_at; }), off = state.sources.filter(function (s) { return s.stale; }), has = function (k) { return state.signals.some(function (g) { return g.visit ? k === "inspection" : sortOf(g) === k; }); };
     var firm = [["own", ownT()], ["inspection", T("식약처 GMP 실사", "MFDS GMP inspections")]], mine = [["regs", T("원료 규제", "Ingredient rules")], ["cases", KIND.cases]];
     var stale = off.reduce(function (l, s) { return l.concat(s.kinds || []); }, []);
+    // 확인하지 못한 항목 = 실제로 밀렸거나 실패한 것만(12-30). 늘 붙던 고정 줄은 뺐다. 비면 칸째 감춘다 — '없음'·0 으로 적지 않는다.
+    var miss = off.map(function (s) { return row(tx(s, "name"), s.ok_at ? T("마지막 확인 ", "Last checked ") + stamp(s.ok_at) : ""); }).concat(
+      firm.concat(state.total ? mine : []).filter(function (x) {
+        return state.lost[x[0]] || !state.covered[x[0]] && stale.indexOf(x[0]) < 0 && (x[0] === "inspection" || !has(x[0]));
+      }).map(function (x) { return row(x[1]); }),
+      [row(T("마약류·임상시험 처분", "Narcotics and clinical trial actions"))]);   // 원문 범위가 이 둘뿐인 처분은 회사에 잇지 않는다(227)
     return sec(T("확인 범위", "Coverage"), el("div", { "class": "mc-sc" },
       el("div", null, el("h4", null, T("확인한 자료", "Checked")), el("ul", null, ok.length ? ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }) : row(T("없음", "None")))),
-      el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, off.map(function (s) { return row(tx(s, "name"), s.ok_at ? T("마지막 확인 ", "Last checked ") + stamp(s.ok_at) : ""); }),
-        firm.concat(state.total ? mine : []).filter(function (x) {
-          return state.lost[x[0]] || !state.covered[x[0]] && stale.indexOf(x[0]) < 0 && (x[0] === "inspection" || !has(x[0]));
-        }).map(function (x) { return row(x[1]); }), row(T("마약류·임상시험 처분", "Narcotics and clinical trial actions")),   // 원문 범위가 이 둘뿐인 처분은 회사에 잇지 않는다(227)
-        row(T("업체에 직접 온 공문", "Letters sent directly to the company")), !state.total ? null :
-        [has("term") ? T("그 밖의 재평가 공고", "Other re-evaluation notices") : T("재평가 공고", "Re-evaluation notices"), T("품목허가 갱신 기한", "Licence renewal dates"),
-          T("원료 제조소", "Drug substance manufacturers"), T("첨가제 규격", "Excipient standards"), T("해외 허가 여부", "Licences outside Korea")].map(function (t) { return row(t); })))));
+      miss.length ? el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, miss)) : null));
   }
 
-  // ── 확인함 ────────────────────────────────────────────────
-  // saving = 시그널마다 지금 상태(ing·no). 표시도 자리도 숫자도 저장이 끝난 자료(state)로만 바뀐다.
-  var saving = {}, open = {}, said = "";
-  function fresh() { saving = {}; open = {}; said = ""; miss.textContent = ""; }
-  function check(g) {
-    var st = saving[g.id], t = T("확인함", "Reviewed");
-    return el("div", { "class": "mc-okw" }, el("button", { type: "button", "class": "mc-ok", "data-k": "ok|" + g.id, "aria-pressed": String(g.checked), "aria-busy": st === "ing" ? "true" : null, "aria-label": ttl(g) + ", " + t,
-      on: { click: function () { if (saving[g.id] !== "ing") save(g); } } }, ic(g.checked ? "circle-check" : "circle"), st === "ing" ? T("저장 중", "Saving") : t),
-      st === "no" ? el("span", { "class": "mc-err" }, T("저장하지 못했습니다", "Not saved")) : null);
-  }
-  function save(g) {
-    var on = !g.checked, mine = saving, who = user;
-    mine[g.id] = "ing"; said = ""; live.textContent = T("저장 중", "Saving"); redraw();
-    D.check(state, g.id, on).then(function () {
-      if (who !== user) return;
-      delete mine[g.id];
-      if (mine === saving) {
-        said = live.textContent = here().v !== "signals" || g.plan.next_due ? on ? T("확인함으로 저장함", "Marked as reviewed") : T("확인함을 되돌림", "Reviewed mark removed") : on ? T("확인함으로 옮김", "Moved to Reviewed") : T("목록으로 되돌림", "Moved back to the list");
-        // 줄이 접힌 '확인함'으로 옮겨 가면 초점은 다음 줄로 보낸다.
-        var a = document.activeElement, art = on && a && a.getAttribute("data-k") === "ok|" + g.id && a.closest("article"), to = art && !g.plan.next_due && (art.nextElementSibling || art.previousElementSibling);
-        if (art && !g.plan.next_due) keep = to ? to.querySelector("h3 a").getAttribute("data-k") : "fold|seen";
-      }
-      redraw();
-    }, function () {
-      if (who !== user) return;
-      mine[g.id] = "no"; live.textContent = T("저장하지 못했습니다", "Not saved");
-      if (mine !== saving) miss.textContent = live.textContent = T("저장하지 못함: ", "Not saved: ") + ttl(g);
-      redraw();
-    });
-  }
+  var open = {};
+  function fresh() { open = {}; }
   function redraw() { var h = here(); if (!state) return; if (h.v === "signal") signal(h.id); else if (h.v === "signals") home(); }
 
   // ── 시그널 한 건 ──────────────────────────────────────────
@@ -630,7 +636,7 @@
     }
     put([crumb("signals", TABS[0][1]), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, (g.visit ? T("실사", "Inspection") : KIND[kind]) + (kind === "regs" ? " · " + tx(g, "src") : "")), h1(name3(g, tx(g, "title_short"))),
       el("p", { "class": "mc-meta" }, kind === "regs" && g.due ? el("span", null, tx(g, "due_label") + " ", el("time", { datetime: w[0] }, w[0]), daysTo(g.due) < 0 ? T(" 지남", ", past") : ", " + left(g.due)) : el("span", null, tx(g, "src")),
-        kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : null, g.target ? el("span", null, whom(g)) : null, doc(g), original(g))), check(g)),
+        kind === "own" || kind === "cases" ? el("time", { datetime: g.published }, g.published) : null, g.target ? el("span", null, whom(g)) : null, doc(g), original(g)))),
       g.visit ? el("p", { "class": "mc-x" }, visit(g)) : null, tx(g, "summary") ? ko("p", "mc-sum", tx(g, "summary")) : null, gaps(g),
       el("div", { "class": "mc-split" }, el("div", null,
         g.stages ? sec(dueName(g), table([tx(g.words, "track") || T("구분", "Type"), T("제출 자료", "Submission"), T("기한", "Deadline")], every(g).sort(byDate).map(function (r) { return [el("b", null, tx(r.t, "label")), tx(r.x, "label"), dueText(r.x)]; }))) : null,
@@ -654,8 +660,8 @@
     return p.hay || (p.hay = [p.name, p.name_en, p.seq, p.excipients_known ? "" : NOEX].concat(p.actives_en, p.actives.map(function (i) { return i.name; }), p.excipients.map(function (i) { return i.name; })).map(norm).join("\n"));
   }
   function byName(a, b) { return a.name.localeCompare(b.name, "ko", { numeric: true }); }
-  // 회사·제품에 난 것, 기한, 규제, 다른 회사 사례 순. 확인함은 맨 뒤로 보낸다.
-  function rankOf(x) { var g = x.sig; return away(g) ? 4 : { own: 0, term: 1, regs: 2, cases: 3 }[sortOf(g)]; }
+  // 회사·제품에 난 것, 기한, 규제, 다른 회사 사례 순.
+  function rankOf(x) { return { own: 0, term: 1, regs: 2, cases: 3 }[sortOf(x.sig)]; }
   // 첫 화면에서 접은 이전 사례는 목록과 수에 넣지 않는다. 제품 한 건에서는 접어 둔다.
   function recent(p) { return sigs(p).filter(function (x) { return sortOf(x.sig) !== "cases" || daysTo(x.sig.published) >= -SOON; }); }
   function sigs(p) { return (state.bySeq[p.seq] || []).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
@@ -664,7 +670,7 @@
       var sub = p.status === "active" ? (EN ? "" : doseOf(p) || word(p.otc)) : pstatus(p) + (p.ended ? " " + p.ended : "");
       return [[name(p), sub ? ko("small", "", sub) : null], ko("span", "", EN && p.actives_en.length ? p.actives_en.join(", ") : p.actives.map(function (i) { return i.name; }).join(", ") || T("주성분 표기 없음", "Not stated"))].concat(withSig ? [recent(p).map(function (x) {
         var g = x.sig, k = sortOf(g);
-        return el("span", { "class": "mc-sl" }, name3(g), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" || k === "own" && x.hit.field === "name" ? why(g, x.hit) : k === "own" && tx(g, "summary") ? "" : tx(g, "src"), g.checked ? T("확인함", "Reviewed") : ""].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null);
+        return el("span", { "class": "mc-sl" }, name3(g), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" || k === "own" && x.hit.field === "name" ? why(g, x.hit) : k === "own" && tx(g, "summary") ? "" : tx(g, "src")].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null);
       })] : []);
     }), withSig ? "mc-pt mc-pz" : "mc-pt");
   }
@@ -712,7 +718,7 @@
     function sigline(x) {
       var g = x.sig, k = sortOf(g), w = when(g), t = el("time", { datetime: w[0] }, w[0]);
       return el("li", null, el("span", { "class": "mc-m" }, KIND[k]), el("div", null, link("mc-p", "signal", g.id, name3(g)),
-        el("small", null, [x.hit.field === "product" ? "" : x.hit.field === "name" ? why(g, x.hit) : T("허가 표기 ", "") + why(g, x.hit), k === "regs" || k === "own" && tx(g, "summary") ? "" : tx(g, "src"), g.checked ? T("확인함", "Reviewed") : ""].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null),
+        el("small", null, [x.hit.field === "product" ? "" : x.hit.field === "name" ? why(g, x.hit) : T("허가 표기 ", "") + why(g, x.hit), k === "regs" || k === "own" && tx(g, "summary") ? "" : tx(g, "src")].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null),
         k === "regs" && g.due ? el("span", { "class": "mc-past" }, T(g.due_label + " ", ""), t, daysTo(g.due) < 0 ? T(" 지남", " past") : "") : k === "term" ? el("span", { "class": "mc-when" }, t, " ", el("small", null, w[1])) : el("span", null, t));
     }
     function hist(l) { return el("ul", { "class": "mc-hist" }, l.map(function (x) { return el("li", null, el("time", { datetime: x.date }, x.date), ko("span", "", x.what)); })); }
@@ -742,7 +748,14 @@
   // ── 시작 ──────────────────────────────────────────────────
   function loadRegistration() {
     var who = user; reg = "wait"; show();
-    D.registration().then(function (r) { if (who !== user) return; company = r && r.company; reg = "ok"; show(); }, function () { if (who !== user) return; reg = "error"; show(); });
+    D.registration().then(function (r) {
+      if (who !== user) return;
+      company = r && r.company; reg = "ok";
+      // 다른 PC 에서 먼저 등록한 계정: 이 브라우저 칸이 계정과 같은 회사면 바로 비운다(옮길 것이 없다). 다른 회사면 첫 화면에 지우기만 보인다.
+      var p = company && D.pending();
+      if (p && p.id === company.id) D.dropLocal().catch(function () { /* 다음에 다시 비운다 */ });
+      show();
+    }, function () { if (who !== user) return; reg = "error"; show(); });
   }
   adopt();
   window.addEventListener("popstate", function () { fresh(); show(true); });

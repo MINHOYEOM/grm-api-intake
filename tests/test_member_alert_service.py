@@ -538,6 +538,48 @@ class ProductLine(unittest.TestCase):
         self.assertIn("'{match,seqs}'", body[:900])
         self.assertNotIn("check_seqs", body[:900])
 
+
+class IngredientRuleProducts(unittest.TestCase):
+    """원료 규제(families·actives·excipients)도 해당 제품 줄을 싣고, 해당 제품이 없는 회원에게는 보내지 않는다."""
+    RULE = {"families": [{"ask": "grade", "stems": ["카보머"]}]}
+
+    def sig(self, **kw):
+        return dict({"id": "usp-x", "kind_code": "usp", "match": self.RULE, "title": "카보머 규격 변경", "kind": "원료 규제",
+                     "src": "USP", "published": "2027-06-25", "asks": [{"id": "grade"}]}, **kw)
+
+    def mem(self, sig):
+        return {"user_id": UID, "lang": "ko", "signals": [sig], "active": [SEQ], "seen": [], "since": "2026-01-01", "told": [], "lost": []}
+
+    def test_uses_line_when_grade_decides(self):
+        s = self.sig(products={"name": "가상겔", "n": 3}, uses=True)
+        st, ml = FakeStore([self.mem(s)]), FakeMailer()
+        ma.run(st, ml, send=True, now=NOW)
+        self.assertEqual(len(ml.sent), 1)
+        self.assertIn("해당 원료를 쓰는 제품: 가상겔 외 2개", ml.sent[0][1]["html"])
+        self.assertNotIn("해당 제품:", ml.sent[0][1]["html"])
+        one = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
+                       items=[{"kind": "new", "title": "x", "title_en": "x", "product": "가상겔", "products": 1, "uses": True}])
+        self.assertIn("Uses this ingredient: 가상겔", one["html"])
+
+    def test_exact_ingredient_rule_says_product(self):
+        s = self.sig(match={"actives": ["가상성분"]}, products={"name": "가상정", "n": 1})
+        st, ml = FakeStore([self.mem(s)]), FakeMailer()
+        ma.run(st, ml, send=True, now=NOW)
+        self.assertIn("해당 제품: 가상정", ml.sent[0][1]["html"])
+
+    def test_no_product_no_mail(self):
+        for m in (self.RULE, {"actives": ["가상성분"]}, {"excipients": ["정제수"]}):
+            st, ml = FakeStore([self.mem(self.sig(match=m, products={"n": 0}))]), FakeMailer()
+            ma.run(st, ml, send=True, now=NOW)
+            self.assertEqual(ml.sent, [], m)
+
+    def test_236_fills_ingredient_rules(self):
+        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+        self.assertIn("public.member_ingr_hit(g.item -> 'match', i.main_ingr_raw, i.ingr_raw)", sql)
+        self.assertIn("'uses'", sql)
+        down = (ROOT / "web/migrations/rollback/236_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
+        self.assertIn("drop function if exists public.member_ingr_hit(jsonb, text, text);", down)
+
 OFF_VECTOR = "bW6HKzTDZrhXZTMm_D1sdZlDN7SznFdgFPp677Pemo4"   # supabase/functions/member-alert-off/logic_test.ts 와 같다
 
 

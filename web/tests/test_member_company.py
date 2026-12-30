@@ -29,6 +29,7 @@ DATA = (M / "member-company-data.js").read_text(encoding="utf-8")
 SAMPLE = (M / "member-company-sample.js").read_text(encoding="utf-8")
 LIVE_JS = (M / "member-company-source.js").read_text(encoding="utf-8")
 LOCAL_JS = (M / "member-company-local.js").read_text(encoding="utf-8")
+MOVE_JS = (M / "member-company-move.js").read_text(encoding="utf-8")
 CASES = json.loads((WEB_DIR.parent / "tests/fixtures/member_deadline_cases.json").read_text(encoding="utf-8"))["cases"]
 ON = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_ANON_KEY": "k"}
 
@@ -71,6 +72,8 @@ class SwitchTest(unittest.TestCase):
         files, _ = self.files("local")
         self.assertEqual(files, ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-local.js", "member-company.js"])
         self.assertNotIn("member-company-local.js", self.files("1")[0])   # 서버 저장에는 싣지 않는다
+        self.assertEqual(self.files("1")[0], ["member-company.css", "member-company-data.js", "member-company-source.js", "member-company-move.js", "member-company.js", "member-alert-off.js"])
+        self.assertNotIn("member-company-move.js", files)   # 옮기기는 서버 저장에만
         with tempfile.TemporaryDirectory() as d:   # 브라우저 저장 파일만 빠지면 서버 저장으로 켜지 않고 알린다
             for f in M.glob("member-company*"):
                 if f.name != "member-company-local.js":
@@ -282,14 +285,8 @@ globalThis.location = {hostname: HOST, search: ''};
   out.check = [jj({check_seqs: ['1']}), jj({seqs: ['1']}), jj({excipients: ['정제수']}), jj({excipients: ['정제']})];
   const sc = await D.load(GRM_MEMBER_SAMPLE.db[4].info), sg = id => sc.signals.find(x => x.id === id);
   out.notice = [sg('sample-mfds-2').hits.map(h => h.seq).sort(), sg('sample-mfds-1').hits.length, sg('sample-mfds-1').ended.map(h => h.seq)];
-  // 저장이 실패하면 숫자도 판정도 그대로다
-  const all = () => JSON.stringify([s.notes, s.signals.map(g => [g.checked, g.note, g.hits.length])]);
-  const was = all(), src = GRM_MEMBER_SOURCE, real3 = src.saveNote;
-  src.saveNote = async () => { throw new Error('x'); };
-  out.unsaved = [await D.check(s, 'carbomer', true).then(() => 'ok', () => 'rejected'), all() === was];
-  src.saveNote = real3; s.notes.carbomer = {status: 'open', memo: '전에 적은 글'};
-  await D.check(s, 'carbomer', true); out.checked = [g('carbomer').checked, s.notes.carbomer.memo];
-  await D.check(s, 'carbomer', false); out.checked.push(g('carbomer').checked, g('carbomer').note.status);
+  // 처리 표시(member_note)는 부르지 않는다 — 원천에 표시가 있어도 화면 자료는 비어 있다
+  out.notes = [Object.keys(s.notes).length, s.signals.filter(x => x.checked).length];
   out.fictional = s.signals.filter(x => /^mfds-notice|제\d+-\d+호/.test(x.id + x.src)).length;
   const real = GRM_MEMBER_SAMPLE.db.filter(c => c.info.id[0] === 'a').flatMap(c => c.rows).map(P.detail);
   out.real = real.map(p => ({n: p.name, ex: p.excipients.map(i => i.name), codes: p.excipients.map(i => i.codes.length), act: p.actives.length, mat: p.materials, hist: p.history.length, docs: Object.keys(P.detail({...GRM_MEMBER_SAMPLE.db.flatMap(c => c.rows).find(r => r.item_seq === p.seq), doc_links: {ee: 'https://nedrug.mfds.go.kr/x/EE', ud: 'javascript:alert(1)', nb: 'https://example.com/a'}}).docs), exp: p.exported, form: p.form, kind: p.permit_kind, chart: p.chart, contract: p.contract, permit: p.permit_date, st: p.status, chg: p.change_date}));
@@ -357,9 +354,6 @@ globalThis.supabase = {createClient: () => ({
   out.items = S.items.map(x => [x.kind, x.key, x.label]);
   const c = (await D.registration()).company; out.company = [c.id, c.name, c.entps.map(e => e.no)];
   const s = await D.load(c); out.seen = seen.slice(); out.load = [s.products.length, s.total, s.stale, s.as_of, s.signals.map(x => x.hits.length)];
-  await D.check(s, 'n:1', true);
-  D.clear(); let t = await D.load(c); out.saved = [t.signals[0].checked, t.notes['n:1'].status];
-  await D.check(t, 'n:1', false); out.undone = S.notes[0].status;
   out.detail = (await D.product('200000007')).docs;
   fail = 'mfds_permit_items_for_firm'; D.clear(); out.error = await D.load(c).then(() => 'ok', e => e.message); fail = '';
   const flip = on => D.setAlerts(on, 'en').then(r => r.enabled, e => e.blocked ? 'blocked' : 'failed'), saved = () => S.mail;
@@ -414,7 +408,7 @@ globalThis.location = {hostname: 'localhost', search: '?mc=' + MODE};
   out.newcode = x.signals.filter(y => y.id === 'u7').map(y => [y.firmwide, y.whole])[0];
   out.lost = [s.lost, x.lost, Object.keys(x.covered).sort(), x.signals.filter(y => /^u/.test(y.id)).map(y => [y.id, y.own])];
   out.changes = s.changes.map(c => c.kind);
-  if (s.signals[0]) { const id = s.signals[0].id; out.saved = await D.check(s, id, true).then(() => true, () => false); out.checked = s.signals.find(x => x.id === id).checked; }
+  out.signals = s.signals.length;
   const p = (a, b, c, st) => ({name: 'x', status: st || 'active', permit_date: a, change_date: b, ended: c});
   out.pure = P.changes([p('2026-12-20', '2026-12-20', ''), p('2026-11-01', '2026-12-01', ''), p('2010-01-01', '2026-11-29', ''), p('2010-01-01', '', '2026-12-10', 'withdrawn'), p('2010-01-01', '2026-12-28', '2026-01-10', 'withdrawn'), p('2027-01-05', '', '')], '2026-12-29').map(c => [c.kind, c.date]);
   console.log(JSON.stringify(out));
@@ -568,12 +562,20 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertEqual(json.loads(r.stdout or "null"), [[2, 3, [["a", ""], ["b-1", ""], ["", ""]]], [2, 3, [["", ""]] * 3]], r.stderr[-800:])
 
     def test_a_company_without_products_is_not_told_about_products(self):
-        body = UI[UI.index("function coverage()"):UI.index("var saving = {}")]
+        body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
         self.assertIn("firm.concat(state.total ? mine : [])", body)
-        self.assertLess(body.index("!state.total ? null :"), body.index("품목허가 갱신 기한"))
         self.assertIn('T("회사의 회수·처분"', UI)
-        # 회사에 잇지 않는 처분은 제품이 없는 회사에도 '확인하지 못한 항목'으로 늘 적는다
-        self.assertLess(body.index('row(T("마약류·임상시험 처분"'), body.index("!state.total ? null :"))
+        # 회사에 잇지 않는 처분은 제품이 없는 회사에도 '확인하지 못한 항목'으로 적는다
+        self.assertIn('row(T("마약류·임상시험 처분"', body)
+
+    def test_not_checked_lists_only_real_gaps(self):
+        # 12-30: 늘 붙던 고정 줄을 뺐다. 실제로 밀렸거나 실패한 원천·갈래만 적고, 비면 칸째 감춘다.
+        body = UI[UI.index("function coverage()"):UI.index("var open = {};")]
+        for t in ("업체에 직접 온 공문", "첨가제 규격", "해외 허가 여부", "원료 제조소", "품목허가 갱신 기한", "그 밖의 재평가 공고", "Letters sent directly", "Licences outside Korea"):
+            self.assertNotIn(t, UI, t)
+        self.assertIn('miss.length ? el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, miss)) : null', body)
+        self.assertIn("off.map(", body)   # 밀린 원천은 마지막 확인 시각과 함께
+        self.assertNotIn('row(T("0"', body)
 
     def test_a_very_long_title_is_clamped_but_kept_whole(self):
         self.assertIn('s.length > 120 ? el("span", { "class": "mc-t3"', UI)
@@ -631,9 +633,15 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertIn("-webkit-line-clamp:3", (M / "member-company.css").read_text(encoding="utf-8"))   # 긴 글은 화면에서만 줄인다
         self.assertIn('kind === "own" && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src")', UI)   # 첫 화면
 
-    def test_a_reviewed_deadline_stays_until_it_passes(self):
-        self.assertIn("return x.checked && !x.plan.next_due;", UI)
-        self.assertIn('var k = away(x) ? "seen" : kindOf(x);', UI)
+    def test_no_reviewed_mark_on_screen(self):
+        # 12-30 '확인함'을 화면에서 뺐다(국문·영문 모두). member_note 표와 함수는 두고 화면이 부르지 않는다.
+        DATA = (M / "member-company-data.js").read_text(encoding="utf-8")
+        for word in ("확인함", "Reviewed", "reviewed", "D.check(", "saveNote(", "away(", '"seen"', "mc-okw", "aria-pressed"):
+            self.assertNotIn(word, UI, word)
+        self.assertNotIn("S.getNotes()", DATA)
+        self.assertNotIn("check: function", DATA)
+        self.assertIn('var k = kindOf(x);', UI)   # 목록 순서·지난 기한 처리는 그대로
+        self.assertIn("v.plan = deadlines(sig, kstToday());", DATA)
 
     def test_numbers_agree_between_screens(self):
         # 후보의 제품 수는 등록 뒤 첫 화면과 같은 정상 허가 수, 제품 한 건의 시그널 수는 목록과 같은 최근 것.
@@ -641,19 +649,18 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
         self.assertNotIn("N(c.total)", UI)
         self.assertIn("var hits = recent(p), old = sigs(p)", UI)
 
-    def test_mail_rule_for_reviewed_signals_is_written(self):
-        self.assertIn('T("확인함을 누른 시그널", "Signals marked reviewed"), T("기한 7일 전 한 번"', UI)
+    def test_mail_rule_for_reviewed_signals_is_gone(self):
+        self.assertNotIn("확인함을 누른 시그널", UI)
+        self.assertIn('T("새 시그널이 나온 날, 기한 90일·30일·7일 전", "New signals; 90, 30 and 7 days before a deadline")', UI)
+        self.assertNotIn("기한이 지난 날", UI)   # 12-30 지난 기한은 메일로 보내지 않는다
 
     def test_registration_has_no_mail_choice(self):
         self.assertNotIn("checkbox", UI)
         self.assertNotIn("mc-mail", UI)
 
-    def test_load_failure_and_save_failure(self):
+    def test_load_failure(self):
         self.assertEqual(_state("error"), {"failed": True})
-        o = _state("nosave")
-        self.assertEqual((o["saved"], o["checked"]), (False, False))
-        o = _state("home")
-        self.assertEqual((o["saved"], o["checked"]), (True, True))
+        self.assertGreater(_state("home")["signals"], 0)
 
     def test_licence_changes_are_the_last_30_days_only(self):
         # 오래전에 끝난 허가, 앞날, 31일 전은 넣지 않는다. 한 제품은 한 줄이다.
@@ -678,7 +685,8 @@ class LiveSourceTest(unittest.TestCase):
         cls.o = json.loads(r.stdout)
 
     def test_only_the_agreed_functions_and_never_in_the_address(self):
-        known = {"member_item_add", "member_item_remove", "member_item_list", "member_note_set", "member_note_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
+        # member_note_set·member_note_list 는 원천에 남아 있지만 화면이 부르지 않는다(12-30 '확인함' 뺌)
+        known = {"member_item_add", "member_item_remove", "member_item_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
                  "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
@@ -716,7 +724,6 @@ class LiveSourceTest(unittest.TestCase):
 
     def test_all_pages_and_the_check_mark(self):
         self.assertEqual(self.o["load"], [1203, 1203, False, "2026-12-28T09:40:00Z", [1]])
-        self.assertEqual((self.o["saved"], self.o["undone"]), ([True, "done"], "open"))   # 메일도 done 을 보고 그 시그널을 뺀다
         self.assertEqual(self.o["detail"], {"ee": "https://nedrug.mfds.go.kr/x/EE"})
 
     def test_a_blank_permit_number_is_stored_as_a_dash(self):
@@ -758,10 +765,7 @@ globalThis.supabase = {createClient: () => ({
   await D.register('가상제약');
   const r = await D.registration(); out.reg = [r.company.id, r.company.entps.map(e => e.no)];
   const s = await D.load(r.company); out.signals = s.signals.length;
-  await D.check(s, 'n:1', true);
-  D.clear(); out.checked = (await D.load(r.company)).signals[0].checked;
-  await D.register('허가없음');                         // 회사를 바꿔도 확인함은 남는다
-  out.kept = JSON.parse(store['grm-mc-local:u1']).notes['n:1'].status;
+  await D.register('허가없음');
   out.noPermits = (await D.load((await D.registration()).company)).signals.length;
   out.alerts = await D.alerts().then(() => 'ok', () => 'off');
   out.setAlerts = await D.setAlerts(true, 'ko').then(() => 'ok', () => 'off');
@@ -801,10 +805,10 @@ class LocalSourceTest(unittest.TestCase):
         self.assertNotIn(None, self.o["seen"])
         self.assertEqual(set(self.o["seen"]), {"가상제약", "허가없음"})
 
-    def test_choice_and_reviewed_marks_stay_in_this_browser(self):
+    def test_choice_stays_in_this_browser(self):
         self.assertIsNone(self.o["before"])
         self.assertEqual(self.o["reg"], ["가상제약", ["1", "2"]])
-        self.assertEqual((self.o["signals"], self.o["checked"], self.o["kept"]), (1, True, "done"))
+        self.assertEqual(self.o["signals"], 1)
 
     def test_a_company_without_licensed_products_shows_its_recalls(self):
         self.assertEqual(self.o["noPermits"], 1)
@@ -867,11 +871,11 @@ class DataTest(unittest.TestCase):
         self.assertEqual(self.o["count"][3], 1)                   # 첨가제 칸이 빈 제품은 따로 센다
 
     def test_the_member_is_asked_nothing(self):
-        # 대표 결정: 회원이 하는 일은 회사 등록이고, 누를 수 있는 것은 '확인함' 하나다.
+        # 대표 결정: 회원이 하는 일은 회사 등록이다(12-30 '확인함'도 뺐다).
         for word in ("answer", "report", "asks", "radio", "textarea", '"date"', "제출함", "미제출", "해당 아님", "맞지 않음"):
             self.assertNotIn(word, UI, word)
         self.assertNotIn("member_answer", LIVE_JS)
-        self.assertEqual(UI.count("D.check("), 1)
+        self.assertEqual(UI.count("D.check("), 0)
 
     def test_matching_is_by_whole_name_and_active_products(self):
         self.assertEqual(self.o["dex"], [])
@@ -919,11 +923,8 @@ class DataTest(unittest.TestCase):
         d = lambda n: (datetime.now(timezone(timedelta(hours=9))) + timedelta(days=n)).date().isoformat()
         self.assertEqual(self.o["term"], [[["product"] * 3, d(3), [[True, False], [True], [True]]], [["name"], d(16), [[False], [False, None]]]])
 
-    def test_a_failed_save_changes_nothing(self):
-        self.assertEqual(self.o["unsaved"], ["rejected", True])
-        self.assertEqual(self.o["checked"], [True, "전에 적은 글", False, "open"])
-        self.assertIn("저장하지 못했습니다", UI)
-        self.assertIn("저장하지 못함: ", UI)
+    def test_notes_are_not_read(self):
+        self.assertEqual(self.o["notes"], [0, 0])
 
     def test_a_source_without_a_check_time_is_not_an_outage(self):
         self.assertEqual(self.o["fixed"], [False, "2999"])
@@ -1031,6 +1032,98 @@ class IngredientMatchParityTest(unittest.TestCase):
           const h = P.judge({match: c.match}, P.product({item_seq: '1', item_name: '가상정', cancel_name: '정상', main_ingr_raw: c.main, ingr_raw: c.ingr}));
           return !!h && h.field !== 'blank'; })));""" % json.dumps(cases, ensure_ascii=False))
         self.assertEqual(got, [c["hit"] for c in cases], [c["why"] for c, g in zip(cases, got) if g != c["hit"]])
+
+
+MOVE = r"""
+const calls = [], store = {}, items = {};
+globalThis.localStorage = {getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; }};
+let uidNow = '';
+const FN = {
+  member_firm_search: a => ({items: [{entp_key: '가상제약', entp_name: '가상제약(주)', total: 2, active: 2, sample_items: ['가상정'], numbers: [{entp_no: '1', entp_name: '가상제약(주)'}]}]}),
+  member_item_list: () => (items[uidNow] || []),
+  member_item_add: a => { items[uidNow] = (items[uidNow] || []).concat(a.p_items.map(x => ({...x, created_at: new Date().toISOString()}))); return a.p_items.length; },
+  member_item_remove: a => 0
+};
+let auth, fail = '';
+globalThis.document = {getElementById: () => ({getAttribute: k => k})};
+globalThis.supabase = {createClient: () => ({
+  auth: {onAuthStateChange: f => { auth = f; }},
+  functions: {invoke: () => Promise.resolve({data: {ok: true}})},
+  rpc: (fn, args) => { calls.push(fn); return fn === fail || !FN[fn] ? Promise.resolve({error: {message: 'no'}}) : Promise.resolve({data: JSON.parse(JSON.stringify(FN[fn](args)))}); }
+})};
+%s
+%s
+%s
+(async () => {
+  const D = GRM_MEMBER_DATA, out = {}, tick = () => new Promise(r => setTimeout(r, 5));
+  const as = async id => { uidNow = id || ''; auth(id ? 'SIGNED_IN' : 'SIGNED_OUT', id ? {user: {id, email: 'x'}} : null); await tick(); };
+  D.onSession(() => {});
+  store['grm-mc-local:u1'] = JSON.stringify({company: {id: '가상제약', name: '가상제약(주)', entps: [{no: '9'}]}, notes: {'n:1': {status: 'done'}}});
+  store['grm-mc-local:u2'] = JSON.stringify({company: {id: '없는회사', name: '없는회사'}});
+  out.local = D.local();
+  await as(null); out.signedOut = D.pending();
+  await as('u1');
+  out.pending = D.pending(); out.untouched = [Object.keys(store).sort(), calls.slice()];   // 보이기만 하고 부르지도 옮기지도 않는다
+  fail = 'member_item_add'; out.failed = await D.moveLocal().then(() => 'ok', () => 'rejected'); out.keptAfterFail = 'grm-mc-local:u1' in store; fail = '';
+  const r = await D.moveLocal(); out.moved = [r.company.id, (await D.registration()).company.entps.map(e => e.no), 'grm-mc-local:u1' in store, D.pending()];
+  out.u2kept = 'grm-mc-local:u2' in store;   // 다른 계정의 칸은 건드리지 않는다
+  await as('u2'); out.u2 = D.pending(); out.u2move = await D.moveLocal().then(() => 'ok', e => e.message); out.u2still = 'grm-mc-local:u2' in store;
+  await D.dropLocal(); out.dropped = ['grm-mc-local:u2' in store, D.pending()];
+  out.fns = [...new Set(calls)].sort();
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node 없음")
+class MoveToAccountTest(unittest.TestCase):
+    """서버 저장(=1) 첫 로그인 — 브라우저 칸의 회사는 회원이 '계정에 저장'을 눌러야만 옮기고, 그 뒤 칸을 비운다."""
+
+    @classmethod
+    def setUpClass(cls):
+        r = subprocess.run([shutil.which("node"), "-"], input=MOVE % (DATA, LIVE_JS, MOVE_JS), capture_output=True, text=True, encoding="utf-8", timeout=60)
+        if r.returncode:
+            raise AssertionError(r.stderr[-1500:])
+        cls.o = json.loads(r.stdout)
+
+    def test_nothing_moves_until_the_member_presses(self):
+        o = self.o
+        self.assertFalse(o["local"])
+        self.assertIsNone(o["signedOut"])
+        self.assertEqual(o["pending"], {"id": "가상제약", "name": "가상제약(주)", "name_en": ""})
+        self.assertEqual(o["untouched"], [["grm-mc-local:u1", "grm-mc-local:u2"], []])
+
+    def test_move_saves_then_empties_the_slot(self):
+        self.assertEqual((self.o["failed"], self.o["keptAfterFail"]), ("rejected", True))   # 실패하면 칸을 지우지 않는다
+        self.assertEqual(self.o["moved"], ["가상제약", ["1"], False, None])   # 칸의 허가번호(9)가 아니라 다시 찾은 줄로 등록
+        self.assertTrue(self.o["u2kept"])
+
+    def test_a_company_not_found_again_is_not_moved(self):
+        self.assertEqual(self.o["u2"]["id"], "없는회사")
+        self.assertEqual((self.o["u2move"], self.o["u2still"]), ("member: company", True))
+        self.assertEqual(self.o["dropped"], [False, None])
+
+    def test_only_registration_functions_are_called(self):
+        self.assertEqual(self.o["fns"], ["member_firm_search", "member_item_add", "member_item_list"])
+        self.assertNotIn("notes", MOVE_JS.split("*/", 1)[1])   # 확인함 기록은 옮기지 않는다
+
+    def test_account_with_a_company_only_offers_delete(self):
+        # 다른 PC 에서 먼저 등록한 계정: 같은 회사면 말없이 비우고, 다른 회사면 '지우기'만(옮기지 않는다).
+        reg = UI[UI.index("function loadRegistration()"):UI.index("adopt();")]
+        self.assertIn("if (p && p.id === company.id) D.dropLocal()", reg)
+        box = UI[UI.index("function staleBox()"):UI.index("function moveBox(mine)")]
+        self.assertIn('T("이 브라우저에 저장한 회사: "', box)
+        self.assertIn("D.dropLocal()", box)
+        self.assertNotIn("moveLocal", box)
+        self.assertIn("out.push(staleBox());", UI)
+
+    def test_screen_asks_only_without_a_registration(self):
+        self.assertIn("company ? staleBox() : moveBox(mine),", UI)
+        self.assertIn('T("계정에 저장", "Save to my account")', UI)
+        self.assertIn('T("저장하지 않고 지우기", "Delete without saving")', UI)
+        body = UI[UI.index("function moveBox(mine)"):UI.index("function search(id")]
+        self.assertNotIn("setTimeout", body)    # 저절로 옮기지 않는다
+        self.assertEqual(body.count("D.moveLocal"), 1)
 
 
 if __name__ == "__main__":

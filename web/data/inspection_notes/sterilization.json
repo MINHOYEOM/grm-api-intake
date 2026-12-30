@@ -13,7 +13,7 @@
       "quotes": [
         { "finding_id": "finding-d7cf362fd77be8d729475683", "raw_signal_id": "rawsig-def6bb22ad0a5ed60bfd520e", "document_id": "45ebc0843df3", "source": "FDA Warning Letter",
           "firm": "Neobiosis, LLC", "date": "2024-06-18",
-          "quote_ko": "귀사 제품과 직접 접촉하는 장비에 사용되는 (b)(4) 멸균공정은 적절히 밸리데이션되지 않았습니다.",
+          "quote_ko": "귀사 제품과 직접 접촉하는 설비에 사용되는 (b)(4) 멸균공정은 적절히 밸리데이션되지 않았습니다.",
           "quote_en": "The (b)(4) sterilization process used for equipment that comes into direct contact with your products has not been adequately validated." },
         { "finding_id": "finding-cc5513cf387a76fa8471de7e", "raw_signal_id": "rawsig-085733c54eb56dc1eec4dbdb", "document_id": "fda483-85330", "source": "FDA 483",
           "firm": "Celltex Therapeutics Corporation", "date": "2024-01-17",
@@ -72,7 +72,7 @@
       "note_ko": "멸균 (b)(4) 의 완전성 시험을 배치마다 하지 않은 점이 이 조항 아래에서 지적됐습니다.",
       "note_en": "Sterilizing (b)(4) not being integrity tested for each batch was cited under this provision." },
     { "key": "21 CFR 211.160(b)", "finding_id": "finding-c21c8518742d85ca52fa94e6", "firm": "CareFusion 213, LLC", "date": "2026-05-05",
-      "quote_ko": "귀사는 구성 성분, 의약품 용기, 마개, 공정 중 물질, 표시사항, 의약품이 확인시험(identity), 함량(strength), 품질, 순도에 관한 적절한 기준에 부합하도록 보장하기 위한, 과학적으로 타당하고 적절한 규격, 표준, 샘플링 계획, 시험 절차를 포함하는 시험실 관리를 수립하지 않았다",
+      "quote_ko": "귀사는 원료, 의약품 용기, 마개, 공정 중 물질, 표시자재 및 의약품이 적절한 동일성, 함량, 품질 및 순도 기준에 적합함을 보장하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 검체 채취 계획 및 시험 절차를 포함하는 시험실 관리를 수립하지 않았다",
       "quote_en": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity",
       "note_ko": "멸균 공정에 쓰는 자체 제조 생물학적 지시제의 포자 개체수를 확인하지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "Spore population was not verified on in-house prepared biological indicators used in the sterilization process." },

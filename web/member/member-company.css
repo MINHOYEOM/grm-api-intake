@@ -40,13 +40,12 @@
 .mc-ok:hover{border-color:var(--ink)}
 .mc-ok[aria-pressed=true]{background:var(--soft)}.mc-ok[aria-pressed=true] .ti{color:var(--ink)}
 .mc button:disabled{opacity:.6;cursor:default}
-.mc-okw{text-align:right}
 .mc-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:20px;border:1px solid var(--line-2);border-radius:var(--rad-s);background:none;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
 .mc-more:hover{border-color:var(--ink)}
 /* 머리 */
 .mc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 40px}
 .mc-top>div{min-width:0;max-width:100%}
-@media(min-width:641px){.mc-sh{flex-wrap:nowrap}.mc-sh>.mc-okw{flex:none}}
+@media(min-width:641px){.mc-sh{flex-wrap:nowrap}}
 .mc-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-size:15px;color:var(--muted);padding-top:14px}
 .mc-priv{display:inline-flex;align-items:center;gap:7px;font-size:13.5px}.mc-priv .ti{font-size:16px}
 .mc-kind{font-size:14px;color:var(--coral-2);font-weight:600;margin-bottom:12px}
@@ -69,7 +68,7 @@
 section:empty{display:none}
 /* 시그널 한 줄 */
 .mc-list{border-top:1px solid var(--line-2)}
-.mc-k{display:grid;grid-template-columns:9.25em minmax(0,1fr) auto;gap:0 32px;padding:34px 0 38px;border-bottom:1px solid var(--line);align-items:start}
+.mc-k{display:grid;grid-template-columns:9.25em minmax(0,1fr);gap:0 32px;padding:34px 0 38px;border-bottom:1px solid var(--line);align-items:start}
 .mc-hot{background:var(--coral-tint);padding:34px 28px 38px;border-bottom:0}
 .mc-d b{display:block;font-size:19px;font-weight:600;color:var(--ink);line-height:1.5}
 .mc-d span{font-size:14.5px;color:var(--muted)}
@@ -150,6 +149,7 @@ section:empty{display:none}
 .mc-cand b{font-size:18px;font-weight:600;color:var(--ink)}
 .mc-cand small{font-size:14.5px}
 .mc-end{margin-top:64px;padding-top:18px;border-top:1px solid var(--line-2)}
+.mc-move{margin:40px 0 48px}.mc-move p{margin:12px 0 0;font-size:17px}.mc-mvb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
 .mc-ends{margin-top:64px;border-top:1px solid var(--line-2)}.mc-ends .mc-fold{border-bottom:1px solid var(--line)}.mc-ends summary{padding:16px 0;color:var(--ink)}
 /* 알림 메일 */
 .mc-bell .mc-ok{margin-top:20px;max-width:100%;white-space:normal}

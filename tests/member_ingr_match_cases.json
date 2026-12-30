@@ -20,6 +20,10 @@
     {"why": "첨가제 이름", "match": {"excipients": ["정제수"]}, "main": "", "ingr": "[M300]정 제 수|[M301]글리세린", "hit": true},
     {"why": "첨가제 규칙에 주성분만", "match": {"excipients": ["정제수"]}, "main": "[M300]정제수", "ingr": "[M301]글리세린", "hit": false},
     {"why": "계열 규칙 + 코드", "match": {"families": [{"stems": ["가상계열"]}], "codes": ["M555"]}, "main": "", "ingr": "[M555]무엇", "hit": true},
+    {"why": "운영 이름 — 등급 붙은 옛 이름", "match": "carbomer", "main": "", "ingr": "[M203841]카르보머934P", "hit": true},
+    {"why": "운영 이름 — 오타 줄기", "match": "carbomer", "main": "", "ingr": "[M269097]카보머호머폴리머", "hit": true},
+    {"why": "운영 이름 — 코폴리머는 줄기 목록에 없음", "match": "carbomer", "main": "", "ingr": "[M243409]카보머코폴리머", "hit": false},
+    {"why": "운영 이름 — 카르복시메틸셀룰로오스", "match": "carbomer", "main": "", "ingr": "[M223374]카르복시메틸셀룰로오스칼슘|[M244062]카르복시메틸셀룰로오스 나트륨", "hit": false},
     {"why": "빈 조각", "match": "carbomer", "main": "", "ingr": "||[M002]정제수| |", "hit": false}
   ]
 }

@@ -309,8 +309,32 @@
       });
     }
     put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only")) : null))),
+      company ? null : moveBox(mine),
       search("mc-co", T("회사 이름", "Company name in Korean"), input),
       err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
+  }
+  // 이 브라우저에만 저장했던 회사 — 회원이 누를 때만 계정으로 옮기거나 지운다. 누르지 않으면 그대로 둔다.
+  function moveBox(mine) {
+    var p = D.pending();
+    if (!p) return null;
+    var err = el("p", { "class": "mc-err", role: "alert" }), busy = false, who = user, b1, b2;
+    function run(fn, ok, fail) {
+      if (busy) return;
+      busy = true; b1.disabled = b2.disabled = true; err.textContent = "";
+      fn().then(function (r) { if (who !== user) return; ok(r); }, function () {
+        if (who !== user) return;
+        busy = false; b1.disabled = b2.disabled = false; err.textContent = fail;
+      });
+    }
+    b1 = button("mc-ok", T("계정에 저장", "Save to my account"), function () {
+      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); if (mine === turn) go("signals"); },
+        T("옮기지 못했습니다. 아래에서 회사를 찾아 등록해 주세요", "Could not move it. Find the company below and add it"));
+    });
+    b2 = button("mc-lnk", T("저장하지 않고 지우기", "Delete without saving"), function () {
+      run(D.dropLocal, function () { if (mine === turn) show(); }, T("지우지 못했습니다", "Could not delete"));
+    });
+    return el("section", { "class": "mc-sec mc-move" }, el("h2", null, T("이 브라우저에 저장한 회사", "Company saved in this browser")),
+      el("p", null, ko("b", "", cname(p))), el("div", { "class": "mc-mvb" }, b1, b2), err);
   }
   function search(id, label, input) { return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), base()); }
   // 받는 허가 자료의 범위. 검색 결과가 없을 때도 그대로 보인다.

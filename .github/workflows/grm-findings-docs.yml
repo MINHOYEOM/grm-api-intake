@@ -76,6 +76,8 @@ jobs:
       NCR_NOTES_PATH: web/data/ncr_doc_notes.json
       # [원문 번호 2026-12-29] 지적의 원문 차례·번호(findings 표 · anon). 실패하면 지난 파일 유지.
       FINDING_ORDER_PATH: web/data/finding_order.json
+      # [12-30] 조항 화면의 고른 사례 — 구절이 그대로면 지문만 새로 적어 같은 PR 에 넣는다(findings_quote_audit.py --restamp-picks).
+      CASE_PICKS_PATH: web/data/clause_case_picks.json
       # [12-22] findings_docs.json 에서 파생되는 커밋 정본(clause_eu_findings.py). 정본만 바꾸고 이걸 안 다시 만들면
       # tests/test_clause_eu_findings.py 신선도 검사가 PR 을 빨갛게 한다(#2337 이 그렇게 12-16 이후 멈췄다).
       EU_FINDINGS_PATH: web/data/clauses/eu_gmp_findings.json
@@ -187,7 +189,7 @@ jobs:
         run: |
           set -euo pipefail
           python -X utf8 findings_quote_audit.py --report "$RUNNER_TEMP/quote-audit.md" \
-            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" || status=$?
+            --json "$RUNNER_TEMP/quote-audit.json" --clause-report "$RUNNER_TEMP/clause-picks.md" --restamp-picks || status=$?
           cat "$RUNNER_TEMP/quote-audit.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/clause-picks.md" >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"
@@ -205,7 +207,7 @@ jobs:
       - name: Detect meaningful changes
         id: changes
         run: |
-          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$CASE_PICKS_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -245,7 +247,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" web/tests/golden
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$NCR_NOTES_PATH" "$FINDING_ORDER_PATH" "$CASE_PICKS_PATH" "$EU_FINDINGS_PATH" "$DOC_AFTERMATH_PATH" web/tests/golden
           git commit -m "chore: refresh findings document pages"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '.totals | "문서 \(.documents)건 · 지적 \(.findings)건"' "$DATA_PATH")

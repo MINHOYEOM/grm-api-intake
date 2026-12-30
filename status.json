@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T14:07:10Z",
+ "generated_at": "2026-12-30T14:36:35Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52770011965,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T14:27:50Z",
+    "updatedAt": "2026-12-30T14:36:22Z",
+    "headBranch": "claude/member-signal-mhra-1230",
+    "displayTitle": "회원 시그널 참고 규제: 영국 MHRA 안전성 안내 (243)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52770011965"
+   },
+   {
+    "databaseId": 52769264805,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T14:23:34Z",
+    "updatedAt": "2026-12-30T14:29:03Z",
+    "headBranch": "claude/member-home-1230",
+    "displayTitle": "마이페이지 첫 화면: 종류 거르기, 90일 안의 기한과 처분, 같은 고시 묶기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52769264805"
+   },
+   {
+    "databaseId": 52768677927,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T14:20:17Z",
+    "updatedAt": "2026-12-30T14:31:03Z",
+    "headBranch": "main",
+    "displayTitle": "회원 시그널 참고 규제: EMA 안전성 신호 권고 (242) (#2970)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52768677927"
+   },
+   {
     "databaseId": 52764749549,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "회원 화면: 실제 자료로 써 보고 찾은 흠 고치기 (#2971)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52764189498"
-   },
-   {
-    "databaseId": 52762241263,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T13:42:37Z",
-    "updatedAt": "2026-12-30T13:47:48Z",
-    "headBranch": "claude/member-home-1230",
-    "displayTitle": "마이페이지 첫 화면: 종류 거르기, 90일 안의 기한과 처분, 같은 고시 묶기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52762241263"
-   },
-   {
-    "databaseId": 52760446425,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T13:31:53Z",
-    "updatedAt": "2026-12-30T13:37:55Z",
-    "headBranch": "claude/member-real-data-1230",
-    "displayTitle": "회원 화면: 실제 자료로 써 보고 찾은 흠 고치기",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52760446425"
-   },
-   {
-    "databaseId": 52756645682,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T13:09:17Z",
-    "updatedAt": "2026-12-30T13:15:02Z",
-    "headBranch": "claude/member-signal-prac-1230",
-    "displayTitle": "회원 시그널 참고 규제: EMA 안전성 신호 권고 (242)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52756645682"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52770587220,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T14:31:05Z",
+    "updatedAt": "2026-12-30T14:35:22Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52770587220"
+   },
+   {
     "databaseId": 52766273837,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52750925594"
-   },
-   {
-    "databaseId": 52747007817,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T12:09:47Z",
-    "updatedAt": "2026-12-30T12:11:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52747007817"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 52769577219,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-30T14:25:21Z",
+    "updatedAt": "2026-12-30T14:26:53Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52769577219"
+   },
+   {
     "databaseId": 52548287478,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51952820053"
-   },
-   {
-    "databaseId": 51795582849,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-25T13:54:41Z",
-    "updatedAt": "2026-12-25T14:33:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51795582849"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

@@ -28,15 +28,65 @@ def not_applied(_key):
 
 
 class FakeDb:
-    def __init__(self, state=None, loaded=()):
+    def __init__(self, state=None, loaded=(), drafts=()):
+        self.old_drafts = list(drafts)
         self.st, self.done, self.sent, self.off, self.saved = state or {}, set(loaded), [], [], None
 
     def state(self): return self.st
     def set_state(self, s): self.saved = s
     def permits(self): return PERMITS
     def loaded(self): return self.done
+    def drafts(self): return self.old_drafts
     def load(self, sig, backfill): self.sent += [(s, backfill) for s in sig]; return {"new": len(sig)}
     def rpc(self, fn, body): self.off.append(body); return 0
+
+
+LAW = "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"
+ROWS = "\n의약품 병용금기 성분 등의 지정에 관한 규정 일부를 다음과 같이 개정한다.\n별표 3에 연번 5를 다음과 같이 신설한다.\n5\nClobazam\n2등급"
+DRAFT = doc(LAW + "(안) 행정예고(식품의약품안전처 공고 제2026-292호)", "의견이 있는 단체 또는 개인은 2026년 7월 9일까지 다음 사항을" + ROWS,
+            id="data0009-1", kind="legislative-notice", date="2026-06-19", url="https://www.mfds.go.kr/brd/m_209/view.do?seq=1")
+FINAL = doc(LAW, "(1) 행정예고(’26. 6. 19 .∼’26. 7. 9.) (2) 규제심사 비대상" + ROWS,
+            id="data0008-1", kind="notice-final", date="2026-07-21", url="https://www.mfds.go.kr/brd/m_207/view.do?seq=1")
+
+
+class Drafts(unittest.TestCase):
+    def go(self, docs, **k):
+        return Run.go(self, FakeDb(**k), readers={"board": lambda s, t, skip: ([d for d in docs if not skip(d)], []), "stored": lambda s: []})
+
+    def test_draft_alone_says_so(self):
+        db, _out = self.go([DRAFT])
+        s = db.sent[0][0]["signal"]
+        self.assertEqual((s["kind"], s["kind_en"]), ("행정예고, 성분별 주의정보", "Draft notice, ingredient-specific cautions"))
+        self.assertEqual(s["match_rule"]["draft"], {"law": "의약품병용금기성분등의지정에관한규정", "from": "2026-06-19", "until": "2026-07-09"})
+
+    def test_draft_folds_under_its_final(self):
+        same_day = self.go([DRAFT, FINAL])
+        before = self.go([FINAL], drafts=[(r.consultation(DRAFT), a.draft_ref(DRAFT))], loaded=["data0009-1"])
+        for db, out in (same_day, before):
+            self.assertEqual([s["signal"]["id"] for s, _b in db.sent], ["auto:data0008-1"])
+            self.assertEqual([(x["date"], x.get("id")) for x in db.sent[0][0]["signal"]["refs"]], [("2026-07-21", None), ("2026-06-19", "auto:data0009-1")])
+            self.assertEqual(out["drafts_folded"], 1)
+
+    def test_folded_draft_is_not_read_again(self):
+        db = a.Db("https://x", "k", http=mock.Mock())
+        row = {"id": "auto:data0008-1", "match_rule": {"version": a.RULE_VERSION}, "refs": [{"text": "고시"}, a.draft_ref(DRAFT)]}
+        db.http.get.return_value = mock.Mock(status_code=200, json=mock.Mock(return_value=[row]))
+        self.assertEqual(db.loaded(), {"data0008-1", "data0009-1"})
+
+    def test_period_without_the_second_year(self):
+        d = doc("「마약류의 오남용 방지를 위한 조치기준」 일부개정고시(제2026-35호, 2026.4.29.)", "1) 행정예고(2026. 4. 7. ～ 4. 27.) 결과, 반대 의견 없음", kind="notice-final")
+        self.assertEqual(r.consultation(d), {"law": "마약류의오남용방지를위한조치기준", "from": "2026-04-07", "until": "2026-04-27"})
+
+    def test_uncertain_pair_stays_apart(self):
+        rep = lambda d, x, y: r.Doc(**{**vars(d), "text": d.text.replace(x, y)})          # noqa: E731
+        for name, docs in {"의견 마감일이 다르다": [DRAFT, rep(FINAL, "7. 9.", "7. 19.")], "예고한 날이 다르다": [DRAFT, rep(FINAL, "6. 19", "6. 18")],
+                           "고시에 예고 기간이 없다": [DRAFT, rep(FINAL, "행정예고", "예고")],
+                           "예고가 두 번 적혔다": [DRAFT, rep(FINAL, "규제심사", "행정예고(’26. 5. 1.∼’26. 5. 9.)")],
+                           "규정이 다르다": [r.Doc(**{**vars(DRAFT), "title": DRAFT.title.replace("에 관한 규정", "에 관한 기준")}), FINAL],
+                           "맞는 예고가 둘": [DRAFT, r.Doc(**{**vars(DRAFT), "id": "data0009-2"}), FINAL],
+                           "맞는 고시가 둘": [DRAFT, FINAL, r.Doc(**{**vars(FINAL), "id": "data0008-2"})]}.items():
+            db, out = self.go(docs)
+            self.assertEqual((len(db.sent), out["drafts_folded"]), (len(docs), 0), name)
 
 
 class Run(unittest.TestCase):

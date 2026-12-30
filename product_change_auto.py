@@ -287,8 +287,33 @@ def envelope(signal: dict[str, Any], targets: list[tuple[str, Iterable[str]]]) -
 _ORG = {"MFDS": ("식약처", "MFDS"), "EMA": ("EMA", "EMA"), "Federal Register": ("FDA", "FDA")}
 
 
-def to_signal(doc: Doc, res: Result) -> dict[str, Any]:
-    """제목·날짜·주소·요약은 원문 그대로. 새 문장을 만들지 않는다."""
+def ref_of(doc: Doc) -> dict[str, Any]:
+    return {"org": _ORG[doc.source][0], "org_en": _ORG[doc.source][1], "text": re.sub(r"\s+", " ", doc.title).strip(), "date": doc.date, "url": doc.url}
+
+
+def pair_drafts(finals: Iterable[Doc], drafts: Iterable[tuple[dict[str, str], dict[str, Any]]]) -> dict[str, dict[str, Any]]:
+    """{고시 번호: 그 예고의 refs 줄}. 규정 이름, 예고한 날, 의견 마감일이 고시문에 적힌 것과 모두 같고 서로 하나뿐일 때만."""
+    by: dict[tuple, dict[str, dict[str, Any]]] = defaultdict(dict)
+    for c, ref in drafts:
+        if c:
+            by[(c["law"], c["from"], c["until"])][ref["id"]] = ref
+    out, used = {}, defaultdict(list)
+    for d in finals:
+        c = rules.consultation(d) if d.kind != rules.DRAFT_KIND else {}
+        hit = by.get((c["law"], c["from"], c["until"]), {}) if c else {}
+        if len(hit) == 1:
+            ref = next(iter(hit.values()))
+            out[d.id] = ref
+            used[ref["id"]].append(d.id)
+    return {k: v for k, v in out.items() if len(used[v["id"]]) == 1}
+
+
+def draft_ref(doc: Doc) -> dict[str, Any]:
+    return {**ref_of(doc), "id": f"auto:{doc.id}", "draft": True}
+
+
+def to_signal(doc: Doc, res: Result, draft: dict[str, Any] | None = None) -> dict[str, Any]:
+    """제목·날짜·주소·요약은 원문 그대로. 새 문장을 만들지 않는다. draft: 이 고시의 예고(따로 세지 않고 근거 줄에 붙는다)."""
     english = doc.source != "MFDS"
     title = re.sub(r"\s+", " ", doc.title).strip()
     sig: dict[str, Any] = {
@@ -297,6 +322,11 @@ def to_signal(doc: Doc, res: Result) -> dict[str, Any]:
         "summary": res.summary, "summary_en": res.summary if english and res.summary else None,
         "published": doc.date, "url": doc.url, "source_name": "규제 공고 자동 연결",
         "match_rule": {"rule": res.rule, "version": RULE_VERSION, **({"role": role(res)} if role(res) else {})}}
+    if doc.kind == rules.DRAFT_KIND:
+        sig["kind"], sig["kind_en"] = f"행정예고, {res.label[0]}", f"Draft notice, {res.label[1][:1].lower()}{res.label[1][1:]}"
+        sig["match_rule"]["draft"] = rules.consultation(doc)
+    if draft:
+        sig["refs"] = [ref_of(doc), draft]
     if res.kind_code == "reevaluation":
         sig["stages"] = res.stages                      # 제출 기한만 stages 로(화면의 '제출 기한' 묶음·기한 알림)
     elif res.stages and res.stages[0].get("due"):
@@ -362,9 +392,16 @@ class Db:
         return build_permits(rows, codes)
 
     def loaded(self) -> set[str]:
-        """지금 규칙으로 이미 넣은 글(끈 것 포함). 다시 받지 않는다."""
-        rows = self.all("mfds_member_signal", "id", "id,match_rule", origin="eq.auto")
-        return {r["id"][5:] for r in rows if (r.get("match_rule") or {}).get("version") == RULE_VERSION}
+        """지금 규칙으로 이미 넣은 글(끈 것, 고시에 붙은 예고 포함). 다시 받지 않는다."""
+        rows = self.all("mfds_member_signal", "id", "id,match_rule,refs", origin="eq.auto")
+        rows = [r for r in rows if (r.get("match_rule") or {}).get("version") == RULE_VERSION]
+        return {i[5:] for r in rows for i in [r["id"], *(x["id"] for x in r.get("refs") or [] if x.get("draft"))]}
+
+    def drafts(self) -> list[tuple[dict[str, str], dict[str, Any]]]:
+        """앞서 넣은 행정예고. 고시는 예고보다 몇 주 뒤에 나와 같은 날 읽히지 않는다."""
+        rows = self.all("mfds_member_signal", "id", "id,src,src_en,title,published,url,match_rule", origin="eq.auto", **{"match_rule->draft": "not.is.null"})
+        return [(r["match_rule"]["draft"], {"org": r["src"], "org_en": r["src_en"], "text": r["title"], "date": r["published"],
+                                            "url": r["url"], "id": r["id"], "draft": True}) for r in rows]
 
     def load(self, signals: list[dict[str, Any]], backfill: bool) -> dict[str, int]:
         tot = {"new": 0, "changed": 0, "same": 0}
@@ -469,13 +506,16 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
             auto.append((d, r))
         elif r.verdict == "hold" and d.id not in reviewed:
             held.append((d, r))
+    paired = pair_drafts([d for d, _r in auto], [(rules.consultation(d), draft_ref(d)) for d in docs if d.kind == rules.DRAFT_KIND] + db.drafts())
+    folded = {ref["id"][5:] for ref in paired.values()}
+    auto, held = [x for x in auto if x[0].id not in folded], [x for x in held if x[0].id not in folded]
     if len(auto) > MAX_AUTO and not backfill:
         for d, r in auto:
             r.why = f"하루에 {len(auto)}건이 걸렸다. 원천이나 규칙을 먼저 본다"
         held, auto = held + auto, []
     if auto and not screen_ready():
         out["error"] = "회원 화면이 auto 표시를 아직 읽지 않는다"
-    signals = [to_signal(d, r) for d, r in auto]
+    signals = [to_signal(d, r, paired.get(d.id)) for d, r in auto]
 
     due: list[dict[str, Any]] = []
     try:
@@ -487,7 +527,7 @@ def run(db: Db, *, apply: bool, backfill: bool = False, days: int = LOOKBACK, to
         src["renewal"] = {**src.get("renewal", {}), "late": why(e)}
 
     out.update(read=len(docs), auto=[{"id": d.id, "rule": r.rule, "items": len(r.targets), "unlinked": len(r.unlinked)} for d, r in auto],
-               held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
+               drafts_folded=len(folded), held=[d.id for d, _r in held], renewal={"signals": len(due), "items": sum(len(s["targets"]) for s in due),
                                                         "late": src["renewal"].get("late", "")})
     if apply and not out["error"]:
         out["loaded"] = db.load(signals, backfill)

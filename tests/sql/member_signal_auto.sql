@@ -136,6 +136,16 @@ select t.ok(t.item('auto:old') is not null, '다른 묶음은 그대로');
 select public.mfds_member_signal_auto_load(t.sig('auto:renewal:2027-03-31',
   '{"kind_code":"renewal","stages":[{"key":"renewal","due":"2027-03-31","label":"갱신신청기한"}]}', array['300000001']));
 select t.ok(t.item('auto:renewal:2027-03-31') is not null, '다시 생기면 켜진다');
+-- 행정예고: 고시가 들어오면 고시의 근거 줄로 옮겨 가고 따로 뜨지 않는다. 고시가 먼저 들어와도 같다
+select public.mfds_member_signal_auto_load(t.sig('auto:draft-1', '{"kind":"행정예고, 성분별 주의정보"}', array['300000001']));
+select t.ok(t.item('auto:draft-1') @> '{"kind":"행정예고, 성분별 주의정보"}', '예고만 있을 때는 예고가 뜬다');
+select public.mfds_member_signal_auto_load(t.sig('auto:final-1', '{"refs":[{"text":"고시"},{"id":"auto:draft-1","draft":true,"text":"예고"}]}', array['300000001']));
+select t.ok(t.item('auto:draft-1') is null and t.item('auto:final-1') -> 'refs' -> 1 ->> 'text' = '예고', '고시 아래로 접힌다');
+select public.mfds_member_signal_auto_load(t.sig('auto:draft-1', '{}', array['300000001']));
+select public.mfds_member_signal_auto_load(t.sig('auto:final-2', '{"refs":[{"id":"auto:draft-2","draft":true,"text":"예고"}]}', array['300000001']));
+select public.mfds_member_signal_auto_load(t.sig('auto:draft-2', '{}', array['300000001']));
+select t.ok(t.item('auto:draft-1') is null and t.item('auto:draft-2') is null, '늦게 들어온 예고도 켜지지 않는다');
+select t.ok(t.item('auto:old') is not null and t.item('auto:final-2') is not null, '다른 시그널은 그대로');
 -- 정본 적재는 저절로 이은 것이 있어도 그대로 돌고, 셈에도 넣지 않는다
 select t.ok((public.mfds_member_signal_load(:'payload'::jsonb)) @> '{"targets_changed":0}', '정본 적재');
 select t.ok(not exists (select 1 from jsonb_array_elements(public.mfds_member_signal_counts()) c where c ->> 'id' like 'auto:%'), '정본 셈');

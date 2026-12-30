@@ -802,6 +802,37 @@ def _leftover(doc: Doc, res: Result) -> Result:
     return Result("hold", "topic", f"제품을 짚는 이름이 없다: {', '.join(hit['topics'])}") if hit else res
 
 
+# ── 행정예고와 고시 ──────────────────────────────────────────────────────────────────────────────────────
+DRAFT_KIND = "legislative-notice"
+_DAY = r"[’'‘`]?\s*(\d{2}|\d{4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*"
+_CONSULTED = re.compile(rf"행정예고\s*\(\s*{_DAY}[∼~～–-]\s*{_DAY.replace(r'(\d{2}|\d{4})\s*\.\s*', r'(?:(\d{2}|\d{4})\s*\.\s*)?')}\)")
+_COMMENTS_BY = re.compile(r"의견이 있는.{0,40}?(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*까지")
+
+
+def _law(title: str) -> str:
+    """제목에서 고치는 규정의 이름만(괄호·띄어쓰기 없이). 개정 글이 아니면 빈 글."""
+    m = re.match(r"(.+?)(?:일부|전부)?개정", re.sub(r"[\s「」『』]", "", title))
+    return m.group(1) if m else ""
+
+
+def _iso(y: str, m: str, d: str) -> str:
+    return f"{int(y) + (2000 if len(y) == 2 else 0):04d}-{int(m):02d}-{int(d):02d}"
+
+
+def consultation(doc: Doc) -> dict[str, str]:
+    """예고문은 {규정, 예고한 날, 의견 마감일}, 고시문은 거기 적힌 '행정예고(시작∼끝)'. 하나로 읽히지 않으면 빈 것."""
+    text = re.sub(r"\s+", " ", doc.text)
+    if doc.kind == DRAFT_KIND:
+        days = {(doc.date, _iso(*m)) for m in _COMMENTS_BY.findall(text)}
+    else:
+        days = {(_iso(*m[:3]), _iso(m[3] or m[0], *m[4:])) for m in _CONSULTED.findall(text)}   # 끝 날짜에 연도를 적지 않은 글은 시작한 해
+    law = _law(doc.title)
+    if not law or len(days) != 1:
+        return {}
+    start, until = days.pop()
+    return {"law": law, "from": start, "until": until}
+
+
 def judge(doc: Doc, permits: Permits) -> Result:
     title = re.sub(r"\s+", " ", doc.title).strip()
     if doc.source == "Federal Register":

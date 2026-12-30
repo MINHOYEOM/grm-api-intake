@@ -10,6 +10,7 @@
 --   - 제품명·업체명은 보내지 않고 허가 자료에서 채운다.
 --   - 처음 들어온 때(created_at)는 다시 넣어도 그대로다. p_backfill 이면 공고일로 적어 옛 글이 '새 시그널' 메일로 나가지 않는다.
 --   - 끈 시그널(active=false)은 다시 넣어도 켜지지 않는다(갱신 기한 묶음만 예외).
+--   - 고시의 refs 에 적힌 행정예고(draft)는 고시와 같은 순간에 끈다. 나중에 들어와도 켜지지 않는다.
 --   - 갱신 기한(kind_code renewal)은 '새 시그널' 메일로 나가지 않는다(created_at 을 1970년으로). 기한 알림 90·30·7일 전만 나간다.
 -- 메일(225·236)은 고치지 않는다: 이 표와 목록 함수를 그대로 읽는다.
 -- 되돌리기: rollback/237_member_signal_auto_down.sql
@@ -172,28 +173,35 @@ begin
 
     insert into public.mfds_member_signal as m (
       id, origin, kind_code, kind, kind_en, src, src_en, title, title_en, summary, summary_en, published, url,
-      due, due_label, due_label_en, stages, match_by, match_rule, source_name, fingerprint, created_at)
+      due, due_label, due_label_en, stages, refs, match_by, match_rule, source_name, fingerprint, active, created_at)
     values (
       sig.id, 'auto', sig.kind_code, sig.kind, sig.kind_en, sig.src, sig.src_en, sig.title, sig.title_en, coalesce(sig.summary, ''),
       sig.summary_en, sig.published, sig.url, sig.due, sig.due_label, sig.due_label_en, coalesce(sig.stages, '[]'::jsonb),
-      'seqs', coalesce(sig.match_rule, '{}'::jsonb), sig.source_name, sig.fingerprint,
+      coalesce(sig.refs, '[]'::jsonb), 'seqs', coalesce(sig.match_rule, '{}'::jsonb), sig.source_name, sig.fingerprint,
+      -- 이 예고의 고시가 이미 있으면 켜지 않는다
+      not exists (select 1 from public.mfds_member_signal f where f.origin = 'auto' and f.refs @> jsonb_build_array(jsonb_build_object('id', sig.id, 'draft', true))),
       case when sig.kind_code = 'renewal' then to_timestamp(0) when p_backfill then sig.published::timestamp at time zone 'Asia/Seoul' else now() end)
     on conflict (id) do update set
       kind_code = excluded.kind_code, kind = excluded.kind, kind_en = excluded.kind_en, src = excluded.src, src_en = excluded.src_en,
       title = excluded.title, title_en = excluded.title_en, summary = excluded.summary, summary_en = excluded.summary_en,
       published = case when excluded.kind_code = 'renewal' then m.published else excluded.published end,
       url = excluded.url, due = excluded.due, due_label = excluded.due_label,
-      due_label_en = excluded.due_label_en, stages = excluded.stages, match_rule = excluded.match_rule,
+      due_label_en = excluded.due_label_en, stages = excluded.stages, refs = excluded.refs, match_rule = excluded.match_rule,
       source_name = excluded.source_name, fingerprint = excluded.fingerprint
      where (m.kind_code, m.kind, m.kind_en, m.src, m.src_en, m.title, m.title_en, m.summary, m.summary_en,
             case when m.kind_code = 'renewal' then excluded.published else m.published end, m.url,
-            m.due, m.due_label, m.due_label_en, m.stages, m.match_rule, m.source_name, m.fingerprint)
+            m.due, m.due_label, m.due_label_en, m.stages, m.refs, m.match_rule, m.source_name, m.fingerprint)
        is distinct from (excluded.kind_code, excluded.kind, excluded.kind_en, excluded.src, excluded.src_en, excluded.title,
             excluded.title_en, excluded.summary, excluded.summary_en, excluded.published, excluded.url, excluded.due,
-            excluded.due_label, excluded.due_label_en, excluded.stages, excluded.match_rule, excluded.source_name, excluded.fingerprint);
+            excluded.due_label, excluded.due_label_en, excluded.stages, excluded.refs, excluded.match_rule, excluded.source_name, excluded.fingerprint);
 
     -- 갱신 기한 묶음은 품목이 다 빠져 꺼졌다가 다시 생길 수 있다. 그 밖의 끈 시그널은 켜지 않는다.
     update public.mfds_member_signal s set active = true where s.id = sig.id and s.kind_code = 'renewal' and not s.active;
+
+    -- 고시가 들어온 때 그 예고를 끈다. 예고는 고시의 근거 줄(refs)에 남는다. 같은 트랜잭션이라 둘 다 보이거나 둘 다 없는 때가 없다.
+    update public.mfds_member_signal s set active = false
+      from jsonb_array_elements(coalesce(sig.refs, '[]'::jsonb)) x
+     where x @> '{"draft":true}' and s.id = x->>'id' and s.id <> sig.id and s.origin = 'auto' and s.active;
 
     fp := public.mfds_member_signal_fingerprint(sig.id);
     if fp is not distinct from sig.fingerprint

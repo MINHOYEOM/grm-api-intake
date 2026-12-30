@@ -135,6 +135,8 @@ section:empty{display:none}
 .mc-fail{border-top:1px solid var(--line-2);padding-top:44px}.mc-fail h2{padding-bottom:6px}.mc-fail .mc-ok{margin-top:26px}
 /* 등록·찾기 */
 .mc-find{margin-top:48px;max-width:640px}
+.mc-opt{display:flex;align-items:center;gap:10px;margin:28px 0 0;font-size:15px;color:var(--ink)}.mc-opt input{width:18px;height:18px;margin:0;flex:none}.mc-opt label{cursor:pointer}
+.mc-move .mc-opt{margin-top:20px}
 .mc-find label{display:block;font-size:14.5px;font-weight:600;color:var(--ink);padding-bottom:10px}
 .mc-inp{position:relative}
 .mc-base{font-size:14px;line-height:1.6;color:var(--muted);padding-top:10px}

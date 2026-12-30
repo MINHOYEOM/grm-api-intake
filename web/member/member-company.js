@@ -230,6 +230,7 @@
     if (d === null) b = act("mail", T("다시 시도", "Try again"), loadMail);
     else if (d) b = act("mail", mail.busy ? T("저장 중", "Saving") : d.enabled ? T("알림 메일 끄기", "Turn off email alerts") : T("알림 메일 켜기", "Turn on email alerts"),
       function () { if (!mail.busy) setMail(!d.enabled).catch(function () { /* 화면에 이미 알렸다 */ }); });
+    if (b && d && !d.enabled && !mail.busy) b.textContent = T("메일로 받기", "Get email alerts");   // 고르지 않은 회원은 여기서 나중에 켠다
     add(bell, [el("h2", { tabindex: "-1" }, T("알림 메일", "Email alerts")),
       d === undefined ? el("p", { "class": "mc-m" }, T("불러오는 중", "Loading")) : d === null ? el("p", null, T("알림 메일 상태를 확인하지 못했습니다", "Could not check email alerts"))
         : facts([[T("받는 주소", "Sent to"), user && user.email], [T("상태", "Status"), !d.enabled ? T("꺼짐", "Off") : d.reason === "bounce" ? T("반송", "Bounced") : d.reason === "unsubscribed" ? T("수신 거부한 주소", "Unsubscribed address") : T("켜짐", "On")],
@@ -255,7 +256,18 @@
   }
 
   // ── 회사 등록 ─────────────────────────────────────────────
-  // 이름을 치고 '등록' 한 번이면 끝난다. 고르거나 적게 하는 칸은 두지 않는다. 알림 메일은 첫 화면 아래에서만 켜고 끈다.
+  // 이름을 치고 '등록' 한 번이면 끝난다. 알림 메일은 회원이 고른 때만 켠다(처리방침: 수신에 동의한 경우에만 보낸다).
+  // 등록 단추 바로 위의 칸 — 처음엔 고르지 않은 상태, 고르지 않아도 등록된다. 고르지 않은 회원은 첫 화면 아래 '메일로 받기'로 나중에 켠다.
+  // 회사를 바꿀 때·브라우저 저장일 때·이미 켠 회원에게는 칸을 두지 않는다. 켜지 못해도 등록은 남는다(알림 메일 칸에 알린다).
+  function optIn(id) {
+    if (D.local() || (mail.d && mail.d.enabled)) return null;
+    var box = el("input", { type: "checkbox", id: id });
+    return { box: box, row: el("p", { "class": "mc-opt" }, box, el("label", { "for": id }, T("새 규제 소식과 기한을 메일로 받기", "Email me new regulatory updates and deadlines"))) };
+  }
+  function mailOn(want) {
+    if (!want || !want.box.checked || D.local() || (mail.d && mail.d.enabled)) return;
+    setMail(true).catch(function () { /* 알림 메일 칸에 이미 알렸다 */ });
+  }
   function register() {
     var mine = turn, seq = 0, timer, busy = false, list = el("ul", { "class": "mc-cand" }), err = el("p", { "class": "mc-err", role: "alert" });
     var input = el("input", { id: "mc-co", type: "search", autocomplete: "off", spellcheck: "false", maxlength: "80", on: { input: function () {
@@ -288,18 +300,19 @@
     }
     function pick(c, b) {
       if (busy) return;
-      var who = user;
+      var who = user, first = !company;
       busy = true; b.setAttribute("aria-busy", "true"); b.textContent = T("저장 중", "Saving"); err.textContent = "";
       D.register(c.id).then(function (r) {
         if (who !== user) return;
         company = r.company; reg = "ok"; filter = blankFilter();
+        if (first) mailOn(want);
         if (mine === turn) go("signals");
       }).catch(function () {
         busy = false; b.removeAttribute("aria-busy"); b.textContent = T("등록", "Add");
         err.textContent = T("등록하지 못했습니다", "Could not register");
       });
     }
-    var off = null;
+    var off = null, want = company ? null : optIn("mc-opt-reg");
     if (company) {
       off = button("mc-lnk", T("등록 해제", "Remove registration"), function () {
         if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = D.local() ? T(cname(company) + " 등록 지우기", "Delete " + cname(company)) : T(cname(company) + " 등록과 알림 메일 설정 지우기", "Delete " + cname(company) + " and email alert settings"); return; }
@@ -308,10 +321,11 @@
           .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제하지 못했습니다. 다시 시도", "Could not remove. Try again"); });
       });
     }
-    put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only")) : null))),
+    put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only"))
+        : null))),
       company ? staleBox() : moveBox(mine),
       search("mc-co", T("회사 이름", "Company name in Korean"), input),
-      err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
+      want ? want.row : null, err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
   }
   // 계정에 이미 회사가 있는데 이 브라우저 칸에 다른 회사가 남았다 — 옮기지 않고 지우기만 보인다.
   function staleBox() {
@@ -331,7 +345,7 @@
   function moveBox(mine) {
     var p = D.pending();
     if (!p) return null;
-    var err = el("p", { "class": "mc-err", role: "alert" }), busy = false, who = user, b1, b2;
+    var err = el("p", { "class": "mc-err", role: "alert" }), busy = false, who = user, b1, b2, want = optIn("mc-opt-mv");
     function run(fn, ok, fail) {
       if (busy) return;
       busy = true; b1.disabled = b2.disabled = true; err.textContent = "";
@@ -341,14 +355,14 @@
       });
     }
     b1 = button("mc-ok", T("계정에 저장", "Save to my account"), function () {
-      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); if (mine === turn) go("signals"); },
+      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); mailOn(want); if (mine === turn) go("signals"); },
         T("옮기지 못했습니다. 아래에서 회사를 찾아 등록해 주세요", "Could not move it. Find the company below and add it"));
     });
     b2 = button("mc-lnk", T("저장하지 않고 지우기", "Delete without saving"), function () {
       run(D.dropLocal, function () { if (mine === turn) show(); }, T("지우지 못했습니다", "Could not delete"));
     });
     return el("section", { "class": "mc-sec mc-move" }, el("h2", null, T("이 브라우저에 저장한 회사", "Company saved in this browser")),
-      el("p", null, ko("b", "", cname(p))), el("div", { "class": "mc-mvb" }, b1, b2), err);
+      el("p", null, ko("b", "", cname(p))), want ? want.row : null, el("div", { "class": "mc-mvb" }, b1, b2), err);
   }
   function search(id, label, input) { return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), base()); }
   // 받는 허가 자료의 범위. 검색 결과가 없을 때도 그대로 보인다.

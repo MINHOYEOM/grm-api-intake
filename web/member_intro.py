@@ -2,7 +2,7 @@
 
 GRM_MEMBER_COMPANY 가 켜진 빌드에서만 render.py 가 쓴다. 꺼진 빌드에는 배너도 화면도 링크도 없다.
 칸 이름은 마이페이지(web/member/member-company.js)의 T(국문, 영문)와 같다 — tests/test_member_intro.py 가 견준다.
-지금 되는 것만 적는다. 알림 메일과 다른 회사 사례는 켜진 뒤 signals 에 줄로 더한다.
+지금 되는 것만 적는다. 알림 메일은 켜진 뒤 더한다. signals 는 등록한 회사의 것, cases 는 다른 회사의 것(236)이다.
 회사와 제품은 가상이고, 그림마다 '예시 화면'을 붙인다.
 """
 from __future__ import annotations
@@ -47,9 +47,11 @@ _KO: dict[str, Any] = {
                          ("포장단위", "500밀리리터/병"), ("성상", "흰색의 균질한 현탁액"), ("허가일", "2005-04-18")]),
     "signals": [("회수·처분", "2026-12-18", "예시현탁액 회수", "함량 부적합, 제조번호 SB24011", "식약처"),
                 ("회수·처분", "2026-12-10", "제조업무정지 1개월", "2027-01-11 ~ 2027-02-10, 예시정 5밀리그램", "식약처"),
+                ("회수·처분", "2026-10-22", "마약류 취급업무정지 1개월", "2026-11-09 ~ 2026-12-08", "식약처"),
                 ("실사", "2026-11-20", "예시제약 GMP 실사", "제조소 예시제약 1공장, 지적 3건", "식약처"),
                 ("기한", "2027-03-31", "재평가 결과보고서", "예시현탁액, 예시정 5밀리그램", "식약처"),
                 ("원료 규제", "2026-08-01", "카보머 934·934P·940·941·1342 각조의 USP 수재 삭제", "카보머가 든 제품 2개", "USP")],
+    "cases": [("다른 회사 사례", "2026-11-27", "회수 4건, 업체 3곳", "등록한 회사 제품과 주성분·제형이 같은 제품, 최근 12개월, 최근 사유: 용출 부적합", "식약처")],
     "end": "회원가입 뒤 마이페이지에서 등록합니다",
 }
 _EN: dict[str, Any] = {
@@ -86,9 +88,12 @@ _EN: dict[str, Any] = {
                                     ("Pack size", "500 mL bottle"), ("Appearance", "White, homogeneous suspension"), ("Licensed", "2005-04-18")]),
     "signals": [("Recalls and actions", "2026-12-18", "예시현탁액 recall", "Failed assay, lot SB24011", "MFDS"),
                 ("Recalls and actions", "2026-12-10", "One-month manufacturing suspension", "2027-01-11 to 2027-02-10, 예시정 5밀리그램", "MFDS"),
+                ("Recalls and actions", "2026-10-22", "One-month suspension of narcotics handling", "2026-11-09 to 2026-12-08", "MFDS"),
                 ("Inspection", "2026-11-20", "GMP inspection of 예시제약", "Site: 예시제약 1공장, 3 observations", "MFDS"),
                 ("Deadline", "2027-03-31", "Re-evaluation study report", "예시현탁액, 예시정 5밀리그램", "MFDS"),
                 ("Ingredient rule", "2026-08-01", "USP omission of Carbomer 934, 934P, 940, 941 and 1342", "2 products with carbomer", "USP")],
+    "cases": [("Cases at other companies", "2026-11-27", "4 recalls, 3 companies",
+               "Same active ingredients and form as a product of the added company, past 12 months, latest reason: failed dissolution", "MFDS")],
     "end": "Create an account, then add the company on My page",
 }
 _HANGUL = re.compile(r"[가-힣]+(?:[ \d]+[가-힣]+)*")

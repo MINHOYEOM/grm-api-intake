@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""회원 시그널 알림 메일 — 하루 한 통, 건수와 마이페이지 주소만(LLM 0, 기본 꺼짐).
+"""회원 시그널 알림 메일 — 하루 한 통, 등록 회사에 이어진 소식 줄과 마이페이지 주소(LLM 0, 기본 꺼짐).
 
 언제: 새 시그널이 나온 날, 기한 90·30·7일 전, 기한이 지난 다음 날(한 번).
 회원에게 묻지 않는다. 제품이 공고 대상이면 해당할 수 있는 기한 날짜를 모두 센다(mfds_reeval.deadlines 의 tracks.
@@ -10,8 +10,9 @@
   - 구간은 '오늘 들어 있는 가장 급한 칸'이다. 30일 전 실행이 빠졌으면 29일 전에 30 칸으로 나간다. 지나간 90 칸은 따로 보내지 않는다.
   - 날짜가 열쇠에 있어 공고 날짜가 바뀌면 새 열쇠가 되어 다시 센다.
   - 반송·막힘으로 닿지 못한 줄의 열쇠는 '알린 것'으로 치지 않는다. 주소가 고쳐지면 그때도 남은 일만 다시 나간다.
-'확인함'을 누른 시그널: 7일 전 알림만 한 번 보낸다(일찍 읽고 누른 회원이 기한을 놓치지 않게). 누른 날이 이미 7일 안이면 그것도
-  보내지 않는다. 누른 날은 기한마다 따로 견주고, 되돌리면 원래 규칙이다.
+메일의 소식 줄: 시그널마다 가장 급한 갈래 하나로, 종류·제목(원문)·기관·공개일·기한을 적는다(member_alert_copy.MAX_ITEMS 건까지).
+  제목 등은 236 이 member_alert_inputs 의 signals 줄에 더한 칸이다. 칸이 없는 옛 함수면 줄 없이 건수만 나간다.
+'확인함'은 12-30 화면에서 뺐다. 처리 상태로 알림을 줄이지 않는다(225 의 confirmed 는 236 부터 늘 빈 배열이고 읽지 않는다).
 보내지 않는 것: 정상이 아닌 품목, 회사를 등록하고 알림을 켜기 전에 이미 지난 기한.
 
 받는 사람: 마이페이지에서 알림 메일을 직접 켠 회원만(표의 기본은 끔). 켜지 않은 회원의 자료는 읽지도 않는다.
@@ -61,6 +62,7 @@ class Todo:
     keys: tuple[str, ...]      # 이 일로 '알림'이 되는 열쇠
     unit: tuple[str, ...]      # 건수를 세는 단위(화면 위쪽 숫자와 같은 단위)
     signal: str
+    due: str = ""              # 기한 알림이면 그 기한 날짜
 
 
 def bucket(due: str, today: str) -> str:
@@ -70,18 +72,14 @@ def bucket(due: str, today: str) -> str:
     return next((str(b) for b in BUCKETS if left <= b), "")
 
 
-def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "",
-               confirmed: str = "") -> list[Todo]:
-    """confirmed = 이 시그널에 '확인함'을 누른 날(KST), 안 눌렀으면 ''."""
+def item_todos(signal: dict[str, Any], seq: str, today: str, since: str = "") -> list[Todo]:
     sid = signal["id"]
     stages = [x for t in deadlines(signal, today)["tracks"] for x in t["stages"]]
     out = []
     for d in sorted({x["due"] for x in stages if x["due"]}):
         b = bucket(d, today)
-        if confirmed and (b != "7" or (date.fromisoformat(d) - date.fromisoformat(confirmed)).days <= 7):
-            continue
         if b and not (b == "over" and d < since):
-            out.append(Todo("late" if b == "over" else "due" + b, (f"{sid}|{seq}|{d}|{b}",), (sid, d), sid))
+            out.append(Todo("late" if b == "over" else "due" + b, (f"{sid}|{seq}|{d}|{b}",), (sid, d), sid, d))
     return out
 
 
@@ -90,7 +88,6 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
     active = set(m.get("active") or [])
     seen = set(m.get("seen") or [])
     starts = m.get("starts") or {}   # 품목 → 그 회사의 시작한 날. 없으면 회원의 시작한 날(since)
-    confirmed = {x["signal"]: x["day"] for x in m.get("confirmed") or []}
     out: list[Todo] = []
     for s in m.get("signals") or []:
         sid, match = s["id"], s.get("match") or {}
@@ -99,11 +96,11 @@ def member_todos(m: dict[str, Any], today: str) -> list[Todo]:
         # 실사(inspection)는 제조소에 대한 것이라 늘 이어진 제품이 없다. 지난 실사는 표 쪽(225 의 seen)이 거른다.
         # 목록 함수가 이미 이 회원의 회사 것만 주므로 모두 알린다. 원료 규제(families)는 품목을 화면에서 가리므로 새 시그널로만 알린다.
         shown = live or s.get("kind_code") in ("recall", "action", "inspection") or match.get("families")
-        if shown and sid not in seen and sid not in confirmed:
+        if shown and sid not in seen:
             out.append(Todo("new", (f"{sid}|new",), (sid,), sid))
         if s.get("kind_code") == "reevaluation":   # 제출 기한은 재평가 공고에만 있다(카보머의 날짜는 USP 삭제 공식일)
             for q in live:
-                out += item_todos(s, q, today, starts.get(q, m["since"]), confirmed.get(sid, ""))
+                out += item_todos(s, q, today, starts.get(q, m["since"]))
     return out
 
 
@@ -121,6 +118,24 @@ def by_signal(todos: list[Todo]) -> list[dict[str, Any]]:
     for t in sorted(todos, key=lambda t: member_alert_copy.KINDS.index(t.kind)):
         best.setdefault(t.signal, t.kind)
     return [{"signal": s, "kind": k} for s, k in best.items()]
+
+
+def mail_items(todos: list[Todo], signals: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """메일의 소식 줄 — by_signal 과 같은 규칙(시그널마다 가장 급한 갈래 하나). 기한은 그 갈래의 가장 이른 날짜."""
+    meta = {s.get("id"): s for s in signals}
+    best: dict[str, Todo] = {}
+    for t in sorted(todos, key=lambda t: (member_alert_copy.KINDS.index(t.kind), t.due or "9")):
+        best.setdefault(t.signal, t)
+    out = []
+    for sid, t in best.items():
+        s = meta.get(sid) or {}
+        if not (s.get("title") or s.get("title_en")):
+            continue
+        out.append({"kind": t.kind, "title": s.get("title") or "", "title_en": s.get("title_en") or "",
+                    "label": s.get("kind") or "", "label_en": s.get("kind_en") or "",
+                    "org": s.get("src") or "", "org_en": s.get("src_en") or "",
+                    "date": str(s.get("published") or "")[:10], "due": t.due or str(s.get("due") or "")[:10]})
+    return out
 
 
 def urgency(counts: dict[str, int]) -> int:
@@ -334,7 +349,8 @@ def run(store: Store, mailer: "Mailer | None", *, send: bool, site_base_url: str
             if not store.claim(dict(row, status="sending")):
                 continue
             used += 1
-            mail = member_alert_copy.build(row["counts"], lang=m.get("lang") or "ko", site_base_url=site_base_url)
+            mail = member_alert_copy.build(row["counts"], lang=m.get("lang") or "ko", site_base_url=site_base_url,
+                                           items=mail_items(left, m.get("signals") or []), today=today)
             result, message_id = mailer.send(email, mail)
             if result == "sent":
                 store.mark(uid, today, status="sent", message_id=message_id or None)

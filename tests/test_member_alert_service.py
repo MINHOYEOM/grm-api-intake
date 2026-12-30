@@ -125,30 +125,17 @@ class When(unittest.TestCase):
         self.assertTrue(kinds(self.m, "2027-06-25"))
         self.assertEqual(kinds(dict(self.m, active=[]), "2027-06-25"), {})
 
-    def test_confirmed_signal_still_gets_the_7_day_mail(self):
+    def test_reviewed_marks_no_longer_change_mail(self):
+        # 12-30 '확인함'을 뺐다. 옛 함수가 confirmed 를 주어도 읽지 않고 기한마다 원래 규칙대로 보낸다.
         sid = self.m["signals"][0]["id"]
-        ack = lambda day: [{"signal": sid, "day": day}]  # noqa: E731
         plain, stages = self.m, self.m["signals"][0]["stages"]
         self.m["signals"][0]["stages"] = [x for x in stages if x["due"] == "2027-06-30"]
-        # 90일 전 확인 → 30일 전 없음 → 7일 전 한 통 → 다음 날도, 기한이 지난 뒤에도 없음
-        self.m = dict(plain, confirmed=ack("2027-04-01"))
-        self.assertEqual(self.walk("2027-04-01", 120), [("2027-06-23", {"due7": 1})])
-        # 7일 전 실행이 빠졌으면 다음 날 보낸다
-        self.assertEqual(self.walk("2027-04-01", 120, skip=("2027-06-23",)), [("2027-06-24", {"due7": 1})])
-        # 5일 전, 딱 7일 전, 지난 뒤 확인 → 없음. 8일 전 확인 → 한 통
-        for day, want in (("2027-06-25", []), ("2027-06-23", []), ("2027-07-01", []), ("2027-06-22", [("2027-06-23", {"due7": 1})])):
-            self.m = dict(plain, confirmed=ack(day))
-            self.assertEqual(self.walk(day, 60), want, day)
-        # 되돌리면 원래 규칙
-        self.m = dict(plain, confirmed=[])
-        self.assertEqual([k for _, k in self.walk("2027-04-01", 120)], [{"due90": 1}, {"due30": 1}, {"due7": 1}, {"late": 1}])
-        # 새 시그널은 보내지 않고, 다른 시그널에는 번지지 않는다
-        self.assertEqual(kinds(dict(plain, seen=[], confirmed=ack("2026-12-28")), "2026-12-28"), {})
-        self.assertEqual(kinds(dict(plain, confirmed=[{"signal": "other", "day": "2027-04-01"}]), "2027-05-31"), {"due30": 1})
-
-    def test_confirming_early_covers_each_date_of_the_notice(self):
-        self.m["confirmed"] = [{"signal": self.m["signals"][0]["id"], "day": "2027-03-27"}]   # 첫 기한은 이미 7일 안
-        self.assertEqual(self.walk("2027-03-27", 400), [("2027-06-23", {"due7": 1}), ("2027-12-24", {"due7": 1})])
+        want = [{"due90": 1}, {"due30": 1}, {"due7": 1}, {"late": 1}]
+        for confirmed in ([], [{"signal": sid, "day": "2027-04-01"}]):
+            self.m = dict(plain, confirmed=confirmed)
+            self.assertEqual([k for _, k in self.walk("2027-04-01", 120)], want)
+        self.assertEqual(kinds(dict(plain, seen=[], confirmed=[{"signal": sid, "day": "2026-12-28"}]), "2026-12-28"), {"new": 1})
+        self.assertNotIn("confirmed", (ROOT / "member_alert_service.py").read_text(encoding="utf-8").split('"""', 2)[2])
 
     def test_new_signal_once(self):
         m = dict(self.m, seen=[])
@@ -305,7 +292,6 @@ class Run(unittest.TestCase):
         self.assertEqual(kinds(m, "2027-06-29"), {"new": 1})
         self.assertEqual(kinds(m, "2027-06-29", ["mfds-raw:i1|new"]), {})
         self.assertEqual(kinds(dict(m, seen=[s["id"] for s in m["signals"]]), "2027-06-29"), {})
-        self.assertEqual(kinds(dict(m, confirmed=[{"signal": "mfds-raw:i1", "day": "2027-06-28"}]), "2027-06-29"), {})
         self.assertEqual(kinds(dict(m, signals=[{"id": "x", "kind_code": "inspection"}], seen=[]), "2027-06-29"), {"new": 1})
 
     def test_unknown_result_is_not_resent_the_same_day(self):
@@ -325,7 +311,7 @@ class Run(unittest.TestCase):
         st, ml = FakeStore([self.m, other]), FakeMailer()
         r = self.go(st, ml, cap=1)
         self.assertTrue(r["stopped_at_limit"])
-        self.assertIn("7일 안 기한", ml.sent[0][1]["subject"])
+        self.assertIn("기한 7일 전", ml.sent[0][1]["subject"])
         self.assertEqual(list(st.rows), [(other["user_id"], "2027-06-25")])   # 넘친 회원은 기록이 없어 다음 날 다시 나간다
         st, ml = FakeStore([self.m, other]), FakeMailer([("limit", "")])
         self.assertTrue(self.go(st, ml)["stopped_at_limit"])
@@ -414,6 +400,98 @@ class Request(unittest.TestCase):
             self.assertEqual(ml.send(MAIL, mail), ("unknown", ""))
             self.assertEqual(post.call_count, 1)
 
+
+
+def _sig(i, kind="recall", **kw):
+    return dict({"id": f"mfds-raw:n{i}", "kind_code": kind, "match": {"seqs": [SEQ]}, "title": f"가상정 {i} 회수",
+                 "title_en": f"Recall of Examplet {i}", "kind": "회수", "kind_en": "Recall", "src": "식약처", "src_en": "MFDS",
+                 "published": f"2027-06-{20 + i:02d}"}, **kw)
+
+
+class MailItems(unittest.TestCase):
+    """12-30 메일에 소식 줄(종류·제목 원문·기관·날짜·기한)을 싣는다. 5건까지, 나머지는 건수."""
+
+    def test_rows_title_org_date_and_rest_as_count(self):
+        m = member(_sig(0), seen=[], signals=[_sig(i) for i in range(7)])
+        left = ma.pending(ma.member_todos(m, "2027-06-29"), set())
+        items = ma.mail_items(left, m["signals"])
+        self.assertEqual(len(items), 7)
+        mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=items, today="2027-06-29")
+        self.assertEqual(mail["subject"], "새 규제 소식 7건: 가상정 0 회수")
+        for i in range(5):
+            self.assertIn(f"가상정 {i} 회수", mail["html"])
+        self.assertNotIn("가상정 5 회수", mail["html"])
+        self.assertIn("외 2건은 마이페이지에서 볼 수 있습니다.", mail["html"])
+        self.assertIn("회수 · 식약처 · 2027-06-20", mail["text"])
+        self.assertEqual(mail["html"].count("href="), 2)        # 마이페이지·끄기 뿐, 주소에 소식을 넣지 않는다
+        en = mc.build(ma.tally(left), lang="en", site_base_url="https://x.test", items=items, today="2027-06-29")
+        self.assertEqual(en["subject"], "7 new regulatory updates: Recall of Examplet 0")
+        self.assertNotRegex(en["html"], "[가-힣]")
+        self.assertIn("2 more on My page.", en["html"])
+
+    def test_deadline_row_carries_its_date(self):
+        m = member(case("527 ")["signal"], since="2027-04-10")
+        m["signals"][0].update(title="2027년도 재평가 공고", kind="의약품동등성 재평가", src="식약처 공고")
+        left = ma.pending(ma.member_todos(m, "2027-06-25"), set())
+        items = ma.mail_items(left, m["signals"])
+        self.assertEqual([x["kind"] for x in items], ["due7"])
+        mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=items, today="2027-06-25")
+        self.assertTrue(mail["subject"].startswith("기한 7일 전 1건: 2027년도 재평가 공고"))
+        self.assertRegex(mail["text"], r"기한 2027-0\d-\d\d, \d일 남음")
+        one = mc.build({"new": 1}, lang="en", site_base_url="https://x.test",
+                       items=[{"kind": "new", "title": "가", "title_en": "A", "label": "", "org": "", "date": "", "due": ""}])
+        self.assertEqual(one["subject"], "1 new regulatory update: A")
+
+    def test_long_title_is_shortened_only_in_the_subject(self):
+        t = "가" * 90
+        mail = mc.build({"new": 1}, lang="ko", site_base_url="https://x.test",
+                        items=[{"kind": "new", "title": t, "label": "", "org": "", "date": "", "due": ""}])
+        self.assertEqual(mail["subject"], "새 규제 소식 1건: " + "가" * 59 + "…")
+        self.assertIn(t, mail["html"])
+
+    def test_old_function_without_titles_still_sends_counts(self):
+        m = member(_sig(0), seen=[])
+        for k in ("title", "title_en"):
+            m["signals"][0].pop(k)
+        left = ma.pending(ma.member_todos(m, "2027-06-29"), set())
+        self.assertEqual(ma.mail_items(left, m["signals"]), [])
+        mail = mc.build(ma.tally(left), lang="ko", site_base_url="https://x.test", items=[])
+        self.assertEqual(mail["subject"], "새 규제 소식 1건")
+
+    def test_no_new_news_no_mail(self):
+        st, ml = FakeStore([member(_sig(0))]), FakeMailer()          # seen 에 든 소식뿐
+        ma.run(st, ml, send=True, now=NOW)
+        self.assertEqual((ml.sent, st.rows), ([], {}))
+
+    def test_registering_does_not_flood_past_news(self):
+        # 225: 회사를 등록하고 알림을 켜기 전부터 있던 소식은 seen 으로 온다 — 과거 소식이 한꺼번에 가지 않는다.
+        past = [_sig(i) for i in range(30)]
+        st, ml = FakeStore([member(_sig(0), signals=past, seen=[x["id"] for x in past])]), FakeMailer()
+        ma.run(st, ml, send=True, now=NOW)
+        self.assertEqual(ml.sent, [])
+        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+        self.assertIn("a.at <= g.start_at", sql)
+
+    def test_same_news_goes_once(self):
+        m = member(_sig(0), seen=[])
+        st, ml = FakeStore([m]), FakeMailer()
+        ma.run(st, ml, send=True, now=NOW)
+        self.assertEqual(len(ml.sent), 1)
+        self.assertIn("가상정 0 회수", ml.sent[0][1]["html"])
+        row = st.rows[(UID, "2027-06-25")]
+        st.m = [dict(m, told=row["keys"])]
+        ma.run(st, ml, send=True, now=NOW + timedelta(days=1))
+        self.assertEqual(len(ml.sent), 1)
+        self.assertNotIn("title", json.dumps(row))                    # 보낸 기록에 제목을 저장하지 않는다
+
+    def test_236_only_adds_fields(self):
+        sql = (ROOT / "web/migrations/236_member_alert_mail_items.sql").read_text(encoding="utf-8")
+        for k in ("'title'", "'title_en'", "'kind'", "'kind_en'", "'src'", "'src_en'", "'published'", "'due'"):
+            self.assertIn(k, sql)
+        self.assertNotIn("from public.member_note", sql)
+        self.assertIn("confirmed jsonb, told jsonb, lost jsonb, starts jsonb)", sql)
+        down = (ROOT / "web/migrations/rollback/236_member_alert_mail_items_down.sql").read_text(encoding="utf-8")
+        self.assertIn("from public.member_note", down)
 
 if __name__ == "__main__":
     unittest.main()

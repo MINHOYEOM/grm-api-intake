@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:49:37Z",
+ "generated_at": "2026-12-30T03:05:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52665853320,
+    "databaseId": 52666670377,
     "status": "in_progress",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-30T02:55:10Z",
+    "updatedAt": "2026-12-30T03:00:11Z",
+    "headBranch": "main",
+    "displayTitle": "231: 통합 검색 함수(한 번에 답하고 저장) + 뜻이 다른 용어 연결 55건 삭제 (미적용) (#2918)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52666670377"
+   },
+   {
+    "databaseId": 52665853320,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T02:48:56Z",
-    "updatedAt": "2026-12-30T02:49:06Z",
+    "updatedAt": "2026-12-30T02:55:56Z",
     "headBranch": "claude/member-company-local-1230",
     "displayTitle": "마이페이지: GRM_MEMBER_COMPANY=local — 회사 선택을 브라우저에만(회원 저장 함수 0회)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665853320"
    },
    {
     "databaseId": 52665827405,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T02:48:44Z",
-    "updatedAt": "2026-12-30T02:48:53Z",
+    "updatedAt": "2026-12-30T02:55:30Z",
     "headBranch": "claude/search-term-rows-ui-1230",
     "displayTitle": "통합 검색: 낱말·조항 검색을 한 번으로 묻기 (231 적용 뒤)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665827405"
    },
    {
     "databaseId": 52665809425,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T02:48:35Z",
-    "updatedAt": "2026-12-30T02:48:51Z",
+    "updatedAt": "2026-12-30T02:53:42Z",
     "headBranch": "claude/findings-groups-ui-1230",
     "displayTitle": "지적 검색: 두 낱말로 찾기와 업체로 좁혀 찾기 (232 적용 뒤)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665809425"
    },
    {
     "databaseId": 52665805009,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "cancelled",
     "event": "push",
     "createdAt": "2026-12-30T02:48:34Z",
-    "updatedAt": "2026-12-30T02:49:12Z",
+    "updatedAt": "2026-12-30T02:55:23Z",
     "headBranch": "main",
     "displayTitle": "검색 같은 뜻 표: 뜻이 둘인 영문 낱말 때문에 틀린 글이 걸리던 것 고침 (worn·tear·fabricate 등) (#2…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665805009"
-   },
-   {
-    "databaseId": 52665754335,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T02:48:11Z",
-    "updatedAt": "2026-12-30T02:48:19Z",
-    "headBranch": "fix/clause-case-quotes-1230",
-    "displayTitle": "조항 사례 15건의 국문 구절을 새 국문에 맞춘다 (자료 갱신 묶음보다 먼저)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52665754335"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52666705860,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T02:55:25Z",
+    "updatedAt": "2026-12-30T02:56:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52666705860"
+   },
+   {
     "databaseId": 52665841705,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52658849344"
-   },
-   {
-    "databaseId": 52657642947,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T01:49:02Z",
-    "updatedAt": "2026-12-30T01:50:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657642947"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 52663936262,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T02:34:40Z",
-    "updatedAt": "2026-12-30T02:43:06Z",
+    "updatedAt": "2026-12-30T02:51:30Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 483 표제 국문 1,033건 용어·말투 맞추기 (초안) (#2849)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52663936262"

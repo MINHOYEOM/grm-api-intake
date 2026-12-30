@@ -339,6 +339,8 @@
   }
 
   var cache = {}, bell = null;   // bell = 알림 메일 상태
+  // 첫 화면 배너(member-home.js)가 카드 자리를 잡던 기억을 지운다 — 등록하고 돌아왔을 때 화면이 밀리지 않게.
+  function cardSeen() { try { root.localStorage.removeItem("grm-mc-home"); } catch (e) { /* 저장을 막은 브라우저 */ } }
   var api = {
     onSession: function (cb) {
       var s = root.GRM_MEMBER_SOURCE;
@@ -350,11 +352,11 @@
       return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); });
     },
     registration: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.getRegistration(); }); },
-    register: function (id) { cache = {}; return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }); },
+    register: function (id) { cache = {}; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }); },
     unregister: function () { cache = {}; bell = null; return guard(function () { return root.GRM_MEMBER_SOURCE.removeRegistration(); }); },
     // 이 브라우저에 둔 회사(local 방식) — 서버 저장(=1)에서만 있다. 회원이 누를 때만 옮기거나 지운다(member-company-move.js).
     pending: function () { var S = root.GRM_MEMBER_SOURCE; return S && S.pendingLocal ? S.pendingLocal() : null; },
-    moveLocal: function () { cache = {}; return guard(function () { return root.GRM_MEMBER_SOURCE.moveLocal(); }); },
+    moveLocal: function () { cache = {}; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.moveLocal(); }); },
     dropLocal: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.dropLocal(); }); },
     // 제품과 시그널을 한 번에 — 화면마다 다른 숫자가 나오지 않게 모든 개수는 이 결과에서 센다.
     load: function (company) {

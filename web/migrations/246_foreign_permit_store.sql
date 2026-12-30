@@ -72,7 +72,7 @@ create table if not exists public.foreign_firm_link (
   entp_key     text not null,
   country      text not null,
   holder_key   text not null,
-  relation     text not null check (relation in ('same_company', 'affiliate')),
+  relation     text not null check (relation in ('same_company', 'affiliate', 'parent_group')),  -- 같은 회사 / 국내 본사의 계열 / 한국 법인이 속한 해외 그룹
   status       text not null check (status in ('auto', 'candidate', 'confirmed', 'rejected')),
   basis        text not null,
   evidence_url text,
@@ -304,12 +304,21 @@ security definer
 set search_path = public
 as $$
   -- 저절로 이은 것(auto)과 사람이 확인한 것(confirmed)만. candidate 는 회원에게 보이지 않는다.
-  select coalesce(jsonb_agg(jsonb_build_object('country', l.country, 'holder_key', l.holder_key, 'name', f.holder_name,
-                    'relation', l.relation, 'n_permits', f.n_permits, 'n_other', f.n_other, 'n_unmarked', f.n_unmarked)
-                    order by l.country, f.n_permits + f.n_other desc, f.n_unmarked desc, l.holder_key), '[]'::jsonb)
-    from public.foreign_firm_link l
-    join public.foreign_permit_firm f on f.country = l.country and f.holder_key = l.holder_key
-   where l.entp_key = p_entp_key and l.status in ('auto', 'confirmed');
+  -- 회원 자신의 허가(own)와 이름이 다른 계열 회사의 허가(affiliates)를 나눠 준다. 더한 수는 주지 않는다.
+  with x as (
+    select l.relation, l.country, l.holder_key, f.holder_name, f.n_permits, f.n_other, f.n_unmarked
+      from public.foreign_firm_link l
+      join public.foreign_permit_firm f on f.country = l.country and f.holder_key = l.holder_key
+     where l.entp_key = p_entp_key and l.status in ('auto', 'confirmed')
+  ), y as (
+    select x.relation = 'same_company' own,
+           jsonb_agg(jsonb_build_object('country', x.country, 'holder_key', x.holder_key, 'name', x.holder_name,
+             'relation', x.relation, 'n_permits', x.n_permits, 'n_other', x.n_other, 'n_unmarked', x.n_unmarked)
+             order by x.country, x.n_permits + x.n_other desc, x.n_unmarked desc, x.holder_key) j
+      from x group by 1
+  )
+  select jsonb_build_object('own', coalesce((select j from y where own), '[]'::jsonb),
+                            'affiliates', coalesce((select j from y where not own), '[]'::jsonb));
 $$;
 
 revoke all on function public.foreign_permit_base(text, text) from public, anon, authenticated;

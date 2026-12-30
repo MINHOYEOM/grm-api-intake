@@ -49,7 +49,8 @@ begin
   -- 잇기: 후보는 회원에게 보이지 않는다
   insert into public.foreign_firm_link values ('에이씨엠이', 'US', 'acme inc', 'same_company', 'auto', 'exact_name'),
     ('에이씨엠이', 'EU', 'acme_eu bv', 'affiliate', 'candidate', 'name_part');
-  assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')) = 1, 'candidate hidden';
+  assert public.foreign_firms_for_entp('에이씨엠이')->'affiliates' = '[]'::jsonb
+     and jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'own') = 1, 'candidate hidden';
   ok := false;
   begin update public.foreign_firm_link set status = 'auto' where country = 'EU'; exception when check_violation then ok := true; end;
   assert ok, '비슷한 이름은 저절로 이을 수 없다';
@@ -65,7 +66,8 @@ begin
         {"entp_key":"에이씨엠이","country":"EU","holder_key":"acme_eu bv","relation":"affiliate","status":"candidate","basis":"name_starts_same"}]', '2027-01-14');
   assert r = '{"written": 0, "removed": 1}', r::text;
   assert (select status from public.foreign_firm_link where country = 'EU') = 'confirmed', 'kept';
-  assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')) = 2, 'confirmed shown';
+  assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'own') = 1
+     and jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')->'affiliates') = 1, 'confirmed shown apart';
 end $$;
 reset role;
 do $$

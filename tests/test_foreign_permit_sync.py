@@ -140,7 +140,7 @@ class Links(unittest.TestCase):
         got = self._go([("암젠코리아", "Amgen Inc"), ("머크", "Merck"), ("가", "Twin Co., Ltd."), ("나", "TWIN CO LTD")],
                        [("US", "AMGEN INC"), ("US", "MERCK"), ("US", "Twin Co., Ltd.")])
         self.assertEqual({v[0] for v in got.values()}, {"candidate"})
-        self.assertEqual(got[("암젠코리아", "amgen inc")][2], "affiliate")
+        self.assertEqual(got[("암젠코리아", "amgen inc")][2], "parent_group")
 
 
 class Workflow(unittest.TestCase):

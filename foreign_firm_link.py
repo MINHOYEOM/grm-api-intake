@@ -6,6 +6,8 @@
   - 법인 표기(Inc, Co Ltd …)가 들어 있다. 'MERCK' 처럼 상호만 있으면 어느 법인인지 알 수 없다
   - 그 영문 표기를 쓰는 국내 회사가 하나뿐이다
   - 국문 이름은 한국 법인인데(코리아·한국…) 영문 표기에 Korea 가 없는 경우가 아니다(본사 이름을 적은 것)
+관계(relation)는 셋이다. same_company 같은 회사, affiliate 국내 본사의 계열, parent_group 한국 법인이 속한 해외 그룹의 회사.
+회원 화면에서는 same_company 만 회원 자신의 허가이고, 나머지 둘은 회사 이름을 밝혀 따로 묶는다.
 나머지는 까닭(basis)과 함께 candidate 로만 남긴다. 회원 화면에는 나가지 않고, 사람이 공식 자료의 주소를 확인해
 evidence_url 을 적고 confirmed 로 바꾼 것만 나간다. confirmed·rejected 는 이 도구가 다시 건드리지 않는다.
 """
@@ -60,13 +62,14 @@ def propose(domestic: Iterable[tuple[str, str]], firms: Iterable[tuple[str, str,
         clear = bool(set(hk.split()) & LEGAL) and len(owners[hk]) == 1 and not _korean_arm_with_parent_name(k, e)
         for f in by_key.get(hk, []):
             arm = _korean_arm_with_parent_name(k, e)
-            put(k, f, "exact_name" if clear else "exact_name_unclear", "affiliate" if arm else "same_company")
+            put(k, f, "exact_name" if clear else "exact_name_unclear", "parent_group" if arm else "same_company")
         for fc, f in by_head.get(dc[0], []):
             if f[1] == hk or fc[:len(dc)] != dc:
                 continue
             words = set(f[1].split())
-            other = bool(words & PLACES) or _korean_arm_with_parent_name(k, e) or "korea" in e.lower()
+            other = bool(words & PLACES) or "korea" in e.lower()
             put(k, f, "same_name_other_form" if fc == dc else "name_starts_same",
+                "parent_group" if "코리아" in k or "한국" in k else
                 "same_company" if fc == dc and not other else "affiliate")
     return [out[x] for x in sorted(out)]
 

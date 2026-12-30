@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T01:33:43Z",
+ "generated_at": "2026-12-30T01:51:21Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52653862396,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 52657603402,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-30T01:21:51Z",
-    "updatedAt": "2026-12-30T01:31:19Z",
+    "createdAt": "2026-12-30T01:48:44Z",
+    "updatedAt": "2026-12-30T01:50:41Z",
     "headBranch": "main",
-    "displayTitle": "483 지적 번호를 저장 원문대로 바로잡고 뜻이 틀린 국문 표제 2건을 고친다 (#2913)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653862396"
+    "displayTitle": "화면 갱신 묶음을 멈춘 시험 3개를 고친다 (조항 사례 지문 · 지적 차례) (#2919)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657603402"
    },
    {
-    "databaseId": 52653845268,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T01:21:44Z",
-    "updatedAt": "2026-12-30T01:27:33Z",
-    "headBranch": "claude/mhra-summary-only-1229",
-    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653845268"
-   },
-   {
-    "databaseId": 52653837766,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T01:21:40Z",
-    "updatedAt": "2026-12-30T01:27:50Z",
-    "headBranch": "fix/findings-refresh-1230",
-    "displayTitle": "화면 갱신 묶음을 멈춘 시험 3개를 고친다 (조항 사례 지문 · 지적 차례)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653837766"
-   },
-   {
-    "databaseId": 52653697569,
+    "databaseId": 52657212535,
     "status": "completed",
     "conclusion": "cancelled",
     "event": "push",
-    "createdAt": "2026-12-30T01:20:43Z",
-    "updatedAt": "2026-12-30T01:22:07Z",
+    "createdAt": "2026-12-30T01:45:53Z",
+    "updatedAt": "2026-12-30T01:49:00Z",
     "headBranch": "main",
-    "displayTitle": "지적 문장 검색이 통합 검색과 같은 말 맞추기를 쓰게 하고, 옛 업체 주소 3개를 잇는다 (#2915)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52653697569"
+    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안) (#2900)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657212535"
    },
    {
-    "databaseId": 52651262004,
+    "databaseId": 52657175099,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T01:45:36Z",
+    "updatedAt": "2026-12-30T01:46:49Z",
+    "headBranch": "claude/search-fn-227",
+    "displayTitle": "231: 통합 검색 함수(한 번에 답하고 저장) + 뜻이 다른 용어 연결 55건 삭제 (미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657175099"
+   },
+   {
+    "databaseId": 52656366549,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T01:04:01Z",
-    "updatedAt": "2026-12-30T01:14:55Z",
-    "headBranch": "claude/search-fn-227",
-    "displayTitle": "231: 통합 검색 함수(한 번에 답하고 저장) + 뜻이 다른 용어 연결 55건 삭제 (미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52651262004"
+    "createdAt": "2026-12-30T01:39:50Z",
+    "updatedAt": "2026-12-30T01:45:32Z",
+    "headBranch": "automation/clause-check-52654026310",
+    "displayTitle": "clause(check): 조항 원문 대조 2026-12-30",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52656366549"
+   },
+   {
+    "databaseId": 52656083897,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T01:37:45Z",
+    "updatedAt": "2026-12-30T01:41:50Z",
+    "headBranch": "claude/findings-split-232",
+    "displayTitle": "232: 지적 검색이 두 낱말을 나눠 모두 든 글을 찾는 함수 (운영 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52656083897"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52657642947,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T01:49:02Z",
+    "updatedAt": "2026-12-30T01:50:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657642947"
+   },
+   {
     "databaseId": 52655193115,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52644672810"
-   },
-   {
-    "databaseId": 52554358781,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-29T15:37:46Z",
-    "updatedAt": "2026-12-29T15:41:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52554358781"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52657212464,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-30T01:45:53Z",
+    "updatedAt": "2026-12-30T01:47:24Z",
+    "headBranch": "main",
+    "displayTitle": "MHRA 비준수 성명서 원문·번역 걷기, 요약만 남김 (초안) (#2900)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52657212464"
+   },
    {
     "databaseId": 52653862346,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "식약처 행정처분: 표기를 식약처 표기(○○○)로 맞춤 (#2897)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52451336143"
-   },
-   {
-    "databaseId": 52445447137,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-29T04:01:15Z",
-    "updatedAt": "2026-12-29T04:55:16Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 부정이 걸리는 곳이 틀린 국문 42글 고침 (표제 18, 상세 24) (#2896)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52445447137"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

@@ -791,8 +791,12 @@ class LocalSourceTest(unittest.TestCase):
 
     def test_no_alert_mail(self):
         self.assertEqual((self.o["alerts"], self.o["setAlerts"]), ("off", "off"))
-        self.assertIn("if (!D.local()) out.push(bell);", UI)
         self.assertIn("if (D.local()) return;", UI)
+        # 알림 메일 칸을 화면에 넣는 자리는 모두 local 을 본다(불러오기 실패 화면 포함 — 12-30 점검팀이 찾은 '불러오는 중' 칸)
+        places = re.findall(r"[^\n;]*(?:push\(bell\)|\? bell :)[^\n;]*", UI)
+        self.assertGreaterEqual(len(places), 2)
+        for p in places:
+            self.assertIn("!D.local()", p, p)
 
     def test_each_account_has_its_own_slot(self):
         self.assertIsNone(self.o["out"])

@@ -158,7 +158,7 @@
   function failed(retry, what) {
     var t = what || (company ? T("시그널을 불러오지 못했습니다", "Signals could not be loaded") : T("자료를 불러오지 못했습니다", "Could not load the data")), at = stamp(mark());
     put([company ? el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)), el("p", { "class": "mc-meta" }, priv()))) : h1(TABS[0][1]),
-      el("section", { "class": "mc-sec mc-fail" }, el("h2", null, t), company && at ? el("p", { "class": "mc-m" }, T("마지막으로 불러온 때 ", "Last loaded "), el("span", { "class": "mc-num" }, at)) : null, button("mc-ok", T("다시 불러오기", "Try again"), retry, "retry")), user ? bell : null]); jump();
+      el("section", { "class": "mc-sec mc-fail" }, el("h2", null, t), company && at ? el("p", { "class": "mc-m" }, T("마지막으로 불러온 때 ", "Last loaded "), el("span", { "class": "mc-num" }, at)) : null, button("mc-ok", T("다시 불러오기", "Try again"), retry, "retry")), user && !D.local() ? bell : null]); jump();
     live.textContent = t;
   }
   function guest() {

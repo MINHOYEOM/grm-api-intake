@@ -27,6 +27,15 @@ on:
       - 'web/migrations/236_member_signal_other_firm_cases.sql'
       - 'web/migrations/rollback/236_member_signal_other_firm_cases_down.sql'
       - 'tests/sql/member_signal_cases.sql'
+      - 'web/migrations/237_member_signal_auto.sql'
+      - 'web/migrations/rollback/237_member_signal_auto_down.sql'
+      - 'tests/sql/member_signal_auto.sql'
+      - 'web/migrations/235_member_alert_mail_items.sql'
+      - 'web/migrations/238_member_signal_consign_cert_reexam.sql'
+      - 'web/migrations/rollback/238_member_signal_consign_cert_reexam_down.sql'
+      - 'tests/sql/member_signal_consign_cert_reexam.sql'
+      - 'tests/sql/check_member_todos.py'
+      - 'member_alert_service.py'
       - 'mfds_reeval.py'
       - 'web/data/mfds_reevaluation_notices.json'
       - 'web/data/mfds_member_signal_ingredients.json'
@@ -58,6 +67,15 @@ jobs:
           # 236 다른 회사 사례 + 마약류·임상시험 회사 단위 — 앞뒤·되돌리기, 빈 DB 하나 더
           sudo -u postgres createdb member_cases_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_cases_test -f tests/sql/member_signal_cases.sql
+          # 237 규제 글을 제품에 저절로 잇는 시그널 — 빈 DB 하나 더
+          sudo -u postgres createdb member_auto_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_auto_test -f tests/sql/member_signal_auto.sql
+          # 238 위탁 제조소 처분·적합판정서 만료 예정·재심사 종료 — 빈 DB 하나 더. 메일 입력은 발송 작업의 규칙으로도 본다
+          sudo -u postgres createdb member_consign_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_consign_test -f tests/sql/member_signal_consign_cert_reexam.sql
+          sudo -u postgres psql -X -At -d member_consign_test -c 'select j from t.mail' > /tmp/mail.json
+          pip install -q requests
+          python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail.json
           # 230 공개된 원문 표 + 회사 찾기 — 빈 DB 하나 더. 첫 호출은 DB 를 다시 켜고 디스크 캐시를 비운 뒤 잰다
           sudo -u postgres createdb member_pub_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_pub_test -f tests/sql/member_signal_pub_cache.sql

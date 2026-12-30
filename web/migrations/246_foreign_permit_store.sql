@@ -428,9 +428,12 @@ as $$
   g as (
     select base, (array_agg(product_name order by label_date desc nulls last, product_code))[1] as name,
            max(public.foreign_permit_base('US', permit_no)) as permit_no, max(label_date) as label_date,
-           (select jsonb_agg(distinct r) from a b, unnest(b.roles) r where b.base = a.base) as roles,
+           -- 하는 일은 라벨의 제조소 칸에 적힌 것만. 본문에만 적힌 것은 하는 일로 옮기지 않고 라벨 문구(quote)를 준다.
+           coalesce((select jsonb_agg(distinct r) from a b, unnest(b.roles) r where b.base = a.base and b.basis = 'label_field'), '[]'::jsonb) as roles,
+           (array_agg(quote order by label_date desc nulls last, product_code) filter (where basis = 'label_text'))[1] as quote,
            jsonb_agg(jsonb_build_object('product_code', product_code, 'name', product_name, 'label_firm', label_firm,
-             'maker_name', maker_name, 'roles', roles, 'basis', basis, 'quote', quote, 'label_date', label_date,
+             'maker_name', maker_name, 'roles', case when basis = 'label_field' then to_jsonb(roles) else '[]'::jsonb end,
+             'basis', basis, 'quote', quote, 'label_date', label_date,
              'url', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' || label_id)
              order by label_date desc nulls last, label_id, product_code) as labels
       from a group by base),
@@ -438,7 +441,7 @@ as $$
          order by name, base limit least(greatest(coalesce(p_limit, 200), 1), 500) offset greatest(coalesce(p_offset, 0), 0))
   select jsonb_build_object('rx_otc', p_rx_otc, 'total', (select count(*) from g),
     'as_of', (select last_ok from public.foreign_permit_state where source = 'us_dailymed_maker'),
-    'items', coalesce(jsonb_agg(jsonb_build_object('permit_no', permit_no, 'name', name, 'roles', roles,
+    'items', coalesce(jsonb_agg(jsonb_build_object('permit_no', permit_no, 'name', name, 'roles', roles, 'quote', quote,
       'label_date', label_date, 'labels', labels) order by rn), '[]'::jsonb))
   from p;
 $$;

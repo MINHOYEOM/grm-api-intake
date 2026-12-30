@@ -193,6 +193,11 @@ class Makers(unittest.TestCase):
         one = raw[:raw.rindex(b"<subject>")] + raw[raw.rindex(b"</subject>") + 10:]
         self.assertEqual([x[0] for x in self._go(one)], ["1-1"])
 
+    def test_text_names_the_site_after_the_license_number(self):
+        text = "Manufactured by: Other Co, CA License Number 2070 at: Acme Pharmaceutical Co., Ltd. 1 Road Seoul, Korea"
+        self.assertEqual(self._go(_spl("", text)), [])
+        self.assertEqual({x[1] for x in self._go(_spl("", text), {"name:acme pharmaceutical co ltd"})}, {"name:acme pharmaceutical co ltd"})
+
     def test_text_only_when_the_label_has_no_site_field(self):
         text = "Manufactured by: Acme Pharm, Inc. 82, Some-ro, Republic of Korea"
         self.assertEqual(self._go(_spl("", text)), [(c, "name:acme pharm inc", ["manufacture"], "label_text") for c in ("1-1", "1-2")])

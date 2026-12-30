@@ -38,6 +38,8 @@ HEAD = 5
 ROLES = {"API MANUFACTURE": "api_manufacture", "MANUFACTURE": "manufacture", "ANALYSIS": "analysis", "PACK": "pack",
          "LABEL": "label", "REPACK": "repack", "RELABEL": "relabel", "STERILIZE": "sterilize"}
 MADE_BY = re.compile(r"\b(?:Manufactured|Made)\s+(?:by|at)\s*:?\s*(.{3,200}?\bKorea)\b", re.I)
+# 생물의약품 라벨: "Manufactured by: 허가 회사 … License No. 1234 at: 실제로 만드는 회사". at 뒤의 회사만 본다.
+LICENSED_AT = re.compile(r"\bLicense\s+(?:No\.?|Number)\s*:?\s*\d+\s+at\s*:\s*", re.I)
 
 
 def _s(v: Any) -> str:
@@ -107,8 +109,10 @@ def rows_of(label: dict[str, Any], kind: str, duns: set[str], names: set[str]) -
             for code in codes:
                 put(code, did, name, role, "label_field", None)
     if not label["has_sites"]:
+        # 이름이 완전히 같지 않아도 사람이 주소를 확인해 둔 표기('name:…')는 찾는다.
+        names = set(names) | {d[5:] for d in duns if d.startswith("name:")}
         for m in MADE_BY.finditer(label["text"]):
-            key = holder_key(m.group(1)) + " "
+            key = holder_key(LICENSED_AT.split(m.group(1))[-1]) + " "
             hit = max((n for n in names if key.startswith(n + " ")), key=len, default=None)
             if hit:
                 for code in label["products"]:

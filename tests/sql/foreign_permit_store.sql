@@ -90,7 +90,7 @@ begin
   r := '[{"label_id":"L1","product_code":"1-1","maker_id":"111","maker_name":"ACME","roles":["manufacture"],"basis":"label_field","product_name":"Alpha","permit_no":"BLA000001","rx_otc":"rx","label_firm":"Seller","label_firm_key":"seller","label_date":"20260101"},
          {"label_id":"L2","product_code":"2-1","maker_id":"111","maker_name":"ACME","roles":["analysis"],"basis":"label_field","product_name":"Delta","permit_no":"NDA000002","rx_otc":"rx","label_firm":"Other","label_firm_key":"other","label_date":"20260101"},
          {"label_id":"L3","product_code":"2-2","maker_id":"111","maker_name":"ACME","roles":["pack"],"basis":"label_field","product_name":"Delta 2","permit_no":"NDA000002","rx_otc":"rx","label_firm":"Other","label_firm_key":"other","label_date":null},
-         {"label_id":"L4","product_code":"3-1","maker_id":"111","maker_name":"ACME","roles":["manufacture"],"basis":"label_field","product_name":"Cream","permit_no":"M017","rx_otc":"otc","label_firm":"Shop","label_firm_key":"shop","label_date":"20250101"},
+         {"label_id":"L4","product_code":"3-1","maker_id":"111","maker_name":"ACME","roles":["manufacture"],"basis":"label_text","quote":"Manufactured by: ACME Korea","product_name":"Cream","permit_no":"M017","rx_otc":"otc","label_firm":"Shop","label_firm_key":"shop","label_date":"20250101"},
          {"label_id":"L5","product_code":"3-2","maker_id":"111","maker_name":"ACME","roles":["manufacture"],"basis":"label_field","product_name":"Mine","permit_no":"M017","rx_otc":"otc","label_firm":"Acme, Inc.","label_firm_key":"acme inc","label_date":"20250101"},
          {"label_id":"L6","product_code":"4-1","maker_id":"222","maker_name":"Unlisted","roles":["manufacture"],"basis":"label_field","product_name":"X","permit_no":"NDA000003","rx_otc":"rx","label_firm":"Other","label_firm_key":"other","label_date":"20250101"}]';
   insert into public.foreign_maker_site values ('222', 'Unlisted', null, 'confirmed', 'label_address', 'https://example.test/l6', '2027-01-14');
@@ -102,7 +102,8 @@ begin
   assert (r->>'total')::int = 1 and r->'items'->0->>'permit_no' = 'NDA000002' and r->'items'->0->'roles' = '["analysis", "pack"]'
      and jsonb_array_length(r->'items'->0->'labels') = 2 and r->>'as_of' = '2027-01-14', r::text;
   r := public.foreign_made_items('에이씨엠이', 'otc');
-  assert (r->>'total')::int = 1 and r->'items'->0->>'name' = 'Cream' and r->'items'->0->>'permit_no' is null, r::text;
+  assert (r->>'total')::int = 1 and r->'items'->0->>'name' = 'Cream' and r->'items'->0->>'permit_no' is null
+     and r->'items'->0->'roles' = '[]' and r->'items'->0->>'quote' = 'Manufactured by: ACME Korea', r::text;  -- 본문에만 적힌 것은 라벨 문구로
   assert public.foreign_firms_for_entp('에이씨엠이')->'made' = '{"rx": 1, "otc": 1}', 'made apart';
   assert public.foreign_made_items('다', 'rx')->>'total' = '0', 'unlisted hidden';
   ok := false;

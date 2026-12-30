@@ -58,6 +58,54 @@ def _doc(doc_id="abc123", n=3, **kw):
     return base
 
 
+class KoreanOriginalWithoutKoTest(unittest.TestCase):
+    """[2026-12-30] 원문이 국문인 지적은 국문 칸이 비어도 공개다 — 문서 화면에서 빠지면 안 된다."""
+
+    KO = "제조 기타 [별표 1] 8.1 반제품 보관 시에 품질이 변하지 않도록 관리할 것"
+
+    def _row(self, fid, ko="", orig=KO, **kw):
+        return {**_finding(fid, text_ko=ko), "finding_text": orig, **kw}
+
+    def _view(self, *rows):
+        self.reject: Counter = Counter()
+        return fdr.document_view(_doc(agency="MFDS", source="MFDS", findings=list(rows)),
+                                 min_findings=3, reject=self.reject)
+
+    def test_original_fills_empty_ko_and_is_not_written_twice(self):
+        view = self._view(self._row("f1", ko="다듬은 국문."), self._row("f2"), self._row("f3", ko=None))
+        self.assertEqual([f["text_ko"] for f in view["findings"]], ["다듬은 국문.", self.KO, self.KO])
+        self.assertEqual(view["findings"][0]["text_orig"], self.KO)
+        self.assertNotIn("text_orig", view["findings"][1])
+
+    def test_document_with_only_empty_ko_gets_a_view(self):
+        self.assertEqual(len(self._view(*[self._row(f"f{i}") for i in range(3)])["findings"]), 3)
+
+    def test_english_original_waiting_for_translation_stays_out(self):
+        view = self._view(self._row("f1", ko="국문."), self._row("f2", orig="Failure to establish procedures."))
+        self.assertEqual([f["finding_id"] for f in view["findings"]], ["f1"])
+        self.assertIsNone(self._view(self._row("f2", orig="Failure to establish procedures.")))
+        self.assertEqual(self.reject["국문 지적 0건"], 1)
+
+    def test_language_column_wins_when_present(self):
+        """영문 글에 한글 이름이 섞여 있어도 EN 이면 번역을 기다린다."""
+        self.assertIsNone(self._view(self._row("f1", orig="Your firm (주식회사) failed to", finding_language="EN")))
+        self.assertIsNotNone(self._view(self._row("f1", finding_language="KO")))
+
+    def test_firm_record_gist_uses_korean_original(self):
+        doc = _doc(agency="MFDS", source="MFDS", firm_key="acme", findings=[self._row("f1")])
+        self.assertEqual(fdr.firm_record_view(doc)["gist"], self.KO)
+        doc["findings"] = [self._row("f1", orig="Failure to establish procedures.")]
+        self.assertNotIn("gist", fdr.firm_record_view(doc))
+
+    def test_english_page_never_shows_the_korean_original(self):
+        """영문 화면이 쓰는 두 판정(원문 우선 본문 · 한글이면 뺌)이 원문이 국문인 글을 그대로 거른다."""
+        sys.path.insert(0, str(ROOT / "web"))
+        import render
+        view = self._view(*[self._row(f"f{i}") for i in range(3)])
+        self.assertTrue(all(render._HANGUL_RE.search(render.finding_body(f, "en")) for f in view["findings"]))
+        self.assertFalse(render.doc_is_english(view))
+
+
 class DocumentViewGateTest(unittest.TestCase):
     def setUp(self):
         self.reject: Counter = Counter()

@@ -170,13 +170,13 @@ begin
   c := (select min(country) from public.foreign_permit_item where source = p_source);
   delete from public.foreign_permit_firm where country = c;
   insert into public.foreign_permit_firm (country, holder_key, holder_name, n_permits, n_other, n_unmarked)
-  select country, holder_key, (array_agg(holder_name order by n desc, holder_name))[1],
+  select country, holder_key, (array_agg(b.holder_name order by b.cnt desc, b.holder_name))[1],
          count(*) filter (where has_permit and not unmarked), count(*) filter (where not has_permit and not unmarked),
          count(*) filter (where unmarked)
     from (select country, holder_key, public.foreign_permit_base(country, permit_no) is not null as has_permit,
                  coalesce(public.foreign_permit_base(country, permit_no), source || ':' || product_key) as base,
                  bool_and(is_original_packager is false) as unmarked,
-                 mode() within group (order by holder_name) as holder_name, count(*) as n
+                 mode() within group (order by holder_name) as holder_name, count(*) as cnt
             from public.foreign_permit_item
            where country = c and gone_on is null and is_active and holder_key <> ''
            group by 1, 2, 3, 4) b

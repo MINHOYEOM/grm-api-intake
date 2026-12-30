@@ -157,6 +157,9 @@ def contents(raw: str) -> tuple[dict[str, float], dict[str, float], str]:
         return {}, {}, "총량 칸이 하나가 아니다"
     for m in re.finditer(rf"{_N}\s*(정|캡슐|캅셀|포|병|mL|ml|밀리리터|g|그램)", rows[0][0]):
         size.setdefault({"그램": "g", **_SAME}.get(m[2], m[2]), float(m[1]))
+    half = len(rows) // 2
+    if len(rows) > 2 and len(rows) % 2 == 0 and rows[:half] == rows[half:]:      # 같은 목록을 두 번 적은 품목
+        rows = rows[:half]
     for _, name, q, unit in rows:
         n, k = sp(name).lower(), {"밀리그램": 1, "그램": 1000, "마이크로그램": .001}.get(unit.strip())
         q = q.replace(",", "").strip()

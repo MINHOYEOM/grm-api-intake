@@ -22,7 +22,7 @@
    removeRegistration 은 알림 메일과 확인함 기록까지 함께 지운다. saveRegistration(회사 바꾸기)은 지우지 않는다.
    시그널: {id, kind, src, title, summary, published, url, match, asks[], ref, due, due_label, stages[{key, due|null, due_text, track, label}], steps[], refs[]} (글 칸은 _en 짝)
      있으면 보이는 칸(없으면 그 자리가 없다): scope(공고 대상), closed(기관이 원문 공개를 끝낸 날)·closed_by(기관 이름), tag(첨가제 옆 짧은 이름), lines[{text}](제조번호 등), tables[{title, head[{text}], rows[[{text, sub, cut}]], after(할 일 뒤에 놓기)}],
-       steps[].sub, refs[].kr(국내 자료)·note, match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
+       steps[].sub, refs[].kr(국내 자료)·note·consult{from, until}(EMA 초안 지침의 의견 받는 날짜. 회사의 기한이 아니라 due·stages 에 넣지 않는다), match.form(제형. 회수는 제형까지 맞춘다, 제제총칙의 이름. 모르는 이름이면 제형으로 빼지 않는다), title_short(한 건 화면 제목), match.en {국문 성분: 영문}, asks[].listed·mark·column·swap(등급 줄과 표의 이름), options[].swap(대체 등급).
      회사 단위 처분: kind_code(recall·action)와 reach 배열(firm 회사 전체·gmp_cert 적합판정·dosage_form 제형 전체), forms 배열(제형 이름). 하나라도 있으면 회사 단위이고, 모르는 코드는 화면에 적지 않는다. summary 는 문서 화면과 같은 글이라 길거나 여러 줄일 수 있다. 이어진 제품이 없어도 회수·처분 맨 앞에 보인다.
      등록 회사 제조소의 GMP 실사: kind_code inspection. inspected_on(실사일)·site(제조소)·observations(지적 수, 모르면 null)·document_id(문서 화면을 찾는 이름). 제품에 잇지 않고, 글은 원문 차례가 아니어서 싣지 않는다.
      reach 의 unlisted_item 는 등록 회사의 회수·처분인데 제품을 허가 목록에서 찾지 못했다는 뜻이고(표기가 달라 못 찾은 것도 있다) 회사 단위가 아니다. unlisted_items 배열(원문 제품명)을 그대로 보이고 제품 화면으로 잇지 않는다.
@@ -38,6 +38,7 @@
      유럽 EMA 니트로사민 허용량 표(239, kind_code limit): 한 줄 = EMA 가 표에 올린 날. match.limit_seqs(성분이 같은 정상 제품), via {품목기준코드: [허가 자료의 주성분 영문명]}, tables 에 EMA 값 그대로.
        성분이 같다는 것까지만 말한다. 국내 의무나 이 제품의 불순물로 읽히는 말을 붙이지 않는다. refs 첫 줄이 EMA 출처 표기다(재사용 조건).
      유럽 EMA 안전성 신호 권고(242, kind_code limit, id ema-signal:…): 한 줄 = 권고 한 건. 모양은 239 와 같다. 국내 허가사항에 들어 있는지는 자료에 없어 적지 않는다.
+     영국 MHRA 안전성 안내(243, kind_code limit, id mhra:…): 한 줄 = 사람이 확인한 글 한 건. 같은 권고가 EMA 줄에 있으면 줄 대신 그 줄의 refs 에 더해진다. refs 의 이용 조건 문구(OGL)를 빼지 않는다.
      약전 각조(241, id kp:…): 237 과 같은 auto 줄이다. 허가 자료의 원료 규격이 KP 이고 성분명이 각조 이름과 같은 정상 제품만. 시행일은 표 안에만 있고 기한이 아니다.
        tables 의 칸에 seqs(품목기준코드)가 있으면 그 칸에 제품 이름을 적는다. clauses {title, lines[]} 는 부칙 원문이다.
      원천 줄의 late 가 있으면(한 달이나 한 주에 한 번 받는 자료) 시각이 아니라 그 값으로 밀림을 가르고, 화면의 확인 시각 셈에 넣지 않는다.
@@ -296,6 +297,40 @@
       return !drop && l.trim();
     }).map(function (l) { return l.trim(); }).join("\n").replace(/○\s*/g, "").replace(/\n(?=[^*\-])/g, ", ");
   }
+  // 같은 고시·공고가 거듭 나온 것을 한 줄로 묶는 열쇠. 저절로 이은 공고(237)는 고시 이름(없으면 연월·번호를 뺀 제목), 판정서는 제목과 만료일이 같을 때만.
+  function series(g) {
+    if (g.kind_code === "cert") return "cert|" + g.title + "|" + (g.plan && g.plan.next_due || "");
+    if (!g.auto) return "";
+    var t = clean(g.title), q = /^「([^」]+)」/.exec(t);
+    t = q ? q[0] : t.replace(/\([^()]*(?:제\s*)?\d{4}-\d+호[^()]*\)/g, "").replace(/^\d{4}년(도)?\s*(\d{1,2}월)?\s*/, "");
+    return "auto|" + clean(g.kind) + "|" + clean(t);
+  }
+  // 시그널 줄 → 묶음 [{id, g(가장 최근 줄), list(최근 것부터), name(고시 이름)}]. 묶음이 하나뿐이면 id 는 그 시그널 번호다. 차례는 처음 나온 자리.
+  function bundle(list) {
+    var by = {}, out = [];
+    list.forEach(function (g) {
+      var k = series(g), b = k && by[k];
+      if (!b) { b = { list: [] }; out.push(b); if (k) { by[k] = b; b.key = k; } }
+      b.list.push(g);
+    });
+    out.forEach(function (b) {
+      b.list.sort(function (a, c) { return (a.published || "") < (c.published || "") ? 1 : (a.published || "") > (c.published || "") ? -1 : 0; });
+      b.g = b.list[0];
+      b.many = b.list.length > 1;
+      b.id = b.many ? "set|" + b.key : b.g.id;
+      b.name = b.many && b.g.auto ? (/^「[^」]+」/.exec(clean(b.g.title)) || [""])[0] : "";
+    });
+    return out;
+  }
+  // 회사와 위탁 제조소 처분의 기간 — 처분문에 적힌 시작과 끝. 여럿이면 가장 늦게 끝나는 것. 없으면 null
+  function period(g) {
+    if (g.brief) return { from: g.brief.from, to: g.brief.to };
+    if (!g.own || g.kind_code !== "action") return null;
+    var text = (g.lines || []).map(function (x) { return x.text; }).concat(g.title || "").join("\n"), out = null, m, d = "(\\d{4})[.-] ?(\\d{1,2})[.-] ?(\\d{1,2})\\.?";
+    var re = new RegExp(d + " ?~ ?" + d, "g"), on = function (i) { return m[i] + "-" + ("0" + m[i + 1]).slice(-2) + "-" + ("0" + m[i + 2]).slice(-2); };
+    while ((m = re.exec(text))) if (!out || on(4) > out.to) out = { from: on(1), to: on(4) };
+    return out;
+  }
   function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
   // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
   function signalView(sig, products, note) {
@@ -454,7 +489,7 @@
     },
     clear: function () { cache = {}; bell = null; },
     // 회사 선택을 이 브라우저에만 두는 방식인가(member-company-local.js). 그때 화면은 알림 메일 칸을 두지 않는다.
-    byRule: byRule, headline: headline,
+    byRule: byRule, headline: headline, bundle: bundle, period: period,
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
   };
   function recount(state) {
@@ -469,5 +504,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, series: series, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

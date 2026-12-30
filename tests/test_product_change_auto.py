@@ -45,6 +45,7 @@ class FakeDb:
     def rpc(self, fn, body): self.off.append(body); return 0
     def consign_unread(self): return []
     def ema_unread(self): return []
+    def texts(self, ids): return {}
 
 
 LAW = "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"
@@ -106,6 +107,80 @@ class Confirmed(unittest.TestCase):
         for t in link["targets"]:
             self.assertRegex(t["notes"][0], r"^제\d+장 .+: 성분, 효능·효과, (?:1일 양이|농도가) 이 장의 기준과 같은 품목$")
             self.assertIn(t["ingredient"], t["notes"][0])
+
+
+class EmaGuides(unittest.TestCase):
+    """EMA 제품별 동등성 지침. 초안도 잇되 초안이라고 적고, 의견 마감일은 회사의 기한으로 세지 않는다."""
+    NAMES = {"M1": "세마글루티드", "M2": "랄테그라비르칼륨", "M3": "랄테그라비르칼륨(미분화)", "M4": "니라파립토실산염일수화물", "M5": "아비라테론아세테이트(미분화)",
+             "M6": "토파시티닙", "M7": "토파시티닙시트르산염", "M8": "인슐린아이코덱"}
+    PM = r.Permits([r.Item(str(i), name, "가상제약", True, tuple(main), (), "") for i, (name, main) in enumerate([
+        ("가상세마정", ["M1"]), ("가상세마프리필드펜", ["M1"]), ("가상세마복합프리필드펜", ["M1", "M8"]),
+        ("가상랄테정", ["M2"]), ("가상랄테에이치디정", ["M3"]), ("가상랄테츄정", ["M2"]),
+        ("가상니라캡슐100밀리그램", ["M4"]), ("가상니라정100밀리그램", ["M4"]), ("가상니라복합정", ["M4", "M5"]), ("가상니라장용정", ["M4"]),
+        ("가상토파정5밀리그램", ["M6"]), ("가상토파시트르산정", ["M7"]), ("가상토파XR서방정11밀리그램", ["M7"]), ("가상토파시럽", ["M7"])])],
+        NAMES, [("M1", 5, "Semaglutide"), ("M2", 1, "Raltegravir Potassium"), ("M3", 1, "Raltegravir Potassium Micronized"),
+                ("M4", 2, "Niraparib Tosylate Monohydrate"), ("M6", 7, "Tofacitinib"), ("M7", 30, "Tofacitinib Citrate")])
+    HEAD = "Committee for Medicinal Products for Human Use (CHMP)\n%s\nAdopted by CHMP for release for consultation\n13 July 2026\nStart of public consultation\n26 October 2026\nEnd of consultation (deadline for comments)\n31 January 2027\n"
+    SEMA = "Semaglutide tablet 1.5, 4, 9, 25 and 50 mg product-specific bioequivalence guidance"
+
+    def ema(self, title, tail="", date="2026-10-26", id="ema1", text=None):
+        return doc(title, self.HEAD % "Draft" + tail if text is None else text, id=id, source="EMA", kind="scientific-guidelines", date=date, url=f"https://www.ema.europa.eu/en/{id}_en.pdf")
+
+    def names(self, title):
+        res = r.judge(self.ema(title), self.PM)
+        return res.verdict, [self.PM.items[t.seq].name for t in res.targets]
+
+    def test_salts_and_exact_forms(self):
+        self.assertEqual(self.names(self.SEMA), ("auto", ["가상세마정"]))
+        self.assertEqual(self.names("Semaglutide and FlexTouch solution for injection in pre-filled pen product-specific bioequivalence guidance - various strengths"), ("auto", ["가상세마프리필드펜"]))
+        self.assertEqual(self.names("Raltegravir product-specific bioequivalence guidance 400 mg and 600 mg film-coated tablet, 25 and 100 mg chewable tablet, 100 mg granules for oral suspension"),
+                         ("auto", ["가상랄테정", "가상랄테에이치디정", "가상랄테츄정"]))
+        self.assertEqual(self.names("Niraparib hard capsules 100 mg and film-coated tablets 100 mg product-specific bioequivalence guidance"), ("auto", ["가상니라캡슐100밀리그램", "가상니라정100밀리그램"]))
+        self.assertEqual(self.names("Tofacitinib, prolonged-release tablets, 11 mg product-specific bioequivalence guidance"), ("auto", ["가상토파XR서방정11밀리그램"]))
+
+    def test_a_second_name_is_not_guessed(self):
+        for title in ("Niraparib/abiraterone tablets", "Niraparib and abirateronum film-coated tablets", "Niraparibum tablets", "Niraparib transdermal patch"):
+            self.assertEqual(self.names(title + " product-specific bioequivalence guidance"), ("hold", []), title)
+
+    def test_draft_says_so_and_its_dates_are_not_a_deadline(self):
+        d = self.ema(self.SEMA)
+        sig = a.to_signal(d, r.judge(d, self.PM))["signal"]
+        self.assertEqual((sig["kind"], sig["kind_en"]), ("초안, 동등성 가이드라인", "Draft, bioequivalence guidance"))
+        self.assertEqual(sig["refs"][0]["consult"], {"from": "2026-10-26", "until": "2027-01-31"})
+        self.assertFalse({"due", "stages", "due_label"} & set(sig))
+
+    def test_unread_status_is_held(self):
+        for text in ("", "Draft\nStart of public consultation\n26 October 2026"):
+            res = r.judge(self.ema(self.SEMA, text=text), self.PM)
+            self.assertEqual((res.verdict, res.why), ("hold", "초안인지 확정본인지 원문에서 읽지 못했다"))
+
+    def test_final_takes_the_draft_down(self):
+        done = "Adopted by CHMP\n10 May 2027\nDate for coming into effect\n1 November 2027"
+        draft = self.ema(self.SEMA)
+        old = (a.to_signal(draft, r.judge(draft, self.PM))["signal"]["match_rule"]["draft"], a.draft_ref(draft))
+        go = lambda *docs, loaded=(): a.pair_guides([(d, r.judge(d, self.PM)) for d in docs], loaded)
+        final = self.ema("Semaglutide tablet product-specific bioequivalence guidance", done, "2027-05-20", "ema2")
+        self.assertEqual(go(final, loaded=[old])["ema2"]["id"], "auto:ema1")
+        self.assertEqual(go(final, draft)["ema2"]["id"], "auto:ema1")
+        res = r.judge(final, self.PM)
+        sig = a.to_signal(final, res, old[1])["signal"]
+        self.assertEqual((sig["kind"], [x.get("draft") for x in sig["refs"]], "draft" in sig["match_rule"]), ("동등성 가이드라인", [None, True], False))
+        self.assertTrue(go(self.ema(self.SEMA, date="2027-05-20", id="ema2", text=done), loaded=[old]))                  # 날짜를 적지 않은 확정본
+        other = self.HEAD % "" + done
+        for bad in (self.ema(self.SEMA, done, "2026-12-01", "ema2"),                                                     # 의견 마감 전
+                    self.ema(self.SEMA, date="2027-05-20", id="ema2", text=other.replace("26 October 2026", "1 March 2025")),   # 다른 의견 수렴
+                    self.ema("Semaglutide solution for injection product-specific bioequivalence guidance", done, "2027-05-20", "ema2")):
+            self.assertEqual(go(bad, loaded=[old]), {})
+        self.assertEqual(a.pair_drafts([FINAL], [old]), {})
+
+    def test_text_comes_from_what_was_collected(self):
+        db = a.Db("https://x", "k", http=mock.Mock())
+        rows = [{"document_id": "ema1", "source": "EMA", "source_kind": "scientific-guidelines", "published_date": "2026-10-26", "title": self.SEMA, "official_url": "https://www.ema.europa.eu/x"},
+                {"document_id": "ema9", "source": "EMA", "source_kind": "news", "published_date": "2026-10-26", "title": "News", "official_url": "https://www.ema.europa.eu/y"}]
+        db.http.get.return_value = mock.Mock(status_code=200, json=mock.Mock(return_value=[{"document_id": "ema1", "raw_json": json.dumps({"article_excerpt": "Draft"})}]))
+        with mock.patch.object(a.pcc, "fetch_signals", return_value=rows):
+            self.assertEqual([d.text for d in a.db_stored(db, TODAY)], ["Draft", ""])
+        self.assertEqual(db.http.get.call_args.kwargs["params"]["document_id"], "in.(ema1)")
 
 
 class Unmatched(unittest.TestCase):

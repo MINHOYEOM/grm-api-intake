@@ -190,6 +190,22 @@ class TermSearchTests(unittest.TestCase):
         self.assertEqual(self.head("침강", rows=rows), "지적 문장 2건")   # 친 말 그대로는 찾는다
         self.assertNotIn("1건", self.head("지연", rows=rows))
 
+    def test_english_words_with_two_meanings(self) -> None:
+        # worn(입은)·tears(눈물)·fabricate(만들다)·account(고려)·yield(내다)·not enabled(권한이 없는)
+        rows = [("wear", "FDA", "2026-01-01", "보호 장갑을 필요한 대로 착용하지 않았다.", "Protective gloves are not worn as necessary.", []),
+                ("out", "FDA", "2026-01-02", "작업 장갑이 닳아 있었다.", "Gloves were stained, worn out, and in use.", []),
+                ("eye", "FDA", "2026-01-03", "설비가 점안제에 쓰였다.", "Equipment used to produce artificial tears.", []),
+                ("dent", "FDA", "2026-01-03", "설비가 긁혀 있었다.", "Equipment had visible damage.", []),
+                ("make", "FDA", "2026-01-04", "기록에 제조소가 없다.", "Records of sites used to fabricate, package or test drugs.", []),
+                ("fake", "FDA", "2026-01-04", "기록을 꾸며 냈다.", "Logbook records were falsified.", []),
+                ("acct", "FDA", "2026-01-05", "공유한 자료를 고려하지 않았다.", "Shared data were not taken into account.", []),
+                ("id", "FDA", "2026-01-05", "분석자가 같은 이름으로 들어갔다.", "Analysts shared user accounts.", []),
+                ("give", "FDA", "2026-01-06", "기록상 균일한 의약품을 만들지 못한다.", "Records do not show the process will consistently yield drugs.", []),
+                ("pct", "FDA", "2026-01-06", "기록에 생산량이 없다.", "Records lack the actual yield.", [])]
+        for q in ("장갑 손상", "glove damage", "설비 손상", "기록 조작", "계정 공유", "기록 수율"):
+            self.assertEqual(self.head(q, rows=rows), "지적 문장 1건", q)
+        self.assertEqual(self.head("worn gloves", rows=rows), "지적 문장 2건")   # 친 말 그대로는 찾는다
+
 
 class SynonymFileTests(unittest.TestCase):
     def test_shape(self) -> None:

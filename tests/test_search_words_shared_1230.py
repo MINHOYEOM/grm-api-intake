@@ -51,6 +51,44 @@ class SharedWords(unittest.TestCase):
         o = self.words("process.stdout.write(JSON.stringify(W.phrases(lk,'회수').alts))")
         self.assertNotIn("리콜", o)
 
+    def test_words_are_split_for_the_finding_search(self) -> None:
+        o = self.words("process.stdout.write(JSON.stringify(['장갑 손상','청정실차압','Glove Damage','한올바이오파마 세척','한올바이오파마 지적',"
+                       "'장갑','감사추적','211.192 OOS','세척 밸리데이션','한올바이오파마'].map(q=>W.splitWords(lk,q))))")
+        self.assertEqual([len(x["rx"]) if x else None for x in o], [2, 2, 2, 1, 0, None, None, None, None, None])
+        self.assertEqual([x["firms"] for x in o[:5]], [[], [], [], ["한올바이오파마(주)"], ["한올바이오파마(주)"]])
+        self.assertRegex("작업자 장갑이 있다", o[0]["rx"][0])
+        self.assertNotRegex("protective apparel", o[2]["rx"][0])
+        self.assertTrue(all(r == r.lower() for x in o[:4] for r in x["rx"]))   # 서버는 소문자로 바꾼 글과 견준다
+
+    def finding_js(self, first: str, last: str) -> str:
+        src = (A / "findings.js").read_text(encoding="utf-8")
+        return src[src.index(first):src.index(last)]
+
+    def test_split_words_go_to_the_server_and_fall_back(self) -> None:
+        """232 가 아직 없으면(404) 나눈 말을 빼고 다시 묻고, 그다음부터는 보내지 않는다. 다른 실패는 그대로 알린다."""
+        body = self.finding_js("  function askRanked(page, lk, q)", "  function fetchRanked(page, q, alts, split)")
+        o = node("""
+const run = async (status, sp) => { const sent = [];
+  const W = { phrases: (lk, q) => ({ q, alts: [], show: [] }), splitWords: () => sp };
+  const ask = new Function('W', 'fetchRanked', 'var SPLIT_OFF = false;' + BODY + ';return askRanked;')(W, (p, q, alts, split) => {
+    sent.push([q, split ? split.firms : null]);
+    return split && status ? Promise.reject({ status }) : Promise.resolve({ totals: { findings: 1 } }); });
+  try { const a = await ask(1, {}, 'Q'), b = await ask(1, {}, 'R'); return [sent, a._rx, b._rx]; } catch (e) { return [sent, e.status]; } };
+(async () => process.stdout.write(JSON.stringify([await run(0, { rx: ['a', 'b'], firms: [] }), await run(404, { rx: ['a', 'b'], firms: [] }),
+  await run(500, { rx: ['a', 'b'], firms: [] }), await run(0, { rx: [], firms: ['k'] })])))();""".replace("BODY", json.dumps(body)))
+        self.assertEqual(o[0], [[["Q", []], ["R", []]], ["a", "b"], ["a", "b"]])
+        self.assertEqual(o[1], [[["Q", []], ["Q", None], ["R", None]], [], []])
+        self.assertEqual(o[2], [[["Q", []]], 500])
+        self.assertEqual(o[3][0][0], ["", ["k"]])   # '휴온스 지적' — 그 업체의 글 전부
+
+    def test_split_words_are_marked_where_they_gather(self) -> None:
+        body = self.finding_js("  function hlExec(re, hay, from)", "  function appendHighlighted(")
+        o = node("const f=new Function('HL_RX','HL_EXTRA'," + json.dumps(body + ";return {find:_hlFind,at:gatherAt};") + ")"
+                 "([/(^|[^a-z0-9])(gloves?($|[^a-z0-9]))/g,/(^|[^a-z0-9])(torn($|[^a-z0-9]))/g],[]);"
+                 "const t='gloves were changed. '+'x '.repeat(200)+'the gloves, torn at the tip';"
+                 "process.stdout.write(JSON.stringify([f.find(t,'glove damage',0),f.at(t)===t.lastIndexOf('gloves'),f.at('none')]))")
+        self.assertEqual(o, [[0, 6], True, -1])
+
     def test_offers_do_not_depend_on_the_screen(self) -> None:
         o = self.words("W.offers(lk,'엔도톡씬 우주선',w=>Promise.resolve(w==='엔도톡신'?99:0))"
                        ".then(r=>process.stdout.write(JSON.stringify(r)))")

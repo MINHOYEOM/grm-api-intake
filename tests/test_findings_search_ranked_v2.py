@@ -135,8 +135,8 @@ class NarrowAndFragmentJs(unittest.TestCase):
               "firms": [{"n": "(주)셀트리온", "f": 18}]}
         prog = (
             LOAD + "const counts=" + json.dumps(counts, ensure_ascii=False) + ",sent=[];"
-            "const fr=(p,q)=>{sent.push(q);return counts[q]==='fail'?Promise.reject(new Error('x')):Promise.resolve({totals:{findings:counts[q]||0}})};"
-            "const f=new Function('fetchRanked','state','assetRoot','root','_isEn','window'," + json.dumps(src[a:b] + ";return suggestWords;") + ")"
+            "const fr=(p,lk,w)=>{const q=W.phrases(lk,w).q;sent.push(q);return counts[q]==='fail'?Promise.reject(new Error('x')):Promise.resolve({totals:{findings:counts[q]||0}})};"
+            "const f=new Function('askRanked','state','assetRoot','root','_isEn','window'," + json.dumps(src[a:b] + ";return suggestWords;") + ")"
             "(fr," + json.dumps(state) + ",'','',false,window);"
             "f(W.open(" + json.dumps(lk, ensure_ascii=False) + ",null,null).lk," + json.dumps(q, ensure_ascii=False) + ")"
             ".then(r=>process.stdout.write(JSON.stringify({r:r.map(x=>[x.q,x.n]),sent})));"

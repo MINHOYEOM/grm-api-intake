@@ -144,12 +144,12 @@ class FindingsRename(unittest.TestCase):
     def test_rename_typo_and_narrow_run_only_after_zero(self):
         """fetchSearch 를 실제로 돌린다 — 결과가 있으면 이름 바꾸기·오타·좁혀 찾기를 하나도 부르지 않는다."""
         src = (ROOT / "web/assets/findings.js").read_text(encoding="utf-8")
-        body = src[src.index("  function fetchSearch(page)"):src.index("  function fetchRanked(page, q, alts)")]
+        body = src[src.index("  function fetchSearch(page)"):src.index("  function fetchRanked(page, q, alts, split)")]
         code = """
 const run = async (n, fixed, then = 5) => { const used = [], asked = [];
-  const W = { phrases: (lk, q) => ({ q, alts: ['a' + q], show: ['s' + q] }), repair: () => { used.push('repair'); return fixed; } };
+  const W = { phrases: (lk, q) => ({ q, alts: ['a' + q], show: ['s' + q] }), repair: () => { used.push('repair'); return fixed; }, splitWords: () => null };
   const f = new Function('state','loadLookup','fetchRanked','fetchSearchPlain','W',
-    'var RANKED_OFF = false;' + BODY + ';return fetchSearch;')(
+    'var RANKED_OFF = false, SPLIT_OFF = false;' + BODY + ';return fetchSearch;')(
     { q: 'Q', text_only: false }, () => Promise.resolve({}),
     (p, q, alts) => { asked.push([q, alts]); return Promise.resolve({ totals: { findings: asked.length === 1 ? n : then } }); },
     () => { throw new Error('plain'); }, W);

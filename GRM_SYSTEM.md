@@ -619,6 +619,9 @@ grm-api-intake/
 ├─ backfill_wl_violation_ko.py     # WL 위반항목 국문(violations_ko) 소급 병합 — deep 델타 → 발행 브리프 JSON(재조립 없이, inject_slots 병합 함수 재사용)
 ├─ grm_mfds_item_class.py          # 국내 품목기준코드(ITEM_SEQ) → MFDS 허가정보 ATC·주성분 + 의약품안전나라 `품목구분`(한약·의약외품 포함) 조회 — 제품군 **근거**만 raw_payload 에 싣고 판정은 compute_modality 가 한다(조회 0건을 '의약외품'으로 단정하지 않음·프로세스당 조회 상한·전체 받기가 성공한 뒤에는 저장된 허가 자료(222 mfds_permit_item)를 먼저 보고 없거나 못 읽으면 API 로 — 받기가 35일 안이면 없는 품목은 품목구분을 먼저 보고 의약외품·한약이면 API 를 건너뜀)
 ├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다(저장 실패 줄은 품목코드·까닭을 sync_state last_run.failed 에). `--mode signals` 는 회원 시그널 정본 JSON 을 224 mfds_member_signal_load 로 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
+├─ foreign_permit_sync.py         # 해외 허가 제품(미국 openFDA ndc·drugsfda 묶음, EU EMA JSON) 전체 받기 → 246 저장층. survey 는 저장 없이 세기만. 라벨 본문은 저장하지 않고 재포장은 원천 표시(is_original_packager)로만 적는다
+├─ foreign_firm_link.py           # 국내 회사 ↔ 해외 허가 회사. 법인명이 완전히 같은 것만 auto, 나머지는 candidate(사람이 공식 자료 주소로 확인)
+├─ foreign_maker_sync.py          # 미국 라벨(DailyMed 처방약·OTC 묶음 전체)에 제조소로 적힌 국내 회사 → 246 foreign_permit_maker. 제조소 칸은 제품(NDC)마다 읽고, 회사는 확인한 번호나 완전히 같은 법인명으로만 잇는다. 전부가 아니다
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
 ├─ mfds_signal_volume.py         # 회원 시그널이 회사 크기 칸(≤10·11–50·51–200·201–499·≥500·원료)마다 몇 건 나올지 세기(직접·같은 주성분 제형별·다른 회사 사례 근거별 — 처분은 주성분·제형까지 맞춘 갈래 따로, 원료 구분 값·허가 자료에 없는 코드·제형 처분 진단 숫자 포함). mfds_permit_sync.py --mode volume 이 GitHub 에서 부른다 — 저장·첨부 없음, raw_signals 는 GET 으로만, 숫자만 찍는다. 시험 tests/test_mfds_signal_volume.py
 ├─ mfds_validity_sync.py          # [245] 식약처 의약품 품목 유효기간 정보(공공데이터포털 15111775) 전체 받기 → mfds_permit_validity. survey = 저장 없이 건수·칸 채움률·연도 분포·허가 자료 대조(칸 이름과 숫자만). 응답 칸 이름은 포털 명세에 없어 survey 로 정한 뒤 FIELDS 에 적는다 — 정하기 전에는 full --apply 가 멈춘다. 날짜는 자료에 적힌 그대로(허가일로 셈하지 않음), 사업자번호 칸은 읽지 않는다. 끝까지 받고 줄 수가 맞을 때만 판을 닫는다. 시험 tests/test_mfds_validity_sync.py
@@ -874,6 +877,7 @@ grm-api-intake/
 │  ├─ migrations/243_member_signal_mhra.sql # (미적용) 회원 시그널 참고 규제 — 사람이 확인한 영국 MHRA 안전성 안내를 242 의 표(ema_signal, id mhra:…)에 넣고 성분·제품 범위가 맞는 정상 제품에 잇는다. EMA 와 같은 권고는 EMA 줄의 근거에 더한다. 화면에만. 되돌리기 rollback/243_…
 │  ├─ migrations/244_member_signal_gmp_notice.sql # (미적용) 회원 시그널 — GMP 고시를 등록 회사 자신의 유효한 적합판정서(제조소)에 잇는다. 고시마다 판정서의 어느 글에 맞는지를 사람이 확인해 표 gmp_notice 에 한 줄로 적는다(첫 줄: 제2023-94호 별표 1 무균 완제·원료). 제품에는 잇지 않고 기한·메일에 넣지 않는다. 되돌리기 rollback/244_…
 │  ├─ migrations/245_mfds_permit_validity.sql # (미적용) 품목허가 유효기간 표 mfds_permit_validity(만료일·갱신 신청 기한, 원문 글자와 날짜) + 넣기·판 닫기 함수(service_role). 회원 시그널 '기한'에 정상 제품의 갱신 신청 기한(mfds-renew:<날짜>, 지난 1년~앞으로 400일), 품목 상세에 validity, 확인 시각(2일 넘으면 late). 목록 함수는 두 자리만 바꾸고 한 번 더 실행해도 같다. 되돌리기 rollback/245_…
+│  ├─ migrations/246_foreign_permit_store.sql # (미적용) 해외 허가 제품·회사·국내 회사 잇기 표와 미국 라벨의 제조소 표(나라가 늘어도 source 만 더한다). 읽기 함수는 화면을 만들 때 회원에게 연다
 │  ├─ migrations/247_member_firm_makers.sql # (미적용) 허가 제품이 없는 제조사를 회원 회사로 — 회사 찾기(member_firm_search)에 유효한 GMP 적합판정서의 업체와 사람이 확인한 제조소 명단(표 member_firm_extra, 삼성바이오로직스·비티젠. 옛 이름으로도 찾는다)을 더하고, 제조소·판정서·맡은 제품을 주는 member_firm_sites 를 두고, GMP 고시(244)의 허가 제품 조건을 뺀다. 244·230 을 다시 적용하면 이어서 실행한다. 시험 tests/sql/member_firm_makers.sql. 되돌리기 rollback/247_…
 │  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~247)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
@@ -1068,6 +1072,8 @@ grm-api-intake/
    ├─ grm-mhra-ncr-backfill.yml          # [FIND-1] MHRA GMP NCR 과거분 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-mfds-gmp-cert-monthly.yml     # 식약처 GMP 적합판정서 월간 스냅샷(매달 2일 03:40 KST·dispatch mode probe|dry-run|apply)
    ├─ grm-mfds-permit-sync.yml         # 식약처 허가 자료 받기(기본 꺼짐 vars.ENABLE_MFDS_PERMIT_SYNC — 매일 18:37 KST delta·매달 3일 19:37 KST full 대조, dispatch survey|delta|full|firm|signals|volume|otc·기본 저장 안 함·page_delay·days, 공고 정본 JSON 이 main 에 들어오면 signals 넣기(vars.GRM_MEMBER_SIGNALS_AUTO), mfds-backfill 줄)
+   ├─ grm-foreign-permit-sync.yml      # 해외 허가 제품 받기(기본 꺼짐 vars.ENABLE_FOREIGN_PERMIT_SYNC — 매주 수 15:23 KST, dispatch survey|sync). PR 에서는 빈 DB 로 246 시험
+   ├─ grm-foreign-maker-sync.yml       # 미국 라벨의 국내 제조소 받기(기본 꺼짐 vars.ENABLE_FOREIGN_MAKER_SYNC — 매달 8일 16:23 KST, dispatch 기본 저장 안 함)
    ├─ grm-mfds-backfill.yml              # [FIND-1] MFDS data.go.kr 과거분 딥백필(workflow_dispatch·source 선택·dry_run 기본 true·max_pages 상향)
    ├─ grm-mfds-recall-sweep.yml          # [FIND-1] 식약처 회수 주간 전체 훑기(수 14:07 KST) — 원천 전체에서 정본에 없는 document_id 만 넘긴다(collect_mfds_backfill --only-missing). 쓰기는 변수 GRM_MFDS_RECALL_SWEEP_APPLY='true' 일 때만, intake_queue 무접촉(브리프 후보 아님)
    ├─ grm-mfds-admin-violation-refill.yml # 식약처 행정처분 위반내용 번호 지정 재채움(workflow_dispatch·apply 기본 false·KR egress·mfds-backfill 그룹)

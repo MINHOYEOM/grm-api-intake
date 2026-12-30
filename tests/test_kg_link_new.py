@@ -92,6 +92,35 @@ class MigrationContract(unittest.TestCase):
         self.assertNotIn("fei", (_ROOT / "findings_supabase_append.py").read_text(encoding="utf-8"))
 
 
+class KoreanOriginalTests(unittest.TestCase):
+    """국문 칸이 비어도 원문이 국문인 식약처 글은 용어로 잇고, 점검도 같은 글을 센다."""
+
+    def test_original_is_read_only_when_it_is_korean(self):
+        base = {"ingested_at": "2026-12-29T00:00:00Z"}
+        page = [dict(base, finding_id="ko-empty", finding_language="KO", finding_text_ko="", finding_text="세척 밸리데이션을 할 것"),
+                dict(base, finding_id="ko-null", finding_language="KO", finding_text_ko=None, finding_text="세척 기록을 남길 것"),
+                dict(base, finding_id="ko-latin", finding_language="KO", finding_text_ko="", finding_text="N/A"),
+                dict(base, finding_id="filled", finding_language="KO", finding_text_ko="다듬은 글", finding_text="원문"),
+                dict(base, finding_id="en", finding_language="EN", finding_text_ko="옮긴 글", finding_text="Original")]
+        resp = mock.Mock(status_code=200, json=lambda: page)
+        with mock.patch("kg_link_new.requests.get", return_value=resp) as get:
+            rows = kg_link_new.fetch_recent_texts("https://x.supabase.co", "k", "2026-12-01T00:00:00Z")
+        self.assertEqual({r["finding_id"]: r["text_ko"] for r in rows},
+                         {"ko-empty": "세척 밸리데이션을 할 것", "ko-null": "세척 기록을 남길 것", "filled": "다듬은 글", "en": "옮긴 글"})
+        params = get.call_args.kwargs["params"]
+        self.assertEqual(params["or"], "(finding_text_ko.neq.,finding_language.eq.KO)")
+        self.assertIn("finding_language", params["select"])
+
+    def test_health_differs_from_108_only_in_the_counted_rows(self):
+        def body(path):
+            return _code((_MIG / path).read_text(encoding="utf-8")).split("create or replace function public.kg_link_health", 1)[1]
+        old, new = body("108_kg_link_new_findings.sql"), body("234_kg_link_health_korean_original.sql")
+        extra = "or (w.finding_language = 'KO' and w.finding_text ~ '[가-힣]')"
+        self.assertEqual(new.count(extra), 1)
+        self.assertEqual(new.replace(extra, "").split(), old.split())
+        self.assertEqual(body("rollback/234_kg_link_health_korean_original_down.sql").split(), old.split())
+
+
 class HealthSummary(unittest.TestCase):
     OK = {"window_days": 7, "grace_hours": 36,
           "fei": {"fillable": 1200, "filled": 1198},

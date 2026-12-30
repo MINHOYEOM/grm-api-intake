@@ -935,12 +935,11 @@
   var FIELDS = ["finding_id", "source", "document_type", "agency", "published_date", "firm_name", "firm_key"], ONE_OFF = false;
   // 낱말·조항만으로 찾을 때는 한 번에 묻는다(231 search_term_rows — 건수·전체 목록·첫 화면에 쓸 글 60건, 답은 서버가 저장해 둔다).
   // 업체·기관·문서 종류를 함께 친 검색은 종전대로다: 그 업체 글만 읽는 쪽이 훨씬 가볍고, 목록이 5,000건에서 잘리지 않는다.
-  // 식약처 별표는 조항 연결표의 표기가 달라 종전대로 문서에 적힌 번호로 찾는다.
   function termRows(groups, plan, ahead) {
-    if (ONE_OFF || !groups.length || plan.agency || plan.firms || plan.source || groups.some(function (g) { return g.k && g.k[0] !== "cfr_refs"; })) return termRowsRest(groups, plan, ahead);
+    if (ONE_OFF || !groups.length || plan.agency || plan.firms || plan.source || groups.some(function (g) { return g.k && g.k[0] !== "cfr_refs" && !g.e; })) return termRowsRest(groups, plan, ahead);
     return _fetchT(URL_ + "/rest/v1/rpc/search_term_rows", { timeoutMs: 9000, method: "POST",
       headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_lang: _isEn ? "en" : "ko", p_groups: groups.map(function (g) { return { ko: groupRx(g), en: groupRx(g, true), k: g.k ? g.k.slice(1) : [] }; }) }),
+      body: JSON.stringify({ p_lang: _isEn ? "en" : "ko", p_groups: groups.map(function (g) { return { ko: groupRx(g), en: groupRx(g, true), k: g.e || (g.k ? g.k.slice(1) : []) }; }) }),
     }).then(function (r) {
       if (r.status === 404) { ONE_OFF = true; return null; }   // 231 이 아직 없다 — 이번 방문 내내 종전대로
       if (!r.ok) throw new Error("rest " + r.status);

@@ -267,6 +267,31 @@ class KgClauseEdgesTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_other_findings_round_trip(self):
+        """자기 페이지가 없는 공개 문서의 지적 — 조항이 있는 것만, 원문은 자르지 않고 싣는다."""
+        raw = [{"document_id": "S1", "source": "FDA 483", "published_date": "2026-01-02", "findings": [
+                    {"finding_id": "s1", "finding_text_ko": "국문", "finding_text": "Original. " * 300, "cfr_refs": []},
+                    {"finding_id": "s2", "finding_text_ko": "국문", "finding_text": "No clause."}]},
+               {"document_id": "S2", "source": "MFDS", "published_date": "2026-01-03", "findings": [
+                    {"finding_id": "s3", "finding_text_ko": "", "finding_text": "기록을 남길 것", "finding_language": "KO"},
+                    {"finding_id": "s4", "finding_text_ko": "", "finding_text": "Not translated."}]}]
+        others = refresh.other_finding_rows(raw)
+        self.assertEqual([r["finding_id"] for r in others], ["s1", "s2", "s3"])     # 국문 본문이 없는 지적은 없다
+        rule = "의약품 등의 안전에 관한 규칙 별표1 제7.1호"
+        edges = [("f1", "21 CFR 211.42", ""), ("s1", "21 CFR 211.42", "21 CFR 211.42(c)"), ("s3", rule, rule)]
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_cl_"))
+        try:
+            path = tmp / "c.json"
+            self.assertEqual(refresh.write_clauses(path, [_d("D1", "x", [_f("f1")])], edges, "2026-12-30", others), 1)
+            self.assertEqual(render.load_findings_clauses(path), {"D1": [["f1", "21 CFR 211.42", ""]]})
+            got = render.load_other_clause_findings(path)
+            self.assertEqual([(r["finding_id"], r["clauses"]) for r in got],
+                             [("s1", [["21 CFR 211.42", "21 CFR 211.42(c)"]]), ("s3", [[rule, rule]])])
+            self.assertEqual(got[0]["text_orig"], ("Original. " * 300).strip())
+            self.assertNotIn("text_orig", got[1])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_fetch_rejects_bad_rows(self):
         with self.assertRaises(RuntimeError):
             refresh.fetch_clause_edges("u", "k", ["f1"], post=lambda chunk: {"x": 1}, pacing=0)

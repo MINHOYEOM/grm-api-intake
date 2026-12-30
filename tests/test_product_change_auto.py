@@ -74,6 +74,18 @@ class Confirmed(unittest.TestCase):
                     dict(complete=False), dict(url="https://example.com/1")):
             self.assertEqual(self.judge(**bad).verdict, "hold", bad)
 
+    def test_public_notice_and_draft_carry_the_number_in_the_title(self):
+        """공고와 행정예고는 고시번호가 없으므로 제목이나 본문의 '공고 제○호'를 본다."""
+        for kind in ("public-notice", "legislative-notice"):
+            for no, want in (("2026-90", "auto"), ("2026-91", "hold")):
+                d = doc(f"주의 정보의 공고(식품의약품안전처공고 제{no}호)", "\n".join(q["text"] for q in self.LINK["quotes"]), id="data0008-7", kind=kind)
+                self.assertEqual(r.confirmed(d, PERMITS, self.LINK).verdict, want, (kind, no))
+
+    def test_linked_notices_are_read_in_full(self):
+        for it in a.pcc.load_reviews()["items"]:
+            if it.get("link"):
+                self.assertTrue(a.needs_text(it["refs"][0]["text"]), it["id"])
+
     def test_goes_out_even_after_the_issue_told_it(self):
         d = doc(self.TITLE, "\n".join(q["text"] for q in self.LINK["quotes"]), id="data0008-7", kind="notice-final")
         read = {"board": lambda s, t, skip: ([] if skip(d) else [d], []), "fr": lambda s, t: [], "stored": lambda s: [], "renewal": not_applied}

@@ -204,6 +204,14 @@ class Essential(unittest.TestCase):
         text = self.HEAD + "\n".join("\n".join((str(i + 1), *cells)) for i, cells in enumerate(rows)) + tail
         return r.judge(doc("국가필수의약품 지정 공고", text), self.PM)
 
+    def test_blank_note_cells_lost(self):
+        """제2025-484호의 PDF: 빈 비고 칸이 글자로 남지 않는다. 연번이 하나씩 이어지는 것으로만 가른다."""
+        body = "1\n가 정제\n빈혈\n2\n나·\n다 액제\n소독 \u3000\n신규\n- 1 -\n연번\n목록\n적응증\n비고\n3\n라 주사제\n마취,\n진정\n"
+        rows, why = r.essential_rows(self.HEAD + body)
+        self.assertEqual((why, rows), ("", [(["가 정제", "빈혈"], ""), (["나·", "다 액제", "소독"], "신규"), (["라 주사제", "마취,", "진정"], "")]))
+        self.assertTrue(r.essential_rows(self.HEAD + body.replace("\n2\n", "\n4\n"))[1])           # 연번이 건너뛰면 읽지 않는다
+        self.assertTrue(r.essential_rows(self.HEAD + body.replace("진정\n", "신규\n진정\n"))[1])     # 비고가 줄 끝이 아니면 읽지 않는다
+
     def test_only_new_and_changed_rows_with_all_three_matching(self):
         got = self.go(("다카르바진 주사제", "악성흑색종", "\u3000"), ("실데나필시트르산염 정제(20mg)", "폐동맥고혈압", "신규"),
                       ("독소루비신 주사제\n(동결건조)", "유방암", "변경\n- 1 -\n연번\n목록\n적응증\n비고"), ("5%염화나트륨 점안제", "각막부종", "변경"))

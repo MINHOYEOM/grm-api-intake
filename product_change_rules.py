@@ -50,6 +50,7 @@ DUR_INFO = re.compile(r"적정사용을 위한 주의|안전사용을 위한 정
 GENERIC_GUIDE = re.compile(r"동등성 가이드라인\s*[-–]\s*(.+)$")
 ESSENTIAL = re.compile(r"^국가필수의약품 지정 공고")
 MEASURE = re.compile(r"마약류의 오남용 방지를 위한 조치기준")
+ABUSE = re.compile(r"오\s*[·ㆍ.]?\s*남용우려의약품")
 OTC_STANDARD = re.compile(r"의약품 ?표준제조기준.{0,4}(?:일부|전부) ?개정고시")
 BIO_STANDARD = re.compile(r"생물학적제제 기준 및 시험방법")
 EMA_PSBG = re.compile(r"product-specific bioequivalence guidance", re.I)
@@ -1015,9 +1016,12 @@ def essential_rows(text: str) -> tuple[list[tuple[list[str], str]], str]:
     at = re.search(r"연번\s*\n\s*목록\s*\n\s*적응증\s*\n\s*비고", text)
     if not at:
         return [], "목록 표를 찾지 못했다"
+    body = text[at.start():]
+    if not any("\u3000" in x and not x.strip() for x in body.split("\n")):
+        return _numbered_rows(body)
     rows: list[tuple[list[str], str]] = []
     cur: list[str] | None = None
-    for raw in text[at.start():].split("\n"):
+    for raw in body.split("\n"):
         s = raw.strip()
         if s in ("연번", "목록", "적응증", "비고") or re.fullmatch(r"- ?\d+ ?-", s) or not s and "\u3000" not in raw:
             continue
@@ -1033,6 +1037,26 @@ def essential_rows(text: str) -> tuple[list[tuple[list[str], str]], str]:
     if cur is not None:                 # 마지막 줄은 빈 비고 칸이 잘려 온다
         rows.append((cur, ""))
     if not rows or any(len(c) < 2 for c, _t in rows):
+        return [], "목록에 이름이나 적응증이 빈 줄이 있다"
+    return rows, ""
+
+
+def _numbered_rows(body: str) -> tuple[list[tuple[list[str], str]], str]:
+    """빈 비고 칸이 글자로 남지 않는 파일(제2025-484호). 연번이 1부터 하나씩 이어지는 것으로 줄을 가른다."""
+    cells: list[list[str]] = []
+    tags = 0
+    for s in map(str.strip, body.split("\n")):
+        if s in ("", "연번", "목록", "적응증", "비고") or re.fullmatch(r"- ?\d+ ?-", s):
+            continue
+        tags += s in ("신규", "변경", "삭제")
+        if s == str(len(cells) + 1) and (not cells or len(cells[-1]) >= 2):
+            cells.append([])
+        elif not cells or s.isdigit():
+            return [], f"목록 {len(cells)}줄 다음을 읽지 못했다"
+        else:
+            cells[-1].append(s)
+    rows = [(c[:-1], c[-1]) if c and c[-1] in ("신규", "변경", "삭제") else (c, "") for c in cells]
+    if not rows or any(len(c) < 2 for c, _t in rows) or tags != sum(bool(t) for _c, t in rows):
         return [], "목록에 이름이나 적응증이 빈 줄이 있다"
     return rows, ""
 
@@ -1360,12 +1384,12 @@ def confirmed(doc: Doc, permits: Permits, link: dict[str, Any]) -> Result:
     """product_change_reviews.json 의 link → 결과. 확인한 뒤에 달라진 것은 싣지 않는다.
     고시번호와 옮길 문장이 원문에 글자 그대로 있고(하나라도 아니면 전체를 보류), 품목은 지금도 정상이며 제품명과 성분이 확인할 때와 같을 때만 잇는다."""
     res = Result("hold", "confirmed", kind_code="notice", label=(link["kind"], link["kind_en"]))
-    flat = re.sub(r"\s", "", doc.text)
+    flat = re.sub(r"[\s\ue000-\uf8ff]", "", doc.text)                                      # 한글 문서의 글꼴 전용 빈칸은 화면에 네모로 나온다
     missing = [q["text"] for q in link["quotes"] if re.sub(r"\s", "", q["text"]) not in flat]
     if not doc.complete:
         res.why = "본문이나 붙임을 다 읽지 못했다"
-    elif notice_no(doc).get("no") != link["notice"]:
-        res.why = f"고시번호가 확인한 것(제{link['notice']}호)과 다르다"
+    elif notice_no(doc).get("no") != link["notice"] and (doc.kind == "notice-final" or f"공고제{link['notice']}호" not in re.sub(r"\s", "", f"{doc.title}\n{doc.page}")):
+        res.why = f"번호가 확인한 것(제{link['notice']}호)과 다르다"
     elif missing:
         res.why = f"확인한 문장이 원문에 없다: {missing[0][:60]}"
     elif not OFFICIAL.match(doc.url):

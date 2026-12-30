@@ -119,6 +119,7 @@ def needs_text(title: str) -> bool:
     """본문·붙임까지 읽어야 판정되는 글(품목 목록·성분 고시)."""
     return bool(rules.REFERENCE_DRUG.search(title) or rules.DUR_RULE.search(title) or rules.DUR_INFO.search(title)
                 or rules.ESSENTIAL.search(title) or rules.MEASURE.search(title) or rules.BIO_STANDARD.search(title) or rules.OTC_STANDARD.search(title)
+                or rules.ABUSE.search(title)
                 or rules.NOTICE_LIST.search(title) and "공고" in title)
 
 

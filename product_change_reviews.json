@@ -1,0 +1,360 @@
+{
+ "about": "품목을 바꿔야 할 수 있는 규제 글에 사람이 내린 결정. product_change_candidates.py 가 읽어 여기 있는 문서(docs)는 다시 알리지 않는다. 회원 화면은 이 파일을 읽지 않는다.",
+ "status": {
+  "live": "회원 자료에 실려 있다",
+  "ready": "원문을 읽었다. 회원 자료로 옮길지 정하면 된다",
+  "hold": "원문을 못 읽었거나 아직 확정이 아니다",
+  "dismissed": "해당 없음으로 닫았다"
+ },
+ "reviewed_on": "2026-12-30",
+ "items": [
+  {
+   "id": "usp-carbomer-omission",
+   "status": "live",
+   "topic": "카보머 934·934P·940·941·1342",
+   "what": "USP 각조 삭제",
+   "due": "2026-08-01",
+   "due_source": "USP 공지 2024-02-01",
+   "products": null,
+   "firms": null,
+   "docs": [
+    "2023-28675"
+   ],
+   "note": "회원 자료에 이미 있다(web/data/mfds_member_signal_ingredients.json).",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "벤젠으로 제조한 카보머의 대체 지침 알림, FDA-2023-D-5408",
+     "date": "2023-12-28",
+     "url": "https://www.federalregister.gov/documents/2023/12/28/2023-28675/",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "fda-red-no-3-ingested-drugs",
+   "status": "ready",
+   "topic": "적색 3호(에리트로신)",
+   "what": "미국 먹는 약의 색소 허용 폐지",
+   "due": "2028-01-18",
+   "due_source": "90 FR 4628 의 DATES, 2026-08-05 연방관보가 같은 날짜로 확정",
+   "products": 283,
+   "firms": 106,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 원료 이름이 적색3호인 코드 5개(M060502·M277368·M270150·M214351·M265174)를 쓴 것. 미국에 파는지는 자료에 없다. 캡슐·코팅제 안에 든 색소는 이름이 드러나지 않아 세지 못했다.",
+   "docs": [
+    "2025-00830",
+    "2026-15920"
+   ],
+   "note": "시행일 뒤에 쓰면 불량 의약품이 된다. 시행일 전에 쓴 제품은 그 색소를 썼다는 것만으로는 불량으로 보지 않는다. 회원 자료로 옮기기 전에 화면이 할 일이 하나 있다: 등급을 묻지 않는 원료(ask 없음)에는 '등급 표기 없음'을 적지 않아야 한다(web/member/member-company-data.js judge).",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "적색 3호(FD&C Red No. 3) 색소 허용 폐지, 90 FR 4628",
+     "date": "2025-01-16",
+     "url": "https://www.federalregister.gov/documents/2025/01/16/2025-00830/",
+     "read": true
+    },
+    {
+     "org": "FDA",
+     "text": "이의신청으로 멈췄던 시행을 풀고 시행일 확정",
+     "date": "2026-08-05",
+     "url": "https://www.federalregister.gov/documents/2026/08/05/2026-15920/micro-tracers-inc-response-to-objections-and-requests-for-a-public-hearing",
+     "read": true
+    }
+   ],
+   "signal": {
+    "id": "fda-red-no-3-ingested-drugs",
+    "kind_code": "ingredient",
+    "kind": "원료 규제",
+    "kind_en": "Ingredient",
+    "src": "미국 연방관보(FDA)",
+    "src_en": "US Federal Register (FDA)",
+    "title": "적색 3호, 미국 먹는 약에 사용 금지",
+    "title_en": "FD&C Red No. 3 no longer permitted in ingested drugs in the US",
+    "summary": "FDA 가 적색 3호(FD&C Red No. 3)의 먹는 약 사용 허용을 폐지했습니다. 시행일은 2028-01-18 입니다.",
+    "summary_en": "FDA revoked the listing of FD&C Red No. 3 for ingested drugs, effective January 18, 2028.",
+    "published": "2026-08-05",
+    "url": "https://www.federalregister.gov/documents/2026/08/05/2026-15920/micro-tracers-inc-response-to-objections-and-requests-for-a-public-hearing",
+    "due": "2028-01-18",
+    "due_label": "미국 시행일",
+    "due_label_en": "US effective date",
+    "asks": [],
+    "steps": [
+     {
+      "text": "적색 3호를 다른 색소로 바꾸기",
+      "text_en": "Replace FD&C Red No. 3 with another colour"
+     }
+    ],
+    "steps_for": "연방관보, 미국에 파는 먹는 약일 때",
+    "steps_for_en": "Federal Register, if you market ingested drugs in the US",
+    "refs": [
+     {
+      "org": "FDA",
+      "text": "적색 3호(FD&C Red No. 3) 색소 허용 폐지, 90 FR 4628",
+      "text_en": "Order revoking the colour additive listing, 90 FR 4628",
+      "date": "2025-01-16",
+      "url": "https://www.federalregister.gov/documents/2025/01/16/2025-00830/"
+     },
+     {
+      "org": "FDA",
+      "text": "이의신청으로 멈췄던 시행을 풀고 시행일 확정",
+      "text_en": "Stay lifted and effective dates confirmed",
+      "date": "2026-08-05",
+      "url": "https://www.federalregister.gov/documents/2026/08/05/2026-15920/micro-tracers-inc-response-to-objections-and-requests-for-a-public-hearing"
+     }
+    ],
+    "match_by": "families",
+    "match_rule": {
+     "families": [
+      {
+       "stems": [
+        "적색3호",
+        "적색3호에리트로신",
+        "식약청인정타르색소적색3호"
+       ]
+      }
+     ]
+    },
+    "source_name": "연방관보(사람 확인)"
+   }
+  },
+  {
+   "id": "mfds-otc-standard-2026-57",
+   "status": "ready",
+   "topic": "아스피린·이부프로펜, 슈도에페드린, 살리실산글리콜(일반의약품)",
+   "what": "표준제조기준 개정, 사용상의 주의사항 추가",
+   "due": null,
+   "due_text": "시행일(2026-08-06)로부터 3개월 이내에 개정 규정에 적합하도록 하여야 한다(부칙 제2조제2항)",
+   "products": null,
+   "firms": null,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 일반의약품으로 주성분이 아스피린·이부프로펜 270개(111개사), 슈도에페드린 291개(74개사), 살리실산글리콜 62개(30개사). 겹치는 품목이 있어 더하지 않는다. 표준제조기준에 따라 신고한 품목인지는 자료에 없어 실제 대상은 이보다 적다.",
+   "docs": [
+    "data0008-15185",
+    "data0009-44265"
+   ],
+   "note": "원료를 바꾸는 일은 아니고 허가사항(사용상의 주의사항)을 맞추는 일이다. 기한이 지난 건이다.",
+   "refs": [
+    {
+     "org": "식약처",
+     "text": "의약품 표준제조기준 일부개정고시 제2026-57호",
+     "date": "2026-08-06",
+     "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15185",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "kp13-test-name-change",
+   "status": "ready",
+   "topic": "좌제·질정, 함량 편차 10%를 넘는 제제",
+   "what": "대한민국약전 제13개정, 일반시험법 이름 변경",
+   "due": null,
+   "due_text": "변경일을 2026-09-29 로 하여 이면기재하고 연차보고(식약처 변경조치 알림)",
+   "products": null,
+   "firms": null,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 제품명에 좌제·좌약이 있는 것 16개(13개사), 질정·질좌제·질연질이 있는 것 151개. 허가 시험항목이 자료에 없어 실제 대상은 가려지지 않는다.",
+   "docs": [
+    "data0005-14975",
+    "data0008-15174"
+   ],
+   "note": "원료가 아니라 제형으로 맞춰야 해서 지금 회원 자료 모양으로는 실을 수 없다. 각조 개정 28건은 대부분 시험법 정비와 오기 정정이다.",
+   "refs": [
+    {
+     "org": "식약처",
+     "text": "대한민국약전 전부개정고시 제2026-44호와 허가사항 변경조치 알림",
+     "date": "2026-06-29",
+     "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15174",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "fda-deg-eg-high-risk-components",
+   "status": "ready",
+   "topic": "글리세린·프로필렌글리콜·말티톨액·소르비톨액 등",
+   "what": "디에틸렌글리콜·에틸렌글리콜 시험 지침",
+   "due": null,
+   "products": 4125,
+   "firms": 251,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 글리세린·프로필렌글리콜·소르비톨액·말티톨액 이름의 코드 72개를 쓴 것.",
+   "docs": [
+    "2023-09973"
+   ],
+   "note": "권고 지침이고 기한 날짜가 없다. 제품의 약 12%가 걸려 회원마다 알리면 소음이 된다. 싣는다면 기한 있는 것과 따로 둔다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "고위험 성분의 DEG·EG 시험 지침 알림, FDA-2023-D-1573",
+     "date": "2023-05-10",
+     "url": "https://www.federalregister.gov/documents/2023/05/10/2023-09973/",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "ema-nitrosamine-qa-rev24",
+   "status": "ready",
+   "topic": "니트로사민",
+   "what": "EMA 질의응답 개정(24판)",
+   "due": null,
+   "due_text": "시정조치 이행 기간은 허용량이 처음 공개된 날부터 최대 7년(질의 22, 조건 있음)",
+   "products": null,
+   "firms": null,
+   "docs": [
+    "7b5365cf16fb",
+    "ad4486079058"
+   ],
+   "note": "원료 이름이 아니라 불순물이라 허가 자료의 원료 이름으로는 해당 제품을 가릴 수 없다. 첨가제에서 온 니트로사민의 한도 정하는 법(질의 10)과 고분자 백 포장 주사제 위험요인(질의 4)이 더해졌다.",
+   "refs": [
+    {
+     "org": "EMA",
+     "text": "EMA/409815/2020 Rev.24",
+     "date": "2026-11-03",
+     "url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/pharmacovigilance-post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "who-pq-nitrosamine-policy",
+   "status": "hold",
+   "topic": "니트로사민",
+   "what": "WHO 사전적격성 니트로사민 정책 개정",
+   "due": null,
+   "products": null,
+   "firms": null,
+   "docs": [
+    "0adb7bef2c82",
+    "19116ca66551"
+   ],
+   "note": "안내 글만 읽었고 정책 본문은 읽지 않았다.",
+   "refs": [
+    {
+     "org": "WHO",
+     "text": "Updated nitrosamines contamination policy",
+     "date": "2026-12-21",
+     "url": "https://extranet.who.int/prequal/news/updated-nitrosamines-contamination-policy",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "usp-talc-asbestos",
+   "status": "hold",
+   "topic": "탤크",
+   "what": "USP 각조 개정, 석면 시험 강화",
+   "due": null,
+   "products": 4931,
+   "firms": 216,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 탤크·탈크·활석 이름의 코드 19개를 쓴 것.",
+   "docs": [
+    "2197833f1d70",
+    "025434fa5a4d"
+   ],
+   "note": "USP 사이트가 자동 접속을 막아(403) 원문을 읽지 못했다. 다른 곳의 소개 글에는 공식일이 2026-06-01 로 적혀 있다. 사람이 원문을 열어 확인하면 올릴 수 있다.",
+   "refs": [
+    {
+     "org": "USP",
+     "text": "Talc 각조 공지",
+     "date": "2025-10-31",
+     "url": "https://www.uspnf.com/notices/talc-general-annc-20251031",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "usp-peg-eg-deg-limit",
+   "status": "hold",
+   "topic": "폴리에틸렌글리콜",
+   "what": "USP 각조의 에틸렌글리콜·디에틸렌글리콜 한도시험",
+   "due": null,
+   "products": 4120,
+   "firms": 229,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 폴리에틸렌글리콜·마크로골 이름의 코드를 쓴 것.",
+   "docs": [],
+   "note": "USP 원문을 읽지 못했다(403). 공식일도 확인하지 못했다.",
+   "refs": []
+  },
+  {
+   "id": "usp-water-monographs",
+   "status": "hold",
+   "topic": "물 각조",
+   "what": "USP 물 각조 개정",
+   "due": null,
+   "products": null,
+   "firms": null,
+   "docs": [
+    "97645c048428"
+   ],
+   "note": "소개 글만 있다. 시험 선택지를 더하는 개정으로 보여 품목 변경과는 거리가 있다.",
+   "refs": []
+  },
+  {
+   "id": "ich-q3c-r10",
+   "status": "hold",
+   "topic": "디클로로메탄·디메틸포름아미드·에틸렌글리콜",
+   "what": "잔류용매 허용량 개정안",
+   "due": null,
+   "products": null,
+   "firms": null,
+   "docs": [
+    "06c4e0bb296a"
+   ],
+   "note": "의견 수렴 단계(Step 2b)라 아직 바뀐 기준이 아니다. 확정본이 나오면 다시 본다.",
+   "refs": []
+  },
+  {
+   "id": "fda-sunscreen-paba",
+   "status": "dismissed",
+   "topic": "아미노벤조산·살리실산트롤아민",
+   "what": "미국 자외선차단 OTC 모노그래프에서 삭제",
+   "due": null,
+   "products": 0,
+   "firms": 0,
+   "count_note": "2026-12-30, 식약처 허가 자료에서 상태가 정상인 품목 35,186개 가운데 두 성분 이름의 코드를 쓴 것이 없다.",
+   "docs": [
+    "2026-18551"
+   ],
+   "note": "시행일은 연방관보 글에 없다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "OTC 모노그래프 M020 최종 행정명령 알림",
+     "date": "2026-09-11",
+     "url": "https://www.federalregister.gov/documents/2026/09/11/2026-18551/",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "fda-colour-extraction-solvents",
+   "status": "dismissed",
+   "topic": "안나토·파프리카·강황 색소의 추출 용매",
+   "what": "과일·채소 표시 잉크 희석제와 쓰이지 않는 추출 용매의 허용 삭제",
+   "due": null,
+   "products": null,
+   "firms": null,
+   "docs": [
+    "2026-22865",
+    "2026-22866"
+   ],
+   "note": "잉크는 식품 표시용이고, 추출 용매는 이미 쓰지 않는 것이라고 연방관보에 적혀 있다. 의약품 품목을 바꿀 일로 보지 않았다.",
+   "refs": [
+    {
+     "org": "FDA",
+     "text": "색소 규정 개정",
+     "date": "2026-11-10",
+     "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22865/",
+     "read": true
+    },
+    {
+     "org": "FDA",
+     "text": "색소 규정 개정",
+     "date": "2026-11-10",
+     "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22866/",
+     "read": true
+    }
+   ]
+  }
+ ]
+}

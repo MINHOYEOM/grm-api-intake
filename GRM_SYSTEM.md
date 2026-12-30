@@ -621,6 +621,8 @@ grm-api-intake/
 ├─ mfds_permit_sync.py            # 식약처 의약품 허가 자료(상세 API) 전체·변경분·업체별 받기·저장 없는 전수 세기(survey) → 222 저장층. 사업자번호·효능/용법/주의 문서는 버린다. 오류 응답·빈 쪽·줄 수 부족·끊김·저장 실패면 이어하기 지점을 옮기지 않는다(저장 실패 줄은 품목코드·까닭을 sync_state last_run.failed 에). `--mode signals` 는 회원 시그널 정본 JSON 을 224 mfds_member_signal_load 로 넣고 줄 수·지문을 정본과 견준 한 줄을 남긴다. 기본 받기만(--apply 때 저장)(**미적용**, 대표 승인 뒤)
 ├─ mfds_reeval.py                 # 식약처 재평가 공고 5건(web/data/mfds_reevaluation_notices.json, 원문에서 읽은 번호·주소·단계별 기한·대상 품목) → 회원 시그널(224 와 같은 모양, 공고마다 1개). 품목코드 공고는 match.seqs, 코드 없는 공고는 제품명+업체명 둘 다 맞을 때만 match.check_seqs. `payload` 가 224 넣기 함수에 보내는 자료(원료 규제는 web/data/mfds_member_signal_ingredients.json). survey 가 대상 387 품목코드의 허가 자료 존재·상태를 센다(공개 화면 미사용)
 ├─ mfds_signal_volume.py         # 회원 시그널이 회사 크기 칸(≤10·11–50·51–200·201–499·≥500·원료)마다 몇 건 나올지 세기(직접·같은 주성분 제형별·다른 회사 사례 근거별 — 처분은 주성분·제형까지 맞춘 갈래 따로, 원료 구분 값·허가 자료에 없는 코드·제형 처분 진단 숫자 포함). mfds_permit_sync.py --mode volume 이 GitHub 에서 부른다 — 저장·첨부 없음, raw_signals 는 GET 으로만, 숫자만 찍는다. 시험 tests/test_mfds_signal_volume.py
+├─ product_change_candidates.py    # [품목 변경 규제 후보] raw_signals(읽기만)와 식약처 공고 목록에서 원료·첨가제 규제, 재평가 공고를 골라 확인 필요 목록으로 낸다. 회원 화면으로는 가지 않는다(사람이 확인한 정본만 간다)
+├─ product_change_reviews.json      # 위 후보에 사람이 내린 결정(live·ready·hold·dismissed)과 근거 원문·기한·제품 수. 여기 있는 문서는 다시 알리지 않는다
 ├─ grm_ingredient_match.py         # 식약처 성분 견주기 정본 — 성분코드·이름 전체가 같을 때만 같은 성분(포함 검색 금지). 염·수화물만 다르면 이어 주되 표시, 첨가제는 염을 떼지 않는다
 ├─ grm_mfds_signal_products.py     # 식약처 회수·처분에서 품목코드 전부·본문의 제품·위탁사 제품·처분 범위(품목/제형/공장 전체/적합판정/임상/마약류)를 꺼내 허가 제품에 잇는 규칙(코드가 있어도 처분명에만 나온 제품은 이름으로 더하고 incomplete, 허가 자료에서 다른 업체 코드는 check)
 ├─ grm_common.py                   # 공통 HTTP·유틸 — KR egress 프록시(`kr_egress_get`: 홉 실패 시 직결 1회 폴백 + 회로차단기(홉 실패 후 600초 프록시 생략) · `probe_kr_egress_proxy`: TCP 도달 preflight)
@@ -1009,6 +1011,7 @@ grm-api-intake/
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST
+   ├─ grm-product-change-candidates.yml  # [품목 변경 규제 후보] 매일 09:07 KST, 새 후보만 이슈 하나에 모은다. 변수 ENABLE_PRODUCT_CHANGE_CANDIDATES=true 일 때만(기본 꺼짐)
    ├─ grm-reply-prep.yml                 # [브리프 회신 칸] `본문 통과` push 에 이번 호 그 뒤 자료와 경고서한 본문을 만들어 같은 브랜치에 올림(DB 읽기만)
    ├─ grm-site-error-watch.yml           # [사이트 오류] site_error_watch.py 일일 점검, 기본 꺼짐
    ├─ grm-edge-functions-check.yml       # [Edge Function] PR 에서 supabase/functions/** 가 바뀌면 deno check(배포 workflow 와 같은 버전·명령·목록) — 비밀값·배포 없음

@@ -2,6 +2,8 @@
 drop function if exists public.foreign_firms_for_entp(text);
 drop function if exists public.foreign_permit_items(text, text, integer, integer);
 drop function if exists public.foreign_firm_search(text, integer);
+drop function if exists public.foreign_firm_link_put(jsonb, date);
+drop function if exists public.foreign_firm_link_sources();
 drop function if exists public.foreign_permit_finish(text, date, date, integer);
 drop function if exists public.foreign_permit_gone(text, text[], date);
 drop function if exists public.foreign_permit_upsert(jsonb, date);

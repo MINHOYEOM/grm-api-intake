@@ -7,7 +7,7 @@
 --   foreign_firm_link     국내 회사(entp_key) ↔ 해외 허가 회사. 이름이 완전히 같은 것만 auto,
 --                         나머지는 근거와 함께 candidate 로 두고 사람이 confirmed·rejected 로 바꾼다.
 --   foreign_permit_state  원천마다 마지막으로 성공한 날과 줄 수.
--- 넣는 도구: foreign_permit_sync.py. 바뀐 줄만 쓰고, 원천에서 사라진 제품은 지우지 않고 gone_on 을 적는다.
+-- 넣는 도구: foreign_permit_sync.py(회사 잇기는 foreign_firm_link.py). 바뀐 줄만 쓰고, 원천에서 사라진 제품은 지우지 않고 gone_on 을 적는다.
 -- 저장하지 않는 것: 라벨 본문, 적응증 글, 담당자 연락처.
 -- 권한: 표는 RLS 를 켜고 정책을 두지 않는다. 읽기 함수 3개만 authenticated, 쓰기 함수는 service_role 만.
 -- 되돌리기: rollback/246_foreign_permit_store_down.sql
@@ -168,6 +168,46 @@ begin
 end;
 $$;
 
+create or replace function public.foreign_firm_link_sources()
+returns jsonb
+language sql
+stable
+set search_path = public
+as $$
+  select jsonb_build_object(
+    'domestic', (select coalesce(jsonb_agg(distinct jsonb_build_array(entp_key, entp_eng_name)), '[]'::jsonb)
+                   from public.mfds_permit_item where cancel_name = '정상' and coalesce(entp_eng_name, '') <> ''),
+    'firms', (select coalesce(jsonb_agg(distinct jsonb_build_array(country, holder_key, holder_name, n_active)), '[]'::jsonb)
+                from public.foreign_permit_firm where n_active > 0));
+$$;
+
+create or replace function public.foreign_firm_link_put(p_rows jsonb, p_today date)
+returns jsonb
+language plpgsql
+set search_path = public
+as $$
+declare d integer; n integer;
+begin
+  -- 사람이 정한 것(confirmed·rejected)은 지우지도 덮지도 않는다.
+  if jsonb_array_length(p_rows) = 0 then raise exception 'foreign_firm_link_put: 빈 목록'; end if;
+  delete from public.foreign_firm_link l
+   where l.status in ('auto', 'candidate')
+     and not exists (select 1 from jsonb_populate_recordset(null::public.foreign_firm_link, p_rows) x
+                      where x.entp_key = l.entp_key and x.country = l.country and x.holder_key = l.holder_key);
+  get diagnostics d = row_count;
+  insert into public.foreign_firm_link as t (entp_key, country, holder_key, relation, status, basis, checked_on)
+  select x.entp_key, x.country, x.holder_key, x.relation, x.status, x.basis, p_today
+    from jsonb_populate_recordset(null::public.foreign_firm_link, p_rows) x
+   where x.status in ('auto', 'candidate')
+  on conflict (entp_key, country, holder_key) do update
+    set relation = excluded.relation, status = excluded.status, basis = excluded.basis, checked_on = excluded.checked_on
+    where t.status in ('auto', 'candidate')
+      and (t.relation, t.status, t.basis) is distinct from (excluded.relation, excluded.status, excluded.basis);
+  get diagnostics n = row_count;
+  return jsonb_build_object('written', n, 'removed', d);
+end;
+$$;
+
 -- ── 읽기(authenticated) ─────────────────────────────────────────────────────
 create or replace function public.foreign_firm_search(p_query text, p_limit integer default 20)
 returns jsonb
@@ -244,6 +284,8 @@ revoke all on function public.foreign_permit_shas(text, text, integer) from publ
 revoke all on function public.foreign_permit_upsert(jsonb, date) from public, anon, authenticated;
 revoke all on function public.foreign_permit_gone(text, text[], date) from public, anon, authenticated;
 revoke all on function public.foreign_permit_finish(text, date, date, integer) from public, anon, authenticated;
+revoke all on function public.foreign_firm_link_sources() from public, anon, authenticated;
+revoke all on function public.foreign_firm_link_put(jsonb, date) from public, anon, authenticated;
 revoke all on function public.foreign_firm_search(text, integer) from public, anon, authenticated;
 revoke all on function public.foreign_permit_items(text, text, integer, integer) from public, anon, authenticated;
 revoke all on function public.foreign_firms_for_entp(text) from public, anon, authenticated;
@@ -251,6 +293,8 @@ grant execute on function public.foreign_permit_shas(text, text, integer) to ser
 grant execute on function public.foreign_permit_upsert(jsonb, date) to service_role;
 grant execute on function public.foreign_permit_gone(text, text[], date) to service_role;
 grant execute on function public.foreign_permit_finish(text, date, date, integer) to service_role;
+grant execute on function public.foreign_firm_link_sources() to service_role;
+grant execute on function public.foreign_firm_link_put(jsonb, date) to service_role;
 grant execute on function public.foreign_firm_search(text, integer) to authenticated, service_role;
 grant execute on function public.foreign_permit_items(text, text, integer, integer) to authenticated, service_role;
 grant execute on function public.foreign_firms_for_entp(text) to authenticated, service_role;

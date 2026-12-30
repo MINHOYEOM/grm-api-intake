@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+import foreign_firm_link as fl  # noqa: E402
 import foreign_permit_sync as fp  # noqa: E402
 
 NDC = {"product_ndc": "1-1", "generic_name": "X", "labeler_name": "Acme, Inc.", "brand_name": "Alpha", "finished": True,
@@ -33,7 +34,7 @@ class Rows(unittest.TestCase):
     def test_ndc_selection(self):
         t = "2026-12-31"
         self.assertIsNone(fp.ndc_skip(NDC, t))
-        for patch, why in (({"finished": False}, "unfinished"), ({"product_type": "VACCINE"}, "not_human_rx_otc"),
+        for patch, why in (({"finished": False}, "unfinished"), ({"product_type": "BULK INGREDIENT"}, "not_human_rx_otc"),
                            ({"marketing_end_date": "20261230"}, "marketing_ended"),
                            ({"listing_expiration_date": "20251231"}, "listing_expired"),
                            ({"marketing_start_date": "20270101"}, "not_started"), ({"labeler_name": ""}, "no_key_or_firm")):
@@ -91,6 +92,27 @@ class Plan(unittest.TestCase):
         with self.assertRaises(fp.SourceIncomplete):
             fp.save(S(), rows, {"source_updated": {}}, "2026-12-31")
         self.assertEqual(calls, [])
+
+
+class Links(unittest.TestCase):
+    def _go(self, dom, firms):
+        return {(r["entp_key"], r["holder_key"]): (r["status"], r["basis"], r["relation"])
+                for r in fl.propose(dom, [(c, fp.holder_key(n), n, 1) for c, n in firms])}
+
+    def test_only_the_same_legal_name_is_automatic(self):
+        got = self._go([("셀트리온", "CELLTRION, INC."), ("셀트리온제약", "Celltrion Pharm, Inc.")],
+                       [("US", "CELLTRION INC"), ("US", "CELLTRION"), ("US", "CELLTRION USA, Inc."),
+                        ("EU", "Celltrion Healthcare Hungary Kft."), ("US", "Cellect Inc")])
+        self.assertEqual({k for k, v in got.items() if v[0] == "auto"}, {("셀트리온", "celltrion inc")})
+        self.assertEqual(got[("셀트리온", "celltrion usa inc")], ("candidate", "same_name_other_form", "affiliate"))
+        self.assertEqual(got[("셀트리온", "celltrion healthcare hungary kft")][0], "candidate")
+        self.assertNotIn(("셀트리온", "cellect inc"), got)
+
+    def test_korean_arm_and_bare_or_shared_names_are_not_automatic(self):
+        got = self._go([("암젠코리아", "Amgen Inc"), ("머크", "Merck"), ("가", "Twin Co., Ltd."), ("나", "TWIN CO LTD")],
+                       [("US", "AMGEN INC"), ("US", "MERCK"), ("US", "Twin Co., Ltd.")])
+        self.assertEqual({v[0] for v in got.values()}, {"candidate"})
+        self.assertEqual(got[("암젠코리아", "amgen inc")][2], "affiliate")
 
 
 class Workflow(unittest.TestCase):

@@ -5,6 +5,9 @@ do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
   if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
 end $$;
+create table public.mfds_permit_item (entp_key text, entp_eng_name text, cancel_name text);
+grant select on public.mfds_permit_item to service_role;
+insert into public.mfds_permit_item values ('가', 'Acme, Inc.', '정상'), ('나', 'Gone Inc.', '취하');
 \ir ../../web/migrations/246_foreign_permit_store.sql
 \ir ../../web/migrations/246_foreign_permit_store.sql
 set role service_role;
@@ -47,13 +50,23 @@ begin
   ok := false;
   begin update public.foreign_firm_link set status = 'confirmed' where country = 'EU'; exception when check_violation then ok := true; end;
   assert ok, '근거 주소 없이 확인할 수 없다';
+  -- 다시 이을 때 사람이 정한 줄은 그대로, 근거가 사라진 후보는 지운다
+  update public.foreign_firm_link set status = 'confirmed', evidence_url = 'https://example.test/doc' where country = 'EU';
+  insert into public.foreign_firm_link values ('다', 'US', 'old inc', 'affiliate', 'candidate', 'name_starts_same');
+  r := public.foreign_firm_link_sources();
+  assert r->'domestic' = '[["가", "Acme, Inc."]]' and jsonb_array_length(r->'firms') >= 2, r::text;
+  r := public.foreign_firm_link_put('[{"entp_key":"에이씨엠이","country":"US","holder_key":"acme inc","relation":"same_company","status":"auto","basis":"exact_name"},
+        {"entp_key":"에이씨엠이","country":"EU","holder_key":"acme_eu bv","relation":"affiliate","status":"candidate","basis":"name_starts_same"}]', '2027-01-14');
+  assert r = '{"written": 0, "removed": 1}', r::text;
+  assert (select status from public.foreign_firm_link where country = 'EU') = 'confirmed', 'kept';
+  assert jsonb_array_length(public.foreign_firms_for_entp('에이씨엠이')) = 2, 'confirmed shown';
 end $$;
 reset role;
 do $$
 declare f text;
 begin
   foreach f in array array['foreign_permit_shas(text,text,integer)','foreign_permit_upsert(jsonb,date)',
-                           'foreign_permit_gone(text,text[],date)','foreign_permit_finish(text,date,date,integer)'] loop
+                           'foreign_permit_gone(text,text[],date)','foreign_firm_link_sources()','foreign_firm_link_put(jsonb,date)','foreign_permit_finish(text,date,date,integer)'] loop
     assert not has_function_privilege('authenticated', 'public.' || f, 'execute'), f;
     assert not has_function_privilege('anon', 'public.' || f, 'execute'), f;
   end loop;

@@ -40,7 +40,9 @@ FDA_FILE_HOST = "https://download.open.fda.gov/"
 EMA_JSON = "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json"
 SOURCES = ("us_ndc", "us_drugsfda", "eu_ema")
 COUNTRY = {"us_ndc": "US", "us_drugsfda": "US", "eu_ema": "EU"}
-RX_OTC = {"HUMAN PRESCRIPTION DRUG": "rx", "HUMAN OTC DRUG": "otc"}
+# 백신·혈장 제제·세포치료제는 NDC 에서 처방약과 다른 종류로 적히지만 사람용 허가 완제품이라 함께 싣는다.
+RX_OTC = {"HUMAN PRESCRIPTION DRUG": "rx", "HUMAN OTC DRUG": "otc", "VACCINE": "rx", "PLASMA DERIVATIVE": "rx",
+          "CELLULAR THERAPY": "rx"}
 FDA_LIVE = {"Prescription": "rx", "Over-the-counter": "otc"}
 BATCH = 1000
 MIN_KEEP = 0.9
@@ -237,10 +239,11 @@ def build(today: str) -> tuple[dict[str, list[dict]], dict[str, Any]]:
     ids = unii_names(ndc)
     skip = {s: collections.Counter() for s in SOURCES}
     rows: dict[str, list[dict]] = {s: [] for s in SOURCES}
-    for r in ndc:
+    # 같은 제품번호가 여러 라벨에 실리면 등록 만료일이 가장 늦은 줄(같으면 product_id 가 뒤인 줄)을 남긴다.
+    for r in sorted(ndc, key=lambda x: (_date(x.get("listing_expiration_date")) or "", str(x.get("product_id") or ""))):
         why = ndc_skip(r, today)
         if why:
-            skip["us_ndc"][why] += 1
+            skip["us_ndc"][f"{why}:{r.get('product_type')}" if why == "not_human_rx_otc" else why] += 1
         else:
             rows["us_ndc"].append(ndc_row(r, ids))
     for a in apps:
@@ -403,7 +406,10 @@ def main(argv: list[str] | None = None) -> int:
             url, key = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
             if not url or not key:
                 raise RuntimeError("SUPABASE_URL·SUPABASE_SERVICE_ROLE_KEY 가 없다")
-            report["saved"] = save(Store(url, key), rows, info, today)
+            store = Store(url, key)
+            report["saved"] = save(store, rows, info, today)
+            import foreign_firm_link
+            report["links"] = foreign_firm_link.refresh(store.rpc, today)
         report["ok"] = True
     except (SourceIncomplete, RuntimeError, KeyError, ValueError, zipfile.BadZipFile) as e:
         report = {"mode": a.mode, "ok": False, "error": f"{type(e).__name__}: {e}"[:300]}

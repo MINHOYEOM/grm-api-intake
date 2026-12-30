@@ -51,7 +51,7 @@ FR_ONE_PRODUCT = re.compile(
     r"|information collection|\bfee rates?\b|\bfiling of\b|\bemergency use\b|\blicens", re.I)
 # 성분·제품을 짚는 조치인데 규칙이 이름을 꺼내 잇지 못하는 글. 버리지 않고 확인할 글로 남긴다(12개월 제목을 모두 읽어 찾은 것).
 NAMED = re.compile(r"오[·ㆍ‧]?\s?남용\s?우려\s?의약품|오남용 방지를 위한 조치기준|국가필수의약품 지정"
-                   r"|(?<!not )withdrawn from sale for reasons of safety|drug efficacy study implementation"
+                   r"|(?<!not )(?<!not been )withdrawn from sale for reasons of safety|drug efficacy study implementation"
                    r"|\breview of [\w\s-]+-containing medicin", re.I)
 FR_GENERAL = re.compile(r"guidance for industry|over-the-counter monograph|\bOTC monograph\b|compliance polic", re.I)
 
@@ -157,6 +157,32 @@ class Permits:
         return set(self.ko.get(gim.name_key(name), ())) or set(self.en.get(en_key(name), ()))
 
 
+    def lookup_salts(self, name: str) -> set[str]:
+        """이름이 같은 성분과 그 염·수화물. 염을 뗀 뿌리가 글자 그대로 같은 것만이다(앞글자만 같은 이름은 다른 성분).
+        영문 이름은 '뿌리 + 염 낱말'뿐인 허가 이름을 찾고, 그 한글 이름들의 뿌리가 하나일 때만 믿는다."""
+        name = re.sub(r"\s+", " ", name).strip()
+        if not hasattr(self, "_bases"):
+            self._bases: dict[str, set[str]] = defaultdict(set)
+            for c, n in self.codes.items():
+                self._bases[gim.base_key(n)].add(c)
+            self._en_bases: dict[str, set[str]] = defaultdict(set)
+            for e, cs in self.en.items():
+                self._en_bases[_en_base(e)] |= cs
+        exact = self.lookup(name)
+        found = exact or self._en_bases.get(en_key(name), set())
+        roots = {gim.base_key(self.codes[c]) for c in found if c in self.codes}
+        if len(roots) != 1:
+            return exact
+        root = roots.pop()
+        # 에스테르는 염이 아니다(Roxatidine 과 록사티딘아세테이트염산염). 글에 그 이름이 그대로 있을 때만 잇는다.
+        if not exact and re.search(r"[에테네]이트$", root):
+            return exact
+        # 이름이 이미 염이면(예: 클로르프로마진염산염) 다른 염으로 넓히지 않는다. 글이 그 염을 짚었다.
+        if exact and (gim.name_key(name) != root if re.search("[가-힣]", name) else _en_base(name) != name):
+            return exact
+        return exact | self._bases[root]
+
+
 COLOURS = (("적색3호", "FD&C Red No. 3"), ("적색40호", "FD&C Red No. 40"), ("황색4호", "FD&C Yellow No. 5"),
            ("황색5호", "FD&C Yellow No. 6"), ("청색1호", "FD&C Blue No. 1"), ("청색2호", "FD&C Blue No. 2"),
            ("녹색3호", "FD&C Green No. 3"))
@@ -164,6 +190,16 @@ COLOURS = (("적색3호", "FD&C Red No. 3"), ("적색40호", "FD&C Red No. 40"),
 
 def en_key(name: str) -> str:
     return re.sub(r"\s+", " ", name).strip().lower()
+
+
+_EN_SALT = re.compile(
+    r"(?: (?:mono|di|tri|hemi|sesqui)?(?:hydrochloride|hydrobromide|hydrogen|sulfate|sulphate|phosphate|nitrate|citrate|tartrate|maleate"
+    r"|fumarate|succinate|mesylate|mesilate|besylate|besilate|tosylate|camsylate|edisylate|esylate|acetate|lactate|gluconate|malate|oxalate"
+    r"|pamoate|isethionate|ethanolate|benzoate|bromide|chloride|iodide|sodium|potassium|calcium|magnesium|hydrate|anhydrous|micronized|bitartrate|hemihydrate))+$", re.I)
+
+
+def _en_base(name: str) -> str:
+    return _EN_SALT.sub("", name)
 
 
 # ── 제형 ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -587,13 +623,17 @@ def _dur_info(doc: Doc) -> tuple[list[Entry], str]:
 SYSTEMIC = {"정제", "서방정", "장용정", "구강붕해정", "설하정", "박칼정", "특수정", "캡슐제", "서방캡슐", "주사제", "경구용 액제", "경구산제", "구강필름"}
 
 
-def _match(entries: Iterable[Entry], permits: Permits) -> tuple[list[Target], list[str], int]:
+# 고시가 스스로 '별도의 표시가 없는 한 해당 유효성분의 염, 수화물 또는 이성체 등을 포함한다'고 적은 글만.
+SALTS_TOO = re.compile(r"유효성분의\s*염\s*,\s*수화물[^.]{0,20}포함한다")
+
+
+def _match(entries: Iterable[Entry], permits: Permits, salts: bool = False) -> tuple[list[Target], list[str], int]:
     """줄마다 이름 전체가 같은 성분을 찾아 정상 품목에 잇는다. (대상, 잇지 않은 이름, 이은 이름 수)"""
     via: dict[str, dict[str, None]] = defaultdict(dict)
     missed: dict[str, None] = {}
     linked: set[str] = set()
     for e in entries:
-        codes = [permits.lookup(n) for n in e.names]
+        codes = [(permits.lookup_salts if salts else permits.lookup)(n) for n in e.names]
         if not e.names or not all(codes):
             missed.update({n: None for n, c in zip(e.names, codes) if not c})
             continue
@@ -774,8 +814,9 @@ def judge(doc: Doc, permits: Permits) -> Result:
         entries, why = (_dur_rule if DUR_RULE.search(title) else _dur_info)(doc)
         res = Result("hold", "ingredient", why, label=("성분별 주의정보", "Ingredient-specific cautions"))
         if entries:
-            res.targets, res.unlinked, n = _match(entries, permits)
-            res.checks = {"rows": len(entries), "linked_names": n}
+            salts = bool(SALTS_TOO.search(re.sub(r"\s+", " ", doc.text)))
+            res.targets, res.unlinked, n = _match(entries, permits, salts)
+            res.checks = {"rows": len(entries), "linked_names": n, "salts": salts}
             res.verdict, res.why = ("auto", "") if res.targets else ("hold", "허가 자료와 이름이 같은 성분이 없다")
         res.summary = _outline(doc)
     elif doc.source == "MFDS" and GENERIC_GUIDE.search(title) or doc.source == "EMA" and EMA_PSBG.search(title):

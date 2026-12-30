@@ -178,11 +178,13 @@ class Renewal(unittest.TestCase):
             a.read_renewals("k", http=body2, sleep=lambda s: None)
 
     def test_key_without_permission_is_not_a_failure(self):
-        for h in (self.http({}, 403), self.http({"e": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"})):
+        for h in (self.http({"e": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"}, 403), self.http({"e": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR"})):
             with self.assertRaises(a.NotApplied):
                 a.read_renewals("k", http=h)
         with self.assertRaises(a.NotApplied):
             a.read_renewals("")
+        with self.assertRaises(a.ReadFail):      # 까닭을 모르는 403 은 활용신청 전으로 넘기지 않는다
+            a.read_renewals("k", http=self.http({}, 403))
 
     def test_groups_by_deadline(self):
         got = a.renewal_signals({"200000001": "2027-03-31", "200000003": "2027-03-31", "200000002": "2027-03-31",

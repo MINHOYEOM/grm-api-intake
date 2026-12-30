@@ -56,6 +56,29 @@ class Rules(unittest.TestCase):
             with self.subTest(d.title):
                 self.assertEqual(r.judge(d, PERMITS).verdict, "hold")
 
+    def test_not_withdrawn_is_not_an_action(self):
+        for t in ("Were Not Withdrawn From Sale", "Have Not Been Withdrawn From Sale"):
+            self.assertEqual(r.judge(fr(f"Determination That G (Metformin Hydrochloride) Oral Tablets {t} for Reasons of Safety", kind="Notice"), PERMITS).verdict, "skip")
+
+    def test_salts_only_when_the_notice_says_so(self):
+        """'염, 수화물 또는 이성체 등을 포함한다'고 적은 고시만 염까지 잇고, 앞글자만 같은 성분과 에스테르는 잇지 않는다."""
+        codes = {"A1": "트라마돌염산염", "A2": "아세트아미노펜", "A3": "세프로질수화물", "A4": "세프로질린염산염", "A5": "록사티딘아세테이트염산염",
+                 "A6": "보센탄수화물", "A7": "니코틴산", "A8": "니코틴산아미드", "A9": "클로르프로마진염산염", "B1": "클로르프로마진말레산염"}
+        pm = r.Permits([item(f"30000000{i}", f"가상{c}정", [c]) for i, c in enumerate(codes)], codes, [
+            ("A1", 3, "Tramadol Hydrochloride"), ("A3", 3, "Cefprozil Hydrate"), ("A4", 3, "Cefprozilin Hydrochloride"),
+            ("A5", 3, "Roxatidine Acetate Hydrochloride"), ("A6", 3, "Bosentan Hydrate"), ("A7", 3, "Nicotinic Acid"), ("A8", 3, "Nicotinamide"),
+            ("A9", 3, "Chlorpromazine Hydrochloride"), ("B1", 3, "Chlorpromazine Maleate")])
+        want = {"Tramadol": {"A1"}, "Cefprozil": {"A3"}, "Roxatidine": set(), "Bosentan": {"A6"}, "Nicotinic Acid": {"A7"},
+                "Chlorpromazine": {"A9", "B1"}, "클로르프로마진염산염": {"A9"}, "Chlorpromazine Maleate": {"B1"}, "Tram": set()}
+        for name, codes_ in want.items():
+            self.assertEqual(pm.lookup_salts(name), codes_, name)
+            self.assertLessEqual(pm.lookup(name), codes_, name)
+        rows = [r.Entry(("Tramadol",), True)]
+        self.assertEqual([t.via for t in r._match(rows, pm, True)[0]], [("트라마돌염산염",)])
+        self.assertEqual(r._match(rows, pm)[0], [])
+        self.assertTrue(r.SALTS_TOO.search("별도의 표시가 없는 한 해당 유효성분의 염, 수화물 또는 이성체 등을 포함한다."))
+        self.assertFalse(r.SALTS_TOO.search("용매화물(수화물 포함)을 설명하는데 마그네슘염류 포함 제제"))
+
     def test_other_fields_with_the_same_words(self):
         for t in ("의료기기 재평가(제2025-93호) 결과 공고", "건강기능식품 기능성 원료 재평가 공고", "임시마약류 지정 공고"):
             with self.subTest(t):

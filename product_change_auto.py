@@ -37,6 +37,7 @@ from typing import Any, Callable, Iterable
 
 import product_change_candidates as pcc
 import product_change_rules as rules
+from grm_common import kr_egress_get
 from product_change_rules import Doc, Result
 
 ROOT = Path(__file__).resolve().parent
@@ -222,14 +223,13 @@ def read_renewals(key: str, *, http: Any = None, sleep: Callable[[float], None] 
     """{품목기준코드: 갱신신청기한}. 업체 사업자등록번호 칸은 읽지 않는다. 덜 받으면 ReadFail."""
     if not key:
         raise NotApplied
-    if http is None:
-        import requests as http  # type: ignore[no-redef]
+    get = http.get if http is not None else kr_egress_get       # 공공데이터포털은 해외 실행기를 막아 국내 경유로 부른다
     out: dict[str, str] = {}
     got = total = 0
     page = 1
     while True:
-        r = http.get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60)
-        if r.status_code in (401, 403) or "SERVICE_KEY_IS_NOT_REGISTERED" in r.text[:600] or "SERVICE ACCESS DENIED" in r.text[:600].upper():
+        r = get(RENEWAL_API, params={"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page}, timeout=60)
+        if "SERVICE_KEY_IS_NOT_REGISTERED" in r.text[:600] or "SERVICE ACCESS DENIED" in r.text[:600].upper():
             raise NotApplied
         if r.status_code != 200:
             raise ReadFail(f"HTTP {r.status_code}")

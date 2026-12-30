@@ -627,7 +627,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         # 성분이 같은 제품만, 회수·처분도 기한도 아니다. 표가 밀려도 원료 규제를 '확인하지 못함'으로 만들지 않는다
         self.assertEqual(json.loads(r.stdout or "null"),
                          [[["300000001", "active", "Donepezil Hydrochloride"]], False, False, None, True, False, ["ema"], True], r.stderr[-800:])
-        for t in ("참고 규제", "For reference", "성분이 같은 제품 ", "EMA 표의 공개일", "EMA 권고 공개일"):
+        for t in ("참고 규제", "For reference", "성분이 같은 제품 ", "EMA 표의 공개일", "EMA 권고 공개일", "MHRA 글 공개일"):
             self.assertIn(t, UI)
 
     def test_241_pharmacopoeia_row_is_a_rule_without_a_deadline(self):

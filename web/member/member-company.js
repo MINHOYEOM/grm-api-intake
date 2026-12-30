@@ -510,7 +510,7 @@
   // 시그널 한 줄 — 날짜, 무엇인지, 어느 제품인지, 기한.
   function when(g) {
     if (g.stages) return g.plan.next_due ? [g.plan.next_due, left(g.plan.next_due)] : [lastDue(g), T("지남", "past")];
-    if (g.kind_code === "limit") return [g.published, /^ema-signal:/.test(g.id) ? T("EMA 권고 공개일", "EMA recommendation published") : T("EMA 표의 공개일", "Publication date in the table")];
+    if (g.kind_code === "limit") return [g.published, /^mhra:/.test(g.id) ? T("MHRA 글 공개일", "MHRA article published") : /^ema-signal:/.test(g.id) ? T("EMA 권고 공개일", "EMA recommendation published") : T("EMA 표의 공개일", "Publication date in the table")];
     if (g.due) return [g.due, tx(g, "due_label") + (daysTo(g.due) < 0 ? T(" 지남", " past") : ", " + left(g.due))];
     var n = -daysTo(g.published);
     return [g.published, n === 0 ? T("오늘 공개", "Posted today") : T(N(n) + "일 전 공개", "Posted " + cntDay(n) + " ago")];

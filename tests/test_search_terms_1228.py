@@ -44,6 +44,17 @@ ROWS = [
 REST = r"""
   if (u.endsWith('search-words.json')) return sc.words === 'html' ? Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse('<!doctype html>') })
     : sc.words ? resp(200, sc.words) : resp(404, {});
+  if (u.endsWith('/rpc/search_term_rows')) {
+    const b = JSON.parse(o.body);
+    if (!sc.rpc) return resp(404, {});
+    if (sc.down) return resp(500, {});
+    const F = r => ({ finding_id: r[0], source: r[1] === 'MFDS' ? 'MFDS' : 'FDA 483', document_type: r[1] === 'MFDS' ? 'gmp-inspection' : 'fda-483', agency: r[1], published_date: r[2],
+      firm_name: '업체 ' + r[0], firm_key: r[0], finding_text_ko: r[3], finding_text: r[4], document_id: r[0], evidence_url: 'https://e.example/' + r[0] });
+    const m = (x, t) => x && new RegExp(x, 'i').test(t);
+    const out = sc.rows.filter(r => b.p_groups.every(g => m(g.ko, r[3]) || m(g.en, r[4]) || (r[1] === 'MFDS' && m(g.ko, r[4])) || (g.k || []).some(k => r[5].includes(k) || (r[6] || []).includes(k))))
+      .map(F).sort((a, b) => a.published_date < b.published_date ? 1 : -1);
+    return resp(200, { n: sc.rpc === 'wide' ? 5000 : out.length, first: out.slice(0, 60), list: out.map(x => [x.finding_id, x.source, x.document_type, x.agency, x.published_date, x.firm_name, x.firm_key]) });
+  }
   if (u.includes('/rest/v1/findings?')) {
     if (sc.down) return resp(503, {});
     const p = new URL(u).searchParams, all = sc.rows.map(r => ({ finding_id: r[0], source: r[1] === 'MFDS' ? 'MFDS' : 'FDA 483', document_type: r[1] === 'MFDS' ? 'gmp-inspection' : 'fda-483',
@@ -66,13 +77,15 @@ REST = r"""
 
 @unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
 class TermSearchTests(unittest.TestCase):
+    RPC = None   # 231 search_term_rows 가 없을 때(404) — 종전 방식
+
     def go(self, q: str, **extra) -> dict:
         h = H.replace("  return resp(404, {});\n}", REST, 1)
         h = h.replace("hits: $('sr-hits')", "texts: $('sr-hits').children.filter(c => c.className === 'sr-hit').map(c => c.textContent), hits: $('sr-hits')", 1)
         lang = extra.pop("lang", "ko")
         i18n = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8")) if lang == "en" else None
         sc = {"q": q, "lang": lang, "lookup": LOOKUP, "words": WORDS, "rows": ROWS, "i18n": i18n, "certMs": 50,
-              "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, **extra}
+              "rpc": self.RPC, "findings": {"documents": [], "totals": {"findings": 0}, "facets": {}}, **extra}
         with tempfile.TemporaryDirectory() as td:
             sp = Path(td) / "sc.json"
             sp.write_text(json.dumps(sc, ensure_ascii=False), encoding="utf-8")
@@ -205,6 +218,34 @@ class TermSearchTests(unittest.TestCase):
         for q in ("장갑 손상", "glove damage", "설비 손상", "기록 조작", "계정 공유", "기록 수율"):
             self.assertEqual(self.head(q, rows=rows), "지적 문장 1건", q)
         self.assertEqual(self.head("worn gloves", rows=rows), "지적 문장 2건")   # 친 말 그대로는 찾는다
+
+
+@unittest.skipUnless(shutil.which("node"), "node 가 있어야 돈다")
+class OneCallTests(TermSearchTests):
+    """위 시험을 search_term_rows 가 있는 서버에서 그대로 돌린다 — 어느 쪽이든 답이 같아야 한다."""
+    RPC = True
+
+    def asked(self, q: str, **extra) -> tuple[bool, bool]:
+        calls = self.go(q, **extra)["calls"]
+        return "search_term_rows" in calls, any("/rest/v1/findings?" in c for c in calls)
+
+    def test_one_call_and_nothing_else(self) -> None:
+        self.assertEqual(self.asked("안정성시험"), (True, False))
+        self.assertEqual(self.asked("장갑 손상"), (True, False))
+        self.assertEqual(self.asked("안정성시험", rpc=None), (True, True))   # 아직 없으면 종전대로
+
+    def test_agency_and_annex_stay_as_before(self) -> None:
+        for q in ("식약처 안정성시험", "별표 1 7.1"):
+            self.assertEqual(self.asked(q), (False, True), q)
+
+    def test_clause_uses_the_link_table(self) -> None:
+        rows = ROWS + [("linked", "FDA", "2026-10-01", "원인을 찾지 않았다.", "The root cause was not found.", [], ["21 CFR 211.192"])]
+        r = self.go("211.192", rows=rows)["end"]
+        self.assertEqual(r["head"], "지적 문장 2건")   # 글에 번호가 없어도 이어진 글이 나온다
+        self.assertEqual(self.head("211.192", rows=rows, rpc=None), "지적 문장 1건")
+
+    def test_too_wide_goes_to_the_server_count(self) -> None:
+        self.assertTrue(any(c.startswith("findings_search") for c in self.go("안정성시험", rpc="wide")["calls"]))
 
 
 class SynonymFileTests(unittest.TestCase):

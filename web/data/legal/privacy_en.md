@@ -2,6 +2,13 @@
 
 Effective date: November 16, 2026
 
+Notice of change: from January 29, 2027, we will save the company you register on My Page to your account. Until then we do not store it on our servers; it stays only in your browser, and the current Policy applies. The following will be added.
+
+- Information we collect and why: “Company registration (optional): the name and business license number of the company you register, and the handling status and notes for each regulatory update. The purpose is to show you the regulatory updates related to that company's products and to let you pick up where you left off on another device.”
+- Retention and deletion: “Company registration information: until you delete it or delete your account. When you remove your registration, the company, handling statuses and notes are deleted immediately. Deleted information may remain for up to 90 days in our encrypted disaster-recovery backups and for up to 7 days in the backups of our database provider (Supabase).”
+- Processing by service providers and transfer abroad: “company registration information” will be added to the items transferred to Supabase.
+- Your rights: “You can view, change or delete your company registration information yourself on My Page, and it is erased when you delete your account.”
+
 GRM (grm-solutions.com) handles only the minimum information needed to run the service. This is an English translation of the Korean Privacy Policy; if the two differ, the Korean version prevails.
 
 ## Information we collect and why

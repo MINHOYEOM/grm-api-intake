@@ -50,6 +50,7 @@ DUR_INFO = re.compile(r"적정사용을 위한 주의|안전사용을 위한 정
 GENERIC_GUIDE = re.compile(r"동등성 가이드라인\s*[-–]\s*(.+)$")
 ESSENTIAL = re.compile(r"^국가필수의약품 지정 공고")
 MEASURE = re.compile(r"마약류의 오남용 방지를 위한 조치기준")
+OTC_STANDARD = re.compile(r"의약품 ?표준제조기준.{0,4}(?:일부|전부) ?개정고시")
 BIO_STANDARD = re.compile(r"생물학적제제 기준 및 시험방법")
 EMA_PSBG = re.compile(r"product-specific bioequivalence guidance", re.I)
 
@@ -1354,6 +1355,38 @@ def _biologic(doc: Doc, permits: Permits) -> Result:
     return res
 
 
+# ── 사람이 원문과 허가 문서를 보고 확인한 결과 ──────────────────────────────────────────────────────────────
+def confirmed(doc: Doc, permits: Permits, link: dict[str, Any]) -> Result:
+    """product_change_reviews.json 의 link → 결과. 확인한 뒤에 달라진 것은 싣지 않는다.
+    고시번호와 옮길 문장이 원문에 글자 그대로 있고(하나라도 아니면 전체를 보류), 품목은 지금도 정상이며 제품명과 성분이 확인할 때와 같을 때만 잇는다."""
+    res = Result("hold", "confirmed", kind_code="notice", label=(link["kind"], link["kind_en"]))
+    flat = re.sub(r"\s", "", doc.text)
+    missing = [q["text"] for q in link["quotes"] if re.sub(r"\s", "", q["text"]) not in flat]
+    if not doc.complete:
+        res.why = "본문이나 붙임을 다 읽지 못했다"
+    elif notice_no(doc).get("no") != link["notice"]:
+        res.why = f"고시번호가 확인한 것(제{link['notice']}호)과 다르다"
+    elif missing:
+        res.why = f"확인한 문장이 원문에 없다: {missing[0][:60]}"
+    elif not OFFICIAL.match(doc.url):
+        res.why = "공식 원문 주소가 아니다"
+    if res.why:
+        return res
+    same = lambda s: re.sub(r"\s", "", s).lower()                                        # noqa: E731
+    for t in link["targets"]:
+        it = permits.items.get(t["seq"])
+        gone = "허가 자료에 없다" if not it else "정상 품목이 아니다" if not it.active else "제품명이 바뀌었다" if same(it.name) != same(t["name"]) \
+            else "주성분이 바뀌었다" if same(t["ingredient"]) not in {same(permits.codes.get(c, c)) for c in it.main} else ""
+        if gone:
+            res.unlinked.append(f"{t['name']}({t['seq']}): 확인한 뒤 {gone}")
+        else:
+            res.targets.append(Target(t["seq"], tuple(t["notes"]), "note", len(res.targets) + 1))
+    res.checks = {"confirmed": len(link["targets"])}
+    res.summary = "\n".join(f"{q['at']} {q['text']}" for q in link["quotes"])       # at = 그 문장이 있는 자리(장·호)
+    res.verdict, res.why = ("auto", "") if res.targets else ("hold", "확인한 품목이 모두 바뀌었다")
+    return res
+
+
 # ── 고시번호와 사본 ─────────────────────────────────────────────────────────────────────────────────────
 def _law_name(title: str) -> str:
     m = re.search(r"「([^」]+)」", title)
@@ -1438,6 +1471,8 @@ def judge(doc: Doc, permits: Permits) -> Result:
         res = _measure(doc, permits)
     elif doc.source == "MFDS" and BIO_STANDARD.search(title):
         res = _biologic(doc, permits)
+    elif doc.source == "MFDS" and doc.kind != DRAFT_KIND and OTC_STANDARD.search(title):
+        res = Result("hold", "standard", "표준제조기준 개정이다. otc_standard_check.py 로 해당 품목을 재고 product_change_reviews.json 의 link 에 적으면 이어진다")
     elif doc.source == "MFDS" and REFERENCE_DRUG.search(title):
         res = _listed(doc, permits)
     elif doc.source == "MFDS" and NOTICE_LIST.search(title) and "공고" in title and not re.search(r"기능성|건강기능|화장품|의료기기|의약외품|위생용품", title):

@@ -646,7 +646,8 @@ const go = async () => { D.clear(); const s = await D.load({id: 'x'}); return [s
 
     def test_mail_rule_for_reviewed_signals_is_gone(self):
         self.assertNotIn("확인함을 누른 시그널", UI)
-        self.assertIn('T("새 시그널이 나온 날, 기한 90일·30일·7일 전, 기한이 지난 날"', UI)
+        self.assertIn('T("새 시그널이 나온 날, 기한 90일·30일·7일 전", "New signals; 90, 30 and 7 days before a deadline")', UI)
+        self.assertNotIn("기한이 지난 날", UI)   # 12-30 지난 기한은 메일로 보내지 않는다
 
     def test_registration_has_no_mail_choice(self):
         self.assertNotIn("checkbox", UI)
@@ -1028,8 +1029,18 @@ class MoveToAccountTest(unittest.TestCase):
         self.assertEqual(self.o["fns"], ["member_firm_search", "member_item_add", "member_item_list"])
         self.assertNotIn("notes", MOVE_JS.split("*/", 1)[1])   # 확인함 기록은 옮기지 않는다
 
+    def test_account_with_a_company_only_offers_delete(self):
+        # 다른 PC 에서 먼저 등록한 계정: 같은 회사면 말없이 비우고, 다른 회사면 '지우기'만(옮기지 않는다).
+        reg = UI[UI.index("function loadRegistration()"):UI.index("adopt();")]
+        self.assertIn("if (p && p.id === company.id) D.dropLocal()", reg)
+        box = UI[UI.index("function staleBox()"):UI.index("function moveBox(mine)")]
+        self.assertIn('T("이 브라우저에 저장한 회사: "', box)
+        self.assertIn("D.dropLocal()", box)
+        self.assertNotIn("moveLocal", box)
+        self.assertIn("out.push(staleBox());", UI)
+
     def test_screen_asks_only_without_a_registration(self):
-        self.assertIn("company ? null : moveBox(mine),", UI)
+        self.assertIn("company ? staleBox() : moveBox(mine),", UI)
         self.assertIn('T("계정에 저장", "Save to my account")', UI)
         self.assertIn('T("저장하지 않고 지우기", "Delete without saving")', UI)
         body = UI[UI.index("function moveBox(mine)"):UI.index("function search(id")]

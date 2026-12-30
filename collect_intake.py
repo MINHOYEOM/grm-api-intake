@@ -4912,6 +4912,12 @@ _SOURCE_TOKEN_TO_NOTION = {
 }
 
 
+def ran_source_keys(enabled: dict[str, bool]) -> list[str]:
+    """켜진 원천 가운데 health row 가 있는 것(= 이 실행이 부른 수집기). 오류 여부는 row 의 error 가 따로 말한다."""
+    rows = {spec.prefix for spec in INTAKE_SOURCE_SPECS}
+    return sorted(k for k, on in enabled.items() if on and k in rows)
+
+
 def _health_payload(
     *,
     health: HealthCheckResult,
@@ -4931,6 +4937,7 @@ def _health_payload(
     handoff_error_msg: str,
     handoff_window_days: int = 0,
     aged_unconsumed_new: int = 0,
+    ran_sources: tuple[str, ...] | list[str] = (),
 ) -> dict[str, Any]:
     return {
         "schema_version": "grm-health/v1",
@@ -4942,6 +4949,9 @@ def _health_payload(
         "dry_run": dry_run,
         "requested_sources": requested_sources,
         "active_sources": sorted(active),
+        # 실제로 돈 원천(health row key). active_sources 는 --sources 토큰뿐이라 ENABLE_* 로 켠 식약처 원천이 빠진다 —
+        # 그 뜻은 바꾸지 않고 칸을 더한다(12-30: 회원 화면의 회수·처분·실사가 늘 '확인하지 못함'이었다).
+        "ran_sources": sorted(ran_sources),
         "flags": flags,
         "health": health.to_dict(),
         "sources": _source_health_rows(stats),
@@ -6436,6 +6446,19 @@ def main() -> int:
         handoff_error_msg=handoff_error_msg,
         handoff_window_days=handoff_window_days,
         aged_unconsumed_new=aged_unconsumed_new,
+        ran_sources=ran_source_keys(source_enabled_map(
+            active=active, enable_search=enable_search,
+            enable_mfds=enable_mfds, enable_mfds_law=enable_mfds_law,
+            enable_mfds_recall=enable_mfds_recall,
+            enable_mfds_admin=enable_mfds_admin,
+            enable_mfds_gmp_cert=enable_mfds_gmp_cert,
+            enable_mfds_safety_letter=enable_mfds_safety_letter,
+            enable_mfds_gmp_inspection=enable_mfds_gmp_inspection,
+            enable_ich=enable_ich, enable_who=enable_who, enable_hc=enable_hc,
+            enable_fda483=enable_fda483, enable_ispe=enable_ispe,
+            enable_eu_gmp_ncr=enable_eu_gmp_ncr,
+            enable_mhra_gmp_ncr=enable_mhra_gmp_ncr,
+        )),
     )
     _write_health_json(health_json_path, health_payload)
 

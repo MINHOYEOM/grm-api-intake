@@ -247,7 +247,8 @@ class TopicCasesTest(unittest.TestCase):
 
     def test_english_text_is_the_letter_itself(self):
         """영문 회신·판단·요구는 저장된 서한 문장 그대로다 — 요약이나 국문이 섞이지 않는다."""
-        letters = {f["finding_id"]: reply_page._norm(f["text_orig"]) for d in DOCS["documents"] for f in d["findings"]}
+        letters = {f["finding_id"]: reply_page._norm(f["text_orig"]) for d in DOCS["documents"] for f in d["findings"]
+                   if "text_orig" in f}   # 국문이 곧 원문인 식약처 글에는 이 칸이 없다(findings_docs_refresh)
         seen = 0
         for c in (c for t in self.view_en for g in t["groups"] for c in g["cases"]):
             text = letters.get(c["doc_href"].partition("#")[2])

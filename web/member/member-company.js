@@ -233,7 +233,7 @@
     add(bell, [el("h2", { tabindex: "-1" }, T("알림 메일", "Email alerts")),
       d === undefined ? el("p", { "class": "mc-m" }, T("불러오는 중", "Loading")) : d === null ? el("p", null, T("알림 메일 상태를 확인하지 못했습니다", "Could not check email alerts"))
         : facts([[T("받는 주소", "Sent to"), user && user.email], [T("상태", "Status"), !d.enabled ? T("꺼짐", "Off") : d.reason === "bounce" ? T("반송", "Bounced") : d.reason === "unsubscribed" ? T("수신 거부한 주소", "Unsubscribed address") : T("켜짐", "On")],
-          [T("마지막 도착", "Last delivered"), d.last_ok], [T("보내는 날", "Sent on"), T("새 시그널이 나온 날, 기한 90일·30일·7일 전, 기한이 지난 날", "New signals; 90, 30 and 7 days before a deadline; when a deadline passes")]]),
+          [T("마지막 도착", "Last delivered"), d.last_ok], [T("보내는 날", "Sent on"), T("새 시그널이 나온 날, 기한 90일·30일·7일 전", "New signals; 90, 30 and 7 days before a deadline")]]),
       b, mail.err ? el("p", { "class": "mc-err" }, mail.err) : null]);
     if (had && b) b.focus({ preventScroll: true });
     if (!d || !d.enabled || !d.reason || !d.lost_count) return;
@@ -317,9 +317,23 @@
     }
     put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company with Korean licences")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only"))
         : company ? null : el("span", { "class": "mc-consent" }, T("등록하면 이 회사의 새 소식과 기한을 알림 메일로 받습니다", "Adding a company turns on email alerts for its updates and deadlines"))))),
-      company ? null : moveBox(mine),
+      company ? staleBox() : moveBox(mine),
       search("mc-co", T("회사 이름", "Company name in Korean"), input),
       err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
+  }
+  // 계정에 이미 회사가 있는데 이 브라우저 칸에 다른 회사가 남았다 — 옮기지 않고 지우기만 보인다.
+  function staleBox() {
+    var p = D.pending();
+    if (!p || (company && p.id === company.id)) return null;
+    var err = el("p", { "class": "mc-err", role: "alert" }), who = user, b;
+    b = button("mc-lnk", T("지우기", "Delete"), function () {
+      b.disabled = true; err.textContent = "";
+      D.dropLocal().then(function () { if (who === user) redraw(); }, function () {
+        if (who !== user) return;
+        b.disabled = false; err.textContent = T("지우지 못했습니다", "Could not delete");
+      });
+    }, "stale", T(cname(p) + " 지우기", "Delete " + cname(p)));
+    return el("section", { "class": "mc-sec mc-move" }, el("p", null, T("이 브라우저에 저장한 회사: ", "Company saved in this browser: "), ko("b", "", cname(p)), " ", b), err);
   }
   // 이 브라우저에만 저장했던 회사 — 회원이 누를 때만 계정으로 옮기거나 지운다. 누르지 않으면 그대로 둔다.
   function moveBox(mine) {
@@ -439,6 +453,7 @@
       [g.cases.length, T("최근 " + SOON + "일 사례", "Cases, last " + SOON + " days"), ok.cases], [state.changes.length, T("허가 변경", "Licence changes"), true]];
     var any = state.signals.length, nums = el("dl", { "class": "mc-nums" }, tiles.filter(function (x, i) { return x[0] || x[2] && (!i || state.total); }).map(function (x) { return el("div", null, el("dt", null, x[1]), el("dd", null, N(x[0]))); }));
     out.push(head(any && state.sources.length ? nums : null));
+    out.push(staleBox());
     drawMail(); out.push(lost);
     if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()));   // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다
     function part(k, title, list, more) {
@@ -741,7 +756,14 @@
   // ── 시작 ──────────────────────────────────────────────────
   function loadRegistration() {
     var who = user; reg = "wait"; show();
-    D.registration().then(function (r) { if (who !== user) return; company = r && r.company; reg = "ok"; show(); }, function () { if (who !== user) return; reg = "error"; show(); });
+    D.registration().then(function (r) {
+      if (who !== user) return;
+      company = r && r.company; reg = "ok";
+      // 다른 PC 에서 먼저 등록한 계정: 이 브라우저 칸이 계정과 같은 회사면 바로 비운다(옮길 것이 없다). 다른 회사면 첫 화면에 지우기만 보인다.
+      var p = company && D.pending();
+      if (p && p.id === company.id) D.dropLocal().catch(function () { /* 다음에 다시 비운다 */ });
+      show();
+    }, function () { if (who !== user) return; reg = "error"; show(); });
   }
   adopt();
   window.addEventListener("popstate", function () { fresh(); show(true); });

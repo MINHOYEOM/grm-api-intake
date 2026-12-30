@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T16:34:09Z",
+ "generated_at": "2026-12-30T20:38:56Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52790764708,
+    "databaseId": 52834605071,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T20:33:33Z",
+    "updatedAt": "2026-12-30T20:33:41Z",
+    "headBranch": "claude/member-maker-register-1231",
+    "displayTitle": "허가 제품이 없는 제조사도 회사로 등록 (247, 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52834605071"
+   },
+   {
+    "databaseId": 52834382310,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-30T16:22:35Z",
-    "updatedAt": "2026-12-30T16:27:53Z",
-    "headBranch": "claude/mfds-permit-validity-1231",
-    "displayTitle": "품목허가 유효기간·갱신 신청 기한 받기 (245, 기본 꺼짐)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52790764708"
-   },
-   {
-    "databaseId": 52789584067,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T16:16:13Z",
-    "updatedAt": "2026-12-30T16:21:39Z",
+    "createdAt": "2026-12-30T20:32:14Z",
+    "updatedAt": "2026-12-30T20:38:26Z",
     "headBranch": "claude/foreign-permit-1231",
     "displayTitle": "해외 허가 제품(미국·EU 중앙허가) 저장층과 받기 도구, 국내 회사 잇기 (246)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52789584067"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52834382310"
    },
    {
-    "databaseId": 52787381128,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T16:04:19Z",
-    "updatedAt": "2026-12-30T16:12:12Z",
-    "headBranch": "claude/foreign-permit-1231",
-    "displayTitle": "해외 허가 제품(미국·EU 중앙허가) 저장층과 받기 도구, 국내 회사 잇기 (246)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52787381128"
-   },
-   {
-    "databaseId": 52786951386,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T16:01:57Z",
-    "updatedAt": "2026-12-30T16:04:34Z",
-    "headBranch": "claude/foreign-permit-1231",
-    "displayTitle": "해외 허가 제품(미국·EU 중앙허가) 저장층과 받기 도구, 국내 회사 잇기 (246)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52786951386"
-   },
-   {
-    "databaseId": 52784480804,
+    "databaseId": 52834176947,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-30T15:48:11Z",
-    "updatedAt": "2026-12-30T15:58:59Z",
+    "createdAt": "2026-12-30T20:31:01Z",
+    "updatedAt": "2026-12-30T20:38:09Z",
     "headBranch": "main",
-    "displayTitle": "회원 시그널: GMP 고시를 적합판정서(제조소)에 잇는다 (244, 미적용) (#2979)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52784480804"
+    "displayTitle": "품목허가 유효기간·갱신 신청 기한 받기 (245, 기본 꺼짐) (#2980)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52834176947"
+   },
+   {
+    "databaseId": 52832058672,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T20:18:26Z",
+    "updatedAt": "2026-12-30T20:24:43Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52832058672"
+   },
+   {
+    "databaseId": 52830620680,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T20:10:04Z",
+    "updatedAt": "2026-12-30T20:14:27Z",
+    "headBranch": "claude/mfds-permit-validity-1231",
+    "displayTitle": "품목허가 유효기간·갱신 신청 기한 받기 (245, 기본 꺼짐)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52830620680"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52835379779,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T20:38:12Z",
+    "updatedAt": "2026-12-30T20:38:35Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52835379779"
+   },
+   {
     "databaseId": 52786399379,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777079304"
-   },
-   {
-    "databaseId": 52770587220,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T14:31:05Z",
-    "updatedAt": "2026-12-30T14:35:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52770587220"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 52827936059,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-30T19:54:01Z",
+    "updatedAt": "2026-12-30T19:54:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52827936059"
+   },
+   {
     "databaseId": 52701576644,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52403886420"
-   },
-   {
-    "databaseId": 52344820948,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-28T17:12:18Z",
-    "updatedAt": "2026-12-28T17:14:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52344820948"
    }
   ],
   "grm-cloud-request.yml": [

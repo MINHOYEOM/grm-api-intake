@@ -15,6 +15,7 @@ auto 의 조건
 검산 — 뽑은 수를 원문이 적은 수와 맞춘다. 다르면 auto 가 아니라 hold 다.
   품목코드 목록  "232 품목" 같은 본문의 수
   제품명 표      연번이 1부터 빠짐없이 이어지는지 + 본문의 수
+  생물학적제제   개정문의 "별표 5" 지시를 모두 읽었는지 + 각조 이름이 원문에 제목으로 따로 적혀 있는지
   성분 고시      "연번 172, 203를 … 하고, 연번 1681부터 1975까지" 처럼 바뀌거나 신설된 줄, 안내 공고는 연번·이름·제형 칸
 """
 from __future__ import annotations
@@ -49,6 +50,7 @@ DUR_INFO = re.compile(r"적정사용을 위한 주의|안전사용을 위한 정
 GENERIC_GUIDE = re.compile(r"동등성 가이드라인\s*[-–]\s*(.+)$")
 ESSENTIAL = re.compile(r"^국가필수의약품 지정 공고")
 MEASURE = re.compile(r"마약류의 오남용 방지를 위한 조치기준")
+BIO_STANDARD = re.compile(r"생물학적제제 기준 및 시험방법")
 EMA_PSBG = re.compile(r"product-specific bioequivalence guidance", re.I)
 
 # 특정 신청·허가 하나를 다루는 알림, 회의·의견 모음. 성분 이름이 있어도 다른 회사 제품에 미치지 않는다.
@@ -1236,6 +1238,122 @@ def _measure(doc: Doc, permits: Permits) -> Result:
     return res
 
 
+# ── 생물학적제제 기준 및 시험방법 ────────────────────────────────────────────────────────────────────────
+# 별표 5(각조)는 제제마다 한 항목이다. 고친 각조의 이름이 허가 제품명의 괄호 안 이름과 글자까지 같을 때만 잇는다.
+@dataclass
+class Monograph:
+    names: list[str]
+    clause: str            # '제3호 3.1' · '신설'
+    says: str              # 개정문 그대로
+    change: bool           # 문장·항목을 더하거나 뺐거나 숫자가 달라졌다. 아니면 말만 바꾼 것
+    new: bool = False
+
+
+_BIO_LINE = re.compile(r"별표 5\s*(?:Ⅴ|V)?\.?\s*(.+?)\s*(제\d+호)(?:에)?\s*(\d[\d.]*\d|\d)?\s*(.*)$")
+_BIO_NEW = re.compile(r"별표 5\s*(?:Ⅴ|V)?\.?\s*.+? 다음에 (.+?)[을를] 다음과 같이 신설한다")
+_SWAP = re.compile(r"“([^”]*)”[을를]\s*(?:각각\s*)?“([^”]*)”\s*(?:으로|로)")
+
+
+def _content(says: str) -> bool:
+    """개정문 한 줄이 내용을 바꾸나. “가”를 “나”로 바꾼 것뿐이면, 온 문장이 붙거나 빠졌거나 단위가 붙은 숫자가 다를 때만."""
+    if re.search(r"신설한다|삭제한다|다음과 같이 한다", says):
+        return True
+    amount = re.compile(r"(?<![\d.])\d+(?:[.,]\d+)*(?=\s*(?:%|℃|[a-zA-Zμ㎎㎍㎖]|개|배|년|월|일|시간|분|초|회|단위|이상|이하|미만|초과))")
+    for old, new in _SWAP.findall(says):
+        long, short = sorted((old.strip(), new.strip()), key=len, reverse=True)
+        if long.startswith(short) and re.search(r"[다]\.$", long[len(short):]) or amount.findall(old) != amount.findall(new):
+            return True
+    return False
+
+
+def monographs(doc: Doc) -> tuple[list[Monograph], int, str]:
+    """개정문의 별표 5 지시 → (각조들, 제제를 짚지 않는 다른 별표 지시 수, 못 읽은 까닭)."""
+    text = doc.text.replace("\r", "")
+    m = re.search(r"일부를 다음과 같이 개정한다\.\s*\n(.*?)\n\s*부\s*칙", text, re.S)
+    if not m:
+        return [], 0, "개정문을 찾지 못했다"
+    lines = [re.sub(r"\s+", " ", x).strip() for x in m.group(1).split("\n")]
+    heads = {re.sub(r"\s", "", x) for x in text.split("\n")}
+    out, others = [], 0
+    for line in lines:
+        if not line.startswith("별표 "):
+            continue
+        if not line.startswith("별표 5 "):
+            others += 1
+            if re.search(r"별표 5|같은 별표 (?:Ⅴ|V)(?![Ⅰ-ⅫIVX])", line):
+                return [], 0, "개정문 한 줄에 다른 별표와 각조가 섞여 있다"
+            continue
+        new, hit = _BIO_NEW.match(line), _BIO_LINE.match(line)
+        if not new and not hit or len(re.findall(r"별표 5", line)) > 1:
+            return [], 0, f"각조 이름을 읽지 못했다: {line[:60]}"
+        said = new.group(1) if new else hit.group(1)                      # type: ignore[union-attr]
+        # 이름 안에도 쉼표와 '및'이 있다. 여러 각조를 함께 고친 줄에는 '각각'이 적힌다
+        names = [x.strip() for x in re.split(r",\s*| 및 ", said)] if "각각" in line else [said.strip()]
+        missing = [n for n in names if re.sub(r"\s", "", n) not in heads]
+        if missing:
+            return [], 0, f"각조 이름이 원문에 제목으로 없다: {missing[0][:60]}"
+        clause = "신설" if new else " ".join(filter(None, (hit.group(2), ", ".join(dict.fromkeys(filter(None, [hit.group(3), *re.findall(r"같은 호 (\d[\d.]*\d|\d)", hit.group(4))]))))))   # type: ignore[union-attr]
+        out.append(Monograph(names, clause, line, _content(line), bool(new)))
+    if not out:
+        return [], others, "별표 5 의 각조를 고친 줄이 없다"
+    return out, others, ""
+
+
+def _generic_names(item_name: str) -> set[str]:
+    """제품명의 맨 바깥 괄호 안 글(띄어쓰기 없이)."""
+    out, depth, start = set(), 0, 0
+    for i, ch in enumerate(item_name):
+        if ch in "([":
+            depth += 1
+            if depth == 1:
+                start = i + 1
+        elif ch in ")]" and depth:
+            depth -= 1
+            if not depth:
+                out.add(re.sub(r"\s", "", item_name[start:i]))
+    return out
+
+
+def _biologic(doc: Doc, permits: Permits) -> Result:
+    res = Result("hold", "monograph", kind_code="notice", label=("생물학적제제 기준 및 시험방법", "Biological product standards"))
+    if doc.kind == DRAFT_KIND:
+        return Result("skip", "monograph", "행정예고다. 고시가 나오면 고시로 알린다")
+    rows, others, res.why = monographs(doc) if doc.complete else ([], 0, "본문이나 붙임을 다 읽지 못했다")
+    if res.why:
+        return res
+    by: dict[str, set[str]] = defaultdict(set)
+    near: dict[str, set[str]] = defaultdict(set)          # 이름이 '톡소이드' 한 낱말만 다른 것. 잇지 않고 알린다
+    for it in permits.items.values():
+        if it.active and not export_only(it.name):
+            for g in _generic_names(it.name):
+                by[g].add(it.seq)
+                near[g.replace("톡소이드", "")].add(it.seq)
+    via: dict[str, dict[str, None]] = defaultdict(dict)
+    changed = {n for m in rows if m.change for n in m.names}
+    linked: list[Monograph] = []
+    for m in rows:
+        for name in m.names:
+            key = re.sub(r"\s", "", name)
+            if name not in changed:
+                res.unlinked.append(f"{name}: 문장이나 숫자가 아니라 말만 바뀌었다")
+            elif key not in by:
+                like = sorted(near.get(key.replace("톡소이드", ""), ()))
+                res.unlinked.append(f"{name}: " + (f"허가 제품명({', '.join(like)})에 '톡소이드'가 더 있어 이름이 다르다" if like else "이름이 같은 허가 품목이 없다"))
+            else:
+                for seq in by[key]:
+                    via[seq][f"{name} {m.clause}"] = None
+                if m not in linked:
+                    linked.append(m)
+    res.unlinked = list(dict.fromkeys(res.unlinked))
+    if others:
+        res.unlinked.append(f"별표 5 밖의 개정 {others}줄: 제제를 짚지 않는다")
+    res.targets = [Target(s, tuple(v), "note", i + 1) for i, (s, v) in enumerate(sorted(via.items()))]
+    res.checks = {"monographs": len({n for m in rows for n in m.names}), "changed": len(changed)}
+    res.summary = " / ".join(m.says for m in linked)
+    res.verdict, res.why = ("auto", "") if res.targets else ("hold", "이름이 같은 허가 품목이 없다")
+    return res
+
+
 # ── 고시번호와 사본 ─────────────────────────────────────────────────────────────────────────────────────
 def _law_name(title: str) -> str:
     m = re.search(r"「([^」]+)」", title)
@@ -1318,6 +1436,8 @@ def judge(doc: Doc, permits: Permits) -> Result:
         res = _essential(doc, permits)
     elif doc.source == "MFDS" and MEASURE.search(title):
         res = _measure(doc, permits)
+    elif doc.source == "MFDS" and BIO_STANDARD.search(title):
+        res = _biologic(doc, permits)
     elif doc.source == "MFDS" and REFERENCE_DRUG.search(title):
         res = _listed(doc, permits)
     elif doc.source == "MFDS" and NOTICE_LIST.search(title) and "공고" in title and not re.search(r"기능성|건강기능|화장품|의료기기|의약외품|위생용품", title):
@@ -1335,6 +1455,8 @@ def judge(doc: Doc, permits: Permits) -> Result:
         res = _title_guide(doc, permits)
     else:
         res = Result("skip", why="정기·행정 글" if ROUTINE.search(title) else "규칙에 걸리지 않는다")
+    if res.verdict == "skip" and res.rule == "monograph":        # 행정예고. 고시가 이어지므로 이슈에 두지 않는다
+        return res
     if res.verdict == "skip":
         return _leftover(doc, res)
     if res.verdict == "auto" and not doc.complete:

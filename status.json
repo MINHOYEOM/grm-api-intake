@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T04:22:49Z",
+ "generated_at": "2026-12-30T04:29:51Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52677931758,
+    "databaseId": 52679284443,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T04:29:26Z",
+    "updatedAt": "2026-12-30T04:29:49Z",
+    "headBranch": "automation/findings-refresh-bundle-52675742676",
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52679284443"
+   },
+   {
+    "databaseId": 52678798529,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T04:25:39Z",
+    "updatedAt": "2026-12-30T04:27:06Z",
+    "headBranch": "claude/kg-term-korean-original-1230",
+    "displayTitle": "용어 연결: 국문 칸이 빈 식약처 글도 잇기 (234 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52678798529"
+   },
+   {
+    "databaseId": 52678782277,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-30T04:25:31Z",
+    "updatedAt": "2026-12-30T04:27:13Z",
+    "headBranch": "main",
+    "displayTitle": "통합 검색: 아주 넓은 말은 건수를 세는 동안 받은 글을 먼저 보인다 (#2938)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52678782277"
+   },
+   {
+    "databaseId": 52678636428,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-30T04:24:25Z",
+    "updatedAt": "2026-12-30T04:29:17Z",
+    "headBranch": "fix/me-sign-in-word-1230",
+    "displayTitle": "마이페이지 영문 로그인 단추를 사이트와 같은 말(Sign in)로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52678636428"
+   },
+   {
+    "databaseId": 52677931758,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-30T04:19:05Z",
-    "updatedAt": "2026-12-30T04:21:02Z",
+    "updatedAt": "2026-12-30T04:25:47Z",
     "headBranch": "main",
     "displayTitle": "233: 국문 칸이 빈 식약처 공개 글을 업체 이력·회원 시그널에서 원문으로 보인다 (미적용) (#2933)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52677931758"
-   },
-   {
-    "databaseId": 52677779391,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T04:17:55Z",
-    "updatedAt": "2026-12-30T04:18:12Z",
-    "headBranch": "automation/findings-refresh-bundle-52675742676",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52677779391"
-   },
-   {
-    "databaseId": 52676705049,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T04:09:53Z",
-    "updatedAt": "2026-12-30T04:17:49Z",
-    "headBranch": "claude/member-server-date-gate-1230",
-    "displayTitle": "배포: 계정 저장 시행일(2027-01-29 KST) 전에는 GRM_MEMBER_COMPANY=1 을 local 로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52676705049"
-   },
-   {
-    "databaseId": 52676667576,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T04:09:35Z",
-    "updatedAt": "2026-12-30T04:18:46Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2937)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52676667576"
-   },
-   {
-    "databaseId": 52675752207,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T04:02:46Z",
-    "updatedAt": "2026-12-30T04:03:34Z",
-    "headBranch": "data/wl-term-quotes-1230",
-    "displayTitle": "인용: 경고서한 용어 묶음에 맞춘 고침 (main 에 바로 합치지 않음 · 갱신 묶음 start_ref 용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52675752207"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52678821508,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T04:25:49Z",
+    "updatedAt": "2026-12-30T04:27:49Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52678821508"
+   },
+   {
     "databaseId": 52677894846,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52673615483"
-   },
-   {
-    "databaseId": 52671820400,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T03:32:52Z",
-    "updatedAt": "2026-12-30T03:35:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52671820400"
    }
   ],
   "grm-findings-translate-apply.yml": [

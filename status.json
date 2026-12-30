@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:11:40Z",
+ "generated_at": "2026-12-30T15:24:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 52777672703,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-30T15:10:45Z",
-    "updatedAt": "2026-12-30T15:11:09Z",
+    "updatedAt": "2026-12-30T15:22:59Z",
     "headBranch": "main",
     "displayTitle": "회원 시그널: EMA 동등성 지침 초안을 초안이라고 밝혀 잇고, 이슈 2962 해외 글 10건을 정리한다 (#2977)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52777672703"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52779928514,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-30T15:23:02Z",
+    "updatedAt": "2026-12-30T15:23:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52779928514"
+   },
+   {
     "databaseId": 52777731169,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52766273837"
-   },
-   {
-    "databaseId": 52757247138,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T13:12:50Z",
-    "updatedAt": "2026-12-30T13:13:14Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52757247138"
    }
   ],
   "grm-findings-translate-apply.yml": [

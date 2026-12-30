@@ -1,9 +1,11 @@
 -- 231 되돌리기: 함수·저장 표·트리거를 지우고, 지운 용어 연결 55건(2026-12-28 저장본)을 다시 넣는다.
 begin;
-drop trigger if exists search_term_cache_clear on public.findings;
-drop trigger if exists search_term_cache_clear on public.finding_clause;
+drop trigger if exists search_data_changed on public.findings;
+drop trigger if exists search_data_changed on public.finding_clause;
 drop function if exists public.search_term_rows(jsonb, text);
-drop function if exists public.search_term_cache_clear();
+drop function if exists public.search_term_cache_put(text, text, jsonb);
+drop function if exists public.search_data_changed();
+drop table if exists public.search_data_change;
 drop table if exists public.search_term_cache;
 insert into public.finding_term (finding_id, term_id, surface, confidence)
 select v.* from (values

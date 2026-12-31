@@ -50,7 +50,9 @@ class SwitchTest(unittest.TestCase):
             on, off = (draw("landing.html", lang, x, rel_root="", nav_active="home") for x in (True, False))
             self.assertEqual(on.count('id="grm-mb"'), 1)
             self.assertEqual(on.count('src="/assets/member-home.js?v=v1"'), 1)
-            self.assertEqual(on.count('href="company/index.html"'), 2)   # 배너 단추와 푸터
+            self.assertEqual(on.count('href="company/index.html"'), 1)   # 푸터
+            box = on.split('id="grm-mb"')[1].split('<script>')[0]
+            self.assertEqual(box.count('href="me/index.html"'), 2)          # 회사 등록과 규제 현황 보기
             for word in ("grm-mb", "has-mb", "member-home", "member-company", "company/index.html"):
                 self.assertNotIn(word, off, word)
 
@@ -81,7 +83,7 @@ class CopyTest(unittest.TestCase):
 
     def test_only_what_works_now(self):
         for w in words(member_intro._KO) + words(member_intro._EN):
-            for bad in ("우리 " + "회사", "우리 " + "제품", "확인함", "메일", "알림", "mail", "alert"):
+            for bad in ("우리 " + "회사", "우리 " + "제품", "확인함", "시그널", "소식", "다른 회사", "메일", "알림", "mail", "alert"):
                 self.assertNotIn(bad, w.lower())
 
     def test_labels_are_the_ones_on_my_page(self):
@@ -102,10 +104,10 @@ class CopyTest(unittest.TestCase):
     def test_other_company_cases_read_like_my_page(self):
         # 수는 마이페이지 caseCount 와 같은 꼴, 범위(12개월, 주성분·제형)는 236 이 자르는 그대로
         self.assertIn('T("회수 " + N(n) + "건, 업체 " + N(f) + "곳"', UI)
-        ko, en = ([r for r in d["signals"] if r[0] == k] for d, k in ((member_intro._KO, "다른 회사 사례"), (member_intro._EN, "Cases at other companies")))
+        ko, en = ([r for r in d["signals"] if r[0] == k] for d, k in ((member_intro._KO, "동일 성분 회수"), (member_intro._EN, "Recalls of same-ingredient products")))
         self.assertRegex(ko[0][2], r"^회수 \d+건, 업체 \d+곳$")
         self.assertRegex(en[0][2], r"^\d+ recalls, \d+ companies$")
-        for text, need in ((ko[0][3], ("주성분·제형이 같은", "최근 12개월", "사유")), (en[0][3], ("Same active ingredients and form", "past 12 months", "reason"))):
+        for text, need in ((ko[0][3], ("동일 성분·제형", "최근 12개월", "사유")), (en[0][3], ("Same active ingredients and form", "past 12 months", "reason"))):
             for w in need:
                 self.assertIn(w, text)
         for lang, rows in (("ko", ko), ("en", en)):
@@ -113,17 +115,17 @@ class CopyTest(unittest.TestCase):
             self.assertIn(f'<span class="k">{rows[0][0]}</span>', page)
             self.assertIn(rows[0][2], page)
 
-    def test_new_kinds_use_the_words_the_server_sends(self):
-        # 위탁 제조소 처분·적합판정서·재심사(238), EMA 표(239)의 제목은 마이그레이션이 만드는 글과 같다
-        sql = "".join(next((WEB_DIR / "migrations").glob(f"{n}_*.sql")).read_text(encoding="utf-8") for n in (238, 239))
+    def test_new_kinds_use_the_words_my_page_shows(self):
+        # 수탁사 처분·적합판정서·재심사(238), EMA 표(239)의 제목. 국문 셋은 화면이 바꾼 말(member-company-data.js reword), 나머지는 마이그레이션이 만드는 글과 같다
+        sql = "".join(next((WEB_DIR / "migrations").glob(f"{n}_*.sql")).read_text(encoding="utf-8") for n in (238, 239)) + DATA
         ko, en = (" | ".join(r[2] for r in d["signals"]) for d in (member_intro._KO, member_intro._EN))
-        for text, words_ in ((ko, ("위탁 제조소 ", " GMP 적합판정서 만료 예정", "재심사 종료", "유럽 EMA 니트로사민 허용량 표에 오른 성분: ")),
+        for text, words_ in ((ko, ("수탁사 ", "적합판정서 유효기간 만료", "재심사기간 만료", "유럽 EMA 니트로사민 허용량 표에 오른 성분: ")),
                              (en, ("Contract manufacturer ", "GMP certificate expiry", ", finished products", "Re-examination period ends", "Listed in the EMA nitrosamine intake table: "))):
             for w in words_:
                 self.assertIn(w, sql)
                 self.assertIn(w, text)
-        self.assertIn('T("맡긴 제품 " + N(n) + "개", cnt(n, "product") + " made there under contract")', UI)
-        self.assertIn('T("성분이 같은 제품 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient")', UI)
+        self.assertIn('T("위탁제조 품목 " + N(n) + "개", cnt(n, "product") + " made by this contract manufacturer")', UI)
+        self.assertIn('T("동일 성분 품목 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient")', UI)
 
     def test_notice_without_an_english_title_reads_like_my_page(self):
         # 영문 제목이 없는 공고: 자동 연결이 붙이는 영문 종류 이름이 제목, 국문 원제목이 아래 줄
@@ -142,7 +144,7 @@ class CopyTest(unittest.TestCase):
             low = lambda x: x.lower()   # noqa: E731
             self.assertLessEqual(len(d["signals"]), 8)
             self.assertEqual([low(k) for k, *_ in d["hits"][1]], low(d["products"][0][3]).split(", "))
-            self.assertTrue(d["hits"][0].replace("시그널 ", "").startswith(str(len(d["hits"][1]))))
+            self.assertTrue(d["hits"][0].replace("규제 정보 ", "").startswith(str(len(d["hits"][1]))))
 
     def test_examples_say_so_and_korean_names_are_marked(self):
         for lang, mark in (("ko", "예시 화면"), ("en", "Example")):
@@ -156,20 +158,25 @@ class CopyTest(unittest.TestCase):
 
 
 DOM = r"""
-const KEEP = new Map(Object.entries(STORE)), loaded = [], out = {};
+const KEEP = new Map(Object.entries(STORE)), loaded = [], out = {}, bad = [];
+process.on('unhandledRejection', e => bad.push(String(e)));
 globalThis.localStorage = {getItem: k => KEEP.has(k) ? KEEP.get(k) : null, setItem: (k, v) => KEEP.set(k, String(v)), removeItem: k => KEEP.delete(k)};
-const node = a => ({a, textContent: '', getAttribute: k => k in a ? a[k] : null, setAttribute: (k, v) => { a[k] = v; }, removeAttribute: k => { delete a[k]; }});
-const b = node({'data-text': 'LINE'}), go = node({href: 'me/', 'data-see': 'SEE', 'data-add': 'ADD', 'data-me': 'ME', 'data-how': 'HOW', 'data-intro': 'company/'});
-const line = {querySelector: s => s === 'b' ? b : go};
-const box = {className: CLS, classList: {contains: c => box.className.split(' ').includes(c)}, querySelector: () => line, getAttribute: () => '/assets/one.js /assets/two.js'};
+const node = () => { let t = ''; const n = {kids: [], className: '', attr: {}, setAttribute: (k, v) => { n.attr[k] = v; }, appendChild: c => { n.kids.push(c); return c; }};
+  Object.defineProperty(n, 'textContent', {get: () => t || n.kids.map(c => c.textContent).join('|'), set: v => { t = v; n.kids = []; }}); return n; };
+const b = node(), ul = node();
+const box = {className: CLS, querySelector: s => s === '.mb-h b' ? b : ul, getAttribute: () => '/assets/one.js /assets/two.js',
+  getBoundingClientRect: () => ({top: TOP, bottom: TOP + 46}), previousElementSibling: {getBoundingClientRect: () => ({top: 0, bottom: TOP})}};
+globalThis.innerHeight = 800;
+if (NARROW) globalThis.matchMedia = () => ({matches: true});
 let chan;
 globalThis.BroadcastChannel = class { constructor(n) { chan = this; this.n = n; } };
 globalThis.window = globalThis;
-globalThis.document = {getElementById: () => box, createElement: () => ({}), head: {appendChild: s => { loaded.push(s.src); setTimeout(() => FAIL ? s.onerror() : s.onload()); }}};
+globalThis.document = {documentElement: {lang: LANG}, getElementById: () => box, createElement: () => node(), head: {appendChild: s => { loaded.push(s.src); setTimeout(() => FAIL ? s.onerror() : s.onload()); }}};
 let tell;
-globalThis.GRM_MEMBER_DATA = {onSession: cb => { tell = cb; cb(USER); }, registration: () => REG === 'error' ? Promise.reject(new Error('x')) : Promise.resolve(REG)};
+const give = v => v === 'error' ? Promise.reject(new Error('x')) : Promise.resolve(v);
+globalThis.GRM_MEMBER_DATA = {onSession: cb => { tell = cb; cb(USER); }, registration: () => give(REG), soon: () => give(ROWS)};
 const tick = () => new Promise(r => setTimeout(r, 15));
-const now = () => [box.className, b.textContent, go.textContent, go.a.href, KEEP.get('grm-mc-home') || null, loaded.length];
+const now = () => [box.className, b.textContent, ul.kids.map(c => c.textContent), KEEP.get('grm-mc-home') || null, loaded.length];
 """
 
 
@@ -177,51 +184,96 @@ const now = () => [box.className, b.textContent, go.textContent, go.a.href, KEEP
 class HomeStateTest(unittest.TestCase):
     AUTH = {"grm-public-auth-v1": "{}"}
     REG = {"company": {"id": "x", "name": "(주)예시제약"}}
+    ROWS = [dict(title="동등성 재평가 자료 제출", title_en="Re-evaluation", kind="재평가", kind_en="Re-evaluation", due=True, date="2027-01-03", days=3, why="", why_en=""),
+            dict(title="전 제조업무정지 1개월", title_en="Administrative action", kind="행정처분", kind_en="Administrative action", due=False, date="2027-01-11", days=11, why="", why_en=""),
+            dict(title="예시시럽 회수", title_en="Recall", kind="회수", kind_en="Recall", due=False, date="2026-12-18", days=None, why="함량 부적합", why_en="")]
 
-    def run_js(self, store, cls="mb", user=None, reg=None, fail=False, after=""):
+    def run_js(self, store, cls="mb", user=None, reg=None, rows=(), fail=False, lang="ko", after="", narrow=False, top=400):
         head = "".join(f"const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in
-                       dict(STORE=store, CLS=cls, USER=user, REG=reg, FAIL=fail).items())
-        tail = "\n(async () => { await tick(); out.a = now(); " + after + " console.log(JSON.stringify(out)); process.exit(0); })();"
+                       dict(STORE=store, CLS=cls, USER=user, REG=reg, ROWS=rows, FAIL=fail, LANG=lang, NARROW=narrow, TOP=top).items())
+        tail = "\n(async () => { await tick(); out.a = now(); " + after + " out.bad = bad; console.log(JSON.stringify(out)); process.exit(0); })();"
         r = subprocess.run([shutil.which("node"), "-"], input=head + DOM + HOME_JS + tail, capture_output=True, text=True, encoding="utf-8", timeout=30)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        return json.loads(r.stdout)
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+        got = json.loads(r.stdout)
+        self.assertEqual(got["bad"], [])
+        return got
 
     def test_signed_out_loads_nothing(self):
-        self.assertEqual(self.run_js({})["a"], ["mb", "", "", "me/", None, 0])
+        self.assertEqual(self.run_js({})["a"], ["mb", "", [], None, 0])
 
-    def test_registered_member_gets_one_line_without_a_number(self):
-        a = self.run_js(self.AUTH, "mb is-wait is-line", {"id": "u"}, self.REG)["a"]
-        self.assertEqual(a, ["mb is-line", "예시제약", "SEE", "me/", None, 2])
+    def test_registered_member_sees_the_company_and_three_lines(self):
+        a = self.run_js(self.AUTH, "mb is-wait", {"id": "u"}, self.REG, self.ROWS)["a"]
+        self.assertEqual(a, ["mb is-member", "예시제약", ["동등성 재평가 자료 제출|기한 2027-01-03|3일 남음", "전 제조업무정지 1개월|행정처분 2027-01-11|11일 후 처분 시작",
+                                                    "예시시럽 회수|회수 2026-12-18|함량 부적합"], "3", 2])
+        en = self.run_js(self.AUTH, "mb is-wait", {"id": "u"}, self.REG, self.ROWS, lang="en")["a"]
+        self.assertEqual(en[2], ["Re-evaluation|Deadline 2027-01-03|3 days left", "Administrative action|Administrative action 2027-01-11|In 11 days", "Recall|Recall 2026-12-18"])
 
-    def test_unregistered_member_keeps_the_size_already_shown(self):
-        first = self.run_js(self.AUTH, "mb is-wait is-line", {"id": "u"})["a"]
-        self.assertEqual(first, ["mb is-line", "LINE", "ADD", "me/", "card", 2])
-        again = self.run_js({**self.AUTH, "grm-mc-home": "card"}, "mb is-wait", {"id": "u"})["a"]
-        self.assertEqual((again[0], again[4]), ("mb is-member", "card"))
+    def test_nothing_to_show_or_a_failed_read_shows_nothing(self):
+        self.assertEqual(self.run_js(self.AUTH, "mb is-wait", {"id": "u"}, self.REG)["a"][:4], ["mb is-none", "", [], "0"])
+        for kw in ({"reg": "error"}, {"reg": self.REG, "rows": "error"}, {"fail": True}):
+            a = self.run_js({**self.AUTH, "grm-mc-home": "2"}, "mb is-wait is-n2", {"id": "u"}, **kw)["a"]
+            self.assertEqual(a[:4], ["mb is-none", "", [], "2"])      # 지난번 줄 수는 그대로 둔다
 
-    def test_expired_session_is_a_visitor(self):
-        self.assertEqual(self.run_js(self.AUTH, "mb is-wait is-line")["a"][:4], ["mb is-line", "LINE", "HOW", "company/"])
-        self.assertEqual(self.run_js({**self.AUTH, "grm-mc-home": "card"}, "mb is-wait")["a"][0], "mb")
+    def test_on_a_phone_a_late_answer_does_not_move_the_page(self):
+        def go(n, rows=self.ROWS, reg=self.REG, top=400, **kw):
+            seen = {"grm-mc-home": n} if n else {}
+            a = self.run_js({**self.AUTH, **seen}, "mb is-wait" + ("" if n == "g" else " is-n" + (n or "3")), {"id": "u"}, reg, rows, narrow=True, top=top, **kw)["a"]
+            return [a[0], a[1], len(a[2]), a[3]]
+        self.assertEqual(go("3"), ["mb is-member is-n3", "예시제약", 3, "3"])
+        self.assertEqual(go("1"), ["mb is-member is-n1", "예시제약", 1, "3"])     # 잡아 둔 자리만큼. 다음에 열 때 세 줄
+        self.assertEqual(go(None), ["mb is-member is-n3", "예시제약", 3, "3"])    # 처음 여는 브라우저도 세 줄
+        self.assertEqual(go("0"), ["mb is-none", "", 0, "3"])
+        self.assertEqual(go("3", rows=()), ["mb is-member is-n3", "예시제약", 0, "0"])
+        self.assertEqual(go("3", fail=True), ["mb is-wait is-n3", "", 0, "3"])
+        self.assertEqual(go("3", reg=None), ["mb is-guest is-n3", "", 0, "g"])
+        self.assertEqual(go("g", reg=None), ["mb is-guest", "", 0, "g"])          # 등록 전이면 다음부터 안내 높이만 잡는다
+        for n in ("1", "0", None):                                               # 아직 화면 아래에 있으면 다 보인다
+            self.assertEqual(go(n, top=900), ["mb is-member", "예시제약", 3, "3"])
 
-    def test_a_failed_read_is_not_called_unregistered(self):
-        for kw in ({"user": {"id": "u"}, "reg": "error"}, {"fail": True}):
-            self.assertEqual(self.run_js(self.AUTH, "mb is-wait is-line", **kw)["a"][:4], ["mb is-line", "", "ME", "me/"])
+    def test_visitors_and_unregistered_members_see_the_same_box(self):
+        for user in (None, {"id": "u"}):
+            self.assertEqual(self.run_js({**self.AUTH, "grm-mc-home": "3"}, "mb is-wait is-n3", user)["a"][:4], ["mb is-guest", "", [], "g"])
 
     def test_sign_in_and_sign_out_on_the_page(self):
-        r = self.run_js({}, "mb", {"id": "u"}, self.REG, after="chan.onmessage({data: {event: 'SIGNED_IN'}}); await tick(); out.b = now(); tell(null); out.c = now();")
-        self.assertEqual(r["a"][5], 0)
-        self.assertEqual(r["b"][:3], ["mb is-line", "예시제약", "SEE"])
-        self.assertEqual(r["c"][:3], ["mb is-line", "LINE", "HOW"])   # 로그아웃하면 회사 이름이 남지 않는다
+        r = self.run_js({}, "mb", {"id": "u"}, self.REG, self.ROWS, after="chan.onmessage({data: {event: 'SIGNED_IN'}}); await tick(); out.b = now(); tell(null); out.c = now();")
+        self.assertEqual(r["a"][4], 0)
+        self.assertEqual(r["b"][:2], ["mb is-member", "예시제약"])
+        self.assertEqual(r["c"][:4], ["mb is-guest", "", [], None])   # 로그아웃하면 회사 이름이 남지 않는다
+
+    def test_lines_are_picked_without_the_product_list(self):
+        day = "2026-12-31"
+        base = {"url": "https://example.com/1", "ref": False, "match": {}, "published": "2026-10-01"}
+        items = [
+            {**base, "id": "a", "kind_code": "notice", "kind": "재평가", "title": "재평가", "stages": [{"key": "d", "due": "2027-01-20"}], "match": {"seqs": ["1", "2"]}},
+            {**base, "id": "b", "kind_code": "notice", "kind": "재평가", "title": "만료 품목뿐", "stages": [{"key": "d", "due": "2027-01-02"}], "match": {"seqs": ["9"]}},
+            {**base, "id": "c", "kind_code": "action", "kind": "행정처분", "reach": ["firm"], "title": "[행정처분] 전 제조업무정지 1개월(2027. 1. 11. ~ 2027. 2. 10.) — 예시제약"},
+            {**base, "id": "d", "kind_code": "action", "kind": "행정처분", "reach": ["firm"], "published": "2026-12-20", "title": "[행정처분] 전 제조업무정지 1개월(2026. 12. 21. ~ 2027. 1. 20.) — 예시제약"},
+            {**base, "id": "e", "kind_code": "recall", "kind": "회수", "published": "2026-12-28", "title": "예시정 회수", "summary": "함량"},
+            {**base, "id": "f", "kind_code": "recall", "kind": "회수", "published": "2026-11-01", "title": "오래된 회수"},
+            {**base, "id": "g", "kind_code": "case", "kind": "회수", "ref": True, "published": "2026-12-28", "title": "동일 성분"},
+            {**base, "id": "h", "kind_code": "cert", "kind": "GMP 적합판정서", "title": "적합판정서 만료 예정", "stages": [{"key": "d", "due": "2027-06-20"}]},
+            {**base, "id": "i", "kind_code": "excipient", "kind": "USP", "title": "성분 이름으로 견줄 공고", "due": "2027-01-05", "match": {"families": [{"stems": ["x"]}]}},
+        ]
+        js = "const ITEMS = " + json.dumps(items, ensure_ascii=False) + ", RealDate = Date;\nDate.now = () => RealDate.parse('" + day + "T03:00:00Z');\n" + DATA + """
+          const calls = [];
+          globalThis.GRM_MEMBER_SOURCE = {listSignals: () => { calls.push('signals'); return Promise.resolve({items: ITEMS}); }, listProducts: () => { calls.push('products'); },
+            getProduct: s => { calls.push(s); return Promise.resolve({item_seq: s, item_name: 'x', cancel_name: s === '2' ? '정상' : '유효기간만료'}); }};
+          GRM_MEMBER_DATA.soon({id: 'x', name: '예시제약'}).then(r => { console.log(JSON.stringify([r.map(x => [x.title, x.date, x.days]), calls])); process.exit(0); });"""
+        r = subprocess.run([shutil.which("node"), "-"], input=js, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rows, calls = json.loads(r.stdout)
+        self.assertEqual(rows, [["전 제조업무정지 1개월", "2027-01-11", 11], ["재평가", "2027-01-20", 20], ["예시정 회수", "2026-12-28", None]])
+        self.assertEqual(calls, ["signals", "9", "1", "2"])   # 품목 목록은 부르지 않는다. 정상 허가가 하나도 없는 공고는 빠진다
 
     def test_registration_is_read_only_through_my_page_code(self):
         for word in ("grm-mc-local", "member_item", "rpc(", "createClient", "GRM_MEMBER_SOURCE", "D.load(", "fetch("):
             self.assertNotIn(word, HOME_JS, word)
         self.assertEqual(set(re.findall(r"localStorage\.\w+\((\w+)", HOME_JS)), {"SEEN", "AUTH"})
 
-    def test_registering_forgets_the_card(self):
-        # 등록하고 첫 화면으로 돌아왔을 때 카드 자리를 잡았다가 한 줄로 줄어들며 밀리지 않게
+    def test_registering_forgets_the_size(self):
+        # 다른 회사로 바꾸거나 해제한 뒤 첫 화면에서 앞 회사의 줄 수만큼 자리를 잡지 않게
         self.assertIn('root.localStorage.removeItem("grm-mc-home")', DATA)
-        self.assertEqual(len(re.findall(r"cache = \{\}; cardSeen\(\);", DATA)), 2)
+        self.assertEqual(len(re.findall(r"cardSeen\(\);", DATA)), 3)
 
 
 if __name__ == "__main__":

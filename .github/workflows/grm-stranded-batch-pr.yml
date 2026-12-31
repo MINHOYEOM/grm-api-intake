@@ -123,17 +123,44 @@ jobs:
             });
             const batchPrs = openPrs.filter((pr) => TITLE_PREFIXES.some((p) => pr.title.startsWith(p)));
 
+            // 방치가 풀리면 이슈를 닫는다([2026-12-31] 이슈 2797: PR 이 3시간 뒤 머지됐는데 닫는 코드가 없어 남았다).
+            // 아직 판정하지 못한 배치 PR(검사 중·mergeable 미확정·초안)이 하나라도 있으면 닫지 않는다.
+            async function closeResolvedIssue(undecided) {
+              const { data: openIssues } = await github.rest.issues.listForRepo({
+                owner, repo, state: 'open', labels: LABEL_FAILURE, per_page: 50,
+              });
+              const existing = openIssues.find((i) => i.title === ISSUE_TITLE);
+              if (!existing) return;
+              if (undecided.length > 0) {
+                console.log(`이슈 #${existing.number} 유지 — 아직 판정하지 못한 배치 PR: ${undecided.map((n) => `#${n}`).join(', ')}.`);
+                return;
+              }
+              if (dryRun) {
+                console.log(`[dry_run] 이슈 #${existing.number} 를 닫았을 것 — 방치된 배치 PR 없음.`);
+                return;
+              }
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: existing.number,
+                body: `검사 실패·충돌로 방치된 배치 PR 이 없어 자동으로 닫는다 (${runUrl}).`,
+              });
+              await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              console.log(`이슈 #${existing.number} 자동 종료.`);
+            }
+
             if (batchPrs.length === 0) {
               console.log('열린 배치 PR 없음 — 할 일 없음.');
+              await closeResolvedIssue([]);
               return;
             }
 
             const stuck = [];
+            const undecided = [];
             let mergedCount = 0;
 
             for (const pr of batchPrs) {
               if (pr.draft) {
                 console.log(`#${pr.number} draft — 건너뜀.`);
+                undecided.push(pr.number);
                 continue;
               }
 
@@ -165,6 +192,7 @@ jobs:
 
               if (!allSuccess || !mergeableTrue) {
                 console.log(`#${pr.number} 검사 진행 중이거나 mergeable 미확정 — 다음 실행에서 재확인.`);
+                undecided.push(pr.number);
                 continue;
               }
 
@@ -200,6 +228,7 @@ jobs:
 
             if (stuck.length === 0) {
               console.log(`머지 ${mergedCount}건 — 실패/충돌로 방치된 PR 없음.`);
+              await closeResolvedIssue(undecided);
               return;
             }
 

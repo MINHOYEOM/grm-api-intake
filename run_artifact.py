@@ -74,6 +74,11 @@ def fetch(repo: str, workflow: str, artifact: str, dest: str, *, limit: int = 10
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--workflow", required=True)
     ap.add_argument("--artifact", required=True)

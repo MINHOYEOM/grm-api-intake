@@ -308,7 +308,7 @@ def ema_pending(raw_rows: Iterable[Mapping[str, Any]]) -> int:
 
 # 이월 대기열(N4-2) 'doc' 행 중 이 계약이 닫을 수 있는 것: 대기열 소스 키 → 계약 키.
 BACKLOG_DOC_CONTRACTS = {"fda483": "fda483"}
-# 문서 번호 없이 '창'으로만 남는 483 상한(OCR 쪽수). 그날 수집한 483 이 모두 완전·근거 있음·범위 밖이면 닫는다.
+# 문서 번호 없이 '창'으로만 남는 483 상한(OCR 쪽수). 그날 수집한 483 가운데 글을 못 받은 문서가 없으면 닫는다.
 # [2026-12-28] 닫는 길이 없어 2026-12-03 창이 25일째 '사람 필요'로 남아 있었다.
 BACKLOG_WINDOW_CONTRACTS = {"fda483_ocr": "fda483"}
 
@@ -340,9 +340,19 @@ def backlog_resolutions(raw_rows: Iterable[Mapping[str, Any]], findings_483: Map
     return keys
 
 
+def _483_text_unread(raw: Mapping[str, Any], missing: Iterable[str]) -> bool:
+    """쪽수 상한이 남길 수 있는 빈칸인가 — 관찰이 없거나, 전문도 발췌도 없다.
+
+    [2026-12-31] 창이 28일째 안 닫힌 까닭: 상한에 걸린 문서는 모두 다시 읽혔는데, 상한과 무관한 빈칸(실사관
+    이름 3건, 발췌·관찰은 있고 전문만 없는 1건)까지 요구했다. 그 빈칸들은 '483 칸' 결손으로 따로 계속 센다.
+    """
+    gaps = set(missing)
+    return "observations" in gaps or ("fda483_body_full" in gaps and _blank(raw.get("fda483_excerpt")))
+
+
 def window_resolutions(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Mapping[str, Any]],
                        open_rows: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, str]], dict[str, list[str]]]:
-    """열린 483 '창' 행 → (닫을 키, 아직 빈 문서). 그 창에 수집된 문서가 없으면 확인할 것이 없으므로 닫지 않는다."""
+    """열린 483 '창' 행 → (닫을 키, 아직 글을 못 받은 문서). 그 창에 수집된 문서가 없으면 확인할 것이 없으므로 닫지 않는다."""
     windows = [r for r in open_rows if r.get("kind") == "window" and r.get("source") in BACKLOG_WINDOW_CONTRACTS
                and r.get("window_start") and r.get("window_end")]
     keys: list[dict[str, str]] = []
@@ -358,7 +368,8 @@ def window_resolutions(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapp
                 continue
             seen += 1
             verdict = judge(contract, row, findings_483.get(str(row.get("raw_signal_id") or "")))
-            if verdict is not None and verdict[0] == INCOMPLETE:
+            if (verdict is not None and verdict[0] == INCOMPLETE
+                    and _483_text_unread(_obj(row.get("raw_json")), verdict[1])):
                 blank.append(str(row.get("document_id") or ""))
         if seen and not blank:
             keys.append({"source": str(w["source"]), "item_key": str(w["item_key"]), "resolved_by": "field_contract"})

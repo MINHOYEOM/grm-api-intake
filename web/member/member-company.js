@@ -138,10 +138,15 @@
     main.insertBefore(root, main.firstChild);
   }
 
+  // 등록 전에는 탭이 없다. 저장·관심 업체·퀴즈를 열었을 때만 '회사 등록'으로 돌아갈 탭을 둔다.
+  // 확인하는 동안에는 이 브라우저에서 규제 현황을 본 적이 있을 때만 탭 자리를 미리 잡는다.
   function drawTabs(on) {
+    var wait = user === undefined || !!user && reg === "wait", full = !!company || !!user && reg === "error" || wait && !!mark();
     nav.textContent = "";
+    nav.hidden = !full && !panels[on];
     TABS.forEach(function (t) {
-      var a = link("mc-tab", t[0], null, t[1]);
+      if (!full && t[0] === "products") return;
+      var a = link("mc-tab", t[0], null, !full && t[0] === "signals" ? T("회사 등록", "Add a company") : t[1]);
       if (t[0] === on) a.setAttribute("aria-current", "page");
       nav.appendChild(a);
     });
@@ -163,23 +168,17 @@
       el("section", { "class": "mc-sec mc-fail" }, el("h2", null, t), company && at ? el("p", { "class": "mc-m" }, T("마지막 조회 ", "Last loaded "), el("span", { "class": "mc-num" }, at)) : null, button("mc-ok", T("다시 불러오기", "Try again"), retry, "retry")), user && !D.local() ? bell : null]); jump();
     live.textContent = t;
   }
-  function guest() {
-    put([h1(T("회사 등록", "Add a company")),
-      el("div", { "class": "mc-acts" },
-        button("mc-btn mc-pri", T("로그인", "Sign in"), function () { if (window.GRM_AUTH && window.GRM_AUTH.open) window.GRM_AUTH.open(); }),
-        button("mc-btn", T("회원가입", "Sign up"), function () { if (window.GRM_AUTH && window.GRM_AUTH.open) window.GRM_AUTH.open({ mode: "signup" }); }))]);
-  }
-
   function show(moved) {
     var h = here(), mine = ++turn, tab = TAB_OF[h.v];
+    if (moved) { told1 = added; added = ""; }
     drawTabs(tab);
+    document.documentElement.toggleAttribute("data-mc-reg", !company);   // 등록하는 동안에는 뉴스레터 안내를 띄우지 않는다(reactions.js)
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
     view.hidden = !!panels[tab];
     if (panels[tab]) { view.textContent = ""; settle(moved, panels[tab]); return; }
     if (user === undefined || (user && reg === "wait")) { waiting(mine); return; }
-    if (!user) { guest(); settle(moved, view); return; }
-    if (reg === "error") { failed(loadRegistration); return; }
-    if (!company || h.v === "register") { register(); settle(moved, view); return; }
+    if (user && reg === "error") { failed(loadRegistration); return; }
+    if (!user || !company || h.v === "register") { register(); settle(moved, view); return; }
     waiting(mine);
     D.load(company).then(function (s) {
       if (mine !== turn) return;
@@ -271,64 +270,132 @@
     if (!want || !want.box.checked || D.local() || (mail.d && mail.d.enabled)) return;
     setMail(true).catch(function () { /* 알림 메일 칸에 이미 알렸다 */ });
   }
+  // 로그인 전에 친 회사 이름 — 이 탭의 sessionStorage 에만 30분 두고, 로그인 뒤 한 번 읽으면 지운다. 주소와 서버에는 남기지 않는다.
+  var ASK = "grm-mc-ask";
+  function ask(q) {
+    try {
+      if (q) { sessionStorage.setItem(ASK, JSON.stringify({ q: q, at: Date.now() })); return ""; }
+      var v = JSON.parse(sessionStorage.getItem(ASK) || "null");
+      sessionStorage.removeItem(ASK);
+      return v && Date.now() - v.at < 18e5 ? String(v.q || "").slice(0, 80) : "";
+    } catch (e) { return ""; }
+  }
+  function sign(mode) { return function () { if (window.GRM_AUTH && window.GRM_AUTH.open) window.GRM_AUTH.open(mode ? { mode: mode } : undefined); }; }
+  // 등록하면 보게 되는 것의 예시. 회사·품목은 가상이고 고시 제목과 날짜만 실제 것이다(member_intro.py 와 같은 줄).
+  function example() {
+    var rows = [[KIND.own, "예시현탁액 회수", "Recall", T("함량 부적합", "예시현탁액"), "2026-12-18"],
+      [KIND.own, "수탁사 예시수탁제약 정제 제조업무정지", "Contract manufacturer 예시수탁제약: manufacturing suspended (tablets)", T("위탁제조 품목 3개", "3 products made by this contract manufacturer"), "2027-01-11"],
+      [KIND.term, "완제의약품 GMP 적합판정서 유효기간 만료", "GMP certificate expiry, finished products", T("예시제약 1공장", "Site: 예시제약 1공장"), "2027-02-26"],
+      [KIND.term, "재심사기간 만료", "Re-examination period ends", "예시겔", "2027-06-14"],
+      [KIND.cases, "회수 4건, 업체 3곳", "4 recalls, 3 companies", T("동일 성분·제형, 최근 12개월", "Same active ingredients and form, past 12 months"), "2026-11-27"],
+      [KIND.regs, "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시", "Ingredient-specific cautions", T("예시정 5밀리그램", "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"), "2026-12-15"]];
+    return el("section", { "class": "mc-r-ex" }, el("header", null, el("h2", null, T("등록 후 조회 항목", "What you will see")), el("span", null, T("예시", "Example"))),
+      el("ul", null, rows.map(function (r) { return el("li", null, el("span", null, r[0]), el("div", null, el("b", null, kor(T(r[1], r[2]))), el("small", null, kor(r[3]))), el("time", { datetime: r[4] }, r[4])); })));
+  }
+  // 회사에 있는 것을 센 글 — 허가 품목이 없으면 회수·처분, 그것도 없으면 적합판정서나 수탁제조. '0개'는 적지 않는다.
+  function holds(c) {
+    var act = c.active == null ? c.total : c.active;   // 첫 화면과 같은 수(정상 허가). 모를 때만 전체 수
+    if (act) return T("허가 품목 " + N(act) + "개", cnt(act, "licensed product"));
+    var l = [c.recalls ? T("회수 " + N(c.recalls) + "건", cnt(c.recalls, "recall")) : "", c.actions ? T("처분 " + N(c.actions) + "건", cnt(c.actions, "action")) : ""].filter(Boolean);
+    if (!l.length && c.certs) l = [T("GMP 적합판정서 " + N(c.certs) + "건", cnt(c.certs, "GMP certificate"))];
+    if (!l.length && c.consigned) l = [T("국내 품목 " + N(c.consigned) + "개 수탁제조", "Makes " + cnt(c.consigned, "Korean product"))];
+    return l.join(", ") || (c.permits === false ? NOLIC : T("허가 품목 없음", "No licensed products"));
+  }
+  // 로그인 전과 등록 전, 회사 바꾸기가 한 화면이다. 이름 검색 → 선택 → 확인 → 등록.
   function register() {
-    var mine = turn, seq = 0, timer, busy = false, list = el("ul", { "class": "mc-cand" }), err = el("p", { "class": "mc-err", role: "alert" });
-    var input = el("input", { id: "mc-co", type: "search", autocomplete: "off", spellcheck: "false", maxlength: "80", on: { input: function () {
-      clearTimeout(timer); timer = setTimeout(find, 250);
-    } } });
+    var mine = turn, seq = 0, busy = false, out = el("div", { "class": "mc-r-out" }), err = el("p", { "class": "mc-err", role: "alert" });
+    var input = el("input", { id: "mc-co", type: "search", autocomplete: "off", spellcheck: "false", maxlength: "80", placeholder: T("회사 이름 또는 옛 상호", "Current or former name") });
+    var form = el("form", { role: "search", on: { submit: function (e) { e.preventDefault(); find(); } } },
+      el("label", { "for": "mc-co" }, T("회사 이름", "Company name in Korean")), el("div", { "class": "mc-r-in" }, input, el("button", { type: "submit" }, T("검색", "Search"))), base());
+    var sample = company ? null : example();
+    function fresh1(nodes) { out.textContent = ""; add(out, nodes); }
     function find() {
       var n = ++seq, q = input.value.trim();
-      if (q.length < 2) { list.textContent = ""; live.textContent = ""; return; }
+      err.textContent = "";
+      if (q.length < 2) { fresh1(null); err.textContent = T("두 글자 이상 입력", "Enter at least 2 characters"); input.focus(); return; }
+      if (!user) {
+        ask(q);
+        live.textContent = T("검색 결과는 로그인 후 표시", "Sign in to see results");
+        fresh1(el("section", { "class": "mc-r-lg" }, el("h2", null, live.textContent),
+          el("div", null, button("mc-btn mc-pri", T("무료 회원가입", "Sign up free"), sign("signup")), button("mc-btn", T("로그인", "Sign in"), sign()))));
+        return;
+      }
+      live.textContent = T("검색 중", "Searching");
+      fresh1(el("p", { "class": "mc-m mc-r-w" }, live.textContent));
       D.searchCompanies(q).then(function (rows) {
         if (n !== seq || mine !== turn) return;
-        list.textContent = "";
-        live.textContent = rows.length ? T("후보 " + rows.length + "곳", rows.length + " matches") : T("검색 결과 없음", "No results");
-        if (!rows.length) { add(list, el("li", null, live.textContent)); return; }
-        rows.forEach(function (c) {
-          var now = company && company.id === c.id, act = c.active == null ? c.total : c.active;   // 첫 화면과 같은 수(정상 허가). 모를 때만 전체 수
-          // 쉼표만 다음 줄에 남지 않게 이름 끝 두 글자와 묶는다.
-          var sub = c.reps.slice(0, 2).map(function (p, i, l) { return i < l.length - 1 ? [p.name.slice(0, -2), el("span", { "class": "mc-nb" }, p.name.slice(-2) + ","), " "] : p.name; });
-          var b = button("mc-ok", now ? T("등록됨", "Added") : T("등록", "Add"), function () { pick(c, b); }, null, cname(c) + " " + (now ? T("등록됨", "added") : T("등록", "add")));
-          b.disabled = !!now;
-          add(list, el("li", null, el("div", null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
-            c.former.length ? el("small", null, T("옛 상호 ", "Formerly "), ko("span", "", c.former.join(", "))) : null,
-            act ? el("small", { lang: EN ? "ko" : null }, sub) : el("small", null, c.permits === false ? NOLIC : T("허가 품목 없음", "No licensed products"))),
-            el("span", { "class": "mc-m" }, c.permits === false ? [c.recalls ? T("회수 " + N(c.recalls) + "건", cnt(c.recalls, "recall")) : "", c.actions ? T("처분 " + N(c.actions) + "건", cnt(c.actions, "action")) : ""].filter(Boolean).join(", ") : T("허가 품목 " + N(act) + "개", cnt(act, "product"))), b));
-        });
+        if (sample) sample.hidden = true;
+        live.textContent = rows.length ? T("후보 " + rows.length + "곳", rows.length + (rows.length === 1 ? " match" : " matches")) : T("검색 결과 없음", "No results");
+        if (!rows.length) {
+          fresh1(el("div", { "class": "mc-r-no" }, el("p", null, el("b", null, live.textContent)), el("p", null, T("옛 상호나 이름 일부로 다시 검색", "Try a former name or part of the name in Korean"))));
+          return;
+        }
+        if (rows.length === 1 && !(company && company.id === rows[0].id)) { check(rows[0], null); return; }
+        listed(rows);
       }).catch(function () {
         if (n !== seq || mine !== turn) return;
-        list.textContent = "";
-        add(list, el("li", null, el("div", null, T("검색 실패", "Search failed")), button("mc-ok", T("다시 시도", "Try again"), find)));
+        live.textContent = T("검색 실패", "Search failed");
+        fresh1(el("div", { "class": "mc-r-no" }, el("p", null, el("b", null, live.textContent)), button("mc-ok", T("다시 시도", "Try again"), find)));
       });
     }
-    function pick(c, b) {
+    function listed(rows) {
+      fresh1(el("ul", { "class": "mc-r-li" }, rows.map(function (c) {
+        var now = company && company.id === c.id;
+        // 쉼표만 다음 줄에 남지 않게 이름 끝 두 글자와 묶는다.
+        var sub = c.reps.slice(0, 2).map(function (p, i, l) { return i < l.length - 1 ? [p.name.slice(0, -2), el("span", { "class": "mc-nb" }, p.name.slice(-2) + ","), " "] : p.name; });
+        var b = button("mc-ok", now ? T("등록됨", "Added") : T("선택", "Select"), function () { check(c, rows); }, "co|" + c.id, cname(c) + " " + (now ? T("등록됨", "added") : T("선택", "select")));
+        b.disabled = !!now;
+        return el("li", null, el("div", null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
+          c.former.length ? el("small", null, T("옛 상호 ", "Formerly "), ko("span", "", c.former.map(function (f) { return cname({ name: f }); }).join(", "))) : null,
+          sub.length ? el("small", { lang: EN ? "ko" : null }, sub) : null), el("span", { "class": "mc-r-n" }, holds(c)), b);
+      })));
+    }
+    // 고른 회사를 한 번 보이고 등록한다. 알림 메일 칸은 등록 단추 바로 위에 있다.
+    function check(c, rows) {
+      var act = c.active == null ? c.total : c.active, want = company ? null : optIn("mc-opt-reg"), h = el("h2", { tabindex: "-1" }, ko("span", "", cname(c)));
+      var b = button("mc-btn mc-pri", T("등록", "Add"), function () { pick(c, b, want); });
+      form.hidden = true; if (sample) sample.hidden = true; err.textContent = "";
+      fresh1(el("section", { "class": "mc-r-ok" }, h, facts([[T("영문 이름", "Company name in English"), EN && c.name_en],
+        [act ? T("허가 품목", "Licensed products") : T("공개 자료", "On record"), el("strong", null, act ? T(N(act) + "개", N(act)) : holds(c))],
+        [T("대표 품목", "Products include"), c.reps.slice(0, 2).map(function (r) { return r.name; }).join(", ")],
+        [T("옛 상호", "Formerly"), c.former.map(function (f) { return cname({ name: f }); }).join(", ")]]),
+        want ? want.row : null, el("div", { "class": "mc-r-go" }, b, button("mc-lnk", T("다시 검색", "Search again"), function () {
+          if (busy) return;
+          form.hidden = false; err.textContent = ""; if (rows) listed(rows); else fresh1(null); if (sample) sample.hidden = !!rows; input.focus(); input.select();
+        }))));
+      h.focus({ preventScroll: true });
+    }
+    function pick(c, b, want) {
       if (busy) return;
       var who = user, first = !company;
       busy = true; b.setAttribute("aria-busy", "true"); b.textContent = T("저장 중", "Saving"); err.textContent = "";
       D.register(c.id).then(function (r) {
         if (who !== user) return;
-        company = r.company; reg = "ok"; filter = blankFilter();
+        company = r.company; reg = "ok"; filter = blankFilter(); added = cname(company);
         if (first) mailOn(want);
         if (mine === turn) go("signals");
       }).catch(function () {
         busy = false; b.removeAttribute("aria-busy"); b.textContent = T("등록", "Add");
-        err.textContent = T("등록하지 못했습니다", "Could not register");
+        err.textContent = T("등록 실패. 다시 시도", "Could not add the company. Try again");
       });
     }
-    var off = null, want = company ? null : optIn("mc-opt-reg");
+    var off = null;
     if (company) {
       off = button("mc-lnk", T("등록 해제", "Remove"), function () {
         if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = D.local() ? T(cname(company) + " 등록 해제", "Remove " + cname(company)) : T(cname(company) + " 등록과 알림 메일 설정 해제", "Remove " + cname(company) + " and email alert settings"); return; }
         off.disabled = true;
         D.unregister().then(function () { company = null; state = null; loadMail(); if (mine === turn) go("signals"); })
-          .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제하지 못했습니다. 다시 시도", "Could not remove. Try again"); });
+          .catch(function () { off.disabled = false; delete off.dataset.sure; off.textContent = T("해제 실패. 다시 시도", "Could not remove. Try again"); });
       });
     }
-    put([el("header", { "class": "mc-top" }, el("div", null, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company")), el("p", { "class": "mc-meta" }, priv(), D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only"))
-        : null))),
-      company ? staleBox() : moveBox(mine),
-      search("mc-co", T("회사 이름", "Company name in Korean"), input),
-      want ? want.row : null, err, list, off ? el("div", { "class": "mc-end" }, off) : null]);
+    put(el("div", { "class": "mc-rg" }, h1(company ? T("회사 바꾸기", "Change company") : T("회사 등록", "Add a company")),
+      el("p", { "class": "mc-r-m" }, !user ? [el("span", null, T("회원 무료", "Free for members")), button("mc-lnk", T("로그인", "Sign in"), sign())]
+        : D.local() ? el("span", null, T("이 브라우저에만 저장", "Saved in this browser only")) : priv()),
+      !user ? null : company ? staleBox() : moveBox(mine),
+      form, out, err, sample, off ? el("div", { "class": "mc-end" }, off) : null,
+      company ? null : el("nav", { "class": "mc-r-ft", "aria-label": T("마이페이지", "My page") }, link("", "saved", null, T("저장한 항목", "Saved items")), link("", "firms", null, TABS[2][1]), link("", "quiz", null, TABS[4][1]))));
+    var q = user && !company ? ask() : "";
+    if (q) { input.value = q; find(); }
   }
   // 계정에 이미 회사가 있는데 이 브라우저 칸에 다른 회사가 남았다 — 옮기지 않고 지우기만 보인다.
   function staleBox() {
@@ -358,7 +425,7 @@
       });
     }
     b1 = button("mc-ok", T("계정에 저장", "Save to my account"), function () {
-      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); mailOn(want); if (mine === turn) go("signals"); },
+      run(D.moveLocal, function (r) { company = r.company; reg = "ok"; filter = blankFilter(); added = cname(company); mailOn(want); if (mine === turn) go("signals"); },
         T("옮기지 못했습니다. 아래에서 회사를 찾아 등록해 주세요", "Could not move it. Find the company below and add it"));
     });
     b2 = button("mc-lnk", T("저장하지 않고 지우기", "Delete without saving"), function () {
@@ -443,13 +510,14 @@
     return out;
   }
   function noteList(g) { var l = notes(g); return l.length ? el("ul", { "class": "mc-note" }, l.map(function (x) { return el("li", null, x[0], x[1]); })) : null; }
+  var added = "", told1 = "";   // 방금 등록한 회사 이름 — 다음 화면 한 번만 보인다
   function priv() { return el("span", { "class": "mc-priv" }, ic("lock"), T("본인만 볼 수 있음", "Visible only to you")); }
   function head(on) {
     var act = state.products.filter(function (p) { return p.status === "active"; }).length, t = T("허가 품목 " + N(act) + "개", cnt(act, "product") + " licensed in Korea");
     return [el("header", { "class": "mc-top" }, el("div", null, ko("h1", null, cname(company)),
       el("p", { "class": "mc-meta" }, !state.total ? null : on === "products" ? el("span", null, t) : link("mc-lnk", "products", null, t),
         !state.checked ? null : el("span", { "class": "mc-num" }, T("", "Checked ") + stamp(state.checked) + T(" 조회", "")),
-        link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")), priv()))), gaps()];
+        link("mc-lnk", "register", null, T("회사 바꾸기", "Change company")), priv()))), on === "home" && told1 ? el("p", { "class": "mc-added", role: "status" }, ic("check"), el("span", null, ko("b", "", told1), T(" 등록됨", " added"))) : null, gaps()];
   }
   function fold(k, title, sub, body, cls) {
     var d = el("details", { "class": "mc-fold" + (cls ? " " + cls : ""), open: !!open[k], on: { toggle: function () { open[k] = d.open; fill(); } } },
@@ -559,7 +627,7 @@
   function home() {
     var g = groups(state), out = [], s = sets(g), ok = state.covered, own = ownT(), all = SORTS.reduce(function (l, x) { return l.concat(s[x[0]]); }, []), f = here().f, any = all.length > 0;
     if (!f || !s[f] || !s[f].length || all.length <= FEW) f = "";
-    out.push(head());
+    out.push(head("home"));
     out.push(staleBox());
     drawMail(); out.push(lost);
     function part(k, title, list, draw, n) {
@@ -972,6 +1040,7 @@
     D.registration().then(function (r) {
       if (who !== user) return;
       company = r && r.company; reg = "ok";
+      if (company) ask();   // 이미 등록한 회원이 로그인 전에 친 이름은 버린다
       // 다른 PC 에서 먼저 등록한 계정: 이 브라우저 칸이 계정과 같은 회사면 바로 비운다(옮길 것이 없다). 다른 회사면 첫 화면에 지우기만 보인다.
       var p = company && D.pending();
       if (p && p.id === company.id) D.dropLocal().catch(function () { /* 다음에 다시 비운다 */ });
@@ -983,6 +1052,7 @@
   D.onSession(function (u) {
     if (u && user && u.id === user.id) return;
     // 로그아웃하거나 계정이 바뀌면 앞사람의 화면과 기억을 먼저 비운다.
+    if (user) { ask(); added = told1 = ""; }
     user = u; company = null; state = null; reg = "wait"; D.clear(); fresh();
     filter = blankFilter();
     view.textContent = ""; live.textContent = "";

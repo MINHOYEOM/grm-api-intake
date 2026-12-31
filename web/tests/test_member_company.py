@@ -223,7 +223,7 @@ class SourceTextTest(unittest.TestCase):
     def test_what_stays_in_the_browser_is_a_time_only(self):
         # 방문 통계·오류 기록으로 나갈 길이 없고, 브라우저에 두는 것은 마지막으로 불러온 때뿐이다.
         self.assertEqual(set(re.findall(r"localStorage\.\w+\(([^)]*)\)", UI)), {'"grm-mc-at"', '"grm-mc-at", v'})
-        self.assertEqual(sorted(re.findall(r"\bmark\(([^)]*)\)", UI)), sorted(["v", "", "s.loaded", '""']))
+        self.assertEqual(sorted(re.findall(r"\bmark\(([^)]*)\)", UI)), sorted(["v", "", "", "s.loaded", '""']))
         for word in ("document.title", "sendBeacon", "gtag", "dispatchEvent", "GRM_PET", "grmTrack", "sessionStorage", "location.search", "new Error"):
             self.assertNotIn(word, UI, word)
 
@@ -1429,6 +1429,47 @@ class OtherFirmCases236Test(unittest.TestCase):
         self.assertIn('else if (g.kind_code === "case") body =', UI)
 
 
+class RegisterScreenTest(unittest.TestCase):
+    """12-31 등록 화면 — 로그인 전에도 검색칸이 먼저 보이고, 로그인하면 친 이름으로 이어진다."""
+    REG = UI[UI.index("  function register() {"):UI.index("  function staleBox()")]
+
+    def test_name_typed_before_sign_in_is_kept_once_for_half_an_hour(self):
+        body = UI[UI.index("  function ask(q)"):UI.index("  function sign(mode)")]
+        got = subprocess.run([shutil.which("node"), "-"], input="""const m = new Map(), sessionStorage = {getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k)}, ASK = "a";
+          """ + body + """
+          const o = []; ask("예시"); o.push(ask(), ask()); m.set("a", JSON.stringify({q: "예시", at: Date.now() - 31 * 6e4})); o.push(ask(), m.size); m.set("a", "{"); o.push(ask());
+          process.stdout.write(JSON.stringify(o));""", capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(json.loads(got.stdout or "null"), ["예시", "", "", 0, ""], got.stderr[-600:])
+        self.assertEqual(UI.count("sessionStorage."), 3)                       # ask 안에서만 쓴다
+        self.assertIn("if (company) ask();", UI)                                # 이미 등록한 회원이면 버린다
+        self.assertIn('if (user) { ask(); added = told1 = ""; }', UI)            # 로그아웃하면 지운다
+
+    def test_visitors_are_not_searched(self):
+        find = self.REG[self.REG.index("function find()"):self.REG.index("function listed(")]
+        self.assertLess(find.index("if (!user) {"), find.index("D.searchCompanies(q)"))
+        self.assertIn("return;", find[find.index("if (!user) {"):find.index("D.searchCompanies(q)")])
+
+    def test_no_result_says_what_to_do_next(self):
+        self.assertIn('T("검색 결과 없음", "No results")', self.REG)
+        self.assertIn('T("옛 상호나 이름 일부로 다시 검색"', self.REG)
+        self.assertIn('T("회사 이름 또는 옛 상호", "Current or former name")', self.REG)
+
+    def test_registered_is_told_once(self):
+        self.assertIn('if (moved) { told1 = added; added = ""; }', UI)
+        self.assertIn('on === "home" && told1 ?', UI)
+        self.assertIn('out.push(head("home"));', UI)
+
+    def test_tabs_are_hidden_until_a_company_is_added(self):
+        self.assertIn("nav.hidden = !full && !panels[on];", UI)
+        self.assertIn(".mc-tabs[hidden]", (M / "member-company.css").read_text(encoding="utf-8"))
+
+    def test_newsletter_card_waits_while_registering(self):
+        js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
+        nudge = js[js.index("function maybeNudge(user)"):js.index("function showNudge(user)")]
+        self.assertIn('hasAttribute("data-mc-reg")) return;', nudge)
+        self.assertIn('toggleAttribute("data-mc-reg", !company)', UI)
+
+
 class RegisterMailOptInTest(unittest.TestCase):
     """12-30 알림 메일은 회원이 고른 때만 — 등록 단추 위 칸, 처음엔 고르지 않음, 고르지 않아도 등록."""
 
@@ -1437,7 +1478,7 @@ class RegisterMailOptInTest(unittest.TestCase):
         self.assertIn("if (!want || !want.box.checked || D.local() || (mail.d && mail.d.enabled)) return;", on)
         self.assertIn("setMail(true)", on)
         self.assertNotIn("setMail(false)", on)
-        pick = UI[UI.index("function pick(c, b)"):UI.index("var off = null")]
+        pick = UI[UI.index("function pick(c, b, want)"):UI.index("var off = null")]
         self.assertIn("if (first) mailOn(want);", pick)
         self.assertIn("D.register(c.id)", pick)                         # 등록은 칸과 상관없이
         self.assertEqual(UI.count("mailOn(want);"), 2)                   # 등록, 계정으로 옮기기
@@ -1450,7 +1491,7 @@ class RegisterMailOptInTest(unittest.TestCase):
         self.assertIn('T("신규 규제 정보와 기한을 메일로 받기"', opt)
         self.assertIn('"for": id', opt)
         self.assertIn("D.local() || (mail.d && mail.d.enabled)", opt)    # 브라우저 저장·이미 켬은 칸 없음
-        self.assertIn('want ? want.row : null, err, list,', UI)          # 후보 목록(등록 단추) 바로 위
+        self.assertIn('want ? want.row : null, el("div", { "class": "mc-r-go" }, b,', UI)   # 확인 화면의 등록 단추 바로 위
         self.assertIn('want = company ? null : optIn("mc-opt-reg")', UI)  # 회사를 바꿀 때는 없음
         self.assertIn('want ? want.row : null, el("div", { "class": "mc-mvb" }, b1, b2)', UI)   # 계정으로 옮기기도 같음
         self.assertNotIn("mc-consent", UI)

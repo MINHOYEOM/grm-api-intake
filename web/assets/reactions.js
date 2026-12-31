@@ -585,6 +585,7 @@
   function maybeNudge(user) {
     if (nudgeEl || !SUB_ACTION || !user || !user.email) return;
     if (isAdminEmail(user.email)) return;
+    if (document.documentElement.hasAttribute("data-mc-reg")) return;   // 회사를 등록하는 중 — 보인 것으로도 적지 않는다
     var md = user.user_metadata || {};
     if (md.newsletter_prompted || lsGet(SUB_OK_KEY) || lsGet(NUDGE_KEY)) return;
     if (!NUDGE_STATUS) { showNudge(user); return; }

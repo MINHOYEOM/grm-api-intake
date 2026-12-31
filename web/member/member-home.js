@@ -17,7 +17,7 @@
     return n;
   }
   // 좁은 화면에서는 이 구역이 본문 사이에 있어, 늦게 온 답이 아래 내용을 민다. 이미 보이는 자리는 높이를 바꾸지 않는다:
-  // 잡아 둔 줄 수(is-n0~3, 없으면 이름 한 줄)만큼만 보이고, 새 줄 수는 적어 두어 다음에 열 때 자리를 맞춘다.
+  // 잡아 둔 줄 수(is-n0~3, 처음 여는 브라우저는 3)만큼만 보이고, 새 줄 수는 적어 두어 다음에 열 때 자리를 맞춘다.
   function held() {
     if (!window.matchMedia || !matchMedia("(max-width:999px)").matches) return null;
     var m = /is-n([0-3])/.exec(box.className), off = m && m[1] === "0" || /is-none/.test(box.className), at = off ? box.previousElementSibling : box, r = at && at.getBoundingClientRect();

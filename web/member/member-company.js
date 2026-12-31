@@ -875,17 +875,20 @@
   }
   // 회수는 모으기 시작한 날 뒤에 공개된 것만 있다
   function since() { var d = state.foreign && state.foreign.recall_from; return d ? T(d + "부터 공개된 것", "Published since " + d) : ""; }
-  // 수입경보는 목록을 확인한 날이 줄마다 온다(listed_as_of). 483·경고서한은 확인한 때가 오지 않아 날짜 없이 적는다.
+  // 250 을 적용하기 전(checks 없음) — 수입경보만 목록을 확인한 날이 줄마다 온다(listed_as_of). 483·경고서한은 날짜 없이 적는다.
   function alerted() { var d = state.signals.reduce(function (m, g) { return (g.listed_as_of || "") > m ? g.listed_as_of : m; }, ""); return d ? T("목록 확인 ", "List checked ") + d : ""; }
   function coverage() {
     var row = function (t, r) { return el("li", null, t, r ? el("span", { "class": "mc-num" }, r) : null); };
     // 조회 시각이 없는 자료는 조회한 자료에 두지 않는다. 제품이 없는 회사에는 제품이 있어야 뜻이 있는 항목을 적지 않는다.
     var ok = state.sources.filter(function (s) { return !s.stale && s.ok_at; }), off = state.sources.filter(function (s) { return s.stale; }), has = function (k) { return state.signals.some(function (g) { return g.visit ? k === "inspection" : sortOf(g) === k; }); };
-    var us = !state.foreign || lands().indexOf("US") < 0 ? [] : [state.covered.us_recall ? row(T("FDA 회수", "FDA recalls"), since()) : null, state.covered.us_firm ? row(T("FDA 483·경고서한", "FDA 483s and warning letters")) : null, state.covered.us_firm ? row(T("FDA 수입경보", "FDA import alerts"), alerted()) : null].filter(Boolean);
+    var far = state.foreign && lands().indexOf("US") >= 0 ? state.foreign : null, chk = far && far.checks, FDA = { fda_recall: el("span", null, T("FDA 회수", "FDA recalls"), since() ? el("small", { "class": "mc-sb" }, since()) : null), fda_483: T("FDA 483", "FDA 483s"), fda_warning_letter: T("FDA 경고서한", "FDA warning letters"), fda_import_alert: T("FDA 수입경보", "FDA import alerts") };
+    var seenAt = function (x) { return /^\d{4}-\d\d-\d\d$/.test(x.at) ? x.at : stamp(x.at); };   // 수입경보는 날짜만 온다
+    var us = !far ? [] : chk ? chk.filter(function (x) { return !x.late && !far.lost[x.kind]; }).map(function (x) { return row(FDA[x.kind], seenAt(x)); }) : [state.covered.us_recall ? row(T("FDA 회수", "FDA recalls"), since()) : null, state.covered.us_firm ? row(T("FDA 483·경고서한", "FDA 483s and warning letters")) : null, state.covered.us_firm ? row(T("FDA 수입경보", "FDA import alerts"), alerted()) : null].filter(Boolean);
     var firm = company.country ? [] : [["own", ownT()], ["inspection", T("식약처 GMP 실사", "MFDS GMP inspections")]], mine = [["regs", KIND.regs], ["cases", KIND.cases]];
     var stale = off.reduce(function (l, s) { return l.concat(s.kinds || []); }, []);
     // 조회 실패 = 실제로 밀렸거나 실패한 것만(12-30). 늘 붙던 고정 줄은 뺐다. 비면 칸째 감춘다 — '없음'·0 으로 적지 않는다.
     var miss = off.map(function (s) { return row(tx(s, "name"), s.ok_at ? T("마지막 조회 ", "Last checked ") + stamp(s.ok_at) : ""); }).concat(
+      (chk || []).filter(function (x) { return x.late; }).map(function (x) { return row(FDA[x.kind], x.at ? T("마지막 조회 ", "Last checked ") + seenAt(x) : ""); }),
       firm.concat(state.total ? mine : []).filter(function (x) {
         return state.lost[x[0]] || !state.covered[x[0]] && stale.indexOf(x[0]) < 0 && (x[0] === "inspection" || !has(x[0]));
       }).map(function (x) { return row(x[1]); }));

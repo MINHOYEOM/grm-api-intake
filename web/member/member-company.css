@@ -121,6 +121,7 @@ section:empty{display:none}
 .mc-hist li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 32px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6}
 .mc-fold .mc-hist{border-top:0}
 .mc-sc{display:grid;grid-template-columns:1fr 1fr;gap:36px 72px}
+.mc-sb{display:block;margin-top:2px}
 .mc-sc ul,.mc-zero,.mc-ig,.mc-dl,.mc-refs,.mc-steps,.mc-sg{border-top:1px solid var(--line-2)}
 .mc-sc li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .mc-sc .mc-num{color:var(--muted);font-size:14.5px}

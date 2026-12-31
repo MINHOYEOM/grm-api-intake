@@ -570,6 +570,14 @@ class StateTest(unittest.TestCase):
           const p = st.foreign.products; console.log(JSON.stringify([p.length, p[0].products.length, p[0].unmarked, p[0].actives.map(a => a.strengths.length)]));""")
         self.assertEqual(got, [1, 2, False, [2]])
 
+    def test_a_late_fda_source_is_not_read_as_none(self):
+        got = _pure("""const go = checked => { const st = { sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 1 };
+            P.widen(st, { foreign: { lists: [{ country: "US", holder: "H", own: true, status: "active", items: [{ permit_no: "ANDA1", name: "Y", products: [] }] }], signals: { items: [], checked } } });
+            return [st.foreign.checks && st.foreign.checks.filter(x => x.late).map(x => x.kind), !!st.covered.us_recall, !!st.covered.us_firm]; };
+          const ok = { at: "2026-12-31T22:00:00+00:00", late: false }, all = { fda_483: ok, fda_warning_letter: ok, fda_recall: ok, fda_import_alert: { at: "2026-12-31", late: false } };
+          console.log(JSON.stringify([go(undefined), go(null), go(all), go({ ...all, fda_recall: { at: "2026-12-20T22:00:00+00:00", late: true } }), go({ ...all, fda_483: { at: null, late: true } })]));""")
+        self.assertEqual(got, [[None, True, True], [None, True, True], [[], True, True], [["fda_recall"], False, True], [["fda_483"], True, False]])
+
     def test_the_import_alert_line_says_when_the_list_was_checked(self):
         # 249 는 수입경보에만 확인일을 준다. 483·경고서한 줄에는 날짜를 지어 붙이지 않는다
         self.assertIn('row(T("FDA 수입경보", "FDA import alerts"), alerted())', UI)
@@ -1056,7 +1064,7 @@ const FN = {
   foreign_items_for_entp: a => a.p_group === 'affiliates' ? {total: 1, as_of: '2026-12-30', items: [US('ANDA100000', 'P0', '9-9')]} : {total: MODE === 'short' ? 900 : 620, as_of: '2026-12-30', items: all.slice(a.p_offset, a.p_offset + Math.min(a.p_limit, 200))},
   foreign_permit_items: a => a.p_status === 'active' ? {total: 620, as_of: '2026-12-30', items: all.slice(a.p_offset, a.p_offset + Math.min(a.p_limit, 500))} : {total: 0, items: []},
   foreign_made_items: () => ({total: 1, items: [{name: 'M', roles: ['pack'], label_date: '2026-01-01', labels: []}]}),
-  foreign_signals_for_entp: a => ({total: SIG.length, recall_from: '2026-05-20', items: SIG.slice(a.p_offset, a.p_offset + 3)}),
+  foreign_signals_for_entp: a => ({total: SIG.length, recall_from: '2026-05-20', checked: {fda_483: {at: '2026-12-31T22:00:00+00:00', late: false}}, items: SIG.slice(a.p_offset, a.p_offset + 3)}),
   foreign_signals_for_firm: a => FN.foreign_signals_for_entp(a)
 };
 globalThis.document = {getElementById: () => ({getAttribute: k => k})};
@@ -1069,7 +1077,7 @@ globalThis.supabase = {createClient: () => ({auth: {onAuthStateChange() {}}, rpc
 (async () => {
   const co = MODE === 'abroad' ? {id: 'US:H', country: 'US', name: 'H'} : {id: '가상제약', name: '가상제약(주)'};
   const s = await GRM_MEMBER_DATA.load(co).catch(e => null), f = s && s.foreign;
-  console.log(JSON.stringify({calls: calls.filter(c => /foreign|sites/.test(c)), recall_from: f && f.recall_from, titles: s && s.signals.map(x => x.title), url: s && (s.signals.filter(x => x.id === 'ia')[0] || {}).url, failed: !s, sites: !!(s && s.sites), n: f ? f.products.length : null, rows: f && f.by['US|ANDA100000'] ? f.by['US|ANDA100000'].products.map(p => p.product_key) : null, made: f ? f.made.rx.length : null,
+  console.log(JSON.stringify({calls: calls.filter(c => /foreign|sites/.test(c)), recall_from: f && f.recall_from, checks: f && f.checks, titles: s && s.signals.map(x => x.title), url: s && (s.signals.filter(x => x.id === 'ia')[0] || {}).url, failed: !s, sites: !!(s && s.sites), n: f ? f.products.length : null, rows: f && f.by['US|ANDA100000'] ? f.by['US|ANDA100000'].products.map(p => p.product_key) : null, made: f ? f.made.rx.length : null,
     signals: s && s.signals.map(x => [x.id, x.hits.map(h => h.seq), !!x.fda]), lost: s && s.lost, stale: s && s.sources.filter(x => x.stale).length, act: f && f.products[1] && f.products[1].actives}));
   process.exit(0);
 })();
@@ -1099,6 +1107,7 @@ class ForeignProductTest(unittest.TestCase):
         self.assertEqual(o["signals"], [["r1", ["US|ANDA100003"], False], ["r2", ["US|ANDA100007"], False], ["f1", [], True], ["ia", [], True]])
         self.assertEqual(o["calls"].count("foreign_signals_for_entp"), 2)
         self.assertEqual((o["lost"], o["stale"], o["recall_from"]), ({"own": 1}, 0, "2026-05-20"))
+        self.assertIn({"kind": "fda_483", "at": "2026-12-31T22:00:00+00:00", "late": False}, o["checks"])   # 쪽을 나눠 받아도 남는다
         self.assertEqual(o["titles"], ["t", "t", "H", "FDA 수입경보 66-40"])
         self.assertEqual(o["url"], "https://www.accessdata.fda.gov/cms_ia/importalert_189.html")
 

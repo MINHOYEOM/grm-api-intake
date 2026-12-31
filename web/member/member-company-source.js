@@ -38,7 +38,7 @@
       return call(fn, a).then(function (r) {
         if (!r) throw new Error("member: " + fn);
         var got = r.items || []; rows = rows.concat(got);
-        if (rows.length >= (r.total || 0)) return { total: rows.length, as_of: r.as_of || "", recall_from: r.recall_from || "", items: rows };
+        if (rows.length >= (r.total || 0)) return { total: rows.length, as_of: r.as_of || "", recall_from: r.recall_from || "", checked: r.checked || null, items: rows };
         if (!got.length || ++n >= PAGES) throw new Error("member: " + fn);
         return next();
       });

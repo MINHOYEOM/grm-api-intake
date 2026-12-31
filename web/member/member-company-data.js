@@ -26,7 +26,8 @@
          서버가 confirmed·auto 로 이은 회사만 준다. 국내·미국·EU 의 수는 단위가 달라 더하지 않는다. made 는 전부가 아니라 개수를 적지 않는다.
          signals.items(249) {id, kind fda_recall·fda_483·fda_warning_letter·fda_import_alert, level product·company·site, by ndc·permit·firm_name·site, date, title, firm, holder, permits[], ndcs[],
            products[{name, strengths[]}], class, reason, recall_no, lots(글 한 덩어리), inspected_on, public_findings(공개된 지적 수), cfr_refs[](번호만), site{fei, city, state, country}, alert_no, listed_as_of, url}
-         recall_from = 회수를 모으기 시작한 날. 그 전의 회수는 없으므로 '0' 옆에 이 날짜를 적는다. 자료마다의 확인 시각은 주지 않는다.
+         recall_from = 회수를 모으기 시작한 날. 그 전의 회수는 없으므로 '0' 옆에 이 날짜를 적는다.
+         signals.checked(250) = {fda_483, fda_warning_letter, fda_recall, fda_import_alert} 각각 {at 시각·날짜(수입경보)·null, late}. 250 을 적용하기 전에는 이 칸이 없다.
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
@@ -495,6 +496,10 @@
     }).map(function (p) { return { seq: p.seq, field: "product", text: p.name, names: [], product: p }; });
     return v;
   }
+  // FDA 자료마다 확인한 때(250). 이 칸이 없으면 null — 화면은 시각 없이 적는다.
+  function fdaChecks(c) {
+    return c && typeof c === "object" ? Object.keys(FDAKIND).map(function (k) { var x = c[k] || {}; return { kind: k, at: clean(x.at), late: x.late !== false || !x.at }; }) : null;
+  }
   // 불러온 화면 자료에 더한다. 없거나 비었으면 state 를 건드리지 않는다 — 화면이 지금 모습 그대로다.
   function widen(state, e) {
     var s = e && e.sites, f = e && e.foreign, by = {}, list = [];
@@ -511,14 +516,18 @@
     }); });
     var made = f.made || {}, sg = f.signals, got = (sg && sg.items) || [];
     if (!list.length && !(made.rx || []).length && !(made.otc || []).length && !got.length) return state;
-    state.foreign = { products: list, by: by, made: { rx: made.rx || [], otc: made.otc || [] }, recall_from: ymd((sg || {}).recall_from) };
+    state.foreign = { products: list, by: by, made: { rx: made.rx || [], otc: made.otc || [] }, recall_from: ymd((sg || {}).recall_from), checks: fdaChecks((sg || {}).checked), lost: {} };
     // 시그널만 받지 못했으면 없는 것처럼 두지 않고 확인하지 못한 자료로 적는다
     state.sources = state.sources.concat({ name: "FDA 회수·실사 자료", name_en: "FDA recall and inspection data", ok_at: sg ? null : "", stale: !sg, kinds: [] });
-    if (sg) state.covered.us_recall = state.covered.us_firm = true;
+    if (sg) {
+      state.covered.us_recall = state.covered.us_firm = true;
+      // 확인이 밀린 자료를 '0' 으로 적지 않는다
+      (state.foreign.checks || []).forEach(function (x) { if (x.late) delete state.covered[x.kind === "fda_recall" ? "us_recall" : "us_firm"]; });
+    }
     got.forEach(function (x) {
       var v = foreignSignal(x, list);
       if (!v) return;
-      if (!/^https:\/\//.test(v.url)) { var k = v.fda ? "fda" : "own"; state.lost[k] = (state.lost[k] || 0) + 1; delete state.covered[v.fda ? "us_firm" : "us_recall"]; return; }
+      if (!/^https:\/\//.test(v.url)) { var k = v.fda ? "fda" : "own"; state.lost[k] = (state.lost[k] || 0) + 1; state.foreign.lost[x.kind] = true; delete state.covered[v.fda ? "us_firm" : "us_recall"]; return; }
       state.signals.push(v);
       v.hits.forEach(function (h) { (state.bySeq[h.seq] = state.bySeq[h.seq] || []).push({ sig: v, hit: h }); });
     });

@@ -351,9 +351,23 @@
     return out;
   }
   function ended(p) { return p.status === "expired" || p.status === "withdrawn"; }
+  // 서버가 만든 제목과 자료 이름 가운데 화면 말과 다른 것만 바꾼다(238 이 만드는 세 제목). 식약처 원문 제목에는 손대지 않는다.
+  function reword(sig) {
+    var v = {}, t = String(sig.title || ""), swap = { cert: ["만료 예정일", "유효기간 만료일"], reexam: ["재심사 종료일", "재심사기간 만료일"] }[sig.kind_code];
+    if (!sig.consign && !swap) return sig;
+    Object.keys(sig).forEach(function (k) { v[k] = sig[k]; });
+    v.title = sig.consign ? t.replace(/^위탁 제조소 /, "수탁사 ") : t.replace(/적합판정서 만료 예정$/, "적합판정서 유효기간 만료").replace(/^재심사 종료$/, "재심사기간 만료");
+    if (swap && sig.stages) v.stages = sig.stages.map(function (x) {
+      if (x.label !== swap[0]) return x;
+      var y = {}; Object.keys(x).forEach(function (k) { y[k] = x[k]; }); y.label = swap[1]; return y;
+    });
+    return v;
+  }
+  var SOURCE = { "원료·품목 규제 공고": ["고시·가이드라인", "Notices and guidelines"] };
   // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
   function signalView(sig, products, note) {
     var hits = [], old = [], blank = [], v = {}, order = { listed: 0, blank: 1 };
+    sig = reword(sig);
     products.forEach(function (p) {
       var h = judge(sig, p);
       if (!h) return;
@@ -463,7 +477,7 @@
           if (!x.seq || seen[x.seq]) return false;
           seen[x.seq] = 1; return true;
         });
-        var state = { company: company, products: products, total: r[0].total, as_of: r[0].as_of, sources: r[1].sources || [],
+        var state = { company: company, products: products, total: r[0].total, as_of: r[0].as_of, sources: (r[1].sources || []).map(function (s) { var w = SOURCE[s.name], o = {}; Object.keys(s).forEach(function (k) { o[k] = s[k]; }); if (w) { o.name = w[0]; o.name_en = w[1]; } return o; }),
           raw: r[1].items || [], notes: r[2] || {}, docs: r[3], loaded: new Date().toISOString() };
         // ok_at 이 null 이면 날마다 받는 자료가 아니라 공고에서 옮긴 것이다. 멈춤으로도, 확인한 시각으로도 치지 않는다.
         var timed = state.sources.filter(function (s) { return s.ok_at !== null; });

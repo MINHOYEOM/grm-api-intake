@@ -28,15 +28,15 @@ COPY = {
         "off": "알림 메일 끄기",
         "more": "외 {n}건은 마이페이지에서 볼 수 있습니다.",
         "due": "기한 {date}",
-        "product": "해당 제품: {name}", "product_more": "해당 제품: {name} 외 {n}개",
+        "product": "해당 품목: {name}", "product_more": "해당 품목: {name} 외 {n}개",
         # 등급·규격을 확인해야 해당 여부가 정해지는 원료 규제 — 단정하지 않는다
-        "uses": "해당 원료를 쓰는 제품: {name}", "uses_more": "해당 원료를 쓰는 제품: {name} 외 {n}개",
-        "left": ("오늘", "{n}일 남음", "{n}일 지남"),
+        "uses": "해당 원료 함유 품목: {name}", "uses_more": "해당 원료 함유 품목: {name} 외 {n}개",
+        "left": ("오늘", "{n}일 남음", "기한 종료"),
         # 갈래: (제목 줄·머리에 쓰는 이름, 소식 줄의 꼬리표)
-        "due7": ("기한 7일 전", "기한 7일 안"),
-        "due30": ("기한 30일 전", "기한 30일 안"),
-        "due90": ("기한 90일 전", "기한 90일 안"),
-        "new": ("새 규제 소식", "새 소식"),
+        "due7": ("기한 7일 전", "기한 7일 내"),
+        "due30": ("기한 30일 전", "기한 30일 내"),
+        "due90": ("기한 90일 전", "기한 90일 내"),
+        "new": ("신규 규제 정보", "신규"),
         "count": "{n}건",
     },
     "en": {
@@ -48,18 +48,18 @@ COPY = {
         "due": "Due {date}",
         "product": "Product: {name}", "product_more": "Products: {name} and {n} more",
         "uses": "Uses this ingredient: {name}", "uses_more": "Products using this ingredient: {name} and {n} more",
-        "left": ("today", "{n} days left", "{n} days ago"),
+        "left": ("today", "{n} days left", "closed"),
         "due7": ("deadline within 7 days", "Due within 7 days"),
         "due30": ("deadline within 30 days", "Due within 30 days"),
         "due90": ("deadline within 90 days", "Due within 90 days"),
-        "new": ("new regulatory update", "New"),
+        "new": ("new regulatory item", "New"),
         "count": "{n}",
     },
 }
 # 영문 제목 줄의 복수형
 _EN_PLURAL = {"deadline within 7 days": "deadlines within 7 days",
               "deadline within 30 days": "deadlines within 30 days", "deadline within 90 days": "deadlines within 90 days",
-              "new regulatory update": "new regulatory updates"}
+              "new regulatory item": "new regulatory items"}
 
 _FONT = ("font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',"
          "Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif")
@@ -92,7 +92,7 @@ def build(counts: dict[str, int], *, lang: str, site_base_url: str, items: "list
 
     items: 급한 순서로 놓인 소식 {kind, title, title_en, label, label_en, org, org_en, date, due, product, product_en, products, uses}.
     kind 는 KINDS 하나, label 은 소식의 종류(회수·행정처분·재평가 공고 …), org 는 기관, date 는 공개일, due 는 기한(없으면 '').
-    product 는 해당 제품 이름 하나, products 는 해당 제품 수(없으면 0 — 회사 단위 처분·실사는 줄을 넣지 않는다). uses 면 등급을 확인해야 하는 원료 규제라 "해당 원료를 쓰는 제품"으로 적는다.
+    product 는 해당 제품 이름 하나, products 는 해당 제품 수(없으면 0 — 회사 단위 처분·실사는 줄을 넣지 않는다). uses 면 등급을 확인해야 하는 원료 규제라 "해당 원료 함유 품목"으로 적는다.
     """
     lang = lang if lang in COPY else "ko"
     c = COPY[lang]

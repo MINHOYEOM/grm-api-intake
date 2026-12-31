@@ -81,7 +81,7 @@ class CopyTest(unittest.TestCase):
 
     def test_only_what_works_now(self):
         for w in words(member_intro._KO) + words(member_intro._EN):
-            for bad in ("우리 " + "회사", "우리 " + "제품", "확인함", "메일", "알림", "mail", "alert"):
+            for bad in ("우리 " + "회사", "우리 " + "제품", "확인함", "시그널", "소식", "다른 회사", "메일", "알림", "mail", "alert"):
                 self.assertNotIn(bad, w.lower())
 
     def test_labels_are_the_ones_on_my_page(self):
@@ -102,10 +102,10 @@ class CopyTest(unittest.TestCase):
     def test_other_company_cases_read_like_my_page(self):
         # 수는 마이페이지 caseCount 와 같은 꼴, 범위(12개월, 주성분·제형)는 236 이 자르는 그대로
         self.assertIn('T("회수 " + N(n) + "건, 업체 " + N(f) + "곳"', UI)
-        ko, en = ([r for r in d["signals"] if r[0] == k] for d, k in ((member_intro._KO, "다른 회사 사례"), (member_intro._EN, "Cases at other companies")))
+        ko, en = ([r for r in d["signals"] if r[0] == k] for d, k in ((member_intro._KO, "동일 성분 회수"), (member_intro._EN, "Recalls of same-ingredient products")))
         self.assertRegex(ko[0][2], r"^회수 \d+건, 업체 \d+곳$")
         self.assertRegex(en[0][2], r"^\d+ recalls, \d+ companies$")
-        for text, need in ((ko[0][3], ("주성분·제형이 같은", "최근 12개월", "사유")), (en[0][3], ("Same active ingredients and form", "past 12 months", "reason"))):
+        for text, need in ((ko[0][3], ("동일 성분·제형", "최근 12개월", "사유")), (en[0][3], ("Same active ingredients and form", "past 12 months", "reason"))):
             for w in need:
                 self.assertIn(w, text)
         for lang, rows in (("ko", ko), ("en", en)):
@@ -113,17 +113,17 @@ class CopyTest(unittest.TestCase):
             self.assertIn(f'<span class="k">{rows[0][0]}</span>', page)
             self.assertIn(rows[0][2], page)
 
-    def test_new_kinds_use_the_words_the_server_sends(self):
-        # 위탁 제조소 처분·적합판정서·재심사(238), EMA 표(239)의 제목은 마이그레이션이 만드는 글과 같다
-        sql = "".join(next((WEB_DIR / "migrations").glob(f"{n}_*.sql")).read_text(encoding="utf-8") for n in (238, 239))
+    def test_new_kinds_use_the_words_my_page_shows(self):
+        # 수탁사 처분·적합판정서·재심사(238), EMA 표(239)의 제목. 국문 셋은 화면이 바꾼 말(member-company-data.js reword), 나머지는 마이그레이션이 만드는 글과 같다
+        sql = "".join(next((WEB_DIR / "migrations").glob(f"{n}_*.sql")).read_text(encoding="utf-8") for n in (238, 239)) + DATA
         ko, en = (" | ".join(r[2] for r in d["signals"]) for d in (member_intro._KO, member_intro._EN))
-        for text, words_ in ((ko, ("위탁 제조소 ", " GMP 적합판정서 만료 예정", "재심사 종료", "유럽 EMA 니트로사민 허용량 표에 오른 성분: ")),
+        for text, words_ in ((ko, ("수탁사 ", "적합판정서 유효기간 만료", "재심사기간 만료", "유럽 EMA 니트로사민 허용량 표에 오른 성분: ")),
                              (en, ("Contract manufacturer ", "GMP certificate expiry", ", finished products", "Re-examination period ends", "Listed in the EMA nitrosamine intake table: "))):
             for w in words_:
                 self.assertIn(w, sql)
                 self.assertIn(w, text)
-        self.assertIn('T("맡긴 제품 " + N(n) + "개", cnt(n, "product") + " made there under contract")', UI)
-        self.assertIn('T("성분이 같은 제품 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient")', UI)
+        self.assertIn('T("위탁제조 품목 " + N(n) + "개", cnt(n, "product") + " made by this contract manufacturer")', UI)
+        self.assertIn('T("동일 성분 품목 " + N(n) + "개", cnt(n, "product") + " with the same active ingredient")', UI)
 
     def test_notice_without_an_english_title_reads_like_my_page(self):
         # 영문 제목이 없는 공고: 자동 연결이 붙이는 영문 종류 이름이 제목, 국문 원제목이 아래 줄
@@ -142,7 +142,7 @@ class CopyTest(unittest.TestCase):
             low = lambda x: x.lower()   # noqa: E731
             self.assertLessEqual(len(d["signals"]), 8)
             self.assertEqual([low(k) for k, *_ in d["hits"][1]], low(d["products"][0][3]).split(", "))
-            self.assertTrue(d["hits"][0].replace("시그널 ", "").startswith(str(len(d["hits"][1]))))
+            self.assertTrue(d["hits"][0].replace("규제 정보 ", "").startswith(str(len(d["hits"][1]))))
 
     def test_examples_say_so_and_korean_names_are_marked(self):
         for lang, mark in (("ko", "예시 화면"), ("en", "Example")):

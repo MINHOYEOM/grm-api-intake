@@ -325,7 +325,7 @@ class AcceptedMarkTest(unittest.TestCase):
     OLD = ("Specifically, the operator handled unprotected sterile parts with gloved hands during setup. "
            "Containers with foreign matter are not classified as critical defects.")
     REPEAT = OLD + " " + OLD
-    FORM = OLD + (" FEI NUMBER 3000000001 NAME AND TITLE OF INDIVIDUAL TO WHOM REPORT ISSUED Producer of sterile and"
+    FORM = OLD + (" FEI NUMBER 3000000001 TYPE ESTABLISHMENT INSPECTED Producer of sterile and"
                   " non-sterile drug products by the firm named above")
     MISSING = OLD + " The stoppers were also stored without any expiration date label."
 

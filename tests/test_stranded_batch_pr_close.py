@@ -20,11 +20,12 @@ const rest = {
     get: async ({ pull_number }) => ({ data: { mergeable: sc.prs.find(p => p.number === pull_number).mergeable } }),
     listFiles: "files", merge: rec("merge") },
   checks: { listForRef: "checks" },
+  actions: { listWorkflowRunsForRepo: "runs" },
   issues: { listForRepo: async () => ({ data: sc.issues }), listComments: async () => ({ data: [] }),
     createComment: rec("comment"), update: rec("update"), create: rec("create", { number: 9 }),
     getLabel: async () => ({}), createLabel: rec("label") },
 };
-const github = { rest, paginate: async (m, a) => m === "checks" ? sc.prs.find(p => p.head.sha === a.ref).checks : (sc.files || []).map(filename => ({ filename })) };
+const github = { rest, paginate: async (m, a) => m === "runs" ? sc.workflows : m === "checks" ? sc.prs.find(p => p.head.sha === a.ref).checks : (sc.files || []).map(filename => ({ filename })) };
 const context = { repo: { owner: "o", repo: "r" }, serverUrl: "https://x", runId: 1, eventName: sc.event,
   payload: { inputs: { dry_run: "true" } } };
 const F = Object.getPrototypeOf(async function () {}).constructor;
@@ -43,7 +44,7 @@ def checks(hours=1, **change):
              "main 이어받기 판정": "skipped", **{f"unittest (shard {i})": "success" for i in range(6)},
              "test": "success", "automerge-kick": "success", **change}
     return [{"id": i, "name": n, "conclusion": c, "status": "completed" if c else "in_progress",
-             "started_at": ago(hours), "completed_at": ago(hours) if c else None}
+             "started_at": ago(hours), "completed_at": ago(hours) if c else None, "check_suite": {"id": 1}}
             for i, (n, c) in enumerate(names.items(), 1) if c != "없음"]
 
 
@@ -63,10 +64,14 @@ class StrandedIssueCloseTest(unittest.TestCase):
         end = next((i for i in range(start, len(lines)) if lines[i].strip() and not lines[i].startswith(" " * 12)), len(lines))
         cls.script = textwrap.dedent("\n".join(lines[start:end]))
 
+    WORKFLOWS = [{"check_suite_id": 1, "path": "grm-ci.yml"}, {"check_suite_id": 2, "path": "a-sql-check.yml"},
+                 {"check_suite_id": 3, "path": "b-sql-check.yml"}, {"check_suite_id": 4, "path": "a-sql-check.yml"}]
+
     def _run(self, prs, issues=(), event="schedule", files=()):
         out = subprocess.run([NODE, "-e", HARNESS], capture_output=True, text=True, encoding="utf-8", timeout=60,
                              input=json.dumps({"script": self.script, "sc": {"prs": prs, "issues": list(issues),
-                                                                             "event": event, "files": list(files)}}))
+                                                                             "event": event, "files": list(files),
+                                                                             "workflows": self.WORKFLOWS}}))
         self.assertEqual(out.returncode, 0, out.stderr[-800:])
         got = json.loads(out.stdout)
         got["merged"] = [a["pull_number"] for name, a in got["calls"] if name == "merge"]
@@ -99,10 +104,20 @@ class StrandedIssueCloseTest(unittest.TestCase):
         self.assertIn("#1 넘김 — mergeable 미확정.", got["log"])
 
     def test_only_the_latest_run_of_the_same_name_counts(self):
-        old = {"id": 0, "name": "test", "status": "completed", "started_at": ago(2), "completed_at": ago(2)}
+        old = {"id": 0, "name": "test", "status": "completed", "check_suite": {"id": 1}, "started_at": ago(2), "completed_at": ago(2)}
         self.assertEqual(self._run([pr(runs=[*checks(), {**old, "conclusion": "failure"}])])["merged"], [1])
         got = self._run([pr(runs=[*checks(test="failure"), {**old, "conclusion": "success"}])])
         self.assertEqual((got["merged"], len(got["opened"])), ([], 1))
+
+    def test_failure_is_not_hidden_by_same_name_in_another_workflow(self):
+        def sql(suite, conclusion):
+            return {"id": 100 + suite, "name": "sql", "status": "completed", "conclusion": conclusion,
+                    "started_at": ago(1), "completed_at": ago(1), "check_suite": {"id": suite}}
+        for runs, merged in (([sql(2, "failure"), sql(3, "success")], []),                        # 다른 워크플로
+                             ([sql(2, "failure"), sql(3, "success"), sql(4, "success")], [1]),    # 같은 워크플로가 새로 돎
+                             ([sql(8, "failure"), sql(9, "success")], [])):                       # 워크플로를 모름
+            got = self._run([pr(runs=[*checks(), *runs])])
+            self.assertEqual((got["merged"], len(got["opened"])), (merged, 0 if merged else 1))
 
     # ── 오래 막히면 알린다 ───────────────────────────────────────────────────
     def test_reports_a_pr_that_stays_unmerged_past_twice_the_grace(self):

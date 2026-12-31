@@ -24,7 +24,7 @@ Notion 은 보지 않는다 — 발행 길에서 빠졌다(편집팀 `company/ed
    git 반납이 있는데 파일이 없으면 브릿지가 아직 안 돈 것이다(크론이 월 14:37 KST 까지 30분마다 돈다) → `대기: 브릿지`.
    **스캐폴드 동결**도 본다 — main 의 `delta_$UNDER.json` 에 `handoff_ref` 키가 있으면(편집팀이 git handoff 로 만든 호) `web/data/scaffolds/brief_web_$UNDER.json` 도 main 에 있어야 한다.
    없으면 `★스캐폴드 동결 없음`(발행 조립이 다른 스캐폴드를 쓰게 된다 — `상태: 보류`). 백업 v17 이 반납한 호도 `handoff_ref` 가 있으므로 같은 규칙이다.
-3. **발행 PR** — 열린 PR 중 head 가 `publish/brief-$D` 인 것. head sha 의 check-runs 가 같은 이름은 최신 것만 봐서 전부 `success` 또는 `skipped` 이고(PR 에서 늘 건너뛰는 검사가 있다) `test` 가 `success` 인지.
+3. **발행 PR** — 열린 PR 중 head 가 `publish/brief-$D` 인 것. head sha 의 check-runs 가 (같은 워크플로의 같은 이름은 최신 것만 보고, 다른 워크플로의 같은 이름은 따로 세어) 전부 `success` 또는 `skipped` 이고(PR 에서 늘 건너뛰는 검사가 있다) `test` 가 `success` 인지.
 4. **심층분석** — PR 브랜치의 `web/data/briefs/brief_web_$UNDER.json` 을 `git show` 로 읽어, `"deep_analysis" in card` 인 카드마다
    ① `deep_analysis` 가 비어 있지 않은가 ② `fda-483` 카드는 `observations_ko` 의 `number` 가 `deterministic_detail.observations[].number` 와 1:1 이고
    `detail` 이 있는 관찰마다 `detail_ko` 가 있는가. 파이썬 몇 줄로 센다(눈으로 판정하지 않는다).

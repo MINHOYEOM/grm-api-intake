@@ -599,8 +599,8 @@
      "quote": "was intended as a restricted access barrier system (RABS) but had significant design deficiencies",
      "why": "조항은 RABS 가 일방향 기류와 first air 로 A 등급을 보장해야 한다고 하는데, 지적은 RABS 로 의도한 라인의 설계 결함으로 ISO 5 전체에 일방향 기류가 없었다고 말한다.",
      "quote_ko": "제한접근장벽시스템(RABS)으로 의도되었으나 설계상 중대한 결함이 있었다.",
-     "fp": "0f4b1fe840ee",
-     "fp_ko": "9ab87b92fc0b"
+     "fp": "1700b9791e02",
+     "fp_ko": "c8bda28d9ad4"
     },
     {
      "finding_id": "finding-728b8c7477572d503188f4f7",
@@ -970,8 +970,8 @@
      "quote": "Your firm used a non-sterile disinfectant within the ISO 5 aseptic processing area.",
      "why": "조항은 A 등급에서 쓰는 소독제가 사용 전 멸균돼야 한다고 하는데, 지적은 ISO 5 구역에서 비멸균 소독제를 썼다고 말한다.",
      "quote_ko": "귀사는 ISO 5 무균공정 구역 내에서 비멸균 소독제를 사용했다.",
-     "fp": "0c98655979ab",
-     "fp_ko": "c8d79965fc18"
+     "fp": "1d9b547ccdfb",
+     "fp_ko": "25612cb4e775"
     }
    ]
   },
@@ -1697,8 +1697,8 @@
      "quote": "garments indicated to be clean were observed to be stained, worn out, and stored improperly.",
      "why": "조항은 작업복이 용도에 맞고 손상되면 교체하라고 함 ↔ 깨끗하다고 표시된 가운이 얼룩지고 닳았으며 횟수 관리 없이 재사용됨.",
      "quote_ko": "깨끗하다고 표시된 갱의복에 얼룩이 있고 닳았으며 부적절하게 보관된 것이 관찰되었다.",
-     "fp": "8ab7a155a059",
-     "fp_ko": "154bd5ecabd6"
+     "fp": "61ae87fb08ec",
+     "fp_ko": "02847358bf79"
     },
     {
      "finding_id": "finding-ae1f15a3122582cf7b4750a8",
@@ -1883,8 +1883,8 @@
      "quote": "fail to demonstrate that airflow patterns inside the ISO 5 classified critical areas are not impacted by a large number of personnel moving inside cleanroom",
      "why": "조항은 청정실 최대 인원을 정하고 적격성평가 때 고려하라고 함 ↔ 기류 시험이 적은 인원으로만 수행돼 많은 인원의 영향을 입증하지 못함.",
      "quote_ko": "클린룸 Room (b)(4) 내부에서 많은 인원이 움직여도 ISO 5 등급 중요 구역 내부의 기류 패턴이 영향을 받지 않는다는 것을 입증하지 못했다.",
-     "fp": "95f1dcc6a48c",
-     "fp_ko": "4510ff0acda4"
+     "fp": "0d9dc65e9a34",
+     "fp_ko": "baeb42d059e2"
     }
    ]
   },
@@ -1895,8 +1895,8 @@
      "quote": "You lacked written procedures and a training program on proper aseptic behavior and gowning for cleanroom operators.",
      "why": "조항은 청정실 출입자에게 무균 행동·갱의 교육과 평가를 요구함 ↔ 작업자의 무균 행동·갱의에 대한 절차와 교육 프로그램이 없었음.",
      "quote_ko": "청정실 작업자의 올바른 무균 행동과 갱의에 대한 서면 절차와 교육 프로그램이 없었다.",
-     "fp": "8ab7a155a059",
-     "fp_ko": "154bd5ecabd6"
+     "fp": "61ae87fb08ec",
+     "fp_ko": "02847358bf79"
     },
     {
      "finding_id": "finding-13ff7e3fcc3b3779297c396e",
@@ -2105,8 +2105,8 @@
      "quote": "Personnel blocked unidirectional airflow to (b)(4) with their gloves during installation of the (b)(4) assembly.",
      "why": "충전라인 셋업을 무균공정으로 수행 ↔ 조립품 설치 중 작업자 장갑이 일방향 기류를 막았다.",
      "quote_ko": "작업자들이 (b)(4) 조립품을 설치하는 동안 장갑으로 (b)(4)로 향하는 일방향 기류(unidirectional airflow)를 차단했다.",
-     "fp": "a91cf176320b",
-     "fp_ko": "166877467079"
+     "fp": "1f9152dee7b4",
+     "fp_ko": "991f67a92780"
     }
    ]
   },
@@ -2485,8 +2485,8 @@
      "quote": "You lacked evidence of reliable container closure integrity for your multi-use ophthalmic products that purport to be sterile.",
      "why": "최종 용기를 밸리데이션된 방법으로 밀봉 ↔ 다회용 점안제의 용기마개 완전성을 입증하지 못했다.",
      "quote_ko": "귀사는 무균을 표방하는 다회 사용 안과용 제품에 대해 신뢰할 수 있는 용기-마개 완전성의 증거가 없었다.",
-     "fp": "8ab7a155a059",
-     "fp_ko": "154bd5ecabd6"
+     "fp": "61ae87fb08ec",
+     "fp_ko": "02847358bf79"
     }
    ]
   },
@@ -2869,8 +2869,8 @@
      "finding_id": "finding-f57816d07bbe118031690130",
      "quote": "were stored in your “transition area,” an unclassified area, without an established hold time",
      "why": "조항은 바로 쓰지 않는 멸균품의 최대 보관시간 설정을 요구하는데, 멸균 설비를 보관시간 설정 없이 비등급 구역에 두었다.",
-     "fp": "13f1bb24b1d7",
-     "fp_ko": "2fc48122d31c"
+     "fp": "a2f7323a79d8",
+     "fp_ko": "4093fdd74bdf"
     },
     {
      "finding_id": "finding-ceaf3d107cebe28d4b79058a",
@@ -3144,8 +3144,8 @@
      "quote": "You had production areas or equipment that are difficult to clean or contain porous, particle-generating, or visibly dirty (e.g., rusty) equipment or surfaces",
      "why": "청정실 내 입자 발생 물질 최소화 ↔ 생산 구역에 다공성·입자 발생·오염된 설비와 표면이 있었다.",
      "quote_ko": "귀사는 청소가 어렵거나 다공성이거나 입자를 발생시키거나 육안상 오염된(예: 녹슨) 설비 또는 표면(예: 선반, 바닥, 벽, 문, 천장)을 가진 생산구역 또는 설비를 보유하고 있었습니다.",
-     "fp": "55195ab999ab",
-     "fp_ko": "e78205750c6d"
+     "fp": "2ff02e83284b",
+     "fp_ko": "a9b6aa2aa4c6"
     },
     {
      "finding_id": "finding-df1800673cb21c38869f81d3",
@@ -3650,15 +3650,15 @@
      "finding_id": "finding-5fe271fedd58e79509dc8a0e",
      "quote": "glove fingertip sampling was conducted after gloves had been sanitized.",
      "why": "채취 방법을 바르게 운용하는 절차 요구 ↔ 장갑을 소독한 뒤 손가락 끝 시료를 채취했다는 지적",
-     "fp": "59676e534496",
-     "fp_ko": "08967237ed49"
+     "fp": "de979d76b7e6",
+     "fp_ko": "dacfcb1b144e"
     },
     {
      "finding_id": "finding-572220fd404a93980f658641",
      "quote": "Surface sampling was conducted after disinfectant was sprayed on surfaces.",
      "why": "채취 방법을 바르게 운용하라는 요구 ↔ 소독제를 뿌린 뒤 표면 시료를 채취했다는 지적",
-     "fp": "4f1d58f28178",
-     "fp_ko": "c566e56f56c0"
+     "fp": "b822bc24c5d8",
+     "fp_ko": "e7518bc6ecb9"
     }
    ]
   },
@@ -3877,8 +3877,8 @@
      "quote": "were not qualified by three successful media fills",
      "why": "조항은 초기 밸리데이션에서 최소 3회 연속 적합한 APS를 하라고 하는데, 제조 라인을 3회의 성공적 배지충전으로 적격성평가하지 않았다.",
      "quote_ko": "o 인공눈물과 인공눈연고(Artificial Eye Ointment) 제품 생산에 사용된 제조 라인은 세 차례의 성공적 배지충전으로 적격성 평가를 받지 않았다.",
-     "fp": "8ab7a155a059",
-     "fp_ko": "154bd5ecabd6"
+     "fp": "61ae87fb08ec",
+     "fp_ko": "02847358bf79"
     }
    ]
   },
@@ -3948,8 +3948,8 @@
      "finding_id": "finding-b40ec3f8dad7c10c258b70df",
      "quote": "such as failing to simulate the largest batch size produced at your firm",
      "why": "조항은 APS 충전 수가 일상 제조를 대표해야 한다고 하는데, 배지충전이 생산하는 최대 배치 크기를 모사하지 않았다.",
-     "fp": "bca8c9cb0949",
-     "fp_ko": "e8af8f051181"
+     "fp": "6b7fed3459a7",
+     "fp_ko": "8810704c5097"
     },
     {
      "finding_id": "finding-5b5ce59151ab305368f0d6ab",
@@ -3976,8 +3976,8 @@
      "quote": "You removed integral units (i.e., units with intact container-closure systems) from media fills without adequate justification",
      "why": "조항은 온전한 단위를 모두 배양하라고 하는데, 정당한 근거 없이 온전한 단위를 배지충전에서 빼고 전부 배양하지 않았다.",
      "quote_ko": "o 귀사는 적절한 근거 없이 배지충전에서 완전한 단위(integral units, 즉 용기-마개 시스템이 온전한 단위)를 제외했으며, 모든 완전한 단위를 (b)(4) 의 전체 기간 동안 배양하지 않았다.",
-     "fp": "8ab7a155a059",
-     "fp_ko": "154bd5ecabd6"
+     "fp": "61ae87fb08ec",
+     "fp_ko": "02847358bf79"
     },
     {
      "finding_id": "finding-716d65a48f3e6bd7b5c5db17",
@@ -4014,16 +4014,16 @@
      "quote": "You also did not require qualified individuals (e.g., microbiologist) to inspect incubated media fill vials for microbial growth.",
      "why": "조항은 적절히 교육·적격성평가된 인원이 APS 단위를 검사하라고 하는데, 배양한 배지충전 바이알을 자격 있는 인력이 검사하도록 요구하지 않았다.",
      "quote_ko": "또한 배양된 배지충전 바이알의 미생물 증식 여부를 자격을 갖춘 인력(예: 미생물학자)이 검사하도록 요구하지 않았다.",
-     "fp": "6902d6972df1",
-     "fp_ko": "16ee1fe76fcd"
+     "fp": "89d31834c08a",
+     "fp_ko": "66006850f0fc"
     },
     {
      "finding_id": "finding-b2356797570e573a529dc155",
      "quote": "The personnel responsible for visual inspection of media-filled units lacked appropriate training and qualification.",
      "why": "조항은 APS 단위 검사자가 적절히 교육·적격성평가되어야 한다고 하는데, 배지충전 단위의 육안 검사자가 교육과 적격성평가를 받지 않았다.",
      "quote_ko": "o 배지충전 단위의 육안 검사를 담당하는 인원은 적절한 교육과 적격성 평가를 받지 않았다.",
-     "fp": "8ab7a155a059",
-     "fp_ko": "154bd5ecabd6"
+     "fp": "61ae87fb08ec",
+     "fp_ko": "02847358bf79"
     },
     {
      "finding_id": "finding-9fff924f83738f5646b08c1e",
@@ -4323,8 +4323,8 @@
      "quote": "our investigators could not review portions of humidity data between December 2022, and January 2023, because the raw data is not backed up and deleted every month.",
      "why": "데이터를 손상에서 보호하고 보존 기간 동안 접근·정확성을 확인할 것 ↔ 습도 원자료를 백업하지 않고 매달 삭제해 검토할 수 없었다.",
      "quote_ko": "원시 데이터가 백업되지 않고 매월 삭제되어, 실사관은 2022년 12월부터 2023년 1월 사이의 습도 데이터 일부를 검토할 수 없었다.",
-     "fp": "466c195fcb96",
-     "fp_ko": "4aad37e71ae1"
+     "fp": "4bf9d101665c",
+     "fp_ko": "876c26bbf0eb"
     }
    ]
   },
@@ -4817,8 +4817,8 @@
      "quote": "This OOS and failure of the fourth process validation batch was not referenced or discussed in the validation summary report or addendum.",
      "why": "결과를 허용기준에 대비해 요약·결론 ↔ 실패한 4번째 밸리데이션 배치를 요약보고서에 언급하지 않음.",
      "quote_ko": "이 OOS와 네 번째 공정 밸리데이션 배치의 실패는 밸리데이션 요약 보고서나 부록에 언급되거나 논의되지 않았다.",
-     "fp": "6a8eb6e3a0be",
-     "fp_ko": "5fd534e0e78b"
+     "fp": "3c2e020394c0",
+     "fp_ko": "a9b060df7a7d"
     },
     {
      "finding_id": "finding-db65391002c7c59c0fd6290d",
@@ -6245,8 +6245,8 @@
      "quote": "you invalidated OOS stability results for subpotent assay without adequate scientific justification.",
      "why": "안정성 기준일탈은 조사해야 함 ↔ 안정성 함량 OOS를 적절한 과학적 근거 없이 무효 처리",
      "quote_ko": "귀사는 함량 미달(subpotent) 안정성 OOS 결과를 적절한 과학적 근거 없이 무효 처리했다.",
-     "fp": "30c6f9f6571c",
-     "fp_ko": "24df42ee2dbb"
+     "fp": "57302761f68a",
+     "fp_ko": "5486a971b818"
     }
    ]
   },
@@ -6444,8 +6444,8 @@
      "quote": "your firm did not communicate these OOS results in a timely manner to the CMO that manufactured this drug product for you",
      "why": "위탁자가 제품 관련 문제를 수탁자에게 알리도록 한 요구 ↔ 안정성 시험 OOS 결과를 제조 수탁업체에 적시에 알리지 않았다.",
      "quote_ko": "귀사는 이 OOS 결과를 귀사를 위해 이 의약품을 제조한 CMO에 적시에 전달하지 않았다.",
-     "fp": "73e0c758912c",
-     "fp_ko": "4ce228c4ad81"
+     "fp": "0e1d7e072308",
+     "fp_ko": "230daa1ea735"
     }
    ]
   },
@@ -6596,8 +6596,8 @@
      "quote": "our investigator noted multiple complaints regarding missing or illegible lot codes that were not investigated adequately.",
      "why": "조사에서 이전 결함 보고를 검토해 반복 문제를 찾아야 함 ↔ 로트 코드 불만이 여러 건인데 적절히 조사하지 않고 단발 사건으로 봄",
      "quote_ko": "조사관은 로트 코드 누락 또는 판독 불가에 관한 불만이 여러 건 있었으나 적절히 조사되지 않았음을 확인했다.",
-     "fp": "db7114971c4a",
-     "fp_ko": "4d50d1260dac"
+     "fp": "c8f2f41f9a19",
+     "fp_ko": "996006c397d3"
     }
    ]
   },

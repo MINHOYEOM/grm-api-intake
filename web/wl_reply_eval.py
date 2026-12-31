@@ -33,7 +33,7 @@ GROUPS = ("info", "skip", "weak")
 ROLES = {"body", "intro", "reply", "also", "common", "mark", *(f"lead:{g}" for g in GROUPS)}
 #: 그리지 않아도 되는 글은 이것뿐이다(절 제목·예시 머리말·다음 절 번호).
 MARKS = re.compile(r"(?:[CD]\. (?:Corrective Actions|시정조치(?:\(Corrective Actions\))?):?"
-                   r"|,? ?(?:[Ff]or example|예를 들어|예를 들면)(?:…|:)|III\.)")
+                   r"|,? ?(?:[Ff]or example|예를 들어|예를 들면)(?:…|:| 다음 사항| 다음과 같(?:다|습니다):)|III\.)")
 
 LABELS = {
     "ko": {"title": "FDA의 회신 평가", "also": "FDA가 함께 적은 내용", "common": "공통 안내", "count": "{n}건",

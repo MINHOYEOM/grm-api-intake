@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T04:21:11Z",
+ "generated_at": "2026-12-31T05:35:18Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52909488584,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-31T05:34:35Z",
+    "updatedAt": "2026-12-31T05:34:58Z",
+    "headBranch": "main",
+    "displayTitle": "naver-blog(why): 2026-12-28 (#2946)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52909488584"
+   },
+   {
+    "databaseId": 52909450844,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-31T05:34:16Z",
+    "updatedAt": "2026-12-31T05:34:38Z",
+    "headBranch": "main",
+    "displayTitle": "clause(check): 조항 원문 대조 2026-12-30 (#2921)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52909450844"
+   },
+   {
     "databaseId": 52899513928,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/mfds-quasi-dmf-248",
     "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52878358950"
-   },
-   {
-    "databaseId": 52874224594,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T00:53:59Z",
-    "updatedAt": "2026-12-31T00:59:37Z",
-    "headBranch": "claude/mfds-quasi-dmf-248",
-    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52874224594"
-   },
-   {
-    "databaseId": 52871491661,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T00:34:25Z",
-    "updatedAt": "2026-12-31T00:40:08Z",
-    "headBranch": "claude/mfds-quasi-dmf-248",
-    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52871491661"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52909497831,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-31T05:34:39Z",
+    "updatedAt": "2026-12-31T05:35:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52909497831"
+   },
+   {
     "databaseId": 52900504197,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52838844141"
-   },
-   {
-    "databaseId": 52835379779,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-30T20:38:12Z",
-    "updatedAt": "2026-12-30T20:38:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52835379779"
    }
   ],
   "grm-findings-translate-apply.yml": [

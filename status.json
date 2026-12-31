@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T09:07:22Z",
+ "generated_at": "2026-12-31T09:45:25Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52940637719,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-31T09:34:43Z",
+    "updatedAt": "2026-12-31T09:44:25Z",
+    "headBranch": "main",
+    "displayTitle": "fix(web): 한 문장뿐인 FDA 요구사항도 문서 화면에 보이게 (#3014)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52940637719"
+   },
+   {
+    "databaseId": 52937256688,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T09:10:45Z",
+    "updatedAt": "2026-12-31T09:15:40Z",
+    "headBranch": "claude/wl-request-head-1231",
+    "displayTitle": "fix(web): 한 문장뿐인 FDA 요구사항도 문서 화면에 보이게",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52937256688"
+   },
+   {
     "databaseId": 52935678651,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/member-foreign-1231",
     "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930807081"
-   },
-   {
-    "databaseId": 52930291753,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T08:19:40Z",
-    "updatedAt": "2026-12-31T08:25:15Z",
-    "headBranch": "claude/mfds-quasi-dmf-248",
-    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (251, 초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930291753"
-   },
-   {
-    "databaseId": 52930059178,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T08:17:53Z",
-    "updatedAt": "2026-12-31T08:24:53Z",
-    "headBranch": "automation/findings-refresh-bundle-52927909668",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930059178"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52941983625,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-31T09:44:27Z",
+    "updatedAt": "2026-12-31T09:45:00Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52941983625"
+   },
+   {
     "databaseId": 52936674389,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924403833"
-   },
-   {
-    "databaseId": 52922982340,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T07:23:10Z",
-    "updatedAt": "2026-12-31T07:34:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52922982340"
    }
   ],
   "grm-findings-translate-apply.yml": [

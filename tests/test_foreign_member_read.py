@@ -1,4 +1,4 @@
-"""250 의 회사 이름 규칙(foreign_holder_key)이 받기 도구(foreign_permit_sync.holder_key)와 갈라지지 않게 한다. 오프라인."""
+"""249 의 회사 이름 규칙(foreign_holder_key)이 받기 도구(foreign_permit_sync.holder_key)와 갈라지지 않게 한다. 오프라인."""
 import re
 import sys
 import unittest
@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import foreign_permit_sync as fp  # noqa: E402
 
-SQL = (ROOT / "web" / "migrations" / "250_foreign_member_read.sql").read_text(encoding="utf-8")
+SQL = (ROOT / "web" / "migrations" / "249_foreign_member_read.sql").read_text(encoding="utf-8")
 CASES = (ROOT / "tests" / "sql" / "foreign_member_read.sql").read_text(encoding="utf-8")
 
 

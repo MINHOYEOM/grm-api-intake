@@ -14,8 +14,8 @@ on:
       - 'web/migrations/246_foreign_permit_store.sql'
       - 'web/migrations/rollback/246_foreign_permit_store_down.sql'
       - 'tests/sql/foreign_permit_*.sql'
-      - 'web/migrations/250_foreign_member_read.sql'
-      - 'web/migrations/rollback/250_foreign_member_read_down.sql'
+      - 'web/migrations/249_foreign_member_read.sql'
+      - 'web/migrations/rollback/249_foreign_member_read_down.sql'
       - 'tests/sql/foreign_member_read.sql'
       - '.github/workflows/grm-foreign-permit-sync.yml'
   workflow_dispatch:

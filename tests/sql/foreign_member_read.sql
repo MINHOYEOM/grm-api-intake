@@ -1,4 +1,4 @@
--- 250 표적 시험: 권한·후보가 새지 않음·겹친 허가 묶기·개수·쪽 상한·시그널 갈래·되돌리기. 빈 DB 에서 249 없이 돈다. 회사는 모두 가상이다.
+-- 249 표적 시험: 권한·후보가 새지 않음·겹친 허가 묶기·개수·쪽 상한·시그널 갈래·되돌리기. 빈 DB 에서 247 없이 돈다. 회사는 모두 가상이다.
 \set ON_ERROR_STOP on
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
@@ -7,14 +7,14 @@ do $$ begin
 end $$;
 create table public.mfds_permit_item (entp_key text, entp_eng_name text, cancel_name text);
 create table public.raw_signals (raw_signal_id text primary key, source text, document_id text, published_date text, title text, firm_name text, official_url text, raw_json text);
-create table public.firm_event (event_id text primary key, event_kind text, event_date date, fei text, firm_name text, country_key text, match_basis text, source_ref text, doc_id text);
-create table public.fda_inspections (inspection_id text, fei_number text, legal_name text, city text, inspection_end_date date);
-create table public.findings (raw_signal_id text, scope_status text, review_status text, finding_text_ko text, finding_language text);
+create table public.firm_event (event_id text primary key, event_kind text, event_date date, occurred_on date, fei text, firm_name text, country_key text, match_basis text, source_ref text, doc_id text);
+create table public.fda_inspections (inspection_id text, fei_number text, legal_name text, city text, state text, inspection_end_date date);
+create table public.findings (finding_id text, cfr_refs jsonb, raw_signal_id text, scope_status text, review_status text, finding_text_ko text, finding_language text);
 create table public.firm_site_link (source_ref text, fei text, kind text, basis text, only_site boolean);
 create table public.import_alert_listing (alert_no text, firm_key text, firm_name text, country text, city text, firm_published date, active boolean, last_seen date);
 \ir ../../web/migrations/246_foreign_permit_store.sql
-\ir ../../web/migrations/250_foreign_member_read.sql
-\ir ../../web/migrations/250_foreign_member_read.sql
+\ir ../../web/migrations/249_foreign_member_read.sql
+\ir ../../web/migrations/249_foreign_member_read.sql
 
 -- 이름 규칙: 왼쪽 표기 → 열쇠. tests/test_foreign_member_read.py 가 같은 표를 파이썬 holder_key 로도 본다.
 do $$
@@ -67,7 +67,7 @@ insert into public.foreign_permit_maker (label_id, product_code, maker_id, maker
   ('L2', '7-2', '222', 'SecretPlant', '{manufacture}', 'label_field', 'SecretMade', 'NDA000071', 'rx', 'Seller', 'seller', '2026-01-01', '2026-12-31');
 reset role;
 insert into public.raw_signals values
-  ('r1', 'OpenFDA Recall', 'D-1', '2026-06-01', 'own ndc', 'Acme, Inc.', 'u', '{"classification":"Class II","reason_for_recall":"cGMP","openfda":{"product_ndc":["1-1","77-7"],"application_number":["ANDA000001"]}}'),
+  ('r1', 'OpenFDA Recall', 'D-1', '2026-06-01', 'own ndc', 'Acme, Inc.', 'u', '{"classification":"Class II","reason_for_recall":"cGMP","code_info":"Lot 1","more_code_info":"","openfda":{"product_ndc":["1-1","77-7"],"application_number":["ANDA000001"]}}'),
   ('r2', 'OpenFDA Recall', 'D-2', '2026-06-02', 'other firm under own permit', 'Repack LLC', 'u', '{"openfda":{"product_ndc":["66-6"],"application_number":["ANDA000001"]}}'),
   ('r3', 'OpenFDA Recall', 'D-3', '2026-06-03', 'permit held by someone else', 'Repack LLC', 'u', '{"openfda":{"product_ndc":["66-7"],"application_number":["ANDA000009"]}}'),
   ('r4', 'OpenFDA Recall', 'D-4', '2026-06-04', 'no number, same name', 'ACME INC', 'u', '{"openfda":{}}'),
@@ -81,13 +81,15 @@ insert into public.raw_signals values
   ('w3', 'FDA 483', 'w3', '2026-05-03', 'hidden', 'Acme, Inc.', 'u', '{}'),
   ('w4', 'FDA 483', 'w4', '2026-05-04', 'form', 'ACME INCORPORATED', 'u', '{}');
 insert into public.firm_event values
-  ('e1', 'fda_warning_letter', '2026-05-01', '300', 'Acme, Inc.', 'US', 'name_country', 'w1', 'w1'),
-  ('e2', 'fda_warning_letter', '2026-05-02', null, 'Acme Incorporated Labs', 'US', 'unmatched', 'w2', 'w2'),
-  ('e3', 'fda_483', '2026-05-03', '300', 'Acme, Inc.', 'US', 'fei', 'w3', 'w3'),
-  ('e4', 'fda_483', '2026-05-04', '300', 'ACME INCORPORATED', 'US', 'fei', 'w4', 'w4');
-insert into public.findings values ('w1', 'ok', 'auto', '국문', 'EN'), ('w2', 'ok', 'auto', '국문', 'EN'), ('w3', 'ok', 'rejected', '국문', 'EN'),
-  ('w3', 'excluded', 'auto', '국문', 'EN'), ('w3', 'ok', 'auto', '', 'EN'), ('w4', 'ok', 'auto', '국문', 'EN');
-insert into public.fda_inspections values ('1', '300', 'New Owner Inc', 'Springfield', '2026-04-01');
+  ('e1', 'fda_warning_letter', '2026-05-01', null, '300', 'Acme, Inc.', 'US', 'name_country', 'w1', 'w1'),
+  ('e2', 'fda_warning_letter', '2026-05-02', null, null, 'Acme Incorporated Labs', 'US', 'unmatched', 'w2', 'w2'),
+  ('e3', 'fda_483', '2026-05-03', null, '300', 'Acme, Inc.', 'US', 'fei', 'w3', 'w3'),
+  ('e4', 'fda_483', '2026-05-04', '2026-04-01', '300', 'ACME INCORPORATED', 'US', 'fei', 'w4', 'w4'),
+  ('e5', 'fda_import_alert', '2026-04-01', null, null, 'Acme, Inc.', 'XX', 'unmatched', '66-40|66-40|X|ACME', '66-40');
+insert into public.findings values ('f1', '[]', 'w1', 'ok', 'auto', '국문', 'EN'), ('f2', '[]', 'w2', 'ok', 'auto', '국문', 'EN'), ('f3', '[]', 'w3', 'ok', 'rejected', '국문', 'EN'),
+  ('f4', '[]', 'w3', 'excluded', 'auto', '국문', 'EN'), ('f5', '[]', 'w3', 'ok', 'auto', '', 'EN'), ('f6', '["21 CFR 211.22", "21 CFR 211.42"]', 'w4', 'ok', 'auto', '국문', 'EN'),
+  ('f7', '["21 CFR 211.22"]', 'w4', 'ok', 'auto', '국문', 'EN'), ('f8', null, 'w4', 'ok', 'auto', '국문', 'EN'), ('f9', '["21 CFR 999.9"]', 'w4', 'ok', 'rejected', '국문', 'EN');
+insert into public.fda_inspections values ('1', '300', 'New Owner Inc', 'Springfield', 'ST', '2026-04-01');
 insert into public.import_alert_listing values ('66-40', '66-40|X|ACME', 'Acme, Inc.', 'X', 'Town', '2026-04-01', true, '2026-12-30'),
   ('66-41', '66-41|X|ACME', 'Acme, Inc.', 'X', 'Town', '2026-04-02', true, '2026-12-30'),
   ('66-42', '66-42|X|ACME', 'Acme, Inc.', 'X', 'Town', '2026-04-03', false, '2026-12-30'),
@@ -102,6 +104,12 @@ set role authenticated;
 do $$
 declare r jsonb; s jsonb; t text; ok boolean;
 begin
+  r := public.foreign_firm_find('acme', 50)->'items';
+  assert jsonb_array_length(r) = 7 and r @> '[{"holder_key":"acme inc","samples":["Alpha","Beta"],"entp_keys":["가"]},{"holder_key":"acme usa llc","entp_keys":["가"]}]', r::text;
+  -- 후보·아닌 것·끝난 계열의 국내 회사 열쇠는 비어 있다
+  assert (select count(*) = 3 and bool_and(i->'entp_keys' = '[]') from jsonb_array_elements(r) i
+           where i->>'holder_key' in ('acme maybe inc', 'acme not inc', 'acme sold inc')), r::text;
+  assert public.foreign_firm_find('zzz') = '{"items": []}', 'find none';
   r := public.foreign_counts_for_entp('가');
   assert r->>'domestic' = '2' and r->'made' = '{"rx": 1, "otc": 0}', r::text;
   -- 표기가 둘인 회사의 ANDA000001 은 하나로, 계열이 함께 낸 라벨도 자신의 허가 한 줄로 센다
@@ -128,12 +136,14 @@ begin
   assert t = 'r6:product:ndc r4:company:firm_name r2:product:permit r1:product:ndc e4:company:firm_name e1:company:firm_name ia:66-40|66-40|X|ACME:site:site', t;
   assert (r->>'total')::int = 7 and r->'counts' = '{"fda_recall": 4, "fda_483": 1, "fda_warning_letter": 1, "fda_import_alert": 1}'
      and r->>'recall_from' = '2026-06-01', r::text;
-  assert r->'items'->3 @> '{"permits":["ANDA000001"],"ndcs":["1-1"],"class":"Class II","reason":"cGMP","recall_no":"D-1","group":"own","holder":"Acme, Inc."}', r::text;
+  assert r->'items'->3 @> '{"permits":["ANDA000001"],"ndcs":["1-1"],"class":"Class II","reason":"cGMP","recall_no":"D-1","group":"own","holder":"Acme, Inc.","lots":"Lot 1","public_findings":null}', r::text;
   assert r->'items'->2 @> '{"firm":"Repack LLC","ndcs":[],"holder":"ACME"}', r::text;
+  assert r->'items'->3->'products' @> '[{"name":"Alpha","strengths":["1 mg"]}]', r::text;
+  assert r->'items'->4 @> '{"inspected_on":"2026-04-01","public_findings":3}' and r->'items'->4->'cfr_refs' = '["21 CFR 211.22", "21 CFR 211.42"]', r::text;
   -- 시설번호가 확실한 것만 적고, 그 번호에 지금 등록된 남의 이름은 적지 않는다
-  assert r->'items'->4->'site' = '{"fei": "300", "city": "Springfield", "country": "US"}' and r->'items'->5->'site'->>'fei' is null
+  assert r->'items'->4->'site' = '{"fei": "300", "city": "Springfield", "state": "ST", "country": "US"}' and r->'items'->5->'site'->>'fei' is null
      and r::text not like '%New Owner%', r::text;
-  assert r->'items'->6 @> '{"alert_no":"66-40","listed_as_of":"2026-12-30","site":{"fei":"300"}}', r::text;
+  assert r->'items'->6 @> '{"alert_no":"66-40","listed_as_of":"2026-12-30","site":{"fei":"300","country":"XX"}}', r::text;
   s := public.foreign_signals_for_entp('가', 2, 1);
   assert (s->>'total')::int = 7 and jsonb_array_length(s->'items') = 2 and s->'items'->0->>'id' = 'r4', s::text;
   s := public.foreign_signals_for_firm('US', 'acme');
@@ -177,7 +187,7 @@ begin
   assert jsonb_array_length(public.foreign_signals_for_entp('가', 100000)->'items') = 100
      and jsonb_array_length(public.foreign_signals_for_firm('US', 'acme inc', null, null)->'items') = 50, 'signals cap';
   for r in select p.oid::regprocedure::text as f, p.prosecdef, p.proconfig,
-                  p.proname in ('foreign_firm_search', 'foreign_permit_items', 'foreign_made_items', 'foreign_firms_for_entp', 'foreign_counts_for_entp',
+                  p.proname in ('foreign_firm_search', 'foreign_permit_items', 'foreign_made_items', 'foreign_firms_for_entp', 'foreign_firm_find', 'foreign_counts_for_entp',
                                 'foreign_items_for_entp', 'foreign_signals_for_entp', 'foreign_signals_for_firm') as open
              from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'foreign\_%' loop
     assert not has_function_privilege('anon', r.f, 'execute'), 'anon ' || r.f;
@@ -187,7 +197,7 @@ begin
   end loop;
 end $$;
 
-\ir ../../web/migrations/rollback/250_foreign_member_read_down.sql
+\ir ../../web/migrations/rollback/249_foreign_member_read_down.sql
 do $$ begin
   assert to_regprocedure('public.foreign_counts_for_entp(text)') is null and to_regprocedure('public.foreign_holder_key(text)') is null, 'dropped';
   assert to_regprocedure('public.foreign_firms_for_entp(text)') is not null
@@ -195,6 +205,6 @@ do $$ begin
      and has_function_privilege('service_role', 'public.foreign_firms_for_entp(text)', 'execute'), 'closed again';
   assert (select count(*) from public.foreign_firm_link) = 7, 'rows kept';
 end $$;
-\ir ../../web/migrations/250_foreign_member_read.sql
-\ir ../../web/migrations/rollback/250_foreign_member_read_down.sql
+\ir ../../web/migrations/249_foreign_member_read.sql
+\ir ../../web/migrations/rollback/249_foreign_member_read_down.sql
 \ir ../../web/migrations/rollback/246_foreign_permit_store_down.sql

@@ -254,7 +254,12 @@
   }
  ],
  "failed_findings": 0,
+ "exclude_note": "2026-12-31 검수: 용수 균(지적 3) 후보는 내용이 다르거나 인용문이 끊겨 모두 뺌 — 억지로 채우지 않는다",
  "exclude": [
+  "finding-62b2cb48af4d99d6e830ca9c",
+  "finding-67aa106144dc55ac0d9641cc",
+  "finding-93a4171a3f73d44316c3dc07",
+  "finding-c3535915a44fff1ef1619830",
   "finding-1bae6e8abdafc9ab86cf25d9",
   "finding-906dfe3cc4564313521e3b9a",
   "finding-40fb8c65c5eacc59f48a595c",

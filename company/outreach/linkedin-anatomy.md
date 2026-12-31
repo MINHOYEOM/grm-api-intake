@@ -38,6 +38,7 @@
      이름은 `cover.sub` 맨 앞과 `caption.lead` 셋째 문장("미국 일반의약품 제조소 ○○ LLC가 받은 경고서한입니다")에만 쓰고, 평가·비꼬는 말을 붙이지 않는다. 서한에 적힌 사람 이름(수신인·담당자)은 쓰지 않는다.
      선택 칸 `caption.title`(2026-12-31): 본문 맨 윗줄에 `업체명 소재지 제조소, 무슨 일` 한 줄(폭 44 안, 소재지는 서한에 적힌 것만). 이 칸을 쓰면 전체 해설 링크가 첫 단락 바로 아래로 오고
      표지의 `cover.sub`(업체명 · 소재지)가 굵게 나온다. 이때 `caption.lead` 에는 이름을 되풀이하지 않는다. 영문은 `en.caption.title`. 비우면 종전 배치 그대로다.
+     선택 칸 `caption.db_note: false`(국·영 각각): 본문 유사 사례 끝의 태그 집계 두 줄("참고로 …건")을 뺀다. 카드 06 은 그대로다.
      바닥글은 코드가 서한 날짜와 이름을 붙인다. 이름 조각·변형은 `--check` 가 막는다. 유사 사례의 다른 업체는 그대로 ‘업체 A·B’. **유료 광고에는 실명을 쓰지 않는다**(이 규칙은 그대로).
 5-1. **영문 근거 원천**: `git fetch origin claude/queue-handoff && git show FETCH_HEAD:handoff_$PUB.json > /tmp/handoff.json` 후
    `python3.12 web/linkedin_grm.py --brief web/data/briefs/brief_web_$U.json --save-letter /tmp/handoff.json` → 편마다 `web/data/linkedin_anatomy/$PUB.a{rank}.letter_en.txt`

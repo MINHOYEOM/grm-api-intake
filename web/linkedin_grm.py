@@ -814,7 +814,7 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
     def make(rows: list[dict]) -> str:
         cases = site_lines(rows) if site else case_lines(db, polite=True, no_match_note=ctx["no_match_note"])
         similar_block = [la._norm(cap["similar"]), "", *("\n\n".join(cases).split("\n") if cases else []),
-                         "", *[x for x in [ctx["method"], *db_lines(db, polite=True), ctx["map_note"]] if x]]
+                         "", *[x for x in [ctx["method"], *(db_lines(db, polite=True) if cap.get("db_note", True) else []), ctx["map_note"]] if x]]
         while similar_block and similar_block[-1] == "":
             similar_block.pop()
         text = caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,

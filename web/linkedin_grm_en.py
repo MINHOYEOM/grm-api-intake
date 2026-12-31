@@ -357,7 +357,7 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     def make(rows: list[dict]) -> str:
         cases = site_lines_en(rows)
         similar_block = [la._norm(cap["similar"]), "", *("\n\n".join(cases).split("\n") if cases else []),
-                         "", *db_lines_en(db, topic, polite=True)]
+                         "", *(db_lines_en(db, topic, polite=True) if cap.get("db_note", True) else [])]
         while similar_block and similar_block[-1] == "":
             similar_block.pop()
         t = lg.caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,

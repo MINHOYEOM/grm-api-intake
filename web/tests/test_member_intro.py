@@ -217,11 +217,11 @@ class HomeStateTest(unittest.TestCase):
     def test_on_a_phone_a_late_answer_does_not_move_the_page(self):
         def go(n, rows=self.ROWS, reg=self.REG, top=400, **kw):
             seen = {"grm-mc-home": n} if n else {}
-            a = self.run_js({**self.AUTH, **seen}, "mb is-wait" + (f" is-n{n}" if n else ""), {"id": "u"}, reg, rows, narrow=True, top=top, **kw)["a"]
+            a = self.run_js({**self.AUTH, **seen}, "mb is-wait is-n" + (n or "3"), {"id": "u"}, reg, rows, narrow=True, top=top, **kw)["a"]
             return [a[0], a[1], len(a[2]), a[3]]
         self.assertEqual(go("3"), ["mb is-member is-n3", "예시제약", 3, "3"])
         self.assertEqual(go("1"), ["mb is-member is-n1", "예시제약", 1, "3"])     # 잡아 둔 자리만큼. 다음에 열 때 세 줄
-        self.assertEqual(go(None), ["mb is-member", "예시제약", 0, "3"])          # 처음이면 이름 한 줄
+        self.assertEqual(go(None), ["mb is-member is-n3", "예시제약", 3, "3"])    # 처음 여는 브라우저도 세 줄
         self.assertEqual(go("0"), ["mb is-none", "", 0, "3"])
         self.assertEqual(go("3", rows=()), ["mb is-member is-n3", "예시제약", 0, "0"])
         self.assertEqual(go("3", fail=True), ["mb is-wait is-n3", "", 0, "3"])

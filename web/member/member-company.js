@@ -173,7 +173,7 @@
     var h = here(), mine = ++turn, tab = TAB_OF[h.v];
     if (moved) { told1 = added; added = ""; }
     drawTabs(tab);
-    document.documentElement.toggleAttribute("data-mc-reg", !company);   // 등록하는 동안에는 뉴스레터 안내를 띄우지 않는다(reactions.js)
+    document.documentElement.toggleAttribute("data-mc-reg", !company || h.v === "register");   // 등록하는 동안에는 뉴스레터 안내를 띄우지 않는다(오른쪽 위 상자는 reactions.js, 아래 띠는 base.html)
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
     view.hidden = !!panels[tab];
     if (panels[tab]) { view.textContent = ""; settle(moved, panels[tab]); return; }
@@ -315,7 +315,7 @@
     var mine = turn, seq = 0, busy = false, out = el("div", { "class": "mc-r-out" }), err = el("p", { "class": "mc-err", role: "alert" });
     var input = el("input", { id: "mc-co", type: "search", autocomplete: "off", spellcheck: "false", maxlength: "80", placeholder: T("회사 이름 또는 옛 상호", "Current or former name") });
     var form = el("form", { role: "search", on: { submit: function (e) { e.preventDefault(); find(); } } },
-      el("label", { "for": "mc-co" }, D.foreign() ? T("회사 이름", "Company name") : T("회사 이름", "Company name in Korean")), el("div", { "class": "mc-r-in" }, input, el("button", { type: "submit" }, T("검색", "Search"))), under1 = base(baseText()));
+      el("label", { "for": "mc-co" }, D.foreign() ? T("회사 이름", "Company name") : T("회사 이름", "Company name in Korean")), el("div", { "class": "mc-r-in" }, input, el("button", { type: "submit" }, T("검색", "Search"))), base(baseText()));
     var sample = company ? null : example();
     function fresh1(nodes) { out.textContent = ""; add(out, nodes); }
     function find() {
@@ -345,7 +345,6 @@
         };
         if (!D.foreign()) { seen(rows); return; }
         // 해외 허가 회사(249) — 후보가 여럿이면 국내 줄을 먼저 보이고 답이 오면 덧붙인다. 실패하면 국내 줄만 남는다.
-        wide = true; under1.textContent = baseText();
         if (rows.length > 1) seen(rows);
         D.searchForeign(q).catch(function () { return []; }).then(function (more) {
           if (n !== seq || mine !== turn || form.hidden) return;
@@ -461,13 +460,12 @@
     return el("section", { "class": "mc-sec mc-move" }, el("h2", null, T("이 브라우저에 저장한 회사", "Company saved in this browser")),
       el("p", null, ko("b", "", cname(p))), want ? want.row : null, el("div", { "class": "mc-mvb" }, b1, b2), err);
   }
-  var wide = false, under1 = null;   // wide = 해외 회사도 찾을 수 있음(249)
-  function search(id, label, input) { under1 = base(id === "mc-co" ? baseText() : state && lands().length ? PBASE : ""); return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), under1); }
+  function search(id, label, input) { return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), base(state && lands().length ? PBASE : "")); }
   // 받는 허가 자료의 범위. 검색 결과가 없을 때도 그대로 보인다.
   var NOLIC = T("완제의약품 허가 없음", "No finished drug product licences");
-  var BASE = T("완제의약품 허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음", "Finished drug product licences only. Herbal medicines, quasi-drugs and APIs not included");
-  var PBASE = T("한국은 완제의약품 허가, 미국은 FDA 허가·등록 품목, EU는 중앙허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음", "Korea: finished drug product licences. US: FDA-approved and FDA-listed products. EU: centrally authorised products. Herbal medicines, quasi-drugs and APIs not included");
-  function baseText() { return wide || state && state.foreign ? T("한국은 완제의약품 허가와 GMP 적합판정서, 미국은 FDA 허가·등록 품목, EU는 중앙허가 기준", "Korea: finished drug product licences and GMP certificates. US: FDA-approved and FDA-listed products. EU: centrally authorised products") : BASE; }
+  var BASE = T("품목은 완제의약품 허가 기준. 한약제제·의약외품·원료의약품 제외", "Products: finished drug product licences. Herbal medicines, quasi-drugs and APIs excluded");
+  var PBASE = T("품목은 한국 완제의약품 허가, 미국 FDA 허가·등록, EU 중앙허가 기준. 한약제제·의약외품·원료의약품 제외", "Products: finished drug product licences in Korea, FDA-approved and FDA-listed in the US, centrally authorised in the EU. Herbal medicines, quasi-drugs and APIs excluded");
+  function baseText() { return D.foreign() ? T("회사는 한국 완제의약품 허가·GMP 적합판정서·수탁제조, 미국 FDA 허가·등록, EU 중앙허가 기준", "Companies: finished drug product licences, GMP certificates and contract manufacturing in Korea, FDA-approved and FDA-listed products in the US, centrally authorised products in the EU") : T("회사는 완제의약품 허가·GMP 적합판정서·수탁제조 기준", "Companies: finished drug product licences, GMP certificates and contract manufacturing"); }
   function base(text) { return el("p", { "class": "mc-base" }, text || BASE); }
   function facts(rows) {
     return el("dl", { "class": "mc-dl" }, rows.filter(function (r) { return r && r[1]; }).map(function (r) {

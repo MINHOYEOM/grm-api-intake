@@ -1,7 +1,7 @@
 {
   "id": "grm_promo_eu_annex_2612",
   "until": "2027-01-31",
-  "skip_paths": ["/admin/", "/subscribe/", "/welcome/", "/findings/reply/"],
+  "skip_paths": ["/admin/", "/subscribe/", "/welcome/", "/findings/reply/", "/me/"],
   "ko": {
     "id": "grm_promo_reply_check_2612",
     "until": "2027-01-31",

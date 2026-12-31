@@ -705,9 +705,22 @@ process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }
         self.assertIn('"허가 목록과 이름이 다른 품목"', UI)
 
     def test_the_scope_of_the_licence_data_is_always_stated(self):
-        self.assertIn("한약제제·의약외품·원료의약품은 포함하지 않음", UI)
-        self.assertIn('ic("search")), under1); }', UI)              # 회사 검색과 제품 목록. 결과가 0건이어도 그대로 있다
-        self.assertIn('text || BASE); }', UI)                       # 해외 회사를 찾지 못하는 동안은 지금 글 그대로
+        # 품목 범위(BASE·PBASE)와 회사 찾기 범위(baseText)를 가른다. 247 로 원료의약품 제조사도 회사 찾기에 나온다
+        one = lambda head: re.findall(r'T\("([^"]+)", "([^"]+)"\)', re.search(r"  " + re.escape(head) + ".*", UI)[0])   # noqa: E731
+        item, firm = one("var BASE =") + one("var PBASE ="), one("function baseText()")
+        self.assertEqual((len(item), len(firm)), (2, 2))
+        for ko, en in item:
+            self.assertRegex(ko, "^품목은 .*기준. 한약제제·의약외품·원료의약품 제외$")
+            self.assertRegex(en, "^Products: .*APIs excluded$")
+        for ko, en in firm:
+            self.assertRegex(ko, "^회사는 .*완제의약품 허가·GMP 적합판정서·수탁제조.*기준$")
+            self.assertRegex(en, "^Companies: .*GMP certificates and contract manufacturing")
+            self.assertNotIn("원료의약품", ko)
+            self.assertNotIn("API", en)
+        self.assertIn('ic("search")), base(state && lands().length ? PBASE : "")); }', UI)   # 품목 목록. 결과가 0건이어도 그대로 있다
+        self.assertIn('T("검색", "Search"))), base(baseText()));', UI)    # 회사 찾기. 해외 회사를 찾는 방식이면 처음부터 그 범위를 적는다
+        self.assertIn("function baseText() { return D.foreign() ? ", UI)
+        self.assertIn('text || BASE); }', UI)                       # 품목 목록과 조회 범위는 품목 기준
         self.assertIn("state.total || state.foreign || state.sites ? null : base()]);", UI[UI.index("function coverage("):])   # 허가 품목이 없는 회사는 규제 현황의 조회 범위에 적는다
         self.assertIn('NOLIC = T("완제의약품 허가 없음"', UI)
 
@@ -1709,7 +1722,31 @@ class RegisterScreenTest(unittest.TestCase):
         js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
         nudge = js[js.index("function maybeNudge(user)"):js.index("function showNudge(user)")]
         self.assertIn('hasAttribute("data-mc-reg")) return;', nudge)
-        self.assertIn('toggleAttribute("data-mc-reg", !company)', UI)
+        self.assertIn('toggleAttribute("data-mc-reg", !company || h.v === "register")', UI)
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_bottom_subscribe_bar_waits_while_registering(self):
+        # base.html 의 아래 띠(#grm-cta)를 그대로 돌린다. 등록 중에는 뜨지 않고 기억도 남기지 않으며, 끝나면 다시 뜬다. 다른 화면은 전과 같다
+        base = (WEB_DIR / "templates" / "base.html").read_text(encoding="utf-8").replace("\r\n", "\n")
+        code = base[:base.index("var KEY='grm-cta-until'")]
+        code = base[code.rindex("<script>") + 8:]
+        code = re.sub(r"\{%.*?%\}|\{\{.*?\}\}", "", code[:code.index("</script>")], flags=re.S)
+        js = """
+          const run = reg => { const cls = new Set(), wrote = [], on = {}; let flag = reg, late;
+            const store = {getItem: () => null, setItem: (k, v) => wrote.push(k)};
+            const el = {hidden: true, classList: {add: x => cls.add(x), remove: x => cls.delete(x)}, hasAttribute: () => false, contains: () => false, addEventListener() {}, querySelector: () => null};
+            const document = {getElementById: i => i === 'grm-cta' ? el : i === 'grm-cta-form' ? null : {addEventListener() {}}, querySelectorAll: () => [], querySelector: () => null, activeElement: null,
+              documentElement: {hasAttribute: n => n === 'data-mc-reg' && flag, scrollTop: 900, scrollHeight: 1000}};
+            const window = {localStorage: store};
+            new Function('document', 'window', 'localStorage', 'sessionStorage', 'location', 'innerHeight', 'addEventListener', 'setTimeout', 'clearTimeout', CODE)(
+              document, window, store, store, {search: ''}, 800, (t, f) => { on[t] = f; }, f => { late = f; return 1; }, () => {});
+            const seen = []; late(); seen.push(cls.has('on')); on.scroll(); seen.push(cls.has('on')); flag = false; on.scroll(); seen.push(cls.has('on')); return [seen, wrote]; };
+          console.log(JSON.stringify([run(true), run(false)]));"""
+        r = subprocess.run([shutil.which("node"), "-"], input="const CODE = " + json.dumps(code) + ";\n" + js, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [[[False, False, True], []], [[True, True, True], []]])
+        # 스크립트가 표시를 걸기 전에 이미 떠 있던 띠도 가린다
+        self.assertIn("[data-mc-reg] .grm-cta{display:none}", (M / "member-company.css").read_text(encoding="utf-8"))
 
 
 class RegisterMailOptInTest(unittest.TestCase):

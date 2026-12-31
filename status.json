@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T07:37:21Z",
+ "generated_at": "2026-12-31T08:07:50Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 52924306549,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 52927667451,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-31T08:00:11Z",
+    "updatedAt": "2026-12-31T08:06:58Z",
+    "headBranch": "main",
+    "displayTitle": "linkedin(anatomy): 2026-12-28 사건 해부 슬롯 a1 — 원료 시험 없이 공급업체 시험성적서 의존 (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52927667451"
+   },
+   {
+    "databaseId": 52925703874,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-31T07:33:32Z",
-    "updatedAt": "2026-12-31T07:34:09Z",
+    "createdAt": "2026-12-31T07:44:30Z",
+    "updatedAt": "2026-12-31T07:55:18Z",
     "headBranch": "claude/fda-check-times-250",
     "displayTitle": "FDA 자료의 확인을 마친 시각 (migration 250, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924306549"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52925703874"
    },
    {
-    "databaseId": 52922976124,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-31T07:23:07Z",
-    "updatedAt": "2026-12-31T07:34:15Z",
-    "headBranch": "main",
-    "displayTitle": "해외 허가 제품 화면이 읽는 회원용 함수 (249, 미적용) (#2996)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52922976124"
-   },
-   {
-    "databaseId": 52922909300,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-31T07:22:36Z",
-    "updatedAt": "2026-12-31T07:23:08Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2566 from MINHOYEOM/claude/glossary-fig-daily-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52922909300"
-   },
-   {
-    "databaseId": 52922690649,
+    "databaseId": 52924881634,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-31T07:20:56Z",
-    "updatedAt": "2026-12-31T07:26:46Z",
+    "createdAt": "2026-12-31T07:38:00Z",
+    "updatedAt": "2026-12-31T07:45:19Z",
     "headBranch": "claude/member-foreign-1231",
     "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52922690649"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924881634"
    },
    {
-    "databaseId": 52922666563,
+    "databaseId": 52924881504,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-31T07:20:45Z",
-    "updatedAt": "2026-12-31T07:26:33Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-28",
-    "displayTitle": "linkedin(anatomy): 2026-12-28 사건 해부 슬롯 a1 — 원료 시험 없이 공급업체 시험성적서 의존",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52922666563"
+    "createdAt": "2026-12-31T07:38:00Z",
+    "updatedAt": "2026-12-31T07:43:27Z",
+    "headBranch": "claude/member-wording-1231",
+    "displayTitle": "회원 화면: 새 용어, 회사 등록, 첫 화면 구역 (초안)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924881504"
+   },
+   {
+    "databaseId": 52924881114,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T07:38:00Z",
+    "updatedAt": "2026-12-31T07:38:01Z",
+    "headBranch": "claude/member-foreign-1231",
+    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924881114"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52928584662,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-31T08:07:00Z",
+    "updatedAt": "2026-12-31T08:07:36Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52928584662"
+   },
+   {
     "databaseId": 52924403833,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52909497831"
-   },
-   {
-    "databaseId": 52900504197,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T04:20:30Z",
-    "updatedAt": "2026-12-31T04:20:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52900504197"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 52927512028,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-31T07:58:56Z",
+    "updatedAt": "2026-12-31T08:00:55Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 경고서한 지적 187행 끝의 말줄임표를 원문에 맞춘다 (초안, 합치면 운영 적용) (#3009)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52927512028"
+   },
    {
     "databaseId": 52917399351,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 483 표제 국문 1,033건 용어·말투 맞추기 (초안) (#2849)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52663936262"
-   },
-   {
-    "databaseId": 52658473028,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T01:55:15Z",
-    "updatedAt": "2026-12-30T02:34:09Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 읽다가 걸리는 국문 제목 1000건 고침 (초안, 대표 승인 뒤 적용) (#2854)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52658473028"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

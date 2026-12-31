@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T08:07:50Z",
+ "generated_at": "2026-12-31T08:34:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52930807081,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T08:23:24Z",
+    "updatedAt": "2026-12-31T08:33:37Z",
+    "headBranch": "claude/member-foreign-1231",
+    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930807081"
+   },
+   {
+    "databaseId": 52930291753,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T08:19:40Z",
+    "updatedAt": "2026-12-31T08:25:15Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (251, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930291753"
+   },
+   {
+    "databaseId": 52930059178,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T08:17:53Z",
+    "updatedAt": "2026-12-31T08:24:53Z",
+    "headBranch": "automation/findings-refresh-bundle-52927909668",
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930059178"
+   },
+   {
+    "databaseId": 52930029659,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-31T08:17:40Z",
+    "updatedAt": "2026-12-31T08:29:12Z",
+    "headBranch": "main",
+    "displayTitle": "FDA 자료의 확인을 마친 시각 (migration 250, 미적용) (#3010)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930029659"
+   },
+   {
     "databaseId": 52927667451,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "linkedin(anatomy): 2026-12-28 사건 해부 슬롯 a1 — 원료 시험 없이 공급업체 시험성적서 의존 (#…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52927667451"
-   },
-   {
-    "databaseId": 52925703874,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T07:44:30Z",
-    "updatedAt": "2026-12-31T07:55:18Z",
-    "headBranch": "claude/fda-check-times-250",
-    "displayTitle": "FDA 자료의 확인을 마친 시각 (migration 250, 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52925703874"
-   },
-   {
-    "databaseId": 52924881634,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T07:38:00Z",
-    "updatedAt": "2026-12-31T07:45:19Z",
-    "headBranch": "claude/member-foreign-1231",
-    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924881634"
-   },
-   {
-    "databaseId": 52924881504,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T07:38:00Z",
-    "updatedAt": "2026-12-31T07:43:27Z",
-    "headBranch": "claude/member-wording-1231",
-    "displayTitle": "회원 화면: 새 용어, 회사 등록, 첫 화면 구역 (초안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924881504"
-   },
-   {
-    "databaseId": 52924881114,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T07:38:00Z",
-    "updatedAt": "2026-12-31T07:38:01Z",
-    "headBranch": "claude/member-foreign-1231",
-    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52924881114"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52931588914,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-31T08:29:13Z",
+    "updatedAt": "2026-12-31T08:31:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52931588914"
+   },
+   {
     "databaseId": 52928584662,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52910582574"
-   },
-   {
-    "databaseId": 52909497831,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T05:34:39Z",
-    "updatedAt": "2026-12-31T05:35:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52909497831"
    }
   ],
   "grm-findings-translate-apply.yml": [

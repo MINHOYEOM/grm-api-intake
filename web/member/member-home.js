@@ -24,7 +24,7 @@
     return !r || (off ? r.bottom : r.top) >= window.innerHeight ? null : { n: m ? +m[1] : 0, off: off, cls: m ? " is-n" + m[1] : "" };
   }
   function empty() { name.textContent = list.textContent = ""; }
-  function guest() { var h = held(); store(""); empty(); box.className = h && h.off ? "mb is-none" : "mb is-guest" + (h ? h.cls : ""); }
+  function guest() { var h = held(); store(signedIn() ? "g" : ""); empty(); box.className = h && h.off ? "mb is-none" : "mb is-guest" + (h ? h.cls : ""); }
   function none(keep) { var h = held(); if (!keep) store("0"); empty(); box.className = h && !h.off ? "mb is-wait" + h.cls : "mb is-none"; }
   function left(n) { return n === 0 ? T("오늘", "today") : T(n + "일 남음", n + (n === 1 ? " day left" : " days left")); }
   function begins(n) { return T(n + "일 후 처분 시작", "In " + n + (n === 1 ? " day" : " days")); }

@@ -17,6 +17,8 @@ on:
       - 'web/migrations/249_foreign_member_read.sql'
       - 'web/migrations/rollback/249_foreign_member_read_down.sql'
       - 'tests/sql/foreign_member_read.sql'
+      - 'web/migrations/250_foreign_source_checks.sql'
+      - 'web/migrations/rollback/250_foreign_source_checks_down.sql'
       - '.github/workflows/grm-foreign-permit-sync.yml'
   workflow_dispatch:
     inputs:

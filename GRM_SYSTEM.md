@@ -680,6 +680,7 @@ grm-api-intake/
 ├─ partial_detail_map.py          # 483 구체 내용 "원문 일부" 대상 표 — content_completeness.partial_detail_notice 판정을 관찰 번호→지적 id 로 옮겨 web/data/partial_detail_findings.json 에 적는다(관리자 SQL 로 뽑은 행 입력)
 ├─ backfill_raw_signals_modality.py  # raw_signals.modality 빈칸을 수집기와 같은 compute_modality 로 소급(빈칸만·근거 없으면 그대로·dry 기본)
 ├─ link_mfds_signal_products.py    # 회수·처분 ↔ 허가 제품 연결 채우기(223) — 기본 미리보기, 허가 자료(222)에 없는 코드만 --max-lookups 만큼 조회, 다시 돌리면 남은 것부터. 매일 수집이 성공하면 grm-mfds-signal-products.yml 이 이어 돈다(변수 GRM_MFDS_SIGNAL_LINK_AUTO, 줄 grm-db-heavy, 223·227 없으면 아무것도 안 함). 허가정보 API 에 없는 원료의약품·의약품안전나라에서도 못 찾는 코드는 두 번 물어 같은 답이면 mfds_item_unlisted 에 날짜와 남기고(확인했으나 찾지 못함, 오류 아님) 30일 뒤 다시 묻는다. 수집의 grm-intake-counts 에서 회수·처분 원천이 오류 없을 때만 확인 시각(signal_link)을 올린다. 끝에 허가 회사의 회원 화면에 나오지 않는 회수·처분을 센다(248)
+├─ record_fda_checks.py            # FDA 483·경고서한·회수의 확인을 마친 시각을 자료별로 남긴다(250). grm-intake.yml 이 수집 끝에 부르고 health JSON 만 본다. 오류·일부만 읽음·저장 실패·기간이 빈 때는 앞의 시각을 둔다
 ├─ hc_inspection_migration_check.py # HC 실사 DB(DHPID) 중단·복구 감시(공식 안내 페이지의 중단 공지·GMP 링크·응답)
 ├─ findings_review_queue.py        # needs_review 큐 나이 측정 + 사람 판정 적용(grm-findings-review-queue·-decide)
 ├─ findings_exclude.py            # 지적 아님(not_finding, migration 183) 명단 파일 미리보기·적용(grm-wl-findings-fix mode=exclude, apply 기본 false)
@@ -884,6 +885,7 @@ grm-api-intake/
 │  ├─ migrations/247_member_firm_makers.sql # (미적용) 허가 제품이 없는 제조사를 회원 회사로 — 회사 찾기(member_firm_search)에 유효한 GMP 적합판정서의 업체와 사람이 확인한 제조소 명단(표 member_firm_extra, 삼성바이오로직스·비티젠. 옛 이름으로도 찾는다)을 더하고, 제조소·판정서·맡은 제품을 주는 member_firm_sites 를 두고, GMP 고시(244)의 허가 제품 조건을 뺀다. 244·230 을 다시 적용하면 이어서 실행한다. 시험 tests/sql/member_firm_makers.sql. 되돌리기 rollback/247_…
 │  ├─ migrations/248_member_signal_own_unplaced.sql # (미적용) 등록 회사가 받은 회수·처분이 제품·범위 어느 갈래에도 걸리지 않으면 회사 단위로 반드시 싣는다(reach unplaced, 회사 전체 처분 아님). 원료의약품 처분에는 reach api. 점검 함수 member_signal_own_missing(허가 회사의 회원 목록에 없는 회수·처분의 문서 번호, 서비스 키만). 245·247 앞뒤 어느 때 올려도 같다. 시험 tests/sql/member_signal_own_unplaced.sql. 되돌리기 rollback/248_…
 │  ├─ migrations/249_foreign_member_read.sql # (미적용) 해외 허가 제품 화면이 읽는 회원용 함수 — 246 읽기 함수 4개를 회원에게 열고, 국내 회사별 개수·허가 목록·해외 시그널(회수는 번호로 이어진 제품, 483·경고서한은 이름이 완전히 같은 회사, 수입경보는 확인된 시설)을 더한다
+│  ├─ migrations/250_foreign_source_checks.sql # (미적용) 249 의 해외 시그널 답에 자료별 확인 시각(checked)을 더한다 — FDA 483·경고서한·회수는 수집 끝에 record_fda_checks.py 가 목록을 끝까지 읽고 저장까지 된 때만 적고, 수입경보는 매일 스냅샷 날짜를 쓴다
 │  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~248)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)
 │  ├─ migrations/234_kg_link_health_korean_original.sql # (미적용) 용어 연결 점검이 국문 칸이 빈 식약처 글(원문이 국문)도 센다

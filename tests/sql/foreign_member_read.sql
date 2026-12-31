@@ -206,5 +206,51 @@ do $$ begin
   assert (select count(*) from public.foreign_firm_link) = 7, 'rows kept';
 end $$;
 \ir ../../web/migrations/249_foreign_member_read.sql
+
+-- 250 자료별 확인 시각
+create table public.mfds_permit_sync_state (job text primary key, state jsonb not null default '{}'::jsonb);
+create table public.import_alert_snapshot (alert_no text, run_date date);
+create temp table before250 as select p.oid::regprocedure::text as f, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) as acl from pg_proc p
+  where p.pronamespace = 'public'::regnamespace and p.proname like 'foreign\_%';
+\ir ../../web/migrations/250_foreign_source_checks.sql
+\ir ../../web/migrations/250_foreign_source_checks.sql
+set role authenticated;
+do $$
+declare r jsonb; none jsonb := '{"at": null, "late": true}';
+begin
+  -- 아무 기록이 없어도, 이어진 해외 회사가 없는 회사도 네 자료가 모두 나온다
+  r := public.foreign_signals_for_entp('나');
+  assert r->>'total' = '0' and r->'checked' = jsonb_build_object('fda_483', none, 'fda_warning_letter', none, 'fda_recall', none, 'fda_import_alert', none), r::text;
+end $$;
+reset role;
+insert into public.mfds_permit_sync_state values ('fda_483', jsonb_build_object('last_ok', jsonb_build_object('at', now() - interval '1 hour', 'since', 'SECRET'))),
+  ('fda_recall', jsonb_build_object('last_ok', jsonb_build_object('at', now() - interval '4 days'))), ('fda_warning_letter', '{"last_run": 1}'),
+  ('delta', jsonb_build_object('last_ok', jsonb_build_object('at', now())));
+insert into public.import_alert_snapshot select a, (now() at time zone 'Asia/Seoul')::date - d from (values ('66-40', 0), ('66-40', 9), ('66-41', 2)) v(a, d);
+set role authenticated;
+do $$
+declare r jsonb; c jsonb;
+begin
+  r := public.foreign_signals_for_entp('가', 2, 1); c := r->'checked';
+  assert (r->>'total')::int > 2 and jsonb_array_length(r->'items') = 2 and (r - 'checked') ?& array['total', 'counts', 'recall_from', 'items'], 'same list';
+  assert (c->'fda_483'->>'at')::timestamptz between now() - interval '70 minutes' and now() - interval '59 minutes' and c->'fda_483'->>'late' = 'false', c::text;
+  assert c->'fda_recall'->>'late' = 'true' and c->'fda_warning_letter' = '{"at": null, "late": true}', c::text;
+  -- 두 경보 가운데 늦게 확인한 쪽
+  assert c->'fda_import_alert' = jsonb_build_object('at', ((now() at time zone 'Asia/Seoul')::date - 2)::text, 'late', false), c::text;
+  assert c = public.foreign_signals_for_firm('US', 'acme')->'checked' and c = public.foreign_signals_for_firm('US', 'none')->'checked', 'every firm';
+  assert c::text not like '%SECRET%' and (select count(*) from jsonb_object_keys(c)) = 4, c::text;
+  begin perform public.foreign_source_checks(); assert false, 'open'; exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$ begin
+  assert not has_function_privilege('anon', 'public.foreign_signals_for_entp(text, integer, integer)', 'execute')
+     and not has_function_privilege('anon', 'public.foreign_signals_for_firm(text, text, integer, integer)', 'execute'), 'anon';
+end $$;
+\ir ../../web/migrations/rollback/250_foreign_source_checks_down.sql
+do $$ begin
+  assert not exists (select f, prosrc, acl from before250 except
+                     select p.oid::regprocedure::text, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) from pg_proc p where p.pronamespace = 'public'::regnamespace), 'back to 249';
+  assert to_regprocedure('public.foreign_source_checks()') is null, 'dropped';
+end $$;
 \ir ../../web/migrations/rollback/249_foreign_member_read_down.sql
 \ir ../../web/migrations/rollback/246_foreign_permit_store_down.sql

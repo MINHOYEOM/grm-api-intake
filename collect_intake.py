@@ -4918,6 +4918,19 @@ def ran_source_keys(enabled: dict[str, bool]) -> list[str]:
     return sorted(k for k, on in enabled.items() if on and k in rows)
 
 
+def _listing_partial(stats: CollectionStats) -> dict[str, bool]:
+    """FDA 목록을 끝까지 읽지 못했는가. record_fda_checks.py 가 '확인을 마친 시각'을 올릴지 정할 때 본다(가산 키).
+    회수는 원천이 말한 건수와 받은 건수가 맞아야 한다(중간에 빈 쪽·404 로 끊긴 것을 잡는다)."""
+    recall = stats.collection_caps.get("OpenFDA 회수") or {}
+    total = recall.get("source_total")
+    return {
+        "recall": bool(stats.recall_truncated or recall.get("cap_hit") or total is None
+                       or int(recall.get("fetched") or 0) < total),
+        "wl": bool(stats.wl_listing_truncated),
+        "fda483": bool(stats.fda483_source_degraded),
+    }
+
+
 def _health_payload(
     *,
     health: HealthCheckResult,
@@ -4956,6 +4969,7 @@ def _health_payload(
         "health": health.to_dict(),
         "sources": _source_health_rows(stats),
         "collection_caps": dict(stats.collection_caps),
+        "listing_partial": _listing_partial(stats),
         "collect_backlog": dict(stats.collect_backlog),
         "mfds_reconcile_health": stats.mfds_reconcile_health,
         "ema_news_body": dict(stats.ema_news_body),

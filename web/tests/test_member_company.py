@@ -562,6 +562,14 @@ class StateTest(unittest.TestCase):
         got = _pure("console.log(JSON.stringify(" + json.dumps([r[0] for r in rows], ensure_ascii=False) + ".map(x => P.docKind(x)[0])));")
         self.assertEqual(got, [r[1] for r in rows])
 
+    def test_a_permit_shared_with_an_affiliate_is_summed_up_again(self):
+        got = _pure("""const it = (key, s, unmarked) => ({ permit_no: "ANDA1", name: "Yesi", unmarked, products: [{ source: "us_ndc", product_key: key, form: "TABLET", ingredients: ["A"], strengths: [s] }] });
+          const l = (own, i) => ({ country: "US", holder: "H", own, status: "active", items: [i] });
+          const st = { sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 1 };
+          P.widen(st, { foreign: { lists: [l(true, it("1-1", "5 mg/1", true)), l(false, it("2-1", "10 mg/1", false))], signals: { items: [] } } });
+          const p = st.foreign.products; console.log(JSON.stringify([p.length, p[0].products.length, p[0].unmarked, p[0].actives.map(a => a.strengths.length)]));""")
+        self.assertEqual(got, [1, 2, False, [2]])
+
     def test_the_import_alert_line_says_when_the_list_was_checked(self):
         # 249 는 수입경보에만 확인일을 준다. 483·경고서한 줄에는 날짜를 지어 붙이지 않는다
         self.assertIn('row(T("FDA 수입경보", "FDA import alerts"), alerted())', UI)

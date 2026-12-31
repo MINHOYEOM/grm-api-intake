@@ -459,17 +459,21 @@
     if (!t) return null;
     return { ko: USFORM[t.split(",")[0].toUpperCase()] || t, en: t.charAt(0) + t.slice(1).toLowerCase() };
   }
-  function overseas(x, l) {
-    var all = x.products || [], ndc = all.filter(function (p) { return p.source === "us_ndc"; }), use = ndc.length ? ndc : all, by = {}, act = [], first = use[0] || {};
+  function farActives(use) {
+    var by = {}, act = [];
     use.forEach(function (p) { (p.ingredients || []).forEach(function (n, i) {
       var k = ingrKey(n), s = strength((p.strengths || [])[i]);
       if (!k) return;
       if (!by[k]) act.push(by[k] = { name: clean(n), codes: [], unii: clean((p.ingredient_ids || [])[i]), strengths: [] });
       if (s && by[k].strengths.indexOf(s) < 0) by[k].strengths.push(s);
     }); });
+    return act;
+  }
+  function overseas(x, l) {
+    var all = x.products || [], ndc = all.filter(function (p) { return p.source === "us_ndc"; }), use = ndc.length ? ndc : all, first = use[0] || {};
     return { abroad: true, country: l.country, own: l.own, firm: clean(l.holder || first.firm), as_of: l.as_of || "",
       seq: l.country + "|" + (x.permit_no || "-" + first.product_key), permit_no: x.permit_no || "", permit_kind: clean(x.kind), holder: clean(x.permit_holder) || clean(l.holder || first.firm),
-      name: clean(x.name) || clean(x.generic) || x.permit_no || "", name_en: "", generic: clean(x.generic), actives: act, actives_en: [], excipients: [], excipients_known: true,
+      name: clean(x.name) || clean(x.generic) || x.permit_no || "", name_en: "", generic: clean(x.generic), actives: farActives(use), actives_en: [], excipients: [], excipients_known: true,
       dose: usForm(first.form), otc: { rx: "전문의약품", otc: "일반의약품" }[first.rx_otc] || "", exported: false, status: l.status, status_raw: "", ended: "",
       unmarked: x.unmarked === true, atc: clean(x.atc), approved: ymd(x.approved_on), marketed: ymd(x.marketed_on), products: use, url: official(first.url) };
   }
@@ -499,7 +503,10 @@
     (f.lists || []).forEach(function (l) { (l.items || []).forEach(function (x) {
       var p = overseas(x, l), old = by[p.seq];
       if (!p.name) return;
-      if (old) { if (old.status === p.status) old.products = old.products.concat(p.products); return; }   // 계열사 라벨이 같은 허가를 함께 쓰는 것
+      if (old) {   // 계열사 라벨이 같은 허가를 함께 쓰는 것. 성분·함량과 원 포장 표시도 합친 라벨로 다시 정한다
+        if (old.status === p.status) { old.products = old.products.concat(p.products); old.actives = farActives(old.products); old.unmarked = old.unmarked && p.unmarked; }
+        return;
+      }
       by[p.seq] = p; list.push(p);
     }); });
     var made = f.made || {}, sg = f.signals, got = (sg && sg.items) || [];

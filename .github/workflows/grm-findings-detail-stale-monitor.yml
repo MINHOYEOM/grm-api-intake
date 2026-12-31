@@ -93,7 +93,8 @@ jobs:
               lines.push('**모니터 오류** — 이번 실행은 대기열을 세지 못했습니다:');
               for (const e of r.errors) lines.push(`- ${e}`);
             } else {
-              lines.push(`- 재번역 대기(stale): **${r.stale}**행 · 잡문만 바뀌어 건너뛴 행: ${r.junk_only_skipped}`);
+              lines.push(`- 재번역 대기(stale): **${r.stale}**행 · 잡문만 바뀌어 건너뛴 행: ${r.junk_only_skipped} · 사람이 확인한 행: ${r.accepted}`);
+              if (r.accepted_but_unseen) lines.push(`- 확인 표식이 있지만 원문에 빠진 본문이 보이는 행: ${r.accepted_but_unseen}`);
               if (r.baseline) lines.push(`- 기준: ${r.baseline.date} ${r.baseline.stale}행`);
               for (const b of (r.breaches || [])) lines.push(`- \`${b.code}\` — ${b.message}`);
             }

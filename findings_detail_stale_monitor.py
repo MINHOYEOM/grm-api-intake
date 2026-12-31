@@ -20,6 +20,9 @@ breach. 기록이 3일치가 안 되면 판정하지 않는다(warming_up — �
 stale 판정 그대로). 판독이 깨져 옮길 수 없다고 사람이 정한 행은 `translations/detail_hold.json` 에 적고 `held` 로
 따로 센다 — 원문 상세가 바뀌면(md5) 보류가 풀려 다시 대기로 잡힌다.
 
+[2026-12-31] 늘어난 것이 되풀이·양식 칸뿐이라고 **사람이 확인한 행**은 `translations/detail_stale_accepted.json` 의
+표식으로 빼고 `accepted` 로 따로 센다(원문이나 저장 영문이 바뀌면 다시 센다 — `findings_detail_export.load_accepted`).
+
 계약: DB 쓰기 0. service-role 키는 보고서·로그에 넣지 않는다. 종료 코드 0 정상·warming_up / 1 breach·오류 /
 2 자격 증명 없음.
 """
@@ -39,11 +42,13 @@ PENDING_DAYS = 7
 HOLD_PATH = "translations/detail_hold.json"
 
 
-def count_stale(findings: list[dict[str, Any]], raws: list[dict[str, Any]]) -> dict[str, int]:
+def count_stale(findings: list[dict[str, Any]], raws: list[dict[str, Any]],
+                accepted: dict[str, tuple[str, str]] | None = None) -> dict[str, int]:
     """재번역 대기열 크기(순수 함수) — export 의 stale 대기열과 같은 함수."""
     import findings_detail_export as fde
-    queue, stats = fde.build_queue(findings, raws, stale_only=True)
+    queue, stats = fde.build_queue(findings, raws, stale_only=True, accepted=accepted)
     return {"stale": len(queue), "junk_only_skipped": int(stats.get("junk_only_skipped", 0)),
+            "accepted": int(stats["accepted"]), "accepted_but_unseen": int(stats["accepted_but_unseen"]),
             "stale_chars": int(stats.get("chars", 0)), "with_ko": len(findings)}
 
 
@@ -123,9 +128,10 @@ def evaluate_trend(history: list[dict[str, Any]], today: date, *, days: int = ST
 
 
 def run(findings: list[dict[str, Any]], raws: list[dict[str, Any]], history: list[dict[str, Any]],
-        today: date) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        today: date, accepted: dict[str, tuple[str, str]] | None = None
+        ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """(보고서, 새 기록) — 순수 함수(네트워크 0)."""
-    counts = count_stale(findings, raws)
+    counts = count_stale(findings, raws, accepted)
     new_history = merge_history(history, today, counts)
     trend = evaluate_trend(new_history, today)
     report = {"checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -170,13 +176,14 @@ def main(argv: list[str] | None = None) -> int:
         base = _normalize_base_url(creds[0])
         findings, raws = fde.fetch_inputs(base, creds[1], "stale")
         fresh = fde.fetch_findings(base, creds[1], "pending")
+        accepted = fde.load_accepted()
         pending = evaluate_pending(fresh, raws, today, load_holds())
     except Exception as exc:  # noqa: BLE001 — 키를 싣지 않게 예외 타입만
         report = {"status": "error", "date": today.isoformat(), "breaches": [],
                   "errors": [f"fetch failed ({type(exc).__name__})"]}
         new_history = history
     else:
-        report, new_history = run(findings, raws, history, today)
+        report, new_history = run(findings, raws, history, today, accepted)
         report["errors"] = []
         report["pending"] = pending
         if args.export_dir and int(report.get("stale") or 0) > 0:

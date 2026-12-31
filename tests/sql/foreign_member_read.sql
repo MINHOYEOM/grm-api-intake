@@ -210,7 +210,7 @@ end $$;
 -- 250 자료별 확인 시각
 create table public.mfds_permit_sync_state (job text primary key, state jsonb not null default '{}'::jsonb);
 create table public.import_alert_snapshot (alert_no text, run_date date);
-create temp table before250 as select p.oid::regprocedure::text as f, p.prosrc, p.proacl::text as acl from pg_proc p
+create temp table before250 as select p.oid::regprocedure::text as f, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) as acl from pg_proc p
   where p.pronamespace = 'public'::regnamespace and p.proname like 'foreign\_%';
 \ir ../../web/migrations/250_foreign_source_checks.sql
 \ir ../../web/migrations/250_foreign_source_checks.sql
@@ -249,7 +249,7 @@ end $$;
 \ir ../../web/migrations/rollback/250_foreign_source_checks_down.sql
 do $$ begin
   assert not exists (select f, prosrc, acl from before250 except
-                     select p.oid::regprocedure::text, p.prosrc, p.proacl::text from pg_proc p where p.pronamespace = 'public'::regnamespace), 'back to 249';
+                     select p.oid::regprocedure::text, p.prosrc, (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a) from pg_proc p where p.pronamespace = 'public'::regnamespace), 'back to 249';
   assert to_regprocedure('public.foreign_source_checks()') is null, 'dropped';
 end $$;
 \ir ../../web/migrations/rollback/249_foreign_member_read_down.sql

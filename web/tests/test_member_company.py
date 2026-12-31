@@ -224,7 +224,7 @@ class SourceTextTest(unittest.TestCase):
         # 방문 통계·오류 기록으로 나갈 길이 없고, 브라우저에 두는 것은 마지막으로 불러온 때뿐이다.
         self.assertEqual(set(re.findall(r"localStorage\.\w+\(([^)]*)\)", UI)), {'"grm-mc-at"', '"grm-mc-at", v'})
         self.assertEqual(sorted(re.findall(r"\bmark\(([^)]*)\)", UI)), sorted(["v", "", "", "s.loaded", '""']))
-        for word in ("document.title", "sendBeacon", "gtag", "dispatchEvent", "GRM_PET", "grmTrack", "sessionStorage", "location.search", "new Error"):
+        for word in ("document.title", "sendBeacon", "gtag", "dispatchEvent", "GRM_PET", "grmTrack", "location.search", "new Error"):
             self.assertNotIn(word, UI, word)
 
     @unittest.skipUnless(shutil.which("node"), "node 없음")
@@ -1440,6 +1440,7 @@ class RegisterScreenTest(unittest.TestCase):
           const o = []; ask("예시"); o.push(ask(), ask()); m.set("a", JSON.stringify({q: "예시", at: Date.now() - 31 * 6e4})); o.push(ask(), m.size); m.set("a", "{"); o.push(ask());
           process.stdout.write(JSON.stringify(o));""", capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(json.loads(got.stdout or "null"), ["예시", "", "", 0, ""], got.stderr[-600:])
+        self.assertEqual(set(re.findall(r"sessionStorage\.\w+\((\w+)", UI)), {"ASK"})
         self.assertEqual(UI.count("sessionStorage."), 3)                       # ask 안에서만 쓴다
         self.assertIn("if (company) ask();", UI)                                # 이미 등록한 회원이면 버린다
         self.assertIn('if (user) { ask(); added = told1 = ""; }', UI)            # 로그아웃하면 지운다

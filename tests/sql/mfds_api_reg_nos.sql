@@ -1,7 +1,8 @@
--- 별도 빈 테스트 DB 에서만 실행한다. 248 을 시험한 자리(member_signal_own_unplaced.sql)에 249 를 얹는다. 업체·문서는 지어낸 것이다.
--- 249 ⑤: 원료의약품 등록번호 정리 함수와, 248 의 원료 처분 판정이 그 함수를 쓰는지. 다른 줄은 한 글자도 바뀌지 않는다.
+-- 별도 테스트 DB 에서만 실행한다. member_signal_own_unplaced.sql 을 끝낸 그 DB(248 까지 올린 자리)에 이어서 부른다 — 사슬을 다시 쌓지 않는다(작업 10분 상한).
+-- 249 ⑤: 원료의약품 등록번호 정리 함수와, 248 의 원료 처분 판정이 그 함수를 쓰는지. 다른 줄은 한 글자도 바뀌지 않는다. 업체·문서는 지어낸 것이다.
 \set ON_ERROR_STOP on
-\ir member_signal_own_unplaced.sql
+select t.ok(position('own_unplaced as (' in pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure)) > 0, '248 까지 올린 자리');
+create temp table f8 as select unnest(array['홀로제약', '맡김제약', '이웃제약', '영국제약', '가상제약', '예시제조', '무균제약']) as f;
 
 -- 원료 처분 판정: 영문 두 글자 번호만 있는 처분을 하나 더 둔다(248 은 '원료의약품' 이라는 말이 없으면 놓친다)
 create temp table d9 (id text, kind text, firm text, scopes text[], title text);

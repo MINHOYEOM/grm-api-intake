@@ -134,9 +134,6 @@ jobs:
           # 248 의약외품·DMF 저장층 — 222 위에 혼자 얹는다(다른 함수를 고치지 않는다)
           sudo -u postgres createdb mfds_quasi_dmf_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_quasi_dmf_test -f tests/sql/mfds_quasi_dmf.sql
-          # 249 ⑤ 원료의약품 등록번호 정리 — 248 을 시험한 자리에 얹어, 원료 처분 판정만 바뀌는지 본다
-          sudo -u postgres createdb mfds_api_reg_test
-          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_api_reg_test -f tests/sql/mfds_api_reg_nos.sql
           # 244 적합판정서에 잇는 GMP 고시 — 243 까지 시험한 자리에 얹는다. 알림 메일에 나가지 않는지도 본다
           sudo -u postgres createdb member_gmp_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_gmp_test -f tests/sql/member_signal_gmp_notice.sql
@@ -158,6 +155,8 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_unplaced_test -f tests/sql/member_signal_own_unplaced.sql
           sudo -u postgres psql -X -At -d member_unplaced_test -c 'select j from t.mail' > /tmp/mail_unplaced.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_unplaced.json --own-unplaced
+          # 249 ⑤ 원료의약품 등록번호 정리 — 248 을 시험한 그 DB 에 이어서(사슬을 다시 쌓지 않는다). 원료 처분 판정만 바뀌는지 본다
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_unplaced_test -f tests/sql/mfds_api_reg_nos.sql
           # 재적용 순서 확인문: 모두 올린 자리는 모두 '맞음', 239 만 다시 올리면 '겹침', 236 만 다시 올리면 '빠짐'
           order() { sudo -u postgres psql -X -At -F ' ' -v ON_ERROR_STOP=1 -d member_makers_test -f web/migrations/checks/member_signal_order.sql; }
           again() { sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d member_makers_test -f "$1"; }

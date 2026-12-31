@@ -133,6 +133,17 @@ AUTHENTICATED_RPCS = {
     "public.mfds_dmf_for_firm(text, integer, integer)",
     # Member alert mail status: the caller's own rows only (auth.uid()), read only. Definer to join signal titles.
     "public.member_alert_status()",
+    # 249 foreign permit screens (members only, public source, read only): firm search, permits, made-by-label products,
+    # counts and signals. Only auto/confirmed links leave the functions; candidates and evidence notes do not.
+    "public.foreign_firm_search(text, integer)",
+    "public.foreign_permit_items(text, text, integer, integer, text)",
+    "public.foreign_made_items(text, text, integer, integer)",
+    "public.foreign_firms_for_entp(text)",
+    "public.foreign_firm_find(text, integer)",
+    "public.foreign_counts_for_entp(text)",
+    "public.foreign_items_for_entp(text, text, text, integer, integer, text)",
+    "public.foreign_signals_for_entp(text, integer, integer)",
+    "public.foreign_signals_for_firm(text, text, integer, integer)",
 }
 
 # Existing gaps from both migration histories. Full signatures and migration names

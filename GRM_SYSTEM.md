@@ -330,7 +330,7 @@ flowchart TD
 - `grm-findings-taxonomy-drift.yml` — 라이브 분류(category_code)가 현행 분류기와 어긋난 행 수를 매주 재측정(적용은 사람이 별도 dispatch). 이슈 `[taxonomy-drift] 라이브 분류가 현행 분류기와 어긋나 있습니다`.
 - `grm-schedule-catchup.yml`(2026-11-24 신설, `schedule_catchup.py`) — **예약 지각 보완기.** 중요 예약 워크플로 6개(일일 수집·483 전문 소급·483/WL 본문 회수·배치 PR 워치독·델타 브릿지·발행 감시 — `TARGETS`)가 '예정 시각 + 허용 지각' 안에 안 돌았으면 예약과 같은 인자로 dispatch 한다. 깨우는 경로는 자기 cron(30분) + workflow_run(GRM CI·운영 워크플로 3개) — 예약 하나에만 기대지 않는다. 슬롯 이후 실행이 있으면 아무것도 안 함(멱등)·새 cron 이 main 에 들어오기 전 슬롯은 판정하지 않음(시행 시각은 워크플로 파일의 커밋 이력에서 읽음)·보완 기한 지난 슬롯은 손대지 않음. www.fda.gov 계열(수집·전문 소급·본문 회수 — `FDA_FETCH_MODULES` 를 부르는 것)은 한 틱에 1개만·FDA 실행이 진행 중이면 0개(다음 틱), 진행 중 판정은 보완 대상 밖 FDA 작업(`FDA_NEIGHBORS`)도 본다. 수집은 시험이 아니라 본 수집으로 보완하고, 12시간 안 dispatch(사람 수동·보완기 본 수집 포함) 1건이면 보완 안 함. 봇이 띄운 수집은 `workflow_run` 을 깨우지 못하므로, 성공하면 뒤따르는 작업(`FOLLOW_UPS`)을 다음 실행 때 한 번씩 dispatch 한다. 늦게 온 예약 수집은 오늘(KST) 그 회차의 본 수집이 이미 성공했으면 `grm-intake.yml` 의 `gate` 잡이 '이미 수집됨'을 요약에 남기고 초록으로 끝낸다(월요일 KST 제외, 확인 실패 시 그대로 수집). 단순 지각·보완 기동은 로그와 실행 요약에만 남고 초록이다. 고장(누락 기한 `miss_min` 까지 본실행 없음·보완 실행 실패·dispatch 실패·비활성)만 빨강 + 이슈 `GRM 예약 지각 보완기 경보`(`automation-failure`)에 슬롯별 댓글 1회(누락이 이어지면 하루 1회). 대상 cron·FDA 계열 분류가 실제 워크플로와 어긋나면 `tests/test_schedule_catchup.py` 가 실패.
 - `grm-schedule-failure-issue.yml`(2026-12-24 신설) — 예약 작업 19개가 맨 끝에 부르는 공통 작업. 예약 실행이 실패·취소·시간 초과면 이슈 `[예약 작업 실패] <작업 이름>`(라벨 `automation-failure`)을 하나 열고, 다음 예약 실행이 성공하면 닫는다. 계속 실패하면 20시간에 한 번만 댓글을 단다. 이슈에는 로그 내용을 옮기지 않는다. 알림 없는 예약 작업이 새로 생기면 `tests/test_schedule_failure_issue.py` 가 잡는다.
-- `grm-stranded-batch-pr.yml`(신설) — 초록인 일일 번역 배치 PR 이 3시간 넘게 안 머지되면 PAT 로 자동 머지, 검사 실패·충돌·outbox 잔류는 이슈로만. 이슈 `일일 번역 배치 PR 방치 — 검사 실패 또는 충돌`.
+- `grm-stranded-batch-pr.yml`(신설) — 초록인 일일 번역 배치 PR 이 3시간 넘게 안 머지되면 PAT 로 자동 머지, 검사 실패·충돌·outbox 잔류는 이슈로만. 이슈 `일일 번역 배치 PR 방치 — 검사 실패 또는 충돌`(방치·판정 보류가 0건이면 자동으로 닫음). 초록 = 워크플로·이름별 최신 검사가 모두 `success`·`skipped` 이고 `test` 가 `success`. 까닭이 무엇이든 마지막 검사 뒤 유예의 두 배가 지나도 머지하지 못하면 같은 이슈로 알린다.
 - `grm-db-backup.yml` 실패 이슈(신설) — 주간 암호화 DB 백업(행 수 대조 검증) 실패 시 표면화. 이슈 `GRM DB 백업 실패`.
 - `grm-findings-backfill-fetch.yml` backfill-fetch 3연속 실패 이슈(신설) — 483/WL 백필 fetch 가 스케줄 실행에서 3회 연속 실패(예: 리딩룸 봇차단)하면 표면화. 이슈 `GRM Findings Backfill Fetch 연속 실패`.
 - `grm-findings-search-cache-health.yml` — 검색 캐시 daily 갱신(pg_cron 03:10·20·30·40 UTC, 4배치×60행 — 151)이 매일 살아 있는지 본다(`findings_search_cache_health.py`, service_role 전용 `findings_search_cache_job_status()`). 최근 실행 실패·26시간 성공 없음·신선 행 부족이면 전용 라벨 `findings-search-cache-health` 이슈(→ 운영 센터 infra 업무). 11-11·12 갱신이 2분 한도에 걸려 194행 전부 롤백된 뒤 신설 — 갱신은 이제 배치마다 커밋돼 한 번 실패에 배치 하나만 잃는다.
@@ -680,6 +680,7 @@ grm-api-intake/
 ├─ partial_detail_map.py          # 483 구체 내용 "원문 일부" 대상 표 — content_completeness.partial_detail_notice 판정을 관찰 번호→지적 id 로 옮겨 web/data/partial_detail_findings.json 에 적는다(관리자 SQL 로 뽑은 행 입력)
 ├─ backfill_raw_signals_modality.py  # raw_signals.modality 빈칸을 수집기와 같은 compute_modality 로 소급(빈칸만·근거 없으면 그대로·dry 기본)
 ├─ link_mfds_signal_products.py    # 회수·처분 ↔ 허가 제품 연결 채우기(223) — 기본 미리보기, 허가 자료(222)에 없는 코드만 --max-lookups 만큼 조회, 다시 돌리면 남은 것부터. 매일 수집이 성공하면 grm-mfds-signal-products.yml 이 이어 돈다(변수 GRM_MFDS_SIGNAL_LINK_AUTO, 줄 grm-db-heavy, 223·227 없으면 아무것도 안 함). 허가정보 API 에 없는 원료의약품·의약품안전나라에서도 못 찾는 코드는 두 번 물어 같은 답이면 mfds_item_unlisted 에 날짜와 남기고(확인했으나 찾지 못함, 오류 아님) 30일 뒤 다시 묻는다. 수집의 grm-intake-counts 에서 회수·처분 원천이 오류 없을 때만 확인 시각(signal_link)을 올린다. 끝에 허가 회사의 회원 화면에 나오지 않는 회수·처분을 센다(248)
+├─ record_fda_checks.py            # FDA 483·경고서한·회수의 확인을 마친 시각을 자료별로 남긴다(250). grm-intake.yml 이 수집 끝에 부르고 health JSON 만 본다. 오류·일부만 읽음·저장 실패·기간이 빈 때는 앞의 시각을 둔다
 ├─ hc_inspection_migration_check.py # HC 실사 DB(DHPID) 중단·복구 감시(공식 안내 페이지의 중단 공지·GMP 링크·응답)
 ├─ findings_review_queue.py        # needs_review 큐 나이 측정 + 사람 판정 적용(grm-findings-review-queue·-decide)
 ├─ findings_exclude.py            # 지적 아님(not_finding, migration 183) 명단 파일 미리보기·적용(grm-wl-findings-fix mode=exclude, apply 기본 false)
@@ -694,6 +695,7 @@ grm-api-intake/
 ├─ fda_import_alert_relay.py       # 수입경보 PC 중계 — 러너에서 FDA accessdata가 막혀(404) 한국 PC에서 받아 올린다(워크플로 cron 꺼짐)
 ├─ collect_fda_citations.py        # FDA Data Dashboard 실사 지적 조항 수집 → fda_inspection_citations(133), Supabase 직행·Notion 무접촉
 ├─ collect_deficiency_examples.py  # 실사 지적 사례(업체명 없음) 수집 — 일본 PMDA 연차보고서 별첨·영국 MHRA GMP 지적 원자료(134)
+├─ run_artifact.py                # 최근 실행 가운데 아티팩트가 실제로 있는 가장 새 것에서 받는다(건너뛴 예약 실행은 빈 채로 success). 새 규제 연결·완전성 일보가 쓴다
 ├─ schedule_catchup.py            # 예약 지각 보완기 — 중요 예약 워크플로가 예정+허용 지각 안에 안 돌면 같은 인자로 dispatch·경보(grm-schedule-catchup)
 ├─ site_error_watch.py             # 사이트 오류 징후 일일 감시 — Cloudflare 5xx·404 급증·배포 실패 → 경보 이슈(grm-site-error-watch, 기본 꺼짐)
 ├─ grm_handoff.py                 # handoff 멱등성
@@ -709,7 +711,7 @@ grm-api-intake/
 ├─ publish_watchdog.py              # 워치독 자가 복구 판정(기동 멱등·상한 / 경보 조건) — 순수 함수
 ├─ publish_trigger.py               # 발행 머지 판정 — main 배포 커밋 제목이 발행(squash·rebase `publish(web)`·일반 머지 `…/publish/brief-날짜`)인가 → grm-newsletter-send 의 trigger-gate(11-25)
 ├─ fda_body_coverage.py             # 발행 전 FDA 카드 본문 결손 점검(483·WL·회수 건수·비율·임계 → ok/recover/alert) + handoff 상태 조회 — 판정 순수 함수
-├─ verify_published_sources.py     # 발행 카드 ↔ 원문 대조(네트워크 검증층 — 수집 실패로 인한 누락 탐지; 범위 밖으로 뺀 483 은 발행 격차로 세지 않음, 11-09)
+├─ verify_published_sources.py     # 발행 카드 ↔ 원문 대조(네트워크 검증층 — 수집 실패로 인한 누락 탐지; 발행 뒤에 추가된 지적은 참고로만 적고, 범위 밖으로 뺀 483 은 발행 격차로 세지 않음, 11-09)
 ├─ assemble_regression_guard.py    # 재조립 회귀 가드(발행본 대비 카드 소실·값 되돌림 판정) — `--carry-published-facts` 로 발행 뒤 정정한 facts 를 재조립이 되돌리지 않게 유지, grm-web-publish 는 `--carry-only` 로 호출(11-09)
 ├─ verify_gmp_redaction_guard.py   # GMP 지적 표 가림막 가드 회귀 코퍼스 실측(가드 on/off 산출 지문 대조 — §6.2 GMP-REDACTION)
 ├─ grm_findings.py                 # [FIND-1] 스키마 계약·taxonomy·validator·SQLite DDL
@@ -882,6 +884,8 @@ grm-api-intake/
 │  ├─ migrations/246_foreign_permit_store.sql # (미적용) 해외 허가 제품·회사·국내 회사 잇기 표와 미국 라벨의 제조소 표(나라가 늘어도 source 만 더한다). 읽기 함수는 화면을 만들 때 회원에게 연다
 │  ├─ migrations/247_member_firm_makers.sql # (미적용) 허가 제품이 없는 제조사를 회원 회사로 — 회사 찾기(member_firm_search)에 유효한 GMP 적합판정서의 업체와 사람이 확인한 제조소 명단(표 member_firm_extra, 삼성바이오로직스·비티젠. 옛 이름으로도 찾는다)을 더하고, 제조소·판정서·맡은 제품을 주는 member_firm_sites 를 두고, GMP 고시(244)의 허가 제품 조건을 뺀다. 244·230 을 다시 적용하면 이어서 실행한다. 시험 tests/sql/member_firm_makers.sql. 되돌리기 rollback/247_…
 │  ├─ migrations/248_member_signal_own_unplaced.sql # (미적용) 등록 회사가 받은 회수·처분이 제품·범위 어느 갈래에도 걸리지 않으면 회사 단위로 반드시 싣는다(reach unplaced, 회사 전체 처분 아님). 원료의약품 처분에는 reach api. 점검 함수 member_signal_own_missing(허가 회사의 회원 목록에 없는 회수·처분의 문서 번호, 서비스 키만). 245·247 앞뒤 어느 때 올려도 같다. 시험 tests/sql/member_signal_own_unplaced.sql. 되돌리기 rollback/248_…
+│  ├─ migrations/249_foreign_member_read.sql # (미적용) 해외 허가 제품 화면이 읽는 회원용 함수 — 246 읽기 함수 4개를 회원에게 열고, 국내 회사별 개수·허가 목록·해외 시그널(회수는 번호로 이어진 제품, 483·경고서한은 이름이 완전히 같은 회사, 수입경보는 확인된 시설)을 더한다
+│  ├─ migrations/250_foreign_source_checks.sql # (미적용) 249 의 해외 시그널 답에 자료별 확인 시각(checked)을 더한다 — FDA 483·경고서한·회수는 수집 끝에 record_fda_checks.py 가 목록을 끝까지 읽고 저장까지 된 때만 적고, 수입경보는 매일 스냅샷 날짜를 쓴다
 │  ├─ migrations/251_mfds_quasi_dmf.sql # (초안·미적용) 의약외품 허가 품목 mfds_quasi_item·원료의약품 등록 mfds_dmf 저장층과 넣기·판 닫기(service_role). 회원 읽기 mfds_quasi_items_for_firm(의약품 목록과 같은 모양 + kind quasi)·mfds_quasi_item_detail·mfds_dmf_for_firm(신청인 업체 키가 같은 것만). 원료의약품 등록번호 정리 mfds_api_reg_nos(본체+가지번호, 영문 두 글자까지)를 두고 248 의 원료 처분 판정이 이것을 쓴다(목록 함수의 그 한 자리만, 248 뒤). 회원 화면: 제품 탭의 의약품·의약외품 묶음(의약외품 50개까지), 그 아래 등록한 원료(DMF). 의약품 허가가 없는 회사는 제품 탭을 그리지 않는다. 받기 도구는 키가 통한 뒤. 되돌리기 rollback/251_…
 │  ├─ migrations/checks/member_signal_order.sql # 회원 시그널 migration(236~248)을 다시 적용할 때의 순서와, 빠지거나 겹친 것을 찾는 읽기 전용 확인문
 │  ├─ migrations/230_member_signal_pub_cache.sql # 공개된 글이 있는 식약처 원문 표(mfds_signal_pub, findings 줄 트리거가 넣기·숨김·되살림·번역·지우기마다 그 원문을 다시 셈) + member_firm_search 가 raw_signals·findings 대신 그 표를 읽음 + 실사 지적 업체 키 색인. 시험 tests/sql/member_signal_pub_cache.sql(+_cold: DB 재시작·캐시 비운 뒤 첫 호출 디스크 읽기)

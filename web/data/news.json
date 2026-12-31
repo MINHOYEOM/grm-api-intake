@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-30",
+ "measured_on": "2026-12-31",
  "window_days": 60,
  "totals": {
-  "items": 483
+  "items": 496
  },
  "by_source": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "v": "MFDS",
-   "c": 85
+   "c": 95
   },
   {
    "v": "Federal Register",
-   "c": 64
+   "c": 68
   },
   {
    "v": "ECA Academy",
@@ -35,11 +35,11 @@
    "c": 18
   },
   {
-   "v": "WHO",
-   "c": 17
+   "v": "MHRA Inspectorate",
+   "c": 16
   },
   {
-   "v": "MHRA Inspectorate",
+   "v": "WHO",
    "c": 16
   },
   {
@@ -48,6 +48,13 @@
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Proposed Rule",
+   "published_date": "2026-12-30",
+   "title": "Kemin Industries, Inc., Filing of Food Additive Petition (Animal Use)",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/30/2026-26555/kemin-industries-inc-filing-of-food-additive-petition-animal-use"
+  },
   {
    "source": "MFDS",
    "source_kind": "guidance-industry",
@@ -61,6 +68,97 @@
    "published_date": "2026-12-30",
    "title": "마이크로니들 의약품 품질 시험방법 정보자료집",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16082"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "바이오의약품 원료물질 제조 및 품질 인증 제출자료 안내서",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16090"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "의약품 발암성시험 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16084"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "의약품 허가 후 제조방법 변경관리 질의응답집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16089"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "의약품의 생식발생독성 평가 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16087"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "합성 올리고뉴클레오티드 의약품 비임상 자료 개발 정보집",
+   "official_url": "https://www.mfds.go.kr/brd/m_218/view.do?seq=33740"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "합성 펩타이드 의약품 비임상 자료 개발 정보집",
+   "official_url": "https://www.mfds.go.kr/brd/m_218/view.do?seq=33739"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-30",
+   "title": "항체-약물 복합체(ADC) 비임상 자료 개발 정보집",
+   "official_url": "https://www.mfds.go.kr/brd/m_218/view.do?seq=33738"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-30",
+   "title": "의약품 허가특허연계제도 민원업무 편람",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15330"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-30",
+   "title": "「바이오의약품 원료물질 및 원료의약품의 수입절차 특례 등에 관한 규정」 제정고시(식품의약품안전처고시 제2026-98호)",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15231"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-30",
+   "title": "바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법 시행규칙",
+   "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=293757&efYd=20261231"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-29",
+   "title": "Chemistry, Manufacturing, and Controls Requirements for Investigational Allergenic Products Used To Diagnose or Treat Food Allergy; Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/29/2026-26383/chemistry-manufacturing-and-controls-requirements-for-investigational-allergenic-products-used-to"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-29",
+   "title": "Determination That GLUMETZA (Metformin Hydrochloride Extended-Release) Oral Tablets, 500 Milligrams and 1000 Milligrams Have Not Been Withdrawn From Sale for Reasons of Safety or Effectiveness",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/29/2026-26377/determination-that-glumetza-metformin-hydrochloride-extended-release-oral-tablets-500-milligrams-and"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-29",
+   "title": "Determination That URSO 250 (Ursodiol) Tablet, 250 Milligrams, and URSO FORTE (Ursodiol) Tablet, 500 Milligrams, Were Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/29/2026-26386/determination-that-urso-250-ursodiol-tablet-250-milligrams-and-urso-forte-ursodiol-tablet-500"
   },
   {
    "source": "MFDS",
@@ -3421,13 +3519,6 @@
    "published_date": "2026-11-02",
    "title": "제네릭의약품 품질심사 주요 보완사례집",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15992"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-31",
-   "title": "Invitation to a Webinar on managing reportable changes",
-   "official_url": "https://extranet.who.int/prequal/news/invitation-webinar-managing-reportable-changes"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {#- [회원 기능 구역 2026-12-31] 첫 화면의 검색 옆(넓은 화면)·검색 아래(좁은 화면). GRM_MEMBER_COMPANY 가 켜진 빌드에서만.
     로그인 전과 등록 전은 같은 안내(.mb-g, 서버가 그린다), 등록한 회원은 회사 이름과 다가오는 기한·처분, 최근 회수·처분 최대 세 줄(.mb-m, member-home.js 가 채운다).
     보일 것이 없거나 읽지 못하면 아무것도 보이지 않는다. 로그인 흔적이 있는 브라우저는 바로 아래 한 줄이 첫 그림 전에 안내를 가리고 자리만 잡는다.
-    grm-mc-home 은 지난번에 보인 줄 수(0~3)뿐이다 — 좁은 화면에서 아래 내용이 밀리지 않게 자리를 잡는 데만 쓴다. 처음 여는 브라우저(값 없음)는 세 줄 자리를 잡는다. 답이 왔을 때 구역이 이미 보이면 잡아 둔 높이를 그대로 둔다(member-home.js 의 held). -#}
+    grm-mc-home 은 지난번에 보인 줄 수(0~3, 등록 전 안내면 g)뿐이다 — 좁은 화면에서 아래 내용이 밀리지 않게 자리를 잡는 데만 쓴다. 처음 여는 브라우저(값 없음)는 세 줄 자리를 잡는다. 답이 왔을 때 구역이 이미 보이면 잡아 둔 높이를 그대로 둔다(member-home.js 의 held). -#}
 {% set b = member_intro.banner %}
 <div class="mb" id="grm-mb" data-files="{% for name, ver in member_assets if name.endswith(('-data.js', '-source.js', '-local.js', '-sample.js')) %}{% if not loop.first %} {% endif %}/assets/{{ name }}?v={{ ver }}{% endfor %}">
   <div class="mb-a mb-g">
@@ -12,7 +12,7 @@
   <section class="mb-a mb-m" aria-labelledby="grm-mb-n"><div class="mb-h"><b id="grm-mb-n"></b><a href="{{ rel_root }}me/index.html">{{ b.see }}</a></div><ul></ul></section>
 </div>
 <script>
-(function(){try{if(localStorage.getItem("grm-public-auth-v1")){var n=localStorage.getItem("grm-mc-home");document.getElementById("grm-mb").className="mb is-wait is-n"+(/^[0-3]$/.test(n)?n:3);}}catch(e){}})();
+(function(){try{if(localStorage.getItem("grm-public-auth-v1")){var n=localStorage.getItem("grm-mc-home");document.getElementById("grm-mb").className="mb is-wait"+(n==="g"?"":" is-n"+(/^[0-3]$/.test(n)?n:3));}}catch(e){}})();
 </script>
 <style>
 .mb{display:grid;word-break:keep-all;font-family:var(--sans);color:var(--body);min-width:0}

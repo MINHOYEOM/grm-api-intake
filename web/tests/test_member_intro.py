@@ -217,7 +217,7 @@ class HomeStateTest(unittest.TestCase):
     def test_on_a_phone_a_late_answer_does_not_move_the_page(self):
         def go(n, rows=self.ROWS, reg=self.REG, top=400, **kw):
             seen = {"grm-mc-home": n} if n else {}
-            a = self.run_js({**self.AUTH, **seen}, "mb is-wait is-n" + (n or "3"), {"id": "u"}, reg, rows, narrow=True, top=top, **kw)["a"]
+            a = self.run_js({**self.AUTH, **seen}, "mb is-wait" + ("" if n == "g" else " is-n" + (n or "3")), {"id": "u"}, reg, rows, narrow=True, top=top, **kw)["a"]
             return [a[0], a[1], len(a[2]), a[3]]
         self.assertEqual(go("3"), ["mb is-member is-n3", "예시제약", 3, "3"])
         self.assertEqual(go("1"), ["mb is-member is-n1", "예시제약", 1, "3"])     # 잡아 둔 자리만큼. 다음에 열 때 세 줄
@@ -225,13 +225,14 @@ class HomeStateTest(unittest.TestCase):
         self.assertEqual(go("0"), ["mb is-none", "", 0, "3"])
         self.assertEqual(go("3", rows=()), ["mb is-member is-n3", "예시제약", 0, "0"])
         self.assertEqual(go("3", fail=True), ["mb is-wait is-n3", "", 0, "3"])
-        self.assertEqual(go("3", reg=None), ["mb is-guest is-n3", "", 0, None])
+        self.assertEqual(go("3", reg=None), ["mb is-guest is-n3", "", 0, "g"])
+        self.assertEqual(go("g", reg=None), ["mb is-guest", "", 0, "g"])          # 등록 전이면 다음부터 안내 높이만 잡는다
         for n in ("1", "0", None):                                               # 아직 화면 아래에 있으면 다 보인다
             self.assertEqual(go(n, top=900), ["mb is-member", "예시제약", 3, "3"])
 
     def test_visitors_and_unregistered_members_see_the_same_box(self):
         for user in (None, {"id": "u"}):
-            self.assertEqual(self.run_js({**self.AUTH, "grm-mc-home": "3"}, "mb is-wait is-n3", user)["a"][:4], ["mb is-guest", "", [], None])
+            self.assertEqual(self.run_js({**self.AUTH, "grm-mc-home": "3"}, "mb is-wait is-n3", user)["a"][:4], ["mb is-guest", "", [], "g"])
 
     def test_sign_in_and_sign_out_on_the_page(self):
         r = self.run_js({}, "mb", {"id": "u"}, self.REG, self.ROWS, after="chan.onmessage({data: {event: 'SIGNED_IN'}}); await tick(); out.b = now(); tell(null); out.c = now();")

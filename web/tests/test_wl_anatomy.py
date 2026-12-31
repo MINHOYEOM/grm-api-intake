@@ -281,5 +281,27 @@ class KoreanAbbreviationTest(unittest.TestCase):
         self.assertGreater(seen, 500)
 
 
+class RequestBlockOnPage(unittest.TestCase):
+    """나눈 글이 화면에서 사라지지 않는다 — 요구가 한 문장뿐이면 목록 없이 머리 문장만 남는다."""
+
+    def _block(self, requests: list[dict]) -> str:
+        import jinja2
+        src = (WEB_DIR / "templates" / "findings_doc.html").read_text(encoding="utf-8")
+        block = src[src.index("{%- if an.request_head %}"):src.index("{%- elif an %}")]
+        env = jinja2.Environment(autoescape=True)
+        env.globals["_"] = lambda s: s
+        return env.from_string(block).render(an={"request_head": "이 서한에 대한 회신으로 규격 목록을 제출하라.", "requests": requests})
+
+    def test_single_sentence_request_is_shown(self):
+        out = self._block([])
+        self.assertIn("규격 목록을 제출하라.", out)
+        self.assertNotIn("<ul>", out)
+
+    def test_list_request_is_shown_with_items(self):
+        out = self._block([{"text": "시정 계획."}])
+        self.assertIn("규격 목록을 제출하라.", out)
+        self.assertIn("<li>시정 계획.</li>", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -244,10 +244,11 @@
             {%- if it.request %}<div class="fd-part fd-req"><span class="fd-lab">{{ _('FDA 요구사항') }}</span><p>{{ it.request }}</p></div>{% endif %}
           </div>
           {%- endfor %}
-          {%- if an.requests %}
+          {#- 요구가 한 문장뿐이면 목록은 비고 머리 문장에 다 담긴다 — 머리로 판정한다(목록으로 보면 글이 사라진다). -#}
+          {%- if an.request_head %}
           <div class="fd-part fd-req"><span class="fd-lab">{{ _('FDA 요구사항') }}</span>
             <p>{{ an.request_head }}</p>
-            <ul>{% for r in an.requests %}<li{% if r.sub %} class="fd-sub"><span class="fd-o" aria-hidden="true">o </span>{% else %}>{% endif %}{{ r.text }}</li>{% endfor %}</ul>
+            {% if an.requests %}<ul>{% for r in an.requests %}<li{% if r.sub %} class="fd-sub"><span class="fd-o" aria-hidden="true">o </span>{% else %}>{% endif %}{{ r.text }}</li>{% endfor %}</ul>{% endif %}
           </div>
           {%- endif %}
           {%- elif an %}

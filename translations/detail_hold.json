@@ -31,8 +31,8 @@
  },
  {
   "finding_id": "finding-9ccc6442fdcf62867b652e2c",
-  "detail_text_md5": "b7d434f4af8edaaff00b23cd2f48ef72",
-  "reason": "앞부분을 읽을 수 없고 뒤에는 다른 관찰의 글이 붙어 있음"
+  "detail_text_md5": "b1238f6524c31eb8caeb6fbb1b82611f",
+  "reason": "글자층이 깨져 읽을 수 없음"
  },
  {
   "finding_id": "finding-06e4b7f4ae91c1016685b99e",
@@ -128,5 +128,90 @@
   "finding_id": "finding-e781909f84bb3268f3162d9f",
   "detail_text_md5": "60ddbfef2567bbf5954b7223361b6e4a",
   "reason": "원문 상세가 양식 칸뿐이라 비움(지적 문장은 표제에 온전함)"
+ },
+ {
+  "finding_id": "finding-f1c4ed0b94e166f640f547dd",
+  "detail_text_md5": "f1f9a9d4ec2c0f1ebc3a4336294c382c",
+  "reason": "양식 칸과 머리글만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-fa4b7f9cd8e9231defcfa19a",
+  "detail_text_md5": "8dccb1e8f754900452ea056013202ef4",
+  "reason": "양식 칸과 머리글만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-8b99f9128bb1d4810333dba3",
+  "detail_text_md5": "8fbae6f0c187e35fa341a7e49fe1fc1d",
+  "reason": "양식 칸과 머리글만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-2497df9e9ca814208886f118",
+  "detail_text_md5": "8fbae6f0c187e35fa341a7e49fe1fc1d",
+  "reason": "양식 칸과 머리글만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-7d754be01b07b0b731d1e3e7",
+  "detail_text_md5": "34818b0f37e24c849737c62b43f8a7db",
+  "reason": "양식 칸과 머리글만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-424d0cb5de5be0177ecac6a5",
+  "detail_text_md5": "b78fa06933c0a2c6743f213897d032ea",
+  "reason": "양식 칸과 머리글만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-6b68df3fc5ec0c370fc7a048",
+  "detail_text_md5": "9ac1aa44bbc86b44a4378829b37974b8",
+  "reason": "서명란만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-37ea65cee7c57bd24b0ba857",
+  "detail_text_md5": "3d655250bf82ecab4994973739307394",
+  "reason": "서명란만 있고 관찰 내용이 없음"
+ },
+ {
+  "finding_id": "finding-9384f8706ad920fcc9e83749",
+  "detail_text_md5": "a098f6d84fa127672fb1772df62be7dd",
+  "reason": "문장부호 조각만 있음"
+ },
+ {
+  "finding_id": "finding-7d8bcccb3f7e0396de6d7431",
+  "detail_text_md5": "5ae66c7705fafb51137fc023276fb20a",
+  "reason": "'구체적으로,' 한 낱말만 있고 내용이 없음"
+ },
+ {
+  "finding_id": "finding-d5dc49659be79ebcc6c38cf1",
+  "detail_text_md5": "9622b6284aa7e1171ed563c0093408c2",
+  "reason": "다음 시스템 제목만 있음"
+ },
+ {
+  "finding_id": "finding-95199fbb2b4ca9fb00134d00",
+  "detail_text_md5": "d53909fdbabfa9210e99c162d1e9343b",
+  "reason": "양식 안내문만 있음"
+ },
+ {
+  "finding_id": "finding-9fd8bae5363fbd220deee873",
+  "detail_text_md5": "7fb6f8ffe89cd6641b8359cb42223ac7",
+  "reason": "앞뒤가 잘린 조각이라 뜻을 알 수 없음"
+ },
+ {
+  "finding_id": "finding-76ce772021aa107bdf54b88a",
+  "detail_text_md5": "49a87ea53631ba2848bcfd8b65ac94e2",
+  "reason": "앞뒤가 잘린 조각이라 뜻을 알 수 없음"
+ },
+ {
+  "finding_id": "finding-272609c4c0b5d7e5fd18d90a",
+  "detail_text_md5": "9c9ed906872193e6f0739ce197417129",
+  "reason": "앞뒤가 잘린 조각이라 뜻을 알 수 없음"
+ },
+ {
+  "finding_id": "finding-6dc576b29168e3a2d4d9c859",
+  "detail_text_md5": "af8c8808e3368c9dd5afd433444c6f9b",
+  "reason": "글자층이 깨져 읽을 수 없음"
+ },
+ {
+  "finding_id": "finding-3d499cf56b096181149aec26",
+  "detail_text_md5": "dce3f50b515446649b675545e7934aae",
+  "reason": "글자층이 깨져 읽을 수 없음"
  }
 ]

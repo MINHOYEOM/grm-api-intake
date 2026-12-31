@@ -35,8 +35,8 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
    라벨 `automation-warning`, 본문 = 출처별 건수·원문 길이 중앙값. 같은 제목의 열린 이슈가 있으면 본문만 갱신한다. 번역팀이 일괄 처리한다. `plan.json` 은 절대 고치지 않는다 — 적용 도구가 원문을 바이트로 대조해,
    한 글자라도 다르면 배치 전체를 거부한다. 번역 지침(반드시 지킨다):
    - 독자: 한국 제약사 GMP/QA 실무자. 문체는 간결한 보고체("~했다/~하지 않았다").
-   - 업계 고유 개념은 원어 유지 또는 병기: 무균공정(aseptic), 배지충전(media fill), 일탈(deviation), 허위표시(misbranded),
-     청정구역(critical area), 일방향 기류(unidirectional airflow), 제조기록(batch record).
+   - 용어는 `PLAYBOOK.md` 2절의 확정 용어를 쓰고 괄호 영어는 붙이지 않는다: 무균공정, 배지충전, 일탈, 허위표시, 중요 구역,
+     일방향 기류, 제조기록.
    - 법 조항 인용(21 U.S.C., 21 CFR, FD&C Act §, 약사법 등)은 원문 표기 그대로.
    - 회사명·URL·기관명·문서번호·날짜·수치는 원문 그대로.
    - **사실 왜곡 금지**: 없는 내용 추가 금지, 수치·날짜·조항 번호 변경 금지. 긴 원문도 요약하지 말고 완역한다.
@@ -87,6 +87,10 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
 483 상세(`detail_text`)가 소급 수리로 바뀌어 국문(`detail_text_ko`)이 낡은 행은 이 일일 작업이 번역하지 않는다.
 매일 `grm-findings-detail-stale-monitor.yml` 이 행 수만 세고, 줄지 않으면 이슈로 알린다. 원문 묶음은 아래 '483 새 상세' 의
 방법으로 로컬에서 만든다(국문이 있는 행 가운데 `detail_text` 가 지금 원문과 다른 것). 국문을 새 원문에 맞춰 같은 방법으로 낸다.
+원문과 저장 영문을 끝까지 대조해 **늘어난 것이 되풀이·양식 칸뿐**이면 국문을 고치지 않고 `translations/detail_stale_accepted.json` 에
+`{"finding_id","detail_text_md5","stored_detail_md5"}` 를 더한다(앞은 지금 원문, 뒤는 저장 영문의 md5). **사람이 읽은 행만 적는다.**
+둘 중 하나라도 바뀌면 다시 세고, 본문 문장이 빠져 있으면 표식이 있어도 센다. 표 줄처럼 낱말이 적은 누락은 자동으로 못 잡는다.
+영문을 고치는 묶음을 낼 때는 고친 뒤의 영문 md5 로 적는다.
 
 ## 483 새 상세(pending) — 이것도 이 작업의 절차 밖, 번역팀이 매주 목요일
 새로 들어온 483 은 표제만 이 일일 작업이 번역한다. 상세(`detail_text`·`detail_text_ko`)는 번역팀이 매주 목요일 따로 낸다 —
@@ -96,7 +100,7 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
 **원문 묶음은 저장소 밖 로컬 폴더에만 둔다.** 483 원문에는 가리지 않은 사람 이름이 있고 이 저장소는 공개다 — 아티팩트·이슈·PR·커밋에
 원문 묶음을 올리지 않는다.
 1. **읽기:** 운영 DB 에서 게시일을 나눠 한 번씩 읽어 파일로 저장한다(읽기 전용, `statement_timeout` 9초, 문서 50개 안팎).
-   `<부터>`·`<까지>` 만 바꾼다. `det` 가 비면 저장된 상세가 없는 행이니 뺀다. `translations/detail_hold.json` 에 md5 까지 같은 행도 뺀다.
+   `<부터>`·`<까지>` 만 바꾼다. 표제 앞에 양식 머리글이 붙은 관찰도 짝으로 잡는다. `det` 가 비면 저장된 상세가 없는 행이니 뺀다. `translations/detail_hold.json` 에 md5 까지 같은 행도 뺀다.
    ```sql
    set statement_timeout='9s';
    with e as (
@@ -109,7 +113,8 @@ Supabase 직접 쓰기(커넥터 포함) · 코드 수정(`grm_findings.py`·`fi
      select raw_signal_id, raw_json::jsonb j from raw_signals where raw_signal_id in (select raw_signal_id from e))
    select e.finding_id, e.document_id, e.published_date, md5(e.finding_text) finding_text_md5, e.finding_text, e.finding_text_ko,
           (select x->>'detail' from jsonb_array_elements(r.j->'fda_483_observations') x
-           where regexp_replace(btrim(x->>'deficiency'),'\s+',' ','g')=e.t limit 1) det
+           where right(regexp_replace(btrim(x->>'deficiency'),'\s+',' ','g'), length(e.t)+1) in (e.t, ' '||e.t)
+           order by length(x->>'deficiency') limit 1) det
    from e join r using (raw_signal_id) order by published_date desc, document_id, finding_id;
    ```
 2. **나누기:** 최신 게시일부터, 한 문서는 한 묶음에, 묶음마다 영문 3만 5천 자 안팎.

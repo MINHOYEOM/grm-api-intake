@@ -1775,7 +1775,10 @@ _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
     r"(?:Your\s+(?:firm|facility|company)\b|You\s+(?:failed|did)\b|Failure\s+(?:to|of)\b|Failed\s+to\b)"
 )
 # [2026-12-24] 양전자단층촬영 의약품(21 CFR 212) 서한은 항목이 'Procedures to ensure …' 로 시작한다. 순번이 이어질 때만 본다.
-_WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
+# [2026-12-31] 회신 평가 목록의 항목은 'Regarding your …'·'Your responses …'·'In response to …' 로 시작한다. 앞이 닫는 따옴표·대괄호·각주
+# 번호·표의 날짜로 끝나면 앞 항목에 통째로 붙었다(저장 서한 1,446통 중 6통).
+_WL_NUMBERED_NEXT_HEAD_RE = re.compile(
+    r"(?:Procedures\s+to\s+ensure|Regarding\s+(?:your|our|the)|Your|You\s+have|In\s+(?:your\s+)?response)\b")
 # [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
 # 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
 # 공장별로 번호가 다시 시작하는 서한은 앞말이 공장 이름이고('… Riverside 1. Your firm'), 503B 서한은 'For example, 1. Your …' 다.
@@ -2100,7 +2103,9 @@ _WL_NEXT_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){2,8}$")
 # 번호가 이어지는 중간에도 절 제목이 낀다("2. … should be included. Finished Drug Product CGMP Violations 3. Your firm …"). 회사·제품 이름과
 # 헷갈리지 않게 Violations·Deviations 로 끝나는 제목만 뗀다. "III. Conclusion" 은 맺음말을 자른 뒤 절 번호만 남는다.
 _WL_MID_LIST_TITLE_RE = re.compile(r"(?<=[.?!] )(?:[A-Z][A-Za-z]+ ){1,8}(?:Violations|Deviations) $")
-_WL_TRAILING_SECTION_NUMBER_RE = re.compile(r"(?<=[.?!] )[IVX]{1,5}\.\s*$")
+# [2026-12-31] 조제업체 서한의 절은 글자로 센다("… comprehensive evaluation. E. Conclusion"). 문장이 끝난 자리(각주 번호 뒤 포함)에서만
+# 떼므로 "hepatitis E." 는 그대로다.
+_WL_TRAILING_SECTION_NUMBER_RE = re.compile(r"(?:(?<=[.?!)] )(?:[IVX]{1,5}|[A-H])|(?<=[.?!] \d )[A-H])\.\s*$")
 
 
 def _split_wl_violation_blocks(text: str) -> list[str]:

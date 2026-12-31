@@ -1112,6 +1112,7 @@ def _fetch_html_rows(start_date: date | None = None) -> tuple[list[dict[str, str
     if config:
         rows: list[dict[str, str]] = []
         total = 0
+        capped = False
         try:
             for page in range(FDA_483_HTML_MAX_PAGES):
                 start = page * FDA_483_HTML_PAGE_LENGTH
@@ -1128,6 +1129,8 @@ def _fetch_html_rows(start_date: date | None = None) -> tuple[list[dict[str, str
                     valid = [d for d in dates if d]
                     if valid and min(valid) < start_date.isoformat():
                         break
+            else:   # 쪽 상한까지 갔는데 창 시작일에 닿지 않았다 — 부분 목록
+                capped = True
         except FdaBotBlockError:
             raise
         except Exception as e:  # noqa: BLE001
@@ -1136,7 +1139,9 @@ def _fetch_html_rows(start_date: date | None = None) -> tuple[list[dict[str, str
         else:
             if rows:
                 _LAST_BACKBONE = BACKBONE_DATATABLES
-                return rows, total or len(rows), False
+                if capped:
+                    log("WARN", f"FDA 483 DataTables 쪽 상한({FDA_483_HTML_MAX_PAGES}) — 부분 목록으로 표면화")
+                return rows, total or len(rows), capped
             log("WARN", "FDA 483 DataTables 응답 483 행 0(이상) — 전수 JSON 백본 시도")
 
     json_rows, json_total = _fetch_legacy_json_rows()

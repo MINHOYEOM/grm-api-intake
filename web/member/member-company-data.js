@@ -451,16 +451,19 @@
 
   // ── 해외 허가 제품(246·249) ───────────────────────────────
   // 허가번호 하나가 한 줄이고 NDC 는 그 아래다. 화면이 국내 제품과 같은 칸으로 읽게 모양만 맞춘다.
-  var USFORM = { TABLET: "정제", CAPSULE: "캡슐제", INJECTION: "주사제", SOLUTION: "액제", SUSPENSION: "현탁제", CREAM: "크림제", OINTMENT: "연고제", GEL: "겔제", LOTION: "로션제", PATCH: "첩부제", SYRUP: "시럽제" };
+  var USFORM = { TABLET: "정제", CAPSULE: "캡슐제", INJECTION: "주사제", SOLUTION: "액제", SUSPENSION: "현탁제", CREAM: "크림제", OINTMENT: "연고제", GEL: "겔제", LOTION: "로션제", PATCH: "첩부제", SYRUP: "시럽제",
+    INJECTABLE: "주사제", EMULSION: "유제", LIQUID: "액제", POWDER: "분말", GRANULE: "과립제", LOZENGE: "트로키제", SPRAY: "스프레이제", AEROSOL: "에어로솔제", PASTE: "페이스트제", INHALANT: "흡입제", KIT: "키트" };
   var OFFICIAL = /^https:\/\/(dailymed\.nlm\.nih\.gov|www\.accessdata\.fda\.gov|www\.fda\.gov|www\.ema\.europa\.eu)\//;
   function official(u) { return OFFICIAL.test(u || "") ? u : ""; }
   function strength(s) { return clean(s).replace(/\/1$/, ""); }
   function usForm(s) {
     var t = clean(s);
     if (!t) return null;
-    return { ko: USFORM[t.split(",")[0].toUpperCase()] || t, en: t.charAt(0) + t.slice(1).toLowerCase() };
+    var en = t.charAt(0) + t.slice(1).toLowerCase();
+    return { ko: USFORM[t.split(",")[0].toUpperCase()] || en, en: en };
   }
-  function farActives(use) {
+  // 키트와 일부 바이오 제품은 성분 칸이 비어 온다. 그때는 자료의 성분명(generic)을 그대로 쓴다.
+  function farActives(use, generic) {
     var by = {}, act = [];
     use.forEach(function (p) { (p.ingredients || []).forEach(function (n, i) {
       var k = ingrKey(n), s = strength((p.strengths || [])[i]);
@@ -468,13 +471,13 @@
       if (!by[k]) act.push(by[k] = { name: clean(n), codes: [], unii: clean((p.ingredient_ids || [])[i]), strengths: [] });
       if (s && by[k].strengths.indexOf(s) < 0) by[k].strengths.push(s);
     }); });
-    return act;
+    return act.length || !generic ? act : [{ name: generic, codes: [], unii: "", strengths: [] }];
   }
   function overseas(x, l) {
     var all = x.products || [], ndc = all.filter(function (p) { return p.source === "us_ndc"; }), use = ndc.length ? ndc : all, first = use[0] || {};
     return { abroad: true, country: l.country, own: l.own, firm: clean(l.holder || first.firm), as_of: l.as_of || "",
       seq: l.country + "|" + (x.permit_no || "-" + first.product_key), permit_no: x.permit_no || "", permit_kind: clean(x.kind), holder: clean(x.permit_holder) || clean(l.holder || first.firm),
-      name: clean(x.name) || clean(x.generic) || x.permit_no || "", name_en: "", generic: clean(x.generic), actives: farActives(use), actives_en: [], excipients: [], excipients_known: true,
+      name: clean(x.name) || clean(x.generic) || x.permit_no || "", name_en: "", generic: clean(x.generic), actives: farActives(use, clean(x.generic)), actives_en: [], excipients: [], excipients_known: true,
       dose: usForm(first.form), otc: { rx: "전문의약품", otc: "일반의약품" }[first.rx_otc] || "", exported: false, status: l.status, status_raw: "", ended: "",
       unmarked: x.unmarked === true, atc: clean(x.atc), approved: ymd(x.approved_on), marketed: ymd(x.marketed_on), products: use, url: official(first.url) };
   }
@@ -509,7 +512,7 @@
       var p = overseas(x, l), old = by[p.seq];
       if (!p.name) return;
       if (old) {   // 계열사 라벨이 같은 허가를 함께 쓰는 것. 성분·함량과 원 포장 표시도 합친 라벨로 다시 정한다
-        if (old.status === p.status) { old.products = old.products.concat(p.products); old.actives = farActives(old.products); old.unmarked = old.unmarked && p.unmarked; }
+        if (old.status === p.status) { old.products = old.products.concat(p.products); old.actives = farActives(old.products, old.generic || p.generic); old.unmarked = old.unmarked && p.unmarked; }
         return;
       }
       by[p.seq] = p; list.push(p);

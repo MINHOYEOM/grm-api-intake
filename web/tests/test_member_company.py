@@ -570,6 +570,20 @@ class StateTest(unittest.TestCase):
           const p = st.foreign.products; console.log(JSON.stringify([p.length, p[0].products.length, p[0].unmarked, p[0].actives.map(a => a.strengths.length)]));""")
         self.assertEqual(got, [1, 2, False, [2]])
 
+    def test_kits_and_forms_as_the_real_data_sends_them(self):
+        # 키트·일부 바이오 제품은 ingredients 가 빈 배열이고 strengths 에 빈 글자나 null 이 온다(249 의 운영 답)
+        got = _pure("""const go = (form, ingredients, generic) => { const st = { sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 1 };
+            P.widen(st, { foreign: { lists: [{ country: "US", own: true, status: "active", items: [{ permit_no: null, kind: "OTC MONOGRAPH DRUG", name: "Yesi", generic, products: [{ source: "us_ndc", product_key: "1-1", form, route: [], ingredients, ingredient_ids: [], strengths: ingredients.map(() => null) }] }] }], signals: { items: [] } } });
+            const p = st.foreign.products[0]; return [p.actives.map(a => a.name), p.dose && p.dose.ko]; };
+          console.log(JSON.stringify([go("KIT", [], "A and B"), go(null, [], null), go("SPRAY, METERED", ["A"], "B"), go("CLOTH", ["A"], "")]));""")
+        self.assertEqual(got, [[["A and B"], "키트"], [[], None], [["A"], "스프레이제"], [["A"], "Cloth"]])
+
+    def test_a_company_abroad_is_never_told_zero_or_none_without_a_source(self):
+        body = UI[UI.index("function landText("):UI.index("function head(")]
+        self.assertIn('filter(function (k) { return listed(k).length; })', body)      # 0 개는 적지 않는다
+        self.assertIn('!p.permit_no; }) ? T("품목 "', body)                            # 허가번호 없는 품목이 섞이면 '허가 품목'이라 하지 않는다
+        self.assertIn("if (company.country && !zero.length) out.push(", UI)           # EU 회사는 조회하는 자료가 없다 — '해당 사항 없음' 대신 품목
+
     def test_a_late_fda_source_is_not_read_as_none(self):
         got = _pure("""const go = checked => { const st = { sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 1 };
             P.widen(st, { foreign: { lists: [{ country: "US", holder: "H", own: true, status: "active", items: [{ permit_no: "ANDA1", name: "Y", products: [] }] }], signals: { items: [], checked } } });

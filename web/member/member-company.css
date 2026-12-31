@@ -174,6 +174,20 @@ section:empty{display:none}
 .mc-end{margin-top:64px;padding-top:18px;border-top:1px solid var(--line-2)}
 .mc-move{margin:40px 0 48px}.mc-move p{margin:12px 0 0;font-size:17px}.mc-mvb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
 .mc-ends{margin-top:64px;border-top:1px solid var(--line-2)}.mc-ends .mc-fold{border-bottom:1px solid var(--line)}.mc-ends summary{padding:16px 0;color:var(--ink)}
+/* 해외 허가 제품과 제조사 */
+.mc-cand li>.mc-c{flex:0 0 3.4em;align-self:flex-start;padding-top:2px;font-size:15px;font-weight:600;color:var(--ink)}
+.mc-fl li{display:flex}
+.mc-fl button.mc-fi{justify-content:flex-start;background:none;border-width:0 0 2px;border-radius:0;padding:0 0 14px;font:400 14px/1.6 var(--sans);text-align:left;align-items:flex-start;cursor:pointer}
+.mc-fl button.mc-fi b{font-size:28px;line-height:1.25}
+.mc-fl button.mc-fi:hover{border-color:var(--line-2);color:var(--ink)}
+.mc-fl button.mc-fi[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.mc-view .mc-h3{font-size:16px;padding-bottom:12px}
+.mc-pf th:nth-child(2){width:42%}
+.mc-pl th{width:34%}
+.mc-made th:first-child{width:28%}.mc-made th:nth-child(2){width:26%}.mc-made th:nth-child(3){width:22%}.mc-made time{white-space:nowrap}
+.mc-from{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-top:14px}
+.mc-lots{overflow-wrap:anywhere}
+#mc-made{scroll-margin-top:90px}
 /* 알림 메일 */
 .mc-bell .mc-ok{margin-top:20px;max-width:100%;white-space:normal}
 .mc-lost-h{margin-top:26px}
@@ -217,6 +231,10 @@ section:empty{display:none}
 .mc-fi{height:100%;box-sizing:border-box;padding-bottom:8px;border-bottom-color:var(--line)}.mc-fi b{font-size:24px}
 .mc-ln .mc-u{margin:0 -16px;padding:20px 16px}
 .mc-sc,.mc-hist li,.mc-sg li{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+.mc-fl ul{grid-template-columns:repeat(4,minmax(0,1fr))}.mc-fl button.mc-fi{width:100%;border-bottom-color:var(--line)}.mc-fl button.mc-fi b{font-size:24px}
+.mc-cand li:has(>.mc-c){grid-template-columns:3em minmax(0,1fr) auto}.mc-cand li>.mc-c~div{grid-column:2}.mc-cand li>.mc-c~.mc-ok{grid-column:3}.mc-cand li>.mc-c~.mc-m{grid-column:2}
 }
 /* 영문 탭 다섯 개가 320px 에 들어가게 */
 @media(max-width:360px){.mc-tabs{gap:0;justify-content:space-between}.mc-tab{font-size:14px}}

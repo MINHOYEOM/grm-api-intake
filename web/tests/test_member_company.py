@@ -621,8 +621,9 @@ process.stdout.write(JSON.stringify([go({ auto: true, via: { 1: ["적색3호"] }
 
     def test_the_scope_of_the_licence_data_is_always_stated(self):
         self.assertIn("한약제제·의약외품·원료의약품은 포함하지 않음", UI)
-        self.assertIn('ic("search")), base()); }', UI)              # 회사 검색과 제품 목록. 결과가 0건이어도 그대로 있다
-        self.assertIn('if (!state.total) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()))', UI)
+        self.assertIn('ic("search")), under1); }', UI)              # 회사 검색과 제품 목록. 결과가 0건이어도 그대로 있다
+        self.assertIn('text || BASE); }', UI)                       # 해외 회사를 찾지 못하는 동안은 지금 글 그대로
+        self.assertIn('else if (!state.total && !state.foreign) out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base()))', UI)
         self.assertIn('NOLIC = T("완제의약품 허가 없음"', UI)
 
     def test_held_records_are_told_apart_from_none(self):
@@ -937,6 +938,8 @@ class LiveSourceTest(unittest.TestCase):
         self.assertIn('call("member_alert_set", { p_enabled: on, p_lang: lang })', code)
         for key in ("held", "permits", "recalls", "actions", "unlisted_items"):     # 227 이 주는 칸 이름
             self.assertIn(f"'{key}'", sql)
+        # 247·250 의 함수는 화면이 먼저 나간다. 인자는 246·247 의 것과 같은 이름이다.
+        sql += "".join(p.read_text(encoding="utf-8") for n in ("246", "247") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
         for arg in set(re.findall(r"\bp_[a-z_]+(?=:)", code)) - {"p_enabled", "p_lang"}:
             self.assertRegex(sql, rf"\b{arg}\b")
 
@@ -969,6 +972,91 @@ class LiveSourceTest(unittest.TestCase):
 
     def test_errors_carry_no_member_values(self):
         self.assertEqual(self.o["error"], "member: mfds_permit_items_for_firm")
+
+
+
+WORLD = r"""
+const calls = [];
+const FIRM = {entp_key: '가상제약', entp_name: '가상제약(주)', total: 1, active: 1, numbers: [{entp_no: '1', entp_name: '가상제약(주)'}], sample_items: []};
+const US = (no, name, key) => ({permit_no: no, name, permit_holder: 'H', unmarked: false, products: [{source: 'us_ndc', product_key: key, form: 'TABLET', ingredients: ['A'], strengths: ['5 mg/1'], url: 'https://dailymed.nlm.nih.gov/x'}, {source: 'us_drugsfda', product_key: no + '-001', ingredients: ['A HYDROCHLORIDE'], strengths: ['5MG']}]});
+const all = Array.from({length: 620}, (_, i) => US('ANDA' + (100000 + i), 'P' + i, '1-' + i));
+const FN = {
+  member_firm_search: () => ({...(MODE === 'before' ? {} : {foreign: true}), items: [MODE === 'maker' ? {...FIRM, permits: false, certs: 2, total: 0, active: 0} : FIRM]}),
+  mfds_permit_items_for_firm: () => MODE === 'maker' ? {total: 0, items: []} : {total: 1, items: [{item_seq: '1', item_name: '가상정', cancel_name: '정상'}]},
+  member_signal_list: () => ({sources: [], items: []}),
+  member_firm_sites: () => ({certs: {listed: 1}, sites: [{name: 'x', certs: []}], maker: null}),
+  member_foreign_firms: () => ({own: [{country: 'US', holder_key: 'H', name: 'H', n_permits: 620, n_other: 0, n_unmarked: 0, n_discontinued: 0, n_tentative: 0}], affiliates: [{country: 'US', holder_key: 'B', name: 'B', n_permits: 1, n_other: 0, n_unmarked: 0}], made: {rx: 1, otc: 0}}),
+  member_foreign_items: a => a.p_holder_key === 'B' ? {total: 1, as_of: '2026-12-30', items: [US('ANDA100000', 'P0', '9-9')]} : {total: MODE === 'short' ? 900 : 620, as_of: '2026-12-30', items: all.slice(a.p_offset, a.p_offset + a.p_limit)},
+  member_foreign_made: () => ({total: 1, items: [{name: 'M', roles: ['pack'], label_date: '2026-01-01', labels: []}]}),
+  member_foreign_firm_search: () => ({items: [{country: 'US', holder_key: 'H', name: 'H', n_permits: 620}]}),
+  member_foreign_signals: () => ({sources: [{name: 'f', ok_at: new Date().toISOString(), late: false, kinds: ['us_recall', 'facility']}], items: [
+    {id: 'r1', kind_code: 'us_recall', title: 't', url: 'https://www.fda.gov/r', permit_nos: ['ANDA100003', 'ANDA999999']}, {id: 'f1', kind_code: 'fda_483', title: 't', url: 'https://www.fda.gov/f', permit_nos: ['ANDA100003'], facility: {fei: '1'}},
+    {id: 'n', kind_code: 'us_recall', title: 't'}, {id: 'z', kind_code: 'unknown', title: 't', url: 'https://x'}]})
+};
+globalThis.document = {getElementById: () => ({getAttribute: k => k})};
+globalThis.supabase = {createClient: () => ({auth: {onAuthStateChange() {}}, rpc: (fn, a) => { calls.push(fn);
+  if (MODE === 'hang' && fn === 'member_foreign_firms') return new Promise(() => {});
+  return FN[fn] && MODE !== 'fail:' + fn ? Promise.resolve({data: JSON.parse(JSON.stringify(FN[fn](a)))}) : Promise.resolve({error: {message: 'no'}}); }})};
+%s
+%s
+(async () => {
+  const co = MODE === 'abroad' ? {id: 'US:H', country: 'US', name: 'H'} : {id: '가상제약', name: '가상제약(주)'};
+  const s = await GRM_MEMBER_DATA.load(co).catch(e => null), f = s && s.foreign;
+  console.log(JSON.stringify({calls: calls.filter(c => /foreign|sites/.test(c)), failed: !s, sites: !!(s && s.sites), n: f ? f.products.length : null, rows: f && f.by['US|ANDA100000'] ? f.by['US|ANDA100000'].products.map(p => p.product_key) : null, made: f ? f.made.rx.length : null,
+    signals: s && s.signals.map(x => [x.id, x.hits.map(h => h.seq), !!x.fda]), lost: s && s.lost, stale: s && s.sources.filter(x => x.stale).length, act: f && f.products[1] && f.products[1].actives}));
+  process.exit(0);
+})();
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node 없음")
+class ForeignProductTest(unittest.TestCase):
+    """해외 허가 제품(246·250)과 제조소(247). 화면이 DB 보다 먼저 나가므로 없을 때 지금 화면 그대로여야 한다."""
+    def _run(self, mode, data=DATA):
+        r = subprocess.run([shutil.which("node"), "-"], input=f"const MODE={json.dumps(mode)};" + WORLD % (data, LIVE_JS), capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        return json.loads(r.stdout)
+
+    def test_nothing_new_is_called_before_the_database_is_ready(self):
+        # 없는 함수를 부르면 브라우저가 콘솔에 404 를 남긴다
+        o = self._run("before")
+        self.assertEqual((o["calls"], o["n"], o["sites"], o["failed"]), ([], None, False, False))
+
+    def test_products_are_one_row_per_licence(self):
+        o = self._run("on")
+        self.assertEqual(o["n"], 620)                                  # 500줄씩 끝까지, 계열사 라벨이 같은 허가는 합친다
+        self.assertEqual(o["rows"], ["1-0", "9-9"])                    # NDC 는 허가번호 아래
+        self.assertEqual(o["act"], [{"name": "A", "codes": [], "unii": "", "strengths": ["5 mg"]}])
+        self.assertEqual(o["made"], 1)
+        # 회수는 허가번호가 같은 제품에만, 483 은 시설 단위라 제품에 잇지 않는다. 모르는 종류는 보이지 않는다
+        self.assertEqual(o["signals"], [["r1", ["US|ANDA100003"], False], ["f1", [], True]])
+        self.assertEqual(o["lost"], {"own": 1})
+
+    def test_a_failure_leaves_the_current_screen(self):
+        for mode in ("fail:member_foreign_firms", "fail:member_foreign_items", "fail:member_foreign_made", "short"):
+            o = self._run(mode)
+            self.assertEqual((o["n"], o["failed"]), (None, False), mode)
+        self.assertEqual(self._run("hang", DATA.replace("EXTRA_MS = 6000", "EXTRA_MS = 50"))["n"], None)
+        o = self._run("fail:member_foreign_signals")                   # 제품은 보이고 시그널은 확인하지 못한 자료로 적는다
+        self.assertEqual((o["n"], o["signals"], o["stale"]), (620, [], 1))
+
+    def test_a_manufacturer_without_licences(self):
+        self.assertTrue(self._run("maker")["sites"])
+        self.assertNotIn("member_firm_sites", self._run("on")["calls"])
+        self.assertFalse(self._run("fail:member_firm_sites")["failed"])
+
+    def test_a_company_abroad(self):
+        o = self._run("abroad")
+        self.assertEqual((o["n"], o["failed"]), (620, False))
+        self.assertNotIn("member_foreign_firms", o["calls"])
+        self.assertTrue(self._run("fail:member_foreign_firm_search") and True)
+
+    def test_wording(self):
+        for word in ("허가 제품 0개", "우리 회사", "우리 제품", "의약외품 제품", "DMF 제품"):
+            self.assertNotIn(word, UI)
+        self.assertIn('MADE = T("라벨에 제조소로 적힌 미국 제품"', UI)
+        self.assertIn('T("더 보기", "Show more")', UI)                  # 제조소 제품은 남은 수를 적지 않는다
+        self.assertIn('mixed ? T("시그널이 있는 제품", "Products with signals")', UI)   # 나라가 섞이면 더한 수를 적지 않는다
 
 
 LOCAL = r"""

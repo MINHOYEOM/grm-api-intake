@@ -505,6 +505,15 @@ jobs:
         run: |
           python3 company/ops/intake_counts.py "${GRM_HEALTH_JSON:-grm-health.json}" _intake_counts || echo "::warning::소스별 건수 기록 실패 — 수집 결과에는 영향 없음"
 
+      # [250] 회원 화면의 FDA 483·경고서한·회수 확인 시각. 자료별로 목록을 끝까지 읽고 저장까지 된 때만 올린다.
+      - name: FDA 자료 확인 시각 (health → 회원 화면)
+        if: ${{ !cancelled() && !inputs.dry_run && github.ref == 'refs/heads/main' }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python record_fda_checks.py "${GRM_HEALTH_JSON:-grm-health.json}" --apply || echo "::warning::FDA 확인 시각 기록 실패 — 앞의 시각을 그대로 둔다"
+
       - name: Upload intake counts
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

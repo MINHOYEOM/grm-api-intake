@@ -1,12 +1,14 @@
 """findings_detail_export — 표제 짝 비교 키(2026-11-12 표제 앞 OCR 잡음) · 조각 표제 detail 첫머리 짝(2026-11-13)."""
 from __future__ import annotations
 
+import json
 import os
 import sys
 import unittest
 from collections import defaultdict
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
 
 import findings_detail_export as ex  # noqa: E402
 
@@ -276,6 +278,100 @@ class StaleProseGrowthOnlyTest(unittest.TestCase):
         import grm_findings as gf
         self.assertIs(b._gf().fda483_prose_grew, gf.fda483_prose_grew)
         self.assertEqual(b.prose_words(self.OLD), gf.fda483_prose_words(self.OLD))
+
+
+class HeaderHeadingPairTest(unittest.TestCase):
+    """[12-31] raw 표제 앞에 양식 머리글이 붙은 관찰 — 상세가 있는데 '없음'으로 세지 않는다."""
+
+    HEAD = "Your laboratory analytical method for endotoxin has not been adequately validated."
+
+    def _run(self, *obs, head=HEAD):
+        findings = [{"finding_id": "f1", "raw_signal_id": "r1", "published_date": "2024-01-17",
+                     "finding_text": head, "detail_text": None}]
+        raws = [{"raw_signal_id": "r1", "raw_json": {"fda_483_observations": [
+            {"number": str(i), "deficiency": h, "detail": d} for i, (h, d) in enumerate(obs, 1)]}}]
+        return ex.build_queue(findings, raws)
+
+    def test_form_header_before_heading_pairs(self):
+        for prefix in ("OATE(SI OF INSl'ECTION 03/06/2023-03/17/2023 FEINUMBER 3000000001",
+                       "FEINUMBER 3000000001 10 Example Road Drug Product Manufacturer",
+                       "TYPE ESTABLISHMENT INSPECTED Drug Product Manuf ac t urer"):
+            queue, stats = self._run((f"{prefix} {self.HEAD}", "Specifically, no spike recovery."))
+            self.assertEqual([x["detail_text"] for x in queue], ["Specifically, no spike recovery."], prefix)
+            self.assertEqual((stats["header_heading"], stats["no_detail"]), (1, 0), prefix)
+
+    def test_other_text_before_heading_does_not_pair(self):
+        for prefix in ("In addition to the sterility method,", "Xx", "Drug Product Manufacturer"):
+            _, stats = self._run((f"{prefix} {self.HEAD}", "Specifically, other."))
+            self.assertEqual((stats["queued"], stats["no_detail"]), (0, 1), prefix)
+
+    def test_heading_must_be_whole_and_last(self):
+        header = "TYPE ESTABLISHMENT INSPECTED Drug Product Manufacturer "
+        for tail in (self.HEAD + " Also other text.", self.HEAD[5:]):
+            self.assertEqual(self._run((header + tail, "Specifically, other."))[1]["no_detail"], 1, tail)
+        self.assertEqual(self._run((header + "Not validated.", "D."), head="Not validated.")[1]["no_detail"], 1)
+
+    def test_exact_heading_wins_and_two_headers_are_ambiguous(self):
+        header = "TYPE ESTABLISHMENT INSPECTED Drug Product Manufacturer "
+        queue, stats = self._run((header + self.HEAD, "Header."), (self.HEAD, "Exact."))
+        self.assertEqual((queue[0]["detail_text"], stats["header_heading"]), ("Exact.", 0))
+        self.assertEqual(self._run((header + self.HEAD, "One."), ("FEI NUMBER 1 " + self.HEAD, "Two."))[1]["ambiguous"], 1)
+
+
+class AcceptedMarkTest(unittest.TestCase):
+    """[12-31] 사람이 확인한 행의 표식 — 원문·저장 영문이 그대로일 때만 빼고, 본문이 빠졌으면 그래도 센다."""
+
+    TEXT = "Procedures designed to prevent microbiological contamination are not established."
+    OLD = ("Specifically, the operator handled unprotected sterile parts with gloved hands during setup. "
+           "Containers with foreign matter are not classified as critical defects.")
+    REPEAT = OLD + " " + OLD
+    FORM = OLD + (" FEI NUMBER 3000000001 NAME AND TITLE OF INDIVIDUAL TO WHOM REPORT ISSUED Producer of sterile and"
+                  " non-sterile drug products by the firm named above")
+    MISSING = OLD + " The stoppers were also stored without any expiration date label."
+
+    def _run(self, raw, *, stored=OLD, mark=None, **kw):
+        findings = [{"finding_id": "f1", "raw_signal_id": "r1", "published_date": "2025-11-05",
+                     "finding_text": self.TEXT, "detail_text": stored}]
+        raws = [{"raw_signal_id": "r1", "raw_json": {"fda_483_observations": [
+            {"number": "1", "deficiency": self.TEXT, "detail": raw}]}}]
+        accepted = {"f1": (ex._md5(mark[0]), ex._md5(mark[1]))} if mark else None
+        _, stats = ex.build_queue(findings, raws, stale_only=True, accepted=accepted, **kw)
+        return stats["queued"], stats["accepted"], stats["accepted_but_unseen"]
+
+    def test_confirmed_repeat_and_form_rows_are_not_counted(self):
+        for raw in (self.REPEAT, self.FORM):
+            self.assertEqual(self._run(raw), (1, 0, 0))
+            self.assertEqual(self._run(raw, mark=(raw, self.OLD)), (0, 1, 0))
+
+    def test_changed_source_is_counted_again(self):
+        self.assertEqual(self._run(self.REPEAT + " " + self.OLD, mark=(self.REPEAT, self.OLD)), (1, 0, 0))
+
+    def test_changed_stored_english_is_counted_again(self):
+        short = self.OLD.split(". ")[0] + "."
+        self.assertEqual(self._run(self.REPEAT, stored=short, mark=(self.REPEAT, self.OLD)), (1, 0, 0))
+
+    def test_missing_content_shows_even_with_a_matching_mark(self):
+        self.assertEqual(self._run(self.MISSING, mark=(self.MISSING, self.OLD)), (1, 0, 1))
+
+    def test_scattered_words_in_garbled_header_are_not_prose(self):
+        junk = " ".join(f"Zx{i} Q~{i} [{i} and" for i in range(9))   # 깨진 머리글 — 온전한 낱말이 드문드문
+        raw = self.REPEAT + " " + junk
+        self.assertEqual(self._run(raw, mark=(raw, self.OLD)), (0, 1, 0))
+        raw += " the stoppers were stored without any label"         # 그 뒤에 묻힌 문장은 드러난다
+        self.assertEqual(self._run(raw, mark=(raw, self.OLD)), (1, 0, 1))
+
+    def test_all_changes_export_ignores_marks(self):
+        self.assertEqual(self._run(self.REPEAT, mark=(self.REPEAT, self.OLD), prose_growth_only=False), (1, 0, 0))
+
+    def test_repo_mark_file_is_well_formed(self):
+        with open(os.path.join(REPO, ex.ACCEPTED_PATH), encoding="utf-8") as fh:
+            rows = json.load(fh)
+        for row in rows:   # 글 번호와 md5 만 — 원문도 이름도 적지 않는다
+            self.assertEqual(sorted(row), ["detail_text_md5", "finding_id", "stored_detail_md5"])
+            self.assertRegex(row["finding_id"], r"^finding-[0-9a-f]{24}$")
+            for key in ("detail_text_md5", "stored_detail_md5"):
+                self.assertRegex(row[key], r"^[0-9a-f]{32}$")
+        self.assertEqual(len({r["finding_id"] for r in rows}), len(rows))
 
 
 if __name__ == "__main__":

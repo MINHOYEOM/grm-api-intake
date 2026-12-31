@@ -540,9 +540,27 @@ class StateTest(unittest.TestCase):
             self.assertIn(part, body)
 
     def test_a_recall_elsewhere_is_not_labelled_like_an_own_recall(self):
-        body = UI[UI.index("function rowKind(b)"):UI.index("function line(b)")]
-        self.assertIn('g.kind_code === "case") return T("동일 성분 회수", "Same-ingredient recall")', body)
+        got = _pure("""const k = x => P.docKind(x).join("|"); console.log(JSON.stringify([k({ kind_code: "recall" }), k({ kind_code: "case", ref: true })]));""")
+        self.assertEqual(got, ["식약처 회수|MFDS recall", "식약처 회수(동일 성분)|MFDS recall, same ingredient"])
         self.assertIn('(b.sort === "own" ? " mc-lo" : "")', UI)
+
+    def test_the_kind_is_the_agency_and_the_document(self):
+        # 원천의 종류 이름에는 주제가 섞여 온다(12-31 운영의 값 전부)
+        mf = "https://www.mfds.go.kr/brd/%s/view.do?seq=1"
+        rows = [({"kind_code": "ingredient", "kind": k, "src": "식약처", "url": mf % b}, want) for k, b, want in (
+            ("동등성 가이드라인", "m_1060", "식약처 가이드라인"), ("성분별 주의정보", "m_207", "식약처 고시"), ("성분별 주의정보", "m_76", "식약처 공고"), ("대조약", "m_76", "식약처 공고"),
+            ("국가필수의약품", "m_76", "식약처 공고"), ("소량포장단위", "m_76", "식약처 공고"), ("의약품 표준제조기준", "m_207", "식약처 고시"), ("행정예고, 오·남용우려의약품 지정", "m_209", "식약처 행정예고"))]
+        rows += [({"kind_code": "reevaluation", "kind": "의약품 재평가", "src": "식약처 공고 제2026-491호", "url": mf % "m_76"}, "식약처 공고"),
+                 ({"kind_code": "ingredient", "kind": "대한민국약전", "src": "식약처", "title": "「대한민국약전」 일부개정고시", "url": "https://example.com/1"}, "식약처 고시"),
+                 ({"kind_code": "gmp_notice", "kind": "GMP 고시", "src": "식약처", "title": "의약품 제조 및 품질관리에 관한 규정"}, "식약처 고시"),
+                 ({"kind_code": "ingredient", "kind": "원료 규제", "src": "미국약전(USP)"}, "미국약전(USP) 공지"),
+                 ({"kind_code": "ingredient", "kind": "미국 연방관보", "src": "FDA", "url": "https://www.federalregister.gov/documents/1"}, "미국 연방관보"),
+                 ({"kind_code": "ingredient", "kind": "초안, 동등성 가이드라인", "src": "EMA"}, "EMA 가이드라인 초안"), ({"kind_code": "ingredient", "kind": "동등성 가이드라인", "src": "EMA"}, "EMA 가이드라인"),
+                 ({"kind_code": "limit", "id": "ema-nitrosamine:1", "kind": "참고 규제"}, "EMA 니트로사민 허용량 표"), ({"kind_code": "limit", "id": "ema-signal:1"}, "EMA 안전성 권고"), ({"kind_code": "limit", "id": "mhra:1"}, "MHRA 안전성 안내"),
+                 ({"kind_code": "cert"}, "식약처 GMP 적합판정서"), ({"kind_code": "reexam"}, "식약처 재심사"), ({"kind_code": "renewal"}, "식약처 품목허가 갱신"),
+                 ({"kind_code": "inspection"}, "식약처 GMP 실사"), ({"kind_code": "action"}, "식약처 행정처분"), ({"ref": True, "kind": "원료 시험", "src": "FDA 경고서한, 21 CFR 211.84(a)"}, "FDA 경고서한")]
+        got = _pure("console.log(JSON.stringify(" + json.dumps([r[0] for r in rows], ensure_ascii=False) + ".map(x => P.docKind(x)[0])));")
+        self.assertEqual(got, [r[1] for r in rows])
 
     def test_the_period_of_an_action_is_read_from_its_text(self):
         got = _pure("""const a = (title, lines, x) => P.period(Object.assign({ own: true, kind_code: "action", title, lines: (lines || []).map(t => ({ text: t })) }, x));
@@ -848,7 +866,7 @@ process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ..
             ["EMA safety signal recommendation: Cefazolin", None, None, None, None]])       # 242: 제 영문 제목이 있다
         for used in ('"open|" + g.id)), koTitle(g),', 'tx(g, "title_short"))), koTitle(g),', '"mc-sl" }, name3(g), koTitle(g),', 'g.id, name3(g)), koTitle(g),', "koTitle(has)"):
             self.assertIn(used, UI)
-        self.assertEqual(UI.count("!under(g) ?"), 2)      # 제목에 쓴 종류 이름을 출처 줄과 머리 줄에 되풀이하지 않는다
+        self.assertIn('function rowKind(b) { return tx(b.g, "doc"); }', UI)   # 종류 칸은 기관과 문서 이름, 제목은 종류 이름
 
     def test_the_sign_in_button_uses_the_site_word(self):
         en = json.loads((WEB_DIR / "data" / "i18n" / "en.json").read_text(encoding="utf-8"))
@@ -896,7 +914,7 @@ process.stdout.write(JSON.stringify([see(true, n), see(false, n), see(true, { ..
     def test_the_reason_is_read_with_the_title(self):
         self.assertEqual(UI.count('k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null'), 2)   # 제품 목록, 제품 한 건
         self.assertIn("-webkit-line-clamp:3", (M / "member-company.css").read_text(encoding="utf-8"))   # 긴 글은 화면에서만 줄인다
-        self.assertIn('(kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src")', UI)   # 첫 화면 — 다른 회사 회수도 사유
+        self.assertIn('(kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, g.auto ? "doc" : "src")', UI)   # 첫 화면 — 다른 회사 회수도 사유
 
     def test_no_reviewed_mark_on_screen(self):
         # 12-30 '확인함'을 화면에서 뺐다(국문·영문 모두). member_note 표와 함수는 두고 화면이 부르지 않는다.
@@ -1092,7 +1110,7 @@ class LocalSourceTest(unittest.TestCase):
         self.assertIsNone(self.o["out"])
         self.assertIsNone(self.o["other"])
         self.assertEqual(self.o["back"], "허가없음")   # u1 이 마지막에 고른 회사, u2 의 선택과 섞이지 않는다
-        self.assertEqual(self.o["keys"], ["grm-mc-local:u1", "grm-mc-local:u2"])
+        self.assertEqual([k for k in self.o["keys"] if k != "grm-mc-home"], ["grm-mc-local:u1", "grm-mc-local:u2"])   # grm-mc-home 은 줄 수뿐
         self.assertEqual(self.o["after"], [None, ["grm-mc-local:u2"]])
 
     def test_account_deletion_clears_the_slot(self):

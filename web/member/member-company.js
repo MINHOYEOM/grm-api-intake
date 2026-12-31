@@ -576,16 +576,8 @@
     var days = b.list.map(function (g) { return g.published; }).join(", ");
     return (b.list.every(function (g) { return /개정/.test(g.title); }) ? T("개정 " + N(n) + "회: ", cnt(n, "amendment") + ": ") : T("공고 " + N(n) + "회: ", cnt(n, "notice") + ": ")) + days;
   }
-  // 구분 칸 — 서버가 준 종류 이름을 쓰되 네 가지는 여기서 정한다. 236·239·242·243 은 '다른 회사 회수', '참고 규제'를 보낸다.
-  function limitKind(g) { return /^mhra:/.test(g.id) ? T("MHRA 안전성 안내", "MHRA safety update") : /^ema-signal:/.test(g.id) ? T("EMA 안전성 권고", "EMA safety recommendation") : T("EMA 니트로사민", "EMA nitrosamines"); }
-  function rowKind(b) {
-    var g = b.g;
-    if (g.kind_code === "case") return T("동일 성분 회수", "Same-ingredient recall");
-    if (g.kind_code === "limit") return limitKind(g);
-    if (g.visit) return T("GMP 실사", "GMP inspection");
-    if (g.sites) return tx(g, "kind");
-    return under(g) ? KIND[sortOf(g)] : b.sort === "regs" && !g.auto ? tx(g, "src") : tx(g, "kind") || sortName(b.sort);
-  }
+  // 종류 칸 — 기관과 문서 이름(member-company-data.js 의 docKind)
+  function rowKind(b) { return tx(b.g, "doc"); }
   // 목록 한 줄 — 날짜, 종류, 제목(원문 그대로 두 줄까지), 까닭 한 줄, 남은 날이나 제품 수
   function line(b) {
     var g = b.g, w = near(b), all = together(b), day = w ? w.at : when(g)[0], sub = [], n = all.length, p, why1 = null;
@@ -660,7 +652,7 @@
   // 묶음 한 건 — 개정(또는 제조소)마다 날짜, 원문, 걸린 제품을 모두 보인다
   function bundleView(b) {
     var kind = sortOf(b.g);
-    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, KIND[kind] + (under(b.g) || !b.g.auto ? "" : " · " + tx(b.g, "kind"))), h1(setTitle(b)), setKo(b),
+    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, rowKind(b)), h1(setTitle(b)), setKo(b),
       el("p", { "class": "mc-meta" }, el("span", { "class": "mc-num" }, times(b))))), gaps(),
       b.list.map(function (g) {
         var all = g.hits.length ? g.hits : g.ended, day = g.cert ? "" : g.published;
@@ -738,7 +730,7 @@
     return el("article", { "class": "mc-k" + (hot ? " mc-hot" : "") }, el("div", { "class": "mc-d" }, w[0] ? el("b", null, el("time", { datetime: w[0] }, w[0])) : null, el("span", null, w[1])),
       el("div", { "class": "mc-b" }, el("h3", null, link("mc-t", "signal", g.id, name3(g), "open|" + g.id)), koTitle(g), because(g),
         (kind === "own" || g.kind_code === "case") && long(g) ? [ko("p", "mc-m mc-cl", tx(g, "summary")), el("p", { "class": "mc-m mc-src" }, original(g))]
-          : el("p", { "class": "mc-m" }, (kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, "src") + (g.auto && !under(g) ? ", " + tx(g, "kind") : ""), " ", doc(g), original(g)), body, drafts(g)));
+          : el("p", { "class": "mc-m" }, (kind === "own" || g.kind_code === "case") && tx(g, "summary") ? kor(tx(g, "summary")) : tx(g, g.auto ? "doc" : "src"), " ", doc(g), original(g)), body, drafts(g)));
   }
   // 위탁 제조소가 받은 처분(238) — 맡긴 제품은 눌러서 본다
   function given(g, all) { return fold("p|" + g.id, about(g, all), "", function () { return el("ul", { "class": "mc-ps" }, all.map(function (h) { return el("li", null, name(h.product), many(g, h)); })); }); }
@@ -915,7 +907,7 @@
           /^https:\/\//.test(r.url || "") ? el("a", { "class": "mc-lnk", href: r.url, target: "_blank", rel: "noopener noreferrer", "aria-label": tx(r, "org") + ", " + tx(r, "text") + ", " + src }, src) : tx(r, "note") ? el("span", { "class": "mc-m" }, tx(r, "note")) : null);
       })) : null;
     }
-    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, (g.visit ? T("GMP 실사", "GMP inspection") : g.sites ? tx(g, "kind") : KIND[kind]) + (kind === "regs" && !g.sites && !under(g) ? " · " + tx(g, g.auto ? "kind" : "src") : "")), h1(name3(g, tx(g, "title_short"))), koTitle(g),
+    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, tx(g, "doc")), h1(name3(g, tx(g, "title_short"))), koTitle(g),
       el("p", { "class": "mc-meta" }, kind === "regs" && g.due ? el("span", null, tx(g, "due_label") + " ", el("time", { datetime: w[0] }, w[0]), daysTo(g.due) < 0 ? "" : ", " + left(g.due)) : el("span", null, tx(g, "src")),
         kind === "own" || kind === "cases" || kind === "regs" && !g.due ? el("time", { datetime: g.published }, g.published) : kind === "limit" ? el("span", null, w[1] + " ", el("time", { datetime: w[0] }, w[0])) : null, g.target ? el("span", null, whom(g)) : null, doc(g), original(g)))),
       g.visit ? el("p", { "class": "mc-x" }, visit(g)) : null, (g.lines || []).map(function (x) { return el("p", { "class": "mc-x mc-num" }, tx(x, "text")); }), because(g), tx(g, "summary") ? ko("p", "mc-sum", tx(g, "summary")) : null, gaps(),

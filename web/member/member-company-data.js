@@ -363,6 +363,24 @@
     });
     return v;
   }
+  // 종류 칸 — 기관과 문서 이름으로만 적는다(12-31). 원천은 이 자리에 '대조약', '의약품 재평가' 같은 주제를 넣어 보낸다. 주제는 제목에 있다.
+  var DOC = { recall: ["식약처 회수", "MFDS recall"], action: ["식약처 행정처분", "MFDS action"], "case": ["식약처 회수(동일 성분)", "MFDS recall, same ingredient"],
+    inspection: ["식약처 GMP 실사", "MFDS GMP inspection"], cert: ["식약처 GMP 적합판정서", "MFDS GMP certificate"], reexam: ["식약처 재심사", "MFDS re-examination"], renewal: ["식약처 품목허가 갱신", "MFDS licence renewal"] };
+  var PAPER = { draft: ["식약처 행정예고", "MFDS draft notice"], rule: ["식약처 고시", "MFDS regulation notice"], notice: ["식약처 공고", "MFDS public notice"], guide: ["식약처 가이드라인", "MFDS guideline"] };
+  var BOARD = { m_207: "rule", m_76: "notice", m_209: "draft", m_1060: "guide" };   // 식약처 누리집 게시판
+  function docKind(x) {
+    var url = String(x.url || ""), id = String(x.id || ""), src = clean(x.src), srcEn = clean(x.src_en), t = clean(x.title), m = /\/brd\/(m_\d+)\//.exec(url);
+    if (/^fda_/.test(x.kind_code || "")) return [x.kind, x.kind_en];
+    if (x.kind_code === "limit") return /^mhra:/.test(id) ? ["MHRA 안전성 안내", "MHRA safety update"] : /^ema-signal:/.test(id) ? ["EMA 안전성 권고", "EMA safety recommendation"] : ["EMA 니트로사민 허용량 표", "EMA nitrosamine intake table"];
+    if (DOC[x.kind_code] && !x.ref || x.kind_code === "case") return DOC[x.kind_code];
+    if (m && BOARD[m[1]]) return PAPER[BOARD[m[1]]];
+    if (/federalregister\.gov/.test(url)) return ["미국 연방관보", "US Federal Register"];
+    if (/^미국약전/.test(src)) return ["미국약전(USP) 공지", "USP notice"];
+    if (src === "EMA") return /^초안/.test(x.kind || "") ? ["EMA 가이드라인 초안", "EMA draft guideline"] : ["EMA 가이드라인", "EMA guideline"];
+    if (src === "식약처" || x.kind_code === "reevaluation" || x.kind_code === "gmp_notice") return PAPER[/행정예고/.test(t) ? "draft" : /고시/.test(t) || x.kind_code === "gmp_notice" ? "rule" : /가이드라인|안내서/.test(t) ? "guide" : "notice"];
+    // 'FDA 경고서한, 21 CFR 211.84(a)' 처럼 출처가 기관과 문서 이름으로 시작하는 줄
+    return [src.split(",")[0].replace(/ (제\d|Class ).*$/, ""), srcEn.split(",")[0].replace(/ (\d|Class ).*$/, "")];
+  }
   var SOURCE = { "원료·품목 규제 공고": ["고시·가이드라인", "Notices and guidelines"] };
   // 회수·처분은 만료·취하 제품에도 남고, 기한과 규제는 정상 제품에만 건다.
   function signalView(sig, products, note) {
@@ -377,6 +395,7 @@
     var at = function (h) { return h.grade in order ? order[h.grade] : 2; };
     [hits, old].forEach(function (l) { l.sort(function (a, b) { return at(a) - at(b) || a.product.name.localeCompare(b.product.name, "ko", { numeric: true }); }); });
     Object.keys(sig).forEach(function (k) { v[k] = sig[k]; });
+    var paper = docKind(sig); v.doc = paper[0]; v.doc_en = paper[1];
     v.note = note || {}; v.blank = blank; v.hits = hits; v.ended = old;
     v.checked = v.note.status === "done" || v.note.status === "not_applicable";
     // 제품이 아니라 회사에 내려진 처분 — 범위는 원문대로 옮기고, 어느 제품이 해당하는지 짐작하지 않는다.
@@ -429,7 +448,7 @@
       var v = signalView(x, []); v.brief = v.firmwide ? brief(x.title, company) : null; return v;
     })).forEach(function (b) {
       var g = b.g, own = g.own && !g.visit, p = own ? period(g) : null, due = own ? "" : g.stages ? deadlines(g, today).next_due : g.due || "", at = p ? p.from : due, n = at ? days(at) : -1;
-      var r = { title: b.name || (g.brief ? g.brief.name : clean(headline(g))), title_en: g.title_en || g.kind_en || "", kind: g.kind || "", kind_en: g.kind_en || "", due: !own, date: at || "", days: n, why: "", why_en: "", alive: null };
+      var r = { title: b.name || (g.brief ? g.brief.name : clean(headline(g))), title_en: g.title_en || g.kind_en || "", kind: g.doc, kind_en: g.doc_en, due: !own, date: at || "", days: n, why: "", why_en: "", alive: null };
       if (n >= 0 && n <= 90 && (own || g.dated || g.sites || (g.match || {}).seqs)) {
         if (!own && !g.dated && !g.sites) r.alive = g.match.seqs;
         soon.push(r);
@@ -469,7 +488,8 @@
 
   var cache = {}, bell = null;   // bell = 알림 메일 상태
   // 첫 화면(member-home.js)이 자리를 잡던 줄 수를 지운다 — 등록하고 돌아왔을 때 화면이 밀리지 않게.
-  function cardSeen() { try { root.localStorage.removeItem("grm-mc-home"); } catch (e) { /* 저장을 막은 브라우저 */ } }
+  // 첫 화면 구역의 자리(줄 수). 방금 등록했으면 세 줄 자리를 잡아 둔다.
+  function cardSeen(n) { try { if (n) root.localStorage.setItem("grm-mc-home", n); else root.localStorage.removeItem("grm-mc-home"); } catch (e) { /* 저장을 막은 브라우저 */ } }
   var api = {
     onSession: function (cb) {
       var s = root.GRM_MEMBER_SOURCE;
@@ -481,7 +501,7 @@
       return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); });
     },
     registration: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.getRegistration(); }); },
-    register: function (id) { cache = {}; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }); },
+    register: function (id) { cache = {}; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }).then(function (v) { cardSeen("3"); return v; }); },
     unregister: function () { cache = {}; bell = null; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.removeRegistration(); }); },
     // 이 브라우저에 둔 회사(local 방식) — 서버 저장(=1)에서만 있다. 회원이 누를 때만 옮기거나 지운다(member-company-move.js).
     pending: function () { var S = root.GRM_MEMBER_SOURCE; return S && S.pendingLocal ? S.pendingLocal() : null; },
@@ -580,5 +600,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, series: series, upcoming: upcoming, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, series: series, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

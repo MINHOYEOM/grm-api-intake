@@ -1,7 +1,7 @@
 {#- [회원 기능 구역 2026-12-31] 첫 화면의 검색 옆(넓은 화면)·검색 아래(좁은 화면). GRM_MEMBER_COMPANY 가 켜진 빌드에서만.
     로그인 전과 등록 전은 같은 안내(.mb-g, 서버가 그린다), 등록한 회원은 회사 이름과 다가오는 기한·처분, 최근 회수·처분 최대 세 줄(.mb-m, member-home.js 가 채운다).
     보일 것이 없거나 읽지 못하면 아무것도 보이지 않는다. 로그인 흔적이 있는 브라우저는 바로 아래 한 줄이 첫 그림 전에 안내를 가리고 자리만 잡는다.
-    grm-mc-home 은 지난번에 보인 줄 수(0~3)뿐이다 — 좁은 화면에서 아래 내용이 밀리지 않게 자리를 잡는 데만 쓴다. -#}
+    grm-mc-home 은 지난번에 보인 줄 수(0~3)뿐이다 — 좁은 화면에서 아래 내용이 밀리지 않게 자리를 잡는 데만 쓴다. 답이 왔을 때 구역이 이미 보이면 잡아 둔 높이를 그대로 둔다(member-home.js 의 held). -#}
 {% set b = member_intro.banner %}
 <div class="mb" id="grm-mb" data-files="{% for name, ver in member_assets if name.endswith(('-data.js', '-source.js', '-local.js', '-sample.js')) %}{% if not loop.first %} {% endif %}/assets/{{ name }}?v={{ ver }}{% endfor %}">
   <div class="mb-a mb-g">
@@ -37,6 +37,7 @@
 .mb-m li span+span{min-width:0;overflow:hidden;text-overflow:ellipsis}.mb-m .mb-hot{color:var(--coral-2);font-weight:600}
 html[lang=en] .mb-t{font-size:20px}
 @media(min-width:1000px){
+  .mb{min-height:255px}
   .home-top.has-mb{display:grid;grid-template-columns:minmax(0,1fr) 404px;column-gap:56px;row-gap:12px;align-items:start}
   html[lang=en] .home-top.has-mb{grid-template-columns:minmax(0,1fr) 380px;column-gap:36px}
   .has-mb>*{grid-column:1}.has-mb>.mb{grid-column:2;grid-row:1/span 4}.has-mb>.grm-inl--band{grid-column:1/-1}
@@ -46,6 +47,5 @@ html[lang=en] .mb-t{font-size:20px}
   .mb-card{display:none}.mb-ft{align-items:center;margin:0}.mb-t{font-size:19px}html[lang=en] .mb-t{font-size:17px}.mb-btn{padding:0 16px}
   .is-n0,.is-none{display:none}
   .is-n1{min-height:133px}.is-n2{min-height:203px}.is-n3{min-height:274px}
-  .is-n0.is-member,.is-n0.is-guest{display:grid}
 }
 </style>

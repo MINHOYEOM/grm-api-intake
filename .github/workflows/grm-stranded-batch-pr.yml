@@ -106,6 +106,7 @@ jobs:
             const ISSUE_TITLE = '일일 번역 배치 PR 방치 — 검사 실패 또는 충돌';
             const LABEL_FINDINGS = 'grm-findings';
             const LABEL_FAILURE = 'automation-failure';
+            const REQUIRED_CHECK = 'test';
             const GRACE_MS = 3 * 60 * 60 * 1000;
             const THROTTLE_MS = 20 * 60 * 60 * 1000;
 
@@ -124,7 +125,8 @@ jobs:
             const batchPrs = openPrs.filter((pr) => TITLE_PREFIXES.some((p) => pr.title.startsWith(p)));
 
             // 방치가 풀리면 이슈를 닫는다([2026-12-31] 이슈 2797: PR 이 3시간 뒤 머지됐는데 닫는 코드가 없어 남았다).
-            // 아직 판정하지 못한 배치 PR(검사 중·mergeable 미확정·초안)이 하나라도 있으면 닫지 않는다.
+            // 아직 판정하지 못한 배치 PR(검사 중·mergeable 미확정 등)이 하나라도 있으면 닫지 않는다. 초안은 사람이
+            // 일부러 세워 둔 것이라 방치로도 보류로도 세지 않는다.
             async function closeResolvedIssue(undecided) {
               const { data: openIssues } = await github.rest.issues.listForRepo({
                 owner, repo, state: 'open', labels: LABEL_FAILURE, per_page: 50,
@@ -141,7 +143,7 @@ jobs:
               }
               await github.rest.issues.createComment({
                 owner, repo, issue_number: existing.number,
-                body: `검사 실패·충돌로 방치된 배치 PR 이 없어 자동으로 닫는다 (${runUrl}).`,
+                body: `방치된 배치 PR 이 없어 자동으로 닫는다 (${runUrl}).`,
               });
               await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
               console.log(`이슈 #${existing.number} 자동 종료.`);
@@ -160,13 +162,18 @@ jobs:
             for (const pr of batchPrs) {
               if (pr.draft) {
                 console.log(`#${pr.number} draft — 건너뜀.`);
-                undecided.push(pr.number);
                 continue;
               }
 
-              const checkRuns = await github.paginate(github.rest.checks.listForRef, {
+              const allRuns = await github.paginate(github.rest.checks.listForRef, {
                 owner, repo, ref: pr.head.sha, per_page: 100,
               });
+              // 같은 이름의 검사가 다시 돌았으면 최신 것(id 최대)만 본다 — automerge_gate.py latest_checks 와 같은 규칙.
+              const latest = new Map();
+              for (const c of allRuns) {
+                if (!latest.has(c.name) || c.id > latest.get(c.name).id) latest.set(c.name, c);
+              }
+              const checkRuns = [...latest.values()];
               const failedRuns = checkRuns.filter((c) =>
                 ['failure', 'timed_out', 'cancelled'].includes(c.conclusion));
 
@@ -187,19 +194,47 @@ jobs:
                 continue;
               }
 
-              const allCompleted = checkRuns.length > 0 && checkRuns.every((c) => c.status === 'completed');
-              const allSuccess = allCompleted && checkRuns.every((c) => c.conclusion === 'success');
-
-              if (!allSuccess || !mergeableTrue) {
-                console.log(`#${pr.number} 검사 진행 중이거나 mergeable 미확정 — 다음 실행에서 재확인.`);
-                undecided.push(pr.number);
-                continue;
+              // ★skipped 는 통과다 — 'main 이어받기 판정'·'member-company-build' 는 PR 에서 늘 skipped 라, 전부 success 를
+              // 요구하던 옛 판정은 초록 PR 을 하나도 머지하지 못했다(2026-12-31, 실행 52827936059: 2789·2921·2946·2985).
+              // 대신 전체 시험을 모은 'test' 는 실제로 있고 success 여야 한다. neutral 등 다른 결론은 통과로 세지 않는다.
+              const pendingRuns = checkRuns.filter((c) => c.status !== 'completed');
+              const notPassed = checkRuns.filter((c) =>
+                c.status === 'completed' && !['success', 'skipped'].includes(c.conclusion));
+              const testRun = latest.get(REQUIRED_CHECK);
+              const holds = [];
+              if (pendingRuns.length > 0) holds.push(`검사 진행 중: ${pendingRuns.map((c) => c.name).join(', ')}`);
+              if (notPassed.length > 0) {
+                holds.push(`결론이 success 아님: ${notPassed.map((c) => `${c.name}=${c.conclusion}`).join(', ')}`);
               }
+              if (!testRun) {
+                holds.push(`필수 검사 '${REQUIRED_CHECK}' 가 없음`);
+              } else if (testRun.status === 'completed' && testRun.conclusion === 'skipped') {
+                holds.push(`필수 검사 '${REQUIRED_CHECK}' 가 skipped`);
+              }
+              if (!mergeableTrue) holds.push('mergeable 미확정');
 
               const slotRule = SLOT_RULES.find((r) => pr.title.startsWith(r.prefix));
               const isAnatomy = Boolean(slotRule);
+              const graceMs = isAnatomy ? ANATOMY_GRACE_MS : GRACE_MS;
+              // 머지하지 못한 채 넘길 때: 까닭을 적고, 마지막 검사 뒤로 유예의 두 배가 지났으면 이슈로 알린다.
+              const quietMs = Date.now() - Math.max(...[pr.created_at, ...checkRuns.flatMap((c) =>
+                [c.started_at, c.completed_at])].filter(Boolean).map((t) => new Date(t).getTime()));
+              const hold = (reasons) => {
+                const why = reasons.join(' / ');
+                if (quietMs > 2 * graceMs) {
+                  console.log(`#${pr.number} 머지 못 함 — ${why}. 마지막 검사 뒤 ${Math.round(quietMs / 3600000)}시간이라 이슈로 알린다.`);
+                  stuck.push({ pr, failedRuns: [], mergeableFalse: false, why });
+                } else {
+                  console.log(`#${pr.number} 넘김 — ${why}. 다음 실행에서 재확인.`);
+                  undecided.push(pr.number);
+                }
+              };
+              if (holds.length > 0) {
+                hold(holds);
+                continue;
+              }
               const ageMs = Date.now() - new Date(pr.created_at).getTime();
-              if (ageMs <= (isAnatomy ? ANATOMY_GRACE_MS : GRACE_MS)) {
+              if (ageMs <= graceMs) {
                 console.log(`#${pr.number} 초록·머지가능이지만 생성 ${Math.round(ageMs / 60000)}분 전 — ${isAnatomy ? '30분' : '3시간'} 유예 대기.`);
                 continue;
               }
@@ -207,7 +242,7 @@ jobs:
                 const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
                 const outside = files.map((f) => f.filename).filter((f) => !f.startsWith(slotRule.path));
                 if (outside.length > 0) {
-                  console.log(`#${pr.number} 슬롯 PR 인데 ${slotRule.path} 밖 파일이 있다(${outside.join(', ')}) — 머지하지 않는다(사람 검토).`);
+                  hold([`슬롯 PR 인데 ${slotRule.path} 밖 파일이 있다(${outside.join(', ')}) — 사람 검토`]);
                   continue;
                 }
               }
@@ -227,7 +262,7 @@ jobs:
             }
 
             if (stuck.length === 0) {
-              console.log(`머지 ${mergedCount}건 — 실패/충돌로 방치된 PR 없음.`);
+              console.log(`머지 ${mergedCount}건 — 방치된 PR 없음.`);
               await closeResolvedIssue(undecided);
               return;
             }
@@ -235,12 +270,13 @@ jobs:
             await ensureLabel(LABEL_FINDINGS, '0e8a16', 'GRM findings pipeline');
             await ensureLabel(LABEL_FAILURE, 'b60205', 'GRM automation failure');
 
-            const lines = ['자동 배치 PR(번역·주간 용어·퀴즈)이 검사 실패 또는 충돌 상태로 방치돼 있다.', ''];
-            for (const { pr: p, failedRuns, mergeableFalse } of stuck) {
+            const lines = ['자동 배치 PR(번역·주간 용어·퀴즈)이 머지되지 않은 채 방치돼 있다(검사 실패·충돌·그 밖의 까닭).', ''];
+            for (const { pr: p, failedRuns, mergeableFalse, why } of stuck) {
               lines.push(`- #${p.number} ${p.html_url}`);
               for (const c of failedRuns) {
                 lines.push(`  - 실패 검사: \`${c.name}\` → ${c.conclusion}`);
               }
+              if (why) lines.push(`  - 머지하지 못한 까닭: ${why}`);
               if (mergeableFalse) {
                 lines.push('  - mergeable: false (base 와 충돌 — 리베이스 필요)');
               }

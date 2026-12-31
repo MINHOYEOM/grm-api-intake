@@ -500,8 +500,9 @@
     return v;
   }
   // FDA 자료마다 확인한 때(250). 이 칸이 없으면 null — 화면은 시각 없이 적는다.
+  // at 이 비면 아직 기록이 없는 것(none)이다. 원천은 late 로 주지만 밀린 것도 실패한 것도 아니다.
   function fdaChecks(c) {
-    return c && typeof c === "object" ? Object.keys(FDAKIND).map(function (k) { var x = c[k] || {}; return { kind: k, at: clean(x.at), late: x.late !== false || !x.at }; }) : null;
+    return c && typeof c === "object" ? Object.keys(FDAKIND).map(function (k) { var x = c[k] || {}; return { kind: k, at: clean(x.at), late: !!clean(x.at) && x.late !== false, none: !clean(x.at) }; }) : null;
   }
   // 불러온 화면 자료에 더한다. 없거나 비었으면 state 를 건드리지 않는다 — 화면이 지금 모습 그대로다.
   function widen(state, e) {
@@ -524,8 +525,8 @@
     state.sources = state.sources.concat({ name: "FDA 회수·실사 자료", name_en: "FDA recall and inspection data", ok_at: sg ? null : "", stale: !sg, kinds: [] });
     if (sg) {
       state.covered.us_recall = state.covered.us_firm = true;
-      // 확인이 밀린 자료를 '0' 으로 적지 않는다
-      (state.foreign.checks || []).forEach(function (x) { if (x.late) delete state.covered[x.kind === "fda_recall" ? "us_recall" : "us_firm"]; });
+      // 확인이 밀렸거나 확인 기록이 없는 자료를 '0' 으로 적지 않는다
+      (state.foreign.checks || []).forEach(function (x) { if (x.late || x.none) delete state.covered[x.kind === "fda_recall" ? "us_recall" : "us_firm"]; });
     }
     got.forEach(function (x) {
       var v = foreignSignal(x, list);

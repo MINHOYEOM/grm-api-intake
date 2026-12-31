@@ -582,15 +582,18 @@ class StateTest(unittest.TestCase):
         body = UI[UI.index("function landText("):UI.index("function head(")]
         self.assertIn('filter(function (k) { return listed(k).length; })', body)      # 0 개는 적지 않는다
         self.assertIn('!p.permit_no; }) ? T("품목 "', body)                            # 허가번호 없는 품목이 섞이면 '허가 품목'이라 하지 않는다
-        self.assertIn("if (company.country && !zero.length) out.push(", UI)           # EU 회사는 조회하는 자료가 없다 — '해당 사항 없음' 대신 품목
+        self.assertIn("if (land && !zero.length) out.push(any || !mineL.length ? null : ", UI)           # EU 회사는 조회하는 자료가 없다 — '해당 사항 없음' 대신 품목
 
     def test_a_late_fda_source_is_not_read_as_none(self):
         got = _pure("""const go = checked => { const st = { sources: [], covered: {}, lost: {}, signals: [], bySeq: {}, total: 1 };
             P.widen(st, { foreign: { lists: [{ country: "US", holder: "H", own: true, status: "active", items: [{ permit_no: "ANDA1", name: "Y", products: [] }] }], signals: { items: [], checked } } });
-            return [st.foreign.checks && st.foreign.checks.filter(x => x.late).map(x => x.kind), !!st.covered.us_recall, !!st.covered.us_firm]; };
+            return [st.foreign.checks && st.foreign.checks.filter(x => x.late).map(x => x.kind), !!st.covered.us_recall, !!st.covered.us_firm, st.foreign.checks && st.foreign.checks.filter(x => x.none).map(x => x.kind)]; };
           const ok = { at: "2026-12-31T22:00:00+00:00", late: false }, all = { fda_483: ok, fda_warning_letter: ok, fda_recall: ok, fda_import_alert: { at: "2026-12-31", late: false } };
           console.log(JSON.stringify([go(undefined), go(null), go(all), go({ ...all, fda_recall: { at: "2026-12-20T22:00:00+00:00", late: true } }), go({ ...all, fda_483: { at: null, late: true } })]));""")
-        self.assertEqual(got, [[None, True, True], [None, True, True], [[], True, True], [["fda_recall"], False, True], [["fda_483"], True, False]])
+        self.assertEqual(got, [[None, True, True, None], [None, True, True, None], [[], True, True, []], [["fda_recall"], False, True, []], [[], True, False, ["fda_483"]]])
+        # 기록이 없는 자료(at 이 null)는 원천이 late 로 줘도 '조회 실패'가 아니고, 0 이라고도 적지 않는다
+        self.assertIn('x.none ? "" : seenAt(x)', UI)
+        self.assertIn("return !norecord(!i);", UI)
 
     def test_the_import_alert_line_says_when_the_list_was_checked(self):
         # 249 는 수입경보에만 확인일을 준다. 483·경고서한 줄에는 날짜를 지어 붙이지 않는다
@@ -1121,7 +1124,7 @@ class ForeignProductTest(unittest.TestCase):
         self.assertEqual(o["signals"], [["r1", ["US|ANDA100003"], False], ["r2", ["US|ANDA100007"], False], ["f1", [], True], ["ia", [], True]])
         self.assertEqual(o["calls"].count("foreign_signals_for_entp"), 2)
         self.assertEqual((o["lost"], o["stale"], o["recall_from"]), ({"own": 1}, 0, "2026-05-20"))
-        self.assertIn({"kind": "fda_483", "at": "2026-12-31T22:00:00+00:00", "late": False}, o["checks"])   # 쪽을 나눠 받아도 남는다
+        self.assertIn({"kind": "fda_483", "at": "2026-12-31T22:00:00+00:00", "late": False, "none": False}, o["checks"])   # 쪽을 나눠 받아도 남는다
         self.assertEqual(o["titles"], ["t", "t", "H", "FDA 수입경보 66-40"])
         self.assertEqual(o["url"], "https://www.accessdata.fda.gov/cms_ia/importalert_189.html")
 

@@ -284,7 +284,7 @@
         if (n !== seq || mine !== turn) return;
         list.textContent = "";
         live.textContent = rows.length ? T("후보 " + rows.length + "곳", rows.length + " matches") : T("찾은 회사 없음", "No company found");
-        if (rows.foreign && D.foreign()) { wide = true; under1.textContent = baseText(); abroad(rows, n, q); }
+        if (D.foreign()) { wide = true; under1.textContent = baseText(); abroad(rows, n, q); }
         if (!rows.length) { add(list, el("li", null, live.textContent)); return; }
         rows.forEach(function (c) {
           var now = company && company.id === c.id, act = c.active == null ? c.total : c.active;   // 첫 화면과 같은 수(정상 허가). 모를 때만 전체 수
@@ -292,7 +292,7 @@
           var sub = c.reps.slice(0, 2).map(function (p, i, l) { return i < l.length - 1 ? [p.name.slice(0, -2), el("span", { "class": "mc-nb" }, p.name.slice(-2) + ","), " "] : p.name; });
           var b = button("mc-ok", now ? T("등록됨", "Added") : T("등록", "Add"), function () { pick(c, b); }, null, cname(c) + " " + (now ? T("등록됨", "added") : T("등록", "add")));
           b.disabled = !!now;
-          add(list, el("li", { "data-id": c.id }, rows.foreign && D.foreign() ? land("KR") : null, el("div", null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
+          add(list, el("li", { "data-id": c.id }, D.foreign() ? land("KR") : null, el("div", null, ko("b", "", cname(c)), EN && c.name_en ? el("small", null, c.name_en) : null,
             c.former.length ? el("small", null, T("이전 이름 ", "Formerly "), ko("span", "", c.former.join(", "))) : null,
             act ? el("small", { lang: EN ? "ko" : null }, sub) : makes(c) || el("small", null, c.permits === false ? NOLIC : T("허가 제품 없음", "No licensed products"))),
             el("span", { "class": "mc-m" }, c.permits === false ? [c.consigned ? T("국내 제품 " + N(c.consigned) + "개의 제조소", "Makes " + cnt(c.consigned, "Korean product")) : "", c.recalls ? T("회수 " + N(c.recalls) + "건", cnt(c.recalls, "recall")) : "", c.actions ? T("처분 " + N(c.actions) + "건", cnt(c.actions, "action")) : ""].filter(Boolean).join(", ") : act ? T("제품 " + N(act) + "개", cnt(act, "product")) : ""), b));
@@ -303,7 +303,7 @@
         add(list, el("li", null, el("div", null, T("검색이 실패했습니다", "Search failed")), button("mc-ok", T("다시 시도", "Try again"), find)));
       });
     }
-    // 해외 허가 회사(250) — 국내 줄을 먼저 보이고 답이 오면 덧붙인다. 국내 회사에 이어진 해외 회사는 그 줄 안에 적는다. 실패하면 국내 줄만 남는다.
+    // 해외 허가 회사(249) — 국내 줄을 먼저 보이고 답이 오면 덧붙인다. 국내 회사에 이어진 해외 회사는 그 줄 안에 적는다. 실패하면 국내 줄만 남는다.
     function abroad(rows, n, q) {
       D.searchForeign(q).then(function (more) {
         if (n !== seq || mine !== turn) return;
@@ -392,7 +392,7 @@
     return el("section", { "class": "mc-sec mc-move" }, el("h2", null, T("이 브라우저에 저장한 회사", "Company saved in this browser")),
       el("p", null, ko("b", "", cname(p))), want ? want.row : null, el("div", { "class": "mc-mvb" }, b1, b2), err);
   }
-  var wide = false, under1 = null;   // wide = 해외 회사도 찾을 수 있음(250)
+  var wide = false, under1 = null;   // wide = 해외 회사도 찾을 수 있음(249)
   function search(id, label, input) { under1 = base(id === "mc-co" ? baseText() : state && lands().length ? PBASE : ""); return el("div", { "class": "mc-find" }, el("label", { "for": id }, label), el("div", { "class": "mc-inp" }, input, ic("search")), under1); }
   // 받는 허가 자료의 범위. 검색 결과가 없을 때도 그대로 보인다.
   var NOLIC = T("완제의약품 허가 없음", "No finished drug product licences");
@@ -554,7 +554,6 @@
     if (g.own && (p = D.period(g))) sub.push(el("span", { "class": "mc-num" }, p.from + " ~ " + p.to));
     if (g.whole.length) sub.push(reach(g));
     if (g.abroad) sub.push(abroadSub(g));
-    if (g.also && g.also.length) sub.push(T("EU 제품 " + N(g.also.length) + "개", cnt(g.also.length, "EU product")));
     if (!g.abroad && !b.many && (b.sort === "own" || b.sort === "cases") && !g.visit && tx(g, "summary")) why1 = kor(tx(g, "summary"));
     if (w && n) sub.push([ko("span", "", all[0].product.name), n > 1 ? T(" 외 " + N(n - 1) + "개", " and " + N(n - 1) + " more") : null]);
     if (!b.many && g.off.length) sub.push(ko("span", "", g.off.join(", ")));
@@ -609,7 +608,7 @@
       var term = sortName("term"), regs = sortName("regs");
       var zero = [[own, ok.own, state.held], [T("지적이 공개된 GMP 실사", "GMP inspections with published observations"), ok.inspection, state.held_visits]].concat(state.total ? [[term, ok.term], [regs, ok.regs], [KIND.cases, ok.cases]] : []);
       if (company.country) zero = [];
-      if (state.foreign) zero = zero.concat(lands().indexOf("US") >= 0 ? [[T("FDA 회수", "FDA recalls"), ok.us_recall], [KIND.fda, ok.facility]] : [], lands().indexOf("EU") >= 0 ? [[T("PRAC 안전성 신호", "PRAC safety signals"), ok.eu]] : []);
+      if (state.foreign) zero = zero.concat(lands().indexOf("US") >= 0 ? [[[T("FDA 회수", "FDA recalls"), since() ? el("small", null, since()) : null], ok.us_recall], [KIND.fda, ok.us_firm]] : []);
       if (!any && state.sources.length) out.push(sec(state.held || state.held_visits ? T("표시할 시그널 없음", "No signals to show") : !zero.every(function (x) { return x[1]; }) ? T("확인한 자료에서 해당하는 시그널 없음", "No matching signals in the sources checked") : T("해당하는 시그널 없음", "No matching signals"),
         el("ul", { "class": "mc-zero" }, zero.map(function (x) { return el("li", null, x[0], x[2] ? el("span", { "class": "mc-m" }, T(N(x[2]) + "건 공개 준비 중", N(x[2]) + " awaiting publication")) : x[1] ? el("b", null, "0") : el("span", { "class": "mc-m" }, T("확인하지 못함", "Not checked"))); }))));
       if (!state.total) out.push(consigned());
@@ -806,10 +805,13 @@
     var days = old.map(function (r) { return r.x.due; }).filter(function (d, i, l) { return l.indexOf(d) === i; });
     return [list(now), fold("d|" + g.id, T("지난 기한 " + N(old.length) + "건", cnt(old.length, "past deadline")), days.join(", "), list(old))];
   }
+  // 회수는 모으기 시작한 날 뒤에 공개된 것만 있다
+  function since() { var d = state.foreign && state.foreign.recall_from; return d ? T(d + "부터 공개된 것", "Published since " + d) : ""; }
   function coverage() {
     var row = function (t, r) { return el("li", null, t, r ? el("span", { "class": "mc-num" }, r) : null); };
     // 확인 시각이 없는 자료는 확인한 자료에 두지 않는다. 제품이 없는 회사에는 제품이 있어야 뜻이 있는 항목을 적지 않는다.
     var ok = state.sources.filter(function (s) { return !s.stale && s.ok_at; }), off = state.sources.filter(function (s) { return s.stale; }), has = function (k) { return state.signals.some(function (g) { return g.visit ? k === "inspection" : sortOf(g) === k; }); };
+    var us = !state.foreign || lands().indexOf("US") < 0 ? [] : [state.covered.us_recall ? row(T("FDA 회수", "FDA recalls"), since()) : null, state.covered.us_firm ? row(KIND.fda) : null].filter(Boolean);
     var firm = company.country ? [] : [["own", ownT()], ["inspection", T("식약처 GMP 실사", "MFDS GMP inspections")]], mine = [["regs", T("원료·품목 규제", "Ingredient and product rules")], ["cases", KIND.cases]];
     var stale = off.reduce(function (l, s) { return l.concat(s.kinds || []); }, []);
     // 확인하지 못한 항목 = 실제로 밀렸거나 실패한 것만(12-30). 늘 붙던 고정 줄은 뺐다. 비면 칸째 감춘다 — '없음'·0 으로 적지 않는다.
@@ -818,7 +820,7 @@
         return state.lost[x[0]] || !state.covered[x[0]] && stale.indexOf(x[0]) < 0 && (x[0] === "inspection" || !has(x[0]));
       }).map(function (x) { return row(x[1]); }));
     return sec(T("확인 범위", "Coverage"), el("div", { "class": "mc-sc" },
-      el("div", null, el("h4", null, T("확인한 자료", "Checked")), el("ul", null, ok.length ? ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }) : row(T("없음", "None")))),
+      el("div", null, el("h4", null, T("확인한 자료", "Checked")), el("ul", null, ok.length || us.length ? ok.map(function (s) { return row(tx(s, "name"), stamp(s.ok_at)); }).concat(us) : row(T("없음", "None")))),
       miss.length ? el("div", null, el("h4", null, T("확인하지 못한 항목", "Not checked")), el("ul", null, miss)) : null));
   }
 
@@ -889,7 +891,6 @@
         g.whole.length ? sec(T("처분 범위", "Scope of the action"), el("ul", { "class": "mc-zero" }, el("li", null, reach(g), term2(g)))) : null,
         kind === "limit" ? (g.tables || []).map(tableOf) : null,
         g.hits.length && !listed ? sec(about(g, g.hits), rows(g.hits)) : null,
-        (g.also || []).length ? sec(T("EU 제품 " + N(g.also.length) + "개", cnt(g.also.length, "EU product")), ftable("EU", g.also.map(function (h) { return h.product; }))) : null,
         g.ended.length ? sec(T("만료·취하 제품 " + N(g.ended.length) + "개", cnt(g.ended.length, "expired or withdrawn product")), rows(g.ended)) : null,
         g.kind_code === "case" && (g.cases || []).length ? sec(caseCount(g), caseList(g.cases)) : null,
         g.unplaced ? sec(T("제품", "Product"), offs(g, true)) : null,
@@ -925,7 +926,7 @@
       if (mixed) sub = [LAND[p.country || "KR"], sub || doseOf(p)].filter(Boolean).join(", ");
       return [[name(p, mixed), sub ? ko("small", "", sub) : null], ko("span", "", EN && p.actives_en.length ? p.actives_en.join(", ") : p.actives.map(function (i) { return i.name; }).join(", ") || T("주성분 표기 없음", "Not stated"))].concat(withSig ? [recent(p).map(function (x) {
         var g = x.sig, k = sortOf(g);
-        if (g.abroad) return el("span", { "class": "mc-sl" }, g.kind_code === "us_recall" ? [tx(g, "kind"), g["class"]].filter(Boolean).join(", ") : name3(g), el("small", null, el("time", { datetime: g.published }, g.published)));
+        if (g.abroad) return el("span", { "class": "mc-sl" }, g.kind_code === "fda_recall" ? [tx(g, "kind"), g["class"]].filter(Boolean).join(", ") : name3(g), el("small", null, el("time", { datetime: g.published }, g.published)));
         return el("span", { "class": "mc-sl" }, name3(g), koTitle(g), el("small", null, [k === "term" ? when(g).join(" ") : k === "regs" || k === "own" && x.hit.field === "name" ? why(g, x.hit) : k === "own" && tx(g, "summary") ? "" : tx(g, "src")].filter(Boolean).join(", ")), k === "own" && tx(g, "summary") ? el("small", { "class": "mc-cl" }, tx(g, "summary")) : null);
       })] : []);
     }), withSig ? "mc-pt mc-pz" : "mc-pt");
@@ -1004,7 +1005,7 @@
           }))) : null))]);
   }
 
-  // ── 해외 허가 제품과 제조사(246·247·250) ──────────────────
+  // ── 해외 허가 제품과 제조사(246·247·249) ──────────────────
   // 자료가 온 회사에서만 그린다. 나라마다 세는 단위가 달라 수를 더하지 않는다.
   // 제품의 차례: 의약품(한국·미국·EU) 다음 의약외품, DMF 자리, 맨 끝이 라벨에 제조소로 적힌 제품이다.
   var LAND = { KR: T("한국", "Korea"), US: T("미국", "US"), EU: "EU" }, MADE = T("라벨에 제조소로 적힌 미국 제품", "US products with labels naming this company as a manufacturer");
@@ -1163,31 +1164,29 @@
           [T("라벨을 낸 회사", "Label issued by"), us && p.firm !== p.holder ? p.firm : ""], [T("허가일", us ? "Approved" : "Authorised"), p.approved], [T("판매 시작일", "Marketing start"), p.marketed], [T("투여경로", "Route"), routes.join(", ")], ["ATC", p.atc]])),
           src ? sec(T("원문", "Source"), src) : null))]);
   }
-  // 해외 시그널 — 회수는 허가번호가 같은 제품에, 483·경고서한·수입경보는 시설에만 잇는다
-  function plant(g) { var f = g.facility || {}; return [f.name, [f.city, f.region].filter(Boolean).join(", "), f.country].filter(Boolean).join(", "); }
+  // 해외 시그널 — 회수는 NDC·허가번호가 같은 제품에, 483·경고서한은 회사에, 수입경보는 시설에 잇는다
+  function region(c) { try { return new Intl.DisplayNames([EN ? "en" : "ko"], { type: "region" }).of(c) || c; } catch (e) { return c; } }
+  function place(g) { var s = g.site_at; return [s.city, s.state, s.country && region(s.country)].filter(Boolean).join(", "); }
+  // 회수는 허가번호로 이은 것이면 회수한 회사가 허가 회사와 다를 수 있어 회사 이름을 늘 적는다
   function abroadSub(g) {
-    if (g.kind_code === "us_recall") return [g["class"], g.hits.length ? "" : (g.products || []).slice(0, 2).map(function (p) { return p.name; }).join(", ")].filter(Boolean).join(", ") || null;
-    if (!g.fda) return kor(tx(g, "summary")) || null;
-    return [plant(g), g.observations > 0 ? T("지적 " + N(g.observations) + "건", cnt(g.observations, "observation")) : ""].filter(Boolean).join(", ") || null;
+    return (g.kind_code === "fda_recall" ? [g["class"], g.firm] : [g.firm !== g.title ? g.firm : "", place(g), g.found ? T("공개된 지적 " + N(g.found) + "건", cnt(g.found, "published observation")) : ""]).filter(Boolean).join(", ") || null;
   }
-  function abroadAt(g) {
-    var n = g.hits.length;
-    return g.fda ? T("시설 단위", "Site") : n ? T((g.kind_code === "eu_signal" ? "EU" : "미국") + " 제품 " + N(n) + "개", cnt(n, g.kind_code === "eu_signal" ? "EU product" : "US product")) : T("회사 단위", "Company");
-  }
-  var BY = { fei: T("시설번호(FEI)", "Facility number (FEI)"), name_address: T("회사 이름과 주소", "Company name and address"), name_zip: T("회사 이름과 우편번호", "Company name and postcode"), by_hand_address: T("회사 이름과 주소", "Company name and address") };
+  function abroadAt(g) { var n = g.hits.length; return n ? T("미국 제품 " + N(n) + "개", cnt(n, "US product")) : g.level === "site" ? T("시설 단위", "Site") : T("회사 단위", "Company"); }
+  var BY = { ndc: "NDC", permit: T("허가번호", "Application number"), firm_name: T("회사 이름", "Company name"), site: T("회사 이름과 주소", "Company name and address") };
   function abroadView(g) {
-    var f = g.facility || {}, eu = g.kind_code === "eu_signal", prods1 = g.hits.map(function (h) { return h.product; }), same = !g.fda ? [] : state.signals.filter(function (x) { return x !== g && x.fda && f.fei && (x.facility || {}).fei === f.fei; }).sort(newest);
-    var src = el("a", { "class": "mc-lnk", href: g.url, target: "_blank", rel: "noopener noreferrer" }, T("원문", "Source")), what = tx(g, "summary") || g.reason || "", days = [g.inspected_from, g.inspected_to].filter(Boolean).filter(function (d, i, l) { return l.indexOf(d) === i; }).join(" ~ ");
-    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, tx(g, "kind")), h1(name3(g)), el("p", { "class": "mc-meta" }, el("span", null, tx(g, "src")), el("time", { datetime: g.published }, g.published), src))),
-      what ? el("p", { "class": "mc-sum" }, kor(what)) : null, gaps(g, "sources"),
+    var s = g.site_at, prods1 = g.hits.map(function (h) { return h.product; }), same = !g.fda || !s.fei ? [] : state.signals.filter(function (x) { return x !== g && x.fda && x.site_at.fei === s.fei; }).sort(newest);
+    var src = el("a", { "class": "mc-lnk", href: g.url, target: "_blank", rel: "noopener noreferrer" }, T("원문", "Source"));
+    put([upto(), el("header", { "class": "mc-top mc-sh" }, el("div", null, el("p", { "class": "mc-kind" }, tx(g, "kind")), h1(name3(g)), el("p", { "class": "mc-meta" }, el("span", null, tx(g, "src")), g.published ? el("time", { datetime: g.published }, g.published) : null, src))),
+      g.reason ? el("p", { "class": "mc-sum" }, kor(g.reason)) : null, gaps(g, "sources"),
       el("div", { "class": "mc-split" }, el("div", null,
-        (g.clauses || []).length ? sec(T("지적 " + N(g.observations || g.clauses.length) + "건", cnt(g.observations || g.clauses.length, "observation")), table([T("조항", "Clause"), T("내용", "Text")], g.clauses.map(function (c) { return [c.ref ? el("b", { "class": "mc-num" }, c.ref) : "", kor(tx(c, "text"))]; }), "mc-law")) : null,
-        prods1.length ? sec(T((eu ? "EU" : "미국") + " 제품 " + N(prods1.length) + "개", cnt(prods1.length, eu ? "EU product" : "US product")), ftable(eu ? "EU" : "US", prods1))
-          : (g.products || []).length ? sec(T("회수 제품", "Recalled products"), table([T("제품", "Product"), T("함량", "Strength")], g.products.map(function (p) { return [el("b", null, p.name), p.strength]; }))) : null,
-        (g.lots || []).length ? sec(T("제조번호", "Lot numbers"), el("p", { "class": "mc-x mc-num mc-lots" }, g.lots.join(", "))) : null,
+        g.found || g.refs.length ? sec(g.found ? T("공개된 지적 " + N(g.found) + "건", cnt(g.found, "published observation")) : T("인용 조항", "Clauses cited"), g.refs.length ? el("ul", { "class": "mc-ig" }, g.refs.map(function (r) { return el("li", null, el("b", { "class": "mc-num" }, r)); })) : null) : null,
+        prods1.length ? sec(T("미국 제품 " + N(prods1.length) + "개", cnt(prods1.length, "US product")), ftable("US", prods1))
+          : g.items.length ? sec(T("회수 제품", "Recalled products"), table([T("제품", "Product"), T("함량", "Strength")], g.items.map(function (p) { return [el("b", null, p.name), (p.strengths || []).map(D.strength).join(", ")]; }))) : null,
+        g.lots ? sec(T("제조번호", "Lot numbers"), el("p", { "class": "mc-x mc-num mc-lots" }, g.lots)) : null,
         same.length ? sec(T("같은 시설의 FDA 문서", "Other FDA documents for this site"), lines(D.bundle(same).map(function (b) { b.sort = "fda"; return b; }))) : null),
-        el("aside", null, g.fda ? sec(T("시설", "Site"), facts([[T("회사", "Company"), f.name], [T("소재지", "Location"), [f.city, f.region, f.country].filter(Boolean).join(", ")], [T("실사일", "Inspected"), days], ["FEI", f.fei], [T("맞춘 기준", "Matched by"), BY[g.matched_by]]]))
-          : eu ? null : sec(T("회수", "Recall"), facts([[T("등급", "Class"), g["class"]], [T("회수번호", "Recall number"), g.recall_no], [T("상태", "Status"), g.recall_status]]))))]);
+        el("aside", null, sec(g.fda ? T("대상", "Subject") : T("회수", "Recall"), facts([[g.fda ? T("회사", "Company") : T("회수 회사", "Recalling company"), g.firm], [T("허가 회사", "Licence holder"), g.holder && g.holder !== g.firm ? g.holder : ""],
+          [T("등급", "Class"), g["class"]], [T("회수번호", "Recall number"), g.fda ? "" : g.recall_no], [T("소재지", "Location"), place(g)], [T("실사 종료일", "Inspection ended"), g.inspected], ["FEI", s.fei],
+          [T("경보 번호", "Import alert"), g.alert_no], [T("등재 확인일", "Listed as of"), g.listed_as_of], [T("맞춘 기준", "Matched by"), BY[g.by]]]))))]);
   }
 
   // ── 시작 ──────────────────────────────────────────────────

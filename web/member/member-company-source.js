@@ -2,8 +2,8 @@
    저장 표 221(회원)·222(허가)·224·227(시그널, 회사 찾기)의 함수만 부른다. 표를 주소로 직접 부르지 않는다.
    모두 rpc 의 본문(POST)으로 보낸다 — 회사·제품·원료 이름이 주소나 접속 기록에 남지 않게 { get: true } 를 쓰지 않는다.
    알림 메일은 member_alert_status·member_alert_set 두 함수다. 켤 때만 newsletter-optin 의 읽기 전용 조회를 먼저 부른다.
-   해외 허가 제품과 허가 제품이 없는 제조사의 제조소(247·250)는 화면이 DB 보다 먼저 나간다. 없는 함수를 부르면 브라우저가 콘솔에 404 를 남기므로,
-   이미 있는 member_firm_search 의 답에 표시(맨 위 foreign, 줄의 certs)가 있을 때만 그 함수들을 부른다(extras).
+   해외 허가 제품은 249 의 함수로 읽는다. 249 를 운영에 적용한 뒤에 이 화면을 내보낸다(없는 함수를 부르면 브라우저가 콘솔에 404 를 남긴다).
+   허가 제품이 없는 제조사의 제조소(247)는 member_firm_search 의 줄에 certs 가 있을 때만 부른다(extras).
    오류에는 함수 이름만 담는다. 서버가 돌려준 글에는 회원이 넣은 값이 섞일 수 있다. */
 (function (root) {
   "use strict";
@@ -22,7 +22,7 @@
       return r.data;
     });
   }
-  // ── 해외 허가 제품(250) ──
+  // ── 해외 허가 제품(249) ──
   // 해외 회사의 열쇠는 "US:<holder_key>" 꼴이다. 국내 업체 키에는 쌍점이 없다.
   function abroad(id) { var m = /^(US|EU):([\s\S]+)$/.exec(id || ""); return m ? { country: m[1], holder: m[2] } : null; }
   function overseas(x) {
@@ -30,18 +30,20 @@
       n_permits: x.n_permits || 0, n_other: x.n_other || 0, n_unmarked: x.n_unmarked || 0, n_discontinued: x.n_discontinued || 0, n_tentative: x.n_tentative || 0,
       entp_keys: x.entp_keys || [], entps: [{ no: "-", name: x.name }], reps: (x.samples || []).map(function (n) { return { name: n }; }) };
   }
-  // 끝까지 받는다. 덜 온 채로 끝나면 실패로 친다 — 일부를 전부처럼 보이지 않는다.
-  function pages(fn, args) {
-    var rows = [], next = function (n) {
-      var a = {}; Object.keys(args).forEach(function (k) { a[k] = args[k]; }); a.p_limit = PAGE; a.p_offset = n * PAGE;
+  // 끝까지 받는다. 함수마다 한 번에 주는 줄 수가 달라 다음 자리는 받은 줄 수로 센다.
+  // 덜 온 채로 끝나면 실패로 친다 — 일부를 전부처럼 보이지 않는다.
+  function pages(fn, args, size) {
+    var rows = [], n = 0, next = function () {
+      var a = {}; Object.keys(args).forEach(function (k) { a[k] = args[k]; }); a.p_limit = size; a.p_offset = rows.length;
       return call(fn, a).then(function (r) {
-        var got = (r && r.items) || []; rows = rows.concat(got);
-        if (rows.length >= (r && r.total || 0)) return { total: rows.length, as_of: (r && r.as_of) || "", items: rows };
-        if (!got.length || n + 1 >= PAGES) throw new Error("member: " + fn);
-        return next(n + 1);
+        if (!r) throw new Error("member: " + fn);
+        var got = r.items || []; rows = rows.concat(got);
+        if (rows.length >= (r.total || 0)) return { total: rows.length, as_of: r.as_of || "", recall_from: r.recall_from || "", items: rows };
+        if (!got.length || ++n >= PAGES) throw new Error("member: " + fn);
+        return next();
       });
     };
-    return next(0);
+    return next();
   }
   // 한꺼번에 많이 부르지 않게 셋씩
   function few(jobs) {
@@ -52,27 +54,25 @@
     return Promise.all([run(), run(), run()]).then(function () { return out; });
   }
   function foreign(c) {
-    var self = abroad(c.id), none = { total: 0, as_of: "", items: [] };
-    var firms = self ? call("member_foreign_firm_search", { p_query: c.name, p_limit: 50 }).then(function (r) {
-      var me = ((r && r.items) || []).filter(function (x) { return x.country === self.country && x.holder_key === self.holder; })[0];
-      if (!me) throw new Error("member: member_foreign_firm_search");
-      return { own: [me], affiliates: [], made: { rx: 0, otc: 0 } };
-    }) : call("member_foreign_firms", { p_entp_key: c.id });
-    return firms.then(function (f) {
-      var jobs = [], tags = [], made = f.made || {};
-      [["own", f.own], ["affiliate", f.affiliates]].forEach(function (g) { (g[1] || []).forEach(function (x) {
-        [["active", (x.n_permits || 0) + (x.n_other || 0) + (x.n_unmarked || 0)], ["discontinued", x.n_discontinued], ["tentative", x.n_tentative]].forEach(function (st) {
-          if (!(st[1] > 0)) return;
-          tags.push({ country: x.country, holder: x.name, own: g[0] === "own" });
-          jobs.push(function () { return pages("member_foreign_items", { p_country: x.country, p_holder_key: x.holder_key, p_status: st[0] }).then(function (r) { r.status = st[0]; return r; }); });
+    var self = abroad(c.id), STATUS = ["active", "discontinued", "tentative"];
+    // 국내 회사는 개수를 먼저 받아 있는 갈래만 읽는다. 해외 회사는 세 상태를 바로 읽는다.
+    return (self ? Promise.resolve(null) : call("foreign_counts_for_entp", { p_entp_key: c.id })).then(function (n) {
+      if (!self && !n) throw new Error("member: foreign_counts_for_entp");
+      var jobs = [], tags = [], made = (n && n.made) || {};
+      function list(tag, fn, args, size) { tags.push(tag); jobs.push(function () { args.p_status = tag.status; return pages(fn, args, size); }); }
+      if (self) STATUS.forEach(function (st) { list({ country: self.country, holder: c.name, own: true, status: st }, "foreign_permit_items", { p_country: self.country, p_holder_key: self.holder }, 500); });
+      else [["US", n.us], ["EU", n.eu]].forEach(function (l) { ["own", "affiliates"].forEach(function (g) {
+        var x = (l[1] || {})[g] || {};
+        [(x.n_permits || 0) + (x.n_other || 0) + (x.n_unmarked || 0), x.n_discontinued || 0, x.n_tentative || 0].forEach(function (k, i) {
+          if (k) list({ country: l[0], own: g === "own", status: STATUS[i] }, "foreign_items_for_entp", { p_entp_key: c.id, p_country: l[0], p_group: g }, 200);
         });
       }); });
-      var n = jobs.length;
-      ["rx", "otc"].forEach(function (k) { jobs.push(function () { return made[k] > 0 ? pages("member_foreign_made", { p_entp_key: c.id, p_rx_otc: k }) : Promise.resolve(none); }); });
+      var at = jobs.length;
+      ["rx", "otc"].forEach(function (k) { jobs.push(function () { return made[k] > 0 ? pages("foreign_made_items", { p_entp_key: c.id, p_rx_otc: k }, 500) : Promise.resolve({ items: [] }); }); });
       // 시그널만 실패하면 제품은 보이고 시그널은 확인하지 못한 것으로 적는다
-      jobs.push(function () { return call("member_foreign_signals", self ? { p_entp_key: null, p_country: self.country, p_holder_key: self.holder } : { p_entp_key: c.id }).catch(function () { return null; }); });
+      jobs.push(function () { return (self ? pages("foreign_signals_for_firm", { p_country: self.country, p_holder_key: self.holder }, 100) : pages("foreign_signals_for_entp", { p_entp_key: c.id }, 100)).catch(function () { return null; }); });
       return few(jobs).then(function (r) {
-        return { lists: r.slice(0, n).map(function (x, i) { tags[i].status = x.status; tags[i].as_of = x.as_of; tags[i].items = x.items; return tags[i]; }), made: { rx: r[n].items, otc: r[n + 1].items }, signals: r[n + 2] };
+        return { lists: tags.map(function (t, i) { t.as_of = r[i].as_of; t.items = r[i].items; return t; }), made: { rx: r[at].items, otc: r[at + 1].items }, signals: r[at + 2] };
       });
     });
   }
@@ -114,18 +114,18 @@
           if (!c.entps.length) return false;
           found[c.id] = c; return true;
         });
-        rows.foreign = !!(r && r.foreign);   // 해외 회사도 찾을 수 있다(250). 표시가 없으면 부르지 않는다
         return rows;
       });
     },
-    searchForeign: function (q) { return call("member_foreign_firm_search", { p_query: q, p_limit: 20 }).then(function (r) { return ((r && r.items) || []).map(overseas); }); },
+    searchForeign: function (q) { return call("foreign_firm_find", { p_query: q, p_limit: 20 }).then(function (r) { return ((r && r.items) || []).map(overseas); }); },
     // 있으면 보이는 것 {sites, foreign}. 함수가 없거나 실패한 쪽은 null 이고, 그때 화면은 지금 모습 그대로다.
     extras: function (c) {
       var skip = function () { return null; };
-      return call("member_firm_search", { p_query: c.name, p_limit: 20 }).then(function (r) {
+      var sites = abroad(c.id) ? null : call("member_firm_search", { p_query: c.name, p_limit: 20 }).then(function (r) {
         var row = ((r && r.items) || []).filter(function (x) { return x.entp_key === c.id; })[0];
-        return Promise.all([row && row.permits === false && typeof row.certs === "number" ? call("member_firm_sites", { p_entp_key: c.id }).catch(skip) : null, r && r.foreign ? foreign(c).catch(skip) : null]);
-      }).then(function (r) { return { sites: r[0], foreign: r[1] }; });
+        return row && row.permits === false && typeof row.certs === "number" ? call("member_firm_sites", { p_entp_key: c.id }) : null;
+      }).catch(skip);
+      return Promise.all([sites, foreign(c).catch(skip)]).then(function (r) { return { sites: r[0], foreign: r[1] }; });
     },
     getRegistration: registration,
     // 새 회사를 먼저 담고 앞 회사를 뺀다 — 중간에 끊겨도 등록이 사라지지 않는다.

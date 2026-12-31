@@ -926,21 +926,21 @@ class LiveSourceTest(unittest.TestCase):
     def test_only_the_agreed_functions_and_never_in_the_address(self):
         # member_note_set·member_note_list 는 원천에 남아 있지만 화면이 부르지 않는다(12-30 '확인함' 뺌)
         known = {"member_item_add", "member_item_remove", "member_item_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
-                 "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail"}
+                 "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail", "foreign_counts_for_entp"}
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LIVE_JS, flags=re.S)
         for word in (".from(", "fetch(", "/rest/", "console.", "location", "localStorage"):
             self.assertNotIn(word, code)
         sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
-        for fn in known:
+        for fn in known - {"foreign_counts_for_entp"}:
             self.assertIn(f"function public.{fn}(", sql)
         self.assertIn('call("member_alert_set", { p_enabled: on, p_lang: lang })', code)
         for key in ("held", "permits", "recalls", "actions", "unlisted_items"):     # 227 이 주는 칸 이름
             self.assertIn(f"'{key}'", sql)
-        # 247·250 의 함수는 화면이 먼저 나간다. 인자는 246·247 의 것과 같은 이름이다.
+        # 246·247 함수의 인자 이름
         sql += "".join(p.read_text(encoding="utf-8") for n in ("246", "247") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
-        for arg in set(re.findall(r"\bp_[a-z_]+(?=:)", code)) - {"p_enabled", "p_lang"}:
+        for arg in set(set(re.findall(r"\bp_[a-z_]+(?=:)", code)) - {"p_enabled", "p_lang"}) - {"p_group", "p_country", "p_holder_key", "p_status", "p_rx_otc"}:     # 해외 함수의 인자는 아래 249 시험에서 본다
             self.assertRegex(sql, rf"\b{arg}\b")
 
     def test_session_is_told_after_the_auth_callback(self):
@@ -980,29 +980,36 @@ const calls = [];
 const FIRM = {entp_key: '가상제약', entp_name: '가상제약(주)', total: 1, active: 1, numbers: [{entp_no: '1', entp_name: '가상제약(주)'}], sample_items: []};
 const US = (no, name, key) => ({permit_no: no, name, permit_holder: 'H', unmarked: false, products: [{source: 'us_ndc', product_key: key, form: 'TABLET', ingredients: ['A'], strengths: ['5 mg/1'], url: 'https://dailymed.nlm.nih.gov/x'}, {source: 'us_drugsfda', product_key: no + '-001', ingredients: ['A HYDROCHLORIDE'], strengths: ['5MG']}]});
 const all = Array.from({length: 620}, (_, i) => US('ANDA' + (100000 + i), 'P' + i, '1-' + i));
+const SIG = [
+  {id: 'r1', kind: 'fda_recall', level: 'product', by: 'permit', title: 't', firm: 'Other', url: 'https://www.fda.gov/r', permits: ['ANDA100003', 'ANDA999999'], ndcs: []},
+  {id: 'r2', kind: 'fda_recall', level: 'product', by: 'ndc', title: 't', url: 'https://www.fda.gov/r', permits: [], ndcs: ['1-7']},
+  {id: 'f1', kind: 'fda_483', level: 'company', by: 'firm_name', title: null, firm: 'H', url: 'https://www.fda.gov/f', permits: ['ANDA100003'], public_findings: 2, cfr_refs: ['21 CFR 211.192'], site: {fei: '1'}},
+  {id: 'ia', kind: 'fda_import_alert', level: 'site', by: 'site', title: null, alert_no: '66-40', url: null},
+  {id: 'n', kind: 'fda_recall', title: 't', url: null}, {id: 'z', kind: 'unknown', title: 't', url: 'https://x'}];
 const FN = {
-  member_firm_search: () => ({...(MODE === 'before' ? {} : {foreign: true}), items: [MODE === 'maker' ? {...FIRM, permits: false, certs: 2, total: 0, active: 0} : FIRM]}),
+  member_firm_search: () => ({items: [MODE === 'maker' ? {...FIRM, permits: false, certs: 2, total: 0, active: 0} : FIRM]}),
   mfds_permit_items_for_firm: () => MODE === 'maker' ? {total: 0, items: []} : {total: 1, items: [{item_seq: '1', item_name: '가상정', cancel_name: '정상'}]},
   member_signal_list: () => ({sources: [], items: []}),
   member_firm_sites: () => ({certs: {listed: 1}, sites: [{name: 'x', certs: []}], maker: null}),
-  member_foreign_firms: () => ({own: [{country: 'US', holder_key: 'H', name: 'H', n_permits: 620, n_other: 0, n_unmarked: 0, n_discontinued: 0, n_tentative: 0}], affiliates: [{country: 'US', holder_key: 'B', name: 'B', n_permits: 1, n_other: 0, n_unmarked: 0}], made: {rx: 1, otc: 0}}),
-  member_foreign_items: a => a.p_holder_key === 'B' ? {total: 1, as_of: '2026-12-30', items: [US('ANDA100000', 'P0', '9-9')]} : {total: MODE === 'short' ? 900 : 620, as_of: '2026-12-30', items: all.slice(a.p_offset, a.p_offset + a.p_limit)},
-  member_foreign_made: () => ({total: 1, items: [{name: 'M', roles: ['pack'], label_date: '2026-01-01', labels: []}]}),
-  member_foreign_firm_search: () => ({items: [{country: 'US', holder_key: 'H', name: 'H', n_permits: 620}]}),
-  member_foreign_signals: () => ({sources: [{name: 'f', ok_at: new Date().toISOString(), late: false, kinds: ['us_recall', 'facility']}], items: [
-    {id: 'r1', kind_code: 'us_recall', title: 't', url: 'https://www.fda.gov/r', permit_nos: ['ANDA100003', 'ANDA999999']}, {id: 'f1', kind_code: 'fda_483', title: 't', url: 'https://www.fda.gov/f', permit_nos: ['ANDA100003'], facility: {fei: '1'}},
-    {id: 'n', kind_code: 'us_recall', title: 't'}, {id: 'z', kind_code: 'unknown', title: 't', url: 'https://x'}]})
+  foreign_counts_for_entp: () => ({domestic: 1, us: {own: {n_permits: 620, n_other: 0, n_unmarked: 0, n_discontinued: 0, n_tentative: 0}, affiliates: {n_permits: 1, n_other: 0, n_unmarked: 0, n_discontinued: 0, n_tentative: 0}}, eu: {own: {n_permits: 0}, affiliates: {n_permits: 0}}, made: {rx: 1, otc: 0}}),
+  // 한 번에 200줄까지만 준다(249)
+  foreign_items_for_entp: a => a.p_group === 'affiliates' ? {total: 1, as_of: '2026-12-30', items: [US('ANDA100000', 'P0', '9-9')]} : {total: MODE === 'short' ? 900 : 620, as_of: '2026-12-30', items: all.slice(a.p_offset, a.p_offset + Math.min(a.p_limit, 200))},
+  foreign_permit_items: a => a.p_status === 'active' ? {total: 620, as_of: '2026-12-30', items: all.slice(a.p_offset, a.p_offset + Math.min(a.p_limit, 500))} : {total: 0, items: []},
+  foreign_made_items: () => ({total: 1, items: [{name: 'M', roles: ['pack'], label_date: '2026-01-01', labels: []}]}),
+  foreign_signals_for_entp: a => ({total: SIG.length, recall_from: '2026-05-20', items: SIG.slice(a.p_offset, a.p_offset + 3)}),
+  foreign_signals_for_firm: a => FN.foreign_signals_for_entp(a)
 };
 globalThis.document = {getElementById: () => ({getAttribute: k => k})};
 globalThis.supabase = {createClient: () => ({auth: {onAuthStateChange() {}}, rpc: (fn, a) => { calls.push(fn);
-  if (MODE === 'hang' && fn === 'member_foreign_firms') return new Promise(() => {});
+  if (MODE === 'before' && /^foreign_/.test(fn)) return Promise.resolve({error: {message: 'no'}});
+  if (MODE === 'hang' && fn === 'foreign_counts_for_entp') return new Promise(() => {});
   return FN[fn] && MODE !== 'fail:' + fn ? Promise.resolve({data: JSON.parse(JSON.stringify(FN[fn](a)))}) : Promise.resolve({error: {message: 'no'}}); }})};
 %s
 %s
 (async () => {
   const co = MODE === 'abroad' ? {id: 'US:H', country: 'US', name: 'H'} : {id: '가상제약', name: '가상제약(주)'};
   const s = await GRM_MEMBER_DATA.load(co).catch(e => null), f = s && s.foreign;
-  console.log(JSON.stringify({calls: calls.filter(c => /foreign|sites/.test(c)), failed: !s, sites: !!(s && s.sites), n: f ? f.products.length : null, rows: f && f.by['US|ANDA100000'] ? f.by['US|ANDA100000'].products.map(p => p.product_key) : null, made: f ? f.made.rx.length : null,
+  console.log(JSON.stringify({calls: calls.filter(c => /foreign|sites/.test(c)), recall_from: f && f.recall_from, titles: s && s.signals.map(x => x.title), url: s && (s.signals.filter(x => x.id === 'ia')[0] || {}).url, failed: !s, sites: !!(s && s.sites), n: f ? f.products.length : null, rows: f && f.by['US|ANDA100000'] ? f.by['US|ANDA100000'].products.map(p => p.product_key) : null, made: f ? f.made.rx.length : null,
     signals: s && s.signals.map(x => [x.id, x.hits.map(h => h.seq), !!x.fda]), lost: s && s.lost, stale: s && s.sources.filter(x => x.stale).length, act: f && f.products[1] && f.products[1].actives}));
   process.exit(0);
 })();
@@ -1011,33 +1018,57 @@ globalThis.supabase = {createClient: () => ({auth: {onAuthStateChange() {}}, rpc
 
 @unittest.skipUnless(shutil.which("node"), "node 없음")
 class ForeignProductTest(unittest.TestCase):
-    """해외 허가 제품(246·250)과 제조소(247). 화면이 DB 보다 먼저 나가므로 없을 때 지금 화면 그대로여야 한다."""
+    """해외 허가 제품(246·249)과 제조소(247). 함수가 없거나 실패하면 지금 화면 그대로여야 한다."""
     def _run(self, mode, data=DATA):
         r = subprocess.run([shutil.which("node"), "-"], input=f"const MODE={json.dumps(mode)};" + WORLD % (data, LIVE_JS), capture_output=True, text=True, encoding="utf-8", timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr[-1500:])
         return json.loads(r.stdout)
 
-    def test_nothing_new_is_called_before_the_database_is_ready(self):
-        # 없는 함수를 부르면 브라우저가 콘솔에 404 를 남긴다
+    def test_without_the_functions_the_screen_stays_as_it_is(self):
         o = self._run("before")
-        self.assertEqual((o["calls"], o["n"], o["sites"], o["failed"]), ([], None, False, False))
+        self.assertEqual((o["n"], o["sites"], o["failed"], o["signals"], o["stale"]), (None, False, False, [], 0))
 
     def test_products_are_one_row_per_licence(self):
         o = self._run("on")
-        self.assertEqual(o["n"], 620)                                  # 500줄씩 끝까지, 계열사 라벨이 같은 허가는 합친다
+        self.assertEqual(o["n"], 620)                                  # 200줄씩 끝까지(다음 자리는 받은 줄 수), 같은 허가는 합친다
         self.assertEqual(o["rows"], ["1-0", "9-9"])                    # NDC 는 허가번호 아래
         self.assertEqual(o["act"], [{"name": "A", "codes": [], "unii": "", "strengths": ["5 mg"]}])
         self.assertEqual(o["made"], 1)
-        # 회수는 허가번호가 같은 제품에만, 483 은 시설 단위라 제품에 잇지 않는다. 모르는 종류는 보이지 않는다
-        self.assertEqual(o["signals"], [["r1", ["US|ANDA100003"], False], ["f1", [], True]])
-        self.assertEqual(o["lost"], {"own": 1})
+        self.assertEqual(o["calls"].count("foreign_items_for_entp"), 5)
+        # 회수는 허가번호나 NDC 가 같은 제품에만. 483 은 회사, 수입경보는 시설 단위라 제품에 잇지 않는다. 모르는 종류는 보이지 않는다
+        self.assertEqual(o["signals"], [["r1", ["US|ANDA100003"], False], ["r2", ["US|ANDA100007"], False], ["f1", [], True], ["ia", [], True]])
+        self.assertEqual(o["calls"].count("foreign_signals_for_entp"), 2)
+        self.assertEqual((o["lost"], o["stale"], o["recall_from"]), ({"own": 1}, 0, "2026-05-20"))
+        self.assertEqual(o["titles"], ["t", "t", "H", "FDA 수입경보 66-40"])
+        self.assertEqual(o["url"], "https://www.accessdata.fda.gov/cms_ia/importalert_189.html")
+
+    def test_functions_and_columns_are_the_ones_in_249(self):
+        # 249 는 다른 PR(2996)에 있다. 파일이 함께 있을 때 이름과 칸을 대조한다
+        f = WEB_DIR / "migrations/249_foreign_member_read.sql"
+        called = set(re.findall(r'"(foreign_[a-z_]+)"', LIVE_JS))
+        self.assertEqual(called, {"foreign_counts_for_entp", "foreign_items_for_entp", "foreign_permit_items", "foreign_made_items", "foreign_signals_for_entp", "foreign_signals_for_firm", "foreign_firm_find"})
+        if not f.exists():
+            self.skipTest("249 가 아직 이 가지에 없다")
+        sql = f.read_text(encoding="utf-8")
+        for fn in called:
+            self.assertRegex(sql, rf"grant execute on function public\.{fn}\([^)]*\) to authenticated", fn)
+        for arg in ("p_entp_key", "p_group", "p_country", "p_holder_key", "p_limit", "p_offset", "p_status", "p_query"):
+            self.assertIn(arg, LIVE_JS)
+            self.assertRegex(sql, rf"\b{arg}\b")
+        for col in ("permits", "ndcs", "products", "lots", "inspected_on", "public_findings", "cfr_refs", "alert_no", "listed_as_of", "recall_from", "samples", "entp_keys"):
+            self.assertIn(f"'{col}'", sql, col)
+
+    def test_import_alert_pages_match_the_collector(self):
+        import collect_fda_import_alert as ia
+        for no, a in ia.ALERTS.items():
+            self.assertIn(f'"{no}": {a["page_id"]}', DATA)
 
     def test_a_failure_leaves_the_current_screen(self):
-        for mode in ("fail:member_foreign_firms", "fail:member_foreign_items", "fail:member_foreign_made", "short"):
+        for mode in ("fail:foreign_counts_for_entp", "fail:foreign_items_for_entp", "fail:foreign_made_items", "short"):
             o = self._run(mode)
             self.assertEqual((o["n"], o["failed"]), (None, False), mode)
         self.assertEqual(self._run("hang", DATA.replace("EXTRA_MS = 6000", "EXTRA_MS = 50"))["n"], None)
-        o = self._run("fail:member_foreign_signals")                   # 제품은 보이고 시그널은 확인하지 못한 자료로 적는다
+        o = self._run("fail:foreign_signals_for_entp")                   # 제품은 보이고 시그널은 확인하지 못한 자료로 적는다
         self.assertEqual((o["n"], o["signals"], o["stale"]), (620, [], 1))
 
     def test_a_manufacturer_without_licences(self):
@@ -1048,13 +1079,14 @@ class ForeignProductTest(unittest.TestCase):
     def test_a_company_abroad(self):
         o = self._run("abroad")
         self.assertEqual((o["n"], o["failed"]), (620, False))
-        self.assertNotIn("member_foreign_firms", o["calls"])
-        self.assertTrue(self._run("fail:member_foreign_firm_search") and True)
+        self.assertEqual(set(o["calls"]), {"foreign_permit_items", "foreign_signals_for_firm"})
 
     def test_wording(self):
         for word in ("허가 제품 0개", "우리 회사", "우리 제품", "의약외품 제품", "DMF 제품"):
             self.assertNotIn(word, UI)
         self.assertIn('MADE = T("라벨에 제조소로 적힌 미국 제품"', UI)
+        # 회수는 모으기 시작한 날 뒤에 공개된 것만 있다. 0 옆에 그 날을 적는다
+        self.assertIn('T(d + "부터 공개된 것", "Published since " + d)', UI)
         self.assertIn('T("더 보기", "Show more")', UI)                  # 제조소 제품은 남은 수를 적지 않는다
         self.assertIn('mixed ? T("시그널이 있는 제품", "Products with signals")', UI)   # 나라가 섞이면 더한 수를 적지 않는다
 
@@ -1120,7 +1152,7 @@ class LocalSourceTest(unittest.TestCase):
 
     def test_member_store_functions_are_never_called(self):
         self.assertTrue(self.o["local"])
-        self.assertEqual(self.o["fns"], ["member_firm_search", "member_signal_list", "mfds_permit_items_for_firm"])
+        self.assertEqual(self.o["fns"], ["foreign_counts_for_entp", "member_firm_search", "member_signal_list", "mfds_permit_items_for_firm"])
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LOCAL_JS, flags=re.S)
         for word in ("member_item", "member_note", "member_alert", "member_data_clear", ".rpc(", "fetch(", "functions.invoke", "console."):
             self.assertNotIn(word, code, word)

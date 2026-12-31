@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """링크드인 사건 해부 GRM 판 — 영문판(2026-11-16, 대표 지시 "영문도 해부판, 11-23 호부터 매주").
 
-국문판(`linkedin_grm.py`)과 같은 서한·같은 7장 구성·같은 DB 숫자를 영어로 낸다. 다른 점은 근거의 원천이다.
+국문판(`linkedin_grm.py`)과 같은 서한·같은 6장 구성·같은 DB 숫자를 영어로 낸다. 다른 점은 근거의 원천이다.
   · 근거(evidence·quote)는 **FDA 영문 원문 verbatim** — 카드의 위반 `original` + 서한 전문
     `web/data/linkedin_anatomy/<발행일>.letter_en.txt`(handoff 의 `deep_analysis_input.body_full`, FDA 공문=공공 저작물).
     카드에는 회신 평가·요구 사항의 영어 원문이 없어 전문이 필요하다.
@@ -253,7 +253,7 @@ def _pick_fact_en(text: str) -> str:
     # 조항 괄호는 안쪽 괄호 한 겹까지 통째로 뺀다 — ‘(21 CFR 211.84(d)(1))’ 를 첫 ‘)’ 에서 끊으면 ‘(1))’ 가 남았다(2026-12-24)
     sents = [re.sub(r"\s*\((?:21 CFR|section)(?:[^()]|\([^()]*\))*\)", "", x) for x in sents]
     pick = next((x for x in sents if re.search(r"\b\d+\s*(?:%|batches|lots|times|months|years|of)\b", x)), sents[0] if sents else "")
-    if len(pick) <= 170:
+    if len(pick) <= 190:  # 두 줄 안팎 — 끝까지 싣는다(170 이면 ‘… in writing and fully…’ 로 끊겼다, 2026-12-31)
         return pick
     cut = pick[:165].rsplit(" ", 1)[0]
     return re.sub(r"\s*\([^)]*$", "", cut).rstrip(" ,;") + "…"
@@ -270,31 +270,14 @@ def site_rows_en(similar: dict | None, findings: dict, en: dict) -> list[dict]:
         orig = la._norm((f or {}).get("text_orig"))
         if not d or not orig or _HANGUL.search(orig):
             continue  # 영어 원문이 없는 지적(식약처 등)은 영문판에 싣지 않는다
-        mine = [x for x in docs if x.get("firm_key") == d.get("firm_key")]
-        n483 = sum(1 for x in mine if x.get("source") == "FDA 483")
-        wl = sorted(str(x["published_date"]) for x in mine if x.get("source") == "FDA Warning Letter")
-        b4 = sorted(str(x["published_date"]) for x in mine if x.get("source") == "FDA 483")
-        hist = f"This firm in our DB: {n483} Form 483{'s' if n483 != 1 else ''} · {len(wl)} warning letter{'s' if len(wl) != 1 else ''}"
-        if wl and b4 and b4[0] < wl[0]:
-            hist += " (483 posted before the letter)"
         out.append(dict(r, alias=f"Firm {'ABCDEFG'[len(out)]}", label=SITE_LEVELS_EN[r["level"]],
                         agency="warning letter" if r["agency"] == "경고서한" else "483",
-                        target=shorts[r["q"] - 1] if r["q"] <= len(shorts) else "", fact=_pick_fact_en(orig), history=hist))
+                        target=shorts[r["q"] - 1] if r["q"] <= len(shorts) else "", fact=_pick_fact_en(orig)))
     return out
 
 
-def db_lines_en(db: dict, topic: str, polite: bool = False) -> list[str]:
-    yrs = sorted(db["em_years"])
-    span = f"{yrs[0]}–{yrs[-1]}" if yrs else ""
-    if polite:
-        return [f"In our database, {db['em_n']} warning letters ({span}) to {db['em_firms']} firms carry the ‘{topic}’ tag.",
-                f"Of those firms, {db['em_483_before']} had a 483 posted before the letter and {db['em_repeat']} received two or more letters (matched by firm name, so these are minimums)."]
-    return [f"Tag count: {db['em_n']} ‘{topic}’ warning letters ({span}), {db['em_firms']} firms.",
-            f"{db['em_483_before']} had a 483 posted first; {db['em_repeat']} got two or more letters. Firm-name match, so minimums."]
-
-
 def site_lines_en(rows: list[dict]) -> list[str]:
-    return [f"{r['alias']} · {r['year']} FDA {r['agency']} · {r['label']}\n‘{r['target']}’ — {r['fact']}\ngrm-solutions.com/en/findings/doc/{r['slug']}/"
+    return [f"{r['alias']} · {r['year']} FDA {r['agency']}\n‘{r['target']}’ — {r['fact']}\ngrm-solutions.com/en/findings/doc/{r['slug']}/"
             for r in rows if r["slug"]]
 
 
@@ -318,7 +301,6 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
             similar = None
     site = site_rows_en(similar, findings, en)
     db["site"] = site
-    topic = la._norm(en["s05"]["topic_label"])
     issued = issue_date_en(card)
     named = lg.named_firm(card, slots)
     # 이름 밝힌 편은 'Source:' 를 빼야 바닥글이 한 줄에 든다(1080px, 2026-12-25 렌더 확인)
@@ -330,7 +312,7 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     cv, s2, s3, s4, s5, s6 = (en[k] for k in ("cover", "s02", "s03", "s04", "s05", "s06"))
     items = ((card["deep_analysis"].get("required_remediation") or {}).get("items")) or []
     rep = s3.get("repeat") or {}
-    db_note = en["caption"].get("db_note", True)  # False 면 태그 집계 두 줄을 본문·카드 06 에서 뺀다
+    map_header, site_note = en["s05"].get("map_header") or "Sections this letter cites", "GRM findings database"
     slides = [
         dict(kind="g_cover", chip=cv["chip"], h1=list(cv["headline"]), sub=cv["sub"], dots=dict(cv.get("dots") or {}),
              quote=dict(en=(cv.get("quote") or {}).get("text") or ""), line=cv.get("line") or "", ft_right=src_note, ai=ai,
@@ -340,14 +322,10 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
              repeat=rep.get("text") or "", repeat_label=rep.get("label") or "Repeat violation", ft_right=src_note, ai=ai),
         dict(kind="g_req", corner="Required actions", heading=s4["heading"], sub=f"{len(items)} requests in the letter",
              items=[(it["title"], it["text"]) for it in s4["items"]], deadline=deadline_en(card), ft_right=src_note, ai=ai),
-        *([dict(kind="g_site", corner="Similar cases", heading=s5["heading"], rows=site,
-                ft_right="GRM similar-case search · match labels by code rules", ai=ai)] if site else []),
-        dict(kind="g_sim", corner="Database view" if site else "Similar cases",
-             heading="Repeat and prior findings in our database" if db_note else "Warning letters citing the same sections",
-             db=dict(db, cases=[]), lines=db_lines_en(db, topic) if db_note else [],
-             comment=s5["comment"], terms=terms, keywords=list(en["s05"].get("keywords") or ctx["keywords"]), cfr_rows=db["cfr_rows"],
-             map_header=en["s05"].get("map_header") or "Sections this letter cites",
-             ft_right=f"GRM findings DB as of {db['measured_on']} · counted directly", ai=ai),
+        dict(kind="g_site", corner="Similar cases", heading=s5["heading"], rows=site, db=db, map_header=map_header, ft_right=site_note, ai=ai)
+        if site else
+        dict(kind="g_sim", corner="Same sections", heading=lg.LABELS["en"]["same"], db=dict(db, cases=[]), lines=[],
+             map_header=map_header, ft_right=site_note, ai=ai),
         dict(kind="g_end", corner="Not in the letter", heading=s6["heading"], not_stated=s6["not_stated"],
              question=s6["question"], ft_right="Original letter linked from the brief page", ai=ai),
     ]
@@ -358,8 +336,7 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     cap = en["caption"]
     def make(rows: list[dict]) -> str:
         cases = site_lines_en(rows)
-        similar_block = [la._norm(cap["similar"]), "", *("\n\n".join(cases).split("\n") if cases else []),
-                         "", *(db_lines_en(db, topic, polite=True) if db_note else [])]
+        similar_block = [la._norm(cap["similar"]), "", *("\n\n".join(cases).split("\n") if cases else [])]
         while similar_block and similar_block[-1] == "":
             similar_block.pop()
         t = lg.caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,

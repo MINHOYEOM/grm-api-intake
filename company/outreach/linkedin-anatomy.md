@@ -1,6 +1,6 @@
 # 대외홍보팀 · 링크드인 사건 해부 슬롯 — 모델 Sonnet · 월 14:45·16:00 KST (Routine `trig_01XWTFzLRtFCdFwWefFdDs76`)
 
-이번 주 발행본에서 경고서한을 해부하는 7장 카드(`web/linkedin_grm.py`)의 **슬롯 JSON 을 최대 2편, 편마다 국문·영문 두 벌로 쓴다**(영문은 `en` 블록, 2026-11-23 호부터).
+이번 주 발행본에서 경고서한을 해부하는 6장 카드(`web/linkedin_grm.py` — 유사 사례와 조항별 건수는 한 장)의 **슬롯 JSON 을 최대 2편, 편마다 국문·영문 두 벌로 쓴다**(영문은 `en` 블록, 2026-11-23 호부터).
 게시 주기(2026-11-16 대표 결정): 월=주간 기본판(국·영) · **수=해부 1위(a1)** · **금=해부 2위(a2)**. 해부 가능한 서한이 1건뿐이면 a1 만 쓴다 — 억지로 채우지 않는다.
 카드 PNG·본문은 사이트 배포가 슬롯으로 만든다. 슬롯이 없으면 그 주는 밋밋한 종전 8장 덱이 나간다 — 이 일이 그 빈칸을 메운다.
 **링크드인에 로그인·작성·게시하지 않는다.** 머지하지 않는다(코드가 한다). DB 에 쓰지 않는다.
@@ -29,16 +29,15 @@
    - 문장의 근거(`evidence`·`line_evidence`·`cover.quote`)는 `/tmp/cand.json` 의 그 편 `picks[i].material` 안 문자열을 **글자 그대로** 잘라 쓴다. 옮겨 적다 고치지 않는다.
    - 표지: 서한에 'N건 중 M건' 같은 분모가 있으면 `dots`, 없으면 `quote`(영어 `original` 한두 문장 + 그 국문 `description` 대응 부분). 둘 중 하나만.
    - `s02.rows` 는 정확히 4개(조항별, 한 위반이 길면 사실 단위로 나눈다). 각 행에 `sim_query`(유사 사례 검색어, 한국어 핵심어 3~4개)·`sim_short`·`sim_fact` 또는 `sim_situation`(라벨 정규식)을 단다.
+     카드에는 `evidence` 첫 문장이 보인다 — **끝난 문장**을 자른다. 카드 번역이 끊기거나 어색하면 `quote`: `{"orig": 영어 원문 그대로, "ko": 다시 옮긴 끝난 문장}` 을 달아 그것을 보인다.
    - `s03.pairs` 3~5개. 반복 위반·생산 중단 같은 한 줄이 서한에 있을 때만 `s03.repeat`(`label`·`text`·`evidence`), 없으면 키를 만들지 않는다.
-   - `s04.items` 는 `required_remediation.items` 전부(`ref` 0부터, 최대 4).
+   - `s04.items` 는 `required_remediation.items` 전부(`ref` 0부터, 최대 4). 요구이므로 `text` 는 "~할 것"으로 끝낸다.
    - `s05`: `topic` = 지적사항 DB 분류 이름 하나(`web/data/findings_docs.json` 의 `categories` 값 — 무균보증/무균공정·시험실/품질관리·데이터 완전성 등),
-     `cfr_rows` = 서한이 인용한 조항 2~3개 `[이름, "21 CFR 211.xx(x)"]`, `map_header` `"이번 서한이 인용한 조항"`, `keywords`(영문 핵심어 2~3), `term_ids`(용어사전 id 2~4 — `web/data/glossary.json` 에 있는 것만),
-     `comment` 는 **숫자 없이** 한 줄.
+     `cfr_rows` = 서한이 인용한 조항 2~3개 `[이름, "21 CFR 211.xx(x)"]`, `map_header` `"이번 서한이 인용한 조항"`, `term_ids`(용어사전 id 2~4 — `web/data/glossary.json` 에 있는 것만). `comment`·`keywords` 는 카드에 나오지 않으므로 쓰지 않는다.
    - **서한 받은 업체 이름을 밝힌다**(2026-12-25 대표 결정): 슬롯에 `"name_firm": true`, `firm_alias` 에 `picks[i].firm_name`(서한 표기 그대로 — 줄이거나 바꾸지 않는다).
      이름은 `cover.sub` 맨 앞과 `caption.lead` 셋째 문장("미국 일반의약품 제조소 ○○ LLC가 받은 경고서한입니다")에만 쓰고, 평가·비꼬는 말을 붙이지 않는다. 서한에 적힌 사람 이름(수신인·담당자)은 쓰지 않는다.
      선택 칸 `caption.title`(2026-12-31): 본문 맨 윗줄에 `업체명 소재지 제조소, 무슨 일` 한 줄(폭 44 안, 소재지는 서한에 적힌 것만). 이 칸을 쓰면 전체 해설 링크가 첫 단락 바로 아래로 오고
      표지의 `cover.sub`(업체명 · 소재지)가 굵게 나온다. 이때 `caption.lead` 에는 이름을 되풀이하지 않는다. 영문은 `en.caption.title`. 비우면 종전 배치 그대로다.
-     선택 칸 `caption.db_note: false`(국·영 각각): 태그 집계 두 줄("… 태그 경고서한 N건 …최소값")을 본문과 카드 06 에서 뺀다. 카드 06 에는 조항별 표가 남고 제목도 그에 맞게 바뀐다.
      바닥글은 코드가 서한 날짜와 이름을 붙인다. 이름 조각·변형은 `--check` 가 막는다. 유사 사례의 다른 업체는 그대로 ‘업체 A·B’. **유료 광고에는 실명을 쓰지 않는다**(이 규칙은 그대로).
 5-1. **영문 근거 원천**: `git fetch origin claude/queue-handoff && git show FETCH_HEAD:handoff_$PUB.json > /tmp/handoff.json` 후
    `python3.12 web/linkedin_grm.py --brief web/data/briefs/brief_web_$U.json --save-letter /tmp/handoff.json` → 편마다 `web/data/linkedin_anatomy/$PUB.a{rank}.letter_en.txt`
@@ -46,7 +45,7 @@
 5-2. **영문 슬롯** `en` 블록(견본: `2026-11-16.v3.json` 의 `en`). 국문 번역이 아니라 **같은 사실을 영어로 다시 쓴다**:
    - 근거(`evidence`·`line_evidence`·`cover.quote.text`)는 그 편의 `$PUB.a{rank}.letter_en.txt` 또는 `material.key_violations[].original` 의 영어 문장을 **글자 그대로** 잘라 쓴다(국문 번역 금지).
    - 칸: `cover`(chip·headline 2줄·sub·`quote.text` 또는 `dots`·line·line_evidence) · `s02.rows`(국문과 같은 수, 행마다 `cite`·`text`·`evidence`·`short`) ·
-     `s03`(heading·sub·pairs 3~5·있으면 repeat) · `s04.items`(국문과 같은 ref) · `s05`(heading·comment 숫자 없이·`topic_label`=DB 분류의 영어 이름·`cfr_labels`=국문 `cfr_rows` 와 같은 수·`map_header`) ·
+     `s03`(heading·sub·pairs 3~5·있으면 repeat) · `s04.items`(국문과 같은 ref) · `s05`(heading·`topic_label`=DB 분류의 영어 이름·`cfr_labels`=국문 `cfr_rows` 와 같은 수·`map_header`) ·
      `s06`(not_stated 2~3 + basis · question `?`) · `caption`(lead·claims·contrast·requests·similar·not_stated).
    - **한글 0자**(근거·basis 포함). 서한 업체는 국문과 같이 서한 표기 그대로 밝힌다(`cover.sub` 맨 앞, `caption.lead` 끝 문장 "The warning letter went to ○○ LLC, a U.S. OTC drug manufacturer."). 유사 사례의 다른 업체는 ‘Firm A·B’.
    - 어림 표현(국·영 공통): '넘게·약·over·N+' 같은 어림은 **한 문장에 하나**. 분수형은 분모에만 쓰고 문장을 나눈다 — "기준일탈 300건 넘게를 조사하지 않았습니다. 이 중 200건 넘게는 무효화됐습니다." 서한에 정확한 수가 있으면 정확한 수. 어기면 `--check` 가 막는다.
@@ -57,8 +56,8 @@
    영문만 세 번 못 넘기면 `en` 블록과 letter_en.txt 를 빼고 국문만 올린다(결과에 `영문 보류: <사유>`).
 7. 유사 사례 저장본: anon 키는 사이트에 공개된 값이다 —
    `export SUPABASE_URL=https://rfwixqqdljpmtjdlblct.supabase.co SUPABASE_ANON_KEY=$(curl -s https://grm-solutions.com/findings/ | grep -oE 'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' | head -1)` 후
-   `python3.12 web/linkedin_grm.py --brief … --save-similar`(편마다 `$PUB.a{rank}.similar.json`). 실패하면 저장본 없이 진행한다(그 카드 한 장만 빠진다).
-8. 렌더 확인: `python3.12 web/linkedin_grm.py --brief … --out /tmp/li_grm` (Chrome 은 `CLOUD.md` 의 headless shell). 편마다 국문 `linkedin_grm_a{rank}_NN.png`·영문 `linkedin_grm_a{rank}_en_NN.png` 각 7장(유사 사례 조회 실패 시 6장)을 열어
+   `python3.12 web/linkedin_grm.py --brief … --save-similar`(편마다 `$PUB.a{rank}.similar.json`). 실패하면 저장본 없이 진행한다(05 에 조항별 건수 표만 남는다). 지적과 안 맞거나 인용문이 끊긴 후보는 저장본 `exclude` 에 finding_id 를 넣어 뺀다 — 억지로 채우지 않는다.
+8. 렌더 확인: `python3.12 web/linkedin_grm.py --brief … --out /tmp/li_grm` (Chrome 은 `CLOUD.md` 의 headless shell). 편마다 국문 `linkedin_grm_a{rank}_NN.png`·영문 `linkedin_grm_a{rank}_en_NN.png` 각 6장(유사 사례가 없으면 05 는 조항별 건수 표만)을 열어
    글자 넘침·빈 칸이 없는지 본다. 넘치면 그 칸 문장을 줄이고 6번부터 다시.
 9. 표적 테스트: `python3.12 -m unittest tests.test_web_linkedin_grm`.
 10. `git add web/data/linkedin_anatomy/$PUB.a1.*` `web/data/linkedin_anatomy/$PUB.a2.*`(있는 것만 — 편마다 v3.json·similar.json·letter_en.txt) — **이 폴더 파일 말고는 커밋하지 않는다**(워치독은 다른 파일이 섞인 PR 을 머지하지 않는다).

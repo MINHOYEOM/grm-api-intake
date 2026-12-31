@@ -153,9 +153,9 @@ class DeckTest(unittest.TestCase):
 
     def test_fixed_format_order(self):
         self.assertEqual([s["kind"] for s in self.deck["slides"]],
-                         ["g_cover", "g_find", "g_reply", "g_req", "g_site", "g_sim", "g_end"])
+                         ["g_cover", "g_find", "g_reply", "g_req", "g_site", "g_end"])
         self.assertEqual([s.get("corner") for s in self.deck["slides"][1:]],
-                         ["지적 내용", "회신 평가", "시정 요구", "유사 사례", "DB 연관", "서한에 없는 것"])
+                         ["지적 내용", "회신 평가", "시정 요구", "유사 사례", "서한에 없는 것"])
 
     def test_caption_paragraph_order_and_no_hashtag(self):
         # 2026-11-16 배치 개편: 첫 단락(사건)은 소제목 없이, 이후 ■ 소제목 단락. 한 줄에 한 문장.
@@ -187,19 +187,32 @@ class DeckTest(unittest.TestCase):
         self.assertEqual(cap.count("■ 전체 해설"), 1)
         self.assertTrue(blocks[-1].startswith("■ GRM 주간 브리프"))
 
-    def test_db_note_false_drops_tag_count_lines_from_caption_and_card(self):
-        s = _slots()
-        base = lg.build_grm_deck(_doc(), s, FINDINGS)["caption"]
-        s["caption"]["db_note"] = False
-        deck = lg.build_grm_deck(_doc(), s, FINDINGS)
-        cap = deck["caption"]
-        card06 = next(x for x in deck["slides"] if x["kind"] == "g_sim")
-        self.assertFalse([x for x in card06["lines"] if "태그 기준 집계" in x or "최소값" in x])
-        self.assertTrue(card06["db"]["cfr_rows"])
-        self.assertIn("태그로 묶인 경고서한은", base)
-        self.assertNotIn("태그로 묶인 경고서한은", cap)
-        self.assertNotIn("최소값", cap)
-        self.assertIn("■ GRM 지적사항 DB의 비슷한 사례", cap)
+    def test_internal_words_never_reach_cards_or_caption(self):
+        # 2026-12-31 — 독자에게 필요 없는 내부 말(닮은 정도 라벨·DB 이력·집계 방법·[가림])은 생성기 기본값에서 뺐다.
+        html_ = lg.render_html(self.deck, font_links=False)
+        for w in ("상황 일치", "사실 일치", "주제만 겹침", "DB 이력", "코드 규칙", "DB 연관", "직접 센", "태그 기준 집계",
+                  "최소값", "근거: ", "[가림]"):
+            self.assertNotIn(w, html_ + self.deck["caption"], w)
+
+    def test_cfr_table_shows_period_and_excludes_the_letter_itself(self):
+        site = next(s for s in self.deck["slides"] if s["kind"] == "g_site")
+        self.assertEqual(site["ft_right"], "GRM 지적사항 DB")
+        self.assertIn(f"{site['db']['since']}년 이후", lg.render_html(self.deck, font_links=False))
+        card = la.pick_anatomy_card(_doc())
+        cfr = lg.CFR_MAP[0][1]
+        doc = dict(slug=card["id"], firm_key="x", firm_name="x", source="FDA Warning Letter", published_date="2026-01-01",
+                   categories=[], findings=[dict(finding_id="x", cfr_refs=[cfr], text_orig="", text_ko="")])
+        more = dict(FINDINGS, documents=[*FINDINGS["documents"], doc])
+        self.assertEqual(lg.db_similar(more, card)["cfr_rows"], lg.db_similar(FINDINGS, card)["cfr_rows"])
+
+    def test_finding_quote_retranslation_needs_verbatim_original(self):
+        card = la.pick_anatomy_card(_doc())
+        orig = card["deep_analysis"]["key_violations"][0]["original"].split(". ")[0]
+        for q, bad in ((dict(orig=orig, ko="회사는 확인하지 않았다."), False), (dict(orig="Not in the letter.", ko="회사는 확인하지 않았다."), True),
+                       (dict(orig=orig, ko="회사는 확인하지 않았고"), True), (dict(orig=orig, ko="회사는 9876건을 확인하지 않았다."), True)):
+            s = _slots()
+            s["s02"]["rows"][0]["quote"] = q
+            self.assertEqual(any(".quote." in x for x in lg.validate_v3(card, s, FINDINGS)), bad, q)
 
     def test_caption_title_needs_official_name_and_length(self):
         card = la.pick_anatomy_card(_doc())
@@ -285,7 +298,7 @@ class SiteCasesSelfLetterTest(unittest.TestCase):
     def _sim(self, **kw):
         it = lambda fid, firm, score: dict(q=1, finding_id=fid, score=score, source="FDA Warning Letter",
                                            firm=firm, date="2024-01-01", text="품질부서 감독")
-        return dict(card_id="self1", targets=["품질부서 감독 미흡"], rules={},
+        return dict(card_id="self1", targets=["품질부서 감독 미흡"], rules={"1": ["situation", "품질부서"]},
                     items=[it("f-self", "Target", 0.9), it("f-old", "Target", 0.8), it("f-a", "A", 0.5), it("f-b", "B", 0.4)], **kw)
 
     def test_target_letter_and_its_firm_are_never_similar_cases(self):
@@ -295,6 +308,9 @@ class SiteCasesSelfLetterTest(unittest.TestCase):
     def test_reviewed_exclusions_are_skipped(self):
         rows = lg.site_cases(self._sim(exclude=["f-a"]), self._db())
         self.assertEqual([r["slug"] for r in rows], ["x2"])
+
+    def test_topic_only_candidates_are_not_shown(self):
+        self.assertEqual(lg.site_cases(dict(self._sim(), rules={}), self._db()), [])
 
     def test_issue_1221_a2_has_no_self_case(self):
         p = WEB_DIR / "data" / "linkedin_anatomy" / "2026-12-21.a2.similar.json"
@@ -409,13 +425,12 @@ class Weekly1116Test(unittest.TestCase):
 
     def test_deck_quote_cover_and_topic(self):
         deck = lg.build_grm_deck(self.doc, self._slots(), self.findings)
-        self.assertEqual(len(deck["slides"]), 7)
+        self.assertEqual(len(deck["slides"]), 6)
         cover = deck["slides"][0]
         self.assertTrue(cover["quote"]["en"] and not cover["dots"])
         html_ = lg.render_html(deck, font_links=False)
         self.assertIn('class="g-quote"', html_)
         self.assertNotIn("212 → 211", html_)          # 11-02 PET 문구가 다른 서한에 붙지 않는다
-        self.assertIn("‘무균보증/무균공정’", deck["caption"])
         self.assertNotIn("USV", html_ + deck["caption"])
         self.assertTrue(deck["caption"].startswith(self._slots()["caption"]["lead"].split(".")[0]))
 
@@ -482,7 +497,7 @@ class English1116Test(unittest.TestCase):
         import re
         deck = self.lge.build_en_deck(self.doc, self._slots(), self.findings, self.letter)
         html_ = lg.render_html(deck, font_links=False)
-        self.assertEqual(len(deck["slides"]), 7)
+        self.assertEqual(len(deck["slides"]), 6)
         self.assertIsNone(re.search(r"[가-힣]", html_ + deck["caption"]))
         self.assertIn('<html lang="en">', html_)
         cap = deck["caption"]

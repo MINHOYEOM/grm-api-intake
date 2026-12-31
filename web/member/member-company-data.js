@@ -7,7 +7,7 @@
      searchCompanies(q)           [{id, name, name_en, former[], entps:[{no, name}], total, active, reps[], permits, recalls, actions, certs, cert_kinds[], consigned}]
                                   permits 가 false 면 허가 자료에 없는 업체. 회수·처분을 받았거나(recalls·actions 는 그 건수), 유효한 GMP 적합판정서가 있거나(certs 는 그 수),
                                   사람이 확인한 제조소 명단에 있다(consigned 는 위탁제조업체로 적힌 정상 제품 수, 명단에 없으면 null) (247)
-                                  quasi 는 정상 의약외품 수(모르면 null), quasi_on 은 의약외품 판이 끝까지 들어왔는가(그 전에는 지금 문구) (248 뒤 찾기)
+                                  quasi 는 정상 의약외품 수(모르면 null), quasi_on 은 의약외품 판이 끝까지 들어왔는가(그 전에는 지금 문구) (249 뒤 찾기)
                                   former 는 사람이 확인한 옛 이름. 옛 이름으로 찾아도 지금 이름의 줄 하나가 나온다
      getRegistration()            null | {company, registered_at}
      saveRegistration(companyId)  {company, registered_at}
@@ -20,8 +20,8 @@
        maker null | {entp_name, entp_eng_name, former_names[], basis, evidence_url, checked_on, total, firms, items[{item_seq, item_name, entp_name, several}]}
          위탁제조업체로 적힌 정상 제품. several 이면 제조소가 여럿이라 어느 곳에서 만들었는지 모른다. items 는 200줄까지, 전체 수는 total
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
-     listQuasi(company)           있으면: {total, synced(끝까지 받은 때, 없으면 null), rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (248). 없거나 실패하면 묶음 없이 지금 화면
-     listDmf(company)             있으면: {total, rows:[{dmf_no, ingr_name, maker_name, maker_country, reg_date, reg_date_raw}]} 신청인이 이 회사인 원료 등록(248)
+     listQuasi(company)           있으면: {total, synced(끝까지 받은 때, 없으면 null), rows:[의약외품 줄 — 허가 줄과 같은 칸 이름 + class_no·class_name]} (249). 없거나 실패하면 묶음 없이 지금 화면
+     listDmf(company)             있으면: {total, rows:[{dmf_no, ingr_name, maker_name, maker_country, reg_date, reg_date_raw}]} 신청인이 이 회사인 원료 등록(249)
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
                                   ok_at 이 null 이면 확인 시각이 없는 자료다. 확인한 자료로도, 0 으로도 적지 않는다
@@ -458,7 +458,7 @@
     load: function (company) {
       if (cache.id === company.id) return cache.p;
       var S = root.GRM_MEMBER_SOURCE;
-      // 248: 의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 빈 목록 — 제품·시그널·개수는 의약품만으로 지금과 같다.
+      // 249: 의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 빈 목록 — 제품·시그널·개수는 의약품만으로 지금과 같다.
       var extra = function (f) { return S[f] ? Promise.resolve().then(function () { return S[f](company); }).catch(function () { return null; }) : Promise.resolve(null); };
       var more = Promise.all([extra("listQuasi"), extra("listDmf")]);
       var p = guard(function () {
@@ -497,6 +497,12 @@
           state.quasi_on = !!(m[0] && m[0].synced);   // 자료가 실제로 들어온 뒤에만 문구를 바꾼다
           state.quasi = ((m[0] || {}).rows || []).map(function (r) { var x = product(r); x.kind = "quasi"; x.class_name = clean(r.class_name); return x; })
             .filter(function (x) { if (!x.seq || qs[x.seq] || seen[x.seq]) return false; qs[x.seq] = 1; return true; });
+          // 전체 수는 받은 줄 수가 아니라 서버의 total. 정상 수(active)도 서버가 전체를 센 것 — 다 받지 못해도 머리 개수가 틀리지 않는다
+          state.quasi_total = (m[0] || {}).total || 0;
+          state.quasi_active = m[0] && typeof m[0].active === "number" ? m[0].active : null;
+          state.quasi_got = ((m[0] || {}).rows || []).length;
+          state.dmf_total = (m[1] || {}).total || 0;
+          state.dmf_got = ((m[1] || {}).rows || []).length;
           state.dmf = ((m[1] || {}).rows || []).map(function (r) {
             return { no: clean(r.dmf_no), ingr: clean(r.ingr_name), maker: clean(r.maker_name), country: clean(r.maker_country), reg: ymd(r.reg_date) || clean(r.reg_date_raw) };
           }).filter(function (x) { return x.no; });
@@ -543,7 +549,7 @@
     if (!on) return [["product", drug || 0]];
     return [["drug", drug || 0], ["quasi", quasi || 0]].filter(function (x) { return x[1] > 0; });
   }
-  // 제품 탭은 의약품 허가가 하나라도 있을 때만 — 이 한 곳에서 정한다. 의약외품만 가진 회사(248)와 허가 제품이 없는 제조사(247)는
+  // 제품 탭은 의약품 허가가 하나라도 있을 때만 — 이 한 곳에서 정한다. 의약외품만 가진 회사(249)와 허가 제품이 없는 제조사(247)는
   // 첫 화면에 같은 목록이 나오므로 탭을 그리지 않고, 그 주소(#products)로 들어오면 첫 화면을 보인다. 자료를 받기 전(null)에는 정하지 않는다.
   function productsTab(s) { return !s || s.total > 0; }
   function viewFor(v, s) { return v === "products" && !productsTab(s) ? "signals" : v; }

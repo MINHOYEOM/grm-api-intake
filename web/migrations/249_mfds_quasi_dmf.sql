@@ -11,9 +11,12 @@
 -- ② 표 mfds_dmf — 원료의약품 등록. 제품에는 잇지 않는다(허가 자료에 원료 제조소가 없다). 신청인의 업체 키로 회사에만 잇는다.
 -- ③ 읽기: mfds_quasi_items_for_firm(의약품 목록과 같은 모양 + kind 'quasi')·mfds_quasi_item_detail·mfds_dmf_for_firm(신청인이 같은 회사인 것만).
 -- ④ 넣기·판 닫기는 245 와 같은 짜임(service_role 만, 지문이 같으면 본 날만 옮김, 앞 판 90% 아래면 닫지 않음). 판 상태는 mfds_permit_sync_state 의 'quasi'·'dmf'.
+--   한 번에 같은 품목코드·등록번호가 내용이 다르게 두 줄 이상 오면 하나를 고르지 않고 모두 빼서 failed·duplicates 로 알린다(내용까지 같으면 하나로).
+--   한 번호에 제조소가 여럿인 자료인지는 아직 모른다 — survey 가 번호 중복 수와 중복 줄에서 달라지는 칸을 잰 뒤에 기본키(번호 하나)를 확정한다.
 -- ⑤ 원료의약품 등록번호 정리 mfds_api_reg_nos(글) — 처분문과 DMF 가 같은 규칙으로 번호를 읽는다(SQL 하나, 받기 도구가 따라 쓰지 않는다).
 --   본체 'YYYYMMDD-숫자-영문 한두 글자-숫자'와 가지번호('-08' 꼴 두 자리)만 뽑는다. 앞뒤의 '제'·'호'·괄호·'(A)' 는 번호가 아니다. 원문은 자르지 않는다.
---   12-31 운영 처분 246건: 이 꼴 24개(가지번호 13). 영문 두 글자(…-01-HP-12-10)는 248 의 판정 '[0-9]{8}-[0-9]{2,3}-[A-Z]-[0-9]' 가 놓쳤다.
+--   가지번호가 세 자리이거나 뒤에 '-숫자'가 더 남으면 번호로 보지 않는다(본체만 떼어 다른 등록에 잇지 않게).
+--   12-31 운영 처분 246건: 이 꼴 24개(가지번호 13). 뒤에 '-숫자'가 남는 것을 빼도 제목·원문 속 번호 수(55)와 원료 판정(5)이 그대로다. 영문 두 글자(…-01-HP-12-10)는 248 의 판정 '[0-9]{8}-[0-9]{2,3}-[A-Z]-[0-9]' 가 놓쳤다.
 --   248 의 원료 처분 판정을 이 함수로 바꾼다. 같은 246건을 견주면 제목 기준 판정이 달라지는 것은 0건(원료 판정 5건 그대로, HP 번호는 본문에만 있다).
 --   DMF 의 번호 칸 꼴은 survey 뒤에 본다. 그때 dmf 표의 번호도 이 함수로 견준다(가지번호까지 같을 때만 잇는다).
 -- 사업자번호 칸은 표에 없다. 받기 도구도 읽지 않는다.
@@ -76,7 +79,7 @@ set search_path = public
 set statement_timeout = '30s'
 as $$
 declare
-  bad jsonb; n_new integer; n_changed integer; n_same integer;
+  bad jsonb; dup jsonb; n_new integer; n_changed integer; n_same integer;
 begin
   if p_rows is null or jsonb_typeof(p_rows) <> 'array' or p_today is null then
     raise exception 'mfds_quasi_item_upsert: 줄 배열과 날짜가 필요하다';
@@ -85,17 +88,22 @@ begin
   truncate _q;
   insert into _q (item_seq, item_name, item_eng_name, entp_name, entp_key, entp_no, cancel_name, cancel_date, item_permit_date,
                   class_no, class_name, content_sha, first_seen_on, last_seen_on)
-  select distinct on (x.item_seq) x.item_seq, nullif(btrim(x.item_name), ''), nullif(btrim(x.item_eng_name), ''), nullif(btrim(x.entp_name), ''),
+  select x.item_seq, nullif(btrim(x.item_name), ''), nullif(btrim(x.item_eng_name), ''), nullif(btrim(x.entp_name), ''),
          public.mfds_entp_key(x.entp_name), nullif(btrim(x.entp_no), ''), nullif(btrim(x.cancel_name), ''), x.cancel_date, x.item_permit_date,
          nullif(btrim(x.class_no), ''), nullif(btrim(x.class_name), ''), x.content_sha, p_today, p_today
     from jsonb_to_recordset(p_rows) x(item_seq text, item_name text, item_eng_name text, entp_name text, entp_no text, cancel_name text,
-                                      cancel_date date, item_permit_date date, class_no text, class_name text, content_sha text)
-   order by x.item_seq;
-  select coalesce(jsonb_agg(coalesce(item_seq, '') order by item_seq), '[]'::jsonb) into bad
+                                      cancel_date date, item_permit_date date, class_no text, class_name text, content_sha text);
+  select coalesce(jsonb_agg(k order by k), '[]'::jsonb) into bad from (select distinct coalesce(item_seq, '') as k
     from _q where item_seq is null or item_seq !~ '^\d{6,12}$' or item_name is null or entp_name is null or coalesce(entp_key, '') = ''
-               or content_sha is null or content_sha !~ '^[0-9a-f]{64}$';
+               or content_sha is null or content_sha !~ '^[0-9a-f]{64}$') z;
   delete from _q where item_seq is null or item_seq !~ '^\d{6,12}$' or item_name is null or entp_name is null or coalesce(entp_key, '') = ''
                or content_sha is null or content_sha !~ '^[0-9a-f]{64}$';
+  -- 같은 품목코드에 내용이 다른 줄이 둘 이상이면 하나를 고르지 않는다 — 모두 빼고 failed·duplicates 로 알린다(판은 저장 수가 모자라 닫히지 않는다).
+  -- 내용까지 같은 줄은 하나로 둔다. 한 코드에 줄이 여럿인 자료인지는 survey 로 잰다(그 전에는 코드 하나를 키로 확정하지 않는다).
+  select coalesce(jsonb_agg(item_seq order by item_seq), '[]'::jsonb) into dup
+    from (select item_seq from _q group by item_seq having count(distinct content_sha) > 1) z;
+  delete from _q where item_seq in (select jsonb_array_elements_text(dup));
+  delete from _q a using _q b where a.item_seq = b.item_seq and a.ctid > b.ctid;
   select count(*) filter (where q.item_seq is null), count(*) filter (where q.item_seq is not null and q.content_sha <> x.content_sha),
          count(*) filter (where q.content_sha = x.content_sha)
     into n_new, n_changed, n_same
@@ -110,7 +118,7 @@ begin
     item_permit_date = excluded.item_permit_date, class_no = excluded.class_no, class_name = excluded.class_name,
     last_seen_on = greatest(q.last_seen_on, excluded.last_seen_on), content_sha = excluded.content_sha,
     updated_at = case when q.content_sha = excluded.content_sha then q.updated_at else now() end;
-  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'n_failed', jsonb_array_length(bad), 'failed', bad);
+  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'n_failed', jsonb_array_length(bad) + jsonb_array_length(dup), 'failed', bad || dup, 'duplicates', dup);
 end;
 $$;
 
@@ -122,7 +130,7 @@ set search_path = public
 set statement_timeout = '30s'
 as $$
 declare
-  bad jsonb; n_new integer; n_changed integer; n_same integer;
+  bad jsonb; dup jsonb; n_new integer; n_changed integer; n_same integer;
 begin
   if p_rows is null or jsonb_typeof(p_rows) <> 'array' or p_today is null then
     raise exception 'mfds_dmf_upsert: 줄 배열과 날짜가 필요하다';
@@ -130,17 +138,21 @@ begin
   create temp table if not exists _d (dmf_no text, applicant_raw text, entp_key text, ingr_name text, maker_name text, maker_country text, reg_date date, reg_date_raw text, content_sha text, first_seen_on date, last_seen_on date) on commit drop;
   truncate _d;
   insert into _d (dmf_no, applicant_raw, entp_key, ingr_name, maker_name, maker_country, reg_date, reg_date_raw, content_sha, first_seen_on, last_seen_on)
-  select distinct on (btrim(x.dmf_no)) btrim(x.dmf_no), nullif(btrim(x.applicant_raw), ''), public.mfds_entp_key(x.applicant_raw),
+  select btrim(x.dmf_no), nullif(btrim(x.applicant_raw), ''), public.mfds_entp_key(x.applicant_raw),
          nullif(btrim(x.ingr_name), ''), nullif(btrim(x.maker_name), ''), nullif(btrim(x.maker_country), ''),
          x.reg_date, nullif(btrim(x.reg_date_raw), ''), x.content_sha, p_today, p_today
     from jsonb_to_recordset(p_rows) x(dmf_no text, applicant_raw text, ingr_name text, maker_name text, maker_country text,
-                                      reg_date date, reg_date_raw text, content_sha text)
-   order by btrim(x.dmf_no);
-  select coalesce(jsonb_agg(coalesce(dmf_no, '') order by dmf_no), '[]'::jsonb) into bad
+                                      reg_date date, reg_date_raw text, content_sha text);
+  select coalesce(jsonb_agg(k order by k), '[]'::jsonb) into bad from (select distinct coalesce(dmf_no, '') as k
     from _d where coalesce(dmf_no, '') = '' or applicant_raw is null or coalesce(entp_key, '') = ''
-               or content_sha is null or content_sha !~ '^[0-9a-f]{64}$';
+               or content_sha is null or content_sha !~ '^[0-9a-f]{64}$') z;
   delete from _d where coalesce(dmf_no, '') = '' or applicant_raw is null or coalesce(entp_key, '') = ''
                or content_sha is null or content_sha !~ '^[0-9a-f]{64}$';
+  -- 같은 등록번호에 내용이 다른 줄(제조소가 여럿일 수 있다)은 고르지 않고 모두 빼서 알린다. 번호 하나를 키로 둘지는 survey 뒤에 정한다.
+  select coalesce(jsonb_agg(dmf_no order by dmf_no), '[]'::jsonb) into dup
+    from (select dmf_no from _d group by dmf_no having count(distinct content_sha) > 1) z;
+  delete from _d where dmf_no in (select jsonb_array_elements_text(dup));
+  delete from _d a using _d b where a.dmf_no = b.dmf_no and a.ctid > b.ctid;
   select count(*) filter (where d.dmf_no is null), count(*) filter (where d.dmf_no is not null and d.content_sha <> x.content_sha),
          count(*) filter (where d.content_sha = x.content_sha)
     into n_new, n_changed, n_same
@@ -154,7 +166,7 @@ begin
     maker_name = excluded.maker_name, maker_country = excluded.maker_country, reg_date = excluded.reg_date, reg_date_raw = excluded.reg_date_raw,
     last_seen_on = greatest(d.last_seen_on, excluded.last_seen_on), content_sha = excluded.content_sha,
     updated_at = case when d.content_sha = excluded.content_sha then d.updated_at else now() end;
-  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'n_failed', jsonb_array_length(bad), 'failed', bad);
+  return jsonb_build_object('new', n_new, 'changed', n_changed, 'same', n_same, 'n_failed', jsonb_array_length(bad) + jsonb_array_length(dup), 'failed', bad || dup, 'duplicates', dup);
 end;
 $$;
 
@@ -220,6 +232,7 @@ as $$
   )
   select jsonb_build_object(
     'total', (select count(*) from f),
+    'active', (select count(*) from f where btrim(f.cancel_name) = '정상'),   -- 화면 머리의 정상 수. 다 받지 못했을 때도 전체를 센다
     'limit', lim.l, 'offset', lim.o,
     'items', coalesce((
       select jsonb_agg(jsonb_build_object(
@@ -248,7 +261,8 @@ as $$
 $$;
 
 -- 신청인이 이 회사(업체 키가 정확히 같음)인 DMF 만. 부분 일치·대리인 표기로는 잇지 않는다. 등록일 최근 순.
-create or replace function public.mfds_dmf_for_firm(p_entp_key text, p_limit integer default 200)
+drop function if exists public.mfds_dmf_for_firm(text, integer);   -- 초안의 앞 모양(나눠 받기 전)
+create or replace function public.mfds_dmf_for_firm(p_entp_key text, p_limit integer default 200, p_offset integer default 0)
 returns jsonb
 language sql
 stable
@@ -266,7 +280,8 @@ as $$
     'items', coalesce((select jsonb_agg(jsonb_build_object('dmf_no', x.dmf_no, 'ingr_name', x.ingr_name, 'maker_name', x.maker_name,
                                                            'maker_country', x.maker_country, 'reg_date', x.reg_date, 'reg_date_raw', x.reg_date_raw)
                                         order by x.reg_date desc nulls last, x.dmf_no)
-                         from (select * from f order by reg_date desc nulls last, dmf_no limit least(greatest(coalesce(p_limit, 200), 1), 500)) x), '[]'::jsonb),
+                         from (select * from f order by reg_date desc nulls last, dmf_no limit least(greatest(coalesce(p_limit, 200), 1), 500)
+                                 offset greatest(coalesce(p_offset, 0), 0)) x), '[]'::jsonb),
     'synced', (select st.last_ok from st));
 $$;
 
@@ -279,10 +294,10 @@ grant execute on function public.mfds_quasi_dmf_finish(text, date, integer, inte
 -- 화면 읽기는 의약품 목록(230)과 같이 로그인한 회원과 service_role 만
 revoke all on function public.mfds_quasi_items_for_firm(text, text, integer, integer) from public, anon, authenticated;
 revoke all on function public.mfds_quasi_item_detail(text) from public, anon, authenticated;
-revoke all on function public.mfds_dmf_for_firm(text, integer) from public, anon, authenticated;
+revoke all on function public.mfds_dmf_for_firm(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.mfds_quasi_items_for_firm(text, text, integer, integer) to authenticated, service_role;
 grant execute on function public.mfds_quasi_item_detail(text) to authenticated, service_role;
-grant execute on function public.mfds_dmf_for_firm(text, integer) to authenticated, service_role;
+grant execute on function public.mfds_dmf_for_firm(text, integer, integer) to authenticated, service_role;
 
 -- ⑤ 원료의약품 등록번호 ─────────────────────────────────
 create or replace function public.mfds_api_reg_nos(p_text text)
@@ -292,7 +307,7 @@ immutable
 parallel safe
 as $$
   select coalesce(array_agg(distinct m[1] order by m[1]), '{}')
-    from regexp_matches(coalesce(p_text, ''), '(?<![0-9])([0-9]{8}-[0-9]{1,3}-[A-Z]{1,2}-[0-9]{1,5}(?:-[0-9]{2})?)(?![0-9])', 'g') m;
+    from regexp_matches(coalesce(p_text, ''), '(?<![0-9])([0-9]{8}-[0-9]{1,3}-[A-Z]{1,2}-[0-9]{1,5}(?:-[0-9]{2})?)(?![0-9])(?!-[0-9])', 'g') m;
 $$;
 revoke all on function public.mfds_api_reg_nos(text) from public, anon, authenticated;
 grant execute on function public.mfds_api_reg_nos(text) to service_role;

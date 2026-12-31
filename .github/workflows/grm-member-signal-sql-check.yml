@@ -77,7 +77,7 @@ permissions:
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15   # 사슬 시험이 8분대 — 시험은 줄이지 않는다
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Run migrations 221, 222 and 224 in an isolated PostgreSQL database
@@ -131,7 +131,7 @@ jobs:
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d member_mhra_test -f tests/sql/member_signal_mhra.sql
           sudo -u postgres psql -X -At -d member_mhra_test -c 'select j from t.mail' > /tmp/mail_mhra.json
           python3 -X utf8 tests/sql/check_member_todos.py /tmp/mail_mhra.json --no-mhra
-          # 248 의약외품·DMF 저장층 — 222 위에 혼자 얹는다(다른 함수를 고치지 않는다)
+          # 249 의약외품·DMF 저장층 — 222 위에 혼자 얹는다. 목록 함수가 없는 이 DB 에서 ⑤(248 원료 처분 판정 고치기)는 건너뛰고, ⑤ 는 아래 mfds_api_reg_nos 시험이 본다
           sudo -u postgres createdb mfds_quasi_dmf_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_quasi_dmf_test -f tests/sql/mfds_quasi_dmf.sql
           # 244 적합판정서에 잇는 GMP 고시 — 243 까지 시험한 자리에 얹는다. 알림 메일에 나가지 않는지도 본다

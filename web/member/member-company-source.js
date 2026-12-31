@@ -20,6 +20,20 @@
       return r.data;
     });
   }
+  // 나눠 받기 — page(offset) 를 total 까지(많아야 PAGES 번). 빈 쪽이 오면 멈춘다(덜 받은 것은 rows.length < total 로 드러난다)
+  function paged(page) {
+    return page(0).then(function (first) {
+      first = first || {};
+      var rows = first.items || [], next = function (n) {
+        if (rows.length >= (first.total || 0) || n >= PAGES) return null;
+        return page(n * PAGE).then(function (r) {
+          if (!r || !r.items || !r.items.length) return null;
+          rows = rows.concat(r.items); return next(n + 1);
+        });
+      };
+      return Promise.resolve(next(1)).then(function () { return { first: first, rows: rows }; });
+    });
+  }
   var found = {};   // 찾은 회사 — 고르면 이 줄로 등록한다
   // 허가번호가 빈 줄은 '-' 로 담는다(221 의 회사 키는 번호 칸을 비울 수 없고, 224 가 '-' 를 빈 번호로 잇는다).
   function numbers(list) {
@@ -89,9 +103,16 @@
     },
     getSites: function (c) { return call("member_firm_sites", { p_entp_key: c.id }); },
     getProduct: function (seq) { return call("mfds_permit_item_detail", { p_item_seq: seq }); },
-    // 248 의약외품·DMF — 고르는 회사의 업체 키로. 248 을 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
-    listQuasi: function (c) { return call("mfds_quasi_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: 500, p_offset: 0 }).then(function (r) { return { total: (r || {}).total || 0, synced: (r || {}).synced || null, rows: (r || {}).items || [] }; }); },
-    listDmf: function (c) { return call("mfds_dmf_for_firm", { p_entp_key: c.id, p_limit: 200 }).then(function (r) { return { total: (r || {}).total || 0, rows: (r || {}).items || [] }; }); },
+    // 249 의약외품·DMF — 고르는 회사의 업체 키로. 249 를 올리기 전에는 함수가 없어 실패하고, 화면은 그 묶음 없이 지금과 같다(data 가 null 로 받는다).
+    // 의약품 목록처럼 끝까지 나눠 받는다. 다 받지 못하면 rows 가 total 보다 적고, 화면이 받은 수와 전체 수를 함께 보인다.
+    listQuasi: function (c) {
+      return paged(function (o) { return call("mfds_quasi_items_for_firm", { p_entp_key: c.id, p_entp_no: null, p_limit: PAGE, p_offset: o }); })
+        .then(function (r) { return { total: r.first.total || 0, active: typeof r.first.active === "number" ? r.first.active : null, synced: r.first.synced || null, rows: r.rows }; });
+    },
+    listDmf: function (c) {
+      return paged(function (o) { return call("mfds_dmf_for_firm", { p_entp_key: c.id, p_limit: PAGE, p_offset: o }); })
+        .then(function (r) { return { total: r.first.total || 0, rows: r.rows }; });
+    },
     // 등록한 회사는 담은 허가번호로(메일과 같은 범위), 고르는 중인 후보는 업체 키로 미리 본다.
     listSignals: function (c) { return call("member_signal_list", c.id === mine ? {} : { p_entp_key: c.id }).then(function (r) { return r || { sources: [], items: [] }; }); },
     getNotes: function () {

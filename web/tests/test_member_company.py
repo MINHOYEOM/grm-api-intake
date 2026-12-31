@@ -188,7 +188,7 @@ class SourceTextTest(unittest.TestCase):
     def test_address_carries_only_the_screen_kind(self):
         self.assertEqual(re.findall(r"history\.\w+State\([^\n]*", UI), [
             'history.pushState({ mc: { id: id, f: v === "signal" ? here().f : "" } }, "", "#" + v);',
-            'history.replaceState(history.state, "", "#" + v); h = here(); }',      # 숨긴 제품 탭 주소 → 첫 화면(248). 화면 종류만
+            'history.replaceState(history.state, "", "#" + v); h = here(); }',      # 숨긴 제품 탭 주소 → 첫 화면(249). 화면 종류만
             'history.pushState({ mc: {} }, "", "#" + v); fresh(); keep = "f|" + k; home(); live.textContent = name + " " + T(N(n) + "건", N(n));'])
         self.assertIn('v = "signals" + (k ? "/" + k : "")', UI)      # 종류 이름만 붙는다
 
@@ -739,7 +739,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         for t in ("g.hits.length && !listed", "seqCell(k, c.seqs)", "g.clauses.lines"):
             self.assertIn(t, UI)
 
-    def test_248_quasi_and_dmf_are_added_only_when_present(self):
+    def test_249_quasi_and_dmf_are_added_only_when_present(self):
         """의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 제품·개수·시그널이 지금과 같고, 있으면 따로 담긴다."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
 const D = GRM_MEMBER_DATA, now = new Date().toISOString();
@@ -761,7 +761,7 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         self.assertIsNotNone(got, r.stderr[-800:])
         same = [["300000001", "300000002"], 2, 0]
         self.assertEqual(got[0], same + [[], [], False])              # 원천에 함수가 없다
-        self.assertEqual(got[1], same + [[], [], False])              # 248 을 올리기 전 — 실패해도 화면은 지금과 같다
+        self.assertEqual(got[1], same + [[], [], False])              # 249 를 올리기 전 — 실패해도 화면은 지금과 같다
         self.assertFalse(got[2][5])                                   # 줄은 왔어도 판을 끝까지 받은 때(synced)가 없으면 문구는 그대로
         self.assertEqual(got[2][:3], same)                            # 의약품 제품·개수는 의약외품으로 늘지 않는다
         self.assertEqual(got[2][3], [["900000001", "quasi", "active", "치약제"], ["900000002", "quasi", "withdrawn", ""]])   # 의약품과 겹친 코드는 빼다
@@ -778,7 +778,7 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         self.assertNotRegex(mig, r"create or replace function public\.(member_signal_list_for|member_firm_search|mfds_permit_items_for_firm|mfds_permit_item_detail)\(")
         self.assertNotIn("bizrno", mig.lower())
 
-    def test_248_copy_changes_only_after_quasi_data_arrives(self):
+    def test_249_copy_changes_only_after_quasi_data_arrives(self):
         """의약외품 자료가 끝까지 들어오기 전에는 지금 문구 그대로, 들어온 뒤에는 '의약품 N개'(· 의약외품 M개)와 새 기준 줄."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
 const D = GRM_MEMBER_DATA, now = new Date().toISOString();
@@ -804,7 +804,55 @@ const q = synced => async () => ({total: 1, synced, rows: [{item_seq: '900000001
         self.assertIn("return { quasi: typeof x.quasi === \"number\" ? x.quasi : null, quasi_on: !!qon,", LIVE_JS)
         self.assertIn("firm(x, r.quasi_synced)", LIVE_JS)       # 지금 247 찾기 함수는 quasi_synced 를 주지 않는다 → 지금 문구
 
-    def test_248_products_tab_only_with_drug_licences(self):
+    def test_249_quasi_and_dmf_are_read_to_the_end(self):
+        """의약외품 500줄·DMF 200줄을 넘는 회사도 끝까지 나눠 받는다. 다 받지 못하면 받은 수를 전체처럼 적지 않는다."""
+        r = subprocess.run([shutil.which("node"), "-"], input="""
+const N = {q: 1203, d: 731}, stop = {q: Infinity, d: Infinity}, calls = [];
+const q = i => ({item_seq: String(900000000 + i), item_name: '가상치약' + i, entp_name: '가상생활', cancel_name: i % 3 ? '정상' : '취하'});
+const d = i => ({dmf_no: 'DMF-' + i, ingr_name: '가상성분' + i});
+const FN = {
+  mfds_quasi_items_for_firm: a => ({total: N.q, active: 802, synced: {at: 'x'}, items: a.p_offset >= stop.q ? [] : Array.from({length: Math.max(0, Math.min(a.p_limit, N.q - a.p_offset))}, (_, i) => q(a.p_offset + i))}),
+  mfds_dmf_for_firm: a => ({total: N.d, items: a.p_offset >= stop.d ? [] : Array.from({length: Math.max(0, Math.min(a.p_limit, N.d - a.p_offset))}, (_, i) => d(a.p_offset + i))})
+};
+globalThis.document = {getElementById: () => ({getAttribute: k => k})};
+globalThis.supabase = {createClient: () => ({auth: {onAuthStateChange: () => {}}, rpc: (fn, args) => { calls.push([fn, args.p_limit, args.p_offset]); return Promise.resolve({data: FN[fn](args)}); }})};
+""" + LIVE_JS + """
+(async () => {
+  const S = GRM_MEMBER_SOURCE, c = {id: '가상생활'}, out = {};
+  const a = await S.listQuasi(c), b = await S.listDmf(c);
+  out.full = [a.total, a.active, a.rows.length, new Set(a.rows.map(x => x.item_seq)).size, b.total, b.rows.length, new Set(b.rows.map(x => x.dmf_no)).size];
+  out.limits = [...new Set(calls.map(x => x[0] + ':' + x[1]))].sort();
+  stop.q = 500; stop.d = 500;   // 쪽이 덜 온다
+  const a2 = await S.listQuasi(c), b2 = await S.listDmf(c);
+  out.short = [a2.total, a2.rows.length, b2.total, b2.rows.length];
+  console.log(JSON.stringify(out));
+})().catch(e => { console.error(e); process.exit(1); });""", capture_output=True, text=True, encoding="utf-8", timeout=30)
+        got = json.loads(r.stdout or "null")
+        self.assertIsNotNone(got, r.stderr[-800:])
+        self.assertEqual(got["full"], [1203, 802, 1203, 1203, 731, 731, 731])
+        self.assertEqual(got["limits"], ["mfds_dmf_for_firm:500", "mfds_quasi_items_for_firm:500"])
+        self.assertEqual(got["short"], [1203, 500, 731, 500])          # 덜 받으면 rows 가 total 보다 적다
+        # 데이터층: 전체 수·정상 수는 서버의 것, 받은 수는 따로
+        r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
+const D = GRM_MEMBER_DATA, rows = n => Array.from({length: n}, (_, i) => ({item_seq: String(900000000 + i), item_name: 'q' + i, cancel_name: '정상'}));
+globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 0, rows: []}), getNotes: async () => ({}), listSignals: async () => ({sources: [], items: []}),
+  listQuasi: async () => ({total: 1203, active: 802, synced: 'x', rows: rows(500)}), listDmf: async () => ({total: 731, rows: [{dmf_no: 'DMF-1'}]})};
+D.load({id: 'z'}).then(s => console.log(JSON.stringify([s.quasi_total, s.quasi_active, s.quasi_got, s.quasi.length, s.dmf_total, s.dmf_got])));""",
+            capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(json.loads(r.stdout or "null"), [1203, 802, 500, 500, 731, 1], r.stderr[-800:])
+        # 화면: 덜 받았으면 '전체 N개 중 M개', 머리 아래 '…만 불러옴', 머리의 정상 수는 서버의 전체 정상 수
+        for s in ('T("의약외품 전체 " + N(state.quasi_total) + "개 중 " + N(list.length) + "개"', 'var all = !found && state.quasi_got < state.quasi_total;',
+                  'if (state.quasi_got < state.quasi_total) line(T("의약외품 전체 "', 'if (state.dmf_got < state.dmf_total) line(T("등록한 원료(DMF) 전체 "',
+                  'state.dmf_got < state.dmf_total ? T("등록한 원료(DMF) 전체 "', 'var qact = state.quasi_active !== null && state.quasi_active !== undefined ? state.quasi_active',
+                  'quasiPart(qfound, draw, words.length > 0)'):
+            self.assertIn(s, UI)
+
+    def test_249_counts_never_draw_an_empty_link(self):
+        """의약품이 모두 취하·만료이고 정상 의약외품도 0이면, 머리는 숫자 없이 '허가 제품' 링크, 회사 찾기 줄은 '제품 0개'(들어오기 전과 같다)."""
+        self.assertIn('if (!parts.length) return before === "허가 제품 " ? T("허가 제품", "Licensed products") : counts(0, 0, false, before);', UI)
+        self.assertEqual(_pure("console.log(JSON.stringify(GRM_MEMBER_DATA.countParts(0, 0, true)));"), [])
+
+    def test_249_products_tab_only_with_drug_licences(self):
         """의약품 허가가 하나도 없으면(의약외품만·247 제조사) 제품 탭을 그리지 않고, #products 로 들어오면 첫 화면. 판단은 한 곳."""
         got = _pure("""const D = GRM_MEMBER_DATA;
 console.log(JSON.stringify([[null, {total: 0}, {total: 0, quasi: [1]}, {total: 3}].map(D.productsTab),
@@ -1009,7 +1057,7 @@ class LiveSourceTest(unittest.TestCase):
         # member_note_set·member_note_list 는 원천에 남아 있지만 화면이 부르지 않는다(12-30 '확인함' 뺌)
         known = {"member_item_add", "member_item_remove", "member_item_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
                  "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail",
-                 "mfds_quasi_items_for_firm", "mfds_dmf_for_firm"}   # 248 의약외품·DMF(올리기 전에는 실패하고 화면은 그대로)
+                 "mfds_quasi_items_for_firm", "mfds_dmf_for_firm"}   # 249 의약외품·DMF(올리기 전에는 실패하고 화면은 그대로)
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LIVE_JS, flags=re.S)

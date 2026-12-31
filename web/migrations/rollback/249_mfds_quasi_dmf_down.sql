@@ -12,6 +12,7 @@ begin
 end;
 $patch$;
 drop function if exists public.mfds_api_reg_nos(text);
+drop function if exists public.mfds_dmf_for_firm(text, integer, integer);
 drop function if exists public.mfds_dmf_for_firm(text, integer);
 drop function if exists public.mfds_quasi_item_detail(text);
 drop function if exists public.mfds_quasi_items_for_firm(text, text, integer, integer);

@@ -44,8 +44,11 @@ select t.ok(public.mfds_quasi_item_upsert(jsonb_build_array(
   t.q('900000001', '가상치약', '(주)가상생활', '0001'), t.q('900000002', '가상가글', '(주)가상생활', '0001'),
   t.q('900000003', '가상마스크', '(주)가상생활', '0001', '취하'), t.q('900000004', '남의치약', '남의회사', '0009'),
   jsonb_build_object('item_seq', '900000005', 'item_name', '', 'entp_name', '빈이름', 'content_sha', repeat('c', 64)),
-  jsonb_build_object('item_seq', 'ABC', 'item_name', '이상', 'entp_name', '이상', 'content_sha', repeat('c', 64))), current_date)
-  = '{"new": 4, "same": 0, "failed": ["900000005", "ABC"], "changed": 0, "n_failed": 2}', '의약외품 넣기: 이상한 줄만 뺀다');
+  jsonb_build_object('item_seq', 'ABC', 'item_name', '이상', 'entp_name', '이상', 'content_sha', repeat('c', 64)),
+  t.q('900000001', '가상치약', '(주)가상생활', '0001'),                                            -- 내용까지 같은 줄은 하나로
+  t.q('900000006', '갈린치약', '(주)가상생활', '0001'), t.q('900000006', '갈린치약2', '(주)가상생활', '0001')), current_date)   -- 내용이 다른 같은 코드
+  = '{"new": 4, "same": 0, "failed": ["900000005", "ABC", "900000006"], "changed": 0, "n_failed": 3, "duplicates": ["900000006"]}', '의약외품 넣기: 이상한 줄만 뺀다, 내용이 다른 중복은 고르지 않고 알린다');
+select t.ok(not exists (select 1 from public.mfds_quasi_item where item_seq = '900000006'), '갈린 중복은 저장하지 않는다');
 select t.ok((public.mfds_quasi_items_for_firm(public.mfds_entp_key('(주)가상생활')) ->> 'total')::int = 0, '판을 닫기 전에는 쓰지 않는다');
 select t.refuses($q$select public.mfds_quasi_dmf_finish('quasi', current_date, 4, 5)$q$, '받은 수가 이상하다');
 select t.refuses($q$select public.mfds_quasi_dmf_finish('quasi', current_date, 5, 5)$q$, '저장된 줄 4');
@@ -56,6 +59,8 @@ select t.ok((public.mfds_quasi_dmf_finish('quasi', current_date, 6, 4) ->> 'gone
 select t.ok(public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활')) -> 'items' @> '[{"kind": "quasi", "item_seq": "900000002", "cancel_name": "정상"}]'
             and (public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활')) ->> 'total')::int = 3
             and public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활')) -> 'items' -> 2 ->> 'item_seq' = '900000003', '회사의 의약외품');
+select t.ok((public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활'), null, 1, 0) ->> 'active')::int = 2
+            and jsonb_array_length(public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활'), null, 1, 0) -> 'items') = 1, '나눠 받아도 정상 수는 전체');
 select t.ok((public.mfds_quasi_items_for_firm(public.mfds_entp_key('가상생활'), '0002') ->> 'total')::int = 0, '업체번호가 다르면 빠진다');
 select t.ok((public.mfds_quasi_items_for_firm(null, '0009') ->> 'total')::int = 1, '업체번호만으로도 찾는다');
 select t.ok((public.mfds_quasi_items_for_firm('없는회사') ->> 'total')::int = 0 and public.mfds_quasi_items_for_firm('없는회사') -> 'items' = '[]', '의약외품이 없는 회사는 빈 목록');
@@ -65,7 +70,7 @@ select t.ok(public.mfds_quasi_item_detail('999999999') is null, '없는 품목')
 -- 다음 판: 02 이름이 바뀌고 04 가 빠진다 — 04 는 화면에서 빠지고 지우지는 않는다. 너무 적으면 닫지 않는다
 select t.ok(public.mfds_quasi_item_upsert(jsonb_build_array(t.q('900000001', '가상치약', '(주)가상생활', '0001'),
   t.q('900000002', '가상가글액', '(주)가상생활', '0001'), t.q('900000003', '가상마스크', '(주)가상생활', '0001', '취하')), current_date + 1)
-  = '{"new": 0, "same": 2, "failed": [], "changed": 1, "n_failed": 0}', '다음 판 넣기');
+  = '{"new": 0, "same": 2, "failed": [], "changed": 1, "n_failed": 0, "duplicates": []}', '다음 판 넣기');
 select t.refuses($q$select public.mfds_quasi_dmf_finish('quasi', current_date + 1, 3, 3)$q$, '앞 판(4)보다 너무 적다');
 select t.ok((select item_name from public.mfds_quasi_item where item_seq = '900000002') = '가상가글액', '바뀐 줄은 새 값');
 
@@ -73,13 +78,16 @@ select t.ok((select item_name from public.mfds_quasi_item where item_seq = '9000
 select t.ok(public.mfds_dmf_upsert(jsonb_build_array(
   t.d('DMF-1', '(주)가상생활', '가상성분가', '2024-05-01'), t.d('DMF-2', '가상생활 주식회사', '가상성분나', '2025-03-01'),
   t.d('DMF-3', '가상생활바이오(주)', '가상성분다', '2025-06-01'), t.d('DMF-4', '(주)대리상사 (가상생활 대리)', '가상성분라', '2025-07-01'),
-  jsonb_build_object('dmf_no', ' ', 'applicant_raw', '빈번호', 'content_sha', repeat('d', 64))), current_date)
-  = '{"new": 4, "same": 0, "failed": [""], "changed": 0, "n_failed": 1}', 'DMF 넣기');
+  jsonb_build_object('dmf_no', ' ', 'applicant_raw', '빈번호', 'content_sha', repeat('d', 64)),
+  t.d('DMF-5', '(주)가상생활', '가상성분마', '2025-08-01'), t.d('DMF-5', '(주)가상생활', '가상성분마', '2025-08-02')), current_date)   -- 한 번호에 두 줄
+  = '{"new": 4, "same": 0, "failed": ["", "DMF-5"], "changed": 0, "n_failed": 2, "duplicates": ["DMF-5"]}', 'DMF 넣기: 한 번호에 내용이 다른 줄은 알린다');
 select t.ok((public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활')) ->> 'total')::int = 0, 'DMF 판을 닫기 전에는 쓰지 않는다');
 select t.ok((public.mfds_quasi_dmf_finish('dmf', current_date, 4, 4) ->> 'distinct')::int = 4, 'DMF 판 닫기');
 select t.ok(public.mfds_entp_key('(주)가상생활') = public.mfds_entp_key('가상생활 주식회사'), '법인 표기만 다른 신청인은 같은 회사');
 select t.ok((select jsonb_agg(e ->> 'dmf_no') from jsonb_array_elements(public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활')) -> 'items') e) = '["DMF-2", "DMF-1"]',
             '같은 회사만, 등록일 최근 순 — 이름이 비슷한 회사·대리인은 빠진다');
+select t.ok((select jsonb_agg(e ->> 'dmf_no') from jsonb_array_elements(public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활'), 1, 1) -> 'items') e) = '["DMF-1"]'
+            and (public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활'), 1, 1) ->> 'total')::int = 2, 'DMF 도 나눠 받는다');
 select t.ok(public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활')) -> 'items' -> 0 ?& array['dmf_no', 'ingr_name', 'maker_name', 'maker_country', 'reg_date']
             and not (public.mfds_dmf_for_firm(public.mfds_entp_key('가상생활')) -> 'items' -> 0 ? 'applicant_raw'), '칸 다섯');
 
@@ -89,7 +97,7 @@ select t.ok(not has_table_privilege('anon', 'public.mfds_quasi_item', 'select') 
             and not has_function_privilege('anon', 'public.mfds_quasi_dmf_finish(text, date, integer, integer)', 'execute')
             and not has_function_privilege('anon', 'public.mfds_quasi_items_for_firm(text, text, integer, integer)', 'execute')
             and has_function_privilege('authenticated', 'public.mfds_quasi_items_for_firm(text, text, integer, integer)', 'execute')
-            and has_function_privilege('authenticated', 'public.mfds_dmf_for_firm(text, integer)', 'execute'), '권한');
+            and has_function_privilege('authenticated', 'public.mfds_dmf_for_firm(text, integer, integer)', 'execute'), '권한');
 
 -- 두 번 올려도 같다, 되돌리면 표·함수·판 상태가 사라진다
 \ir ../../web/migrations/249_mfds_quasi_dmf.sql

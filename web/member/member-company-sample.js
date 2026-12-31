@@ -2,7 +2,8 @@
    회사와 제품은 모두 가상이다. 줄의 칸 이름은 저장 표 mfds_permit_item, 값 꼴은 식약처 의약품 제품 허가정보와 같다.
    · 예시제약: 제품 500개 넘는 회사. 예시바이오: 시그널이 없는 회사. 예시원료: 허가 제품이 없는 회사.
    · 가상약품·가상메디: 전체 수보다 적게 불러온 회사("342개 중 2개만 불러옴").
-   주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five·off 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건·허가 목록에서 찾지 못한 제품을 본다. */
+   주소 끝 ?mc=guest·new·slow·error·late·stale·nosave·none·five·off 로 로그인 전·등록 전·느린 응답·오류·부분 자료·밀린 수집·저장 실패·시그널 없음·공고 다섯 건·허가 목록에서 찾지 못한 제품을 본다.
+   ?mc=world·many·fail·behind·miss·label·us·api·cmo 는 해외 허가 제품이 있는 회사, 제품 수백 개, 해외 자료 실패, 해외 자료 늦음, 해외 자료만 못 받음, 원 포장 표시 없는 라벨뿐, 미국 회사만 등록, 원료 제조사, 위탁제조사(246·247·250 의 모양). */
 (function (root) {
   "use strict";
   var loc = root.location || { hostname: "", search: "" };
@@ -220,6 +221,40 @@
     }));
   }
 
+  // 해외 허가 제품(246·249)과 제조소(247) — 모두 가상이다. 주소는 공식 사이트의 첫 화면이다.
+  var WORLD = { world: 1, many: 1, fail: 1, us: 1, api: 1, cmo: 1 }[mode], DM = "https://dailymed.nlm.nih.gov/dailymed/", AF = "https://www.accessdata.fda.gov/scripts/cder/daf/", EM = "https://www.ema.europa.eu/en/medicines";
+  function ndc(key, name, form, ingr, amount, packs) { return { source: "us_ndc", product_key: key, name: name, form: form, route: [/INJ/.test(form) ? "INTRAVENOUS" : "ORAL"], ingredients: [].concat(ingr), strengths: [].concat(amount), ingredient_ids: [].concat(ingr).map(function () { return "SAMPLE0001"; }), rx_otc: "rx", status: "listed", original_packager: true, packages: packs || ["100 " + form + " in 1 BOTTLE (" + key + "-01)"], url: DM }; }
+  function app(no, name, products, more) { var o = { permit_no: no, name: name, permit_holder: "YESI PHARM CO LTD", unmarked: false, generic: products[0].ingredients.join(" and "), kind: no ? no.replace(/\d+/, "") : "OTC MONOGRAPH DRUG", atc: null, approved_on: "2019-08-14", marketed_on: "2019-11-01", products: products }; Object.keys(more || {}).forEach(function (k) { o[k] = more[k]; }); return o; }
+  function usList() {
+    var l = [app("ANDA999001", "Yesi Sampline Tablets", [ndc("99999-101", "Yesi Sampline Tablets", "TABLET, FILM COATED", "SAMPLINE HYDROCHLORIDE", "10 mg/1"), ndc("99999-102", "Yesi Sampline Tablets", "TABLET, FILM COATED", "SAMPLINE HYDROCHLORIDE", "20 mg/1", ["30 TABLET in 1 BOTTLE (99999-102-30)", "90 TABLET in 1 BOTTLE (99999-102-90)", "500 TABLET in 1 BOTTLE (99999-102-50)", "1000 TABLET in 1 BOTTLE (99999-102-10)"])]),
+      app("NDA999003", "Yesi Exemprol Injection", [ndc("99999-301", "Yesi Exemprol Injection", "INJECTION, SOLUTION", "EXEMPROL", "10 mg/mL")]),
+      app("ANDA999004", "Yesi Modelix, Trialol and Hypotheticamide Extended-Release Tablets", [ndc("99999-401", "Yesi Modelix", "TABLET, EXTENDED RELEASE", ["MODELIX SODIUM", "TRIALOL FUMARATE", "HYPOTHETICAMIDE"], ["25 mg/1", "5 mg/1", "12.5 mg/1"])]),
+      app(null, "Yesi Cooling Patch", [ndc("99999-501", "Yesi Cooling Patch", "PATCH", "EXAMPLOL", "30 mg/1")]),
+      app("ANDA999009", "Sampline Hydrochloride", [ndc("99999-901", "Sampline Hydrochloride", "TABLET", "SAMPLINE HYDROCHLORIDE", "10 mg/1")], { unmarked: true })];
+    if (mode === "many") for (var i = 0; i < 430; i++) l.push(app("ANDA99" + (1000 + i), EN[i % EN.length] + " Sample " + (i + 1), [ndc("99998-" + (100 + i), "Sample", "TABLET", EN[i % EN.length].toUpperCase() + " SAMPLE", (i % 9 + 1) * 5 + " mg/1")]));
+    return l;
+  }
+  function made(name, firm, roles, date, quote) { return { permit_no: null, name: name, roles: roles, quote: quote || null, label_date: date, labels: [{ product_code: "99997-1", name: name, label_firm: firm, maker_name: "Yesi", roles: roles, quote: quote || null, label_date: date, url: DM }] }; }
+  function ago(h) { return new Date(Date.now() - h * 3600000).toISOString(); }
+  function world(c) {
+    var maker = mode === "api" || mode === "cmo", us = mode === "us", site = { fei: "0000000000", city: "Example-si", state: null, country: "KR" };
+    var made1 = [made("Mocktamine Injection", "Placeholder Pharma, Inc.", ["manufacture", "analysis", "pack"], "2026-11-05"), made("Fauxolol Tablets", "Samplewell Generics LLC", ["api_manufacture"], "2026-08-21"), made("Testopril Tablets", "Mockridge Labs, Inc.", [], "2025-10-02", "Manufactured by: Yesi Pharm Co., Ltd., Example-si, Korea")];
+    var sig = function (o) { return Object.assign({ level: "company", by: "firm_name", title: null, firm: "Yesi Pharm Co., Ltd.", group: "own", holder: "YESI PHARM CO LTD", permits: [], ndcs: [], products: [], "class": null, reason: null, recall_no: null, lots: null, inspected_on: null, public_findings: null, cfr_refs: [], raw_signal_id: null, doc_id: null, site: null, alert_no: null, listed_as_of: null, url: "https://www.fda.gov/" }, o); };
+    return { lists: maker ? [] : [{ country: "US", holder: us ? c.name : "YESI PHARM CO LTD", own: true, status: "active", as_of: day(-1), items: usList() },
+        { country: "US", holder: "Yesi America, Inc.", own: false, status: "discontinued", as_of: day(-1), items: [app("ANDA999007", "Yesi Oldamine Capsules", [{ source: "us_drugsfda", product_key: "ANDA999007-001", name: "Yesi Oldamine", form: "CAPSULE", route: ["ORAL"], ingredients: ["OLDAMINE"], strengths: ["50MG"], ingredient_ids: [""], rx_otc: null, status: "Discontinued", original_packager: null, packages: [], url: AF }], { marketed_on: null })] }]
+        .concat(us ? [] : [{ country: "EU", holder: "Yesi Europe B.V.", own: false, status: "active", as_of: day(-1), items: [["EMEA/H/C/999001", "Yesimab", "yesimab", "2022-02-10"], ["EMEA/H/C/999002", "Yesilin", "yesilin", "2021-05-18"]].map(function (x) { return { permit_no: x[0], name: x[1], permit_holder: "Yesi Europe B.V.", unmarked: false, generic: x[2], kind: "centralised", atc: "L01XX99", approved_on: x[3], marketed_on: null, products: [{ source: "eu_ema", product_key: x[0], name: x[1], form: null, route: [], ingredients: [x[2]], strengths: [""], ingredient_ids: [""], rx_otc: null, status: "Authorised", original_packager: null, packages: [], url: EM }] }; }) }]),
+      made: us ? { rx: [], otc: [] } : { rx: made1, otc: maker ? [] : [made("Examplol Cooling Patch", "Placeholder Consumer Health, Inc.", ["manufacture"], "2026-03-12")] },
+      signals: { total: maker ? 0 : 4, recall_from: "2026-05-20", checked: { fda_483: { at: ago(9), late: false }, fda_warning_letter: { at: ago(9), late: false }, fda_recall: { at: us ? day(-5) + "T22:00:00+00:00" : ago(9), late: us }, fda_import_alert: { at: day(0), late: false } }, items: maker ? [] : [
+        sig({ id: "openfda:sample", kind: "fda_recall", level: "product", by: "ndc", date: day(-15), title: "Yesi Sampline Tablets 10 mg", permits: ["ANDA999001"], ndcs: ["99999-101"], products: [{ name: "Yesi Sampline Tablets", strengths: ["10 mg/1"] }], "class": "Class II", reason: "Failed dissolution specifications (example)", recall_no: "D-0000-2026", lots: "Lot # YS2401, Exp. 04/2027; YS2402, Exp. 05/2027" }),
+        sig({ id: "fda483:sample", kind: "fda_483", date: day(-40), inspected_on: day(-92), public_findings: 2, cfr_refs: ["21 CFR 211.192", "21 CFR 211.113(b)"], site: site }),
+        sig({ id: "fdawl:sample", kind: "fda_warning_letter", date: day(-400), title: "Warning Letter, Yesi Pharm Co., Ltd.", public_findings: 1, cfr_refs: ["21 CFR 211.192"], site: site }),
+        sig({ id: "ia:sample", kind: "fda_import_alert", level: "site", by: "site", date: day(-200), alert_no: "66-40", listed_as_of: day(-2), site: site, url: null })] } };
+  }
+  var FIRMS = [{ id: "US:YESI PHARM", country: "US", name: "YESI PHARM CO LTD", entp_keys: ["s1"], n_permits: 3, n_other: 1, reps: [] }, { id: "EU:YESI EUROPE", country: "EU", name: "Yesi Europe B.V.", entp_keys: ["s1"], n_permits: 2, n_other: 0, reps: [] },
+    { id: "US:YESI LIFE", country: "US", name: "Yesi Life Sciences International Holdings and Manufacturing Company, Inc.", entp_keys: [], n_permits: 5, n_other: 0, reps: [{ name: "Yesi Sampline Tablets" }, { name: "Yesi Exemprol Injection" }] }]
+    .map(function (f) { f.name_en = f.name; f.former = []; f.permits = false; f.total = f.active = 0; f.certs = 0; f.cert_kinds = []; f.consigned = null; f.n_unmarked = f.n_discontinued = f.n_tentative = 0; f.entps = [{ no: "-", name: f.name }]; return f; });
+  if (WORLD) { DB[5].info.maker = true; if (mode === "cmo") { DB[5].info.consigned = 26; DB[5].info.certs = 1; DB[5].info.cert_kinds = ["완제의약품"]; } }
+
   function store() { try { return JSON.parse(root.sessionStorage.getItem(KEY) || "{}"); } catch (e) { return mem; } }
   var mem = {};
   function put(v) { mem = v; try { root.sessionStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* 이 창에서만 기억 */ } }
@@ -239,12 +274,15 @@
       }).map(function (c) { return c.info; }));
     },
     getRegistration: function () {
-      var c = find(store().company || (mode === "none" || mode === "zero" || mode === "visit" ? "s2" : mode === "nolic" || mode === "held" ? "s4" : mode && mode !== "new" ? "s1" : ""));
+      var far = mode === "us" ? FIRMS[2] : FIRMS.filter(function (f) { return f.id === store().company; })[0];
+      if (far) return reply({ company: far, registered_at: "2026-12-28" });
+      var c = find(store().company || (mode === "none" || mode === "zero" || mode === "visit" ? "s2" : mode === "nolic" || mode === "held" || mode === "api" || mode === "cmo" ? "s4" : mode && mode !== "new" ? "s1" : ""));
       return reply(c ? { company: c.info, registered_at: store().at || "2026-12-28" } : null);
     },
     saveRegistration: function (id) { var s = store(); s.company = id; s.at = "2026-12-28"; put(s); return this.getRegistration(); },
     removeRegistration: function () { put({}); return reply(null); },
     listProducts: function (c) {
+      if (c.country) return reply({ total: 0, as_of: "", rows: [] });
       var d = find(c.id), list = mode === "late" ? d.rows.slice(0, 200) : d.rows;
       return reply({ total: d.total, as_of: new Date(Date.now() - 3 * 3600e3).toISOString(), rows: list }, down && tries++ < 1);
     },
@@ -256,6 +294,21 @@
       return reply({ entp_key: c.id, certs: { name: "식약처 GMP 적합판정서", name_en: "MFDS GMP certificates", url: "https://www.data.go.kr/data/15097207/openapi.do", as_of: day(-7), ok_at: new Date(Date.now() - 7 * 864e5).toISOString(), late: false, listed: on ? 4 : 0, valid: on ? 3 : 0, last_ended: on ? day(-120) : null },
         sites: on ? [{ name: c.name, addr: "예시도 예시시 예시로 1", certs: [cert("비무균-일반제제-합성", 80), cert("무균-일반제제-합성", 410)] }, { name: c.name, addr: "예시도 예시시 예시로 22", certs: [cert(null, 900)] }] : [], maker: null });
     },
+    searchForeign: function (q) { var P = root.GRM_MEMBER_PURE, k = P.companyKey(q); return reply(FIRMS.filter(function (f) { return P.companyKey(f.name).indexOf(k) >= 0 || f.entp_keys.length && k.indexOf("예시") === 0; }), mode === "fail"); },
+    extras: function (c) {
+      if (mode === "behind") return new Promise(function (ok) { setTimeout(ok, 9000, { sites: null, foreign: world(c) }); });
+      if (mode === "miss") return reply({ sites: null, foreign: null, missed: { foreign: true, sites: true } });
+      if (mode === "label") return reply({ sites: null, foreign: { lists: [{ country: "US", holder: "YESI PHARM CO LTD", own: true, status: "active", as_of: day(-1), items: usList().filter(function (x) { return x.unmarked; }) }], made: { rx: [], otc: [] }, signals: { total: 0, items: [] } } });
+      if (!WORLD || mode === "fail") return reply(null, mode === "fail");
+      return (c.permits === false && !c.country ? this.getSites(c) : reply(null)).then(function (s) {
+        if (s && mode === "cmo") {
+          s.sites = s.sites.slice(0, 1); s.sites[0].certs = [{ product_kind: "완제의약품", scope: null, valid_until: day(220) }];
+          s.maker = { entp_name: c.name, entp_eng_name: "", former_names: [], basis: "", evidence_url: "", checked_on: day(-3), total: 26, firms: 3, items: rows.slice(0, 26).map(function (r, i) { return { item_seq: r.item_seq, item_name: r.item_name, entp_name: ["예시제약(주)", "가상약품(주)", "가상메디(주)"][i % 3], several: i % 5 === 1 }; }) };
+        }
+        return { sites: s, foreign: world(c) };
+      });
+    },
+    foreignPick: !!WORLD,
     getProduct: function (seq) {
       var r = DB.reduce(function (f, c) { return f || c.rows.filter(function (r) { return r.item_seq === seq; })[0]; }, null);
       if (r) r.doc_links = links(seq);
@@ -263,6 +316,7 @@
     },
     // 서버처럼 그 회사 제품에 걸린 공고와 그 회사가 받은 처분만 준다.
     listSignals: function (c) {
+      if (c.country) return reply({ sources: [], items: [] });
       var own = {}; find(c.id).rows.forEach(function (r) { own[r.item_seq] = 1; });
       var mineOf = function (s) { var l = s.match.seqs || s.match.check_seqs; return s.reach ? c.id === "s1" : !l || l.some(function (n) { return own[n]; }); };
       var at = function (h) { return new Date(Date.now() - h * 3600e3).toISOString(); };

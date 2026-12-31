@@ -18,6 +18,17 @@
        sites [{name, addr, certs[{product_kind(원료의약품·완제의약품), scope(판정서의 제형군 그대로, 비면 null), valid_until}]}]   유효한 것만
        maker null | {entp_name, entp_eng_name, former_names[], basis, evidence_url, checked_on, total, firms, items[{item_seq, item_name, entp_name, several}]}
          위탁제조업체로 적힌 정상 제품. several 이면 제조소가 여럿이라 어느 곳에서 만들었는지 모른다. items 는 200줄까지, 전체 수는 total
+     searchForeign(q)             [{id "US:<holder_key>", country, name, n_permits, n_other, n_unmarked, n_discontinued, n_tentative, entp_keys[], reps[]}] (249 foreign_firm_find)
+                                  foreignPick 이 참인 방식에서만 해외 회사를 찾고 등록한다
+     extras(company)              {sites: getSites 의 답|null, foreign|null, missed {sites, foreign}} — 있으면 보이는 것. null 은 없는 것, missed 는 받지 못한 것이다(화면에 '조회 실패').
+                                  늦으면 화면을 먼저 보이고 '조회 중'으로 적는다. 뒤에 온 것은 회원이 '보기'를 누르거나 화면을 옮길 때 더한다
+       foreign {lists:[{country US·EU, holder(해외 회사를 등록했을 때만), own, status active·discontinued·tentative, as_of, items:[249 foreign_items_for_entp 의 줄]}],
+                made:{rx:[], otc:[]}(246 foreign_made_items 의 줄. 라벨에 제조소로 적힌 미국 제품), signals: {total, recall_from, items}|null(확인하지 못함)}
+         서버가 confirmed·auto 로 이은 회사만 준다. 국내·미국·EU 의 수는 단위가 달라 더하지 않는다. made 는 전부가 아니라 개수를 적지 않는다.
+         signals.items(249) {id, kind fda_recall·fda_483·fda_warning_letter·fda_import_alert, level product·company·site, by ndc·permit·firm_name·site, date, title, firm, holder, permits[], ndcs[],
+           products[{name, strengths[]}], class, reason, recall_no, lots(글 한 덩어리), inspected_on, public_findings(공개된 지적 수), cfr_refs[](번호만), site{fei, city, state, country}, alert_no, listed_as_of, url}
+         recall_from = 회수를 모으기 시작한 날. 그 전의 회수는 없으므로 '0' 옆에 이 날짜를 적는다.
+         signals.checked(250) = {fda_483, fda_warning_letter, fda_recall, fda_import_alert} 각각 {at 시각·날짜(수입경보)·null, late}. 250 을 적용하기 전에는 이 칸이 없다.
      getProduct(seq)              허가 줄 + 상세 칸 + doc_links {ee, ud, nb, ii}
      listSignals(company)         {sources:[{name, name_en, ok_at|null, kinds:[own·inspection·term·regs·cases·limit], held}], items:[시그널]}
                                   held = 이 회사에 이어졌으나 공개된 국문이 없어 싣지 않은 회수·처분(kinds inspection 이면 실사) 수. 0 과 가른다
@@ -68,7 +79,7 @@
    local 이 true 인 GRM_MEMBER_SOURCE(member-company-local.js)는 회사 등록·확인함을 브라우저에만 두고 getAlerts·saveAlerts 를 갖추지 않는다. */
 (function (root) {
   "use strict";
-  var TIMEOUT_MS = 30000;
+  var TIMEOUT_MS = 30000, EXTRA_MS = 6000;   // EXTRA_MS = 해외 제품·제조소를 기다리는 동안. 넘으면 화면을 먼저 보이고 조회 중으로 적는다
   var STALE_MS = 36 * 3600 * 1000;   // 허가 자료는 하루 한 번 받는다 — 예약이 늦는 날을 멈춤으로 보지 않게 여유를 둔다
 
   function clean(s) { return String(s == null ? "" : s).replace(/[\s\u3000]+/g, " ").trim(); }
@@ -439,6 +450,116 @@
     return out;
   }
 
+  // ── 해외 허가 제품(246·249) ───────────────────────────────
+  // 허가번호 하나가 한 줄이고 NDC 는 그 아래다. 화면이 국내 제품과 같은 칸으로 읽게 모양만 맞춘다.
+  var USFORM = { TABLET: "정제", CAPSULE: "캡슐제", INJECTION: "주사제", SOLUTION: "액제", SUSPENSION: "현탁제", CREAM: "크림제", OINTMENT: "연고제", GEL: "겔제", LOTION: "로션제", PATCH: "첩부제", SYRUP: "시럽제",
+    INJECTABLE: "주사제", EMULSION: "유제", LIQUID: "액제", POWDER: "분말", GRANULE: "과립제", LOZENGE: "트로키제", SPRAY: "스프레이제", AEROSOL: "에어로솔제", PASTE: "페이스트제", INHALANT: "흡입제", KIT: "키트" };
+  var OFFICIAL = /^https:\/\/(dailymed\.nlm\.nih\.gov|www\.accessdata\.fda\.gov|www\.fda\.gov|www\.ema\.europa\.eu)\//;
+  function official(u) { return OFFICIAL.test(u || "") ? u : ""; }
+  function strength(s) { return clean(s).replace(/\/1$/, ""); }
+  function usForm(s) {
+    var t = clean(s);
+    if (!t) return null;
+    var en = t.charAt(0) + t.slice(1).toLowerCase();
+    return { ko: USFORM[t.split(",")[0].toUpperCase()] || en, en: en };
+  }
+  // 키트와 일부 바이오 제품은 성분 칸이 비어 온다. 그때는 자료의 성분명(generic)을 그대로 쓴다.
+  function farActives(use, generic) {
+    var by = {}, act = [];
+    use.forEach(function (p) { (p.ingredients || []).forEach(function (n, i) {
+      var k = ingrKey(n), s = strength((p.strengths || [])[i]);
+      if (!k) return;
+      if (!by[k]) act.push(by[k] = { name: clean(n), codes: [], unii: clean((p.ingredient_ids || [])[i]), strengths: [] });
+      if (s && by[k].strengths.indexOf(s) < 0) by[k].strengths.push(s);
+    }); });
+    return act.length || !generic ? act : [{ name: generic, codes: [], unii: "", strengths: [] }];
+  }
+  function overseas(x, l) {
+    var all = x.products || [], ndc = all.filter(function (p) { return p.source === "us_ndc"; }), use = ndc.length ? ndc : all, first = use[0] || {};
+    return { abroad: true, country: l.country, own: l.own, firm: clean(l.holder || first.firm), as_of: l.as_of || "",
+      seq: l.country + "|" + (x.permit_no || "-" + first.product_key), permit_no: x.permit_no || "", permit_kind: clean(x.kind), holder: clean(x.permit_holder) || clean(l.holder || first.firm),
+      name: clean(x.name) || clean(x.generic) || x.permit_no || "", name_en: "", generic: clean(x.generic), actives: farActives(use, clean(x.generic)), actives_en: [], excipients: [], excipients_known: true,
+      dose: usForm(first.form), otc: { rx: "전문의약품", otc: "일반의약품" }[first.rx_otc] || "", exported: false, status: l.status, status_raw: "", ended: "",
+      unmarked: x.unmarked === true, atc: clean(x.atc), approved: ymd(x.approved_on), marketed: ymd(x.marketed_on), products: use, url: official(first.url) };
+  }
+  var FDAKIND = { fda_recall: ["FDA 회수", "FDA recall"], fda_483: ["FDA 483", "FDA 483"], fda_warning_letter: ["FDA 경고서한", "FDA warning letter"], fda_import_alert: ["FDA 수입경보", "FDA import alert"] };
+  // 수입경보는 줄마다의 주소가 없어 경보 문서의 주소를 쓴다. 번호는 collect_fda_import_alert.py 의 ALERTS 와 같다.
+  var ALERTS = { "66-40": 189, "66-41": 190 };
+  // 회수는 NDC 나 허가번호가 같은 제품에만 잇는다. 483·경고서한은 회사, 수입경보는 시설 단위라 제품에 잇지 않는다.
+  function foreignSignal(x, products) {
+    var k = FDAKIND[x.kind], s = x.site || {}, nos = x.permits || [], ndcs = x.ndcs || [], recall = x.kind === "fda_recall", v;
+    if (!k) return null;
+    var name = clean(x.title), at = [k, k].map(function (l, i) { return name || (x.alert_no ? l[i] + " " + clean(x.alert_no) : clean(x.firm) || l[i]); });
+    v = signalView({ id: x.id, kind_code: x.kind, kind: k[0], kind_en: k[1], title: at[0], title_en: at[1], src: "FDA", src_en: "FDA", published: ymd(x.date), url: x.url || (ALERTS[x.alert_no] ? "https://www.accessdata.fda.gov/cms_ia/importalert_" + ALERTS[x.alert_no] + ".html" : "") }, [], null);
+    v.abroad = v.own = true; v.fda = !recall; v.level = x.level; v.by = x.by; v.firm = clean(x.firm); v.holder = clean(x.holder);
+    v["class"] = clean(x["class"]); v.reason = clean(x.reason); v.recall_no = clean(x.recall_no); v.lots = clean(x.lots); v.items = x.products || [];
+    v.inspected = ymd(x.inspected_on); v.found = x.public_findings > 0 ? x.public_findings : 0; v.refs = (x.cfr_refs || []).map(clean).filter(Boolean);
+    v.site_at = { fei: clean(s.fei), city: clean(s.city), state: clean(s.state), country: clean(s.country) }; v.alert_no = clean(x.alert_no); v.listed_as_of = ymd(x.listed_as_of);
+    v.hits = !recall ? [] : products.filter(function (p) {
+      return p.country === "US" && (p.permit_no && nos.indexOf(p.permit_no) >= 0 || p.products.some(function (n) { return n.source === "us_ndc" && ndcs.indexOf(String(n.product_key || "").split("#")[0]) >= 0; }));
+    }).map(function (p) { return { seq: p.seq, field: "product", text: p.name, names: [], product: p }; });
+    return v;
+  }
+  // FDA 자료마다 확인한 때(250). 이 칸이 없으면 null — 화면은 시각 없이 적는다.
+  // at 이 비면 아직 기록이 없는 것(none)이다. 원천은 late 로 주지만 밀린 것도 실패한 것도 아니다.
+  function fdaChecks(c) {
+    return c && typeof c === "object" ? Object.keys(FDAKIND).map(function (k) { var x = c[k] || {}; return { kind: k, at: clean(x.at), late: !!clean(x.at) && x.late !== false, none: !clean(x.at) }; }) : null;
+  }
+  // 받지 못한 자료 [{key, name, name_en, at}] — at: fail 조회 실패, wait 조회 중, done 뒤늦게 왔고 더할 것이 없음, new 뒤늦게 왔고 '보기'를 기다림.
+  var PART = { foreign: ["미국·EU 품목과 FDA 자료", "US and EU products and FDA data"], sites: ["제조소와 GMP 적합판정서", "Sites and GMP certificates"], fda: ["FDA 회수·실사 자료", "FDA recall and inspection data"] };
+  function part(k, at) { return { key: k, name: PART[k][0], name_en: PART[k][1], at: at }; }
+  function bare(f) { return !(f.lists || []).some(function (l) { return (l.items || []).length; }) && !((f.made || {}).rx || []).length && !((f.made || {}).otc || []).length && !((f.signals || {}).items || []).length; }
+  function seated(state, s) { return !!s && !state.total && !!((s.sites || []).length || s.maker || (s.certs || {}).listed); }
+  // 제조소는 국내 허가 품목이 없는 회사에만 보인다. 품목이 있으면 받지 못했어도 빠진 것이 없다.
+  function lacks(state, e) {
+    var m = e && e.missed || {}, f = e && e.foreign, out = [];
+    if (m.foreign) out.push(part("foreign", "fail")); else if (f && bare(f) && !f.signals) out.push(part("fda", "fail"));
+    if (m.sites && !state.total) out.push(part("sites", "fail"));
+    return out;
+  }
+  // 늦게 온 답 — 보던 화면의 자료는 바꾸지 않고, 왔다는 것만 적어 둔다. 더하는 일은 settle 이 한다.
+  function arrive(state, e) {
+    var bad = lacks(state, e), has = { foreign: !!(e && e.foreign) && !bare(e.foreign), sites: seated(state, e && e.sites) };
+    state.missing = state.missing.map(function (x) {
+      var b = bad.filter(function (y) { return y.key === x.key || y.key === "fda" && x.key === "foreign"; })[0];
+      return b || part(x.key, has[x.key] ? "new" : "done");
+    });
+    state.arrived = { e: e };
+  }
+  function settle(state) { var a = state.arrived; if (!a) return state; state.arrived = null; return widen(state, a.e); }
+  // 불러온 화면 자료에 더한다. 자료가 없으면 화면은 그대로이고, 받지 못한 것은 missing 에 적는다.
+  function widen(state, e) {
+    var s = e && e.sites, f = e && e.foreign, by = {}, list = [];
+    state.missing = lacks(state, e);
+    if (seated(state, s)) state.sites = s;
+    if (!f || bare(f)) return state;
+    (f.lists || []).forEach(function (l) { (l.items || []).forEach(function (x) {
+      var p = overseas(x, l), old = by[p.seq];
+      if (!p.name) return;
+      if (old) {   // 계열사 라벨이 같은 허가를 함께 쓰는 것. 성분·함량과 원 포장 표시도 합친 라벨로 다시 정한다
+        if (old.status === p.status) { old.products = old.products.concat(p.products); old.actives = farActives(old.products, old.generic || p.generic); old.unmarked = old.unmarked && p.unmarked; }
+        return;
+      }
+      by[p.seq] = p; list.push(p);
+    }); });
+    var made = f.made || {}, sg = f.signals, got = (sg && sg.items) || [];
+    state.foreign = { products: list, by: by, made: { rx: made.rx || [], otc: made.otc || [] }, recall_from: ymd((sg || {}).recall_from), checks: fdaChecks((sg || {}).checked), lost: {} };
+    // 시그널만 받지 못했으면 없는 것처럼 두지 않고 확인하지 못한 자료로 적는다
+    state.sources = state.sources.concat({ name: "FDA 회수·실사 자료", name_en: "FDA recall and inspection data", ok_at: sg ? null : "", stale: !sg, kinds: [] });
+    if (sg) {
+      state.covered.us_recall = state.covered.us_firm = true;
+      // 확인이 밀렸거나 확인 기록이 없는 자료를 '0' 으로 적지 않는다
+      (state.foreign.checks || []).forEach(function (x) { if (x.late || x.none) delete state.covered[x.kind === "fda_recall" ? "us_recall" : "us_firm"]; });
+    }
+    got.forEach(function (x) {
+      var v = foreignSignal(x, list);
+      if (!v) return;
+      if (!/^https:\/\//.test(v.url)) { var k = v.fda ? "fda" : "own"; state.lost[k] = (state.lost[k] || 0) + 1; state.foreign.lost[x.kind] = true; delete state.covered[v.fda ? "us_firm" : "us_recall"]; return; }
+      state.signals.push(v);
+      v.hits.forEach(function (h) { (state.bySeq[h.seq] = state.bySeq[h.seq] || []).push({ sig: v, hit: h }); });
+    });
+    return state;
+  }
   // 첫 화면(member-home.js)의 줄 — 시그널만으로 고른다. 90일 안의 기한과 앞으로 시작할 처분이 이른 순, 남으면 최근 30일의 회수·처분.
   //   alive: 품목이 정상 허가인지 서버가 아직 가리지 않은 공고(재평가 등)의 품목기준코드. 부르는 쪽이 확인한다.
   //   성분 이름으로 견줘야 하는 공고와 참고(다른 회사 회수, EMA·MHRA)는 품목 목록 없이 말할 수 없어 넣지 않는다.
@@ -500,6 +621,10 @@
       if (companyKey(q).length < 2) return Promise.resolve([]);
       return guard(function () { return root.GRM_MEMBER_SOURCE.searchCompanies(q); });
     },
+    // 해외 회사를 찾고 등록할 수 있는 방식인가
+    foreign: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.foreignPick); },
+    searchForeign: function (q) { return companyKey(q).length < 2 ? Promise.resolve([]) : guard(function () { return root.GRM_MEMBER_SOURCE.searchForeign(q); }); },
+    official: official, strength: strength,
     registration: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.getRegistration(); }); },
     register: function (id) { cache = {}; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.saveRegistration(id); }).then(function (v) { cardSeen("3"); return v; }); },
     unregister: function () { cache = {}; bell = null; cardSeen(); return guard(function () { return root.GRM_MEMBER_SOURCE.removeRegistration(); }); },
@@ -509,8 +634,9 @@
     dropLocal: function () { return guard(function () { return root.GRM_MEMBER_SOURCE.dropLocal(); }); },
     // 제품과 시그널을 한 번에 — 화면마다 다른 숫자가 나오지 않게 모든 개수는 이 결과에서 센다.
     load: function (company) {
-      if (cache.id === company.id) return cache.p;
-      var S = root.GRM_MEMBER_SOURCE;
+      if (cache.id === company.id) return cache.p.then(settle);
+      var S = root.GRM_MEMBER_SOURCE, abroad = !!company.country;
+      var extra = S.extras ? guard(function () { return S.extras(company); }).catch(function () { return { missed: { foreign: true, sites: true } }; }) : Promise.resolve(null);
       var p = guard(function () {
         // 시그널마다의 처리 표시(member_note)는 화면에서 뺐다(12-30). 표와 함수는 두고 부르지 않는다.
         return Promise.all([S.listProducts(company), S.listSignals(company), null]);
@@ -542,7 +668,12 @@
           return false;
         });
         recount(state);
-        return state;
+        if (abroad) return extra.then(function (e) { if (!e || !e.foreign) throw new Error("member: foreign"); return widen(state, e); });
+        // 늦으면 화면을 먼저 보이고 '조회 중'으로 적는다. 뒤에 온 것은 보던 화면을 밀지 않게 알리기만 한다(state.told)
+        if (!S.extras) return state;
+        var done = false, clock;
+        return Promise.race([extra.then(function (e) { clearTimeout(clock); if (!done) { done = true; widen(state, e); } else { arrive(state, e); if (state.told) state.told(); } return state; }),
+          new Promise(function (ok) { clock = setTimeout(function () { done = true; state.missing = [part("foreign", "wait")].concat(state.total ? [] : [part("sites", "wait")]); ok(state); }, EXTRA_MS); })]);
       });
       cache = { id: company.id, p: p };
       p.catch(function () { if (cache.p === p) cache = {}; });
@@ -550,6 +681,7 @@
     },
     // 첫 화면의 최대 세 줄. 품목 목록은 부르지 않는다 — 재평가 같은 공고만 품목 상세를 몇 개 읽어 정상 허가가 있는지 보고, 확인하지 못하면 넣지 않는다.
     soon: function (company) {
+      if (company.country) return Promise.resolve([]);   // 해외 회사(249)는 이 함수로 읽을 것이 없다
       return guard(function () {
         var S = root.GRM_MEMBER_SOURCE;
         return S.listSignals(company).then(function (r) {
@@ -566,7 +698,6 @@
         });
       });
     },
-    sites: function (company) { return guard(function () { return root.GRM_MEMBER_SOURCE.getSites(company); }); },
     product: function (seq) { return guard(function () { return root.GRM_MEMBER_SOURCE.getProduct(seq); }).then(function (r) { return r ? detail(r) : null; }); },
     alerts: function () {
       if (!bell) { var p = bell = guard(function () { return root.GRM_MEMBER_SOURCE.getAlerts(); }).then(function (r) {
@@ -584,6 +715,7 @@
       }, function (e) { bell = null; throw e; });
     },
     clear: function () { cache = {}; bell = null; },
+    again: function () { cache = {}; },   // 받지 못한 자료가 있을 때 처음부터 다시 받는다
     // 회사 선택을 이 브라우저에만 두는 방식인가(member-company-local.js). 그때 화면은 알림 메일 칸을 두지 않는다.
     byRule: byRule, headline: headline, bundle: bundle, period: period,
     local: function () { return !!(root.GRM_MEMBER_SOURCE && root.GRM_MEMBER_SOURCE.local); }
@@ -600,5 +732,5 @@
   api.ended = ended;
   root.GRM_MEMBER_DATA = api;
   root.GRM_MEMBER_PURE = { companyKey: companyKey, ingrKey: ingrKey, product: product, detail: detail, judge: judge,
-    byRule: byRule, headline: headline, series: series, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
+    byRule: byRule, headline: headline, series: series, upcoming: upcoming, docKind: docKind, bundle: bundle, period: period, signalView: signalView, changes: changes, covered: covered, dose: dose, formName: formName, brief: brief, target: target, overseas: overseas, foreignSignal: foreignSignal, widen: widen, doses: DOSE.map(function (d) { return d.ko; }), deadlines: deadlines, ended: ended, parseMaterial: parseMaterial, parseHistory: parseHistory, status: status };
 })(typeof window === "undefined" ? globalThis : window);

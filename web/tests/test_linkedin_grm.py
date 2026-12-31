@@ -187,11 +187,15 @@ class DeckTest(unittest.TestCase):
         self.assertEqual(cap.count("■ 전체 해설"), 1)
         self.assertTrue(blocks[-1].startswith("■ GRM 주간 브리프"))
 
-    def test_caption_db_note_false_drops_only_tag_count_lines(self):
+    def test_db_note_false_drops_tag_count_lines_from_caption_and_card(self):
         s = _slots()
         base = lg.build_grm_deck(_doc(), s, FINDINGS)["caption"]
         s["caption"]["db_note"] = False
-        cap = lg.build_grm_deck(_doc(), s, FINDINGS)["caption"]
+        deck = lg.build_grm_deck(_doc(), s, FINDINGS)
+        cap = deck["caption"]
+        card06 = next(x for x in deck["slides"] if x["kind"] == "g_sim")
+        self.assertFalse([x for x in card06["lines"] if "태그 기준 집계" in x or "최소값" in x])
+        self.assertTrue(card06["db"]["cfr_rows"])
         self.assertIn("태그로 묶인 경고서한은", base)
         self.assertNotIn("태그로 묶인 경고서한은", cap)
         self.assertNotIn("최소값", cap)

@@ -788,6 +788,7 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
     src_note = f"원문: FDA 경고서한{f' ({issued})' if issued else ''} · {named_firm(card, slots) or '업체명 비공개'}"
     ai = lc.AI_NOTE
     terms = glossary_terms(glossary if glossary is not None else _load_glossary(), ctx["term_ids"])
+    db_note = slots["caption"].get("db_note", True)  # False 면 태그 집계 두 줄을 본문·카드 06 에서 뺀다
     slides = [
         dict(kind="g_cover", chip=cv["chip"], h1=list(cv["headline"]), sub=cv["sub"], dots=dict(cv.get("dots") or {}),
              quote=dict(cv.get("quote") or {}), line=cv.get("line") or "", ft_right=src_note, ai=ai,
@@ -799,8 +800,8 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
         dict(kind="g_req", corner="시정 요구", heading=s4["heading"], sub=f"서한이 요구한 항목 {len(items)}건",
              items=[(it["title"], it["text"]) for it in s4["items"]], deadline=la._deadline(card), ft_right=src_note, ai=ai),
         *([dict(kind="g_site", corner="유사 사례", heading=s5["heading"], rows=site, ft_right="사이트 유사 사례 검색 결과 · 정도 라벨은 코드 규칙", ai=ai)] if site else []),
-        dict(kind="g_sim", corner="DB 연관" if site else "유사 사례", heading="DB로 본 반복과 선행" if site else s5["heading"], db=db,
-             lines=(db_lines(db) if site else case_lines(db, no_match_note=ctx["no_match_note"]) + db_lines(db)), comment=s5["comment"], terms=terms,
+        dict(kind="g_sim", corner="DB 연관" if site else "유사 사례", heading=("DB로 본 반복과 선행" if db_note else "같은 조항이 인용된 경고서한") if site else s5["heading"], db=db,
+             lines=([] if site else case_lines(db, no_match_note=ctx["no_match_note"])) + (db_lines(db) if db_note else []), comment=s5["comment"], terms=terms,
              keywords=ctx["keywords"], cfr_rows=db["cfr_rows"], map_header=ctx["map_header"],
              ft_right=f"지적사항 DB {db['measured_on']} 기준 · 직접 센 숫자", ai=ai),
         dict(kind="g_end", corner="서한에 없는 것", heading=s6["heading"], not_stated=s6["not_stated"],
@@ -814,7 +815,7 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
     def make(rows: list[dict]) -> str:
         cases = site_lines(rows) if site else case_lines(db, polite=True, no_match_note=ctx["no_match_note"])
         similar_block = [la._norm(cap["similar"]), "", *("\n\n".join(cases).split("\n") if cases else []),
-                         "", *[x for x in [ctx["method"], *(db_lines(db, polite=True) if cap.get("db_note", True) else []), ctx["map_note"]] if x]]
+                         "", *[x for x in [ctx["method"], *(db_lines(db, polite=True) if db_note else []), ctx["map_note"]] if x]]
         while similar_block and similar_block[-1] == "":
             similar_block.pop()
         text = caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,

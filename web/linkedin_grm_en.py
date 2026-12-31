@@ -330,6 +330,7 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     cv, s2, s3, s4, s5, s6 = (en[k] for k in ("cover", "s02", "s03", "s04", "s05", "s06"))
     items = ((card["deep_analysis"].get("required_remediation") or {}).get("items")) or []
     rep = s3.get("repeat") or {}
+    db_note = en["caption"].get("db_note", True)  # False 면 태그 집계 두 줄을 본문·카드 06 에서 뺀다
     slides = [
         dict(kind="g_cover", chip=cv["chip"], h1=list(cv["headline"]), sub=cv["sub"], dots=dict(cv.get("dots") or {}),
              quote=dict(en=(cv.get("quote") or {}).get("text") or ""), line=cv.get("line") or "", ft_right=src_note, ai=ai,
@@ -342,7 +343,8 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
         *([dict(kind="g_site", corner="Similar cases", heading=s5["heading"], rows=site,
                 ft_right="GRM similar-case search · match labels by code rules", ai=ai)] if site else []),
         dict(kind="g_sim", corner="Database view" if site else "Similar cases",
-             heading="Repeat and prior findings in our database", db=dict(db, cases=[]), lines=db_lines_en(db, topic),
+             heading="Repeat and prior findings in our database" if db_note else "Warning letters citing the same sections",
+             db=dict(db, cases=[]), lines=db_lines_en(db, topic) if db_note else [],
              comment=s5["comment"], terms=terms, keywords=list(en["s05"].get("keywords") or ctx["keywords"]), cfr_rows=db["cfr_rows"],
              map_header=en["s05"].get("map_header") or "Sections this letter cites",
              ft_right=f"GRM findings DB as of {db['measured_on']} · counted directly", ai=ai),
@@ -357,7 +359,7 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     def make(rows: list[dict]) -> str:
         cases = site_lines_en(rows)
         similar_block = [la._norm(cap["similar"]), "", *("\n\n".join(cases).split("\n") if cases else []),
-                         "", *(db_lines_en(db, topic, polite=True) if cap.get("db_note", True) else [])]
+                         "", *(db_lines_en(db, topic, polite=True) if db_note else [])]
         while similar_block and similar_block[-1] == "":
             similar_block.pop()
         t = lg.caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,

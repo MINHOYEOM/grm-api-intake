@@ -246,6 +246,44 @@ class VerifyPublishedSourcesTest(unittest.TestCase):
         row = {"shown": 0, "found": 5, "db_total": 5, "db_ok": 5}
         self.assertEqual(vps.classify(row), "publish-gap")
 
+    # ── 발행 뒤에 늘어난 지적(2026-12-31, 이슈 #2909 7a424b61205a 실측값) ──────────
+    LATE = {"shown": 3, "found": 3, "source_read": True, "db_total": 9, "db_ok": 9, "db_ok_late": 6}
+
+    def test_findings_added_after_publish_are_reported_but_not_a_publish_gap(self):
+        row = {**self.LATE, "id": "wl-1", "date": "2026_12_21", "status": "ok"}
+        row["verdict"] = vps.classify(row)
+        self.assertEqual(row["verdict"], "added-later")
+        self.assertIn("`wl-1`(카드 3·원문 3·DB 공개 9, 발행 뒤 6)", vps.format_report([], [row]))
+
+    def test_late_findings_never_hide_a_real_gap(self):
+        for change in ({"db_ok_late": 5},                    # 발행 전부터 있던 지적 하나가 카드에 없다
+                       {"db_ok_late": 0}, {"db_ok_late": None},
+                       {"shown": 2, "db_ok_late": 7},         # 카드가 원문보다 적다
+                       {"source_read": False},                # 원문을 못 읽었다
+                       {"found": 0}):                         # 원문에서 하나도 못 셌다
+            self.assertEqual(vps.classify({**self.LATE, **change}), "publish-gap", change)
+
+    def test_added_after_publish_uses_korean_date_and_needs_a_readable_date(self):
+        late = vps._added_after_publish
+        self.assertTrue(late("2026-12-27T05:07:56.696651+00:00", "2026_12_21"))
+        self.assertTrue(late("2026-12-21T15:00:00+00:00", "2026_12_21"))       # KST 12-22 00:00
+        self.assertFalse(late("2026-12-21T14:59:59+00:00", "2026_12_21"))      # 발행 당일
+        self.assertFalse(late("2026-12-16T03:17:35Z", "2026_12_21(접힘)"))
+        self.assertFalse(late(None, "2026_12_21"))
+        self.assertFalse(late("2026-12-27T05:07:56+00:00", ""))
+
+    def test_db_counts_split_findings_added_after_publish(self):
+        class Resp:
+            def raise_for_status(self): pass
+            def json(self):
+                return [{"scope_status": "ok", "ingested_at": "2026-12-16T03:17:35+00:00"},
+                        {"scope_status": "ok", "ingested_at": "2026-12-27T05:07:56+00:00"},
+                        {"scope_status": "superseded", "ingested_at": "2026-12-27T05:07:56+00:00"}]
+        state = {"wl-1": {"kind": "wl", "url": "https://x", "date": "2026_12_21"}}
+        with patch.object(vps, "_db_creds", return_value=("https://db", "k")), patch("requests.get", return_value=Resp()):
+            counts = vps._db_scope_counts(state)["wl-1"]
+        self.assertEqual((counts["total"], counts["ok"], counts["ok_late"]), (3, 2, 1))
+
     def test_wl_audit_counts_visible_rows_even_when_metadata_and_source_disagree(self):
         card = {"id": "wl-1", "card_type": "Warning Letter", "deterministic_detail": {
             "type": "wl_violations", "count": 2,

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T08:34:55Z",
+ "generated_at": "2026-12-31T09:07:22Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52935678651,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-31T08:59:44Z",
+    "updatedAt": "2026-12-31T09:06:37Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#3012)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52935678651"
+   },
+   {
+    "databaseId": 52933587757,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T08:43:51Z",
+    "updatedAt": "2026-12-31T08:48:25Z",
+    "headBranch": "automation/findings-refresh-bundle-52927909668",
+    "displayTitle": "chore: refresh findings documents, facets and monthly topics",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52933587757"
+   },
+   {
     "databaseId": 52930807081,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-refresh-bundle-52927909668",
     "displayTitle": "chore: refresh findings documents, facets and monthly topics",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930059178"
-   },
-   {
-    "databaseId": 52930029659,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-31T08:17:40Z",
-    "updatedAt": "2026-12-31T08:29:12Z",
-    "headBranch": "main",
-    "displayTitle": "FDA 자료의 확인을 마친 시각 (migration 250, 미적용) (#3010)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52930029659"
-   },
-   {
-    "databaseId": 52927667451,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-31T08:00:11Z",
-    "updatedAt": "2026-12-31T08:06:58Z",
-    "headBranch": "main",
-    "displayTitle": "linkedin(anatomy): 2026-12-28 사건 해부 슬롯 a1 — 원료 시험 없이 공급업체 시험성적서 의존 (#…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52927667451"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52936674389,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-31T09:06:39Z",
+    "updatedAt": "2026-12-31T09:07:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52936674389"
+   },
+   {
     "databaseId": 52931588914,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52922982340"
-   },
-   {
-    "databaseId": 52910582574,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T05:43:49Z",
-    "updatedAt": "2026-12-31T05:44:15Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52910582574"
    }
   ],
   "grm-findings-translate-apply.yml": [

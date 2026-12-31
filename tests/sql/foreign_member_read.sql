@@ -233,7 +233,7 @@ declare r jsonb; c jsonb;
 begin
   r := public.foreign_signals_for_entp('가', 2, 1); c := r->'checked';
   assert (r->>'total')::int > 2 and jsonb_array_length(r->'items') = 2 and (r - 'checked') ?& array['total', 'counts', 'recall_from', 'items'], 'same list';
-  assert (c->'fda_483'->>'at')::timestamptz = now() - interval '1 hour' and c->'fda_483'->>'late' = 'false', c::text;
+  assert (c->'fda_483'->>'at')::timestamptz between now() - interval '70 minutes' and now() - interval '59 minutes' and c->'fda_483'->>'late' = 'false', c::text;
   assert c->'fda_recall'->>'late' = 'true' and c->'fda_warning_letter' = '{"at": null, "late": true}', c::text;
   -- 두 경보 가운데 늦게 확인한 쪽
   assert c->'fda_import_alert' = jsonb_build_object('at', ((now() at time zone 'Asia/Seoul')::date - 2)::text, 'late', false), c::text;

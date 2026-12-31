@@ -65,6 +65,11 @@ def run(health: Any, store: Any, *, apply: bool) -> dict[str, str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("health")
     ap.add_argument("--apply", action="store_true")

@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 WORKFLOW_PATH = ".github/workflows/grm-ci.yml"
-GUARDED = (WORKFLOW_PATH, "ci_inherit.py", "ci_shard.py", "ci_network_guard.py",
+GUARDED = (WORKFLOW_PATH, "ci_inherit.py", "ci_quick.py", "ci_shard.py", "ci_network_guard.py",
            ".github/actions/setup-ocr/action.yml")
 MAX_AGE = dt.timedelta(hours=24)
 MAIN_PAGE = 60   # 마지막 전체 실행을 찾으려고 거슬러 보는 main 실행 수

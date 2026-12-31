@@ -1,0 +1,12 @@
+{#- 회원 마이페이지(회사 등록·제품·시그널) — GRM_MEMBER_COMPANY 가 켜진 빌드에서만 me.html 대신 쓴다.
+    기존 구역은 me.html 그대로 두고 member-company.js 가 탭 안으로 옮긴다. 문구는 그 스크립트의 T(국문, 영문)에 있다. -#}
+{% extends "me.html" %}
+{% block content %}
+{% for name, ver in member_assets if name.endswith(".css") %}<link rel="stylesheet" href="/assets/{{ name }}?v={{ ver }}">{% endfor %}
+{{ super() }}
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+{% for name, ver in member_assets if name.endswith(".js") %}<script src="/assets/{{ name }}?v={{ ver }}" defer></script>
+{% endfor %}
+{% endblock %}

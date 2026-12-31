@@ -130,6 +130,30 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class PrivacyCompanyNoticeTest(unittest.TestCase):
+    """[2026-12-30 · 대표 승인] 회사 등록 정보의 계정 저장 예고 — 시행 전에는 맨 위 예고만, 본문은 지금 방침 그대로.
+
+    방침이 '중요한 변경은 30일 전 공지'를 약속한다. 예고가 떠 있는 동안 배포 스위치를 서버 저장(1)으로 켜면
+    '그 전까지는 서버에 저장하지 않는다'가 거짓이 된다 — 시행일 전에는 local 만 쓴다."""
+
+    def test_notice_only_until_effective_date(self):
+        for stem, notice, off, word, mail in (
+                ("privacy_ko", "개정 예고: 2027년 1월 29일부터", "그 전까지는 서버에 저장하지 않고", "회사 등록",
+                 ("알림 메일(선택)", "언제든 끌 수 있습니다", "1년이 지나면 지우며", "Brevo의 이전 항목")),
+                ("privacy_en", "Notice of change: from January 29, 2027", "Until then we do not store it on our servers", "company registration",
+                 ("Alert emails (optional)", "turn them off at any time", "deleted after one year", "transferred to Brevo"))):
+            _t, lead, secs = render.render_about_html((render.LEGAL_DIR / f"{stem}.md").read_text(encoding="utf-8"))
+            self.assertIn(notice, str(lead), stem)
+            self.assertIn(off, str(lead), stem)
+            self.assertEqual(str(lead).count("<li>"), 4, stem)
+            for said in mail:                                  # 알림 메일의 목적·보관·이전도 예고에 있다
+                self.assertIn(said, str(lead), stem)
+            for gone in ("처리 상태", "메모", "handling status", "notes"):   # 화면에서 받지 않는 것은 예고하지 않는다
+                self.assertNotIn(gone, str(lead), stem)
+            for s in secs:
+                self.assertNotIn(word, str(s["body"]).lower(), stem)
+
+
 class TermsChangeNoticeTest(unittest.TestCase):
     """[2026-12-22 · 대표 승인] WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 — 시행 전에는 예고만 한다.
 

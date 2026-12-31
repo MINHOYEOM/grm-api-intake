@@ -149,9 +149,9 @@ def resolve_today(env: dict[str, str] | None = None) -> dt.date:
     return dt.datetime.now(KST).date()
 
 
-def _get(url: str, timeout: float):
+def _get(url: str, timeout: float, headers: dict[str, str] | None = None):
     try:
-        return requests.get(url, timeout=timeout), None
+        return requests.get(url, timeout=timeout, **({"headers": headers} if headers else {})), None
     except requests.exceptions.RequestException as exc:  # pragma: no cover - network edge
         return None, exc
 
@@ -471,6 +471,76 @@ def check_findings_similar_cache_fresh(name: str, base_url_norm: str | None, ano
     return CheckResult(name, "ok", elapsed, detail)
 
 
+# 로그인 점검에 쓰는 가짜 표. 모양은 맞지만 발급된 적이 없다 — 회원 주소·비밀번호·회원 자료를 쓰지 않는다.
+LOGIN_FAKE_TOKEN = "grmprobe0000"
+
+
+def check_login(name: str, base_url_norm: str | None, anon_key: str, timeout: float) -> CheckResult:
+    """로그인 서버가 살아 있고 회원 DB 까지 닿는지 본다. 메일이 나가는 길(가입·재설정)은 부르지 않는다.
+
+    ① 공개 설정에서 이메일 로그인이 켜져 있는지 ② 가짜 로그인 표를 내면 '그런 표 없음'(400)이 오는지.
+    ②의 답은 DB 를 찾아봐야 나온다. 실제 비밀번호 로그인은 시험하지 않는다.
+    """
+    first = _check_login_once(name, base_url_norm, anon_key, timeout)
+    if first.status != "fail" or base_url_norm is None or not anon_key:
+        return first
+    time.sleep(RETRY_SLEEP_S)
+    second = _check_login_once(name, base_url_norm, anon_key, timeout)
+    if second.status != "fail":
+        return CheckResult(name, second.status, second.elapsed_s, f"재시도 통과({second.detail}) · 1차 {first.detail}")
+    return CheckResult(name, "fail", second.elapsed_s, f"{first.detail} · 재시도도 {second.detail}")
+
+
+def _check_login_once(name: str, base_url_norm: str | None, anon_key: str, timeout: float) -> CheckResult:
+    if base_url_norm is None or not anon_key:
+        return CheckResult(name, "warn", 0.0, "SUPABASE_URL 또는 SUPABASE_ANON_KEY 미설정 — 확인하지 못함")
+    headers = {"apikey": anon_key, "Content-Type": "application/json"}
+
+    def body(resp: Any) -> dict[str, Any]:
+        try:
+            data = json.loads(resp.text)
+        except ValueError:
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    resp, err = _get(f"{base_url_norm}/auth/v1/settings", timeout, {"apikey": anon_key})
+    if err is not None:
+        return CheckResult(name, "fail", 0.0, f"설정 요청 실패: {type(err).__name__}")
+    if resp.status_code != 200:
+        return CheckResult(name, "fail", _resp_elapsed(resp), f"설정 HTTP {resp.status_code}")
+    if (body(resp).get("external") or {}).get("email") is not True:
+        return CheckResult(name, "fail", _resp_elapsed(resp), "이메일 로그인이 꺼져 있음")
+    resp, err = _post(f"{base_url_norm}/auth/v1/token?grant_type=refresh_token", headers,
+                      {"refresh_token": LOGIN_FAKE_TOKEN}, timeout)
+    if err is not None:
+        return CheckResult(name, "fail", 0.0, f"확인 요청 실패: {type(err).__name__}")
+    elapsed, code = _resp_elapsed(resp), body(resp).get("error_code")
+    if resp.status_code == 400 and code == "refresh_token_not_found":
+        return CheckResult(name, "ok", elapsed, "로그인 서버와 회원 DB 응답 확인")
+    if resp.status_code in (400, 429):   # 서버는 답했다. 답의 모양이 바뀌었거나 요청이 몰린 것이라 멈춤으로 보지 않는다.
+        return CheckResult(name, "warn", elapsed, f"HTTP {resp.status_code} — 회원 DB 응답은 확인하지 못함")
+    return CheckResult(name, "fail", elapsed, f"HTTP {resp.status_code}")
+
+
+# 방문자가 겪는 멈춤으로 보는 점검. 여기 없는 점검(파일·표지·자료 신선도)이 실패하면 할 일로만 남는다.
+STOP_CHECKS = {
+    "site": ("GET / (ko)", "GET /en/ (en)", "GET /findings/", "최신 브리프 GET "),
+    "search": ("RPC findings_search(", "RPC findings_stats"),
+    "login": ("로그인",),
+}
+
+
+def stop_areas(checks: list[CheckResult]) -> list[str]:
+    failed = [c.name for c in checks if c.status == "fail"]
+    return [area for area, names in STOP_CHECKS.items() if any(n.startswith(names) for n in failed)]
+
+
+def checked_areas(checks: list[CheckResult]) -> list[str]:
+    """이번 실행에서 정말 확인한 영역. 로그인은 '확인하지 못함'(warn)이면 넣지 않는다."""
+    return [area for area, names in STOP_CHECKS.items()
+            if (mine := [c for c in checks if c.name.startswith(names)]) and not (area == "login" and any(c.status == "warn" for c in mine))]
+
+
 def _overall_status(checks: list[CheckResult]) -> str:
     if any(c.status == "fail" for c in checks):
         return "fail"
@@ -580,6 +650,9 @@ def run_probe(*, base_url: str, supabase_url: str, anon_key: str, today: dt.date
         "RPC 유사 사례 캐시 신선도(findings_similar_cache_status)", base_norm, anon_key, timeout,
         service_key=service_key))
 
+    # 7) 로그인
+    checks.append(check_login("로그인", base_norm, anon_key, timeout))
+
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": dt.datetime.now(KST).isoformat(),
@@ -588,6 +661,8 @@ def run_probe(*, base_url: str, supabase_url: str, anon_key: str, today: dt.date
         "finding_id": finding_id,
         "similar_probe_finding_id": similar_id,
         "overall": _overall_status(checks),
+        "stop_areas": stop_areas(checks),
+        "checked_areas": checked_areas(checks),
         "checks": [c.to_dict() for c in checks],
     }
 

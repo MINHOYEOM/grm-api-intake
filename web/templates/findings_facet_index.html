@@ -6,7 +6,8 @@
     닿는 경로가 없다. 축마다 색인을 두어 **내부 링크로도 닿게** 한다(내부 링크가 곧 색인
     경로다 — 용어사전 낱개 페이지와 같은 판단).
 
-    제외 항목도 숨기지 않고 사유와 함께 밝힌다. 상한을 조용히 걸면 "전부 다뤘다"로 읽힌다. -#}
+    따로 페이지가 없는 항목도 숨기지 않고 이름과 건수를 밝힌다(누르면 검색 결과). 상한을 조용히
+    걸면 "전부 다뤘다"로 읽힌다. -#}
 <style>
   .fi-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .fi-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
@@ -56,7 +57,7 @@
     {% if excluded %}
     <div class="fi-tail">
       <p class="fi-tail-h">{{ _('여기에 없는 것') }}</p>
-      <p class="fi-tail-p">{% for ex in excluded %}{{ _("{key} {n}건({reason})", key=ex.key or _("국가 미상"), n="{:,}".format(ex.findings), reason=ex.reason) }}{% if not loop.last %} · {% endif %}{% endfor %}. {{ _('표본이 적은 항목은 별도 페이지를 만들지 않지만 <a href="{href}">지적사항 검색</a>에서는 모두 찾아보실 수 있습니다.', href=rel_root ~ "findings/") }}</p>
+      <p class="fi-tail-p">{% for ex in excluded %}{% if ex.query %}<a href="{{ rel_root }}findings/index.html?{{ ex.query }}">{{ _("{name} {n}건", name=ex.name, n="{:,}".format(ex.findings)) }}</a>{% else %}{{ _("{name} {n}건", name=ex.name, n="{:,}".format(ex.findings)) }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
     </div>
     {% endif %}
   </div>

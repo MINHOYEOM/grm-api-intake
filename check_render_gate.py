@@ -6,8 +6,8 @@
 (`MISSING_DEFICIENCY_KO`·`MISSING_DETAIL_KO`)로 빌드를 막았다. 교열 코드 검사는 이 게이트를 돌리지 않아
 통과 → Notion `CONSUMED` → 백업 미발동 → 발행 워크플로가 렌더에서 멈추는 길이 열려 있었다.
 
-판정은 render.py 의 검사 함수 네 개를 그대로 쓴다(두 벌 금지): 483 관찰 국문·WL 위반항목 국문·
-WHOPIR 국문·영문 사실 칸.
+판정은 render.py 의 검사 함수 다섯 개를 그대로 쓴다(두 벌 금지): 483 관찰 국문·WL 위반항목 국문·
+WHOPIR 국문·영문 사실 칸·지적 건수.
 exit 0 = 통과, 1 = 위반(메시지는 stdout — 첫 줄 요약, 이어서 카드 id 목록·위반 예시), 2 = 입력 오류.
 """
 from __future__ import annotations
@@ -27,6 +27,7 @@ CHECKS = (
     ("WL 위반항목 국문", "validate_wl_violations"),
     ("WHOPIR 국문", "validate_whopir_ko"),
     ("영문 사실 칸", "validate_brief_en_facts"),
+    ("지적 건수", "validate_finding_totals"),
 )
 _CARD_RE = re.compile(r"card ([^ /]+)")
 

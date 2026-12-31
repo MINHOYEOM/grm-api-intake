@@ -6,6 +6,9 @@
   (4) 받는 사람 = 수신거부 아님 ∧ 뉴스레터 리스트에 있음 ∧ 그 리스트를 해지하지 않음.
   (5) 메일에 지적 본문이 없고, 영문 메일은 영어 문서만, 상한 넘는 건은 건수로만.
 """
+import contextlib
+import io
+import json
 import pathlib
 import sys
 import unittest
@@ -129,7 +132,8 @@ class RunTest(unittest.TestCase):
     def test_dry_run_reads_only(self):
         rep, calls = self._run(send=False)
         self.assertEqual(calls, {"mail": [], "record": []})
-        self.assertEqual(rep["clauses"][0]["would_send"], [svc.mask_email("a@x.com")])
+        self.assertEqual(rep["clauses"][0]["would_send"], 1)
+        self.assertNotIn("@", json.dumps(rep, ensure_ascii=False))
 
     def test_send_records_once(self):
         rep, calls = self._run(send=True)
@@ -154,6 +158,16 @@ class WorkflowSwitchTest(unittest.TestCase):
         self.assertIn("vars.GRM_CLAUSE_WATCH_SEND", wf)
         self.assertIn("default: 'true'", wf)
         self.assertEqual(wf.count("--send"), 1)
+
+
+class CrashNoteTest(unittest.TestCase):
+    def test_unexpected_error_keeps_only_type_and_place(self):
+        out = io.StringIO()
+        with mock.patch.object(svc, "run", side_effect=ValueError("someone@corp.example")), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            self.assertEqual(svc.main([]), 1)
+        self.assertIn("ValueError", out.getvalue())
+        self.assertNotIn("someone", out.getvalue())
 
 
 if __name__ == "__main__":

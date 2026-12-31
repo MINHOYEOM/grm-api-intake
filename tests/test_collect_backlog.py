@@ -211,6 +211,29 @@ class FieldContractResolveTest(unittest.TestCase):
         self.assertEqual(keys[0]["resolved_by"], "field_contract_out_of_scope")
 
 
+class WindowResolveTest(unittest.TestCase):
+    """OCR 상한은 문서 번호 없이 창만 남긴다(12-03 창이 25일째 열려 있었다)."""
+    WIN = [{"source": "fda483_ocr", "item_key": "window:2026-12-03..2026-12-03", "kind": "window",
+            "window_start": "2026-12-03", "window_end": "2026-12-03"}]
+
+    def _on(self, day, doc, **kw):
+        return {**r483(doc, **kw), "collected_at": f"{day}T00:10:00+09:00"}
+
+    def test_closes_only_when_every_document_of_the_day_is_settled(self):
+        full, blank = self._on("2026-12-03", "fda483-1"), self._on("2026-12-03", "fda483-2", body="")
+        other_day = self._on("2026-12-04", "fda483-3", body="")
+        keys, left = fc.window_resolutions([full, other_day], {}, self.WIN)
+        self.assertEqual([k["item_key"] for k in keys], ["window:2026-12-03..2026-12-03"])
+        self.assertEqual(left, {})
+        keys, left = fc.window_resolutions([full, blank], {}, self.WIN)
+        self.assertEqual((keys, left), ([], {"window:2026-12-03..2026-12-03": ["fda483-2"]}))
+
+    def test_no_document_or_other_source_never_closes(self):
+        self.assertEqual(fc.window_resolutions([self._on("2026-12-04", "fda483-3")], {}, self.WIN), ([], {}))
+        wl = [{**self.WIN[0], "source": "wl"}]
+        self.assertEqual(fc.window_resolutions([self._on("2026-12-03", "fda483-1")], {}, wl), ([], {}))
+
+
 class _Refill:
     """자동 메움 한 회차를 이월 대기열과 함께 돌린다(FakeStore 를 정본으로)."""
 

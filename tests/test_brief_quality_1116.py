@@ -146,7 +146,7 @@ class DeepRenderTest(unittest.TestCase):
 
     def test_483_preview_hint_omits_empty_sections(self):
         hint = render._deep_preview(DA_483_EMPTY)
-        self.assertEqual(hint, "위반 1건")
+        self.assertEqual(hint, "")            # 건수는 원문에서 센 값(_deep_count)만 붙는다
 
     def test_wl_korean_headings(self):
         b = self._block("회사는 기준일탈(OOS)")

@@ -66,6 +66,25 @@ jobs:
           set -euo pipefail
           python site_probe.py --output probe_report.json | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # 아래 세 단계의 성공 = 그 서비스를 이번에 확인했다(열려 있든 멈췄든). 운영 센터의 '마지막 확인'이 이 이름을 읽는다
+      # (web/ops_alarm_sync.py CHECKS). 점검이 보고서를 못 남기고 죽으면 셋 다 건너뛴다.
+      - name: Read which services were checked
+        id: checked
+        if: ${{ !cancelled() && steps.probe.outcome != 'skipped' }}
+        run: |
+          if [ -s probe_report.json ]; then
+            echo "areas=$(python -c 'import json; print(" ".join(json.load(open("probe_report.json", encoding="utf-8"))["checked_areas"]))')" >> "$GITHUB_OUTPUT"
+          fi
+      - name: "확인함: site"
+        if: ${{ !cancelled() && contains(steps.checked.outputs.areas, 'site') }}
+        run: "true"
+      - name: "확인함: search"
+        if: ${{ !cancelled() && contains(steps.checked.outputs.areas, 'search') }}
+        run: "true"
+      - name: "확인함: login"
+        if: ${{ !cancelled() && contains(steps.checked.outputs.areas, 'login') }}
+        run: "true"
+
       # 스케줄 실패만 이슈로(디스패치 실패는 사람이 보고 있다). 제목 고정 + 20h 코멘트
       # 스로틀(grm-db-backup.yml 과 같은 관례). 본문은 probe_report.json 의 fail 행만 뽑는다.
       - name: Surface scheduled failure
@@ -79,9 +98,11 @@ jobs:
             const title = '사이트 합성 점검 실패';
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
 
+            let stops = [];
             let failLines = ['(probe_report.json 을 읽지 못함 — Actions 로그 참조)'];
             try {
               const report = JSON.parse(fs.readFileSync('probe_report.json', 'utf8'));
+              stops = report.stop_areas || [];
               const failing = (report.checks || []).filter((c) => c.status === 'fail');
               if (failing.length > 0) {
                 failLines = failing.map(
@@ -101,6 +122,8 @@ jobs:
               '',
               '확인 순서: ① Cloudflare Pages 배포 상태 ② Supabase 프로젝트 상태(일시정지?) '
                 + '③ RPC 지연은 079/068 마이그레이션 이력 참조.',
+              '',
+              `<!-- grm-stop: ${stops.join(' ')} -->`,   // 운영 센터 빨간 띠(web/ops_alarm_sync.py)
             ].join('\n');
 
             const { data: open } = await github.rest.issues.listForRepo({
@@ -113,6 +136,8 @@ jobs:
               });
               return;
             }
+            // 멈춘 영역은 날마다 바뀔 수 있어 본문은 늘 최신으로 둔다(댓글은 20시간에 한 번).
+            await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
             const { data: comments } = await github.rest.issues.listComments({
               owner, repo, issue_number: existing.number, per_page: 100,
             });

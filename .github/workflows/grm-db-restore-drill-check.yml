@@ -1,0 +1,32 @@
+name: GRM DB Restore Drill Check
+# 되살리기 연습 도구(db_restore_drill.py)를 지어낸 자료와 진짜 임시 Postgres 로 돌리고, 일부러 깨뜨려 잡는지 본다.
+# 비밀값·운영 DB 를 쓰지 않는다. 실제 연습은 grm-db-restore-drill.yml(수동).
+on:
+  pull_request:
+    paths:
+      - 'db_restore_drill.py'
+      - 'db_backup_verify.py'
+      - 'db_backup_cron.py'
+      - 'tests/db_restore_drill_selftest.py'
+      - '.github/workflows/grm-db-restore-drill.yml'
+      - '.github/workflows/grm-db-restore-drill-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IMAGE: pgvector/pgvector@sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: docker pull --quiet "$IMAGE"
+      - name: Restore made-up backups and break them on purpose
+        run: python tests/db_restore_drill_selftest.py

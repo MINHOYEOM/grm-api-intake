@@ -518,7 +518,7 @@ def main(argv: "list[str] | None" = None) -> int:
         cid = sender.create_campaign(name=f"{name} [TEST]", subject=final["subject"], html=final["html"],
                                      list_ids=list_ids, sender_name=sender_name, sender_email=sender_email)
         sender.send_test(cid, emails)
-        print(f"테스트 발송 완료(캠페인 {cid}) → {newsletter.mask_emails(emails)}")
+        print(f"테스트 발송 완료(캠페인 {cid}) → {newsletter.people_count(emails)}")
         return 0
     existing = sender.find_campaign(name)
     if existing and existing.get("status", "").lower() in newsletter._DISPATCHED_STATUSES:

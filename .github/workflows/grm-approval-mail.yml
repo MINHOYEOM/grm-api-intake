@@ -6,7 +6,7 @@ name: GRM Approval Mail
 #
 # ## 안전 장치
 #  - 기본은 dry-run. 저장소 변수 `GRM_APPROVAL_MAIL_ENABLED=true` 일 때만 실발송(대표 승인 후 켠다).
-#  - 수신자는 변수 `GRM_APPROVAL_MAIL_TO` 한 곳(주소 1개가 아니면 거부). 입력으로 바꿀 수 없다.
+#  - 수신자는 비밀값 `GRM_APPROVAL_MAIL_TO`(없으면 같은 이름의 변수) 한 곳(주소 1개가 아니면 거부). 입력으로 바꿀 수 없다.
 #  - 중복 방지 = PR 숨김 표식 댓글(발송 성공 후 기록) + 브랜치별 concurrency 직렬화.
 #  - 실패(Brevo 오류·변수 누락)는 스텝 실패로 남는다.
 #  - 링크는 /admin/ 뿐 — 메일만으로는 승인되지 않는다.
@@ -57,7 +57,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           DISPATCH_DRY: ${{ github.event.inputs.dry_run }}
           ENABLED: ${{ vars.GRM_APPROVAL_MAIL_ENABLED }}
-          GRM_APPROVAL_MAIL_TO: ${{ vars.GRM_APPROVAL_MAIL_TO }}
+          GRM_APPROVAL_MAIL_TO: ${{ secrets.GRM_APPROVAL_MAIL_TO || vars.GRM_APPROVAL_MAIL_TO }}
           NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
           GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME }}
           GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}

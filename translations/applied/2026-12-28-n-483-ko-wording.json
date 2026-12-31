@@ -1,0 +1,605 @@
+[
+ {
+  "finding_id": "finding-6fab8b90d2ceffd10f5fc16b",
+  "kind": "restore",
+  "finding_text_old_md5": "94f2c1a05ac2e1a238d5e87b0b723e21",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not i nclude adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-70f4454a46579f536b8a601e",
+  "kind": "restore",
+  "finding_text_old_md5": "53c6e492aa14b703e0209ffdf5d06b9b",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-710a652d3aaecfedf761fb4b",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7120d171b52beb68d0b9c57b",
+  "kind": "restore",
+  "finding_text_old_md5": "67079c5cda795b9c78819703ebb7956c",
+  "expected_ko_md5": "31839b65457b65556603e3e7d184b74d",
+  "finding_text": "Control procedmes are not established which monitor the output and validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 산출물을 모니터링하고 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-713da8bc33791e8b8a2be07a",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-71d718b0517af2bd5d683a4e",
+  "kind": "restore",
+  "finding_text_old_md5": "b86736da51ae6a357a196d4eaa123082",
+  "expected_ko_md5": "9c0e8664656d6c31af9d1cda7745a9b3",
+  "finding_text": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-729eae3f43394a4df208fce0",
+  "kind": "restore",
+  "finding_text_old_md5": "3ace3367133a16ec2ffaa2cda1604b24",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile do not include validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-73b16a42920f6e7a47fd7470",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-771a7ec2e87a03cc3b94bf1b",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-786edb6b9fec72a23d9242d1",
+  "kind": "restore",
+  "finding_text_old_md5": "bc72379b2fab50bb56fd2c3f3c44f62c",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile do not include adequate validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-79d90be653d7af3c9c830884",
+  "kind": "restore",
+  "finding_text_old_md5": "412d3c1d0fe35a6aed269be5207b4aff",
+  "expected_ko_md5": "12009e3e7cef1ba146e2ca77410ec869",
+  "finding_text": "Deviations from writtm spccificIItious .-e DOt justi1icd.",
+  "finding_text_ko": "서면 규격으로부터의 일탈이 정당화되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7ac945db015e6d74e67e1f1c",
+  "kind": "restore",
+  "finding_text_old_md5": "b204f19fc22525e7c108cdae52fe7121",
+  "expected_ko_md5": "d315b5f3e77121f3c6b0956309fc9a71",
+  "finding_text": "Deviations from written production and process control procedures are not justified.",
+  "finding_text_ko": "서면 생산 및 공정관리 절차로부터의 일탈이 정당화되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7c403310aeb0f584823ed596",
+  "kind": "restore",
+  "finding_text_old_md5": "292a4b8818dee08cafc2bd870965237b",
+  "expected_ko_md5": "5dd5fd972d1c5c0132c3aa98230626d8",
+  "finding_text": "Reports of anaJysis from component suppliers are accepted in lieu of testing each component for conformity with all appropriate written specifications, without establishing the reliability of the supplier's analyses through appropriate validation of the supplier's test results at appropriate intervals.",
+  "finding_text_ko": "원자재 공급업체의 분석 보고서가, 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 분석 신뢰성을 확립하지 않은 채, 각 원자재가 모든 적절한 서면 규격에 부합하는지 시험하는 것을 대신해 수용되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7c5000947d9016037e49bb8d",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7d4461324d18e61bac11bafe",
+  "kind": "restore",
+  "finding_text_old_md5": "c3125e8054f28666152d9ca1360a98a8",
+  "expected_ko_md5": "5dd5fd972d1c5c0132c3aa98230626d8",
+  "finding_text": "Reports of analysis from component suppliers are accepted in lieu o f testing each component for conformity with all appropriate written specifications, without establishing the reliability of the supplier's analyses through appropriate validatio n of the supplier's test results at appropriate intervals.",
+  "finding_text_ko": "원자재 공급업체의 분석 보고서가, 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 분석 신뢰성을 확립하지 않은 채, 각 원자재가 모든 적절한 서면 규격에 부합하는지 시험하는 것을 대신해 수용되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7e0365e2fffce9c18bbdba90",
+  "kind": "restore",
+  "finding_text_old_md5": "fc938370bd71ab37f8be660fe09d4f58",
+  "expected_ko_md5": "12009e3e7cef1ba146e2ca77410ec869",
+  "finding_text": "Deviations from written specifications are not justified.",
+  "finding_text_ko": "서면 규격으로부터의 일탈이 정당화되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7e3c2caf89bd5eb91713516b",
+  "kind": "restore",
+  "finding_text_old_md5": "365a492c0f27946c730dc3ea38f724a3",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization proces.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7f2f071362d8275ce6d3f0c5",
+  "kind": "restore",
+  "finding_text_old_md5": "edf62990469854dd44941089003e1777",
+  "expected_ko_md5": "9c0e8664656d6c31af9d1cda7745a9b3",
+  "finding_text": "Control procedures ,are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-808f9ee0138f0f31632c9b4e",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-80acf04f0e83f9b332cd527e",
+  "kind": "restore",
+  "finding_text_old_md5": "c694d0eb68160259660465e1071a045d",
+  "expected_ko_md5": "ab650bd957a87af2035df5494903a027",
+  "finding_text": "The following discrepancies were noted during the review of production activities:",
+  "finding_text_ko": "생산 활동을 검토하는 동안 다음과 같은 불일치가 확인되었다:",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-82655f30c19586190d8cf216",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-83433d66835f8580a8930956",
+  "kind": "restore",
+  "finding_text_old_md5": "53c6e492aa14b703e0209ffdf5d06b9b",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-85264b63ce5fb1267ff784c8",
+  "kind": "restore",
+  "finding_text_old_md5": "b01ec8c4d853534eaf8bd0923fbed468",
+  "expected_ko_md5": "3d671d2bb5a158e6a191e8918b00840c",
+  "finding_text": "A review of Biological Product Deviations (those deviations which are filed with the FDA because nsuitable blood products were released) for the period 12/30/01 through 6/1/02 identified approximately 35 occurrences fin which blood products were released.",
+  "finding_text_ko": "2001년 12월 30일부터 2002년 6월 1일까지의 생물학적 제제 일탈(Biological Product Deviation, 부적합 혈액제제가 출하되어 FDA에 보고된 일탈)을 검토한 결과, 혈액제제가 출하된 사례가 약 35건 확인되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-85327ba014dc8bc1f80b0d1a",
+  "kind": "restore",
+  "finding_text_old_md5": "20d2463658d55e0f3caff9d8fa957399",
+  "expected_ko_md5": "e0c4b6cf0d6543139f24b7b6bdef02c5",
+  "finding_text": "Reports of analysis from component suppliers are accepted in lieu of testing each component for conformity with all appropriate written specifications, without performing at least one specific identity test on each component and establishing the reliability of the supplier's analyses through appropliate validation of the supplier's test results at appropriate intervals.",
+  "finding_text_ko": "원자재 공급업체의 분석 보고서가, 각 원자재에 대해 최소 1개의 특정 확인시험을 수행하지 않고 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 분석 신뢰성을 확립하지 않은 채, 각 원자재가 모든 적절한 서면 규격에 부합하는지 시험하는 것을 대신해 수용되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8588fcce3de36074935a05df",
+  "kind": "restore",
+  "finding_text_old_md5": "b86736da51ae6a357a196d4eaa123082",
+  "expected_ko_md5": "9c0e8664656d6c31af9d1cda7745a9b3",
+  "finding_text": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-85fe59b833a586b78066925b",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8628180c005715e7a2335895",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-871765fd76bd06d18752f884",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-89841347c2a580d4a73f28b1",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8af3f144ea57e7c40cf6704e",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8d24e99c17bb4ce4917f6bbd",
+  "kind": "restore",
+  "finding_text_old_md5": "5d8ebe2f7206abf51090a469b9680d90",
+  "expected_ko_md5": "31839b65457b65556603e3e7d184b74d",
+  "finding_text": "Control procedures are not established which monitor the output and validate the perfonnance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 산출물을 모니터링하고 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8d9815b5a4b6e7ddc0b0f009",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8e1442295bf6855843855a13",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8e299fdc36aec57bdcbeffda",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8eec52a8846656ea710f3505",
+  "kind": "restore",
+  "finding_text_old_md5": "6f9092aff10cc81b99756421a9882df6",
+  "expected_ko_md5": "e0c4b6cf0d6543139f24b7b6bdef02c5",
+  "finding_text": "Reports of analysis from component suppliers are accepted in lieu of testing each component for conformity with all appropriate written specifications, without performing at least one specific identity test on each component and establishing the reliability of the supplier's analyses through appropriate validation of the supplier's test results at appropriate intervals.",
+  "finding_text_ko": "원자재 공급업체의 분석 보고서가, 각 원자재에 대해 최소 1개의 특정 확인시험을 수행하지 않고 적절한 간격으로 공급업체 시험 결과를 적절히 밸리데이션하여 분석 신뢰성을 확립하지 않은 채, 각 원자재가 모든 적절한 서면 규격에 부합하는지 시험하는 것을 대신해 수용되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8fb10ea9ffc8aa0beed841d8",
+  "kind": "restore",
+  "finding_text_old_md5": "3ace3367133a16ec2ffaa2cda1604b24",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile do not include validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-92351b91b316e0a7cca29115",
+  "kind": "restore",
+  "finding_text_old_md5": "a8056ab2c20642b9719ff160e42b975c",
+  "expected_ko_md5": "65fe95ba28e54a1196ec1634eaf0ac41",
+  "finding_text": "Establishment of the reliability of the component supplier's report of analyses is deficient in that the test results are not appropriately validated at appropriate intervals.",
+  "finding_text_ko": "원자재 공급업체 분석 보고서의 신뢰성 확립이 미흡했으며, 시험 결과가 적절한 간격으로 적절히 밸리데이션되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9339d8e7a77a7b74f0775341",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9452963e3a51d07f063baad2",
+  "kind": "restore",
+  "finding_text_old_md5": "c64e4a9b1ddcb7798b7d4bcff17ec2b1",
+  "expected_ko_md5": "944a60b9e7c177e3d6776f540bc0a054",
+  "finding_text": "Process validation procedures do not ensure the integrity of process validation, and the quality unit does not retain the authority to accept or reject batches conducted in accordance with process validation.",
+  "finding_text_ko": "공정 밸리데이션 절차가 공정 밸리데이션의 완전성을 보장하지 않았고, 품질부서는 공정 밸리데이션에 따라 수행된 배치를 승인하거나 부적합 처리할 권한을 보유하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-976c71adac3c33e76ca57a45",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-977877a6de1416e7ffb22c8e",
+  "kind": "restore",
+  "finding_text_old_md5": "b43331c0e02e8da377cfd493c7c27883",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "I Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-97dbff9383223c8db2b8d11d",
+  "kind": "restore",
+  "finding_text_old_md5": "b86736da51ae6a357a196d4eaa123082",
+  "expected_ko_md5": "9c0e8664656d6c31af9d1cda7745a9b3",
+  "finding_text": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9804676874f0c3d914146b80",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-990ab3d5301120827ffba483",
+  "kind": "restore",
+  "finding_text_old_md5": "b86736da51ae6a357a196d4eaa123082",
+  "expected_ko_md5": "9c0e8664656d6c31af9d1cda7745a9b3",
+  "finding_text": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9b21f951a30cb1b0e28386dc",
+  "kind": "restore",
+  "finding_text_old_md5": "4a5f8d9595221d450991b5f095d501c2",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbilogical contamination of drug products purporting to be sterile do not include a dequate validation of th e sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9d5b9702ecbfb2ef9704aced",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9e525d8509555c37e02e26c7",
+  "kind": "restore",
+  "finding_text_old_md5": "7cea07c46e55fd6fe7871b2c68612959",
+  "expected_ko_md5": "551404f95fbac490f7850a06ac75741c",
+  "finding_text": "Drug product containers and closures were not sterilized and processed to remove pyrogenic properties to assure t hat they are suitable for their intended use using a validated process.",
+  "finding_text_ko": "의약품 용기와 마개를 의도된 용도에 적합하도록 밸리데이션된 공정으로 멸균하고 발열성 물질을 제거하는 처리를 하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9fa8f0892ec856de38590cf7",
+  "kind": "restore",
+  "finding_text_old_md5": "b9ce17feb73e559209ffed2adfcc0d90",
+  "expected_ko_md5": "55670373be613abf1a72432911b31d47",
+  "finding_text": "Deviations from written laboratory mechanisms are not recorded.",
+  "finding_text_ko": "서면 실험실 체계로부터의 일탈이 기록되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a137f6d6bc71133f93d04042",
+  "kind": "restore",
+  "finding_text_old_md5": "acf96558ce923ce79c5da977b29c920c",
+  "expected_ko_md5": "12009e3e7cef1ba146e2ca77410ec869",
+  "finding_text": "Deviations from written specifications arc not justified.",
+  "finding_text_ko": "서면 규격으로부터의 일탈이 정당화되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a2a3657928b33761e3c32370",
+  "kind": "restore",
+  "finding_text_old_md5": "b1b7786aa36dac67dc11af9311e3bad1",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not includ e adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a2ef0cb443643dcd2673978c",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a3420568cc02bb9557f91d11",
+  "kind": "restore",
+  "finding_text_old_md5": "f361184d52c7f7284ce718d9d2b5216a",
+  "expected_ko_md5": "9c0e8664656d6c31af9d1cda7745a9b3",
+  "finding_text": "Control procedures are not established which validate the performance ofthose manufacturing processes that may be responsible for causing variability in the characteristics ofin-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a48f1478237e055608bdd8eb",
+  "kind": "restore",
+  "finding_text_old_md5": "6eaf2b58d329f08e776d9e9c09487a61",
+  "expected_ko_md5": "0d122f4c32bd4bd87732f3a1fc567d37",
+  "finding_text": "Your firm's quality unit is not involved in quality-related matters; the unit fails to review deviations from established specifications or procedures and does not adequately assess the need for corrective actions for deviations it is made aware of.",
+  "finding_text_ko": "업체 품질부서는 품질 관련 사안에 관여하지 않았고, 설정된 규격 또는 절차로부터의 일탈을 검토하지 않았으며, 인지한 일탈에 대한 시정조치 필요성을 적절히 평가하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a55bc7e6bf4abfbe257a6130",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a5db7307b14d65dd1377279f",
+  "kind": "restore",
+  "finding_text_old_md5": "e7a4f0e7de0eff23da5addf8ac9a02c4",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products pwporting to be sterile do not include adequate validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a6a2b0b0ecbdec7c61e5112f",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a7168e50e30d9bb2f202d47e",
+  "kind": "restore",
+  "finding_text_old_md5": "49f508a60ab760b3bb3a9902ff4c7aca",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a75f4198bbaa01a217aa6192",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a78b3ccd7c2c1a24400d6b6e",
+  "kind": "restore",
+  "finding_text_old_md5": "f5a586863174239caf4d7a9b0f510381",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drng products pmpo1ting to be sterile do not include adequate validation ofthe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a93d60f7460bf4d836c93b3f",
+  "kind": "restore",
+  "finding_text_old_md5": "542ef27d801e85cfd4d1b3df0e99bcb6",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation oftbe sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a96fad48cab4d473444e1417",
+  "kind": "restore",
+  "finding_text_old_md5": "30fd040543d528b0394a7abd1fa011c2",
+  "expected_ko_md5": "03143a9633d8dbda1f9f4f097152b4e6",
+  "finding_text": "Establishment of the reliability of the container closure supplier's report of analyses is deficient in that the test results are not appropriately validated at appropriate intervals.",
+  "finding_text_ko": "용기·마개 공급업체 분석 보고서의 신뢰성 확립이 미흡했으며, 시험 결과가 적절한 간격으로 적절히 밸리데이션되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-ac25e30f413013b62a5ff7fc",
+  "kind": "restore",
+  "finding_text_old_md5": "b86736da51ae6a357a196d4eaa123082",
+  "expected_ko_md5": "9c0e8664656d6c31af9d1cda7745a9b3",
+  "finding_text": "Control procedures are not established which validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+  "finding_text_ko": "공정 중 물질 및 의약품 특성 변동을 유발할 수 있는 제조 공정의 성능을 밸리데이션하는 관리 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-acd02405ab591a7d744e7591",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-ace575ee9957941789f9672b",
+  "kind": "restore",
+  "finding_text_old_md5": "fc938370bd71ab37f8be660fe09d4f58",
+  "expected_ko_md5": "12009e3e7cef1ba146e2ca77410ec869",
+  "finding_text": "Deviations from written specifications are not justified.",
+  "finding_text_ko": "서면 규격으로부터의 일탈이 정당화되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-ad5ffc077594e1af0185256c",
+  "kind": "restore",
+  "finding_text_old_md5": "b7f95b91ec41248e542440d3dc971a07",
+  "expected_ko_md5": "4a206448deb5f28eec28b5efc42b4e4b",
+  "finding_text": "Deviation from the procedural requirements of a decree of injWlction.",
+  "finding_text_ko": "법원 금지명령(injunction)의 절차 요건에서 벗어난 일탈이 있었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-aeec0c8d90868a7e6c4d2f20",
+  "kind": "restore",
+  "finding_text_old_md5": "7de05805175ca4ca0835559ea61b484a",
+  "expected_ko_md5": "6051a5a0c9ebc511cc6d2c734a51a2c8",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 적절한 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-af6095d09da76ae5134b858a",
+  "kind": "restore",
+  "finding_text_old_md5": "dd29ae13f213399b2f117c86d90eaf99",
+  "expected_ko_md5": "24c181d24b187834d2725bff80bb6766",
+  "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include validation of the sterilization process.",
+  "finding_text_ko": "무균으로 표방되는 의약품의 미생물 오염을 방지하도록 설계된 절차에 멸균 공정의 밸리데이션이 포함되지 않았다.",
+  "translation_method": "llm_assisted"
+ }
+]

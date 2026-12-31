@@ -118,8 +118,17 @@ jobs:
           fi
           python kg_link_new.py $ARGS
 
+      # [219 2026-12-28] 같은 공장(FEI)의 식약처 실사·EU/영국 부적합·수입경보 — 후보는 넣지 않는다. 219 미적용이면 건너뛴다.
+      # [12-29] 앞 단계가 실패해도 돈다(서로 기대지 않는다). 실행은 그대로 실패로 끝난다.
+      - name: Link other agencies' records to the same plant
+        if: ${{ !cancelled() && inputs.dry_run != 'true' && inputs.term_plan != 'true' }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python firm_site_link.py --apply
+
       - name: Link quality check (one line)
-        if: ${{ inputs.dry_run != 'true' && inputs.term_plan != 'true' }}
+        if: ${{ !cancelled() && inputs.dry_run != 'true' && inputs.term_plan != 'true' }}
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

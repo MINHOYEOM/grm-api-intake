@@ -69,14 +69,35 @@ class NcrCountsActionsTest(unittest.TestCase):
         self.assertEqual(ic.ncr_counts("Inspection on 10-12 February 2026. Major changes were made."), {})
         self.assertEqual(ic.ncr_counts(""), {})
 
-    def test_actions_are_form_headings_only(self) -> None:
+    def test_actions_are_taken_actions_only(self) -> None:
+        # 판매허가 취소 칸은 '새 허가를 내지 않는 것을 고려' 라 취소 조치가 아니다(2026-12-28 정정).
         self.assertEqual(ic.ncr_actions(_card(*GLUKEM)["deterministic_detail"]["action"]),
-                         ["prohibition_of_supply", "ma_revocation"])
+                         ["prohibition_of_supply"])
         self.assertEqual(ic.ncr_actions(_card(*XIAN)["deterministic_detail"]["action"]),
                          ["cep_suspension"])
         nki = _card("2026_10_12", "188001")["deterministic_detail"]["action"]
-        self.assertEqual(ic.ncr_actions(nki), ["certificate_withdrawal", "clinical_trial_suspension"])
+        # 임상시험 칸은 '영향이 제한적·각 회원국이 결정'이라 중지 조치가 아니다(2026-12-28 정정).
+        self.assertEqual(ic.ncr_actions(nki), ["certificate_withdrawal"])
         self.assertEqual(ic.ncr_actions("Others: none"), [])
+
+    def test_heading_without_a_taken_action_gets_no_badge(self) -> None:
+        """칸 제목만 있고 본문이 정보 없음·제안·각국 판단이면 배지를 달지 않는다(28호 189945)."""
+        lincoln = _card("2026_12_28", "189945")
+        self.assertEqual(ic.ncr_actions(lincoln["deterministic_detail"]["action"]), [])
+        self.assertEqual(lincoln["inspection"]["actions"], [])
+        ocb = _card(*OCB)["deterministic_detail"]["action"]       # 회수 불필요·CEP 정지는 '고려'
+        self.assertEqual(ic.ncr_actions(ocb), ["prohibition_of_supply"])
+        for action, want in (
+            ("Suspension of clinical trials No information available", []),
+            ("Suspension of clinical trials All ongoing trials are suspended.", ["clinical_trial_suspension"]),
+            ("Prohibition of supply Halting of supplies is proposed.", []),
+            ("Prohibition of supply N/A Recall of batches already released All batches are recalled.", ["recall"]),
+            # 옆 칸의 '제안'이 이 칸을 지우지 않는다.
+            ("Prohibition of supply Supply is prohibited. Others A re-inspection is proposed.",
+             ["prohibition_of_supply"]),
+            ("Prohibition of supply", ["prohibition_of_supply"]),
+        ):
+            self.assertEqual(ic.ncr_actions(action), want, action)
 
 
 class NcrItemsTest(unittest.TestCase):
@@ -171,6 +192,17 @@ class OtherSourcesTest(unittest.TestCase):
                 self.assertTrue(blk["items"][0]["clause"].startswith("[별표"))
                 seen.add(t)
         self.assertEqual(seen, {"fda_483_observations", "wl_violations", "gmp_deficiencies"})
+
+    def test_mfds_grade_only_when_the_source_says_so(self) -> None:
+        def row(sev, summary):
+            return {"area": "제조", "severity": sev, "legal_basis": "제1호", "summary": summary}
+        rows = [row("", "가"), row("기타", "나"), row("-*", "다"), row("중대", "라"), row("**", "마"),
+                row("중요", "바"), row("[별표 1] 제2호", "사")]
+        blk = ic.build_inspection_block({"deterministic_detail": {"type": "gmp_deficiencies", "rows": rows}})
+        self.assertEqual([(i["text"], i["sev"]) for i in blk["items"]],
+                         [("라", "critical"), ("바", "major"), ("나", "other"),
+                          ("가", ""), ("다", ""), ("마", ""), ("사", "")])
+        self.assertEqual(blk["counts"], [{"sev": s, "n": 1} for s in ("critical", "major", "other")])
 
     def test_cards_without_detail_get_no_block(self) -> None:
         self.assertIsNone(ic.build_inspection_block({"id": "x"}))

@@ -53,6 +53,7 @@ from collections.abc import Callable
 from typing import Any
 from urllib.parse import urlencode, urljoin
 
+import fda483_page_seam as _seam
 import grm_findings as gf
 import intake_exclusion as _xl
 from site_country_evidence import form_483_country
@@ -1924,6 +1925,65 @@ def _is_page_header_value_line(lines: list[str], i: int) -> bool:
     return False
 
 
+# [12-28] 표제 바로 뒤에 온 머리말 **값 줄**. 스캔본은 `OBSERVATION N` 이 머리말 블록 사이에 찍혀, 라벨 몇 개와
+# 값(실사일·FEI·주소·시설 유형)이 관찰 첫머리에 선다(실측 134892 `API Manufacturer` · 172773 `755,769 and 777
+# Jersey ~venue … Repacker/Relabeler` · 88289 `1270 Don' s Lane … outsourcin facility`).
+# 줄이 살아 있는 여기서 걷는다. 확실한 줄(라벨·날짜·번호·시설 유형)이 나오는 데까지만, 그 앞에 문장이 하나도
+# 없을 때만 자른다 — 라벨이나 시설 유형이 하나도 없으면(날짜·번호 표로 시작하는 본문) 손대지 않는다.
+_VALUE_LINE_SCAN = 16
+_VALUE_LABEL_LINE_RE = re.compile(
+    r"(?-i:DATE\S{0,4}\s+OF\s+INS|\bFE[I1l]\s*NUM|\bADDRESS\b|\bA[DO0]{2}RESS\b|\bFIRM\s+NAME\b|\bCITY\s*[,.]"
+    r"|\bTYPE\s+(?:OF\s+)?EST|^\s*EST[A-Z0-9]{6,}\b|\bNAME\s+AND\s+TITLE\b)")
+_VALUE_DATE_TOKEN_RE = re.compile(r"\d{1,2}/\s?\d{1,2}(?:/\s?\d{2,4})?|\d{1,2}[A-Z][a-z]{2}\d{4}")
+_VALUE_BODY_HEAD_RE = re.compile(r"(?:Specifically|For example|The following|During|In addition|Observation)\b", re.I)
+
+
+def _is_date_or_number_line(line: str) -> bool:
+    rest = _VALUE_DATE_TOKEN_RE.sub("", line)
+    return bool(re.search(r"\d", line)) and not re.search(r"[A-Za-z]", rest) and len(re.findall(r"\d", line)) >= 5
+
+
+def _skip_leading_value_lines(chunk: str, est_hint: str = "") -> str:
+    """관찰 첫머리의 머리말 라벨·값 줄을 건너뛴 본문. 확신이 없으면 입력 그대로(줄 단위로만 자른다)."""
+    import findings_extractors as fe
+    lines = (chunk or "").splitlines(keepends=True)
+    cut = offset = seen = 0
+    named = False
+    prev = ""
+    hint_key = re.sub(r"[^a-z]", "", (est_hint or "").lower())
+    for raw in lines:
+        s = raw.strip()
+        offset += len(raw)
+        if not s:
+            continue
+        seen += 1
+        if seen > _VALUE_LINE_SCAN or _VALUE_BODY_HEAD_RE.match(s):
+            break
+        label = bool(_VALUE_LABEL_LINE_RE.search(s))
+        # 시설 유형 값은 두 줄로 나뉘기도 한다(`Medical Device and Pharmaceutical` / `Manufacturer`).
+        est = fe.fda483_is_est_value(s[:1].upper() + s[1:]) or (
+            bool(prev) and fe.fda483_is_est_value(prev[:1].upper() + prev[1:] + " " + s))
+        # 시설 유형 글자가 깨진 줄(`outsourcin facility`) — 바로 앞이 라벨·값 줄이고 힌트와 거의 같을 때만.
+        if not est and named and hint_key:
+            key = re.sub(r"[^a-z]", "", s.lower())
+            est = SequenceMatcher(None, key, hint_key, autojunk=False).ratio() >= 0.9
+        if label or est or _is_date_or_number_line(s):
+            named = named or label or est
+            cut = offset
+        elif len(s) >= 70 or s[-1] in ".:;?" or len(re.findall(r"\b[a-z]{3,}\b", s)) >= 3:
+            break                                    # 문장 — 여기서부터 본문이다
+        prev = s
+    if not (named and cut):
+        return chunk
+    # 남은 첫 줄이 문장일 때만 자른다. 이름·주소가 더 남은 채 일부만 자르면 뒤 단계가 머리말을 알아볼 라벨을
+    # 잃어 오히려 나빠진다(실측 120891·77278·77184).
+    rest = chunk[cut:]
+    first = next((ln.strip() for ln in rest.splitlines() if ln.strip()), "")
+    if re.match(r"[A-Z][A-Za-z0-9]", first) and len(re.findall(r"\b[a-z]{2,}\b", first)) >= 3:
+        return rest
+    return chunk
+
+
 def _clean_observation_chunk(chunk: str) -> str:
     """Observation 본문 chunk 에서 페이지 하단 서명/양식 푸터 블록을 제거(가장 이른 마커에서 절단)."""
     text = re.sub(r"[\r\f]+", "\n", chunk or "")
@@ -3491,6 +3551,50 @@ def _extract_483_observations_from_text(
     return _recover_483_observations(body, m, hints, seen=seen)
 
 
+def _page_seams(text: str, header_hints: dict[str, str] | None = None) -> _seam.Seams:
+    """관찰 목록이 시작된 뒤의 쪽 넘김 양식 덩어리를 걷은 글."""
+    body = normalize_pdf_ligatures(text)
+    starts = [m.start() for m in (_OBS_RE.search(body),) if m]
+    starts += [m.end() for m in (_WE_OBSERVED_RE.search(body), _OBS_MARKER_RECOVERY_RE.search(body)) if m]
+    hints = {k: str((header_hints or {}).get(k) or "") for k in ("establishment_type", "fei_number", "firm_name")}
+    return _seam.clean_page_seams(body, start=min(starts) if starts else len(body), **hints)
+
+
+def extract_483_observations_joined(
+    text: str, header_hints: dict[str, str] | None = None,
+    seen: list[str] | None = None,
+) -> list[dict[str, str]]:
+    """쪽 넘김 양식 글자를 걷고 앞뒤 글을 이은 관찰. 인자·반환은 `_extract_483_observations_from_text` 와 같다.
+
+    [2026-12-29] 일일 수집기가 새로 들어오는 문서에만 쓴다. 이미 공개된 글을 다시 뽑는 도구들은 종전 함수를
+    그대로 쓴다. 결과가 종전과 달라진 문서에는 `fda_483_page_seam` 표지를 실어, 상세 새로고침은
+    `extract_483_observations_for` 로 같은 함수를 고르고 브리프 조립기는 저장된 글을 다시 뽑지 않는다. 종전 결과를 먼저 내고
+    관찰마다 나아진 것만 바꾸므로(`fda483_page_seam.merge_rows`) 종전에 관찰이 없던 문서는 여기서도 없다.
+    """
+    old_seen: list[str] = []
+    old = _extract_483_observations_from_text(text, header_hints, seen=old_seen)
+    rows, rows_seen = old, old_seen
+    if old:
+        seams = _page_seams(text, header_hints)
+        if seams.dropped:
+            new_seen: list[str] = []
+            new = _extract_483_observations_from_text(seams.text, header_hints, seen=new_seen)
+            rows = _seam.merge_rows(old, new, seams, lost_483_text, _is_lost_prose)
+            if [r["number"] for r in rows] != [r["number"] for r in old]:
+                rows_seen = new_seen
+    if seen is not None:
+        seen[:] = rows_seen
+    return rows
+
+
+def extract_483_observations_for(
+    page_seam: bool, text: str, header_hints: dict[str, str] | None = None, seen: list[str] | None = None,
+) -> list[dict[str, str]]:
+    """저장된 문서를 다시 뽑을 때 — 그 문서를 처음 뽑은 함수로 뽑는다(표지 없는 문서는 종전 함수)."""
+    fn = extract_483_observations_joined if page_seam else _extract_483_observations_from_text
+    return fn(text, header_hints, seen=seen)
+
+
 def _with_glyph_first_anchor(body: str, anchors: list[re.Match[str]]) -> list[re.Match[str]]:
     """첫 숫자 표제가 `OBSERVATION 2` 이고 그 앞에 글리프 표제(`OBSERVATION |`)가 있으면 앞에 붙인다.
 
@@ -3839,7 +3943,8 @@ def _observations_from_anchors(
         seg = body[start:end]
         if _LINE_HEAD_DOT_SEG_RE.match(seg) and _at_line_start(body, obs.start()):
             seg = seg.lstrip(" .\t\r\n")          # 줄 머리 `Observation 1. There is…` 꼴
-        chunk = _clean_observation_chunk(_skip_pagebreak_block(seg))
+        chunk = _clean_observation_chunk(_skip_leading_value_lines(
+            _skip_pagebreak_block(seg), hints.get("establishment_type", "")))
         chunk = gf.strip_fda483_page_header(chunk, **hints)
         deficiency, detail = _first_sentence(chunk)
         # [표제 선행 잡음] **모든 경로**에 적용한다(회수 경로 전용 게이트와 달리) — OCR 로
@@ -4248,7 +4353,8 @@ def _to_item(nrow: dict[str, str], excerpt: str,
              observations: list[dict[str, str]] | None = None,
              body_full: str = "", text_status: str = "",
              inspectors: list[str] | None = None,
-             observation_count: int | None | str = "same") -> IntakeItem | None:
+             observation_count: int | None | str = "same",
+             page_seam: bool = False) -> IntakeItem | None:
     """정규화 행(+excerpt) → IntakeItem. 수의/기기/식품 도메인은 None(드롭).
 
     `body_full`(비공백)이면 raw 에 `fda483_body_full` 로 실어 deep_analysis fan-out 입력으로 쓴다
@@ -4350,6 +4456,8 @@ def _to_item(nrow: dict[str, str], excerpt: str,
         # 기본값 "same" = 호출부가 건수를 따로 세지 않음(백필 등 — 스캐폴드가 rows 로 센다).
         if observation_count != "same" and observation_count != len(observations):
             raw_payload["fda_483_observation_count"] = observation_count
+        if page_seam:
+            raw_payload["fda_483_page_seam"] = True   # 쪽 이음새를 이어 뽑은 관찰(extract_483_observations_joined)
     if inspectors:
         raw_payload["fda483_inspectors"] = inspectors   # 서명블록 실사관 이름(결정론·정밀도 최우선)
     if body_full:
@@ -4525,6 +4633,7 @@ def collect_fda_483(
         excerpt = ""
         observations: list[dict[str, str]] = []
         observation_count: int | None | str = "same"
+        page_seam = False
         body_full = ""
         inspectors: list[str] = []
         # [결손 사유 전파 2026-07-20] 본문을 못 얻었을 때 **왜** 못 얻었는지. 종전엔 이 사유가
@@ -4606,9 +4715,11 @@ def collect_fda_483(
                     observations_health["attempted"] += 1
                     obs_seen: list[str] = []
                     observations = (
-                        _extract_483_observations_from_text(text, header_hints, seen=obs_seen)
+                        extract_483_observations_joined(text, header_hints, seen=obs_seen)
                         if text else []
                     )
+                    page_seam = bool(observations) and observations != _extract_483_observations_from_text(
+                        text, header_hints)
                     if observations:
                         observations_health["extracted"] += 1
                         observation_count = fda483_observation_count(observations, obs_seen)
@@ -4643,7 +4754,7 @@ def collect_fda_483(
                         log("WARN", warn + " — 분석층 없이 발행(결정론 상세·요약카드는 유지)")
 
         item = _to_item(nrow, excerpt, observations, body_full, text_status,
-                        inspectors=inspectors, observation_count=observation_count)
+                        inspectors=inspectors, observation_count=observation_count, page_seam=page_seam)
         if item is None and fetched:
             # 버린 문서의 추출 실패는 수집 품질이 아니다 — 시도(attempted)는 실제 비용이라 남기고
             # 실패·경고만 되돌린다. 경보 판정(grm_health)은 failed>0 만 본다.

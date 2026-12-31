@@ -8,7 +8,7 @@ tests/test_findings_translate_apply_service.py's convention). Covers:
   · 멱등(notification_log 에 이미 있는 (user, finding) 쌍 제외)
   · 사용자별 그룹핑(여러 업체 → 1통 요약 이메일)
   · 발송 상한 500(초과분 절단 + 리포트 명시)
-  · 마스킹(이메일/user_id 가 리포트에 원본으로 노출되지 않음)
+  · 리포트는 합계만(이메일/user_id 는 가린 꼴로도 남지 않음)
   · 키 미노출 계약(SUPABASE_SERVICE_ROLE_KEY/Brevo 키가 리포트/예외 경로에 등장 금지)
   · dry-run(발송·로그 기록 0)
   · 원문 미포함(이메일 HTML/텍스트에 finding_text 류가 절대 없음)
@@ -16,6 +16,8 @@ tests/test_findings_translate_apply_service.py's convention). Covers:
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import unittest
@@ -38,29 +40,6 @@ class _FakeResponse:
 
     def json(self):
         return self._payload
-
-
-# ── 마스킹 ────────────────────────────────────────────────────────────────────
-class MaskingTest(unittest.TestCase):
-    def test_mask_email_matches_spec_example(self) -> None:
-        self.assertEqual(svc.mask_email("ab@domain.com"), "ab***@d***.com")
-
-    def test_mask_email_short_local_part(self) -> None:
-        self.assertEqual(svc.mask_email("a@x.co.kr"), "a***@x***.kr")
-
-    def test_mask_email_no_at_sign(self) -> None:
-        self.assertEqual(svc.mask_email("not-an-email"), "***")
-
-    def test_mask_email_empty(self) -> None:
-        self.assertEqual(svc.mask_email(""), "***")
-
-    def test_mask_user_id_keeps_only_first_segment(self) -> None:
-        self.assertEqual(
-            svc.mask_user_id("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "3fa85f64-***"
-        )
-
-    def test_mask_user_id_empty(self) -> None:
-        self.assertEqual(svc.mask_user_id(""), "***")
 
 
 # ── 이중 시간조건(순수) ───────────────────────────────────────────────────────
@@ -317,6 +296,16 @@ def _base_fixture():
     return watchlist, findings
 
 
+def _assert_totals_only(case, report) -> None:
+    """실행 기록에 남는 리포트에 사람마다의 줄·주소·회원 번호·업체 이름이 없다(가린 꼴 포함)."""
+    case.assertEqual(set(report), {
+        "mode", "window", "users_candidate", "users_notified", "users_capped_skipped",
+        "findings_notified_total", "emails_sent", "emails_failed", "warnings", "errors"})
+    text = json.dumps(report, ensure_ascii=False)
+    for bad in ("@", "***", "u1", "u2", "u3", "ACME", "acme"):
+        case.assertNotIn(bad, text)
+
+
 class RunDryRunTest(unittest.TestCase):
     def test_dry_run_issues_no_post_and_no_send(self) -> None:
         watchlist, findings = _base_fixture()
@@ -334,12 +323,11 @@ class RunDryRunTest(unittest.TestCase):
         self.assertEqual(report["findings_notified_total"], 1)
         self.assertEqual(disp.posted_smtp, [])
         self.assertEqual(disp.posted_log, [])
-        # 리포트는 마스킹된 user_id 만 담는다(원본 미노출).
-        self.assertEqual(report["recipients"][0]["user_id"], "u1-***")
+        _assert_totals_only(self, report)
 
 
 class RunSendTest(unittest.TestCase):
-    def test_successful_send_writes_log_and_masks_report(self) -> None:
+    def test_successful_send_writes_log_and_reports_totals(self) -> None:
         watchlist, findings = _base_fixture()
         disp = _Dispatcher(watchlist=watchlist, findings=findings, notified_log=[],
                           admin_users=_admin_users(("u1", "user1@example.com")))
@@ -357,10 +345,25 @@ class RunSendTest(unittest.TestCase):
         self.assertEqual(disp.posted_smtp[0]["json"]["to"], [{"email": "user1@example.com"}])
         self.assertEqual(len(disp.posted_log), 1)
         self.assertEqual(disp.posted_log[0], [{"user_id": "u1", "finding_id": "f1"}])
-        # 리포트엔 원본 이메일이 아니라 마스킹된 형태만.
-        report_text = json.dumps(report, ensure_ascii=False)
-        self.assertNotIn("user1@example.com", report_text)
-        self.assertIn("us***@e***.com", report_text)
+        _assert_totals_only(self, report)
+
+    def test_failures_are_counted_by_reason_without_naming_anyone(self) -> None:
+        watchlist = [{"user_id": u, "firm_key": "acme", "firm_display": "ACME Pharma"}
+                     for u in ("u1", "u2", "u3")]
+        _, findings = _base_fixture()
+        disp = _Dispatcher(watchlist=watchlist, findings=findings, notified_log=[],
+                          admin_users=_admin_users(("u1", "user1@example.com"), ("u2", "user2@example.com")))
+        with mock.patch("watchlist_notify_service.requests.request", side_effect=disp), \
+             mock.patch.object(svc.WatchlistNotifySender, "send", return_value=(False, "http_400")):
+            report = svc.run(
+                supabase_url=_BASE_URL, service_role_key=_SERVICE_KEY,
+                brevo_api_key=_BREVO_KEY, sender_name="GRM", sender_email="noreply@grm.example",
+                site_base_url="https://grm-solutions.com", dry_run=False,
+                now=datetime(2026, 7, 12, 10, 0, 0, tzinfo=timezone.utc),
+            )
+        self.assertEqual(report["emails_failed"], 3)
+        self.assertEqual(sorted(report["errors"]), ["발송 실패(http_400): 2명", "이메일 미발견(Auth 조회): 1명"])
+        _assert_totals_only(self, report)
 
     def test_idempotent_skip_when_already_notified(self) -> None:
         watchlist, findings = _base_fixture()
@@ -492,7 +495,7 @@ class FirmAliasTest(unittest.TestCase):
         report, disp = self._run(self._watch("acme spa", "acme ag"),
                                  [self._finding("f1", "acme")])
         self.assertEqual(self._logged(disp), ["f1"])
-        self.assertEqual(report["recipients"][0]["firms"], 1)
+        self.assertEqual(disp.posted_smtp[0]["json"]["textContent"].count("새 지적"), 1)
 
     def test_firm_without_alias_is_unchanged(self) -> None:
         watch = self._watch("beta", "gamma")
@@ -603,6 +606,16 @@ class CliTest(unittest.TestCase):
             with mock.patch("watchlist_notify_service.requests.request", side_effect=disp):
                 rc = svc.main(["--dry-run"])
         self.assertEqual(rc, 0)
+
+    def test_unexpected_error_keeps_only_type_and_place(self) -> None:
+        env = {"SUPABASE_URL": _BASE_URL, "SUPABASE_SERVICE_ROLE_KEY": _SERVICE_KEY}
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, env), \
+                mock.patch.object(svc, "run", side_effect=KeyError("someone@corp.example")), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            self.assertEqual(svc.main(["--dry-run"]), 1)
+        self.assertIn("KeyError", out.getvalue())
+        self.assertNotIn("someone", out.getvalue())
 
 
 if __name__ == "__main__":

@@ -308,6 +308,9 @@ def ema_pending(raw_rows: Iterable[Mapping[str, Any]]) -> int:
 
 # 이월 대기열(N4-2) 'doc' 행 중 이 계약이 닫을 수 있는 것: 대기열 소스 키 → 계약 키.
 BACKLOG_DOC_CONTRACTS = {"fda483": "fda483"}
+# 문서 번호 없이 '창'으로만 남는 483 상한(OCR 쪽수). 그날 수집한 483 이 모두 완전·근거 있음·범위 밖이면 닫는다.
+# [2026-12-28] 닫는 길이 없어 2026-12-03 창이 25일째 '사람 필요'로 남아 있었다.
+BACKLOG_WINDOW_CONTRACTS = {"fda483_ocr": "fda483"}
 
 
 def backlog_resolutions(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Mapping[str, Any]],
@@ -337,6 +340,33 @@ def backlog_resolutions(raw_rows: Iterable[Mapping[str, Any]], findings_483: Map
     return keys
 
 
+def window_resolutions(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Mapping[str, Any]],
+                       open_rows: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, str]], dict[str, list[str]]]:
+    """열린 483 '창' 행 → (닫을 키, 아직 빈 문서). 그 창에 수집된 문서가 없으면 확인할 것이 없으므로 닫지 않는다."""
+    windows = [r for r in open_rows if r.get("kind") == "window" and r.get("source") in BACKLOG_WINDOW_CONTRACTS
+               and r.get("window_start") and r.get("window_end")]
+    keys: list[dict[str, str]] = []
+    left: dict[str, list[str]] = {}
+    rows = list(raw_rows) if windows else []
+    for w in windows:
+        contract = BACKLOG_WINDOW_CONTRACTS[str(w["source"])]
+        seen, blank = 0, []
+        for row in rows:
+            day = str(row.get("collected_at") or "")[:10]
+            if (str(row.get("source") or "") != CONTRACTS[contract][0] or str(row.get("source_kind") or "") != "483"
+                    or not str(w["window_start"]) <= day <= str(w["window_end"])):
+                continue
+            seen += 1
+            verdict = judge(contract, row, findings_483.get(str(row.get("raw_signal_id") or "")))
+            if verdict is not None and verdict[0] == INCOMPLETE:
+                blank.append(str(row.get("document_id") or ""))
+        if seen and not blank:
+            keys.append({"source": str(w["source"]), "item_key": str(w["item_key"]), "resolved_by": "field_contract"})
+        elif blank:
+            left[str(w["item_key"])] = sorted(blank)
+    return keys, left
+
+
 def resolve_backlog(raw: list[dict], finds: list[dict], session: Any = None) -> dict[str, Any]:
     """ENABLE_COLLECT_BACKLOG 일 때 열린 483 이월 행을 판정해 닫는다. 실패는 요약에만 남긴다."""
     import collect_backlog
@@ -344,12 +374,14 @@ def resolve_backlog(raw: list[dict], finds: list[dict], session: Any = None) -> 
     client = collect_backlog.Backlog.from_env(session)
     if client is None:
         return {"enabled": False}
-    open_rows = client.load_open(BACKLOG_DOC_CONTRACTS)
+    open_rows = client.load_open([*BACKLOG_DOC_CONTRACTS, *BACKLOG_WINDOW_CONTRACTS])
     if open_rows is None:
         return {"enabled": True, "read_failed": True, **client.summary()}
-    keys = backlog_resolutions(raw, summarize_findings(finds), open_rows)
-    client.resolve(keys)
-    return {"enabled": True, "open_before": len(open_rows), **client.summary()}
+    found = summarize_findings(finds)
+    window_keys, left = window_resolutions(raw, found, open_rows)
+    client.resolve(backlog_resolutions(raw, found, open_rows) + window_keys)
+    return {"enabled": True, "open_before": len(open_rows), **client.summary(),
+            **({"window_blank": left} if left else {})}
 
 
 # ── 읽기·쓰기 ──────────────────────────────────────────────────────────────────
@@ -357,7 +389,7 @@ def resolve_backlog(raw: list[dict], finds: list[dict], session: Any = None) -> 
 def _read_rows(base: str, key: str, session: Any = None) -> tuple[list[dict], list[dict]]:
     from content_completeness import fetch_table
     raw = list(fetch_table(base, key, "raw_signals",
-                           "raw_signal_id,document_id,source,source_kind,official_url,raw_json,row_json",
+                           "raw_signal_id,document_id,source,source_kind,official_url,collected_at,raw_json,row_json",
                            "raw_signal_id.asc", session,
                            filters={"source": "in.(" + ",".join(f'"{s}"' for s in READ_SOURCES) + ")"}))
     finds = list(fetch_table(base, key, "findings", "finding_id,raw_signal_id,scope_status,inspector_names",

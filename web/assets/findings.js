@@ -104,6 +104,19 @@
   // 영어 화면이 /en/assets/... 로 가서 404 — 실제로 그렇게 죽어 있었다).
   var assetRoot = (cfg.getAttribute("data-asset-root") || "").trim();
 
+  // [내용부터 2026-12-28] 구독 칸은 #fnd-results 안에 하나 있다(셋째 문서 뒤). 목록을 갈 때 칸은 제자리에 두고
+  // 둘레만 바꾼다 — 칸을 떼었다 붙이면 이메일을 쓰던 사람의 커서가 사라진다. 칸이 없는 화면에서는 종전과 같다.
+  var subBox = resultsEl.querySelector ? resultsEl.querySelector(".grm-inl") : null;
+  function clearResults() {
+    if (!subBox) { resultsEl.textContent = ""; return; }
+    Array.prototype.slice.call(resultsEl.childNodes).forEach(function (n) { if (n !== subBox) resultsEl.removeChild(n); });
+  }
+  function fillResults(cards) {
+    cards.forEach(function (n, i) {
+      if (subBox && i < 3) resultsEl.insertBefore(n, subBox); else resultsEl.appendChild(n);
+    });
+  }
+
   function showState(which) {
     loadingEl.hidden = which !== "loading";
     errorEl.hidden = which !== "error";
@@ -632,6 +645,7 @@
     state.category_code = state.category_code === code ? "" : code;
     if (sel) sel.value = state.category_code;
     currentPage = 1; // [페이지네이션] 필터 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -642,6 +656,7 @@
     state.month = state.month === month ? "" : month;
     if (sel) sel.value = state.month;
     currentPage = 1; // [페이지네이션] 필터 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -651,6 +666,7 @@
     state.q = state.q === name ? "" : name;
     if (qInput) qInput.value = state.q;
     currentPage = 1; // [페이지네이션] 검색어 변경 → 1페이지로 리셋
+    pendingScrollAfterNav = true; // 현황은 결과 아래에 있다 — 누르면 바뀐 목록으로 올린다
     goToPage(1);
   }
 
@@ -695,7 +711,7 @@
       if (a.unit === "documents") {
         block.title = _t("{agency} — 문서 {docs}건 · 지적사항 {findings}건", { agency: a.agency, docs: a.docs, findings: a.findings });
       } else {
-        block.title = _t("{agency} — 지적사항 {findings}건(문서 기준 집계 미제공)", { agency: a.agency, findings: a.findings });
+        block.title = _t("{agency} — 지적사항 {findings}건", { agency: a.agency, findings: a.findings });
       }
       dashStatsEl.appendChild(block);
     });
@@ -960,16 +976,26 @@
   // [목록 실사일 2026-11-12] 문서 → 실사일(공개일과 다를 때만). 목록 정렬은 공개일 그대로이고,
   // 줄에 실사일을 같이 적어 옛 실사가 이번 주 일로 읽히지 않게 한다. 맵이 늦게 오면 이미
   // 그린 줄의 빈 자리(.fnd-doc-insp[data-doc-id])를 그때 채운다. 실패하면 아무것도 안 적는다.
+  // [2026-12-28] 두 날짜가 다른 문서는 둘 다 이름을 붙인다("2026-11-13 공개" · "2013-01-25 실사") — 이름 없는
+  // 공개일이 앞에 서면 13년 전 실사가 최근 지적으로 읽힌다.
   var _INSP_DATES = null;
+  function _showInspDate(spot, d) {
+    spot.textContent = _t("{date} 실사", { date: d });
+    spot.hidden = false;
+    var pub = spot.previousSibling;
+    if (pub && pub.className === "fnd-doc-date") pub.textContent = _t("{date} 공개", { date: pub.textContent });
+  }
+  // 문서 번호를 모르는 줄(유사 지적) — 공개일과 실사일이 늘 다른 FDA 문서만 날짜에 이름을 붙인다.
+  function _pubDateText(row) {
+    var d = row.published_date || "";
+    return d && /^FDA (483|Warning Letter)$/.test(String(row.source || "")) ? _t("{date} 공개", { date: d }) : d;
+  }
   function _fillInspDates() {
     if (!_INSP_DATES) return;
     var spots = document.querySelectorAll(".fnd-doc-insp[data-doc-id]");
     for (var i = 0; i < spots.length; i++) {
       var d = _INSP_DATES[spots[i].getAttribute("data-doc-id")];
-      if (d && !spots[i].textContent) {
-        spots[i].textContent = _t("실사일") + " " + d;
-        spots[i].hidden = false;
-      }
+      if (d && !spots[i].textContent) _showInspDate(spots[i], d);
     }
   }
   function _fetchInspDates(assetRoot) {
@@ -1014,6 +1040,29 @@
   // trim+lowercase 된 상태로 전달받는다. indexOf 루프로 전 구간을 순회한다.
   // [12-03] 강조 대상 = 검색어 + 같은 뜻으로 함께 찾은 표기(HL_EXTRA). 영숫자 4자 이하 약어(OOS·CAPA)는
   // 낱말 경계에서만(bOOSt 의 oos 를 칠하지 않는다 — 서버 175 와 같은 규칙). 가장 앞·가장 긴 일치를 고른다.
+  function hlExec(re, hay, from) {
+    re.lastIndex = from;
+    var m = re.exec(hay);
+    if (!m || !m[0]) return null;
+    var s = m.index, e = s + m[0].length;
+    if (e - s > 1 && !/[a-z0-9가-힣(]/.test(hay.charAt(s))) s++; /* i18n-ignore */
+    if (e - s > 1 && !/[a-z0-9가-힣)]/.test(hay.charAt(e - 1))) e--; /* i18n-ignore */
+    while (e < hay.length && /[a-z]/.test(hay.charAt(e - 1)) && /[a-z]/.test(hay.charAt(e))) e++;
+    return [s, e - s];
+  }
+  // 나눠 찾은 낱말이 가장 많이 모인 자리(230자 안) — 발췌가 여기서 시작한다. 없으면 -1.
+  function gatherAt(hay) {
+    var marks = [], best = -1, most = 0;
+    HL_RX.forEach(function (re, g) {
+      for (var from = 0, m; marks.length < 400 && (m = hlExec(re, hay, from)); from = m[0] + m[1]) marks.push([m[0], g]);
+    });
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    marks.forEach(function (a, i) {
+      for (var seen = {}, n = 0, k = i; k < marks.length && marks[k][0] <= a[0] + 230; k++) if (!seen[marks[k][1]]) { seen[marks[k][1]] = 1; n++; }
+      if (n > most) { most = n; best = a[0]; }
+    });
+    return best;
+  }
   function _hlFind(hay, query, from) {
     var bestAt = -1, bestLen = 0;
     var terms = (HL_EXTRA && HL_EXTRA.length) ? [query].concat(HL_EXTRA) : [query];
@@ -1031,6 +1080,10 @@
         bestAt = k; bestLen = term.length;
       }
     }
+    (HL_RX || []).forEach(function (re) {   // 나눠 찾은 낱말 — 정규식이 앞뒤로 물고 온 글자는 뺀다
+      var m = hlExec(re, hay, from);
+      if (m && (bestAt === -1 || m[0] < bestAt || (m[0] === bestAt && m[1] > bestLen))) { bestAt = m[0]; bestLen = m[1]; }
+    });
     return [bestAt, bestLen];
   }
   function appendHighlighted(parent, text, query) {
@@ -1070,18 +1123,18 @@
   }
 
   var EVIDENCE_LABEL = { A: "Evidence A", B: "Evidence B", C: "Evidence C" };
-  var STATUS_LABEL = { needs_review: _t("검토 필요"), accepted: _t("자동 게이트 통과"), rejected: _t("반려") };
+  var STATUS_LABEL = { needs_review: _t("검토 필요"), accepted: _t("자동 점검 통과"), rejected: _t("반려") };
   // [M13a] 배지 의미 툴팁 — 증거등급/검토상태가 "무엇을 뜻하는지" title 로 즉답한다
   // (setAttribute("title", ...) 뿐이라 XSS 무관). accepted 는 사람이 검토를 마쳤다는
   // 뜻이 아니라 결정론 규칙 기반 자동 승인이므로, 그렇게 오해될 문구는 쓰지 않는다.
   var EVIDENCE_TITLE = {
     A: _t("Evidence A — 1차 공식문서에서 직접 추출(신뢰도 높음)"),
-    B: _t("Evidence B — 공식 인덱스+보조 자료 기반(원문 대조 권장)"),
-    C: _t("Evidence C — 보조 출처 단독(참고용)"),
+    B: _t("Evidence B — 공식 자료 기반(원문 대조 권장)"),
+    C: _t("Evidence C — 공식 원문 없음(참고용)"),
   };
   var STATUS_TITLE = {
     needs_review: _t("AI 추출 후 사람 검수 전 — 원문 대조 필수"),
-    accepted: _t("결정론 추출 규칙 통과(자동 승인)"),
+    accepted: _t("자동 점검을 통과한 항목"),
   };
 
   // [M10b P1] 본문(국문 우선, 없으면 원문). 접힘 상태에서도 항상 보이므로 card 에 직접
@@ -1099,7 +1152,7 @@
 
   function snippetFor(text, query) {
     if (!query) return null;
-    var idx = _hlFind(text.toLowerCase(), query, 0)[0];   // query 는 호출부에서 trim+소문자(+함께 찾은 표기)
+    var low = text.toLowerCase(), idx = HL_RX.length > 1 && low.indexOf(query) < 0 ? gatherAt(low) : _hlFind(low, query, 0)[0];   // query 는 호출부에서 trim+소문자(+함께 찾은 표기)
     if (idx < SNIPPET_MIN_IDX) return null;        // -1(무일치) 포함 — 전문 그대로
     var start = idx - SNIPPET_LEAD;
     if (start < 0) start = 0;
@@ -1163,7 +1216,7 @@
     extra.appendChild(details);
   }
 
-  // [M10b P0] 조항(refs) 상태 명시 — 있으면 기존 칩, 없으면 "조항 미추출" 회색 칩
+  // [M10b P0] 조항(refs) 상태 명시 — 있으면 기존 칩, 없으면 "조항 미확인" 회색 칩
   // (한글이므로 .fnd-ref 를 재사용하지 않고 별도 클래스 .fnd-ref-missing, mono 미적용).
   function appendRefs(extra, row) {
     var refs = ([]).concat(row.cfr_refs || [], row.mfds_refs || []);
@@ -1173,7 +1226,7 @@
         if (r) refsWrap.appendChild(el("span", "fnd-ref", r));
       });
     } else {
-      refsWrap.appendChild(el("span", "fnd-ref-missing", _t("조항 미추출")));
+      refsWrap.appendChild(el("span", "fnd-ref-missing", _t("조항 미확인")));
     }
     extra.appendChild(refsWrap);
   }
@@ -1348,7 +1401,7 @@
       head.appendChild(firm);
     }
     if (item.published_date) {
-      var date = el("span", null, item.published_date);
+      var date = el("span", null, _pubDateText(item));
       date.style.cssText = "font-family:var(--mono);font-size:11.5px;color:var(--muted)";
       head.appendChild(date);
     }
@@ -1528,7 +1581,7 @@
       ocrBadge.setAttribute("title", _t("원문 PDF 판독 과정에서 깨진 글자가 섞여 있습니다. 원문과 대조가 필요합니다."));
       head.appendChild(ocrBadge);
     }
-    if (!inDoc) head.appendChild(el("span", "fnd-b date", row.published_date || ""));
+    if (!inDoc) head.appendChild(el("span", "fnd-b date", _pubDateText(row)));
     card.appendChild(head);
 
     var extra = el("div", "fnd-extra"); // 접힘 상태에서 숨기는 부가 섹션(원문/refs/번역고지/메타)
@@ -1677,9 +1730,9 @@
       var inspSpot = el("span", "fnd-doc-count fnd-doc-insp");
       inspSpot.setAttribute("data-doc-id", String(head.document_id));
       var inspD = _INSP_DATES && _INSP_DATES[String(head.document_id)];
-      if (inspD) inspSpot.textContent = _t("실사일") + " " + inspD;
-      else inspSpot.hidden = true;
+      inspSpot.hidden = true;
       meta.appendChild(inspSpot);
+      if (inspD) _showInspDate(inspSpot, inspD);
     }
     meta.appendChild(el("span", "fnd-doc-count", _t("지적 {n}건", { n: rows.length })));
     // 개수가 있는 EU·MHRA 문서만 같은 칸의 글을 바꾼다 — 칸은 늘지 않는다.
@@ -2191,10 +2244,10 @@
     showState("none");
     hidePager();
     if (hasDash) dashEl.hidden = true; // 문서 1건뿐이라 대시보드는 의미가 없다(파괴 아님 — 숨김만)
-    resultsEl.textContent = "";
+    clearResults();
     countEl.textContent = "";
     var doc = buildDocCard(deepLinkDocRows, "");
-    resultsEl.appendChild(doc.card);
+    fillResults([doc.card]);
     showDeepLinkFoundBanner();
     var targetId = deepLinkParam;
     // 마무리(펼침·측정·도달)는 rAF + setTimeout 이중 스케줄(finalized 가드로 1회만 실행)
@@ -2358,18 +2411,18 @@
     showState("none");
     hidePager();
     if (hasDash) dashEl.hidden = true;
-    resultsEl.textContent = "";
+    clearResults();
     countEl.textContent = "";
     countEl.appendChild(document.createTextNode(_t("유사 문구 {n}건", { n: items.length.toLocaleString("ko-KR") })));
-    var frag = document.createDocumentFragment();
+    var cards = [];
     items.forEach(function (item) {
       var row = mapSimilarItemToRow(item);
       var built = buildCard(row, "");
       appendSimilarDupBadge(built.card, item);
       appendSimilarDeepLink(built.card, item.finding_id);
-      frag.appendChild(built.card);
+      cards.push(built.card);
     });
-    resultsEl.appendChild(frag);
+    fillResults(cards);
   }
 
   // 토글 아이콘/on-상태만 갱신(DOM 재생성 없음) — buildFacetSkeleton() 옵션 갱신 관례와 동형.
@@ -2504,7 +2557,7 @@
 
     syncStateToUrl(); // [페이지네이션] ?page= 도 여기서 함께 반영(currentPage 확정 이후)
 
-    resultsEl.textContent = "";
+    clearResults();
     if (!LAST.documents.length) {
       showState("empty");
       hidePager();
@@ -2514,22 +2567,23 @@
     var query = state.q.trim().toLowerCase(); // [M10b P1] 하이라이트 검색어(trim+대소문자무시)
     // [12-03] 같은 뜻으로 함께 찾은 표기(서버 needles)도 강조한다 — 띄어 쓴 꼴·붙여 쓴 꼴 둘 다.
     HL_EXTRA = [];
+    HL_RX = (LAST._rx || []).map(function (x) { return new RegExp(x, "g"); });
     (Array.isArray(LAST.needles) ? LAST.needles : []).forEach(function (n) {
       n = String(n || "").toLowerCase();
       if (n.length >= 2 && n !== query) HL_EXTRA.push(n);
       if (n.indexOf(" ") !== -1) HL_EXTRA.push(n.replace(/\s+/g, ""));
     });
     if (query && query.indexOf(" ") === -1 && /[가-힣]/.test(query)) HL_EXTRA.push(query);
-    var frag = document.createDocumentFragment();
+    var cards = [];
     var built = [];
     // doc.findings = 이 문서에서 **매치된 지적만**(문서 전체가 아니다). 페이지 경계에서
     // 문서가 쪼개지지 않는 것은 서버가 문서 단위로 페이지를 나눈 결과다.
     LAST.documents.forEach(function (doc) {
       var d = buildDocCard(doc.findings, query);
-      frag.appendChild(d.card);
+      cards.push(d.card);
       built = built.concat(d.built);
     });
-    resultsEl.appendChild(frag);
+    fillResults(cards);
     renderPager(currentPage, totalPages, false); // moreMayExist=false — 총 페이지가 exact 라 "+" 표기가 성립하지 않는다
     // [M10b P1] "자세히 보기" 버튼 표시 여부 — DOM 삽입 후(레이아웃 확정) 1회 rAF 로 판정.
     // 본문이 3줄을 넘겨 잘렸거나(scrollHeight>clientHeight) 부가 섹션이 있으면 노출,
@@ -2642,229 +2696,42 @@
   }
   // ── [한국어 검색 품질 2026-12-03 · 대표 확인 "동의어인데 전혀 연관 검색이 진행되지는 않음"] ──
   // 검색어가 있으면 findings_search_ranked(175)를 부른다 — 같은 뜻의 표기(p_alts)를 함께 찾고,
-  // 띄어쓰기를 무시하고, 관련도순으로 준다. 같은 뜻의 표기는 통합 검색(/search/, search.js)과
-  // **같은 원천** assets/lookup*.json(빌드 파생 — 용어사전 표제어·영문·동의어)에서 고른다.
-  // · 용어 일치 규칙도 search.js 와 같다: 공백·기호를 지운 비교에서 표기 하나와 **완전히** 같을 때만.
-  //   (부분 일치로 펼치면 '시정'이 '시정 및 예방조치'를 끌고 오는 식으로 엉뚱한 결과가 섞인다.)
-  // · 오타("data intergrity"·"validaton")는 결과가 0건일 때만, 사전 낱말과 한두 글자 차이면
-  //   고친 말로 한 번 더 찾고 그 사실을 알린다(멀쩡한 낱말을 먼저 바꾸지 않는다).
+  // 띄어쓰기를 무시하고, 관련도순으로 준다. 검색어 읽기(같은 뜻의 표기·업체 이름과 별칭·오타·권할 말)는
+  // 통합 검색(/search/)과 **같은 코드·같은 자료**다: assets/word-match.js + lookup*.json·firm-names.json·search-words.json.
+  // · 고쳐 찾기는 결과가 0건일 때만, 고친 말로 한 번 더 찾고 그 사실을 알린다(멀쩡한 낱말을 먼저 바꾸지 않는다).
   // · 검색어가 없을 때·본문 전용(?text=1, 용어 카드의 사례 수와 같은 기준)일 때는 종전
   //   findings_search 그대로다(캐시·건수 계약 유지). 175 가 아직 없으면(404) 종전 함수로 돌아간다.
-  var RANKED_OFF = false, LOOKUP_P = null, HL_EXTRA = [], SEARCH_INFO = null;
-  function _cmp(s) {   // search.js compact() 와 같은 규칙
-    return String(s || "").toLowerCase().normalize("NFC").replace(/[\s\-_·.,()\[\]{}'"\/:;§]+/g, "");
-  }
+  var RANKED_OFF = false, SPLIT_OFF = false, LOOKUP_P = null, HL_EXTRA = [], HL_RX = [], SEARCH_INFO = null;
+  var W = window.GRM_WORDS;
   function loadLookup() {
     if (LOOKUP_P) return LOOKUP_P;
-    LOOKUP_P = (typeof fetch === "function" && (assetRoot || root))
-      ? fetch(assetRoot + "assets/" + (_isEn ? "lookup.en.json" : "lookup.json"))
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { return d && d.schema === "grm-lookup/v1" ? d : null; })
-          .catch(function () { return null; })
+    var get = function (name) {
+      return fetch(assetRoot + "assets/" + name).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    };
+    LOOKUP_P = (typeof fetch === "function" && W && (assetRoot || root))
+      ? Promise.all([get(_isEn ? "lookup.en.json" : "lookup.json"), get("firm-names.json"), get("search-words.json")])
+          .then(function (d) { return W.open(d[0], d[1], d[2]).lk; })
       : Promise.resolve(null);
     return LOOKUP_P;
   }
-  // 표기 하나 → 찾을 꼴들: 그대로 · 괄호 뺀 꼴 · 괄호 안 약어("Out-of-Specification (OOS) Result" → OOS).
-  function _forms(name) {
-    var out = [name], m = /^(.*?)\s*\(([^()]+)\)\s*(.*)$/.exec(name);
-    if (m) {
-      out.push((m[1] + " " + m[3]).trim());
-      if (m[1].trim()) out.push(m[1].trim());
-      m[2].split(/\s*,\s*/).forEach(function (x) { out.push(x); });
-    }
-    return out.filter(function (x) { return x && _cmp(x).length >= 2; });
-  }
-  function _termNames(t) {
-    return [t.n, t.s].concat(String(t.m || "").split(" | ")).filter(Boolean);
-  }
-  function _matchTerm(lk, q) {
-    var qc = _cmp(q), best = null;
-    if (qc.length < 2) return null;
-    (lk.terms || []).forEach(function (t) {
-      // t.x = 통합 검색과 같이 쓰는 다른 표기(알코아 · APR) — 용어를 알아보는 데만 쓰고 문장을 찾는 말로는 보내지 않는다.
-      var names = _termNames(t).concat(t.x ? t.x.split(" | ") : []), hit = false;
-      names.forEach(function (n) {
-        if (hit) return;
-        if (_forms(n).some(function (f) { return _cmp(f) === qc; })) hit = true;
-        // '무균공정 모의시험·배지충전' 의 '배지충전'처럼 가운뎃점으로 이어 쓴 표기 — 조각과 **완전히** 같을 때.
-        // [12-13] 3글자 이상으로 낮춤: '내독소'(엔도톡신·내독소)·'원자료'(원자료·기초자료)가 표제어 조각인데
-        // 4글자 기준에 걸려 같은 뜻 표기를 못 붙였다(내독소 9건 vs 엔도톡신 90건). 2글자는 그대로 막는다 —
-        // '시정·예방조치'·'차압·양압'·'방충·방서'처럼 가운뎃점이 '및'인 표기에서 '시정'→CAPA 로 잘못 펼쳐진다.
-        else if (n.split("·").some(function (x) { return _cmp(x).length >= 3 && _cmp(x) === qc; })) hit = true;
-      });
-      if (hit && (!best || (t.c || 0) > (best.c || 0))) best = t;
+  // [12-29] 끝까지 0건일 때 권할 말 → Promise [{q, n}] 최대 3개. n = 지금 켜 둔 거르개까지 넣어, 그 말을 눌렀을 때 나오는 건수.
+  function suggestWords(lk, q) {
+    if (!lk || RANKED_OFF || state.text_only) return Promise.resolve([]);
+    return W.offers(lk, q, function (word) {
+      return askRanked(1, lk, word).then(function (d) { return d.totals.findings; });
     });
-    return best;
-  }
-  function expandQuery(lk, q) {
-    // 한글 업체명(lookup firm_ko — data/firm_names_ko.json): '화이자' → 'pfizer'. DB 의 해외 업체명은 영문뿐이다.
-    var qc0 = _cmp(q);
-    var fk = lk && (lk.firm_ko || []).filter(function (r) {
-      return (r.k || []).some(function (k) { return _cmp(k) === qc0; });
-    })[0];
-    if (fk) return (fk.q || []).slice(0, 4);
-    var t = lk ? _matchTerm(lk, q) : null;
-    if (!t) return [];
-    var seen = {}, alts = [];
-    _termNames(t).concat(t.q ? [t.q] : []).forEach(function (n) {
-      _forms(n).forEach(function (f) {
-        // '무균공정·무균조작' 처럼 가운뎃점으로 이어 쓴 표제어는 본문에 그대로 나오지 않는다 —
-        // 조각(3글자 이상)으로 찾는다. '함량·역가시험'의 '함량' 같은 두 글자 조각은 너무 넓어 뺀다.
-        var parts = f.indexOf("·") >= 0
-          ? f.split("·").filter(function (x) { return _cmp(x).length >= 3; })
-          : [f];
-        parts.forEach(function (p) {
-          var k = _cmp(p);
-          if (k && !seen[k]) { seen[k] = 1; alts.push(p.trim()); }
-        });
-      });
-    });
-    return alts.slice(0, 15);
-  }
-  // 오타 고치기 — 사전 낱말 = 용어 표기와 업체 이름의 영문 낱말(5자 이상). 한 낱말이라도 고쳐지면
-  // 고친 검색어를, 아니면 "" 를 준다. 편집 거리(인접 바꿈 포함) 5~7자는 1, 8자 이상은 2 까지.
-  var VOCAB = null;
-  function _vocab(lk) {
-    if (VOCAB) return VOCAB;
-    VOCAB = {};
-    var add = function (s) {
-      String(s || "").toLowerCase().split(/[^a-z]+/).forEach(function (w) {
-        if (w.length >= 5) VOCAB[w] = (VOCAB[w] || 0) + 1;
-      });
-    };
-    (lk.terms || []).forEach(function (t) { _termNames(t).forEach(add); });
-    (lk.firms || []).forEach(function (f) { add(f.n); });
-    return VOCAB;
-  }
-  function _dist(a, b, max) {
-    if (Math.abs(a.length - b.length) > max) return max + 1;
-    var d = [], i, j;
-    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
-    for (j = 1; j <= b.length; j++) d[0][j] = j;
-    for (i = 1; i <= a.length; i++) {
-      var rowMin = Infinity;
-      for (j = 1; j <= b.length; j++) {
-        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
-        var v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
-        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
-          v = Math.min(v, d[i - 2][j - 2] + 1);
-        }
-        d[i][j] = v;
-        if (v < rowMin) rowMin = v;
-      }
-      if (rowMin > max) return max + 1;
-    }
-    return d[a.length][b.length];
-  }
-  // [12-25] 멀쩡한 낱말은 고치지 않는다 — 문장 50개 점검에서 9문장이 released→release·paint→point·There→thera 로 바뀌었다.
-  // 아는 낱말 = 사전 낱말 · 그 낱말의 꼴바꿈(operators·documented·rewritten) · 흔한 영어 낱말.
-  var COMMON = " about above after again against almost already although always among another around because been before began being below between beyond both cannot could doing during either enough every found further given having however later least might missing never often other others ought paint place rather right seven several shall should since still their theirs them then there these thing things think third those three through together toward towards under until using water wants where whether which while whole whose within without would write wrong years ";
-  function _knownWord(voc, w) {
-    if (voc[w] || COMMON.indexOf(" " + w + " ") >= 0) return true;
-    var has = function (x) { return x.length >= 4 && !!(voc[x] || (voc[x + "s"] && !/s$/.test(x))); };
-    var stems = function (x) {
-      var out = [x], m = /^(.+?)(ies|ied)$/.exec(x);
-      if (m) out.push(m[1] + "y");
-      m = /^(.+?)(ing|ed|es|ers|er|ors|or|ly|s)$/.exec(x);
-      if (m) {
-        out.push(m[1], m[1] + "e");
-        if (/(.)\1$/.test(m[1])) out.push(m[1].slice(0, -1));   // stopped → stop
-      }
-      return out;
-    };
-    var bare = w.replace(/^(?:re|un|non|pre|dis|mis)(?=[a-z]{4})/, "");
-    return stems(w).concat(bare !== w ? stems(bare) : []).some(has);
-  }
-  function fixTypos(lk, q) {
-    if (!lk) return "";
-    var voc = _vocab(lk), changed = 0, unknown = 0;
-    var out = q.split(/(\s+)/).map(function (w) {
-      var lw = w.toLowerCase();
-      if (!/^[a-z]{5,}$/.test(lw) || _knownWord(voc, lw)) return w;
-      unknown++;
-      var max = lw.length >= 8 ? 2 : 1, best = "", bd = max + 1, bf = 0;
-      Object.keys(voc).forEach(function (cand) {
-        var dd = _dist(lw, cand, max);
-        if (dd < bd || (dd === bd && voc[cand] > bf)) { bd = dd; best = cand; bf = voc[cand]; }
-      });
-      if (best && bd <= max) { changed++; return best; }
-      return w;
-    }).join("");
-    // 다섯 낱말부터는 문장으로 본다 — 모르는 낱말이 딱 하나일 때만 그 낱말을 오타로 고친다.
-    if (q.trim().split(/\s+/).length >= 5 && unknown > 1) return "";
-    return changed ? out : "";
-  }
-  // [12-13] 여러 낱말 검색어가 0건이면 — 낱말을 줄여 **용어사전 표제어·동의어와 완전히 같은** 가장 긴 이어진
-  // 부분을 찾는다('컴퓨터 시스템 밸리데이션' → '컴퓨터 시스템', 'IQ OQ PQ' → 'IQ'). 사전에 없는 부분
-  // ('데이터'·'수기')으로는 좁히지 않는다 — 엉뚱하게 넓은 결과보다 0건 안내가 낫다. 사례가 1,000건 이상인
-  // 넓은 용어('기록' 4,300·'오염'·'밸리데이션')로도 좁히지 않는다('수기 기록' → '기록' 은 상위 10건이 무관했다).
-  var NARROW_MAX_CASES = 1000;
-  function narrowQuery(lk, q) {
-    if (!lk) return "";
-    var w = q.trim().split(/\s+/);
-    if (w.length < 2) return "";
-    for (var len = w.length - 1; len >= 1; len--) {
-      var best = null, bestC = -1;
-      for (var i = 0; i + len <= w.length; i++) {
-        var sub = w.slice(i, i + len).join(" ");
-        var t = _matchTerm(lk, sub);
-        if (t && (t.c || 0) < NARROW_MAX_CASES && (t.c || 0) > bestC) { best = sub; bestC = t.c || 0; }
-      }
-      if (best) return best;
-    }
-    return "";
-  }
-
-  // [12-25] 0건일 때만 — 문장에 없는 꼴로 적힌 이름을 문장에 있는 꼴로 바꾼다({q, alts}). 통합 검색(search.js)과 같은 규칙.
-  // '21CFR211.100' → 211.100 · '부속서 1' → EU GMP Annex 1 · 'Dr Reddys' → Dr. Reddy's … · '셀트리옹' → 셀트리온
-  function renameQuery(lk, q) {
-    if (!lk) return null;
-    var qc = _cmp(q), m = /^(?:21\s*)?cfr\s*(?:part\s*)?(\d{1,4}\.\d+)/i.exec(q.trim());
-    if (m) return { q: m[1], alts: [] };
-    var doc = (lk.docs || []).filter(function (d) {
-      return String(d.m || "").split(" | ").some(function (n) { return _cmp(n) === qc; });
-    })[0];
-    if (doc) {
-      return { q: doc.n, alts: doc.m.split(" | ").filter(function (n) {
-        return n !== String(doc.t || "").toLowerCase() && _cmp(n) !== qc && _cmp(n) !== _cmp(doc.n);
-      }).slice(0, 15) };
-    }
-    var bare = function (n) {
-      return n.replace(/\(주\)|㈜|주식회사/g, " ").trim() /* i18n-ignore */
-        .replace(/(?:[\s,]+(?:incorporated|inc|limited|ltd|llc|corporation|corp|company|co|gmbh|ag|plc|pvt|private)\.?)+$/i, "").trim();
-    };
-    if (qc.length >= 5) {
-      var firm = (lk.firms || []).filter(function (f) { return _cmp(f.n).indexOf(qc) === 0; })
-        .sort(function (a, b) { return (b.f || 0) - (a.f || 0); })[0];
-      if (firm && _cmp(bare(firm.n)) !== qc) return { q: bare(firm.n), alts: [] };
-    }
-    if (qc.length < 4 || !/^[가-힣]+$/.test(qc)) return null; /* i18n-ignore */
-    var qj = qc.normalize("NFD"), best = "", many = false;
-    var look = function (n) {
-      var c = _cmp(n);
-      if (!c || Math.abs(c.length - qc.length) > 1 || _dist(qj, c.normalize("NFD"), 1) !== 1) return;
-      if (best && _cmp(best) !== c) many = true;
-      best = best || n;
-    };
-    (lk.terms || []).forEach(function (t) { _termNames(t).forEach(look); });
-    (lk.firms || []).forEach(function (f) { look(bare(f.n)); });
-    (lk.firm_ko || []).forEach(function (r) { (r.k || []).forEach(look); });
-    return best && !many ? { q: best, alts: [] } : null;   // 비슷한 이름이 둘 이상이면 고르지 않는다
   }
 
   function fetchSearch(page) {
     var q = state.q.trim();
     if (!q || state.text_only || RANKED_OFF) return fetchSearchPlain(page);
     return loadLookup().then(function (lk) {
-      var alts = expandQuery(lk, q);
-      return fetchRanked(page, q, alts).then(function (d) {
-        var named = !d.totals.findings ? renameQuery(lk, q) : null;
-        var fixed = named ? named.q : (!d.totals.findings) ? (fixTypos(lk, q) || narrowQuery(lk, q)) : "";
-        if (!fixed) { d._info = alts.length ? { alts: alts } : null; return d; }
-        var alts2 = named && named.alts.length ? named.alts : expandQuery(lk, fixed);
-        return fetchRanked(page, fixed, alts2).then(function (d2) {
+      return askRanked(page, lk, q).then(function (d) {
+        var fixed = !d.totals.findings && lk ? W.repair(lk, q) : "";
+        if (!fixed) { d._info = d._show.length ? { alts: d._show } : null; return d; }
+        return askRanked(page, lk, fixed).then(function (d2) {
           if (!d2.totals.findings) { d._info = null; return d; }   // 바꿔도 0건이면 바꿨다고 알리지 않는다
-          d2._info = { fixed: fixed, from: q, alts: alts2 };
+          d2._info = { fixed: fixed, from: q, alts: d2._show };
           return d2;
         });
       });
@@ -2875,20 +2742,33 @@
     });
   }
 
-  function fetchRanked(page, q, alts) {
+  // 검색어 하나를 묻는다. 낱말이 둘 이상이거나 업체 이름이 섞여 있으면 나눈 말(232 의 p_groups·p_firm_keys)도 보낸다.
+  // 232 가 아직 없으면(404) 그 인자를 빼고 다시 묻는다 — 이번 방문 내내.
+  function askRanked(page, lk, q) {
+    var p = lk ? W.phrases(lk, q) : { q: q, alts: [], show: [] }, sp = SPLIT_OFF ? null : W.splitWords(lk, q);
+    var ask = sp ? fetchRanked(page, sp.firms.length && !sp.rx.length ? "" : p.q, p.alts, sp).catch(function (err) {
+      if (!err || err.status !== 404) throw err;
+      SPLIT_OFF = true; sp = null;
+      return fetchRanked(page, p.q, p.alts);
+    }) : fetchRanked(page, p.q, p.alts);
+    return ask.then(function (d) { d._show = p.show; d._rx = sp ? sp.rx : []; return d; });
+  }
+
+  function fetchRanked(page, q, alts, split) {
+    var more = split ? { p_groups: split.rx, p_firm_keys: split.firms } : {};
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, searchAttemptMs()) : null;
     return _fetchT(url.replace(/\/$/, "") + "/rest/v1/rpc/findings_search_ranked", {
       signal: ctl ? ctl.signal : undefined,
       method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(Object.assign(more, {
         p_q: q, p_alts: alts,
         p_source: state.source, p_category: state.category_code, p_month: state.month,
-        p_evidence: state.evidence_level, p_review_status: state.review_status, p_agency: state.agency,
+        p_evidence: state.evidence_level, p_review_status: state.review_status, p_agency: state.agency || (split && split.agency) || "",
         p_sort: state.sort, p_page: page, p_docs_per_page: DOCS_PER_PAGE, p_country: state.country,
         p_orig_lang: state.orig_lang === "en" ? "en" : "", p_text_only: !!state.text_only,
-      }),
+      })),
     }).then(function (r) {
       if (timer) clearTimeout(timer);
       if (!r.ok) {
@@ -3003,8 +2883,8 @@
     if (kind === "info") {
       // [12-03] 무엇을 함께 찾았는지 한 줄로 — 고친 오타 · 같은 뜻의 표기(검색어와 다른 것만, 최대 4개).
       var info = retryPage || {};
-      var qc = _cmp(state.q);
-      var shown = (info.alts || []).filter(function (a) { return _cmp(a) !== qc; }).slice(0, 4);
+      var qc = W.compact(state.q);
+      var shown = (info.alts || []).filter(function (a) { return W.compact(a) !== qc; }).slice(0, 4);
       var bits = [];
       if (info.fixed) bits.push(_t("‘{from}’ 결과가 없어 ‘{fixed}’(으)로 찾았습니다.", { from: info.from, fixed: info.fixed }));
       if (shown.length) bits.push(_t("같은 뜻으로 함께 찾은 표기: {terms}", { terms: shown.join(" · ") }));
@@ -3023,6 +2903,43 @@
       btn.addEventListener("click", function () { goToPage(retryPage); });
       noticeEl.appendChild(btn);
     }
+  }
+
+  // [12-29] 고쳐 찾아도 0건이면 '검색 결과가 없습니다.' 아래에 건수가 있는 말을 권한다. 없으면 아무것도 더하지 않는다.
+  var offerEl = null;
+  function clearOffer() {
+    if (offerEl && offerEl.parentNode) offerEl.parentNode.removeChild(offerEl);
+    offerEl = null;
+  }
+  function offerWords(token) {
+    var q = state.q.trim();
+    if (!q || similarMode) return;
+    loadLookup().then(function (lk) { return suggestWords(lk, q); }).then(function (words) {
+      if (token !== navToken || similarMode || state.q.trim() !== q || !words.length) return;
+      clearOffer();
+      offerEl = document.createElement("div");
+      offerEl.className = "fnd-offer";
+      var head = document.createElement("p");
+      head.textContent = _t("비슷한 검색어");
+      offerEl.appendChild(head);
+      words.forEach(function (w) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var name = document.createElement("span");
+        name.textContent = w.q;
+        btn.appendChild(name);
+        btn.appendChild(document.createTextNode(" · " + _t("지적 {n}건", { n: w.n.toLocaleString("ko-KR") })));
+        btn.addEventListener("click", function () {
+          clearTimeout(debounceTimer);
+          state.q = w.q;
+          if (qInput) qInput.value = w.q;
+          currentPage = 1;
+          goToPage(1);
+        });
+        offerEl.appendChild(btn);
+      });
+      emptyEl.appendChild(offerEl);
+    }).catch(function () {});
   }
 
   function goToPage(n) {
@@ -3052,8 +2969,10 @@
         }
         LAST = data;
         currentPage = target;
+        clearOffer();
         render(); // render() 가 pager 를 통째로 재생성하므로 로딩 상태는 자연히 정리된다.
         if (data._info) searchNotice("info", data._info);
+        if (!data.totals.findings) offerWords(myToken);
         // [212] 검색어 모으기(켜진 빌드에서만 있다). 조건을 건 결과 건수는 검색어의 건수가 아니라서 싣지 않는다.
         if (window.GRM_TERM && !similarMode) {
           var narrowed = state.text_only || ACTIVE_FILTER_DEFS.some(function (def) { return def[0] !== "q" && !!state[def[0]]; });
@@ -3319,6 +3238,7 @@
       // 단독 렌더, notfound/일반=목록 렌더 — 첫 응답이 이미 LAST 에 있어 재요청 없음).
       maybeFinishInit();
       if (data._info && deepLinkStatus !== "found") searchNotice("info", data._info);
+      if (!data.totals.findings && deepLinkStatus !== "found") offerWords(initToken);
     })
     .catch(function () {
       // [PR-0 딥링크] 목록 fetch 가 실패해도 이미 확정된 딥링크 단건 렌더는 덮어쓰지 않는다.

@@ -252,6 +252,8 @@ def confirmed_by_source_compare(
     아래를 모두 만족할 때만 확인으로 친다. 하나라도 모자라면 넣지 않는다(= 경보 그대로).
       - 그 소스의 대조 항목 **전부**가 max_age 안의 보고서에 있다(항목마다 가장 최근 것)
       - 판정 정상, 원천 목록 1건 이상, 일부만 읽은 대조가 아님
+        또는 창 안 0건(source_quiet)이면서 피드에 글이 있고 가장 새 글이 창보다 앞섬 — 빈 응답은 확인이 아니다
+        ([2026-12-28] MHRA 블로그 새 글 12-18, 창 12-21~28 이 '피드 파손 의심'으로 울렸다)
       - 놓침·기한 넘긴 미뤄짐·장부 이전 유예가 0건
       - 대조 창이 최근 7일을 덮는다
     """
@@ -274,8 +276,12 @@ def confirmed_by_source_compare(
             start = date.fromisoformat(str((row.get("window") or {}).get("start") or ""))
         except ValueError:
             return False
-        return (row.get("verdict") == "ok" and row.get("partial") is False
-                and int(counts.get("listed") or 0) > 0
+        feed = row.get("feed") or {}
+        newest = str(feed.get("newest") or "")
+        read = (row.get("verdict") == "ok" and int(counts.get("listed") or 0) > 0) or (
+            row.get("verdict") == "source_quiet" and counts.get("listed") == 0
+            and int(feed.get("entries") or 0) > 0 and "" < newest < start.isoformat())
+        return (read and row.get("partial") is False
                 and all(counts.get(k) == 0 for k in ("missed", "deferred_overdue", "pre_ledger"))
                 and start <= (made - timedelta(days=7)).date())
 
@@ -286,6 +292,9 @@ def confirmed_by_source_compare(
         listed = sum(int(latest[k][1]["counts"]["listed"]) for k in keys)
         day = min(latest[k][0] for k in keys).date().isoformat()
         out[source] = f"{day} 원천 대조: 원천 목록 {listed}건 중 놓침 0건"
+        quiet = sorted(str(latest[k][1]["feed"]["newest"]) for k in keys if latest[k][1]["verdict"] == "source_quiet")
+        if quiet:
+            out[source] += f", 새 글이 없던 목록의 가장 새 글 {quiet[-1]}"
     return out
 
 

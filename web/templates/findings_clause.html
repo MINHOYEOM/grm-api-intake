@@ -267,5 +267,5 @@
       <p class="fx-note">{{ _('<b>그 시점의 기록입니다.</b> 이후 시정 결과는 원 기관 발표를 확인하세요.') }}</p>
     </section>
   </div>
-</main>
+{% if clause.by_source | selectattr('source', 'equalto', 'Health Canada Inspection') | list %}{% include "partials/ogl_canada_credit.html" %}{% endif %}</main>
 {% endblock %}

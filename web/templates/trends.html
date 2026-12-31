@@ -106,7 +106,7 @@
             <span class="tr-fold-caret" aria-hidden="true">&#9660;</span>
           </summary>
           <div class="tr-fold-body">
-            <p class="tr-read">{{ _("각 영역이 전체에서 차지하는 <b>비중</b>이 두 기간 사이에 얼마나 달라졌는지입니다. 비중은 두 기간 각각에서 합이 100%라, 어딘가 늘면 어딘가는 줄어듭니다. 표본이 얇은 영역은 한두 건에도 비율이 크게 흔들려 빼 두었습니다.") }}</p>
+            <p class="tr-read">{{ _("각 영역이 전체에서 차지하는 <b>비중</b>이 두 기간 사이에 얼마나 달라졌는지입니다. 비중은 두 기간 각각에서 합이 100%라, 어딘가 늘면 어딘가는 줄어듭니다. 건수가 적은 영역은 한두 건에도 비율이 크게 흔들려 빼 두었습니다.") }}</p>
             <div class="tr-move-cols">
               <div>
                 <h3 class="tr-sub-h">{{ _("비중이 커진 영역") }}</h3>
@@ -150,10 +150,10 @@
           위쪽 '먼저 알아두세요' 블록에 세 줄로 있었는데, 아직 아무것도 못 본 사람에게
           주의사항부터 읽히는 자리였다. 데이터 현황 면으로 가는 링크가 여기 있다
           (세그먼트에서 내린 대신 각주가 그 목적지를 연다). -#}
-      <p class="tr-more">{{ _('모으는 곳은 FDA 483 · Warning Letter · 식약처 · 캐나다 실사 · EU·영국 GMP 비준수입니다 &mdash; &lsquo;전체&rsquo;는 이 다섯을 합친 값이에요. 여기서 세는 날짜는 <b>자료가 공개된 날</b>이고, <b>캐나다 실사</b>만 원천이 공개일을 주지 않아 실사일이 그 자리에 들어갑니다. 어느 기관에서 얼마나 모았는지, 연도별 확보량이 얼마나 다른지는 <a href="{rel_root}findings/coverage/index.html">데이터 현황</a>에서 볼 수 있습니다.', rel_root=rel_root) }}</p>
+      <p class="tr-more">{{ _('모으는 곳은 FDA 483 · Warning Letter · 식약처 · 캐나다 실사 · EU·영국 GMP 비준수입니다 &mdash; &lsquo;전체&rsquo;는 이 다섯을 합친 값이에요. 여기서 세는 날짜는 <b>자료가 공개된 날</b>이고, <b>캐나다 실사</b>만 캐나다 보건부가 공개일을 밝히지 않아 실사일이 그 자리에 들어갑니다. 어느 기관에서 얼마나 모았는지, 연도별 확보량이 얼마나 다른지는 <a href="{rel_root}findings/coverage/index.html">데이터 현황</a>에서 볼 수 있습니다.', rel_root=rel_root) }}</p>
     </div>
   </div>
-</main>
+{% include "partials/ogl_canada_credit.html" %}</main>
 {% include "partials/trends_style.html" %}
 {% endblock %}
 {% block scripts %}<script src="{{ asset_root }}assets/trends.js?v={{ trendsjs_ver }}" defer></script>{% endblock %}

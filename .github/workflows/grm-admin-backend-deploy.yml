@@ -51,7 +51,8 @@ jobs:
             supabase/functions/admin-brevo/index.ts \
             supabase/functions/newsletter-optin/index.ts \
             supabase/functions/newsletter-subscribe/index.ts \
-            supabase/functions/account-delete/index.ts
+            supabase/functions/account-delete/index.ts \
+            supabase/functions/member-alert-off/index.ts
           do
             for attempt in 1 2 3; do
               if deno check "$file"; then

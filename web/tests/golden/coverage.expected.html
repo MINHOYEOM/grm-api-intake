@@ -10,13 +10,13 @@
 <meta name="google-site-verification" content="pm3IGW80AsWscJVlQzMZel18pFcjFTxCxXrTDXqcjx4" />
 <meta name="naver-site-verification" content="51283dc3591917baf9e057d220f053a91131bbe2" />
 <title>데이터 현황 · GRM</title>
-<meta name="description" content="GRM 규제 지적사항 데이터의 수집 현황 — 기관별 소스 구성, 연도별 확보량, 연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다." />
+<meta name="description" content="GRM 규제 지적사항 데이터의 수집 현황 — 기관별 자료 비중, 연도별 확보량, 연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다." />
 <link rel="canonical" href="https://grm-solutions.com/findings/coverage/" /><link rel="alternate" type="application/rss+xml" title="GRM 주간 브리프" href="/rss.xml" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Global Regulatory Monitor" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:title" content="데이터 현황 · GRM" />
-<meta property="og:description" content="GRM 규제 지적사항 데이터의 수집 현황 — 기관별 소스 구성, 연도별 확보량, 연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다." />
+<meta property="og:description" content="GRM 규제 지적사항 데이터의 수집 현황 — 기관별 자료 비중, 연도별 확보량, 연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다." />
 <meta property="og:url" content="https://grm-solutions.com/findings/coverage/" />
 <meta property="og:image" content="https://grm-solutions.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -30,8 +30,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Serif+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="/assets/grm.css?v=73d2ca29">
-<link rel="stylesheet" href="/assets/pet.css?v=4eb979f5">
+<link rel="stylesheet" href="/assets/grm.css?v=@HASH@">
+<link rel="stylesheet" href="/assets/pet.css?v=@HASH@">
 <link rel="alternate" hreflang="ko" href="https://grm-solutions.com/findings/coverage/" />
 <link rel="alternate" hreflang="en" href="https://grm-solutions.com/en/findings/coverage/" />
 <link rel="alternate" hreflang="x-default" href="https://grm-solutions.com/findings/coverage/" />
@@ -95,14 +95,14 @@
 
     <div id="tr-content" hidden>
       <section class="tr-stats" id="tr-stats" aria-label="핵심 통계"></section><div class="imp" id="tr-coverage-note" hidden>
-        <span class="lab">읽기 전에</span><p>아래 집계의 날짜는 <b>자료가 공개된 날</b>입니다 &mdash; 다만 <b>캐나다 실사</b>는 원천이 공개일을 주지 않아 <b>실사일</b>이 그 자리에 들어갑니다. <b>문서를 열면</b> 그 문서의 실사일과 공개일을 각각 확인할 수 있습니다.</p>
+        <span class="lab">읽기 전에</span><p>아래 집계의 날짜는 <b>자료가 공개된 날</b>입니다 &mdash; 다만 <b>캐나다 실사</b>는 캐나다 보건부가 공개일을 밝히지 않아 <b>실사일</b>이 그 자리에 들어갑니다. <b>문서를 열면</b> 그 문서의 실사일과 공개일을 각각 확인할 수 있습니다.</p>
         <p id="tr-coverage-text"></p>
         <p>연도별 확보량이 10배 넘게 차이나므로, 연도 간 비교는 건수가 아니라 <b>구성비(%)</b>로만 하셔야 합니다. 건수 비교는 규제 활동이 아니라 저희 수집 이력을 비교하는 것이 됩니다.</p>
       </div>
 
-      <section class="tr-block" aria-label="소스 구성">
-        <h2 class="tr-h">소스 구성</h2>
-        <p class="tr-read">지적사항이 어느 기관 문서에서 왔는지입니다. 소스마다 문서 한 건에 담기는 지적 수가 다르므로(실사보고서는 여러 건, 비준수 보고서는 대개 한 건), 이 구성비는 규제 강도가 아니라 문서 형식의 차이도 함께 반영합니다.</p>
+      <section class="tr-block" aria-label="자료별 비중">
+        <h2 class="tr-h">자료별 비중</h2>
+        <p class="tr-read">지적사항이 어느 기관 문서에서 왔는지입니다. 자료마다 문서 한 건에 담기는 지적 수가 다르므로(실사보고서는 여러 건, 비준수 보고서는 대개 한 건), 이 구성비는 규제 강도가 아니라 문서 형식의 차이도 함께 반영합니다.</p>
         <div id="tr-source" class="tr-source"></div>
       </section>
 
@@ -110,7 +110,7 @@
         <h2 class="tr-h">연도별 공개량</h2>
         <p class="tr-read">그 해 날짜로 공개된 문서에서 나온 지적 수, 즉 저희가 연도별로 확보한 자료의 양입니다. 막대가 높은 해는 그 해에 문서가 많이 공개됐다는 뜻이지, <b>그 해에 지적이 많아졌다는 뜻이 아닙니다</b>.</p>
         <div id="tr-year" class="tr-year"></div>
-        <p class="tr-note">연도별 높이 차이는 소스마다 거슬러 올라간 범위가 다르기 때문이기도 합니다 &mdash; 캐나다 실사는 2021년 이후만, Warning Letter 는 수집을 시작한 이후만 담겨 있어 그 이전 연도는 실제보다 적은 하한치로 보셔야 합니다.</p>
+        <p class="tr-note">연도별 높이 차이는 자료마다 거슬러 올라간 범위가 다르기 때문이기도 합니다 &mdash; 캐나다 실사는 2021년 이후만, Warning Letter 는 수집을 시작한 이후만 담겨 있어 그 이전 연도는 실제보다 적은 하한치로 보셔야 합니다.</p>
       </section><section class="tr-block" aria-label="전 기간 카테고리 구성">
         <h2 class="tr-h">전 기간 카테고리 구성</h2>
         <p class="tr-read">2016년 이후 모아 둔 전량을 합친 순위입니다. 최근 흐름이 아니라 <b>우리가 확보한 자료가 어느 영역에 몰려 있는지</b>를 보여줍니다 &mdash; 지금 무엇이 지적되는지는 <a href="../../findings/trends/index.html">지적 경향</a>에서 기관을 골라 보세요.</p>
@@ -129,8 +129,8 @@
         <p class="tr-note" id="tr-heatmap-note" hidden></p>
       </section>
 
-      <section class="tr-block" aria-label="수집량 상위 업체">
-        <h2 class="tr-h">수집량 상위 업체</h2>
+      <section class="tr-block" aria-label="문서가 많은 업체">
+        <h2 class="tr-h">문서가 많은 업체</h2>
         <p class="tr-read"><b>품질이 나쁜 순서가 아닙니다.</b> 저희가 확보한 공개 문서가 많은 업체일수록 위에 옵니다 &mdash; 실사를 여러 번 받았거나 문서가 긴 업체가 올라오며, 문서 한 건에 지적이 여러 개 담기기 때문입니다. 특정 업체의 이력을 보시려면 순위가 아니라 <a href="../../findings/firm/index.html">업체 조회</a>를 쓰세요.</p>
         <div id="tr-firms" class="tr-firms"></div>
         <div id="tr-firm-detail" class="tr-firm-detail" hidden></div>
@@ -679,10 +679,10 @@ if(_nt&&_nm){
   b.hidden=false;
 })();
 </script>
-<script src="/assets/pet.js?v=4433fce6" defer></script>
-<script src="/assets/site-popup.js?v=8b64d29c" defer></script>
-<script src="/assets/site-promo.js?v=1edaf5e4" defer></script>
-<script src="../../assets/trends.js?v=b1c089af" defer></script>
+<script src="/assets/pet.js?v=@HASH@" defer></script>
+<script src="/assets/site-popup.js?v=@HASH@" defer></script>
+<script src="/assets/site-promo.js?v=@HASH@" defer></script>
+<script src="../../assets/trends.js?v=@HASH@" defer></script>
 <style>
 .grm-card-actions{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2,rgba(26,24,21,.09));gap:8px;align-items:center;flex-wrap:wrap}
 body.grm-has-share .grm-card-actions{display:flex}

@@ -175,5 +175,63 @@ class CardWeightRenderTest(unittest.TestCase):
         self.assertFalse(any(render._HANGUL_RE.search(cv["imp_label"]) for cv in views))
 
 
+class FindingTotalTest(unittest.TestCase):
+    """상세 분석 머리 건수 = 원문 지적 건수(설명 칸 수가 아니다) · 맨 위 건수 어긋남 점검(2026-12-28)."""
+
+    @staticmethod
+    def _brief(date: str) -> dict:
+        p = ROOT / "web" / "data" / "briefs" / f"brief_web_{date}.json"
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    @staticmethod
+    def _card483(n: int = 3, rows: tuple = ("가(관찰 1)", "나(관찰 2)"), **over) -> dict:
+        return {"id": "x", "type_tag": "483", "card_type": "FDA 483 실사 관찰",
+                "summary": f"FDA가 Form 483(관찰사항 {n}건)을 발행했다.",
+                "deterministic_detail": {"type": "fda_483_observations", "count": n, "observations": [
+                    {"number": i, "deficiency": "x"} for i in range(1, n + 1)]},
+                "deep_analysis": {"key_violations": [{"observation": r} for r in rows]}, **over}
+
+    def test_published_cards_show_source_total(self):
+        cards = {c["id"]: c for c in self._brief("2026_12_28")["cards"]}
+        self.assertEqual(render._deep_count(cards["fda483-197442"]), "Observation 5건")   # 설명 칸 4
+        self.assertEqual(render._deep_count(cards["137530cbc9e1"]), "위반 3건")           # 설명 칸 6
+
+    def test_partial_and_unknown(self):
+        self.assertEqual(render._deep_count(self._card483()), "Observation 3건 중 2건")
+        self.assertEqual(render._deep_count(self._card483(rows=("가(관찰 1~3)",))), "Observation 3건")
+        self.assertEqual(render._deep_count(self._card483(rows=("번호 없음",))), "Observation 3건")
+        c = self._card483()
+        c["deterministic_detail"]["observations"] = [{"number": 14}, {"number": 16}]
+        self.assertEqual(render._deep_count(c), "")                                      # 일부 공개 483
+        self.assertEqual(render._deep_count({"deep_analysis": {"key_violations": [{}]}}), "")  # 행정처분
+
+    def test_refs(self):
+        self.assertEqual(cw.finding_refs("가(관찰 2~4) 나(위반 1, 3) 다(관찰 7·9)"), {1, 2, 3, 4, 7, 9})
+        self.assertEqual(cw.finding_refs("관찰 14건 (2026-11)"), set())
+        # 붙임표는 하위 번호다(11-23호 Rohto·HG Medical) — 1~4번 범위로 읽으면 멀쩡한 카드가 어긋남으로 뜬다.
+        self.assertEqual(cw.finding_refs("가(관찰 1-1~4) 나(관찰 1-6, 1-7) 다(관찰 3-2)"), {1, 3})
+
+    def test_conflicting_total_is_hidden_and_blocks_from_1228(self):
+        bad = self._card483(n=1, rows=("가(관찰 1)", "나(관찰 3)"))
+        self.assertEqual(cw.finding_total_problems(bad), ["맨 위 1건인데 본문은 3번까지 가리킨다"])
+        self.assertEqual(render._deep_count(bad), "")
+        self.assertEqual(render._finding_tag(bad, render._KO, None), "")
+        short = self._card483(n=1, rows=("가(관찰 1)",), summary="Form 483(관찰사항 4건)을 발행했다.")
+        self.assertEqual(cw.finding_total_problems(short), ["맨 위 1건인데 요약은 4건"])
+        fixed = next(c for c in self._brief("2026_11_30")["cards"] if c["id"] == "fda483-196254")
+        self.assertEqual(cw.finding_total_problems(fixed), [])       # 원문대로 고친 발행본은 어긋남이 없다
+        # 고치기 전처럼 요약과 목록의 건수가 어긋난 카드
+        neva = {**fixed, "summary": fixed["summary"].replace("관찰사항 2건", "관찰사항 8건")}
+        self.assertNotEqual(neva["summary"], fixed["summary"])
+        en = render.Translator("en")
+        for v in (render._card_view(neva), render._card_view(neva, en, "en")):   # 두 언어 모두 숨긴다
+            self.assertTrue(v["count_conflict"])
+            self.assertEqual(v["inspection"]["chips"], [])
+        gate = lambda d: render.validate_finding_totals([{"brief": {"publish_date": d}, "cards": [bad]}])  # noqa: E731
+        self.assertEqual(len(gate("2026-12-28")), 1)
+        self.assertEqual(gate("2026-12-21"), [])
+        self.assertEqual(render.validate_finding_totals([self._brief("2026_12_28")]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

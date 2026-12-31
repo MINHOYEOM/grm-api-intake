@@ -25,12 +25,20 @@ on:
       - 'web/migrations/*firm_event_*'
       - 'web/migrations/rollback/*firm_event_*'
       - 'tests/sql/firm_event_wl_link.sql'
+      - 'tests/sql/firm_event_same_plant.sql'
+      - 'web/migrations/*firm_hc_sites*'
+      - 'web/migrations/rollback/*firm_hc_sites*'
+      - 'tests/sql/firm_hc_sites.sql'
       - 'web/migrations/*findings_ncr_documents*'
       - 'web/migrations/rollback/*findings_ncr_documents*'
       - 'tests/sql/findings_ncr_documents.sql'
       - 'web/migrations/*wl_fei*'
       - 'web/migrations/rollback/*wl_fei*'
       - 'tests/sql/wl_fei_recipient_rule.sql'
+      - 'tests/sql/wl_fei_inspection_statement.sql'
+      - 'web/migrations/*firm_site_link*'
+      - 'web/migrations/rollback/*firm_site_link*'
+      - 'tests/sql/firm_site_link.sql'
       - '.github/workflows/grm-raw-signal-versions-check.yml'
   workflow_dispatch:
 permissions:
@@ -100,3 +108,23 @@ jobs:
         run: |
           sudo -u postgres createdb wl_fei_recipient_rule_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d wl_fei_recipient_rule_test -f tests/sql/wl_fei_recipient_rule.sql
+      # [219 2026-12-28] 같은 공장의 다른 기관 기록 — 나눠 읽기·확정만 넣기·절반 안전판·화면 함수·권한·되돌리기.
+      - name: Check same-plant records from other agencies (219) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb firm_site_link_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_site_link_test -f tests/sql/firm_site_link.sql
+      # [220 2026-12-28] 경고서한 첫 문장 — 같은 FEI·같은 실사일만 잇기, FDA 실사 자료로 빈 번호 채우기·되돌리기.
+      - name: Check warning letter inspection statements (220) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb wl_fei_inspection_statement_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d wl_fei_inspection_statement_test -f tests/sql/wl_fei_inspection_statement.sql
+      # [228 2026-12-28] 업체 화면 — 시설번호가 같으면 이름이 달라도 실사를 싣기·잘못 적힌 번호 막기·되돌리기.
+      - name: Check same-plant inspections under another name (228) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb firm_event_same_plant_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_event_same_plant_test -f tests/sql/firm_event_same_plant.sql
+      # [229 2026-12-29] 업체 화면 — 캐나다 보고서의 시설 이름·도시(공개 문서만·원본 표는 닫힌 채)·되돌리기.
+      - name: Check Health Canada site names (229) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb firm_hc_sites_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_hc_sites_test -f tests/sql/firm_hc_sites.sql

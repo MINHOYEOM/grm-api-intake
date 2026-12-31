@@ -380,7 +380,7 @@ class TestKoreanMfdsModality(unittest.TestCase):
 
     def test_korean_tablet_suffix_chemical(self):
         for name in ["리치정", "노텍정", "마그스타에프정", "트라마펜세미정",
-                     "노바스크정5밀리그램"]:
+                     "노바스크정5밀리그램", "세파클러정", "레파넘정2밀리그람"]:
             self.assertEqual(
                 ci.compute_modality({"PRDUCT": name}, f"[회수·판매중지] {name}"),
                 ci.MODALITY_CHEMICAL, msg=name)
@@ -392,12 +392,6 @@ class TestKoreanMfdsModality(unittest.TestCase):
             self.assertEqual(
                 ci.compute_modality({"PRDUCT": name}, f"[회수·판매중지] {name}"),
                 ci.MODALITY_UNKNOWN, msg=name)
-
-    def test_korean_tablet_suffix_chemical(self):
-        for name in ["세파클러정", "레파넘정2밀리그람"]:
-            self.assertEqual(
-                ci.compute_modality({"PRDUCT": name}, f"[회수·판매중지] {name}"),
-                ci.MODALITY_CHEMICAL, msg=name)
 
     def test_korean_admin_item_name_field(self):
         self.assertEqual(

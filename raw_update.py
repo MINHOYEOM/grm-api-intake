@@ -17,6 +17,8 @@
        관찰이 새로 생김.
   4-1) [2026-12-25] 483 은 전문이 그대로인데 관찰만 달라지면(추출기가 바뀐 것) 관찰을 옛 판으로 두고 새 지적도 넣지
      않는다. 문서 번호와 앞뒤 관찰 수를 로그·요약(`observations_held`)에 남긴다.
+  4-2) [2026-12-28] 식약처 실사는 이미 저장된 문서의 지적 표를 바꾸지 않고 새 지적도 넣지 않는다(글이 달라졌어도).
+     넣지 않은 지적은 `stored_doc_held` 에 센다. 채우는 일은 사람이 미리보기를 보고 따로 한다.
   5) 그 밖이면 raw_signal_apply_version(148) 으로 바꾼다(change_kind=source_update, 옛 판 보관).
      row_json·제목·업체 등 열 값은 그대로 둔다(오늘 판이 덜 채운 판일 수 있다). 단 [2026-11-24] 본문이 바뀐
      행은 row_json 의 **분류 칸**(관련도·tier·제품군)만 새 본문으로 다시 낸다 — `raw_body_followup.
@@ -54,6 +56,7 @@ from grm_common import (
     SOURCE_FDA_WL, SOURCE_FR, SOURCE_HANDOFF, SOURCE_HC, SOURCE_ICH, SOURCE_ISPE, SOURCE_MFDS,
     SOURCE_MHRA, SOURCE_MHRA_GMP_NCR, SOURCE_PICS, SOURCE_RAPS, SOURCE_RECALL, SOURCE_WHO, log,
 )
+from collect_mfds_gmp_inspection import keep_stored_wording
 from wl_body_text import POSITION_KEYS, main_body
 
 SOURCE_HC_INSPECTION = "Health Canada Inspection"
@@ -113,6 +116,8 @@ RESTORE_PLAN_SCHEMA_VERSION = "grm-wl-truncation-restore-plan/v1"   # 번역 경
 _FETCH_CHUNK = 40
 _TIMEOUT_S = 20
 MAX_APPLY_DEFAULT = 50
+HOLD_REASONS = {"same_body": "전문은 그대로", "body_changed": "전문도 달라짐 — 원문 확인 필요",
+                "no_stored_body": "저장된 전문이 없어 견줄 수 없음"}
 
 
 def _empty(value: Any) -> bool:
@@ -154,6 +159,23 @@ def merge_today(stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]
     return merged
 
 
+ADMIN_CODE_LABEL = "품목기준코드: "
+
+
+def keep_admin_item_code(stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
+    """[2026-12-30] 식약처가 품목코드를 보내지 않은 날, 저장된 처분 본문의 코드 줄을 지우지 않는다.
+
+    `ITEM_SEQ`·`ITEM_NAME` 칸은 merge_today 가 지키지만 `admin_body_full` 은 오늘 받은 칸으로 새로 조립한 글이라 코드
+    줄이 빠진 채 들어온다. 저장된 본문에 있던 줄만 되돌린다(코드가 오늘 왔으면 오늘 값 그대로)."""
+    body = today.get("admin_body_full")
+    if _empty(body) or not _empty(_normalize(today.get("ITEM_SEQ"))):
+        return today
+    kept = [ln for ln in str(stored.get("admin_body_full") or "").splitlines() if ln.startswith(ADMIN_CODE_LABEL)]
+    if not kept or ADMIN_CODE_LABEL in str(body):
+        return today
+    return {**today, "admin_body_full": f"{body}\n{kept[-1]}"}
+
+
 def hold_lead_backfill(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
     """[2026-12-23] FDA 가 고친 것이 아니라 **우리 추출기가 머리말을 더 담게 된 것**뿐이면 본문은 옛 판으로 본다.
 
@@ -166,6 +188,26 @@ def hold_lead_backfill(source: str, stored: dict[str, Any], today: dict[str, Any
     if _normalize(main_body(today)) != _normalize(str(stored.get("wl_body_full") or "")):
         return today
     return {k: v for k, v in today.items() if k not in ("wl_body_full", *POSITION_KEYS)}
+
+
+def hold_reparsed_gmp_table(source: str, stored: dict[str, Any], today: dict[str, Any]
+                            ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """[2026-12-28] 저장된 식약처 실사의 지적 표는 매일 수집이 바꾸지 않는다.
+
+    결과서는 한 번 올라오면 거의 고쳐지지 않는다. 표만 달라졌다면 우리 수집기가 표를 더 잘 읽게 된 것이다. 그대로 갱신하면 한
+    줄로 뭉친 옛 글이 공개된 채 새 줄이 나란히 들어가고, 관심 업체 알림까지 나간다. 글이 달라졌으면 글은 새로 저장하되 표는 두고
+    알린다."""
+    key = "gmp_deficiencies"
+    if source != SOURCE_MFDS or _empty(today.get(key)):
+        return today, None
+    old, new = _normalize(stored.get(key)) or [], _normalize(today[key])
+    if gf.canonical_json(old) == gf.canonical_json(new):
+        return today, None
+    body = _normalize(stored.get("attachment_text") or "")
+    reason = ("no_stored_body" if not body
+              else "same_body" if body == _normalize(today.get("attachment_text") or "") else "body_changed")
+    return ({k: v for k, v in today.items() if k not in (key, "gmp_deficiency_table_status")},
+            {"observations": [len(old), len(new)], "reason": reason})
 
 
 def hold_reparsed_483(source: str, stored: dict[str, Any], today: dict[str, Any]
@@ -227,12 +269,12 @@ def worse_reasons(source: str, old: dict[str, Any], new: dict[str, Any]) -> list
 def decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
     """문서 하나의 판정(순수). kind: same|no_body_today|rejected_worse|update|unknown_source.
 
-    고칠 판정(update)인데 483 관찰만 우리 쪽에서 달라진 것이면 관찰을 옛 판으로 두고 다시 판정하고
-    `observations_held` 를 붙인다(hold_reparsed_483). 나머지 판정은 어차피 쓰지 않는다."""
+    고칠 판정(update)인데 483 관찰(식약처 실사는 지적 표)만 우리 쪽에서 달라진 것이면 관찰을 옛 판으로 두고 다시 판정하고
+    `observations_held` 를 붙인다(hold_reparsed_483·hold_reparsed_gmp_table). 나머지 판정은 어차피 쓰지 않는다."""
     d = _decide(source, stored, today)
     if d["kind"] != "update":
         return d
-    kept, hold = hold_reparsed_483(source, stored, today)
+    kept, hold = (hold_reparsed_gmp_table if source == SOURCE_MFDS else hold_reparsed_483)(source, stored, today)
     return d if hold is None else {**_decide(source, stored, kept), "observations_held": hold}
 
 
@@ -242,6 +284,12 @@ def _decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[
     if not content_fields(source, today):
         return {"kind": "no_body_today"}
     today = hold_lead_backfill(source, stored, today)
+    if source == SOURCE_MFDS:
+        today = keep_admin_item_code(stored, today)
+    if source == SOURCE_MFDS and today.get("gmp_deficiencies"):
+        # 빈칸만 다른 줄은 저장된 글 그대로 — 우리 쪽 빈칸 처리가 바뀐 것이지 원문이 고쳐진 게 아니다.
+        today = {**today, "gmp_deficiencies": keep_stored_wording(
+            stored.get("gmp_deficiencies"), today["gmp_deficiencies"])}
     merged = merge_today(stored, today)
     old_sha, new_sha = content_sha256(source, stored), content_sha256(source, merged)
     if old_sha == new_sha:
@@ -420,7 +468,8 @@ def apply_updates(base_url: str, service_key: str, items: Iterable[Any], *,
                                "missing_in_db": 0, "applied": 0, "would_apply": 0, "capped": 0,
                                "conflict": 0, "errors": 0, "attendees_resynced": 0,
                                "reclassified": 0, "reclassify_errors": 0, "findings_inserted": 0,
-                               "by_source": {}, "findings": Counter(), "rejected_examples": [], "observations_held": []}
+                               "by_source": {}, "findings": Counter(), "rejected_examples": [], "observations_held": [],
+                               "stored_doc_held": []}
     plan_items: list[dict[str, Any]] = []
     plan = {"schema_version": RESTORE_PLAN_SCHEMA_VERSION, "report": {}, "items": plan_items}
 
@@ -459,7 +508,7 @@ def apply_updates(base_url: str, service_key: str, items: Iterable[Any], *,
             per[source]["observations_held"] += 1
             summary["observations_held"].append({"document_id": doc, **hold})
             log("WARN", f"원문 갱신(R4) 관찰 보류 {doc}: 관찰 {hold['observations'][0]}건 → 오늘 {hold['observations'][1]}건 "
-                        f"({'전문은 그대로' if hold['reason'] == 'same_body' else '저장된 전문이 없어 견줄 수 없음'}) "
+                        f"({HOLD_REASONS.get(hold['reason'], HOLD_REASONS['no_stored_body'])}) "
                         "— 저장된 관찰·지적은 고치지 않음")
         if d["kind"] == "rejected_worse":
             for reason in d["reasons"]:
@@ -527,7 +576,10 @@ def apply_updates(base_url: str, service_key: str, items: Iterable[Any], *,
         fu, fu_plan = rbf.followup(
             base_url, service_key, applied_pairs, dry_run=dry_run,
             get_rows=lambda b, k, t, sel, key, ids: _get_rows(b, k, t, sel, key, ids, get=get),
-            append_fn=append_fn, extract=extract)
+            append_fn=append_fn, extract=extract,
+            hold_inserts={str(n.get("raw_signal_id") or "") for _o, n in applied_pairs
+                          if (n.get("source"), n.get("source_kind")) == (SOURCE_MFDS, "gmp-inspection")})
+        summary["stored_doc_held"] = fu.get("stored_doc_held") or []
         if fu.get("lookup_failed"):
             summary["findings"]["lookup_failed"] += 1
         for err in fu.get("errors") or []:

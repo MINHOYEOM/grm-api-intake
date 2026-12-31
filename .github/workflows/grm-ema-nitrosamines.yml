@@ -1,0 +1,67 @@
+name: GRM EMA 니트로사민 허용량 표 (회원 시그널)
+
+# 매주 EMA Appendix 1 엑셀을 한 번 받아 끝까지 읽고, 바뀐 줄만 표(239)에 넣는다. 회원 화면의 '참고 규제'가 이 표를 읽는다.
+# ★기본 꺼짐: 저장소 변수 ENABLE_EMA_NITROSAMINE = 'true' 일 때만 예약이 돈다. migration 239 가 먼저다.
+# ★한 칸이라도 뜻을 모르면 넣지 않고 실패로 끝난다. 앞 자료가 그대로 남고, 9일이 지나면 화면이 '확인하지 못함'으로 적는다.
+on:
+  schedule:
+    - cron: '23 2 * * 3'   # 수요일 11:23 KST
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'true = 표에 넣는다(기본은 읽기만)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grm-ema-nitrosamines
+  cancel-in-progress: false
+
+jobs:
+  load:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_EMA_NITROSAMINE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # 국문 성분 이름을 허가 자료 전체에서 고른다. 운영 DB 를 무겁게 쓰는 일과 한 줄로 선다.
+    concurrency:
+      group: grm-db-heavy
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Read the EMA table
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+        run: |
+          # +e: 기본 셸은 bash -e 라, 그대로 두면 python 이 실패로 끝날 때 아래 요약·이슈를 쓰지 못하고 멈춘다
+          set +e -uo pipefail
+          args=()
+          if [ "$APPLY" = "true" ]; then args+=(--apply); fi
+          python ema_nitrosamines.py ${args[@]+"${args[@]}"} > out.json 2> err.txt
+          rc=$?
+          cat out.json err.txt
+          {
+            echo "### EMA 니트로사민 허용량 표 (apply: $APPLY · exit: $rc)"
+            echo '```json'
+            cat out.json err.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+  failure-issue:
+    needs: load
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.load.result }}

@@ -92,6 +92,35 @@ class MigrationContract(unittest.TestCase):
         self.assertNotIn("fei", (_ROOT / "findings_supabase_append.py").read_text(encoding="utf-8"))
 
 
+class KoreanOriginalTests(unittest.TestCase):
+    """국문 칸이 비어도 원문이 국문인 식약처 글은 용어로 잇고, 점검도 같은 글을 센다."""
+
+    def test_original_is_read_only_when_it_is_korean(self):
+        base = {"ingested_at": "2026-12-29T00:00:00Z"}
+        page = [dict(base, finding_id="ko-empty", finding_language="KO", finding_text_ko="", finding_text="세척 밸리데이션을 할 것"),
+                dict(base, finding_id="ko-null", finding_language="KO", finding_text_ko=None, finding_text="세척 기록을 남길 것"),
+                dict(base, finding_id="ko-latin", finding_language="KO", finding_text_ko="", finding_text="N/A"),
+                dict(base, finding_id="filled", finding_language="KO", finding_text_ko="다듬은 글", finding_text="원문"),
+                dict(base, finding_id="en", finding_language="EN", finding_text_ko="옮긴 글", finding_text="Original")]
+        resp = mock.Mock(status_code=200, json=lambda: page)
+        with mock.patch("kg_link_new.requests.get", return_value=resp) as get:
+            rows = kg_link_new.fetch_recent_texts("https://x.supabase.co", "k", "2026-12-01T00:00:00Z")
+        self.assertEqual({r["finding_id"]: r["text_ko"] for r in rows},
+                         {"ko-empty": "세척 밸리데이션을 할 것", "ko-null": "세척 기록을 남길 것", "filled": "다듬은 글", "en": "옮긴 글"})
+        params = get.call_args.kwargs["params"]
+        self.assertEqual(params["or"], "(finding_text_ko.neq.,finding_language.eq.KO)")
+        self.assertIn("finding_language", params["select"])
+
+    def test_health_differs_from_108_only_in_the_counted_rows(self):
+        def body(path):
+            return _code((_MIG / path).read_text(encoding="utf-8")).split("create or replace function public.kg_link_health", 1)[1]
+        old, new = body("108_kg_link_new_findings.sql"), body("234_kg_link_health_korean_original.sql")
+        extra = "or (w.finding_language = 'KO' and w.finding_text ~ '[가-힣]')"
+        self.assertEqual(new.count(extra), 1)
+        self.assertEqual(new.replace(extra, "").split(), old.split())
+        self.assertEqual(body("rollback/234_kg_link_health_korean_original_down.sql").split(), old.split())
+
+
 class HealthSummary(unittest.TestCase):
     OK = {"window_days": 7, "grace_hours": 36,
           "fei": {"fillable": 1200, "filled": 1198},
@@ -240,6 +269,53 @@ class Runner(unittest.TestCase):
             with self.assertRaises(RuntimeError) as cm:
                 kg_link_new.link_db("https://x.supabase.co", "SECRETKEY", 3)
         self.assertNotIn("SECRETKEY", str(cm.exception))
+
+
+class LinkStepsApart(unittest.TestCase):
+    """12-29: 네 단계를 한 호출로 묶어 합이 8초 제한에 걸리자 전부 되돌려지고 219 단계도 건너뛰었다."""
+
+    @staticmethod
+    def _post(status):
+        def post(url, **kw):
+            code = status.get(url.rsplit("/", 1)[1], 200)
+            return mock.Mock(status_code=code, json=mock.Mock(return_value=3))
+        return mock.patch("kg_link_new.requests.post", side_effect=post)
+
+    def test_same_functions_as_the_db_wrapper(self):
+        sql = (_ROOT / "web/migrations/110_wl_fei_backfill.sql").read_text(encoding="utf-8")
+        body = sql[sql.index("function public.grm_link_new_findings("):]
+        called = re.findall(r"public\.(grm_backfill_\w+_since)\(v_since\)", body[:body.index("$$;")])
+        self.assertEqual(sorted(called), sorted(fn for _, fn in kg_link_new.LINK_STEPS))
+
+    def test_each_step_is_its_own_call_with_one_window(self):
+        with self._post({}) as post:
+            out = kg_link_new.link_db("https://x", "k", 7)
+        self.assertEqual([c.args[0].rsplit("/", 1)[1] for c in post.call_args_list], [fn for _, fn in kg_link_new.LINK_STEPS])
+        self.assertEqual(len({c.kwargs["json"]["p_since"] for c in post.call_args_list}), 1)
+        self.assertEqual([out[f] for f, _ in kg_link_new.LINK_STEPS], [3, 3, 3, 3])
+
+    def test_one_failed_step_does_not_stop_the_rest_and_is_reported(self):
+        with self._post({"grm_backfill_wl_fei_since": 500}) as post, self.assertRaises(RuntimeError) as cm:
+            kg_link_new.link_db("https://x", "k", 7)
+        self.assertEqual(post.call_count, 4)
+        self.assertIn("grm_backfill_wl_fei_since HTTP 500", str(cm.exception))
+        self.assertIn('"clause_edges": 3', str(cm.exception))
+
+    def test_a_missing_function_is_left_empty(self):
+        with self._post({"grm_backfill_finding_clause_mfds_rule_since": 404}):
+            self.assertIsNone(kg_link_new.link_db("https://x", "k", 7)["clause_mfds_rule"])
+
+    def test_slow_step_warns_before_the_limit(self):
+        buf = io.StringIO()
+        with self._post({}), mock.patch("kg_link_new.time.monotonic", side_effect=[0, 1, 1, 7, 7, 8, 8, 9]), redirect_stdout(buf):
+            kg_link_new.link_db("https://x", "k", 7)
+        self.assertEqual(buf.getvalue().count("::warning::"), 1)
+        self.assertIn("grm_backfill_wl_fei_since", buf.getvalue())
+
+    def test_plant_step_runs_after_a_failed_link_step(self):
+        for name in ("Link other agencies' records to the same plant", "Link quality check (one line)"):
+            step = _WF[_WF.index("- name: " + name):]
+            self.assertRegex(step[:400], r"if: \$\{\{ !cancelled\(\) && inputs\.dry_run != 'true'")
 
 
 class WorkflowAndDocs(unittest.TestCase):

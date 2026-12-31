@@ -67,8 +67,14 @@ from typing import Any
 
 import requests
 
+import source_text_policy
+from ko_wording_guard import public_ko_text
+
 import ncr_deficiencies
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
+
+sys.path.append(str(Path(__file__).resolve().parent / "web"))
+import finding_order  # noqa: E402
 
 SCHEMA_VERSION = "grm-findings-docs/v1"
 RPC_NAME = "findings_search"
@@ -178,7 +184,8 @@ def post_search(base_url: str, anon_key: str, payload: dict[str, Any],
         json=payload, timeout=timeout,
     )
     resp.raise_for_status()
-    return resp.json()
+    # [2026-12-29 · MHRA 이용 조건] DB 가 아직 옛 원문을 내려줘도 커밋되는 자료에는 요약만 실린다.
+    return source_text_policy.sanitize_search_response(resp.json())
 
 
 def document_view(doc: dict[str, Any], *, min_findings: int,
@@ -212,7 +219,7 @@ def document_view(doc: dict[str, Any], *, min_findings: int,
 
     findings = []
     for f in doc.get("findings") or []:
-        text = (f.get("finding_text_ko") or "").strip()
+        text = public_ko_text(f).strip()
         if not text:
             continue
         # 화면에 쓰는 것만 싣는다 — 이 파일은 국문 본문 167만 자를 담아 이미 9MB 급이라
@@ -315,7 +322,7 @@ def firm_record_view(doc: dict[str, Any]) -> "dict[str, Any] | None":
     gist = ""
     cats: list[str] = []
     for f in findings:
-        text = (f.get("finding_text_ko") or "").strip()
+        text = public_ko_text(f).strip()
         if text and not gist:
             gist = text
         label = f.get("category_label_ko") or ""
@@ -577,6 +584,7 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
                       firm_records: "dict[str, Any] | None" = None,
                       previously_paged: "set[str] | None" = None,
                       retained: "list[str] | None" = None,
+                      other_findings: "list[dict[str, Any]] | None" = None,
                       ) -> tuple[list[dict[str, Any]], Counter]:
     # 첫 장이 죽으면 pages 를 모르니 런 자체가 불가능하다 — 그래서 여기도 재시도를 거치고,
     # 그래도 안 되면 예외를 그대로 올려 **아무것도 쓰지 않는다**(빈 정본은 페이지 수천
@@ -644,6 +652,10 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
         check_firm_record_parity(int(reported) if reported is not None else None,
                                  seen, records, out, light)
         firm_records["rows"] = light
+    if other_findings is not None:
+        paged = {d["document_id"] for d in out}
+        other_findings.extend(other_finding_rows(
+            [doc for did, doc in snap["raw"].items() if did not in paged]))
     return out, reject
 
 
@@ -867,9 +879,35 @@ def fetch_clause_edges(base_url: str, anon_key: str, finding_ids: list[str], *,
     return sorted(out)
 
 
+def other_finding_rows(raw_docs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """[조항 건수 2026-12-30] 자기 페이지가 없는 공개 문서의 지적 — 조항 건수를 세는 데 쓰는 칸만.
+
+    두께 게이트(3건 미만)에 걸린 문서의 지적도 검색 목록에는 나온다. 조항 카드·조항 페이지가 같은 수를
+    말하도록 함께 센다. 국문 본문이 없는 지적은 화면 어디에도 없으므로 세지 않는다(document_view 와 같은 기준).
+    원문은 국문과 다를 때만 싣는다 — 정해진 문단 판정·영문 판정·표현 묶음에 쓴다(자르지 않는다)."""
+    rows: list[dict[str, Any]] = []
+    for doc in raw_docs:
+        for f in doc.get("findings") or []:
+            text = public_ko_text(f).strip()
+            if not text or not f.get("finding_id"):
+                continue
+            orig = (f.get("finding_text") or "").strip()
+            row = {"finding_id": f["finding_id"], "document_id": (doc.get("document_id") or "").strip(),
+                   "source": doc.get("source") or "", "published_date": (doc.get("published_date") or "").strip()}
+            if orig and orig != text:
+                row["text_orig"] = orig
+            refs = [str(r).strip() for r in (f.get("cfr_refs") or []) if str(r).strip()]
+            if refs:
+                row["cfr_refs"] = refs
+            rows.append(row)
+    return rows
+
+
 def write_clauses(path: Path, docs: list[dict[str, Any]],
-                  edges: "list[tuple[str, str, str]]", measured_on: str) -> int:
-    """{document_id: [[finding_id, citation_key, raw_ref], ...]} — 문서 집합 안의 지적만, 결정론 정렬."""
+                  edges: "list[tuple[str, str, str]]", measured_on: str,
+                  others: "list[dict[str, Any]] | None" = None) -> int:
+    """{document_id: [[finding_id, citation_key, raw_ref], ...]} — 문서 집합 안의 지적만, 결정론 정렬.
+    others(other_finding_rows)는 조항이 하나라도 있는 지적만 `other_findings` 에 한 줄씩 싣는다."""
     where = {f["finding_id"]: d["document_id"] for d in docs for f in d["findings"] if f.get("finding_id")}
     by_doc: dict[str, list[list[str]]] = {}
     for fid, key, raw in edges:
@@ -882,7 +920,17 @@ def write_clauses(path: Path, docs: list[dict[str, Any]],
     for i, (k, v) in enumerate(items):
         lines.append(json.dumps(k) + ": " + json.dumps(sorted(v), ensure_ascii=False, separators=(",", ":"))
                      + ("," if i < len(items) - 1 else ""))
-    lines.append("}}")
+    lines.append('}, "other_findings": [')
+    of: dict[str, list[list[str]]] = {}
+    for fid, key, raw in edges:
+        of.setdefault(fid, []).append([key, raw])
+    kept = [{**{k: v for k, v in r.items() if k != "cfr_refs"},
+             "clauses": sorted(of.get(r["finding_id"], []) + [[c, c] for c in r.get("cfr_refs") or []])}
+            for r in sorted(others or [], key=lambda r: (r["document_id"], r["finding_id"]))
+            if r["finding_id"] not in where and (of.get(r["finding_id"]) or r.get("cfr_refs"))]
+    for i, r in enumerate(kept):
+        lines.append(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + ("," if i < len(kept) - 1 else ""))
+    lines.append("]}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return len(by_doc)
@@ -939,6 +987,39 @@ def fetch_details_en(base_url: str, anon_key: str, finding_ids: list[str], *,
         if pacing and start + batch < len(ids):
             time.sleep(pacing)
     return out
+
+
+# ── [원문 번호 2026-12-29] 지적의 원문 차례·번호(web/finding_order.py 머리 주석) ──
+DEFAULT_ORDER_OUT = finding_order.ORDER_FILE
+RAW_ID_PAGE = 1000
+
+
+def fetch_raw_ids(base_url: str, anon_key: str, *, get=None, pacing: float = PAGE_PACING_SEC) -> dict[str, str]:
+    """공개 지적 id → raw_signal_id. id 순서로 이어 읽는다(기본 키만 탄다). 실패는 예외로 올린다."""
+    out: dict[str, str] = {}
+    last = ""
+    while True:
+        if get is None:
+            params = {"select": "finding_id,raw_signal_id", "order": "finding_id.asc", "limit": str(RAW_ID_PAGE)}
+            if last:
+                params["finding_id"] = "gt." + last
+            response = requests.get(f"{base_url}/rest/v1/findings", params=params, timeout=60,
+                                    headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}"})
+            response.raise_for_status()
+            rows = response.json()
+        else:
+            rows = get(last)
+        if not isinstance(rows, list):
+            raise RuntimeError("invalid findings raw id response")
+        if not rows:
+            return out
+        for row in rows:
+            out[row["finding_id"]] = row["raw_signal_id"]
+        if rows[-1]["finding_id"] <= last:
+            raise RuntimeError("findings raw id paging did not advance")
+        last = rows[-1]["finding_id"]
+        if pacing:
+            time.sleep(pacing)
 
 
 def write_details_en(path: Path, details: dict[str, str], measured_on: str) -> int:
@@ -1111,6 +1192,8 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--skip-gmp-cert", action="store_true")
     ap.add_argument("--detail-en-out", type=Path, default=DEFAULT_DETAIL_EN_OUT)
     ap.add_argument("--skip-detail-en", action="store_true")
+    ap.add_argument("--order-out", type=Path, default=DEFAULT_ORDER_OUT)
+    ap.add_argument("--skip-order", action="store_true")
     ap.add_argument("--ncr-out", type=Path, default=DEFAULT_NCR_OUT)
     ap.add_argument("--skip-ncr", action="store_true")
     args = ap.parse_args(argv)
@@ -1124,12 +1207,13 @@ def main(argv: "list[str] | None" = None) -> int:
     base_url = _normalize_supabase_url(args.supabase_url)
     firm_rec: dict[str, Any] = {}
     retained: list[str] = []
+    others: list[dict[str, Any]] = []
     docs, reject = collect_documents(base_url, args.supabase_anon_key,
                                      min_findings=args.min_findings,
                                      page_size=args.page_size, log=log,
                                      firm_records=firm_rec,
                                      previously_paged=previously_paged_ids(args.out, log),
-                                     retained=retained)
+                                     retained=retained, other_findings=others)
     firm_records = firm_rec.get("rows") or []
     mfds_enriched = enrich_mfds_attendees(base_url, args.supabase_anon_key, docs)
 
@@ -1181,8 +1265,9 @@ def main(argv: "list[str] | None" = None) -> int:
         try:
             cl_edges = fetch_clause_edges(
                 base_url, args.supabase_anon_key,
-                [f["finding_id"] for d in docs for f in d["findings"] if f.get("finding_id")])
-            n_cl = write_clauses(args.clauses_out, docs, cl_edges, payload["measured_on"])
+                [f["finding_id"] for d in docs for f in d["findings"] if f.get("finding_id")]
+                + [r["finding_id"] for r in others])
+            n_cl = write_clauses(args.clauses_out, docs, cl_edges, payload["measured_on"], others)
             log(f"인용 조항: 엣지 {len(cl_edges):,}개 → 문서 {n_cl:,}건 ({args.clauses_out})")
         except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
             log(f"인용 조항 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
@@ -1210,6 +1295,19 @@ def main(argv: "list[str] | None" = None) -> int:
             log(f"영문 483 상세: 지적 {n_det:,}건 ({args.detail_en_out})")
         except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
             log(f"영문 483 상세 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
+
+    if not args.dry_run and not args.skip_order:
+        try:
+            known = finding_order.load(args.order_out)
+            todo = any(finding_order.missing(d, known) for d in docs)      # 새 지적이 없으면 읽지 않는다
+            raw_ids = fetch_raw_ids(base_url, args.supabase_anon_key) if todo else {}
+            if todo and not raw_ids:
+                raise RuntimeError("지적 0건")
+            orders = finding_order.build(docs, raw_ids, known)
+            n_ord = finding_order.write(args.order_out, orders, payload["measured_on"])
+            log(f"원문 차례: 지적 {n_ord:,}건 · 문서 {len(orders):,}건 ({args.order_out})")
+        except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
+            log(f"원문 차례 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
 
     if not args.dry_run and not args.skip_ncr:
         try:

@@ -13,7 +13,7 @@
 
 ## 설계 불변식
   1. **숫자는 로그에 안 찍는다** — stdout/stderr 는 구조만 말한다("섹션 8개 생성 · 수신
-     1명(ye***@g***.com)"). 이메일 주소는 `newsletter.mask_emails` 로만 노출.
+     1명"). 받는 사람은 `newsletter.people_count` 로 인원 수만 적는다.
   2. **순수 빌더 / 네트워크 분리** — `build_report_html`·`build_subject`·`pick_week_brief`
      는 순수(입력→출력, `now()` 0). RPC 호출(`fetch_payload`)·Brevo 발송(`send_email`)만
      네트워크를 쓰고, `requests` 는 그 안에서 지연 import(코어 순수성 보존 — newsletter.py
@@ -46,7 +46,7 @@ DATA_DIR = WEB_DIR / "data" / "briefs"
 KST = _timezone(_timedelta(hours=9))
 
 import render  # noqa: E402 — issue 번호/발행일 단일 파생원(뉴스레터와 동일 관례)
-import newsletter  # noqa: E402 — idempotency_campaign_name·find_campaign·mask_emails 재사용
+import newsletter  # noqa: E402 — idempotency_campaign_name·find_campaign·people_count 재사용
 
 
 # ── 라벨 사전(★09-23 마케팅 계획 M-04 — 미등재 값은 원문 그대로 표시, 새 구역/채널이
@@ -598,7 +598,7 @@ def main(argv: "list[str] | None" = None) -> int:
     except Exception as exc:
         print(f"Brevo 발송 실패: {type(exc).__name__}", file=sys.stderr)
         return 2
-    print(f"섹션 {len(SECTION_HEADINGS)}개 생성 · 수신 {newsletter.mask_emails(recipients)}")
+    print(f"섹션 {len(SECTION_HEADINGS)}개 생성 · 수신 {newsletter.people_count(recipients)}")
     return 0
 
 

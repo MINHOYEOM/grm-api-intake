@@ -37,11 +37,17 @@
 .sr-note.is-err{border-left:4px solid var(--coral)}
 .sr-acts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
 .sr-acts a{color:var(--coral-2);text-decoration:underline;text-underline-offset:3px}
+.sr-offer{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.sr-offer p{margin:0 0 2px;font-size:13px}
+.sr-offer a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 0;min-height:40px;box-sizing:border-box}
+.sr-offer a span{color:var(--coral-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   .sr-form button.is-busy::before{animation:none;border-right-color:#fff}
   .sr-prog i{animation:none;width:100%;opacity:.55}
   .sr-sk span{animation:none}
 }
+.sr-fix{margin:-6px 0 14px;color:var(--body);font-size:14px;line-height:1.6;word-break:keep-all}
+.sr-fix[hidden]{display:none}
 .sr-best{border:1px solid var(--line-2);background:var(--soft);border-radius:var(--rad);padding:18px 22px;margin:0 0 28px;display:flex;flex-direction:column;gap:6px}
 .sr-best[hidden]{display:none}
 .sr-kind{font-size:12.5px;color:var(--muted)}
@@ -52,6 +58,7 @@
 .sr-meta{font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all}
 .sr-meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .sr-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin:18px 0 4px}
+.sr-sec[hidden]{display:none}
 .sr-sec h2{font-size:16px;margin:0;color:var(--ink)}
 .sr-sec a{font-size:14px;color:var(--body);text-decoration:underline;text-underline-offset:3px}
 .sr-hits{list-style:none;margin:0;padding:0}
@@ -60,6 +67,15 @@
 .sr-hit mark{background:color-mix(in srgb,var(--coral) 22%,transparent);color:inherit;padding:0 1px;border-radius:2px}
 .sr-note{color:var(--muted);font-size:14px;padding:14px 0;margin:0;line-height:1.6;word-break:keep-all}
 .sr-retry{font:inherit;font-size:13px;margin-left:6px;padding:3px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--canvas);color:var(--ink);cursor:pointer}
+.sr-firm{display:flex;flex-direction:column;gap:4px}
+.sr-firms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px;margin-top:6px}
+.sr-firm-1+.sr-firms{border-top:1px solid var(--line);padding-top:18px;margin-top:12px}
+.sr-firm-n{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;word-break:keep-all}
+.sr-firm-n:hover{color:var(--coral)}
+.sr-nb{white-space:nowrap}
+.sr-firm-more{align-self:flex-start;margin-top:10px;padding:0;border:0;background:none;color:var(--body);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sr-firm-more:hover{color:var(--ink)}
+.sr-hit-more{list-style:none;padding:18px 0 0}
 .sr-more{margin:28px 0 0}
 .sr-more[hidden]{display:none}
 .sr-pills{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px}
@@ -121,18 +137,20 @@
       <button type="submit" id="sr-go">{{ _("검색") }}</button>
     </form>
     <div class="sr-prog" id="sr-prog" aria-hidden="true"><i></i></div>
+    <p class="sr-fix" id="sr-fix" role="status" hidden></p>
     <div class="sr-best" id="sr-best" hidden></div>
     <div class="sr-bar" id="sr-bar" hidden>
       <div class="sr-tabs" id="sr-f-agency" role="tablist" aria-label="{{ _('기관') }}"></div>
       <div class="sr-chips">
         <div class="sr-dd" id="sr-f-source" data-name="{{ _('문서 종류') }}"></div>
         <div class="sr-dd" id="sr-f-period" data-name="{{ _('기간') }}"></div>
+        <div class="sr-dd" id="sr-f-sort" data-name="{{ _('정렬') }}" hidden></div>
         <a class="sr-adv-a" id="sr-adv" href="{{ rel_root }}findings/index.html">{{ _("상세 필터") }}</a>
         <button type="button" class="sr-clear" id="sr-clear" hidden>{{ _("모두 지우기") }}</button>
       </div>
     </div>
     <div class="sr-scrim" id="sr-scrim" hidden></div>
-    <div class="sr-sec"><h2 id="sr-hits-h">{{ _("지적 문장") }}</h2><a id="sr-all" href="{{ rel_root }}findings/index.html">{{ _("전체 보기") }}</a></div>
+    <div class="sr-sec" id="sr-hits-sec"><h2 id="sr-hits-h">{{ _("지적 문장") }}</h2><a id="sr-all" href="{{ rel_root }}findings/index.html">{{ _("전체 보기") }}</a></div>
     <ul class="sr-hits" id="sr-hits"></ul>
     <p class="sr-note" id="sr-note">{{ _("업체명, 조항 번호, 용어로 검색합니다. 예: 청정실, 211.192, 감사추적") }}</p>
     <div class="sr-more" id="sr-more" hidden>
@@ -141,6 +159,7 @@
     </div>
   </div>
   <div id="grm-search-cfg" data-url="{{ supabase_url }}" data-key="{{ supabase_anon_key }}" data-root="{{ rel_root }}" data-asset-root="{{ asset_root }}" data-lookup="{{ asset_root }}assets/{{ lookup_file }}" hidden></div>
-</main>
+{% include "partials/ogl_canada_credit.html" %}</main>
 {% endblock %}
-{% block scripts %}<script src="{{ asset_root }}assets/search.js?v={{ searchjs_ver }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ asset_root }}assets/word-match.js?v={{ wordmatchjs_ver }}" defer></script>
+<script src="{{ asset_root }}assets/search.js?v={{ searchjs_ver }}" defer></script>{% endblock %}

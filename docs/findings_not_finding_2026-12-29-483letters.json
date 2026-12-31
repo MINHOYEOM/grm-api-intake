@@ -1,0 +1,448 @@
+{
+ "schema_version": "grm-findings-not-finding/v1",
+ "created": "2026-12-29",
+ "basis": "저장 원문과 공개 글 대조. 업체가 FDA 에 보낸 답변 편지가 483 지적으로 공개된 문서 3건. 진짜 483 은 따로 공개 중.",
+ "items": [
+  {
+   "finding_id": "finding-cf2bf4243ed6c9f3529a5164",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-7ca19c8de3a222d61121832a"
+  },
+  {
+   "finding_id": "finding-79d90be653d7af3c9c830884",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-2a2bb44a5146de93144d4de4"
+  },
+  {
+   "finding_id": "finding-81a1eeb048b94f530f34e19d",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-3fbde04581998043c06f8c9b"
+  },
+  {
+   "finding_id": "finding-667e10fe515ed41b9a21c9f7",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-b882ca887f7e082d694ac36f"
+  },
+  {
+   "finding_id": "finding-f0a745de0cb39aa160651136",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-79d076824654d76835578947"
+  },
+  {
+   "finding_id": "finding-f2bf3853a75cc6e423106e62",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-8091adf6d426b1c4cb2c98b6"
+  },
+  {
+   "finding_id": "finding-a9b4a4758841a0975d922b03",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-c42eaf7218463a48f27f47f1"
+  },
+  {
+   "finding_id": "finding-abd1f3d41fb60fcd97f4949d",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-ec47993530444b9573637e11"
+  },
+  {
+   "finding_id": "finding-26257a4c7442b0e24d9024d8",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-8d026415ad0cade985701b37"
+  },
+  {
+   "finding_id": "finding-c0b7e316bf0bf73ea937f2f3",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-9361e7dd02148d5c1c49a6d8, finding-d26ba27eb237833c925f3f65"
+  },
+  {
+   "finding_id": "finding-f9fa1355d05aa5b96da61eb4",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-b882ca887f7e082d694ac36f"
+  },
+  {
+   "finding_id": "finding-09b85b3fa1b4284f186bd11e",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-729eae3f43394a4df208fce0"
+  },
+  {
+   "finding_id": "finding-0c17a5ddfe0256710a7b1f0f",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-76b26767f2611a8ac5c5acc0, finding-7a6ae20fd13a480463a0d3b8, finding-6a67811b06994406c844d243, finding-527e0ac544d16931bede9552, finding-9d0a1b04bf043bfc5438bd95, finding-089030599c6ca9adfe181829, finding-7e9d9e8655d4ba4ec7244465"
+  },
+  {
+   "finding_id": "finding-e668bda01bf1d31d2f01a0be",
+   "expected_raw_signal_id": "rawsig-36ec492546c63fcb95576dd9",
+   "document_id": "fda483-80072",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-87c15054f6c776599e8cc7ff"
+  },
+  {
+   "finding_id": "finding-ce89a1ce8df8d27a17284087",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-1d0053e4391d6f23ba7cf66d"
+  },
+  {
+   "finding_id": "finding-d2b75cc0c4df197a3a60aa3c",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-6715343fd212bbdbed8169cb"
+  },
+  {
+   "finding_id": "finding-7c403310aeb0f584823ed596",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-3a8cd66f34b7e5fc4fac835e"
+  },
+  {
+   "finding_id": "finding-7e0365e2fffce9c18bbdba90",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-b3bc0dc5a93ddd4b5ce6d1f3"
+  },
+  {
+   "finding_id": "finding-5b2c1adae064d3b999f351c4",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-890d121c774ce301420556ed"
+  },
+  {
+   "finding_id": "finding-911135fd40df3506eb83895f",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-b4e89313e1d1646366ba2750"
+  },
+  {
+   "finding_id": "finding-f19ec9604e276516fb30be36",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-c3ee68b6a2ce539db568f26b"
+  },
+  {
+   "finding_id": "finding-f3fdd8ae3467fc9361a38768",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-e605f7d0c0e4399c5bad34c5"
+  },
+  {
+   "finding_id": "finding-f66e92e68d3e21d9919ecb64",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-4cbb24e0c574192e3e0600b1"
+  },
+  {
+   "finding_id": "finding-29270c4cc3351f802634ff32",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-7ad566d44183edc2aafd1ea0"
+  },
+  {
+   "finding_id": "finding-4a5d284e7cf893666a61bfa8",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-400a367e7f70d25b5b141c44"
+  },
+  {
+   "finding_id": "finding-3f6dd903f2a91a9999f5c3ed",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-72bf790edb378b5b294e3c05"
+  },
+  {
+   "finding_id": "finding-98247f6c1a3570284436b0dc",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-d81ed5e615cc411db435a100"
+  },
+  {
+   "finding_id": "finding-990ab3d5301120827ffba483",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-b2f0e922f2bdda3925df7325"
+  },
+  {
+   "finding_id": "finding-9e211510441df61dda69d719",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-18f748d620ddc2c8d9fd639f"
+  },
+  {
+   "finding_id": "finding-c18d274c79886f448db6b855",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-397e8d6c92f0816f3336dec1"
+  },
+  {
+   "finding_id": "finding-c3f2d7332b54731e7f163a61",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-02651ef0f3744047e4779825"
+  },
+  {
+   "finding_id": "finding-0f96ba2ceed07e1058a227d3",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-9825146722dc85c5beaf59aa"
+  },
+  {
+   "finding_id": "finding-16ab5b678f571fb5ab289324",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-be82a1682d06dcfd5b72da7a"
+  },
+  {
+   "finding_id": "finding-e48b495449d0d5f156a94476",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-a8b82611fa91d641c8096eaa"
+  },
+  {
+   "finding_id": "finding-3084eec35394780daa6ed3e8",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-0164c349ba2bff8249dbf6c3"
+  },
+  {
+   "finding_id": "finding-635906a16969bd3a3ac6c65b",
+   "expected_raw_signal_id": "rawsig-7f39abef6c9e5b46288d6065",
+   "document_id": "fda483-80094",
+   "firm_name": "H & P Industries, Inc.",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-400a367e7f70d25b5b141c44"
+  },
+  {
+   "finding_id": "finding-83a31d11c4e063087a734649",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-5e757ae53bea1917761abdb0"
+  },
+  {
+   "finding_id": "finding-65f362673d355000deb873e6",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-69b9f6149c578ad397eb44d7"
+  },
+  {
+   "finding_id": "finding-8f95a90dfe3ddfc84b954794",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-9f73aa687eea603a4359aa08"
+  },
+  {
+   "finding_id": "finding-95eb7bcc0c89485218c90c9c",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-76b4283c3e3d53b2f2f74706"
+  },
+  {
+   "finding_id": "finding-96f9120ec9cc1d89583a91c7",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-8bc9de9d833c3c738cb9e7f2"
+  },
+  {
+   "finding_id": "finding-ebd5dfce429ba1cc7abec014",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-f6462b281f7a783f1f505bd0"
+  },
+  {
+   "finding_id": "finding-68e1a1f3a8b6e1790e8a0b4e",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-3cac3ce6d5052586256de155"
+  },
+  {
+   "finding_id": "finding-a98a0ef994fe19ea3d5c59aa",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-6e15281c51d59526a6aafa2c"
+  },
+  {
+   "finding_id": "finding-c1ed334fec22529801718a2b",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-8f42684c12cc5c8a0ce3e347"
+  },
+  {
+   "finding_id": "finding-fbf60aa6080d4ff426c85773",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-8c6a4cdbdfa3d81bed2ad112"
+  },
+  {
+   "finding_id": "finding-e7e695697401062a003a4ec8",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-a45b7f22a4e62fc360f161fd"
+  },
+  {
+   "finding_id": "finding-b6e36d14fe31bce101f12ace",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-f6462b281f7a783f1f505bd0"
+  },
+  {
+   "finding_id": "finding-a2d9845bda4dff9ce0b3d973",
+   "expected_raw_signal_id": "rawsig-7cec5c0d7df3e01627308995",
+   "document_id": "fda483-91684",
+   "firm_name": "Tri-Med, Inc. dba Advanced Care Infusion-Shelby",
+   "reason": "firm_response_letter",
+   "allow_last_public_row": true,
+   "evidence": "업체 답변 편지. 같은 지적이 진짜 483 에 공개 중: finding-69b9f6149c578ad397eb44d7"
+  }
+ ]
+}

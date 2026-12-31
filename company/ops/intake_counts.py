@@ -39,7 +39,7 @@ def from_health(health, run_id="", run_url="", created_at="", conclusion=""):
             continue
         rows.append({"key": s["key"], "label": s.get("label") or s["key"],
                      "fetched": int(s.get("fetched") or 0), "error": bool(s.get("error"))})
-    return {
+    rec = {
         "schema": SCHEMA,
         "run_id": int(run_id) if str(run_id).isdigit() else None,
         "url": run_url or None,
@@ -52,6 +52,10 @@ def from_health(health, run_id="", run_url="", created_at="", conclusion=""):
         "total": sum(r["fetched"] for r in rows),
         "sources": rows,
     }
+    # 실제로 돈 원천. 칸이 없는 옛 health 에서는 넣지 않는다(읽는 쪽이 옛 기록으로 알아본다).
+    if isinstance(health.get("ran_sources"), list):
+        rec["ran"] = sorted(health["ran_sources"])
+    return rec
 
 
 def main(argv):

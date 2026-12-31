@@ -24,6 +24,14 @@ HEAVY = {
     "grm-clause-outcome-refresh.yml": "refresh",
     "grm-fda-citation-firms-refresh.yml": "refresh",
     "grm-cfr-refs-fix.yml": "fix",
+    "grm-mfds-signal-products.yml": "link",
+    "grm-product-change-candidates.yml": "link",
+    "grm-ema-nitrosamines.yml": "load",
+    "grm-ema-signals.yml": "load",
+    "grm-mhra-signals.yml": "load",
+    "grm-foreign-permit-sync.yml": "load",
+    "grm-foreign-maker-sync.yml": "load",
+    "grm-mfds-validity-sync.yml": "sync",
 }
 
 

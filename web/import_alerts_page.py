@@ -112,6 +112,46 @@ def site_view(r: dict[str, Any]) -> dict[str, Any]:
             "site_lines": dated if len(dates) > 1 else []}
 
 
+def site_dates(r: dict[str, Any]) -> list[list[str]]:
+    """[[등재일, 도시]] 최근 먼저 — 같은 날 오른 공장은 한 줄. site_view 의 등재일·공장별 줄과 같은 값에서 나온다."""
+    v = site_view(r)
+    lines = v["site_lines"] or [{"city": city_label(r.get("city")), "published": v["firm_published"]}]
+    by: dict[str, list[str]] = {}
+    for s in lines:
+        cities = by.setdefault(s["published"], [])
+        if s["city"] and s["city"] not in cities:
+            cities.append(s["city"])
+    return [[d, " · ".join(by[d])] for d in sorted((d for d in by if d), reverse=True)]
+
+
+def firm_alerts_asset(snapshot: dict[str, Any], alerts_by_key: dict[str, list[dict[str, Any]]],
+                      aliases: dict[str, str],
+                      pairs: "dict[str, dict[str, str]] | None" = None) -> dict[str, Any]:
+    """조회 화면(/findings/firm/?key=)이 읽는 수입경보 — 정적 업체 페이지와 **같은 매칭 결과**라 두 화면이 어긋나지 않는다.
+
+    sites   = 공장마다 등재일이 다른 등재 → 날짜별 줄(정적 페이지가 없는 업체도 쓴다).
+    by_key  = 정적 페이지에 수입경보가 실린 업체 → 그 등재들. 별칭 키로 와도 같은 값을 받는다.
+    ref 는 사건 표(firm_event.source_ref)와 같은 "경보번호|원장 키".
+    pairs   = 같은 회사의 식약처 화면 ↔ FDA 화면(render.firm_record_pairs). 이 파일은 조회 화면이 늘 받으므로 함께 싣는다.
+    """
+    rows = {f"{r.get('alert_no')}|{r.get('firm_key')}": r for r in snapshot.get("listings") or []
+            if isinstance(r, dict) and r.get("active") is True and r.get("firm_key")}
+    sites = {ref: site_dates(r) for ref, r in rows.items()}
+    by_key: dict[str, list[dict[str, Any]]] = {}
+    for key, alerts in alerts_by_key.items():
+        out = [{"ref": ref, "no": a["alert_no"], "name": a["firm_name"], "sites": sites[ref]}
+               for a in alerts for ref in [f"{a['alert_no']}|{a['listing_key']}"] if sites.get(ref)]
+        if out:
+            by_key[key] = out
+    for alias, key in aliases.items():
+        if key in by_key:
+            by_key.setdefault(alias, by_key[key])
+    return {"schema": "grm-firm-alerts/v1", "measured_on": snapshot.get("measured_on") or "",
+            "sites": {ref: s for ref, s in sorted(sites.items()) if len(s) > 1},
+            "by_key": dict(sorted(by_key.items())),
+            "pairs": dict(sorted((pairs or {}).items()))}
+
+
 def list_view(snapshot: "dict[str, Any] | None", *, tr: Callable[..., str], lang: str,
               firm_slugs: "dict[str, str] | None" = None) -> "dict[str, Any] | None":
     """스냅샷 → 화면 뷰. 스냅샷이 없으면 None(페이지를 만들지 않는다).

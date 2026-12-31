@@ -12,7 +12,7 @@ EU/MHRA 비준수는 2,000~3,000자 한 덩어리(`nature`)라 앞면에는 원�
      "counts": [{"sev": "critical", "n": 1}, ...],  # 원문 숫자만. 못 읽으면 빈 목록
      "items": [{"no": "C1", "sev": "critical", "text": "<표시 언어 한 줄>",
                 "orig": "<원문 영문>", "area": "...", "clause": "...", "note": "..."}],
-     "actions": ["prohibition_of_supply", ...],   # 판정서 양식의 고정 조치 제목
+     "actions": ["prohibition_of_supply", ...],   # 실제로 내려진 조치만(제안·정보 없음은 뺀다)
      "statements": [...]}                          # 같은 실사로 묶인 판정서(조립 단계가 채움)
 
 ★원칙
@@ -95,7 +95,7 @@ def ncr_counts(nature: str) -> dict[str, int]:
 # 판정서 양식의 조치 제목(EudraGMDP·MHRA 공통). 순서 = 화면 순서(중한 것 먼저).
 _ACTION_PATTERNS: tuple[tuple[str, str], ...] = (
     ("prohibition_of_supply", r"prohibition of supply"),
-    ("recall", r"recall of batches"),
+    ("recall", r"recall of batches already released"),
     ("ma_suspension", r"suspension of the marketing authori[sz]ation"),
     ("ma_revocation", r"revocation of the marketing authori[sz]ation"),
     ("cep_suspension", r"suspension or voiding of cep"),
@@ -104,10 +104,36 @@ _ACTION_PATTERNS: tuple[tuple[str, str], ...] = (
 )
 
 
+# 다음 칸이 시작되는 자리(배지로 싣지 않는 칸 제목까지) — 한 제목의 본문을 여기서 끊는다.
+_ACTION_BOUNDARY_RE = re.compile("|".join([p for _, p in _ACTION_PATTERNS] + [
+    r"suspension of the manufacturing authori[sz]ation", r"variation of the marketing authori[sz]ation",
+    r"withdrawal,? of current", r"regulatory action taken", r"\bothers\b"]))
+# ★2026-12-28: 제목은 양식의 칸 이름이지 조치가 아니다. 189945(헝가리)는 'Suspension of clinical trials' 칸에
+#   "has no information about clinical trials", 'Prohibition of supply' 칸에 "proposes halting" 이라 적었는데
+#   제목만 보고 '임상시험 중지'·'공급 금지' 배지가 나갔다. 칸 본문이 정보 없음·불필요·제안·검토·각국 판단이면
+#   배지를 달지 않는다(무엇을 제안했는지는 카드의 '당국 조치:' 줄이 말한다).
+_ACTION_NOT_TAKEN_RE = re.compile(
+    r"\b(?:has|have|had) no information\b|\bno information (?:is |was )?available\b|^\W*(?:n/?a|none|not applicable)\b"
+    r"|\bno action\b|\brecall will not be initiated\b|\bnot (?:deemed |considered |consider it )?necessary\b"
+    r"|\bpropos(?:e|es|ed|al)\b|\brecommend(?:s|ed)?\b(?! non-compliance)"
+    r"|\bshould (?:be )?(?:consider|evaluat|assess)|\bconsideration of\b|\bbefore considering\b"
+    r"|\bdiscretion of\b|\bup to the concerned member states\b")
+
+
 def ncr_actions(action: str) -> list[str]:
-    """판정서 조치(Action) → 조치 코드 목록. 양식의 고정 제목만 읽는다("Others" 는 싣지 않는다)."""
+    """판정서 조치(Action) → **실제로 내려진** 조치 코드 목록("Others" 는 싣지 않는다).
+
+    양식의 고정 제목을 찾고, 그 칸 본문이 정보 없음·제안·검토·각국 판단이면 뺀다."""
     text = " ".join((action or "").split()).lower()
-    return [code for code, pat in _ACTION_PATTERNS if re.search(pat, text)]
+    out = []
+    for code, pat in _ACTION_PATTERNS:
+        bodies = []
+        for m in re.finditer(pat, text):
+            nxt = _ACTION_BOUNDARY_RE.search(text, m.end())
+            bodies.append(text[m.end():nxt.start() if nxt else len(text)])
+        if bodies and not any(_ACTION_NOT_TAKEN_RE.search(b) for b in bodies):
+            out.append(code)
+    return out
 
 
 # ── 목록 구조가 원문에 실재하는 경우만 결정론으로 나눈다 ─────────────────────────
@@ -229,6 +255,8 @@ def _ncr_block(detail: dict[str, Any]) -> dict[str, Any] | None:
             items.append(it)
     else:
         items = [{"sev": f["sev"], "orig": f.get("span", ""), "text": f["ko"]} for f in llm]
+    if detail.get("type") == "mhra_gmp_ncr_statement":
+        items = []                       # [2026-12-29] MHRA 는 원문 문장(목록)을 싣지 않는다 — 등급 개수·조치만
     if items and not _counts_match(items, counts):
         items = []                       # 개수가 원문과 다르면 목록을 싣지 않는다(fail-safe)
     # 등급 순서(치명→중대→기타)로 정렬 — 원문 등장 순서는 등급 안에서 보존(안정 정렬).
@@ -272,8 +300,9 @@ def _wl_block(detail: dict[str, Any]) -> dict[str, Any] | None:
     return {"v": 1, "counts": [{"sev": "violation", "n": len(items)}], "items": items, "actions": []}
 
 
-# 식약처 결함 등급(원문 한국어) → 공통 코드. 화면 표기는 원문 낱말을 쓴다(아래 `label_ko`).
-_MFDS_SEV = {"치명": "critical", "치명적": "critical", "중요": "major", "기타": "other"}
+# 식약처 결함 등급(원문 한국어) → 공통 코드. 원문은 PIC/S 정의에 따라 중대·중요·기타로 적는다.
+# ★여기 없는 값(빈칸·'-*'·'**' 등)은 등급이 아니다 — '기타'로 채우지 않고 등급 없이 싣는다.
+MFDS_SEV = {"중대": "critical", "치명": "critical", "치명적": "critical", "중요": "major", "기타": "other"}
 
 
 def _mfds_block(detail: dict[str, Any]) -> dict[str, Any] | None:
@@ -282,7 +311,7 @@ def _mfds_block(detail: dict[str, Any]) -> dict[str, Any] | None:
         return None
     items = []
     for i, r in enumerate(rows):
-        sev = _MFDS_SEV.get(str(r.get("severity") or "").strip(), "other")
+        sev = MFDS_SEV.get(str(r.get("severity") or "").strip(), "")
         it = {"no": str(i + 1), "sev": sev, "text": str(r["summary"])}
         if r.get("area"):
             it["area"] = str(r["area"])
@@ -291,7 +320,7 @@ def _mfds_block(detail: dict[str, Any]) -> dict[str, Any] | None:
         if r.get("followup"):
             it["note"] = str(r["followup"])
         items.append(it)
-    items.sort(key=lambda it: SEVERITIES.index(it["sev"]))
+    items.sort(key=lambda it: SEVERITIES.index(it["sev"]) if it["sev"] else len(SEVERITIES))
     counts: dict[str, int] = {}
     for it in items:
         counts[it["sev"]] = counts.get(it["sev"], 0) + 1

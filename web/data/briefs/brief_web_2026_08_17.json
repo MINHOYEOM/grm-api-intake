@@ -253,16 +253,7 @@
      "value": "Human Medicinal Products"
     }
    ],
-   "quotes": [
-    {
-     "original": "An inspection of the site was conducted from 05 to 08 May 2026.",
-     "translation": "해당 제조소에 대한 실사가 2026년 5월 5일부터 8일까지 수행되었습니다."
-    },
-    {
-     "original": "Two critical deficiencies and three major deficiencies from GMP were raised.",
-     "translation": "GMP 관련 중대(critical) 결함 2건과 주요(major) 결함 3건이 지적되었습니다."
-    }
-   ],
+   "quotes": [],
    "evidence_basis": "Intake raw",
    "key_facts": [
     "실사: 2026년 5월 5~8일 해당 제조소 실사 수행",
@@ -281,10 +272,6 @@
     "authority_country": "Medicines and Healthcare products Regulatory Agency (United Kingdom)",
     "product_scope": "Human Medicinal Products",
     "operations": "[ 1.2 ] Non-sterile products; [ 1.2.1 ] Non-Sterile Products (processing operations for the following dosage forms); [ 1.2.1.1 ] Capsules, hard shell; [ 1.2.1.8 ] Other solid dosage forms All other solid dosage forms not otherwise specified; [ 1.2.1.13 ] Tablets; [ 1.2.2 ] Batch certification; [ 1.5 ] Packaging; [ 1.5.1 ] Primary packaging; [ 1.5.1.1 ] Capsules, hard shell; [ 1.5.1.8 ] Other solid dosage forms All other solid dosage forms not otherwise specified; [ 1.5.1.13 ] Tablets; [ 1.5.1.17 ] Other non-sterile medicinal products Including powders and labelling of primary containers; [ 1.5.2 ] Secondary packing; [ 1.6 ] Quality control testing; [ 1.6.3 ] Chemical/Physical",
-    "nature": "An inspection of the site was conducted from 05 to 08 May 2026. Two critical deficiencies and three major deficiencies from GMP were raised. The critical deficiencies concerned the failure to implement a comprehensively designed and correctly implemented PQS incorporating GMP and QRM, evidenced by the failure to ensure that robust and reliable batch control procedures were in place, as well as the failure of the Qualified Persons to ensure that each individual batch had been manufactured and checked in compliance the requirements of the MA and GMP. This Statement of Non Compliance does not include the manufacture of critical products. Such products should be agreed in writing with individual National Competent Authorities.",
-    "action": "Action taken/proposed: suspension In part\nWithdrawal of current valid GMP certificates: UK MIA 322 INSP GMP 322/14798-0030[H]\nProhibition of supply: Only batches of critical products can be supplied to UK markets while this statement of non-compliance remains in force.",
-    "nature_ko": "해당 제조소에 대한 실사가 2026년 5월 5일부터 8일까지 수행되었다. GMP 관련 중대(critical) 결함 2건과 주요(major) 결함 3건이 지적되었다. 중대결함은 GMP 와 QRM 을 포함해 종합적으로 설계되고 올바르게 구현된 PQS 를 갖추지 못한 점에 관한 것으로, 견고하고 신뢰할 수 있는 배치 관리 절차가 마련되어 있지 않았다는 점과 Qualified Person 이 각 배치가 판매허가(MA) 및 GMP 요건에 따라 제조·점검되었음을 보증하지 못했다는 점으로 확인되었다. 본 비준수 진술서에는 중요(critical) 제품의 제조는 포함되지 않는다. 해당 제품은 각 국가 관할당국과 서면으로 합의되어야 한다.",
-    "action_ko": "조치 내용/제안: 부분 정지(suspension In part)\n현행 유효 GMP 인증서 취소: UK MIA 322 INSP GMP 322/14798-0030[H]\n공급 금지: 본 비준수 진술서가 유효한 동안에는 중요(critical) 제품의 배치만 영국 시장에 공급할 수 있다.",
     "operations_ko": "[ 1.2 ] 비무균 제품; [ 1.2.1 ] 비무균 제품(아래 제형에 대한 공정 작업); [ 1.2.1.1 ] 경질 캡슐; [ 1.2.1.8 ] 그 밖의 고형 제형 별도로 명시되지 않은 모든 고형 제형; [ 1.2.1.13 ] 정제; [ 1.2.2 ] 배치 인증; [ 1.5 ] 포장; [ 1.5.1 ] 1차 포장; [ 1.5.1.1 ] 경질 캡슐; [ 1.5.1.8 ] 그 밖의 고형 제형 별도로 명시되지 않은 모든 고형 제형; [ 1.5.1.13 ] 정제; [ 1.5.1.17 ] 그 밖의 비무균 의약품 산제 및 1차 용기 표시 포함; [ 1.5.2 ] 2차 포장; [ 1.6 ] 품질관리 시험; [ 1.6.3 ] 화학적/물리적"
    },
    "source_body_captured": true,
@@ -304,7 +291,7 @@
     "summary": "MHRA issued a GMP non-compliance statement for the UK site of NORGINE LIMITED on the basis of an inspection carried out in May 2026. The GMP certificate covering human medicinal products was suspended in part.",
     "implication": "MHRA bundled the reliability of individual batch release decisions into a failure of the design and operation of the pharmaceutical quality system as a whole and graded it critical. Sites supplying finished product to the UK, or relying on a UK Qualified Person for release, should confirm that batch record review and the basis for each release decision can be reconstructed from documents.",
     "key_facts": [
-     "Inspection: the site was inspected from 05 to 08 May 2026",
+     "Inspection: the site was inspected from 5 to 8 May 2026",
      "Deficiencies: two critical and three major",
      "Findings: failure to implement and operate a pharmaceutical quality system including GMP and quality risk management, insufficient reliability of batch control procedures, and failure by the Qualified Person to confirm that each batch conformed to the marketing authorisation and to GMP",
      "Action: GMP certificates suspended in part, with only batches of critical products able to be supplied to the UK market while the non-compliance statement stands"
@@ -354,16 +341,7 @@
      "value": "Human Investigational Medicinal Products"
     }
    ],
-   "quotes": [
-    {
-     "original": "An inspection of the site was conducted from 05 to 08 May 2026.",
-     "translation": "해당 제조소에 대한 실사가 2026년 5월 5일부터 8일까지 수행되었습니다."
-    },
-    {
-     "original": "Two critical deficiencies and three major deficiencies from GMP were raised.",
-     "translation": "GMP 관련 중대(critical) 결함 2건과 주요(major) 결함 3건이 지적되었습니다."
-    }
-   ],
+   "quotes": [],
    "evidence_basis": "Intake raw",
    "key_facts": [
     "대상: Human Investigational Medicinal Products, 무균제품 배치인증 및 수입 배치인증 포함",
@@ -382,10 +360,6 @@
     "authority_country": "Medicines and Healthcare products Regulatory Agency (United Kingdom)",
     "product_scope": "Human Investigational Medicinal Products",
     "operations": "[ 1.1 ] Sterile Products; [ 1.1.3 ] Batch certification; [ 1.2 ] Non-sterile products; [ 1.2.1 ] Non-Sterile Products (processing operations for the following dosage forms); [ 1.2.1.1 ] Capsules, hard shell; [ 1.2.1.5 ] Liquids for external use; [ 1.2.1.6 ] Liquids for internal use; [ 1.2.1.8 ] Other solid dosage forms All other solid dosage forms not otherwise specified; [ 1.2.1.12 ] Suppositories; [ 1.5 ] Packaging; [ 1.5.1 ] Primary packaging; [ 1.5.1.1 ] Capsules, hard shell; [ 1.5.1.2 ] Capsules, soft shell; [ 1.5.1.5 ] Liquids for external use; [ 1.5.1.6 ] Liquids for internal use; [ 1.5.1.8 ] Other solid dosage forms All other solid dosage forms not otherwise specified; [ 1.5.1.11 ] Semi-solids; [ 1.5.1.13 ] Tablets; [ 1.5.1.17 ] Other non-sterile medicinal products Pessaries, Powders; [ 1.5.2 ] Secondary packing; [ 1.6 ] Quality control testing; [ 1.6.3 ] Chemical/Physical; 2. IMPORTATION OF MEDICINAL PRODUCTS; [ 2.1 ] Quality control testing of imported medicinal products; [ 2.1.3 ] Chemical/Physical; [ 2.2 ] Batch certification of imported medicinal products; [ 2.2.1 ] Sterile Products; [ 2.2.1.1 ] Aseptically prepared; [ 2.2.1.2 ] Terminally sterilised; [ 2.2.2 ] Non-sterile products; [ 2.2.4 ] Other Importation Activities; [ 2.2.4.6 ] Other Importation of QP-certified IMPs from country on approved list",
-    "nature": "An inspection of the site was conducted from 05 to 08 May 2026. Two critical deficiencies and three major deficiencies from GMP were raised. The critical deficiencies concerned the failure to implement a comprehensively designed and correctly implemented PQS incorporating GMP and QRM, evidenced by the failure to ensure that robust and reliable batch control procedures were in place, as well as the failure of the Qualified Persons to ensure that each individual batch had been manufactured and checked in compliance the requirements of GMP.",
-    "action": "Action taken/proposed: suspension in full\nWithdrawal of current valid GMP certificates: UK MIA(IMP) 322 INSP IMP 322/14798-0031[I]",
-    "nature_ko": "해당 제조소에 대한 실사가 2026년 5월 5일부터 8일까지 수행되었다. GMP 관련 중대(critical) 결함 2건과 주요(major) 결함 3건이 지적되었다. 중대결함은 GMP 와 QRM 을 포함해 종합적으로 설계되고 올바르게 구현된 PQS 를 갖추지 못한 점에 관한 것으로, 견고하고 신뢰할 수 있는 배치 관리 절차가 마련되어 있지 않았다는 점과 Qualified Person 이 각 배치가 GMP 요건에 따라 제조·점검되었음을 보증하지 못했다는 점으로 확인되었다.",
-    "action_ko": "조치 내용/제안: 전부 정지(suspension in full)\n현행 유효 GMP 인증서 취소: UK MIA(IMP) 322 INSP IMP 322/14798-0031[I]",
     "operations_ko": "[ 1.1 ] 무균 제품; [ 1.1.3 ] 배치 인증; [ 1.2 ] 비무균 제품; [ 1.2.1 ] 비무균 제품(아래 제형에 대한 공정 작업); [ 1.2.1.1 ] 경질 캡슐; [ 1.2.1.5 ] 외용 액제; [ 1.2.1.6 ] 내용 액제; [ 1.2.1.8 ] 그 밖의 고형 제형 별도로 명시되지 않은 모든 고형 제형; [ 1.2.1.12 ] 좌제; [ 1.5 ] 포장; [ 1.5.1 ] 1차 포장; [ 1.5.1.1 ] 경질 캡슐; [ 1.5.1.2 ] 연질 캡슐; [ 1.5.1.5 ] 외용 액제; [ 1.5.1.6 ] 내용 액제; [ 1.5.1.8 ] 그 밖의 고형 제형 별도로 명시되지 않은 모든 고형 제형; [ 1.5.1.11 ] 반고형제; [ 1.5.1.13 ] 정제; [ 1.5.1.17 ] 그 밖의 비무균 의약품 페사리, 산제; [ 1.5.2 ] 2차 포장; [ 1.6 ] 품질관리 시험; [ 1.6.3 ] 화학적/물리적; 2. 의약품 수입; [ 2.1 ] 수입 의약품의 품질관리 시험; [ 2.1.3 ] 화학적/물리적; [ 2.2 ] 수입 의약품의 배치 인증; [ 2.2.1 ] 무균 제품; [ 2.2.1.1 ] 무균 조작법으로 제조된 제품; [ 2.2.1.2 ] 최종 멸균 제품; [ 2.2.2 ] 비무균 제품; [ 2.2.4 ] 그 밖의 수입 활동; [ 2.2.4.6 ] 그 밖의 승인 목록 국가로부터의 QP 인증 IMP 수입"
    },
    "source_body_captured": true,
@@ -406,7 +380,7 @@
     "implication": "The same pharmaceutical quality system defect suspended the investigational medicinal product scope in full, showing that expectations for batch release control are not relaxed because the product is investigational. Firms manufacturing or importing investigational products under contract should map the batch certification route and their alternatives for continuity of supply together.",
     "key_facts": [
      "Scope: human investigational medicinal products, including batch certification of sterile products and batch certification on importation",
-     "Inspection: 05 to 08 May 2026, two critical and three major deficiencies",
+     "Inspection: 5 to 8 May 2026, two critical and three major deficiencies",
      "Findings: an inadequate pharmaceutical quality system and quality risk management, and failure by the Qualified Person to confirm GMP conformity batch by batch",
      "Action: UK MIA(IMP) 322 INSP IMP 322/14798-0031[I] suspended in full"
     ],

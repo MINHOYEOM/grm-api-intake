@@ -2965,5 +2965,101 @@
       "Testing that evaluates how quality changes with time and with temperature, humidity, and light, in order to set the retest period, shelf life, and storage conditions."
     ],
     "explanation_en": "A retest date is the date on which an API must be re-examined to confirm it is still suitable for use (ICH Q7). The others describe an expiry date, a shelf life, and stability testing."
+  },
+  {
+    "id": "q-202653-01",
+    "question_ko": "FDA가 아웃소싱 시설 Molecular PharmaGroup에 발행한 Form 483에서, 최종 백 누출 일탈 조사에 대해 지적된 점은 무엇인가요?",
+    "choices": [
+      "환경·인원 모니터링과 무균공정 모의시험이 무균 제품의 미생물 오염을 막기에 미흡했다",
+      "100% 육안검사의 중요 결함과 경미 결함을 합산해 불량률 조치 한도 하나로만 관리했다",
+      "조사를 해당 백 로트로 만든 제품 배치까지 넓히지 않았다",
+      "제조기록서에 충전 중 품질 점검의 판정 기준을 적어 두지 않았다"
+    ],
+    "answer_index": 2,
+    "explanation_ko": "FDA는 최종 백 누출 일탈 조사를 그 백 로트로 만든 제품 배치까지 넓히지 않은 점을 지적했다. 나머지는 같은 Form 483의 다른 관찰사항(오염 방지 절차, 육안검사 기준, 제조기록서)이다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-28/#fda483-197442",
+    "difficulty": "normal",
+    "week": "202653",
+    "question_en": "In the Form 483 FDA issued to the outsourcing facility Molecular PharmaGroup, what was cited about its investigation of final bag leaks?",
+    "choices_en": [
+      "Environmental and personnel monitoring and aseptic process simulations were inadequate to prevent microbial contamination of sterile products.",
+      "It managed 100% visual inspection with a single reject-rate action limit that combined critical and minor defects.",
+      "It did not extend the investigation to the product batches made with that bag lot.",
+      "The batch record did not state acceptance criteria for in-process quality checks during filling."
+    ],
+    "explanation_en": "FDA cited the firm for not extending its final-bag leak deviation investigation to the product batches made with that bag lot. The others are different observations in the same Form 483 (contamination prevention, visual inspection criteria, batch record)."
+  },
+  {
+    "id": "q-202653-02",
+    "question_ko": "S.S.S. Company - International이 FDA 경고서한에서 에탄올·글리세린 같은 원료와 관련해 지적받은 점은 무엇인가요?",
+    "choices": [
+      "원료를 직접 시험하지 않고 공급업체의 시험성적서에 의존했다",
+      "안정성 시험의 기준일탈을 충분히 조사하지 않았다",
+      "용수 시스템에서 Ralstonia pickettii가 반복 검출됐는데 조사하지 않았다",
+      "품질부서가 공정 밸리데이션과 시험실 관리 책임을 이행하지 않았다"
+    ],
+    "answer_index": 0,
+    "explanation_ko": "FDA는 원료를 직접 시험하지 않고 공급업체 시험성적서(COA)에 의존한 점을 21 CFR 211.84(a) 위반으로 지적했다. 나머지는 같은 서한의 다른 위반(기준일탈 조사, 용수 시스템, 품질부서 책임)이다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-28/#137530cbc9e1",
+    "difficulty": "easy",
+    "week": "202653",
+    "question_en": "In its FDA warning letter, what was S.S.S. Company - International cited for regarding raw materials such as ethanol and glycerin?",
+    "choices_en": [
+      "It relied on the supplier's certificate of analysis instead of testing the materials itself.",
+      "It did not adequately investigate out-of-specification results in stability testing.",
+      "It did not investigate repeated detection of Ralstonia pickettii in its water system.",
+      "Its quality unit did not fulfil its responsibilities for process validation and laboratory controls."
+    ],
+    "explanation_en": "FDA cited the firm under 21 CFR 211.84(a) for relying on the supplier's certificate of analysis (COA) instead of testing the raw materials. The others are different violations in the same letter (OOS investigation, water system, quality unit responsibilities)."
+  },
+  {
+    "id": "q-202653-03",
+    "question_ko": "FDA 경고서한(warning letter)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "FDA 실사가 끝날 때 실사관이 업체 경영진에게 건네는, 위반 가능성이 있는 상태를 적은 문서입니다.",
+      "과거에 위반이 확인된 제품이 들어올 때 시험이나 검사 없이 보류할 수 있게 하는 제도입니다.",
+      "FDA가 중대한 위반이라고 보는 사항을 확인했을 때 업체에 보내, 우려를 해결할 기회를 주는 통지입니다.",
+      "품질결함이나 안전 문제가 있는 의약품을 유통망에서 거둬들이는 일입니다."
+    ],
+    "answer_index": 2,
+    "explanation_ko": "경고서한은 FDA가 연방 요건의 중대한 위반이라고 보는 사항을 확인했을 때 업체에 보내는 통지로, 우려를 해결할 기회를 준다. 나머지는 각각 실사 지적서(FDA 483), 수입경보, 회수에 대한 설명이다.",
+    "source_type": "glossary",
+    "source_ref": "warning-letter",
+    "difficulty": "easy",
+    "week": "202653",
+    "question_en": "Which statement correctly describes an FDA warning letter?",
+    "choices_en": [
+      "A document the investigator hands to firm management at the end of an FDA inspection, listing conditions that may constitute violations.",
+      "A system that lets FDA detain incoming shipments of a product with a history of known violations without testing or examining them.",
+      "A notice FDA sends to a firm when it identifies what it believes are significant violations, giving the firm an opportunity to address its concerns.",
+      "Taking a medicine back from the distribution chain because of a quality defect or a safety problem."
+    ],
+    "explanation_en": "A warning letter is a notice FDA sends when it identifies what it believes are significant violations of federal requirements, giving the firm an opportunity to address FDA's concerns. The others describe a Form 483, an import alert, and a recall."
+  },
+  {
+    "id": "q-202653-04",
+    "question_ko": "수율(yield) 관리에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "제조 중에 공정을 확인하고 필요하면 조정해 중간체나 원료의약품이 규격에 맞도록 하는 활동입니다.",
+      "손실이 없다면 나와야 할 이론 수율과 실제로 나온 실수율의 비율(%)이 정해진 범위를 벗어나면 조사합니다.",
+      "특정 배치의 제조 과정과 최종 품질에 관련된 상황을 보여 주는 모든 문서를 모아 둔 것입니다.",
+      "제품과 배치 크기마다 성분·수량·제조 지시를 정해 두는, 각 배치 기록의 원본이 되는 승인 문서입니다."
+    ],
+    "answer_index": 1,
+    "explanation_ko": "수율은 이론 수율과 실수율의 비율(%)이 정해진 범위를 벗어나면 조사해야 하는 값이다. 나머지는 각각 공정관리, 제조기록서, 마스터 생산·관리 기록에 대한 설명이다.",
+    "source_type": "glossary",
+    "source_ref": "yield",
+    "difficulty": "normal",
+    "week": "202653",
+    "question_en": "Which statement correctly describes yield control?",
+    "choices_en": [
+      "Checks performed during manufacture, with adjustment where necessary, so that an intermediate or API conforms to its specification.",
+      "If the percentage ratio of actual yield to theoretical yield (the amount expected with no loss) falls outside the set range, it must be investigated.",
+      "All the documents that show how a particular batch was made and the circumstances bearing on its final quality.",
+      "The approved document that sets components, quantities, and manufacturing instructions for each product and batch size, from which each batch record is copied."
+    ],
+    "explanation_en": "Yield is the percentage ratio of actual to theoretical yield, which must be investigated when it falls outside the set range. The others describe in-process control, a batch record, and a master production record."
   }
 ]

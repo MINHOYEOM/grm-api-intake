@@ -129,7 +129,7 @@
   </div>
   {%- endif %}
   {%- if card.key_facts %}
-  <div class="block"><div class="lab"><i class="ti ti-list-details"></i>{{ _("핵심 사실") }} <span class="sub">· {{ _("근거: {basis}", basis=card.evidence_basis) }}</span></div>
+  <div class="block"><div class="lab"><i class="ti ti-list-details"></i>{{ _("핵심 사실") }}{% if card.evidence_basis %} <span class="sub">· {{ _("근거: {basis}", basis=card.evidence_basis) }}</span>{% endif %}</div>
     <ul class="facts2">
       {%- for k in card.key_facts %}
       <li>{{ k }}</li>
@@ -239,12 +239,13 @@
   {%- if card.deterministic_detail.type == 'gmp_deficiencies' %}
   {%- set dd = card.deterministic_detail %}
   <details class="block detail"><summary class="lab"><i class="ti ti-table"></i>{{ _("지적사항 상세") }} <span class="sub">· {{ _("{n}건", n=dd.count) }}</span></summary>
-    {%- if dd.severity_summary %}
-    <div class="dt-sev">{% for sev, n in dd.severity_summary.items() %}<span class="dt-chip">{{ sev }} {{ n }}</span>{% endfor %}</div>
-    {%- endif %}
+    {%- for sev, n in (dd.severity_summary or {}).items() if sev in mfds_grades %}
+    {%- if loop.first %}
+    <div class="dt-sev">{% endif %}<span class="dt-chip">{{ sev }} {{ n }}</span>{% if loop.last %}</div>{% endif %}
+    {%- endfor %}
     {%- for r in dd.rows %}
     <div class="dt-row">
-      <div class="dt-h">{% if r.area %}<span class="dt-area">{{ r.area }}</span>{% endif %}{% if r.severity %}<span class="dt-badge">{{ r.severity }}</span>{% endif %}{% if r.legal_basis %}<span class="dt-law">{{ r.legal_basis }}</span>{% endif %}</div>
+      <div class="dt-h">{% if r.area %}<span class="dt-area">{{ r.area }}</span>{% endif %}{% if r.severity in mfds_grades %}<span class="dt-badge">{{ r.severity }}</span>{% endif %}{% if r.legal_basis %}<span class="dt-law">{{ r.legal_basis }}</span>{% endif %}</div>
       {%- if r.summary %}<p class="dt-sum">{{ r.summary }}</p>{% endif %}
       {%- if r.followup %}<p class="dt-fu"><i class="ti ti-arrow-narrow-right"></i>{{ r.followup }}</p>{% endif %}
     </div>
@@ -262,7 +263,7 @@
       라벨을 갈라 쓴다(OCR 오인식이 실제로 관찰됐다). 키 없는 기존 카드는 종전 라벨 그대로. -#}
   {%- set dd = card.deterministic_detail %}
   {%- set obs_src = _('FDA 483 · OCR 판독') if dd.text_source == 'ocr' else 'FDA 483' %}
-  <details class="block detail"><summary class="lab"><i class="ti ti-list-numbers"></i>{{ _("Observation 상세") }} <span class="sub">{% if card.detail_preview %}· {{ card.detail_preview }} {% else %}· {{ _("{n}건", n=dd.count) }} {% endif %}· {% if dd.text_source == 'ocr' %}{{ _("스캔 원문 OCR 판독") }}{% else %}{{ _("원문 기반") }}{% endif %}</span></summary>
+  <details class="block detail"><summary class="lab"><i class="ti ti-list-numbers"></i>{{ _("Observation 상세") }} <span class="sub">{% if card.count_conflict %}{% elif card.detail_preview %}· {{ card.detail_preview }} {% else %}· {{ _("{n}건", n=dd.count) }} {% endif %}· {% if dd.text_source == 'ocr' %}{{ _("스캔 원문 OCR 판독") }}{% else %}{{ _("원문 기반") }}{% endif %}</span></summary>
     {%- if dd.inspectors %}
     {#- [실사관 표기 2026-07-30] `/findings/` 검색 화면과 동일 형식·구분자(" · "). 링크는
         걸지 않는다(코호트 판정에 RPC 가 필요한데 브리프는 정적 렌더 — 사실 표기만). 값이
@@ -294,7 +295,7 @@
       통째로 비었고, 그 빈 입력이 "원문 미기재" 오서술까지 낳았다. 이제 fan-out 성패와 무관하게
       조항별 위반이 항상 남는다. statement_ko(선택)가 있으면 원문→국문 병기. -#}
   {%- set dd = card.deterministic_detail %}
-  <details class="block detail"><summary class="lab"><i class="ti ti-list-numbers"></i>{{ _("위반항목 상세") }} <span class="sub">· {{ _("{n}건", n=dd.count) }} · {{ _("원문 기반") }}</span></summary>
+  <details class="block detail"><summary class="lab"><i class="ti ti-list-numbers"></i>{{ _("위반항목 상세") }} <span class="sub">{% if not card.count_conflict %}· {{ _("{n}건", n=dd.count) }} {% endif %}· {{ _("원문 기반") }}</span></summary>
     {%- for r in dd.violations %}
     <div class="dt-row obs-row">
       <div class="dt-h"><span class="obs-num">{{ _("위반 {n}", n=r.number) }}</span>{% if r.citation %}<span class="dt-law">{{ r.citation }}</span>{% endif %}{% if r.heading %}<span class="dt-chip">{{ r.heading_ko or r.heading }}</span>{% endif %}</div>

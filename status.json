@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T13:36:58Z",
+ "generated_at": "2026-12-31T15:33:20Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52990238600,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T15:25:12Z",
+    "updatedAt": "2026-12-31T15:32:59Z",
+    "headBranch": "claude/member-foreign-1231",
+    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52990238600"
+   },
+   {
+    "databaseId": 52990145258,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-31T15:24:36Z",
+    "updatedAt": "2026-12-31T15:32:41Z",
+    "headBranch": "main",
+    "displayTitle": "회원 화면: 새 용어, 회사 등록, 첫 화면 구역 (초안) (#3006)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52990145258"
+   },
+   {
+    "databaseId": 52975098686,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T13:42:04Z",
+    "updatedAt": "2026-12-31T13:48:18Z",
+    "headBranch": "claude/member-foreign-1231",
+    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52975098686"
+   },
+   {
     "databaseId": 52973345925,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/glossary-fig-daily-20261231-2106",
     "displayTitle": "glossary(fig): 2026-12-31 새 그림 0 · 다시 그림 0 · 보류 5 — decommission·high-risk-component-testing·donor-eligibility·dead-leg·strength",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52961893100"
-   },
-   {
-    "databaseId": 52940637719,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-31T09:34:43Z",
-    "updatedAt": "2026-12-31T09:44:25Z",
-    "headBranch": "main",
-    "displayTitle": "fix(web): 한 문장뿐인 FDA 요구사항도 문서 화면에 보이게 (#3014)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52940637719"
-   },
-   {
-    "databaseId": 52937256688,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T09:10:45Z",
-    "updatedAt": "2026-12-31T09:15:40Z",
-    "headBranch": "claude/wl-request-head-1231",
-    "displayTitle": "fix(web): 한 문장뿐인 FDA 요구사항도 문서 화면에 보이게",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52937256688"
-   },
-   {
-    "databaseId": 52935678651,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-31T08:59:44Z",
-    "updatedAt": "2026-12-31T09:06:37Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings documents, facets and monthly topics (#3012)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52935678651"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52991357927,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-31T15:32:43Z",
+    "updatedAt": "2026-12-31T15:33:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52991357927"
+   },
+   {
     "databaseId": 52974275420,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52931588914"
-   },
-   {
-    "databaseId": 52928584662,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T08:07:00Z",
-    "updatedAt": "2026-12-31T08:07:36Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52928584662"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 52983228611,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-31T14:37:55Z",
+    "updatedAt": "2026-12-31T15:17:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52983228611"
+   },
+   {
     "databaseId": 52769577219,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52115353176"
-   },
-   {
-    "databaseId": 51952820053,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-26T13:14:04Z",
-    "updatedAt": "2026-12-26T13:52:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51952820053"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

@@ -132,7 +132,7 @@ def _texts(en: dict) -> list[tuple[str, str]]:
     t += [("en.s06.heading", s6.get("heading") or ""), ("en.s06.question", s6.get("question") or "")]
     t += [(f"en.s06.not_stated[{i}]", x.get("text") or "") for i, x in enumerate(s6.get("not_stated") or [])]
     cap = en.get("caption") or {}
-    t += [(f"en.caption.{k}", cap.get(k) or "") for k in ("lead", "claims", "contrast", "requests", "similar", "not_stated")]
+    t += [(f"en.caption.{k}", cap.get(k) or "") for k in ("title", "lead", "claims", "contrast", "requests", "similar", "not_stated")]
     return t
 
 
@@ -222,6 +222,7 @@ def validate_en(card: dict, slots: dict, findings: dict, letter: str) -> list[st
         probs.append("en.s06.question must be a question")
     probs += lg.firm_name_problems(card, slots, blob.lower(), prefix="en: ")
     probs += hook_problems_en(en, card)
+    probs += lg.title_problems(card, slots, (en.get("caption") or {}).get("title"), prefix="en.")
 
     def w(label: str, text: str, limit: float) -> None:
         if lc.text_width(text) > limit:
@@ -331,7 +332,8 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     rep = s3.get("repeat") or {}
     slides = [
         dict(kind="g_cover", chip=cv["chip"], h1=list(cv["headline"]), sub=cv["sub"], dots=dict(cv.get("dots") or {}),
-             quote=dict(en=(cv.get("quote") or {}).get("text") or ""), line=cv.get("line") or "", ft_right=src_note, ai=ai),
+             quote=dict(en=(cv.get("quote") or {}).get("text") or ""), line=cv.get("line") or "", ft_right=src_note, ai=ai,
+             who=bool(en["caption"].get("title"))),
         dict(kind="g_find", corner="What FDA cited", heading=s2["heading"], rows=s2["rows"], ft_right=src_note, ai=ai),
         dict(kind="g_reply", corner="Response review", heading=s3["heading"], sub=s3["sub"], pairs=s3["pairs"],
              repeat=rep.get("text") or "", repeat_label=rep.get("label") or "Repeat violation", ft_right=src_note, ai=ai),
@@ -360,7 +362,7 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
             similar_block.pop()
         t = lg.caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,
                               [n for n, _ in terms], cap["not_stated"], caption_url, lang="en",
-                              sub_url=lc.subscribe_url(base_url, "en", "linkedin_weekly", date=pub))
+                              sub_url=lc.subscribe_url(base_url, "en", "linkedin_weekly", date=pub), title=cap.get("title") or "")
         return utm.tag_bare_site_urls(t, "linkedin_weekly", date=pub)
     text = lg.fit_caption(make, site)
     deck = {"pub": pub, "lang": "en", "slides": slides, "caption": text, "doc_title": f"GRM warning letter analysis · {pub}",

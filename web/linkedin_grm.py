@@ -48,7 +48,9 @@ CFR_MAP = [("212.20(d) 부적합 조사·시정", "21 CFR 211.192"),
 LIMITS = {"headline_line": 15.5, "row_text": 40, "pair_resp": 24, "pair_why": 74, "item_title": 14, "item_text": 62,
           "db_comment": 70, "ns": 74, "question": 40, "quote_ko": 70, "quote_en": 170,
           # 본문 첫 문장 — 링크드인 모바일 피드는 약 22자 두 줄에서 '…더 보기'로 접는다. 그 안에 핵심이 끝나야 한다.
-          "lead_first": 44}
+          "lead_first": 44,
+          # 본문 첫 줄 제목(`caption.title`, 2026-12-31) — 업체명 + 소재지 + 무슨 일. 같은 두 줄 접힘 안에 든다.
+          "title": 44}
 
 # 후킹 규칙(STYLE.md §13) — 피드에서 멈추게 하는 두 자리: 표지 헤드라인과 본문 첫 문장.
 _LABEL_END = re.compile(r"(?:미흡|부족|결함|위반|실패|거부|문제|미비|부재|소홀|논란|우려)[.!]?$")
@@ -278,7 +280,7 @@ def validate_v3(card: dict, slots: dict, findings: dict) -> list[str]:
     texts += [(f"s06.not_stated[{i}]", x.get("text") or "") for i, x in enumerate(s6.get("not_stated") or [])]
     texts += [("s06.question", s6.get("question") or "")]
     cap = slots.get("caption") or {}
-    texts += [(f"caption.{k}", cap.get(k) or "") for k in ("lead", "claims", "contrast", "requests", "similar", "not_stated")]
+    texts += [(f"caption.{k}", cap.get(k) or "") for k in ("title", "lead", "claims", "contrast", "requests", "similar", "not_stated")]
     for path, t in texts:
         m = la._AI_TELL_RE.search(t or "")
         if m:
@@ -360,6 +362,7 @@ def validate_v3(card: dict, slots: dict, findings: dict) -> list[str]:
         probs.append("s06.question 은 질문형(?)이어야 한다")
 
     probs += hook_problems(card, slots)
+    probs += title_problems(card, slots, cap.get("title"))
 
     blob = json.dumps(slots, ensure_ascii=False).lower()
     probs += firm_name_problems(card, slots, blob)
@@ -639,6 +642,21 @@ _URL_IN_LINE = re.compile(r"\s*[—(]?\s*((?:https://)?grm-solutions\.com/\S*?)\
 _SENT_END_EN = re.compile(r"(?<=[a-z0-9)\]”’\"'][.?!])\s+(?=[A-Z“‘\"0-9])")
 
 
+def title_problems(card: dict, slots: dict, title: Any, prefix: str = "") -> list[str]:
+    """본문 첫 줄 제목(선택 칸 `caption.title`) — 누가 무엇을 했는지 한 줄. 이름을 밝히는 편에서만 쓰고 서한 표기 그대로 넣는다.
+    이 칸이 있으면 `caption_layout` 이 첫 단락 바로 아래에 전체 해설 링크를 둔다. 없으면 종전 배치 그대로."""
+    t = la._norm(title)
+    if not t:
+        return []
+    out: list[str] = []
+    official = named_firm(card, slots)
+    if not official or official not in t:
+        out.append(f"{prefix}caption.title: 서한 표기 그대로의 업체 이름이 있어야 한다(name_firm 편만)")
+    if lc.text_width(t) > LIMITS["title"]:
+        out.append(f"{prefix}caption.title: 너무 길다({lc.text_width(t):.0f} > {LIMITS['title']:g})")
+    return out
+
+
 def _cap_lines(text: str, lang: str = "ko") -> list[str]:
     """한 줄에 한 문장 — 모바일에서 문장 중간에 접히지 않게(링크드인 본문 규칙)."""
     rx = _SENT_END_EN if lang == "en" else _SENT_END
@@ -673,8 +691,9 @@ def _url_own_line(text: str) -> str:
 
 def caption_layout(lead: str, claims: str, contrast: str, requests: str, similar_block: list[str],
                    term_names: list[str], not_stated: str, caption_url: str, lang: str = "ko",
-                   sub_url: str = "") -> str:
+                   sub_url: str = "", title: str = "") -> str:
     """링크드인 본문 배치(코드 고정) — 첫 단락은 소제목 없이 사건, 그다음 ■ 소제목 단락.
+    `title` 이 있으면 맨 윗줄에 제목을 두고 전체 해설 링크를 첫 단락 바로 아래로 올린다(없으면 링크는 종전처럼 뒤쪽).
     문장은 한 줄에 하나, 주소는 자기 줄, 단락 사이는 빈 줄 하나."""
     def sec(title: str, lines: list[str]) -> str:
         body = list(lines)
@@ -683,15 +702,19 @@ def caption_layout(lead: str, claims: str, contrast: str, requests: str, similar
         return "\n".join([f"■ {title}", *body]) if any(body) else ""
     H = CAP_HEADS[lang]
     ns = re.sub(H["ns_prefix"], "", la._norm(not_stated or ""))
+    title = la._norm(title or "")
+    url_sec = sec(H["url"], [caption_url])
     parts = [
+        title,
         "\n".join(_cap_lines(lead, lang)),
+        url_sec if title else "",
         sec(H["claims"], _cap_lines(claims, lang)),
         sec(H["contrast"], _cap_lines(contrast, lang)),
         sec(H["requests"], _cap_lines(requests, lang)),
         sec(H["similar"], similar_block),
         sec(H["terms"], [" · ".join(term_names), H["glossary"]] if term_names else []),
         sec(H["not_stated"], _cap_lines(ns, lang)),
-        sec(H["url"], [caption_url]),
+        "" if title else url_sec,
         # [구독 유입 2026-11-17 대책 4] 맨 끝 구독 단락 — fit_caption 이 이것까지 세어 2,900자 상한을 지킨다.
         sec(H["sub"], [H["sub_line"], sub_url]) if sub_url else "",
     ]
@@ -767,7 +790,8 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
     terms = glossary_terms(glossary if glossary is not None else _load_glossary(), ctx["term_ids"])
     slides = [
         dict(kind="g_cover", chip=cv["chip"], h1=list(cv["headline"]), sub=cv["sub"], dots=dict(cv.get("dots") or {}),
-             quote=dict(cv.get("quote") or {}), line=cv.get("line") or "", ft_right=src_note, ai=ai),
+             quote=dict(cv.get("quote") or {}), line=cv.get("line") or "", ft_right=src_note, ai=ai,
+             who=bool(slots["caption"].get("title"))),
         dict(kind="g_find", corner="지적 내용", heading=s2["heading"], rows=s2["rows"], ft_right=src_note, ai=ai),
         dict(kind="g_reply", corner="회신 평가", heading=s3["heading"], sub=s3["sub"], pairs=s3["pairs"],
              repeat=(s3.get("repeat") or {}).get("text") or "", repeat_label=(s3.get("repeat") or {}).get("label") or "반복 위반",
@@ -795,7 +819,7 @@ def build_grm_deck(brief_doc: dict, slots: dict, findings: dict, glossary: list[
             similar_block.pop()
         text = caption_layout(cap["lead"], cap["claims"], cap["contrast"], cap["requests"], similar_block,
                               [n for n, _ in terms], cap["not_stated"], caption_url,
-                              sub_url=lc.subscribe_url(base_url, "ko", "linkedin_weekly", date=pub))
+                              sub_url=lc.subscribe_url(base_url, "ko", "linkedin_weekly", date=pub), title=cap.get("title") or "")
         # 캡션 본문 속 글자 주소(`grm-solutions.com/...`)에도 같은 표식 — 링크드인이 링크로 걸어 주지만 표식이 없어 '직접'에 섞였다.
         return utm.tag_bare_site_urls(text, "linkedin_weekly", date=pub)
     ko = fit_caption(make, site)
@@ -888,6 +912,8 @@ CSS = """
 .g-cover h1{font-size:92px;margin:6px 0 0}
 .g-chip{align-self:flex-start;padding:9px 24px;border-radius:9999px;border:2.5px solid #1A1815;font-size:24px;font-weight:700;margin-bottom:36px}
 .g-cs{margin:28px 0 0;font-size:30px;color:#3D3D3A}
+.g-cs.who{font-size:35px;font-weight:700;color:#A14B30;word-break:keep-all}
+.g-page .ft span:first-child{white-space:nowrap}.g-page .ft .long{font-size:18px;white-space:nowrap}
 .g-dots{margin-top:52px}
 .g-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:14px;max-width:940px}
 .g-grid i{display:block;aspect-ratio:1;border-radius:50%;border:3px solid #B8AFA0}
@@ -961,6 +987,9 @@ def _key(kind: str, lang: str = "ko") -> str:
     return '<div class="g-key">' + "".join(f'<span class="{c}">{ks[c]}</span>' for c in _KEY_OF.get(kind, "oh")) + "</div>"
 
 
+FT_LONG = 33.0  # text_width — 이보다 긴 바닥글 오른쪽 글은 작은 글자
+
+
 def _slide_html(s: dict, lang: str = "ko") -> str:
     k = s["kind"]
     L = LABELS[lang]
@@ -969,7 +998,7 @@ def _slide_html(s: dict, lang: str = "ko") -> str:
         d, q = s.get("dots") or {}, s.get("quote") or {}
         p.append(f'<div class="g-chip">{_e(s["chip"])}</div>')
         p.append(lc._h1(s["h1"], 92))
-        p.append(f'<p class="g-cs">{_e(s["sub"])}</p>')
+        p.append(f'<p class="g-cs{" who" if s.get("who") else ""}">{_e(s["sub"])}</p>')
         line = f'<div class="g-line">{_e(s["line"])}</div>' if s.get("line") else ""
         if d:
             grid = "".join(f'<i class="{"m" if n < d["marked"] else ""}"></i>' for n in range(d["total"]))
@@ -1029,11 +1058,13 @@ def _slide_html(s: dict, lang: str = "ko") -> str:
                 p.append(f'<div class="g-ns">{_e(x["text"])}<small>{L["basis"]}{_e(x["basis"])}</small></div>')
             p.append(f'<div class="g-qq"><small>{L["ask"]}</small>{_e(s["question"])}</div>')
     ai = f'<div class="ai">{_e(s["ai"])}</div>' if s.get("ai") else ""
+    # 업체 이름이 길면 바닥글이 두 줄로 꺾이고 사이트 주소까지 갈라졌다(2026-12-28 a1) — 긴 것만 글자를 줄여 한 줄로
+    long_ = ' class="long"' if lc.text_width(s.get("ft_right", "")) > FT_LONG else ""
     cls = " g-cover g-page" if k == "g_cover" else " g-page"
     return (f'<section class="slide{cls}"><div class="hd"><div class="brand">{lc.OWL_SVG}<span class="w"><b>GRM</b>'
             f'<span>Global Regulatory Monitor</span></span></div><div class="pg">{s["idx"]:02d} / {s["total"]:02d}</div></div>'
             f'<div class="main">{"".join(p)}</div>'
-            f'<div class="ft"><span>grm-solutions.com</span><span>{_e(s.get("ft_right", ""))}</span></div>{ai}</section>')
+            f'<div class="ft"><span>grm-solutions.com</span><span{long_}>{_e(s.get("ft_right", ""))}</span></div>{ai}</section>')
 
 
 def render_html(deck: dict, *, font_links: bool = True) -> str:

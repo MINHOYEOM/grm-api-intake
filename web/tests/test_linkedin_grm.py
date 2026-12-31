@@ -173,6 +173,30 @@ class DeckTest(unittest.TestCase):
         self.assertTrue(cap.split("■ 지적 내용\n", 1)[1].startswith("지적은"))
         self.assertNotIn("#", cap.split("■ 전체 해설")[0])
 
+    def test_caption_title_moves_link_under_first_paragraph(self):
+        # 2026-12-31 — `caption.title` 이 있으면 맨 윗줄이 제목이고 전체 해설 링크가 첫 단락 바로 아래로 온다(한 번만).
+        s = _slots()
+        card = la.pick_anatomy_card(_doc())
+        s["name_firm"] = True
+        s["caption"]["title"] = f"{card['headline_target']} 제조소"
+        cap = lg.build_grm_deck(_doc(), s, FINDINGS)["caption"]
+        blocks = cap.strip().split("\n\n")
+        self.assertEqual(blocks[0], s["caption"]["title"])
+        self.assertTrue(blocks[2].startswith("■ 전체 해설\nhttps://grm-solutions.com/briefs/"), blocks[2])
+        self.assertTrue(blocks[3].startswith("■ 지적 내용"))
+        self.assertEqual(cap.count("■ 전체 해설"), 1)
+        self.assertTrue(blocks[-1].startswith("■ GRM 주간 브리프"))
+
+    def test_caption_title_needs_official_name_and_length(self):
+        card = la.pick_anatomy_card(_doc())
+        name = card["headline_target"]
+        for named, title, bad in ((True, f"{name} 제조소", False), (True, "한 제조소의 시험성적서", True),
+                                  (False, f"{name} 제조소", True), (True, name + " 제조소" * 20, True)):
+            s = _slots()
+            s["name_firm"] = named
+            self.assertEqual(bool(lg.title_problems(card, s, title)), bad, (named, title[:40]))
+        self.assertEqual(lg.title_problems(card, _slots(), ""), [])
+
     def test_caption_urls_on_their_own_lines(self):
         # 2026-11-16 대표 지적: 링크가 잘 안 걸린다 — 주소는 문장·괄호와 섞지 않고 자기 줄에 둔다.
         import re

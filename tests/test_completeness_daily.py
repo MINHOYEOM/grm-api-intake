@@ -412,7 +412,8 @@ class WorkflowDayTest(unittest.TestCase):
 
     def test_artifacts_selected_before_cutoff(self):
         self.assertIn('cutoff=${day}T15:00:00Z', self.wf)
-        self.assertEqual(self.wf.count('select(.createdAt < \\"$CUTOFF\\")'), 2)
+        self.assertEqual(self.wf.count('select(.createdAt < \\"$CUTOFF\\")'), 1)            # 자동 메움
+        self.assertIn('--workflow grm-source-reconcile.yml --limit 30 --before "$CUTOFF"', self.wf)   # 원천 대조
         self.assertNotIn("--limit 1 --json databaseId", self.wf)
 
 

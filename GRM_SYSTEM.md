@@ -694,6 +694,7 @@ grm-api-intake/
 ├─ fda_import_alert_relay.py       # 수입경보 PC 중계 — 러너에서 FDA accessdata가 막혀(404) 한국 PC에서 받아 올린다(워크플로 cron 꺼짐)
 ├─ collect_fda_citations.py        # FDA Data Dashboard 실사 지적 조항 수집 → fda_inspection_citations(133), Supabase 직행·Notion 무접촉
 ├─ collect_deficiency_examples.py  # 실사 지적 사례(업체명 없음) 수집 — 일본 PMDA 연차보고서 별첨·영국 MHRA GMP 지적 원자료(134)
+├─ run_artifact.py                # 최근 실행 가운데 아티팩트가 실제로 있는 가장 새 것에서 받는다(건너뛴 예약 실행은 빈 채로 success). 새 규제 연결·완전성 일보가 쓴다
 ├─ schedule_catchup.py            # 예약 지각 보완기 — 중요 예약 워크플로가 예정+허용 지각 안에 안 돌면 같은 인자로 dispatch·경보(grm-schedule-catchup)
 ├─ site_error_watch.py             # 사이트 오류 징후 일일 감시 — Cloudflare 5xx·404 급증·배포 실패 → 경보 이슈(grm-site-error-watch, 기본 꺼짐)
 ├─ grm_handoff.py                 # handoff 멱등성

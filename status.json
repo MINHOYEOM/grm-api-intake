@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T15:54:20Z",
+ "generated_at": "2026-12-31T16:17:14Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52996909773,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-31T16:10:11Z",
+    "updatedAt": "2026-12-31T16:16:39Z",
+    "headBranch": "main",
+    "displayTitle": "회사 등록 소개 화면(/company/)을 등록 화면(/me/)으로 합친다 (#3016)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52996909773"
+   },
+   {
+    "databaseId": 52996020829,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T16:04:16Z",
+    "updatedAt": "2026-12-31T16:11:52Z",
+    "headBranch": "claude/member-company-register-0101",
+    "displayTitle": "회원 등록 화면: 구독 띠·홍보 카드 빼고 범위 문구 나누기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52996020829"
+   },
+   {
     "databaseId": 52993289351,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/member-company-into-me-0101",
     "displayTitle": "회사 등록 소개 화면(/company/)을 등록 화면(/me/)으로 합치기 (초안)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52992299134"
-   },
-   {
-    "databaseId": 52990238600,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-31T15:25:12Z",
-    "updatedAt": "2026-12-31T15:32:59Z",
-    "headBranch": "claude/member-foreign-1231",
-    "displayTitle": "feat(member): 마이페이지 해외 허가 제품과 제조사 화면",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52990238600"
-   },
-   {
-    "databaseId": 52990145258,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-31T15:24:36Z",
-    "updatedAt": "2026-12-31T15:32:41Z",
-    "headBranch": "main",
-    "displayTitle": "회원 화면: 새 용어, 회사 등록, 첫 화면 구역 (초안) (#3006)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52990145258"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 52997906780,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-31T16:16:40Z",
+    "updatedAt": "2026-12-31T16:17:04Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52997906780"
+   },
+   {
     "databaseId": 52994467308,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52941983625"
-   },
-   {
-    "databaseId": 52936674389,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-31T09:06:39Z",
-    "updatedAt": "2026-12-31T09:07:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52936674389"
    }
   ],
   "grm-findings-translate-apply.yml": [

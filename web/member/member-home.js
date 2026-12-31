@@ -16,16 +16,25 @@
     if (text) { n.textContent = text; if (EN && /[가-힣]/.test(text)) n.setAttribute("lang", "ko"); }
     return n;
   }
+  // 좁은 화면에서는 이 구역이 본문 사이에 있어, 늦게 온 답이 아래 내용을 민다. 이미 보이는 자리는 높이를 바꾸지 않는다:
+  // 잡아 둔 줄 수(is-n0~3, 없으면 이름 한 줄)만큼만 보이고, 새 줄 수는 적어 두어 다음에 열 때 자리를 맞춘다.
+  function held() {
+    if (!window.matchMedia || !matchMedia("(max-width:999px)").matches) return null;
+    var m = /is-n([0-3])/.exec(box.className), off = m && m[1] === "0" || /is-none/.test(box.className), at = off ? box.previousElementSibling : box, r = at && at.getBoundingClientRect();
+    return !r || (off ? r.bottom : r.top) >= window.innerHeight ? null : { n: m ? +m[1] : 0, off: off, cls: m ? " is-n" + m[1] : "" };
+  }
   function empty() { name.textContent = list.textContent = ""; }
-  function guest() { store(""); empty(); box.className = "mb is-guest"; }
-  function none(keep) { if (!keep) store("0"); empty(); box.className = "mb is-none"; }
+  function guest() { var h = held(); store(""); empty(); box.className = h && h.off ? "mb is-none" : "mb is-guest" + (h ? h.cls : ""); }
+  function none(keep) { var h = held(); if (!keep) store("0"); empty(); box.className = h && !h.off ? "mb is-wait" + h.cls : "mb is-none"; }
   function left(n) { return n === 0 ? T("오늘", "today") : T(n + "일 남음", n + (n === 1 ? " day left" : " days left")); }
   function begins(n) { return T(n + "일 후 처분 시작", "In " + n + (n === 1 ? " day" : " days")); }
   function member(c, rows) {
-    empty();
+    var h = held();
+    empty(); store(String(rows.length));
+    if (h && h.off) { box.className = "mb is-none"; return; }
     name.textContent = c.name.replace(/\s*(\(주\)|주식회사)\s*/g, " ").trim();
     if (EN) name.setAttribute("lang", "ko");
-    rows.forEach(function (r) {
+    (h ? rows.slice(0, h.n) : rows).forEach(function (r) {
       var li = el("li"), sub = el("div");
       li.appendChild(el("b", "", T(r.title, r.title_en || r.title)));
       sub.appendChild(el("span", "", (r.due ? T("기한", "Deadline") : T(r.kind, r.kind_en || r.kind)) + " " + r.date));
@@ -33,7 +42,7 @@
       else if (T(r.why, r.why_en)) sub.appendChild(el("span", "", T(r.why, r.why_en)));
       li.appendChild(sub); list.appendChild(li);
     });
-    store(String(rows.length)); box.className = "mb is-member";
+    box.className = "mb is-member" + (h ? h.cls : "");
   }
 
   function load(files, done, fail) {
@@ -63,7 +72,7 @@
           return c && mine === turn ? D.soon(c) : null;
         }).then(function (rows) {
           if (mine !== turn) return;
-          if (!c) guest(); else if (rows.length) member(c, rows); else none();
+          if (!c) guest(); else if (rows.length || (held() || {}).n) member(c, rows); else none();
         }).catch(function () { if (mine === turn) none(true); });
       });
     }, function () { none(true); });

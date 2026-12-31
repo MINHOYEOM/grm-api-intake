@@ -164,7 +164,10 @@ globalThis.localStorage = {getItem: k => KEEP.has(k) ? KEEP.get(k) : null, setIt
 const node = () => { let t = ''; const n = {kids: [], className: '', attr: {}, setAttribute: (k, v) => { n.attr[k] = v; }, appendChild: c => { n.kids.push(c); return c; }};
   Object.defineProperty(n, 'textContent', {get: () => t || n.kids.map(c => c.textContent).join('|'), set: v => { t = v; n.kids = []; }}); return n; };
 const b = node(), ul = node();
-const box = {className: CLS, querySelector: s => s === '.mb-h b' ? b : ul, getAttribute: () => '/assets/one.js /assets/two.js'};
+const box = {className: CLS, querySelector: s => s === '.mb-h b' ? b : ul, getAttribute: () => '/assets/one.js /assets/two.js',
+  getBoundingClientRect: () => ({top: TOP, bottom: TOP + 46}), previousElementSibling: {getBoundingClientRect: () => ({top: 0, bottom: TOP})}};
+globalThis.innerHeight = 800;
+if (NARROW) globalThis.matchMedia = () => ({matches: true});
 let chan;
 globalThis.BroadcastChannel = class { constructor(n) { chan = this; this.n = n; } };
 globalThis.window = globalThis;
@@ -185,9 +188,9 @@ class HomeStateTest(unittest.TestCase):
             dict(title="전 제조업무정지 1개월", title_en="Administrative action", kind="행정처분", kind_en="Administrative action", due=False, date="2027-01-11", days=11, why="", why_en=""),
             dict(title="예시시럽 회수", title_en="Recall", kind="회수", kind_en="Recall", due=False, date="2026-12-18", days=None, why="함량 부적합", why_en="")]
 
-    def run_js(self, store, cls="mb", user=None, reg=None, rows=(), fail=False, lang="ko", after=""):
+    def run_js(self, store, cls="mb", user=None, reg=None, rows=(), fail=False, lang="ko", after="", narrow=False, top=400):
         head = "".join(f"const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in
-                       dict(STORE=store, CLS=cls, USER=user, REG=reg, ROWS=rows, FAIL=fail, LANG=lang).items())
+                       dict(STORE=store, CLS=cls, USER=user, REG=reg, ROWS=rows, FAIL=fail, LANG=lang, NARROW=narrow, TOP=top).items())
         tail = "\n(async () => { await tick(); out.a = now(); " + after + " out.bad = bad; console.log(JSON.stringify(out)); process.exit(0); })();"
         r = subprocess.run([shutil.which("node"), "-"], input=head + DOM + HOME_JS + tail, capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual((r.returncode, r.stderr), (0, ""))
@@ -210,6 +213,21 @@ class HomeStateTest(unittest.TestCase):
         for kw in ({"reg": "error"}, {"reg": self.REG, "rows": "error"}, {"fail": True}):
             a = self.run_js({**self.AUTH, "grm-mc-home": "2"}, "mb is-wait is-n2", {"id": "u"}, **kw)["a"]
             self.assertEqual(a[:4], ["mb is-none", "", [], "2"])      # 지난번 줄 수는 그대로 둔다
+
+    def test_on_a_phone_a_late_answer_does_not_move_the_page(self):
+        def go(n, rows=self.ROWS, reg=self.REG, top=400, **kw):
+            seen = {"grm-mc-home": n} if n else {}
+            a = self.run_js({**self.AUTH, **seen}, "mb is-wait" + (f" is-n{n}" if n else ""), {"id": "u"}, reg, rows, narrow=True, top=top, **kw)["a"]
+            return [a[0], a[1], len(a[2]), a[3]]
+        self.assertEqual(go("3"), ["mb is-member is-n3", "예시제약", 3, "3"])
+        self.assertEqual(go("1"), ["mb is-member is-n1", "예시제약", 1, "3"])     # 잡아 둔 자리만큼. 다음에 열 때 세 줄
+        self.assertEqual(go(None), ["mb is-member", "예시제약", 0, "3"])          # 처음이면 이름 한 줄
+        self.assertEqual(go("0"), ["mb is-none", "", 0, "3"])
+        self.assertEqual(go("3", rows=()), ["mb is-member is-n3", "예시제약", 0, "0"])
+        self.assertEqual(go("3", fail=True), ["mb is-wait is-n3", "", 0, "3"])
+        self.assertEqual(go("3", reg=None), ["mb is-guest is-n3", "", 0, None])
+        for n in ("1", "0", None):                                               # 아직 화면 아래에 있으면 다 보인다
+            self.assertEqual(go(n, top=900), ["mb is-member", "예시제약", 3, "3"])
 
     def test_visitors_and_unregistered_members_see_the_same_box(self):
         for user in (None, {"id": "u"}):

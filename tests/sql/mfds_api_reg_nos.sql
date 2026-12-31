@@ -3,6 +3,20 @@
 \set ON_ERROR_STOP on
 \ir member_signal_own_unplaced.sql
 
+-- 원료 처분 판정: 영문 두 글자 번호만 있는 처분을 하나 더 둔다(248 은 '원료의약품' 이라는 말이 없으면 놓친다)
+create temp table d9 (id text, kind text, firm text, scopes text[], title text);
+insert into d9 values ('u-api-hp', 'admin-action', '홀로제약(주)', '{other}', '해당 품목 판매업무정지 1개월: 예시추출물[등록번호 제20070504-01-HP-12-10호]');
+insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json, ingested_at)
+  select id, 'MFDS', kind, t.day(-2), '[행정처분] ' || title || ' — ' || firm, firm, 'https://example.test/' || id, '{}', now() - interval '2 days' from d9;
+insert into public.findings (finding_id, raw_signal_id, document_id, finding_text, finding_text_ko, finding_language, scope_status, review_status, source, document_type, firm_name)
+  select 'f-' || id, id, 'admin-' || id, '원문', '사유', 'KO', 'ok', 'accepted', 'MFDS', kind, firm from d9;
+insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version) select id, kind, firm, scopes, '{}', repeat('1', 64), 't' from d9;
+
+select t.ok(t.reach('u-api-hp') = '["unplaced"]', '249 앞: 영문 두 글자 번호는 원료 처분으로 보지 않는다 ' || t.reach('u-api-hp')::text);
+create temp table s9 as select f, public.member_signal_list_for(null, f) as list from f8;
+create temp table b9 as select pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure) as d;
+
+\ir ../../web/migrations/249_mfds_quasi_dmf.sql
 -- 번호 정리 — 12-31 운영 처분에 실제로 나온 둘레 표기(번호는 지어낸 것)
 select t.ok(public.mfds_api_reg_nos(x) = y::text[], '번호 ' || x || ' → ' || public.mfds_api_reg_nos(x)::text) from (values
   ('세파제돈나트륨(제20200825-210-J-723호)', '{20200825-210-J-723}'),
@@ -18,20 +32,6 @@ select t.ok(public.mfds_api_reg_nos(x) = y::text[], '번호 ' || x || ' → ' ||
   ('', '{}')) v(x, y);
 select t.ok(public.mfds_api_reg_nos(null) = '{}', '빈 글');
 
--- 원료 처분 판정: 영문 두 글자 번호만 있는 처분을 하나 더 둔다(248 은 '원료의약품' 이라는 말이 없으면 놓친다)
-create temp table d9 (id text, kind text, firm text, scopes text[], title text);
-insert into d9 values ('u-api-hp', 'admin-action', '홀로제약(주)', '{other}', '해당 품목 판매업무정지 1개월: 예시추출물[등록번호 제20070504-01-HP-12-10호]');
-insert into public.raw_signals (raw_signal_id, source, source_kind, published_date, title, firm_name, official_url, raw_json, ingested_at)
-  select id, 'MFDS', kind, t.day(-2), '[행정처분] ' || title || ' — ' || firm, firm, 'https://example.test/' || id, '{}', now() - interval '2 days' from d9;
-insert into public.findings (finding_id, raw_signal_id, document_id, finding_text, finding_text_ko, finding_language, scope_status, review_status, source, document_type, firm_name)
-  select 'f-' || id, id, 'admin-' || id, '원문', '사유', 'KO', 'ok', 'accepted', 'MFDS', kind, firm from d9;
-insert into public.mfds_signal_scope (raw_signal_id, source_kind, firm_name, scopes, forms, input_sha, rule_version) select id, kind, firm, scopes, '{}', repeat('1', 64), 't' from d9;
-
-select t.ok(t.reach('u-api-hp') = '["unplaced"]', '249 앞: 영문 두 글자 번호는 원료 처분으로 보지 않는다 ' || t.reach('u-api-hp')::text);
-create temp table s9 as select f, public.member_signal_list_for(null, f) as list from f8;
-create temp table b9 as select pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure) as d;
-
-\ir ../../web/migrations/249_mfds_quasi_dmf.sql
 select t.ok(position('mfds_api_reg_nos(r.title)' in pg_get_functiondef('public.member_signal_list_for(uuid, text)'::regprocedure)) > 0, '판정이 함수를 쓴다');
 select t.ok(t.reach('u-api-hp') = '["unplaced", "api"]', '249 뒤: 원료 처분 ' || t.reach('u-api-hp')::text);
 select t.ok(t.reach('u-api') = '["unplaced", "api"]' and t.reach('u-api2') = '["unlisted_item", "api"]' and t.reach('u-attach') = '["unplaced"]', '앞의 판정은 그대로');

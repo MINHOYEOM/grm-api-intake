@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T23:58:17Z",
+ "generated_at": "2026-12-31T03:04:36Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 52878358950,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T01:24:42Z",
+    "updatedAt": "2026-12-31T01:31:32Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52878358950"
+   },
+   {
+    "databaseId": 52874224594,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T00:53:59Z",
+    "updatedAt": "2026-12-31T00:59:37Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52874224594"
+   },
+   {
+    "databaseId": 52871491661,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T00:34:25Z",
+    "updatedAt": "2026-12-31T00:40:08Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52871491661"
+   },
+   {
+    "databaseId": 52868798333,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-31T00:15:19Z",
+    "updatedAt": "2026-12-31T00:21:18Z",
+    "headBranch": "claude/mfds-quasi-dmf-248",
+    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52868798333"
+   },
+   {
     "databaseId": 52865826234,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-30T23:54:11Z",
-    "updatedAt": "2026-12-30T23:54:21Z",
+    "updatedAt": "2026-12-31T00:00:55Z",
     "headBranch": "claude/mfds-quasi-dmf-248",
     "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52865826234"
-   },
-   {
-    "databaseId": 52865092960,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-30T23:48:56Z",
-    "updatedAt": "2026-12-30T23:57:37Z",
-    "headBranch": "main",
-    "displayTitle": "등록 회사가 직접 받은 처분·회수가 회원 화면에서 빠지지 않게 한다 (248) (#2993)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52865092960"
-   },
-   {
-    "databaseId": 52862006601,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T23:27:35Z",
-    "updatedAt": "2026-12-30T23:34:20Z",
-    "headBranch": "claude/own-actions-248-1231",
-    "displayTitle": "등록 회사가 직접 받은 처분·회수가 회원 화면에서 빠지지 않게 한다 (248)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52862006601"
-   },
-   {
-    "databaseId": 52854621918,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T22:38:03Z",
-    "updatedAt": "2026-12-30T22:44:13Z",
-    "headBranch": "claude/mfds-quasi-dmf-248",
-    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52854621918"
-   },
-   {
-    "databaseId": 52850823140,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-30T22:13:50Z",
-    "updatedAt": "2026-12-30T22:18:26Z",
-    "headBranch": "claude/mfds-quasi-dmf-248",
-    "displayTitle": "의약외품·DMF 저장층과 회원 화면 자료 모양 (248, 초안·미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/52850823140"
    }
   ],
   "grm-scaffold-mirror.yml": [

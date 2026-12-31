@@ -354,7 +354,7 @@ class PromoCardSkipTest(unittest.TestCase):
     def test_skip_paths_from_both_changes_hold(self):
         for lang, path in (("ko", "/findings/reply/"), ("en", "/en/findings/reply/"),
                            ("ko", "/subscribe/"), ("ko", "/welcome/"), ("ko", "/admin/"),
-                           ("ko", "/glossary/")):
+                           ("ko", "/me/"), ("en", "/en/me/"), ("ko", "/glossary/")):
             self.assertEqual(self._scheduled(lang, path), 0, path)
         for lang, path in (("ko", "/findings/"), ("en", "/en/findings/"), ("en", "/en/glossary/")):
             self.assertEqual(self._scheduled(lang, path), 1, path)

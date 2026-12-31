@@ -1,12 +1,12 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB 에서만 실행한다. 222(허가 자료) 위에 249(의약외품·DMF 저장층)을 얹는다. 업체·제품·원료는 지어낸 것이다.
+-- 별도 빈 테스트 DB 에서만 실행한다. 222(허가 자료) 위에 250(의약외품·DMF 저장층)을 얹는다. 업체·제품·원료는 지어낸 것이다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
   if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
 end $$;
 grant usage on schema public to anon, authenticated, service_role;
--- 운영과 같은 기본 권한(새 표·함수를 모두에게 연다) — 249 가 스스로 거두는지 본다
+-- 운영과 같은 기본 권한(새 표·함수를 모두에게 연다) — 250 이 스스로 거두는지 본다
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 \ir ../../web/migrations/222_mfds_permit_store.sql
@@ -34,9 +34,9 @@ create function t.d(p_no text, p_applicant text, p_ingr text, p_reg text) return
     from (select jsonb_build_object('applicant_raw', p_applicant, 'ingr_name', p_ingr, 'maker_name', 'Fictional Plant', 'maker_country', '인도',
                                     'reg_date', p_reg, 'reg_date_raw', replace(p_reg, '-', '')) as c) x $$;
 
-\ir ../../web/migrations/249_mfds_quasi_dmf.sql
+\ir ../../web/migrations/250_mfds_quasi_dmf.sql
 
--- 의약품 허가 표는 그대로다(249 는 새 표·새 함수만. 목록 함수가 없는 이 DB 에서 ⑤ 는 건너뛴다)
+-- 의약품 허가 표는 그대로다(250 은 새 표·새 함수만. 목록 함수가 없는 이 DB 에서 ⑤ 는 건너뛴다)
 select t.ok(not exists (select 1 from public.mfds_permit_item), '의약품 표에 섞지 않는다');
 
 -- 판을 닫기 전에는 화면이 쓰지 않는다(빈 목록 = 지금 화면 그대로)
@@ -100,10 +100,10 @@ select t.ok(not has_table_privilege('anon', 'public.mfds_quasi_item', 'select') 
             and has_function_privilege('authenticated', 'public.mfds_dmf_for_firm(text, integer, integer)', 'execute'), '권한');
 
 -- 두 번 올려도 같다, 되돌리면 표·함수·판 상태가 사라진다
-\ir ../../web/migrations/249_mfds_quasi_dmf.sql
+\ir ../../web/migrations/250_mfds_quasi_dmf.sql
 select t.ok((select count(*) from public.mfds_quasi_item) = 4 and (select count(*) from public.mfds_dmf) = 4, '두 번 올려도 자료가 남는다');
-\ir ../../web/migrations/rollback/249_mfds_quasi_dmf_down.sql
+\ir ../../web/migrations/rollback/250_mfds_quasi_dmf_down.sql
 select t.ok(to_regclass('public.mfds_quasi_item') is null and to_regclass('public.mfds_dmf') is null
             and to_regprocedure('public.mfds_quasi_items_for_firm(text, text, integer, integer)') is null
             and not exists (select 1 from public.mfds_permit_sync_state where job in ('quasi', 'dmf')), '되돌리기');
-\echo '249 확인 끝'
+\echo '250 확인 끝'

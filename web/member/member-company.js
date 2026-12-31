@@ -380,7 +380,7 @@
     return el("p", { "class": "mc-base" }, state && state.quasi_on ? T("제품은 완제의약품·의약외품 허가 기준. 한약제제·원료의약품은 포함하지 않음", "Products: finished drug product and quasi-drug licences. Herbal medicines and APIs not included")
       : T("제품은 완제의약품 허가 기준. 한약제제·의약외품·원료의약품은 포함하지 않음", "Products: finished drug product licences only. Herbal medicines, quasi-drugs and APIs not included"));
   }
-  // 249 개수 — 의약외품 자료가 들어온 뒤에만 '의약품 N개 · 의약외품 M개'(0 은 빼고, 더한 수는 적지 않는다). 그 전에는 지금 문구
+  // 250 개수 — 의약외품 자료가 들어온 뒤에만 '의약품 N개 · 의약외품 M개'(0 은 빼고, 더한 수는 적지 않는다). 그 전에는 지금 문구
   // 둘 다 0(의약품이 모두 취하·만료이고 정상 의약외품도 없다)이면 머리는 숫자 없이 '허가 제품', 회사 찾기 줄은 들어오기 전과 같은 '제품 0개'
   function counts(drug, quasi, on, before) {
     var parts = D.countParts(drug, quasi, on);
@@ -579,7 +579,7 @@
     out.push(head());
     out.push(staleBox());
     drawMail(); out.push(lost);
-    // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다. 의약외품만 가진 회사는 '허가 제품 없음' 상자 없이 의약외품 목록부터(249)
+    // 제품이 없어도 그 회사가 받은 회수·처분은 아래에 보인다. 의약외품만 가진 회사는 '허가 제품 없음' 상자 없이 의약외품 목록부터(250)
     if (!state.total && (state.quasi || []).length) { out.push(quasiPart(state.quasi)); out.push(base()); out.push(dmfSec()); }   // 자료 범위는 늘 적는다
     else if (!state.total) { out.push(el("div", { "class": "mc-empty" }, el("p", null, NOLIC), base())); out.push(dmfSec()); }
     function part(k, title, list, draw, n) {
@@ -912,14 +912,14 @@
       })] : []);
     }), withSig ? "mc-pt mc-pz" : "mc-pt");
   }
-  // 249 의약외품 — 제품 화면으로 잇지 않는다(상세 칸이 의약품과 다르다). 주성분 대신 허가 자료의 분류를 보인다.
+  // 250 의약외품 — 제품 화면으로 잇지 않는다(상세 칸이 의약품과 다르다). 주성분 대신 허가 자료의 분류를 보인다.
   function qtable(list) {
     return table([T("제품", "Product"), T("분류", "Category")], list.map(function (p) {
       var sub = p.status === "active" ? "" : pstatus(p) + (p.ended ? " " + p.ended : "");
       return [[ko("b", "mc-qn", p.name), sub ? ko("small", "", sub) : null], p.class_name ? ko("span", "", p.class_name) : null];
     }), "mc-pt");
   }
-  // 249 신청인이 이 회사인 원료의약품 등록(DMF). 0건이면 그리지 않는다. 제품에는 잇지 않는다.
+  // 250 신청인이 이 회사인 원료의약품 등록(DMF). 0건이면 그리지 않는다. 제품에는 잇지 않는다.
   // 의약외품 묶음 — 50개까지 보이고 뒤는 '더 보기'. 취하·만료는 접는다. redraw 는 더 보기 뒤 다시 그리기
   function quasiPart(list, redraw, found) {   // found: 찾기 결과(받은 것 안에서 센 수)
     var qlive = list.filter(function (p) { return !D.ended(p); }), qend = list.filter(function (p) { return D.ended(p); }), box = el("div");
@@ -951,7 +951,7 @@
     function draw(at) {
       var words = filter.q.split(/\s+/).map(norm).filter(Boolean), found = state.products.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName);
       var live2 = found.filter(function (p) { return !D.ended(p); }), hot = live2.filter(function (p) { return recent(p).length; }), rest = live2.filter(function (p) { return !recent(p).length; });
-      // 249 의약외품 — 있을 때만 묶음 제목 둘(의약품·의약외품). 없으면 아래는 지금과 한 글자도 다르지 않다.
+      // 250 의약외품 — 있을 때만 묶음 제목 둘(의약품·의약외품). 없으면 아래는 지금과 한 글자도 다르지 않다.
       var quasi = state.quasi || [], qfound = quasi.filter(function (p) { return words.every(function (w) { return hay(p).indexOf(w) >= 0; }); }).sort(byName), all2 = found.length + qfound.length;
       hot.sort(function (a, b) { return rankOf(recent(a)[0]) - rankOf(recent(b)[0]) || byName(a, b); });
       box.textContent = "";

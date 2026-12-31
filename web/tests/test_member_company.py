@@ -188,7 +188,7 @@ class SourceTextTest(unittest.TestCase):
     def test_address_carries_only_the_screen_kind(self):
         self.assertEqual(re.findall(r"history\.\w+State\([^\n]*", UI), [
             'history.pushState({ mc: { id: id, f: v === "signal" ? here().f : "" } }, "", "#" + v);',
-            'history.replaceState(history.state, "", "#" + v); h = here(); }',      # 숨긴 제품 탭 주소 → 첫 화면(249). 화면 종류만
+            'history.replaceState(history.state, "", "#" + v); h = here(); }',      # 숨긴 제품 탭 주소 → 첫 화면(250). 화면 종류만
             'history.pushState({ mc: {} }, "", "#" + v); fresh(); keep = "f|" + k; home(); live.textContent = name + " " + T(N(n) + "건", N(n));'])
         self.assertIn('v = "signals" + (k ? "/" + k : "")', UI)      # 종류 이름만 붙는다
 
@@ -739,7 +739,7 @@ globalThis.GRM_MEMBER_SOURCE = {listProducts: async () => ({total: 2, rows: [p('
         for t in ("g.hits.length && !listed", "seqCell(k, c.seqs)", "g.clauses.lines"):
             self.assertIn(t, UI)
 
-    def test_249_quasi_and_dmf_are_added_only_when_present(self):
+    def test_250_quasi_and_dmf_are_added_only_when_present(self):
         """의약외품·DMF 는 덧붙이는 자료다. 없거나 실패하면 제품·개수·시그널이 지금과 같고, 있으면 따로 담긴다."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
 const D = GRM_MEMBER_DATA, now = new Date().toISOString();
@@ -761,7 +761,7 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         self.assertIsNotNone(got, r.stderr[-800:])
         same = [["300000001", "300000002"], 2, 0]
         self.assertEqual(got[0], same + [[], [], False])              # 원천에 함수가 없다
-        self.assertEqual(got[1], same + [[], [], False])              # 249 를 올리기 전 — 실패해도 화면은 지금과 같다
+        self.assertEqual(got[1], same + [[], [], False])              # 250 을 올리기 전 — 실패해도 화면은 지금과 같다
         self.assertFalse(got[2][5])                                   # 줄은 왔어도 판을 끝까지 받은 때(synced)가 없으면 문구는 그대로
         self.assertEqual(got[2][:3], same)                            # 의약품 제품·개수는 의약외품으로 늘지 않는다
         self.assertEqual(got[2][3], [["900000001", "quasi", "active", "치약제"], ["900000002", "quasi", "withdrawn", ""]])   # 의약품과 겹친 코드는 빼다
@@ -774,11 +774,11 @@ const shape = s => [s.products.map(p => p.seq), s.total, s.signals.length, (s.qu
         src = (WEB_DIR / "member/member-company-source.js").read_text(encoding="utf-8")
         for s in ('call("mfds_quasi_items_for_firm"', 'call("mfds_dmf_for_firm"'):
             self.assertIn(s, src)
-        mig = (WEB_DIR / "migrations/249_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
+        mig = (WEB_DIR / "migrations/250_mfds_quasi_dmf.sql").read_text(encoding="utf-8")
         self.assertNotRegex(mig, r"create or replace function public\.(member_signal_list_for|member_firm_search|mfds_permit_items_for_firm|mfds_permit_item_detail)\(")
         self.assertNotIn("bizrno", mig.lower())
 
-    def test_249_copy_changes_only_after_quasi_data_arrives(self):
+    def test_250_copy_changes_only_after_quasi_data_arrives(self):
         """의약외품 자료가 끝까지 들어오기 전에는 지금 문구 그대로, 들어온 뒤에는 '의약품 N개'(· 의약외품 M개)와 새 기준 줄."""
         r = subprocess.run([shutil.which("node"), "-"], input=DATA + """
 const D = GRM_MEMBER_DATA, now = new Date().toISOString();
@@ -804,7 +804,7 @@ const q = synced => async () => ({total: 1, synced, rows: [{item_seq: '900000001
         self.assertIn("return { quasi: typeof x.quasi === \"number\" ? x.quasi : null, quasi_on: !!qon,", LIVE_JS)
         self.assertIn("firm(x, r.quasi_synced)", LIVE_JS)       # 지금 247 찾기 함수는 quasi_synced 를 주지 않는다 → 지금 문구
 
-    def test_249_quasi_and_dmf_are_read_to_the_end(self):
+    def test_250_quasi_and_dmf_are_read_to_the_end(self):
         """의약외품 500줄·DMF 200줄을 넘는 회사도 끝까지 나눠 받는다. 다 받지 못하면 받은 수를 전체처럼 적지 않는다."""
         r = subprocess.run([shutil.which("node"), "-"], input="""
 const N = {q: 1203, d: 731}, stop = {q: Infinity, d: Infinity}, calls = [];
@@ -847,12 +847,12 @@ D.load({id: 'z'}).then(s => console.log(JSON.stringify([s.quasi_total, s.quasi_a
                   'quasiPart(qfound, draw, words.length > 0)'):
             self.assertIn(s, UI)
 
-    def test_249_counts_never_draw_an_empty_link(self):
+    def test_250_counts_never_draw_an_empty_link(self):
         """의약품이 모두 취하·만료이고 정상 의약외품도 0이면, 머리는 숫자 없이 '허가 제품' 링크, 회사 찾기 줄은 '제품 0개'(들어오기 전과 같다)."""
         self.assertIn('if (!parts.length) return before === "허가 제품 " ? T("허가 제품", "Licensed products") : counts(0, 0, false, before);', UI)
         self.assertEqual(_pure("console.log(JSON.stringify(GRM_MEMBER_DATA.countParts(0, 0, true)));"), [])
 
-    def test_249_products_tab_only_with_drug_licences(self):
+    def test_250_products_tab_only_with_drug_licences(self):
         """의약품 허가가 하나도 없으면(의약외품만·247 제조사) 제품 탭을 그리지 않고, #products 로 들어오면 첫 화면. 판단은 한 곳."""
         got = _pure("""const D = GRM_MEMBER_DATA;
 console.log(JSON.stringify([[null, {total: 0}, {total: 0, quasi: [1]}, {total: 3}].map(D.productsTab),
@@ -1057,13 +1057,13 @@ class LiveSourceTest(unittest.TestCase):
         # member_note_set·member_note_list 는 원천에 남아 있지만 화면이 부르지 않는다(12-30 '확인함' 뺌)
         known = {"member_item_add", "member_item_remove", "member_item_list", "member_data_clear", "member_signal_list", "member_alert_status", "member_alert_set",
                  "member_firm_search", "mfds_permit_items_for_firm", "mfds_permit_item_detail",
-                 "mfds_quasi_items_for_firm", "mfds_dmf_for_firm"}   # 249 의약외품·DMF(올리기 전에는 실패하고 화면은 그대로)
+                 "mfds_quasi_items_for_firm", "mfds_dmf_for_firm"}   # 250 의약외품·DMF(올리기 전에는 실패하고 화면은 그대로)
         self.assertEqual(set(self.o["fns"]), known)
         self.assertTrue(self.o["post"])            # rpc 에 셋째 인자({get: true})를 주지 않는다
         code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LIVE_JS, flags=re.S)
         for word in (".from(", "fetch(", "/rest/", "console.", "location", "localStorage"):
             self.assertNotIn(word, code)
-        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227", "249") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
+        sql = "".join(p.read_text(encoding="utf-8") for n in ("221", "222", "224", "225", "227", "250") for p in (WEB_DIR / "migrations").glob(n + "_*.sql"))
         for fn in known:
             self.assertIn(f"function public.{fn}(", sql)
         self.assertIn('call("member_alert_set", { p_enabled: on, p_lang: lang })', code)
